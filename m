@@ -1,87 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.87.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795898915;
-	b=iNUhvo84Jx6N1f3b8fEfI2N4CBY3wmufR1Pyk+hqrWlW5Rw6zvxcX6CpUxdJA02jvg89
-	 UABEtT+nKOqaKvAHgFXtzbvmjSRqh4xXo56NQ3qpuVfPVdzG6buQPF7syfPTUIfGFZ/TV
-	 kZB6DjQXmnTxiQcmlTlAs2wKBnnGN4G+gWIv7qZ9nEWSmaQFenr2E/CBmBOOTHD5GCs2V
-	 xINEMds+qKGz9lmPsSCckIn+TtBrLDaJLEpgpcKqkqG/UWcXXD4ZF2SAvim6HbNrHJhde
-	 fK+spv9a4TIqzNzi5DFg0zCCZ8ZnwtAl5kzMoUY9y0m5td6R5NaONoDowkLxAq3/IoA==
+	t=1795903357;
+	b=42e4VxM7G/fqXFHi/7QZ3p9mr2/GkRGjdYcooG7MYfaqL/qLN+NNaS0N8WwMWzLXMjQp
+	 uvNYsvsmGzHrDa3ND+aM4uzIfjDnszezEOBusuGDtrMDDunQxjAfnRXWx1taKL9N38XLe
+	 2NWN3pysH29mKykLgyozxGE7ielyBtYMZgZBiCRIOKSPvekoU1y9WcKmyHDH7/MAYMOBj
+	 Cg/RpP8NoZaPbh8EHc6v+VXqEp+J0u7fJn/knoq/UsUu7zg0hV6vxxWiJ8PPCU04POBHv
+	 vaxC4gUwKGmty5ONx+TbC5omaFHbJ/C5T6H6gCnp/eJuDPxFO4v5jwED3XEND2IXExA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795898915;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=XVztpYI+IAxHS20TnkitbBDyDx4NOgpmM8N+fLMfxko=;
-	b=Qt6nsNxbeP3pRk1djC+0ymvdSCzsOyCWptIkkg7U94Wxovb0ypYbivGUtlWJR50QtTVY
-	 vunQWAQe++JOws12eY6ouQSdemvp4a8ZMNSQkmndU/o8sw7oP0miOcwib8TeabiSpanRI
-	 TDqddEB19T0guezcaqGuf3KX74o6Gu06xpljozphvkJ+zPC9gJS+J9f0c17g77k39QKHf
-	 ZXFCpjXe6P0A1y5nx1VNBdceBrUyC2iiJ/vscsr7o+0/HkyGNbkzTNut/UczpIN+/cVhS
-	 w0tE9ICKVt+s6gNt72V0SVbmza1a2TnBSVs2k+v89lqJc6hLGOx0Xi7kQbLzlF7y/Ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795903357;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Info-Out:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:X-JNJ:
+	 X-Apple-Category-Label;
+	bh=C55kFjvkcv2uK3KDohjD3OZtHWpTzju7Qi/q4RA3e0Y=;
+	b=m8Js8A87r7BPNz4rqXeNla2SP5gSCcbbn+/YER70xj5YBkAmDcQLcfmqnQVhrp1Zkaff
+	 hWoLA04coahWGR6hAaLNcJdyrCj2UV2i0OHlwgZaXSBLtTPwqkYdH3W6P9/yF4DSqsgXR
+	 ujudEC1uzq3YcyvETDOEY3v8d2+yGyfrAgxxmfEMkTOGwZlbW8otAFJwPNqfPCdk+N1qG
+	 D2PyWVGugn7aB4ZFq0Gt0zpZxHsVqWTu4rWsyzAW93lhh1pq95OYTlMnKWLPCAk+epH5J
+	 ZhMCcyAe7faII9lbHEUM5ctUS7fOqIOfUbNCK5ypYOfseGrwWnxSQvOXLciEAEcs6nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RyagCw6e;
-	arc=none smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=wHfHuW2D;
+	arc=none smtp.remote-ip=57.103.87.83
+Received: from outbound.qs.icloud.com (qs-2001h-snip4-11.eps.apple.com [57.103.87.83])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC5AF606A31C
-	for <linux-media@vger.kernel.org>; Sat, 28 Nov 2026 20:48:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC5AF606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FA45606A323
+	for <linux-media@vger.kernel.org>; Sat, 28 Nov 2026 22:02:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FA45606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RyagCw6e
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so7347321a12.1
-        for <linux-media@vger.kernel.org>; Sat, 28 Nov 2026 12:48:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795898913; x=1796503713; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=XVztpYI+IAxHS20TnkitbBDyDx4NOgpmM8N+fLMfxko=;
-        b=RyagCw6e50AUN1ez11I28oJHQqqmg/XNWM5Mrs0tgC+nNKQEFQMbXloz2ct0U+CscG
-         qH7vH5ZOXqhlsANZr2qXC8qCB/MDB2Owr8rea4ulCqQ2bExnWM18AjZM8xUEPVHQuMZj
-         +V3RojeIBO9WeVoYHq/kvEnNwvl1WBmMKjQFYV09Hsfwe4M82bS/mqvu0hTTltprwibz
-         /L0Nxo5xEYuYERghtX7mhoJkTjWzcQ48kmTj0ZjLaw7IOUuD4JrdocgKxdvh0wXvaRid
-         VVzani5qesUUgR701jePqbhXSVwChLJzLerEYejGrmjAvRAfdJSjcZ4x2u1ZV9pdISVY
-         zx8g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795898913; x=1796503713;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=XVztpYI+IAxHS20TnkitbBDyDx4NOgpmM8N+fLMfxko=;
-        b=O2o4ZWFf8SRlj7Uv2RmdkiMW5WCAZtTo+nRPlG5NnI6LQ3wTUjoBVQpNTiuw60lhVS
-         k8Qrb15RNPjEzDah2sqaNaCJndl6ZKCspc6gNGUSYIJ6XkgRltJeErfgdZ83PDGQsqlu
-         ZOEEis4P7+lcS9ZWqh3TG+uvFp51s/zCn27iXFpaYwhu8uAutD/gO4J2LbesjFh4OP6D
-         szYm50iT5SE4DUeccyMNwm4U0T3BO/FNR+xzgkpM2q6MQEPp1O8qBjGp53lJ+66mpalT
-         byvgpdW8JQ4ObWQKO9n3mbWL8pOxkH1DDGgvqLRHbCT8MKkd82msttRdpW9781+6/174
-         R+xQ==
-X-Forwarded-Encrypted: i=1; AL+hErEnZAjTTXdDfqq1+nNQgPhKuxdxgskDHN7+UYirM74TTCqKt81M9MLio9sOppNhYiON81nTNXX3XVYVIg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+WqTmpvI4TtQzWN+5XnFQDzKGqOPa2anmZfK6OGD+jcIw3HUTU
-	C41Ysjh7xvlMk/5XEBaAJb5owh/aDP49kJT+SJUsy2qeKA514qf8fWLI
-X-Gm-Gg: AZFdTZdLNXyR5Olf1dJiY8RfYelXdiVcm2/zZTmJhQRGJTT6JC29uLmPrOLtaSweR0s
-	moLsa73KBiA7GwDCz/tLIOU3L27N/XRFCfmduH6FdAvDdTSTwlw4K9MnFjWylgOz6WX5YjdeFaZ
-	Zu/E79tivNTpwEk5SZTOl91DvT5cEKmGe1QbVs8EFjTbL8cwTxzgcWFD0vB3ipiJxMJMWb0u1WP
-	fgui5uiqfYrdgriS9RdoGQw4OhsSfEDqqD547WeFu9tvM6wUW4DFs5Nq5JXM5AHxvzXyBc/dVfq
-	4/fFX0WpPxIVvK5gF974YMLVBC26kyI+GoIGmjVd+ydmNjxt/+Tnq/6TgJ76UWkMs0THDhpDRYy
-	Ffy0LHvsO8rI6Qkjs8OKYEYqNUSR4qtJ8XDk9tmgx01+yIuNXlWgFJ4QDoJ3SIDAhDvcNGcBFGx
-	iugSWXZg1zAn5GozYUIDUpvY8IbJ8H9I+N2JiBDRkBK+xKEwKObC1qHMPJejkqo/QtIhVRhLqVc
-	UVxiuOAk3kqmo4QKxUVu2kaD7CVvCYN0isBvsTmj73rLd+D93pqF/1fW+2apY1qrxWlNyU/xU0d
-	GK9HgrPmYH1zpI6Mxv90W/uK40wdzI2tk0Y14MqWLkMIhtfsUwCS2Uce/5Ph3g==
-X-Received: by 2002:a05:6402:1e8a:b0:6ba:b1fd:6e6e with SMTP id 4fb4d7f45d1cf-6bab1fd70a4mr14686626a12.31.1795898912726;
-        Sat, 28 Nov 2026 12:48:32 -0800 (PST)
-Received: from [192.168.0.15] ([2a02:a312:c59b:a180:251a:f25f:80fa:af1d])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba7b9570e9sm10798524a12.36.2026.11.28.12.48.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 12:48:31 -0800 (PST)
-From: Artur Kowalski <arturkow2000@gmail.com>
-Date: Sat, 28 Nov 2026 21:48:21 +0100
-Subject: [PATCH] drm/tegra: gem: Fix mmap of arbitrary physical memory
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=wHfHuW2D
+Received: from outbound.qs.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-2d-100-percent-11 (Postfix) with ESMTPS id 6C39718001EB;
+	Sat, 28 Nov 2026 22:02:32 +0000 (UTC)
+X-ICL-RepId: 01a2242e-6e32-7a1a-a6d9-b88eb83dbcb5
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1795903355; x=1827439355; bh=C55kFjvkcv2uK3KDohjD3OZtHWpTzju7Qi/q4RA3e0Y=; h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:x-icloud-hme; b=wHfHuW2DfZRD3w2evU5P1phQ1XGxTvba4qyGzqbOpukRIBw2mJWS923D+pUtvV/JZuRLA2FuIADACtFqRfDBXBgrTQAsNXIAFYh4a/QDo/JdeoXoEzQz8GHCMC/h/+o4rj2lAMVBOhuNECPp8otFTRxf11Xo7BNciM4naDdVNXtRFqEJwOBf//XSluFdjaLg8eSWp0jbFoGBW7looQduWy1xxOIBkVggYVe66UOfE6oL9Iyc7mOldWL4G1tAU225hSHncnd8g0txsZozBfp2Hts3ECqDVTswHeGi/ZBsvrbU/wkmvDWoptIK8O2fCbFjr7qncFV29mnW1dETxSldCA==
+Received: from [127.0.0.1] (unknown [17.57.155.37])
+	by p00-icloudmta-asmtp-us-east-2d-100-percent-11 (Postfix) with ESMTPSA id 3553B180022E;
+	Sat, 28 Nov 2026 22:02:30 +0000 (UTC)
+From: Sofus Forstreuter <sofus.c@icloud.com>
+Date: Sat, 28 Nov 2026 23:02:20 +0100
+Subject: [PATCH v4 01/17] dt-bindings: media: add apple,avd
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -93,99 +58,210 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261128-tegra-drm-sec-fix-v1-1-81b9ef6d3185@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQrCMBAF0KuEv+6AiVpqriIu0mRSR7DKTJVC6
- d3Fdvk2b4GxChuiW6D8FZPXiOh845DvaRyYpCA6hENovQ8dTTxooqJPMs5UZabj+dKlXNuT7ws
- ah7dylXk7r7fd9ukfnKd/hHX9AZQa8zR1AAAA
-X-Change-ID: 20261128-tegra-drm-sec-fix-3598acf641bd
-To: Thierry Reding <thierry.reding@kernel.org>, 
- Mikko Perttunen <mperttunen@nvidia.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Jonathan Hunter <jonathanh@nvidia.com>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>
-Cc: Thierry Reding <treding@nvidia.com>, 
- Simona Vetter <simona.vetter@ffwll.ch>, dri-devel@lists.freedesktop.org, 
- linux-tegra@vger.kernel.org, linux-media@vger.kernel.org, 
- linaro-mm-sig@lists.linaro.org, stable@vger.kernel.org, 
- Artur Kowalski <arturkow2000@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2770;
- i=arturkow2000@gmail.com; s=default; h=from:subject:message-id;
- bh=E1/Nc4IBmGC0o3h8MMbqBqavlkcy2FhQqp6eK0QTzMc=;
- b=owGbwMvMwCVmYeTc/TaVxZzxtFoSQza3nWSR7m5j65qHQmanVLPWLy7xd79kxRZef1o7QuvOG
- ym7RruOEhYGMS4GWTFFFrOHQl945nm93/ByayfMHFYmkCEMXJwCMJG6q4wMvZst/nu8ehwnY2H5
- xSk2ZGlG5vk5R38kazHcP3l6UXnDM4bvTn7rNczt9//yiHZqNSkw26bZGpT5NMY8z3nrOZmybfw A
-X-Developer-Key: i=arturkow2000@gmail.com; a=openpgp;
- fpr=F60710C8D69E03A01A2801CD87A47D20C2709637
+Message-Id: <20261128-avd-v4-1-35ad7d52c842@icloud.com>
+References: <20261128-avd-v4-0-35ad7d52c842@icloud.com>
+In-Reply-To: <20261128-avd-v4-0-35ad7d52c842@icloud.com>
+To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
+ Neal Gompa <neal@gompa.dev>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Sofus Forstreuter <sofus.c@icloud.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Heiko Stuebner <heiko@sntech.de>
+Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+ linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI4MDA4NyBTYWx0ZWRfX6uP7n2ljpJJQ
+ Mi+QbMtzNT92X0uJBQ93gUcz2fsa9Vyg7BuTBRQkRt3+hOZHhDAqFEHnbnVxQTo5TS59fEh7Ym3
+ Py50OoJwu6KcG6RLZf4pdlspzGdyTRw=
+X-Proofpoint-GUID: TBulYud36mj-e66NVFIG-abqdDsDkNVW
+X-Authority-Info-Out: v=2.4 cv=IuGL47/g c=1 sm=1 tr=0 ts=6b0b4f7a
+ cx=c_apl:c_pps:t_out a=bsP7O+dXZ5uKcj+dsLqiMw==:117
+ a=bsP7O+dXZ5uKcj+dsLqiMw==:17 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
+ a=x7bEGLp0ZPQA:10 a=kLM9Tyy99jAA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=AZoGnDOZhPiq548KR6q9:22 a=S9oidJ0X30WSrBQ5NySO:22 a=gEfo2CItAAAA:8
+ a=EUspDBNiAAAA:8 a=v3ZZPjhaAAAA:8 a=WCOQ0BZNcKcpk45iT-AA:9 a=QEXdDO2ut3YA:10
+ a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-ORIG-GUID: TBulYud36mj-e66NVFIG-abqdDsDkNVW
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI4MDA4NyBTYWx0ZWRfX6iY02FmU+WbB
+ S5j5Vuo950XRJ9uSZVf3W/3yeMVEtPD02g0RU/e1W5CJL3K57gaqH5gdEYnmml5qNxDuEJL7obD
+ Zx0oBRtwIobHnL3KkCNhvzQVJ7bXhHI7sYQSvjaGbPSjw+XgzilRtjPOEhVkouqyv662APWzWHy
+ Y8trWCVny3vNIXk20NW0UQNsn5EXVVHBHUlIBA2L2XuH4Ksdc/JF25KHHwtiajUzUKcqYjcOeaz
+ I5OERlbBdFyRzkYRx/qW5EoDNWKyL7KQ07KuBzAzh2uSvk2Ez0avH8TBbGDsap1tknzE6hX26fS
+ PTppqGgTr4SToM3Ylsbz1krkNJ7vU02xEYiFRfBEi8HSXJdIwbVTiuOMpIns88=
+X-JNJ: AAAAAAABvDUfbULxnG5z4F+/I6Jeh9LdgwQmQzeRfzait5GBcdB7qYEpUB9NC8XS1DoFBh
+ HNFRVCwhUfoobx3qooJJnZmyUF16X5Zczu/VAuJrw1BRPU/4c3XBmWZqsQJ+A8MRDQl6z7
+ KrQ2dmDu+xPEFf4KPwGyTXqjRQuJKbalGdD/wAevqP+P0gubbHTBysRzoLPufFfEVzlNUX
+ 8W6WvMKEnhjGvt1bV5F+yLuSMejCkM94QSpGKxgP3+GGu9wGAQojTXZHNNNxJAdtuFDsIr
+ c2Nsx5s83LNiiMkHOxpjS5d7mRpSZGXaAa4EUft8HKxPfRyLmzyGjPL8Hz62vHaaG1SIo/
+ QCGL2iFTv9g04NdYgsCG54jGDwROOIuyNcwiCqBzLhmsmvD7FiZd2YM6ecHOcGwjDh9v7a
+ o4Lwi2Yxw3dZCXXy9+Y9pphdSgXDQ2Wb+3WYsyL1RtNp7+evfNYkTRnCSZgEkWcFNwhRe/
+ xctr/i7TagHlvDG88RWDBy3wIArfHQOKjrW6jamiqCQHs5Q3fLskwxkhCdPuUf6TWFRtqM
+ ulQ8Obg0JA9EtJTB1elyATg9FArtWoUn+5KQRFTqLx1c3iU7puZ57VMOQFQLbCMd5pHSsM
+ F7Rct6F0TU8QT5eo0PWVxYAgKPu7yO2s9MhJKw1UTsWl5LlMJJEYhcEbRtgtuDexKDwYck
+ Hs304RmpnXLiwFZCFkxVXMKtjH/GHZ3PavGiy6CORNSG1fYl736jyZYDuEnr2aMBx7apxu
+ cdhD+LzLFnwgYxVErXhJlbgpiRzYKWlhx+DBcpgLJGQ6wgM+w+IT8G0HwYYs01ooMxJrCG
+ ncXckMtPIW6mycY/FaQ4gXcT7jEp3asQCcvdtbbyZw/UwzipWG+DOszvUW0dgNi5AQNwEE
+ 99Hwh1FUIHr82VEviI9h0gg6sXxZNmM/4P2bgy7fwXq0trS/LxpCXG6BFpBbW1
+X-Apple-Category-Label: ODA4MzgyMTIwOiRjYXRlZ29yeSRfUGVyc29uYWws
 
-__tegra_gem_mmap() has no handling for imported dma-bufs: this driver owns
-no pages array and no CPU mapping of it (bo->pages and bo->vaddr are
-NULL), and on a platform where the Tegra DRM device is not behind a
-driver-managed IOMMU domain, bo->iova is left at 0.
+Document the Apple Video Decoder. A hardware video decoder present on
+Apple hardware.
 
-Such a buffer falls into the !bo->pages branch and is passed to
-dma_mmap_wc() with a NULL CPU address and iova 0. On a no-IOMMU
-configuration this maps physical address 0, and the following gem->size
-bytes of unrelated physical memory, into the calling process. The
-mapping is created writable, so a local user able to open the Tegra
-render node and import a dma-buf (for example one exported from
-/dev/video* by tegra-vde) can read and corrupt arbitrary physical
-memory. On Tegra20 RAM starts at 0x0, so kernel memory is easily
-accessible using moderately large buffers.
-
-drm_gem_is_imported() must not be used to detect the import here: it
-tests gem->import_attach, which this driver only sets when the buffer is
-mapped into a driver-managed IOMMU domain, so it is false for imports on
-no-IOMMU platforms -- exactly the vulnerable case. Test the
-driver-private bo->dma_buf instead, which is set for every import.
-
-Cc: stable@vger.kernel.org
-Fixes: 49f821919bb9 ("drm/tegra: gem: Remove premature import restrictions")
-Signed-off-by: Artur Kowalski <arturkow2000@gmail.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Neal Gompa <neal@gompa.dev>
+Signed-off-by: Sofus Forstreuter <sofus.c@icloud.com>
 ---
-I've seen drivers handling this case by forwarding mmap call to the
-exporter, but its non-trivial so I'm leaving it out of security patch.
+ .../devicetree/bindings/media/apple,avd.yaml       | 127 +++++++++++++++++++++
+ MAINTAINERS                                        |   1 +
+ 2 files changed, 128 insertions(+)
 
-Patch has been made with help of AI, hence, per security-bugs.rst I send
-it as public. I have working reproducers.
----
- drivers/gpu/drm/tegra/gem.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/drivers/gpu/drm/tegra/gem.c b/drivers/gpu/drm/tegra/gem.c
-index f76af733ea79..3ed9e8918e57 100644
---- a/drivers/gpu/drm/tegra/gem.c
-+++ b/drivers/gpu/drm/tegra/gem.c
-@@ -581,6 +581,19 @@ int __tegra_gem_mmap(struct drm_gem_object *gem, struct vm_area_struct *vma)
- {
- 	struct tegra_bo *bo = to_tegra_bo(gem);
- 
-+	/*
-+	 * Reject mmap of imported buffers. Don't use drm_gem_is_imported, it
-+	 * always returns false on platforms without IOMMU (e.g. Tegra20).
-+	 * Without this check such a request reaches dma_mmap_wc() below
-+	 * with a NULL CPU address and bo->iova, which is 0 on platforms without
-+	 * a Tegra IOMMU domain, mapping unrelated physical memory into user
-+	 * space.
-+	 */
-+	if (bo->dma_buf) {
-+		drm_gem_vm_close(vma);
-+		return -EINVAL;
-+	}
+diff --git a/Documentation/devicetree/bindings/media/apple,avd.yaml b/Documentation/devicetree/bindings/media/apple,avd.yaml
+new file mode 100644
+index 000000000000..108b4971914a
+--- /dev/null
++++ b/Documentation/devicetree/bindings/media/apple,avd.yaml
+@@ -0,0 +1,127 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/media/apple,avd.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
- 	if (!bo->pages) {
- 		unsigned long vm_pgoff = vma->vm_pgoff;
- 		int err;
++title: Apple Video Decoder (AVD)
++
++description: |
++  AVD is a stateless video decode IP block present on Apple devices.
++  Notably it includes an ARM Cortex-M3 and associated DMA controller.
++  AVD is capable of decoding H264, H265, VP9 and AV1 on newer SoCs.
++
++  The IP does not change much, with changes being mostly the CM3 having more
++  memory and interrupts.
++
++maintainers:
++  - Sofus Forstreuter <sofus.c@icloud.com>
++
++properties:
++  compatible:
++    oneOf:
++      - items:
++          - enum:
++              - apple,t6030-avd
++              - apple,t6031-avd
++          - const: apple,t8122-avd
++      - enum:
++          - apple,t6000-avd
++          - apple,t6020-avd
++          - apple,t8103-avd
++          - apple,t8112-avd
++          - apple,t8122-avd
++
++  reg:
++    items:
++      - description: DMA control
++      - description: Cortex-M3 code (unsigned)
++      - description: Cortex-M3 sram
++      - description: Mailbox
++      - description: Video decode control
++
++  reg-names:
++    items:
++      - const: piodma
++      - const: code
++      - const: sram
++      - const: mbox
++      - const: ctrl
++
++  iommus:
++    items:
++      - description: Decode related
++      - description: DMA controller
++
++  power-domains:
++    maxItems: 1
++
++  resets:
++    maxItems: 1
++
++  interrupts:
++    items:
++      - description: mailbox 0
++      - description: mailbox 1
++      - description: mailbox 2
++      - description: mailbox 3
++      - description: flag 0
++      - description: flag 1
++      - description: DMA status
++    description: |
++      Notably there are no decode related interrupts. All decode related
++      interrupts are sent to the CM3.
++
++  interrupt-names:
++    items:
++      - const: mbox0
++      - const: mbox1
++      - const: mbox2
++      - const: mbox3
++      - const: flag0
++      - const: flag1
++      - const: piodma
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - reg-names
++  - iommus
++  - power-domains
++  - resets
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/apple-aic.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    soc {
++        #address-cells = <2>;
++        #size-cells = <2>;
++
++        video-codec@289070000 {
++            compatible = "apple,t8122-avd";
++            reg = <0x2 0x89070000 0x0 0x4000>,
++                  <0x2 0x89080000 0x0 0x10000>,
++                  <0x2 0x89092000 0x0 0x14000>,
++                  <0x2 0x890a4000 0x0 0x4000>,
++                  <0x2 0x89100000 0x0 0x10000>;
++            reg-names = "piodma", "code", "sram", "mbox", "ctrl";
++            interrupt-parent = <&aic>;
++            interrupts = <AIC_IRQ 679 IRQ_TYPE_LEVEL_HIGH>,
++                         <AIC_IRQ 680 IRQ_TYPE_LEVEL_HIGH>,
++                         <AIC_IRQ 681 IRQ_TYPE_LEVEL_HIGH>,
++                         <AIC_IRQ 682 IRQ_TYPE_LEVEL_HIGH>,
++                         <AIC_IRQ 683 IRQ_TYPE_LEVEL_HIGH>,
++                         <AIC_IRQ 684 IRQ_TYPE_LEVEL_HIGH>,
++                         <AIC_IRQ 685 IRQ_TYPE_LEVEL_HIGH>;
++            interrupt-names = "mbox0", "mbox1", "mbox2", "mbox3",
++                              "flag0", "flag1", "piodma";
++            power-domains = <&ps_avd_sys>;
++            resets = <&ps_avd_sys>;
++            iommus = <&avd_dart 0>, <&avd_dart 1>;
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index f72ce07a4e38..5dd197078130 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -2736,6 +2736,7 @@ F:	Documentation/devicetree/bindings/iommu/apple,dart.yaml
+ F:	Documentation/devicetree/bindings/iommu/apple,sart.yaml
+ F:	Documentation/devicetree/bindings/leds/backlight/apple,dwi-bl.yaml
+ F:	Documentation/devicetree/bindings/mailbox/apple,mailbox.yaml
++F:	Documentation/devicetree/bindings/media/apple,avd.yaml
+ F:	Documentation/devicetree/bindings/mfd/apple,smc.yaml
+ F:	Documentation/devicetree/bindings/net/bluetooth/brcm,bcm4377-bluetooth.yaml
+ F:	Documentation/devicetree/bindings/nvme/apple,nvme-ans.yaml
 
----
-base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
-change-id: 20261128-tegra-drm-sec-fix-3598acf641bd
-
-Best regards,
---  
-Artur Kowalski <arturkow2000@gmail.com>
+-- 
+2.56.0
 
