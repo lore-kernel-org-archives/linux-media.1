@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.178
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795894753;
-	b=0yevsrhHC4KLTN2oRa+cayVdM9UMYWCXZ6KfO5nhq0jbSTBh+vPtf4sbpJbugqU+aalP
-	 yuXydGK7u8azGMKR9uZcWLX++LQebcBiMWoJh86in4+Y51FlNwHQgDWbfFuYr0KA6Cjtk
-	 KgVxLML/5jA4402EX3ANjZjsk7tMKJamN7ArmXdrtQJQ0jV2bCIWhXws2GQct6C0QrB/J
-	 tezDxfCOCdsKCS8GTrYcBjN40rcyYISupVwX9SPp8CycHuQ/IXrtnjQKw1pszNeXk4G2c
-	 aUaK219D6AnSEavcbMpf7Nm5A6Sx6e9YC842afNBON70FyJ8fxHBCSn5xsLZFWmhK/w==
+	t=1795895736;
+	b=YjkMEN2qjSLPAhk0bn/hp+aMY9XQNb7dUznkqOacTTdkyodmsYbHcIHZY1Fo10rbb8KT
+	 drEUPYC1dW3XvyQmnpb4QUX8qEuWcZkEq5wtfp/vmCbiFOOHlamp2u2crZh/jeMmpmvxU
+	 4Du7us0lNZSjVYOk6nFS57JtJL82yCRzz1ZlmSIWfcDx5+3zePu9BKSqI0ool3Ntb54bO
+	 Ri/x5MKEePG/pDkTdubJTIChP9r3vTFmxHCEBZXxdcc09QzuPy0z2e3ZXiLLtRSt1OGzS
+	 a9RzHB/KXC5lTwwaYpoK01vJgk7xnlwfe3d+5VwBaZ3hTwjdkCNxseKoHlL5E6mRl+Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795894753;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795895736;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=MiLNTPafO+Ri39QAI1MwZxgKjwX5Q0RvJHEGDGV3xeQ=;
-	b=vpAm5LDhScz0P8tfaUTrFfiBfB1xKcuTVJ4LaCwDz5TRxqcOlK+SxZMyhip1gAcaUPwa
-	 L6i+jSfN5mebSB0GfL53QfAeSE+Vdq83FFMhEIRyNf+zM3SWBsn1Y18MTRtwqIREQ2+WQ
-	 aanAu0/mblRqw87zZBABNo6Jiog2VOO+8v+Ym5kWinQmRSO8Q2/HkFRua8DsJ5pRt1jH9
-	 bUpk+/w36H34Sxgr4n/TY9qaFLjw65Eei1BVUPHiFhQtQv9yt0EnJ7XCKIvmSzt7aMQe3
-	 wLm0YPSIXRGTdVp90/spKhrqR/cocTqX8r9hptIPCj3VoAhgdF85Yqjm+s8A4KeAEfA==
+	bh=9yZL9zlWbIIej5dUaCuZfkva69/9Z6bngmHyNKTR0sI=;
+	b=bSc60x5wPLaT52++XlGBbGJk/dqoEYmxMhz3ZFftFfuJ39PXWgFIqBDBEwAtTdFEAOnB
+	 keJhYgTC/yVXGojN9zYwd7RaxPzs67Z5uczP1/bCefIeh66QE6vUb1QhB56jM+vXPId+b
+	 U260iDWHlvCRphR6k6c3ghhBFB/tYieuFH+fqDWyCMkFT/gD3OhRVyeeSTvfCdjcs/rBm
+	 Tz+B3truqZ72E9OH5pKE5NafwJgHXIVZn8bVJWpogAr1dBGlbcG7KWB4HzldqDIxPlNct
+	 gpb15UJvaldlVbWtr8g3ax6yRcavL+wUfwoR26aI3/N2L7bQ52OqGG2clGILwMdwsug==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mdgXg9sn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.178
-Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jbwjleoW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.42
+Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EBF1606A325
-	for <linux-media@vger.kernel.org>; Sat, 28 Nov 2026 19:39:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EBF1606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 938B2606A321
+	for <linux-media@vger.kernel.org>; Sat, 28 Nov 2026 19:55:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 938B2606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mdgXg9sn
-Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-536c8f958d7so69661061cf.1
-        for <linux-media@vger.kernel.org>; Sat, 28 Nov 2026 11:39:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795894751; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jbwjleoW
+Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-92130d3ee15so82541546d6.3
+        for <linux-media@vger.kernel.org>; Sat, 28 Nov 2026 11:55:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795895734; cv=none;
         d=google.com; s=arc-20260327;
-        b=cMPX4/y6fmS1WopcVl5R4CacHKaCkdHD8Kj/XC7y/QSJse24L3RAdByD9T9usseoF1
-         yjMF8N6h2t+ZqiC4k0bEDMifxqE3uki1mXHNgRnUlXUU1lfH+911Tec0WyH5mFjmI4gP
-         sY1+mpu+WUiO8wYilsKGqG+HWaI747j8uR9Dw+g2j7/UYdqvwwZya98JoMbPixNwCO2s
-         R9UbSkYbSw1yShBIblLO0XrvGefdx6yVPv3NQdDYxPifiG6/lzIq/mv2RlN2+yd89iw6
-         srokceoTZMzWgnagK3G6kDgd4RPsYugVCzTEnbPTkqhAfIjyd8hj5NhE4lvgg53qrUdF
-         z0iA==
+        b=Kb9eTOjExkyz7aeB36di/As50VixqbjL7NAAXLkkqOhRTqXK9/e0TJuYrgixldJqN0
+         Ae7X5RlE0bVQbTC6Y7VVVWiKGavqWUip77Xga5WhzXIe1VZ7ufWXlJLMiQajnPdnibIF
+         ekFsjq8oKODilMJpshQi3tdcB94NT3ChqyZaS1rLwLheK57EYfOTwGTUr0y4AaT9fFPW
+         d08PFjj1/KbBcJ9hXNu9mHfIheOFl9qIf3PVdqAhAcxUU2LltmiyVip1guJvivi8Bh6h
+         ufjah4rbeaXXQlBhb9fqgVr9RdvMeVBRKd48ZQjp5/1VZmAjEEeufqBhNKsDE8eJijV8
+         +2Uw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=MiLNTPafO+Ri39QAI1MwZxgKjwX5Q0RvJHEGDGV3xeQ=;
-        fh=UwgxeRRLmslHv2kXJUFPwXJmIbDNGYBCa8zqg/xXS0I=;
-        b=NnMq30bmQBgo031rdum6G94FyjPzlO4aGqKra193l8PyrAY4dSNIcyxeL0Vm1AvDFB
-         H5da4mN2vhK2M9pmZnmg1pfl/tZeJN1onGcrIKccaRhsqic8fqfWQNU2Xv1ER5ZM0his
-         PW/LJA2aJzdBTZfjUnG2in3k7nZ0TYtTQkjQjBMo6TjaTFZBprgms1LH6yMuHvKs72qO
-         o3L5k4+pVEM+eCgxLDZo51iU1BILoAA0uqlSmQuIhZGL7joRmgcwZ8j6avSMHmwMdyJd
-         h4V6/aAatFW5KVUYE/7ZvHrYBi1l5sA1nj4GdZWvnILAGmz6ymemK5FrO9jElOfG12hT
-         SSGA==;
+        bh=9yZL9zlWbIIej5dUaCuZfkva69/9Z6bngmHyNKTR0sI=;
+        fh=f9+qhsPN7MN1/PnCPTdOvtiI2RL78rKrxbXlUW17R9o=;
+        b=sMWrCpxRXHPVEQPQdZ9oBCmgsjPwVykIZ1r/2UczpodOj0sb4VYuxTapdHPaqibU0g
+         Ka8LuN7+HRrm92usOByggE+PssbdKmggyTEqB3y3b71+PloDTN8LlNO7ySWWjnC+RAdc
+         lUwJyjVREwIwvxpB7ojn2sjXSED0RxNZg1kPox7qF1MuDtDeLoEOnBgafx7QCPSkubaQ
+         fpqx6IsrX1eOF3wJaR/8MxeSPKoZaNHAsG9MCOOFJYmKU5Fo8CC8fhxfn4gRbmbiTNY9
+         lm70NKbOBEbSjpBl/jmAuimiGZEizAwnBhPj4SAKQu3HBqwhfj1exfdcm6wF/m4SpVZ7
+         wDwA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795894751; x=1796499551; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795895734; x=1796500534; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MiLNTPafO+Ri39QAI1MwZxgKjwX5Q0RvJHEGDGV3xeQ=;
-        b=mdgXg9snMaIxQJuEcg9WiQgJOgbDYS7UjzTJ2lWAfBNTQ8Eqk3UvOWB13J2NLo0zIm
-         wcpW1VoTWBwF4f6O85CTdMqOsADTQivHnCpAndqjGiKqaGAg/E9RW9nIukW+oGuFD3QR
-         PTr2BiLLbC5nApbDjwVclevnQaIP9iJQqTQw2P3Xslmq5BPMXdXxfsySvt0SMDfcUIWR
-         VXYgquA2AJC+YNV7v2YiMbRVKlxLoN571+LfA7CYvMmRXYRghu9H12KTBJzo5QQlaAcX
-         wG+GQmPdBWLpYsu5i9hIDJnH3Mu3FX4mPIerIyLCFxMIhaAm4PeAL/UCP3+jPk8gsNtJ
-         DiXw==
+        bh=9yZL9zlWbIIej5dUaCuZfkva69/9Z6bngmHyNKTR0sI=;
+        b=jbwjleoWllUVJc7xYDCM5Ek2sWq0gNUwTxV4VPg8WwCKd+AA+SzTZNpRpH+zlxh+HB
+         oTySeaEqG7RrZYC67sSsP2VkqEbPD08G3EmAFzb5xxarjt6ZAswIKY9wKL2lf2Mb5mNE
+         6ZfvrxrwpjJx9kshfzx2K2FwCWxrOXujTvFaz2sPMbZltzhp44uYoPAVEERM+fO9d4KH
+         rNvjlev9t/vWJDZvCiKyjgZ0VaEsmrL8egC6rIZdi7CI3zthtsBMXloWGveNJecSyill
+         NekTPbps6fJcwKG3Z2rGwgiUXIS37UdDyfEzggLxa8DJHLyiEyFwtdpOdjIzvqIMenF+
+         1dgw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795894751; x=1796499551;
+        d=1e100.net; s=20260707; t=1795895734; x=1796500534;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=MiLNTPafO+Ri39QAI1MwZxgKjwX5Q0RvJHEGDGV3xeQ=;
-        b=O/RyzTDlFD/2x3MCd2KijI5bKhBby4VI9Asx+TH79qNwdYrWGAFA9fbdw6dbDZXmj9
-         uNETvQBkkruZREuW3l4duAW/ejOW2T7jHL6YLplMNxrW/Sy2xZJsrk5iltN+ljsPZnQ0
-         K9HqG2skR3mgeQHmGjsrsJDY7lcUs/EtsU7hmkA8WiDP9YIdkyi3Q5WHehjE524x4ivD
-         hTYzMqwEKXOzvmYzh7UksHioWNC1M2AJut+ADdWR2H2UZSsa9DU1ImR1sD9mzKaVANPT
-         jb8Ke6XKt/A7HG7WH8p8wCrj9RodecnxIqGzs9uHVNEi9IaY1DuYJ1ayYiA7YQDM7xN6
-         +JFw==
-X-Forwarded-Encrypted: i=1; AL+hErFo+5v/Dmij4x/DAzAcy4JwE1QETUU4cHn3N7fsqsAXbs651CUN7XSJfLtcwSKoKNXoFIaAl8iPju2lxw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8upRKK1wYnkvseMbvYzSvHR+LP79FOWqeu+BJULMUbolgbrLJc
-	Y5lSqncBCuJhZCDxr9ZZbaNTtxbPLtkA6ZNct8skljF/DRMutjMEBtmU9L7zzJSj25xXzDkkQZG
-	CMnRBilfs4H2MtLe5bk6UpIv7it5nS3k=
-X-Gm-Gg: AZFdTZcQqzAniEqlRTjYb3fv1eOY89tP1Pfpyuiv0IwnIVY1tG/WvCxCFNaUT10Iyvg
-	ZKnOw52NGlSLiTfj28yycl6Hp5z8DYG0WiLEK2ecGRMhw1zdzsMphMUnOJliLjb2YWyfZknWA2r
-	dPW+yuDGGHSs44HOjkSvZ5v3LbwdLtKis9PDuhyPGYG/l+I62u0afHYcPaAHnudcO8/aTQcPUZH
-	hNwLW9yhY1pP9KEQPbtt0qSHEatxc3we+576YCErAN8hyiZxyE9lS/mvAvWGb8I7A1MKoIsS/a/
-	MU6wD6Tu7jIzLpc8aw48yd79SwUYvesdIoqQMjB3Y+2ZLVFDGGJtk21y2oOlnffJ0xT4e16M6gw
-	0UcV4bSGwF59neRZRtAXgRw63hJVnLwVno5Q=
-X-Received: by 2002:a05:622a:c15:b0:532:af50:8d7d with SMTP id
- d75a77b69052e-55d769f2c23mr575112971cf.33.1795894751241; Sat, 28 Nov 2026
- 11:39:11 -0800 (PST)
+        bh=9yZL9zlWbIIej5dUaCuZfkva69/9Z6bngmHyNKTR0sI=;
+        b=1YHFjEzX4v6CBpJfJN8SudYfT6oYNB8ZBxN7JYApx0LsmvWL3RqFrfyGMSyUqdasoO
+         y3aa38Gpg6YmNNCI3/pMvCsWBdiV19B/GtrktHwYtez1aRIZwpt1MwV4J9geKvarB/l5
+         zy6JSfuHfNgcQcSWq11wuCBdUuncnpfq2BEH0vT/pbKclq8ZpktdSIeE2YbWSXCM14Vy
+         NBxBe59sWBFUAMFlP/bbCrbiA3Rl7kVqBH0ONmXHAwFSX94q9PX13cWy7tygCrWGoyzi
+         irWOPlUkMSIhkCnHCC8TvF6wc5O8BHyxN6370/p9pNItQEBKbwhOHfHOQSTADLdf5aFq
+         VFrA==
+X-Forwarded-Encrypted: i=1; AL+hErFSmiqptiL9VtRaQJ2O2g1mvafEXOK6iCG/3xOl9u4zt3BVtER8zb77cb8JFLZwotVIWurfd+Ve7I8vWg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Usm5oHQtRx/ti/M/shsm5lEKGKKRab/5oHX1Xr4rUsrK1fei7
+	ZouS2yXQskSs/shj3EFptCyUq80/45fvPljRFfYJrfjtOWNqMFR7QOgCeMWhNq5wZsXdhGzqpHU
+	gNVUdUCqQJwsgTtRmRq+ABSUx9hG5HWM=
+X-Gm-Gg: AZFdTZdKOaIX7vnJVIhhuq+RRW/RcIGQjVVNI7f3HwCGHjHCjNJY2nU23RAZt3EA7IW
+	dou5G76KjA6NP9Ql8qkCgSFnEMVFSGGYdXqIb6DzvbJeULuPPhEDk76wJQCjMK0LAWeo43Zu++b
+	VvGPmm16UGYKlh2+M7CSJ3k6tdlO6uvLtloxZRXQWrXBAswFIc7fqQeg++UOoNdoog9gNlW6/cq
+	3dnqiZvH+FHCh6WkrO25d70247pXDtuVZNgeb8ue39XtsaiC7D3BFxq2CsS/gRiCZYQM40D105H
+	qBoI0v6fuu1wLrxLo4MhQvaMFKf5SM0UpC3wG6LFN+i5wiN+UQbTT/eEi+yIOmjftkKQA936htc
+	SWW03g0CtwRJngannvsVInK6+fweSmAI9Yznbf7XJMpLhZLvxZrnlJD9p+/1YG2QoP88Fs11+Om
+	HBpR/crBa5Qfs12nJuLZ9jBNXYVA==
+X-Received: by 2002:a05:6214:3014:b0:920:ffbb:6e54 with SMTP id
+ 6a1803df08f44-92134b04699mr545080276d6.24.1795895734408; Sat, 28 Nov 2026
+ 11:55:34 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -103,802 +104,756 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127134507.125513-1-hikmahgumelar@gmail.com>
- <20261127134507.125513-4-hikmahgumelar@gmail.com> <awnF3Zbid3lzBC0a@kekkonen.localdomain>
- <CADA=zOO+0mkpXK7Vae2XR+_2y7GfO1+dnO_rqj4c6cQXWTTWrg@mail.gmail.com>
-In-Reply-To: <CADA=zOO+0mkpXK7Vae2XR+_2y7GfO1+dnO_rqj4c6cQXWTTWrg@mail.gmail.com>
-From: Hikmah Gumelar <hikmahgumelar@gmail.com>
-Date: Sun, 29 Nov 2026 02:38:58 +0700
-X-Gm-Features: Aa3M54qCI1QkdoHw9oj4khTM6yNYerTCF9NJtm9HHEUE_T0AMsOn8RjgtEhkpHA
-Message-ID: <CADA=zONZo4RKz-0ZyFt31ibJAXy0=xSVb98zLua9RpL6-P4=rw@mail.gmail.com>
-Subject: Re: [PATCH v5 3/7] media: i2c: add s5k5e8 image sensor driver
-To: Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-media@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
-	Abel Vesa <abelvesa@kernel.org>
+References: <20261122060309.105714-1-parmjotsinghrobot@gmail.com>
+ <20261122060309.105714-3-parmjotsinghrobot@gmail.com> <CANiDSCuE=WOpDFqVtM2wXue5TDqvQgg6OeHZXfv_Bvzf2QmCDw@mail.gmail.com>
+ <20261123103940.GA3010398@killaraus.ideasonboard.com>
+In-Reply-To: <20261123103940.GA3010398@killaraus.ideasonboard.com>
+From: Parmjot Singh <parmjotsinghrobot@gmail.com>
+Date: Sun, 29 Nov 2026 08:55:20 +1300
+X-Gm-Features: Aa3M54oCIWGkwbE5ImfEqou7SMgZ9OCpcpDHe2Xqq2-WtLvq_0h4Zq9AEy4lHGo
+Message-ID: <CADdaOrYxdYVhDRa0uUifXWqK1nF2TqN+KijodRgr1Gp6KmYp_Q@mail.gmail.com>
+Subject: Re: [PATCH 2/2] media: uvcvideo: delay HP True Vision 5MP isochronous start
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: Ricardo Ribalda <ribalda@chromium.org>, linux-media@vger.kernel.org, hansg@kernel.org, 
+	mchehab@kernel.org, linux-kernel@vger.kernel.org
+Content-Type: multipart/mixed; boundary="0000000000004db5bc06615b8fa0"
+
+--0000000000004db5bc06615b8fa0
 Content-Type: text/plain; charset="UTF-8"
 
-Hi Sakari,
+Hi Ricardo and Laurent,
 
-Just a quick status update regarding this series:
-I now have a physical Xiaomi Mi A1 (tissot, qcom-msm8953) device set up and
-booting on v7.4.0-rc1 with the display, touchscreen, Wi-Fi, and cellular
-modem up and running for live hardware testing:
-$ cat /proc/device-tree/model; echo ""; uname -a
-Xiaomi Mi A1
-Linux maple-box 7.4.0-rc1-msm8953+ #4 SMP PREEMPT Sat Nov 28 22:42:18
-WIB 2026 aarch64 GNU/Linux
 
-Photo of the device running v7.4.0-rc1:
-https://wiki.nura.eco/wiki/File:7.4.0-rc.jpg
+Sorry for the late reply, I've been at work.
 
-I am currently validating and debugging the camera pipeline (CAMSS, OV12A10,
-and S5K5E8) directly on this hardware to ensure everything works properly
-and addresses the previous review feedback before sending out the next
-revision of the patch series.
+The camera is the built-in camera on an HP ENVY x360 15-ew0xxx. It
+runs at USB high speed (480 Mb/s). I've attached the full lsusb -v
+output as descriptor.txt, as requested.
 
-Thanks for your patience and feedback.
+I matched interface 0 to limit the delay to the color function. The
+delay helped color in the earlier test, while IR still disconnected
+before its first isochronous URB. On stock Arch 7.3.5 with driver
+defaults, color capture passed in all three tested modes after a fresh
+USB enumeration. A separate reprobe also returned valid
+`GET_DEF(PROBE)` indices for both functions.
 
-Best regards,
-Hikmah gumelar
+Could you please hold both patches for now? I haven't established the
+cause of the earlier disconnect, and I'll follow up if either issue
+recurs.
 
-Pada Sab, 28 Nov 2026 pukul 01.47 Hikmah Gumelar
-<hikmahgumelar@gmail.com> menulis:
+
+Thanks,
+Parmjot
+
+
+On Mon, 23 Nov 2026 at 23:39, Laurent Pinchart
+<laurent.pinchart@ideasonboard.com> wrote:
 >
-> Hi Sakari,
->
-> Thanks for the review and feedback. Right now I am prioritizing the
-> camera sensor drivers (s5k5e8 and ov12a10) first, with separate patch
-> series for s5k5e8, ov12a10, and the MSM8953/tissot changes.
->
-> I will update the patches based on your review feedback on s5k5e8
-> (which applies to ov12a10 as well). While I have had the camera path
-> running on 7.1.3, I am upgrading my tissot (Mi A1) hardware test
-> kernel to the 7.4.0-rc series so I can validate the updated drivers on
-> device before sending the next patch series.
->
-> I will submit the updated patch series once these changes are in place
-> and tested on hardware.
->
-> Best regards,
-> Hikmah Gumelar
->
-> Pada Sab, 28 Nov 2026 pukul 01.03 Sakari Ailus
-> <sakari.ailus@linux.intel.com> menulis:
+> On Mon, Nov 23, 2026 at 11:30:28AM +0100, Ricardo Ribalda wrote:
+> > Hi Parmjot
 > >
-> > Hi Hikmar,
+> > Could you provide the whole USB descriptor of the device
+> > lsusb -v -d 04f2:b767
 > >
-> > A few comments below, they probably apply to the other driver as well.
+> > Is it a internal camera (it looks so based on the name) if it is not,
+> > could you try connecting it to USB2 hub?
 > >
-> > On Fri, Nov 27, 2026 at 08:45:03PM +0700, Hikmah Gumelar wrote:
-> > > Add V4L2 subdev driver for the Samsung S5K5E8 5-megapixel MIPI CSI-2
+> > On Sun, 22 Nov 2026 at 07:05, Parmjot Singh <parmjotsinghrobot@gmail.com> wrote:
 > > >
-> >
-> > This is an odd place for a new paragraph.
-> >
-> > > CMOS image sensor supporting 2592x1944 10-bit Bayer output.
+> > > The HP True Vision 5MP Camera (04f2:b767, revision 0.05) accepts
+> > > COMMIT and SET_INTERFACE, then may disconnect shortly after starting
+> > > isochronous transfers. A 350 ms pause between SET_INTERFACE and the
+> > > first video URB allowed color streaming in MJPEG and YUYV modes.
 > > >
-> > > Signed-off-by: Hikmah Gumelar <hikmahgumelar@gmail.com>
+> > > Add a per-device isochronous startup delay and apply it to the color
+> > > interface.
+> > >
+> > > On Arch Linux 7.2.14, FFmpeg decoded 90 frames each in 720p MJPEG,
+> > > 640x480 YUYV and 2592x1944 MJPEG, plus 300 frames after a 720p
+> > > restart. The infrared stream still disconnected during the delay
+> > > experiment, before the first video URB was submitted.
+> > >
+> > > OpenAI Codex (GPT-6.2 Sol) helped design and analyze the USB timing
+> > > experiment and write the driver change.
+> > >
+> > > Signed-off-by: Parmjot Singh <parmjotsinghrobot@gmail.com>
+> > >
 > > > ---
-> > >  MAINTAINERS                |   7 +
-> > >  drivers/media/i2c/Kconfig  |  10 +
-> > >  drivers/media/i2c/Makefile |   1 +
-> > >  drivers/media/i2c/s5k5e8.c | 567 +++++++++++++++++++++++++++++++++++++
-> > >  4 files changed, 585 insertions(+)
-> > >  create mode 100644 drivers/media/i2c/s5k5e8.c
+> > >  drivers/media/usb/uvc/uvc_driver.c | 14 ++++++++++++++
+> > >  drivers/media/usb/uvc/uvc_video.c  |  4 ++++
+> > >  drivers/media/usb/uvc/uvcvideo.h   |  1 +
+> > >  3 files changed, 19 insertions(+)
 > > >
-> > > diff --git a/MAINTAINERS b/MAINTAINERS
-> > > index f72ce07a4e38..2ac245d4ad7c 100644
-> > > --- a/MAINTAINERS
-> > > +++ b/MAINTAINERS
-> > > @@ -25007,6 +25007,13 @@ T:   git git://linuxtv.org/media_tree.git
-> > >  F:   Documentation/devicetree/bindings/media/i2c/samsung,s5k3m5.yaml
-> > >  F:   drivers/media/i2c/s5k3m5.c
+> > > diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
+> > > index 99c28991b..cfc626a15 100644
+> > > --- a/drivers/media/usb/uvc/uvc_driver.c
+> > > +++ b/drivers/media/usb/uvc/uvc_driver.c
+> > > @@ -2754,6 +2754,20 @@ static const struct usb_device_id uvc_ids[] = {
+> > >           .bInterfaceSubClass   = 1,
+> > >           .bInterfaceProtocol   = 0,
+> > >           .driver_info          = UVC_INFO_QUIRK(UVC_QUIRK_RESTRICT_FRAME_RATE) },
+> > > +       /* HP True Vision 5MP Camera (color) */
+> > > +       { .match_flags          = USB_DEVICE_ID_MATCH_DEVICE
+> > > +                               | USB_DEVICE_ID_MATCH_INT_INFO
+> > > +                               | USB_DEVICE_ID_MATCH_INT_NUMBER,
+> >
+> > Why dont you add this to the previous quirk instead of adding a new fied?
+> >
+> > We usually do not need to match int number.
+> >
+> > > +         .idVendor             = 0x04f2,
+> > > +         .idProduct            = 0xb767,
+> > > +         .bInterfaceClass      = USB_CLASS_VIDEO,
+> > > +         .bInterfaceSubClass   = 1,
+> > > +         .bInterfaceProtocol   = UVC_PC_PROTOCOL_15,
+> > > +         .bInterfaceNumber     = 0,
+> > > +         .driver_info          = (kernel_ulong_t)&(const struct uvc_device_info){
+> > > +               .quirks = UVC_QUIRK_PROBE_DEF,
+> > > +               .isoc_start_delay_ms = 350,
+> > > +         } },
+> > >         /* HP True Vision 5MP Camera */
+> > >         { .match_flags          = USB_DEVICE_ID_MATCH_DEVICE
+> > >                                 | USB_DEVICE_ID_MATCH_INT_INFO,
+> > > diff --git a/drivers/media/usb/uvc/uvc_video.c b/drivers/media/usb/uvc/uvc_video.c
+> > > index a92a986ab..e20330998 100644
+> > > --- a/drivers/media/usb/uvc/uvc_video.c
+> > > +++ b/drivers/media/usb/uvc/uvc_video.c
+> > > @@ -6,6 +6,7 @@
+> > >   *          Laurent Pinchart (laurent.pinchart@ideasonboard.com)
+> > >   */
 > > >
-> > > +SAMSUNG S5K5E8 CAMERA SENSOR DRIVER
-> > > +M:   Hikmah Gumelar <hikmahgumelar@gmail.com>
-> > > +L:   linux-media@vger.kernel.org
-> > > +S:   Maintained
-> > > +F:   Documentation/devicetree/bindings/media/i2c/samsung,s5k5e8.yaml
-> > > +F:   drivers/media/i2c/s5k5e8.c
-> > > +
-> > >  SAMSUNG S5K5BAF CAMERA DRIVER
-> > >  M:   Sylwester Nawrocki <s.nawrocki@samsung.com>
-> > >  M:   Andrzej Hajda <andrzej.hajda@intel.com>
-> > > diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
-> > > index 162b8ea02601..4c622e5eef73 100644
-> > > --- a/drivers/media/i2c/Kconfig
-> > > +++ b/drivers/media/i2c/Kconfig
-> > > @@ -879,6 +879,16 @@ config VIDEO_S5K3M5
-> > >         To compile this driver as a module, choose M here: the
-> > >         module will be called s5k3m5.
-> > >
-> > > +config VIDEO_S5K5E8
-> > > +     tristate "Samsung S5K5E8 sensor support"
-> > > +     select V4L2_CCI_I2C
-> > > +     help
-> > > +       This is a Video4Linux2 sensor-level driver for the Samsung
-> > > +       S5K5E8 5MP camera.
-> > > +
-> > > +       To compile this driver as a module, choose M here: the
-> > > +       module will be called s5k5e8.
-> > > +
-> > >  config VIDEO_S5K5BAF
-> > >       tristate "Samsung S5K5BAF sensor support"
-> > >       help
-> > > diff --git a/drivers/media/i2c/Makefile b/drivers/media/i2c/Makefile
-> > > index a750942e9c62..bdcb8f34aca3 100644
-> > > --- a/drivers/media/i2c/Makefile
-> > > +++ b/drivers/media/i2c/Makefile
-> > > @@ -136,6 +136,7 @@ obj-$(CONFIG_VIDEO_RDACM21) += rdacm21.o
-> > >  obj-$(CONFIG_VIDEO_RJ54N1) += rj54n1cb0c.o
-> > >  obj-$(CONFIG_VIDEO_S5C73M3) += s5c73m3/
-> > >  obj-$(CONFIG_VIDEO_S5K3M5) += s5k3m5.o
-> > > +obj-$(CONFIG_VIDEO_S5K5E8) += s5k5e8.o
-> > >  obj-$(CONFIG_VIDEO_S5K5BAF) += s5k5baf.o
-> > >  obj-$(CONFIG_VIDEO_S5K6A3) += s5k6a3.o
-> > >  obj-$(CONFIG_VIDEO_S5KJN1) += s5kjn1.o
-> > > diff --git a/drivers/media/i2c/s5k5e8.c b/drivers/media/i2c/s5k5e8.c
-> > > new file mode 100644
-> > > index 000000000000..d25b978d7eda
-> > > --- /dev/null
-> > > +++ b/drivers/media/i2c/s5k5e8.c
-> > > @@ -0,0 +1,567 @@
-> > > +// SPDX-License-Identifier: GPL-2.0
-> > > +#include <linux/clk.h>
 > > > +#include <linux/delay.h>
-> > > +#include <linux/gpio/consumer.h>
-> > > +#include <linux/i2c.h>
-> > > +#include <linux/module.h>
-> > > +#include <linux/pm_runtime.h>
-> > > +#include <linux/regulator/consumer.h>
-> > > +#include <linux/unaligned.h>
-> > > +#include <media/v4l2-ctrls.h>
-> > > +#include <media/v4l2-device.h>
-> > > +#include <media/v4l2-fwnode.h>
-> > > +
-> > > +#define S5K5E8_CHIP_ID_REG           0x0000
-> > > +#define S5K5E8_CHIP_ID                       0x5e80
-> > > +#define S5K5E8_REG_MODE_SELECT               0x0100
-> > > +#define S5K5E8_MODE_STANDBY          0x00
-> > > +#define S5K5E8_REG_VTS                       0x0340
-> > > +#define S5K5E8_REG_EXPOSURE          0x0202
-> > > +#define S5K5E8_REG_ANALOG_GAIN               0x0204
-> > > +#define S5K5E8_REG_TEST_PATTERN              0x0600
-> > > +#define S5K5E8_XVCLK_FREQ            24000000
-> > > +#define S5K5E8_LINK_FREQ_418MHZ              418000000ULL
-> > > +#define S5K5E8_PIXEL_RATE            167200000ULL
-> > > +
-> > > +struct s5k5e8_reg {
-> > > +     u16 address;
-> > > +     u8 val;
-> > > +};
-> > > +
-> > > +struct s5k5e8_mode {
-> > > +     u32 width, height, hts_def, num_regs;
-> > > +     const struct s5k5e8_reg *regs;
-> > > +};
-> > > +
-> > > +static const char * const s5k5e8_supply_names[] = { "avdd", "dvdd", "dovdd" };
-> > > +#define S5K5E8_NUM_SUPPLIES ARRAY_SIZE(s5k5e8_supply_names)
-> >
-> > Please just use ARRAY_SIZE() where you need it.
-> >
-> > > +
-> > > +/* Register initialization tables derived from Xiaomi Mi A1 vendor configuration */
-> > > +static const struct s5k5e8_reg s5k5e8_common_regs[] = {
-> > > +     { 0x0100, 0x00 }, { 0x3906, 0x7e }, { 0x3c01, 0x0f }, { 0x3c14, 0x00 },
-> > > +     { 0x3235, 0x08 }, { 0x3063, 0x2e }, { 0x307a, 0x10 }, { 0x307b, 0x0e },
-> > > +     { 0x3079, 0x20 }, { 0x3070, 0x05 }, { 0x3067, 0x06 }, { 0x3071, 0x62 },
-> > > +     { 0x3072, 0x16 }, { 0x3203, 0x43 }, { 0x3205, 0x43 }, { 0x320b, 0x42 },
-> > > +     { 0x3007, 0x00 }, { 0x3008, 0x14 }, { 0x3020, 0x58 }, { 0x300d, 0x34 },
-> > > +     { 0x300e, 0x17 }, { 0x3021, 0x02 }, { 0x3010, 0x59 }, { 0x3002, 0x01 },
-> > > +     { 0x3005, 0x01 }, { 0x3008, 0x04 }, { 0x300f, 0x70 }, { 0x3010, 0x69 },
-> > > +     { 0x3017, 0x10 }, { 0x3019, 0x19 }, { 0x300c, 0x62 }, { 0x3064, 0x10 },
-> > > +     { 0x3c08, 0x0e }, { 0x3c09, 0x10 }, { 0x3c31, 0x0d }, { 0x3c32, 0xac },
-> >
-> > It'd be nice to have a human-readable macro name as many as possible of
-> > these registers. Some here are probably 16-bit (or larger) registers, too.
-> >
-> > > +};
-> > > +
-> > > +static const struct s5k5e8_reg s5k5e8_2592x1944_regs[] = {
-> > > +     { 0x0100, 0x00 }, { 0x0136, 0x18 }, { 0x0137, 0x00 }, { 0x0305, 0x06 },
-> > > +     { 0x0306, 0x18 }, { 0x0307, 0xa8 }, { 0x0308, 0x34 }, { 0x0309, 0x42 },
-> > > +     { 0x3c1f, 0x00 }, { 0x3c17, 0x00 }, { 0x3c0b, 0x04 }, { 0x3c1c, 0x47 },
-> > > +     { 0x3c1d, 0x15 }, { 0x3c14, 0x04 }, { 0x3c16, 0x00 }, { 0x0820, 0x03 },
-> > > +     { 0x0821, 0x44 }, { 0x0114, 0x01 }, { 0x0344, 0x00 }, { 0x0345, 0x08 },
-> > > +     { 0x0346, 0x00 }, { 0x0347, 0x08 }, { 0x0348, 0x0a }, { 0x0349, 0x27 },
-> > > +     { 0x034a, 0x07 }, { 0x034b, 0x9f }, { 0x034c, 0x0a }, { 0x034d, 0x20 },
-> > > +     { 0x034e, 0x07 }, { 0x034f, 0x98 }, { 0x0900, 0x00 }, { 0x0901, 0x00 },
-> > > +     { 0x0381, 0x01 }, { 0x0383, 0x01 }, { 0x0385, 0x01 }, { 0x0387, 0x01 },
-> > > +     { 0x0340, 0x07 }, { 0x0341, 0xb0 }, { 0x0342, 0x0b }, { 0x0343, 0x28 },
-> > > +     { 0x0200, 0x00 }, { 0x0201, 0x00 }, { 0x0202, 0x03 }, { 0x0203, 0xde },
-> > > +     { 0x3303, 0x02 }, { 0x3400, 0x00 }, { 0x323b, 0x02 }, { 0x3301, 0x00 },
-> > > +     { 0x3321, 0x04 }, { 0x3306, 0x00 }, { 0x3307, 0x08 }, { 0x3308, 0x0a },
-> > > +     { 0x3309, 0x27 }, { 0x330a, 0x01 }, { 0x330b, 0x01 }, { 0x330e, 0x00 },
-> > > +     { 0x330f, 0x08 }, { 0x3310, 0x07 }, { 0x3311, 0x9f }, { 0x3312, 0x01 },
-> > > +     { 0x3313, 0x01 },
-> > > +};
-> > > +
-> > > +static const struct s5k5e8_mode default_mode = {
-> > > +             .width = 2592, .height = 1944, .hts_def = 2856,
-> > > +                     .num_regs = ARRAY_SIZE(s5k5e8_2592x1944_regs),
-> > > +             .regs = s5k5e8_2592x1944_regs,
-> > > +     };
-> >
-> > Indentation could be improved above.
-> >
-> > > +
-> > > +static const s64 link_freq_menu_items[] = { S5K5E8_LINK_FREQ_418MHZ };
-> > > +
-> > > +struct s5k5e8 {
-> > > +     struct device *dev;
-> > > +     struct v4l2_subdev sd;
-> > > +     struct media_pad pad;
-> > > +     struct clk *xvclk;
-> > > +     struct gpio_desc *reset_gpio;
-> > > +     struct regulator_bulk_data supplies[S5K5E8_NUM_SUPPLIES];
-> > > +     struct v4l2_ctrl_handler ctrl_handler;
-> > > +     struct v4l2_ctrl *link_freq, *hblank, *exposure;
-> > > +     const struct s5k5e8_mode *cur_mode;
-> > > +     /* Serialize access to sensor registers and streaming state */
-> > > +     struct mutex mutex;
-> >
-> > Please rely on the sub-device state lock instead (same as control handler's
-> > lock); see e.g. imx219 for an example.
-> >
-> > > +     bool streaming;
-> > > +};
-> > > +
-> > > +static inline struct s5k5e8 *to_s5k5e8(struct v4l2_subdev *sd)
-> > > +{
-> > > +     return container_of(sd, struct s5k5e8, sd);
-> > > +}
-> > > +
-> > > +static int s5k5e8_read_reg(struct s5k5e8 *s5k5e8, u16 reg, u32 len, u32 *val)
-> > > +{
-> > > +     struct i2c_client *client = v4l2_get_subdevdata(&s5k5e8->sd);
-> > > +     struct i2c_msg msgs[2];
-> > > +     u8 addr_buf[2], data_buf[4] = { 0 };
-> > > +     int ret;
-> > > +
-> > > +     put_unaligned_be16(reg, addr_buf);
-> > > +     msgs[0].addr = client->addr;
-> > > +     msgs[0].flags = 0;
-> > > +     msgs[0].len = 2;
-> > > +     msgs[0].buf = addr_buf;
-> > > +     msgs[1].addr = client->addr;
-> > > +     msgs[1].flags = I2C_M_RD;
-> > > +     msgs[1].len = len;
-> > > +     msgs[1].buf = &data_buf[4 - len];
-> > > +     ret = i2c_transfer(client->adapter, msgs, 2);
-> > > +     if (ret != 2)
-> > > +             return ret < 0 ? ret : -EIO;
-> > > +     *val = get_unaligned_be32(data_buf);
-> > > +     return 0;
-> > > +}
-> > > +
-> > > +static int s5k5e8_write_reg(struct s5k5e8 *s5k5e8, u16 reg, u32 len, u32 val)
-> > > +{
-> > > +     struct i2c_client *client = v4l2_get_subdevdata(&s5k5e8->sd);
-> > > +     u8 buf[6];
-> > > +     int ret;
-> > > +
-> > > +     put_unaligned_be16(reg, buf);
-> > > +     put_unaligned_be32(val << (8 * (4 - len)), buf + 2);
-> > > +     ret = i2c_master_send(client, buf, len + 2);
-> > > +     return ret == len + 2 ? 0 : (ret < 0 ? ret : -EIO);
-> > > +}
-> > > +
-> > > +static int s5k5e8_write_regs(struct s5k5e8 *s5k5e8, const struct s5k5e8_reg *regs, u32 len)
-> > > +{
-> > > +     u32 i;
-> > > +     int ret;
-> > > +
-> > > +     for (i = 0; i < len; i++) {
-> > > +             ret = s5k5e8_write_reg(s5k5e8, regs[i].address, 1, regs[i].val);
-> > > +             if (ret)
-> > > +                     return ret;
-> > > +     }
-> > > +     return 0;
-> > > +}
-> > > +
-> > > +static int s5k5e8_power_on(struct device *dev)
-> > > +{
-> > > +     struct s5k5e8 *s5k5e8 = to_s5k5e8(dev_get_drvdata(dev));
-> > > +     int ret = regulator_bulk_enable(S5K5E8_NUM_SUPPLIES, s5k5e8->supplies);
-> > > +
-> > > +     if (ret)
-> > > +             return ret;
-> > > +     ret = clk_prepare_enable(s5k5e8->xvclk);
-> > > +     if (ret) {
-> > > +             regulator_bulk_disable(S5K5E8_NUM_SUPPLIES, s5k5e8->supplies);
-> > > +             return ret;
-> > > +     }
-> > > +     gpiod_set_value_cansleep(s5k5e8->reset_gpio, 1);
-> >
-> > Reset was already asserted here, wasn't it?
-> >
-> > > +     usleep_range(1000, 2000);
-> > > +     gpiod_set_value_cansleep(s5k5e8->reset_gpio, 0);
-> > > +     usleep_range(3000, 5000);
-> > > +     return 0;
-> > > +}
-> > > +
-> > > +static int s5k5e8_power_off(struct device *dev)
-> > > +{
-> > > +     struct s5k5e8 *s5k5e8 = to_s5k5e8(dev_get_drvdata(dev));
-> > > +
-> > > +     if (s5k5e8->reset_gpio)
-> >
-> > No need for such checks.
-> >
-> > > +             gpiod_set_value_cansleep(s5k5e8->reset_gpio, 1);
-> > > +     clk_disable_unprepare(s5k5e8->xvclk);
-> > > +     regulator_bulk_disable(S5K5E8_NUM_SUPPLIES, s5k5e8->supplies);
-> > > +     return 0;
-> > > +}
-> > > +
-> > > +static int s5k5e8_set_ctrl(struct v4l2_ctrl *ctrl)
-> > > +{
-> > > +     struct s5k5e8 *s5k5e8 = container_of(ctrl->handler, struct s5k5e8, ctrl_handler);
-> > > +     int ret = 0;
-> > > +
-> > > +     if (ctrl->id == V4L2_CID_VBLANK) {
-> > > +             s64 exp_max = s5k5e8->cur_mode->height + ctrl->val - 4;
-> > > +             s64 exp_def = min_t(s64, 1960, exp_max);
-> > > +
-> > > +             ret = __v4l2_ctrl_modify_range(s5k5e8->exposure, 4, exp_max, 1,
-> > > +                                            exp_def);
-> > > +             if (ret)
-> > > +                     return ret;
-> > > +     }
-> > > +
-> > > +     ret = pm_runtime_get_if_active(s5k5e8->dev);
-> > > +     if (ret <= 0)
-> >
-> > Just check for zero. I wonder where the above pattern came from; it's not
-> > the first driver I review today that had the same. No need to assign to ret
-> > either.
-> >
-> > > +             return 0;
-> > > +     switch (ctrl->id) {
-> > > +     case V4L2_CID_ANALOGUE_GAIN:
-> > > +             ret = s5k5e8_write_reg(s5k5e8, S5K5E8_REG_ANALOG_GAIN, 2, ctrl->val);
-> > > +     break;
-> > > +     case V4L2_CID_EXPOSURE:
-> > > +             ret = s5k5e8_write_reg(s5k5e8, S5K5E8_REG_EXPOSURE, 2, ctrl->val);
-> > > +     break;
-> > > +     case V4L2_CID_VBLANK:
-> > > +             ret = s5k5e8_write_reg(s5k5e8, S5K5E8_REG_VTS, 2,
-> > > +                                    s5k5e8->cur_mode->height + ctrl->val);
-> > > +     break;
-> > > +     case V4L2_CID_TEST_PATTERN:
-> > > +             ret = s5k5e8_write_reg(s5k5e8, S5K5E8_REG_TEST_PATTERN, 2, ctrl->val);
-> > > +     break;
-> >
-> > You could also make default case set ret to -EINVAL and unassign ret in
-> > declaration.
-> >
-> >
-> > > +     }
-> > > +     pm_runtime_put(s5k5e8->dev);
-> > > +     return ret;
-> > > +}
-> > > +
-> > > +static const struct v4l2_ctrl_ops s5k5e8_ctrl_ops = { .s_ctrl = s5k5e8_set_ctrl };
-> > > +static const char * const s5k5e8_test_pattern_menu[] = {
-> > > +     "Disabled",
-> > > +     "Solid Color",
-> > > +     "100% Color Bars",
-> > > +     "Fade to Grey",
-> > > +     "PN9",
-> > > +};
-> > > +
-> > > +static int s5k5e8_init_controls(struct s5k5e8 *s5k5e8)
-> > > +{
-> > > +     struct v4l2_fwnode_device_properties props;
-> > > +     struct v4l2_ctrl_handler *hdl = &s5k5e8->ctrl_handler;
-> > > +     s64 hblank = s5k5e8->cur_mode->hts_def - s5k5e8->cur_mode->width;
-> > > +     int ret = v4l2_ctrl_handler_init(hdl, 8);
-> >
-> > Please don't assign in declaration if you need to validate the result.
-> >
-> > > +
-> > > +     if (ret)
-> > > +             return ret;
-> > > +     hdl->lock = &s5k5e8->mutex;
-> >
-> > Please don't.
-> >
-> > > +     s5k5e8->link_freq = v4l2_ctrl_new_int_menu(hdl, &s5k5e8_ctrl_ops, V4L2_CID_LINK_FREQ,
-> > > +                                                0, 0, link_freq_menu_items);
-> > > +     if (s5k5e8->link_freq)
-> > > +             s5k5e8->link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
-> >
-> > See e.g. ov05c10 driver for an example on initialising controls.
-> >
-> > > +     v4l2_ctrl_new_std(hdl, &s5k5e8_ctrl_ops, V4L2_CID_PIXEL_RATE,
-> > > +                       S5K5E8_PIXEL_RATE, S5K5E8_PIXEL_RATE, 1, S5K5E8_PIXEL_RATE);
-> > > +     v4l2_ctrl_new_std(hdl, &s5k5e8_ctrl_ops, V4L2_CID_VBLANK, 24,
-> > > +                       0x7fff - s5k5e8->cur_mode->height, 1, 24);
-> > > +     s5k5e8->hblank = v4l2_ctrl_new_std(hdl, &s5k5e8_ctrl_ops, V4L2_CID_HBLANK, hblank,
-> > > +                                        hblank, 1, hblank);
-> > > +     if (s5k5e8->hblank)
-> > > +             s5k5e8->hblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
-> > > +     v4l2_ctrl_new_std(hdl, &s5k5e8_ctrl_ops, V4L2_CID_ANALOGUE_GAIN, 0x20, 0x200, 1, 0x60);
-> > > +     s5k5e8->exposure = v4l2_ctrl_new_std(hdl, &s5k5e8_ctrl_ops, V4L2_CID_EXPOSURE, 4, 1964,
-> > > +                                          1, 1960);
-> > > +     v4l2_ctrl_new_std_menu_items(hdl, &s5k5e8_ctrl_ops, V4L2_CID_TEST_PATTERN, 4, 0, 0,
-> > > +                                  s5k5e8_test_pattern_menu);
-> > > +     if (hdl->error) {
-> > > +             ret = hdl->error;
-> > > +             goto err;
-> > > +     }
-> > > +     ret = v4l2_fwnode_device_parse(s5k5e8->dev, &props);
-> > > +     if (ret)
-> > > +             goto err;
-> > > +     ret = v4l2_ctrl_new_fwnode_properties(hdl, &s5k5e8_ctrl_ops, &props);
-> > > +     if (ret)
-> > > +             goto err;
-> > > +     s5k5e8->sd.ctrl_handler = hdl;
-> > > +     return 0;
-> > > +err:
-> > > +     v4l2_ctrl_handler_free(hdl);
-> > > +     return ret;
-> > > +}
-> > > +
-> > > +static void s5k5e8_update_pad_format(const struct s5k5e8_mode *mode,
-> > > +                                  struct v4l2_mbus_framefmt *fmt)
-> > > +{
-> > > +     fmt->width = mode->width;
-> > > +     fmt->height = mode->height;
-> > > +     fmt->code = MEDIA_BUS_FMT_SGRBG10_1X10;
-> > > +     fmt->field = V4L2_FIELD_NONE;
-> > > +     fmt->colorspace = V4L2_COLORSPACE_SRGB;
-> > > +     fmt->ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(fmt->colorspace);
-> > > +     fmt->quantization = V4L2_MAP_QUANTIZATION_DEFAULT(true, fmt->colorspace,
-> > > +                                                       fmt->ycbcr_enc);
-> > > +     fmt->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(fmt->colorspace);
-> > > +}
-> > > +
-> > > +static int s5k5e8_set_format(struct v4l2_subdev *sd,
-> > > +                          const struct v4l2_subdev_client_info *ci,
-> > > +                          struct v4l2_subdev_state *sd_state,
-> > > +                          struct v4l2_subdev_format *fmt)
-> > > +{
-> > > +     struct s5k5e8 *s5k5e8 = to_s5k5e8(sd);
-> > > +
-> > > +     if (fmt->which == V4L2_SUBDEV_FORMAT_ACTIVE && s5k5e8->streaming)
-> >
-> > You can use media_entity_is_streaming() I think.
-> >
-> > > +             return -EBUSY;
-> > > +
-> > > +     s5k5e8_update_pad_format(&default_mode, &fmt->format);
-> > > +     *v4l2_subdev_state_get_format(sd_state, fmt->pad) = fmt->format;
-> > > +     if (fmt->which == V4L2_SUBDEV_FORMAT_ACTIVE)
-> > > +             s5k5e8->cur_mode = &default_mode;
-> > > +
-> > > +     return 0;
-> > > +}
-> > > +
-> > > +static int s5k5e8_enum_mbus_code(struct v4l2_subdev *sd, struct v4l2_subdev_state *sd_state,
-> > > +                              struct v4l2_subdev_mbus_code_enum *code)
-> > > +{
-> > > +     if (code->index > 0)
-> > > +             return -EINVAL;
-> > > +     code->code = MEDIA_BUS_FMT_SGRBG10_1X10;
-> > > +     return 0;
-> > > +}
-> > > +
-> > > +static int s5k5e8_enum_frame_size(struct v4l2_subdev *sd, struct v4l2_subdev_state *sd_state,
-> > > +                               struct v4l2_subdev_frame_size_enum *fse)
-> > > +{
-> > > +     if (fse->index > 0 ||
-> > > +         fse->code != MEDIA_BUS_FMT_SGRBG10_1X10)
-> > > +             return -EINVAL;
-> > > +     fse->min_width = default_mode.width;
-> > > +     fse->max_width = default_mode.width;
-> > > +     fse->min_height = default_mode.height;
-> > > +     fse->max_height = default_mode.height;
-> > > +     return 0;
-> > > +}
-> > > +
-> > > +static int s5k5e8_set_stream(struct v4l2_subdev *sd, int enable)
-> > > +{
-> > > +     struct s5k5e8 *s5k5e8 = to_s5k5e8(sd);
-> > > +     int ret = 0;
-> > > +
-> >
-> > Instead, implement enable_streams and disable_streams pad ops.
-> >
-> > > +     mutex_lock(&s5k5e8->mutex);
-> > > +     if (s5k5e8->streaming == enable) {
-> > > +             mutex_unlock(&s5k5e8->mutex);
-> > > +             return 0;
-> > > +     }
-> > > +     if (enable) {
-> > > +             ret = pm_runtime_resume_and_get(s5k5e8->dev);
-> > > +             if (ret < 0)
-> > > +                     goto out;
-> > > +             ret = s5k5e8_write_regs(s5k5e8, s5k5e8_common_regs,
-> > > +                                     ARRAY_SIZE(s5k5e8_common_regs));
-> > > +             if (!ret)
-> > > +                     ret = s5k5e8_write_regs(s5k5e8, s5k5e8->cur_mode->regs,
-> > > +                                             s5k5e8->cur_mode->num_regs);
-> > > +             if (!ret)
-> > > +                     ret = __v4l2_ctrl_handler_setup(s5k5e8->sd.ctrl_handler);
-> > > +             if (!ret) {
-> > > +                     static const struct s5k5e8_reg stream_on_regs[] = {
-> > > +                             { 0x3c16, 0x00 },
-> > > +                             { 0x3c0d, 0x04 },
-> > > +                             { 0x0100, 0x01 },
-> > > +                             { 0x3c22, 0x00 },
-> > > +                             { 0x3c22, 0x00 },
-> > > +                             { 0x3c0d, 0x00 },
-> > > +                     };
-> > > +                     msleep(80);
-> > > +                     ret = s5k5e8_write_regs(s5k5e8, stream_on_regs,
-> > > +                                             ARRAY_SIZE(stream_on_regs));
-> > > +             }
-> > > +             if (ret) {
-> > > +                     pm_runtime_put(s5k5e8->dev);
-> > > +                     goto out;
-> > > +             }
-> > > +     } else {
-> > > +             s5k5e8_write_reg(s5k5e8, S5K5E8_REG_MODE_SELECT, 1, S5K5E8_MODE_STANDBY);
-> > > +             pm_runtime_put(s5k5e8->dev);
-> > > +     }
-> > > +     s5k5e8->streaming = enable;
-> > > +out:
-> > > +     mutex_unlock(&s5k5e8->mutex);
-> > > +     return ret;
-> > > +}
-> > > +
-> > > +static int s5k5e8_init_state(struct v4l2_subdev *sd,
-> > > +                          struct v4l2_subdev_state *sd_state)
-> > > +{
-> > > +     s5k5e8_update_pad_format(&default_mode,
-> > > +                              v4l2_subdev_state_get_format(sd_state, 0));
-> > > +     return 0;
-> > > +}
-> > > +
-> > > +static const struct v4l2_subdev_video_ops s5k5e8_video_ops = { .s_stream = s5k5e8_set_stream };
-> > > +
-> > > +static int s5k5e8_get_selection(struct v4l2_subdev *sd, const struct v4l2_subdev_client_info *ci,
-> > > +                             struct v4l2_subdev_state *sd_state,
-> > > +                             struct v4l2_subdev_selection *sel)
-> > > +{
-> > > +     switch (sel->target) {
-> > > +     case V4L2_SEL_TGT_CROP:
-> > > +     case V4L2_SEL_TGT_CROP_DEFAULT:
-> > > +     case V4L2_SEL_TGT_CROP_BOUNDS:
-> > > +     case V4L2_SEL_TGT_NATIVE_SIZE:
-> > > +             sel->r.left = 0;
-> > > +             sel->r.top = 0;
-> > > +             sel->r.width = 2592;
-> > > +             sel->r.height = 1944;
-> >
-> > Are you sure? It is uncommon the entire pixel array is readable.
-> >
-> > > +             return 0;
-> > > +     default:
-> > > +             return -EINVAL;
-> > > +     }
-> > > +}
-> > > +
-> > > +static const struct v4l2_subdev_pad_ops s5k5e8_pad_ops = {
-> > > +     .get_selection = s5k5e8_get_selection,
-> > > +     .set_fmt = s5k5e8_set_format, .get_fmt = v4l2_subdev_get_fmt,
-> > > +     .enum_mbus_code = s5k5e8_enum_mbus_code, .enum_frame_size = s5k5e8_enum_frame_size,
-> >
-> > It seems a bit crowded here.
-> >
-> > > +};
-> > > +
-> > > +static const struct v4l2_subdev_ops s5k5e8_subdev_ops = {
-> > > +     .video = &s5k5e8_video_ops,
-> > > +     .pad = &s5k5e8_pad_ops,
-> > > +};
-> > > +
-> > > +static const struct media_entity_operations s5k5e8_entity_ops = {
-> > > +     .link_validate = v4l2_subdev_link_validate,
-> >
-> > Please do drop this one.
-> >
-> > > +};
-> > > +
-> > > +static const struct v4l2_subdev_internal_ops s5k5e8_internal_ops = {
-> > > +     .init_state = s5k5e8_init_state,
-> > > +};
-> > > +
-> > > +static int s5k5e8_probe(struct i2c_client *client)
-> > > +{
-> > > +     struct device *dev = &client->dev;
-> > > +     struct fwnode_handle *endpoint;
-> > > +     struct v4l2_fwnode_endpoint ep_cfg = {
-> > > +             .bus_type = V4L2_MBUS_CSI2_DPHY,
-> > > +     };
-> > > +     struct s5k5e8 *s5k5e8;
-> > > +     u32 val = 0;
-> > > +     unsigned int i;
-> > > +     int ret;
-> > > +
-> > > +     endpoint = fwnode_graph_get_next_endpoint(dev_fwnode(dev), NULL);
-> > > +     if (!endpoint)
-> > > +             return dev_err_probe(dev, -EINVAL, "endpoint node not found\n");
-> >
-> > Please remove this redundant check.
-> >
-> > > +
-> > > +     ret = v4l2_fwnode_endpoint_alloc_parse(endpoint, &ep_cfg);
-> > > +     fwnode_handle_put(endpoint);
-> > > +     if (ret)
-> > > +             return dev_err_probe(dev, ret, "failed to parse endpoint\n");
-> > > +
-> > > +     if (ep_cfg.bus.mipi_csi2.num_data_lanes != 2 ||
-> > > +         ep_cfg.nr_of_link_frequencies != 1 ||
-> > > +         ep_cfg.link_frequencies[0] != S5K5E8_LINK_FREQ_418MHZ) {
-> >
-> > Instead of the latter two, can you use v4l2_link_freq_to_bitmap()?
-> >
-> > > +             v4l2_fwnode_endpoint_free(&ep_cfg);
-> > > +             return dev_err_probe(dev, -EINVAL, "unsupported CSI-2 configuration\n");
-> > > +     }
-> > > +     v4l2_fwnode_endpoint_free(&ep_cfg);
-> > > +
-> > > +     s5k5e8 = devm_kzalloc(dev, sizeof(*s5k5e8), GFP_KERNEL);
-> > > +     if (!s5k5e8)
-> > > +             return -ENOMEM;
-> > > +
-> > > +     s5k5e8->dev = dev;
-> > > +     v4l2_i2c_subdev_init(&s5k5e8->sd, client, &s5k5e8_subdev_ops);
-> > > +
-> > > +     s5k5e8->xvclk = devm_v4l2_sensor_clk_get(dev, NULL);
-> > > +     if (IS_ERR(s5k5e8->xvclk))
-> > > +             return dev_err_probe(dev, PTR_ERR(s5k5e8->xvclk), "failed to get xvclk\n");
-> > > +
-> > > +     if (clk_get_rate(s5k5e8->xvclk) != S5K5E8_XVCLK_FREQ)
-> > > +             return dev_err_probe(dev, -EINVAL, "unexpected xvclk rate\n");
-> > > +
-> > > +     s5k5e8->reset_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
-> >
-> > There are quite a few lines over 80 here, please wrap.
-> >
-> > > +     if (IS_ERR(s5k5e8->reset_gpio))
-> > > +             return dev_err_probe(dev, PTR_ERR(s5k5e8->reset_gpio),
-> > > +                                  "failed to get reset gpio\n");
-> > > +
-> > > +     for (i = 0; i < S5K5E8_NUM_SUPPLIES; i++)
-> > > +             s5k5e8->supplies[i].supply = s5k5e8_supply_names[i];
-> > > +
-> > > +     ret = devm_regulator_bulk_get(dev, S5K5E8_NUM_SUPPLIES, s5k5e8->supplies);
-> > > +     if (ret)
-> > > +             return dev_err_probe(dev, ret, "failed to get regulators\n");
-> > > +
-> > > +     ret = s5k5e8_power_on(dev);
-> > > +     if (ret)
-> > > +             return ret;
-> > > +
-> > > +     ret = s5k5e8_read_reg(s5k5e8, S5K5E8_CHIP_ID_REG, 2, &val);
-> > > +     if (ret || val != S5K5E8_CHIP_ID) {
-> > > +             ret = dev_err_probe(dev, ret ? ret : -ENODEV,
-> > > +                                 "failed to identify s5k5e8 (id=0x%x)\n", val);
-> > > +             goto err_power;
-> > > +     }
-> > > +
-> > > +     s5k5e8->cur_mode = &default_mode;
-> > > +     mutex_init(&s5k5e8->mutex);
-> > > +
-> > > +     ret = s5k5e8_init_controls(s5k5e8);
-> > > +     if (ret)
-> > > +             goto err_mutex;
-> > > +
-> > > +     s5k5e8->sd.internal_ops = &s5k5e8_internal_ops;
-> > > +     s5k5e8->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
-> > > +     s5k5e8->sd.entity.ops = &s5k5e8_entity_ops;
-> > > +     s5k5e8->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
-> > > +     s5k5e8->pad.flags = MEDIA_PAD_FL_SOURCE;
-> > > +
-> > > +     ret = media_entity_pads_init(&s5k5e8->sd.entity, 1, &s5k5e8->pad);
-> > > +     if (ret)
-> > > +             goto err_ctrl;
-> > > +
-> > > +     s5k5e8->sd.state_lock = &s5k5e8->mutex;
-> > > +     ret = v4l2_subdev_init_finalize(&s5k5e8->sd);
-> > > +     if (ret)
-> > > +             goto err_media;
-> > > +
-> > > +     pm_runtime_set_active(dev);
-> > > +     pm_runtime_enable(dev);
-> > > +
-> > > +     ret = v4l2_async_register_subdev_sensor(&s5k5e8->sd);
-> > > +     if (ret)
-> > > +             goto err_subdev;
-> > > +
-> > > +     pm_runtime_idle(dev);
-> > > +     return 0;
-> > > +
-> > > +err_subdev:
-> > > +     pm_runtime_disable(dev);
-> > > +     pm_runtime_set_suspended(dev);
-> > > +     v4l2_subdev_cleanup(&s5k5e8->sd);
-> > > +err_media:
-> > > +     media_entity_cleanup(&s5k5e8->sd.entity);
-> > > +err_ctrl:
-> > > +     v4l2_ctrl_handler_free(s5k5e8->sd.ctrl_handler);
-> > > +err_mutex:
-> > > +     mutex_destroy(&s5k5e8->mutex);
-> >
-> > An extra newline before a label, please.
-> >
-> > > +err_power:
-> > > +     s5k5e8_power_off(dev);
-> > > +     return ret;
-> > > +}
-> > > +
-> > > +static void s5k5e8_remove(struct i2c_client *client)
-> > > +{
-> > > +     struct v4l2_subdev *sd = i2c_get_clientdata(client);
-> > > +     struct s5k5e8 *s5k5e8 = to_s5k5e8(sd);
-> > > +
-> > > +     v4l2_async_unregister_subdev(sd);
-> > > +     v4l2_subdev_cleanup(sd);
-> > > +     media_entity_cleanup(&sd->entity);
-> > > +     v4l2_ctrl_handler_free(sd->ctrl_handler);
-> > > +     mutex_destroy(&s5k5e8->mutex);
-> > > +     pm_runtime_disable(&client->dev);
-> > > +     if (!pm_runtime_status_suspended(&client->dev))
-> > > +             s5k5e8_power_off(&client->dev);
-> > > +     pm_runtime_set_suspended(&client->dev);
-> >
-> > Set the state to suspended conditionally, too.
-> >
-> > > +}
-> > > +
-> > > +static DEFINE_RUNTIME_DEV_PM_OPS(s5k5e8_pm_ops, s5k5e8_power_off, s5k5e8_power_on, NULL);
-> > > +
-> > > +static const struct of_device_id s5k5e8_of_match[] = {
-> > > +     { .compatible = "samsung,s5k5e8" },
-> > > +     { /* sentinel */ }
-> > > +};
-> > > +MODULE_DEVICE_TABLE(of, s5k5e8_of_match);
-> > > +
-> > > +static struct i2c_driver s5k5e8_i2c_driver = {
-> > > +     .driver = {
-> > > +             .name = "s5k5e8",
-> > > +             .pm = pm_ptr(&s5k5e8_pm_ops),
-> > > +             .of_match_table = s5k5e8_of_match,
-> > > +     },
-> > > +     .probe = s5k5e8_probe,
-> > > +     .remove = s5k5e8_remove,
-> > > +};
-> > > +
-> > > +module_i2c_driver(s5k5e8_i2c_driver);
-> > > +
-> > > +MODULE_DESCRIPTION("Samsung S5K5E8 5MP sensor driver");
-> > > +MODULE_LICENSE("GPL");
-> >
-> > --
-> > Regards,
-> >
-> > Sakari Ailus
+> > >  #include <linux/dma-mapping.h>
+> > >  #include <linux/highmem.h>
+> > >  #include <linux/kernel.h>
+> > > @@ -2103,6 +2104,9 @@ static int uvc_video_start_transfer(struct uvc_streaming *stream,
+> > >                 if (ret < 0)
+> > >                         return ret;
+> > >
+> > > +               if (stream->dev->info->isoc_start_delay_ms)
+> > > +                       msleep(stream->dev->info->isoc_start_delay_ms);
+> > > +
+> > >                 ret = uvc_init_video_isoc(stream, best_ep, gfp_flags);
+> > >         } else {
+> > >                 /* Bulk endpoint, proceed to URB initialization. */
+> > > diff --git a/drivers/media/usb/uvc/uvcvideo.h b/drivers/media/usb/uvc/uvcvideo.h
+> > > index af8cef94f..eb949c6d8 100644
+> > > --- a/drivers/media/usb/uvc/uvcvideo.h
+> > > +++ b/drivers/media/usb/uvc/uvcvideo.h
+> > > @@ -545,6 +545,7 @@ struct uvc_device_info {
+> > >         u32     quirks;
+> > >         u32     meta_format;
+> > >         u16     uvc_version;
+> > > +       u16     isoc_start_delay_ms;
 >
+> Adding a new type of quirk requires a root cause analysis.
 >
+> > >  };
+> > >
+> > >  struct uvc_rect {
 >
 > --
-> Best regards,
-> Hikmah Gumelar
+> Regards,
+>
+> Laurent Pinchart
 
+--0000000000004db5bc06615b8fa0
+Content-Type: text/plain; charset="US-ASCII"; name="descriptor.txt"
+Content-Disposition: attachment; filename="descriptor.txt"
+Content-Transfer-Encoding: base64
+Content-ID: <f_mx0tsbfj0>
+X-Attachment-Id: f_mx0tsbfj0
 
-
--- 
-Best regards,
-Hikmah Gumelar
+CkJ1cyAwMDMgRGV2aWNlIDAwNTogSUQgMDRmMjpiNzY3IENoaWNvbnkgRWxlY3Ryb25pY3MgQ28u
+LCBMdGQgSFAgVHJ1ZSBWaXNpb24gNU1QIENhbWVyYQpOZWdvdGlhdGVkIHNwZWVkOiBIaWdoIFNw
+ZWVkICg0ODBNYnBzKQpEZXZpY2UgRGVzY3JpcHRvcjoKICBiTGVuZ3RoICAgICAgICAgICAgICAg
+IDE4CiAgYkRlc2NyaXB0b3JUeXBlICAgICAgICAgMQogIGJjZFVTQiAgICAgICAgICAgICAgIDIu
+MDEKICBiRGV2aWNlQ2xhc3MgICAgICAgICAgMjM5IE1pc2NlbGxhbmVvdXMgRGV2aWNlCiAgYkRl
+dmljZVN1YkNsYXNzICAgICAgICAgMiBbdW5rbm93bl0KICBiRGV2aWNlUHJvdG9jb2wgICAgICAg
+ICAxIEludGVyZmFjZSBBc3NvY2lhdGlvbgogIGJNYXhQYWNrZXRTaXplMCAgICAgICAgNjQKICBp
+ZFZlbmRvciAgICAgICAgICAgMHgwNGYyIENoaWNvbnkgRWxlY3Ryb25pY3MgQ28uLCBMdGQKICBp
+ZFByb2R1Y3QgICAgICAgICAgMHhiNzY3IEhQIFRydWUgVmlzaW9uIDVNUCBDYW1lcmEKICBiY2RE
+ZXZpY2UgICAgICAgICAgICAwLjA1CiAgaU1hbnVmYWN0dXJlciAgICAgICAgICAgMSBTdW5wbHVz
+SVQgSW5jCiAgaVByb2R1Y3QgICAgICAgICAgICAgICAgMiBIUCBUcnVlIFZpc2lvbiA1TVAgQ2Ft
+ZXJhCiAgaVNlcmlhbCAgICAgICAgICAgICAgICAgMyAwMS4wMC4wMAogIGJOdW1Db25maWd1cmF0
+aW9ucyAgICAgIDEKICBDb25maWd1cmF0aW9uIERlc2NyaXB0b3I6CiAgICBiTGVuZ3RoICAgICAg
+ICAgICAgICAgICA5CiAgICBiRGVzY3JpcHRvclR5cGUgICAgICAgICAyCiAgICB3VG90YWxMZW5n
+dGggICAgICAgMHgwM2RkCiAgICBiTnVtSW50ZXJmYWNlcyAgICAgICAgICA1CiAgICBiQ29uZmln
+dXJhdGlvblZhbHVlICAgICAxCiAgICBpQ29uZmlndXJhdGlvbiAgICAgICAgICAwIAogICAgYm1B
+dHRyaWJ1dGVzICAgICAgICAgMHg4MAogICAgICAoQnVzIFBvd2VyZWQpCiAgICBNYXhQb3dlciAg
+ICAgICAgICAgICAgNTAwbUEKICAgIEludGVyZmFjZSBBc3NvY2lhdGlvbjoKICAgICAgYkxlbmd0
+aCAgICAgICAgICAgICAgICAgOAogICAgICBiRGVzY3JpcHRvclR5cGUgICAgICAgIDExCiAgICAg
+IGJGaXJzdEludGVyZmFjZSAgICAgICAgIDAKICAgICAgYkludGVyZmFjZUNvdW50ICAgICAgICAg
+MgogICAgICBiRnVuY3Rpb25DbGFzcyAgICAgICAgIDE0IFZpZGVvCiAgICAgIGJGdW5jdGlvblN1
+YkNsYXNzICAgICAgIDMgVmlkZW8gSW50ZXJmYWNlIENvbGxlY3Rpb24KICAgICAgYkZ1bmN0aW9u
+UHJvdG9jb2wgICAgICAgMCAKICAgICAgaUZ1bmN0aW9uICAgICAgICAgICAgICAgNCBIUCBUcnVl
+IFZpc2lvbiA1TVAgQ2FtZXJhCiAgICBJbnRlcmZhY2UgRGVzY3JpcHRvcjoKICAgICAgYkxlbmd0
+aCAgICAgICAgICAgICAgICAgOQogICAgICBiRGVzY3JpcHRvclR5cGUgICAgICAgICA0CiAgICAg
+IGJJbnRlcmZhY2VOdW1iZXIgICAgICAgIDAKICAgICAgYkFsdGVybmF0ZVNldHRpbmcgICAgICAg
+MAogICAgICBiTnVtRW5kcG9pbnRzICAgICAgICAgICAxCiAgICAgIGJJbnRlcmZhY2VDbGFzcyAg
+ICAgICAgMTQgVmlkZW8KICAgICAgYkludGVyZmFjZVN1YkNsYXNzICAgICAgMSBWaWRlbyBDb250
+cm9sCiAgICAgIGJJbnRlcmZhY2VQcm90b2NvbCAgICAgIDEgCiAgICAgIGlJbnRlcmZhY2UgICAg
+ICAgICAgICAgIDQgSFAgVHJ1ZSBWaXNpb24gNU1QIENhbWVyYQogICAgICBWaWRlb0NvbnRyb2wg
+SW50ZXJmYWNlIERlc2NyaXB0b3I6CiAgICAgICAgYkxlbmd0aCAgICAgICAgICAgICAgICAxMwog
+ICAgICAgIGJEZXNjcmlwdG9yVHlwZSAgICAgICAgMzYKICAgICAgICBiRGVzY3JpcHRvclN1YnR5
+cGUgICAgICAxIChIRUFERVIpCiAgICAgICAgYmNkVVZDICAgICAgICAgICAgICAgMS41MAogICAg
+ICAgIHdUb3RhbExlbmd0aCAgICAgICAweDAwNmYKICAgICAgICBkd0Nsb2NrRnJlcXVlbmN5ICAg
+ICAgIDQ4LjAwMDAwME1IegogICAgICAgIGJJbkNvbGxlY3Rpb24gICAgICAgICAgIDEKICAgICAg
+ICBiYUludGVyZmFjZU5yKCAwKSAgICAgICAxCiAgICAgIFZpZGVvQ29udHJvbCBJbnRlcmZhY2Ug
+RGVzY3JpcHRvcjoKICAgICAgICBiTGVuZ3RoICAgICAgICAgICAgICAgIDE4CiAgICAgICAgYkRl
+c2NyaXB0b3JUeXBlICAgICAgICAzNgogICAgICAgIGJEZXNjcmlwdG9yU3VidHlwZSAgICAgIDIg
+KElOUFVUX1RFUk1JTkFMKQogICAgICAgIGJUZXJtaW5hbElEICAgICAgICAgICAgIDEKICAgICAg
+ICB3VGVybWluYWxUeXBlICAgICAgMHgwMjAxIENhbWVyYSBTZW5zb3IKICAgICAgICBiQXNzb2NU
+ZXJtaW5hbCAgICAgICAgICAwCiAgICAgICAgaVRlcm1pbmFsICAgICAgICAgICAgICAgMCAKICAg
+ICAgICB3T2JqZWN0aXZlRm9jYWxMZW5ndGhNaW4gICAgICAwCiAgICAgICAgd09iamVjdGl2ZUZv
+Y2FsTGVuZ3RoTWF4ICAgICAgMAogICAgICAgIHdPY3VsYXJGb2NhbExlbmd0aCAgICAgICAgICAg
+IDAKICAgICAgICBiQ29udHJvbFNpemUgICAgICAgICAgICAgICAgICAzCiAgICAgICAgYm1Db250
+cm9scyAgICAgICAgICAgMHgwMDI0MDAwZQogICAgICAgICAgQXV0by1FeHBvc3VyZSBNb2RlCiAg
+ICAgICAgICBBdXRvLUV4cG9zdXJlIFByaW9yaXR5CiAgICAgICAgICBFeHBvc3VyZSBUaW1lIChB
+YnNvbHV0ZSkKICAgICAgICAgIFByaXZhY3kKICAgICAgICAgIFJlZ2lvbiBvZiBJbnRlcmVzdAog
+ICAgICBWaWRlb0NvbnRyb2wgSW50ZXJmYWNlIERlc2NyaXB0b3I6CiAgICAgICAgYkxlbmd0aCAg
+ICAgICAgICAgICAgICAxMwogICAgICAgIGJEZXNjcmlwdG9yVHlwZSAgICAgICAgMzYKICAgICAg
+ICBiRGVzY3JpcHRvclN1YnR5cGUgICAgICA1IChQUk9DRVNTSU5HX1VOSVQpCiAgICAgICAgYlVu
+aXRJRCAgICAgICAgICAgICAgICAgMgogICAgICAgIGJTb3VyY2VJRCAgICAgICAgICAgICAgIDEK
+ICAgICAgICB3TWF4TXVsdGlwbGllciAgICAgIDE2Mzg0CiAgICAgICAgYkNvbnRyb2xTaXplICAg
+ICAgICAgICAgMwogICAgICAgIGJtQ29udHJvbHMgICAgIDB4MDAwMDE3N2YKICAgICAgICAgIEJy
+aWdodG5lc3MKICAgICAgICAgIENvbnRyYXN0CiAgICAgICAgICBIdWUKICAgICAgICAgIFNhdHVy
+YXRpb24KICAgICAgICAgIFNoYXJwbmVzcwogICAgICAgICAgR2FtbWEKICAgICAgICAgIFdoaXRl
+IEJhbGFuY2UgVGVtcGVyYXR1cmUKICAgICAgICAgIEJhY2tsaWdodCBDb21wZW5zYXRpb24KICAg
+ICAgICAgIEdhaW4KICAgICAgICAgIFBvd2VyIExpbmUgRnJlcXVlbmN5CiAgICAgICAgICBXaGl0
+ZSBCYWxhbmNlIFRlbXBlcmF0dXJlLCBBdXRvCiAgICAgICAgaVByb2Nlc3NpbmcgICAgICAgICAg
+ICAgMCAKICAgICAgICBibVZpZGVvU3RhbmRhcmRzICAgICAweDAwCiAgICAgIFZpZGVvQ29udHJv
+bCBJbnRlcmZhY2UgRGVzY3JpcHRvcjoKICAgICAgICBiTGVuZ3RoICAgICAgICAgICAgICAgIDI5
+CiAgICAgICAgYkRlc2NyaXB0b3JUeXBlICAgICAgICAzNgogICAgICAgIGJEZXNjcmlwdG9yU3Vi
+dHlwZSAgICAgIDYgKEVYVEVOU0lPTl9VTklUKQogICAgICAgIGJVbml0SUQgICAgICAgICAgICAg
+ICAgIDMKICAgICAgICBndWlkRXh0ZW5zaW9uQ29kZSAgICAgICAgIHswZmI4ODVjMy02OGMyLTQ1
+NDctOTBmNy04ZjQ3NTc5ZDk1ZmN9CiAgICAgICAgYk51bUNvbnRyb2xzICAgICAgICAgICAgNQog
+ICAgICAgIGJOckluUGlucyAgICAgICAgICAgICAgIDEKICAgICAgICBiYVNvdXJjZUlEKCAwKSAg
+ICAgICAgICAyCiAgICAgICAgYkNvbnRyb2xTaXplICAgICAgICAgICAgNAogICAgICAgIGJtQ29u
+dHJvbHMoIDApICAgICAgIDB4MWYKICAgICAgICBibUNvbnRyb2xzKCAxKSAgICAgICAweDAwCiAg
+ICAgICAgYm1Db250cm9scyggMikgICAgICAgMHgwMAogICAgICAgIGJtQ29udHJvbHMoIDMpICAg
+ICAgIDB4MDAKICAgICAgICBpRXh0ZW5zaW9uICAgICAgICAgICAgICAwIAogICAgICBWaWRlb0Nv
+bnRyb2wgSW50ZXJmYWNlIERlc2NyaXB0b3I6CiAgICAgICAgYkxlbmd0aCAgICAgICAgICAgICAg
+ICAyOQogICAgICAgIGJEZXNjcmlwdG9yVHlwZSAgICAgICAgMzYKICAgICAgICBiRGVzY3JpcHRv
+clN1YnR5cGUgICAgICA2IChFWFRFTlNJT05fVU5JVCkKICAgICAgICBiVW5pdElEICAgICAgICAg
+ICAgICAgICA0CiAgICAgICAgZ3VpZEV4dGVuc2lvbkNvZGUgICAgICAgICB7NjM2MTA2ODItNTA3
+MC00OWFiLWI4Y2MtYjM4NTVlOGQyMjFkfQogICAgICAgIGJOdW1Db250cm9scyAgICAgICAgICAg
+MjUKICAgICAgICBiTnJJblBpbnMgICAgICAgICAgICAgICAxCiAgICAgICAgYmFTb3VyY2VJRCgg
+MCkgICAgICAgICAgMwogICAgICAgIGJDb250cm9sU2l6ZSAgICAgICAgICAgIDQKICAgICAgICBi
+bUNvbnRyb2xzKCAwKSAgICAgICAweGZmCiAgICAgICAgYm1Db250cm9scyggMSkgICAgICAgMHhm
+ZgogICAgICAgIGJtQ29udHJvbHMoIDIpICAgICAgIDB4NzcKICAgICAgICBibUNvbnRyb2xzKCAz
+KSAgICAgICAweDA3CiAgICAgICAgaUV4dGVuc2lvbiAgICAgICAgICAgICAgMCAKICAgICAgVmlk
+ZW9Db250cm9sIEludGVyZmFjZSBEZXNjcmlwdG9yOgogICAgICAgIGJMZW5ndGggICAgICAgICAg
+ICAgICAgIDkKICAgICAgICBiRGVzY3JpcHRvclR5cGUgICAgICAgIDM2CiAgICAgICAgYkRlc2Ny
+aXB0b3JTdWJ0eXBlICAgICAgMyAoT1VUUFVUX1RFUk1JTkFMKQogICAgICAgIGJUZXJtaW5hbElE
+ICAgICAgICAgICAgIDUKICAgICAgICB3VGVybWluYWxUeXBlICAgICAgMHgwMTAxIFVTQiBTdHJl
+YW1pbmcKICAgICAgICBiQXNzb2NUZXJtaW5hbCAgICAgICAgICAwCiAgICAgICAgYlNvdXJjZUlE
+ICAgICAgICAgICAgICAgNAogICAgICAgIGlUZXJtaW5hbCAgICAgICAgICAgICAgIDAgCiAgICAg
+IEVuZHBvaW50IERlc2NyaXB0b3I6CiAgICAgICAgYkxlbmd0aCAgICAgICAgICAgICAgICAgNwog
+ICAgICAgIGJEZXNjcmlwdG9yVHlwZSAgICAgICAgIDUKICAgICAgICBiRW5kcG9pbnRBZGRyZXNz
+ICAgICAweDg3ICBFUCA3IElOCiAgICAgICAgYm1BdHRyaWJ1dGVzICAgICAgICAgICAgMwogICAg
+ICAgICAgVHJhbnNmZXIgVHlwZSAgICAgICAgICAgIEludGVycnVwdAogICAgICAgICAgU3luY2gg
+VHlwZSAgICAgICAgICAgICAgIE5vbmUKICAgICAgICAgIFVzYWdlIFR5cGUgICAgICAgICAgICAg
+ICBEYXRhCiAgICAgICAgd01heFBhY2tldFNpemUgICAgIDB4MDAxMCAgMXggMTYgYnl0ZXMKICAg
+ICAgICBiSW50ZXJ2YWwgICAgICAgICAgICAgICA4CiAgICAgICAgVmlkZW9Db250cm9sIEVuZHBv
+aW50IERlc2NyaXB0b3I6CiAgICAgICAgICBiTGVuZ3RoICAgICAgICAgICAgICAgICA1CiAgICAg
+ICAgICBiRGVzY3JpcHRvclR5cGUgICAgICAgIDM3CiAgICAgICAgICBiRGVzY3JpcHRvclN1YnR5
+cGUgICAgICAzIChFUF9JTlRFUlJVUFQpCiAgICAgICAgICB3TWF4VHJhbnNmZXJTaXplICAgICAx
+MDI5CiAgICBJbnRlcmZhY2UgRGVzY3JpcHRvcjoKICAgICAgYkxlbmd0aCAgICAgICAgICAgICAg
+ICAgOQogICAgICBiRGVzY3JpcHRvclR5cGUgICAgICAgICA0CiAgICAgIGJJbnRlcmZhY2VOdW1i
+ZXIgICAgICAgIDEKICAgICAgYkFsdGVybmF0ZVNldHRpbmcgICAgICAgMAogICAgICBiTnVtRW5k
+cG9pbnRzICAgICAgICAgICAwCiAgICAgIGJJbnRlcmZhY2VDbGFzcyAgICAgICAgMTQgVmlkZW8K
+ICAgICAgYkludGVyZmFjZVN1YkNsYXNzICAgICAgMiBWaWRlbyBTdHJlYW1pbmcKICAgICAgYklu
+dGVyZmFjZVByb3RvY29sICAgICAgMSAKICAgICAgaUludGVyZmFjZSAgICAgICAgICAgICAgMCAK
+ICAgICAgVmlkZW9TdHJlYW1pbmcgSW50ZXJmYWNlIERlc2NyaXB0b3I6CiAgICAgICAgYkxlbmd0
+aCAgICAgICAgICAgICAgICAgICAgICAgICAgICAxNQogICAgICAgIGJEZXNjcmlwdG9yVHlwZSAg
+ICAgICAgICAgICAgICAgICAgMzYKICAgICAgICBiRGVzY3JpcHRvclN1YnR5cGUgICAgICAgICAg
+ICAgICAgICAxIChJTlBVVF9IRUFERVIpCiAgICAgICAgYk51bUZvcm1hdHMgICAgICAgICAgICAg
+ICAgICAgICAgICAgMgogICAgICAgIHdUb3RhbExlbmd0aCAgICAgICAgICAgICAgICAgICAweDAx
+OGIKICAgICAgICBiRW5kcG9pbnRBZGRyZXNzICAgICAgICAgICAgICAgICAweDgxICBFUCAxIElO
+CiAgICAgICAgYm1JbmZvICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgMAogICAgICAgIGJU
+ZXJtaW5hbExpbmsgICAgICAgICAgICAgICAgICAgICAgIDUKICAgICAgICBiU3RpbGxDYXB0dXJl
+TWV0aG9kICAgICAgICAgICAgICAgICAxCiAgICAgICAgYlRyaWdnZXJTdXBwb3J0ICAgICAgICAg
+ICAgICAgICAgICAgMAogICAgICAgIGJUcmlnZ2VyVXNhZ2UgICAgICAgICAgICAgICAgICAgICAg
+IDAKICAgICAgICBiQ29udHJvbFNpemUgICAgICAgICAgICAgICAgICAgICAgICAxCiAgICAgICAg
+Ym1hQ29udHJvbHMoIDApICAgICAgICAgICAgICAgICAgICAgNAogICAgICAgIGJtYUNvbnRyb2xz
+KCAxKSAgICAgICAgICAgICAgICAgICAgIDAKICAgICAgVmlkZW9TdHJlYW1pbmcgSW50ZXJmYWNl
+IERlc2NyaXB0b3I6CiAgICAgICAgYkxlbmd0aCAgICAgICAgICAgICAgICAgICAgICAgICAgICAx
+MQogICAgICAgIGJEZXNjcmlwdG9yVHlwZSAgICAgICAgICAgICAgICAgICAgMzYKICAgICAgICBi
+RGVzY3JpcHRvclN1YnR5cGUgICAgICAgICAgICAgICAgICA2IChGT1JNQVRfTUpQRUcpCiAgICAg
+ICAgYkZvcm1hdEluZGV4ICAgICAgICAgICAgICAgICAgICAgICAgMQogICAgICAgIGJOdW1GcmFt
+ZURlc2NyaXB0b3JzICAgICAgICAgICAgICAgIDkKICAgICAgICBiRmxhZ3MgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAxCiAgICAgICAgICBGaXhlZC1zaXplIHNhbXBsZXM6IFllcwogICAg
+ICAgIGJEZWZhdWx0RnJhbWVJbmRleCAgICAgICAgICAgICAgICAgIDEKICAgICAgICBiQXNwZWN0
+UmF0aW9YICAgICAgICAgICAgICAgICAgICAgICAwCiAgICAgICAgYkFzcGVjdFJhdGlvWSAgICAg
+ICAgICAgICAgICAgICAgICAgMAogICAgICAgIGJtSW50ZXJsYWNlRmxhZ3MgICAgICAgICAgICAg
+ICAgIDB4MDAKICAgICAgICAgIEludGVybGFjZWQgc3RyZWFtIG9yIHZhcmlhYmxlOiBObwogICAg
+ICAgICAgRmllbGRzIHBlciBmcmFtZTogMSBmaWVsZHMKICAgICAgICAgIEZpZWxkIDEgZmlyc3Q6
+IE5vCiAgICAgICAgICBGaWVsZCBwYXR0ZXJuOiBGaWVsZCAxIG9ubHkKICAgICAgICBiQ29weVBy
+b3RlY3QgICAgICAgICAgICAgICAgICAgICAgICAwCiAgICAgIFZpZGVvU3RyZWFtaW5nIEludGVy
+ZmFjZSBEZXNjcmlwdG9yOgogICAgICAgIGJMZW5ndGggICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgMzAKICAgICAgICBiRGVzY3JpcHRvclR5cGUgICAgICAgICAgICAgICAgICAgIDM2CiAgICAg
+ICAgYkRlc2NyaXB0b3JTdWJ0eXBlICAgICAgICAgICAgICAgICAgNyAoRlJBTUVfTUpQRUcpCiAg
+ICAgICAgYkZyYW1lSW5kZXggICAgICAgICAgICAgICAgICAgICAgICAgMQogICAgICAgIGJtQ2Fw
+YWJpbGl0aWVzICAgICAgICAgICAgICAgICAgIDB4MDEKICAgICAgICAgIFN0aWxsIGltYWdlIHN1
+cHBvcnRlZAogICAgICAgIHdXaWR0aCAgICAgICAgICAgICAgICAgICAgICAgICAgIDI1OTIKICAg
+ICAgICB3SGVpZ2h0ICAgICAgICAgICAgICAgICAgICAgICAgICAxOTQ0CiAgICAgICAgZHdNaW5C
+aXRSYXRlICAgICAgICAgICAgICAgIDI0MTg2NDcwNDAKICAgICAgICBkd01heEJpdFJhdGUgICAg
+ICAgICAgICAgICAgMjQxODY0NzA0MAogICAgICAgIGR3TWF4VmlkZW9GcmFtZUJ1ZmZlclNpemUg
+ICAgMTAwNzc2OTYKICAgICAgICBkd0RlZmF1bHRGcmFtZUludGVydmFsICAgICAgICAgMzMzMzMz
+CiAgICAgICAgYkZyYW1lSW50ZXJ2YWxUeXBlICAgICAgICAgICAgICAgICAgMQogICAgICAgIGR3
+RnJhbWVJbnRlcnZhbCggMCkgICAgICAgICAgICAzMzMzMzMKICAgICAgVmlkZW9TdHJlYW1pbmcg
+SW50ZXJmYWNlIERlc2NyaXB0b3I6CiAgICAgICAgYkxlbmd0aCAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAzMAogICAgICAgIGJEZXNjcmlwdG9yVHlwZSAgICAgICAgICAgICAgICAgICAgMzYK
+ICAgICAgICBiRGVzY3JpcHRvclN1YnR5cGUgICAgICAgICAgICAgICAgICA3IChGUkFNRV9NSlBF
+RykKICAgICAgICBiRnJhbWVJbmRleCAgICAgICAgICAgICAgICAgICAgICAgICAyCiAgICAgICAg
+Ym1DYXBhYmlsaXRpZXMgICAgICAgICAgICAgICAgICAgMHgwMQogICAgICAgICAgU3RpbGwgaW1h
+Z2Ugc3VwcG9ydGVkCiAgICAgICAgd1dpZHRoICAgICAgICAgICAgICAgICAgICAgICAgICAgMTI4
+MAogICAgICAgIHdIZWlnaHQgICAgICAgICAgICAgICAgICAgICAgICAgICA3MjAKICAgICAgICBk
+d01pbkJpdFJhdGUgICAgICAgICAgICAgICAgNDQyMzY4MDAwCiAgICAgICAgZHdNYXhCaXRSYXRl
+ICAgICAgICAgICAgICAgIDQ0MjM2ODAwMAogICAgICAgIGR3TWF4VmlkZW9GcmFtZUJ1ZmZlclNp
+emUgICAgIDE4NDMyMDAKICAgICAgICBkd0RlZmF1bHRGcmFtZUludGVydmFsICAgICAgICAgMzMz
+MzMzCiAgICAgICAgYkZyYW1lSW50ZXJ2YWxUeXBlICAgICAgICAgICAgICAgICAgMQogICAgICAg
+IGR3RnJhbWVJbnRlcnZhbCggMCkgICAgICAgICAgICAzMzMzMzMKICAgICAgVmlkZW9TdHJlYW1p
+bmcgSW50ZXJmYWNlIERlc2NyaXB0b3I6CiAgICAgICAgYkxlbmd0aCAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAzMAogICAgICAgIGJEZXNjcmlwdG9yVHlwZSAgICAgICAgICAgICAgICAgICAg
+MzYKICAgICAgICBiRGVzY3JpcHRvclN1YnR5cGUgICAgICAgICAgICAgICAgICA3IChGUkFNRV9N
+SlBFRykKICAgICAgICBiRnJhbWVJbmRleCAgICAgICAgICAgICAgICAgICAgICAgICAzCiAgICAg
+ICAgYm1DYXBhYmlsaXRpZXMgICAgICAgICAgICAgICAgICAgMHgwMQogICAgICAgICAgU3RpbGwg
+aW1hZ2Ugc3VwcG9ydGVkCiAgICAgICAgd1dpZHRoICAgICAgICAgICAgICAgICAgICAgICAgICAg
+IDY0MAogICAgICAgIHdIZWlnaHQgICAgICAgICAgICAgICAgICAgICAgICAgICA0ODAKICAgICAg
+ICBkd01pbkJpdFJhdGUgICAgICAgICAgICAgICAgMTQ3NDU2MDAwCiAgICAgICAgZHdNYXhCaXRS
+YXRlICAgICAgICAgICAgICAgIDE0NzQ1NjAwMAogICAgICAgIGR3TWF4VmlkZW9GcmFtZUJ1ZmZl
+clNpemUgICAgICA2MTQ0MDAKICAgICAgICBkd0RlZmF1bHRGcmFtZUludGVydmFsICAgICAgICAg
+MzMzMzMzCiAgICAgICAgYkZyYW1lSW50ZXJ2YWxUeXBlICAgICAgICAgICAgICAgICAgMQogICAg
+ICAgIGR3RnJhbWVJbnRlcnZhbCggMCkgICAgICAgICAgICAzMzMzMzMKICAgICAgVmlkZW9TdHJl
+YW1pbmcgSW50ZXJmYWNlIERlc2NyaXB0b3I6CiAgICAgICAgYkxlbmd0aCAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAzMAogICAgICAgIGJEZXNjcmlwdG9yVHlwZSAgICAgICAgICAgICAgICAg
+ICAgMzYKICAgICAgICBiRGVzY3JpcHRvclN1YnR5cGUgICAgICAgICAgICAgICAgICA3IChGUkFN
+RV9NSlBFRykKICAgICAgICBiRnJhbWVJbmRleCAgICAgICAgICAgICAgICAgICAgICAgICA0CiAg
+ICAgICAgYm1DYXBhYmlsaXRpZXMgICAgICAgICAgICAgICAgICAgMHgwMQogICAgICAgICAgU3Rp
+bGwgaW1hZ2Ugc3VwcG9ydGVkCiAgICAgICAgd1dpZHRoICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgIDY0MAogICAgICAgIHdIZWlnaHQgICAgICAgICAgICAgICAgICAgICAgICAgICAzNjAKICAg
+ICAgICBkd01pbkJpdFJhdGUgICAgICAgICAgICAgICAgMTEwNTkyMDAwCiAgICAgICAgZHdNYXhC
+aXRSYXRlICAgICAgICAgICAgICAgIDExMDU5MjAwMAogICAgICAgIGR3TWF4VmlkZW9GcmFtZUJ1
+ZmZlclNpemUgICAgICA0NjA4MDAKICAgICAgICBkd0RlZmF1bHRGcmFtZUludGVydmFsICAgICAg
+ICAgMzMzMzMzCiAgICAgICAgYkZyYW1lSW50ZXJ2YWxUeXBlICAgICAgICAgICAgICAgICAgMQog
+ICAgICAgIGR3RnJhbWVJbnRlcnZhbCggMCkgICAgICAgICAgICAzMzMzMzMKICAgICAgVmlkZW9T
+dHJlYW1pbmcgSW50ZXJmYWNlIERlc2NyaXB0b3I6CiAgICAgICAgYkxlbmd0aCAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAzMAogICAgICAgIGJEZXNjcmlwdG9yVHlwZSAgICAgICAgICAgICAg
+ICAgICAgMzYKICAgICAgICBiRGVzY3JpcHRvclN1YnR5cGUgICAgICAgICAgICAgICAgICA3IChG
+UkFNRV9NSlBFRykKICAgICAgICBiRnJhbWVJbmRleCAgICAgICAgICAgICAgICAgICAgICAgICA1
+CiAgICAgICAgYm1DYXBhYmlsaXRpZXMgICAgICAgICAgICAgICAgICAgMHgwMQogICAgICAgICAg
+U3RpbGwgaW1hZ2Ugc3VwcG9ydGVkCiAgICAgICAgd1dpZHRoICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgMTI4MAogICAgICAgIHdIZWlnaHQgICAgICAgICAgICAgICAgICAgICAgICAgICA5NjAK
+ICAgICAgICBkd01pbkJpdFJhdGUgICAgICAgICAgICAgICAgNTg5ODI0MDAwCiAgICAgICAgZHdN
+YXhCaXRSYXRlICAgICAgICAgICAgICAgIDU4OTgyNDAwMAogICAgICAgIGR3TWF4VmlkZW9GcmFt
+ZUJ1ZmZlclNpemUgICAgIDI0NTc2MDAKICAgICAgICBkd0RlZmF1bHRGcmFtZUludGVydmFsICAg
+ICAgICAgMzMzMzMzCiAgICAgICAgYkZyYW1lSW50ZXJ2YWxUeXBlICAgICAgICAgICAgICAgICAg
+MQogICAgICAgIGR3RnJhbWVJbnRlcnZhbCggMCkgICAgICAgICAgICAzMzMzMzMKICAgICAgVmlk
+ZW9TdHJlYW1pbmcgSW50ZXJmYWNlIERlc2NyaXB0b3I6CiAgICAgICAgYkxlbmd0aCAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAzMAogICAgICAgIGJEZXNjcmlwdG9yVHlwZSAgICAgICAgICAg
+ICAgICAgICAgMzYKICAgICAgICBiRGVzY3JpcHRvclN1YnR5cGUgICAgICAgICAgICAgICAgICA3
+IChGUkFNRV9NSlBFRykKICAgICAgICBiRnJhbWVJbmRleCAgICAgICAgICAgICAgICAgICAgICAg
+ICA2CiAgICAgICAgYm1DYXBhYmlsaXRpZXMgICAgICAgICAgICAgICAgICAgMHgwMQogICAgICAg
+ICAgU3RpbGwgaW1hZ2Ugc3VwcG9ydGVkCiAgICAgICAgd1dpZHRoICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgMTkyMAogICAgICAgIHdIZWlnaHQgICAgICAgICAgICAgICAgICAgICAgICAgIDEw
+ODAKICAgICAgICBkd01pbkJpdFJhdGUgICAgICAgICAgICAgICAgOTk1MzI4MDAwCiAgICAgICAg
+ZHdNYXhCaXRSYXRlICAgICAgICAgICAgICAgIDk5NTMyODAwMAogICAgICAgIGR3TWF4VmlkZW9G
+cmFtZUJ1ZmZlclNpemUgICAgIDQxNDcyMDAKICAgICAgICBkd0RlZmF1bHRGcmFtZUludGVydmFs
+ICAgICAgICAgMzMzMzMzCiAgICAgICAgYkZyYW1lSW50ZXJ2YWxUeXBlICAgICAgICAgICAgICAg
+ICAgMQogICAgICAgIGR3RnJhbWVJbnRlcnZhbCggMCkgICAgICAgICAgICAzMzMzMzMKICAgICAg
+VmlkZW9TdHJlYW1pbmcgSW50ZXJmYWNlIERlc2NyaXB0b3I6CiAgICAgICAgYkxlbmd0aCAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAzMAogICAgICAgIGJEZXNjcmlwdG9yVHlwZSAgICAgICAg
+ICAgICAgICAgICAgMzYKICAgICAgICBiRGVzY3JpcHRvclN1YnR5cGUgICAgICAgICAgICAgICAg
+ICA3IChGUkFNRV9NSlBFRykKICAgICAgICBiRnJhbWVJbmRleCAgICAgICAgICAgICAgICAgICAg
+ICAgICA3CiAgICAgICAgYm1DYXBhYmlsaXRpZXMgICAgICAgICAgICAgICAgICAgMHgwMQogICAg
+ICAgICAgU3RpbGwgaW1hZ2Ugc3VwcG9ydGVkCiAgICAgICAgd1dpZHRoICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgIDY0MAogICAgICAgIHdIZWlnaHQgICAgICAgICAgICAgICAgICAgICAgICAg
+ICA2NDAKICAgICAgICBkd01pbkJpdFJhdGUgICAgICAgICAgICAgICAgMTk2NjA4MDAwCiAgICAg
+ICAgZHdNYXhCaXRSYXRlICAgICAgICAgICAgICAgIDE5NjYwODAwMAogICAgICAgIGR3TWF4Vmlk
+ZW9GcmFtZUJ1ZmZlclNpemUgICAgICA4MTkyMDAKICAgICAgICBkd0RlZmF1bHRGcmFtZUludGVy
+dmFsICAgICAgICAgMzMzMzMzCiAgICAgICAgYkZyYW1lSW50ZXJ2YWxUeXBlICAgICAgICAgICAg
+ICAgICAgMQogICAgICAgIGR3RnJhbWVJbnRlcnZhbCggMCkgICAgICAgICAgICAzMzMzMzMKICAg
+ICAgVmlkZW9TdHJlYW1pbmcgSW50ZXJmYWNlIERlc2NyaXB0b3I6CiAgICAgICAgYkxlbmd0aCAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAzMAogICAgICAgIGJEZXNjcmlwdG9yVHlwZSAgICAg
+ICAgICAgICAgICAgICAgMzYKICAgICAgICBiRGVzY3JpcHRvclN1YnR5cGUgICAgICAgICAgICAg
+ICAgICA3IChGUkFNRV9NSlBFRykKICAgICAgICBiRnJhbWVJbmRleCAgICAgICAgICAgICAgICAg
+ICAgICAgICA4CiAgICAgICAgYm1DYXBhYmlsaXRpZXMgICAgICAgICAgICAgICAgICAgMHgwMQog
+ICAgICAgICAgU3RpbGwgaW1hZ2Ugc3VwcG9ydGVkCiAgICAgICAgd1dpZHRoICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgMjU2MAogICAgICAgIHdIZWlnaHQgICAgICAgICAgICAgICAgICAgICAg
+ICAgIDE0NDAKICAgICAgICBkd01pbkJpdFJhdGUgICAgICAgICAgICAgICAgMTc2OTQ3MjAwMAog
+ICAgICAgIGR3TWF4Qml0UmF0ZSAgICAgICAgICAgICAgICAxNzY5NDcyMDAwCiAgICAgICAgZHdN
+YXhWaWRlb0ZyYW1lQnVmZmVyU2l6ZSAgICAgNzM3MjgwMAogICAgICAgIGR3RGVmYXVsdEZyYW1l
+SW50ZXJ2YWwgICAgICAgICAzMzMzMzMKICAgICAgICBiRnJhbWVJbnRlcnZhbFR5cGUgICAgICAg
+ICAgICAgICAgICAxCiAgICAgICAgZHdGcmFtZUludGVydmFsKCAwKSAgICAgICAgICAgIDMzMzMz
+MwogICAgICBWaWRlb1N0cmVhbWluZyBJbnRlcmZhY2UgRGVzY3JpcHRvcjoKICAgICAgICBiTGVu
+Z3RoICAgICAgICAgICAgICAgICAgICAgICAgICAgIDMwCiAgICAgICAgYkRlc2NyaXB0b3JUeXBl
+ICAgICAgICAgICAgICAgICAgICAzNgogICAgICAgIGJEZXNjcmlwdG9yU3VidHlwZSAgICAgICAg
+ICAgICAgICAgIDcgKEZSQU1FX01KUEVHKQogICAgICAgIGJGcmFtZUluZGV4ICAgICAgICAgICAg
+ICAgICAgICAgICAgIDkKICAgICAgICBibUNhcGFiaWxpdGllcyAgICAgICAgICAgICAgICAgICAw
+eDAxCiAgICAgICAgICBTdGlsbCBpbWFnZSBzdXBwb3J0ZWQKICAgICAgICB3V2lkdGggICAgICAg
+ICAgICAgICAgICAgICAgICAgICAyNTkyCiAgICAgICAgd0hlaWdodCAgICAgICAgICAgICAgICAg
+ICAgICAgICAgMTcyOAogICAgICAgIGR3TWluQml0UmF0ZSAgICAgICAgICAgICAgICAyMTQ5OTA4
+NDgwCiAgICAgICAgZHdNYXhCaXRSYXRlICAgICAgICAgICAgICAgIDIxNDk5MDg0ODAKICAgICAg
+ICBkd01heFZpZGVvRnJhbWVCdWZmZXJTaXplICAgICA4OTU3OTUyCiAgICAgICAgZHdEZWZhdWx0
+RnJhbWVJbnRlcnZhbCAgICAgICAgIDMzMzMzMwogICAgICAgIGJGcmFtZUludGVydmFsVHlwZSAg
+ICAgICAgICAgICAgICAgIDEKICAgICAgICBkd0ZyYW1lSW50ZXJ2YWwoIDApICAgICAgICAgICAg
+MzMzMzMzCiAgICAgIFZpZGVvU3RyZWFtaW5nIEludGVyZmFjZSBEZXNjcmlwdG9yOgogICAgICAg
+IGJMZW5ndGggICAgICAgICAgICAgICAgICAgICAgICAgICAgIDYKICAgICAgICBiRGVzY3JpcHRv
+clR5cGUgICAgICAgICAgICAgICAgICAgIDM2CiAgICAgICAgYkRlc2NyaXB0b3JTdWJ0eXBlICAg
+ICAgICAgICAgICAgICAxMyAoQ09MT1JGT1JNQVQpCiAgICAgICAgYkNvbG9yUHJpbWFyaWVzICAg
+ICAgICAgICAgICAgICAgICAgMSAoQlQuNzA5LHNSR0IpCiAgICAgICAgYlRyYW5zZmVyQ2hhcmFj
+dGVyaXN0aWNzICAgICAgICAgICAgMSAoQlQuNzA5KQogICAgICAgIGJNYXRyaXhDb2VmZmljaWVu
+dHMgICAgICAgICAgICAgICAgIDQgKFNNUFRFIDE3ME0gKEJULjYwMSkpCiAgICAgIFZpZGVvU3Ry
+ZWFtaW5nIEludGVyZmFjZSBEZXNjcmlwdG9yOgogICAgICAgIGJMZW5ndGggICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgMjcKICAgICAgICBiRGVzY3JpcHRvclR5cGUgICAgICAgICAgICAgICAg
+ICAgIDM2CiAgICAgICAgYkRlc2NyaXB0b3JTdWJ0eXBlICAgICAgICAgICAgICAgICAgNCAoRk9S
+TUFUX1VOQ09NUFJFU1NFRCkKICAgICAgICBiRm9ybWF0SW5kZXggICAgICAgICAgICAgICAgICAg
+ICAgICAyCiAgICAgICAgYk51bUZyYW1lRGVzY3JpcHRvcnMgICAgICAgICAgICAgICAgMgogICAg
+ICAgIGd1aWRGb3JtYXQgICAgICAgICAgICAgICAgICAgICAgICAgICAgezMyNTk1NTU5LTAwMDAt
+MDAxMC04MDAwLTAwYWEwMDM4OWI3MX0KICAgICAgICBiQml0c1BlclBpeGVsICAgICAgICAgICAg
+ICAgICAgICAgIDE2CiAgICAgICAgYkRlZmF1bHRGcmFtZUluZGV4ICAgICAgICAgICAgICAgICAg
+MQogICAgICAgIGJBc3BlY3RSYXRpb1ggICAgICAgICAgICAgICAgICAgICAgIDAKICAgICAgICBi
+QXNwZWN0UmF0aW9ZICAgICAgICAgICAgICAgICAgICAgICAwCiAgICAgICAgYm1JbnRlcmxhY2VG
+bGFncyAgICAgICAgICAgICAgICAgMHgwMAogICAgICAgICAgSW50ZXJsYWNlZCBzdHJlYW0gb3Ig
+dmFyaWFibGU6IE5vCiAgICAgICAgICBGaWVsZHMgcGVyIGZyYW1lOiAyIGZpZWxkcwogICAgICAg
+ICAgRmllbGQgMSBmaXJzdDogTm8KICAgICAgICAgIEZpZWxkIHBhdHRlcm46IEZpZWxkIDEgb25s
+eQogICAgICAgIGJDb3B5UHJvdGVjdCAgICAgICAgICAgICAgICAgICAgICAgIDAKICAgICAgVmlk
+ZW9TdHJlYW1pbmcgSW50ZXJmYWNlIERlc2NyaXB0b3I6CiAgICAgICAgYkxlbmd0aCAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAzMAogICAgICAgIGJEZXNjcmlwdG9yVHlwZSAgICAgICAgICAg
+ICAgICAgICAgMzYKICAgICAgICBiRGVzY3JpcHRvclN1YnR5cGUgICAgICAgICAgICAgICAgICA1
+IChGUkFNRV9VTkNPTVBSRVNTRUQpCiAgICAgICAgYkZyYW1lSW5kZXggICAgICAgICAgICAgICAg
+ICAgICAgICAgMQogICAgICAgIGJtQ2FwYWJpbGl0aWVzICAgICAgICAgICAgICAgICAgIDB4MDEK
+ICAgICAgICAgIFN0aWxsIGltYWdlIHN1cHBvcnRlZAogICAgICAgIHdXaWR0aCAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICA2NDAKICAgICAgICB3SGVpZ2h0ICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgNDgwCiAgICAgICAgZHdNaW5CaXRSYXRlICAgICAgICAgICAgICAgIDE0NzQ1NjAwMAog
+ICAgICAgIGR3TWF4Qml0UmF0ZSAgICAgICAgICAgICAgICAxNDc0NTYwMDAKICAgICAgICBkd01h
+eFZpZGVvRnJhbWVCdWZmZXJTaXplICAgICAgNjE0NDAwCiAgICAgICAgZHdEZWZhdWx0RnJhbWVJ
+bnRlcnZhbCAgICAgICAgIDMzMzMzMwogICAgICAgIGJGcmFtZUludGVydmFsVHlwZSAgICAgICAg
+ICAgICAgICAgIDEKICAgICAgICBkd0ZyYW1lSW50ZXJ2YWwoIDApICAgICAgICAgICAgMzMzMzMz
+CiAgICAgIFZpZGVvU3RyZWFtaW5nIEludGVyZmFjZSBEZXNjcmlwdG9yOgogICAgICAgIGJMZW5n
+dGggICAgICAgICAgICAgICAgICAgICAgICAgICAgMzAKICAgICAgICBiRGVzY3JpcHRvclR5cGUg
+ICAgICAgICAgICAgICAgICAgIDM2CiAgICAgICAgYkRlc2NyaXB0b3JTdWJ0eXBlICAgICAgICAg
+ICAgICAgICAgNSAoRlJBTUVfVU5DT01QUkVTU0VEKQogICAgICAgIGJGcmFtZUluZGV4ICAgICAg
+ICAgICAgICAgICAgICAgICAgIDIKICAgICAgICBibUNhcGFiaWxpdGllcyAgICAgICAgICAgICAg
+ICAgICAweDAxCiAgICAgICAgICBTdGlsbCBpbWFnZSBzdXBwb3J0ZWQKICAgICAgICB3V2lkdGgg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgNjQwCiAgICAgICAgd0hlaWdodCAgICAgICAgICAg
+ICAgICAgICAgICAgICAgIDM2MAogICAgICAgIGR3TWluQml0UmF0ZSAgICAgICAgICAgICAgICAx
+MTA1OTIwMDAKICAgICAgICBkd01heEJpdFJhdGUgICAgICAgICAgICAgICAgMTEwNTkyMDAwCiAg
+ICAgICAgZHdNYXhWaWRlb0ZyYW1lQnVmZmVyU2l6ZSAgICAgIDQ2MDgwMAogICAgICAgIGR3RGVm
+YXVsdEZyYW1lSW50ZXJ2YWwgICAgICAgICAzMzMzMzMKICAgICAgICBiRnJhbWVJbnRlcnZhbFR5
+cGUgICAgICAgICAgICAgICAgICAxCiAgICAgICAgZHdGcmFtZUludGVydmFsKCAwKSAgICAgICAg
+ICAgIDMzMzMzMwogICAgICBWaWRlb1N0cmVhbWluZyBJbnRlcmZhY2UgRGVzY3JpcHRvcjoKICAg
+ICAgICBiTGVuZ3RoICAgICAgICAgICAgICAgICAgICAgICAgICAgICA2CiAgICAgICAgYkRlc2Ny
+aXB0b3JUeXBlICAgICAgICAgICAgICAgICAgICAzNgogICAgICAgIGJEZXNjcmlwdG9yU3VidHlw
+ZSAgICAgICAgICAgICAgICAgMTMgKENPTE9SRk9STUFUKQogICAgICAgIGJDb2xvclByaW1hcmll
+cyAgICAgICAgICAgICAgICAgICAgIDEgKEJULjcwOSxzUkdCKQogICAgICAgIGJUcmFuc2ZlckNo
+YXJhY3RlcmlzdGljcyAgICAgICAgICAgIDEgKEJULjcwOSkKICAgICAgICBiTWF0cml4Q29lZmZp
+Y2llbnRzICAgICAgICAgICAgICAgICA0IChTTVBURSAxNzBNIChCVC42MDEpKQogICAgSW50ZXJm
+YWNlIERlc2NyaXB0b3I6CiAgICAgIGJMZW5ndGggICAgICAgICAgICAgICAgIDkKICAgICAgYkRl
+c2NyaXB0b3JUeXBlICAgICAgICAgNAogICAgICBiSW50ZXJmYWNlTnVtYmVyICAgICAgICAxCiAg
+ICAgIGJBbHRlcm5hdGVTZXR0aW5nICAgICAgIDEKICAgICAgYk51bUVuZHBvaW50cyAgICAgICAg
+ICAgMQogICAgICBiSW50ZXJmYWNlQ2xhc3MgICAgICAgIDE0IFZpZGVvCiAgICAgIGJJbnRlcmZh
+Y2VTdWJDbGFzcyAgICAgIDIgVmlkZW8gU3RyZWFtaW5nCiAgICAgIGJJbnRlcmZhY2VQcm90b2Nv
+bCAgICAgIDEgCiAgICAgIGlJbnRlcmZhY2UgICAgICAgICAgICAgIDAgCiAgICAgIEVuZHBvaW50
+IERlc2NyaXB0b3I6CiAgICAgICAgYkxlbmd0aCAgICAgICAgICAgICAgICAgNwogICAgICAgIGJE
+ZXNjcmlwdG9yVHlwZSAgICAgICAgIDUKICAgICAgICBiRW5kcG9pbnRBZGRyZXNzICAgICAweDgx
+ICBFUCAxIElOCiAgICAgICAgYm1BdHRyaWJ1dGVzICAgICAgICAgICAgNQogICAgICAgICAgVHJh
+bnNmZXIgVHlwZSAgICAgICAgICAgIElzb2Nocm9ub3VzCiAgICAgICAgICBTeW5jaCBUeXBlICAg
+ICAgICAgICAgICAgQXN5bmNocm9ub3VzCiAgICAgICAgICBVc2FnZSBUeXBlICAgICAgICAgICAg
+ICAgRGF0YQogICAgICAgIHdNYXhQYWNrZXRTaXplICAgICAweDAwYzAgIDF4IDE5MiBieXRlcwog
+ICAgICAgIGJJbnRlcnZhbCAgICAgICAgICAgICAgIDEKICAgIEludGVyZmFjZSBEZXNjcmlwdG9y
+OgogICAgICBiTGVuZ3RoICAgICAgICAgICAgICAgICA5CiAgICAgIGJEZXNjcmlwdG9yVHlwZSAg
+ICAgICAgIDQKICAgICAgYkludGVyZmFjZU51bWJlciAgICAgICAgMQogICAgICBiQWx0ZXJuYXRl
+U2V0dGluZyAgICAgICAyCiAgICAgIGJOdW1FbmRwb2ludHMgICAgICAgICAgIDEKICAgICAgYklu
+dGVyZmFjZUNsYXNzICAgICAgICAxNCBWaWRlbwogICAgICBiSW50ZXJmYWNlU3ViQ2xhc3MgICAg
+ICAyIFZpZGVvIFN0cmVhbWluZwogICAgICBiSW50ZXJmYWNlUHJvdG9jb2wgICAgICAxIAogICAg
+ICBpSW50ZXJmYWNlICAgICAgICAgICAgICAwIAogICAgICBFbmRwb2ludCBEZXNjcmlwdG9yOgog
+ICAgICAgIGJMZW5ndGggICAgICAgICAgICAgICAgIDcKICAgICAgICBiRGVzY3JpcHRvclR5cGUg
+ICAgICAgICA1CiAgICAgICAgYkVuZHBvaW50QWRkcmVzcyAgICAgMHg4MSAgRVAgMSBJTgogICAg
+ICAgIGJtQXR0cmlidXRlcyAgICAgICAgICAgIDUKICAgICAgICAgIFRyYW5zZmVyIFR5cGUgICAg
+ICAgICAgICBJc29jaHJvbm91cwogICAgICAgICAgU3luY2ggVHlwZSAgICAgICAgICAgICAgIEFz
+eW5jaHJvbm91cwogICAgICAgICAgVXNhZ2UgVHlwZSAgICAgICAgICAgICAgIERhdGEKICAgICAg
+ICB3TWF4UGFja2V0U2l6ZSAgICAgMHgwMTgwICAxeCAzODQgYnl0ZXMKICAgICAgICBiSW50ZXJ2
+YWwgICAgICAgICAgICAgICAxCiAgICBJbnRlcmZhY2UgRGVzY3JpcHRvcjoKICAgICAgYkxlbmd0
+aCAgICAgICAgICAgICAgICAgOQogICAgICBiRGVzY3JpcHRvclR5cGUgICAgICAgICA0CiAgICAg
+IGJJbnRlcmZhY2VOdW1iZXIgICAgICAgIDEKICAgICAgYkFsdGVybmF0ZVNldHRpbmcgICAgICAg
+MwogICAgICBiTnVtRW5kcG9pbnRzICAgICAgICAgICAxCiAgICAgIGJJbnRlcmZhY2VDbGFzcyAg
+ICAgICAgMTQgVmlkZW8KICAgICAgYkludGVyZmFjZVN1YkNsYXNzICAgICAgMiBWaWRlbyBTdHJl
+YW1pbmcKICAgICAgYkludGVyZmFjZVByb3RvY29sICAgICAgMSAKICAgICAgaUludGVyZmFjZSAg
+ICAgICAgICAgICAgMCAKICAgICAgRW5kcG9pbnQgRGVzY3JpcHRvcjoKICAgICAgICBiTGVuZ3Ro
+ICAgICAgICAgICAgICAgICA3CiAgICAgICAgYkRlc2NyaXB0b3JUeXBlICAgICAgICAgNQogICAg
+ICAgIGJFbmRwb2ludEFkZHJlc3MgICAgIDB4ODEgIEVQIDEgSU4KICAgICAgICBibUF0dHJpYnV0
+ZXMgICAgICAgICAgICA1CiAgICAgICAgICBUcmFuc2ZlciBUeXBlICAgICAgICAgICAgSXNvY2hy
+b25vdXMKICAgICAgICAgIFN5bmNoIFR5cGUgICAgICAgICAgICAgICBBc3luY2hyb25vdXMKICAg
+ICAgICAgIFVzYWdlIFR5cGUgICAgICAgICAgICAgICBEYXRhCiAgICAgICAgd01heFBhY2tldFNp
+emUgICAgIDB4MDIwMCAgMXggNTEyIGJ5dGVzCiAgICAgICAgYkludGVydmFsICAgICAgICAgICAg
+ICAgMQogICAgSW50ZXJmYWNlIERlc2NyaXB0b3I6CiAgICAgIGJMZW5ndGggICAgICAgICAgICAg
+ICAgIDkKICAgICAgYkRlc2NyaXB0b3JUeXBlICAgICAgICAgNAogICAgICBiSW50ZXJmYWNlTnVt
+YmVyICAgICAgICAxCiAgICAgIGJBbHRlcm5hdGVTZXR0aW5nICAgICAgIDQKICAgICAgYk51bUVu
+ZHBvaW50cyAgICAgICAgICAgMQogICAgICBiSW50ZXJmYWNlQ2xhc3MgICAgICAgIDE0IFZpZGVv
+CiAgICAgIGJJbnRlcmZhY2VTdWJDbGFzcyAgICAgIDIgVmlkZW8gU3RyZWFtaW5nCiAgICAgIGJJ
+bnRlcmZhY2VQcm90b2NvbCAgICAgIDEgCiAgICAgIGlJbnRlcmZhY2UgICAgICAgICAgICAgIDAg
+CiAgICAgIEVuZHBvaW50IERlc2NyaXB0b3I6CiAgICAgICAgYkxlbmd0aCAgICAgICAgICAgICAg
+ICAgNwogICAgICAgIGJEZXNjcmlwdG9yVHlwZSAgICAgICAgIDUKICAgICAgICBiRW5kcG9pbnRB
+ZGRyZXNzICAgICAweDgxICBFUCAxIElOCiAgICAgICAgYm1BdHRyaWJ1dGVzICAgICAgICAgICAg
+NQogICAgICAgICAgVHJhbnNmZXIgVHlwZSAgICAgICAgICAgIElzb2Nocm9ub3VzCiAgICAgICAg
+ICBTeW5jaCBUeXBlICAgICAgICAgICAgICAgQXN5bmNocm9ub3VzCiAgICAgICAgICBVc2FnZSBU
+eXBlICAgICAgICAgICAgICAgRGF0YQogICAgICAgIHdNYXhQYWNrZXRTaXplICAgICAweDAyODAg
+IDF4IDY0MCBieXRlcwogICAgICAgIGJJbnRlcnZhbCAgICAgICAgICAgICAgIDEKICAgIEludGVy
+ZmFjZSBEZXNjcmlwdG9yOgogICAgICBiTGVuZ3RoICAgICAgICAgICAgICAgICA5CiAgICAgIGJE
+ZXNjcmlwdG9yVHlwZSAgICAgICAgIDQKICAgICAgYkludGVyZmFjZU51bWJlciAgICAgICAgMQog
+ICAgICBiQWx0ZXJuYXRlU2V0dGluZyAgICAgICA1CiAgICAgIGJOdW1FbmRwb2ludHMgICAgICAg
+ICAgIDEKICAgICAgYkludGVyZmFjZUNsYXNzICAgICAgICAxNCBWaWRlbwogICAgICBiSW50ZXJm
+YWNlU3ViQ2xhc3MgICAgICAyIFZpZGVvIFN0cmVhbWluZwogICAgICBiSW50ZXJmYWNlUHJvdG9j
+b2wgICAgICAxIAogICAgICBpSW50ZXJmYWNlICAgICAgICAgICAgICAwIAogICAgICBFbmRwb2lu
+dCBEZXNjcmlwdG9yOgogICAgICAgIGJMZW5ndGggICAgICAgICAgICAgICAgIDcKICAgICAgICBi
+RGVzY3JpcHRvclR5cGUgICAgICAgICA1CiAgICAgICAgYkVuZHBvaW50QWRkcmVzcyAgICAgMHg4
+MSAgRVAgMSBJTgogICAgICAgIGJtQXR0cmlidXRlcyAgICAgICAgICAgIDUKICAgICAgICAgIFRy
+YW5zZmVyIFR5cGUgICAgICAgICAgICBJc29jaHJvbm91cwogICAgICAgICAgU3luY2ggVHlwZSAg
+ICAgICAgICAgICAgIEFzeW5jaHJvbm91cwogICAgICAgICAgVXNhZ2UgVHlwZSAgICAgICAgICAg
+ICAgIERhdGEKICAgICAgICB3TWF4UGFja2V0U2l6ZSAgICAgMHgwMzIwICAxeCA4MDAgYnl0ZXMK
+ICAgICAgICBiSW50ZXJ2YWwgICAgICAgICAgICAgICAxCiAgICBJbnRlcmZhY2UgRGVzY3JpcHRv
+cjoKICAgICAgYkxlbmd0aCAgICAgICAgICAgICAgICAgOQogICAgICBiRGVzY3JpcHRvclR5cGUg
+ICAgICAgICA0CiAgICAgIGJJbnRlcmZhY2VOdW1iZXIgICAgICAgIDEKICAgICAgYkFsdGVybmF0
+ZVNldHRpbmcgICAgICAgNgogICAgICBiTnVtRW5kcG9pbnRzICAgICAgICAgICAxCiAgICAgIGJJ
+bnRlcmZhY2VDbGFzcyAgICAgICAgMTQgVmlkZW8KICAgICAgYkludGVyZmFjZVN1YkNsYXNzICAg
+ICAgMiBWaWRlbyBTdHJlYW1pbmcKICAgICAgYkludGVyZmFjZVByb3RvY29sICAgICAgMSAKICAg
+ICAgaUludGVyZmFjZSAgICAgICAgICAgICAgMCAKICAgICAgRW5kcG9pbnQgRGVzY3JpcHRvcjoK
+ICAgICAgICBiTGVuZ3RoICAgICAgICAgICAgICAgICA3CiAgICAgICAgYkRlc2NyaXB0b3JUeXBl
+ICAgICAgICAgNQogICAgICAgIGJFbmRwb2ludEFkZHJlc3MgICAgIDB4ODEgIEVQIDEgSU4KICAg
+ICAgICBibUF0dHJpYnV0ZXMgICAgICAgICAgICA1CiAgICAgICAgICBUcmFuc2ZlciBUeXBlICAg
+ICAgICAgICAgSXNvY2hyb25vdXMKICAgICAgICAgIFN5bmNoIFR5cGUgICAgICAgICAgICAgICBB
+c3luY2hyb25vdXMKICAgICAgICAgIFVzYWdlIFR5cGUgICAgICAgICAgICAgICBEYXRhCiAgICAg
+ICAgd01heFBhY2tldFNpemUgICAgIDB4MDNiMCAgMXggOTQ0IGJ5dGVzCiAgICAgICAgYkludGVy
+dmFsICAgICAgICAgICAgICAgMQogICAgSW50ZXJmYWNlIERlc2NyaXB0b3I6CiAgICAgIGJMZW5n
+dGggICAgICAgICAgICAgICAgIDkKICAgICAgYkRlc2NyaXB0b3JUeXBlICAgICAgICAgNAogICAg
+ICBiSW50ZXJmYWNlTnVtYmVyICAgICAgICAxCiAgICAgIGJBbHRlcm5hdGVTZXR0aW5nICAgICAg
+IDcKICAgICAgYk51bUVuZHBvaW50cyAgICAgICAgICAgMQogICAgICBiSW50ZXJmYWNlQ2xhc3Mg
+ICAgICAgIDE0IFZpZGVvCiAgICAgIGJJbnRlcmZhY2VTdWJDbGFzcyAgICAgIDIgVmlkZW8gU3Ry
+ZWFtaW5nCiAgICAgIGJJbnRlcmZhY2VQcm90b2NvbCAgICAgIDEgCiAgICAgIGlJbnRlcmZhY2Ug
+ICAgICAgICAgICAgIDAgCiAgICAgIEVuZHBvaW50IERlc2NyaXB0b3I6CiAgICAgICAgYkxlbmd0
+aCAgICAgICAgICAgICAgICAgNwogICAgICAgIGJEZXNjcmlwdG9yVHlwZSAgICAgICAgIDUKICAg
+ICAgICBiRW5kcG9pbnRBZGRyZXNzICAgICAweDgxICBFUCAxIElOCiAgICAgICAgYm1BdHRyaWJ1
+dGVzICAgICAgICAgICAgNQogICAgICAgICAgVHJhbnNmZXIgVHlwZSAgICAgICAgICAgIElzb2No
+cm9ub3VzCiAgICAgICAgICBTeW5jaCBUeXBlICAgICAgICAgICAgICAgQXN5bmNocm9ub3VzCiAg
+ICAgICAgICBVc2FnZSBUeXBlICAgICAgICAgICAgICAgRGF0YQogICAgICAgIHdNYXhQYWNrZXRT
+aXplICAgICAweDBhODAgIDJ4IDY0MCBieXRlcwogICAgICAgIGJJbnRlcnZhbCAgICAgICAgICAg
+ICAgIDEKICAgIEludGVyZmFjZSBEZXNjcmlwdG9yOgogICAgICBiTGVuZ3RoICAgICAgICAgICAg
+ICAgICA5CiAgICAgIGJEZXNjcmlwdG9yVHlwZSAgICAgICAgIDQKICAgICAgYkludGVyZmFjZU51
+bWJlciAgICAgICAgMQogICAgICBiQWx0ZXJuYXRlU2V0dGluZyAgICAgICA4CiAgICAgIGJOdW1F
+bmRwb2ludHMgICAgICAgICAgIDEKICAgICAgYkludGVyZmFjZUNsYXNzICAgICAgICAxNCBWaWRl
+bwogICAgICBiSW50ZXJmYWNlU3ViQ2xhc3MgICAgICAyIFZpZGVvIFN0cmVhbWluZwogICAgICBi
+SW50ZXJmYWNlUHJvdG9jb2wgICAgICAxIAogICAgICBpSW50ZXJmYWNlICAgICAgICAgICAgICAw
+IAogICAgICBFbmRwb2ludCBEZXNjcmlwdG9yOgogICAgICAgIGJMZW5ndGggICAgICAgICAgICAg
+ICAgIDcKICAgICAgICBiRGVzY3JpcHRvclR5cGUgICAgICAgICA1CiAgICAgICAgYkVuZHBvaW50
+QWRkcmVzcyAgICAgMHg4MSAgRVAgMSBJTgogICAgICAgIGJtQXR0cmlidXRlcyAgICAgICAgICAg
+IDUKICAgICAgICAgIFRyYW5zZmVyIFR5cGUgICAgICAgICAgICBJc29jaHJvbm91cwogICAgICAg
+ICAgU3luY2ggVHlwZSAgICAgICAgICAgICAgIEFzeW5jaHJvbm91cwogICAgICAgICAgVXNhZ2Ug
+VHlwZSAgICAgICAgICAgICAgIERhdGEKICAgICAgICB3TWF4UGFja2V0U2l6ZSAgICAgMHgwYjIw
+ICAyeCA4MDAgYnl0ZXMKICAgICAgICBiSW50ZXJ2YWwgICAgICAgICAgICAgICAxCiAgICBJbnRl
+cmZhY2UgRGVzY3JpcHRvcjoKICAgICAgYkxlbmd0aCAgICAgICAgICAgICAgICAgOQogICAgICBi
+RGVzY3JpcHRvclR5cGUgICAgICAgICA0CiAgICAgIGJJbnRlcmZhY2VOdW1iZXIgICAgICAgIDEK
+ICAgICAgYkFsdGVybmF0ZVNldHRpbmcgICAgICAgOQogICAgICBiTnVtRW5kcG9pbnRzICAgICAg
+ICAgICAxCiAgICAgIGJJbnRlcmZhY2VDbGFzcyAgICAgICAgMTQgVmlkZW8KICAgICAgYkludGVy
+ZmFjZVN1YkNsYXNzICAgICAgMiBWaWRlbyBTdHJlYW1pbmcKICAgICAgYkludGVyZmFjZVByb3Rv
+Y29sICAgICAgMSAKICAgICAgaUludGVyZmFjZSAgICAgICAgICAgICAgMCAKICAgICAgRW5kcG9p
+bnQgRGVzY3JpcHRvcjoKICAgICAgICBiTGVuZ3RoICAgICAgICAgICAgICAgICA3CiAgICAgICAg
+YkRlc2NyaXB0b3JUeXBlICAgICAgICAgNQogICAgICAgIGJFbmRwb2ludEFkZHJlc3MgICAgIDB4
+ODEgIEVQIDEgSU4KICAgICAgICBibUF0dHJpYnV0ZXMgICAgICAgICAgICA1CiAgICAgICAgICBU
+cmFuc2ZlciBUeXBlICAgICAgICAgICAgSXNvY2hyb25vdXMKICAgICAgICAgIFN5bmNoIFR5cGUg
+ICAgICAgICAgICAgICBBc3luY2hyb25vdXMKICAgICAgICAgIFVzYWdlIFR5cGUgICAgICAgICAg
+ICAgICBEYXRhCiAgICAgICAgd01heFBhY2tldFNpemUgICAgIDB4MGJlMCAgMnggOTkyIGJ5dGVz
+CiAgICAgICAgYkludGVydmFsICAgICAgICAgICAgICAgMQogICAgSW50ZXJmYWNlIERlc2NyaXB0
+b3I6CiAgICAgIGJMZW5ndGggICAgICAgICAgICAgICAgIDkKICAgICAgYkRlc2NyaXB0b3JUeXBl
+ICAgICAgICAgNAogICAgICBiSW50ZXJmYWNlTnVtYmVyICAgICAgICAxCiAgICAgIGJBbHRlcm5h
+dGVTZXR0aW5nICAgICAgMTAKICAgICAgYk51bUVuZHBvaW50cyAgICAgICAgICAgMQogICAgICBi
+SW50ZXJmYWNlQ2xhc3MgICAgICAgIDE0IFZpZGVvCiAgICAgIGJJbnRlcmZhY2VTdWJDbGFzcyAg
+ICAgIDIgVmlkZW8gU3RyZWFtaW5nCiAgICAgIGJJbnRlcmZhY2VQcm90b2NvbCAgICAgIDEgCiAg
+ICAgIGlJbnRlcmZhY2UgICAgICAgICAgICAgIDAgCiAgICAgIEVuZHBvaW50IERlc2NyaXB0b3I6
+CiAgICAgICAgYkxlbmd0aCAgICAgICAgICAgICAgICAgNwogICAgICAgIGJEZXNjcmlwdG9yVHlw
+ZSAgICAgICAgIDUKICAgICAgICBiRW5kcG9pbnRBZGRyZXNzICAgICAweDgxICBFUCAxIElOCiAg
+ICAgICAgYm1BdHRyaWJ1dGVzICAgICAgICAgICAgNQogICAgICAgICAgVHJhbnNmZXIgVHlwZSAg
+ICAgICAgICAgIElzb2Nocm9ub3VzCiAgICAgICAgICBTeW5jaCBUeXBlICAgICAgICAgICAgICAg
+QXN5bmNocm9ub3VzCiAgICAgICAgICBVc2FnZSBUeXBlICAgICAgICAgICAgICAgRGF0YQogICAg
+ICAgIHdNYXhQYWNrZXRTaXplICAgICAweDEzYzAgIDN4IDk2MCBieXRlcwogICAgICAgIGJJbnRl
+cnZhbCAgICAgICAgICAgICAgIDEKICAgIEludGVyZmFjZSBEZXNjcmlwdG9yOgogICAgICBiTGVu
+Z3RoICAgICAgICAgICAgICAgICA5CiAgICAgIGJEZXNjcmlwdG9yVHlwZSAgICAgICAgIDQKICAg
+ICAgYkludGVyZmFjZU51bWJlciAgICAgICAgMQogICAgICBiQWx0ZXJuYXRlU2V0dGluZyAgICAg
+IDExCiAgICAgIGJOdW1FbmRwb2ludHMgICAgICAgICAgIDEKICAgICAgYkludGVyZmFjZUNsYXNz
+ICAgICAgICAxNCBWaWRlbwogICAgICBiSW50ZXJmYWNlU3ViQ2xhc3MgICAgICAyIFZpZGVvIFN0
+cmVhbWluZwogICAgICBiSW50ZXJmYWNlUHJvdG9jb2wgICAgICAxIAogICAgICBpSW50ZXJmYWNl
+ICAgICAgICAgICAgICAwIAogICAgICBFbmRwb2ludCBEZXNjcmlwdG9yOgogICAgICAgIGJMZW5n
+dGggICAgICAgICAgICAgICAgIDcKICAgICAgICBiRGVzY3JpcHRvclR5cGUgICAgICAgICA1CiAg
+ICAgICAgYkVuZHBvaW50QWRkcmVzcyAgICAgMHg4MSAgRVAgMSBJTgogICAgICAgIGJtQXR0cmli
+dXRlcyAgICAgICAgICAgIDUKICAgICAgICAgIFRyYW5zZmVyIFR5cGUgICAgICAgICAgICBJc29j
+aHJvbm91cwogICAgICAgICAgU3luY2ggVHlwZSAgICAgICAgICAgICAgIEFzeW5jaHJvbm91cwog
+ICAgICAgICAgVXNhZ2UgVHlwZSAgICAgICAgICAgICAgIERhdGEKICAgICAgICB3TWF4UGFja2V0
+U2l6ZSAgICAgMHgxM2ZjICAzeCAxMDIwIGJ5dGVzCiAgICAgICAgYkludGVydmFsICAgICAgICAg
+ICAgICAgMQogICAgSW50ZXJmYWNlIEFzc29jaWF0aW9uOgogICAgICBiTGVuZ3RoICAgICAgICAg
+ICAgICAgICA4CiAgICAgIGJEZXNjcmlwdG9yVHlwZSAgICAgICAgMTEKICAgICAgYkZpcnN0SW50
+ZXJmYWNlICAgICAgICAgMgogICAgICBiSW50ZXJmYWNlQ291bnQgICAgICAgICAyCiAgICAgIGJG
+dW5jdGlvbkNsYXNzICAgICAgICAgMTQgVmlkZW8KICAgICAgYkZ1bmN0aW9uU3ViQ2xhc3MgICAg
+ICAgMyBWaWRlbyBJbnRlcmZhY2UgQ29sbGVjdGlvbgogICAgICBiRnVuY3Rpb25Qcm90b2NvbCAg
+ICAgICAwIAogICAgICBpRnVuY3Rpb24gICAgICAgICAgICAgIDExIEhQIElSIENhbWVyYQogICAg
+SW50ZXJmYWNlIERlc2NyaXB0b3I6CiAgICAgIGJMZW5ndGggICAgICAgICAgICAgICAgIDkKICAg
+ICAgYkRlc2NyaXB0b3JUeXBlICAgICAgICAgNAogICAgICBiSW50ZXJmYWNlTnVtYmVyICAgICAg
+ICAyCiAgICAgIGJBbHRlcm5hdGVTZXR0aW5nICAgICAgIDAKICAgICAgYk51bUVuZHBvaW50cyAg
+ICAgICAgICAgMQogICAgICBiSW50ZXJmYWNlQ2xhc3MgICAgICAgIDE0IFZpZGVvCiAgICAgIGJJ
+bnRlcmZhY2VTdWJDbGFzcyAgICAgIDEgVmlkZW8gQ29udHJvbAogICAgICBiSW50ZXJmYWNlUHJv
+dG9jb2wgICAgICAxIAogICAgICBpSW50ZXJmYWNlICAgICAgICAgICAgIDExIEhQIElSIENhbWVy
+YQogICAgICBWaWRlb0NvbnRyb2wgSW50ZXJmYWNlIERlc2NyaXB0b3I6CiAgICAgICAgYkxlbmd0
+aCAgICAgICAgICAgICAgICAxMwogICAgICAgIGJEZXNjcmlwdG9yVHlwZSAgICAgICAgMzYKICAg
+ICAgICBiRGVzY3JpcHRvclN1YnR5cGUgICAgICAxIChIRUFERVIpCiAgICAgICAgYmNkVVZDICAg
+ICAgICAgICAgICAgMS41MAogICAgICAgIHdUb3RhbExlbmd0aCAgICAgICAweDAwNmYKICAgICAg
+ICBkd0Nsb2NrRnJlcXVlbmN5ICAgICAgIDQ4LjAwMDAwME1IegogICAgICAgIGJJbkNvbGxlY3Rp
+b24gICAgICAgICAgIDEKICAgICAgICBiYUludGVyZmFjZU5yKCAwKSAgICAgICAzCiAgICAgIFZp
+ZGVvQ29udHJvbCBJbnRlcmZhY2UgRGVzY3JpcHRvcjoKICAgICAgICBiTGVuZ3RoICAgICAgICAg
+ICAgICAgIDE4CiAgICAgICAgYkRlc2NyaXB0b3JUeXBlICAgICAgICAzNgogICAgICAgIGJEZXNj
+cmlwdG9yU3VidHlwZSAgICAgIDIgKElOUFVUX1RFUk1JTkFMKQogICAgICAgIGJUZXJtaW5hbElE
+ICAgICAgICAgICAgIDEKICAgICAgICB3VGVybWluYWxUeXBlICAgICAgMHgwMjAxIENhbWVyYSBT
+ZW5zb3IKICAgICAgICBiQXNzb2NUZXJtaW5hbCAgICAgICAgICAwCiAgICAgICAgaVRlcm1pbmFs
+ICAgICAgICAgICAgICAgMCAKICAgICAgICB3T2JqZWN0aXZlRm9jYWxMZW5ndGhNaW4gICAgICAw
+CiAgICAgICAgd09iamVjdGl2ZUZvY2FsTGVuZ3RoTWF4ICAgICAgMAogICAgICAgIHdPY3VsYXJG
+b2NhbExlbmd0aCAgICAgICAgICAgIDAKICAgICAgICBiQ29udHJvbFNpemUgICAgICAgICAgICAg
+ICAgICAzCiAgICAgICAgYm1Db250cm9scyAgICAgICAgICAgMHgwMDI0MDAwMAogICAgICAgICAg
+UHJpdmFjeQogICAgICAgICAgUmVnaW9uIG9mIEludGVyZXN0CiAgICAgIFZpZGVvQ29udHJvbCBJ
+bnRlcmZhY2UgRGVzY3JpcHRvcjoKICAgICAgICBiTGVuZ3RoICAgICAgICAgICAgICAgIDEzCiAg
+ICAgICAgYkRlc2NyaXB0b3JUeXBlICAgICAgICAzNgogICAgICAgIGJEZXNjcmlwdG9yU3VidHlw
+ZSAgICAgIDUgKFBST0NFU1NJTkdfVU5JVCkKICAgICAgICBiVW5pdElEICAgICAgICAgICAgICAg
+ICAyCiAgICAgICAgYlNvdXJjZUlEICAgICAgICAgICAgICAgMQogICAgICAgIHdNYXhNdWx0aXBs
+aWVyICAgICAgMTYzODQKICAgICAgICBiQ29udHJvbFNpemUgICAgICAgICAgICAzCiAgICAgICAg
+Ym1Db250cm9scyAgICAgMHgwMDAwMDAwMAogICAgICAgIGlQcm9jZXNzaW5nICAgICAgICAgICAg
+IDAgCiAgICAgICAgYm1WaWRlb1N0YW5kYXJkcyAgICAgMHgwMAogICAgICBWaWRlb0NvbnRyb2wg
+SW50ZXJmYWNlIERlc2NyaXB0b3I6CiAgICAgICAgYkxlbmd0aCAgICAgICAgICAgICAgICAyOQog
+ICAgICAgIGJEZXNjcmlwdG9yVHlwZSAgICAgICAgMzYKICAgICAgICBiRGVzY3JpcHRvclN1YnR5
+cGUgICAgICA2IChFWFRFTlNJT05fVU5JVCkKICAgICAgICBiVW5pdElEICAgICAgICAgICAgICAg
+ICA3CiAgICAgICAgZ3VpZEV4dGVuc2lvbkNvZGUgICAgICAgICB7MGYzZjk1ZGMtMjYzMi00YzRl
+LTkyYzktYTA0NzgyZjQzYmM4fQogICAgICAgIGJOdW1Db250cm9scyAgICAgICAgICAgIDQKICAg
+ICAgICBiTnJJblBpbnMgICAgICAgICAgICAgICAxCiAgICAgICAgYmFTb3VyY2VJRCggMCkgICAg
+ICAgICAgMgogICAgICAgIGJDb250cm9sU2l6ZSAgICAgICAgICAgIDQKICAgICAgICBibUNvbnRy
+b2xzKCAwKSAgICAgICAweGUwCiAgICAgICAgYm1Db250cm9scyggMSkgICAgICAgMHgwMQogICAg
+ICAgIGJtQ29udHJvbHMoIDIpICAgICAgIDB4MDAKICAgICAgICBibUNvbnRyb2xzKCAzKSAgICAg
+ICAweDAwCiAgICAgICAgaUV4dGVuc2lvbiAgICAgICAgICAgICAgMCAKICAgICAgVmlkZW9Db250
+cm9sIEludGVyZmFjZSBEZXNjcmlwdG9yOgogICAgICAgIGJMZW5ndGggICAgICAgICAgICAgICAg
+MjkKICAgICAgICBiRGVzY3JpcHRvclR5cGUgICAgICAgIDM2CiAgICAgICAgYkRlc2NyaXB0b3JT
+dWJ0eXBlICAgICAgNiAoRVhURU5TSU9OX1VOSVQpCiAgICAgICAgYlVuaXRJRCAgICAgICAgICAg
+ICAgICAgNAogICAgICAgIGd1aWRFeHRlbnNpb25Db2RlICAgICAgICAgezYzNjEwNjgyLTUwNzAt
+NDlhYi1iOGNjLWIzODU1ZThkMjIxZH0KICAgICAgICBiTnVtQ29udHJvbHMgICAgICAgICAgIDI1
+CiAgICAgICAgYk5ySW5QaW5zICAgICAgICAgICAgICAgMQogICAgICAgIGJhU291cmNlSUQoIDAp
+ICAgICAgICAgIDcKICAgICAgICBiQ29udHJvbFNpemUgICAgICAgICAgICA0CiAgICAgICAgYm1D
+b250cm9scyggMCkgICAgICAgMHhmZgogICAgICAgIGJtQ29udHJvbHMoIDEpICAgICAgIDB4ZmYK
+ICAgICAgICBibUNvbnRyb2xzKCAyKSAgICAgICAweDc3CiAgICAgICAgYm1Db250cm9scyggMykg
+ICAgICAgMHgwNwogICAgICAgIGlFeHRlbnNpb24gICAgICAgICAgICAgIDAgCiAgICAgIFZpZGVv
+Q29udHJvbCBJbnRlcmZhY2UgRGVzY3JpcHRvcjoKICAgICAgICBiTGVuZ3RoICAgICAgICAgICAg
+ICAgICA5CiAgICAgICAgYkRlc2NyaXB0b3JUeXBlICAgICAgICAzNgogICAgICAgIGJEZXNjcmlw
+dG9yU3VidHlwZSAgICAgIDMgKE9VVFBVVF9URVJNSU5BTCkKICAgICAgICBiVGVybWluYWxJRCAg
+ICAgICAgICAgICA1CiAgICAgICAgd1Rlcm1pbmFsVHlwZSAgICAgIDB4MDEwMSBVU0IgU3RyZWFt
+aW5nCiAgICAgICAgYkFzc29jVGVybWluYWwgICAgICAgICAgMAogICAgICAgIGJTb3VyY2VJRCAg
+ICAgICAgICAgICAgIDQKICAgICAgICBpVGVybWluYWwgICAgICAgICAgICAgICAwIAogICAgICBF
+bmRwb2ludCBEZXNjcmlwdG9yOgogICAgICAgIGJMZW5ndGggICAgICAgICAgICAgICAgIDcKICAg
+ICAgICBiRGVzY3JpcHRvclR5cGUgICAgICAgICA1CiAgICAgICAgYkVuZHBvaW50QWRkcmVzcyAg
+ICAgMHg4NCAgRVAgNCBJTgogICAgICAgIGJtQXR0cmlidXRlcyAgICAgICAgICAgIDMKICAgICAg
+ICAgIFRyYW5zZmVyIFR5cGUgICAgICAgICAgICBJbnRlcnJ1cHQKICAgICAgICAgIFN5bmNoIFR5
+cGUgICAgICAgICAgICAgICBOb25lCiAgICAgICAgICBVc2FnZSBUeXBlICAgICAgICAgICAgICAg
+RGF0YQogICAgICAgIHdNYXhQYWNrZXRTaXplICAgICAweDAwMTAgIDF4IDE2IGJ5dGVzCiAgICAg
+ICAgYkludGVydmFsICAgICAgICAgICAgICAgOAogICAgICAgIFZpZGVvQ29udHJvbCBFbmRwb2lu
+dCBEZXNjcmlwdG9yOgogICAgICAgICAgYkxlbmd0aCAgICAgICAgICAgICAgICAgNQogICAgICAg
+ICAgYkRlc2NyaXB0b3JUeXBlICAgICAgICAzNwogICAgICAgICAgYkRlc2NyaXB0b3JTdWJ0eXBl
+ICAgICAgMyAoRVBfSU5URVJSVVBUKQogICAgICAgICAgd01heFRyYW5zZmVyU2l6ZSAgICAgMTAy
+OQogICAgSW50ZXJmYWNlIERlc2NyaXB0b3I6CiAgICAgIGJMZW5ndGggICAgICAgICAgICAgICAg
+IDkKICAgICAgYkRlc2NyaXB0b3JUeXBlICAgICAgICAgNAogICAgICBiSW50ZXJmYWNlTnVtYmVy
+ICAgICAgICAzCiAgICAgIGJBbHRlcm5hdGVTZXR0aW5nICAgICAgIDAKICAgICAgYk51bUVuZHBv
+aW50cyAgICAgICAgICAgMAogICAgICBiSW50ZXJmYWNlQ2xhc3MgICAgICAgIDE0IFZpZGVvCiAg
+ICAgIGJJbnRlcmZhY2VTdWJDbGFzcyAgICAgIDIgVmlkZW8gU3RyZWFtaW5nCiAgICAgIGJJbnRl
+cmZhY2VQcm90b2NvbCAgICAgIDEgCiAgICAgIGlJbnRlcmZhY2UgICAgICAgICAgICAgIDAgCiAg
+ICAgIFZpZGVvU3RyZWFtaW5nIEludGVyZmFjZSBEZXNjcmlwdG9yOgogICAgICAgIGJMZW5ndGgg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgMTQKICAgICAgICBiRGVzY3JpcHRvclR5cGUgICAg
+ICAgICAgICAgICAgICAgIDM2CiAgICAgICAgYkRlc2NyaXB0b3JTdWJ0eXBlICAgICAgICAgICAg
+ICAgICAgMSAoSU5QVVRfSEVBREVSKQogICAgICAgIGJOdW1Gb3JtYXRzICAgICAgICAgICAgICAg
+ICAgICAgICAgIDEKICAgICAgICB3VG90YWxMZW5ndGggICAgICAgICAgICAgICAgICAgMHgwMDRk
+CiAgICAgICAgYkVuZHBvaW50QWRkcmVzcyAgICAgICAgICAgICAgICAgMHg4MiAgRVAgMiBJTgog
+ICAgICAgIGJtSW5mbyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDAKICAgICAgICBiVGVy
+bWluYWxMaW5rICAgICAgICAgICAgICAgICAgICAgICA1CiAgICAgICAgYlN0aWxsQ2FwdHVyZU1l
+dGhvZCAgICAgICAgICAgICAgICAgMQogICAgICAgIGJUcmlnZ2VyU3VwcG9ydCAgICAgICAgICAg
+ICAgICAgICAgIDAKICAgICAgICBiVHJpZ2dlclVzYWdlICAgICAgICAgICAgICAgICAgICAgICAw
+CiAgICAgICAgYkNvbnRyb2xTaXplICAgICAgICAgICAgICAgICAgICAgICAgMQogICAgICAgIGJt
+YUNvbnRyb2xzKCAwKSAgICAgICAgICAgICAgICAgICAgIDAKICAgICAgVmlkZW9TdHJlYW1pbmcg
+SW50ZXJmYWNlIERlc2NyaXB0b3I6CiAgICAgICAgYkxlbmd0aCAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAyNwogICAgICAgIGJEZXNjcmlwdG9yVHlwZSAgICAgICAgICAgICAgICAgICAgMzYK
+ICAgICAgICBiRGVzY3JpcHRvclN1YnR5cGUgICAgICAgICAgICAgICAgICA0IChGT1JNQVRfVU5D
+T01QUkVTU0VEKQogICAgICAgIGJGb3JtYXRJbmRleCAgICAgICAgICAgICAgICAgICAgICAgIDEK
+ICAgICAgICBiTnVtRnJhbWVEZXNjcmlwdG9ycyAgICAgICAgICAgICAgICAxCiAgICAgICAgZ3Vp
+ZEZvcm1hdCAgICAgICAgICAgICAgICAgICAgICAgICAgICB7MDAwMDAwMzItMDAwMi0wMDEwLTgw
+MDAtMDBhYTAwMzg5YjcxfQogICAgICAgIGJCaXRzUGVyUGl4ZWwgICAgICAgICAgICAgICAgICAg
+ICAgIDgKICAgICAgICBiRGVmYXVsdEZyYW1lSW5kZXggICAgICAgICAgICAgICAgICAxCiAgICAg
+ICAgYkFzcGVjdFJhdGlvWCAgICAgICAgICAgICAgICAgICAgICAgMAogICAgICAgIGJBc3BlY3RS
+YXRpb1kgICAgICAgICAgICAgICAgICAgICAgIDAKICAgICAgICBibUludGVybGFjZUZsYWdzICAg
+ICAgICAgICAgICAgICAweDAwCiAgICAgICAgICBJbnRlcmxhY2VkIHN0cmVhbSBvciB2YXJpYWJs
+ZTogTm8KICAgICAgICAgIEZpZWxkcyBwZXIgZnJhbWU6IDIgZmllbGRzCiAgICAgICAgICBGaWVs
+ZCAxIGZpcnN0OiBObwogICAgICAgICAgRmllbGQgcGF0dGVybjogRmllbGQgMSBvbmx5CiAgICAg
+ICAgYkNvcHlQcm90ZWN0ICAgICAgICAgICAgICAgICAgICAgICAgMAogICAgICBWaWRlb1N0cmVh
+bWluZyBJbnRlcmZhY2UgRGVzY3JpcHRvcjoKICAgICAgICBiTGVuZ3RoICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgIDMwCiAgICAgICAgYkRlc2NyaXB0b3JUeXBlICAgICAgICAgICAgICAgICAg
+ICAzNgogICAgICAgIGJEZXNjcmlwdG9yU3VidHlwZSAgICAgICAgICAgICAgICAgIDUgKEZSQU1F
+X1VOQ09NUFJFU1NFRCkKICAgICAgICBiRnJhbWVJbmRleCAgICAgICAgICAgICAgICAgICAgICAg
+ICAxCiAgICAgICAgYm1DYXBhYmlsaXRpZXMgICAgICAgICAgICAgICAgICAgMHgwMQogICAgICAg
+ICAgU3RpbGwgaW1hZ2Ugc3VwcG9ydGVkCiAgICAgICAgd1dpZHRoICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgIDY0MAogICAgICAgIHdIZWlnaHQgICAgICAgICAgICAgICAgICAgICAgICAgICA0
+ODAKICAgICAgICBkd01pbkJpdFJhdGUgICAgICAgICAgICAgICAgIDczNzI4MDAwCiAgICAgICAg
+ZHdNYXhCaXRSYXRlICAgICAgICAgICAgICAgICA3MzcyODAwMAogICAgICAgIGR3TWF4VmlkZW9G
+cmFtZUJ1ZmZlclNpemUgICAgICA2MTQ0MDAKICAgICAgICBkd0RlZmF1bHRGcmFtZUludGVydmFs
+ICAgICAgICAgMzMzMzMzCiAgICAgICAgYkZyYW1lSW50ZXJ2YWxUeXBlICAgICAgICAgICAgICAg
+ICAgMQogICAgICAgIGR3RnJhbWVJbnRlcnZhbCggMCkgICAgICAgICAgICAzMzMzMzMKICAgICAg
+VmlkZW9TdHJlYW1pbmcgSW50ZXJmYWNlIERlc2NyaXB0b3I6CiAgICAgICAgYkxlbmd0aCAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgNgogICAgICAgIGJEZXNjcmlwdG9yVHlwZSAgICAgICAg
+ICAgICAgICAgICAgMzYKICAgICAgICBiRGVzY3JpcHRvclN1YnR5cGUgICAgICAgICAgICAgICAg
+IDEzIChDT0xPUkZPUk1BVCkKICAgICAgICBiQ29sb3JQcmltYXJpZXMgICAgICAgICAgICAgICAg
+ICAgICAxIChCVC43MDksc1JHQikKICAgICAgICBiVHJhbnNmZXJDaGFyYWN0ZXJpc3RpY3MgICAg
+ICAgICAgICAxIChCVC43MDkpCiAgICAgICAgYk1hdHJpeENvZWZmaWNpZW50cyAgICAgICAgICAg
+ICAgICAgNCAoU01QVEUgMTcwTSAoQlQuNjAxKSkKICAgIEludGVyZmFjZSBEZXNjcmlwdG9yOgog
+ICAgICBiTGVuZ3RoICAgICAgICAgICAgICAgICA5CiAgICAgIGJEZXNjcmlwdG9yVHlwZSAgICAg
+ICAgIDQKICAgICAgYkludGVyZmFjZU51bWJlciAgICAgICAgMwogICAgICBiQWx0ZXJuYXRlU2V0
+dGluZyAgICAgICAxCiAgICAgIGJOdW1FbmRwb2ludHMgICAgICAgICAgIDEKICAgICAgYkludGVy
+ZmFjZUNsYXNzICAgICAgICAxNCBWaWRlbwogICAgICBiSW50ZXJmYWNlU3ViQ2xhc3MgICAgICAy
+IFZpZGVvIFN0cmVhbWluZwogICAgICBiSW50ZXJmYWNlUHJvdG9jb2wgICAgICAxIAogICAgICBp
+SW50ZXJmYWNlICAgICAgICAgICAgICAwIAogICAgICBFbmRwb2ludCBEZXNjcmlwdG9yOgogICAg
+ICAgIGJMZW5ndGggICAgICAgICAgICAgICAgIDcKICAgICAgICBiRGVzY3JpcHRvclR5cGUgICAg
+ICAgICA1CiAgICAgICAgYkVuZHBvaW50QWRkcmVzcyAgICAgMHg4MiAgRVAgMiBJTgogICAgICAg
+IGJtQXR0cmlidXRlcyAgICAgICAgICAgIDUKICAgICAgICAgIFRyYW5zZmVyIFR5cGUgICAgICAg
+ICAgICBJc29jaHJvbm91cwogICAgICAgICAgU3luY2ggVHlwZSAgICAgICAgICAgICAgIEFzeW5j
+aHJvbm91cwogICAgICAgICAgVXNhZ2UgVHlwZSAgICAgICAgICAgICAgIERhdGEKICAgICAgICB3
+TWF4UGFja2V0U2l6ZSAgICAgMHgwYTgwICAyeCA2NDAgYnl0ZXMKICAgICAgICBiSW50ZXJ2YWwg
+ICAgICAgICAgICAgICAxCiAgICBJbnRlcmZhY2UgRGVzY3JpcHRvcjoKICAgICAgYkxlbmd0aCAg
+ICAgICAgICAgICAgICAgOQogICAgICBiRGVzY3JpcHRvclR5cGUgICAgICAgICA0CiAgICAgIGJJ
+bnRlcmZhY2VOdW1iZXIgICAgICAgIDQKICAgICAgYkFsdGVybmF0ZVNldHRpbmcgICAgICAgMAog
+ICAgICBiTnVtRW5kcG9pbnRzICAgICAgICAgICAwCiAgICAgIGJJbnRlcmZhY2VDbGFzcyAgICAg
+ICAyNTQgQXBwbGljYXRpb24gU3BlY2lmaWMgSW50ZXJmYWNlCiAgICAgIGJJbnRlcmZhY2VTdWJD
+bGFzcyAgICAgIDEgRGV2aWNlIEZpcm13YXJlIFVwZGF0ZQogICAgICBiSW50ZXJmYWNlUHJvdG9j
+b2wgICAgICAxIAogICAgICBpSW50ZXJmYWNlICAgICAgICAgICAgIDEyIEFQUCBNb2RlCiAgICAg
+IERldmljZSBGaXJtd2FyZSBVcGdyYWRlIEludGVyZmFjZSBEZXNjcmlwdG9yOgogICAgICAgIGJM
+ZW5ndGggICAgICAgICAgICAgICAgICAgICAgICAgICAgIDkKICAgICAgICBiRGVzY3JpcHRvclR5
+cGUgICAgICAgICAgICAgICAgICAgIDMzCiAgICAgICAgYm1BdHRyaWJ1dGVzICAgICAgICAgICAg
+ICAgICAgICAgICAxNQogICAgICAgICAgV2lsbCBEZXRhY2gKICAgICAgICAgIE1hbmlmZXN0YXRp
+b24gVG9sZXJhbnQKICAgICAgICAgIFVwbG9hZCBTdXBwb3J0ZWQKICAgICAgICAgIERvd25sb2Fk
+IFN1cHBvcnRlZAogICAgICAgIHdEZXRhY2hUaW1lb3V0ICAgICAgICAgICAgICAgICAgIDIwMDAg
+bWlsbGlzZWNvbmRzCiAgICAgICAgd1RyYW5zZmVyU2l6ZSAgICAgICAgICAgICAgICAgICAgNDA5
+NiBieXRlcwogICAgICAgIGJjZERGVVZlcnNpb24gICAgICAgICAgICAgICAgICAgMS4xMApCaW5h
+cnkgT2JqZWN0IFN0b3JlIERlc2NyaXB0b3I6CiAgYkxlbmd0aCAgICAgICAgICAgICAgICAgNQog
+IGJEZXNjcmlwdG9yVHlwZSAgICAgICAgMTUKICB3VG90YWxMZW5ndGggICAgICAgMHgwMDI5CiAg
+Yk51bURldmljZUNhcHMgICAgICAgICAgMgogIFBsYXRmb3JtIERldmljZSBDYXBhYmlsaXR5Ogog
+ICAgYkxlbmd0aCAgICAgICAgICAgICAgICAyOAogICAgYkRlc2NyaXB0b3JUeXBlICAgICAgICAx
+NgogICAgYkRldkNhcGFiaWxpdHlUeXBlICAgICAgNQogICAgYlJlc2VydmVkICAgICAgICAgICAg
+ICAgMAogICAgUGxhdGZvcm1DYXBhYmlsaXR5VVVJRCAgICB7ZDhkZDYwZGYtNDU4OS00Y2M3LTlj
+ZDItNjU5ZDllNjQ4YTlmfQogICAgQ2FwYWJpbGl0eURhdGFbMF0gICAgMHgwMAogICAgQ2FwYWJp
+bGl0eURhdGFbMV0gICAgMHgwMAogICAgQ2FwYWJpbGl0eURhdGFbMl0gICAgMHgwMwogICAgQ2Fw
+YWJpbGl0eURhdGFbM10gICAgMHgwNgogICAgQ2FwYWJpbGl0eURhdGFbNF0gICAgMHhlMAogICAg
+Q2FwYWJpbGl0eURhdGFbNV0gICAgMHgwNAogICAgQ2FwYWJpbGl0eURhdGFbNl0gICAgMHgwMQog
+ICAgQ2FwYWJpbGl0eURhdGFbN10gICAgMHgwMAogIEZXU3RhdHVzIENhcGFiaWxpdHk6CiAgICBi
+TGVuZ3RoCQkgICAgICAgIDgKICAgIGJEZXNjcmlwdG9yVHlwZQkgICAgICAgMTYKICAgIGJEZXZD
+YXBhYmlsaXR5VHlwZQkgICAgICAgMTcKICAgIGJjZERlc2NyaXB0b3JWZXJzaW9uICAgICAgIDEK
+ICAgIGJtQXR0cmlidXRlcwkgICAgMHgwMDAwMDAwMwogICAgICBHZXQgRlcgSW1hZ2UgSGFzaCBz
+dXBwb3J0OiBZZXMKICAgICAgRGlzYWxsb3cgRlcgVXBkYXRlIHN1cHBvcnQ6IFllcwpEZXZpY2Ug
+U3RhdHVzOiAgICAgMHgwMDAwCiAgKEJ1cyBQb3dlcmVkKQo=
+--0000000000004db5bc06615b8fa0--
