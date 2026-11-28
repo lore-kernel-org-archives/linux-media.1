@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.86.246
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.86.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795903385;
-	b=AhbEOk5iB7xk2k9kdNd7pulcS8gA/PTKA/xCsFLImxMb0Lj93jIeTDTegHrej0RhQ1FX
-	 ePTrYpI5peH0Cp37aIcqq2Ccs0LH6AGdTEiRHgYHUqG4ODUGQOD2fLG/mJNCrxOwj9k1L
-	 Zcf8XM+0A/FTkQhit0bbRE2zqj/bbjMy0h/5rjX94+cAJNDqgY3EhTRfsmQT8OpUTgO/f
-	 nwsIGGqy3YSTOGN7pMvVVEMh8DcBcjCI7wu5BNJlbQ2pSBXgbw+gP1QjircCLXY1ZqK89
-	 KTXE6I2Sd+GaNWnhDV0TFDVvOBxebVd80HMRoCE5TguVbRQiQaMZcp669pfMGJioMZg==
+	t=1795903380;
+	b=3M+jgXsA/6w5lStN+rbF8Oh3M8uHoP0ZaxKHbVyvtMT0g2pliUTpNfI/h1mq7LXd9aYe
+	 qimV3p/NNtKafxo7Uofp073NlbwBgGmYj9wIpI5+j3GGZRh4jEGobBc3K8p5t7+FZ1J1p
+	 nKTjuOBTqcagrJWDOj/aHkAnES7CxSAELn4dskRxFOYo8c2yyaFwahhjoYWL+PsNPwPzS
+	 8j7ZPKoxbsU6ipUPEqOxi/ARCJuEteENnLVh5hFBexZrrMUyt7/ezIG14qbIKVVMysdvq
+	 wVQ9sNZQDVj1mwnF23KQzy67ypjpa6wXfl9X1nCdA6zx1hsBRpJy+JfzXlYal8RDMNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795903385;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795903380;
 	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Proofpoint-Spam-Info:X-Authority-Info-Out:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:X-JNJ:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Info-Out:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-JNJ:
 	 X-Apple-Category-Label;
-	bh=Rjmw76P56YEg48z4UZlT19UhD+Xh58bfuELJ4VDAM2M=;
-	b=o2o2gYiBbukzfyDQb4UUkJ8xL/+xgjfkZXqqoGPo1UMhwDRIyZZwL/L/5g7++198l0WL
-	 XzQYV0vGiyxsCrtBwG0xuPt57Qas4FlwtVDX8Czydl531iZHFvZ/ffp4Y2krBTI1hz75a
-	 J7lSvwnohHJ4m1hh7LCvCEzjl3KDSD56PyloDFSc9hDMEbNIytsO342hNb3MwzSf46VGW
-	 fYyrm1jPkaSV3Z8Wq7YX10AleK6/jn6IIuL/zx4YwuCb/UxW2qNZELX3lfKowXIHWafSq
-	 r7A9CWFlB9/frHlgxUHeQBkOsBknRakskwpaaGcuySiBCAD8mGzfQNkg+0Ajb92GTHg==
+	bh=viMGcTYq/oQhX+gEjhmu/gv9pYmESFXqS75O2R4ZFyY=;
+	b=scDTe6FNlLfug8JoJFoNnFC4SxhtwHaxgGR4j1L1whtjlHLsNXB5Nf+lTnMk0+FspZmg
+	 MZtzcqzrBGnr/ZSu5RjaBo/zfyylS2tKVUn3npfkvRqEpO0frlyEFKs5vkL3pdkt7fMLT
+	 z7KCV2pQu9smMOQNcye3zYYql38sD7TT6iwSUOTEtzXKlEsg/0RJmpP8zamOyfpW8S+qV
+	 U2dcsWZ8p81hxHgqG/AhUIKh8SJbVng0/6aqt4zt1kNd8KDH516qReyO8uL+XCDi+av94
+	 MtpWzAJMuDukO+n3as91PJgaSNA7DWobubQu4sq3VngHcKMP5V6Dzl0WUE5v9s3Ldaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=icloud.com;
 	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=pkY7RGoE;
-	arc=none smtp.remote-ip=57.103.86.246
-Received: from outbound.qs.icloud.com (qs-2005l-snip4-5.eps.apple.com [57.103.86.246])
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=HqcxBoou;
+	arc=none smtp.remote-ip=57.103.86.132
+Received: from outbound.qs.icloud.com (qs-2005a-snip4-1.eps.apple.com [57.103.86.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E16B60A6F63
-	for <linux-media@vger.kernel.org>; Sat, 28 Nov 2026 22:03:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E16B60A6F63
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F207560A5BC6
+	for <linux-media@vger.kernel.org>; Sat, 28 Nov 2026 22:02:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F207560A5BC6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=pkY7RGoE
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=HqcxBoou
 Received: from outbound.qs.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-2d-100-percent-11 (Postfix) with ESMTPS id 4BE4E1800222;
-	Sat, 28 Nov 2026 22:02:59 +0000 (UTC)
-X-ICL-RepId: 01a2242e-d700-758f-bf95-d3c01748862a
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1795903383; x=1827439383; bh=Rjmw76P56YEg48z4UZlT19UhD+Xh58bfuELJ4VDAM2M=; h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:x-icloud-hme; b=pkY7RGoE7+UsX6G/w4mQJBQKwYchRZB3NsvkGWtEiJz1zOPoaNXSXPJZzb3faOavJvwE4MRndWDLSusjSC5w1WgJNdvPvbFOM+Z/UbI4BqvhWIJh8LSSusepk7sm9Oy+DlCmbM2eQ+0u71KxFs50o3lGBsTAvJSk6K9t/akg//mEuwuM+0tcXpSSFhlQYEz/YzyckAVAeuGMmkkZf/y7jEAj9SoOXtTHO9TROLxrQCU5IWIkM9qj7JxDY1JfCKy+l6Qh4ZH4qWvYlAwvTCmGn8JNTbfaxP4CEP7HDFTWJsMf+kONbMGNuNK1CpFMuQaFyvqxyJWhMy5JLtLBIULlfA==
+	by p00-icloudmta-asmtp-us-east-2d-100-percent-11 (Postfix) with ESMTPS id BEA8C1800296;
+	Sat, 28 Nov 2026 22:02:55 +0000 (UTC)
+X-ICL-RepId: 01a2242e-c959-741b-87a5-6f361f0e0a10
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1795903379; x=1827439379; bh=viMGcTYq/oQhX+gEjhmu/gv9pYmESFXqS75O2R4ZFyY=; h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:x-icloud-hme; b=HqcxBoou9qGGtH5MERRAQS3xpZG8G3HqNvjD50rZel3m7p0c9BTYbGgbiIQKuMHYCIWD8xYpaOHM6CEMG2j659HDvkJsfiYqfwv4lZssKWcYJSdVB8tS2JOpjSWdBLYGn/0nyKro3E5Gw/r0sLUINc4CZEg4F+KQ0CefpYKqVsjVaa1V3X+bVRUObqx/XmoX4ZyMurr42ZRqItmiiofjLQ4QWDRnpgUlkkiHD5fRJh+3FobnJQFDwZHkI27l0yMgp7x4LjRvXm0WXf/nVSMIx+dR1PfEbN3hcWQLP/oHgnFoz96fYfrjy4XX/a6TER2XNJR+5oglACi976ssYZi2Bg==
 Received: from [127.0.0.1] (unknown [17.57.155.37])
-	by p00-icloudmta-asmtp-us-east-2d-100-percent-11 (Postfix) with ESMTPSA id 11EC11800201;
-	Sat, 28 Nov 2026 22:02:56 +0000 (UTC)
+	by p00-icloudmta-asmtp-us-east-2d-100-percent-11 (Postfix) with ESMTPSA id 96CE1180021D;
+	Sat, 28 Nov 2026 22:02:53 +0000 (UTC)
 From: Sofus Forstreuter <sofus.c@icloud.com>
-Date: Sat, 28 Nov 2026 23:02:35 +0100
-Subject: [PATCH v4 16/17] arm64: dts: apple: t6030: add avd nodes
+Date: Sat, 28 Nov 2026 23:02:33 +0100
+Subject: [PATCH v4 14/17] arm64: dts: apple: t600x: add avd nodes
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261128-avd-v4-16-35ad7d52c842@icloud.com>
+Message-Id: <20261128-avd-v4-14-35ad7d52c842@icloud.com>
 References: <20261128-avd-v4-0-35ad7d52c842@icloud.com>
 In-Reply-To: <20261128-avd-v4-0-35ad7d52c842@icloud.com>
 To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
@@ -70,89 +70,89 @@ Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
  linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org
 X-Mailer: b4 0.16.0
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI4MDA4NyBTYWx0ZWRfX9tjxRPZ8d00f
- hy8bYlKhSvCaeLE9bS6Pwyi3lG3wfjFkEI+aA+dMAYADSG+F17PsYe95cwOOswqqvTMCA64puKt
- ozejCJR4Q+vdiS83xVm1auSqpbGL0W8=
-X-Authority-Info-Out: v=2.4 cv=PYZqFShd c=1 sm=1 tr=0 ts=6b0b4f95
+X-Proofpoint-ORIG-GUID: yiVUYO-FqP-f2gfjc30eL04GEo5Wn9OZ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI4MDA4NyBTYWx0ZWRfX4L6W5nBUWrNm
+ BzTWIT61frgoQhWTkvYwdLbmCSUxz3K1lg/pPdw/HV4zqlK+2JZj92G1Dw91PvknE3hZ8xGkJCV
+ 4llZ8hR/5z4o9XMD+/TyqYkDAhKHhrvqHRs2eXREGahihpE9CKU5foRvGOqLmvuodDYQYISkc/+
+ d6/4n/NvowOBNgzMZlP6u1m0aS8KCDr0PElaY/P5LxhsRXUvOZSB+3NUTVE2oYozhM06uhplFp2
+ RqpzZaVS4xdUFsdUhGXEN4W2c/0dQXPvMGm1msb7m/kffo+UGBudk1hQRNcFS9IAN/Jh33vh3Iy
+ 5Wb8LiZdZZU5Auvr9tmyuWAQsY9cmXk+uG7XGZ+N/uwkBtU8koRlC1M87Edx5c=
+X-Authority-Info-Out: v=2.4 cv=F4vC5ahN c=1 sm=1 tr=0 ts=6b0b4f91
  cx=c_apl:c_pps:t_out a=bsP7O+dXZ5uKcj+dsLqiMw==:117
  a=bsP7O+dXZ5uKcj+dsLqiMw==:17 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
  a=x7bEGLp0ZPQA:10 a=kLM9Tyy99jAA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=HxOO8S7qDNDRVQTpMkN7:22 a=1-P0SRgB0hgiDeu8hSP7:22 a=v3ZZPjhaAAAA:8
- a=507KCcAgMSliuwDla_sA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: Q2sFsCm5l0Go486jENqd68CIVgbagLhv
-X-Proofpoint-ORIG-GUID: Q2sFsCm5l0Go486jENqd68CIVgbagLhv
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI4MDA4NyBTYWx0ZWRfX2y/nzT2eMsbe
- 58LqNxYOCeOfKotckANpY+kqTFAq0CY8mXPpMN9irqe8JvMYLgEZbvJj/RhOaXQ0J/ijkqes4j4
- Mrz508kcfGe9ZqwbCDRZAKIH0yEyMYicRwUDSm15yp81uvJ34zwQ/CfIXrtbK67Jg38XP/zu+hO
- g4oA8i/DmbISMrYGH0OigmWFpgwk6063CHrKK62oCwul4G2UnYSVXxopp7gmAjUwhhIwTdu+WWM
- jMZr2wfrMWlGqsn40UmSiTuaVmJEy+Fh2zV7TgcGDa0eZaDzTIggZM+/J5kzZLhZKdvYqDtepwL
- zyy7aFSHmEYMW4tXgZB6zsJQLP5/CrAPi9yNmJYw6TWj5d3z4FLjzZQ1uWCc/c=
-X-JNJ: AAAAAAABAYHlO4TFZKTlocNYnhzPaXbElysV82ebGNzLTTvmw4m1IWrMVEigrgypQXmuIC
- A3sdoSuPOjor1Adse3eG2IATzTKObhZo2BaK0Hix/GUA3dkhNUB30ltMLfc0klZKQ/FMOG
- 1aq7oGZ56z1bv+TJx2uGgohoH9IuhEkLSOkvaYcRjA61DQi5AtvVjnH1ZALBvl5TYE0/Sm
- Qm19SKxolVac5gg692R9ZKWo0T/WSwwpmBGfWEniPwe3SvB7Ug/CPW/wi4bsyW/si+dJym
- 6BG5/mPHiL6xdecmr7yYCBRU49Y41YTgcp1EIc73753X8JGhgq14LqBcBzjxpAfoRk7w9g
- DdSzaqDohwNzaiNXtTqrD7fAIN0UA1TVYTKEHHFoDGy+bYWFxDWCXM2SfVeceIeYjNYUEj
- KUjTAeJYvkUtLJfg71Wz5oJwWLkrR9h2rl/ePeEXNFgGBhFE8SumdF+bQcL/y5oUnrfNET
- drI0I+SxYeLyqgCveQGDKwlIh1eGk3bdF6PfGzEdntPlXM+4EFWTf2nOtzE8XYXp7GlI1i
- Up+TwqeFv/nH/ekcj923X2v2CmZCU9lNNsiY+4WaYFskdSqUWTMArC5LNHr9Olp+GAtZfk
- 3HJB1twQFyEb40YpT0uOoS7Pk/L1fS50HbUGUJh0XLJwKv12q2Q3c0Gxg8lAZSPJrcLyjn
- ZSn/aPr2RCItl50JPJDNbXXAT4RzBUovm0KIHvegJU/P1BrXnJsI3IzhbgBWUCiPS9dtgl
- NRCSxbyRU3I+PbWwCAU1VeEDnlxv1aebhzyirbXNqM9eXyodgHWJq8JOeucMf+SzTC2eB8
- hwvm4t17RopfasRYWRopU4PHcIp6UmRHSHUL33lDITOfOfAXSFf/ZxcHTh4PmraZsOSVqR
- 7b1OjKKdfEWROwtL1jnw==
+ a=HxOO8S7qDNDRVQTpMkN7:22 a=0OSefl1wAvM1iDVUJ7Ah:22 a=v3ZZPjhaAAAA:8
+ a=oI5ehSekA3XTy-s6cLkA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI4MDA4NyBTYWx0ZWRfX+sJZsUq0fjjf
+ S2ElUmh14t6KKuKG0UDIlIP9WvdC7nU/MP/ha/2ZUq5xoF83vRfizmPAGJ8qaMq8T2y73uQR+mu
+ GYQvw3uKNysMuJeqfOyBpJfXKgrCELU=
+X-Proofpoint-GUID: yiVUYO-FqP-f2gfjc30eL04GEo5Wn9OZ
+X-JNJ: AAAAAAABykK6G+OHQQOQrk+YtZHtSuBuKGmG/jlwWjK2FVXsWs+iIJdRMpb/0x/Su38Z/C
+ 3YoSnQd+/B8jSQ7qMF3dZaIATzg2zepDU8R6YxTiSWVrGWs9TYOcHYQ8VzwQAWNSPmRW9S
+ Y2YicaQjRc6VKAA4GVg7uKiWeoOgf5BqFuQNqTdueLf+ubTgGLWWO4d/DsvidVLCBgofjg
+ WItNvnc5aFYG6A1Zwe0EmTuHC/Nlkb7orkWRsuXROldppanmK5K0oCMLOV0ka1oHZaVluR
+ 9eObL5/os1KSylE9P3FLcnXg8dYsfrhoWuceMUHBmo2DgLz4kfwyeXZOgLaMvFB2oQXc6c
+ DMbJlZjpMJAsUnBq8/1Ll6Abeb6XV3eah27Tb2vK1hFJAVAqY84/iU3rTVtvFaPzYr0rd1
+ 40GrYSAS+bStHrZvHrqheu3+zDydR6T97oWti3tRHd3vhNFHfUoW2Ea7AQknIN/LrXOsuB
+ 9bLBMhKOvzR/iO+F0nZuhg3sn/31VT+NuCzkbz59AXjJ9hDvDH1+zZI0TPjG63aF9gJbwj
+ lkg1sCkILJpavCgN3RvXPfjshmXAK1pBc7ClzObUVtBnnaX8aMzRvT0yRpIy8DFsb0oX89
+ ZApRsMEMDVdFk4MmA92KGoqoLMbPuC/1w+XpcOBQaY1bWbRPaeembY5Y+k31vNlJ7nH0GR
+ IrG4TEt5Lp3Ewb9XG/LEF54T3qi1sQdNGMwXhcQwF1wW7GHkb7IxEXjgwA417Qq1hBiy+Z
+ TfXgqrSy5hiei9iZsiFj3/6X5t9SBuw9pt9auCbEtSD7SXEsBLkhP8j+ZeLAtDnTwrPf37
+ Zkh4X3TjTRATbZHPriNDVUQZPHchC1R3oQpB5gNe4Z0ZK/48c4pCBBXMOOJiX12vkfkzSg
+ 2iJNN2/jsG2eeOnzs=
 X-Apple-Category-Label: ODA4MzgyMTIwOiRjYXRlZ29yeSRfUGVyc29uYWws
 
 Reviewed-by: Neal Gompa <neal@gompa.dev>
 Signed-off-by: Sofus Forstreuter <sofus.c@icloud.com>
 ---
- arch/arm64/boot/dts/apple/t6030.dtsi | 33 +++++++++++++++++++++++++++++++++
+ arch/arm64/boot/dts/apple/t600x-dieX.dtsi | 33 +++++++++++++++++++++++++++++++
  1 file changed, 33 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/apple/t6030.dtsi b/arch/arm64/boot/dts/apple/t6030.dtsi
-index 524e532830e2..327074092821 100644
---- a/arch/arm64/boot/dts/apple/t6030.dtsi
-+++ b/arch/arm64/boot/dts/apple/t6030.dtsi
-@@ -380,6 +380,39 @@ pmgr_gfx: power-management@290e80000 {
- 			/* child nodes are added in t6030-pmgr.dtsi */
- 		};
+diff --git a/arch/arm64/boot/dts/apple/t600x-dieX.dtsi b/arch/arm64/boot/dts/apple/t600x-dieX.dtsi
+index 7ab60873faf1..77e2772e5a4e 100644
+--- a/arch/arm64/boot/dts/apple/t600x-dieX.dtsi
++++ b/arch/arm64/boot/dts/apple/t600x-dieX.dtsi
+@@ -25,6 +25,39 @@ DIE_NODE(cpufreq_p1): cpufreq@212e20000 {
+ 		#performance-domain-cells = <0>;
+ 	};
  
-+		avd_dart: iommu@30b010000 {
-+			compatible = "apple,t6030-dart", "apple,t8110-dart";
-+			reg = <0x3 0x0b010000 0x0 0x4000>;
-+			interrupt-parent = <&aic>;
-+			interrupts = <AIC_IRQ 795 IRQ_TYPE_LEVEL_HIGH>;
-+			#iommu-cells = <1>;
-+			power-domains = <&ps_avd_sys>;
-+		};
++	DIE_NODE(avd_dart): iommu@287010000 {
++		compatible = "apple,t8110-dart";
++		reg = <0x2 0x87010000 0x0 0x4000>;
++		interrupt-parent = <&aic>;
++		interrupts = <AIC_IRQ DIE_NO 1018 IRQ_TYPE_LEVEL_HIGH>;
++		#iommu-cells = <1>;
++		power-domains = <&DIE_NODE(ps_avd_sys)>;
++	};
 +
-+		video-codec@30b070000 {
-+			compatible = "apple,t6030-avd", "apple,t8122-avd";
-+			reg = <0x3 0x0b070000 0x0 0x4000>,
-+			      <0x3 0x0b080000 0x0 0x10000>,
-+			      <0x3 0x0b090000 0x0 0x14000>,
-+			      <0x3 0x0b0a4000 0x0 0x4000>,
-+			      <0x3 0x0b100000 0x0 0x10000>;
-+			reg-names = "piodma", "code", "sram", "mbox", "ctrl";
-+			interrupt-parent = <&aic>;
-+			interrupts = <AIC_IRQ 788 IRQ_TYPE_LEVEL_HIGH>,
-+				     <AIC_IRQ 789 IRQ_TYPE_LEVEL_HIGH>,
-+				     <AIC_IRQ 790 IRQ_TYPE_LEVEL_HIGH>,
-+				     <AIC_IRQ 791 IRQ_TYPE_LEVEL_HIGH>,
-+				     <AIC_IRQ 792 IRQ_TYPE_LEVEL_HIGH>,
-+				     <AIC_IRQ 793 IRQ_TYPE_LEVEL_HIGH>,
-+				     <AIC_IRQ 794 IRQ_TYPE_LEVEL_HIGH>;
-+			interrupt-names = "mbox0", "mbox1", "mbox2", "mbox3",
-+					  "flag0", "flag1", "piodma";
-+			iommus = <&avd_dart 0>, <&avd_dart 1>;
-+			power-domains = <&ps_avd_sys>;
-+			resets = <&ps_avd_sys>;
-+			dma-coherent;
-+		};
++	video-codec@287070000 {
++		compatible = "apple,t6000-avd";
++		reg = <0x2 0x87070000 0x0 0x4000>,
++		      <0x2 0x87080000 0x0 0x10000>,
++		      <0x2 0x87090000 0x0 0x10000>,
++		      <0x2 0x870a0000 0x0 0x4000>,
++		      <0x2 0x87100000 0x0 0x10000>;
++		reg-names = "piodma", "code", "sram", "mbox", "ctrl";
++		interrupt-parent = <&aic>;
++		interrupts = <AIC_IRQ DIE_NO 1011 IRQ_TYPE_LEVEL_HIGH>,
++			     <AIC_IRQ DIE_NO 1012 IRQ_TYPE_LEVEL_HIGH>,
++			     <AIC_IRQ DIE_NO 1013 IRQ_TYPE_LEVEL_HIGH>,
++			     <AIC_IRQ DIE_NO 1014 IRQ_TYPE_LEVEL_HIGH>,
++			     <AIC_IRQ DIE_NO 1015 IRQ_TYPE_LEVEL_HIGH>,
++			     <AIC_IRQ DIE_NO 1016 IRQ_TYPE_LEVEL_HIGH>,
++			     <AIC_IRQ DIE_NO 1017 IRQ_TYPE_LEVEL_HIGH>;
++		interrupt-names = "mbox0", "mbox1", "mbox2", "mbox3",
++				  "flag0", "flag1", "piodma";
++		iommus = <&DIE_NODE(avd_dart) 0>, <&DIE_NODE(avd_dart) 1>;
++		power-domains = <&DIE_NODE(ps_avd_sys)>;
++		resets = <&DIE_NODE(ps_avd_sys)>;
++		dma-coherent;
++	};
 +
- 		pinctrl_ap: pinctrl@347100000 {
- 			compatible = "apple,t6030-pinctrl", "apple,t8103-pinctrl";
- 			reg = <0x3 0x47100000 0x0 0x4000>;
+ 	DIE_NODE(pmgr): power-management@28e080000 {
+ 		compatible = "apple,t6000-pmgr", "apple,pmgr", "syscon", "simple-mfd";
+ 		#address-cells = <1>;
 
 -- 
 2.56.0
