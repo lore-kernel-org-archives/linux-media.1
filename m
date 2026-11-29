@@ -1,104 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795975687;
-	b=kzOulSSt9QRpZea9QWmUpDPH3Em1yWmSnFbD7c7KE5XHdw/ytZgQmicKOVqk+UDmiqIb
-	 7xGpTid1yqRN9TcrICNuRZzfYL/tLr6fpiqcOpsJllWTijGW0P2HH+ZxNcKOBuE3Y1Vif
-	 rJ1Twx5bLKNDBvn8srySSZNqr87a2PNBkd0JtBEplxD9Yv4sxFRXwkN6iAmPbf9fOKovH
-	 tgRvNbOGu7ghu802ieLKG+wDRq28OUWTjSd4HvQWvIt8x92+5SKWRyfW2RleBUNzGCyFF
-	 7yMAy/56p9cJbpWuYL+ZuumZoeGjtx7D+jIhM4lPiI2bk94YRolDdXdZS9irJM4M25g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795975687;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nfSTV7Qg6+YKNRSA7wp5ORSmxwIgTJtrGYFqpQ+OR1w=;
-	b=ZkhGwPb1A9LXx2a2jciRc9L4fgTZ5XzkbaUZYR4kkyyzBa/R7guu6HsTlk/RwE0JVacK
-	 QKhASpT2tmcmgRIFgGsnp3XfOQuKmn6FbeAz9nyOVGtjSgfS85/WRmT5hFbHcVX8JlQ3B
-	 f93GwjzZDB1DsZnoG7zTywJPhBRxqs+m7e47hef1ghQSGR6wVp5IzY102cusd8wPSpEp2
-	 OXk/Fv4tYmVgM/priXnr1jXyWE/O+gbg/qa+QuV9XyWpiYIgxqa2Ud2zxsMVwfeAHNwDe
-	 y3dOx7ciJHSTreqPTAUCmg6WAciRy3qWUTJVBUjJK+l1zBQr3cuj9HlrJeB3qso15DA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ir1NEkAq;
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795980762;
+	b=pbpiXQZWdpFsbIrmlwGL7EMJU1Nibl4TCxzhOYwvcHA8RguncHjSbMZ0SbGw8baVFqTN
+	 M2v85f5mI5uN9R1oWxF/2xJXpHN0fAAS11f0apCtLpNehxN8ex+t226ngCwRzFfVQmr+N
+	 lUQeBuoHgeo6CZD/KWC6BbjCkTyD96mNJz5hTajTsCIZDqwXA9oeACkIt2DobxCoqxET/
+	 uVzl04IwcxYs6tZIz/1A4nXAJ4/KQc9Jymq/Xh5V4/6xx0PERSlmV0UafKkKINnMjbwZu
+	 w9hUsBjsY4BAh/HNcjG3HCXrdozBaXkIGcRCor6m20YOwRF53gWAlUToVZn0ZuYBmOA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795980762;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=W3E3YhPtXyA+WVhhQic4gejo8FIb4OB77vOdM50Wk2o=;
+	b=KsxLSvjwzMfbQbYJ8uJGyqFOd8Kn+picW4OPLASrQg6tO5OSGjvSwk98SED3hkTI9EQr
+	 oHw7dNh5g9SA5+yjna/CYD2z4L+qvwZYJTIM7vKpeLR0UbwjK/2rZanQIMXKBcdhgLAlL
+	 qcN9kupZHC1Y6EoD3eIGlFXB1Q36GLFRm8kd1MIibyDL6vmwSDLgwk0UxE/3twIbDwKOH
+	 2myOR+Zv090cqY9CE2f7QRsqmZ5FjniWUXdCgMURAzkAozqAyB+2F7SmCxg7Kq1qLNAms
+	 IuQO4aFsPBVIAyN8LRVKYluM6uOyo/vIDRHmEesvu4ZQtTz1vUMwER5H4fVGfymztbg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FUmba/JX";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3523606A31C;
+	Sun, 29 Nov 2026 19:32:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUmba/JX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795980761;
+	b=ceDuyFS8XdZt71bwWgIaRkjAkQwszoeD94wQ/CPb8abwk7tK9ASmYieIdmeoUgsMyXdN
+	 V+456QLSDDWcUr19jc28DT4cQkUvN/Z9SKTRCclL5oSTyD7QzCGU0DIG+X8BYZz/EXcl3
+	 a16yZHS9GtCwU0vPPwdCeV8RnoMnYbjNWSvygOCgVRIrnjqCZxGQy69bW5fCdxFJBvds7
+	 656ji+ak2JHt9cc8D2YCwAejy4x/GMKLfmiJFwfD5iumGOlT8EE4WxfCXli70s11Tkp/b
+	 djFE0dXEjvda4EDyMMU7XGg4LjqNh5haArnHGBDsTCpX3nzpY5mPIb/VouK184tQO5g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795980761;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=W3E3YhPtXyA+WVhhQic4gejo8FIb4OB77vOdM50Wk2o=;
+	b=Xxna3ixIlm/VjYuFo2Fcw+Wpmjy3gAtB6V26uIaX+c1KUjECn/C2o37Gl0+9XJC//EWe
+	 X8Qo+90axgTqw213yOdGh8TNMslDkispbHXcs+maW16J4pTP8YVtlJulRdNbcpKqVVRpn
+	 wJQB6acQR+6y9/YmsQtDhU2ygVU1K/YKkG+CFrO6wfh3KLXMnhMHN4hVPDq3yDidInoBw
+	 IrCwv3BxoQQmGbCKtkduByIlPaPmSfFq6Z+vgwaCUTOl5t8TJsDMGnDw5kKfza/UcvGLj
+	 T7zuJuGzeAymiIIKz+a0fO89MGXBjlGqxT6WuPhQGs6bDPWee6pLzA2yCNraOq2A9Cw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E14ED60A260C
-	for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 18:08:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E14ED60A260C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ir1NEkAq
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c516a1623d0so1163505766b.2
-        for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 10:08:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795975685; x=1796580485; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nfSTV7Qg6+YKNRSA7wp5ORSmxwIgTJtrGYFqpQ+OR1w=;
-        b=ir1NEkAq8YV1fghsP/89ToiYQ+jg3Fxs0US7xjw+sAAj+DiOnqTJb7WBQnmcbMfltf
-         V3Gzo//uTmDrdfdtXYNP9yeyZXs23mpUdX/zl8DY3i9EGe5+ClPHxVw7fOGOV9+9sVg3
-         94JzC6jJlchtFY/D2dYP0anoPDv0XOabQ9dwCwIyGLCUQwjGCSZwh8hd6mXEYohP8TXi
-         /bwOJQBvLQ0Enp9w5I85oOJociM5IBW566V+8R4ONIdfUN0mUqCmzkYoxCtUW+Qj1l1n
-         BTWwtqAAJusUQ9MHQH9GkSIbpRFkqiaeUgNvhNzoRa3s8WKqGhKUo+Y8yTwChUrowSV3
-         ylNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795975685; x=1796580485;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nfSTV7Qg6+YKNRSA7wp5ORSmxwIgTJtrGYFqpQ+OR1w=;
-        b=0bO2lHIzdfaRSqx2Y1g537TtosedkvKm/GGOCA4uEayBm8apxzsP6lgA/OySr8KDW+
-         ZpCvpsCkTYdXG/10MeaGU8VEfnUjpRsChFUNNvBGjHqUSOb/4oIp58Y5M58FBkSvwwU7
-         LVn7EF6s5gSEZvAJOGp47snbUK/F5vmoSkyZm6mnXK0yjqWmv8tKdsYsTbsXXz1lxkg0
-         ShWLlRKjb4G5IzLAwEXwOI97tRpadCX2mR7u0JEmbQgcWOGIaC5guDDqcyos0KUbvrza
-         gquAaYqog3YjtdUmA+lHES0o3iViPk7fhzq61RBauWze7Vl273G8h+YzVEcr5ldKwb0u
-         clzQ==
-X-Forwarded-Encrypted: i=1; AL+hErFnj4eCoz+2+4pafWlnVM9f1TYJlfX0kJ6TbqPDibRYt1NynXsxHkJZ0cx0DmvCLlQKw8cH5eO8iHHBsQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+bBPVxDUsUQLcTYF0zq23vNU5CF0UeB3GWDqNKLudiSK9C8Ovf
-	sBInXoS6IgJC3ZdMC0pEz/9KYJwitPN5I6ytIwUdp++CaE1X0SyJJsD9
-X-Gm-Gg: AZFdTZfNaDKK92fs0wow7IPClQBXTI0bycbDNH0oSZJs+Qtmgo/FxOG59BgFtcblC74
-	DtoKBi/OXwmx3qFPN2IIrQ+/6Q1RKtNvnJ3YrHaYTSCalmUrYrCU7pnusGs3ATCiu9uOQfQOEn1
-	C1qb1SfRb8kRgUoqFP5EAX6iGqGQSR5zHvDJ5HEsjIPSB797SirAkIOVDODFpcxfA61UOyHRJFv
-	W3e576PUfOjrSyUJhe2pDvljQ50B7aVO78UDbWBsvVa3/06RSCl+fXGcJHqOXSWTg+8uNDYUh3G
-	UsMLZnHSvhz24ZkGQegHNKYYTzlC/WgzblMn/C/iQMaPnT0MTZYbsj79l1SHFkYlSmz1vWJ8uzP
-	fpDwiQ7kW2eAMeTZzHk1ZYUIQSUfOZAvKx4S+VVecqKTnFH4JX2QLQSK7pZUjzw5RmmJAZsGgWG
-	MPDah8R8DpRLeZJRK1odG6eXR9UUtOWqQDrd+MYS0GbaG2gn5RBz7mm3HNMVNvEHLxt6rdJ/KJZ
-	BNRN4w+I1E+mJEUn7a8b8bIVvv+aK/TXLwYsnssKoYLbfR7WJEbes8QcI+eLCatjboQ5JQ0t340
-	Sv3GtiqaCyvOY783vxY7yoP8irQnhmG4IBqKMVZRtvMjEqLLUGz5ICUTYoPnmpbzuqxYbk0Pejh
-	iDTPfSI5kcA==
-X-Received: by 2002:a17:906:9555:b0:c50:52b5:e17 with SMTP id a640c23a62f3a-c513a5e1d53mr2090792966b.13.1795975685227;
-        Sun, 29 Nov 2026 10:08:05 -0800 (PST)
-Received: from xeon ([188.163.112.54])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae8ce16sm1061518266b.37.2026.11.29.10.08.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 10:08:04 -0800 (PST)
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Sowjanya Komatineni <skomatineni@nvidia.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Svyatoslav Ryhel <clamor95@gmail.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Mikko Perttunen <mperttunen@nvidia.com>
-Cc: linux-kernel@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	linux-staging@lists.linux.dev
-Subject: [PATCH v2 15/15] media: tegra-video: vip: Add pad and media operations for VIP
-Date: Sun, 29 Nov 2026 20:07:22 +0200
-Message-ID: <20261129180722.142186-16-clamor95@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261129180722.142186-1-clamor95@gmail.com>
-References: <20261129180722.142186-1-clamor95@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id E69F71F00896;
+	Sun, 29 Nov 2026 19:32:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795980761;
+	bh=W3E3YhPtXyA+WVhhQic4gejo8FIb4OB77vOdM50Wk2o=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=FUmba/JXouNQahV0hYqoBqXbx9Y/Kbo8AwRofyUqiqVY6U/OnzEd1YgNwwdoFUafT
+	 66SCl9VQFP9Xe90bs6aOltYqyQAvui0lZiAwwQsvdSfdwWzKrh5wY1B0O6XbbGoos/
+	 bpk7mFgB46eeh7V25g2/x1pubZqN7n/j2Q5OuJsRqovFf7GABSxy9GGIO2qtLX3sCT
+	 sN61X/IM5uzYF2W5mxB8FTtON92sRIdeWZPq3i5kR1FMb+nA1a0AD+V3NkaIJ6wGk8
+	 u9lyzSBQfaeF9sQlJhKxeedMFnhDQ2j/AS/+MpORyksR8XqAxGein1dFaCACkxOJsW
+	 KqlkUnEtXTeXw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4895E4E577;
+	Sun, 29 Nov 2026 19:32:37 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Sun, 29 Nov 2026 19:32:37 +0000
+Subject: [PATCH RFC] media: verisilicon: hevc: Find the reference buffers
+ by timestamp
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -108,143 +83,204 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261129-hantro-hevc-ref-ts-v1-1-e0ef7325d3f3@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQqCUBBFf0XuugHnCWZtgz6gbbTI55jTQuPNS
+ wLx35tseQ6cs8AkqRiOxYIks5pOowPvCsThPj6EtHNGKEPNHA7kMqeJBpkjJekpG+25rppQlZE
+ bhocv9/rZpldczifc/tLe7VNi/u2wrl9Hs/d1ewAAAA==
+X-Change-ID: 20261129-hantro-hevc-ref-ts-71638230c181
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
+ Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795980757; l=6454;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=gbhT4T8ndZl23qHsXs6tR5Dz9P1+GvWOxUxgA52GChk=;
+ b=7H0LeMrZxORYhk38W+8qnYIIAfpeKaaUlpqag67lCZ1Zi5ZOCfSfE1PWq9WiDpqEk0sKScSlK
+ NaL2GmqFSUwDgIzJHxrbJV3TmCEbsm04VSsAL41KBotP3XxYTLcVGJn
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Implement pad format enumeration, format negotiation clamped to SoC
-limits via vi_fmt_align(), and v4l2_subdev_link_validate() for VIP bridge
-channels.
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+The G2 HEVC decoder keeps a table of CAPTURE buffer addresses keyed
+by POC. Entries that left the DPB stay in the table and still match a
+POC, so a DPB entry can get the address of a buffer that was requeued
+or removed with VIDIOC_REMOVE_BUFS, and the hardware then reads freed
+memory.
+
+Look the references up by their DPB timestamp instead, like the other
+codecs do, and drop the table.
+
+Fixes: cb5dd5a0fa51 ("media: hantro: Introduce G2/HEVC decoder")
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- .../media/platform/nvidia/tegra-video/vip.c   | 93 ++++++++++++++++++-
- 1 file changed, 92 insertions(+), 1 deletion(-)
+Found by code reading. The G2 HEVC decoder (i.MX8MQ, i.MX8MM, i.MX8MP)
+can reach this through the DPB controls: an entry whose picture was
+not decoded through the table matches a stale slot. RFC because it is compile-tested only (arm64
+allmodconfig, W=1); I have no i.MX8M board.
 
-diff --git a/drivers/media/platform/nvidia/tegra-video/vip.c b/drivers/media/platform/nvidia/tegra-video/vip.c
-index 040776775aacc..bc925633b5890 100644
---- a/drivers/media/platform/nvidia/tegra-video/vip.c
-+++ b/drivers/media/platform/nvidia/tegra-video/vip.c
-@@ -21,6 +21,14 @@
- #include "vip.h"
- #include "video.h"
+Developed with Claude (Anthropic), which wrote the code and the commit messages. I reviewed every change.
+---
+ .../platform/verisilicon/hantro_g2_hevc_dec.c      |  8 +---
+ drivers/media/platform/verisilicon/hantro_hevc.c   | 44 ----------------------
+ drivers/media/platform/verisilicon/hantro_hw.h     | 11 ------
+ 3 files changed, 1 insertion(+), 62 deletions(-)
+
+diff --git a/drivers/media/platform/verisilicon/hantro_g2_hevc_dec.c b/drivers/media/platform/verisilicon/hantro_g2_hevc_dec.c
+index e7a7c7a42467..c988dd579b2f 100644
+--- a/drivers/media/platform/verisilicon/hantro_g2_hevc_dec.c
++++ b/drivers/media/platform/verisilicon/hantro_g2_hevc_dec.c
+@@ -448,14 +448,11 @@ static int set_ref(struct hantro_ctx *ctx)
  
-+static const u32 tegra_vip_mbus_formats[] = {
-+	/* YUV422 */
-+	MEDIA_BUS_FMT_UYVY8_2X8,
-+	MEDIA_BUS_FMT_VYUY8_2X8,
-+	MEDIA_BUS_FMT_YUYV8_2X8,
-+	MEDIA_BUS_FMT_YVYU8_2X8,
-+};
-+
- static inline struct tegra_vip *host1x_client_to_vip(struct host1x_client *client)
+ 	set_ref_pic_list(ctx);
+ 
+-	/* We will only keep the reference pictures that are still used */
+-	hantro_hevc_ref_init(ctx);
+-
+ 	/* Set up addresses of DPB buffers */
+ 	dpb_longterm_e = 0;
+ 	for (i = 0; i < decode_params->num_active_dpb_entries &&
+ 	     i < (V4L2_HEVC_DPB_ENTRIES_NUM_MAX - 1); i++) {
+-		luma_addr = hantro_hevc_get_ref_buf(ctx, dpb[i].pic_order_cnt_val);
++		luma_addr = hantro_get_ref(ctx, dpb[i].timestamp);
+ 		if (!luma_addr)
+ 			return -ENOMEM;
+ 
+@@ -480,9 +477,6 @@ static int set_ref(struct hantro_ctx *ctx)
+ 	if (!luma_addr)
+ 		return -ENOMEM;
+ 
+-	if (hantro_hevc_add_ref_buf(ctx, decode_params->pic_order_cnt_val, luma_addr))
+-		return -EINVAL;
+-
+ 	chroma_addr = luma_addr + cr_offset;
+ 	mv_addr = luma_addr + mv_offset;
+ 	compress_luma_addr = luma_addr + compress_luma_offset;
+diff --git a/drivers/media/platform/verisilicon/hantro_hevc.c b/drivers/media/platform/verisilicon/hantro_hevc.c
+index 83cd12b0ddd6..7a38012cbb32 100644
+--- a/drivers/media/platform/verisilicon/hantro_hevc.c
++++ b/drivers/media/platform/verisilicon/hantro_hevc.c
+@@ -30,48 +30,6 @@ module_param_named(hevc_use_compression, hevc_use_compression, bool, 0644);
+ MODULE_PARM_DESC(hevc_use_compression,
+ 		 "Use reference frame compression for HEVC");
+ 
+-void hantro_hevc_ref_init(struct hantro_ctx *ctx)
+-{
+-	struct hantro_hevc_dec_hw_ctx *hevc_dec = &ctx->hevc_dec;
+-
+-	hevc_dec->ref_bufs_used = 0;
+-}
+-
+-dma_addr_t hantro_hevc_get_ref_buf(struct hantro_ctx *ctx,
+-				   s32 poc)
+-{
+-	struct hantro_hevc_dec_hw_ctx *hevc_dec = &ctx->hevc_dec;
+-	int i;
+-
+-	/* Find the reference buffer in already known ones */
+-	for (i = 0;  i < NUM_REF_PICTURES; i++) {
+-		if (hevc_dec->ref_bufs_poc[i] == poc) {
+-			hevc_dec->ref_bufs_used |= 1 << i;
+-			return hevc_dec->ref_bufs[i].dma;
+-		}
+-	}
+-
+-	return 0;
+-}
+-
+-int hantro_hevc_add_ref_buf(struct hantro_ctx *ctx, int poc, dma_addr_t addr)
+-{
+-	struct hantro_hevc_dec_hw_ctx *hevc_dec = &ctx->hevc_dec;
+-	int i;
+-
+-	/* Add a new reference buffer */
+-	for (i = 0; i < NUM_REF_PICTURES; i++) {
+-		if (!(hevc_dec->ref_bufs_used & 1 << i)) {
+-			hevc_dec->ref_bufs_used |= 1 << i;
+-			hevc_dec->ref_bufs_poc[i] = poc;
+-			hevc_dec->ref_bufs[i].dma = addr;
+-			return 0;
+-		}
+-	}
+-
+-	return -EINVAL;
+-}
+-
+ static int tile_buffer_reallocate(struct hantro_ctx *ctx)
  {
- 	return container_of(client, struct tegra_vip, client);
-@@ -36,6 +44,77 @@ static inline struct tegra_vip *vip_channel_to_vip(struct tegra_vip_channel *cha
- 	return container_of(chan, struct tegra_vip, chan);
- }
+ 	struct hantro_dev *vpu = ctx->dev;
+@@ -278,8 +236,6 @@ int hantro_hevc_dec_init(struct hantro_ctx *ctx)
  
-+static u32 tegra_vip_get_format_code(u32 code)
-+{
-+	u32 i;
-+
-+	for (i = 0; i < ARRAY_SIZE(tegra_vip_mbus_formats); i++)
-+		if (tegra_vip_mbus_formats[i] == code)
-+			break;
-+
-+	if (i >= ARRAY_SIZE(tegra_vip_mbus_formats))
-+		i = 0;
-+
-+	return tegra_vip_mbus_formats[i];
-+}
-+
-+static int tegra_vip_enum_bus_code(struct v4l2_subdev *subdev,
-+				   struct v4l2_subdev_state *state,
-+				   struct v4l2_subdev_mbus_code_enum *code)
-+{
-+	const struct v4l2_mbus_framefmt *sink_fmt;
-+
-+	if (code->pad == TEGRA_VIP_PAD_SINK) {
-+		if (code->index >= ARRAY_SIZE(tegra_vip_mbus_formats))
-+			return -EINVAL;
-+
-+		code->code = tegra_vip_mbus_formats[code->index];
-+	} else {
-+		if (code->index > 0)
-+			return -EINVAL;
-+
-+		sink_fmt = v4l2_subdev_state_get_format(state,
-+							TEGRA_VIP_PAD_SINK);
-+		code->code = sink_fmt->code;
-+	}
-+
-+	return 0;
-+}
-+
-+static int tegra_vip_set_format(struct v4l2_subdev *subdev,
-+				const struct v4l2_subdev_client_info *ci,
-+				struct v4l2_subdev_state *state,
-+				struct v4l2_subdev_format *format)
-+{
-+	struct tegra_vi_channel *chan = v4l2_get_subdev_hostdata(subdev);
-+	struct v4l2_mbus_framefmt *mbus_fmt = &format->format;
-+	struct v4l2_mbus_framefmt *sink_fmt, *src_fmt;
-+	struct tegra_vi *vi = chan->vi;
-+	const struct v4l2_frmsize_stepwise *stepwise = vi->soc->framesize;
-+
-+	/* The format on the source pad always matches the sink pad */
-+	if (format->pad == TEGRA_VIP_PAD_SOURCE)
-+		return v4l2_subdev_get_fmt(subdev, state, format);
-+
-+	sink_fmt = v4l2_subdev_state_get_format(state, TEGRA_VIP_PAD_SINK);
-+	src_fmt = v4l2_subdev_state_get_format(state, TEGRA_VIP_PAD_SOURCE);
-+	if (!sink_fmt || !src_fmt)
-+		return -EINVAL;
-+
-+	mbus_fmt->code = tegra_vip_get_format_code(mbus_fmt->code);
-+	mbus_fmt->field = V4L2_FIELD_NONE;
-+
-+	mbus_fmt->width = clamp_t(u32, mbus_fmt->width, stepwise->min_width,
-+				  stepwise->max_width);
-+	mbus_fmt->height = clamp_t(u32, mbus_fmt->height, stepwise->min_height,
-+				   stepwise->max_height);
-+
-+	*sink_fmt = *mbus_fmt;
-+	*src_fmt = *mbus_fmt;
-+
-+	return 0;
-+}
-+
- /* Find the previous subdev in the pipeline (i.e. the one connected to our sink pad) */
- static struct v4l2_subdev *tegra_vip_channel_get_prev_subdev(struct tegra_vip_channel *chan)
- {
-@@ -104,8 +183,19 @@ static const struct v4l2_subdev_video_ops tegra_vip_video_ops = {
- 	.s_stream = tegra_vip_s_stream,
- };
+ 	hevc_dec->scaling_lists.size = SCALING_LIST_SIZE;
  
-+static const struct v4l2_subdev_pad_ops tegra_vip_pad_ops = {
-+	.enum_mbus_code = tegra_vip_enum_bus_code,
-+	.get_fmt = v4l2_subdev_get_fmt,
-+	.set_fmt = tegra_vip_set_format,
-+};
-+
- static const struct v4l2_subdev_ops tegra_vip_ops = {
--	.video  = &tegra_vip_video_ops,
-+	.video = &tegra_vip_video_ops,
-+	.pad = &tegra_vip_pad_ops,
-+};
-+
-+static const struct media_entity_operations tegra_vip_media_ops = {
-+	.link_validate = v4l2_subdev_link_validate,
- };
+-	hantro_hevc_ref_init(ctx);
+-
+ 	hevc_dec->use_compression =
+ 		hevc_use_compression & hantro_needs_postproc(ctx, ctx->vpu_dst_fmt);
  
- static int tegra_vip_channel_of_parse(struct tegra_vip *vip)
-@@ -165,6 +255,7 @@ static int tegra_vip_channel_init(struct tegra_vip *vip)
- 	v4l2_set_subdevdata(subdev, &vip->chan);
- 	subdev->fwnode = of_fwnode_handle(vip->chan.of_node);
- 	subdev->entity.function = MEDIA_ENT_F_VID_IF_BRIDGE;
-+	subdev->entity.ops = &tegra_vip_media_ops;
- 	subdev->flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
+diff --git a/drivers/media/platform/verisilicon/hantro_hw.h b/drivers/media/platform/verisilicon/hantro_hw.h
+index 13e573f1f19d..87f0eaf31869 100644
+--- a/drivers/media/platform/verisilicon/hantro_hw.h
++++ b/drivers/media/platform/verisilicon/hantro_hw.h
+@@ -36,8 +36,6 @@
+ #define FMT_4K_WIDTH		4096
+ #define FMT_4K_HEIGHT		2304
  
- 	err = media_entity_pads_init(&subdev->entity, TEGRA_VIP_PADS_NUM, vip->chan.pads);
--- 
-2.53.0
+-#define NUM_REF_PICTURES	(V4L2_HEVC_DPB_ENTRIES_NUM_MAX + 1)
+-
+ #define AV1_MAX_FRAME_BUF_COUNT	(V4L2_AV1_TOTAL_REFS_PER_FRAME + 1)
+ 
+ #define MAX_POSTPROC_BUFFERS	64
+@@ -145,10 +143,7 @@ struct hantro_hevc_dec_ctrls {
+  * @tile_filter:	Tile vertical filter buffer
+  * @tile_sao:		Tile SAO buffer
+  * @tile_bsd:		Tile BSD control buffer
+- * @ref_bufs:		Internal reference buffers
+  * @scaling_lists:	Scaling lists buffer
+- * @ref_bufs_poc:	Internal reference buffers picture order count
+- * @ref_bufs_used:	Bitfield of used reference buffers
+  * @ctrls:		V4L2 controls attached to a run
+  * @num_tile_cols_allocated: number of allocated tiles
+  * @use_compression:	use reference buffer compression
+@@ -158,10 +153,7 @@ struct hantro_hevc_dec_hw_ctx {
+ 	struct hantro_aux_buf tile_filter;
+ 	struct hantro_aux_buf tile_sao;
+ 	struct hantro_aux_buf tile_bsd;
+-	struct hantro_aux_buf ref_bufs[NUM_REF_PICTURES];
+ 	struct hantro_aux_buf scaling_lists;
+-	s32 ref_bufs_poc[NUM_REF_PICTURES];
+-	u32 ref_bufs_used;
+ 	struct hantro_hevc_dec_ctrls ctrls;
+ 	unsigned int num_tile_cols_allocated;
+ 	bool use_compression;
+@@ -454,9 +446,6 @@ int hantro_hevc_dec_init(struct hantro_ctx *ctx);
+ void hantro_hevc_dec_exit(struct hantro_ctx *ctx);
+ int hantro_g2_hevc_dec_run(struct hantro_ctx *ctx);
+ int hantro_hevc_dec_prepare_run(struct hantro_ctx *ctx);
+-void hantro_hevc_ref_init(struct hantro_ctx *ctx);
+-dma_addr_t hantro_hevc_get_ref_buf(struct hantro_ctx *ctx, s32 poc);
+-int hantro_hevc_add_ref_buf(struct hantro_ctx *ctx, int poc, dma_addr_t addr);
+ 
+ int rockchip_vpu981_av1_dec_init(struct hantro_ctx *ctx);
+ void rockchip_vpu981_av1_dec_exit(struct hantro_ctx *ctx);
+
+---
+base-commit: fb8b2c10a588f1384b98280b1c32307da9db4747
+change-id: 20261129-hantro-hevc-ref-ts-71638230c181
+
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
+
 
