@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.173
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795937445;
-	b=bqFdNv0JmPrwj4e37MDhoUIsOrbkBmgXzbeWspxRug0v6sWZNURXRZCkScivTsqJVdnE
-	 QO93X+Qx334tuvDsQ3+uV1pvl/igpVnOIVMs4q11DfjKpEKekhu6kD+KL5LVCQg8tOOxO
-	 lcuBwEeWyTvO2fv2N06MiRNDCoSXEu1bkUVIZ129f/5lKwT2+kgG/5sv2rLvN26y2FM9q
-	 xntbeRu1fSXuCyWQ3Ft4a7hdp4dGvT/sBe8cerJ2RqHnnMlQZym0lQrLEiH1pbKiBSXJk
-	 pM77n7rbqlWgY7D0DA+u9U/Tpsax4sohOYeFNSs2JyTeiBvdlHjtV4g6PXIa9zVuD2g==
+	t=1795942164;
+	b=BxDEEvqGLeb91axOLuM2p9i//1dKB7LX2dWcl5b6kS2IrV3MZd7pbN0x8xTX1b8KvSDp
+	 rGzbhgPrcBOuMPs3DBWEBSbrHtEOSWzzZLw2V+Ugd71DVNUQRLh52VBr/7KJp25KZsKf4
+	 0THmFZFezi0q7qy/u+wJaVnaEIPmDA/M6NZt1P3I2Xv2h18qPdbu9Ci9xBHORueiKnuVO
+	 YpmNQdM5db3J/cSXKUCDrjnmF3WgPA0lFBfjxP6PXUUl3v5Ffs7y7uybeX/9ty1FYZlq5
+	 83YEhseBabMaQJ/Ud6anAiFelpMP0HtV/SNY6d9zBYBfoZfO9+m+X/rkIcgad0KIbXQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795937445;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uuUi70dSm+Ykbd5aGlcQypZvpcb8zi6qAYrKbu8CPVo=;
-	b=IzN3uu2ejUKJICWr8ILzR+vb2hHkksekC8DD2bo4rjLiApgsYSqbjpqMbLoOtBTs3w8K
-	 lPlI6NGVn+7w9IXqk4hUGQKVjqEmX/SIUCvCrV1aLwyFoh7xwONNOnOZy8qGqREYuarUS
-	 SEeSujMyHhJkGNqDI0dgGoIbWaakZ5gAJPLCXslTspQhUufJr7JATW2pgvyHAIFaH4GSl
-	 UUl0ssWbdvVpsvoTI7CCKXOpYS1GiBYpGaImHSMQ4TVGSgqv455a8pSB91XZi5xLIp6vj
-	 IzDW2sinhwUUEW5EfpkoDEFCnCx2uiD56iU9APdeVdVxjyWPQFzFIbkH7FVqho4CWQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795942164;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
+	b=sco/CUkbobE+qxalM23fsmQ7tU30/9YnQv13J2w3eb4fFfPUM4vzXKQowohKV9nktVim
+	 0DvIpvGCXrk7uH0wVUcfybGgZkPWEQyt4sdgnZRysHQZgjc/siiEhVSHTjVBSOIcnel8c
+	 pQa17qzT/s7QCdSaF2FxegQVRr91GB6v18ot0pOKDOS+Rx7gbFvy0xLUiAL3cWAWCfuU4
+	 e2WVmWSl9bUwWbWP7a1g9t9fSlofQ7KVPhb4ZkOCaI7WJPz1lx9zxUtKWhMnk/Ok7GdFx
+	 uxBTdqdEevvh0iiSvchDjp56RY7TMrOfu0t+U2hAyC5UHZ5WWtmw53L2CqUGNv+iURg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSU73fuy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02711606A31C;
-	Sun, 29 Nov 2026 07:30:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSU73fuy
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795937444;
-	b=ihLj41T9KxGSoQf/vH4mLcl7yCcXw1p8UzBxarZRdb1XRc8PH6MeUUHjkTlyQoamKwQo
-	 gV5AiZZVCBSM8eGTqTJeOVfuIq71F1xZY5eF73k7TOM3M3hoLBRo4VRucNTeft4dT8/qU
-	 t1/4Kd9Ld2f9rpudJiA7fA30c25+rZIP3QNS9UONdyqiGoVjeGs7OIJFpAnmhbQ156NdG
-	 xOB6iUgnrn4nWel9ND9D/vwoFuavpUrBkqTE7VjyV+LXu6/oRXHegXmGlMCF8yBdBJqE6
-	 pb0X/SK8IXZ08XQV4ZXXvWRypO6ug4sfgYvLAFYDU5zGeXRMNFpRCcaLs4i2fuEpIng==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795937444;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uuUi70dSm+Ykbd5aGlcQypZvpcb8zi6qAYrKbu8CPVo=;
-	b=Sm+7KlbVcoxV93g1aoL5/DlDbvYMc1GJNQTMXiIw5YWo8dwiNXvLvcy5oXMRsWdTpbcj
-	 kPlXgl2zm7lOtAERGSsBMrxUPhEo/nOZYf9MJvJIMtOnRnSX21iAOdMBWKsQCMnFwyzAv
-	 pQIVzBMP+qnYzLqqFiw3HjIWTQio6vnYud+Dd+NoWk7+MR9lWxssmexd4oy9K3FTC+cdU
-	 32jjkbFJYTmpV6CI3Q5hJL356UyTSvvmrx68NnUjc0eub9Z+UrwptLyxFdDZZxKvoO78K
-	 pFqj9PNgLQ4HcRT9Yn3fimQZTT7bCcL6p25mCc6dXg8odZwdGTM+N+yihb6FxbDvogA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=tomeuvizoso.net;
+	spf=pass smtp.mailfrom=tomeuvizoso.net;
+	dkim=pass header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="Lyd/Cpwh";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.173
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5EB1C1F00897;
-	Sun, 29 Nov 2026 07:30:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795937444;
-	bh=uuUi70dSm+Ykbd5aGlcQypZvpcb8zi6qAYrKbu8CPVo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=bSU73fuy1IMNBqKg3lAKew9OB84URSR2j4G1oCXMMtqBfS3Pf/0+9IuJiR6h6hiTG
-	 P7xcGhG3m9EEg19TMkdwmcu83CD1PkiH6+6Yv4eBhGTv3RBrbwzOHJtR54MBoDeqaA
-	 StcbBXDPsggIQFxbj9fVJBcS1baG/5W4HQDsQBIK77AeU2H/uN1vzdmT04/r/4xA5Y
-	 54Qaikf7L/k/erLNDsBxJukdW88SsgxSWhqZ8FhFDLEhfXl9Tt4uypfx5oBgE//vUs
-	 FN3x3AWg4LyXWfy2zfRIHR1KKuH8aEUmdKgopDVIrS98PXArnkvXjYqvMPGrceOImZ
-	 jKq8OqeanSqKw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DF2674E390;
-	Sun, 29 Nov 2026 07:30:40 +0000 (UTC)
-From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Sun, 29 Nov 2026 11:30:38 +0400
-Subject: [PATCH] media: cec: tegra: Disable the clock after unregistering
- the adapter
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0DD606A327
+	for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 08:49:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA0DD606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tomeuvizoso.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tomeuvizoso.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Lyd/Cpwh
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-9497a167a6aso1214830385a.1
+        for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 00:49:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795942162; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mejCeFcreO8GxPcqembITxYOh051XtZ1t6MTXZ/2C4XvXzWUNUUd2lz/JxPaZXWn5T
+         eIc4SU2XAhRlFzgMdEnxhyRRZdySBzgH1dzxfMzlOV1LBD3YfPigRFKepPtm9hJNv3vV
+         Wxu6CvL2ZhyzF96U/8XAmW3t10r+Tkq9liaonwm4nVtW7gjCzMgJneqENbYDtc5TKiSt
+         K6MGO24AChfA8+M2eE9Ai95u4BcGPShFRBhIILrsk81+zOlgLmbltPpyadybSKSIUPXz
+         BacmKN2k5XY0nVJtC7xGxBpNhSmfp6FyvSwk7Olx0BuSNo6BS9MsdSYoOpPCPxqBeg2t
+         VXWA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
+        fh=GT8lxyqSxDSV8gjDXeFhBFFGTlBxLUGFWquvQVQJrbY=;
+        b=IR5IrqALFNvjLkRid7Oh2x8polS5WhbG+UOMHH12s41ujJE5gSAO7aKgHyOGJYUpbn
+         3ClvyC04hAzFstPPBvIOwbAv8ndbb/UezHjz1sewMhmd+q8lnt8s6O0dC9MMK/sY+Y6P
+         Sm+7O/VNL0CXnCoryQPt9bgTKPerTlHIAgobrplzlp+MOCnRrprOwgVhHBFV9D3/9L2n
+         +ycIEWaQzrZ5a5ndKWpkJmkTTzSwK6kcAUPX3fJlz96bKI9BG+FILPzfwlkvR6b6KHK6
+         OUp8+T+WQC0wfI5qmqe7CkjBublrOxkRDr5xifERm8B4YR0GiGvdSRPfYxrD3XjIttQL
+         KS/w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795942162; x=1796546962; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
+        b=Lyd/CpwhziaZqroXW4mHNbNKcri2pR3UEOLTUdH/hTeWW9m90ATVAiYVX+K2s7ziTb
+         Dik+Y/M4yWBhHXZquvGyN9S8iuukn6SR8au+PSspd09Neqvys4Y5ixgpDSIrfGibwFpv
+         xWCTToPGKjFJBVq1fg9A4O37Bz338U1txqqBjaXT/auzra2VcbeEV5EH3dYlAENCQRpu
+         O2d3l9gwj864TOZUiJTnD6rUdTLjQbfr/mkOqrxpPJgKWgKELiwCr04pic9r+b19HXbT
+         vP/DKwcRm1q+4a/bjIUhOMy9ZD+lCllu+pXRGrEAzMS94EJsIWwWsT7OWKS/6s570FTy
+         wKug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795942162; x=1796546962;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
+        b=FBdTocX5CauPbSwysfcWhEHfylC3KPpMRG62bZyztCN+P+vzpa9/6/QhY3MfksO/fT
+         v18m5sOAUcXNXVPAHaSSypmH3WRzEpDsFNDSXeNo8mSbHTyKhlE6TEnQPopXBc9aZBCt
+         87WYiw/af7RQXuu2X94sxM3YJftW2IxBtNS2EUMfmIauP1GBEbmBRXUwH+143SF+idil
+         INRKPtjjnnSnX2YTvSsO/OxhiaqDPUOXgEY54Gs5jePd431fQLKikfXNcgPiZw2EjWdt
+         Q/UbV7YdsU0CkJCzyRBiGFfeOn9lHCygTkrYXz8WusIGN6iNHbg6qYgRRbIy7XoaHWDw
+         2mYw==
+X-Forwarded-Encrypted: i=1; AL+hErHl8+LS0ipGtlBtUwRd0hybM+UnloFmYToT3F/Nkm0FuLWGNxlgVNd1OQPMxtVJaKsM0hxZjZSgUVq8Cw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+P+YQig0xhFTpzDjwCuCxtDqTizkFGAADnPzd07RgMj7fvr5rD
+	59Gvt2+nRoiwjCEJQMj+fKR3Y209SeTWI2G1vt8aXjKBRSevyut2NadkjGOJHbKdo2UtfFrVazv
+	vktUxmaRHzcP2qLPTO7+w4NbV5m68gGvXjPoDKobtog==
+X-Gm-Gg: AZFdTZd2ThK5EesMKmpaMrADtgA99DgLYEyUPdVLwrmLUqzK/NByt/wNO4TYR1IYqev
+	SYgWBKINTAWVSVBixPZJM1LTBU/TUMpp+xgZFctrXcXaI4r7qM7y1TbVlNFSLjm2nE0ANJFpFoa
+	2G/Xb0DruewIcj4bBvSsT+HgK/pGCXxSsSOFwooz2HKJnVuh2fdvHR/wRRIxvCwkO1w5fSSk6au
+	NnTjxsm+pBg0aPCtfVklj61I2gF9lMjsMT43aG4Qmz/nEzQwvDsavPTixBigg9qCBEA5p9DiBzm
+	MSU3jMiLGwBZzPkHYOdscNNH9rEWMwJjThkpouGQUswq77ppHRkUe6if+tJfrOaROnsaEV0phXi
+	GfewsTEugwuFjqBM2bgWYSBqEPCfqShm4L5u9T0Yda8lHxcj26sE6jYLfoo2OIoudcfPK4mIMem
+	VWOqHi5Fl2IYszg9j2NuI=
+X-Received: by 2002:a05:620a:29c8:b0:93f:2bca:2cf0 with SMTP id
+ af79cd13be357-949baa09d3cmr5138971285a.35.1795942161665; Sun, 29 Nov 2026
+ 00:49:21 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,77 +105,96 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-s2p-d85-v1-1-a47d1802b2d7@mbzuai.ac.ae>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDXRygiuIhbKlLFAOoikcXfF8
- kv+9wIIeSaBOgng6WThdYnQaQL91C0jKR6iwWSm0NpUSsymhhJVQQ4xtxrREsR68+T4+p6a9rc
- cdqZ+f+dw3w9D3E1dawAAAA==
-X-Change-ID: 20261129-s2p-d85-6ef553b155be
-To: Hans Verkuil <hverkuil@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Thierry Reding <treding@nvidia.com>, linux-tegra@vger.kernel.org, 
- linux-media@vger.kernel.org, 
- Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937440; l=1505;
- i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=BQV0KxIhb2eVSSOx6I7NPGeEUUBbsaBBRx4kY+UUC1Y=;
- b=kS4Xo1gFud9OqnlL4YXtMxFn0LwaEAU97QUlbUsRtBZAGJk3Aa3LIggHfNVVaw4SwK+zvQW/6
- JwguaViP3LCBxAPr8LnKPhWzXF9JehGtudqxr1vKEArZAaRvzjLHlo/
-X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
- pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
-X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
- with auth_id=1625
-X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Reply-To: arina.kharlamova@mbzuai.ac.ae
-Content-Transfer-Encoding: 7bit
+References: <20261023-thames-v3-0-3ab40aa17157@tomeuvizoso.net>
+ <20261023-thames-v3-2-3ab40aa17157@tomeuvizoso.net> <20261026-illegal-gifted-rooster-047a1a@quoll>
+In-Reply-To: <20261026-illegal-gifted-rooster-047a1a@quoll>
+From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Date: Sun, 29 Nov 2026 09:49:10 +0100
+X-Gm-Features: Aa3M54p7GJ5Ss2cjXAcaMR3h4-G0ruol84bIbd8RXtmKmjpssIV0-_V6Q9_Kr50
+Message-ID: <CAPsqS2Q=ykF35p-W0QQQYKqt6VoZYtux2QEZU78Ys7gb-1iEbg@mail.gmail.com>
+Subject: Re: [PATCH v3 02/16] dt-bindings: remoteproc: k3-dsp: Allow a second sub-mailbox
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Tomeu Vizoso <tomeu.vizoso@gmail.com>, Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, 
+	Randolph Sapp <rs@ti.com>, Jonathan Humphreys <j-humphreys@ti.com>, Andrei Aldea <a-aldea@ti.com>, 
+	Chirag Shilwant <c-shilwant@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, Beleswar Padhi <b-padhi@ti.com>, 
+	Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Sumit Semwal <sumit.semwal@linaro.org>, =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+	Robert Nelson <robertcnelson@gmail.com>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	Jani Nikula <jani.nikula@linux.intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>, 
+	Markus Elfring <Markus.Elfring@web.de>, Bjorn Andersson <andersson@kernel.org>, 
+	Mathieu Poirier <mathieu.poirier@linaro.org>, Suman Anna <s-anna@ti.com>, Kees Cook <kees@kernel.org>, 
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, linux-arm-kernel@lists.infradead.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+	linux-remoteproc@vger.kernel.org, linux-hardening@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+On Mon, Oct 26, 2026 at 8:49=E2=80=AFAM Krzysztof Kozlowski <krzk@kernel.or=
+g> wrote:
+>
+> On Fri, Oct 23, 2026 at 08:39:27AM +0200, Tomeu Vizoso wrote:
+> > Allow specifying a second sub-mailbox that could be used by the firmwar=
+e
+> > in addition to the first one, which is taken by remoteproc.
+> >
+> > This is required by firmware that doesn't use rpmsg for their
+> > communication with the Linux kernel.
+> >
+> > Assisted-by: LLM
+>
+> Drop
+>
+> > Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+>
+> DCO mismatch.
+>
+> >
+> > ---
+> >
+> > v3:
+> > - Initial version
+> > ---
+> >  .../devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml        | 10 ++=
+++++----
+> >  1 file changed, 6 insertions(+), 4 deletions(-)
+> >
+> > diff --git a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rpr=
+oc.yaml b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
+> > index 278b88b7f906..d6319c8e96f8 100644
+> > --- a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
+> > +++ b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
+> > @@ -51,10 +51,12 @@ properties:
+> >
+> >    mboxes:
+> >      description: |
+> > -      OMAP Mailbox specifier denoting the sub-mailbox, to be used for
+> > -      communication with the remote processor. This property should ma=
+tch
+> > -      with the sub-mailbox node used in the firmware image.
+> > -    maxItems: 1
+> > +      OMAP Mailbox specifiers denoting the sub-mailboxes allotted to
+> > +      communication with the remote processor. The first is the one th=
+e
+> > +      remoteproc core uses and should match the sub-mailbox node used =
+in the
+> > +      firmware image. The second is optional.
+>
+> Instead list the items with description and minItems: 1. Don't repeat
+> constraints in free form text.
 
-tegra_cec_remove() disables the CEC clock before it unregisters the
-adapter. If the adapter is enabled, cec_unregister_adapter() calls
-tegra_cec_adap_enable(false), which writes the CEC registers with the
-module clock already off.
+All feedback taken in v4, thanks.
 
-Unregister the notifier and the adapter first and disable the clock
-last.
+Tomeu
 
-Fixes: 9d2d60687c9a ("media: tegra-cec: add Tegra HDMI CEC driver")
-Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
----
-Found by checks derived from the spec2patch kernel API specifications,
-with the help of an AI coding assistant (Claude); I reviewed the
-analysis and the fix.
----
- drivers/media/cec/platform/tegra/tegra_cec.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/media/cec/platform/tegra/tegra_cec.c b/drivers/media/cec/platform/tegra/tegra_cec.c
-index cd0f38c88cb4..bd0342673997 100644
---- a/drivers/media/cec/platform/tegra/tegra_cec.c
-+++ b/drivers/media/cec/platform/tegra/tegra_cec.c
-@@ -452,10 +452,10 @@ static void tegra_cec_remove(struct platform_device *pdev)
- {
- 	struct tegra_cec *cec = platform_get_drvdata(pdev);
- 
--	clk_disable_unprepare(cec->clk);
--
- 	cec_notifier_cec_adap_unregister(cec->notifier, cec->adap);
- 	cec_unregister_adapter(cec->adap);
-+
-+	clk_disable_unprepare(cec->clk);
- }
- 
- #ifdef CONFIG_PM
-
----
-base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
-change-id: 20261129-s2p-d85-6ef553b155be
-
-Best regards,
---  
-Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-
-
+> > +    minItems: 1
+>
+> Best regards,
+> Krzysztof
+>
