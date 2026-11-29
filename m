@@ -1,92 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795982054;
-	b=B6X7z823hvOCQVZ1zmdy1bnbUcPK2bEXmbvZ15ZBhovIF6iDhKYdnB2iygYXQKd/3fUP
-	 Bc7xxKnQc8mV1gP9CCHZwkotkcwh71k3kyEXZOxzx/s343PhwVysdt5c8cybC2vvT9xPq
-	 BaZrqMwyKGJcvTMYUxrB+ya6ncXGrHUNr2MEbA4gUi8wmjimUt3WNDFXrR6mwz99aCluB
-	 WyUklxktFV410ZQ5Akd2zpDaAkJ2VaQiPKHVOdaGM1hTKJEdk1AU0P2vAZEwOMeVDOAg3
-	 CYsQqeA1ewADJVUSljuqT156hkdLpxjbx0q4m9H9ffuSsh+/m7+o8XV5pmkSrHxia0g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795982054;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Ntm5TDBxpW5OJX+NWfbmlz7vOs769k0j+areQHO6ODE=;
-	b=iHvNB0WSc9/bMl5/BtSotVOijX60Ornhg1QfTcFZsbPmG09NyMrw5nVk8Xmy05kOzy1v
-	 mnG0U6BSfBHEvWo2ZoYIxVZa+lH6Pr9IFGagh88cnCETS5BRNCo5clRZ9WVddPUzfkgHo
-	 Xk8Im7emF09SHfeeC7GEe7QAOYVQr9oaKCYRg9ebiZUVAyi9rYXfBJt3luIlsTclm6E69
-	 o2tNjJyALbNwY0TS84hQ9MBj04dANtn7h4pwuXtoo/TVhMF7N0yA8jDuqex6GAjYyBmLB
-	 Ox6kH7CAwnJ5bj2grPqmou0okRZXbBbLjwp0Uu+y5SubL8DzFJCY7/xla8HuWYKdl0w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lUlQubUW;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795987477;
+	b=bRcdvKHMmnQD4p11vrs23lrvNKLuC/GBV3yOdYrz15xXs3fBGT9BLJ8wF7lcW3CvtDnq
+	 gB6r4PZi2CtHtpCVSXZF+4YtxEc8hFWwRcNWjwg6TXubi6dUnK2JyZ6WgvdnZbuapwPSv
+	 uqHKch2lsLfUyG77NgDaX8FvhkJKaa9P4GIoXkKkaukG8PxXi3wPTqLpI/VSz4gDYd9t+
+	 oVS7Ucga6cDebMnvk5GtBjsYfTxmGg+bTD3gbEfJDCILQ66x1H9Cyt9dMyUvkjdGQHAOc
+	 esW/Q6t0aqi9j3x8m/e+GHO5Lz6xvjLMgE+1SGwKncvRUugeyjknSLA1xYwqyOedxaA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795987477;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xazhAqeFOXTXZjgIapHOSEr77+Hzn93clN6lSohDOVo=;
+	b=J/c9aXv5NRwmOs1iT4ZkyF6TdIDfU1iC3WphkMcltM0b0O97H11qsAfldD5Has/863gT
+	 3THlRmBh4jKOPzZe+mKeGgtoPaDgYOmGCmRbBlEXthLYUixeRtzCib/UegN0GCELcM4Fe
+	 jzKf5yu03yQAdz+Rdjiy/HWj+5bXzoviQLA3Hys00aZb9ny6VOEzFHyHlzD1wfX6mzme6
+	 o6UgVqKhBAynBTVKuZ3wSkXZyboCLuCLdqTzsT8yWNX1eJ9YDzDaMlDR3mh1J20BqV+yL
+	 3S/K48piHiw+MdxZ+Id3nb6ZVMqX25bM1sUfbgG6kJxp9BYdxt4edg8iFpcAurtPIMw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0Y2zneK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E4A9606A329;
+	Sun, 29 Nov 2026 21:24:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0Y2zneK
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795987477;
+	b=nAf/nnNGhnd8ZVn9Cv7Xj/I0tx7USfseB3cVYovPBYcvdstwRsru0VnPgLAf63neCgvb
+	 V757E+Mz6s4Jf5sGXLYT0OOQNXFHx1QKSh6/2Fjy0RBYUoetg/ejnxb/MWFO6s3Y5smGa
+	 Edcq59TstHz3eAgXvDcJ6y03mSQzP9QEs7TSJaweWD319yK83UxVog+emtRM5U5jNS5TD
+	 5uDikdzy1M4v0v/hRhLv52fKHrHCI+6FPeuJ1PGZ/BYg2eF0KiOMIf0+D4s6crBYhndbU
+	 25McbjzZLTDqNGobG9ZSMQKv18Tfd8dY4X0tGXBtHNiim2Ep44jz4aHfV4ySY6Y2h5Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795987477;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xazhAqeFOXTXZjgIapHOSEr77+Hzn93clN6lSohDOVo=;
+	b=XUfgzyI8Epyy8FWyEqRb6l0zdXOITZJlvBazN5JsYOzDIXy4/JVcXYqJN3DM7IF8SOGk
+	 ENKF2gdtZUYfXLY0SFLbVWC+9LahmrYYzs6fNMJsUiTfjUKp8uJAzTZZzQcQjqd8/YoD2
+	 iNNSi0NE3UORbW4/Tkwyr8t76XXvnp2VOfGGBpRmri8Zl/AU3SwG5jNw8khzus3nUCysa
+	 0fjJq+DEQwbj//ACMopFYYjHnL4aYNeRORqKHJvpO9zRzvYVXjHfpcQ9QTNfNOwC+WVz5
+	 xKsCaa6qfo702j3ecQuP7ootYSu5T5RE/lGvZ0g9Li8mnvMLtXPLHBeOKo2uhpjpSjg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADEF8606A327
-	for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 19:54:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADEF8606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lUlQubUW
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so6123000f8f.2
-        for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 11:54:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795982052; x=1796586852; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ntm5TDBxpW5OJX+NWfbmlz7vOs769k0j+areQHO6ODE=;
-        b=lUlQubUWjXmxVavVOeeUhC65VEQyCDNb0sGgmOaXjrVY6M2ZeKxth28sRTzIU5fPbm
-         FYEW0x0mitMLRNjxW9PG3lkNVnHycBXVT1sSMqm5lHocaYCapA6Hi8bhSQRGNA7i0Xrh
-         I+dURsScQIpAtlIrcs2opmZABRuFVIsOfdkiEke88DTV4tjdRNzp5S65KisIjHC2H9rI
-         lR8DyJd8CjGyBALJSCH4bG75K6Lv1Xw7i06dCYtcQHczE/GrUZ1KE3SN34kB0r/Y7hvx
-         ZXphIH2qciBc1RVYImCLwVntdUoTnbRKLriF5pcG8/RH7PEyTlnavf2PNOgigrPo2nng
-         e2+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795982052; x=1796586852;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ntm5TDBxpW5OJX+NWfbmlz7vOs769k0j+areQHO6ODE=;
-        b=xhx/vv+xDjShZ8F5JgBI63BMHP5obSv5E3vhjZX3ojsqxuPuDPhlfOliJmyutWeXty
-         5LTxmxnIfk75T0Bh2aR304eflC5WPz93cSK/y29cictnOwdLOk1GGbLqvv8/I8nVswMP
-         8m7W8LAbH84mu2s4WXlr7BA0fkMratcHiFvUKSdqvXzSyb7BsRtLafMFQlbXMrIL/28n
-         oJOijrh2TQmRw98xCcM+HeEyW2NprvHck6zeCb1WHccYHrRcGDeSbtAc2UQ4n8LHHUrl
-         z0eMGFLsxhKUO6QX5haUExNrKvOy8G33EiA0caqW0ywvva9vJsufZ8BfVZxNJOzOYq4U
-         KbvA==
-X-Forwarded-Encrypted: i=1; AL+hErE8FW7vxkvKylVKYfYk28b01zH8cqOgZvWYHE585j/QlR7YJmx/tlQ4eKXU/SqVH6oFt65trt63xyWw3g==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8vo44rcwNwcUOz6U/LYfjkQIjfOQbXjcsNaTgFQJV2OJgIbXDa
-	8HeKJ/r1PI1ylBr6f7pBva8M8/17GIieeu9OKgxqU84z7KMXUTs1k8PR
-X-Gm-Gg: AZFdTZcWuCuhByuPzq9azBUJ7R/GRADOLtd1s1M6VkeejOBXv+FpF28zUwK48NskYpR
-	9WdU/NdsxLrmz1fnRod3RO6w15nA9EUExS+AQoMSflmOc4mRiHkI8rpO4jjIWqjnVhq0O7M+D13
-	ceFKVT2/YZKkyoodCHhnEUle91Va0jx568R7OzD2LQqHcdCtRMHW3Y21likikBGaRlH9/jEgwf+
-	7nPWCqBnpaDW99RpTCMgVRnwAlx8+nTLNX4WB+nmS3uEHxLq5cPOyyAuiElNez+oa1alruhMGb5
-	0p/t9lkbTpIuBMJBI9g7W93new3cg51Sb73ytX+VelbD5MSO2D4JXkimbr4yEED3BaoeHBpZE12
-	PT7SLIG9YBM/Ip4aW7g00TQ7t80chHWPeDJ3Oh0O2TadSIHYlRoncsjRTCLDgvp/X/Rv8KepQ6p
-	ZKAGXb+Fv5viPQzDEIcfj4WQDpSpt3x0HE9CWE8h3Z++Vo+wqDpHd9ac+u2h/R7nr1s+fHP1ZeW
-	rYDGUUnaq/XJ5QnzxciwgXlw0uiYXEXJhHppA+Bthl16GRdRBF24vY0CXHV9Kwlq1yq6dvGiuKg
-	X1k0ubZSf3FtpHUBug==
-X-Received: by 2002:a05:6000:27c1:b0:4a5:26ff:13d0 with SMTP id ffacd0b85a97d-4abb0f3b5bdmr39565999f8f.14.1795982051785;
-        Sun, 29 Nov 2026 11:54:11 -0800 (PST)
-Received: from x1 ([2a01:e0a:12fb:32a0:b607:e72c:7e12:89d8])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b2050f1sm58778026f8f.38.2026.11.29.11.54.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 11:54:11 -0800 (PST)
-From: Pierre MORVAN <ryarnyah@gmail.com>
-To: Hans Verkuil <hverkuil@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Pierre MORVAN <ryarnyah@gmail.com>
-Subject: [PATCH v2] gspca: sonixj: Add illuminator control to the webcam 06f8:3008
-Date: Sun, 29 Nov 2026 20:53:15 +0100
-Message-ID: <20261129195340.15142-1-ryarnyah@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.kernel.org (Postfix) with ESMTPS id C72CE1F00896;
+	Sun, 29 Nov 2026 21:24:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795987477;
+	bh=xazhAqeFOXTXZjgIapHOSEr77+Hzn93clN6lSohDOVo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=L0Y2zneK/aC9zM3fSoRS1VEwBDcNDB02ug43plIoVgDzef1NSFd9dA1bslvvWQj51
+	 TUCXO//VTYQSiqCORxpREV39qhBEG5aXrz5gaxFW8SW+0uQoFahCp+jcly5p1cmcEc
+	 ibp1iVYAhvWcdQ0eZQZMmBwqzZhiVmdnGfzAHs8jLz2lv6AIjZDQ5ENiIW6g5UbG4N
+	 pHAZ90TPQnvgQSWMDh7zcV82u7SZO49fRPXt0sxsXUMSXUezLqLCs9mDQym6gl+MC6
+	 DdPz8lCFWRKFMNaEa4OJZDeGrjHDXaPqbruturs9oVcsd1VL+BW5pYhLLmF8WMJx+o
+	 cy8nzIShscOLQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5730C4E5A6;
+	Sun, 29 Nov 2026 21:24:34 +0000 (UTC)
+From: Daniel Scheller via B4 Relay <devnull+d.scheller.gmx.net@kernel.org>
+Date: Sun, 29 Nov 2026 22:24:27 +0100
+Subject: [PATCH] media: dvb-frontends: mxl5xx: Fix xpt_nco_clock_rate
+ register fields
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -96,36 +83,94 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261129-mxl5xx-fix-ncoclock-v1-1-e1746f39f139@gmx.net>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDQyNL3dyKHNOKCt20zArdvOT85Jz85GxdE1PLFFMTixTLNAMjJaDOgqJ
+ UoDzY1OhYCL+4NCkrNbkEZJRSbS0AItFJDHcAAAA=
+X-Change-ID: 20261129-mxl5xx-fix-ncoclock-459d548d9f02
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Gero Graubner <j-l-p@gmx.de>, stable@vger.kernel.org, 
+ Daniel Scheller <d.scheller@gmx.net>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795987474; l=2751;
+ i=d.scheller@gmx.net; s=20261129; h=from:subject:message-id;
+ bh=OZjfCS3rn9bWiGRE3R/zTLxFwva39x2pFZYwCGZGTw0=;
+ b=3kc5AF9pz+t/p8nsQ9paZQ/Csehtv+HFx7d+HyeMSdDDSCHWLlS1jSMKREORcjlpPTJ6zhWZe
+ bsacPC/3RtGAmhRhAOLV179hD/ietloJEKM1XuOLA6fx9Q+k9xhmn4R
+X-Developer-Key: i=d.scheller@gmx.net; a=ed25519;
+ pk=2LcH+xQ4VWOYJQT3ZdSU/QHVsQ0fbgmqrzjNQvHryDw=
+X-Endpoint-Received: by B4 Relay for d.scheller@gmx.net/20261129 with
+ auth_id=1685
+X-Original-From: Daniel Scheller <d.scheller@gmx.net>
+Reply-To: d.scheller@gmx.net
+Content-Transfer-Encoding: 7bit
 
-Add hercules deluxe optical glass illuminator support.
+From: Daniel Scheller <d.scheller@gmx.net>
 
-Signed-off-by: Pierre MORVAN <ryarnyah@gmail.com>
+The xpt_nco_clock_rate array contains incorrectly resolved register field
+definitions.
+
+When the original register field macros were converted into explicit
+values, the XPT_NCO_COUNT_MIN base definition was mistakenly used for all
+eight entries, overlooking the individual XPT_NCO_COUNT_MIN0 through
+XPT_NCO_COUNT_MIN7 definitions in the original register header.
+
+As a result, the numeric suffixes were appended to the bit widths, causing
+values ranging from 80 to 87, while all entries reference the same
+incorrect register address and bit offset.
+
+Resolve the original XPT_NCO_COUNT_MIN0 through XPT_NCO_COUNT_MIN7
+definitions correctly to restore the intended register addresses, bit
+offsets and field widths.
+
+This also fixes the UBSAN-reported negative bit shift caused by the invalid
+register field definitions.
+
+Reported-by: Gero Graubner <j-l-p@gmx.de>
+Link: https://lore.kernel.org/linux-media/8b020d3b140ec3ac5036ee85ebf45f9796275d1e.camel@gmx.de/
+Fixes: 3c4e04153f9a ("media: dvb-frontends: MaxLinear MxL5xx DVB-S/S2 tuner-demodulator driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Daniel Scheller <d.scheller@gmx.net>
 ---
- drivers/media/usb/gspca/sonixj.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+This fixes the UBSAN reported by Gero Graubner as reported via Link:. As
+this very likely happens in earlier kernel versions aswell and the code
+or rather table in question exists in unchanged form since the initial
+merge around 4.15, I think this is a good candidate for a stable backport.
 
-diff --git a/drivers/media/usb/gspca/sonixj.c b/drivers/media/usb/gspca/sonixj.c
-index 2e1bd2df8304..83dd99114ab8 100644
---- a/drivers/media/usb/gspca/sonixj.c
-+++ b/drivers/media/usb/gspca/sonixj.c
-@@ -2057,6 +2057,7 @@ static void setillum(struct gspca_dev *gspca_dev)
- 		reg_w1(gspca_dev, 0x02,				/* gpio */
- 			sd->illum->val ? 0x64 : 0x60);
- 		break;
-+	case SENSOR_OV7660:
- 	case SENSOR_MT9V111:
- 		reg_w1(gspca_dev, 0x02,
- 			sd->illum->val ? 0x77 : 0x74);
-@@ -2903,7 +2904,7 @@ static const struct usb_device_id device_table[] = {
- 	{USB_DEVICE(0x0471, 0x0328), BS(SN9C105, MI0360)},
- 	{USB_DEVICE(0x0471, 0x0330), BS(SN9C105, MI0360)},
- 	{USB_DEVICE(0x06f8, 0x3004), BS(SN9C105, OV7660)},
--	{USB_DEVICE(0x06f8, 0x3008), BS(SN9C105, OV7660)},
-+	{USB_DEVICE(0x06f8, 0x3008), BSF(SN9C105, OV7660, F_ILLUM)},
- /*	{USB_DEVICE(0x0c45, 0x603a), BS(SN9C102P, OV7648)}, */
- 	{USB_DEVICE(0x0c45, 0x6040), BS(SN9C102P, HV7131R)},
- /*	{USB_DEVICE(0x0c45, 0x607a), BS(SN9C102P, OV7648)}, */
--- 
-2.53.0
+@Gero If you like, please try this patch and check if it fixes the issue
+for you.
+---
+ drivers/media/dvb-frontends/mxl5xx.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/media/dvb-frontends/mxl5xx.c b/drivers/media/dvb-frontends/mxl5xx.c
+index 64d83589dfc4..faa2ff63175b 100644
+--- a/drivers/media/dvb-frontends/mxl5xx.c
++++ b/drivers/media/dvb-frontends/mxl5xx.c
+@@ -1432,10 +1432,10 @@ static int config_ts(struct mxl *state, enum MXL_HYDRA_DEMOD_ID_E demod_id,
+ 		{0x907001D4, 4, 1}, {0x907001D4, 5, 1},
+ 		{0x907001D4, 6, 1}, {0x907001D4, 7, 1} };
+ 	static const struct MXL_REG_FIELD_T xpt_nco_clock_rate[MXL_HYDRA_DEMOD_MAX] = {
+-		{0x90700044, 16, 80}, {0x90700044, 16, 81},
+-		{0x90700044, 16, 82}, {0x90700044, 16, 83},
+-		{0x90700044, 16, 84}, {0x90700044, 16, 85},
+-		{0x90700044, 16, 86}, {0x90700044, 16, 87} };
++		{0x90700044, 16, 8}, {0x90700238, 0, 8},
++		{0x90700238, 8, 8}, {0x90700238, 16, 8},
++		{0x90700238, 24, 8}, {0x9070023C, 0, 8},
++		{0x9070023C, 8, 8}, {0x9070023C, 16, 8} };
+ 
+ 	demod_id = state->base->ts_map[demod_id];
+ 
+
+---
+base-commit: b7ac871daee981f1963f632586ff9b9d898ce5dd
+change-id: 20261129-mxl5xx-fix-ncoclock-459d548d9f02
+
+Best regards,
+--  
+Daniel Scheller <d.scheller@gmx.net>
+
 
