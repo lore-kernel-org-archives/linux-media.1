@@ -1,79 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795987477;
-	b=bRcdvKHMmnQD4p11vrs23lrvNKLuC/GBV3yOdYrz15xXs3fBGT9BLJ8wF7lcW3CvtDnq
-	 gB6r4PZi2CtHtpCVSXZF+4YtxEc8hFWwRcNWjwg6TXubi6dUnK2JyZ6WgvdnZbuapwPSv
-	 uqHKch2lsLfUyG77NgDaX8FvhkJKaa9P4GIoXkKkaukG8PxXi3wPTqLpI/VSz4gDYd9t+
-	 oVS7Ucga6cDebMnvk5GtBjsYfTxmGg+bTD3gbEfJDCILQ66x1H9Cyt9dMyUvkjdGQHAOc
-	 esW/Q6t0aqi9j3x8m/e+GHO5Lz6xvjLMgE+1SGwKncvRUugeyjknSLA1xYwqyOedxaA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795987477;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xazhAqeFOXTXZjgIapHOSEr77+Hzn93clN6lSohDOVo=;
-	b=J/c9aXv5NRwmOs1iT4ZkyF6TdIDfU1iC3WphkMcltM0b0O97H11qsAfldD5Has/863gT
-	 3THlRmBh4jKOPzZe+mKeGgtoPaDgYOmGCmRbBlEXthLYUixeRtzCib/UegN0GCELcM4Fe
-	 jzKf5yu03yQAdz+Rdjiy/HWj+5bXzoviQLA3Hys00aZb9ny6VOEzFHyHlzD1wfX6mzme6
-	 o6UgVqKhBAynBTVKuZ3wSkXZyboCLuCLdqTzsT8yWNX1eJ9YDzDaMlDR3mh1J20BqV+yL
-	 3S/K48piHiw+MdxZ+Id3nb6ZVMqX25bM1sUfbgG6kJxp9BYdxt4edg8iFpcAurtPIMw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0Y2zneK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E4A9606A329;
-	Sun, 29 Nov 2026 21:24:37 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0Y2zneK
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795987477;
-	b=nAf/nnNGhnd8ZVn9Cv7Xj/I0tx7USfseB3cVYovPBYcvdstwRsru0VnPgLAf63neCgvb
-	 V757E+Mz6s4Jf5sGXLYT0OOQNXFHx1QKSh6/2Fjy0RBYUoetg/ejnxb/MWFO6s3Y5smGa
-	 Edcq59TstHz3eAgXvDcJ6y03mSQzP9QEs7TSJaweWD319yK83UxVog+emtRM5U5jNS5TD
-	 5uDikdzy1M4v0v/hRhLv52fKHrHCI+6FPeuJ1PGZ/BYg2eF0KiOMIf0+D4s6crBYhndbU
-	 25McbjzZLTDqNGobG9ZSMQKv18Tfd8dY4X0tGXBtHNiim2Ep44jz4aHfV4ySY6Y2h5Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795987477;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xazhAqeFOXTXZjgIapHOSEr77+Hzn93clN6lSohDOVo=;
-	b=XUfgzyI8Epyy8FWyEqRb6l0zdXOITZJlvBazN5JsYOzDIXy4/JVcXYqJN3DM7IF8SOGk
-	 ENKF2gdtZUYfXLY0SFLbVWC+9LahmrYYzs6fNMJsUiTfjUKp8uJAzTZZzQcQjqd8/YoD2
-	 iNNSi0NE3UORbW4/Tkwyr8t76XXvnp2VOfGGBpRmri8Zl/AU3SwG5jNw8khzus3nUCysa
-	 0fjJq+DEQwbj//ACMopFYYjHnL4aYNeRORqKHJvpO9zRzvYVXjHfpcQ9QTNfNOwC+WVz5
-	 xKsCaa6qfo702j3ecQuP7ootYSu5T5RE/lGvZ0g9Li8mnvMLtXPLHBeOKo2uhpjpSjg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795987880;
+	b=YF3tt23YrzxDZDana1eV4Z3jBBlLOSumwQMkRB2eRMtT2Sq5/r+FJN8y11O0Hy/rL7RI
+	 DrDFWUAja8Rp/p09VshNpji/xrBJJLZftm8PgTuuprMNS6+mQOPVaNlurAH7Ci+5r03At
+	 CFttwCgc9TjkGKkbm0HIUYcB3rb6hRX18ytHZmrLT1dAYMaA3FgVsP/9EuRrkUTjyJcU2
+	 XQhl+hFntHYND8GkqvxjP8arsgvbdLXUAbfLoSLdZoG25I6wsn48SxP09ybF9/mGugysf
+	 dp6DfBnisjLBG/OCqVJyQmOwNq5pMNNXCTXy0Eg08TfNBiWkzsHVMWo6lwTnZcoNmtA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795987880;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=x4XCqPDwBVFora+EJcl7C8og1riBUd5ClxlatWScQi8=;
+	b=JgOQXr8yxKg7eHiR4HW7YVFJDdpAxZpGlvt6zAKCw30wkIAFsjVtz1Cis9soMVFB2zC6
+	 GW33PO6U06EHAMO8rFLRGPWOlUAWksMULd2tRgzVwFY/ekC3rj5ZxuELIIGlZwmP9fU3e
+	 KTKj26wxTWTdewu6s0c7i/wnWTPmTB5km51ub0y+Xq7MNjkMZiN04u/KtjNETt2ezkxRG
+	 +OsLw2LV/64Mzmvx/oipCA5Bf51kchiDEZrbfj5YAJTIh4KGtz0BY0DYHFiVKs91GSccg
+	 5GroiP2P/3AiLIJkZSTF5dH3xxexegVpAKerqsLCGWWKGao2ziuzT45Uj0sMl6NmmJQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=hlavki.eu;
+	spf=pass smtp.mailfrom=hlavki.eu;
+	dkim=pass header.d=hlavki.eu header.i=@hlavki.eu header.a=rsa-sha256 header.s=google header.b=lXCUQGeT;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C72CE1F00896;
-	Sun, 29 Nov 2026 21:24:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795987477;
-	bh=xazhAqeFOXTXZjgIapHOSEr77+Hzn93clN6lSohDOVo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=L0Y2zneK/aC9zM3fSoRS1VEwBDcNDB02ug43plIoVgDzef1NSFd9dA1bslvvWQj51
-	 TUCXO//VTYQSiqCORxpREV39qhBEG5aXrz5gaxFW8SW+0uQoFahCp+jcly5p1cmcEc
-	 ibp1iVYAhvWcdQ0eZQZMmBwqzZhiVmdnGfzAHs8jLz2lv6AIjZDQ5ENiIW6g5UbG4N
-	 pHAZ90TPQnvgQSWMDh7zcV82u7SZO49fRPXt0sxsXUMSXUezLqLCs9mDQym6gl+MC6
-	 DdPz8lCFWRKFMNaEa4OJZDeGrjHDXaPqbruturs9oVcsd1VL+BW5pYhLLmF8WMJx+o
-	 cy8nzIShscOLQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5730C4E5A6;
-	Sun, 29 Nov 2026 21:24:34 +0000 (UTC)
-From: Daniel Scheller via B4 Relay <devnull+d.scheller.gmx.net@kernel.org>
-Date: Sun, 29 Nov 2026 22:24:27 +0100
-Subject: [PATCH] media: dvb-frontends: mxl5xx: Fix xpt_nco_clock_rate
- register fields
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A36E606A31C
+	for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 21:31:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A36E606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hlavki.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hlavki.eu
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=hlavki.eu header.i=@hlavki.eu header.a=rsa-sha256 header.s=google header.b=lXCUQGeT
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso51484765e9.0
+        for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 13:31:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=hlavki.eu; s=google; t=1795987878; x=1796592678; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=x4XCqPDwBVFora+EJcl7C8og1riBUd5ClxlatWScQi8=;
+        b=lXCUQGeTRcO4mk/67tFtoOqlAe9TgyF/ZJG3lQHGazEHlyiWpq6pyDVkBZ+vy5wQmY
+         L8YQ1RqCJco4E3tnoNSUjcY1TLop8S+Qw9eSxTd4xiiPnE47yrENkJJVgV7f5aleoV7E
+         LqhsX6oXPE+o8NsaF7DzKd/s4FPGeDeHib8VnuMzPqKXZ5WXqB/9lEsPRxiXW/C/1abr
+         ZLG5OfSs69I7jTo4ul2zlOc45hNEOIjxbm9zDY6X1o1egKKiv+dosaLqdsCJaWPWOY7h
+         d6SB1ThOhi60STaAyVI3DeoPfvkclb7i5ik3hB3VwhliuHwlOzx23Xih4dLzslaQPS2y
+         sTBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795987878; x=1796592678;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=x4XCqPDwBVFora+EJcl7C8og1riBUd5ClxlatWScQi8=;
+        b=hRDYjxBLEVAr0r05yqyKoWXeeR7GYiakTthPqsm7YXD136Chm9veHS6ihnCm4Xl2hz
+         VuepCIBpnvp37ByB9oh7I2lwQBA/dDVlfxtScn0TQACCQauGHQHeb26Jld6Gk6WP9vj0
+         CfTqHoHcv0GOxTnvAhlIYXncwH/YMKYi4BXdPeq/b9WTgT6bvgA7EDnFkUSbYtr8jh+c
+         oe3bY8uHVpTNsnFX8d5aUoMzAEVWQQD4M1M41O0f29C6T4ZZmn8UnrymqkHMOAm7t6mR
+         /FbX/0LdRwTDdboydpyZCegO0qyAOMjX1KEI84ul5qYRJOAi2Z4N8gDf1jyCg5C6bxtD
+         93Sw==
+X-Gm-Message-State: APuU4Z/wzkE2wp8+yNtVwFuBpoylqrNa0M2QLwGWS5tprmdMaRKdLDTm
+	THsjHQ/Nb4jxsFX+nVNALfZCnGrxi6EfnuQfAgVoY49tAOK5c+t62V5AhNnGM6hxNBk=
+X-Gm-Gg: AZFdTZfRvB6inCzXq9UDKyJfFElbTTIwvtP/2Csa+DPnonvROLsbCXEBI35wjbtF9a0
+	DzY5ndAQTHF0tYZUA6qP17ZpEep8vgteB/O8RoeOmoNBUROyyUPCNwnGsGsxjFFdWbRuTxuUPDG
+	dhOzhoQrI3Ix7QwWqci3YZdE5u1fVKTE7aZ9Mp6yYIU2LROLxa3NLvh+LfNTni4K/t4gsiwdgol
+	AXlE/HNHXMqfoh0BdV6Npuo+h5mix9KSKQ2RpC8fzHFFlmXzx9ONcfoArlD8Dfww36K2fu1MRNk
+	sYkl5v/cg8L6jzxG47h5DWsDAlMvohL8ndapC/plwUrhTqXIIqwChCXvmvDZS/b4DRLgtrsAy/6
+	OZu2DtaGWb0A/Fgyk2lY5Dn0HxfSwkUyQ4LZMT/VxKyH/MbqoRSFQ1ZliPdMvul0m/ijYysoRUV
+	5T/VvhaFXPCI6XIskKLd3FWRMfXtcf2IqkLt3Vxx/RPoARpVzJMMgBQClZsxIocVRnZGbfn+W3P
+	AXbqu6A17aheYILFBaxreDBLPbD/khFS8XCF/gYWhSy3pqtVVjEiZoV8I/h2+WZMjLdqH/LHnuW
+	khO+3NPuiY70hJ5LlIIsban5nvH6SaAb27ebjf1dmBbhnm4TW0IjcoE9r/pumBB9iPByMOwyz5+
+	hnj//UTW9U/5LLNrGE42Xc8g7eNSpfP1u2RaTUG3qS3nrmCB9Fd2NmI4+
+X-Received: by 2002:a05:600c:4584:b0:4bb:5de1:e90f with SMTP id 5b1f17b1804b1-4bb88819bcdmr636088055e9.31.1795987878511;
+        Sun, 29 Nov 2026 13:31:18 -0800 (PST)
+Received: from [192.168.10.243] (dynamic-2a00-1028-c000-1a9b-42ca-d261-317f-1545.ipv6.o2.cz. [2a00:1028:c000:1a9b:42ca:d261:317f:1545])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9065744esm495746855e9.1.2026.11.29.13.31.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 13:31:18 -0800 (PST)
+From: Michal Hlavac <miso@hlavki.eu>
+Subject: [PATCH 0/2] media: ipu-bridge: Upside-down sensor quirks for the
+ Dell XPS 14 DA14260
+Date: Sun, 29 Nov 2026 21:28:38 +0000
+Message-Id: <20261129-xps14-da14260-upside-down-v1-0-6082ac74b033@hlavki.eu>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -84,93 +93,56 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-mxl5xx-fix-ncoclock-v1-1-e1746f39f139@gmx.net>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDQyNL3dyKHNOKCt20zArdvOT85Jz85GxdE1PLFFMTixTLNAMjJaDOgqJ
- UoDzY1OhYCL+4NCkrNbkEZJRSbS0AItFJDHcAAAA=
-X-Change-ID: 20261129-mxl5xx-fix-ncoclock-459d548d9f02
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Gero Graubner <j-l-p@gmx.de>, stable@vger.kernel.org, 
- Daniel Scheller <d.scheller@gmx.net>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795987474; l=2751;
- i=d.scheller@gmx.net; s=20261129; h=from:subject:message-id;
- bh=OZjfCS3rn9bWiGRE3R/zTLxFwva39x2pFZYwCGZGTw0=;
- b=3kc5AF9pz+t/p8nsQ9paZQ/Csehtv+HFx7d+HyeMSdDDSCHWLlS1jSMKREORcjlpPTJ6zhWZe
- bsacPC/3RtGAmhRhAOLV179hD/ietloJEKM1XuOLA6fx9Q+k9xhmn4R
-X-Developer-Key: i=d.scheller@gmx.net; a=ed25519;
- pk=2LcH+xQ4VWOYJQT3ZdSU/QHVsQ0fbgmqrzjNQvHryDw=
-X-Endpoint-Received: by B4 Relay for d.scheller@gmx.net/20261129 with
- auth_id=1685
-X-Original-From: Daniel Scheller <d.scheller@gmx.net>
-Reply-To: d.scheller@gmx.net
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAaZDGsC/yXMMQ6DMAyF4asgz7WErQRBr1J1AOIWM4QoLi0S4
+ u6krfSWb3j/DiZZxeBa7ZDlraZLLKBLBePUx6eghmLgmhsi7nBLRg5DT46bGtdkGgTD8onopPW
+ +zDtiKP+U5aHbr327/23rMMv4+gbhOE4+9V9VfQAAAA==
+X-Change-ID: 20261129-xps14-da14260-upside-down-4e8558555412
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Dan Scally <dan.scally@ideasonboard.com>, Hans de Goede <hansg@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, Michal Hlavac <miso@hlavki.eu>
+X-Mailer: b4 0.16.0
 
-From: Daniel Scheller <d.scheller@gmx.net>
+Both camera sensors of the Dell XPS 14 DA14260 (Panther Lake, IPU7) are
+mounted upside down, while the SSDB and _PLD report no rotation.
 
-The xpt_nco_clock_rate array contains incorrectly resolved register field
-definitions.
+Patch 1 adds the OVTI08F4 RGB sensor, like the recent entry for the
+XPS 16 DA16260. Patch 2 adds the Himax HM1092 IR sensor (HIMX1092),
+which ipu-bridge has listed since v7.3. There is no in-tree driver for
+it yet; the out-of-tree one (https://github.com/meros/hm1092-linux)
+reports the rotation that the bridge provides.
 
-When the original register field macros were converted into explicit
-values, the XPT_NCO_COUNT_MIN base definition was mistakenly used for all
-eight entries, overlooking the individual XPT_NCO_COUNT_MIN0 through
-XPT_NCO_COUNT_MIN7 definitions in the original register header.
+Tested on a Dell XPS 14 DA14260 with v7.3.5, using ipu-bridge rebuilt
+out of tree with these entries:
 
-As a result, the numeric suffixes were appended to the bit widths, causing
-values ranging from 80 to 87, while all entries reference the same
-incorrect register address and bit offset.
+- Patch 1: the same entry has been in that rebuilt ipu-bridge since
+  October 2026. With it the ov08x40 reports camera_sensor_rotation
+  180 (checked on 2026-11-29).
+- Patch 2: with the entry the hm1092 reports camera_sensor_rotation
+  180, and a frame rotated accordingly is upright. Without it the
+  control reads 0 and the frame is upside down (both checked on
+  2026-11-29).
 
-Resolve the original XPT_NCO_COUNT_MIN0 through XPT_NCO_COUNT_MIN7
-definitions correctly to restore the intended register addresses, bit
-offsets and field widths.
+These patches were prepared with the help of an AI coding assistant
+(Claude Code with Anthropic's Claude Opus 5.5). It wrote the entries
+and the changelogs from my description and ran checkpatch on them. I
+reviewed them and did the hardware testing described above.
 
-This also fixes the UBSAN-reported negative bit shift caused by the invalid
-register field definitions.
-
-Reported-by: Gero Graubner <j-l-p@gmx.de>
-Link: https://lore.kernel.org/linux-media/8b020d3b140ec3ac5036ee85ebf45f9796275d1e.camel@gmx.de/
-Fixes: 3c4e04153f9a ("media: dvb-frontends: MaxLinear MxL5xx DVB-S/S2 tuner-demodulator driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Daniel Scheller <d.scheller@gmx.net>
----
-This fixes the UBSAN reported by Gero Graubner as reported via Link:. As
-this very likely happens in earlier kernel versions aswell and the code
-or rather table in question exists in unchanged form since the initial
-merge around 4.15, I think this is a good candidate for a stable backport.
-
-@Gero If you like, please try this patch and check if it fixes the issue
-for you.
----
- drivers/media/dvb-frontends/mxl5xx.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/media/dvb-frontends/mxl5xx.c b/drivers/media/dvb-frontends/mxl5xx.c
-index 64d83589dfc4..faa2ff63175b 100644
---- a/drivers/media/dvb-frontends/mxl5xx.c
-+++ b/drivers/media/dvb-frontends/mxl5xx.c
-@@ -1432,10 +1432,10 @@ static int config_ts(struct mxl *state, enum MXL_HYDRA_DEMOD_ID_E demod_id,
- 		{0x907001D4, 4, 1}, {0x907001D4, 5, 1},
- 		{0x907001D4, 6, 1}, {0x907001D4, 7, 1} };
- 	static const struct MXL_REG_FIELD_T xpt_nco_clock_rate[MXL_HYDRA_DEMOD_MAX] = {
--		{0x90700044, 16, 80}, {0x90700044, 16, 81},
--		{0x90700044, 16, 82}, {0x90700044, 16, 83},
--		{0x90700044, 16, 84}, {0x90700044, 16, 85},
--		{0x90700044, 16, 86}, {0x90700044, 16, 87} };
-+		{0x90700044, 16, 8}, {0x90700238, 0, 8},
-+		{0x90700238, 8, 8}, {0x90700238, 16, 8},
-+		{0x90700238, 24, 8}, {0x9070023C, 0, 8},
-+		{0x9070023C, 8, 8}, {0x9070023C, 16, 8} };
- 
- 	demod_id = state->base->ts_map[demod_id];
- 
+The series is based on linux-next next-20261127.
 
 ---
-base-commit: b7ac871daee981f1963f632586ff9b9d898ce5dd
-change-id: 20261129-mxl5xx-fix-ncoclock-459d548d9f02
+Michal Hlavac (2):
+      media: ipu-bridge: Add upside-down sensor quirk for Dell XPS 14 DA14260
+      media: ipu-bridge: Mark the Dell XPS 14 DA14260 IR sensor as upside down
+
+ drivers/media/pci/intel/ipu-bridge.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+---
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+change-id: 20261129-xps14-da14260-upside-down-4e8558555412
 
 Best regards,
 --  
-Daniel Scheller <d.scheller@gmx.net>
-
+Michal Hlavac <miso@hlavki.eu>
 
