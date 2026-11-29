@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795929913;
-	b=qqM/e0ySMDn3UYVjqlYt5c/hINzYmTB6P6UwqQk4eqsq1cejnW1YYPFFDJbbvXe/qYCo
-	 fc5EdDwhZr5dBbv9tqFgRa2cPE2auMSjymsP+anRKlyTjaVy/tH6CI7cGr94TPdHhSB6N
-	 WdO87qYKcYO6TAmqau6OMuygpCtFjIGoARnhVn8W0sGIB0kKvlgKxzuTMCm4tBIMFQn6n
-	 rBNcziv73a0uGKMsKIVbHBIIWjNHDOM11wLdbkBy9E2JVabeJ+iZ91UkaYD7BmrBh1C7h
-	 Bvg73CZrCaszwOufZ4O0g2Eh8fmoiCqWMgNE1zj53UwZomWR5eqSDvg4nOPYR9AFBCA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795929913;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=80lARTAJyCVwuNpMU/MpH5FKwmvS+7HVMgnHcjfxGpQ=;
-	b=BCbV+s6Sj8IH4crekVppCkP/IZqxUnIqV/r8QkxHVNQW8DeowrRcOhMpHsbrO+Q48ScS
-	 shl4IxaL6jiwvLRVJBVKO0nl1M5NOTTBYEm8lI9iHT3XZjiGDCQDaSAGsTvHqVsjxtmEd
-	 nXcqJSZSHtHLUF0BaWI66JHWxDOpwLA/F0lqooDmxs9/7W0zx8mNULZOEOhwipXd1JEtX
-	 tR/D0hi4/8d797HgQXhkZ6aZnNX2BLkC1NRGYrcpbJEv8ivyHJCMvRuY8PR5mIIO7X7UJ
-	 c9qwk18ozXXR01XMMtgtr8bVRePjMwB6oFetDXGR04VNzNmSYHHecSQbh0L6Odu2GKw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MeDz7m+7;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795937215;
+	b=Lvx5fZF+Z9L7SUUxXjP7fNCgt/yf++H0AAgmhENF2lDfgkSe5udWUXaN/GNMlzQq1ZfN
+	 4HUflJP+LWYHAK4xGn2kt+09zQsHOMMhqP4bg5KlpNFcDZQPfnxCctHDXhYIHKfPo/lKy
+	 SPT1/YYhKeHWccZB8WqLB8Y70cky3Yj5X9gTnqC8R5Q8F2/Afb8g/Mc6yNFQUrdPAxFmM
+	 uahyhY/hJYLtZPEdXHwHXpbVFrosKdpf0UocahHxBxtVCOeeY4XIy5ERPs4luyPPPouyh
+	 7SOitHMVAZ+N86av63kFlaeFGTvWt7iaTrsmIzSd6Z36XkPCAafQzI92fAK3fHJC/XA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795937215;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=etQe/3CxkzeTcJB07vEJOMnv//sancloIHVmnvpOnKU=;
+	b=Kxkc1GbCzEx+KQTflYI7PeXNejDITP3SgqR32XDypoiKEM0YIZyY9fMlWvnbFbg2s2Oq
+	 ZTj4KPOp57T4f9VWCVTcUVPB1aUfwwoENEEDIDeDg4yfX7Yh+qJiyAy2nKsRQ5Qng9Qvg
+	 2jWUlVPRwFFRx2JXn1oH/FfTg1KIIhoVguTn3CkvKteQ+h4ndWAcR926/slRKsi7HiQ8t
+	 HfX2vKhDup+E4jJCztLJ7LgMvWtn3YLNkNxatVXkKvsvkWaG13+LsAWDiZFtANTq7cTfr
+	 JxA8C2CMEByeDahWBP8LUn9zwsRwNF3ab1/NXpzSi9gGKp0NxCZyKIBoJDfArXB2+sg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwsmfD9c;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FBAC606A31C
-	for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 05:25:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FBAC606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E0C606A31C
+	for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 07:26:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MeDz7m+7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795929911; x=1827465911;
-  h=date:from:to:cc:subject:message-id;
-  bh=OQ4OxSJU1L9781dYnYVX11Lm/n+shrCap0qfELtNyyk=;
-  b=MeDz7m+7bOI910Q04fjcFqykrINx9sRkiK6Vo0UyeOW3E1hC/4x//cLr
-   Cf15o2PyMfD60VLJkWErq2g1o/tKMEAmmnWGlV+dBG3j9wuKJCk3zM/Tv
-   Hr05liTEMTGTqTIJ710GREaqgdZKkyFrMYyCdfbugatJaz1uCjQn9WcVz
-   r7TsgeYtXHwbDssSYOoGADBnpipEtoV0HvtO5zsGx/mqQQdhZE2BJYVCd
-   E70W+Xasc9cBtJGW0WmGVe0wGkHEKNMbSnp2F6duNf3CC5CkHXYDMgxVX
-   lq/RJCQXo1CUHeOmBBYeda2IX0Zy1CrQYcsE3vsVGk0+ULti78VsMf9zk
-   Q==;
-X-CSE-ConnectionGUID: 3D1Jz2GUTsapIq2SlJaUbQ==
-X-CSE-MsgGUID: 4zY9wH79RkWctucoTN/OSw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4683136"
-X-IronPort-AV: E=Sophos;i="6.27,240,1787036400"; 
-   d="scan'208";a="4683136"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Nov 2026 21:25:10 -0800
-X-CSE-ConnectionGUID: RJQDCKlIQsuNnoO91TEDIg==
-X-CSE-MsgGUID: Ec4Q2LaCREGlSoAAKmhLcQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,240,1787036400"; 
-   d="scan'208";a="12921665"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa002.fm.intel.com with ESMTP; 28 Nov 2026 21:25:08 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xXXPO-000000000wc-1u4R;
-	Sun, 29 Nov 2026 05:25:06 +0000
-Date: Sun, 29 Nov 2026 06:24:42 +0100
-From: kernel test robot <lkp@intel.com>
-To: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-media@vger.kernel.org,
- "Bryan O'Donoghue" <bod@kernel.org>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>
-Subject: [linuxtv-media-pending:next 235/284] ERROR: modpost:
- drivers/media/platform/qcom/camss/qcom-camss.ko: symbol 'clk_set_rate_range'
- undefined!
-Message-ID: <20261129061752.3Cv0RBwL-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwsmfD9c
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795937214;
+	b=vUDOPxt5APj7ir7EAW2TFTE+KLh8X6hFBrRrszWnaoCN0JqsdRuUOo8IR1jbb4VcIiGw
+	 FWO+UddZACjZ4uvBhIykv9YbFQXW9BXwGxwhTSJQtf7Y1ECe5CUHv5aqWypMKgSB/xhFH
+	 qtKTYCbitInpNOkhRddvvzpQ5Tksr7M+9V+t18KMjqOPo0vHVt9JXUJfdxfowHRPOCih+
+	 0PbXfHLHIZIMmaQhSkHkp6Zw9cG8k2fCGpPjSYvvM1thCkLRn6Gy1alZgxC4hN2UNKlA1
+	 zgzWAzKO/NMuguW1ZZYgt+fOJbe6rtE6XbOOUYJAJeIrNFnSCnUsd4DwGyDUgZcWzwQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795937214;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=etQe/3CxkzeTcJB07vEJOMnv//sancloIHVmnvpOnKU=;
+	b=AgReHNZVWREC6NLlEGJ5tktXMuClD9Pt7ojDY4uphlBA3pEYJqPV3JER5OEvQkfvAS7w
+	 U39fdCI9wWxBu6vqklzTQhKPAboZUiS76I4VOPrmnmyCQUigx7N/U5sB31V+F2NFNcOV2
+	 dKVCG20qWzVrGYQXJCIM9X5uPOMqkPt+1ddYEEEFZfhlP7d+X9OyJwSyV+cA0r5or5Q9C
+	 Uaa5rp1SDCS7TQoSRn31uQM1hUEKd2l2CCcIuywhkcJ5yTWCpINWkFJ+1l2gy2/0WZ4e8
+	 eL835rTNS+5Swr/6lMdon/dTuZlzLxgYmc+55HQ17Hlwizz3SuAde31D94jE1hXWK8w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C1DE41F00924;
+	Sun, 29 Nov 2026 07:26:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795937214;
+	bh=etQe/3CxkzeTcJB07vEJOMnv//sancloIHVmnvpOnKU=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=XwsmfD9cxZV51Y08tLZLrka+Q/smUwEQ/K1Zb+9+0XKlbXSLDpR+1ZUG58Qzu/WnT
+	 diLMHXm4liQWc+t+p35LO/mOzUqXid7w7WtHgQmWiQ3QUsGDyCAo0BD0ZQuw6jIa95
+	 54TB6x0gm91j5lMMrskFlXkO1/sSZzXr36gP4Eznl+L2MOxOxbL4045CBvBz/ESAGs
+	 doANASFHKSmt2jlJ2/Gylk+H54FHwEIWlb4Um0GI4R5fqJGZ9vC9wn9hpumJZ6teUZ
+	 q59Yg9GkYPx+qwB4+kkonjaCmOwg9Z2VzxA4SX7Monk3URdzFpKBJJW7cTV6qUdv6D
+	 erTLDRvRDYx7w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 496464E390;
+	Sun, 29 Nov 2026 07:26:45 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Sun, 29 Nov 2026 11:26:43 +0400
+Subject: [PATCH] media: i2c: ov5648: Fix runtime PM leak when s_stream
+ fails
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -82,27 +82,79 @@ List-Subscribe: <mailto:linux-media+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261129-s2p-c23-v1-1-efebd0e28e01@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDXRaZC6ilhUDcYC6SAScXfF8
+ kv+9y4QCkwCVXJBoIOFlzlCpwn40c0DKe6iATMstEarBFfl0SjEztnc2NL0BLFeA/V8fk9181v
+ 2diK/vXO47wdjBXM3awAAAA==
+X-Change-ID: 20261129-s2p-c23-22da953973fe
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Paul Kocialkowski <paul.kocialkowski@bootlin.com>
+Cc: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>, 
+ linux-media@vger.kernel.org, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937204; l=1421;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=Lc2QEpqtjnUmcudSdnR+5zGImX6sDLI5XiNKaQuYfhI=;
+ b=6zNoWe+B2U0/QoivepzOxW4zCUai3dhPeow446ee7eVFs7KqydsvtzPhwawKRAG0K/KnaCBVH
+ 3alOhdnauvLCr6PxxujEEjh6hdpScz91VbRuuaNiT41kYyytoIjiU8q
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
+Content-Transfer-Encoding: 7bit
 
-tree:   https://git.linuxtv.org/media-ci/media-pending.git next
-head:   fb8b2c10a588f1384b98280b1c32307da9db4747
-commit: b3c9799138d8b822b49fee12dce25a6a605ffb5c [235/284] media: qcom: camss: share VFE clock sources by the highest rate
-config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261129/20261129061752.3Cv0RBwL-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129061752.3Cv0RBwL-lkp@intel.com/reproduce)
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261129061752.3Cv0RBwL-lkp@intel.com/
+ov5648_s_stream() returns when ov5648_sw_standby() fails without
+dropping the runtime PM reference. When enabling, the reference taken
+at the start of the function is leaked. When disabling, the reference
+held by the stream is never dropped.
 
-All errors (new ones prefixed by >>, old ones prefixed by <<):
+Drop the reference on both paths.
 
-ERROR: modpost: drivers/net/mdio/mdio-cavium.ko: symbol '__delay' undefined!
-ERROR: modpost: drivers/media/i2c/tc358746.ko: symbol 'devm_of_clk_add_hw_provider' undefined!
-ERROR: modpost: drivers/media/i2c/tc358746.ko: symbol 'devm_clk_hw_register' undefined!
-ERROR: modpost: drivers/media/i2c/tc358746.ko: symbol 'of_clk_hw_simple_get' undefined!
->> ERROR: modpost: drivers/media/platform/qcom/camss/qcom-camss.ko: symbol 'clk_set_rate_range' undefined!
+Fixes: e43ccb0a045f ("media: i2c: Add support for the OV5648 image sensor")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+---
+Found by checks derived from the spec2patch kernel API specifications,
+with the help of an AI coding assistant (Claude); I reviewed the
+analysis and the fix.
+---
+ drivers/media/i2c/ov5648.c | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+diff --git a/drivers/media/i2c/ov5648.c b/drivers/media/i2c/ov5648.c
+index bb06e66d28e0..6b27ca35a6a6 100644
+--- a/drivers/media/i2c/ov5648.c
++++ b/drivers/media/i2c/ov5648.c
+@@ -2149,13 +2149,10 @@ static int ov5648_s_stream(struct v4l2_subdev *subdev, int enable)
+ 		state->streaming = !!enable;
+ 	mutex_unlock(&sensor->mutex);
+ 
+-	if (ret)
+-		return ret;
+-
+-	if (!enable)
++	if (!enable || ret)
+ 		pm_runtime_put(sensor->dev);
+ 
+-	return 0;
++	return ret;
+ }
+ 
+ static const struct v4l2_subdev_video_ops ov5648_subdev_video_ops = {
+
+---
+base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+change-id: 20261129-s2p-c23-22da953973fe
+
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+
+
