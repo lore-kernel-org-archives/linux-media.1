@@ -1,74 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.87
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795969606;
-	b=5fY3ZcAI0P1HsqL39rlladSGFTtn5L6b2tjXDeGsWiQ61o9FP4uiEO+CAwDRFdmakSMu
-	 uB0W1xfW4/Yc8WTAXy2KHBzo8u97QuQE+L4qtRUlbFVbnYjxgNLfm9IcHuaViMGFxrK2e
-	 6k4rSY6HdjQ+JAkp2xi1WCSgfB1VfnZwJjR8vPtZuoIWSLIiT3Pi/PMDrZAEKuspWGkOU
-	 r0fSIewLYwBVzU7vlBpBJVBcWHeT1XHehy7ksHGFplRwHZz8YCqBTYgKC/pyyMHru32sl
-	 FXxGUsbrIcuFOfU7hEtE2RRxwWAa19u1/JNeK9UOV7ZW55+c5CgtU/uQW7AuaGOjf2A==
+	t=1795971264;
+	b=r3pItK6B2j+2ZNgrYedb4o1UJVmOgeuU1Gccakl22wwNVA0FA0fXOPWW23QcEG8xM/Sg
+	 NGD9gGzTB+meEm7rMt4ros7oX01KW2Q8bQa4XC3IOVzsgi2/0MJLDxLNCg8T1rSn9QqF5
+	 qeuwAJEqluBqFkVefUIjBc44nbbS2mcbo6jX0jgYqmC3CN19BVPj5ziJZuef/YFTGSO6E
+	 hQWkPW8R/+9NYbB3UUMh1g6/tlA+HFshkEOtx4TuiNdQm/ip+qDtPea5Mu590IuNuatKk
+	 92Y+zkqGgvbobbv1qFVN3ntDFesmYYUtT3YNJEHgZoSPYy4UI64NrNT/ge7UxCuINOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795969606;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795971264;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=+uYIus2Ak8Tn9Px2gZQpwWNBfA0qTRCZF83NHkc1yV0=;
-	b=tdkgBwnohlF+Z+mP8GyWaDeWtw1mFznITA4hM6WKlgs2MrqpYDBr0iX//Pj4RkiwIjSI
-	 +Y1Ra5K7pXg90cf2RpSIti9+UsJ7x/u/4gx7O+3NSqgB0M/z8mc+MMTA/efPYmY6AO3gX
-	 LBsy12qgMGsj6+7BEiP39lL0taxBIH48TaC///JuoR4m4EwiTFtYqs3bDAa+cuJTQnE09
-	 GUToNSwH0/PTzMVBFs0bde4oLjuHzrCsyaGBgm5vNt9dkqOF5lP4nbjrM2wEeDhNt3WiH
-	 Y+aXkBENcFeZJ6JnlRdeKFcrM4EreAShRJaC50j7V/+CV72dQwYMs4ImK78uRHrz4fA==
+	bh=NsWPSyximA5hPh/1PAK0f/Rhnv9VhKgWU786gZ/lyn0=;
+	b=fXmPR1nXi0NOEf8Fc9BEISrRYwvfmZRr0tm5Mce00awaF04yW1anjWfQ6Yv726uMO/07
+	 rtXnt2wcFmMav0lYoWBGz/kPVL+sOsqEZCcD1kap4Yp3f6VyyH/NYRXW+U2jIRC3guLV9
+	 6vqnJxU5F52kbWXZY5eL4nK/xtcxoQAUXMf6dMi2xq8sAg3d9PVoDHQUARfo/YGeyi4Um
+	 SFlSNa6wQRXmmwpg3kgWoJ+4bcDpfvSUMbglHtoTpGStO7SW+F256M57f7nnW5+1GvmCP
+	 AUCWPrD2jd/AhpeKhVbqNqW7euGUNkXrt7UKmSmXriXxaYbXGA/6vGOSEVaQxmDfoBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=zzMgzKXv;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Njx7K309;
 	arc=none smtp.remote-ip=162.62.57.87
 Received: from out162-62-57-87.mail.qq.com (out162-62-57-87.mail.qq.com [162.62.57.87])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1964606A31C
-	for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 16:26:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1964606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBBBE606A31C;
+	Sun, 29 Nov 2026 16:54:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBBBE606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=zzMgzKXv
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Njx7K309
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795969600; bh=+uYIus2Ak8Tn9Px2gZQpwWNBfA0qTRCZF83NHkc1yV0=;
+	t=1795971257; bh=NsWPSyximA5hPh/1PAK0f/Rhnv9VhKgWU786gZ/lyn0=;
 	h=From:To:Cc:Subject:Date;
-	b=zzMgzKXvAbyEmFnWcgxZq3UPF907CImZfI0t8+eeVrsu7vOYV7dzzFyFIGh4F5QiI
-	 S/Xp31bh+/XuIR6c1uiTMkld91CGDAXcl3i7yJ+Y7ufXkeYXlfTt9EE6wl3bUv+Erh
-	 eD9SslAttk9jau2gJkrzqUz6z0wu8k1MVwMutIX0=
+	b=Njx7K309x/Ze6CPzSZh7STciN5F+/izxMJSTtWC+zcG7RfRfKPpQQRqsFeIuK8DSL
+	 V5drCyDjiDp+dHhJjUgTZS26z6b9J7imlUQcWgoxuTMvWup5iFJ9P8pIQwBFLu+i9K
+	 4kEGJkpWnOpiERtIvqXtoy7VSkc1AhrM1BSTGJF8=
 Received: from AllGood.lan ([125.70.184.188])
-	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
-	id 6A40349D; Mon, 30 Nov 2026 00:26:36 +0800
-X-QQ-mid: xmsmtpt1795969596tg6n7u3qu
-Message-ID: <tencent_465AEB48C8BCD7021A13B8CC4C580DB67407@qq.com>
-X-QQ-XMAILINFO: NbgegmlEc3JulTtTtPYCD57Y0Ar7at4ycsEeLYYsyoHjJ5ZFzSG6ZB3ukGaYdY
-	 DKsxQOcPpdJtkvduCf+V9fgmDhf5MJSzDB/A7aYtJ6PvOuXpRWdhT9J4EST0bhgwMvNmQpdHbj1A
-	 j9XKBECXWuzmLSDLA0IHgnZwK80nYnfozAVtD6hmdDKhAxBwe0gBLilxE3K0WqzUH3ESKCKkqzyl
-	 J3RGsdMqI3GVktYWFUgc3vgxRQG49TMGHG8iQElZxBovKCb0PxIdjPi9RRmvXJZ4OuKqTi01Tm7m
-	 fHFY3W8Ch0+hgFM0ycbiD1WLZyQtLazZqYQ//+VBYuYNSLrFYIw0BtJbkuomQj8c7jo8aasy3gTr
-	 hDk5Wt/gXtBGzBJ9/GT9JDoHy/kPJs6ELflhN/4NoVXaqWZAsLH9VutAobNcQEeNzuR3f135Ugc5
-	 Mv4bZaELJy0rhcQ25kTSyfpLbh4Eug4GXqiWb6vUNxQAMZFxmxKekQ5zyriGp4R8Imci2LC4pCb+
-	 phKPOLvnCR/8YoqMvk8qpUTFrAt3JJ1xSO2jZG65bW3EhBujUhem3gXJ077e4J3WYp1xQScF+t15
-	 1qTGikBoIsGq2beO368me70qan2haL1Yc9dWoOn0luXpVO8EODAwLLBZqZlDC5gpAagFh3RBorO+
-	 xGDvLjcci30X9/hnWXGH5MrvvdwVRAlrXuV3GQch3KiyAPLFcoDkwTLMClvdhJNVRXUH+uCf+t1o
-	 mFcVRaZlAHBS49DFOa+PHlOFrxci1kVMUfVq2TVzNlPpIKbw26zoVHGlnGvOaAr0LTRxhcMUB5vr
-	 2uOZ2N1HJv72TMwEKRTkiIBi2qIv/MBJeuMTbYPeb1jRtTbAgcfZys1lF21rO6OJ8/ngy5curZAR
-	 DKXN8EnCi1Yl1oqICzXu0SIno1apS0El3m2YEeBnveJzRYt5KlwczxqZ+6igG7lSdlh3PCkSgQap
-	 vpCBo4dbKLDm8j6aicaSzRkj++xiS4QHLmOBIYVW1r26AeTbfj7GT+IdGLhkLSz+ax9z5PpKqGfa
-	 aLZlk4PyeI+3Q5QugqYBBISm3rPGPeDvWvopbhmQ==
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id D8E0BE01; Mon, 30 Nov 2026 00:54:14 +0800
+X-QQ-mid: xmsmtpt1795971254tao8uylbm
+Message-ID: <tencent_3AEB0A8D1E5C4AA6AE465EFAB4B504E4D606@qq.com>
+X-QQ-XMAILINFO: NwU6Bou9okj/AYpTlHlXdKxG6opftH1pyT+tTEaMKd28nKOl6JM3EZvXKOYKle
+	 Gg7eGHbdCVvbw/8XuOGbMmwpyMoBRMtSKeLcsmrl+4c9ojlEzLtD3Li9RM8/1yCZknhhQkZhi/HL
+	 QlHD1vGEieySj5hljkfw2n+2+02yQ9KNcCkTXgCu/N4NjfzFWqe1fU0apNt5fxjbAB8F945PXa2r
+	 UeKRW2s26rTiPFF7adslTaHfOmIeyBRMTHmKsbyYMQS1vQYmqKzr3C5DOZJtAYAbicaGQk3gS9SW
+	 8qm479JKNOjJcXFiS7Sho3rNX4NxTFmnbAezdm071hY/N7TVz1I5f+aSwZC+U833A+2Yw5tF+IsF
+	 Z2T9+xFseyMdhPyMqBU8tS4HDxr2LMUwrDgGDXWbKDmJGLKQiPOhiZACZ6FHC7osVomcInY9jnAa
+	 Fc2UBDDEURfOk/G2eU1qgbJ1WsImMwD6rVe3teZEQT7mhxk9+l88xCngqCNI3ZQV5+zvEaFgzdXE
+	 BBr7IR1Z0mkK6WrgAfV5UfvHlRMLQiErhKGW1jMTgYiQZ/OZaGmXlU3j2e+WrPx7tQuWkClRsNCS
+	 3V+RKdEvgmpB596siO0oXH4Lt7Tlaw4y74GCsLwZ+2908YH4mfXZy8y/ETzh9rJUeK59WKOZgI/z
+	 oMaAfQoOkph11S43m9x4IapWOI0XAVStQCesrE+4W3tIXJ3Lo9j/bpJuNnf8PG4ziE0rIDnX0YPu
+	 Ax8CK2MOTy0krzQgAkYfTw4eW2/k7QdyLqRLpB3XarSHb3XkBMXJzW3K2GKrYQPV2wd3nWZL/rlH
+	 J3ji0xixVm5Pg8K/s7K7PfOM4SxvbvqDs0yXBJYCqe41urGXr4jJJ/g4AL+3OftbsAhpHUHCN507
+	 DL4cTNRsEhPQSrJn7tundGa19mhbWndbc/Zl/ooG97VAfAtTZfZUxNCd4pztwvctjvbYmNEkA5Vp
+	 v+rWc0h7Fi/oOdVzmt4h9EqyZ9iQyvgPkkoHlj8o1h9b9CLC18FQroL3hpCkR+JkDbPgFBeak/SQ
+	 3rGEGVPUaCSCdygHHw9CdID33SVdMCZgxM9Yk98if5L8TEEpdGCrGxlzvufEDf3JKFrlVHZw==
 X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
 From: Lin Huiyi <xinghui79@qq.com>
-To: benjamin.mugnier@foss.st.com
-Cc: sylvain.petinot@foss.st.com,
-	sakari.ailus@linux.intel.com,
-	mchehab@kernel.org,
+To: s.nawrocki@samsung.com
+Cc: mchehab@kernel.org,
+	krzk@kernel.org,
+	peter.griffin@linaro.org,
+	alim.akhtar@samsung.com,
 	linux-media@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
 	Lin Huiyi <xinghui79@qq.com>
-Subject: [PATCH] media: i2c: vgxy61: Validate lane numbers to avoid OOB stack writes
-Date: Mon, 30 Nov 2026 00:26:30 +0800
-X-OQ-MSGID: <20261129162630.720481-1-xinghui79@qq.com>
+Subject: [PATCH] media: exynos4-is: fimc: Fix reading uninitialized plane sizes
+Date: Mon, 30 Nov 2026 00:54:08 +0800
+X-OQ-MSGID: <20261129165408.772872-1-xinghui79@qq.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
@@ -81,55 +84,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-vgxy61_tx_from_ep() uses the clock-lanes and data-lanes values from
-the endpoint as indices into the 5-element log2phy[] and phy2log[]
-stack arrays without validating them. The v4l2 fwnode parsing code
-sanitizes duplicated lanes but passes out-of-range values through,
-and the clock-lanes property is not constrained by the DT binding,
-so clock-lanes = <5> or larger, or out-of-range data-lanes values,
-result in out-of-bounds stack writes in vgxy61_tx_from_ep(), called
-from vgxy61_probe().
+fimc_get_sensor_frame_desc() pre-fills the media bus frame descriptor
+entries from plane_fmt[].sizeimage before invoking the sensor subdev
+operation. The only call site that sets the frame description
+(__video_try_or_set_format(), try=true) passes a properly initialized
+array, but fimc_pipeline_validate() passes a plain uninitialized stack
+array and only wants to query the sensor with get_frame_desc(). The
+pre-fill thus reads uninitialized stack memory and passes it to the
+sensor driver.
 
-Validate the lane numbers before using them as indices, and bail out
-on invalid values, mirroring the existing lane count check.
+Only fill the descriptor entries when the caller is going to set the
+frame description.
 
-Fixes: 153e4ad44d60 ("media: i2c: Add driver for ST VGXY61 camera sensor")
 Signed-off-by: Lin Huiyi <xinghui79@qq.com>
 ---
- drivers/media/i2c/vgxy61.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ .../media/platform/samsung/exynos4-is/fimc-capture.c   | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/media/i2c/vgxy61.c b/drivers/media/i2c/vgxy61.c
-index c1eefc0827..56f7563daa 100644
---- a/drivers/media/i2c/vgxy61.c
-+++ b/drivers/media/i2c/vgxy61.c
-@@ -1458,10 +1458,26 @@ static int vgxy61_tx_from_ep(struct vgxy61_dev *sensor,
- 		goto error_ep;
- 	}
+diff --git a/drivers/media/platform/samsung/exynos4-is/fimc-capture.c b/drivers/media/platform/samsung/exynos4-is/fimc-capture.c
+index 8d7e7b1905..ecfff86f9c 100644
+--- a/drivers/media/platform/samsung/exynos4-is/fimc-capture.c
++++ b/drivers/media/platform/samsung/exynos4-is/fimc-capture.c
+@@ -858,8 +858,14 @@ static int fimc_get_sensor_frame_desc(struct v4l2_subdev *sensor,
+ 	int i, ret;
+ 	int pad;
  
+-	for (i = 0; i < num_planes; i++)
+-		fd.entry[i].length = plane_fmt[i].sizeimage;
 +	/*
-+	 * The endpoint properties are not sanitized by the v4l2 fwnode
-+	 * parsing code, validate the lane numbers before using them as
-+	 * indices to keep the stack arrays accesses in bounds.
++	 * Pre-fill the frame descriptor with the caller provided plane
++	 * sizes. Callers which only query the sensor pass an uninitialized
++	 * array here, so only do this when setting the frame description.
 +	 */
-+	if (ep.bus.mipi_csi2.clock_lane >= VGXY61_NB_POLARITIES) {
-+		dev_err(&client->dev, "invalid clock lane %u\n",
-+			ep.bus.mipi_csi2.clock_lane);
-+		goto error_ep;
-+	}
-+
- 	/* Build log2phy, phy2log and polarities from ep info */
- 	log2phy[0] = ep.bus.mipi_csi2.clock_lane;
- 	phy2log[log2phy[0]] = 0;
- 	for (l = 1; l < l_nb + 1; l++) {
-+		if (ep.bus.mipi_csi2.data_lanes[l - 1] >= VGXY61_NB_POLARITIES) {
-+			dev_err(&client->dev, "invalid data lane %u\n",
-+				ep.bus.mipi_csi2.data_lanes[l - 1]);
-+			goto error_ep;
-+		}
- 		log2phy[l] = ep.bus.mipi_csi2.data_lanes[l - 1];
- 		phy2log[log2phy[l]] = l;
- 	}
++	if (try)
++		for (i = 0; i < num_planes; i++)
++			fd.entry[i].length = plane_fmt[i].sizeimage;
+ 
+ 	pad = sensor->entity.num_pads - 1;
+ 	if (try)
 -- 
 2.56.1
 
