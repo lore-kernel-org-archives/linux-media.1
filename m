@@ -1,57 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.31
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795942787;
-	b=SBHR7KOg8QmLEFLaLkHskHU3J1mmnhfFUAHxYVzCCxBBEgabQPmcMpyDZuPdBXTFZshI
-	 TWdO2lz6Te3+DdxqJHVHXN2t7BUC/PdnegmjTCCV8onxcoUpkOC53ePzqe8y2DgqGk9gU
-	 ST6trp5rdpOLvJG3w08KeKFM8PqGwSv4FeLve8AXGsxt9fG9RU9jxYb7rvq7BQQJZ1j1y
-	 QBoj4PZE2W5Ckc8TglejKL694THXkMc/TX6Qt2M/Zm6r2/rqJVPGdDcNoaV14RSR+BV0G
-	 PYHuI1VNVp9EXHTN/EDq+u5vUrzkTr1/NEl+ir652j9/EKsfE5+j8/lGHBBs8zZ0UmQ==
+	t=1795942858;
+	b=mpQnvxhaxOyCTNdkf5WVpZSIHVAoPygM8dEAsV1/DykIz+s8kQ6cttHco9KQNdTxOCI7
+	 GNYrRrEGEVqgfyU/i1+jlGGWJPyZti5Bq0p2mOSNqw6pAtgrFcfIcI7JYt4J8Yf5z0HqV
+	 iXD9+q7qYUyOIeBh7WvlIbGN1/EQBKu798rtzGOkY72l2wMZeaQ3MUNEzGVlzqjebsgBw
+	 wL51Kl/M16vXYnPYCMbbs1SXGb39CDgGOf+oGCZ++Kzm+AKpBZCQ1iEGkLdxTOYiU+syR
+	 +V3OrZe3V6oweiJBmY55BWEEi9HGQ9xqS7xT5Lso16S+lGfyJYRWrmc29JpkkUdUogw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795942787;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3cHP/7LVF/nQ1jyRZjeIFdUnNB0yzsr9KX+xux9k52c=;
-	b=C+xoN5sOb4l5OSxH6I1gu66F749Z8qVYbCimU3ELxkMp9VYzmd4n0O/zxttB9qA8L9QQ
-	 A7ofhe/b+QQRwo4Ad9WIZfhhbQcyfD7st+PKls5Scy+SxPgu3hYVsExBaTmTCjjVkv5RW
-	 Elh4XhgcJC7VA6LNTmolGr9PNBahVktBPruK/bghegmSB4SCZSObNHzR6ADeGMfqRM9MQ
-	 pqxnNTwbPhBLxfGrvgKOvJ/iPVbUc8yA75QF8+EbPnsXlkh9/9mtClsF+ssbYgJbTw440
-	 AqT5YB0drk+WFESvj9Jueu590lQlwC7F65gS2OKOQ/fz9/l5FR6OfP5iOGt8PoNrEBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795942858;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=pbIpfSuCzJ2fpJukIr6G/MPEYvSfMRhuSG/5+OL8QNU=;
+	b=I57RCsrRXBgOEoIn4Ig2p0I5bRhJYoyCtI0pCr7jQT1rPBXUG/yJolTvse9TZa4p6g2z
+	 SuNUvrxAkmKtYCMfs19yyMOD/FJAwES1WnWbHT0TdIA+JQHBSZqjnWJG2Rx6vMJvNOkoC
+	 4W8Tof8AxQRb6xxd52fxCuD5YcWuVUlbCmWz/UiwhJtEWvUJ7ZQVh3rhnC42LXpxDYAYc
+	 D33NmQLmM5YzC5+FgIhduRU3Hvf4mYdCo67t2Oo/9ksKNAmkrsc8lRAU1o+wLAc6JXYNd
+	 vRRsusv67ow9NrlAdbdv8UUO51HFRN752cv8vQ/I/msFCqLdajHO58VmoKz9aEuEvQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pm.me;
-	spf=pass smtp.mailfrom=pm.me;
-	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=l6ebaC7M;
-	arc=none smtp.remote-ip=79.135.106.31
-Received: from mail-10631.protonmail.ch (mail-10631.protonmail.ch [79.135.106.31])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GXkd56fA;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C4CB606A323;
-	Sun, 29 Nov 2026 08:59:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C4CB606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E2FC606A31C
+	for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 09:00:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E2FC606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=l6ebaC7M
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
-	s=protonmail3; t=1795942783; x=1796201983;
-	bh=3cHP/7LVF/nQ1jyRZjeIFdUnNB0yzsr9KX+xux9k52c=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=l6ebaC7MDNssSObcFnXIHvtUZV0fop/lVUD4F/61Mp34IddekDl6mW7BpLcihBC29
-	 NJlPHv3x+AkzuYF6y2z/hnMGKtNyHCppP5QzOFbhKS8go0nmz1+VNz+khi37dl1HhQ
-	 8BGbzJQL6fZFNZdMLDWmx/vmHqd7ByxsFKiOkQhJ84PB8nUWs9DoBHt1Eie0/FhPFU
-	 WW1b4EzM7TPZdawVXp3avhEWHw/OVFmm9kn2Q5oQzrPb/cJ2dB7pAPI+cfM3UCxEAH
-	 by2xW86ZLITsHZsGnhC0JkU9lm0/itb3ycMVSemd2FF7mp3qvw2UeaLEPUt3NIt+4t
-	 cZBBnTGzgzClg==
-Date: Sun, 29 Nov 2026 08:59:37 +0000
-To: Sakari Ailus <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Hans de Goede <hansg@kernel.org>
-From: Sergey Lebedev <lsa.uz@pm.me>
-Cc: Daniel Scally <dan.scally@ideasonboard.com>, Jakob Berg Jespersen <dev@berg.pm>, George Neacsu <geocausa@gmail.com>, Bryan O'Donoghue <bod@kernel.org>, German Pablo Lindo <germanpapulindez@gmail.com>, Simon Kruse <simon0x+git@proton.me>, Emfox Zhou <emfox@debian.org>, Haipeng Lin <jimmie.lin@gmail.com>, linux-media@vger.kernel.org, platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v5] media: i2c: ov13858: add regulator, clock and reset GPIO handling
-Message-ID: <20261129085927.55133-1-lsa.uz@pm.me>
-Feedback-ID: 113843758:user:proton
-X-Pm-Message-ID: 4d1310f5bf4ac3caa3c9d8629cc23f54a5dcb5f5
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GXkd56fA
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386c336eab8so6227203eec.0
+        for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 01:00:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795942857; x=1796547657; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pbIpfSuCzJ2fpJukIr6G/MPEYvSfMRhuSG/5+OL8QNU=;
+        b=GXkd56fAHeiX1Z+aD1xIGOYuHFXasih18iIEqzexTsUuGDjGf2L6p0OG0R6KGph8WO
+         99I88YHYaOywXZT7d+rbFU34o7Ck04SuSiNHvrfKWWT/PbvaFDHiVa9cnHYKALHv7Mbv
+         g3q4ViDlXQaQtVA5vonEji9Lk4pQgBYzRybhgugK6Mi/4OTAtXPtNfExB6/DOFuG3EU0
+         jCUYPJjBhngWLKvg/RuQ5HzRyjd/lBjl/M1vipV69ggGmgLhOpE+MbrRELnhahbrFw/H
+         ppHpHF1E2dJ3+Bng+YqEC8MB+phKnECO57PQ01eZy2XFPkRW43F0uGwhODswcclU5vAh
+         4VZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795942857; x=1796547657;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pbIpfSuCzJ2fpJukIr6G/MPEYvSfMRhuSG/5+OL8QNU=;
+        b=Sl8PWhgQy43MBRu4Qyx3Fx49a7Tv7Z1JMn60t44y/Pks39H91k6WYINrvXpPVc8NjV
+         eGkhfm2SF4m67/NcQlYKZfzxpUgN8I+rgUpXNEguRjP0SPDt3ItrZ9+RZilS/DUo1Vpw
+         +yRolL/+oc6EhzFMuLhpAduzcKAqbRI1Q3Rsum5ZCdG55cFXasNZfh3jzTgj/vhf4zD2
+         apeMI3hkSVbvv0MlQihO95or0XmwwlXNXXdFx7d6yJVkItGX7K9zwbBIsT6cFnpaaHpS
+         VnyzNp6+BwjCdXzSMxnlFaIvV224VdJqLeJwfOQ7xVjxNt/ITkUwnMEWPG1+MnHAMYS8
+         bOVA==
+X-Gm-Message-State: APuU4Z9UK17j1czeRz3mAY0jnk9y0HxtWl5sXaph9JIW1/al/hslHAIg
+	05qHZ8jR26nWcQRYABCoM+oBtW0w8FacTC+mCJhVjuEmSFlEjv14CtEQ19myhQ==
+X-Gm-Gg: AZFdTZdSXH+f+EFcQkerB6Jmal8SZyyaXAzvbMClvbqTQ8oceTMxcK1cr2De69VNikh
+	NUs7XkYwHzqVO1p7oKrhLoEo/YE/cvg8n+fN3zCbaLFxSyORy+vAGaRub1uHz1/yFuyuKdcakwP
+	HFVjf5TLbr8wWdCSkXpO9E26dGkkiRqGwjo+90X3Bo6JEQ0Gh/DQHuXAZ2uq8PCcie311K1/y8D
+	O1GOiUxpWrqrtUhDuqriO9knTi1VKwSgkfdIufnWzzgaBA0X+NqfXkOl7iyKwPnGJ0OIYF0brR5
+	gU/4M+pHZ17GGPl9SnonjfEtdF9ohf8+sBpAqd4wcJh2NgHjmH3Z/kl0PWuV3ZE36CLMGrEkk2k
+	S14UL4NDw82QPe2wmKf5gtRuS8Eo5ZwWusJDN3G3qVvAr3qxpkB/Ve2AmG5s8fX8LjSk0F3EQOU
+	UXvqIiZIOGLi6Q4etN2aEBohW3IhRFB7RXIdQFoPG5AJDffonR27ZKM9hlCrDhb56vMyWSy0wR4
+	E/DoddFAzslvfMSJgqxlAI0u9HB6HdluAztbJhSMhlgb/hhUE+jIcz4iQ7rWZUurwZE6ixPtBSC
+	MOY6xVaxCYUlh/fK4qMzvuZPdvCiLjZ0ytGVZykFq6cBQEg1rqQn/lKoQkfFS6AYEkRyFYkkiPx
+	O
+X-Received: by 2002:a05:7300:a9c:b0:386:c453:dfd8 with SMTP id 5a478bee46e88-386c453e1demr15582374eec.14.1795942857154;
+        Sun, 29 Nov 2026 01:00:57 -0800 (PST)
+Received: from pragnesh-TP14s5AMD.. ([2405:201:1007:22d6:e01:1e52:9478:af42])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385672ce402sm84260180eec.16.2026.11.29.01.00.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 01:00:56 -0800 (PST)
+From: pg.radadia@gmail.com
+To: linux-media@vger.kernel.org
+Cc: mchehab@kernel.org,
+	Pragnesh Radadiya <pg.radadia@gmail.com>
+Subject: [PATCH] media: cx25840: guard entity cleanup
+Date: Sun, 29 Nov 2026 14:30:50 +0530
+Message-ID: <20261129090050.209759-1-pg.radadia@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -61,292 +93,47 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-The driver assumes the sensor is already powered when probe() reads its
-chip ID. That holds where the rails and clock are ACPI power resources,
-but not where an INT3472 companion device registers them as regulators, a
-clock and a reset GPIO for the sensor driver to consume, which this
-driver does not do.
+From: Pragnesh Radadiya <pg.radadia@gmail.com>
 
-Request the three supplies and the reset GPIO, and sequence them along
-with the clock the driver already looks up, in runtime PM callbacks.
+The media entity is initialized only when CONFIG_MEDIA_CONTROLLER is
+enabled, but both the probe error path and remove path clean it up
+unconditionally. Guard both calls so the driver also builds without
+media-controller support.
 
-Tested-by: German Pablo Lindo <germanpapulindez@gmail.com>
-Tested-by: Simon Kruse <simon0x+git@proton.me>
-Tested-by: Emfox Zhou <emfox@debian.org>
-Tested-by: Haipeng Lin <jimmie.lin@gmail.com> # Surface Pro 11 (LCD 5G)
-Signed-off-by: Sergey Lebedev <lsa.uz@pm.me>
+Tested:
+- Build cx25840-core.o with CONFIG_MEDIA_CONTROLLER enabled and disabled
+  on v7.3.3 and upstream HEAD.
+Signed-off-by: Pragnesh Radadiya <pg.radadia@gmail.com>
 ---
-Changes in v5:
-- Assisted-by dropped, as offered in the v4 thread; see the note on tool
-  use below. The code is v4's, rebased on media-committers next, with
-  the same patch-id.
-- Emfox Zhou's and Haipeng Lin's Tested-by from the v4 thread: a Surface
-  Pro 8 (Tiger Lake, IPU6) and a Surface Pro 11 with Snapdragon, where
-  George Neacsu's device tree series supplies the rails, clock and reset.
-- the int3472 and ipu-bridge pieces this needs are in v7.4-rc1 now; the
-  note below says so.
-Link to v4: https://patch.msgid.link/20261016210246.58562-1-lsa.uz@pm.me
+ drivers/media/i2c/cx25840/cx25840-core.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-George's series builds on this patch. Its prerequisite-patch-id names
-v4, which v5 matches:
-https://lore.kernel.org/all/20261018-ov13858-x1e-v2-0-cd35434cfcfe@gmail.co=
-m/
-
-Changes in v4:
-- runtime PM ops only, without the system sleep handlers that
-  DEFINE_RUNTIME_DEV_PM_OPS() adds, as camera-sensor.rst asks. With them, a
-  system suspend tried during a stream powered the sensor off before the
-  IPU6 ISYS refused the suspend, and the stream stalled; now it goes on.
-- German's and Simon's Tested-by from v3 kept: the change touches only
-  system sleep, which neither reported testing. Simon's was not threaded
-  under v3:
-  https://lore.kernel.org/all/20261010142353.23707-1-simon0x+git@proton.me/
-Link to v3: https://patch.msgid.link/20260831130312.26296-1-lsa.uz@pm.me
-
-Changes in v3, from Sakari Ailus's review of v2:
-- wrapped the one line over 80 columns
-- dropped an unrelated hunk in ov13858_id_table. It was not deliberate: v2 =
-was
-  regenerated against mainline from a tree based on a distribution kernel, =
-and
-  that difference came along with it.
-Link to v2: https://patch.msgid.link/20260831124352.86935-1-lsa.uz@pm.me
-
-Changes in v2, from the review of v1:
-- commit message cut down; the detail below
-- dropped the comment on the supply names; it is a KAPI with int3472
-- ARRAY_SIZE() directly instead of a local macro
-- fsleep() instead of usleep_range()
-- one function each for power on and off, used as the PM callbacks directly=
-,
-  instead of a pair of wrappers
-- removed the now-useless dev_err() in the probe error path
-- i declared inside its loop
-Link to v1: https://patch.msgid.link/20260831100404.40463-1-lsa.uz@pm.me
-
-Without the patch the first I2C transaction fails:
-
-  ov13858 i2c-OVTID858:00: failed to find sensor: -5
-
-The power sequence follows ov02c10: supplies, then clock, then release rese=
-t,
-and the reverse on the way down.
-
-Measured on a Microsoft Surface Pro 11 for Business (Intel Lunar Lake, IPU7=
-),
-with the parts isolated one at a time:
-
-  supplies enabled, clock enabled   sensor identifies, driver binds
-  supplies enabled, clock left off  -EIO
-  supplies left off, clock enabled  -EIO
-
-so both are needed; a longer settling delay alone is not enough. Verified
-across five module unload/load cycles with no probe failure, and again afte=
-r
-this rework, with the sensor streaming each time.
-
-On that machine the dvdd rail is an INT3472 GPIO of type 0x08. Since
-v7.4-rc1 int3472 registers it as a regulator, commit 34e31390a3b9
-("platform/x86: int3472: support the POWER1 GPIO type"), and ipu-bridge has
-the OVTID858 entry the camera also needs.
-
-The same sensor on the Surface Pro 10 was made to work downstream by forcin=
-g
-the regulators on for the driver's lifetime, which the people who did it
-called too broad for upstream. Runtime PM keeps them off while the sensor i=
-s
-idle instead.
-Link: https://github.com/linux-surface/linux-surface/issues/2153
-
-dovdd is not described on this machine, nor on the Surface Pro 8 and 9 it
-was tested on, and resolves to a dummy regulator. It is listed because it i=
-s
-one of the three supplies these sensors normally take.
-
-Tool use, per Documentation/process/generated-content.rst (Assisted-by
-tags in commits were dropped in 7.4-rc1):
-
-* My contributions to this series were prepared with Claude Code
-  (claude-opus-5-5); work by others in it is their own.
-* This replaces any Assisted-by tags in earlier versions.
-
- drivers/media/i2c/ov13858.c | 91 +++++++++++++++++++++++++++++++++++--
- 1 file changed, 88 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/media/i2c/ov13858.c b/drivers/media/i2c/ov13858.c
-index c086d529253..86e226726ba 100644
---- a/drivers/media/i2c/ov13858.c
-+++ b/drivers/media/i2c/ov13858.c
-@@ -3,9 +3,12 @@
-=20
- #include <linux/acpi.h>
- #include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/gpio/consumer.h>
- #include <linux/i2c.h>
- #include <linux/module.h>
- #include <linux/pm_runtime.h>
-+#include <linux/regulator/consumer.h>
- #include <media/v4l2-ctrls.h>
- #include <media/v4l2-device.h>
- #include <media/v4l2-event.h>
-@@ -1034,9 +1037,17 @@ static const struct ov13858_mode supported_modes[] =
-=3D {
- =09}
- };
-=20
-+static const char * const ov13858_supply_names[] =3D {
-+=09"dovdd",=09/* Digital I/O power */
-+=09"avdd",=09=09/* Analog power */
-+=09"dvdd",=09=09/* Digital core power */
-+};
-+
- struct ov13858 {
- =09struct device *dev;
- =09struct clk *clk;
-+=09struct regulator_bulk_data supplies[ARRAY_SIZE(ov13858_supply_names)];
-+=09struct gpio_desc *reset_gpio;
-=20
- =09struct v4l2_subdev sd;
- =09struct media_pad pad;
-@@ -1706,6 +1717,54 @@ static void ov13858_free_controls(struct ov13858 *ov=
-13858)
- =09mutex_destroy(&ov13858->mutex);
+diff --git a/drivers/media/i2c/cx25840/cx25840-core.c b/drivers/media/i2c/cx25840/cx25840-core.c
+index 7066b2252..91794ec59 100644
+--- a/drivers/media/i2c/cx25840/cx25840-core.c
++++ b/drivers/media/i2c/cx25840/cx25840-core.c
+@@ -3961,7 +3961,9 @@ static int cx25840_probe(struct i2c_client *client)
+ 		int err = state->hdl.error;
+ 
+ 		v4l2_ctrl_handler_free(&state->hdl);
++#if defined(CONFIG_MEDIA_CONTROLLER)
+ 		media_entity_cleanup(&sd->entity);
++#endif
+ 		return err;
+ 	}
+ 	if (!is_cx2583x(state))
+@@ -3986,7 +3988,9 @@ static void cx25840_remove(struct i2c_client *client)
+ 	cx25840_ir_remove(sd);
+ 	v4l2_device_unregister_subdev(sd);
+ 	v4l2_ctrl_handler_free(&state->hdl);
++#if defined(CONFIG_MEDIA_CONTROLLER)
+ 	media_entity_cleanup(&sd->entity);
++#endif
  }
-=20
-+static int ov13858_power_on(struct device *dev)
-+{
-+=09struct v4l2_subdev *sd =3D dev_get_drvdata(dev);
-+=09struct ov13858 *ov13858 =3D to_ov13858(sd);
-+=09int ret;
-+
-+=09ret =3D regulator_bulk_enable(ARRAY_SIZE(ov13858_supply_names),
-+=09=09=09=09    ov13858->supplies);
-+=09if (ret) {
-+=09=09dev_err(ov13858->dev, "failed to enable regulators: %d\n", ret);
-+=09=09return ret;
-+=09}
-+
-+=09ret =3D clk_prepare_enable(ov13858->clk);
-+=09if (ret) {
-+=09=09dev_err(ov13858->dev, "failed to enable clock: %d\n", ret);
-+=09=09regulator_bulk_disable(ARRAY_SIZE(ov13858_supply_names), ov13858->su=
-pplies);
-+=09=09return ret;
-+=09}
-+
-+=09if (ov13858->reset_gpio) {
-+=09=09/* Hold reset for at least 1 ms on a back to back off-on */
-+=09=09fsleep(1000);
-+=09=09gpiod_set_value_cansleep(ov13858->reset_gpio, 0);
-+=09}
-+
-+=09/* t4: 8192 XVCLK cycles after reset is released, before the first I2C =
-*/
-+=09fsleep(5000);
-+
-+=09return 0;
-+}
-+
-+static int ov13858_power_off(struct device *dev)
-+{
-+=09struct v4l2_subdev *sd =3D dev_get_drvdata(dev);
-+=09struct ov13858 *ov13858 =3D to_ov13858(sd);
-+
-+=09gpiod_set_value_cansleep(ov13858->reset_gpio, 1);
-+=09regulator_bulk_disable(ARRAY_SIZE(ov13858_supply_names), ov13858->suppl=
-ies);
-+=09clk_disable_unprepare(ov13858->clk);
-+
-+=09return 0;
-+}
-+
-+static const struct dev_pm_ops ov13858_pm_ops =3D {
-+=09RUNTIME_PM_OPS(ov13858_power_off, ov13858_power_on, NULL)
-+};
-+
- static int ov13858_probe(struct i2c_client *client)
- {
- =09struct ov13858 *ov13858;
-@@ -1729,14 +1788,34 @@ static int ov13858_probe(struct i2c_client *client)
- =09=09=09=09     "external clock %lu is not supported\n",
- =09=09=09=09     freq);
-=20
-+=09for (unsigned int i =3D 0; i < ARRAY_SIZE(ov13858_supply_names); i++)
-+=09=09ov13858->supplies[i].supply =3D ov13858_supply_names[i];
-+
-+=09ret =3D devm_regulator_bulk_get(ov13858->dev, ARRAY_SIZE(ov13858_supply=
-_names),
-+=09=09=09=09      ov13858->supplies);
-+=09if (ret)
-+=09=09return dev_err_probe(ov13858->dev, ret,
-+=09=09=09=09     "failed to get regulators\n");
-+
-+=09ov13858->reset_gpio =3D devm_gpiod_get_optional(ov13858->dev, "reset",
-+=09=09=09=09=09=09      GPIOD_OUT_HIGH);
-+=09if (IS_ERR(ov13858->reset_gpio))
-+=09=09return dev_err_probe(ov13858->dev,
-+=09=09=09=09     PTR_ERR(ov13858->reset_gpio),
-+=09=09=09=09     "failed to get reset GPIO\n");
-+
- =09/* Initialize subdev */
- =09v4l2_i2c_subdev_init(&ov13858->sd, client, &ov13858_subdev_ops);
-=20
-+=09ret =3D ov13858_power_on(ov13858->dev);
-+=09if (ret)
-+=09=09return ret;
-+
- =09/* Check module identity */
- =09ret =3D ov13858_identify_module(ov13858);
- =09if (ret) {
- =09=09dev_err(ov13858->dev, "failed to find sensor: %d\n", ret);
--=09=09return ret;
-+=09=09goto error_power_off;
- =09}
-=20
- =09/* Set default mode to max resolution */
-@@ -1744,7 +1823,7 @@ static int ov13858_probe(struct i2c_client *client)
-=20
- =09ret =3D ov13858_init_controls(ov13858);
- =09if (ret)
--=09=09return ret;
-+=09=09goto error_power_off;
-=20
- =09/* Initialize subdev */
- =09ov13858->sd.internal_ops =3D &ov13858_internal_ops;
-@@ -1780,7 +1859,9 @@ static int ov13858_probe(struct i2c_client *client)
-=20
- error_handler_free:
- =09ov13858_free_controls(ov13858);
--=09dev_err(ov13858->dev, "%s failed:%d\n", __func__, ret);
-+
-+error_power_off:
-+=09ov13858_power_off(ov13858->dev);
-=20
- =09return ret;
- }
-@@ -1795,6 +1876,9 @@ static void ov13858_remove(struct i2c_client *client)
- =09ov13858_free_controls(ov13858);
-=20
- =09pm_runtime_disable(ov13858->dev);
-+=09if (!pm_runtime_status_suspended(ov13858->dev))
-+=09=09ov13858_power_off(ov13858->dev);
-+=09pm_runtime_set_suspended(ov13858->dev);
- }
-=20
- static const struct i2c_device_id ov13858_id_table[] =3D {
-@@ -1817,6 +1901,7 @@ static struct i2c_driver ov13858_i2c_driver =3D {
- =09.driver =3D {
- =09=09.name =3D "ov13858",
- =09=09.acpi_match_table =3D ACPI_PTR(ov13858_acpi_ids),
-+=09=09.pm =3D pm_ptr(&ov13858_pm_ops),
- =09},
- =09.probe =3D ov13858_probe,
- =09.remove =3D ov13858_remove,
---=20
-2.54.0
-
+ 
+ static const struct i2c_device_id cx25840_id[] = {
+-- 
+2.43.0
 
