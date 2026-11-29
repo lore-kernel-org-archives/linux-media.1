@@ -1,87 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795945092;
-	b=LkzORClwLpW3BgkfPTX0DhyahhFVQL0LgFaxB5I5J90cgRDDQjI7/7CF+EZYHQqiTyiz
-	 NckU4VuOCkqRwBw3H0gwgJ6NbI/+F5XIRffpt3Oz1KvqusuUgYBTAsULSFR7kGln2Pj8P
-	 gf8KHYp49MbpCWgeZQfydTusB/DfwfrGA2xZMjMeZuDpBQuhPNXGL25nPBOaXp9vScmu6
-	 39X4ywCi0/7PF3iSJJbVjXMKDV0de1+iTd5tGjQXXxrfTmJuNH1d2fNFXHafY5STaLbTn
-	 g5vkiDQPNK0OEohomHTooU4Tm4yvwY61KzaG/j+GpTSAhAKn1DgN6lPfy8Dy9YNo3jA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795945092;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.222.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1795946584;
+	b=FL/ZW+cznx6VId29F0FbLnF+K17Z7gr3bJx5Nai13qocBnpxWnYuIVAJb+IEU54gJjp2
+	 3qrpk6U/RNvFQd5nnUtOleQxIIdO6qqROWSJVsdt7GRr2KgJ6uGhqx2mRY4jrxPcpdsFY
+	 B8gj7UYXad1l4aI+nzuFkmu5Ka2dTEqJ0EwK7H9StuIrHw/95Sqobj/3o3b236n3GJ0+r
+	 dv8ReQ/10IFbqTAP0c8+P4GDsEYTBqp4abSFMbjyWAyaOpZD1eiAz96/s3MsVkMxeBMgj
+	 E+vLrpkFxXk0/ROAh0T7P/nRwp2Fc9/4nQvxBxJQZ4EE8SMOkJOQnpGfzx+RB0KFNDQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795946584;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=CPxC5FHa/ssJ6vJyCjW2Po6VMtR2eoPM/EfaFV8CQOI=;
-	b=uzGguzShTYllyPmkRQfn9yPZtCjfkSIYn1Cd7zDTLUqIEK4ETY8Sm5xhV7DfCDUW+mIx
-	 2D6a8qI5Nj+W/dl7hgfQrCoCcj0rA93kDVCcWKVuaZWrDpwwOsXQuKrxIpqpral+H0Qdn
-	 zD40R/exldzXbSTAXMA+9IAP0g/g8jAt4wcS9P2aO16OYeY+i5BfIUSNHPZg4D2dNwKhz
-	 Leg5fyOLosNbdWbYblA6T6SWwHMlMjXfGE6/kSzgq2GJ52zWO5JFkIUTRxDYhfKvIWbWP
-	 looivYxP5ltqAap54qhwcC93SJMi3xedbuX1dOtRj2H3xTb6hoZnr3AGA7zDH9DPfKw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U44893sV;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=5SZRQUeJqDb/o/fwXUyA7hPgm+t72wDwussT7gRVWdQ=;
+	b=bmqfKnkn3LWn9Mp1r5yhvSDCD0jtiTm497ZtX/iI2CA4X+kU5dpXZuy2bKZspQDxy6rp
+	 uIVmaLH97yvrkeXBYdgSQp8SAOItxMKs3Zxy/C/yhvPTrTahMd/VkJqw8wq292JJ2ExES
+	 ZJWFlfJ9TmGSkD8U+Sopx4KFTkjXj9lf6Kavq3tbMo88HsBCCBBSv/uATXPjG3+xJZT60
+	 32vfwGFFkPBdgXj8h81AJfsO5MbKLFPjd5ZrhypWEZpMn+7WsDg/UiuzFFKbvdz6he2W3
+	 VM5mrgA5yIctcIZFW2mS+osj1rQpKFllWlqhgjCOv73JMUJB88eqHYIEC96aCcU+ZDw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=tomeuvizoso.net;
+	spf=pass smtp.mailfrom=tomeuvizoso.net;
+	dkim=pass header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TRApcy4I;
+	arc=fail smtp.remote-ip=209.85.222.171
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F05F2606A323
-	for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 09:38:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F05F2606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AB91606A329
+	for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 10:03:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AB91606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tomeuvizoso.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tomeuvizoso.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U44893sV
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso133871f8f.0
-        for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 01:38:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TRApcy4I
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-945e6d9ceeaso819492885a.0
+        for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 02:03:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795946582; cv=none;
+        d=google.com; s=arc-20260327;
+        b=psa61pOMFunCRXWfddE8H1owFSlmqtt18AF7MBLXIxfI77X/ulrC14ODSv1Ou9YzV7
+         ydJarFzdZ7E8bfSfsN625zXKHcLj1QyA0MCGdQyfQwt9vk5QyFDjnnLFTkD15FVfvIyN
+         spFiDjGty1CbYxwwyty5JZZBXWxhJUP+owPUKIOMVAQijD3Y6of7p35ucQrG0/fnL4UZ
+         cn0Lx+dc2vXwTbO26H9EeW4Ra2lwgFX9fSjhRCIWxViSg0LQljwx4yZ1lF9bUUhHg7/b
+         99TnpqpZou3afru2oXkeLOMbdDlWzVuwdqtv4iiSITymL7Frg7goBFEYCPfsJdrUXdna
+         U/Ww==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=5SZRQUeJqDb/o/fwXUyA7hPgm+t72wDwussT7gRVWdQ=;
+        fh=DMCcRdOX6CBl76sw407CJ1UbmJW8SgDxgTBfsFm062c=;
+        b=U85MqTvvNPozICgcqCJbTgiykH4eSQWRfXf6K600O7n+s3Xlg9KWpAwc460Vc9y+xg
+         7puoRaIsJ2kjOM5otO+nueDxXWQqcT9W0OAqbLR7VWfEOIRAL9aI9EmULIYkB60sbIq5
+         c7CWCK2AfNLoKjUx70CRF+DDbxkzS0uP6ZI/vyq6IP8pOrgDFsMKrtDJxUaQFAu2fyaS
+         1v77tpt5EX2ydqturdVd1Am+yV2txwvtjw7JVjct0hgs426bI72Ejh9Kgu3rOxHgjG7m
+         OiKfyNQfGLhvnDes8Zx7QmiyQwqMmcgp0kYuoCUvoIfKTx7hboBMRZ/e8BUetWj3TKd0
+         aEPQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795945090; x=1796549890; darn=vger.kernel.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=CPxC5FHa/ssJ6vJyCjW2Po6VMtR2eoPM/EfaFV8CQOI=;
-        b=U44893sVmJ381sImxQelEtIO8Xm+nb2nZXmMjEurDEwpvQjfSkmZqT9NKb+3SIopA+
-         B6/5GhWRAYrHUczoKLt+ut+8cdx+CWHP/c3f5nksLm3ABmD+V74FOEPAXOlijvXNg2rL
-         Oonhjw2N/BZqUwnIKKAo9YQ+kznyl8eCR9ItKIfp/Jngye6+MAZOFeGvhYx0l2QZZxNM
-         ym0YvO13wUE/QEyuykg9B27rsHv4iJ/N/N716qiBZZOPPytJK+qiU2V6QdpgCBtWv5+i
-         Cc3CsKiUCzlZCOVO0XWTJoOSjn32uOI5fvaNBxE+KvIckw3re25iYhUszwHCaSZb3GCb
-         Ld/Q==
+        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795946582; x=1796551382; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5SZRQUeJqDb/o/fwXUyA7hPgm+t72wDwussT7gRVWdQ=;
+        b=TRApcy4IPpYImom3G9v4YLlp49KyK4XkjwqNZUw8pRY/wJUBMgl2QGwEDCmLFbVI7T
+         103bCSRVCtV76T0FCNVVUzjhx8uBTl3dY5Qi6Ho5G30FwgyW8sEmXx4gC/UAT8jPQa+C
+         riWO9ww/uuHBx72DOGnbUQf0ZmoGf5NlLepea8jhW5UA+IQ/oPj7gBfx3FSl7hvbZlon
+         GdEag1J7nHyu/3xmt+DYDIbNt33/M0obT1DfX3K5Ym0MfchGPpNCHQ9RfFmw37K7bVMF
+         WNYIMnIsJrmWyIAzF8kELYwM9Xv1kmtsOqtAB9PKxdVK527ephhHsfZO32rjVGrS/D4v
+         Onjw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795945090; x=1796549890;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+        d=1e100.net; s=20260707; t=1795946582; x=1796551382;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CPxC5FHa/ssJ6vJyCjW2Po6VMtR2eoPM/EfaFV8CQOI=;
-        b=fKTlZODsP66hNSCz8P7MVhSig1hLEhzhjRITRn+gmo7rP8cxs5pUyOnZwulfMO+Mh/
-         pFIT4TIdCvqEdqDJ/gjkuDl8lFmJdzrxIRbH2CdB9YuVljf34GoNNNzXmYpSjXE+qqYd
-         V3MkCeNMtD84FP1cATegYmO/eSLgZujzZauJlIRYnC0ljxqOGc7Ajhxq7z0h/VFqvPBK
-         6abnBrWhje/agvT5SC5Xyw5YbHnX+OS48k/tWz+ExIyFdnbS7cuMD+UGPyq5dBae4Id1
-         IxEhuQPkH1NtbV0j9stGMT0umktQw83euzVFoO2gW2naQQw/x7Pkjuj/vRf6GzR7EcMU
-         bFZA==
-X-Forwarded-Encrypted: i=1; AL+hErF34AuN1zjApCWrcq0H0fdvv0oGpugMgBZ4k69Y8j4yxQTTl3RYG8HxFxVq/vXqq5O1KB3IhSPwnOy7jw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z98eIQ3fNettCfXy96bF4eOjlu6/+gwMiaaf4NJJS+Z7w25+Lkq
-	sLU4/wOut58qle+9uhBY3BUqF12Uk29jpOQ4cd7xRqQuP2WvzwH/cY4=
-X-Gm-Gg: AZFdTZdERly857g7mav8LSKHAf5XKU3k2jKE2bUWCkOAz5zu/4mM1mnJNaqsc9pqQgp
-	QNWnXa9n3L1ECiuZ+PTb/+HKt9tcakeJBxR/RaSGpUkLS4UQ9oH5bgoG4abStrFXyoGSn9CBFE3
-	IvqOH//yzGgJogQlRl1Bx8GRL2pCI2d0DUUe33635KfdUP82C4BCEpfJH7D5I8YTOGBpoMKjfdN
-	47pd+0r9yKGPhYkYpLNNU0mozYgZrkpuKqrQXZWfbb1Y4+e5IoxGnxvTWOG3Pe6Khzg3nlpRFlG
-	lMGnr1Y2yHF0I1+qyc4RL80nilDdxvU+Ct7AbcEkm0xS0CY6PfPI1w0YwQRjxt02sbsZmiUwz3G
-	JLxGDXEXe8mrOxk3bneFUm9lyhgRz6aDyC6nzv42QYqY+xNWCKdhomrRc4V4xS/AWoSxe36mex7
-	K6zU3zjfnNOr11NaEBeHi0IrooDDYyEXEnJ+cpbFewc4mMD9kRmXcWchgEwVvs5qdv7ui8OdNc/
-	bu0KbrU5EiX0KlApu07vhK8fePQDrqVBYZFtXairGv0bE6nyHWur2RtmdCmGMddhg+nQl6o0VS2
-	LDstvuCCoQ4w9/uhsKRmqcdymtxA35WMIfwo8zD+kogMrIpCQs09Wc2FBEiM2GWsqplJ/c4nBWm
-	cytNk
-X-Received: by 2002:a05:6000:40da:b0:4b7:83a0:6c06 with SMTP id ffacd0b85a97d-4b783a06c89mr35574659f8f.15.1795945090143;
-        Sun, 29 Nov 2026 01:38:10 -0800 (PST)
-Received: from smtpclient.apple ([151.35.243.10])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b9add26sm58407009f8f.44.2026.11.29.01.38.07
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sun, 29 Nov 2026 01:38:09 -0800 (PST)
-Content-Type: text/plain;
-	charset=us-ascii
+        bh=5SZRQUeJqDb/o/fwXUyA7hPgm+t72wDwussT7gRVWdQ=;
+        b=aYOCys+MnUx0Q81AkUAw2udMtM8x4dVZwgwwiQSHVWeB8XLtrP+9prIEU//1GfW+JW
+         2IRPQFMNQypPKBkEfqoMd6/KONdn0FLDRY5Glkxk4N7bxPc+gdiFT73GjqLP5jc2ZXGa
+         N6EuQ/TMQGre0aOAqJE/egHfaNjhHTuJXH+dDU90ayXgrcsLyT4Xn+JFXvzEmNjYAgp2
+         miUknNz1aQOLiMacyxut1DupXqg+Pm/mqFgCxox1/f/UMdOGpQAMSX0qUtoOw3XOsl1Z
+         9ZlLT4BQ48XfyqU1dstumIdxCIdL6Qho+YpI2FfqrOBAjIg8/RX6ppYZWpat/j7GkMXD
+         ZAig==
+X-Forwarded-Encrypted: i=1; AL+hErGMJkgSf17MWWcy/bOSlNdrPxpW0f8mJwcmP0uT9tC+o4z6f06iB0OHxIUpJMNPpLpRLrQSzrl6FfeiCw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+FJSsWn1Ek50LA9ZUW/dlwFGjKFqQtUv5KEeeFZo4CT7paSZNj
+	ufuOl5bVqqdgcsDVsBCj81uDPdHLHjHjWDLiAVqQcI07ENVXaSF+IXZVVAaDq6QIVYsZ2H/jWXP
+	jbDbco2GrGJ48UURU85g3WCv1J4iIwBZGBvRx0APl4w==
+X-Gm-Gg: AZFdTZcU+5mtPEV5KCKaWSOGD7hPcRawJ4C4dC3gDnKQuqZ6B9IA95KTIksQl7Yzozm
+	EfYPDQZO1FLxRpes2KrbsSdg+nzpx6aoKrsHAwrsaFEVrXD4MZF2+cgW45Up4djfkb1SULmnmhd
+	3y7079JqwvA6pqRpcYbUWFi1Zz/ieeH4VVjtfMfVznz3xY5zORoqY/Q48p8ruCmGTdTkzC+v9kB
+	ahDsyx700L5OKXsHbGTflXoJhDBaWpFV/QQgotw0BPSeAhl/6QdZgetyU3DbNXONgR+YznBoDnq
+	LfLd3d5o+Pd+3dSbylvjpQsiJ65C0suThCbCDAe6e0ZKKRL5+JBPgh+/VbR2mSW0t6748pM36p3
+	bryRI6oKBqpxL5/5iGZWDVjKt9zeKaMFN4zAt7upHo+yMW0//cKsKc4mVwVEBv2tV3klYcuU+Ez
+	Mr3BZ43fzGlUajavzBtUXAHT7FpEHOuBerGlPzTgM7
+X-Received: by 2002:a05:620a:8387:b0:947:8f04:1c1b with SMTP id
+ af79cd13be357-949ba7e4216mr4863537485a.3.1795946582229; Sun, 29 Nov 2026
+ 02:03:02 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -90,46 +104,70 @@ List-Subscribe: <mailto:linux-media+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v4 3/4] arm64: dts: rockchip: add HDMI RX audio on RK3588
-From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-In-Reply-To: <20260721064115.64809-4-royalnet026@gmail.com>
-Date: Sun, 29 Nov 2026 10:37:57 +0100
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
- Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Heiko Stuebner <heiko@sntech.de>,
- linux-media@vger.kernel.org,
- linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org,
- kernel@collabora.com,
- devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Content-Transfer-Encoding: 7bit
-Message-Id: <5B034F4E-F827-4115-ABC6-2FD7FA405E60@gmail.com>
-References: <20260721064115.64809-1-royalnet026@gmail.com>
- <20260721064115.64809-4-royalnet026@gmail.com>
-To: Igor Paunovic <royalnet026@gmail.com>,
- Dmitry Osipenko <dmitry.osipenko@collabora.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+References: <20261023-thames-v3-0-3ab40aa17157@tomeuvizoso.net>
+ <20261023-thames-v3-7-3ab40aa17157@tomeuvizoso.net> <93a8d4f5-fcbb-4fb1-a601-9503c215dfa6@amd.com>
+In-Reply-To: <93a8d4f5-fcbb-4fb1-a601-9503c215dfa6@amd.com>
+From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Date: Sun, 29 Nov 2026 11:02:51 +0100
+X-Gm-Features: Aa3M54prkYx1d2s0G0ortxXu9zHoF1bc_-aVPDtAWe7JsSStISzOXNWU4ZYeCkk
+Message-ID: <CAPsqS2TuMqariZXAHj8tCX7MYjcLEif7J0zQXVZLiYvK7uX3cQ@mail.gmail.com>
+Subject: Re: [PATCH v3 07/16] accel/thames: Add IOCTLs for BO creation and mapping
+To: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: Tomeu Vizoso <tomeu.vizoso@gmail.com>, Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, 
+	Randolph Sapp <rs@ti.com>, Jonathan Humphreys <j-humphreys@ti.com>, Andrei Aldea <a-aldea@ti.com>, 
+	Chirag Shilwant <c-shilwant@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, Beleswar Padhi <b-padhi@ti.com>, 
+	Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Sumit Semwal <sumit.semwal@linaro.org>, Robert Nelson <robertcnelson@gmail.com>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, Jani Nikula <jani.nikula@linux.intel.com>, 
+	Tvrtko Ursulin <tursulin@ursulin.net>, Markus Elfring <Markus.Elfring@web.de>, 
+	Bjorn Andersson <andersson@kernel.org>, Mathieu Poirier <mathieu.poirier@linaro.org>, 
+	Suman Anna <s-anna@ti.com>, Kees Cook <kees@kernel.org>, 
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, linux-arm-kernel@lists.infradead.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+	linux-remoteproc@vger.kernel.org, linux-hardening@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Igor,
+On Mon, Oct 26, 2026 at 11:07=E2=80=AFAM Christian K=C3=B6nig
+<christian.koenig@amd.com> wrote:
+>
+> On 10/23/26 08:39, Tomeu Vizoso wrote:
+> > Creation returns a handle and maps nothing. The client maps a buffer
+> > with DRM_IOCTL_THAMES_BO_BIND at a DSP address of its choice, as a
+> > Vulkan driver would; the kernel enters the mapping in the page table
+> > of every core, because we cannot know upfront which core will run a
+> > given job.
+> >
+> > We use the SHMEM helpers for non-contiguous memory. Contiguous memory
+> > comes from the driver's own allocator, which aligns a buffer of 2 MiB o=
+r
+> > more to 2 MiB so it can be mapped as blocks; only the GEM DMA object
+> > and its mmap and vmap helpers are used for it.
+>
+> How exactly do you do that? IIRC the SHMEM helpers can only do 2MiB alloc=
+ations on a best effort basis.
 
-Tested on a ROCK 5B+. The tree is v7.4-rc4, where the driver and the
-binding already are, plus Collabora's rockchip-devel, my board and NPU
-patches and two unrelated debug hacks. With this patch unchanged and a
-board enable for the 5B family like your 4/4, a 1080p60 source gave
-12 s of NV24 video with no missing buffer (720 of 720) and stereo
-S16_LE 48 kHz capture with the expected tones and no xrun.
+Only contiguous memory was aligned in v3, and that doesn't use the
+SHMEM helpers. But I have remeasured the performance impact of
+alignment and have decided that any gains are not worth it, so I
+dropped the custom allocator and I'm using the GEM DMA helpers in the
+soon to be posted v4.
 
-Tested-by: Francesco Saverio Pavone <pavone.lawyer@gmail.com> # ROCK 5B+
+> In other words you don't get a guarantee that this always works and when =
+memory is fragmented the 4k fallback must work as well.
 
-I can send the 5B board patch on top of yours once 3/4 is in, or you can
-fold it into the series, whichever you prefer.
+Yep, thanks, now that I have dropped the 2MiB alignment and am using
+the helpers, we allocate contiguous memory if at all available and
+error out if we run out of it.
 
-An LLM agent (Hermes) scripted and ran the capture on my board, and
-Claude helped write this mail. I checked the result.
+Regards,
 
-Francesco
+Tomeu
