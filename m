@@ -1,80 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.84.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795974424;
-	b=iqdYdgPGqM4el4m+ZnX6qJyErj0vGmYYOZt13G3RTIzq51951QnvIUBRlVYigUMZptxy
-	 MrJo891uhHp8Oram87mvD0HYesxy5IXwgtR56utYayjAAjWpWwL750EW5LYBRU6ldEF4J
-	 OWhLxzQnUAlrWdcu7nWLj9IffMdiYQJdHYyXUQVnjsNRm6HK+k6+fUgYBZFNL2MS79k6d
-	 cOXEcXat7xleExHHFxo0XxoLoxwDNZDG+c9kcKu8PUv/gOcG060qDVnQUv+iCR4HUnEPw
-	 V3ABxbvpAt1lgoYsRK09jbhQigUj4+zObdcfbLhQ9xO+aHSYxqk4shago/mej89eEcQ==
+	t=1795974996;
+	b=YI0/Sqj9Rzt6CErGKquodzIlNSrGxtxE9gMXQdosrthti4GNx3K8GAiMrGoriyZ+7g91
+	 wcizivPR2+1SFwg+um7Mncl25pN/+VBZUCkFzz+h8dovVyowa0MHjQwxYD0kTcUdps9o2
+	 Rfoqb2hxv5XDR26Ngj01HvkZC+Z2Pmea/tbidV0A90C3qmzWeoqGvBfsmqHWJQmlG9CXs
+	 HqWldKFYJSLC8+R6Nv6tMy8L3CxaWSn3Y750MR3zHBlrgKiH6mb80zFhwifyYgiwmQ5Xw
+	 mxlro1oX8OCDlZFfSUp29qIfDuOhfioudT4IWRJsTfOFR2BMweFJHqDfqI5ud6rK1AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795974424;
-	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Received:
-	 X-Mailer:X-Report-Abuse:Feedback-ID:X-smtpcorp-track:From:To:Cc:
-	 Subject:Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=OgHzalzNW+bJGSnrziMnU2TFtbstB/+Rlu9KV80ofC4=;
-	b=mkkxlDlZxSYxnQI0D1ef7At6/CjuqivjLJMfqkdYxZdypQsdk8FzlkzgIjpTvJ4wq6EJ
-	 fFxM1PtJD5Ck6S7+5jLxHcFxmzES1sy+wlGa70lhPor3V+35ocyG/GdEto3ONLJcYxS+C
-	 5yw+xjxvj0VN/Dga20sRUDajyr6I7ZiDmksgDq51LgdVITbPuo80HkaTBDRelwl9YnE+f
-	 gMEBYzIrvxHcmzeffqbLk+xoFF2Ufn04c91ukCKd8IpxI6P6/nO44uHMGDtepWQ5Zu9K5
-	 NHUqY3pgaXCj+ojpbhyZnHTlmh8/ZPkBY72n957kpfREDYuTnzszumR+Obc8p8nYEuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795974996;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:From:To:Cc:Subject:Date:
+	 X-OQ-MSGID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=PLH1trY9oqrNlx25YsZM1EmtOhPEX+VI5fedDzEP5mY=;
+	b=Loc1wiWUcj4rGmn22mMQW1LEeygvZMkW0EVFGn88GL8viiO9JsPsISWYAGQscc4B/PiT
+	 65mmz6Xh0yzD+r5rzZ6a6vZzsnttchU73wQ/l8pyElNK/0V8M4SOVnY/zHV5JkdmBfPSh
+	 7bjgxIuu/qi27v+PRirjgFPwBlxUV7Ztr5Xr1q3JA5ZcK18ROdemHy74ez/d9nLP2u0UK
+	 NqPg/McIA4JT0R6xnTd92th/HAUODM4LSbOsgOb32FctsaIhAr/3D/Ea96j6shMrY0mDS
+	 WTHu0LmZJRlYrBnC7FGRUQwQNJX2W9quQDhUZK7TqokLhBToZ0a/la9Z/4wztLQHU8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fkr.dev;
-	spf=pass smtp.mailfrom=em1020969.fkr.dev;
-	dkim=pass header.d=fkr.dev header.i=@fkr.dev header.a=rsa-sha256 header.s=s1020969 header.b=WCLjuCTO;
-	dkim=pass header.d=fkr.dev header.i=@fkr.dev header.a=rsa-sha256 header.s=default header.b=upyFbLQQ;
-	arc=none smtp.remote-ip=158.120.84.197
-Received: from e3i197.smtp2go.com (e3i197.smtp2go.com [158.120.84.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="buz/zl6I";
+	arc=none smtp.remote-ip=162.62.58.69
+Received: from out162-62-58-69.mail.qq.com (out162-62-58-69.mail.qq.com [162.62.58.69])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52915606A32A
-	for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 17:47:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52915606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fkr.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1020969.fkr.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DBD9606A693
+	for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 17:56:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DBD9606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fkr.dev header.i=@fkr.dev header.a=rsa-sha256 header.s=s1020969 header.b=WCLjuCTO;
-	dkim=pass (2048-bit key) header.d=fkr.dev header.i=@fkr.dev header.a=rsa-sha256 header.s=default header.b=upyFbLQQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fkr.dev;
- i=@fkr.dev; q=dns/txt; s=s1020969; t=1795974422; h=from : subject : to
- : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=OgHzalzNW+bJGSnrziMnU2TFtbstB/+Rlu9KV80ofC4=;
- b=WCLjuCTOZlso/aiXfS04pWNc/M30WIjpUIFM6LqyvPpwopkPkPHP57qh+iYN9seV4cOoL
- MshQjwIo93RzohO18W3YEbT2mmFzaAqWJIC5+TrkO4/hRWh6OxXbO5n2+OvrebYqLPLY+8e
- O2WJxluYy1vPvQ+jPcv3B71bM/NA/31YbjF9aNeX1mx7ZeceGdafjnetbZ+nCxhzGpJKbui
- sic/nGBXPf/k4Fl96xanIkW5VAO8+rnePAXPpsyUIt1Og3j3frLyVhDVbLdgA6vG1trPoko
- m/R3zWmCeZk9/PkRCKJV7Ge4KE/zoJ1XyXrxPx9AV3IQb7MnpOJAFsvwb7PA==
-Received: from [10.244.246.9] (helo=fkr.dev)
-	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128:X25519)
-	(Exim 4.100.1)
-	(envelope-from <florian.krischer@fkr.dev>)
-	id 1xXizF-AIkwcC8xAlW-bZy2;
-	Sun, 29 Nov 2026 17:46:54 +0000
-DKIM-Signature: a=rsa-sha256; bh=OgHzalzNW+bJGSnrziMnU2TFtbstB/+Rlu9KV80ofC4=; c=relaxed/relaxed; d=fkr.dev;
- h=Subject:Subject:Sender:To:To:Cc:Cc:From:From:Date:Date:MIME-Version:MIME-Version:Content-Type:Content-Transfer-Encoding:Content-Transfer-Encoding:Reply-To:In-Reply-To:Message-Id:Message-Id:References:Autocrypt:Openpgp;
- i=@fkr.dev; s=default; t=1795974412; v=1; x=1796406412;
- b=upyFbLQQcbDrbgQ4iE3cLspvD7HMy1fZywvP42llE/9KziZsR2qzbHCHOXtK8STsvO/0eoZV
- rxbtDUQkRAXpzYypPnI80zckuXHAsn73ipE+pNfC38+b9H3ks1h0YYnDilydMtgC0s94UChsUb5
- 27oARIemcBwynm2ZtuNMzqNlMSvOn6BLoqX3HTZJjH7Dje8TGYgA57BjMlAyxXLwTX098sf0iPd
- 7D69qzKtTbyNtiCIvQFRiPJFzuGIURTB1M+EI4Lot0k2mgouHIjhzPmuohec9NBcJlPz3zr8MmO
- liMCKm7FfG5uBxOf6a7UYgnFDicisju/z7oJ/KAZCkiKA==
-Received: by fkr.dev (envelope-sender <florian.krischer@fkr.dev>) with
- ESMTPS id 1e308d43; Sun, 29 Nov 2026 17:46:52 +0000
-X-Mailer: git-send-email 2.56.1
-X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 1020969m:1020969amTSgpp:1020969s2YCMT8XX2
-X-smtpcorp-track: o7cQs0hC20jJ.wbD9p3NgU9rJ.3Qy1hwxm9F1
-From: Florian Krischer <florian.krischer@fkr.dev>
-To: Dmitry Osipenko <digetx@gmail.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=buz/zl6I
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1795974989; bh=PLH1trY9oqrNlx25YsZM1EmtOhPEX+VI5fedDzEP5mY=;
+	h=From:To:Cc:Subject:Date;
+	b=buz/zl6I56d1uwQhBJLOUCaVrIwcb+6LxCWuVmFFHSxd7dyUgh0BiHRsl8llt/sxb
+	 IaKvFdUV8+SanzaOYkkRBQN42nksSXHfQXnK4nZjB1KGMM6j5iFh8ykkH46/b2iJpY
+	 v/W7604npkRVwP+TwwEDrIv6szZTNQGn07kDpono=
+Received: from AllGood.lan ([125.70.184.188])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id E1A0B6DE; Mon, 30 Nov 2026 01:56:26 +0800
+X-QQ-mid: xmsmtpt1795974986tky99ay2c
+Message-ID: <tencent_483F24D9AB110D265C57269A06513AB53506@qq.com>
+X-QQ-XMAILINFO: NnYhxYSyuBnLSDe0H8ZDRhADwfjLLrW4QP28C2dOAuiC3qvEuFX1PG7VMvy42n
+	 ekPqE9o6F5G7HiHMhe3GHlxcEHcD4Wcu09ZCqEJBxfq6vVa17qWnqDYdvFzx5ezYvwVc30Em/8gj
+	 jb2YYadSjW278kdYe771UsLG8EtAZ/GRXA73lE4zqOsf2NuOSGN0s0FOfVJeBVZ/GxQlvU+jvmix
+	 zt5B9B/kfwyRr3oq7HH2+QBkj71VFmJ1F7SnYRTc5jqsSCzbQOIF/nCkKGGO6Vgec9hr6YS4ZOoY
+	 SKZcwHPMRuc2TZg3CrmTpBTc6Qhp7JLc0JJMNmCJsg3IP3/jo0ojWfU8bEwUcVngrC7LyT0RI+f2
+	 lW+w1QZJBDVwIeHe6sO+FeiYelwcZ6wWa4W3txI7976oC2ElgcyZEK1o7ONzDDxCZg4A/MEwJj4R
+	 b06LLJ4sFamkA1WyfYDehOYMekAH+jTRozT3OQcxRE6MsQLS/bvmJzhTEvaWMXG3mKyDFjFDsW6H
+	 NOzXjHW0xlzmRHSUFk6gTRjby4rOamsgibfYPrgRi2oKpqQCp34c4e72dZtmaq16aDXHxblJLMql
+	 xno1NGxaRfIxTDlKpihJsrZNsVGhOLOqXxlPLzEnnt4ZSCsGNo2R4jAWkDRJV1j79NPaROjJmRtj
+	 CTkr3+6xERD3+Q+ynrjOBngT1MSfL6hSv1dJePunbEqfoQpRvJKoi6Jkatxp3G6pTsZUIhkOOaPz
+	 YkZD0ESJaPHm3qJj0zyJ/ROYO9d+0yP88JdMGoVS0oJ1dXN6YZlBie9/rW9JD0GRZcVXyUKTGJQW
+	 nUHqI6u8VgXYJ4KB/38W7LMJYrgCDQ8/gNAAGwQrbIxbt7DrfjygnJonZMWpQxBOATEVx3GA+qjk
+	 hnpxq3IQQfcyIg7w/u5vxkf6JLwIvWwbkTdVPXzxLdVvSy9KdRtHH6LGRNOqieIwlJAouPkFh/9P
+	 iFb7kpqEpqIkT06M8aHf1go7gwH0YH8KF7FwywQweOY/6O5/cKFvsmdfSJo8QzPgGv3IaxQjOXQn
+	 mI+vGK6A0MPCHoFDQYaOhKixmIQ8LxqUrdTvMzCl3FMyi6R/T/kIkNOO0EmRaWbNT89Xjv23tqwu
+	 RVygz1fw3mlUTqMlI2e+z5o812WkPx97+aolPWB/wmOqKC1ks=
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+X-QQ-USESPAMBG: true
+From: Lin Huiyi <xinghui79@qq.com>
+To: hoff.benjamin.k@gmail.com
+Cc: mchehab@kernel.org,
 	linux-media@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 1/2] media: tegra-vde: match DMA direction on cache reuse
-Date: Sun, 29 Nov 2026 18:46:50 +0100
-Message-ID: <20261129174651.4117938-1-florian.krischer@fkr.dev>
+	Lin Huiyi <xinghui79@qq.com>
+Subject: [PATCH] media: pci: hws: Fix unlocked v->active clear racing the monitor thread
+Date: Mon, 30 Nov 2026 01:56:20 +0800
+X-OQ-MSGID: <20261129175620.844343-1-xinghui79@qq.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -86,36 +81,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The DMA-BUF cache can reuse an attachment mapped in a different
-direction. Updating the cached direction does not change the mapping,
-and later unmap then uses a direction different from the original map.
+hws_video_handle_vdone() runs from the hard IRQ and clears v->active
+after releasing v->irq_lock, while the "hws-mon" kthread concurrently
+re-arms v->active through hws_force_no_signal_frame() when the input
+signal is lost (holding the same lock and reprogramming the DMA
+address). If the kthread swaps in a new buffer between the IRQ's
+locked read and the unlocked clear, the write orphans the newly
+armed buffer: the hardware keeps DMA-ing into it but it is never
+completed, stalling DQBUF on the channel and leaking the vb2 buffer.
 
-Match both the DMA-BUF and its mapping direction before reusing a
-cached attachment. This preserves the original direction for unmap
-and keeps same-direction cache hits.
+Clear v->active under the lock and only if it still points at the
+buffer that was just completed.
 
-Signed-off-by: Florian Krischer <florian.krischer@fkr.dev>
+Fixes: ba07fd2f5742 ("media: pci: add AVMatrix HWS capture driver")
+Signed-off-by: Lin Huiyi <xinghui79@qq.com>
 ---
-Build-tested for ARM with W=1 on media-committers/next with the
-separately submitted mutex fix applied.
-Hardware testing of cross-direction DMA-BUF reuse is pending.
+ drivers/media/pci/hws/hws_irq.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/media/platform/nvidia/tegra-vde/dmabuf-cache.c b/drivers/media/platform/nvidia/tegra-vde/dmabuf-cache.c
---- a/drivers/media/platform/nvidia/tegra-vde/dmabuf-cache.c
-+++ b/drivers/media/platform/nvidia/tegra-vde/dmabuf-cache.c
-@@ -76,14 +76,11 @@
- 	mutex_lock(&vde->map_lock);
+diff --git a/drivers/media/pci/hws/hws_irq.c b/drivers/media/pci/hws/hws_irq.c
+index eebb4b8a5c..1cdc531d0d 100644
+--- a/drivers/media/pci/hws/hws_irq.c
++++ b/drivers/media/pci/hws/hws_irq.c
+@@ -154,8 +154,17 @@ static void hws_video_handle_vdone(struct hws_video *v)
+ 			ch, done, vb2v->sequence, v->half_seen,
+ 			v->last_buf_half_toggle);
  
- 	list_for_each_entry(entry, &vde->map_list, list) {
--		if (entry->a->dmabuf != dmabuf)
-+		if (entry->a->dmabuf != dmabuf || entry->dma_dir != dma_dir)
- 			continue;
+-		if (!promoted)
+-			v->active = NULL;	/* channel no longer owns this buffer */
++		if (!promoted) {
++			/*
++			 * The monitor kthread may have re-armed v->active
++			 * while we were completing the buffer; only clear it
++			 * if it still points at the buffer we finished.
++			 */
++			spin_lock_irqsave(&v->irq_lock, flags);
++			if (v->active == done)
++				v->active = NULL;
++			spin_unlock_irqrestore(&v->irq_lock, flags);
++		}
+ 		vb2_buffer_done(&vb2v->vb2_buf, VB2_BUF_STATE_DONE);
+ 	}
  
- 		if (!cancel_delayed_work(&entry->dwork))
- 			continue;
--
--		if (entry->dma_dir != dma_dir)
--			entry->dma_dir = DMA_BIDIRECTIONAL;
- 
- 		dma_buf_put(dmabuf);
- 
+-- 
+2.56.1
+
