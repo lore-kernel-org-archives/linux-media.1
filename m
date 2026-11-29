@@ -1,79 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795980762;
-	b=pbpiXQZWdpFsbIrmlwGL7EMJU1Nibl4TCxzhOYwvcHA8RguncHjSbMZ0SbGw8baVFqTN
-	 M2v85f5mI5uN9R1oWxF/2xJXpHN0fAAS11f0apCtLpNehxN8ex+t226ngCwRzFfVQmr+N
-	 lUQeBuoHgeo6CZD/KWC6BbjCkTyD96mNJz5hTajTsCIZDqwXA9oeACkIt2DobxCoqxET/
-	 uVzl04IwcxYs6tZIz/1A4nXAJ4/KQc9Jymq/Xh5V4/6xx0PERSlmV0UafKkKINnMjbwZu
-	 w9hUsBjsY4BAh/HNcjG3HCXrdozBaXkIGcRCor6m20YOwRF53gWAlUToVZn0ZuYBmOA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795980762;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=W3E3YhPtXyA+WVhhQic4gejo8FIb4OB77vOdM50Wk2o=;
-	b=KsxLSvjwzMfbQbYJ8uJGyqFOd8Kn+picW4OPLASrQg6tO5OSGjvSwk98SED3hkTI9EQr
-	 oHw7dNh5g9SA5+yjna/CYD2z4L+qvwZYJTIM7vKpeLR0UbwjK/2rZanQIMXKBcdhgLAlL
-	 qcN9kupZHC1Y6EoD3eIGlFXB1Q36GLFRm8kd1MIibyDL6vmwSDLgwk0UxE/3twIbDwKOH
-	 2myOR+Zv090cqY9CE2f7QRsqmZ5FjniWUXdCgMURAzkAozqAyB+2F7SmCxg7Kq1qLNAms
-	 IuQO4aFsPBVIAyN8LRVKYluM6uOyo/vIDRHmEesvu4ZQtTz1vUMwER5H4fVGfymztbg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FUmba/JX";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3523606A31C;
-	Sun, 29 Nov 2026 19:32:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUmba/JX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795980761;
-	b=ceDuyFS8XdZt71bwWgIaRkjAkQwszoeD94wQ/CPb8abwk7tK9ASmYieIdmeoUgsMyXdN
-	 V+456QLSDDWcUr19jc28DT4cQkUvN/Z9SKTRCclL5oSTyD7QzCGU0DIG+X8BYZz/EXcl3
-	 a16yZHS9GtCwU0vPPwdCeV8RnoMnYbjNWSvygOCgVRIrnjqCZxGQy69bW5fCdxFJBvds7
-	 656ji+ak2JHt9cc8D2YCwAejy4x/GMKLfmiJFwfD5iumGOlT8EE4WxfCXli70s11Tkp/b
-	 djFE0dXEjvda4EDyMMU7XGg4LjqNh5haArnHGBDsTCpX3nzpY5mPIb/VouK184tQO5g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795980761;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=W3E3YhPtXyA+WVhhQic4gejo8FIb4OB77vOdM50Wk2o=;
-	b=Xxna3ixIlm/VjYuFo2Fcw+Wpmjy3gAtB6V26uIaX+c1KUjECn/C2o37Gl0+9XJC//EWe
-	 X8Qo+90axgTqw213yOdGh8TNMslDkispbHXcs+maW16J4pTP8YVtlJulRdNbcpKqVVRpn
-	 wJQB6acQR+6y9/YmsQtDhU2ygVU1K/YKkG+CFrO6wfh3KLXMnhMHN4hVPDq3yDidInoBw
-	 IrCwv3BxoQQmGbCKtkduByIlPaPmSfFq6Z+vgwaCUTOl5t8TJsDMGnDw5kKfza/UcvGLj
-	 T7zuJuGzeAymiIIKz+a0fO89MGXBjlGqxT6WuPhQGs6bDPWee6pLzA2yCNraOq2A9Cw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795982054;
+	b=B6X7z823hvOCQVZ1zmdy1bnbUcPK2bEXmbvZ15ZBhovIF6iDhKYdnB2iygYXQKd/3fUP
+	 Bc7xxKnQc8mV1gP9CCHZwkotkcwh71k3kyEXZOxzx/s343PhwVysdt5c8cybC2vvT9xPq
+	 BaZrqMwyKGJcvTMYUxrB+ya6ncXGrHUNr2MEbA4gUi8wmjimUt3WNDFXrR6mwz99aCluB
+	 WyUklxktFV410ZQ5Akd2zpDaAkJ2VaQiPKHVOdaGM1hTKJEdk1AU0P2vAZEwOMeVDOAg3
+	 CYsQqeA1ewADJVUSljuqT156hkdLpxjbx0q4m9H9ffuSsh+/m7+o8XV5pmkSrHxia0g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795982054;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Ntm5TDBxpW5OJX+NWfbmlz7vOs769k0j+areQHO6ODE=;
+	b=iHvNB0WSc9/bMl5/BtSotVOijX60Ornhg1QfTcFZsbPmG09NyMrw5nVk8Xmy05kOzy1v
+	 mnG0U6BSfBHEvWo2ZoYIxVZa+lH6Pr9IFGagh88cnCETS5BRNCo5clRZ9WVddPUzfkgHo
+	 Xk8Im7emF09SHfeeC7GEe7QAOYVQr9oaKCYRg9ebiZUVAyi9rYXfBJt3luIlsTclm6E69
+	 o2tNjJyALbNwY0TS84hQ9MBj04dANtn7h4pwuXtoo/TVhMF7N0yA8jDuqex6GAjYyBmLB
+	 Ox6kH7CAwnJ5bj2grPqmou0okRZXbBbLjwp0Uu+y5SubL8DzFJCY7/xla8HuWYKdl0w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lUlQubUW;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E69F71F00896;
-	Sun, 29 Nov 2026 19:32:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795980761;
-	bh=W3E3YhPtXyA+WVhhQic4gejo8FIb4OB77vOdM50Wk2o=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=FUmba/JXouNQahV0hYqoBqXbx9Y/Kbo8AwRofyUqiqVY6U/OnzEd1YgNwwdoFUafT
-	 66SCl9VQFP9Xe90bs6aOltYqyQAvui0lZiAwwQsvdSfdwWzKrh5wY1B0O6XbbGoos/
-	 bpk7mFgB46eeh7V25g2/x1pubZqN7n/j2Q5OuJsRqovFf7GABSxy9GGIO2qtLX3sCT
-	 sN61X/IM5uzYF2W5mxB8FTtON92sRIdeWZPq3i5kR1FMb+nA1a0AD+V3NkaIJ6wGk8
-	 u9lyzSBQfaeF9sQlJhKxeedMFnhDQ2j/AS/+MpORyksR8XqAxGein1dFaCACkxOJsW
-	 KqlkUnEtXTeXw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4895E4E577;
-	Sun, 29 Nov 2026 19:32:37 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 19:32:37 +0000
-Subject: [PATCH RFC] media: verisilicon: hevc: Find the reference buffers
- by timestamp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADEF8606A327
+	for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 19:54:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADEF8606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lUlQubUW
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so6123000f8f.2
+        for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 11:54:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795982052; x=1796586852; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ntm5TDBxpW5OJX+NWfbmlz7vOs769k0j+areQHO6ODE=;
+        b=lUlQubUWjXmxVavVOeeUhC65VEQyCDNb0sGgmOaXjrVY6M2ZeKxth28sRTzIU5fPbm
+         FYEW0x0mitMLRNjxW9PG3lkNVnHycBXVT1sSMqm5lHocaYCapA6Hi8bhSQRGNA7i0Xrh
+         I+dURsScQIpAtlIrcs2opmZABRuFVIsOfdkiEke88DTV4tjdRNzp5S65KisIjHC2H9rI
+         lR8DyJd8CjGyBALJSCH4bG75K6Lv1Xw7i06dCYtcQHczE/GrUZ1KE3SN34kB0r/Y7hvx
+         ZXphIH2qciBc1RVYImCLwVntdUoTnbRKLriF5pcG8/RH7PEyTlnavf2PNOgigrPo2nng
+         e2+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795982052; x=1796586852;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ntm5TDBxpW5OJX+NWfbmlz7vOs769k0j+areQHO6ODE=;
+        b=xhx/vv+xDjShZ8F5JgBI63BMHP5obSv5E3vhjZX3ojsqxuPuDPhlfOliJmyutWeXty
+         5LTxmxnIfk75T0Bh2aR304eflC5WPz93cSK/y29cictnOwdLOk1GGbLqvv8/I8nVswMP
+         8m7W8LAbH84mu2s4WXlr7BA0fkMratcHiFvUKSdqvXzSyb7BsRtLafMFQlbXMrIL/28n
+         oJOijrh2TQmRw98xCcM+HeEyW2NprvHck6zeCb1WHccYHrRcGDeSbtAc2UQ4n8LHHUrl
+         z0eMGFLsxhKUO6QX5haUExNrKvOy8G33EiA0caqW0ywvva9vJsufZ8BfVZxNJOzOYq4U
+         KbvA==
+X-Forwarded-Encrypted: i=1; AL+hErE8FW7vxkvKylVKYfYk28b01zH8cqOgZvWYHE585j/QlR7YJmx/tlQ4eKXU/SqVH6oFt65trt63xyWw3g==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8vo44rcwNwcUOz6U/LYfjkQIjfOQbXjcsNaTgFQJV2OJgIbXDa
+	8HeKJ/r1PI1ylBr6f7pBva8M8/17GIieeu9OKgxqU84z7KMXUTs1k8PR
+X-Gm-Gg: AZFdTZcWuCuhByuPzq9azBUJ7R/GRADOLtd1s1M6VkeejOBXv+FpF28zUwK48NskYpR
+	9WdU/NdsxLrmz1fnRod3RO6w15nA9EUExS+AQoMSflmOc4mRiHkI8rpO4jjIWqjnVhq0O7M+D13
+	ceFKVT2/YZKkyoodCHhnEUle91Va0jx568R7OzD2LQqHcdCtRMHW3Y21likikBGaRlH9/jEgwf+
+	7nPWCqBnpaDW99RpTCMgVRnwAlx8+nTLNX4WB+nmS3uEHxLq5cPOyyAuiElNez+oa1alruhMGb5
+	0p/t9lkbTpIuBMJBI9g7W93new3cg51Sb73ytX+VelbD5MSO2D4JXkimbr4yEED3BaoeHBpZE12
+	PT7SLIG9YBM/Ip4aW7g00TQ7t80chHWPeDJ3Oh0O2TadSIHYlRoncsjRTCLDgvp/X/Rv8KepQ6p
+	ZKAGXb+Fv5viPQzDEIcfj4WQDpSpt3x0HE9CWE8h3Z++Vo+wqDpHd9ac+u2h/R7nr1s+fHP1ZeW
+	rYDGUUnaq/XJ5QnzxciwgXlw0uiYXEXJhHppA+Bthl16GRdRBF24vY0CXHV9Kwlq1yq6dvGiuKg
+	X1k0ubZSf3FtpHUBug==
+X-Received: by 2002:a05:6000:27c1:b0:4a5:26ff:13d0 with SMTP id ffacd0b85a97d-4abb0f3b5bdmr39565999f8f.14.1795982051785;
+        Sun, 29 Nov 2026 11:54:11 -0800 (PST)
+Received: from x1 ([2a01:e0a:12fb:32a0:b607:e72c:7e12:89d8])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b2050f1sm58778026f8f.38.2026.11.29.11.54.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 11:54:11 -0800 (PST)
+From: Pierre MORVAN <ryarnyah@gmail.com>
+To: Hans Verkuil <hverkuil@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Pierre MORVAN <ryarnyah@gmail.com>
+Subject: [PATCH v2] gspca: sonixj: Add illuminator control to the webcam 06f8:3008
+Date: Sun, 29 Nov 2026 20:53:15 +0100
+Message-ID: <20261129195340.15142-1-ryarnyah@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,204 +96,36 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-hantro-hevc-ref-ts-v1-1-e0ef7325d3f3@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQqCUBBFf0XuugHnCWZtgz6gbbTI55jTQuPNS
- wLx35tseQ6cs8AkqRiOxYIks5pOowPvCsThPj6EtHNGKEPNHA7kMqeJBpkjJekpG+25rppQlZE
- bhocv9/rZpldczifc/tLe7VNi/u2wrl9Hs/d1ewAAAA==
-X-Change-ID: 20261129-hantro-hevc-ref-ts-71638230c181
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
- Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795980757; l=6454;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=gbhT4T8ndZl23qHsXs6tR5Dz9P1+GvWOxUxgA52GChk=;
- b=7H0LeMrZxORYhk38W+8qnYIIAfpeKaaUlpqag67lCZ1Zi5ZOCfSfE1PWq9WiDpqEk0sKScSlK
- NaL2GmqFSUwDgIzJHxrbJV3TmCEbsm04VSsAL41KBotP3XxYTLcVGJn
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+Add hercules deluxe optical glass illuminator support.
 
-The G2 HEVC decoder keeps a table of CAPTURE buffer addresses keyed
-by POC. Entries that left the DPB stay in the table and still match a
-POC, so a DPB entry can get the address of a buffer that was requeued
-or removed with VIDIOC_REMOVE_BUFS, and the hardware then reads freed
-memory.
-
-Look the references up by their DPB timestamp instead, like the other
-codecs do, and drop the table.
-
-Fixes: cb5dd5a0fa51 ("media: hantro: Introduce G2/HEVC decoder")
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Signed-off-by: Pierre MORVAN <ryarnyah@gmail.com>
 ---
-Found by code reading. The G2 HEVC decoder (i.MX8MQ, i.MX8MM, i.MX8MP)
-can reach this through the DPB controls: an entry whose picture was
-not decoded through the table matches a stale slot. RFC because it is compile-tested only (arm64
-allmodconfig, W=1); I have no i.MX8M board.
+ drivers/media/usb/gspca/sonixj.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Developed with Claude (Anthropic), which wrote the code and the commit messages. I reviewed every change.
----
- .../platform/verisilicon/hantro_g2_hevc_dec.c      |  8 +---
- drivers/media/platform/verisilicon/hantro_hevc.c   | 44 ----------------------
- drivers/media/platform/verisilicon/hantro_hw.h     | 11 ------
- 3 files changed, 1 insertion(+), 62 deletions(-)
-
-diff --git a/drivers/media/platform/verisilicon/hantro_g2_hevc_dec.c b/drivers/media/platform/verisilicon/hantro_g2_hevc_dec.c
-index e7a7c7a42467..c988dd579b2f 100644
---- a/drivers/media/platform/verisilicon/hantro_g2_hevc_dec.c
-+++ b/drivers/media/platform/verisilicon/hantro_g2_hevc_dec.c
-@@ -448,14 +448,11 @@ static int set_ref(struct hantro_ctx *ctx)
- 
- 	set_ref_pic_list(ctx);
- 
--	/* We will only keep the reference pictures that are still used */
--	hantro_hevc_ref_init(ctx);
--
- 	/* Set up addresses of DPB buffers */
- 	dpb_longterm_e = 0;
- 	for (i = 0; i < decode_params->num_active_dpb_entries &&
- 	     i < (V4L2_HEVC_DPB_ENTRIES_NUM_MAX - 1); i++) {
--		luma_addr = hantro_hevc_get_ref_buf(ctx, dpb[i].pic_order_cnt_val);
-+		luma_addr = hantro_get_ref(ctx, dpb[i].timestamp);
- 		if (!luma_addr)
- 			return -ENOMEM;
- 
-@@ -480,9 +477,6 @@ static int set_ref(struct hantro_ctx *ctx)
- 	if (!luma_addr)
- 		return -ENOMEM;
- 
--	if (hantro_hevc_add_ref_buf(ctx, decode_params->pic_order_cnt_val, luma_addr))
--		return -EINVAL;
--
- 	chroma_addr = luma_addr + cr_offset;
- 	mv_addr = luma_addr + mv_offset;
- 	compress_luma_addr = luma_addr + compress_luma_offset;
-diff --git a/drivers/media/platform/verisilicon/hantro_hevc.c b/drivers/media/platform/verisilicon/hantro_hevc.c
-index 83cd12b0ddd6..7a38012cbb32 100644
---- a/drivers/media/platform/verisilicon/hantro_hevc.c
-+++ b/drivers/media/platform/verisilicon/hantro_hevc.c
-@@ -30,48 +30,6 @@ module_param_named(hevc_use_compression, hevc_use_compression, bool, 0644);
- MODULE_PARM_DESC(hevc_use_compression,
- 		 "Use reference frame compression for HEVC");
- 
--void hantro_hevc_ref_init(struct hantro_ctx *ctx)
--{
--	struct hantro_hevc_dec_hw_ctx *hevc_dec = &ctx->hevc_dec;
--
--	hevc_dec->ref_bufs_used = 0;
--}
--
--dma_addr_t hantro_hevc_get_ref_buf(struct hantro_ctx *ctx,
--				   s32 poc)
--{
--	struct hantro_hevc_dec_hw_ctx *hevc_dec = &ctx->hevc_dec;
--	int i;
--
--	/* Find the reference buffer in already known ones */
--	for (i = 0;  i < NUM_REF_PICTURES; i++) {
--		if (hevc_dec->ref_bufs_poc[i] == poc) {
--			hevc_dec->ref_bufs_used |= 1 << i;
--			return hevc_dec->ref_bufs[i].dma;
--		}
--	}
--
--	return 0;
--}
--
--int hantro_hevc_add_ref_buf(struct hantro_ctx *ctx, int poc, dma_addr_t addr)
--{
--	struct hantro_hevc_dec_hw_ctx *hevc_dec = &ctx->hevc_dec;
--	int i;
--
--	/* Add a new reference buffer */
--	for (i = 0; i < NUM_REF_PICTURES; i++) {
--		if (!(hevc_dec->ref_bufs_used & 1 << i)) {
--			hevc_dec->ref_bufs_used |= 1 << i;
--			hevc_dec->ref_bufs_poc[i] = poc;
--			hevc_dec->ref_bufs[i].dma = addr;
--			return 0;
--		}
--	}
--
--	return -EINVAL;
--}
--
- static int tile_buffer_reallocate(struct hantro_ctx *ctx)
- {
- 	struct hantro_dev *vpu = ctx->dev;
-@@ -278,8 +236,6 @@ int hantro_hevc_dec_init(struct hantro_ctx *ctx)
- 
- 	hevc_dec->scaling_lists.size = SCALING_LIST_SIZE;
- 
--	hantro_hevc_ref_init(ctx);
--
- 	hevc_dec->use_compression =
- 		hevc_use_compression & hantro_needs_postproc(ctx, ctx->vpu_dst_fmt);
- 
-diff --git a/drivers/media/platform/verisilicon/hantro_hw.h b/drivers/media/platform/verisilicon/hantro_hw.h
-index 13e573f1f19d..87f0eaf31869 100644
---- a/drivers/media/platform/verisilicon/hantro_hw.h
-+++ b/drivers/media/platform/verisilicon/hantro_hw.h
-@@ -36,8 +36,6 @@
- #define FMT_4K_WIDTH		4096
- #define FMT_4K_HEIGHT		2304
- 
--#define NUM_REF_PICTURES	(V4L2_HEVC_DPB_ENTRIES_NUM_MAX + 1)
--
- #define AV1_MAX_FRAME_BUF_COUNT	(V4L2_AV1_TOTAL_REFS_PER_FRAME + 1)
- 
- #define MAX_POSTPROC_BUFFERS	64
-@@ -145,10 +143,7 @@ struct hantro_hevc_dec_ctrls {
-  * @tile_filter:	Tile vertical filter buffer
-  * @tile_sao:		Tile SAO buffer
-  * @tile_bsd:		Tile BSD control buffer
-- * @ref_bufs:		Internal reference buffers
-  * @scaling_lists:	Scaling lists buffer
-- * @ref_bufs_poc:	Internal reference buffers picture order count
-- * @ref_bufs_used:	Bitfield of used reference buffers
-  * @ctrls:		V4L2 controls attached to a run
-  * @num_tile_cols_allocated: number of allocated tiles
-  * @use_compression:	use reference buffer compression
-@@ -158,10 +153,7 @@ struct hantro_hevc_dec_hw_ctx {
- 	struct hantro_aux_buf tile_filter;
- 	struct hantro_aux_buf tile_sao;
- 	struct hantro_aux_buf tile_bsd;
--	struct hantro_aux_buf ref_bufs[NUM_REF_PICTURES];
- 	struct hantro_aux_buf scaling_lists;
--	s32 ref_bufs_poc[NUM_REF_PICTURES];
--	u32 ref_bufs_used;
- 	struct hantro_hevc_dec_ctrls ctrls;
- 	unsigned int num_tile_cols_allocated;
- 	bool use_compression;
-@@ -454,9 +446,6 @@ int hantro_hevc_dec_init(struct hantro_ctx *ctx);
- void hantro_hevc_dec_exit(struct hantro_ctx *ctx);
- int hantro_g2_hevc_dec_run(struct hantro_ctx *ctx);
- int hantro_hevc_dec_prepare_run(struct hantro_ctx *ctx);
--void hantro_hevc_ref_init(struct hantro_ctx *ctx);
--dma_addr_t hantro_hevc_get_ref_buf(struct hantro_ctx *ctx, s32 poc);
--int hantro_hevc_add_ref_buf(struct hantro_ctx *ctx, int poc, dma_addr_t addr);
- 
- int rockchip_vpu981_av1_dec_init(struct hantro_ctx *ctx);
- void rockchip_vpu981_av1_dec_exit(struct hantro_ctx *ctx);
-
----
-base-commit: fb8b2c10a588f1384b98280b1c32307da9db4747
-change-id: 20261129-hantro-hevc-ref-ts-71638230c181
-
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
-
+diff --git a/drivers/media/usb/gspca/sonixj.c b/drivers/media/usb/gspca/sonixj.c
+index 2e1bd2df8304..83dd99114ab8 100644
+--- a/drivers/media/usb/gspca/sonixj.c
++++ b/drivers/media/usb/gspca/sonixj.c
+@@ -2057,6 +2057,7 @@ static void setillum(struct gspca_dev *gspca_dev)
+ 		reg_w1(gspca_dev, 0x02,				/* gpio */
+ 			sd->illum->val ? 0x64 : 0x60);
+ 		break;
++	case SENSOR_OV7660:
+ 	case SENSOR_MT9V111:
+ 		reg_w1(gspca_dev, 0x02,
+ 			sd->illum->val ? 0x77 : 0x74);
+@@ -2903,7 +2904,7 @@ static const struct usb_device_id device_table[] = {
+ 	{USB_DEVICE(0x0471, 0x0328), BS(SN9C105, MI0360)},
+ 	{USB_DEVICE(0x0471, 0x0330), BS(SN9C105, MI0360)},
+ 	{USB_DEVICE(0x06f8, 0x3004), BS(SN9C105, OV7660)},
+-	{USB_DEVICE(0x06f8, 0x3008), BS(SN9C105, OV7660)},
++	{USB_DEVICE(0x06f8, 0x3008), BSF(SN9C105, OV7660, F_ILLUM)},
+ /*	{USB_DEVICE(0x0c45, 0x603a), BS(SN9C102P, OV7648)}, */
+ 	{USB_DEVICE(0x0c45, 0x6040), BS(SN9C102P, HV7131R)},
+ /*	{USB_DEVICE(0x0c45, 0x607a), BS(SN9C102P, OV7648)}, */
+-- 
+2.53.0
 
