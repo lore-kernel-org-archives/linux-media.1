@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795942164;
-	b=BxDEEvqGLeb91axOLuM2p9i//1dKB7LX2dWcl5b6kS2IrV3MZd7pbN0x8xTX1b8KvSDp
-	 rGzbhgPrcBOuMPs3DBWEBSbrHtEOSWzzZLw2V+Ugd71DVNUQRLh52VBr/7KJp25KZsKf4
-	 0THmFZFezi0q7qy/u+wJaVnaEIPmDA/M6NZt1P3I2Xv2h18qPdbu9Ci9xBHORueiKnuVO
-	 YpmNQdM5db3J/cSXKUCDrjnmF3WgPA0lFBfjxP6PXUUl3v5Ffs7y7uybeX/9ty1FYZlq5
-	 83YEhseBabMaQJ/Ud6anAiFelpMP0HtV/SNY6d9zBYBfoZfO9+m+X/rkIcgad0KIbXQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795942164;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
-	b=sco/CUkbobE+qxalM23fsmQ7tU30/9YnQv13J2w3eb4fFfPUM4vzXKQowohKV9nktVim
-	 0DvIpvGCXrk7uH0wVUcfybGgZkPWEQyt4sdgnZRysHQZgjc/siiEhVSHTjVBSOIcnel8c
-	 pQa17qzT/s7QCdSaF2FxegQVRr91GB6v18ot0pOKDOS+Rx7gbFvy0xLUiAL3cWAWCfuU4
-	 e2WVmWSl9bUwWbWP7a1g9t9fSlofQ7KVPhb4ZkOCaI7WJPz1lx9zxUtKWhMnk/Ok7GdFx
-	 uxBTdqdEevvh0iiSvchDjp56RY7TMrOfu0t+U2hAyC5UHZ5WWtmw53L2CqUGNv+iURg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tomeuvizoso.net;
-	spf=pass smtp.mailfrom=tomeuvizoso.net;
-	dkim=pass header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="Lyd/Cpwh";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.173
-Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.31
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795942787;
+	b=SBHR7KOg8QmLEFLaLkHskHU3J1mmnhfFUAHxYVzCCxBBEgabQPmcMpyDZuPdBXTFZshI
+	 TWdO2lz6Te3+DdxqJHVHXN2t7BUC/PdnegmjTCCV8onxcoUpkOC53ePzqe8y2DgqGk9gU
+	 ST6trp5rdpOLvJG3w08KeKFM8PqGwSv4FeLve8AXGsxt9fG9RU9jxYb7rvq7BQQJZ1j1y
+	 QBoj4PZE2W5Ckc8TglejKL694THXkMc/TX6Qt2M/Zm6r2/rqJVPGdDcNoaV14RSR+BV0G
+	 PYHuI1VNVp9EXHTN/EDq+u5vUrzkTr1/NEl+ir652j9/EKsfE5+j8/lGHBBs8zZ0UmQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795942787;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3cHP/7LVF/nQ1jyRZjeIFdUnNB0yzsr9KX+xux9k52c=;
+	b=C+xoN5sOb4l5OSxH6I1gu66F749Z8qVYbCimU3ELxkMp9VYzmd4n0O/zxttB9qA8L9QQ
+	 A7ofhe/b+QQRwo4Ad9WIZfhhbQcyfD7st+PKls5Scy+SxPgu3hYVsExBaTmTCjjVkv5RW
+	 Elh4XhgcJC7VA6LNTmolGr9PNBahVktBPruK/bghegmSB4SCZSObNHzR6ADeGMfqRM9MQ
+	 pqxnNTwbPhBLxfGrvgKOvJ/iPVbUc8yA75QF8+EbPnsXlkh9/9mtClsF+ssbYgJbTw440
+	 AqT5YB0drk+WFESvj9Jueu590lQlwC7F65gS2OKOQ/fz9/l5FR6OfP5iOGt8PoNrEBg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=pm.me;
+	spf=pass smtp.mailfrom=pm.me;
+	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=l6ebaC7M;
+	arc=none smtp.remote-ip=79.135.106.31
+Received: from mail-10631.protonmail.ch (mail-10631.protonmail.ch [79.135.106.31])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0DD606A327
-	for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 08:49:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA0DD606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tomeuvizoso.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tomeuvizoso.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C4CB606A323;
+	Sun, 29 Nov 2026 08:59:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C4CB606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Lyd/Cpwh
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-9497a167a6aso1214830385a.1
-        for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 00:49:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795942162; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mejCeFcreO8GxPcqembITxYOh051XtZ1t6MTXZ/2C4XvXzWUNUUd2lz/JxPaZXWn5T
-         eIc4SU2XAhRlFzgMdEnxhyRRZdySBzgH1dzxfMzlOV1LBD3YfPigRFKepPtm9hJNv3vV
-         Wxu6CvL2ZhyzF96U/8XAmW3t10r+Tkq9liaonwm4nVtW7gjCzMgJneqENbYDtc5TKiSt
-         K6MGO24AChfA8+M2eE9Ai95u4BcGPShFRBhIILrsk81+zOlgLmbltPpyadybSKSIUPXz
-         BacmKN2k5XY0nVJtC7xGxBpNhSmfp6FyvSwk7Olx0BuSNo6BS9MsdSYoOpPCPxqBeg2t
-         VXWA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
-        fh=GT8lxyqSxDSV8gjDXeFhBFFGTlBxLUGFWquvQVQJrbY=;
-        b=IR5IrqALFNvjLkRid7Oh2x8polS5WhbG+UOMHH12s41ujJE5gSAO7aKgHyOGJYUpbn
-         3ClvyC04hAzFstPPBvIOwbAv8ndbb/UezHjz1sewMhmd+q8lnt8s6O0dC9MMK/sY+Y6P
-         Sm+7O/VNL0CXnCoryQPt9bgTKPerTlHIAgobrplzlp+MOCnRrprOwgVhHBFV9D3/9L2n
-         +ycIEWaQzrZ5a5ndKWpkJmkTTzSwK6kcAUPX3fJlz96bKI9BG+FILPzfwlkvR6b6KHK6
-         OUp8+T+WQC0wfI5qmqe7CkjBublrOxkRDr5xifERm8B4YR0GiGvdSRPfYxrD3XjIttQL
-         KS/w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795942162; x=1796546962; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
-        b=Lyd/CpwhziaZqroXW4mHNbNKcri2pR3UEOLTUdH/hTeWW9m90ATVAiYVX+K2s7ziTb
-         Dik+Y/M4yWBhHXZquvGyN9S8iuukn6SR8au+PSspd09Neqvys4Y5ixgpDSIrfGibwFpv
-         xWCTToPGKjFJBVq1fg9A4O37Bz338U1txqqBjaXT/auzra2VcbeEV5EH3dYlAENCQRpu
-         O2d3l9gwj864TOZUiJTnD6rUdTLjQbfr/mkOqrxpPJgKWgKELiwCr04pic9r+b19HXbT
-         vP/DKwcRm1q+4a/bjIUhOMy9ZD+lCllu+pXRGrEAzMS94EJsIWwWsT7OWKS/6s570FTy
-         wKug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795942162; x=1796546962;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
-        b=FBdTocX5CauPbSwysfcWhEHfylC3KPpMRG62bZyztCN+P+vzpa9/6/QhY3MfksO/fT
-         v18m5sOAUcXNXVPAHaSSypmH3WRzEpDsFNDSXeNo8mSbHTyKhlE6TEnQPopXBc9aZBCt
-         87WYiw/af7RQXuu2X94sxM3YJftW2IxBtNS2EUMfmIauP1GBEbmBRXUwH+143SF+idil
-         INRKPtjjnnSnX2YTvSsO/OxhiaqDPUOXgEY54Gs5jePd431fQLKikfXNcgPiZw2EjWdt
-         Q/UbV7YdsU0CkJCzyRBiGFfeOn9lHCygTkrYXz8WusIGN6iNHbg6qYgRRbIy7XoaHWDw
-         2mYw==
-X-Forwarded-Encrypted: i=1; AL+hErHl8+LS0ipGtlBtUwRd0hybM+UnloFmYToT3F/Nkm0FuLWGNxlgVNd1OQPMxtVJaKsM0hxZjZSgUVq8Cw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+P+YQig0xhFTpzDjwCuCxtDqTizkFGAADnPzd07RgMj7fvr5rD
-	59Gvt2+nRoiwjCEJQMj+fKR3Y209SeTWI2G1vt8aXjKBRSevyut2NadkjGOJHbKdo2UtfFrVazv
-	vktUxmaRHzcP2qLPTO7+w4NbV5m68gGvXjPoDKobtog==
-X-Gm-Gg: AZFdTZd2ThK5EesMKmpaMrADtgA99DgLYEyUPdVLwrmLUqzK/NByt/wNO4TYR1IYqev
-	SYgWBKINTAWVSVBixPZJM1LTBU/TUMpp+xgZFctrXcXaI4r7qM7y1TbVlNFSLjm2nE0ANJFpFoa
-	2G/Xb0DruewIcj4bBvSsT+HgK/pGCXxSsSOFwooz2HKJnVuh2fdvHR/wRRIxvCwkO1w5fSSk6au
-	NnTjxsm+pBg0aPCtfVklj61I2gF9lMjsMT43aG4Qmz/nEzQwvDsavPTixBigg9qCBEA5p9DiBzm
-	MSU3jMiLGwBZzPkHYOdscNNH9rEWMwJjThkpouGQUswq77ppHRkUe6if+tJfrOaROnsaEV0phXi
-	GfewsTEugwuFjqBM2bgWYSBqEPCfqShm4L5u9T0Yda8lHxcj26sE6jYLfoo2OIoudcfPK4mIMem
-	VWOqHi5Fl2IYszg9j2NuI=
-X-Received: by 2002:a05:620a:29c8:b0:93f:2bca:2cf0 with SMTP id
- af79cd13be357-949baa09d3cmr5138971285a.35.1795942161665; Sun, 29 Nov 2026
- 00:49:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=l6ebaC7M
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
+	s=protonmail3; t=1795942783; x=1796201983;
+	bh=3cHP/7LVF/nQ1jyRZjeIFdUnNB0yzsr9KX+xux9k52c=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=l6ebaC7MDNssSObcFnXIHvtUZV0fop/lVUD4F/61Mp34IddekDl6mW7BpLcihBC29
+	 NJlPHv3x+AkzuYF6y2z/hnMGKtNyHCppP5QzOFbhKS8go0nmz1+VNz+khi37dl1HhQ
+	 8BGbzJQL6fZFNZdMLDWmx/vmHqd7ByxsFKiOkQhJ84PB8nUWs9DoBHt1Eie0/FhPFU
+	 WW1b4EzM7TPZdawVXp3avhEWHw/OVFmm9kn2Q5oQzrPb/cJ2dB7pAPI+cfM3UCxEAH
+	 by2xW86ZLITsHZsGnhC0JkU9lm0/itb3ycMVSemd2FF7mp3qvw2UeaLEPUt3NIt+4t
+	 cZBBnTGzgzClg==
+Date: Sun, 29 Nov 2026 08:59:37 +0000
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Hans de Goede <hansg@kernel.org>
+From: Sergey Lebedev <lsa.uz@pm.me>
+Cc: Daniel Scally <dan.scally@ideasonboard.com>, Jakob Berg Jespersen <dev@berg.pm>, George Neacsu <geocausa@gmail.com>, Bryan O'Donoghue <bod@kernel.org>, German Pablo Lindo <germanpapulindez@gmail.com>, Simon Kruse <simon0x+git@proton.me>, Emfox Zhou <emfox@debian.org>, Haipeng Lin <jimmie.lin@gmail.com>, linux-media@vger.kernel.org, platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v5] media: i2c: ov13858: add regulator, clock and reset GPIO handling
+Message-ID: <20261129085927.55133-1-lsa.uz@pm.me>
+Feedback-ID: 113843758:user:proton
+X-Pm-Message-ID: 4d1310f5bf4ac3caa3c9d8629cc23f54a5dcb5f5
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -105,96 +61,292 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261023-thames-v3-0-3ab40aa17157@tomeuvizoso.net>
- <20261023-thames-v3-2-3ab40aa17157@tomeuvizoso.net> <20261026-illegal-gifted-rooster-047a1a@quoll>
-In-Reply-To: <20261026-illegal-gifted-rooster-047a1a@quoll>
-From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Date: Sun, 29 Nov 2026 09:49:10 +0100
-X-Gm-Features: Aa3M54p7GJ5Ss2cjXAcaMR3h4-G0ruol84bIbd8RXtmKmjpssIV0-_V6Q9_Kr50
-Message-ID: <CAPsqS2Q=ykF35p-W0QQQYKqt6VoZYtux2QEZU78Ys7gb-1iEbg@mail.gmail.com>
-Subject: Re: [PATCH v3 02/16] dt-bindings: remoteproc: k3-dsp: Allow a second sub-mailbox
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Tomeu Vizoso <tomeu.vizoso@gmail.com>, Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, 
-	Randolph Sapp <rs@ti.com>, Jonathan Humphreys <j-humphreys@ti.com>, Andrei Aldea <a-aldea@ti.com>, 
-	Chirag Shilwant <c-shilwant@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, Beleswar Padhi <b-padhi@ti.com>, 
-	Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Sumit Semwal <sumit.semwal@linaro.org>, =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
-	Robert Nelson <robertcnelson@gmail.com>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	Jani Nikula <jani.nikula@linux.intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>, 
-	Markus Elfring <Markus.Elfring@web.de>, Bjorn Andersson <andersson@kernel.org>, 
-	Mathieu Poirier <mathieu.poirier@linaro.org>, Suman Anna <s-anna@ti.com>, Kees Cook <kees@kernel.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, linux-arm-kernel@lists.infradead.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org, 
-	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
-	linux-remoteproc@vger.kernel.org, linux-hardening@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Oct 26, 2026 at 8:49=E2=80=AFAM Krzysztof Kozlowski <krzk@kernel.or=
-g> wrote:
->
-> On Fri, Oct 23, 2026 at 08:39:27AM +0200, Tomeu Vizoso wrote:
-> > Allow specifying a second sub-mailbox that could be used by the firmwar=
-e
-> > in addition to the first one, which is taken by remoteproc.
-> >
-> > This is required by firmware that doesn't use rpmsg for their
-> > communication with the Linux kernel.
-> >
-> > Assisted-by: LLM
->
-> Drop
->
-> > Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
->
-> DCO mismatch.
->
-> >
-> > ---
-> >
-> > v3:
-> > - Initial version
-> > ---
-> >  .../devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml        | 10 ++=
-++++----
-> >  1 file changed, 6 insertions(+), 4 deletions(-)
-> >
-> > diff --git a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rpr=
-oc.yaml b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
-> > index 278b88b7f906..d6319c8e96f8 100644
-> > --- a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
-> > +++ b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
-> > @@ -51,10 +51,12 @@ properties:
-> >
-> >    mboxes:
-> >      description: |
-> > -      OMAP Mailbox specifier denoting the sub-mailbox, to be used for
-> > -      communication with the remote processor. This property should ma=
-tch
-> > -      with the sub-mailbox node used in the firmware image.
-> > -    maxItems: 1
-> > +      OMAP Mailbox specifiers denoting the sub-mailboxes allotted to
-> > +      communication with the remote processor. The first is the one th=
-e
-> > +      remoteproc core uses and should match the sub-mailbox node used =
-in the
-> > +      firmware image. The second is optional.
->
-> Instead list the items with description and minItems: 1. Don't repeat
-> constraints in free form text.
+The driver assumes the sensor is already powered when probe() reads its
+chip ID. That holds where the rails and clock are ACPI power resources,
+but not where an INT3472 companion device registers them as regulators, a
+clock and a reset GPIO for the sensor driver to consume, which this
+driver does not do.
 
-All feedback taken in v4, thanks.
+Request the three supplies and the reset GPIO, and sequence them along
+with the clock the driver already looks up, in runtime PM callbacks.
 
-Tomeu
+Tested-by: German Pablo Lindo <germanpapulindez@gmail.com>
+Tested-by: Simon Kruse <simon0x+git@proton.me>
+Tested-by: Emfox Zhou <emfox@debian.org>
+Tested-by: Haipeng Lin <jimmie.lin@gmail.com> # Surface Pro 11 (LCD 5G)
+Signed-off-by: Sergey Lebedev <lsa.uz@pm.me>
+---
+Changes in v5:
+- Assisted-by dropped, as offered in the v4 thread; see the note on tool
+  use below. The code is v4's, rebased on media-committers next, with
+  the same patch-id.
+- Emfox Zhou's and Haipeng Lin's Tested-by from the v4 thread: a Surface
+  Pro 8 (Tiger Lake, IPU6) and a Surface Pro 11 with Snapdragon, where
+  George Neacsu's device tree series supplies the rails, clock and reset.
+- the int3472 and ipu-bridge pieces this needs are in v7.4-rc1 now; the
+  note below says so.
+Link to v4: https://patch.msgid.link/20261016210246.58562-1-lsa.uz@pm.me
 
-> > +    minItems: 1
->
-> Best regards,
-> Krzysztof
->
+George's series builds on this patch. Its prerequisite-patch-id names
+v4, which v5 matches:
+https://lore.kernel.org/all/20261018-ov13858-x1e-v2-0-cd35434cfcfe@gmail.co=
+m/
+
+Changes in v4:
+- runtime PM ops only, without the system sleep handlers that
+  DEFINE_RUNTIME_DEV_PM_OPS() adds, as camera-sensor.rst asks. With them, a
+  system suspend tried during a stream powered the sensor off before the
+  IPU6 ISYS refused the suspend, and the stream stalled; now it goes on.
+- German's and Simon's Tested-by from v3 kept: the change touches only
+  system sleep, which neither reported testing. Simon's was not threaded
+  under v3:
+  https://lore.kernel.org/all/20261010142353.23707-1-simon0x+git@proton.me/
+Link to v3: https://patch.msgid.link/20260831130312.26296-1-lsa.uz@pm.me
+
+Changes in v3, from Sakari Ailus's review of v2:
+- wrapped the one line over 80 columns
+- dropped an unrelated hunk in ov13858_id_table. It was not deliberate: v2 =
+was
+  regenerated against mainline from a tree based on a distribution kernel, =
+and
+  that difference came along with it.
+Link to v2: https://patch.msgid.link/20260831124352.86935-1-lsa.uz@pm.me
+
+Changes in v2, from the review of v1:
+- commit message cut down; the detail below
+- dropped the comment on the supply names; it is a KAPI with int3472
+- ARRAY_SIZE() directly instead of a local macro
+- fsleep() instead of usleep_range()
+- one function each for power on and off, used as the PM callbacks directly=
+,
+  instead of a pair of wrappers
+- removed the now-useless dev_err() in the probe error path
+- i declared inside its loop
+Link to v1: https://patch.msgid.link/20260831100404.40463-1-lsa.uz@pm.me
+
+Without the patch the first I2C transaction fails:
+
+  ov13858 i2c-OVTID858:00: failed to find sensor: -5
+
+The power sequence follows ov02c10: supplies, then clock, then release rese=
+t,
+and the reverse on the way down.
+
+Measured on a Microsoft Surface Pro 11 for Business (Intel Lunar Lake, IPU7=
+),
+with the parts isolated one at a time:
+
+  supplies enabled, clock enabled   sensor identifies, driver binds
+  supplies enabled, clock left off  -EIO
+  supplies left off, clock enabled  -EIO
+
+so both are needed; a longer settling delay alone is not enough. Verified
+across five module unload/load cycles with no probe failure, and again afte=
+r
+this rework, with the sensor streaming each time.
+
+On that machine the dvdd rail is an INT3472 GPIO of type 0x08. Since
+v7.4-rc1 int3472 registers it as a regulator, commit 34e31390a3b9
+("platform/x86: int3472: support the POWER1 GPIO type"), and ipu-bridge has
+the OVTID858 entry the camera also needs.
+
+The same sensor on the Surface Pro 10 was made to work downstream by forcin=
+g
+the regulators on for the driver's lifetime, which the people who did it
+called too broad for upstream. Runtime PM keeps them off while the sensor i=
+s
+idle instead.
+Link: https://github.com/linux-surface/linux-surface/issues/2153
+
+dovdd is not described on this machine, nor on the Surface Pro 8 and 9 it
+was tested on, and resolves to a dummy regulator. It is listed because it i=
+s
+one of the three supplies these sensors normally take.
+
+Tool use, per Documentation/process/generated-content.rst (Assisted-by
+tags in commits were dropped in 7.4-rc1):
+
+* My contributions to this series were prepared with Claude Code
+  (claude-opus-5-5); work by others in it is their own.
+* This replaces any Assisted-by tags in earlier versions.
+
+ drivers/media/i2c/ov13858.c | 91 +++++++++++++++++++++++++++++++++++--
+ 1 file changed, 88 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/media/i2c/ov13858.c b/drivers/media/i2c/ov13858.c
+index c086d529253..86e226726ba 100644
+--- a/drivers/media/i2c/ov13858.c
++++ b/drivers/media/i2c/ov13858.c
+@@ -3,9 +3,12 @@
+=20
+ #include <linux/acpi.h>
+ #include <linux/clk.h>
++#include <linux/delay.h>
++#include <linux/gpio/consumer.h>
+ #include <linux/i2c.h>
+ #include <linux/module.h>
+ #include <linux/pm_runtime.h>
++#include <linux/regulator/consumer.h>
+ #include <media/v4l2-ctrls.h>
+ #include <media/v4l2-device.h>
+ #include <media/v4l2-event.h>
+@@ -1034,9 +1037,17 @@ static const struct ov13858_mode supported_modes[] =
+=3D {
+ =09}
+ };
+=20
++static const char * const ov13858_supply_names[] =3D {
++=09"dovdd",=09/* Digital I/O power */
++=09"avdd",=09=09/* Analog power */
++=09"dvdd",=09=09/* Digital core power */
++};
++
+ struct ov13858 {
+ =09struct device *dev;
+ =09struct clk *clk;
++=09struct regulator_bulk_data supplies[ARRAY_SIZE(ov13858_supply_names)];
++=09struct gpio_desc *reset_gpio;
+=20
+ =09struct v4l2_subdev sd;
+ =09struct media_pad pad;
+@@ -1706,6 +1717,54 @@ static void ov13858_free_controls(struct ov13858 *ov=
+13858)
+ =09mutex_destroy(&ov13858->mutex);
+ }
+=20
++static int ov13858_power_on(struct device *dev)
++{
++=09struct v4l2_subdev *sd =3D dev_get_drvdata(dev);
++=09struct ov13858 *ov13858 =3D to_ov13858(sd);
++=09int ret;
++
++=09ret =3D regulator_bulk_enable(ARRAY_SIZE(ov13858_supply_names),
++=09=09=09=09    ov13858->supplies);
++=09if (ret) {
++=09=09dev_err(ov13858->dev, "failed to enable regulators: %d\n", ret);
++=09=09return ret;
++=09}
++
++=09ret =3D clk_prepare_enable(ov13858->clk);
++=09if (ret) {
++=09=09dev_err(ov13858->dev, "failed to enable clock: %d\n", ret);
++=09=09regulator_bulk_disable(ARRAY_SIZE(ov13858_supply_names), ov13858->su=
+pplies);
++=09=09return ret;
++=09}
++
++=09if (ov13858->reset_gpio) {
++=09=09/* Hold reset for at least 1 ms on a back to back off-on */
++=09=09fsleep(1000);
++=09=09gpiod_set_value_cansleep(ov13858->reset_gpio, 0);
++=09}
++
++=09/* t4: 8192 XVCLK cycles after reset is released, before the first I2C =
+*/
++=09fsleep(5000);
++
++=09return 0;
++}
++
++static int ov13858_power_off(struct device *dev)
++{
++=09struct v4l2_subdev *sd =3D dev_get_drvdata(dev);
++=09struct ov13858 *ov13858 =3D to_ov13858(sd);
++
++=09gpiod_set_value_cansleep(ov13858->reset_gpio, 1);
++=09regulator_bulk_disable(ARRAY_SIZE(ov13858_supply_names), ov13858->suppl=
+ies);
++=09clk_disable_unprepare(ov13858->clk);
++
++=09return 0;
++}
++
++static const struct dev_pm_ops ov13858_pm_ops =3D {
++=09RUNTIME_PM_OPS(ov13858_power_off, ov13858_power_on, NULL)
++};
++
+ static int ov13858_probe(struct i2c_client *client)
+ {
+ =09struct ov13858 *ov13858;
+@@ -1729,14 +1788,34 @@ static int ov13858_probe(struct i2c_client *client)
+ =09=09=09=09     "external clock %lu is not supported\n",
+ =09=09=09=09     freq);
+=20
++=09for (unsigned int i =3D 0; i < ARRAY_SIZE(ov13858_supply_names); i++)
++=09=09ov13858->supplies[i].supply =3D ov13858_supply_names[i];
++
++=09ret =3D devm_regulator_bulk_get(ov13858->dev, ARRAY_SIZE(ov13858_supply=
+_names),
++=09=09=09=09      ov13858->supplies);
++=09if (ret)
++=09=09return dev_err_probe(ov13858->dev, ret,
++=09=09=09=09     "failed to get regulators\n");
++
++=09ov13858->reset_gpio =3D devm_gpiod_get_optional(ov13858->dev, "reset",
++=09=09=09=09=09=09      GPIOD_OUT_HIGH);
++=09if (IS_ERR(ov13858->reset_gpio))
++=09=09return dev_err_probe(ov13858->dev,
++=09=09=09=09     PTR_ERR(ov13858->reset_gpio),
++=09=09=09=09     "failed to get reset GPIO\n");
++
+ =09/* Initialize subdev */
+ =09v4l2_i2c_subdev_init(&ov13858->sd, client, &ov13858_subdev_ops);
+=20
++=09ret =3D ov13858_power_on(ov13858->dev);
++=09if (ret)
++=09=09return ret;
++
+ =09/* Check module identity */
+ =09ret =3D ov13858_identify_module(ov13858);
+ =09if (ret) {
+ =09=09dev_err(ov13858->dev, "failed to find sensor: %d\n", ret);
+-=09=09return ret;
++=09=09goto error_power_off;
+ =09}
+=20
+ =09/* Set default mode to max resolution */
+@@ -1744,7 +1823,7 @@ static int ov13858_probe(struct i2c_client *client)
+=20
+ =09ret =3D ov13858_init_controls(ov13858);
+ =09if (ret)
+-=09=09return ret;
++=09=09goto error_power_off;
+=20
+ =09/* Initialize subdev */
+ =09ov13858->sd.internal_ops =3D &ov13858_internal_ops;
+@@ -1780,7 +1859,9 @@ static int ov13858_probe(struct i2c_client *client)
+=20
+ error_handler_free:
+ =09ov13858_free_controls(ov13858);
+-=09dev_err(ov13858->dev, "%s failed:%d\n", __func__, ret);
++
++error_power_off:
++=09ov13858_power_off(ov13858->dev);
+=20
+ =09return ret;
+ }
+@@ -1795,6 +1876,9 @@ static void ov13858_remove(struct i2c_client *client)
+ =09ov13858_free_controls(ov13858);
+=20
+ =09pm_runtime_disable(ov13858->dev);
++=09if (!pm_runtime_status_suspended(ov13858->dev))
++=09=09ov13858_power_off(ov13858->dev);
++=09pm_runtime_set_suspended(ov13858->dev);
+ }
+=20
+ static const struct i2c_device_id ov13858_id_table[] =3D {
+@@ -1817,6 +1901,7 @@ static struct i2c_driver ov13858_i2c_driver =3D {
+ =09.driver =3D {
+ =09=09.name =3D "ov13858",
+ =09=09.acpi_match_table =3D ACPI_PTR(ov13858_acpi_ids),
++=09=09.pm =3D pm_ptr(&ov13858_pm_ops),
+ =09},
+ =09.probe =3D ov13858_probe,
+ =09.remove =3D ov13858_remove,
+--=20
+2.54.0
+
+
