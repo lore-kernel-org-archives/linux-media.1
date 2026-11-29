@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795952219;
-	b=19xGJyrPSraTBwi1qa4LvtfX58wVG/oI+a+zNPJTqj6AUDkqbz4T/JGCDGp2CL7yn1G+
-	 UQWH5YnTccYv+/viT0SoS3NENYru3ow2qA0gdHya04PWfMFd7Q9qdsX5s8Jhop9ypMWkd
-	 MuBlfxqdl1fdTgJOf9PBCvVSwd+NMPGDUnVzjKfGxYWf6SbEHUObpse0uw6lkAG5Xl9Rk
-	 okL4cEn5opY5xPNZfyPRQnVUHl1V18+uasjcTefi9dUh4tXl5OWcHINpq/3BB5qAjS2vd
-	 +swgc3Ilm32C3pVL2KQooIZWzStkxPhOQSu7w9I5EHFZgzui9ke32XA1jgPZPL6zIPA==
+	t=1795952221;
+	b=H/dzUWaAi7pkv9aZEW4R5PlZNJ/mpyX//y38fEK3gh1j2MgdP2fyFqWWXy1SS7Y8RG7F
+	 Lcnxm7J+4/hXi9Ur1DnRA1898nJ9QlRfhs/dCWS5dD228f1598x1SeVdUAHVO8Qaau925
+	 o43S7/8KN0Ez+oY6pkJbhP6GdH2C/GsDbG9qnysD5J1adl5FPjreUf0dgS22zJAoYmYzy
+	 5EEBkYBsj6fDFhvV5WuI/ksrry9h0xNMMjtQZ27NH7okc6CTebf1iPbz3xMuEz1KJxKtx
+	 u3IPErMZ6HJumBIIeqg/kgc1yxveKAPZiJLql2aAy3C+z38sDwMEW4Hi3U9yrrUuFmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795952219;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795952221;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=Up52CMH6/hGgI+D6aYI89f0C8Pa2k+oiKGw23/udMKg=;
-	b=KyIdjHcHRbO7s/SkJIXRmOQu+MbKZJSbWgkCwwAs2a+yW3zS3kZ+LjoDwbzIWukR1+VS
-	 GFh4Fa7OYbrBO/qv8hGUm1wV9wWjq65haAgtlbAqrC3IrPFjBV8g8iiHGDEyya0Fv4LI9
-	 9kUqnnO1oFqFNiBNheAKb6oCWghQi30F9dWP/qCeb4RaKnOgGNq4couhKI4wfYEPjTAKH
-	 L3Fy5HxhA/UWI7EwuoLuTmOkLG49hvYNEzfacU8eT8+C0GP2OlrhYya/NiBJGdQKGyBor
-	 FlTY/695NCQoOgMkIhRZroar5NmRhZ926U59wP7TcwUvYmPRsw9MRsmov4mGk/pU7BQ==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=IPxhcaAoHLOv2Tw0ZjYVkprTnSL5JjqTI8pXQQM267o=;
+	b=uafCukEARTOrwjCl09fo3NUwxJLBEVgaSB/f1P/qbE9ya4Ifwzp2OL+MFZEc2AAu8/xz
+	 /DhMXuXrqKLILbH4FF637t83tRW2l79Ciz7iMPY8BdjTppjLZm9l+DXqNFRHa5Hi652qf
+	 NuaQDFa/XtZZSN9IKmZFj2uH3tm6WU/99W9RQbxVU+gm2RXTg4cVMKmqG5mFAmuA91mCt
+	 4Z+0e36Idm2v/qBhZLiuHNd16NQFG+AFJG+MSE9LPhPiNX2+YPmuJNaNMXKY2561cu66o
+	 b7uXBlXI/Q2C9B+dmAslOCPuMiYTTh7Kwuk/jYoPeKcNrrCDmu0YECNpNcAL/ZaMgmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=tomeuvizoso.net;
 	spf=pass smtp.mailfrom=tomeuvizoso.net;
-	dkim=pass header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fXLpfC97;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cS3GBw0f;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C293606A32A
-	for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 11:36:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C293606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4927606A33A
+	for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 11:37:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4927606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tomeuvizoso.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tomeuvizoso.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fXLpfC97
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a2f4ca0dcfso5425954f8f.1
-        for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 03:36:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cS3GBw0f
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-48e47347279so5762258f8f.1
+        for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 03:37:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795952217; x=1796557017; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Up52CMH6/hGgI+D6aYI89f0C8Pa2k+oiKGw23/udMKg=;
-        b=fXLpfC970DePXEO06nFGovrSi9B1XmrHKiZxCMuHxScR+4ji3t/8AfZDi65UH9FDtj
-         Sasnv1SgduyP0U5zOcMotVtgqBOegnEhk2LmuIw7UIvZSyvS0KVpmANRtXVQK3kcssnl
-         /u6btSul0o8XrvyrY4LI8eLxUReYuhFTQ8c5INaJxyah4Ph9msAPq+OocDzKV60DiHyN
-         KloHdGzrVZzQORm+n6QE6SYLkx6oi4+c9IelApIqkRyeW/0zVm3BXDwIEbg1pVG3Zg+P
-         ZzOdtqj4XoEqlKCDpRGWunZxiZkGGqDXWHwyas4rlUK52PRWRrnRjj0lz11gU14acTXF
-         noaw==
+        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795952219; x=1796557019; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IPxhcaAoHLOv2Tw0ZjYVkprTnSL5JjqTI8pXQQM267o=;
+        b=cS3GBw0fypg2UMxtiMDBFyWqRvpO/EH08GEi/kL7F2NTPmkDOd0T56ZMengB1NWUX7
+         gxy0yakPlHUYMJlWDEtiLVNovnI9ZG4H/72TaV9n71ROZKvZYtly6nII02EU0AWca3SJ
+         Q3BkmH2ih02997VSQkpZz7ipzaR17fIOKITdtaOyPC4TsTJRjnLow9RScRI/W//Jw1xE
+         tBCmTPVwWje26nHnuWbVqcpomYKWDwZvLKvtwPkonYKJQn79KvqvJf3FTxmiEo+PNeGY
+         A2DhWgDL+ZSOi7MQMWxvOVTVK3G5I0PIVhsOaZUDgnVNcwSXvWJGI6V7EBvFbK7acLed
+         TLCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795952217; x=1796557017;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Up52CMH6/hGgI+D6aYI89f0C8Pa2k+oiKGw23/udMKg=;
-        b=Izl2lih17mab+D+mhU7Y+yQcm/lfdHFKd0qK3zkVIECkZUCZjK1+LfmcvJvEijv2Es
-         jzdwB+l2wRruL9urO72Ru179kIDPMwHJHtH1pbOYCgXvr8nZdHxDglmbCn4yrZWCg2i9
-         UD7lFQVHuOqnGd2BT+AWlE8eU4eSrlClBd4aVhropdQBdsITGipn2KU+OU8oCgU3c5lR
-         pZyLxCdsUNZ+k2BJgqiMm+Jq45HMJqJleOPRoGHo/5nOo6dBb1HwvdOJ8vt47GkCqZ6P
-         xzD5VlseOINdEyxu/Mk6rvgl68Jn1Rr5oQHLQFDDUx+qTdtDbz64TO4O10ppHrnn2TpB
-         O6wA==
-X-Forwarded-Encrypted: i=1; AL+hErElp6Kjku4JHsvuKUoeH4RbAmzxAhVSVLahD1y3MyrDXPs9MMtbDLI6LMROQxNHfl9T6ODpHp7lsGufAg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8T65x8DtTc4rtB5qiJNf8vUdUKNiU6qGiZOVx6cM++WAZDZQ9z
-	YwC2+3KSP/dQZorFVs1WlrfxxFdLDJeWIfBwZAkX5+HR9fb7zji/eAbsKZ7ILPvETOg=
-X-Gm-Gg: AZFdTZfZaay7RHrec2WmYObnA9QRh89GoRuyZ7eb39t9/4IVQodncBcdr79LC9UjasP
-	tMmLeDXaFHZA3TkccFzoLhjU2hG/aBCCW4kyIaVCagODDDs5+Mkir6aga39vsRhgzElxuNOlB4m
-	iaUJvdk73PN39CPKaoZ3Y0GNWKiZ5p7tniizQLYz2f/dojD4Ru+T1e6YW7xD9S776IPFl0p5jFi
-	O3xEeIwtYfTZNtZ1YwMfJo+81krAbZzFUCahOjX2rYKlC6ebcXAkVzRyWmxBa/sGSsLpI4NpB7z
-	Gsi6FpNXfmh/mDF7pRHOwtSyGeIFeDcHRuo9pQTUBRiiAY/QI6bAxNGsip7nrfHT+gQluWqtaMX
-	+9T4pku674951bm9Wh3JYdeqlMHzLejFfHi3xlM/5CvJ+VOiIus9CHtmf1q7Yl+6+0YC3XaIZdo
-	frdAKZKa+G7IiVioQDDR1Nd4MYwE0BtPZ/SbdAgEYjl6CWAjNukB3gb342juIo094mYoHXnx2TZ
-	3H++U+hFcZWIHE59A8Fh+/Dh4gb4MqkCDL6f0MhtplH8IYx57xrxcEJ0wxi6u5yixC/ePWDS5Bc
-	125DfgJCflKIJhzosR/5KNNS5uu/XF1GPh5uJwCUkMBBzxZdIICKC232WDe5T4dU39IDHMm79x5
-	jyCz3pKYW8CF8UOW4VOYCIgsdUpl88TQpCBR82cxivOWJNK7cyQ==
-X-Received: by 2002:a05:600c:1d8c:b0:4bb:5345:606b with SMTP id 5b1f17b1804b1-4bb8882358dmr599751225e9.31.1795952216666;
-        Sun, 29 Nov 2026 03:36:56 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795952219; x=1796557019;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IPxhcaAoHLOv2Tw0ZjYVkprTnSL5JjqTI8pXQQM267o=;
+        b=D9YoS0wKjrBxhr1wkyVxlCYTzbDYzqbe0O01ZDGmiHyASB/1OaAcR6kmJ9jMeIBCAF
+         gswFT99AaQ+H4k5AfC+uavNG0kf4+Lo5umfClXFFEvkFMW10OTTp17w9u5OImEHLq0/d
+         S3Ndf3j2jT1imrhsk2iv3SRW5PPFse3/6VuXiAk7uUv7z7r0pWgxgJSBsztXojIIcIFi
+         s7Rtm0J8temvg80U0qCVN64nkTnAjI6TKsjBg5/mNbqu923cIIyLc+qjVBPlKUpVDkU3
+         lIuosFzydo4up5W0wLsiVD60couive8LA1WJ7DEWuibgykywOum7o4b+OklY8Hk+I3TW
+         hqkw==
+X-Forwarded-Encrypted: i=1; AL+hErEcMnN1V70AriezimtzqiEg5z0AEWxeCKfBHOQywsfix4J28EJWkMI6jxNNHsj31BdojXD2kFl0Jnz3dQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8YOBU+z/tBS2o8BLU8Tm0Yq1rNy2KW3RqOy/tsRklhj+EVgCv1
+	olTv66l9hBZijMQRCb5HXpc4q7r8PNSVGlZNGrCsX89HVS18PkTp3ie8xQmRipt9hyk=
+X-Gm-Gg: AZFdTZeMjPD/f5cdtrl+8WOXXh+HlyVGnWOKsRWXJ2Y3dvsERTYN78ZcNGW8VwMQi6u
+	BwZRjkYWA4Ns2+geP+W7tlrvfbWNPyoATRvj4yb4o7NQVyN42yixVTV0IzgFUEVhjScfVICcbU3
+	jkjT5DpBtVKyvlqNKwhGXbivquqbBNs75oH78JUOfO13N7/73/wdIHyJ47mtr+G2LVNZ6aUOrkD
+	FhWQ7OEQxfGLdRZT6qLywoTzQMUkiYJLx0So+oarwc7UTJL//9R/g25vzyuJMQnCv8EsMFgBJ0v
+	eEIsrLYDW9zclphFP9aZ6LTNuLu1NReyIKNA0EGlHse4vFhSjjsRXsPWcePUBQaoai0PHz0FD3L
+	TxeMlTri4zYpNqn2cNcUcGWr2TY5EkEudHUyvv7sOAIei3mzFn4r76tSHDyuliGl4M3TMKnDea4
+	8ayck1obD596tkyuQut1G5+b2e+6/0XYbyxglVySZs2zz0Pa6YRluXp84gXhvaEXUr3G0XvmV/X
+	SVrOXx2UTXnVAkUBgQAh7oHq2gWzN3vpbP3Jinz0tIbR7eQ5SqZ+781pDTIV9aSmqfUsU1LRJ0b
+	ZiV6kQ0W22R4U7qQZHIt1fZsRdjslkVa0Vx86vo+/muR22vJSuFA7G04Oqroj7F1C05EI4eL/Js
+	rXiFvD6pZUWnT0B4UGgs9L9GL9pXV2V328s+ECjCTHqh2tNEd/A==
+X-Received: by 2002:a05:600c:848d:b0:4bb:52d8:73ef with SMTP id 5b1f17b1804b1-4bb88940f1bmr599635895e9.34.1795952219141;
+        Sun, 29 Nov 2026 03:36:59 -0800 (PST)
 Received: from [192.168.1.22] (cst-prg-55-250.cust.vodafone.cz. [46.135.55.250])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm43301748f8f.19.2026.11.29.03.36.53
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm43301748f8f.19.2026.11.29.03.36.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 03:36:56 -0800 (PST)
+        Sun, 29 Nov 2026 03:36:58 -0800 (PST)
 From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Subject: [PATCH v4 00/14] New DRM accel driver for Texas Instruments' C7x
- DSPs
-Date: Sun, 29 Nov 2026 12:35:33 +0100
-Message-Id: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
+Date: Sun, 29 Nov 2026 12:35:34 +0100
+Subject: [PATCH v4 01/14] dt-bindings: remoteproc: k3-dsp: Add the L2
+ auxiliary and DRU regions
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -94,12 +94,10 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAUODGsC/22NwQ6CMAxAf4Xs7My6ji3z5H8YDxOq7AAzDBeV8
- O8ODmiCx9f2vY4sUu8pskMxsp6Sjz50GdSuYFXjuhtxX2dmUkgtAJAPjWspckQF0jhZW6hZPr7
- 3dPXPJXQ6Z258HEL/WroJ5ukmkYALbi1akRcWTXUcQkuP5N8hhn1HA5tDSf7KapVllskqpzVqE
- qX4L+Mqg5Dfz5hldBclnAMDpdnK0zR9AOcIP8QcAQAA
-X-Change-ID: 20260113-thames-334127a2d91d
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261129-thames-v4-1-003b1e3365bf@tomeuvizoso.net>
+References: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
+In-Reply-To: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
 To: Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, 
  Randolph Sapp <rs@ti.com>, Jonathan Humphreys <j-humphreys@ti.com>, 
  Andrei Aldea <a-aldea@ti.com>, Chirag Shilwant <c-shilwant@ti.com>, 
@@ -128,203 +126,51 @@ Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
  linux-remoteproc@vger.kernel.org, linux-hardening@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-This series adds a new DRM accel driver that supports the C7x DSPs
-inside some Texas Instruments SoCs such as the J722S (the only SoC
-currently supported). These can be used as accelerators for various
-workloads, including machine learning inference.
+Besides the existing L2 SRAM region, at least some C7x DSPs in K3 SoCs
+have an additional region called in the documentation "AUX L2 SRAM".
+This is just some more SRAM that is accessed separately.
 
-This driver attaches to the DSPs through remoteproc and talks to the
-firmware running on them through shared memory and a mailbox. The
-firmware is the accelerator's command processor: the driver pushes Jobs
-onto a per-core Ring in shared memory and rings a mailbox doorbell; the
-firmware runs each Job's Kernel in the DSP's user mode on the client's
-own page table, writes the Job's sequence number when the Job is done
-and rings back.
+Also add the memory region for the control registers of the DRU (Data
+Routing Unit), which allow starting DMA transactions and polling for
+their completion.
 
-The kernel driver itself allocates buffers, manages contexts and submits
-jobs to the DSP firmware. It also populates the per-client page tables
-with io-pgtable-arm.
-
-No carveout holds buffers any more: every buffer is the kernel driver's
-and mapped through the DSP's MMU in the client's own page table, which
-answers Andrew F. Davis's question on v2. The one reserved region the
-driver uses is the first 256 KiB of the IPC pool, where the handshake,
-the Ring, the Context table and the Jobs' transfer tables live. A buffer
-that a DMA transfer names must be physically contiguous, since the DRU
-does not go through the MMU; the client asks for that at creation. Such
-a buffer is coherent memory the CPU maps write-combined, as Ethos-U and
-vc4 do, from the default CMA pool, which a model's largest buffer can
-exceed.
-
-If there is more than one C7x DSP core, the driver will load balance
-jobs between them with drm-gpu-scheduler.
-
-The firmware isolates clients by using its MMU to protect their memory
-and by running their kernels at a lower privilege level.
-
-Besides executing user-generated DSP kernels, the firmware can also
-execute DMA transfers at the request of userspace. These don't go via
-the MMU, so are validated by the kernel driver.
-
-The source code for the firmware running on the DSP is available at:
-https://gitlab.freedesktop.org/tomeu/thames-firmware/ mostly under the MIT
-license. The ABI with the firmware is defined in a shared header with
-versioning. This series was tested with the firmware at its tag
-thames-v4.
-
-Known limitations of this version:
-
-- Runtime power management is not implemented (system suspend and
-  resume are).
-- The J722S does not resume from s2idle with TI's shipped
-  system-controller firmware, on the EVM or on the BeagleY-AI, with or
-  without this driver loaded. The driver's suspend and resume callbacks
-  ran on the BeagleY-AI as the freeze and thaw of a hibernation attempt,
-  also with Jobs in flight, but never across a real suspend.
-- The submit IOCTL waits on no sync object, which a Vulkan driver will
-  need.
-- The 4D block move is the only DMA transfer type accepted.
-- One firmware image serves both cores; a core found running another
-  firmware stays offline after the handshake's five seconds, until
-  remoteproc stops and starts it.
-- The DRU channel stride is stated for the J722S instead of queried.
-- The J722S is the only SoC this version runs on.
-
-Two additions were needed in the device tree bindings:
-
-- a second mailbox doorbell, since remoteproc's own serves rpmsg and
-  this firmware rings the Ring's; and
-- reg entries for the AUX SRAM and the DMA engine's registers, which
-  the driver maps into every client's page table.
-
-Everything else is done in userspace, as a Gallium driver (also called
-thames) that is part of the Mesa3D project: https://docs.mesa3d.org/teflon.html
-
-Userspace portion of the driver: https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/39298
+The two entries are optional, so existing device trees still validate,
+and are allowed only for the ti,am62a-c7xv-dsp compatible, the C7x
+generation that has them.
 
 Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
----
-Changes in v4:
-- The firmware requests its own timer from the system controller; the
-  timers' power domains are gone from the bindings, the device tree and
-  the driver
-- A core is attached whenever remoteproc starts it; the probe no longer
-  boots cores or defers while remoteproc's auto-boot is pending
-- The platform device is created only with an available C7x node
-- The capability query carries the kernel driver's own limits and the
-  hardware ID
-- Contiguous buffers come from the GEM DMA helper, coherent and
-  write-combined
-- Client buffers are no longer 2 MiB aligned and are mapped in 4 KiB
-  pages only (Christian König)
-- A buffer unbound while Jobs of its Context may run is kept until they
-  end
-- A transfer's destination is bounded by the counts the DRU walks
-- After a reset the firmware empties the Ring; the kernel no longer
-  moves its head
-- The uAPI comments state each errno
-- The driver depends on 4 KiB host pages
-- List the two sub-mailboxes as items (Krzysztof Kozlowski)
-- Smaller changes are listed in each patch
-- Link to v3: https://patch.msgid.link/20261023-thames-v3-0-3ab40aa17157@tomeuvizoso.net
-
-Changes in v3:
-- Shared-memory ring and mailbox doorbell replace rpmsg
-- The kernel driver writes the client page tables
-- Buffers are bound at userspace-chosen DSP addresses
-- Kernels run in the DSP's user mode; faults reported per job
-- DRU transfers submitted by userspace, checked and translated by the kernel driver
-- System suspend and resume
-- Versioned firmware ABI; hardware ID reported and checked against the SoC
-- Firmware rewritten bare-metal, MIT
-- Link to v2: https://lore.kernel.org/r/20260114-thames-v2-0-e94a6636e050@tomeuvizoso.net
-
-Changes in v2:
-- Add thames_accel.h UAPI header (Robert Nelson).
-- Link to v1: https://lore.kernel.org/r/20260113-thames-v1-0-99390026937c@tomeuvizoso.net
-
-To: Bjorn Andersson <andersson@kernel.org>
-To: Mathieu Poirier <mathieu.poirier@linaro.org>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Suman Anna <s-anna@ti.com>
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-To: Oded Gabbay <ogabbay@kernel.org>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-To: Maxime Ripard <mripard@kernel.org>
-To: Thomas Zimmermann <tzimmermann@suse.de>
-To: David Airlie <airlied@gmail.com>
-To: Simona Vetter <simona@ffwll.ch>
-To: Kees Cook <kees@kernel.org>
-To: "Gustavo A. R. Silva" <gustavoars@kernel.org>
-To: Sumit Semwal <sumit.semwal@linaro.org>
-To: Christian König <christian.koenig@amd.com>
-To: Jonathan Corbet <corbet@lwn.net>
-To: Shuah Khan <skhan@linuxfoundation.org>
-To: Randy Dunlap <rdunlap@infradead.org>
-To: Nishanth Menon <nm@ti.com>
-To: Vignesh Raghavendra <vigneshr@ti.com>
-To: Tero Kristo <kristo@kernel.org>
-To: Philipp Stanner <phasta@kernel.org>
-Cc: linux-remoteproc@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: dri-devel@lists.freedesktop.org
-Cc: linux-hardening@vger.kernel.org
-Cc: linux-media@vger.kernel.org
-Cc: linaro-mm-sig@lists.linaro.org
-Cc: linux-doc@vger.kernel.org
-Cc: linux-arm-kernel@lists.infradead.org
 
 ---
-Tomeu Vizoso (14):
-      dt-bindings: remoteproc: k3-dsp: Add the L2 auxiliary and DRU regions
-      dt-bindings: remoteproc: k3-dsp: Allow a second sub-mailbox
-      accel/thames: Add header with IPC definitions
-      accel/thames: Add driver for the C7x DSPs in TI SoCs
-      accel/thames: Create a context per client on device open
-      accel/thames: Add IOCTLs for BO creation and mapping
-      accel/thames: Add support for submitting DMA operations
-      accel/thames: Add IOCTLs for job creation and submission
-      accel/thames: Recover from faults and timeouts
-      accel/thames: Add IOCTL for memory synchronization
-      accel/thames: Install memory mappings populated and dirty
-      Documentation: accel/thames: Add initial docs
-      arm64: dts: ti: k3-j722s: Add the AUX L2 SRAM and DRU regions
-      arm64: dts: ti: k3-j722s: Add second submailbox to the C7x cores
 
- Documentation/accel/index.rst                      |    1 +
- Documentation/accel/thames/index.rst               |   54 +
- .../bindings/remoteproc/ti,k3-dsp-rproc.yaml       |   18 +-
- MAINTAINERS                                        |    9 +
- arch/arm64/boot/dts/ti/k3-j722s-main.dtsi          |   16 +-
- .../boot/dts/ti/k3-j722s-ti-ipc-firmware.dtsi      |   16 +-
- arch/arm64/boot/dts/ti/k3-j722s.dtsi               |    4 +
- drivers/accel/Kconfig                              |    1 +
- drivers/accel/Makefile                             |    3 +-
- drivers/accel/thames/Kconfig                       |   32 +
- drivers/accel/thames/Makefile                      |   12 +
- drivers/accel/thames/thames_abi.h                  |  242 ++++
- drivers/accel/thames/thames_core.c                 |  808 ++++++++++++
- drivers/accel/thames/thames_core.h                 |  120 ++
- drivers/accel/thames/thames_device.h               |  112 ++
- drivers/accel/thames/thames_drv.c                  |  588 +++++++++
- drivers/accel/thames/thames_drv.h                  |   83 ++
- drivers/accel/thames/thames_gem.c                  | 1080 ++++++++++++++++
- drivers/accel/thames/thames_gem.h                  |   74 ++
- drivers/accel/thames/thames_job.c                  | 1333 ++++++++++++++++++++
- drivers/accel/thames/thames_job.h                  |   86 ++
- drivers/accel/thames/thames_trace.h                |   77 ++
- drivers/accel/thames/thames_transfers.c            |  401 ++++++
- drivers/accel/thames/thames_transfers.h            |   52 +
- include/uapi/drm/thames_accel.h                    |  820 ++++++++++++
- 25 files changed, 6031 insertions(+), 11 deletions(-)
+v3:
+- Initial version
 ---
-base-commit: 5ce32a0c94a827ff44ee60898c28060714dcff75
-change-id: 20260113-thames-334127a2d91d
+ Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Best regards,
---  
-Tomeu Vizoso <tomeu@tomeuvizoso.net>
+diff --git a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
+index 8b1ed384ef22..278b88b7f906 100644
+--- a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
++++ b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
+@@ -122,11 +122,17 @@ allOf:
+     then:
+       properties:
+         reg:
++          minItems: 1
+           items:
+             - description: Address and Size of the L2 SRAM internal memory region
++            - description: Address and Size of the auxiliary L2 SRAM aperture
++            - description: Address and Size of the DRU real-time register page
+         reg-names:
++          minItems: 1
+           items:
+             - const: l2sram
++            - const: l2aux
++            - const: dru
+ 
+   - $ref: /schemas/arm/keystone/ti,k3-sci-common.yaml#
+ 
+
+-- 
+2.54.0
 
