@@ -1,75 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.84.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795972337;
-	b=yRrdEYpLlEINFUuZefu7CWfFgojDA+jErWcBT0USwqRXLVVmRUuMRlio2MNoJHwW9sXs
-	 qH1BnpTqvmUqvzc5wSITbIUx9Iu4PyXL1DW5SYuUD9FPMBWz5+7gcpsctDLnp9hbBLRrW
-	 gGgLMAzSmIn0DEo3ZiIlkoVLHDVRp5mUFIYWM0URX4+GWno+3FyDFZ9AKW8wuSrr82uf4
-	 UhBwtlLjSmaJPbo14MsXtPxkBG5tk92rmPJxg3w9oeZtWNEAQndkPGrm2Z2FOhiRK7mxY
-	 kWIch/2gZ7pcg3p5FcceOtkhF3XeO6ifc5H5N9sQthHPSBRpLs3Q3GWLYOZqnKCHXjg==
+	t=1795972519;
+	b=wZlqsPCyXrc754X6pq6hMQoeLIzbt8su4Q62mmjf6WtvWzkVRiMQjPlFgx9EZ6zsVVK2
+	 Qm7AF1w5hYa+ozL6acKjcvkbj1AjMpJE+KfHNoJjdMUelFhETJVE1zne4evZiFGxnR1lz
+	 GaXFr9yx+MT4VBuP5uQAvuQmSo9JUg/yNzEWX7HrI+Su0m6zU3egtBu7vUqdUqZ8mhB0g
+	 aAYRxPihh7EUijyGEmAgpHSWGEyJM6a1piCopzQYnIwhA2dLLoaaDIMHLx8ZVwWRoP0x3
+	 iYS+Bz8oFElDQMV6GdT5ESHjna0rI1M99N/x2pTCPQqnv9qupl4fU6E3VFWm/xE1izg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795972337;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=49oFwE8W3IAetH/lsjRionjWpCIpk0vPTceXV2ztwsE=;
-	b=JElaDbnPTlNgO6olDITTrhsEl285z/5Ep9JW7pdG6SjdsGLty7v4kK2wznNWBJlXLUkm
-	 TZ4SZ3RzjocIe4ay7gjKj5TmsGeI8eVSTHWbZq/Oq/OsneMFeuOD5mhzgJNyxOuv/yA2v
-	 aEsV/+tDftBxP1KdTuFkMPmLjcDCyNVPmM9UbWk2nGrT9fDKyVCNIgrjG9V3zPjGW1DHV
-	 95gteGpn7lsP8IU0FMiThdlpu9obJMeCUDDGcknQphSVIRLnTenU704RvYHSkedHpD4Tj
-	 /s/dQ6nA57awlrAqgpHh6rzb59Yh/yfIOtK/MCmW8Fm1W5NtINmThtzUw/eI0lAH1uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795972519;
+	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Received:
+	 X-Mailer:X-Report-Abuse:Feedback-ID:X-smtpcorp-track:From:To:Cc:
+	 Subject:Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
+	bh=VPrnLSbwzk3CsP7DeAb5lcEPbebmvAn1EMJikD7j01Y=;
+	b=GD2iY2laym4YDvGkR1FBxIHfmfvvk0pZGezlEMcR5XkIGKm9OWBfHb8YYgNlD8XGmALJ
+	 MRr/L4QSVLoypr7LzQgKbVf4+n1KGTB1ZXl/0wkwxkjZr09JoroskQv8m3ZCUyeh4m1Ci
+	 tTnDoaoUhHzanXa3VyFS8uwOa0ZEK4MMD3ZqPh+8Rz/NAnGuYh0HLyT2sXl0JzbdWF/2b
+	 7djNgON9RhMHHoY6f+HRid+YJiB79esuBz0btvBZCgLA9hKM9H4NDXlosDb1ifZbIRjY3
+	 dzQWg6fR4RKZTdIc2JKWTXI9nahmL7t8U5Vx/gIg+VquoW5jNPaKXiJiaUFKwVtpFmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=RIuaSXNb;
-	arc=none smtp.remote-ip=162.62.57.137
-Received: from out162-62-57-137.mail.qq.com (out162-62-57-137.mail.qq.com [162.62.57.137])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=fkr.dev;
+	spf=pass smtp.mailfrom=em1020969.fkr.dev;
+	dkim=pass header.d=fkr.dev header.i=@fkr.dev header.a=rsa-sha256 header.s=s1020969 header.b=XrLqdCSn;
+	dkim=pass header.d=fkr.dev header.i=@fkr.dev header.a=rsa-sha256 header.s=default header.b=IORpXDeX;
+	arc=none smtp.remote-ip=158.120.84.197
+Received: from e3i197.smtp2go.com (e3i197.smtp2go.com [158.120.84.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17B6E606A31C
-	for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 17:12:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17B6E606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20942606A323
+	for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 17:15:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20942606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fkr.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1020969.fkr.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=RIuaSXNb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795972330; bh=49oFwE8W3IAetH/lsjRionjWpCIpk0vPTceXV2ztwsE=;
-	h=From:To:Cc:Subject:Date;
-	b=RIuaSXNb77d+38eqGRocUTaOiNdPKQDYeJyTtVMbJLq1nWkqanq2PDX/lzGZZX43Y
-	 5qMHNhC6Iz69XWnzIevjRy7GdVSdOoLBfZX4fKNnNdZ+7/4/bZ71GAskcg70wjAnuR
-	 1/qIeXyxxRrXC0AvmTOAtkKyOMS4nx/LEv8dSbDE=
-Received: from AllGood.lan ([125.70.184.188])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 3073AC34; Mon, 30 Nov 2026 01:12:07 +0800
-X-QQ-mid: xmsmtpt1795972327tgkenvy18
-Message-ID: <tencent_A42A7DC5FA0672EB55892601EE3C33448305@qq.com>
-X-QQ-XMAILINFO: NGZp1yYNf7Y+LH2NcV8QS3FpShY+jJuUmqtLL6yBoPXVWvUIct1rFWawqKqVC7
-	 tUIEKaHE3tvz7XaLqrXaHCRCj4gVy280viQVhuxiJ3hgXsmSDnfu36daTYuTdwYGzWmuzQs1WbPG
-	 86sPdcEF7XrMIIPcIo9vbpaAFkMM0yCE2FgsQMXhztDe7eI+L6ycukftWhXsn1a7HbtgDecbWOj4
-	 Gw6qpHRWBHnJpEWkv1R0TitRDU0lMn0enWT8+IV0fHpQxrc+pDbgE2A5HfrNbxEv02glvBFYHSzv
-	 lRiWv8/GLiMUyAu5Lf/jt6kgn2f4vUMLRMyMMRmh8g64hVRN8zGv340O8qSdrNFcoWpj42+JH+IY
-	 pvCtwt5rTRGB6jxLFxJpFy2M5jLJO4pg9KX66387sx3BuZPQ3M7oJnqlCq8uPxbeSh3g0iRAqIzd
-	 RMkDKhxMhS8MkhuMjY1BFeOH6eselNo6bokLm0k33NW0l1x9fKNEpmbrTo1KU5ehd1wMsgktFVqB
-	 2xqXZnX1RbMV5EkzKZcxlZ0VYMMzT0YNTSyD8Gfw6Cmh7SMSXRxctmIDIpGEs0dA7lYhWnPXe4lX
-	 lC5KEfnI0Y3aIgQSP0E481lbl/fWy4/sRJtEhEos9oHhQ8tsW53Sj6zWEmNJRdwBILYOP2SdEN3H
-	 WiZhrbFFyIGDCI6VZ41yH61E1B2SFU/xaqm0EKfhyHs7Q/XjTEDumA2ubekRRBqv1awTQj8ZNP+I
-	 x95b8ji64iK0tCMVkSbLPXNQElCix76WZBk+k090pV4oY8aw3Mk5jEPcAXKIlaBS1FCLp5NV4tHg
-	 42CnGMDSm3hgNronrZo+uMg397o13HeFdYizimqKpyLfVPXqsMPfi94+Ehu636xdxAMTjCcxZtbA
-	 sggfybDy9hyz032fYZsy0HGzZS6aMSdL3qMI/2f3ne1NetcGF/pBzRzV5yZQWm/cmcS5vXXPUTiH
-	 ShYqCSBCCyUmSmXo6x1yfm5PuKx53EgOoBGd7P/ubUH5zA89Th4Ml3Ftfan4d4QhbDqCc298KVRF
-	 QZoJvTmVmvBkIdA0//3oUb1Z0byX1BBFz7xQ8iks2Ku75hPMyG0D8OfwNoW7N2iC/imFKk1okHjH
-	 E62G5qLv6bmool6zY=
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-From: Lin Huiyi <xinghui79@qq.com>
-To: tarang.raval@siliconsignals.io,
-	elgin.perumbilly@siliconsignals.io
-Cc: mchehab@kernel.org,
-	linux-media@vger.kernel.org,
-	Lin Huiyi <xinghui79@qq.com>
-Subject: [PATCH] media: i2c: os02g10: Fix digital gain control maximum
-Date: Mon, 30 Nov 2026 01:12:01 +0800
-X-OQ-MSGID: <20261129171201.793318-1-xinghui79@qq.com>
+	dkim=pass (2048-bit key, unprotected) header.d=fkr.dev header.i=@fkr.dev header.a=rsa-sha256 header.s=s1020969 header.b=XrLqdCSn;
+	dkim=pass (2048-bit key) header.d=fkr.dev header.i=@fkr.dev header.a=rsa-sha256 header.s=default header.b=IORpXDeX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fkr.dev;
+ i=@fkr.dev; q=dns/txt; s=s1020969; t=1795972510; h=from : subject : to
+ : message-id : date : list-unsubscribe : list-unsubscribe-post;
+ bh=VPrnLSbwzk3CsP7DeAb5lcEPbebmvAn1EMJikD7j01Y=;
+ b=XrLqdCSnxAWqbRpXFeH9yLkxftZU7k0D6pEVR8gFIkc0VtHUsc3BBASv55nhY8M4GG0M7
+ CcoOKUKNwEQyqir+jiVnfv5vn4/y/P+j+QKvS3cm76kV+jG5XApzNDEOzkybIE/MOLZFrSg
+ ZBjXQyW+GbBu7iUusE0rBheDpDvCfjrSxKRqCUMqDQeyVclfrqXLbThybVnL3lQiBG0YgXa
+ R/PmrrhMemj6WwrswcHkcc2VwhlktrISDb7HCd28EhXJW5DcHmrLJdOWWtrjbgQvq3RTAdf
+ AohWF8XCj0l6/XAOBuEJVkoeOOx+InJZRHCnTOu+I4dP0dkVIpN+cvgOqosw==
+Received: from [10.244.246.9] (helo=fkr.dev)
+	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128:X25519)
+	(Exim 4.100.1)
+	(envelope-from <florian.krischer@fkr.dev>)
+	id 1xXiTQ-AIkwcC8nQFy-VHEY;
+	Sun, 29 Nov 2026 17:14:01 +0000
+DKIM-Signature: a=rsa-sha256; bh=VPrnLSbwzk3CsP7DeAb5lcEPbebmvAn1EMJikD7j01Y=; c=relaxed/relaxed; d=fkr.dev;
+ h=Subject:Subject:Sender:To:To:Cc:Cc:From:From:Date:Date:MIME-Version:MIME-Version:Content-Type:Content-Transfer-Encoding:Content-Transfer-Encoding:Reply-To:In-Reply-To:Message-Id:Message-Id:References:Autocrypt:Openpgp;
+ i=@fkr.dev; s=default; t=1795972439; v=1; x=1796404439;
+ b=IORpXDeXUrBPl/+i5sQfbseIg2mdiStbgdKknAXQyR1LrJVH2W1Dy8aJNQ0Hd9IwRaVPZYGE
+ 17surP9iHuz+LHbD/XA2ghM2AEYahlppBWc28EWBgff5XJ6dKadPqEbrAlRFOOudTTLrC2Xnz/k
+ fph4nG1truucE+ul2F6iVAvj9icxoMGPD0/k4EAtI7GjJb9BfiBSnopDKkcEOyemGa7P0TivPBh
+ fRVMzOTubMV7Kz5cokvEm4oEKKxSGtHZ8bfejf23Xmh3hY/2AeHm0aACOU39CGHgBst5jLQCs6M
+ QK2vYPc6Glp0Fd7C/yfg7YXOGGE+qrLDm75z2EX4X5yWg==
+Received: by fkr.dev (envelope-sender <florian.krischer@fkr.dev>) with
+ ESMTPS id 02711cb3; Sun, 29 Nov 2026 17:13:59 +0000
 X-Mailer: git-send-email 2.56.1
+X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
+Feedback-ID: 1020969m:1020969amTSgpp:1020969soYNE20OGN
+X-smtpcorp-track: 8Tz_peMnHx0Z.g-D7-V2IvIuo.3q1Qjw-DjyH
+From: Florian Krischer <florian.krischer@fkr.dev>
+To: Dmitry Osipenko <digetx@gmail.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	linux-media@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] media: tegra-vde: fix mutex ownership across decode completion
+Date: Sun, 29 Nov 2026 18:13:58 +0100
+Message-ID: <20261129171358.3664181-1-florian.krischer@fkr.dev>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -81,34 +86,122 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The digital gain control advertises a maximum of 2048, but the
-registers are written as an 11-bit value: the low byte is written
-to the DIGITAL_GAIN_L register and bits 8-10 to the DIGITAL_GAIN_H
-register, which is masked with 0x7. Setting gain to 2048 therefore
-writes 0 to both registers, silently applying the minimum gain
-instead of the maximum.
+VDE starts a mem2mem decode while holding vde->lock in the job callback,
+but tegra_decode_complete() runs in a workqueue and releases it through
+tegra_vde_decode_abort(). Unlocking a mutex from a different task violates
+mutex ownership and triggers a DEBUG_MUTEXES warning.
 
-Cap the control at 2047, the largest value the hardware can
-represent.
+Use a binary semaphore for decode and system-sleep serialization so the
+completion worker can release it. Return the semaphore if forced runtime
+suspend fails, allowing later decode or suspend operations to proceed.
 
-Signed-off-by: Lin Huiyi <xinghui79@qq.com>
+Fixes: 24d5d2bafb46 ("media: staging: tegra-vde: Support V4L stateless video decoder API")
+Signed-off-by: Florian Krischer <florian.krischer@fkr.dev>
 ---
- drivers/media/i2c/os02g10.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/media/platform/nvidia/tegra-vde/h264.c |  6 +++---
+ drivers/media/platform/nvidia/tegra-vde/vde.c  | 10 ++++++----
+ drivers/media/platform/nvidia/tegra-vde/vde.h  |  3 ++-
+ 3 files changed, 11 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/media/i2c/os02g10.c b/drivers/media/i2c/os02g10.c
-index 0983214d41..c1b11ec3b4 100644
---- a/drivers/media/i2c/os02g10.c
-+++ b/drivers/media/i2c/os02g10.c
-@@ -69,7 +69,7 @@
- #define OS02G10_REG_DIGITAL_GAIN_H		CCI_REG8(0x137)
- #define OS02G10_REG_DIGITAL_GAIN_L		CCI_REG8(0x139)
- #define OS02G10_DIGITAL_GAIN_MIN		64
--#define OS02G10_DIGITAL_GAIN_MAX		2048
-+#define OS02G10_DIGITAL_GAIN_MAX		2047
- #define OS02G10_DIGITAL_GAIN_STEP		64
- #define OS02G10_DIGITAL_GAIN_DEFAULT		64
+Build-tested for ARM with W=1 against media-committers/next.
+On ASUS SL101 with DEBUG_MUTEXES, the baseline and patched v7.4-rc4
+kernels each completed 3/3 60-frame H.264 decodes with identical output
+hashes. The baseline logged the cross-task mutex warning; the patched
+kernel did not.
+The patched kernel also completed one LP1 suspend/resume cycle; all
+three post-resume decodes matched the baseline hashes.
+
+Thanks for taking a look.
+
+diff --git a/drivers/media/platform/nvidia/tegra-vde/h264.c b/drivers/media/platform/nvidia/tegra-vde/h264.c
+index 2a2211671..f4e1ac8f4 100644
+--- a/drivers/media/platform/nvidia/tegra-vde/h264.c
++++ b/drivers/media/platform/nvidia/tegra-vde/h264.c
+@@ -539,7 +539,7 @@ static int tegra_vde_decode_begin(struct tegra_vde *vde,
+ 	unsigned int macroblocks_nb;
+ 	int err;
  
--- 
-2.56.1
+-	err = mutex_lock_interruptible(&vde->lock);
++	err = down_interruptible(&vde->lock);
+ 	if (err)
+ 		return err;
+ 
+@@ -588,7 +588,7 @@ static int tegra_vde_decode_begin(struct tegra_vde *vde,
+ 	pm_runtime_put_autosuspend(dev);
+ 
+ unlock:
+-	mutex_unlock(&vde->lock);
++	up(&vde->lock);
+ 
+ 	return err;
+ }
+@@ -613,7 +613,7 @@ static void tegra_vde_decode_abort(struct tegra_vde *vde)
+ 
+ 	pm_runtime_put_autosuspend(dev);
+ 
+-	mutex_unlock(&vde->lock);
++	up(&vde->lock);
+ }
+ 
+ static int tegra_vde_decode_end(struct tegra_vde *vde)
+diff --git a/drivers/media/platform/nvidia/tegra-vde/vde.c b/drivers/media/platform/nvidia/tegra-vde/vde.c
+index c3097085a..c4f953e67 100644
+--- a/drivers/media/platform/nvidia/tegra-vde/vde.c
++++ b/drivers/media/platform/nvidia/tegra-vde/vde.c
+@@ -333,7 +333,7 @@ static int tegra_vde_probe(struct platform_device *pdev)
+ 
+ 	INIT_LIST_HEAD(&vde->map_list);
+ 	mutex_init(&vde->map_lock);
+-	mutex_init(&vde->lock);
++	sema_init(&vde->lock, 1);
+ 	init_completion(&vde->decode_completion);
+ 
+ 	err = tegra_vde_iommu_init(vde);
+@@ -431,11 +431,13 @@ static __maybe_unused int tegra_vde_pm_suspend(struct device *dev)
+ 	struct tegra_vde *vde = dev_get_drvdata(dev);
+ 	int err;
+ 
+-	mutex_lock(&vde->lock);
++	down(&vde->lock);
+ 
+ 	err = pm_runtime_force_suspend(dev);
+-	if (err < 0)
++	if (err < 0) {
++		up(&vde->lock);
+ 		return err;
++	}
+ 
+ 	return 0;
+ }
+@@ -449,7 +451,7 @@ static __maybe_unused int tegra_vde_pm_resume(struct device *dev)
+ 	if (err < 0)
+ 		return err;
+ 
+-	mutex_unlock(&vde->lock);
++	up(&vde->lock);
+ 
+ 	return 0;
+ }
+diff --git a/drivers/media/platform/nvidia/tegra-vde/vde.h b/drivers/media/platform/nvidia/tegra-vde/vde.h
+index abac0221d..2e013c4f0 100644
+--- a/drivers/media/platform/nvidia/tegra-vde/vde.h
++++ b/drivers/media/platform/nvidia/tegra-vde/vde.h
+@@ -13,6 +13,7 @@
+ #include <linux/iova.h>
+ #include <linux/list.h>
+ #include <linux/mutex.h>
++#include <linux/semaphore.h>
+ #include <linux/types.h>
+ #include <linux/workqueue.h>
+ 
+@@ -102,7 +103,7 @@ struct tegra_vde {
+ 	void __iomem *vdma;
+ 	void __iomem *frameid;
+ 	struct device *dev;
+-	struct mutex lock;
++	struct semaphore lock;
+ 	struct mutex map_lock;
+ 	struct list_head map_list;
+ 	struct reset_control *rst;
 
+base-commit: fb8b2c10a588f1384b98280b1c32307da9db4747
