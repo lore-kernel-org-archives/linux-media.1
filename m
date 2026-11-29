@@ -1,92 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.87
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795969366;
-	b=LS/8b4zHfPBhSl/uvcjbQ3tlWJtWmtY6ny92Q/qBSOY98fAA1wu2YZvhusxggX4u4cTX
-	 K41B8jv5bKHGbnvLLfFrOkckr4gZeLQRDsq3Sp6biWhnhjEuM2aRWqk+6OkGhkFGM5Vpw
-	 mDccrfDfWAg71nQU6WxKnfQCK6Br/7/zvwsEbs2JuXsA5aLs8qSZBj6IOu3fmN0phCczt
-	 mUIVROMUs4KmuPnAbpskdSfK8twuNXbR/PEXV1nVNuxPsJcHAIJJNG+UekyBdD1ujTqdV
-	 B2ZcbFi4Ml+heWaynhOhDlaYpJvRY/rdS91Zswir0mhg/IDmP0AE1e/xiuUmZSlUrMQ==
+	t=1795969606;
+	b=5fY3ZcAI0P1HsqL39rlladSGFTtn5L6b2tjXDeGsWiQ61o9FP4uiEO+CAwDRFdmakSMu
+	 uB0W1xfW4/Yc8WTAXy2KHBzo8u97QuQE+L4qtRUlbFVbnYjxgNLfm9IcHuaViMGFxrK2e
+	 6k4rSY6HdjQ+JAkp2xi1WCSgfB1VfnZwJjR8vPtZuoIWSLIiT3Pi/PMDrZAEKuspWGkOU
+	 r0fSIewLYwBVzU7vlBpBJVBcWHeT1XHehy7ksHGFplRwHZz8YCqBTYgKC/pyyMHru32sl
+	 FXxGUsbrIcuFOfU7hEtE2RRxwWAa19u1/JNeK9UOV7ZW55+c5CgtU/uQW7AuaGOjf2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795969366;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=IxX/25VSIMtYNof1AtmrtuiyFS+v+GDGJC/ju6XjsOA=;
-	b=IymFEa1QQcBeRchTIPR7aGXM4s8h+04kvflzuCRBOWQX6JJyWKpd/or7efCwCDCo1VYp
-	 h8ZeSEZjMunB+5Pb7jYyaI3r9H0Ersxu5M21pxTtHkFwcY/P4WQ3qEDRGmJqU+NlUx4lJ
-	 PHl/ee9NesMFkAboEMiOJLhWZNQtnWqVTg/7Up/HuaYN4fBOWo7yOA+SlTLPxycZUdsbP
-	 JFSect9VV8EewqWSewnbjZE4tArrt44Kw2fAZFYPwvS3e6tgNETxmsY12hdI0p+H65Kcq
-	 OON536yJy2zZPG/wQeRfDobXCzDhw7ShlslZXhd9ouEGcs8k4K+qSyMpAnJVM7lAeiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795969606;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=+uYIus2Ak8Tn9Px2gZQpwWNBfA0qTRCZF83NHkc1yV0=;
+	b=tdkgBwnohlF+Z+mP8GyWaDeWtw1mFznITA4hM6WKlgs2MrqpYDBr0iX//Pj4RkiwIjSI
+	 +Y1Ra5K7pXg90cf2RpSIti9+UsJ7x/u/4gx7O+3NSqgB0M/z8mc+MMTA/efPYmY6AO3gX
+	 LBsy12qgMGsj6+7BEiP39lL0taxBIH48TaC///JuoR4m4EwiTFtYqs3bDAa+cuJTQnE09
+	 GUToNSwH0/PTzMVBFs0bde4oLjuHzrCsyaGBgm5vNt9dkqOF5lP4nbjrM2wEeDhNt3WiH
+	 Y+aXkBENcFeZJ6JnlRdeKFcrM4EreAShRJaC50j7V/+CV72dQwYMs4ImK78uRHrz4fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e0jYuRPu;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=zzMgzKXv;
+	arc=none smtp.remote-ip=162.62.57.87
+Received: from out162-62-57-87.mail.qq.com (out162-62-57-87.mail.qq.com [162.62.57.87])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E28F606A31C
-	for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 16:22:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E28F606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1964606A31C
+	for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 16:26:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1964606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e0jYuRPu
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso68390965e9.1
-        for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 08:22:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795969365; x=1796574165; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IxX/25VSIMtYNof1AtmrtuiyFS+v+GDGJC/ju6XjsOA=;
-        b=e0jYuRPuC4NqEpjNk1tU7f4D4ywxQjgzRdCyUFVMJuMaV95X1N8QsfyDd0qBI4YpGO
-         n05i40Ig1PhtLV7l0uR2oCuh3XKlH5LOdUEHv32tiiD9QS5O4H6dWx1j+70ApCFxLOdO
-         /rGLmvyGAVNKbQZ7roj0ZIT34UTYZqAGE61zLnagoAw5iWQoDBUu2dyOi6ya0kJtGXb+
-         I3KGH5DOVQqdqOuofFKI3z+Eho/umU5ZK5PBg9r0vdUOhd3sP9b1FhJd/xgiHMJIf2Fg
-         ZBWcowBNF3awC+tFGDePpc2pO5Fq800Oomo2Sw1SfGYZyj0r5IctqeEQHodKxKga4JP7
-         VDsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795969365; x=1796574165;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IxX/25VSIMtYNof1AtmrtuiyFS+v+GDGJC/ju6XjsOA=;
-        b=gZMSycSnry17toN66Q2lVBPjGvXIVwyWxyjAVwSsr/5NvvKJW5KWQOjm5vj1FBwwjj
-         6w+Netyh8r8whISDGkUbsP3RscjiUXOlJRN/h0YxGEiLj6J18W8acU3zWdKDC6ZGKyYS
-         vMez34sTu1O2KRXkTxIRMC9gIS4hyRCnaWeldsIyT61kYKwbISBzlxJMIzxXNpJHBzd+
-         7BuIYMkq0Kr2icy3FgI8rPO0rk+g09IcE007cal7F4oUIA5wI0XKk9J+evUsp6voEFrx
-         taNx9n8aiShbu/Sp0u0l1fXJKzsxpTBi7bkxLDtcStRkWEAVVRJvbmTGYU0srMs88p0d
-         eWdw==
-X-Forwarded-Encrypted: i=1; AL+hErF9SAR2illBEtsvxpINi7liqiF7/Gpg39I0ZJiGbx4agQVvXcGPGfTuwGTty1wFj3UmJ9Toquv5FNRQcw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+dMj+4vvKmy+CSzbwlg+yDYKT2eIteJpAyl0rwA98BEGAi6EST
-	wzA089wTKNxMblUqETRdTk9DqzS67SfixZyVKnQpl6+Rjyx/La0Abssn
-X-Gm-Gg: AZFdTZcsWiMdvYy0o7Rga4qh3l7dtawhy5tAgdGfoMXKHxb6SWZyZsgYYTrU62d4jph
-	GzrEN7WVmX3HL7k+ryCcc+qX+UkCEt8//s3PFG3/rBOwi/gTP6NrLYO3+pAxqEHTsVUbDoHlJce
-	/NcHjKN64Cjzl/EyCDwo9xMXyZ1oZevaGdoMgi40gOE+vMkBeCXJY1YdgQaiZ8UlFMQ/EHL/jp/
-	8ms4wQ5FNPHL+QFD1A/SWixN5gANQ5SlgZi2Wmutq9oGxE902v74HOJ7gjGndhcXj//osKrCttT
-	xFU2xghY3zN5FG5vFg6Teff72G5UJeYKwT+o4Lh3z+bmvH5k8Ic0Ms8cgOEf87T87fghQK4536s
-	S1eiCEwnFEWp8UUzMFVnVJ1IL8xhyIhgfbElsMRp15KDix1XeGPVdgzjGynf9YEAgKlZnxdVSw6
-	qztM/f46YVPm0i/+PBqS8pXCAaHzQzKE2ujDI1NiV1FV9fCKBj7UOYwfnL++iBQk41/pVGW2V8e
-	hOvNr4gpakXmMExQUyCpy+ujH9TPI41ynj/j/9JdXe9ML2eoETAE3EdUz2w6mXFG3E2oIhTRjUW
-	ro8Jw+mGX2RRQnZocg==
-X-Received: by 2002:a05:600c:4e0c:b0:4bb:875b:f23f with SMTP id 5b1f17b1804b1-4bb88827f0bmr590656805e9.33.1795969364627;
-        Sun, 29 Nov 2026 08:22:44 -0800 (PST)
-Received: from x1 ([2a01:e0a:12fb:32a0:6e25:bffc:afc7:a46b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853a9687sm961918615e9.10.2026.11.29.08.22.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 08:22:44 -0800 (PST)
-From: Pierre MORVAN <ryarnyah@gmail.com>
-To: Hans Verkuil <hverkuil@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=zzMgzKXv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1795969600; bh=+uYIus2Ak8Tn9Px2gZQpwWNBfA0qTRCZF83NHkc1yV0=;
+	h=From:To:Cc:Subject:Date;
+	b=zzMgzKXvAbyEmFnWcgxZq3UPF907CImZfI0t8+eeVrsu7vOYV7dzzFyFIGh4F5QiI
+	 S/Xp31bh+/XuIR6c1uiTMkld91CGDAXcl3i7yJ+Y7ufXkeYXlfTt9EE6wl3bUv+Erh
+	 eD9SslAttk9jau2gJkrzqUz6z0wu8k1MVwMutIX0=
+Received: from AllGood.lan ([125.70.184.188])
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id 6A40349D; Mon, 30 Nov 2026 00:26:36 +0800
+X-QQ-mid: xmsmtpt1795969596tg6n7u3qu
+Message-ID: <tencent_465AEB48C8BCD7021A13B8CC4C580DB67407@qq.com>
+X-QQ-XMAILINFO: NbgegmlEc3JulTtTtPYCD57Y0Ar7at4ycsEeLYYsyoHjJ5ZFzSG6ZB3ukGaYdY
+	 DKsxQOcPpdJtkvduCf+V9fgmDhf5MJSzDB/A7aYtJ6PvOuXpRWdhT9J4EST0bhgwMvNmQpdHbj1A
+	 j9XKBECXWuzmLSDLA0IHgnZwK80nYnfozAVtD6hmdDKhAxBwe0gBLilxE3K0WqzUH3ESKCKkqzyl
+	 J3RGsdMqI3GVktYWFUgc3vgxRQG49TMGHG8iQElZxBovKCb0PxIdjPi9RRmvXJZ4OuKqTi01Tm7m
+	 fHFY3W8Ch0+hgFM0ycbiD1WLZyQtLazZqYQ//+VBYuYNSLrFYIw0BtJbkuomQj8c7jo8aasy3gTr
+	 hDk5Wt/gXtBGzBJ9/GT9JDoHy/kPJs6ELflhN/4NoVXaqWZAsLH9VutAobNcQEeNzuR3f135Ugc5
+	 Mv4bZaELJy0rhcQ25kTSyfpLbh4Eug4GXqiWb6vUNxQAMZFxmxKekQ5zyriGp4R8Imci2LC4pCb+
+	 phKPOLvnCR/8YoqMvk8qpUTFrAt3JJ1xSO2jZG65bW3EhBujUhem3gXJ077e4J3WYp1xQScF+t15
+	 1qTGikBoIsGq2beO368me70qan2haL1Yc9dWoOn0luXpVO8EODAwLLBZqZlDC5gpAagFh3RBorO+
+	 xGDvLjcci30X9/hnWXGH5MrvvdwVRAlrXuV3GQch3KiyAPLFcoDkwTLMClvdhJNVRXUH+uCf+t1o
+	 mFcVRaZlAHBS49DFOa+PHlOFrxci1kVMUfVq2TVzNlPpIKbw26zoVHGlnGvOaAr0LTRxhcMUB5vr
+	 2uOZ2N1HJv72TMwEKRTkiIBi2qIv/MBJeuMTbYPeb1jRtTbAgcfZys1lF21rO6OJ8/ngy5curZAR
+	 DKXN8EnCi1Yl1oqICzXu0SIno1apS0El3m2YEeBnveJzRYt5KlwczxqZ+6igG7lSdlh3PCkSgQap
+	 vpCBo4dbKLDm8j6aicaSzRkj++xiS4QHLmOBIYVW1r26AeTbfj7GT+IdGLhkLSz+ax9z5PpKqGfa
+	 aLZlk4PyeI+3Q5QugqYBBISm3rPGPeDvWvopbhmQ==
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Lin Huiyi <xinghui79@qq.com>
+To: benjamin.mugnier@foss.st.com
+Cc: sylvain.petinot@foss.st.com,
+	sakari.ailus@linux.intel.com,
+	mchehab@kernel.org,
 	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Pierre MORVAN <ryarnyah@gmail.com>
-Subject: [PATCH] [media] gspca: sonixj: Add LED (illuminator) control to the webcam 06f8:3008
-Date: Sun, 29 Nov 2026 17:21:18 +0100
-Message-ID: <20261129162204.167312-1-ryarnyah@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	Lin Huiyi <xinghui79@qq.com>
+Subject: [PATCH] media: i2c: vgxy61: Validate lane numbers to avoid OOB stack writes
+Date: Mon, 30 Nov 2026 00:26:30 +0800
+X-OQ-MSGID: <20261129162630.720481-1-xinghui79@qq.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -98,32 +81,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Pierre MORVAN <ryarnyah@gmail.com>
----
- drivers/media/usb/gspca/sonixj.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+vgxy61_tx_from_ep() uses the clock-lanes and data-lanes values from
+the endpoint as indices into the 5-element log2phy[] and phy2log[]
+stack arrays without validating them. The v4l2 fwnode parsing code
+sanitizes duplicated lanes but passes out-of-range values through,
+and the clock-lanes property is not constrained by the DT binding,
+so clock-lanes = <5> or larger, or out-of-range data-lanes values,
+result in out-of-bounds stack writes in vgxy61_tx_from_ep(), called
+from vgxy61_probe().
 
-diff --git a/drivers/media/usb/gspca/sonixj.c b/drivers/media/usb/gspca/sonixj.c
-index 2e1bd2df8304..83dd99114ab8 100644
---- a/drivers/media/usb/gspca/sonixj.c
-+++ b/drivers/media/usb/gspca/sonixj.c
-@@ -2057,6 +2057,7 @@ static void setillum(struct gspca_dev *gspca_dev)
- 		reg_w1(gspca_dev, 0x02,				/* gpio */
- 			sd->illum->val ? 0x64 : 0x60);
- 		break;
-+	case SENSOR_OV7660:
- 	case SENSOR_MT9V111:
- 		reg_w1(gspca_dev, 0x02,
- 			sd->illum->val ? 0x77 : 0x74);
-@@ -2903,7 +2904,7 @@ static const struct usb_device_id device_table[] = {
- 	{USB_DEVICE(0x0471, 0x0328), BS(SN9C105, MI0360)},
- 	{USB_DEVICE(0x0471, 0x0330), BS(SN9C105, MI0360)},
- 	{USB_DEVICE(0x06f8, 0x3004), BS(SN9C105, OV7660)},
--	{USB_DEVICE(0x06f8, 0x3008), BS(SN9C105, OV7660)},
-+	{USB_DEVICE(0x06f8, 0x3008), BSF(SN9C105, OV7660, F_ILLUM)},
- /*	{USB_DEVICE(0x0c45, 0x603a), BS(SN9C102P, OV7648)}, */
- 	{USB_DEVICE(0x0c45, 0x6040), BS(SN9C102P, HV7131R)},
- /*	{USB_DEVICE(0x0c45, 0x607a), BS(SN9C102P, OV7648)}, */
+Validate the lane numbers before using them as indices, and bail out
+on invalid values, mirroring the existing lane count check.
+
+Fixes: 153e4ad44d60 ("media: i2c: Add driver for ST VGXY61 camera sensor")
+Signed-off-by: Lin Huiyi <xinghui79@qq.com>
+---
+ drivers/media/i2c/vgxy61.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/drivers/media/i2c/vgxy61.c b/drivers/media/i2c/vgxy61.c
+index c1eefc0827..56f7563daa 100644
+--- a/drivers/media/i2c/vgxy61.c
++++ b/drivers/media/i2c/vgxy61.c
+@@ -1458,10 +1458,26 @@ static int vgxy61_tx_from_ep(struct vgxy61_dev *sensor,
+ 		goto error_ep;
+ 	}
+ 
++	/*
++	 * The endpoint properties are not sanitized by the v4l2 fwnode
++	 * parsing code, validate the lane numbers before using them as
++	 * indices to keep the stack arrays accesses in bounds.
++	 */
++	if (ep.bus.mipi_csi2.clock_lane >= VGXY61_NB_POLARITIES) {
++		dev_err(&client->dev, "invalid clock lane %u\n",
++			ep.bus.mipi_csi2.clock_lane);
++		goto error_ep;
++	}
++
+ 	/* Build log2phy, phy2log and polarities from ep info */
+ 	log2phy[0] = ep.bus.mipi_csi2.clock_lane;
+ 	phy2log[log2phy[0]] = 0;
+ 	for (l = 1; l < l_nb + 1; l++) {
++		if (ep.bus.mipi_csi2.data_lanes[l - 1] >= VGXY61_NB_POLARITIES) {
++			dev_err(&client->dev, "invalid data lane %u\n",
++				ep.bus.mipi_csi2.data_lanes[l - 1]);
++			goto error_ep;
++		}
+ 		log2phy[l] = ep.bus.mipi_csi2.data_lanes[l - 1];
+ 		phy2log[log2phy[l]] = l;
+ 	}
 -- 
-2.53.0
+2.56.1
 
