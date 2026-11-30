@@ -1,74 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063429;
-	b=rr0AXEUGe3/VMq+aodInsEjMkkMMBDBBKyMqA0ajiNV06nUc3neDZyrF7RbrLNqmHdMH
-	 4einsUfJN95AiBzqWc4osmbkUn+O7mD0ay2W+yHWzWy2B3MuOaCVM1x1aGBwwSd//wrb/
-	 XT5O3s8aMwtT/+GZVl9beiyDCSl7tZNVnC7omBukoY7AeEbw0XuvGfJsdmVKH8+yCsxo3
-	 xfW8fWA1v9lI39VjiP6LQrvfgH+0sGng6/jqYtxJNkc4fp6kYqLHdCzre74ZjwNFX3Jtx
-	 je3NZcolVZwExn5mnBaCuQkPIvY+BNv4/P0QRZyPfkU14FpQ0Tk4BhRzIBeBGYP847Q==
+	t=1796063425;
+	b=L5Irl6OIwNutNa4ChRyfetRR0Ubsoe923jKv5XEbAk1NI3rrlGnqfZLLnFGIE9D3HyhY
+	 JgVPWZMSYVAAqYqak7cegLHZotRoiF2TvCrD2Fwq5PV1tGbjLp8swDopXFEYTGrgZi87E
+	 zmqj2AwN/FsftPLOIgr14lBsrDAxyaA/LGEPlVPeaqRCWlEND2LDYD/cQPp0mMo+ro9HU
+	 cqiOs0UYeZublmB/sUvMAg1ARUX+rzJNpiV1bGvGo/ALWpk2iqhOdxYF57MRazRVcw76v
+	 ZiYMKLDULQKGk/TbVK2TFsiw88YhskT7JIt00WCYdYWaNz6VYfG9RbxXebdE6kgOWNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063429;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063425;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=pr7jBE97Ia0ZDEf015RpWg1d1nYTvHzCbOWpsVlGlL8=;
-	b=uAnunxbiGfpc22K9fLCiy0HHDwt73oaiTEIjFqpOx/pfuCORxW0qGIavZbxMF4h3065+
-	 S0/46rKSfzT2uv21LpVKQIQKfE5HAqAj7FNmlrbJP7i/CxGKNwzgjJWNT2b0zzXqRcH3I
-	 fvIMe6vf7GdaZSfa2/h1LQbIg8i8EjATNqpU/sLpoqJUoS7QrjcLde795mxkTx1R4zmMe
-	 jkhiaQjfF61xf//MWTo6xMhU3JoJzDuPOw/6YUQLtdws+vUAi9hr0jP7RGITJNwtOfC3S
-	 yPuy4cSIdqJWZCvnCY2wfhHb/v0OXqrhhMF27hqoj4VTGxISQ9pllQRtNpl6z2mfx9g==
+	bh=2FwQ7tYp01M98Y0OgU+TBc4Z1XWMtFPN/wR4plK8Uq0=;
+	b=2Rvx3pgysTZ+xT14rqQxfp3jKfYfxw8RuMsDF+Cv1SXxF+gqMsY3KGNwvgs7Uh4+ijp5
+	 YWDJ8cfdercoLeXGWVs1mIKhoi1dAHo+2/aDTkuLgliFqyhOamoGq6iTccAtNUB8y+2CI
+	 G4zVjKMXBWaaoTtsdgFgpbZ4bJopy/e2+1Vpb4Lnmg1UfQiE8+euTXk9ZusNGptkqma90
+	 XIuTHFePCZD1SCG2ni1pZUdKC1eTSR+1XHILcNaAoqOhSrkJwzZTNYbaNTZwtqPkUPo2Q
+	 tfSoblqzXsjquh0eQoxY7DvA3NKGQmcpzGXP/kO+yQxJA+OleQEg3IbNANOt+m/KKig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=lAcX7nMs;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=m9WFAUHp;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16B31606A330;
-	Mon, 30 Nov 2026 18:30:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16B31606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DEAE606A331;
+	Mon, 30 Nov 2026 18:30:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DEAE606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=lAcX7nMs
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=m9WFAUHp
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063426;
-	bh=I2ZvzbNQ1AUbxhUolKoCgsj7D+pwPmnaxm6GcdlIncw=;
+	s=mail; t=1796063422;
+	bh=KordWpiEZxiYMAmfrNJYOUfwvH2vuQktTwBJDFCZU54=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=lAcX7nMsVe5qwk3zvFErDIV/rfSLz5pJHARmbH/SIxkS62MA+F8CJYOO/2YPeTuJn
-	 SVKUBFQGz9yZMZskIitWvmjyYM49drrkiIIE0eWBA84PrDEkff9Fc+XxjUNzY275A3
-	 Aeo4NqNqwb9iAOw6Difc31DmOHiWHgV/1CCA2lxmSVM9QqC4s/ANY6GyPH8XIqORR/
-	 7SWjccLWNDmWBwfsQhWWgwetyPF+Hb5Tcwbnc+kK3B9La2/OzR1bpSmqyLHyZOQaWN
-	 0LCRYGjcFjsLvhEnf1VtrBpHoF7xWmlgUzfNVp1alFhvnISEi0Rv3/5J2rvh3yBbcl
-	 HgIcdZ1g5ahug==
+	b=m9WFAUHpFy2L0yhF1cIpCfDC82akEX9IrSCOIRU5HmrCW2xy74nFNN7A1U/IvkvYJ
+	 o5Aw2vHWA+5dUjGMb/x0DwvOPlqGB/Gjb4HdiPud/kvgwmlYrEZLBXPXMvYECxEeUN
+	 DMJeacMRKmKngSEy0VLtyl+JvkP4ib0W4rfcdQfFhT6IgFBIRm4gV6oZEMjBE/7qZF
+	 WxaBDvGNC/QPL7v4saG9M99UgXw54+2vT5lgMlbBxfQJm+du+VGZNgzWc1HSMWxX0K
+	 lqPQgu4X/EDmyH0BfarNtnJa6Id0n1enjNCvocTpc989YBitg+OjrwYofZVRjco2fA
+	 SPYCJgZg4/Eog==
 Received: from nicolas-x1.lan (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id EFA4117E0B36;
-	Mon, 30 Nov 2026 19:30:24 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id F161817E09D8;
+	Mon, 30 Nov 2026 19:30:20 +0100 (CET)
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: nas.chung@chipsnmedia.com,
-	jackson.lee@chipsnmedia.com,
-	mchehab@kernel.org,
-	hverkuil@kernel.org,
-	heiko@sntech.de,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Brandon Brnich <b-brnich@ti.com>
+To: Detlev Casanova <detlev.casanova@collabora.com>,
+	Alex Kazinsky <a.kazinsky@ideco.ru>
 Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	devarsht@ti.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] media: chips-media: wave5: Account for sizeimage 0 case
-Date: Mon, 30 Nov 2026 13:29:27 -0500
-Message-ID: <179606297695.348956.3807904301438209645.b4-ty@collabora.com>
+	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	lvc-project@linuxtesting.org
+Subject: Re: [PATCH v3] media: rkvdec: Handle interrupts without a current context
+Date: Mon, 30 Nov 2026 13:29:25 -0500
+Message-ID: <179606297687.348956.4377531584519999165.b4-ty@collabora.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261019160003.2375198-1-b-brnich@ti.com>
-References: <20261019160003.2375198-1-b-brnich@ti.com>
+In-Reply-To: <20261113102456.4155237-1-a.kazinsky@ideco.ru>
+References: <20261113102456.4155237-1-a.kazinsky@ideco.ru>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -82,20 +81,23 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 19 Oct 2026 11:00:03 -0500, Brandon Brnich wrote:
-> V4L2 uAPI states that sizeimage can be set to 0 in struct
-> v4l2_pix_format_mplane if client wants the driver to configure a proper
-> sizeimage. If client leaves this field unset and configures an encode with
-> high bitrate, low QP, or any other parameters resulting in high quality
-> encode, then the driver-calculated bitstream buffer size (MIN_BS_SIZE) will
-> be too small resulting in undetermined behavior.
+On Fri, 13 Nov 2026 14:24:52 +0400, Alex Kazinsky wrote:
+> The watchdog can finish the current job before the threaded IRQ handler
+> retrieves its context. In that case, v4l2_m2m_get_curr_priv() returns NULL,
+> but the variant IRQ handlers unconditionally dereference ctx->dev.
+> 
+> Pass only the device pointer to the variant IRQ handlers, so they can
+> acknowledge interrupts without accessing the current context. Retrieve
+> the context inside rkvdec_job_finish() instead. In the IRQ path, this
+> happens only after successfully cancelling the watchdog, while the job
+> is still active.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] media: chips-media: wave5: Account for sizeimage 0 case
-      commit: d82b6e16ded96fed680eb0bf511891e3aee3bed5
+[1/1] media: rkvdec: Handle interrupts without a current context
+      commit: 16aeaa611a7af47426322dda56ef2ffd53932681
 
 Best regards,
 -- 
