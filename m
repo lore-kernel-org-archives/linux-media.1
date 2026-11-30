@@ -1,45 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048852;
-	b=p/sK/GZ+RnIGClCRZBYqQqhU9EeeMq7R7IvZWot/aodXAXuhRdF6aq9czTegTzG9LJsD
-	 qQUkWbxucjAa5cvS/qVwjnbL5YL8b6vTp8uKPWOOhRYXDooCQ+J6Vx1/aLkw8QRbTjfYG
-	 LMFFKTWuFKWXxNYs4emFtv1FgBtOgYUK6ch6gfKFHYuN17EMXVA5CSElDiuO1S94QFg+R
-	 HCFm/3bhUokBaLnCkSceqtwdL0cx8UWxV5DGFN5IVoOE/Zit//QZ6+IeedB1twqJvLlK2
-	 p864bm8QuB8yPnwwx1rdksVI9Y1OMipew+Ms1+RiOAlqPZzO9LgOLbicpzlIC0yr6lQ==
+	t=1796049240;
+	b=NO2y8HSpPuTCzJUlBa8zp6feZC1q2k3N1eA+1hoLDl0JXgybyXchCrzmUSN8R46i5eI1
+	 npYlI76j+J7w7Sp8mfOloFnbIDtPiZNeBw5xjj4pOhTuj6ejizbREkGHeItlTbV5z3Z2H
+	 oim377jEp88pjVd0GRDsMqTm/G7HxFhPN4kEFKBvi4d2P2BruXz7c/U551CuanF1CkEZ1
+	 r40U6xBHfjqjZu4TfVHZMynJ9yf+ygPc42FU43N7oA3v+O55h7nZxpnY9aHFZZNEShNY9
+	 snEF2ztXHRRgvIEQbTWk1TOMktQNidxIaQ5ZAicjFBIj7SeWaDVfhcTAIbRq6XpFoyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048852;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=NyeIgSJs/fzIGYSr0sczwCnF4Zag3Rdr5n/Bd1JsXsA=;
-	b=KPFIYH0ZTxqnHOA0vgGZcIP/2x9pUAFWL/Ooi+HJ4T/K6jkrl05AdwgI5c0H43n1KLMT
-	 qJr2ccbceRfxQ3RVRFgUtWrz/Gksx8PqjG5BSLKdxb9jJfhwCGYf53/svewCFx9LkzzQI
-	 v/bWMgj9mXbR42/kMRaMPx1OnjbamBAsxzyNSVHd6ZkHZWltnQ1dMD8myAiMenTdqrKCT
-	 /s0uJ35ZCPpirrlWOeKmQCqNeo3aPxfs/DxR0QmX7gcV63SJEnzgH00IVmlb78iz+0xpi
-	 If9FztLZdIk1sCYeU+wP5RTXmzd+fTeyv4ktJc2jtFYVe0g8KNUY74oMUzeZvUyPH+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049240;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=CQwh4Q/LuyvUbq8DbhTkmOw73N9SFSj90wIb13gLsKY=;
+	b=H8yenM4mCwY+QAgC3e9yIlmPVhLfeuUyNuN80dcpWUDwf4bA72yQvImfX+mU0G+ET6Fa
+	 vtLUrjh0ichhMEPhJotLC9S4Fu1YTZsnJgTVbDrqpz/AgUAbS6jiVD01250MODPFfFllG
+	 xOOoUSuSopmAIR6108q6zMp49fdUPQ/xcLXEXbp/mskdexf647p5IBVNmvvGyOnS6ZfMX
+	 n/aUvJY8y/7sDn1qpuCS2on+ks6E6M1ZDE8yu6hK1PyGq+iKTlHbsCO+zkyhwPfEJcqr3
+	 VhBb28JXvL7RvZlnWkIG+xt51tKLvkSYr2guHfMXNr3ueMBCiH5xa7kt5KLsEASrCyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMQd3ARQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B643JXSD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF4AB606A329;
-	Mon, 30 Nov 2026 14:27:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18F55606A31C;
+	Mon, 30 Nov 2026 14:34:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMQd3ARQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 423E01F00897;
-	Mon, 30 Nov 2026 14:27:28 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B643JXSD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 703E91F00898;
+	Mon, 30 Nov 2026 14:33:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796048851;
-	bh=NyeIgSJs/fzIGYSr0sczwCnF4Zag3Rdr5n/Bd1JsXsA=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=cMQd3ARQRP3bZAp0vQV695M55i2CSx+8OFfhYVJblNJ3vwLoc3JLojILeOz9M076S
-	 2/oIL81dna6ITuOZXg8Hv7DevLaS2CNKFuXM1P47lMT/cn/I0lyCD3N+GBoorfCdRC
-	 TeL0BxAQiEkG2MF39+7UpxTHrEmIAZcpatpgbK9y4MCwBMqr1Ye17KgdnrL70lk3x7
-	 W8Xv736ERYhCfR2DGgEYh2VGNdHuWRbLTw8eOwJtQo6NNx2462RKz8MCk8PJDDtFEf
-	 RkwkKK7+c9mipJ1YsIKAFnme0snops5It8tey/S+UuMIKJ9I3ll1FIfozFgJ1ge1Eo
-	 IScgfKrQ6QdPQ==
+	s=k20260515; t=1796049239;
+	bh=CQwh4Q/LuyvUbq8DbhTkmOw73N9SFSj90wIb13gLsKY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=B643JXSDwfNtsSDAibcgcsC12xpkYYq9HN+CV0I0nMESEIF6apaCuyL2yScbX9FCn
+	 oj08kOktmS8LSGWbNJBJKqKoZ0bi1NWdlgwJe8hbLA02Lz0auKQ/88apmSOlSLw41O
+	 9RInda/kLRP7ie2W8SKMcQu74zk4UeVXEFxQHJ5pBJgDxzhI/NYVGkGdI75OvAgQ7u
+	 L4I5Ntjntx9YqZPsr7OwJCCRz9Juh611H6EUlbb0nif31GYMJzd03GStdn6pXSupsA
+	 +6sGyygfc/C7s/UARXF0TxHrRxK+k6cd6Qop7QUNuO/U+BTTmNa6fYr9tO20KvdLPd
+	 RmBShR4s2VNMg==
+Date: Mon, 30 Nov 2026 08:33:57 -0600
+From: Rob Herring <robh@kernel.org>
+To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+Cc: Sean Paul <sean@poorly.run>, Abel Vesa <abelvesa@kernel.org>,
+	linaro-mm-sig@lists.linaro.org,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	linux-kernel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-arm-msm@vger.kernel.org, Maxime Ripard <mripard@kernel.org>,
+	Simona Vetter <simona@ffwll.ch>, devicetree@vger.kernel.org,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	linux-media@vger.kernel.org, Philipp Stanner <phasta@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
+	freedreno@lists.freedesktop.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Mahadevan P <mahap@oss.qualcomm.com>,
+	dri-devel@lists.freedesktop.org,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	David Airlie <airlied@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Flemin Jose <flemin.jose@oss.qualcomm.com>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>
+Subject: Re: [PATCH v3 01/21] dt-bindings: display: msm: Add Qualcomm DCP
+Message-ID: <20261130143357.GA3984011-robh@kernel.org>
+References: <20261126-jshekhar-v3-dcp-v3-0-f1e9d7505039@oss.qualcomm.com>
+ <20261126-jshekhar-v3-dcp-v3-1-f1e9d7505039@oss.qualcomm.com>
+ <179604700082.3822983.825697126174928116.robh@kernel.org>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -49,83 +79,33 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 4/4] media: iris: Wake up blocked clients when the
- driver is removed
-From: bod@kernel.org
-To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Hans Verkuil <hverkuil@kernel.org>, 
- Stefan Schmidt <stefan.schmidt@linaro.org>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- Hungyu Lin <dennylin0707@gmail.com>, linux-media@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>, stable@vger.kernel.org
-In-Reply-To: <20261119-iris-handle-unbind-v3-4-52d467a13907@oss.qualcomm.com>
-References: <20261119-iris-handle-unbind-v3-0-52d467a13907@oss.qualcomm.com>
- <20261119-iris-handle-unbind-v3-4-52d467a13907@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 14:27:25 +0000
-Message-Id: <179604884531.1329975.8372974849481692297.b4-reply@b4>
-X-Mailer: b4 0.17-dev-cdd92
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1872; i=bod@kernel.org;
- h=from:subject:message-id; bh=JujaUXnsHlo0PaUg11SOR5HfJ2p4JHg2lNJPb3ogb8U=;
- b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDYfNvn5nBTDS2salRvRD+POWmJZEOL5CM+OFP
- cYNbY9LzwGJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCaw2HzQAKCRAicTuzoY3I
- Ol1eEACEfdcpSe0pqXzYbon73EQAHzepdv6/VtZzTHu6mmg1I6tWnOO0XjU5D5/xSU7Wm5hxVHr
- OvopERMd2QBZF9BesnINKET/LW3H82V/JjYeWQt+N0D8veUgzEmk1Hnh16U6gO9jirvaGrYlBJf
- KYZb2p83usgnNLIp4ro9c5t3jzaBQoi0I53SPJp5wl8hqxo+cgtlOXf5Mi9uTwPIanfhLYdwZTY
- x3+raXvEDbh+rQ4o8D7wSHH+3YQH7j5LwGnZ8IFcrzNZhrJjYBKjTGX8qvwIbutKurRB7MYPw6v
- Y6l2mOlkWSD2WskUJqA7BHNG4BI/Pr4xZpqTnw5NZtSgoY3AZw62Mbh4d+OiTNNNjqgRMNn5ls5
- zqmmXaysxoPLvKnhFJ8MvropPytl8dyYUPpRoAsdukkSqWQV4QNLc2xMz1mQLbCe50clJleWRqB
- ihX0vU+orLWN/3f9h6fZjeXSS0/LwfBWnw4Y9aSaXq+XHQ29i+GzlN1Q27kPG5ZhNFGjczTgi5A
- n7LTq4PKncjy8cLj5J9gUwsXLldsp+qW+8Hp3/akqWIHDbmq/9ts134iYQglNIOrz7papozCO4E
- 6f9TfNg6Ixa/DdRN6xIXifB/QCGjxfPnDBcP4xHkNrzTlQnXROqIz88LOhZ9HtgPERelDl6duh3
- Y+ghnAdyWGeHApw==
-X-Developer-Key: i=bod@kernel.org; a=openpgp;
- fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179604700082.3822983.825697126174928116.robh@kernel.org>
 
-On 2026-11-19 17:15 +0530, Vishnu Reddy wrote:
-> iris_remove() does not wake up a client that is blocked in
-> VIDIOC_DQBUF or poll() on an open session. The client stays blocked and
-> keeps its file descriptor open.
+On Mon, Nov 30, 2026 at 07:59:07AM -0600, Rob Herring (Arm) wrote:
 > 
-> Flag the vb2 queues of all open instances as errored after the core is
-> shut down. This wakes up the blocked clients, which fail with an error
-> and can close the file descriptor. Skip the instances that are already
-> closing, as iris_close() releases their queues.
+> On Thu, 26 Nov 2026 11:59:09 +0530, Jayant Shekhar wrote:
+> > Add a binding for the Qualcomm DCP VirtIO display function.
+> > Document the framebuffer IOMMU context, DCP INTF output graph, DSI host
+> > indices, and connections to the external display chain. Firmware-owned
+> > display resources and internal paths are discovered at runtime.
+> > 
+> > Assisted-by: LLM
+> > Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+> > ---
+> >  .../devicetree/bindings/display/msm/qcom,dcp.yaml  | 159 +++++++++++++++++++++
+> >  1 file changed, 159 insertions(+)
+> > 
 > 
-> Fixes: 38506cb7e8d2 ("media: iris: add platform driver for iris video device")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-> ---
->  drivers/media/platform/qcom/iris/iris_instance.h |  2 ++
->  drivers/media/platform/qcom/iris/iris_probe.c    | 16 ++++++++++++++++
->  drivers/media/platform/qcom/iris/iris_vidc.c     |  5 +++++
->  3 files changed, 23 insertions(+)
+> My bot found errors running 'make dt_binding_check' on your patch:
 > 
-> diff --git a/drivers/media/platform/qcom/iris/iris_instance.h b/drivers/media/platform/qcom/iris/iris_instance.h
-> index 771269e705d9..cb84753e4f91 100644
-> --- a/drivers/media/platform/qcom/iris/iris_instance.h
-> +++ b/drivers/media/platform/qcom/iris/iris_instance.h
-> @@ -50,6 +50,7 @@ struct iris_hfi_session_ops;
->   * @icc_data: structure of interconnect data
->   * @m2m_dev:	a reference to m2m device structure
->   * @m2m_ctx:	a reference to m2m context structure
-> + * @closing: set on close, skips the queue error during removal
->   * @sequence_cap: a sequence counter for capture queue
->   * @sequence_out: a sequence counter for output queue
->   * @tss: timestamp metadata
-> @@ -98,6 +99,7 @@ struct iris_inst {
->  	struct icc_vote_data		icc_data;
->  	struct v4l2_m2m_dev		*m2m_dev;
->  	struct v4l2_m2m_ctx		*m2m_ctx;
-> +	bool				closing;
+> yamllint warnings/errors:
+> 
+> dtschema/dtc warnings/errors:
+> Documentation/devicetree/bindings/virtio/qcom,dcp-virtio.example.dtb: virtio@9be8000 (qcom,dcp-virtio): iommu-ranges: [[0,2214592512,0,67108864]] has less than 4 items
+> 	from schema $id: http://devicetree.org/schemas/virtio/qcom,dcp-virtio.yaml
 
-There's already a state variable, why do we need another flag ?
----
-bod
+Looks like you are duplicating an existing binding?
 
+Rob
