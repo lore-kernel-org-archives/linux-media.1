@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796052872;
-	b=sG0xE28WY9HpSdBTNisjaxMS9L4DHM/lqB1C55pOi6CEqulh3MsvhFdj3TEA9y82EneW
-	 zV+3oRfjiV33d46/UMI3Q3erc1+GZZWHeJFHi7g8Jhwg1N44TepW6Ov1JV66mYJghWK98
-	 WfR+SswIorMPFUShe5W1Ig/ROUpPkC09wD4o2ziPqnfzcq6wdXjNWIarVxK4rx0Hhyr9G
-	 9vDhO4Qu1xr0ofdE3NI+izlkFN5gKHMxHCbuRwVhXUaNJ3c20CAGJKFC2NlH2Aii8FbRg
-	 SJKFeodtY5Pa0C6UK5YfHsiMi0/65BjO420aVppbtA8wJM24wfhLdygR+iSiNpWawYQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052872;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=aOr5yPDmf1S8y4FwtNxWSfDzQEi7fo8QOMgrrUfx5wA=;
-	b=Y/RVbaZygVRLIKCqpd0hhlxO6L2FYbLNL66LFghKD/RsvwyOhsYMyAHQosLfo0IX9PMp
-	 CbMrzdw4ODu1wyaFj9VTdtGrlJ5OLnz1iqI9u//r/3zJitfNn5p3IduRgS+FMPb6mtHyc
-	 iaJm8/MtIaFo14+RVQaAGLyp5bpMs07cjIZ+nSI+es+yDt5MG9LtbljCLpc0qK3MnRtni
-	 j65gEal2RtHd2oGY/6B+t6drLE61cH25029+MI7xYecsEg8FgGb6PP5mln6/HsE7lKgJw
-	 gFbUf2I2NUIpNtnm0c5BUyKKfBwijBq0V1dbWnOPfEH4fPIzzhk7QDc4xLqjjg3NUZA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=A0uN4vhO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.9
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011009.outbound.protection.outlook.com [52.101.65.9])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796053052;
+	b=Ao0f3sMRdgTWggNcPjXzhG6Aq3VZ6s9AfW2cxODOcguRfBtZ6eaxkzwxErcmrXo0+LNI
+	 aQcnMYSgd6FC0ApvucpRDyZVds8XM9YTa1Bdi2q1VE+Oc/gKItz6T+LdC0OhXjH7owXr3
+	 mrceFEgvGR5LUd9hJgZkeCtywgKaBcJdGCA/Omjpl1FhXsnkSSDmtO9t1NicmqrNIvrR+
+	 WrZ3hoeG6H437NiRCV/ColnPw3n5hvqv+Q4HjlGFx8hxVZVg+20hozAMLaluLhktpH7g6
+	 S7LMjMo+mowqzwABEVGUmjVdSU8stHa7cEhpP5bLfVTmrQhxej5vyGcp5am9Rr6eeCw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053052;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pTLn40DgLNIzrw1o2o2iOnL5sbrpyrNIRG3ZW3547bo=;
+	b=oXumC9ecbGK0YQzczfJYQWtKrSn3PrJopX9IZJDXaGE18zA6EceqI+ipg+a/P3BSgTth
+	 kXKnIRBl2c6+D9DFpvbMBdknDIejaQCnN1NRi0qOd166UmQy4c55LeGTVvPTrnwDFJfWU
+	 Exbt4Hhnle/1R/qsZxpEQeaS+33P0rDXcldn/+qAUPlmVkTcxpztx4w44FwqkI8I2lKbN
+	 EWNuZu8BGCrFQCn40vl9xcnYeotGcXd/FpzCmWyKzaLj+uQI9WZRXrh8rOye3JlJSp4FU
+	 JaF6mI7iO/aHwswtTq8RJ+xKfld2P7GujpUh+r6T1fIGjmIQy2DOVArwHT8YRfblDKA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=fairphone.com;
+	spf=pass smtp.mailfrom=fairphone.com;
+	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=vABdmpbK;
+	arc=none smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16C62606A31C
-	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 15:34:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16C62606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AE6C606A327
+	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 15:37:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AE6C606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=A0uN4vhO
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dOazhbnI/vcEdKUBrq/BTioZflCJiQHsp60Z7UK67c6czG1woRYa7KkofH4JyMW1OSkSrFLHPxwKN0gPS/fsRNHmrmDyeAMiYHJ9/P3NQQy+aFE+A9jf3v+AlGPvqtL1TN90XDuEqinmzAPpTIu/JRGQqvpLVkm16qvrQCapGaLMGc64Qq3JFbjRIavKmQkaEAa9I+DNPNlepXM8Cq61tpypWdlv5FBNPBx/4AivKuDIQ2XlJm3r5QbDmNG1ZhBEi/lKt6SWZki0VZTo0+hcoC0dCcQhcYGjj2OtRE2TNJmlg7SIgFfms51k8sj/yigabFRxOJH7yzSDwp5jzQrmMA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=aOr5yPDmf1S8y4FwtNxWSfDzQEi7fo8QOMgrrUfx5wA=;
- b=eVZr3yxsOX3+QWMDe3hnADUVyz4mgLArxF9hl/8PZpzhlOdZHDG0k5z9ARd9pkKcEw/q5tRIU9QKL+ByfDEvl+Lx1ZREkho3+sGQTDXNoET4SQ94dy0n6xV4lUaI56W2FGlBnWD7hpxhlQ7uAXGgL9wd9mXiWugZ1l+7+3uQayIzw8FeN/Pc3eRbdTcmVwltctzVhVat7srMynzvKimYhPgq6sptI45zdrueX1bi/uzSTe1al9w7OrYn1gavmqEq+EZ0B9Be9KTb66b1d7aOuiZWlNSzVxgEe+qTtF0N5B0zaqm2GvSgw5Xkb6aaBpCdncCQqYZzcmzkz4jDr+Rsyg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=aOr5yPDmf1S8y4FwtNxWSfDzQEi7fo8QOMgrrUfx5wA=;
- b=A0uN4vhO+k42zpvK+83eXh1YlqU2KoYzs8YXQgWJ0UoGDE6wEq/Ad2xUJJXdH3RaBNGvQDBq/HxpSSxM8rCL2SeSe11HbCAV4AXBaGuSL/UjgEcsZuJ5NlVnxsjorQ594bp6L49zNc5ZMZzzGMwWiAt7wuRqtCusMNXIfXNuXnbSq8k6zt+0aC73YfHA284rx6tIU7YnG85e0/zlNX5zkdXkoWZ+HHPxvce+QJUq8VMOCj1UnwbRPb3g5uANxwbeSS2D8rSIarFc7j3/i6N2V0ohLZUVYrWm4NYKswYboKoyDQDduguokr8+9tE2QhXxFCQsDG7v6fHiKYwhJZAm1g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from AMBPR04MB12445.eurprd04.prod.outlook.com
- (2603:10a6:20b:75e::21) by DBBPR04MB7770.eurprd04.prod.outlook.com with HTTP
- via P2P; Mon, 30 Nov 2026 15:34:29 +0000
-Received: from AMBPR04MB12445.eurprd04.prod.outlook.com
- ([fe80::ba23:1fa4:ce58:ff06]) by AMBPR04MB12445.eurprd04.prod.outlook.com
- ([fe80::ba23:1fa4:ce58:ff06%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 15:34:29 +0000
-Date: Mon, 30 Nov 2026 09:34:23 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: linux-media@vger.kernel.org, Frank Li <Frank.Li@nxp.com>,
-	imx@lists.linux.dev
-Subject: Re: [PATCH] media: nxp: imx8-isi: Fix small memory leak at unbind
- time
-Message-ID: <aw2XfxAXc7tkhduh@SMW015318>
-References: <20261130022322.22508-1-laurent.pinchart@ideasonboard.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130022322.22508-1-laurent.pinchart@ideasonboard.com>
-X-ClientProxiedBy: CPCP307CA0008.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380::10)
- To AMBPR04MB12445.eurprd04.prod.outlook.com (2603:10a6:20b:75e::21)
+	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=vABdmpbK
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6bab10842f8so13496835a12.0
+        for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 07:37:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=fairphone.com; s=fair; t=1796053049; x=1796657849; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pTLn40DgLNIzrw1o2o2iOnL5sbrpyrNIRG3ZW3547bo=;
+        b=vABdmpbKjPE9zeXHzQQA1lq0yO8MHCFYs1ySO37yKQOM7pm+AP1yQLVNkPIF5CK17G
+         3a6KJMmauF3egJQX4yZnenNUCFDnCpYadIHLNGecXSltWfqatkhzEzpc4uL5bc11kSHU
+         CDygrh/tB5wFll58I4UzmnstUUyBn45m5JHWimtuhzmvBG4+o++6Th/Lx+zuJ2KNSh0k
+         qjw1WrQc2+72y/Bb3b7T52R8Ax1SZESfCATxvSAHNz7N/4YR1YC42HYnp3rFNpEe/xkN
+         2XLrNh7zyzc/fPaH3064d9Iqm0m/zoosVywSS4T1wleSFrLRkECOQ/BnDuNMCPQMphCo
+         6cJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796053049; x=1796657849;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pTLn40DgLNIzrw1o2o2iOnL5sbrpyrNIRG3ZW3547bo=;
+        b=VFP+fYF9VjBrSvHtmdJAsJ7CpwUa+Tk8Wf/Ny6tR8PXdWUOt0OUrIFU3OmAhcqI3vi
+         BKtzRjfC1RkW3r0109Lg20PB+J8iNhJ9GU5x/C3tKtL5vDn9sZUHZstWpEjHfwl2Fz1u
+         A9Zpt+AXRCWqiMqEmptF0n6CpNnTz+AgbcdsK7geQiVGKRO6obb4bP8tKCRv8e7cPcyB
+         tmk3K1dev8fqEr2ozA7r5x1clGnh+mQXOX75qwoGpAkvyolfyuGCu1rNvkIZhWqe8Afj
+         9FVeanOJeSRVneHVf0A9OfmuR5dVR5JXCWxzXKz/qKQ1KCU/xRsJDtD1LFczy09NkWAG
+         H87Q==
+X-Forwarded-Encrypted: i=1; AL+hErFohOy4Tg0zlpnxbIyaHduMc7zLafopq2AD53J9RKTzQ3GuTkIQjKVRxi7MsE46Fj26dkZmQmzh1y6QyA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z87hUlhCcsoG4HoxcXu6veXzn+92YjKFqq5COaST4JwKi77E8/i
+	uOhOcLJqq+yCBrx8LmBWs2JAi3ttm1cAruvIUEyr8izaPoBTmsA/biZOHJE3tyPRTY8=
+X-Gm-Gg: AZFdTZfhTelaR/9fSe+tPjVN4qIE26GyHS5UpXDxUqqHhry0Bef+9hZIz194cm6btgt
+	YwfncYPMC+qr65viOxTW+0j6I9OSe5x9q7j6iX5J+qJ54KvTcdIIuXfwChQLj5mD9IINiwIgr01
+	Blla/OJ0YY7ONA+MORQ2ImOCgWqxFRvKEPcIkupor+fNeDZufvQkrE1ClHf11Jj7nGE4NVkegQe
+	74VbRZoZmOibc2lOa2PLb+hqhHk3xnr9cXVKHtoNumWV6Oo2Z+BGoE1ZcTlp5vqZqtzMWobmoCH
+	CUkxyJd4ifnXIycq3Rm//ZG1xFthY6Lc9j3G3mxEVTkcswzkMyiTWqjM3khaw9Lzrkd+ec5AJrT
+	8ktwXzqqruhgBRqzgf+RR9eHwHcYKEoHnDTThk2SkYY12PUrapK6n9uMvTn1rd6tmmUZl/B/NZj
+	KoocKR+nB3BXRu78j3Kvg+EKdIVzvSn6vNOpBEljv+9zVEBVHiZtSl58ObhjAjcdT6+0Sxr8m1b
+	oi3H+Ua43n9bb85UTif4E3zHgtt6ovUaNoFy6GxfV2uKVax1I3rloxtNAO1f1DwojV/SHEpWcMi
+	rRRtOpUa+XyRg8AQUt4YuXdTiGPc38b7191cL0E80c8wLwzVIz7rxif8Tdtu8Mcc4gO2tXzET8V
+	+J4Pg6SP/PCzDCKrRsAOBwtySJ7z9ltPf8PcBM9KMH8bbkbw=
+X-Received: by 2002:aa7:d34a:0:b0:6b7:834c:ebaf with SMTP id 4fb4d7f45d1cf-6ba1fb13207mr17174256a12.12.1796053049429;
+        Mon, 30 Nov 2026 07:37:29 -0800 (PST)
+Received: from [172.16.220.224] (144-178-202-138.static.ef-service.nl. [144.178.202.138])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba9b131d3bsm11573175a12.34.2026.11.30.07.37.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 07:37:29 -0800 (PST)
+Message-ID: <0cbd841d-dbc0-4937-b9fe-9f6316cc48d3@fairphone.com>
+Date: Mon, 30 Nov 2026 16:37:28 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -93,100 +93,168 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AMBPR04MB12445:EE_|DBBPR04MB7770:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 86bbdb43-6a4b-40a2-934f-6412fad377dc
-request-id: 15a79ed1-bfb4-40a7-40cf-08df4ef76c0e
-X-MS-Office365-Filtering-Correlation-Id: 15a79ed1-bfb4-40a7-40cf-08df4ef76c0e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|19092799006|376014|23010399003|366016|6133799003|18002099003|22082099003|10067099003|11063799006|56012099006|261028144727099003|261102123227099003|261022105027099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	kbUlnYrduXIGyxIeUjfVMab8mTOBgzPqEDuxex0leMdGcIFlpO+LAO/oXZ/dBh4q2DBTAxvi27m8QcMokCCkHvukcyol1w9tdOH1UWCleT6tAWGS1sY3TKfvJY6yEk+8OiElMrM1wdQh/oAgDPvaxSTxB/2k7EiTtOUTtcIDbZyncoH37lkMSgUCNnIeUCMYcCSswMp432Kypm0zvMU61IVtcF5OFFKXKG1X6brKnKTpxOp41NaKSUdzj/PyO/PAJLcbr5ZrEa+5OGCRwKY06Ul6HPxV6oXXTPTZaaImJCOZyA3KYETRDUTbTwJ9N6Xr7b+9MJTLYzWYC1GYGa/U2HlbvtztTvzQ+8PMpYs9SaWeJOhzAvhQSVCN1s4sJFcYU4RmgePJcYCfSgkY/ODurCczUCd7lorVDChwV882iVd2V5ljtiD8HIyc4QFhQqMVHfuw0Lk9uiwSGBqWBs8RILc9nifm8AAuhVmz1iZAN1EPgkNam2w6Vxi6vjZbLXDaryS2vT5pIAb4zdDm2QlX7YqitanxHyKJhbnDxtro1dD/eVQmqUl/x93qHw9IRxSf2cQAKIp+HGwndCY3cI9oINQ3vejfzeu1ZTYH5ZFO/nKMoKT9USgbWFXQX9Klsw4M39IWNwrK3W4mczTncuqsEtJV4BS2OmioZzVWViE311E=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(376014)(23010399003)(366016)(6133799003)(18002099003)(22082099003)(10067099003)(11063799006)(56012099006)(261028144727099003)(261102123227099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?zHqT3C8r9Jktu4hjChfoNwVdYAyKy32/OUjeDyFIUOvk7i+Lj7pFvu7Iufhj?=
- =?us-ascii?Q?5PJs5nySAbqnV1dzVA5k1Q0YJD+NXoRgVP8/z9YSZqHYoGkaxAnGnWp/93Z4?=
- =?us-ascii?Q?usAGbNheEBCn7QYw8Nc53fTQa4UHb87dFGIcCfBDnbiR+Y7yCxvfYcikysRp?=
- =?us-ascii?Q?fTK/Z7t5ogLdSjuqqpBOSz7ZPRnSgLzgw+a8MDi2fR4e+Y+BeeNyr9P2pjcQ?=
- =?us-ascii?Q?jSVFywwC7HiHU58IVAK27kidA3dGEMsGHS8nAb8Dzr6PoKFf+ax/Vrg0jBdC?=
- =?us-ascii?Q?hhd7lJHjGvSAdGE7iiKsGtbARhckY5INaU+SeEA/HvnmhLYX7yRxLbRDI/UJ?=
- =?us-ascii?Q?8uzKI34y2m1q68wfoAxcCCBCyI1jHhFjSdiI0vjenMPkPLjBvUAwL349tfWl?=
- =?us-ascii?Q?cKtRF0/SwWspp4++sLv6g+lroSiKrTHlRSgyEoqF44Hf0elNrnV1f7YrAhDz?=
- =?us-ascii?Q?qS6QzysHvOcP0DXWsAVFg55JyP4PoD7SRbXOFZBJVWrC3dsO974wGcAeptGp?=
- =?us-ascii?Q?99zVqAgJlowhZMw1GINcCbtKpNYlRn7rQjstsOazWVZ5+uthPlbB9ao7jUXy?=
- =?us-ascii?Q?LFeoaui3iHExtM/eUK3AJSQhC/rIXUsFaZZisYD0OBI3LZGWG/9FZh/pH78l?=
- =?us-ascii?Q?WYWt7P8uakzBCti6/Lx5eZr7GkpjzIOPE5wZl3CB+WM0cY8JXgUv16jxLprA?=
- =?us-ascii?Q?u4JSObSY3y3/q5Y7MsyMTWSVT7iBjYI64vj/wr5LJDvX+3PDtBi2dPgfcjRx?=
- =?us-ascii?Q?FfTAfs2jDzkKlYQQH64+BTgN+TW1jlEZLBHATG81aMaICT3dh8eciMSj676s?=
- =?us-ascii?Q?q8QG2u8gFZCVAaEyw5hibIhlXpTL2TuPSLazO9lfjsyAAGCAtxtt7FeGVexc?=
- =?us-ascii?Q?pyaAslX9c3moWcJmwiBAWqlEIcfHH/fsyL+LF32v29DjjmIfenyso4IMpnrX?=
- =?us-ascii?Q?/5W5X+3yeMbslc6jGK5QGe8MDAGQdsow/ArsTWYmYQvq9ldurAkJPCDrVylx?=
- =?us-ascii?Q?Be+v/FwB0nB/wgGYtKlA9iAuEmQcFyu7awK43C5HShVepA957KO+1baZD2Cp?=
- =?us-ascii?Q?Pw3uXygdrYI1bmid+Dfm16zkcJo0ZdPw4AYDMaQ8L+ddg7/ZLINFySNuzJST?=
- =?us-ascii?Q?Ut/RlwNP/TDEcaQV/RXQKFAPBSiYw0Uu7BTe2SlvZkLxT/oMiFBrxG9DL8XN?=
- =?us-ascii?Q?5o6+TFLa5S+AwM8KQXh/vJbCIDyxis34iqCNwiRqayvklgFCjmoYSgsCOf+e?=
- =?us-ascii?Q?WMs4paAMALIDbjSkSwMna5gaSCF1G6cbHtfjs/DwU6NpRgfh6uNM+NZnMn+q?=
- =?us-ascii?Q?w2xng1YVPdDOKCaFFVIrmHwvqKSGM/2LOy0XOg4WlVocCpGQhkZaBQ4k5ICC?=
- =?us-ascii?Q?EZL3ZBjVJhQNBjDTQAyTmmz/0xt+b82dyvC94X/2wgAQdBNcKdlVYxrsLBXV?=
- =?us-ascii?Q?bxZ/Nzo0llRONHFBittZGSHY9pyKdB8+fdZYSwSMy/115nStbWBxSD7vgoxc?=
- =?us-ascii?Q?D3+PpBgLAnCywSvjJkBydPA5ZuEYhegOdq0JVhxCSWUBiTWPV1EcKH0v9PeG?=
- =?us-ascii?Q?uziZl48AFgf6r9maYp8OMoP3hKy5e9Qr3zSD6Cc1I9S/uWK/TpHPI0t0TCCX?=
- =?us-ascii?Q?nEy3LYhkXyC/IOGvh6ypuO2XCsMTO9mtMDsmgytAbrpN4dnfCqnE2liFO7wg?=
- =?us-ascii?Q?W2cVXtyEbe2IDXCSI13b6tsUIFW0SgbHmzC2W2A8yr9SnU6RydYJPld3NO7W?=
- =?us-ascii?Q?fhAsQSto2aHA4bxbpDI560QrF7b9yBwywl+QIR1hzR27qo11qwBI?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 15a79ed1-bfb4-40a7-40cf-08df4ef76c0e
-X-MS-Exchange-CrossTenant-AuthSource: AMBPR04MB12445.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 15:34:28.8804
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 4Gjw+BHcCD9KN7ZHOEdVBMFjopqvZLZK/MFsF6WMJCmNREaHqOHUeIKgdWaiIMJs/mr11wx5Zj59vAmLVEw5VNpGOeW8RTwJBezRj/Q0o0UdBcWbs3vevTnj1zLacWDZ
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBBPR04MB7770
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/3] dt-bindings: media: i2c: dw9800: Redocument
+ DW9800K
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, =?UTF-8?Q?Andr=C3=A9_Apitzsch?=
+ <git@apitzsch.eu>, Luca Weiss <luca.weiss@fairphone.com>,
+ Daniel Scally <dan.scally@ideasonboard.com>,
+ Sakari Ailus <sakari.ailus@linux.intel.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Hans Verkuil <hverkuil+cisco@kernel.org>, linux-media@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, stable@vger.kernel.org
+References: <20261119-b4-dw9800k_cleanup-v4-0-df26c431595e@fairphone.com>
+ <20261119-b4-dw9800k_cleanup-v4-1-df26c431595e@fairphone.com>
+ <20261121-judicious-vengeful-ant-f9bcb1@quoll>
+Content-Language: en-US
+From: Griffin Kroah-Hartman <griffin.kroah@fairphone.com>
+In-Reply-To: <20261121-judicious-vengeful-ant-f9bcb1@quoll>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 11:23:22AM +0900, Laurent Pinchart wrote:
-> The probe() function dynamically allocates the pipes array with
-> kzalloc_objs(), and doesn't free it at remove time. This results in a
-> small memory leak. Use devm_kzalloc_objs() to fix it.
->
-> Fixes: cf21f328fcaf ("media: nxp: Add i.MX8 ISI driver")
-> Signed-off-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-> ---
+Hi Krzysztof,
+On 11/21/26 11:43, Krzysztof Kozlowski wrote:
+> On Thu, Nov 19, 2026 at 10:51:23AM +0100, Griffin Kroah-Hartman wrote:
+>> The DW9800K's properties are too different to justify sharing the same
+>> bindings file as the dw9719, Create a separate bindings documentation
+>> for the Dongwoon Anatech DW9800K with its updated properties.
+>>
+>> More specifically:
+>>
+>> The DW9800K did not share the SAC1 and SAC6 modes
+>> that the DW9719 used.
+>>
+>> Description of vcm-prescale does not match the calculations labeled in
+>> the DW9800K datasheet for how clock diving rate is computed.
+>>
+>> New property timing-control introduced to offer more fine-tuned dividing
+>> options available to the DW9800K.
+>>
+>> Signed-off-by: Griffin Kroah-Hartman <griffin.kroah@fairphone.com>
+>> ---
+>>   .../bindings/media/i2c/dongwoon,dw9719.yaml        |  1 -
+>>   .../bindings/media/i2c/dongwoon,dw9800k.yaml       | 91 ++++++++++++++++++++++
+>>   2 files changed, 91 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9719.yaml b/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9719.yaml
+>> index 8e8d62436e0d0c4f9af9e52262b23881abd37cec..38db0764c0f70ad49295dcddc182b7e100a68b29 100644
+>> --- a/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9719.yaml
+>> +++ b/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9719.yaml
+>> @@ -21,7 +21,6 @@ properties:
+>>         - dongwoon,dw9718s
+>>         - dongwoon,dw9719
+>>         - dongwoon,dw9761
+>> -      - dongwoon,dw9800k
+>>   
+>>     reg:
+>>       maxItems: 1
+>> diff --git a/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9800k.yaml b/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9800k.yaml
+>> new file mode 100644
+>> index 0000000000000000000000000000000000000000..99f3b506cf12c63ddef1e3d18fd59179a5e7800c
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9800k.yaml
+>> @@ -0,0 +1,91 @@
+>> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+>> +%YAML 1.2
+>> +---
+>> +$id: http://devicetree.org/schemas/media/i2c/dongwoon,dw9800k.yaml#
+>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>> +
+>> +title: Dongwoon Anatech DW9800K Bi-Direction Voice Coil Motor (Bi-VCM) Controller
+>> +
+>> +maintainers:
+>> +  - Luca Weiss <luca.weiss@fairphone.com>
+>> +  - Griffin Kroah-Hartman <griffin.kroah@fairphone.com>
+>> +
+>> +description:
+>> +  The Dongwoon DW9800K is a single 10-bit digital-to-analog converter with
+>> +  +-130 mA output current sink capability, designed for linear control of
+>> +  bi-directional voice coil motors (Bi-VCM) in camera lenses. This chip
+>> +  provides a Smart Actuator Control (SAC) mode intended for minimizing
+>> +  mechanical vibration.
+>> +
+>> +properties:
+>> +  compatible:
+>> +    enum:
+>> +      - dongwoon,dw9800k
+>> +
+>> +  reg:
+>> +    maxItems: 1
+>> +
+>> +  vdd-supply:
+>> +    description: VDD power supply, can range from 2.3V to 4.8V
+>> +
+>> +  dongwoon,sac-mode:
+>> +    description: >
+>> +      Slew Rate Control mode to use: direct, LSC (Linear Slope Control) or
+>> +      SAC2-SAC5 (Smart Actuator Control).
+>> +    $ref: /schemas/types.yaml#/definitions/uint32
+>> +    enum:
+>> +      - 0 # Direct mode
+>> +      - 1 # LSC mode
+>> +      - 2 # SAC2 mode (operation time# 0.48 x Tvib)
+>> +      - 3 # SAC3 mode (operation time# 0.72 x Tvib)
+>> +      - 4 # SAC4 mode (operation time# 1.20 x Tvib)
+>> +      - 5 # SAC5 mode (operation time# 1.64 x Tvib)
+> 
+> That's ABI break, although you explained the reasons, but ABI was
+> released and I think this can easily support older ABI while fixing
+> things: simply use old values without SAC1 and SAC6.
+> OTOH, how did DTS work with value =2 (so SAC1) and =7 (SAC6)?
+> 
+> 
+>> +    default: 3
+>> +
+>> +  dongwoon,vcm-prescale:
+>> +    description:
+>> +      Indication of VCM internal clock dividing rate select, as one multiple
+>> +      factor to calculate VCM ring periodic time Tvib.
+>> +    $ref: /schemas/types.yaml#/definitions/uint32
+>> +    enum:
+>> +      - 0 #  Dividing Rate -  2
+>> +      - 1 #  Dividing Rate -  1
+>> +      - 2 #  Dividing Rate -  1/2
+>> +      - 3 #  Dividing Rate -  1/4
+>> +      - 4 #  Dividing Rate -  8
+>> +      - 5 #  Dividing Rate -  4
+>> +    default: 1
+>> +
+>> +  dongwoon,timing-control:
+>> +    description:
+>> +      In LSC mode (252 + value * 4) * divider value in microseconds
+>> +      In SAC mode (6.3 + value * 0.1) * divider value in milliseconds
+> 
+> This should use property units, so microseconds.
+> 
+> Best regards,
+> Krzysztof
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+I dont have time to finish the next revision yet, but is this updated
+bindings more in line with your perspective?
 
-> Not Cc'ing stable as devm_kzalloc_objs() is too new (v7.4-rc1) so
-> applying the patch on older kernels will fail. Manual backporting isn't
-> worth it as the leak is small and triggered by driver unbind only.
-> ---
->  drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c
-> index 0ae5f35e017c..9373a5256224 100644
-> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c
-> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c
-> @@ -488,7 +488,8 @@ static int mxc_isi_probe(struct platform_device *pdev)
->
->  	isi->pdata = of_device_get_match_data(dev);
->
-> -	isi->pipes = kzalloc_objs(isi->pipes[0], isi->pdata->num_channels);
-> +	isi->pipes = devm_kzalloc_objs(dev, isi->pipes[0],
-> +				       isi->pdata->num_channels);
->  	if (!isi->pipes)
->  		return -ENOMEM;
->
->
-> base-commit: fb8b2c10a588f1384b98280b1c32307da9db4747
-> --
-> Regards,
->
-> Laurent Pinchart
->
->
+   dongwoon,sac-scheme:
+     description: >
+       Slew Rate Control mode to use: direct, LSC (Linear Slope Control) or
+       SAC2-SAC5 (Smart Actuator Control).
+     $ref: /schemas/types.yaml#/definitions/string
+     enum:
+       - direct
+       - lsc  # (operation time# Tvib)
+       - sac2 # (operation time# 0.48 x Tvib)
+       - sac3 # (operation time# 0.72 x Tvib)
+       - sac4 # (operation time# 1.20 x Tvib)
+       - sac5 # (operation time# 1.64 x Tvib)
+
+   dongwoon,vibration-period-us:
+     description:
+       Vibration period of the actuator (Tvib).
+     minimum: 1575
+     maximum: 100800
+
+Thanks,
+Griffin
