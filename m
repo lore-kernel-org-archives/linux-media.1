@@ -1,84 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046415;
-	b=bzOAuJY9Zu3NMTtg5MBe5QVyCksr48o92xym8oI+dMxvsDYIcuB0sCTIhKR73NEXFVNg
-	 e+Or3S6Zj72RGdgflXLe/vsPx1qefuKBnZgOcz/BdBRmulus0I7wlTDD0cqfvdDU1bvu0
-	 7MljbrCItTCU/CcYQft6z7wsTszzC1qYbliIzQFwItt2NwO/sXxoDGoHa0iMW7HbwESAb
-	 S+E154ZTdXxal+UbVCXUMwqeEzCQp5J/mO/AY16AdYXOzLF4pRjKIGhPhwt1j5bhH+MiU
-	 wfN/XMpVvYBkTFQr5OtPgJAUPrZrwBe/WL16/sC6SB05MDU9YmMhGcpIiTvhqM2WJcQ==
+	t=1796046623;
+	b=hxS/KvSEqFjvMvtx/irUtvCEkR/lOzgvB9eI6GKUp+SjAhElmJDOoef4NzAIGAu2an8l
+	 MymH6AfCodvs8Ol85cffMCprgolvvxaA7KuyRTfN76Rm0M/oEjWUtya3NFY5+R/tnmCxY
+	 w4WKm970Btni+8t0NKFp3ir1C9yn36o8yWYbJWUrmQqYKQGGtfmZtzp2yQx3JMuFabeqG
+	 4qIyh8eK9EyXGod+0Y8i0Wq9pbeILmCDp2EpY7qH2xBZH6D7WSG03Hd+DG1WsSEaABa37
+	 CPJOmqCYVyMGgU7zAs4cVmkwZdpajBk1E/nextXQhHbAZBcvUWudfkSpR5fawQRpDVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046415;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
-	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046623;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=JbVF3BT6qO8uzoXFgGUBpTdNznSXHu+u/mUb0HlCTcY=;
-	b=IVxtP77VgQ4XTVonqqYvi4K+MMzdGbXwq03zOzgsIKIC6vv4ipaOnYte/FuBnfkvwAf2
-	 RydkV8//i8HXCLhQ7A0jXDGk8qWFgOeKlpN4sGLhLRidQ5uKr1UJJB5ImLmZ6DANtQ8dM
-	 U2Z3qiv0szo4VtTq0QVG/8xvD8IHcuCltalccly/If3bCKfToortJ6EShDZZ6VJJxT9Xp
-	 +toibJu9D0pwxaog/2ZI3pCZMHPe1ljvfflmVjGABOtLcB4aeYOS2WQXQccUtYZiiSVdZ
-	 SOhsUwte5Hac/xxcRpFeGr8njJy17nbqyF+bba9jaPhRvAlF/eqHOdQtuD+JcOmbslg==
+	bh=i+GPeqWKqSKDIOFidhlOkXd9n2fJWwXPvUhuviAlF9k=;
+	b=QGM8VOQ9Nt0SddA/X0a6ORDNJ4T9gBMe2mdbK8rrR4pTKUy649RSjr+9h/euprPshOsZ
+	 7MDYRaMnrM560nmtVhUIO/YTnJgcGAgTZFCeavUD8n28MisE3/LYd9r9kx6oFKdlIjc2Q
+	 qTN07MhuvUBTG7YeVPWwWr+cCMkWmVZW51DGLlMLZgwyiEqigF7keiSoytYhdYU00GGyl
+	 72NKZkIiAk1Vw98+yWJh43zGtGsX1olKs5pebZziftvdSGpUqteu1w/9Xicxuyt0RpHV/
+	 LkJcFRU0hoDNBczKBH1fINFfvgAk3xrPGhmXzNuOkco3ciXobozW2+4icHquH+R0cmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jBQNEUXt;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=VfioLt0K;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DD8B606A680;
-	Mon, 30 Nov 2026 13:46:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DD8B606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23B40606A31C;
+	Mon, 30 Nov 2026 13:50:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23B40606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jBQNEUXt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796046415; x=1827582415;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=JbVF3BT6qO8uzoXFgGUBpTdNznSXHu+u/mUb0HlCTcY=;
-  b=jBQNEUXtrK2O5jQiLXNF9jaRcPlmJf9FF0jyk16gRLcy2QZZMlE5oVYF
-   cHFgP4LQdPbjFcyGvNSVO6Z6qB2zpFRd5Qegyq1bU3FL5mEMvFEuF4oxk
-   KMMfVzBED+4aZnalJbB9ctr6197HFoZp31PJa1tj6BHyUAR/MLyjoa9XE
-   g1BCYkcf1yr/e/5kDK4ZSLkXMR8U/EeZxuqUjQpQDAFAIwb1eo8Y6fZ1i
-   IBGEHyG1xjoWF0YxX1924QkoGh+bBZ3r18LMslVSKVdytDN5CJ/UavsFU
-   z4NfAvlDGMLct2Q+sbUWLlNw1XAl91MwDlT697RrKM+V86rpoB1FYaxId
-   g==;
-X-CSE-ConnectionGUID: CcE4o+DvRGWhIQboIU8DSg==
-X-CSE-MsgGUID: /7havDexTHqbwMbPwsYtBQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4726946"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4726946"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 05:46:54 -0800
-X-CSE-ConnectionGUID: 80kV3xRARamVqQxPpzojZA==
-X-CSE-MsgGUID: z2zxk61kSWq61CVfcl/j9g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="14695465"
-Received: from pgcooper-mobl3.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.244.121])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 05:46:52 -0800
-Received: from kekkonen.localdomain (localhost [IPv6:::1])
-	by kekkonen.fi.intel.com (Postfix) with ESMTP id 296B4123268;
-	Mon, 30 Nov 2026 15:46:49 +0200 (EET)
-Date: Mon, 30 Nov 2026 15:46:49 +0200
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
-To: Paul Menzel <pmenzel@molgen.mpg.de>
-Cc: Antti Laakso <antti.laakso@linux.intel.com>,
-	Sarang Sapre <sarang.sapre@intel.com>,
-	Divyamani Tripathi <divyamani.tripathi@intel.com>,
-	Manik Bajpai <manik.bajpai@intel.com>,
-	Hans Verkuil <hverkuil@kernel.org>, linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [BUG] media: ipu6: use-after-free in v4l2_release() after
- unbinding intel_ipu6_isys
-Message-ID: <aw1-SbVhPQW-eVlh@kekkonen.localdomain>
-References: <abcc474a-bd58-45da-8551-d7925ca18d52@molgen.mpg.de>
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=VfioLt0K
+Received: from killaraus.ideasonboard.com (p773008-ipoe.ipoe.ocn.ne.jp [153.242.130.7])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id B2D4E4B0;
+	Mon, 30 Nov 2026 14:47:43 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796046464;
+	bh=eAWBijS59IkhQBACp18IUbue8HQ4tfesT+KW0vWu7Yk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=VfioLt0Kko6XBuB3P9pNRlWHeDG9RORbkuLv25vd5Sm//9uLhGiWnDUi7qyMt0SDO
+	 zIytOPahRYN/93PrJ4nO5SSZyEc54E9zhe3TtHUcwXyyXumtC/9xvQ1xtyhCj4nP+R
+	 2p0SitEucBu9+C6Ogi978RgXotGpPE2GlGQqGZr4=
+Date: Mon, 30 Nov 2026 22:50:17 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Hans de Goede <hansg@kernel.org>
+Cc: Ricardo Ribalda <ribalda@chromium.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/3] media: uvcvideo: Convert one quirk to a per_device
+ check
+Message-ID: <20261130135017.GF24781@killaraus.ideasonboard.com>
+References: <20261002-uvc-sorted-v1-0-65f52e4d7e16@chromium.org>
+ <20261002-uvc-sorted-v1-2-65f52e4d7e16@chromium.org>
+ <20261130132132.GA91231@killaraus.ideasonboard.com>
+ <7ed3b0d0-997d-4e5f-b630-d6b9071f0b68@kernel.org>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -90,24 +67,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <abcc474a-bd58-45da-8551-d7925ca18d52@molgen.mpg.de>
+In-Reply-To: <7ed3b0d0-997d-4e5f-b630-d6b9071f0b68@kernel.org>
 
-Hi Paul,
-
-On Mon, Nov 30, 2026 at 02:04:11PM +0100, Paul Menzel wrote:
-> Dear Sakari, dear Antti,
+On Mon, Nov 30, 2026 at 02:41:38PM +0100, Hans de Goede wrote:
+> On 30-Nov-26 14:23, Laurent Pinchart wrote:
+> > On Fri, Oct 02, 2026 at 03:29:06PM +0000, Ricardo Ribalda wrote:
+> >> It is the only quirk that does not use USB_DEVICE_AND_INTERFACE_INFO...,
+> >> convert it to a usb_match_one_id in uvc_status.
+> > 
+> > I don't like this much, partly because it's a hack to enable 3/3, but
+> > more importantly because it shows that 3/3 won't work if we later have
+> > to add a device match that depends on bcdDevice. Can we do better ?
 > 
+> I'm not a big fan either. Thinking more about this: how about if we keep
+> this as is using the long form to specify the quirk, but move this single
+> quirk outside of the /* keep-sorted start block=XXX */ block ?
 > 
-> On a Dell XPS 9315 (Alder Lake, IPU6 8086:465d, BIOS 1.26.0), unbinding
-> intel_ipu6_isys while a video or subdevice node is open and then closing
-> that node accesses freed memory. With Debian’s 7.3.5 this hung the
+> We can add a comment below the sorted block that quirks which cannot use
+> USB_DEVICE_AND_INTERFACE_INFO() need to be put below the sorted block?
+> 
+> And then move this quirk there ?
 
-Unfortunately you can't do that at the moment. You'll have to drop all file
-handles to the device nodes related to the media device complex if you want
-to unbind related devices (relatively) safely.
+I'd prefer that over this patch.
+
+> >> We could probably just use normal USB_DEVICE_AND_INTERFACE_INFO and
+> >> ignore the bcdDevice version, because the code already checks that
+> >> interval needs to be > 16, and I would expect that the newer versions
+> >> have fixed that.
+> >>
+> >> Since I do not have access to the hardware this is the most conservative
+> >> approach.
+> > 
+> > I actually have that device, but I won't have access to it before I
+> > return from OSS Japan :/
+> > 
+> >> Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
+> >> ---
+> >>  drivers/media/usb/uvc/uvc_driver.c | 11 -----------
+> >>  drivers/media/usb/uvc/uvc_status.c |  7 ++++++-
+> >>  2 files changed, 6 insertions(+), 12 deletions(-)
+> >>
+> >> diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
+> >> index b789bc55e02b..049566a4e5f7 100644
+> >> --- a/drivers/media/usb/uvc/uvc_driver.c
+> >> +++ b/drivers/media/usb/uvc/uvc_driver.c
+> >> @@ -2740,17 +2740,6 @@ static const struct usb_device_id uvc_ids[] = {
+> >>  	/* The Imaging Source USB CCD cameras */
+> >>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x199e, 0x8102, USB_CLASS_VENDOR_SPEC,
+> >>  					1, 0) },
+> >> -	/* Bodelin ProScopeHR */
+> >> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> >> -				| USB_DEVICE_ID_MATCH_DEV_HI
+> >> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> >> -	  .idVendor		= 0x19ab,
+> >> -	  .idProduct		= 0x1000,
+> >> -	  .bcdDevice_hi		= 0x0126,
+> >> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> >> -	  .bInterfaceSubClass	= 1,
+> >> -	  .bInterfaceProtocol	= 0,
+> >> -	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_STATUS_INTERVAL) },
+> >>  	/* MSI StarCam 370i */
+> >>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x1b3b, 0x2951, USB_CLASS_VIDEO, 1, 0),
+> >>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
+> >> diff --git a/drivers/media/usb/uvc/uvc_status.c b/drivers/media/usb/uvc/uvc_status.c
+> >> index 97c939206302..6f8eaecad3dc 100644
+> >> --- a/drivers/media/usb/uvc/uvc_status.c
+> >> +++ b/drivers/media/usb/uvc/uvc_status.c
+> >> @@ -254,6 +254,10 @@ static void uvc_status_complete(struct urb *urb)
+> >>  
+> >>  int uvc_status_init(struct uvc_device *dev)
+> >>  {
+> >> +	/* Bodelin ProScopeHR */
+> >> +	static const struct usb_device_id bodelin_proscope = {
+> >> +		USB_DEVICE_VER(0x19ab, 0x1000, 0, 0x0126)
+> >> +	};
+> >>  	struct usb_host_endpoint *ep = dev->int_ep;
+> >>  	unsigned int pipe;
+> >>  	int interval;
+> >> @@ -282,7 +286,8 @@ int uvc_status_init(struct uvc_device *dev)
+> >>  	 */
+> >>  	interval = ep->desc.bInterval;
+> >>  	if (interval > 16 && dev->udev->speed == USB_SPEED_HIGH &&
+> >> -	    (dev->quirks & UVC_QUIRK_STATUS_INTERVAL))
+> >> +	    ((dev->quirks & UVC_QUIRK_STATUS_INTERVAL) ||
+> >> +	      usb_match_one_id(dev->intf, &bodelin_proscope)))
+> >>  		interval = fls(interval) - 1;
+> >>  
+> >>  	usb_fill_int_urb(dev->int_urb, dev->udev, pipe,
 
 -- 
 Regards,
 
-Sakari Ailus
+Laurent Pinchart
