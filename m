@@ -1,60 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796029782;
-	b=107xxRsNMt90lV9YRevo/2zGFFZX2AT2HsIOEdyoFbjz3bd6WmOU3oy6nuBJRSODLczT
-	 dvoGB/XEdq7+xmMcAHbYcYnc9RoZ/YzccIj5cm25flc4Tk2qnj4g84ffinZ68Llvji/L8
-	 +tHIsmruen3J0bV9seiVMMAa/FA5VP0RKSZANnRJ43ErEfuCzwc/XoYyNjJcAa+tRwBUD
-	 SfpK6/TADcVxG1nKI6vAXC8iAr1ilacHto2CsNAlP+u6sk80NcT4DRzC+76/Vdw/5f99V
-	 RxXmBY2exk7svXrTm6lKFCfmRIyDThJEhD2m2Cr4k79u+A3E0RAYq5MkoW3rGlT5JrA==
+	t=1796030272;
+	b=OVgEEmxi84WijOTfy8x1R+HmfXGaodBlC0jiPHxDoRKRiF9ys3s4GuSBKAl5pnMI1oHj
+	 2lbpt/HLuqga0x/aafzYsgNfTZxZoR+/ZbQKXNEw8cZQhw0a+nPwRfqTxbhtOzMTDVMMo
+	 Z+qSdeWvLGk+TiwtikWsYEPfkIscjeUID4pVVDm2CW9/nAfTggmeZMNHRZqbigCTtlPYY
+	 ckObDyYtD7KQDQzy7VfkKoaG+vnxtYR4GdYok0k13QDnLlkRK8Z8+U5P6ma1K+rjd+vNC
+	 Cu2rUv0JR3fXsyrQ5yhLKTGK3J9HAvQZsUMHrZ+k8FoKipmokqm/gHf4Xht5ypkMa8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796029782;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=GS8PZ0u09KP6fPUGDhDdiuoUuc83vucohXlJkIlBmYY=;
-	b=L6TitGQNFgjvMfJP2rW+Qp0kw149Km63I0/xwWztRgG/AKExcBEdwU4NxbscjeKd1aBU
-	 qoOMO0uhJenL4zMsEk7Y/WXi1XvIYxCT0SI15dc3W8fABjatgT5Uj5kTsqpHzwSSabCaD
-	 pXmVjgEEp6KbJHgz8PBGFZOqfB050uJTB7PPUOFCtmHirEZwMlGnoYZE9sHvb4AULoHR/
-	 Eef9kZPzQhFB87OlN6bvpbOQkJe3oseAsLlkXkIt5hvKxeGHUL40TvZAAlbrdLMemSUMz
-	 LeIOdsxq5eUy0ETUJvI1DfqX6Ki1vNkh7sFw4tLmZGgAVYUNsL9NajFvaavWrXiujzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796030272;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=wHfPa7lJwBFGj9/m5h+OUuv1zXXhk6zD8jt9WgCWj8Y=;
+	b=N4WaElqeHARtt5A3JgClT0ltQSk7WJd4c77mytbrfQ2dDaFRb859UHnDmYRQYexQZngR
+	 w48ciRYsomJcPIBKLULHiPQocZUP582/pcvXTNcNZmsECGv49VKtktqxgPr7tIC+hh+lr
+	 w7e40ooeKInJUzDjRdDNpxMIGEs7LmoH/6e62p04jGvt2hj+PCIFkuZZNSVAnDPsVtQC0
+	 qq9pJNlaJZwRRxPJkcyJHKMBpiFfvjBuOyWhPSAbv6yU384TpuxFju8DFhPcGARuHasM0
+	 TPhW5A4wNa3NIu0gRGsedpuEJ5tgRw9aYULQPOY9yteDDZp/dnOyvBblMBYGDy0NJ3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=rM9a6VYH;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Pj9diSkt;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SP2gr94r;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2513A606A329
-	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 09:09:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2513A606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0048B606A31C
+	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 09:17:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0048B606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=rM9a6VYH
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261130090932euoutp0265c14eb3ccd6f4cad1f413b2226758f6~sx4-uUNih1485514855euoutp02X
-	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 09:09:32 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261130090932euoutp0265c14eb3ccd6f4cad1f413b2226758f6~sx4-uUNih1485514855euoutp02X
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796029772;
-	bh=GS8PZ0u09KP6fPUGDhDdiuoUuc83vucohXlJkIlBmYY=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=rM9a6VYHDPTLMNA2nXNg/8iuFDNp8mfuENQmYu7uD7d8bbuSNklC8Sf6x8Fei2+le
-	 8ydBi8M8BRezxyCiAg5wlRx8subu9JGxgouyRvilELW9rWPBG0AwvqtFLL0EqncT+W
-	 Bnf6Rx+3SkBuPwOrE7d+Bpc0bkajzOGrfvMiXFxE=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261130090932eucas1p1b7cd69615f943ff521ad086e8f0909f8~sx4-XLeT82413624136eucas1p1U;
-	Mon, 30 Nov 2026 09:09:32 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261130090930eusmtip2deabc7060a7ebc747e6f2dcd9c02927c~sx49v2ASi0835808358eusmtip2X;
-	Mon, 30 Nov 2026 09:09:30 +0000 (GMT)
-Message-ID: <874f643c-7958-4685-9b27-f185e976bc13@samsung.com>
-Date: Mon, 30 Nov 2026 10:09:29 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Pj9diSkt;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SP2gr94r
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5Ghpn787192
+	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 09:17:51 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	wHfPa7lJwBFGj9/m5h+OUuv1zXXhk6zD8jt9WgCWj8Y=; b=Pj9diSktLKFn7fZB
+	CascL2vgKRXEHYDFxIKt5AfF89Ho247XV35QOgP/uYz4B4tlMrMsRAOimeVrXMXw
+	xHNpqPynNtkFIONN34lNq5AXyz0y3CAJ0+WMKPgXUOQjMmjeJtVB+v+e3oT22BW1
+	0py0prm7lurMUp4+ViLW94PuQ+AeesG6yMGv3oNw2phpbP96Gn2CaC0kJuL27cdz
+	g7X0Hiz8p3+cxQWgqlc5aw5BGwgdlJbN/Ukgw6UlRXSAINGLeE0VqPcbWVERJsCT
+	yeSGYdFOHJUDTStkQeXBAM7pAhwtJPgJP3YL4kEFl8MxcFOEN+yjV7eKWyDNadal
+	X4GJ4Q==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7r89df68-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 09:17:51 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b44bcdb096so7700114a91.2
+        for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 01:17:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796030271; x=1796635071; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wHfPa7lJwBFGj9/m5h+OUuv1zXXhk6zD8jt9WgCWj8Y=;
+        b=SP2gr94rtnH0zVU2ES4EfWqTiZCABKTbU/5+NlnRcCV5jVSEhot807Wpi8Kjzubp/n
+         HKrZz5VPtBs3qJTPVBcECRUNT3Ex+6FxLaH5i1Dj3jVHGh00DpWrKv6ZRHlL7TceMVgM
+         znBSIOFUpwj8N0GqaT+9JHnq/+Fs2FieCDT5ELvBbfj7q0H/GNEFXOjBIUOwmxL4oSXz
+         q+oIHAQeMxAXFBgwxBfXGfgYzkzunyJROSpYQIcgHkS7bHsEYllOhFmC9BbFPypaFZAM
+         jAsH7pIw2gZHNxEozxi33vfDQ5lth80S2d+uODxIhzHzhGCG5ULX3FY8Lj/wZofCkOpP
+         6otA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796030271; x=1796635071;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wHfPa7lJwBFGj9/m5h+OUuv1zXXhk6zD8jt9WgCWj8Y=;
+        b=NnuMMooLt0dwFgLioittnCCV79SkgeG4/vlh0U/G54wJksI1imMsgLfUH8DEJWrPu2
+         rvM5XtzduY+z9FWfv7tV0WC80ku5TDD/NU6Lv2WUr28TbyU9VIouisP05XQ9i1FjKiSq
+         mWBNiYpoj0fKAJ1xi5v+npMYDdyCdEWeTpOg6NLmYycrs1xCqmJTO5St0sEwCTuvfBqm
+         Z+l1RUn7ENMKgNcO1wbc8Ehmjbr7sErBUHFmpeectTLVatUh35MrSzTITFiA2FvmKQao
+         5KHhYu6lQQv28r5jx1UTIC0SgHWSGvgAweSD0BLdNQU0Jmdsp9yDvFssPgLBuApIo0yI
+         I5AA==
+X-Forwarded-Encrypted: i=1; AL+hErG09ijOE35n3T9zzLgjoBFk5TNU6NZ+xVKarrjRDiNOcV53t6dHv1az/PwulgODt+nLhwMOc4wzIvNPjA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z91XKGCuP9QzoYYcqwruLmkdmF0NYT2rhCGJQHoNcAmMETnjszV
+	cVwX29PGwbM3/58ca0yF9SaG1DfOqx3bBnkaj67Anm3FQHPykFk3glqGK0coKPNsZXhi2yBseDX
+	CsnPfJRHR/FJ9zxuH4s6r+MlzjjeoaO74tOwwTzE5e9mQsykQmMGOGRLmCa40R0N06Q==
+X-Gm-Gg: AZFdTZey4cGpnFbPcP1JGYJMPIV8dIpzN971fQBh/7O1FUtWCKWdqMaQr1zBu0pIiYe
+	JFUhrjeHu48EpKh/XWL9TUu9hGhJoL8rY3xyRaaH21bIplUE8S0QY8VxwhItuauJn+7D/5yMKvS
+	7Riw0wOCK1763UGiVJFzf90X8Ia4Ag9LlALJiaeLxvSyQPqp7kfkJDguSoybyXX0XmiWP7Rf7CT
+	AkHOTI/Fyjc1ONJweSaIhtpUUD4mswt5MfBib2QcKkgtFcOfSGOy7b0blQb7+FjUbfJtp6cl27D
+	qfuq/MZ2CgqN5Em2k6elJ0BfD3oNRUfMZYUuQhSLkBAo01WQY9Q2Y5zNqoADZU79VzbaIU33MlK
+	NmBxFfDxhmID+PuEJyyZorm7naFjPMhETixOTcUT+cj9CXeO1Jl/jx1ylu5by5lqA+c9XbX7qeQ
+	cM
+X-Received: by 2002:a17:90b:4a48:b0:3b4:1884:984c with SMTP id 98e67ed59e1d1-3b41c7b573amr32266899a91.6.1796030270570;
+        Mon, 30 Nov 2026 01:17:50 -0800 (PST)
+X-Received: by 2002:a17:90b:4a48:b0:3b4:1884:984c with SMTP id 98e67ed59e1d1-3b41c7b573amr32266866a91.6.1796030270097;
+        Mon, 30 Nov 2026 01:17:50 -0800 (PST)
+Received: from [10.219.56.59] ([202.46.23.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b82e624sm23391073a91.4.2026.11.30.01.17.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 01:17:49 -0800 (PST)
+Message-ID: <50b71f96-a8a8-4d49-935f-2ca66205878a@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 14:47:38 +0530
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -64,150 +116,105 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH 1/4] media: venus: use dma_iova_size() to check the
- reserved IOVA size
-To: Bryan O'Donoghue <bod@kernel.org>, Vikash Garodia
-	<vikash.garodia@oss.qualcomm.com>, Jason Gunthorpe <jgg@nvidia.com>
-Cc: iommu@lists.linux.dev, linux-media@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Robin Murphy <robin.murphy@arm.com>, Joerg
-	Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, Leon Romanovsky
-	<leon@kernel.org>, Sibi Sankar <sibi.sankar@oss.qualcomm.com>, Honglei Huang
-	<honghuan@amd.com>, prakash.gupta@oss.qualcomm.com, Alex Williamson
-	<alex@shazbot.org>, Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>, Mauro Carvalho Chehab
-	<mchehab@kernel.org>, Hans Verkuil <hverkuil+cisco@kernel.org>,
-	stable@vger.kernel.org
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 00/25] accel/qda: Qualcomm DSP Accelerator driver
+To: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Cc: Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Randy Dunlap
+ <rdunlap@infradead.org>,
+        Srinivas Kandagatla <srini@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        Sumit Semwal <sumit.semwal@linaro.org>,
+        =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+        Philipp Stanner <phasta@kernel.org>, dmitry.baryshkov@oss.qualcomm.com,
+        andersson@kernel.org, krzk@kernel.org, rob.clark@oss.qualcomm.com,
+        jgg@ziepe.ca, lingtong@qti.qualcomm.com, cacar@qti.qualcomm.com,
+        sandheep@qti.qualcomm.com, Bharath Kumar <bkumar@qti.qualcomm.com>,
+        Chenna Kesava Raju <chennak@qti.qualcomm.com>,
+        dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+        Bharath Kumar <quic_bkumar@quicinc.com>,
+        Chenna Kesava Raju <quic_chennak@quicinc.com>,
+        Ekansh Gupta <ekangupt@qti.qualcomm.com>
+References: <20261102-v4-v4-0-88f2f24a5f0b@qti.qualcomm.com>
+ <20261106091121.3958523-1-tomeu@tomeuvizoso.net>
 Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <21a54a2a-9df8-49c7-a7a2-e0cadd075270@kernel.org>
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261130090932eucas1p1b7cd69615f943ff521ad086e8f0909f8
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9
-X-EPHeader: CA
-X-CMS-RootMailID: 20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9
-References: <20261127115849.2780625-1-m.szyprowski@samsung.com>
-	<CGME20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9@eucas1p1.samsung.com>
-	<20261127115849.2780625-2-m.szyprowski@samsung.com>
-	<nohVXMHveO5nQuD8sOn0QoENkIUC-GQzMCh8HTX6v2eezbtW6OM5gX5JwJ7_MSwfWj3bC4Zmfz1CrxTDKJeFGg==@protonmail.internalid>
-	<20261127142912.GK114472@nvidia.com>
-	<dcc8689e-41bc-4a18-87fc-2fa76e11eab1@kernel.org>
-	<20261127172626.GQ114472@nvidia.com>
-	<jk8KC4TbYLfUJ3WnOhkB8TdJYegz6BL9hXHNDJ-BDxox8Z7CgeESIHpc_5o0pQXOtc1k7LyPXk0xM2kNM9YcrA==@protonmail.internalid>
-	<0b76ccad-877d-41b9-a7a6-02266a7bfd56@oss.qualcomm.com>
-	<21a54a2a-9df8-49c7-a7a2-e0cadd075270@kernel.org>
+From: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+In-Reply-To: <20261106091121.3958523-1-tomeu@tomeuvizoso.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: SY9Y8ParVkfURGCfeK-1iLNpgoC3FHdP
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzNiBTYWx0ZWRfX0HR2qXh6kdK+
+ zGOwne/exuz7f2aI62mL82L3iUCla4Ti8kAfFzrW/wLTRK20uZzIHOytbFaDcR8I1+FVWi7POIT
+ kIi23YF9/4VrblLP3Sx9uqSVAw9MC9I=
+X-Authority-Analysis: v=2.4 cv=Eedd0/mC c=1 sm=1 tr=0 ts=6b0d3f3f cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=NEAV23lmAAAA:8 a=EUspDBNiAAAA:8 a=CBu-naLjRPz7VT7zxqUA:9 a=QEXdDO2ut3YA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzNiBTYWx0ZWRfX4pmGNJvOz4mf
+ TciF1LebWxvTmP1Ty4T6y4wdhI7grrVf67e4KXm4pOL3f1FzQmeLH9ky53+VgDE3LU3NoPjhYb6
+ 9bJ1BzTJLoDb/Yy7XiGqBWEw+amstyiKRTZoq6+nJ3GthceFKfaLKs/v9CEti5w5+X549shDU2h
+ Zl9LNs1o6UW9gq6ggwwpi/CvhrqkewOA1P16K/2mBKFrCTU9ATBF89s3N8VBOoNwTUhHpMocxYQ
+ ED01BRwh1XkJCZPVy6Uq5MGe8BlwJ+I7kc4/Sws7RBKbxq8Zl/T5nNF7zmF0vGAfOL2wSm0kf0i
+ WC8uXOzXjhnliSgSSBJEQBQVUA93NNmX1LYUpwMKttMVhebpr2Cc+WIpvPcAepugqB78ps0klpU
+ vjCj/JVU0/Jc9Eh4JTWsHdUnnU1nPkZdGFsu/v4DnNVpcdH9B2ZXlQhsiRIg1eimSJL54ppZLYw
+ 12siLlns0LABhRf5Wrw==
+X-Proofpoint-GUID: SY9Y8ParVkfURGCfeK-1iLNpgoC3FHdP
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 impostorscore=0 bulkscore=0 lowpriorityscore=0
+ phishscore=0 clxscore=1015 spamscore=0 suspectscore=0 malwarescore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611300036
 
-On 30.11.2026 02:10, Bryan O'Donoghue wrote:
-> On 29/11/2026 14:19, Vikash Garodia wrote:
+On 06-11-2026 14:41, Tomeu Vizoso wrote:
+> On Mon, Nov 02, 2026 at 03:51 AM, Ekansh Gupta <ekansh.gupta@oss.qualcomm.com> wrote:
+>> User space
+>> ==========
 >>
->> On 11/27/2026 10:56 PM, Jason Gunthorpe wrote:
->>> On Fri, Nov 27, 2026 at 05:21:35PM +0000, Bryan O'Donoghue wrote:
->>>> On 27/11/2026 14:29, Jason Gunthorpe wrote:
->>>>> On Fri, Nov 27, 2026 at 12:58:45PM +0100, Marek Szyprowski wrote:
->>>>>> The IOVA reservation code compares dma_iova_state::__size directly with
->>>>>> the requested chunk size. __size is internal to the DMA IOVA API and may
->>>>>> carry flags in its upper bits, so use the dma_iova_size() accessor
->>>>>> instead.
->>>>>
->>>>> WTF is this even doing?
->>>>>
->>>>>        Fix this by reserving the 0-600MB range, below the boundary the
->>>>>        non-pixel stream cannot address, using dma_iova_try_alloc() so the
->>>>>        IOMMU-DMA core never hands that range out to a real DMA mapping. This
->>>>>        reserves only IOVA space, it does not allocate any physical memory.
->>>>>
->>>>> That isn't what this API is for, and it isn't how it even works! It is
->>>>> pure luck that the first call to it happens to take out the lower
->>>>> address space.
->>>>>
->>>>> We even had a long discussion about this driver and this need in
->>>>> another thread and this is the hack job you guys merged?
->>>>
->>>> Have to say I wasn't aware of an objection from you, I don't think I was on
->>>> that thread.
->>>
->>> Nobody ever shared this insane thing with us. Seriously, this isn't
->>> even remotely using these APIs for what they are for. Nobody thought
->>> "hey this seems like a creative use of APIs, lets ask someone" ?
->>>
->>
->> Sure, its a miss to add the maintainers of the file which defines the
->> api. Relying on b4 alone was not the right approach. Noted for any
->> future submissions.
->>
->>>> It would be possible to reserve this IOVA range in DT so given what you've
->>>> highlighted I think this and the Iris commit should be reverted and the DT
->>>> constraint implemented.
->>>
->>> That was the other thread, obviously using DT to describe a hardware
->>> issue is the correct choice. But there was some problem where they
->>> also wanted to split the SID space using DT and then the DT mechansim
->>> doesn't work because the whole thing becomes too hacky :\
->>>
->>
->> We discussed this earlier here[1] and concluded DT as the right place to
->> address this.
->> The DT approach is waiting for the series [2] to land, which should take
->> care of the reservation in a definite way.
->>
->> [1]
->> https://lore.kernel.org/all/c7b956a9-d3e8-4e18-b780-5d08f5cd2ca1@kernel.org/
->>
->> [2]
->> https://lore.kernel.org/all/20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com/
-> The other direction is to have venus and iris register their own IOMMU domain and then the address allocator they will provide places the floor at 600MB for the SID.
->
-> Jason, do you think this is the right approach ?
->
-> drivers/media/platform/nvidia/tegra-vde/
->
->         vde->domain = iommu_paging_domain_alloc(dev);
->         if (IS_ERR(vde->domain)) {
->                 err = PTR_ERR(vde->domain);
->                 vde->domain = NULL;
->                 goto put_group;
->         }
->
->         err = iova_cache_get();
->         if (err)
->                 goto free_domain;
->
->         order = __ffs(vde->domain->pgsize_bitmap);
->         init_iova_domain(&vde->iova, 1UL << order, 0);
->
->         err = iommu_attach_group(vde->domain, vde->group);
->         if (err)
->                 goto put_iova;
->
->         /*
->          * We're using some static addresses that are not accessible by VDE
->          * to trap invalid memory accesses.
->          */
->         shift = iova_shift(&vde->iova);
->         iova = reserve_iova(&vde->iova, 0x60000000 >> shift,
->                             0x70000000 >> shift);
->         if (!iova) {
->                 err = -ENOMEM;
->                 goto detach_group;
->         }
->
-> Vikash I can prototype this up it, reverting Vishnu's patch will bring back the reset and the upstream code now relies on dodgy behaviours. If iommu-ranges lands, we can go back to using the default IOMMU domain and drop rolling our own allocations.
+>> - FastRPC library: https://github.com/qualcomm/fastrpc
+>>   (accel support: https://github.com/qualcomm/fastrpc/tree/accel/staging)
+>> - QAIC compiler:   https://github.com/qualcomm/QAIC
+> 
+> Hi Ekansh,
+> 
+> I'm still confused on how userspace gets to execute its compute kernels
+> with this uAPI. Let's say I have a compiler and have compiled a function
+> that reads some values from a buffer and writes to another buffer. Could
+> you explain to me how should I use the uAPI so this kernel executes and
+> I get the expected results in the buffers?
+> 
+> Regards,
+> 
+> Tomeu
 
+The driver doesn't take machine code directly. It carries FastRPC calls
+to a Hexagon process on the DSP.
 
-Well, the iris/venus driver case clearly shows that there are devices which
-does some 'weird' assumptions about the IOVA values. I encountered the similar
-issue long time ago when I tried to port legacy Exynos multimedia drivers to
-the proposed ARM 32bit migration to generic IOMMU-DMA layer. IMHO all what
-those drivers need to fully use the IOMMU-DMA glue and generic DMA-mapping
-API is to let them to mark some parts of the IOVA address space as reserved.
-I'm not sure if this has to be exposed in device-tree though.
+1. Open the accel node (find the right one with the DSP-name query).
+2. Create a DSP process with
+3. THe signed or unsigned Hexagon shared object/ELF is loaded(a "skel"
+containing your function).
+4. Allocate input/output buffers with GEM_CREATE (mmap them via
+GEM_MMAP_OFFSET) or import DMA-BUFs with PRIME.
+5. Run the function with REMOTE_INVOKE: the remote handle of the loaded
+module, sc encoding the method and argument counts, and one (GEM handle,
+offset, length) entry per buffer argument. The DSP reads and writes the
+buffers in place, and the call returns when the DSP replies.
 
+So your compiled function runs on the DSP via the module-loading flow
+and the QAIC-generated stubs.
 
-Best regards
--- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
-
+Srini is working on opening up a minimal example that can be built with
+complete open-source tools.
