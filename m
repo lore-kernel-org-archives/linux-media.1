@@ -1,99 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796046337;
-	b=QIY9t0WtPABP5bdy+tvXDyl8uRbzc3e51Mg6+5xlKEW02fTVor2wjbrTt9BGk27DNy3B
-	 7xeqnAQDMMH8oTVSKuCn9DTPJkzKaLFi8tu0ZU95iI9g5nUazmVzTATUdWfO3ylpGaOrs
-	 zGmTKBhedtinKaTwQFFapkE3KE8lms3u1Ja5B2L2EscYqS79DyZif9LzKzioSYuk1azL9
-	 sQpzlhSN1ywtFCQ/ueZfAonLhoYHfI1TE4gg5HXVT/9OGoEksuAkMePgCbeFBR/e5gfv5
-	 o8POfVAVpNZV+Y2ZTfoGI2TT6kNPRiyzVojbDgdlGb/RlEruro7j4UpyPsja9PjJxPA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046337;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=OwJlq+ETTtwaKtGudHR2KwYewepFowN5etZUzVUTe6M=;
-	b=BQ9Ngq7GHoM3rcfNoszffTYLPnX4AjyfdZkA8PAaIUvlx/ERKR3cqerq1A1wu3TsshTB
-	 a93D6J9NFsw3atc0GrGO/Ku1E4TZUyPvpswf64MtFtXYagx7mdF9Ubc0U63dBkgsMLMlb
-	 ysbGVbbTvBUB/oLAjPrbvzVylbFX6Hd5Mn/Hb8J75UJohCUQh2P7ka347cpclblOtaTkF
-	 fy65xhbDEWzwDw7l8fqa1lR+RWht7zSnpiAZ64pnf0xYJEYB7QypstRH+5QLWp0F0fol8
-	 /jaLdkryOyt17JERDIVwNFtNb00nivm3iWQrijx1VrfwkF28KU5LzPFi+OpV/LWlCbw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=STqhrjGF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796046415;
+	b=bzOAuJY9Zu3NMTtg5MBe5QVyCksr48o92xym8oI+dMxvsDYIcuB0sCTIhKR73NEXFVNg
+	 e+Or3S6Zj72RGdgflXLe/vsPx1qefuKBnZgOcz/BdBRmulus0I7wlTDD0cqfvdDU1bvu0
+	 7MljbrCItTCU/CcYQft6z7wsTszzC1qYbliIzQFwItt2NwO/sXxoDGoHa0iMW7HbwESAb
+	 S+E154ZTdXxal+UbVCXUMwqeEzCQp5J/mO/AY16AdYXOzLF4pRjKIGhPhwt1j5bhH+MiU
+	 wfN/XMpVvYBkTFQr5OtPgJAUPrZrwBe/WL16/sC6SB05MDU9YmMhGcpIiTvhqM2WJcQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046415;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
+	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=JbVF3BT6qO8uzoXFgGUBpTdNznSXHu+u/mUb0HlCTcY=;
+	b=IVxtP77VgQ4XTVonqqYvi4K+MMzdGbXwq03zOzgsIKIC6vv4ipaOnYte/FuBnfkvwAf2
+	 RydkV8//i8HXCLhQ7A0jXDGk8qWFgOeKlpN4sGLhLRidQ5uKr1UJJB5ImLmZ6DANtQ8dM
+	 U2Z3qiv0szo4VtTq0QVG/8xvD8IHcuCltalccly/If3bCKfToortJ6EShDZZ6VJJxT9Xp
+	 +toibJu9D0pwxaog/2ZI3pCZMHPe1ljvfflmVjGABOtLcB4aeYOS2WQXQccUtYZiiSVdZ
+	 SOhsUwte5Hac/xxcRpFeGr8njJy17nbqyF+bba9jaPhRvAlF/eqHOdQtuD+JcOmbslg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jBQNEUXt;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 721E9606A33C
-	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 13:45:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 721E9606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DD8B606A680;
+	Mon, 30 Nov 2026 13:46:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DD8B606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=STqhrjGF
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c5133831027so1450930166b.2
-        for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 05:45:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796046336; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Gwo9rFYCGRTiIVW6fLTL9nBCykYZtkYjVV46Mlp0/UsoF+yh4rxaHGog0k+4pcWKGk
-         IZaGIF1KWMPRfxzbSzZ0Srcq+v8KLYN5VOwiKvlxW64golaHSKs22F3Vps785gDvS0DX
-         NHLYNLRsGxmoRJo04CKwztIUz+njzmXKT6swLR/35WOKi2KScldPEQ5iZnWSPkcSlcAD
-         yxmWGrOd4Ff54yIOnJqjgbozlEc615NsbXfOb3QCHulCkAZPKE2IZ9fJU8an6hLhoXLm
-         +iyGZU8qRnthP0zbTu+jA81wZNLgu6QU6+UHp9kn1hu8+q3AJcNr9SFU2pVK7tyDxtw5
-         p76g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=OwJlq+ETTtwaKtGudHR2KwYewepFowN5etZUzVUTe6M=;
-        fh=mQPOxE9oRufN49NXRN2U5QgvBb0sTJ+YcdxmXr2YqRA=;
-        b=bDvetMsQkGMXCrPw0sPiiSqppNP04DOlw/21Ptd3R/RFcIEiqlUu4GNEDdg5HflTrG
-         rTTZHSHGGqjKeHs6Pvju8wG78/HJeK6406deOLCkCQf1mqpMrEDE7iZBdx19fnukOkIM
-         YU874W7OpX5vae48epy+n/5snUBA4idH2T/UD4b+/qI+7JlgeK8AhrSW9aPKxmjZ2Lz7
-         GtOxv29IRi81FlGhNLY6gRWtOg/Fe5dtiy3T68T6S6FcEwQbHZhhNxcQT1S85q8048Mh
-         QA4weZGtc3HkhwvKWapU5jfjcb4NerS0ssvwQWabxhM5t92KEHtiHq5GXR+JuJAqSLRh
-         T0Bw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jBQNEUXt
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796046336; x=1796651136; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OwJlq+ETTtwaKtGudHR2KwYewepFowN5etZUzVUTe6M=;
-        b=STqhrjGFbC4sUILxrQHMrUoAAmx7t9Kihunp4hrfiYzuB8Wfcy/AsXr06eQt10dc21
-         ZgmYuqw6BjYWgLutfo83N+9LSVIRf56Y53wgtZWy+KpYv7NiLJbtQKY3AEAHPAzFVBOw
-         IUM6zOqmFy7lxF0wyN+/ybVRE6LbSuf0J1TBCeMNdeXNa73gp1d+2G8OsqMq6gy8Uxlf
-         X7wIugsTt9yI0KMT1v5OaNnO0OAPt8zOQbr1065+BKhRbpTbB4i7fJ2L646UVxXqsmiW
-         u2Pblot+fnLqz8nHJEo7WeSAWiCNf8mEeeO4ZMQyMK9sDaPQwV2Edfb6Lo0JtkFQ90sn
-         x78A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796046336; x=1796651136;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=OwJlq+ETTtwaKtGudHR2KwYewepFowN5etZUzVUTe6M=;
-        b=YXtqD5Q1uSDNYiLclTjxqh2BAVbmRj39oVI4J1TXhZkC0G5PmY/llUFppQ01+6PHfy
-         +KxlBlXv3TBdA6zbkTtMS+b+6X1yMxHORQephEetdFZ8f7qvPcyopkY1QQpCBKSmaZX2
-         9NpsVugsskwq5UFsnJiRfwW9mt6TozH4t03amJlnWQXmGVQV6MWpqYsDyqKBfdKwZTcK
-         81LlNlLR53zDkaxoVWAn07C5ZjJ6XR7RstmLHUw55ILsz2rw2WRwJKMMdffebrKHyDeL
-         QmBxTUvu+JmfkYtGMF7hdK8OlrOObYdXLa7qsk3KD4Y5sK7vvlvh7HfQWKl4k3Z63LHw
-         qVrw==
-X-Forwarded-Encrypted: i=1; AL+hErG8b4V24DyRWOqNoeEIFpOEg0m63JzpEiXxugmArvMmBWFWhCeYc9uzq4MtarLs+YYudW8oy2dV7LGMMg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+BMsN1N/hqQpIv0GYDrk+4/8/TfVx2INks5xWo+Xh0Cq3I2pU1
-	hK9GBF7MFVKHJNUd09zrasNNxz7JoEJWkDgQEB0N/zPKqW4sa7A4sAhiwTQ+2oluj2PVIn0NGEu
-	QyXzdqY7+Rwqyk6tEdBm2DmhVtroCd9A=
-X-Gm-Gg: AZFdTZc82bHMT+APTtNxRZ60jLd9wqSV+fSy1hCtPNv6tENwKD0budopdXbVfrZ9oV3
-	gtKxWPZb4zYX8S5Py3WrmhA015a2vKrimcGhJQLJwr5H528vIIky92SSLPkJA/30XTwJUQLhXfz
-	AUDHI/5AfQY/Fg/pbR8SjAPA/TeMRIyIAeclvd6XSw8dnaYiW7/k3DH1a2lLbziUtrUT7tfCf8R
-	en66kXmvdFdgPqioOuBCge3tV1QjuSjAf7E/w4dL6ONVlf1KwoVjWTS5V9///I6cCvzqIKtth6H
-	ABQzLTneZVitZXkFnCICfaPgheaYnosiWQojLin3MgH46l85fyVQxgr0qvN4qPJih2yKM/pp/jD
-	zmh1YftiCgTvXx54UWU5Q2ZR6i8wYqiC/eS3iL8Jy1xGQ87aluOhu9yWTWyfzX7y3ef4l
-X-Received: by 2002:a17:906:c114:b0:c51:baf0:f9a with SMTP id
- a640c23a62f3a-c51baf010eemr1200846566b.15.1796046335553; Mon, 30 Nov 2026
- 05:45:35 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796046415; x=1827582415;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=JbVF3BT6qO8uzoXFgGUBpTdNznSXHu+u/mUb0HlCTcY=;
+  b=jBQNEUXtrK2O5jQiLXNF9jaRcPlmJf9FF0jyk16gRLcy2QZZMlE5oVYF
+   cHFgP4LQdPbjFcyGvNSVO6Z6qB2zpFRd5Qegyq1bU3FL5mEMvFEuF4oxk
+   KMMfVzBED+4aZnalJbB9ctr6197HFoZp31PJa1tj6BHyUAR/MLyjoa9XE
+   g1BCYkcf1yr/e/5kDK4ZSLkXMR8U/EeZxuqUjQpQDAFAIwb1eo8Y6fZ1i
+   IBGEHyG1xjoWF0YxX1924QkoGh+bBZ3r18LMslVSKVdytDN5CJ/UavsFU
+   z4NfAvlDGMLct2Q+sbUWLlNw1XAl91MwDlT697RrKM+V86rpoB1FYaxId
+   g==;
+X-CSE-ConnectionGUID: CcE4o+DvRGWhIQboIU8DSg==
+X-CSE-MsgGUID: /7havDexTHqbwMbPwsYtBQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4726946"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4726946"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 05:46:54 -0800
+X-CSE-ConnectionGUID: 80kV3xRARamVqQxPpzojZA==
+X-CSE-MsgGUID: z2zxk61kSWq61CVfcl/j9g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="14695465"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.244.121])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 05:46:52 -0800
+Received: from kekkonen.localdomain (localhost [IPv6:::1])
+	by kekkonen.fi.intel.com (Postfix) with ESMTP id 296B4123268;
+	Mon, 30 Nov 2026 15:46:49 +0200 (EET)
+Date: Mon, 30 Nov 2026 15:46:49 +0200
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: Sakari Ailus <sakari.ailus@linux.intel.com>
+To: Paul Menzel <pmenzel@molgen.mpg.de>
+Cc: Antti Laakso <antti.laakso@linux.intel.com>,
+	Sarang Sapre <sarang.sapre@intel.com>,
+	Divyamani Tripathi <divyamani.tripathi@intel.com>,
+	Manik Bajpai <manik.bajpai@intel.com>,
+	Hans Verkuil <hverkuil@kernel.org>, linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [BUG] media: ipu6: use-after-free in v4l2_release() after
+ unbinding intel_ipu6_isys
+Message-ID: <aw1-SbVhPQW-eVlh@kekkonen.localdomain>
+References: <abcc474a-bd58-45da-8551-d7925ca18d52@molgen.mpg.de>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -103,69 +88,26 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261129101955.939-1-rohithmatham@gmail.com>
-In-Reply-To: <20261129101955.939-1-rohithmatham@gmail.com>
-From: hyeonjun hong <hyeonjunhong330@gmail.com>
-Date: Mon, 30 Nov 2026 22:45:23 +0900
-X-Gm-Features: Aa3M54oHpktybik951vfQU2rTxmoSuePAhQnSAYYeESmbNux1IZNZ8aINao7vD8
-Message-ID: <CAJSoZ=YRO+RaCRxQN=47eEPB_n1asFdqanmkMqQfuEQ2+GWhBA@mail.gmail.com>
-Subject: Re: [PATCH v7] media: siano: fix URB work teardown
-To: Rohithmatham12 <rohithmatham@gmail.com>
-Cc: mchehab@kernel.org, hverkuil+cisco@kernel.org, duoming@zju.edu.cn, 
-	akpm@linux-foundation.org, linux-media@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, 
-	syzbot+0d6ef2b7ceb6014d756c@syzkaller.appspotmail.com, 
-	syzbot+9fe09db3795456e0b442@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <abcc474a-bd58-45da-8551-d7925ca18d52@molgen.mpg.de>
 
-On Sun, Nov 29, 2026 at 02:19:55AM -0800, Rohith Matam wrote:
-> Fixes: ebad8e731c1c ("media: usb: siano: Fix use after free bugs caused by do_submit_urb")
+Hi Paul,
 
-The URB_FREE_BUFFER line removed here was added by 564246fd3ff4
-("media: siano: Fix coherent memory allocation failure on arm64"),
-which is in v4.17, so that part is older than ebad8e731c1c. It is
-also the part the 9fe09db3795456e0b442 reproducer hits (see below).
-Should the patch carry a second Fixes tag for it?
+On Mon, Nov 30, 2026 at 02:04:11PM +0100, Paul Menzel wrote:
+> Dear Sakari, dear Antti,
+> 
+> 
+> On a Dell XPS 9315 (Alder Lake, IPU6 8086:465d, BIOS 1.26.0), unbinding
+> intel_ipu6_isys while a video or subdevice node is open and then closing
+> that node accesses freed memory. With Debian’s 7.3.5 this hung the
 
-> -     wake_up_interruptible(&coredev->buffer_mng_waitq);
->       list_add_locked(&cb->entry, &coredev->buffers, &coredev->bufferslock);
-> +     wake_up(&coredev->buffer_mng_waitq);
+Unfortunately you can't do that at the moment. You'll have to drop all file
+handles to the device nodes related to the media device complex if you want
+to unbind related devices (relatively) safely.
 
-The v3 and v4 changelogs explained this change, v7 no longer mentions
-it. Since it also affects smssdio, a sentence in the commit message
-would help.
+-- 
+Regards,
 
-I tested this with the syz reproducer from the 9fe09db3795456e0b442
-report, converted with syz-prog2c (procs=1), 90 seconds under QEMU with
-dummy_hcd, raw-gadget, KASAN and DEBUG_OBJECTS_WORK.
-
-On the base commit b4e3c4b6a36f:
-
-  WARNING: mm/slub.c:6855 at free_large_kmalloc+0x10a/0x160
-   kfree
-   usb_free_urb
-   smsusb_term_device
-   smsusb_init_device
-
-  WARNING: kernel/workqueue.c:4691 at enable_work+0x242/0x2a0
-   __cancel_work_sync
-   cancel_work_sync
-   smsusb_stop_streaming
-   smsusb_term_device
-   smsusb_init_device
-
-  ODEBUG: free active (active state 0) object type: work_struct
-  hint: do_submit_urb+0x0/0x60
-
-  BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave
-   smsusb_submit_urb
-   do_submit_urb
-   process_one_work
-
-With this patch applied, the same run shows none of these (76 probes).
-
-The reproducer only reaches the probe failure path
-(smscore_start_device() fails), so a disconnect while streaming and
-the abortable wait were not exercised.
-
-Tested-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+Sakari Ailus
