@@ -1,69 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063432;
-	b=ogoDyAQTMH+TIouwgo0zmV8Bw3zZPcLbIP+iZ0nEUIyO46q/HXhSVXGUjPoBCBtr0CPX
-	 hpd/StGWtEbjtGxuZ1lJszaRz52x6wolQMth84DQq/d+EKDcaTxza7eDtPJc5m224/wnO
-	 Omf1KPq8Bl5gl+wFwGkT25W9SO29Bc3a1PWWoOlOJf9jFjc6qZaXlpvFQ9ZC/DPI49d7k
-	 hSWT78ep+y5eDP/5nnaQVVe270QwJ9bfgKTqNF4rHT48n86/Yxx/cJnZvqNthugP+HD//
-	 HgbvzITHWJccjmscSdU0al/r1dkTgTwNLDwzLYYWYFmoN/pfa0l5koN/C3FXyabkiMQ==
+	t=1796063435;
+	b=dbNKxcqhD+qrr47/EJtdVwVRJnAaapCQV8AX4A6U6lbFZinI4rsoeFN92+tLaVj6bC8Q
+	 WrC6SpVsO/GUws2upDE+eaBpFSM255qXb7jk0t0SmjfSzlZVz6Sy0fbsYD2fmIkue+N5x
+	 z7xwwOEdObAZicW1dizZPpS9zWopSc2H8204KGd8yTAZks/70onXCVU2OZwyDWQLpJ/vX
+	 JIwb0780fY5Q1cpIzPVLx//IUuNQZmzpwUAHRl+xpPAJXTc62Jtc3vqRhT8oWivuDrDiU
+	 rg0TpZ757rYsjJaZTkGj8moAjZwmtDEEF7O2OMnxcD4Eerm8Nqd/fcNNdC3wrMNFIow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063435;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=OVA7Iuwq6nrP+6NUyEGn2hP4WcIhZBNx85vO4gU+ljQ=;
-	b=V+grNoHOtO0LEzkORzKgvKh1PMbzO9opGO1thTcWab/Clgc46hBvDQxGkGLaXJwU99Mq
-	 SHiNDwVBuk9WDoO8YHJw1DchbDulRnWNlM5e70+nUfT2+9E/Rf8s70OCyU2Q7Vypx8j0+
-	 F9vphbYyy+y48pow0AZOLzA4PyiuHas61YooJ9oE7TpYF6bB+DicSxGeKQu40B4LyaRC1
-	 szyjqcCm5T90WkKgtOUeaGa9URKHWexhBN1k8hDHit1BSruLtxiMrvLtmglYAzVGwA3Dc
-	 NgGiiSLyxKajcUbti4/JT1KpxWK2ydMsI6rILZGHSdgfNv8JLR2xce1PDjp/Bs6yRgQ==
+	bh=y30x6b8KMDTofCF/cJKClDKNoGN7octOqm32JLM25Hc=;
+	b=yYXihQ1MIqr+p4Ox1F2YdJFhJkGy5mN845No1mXguZ/UCzZU1p/+0j4SA/JXuJwW177W
+	 y9xHnfSUqP84T5hJiwNSxs0OX8nKQG2TzPcpoMiGB6LxnhtzvQNUiURRYSbUcLKbTs94c
+	 Ae7UnqSOJMgEhmCFHkGeIe9yavW+OwZHLN+2dQ2KpdKXidEnuSuxMzRHoIVeLMCV+vvOa
+	 e2y7GW4iMQsQUohFgQAgfZYnw3vTuPyb54tJQjhcQIf90kFcVcJhtfXgHbxN63gHQRdIH
+	 tJIk1vkx1d7BZWNvU9QYx7EIDOBnL0U/UgMtenGeiMH8fVnygiNLSOtvPYC1MxyertQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=lNUxyVko;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=X8HpqyGH;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0581A606A6A2;
-	Mon, 30 Nov 2026 18:30:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0581A606A6A2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB7C606A6B7;
+	Mon, 30 Nov 2026 18:30:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EB7C606A6B7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=lNUxyVko
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=X8HpqyGH
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063430;
-	bh=tL15zHHh3h6XGW85aXIpcboQhtxxjv1v+R/wTBe9uG0=;
+	s=mail; t=1796063433;
+	bh=95BM9BMUFqHRUER81wT5jxZ80zFQbpw4B2ou+FuKekw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=lNUxyVkop1Rlc8WTlC0QoQiQdnv8pSiQrooF/JAYq7iSC2SX4rJApQFLBhGwG9H+L
-	 6uEkCVFs/mu4pDK5QKmlQX4JP1XhT4HHNNnX4yki6c4pBf2woU5lSbmbu17+xmQcIZ
-	 fxn2zOz/65MpS9jfH+JyBLCdMm1c1vcPTxIh2/VtaBfE6bmBkQkN9G19em0ubphs1B
-	 nCi3n8/0dfzWoJXaBrSp8ZTcPrry9OHdg00wVGgspFYJpnPNgBp7TXOlrJfGSjjVEg
-	 P2Q8OR6is8MqQKmpgLM3M/y5MzFmzGJPMTlZ0ZSpGbjx6ZNKFlXA9J3fXAM9JKYk+2
-	 Sjcg4ykELCpEA==
+	b=X8HpqyGHkpGy+jlK9y7oxVkdE3WtKYKbCfhLIinWiEoT6YLP/NkpJ2399XXRl7AAx
+	 QwkPPRTbUBamO4K6DKWmkk6Q4ZN9Jyl0Jyhp1WkONDQmPRzKb98eINRgQ+Gd+qIG7t
+	 00XFudq3eQEITZa7tmjAxr9+il6FYIknXSuD2dhf7iAh0IHUl/qL5a79A7HkuLUnXZ
+	 DBucTNOy47TNU+Pug9QRk5Fr/2k9n8K+rKKIaF6FgCTKWTQvO0MdC6sbMEfWfZwBzY
+	 NUrxp5qGeVcsk84/IjF07ch6ZXcUMvMGepNLbae8Br1HmbOtLYEcN1C0iEWiUXWUcQ
+	 4zkZ1TEZZzERg==
 Received: from nicolas-x1.lan (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 2C10017E0648;
-	Mon, 30 Nov 2026 19:30:29 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id C082117E0E34;
+	Mon, 30 Nov 2026 19:30:30 +0100 (CET)
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
 To: p.zabel@pengutronix.de,
 	mchehab@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	Frank.Li@nxp.com,
+	s.hauer@pengutronix.de,
+	kernel@pengutronix.de,
+	festevam@gmail.com,
+	conor@kernel.org,
 	Benjamin Gaignard <benjamin.gaignard@collabora.com>
 Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
 	linux-media@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/7] media: verisilicon: simplify auxiliary buffers allocation
-Date: Mon, 30 Nov 2026 13:29:29 -0500
-Message-ID: <179606297704.348956.12065601004868714594.b4-ty@collabora.com>
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	kernel@collabora.com
+Subject: Re: [PATCH v6 0/3] media: verisilicon: remove unused variant and code clean up
+Date: Mon, 30 Nov 2026 13:29:30 -0500
+Message-ID: <179606297689.348956.13164210369115973770.b4-ty@collabora.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261123095905.60622-1-benjamin.gaignard@collabora.com>
-References: <20261123095905.60622-1-benjamin.gaignard@collabora.com>
+In-Reply-To: <20260930151241.58233-1-benjamin.gaignard@collabora.com>
+References: <20260930151241.58233-1-benjamin.gaignard@collabora.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -77,33 +89,25 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 23 Nov 2026 10:58:58 +0100, Benjamin Gaignard wrote:
-> Verisilicon stateless video decoder driver allocates lot of auxiliary
-> buffers to decode bitstreams. These allocations duplicate a lot of code.
-> This series add helpers functions to allocate and free auxiliary
-> buffers. This simplify the driver code and will allow to implement more
-> easly incoming feature like disentanglement data buffers from mv and rfc
-> buffers or adding reference frame support for more codecs.
+On Wed, 30 Sep 2026 17:12:38 +0200, Benjamin Gaignard wrote:
+> "nxp,imx8mq-vpu" variant has been tagged as deprecated since 4 years
+> now. This series remove it and make some context's fields useless so
+> remove them too.
+> 
+> changes in v6:
+> - rework patch 1 commit message
+> - remove pw-bot tag from commit messsage 2
 > 
 > [...]
 
 Applied, thanks!
 
-[1/7] media: verisilicon: Add helpers to allocate and free auxiliary buffers
-      commit: 6a61e6d2716cdea3a2c75e8f1c174b3f15367a1d
-[2/7] media: verisilicon: AV1: Use alloc/free helpers for auxiliary buffers
-      commit: 09a169e53419f7b4725b34788c64d4a05b165766
-[3/7] media: verisilicon: h264: Use alloc/free helpers for auxiliary buffers
-      commit: aca0e3cfc820779d2deec948978b4fd1bdc62c25
-[4/7] media: verisilicon: hevc: Use alloc/free helpers for auxiliary buffers
-      commit: 8594695f3643a76f6c0127dee638e15100adca87
-[5/7] media: verisilicon: vp8: Use alloc/free helpers for auxiliary buffers
-      commit: f5aa58ba4d99b1d24e993cf4dabd96427d7a7855
-[6/7] media: verisilicon: vp9: Use alloc/free helpers for auxiliary buffers
-      commit: 5ec2c6f7155f9409e731cf2383c5946d5c31164e
-[7/7] media: verisilicon: mpeg4: Use alloc/free helpers for auxiliary buffers
-      commit: c2fb5a35533fe0f2afb11f43040765dfb4322b4b
-      [nicolas: with subject "media: verisilicon: mpeg2: Use alloc/free helpers for auxiliary buffers"]
+[1/3] media: verisilicon: Remove deprecated nxp,imx8mp-vpu variant
+      commit: c2860fc0edcd999990564464b518fbada705967d
+[2/3] media: dt-bindings: media: nxp, imx8mq-vpu: Remove nxp,imx8mq-vpu
+      commit: bc38ad1e92786ca21bb26d6d774521184881dc05
+[3/3] media: verisilicon: Remove useless internal fields
+      commit: de3be265186f52f0e3abd8de87b579fa4286731c
 
 Best regards,
 -- 
