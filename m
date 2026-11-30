@@ -1,127 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056175;
-	b=VjYV1AhiBJYi8c+kwGUubgDR9Xjg8tNdfIsutEPfSvNKHuVASeiBlnt/2LFIO3QCkWnN
-	 6WDkc1JKpo0gItGpKxViYvWkoi0314Ok3xACv8XAhIbyRfbJjVufBB086gkku0S68be6s
-	 u+R5UKyyCC3iaMWAazktTVkcLPg5j1q7ce3SNslg6hTJK6+5B9RRsrPGZRqvwI1JGgjnS
-	 5vpGCISFEruBkBK4/PgUVlHGtMvbDg0lSXVP59Gj/zPEyXDyGb7EYMrB/sJCNs3swEnWD
-	 3+VSGHAWgtg+YUBgjBuHopQ1WAalZbA4wMVp6ZF46JlU/9SOal1F+12YQf9x57W98ow==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056175;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=ZFJ4ujY4Ys48BtPj96Tf2Dls2E35AKjMEp/9UK4CuOU=;
-	b=LAJfD+kCvWGDpCRrMheVbyTo8fsoPwXK+knwDVQy2wHfYkL3p3JCOvUKG4RosydQ+4va
-	 IGlQ5L+Pg24kcjSIcSe+G9obkWUwq+F2XnnZunZmZV7sS9zUYE/rizj8HDPezSqUWaHeM
-	 VYqrGgXJ7K1ntr/nEbMZ6oZHn1/ZPdQsURqxHCDGlTybPBnmIg9mODgrZoimtKwk4mN5x
-	 9vDl0KSlDn6iSQY9xwlb2Y5JEfKph+r0c4PYw22v4oz/wX1PokUgJbwtS/CjVWrXFxpfW
-	 FlqENIz95vjWlvORPME2671hSKdCs7FraTlPwrCqCt5G/QqgIUguS5J/qK4fEYbHcwA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ragnatech.se;
-	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=ivH6b8Jm;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=YDZ6L2zm;
-	arc=none smtp.remote-ip=103.168.172.158
-Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796056724;
+	b=TiLC4gRMcv1Yu/V8FOqF+vkuKnwTkPKyrQZDWLVPjdbWZg47v8DDzgoHT75cKqcRg70y
+	 gLenIeYdxYIjnSmb/z41VoybjoAUIqLM4AHK1xKp5iDwY5XS/vTRua9gmuMguHLcWl/Cx
+	 8CFuz3aULIsaWBPl76XaLAEnajhzbRb67mbFoYyrNEq2jDtVDd13N8Gombp17U3oVG795
+	 Ac9EvPcugbTPS5DEG3RV6auMVhcEaxooZMrO/O6kQnkD4AITScSQicGu5DUqEBKtFKMoH
+	 FaVonKyRILGx8Ef1MjAP1YCuQNTnhKmPibJMlt49MyGlwbfcQKEy9gy3dOyaA0/7V/w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056724;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Eauqy9/UumTorURWjIOpXDd8/ED4bw8ntYZj0OxEoiY=;
+	b=voJIa3UR1ZEdsjJjTASX/R1CCEkkKV8c+ZYNFgWXl6QYZiHam0ojBw9utrX0hakhZpgQ
+	 NljmbZfI3yDScnJxF570Qm9M7qG3QxgS0eEbedH9mafDeQR5Y973q3xFY8avWYOceztbb
+	 TampGQ2AeMvRbXhKRlexxTXi7ysvpFu2sdYXBJG2FcoQddDwU4OmFOSSbgHANsk6MdgeE
+	 F6VXprkh800dQfwO4gvGWwYcOaRIr44kjvZHH3GeraI6Ft02qStdf13B5XHQzz3M5qt1d
+	 uaqYLNjy5uoO/On7DAJHSOZCU1bEpV0dGjnvadXg2oZByHfh3IpzS+erENk3WNeTRdQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=raspberrypi.com;
+	spf=pass smtp.mailfrom=raspberrypi.com;
+	dkim=pass header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=MNUUMdgf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.41
+Received: from mail-oa1-f41.google.com (mail-oa1-f41.google.com [209.85.160.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 311C9606A325
-	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 16:29:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 311C9606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B98DB606A31C
+	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 16:38:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B98DB606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=raspberrypi.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raspberrypi.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=ivH6b8Jm;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=YDZ6L2zm
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 4E8351400933
-	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 11:29:34 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-10.internal (MEProxy); Mon, 30 Nov 2026 11:29:34 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796056174;
-	 x=1796142574; bh=ZFJ4ujY4Ys48BtPj96Tf2Dls2E35AKjMEp/9UK4CuOU=; b=
-	ivH6b8JmgUX1kcEgZ6QGBI+VbQp4BgK1Qv/tAmdTD+MX5kfyZKQGg9DumaXTwNoN
-	4nNOWYWj1JQTI7wHjXeucToG/jQt6vDtptwydvVUdMEBo9lkwQtFb58v8R0NC/8T
-	BRq7kFX37htlTiK147zts4uYOvZls1Bu+yE08rqbY7wo0BVBPdgBP4cQfrYv793B
-	4ed+zNJMpJnwVSIahzjXc++KwoRE1qvycnM0f9zW9KBLhmfQ6/P88KhH9j7Juojl
-	QSOe4Tt+n1Z700trzC4s9/AWp5l0VK5um2TQ8tVyb78Y+y17ztGPhjTrZ3K0Qf3S
-	SDCb+Zh/N3UMdE2wwGYSKg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796056174; x=
-	1796142574; bh=ZFJ4ujY4Ys48BtPj96Tf2Dls2E35AKjMEp/9UK4CuOU=; b=Y
-	DZ6L2zmWuhDd/k7wikZs2lD+pXGyteyppGAKYozNXLzzvOEb44K2+BJJRC8BCf2A
-	D5r5HrPa/hh3DrtHcgWHrsFT5eHGVcBzU2GBGeCLtfuiA0uE4kfY786ZefM1yO+h
-	tHxDkxea93KWxo0613lA8W4HK0Tm6wvnEb/A2FOwC3Aqg77AN5DU14v7Ydi3I57F
-	Ul3rUDhMflTBzqZknZfogDjp/l2WEbYxD02tDxVba6RW74+WDd9wp+DDJTnZrGQ6
-	tgsEhGeF3tI+7IY4WOX80pL8EeOPrsYUK+5VkvbAza+xm0L6xg1IVFD6nJ8FFmNp
-	1V+CAUlCMbTth7bKj/WSQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796056174; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
-	rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm2:rsa-sha256:fP7CarDbnR2OQKKKWsH5arMlNc08Wn+IfK86XqwSqttEcwT
-	KLYET2LYM2GxHUPbXrjqn4Nso4+vXrTHFiAlf6cfKkj70zvXva/ElHB3Ye1VavQL
-	mOj10G8+XQptxnFBSZG85KDHXcZEb2QfNRKTJPkafgS0H89T6L3qVP1I6KLITg6I
-	g0ZS9C1A1v2sbivxNExXIl4dMQ4VoJUYvz93EfeJRvedGOag+ZGgJ9YN6sQ5/JIi
-	/0ipSQKK2aW9W4D4n5U9NdzfauKzyRXLAeR1LZ9DLd9Y3s76drCSxT4nITULkfq9
-	UwI40c5hXF00bChjyCgpXtbBjK04D5vjKf9MdnQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:A07fBUsqQUHUEnPja3No6QS1f3jCaSaoSA1U7K7Dh0c=:m6xH5cuccPYlB47oQC07XPwPieiVifABWqJRjdOinS8=;
-X-ME-Sender: <xms:bqQNawGMH1XJ0obNEvBAki6MCj7IG1VZqsKbPY25XP5Qmh-LZnX2VA>
-    <xme:bqQNa15p7_wIRTTohndDesxFJGJSJJKMMoC3ARBCwlDPrqtTMy-XL55nFkUGuwQ9X
-    qXM6ZzsCCIP1tkvCRqaBLLR9oKcjBOq16MLHCMgMrzXeD3-5AQ21ME>
-X-ME-Received: <xmr:bqQNa-mJ6OTeHBxcesTC9uzPRcZg_8LIUD8z5TQF4Cdv8kMiFJqt7oWNRwtgYCKiJg30t5aujV4I3LmCPOg1Q1Ic6KLC_EQ>
-X-ME-Proxy-Cause: dmFkZTGaKie21/XPxha+Ai7cTevwvZ+wpmT8utUe7SMeck7ShXlS5OVPNGnke+mMYu0LQm
-    3SwceN78rT+Sg2TO0S20i2rNNI+5cN6nTOc9lmZa/QJIeHnQNwsJXIsMuI0TOCQo/gWE6k
-    lX+rPC9qaR5k/FKsjLswlcHgGytsjwKwUw0KuTGL1rzIcPiNtVUY7ApvWyPQpTHOLb/eDz
-    zgZ7PGSqcpKSKAKnehqSTLKv6KK0921IX85M4onasgYh5bIVxfPFGdC7BpCme687HCLYtU
-    Z4BX5f/LnQ3NoSOlhxh3YjMeTBMBe3Ym4hyCuuOMZ16tusIHD1QxdueuAtbSLgGHizifIq
-    jQeW43UHhrk4H4xP+HwUdxYCnAkeqr1zUr2EAyyBEZTHGLzywRFtfRU9/NmQF0btGajjOH
-    8qGo3NUM71N3IHtkJRcoZFEgTmAhzBDe+vGRfBsOQWxWoYknj0nialpjTrX5vCfrnRR8bb
-    7rqUiU0/7Cmdnzejk3B0c0CaMOVFXJW7pKRGI5x7qHyd0F7y9/uRnKihZOg8c2fKgpsTp5
-    JXY06vh2MqnbL9+v8Hf58uoQR4K3DqtsEWlRTYEL1+t0WnlFEPYuffJkBJ4DMtCPgYvyR6
-    MI6fNiCkXA5YT6jqX760OsxK2106codjZet7Foc7TP/ECws5YKCwuPvKBFPQ
-X-ME-Proxy: <xmx:bqQNa44PK8T_qccj_G2nJTEeIJ6Y8xQonpXfAquG_183kebSB6K3rg>
-    <xmx:bqQNa3QLVQ08vAV72FyExNAnb2kSiMep6SKFd--Bw6XD03Uh3brrlQ>
-    <xmx:bqQNa-yPchUPsl80g96ry_YMY_Anxscl-_5p0BHaYM1S_ResoL39JQ>
-    <xmx:bqQNa3q4ZfhAkjU56E6U2rNUoO93TAcdyST29xVW8bR9lugob5Eofg>
-    <xmx:bqQNa5mdkdcMXW3zp16CwleKd7cgAG_Ap320IDKGPK4FhD3luBGH-m7g>
-Feedback-ID: i80c9496c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 30 Nov 2026 11:29:33 -0500 (EST)
-Date: Mon, 30 Nov 2026 17:29:17 +0100
-From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-To: =?utf-8?Q?Barnab=C3=A1s_P=C5=91cze?= <barnabas.pocze+renesas@ideasonboard.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
-	linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v1] media: rcar-vin: Use V4L2_COLORSPACE_RAW for raw
- formats
-Message-ID: <20261130162818.GD3157946@ragnatech.se>
-References: <20261127102942.2208296-1-barnabas.pocze+renesas@ideasonboard.com>
+	dkim=pass (2048-bit key, unprotected) header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=MNUUMdgf
+Received: by mail-oa1-f41.google.com with SMTP id 586e51a60fabf-4d3796f9f13so1187184fac.2
+        for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 08:38:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796056722; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hkEucOx5Y2j5f0S1eHvzSeOd4dD0MpP6HyzurBNExrccGfXCN8z1dDh297SlXCs1bO
+         zykUKiR4XGl3WX0shHxUdGCUxFgkx6fEGOtwMcMZ5SbXxd0mzNJk44waU6qobfuYVmb4
+         seH7RUk6SroXafH332zdO8kwufjS1O7lIDx3r2bx/0aHDfpsWZrI/OjGnPjwsoYoRjSU
+         ot59luCgBk/9wMCHx8hbnNFgFCJ8/mWL/tZe6FhUTWnL8rsdVnITbq0mjBvtD2kz4d/H
+         rTvM4oyFYFdlpvC7l/RcH/g2xF9PqkrOhFlHlY9zHRyO7cjkpPxSolFlu3TG4yYbdNzW
+         reUQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Eauqy9/UumTorURWjIOpXDd8/ED4bw8ntYZj0OxEoiY=;
+        fh=fZkf+5XlOiFVeUVBEuBedseYw5T+TLaFmlxIvfqP2uk=;
+        b=Qxt9XlrpSr70GzbBinvoiqG8lCVlZr1f3Y5uKnTEiO/1VwAsa4PT3//4DoYQm22HeJ
+         btqID8vzkhKxLgWZdmtwJ4a8BI9ilk/PJnMLaWT5D7/GL1n5stkGg1CaoQ6Do2pKEGzp
+         a6uuKWNmjmunVQ5Es0tkfUoJtV5oAWHTIV+Rb784nFC/c/xCHNaxmr5+wIAYHl8UElZV
+         H0arNY2XufgaB8mxD6PIEE+ueP7C58GNsxmBE3rMUwjit3oHvBmLegTgrqM2vWxlHA7s
+         anwUEstLZvPcKT4usk7l86MVnWZr1usHhQsGlE8/TPAeaDR9WxY2vnb1s1fgmQaO7p/2
+         baNw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=raspberrypi.com; s=google; t=1796056722; x=1796661522; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Eauqy9/UumTorURWjIOpXDd8/ED4bw8ntYZj0OxEoiY=;
+        b=MNUUMdgfpdbOccUowi+g6SdliMEQHiaye4Kmo6rcmdXanrbZ8+vQuXyU8zYI3/gdIo
+         8E1SVh/lpujODovRHTlQ8SNE7JAhYAh9ixf8GTj4mDkYCup+FBGxM+0go/lKONechG9j
+         IWu5exhUoAJ2yF6v5OaJ+j9m6pdwyRPDjm6fx0HiMter+KNqG4WEyBMRJH6bYgk7VDqF
+         7+X8/HM2KW/YKx7vziwibN2YQBxDm9SHooFzB5XD3qAO1Axe9rfLQSZ7g2OY3wlQ6xuL
+         +n1/9IP/EI2oNHOE5tDI5RwGdaOnq/bwXDIghd+xdaZKfFxurMKgZqoc4QuBylmYepQv
+         DUxA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796056722; x=1796661522;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Eauqy9/UumTorURWjIOpXDd8/ED4bw8ntYZj0OxEoiY=;
+        b=VgtYcM2QEMfT6KaZkcoxlJK2PZdkYUc1w2Nj3uaslyu5f6bKviF93xsZOJcRvnicf8
+         5E3qpk9EtK56K7QNbxEIBXCdvLrBDMERJHNZ1iGPjJUJS2cC1+9n9vW1kEnWbtSepuov
+         PDrkD4XdJAvkf5jar6MSAktABbIB51D/2dexiQv/Is0VaAobq6rsDuqvgJqihXhwMYbP
+         BVXxuiYVuUjpukSCF22cgIcsRI1qDZQhRStAa1LI4K2kAp2gW6p5oxfIWJL7ck7IOH/t
+         4iRUp5pN9kHuwAPEF8VDV3SHYz0eKoxz01khxZZsmwVjOLOySU0Td/KjwFgD0YvPLe8p
+         JVmw==
+X-Forwarded-Encrypted: i=1; AL+hErG3OWOZAUPBHamSVXW7Wll/WWDpkOJDIMxfOj22KivPfp/jgdaFT+Z95pFv7zA1NEvvWyusaIXiWn/UfA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/J+zjqpG0eVHveZNCn4fFv518+0Kyql6lr6gAh9SXR4P2xTHUx
+	z6GEOvXZ4M2R/Ulg6iCVrYD1UXUYzwqXgFMjPO/CZpUUKzfFZOUPGkALufTm5wsH43r9cRee9Sg
+	5fjVoBmmY31yXyR/6hEvsuQPciIbj2lNssBYJBVZtnw==
+X-Gm-Gg: AZFdTZctYHOJITTk0r2bLcoaU7xEXR54rojCftjiCwOYAL8NBUPQafmbH4inBbsHwf0
+	4aP2au9GShRAPUx80lZh9cwZCf4R33Cexdxb0C1RxhzRF2xJy8XLi0+sc8IVl3e1+Dctnk2alIn
+	xaiB4d2J+RcuHbseaOqfiZtkSalTsKUlxvxbVSXEusIjWEK+90t3YLgEp776vl4A44dHrKCJPCB
+	mx3LNJtKGSAXuJA2htlrKJpkK1pI6juXH5aoz0RCMnEg7xWbquiovB8XAvvzmVn48V4mAtJiyoj
+	0Jkk6cEL192E5dVWx/vj8tbl6i2ZcZQ/o7HERtgpm9f1AsNvi2/++9Td1r4OI9ILk++srB2FCPk
+	KO6yAYMFpAfkknO7hCuQblM1tOcLnShoxPVsS7PP76RcpkcZL63udg+ppUHPIv9dLrhdcXA5YJn
+	duY1YNlbpiGhgizvRB/CtPDm0uXXdIiphS2CrlH7QRpeXXPmzvEHDm9A==
+X-Received: by 2002:a05:6870:961e:b0:4a7:c737:5a13 with SMTP id
+ 586e51a60fabf-4bc7bea3541mr32153226fac.4.1796056722618; Mon, 30 Nov 2026
+ 08:38:42 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -131,74 +105,153 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261127102942.2208296-1-barnabas.pocze+renesas@ideasonboard.com>
+References: <20260922-sensors_pm-v1-1-05adf2098b5e@adishatz.org>
+ <arNzDkG8JmIWedwF@kekkonen.localdomain> <179014670130.2497080.16248724869350735374@ping.linuxembedded.co.uk>
+ <arZX1fhR_hvg0nfM@kekkonen.localdomain> <7e748fc5-43d1-4200-9ad4-45d43d659e47@adishatz.org>
+ <awm-4sz5H2NAcXsj@kekkonen.localdomain>
+In-Reply-To: <awm-4sz5H2NAcXsj@kekkonen.localdomain>
+From: Dave Stevenson <dave.stevenson@raspberrypi.com>
+Date: Mon, 30 Nov 2026 16:38:26 +0000
+X-Gm-Features: Aa3M54ptvJbT8ISvbQRX5YeQ9QSqBlgV4DCIrTPfhsE2qdh34laVxS-goJ8eBOQ
+Message-ID: <CAPY8ntCb21q85iGgjemUJnHbKkjWvhMraweaUHiKzEWoxW+kAg@mail.gmail.com>
+Subject: Re: [PATCH] media: v4l2-async: link ancillary device runtime PM to
+ the sensor's
+To: Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: =?UTF-8?Q?C=C3=A9dric_Bellegarde?= <cedric.bellegarde@adishatz.org>, 
+	Kieran Bingham <kieran.bingham@ideasonboard.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Hans Verkuil <hans@jjverkuil.nl>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Barnabás,
+Hi Sakari and others.
 
-Thanks for your work.
+On Fri, 27 Nov 2026 at 17:33, Sakari Ailus <sakari.ailus@linux.intel.com> w=
+rote:
+>
+> Hi C=C3=A9dric,
+>
+> On Thu, Nov 26, 2026 at 07:23:32AM +0100, C=C3=A9dric Bellegarde wrote:
+> > Hello,
+> >
+> > Le 25/09/2026 =C3=A0 13:15, Sakari Ailus a =C3=A9crit :
+> > > Hi Kieran,
+> > >
+> > > On Wed, Sep 23, 2026 at 07:58:21AM +0100, Kieran Bingham wrote:
+> > > > Quoting Sakari Ailus (2026-09-23 07:34:54)
+> > > > > Hi C=EF=BF=BDdric,
+> > > > >
+> > > > > On Tue, Sep 22, 2026 at 09:39:12PM +0200, C=EF=BF=BDdric Bellegar=
+de wrote:
+> > > > > > When a sensor's fwnode references an ancillary lens or flash de=
+vice
+> > > > > > (e.g. via the "lens-focus" or "flash-leds" properties),
+> > > > > > v4l2_async_create_ancillary_links() already creates a media con=
+troller
+> > > > > > link between the two entities, but their runtime PM states rema=
+in
+> > > > > > independent.
+> > > > > >
+> > > > > > This is a problem for devices such as VCM lens actuators, which=
+ are
+> > > > > > typically spring-loaded: holding a position away from the sprin=
+g's
+> > > > > > rest point requires continuous power, and the position is not r=
+etained
+> > > > > > once power is cut. If such an actuator is allowed to runtime-su=
+spend
+> > > > > > independently of the sensor, the lens can drift back to its res=
+t
+> > > > > > position during an otherwise active capture session.
+> > > > > >
+> > > > > > Add V4L2_SUBDEV_FL_PM_LINK to allow an ancillary subdevice to r=
+equest
+> > > > > > that its runtime PM state be linked to the associated sensor.
+> > > > >
+> > > > > Interesting idea.
+> > > > >
+> > > > > The IPU bridge has created such a device link between the VCM and=
+ the
+> > > > > sensor as on some ACPI systems the VCM is in fact relying on the =
+power
+> > > > > resources of the sensor. But to do this everywhere?
+> > > >
+> > > > Same on any Raspberry Pi camera module. The VCM is powered by the s=
+ame
+> > > > enable lines as the Sensor there I think which has made things
+> > > > interesting in handling VCMs for those devices.
+> > >
+> > > Yes, this has been an issue in DT for a long time. :-( I'm not sure i=
+f this
+> > > approach could extend into a solution for that though.
 
-On 2026-11-27 11:29:42 +0100, Barnabás Pőcze wrote:
-> In `rvin_mc_try_format()`, `RVIN_DEFAULT_COLORSPACE` is used unconditionally.
-> That corresponds to the SRGB color space. However, this is reported even for
-> raw formats, where `V4L2_COLORSPACE_RAW` would be a better fit.
-> 
-> So check if the adjusted pixel format has bayer encoding and if so, report
-> the raw color space, otherwise fall back to `RVIN_DEFAULT_COLORSPACE`.
-> 
-> Fixes: e87c1a81f158d ("media: rcar-vin: Add support for MEDIA_BUS_FMT_SRGGB8_1X8 format")
-> Signed-off-by: Barnabás Pőcze <barnabas.pocze+renesas@ideasonboard.com>
-> ---
-> 
-> This is an RFC because this approach feels a bit ad-hoc, and while it solves the
-> issue at hand, maybe there is a better solution.
+It was a related issue that I've cheated on downstream. I added a
+regulator notifier hook so that if the shared regulator is powered up
+then the lens position is restored to the programmed position, so you
+can capture in-focus images without worrying about the lens driver
+subdev.
+If only the lens driver subdev is opened then that will power up the
+sensor as well, but normally it'll sit in standby mode until told to
+do otherwise over I2C.
 
-I thin this works and it solves the issue,
+I know it's not acceptable to mainline as I'm relying on there being a
+common regulator, but it was a pragmatic solution for those not using
+libcamera on the Pi.
 
-Reviewed-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
+I'd not noticed that libcamera keeps the lens node open, so I guess we
+will still get hit by that issue and it'll keep the regulators powered
+up but the sensor in standby.
 
-> 
-> ---
->  drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c | 10 +++++++---
->  1 file changed, 7 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c b/drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c
-> index 4961d28f42c78..28573c0bde863 100644
-> --- a/drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c
-> +++ b/drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c
-> @@ -543,19 +543,23 @@ static int rvin_subscribe_event(struct v4l2_fh *fh,
->  static void rvin_mc_try_format(struct rvin_dev *vin,
->  			       struct v4l2_pix_format *pix)
->  {
-> +	rvin_format_align(vin, pix);
-> +
->  	/*
->  	 * The V4L2 specification clearly documents the colorspace fields
->  	 * as being set by drivers for capture devices. Using the values
->  	 * supplied by userspace thus wouldn't comply with the API. Until
->  	 * the API is updated force fixed values.
->  	 */
-> -	pix->colorspace = RVIN_DEFAULT_COLORSPACE;
-> +	if (v4l2_is_format_bayer(v4l2_format_info(pix->pixelformat)))
-> +		pix->colorspace = V4L2_COLORSPACE_RAW;
-> +	else
-> +		pix->colorspace = RVIN_DEFAULT_COLORSPACE;
-> +
->  	pix->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(pix->colorspace);
->  	pix->ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(pix->colorspace);
->  	pix->quantization = V4L2_MAP_QUANTIZATION_DEFAULT(true, pix->colorspace,
->  							  pix->ycbcr_enc);
-> -
-> -	rvin_format_align(vin, pix);
->  }
->  
->  static int rvin_mc_try_fmt_vid_cap(struct file *file, void *priv,
-> -- 
-> 2.56.1
-> 
+> > > >
+> > > >
+> > > > > VCMs traditionally have been powered through opening their sub-de=
+vice node
+> > > > > and that hasn't been exactly neat API-wise. It has been practical=
+ still,
+> > > > > AFAIK, as in order to control the VCM, you have to have a sub-dev=
+ice node
+> > > > > open.
+> > > >
+> > > > This is an issue though, as libcamera opens the device nodes and ho=
+lds
+> > > > the file descriptor when it has a camera. This means that even if t=
+he
+> > > > camera isn't streaming, the VCM is powered on and causes power
+> > > > consumption on mobile devices which people then attribute to pipewi=
+re.
+> > >
+> > > A practical fix for that could be to set the current to 0 when stream=
+ing is
+> > > off.
+> >
+> > For the zero-current route: lens subdevs have no s_stream, so how would=
+ the
+> > VCM driver learn that streaming stopped? The device link gets this from
+>
+> libcamera would have to do that. I don't see why it couldn't.
 
--- 
-Kind Regards,
-Niklas Söderlund
+I'm going to play devil's advocate here. This is still "Video 4 Linux
+2", not "Video for Libcamera 2" (I'm waiting for the proposal of a
+name change).
+Mandating that the use of a VCM requires using libcamera would be quite a s=
+tep.
+Then again it's libcamera that is keeping the lens driver open and
+causing problems in the first place, so fixing it there is likely
+valid.
+
+It's worth noting that devices like DW9817 are bidirectional driver
+ICs for +/-100mA drive. So the zero current V4L2_CID_FOCUS_ABSOLUTE
+value would be 512 (of 0-1023) and not 0.
+Is it better to add a new control to the VCM subdev that gives
+userspace a device agnostic zero current power down? The driver can
+then take whatever steps to adopt a minimal current state is
+appropriate for the particular driver IC (probably with ramping to
+avoid "ticks" as lenses hit endstops).
+
+  Dave
+
+> --
+> Regards,
+>
+> Sakari Ailus
