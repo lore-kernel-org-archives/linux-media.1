@@ -1,45 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044285;
-	b=IHmsTR6m6tw4JExjwkckaNCXjIRTOpsdQFGqUQEblGU0Qk8G8OCUl3j7lTXwVNTTM4X3
-	 m3/NaCTSQmpvxmAVwlpO259SvhG2xbD7O5I+8OP8Yx1wCeD/tdSyCAUodQHuW5qTIcZYS
-	 WduOJUBuV783s2GAZR0WaLcR2T2xo5IuwcUdlXV4QhXBn+3ka9bO1Wx3Sti0UQqUcVhOU
-	 l5ejUwj7lKPb9R4/U84zNuqFwBtTBlzRYUr4q3n7VbnRbsBnI5LqT3ZF7Oj4IgH+BBjPO
-	 AdydYChXCNF8w3NJ4K0c8bkMPxqzyXN9b1mI/mxg72Qq9Zl4/vcV6EstgTBCZJ16D4g==
+	t=1796044949;
+	b=R9oV7veBJkrK9psPSAcYtzdQ/guL8m/I7PIMzjZYw75c0wUR5moSdYwP0Pa8Uqo+zBJN
+	 ptXz++KmitC7ty3QhgTdwU/0KUPvzfIiqQR8mpy1AMB2EZj9EMa7IGropqP49JNGNit9S
+	 kk4vdZ4p7CQBpkrKM1KmCRGKgHQHRH93fT/GS9yw9lXVDFLtsAam0lehJpG7BLv/DVnEB
+	 TrUPpMjszf6nfr7SN+Kayo9+EKxvDXdYkAqhgCW1knh9i4RDWshQk2C2GFdUGe6kJ/0o4
+	 7lEnyDJEjU+ORpQhym3kSshCXwjuyfBZT9eg1dGHxpGUcpnsQkhVgcCsdL5LM/RXXYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044285;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=2d1hL77JYEvD0xO3v8A469JpnOodhTW+MZhU/WlcxIM=;
-	b=w9QiIDGH0d4sM6LQKQcZwsTXEnmyHVI0Bmg1xRzfl25/xYYjkJbxwzCmtl4CjRRbXGWK
-	 DogkfWRQsaj8j0tF4Xi4Hg3JDgCcYiCY8QSQWZdfeK5buAygmnDuNpEkZ+fFH58tWhyK7
-	 QuDwgl4C7Ygl+by5+N36X9yjSE3BAqQ3BwktHEKOkHim6vpVdWfTbLsLm9O4axIGUY592
-	 3Gz6oEqCjXpapbb42MMBqr5Fe2KYqUhnW2K/D4KbRV6GCwtKeKZKNkhpgX0TF8kD+FVL5
-	 Nnp7I1llUyJxedug/rs8DYPUHr3AnBHLARh/mwR6Afj9cn/XeQmB9btLBo9H0TgHRuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044949;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=94ntiyvqUwV/ee14k3rv9Ru36JMls2S88+LhZ0DIIFI=;
+	b=fI//aEZMY4+5UcLWjeUSqZKDxRhPa/eg6U+UXeULNLsorWTnM4mXFvYJblz1zA/5EZqc
+	 czkG1eAlNiUd9M9bpT1NiHiq86eQRJJkOClI1XXJBNQ9WfFELRGk9CCEnLfGlfSixLTJA
+	 d5eN8Ubxes/lZGXERKEg8PrhqUS91d8DzXmRC78oJ3/5xM1x5MbD3KTgociZY9ggeUEgG
+	 dJF24M+s8nR0MEFnEsnGKA5PLk09uYdBPA2GXOg0FryIcB16gzb3YSu+KkKhGvjaKbfmK
+	 T/HOlqc+Rmo6JzsLEqzyKc2FbmsrAHoFEgWpyN4SlEv2ch642UhC9vOSn3je42Kbzjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEinVqq4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UVuxuMVL;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IkEkDP8w;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D43D606A31C;
-	Mon, 30 Nov 2026 13:11:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AEF6606A333
+	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 13:22:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AEF6606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEinVqq4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88B2D1F00896;
-	Mon, 30 Nov 2026 13:11:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796044284;
-	bh=2d1hL77JYEvD0xO3v8A469JpnOodhTW+MZhU/WlcxIM=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=nEinVqq4lBfwIXa58WCe8rdfQOWcJ3XwSmmZ9h0xeku9SekvRgDnVZId0jy5doGTT
-	 zzsKe++HBwt0xzm/8ZqW/lOGeYe2xEzm0dTza2zDtVz3+WsTY0Cmq4izqK14bNKqAw
-	 Hfi/iojOuh4ivIL4PcOSpWAreGtREF9cLbS5xbZqyEdUhNPDIj4X731FsVNMZAtKF0
-	 ptQPxe7mAIEcJaklBsK0n6wLRpcRMEgiJebUy6EO5eFhGRAjF3zsFic4TMCnXxuNKi
-	 kaZvsV453VCDa5ZMHOFpqRca7Y+pl9BBgQiH+ydj0uML8cyeo+XlnHSaBgS7Z4qOBG
-	 xJiKhNgb4mcYQ==
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UVuxuMVL;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IkEkDP8w
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUD8Kw51057302
+	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 13:22:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	94ntiyvqUwV/ee14k3rv9Ru36JMls2S88+LhZ0DIIFI=; b=UVuxuMVLHcoV6K1l
+	R5KNxedSrYKlhSkECBRXDfHgu0u/r1tqRJ6ws0SVLQmHHd9XhAMRHzW1ACQHputb
+	eyNCmrFFvewU/PxgkZP/U4ht14nDVt7Cuu8BVow5UJhbMjdASfbiLOFTiCU37Zxj
+	ea0gY+IzUHvIj9EicPnAk/5sXK7+Q3nUpj+/HHfNz973ZJUV2WNAcycceXrSpGYW
+	IrFA1P6kt69jqk2rtJPjMlI+OuV+OhZIF4Pz0ZjZ7W7v6kuR8B6nnAmzd+ezTrq4
+	6FnOmuuV/FnTkj4YkjMLTcv0xHqYXIwAuxDhP23tuMuNMkIns1MLtPTJDmXQBIPT
+	uygSZg==
+Received: from mail-yw1-f200.google.com (mail-yw1-f200.google.com [209.85.128.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j94jrhdy1-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 13:22:28 +0000 (GMT)
+Received: by mail-yw1-f200.google.com with SMTP id 00721157ae682-8b4d1cfe3cdso54841767b3.1
+        for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 05:22:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796044947; x=1796649747; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=94ntiyvqUwV/ee14k3rv9Ru36JMls2S88+LhZ0DIIFI=;
+        b=IkEkDP8w2QiokkhP/rPaBe/QI2PkWq8j/i1nQh6ltDbQX+YaHOuMKSzTVbyUBADAp/
+         fm+luldZZeD5Y5c4iGW7yUrMXGFP2o4atH/1suLm8m/L4B12aKIw3fVPz6h8STbmxYcs
+         YTn9/+n460R5BDWgUJMytPQb5vtcWnfCVnsX2+ExCKvXaSYjVvENzyDyJEpjB0CEQbKJ
+         UA6lD8sv6LxD1zL2MW+A9XS7w/ilmnn+4LukKzTiq5dav6rVn8d4LEUtKC2ZeeYCbby/
+         dtBQr+JydjXSyxR6ktOXIWoCbxs6Q8TcDqSK4fmkT+seXKK6ThpE3kLoG4xFumA/A4Cl
+         Gw/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796044947; x=1796649747;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=94ntiyvqUwV/ee14k3rv9Ru36JMls2S88+LhZ0DIIFI=;
+        b=NEuOBv8nx+niBxHt5ESSIW+vcYfEKgntMV6CN33gnyB3owI4mHg1hIgfV4dbD6Apgo
+         Nn850brHsBApnVKP0eZbxSyy8oPiN8+iivPRz5quFywOm0IYuofvY21gvs080/bzIoZq
+         V1xfnE2dmMgdKglhGMYM4JWXa7SdlRn5RQbcAm/JsY47WGQ3sEu6KEbq0fXF0EWrx+79
+         07cbE5a6novP5TU9uny7ZtCVGcIw8JpW5YcBenVAEFgL7wzxX1JlZ2nmL1ZgzBivo/F6
+         b5UBe1w+7PGLmwMjfxAqZTBlMlg2m3Rl/HWAhmwYEfIKilmcaxWdJ9H5M4NRL3xG1iFa
+         SVJw==
+X-Forwarded-Encrypted: i=1; AL+hErHaWFBtLogcCcn5mz3wlXDBbxjasaZ7a7EBSVOUvto02CP+cKJSoAFptyyMR3ePFNbzKiJdRO3McEFfFQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+cG/pjYjMsuzLV1lAm1s1aSGrtgLxMlhB9rQfM3Rj7Qv47UBS4
+	Onxup22/3d6swRH1Bm6EKXZlrfKpzM81jDvf+eiGCfYwZa/rJo6kspeCnu+dwiBOUZFcLa1jcdn
+	X1yC+a6H/Jm/FlDHiQyq/NvtC+uwt3aKYHinVxWdBSkqHiChopkHRJFTQKgSM3L+08A==
+X-Gm-Gg: AZFdTZf1iEYltpgPYruK2bOBeHxSPqjZKZlLFy8oC1K/bfEvbR1R937fVfBaYSSpV2t
+	QD/RBdFStNxOL+eYqDfVYYP8mjdaz1c95Y2EFscJQAdIJ9s6+BERDgruXo4VoJpmSG6EXStVfcd
+	OJZklB35afPY2MIrCyBCKqm/iOVTnag7DBgiD5M5ak5z1HAS+SjC5bUmHQ05F+T8Ux89e9FcYs4
+	kRhlcrqh6Nia9hQzt62jympTES6EaqjojuWZv27yrshJ2kfJWcUcg/1akEuJHJp5DtvetoC3v5l
+	PSow7jkHlJ0Pe8a2HJDTUERZ7zeGuEvuW27QdkQ7WSZFlWZ/fonGFNeMcHaNZM80RxowtinvevF
+	r92eZcnd5M3KRKbLEMleAYuW++/7/KzD/i6pxm8JPaLHrXGdfE38vNapD2momJPLMYQ5BBkvD0u
+	/Icz5UABDIywbmog==
+X-Received: by 2002:a05:690c:dc5:b0:8b3:4122:f464 with SMTP id 00721157ae682-8b5204f191bmr167696307b3.55.1796044947141;
+        Mon, 30 Nov 2026 05:22:27 -0800 (PST)
+X-Received: by 2002:a05:690c:dc5:b0:8b3:4122:f464 with SMTP id 00721157ae682-8b5204f191bmr167695827b3.55.1796044946648;
+        Mon, 30 Nov 2026 05:22:26 -0800 (PST)
+Received: from [192.168.25.64] ([94.155.124.210])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b2052c8sm65119661f8f.41.2026.11.30.05.22.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 05:22:25 -0800 (PST)
+Message-ID: <90ebfb59-3333-432b-b735-2e621bf15d10@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 15:22:23 +0200
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -49,135 +116,92 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 04/10] media: qcom: cam-icc: add the Titan camera NoC
+ driver
+To: Bryan O'Donoghue <bod@kernel.org>,
+        Atanas Filipov <atanas.filipov@oss.qualcomm.com>, djakov@kernel.org,
+        linux-pm@vger.kernel.org, linux-media@vger.kernel.org
+Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
+        abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+        conor+dt@kernel.org, loic.poulain@oss.qualcomm.com,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Prashant Shrotriya <pshrotri@qti.qualcomm.com>,
+        Vikram Sharma <vikram.sharma@oss.qualcomm.com>
+References: <20261130104955.1288089-1-atanas.filipov@oss.qualcomm.com>
+ <LeF5wj9mAGV9qktTGcFFg-rJ34vOamHo8dhvBjPSZ0bwETp_iXk-wstd0s5nBq40ORj1Q_Jt7hMFeeIGL56xkg==@protonmail.internalid>
+ <20261130104955.1288089-5-atanas.filipov@oss.qualcomm.com>
+ <9669aac1-da2d-4125-899e-35f2d93bad03@kernel.org>
+Content-Language: en-US
+From: "Gjorgji Rosikopulos (Consultant)"
+ <gjorgji.rosikopulos@oss.qualcomm.com>
+In-Reply-To: <9669aac1-da2d-4125-899e-35f2d93bad03@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 3/4] media: iris: Fix use-after-free on unbind with
- open sessions
-From: bod@kernel.org
-To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Hans Verkuil <hverkuil@kernel.org>, 
- Stefan Schmidt <stefan.schmidt@linaro.org>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- Hungyu Lin <dennylin0707@gmail.com>, linux-media@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- sashiko-bot <sashiko-bot@kernel.org>, stable@vger.kernel.org
-In-Reply-To: <20261119-iris-handle-unbind-v3-3-52d467a13907@oss.qualcomm.com>
-References: <20261119-iris-handle-unbind-v3-0-52d467a13907@oss.qualcomm.com>
- <20261119-iris-handle-unbind-v3-3-52d467a13907@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 13:11:18 +0000
-Message-Id: <179604427888.1329975.5206765366800243564.b4-reply@b4>
-X-Mailer: b4 0.17-dev-cdd92
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4353; i=bod@kernel.org;
- h=from:subject:message-id; bh=hDUgbESjyjJP6NLv4YeP1LpP1DpX5Y+4/bHBph4LUKo=;
- b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDXX3Uc+UE7kTmPqJFfH7X5AUDE+kPq5AAHo4g
- ZjkYvXN6GKJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCaw119wAKCRAicTuzoY3I
- OiRWEACGMKakMBamAtcD8CIiejpxVNd91bHuiVNibj/ERIeTa7nRdgcmeHKFaVDURVwrfzAwyrC
- HdVQqyn2kau8KlsbjcJIWvv73lyTADEUnq4mlRHq9CTsVLjak5e/K5LiLAcyxfgn1SZVgdytCI9
- oIgABtQ0bj3ntQ0ZFr8IfAnC3YsJ5ZTaXRDpsFIjf+FzSrR50ff1cloReYCom9i29xxWPyvEfRP
- XhaymFleyu0GGrAi7FKplYrNsvWnv6+1U7T7L8nGTEHg7sD0OXQTVbcwHQzEj09hfEmH+HWlUni
- B67UiRmB+uRzoPkhwwaTVwqwPJ5FoLTzJrll/7E9UqiDW0AGmOBmX2uS+49lc6yDq/zQfmb+u5g
- 9E6YF/WcNNyzny/Lffx2a214Rsi3JzSPkM3X3sv1mtyyFKW0lLpU1HE6DlQZWoHcUyTKDJRu5hT
- C+h7HPbptWTfF1ydperzIkRYAacDOQKviPlh576jm4WFB3qGoq1yBTtHMtwlxHRetkaYUEIgYjY
- G3xlnczsIshKDlLTpUNuVagS0MyrzGDAvKOzsSWmUiV7s66ctq9ozPoOFX/EmL06dx1QZSOhpNa
- XZsrqxXqidR+ZXtu2wzlHEHv/OV7rmUxOb03E0vcMUKJIaczkWXyziO0AM+VRqfyYnsAhgZ6Xbv
- OW721FWsPQF1bqg==
-X-Developer-Key: i=bod@kernel.org; a=openpgp;
- fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1MyBTYWx0ZWRfX2l7Y58bwxtOF
+ Vh4l5mkILOtrl5H8R1/MTssvfZT9reJm8tPlBbAjTmpj6XhEGvs32ctm1Is3t9oIPRfuazkCazP
+ 3WfcSM1FKSS11If1ALCrfFwT47C/+Eu2QS+6CF3IszTBfWw6vZk4SWQQrZdQWQBzsLICQWOgjGP
+ JZaXmzftaOIGUPjElmSZpfUUNt6g16JDp1XYGWoNa4LVXchK6lmwut6uRtX2xB7qUghHZdKFA/D
+ SJzh3L/ju3N9dMG63IaQRwAdu4PFUof/5s3t6NmSuiXsMSXhuKicIoO8JOUFMayfpx7FIriMemA
+ B7seYMWpq20sEW7qb9L3ciGzRflWceKfOyBTnnhDHRR5nGCmdS2SH75Buw2RtvutOUvEIp9muJL
+ 70bEmgHbwC7Sr/SO6D7lw8+LDM3V9IVHtHh+UAXB7Qr2sm9p+ABFI+sSgTRvc/DZ4bzp30xJ/JX
+ a7CyeXpqvWeljMDlzzQ==
+X-Proofpoint-ORIG-GUID: Yi15MhwU8Shmw6xdv4hdmB61WzIklYv7
+X-Proofpoint-GUID: Yi15MhwU8Shmw6xdv4hdmB61WzIklYv7
+X-Authority-Analysis: v=2.4 cv=NepzRGD4 c=1 sm=1 tr=0 ts=6b0d7894 cx=c_pps
+ a=NMvoxGxYzVyQPkMeJjVPKg==:117 a=eGCDHFSXubCXFTSSGhjuOA==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=EUspDBNiAAAA:8 a=AE4ORiN3VHStGIZsChsA:9 a=QEXdDO2ut3YA:10
+ a=kLokIza1BN8a-hAJ3hfR:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1MyBTYWx0ZWRfXzNyTx2mLY8j4
+ CKPy3tOIp5nx2y0Xzrvyk/aTtCNPHIN7U6UZni36SF0TH0+EWT/rX6IDwL6S7dWAx5ARHxnxgnu
+ u2R0uzVOSBaQhKdp1ms76ECtrsu5Wmk=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0
+ priorityscore=1501 suspectscore=0 clxscore=1015 adultscore=0 spamscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611300053
 
-On 2026-11-19 17:15 +0530, Vishnu Reddy wrote:
-> The driver can be unbound through sysfs while a client has a video
-> session open. The core is devm allocated and freed when remove()
-> returns, so the open sessions then use freed memory.
+Hi Bryan,
+
+On 11/30/2026 2:16 PM, Bryan O'Donoghue wrote:
+> On 30/11/2026 10:49, Atanas Filipov wrote:
+>> Add an interconnect provider for the Titan camera NoC. CAMSS blocks
+>> vote bandwidth on their camera NoC port to DDR and on the camera AHB
+>> path. The driver sets the camera NoC AXI and AHB clock rates from the
+>> aggregated votes, and the rail level through an OPP table.
+>>
+>> On every runtime resume the driver writes the static QoS settings and
+>> enables the camera NoC error interrupt.
+>>
+>> Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+>> ---
+>>   drivers/media/platform/qcom/Kconfig           |   1 +
+>>   drivers/media/platform/qcom/Makefile          |   1 +
+>>   drivers/media/platform/qcom/cam-icc/Kconfig   |  14 +
+>>   drivers/media/platform/qcom/cam-icc/Makefile  |   4 +
+>>   .../platform/qcom/cam-icc/qcom-cam-icc-core.c | 635 ++++++++++++++++++
+>>   .../platform/qcom/cam-icc/qcom-cam-icc-core.h | 142 +++
+> Quick query on this design. I thought you Gjorgji and Dmitry had agreed 
+> on implementing this as part of CAMCC somehow ?
 > 
-> Only the core structure needs to outlive remove(), because it is the
-> only thing the file operations of an open session still use. Allocate
-> it with kzalloc and tie it to the reference count of its v4l2_device,
-> which every registered video device holds. It is freed when the last
-> file descriptor is closed. The other devm resources (register mapping,
-> response packet, clocks, power domains, interconnects) are only used by
-> the power on/off sequence, the clock and bandwidth votes and the
-> interrupt handler. All of them are released with the unbind, after the
-> core is shut down.
+> I guess the conclusion here is that's not possible / undesirable. That 
+> said looking at the volume of code here I don't think it should go into 
+> a clock controller.
+
+The CAMCC proposal was dropped. So this is what has been agreed, based
+on my latest knowledge. Separate icc provider is a way forward.
+
+~Gjorgji
+
 > 
-> To make sure nothing uses them afterwards, set a removing flag at the
-> start of iris_remove(). It makes core init, new sessions, command
-> writes and the clock and interconnect votes fail with -ENODEV, so a
-> client still holding a file descriptor cannot power the hardware on or
-> vote for resources that are gone. A client waiting for the firmware
-> only times out and returns an error without touching them. Runtime PM
-> is also disabled explicitly in iris_remove() instead of with devm,
-> because its callbacks use the core.
-> 
-> Callers that hold a runtime PM reference, such as iris_open(),
-> iris_hfi_queue_cmd_write() and iris_scale_power(), can still be running
-> when remove() starts, as video_unregister_device() does not wait for
-> them. Take an rw_semaphore for read around the reference and wait for
-> it in iris_remove(), so that the references are dropped before runtime
-> PM is disabled and the unbind releases the resources of the device.
-> 
-> Fixes: 38506cb7e8d2 ("media: iris: add platform driver for iris video device")
-> Reported-by: sashiko-bot <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/all/20260926064921.976721F000FF@smtp.kernel.org
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-
-A patch this size reworking object lifetimes ~ 102 insertions can't really
-be presented to stable. This is a rearch.
-
->  drivers/media/platform/qcom/iris/iris_core.c      |  5 +++
->  drivers/media/platform/qcom/iris/iris_core.h      |  4 ++
->  drivers/media/platform/qcom/iris/iris_hfi_queue.c | 18 ++++++++-
->  drivers/media/platform/qcom/iris/iris_power.c     | 24 +++++++++++-
->  drivers/media/platform/qcom/iris/iris_probe.c     | 48 ++++++++++++++++++-----
->  drivers/media/platform/qcom/iris/iris_vidc.c      | 15 ++++++-
->  6 files changed, 102 insertions(+), 12 deletions(-)
-> 
-> diff --git a/drivers/media/platform/qcom/iris/iris_core.c b/drivers/media/platform/qcom/iris/iris_core.c
-> index d558475986ff0..9c0a9a2e4be07 100644
-> --- a/drivers/media/platform/qcom/iris/iris_core.c
-> +++ b/drivers/media/platform/qcom/iris/iris_core.c
-> @@ -56,6 +56,11 @@ int iris_core_init(struct iris_core *core)
->  	int ret;
->  
->  	mutex_lock(&core->lock);
-> +	if (core->removing) {
-> +		ret = -ENODEV;
-> +		goto exit;
-> +	}
-> +
-
-This flag stuff in the code - another flag on top of an existing state
-screams hack.
-
-If there is an interdependence between allocations we roll by hand and
-allocations we let devm take care of then having to flag that to the driver
-ane expecting to maintain that flag long term is asking for bugs.
-
-To be honest, I'm already dubious about core->state so I just don't get why
-we need another meta state on top of our existing state.
-
-I think this needs to be looked at again. Are we manually allocating or
-devm'ing.
-
-Commit to one and the code will flow naturally from the design. Having two
-methods is more complexity to think about; having one method reduces the
-bugsurface.
-
-Is the thing to do here to drop the devm allocations and frees so you can
-fully control what you are taking partial control of with the hand
-allocations ?
-
-The LLM is babbling at me about specific things that go wrong in this code,
-rather than post that verbatim here, I think the overall conclusion is -
-don't mix and match - commit to one strategy.
-
-If devm can't support unbind, then either drop user-space initiated unbind
-or drop devm.
----
-bod
+> ---
+> bod
 
