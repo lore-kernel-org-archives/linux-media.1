@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053255;
-	b=iiq3mJgQ5YFBrROK8tP9GGz975h5Kh9tgAF2+J9MxDl7lqutq+DHNAHTci/rR963k2vx
-	 GPdO1+vhMu7l+zX4dIVnWOxyd1fWjEHlK+Ti6vzZrHgaCmPBVZVVbxOoOBW48YVDvD6/X
-	 Tbze73G4Deb58GDjN7A2Ab7560BLICf4kYNwZer4dXXQGKWxwEQ1BTE4VlV019sG9rk15
-	 FpD9fC0DWAQ9MK/bo8YEQxEaYQIRhWlsTN6UsdX+vKPZbhKRsD9nv/bqbzYljBqNT/Gjy
-	 A7HDpObuKyaiW23MnjBOup5wFwa84uc/bjGkMII4nEeAjHMfpxca2Hxr0cAGOWX5rtg==
+	t=1796053269;
+	b=4IzMcZIgujg30m3z1OJnY6pia9k6wQJfMJNYAxxyKXvJTa7RZC47Ee4rbOoRts1xnmED
+	 KjK/5IvO54qWArUNjbcHgx4Z/OdZmjrGfklohxWI1/LupTkH85VVdpyngCj0MzjMBk1lN
+	 Ymw7Ar9GquHm/X0Cffto3XnoNRF4sWF0VI3F4JwAZkclX5h5dZiPLTHvYgsXyunbWuGmu
+	 4WZ7Ek5swDtFM4fz7wrBcWoIziXY+FSvX/Dun4HeypJ2Vjn/dpnjbvQDUNkaGvcSKsUEy
+	 TBY7e+uAcEB2O0vXLF2pMiKddwsJ7zTkvT/CShDUm68iXeDnDyzUAXHM2bpaHKleU8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053255;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053269;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=GcwXXyD48gDMzf6Qfr3FQdHzroRzbi2x+002rcDCWko=;
-	b=UW7nE0m6/I3P3R6YtxeySbvj3/vMCz6kPv3Bn/1klPFeunguGPGJRmGEtZKQg32xQLtP
-	 F7whG80lNx8XmF4XPz4BE8mM3QcaTAdMo1nhJMAhlKopguc85Rg7ScQmn23NCFTgIEVLP
-	 opP91t8b4zHupXIJCtzQ5zhx7JS8hKqO7euGo5imfavMQbxqQ9FOg0zq6MKAnMMcDrAIK
-	 cOfWBrb6Ugxo+tshPsGl+7ep3s71MbEU430OJsS852QNZ6HS7w9zSNqS9GPOCIq1MrbwH
-	 +hO7wnPH6mD1FPsdBDJUFUAxFHLZ6rP65jMxvNuUil6qlQes3K6812XOn6V+3Pb+QJQ==
+	bh=Cf9I+bXIT8PItKgZ7QmlUXjj9Jph8Zu1cuLKh5EN3/U=;
+	b=kFnnISvKdIi1dSUloLgXhRydwpwKi+Z0XVKXIsYl0fLg4qSOiN944u8UbBddNqdBtghp
+	 2zWWnAUEDnLIn04O3IFnhIns7fB/eRetkIgg8SGx3fLdAEUrtqj+3TWiDETa9CwDI7lqe
+	 TcpQXA0MYGJGYb2lGsx1p0GOqx/RK8I+rpIbEQnWQSwTreXNRJL30vnFcaSSEaT7H1R8N
+	 rWrfk/daq1WZvdYMdQbxsIqRN3Gmp167lDpV0AxuF6JoRSCW+QJkd0cNV3ZTQywYFUJ9J
+	 lWW3t1ecdzYUZ31UOfnIxTLigtK3E/dRsW+JXB7dCGEmUq8ezPkmkJCLdvchYDZFieA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M0YvACF/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJvx0XRw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8890A606A31C;
-	Mon, 30 Nov 2026 15:40:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D20C2606A32A;
+	Mon, 30 Nov 2026 15:41:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0YvACF/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 209B21F0089A;
-	Mon, 30 Nov 2026 15:40:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJvx0XRw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9DF81F0092F;
+	Mon, 30 Nov 2026 15:41:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796053255;
-	bh=GcwXXyD48gDMzf6Qfr3FQdHzroRzbi2x+002rcDCWko=;
+	s=k20260515; t=1796053269;
+	bh=Cf9I+bXIT8PItKgZ7QmlUXjj9Jph8Zu1cuLKh5EN3/U=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=M0YvACF/Uq7WeQadVxplAEy6hg5RvFGPV+32ouSBjWgUgDZMVIixoEyMNBrkkbAGl
-	 pZj6rbybsApKe7DDsi7XyKF79QkVF+k/SwvX9d94mDLALotflrNgL82DY2tnxoNe2o
-	 BLzzq4VZ5dofIjXkkKiZ+6cH0nkXmAT4BnbcOpaStn2B590jyBejoM0Oedj1NblsHx
-	 XdpVQYReRFk9UOmLXtrOcFkkG/bJop4siYmWzdrUVEK9Qw47beyw/p61hlCjaFnXOh
-	 NwdqCJ+1+S3gx5YMGYL4exAAB4ivA2cXKbUgdl/EKhuTTh30ASt8SPArAiTrtbpIgk
-	 i6bX29Z+N7OzA==
-Message-ID: <4ca377c9-203b-4297-b1df-f224154c5319@kernel.org>
-Date: Mon, 30 Nov 2026 16:40:52 +0100
+	b=NJvx0XRwpvUa19ofXSb8Mjnz9qgFlO6GpnC3yvXz0D2Qq9CpuByMzibKnO2pPmSfY
+	 8/gFPKZAuIW/RQaeqi3mmeECxuVE0OsDRW2vc/2i46B7+tfkWDX0YAHz+gAn/8YkeJ
+	 ZmHUMYNmC91rJwNrfP6k07O118v0XzwcUV78Ka34M2WKELrb7Bec+AskhphnGJn77a
+	 lPJfcPGFqjhiF5lrLp3sp+ZJmhHBDTF83R70G+03WJAHZK8pJ2XFKk04oWhbL+NYTG
+	 d14RehpoDJEA7jTw4tE8VfKqAbmxBOfnefS4LLnaptaNU19276h6jCGzBDHgeGGDVm
+	 49vuEG2KSlLiQ==
+Message-ID: <b970dd2d-3706-4365-9c84-c9474686a34a@kernel.org>
+Date: Mon, 30 Nov 2026 16:41:06 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -52,74 +52,93 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/3] media: uvcvideo: Automate quirk sorting
+Subject: Re: [PATCH v2 1/2] media: uvcvideo: Introduce scattered field for
+ uvc_control_mapping
 To: Ricardo Ribalda <ribalda@chromium.org>,
  Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
- Hans de Goede <johannes.goede@oss.qualcomm.com>
-References: <20261130-uvc-sorted-v2-0-795f47fbb703@chromium.org>
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Guennadi Liakhovetski <guennadi.liakhovetski@intel.com>
+Cc: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>,
+ linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261002-uvc-status-11-v2-0-a98a135df0eb@chromium.org>
+ <20261002-uvc-status-11-v2-1-a98a135df0eb@chromium.org>
 From: Hans de Goede <hansg@kernel.org>
 Content-Language: en-US, nl
-In-Reply-To: <20261130-uvc-sorted-v2-0-795f47fbb703@chromium.org>
+In-Reply-To: <20261002-uvc-status-11-v2-1-a98a135df0eb@chromium.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 Hi,
 
-On 30-Nov-26 15:46, Ricardo Ribalda wrote:
-> As the number of quirks grows it becomes more complicated to keep them
-> sorted.
+On 2-Oct-26 13:21, Ricardo Ribalda wrote:
+> Most of the mappings are contiguous, but the one for
+> V4L2_CID_ZOOM_CONTINUOUS is not. Instead it uses bytes 0 and 2 but
+> not 1.
 > 
-> Let's rely on automation to check that all the quirks are where they are
-> supposed to be, so we can focus on reviewing the more fun code.
+> To force reading the byte 1 every time we set the control we used a
+> fake size of 0, but that was far from nice.
 > 
-> We use this opportunity to modernize a bit the quirks.
+> Instead make a new field for this kind of controls.
 > 
-> I have added an "optional" patch to relax the 80 column rules. Please
-> feel free to either squash it with the previous patch or drop it. I
-> think that the code is nicer with it... but I am biased.
-> 
-> An LLM has figured out the regex for the second group of devices (it is
-> more clever than me writing regex). I have tested it.
-> 
+> Cc: stable@vger.kernel.org
+> Fixes: e5225c820c05 ("media: uvcvideo: Send a control event when a Control Change interrupt arrives")
 > Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
 
-Thank you for the series. I've merged patch 1/3 and 3/3 into:
+Thanks, patch looks good to me:
 
-https://gitlab.freedesktop.org/linux-media/users/uvc/-/commits/for-next/
-
-for 2/3 lets wait and see what Laurent says.
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
 
 Regards,
 
 Hans
 
 
-
-
 > ---
-> Changes in v2:
-> - Drop the patch converting Bodelin ProScopeHR to a per-device check in
->   uvc_status.c; keep it in uvc_ids[] under a separate open-coded
->   matching keep-sorted block and update the uvc_ids[] comments to
->   document the grouping.
-> - Remove --- from the commit message of "media: uvcvideo: Use
->   USB_DEVICE_AND_INTERFACE_INFO macro".
-> - Allow longer lines for quirks.
-> - Link to v1: https://lore.kernel.org/r/20261002-uvc-sorted-v1-0-65f52e4d7e16@chromium.org
+>  drivers/media/usb/uvc/uvc_ctrl.c | 6 ++++--
+>  drivers/media/usb/uvc/uvcvideo.h | 6 ++++++
+>  2 files changed, 10 insertions(+), 2 deletions(-)
 > 
-> ---
-> Ricardo Ribalda (3):
->       media: uvcvideo: Use USB_DEVICE_AND_INTERFACE_INFO macro
->       media: uvcvideo: Relax the 80 columns rules for the quirk db
->       media: uvcvideo: Sort all the uvc_ids quirks
+> diff --git a/drivers/media/usb/uvc/uvc_ctrl.c b/drivers/media/usb/uvc/uvc_ctrl.c
+> index d2f722bc3459..6224ecf28ec6 100644
+> --- a/drivers/media/usb/uvc/uvc_ctrl.c
+> +++ b/drivers/media/usb/uvc/uvc_ctrl.c
+> @@ -998,7 +998,9 @@ static const struct uvc_control_mapping uvc_ctrl_mappings[] = {
+>  		.id		= V4L2_CID_ZOOM_CONTINUOUS,
+>  		.entity		= UVC_GUID_UVC_CAMERA,
+>  		.selector	= UVC_CT_ZOOM_RELATIVE_CONTROL,
+> -		.size		= 0,
+> +		.size		= 24,
+> +		/* Byte 1 (bDigitalZoom) is not part of the mapping. */
+> +		.scattered	= true,
+>  		.offset		= 0,
+>  		.v4l2_type	= V4L2_CTRL_TYPE_INTEGER,
+>  		.data_type	= UVC_CTRL_DATA_TYPE_SIGNED,
+> @@ -2815,7 +2817,7 @@ int uvc_ctrl_set(struct uvc_fh *handle, struct v4l2_ext_control *xctrl)
+>  	 * needs to be loaded from the device to perform the read-modify-write
+>  	 * operation.
+>  	 */
+> -	if ((ctrl->info.size * 8) != mapping->size) {
+> +	if ((ctrl->info.size * 8) != mapping->size || mapping->scattered) {
+>  		ret = __uvc_ctrl_load_cur(chain, ctrl);
+>  		if (ret < 0)
+>  			return ret;
+> diff --git a/drivers/media/usb/uvc/uvcvideo.h b/drivers/media/usb/uvc/uvcvideo.h
+> index af8cef94ffff..69ee3d0c971d 100644
+> --- a/drivers/media/usb/uvc/uvcvideo.h
+> +++ b/drivers/media/usb/uvc/uvcvideo.h
+> @@ -126,6 +126,12 @@ struct uvc_control_mapping {
+>  	 */
+>  	u8 size;
+>  
+> +	/*
+> +	 * True if the mapping does not cover all bits between offset and
+> +	 * offset + size.
+> +	 */
+> +	bool scattered;
+> +
+>  	u8 offset;
+>  	enum v4l2_ctrl_type v4l2_type;
+>  	u32 data_type;
 > 
->  drivers/media/usb/uvc/uvc_driver.c | 737 ++++++-------------------------------
->  1 file changed, 122 insertions(+), 615 deletions(-)
-> ---
-> base-commit: 79dd149ff9244884f7c62356a9e499a934ed6071
-> change-id: 20261002-uvc-sorted-9be5e3e605f4
-> 
-> Best regards,
 
