@@ -1,77 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027327;
-	b=GEFWX3vf16ARPVJJI0kweWB4RpaLhZk6/9TxocH/nOIEQUGGyjONSBxVivhUym8NIrGo
-	 3svkxgm/WeHJIsl2+EE0AcX9FP8oJw7G5JASANgPSYLZt9pXeFRInn4V+fcm84elst9HD
-	 DjLzdSoe24AwIoS7ZlIlYwaXqiBt3CgeqicRFEdj4naO94yCp4RJU5SEVKLl1JJHwHDcD
-	 +IQoGckS2JQQTFmnV6yd8SeRM30wkgHwZaanmLLYje8PEAlZ2ncNLSyx5c5hrv31HlXe9
-	 FtVXlOekAcPrKGZPsQPcvmNb8n8k6hGp6uPjUTUBCVhuq3oEzbwfNNg/anmJIcLUS1A==
+	t=1796027378;
+	b=CS0zXXJOt6z6+jRqnEQhGboLYkY4qb5uz6xfsWrxrjLmVPjGoa64G+69tuOvW5BtiCbr
+	 oru2aOM5pAKmGi9s0WA12wffky+eHRCUXDnnYFFmyMlaQHIc7hl27Ur3elsvSoRW+FKMx
+	 /HgNVz0YZd9ZizO7vmc+tg2tt7MzTIGEfTGoa2D40qW6kDfXJIKihykdYeD3f7O5tTR+n
+	 Fn0OlhdEroGastamllU7TCTnXFhNtAggiNc0H1VWPpzzew+OuCbdy8tKgCTWFIV/yq1rt
+	 Xb8hsP5QYwIglOM37qmyYxKgYYdRWIOfo4eS/w6a8YF/Z020BnjXQTVhWAuHt9EaEew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027327;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=TQPI+yKymHn9FyIaVv3FUlhyas8mILHi38T69KgUA7s=;
-	b=5T7/ztfEX2DIAbBTQ9xz4KrUVXTqpnTjLhFJAKG5HikNougsYrUwexsJxnDZECNeVbue
-	 wd7D7pW1YI93YT1fS0oCsGvg6+2+LarH/XwnZFK7KK2yvDMy4ct5wKwzPIih02EMtAalP
-	 CZofEqRHT+p4ytd7NjScYIn7knb4V8IqmQz6BioOWoQXbFCQXX0Df0kdxDMNAyjlhuguk
-	 sWVLdMC9HJyQbft0WSQSiDf0KgrIlTzRm8XQD/WGZfD3+u137pBcdjXhruskSrrdG0svC
-	 z29JLztcdNITROdga6gWmHxux98iKpupCIsMWxbf9Led7ZAQVh53KnLodUoe6ldFcEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027378;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
+	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=wwLZVWR7fIeIEnYNMtIo8+vwDhMgn1jl5g4pCrbJHPg=;
+	b=POOUMJwFhpOVbY2NZmOoLPTrawI7XRHzex6ujNa13MvteecvJFba3D5nF7aJ7cOOipvg
+	 uAg47HFD4KEFmYuY8pwdJGTdi4cCQSFhWq37i4EFfaQQpgZh4eFZWIdW4ZZol5GiTMMVj
+	 FjRxmX48MlpDQbM2CVGKDAk7O9ZDOyux8rn5fx57a+WJlHT0d2avhRWP6EJ/i11o+iAKl
+	 uHBF6TfZ+YJ1wvBmno8sIMIWnxaWWIwFtkCYk2tHzao0k6KER/xLi9OLVJFtnv8twO53x
+	 rwD2k9rnx3nwFi7L4eFNurlSXNkhW13mspb4CwPeqbxTMbIIyxjfdvPeqDCw+ZgGYBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="Z+/geffx";
-	arc=none smtp.remote-ip=203.205.221.209
-Received: from out203-205-221-209.mail.qq.com (out203-205-221-209.mail.qq.com [203.205.221.209])
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T+8aifPe;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E459606A31C
-	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 08:28:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E459606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BF9C606A31C;
+	Mon, 30 Nov 2026 08:29:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BF9C606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Z+/geffx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796027317; bh=TQPI+yKymHn9FyIaVv3FUlhyas8mILHi38T69KgUA7s=;
-	h=From:To:Cc:Subject:Date;
-	b=Z+/geffxcV7fWQN73SDOeRr6Wa0EPQKAIffDHtjaphINNtIrOg033AsLZFyJYkmkH
-	 jAnrzRCDiZ0SLcYcEFe7iInFTAlxHjgWKMX6a+LW5C8a1q74crOiY20Gej3IIXkLo5
-	 9+oa5U/ntChYzdSj+iq6vJh8cZfxixoOBSDr9x4w=
-Received: from AllGood.lan ([125.70.184.188])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id 722B6CB5; Mon, 30 Nov 2026 16:28:34 +0800
-X-QQ-mid: xmsmtpt1796027314t4133bj7i
-Message-ID: <tencent_686D20895E59693EE0103399340AD321AC09@qq.com>
-X-QQ-XMAILINFO: MRMtjO3A6C9X630ofaYHS5+D9/jRpeazYUlnlXpuaPkoSybiqLyr0rZPaHRmwL
-	 5EdjztG44UKcrJMdGzOaZpeD7z+mkI2nAeq9LXcmrHuY9anR1qxBNh0mjETMjnq5ElwkYxXeL0f5
-	 UitEZ21QKOU/nUtsPVH1DOsgYD1xD6/Z/YK4BGeiUx4czt51LjyilBoZb8/7u5xBnJub8uwI1/3N
-	 PeQ+kwziBhvWNPh1TCZM2xONYiceIyn5NokCBwR4dyzTfra49pIMZwFAq2mbu1bCgxwnxicNIvgh
-	 k+NSsKcxcL9Qv0LU1AszN1N+EWc2lEonOX4hxQ7gqsrdk4aV+TmwPPQs4k8JwSk4tJwDPO29JnCd
-	 rpWWEgpLNN2gld/ytBiyrK54dmuzs+G1AFeXrHlBGgb+YVmfnMvAG/avVO1shIqiBz1BFV5+S84r
-	 tMSx/5qJ7reJgpNUE55nG8WO+s3ix8A6QGoH4wa8HwJxF9Iu5MUoGY6GjlX5SQmnEBSr/hPRKfHB
-	 fSCoaFs5ElYPmlYnCH8594lr0ccijs5XCBxJnCijKYGTyx6/z5PRk04WVlvbmJHV/PIPyOX9Aqf9
-	 XXsWQtlSCG6ENN3+9tAc/35uOrmV9yTOPVfLJhCVyngLnpOWn2rRdgXuTaZPciRaBAEBrxuv0MV2
-	 /f4z4l/xVIS+kL4b8U9bcWNC7Fhohf1AG9/rO0gfmOkmgbg2iJon/QforUs0fOf/4cOkZ8I2jyIb
-	 n2NT5l3yjMQ8cIhWtHC7tzD/0Cnp/gaJO0dBqsw/xlJJHP1ro1LPdkNTLio8dWp1KPWtgglLPO5H
-	 XyGf5O8kg9z4t2dKOZTZC5LRYKQlZy0RlJ+I0zsBIC0bl6v8V58TStM0yCsQmSmFNhqJvEJWvFpt
-	 Aj5RHxzsDdKDrkhJEwb32VSOo/NMdiHLMNj8AtlSn2w3fVtGlAUwsYYiD2j60/RlvgDymHGXGvju
-	 h3Gl/drVSD6xNR5L1z1CaGPx3kuKuK+OHm78Hpw+qXAGf0rV23VEL0PEyk2wpIWtx5VVmBSVz4lj
-	 mk1RxwLA9r72HwbKopNnSE1jbq0C/QB42u4QiO7rKqzFuWKhjwtIXAXII+zLg3vnVZY0Wjsw==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-From: Lin Huiyi <xinghui79@qq.com>
-To: detlev.casanova@collabora.com,
-	ezequiel@vanguardiasur.com.ar
-Cc: mchehab@kernel.org,
-	heiko@sntech.de,
-	linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	Lin Huiyi <xinghui79@qq.com>
-Subject: [PATCH] media: rkvdec: vdpu383: Fix off-by-one in DPB POC setup
-Date: Mon, 30 Nov 2026 16:28:31 +0800
-X-OQ-MSGID: <20261130082831.122935-1-xinghui79@qq.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T+8aifPe
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796027378; x=1827563378;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=wwLZVWR7fIeIEnYNMtIo8+vwDhMgn1jl5g4pCrbJHPg=;
+  b=T+8aifPeVIM20oABLRohfBxHKy1jqeir8RQdM3r16rPM+8tffjjUk7DT
+   lrkqMz7OiQyhK8ST5d1MtcjnjcT2XFrQ94XfaLcBIuXP0a8GjQvMUzN3q
+   VwZyLoLnoeLxqXpy3hhjUPhBNrYB5VhWyp7hIXyChjCp3m4jzxirs6MoZ
+   1tOkJifzjf8GuQZTdOlqDmjkdEwfomECytbyfZ4UGQSMWhRpgBNiXLvSz
+   pYa4o7W86xk90CkiuieM5SPwWo4GBkeUEAszoM6UmLHmK3o2mu81i41zU
+   l51yoK0X35fdK5nUz17D4r4YD5xUIHFzWjbA/HU+BDdB29mGrlRXERKas
+   Q==;
+X-CSE-ConnectionGUID: HmXH4E4EQrGUIfgl0WjS9A==
+X-CSE-MsgGUID: oscuIWIbTqe/rDbMak3RIA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4747135"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4747135"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 00:28:08 -0800
+X-CSE-ConnectionGUID: Il32aPAIR6WuBIeJNPlUQQ==
+X-CSE-MsgGUID: YUFzAEdBS56uDmG7yy18BQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="14884742"
+Received: from mkosciow-mobl1.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.244.62])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 00:28:06 -0800
+Received: from kekkonen.localdomain (localhost [IPv6:::1])
+	by kekkonen.fi.intel.com (Postfix) with SMTP id A52CB11FBCC;
+	Mon, 30 Nov 2026 10:28:13 +0200 (EET)
+Date: Mon, 30 Nov 2026 10:28:13 +0200
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: Sakari Ailus <sakari.ailus@linux.intel.com>
+To: Anthony Garcia <TonysTracer@pm.me>
+Cc: antoine.pichot@gmail.com, linux-media@vger.kernel.org,
+	mchehab@kernel.org, hansg@kernel.org,
+	andriy.shevchenko@linux.intel.com, dan.scally@ideasonboard.com,
+	djrscally@gmail.com, dmanresa@gmail.com,
+	dave.stevenson@raspberrypi.com, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/9] media: i2c: ov7251: fixes and infrared strobe for
+ Surface Book 2
+Message-ID: <aw0znep0gOFzWW96@kekkonen.localdomain>
+References: <9M76pTkfqTFYYV0x7QQegwNjy5ZHwG2LsiwewU-KWrCowx5tvfp2L4W6za362xj-ymlfYDci3p_aGCNp9tPMPgy-jzBu-OFHHZJaNw-1o0c=@pm.me>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -81,41 +86,18 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <9M76pTkfqTFYYV0x7QQegwNjy5ZHwG2LsiwewU-KWrCowx5tvfp2L4W6za362xj-ymlfYDci3p_aGCNp9tPMPgy-jzBu-OFHHZJaNw-1o0c=@pm.me>
 
-The REF_PIC_POC() and REF_IS_VALID() bitwriter fields only describe 15
-entries (i: 0-14), with RESERVED3/RESERVED4 occupying the position a
-16th entry would take. The reference address loop in the same function
-already uses ARRAY_SIZE(dpb) - 1 for exactly this reason.
+Hi Anthony,
 
-Commit 4ae45bf4663e ("media: rkvdec: vdpu383: Drop bitfields for the
-bitwriter") replaced the hand-written 15 assignments with a loop over
-the full 16-element dpb array. With 16 active DPB entries, the extra
-iteration writes the 16th POC and valid flag into the reserved fields,
-which the old code left zeroed.
+On Fri, Nov 27, 2026 at 06:10:27PM +0000, Anthony Garcia wrote:
+> Tested-by: Tony Garcia <tony@loafecho.com>
 
-Limit the loop to 15 entries to match the field definitions and the
-hardware's reference address programming.
+Always reply to the same thread; otherwise these will be ignored.
 
-Fixes: 4ae45bf4663e ("media: rkvdec: vdpu383: Drop bitfields for the bitwriter")
-Signed-off-by: Lin Huiyi <xinghui79@qq.com>
----
- drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-hevc.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-hevc.c b/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-hevc.c
-index 3462d995d4..6a8ea5b193 100644
---- a/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-hevc.c
-+++ b/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-hevc.c
-@@ -313,7 +313,7 @@ static void assemble_hw_pps(struct rkvdec_ctx *ctx,
- 	// Setup POC information
- 	rkvdec_set_bw_field(hw_ps->info, CURRENT_POC, dec_params->pic_order_cnt_val);
- 
--	for (i = 0; i < ARRAY_SIZE(dec_params->dpb); i++) {
-+	for (i = 0; i < ARRAY_SIZE(dec_params->dpb) - 1; i++) {
- 		rkvdec_set_bw_field(hw_ps->info, REF_IS_VALID(i),
- 				    !!(dec_params->num_active_dpb_entries > i));
- 		rkvdec_set_bw_field(hw_ps->info, REF_PIC_POC(i),
 -- 
-2.56.1
+Regards,
 
+Sakari Ailus
