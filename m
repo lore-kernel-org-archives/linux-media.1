@@ -1,100 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796053410;
-	b=ZNNVjByrTCYZPni/o1B1UnrqaNnrqGZ9VR1fscrg+cQP0xrNiNve3HQcAF1zN3CXLCae
-	 EsPsA8Q8Wpx0m8e/avxn2g2w3yJFXPScaoj4lHhJVGQU5FXX2h5jXAka4eZGmE35eaayo
-	 U6viJ0OJ0G6AjzKwqxABR+LpbPFw4U7A0U6K5H07R06qtbVakr7umTBBYe1dBraAsdtLV
-	 QMO1M2rfyZrjkv+Pg/35d1bxSnmKGB9Ppg6ZYvf0ir4bYr/X+cc4BVtiVtHVGXh5GSZJH
-	 O6eYXzNyztPuJ9b1E4K54kz1ZjQU4sMyLzqfUqde1WYuUEQhN5XXNibHcdd8ErzGlDQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053410;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Li8m+kAaQxAFu8e9ELWrkWPhK2evLUZVzcXTz0Tggd8=;
-	b=2o8IcjzTCUqUi5s8ESUJhPVRFStY/kYe4Wx4wPtFElUE0wPFM0f+rbkwWaoAo3NsPjs5
-	 cWVywRjsqfm89i/vqJD1CWNmht9jVgqdDIdCl/BVtmOK6Kf0zUogx1HNfiWHJAepaZEfb
-	 Gszke9eX57HbOlLYRkmpMAI1R8SCs/mtL6QYm8LCtcR/CTQ2DX3YyX69j9dYa2Am0WDfg
-	 2MP0TT0MZMtUiQg3YlOzt3VUkIrB7zIfDPGctQKLOtRJtrP2tvSXMq2Rgk68pkiCvOuFt
-	 pgLmTO4rwXk0PRdcrTbCmFqS/T1+U4F/DP/6vX+vnRtLJrhGv81/pwAuOHaiZ0AnRSw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raspberrypi.com;
-	spf=pass smtp.mailfrom=raspberrypi.com;
-	dkim=pass header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b="WwVXt/ap";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.41
-Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796053483;
+	b=Es/YhKlyx4nHXTNd1BgyltgjkcmU470Nhi1e3I0TGHgkTVfdvGQkt8wWVxzj7qsWTIEX
+	 8S0Twuofvh3u5jXW15w4Xy3BYs4GOR0BibqDdP880iHJ+ct7zuY69JUo9dFpHV2h7u0dv
+	 wCLJbaLiDsySbhx3BdqUa0LCctbXHycDFb7sFV/z+HbDqMBqj76jOkWfFY1mIHJ88ILkw
+	 D58qecCkZ4AzFF+LYDRkPztag2pMoyvEPirAC3Q5vepwEi8dQBkDlhnmnlirX8u7YkaRs
+	 v+X35IW9Tauj4MoS4cCVqRkH+rX6Tk4vyecUxNWQHHnkI2SB3Rx2IgEVmdm4dYMQZMw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053483;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kj3d9k50mYhV7kqwNR3pc49J4PXlUekGzUYYQU6Bt2c=;
+	b=0mVEsCdmk6I+k+lf+IVDN1jPvcAi+dhQa/fUrkqsUrKWSGa0kljRXbipgBKVIHTwsFOt
+	 fCKmUq7Y9b931LlEmqrn5QRTUWMfJ15aF40BjMDmrIO8dQ6V28tuW4TNJz4uzgcNLRi/u
+	 /mQChWPSZnuF5X896dzZEGQGZpO24NpwAqi2hu94DAxqB98A9Rpsc3dTMFU24HEnRJcee
+	 fxHyJoxqaYcOTXYH1uSIRMhvB0rm0ZJcL3rE+onZhY1REHuFPIajzC/zuFuYi8ZV+3PKz
+	 DZB7AjwHNfZSVXPXIWaIU80MFKCWoOf9wfGZ8OZtt36GutZTjdJNdOfltzmJQCg35Dw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBUY747E;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F656606A325
-	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 15:43:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F656606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=raspberrypi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raspberrypi.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A23606A325;
+	Mon, 30 Nov 2026 15:44:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=WwVXt/ap
-Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-6df7f544919so6196293eaf.1
-        for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 07:43:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796053409; cv=none;
-        d=google.com; s=arc-20260327;
-        b=iqzrCl7jT0sG8MD9XbPkbU2dD4V8gPBnkrFnM1+oOz7UkObvCFbbg0yBE1fg0jZYTv
-         dZ08aEGUihh8f2SOHKoyU65xn3wAS5kSplsdVG5otoKngxqVAipcu8wrX6PFbdxReqhO
-         NuTkkVJSRc8IcDHqbaY/DYGebTntUsWrD7kae0fuzSZIPQHcs8CePpuriQE1LjL/gx3I
-         Kb1pjmSrXtqGWUc9vTdPPLl6m/etfMOSyrC/jCBDCM0Yt+ENO2ZaEPkD0T0qaM9peVLC
-         PFVXp0OEOGO3O6Zx/zDK48JMQ41cTsAzI4mOTOabu+erQaAN49EhMXrhkf5bdrSj0quT
-         PWag==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Li8m+kAaQxAFu8e9ELWrkWPhK2evLUZVzcXTz0Tggd8=;
-        fh=743GBsv6+RiCK7A+NFbRhOnzrkPpMtdOXxFLOkIFw78=;
-        b=GFqPfSN7VCnRvzUnP4jXGdJQ+Xof7Q0Lp0zvHRLC/jNrodubcxURt6cyddaY2FAAsq
-         b4TK6yHTF8w45JJjOnJNTlzxXA/uG6Fn0I/zYb/7ulUfsVoagy43TSYhUZpwxB9q8waC
-         48vRdJgDMPavehfej86HYth3NczuzxF/vPd1WSVNx9OFLlPKqgpAAcpugjHv6Fk4KSoZ
-         i+kdTAzejg5JAmzypaCYMnb1BF6mPTTZoP0B9ts/lNAsR97qCUhu+SwMBSzx+5x7VzC6
-         pxyPBzUzYYhx9+8ckmJAwbivlY99O/KvJmXI6wJHI6xCNoezmkHDFNx5DMO1rbSPwsjw
-         KqyQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=raspberrypi.com; s=google; t=1796053409; x=1796658209; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Li8m+kAaQxAFu8e9ELWrkWPhK2evLUZVzcXTz0Tggd8=;
-        b=WwVXt/apXm2Wbd9qPpOcNLnfKgXF1CvOD+ioeGcY3Feo9wKuXV5FYx0FQl8BvtW0F+
-         eiGOhouUnnNxAFqPYcnlMKJ/WoBoiy+W8WnrPZpw4a7/XCsUWSlvnJ9DxdPuJoNWdIXU
-         Q3w32f95nnSDoqRmGm1fYkIfVdIlOZxk2kGRwaGkO/qDvChs+rKuRNeuvP47Q2GJ+v2c
-         OjDX8mumq01f70Iom2y6k1Zfn8ZPmvAuxZN2zAry6cspzIQkUfohLzzEh/YmmXS+FGyB
-         kdKcw/jTL9y0qMPWkeVld0HYG3nirbwViZXsMlGt+rbYcU+cR3GacP1cPZ1tohof7D1A
-         6lVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796053409; x=1796658209;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Li8m+kAaQxAFu8e9ELWrkWPhK2evLUZVzcXTz0Tggd8=;
-        b=EWagoogkP/JiUdRV83aT6703+/Cl8mBK+nQ43Xs5Krq+uGQe3dShr7RI1j6w/wJbLo
-         wpzOM93fud0s2ivZaDkhnHxGOTjA9V38ax0S73X2NULiuIG0a2zrJ5v2uCfwef5uLCIW
-         XfmLlW3dLdJQ3f0f/b9p2/EiOdxUPQ9H9uYwhvDNFlIeCWo+Ezcn3+gsaEUx6ioS+yQX
-         KosV93l+ueYmuqNd+TvYls9NO++dq7Yr48YrnsB1jGd5Ofg0mHlqYCmy4aBX34uI6zmg
-         EkapxfmFV+Kcy2lKJwQXDK2n20GpkNz1L1Jz9YGzSejzCjdrAbVQ+VnxoNIFvwALEbLC
-         9x8w==
-X-Forwarded-Encrypted: i=1; AL+hErGP5h8ZPHUOwSV9LYyQa1f4ojMInoEJklDigMamCiRlhi0pJgeyoJ1BIsC/DRgxRU+Ura6+jPq/BKOlRQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9g9VlSrGB8b7/U5u1SWa+3vSujlYV6AGuLo4qdL9sC1IV+ZWuU
-	BudzQ68c0yvOGJyX5LC2LxsqYfoz2yt+e5p8NeD+KSUmQYfcoNCRbn8hXLANwUEaUUaeiH+bvx1
-	Q3SfRlgdtNVA2NR9lQggPc+73pnmOlnHvFSIwcbRYxA==
-X-Gm-Gg: AZFdTZfunlQikEgaWg/oBuiq3XIq5FoomZwFz3qh58vLmghFayYo2ESkf5r2uQEMRK7
-	O7MIkXe4AoECQzgAncqrRDX1g8yYWMLCohUQ+PJ1aShbbwmviCQJrjO+XRgyeOkYfVlHwIPtsqQ
-	Y30L4IN/TcvjD76Gx52IYCXYernx+EE908Eyf9veO4Z9WGvQa6r08yuow5LF4TR0Y/1ImvCI35Q
-	UriG2lt2GoQDk1umGW4wpb9euWaWXBodlFgV9YKe/pDMu5gBKbQCBKsO5c105Zw3c483VIgp4ZJ
-	sUWVkYBIdNAkc8kqk9GW69Wihc7y2q4mlCFXbQ6F1WYfOH2pB9ac5nSpJkZ+4RXj/BU8fp/GNbc
-	lFXJ5V8YLPtaO1O5fbX07aLfLxcqvRRV5l2rqjGrldhOF+e2XoxvO8IpHElJDZPnyTXbvS2u58G
-	TIkI8+bbBpEffFfc5NqqdeNbGqqpry5owT5at9TVLUFOPItpK6YMkYTQ==
-X-Received: by 2002:a05:6820:81e:b0:71b:b200:2697 with SMTP id
- 006d021491bc7-71bb20027acmr3861491eaf.24.1796053408953; Mon, 30 Nov 2026
- 07:43:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBUY747E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 006001F00896;
+	Mon, 30 Nov 2026 15:44:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796053483;
+	bh=kj3d9k50mYhV7kqwNR3pc49J4PXlUekGzUYYQU6Bt2c=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=lBUY747EvASobcjafxCYOEyQWdgu9qD+FHnsZCE4T5UFc+49X9gT6uCazD25pXA5v
+	 TfCZbA2Pp2zbpaotatGKy2UebdpqJ8T2ZX+rhYWnS4fpPwxJoRbnOYaN0jvmrgsihK
+	 wpVUBzXytpfu5Adbln9jpp/nInfz8RRxxYPKV8PfVMHP2VT7txnxcVzIy2l6/WMxua
+	 bdteiUHMmo71SurMncJWt2ExBhw+N8GWSWiT6wLqSQ8JQwXnfVDAPbOod7e4a7qNb5
+	 APBaKR/xekiakvYDVnaf8RFmvSwH4qpi/pAyT6i04MBHhqNZuOTwPzHYHK+Eo5ZAE3
+	 rCDLmXs+XFupw==
+Message-ID: <ef26ed45-5d23-42d6-a23a-dcec6216d68b@kernel.org>
+Date: Mon, 30 Nov 2026 16:44:40 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -104,267 +51,228 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261029-media-starvis2-v7-0-b33a1332fdfc@raspberrypi.com>
- <20261029-media-starvis2-v7-11-b33a1332fdfc@raspberrypi.com> <20261130040811.GF4286@killaraus.ideasonboard.com>
-In-Reply-To: <20261130040811.GF4286@killaraus.ideasonboard.com>
-From: Dave Stevenson <dave.stevenson@raspberrypi.com>
-Date: Mon, 30 Nov 2026 15:43:12 +0000
-X-Gm-Features: Aa3M54pjj-0O8NN_tDEZJrIZPsdoGQMK8iLTxpkk6oU62ATcPDZGcFIg9NTmS9M
-Message-ID: <CAPY8ntC+qNamsweAGYt5kuzCik3f571htdo8=BF9nQ9A+2AWmg@mail.gmail.com>
-Subject: Re: [PATCH v7 11/18] media: sony-starvis2: Add support for IMX662
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, Jai Luthra <jai.luthra@ideasonboard.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Alexander Shiyan <eagle.alexander923@gmail.com>, linux-media@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] media: uvcvideo: Do not read beyond the
+ uvc_status_control memory
+To: Ricardo Ribalda <ribalda@chromium.org>,
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Guennadi Liakhovetski <guennadi.liakhovetski@intel.com>
+Cc: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>,
+ linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261002-uvc-status-11-v2-0-a98a135df0eb@chromium.org>
+ <20261002-uvc-status-11-v2-2-a98a135df0eb@chromium.org>
+From: Hans de Goede <hansg@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <20261002-uvc-status-11-v2-2-a98a135df0eb@chromium.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Laurent
+Hi,
 
-On Mon, 30 Nov 2026 at 04:08, Laurent Pinchart
-<laurent.pinchart@ideasonboard.com> wrote:
->
-> On Thu, Oct 29, 2026 at 02:18:32PM +0000, Dave Stevenson wrote:
-> > IMX662 is a 1080p Starvis 2 sensor that follows the same programming
-> > pattern as IMX678, so add it to the newly parameterised common
-> > driver.
-> >
-> > Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
-> > ---
-> >  drivers/media/i2c/sony-starvis2.c | 155 ++++++++++++++++++++++++++++++++++++++
-> >  1 file changed, 155 insertions(+)
-> >
-> > diff --git a/drivers/media/i2c/sony-starvis2.c b/drivers/media/i2c/sony-starvis2.c
-> > index 27357cc293be..2db9ac28308a 100644
-> > --- a/drivers/media/i2c/sony-starvis2.c
-> > +++ b/drivers/media/i2c/sony-starvis2.c
-> > @@ -8,6 +8,8 @@
-> >   * Currently supported are:
-> >   * IMX678: Diagonal 8.86 mm (Type 1/1.8) CMOS image sensor with 8.40 M effective
-> >   *         pixels.
-> > + * IMX662: Diagonal 6.45mm (Type 1/2.8) CMOS image sensor with 2.12 M effective
-> > + *         pixels.
->
-> Let's sort entries alphabetically, here and everywhere below.
->
-> >   *
-> >   * Copyright (C) 2026 Ideas On Board Oy.
-> >   * Copyright (C) 2026 Raspberry Pi
-> > @@ -663,6 +665,136 @@ static const struct starvis2_variant imx678_variant_def = {
-> >       .hmax_min_pixel_array = 550,
-> >  };
-> >
-> > +static const struct cci_reg_sequence imx662_common_regs[] = {
-> > +     { CCI_REG8(0x3444), 0xac },
-> > +     { CCI_REG8(0x3492), 0x08 },
-> > +     { CCI_REG8(0x3b00), 0x39 },
-> > +     { CCI_REG8(0x3b23), 0x2d },
-> > +     { CCI_REG8(0x3b45), 0x04 },
-> > +     { CCI_REG8(0x3c0a), 0x1f },
-> > +     { CCI_REG8(0x3c0b), 0x1e },
-> > +     { CCI_REG8(0x3c38), 0x21 },
-> > +     { CCI_REG8(0x3c44), 0x00 },
-> > +     { CCI_REG8(0x3cb6), 0xd8 },
-> > +     { CCI_REG8(0x3cc4), 0xda },
-> > +     { CCI_REG8(0x3e24), 0x79 },
-> > +     { CCI_REG8(0x3e2c), 0x15 },
-> > +     { CCI_REG8(0x3edc), 0x2d },
-> > +     { CCI_REG8(0x4498), 0x05 },
-> > +     { CCI_REG8(0x449c), 0x19 },
-> > +     { CCI_REG8(0x449d), 0x00 },
-> > +     { CCI_REG8(0x449e), 0x32 },
-> > +     { CCI_REG8(0x449f), 0x01 },
-> > +     { CCI_REG8(0x44a0), 0x92 },
-> > +     { CCI_REG8(0x44a2), 0x91 },
-> > +     { CCI_REG8(0x44a4), 0x8c },
-> > +     { CCI_REG8(0x44a6), 0x87 },
-> > +     { CCI_REG8(0x44a8), 0x82 },
-> > +     { CCI_REG8(0x44aa), 0x78 },
-> > +     { CCI_REG8(0x44ac), 0x6e },
-> > +     { CCI_REG8(0x44ae), 0x69 },
-> > +     { CCI_REG8(0x44b0), 0x92 },
-> > +     { CCI_REG8(0x44b2), 0x91 },
-> > +     { CCI_REG8(0x44b4), 0x8c },
-> > +     { CCI_REG8(0x44b6), 0x87 },
-> > +     { CCI_REG8(0x44b8), 0x82 },
-> > +     { CCI_REG8(0x44ba), 0x78 },
-> > +     { CCI_REG8(0x44bc), 0x6e },
-> > +     { CCI_REG8(0x44be), 0x69 },
-> > +     { CCI_REG8(0x44c0), 0x7f },
-> > +     { CCI_REG8(0x44c1), 0x01 },
-> > +     { CCI_REG8(0x44c2), 0x7f },
-> > +     { CCI_REG8(0x44c3), 0x01 },
-> > +     { CCI_REG8(0x44c4), 0x7a },
-> > +     { CCI_REG8(0x44c5), 0x01 },
-> > +     { CCI_REG8(0x44c6), 0x7a },
-> > +     { CCI_REG8(0x44c7), 0x01 },
-> > +     { CCI_REG8(0x44c8), 0x70 },
-> > +     { CCI_REG8(0x44c9), 0x01 },
-> > +     { CCI_REG8(0x44ca), 0x6b },
-> > +     { CCI_REG8(0x44cb), 0x01 },
-> > +     { CCI_REG8(0x44cc), 0x6b },
-> > +     { CCI_REG8(0x44cd), 0x01 },
-> > +     { CCI_REG8(0x44ce), 0x5c },
-> > +     { CCI_REG8(0x44cf), 0x01 },
-> > +     { CCI_REG8(0x44d0), 0x7f },
-> > +     { CCI_REG8(0x44d1), 0x01 },
-> > +     { CCI_REG8(0x44d2), 0x7f },
-> > +     { CCI_REG8(0x44d3), 0x01 },
-> > +     { CCI_REG8(0x44d4), 0x7a },
-> > +     { CCI_REG8(0x44d5), 0x01 },
-> > +     { CCI_REG8(0x44d6), 0x7a },
-> > +     { CCI_REG8(0x44d7), 0x01 },
-> > +     { CCI_REG8(0x44d8), 0x70 },
-> > +     { CCI_REG8(0x44d9), 0x01 },
-> > +     { CCI_REG8(0x44da), 0x6b },
-> > +     { CCI_REG8(0x44db), 0x01 },
-> > +     { CCI_REG8(0x44dc), 0x6b },
-> > +     { CCI_REG8(0x44dd), 0x01 },
-> > +     { CCI_REG8(0x44de), 0x5c },
-> > +     { CCI_REG8(0x44df), 0x01 },
-> > +     { CCI_REG8(0x4534), 0x1c },
-> > +     { CCI_REG8(0x4535), 0x03 },
-> > +     { CCI_REG8(0x4538), 0x1c },
-> > +     { CCI_REG8(0x4539), 0x1c },
-> > +     { CCI_REG8(0x453a), 0x1c },
-> > +     { CCI_REG8(0x453b), 0x1c },
-> > +     { CCI_REG8(0x453c), 0x1c },
-> > +     { CCI_REG8(0x453d), 0x1c },
-> > +     { CCI_REG8(0x453e), 0x1c },
-> > +     { CCI_REG8(0x453f), 0x1c },
-> > +     { CCI_REG8(0x4540), 0x1c },
-> > +     { CCI_REG8(0x4541), 0x03 },
-> > +     { CCI_REG8(0x4542), 0x03 },
-> > +     { CCI_REG8(0x4543), 0x03 },
-> > +     { CCI_REG8(0x4544), 0x03 },
-> > +     { CCI_REG8(0x4545), 0x03 },
-> > +     { CCI_REG8(0x4546), 0x03 },
-> > +     { CCI_REG8(0x4547), 0x03 },
-> > +     { CCI_REG8(0x4548), 0x03 },
-> > +     { CCI_REG8(0x4549), 0x03 },
-> > +     { STARVIS2_REG_WDMODE, 0x00 },
-> > +     { STARVIS2_REG_MDBIT, 0x01 },
-> > +     { STARVIS2_REG_XXS_DRV, 0x00 },
-> > +};
-> > +
-> > +static const u16 imx662_min_hmax_2lane[] = {
-> > +     [STARVIS2_LINK_FREQ_297MHZ] = 1980,
-> > +     [STARVIS2_LINK_FREQ_360MHZ] = 1980,
-> > +     [STARVIS2_LINK_FREQ_445MHZ] = 1188,
-> > +     [STARVIS2_LINK_FREQ_594MHZ] = 990,
-> > +     [STARVIS2_LINK_FREQ_720MHZ] = 990,
-> > +     [STARVIS2_LINK_FREQ_891MHZ] = 990,
-> > +     [STARVIS2_LINK_FREQ_1039MHZ] = 990,
-> > +     [STARVIS2_LINK_FREQ_1188MHZ] = 990,
-> > +};
-> > +
-> > +static const struct starvis2_variant imx662_variant_def = {
->
-> There are no variants other than this one, so you can call it
-> imx662_variant (or starvis2_variant_imx662). Same for all other models.
->
-> > +     .name = "imx662",
-> > +     .id_reg = CCI_REG16_LE(0x4d1c),
-> > +     .id_mask = 0x3ff,
-> > +     .id_value = 0x296,
-> > +     .native_area = {
-> > +             .top = 0,
-> > +             .left = 0,
-> > +             .width = 1937,
-> > +             .height = 1101,
-> > +     },
-> > +     .active_area = {
-> > +             .top = 0,
-> > +             .left = 0,
-> > +             .width = 1936,
-> > +             .height = 1096,
-> > +     },
-> > +     .pixel_rate = 222750000,
-> > +     .pix_per_clk = 3,
->
-> 3 is a fairly strange value. Where does it come from ?
+On 2-Oct-26 13:21, Ricardo Ribalda wrote:
+> When we receive an event from the camera we only receive up to
+> wMaxPacketSize bytes. If a v4l2 control is mapped into a UVC control
+> beyond those bytes, right now the code is blindly reading them.
+> 
+> Add a check in the event handler to ignore controls that are outside the
+> data provided by the camera.
+> 
+> Note that this patch now dynamically allocates the size for the status
+> based on wMaxPacketSize instead of blindly use 16 bytes.
+> 
+> Cc: stable@vger.kernel.org
+> Closes: https://sashiko.dev/#/patchset/F0F008459FFA835D%2B20260813074632.2021311-1-raoxu%40uniontech.com
+> Fixes: e5225c820c05 ("media: uvcvideo: Send a control event when a Control Change interrupt arrives")
+> Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
 
-See your request to reinstate the comment
--/*
-- * The internal readout clock runs at 74.25 MHz. In one cycle the AD reads 8
-- * pixels, thus giving us a rate of 74.25 * 8 = 594 MPix/s
-- */
-It's the number of pixels per 74.25MHz clock that the sensor reads out.
-IMX678 reads out 8. IMX662 reads out 3. HMAX is programmed in units of
-74.25MHz clock.
+Thanks, patch looks good to me:
 
-Same on IMX908 where it reads 16 pixels per 74.25MHz clock cycle.
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
 
-(More likely there's a PLL multiplying by that factor rather than it
-actually actioning multiple pixels per clock cycle, but that's
-semantics)
+Regards,
 
-> > +     .common_regs = imx662_common_regs,
-> > +     .num_common_regs = ARRAY_SIZE(imx662_common_regs),
-> > +     .vmax_default = 1136,
-> > +     .hmax_min_link_freq = imx662_min_hmax_2lane,
-> > +     .hmax_min_pixel_array = 990,
-> > +};
-> > +
-> >  struct starvis2_model_info {
-> >       enum starvis2_type type;
-> >       const u32 *codes;
-> > @@ -693,6 +825,26 @@ static const struct starvis2_model_info imx678_autodetect_info = {
-> >       .auto_detect_mono = &imx678_aamr_info,
-> >  };
-> >
-> > +static const struct starvis2_model_info imx662_aaqr_info = {
-> > +     .type = STARVIS2_COLOR,
-> > +     .codes = codes_bayer,
-> > +     .num_codes = ARRAY_SIZE(codes_bayer),
-> > +     .variant = &imx662_variant_def,
-> > +};
-> > +
-> > +static const struct starvis2_model_info imx662_aamr_info = {
-> > +     .type = STARVIS2_MONOCHROME,
-> > +     .codes = codes_monochrome,
-> > +     .num_codes = ARRAY_SIZE(codes_monochrome),
-> > +     .variant = &imx662_variant_def,
-> > +};
->
-> Given that the media bus codes are the same across all variants, it
-> could be nice not to store them in starvis2_model_info structure.
+Hans
 
-Agreed, and I've just made the same comment on 4/12.
-It was keeping the code in the same style as the original imx678,
-although it was largely redundant there too.
 
-  Dave
 
-> > +
-> > +static const struct starvis2_model_info imx662_autodetect_info = {
-> > +     .variant = &imx662_variant_def,
-> > +     .auto_detect_colour = &imx662_aaqr_info,
-> > +     .auto_detect_mono = &imx662_aamr_info,
-> > +};
-> > +
-> >  static const char * const starvis2_supply_name[] = {
-> >       "avdd",  /* Analog (3.3V) supply */
-> >       "dvdd",  /* Digital Core (1.1V) supply */
-> > @@ -1528,9 +1680,12 @@ static const struct dev_pm_ops starvis2_pm_ops = {
-> >  };
-> >
-> >  static const struct of_device_id starvis2_of_match[] = {
-> > +     { .compatible = "sony,imx662-aamr", .data = &imx662_aamr_info },
-> > +     { .compatible = "sony,imx662-aaqr", .data = &imx662_aaqr_info },
-> >       { .compatible = "sony,imx678-aamr", .data = &imx678_aamr_info },
-> >       { .compatible = "sony,imx678-aaqr", .data = &imx678_aaqr_info },
-> >       /* for non-conforming DTs that rely on runtime check */
-> > +     { .compatible = "sony,imx662", .data = &imx662_autodetect_info },
->
-> See my comment in 04/18.
->
-> >       { .compatible = "sony,imx678", .data = &imx678_autodetect_info },
-> >       { /* sentinel */ }
-> >  };
->
-> --
-> Regards,
->
-> Laurent Pinchart
+> ---
+>  drivers/media/usb/uvc/uvc_ctrl.c   | 12 +++++++++---
+>  drivers/media/usb/uvc/uvc_driver.c |  2 +-
+>  drivers/media/usb/uvc/uvc_status.c | 18 +++++++++++++-----
+>  drivers/media/usb/uvc/uvcvideo.h   |  9 ++++++---
+>  4 files changed, 29 insertions(+), 12 deletions(-)
+> 
+> diff --git a/drivers/media/usb/uvc/uvc_ctrl.c b/drivers/media/usb/uvc/uvc_ctrl.c
+> index 6224ecf28ec6..e61235e83e80 100644
+> --- a/drivers/media/usb/uvc/uvc_ctrl.c
+> +++ b/drivers/media/usb/uvc/uvc_ctrl.c
+> @@ -2142,7 +2142,8 @@ static int uvc_ctrl_clear_handle(struct uvc_control *ctrl)
+>  }
+>  
+>  void uvc_ctrl_status_event(struct uvc_video_chain *chain,
+> -			   struct uvc_control *ctrl, const u8 *data)
+> +			   struct uvc_control *ctrl, const u8 *data,
+> +			   size_t size)
+>  {
+>  	struct uvc_control_mapping *mapping;
+>  	struct uvc_fh *handle;
+> @@ -2162,6 +2163,9 @@ void uvc_ctrl_status_event(struct uvc_video_chain *chain,
+>  
+>  		if (uvc_ctrl_mapping_is_compound(mapping))
+>  			value = 0;
+> +		else if (DIV_ROUND_UP(mapping->offset + mapping->size, 8) >
+> +			 size)
+> +			continue;
+>  		else
+>  			value = uvc_mapping_get_s32(mapping, UVC_GET_CUR, data);
+>  
+> @@ -2191,7 +2195,7 @@ static void uvc_ctrl_status_event_work(struct work_struct *work)
+>  	struct uvc_ctrl_work *w = &dev->async_ctrl;
+>  	int ret;
+>  
+> -	uvc_ctrl_status_event(w->chain, w->ctrl, w->data);
+> +	uvc_ctrl_status_event(w->chain, w->ctrl, w->data, w->size);
+>  
+>  	/* The barrier is needed to synchronize with uvc_status_stop(). */
+>  	if (smp_load_acquire(&dev->flush_status))
+> @@ -2206,7 +2210,8 @@ static void uvc_ctrl_status_event_work(struct work_struct *work)
+>  }
+>  
+>  bool uvc_ctrl_status_event_async(struct urb *urb, struct uvc_video_chain *chain,
+> -				 struct uvc_control *ctrl, const u8 *data)
+> +				 struct uvc_control *ctrl, const u8 *data,
+> +				 size_t size)
+>  {
+>  	struct uvc_device *dev = chain->dev;
+>  	struct uvc_ctrl_work *w = &dev->async_ctrl;
+> @@ -2218,6 +2223,7 @@ bool uvc_ctrl_status_event_async(struct urb *urb, struct uvc_video_chain *chain,
+>  	w->urb = urb;
+>  	w->chain = chain;
+>  	w->ctrl = ctrl;
+> +	w->size = size;
+>  
+>  	schedule_work(&w->work);
+>  
+> diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
+> index 468d46dfb9e7..b57825fadea1 100644
+> --- a/drivers/media/usb/uvc/uvc_driver.c
+> +++ b/drivers/media/usb/uvc/uvc_driver.c
+> @@ -1305,7 +1305,7 @@ static void uvc_gpio_event(struct uvc_device *dev)
+>  
+>  	/* GPIO entities are always on the first chain. */
+>  	chain = list_first_entry(&dev->chains, struct uvc_video_chain, list);
+> -	uvc_ctrl_status_event(chain, unit->controls, &new_val);
+> +	uvc_ctrl_status_event(chain, unit->controls, &new_val, sizeof(new_val));
+>  }
+>  
+>  static int uvc_gpio_get_cur(struct uvc_device *dev, struct uvc_entity *entity,
+> diff --git a/drivers/media/usb/uvc/uvc_status.c b/drivers/media/usb/uvc/uvc_status.c
+> index 97c939206302..a88fa57513fb 100644
+> --- a/drivers/media/usb/uvc/uvc_status.c
+> +++ b/drivers/media/usb/uvc/uvc_status.c
+> @@ -169,6 +169,7 @@ static bool uvc_event_control(struct urb *urb,
+>  	struct uvc_device *dev = urb->context;
+>  	struct uvc_video_chain *chain;
+>  	struct uvc_control *ctrl;
+> +	size_t ctrl_len;
+>  
+>  	if (len < 6 || status->bEvent != 0 ||
+>  	    status->control.bAttribute >= ARRAY_SIZE(attrs)) {
+> @@ -187,8 +188,10 @@ static bool uvc_event_control(struct urb *urb,
+>  
+>  	switch (status->control.bAttribute) {
+>  	case UVC_CTRL_VALUE_CHANGE:
+> +		ctrl_len = len - offsetof(struct uvc_status, control.bValue);
+>  		return uvc_ctrl_status_event_async(urb, chain, ctrl,
+> -						   status->control.bValue);
+> +						   status->control.bValue,
+> +						   ctrl_len);
+>  
+>  	case UVC_CTRL_INFO_CHANGE:
+>  	case UVC_CTRL_FAILURE_CHANGE:
+> @@ -257,13 +260,18 @@ int uvc_status_init(struct uvc_device *dev)
+>  	struct usb_host_endpoint *ep = dev->int_ep;
+>  	unsigned int pipe;
+>  	int interval;
+> +	size_t size;
+>  
+>  	mutex_init(&dev->status_lock);
+>  
+>  	if (ep == NULL)
+>  		return 0;
+>  
+> -	dev->status = kzalloc_obj(*dev->status);
+> +	size = usb_endpoint_maxp(&ep->desc);
+> +	if (!size)
+> +		return -EINVAL;
+> +
+> +	dev->status = kzalloc(size, GFP_KERNEL);
+>  	if (!dev->status)
+>  		return -ENOMEM;
+>  
+> @@ -286,7 +294,7 @@ int uvc_status_init(struct uvc_device *dev)
+>  		interval = fls(interval) - 1;
+>  
+>  	usb_fill_int_urb(dev->int_urb, dev->udev, pipe,
+> -		dev->status, sizeof(*dev->status), uvc_status_complete,
+> +		dev->status, size, uvc_status_complete,
+>  		dev, interval);
+>  
+>  	uvc_input_init(dev);
+> @@ -360,7 +368,7 @@ static void uvc_status_stop(struct uvc_device *dev)
+>  	 * process it synchronously.
+>  	 */
+>  	if (cancel_work_sync(&w->work))
+> -		uvc_ctrl_status_event(w->chain, w->ctrl, w->data);
+> +		uvc_ctrl_status_event(w->chain, w->ctrl, w->data, w->size);
+>  
+>  	/* Kill the urb. */
+>  	usb_kill_urb(dev->int_urb);
+> @@ -372,7 +380,7 @@ static void uvc_status_stop(struct uvc_device *dev)
+>  	 * uvc_status_start() call.
+>  	 */
+>  	if (cancel_work_sync(&w->work))
+> -		uvc_ctrl_status_event(w->chain, w->ctrl, w->data);
+> +		uvc_ctrl_status_event(w->chain, w->ctrl, w->data, w->size);
+>  }
+>  
+>  int uvc_status_resume(struct uvc_device *dev)
+> diff --git a/drivers/media/usb/uvc/uvcvideo.h b/drivers/media/usb/uvc/uvcvideo.h
+> index 69ee3d0c971d..788cee0c409d 100644
+> --- a/drivers/media/usb/uvc/uvcvideo.h
+> +++ b/drivers/media/usb/uvc/uvcvideo.h
+> @@ -567,7 +567,7 @@ struct uvc_status_streaming {
+>  struct uvc_status_control {
+>  	u8	bSelector;
+>  	u8	bAttribute;
+> -	u8	bValue[11];
+> +	u8	bValue[];
+>  } __packed;
+>  
+>  struct uvc_status {
+> @@ -629,6 +629,7 @@ struct uvc_device {
+>  		struct uvc_video_chain *chain;
+>  		struct uvc_control *ctrl;
+>  		const void *data;
+> +		size_t size;
+>  	} async_ctrl;
+>  
+>  	struct uvc_entity *gpio_unit;
+> @@ -771,9 +772,11 @@ int uvc_ctrl_init_device(struct uvc_device *dev);
+>  void uvc_ctrl_cleanup_device(struct uvc_device *dev);
+>  int uvc_ctrl_restore_values(struct uvc_device *dev);
+>  bool uvc_ctrl_status_event_async(struct urb *urb, struct uvc_video_chain *chain,
+> -				 struct uvc_control *ctrl, const u8 *data);
+> +				 struct uvc_control *ctrl, const u8 *data,
+> +				 size_t size);
+>  void uvc_ctrl_status_event(struct uvc_video_chain *chain,
+> -			   struct uvc_control *ctrl, const u8 *data);
+> +			   struct uvc_control *ctrl, const u8 *data,
+> +			   size_t size);
+>  
+>  int uvc_ctrl_begin(struct uvc_video_chain *chain);
+>  int __uvc_ctrl_commit(struct uvc_fh *handle, int rollback,
+> 
+
