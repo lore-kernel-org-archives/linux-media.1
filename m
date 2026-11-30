@@ -1,59 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796030306;
-	b=5FCVPlM0pNDrQJrbsYZjLGQNy6ys0PHAlJ6Zfe+80tx00RR9I/fGG4j7AV3+9kiZerrV
-	 yi/H048tD9JHyx0Z8FQs4doVywFKPSt04O7xOgU8aacQINkALEe4iLMBTwE9Qu0gv/22N
-	 imT+qLO7FgD539tYvxM+hdzFOZBokxj0dCjODdW7CCThgGqT1HCz/TmCndgVPNb3GXvYc
-	 1Ot0mrh9yKA8uRcDekQ6FE/CJSHFaGqve6nby91RW6QwyXbXrb4TmbBwtFWncfJONGtP+
-	 edkmwOzENfiheJ/iRaK+zsPcwSGk+Cd/OlVy6fgQjyLcIFFGjPrK2G6196ByN+Bxo3Q==
+	t=1796030430;
+	b=iNsPOKVaApb2w3yY+iwdJVUqFHWC3VwL2UWhm451dT+4yvB9aHL9iZYTP0FFEuIs3Zc1
+	 Slmm1sPTGssOREKuQv6IEcpsz9/aQGDdnoVOqfc/UNIhbLC2VYg4eGwEzG6Y6cbVfRz+V
+	 71o21+/62cMyVdJuqnAsMReWWUD0L9o2CGiuizwKXXIOq3SUO9ADNevxgRf6N1lOByZgB
+	 RzCgVAL79I7o/v5cN6+IsDgLrxzINsnBqsJB228RkQysEUmdsZGFPa+R0eIeId6rXvux1
+	 lYoMilcFzX5hWGdZY7jmyXY6nc0oNqU3Pn9i/yP/SHB5wvNScwcYxPGcAHfsUgWBaYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796030306;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding:Date:
-	 Message-ID:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=lBq7CCkGuhRR9pTyl4HZhP0WIZTabrxp7Y3uK+bFH/A=;
-	b=AksHoy21+pOilJQjyhZ7jUoBLi7ZpLnx69XKP0H6FTK7sKdj265D/z9hMNghK6y9mVDS
-	 7c2aStF61KjTzHUe2jim+Eg0E/yM+WU+6UscEVEj2IZYoaIdeHxFZr5H7H5iQHGB8cxmY
-	 cw60r3kSd6Sws8t/+fBi6nZr+4kE9peWg4mxzPna5atT+CpBojOHwdFFogwRdqSAZ8ldc
-	 SLg2VhFYxQeop/YDS9N03p8zPGqwTBxSELUm4Wr4A08YSbUqutiLtJvNDRrB1MpJdvSQT
-	 dOez5EtGK6nky+LOavGeqC4p8XenglKzdVe8TpmG1aQjN7H9mQ/N4tgCOpcLOsYpnwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796030430;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=gcUxStM4FSsU64UdZKglWzXJBwo1udnhzNCXIY0hQXE=;
+	b=OzkkhtqynyWeeODdg7pbqyj+O5HanXcmXLxJzBtE78WQGfltjfcfB21alVDGsF2k2KbQ
+	 zk2FavQSOfEf/VYqwMQCh783IVJEdX4kUWWgDHJ5dKkZbkDZBN96FCSupVyHOD8OFyl1m
+	 WT7yfgb7pVNipc2xNvOd5UNcKAKAY1ob0eQtnq/R6rPxhulzMSWIS4+ROZIZJyHoW2JAS
+	 pwHAdpcKWOgXwRAqhmNr5Pnv61B1t1Tu/Og/I/PI9hxogZd6GMXkBPjTsy5usIXAoNlJs
+	 hbyBKQpe8xQeSGHxVaxZMiI5MrgPEvXBamYVJrqEZUZcx/c4lTCNmHZaRzfSndDEQ2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QLKl0cwE;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dmarc=pass header.from=pm.me;
+	spf=pass smtp.mailfrom=pm.me;
+	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=KWQz84iZ;
+	arc=none smtp.remote-ip=185.70.43.16
+Received: from mail-4316.protonmail.ch (mail-4316.protonmail.ch [185.70.43.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAB8F606A320;
-	Mon, 30 Nov 2026 09:18:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAB8F606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22D07606A327
+	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 09:20:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22D07606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QLKl0cwE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:MIME-Version:Content-Type:Date:
-	Message-ID; bh=lBq7CCkGuhRR9pTyl4HZhP0WIZTabrxp7Y3uK+bFH/A=; b=Q
-	LKl0cwECuYni5EmosKgq1D4zSGtxnvAxDbEamAChFE1Z0gyHcLfRgm1JyM+I0iA9
-	kjYvNWxa4nbZ+292UfkAjF/k8jy8HFJksF7YppZ1TaLI/ced2dqOZ+KpwrXZ5MW8
-	Z9r0JpSA+FkiOf8nFKWWm4ymbdoQISIAcDgwCmCcbk=
-Received: from linux-media-reply-to-sakari.eml (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wDXn1BHPw1rPbU9MA--.51637S2;
-	Mon, 30 Nov 2026 17:17:59 +0800 (CST)
-From: Sun Xiaoyi <sunxiaoyinjust@163.com>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: linux-media@vger.kernel.org,
-    Michael Riesch <michael.riesch@collabora.com>,
-    Gerald Loacker <gerald.loacker@wolfvision.net>,
-    Mauro Carvalho Chehab <mchehab@kernel.org>,
-    stable@vger.kernel.org
-Subject: Re: [PATCH] media: i2c: imx415: Report the supported frame size in
- set_fmt
-In-Reply-To: <aw0yXtaPyib4Y3D9@kekkonen.localdomain>
-References: <20261128151301.e2e2826046a249b1-1-sunxiaoyinjust@163.com>
- <aw0yXtaPyib4Y3D9@kekkonen.localdomain>
+	dkim=pass (2048-bit key, unprotected) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=KWQz84iZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
+	s=protonmail3; t=1796030427; x=1796289627;
+	bh=gcUxStM4FSsU64UdZKglWzXJBwo1udnhzNCXIY0hQXE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=KWQz84iZNbnf/9yJxcfks3kInGwC0PyXd36B2U+oGxmW08TeRi8DqMK57H367XF22
+	 KiQ9Hu4Akb9HGYd+qRRpz49Dsu99d2CVScclwlREhpqVgBnqEvTN6CZGgRbWArldfY
+	 gPG++A9XCHxaua3PCz5pjSEQBzGJY9Jjskxp2HlSD0EGjyXvMPG1wP65AzoNrtSFTR
+	 q6Hrt7Xc3fu69MbCmwkcvaNbQpW8/hzb1K52+lYarM1md2+bDsmmrhyPP0T5b4PmXq
+	 DHs8tTDNEDBQG/dL8PZ+5qC3nyU+T4j7ssyNhGNhKWRO385kXm/ITggZ3BXk9J0Ns8
+	 2IcauwEZTkb8g==
+Date: Mon, 30 Nov 2026 09:20:23 +0000
+To: Benjamin Mugnier <benjamin.mugnier@foss.st.com>, Sylvain Petinot <sylvain.petinot@foss.st.com>
+From: Sergey Lebedev <lsa.uz@pm.me>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] media: i2c: vd55g1: Bound the number of st,leds entries
+Message-ID: <20261130092017.92095-1-lsa.uz@pm.me>
+In-Reply-To: <20261109180732.84703-1-lsa.uz@pm.me>
+References: <20261109180732.84703-1-lsa.uz@pm.me>
+Feedback-ID: 113843758:user:proton
+X-Pm-Message-ID: a3155aa2466a0fb6ea02c0c1bb540b9d2a429052
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -63,26 +64,13 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Date: Mon, 30 Nov 2026 17:17:06 +0800
-Message-ID: <20261130091706.6c07c5e5c66c4e70-sunxiaoyinjust@163.com>
-X-CM-TRANSID:_____wDXn1BHPw1rPbU9MA--.51637S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUYEfoUUUUU
-X-CM-SenderInfo: xvxq5xpdr1x0hmxv3qqrwthudrp/xtbC7wf+QWsNP0fGQQAA3O
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Sakari,
+Hi Benjamin, Sylvain,
 
-Thanks for the review. In 7cd8495c0f16, probe selects an entry from
-supported_modes[] based on the lane rate. The entries don't specify
-an output width or height, and the common init table selects all-pixel
-readout. imx415_enum_frame_size() also advertises only 3864x2192.
+A gentle ping on this one. It still applies to media-committers next
+(fb8b2c10a588); vd55g1.c has not changed there since v7.4-rc1.
 
-I couldn't see where the selected mode changes the output dimensions
-in this revision. Could you point me to the mode or register setting
-you had in mind?
-
-Thanks,
-Sun Xiaoyi
+Sergey
 
