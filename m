@@ -1,92 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796077632;
-	b=PjBx71+j/0GMBAAzzG20VQ+jHaulJWBTfcxrrs7pxo+aTPl+iq3wMMdi4n7s62OpRFZv
-	 7k4dJiv9O6a+ZP+d3JPSwHUz8dqkKJFj/zk+KimWp2nvKSaG0XqlehYs+LxvAx6cAzin0
-	 WqncOsBcJkLFDujXEtBawKanhujyUXmrJsHqcqXi2VcmDBUoBnbnxNYVGYGX/4f8FD46V
-	 sg3Fb+qwu6TurdTP1AEgI3ZIipR1kCqqY15V/bwfVkOGYnRgFgNwaVnE/tZM42VZBHNBg
-	 b+Knkk38FUZg5F8YT3nmcAbhuOpekzeoAEMIxVf0QzdhgrPWQjaV0T92MFNVKbBSgxg==
+	t=1796078389;
+	b=Ceyzybj5ANdysSEWiw2H8eedCHmup2Ceh6cl7KWGeWA6ddge5R8lGnGSCOYmdprf7oAZ
+	 M5LbrAd4GgCCW3hFN5oKvWO9GbVf2Ztv/YJKhS5AM4mO0Yerau7tzGt7JGJCOXBWTgBs0
+	 j/wYxfVaH8p8REYbOLOYmlq5qHQlfaZtnp2VnDj0oZgDwM7bjqRgAZmtUb5iT7EjveP/u
+	 xaLH/NrkPocLO+ikJtPFZfhwz5zbYZ2kBs+3NUIySCEo8/1OLCfX1KPeHyOtnGH2LhJAY
+	 LBQwQsknwwybjhAviiL0tbtTsmz0+B4tQbpL7thBg1aX1El4b84+rerHloDvv2j6HdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796077632;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Ntm5TDBxpW5OJX+NWfbmlz7vOs769k0j+areQHO6ODE=;
-	b=EKMSgiYqxL8Xprt3tACMHRb4tSvNA6pNq6pBvQJkzqvPhQ+1VMWe0ULO7CjLi9gvUMOV
-	 V5VqaAwdIfe+nY/yc/N7JPP3z5VI0S481+H7nQQne+K5f6rr6ik3y68zPARF3x587uwLy
-	 /2LfXn+kkm9vvihRJyMHPSWCHlHhlYqRTTQ2ULaucTFdxo5EB2zQIWKUCtYOEFoCTIlWo
-	 CVnc9TPZXEGhg6GNbPNc2aKcv/g+Z9IwVvGSFWHk+L6bo/BgX/Z65C7i7t+RUQNcLSaqT
-	 om7nrb01rp40vSgcyqdLLfQz9v3NTBbcqJECMS/rh5UW0TNbFt/UIySHONv52PKeygg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796078389;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Organization:Content-Type:
+	 User-Agent:MIME-Version;
+	bh=SNarSp/q/hSF4SsvWBLqRzvTp/APUOt5jl7u3PkeQBs=;
+	b=bbj4mjTjvX37I5ksF5FvS6BUyNsWlo1eYvNnVOW4zBB3EyNP20rHaiMbiw33B6RyiWuT
+	 4NS3Lw/9l/FVAffivNfclVO+QKr/UzckJBbCfT6S+8RvcBdwm2QleMuuPRoH/xYuuzbeU
+	 PU+p1F52bpft2Uz09UCcNh9m0khgg8FQrj+OrfTvEJ6HBXanwuKMHSioSc3ljeKcRHT7o
+	 E4XAXQxdbNdpFHPVKOU0jAbaHcBkpCQS8Pf2aeEdt8sbso4dLH1ZvRJvRZoFGAZpxKJQO
+	 bH+D8CfBPxGccZrVSqfljNgE/LpBein6v7x1qOTqvj1VBnMXVY/1WvyzTYtFqsn0lWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZQ59CedZ;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=clfUv6gM;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D54D606A31A
-	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 22:27:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D54D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2339606A31A;
+	Mon, 30 Nov 2026 22:39:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2339606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZQ59CedZ
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4aa5833c263so10684153f8f.2
-        for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 14:27:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796077630; x=1796682430; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ntm5TDBxpW5OJX+NWfbmlz7vOs769k0j+areQHO6ODE=;
-        b=ZQ59CedZyeNtFgHnG7o5nvvQ9QtsBQ30v3VnKpJRklZNuepr9EmZkmsj23EshQ+SJ7
-         2YItlaAcoetxCn6gonXzObFpUNRFwpxIqsnVnWozwFrqqhdjHIg3OXyWEl8Z/hHWGoWo
-         t4z8UWIZG8sBmSqWkaMoRzdwD5cU2ARijkkdzL3h67M39j5aX/L4spPV0ivsbf7u7YcF
-         RQuWmnCxz/2IoTCir7A8+67JiJv3nBpp1j9UiDhaZDV+MpTHtKe2CNSoubPhUYJ3fvdM
-         jlZLz7r3QkLpBjTLzN50NthVJpt4YFZPm2LDuqd1traYUnJpqZZMBh8l9xomyixp8pcT
-         wvYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796077630; x=1796682430;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ntm5TDBxpW5OJX+NWfbmlz7vOs769k0j+areQHO6ODE=;
-        b=tQYtrT/xTtWKbxE0EHlahfh6Aa4Xu2TjocmmMoxduBmRU2PWjX07DCHycUYtH/HQwr
-         a/i4+Ldk/fzIWfFkfqFROw20acJF4t2ihkpThtsqVO6PjuQSoQhuj/545WIEHHOaM9zu
-         wGCyxwqFCGo6aMLOegumXvxP05ebVv4RQu6xO2k47aRLH4pWYXokOAAUiWgz8B2quXfg
-         3gK8CjUW15ZbqpbGFnrwtpfACcjUFLMWy42s2DjEv2hjTfbzECkowWE6R7EH6jYz08bg
-         3lV6tIPe/oIwfdVUD+fOikeNlmCq2bZrIDkgs4a2ki3ToP5BX5fzOBuDT7JH5v+YNQzw
-         1COw==
-X-Forwarded-Encrypted: i=1; AL+hErF4gfgjNJEtuF3B0cAEcWX/XnRCXEtM6a9oUE7n0h71asuhxeRBPu9zmweJ/2lVk+NGNGD3M6SVEYgJyw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+NPNWiIns3AfIdAPNQnPEjStWlf0WuvVFWBPucBwQ6IEoZ4p8N
-	bjgdBeOzutr9mb6o2Byk+u4YMYvQow5/nVV+VDgNy/j3R33/gEYZZW4t
-X-Gm-Gg: AZFdTZfl9sSJdL1oiGQwEa0RY3UT/aqUQISAWaGZt5kEkFsTHrnTXatgfD74x53YKXk
-	DvjtexdkeC17fyBt+RNKb4nYpdBRD6LF8Y/p7BObaPCxSOBekOKOdfFaeUgVAGOMqZMBdpSC1SQ
-	L+yPit/ROstTzr8C54VoiWCrpDXMFx72viqFSVjo4qbuf3WIQmZqlsYLHvQStwd+azO4H/J18eP
-	SSDXBx5ncQJXHoJYq5+qqS+Vz8JbRAkD5etwAAVjRMfin14bzTXkffIDBa1NBGhNNwTATp8VUxp
-	D6RyYdzq1+OJ+/GSGGtXHBkNX0DAazlXv8BUNvnV1xRD8X0SytMDCknwUVLbcXI3hLtOVg8bPfa
-	OWI/IPuX9O/nnwvkNZn17R85Aa4Mcnzovp/L+am19ZEzvs0uEOMUtalqnjqZhlzdisI8c628XLz
-	V1+6hbUCSUedQkDWW65LEyYDpXeSH3EQAf02z1xXxYj2ijfrmXdujQxAcL2fKOIXZeZ63Mes4bx
-	Ql1x6IfS9IE6j6PtG/25bO67EgF+WQPZaOxlBfqr68BXRqpxPfpadjX56ZloFntkMq1diYni+Be
-	hp+W9QvD48u+6EK7Tjw=
-X-Received: by 2002:a05:6000:1847:b0:4ad:d65:ab13 with SMTP id ffacd0b85a97d-4ad0d65aed2mr66151066f8f.51.1796077630287;
-        Mon, 30 Nov 2026 14:27:10 -0800 (PST)
-Received: from x1 ([2a01:e0a:12fb:32a0:a63b:c9c2:dc71:80b7])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4bef07f9e0dsm19541661f8f.53.2026.11.30.14.27.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 14:27:09 -0800 (PST)
-From: Pierre MORVAN <ryarnyah@gmail.com>
-To: Hans Verkuil <hverkuil@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Pierre MORVAN <ryarnyah@gmail.com>
-Subject: [PATCH v3] media: gspca: sonixj: Add illuminator control to the webcam 06f8:3008
-Date: Mon, 30 Nov 2026 23:26:47 +0100
-Message-ID: <20261130222706.28783-1-ryarnyah@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=clfUv6gM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796078387;
+	bh=PnNiO1d1CeGqAEpMm62zk9l1Jde5qUct+VsHTukxzHo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
+	b=clfUv6gMJYQ3+x/7/wgYZkBZI+30eHAxoAxGiWL9geT4F27Buuz62SY7jkOK8h5Y1
+	 7T9zkMD335qd0rFXfA6vc/9oEimHy1Q2N+Y+fOMTiZ/LSjUjXhk4CcsDvIKjAeJnoQ
+	 SEB1xMXh3dtXet6vbG+B/CrsZBWjbdKCXQOAqH1n6GGyVx64fcQKpJCJIjjJ4u+DEr
+	 pNzK4SjXmEd6aRfB/DMuZEwqz3vLXSNobXDY9jtEvzhr33o9r7Zb0rbvWJQjWkOqhq
+	 mNHB2e7siherxpsUi+YFtGZiAaE1j/LgVngjiXMAEYCy6ZsBpADbbWLWh3TuJU9Flz
+	 LIK6xC+nCQrXg==
+Received: from [100.64.0.214] (unknown [100.64.0.214])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: nicolas)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 781EA17E0048;
+	Mon, 30 Nov 2026 23:39:45 +0100 (CET)
+Message-ID: <5b0d87ab643bbff722b6dc4e02eca92479c4fecd.camel@collabora.com>
+Subject: Re: [PATCH v3 1/5] media: verisilicon: Size the VP8 segment map for
+ the largest frame
+From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+To: aiyengar1990@gmail.com, Benjamin Gaignard
+ <benjamin.gaignard@collabora.com>,  Philipp Zabel <p.zabel@pengutronix.de>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Andrzej Pietrasiewicz	
+ <andrzej.p@collabora.com>, Hans Verkuil <hverkuil@kernel.org>, Jernej
+ Skrabec	 <jernej.skrabec@gmail.com>, Ezequiel Garcia
+ <ezequiel@vanguardiasur.com.ar>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Mon, 30 Nov 2026 17:39:43 -0500
+In-Reply-To: <20261130-hantro-fixes-v3-1-5324f239c22e@gmail.com>
+References: <20261130-hantro-fixes-v3-0-5324f239c22e@gmail.com>
+	 <20261130-hantro-fixes-v3-1-5324f239c22e@gmail.com>
+Autocrypt: addr=nicolas.dufresne@collabora.com; prefer-encrypt=mutual;
+ keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
+ /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
+ cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
+ CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
+ abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
+ nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
+ AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
+ smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
+ AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
+ iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
+ ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
+ bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
+Organization: Collabora Canada
+Content-Type: multipart/signed; micalg="pgp-sha512";
+	protocol="application/pgp-signature"; boundary="=-11SgrO/uNkaZLNbqCpGB"
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -96,36 +92,68 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Add hercules deluxe optical glass illuminator support.
+--=-11SgrO/uNkaZLNbqCpGB
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Signed-off-by: Pierre MORVAN <ryarnyah@gmail.com>
----
- drivers/media/usb/gspca/sonixj.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Le lundi 30 novembre 2026 =C3=A0 21:53 +0000, Arun Iyengar via B4 Relay a =
+=C3=A9crit=C2=A0:
+> From: Arun Iyengar <aiyengar1990@gmail.com>
+>=20
+> The segment map is sized at STREAMON, but the CAPTURE format can grow
+> while streaming and overrun it. Size it for the largest frame, as VP9
+> does.
 
-diff --git a/drivers/media/usb/gspca/sonixj.c b/drivers/media/usb/gspca/sonixj.c
-index 2e1bd2df8304..83dd99114ab8 100644
---- a/drivers/media/usb/gspca/sonixj.c
-+++ b/drivers/media/usb/gspca/sonixj.c
-@@ -2057,6 +2057,7 @@ static void setillum(struct gspca_dev *gspca_dev)
- 		reg_w1(gspca_dev, 0x02,				/* gpio */
- 			sd->illum->val ? 0x64 : 0x60);
- 		break;
-+	case SENSOR_OV7660:
- 	case SENSOR_MT9V111:
- 		reg_w1(gspca_dev, 0x02,
- 			sd->illum->val ? 0x77 : 0x74);
-@@ -2903,7 +2904,7 @@ static const struct usb_device_id device_table[] = {
- 	{USB_DEVICE(0x0471, 0x0328), BS(SN9C105, MI0360)},
- 	{USB_DEVICE(0x0471, 0x0330), BS(SN9C105, MI0360)},
- 	{USB_DEVICE(0x06f8, 0x3004), BS(SN9C105, OV7660)},
--	{USB_DEVICE(0x06f8, 0x3008), BS(SN9C105, OV7660)},
-+	{USB_DEVICE(0x06f8, 0x3008), BSF(SN9C105, OV7660, F_ILLUM)},
- /*	{USB_DEVICE(0x0c45, 0x603a), BS(SN9C102P, OV7648)}, */
- 	{USB_DEVICE(0x0c45, 0x6040), BS(SN9C102P, HV7131R)},
- /*	{USB_DEVICE(0x0c45, 0x607a), BS(SN9C102P, OV7648)}, */
--- 
-2.53.0
+Its shouldn't really grow while streaming, I wonder if some VP9 feature did=
+n't
+leak into VP8 and if we shouldn't simply protect VP8 against that, instead =
+of
+supported something that will break anyway, and just use more memory for no=
+ good
+reason.
 
+Nicolas
+
+>=20
+> Fixes: bbd267daf4fc ("media: verisilicon: vp9: Allow to change resolution=
+ while streaming")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+> ---
+>  drivers/media/platform/verisilicon/hantro_vp8.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/drivers/media/platform/verisilicon/hantro_vp8.c b/drivers/me=
+dia/platform/verisilicon/hantro_vp8.c
+> index 65648c017e76..19a89722bf05 100644
+> --- a/drivers/media/platform/verisilicon/hantro_vp8.c
+> +++ b/drivers/media/platform/verisilicon/hantro_vp8.c
+> @@ -150,8 +150,8 @@ int hantro_vp8_dec_init(struct hantro_ctx *ctx)
+>  =09int ret;
+> =20
+>  =09/* segment map table size calculation */
+> -=09mb_width =3D DIV_ROUND_UP(ctx->dst_fmt.width, 16);
+> -=09mb_height =3D DIV_ROUND_UP(ctx->dst_fmt.height, 16);
+> +=09mb_width =3D DIV_ROUND_UP(ctx->vpu_src_fmt->frmsize.max_width, 16);
+> +=09mb_height =3D DIV_ROUND_UP(ctx->vpu_src_fmt->frmsize.max_height, 16);
+>  =09segment_map_size =3D round_up(DIV_ROUND_UP(mb_width * mb_height, 4), =
+64);
+> =20
+>  =09/*
+
+--=-11SgrO/uNkaZLNbqCpGB
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+Content-Transfer-Encoding: 7bit
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaw37LwAKCRDZQZRRKWBy
+9MmcAP9dFQ6Tv87ro6OLJ9ZuT1bjwBgqa3CICMwJOQzg4snm9wEAlZyKMdZUTs1x
+yhk368Eu6ryU3Y2Z/QOyT4k/e64bugo=
+=Off9
+-----END PGP SIGNATURE-----
+
+--=-11SgrO/uNkaZLNbqCpGB--
