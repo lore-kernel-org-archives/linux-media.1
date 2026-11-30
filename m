@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043902;
-	b=UA1SrjpgaHl3V3ykZGkKPLD4DhdWdauJaXZIK41HwmyszzhWuCc++WqcYok1lFvWsiG4
-	 o3RmkNkBaMeD2buRc8NIS/GuTSMTfW+unefg9h1+ROzfIHh1cqqgiK3DNx57w8Gd+zDRL
-	 aOqBbQ2V4E6YHOAC/voT2AOBLqfy/EmhmapFdDVfJoA33ZZPMxxkUXbPzHaFeD9Ve5nBa
-	 UeHKoAPb11Hw+WoE0yvQSygamthgtHZEHGU/dW/5WcVbl99HwhMqFJbbFGf7EoZZ0PWuh
-	 hP0BjMShbVbOgJecho7HqtsI+OLrlRKHrIKI6M1g1utkBzFfiuqrVsEEWnyTCmVlMWw==
+	t=1796043961;
+	b=sQnxTNiyjpk7dVAnCbncfrzpGW1NGgMi/Oja0abH75FfDXJFM2yMhafw1SFqeTBAVCcb
+	 mYzbeA4TUCxEh9qvpVBK+s+/oAvplmQyWgR7PQO5Sy4BNqN5btdqcO4eCiuUyBSwwaxT+
+	 xvdhKOjb17Dp3HuJ+6N5fDqAUoZOM/rQ7Y2CSFVihzF+e1ghFpObGX5RrTmNTaGOvuIR8
+	 pZg+JXsAxKoNqOG7qYvfrK1VhUJftl2niO0O4xphYvl4B5LiCpde4g01faMgGkCZ5ozf+
+	 gYxa+AbTFH1lDs4ISFpUrLHr2CQkNj0e5Y4iMRlN7PRrdcqZSMdXQzKMgM2xBJbE9pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043902;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Content-Language:To:Cc:From:Subject:Content-Type:
-	 Content-Transfer-Encoding:DKIM-Signature;
-	bh=UL5KJiyU8CU/xC4qNqdgx9dey/Q7vrha1Ox+tpVHGzU=;
-	b=HIIzFFmQAqNoMRL5A9ODBoY0Q5QKENq5iScF1g1zzctATu2r7XUxu9mRAoHdq2uk/h4a
-	 ClL5TdNrLq4IbJACZZyzJPEn7+NRbCUEn2rCpWBnvkRRUWdA1wCg2AR4gEK7ogvCDhh0D
-	 1VaguGQsRiG5uBZzQoCkmxh8ZWGA8IhycBIcSjkJEponrzEGTfX/AnnLXdc2Nam3B6Ito
-	 BBmYSzlWd4N3vZSTOy02YU8PTs/kubcrScrFgQp8bGHHF9f7zhclK/D5cLYKDF6RM+FM0
-	 J8D9EECgioMEYhIXVa4tkDyOWd7D8xYlP0Y41VbocM5tPqCaLJK2h0mTBeu/V1uv3FA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043961;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=t/y3ZX2r1Q/58KCTwXWX0ULeiJD91AG5RnwLj+Yt6LE=;
+	b=m+YFSxh6d9WWrRp6e/rqLJQP2hi6uI+rJGeDMrvsfl2nBP6+7WwSZzkHz82w7HJ5+Fm5
+	 ZOdYOK8P/G720vM2Be1U0HtMnuSBAY9s7BJ+nXT8lJi7hp33FIXzNuPjeBqpWlgETPXCG
+	 ABI0ByJ0ZgphNKCdrxXX70Flz1zA4ZgoRjqsftsqwycHXUoUEQ58n4IsiAuCJWsp47YeT
+	 Q3zDqDVKTOUzGsuzlTkUpCWag5Y2v3PAjI6Iv/ZQNoHmuIV4FTEYGkeLOnKC5tYJm5bMz
+	 qq26PLIV9s3FWYEd22WUni8TUPD5OCcUlcXgNF5oD0rOaUdHseb57GRXg6GCYMbIxBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=qu9+vVoF;
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nxl3k+VL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E38C6606A336;
-	Mon, 30 Nov 2026 13:05:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E38C6606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 871A0606A32F;
+	Mon, 30 Nov 2026 13:06:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=qu9+vVoF
-Received: from [141.14.220.44] (g44.guest.molgen.mpg.de [141.14.220.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 2D13D4C2C37D4B;
-	Mon, 30 Nov 2026 14:04:12 +0100 (CET)
-Message-ID: <abcc474a-bd58-45da-8551-d7925ca18d52@molgen.mpg.de>
-Date: Mon, 30 Nov 2026 14:04:11 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nxl3k+VL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A80A1F00932;
+	Mon, 30 Nov 2026 13:05:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796043960;
+	bh=t/y3ZX2r1Q/58KCTwXWX0ULeiJD91AG5RnwLj+Yt6LE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=nxl3k+VLccVJdd6UfPnkh1v7MbDXwfImhHHrgEGyBtlhPr0s/PL1BPfWzfrv7DDNk
+	 xeElnzcegENDA1M4lYwOpJ6aQFubyDDkKgp+/3+KQ+zsCwO7sxNPNmg50NSbqn5bgO
+	 rT/kYdtCLWjAyEg5pOy3tgXwP/4b1Bh5bT7ClGMOuUBzMdcL/u/SN41Z0UajbIFN6L
+	 zpg1uBSi47f3Zq6eYZYXFe1tQJdM63Dub8TABQqW1KMhPuAMMZRVuTWvX1HZ4wT6oi
+	 cDW9gYeVmxQs8aOsk/5qxxUHsQ1XSXXDEZowUddQGk05eLbD9k3TCcq2ZA7pWIzsbt
+	 NC78RDpWSndtQ==
+Message-ID: <ac67ebf7-d955-49c0-aa1e-02b107d1829f@kernel.org>
+Date: Mon, 30 Nov 2026 14:05:56 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -52,243 +52,934 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: Sakari Ailus <sakari.ailus@linux.intel.com>,
- Antti Laakso <antti.laakso@linux.intel.com>
-Cc: Sarang Sapre <sarang.sapre@intel.com>,
- Divyamani Tripathi <divyamani.tripathi@intel.com>,
- Manik Bajpai <manik.bajpai@intel.com>, Hans Verkuil <hverkuil@kernel.org>,
- linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-Subject: [BUG] media: ipu6: use-after-free in v4l2_release() after unbinding
- intel_ipu6_isys
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1796043852; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=UL5KJiyU8CU/xC4qNqdgx9dey/Q7vrha1Ox+tpVHGzU=; 
-	b=qu9+vVoFfcmAlKQ5HHhQ+PyTkw6lEYkg4NofuHDI0mqVz4GdgvmJZnPhLFaIDLE7BwvyX6VfPtQm
-	xnPkJdErP/42/EipEx2KCVlsATCjv0YA7HXGeUyvsPcsLnSxISWK5gc5dyM+RxhNYXmhlsDzaAfs0D
-	KM38L4n7xckuV+0f4+9v5uZDy+VhPvH6MqMhucH8DmzPzK4JMcLfzxUQIGwG+naXn+Mc0hCypdY0W6
-	dO4Y/gZGA/PIi1n703/IhDPUt7sx6v2pfgj8Fmah0OQUpzfu9ivyxp8SJc/hy0Ke1IRvtCHPm1UmZ0
-	b/sZJ3rx+5yiGY7Z8z+c6URKq/9GOYQw==
+Subject: Re: [PATCH 1/3] media: uvcvideo: Use USB_DEVICE_AND_INTERFACE_INFO
+ macro
+To: Ricardo Ribalda <ribalda@chromium.org>,
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261002-uvc-sorted-v1-0-65f52e4d7e16@chromium.org>
+ <20261002-uvc-sorted-v1-1-65f52e4d7e16@chromium.org>
+From: Hans de Goede <hansg@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <20261002-uvc-sorted-v1-1-65f52e4d7e16@chromium.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Dear Sakari, dear Antti,
+Hi,
 
+On 2-Oct-26 17:29, Ricardo Ribalda wrote:
+> It makes the code arguably nicer and also add some structure that we can
+> later use to automate checking for the quirks ordering.
+> 
+> It also introduces a new macro UVC_INFO_VERSION to make the code even
+> nicer.
+> 
+> This does not introduce any change in the code:
+> $ diff <(objdump -S drivers/media/usb/uvc/uvc_driver.o) \
+>        <(objdump -S drivers/media/usb/uvc/uvc_driver.o.patched)
+> 2c2
+> < drivers/media/usb/uvc/uvc_driver.o:     file format elf64-x86-64
+> ---
+>> drivers/media/usb/uvc/uvc_driver.o.patched:     file format elf64-x86-64
+> $
+> 
+> Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
 
-On a Dell XPS 9315 (Alder Lake, IPU6 8086:465d, BIOS 1.26.0), unbinding
-intel_ipu6_isys while a video or subdevice node is open and then closing
-that node accesses freed memory. With Debian’s 7.3.5 this hung the
-laptop: WirePlumber still had the nodes open, and its close() at reboot
-hit list corruption, followed by a hard lockup in udev’s v4l_id:
+Thanks, patch looks good to me:
 
-     [  222.050787] list_del corruption. prev->next should be 
-ffff89dbc4d87f00, but was ffff89dbf9428328. (prev=ffff89dbf9428328)
-     [  222.050850] kernel BUG at lib/list_debug.c:62!
-     [  222.081991] CPU: 6 UID: 1000 PID: 3005 Comm: CameraManager Not 
-tainted 7.3.5+deb14-amd64 #1 PREEMPT(lazy)  Debian 7.3.5-1
-     [  222.085043]  v4l2_fh_del+0x2e/0x80 [videodev]
-     [  222.085048]  v4l2_fh_release+0x1e/0x50 [videodev]
-     [  222.085064]  v4l2_release+0xa0/0xe0 [videodev]
-     [  222.085076]  __x64_sys_close+0x47/0xa0
-     [  243.073203] watchdog: CPU1: Watchdog detected hard LOCKUP on cpu 
-1 
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
 
-     [  243.073502] CPU: 1 UID: 0 PID: 3661 Comm: v4l_id Tainted: G 
-D             7.3.5+deb14-amd64 #1 
+Regards,
 
-     [  243.102780]  v4l2_fh_add+0x3c/0xa0 [videodev] 
-  
-
-  
-  
-
-To confirm it, I passed the IPU6 through to a QEMU guest (vfio-pci) and 
-  
-
-ran v7.4-rc5 with KASAN there. The reproducer, as root: 
-  
-
-  
-  
-
-     exec 3</dev/video0                  # or /dev/v4l-subdev0 
-  
-
-     echo intel_ipu6.isys.40 > 
-/sys/bus/auxiliary/drivers/intel_ipu6_isys.isys/unbind 
-  
-
-     exec 3<&- 
-  
-
-  
-  
-
-Closing /dev/video0:
-
-     BUG: KASAN: use-after-free in v4l2_release+0x349/0x3c0
-     Read of size 8 at addr ffff888110260870 by task sh/113
-
-     CPU: 0 UID: 0 PID: 113 Comm: sh Not tainted 7.4.0-rc5-ipu6-kasan #2 
-PREEMPT(lazy)
-     Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 
-1.17.0-debian-1.17.0-1 04/01/2014
-     Call Trace:
-      <TASK>
-      dump_stack_lvl+0x53/0x70
-      print_report+0xce/0x630
-      kasan_report+0xce/0x100
-      v4l2_release+0x349/0x3c0
-      __fput+0x2f8/0x9e0
-      fput_close_sync+0xe2/0x190
-      __x64_sys_close+0x78/0xd0
-      do_syscall_64+0xea/0x4f0
-      entry_SYSCALL_64_after_hwframe+0x77/0x7f
-      </TASK>
-
-     The buggy address belongs to the physical page:
-     page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 
-pfn:0x110260
-     page_type: f0(buddy)
-     page_owner tracks the page as freed
-     page last allocated via order 4, migratetype Unmovable, gfp_mask 
-0x40dc0(GFP_KERNEL|__GFP_ZERO|__GFP_COMP), pid 104, tgid 104 (insmod), 
-ts 941781474
-      prep_new_page+0xac/0x140
-      get_page_from_freelist+0xef3/0x3b10
-      __alloc_frozen_pages_noprof+0x30a/0x2d40
-      alloc_pages_mpol+0xc1/0x2d0
-      ___kmalloc_large_node+0xe7/0x140
-      __kmalloc_large_node_noprof+0x1a/0xa0
-      __kmalloc_node_track_caller_noprof+0x370/0x490
-      devm_kmalloc+0x70/0x240
-      isys_probe+0x249/0x17f0 [intel_ipu6_isys]
-      really_probe+0x1c3/0x690
-     page last free pid 113 tgid 113 ts 1030318437 stack trace:
-      __free_pages_ok+0x4bf/0xae0
-      release_nodes+0xb9/0x110
-      devres_release_all+0x100/0x170
-      device_unbind_cleanup+0x71/0x250
-      device_release_driver_internal+0x393/0x520
-      unbind_store+0xd1/0xf0
-      kernfs_fop_write_iter+0x30a/0x4f0
-      vfs_write+0x5c7/0xd40
-
-Closing /dev/v4l-subdev0:
-
-     BUG: KASAN: slab-use-after-free in v4l2_release+0x33c/0x3c0
-     Read of size 8 at addr ffff8881099842d8 by task sh/113
-     […]
-     Allocated by task 104:
-      kasan_save_stack+0x33/0x60
-      kasan_save_track+0x14/0x40
-      __kasan_kmalloc+0x8f/0xa0
-      __kmalloc_node_track_caller_noprof+0x1ab/0x490
-      devm_kmalloc+0x70/0x240
-      isys_probe+0x8e/0x17f0 [intel_ipu6_isys]
-      really_probe+0x1c3/0x690
-     […]
-     Freed by task 113:
-      kasan_save_stack+0x33/0x60
-      kasan_save_track+0x14/0x40
-      kasan_save_free_info+0x3b/0x60
-      __kasan_slab_free+0x57/0x80
-      kfree+0x186/0x3b0
-      release_nodes+0xb9/0x110
-      devres_release_all+0x100/0x170
-      device_unbind_cleanup+0x71/0x250
-      device_release_driver_internal+0x393/0x520
-      unbind_store+0xd1/0xf0
-
-     The buggy address belongs to the object at ffff888109984000
-      which belongs to the cache kmalloc-2k of size 2048
-     The buggy address is located 728 bytes inside of
-      freed 2048-byte region [ffff888109984000, ffff888109984800)
-
-Closing /dev/media0 the same way reports nothing.
-
-Decoded with faddr2line, both reads are in v4l2-dev.c:466,
-`v4l2_device_supports_requests(vdev->v4l2_dev)`:
-
-- video node: the struct video_device itself is freed. It is
-   isys->csi2[i].av[j].vdev, and isys->csi2 comes from
-   devm_kzalloc_objs() (ipu6-isys.c:1001, the order-4 allocation above),
-   while ipu6_isys_video_init() sets
-   av->vdev.release = video_device_release_empty.
-- subdevice node: the video_device is the core’s refcounted one, but
-   vdev->v4l2_dev points into struct ipu6_isys, from devm_kzalloc_obj()
-   (ipu6-isys.c:990), which also embeds media_dev. That memory is freed
-   when devres runs after isys_remove().
-
-So every structure an open file handle can reach (isys, the CSI2
-subdevices, the video devices, v4l2_dev, media_dev) is devm-allocated
-and gone after unbind, while nothing ties its lifetime to the last
-close(). I guess the usual fix is to kzalloc() these, free them from
-a v4l2_device.release() callback (video_register_device() already takes
-a v4l2_device reference per node), and move media_device_cleanup() there
-too, as v4l2_release() uses mdev->req_queue_mutex. But you know better
-whether you want that, or prefer a different approach (or whether it is
-already being worked on; I didn’t find anything on lore). Note that
-isys_probe() is also used for IPU7 and IPU8, which I couldn’t test.
-
-Only root can unbind, so I don’t see a security issue. But anything
-that removes the device while user space holds the nodes (the camera
-stack does by default) ends like this.
-
-The test harness (busybox initramfs, vfio-pci, KASAN config) and the 
-full logs are available if useful.
+Hans
 
 
-Kind regards,
 
-Paul
+> ---
+>  drivers/media/usb/uvc/uvc_driver.c | 704 ++++++-------------------------------
+>  1 file changed, 107 insertions(+), 597 deletions(-)
+> 
+> diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
+> index cbc14569716b..b789bc55e02b 100644
+> --- a/drivers/media/usb/uvc/uvc_driver.c
+> +++ b/drivers/media/usb/uvc/uvc_driver.c
+> @@ -2539,6 +2539,8 @@ static const struct uvc_device_info uvc_quirk_force_y8 = {
+>  #define UVC_INFO_QUIRK(q) (kernel_ulong_t)&(struct uvc_device_info){.quirks = q}
+>  #define UVC_INFO_META(m) (kernel_ulong_t)&(struct uvc_device_info) \
+>  	{.meta_format = m}
+> +#define UVC_INFO_VERSION(v) (kernel_ulong_t)&(const struct uvc_device_info) \
+> +	{.uvc_version = v}
+>  
+>  /*
+>   * The Logitech cameras listed below have their interface class set to
+> @@ -2549,556 +2551,195 @@ static const struct uvc_device_info uvc_quirk_force_y8 = {
+>   */
+>  static const struct usb_device_id uvc_ids[] = {
+>  	/* HP Webcam HD 2300 */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x03f0,
+> -	  .idProduct		= 0xe207,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x03f0, 0xe207, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
+>  	/* Quanta ACER HD User Facing */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x0408,
+> -	  .idProduct		= 0x4033,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= UVC_PC_PROTOCOL_15,
+> -	  .driver_info		= (kernel_ulong_t)&(const struct uvc_device_info){
+> -		.uvc_version = 0x010a,
+> -	  } },
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x0408, 0x4033, USB_CLASS_VIDEO, 1,
+> +					UVC_PC_PROTOCOL_15),
+> +	  .driver_info		= UVC_INFO_VERSION(0x010a) },
+>  	/* Quanta ACER HD User Facing */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x0408,
+> -	  .idProduct		= 0x4035,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= UVC_PC_PROTOCOL_15,
+> -	  .driver_info		= (kernel_ulong_t)&(const struct uvc_device_info){
+> -		.uvc_version = 0x010a,
+> -	  } },
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x0408, 0x4035, USB_CLASS_VIDEO, 1,
+> +					UVC_PC_PROTOCOL_15),
+> +	  .driver_info		= UVC_INFO_VERSION(0x010a) },
+>  	/* LogiLink Wireless Webcam */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x0416,
+> -	  .idProduct		= 0xa91a,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x0416, 0xa91a, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
+>  	/* Genius eFace 2025 */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x0458,
+> -	  .idProduct		= 0x706e,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x0458, 0x706e, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
+>  	/* Microsoft Lifecam NX-6000 */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x045e,
+> -	  .idProduct		= 0x00f8,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x045e, 0x00f8, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
+>  	/* Microsoft Lifecam NX-3000 */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x045e,
+> -	  .idProduct		= 0x0721,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x045e, 0x0721, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_def },
+>  	/* Microsoft Lifecam VX-7000 */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x045e,
+> -	  .idProduct		= 0x0723,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x045e, 0x0723, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
+>  	/* Logitech, Webcam C910 */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x046d,
+> -	  .idProduct		= 0x0821,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> -	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_WAKE_AUTOSUSPEND)},
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x0821, USB_CLASS_VIDEO, 1, 0),
+> +	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_WAKE_AUTOSUSPEND) },
+>  	/* Logitech, Webcam B910 */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x046d,
+> -	  .idProduct		= 0x0823,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> -	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_WAKE_AUTOSUSPEND)},
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x0823, USB_CLASS_VIDEO, 1, 0),
+> +	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_WAKE_AUTOSUSPEND) },
+>  	/* Logitech Quickcam Fusion */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x046d,
+> -	  .idProduct		= 0x08c1,
+> -	  .bInterfaceClass	= USB_CLASS_VENDOR_SPEC,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0 },
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c1, USB_CLASS_VENDOR_SPEC,
+> +					1, 0) },
+>  	/* Logitech Quickcam Orbit MP */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x046d,
+> -	  .idProduct		= 0x08c2,
+> -	  .bInterfaceClass	= USB_CLASS_VENDOR_SPEC,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0 },
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c2, USB_CLASS_VENDOR_SPEC,
+> +					1, 0) },
+>  	/* Logitech Quickcam Pro for Notebook */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x046d,
+> -	  .idProduct		= 0x08c3,
+> -	  .bInterfaceClass	= USB_CLASS_VENDOR_SPEC,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0 },
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c3, USB_CLASS_VENDOR_SPEC,
+> +					1, 0) },
+>  	/* Logitech Quickcam Pro 5000 */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x046d,
+> -	  .idProduct		= 0x08c5,
+> -	  .bInterfaceClass	= USB_CLASS_VENDOR_SPEC,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0 },
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c5, USB_CLASS_VENDOR_SPEC,
+> +					1, 0) },
+>  	/* Logitech Quickcam OEM Dell Notebook */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x046d,
+> -	  .idProduct		= 0x08c6,
+> -	  .bInterfaceClass	= USB_CLASS_VENDOR_SPEC,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0 },
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c6, USB_CLASS_VENDOR_SPEC,
+> +					1, 0) },
+>  	/* Logitech Quickcam OEM Cisco VT Camera II */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x046d,
+> -	  .idProduct		= 0x08c7,
+> -	  .bInterfaceClass	= USB_CLASS_VENDOR_SPEC,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0 },
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c7, USB_CLASS_VENDOR_SPEC,
+> +					1, 0) },
+>  	/* Logitech HD Pro Webcam C920 */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x046d,
+> -	  .idProduct		= 0x082d,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x082d, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_RESTORE_CTRLS_ON_INIT
+>  					       | UVC_QUIRK_INVALID_DEVICE_SOF) },
+>  	/* Logitech HD Pro Webcam C925e */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x046d,
+> -	  .idProduct		= 0x085b,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x085b, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_INVALID_DEVICE_SOF) },
+>  	/* Logitech HD Pro Webcam C922 */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x046d,
+> -	  .idProduct		= 0x085c,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x085c, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_INVALID_DEVICE_SOF) },
+>  	/* Logitech Rally Bar Huddle */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x046d,
+> -	  .idProduct		= 0x087c,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x087c, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
+>  	/* Logitech Rally Bar */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x046d,
+> -	  .idProduct		= 0x089b,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x089b, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
+>  	/* Logitech Rally Bar Mini */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x046d,
+> -	  .idProduct		= 0x08d3,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08d3, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
+>  	/* Chicony CNF7129 (Asus EEE 100HE) */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x04f2,
+> -	  .idProduct		= 0xb071,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x04f2, 0xb071, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_RESTRICT_FRAME_RATE) },
+>  	/* Alcor Micro AU3820 (Future Boy PC USB Webcam) */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x058f,
+> -	  .idProduct		= 0x3820,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x058f, 0x3820, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
+>  	/* Dell XPS m1530 */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x05a9,
+> -	  .idProduct		= 0x2640,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x05a9, 0x2640, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_def },
+>  	/* Dell SP2008WFP Monitor */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x05a9,
+> -	  .idProduct		= 0x2641,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x05a9, 0x2641, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_def },
+>  	/* Dell Alienware X51 */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x05a9,
+> -	  .idProduct		= 0x2643,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x05a9, 0x2643, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_def },
+>  	/* Dell Studio Hybrid 140g (OmniVision webcam) */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x05a9,
+> -	  .idProduct		= 0x264a,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x05a9, 0x264a, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_def },
+>  	/* Dell XPS M1330 (OmniVision OV7670 webcam) */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x05a9,
+> -	  .idProduct		= 0x7670,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x05a9, 0x7670, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_def },
+>  	/* Apple Built-In iSight */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x05ac,
+> -	  .idProduct		= 0x8501,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x05ac, 0x8501, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_PROBE_MINMAX
+> -					| UVC_QUIRK_BUILTIN_ISIGHT) },
+> +						| UVC_QUIRK_BUILTIN_ISIGHT) },
+>  	/* Apple FaceTime HD Camera (Built-In) */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x05ac,
+> -	  .idProduct		= 0x8514,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x05ac, 0x8514, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_def },
+>  	/* Apple Built-In iSight via iBridge */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x05ac,
+> -	  .idProduct		= 0x8600,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x05ac, 0x8600, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_def },
+>  	/* Foxlink ("HP Webcam" on HP Mini 5103) */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x05c8,
+> -	  .idProduct		= 0x0403,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x05c8, 0x0403, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_fix_bandwidth },
+>  	/* Genesys Logic USB 2.0 PC Camera */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x05e3,
+> -	  .idProduct		= 0x0505,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x05e3, 0x0505, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
+>  	/* Hercules Classic Silver */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x06f8,
+> -	  .idProduct		= 0x300c,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x06f8, 0x300c, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_fix_bandwidth },
+>  	/* Avermedia GC515 */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x07ca,
+> -	  .idProduct		= 0x1515,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= UVC_PC_PROTOCOL_15,
+> -	  .driver_info		= (kernel_ulong_t)&(const struct uvc_device_info){
+> -		.uvc_version = 0x0110,
+> -	  } },
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x07ca, 0x1515, USB_CLASS_VIDEO, 1,
+> +					UVC_PC_PROTOCOL_15),
+> +	  .driver_info		= UVC_INFO_VERSION(0x0110) },
+>  	/* AVerMedia Live Gamer HD 2 capture card */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x07ca,
+> -	  .idProduct		= 0x1570,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x07ca, 0x1570, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_DISABLE_AUTOSUSPEND) },
+>  	/* ViMicro Vega */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x0ac8,
+> -	  .idProduct		= 0x332d,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x0ac8, 0x332d, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_fix_bandwidth },
+>  	/* ViMicro - Minoru3D */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x0ac8,
+> -	  .idProduct		= 0x3410,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x0ac8, 0x3410, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_fix_bandwidth },
+>  	/* ViMicro Venus - Minoru3D */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x0ac8,
+> -	  .idProduct		= 0x3420,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x0ac8, 0x3420, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_fix_bandwidth },
+>  	/* Ophir Optronics - SPCAM 620U */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x0bd3,
+> -	  .idProduct		= 0x0555,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x0bd3, 0x0555, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
+>  	/* Sonix Technology Co. Ltd. - 292A IPC AR0330 */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x0c45,
+> -	  .idProduct		= 0x6366,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x0c45, 0x6366, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_MJPEG_NO_EOF) },
+>  	/* MT6227 */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x0e8d,
+> -	  .idProduct		= 0x0004,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x0e8d, 0x0004, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_PROBE_MINMAX
+> -					| UVC_QUIRK_PROBE_DEF) },
+> +						| UVC_QUIRK_PROBE_DEF) },
+>  	/* IMC Networks (Medion Akoya) */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x13d3,
+> -	  .idProduct		= 0x5103,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x13d3, 0x5103, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
+>  	/* JMicron USB2.0 XGA WebCam */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x152d,
+> -	  .idProduct		= 0x0310,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x152d, 0x0310, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
+>  	/* Kurokesu C1 PRO */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x16d0,
+> -	  .idProduct		= 0x0ed1,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x16d0, 0x0ed1, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_MJPEG_NO_EOF) },
+>  	/* Syntek (HP Spartan) */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x174f,
+> -	  .idProduct		= 0x5212,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x174f, 0x5212, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
+>  	/* Syntek (Samsung Q310) */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x174f,
+> -	  .idProduct		= 0x5931,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x174f, 0x5931, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
+>  	/* Syntek (Packard Bell EasyNote MX52 */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x174f,
+> -	  .idProduct		= 0x8a12,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x174f, 0x8a12, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
+>  	/* Syntek (Asus F9SG) */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x174f,
+> -	  .idProduct		= 0x8a31,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x174f, 0x8a31, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
+>  	/* Syntek (Asus U3S) */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x174f,
+> -	  .idProduct		= 0x8a33,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x174f, 0x8a33, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
+>  	/* Syntek (JAOtech Smart Terminal) */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x174f,
+> -	  .idProduct		= 0x8a34,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x174f, 0x8a34, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
+>  	/* Miricle 307K */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x17dc,
+> -	  .idProduct		= 0x0202,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x17dc, 0x0202, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
+>  	/* Lenovo Thinkpad SL400/SL500 */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x17ef,
+> -	  .idProduct		= 0x480b,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x17ef, 0x480b, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
+>  	/* Aveo Technology USB 2.0 Camera */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x1871,
+> -	  .idProduct		= 0x0306,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x1871, 0x0306, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_PROBE_MINMAX
+>  					| UVC_QUIRK_PROBE_EXTRAFIELDS) },
+>  	/* Aveo Technology USB 2.0 Camera (Tasco USB Microscope) */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x1871,
+> -	  .idProduct		= 0x0516,
+> -	  .bInterfaceClass	= USB_CLASS_VENDOR_SPEC,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0 },
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x1871, 0x0516, USB_CLASS_VENDOR_SPEC,
+> +					1, 0) },
+>  	/* Ecamm Pico iMage */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x18cd,
+> -	  .idProduct		= 0xcafe,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x18cd, 0xcafe, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_PROBE_EXTRAFIELDS) },
+>  	/* Manta MM-353 Plako */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x18ec,
+> -	  .idProduct		= 0x3188,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x18ec, 0x3188, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
+>  	/* FSC WebCam V30S */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x18ec,
+> -	  .idProduct		= 0x3288,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x18ec, 0x3288, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
+>  	/* Arkmicro unbranded */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x18ec,
+> -	  .idProduct		= 0x3290,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x18ec, 0x3290, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_def },
+>  	/* The Imaging Source USB CCD cameras */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x199e,
+> -	  .idProduct		= 0x8102,
+> -	  .bInterfaceClass	= USB_CLASS_VENDOR_SPEC,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0 },
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x199e, 0x8102, USB_CLASS_VENDOR_SPEC,
+> +					1, 0) },
+>  	/* Bodelin ProScopeHR */
+>  	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+>  				| USB_DEVICE_ID_MATCH_DEV_HI
+> @@ -3111,205 +2752,74 @@ static const struct usb_device_id uvc_ids[] = {
+>  	  .bInterfaceProtocol	= 0,
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_STATUS_INTERVAL) },
+>  	/* MSI StarCam 370i */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x1b3b,
+> -	  .idProduct		= 0x2951,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x1b3b, 0x2951, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
+>  	/* Generalplus Technology Inc. 808 Camera */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x1b3f,
+> -	  .idProduct		= 0x2002,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x1b3f, 0x2002, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
+>  	/* Shenzhen Aoni Electronic Co.,Ltd 2K FHD camera */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x1bcf,
+> -	  .idProduct		= 0x0b40,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> -	  .driver_info		= (kernel_ulong_t)&(const struct uvc_device_info){
+> -		.uvc_version = 0x010a,
+> -	  } },
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x1bcf, 0x0b40, USB_CLASS_VIDEO, 1, 0),
+> +	  .driver_info		= UVC_INFO_VERSION(0x010a) },
+>  	/* SiGma Micro USB Web Camera */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x1c4f,
+> -	  .idProduct		= 0x3000,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x1c4f, 0x3000, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_PROBE_MINMAX
+>  					| UVC_QUIRK_IGNORE_SELECTOR_UNIT) },
+>  	/* Actions Microelectronics Co. Display capture-UVC05 */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x1de1,
+> -	  .idProduct		= 0xf105,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x1de1, 0xf105, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_DISABLE_AUTOSUSPEND) },
+>  	/* NXP Semiconductors IR VIDEO */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x1fc9,
+> -	  .idProduct		= 0x009b,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x1fc9, 0x009b, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
+>  	/* Oculus VR Positional Tracker DK2 */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x2833,
+> -	  .idProduct		= 0x0201,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x2833, 0x0201, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_force_y8 },
+>  	/* Oculus VR Rift Sensor */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x2833,
+> -	  .idProduct		= 0x0211,
+> -	  .bInterfaceClass	= USB_CLASS_VENDOR_SPEC,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x2833, 0x0211, USB_CLASS_VENDOR_SPEC,
+> +					1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_force_y8 },
+>  	/* GEO Semiconductor GC6500 */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x29fe,
+> -	  .idProduct		= 0x4d53,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x29fe, 0x4d53, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_FORCE_BPP) },
+>  	/* Insta360 Link */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x2e1a,
+> -	  .idProduct		= 0x4c01,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x2e1a, 0x4c01, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_DISABLE_AUTOSUSPEND) },
+>  	/* Luxvisions Innotech Integrated RGB Camera (Lenovo laptops) */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x30c9,
+> -	  .idProduct		= 0x0122,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x30c9, 0x0122, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_DISABLE_AUTOSUSPEND) },
+>  	/* Intel Realsense D410/ASR depth camera */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x8086,
+> -	  .idProduct		= 0x0ad2,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0ad2, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
+>  	/* Intel Realsense D415/ASRC depth camera */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x8086,
+> -	  .idProduct		= 0x0ad3,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0ad3, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
+>  	/* Intel Realsense D430/AWG depth camera */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x8086,
+> -	  .idProduct		= 0x0ad4,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0ad4, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
+>  	/* Intel Realsense RealSense D4M */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x8086,
+> -	  .idProduct		= 0x0b03,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0b03, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
+>  	/* Intel Realsense D435/AWGC depth camera */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x8086,
+> -	  .idProduct		= 0x0b07,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0b07, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
+>  	/* Intel Realsense D435i depth camera */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x8086,
+> -	  .idProduct		= 0x0b3a,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0b3a, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
+>  	/* Intel Realsense D555 Depth Camera */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x8086,
+> -	  .idProduct		= 0x0b56,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= UVC_PC_PROTOCOL_15,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0b56, USB_CLASS_VIDEO, 1,
+> +					UVC_PC_PROTOCOL_15),
+>  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
+>  	/* Intel Realsense D405 Depth Camera */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x8086,
+> -	  .idProduct		= 0x0b5b,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0b5b, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
+>  	/* Intel Realsense D455 Depth Camera */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x8086,
+> -	  .idProduct		= 0x0b5c,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0b5c, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
+>  	/* Intel Realsense D421 Depth Module */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x8086,
+> -	  .idProduct		= 0x1155,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x1155, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
+>  	/* Intel Realsense D436 Camera */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x8086,
+> -	  .idProduct		= 0x1156,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= UVC_PC_PROTOCOL_UNDEFINED,
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x1156, USB_CLASS_VIDEO, 1,
+> +					UVC_PC_PROTOCOL_UNDEFINED),
+>  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
+>  	/* Generic USB Video Class */
+>  	{ USB_INTERFACE_INFO(USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_UNDEFINED) },
+> 
 
-
-PS: I used claude-opus-5.5 to build the QEMU/vfio-pci
-harness, run the tests and draft this report; I checked the result.
-
-PPS: The commands for the record:
-
-     timeout 600 qemu-system-x86_64 \
-             -machine q35,accel=kvm -cpu host -smp 4 -m 4G \
-             -nodefaults -vga none -display none -no-reboot \
-             -serial file:guest-kasan-video.log \
-             -kernel kasan/bzImage -initrd initrd-kasan.cpio \
-             -append "console=ttyS0 panic=-1 loglevel=7 log_buf_len=16M 
-page_owner=on repro.nodes=video" \
-             -device vfio-pci,host=0000:00:05.0,addr=05.0
-
-- Other runs: the subdevice and media runs only change 
-repro.nodes=subdev or repro.nodes=media and the log file name. The first 
-run used kasan_multi_shot and had no page_owner=on.
-- addr=05.0: keeps the guest at the same PCI address as the host (devfn 
-0x28). The auxiliary device is then called intel_ipu6.isys.40 in the 
-guest as on the host, so the same unbind line works in both.
-- No MSI options: the ISYS on IPU6EP uses legacy INTx interrupts, and 
-plain vfio-pci handles that.
-
-Before QEMU starts, `run.sh` hands the device to vfio-pci:
-
-     modprobe vfio-pci
-     echo vfio-pci > /sys/bus/pci/devices/0000:00:05.0/driver_override
-     echo 0000:00:05.0 > /sys/bus/pci/devices/0000:00:05.0/driver/unbind
-     echo 0000:00:05.0 > /sys/bus/pci/drivers_probe
-
-Afterwards, an exit trap gives it back: it clears driver_override, 
-unbinds from vfio-pci and runs drivers_probe again, which rebinds 
-intel-ipu6.
-
-WirePlumber has to be stopped first. Unbinding intel-ipu6 on the host 
-while WirePlumber holds the nodes open triggers the bug itself, on the 
-host. The loop around the call was:
-
-     for n in video subdev media; do
-             systemctl --user stop wireplumber.service; sleep 3
-             sudo ./qemu/run.sh kasan/bzImage initrd-kasan.cpio 
-guest-kasan-$n.log page_owner=on repro.nodes=$n
-     done
-
-To keep the libcamera hook from restarting WirePlumber in between, it 
-was also masked with systemctl --user mask --runtime during the runs.
