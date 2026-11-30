@@ -1,101 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796056724;
-	b=TiLC4gRMcv1Yu/V8FOqF+vkuKnwTkPKyrQZDWLVPjdbWZg47v8DDzgoHT75cKqcRg70y
-	 gLenIeYdxYIjnSmb/z41VoybjoAUIqLM4AHK1xKp5iDwY5XS/vTRua9gmuMguHLcWl/Cx
-	 8CFuz3aULIsaWBPl76XaLAEnajhzbRb67mbFoYyrNEq2jDtVDd13N8Gombp17U3oVG795
-	 Ac9EvPcugbTPS5DEG3RV6auMVhcEaxooZMrO/O6kQnkD4AITScSQicGu5DUqEBKtFKMoH
-	 FaVonKyRILGx8Ef1MjAP1YCuQNTnhKmPibJMlt49MyGlwbfcQKEy9gy3dOyaA0/7V/w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056724;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Eauqy9/UumTorURWjIOpXDd8/ED4bw8ntYZj0OxEoiY=;
-	b=voJIa3UR1ZEdsjJjTASX/R1CCEkkKV8c+ZYNFgWXl6QYZiHam0ojBw9utrX0hakhZpgQ
-	 NljmbZfI3yDScnJxF570Qm9M7qG3QxgS0eEbedH9mafDeQR5Y973q3xFY8avWYOceztbb
-	 TampGQ2AeMvRbXhKRlexxTXi7ysvpFu2sdYXBJG2FcoQddDwU4OmFOSSbgHANsk6MdgeE
-	 F6VXprkh800dQfwO4gvGWwYcOaRIr44kjvZHH3GeraI6Ft02qStdf13B5XHQzz3M5qt1d
-	 uaqYLNjy5uoO/On7DAJHSOZCU1bEpV0dGjnvadXg2oZByHfh3IpzS+erENk3WNeTRdQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raspberrypi.com;
-	spf=pass smtp.mailfrom=raspberrypi.com;
-	dkim=pass header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=MNUUMdgf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.41
-Received: from mail-oa1-f41.google.com (mail-oa1-f41.google.com [209.85.160.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796057815;
+	b=gZ+2a2v1M+JSblYaqP/I+AaHniD/+6dbTkk7i/WxYWvMszpgnxENISrF7JX9RoPHjjh2
+	 5TBBlzCefnMKiugFvZMc9SwHAOxk0nRvpNik4YVGdqntozr51xHdMtSFppObfgyuc8v/S
+	 Om/rpsi+1RHhtRZgGi2y5sP19RC0Q9FJeyaVikcc7+i54oENuldJqoAPcz65Y3Y4dGtXk
+	 dSTq5Z0eETZHrQnru1djGm1pxYUYCvcQq93kxqLLMqfPZPoC5USVPAFksEMqlsvPpsPQW
+	 C30J8C32RAAaY6uRZU8d6gsQi1fzN3vicPB2tWCihRRJ4JzKVXPO9i427+6bKGr5Lpg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057815;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=BJqWgDkOdHcWUiy75VJXBcoJPxr8d+jKSNKKwqgB5wM=;
+	b=1mU5UjIXpKXFFq+VLEdZjM+8hWASi8ydksmr8JYKxt68fkfkuoyzzOH0tgA3jtJeTqm3
+	 RtC0Dq3U95x2zCyMWivl/lgwenrdPN6JVEp7N64RfygduBJnmgskml/XjZT18Rs/cP6J7
+	 8SLYy4VaLJNXl4l6FA0hZqP7CIEwjdyaPH39NEgoUnxUiMbjv0DG69cmxJpLQDDLN3nvq
+	 EMI+jZYum3H0FoRlR7cj7PoH1Bi1AijFvpQYpgIKwyMVAH3ceONB1K2oSOeM635PSUDZy
+	 h6j+G5DWeZ/BnExKDEwREeQg9jccY+1XQsxYfdVeKaoDzfwAmlTivkZz/G9RtX0VaPQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YOeRhnAh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B98DB606A31C
-	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 16:38:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B98DB606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=raspberrypi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raspberrypi.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85239606A31C;
+	Mon, 30 Nov 2026 16:56:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=MNUUMdgf
-Received: by mail-oa1-f41.google.com with SMTP id 586e51a60fabf-4d3796f9f13so1187184fac.2
-        for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 08:38:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796056722; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hkEucOx5Y2j5f0S1eHvzSeOd4dD0MpP6HyzurBNExrccGfXCN8z1dDh297SlXCs1bO
-         zykUKiR4XGl3WX0shHxUdGCUxFgkx6fEGOtwMcMZ5SbXxd0mzNJk44waU6qobfuYVmb4
-         seH7RUk6SroXafH332zdO8kwufjS1O7lIDx3r2bx/0aHDfpsWZrI/OjGnPjwsoYoRjSU
-         ot59luCgBk/9wMCHx8hbnNFgFCJ8/mWL/tZe6FhUTWnL8rsdVnITbq0mjBvtD2kz4d/H
-         rTvM4oyFYFdlpvC7l/RcH/g2xF9PqkrOhFlHlY9zHRyO7cjkpPxSolFlu3TG4yYbdNzW
-         reUQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Eauqy9/UumTorURWjIOpXDd8/ED4bw8ntYZj0OxEoiY=;
-        fh=fZkf+5XlOiFVeUVBEuBedseYw5T+TLaFmlxIvfqP2uk=;
-        b=Qxt9XlrpSr70GzbBinvoiqG8lCVlZr1f3Y5uKnTEiO/1VwAsa4PT3//4DoYQm22HeJ
-         btqID8vzkhKxLgWZdmtwJ4a8BI9ilk/PJnMLaWT5D7/GL1n5stkGg1CaoQ6Do2pKEGzp
-         a6uuKWNmjmunVQ5Es0tkfUoJtV5oAWHTIV+Rb784nFC/c/xCHNaxmr5+wIAYHl8UElZV
-         H0arNY2XufgaB8mxD6PIEE+ueP7C58GNsxmBE3rMUwjit3oHvBmLegTgrqM2vWxlHA7s
-         anwUEstLZvPcKT4usk7l86MVnWZr1usHhQsGlE8/TPAeaDR9WxY2vnb1s1fgmQaO7p/2
-         baNw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=raspberrypi.com; s=google; t=1796056722; x=1796661522; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Eauqy9/UumTorURWjIOpXDd8/ED4bw8ntYZj0OxEoiY=;
-        b=MNUUMdgfpdbOccUowi+g6SdliMEQHiaye4Kmo6rcmdXanrbZ8+vQuXyU8zYI3/gdIo
-         8E1SVh/lpujODovRHTlQ8SNE7JAhYAh9ixf8GTj4mDkYCup+FBGxM+0go/lKONechG9j
-         IWu5exhUoAJ2yF6v5OaJ+j9m6pdwyRPDjm6fx0HiMter+KNqG4WEyBMRJH6bYgk7VDqF
-         7+X8/HM2KW/YKx7vziwibN2YQBxDm9SHooFzB5XD3qAO1Axe9rfLQSZ7g2OY3wlQ6xuL
-         +n1/9IP/EI2oNHOE5tDI5RwGdaOnq/bwXDIghd+xdaZKfFxurMKgZqoc4QuBylmYepQv
-         DUxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796056722; x=1796661522;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Eauqy9/UumTorURWjIOpXDd8/ED4bw8ntYZj0OxEoiY=;
-        b=VgtYcM2QEMfT6KaZkcoxlJK2PZdkYUc1w2Nj3uaslyu5f6bKviF93xsZOJcRvnicf8
-         5E3qpk9EtK56K7QNbxEIBXCdvLrBDMERJHNZ1iGPjJUJS2cC1+9n9vW1kEnWbtSepuov
-         PDrkD4XdJAvkf5jar6MSAktABbIB51D/2dexiQv/Is0VaAobq6rsDuqvgJqihXhwMYbP
-         BVXxuiYVuUjpukSCF22cgIcsRI1qDZQhRStAa1LI4K2kAp2gW6p5oxfIWJL7ck7IOH/t
-         4iRUp5pN9kHuwAPEF8VDV3SHYz0eKoxz01khxZZsmwVjOLOySU0Td/KjwFgD0YvPLe8p
-         JVmw==
-X-Forwarded-Encrypted: i=1; AL+hErG3OWOZAUPBHamSVXW7Wll/WWDpkOJDIMxfOj22KivPfp/jgdaFT+Z95pFv7zA1NEvvWyusaIXiWn/UfA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/J+zjqpG0eVHveZNCn4fFv518+0Kyql6lr6gAh9SXR4P2xTHUx
-	z6GEOvXZ4M2R/Ulg6iCVrYD1UXUYzwqXgFMjPO/CZpUUKzfFZOUPGkALufTm5wsH43r9cRee9Sg
-	5fjVoBmmY31yXyR/6hEvsuQPciIbj2lNssBYJBVZtnw==
-X-Gm-Gg: AZFdTZctYHOJITTk0r2bLcoaU7xEXR54rojCftjiCwOYAL8NBUPQafmbH4inBbsHwf0
-	4aP2au9GShRAPUx80lZh9cwZCf4R33Cexdxb0C1RxhzRF2xJy8XLi0+sc8IVl3e1+Dctnk2alIn
-	xaiB4d2J+RcuHbseaOqfiZtkSalTsKUlxvxbVSXEusIjWEK+90t3YLgEp776vl4A44dHrKCJPCB
-	mx3LNJtKGSAXuJA2htlrKJpkK1pI6juXH5aoz0RCMnEg7xWbquiovB8XAvvzmVn48V4mAtJiyoj
-	0Jkk6cEL192E5dVWx/vj8tbl6i2ZcZQ/o7HERtgpm9f1AsNvi2/++9Td1r4OI9ILk++srB2FCPk
-	KO6yAYMFpAfkknO7hCuQblM1tOcLnShoxPVsS7PP76RcpkcZL63udg+ppUHPIv9dLrhdcXA5YJn
-	duY1YNlbpiGhgizvRB/CtPDm0uXXdIiphS2CrlH7QRpeXXPmzvEHDm9A==
-X-Received: by 2002:a05:6870:961e:b0:4a7:c737:5a13 with SMTP id
- 586e51a60fabf-4bc7bea3541mr32153226fac.4.1796056722618; Mon, 30 Nov 2026
- 08:38:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YOeRhnAh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A212B1F00896;
+	Mon, 30 Nov 2026 16:56:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796057815;
+	bh=BJqWgDkOdHcWUiy75VJXBcoJPxr8d+jKSNKKwqgB5wM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=YOeRhnAhAM56lxMeUF0j79dM/QQ3dFafrTb3kKOT0LHKOl0ueIjevb6ukSFzeUTPX
+	 6AilkmhThnR6nzvLYsujgdZ3cMoYIOUfyBeykDg1BRPkt+LasDvDyoK0XvvH8mRJjw
+	 tndDjjBuh2OLuUoXxCVALdY1fGIBAogkKcF7APRXQBYCUGGQeNSagQegdypTV5WoAp
+	 vrThUUmdbKkexvyOqboVzYQvE28sLMF0grv9Av8/1l5tAjJYmoUEyeuOQcQUOk56P+
+	 MPCzkh3H5JwRYLQeGUD6aJLYkugBQ7TXlc9EYKdgSCxrK801ZDU9fKj3P0p3o/NR9L
+	 vrGDPZRZyfchQ==
+Message-ID: <7de93754-b7e3-4a45-81b9-c4248e8d6fee@kernel.org>
+Date: Mon, 30 Nov 2026 16:56:49 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -105,153 +51,255 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260922-sensors_pm-v1-1-05adf2098b5e@adishatz.org>
- <arNzDkG8JmIWedwF@kekkonen.localdomain> <179014670130.2497080.16248724869350735374@ping.linuxembedded.co.uk>
- <arZX1fhR_hvg0nfM@kekkonen.localdomain> <7e748fc5-43d1-4200-9ad4-45d43d659e47@adishatz.org>
- <awm-4sz5H2NAcXsj@kekkonen.localdomain>
-In-Reply-To: <awm-4sz5H2NAcXsj@kekkonen.localdomain>
-From: Dave Stevenson <dave.stevenson@raspberrypi.com>
-Date: Mon, 30 Nov 2026 16:38:26 +0000
-X-Gm-Features: Aa3M54ptvJbT8ISvbQRX5YeQ9QSqBlgV4DCIrTPfhsE2qdh34laVxS-goJ8eBOQ
-Message-ID: <CAPY8ntCb21q85iGgjemUJnHbKkjWvhMraweaUHiKzEWoxW+kAg@mail.gmail.com>
-Subject: Re: [PATCH] media: v4l2-async: link ancillary device runtime PM to
- the sensor's
-To: Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: =?UTF-8?Q?C=C3=A9dric_Bellegarde?= <cedric.bellegarde@adishatz.org>, 
-	Kieran Bingham <kieran.bingham@ideasonboard.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Hans Verkuil <hans@jjverkuil.nl>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/3] media: qcom: iris: Fix IRQ disable depth imbalance
+ on watchdog interrupt
+To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
+ Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Hungyu Lin <dennylin0707@gmail.com>,
+ Stefan Schmidt <stefan.schmidt@linaro.org>,
+ Hans Verkuil <hverkuil@kernel.org>
+Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261120-fix-disable-irq-safely-v3-0-82f9561394cb@oss.qualcomm.com>
+ <qSYSFJ9G7a3cGRXhF3df6RC0yS13MIP2_gfewcPyUodjcRJuPTuFxVjAOolMXNtWmKXrPiciDWUaXj_RzsnoHg==@protonmail.internalid>
+ <20261120-fix-disable-irq-safely-v3-2-82f9561394cb@oss.qualcomm.com>
+From: Bryan O'Donoghue <bod@kernel.org>
+Content-Language: en-GB
+Autocrypt: addr=bod@kernel.org; keydata=
+ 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
+In-Reply-To: <20261120-fix-disable-irq-safely-v3-2-82f9561394cb@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Sakari and others.
+On 20/11/2026 07:42, Vishnu Reddy wrote:
+> The hard IRQ handler disables the IRQ for every interrupt, and the
+> threaded handler re-enables it for non-watchdog interrupts. 
 
-On Fri, 27 Nov 2026 at 17:33, Sakari Ailus <sakari.ailus@linux.intel.com> w=
-rote:
->
-> Hi C=C3=A9dric,
->
-> On Thu, Nov 26, 2026 at 07:23:32AM +0100, C=C3=A9dric Bellegarde wrote:
-> > Hello,
-> >
-> > Le 25/09/2026 =C3=A0 13:15, Sakari Ailus a =C3=A9crit :
-> > > Hi Kieran,
-> > >
-> > > On Wed, Sep 23, 2026 at 07:58:21AM +0100, Kieran Bingham wrote:
-> > > > Quoting Sakari Ailus (2026-09-23 07:34:54)
-> > > > > Hi C=EF=BF=BDdric,
-> > > > >
-> > > > > On Tue, Sep 22, 2026 at 09:39:12PM +0200, C=EF=BF=BDdric Bellegar=
-de wrote:
-> > > > > > When a sensor's fwnode references an ancillary lens or flash de=
-vice
-> > > > > > (e.g. via the "lens-focus" or "flash-leds" properties),
-> > > > > > v4l2_async_create_ancillary_links() already creates a media con=
-troller
-> > > > > > link between the two entities, but their runtime PM states rema=
-in
-> > > > > > independent.
-> > > > > >
-> > > > > > This is a problem for devices such as VCM lens actuators, which=
- are
-> > > > > > typically spring-loaded: holding a position away from the sprin=
-g's
-> > > > > > rest point requires continuous power, and the position is not r=
-etained
-> > > > > > once power is cut. If such an actuator is allowed to runtime-su=
-spend
-> > > > > > independently of the sensor, the lens can drift back to its res=
-t
-> > > > > > position during an otherwise active capture session.
-> > > > > >
-> > > > > > Add V4L2_SUBDEV_FL_PM_LINK to allow an ancillary subdevice to r=
-equest
-> > > > > > that its runtime PM state be linked to the associated sensor.
-> > > > >
-> > > > > Interesting idea.
-> > > > >
-> > > > > The IPU bridge has created such a device link between the VCM and=
- the
-> > > > > sensor as on some ACPI systems the VCM is in fact relying on the =
-power
-> > > > > resources of the sensor. But to do this everywhere?
-> > > >
-> > > > Same on any Raspberry Pi camera module. The VCM is powered by the s=
-ame
-> > > > enable lines as the Sensor there I think which has made things
-> > > > interesting in handling VCMs for those devices.
-> > >
-> > > Yes, this has been an issue in DT for a long time. :-( I'm not sure i=
-f this
-> > > approach could extend into a solution for that though.
+But why ?
 
-It was a related issue that I've cheated on downstream. I added a
-regulator notifier hook so that if the shared regulator is powered up
-then the lens position is restored to the programmed position, so you
-can capture in-focus images without worrying about the lens driver
-subdev.
-If only the lens driver subdev is opened then that will power up the
-sensor as well, but normally it'll sit in standby mode until told to
-do otherwise over I2C.
+> duplicates the masking and unmasking provided by IRQF_ONESHOT.
+> 
+> If power-off runs after the hard handler disables the IRQ but before
+> the threaded handler updates core->intr_status, and the stale status
+> indicates a non-watchdog interrupt, power-off disables the IRQ again.
+> The watchdog handler does not re-enable the IRQ, so the two disables
+> are not balanced by the single enable in power-on.
+> 
+> Request the IRQ with IRQF_ONESHOT and remove the hard IRQ handler.
+> Explicitly disable the IRQ in the threaded handler for watchdog
+> interrupts to prevent repeated triggering. Power-off always disables
+> the IRQ once, and power-on balances that disable and any additional
+> watchdog disable.
+> 
+> Fixes: bb8a95aa038e ("media: iris: implement power management")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+> ---
+>   drivers/media/platform/qcom/iris/iris_core.h       |  2 ++
+>   drivers/media/platform/qcom/iris/iris_hfi_common.c | 14 ++++----------
+>   drivers/media/platform/qcom/iris/iris_hfi_common.h |  1 -
+>   drivers/media/platform/qcom/iris/iris_probe.c      |  5 +++--
+>   drivers/media/platform/qcom/iris/iris_vpu_common.c |  7 +++++--
+>   5 files changed, 14 insertions(+), 15 deletions(-)
+> 
+> diff --git a/drivers/media/platform/qcom/iris/iris_core.h b/drivers/media/platform/qcom/iris/iris_core.h
+> index 3e4cf652bf39..468ccb551ec3 100644
+> --- a/drivers/media/platform/qcom/iris/iris_core.h
+> +++ b/drivers/media/platform/qcom/iris/iris_core.h
+> @@ -70,6 +70,7 @@ struct qcom_ubwc_cfg_data;
+>    * @message_queue: shared interface queue to receive responses from firmware
+>    * @debug_queue: shared interface queue to receive debug info from firmware
+>    * @lock: a lock for this strucure
+> + * @wdt_irq_disabled: IRQ was disabled by the handler on a watchdog interrupt
+>    * @response_packet: a pointer to response packet from fw to driver
+>    * @header_id: id of packet header
+>    * @packet_id: id of packet
+> @@ -116,6 +117,7 @@ struct iris_core {
+>   	struct iris_iface_q_info		message_queue;
+>   	struct iris_iface_q_info		debug_queue;
+>   	struct mutex				lock; /* lock for core related operations */
+> +	bool					wdt_irq_disabled;
 
-I know it's not acceptable to mainline as I'm relying on there being a
-common regulator, but it was a pragmatic solution for those not using
-libcamera on the Pi.
+I don't believe you need this flag at all or rather I don't get why we 
+need this convoluted logic.
 
-I'd not noticed that libcamera keeps the lens node open, so I guess we
-will still get hit by that issue and it'll keep the regulators powered
-up but the sensor in standby.
+Can we take a step back and ask why ?
 
-> > > >
-> > > >
-> > > > > VCMs traditionally have been powered through opening their sub-de=
-vice node
-> > > > > and that hasn't been exactly neat API-wise. It has been practical=
- still,
-> > > > > AFAIK, as in order to control the VCM, you have to have a sub-dev=
-ice node
-> > > > > open.
-> > > >
-> > > > This is an issue though, as libcamera opens the device nodes and ho=
-lds
-> > > > the file descriptor when it has a camera. This means that even if t=
-he
-> > > > camera isn't streaming, the VCM is powered on and causes power
-> > > > consumption on mobile devices which people then attribute to pipewi=
-re.
-> > >
-> > > A practical fix for that could be to set the current to 0 when stream=
-ing is
-> > > off.
-> >
-> > For the zero-current route: lens subdevs have no s_stream, so how would=
- the
-> > VCM driver learn that streaming stopped? The device link gets this from
->
-> libcamera would have to do that. I don't see why it couldn't.
+For example why not this:
 
-I'm going to play devil's advocate here. This is still "Video 4 Linux
-2", not "Video for Libcamera 2" (I'm waiting for the proposal of a
-name change).
-Mandating that the use of a VCM requires using libcamera would be quite a s=
-tep.
-Then again it's libcamera that is keeping the lens driver open and
-causing problems in the first place, so fixing it there is likely
-valid.
+hard irq runs, doesn't disable anything - the interrupt gets masked
+soft irq runs, does whatever, interrupt gets unmasked.
 
-It's worth noting that devices like DW9817 are bidirectional driver
-ICs for +/-100mA drive. So the zero current V4L2_CID_FOCUS_ABSOLUTE
-value would be 512 (of 0-1023) and not 0.
-Is it better to add a new control to the VCM subdev that gives
-userspace a device agnostic zero current power down? The driver can
-then take whatever steps to adopt a minimal current state is
-appropriate for the particular driver IC (probably with ramping to
-avoid "ticks" as lenses hit endstops).
+suspend - disables the irq
+resume - re-enables the irq
 
-  Dave
+What's the point of the flag or indeed disabling and re-enabling the 
+watchdog for each handled IRQ
 
+>   	u8					*response_packet;
+>   	u32					header_id;
+>   	u32					packet_id;
+> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_common.c b/drivers/media/platform/qcom/iris/iris_hfi_common.c
+> index dad906d03fdc..a27c543e75bc 100644
+> --- a/drivers/media/platform/qcom/iris/iris_hfi_common.c
+> +++ b/drivers/media/platform/qcom/iris/iris_hfi_common.c
+> @@ -90,13 +90,6 @@ int iris_hfi_core_init(struct iris_core *core)
+>   	return hfi_ops->sys_interframe_powercollapse(core);
+>   }
+> 
+> -irqreturn_t iris_hfi_isr(int irq, void *data)
+> -{
+> -	disable_irq_nosync(irq);
+> -
+> -	return IRQ_WAKE_THREAD;
+> -}
+> -
+>   irqreturn_t iris_hfi_isr_handler(int irq, void *data)
+>   {
+>   	struct iris_core *core = data;
+> @@ -107,14 +100,15 @@ irqreturn_t iris_hfi_isr_handler(int irq, void *data)
+>   	mutex_lock(&core->lock);
+>   	pm_runtime_mark_last_busy(core->dev);
+>   	iris_vpu_clear_interrupt(core);
+> +	if (iris_vpu_watchdog(core, core->intr_status)) {
+> +		disable_irq_nosync(irq);
+> +		core->wdt_irq_disabled = true;
+> +	}
+>   	mutex_unlock(&core->lock);
+> 
+>   	if (core->hfi_sys_ops)
+>   		core->hfi_sys_ops->sys_hfi_response_handler(core);
+> 
+> -	if (!iris_vpu_watchdog(core, core->intr_status))
+> -		enable_irq(irq);
+> -
+>   	return IRQ_HANDLED;
+>   }
+> 
+> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_common.h b/drivers/media/platform/qcom/iris/iris_hfi_common.h
+> index 16099f9a25b6..366c9b81675c 100644
+> --- a/drivers/media/platform/qcom/iris/iris_hfi_common.h
+> +++ b/drivers/media/platform/qcom/iris/iris_hfi_common.h
+> @@ -157,7 +157,6 @@ int iris_hfi_core_init(struct iris_core *core);
+>   int iris_hfi_pm_suspend(struct iris_core *core);
+>   int iris_hfi_pm_resume(struct iris_core *core);
+> 
+> -irqreturn_t iris_hfi_isr(int irq, void *data);
+>   irqreturn_t iris_hfi_isr_handler(int irq, void *data);
+> 
+>   #endif
+> diff --git a/drivers/media/platform/qcom/iris/iris_probe.c b/drivers/media/platform/qcom/iris/iris_probe.c
+> index 343e44c6b9c4..cecd2282e29c 100644
+> --- a/drivers/media/platform/qcom/iris/iris_probe.c
+> +++ b/drivers/media/platform/qcom/iris/iris_probe.c
+> @@ -311,9 +311,10 @@ static int iris_probe(struct platform_device *pdev)
+>   	if (IS_ERR(core->ubwc_cfg))
+>   		return PTR_ERR(core->ubwc_cfg);
+> 
+> -	ret = devm_request_threaded_irq(core->dev, core->irq, iris_hfi_isr,
+> +	ret = devm_request_threaded_irq(core->dev, core->irq, NULL,
+>   					iris_hfi_isr_handler,
+> -					IRQF_TRIGGER_HIGH | IRQF_NO_AUTOEN,
+> +					IRQF_TRIGGER_HIGH | IRQF_NO_AUTOEN |
+> +					IRQF_ONESHOT,
+>   					"iris", core);
+>   	if (ret)
+>   		return ret;
+> diff --git a/drivers/media/platform/qcom/iris/iris_vpu_common.c b/drivers/media/platform/qcom/iris/iris_vpu_common.c
+> index 1e183fc4e58c..54ee7a671ef8 100644
+> --- a/drivers/media/platform/qcom/iris/iris_vpu_common.c
+> +++ b/drivers/media/platform/qcom/iris/iris_vpu_common.c
+> @@ -239,8 +239,7 @@ void iris_vpu_power_off(struct iris_core *core)
+>   	core->iris_platform_data->vpu_ops->power_off_controller(core);
+>   	iris_unset_icc_bw(core);
+> 
+> -	if (!iris_vpu_watchdog(core, core->intr_status))
+> -		disable_irq_nosync(core->irq);
+> +	disable_irq_nosync(core->irq);
+>   }
+> 
+>   int iris_vpu_power_on_controller(struct iris_core *core)
+> @@ -521,6 +520,10 @@ int iris_vpu_power_on(struct iris_core *core)
+> 
+>   	core->iris_platform_data->vpu_ops->interrupt_init(core);
+>   	core->intr_status = 0;
+> +	if (core->wdt_irq_disabled) {
+> +		core->wdt_irq_disabled = false;
+> +		enable_irq(core->irq);
+> +	}
+>   	enable_irq(core->irq);
+
+Does this enable the irq twice ? Looks like.
+
+I don't see much logic in this enable/disable here.
+
+This again feels like we are coding around an issue that hasn't been 
+well described or articulated.
+
+I shouted abuse at the LLM and it _looks_ to me that the reason for this 
+flag is when the watchdog bites we schedule the reset @ ~ 10ms but leave 
+the watchdog IRQ enabled - requiring this mad dance with the flags.
+
+But "just mask/disable the watchdog irq when scheduling the reset" is 
+much, much, much more logical and straight forward.
+
+vpu_power_on - enable wdt
+vpu_power_off - disable wdt
+wdog bites - mask the wdt irq schedule firmware restart
+
+Let's do that ?
+
+> 
+>   	return 0;
+> 
 > --
-> Regards,
->
-> Sakari Ailus
+> 2.34.1
+
