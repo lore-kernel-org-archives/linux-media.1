@@ -1,89 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796011846;
-	b=IDhHoSaQfrD8S1nWEggm9g4XlO/cEGWgAKMxogIEAs8wOG2UO2/JRWQzdSUpAS8k2i8v
-	 IAXasYQG5xOqUsOsdH+TGHeMjtaB2vRXLpzfHnHLcL2jcscJVcG+d7MJUfDT7tq56plZo
-	 XL1K8idwhGRjW91wJwFlumpj+9tLaD6hfx3TlgiK/LTvmLv6apTDvmttzjYEcVrHm+K4/
-	 ZaoMCax40pgoGeNqq64SKdc3t8sPm4gqmwrC4pW8cYCfucmwCXL3KS2ln00ycxcqWPzgV
-	 PQVLOoFFHzBwHJ+uUy5OB+CAjoZm9HsjsBUV4e1ClUWh6boT45XEr/ZZelPnBtoHMKA==
+	t=1796017166;
+	b=cnHPdehToHuAIJKcKG4aNTLqZyPjk4LmOTA6C0ew+0/SbuL4rBK9VYJ8amHB1Rx3zp3t
+	 X78lpZ23tts/efFLEjQaK8tu+pKcNBxFHhV65DfJTmAs9hKfM30zpxc338RFf3aXb9OOT
+	 XMjmAJ09I5KD7vbm/JJM0BtLygsyyxV+Il62McArQ3iIfjInmt2yFeLzxFxobBZ2MzdgX
+	 3bDD+TEqw/fQoVmu2miXZ+d4ItZgS/4H1rtKNzVOUIZ6NDPJe+AeO/jJrm5Kl+WUGHr0h
+	 oPAaLY6p2Cev8kL+9l0mkjmbGPG7QBz8HGP+sd1hYU+hxIEAgny1g3PgsLtEZ4J2rtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796011846;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=3hgexXXIxTOepM+dIQYPKez3yc1+ZJvsz//BflBDr/I=;
-	b=ioJqrydbRo7A8DGmSv0yiWapxI1RSwoxI8I4WM6xH4NHfCOh5ecUgd1rC88Ms/88n2Yu
-	 7n6xBNiZwVDl0LiUHhGmSZJ5PlzjmlwuVrjtdAehUWcTy5r0+EojzmlXg5FQ0NC20RQqU
-	 gRLYdWu3Ph1fa/QftTntTg8DswWn0SB+xG2RypXODgpQ1ToeS8/OqqnMwjIi8CsnkYRod
-	 CiFrQs9QH8kf27YlRdvjCyNLJLvM0ypim0HYp6oWy+0iazH4XWVd66EryocPyPl69a5yV
-	 6smMLiMfz0H8kCDcuiqh6Xv6BEw4i3955ZYzBSRp+GFmGohOT5/NtSsn9yJPgCoiCew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796017166;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=yyQG9k2x0URHT3Ved+2ef5QSDD41LbE68RVhyY/Nm8c=;
+	b=bMk5R0bKKv4MQtUMercl9SBqHN8IF0NnzetDUFtUM81Ez6f6TWLvbJ0+1I8v/IseeAMl
+	 qiSUryNDurUrR5q2IuUCo00pDno1vDDdCTzXksKYHpFEhewjXKOvlTog8EbQeaQPzaQ9d
+	 v6CiSHkKsLquTdl3pjQ3Sb7xWMHZdA/SlJ2jQp3Pmp5LY447m5tePdvKFsQe9WD1Bfm1Y
+	 ttO6RLU1QAe0WddnWluWLxl49i6a/U5MzGyfCpqkusYNz1HWnZq+LRSsWEHW1rULqbWVx
+	 lN6JRcpl7fExZUibCfvHtd5W2wsLgQVDCeHOGpa4C3Yi4KBPDqvPgVJNFg2kv6MakzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="C/ZifDss";
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Hlp90pdZ;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2F99606A31C
-	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 04:10:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2F99606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0663606A325;
+	Mon, 30 Nov 2026 05:39:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0663606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C/ZifDss
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1a2761c69fbso16094319c88.0
-        for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 20:10:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796011845; x=1796616645; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3hgexXXIxTOepM+dIQYPKez3yc1+ZJvsz//BflBDr/I=;
-        b=C/ZifDss/sDgT11/A+9pRIe64CRBAZ7BjKepUae9u1Fmt/+nbtKPaHrLNP+M2wjvL/
-         kg9aGbju/FWBI2ExtDDXz4tRgEppofX38GMUqTaDugYfFmTHDj53guv4LJckbIrbsjBA
-         LC3v1tpYM3oGLxT8kmHXI0E8bCXVGlpZLpFWhr58Mrsa8wzVvY07MD34D+sbK3UNAC2y
-         7iyy0hJok+apwAArdMdz0goBjyuKC+ZsTJXd76x4UpqD7n2zXJA6lV7ykfB2TuwJKhYF
-         /7li7VGRhd/+uvcaOQPTUK8zfw31RbdLHK0MsoRmOYLdx1Z1U3bFdrVYYRMLL0i3sHr+
-         /JBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796011845; x=1796616645;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3hgexXXIxTOepM+dIQYPKez3yc1+ZJvsz//BflBDr/I=;
-        b=m1ekHFr2Xixh95k89ZQ94wo9B9rxqm5AysLVvuIC/KS+0F4zzsj9d2aGZ5Mxzit8E9
-         hYsjS/+q3y3AXOxpZ79/3YLhLqLB+tksNXL3bR3D00vS1146e9p78KXJ5aK7ndMldCPa
-         m8PYPTso+MffTE1eoETQpzRUjjBXJliaQUZH9gWDuG8iQQMX3HhjNtoURw71Ta0GuOS7
-         DCTKcl0nCniDvCmH+RPs4gltpRy0rAh5CWYVQlaiqxT+7Wi6U1CF3gs7YwRCcqMQZbdR
-         GZJWjp1q0YIHJsmDDKe8vInUxl+FxnqNiupHly5Reo+QyHQakgs88bb22T8l0G8RYBxi
-         gSFw==
-X-Gm-Message-State: APuU4Z8HTuRm74DENXHgs6bgd5H9ybVCSjFn5bRiXUTh3q+O2i7fmA2W
-	BsUgqHBHMXAt17qxrcmY6TpSUXAkBjqAqD4mIbkkAw0AVruvbL7GjARvDkZyzg==
-X-Gm-Gg: AZFdTZeKnwUnrtP8EPASuhrWC/c0zEw8r5r5oflxbEj4VUcLk9x9InttJVeLpSYHkG+
-	aPMusLvCUQFZGx6UGlxFV2m6D1by72LR51EzFrqT7RjTNqo1KvZfKJJxWbObrK5iM3WNga4Fao9
-	ETgNBRntal+kKl+Sh98IFwZ9ladBMTfUu/0YcF/K7dhDTseZznrMdJ5RvkzgC9MUMLMJh3WvFjl
-	lJpmd7udA5JUWlFWDi8AJGYzc8ZtWy81Dyipn8vjmqm8vTajg5YKyNp36P65skWAG6+g70CrtOz
-	FzpQRIKXT5k605NEp413uWVSClISF6iAGSThhDNpB+at1PCr7fCR8AbE6tL7o7dj+YqktBeXttu
-	AgCdpRYkx2oGfd0JLW/W6tSIJhun7S6CTAfDr0wnkskzp07Rrwc/wnBKDwBe7d6JE10459/K7JA
-	cJlzq5JObihpawl6Iu0cnrDhIMicXN0S07Ei2srbW3Cx9Md9vvS3rVn0VA1OpnvLOfjoSJ+Bbjp
-	MHrCKoF4X7IPR/NgXdbRxfMYROWvimbxnbv6/gT05pIb32B9sfutCv6FVKRIz3b0+dh1P0KeOI8
-	WKYcGbPMd6NjzAGlxusugUVvw2oxKrsCjSgyzFHT21crzkekFFmtUwogyPL5RzqBUke7dNHQ35P
-	yYw==
-X-Received: by 2002:a05:701b:42c6:10b0:1ac:91b6:8dfd with SMTP id a92af1059eb24-1b55690919bmr35895658c88.31.1796011844573;
-        Sun, 29 Nov 2026 20:10:44 -0800 (PST)
-Received: from pragnesh-TP14s5AMD.. ([2405:201:1007:22d6:c01a:8800:b3e7:6f39])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c1142sm72255412c88.2.2026.11.29.20.10.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 20:10:44 -0800 (PST)
-From: pg.radadia@gmail.com
-To: linux-media@vger.kernel.org
-Cc: mchehab@kernel.org,
-	Pragnesh Radadiya <pg.radadia@gmail.com>
-Subject: [PATCH v2] media: cx25840: guard entity cleanup
-Date: Mon, 30 Nov 2026 09:40:33 +0530
-Message-ID: <20261130041033.13096-1-pg.radadia@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Hlp90pdZ
+Received: from killaraus.ideasonboard.com (unknown [IPv6:2400:2411:160:2f00:6854:c2c9:122:442c])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 2A50C230;
+	Mon, 30 Nov 2026 06:36:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796017006;
+	bh=6lc3u25qfkxEXgZs+spyhVDRY8166oy4ekXQiNGACEQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Hlp90pdZangZuolYdCLKcCmBp/SQEnqT17UBxn9RczQm7kDTXLpXKcKkRxYY+DcR+
+	 JyusUTTa7UctAWx0EBLFi0lq9KlbAN28QK0K4HA14apRxIp8AQh22EzRuphArkoM0C
+	 7oQ1ws9UhfFiZSGrvlhal415IpxdRSKDNqEtOTTc=
+Date: Mon, 30 Nov 2026 14:39:18 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Dave Stevenson <dave.stevenson@raspberrypi.com>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Jai Luthra <jai.luthra@ideasonboard.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Alexander Shiyan <eagle.alexander923@gmail.com>,
+	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v7 15/18] media: sony-starvis2: Parameterise exposure min
+ and step
+Message-ID: <20261130053918.GG4286@killaraus.ideasonboard.com>
+References: <20261029-media-starvis2-v7-0-b33a1332fdfc@raspberrypi.com>
+ <20261029-media-starvis2-v7-15-b33a1332fdfc@raspberrypi.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -93,53 +69,133 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261029-media-starvis2-v7-15-b33a1332fdfc@raspberrypi.com>
 
-From: Pragnesh Radadiya <pg.radadia@gmail.com>
+On Thu, Oct 29, 2026 at 02:18:36PM +0000, Dave Stevenson wrote:
+> All the Starvis2 sensors supported to this point have specified
+> the range for the SHR (exposure) register as being 4 to
+> (number of line per frame -1).
+> 
+> Newer sensors are deviating from that, so parameterise
+> these into the sensor variant, replacing STARVIS2_EXPOSURE_MIN,
+> STARVIS2_EXPOSURE_STEP, and STARVIS2_SHR_MIN.
+> 
+> Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
+> ---
+>  drivers/media/i2c/sony-starvis2.c | 37 ++++++++++++++++++++++++++-----------
+>  1 file changed, 26 insertions(+), 11 deletions(-)
+> 
+> diff --git a/drivers/media/i2c/sony-starvis2.c b/drivers/media/i2c/sony-starvis2.c
+> index e64d943369b1..15d5a066a556 100644
+> --- a/drivers/media/i2c/sony-starvis2.c
+> +++ b/drivers/media/i2c/sony-starvis2.c
+> @@ -68,11 +68,8 @@
+>  
+>  /* SHR internal */
+>  #define STARVIS2_REG_SHR		CCI_REG24_LE(0x3050)
+> -#define STARVIS2_SHR_MIN		4
+>  
+>  /* Exposure control */
+> -#define STARVIS2_EXPOSURE_MIN		1
+> -#define STARVIS2_EXPOSURE_STEP		1
+>  #define STARVIS2_EXPOSURE_DEFAULT	1000
+>  
+>  /*
+> @@ -641,6 +638,9 @@ struct starvis2_variant {
+>  	unsigned int vmax_default;
+>  	const u16 *hmax_min_link_freq;
+>  	u16 hmax_min_pixel_array;
+> +	unsigned int exposure_min;
+> +	unsigned int exposure_step;
+> +	unsigned int shr_min;
+>  };
+>  
+>  static const struct starvis2_variant imx678_variant_def = {
+> @@ -668,6 +668,9 @@ static const struct starvis2_variant imx678_variant_def = {
+>  	.vmax_default = 2250,
+>  	.hmax_min_link_freq = imx678_min_hmax_2lane,
+>  	.hmax_min_pixel_array = 550,
+> +	.exposure_min = 1,
+> +	.exposure_step = 1,
+> +	.shr_min = 4,
+>  };
+>  
+>  static const struct cci_reg_sequence imx662_common_regs[] = {
+> @@ -798,6 +801,9 @@ static const struct starvis2_variant imx662_variant_def = {
+>  	.vmax_default = 1136,
+>  	.hmax_min_link_freq = imx662_min_hmax_2lane,
+>  	.hmax_min_pixel_array = 990,
+> +	.exposure_min = 1,
+> +	.exposure_step = 1,
+> +	.shr_min = 4,
+>  };
+>  
+>  static const struct cci_reg_sequence imx675_common_regs[] = {
+> @@ -985,6 +991,9 @@ static const struct starvis2_variant imx675_variant_def = {
+>  	.vmax_default = 2024,
+>  	.hmax_min_link_freq = imx675_min_hmax_2lane,
+>  	.hmax_min_pixel_array = 528,
+> +	.exposure_min = 1,
+> +	.exposure_step = 1,
+> +	.shr_min = 4,
+>  };
+>  
+>  static const struct cci_reg_sequence imx832_common_regs[] = {
+> @@ -1078,6 +1087,9 @@ static const struct starvis2_variant imx832_variant_def = {
+>  	.vmax_default = 1136,
+>  	.hmax_min_link_freq = imx832_min_hmax_2lane,
+>  	.hmax_min_pixel_array = 990,
+> +	.exposure_min = 1,
+> +	.exposure_step = 1,
+> +	.shr_min = 4,
+>  };
+>  
+>  struct starvis2_model_info {
+> @@ -1249,12 +1261,15 @@ static int starvis2_set_ctrl(struct v4l2_ctrl *ctrl)
+>  		starvis2->vmax = format->height + ctrl->val;
+>  
+>  		current_exposure = clamp_t(u32, current_exposure,
+> -					   STARVIS2_EXPOSURE_MIN,
+> -					   starvis2->vmax - STARVIS2_SHR_MIN);
+> +					   starvis2->variant->exposure_min,
+> +					   starvis2->vmax -
+> +						starvis2->variant->shr_min);
+>  		ret = __v4l2_ctrl_modify_range(starvis2->exposure,
+> -					       STARVIS2_EXPOSURE_MIN,
+> -					       starvis2->vmax - STARVIS2_SHR_MIN,
+> -					       1, current_exposure);
+> +					       starvis2->variant->exposure_min,
+> +					       starvis2->vmax -
+> +						starvis2->variant->shr_min,
 
-The media entity is initialized only when CONFIG_MEDIA_CONTROLLER is
-enabled, but the probe error path and remove path always clean it up.
-Guard both calls so the driver also builds without media-controller
-support.
+Wrong indentation.
 
-Tested:
-- Build cx25840-core.o with CONFIG_MEDIA_CONTROLLER enabled and
-  disabled on v7.3.3 and upstream HEAD.
+> +					       starvis2->variant->exposure_step,
+> +					       current_exposure);
+>  		if (ret)
+>  			return ret;
+>  	}
+> @@ -1778,10 +1793,10 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
+>  
+>  	starvis2->exposure = v4l2_ctrl_new_std(ctrl_hdlr, &starvis2_ctrl_ops,
+>  					       V4L2_CID_EXPOSURE,
+> -					       STARVIS2_EXPOSURE_MIN,
+> +					       starvis2->variant->exposure_min,
+>  					       starvis2->variant->vmax_default -
+> -					       STARVIS2_SHR_MIN,
+> -					       STARVIS2_EXPOSURE_STEP,
+> +						starvis2->variant->shr_min,
 
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=222245
+Same.
 
-Signed-off-by: Pragnesh Radadiya <pg.radadia@gmail.com>
----
-Changes in v2:
-- Add a Link tag to the Bugzilla report.
+> +					       starvis2->variant->exposure_step,
+>  					       STARVIS2_EXPOSURE_DEFAULT);
+>  
+>  	v4l2_ctrl_new_std(ctrl_hdlr, &starvis2_ctrl_ops, V4L2_CID_ANALOGUE_GAIN,
 
- drivers/media/i2c/cx25840/cx25840-core.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/media/i2c/cx25840/cx25840-core.c b/drivers/media/i2c/cx25840/cx25840-core.c
-index 7066b2252..91794ec59 100644
---- a/drivers/media/i2c/cx25840/cx25840-core.c
-+++ b/drivers/media/i2c/cx25840/cx25840-core.c
-@@ -3961,7 +3961,9 @@ static int cx25840_probe(struct i2c_client *client)
- 		int err = state->hdl.error;
- 
- 		v4l2_ctrl_handler_free(&state->hdl);
-+#if defined(CONFIG_MEDIA_CONTROLLER)
- 		media_entity_cleanup(&sd->entity);
-+#endif
- 		return err;
- 	}
- 	if (!is_cx2583x(state))
-@@ -3986,7 +3988,9 @@ static void cx25840_remove(struct i2c_client *client)
- 	cx25840_ir_remove(sd);
- 	v4l2_device_unregister_subdev(sd);
- 	v4l2_ctrl_handler_free(&state->hdl);
-+#if defined(CONFIG_MEDIA_CONTROLLER)
- 	media_entity_cleanup(&sd->entity);
-+#endif
- }
- 
- static const struct i2c_device_id cx25840_id[] = {
 -- 
-2.43.0
+Regards,
 
+Laurent Pinchart
