@@ -1,79 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046652;
-	b=fQyJBu8Bks9PWjFlYSNwIH62Qjm/8FYhl8NbcgBeJ3D/N0mM4GWBeVZzpAo1y3cGHy4p
-	 NMeRcPDxsqC3lG5vxVKK0+Y//WbBGzyK8uhLBbXQtZZhOCSS0NQxDNBW32syM5Pg4RaeQ
-	 +blrCMKcDqH8cM1mrgXo4Yw4biaAdTehT9uIm6F6WFSIWCfKPW8fX1KCCwX6PRqcMomVK
-	 QQyKyXpKEHoUipD4p3ljLN2UOXbPn32o3aSh0qA0lVpjMq4NKbSSqHd7Ng2USQeK5055P
-	 F9aH7x5gUa4eaVizqGqAIJMKl+GaaPNey/TnfbfaELo9Ee1pI5LXXmvmvQpkiRCUWeQ==
+	t=1796047051;
+	b=hWzIS79OqAD43ohwt3+kgkWuVtr9VOlKDmPOG5yHtLpc8kvj6L9H4ZXGUFxr5iyFBU6R
+	 1CRLGNZTSpkJ2AvAy3xSDkGe+aGGPRzzMNvT1Ivd/v9R82H+h0nv9ie+fAlbsTUoIDGQn
+	 oDFp0vApG0CVpYcNFciZ6MWaiFdkYCi0lz9WMZcnVrKq55BQsvdg5OV4k+1qYf6sLt5Fd
+	 ixF0TGWudeehn3qHlzLS0MuAPB+ca3UwhTIMA45oFvwaR8kHFsjZjD+zu5BnquesaBnGb
+	 q756xBB7az3pYUk/8+f+WMxGKCkSRML3a9DJsDNtqv5PgrisTXuh/PH9L3H8VhOcVRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046652;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=djMR/MWWEKLJKA13neLuAdCAdqz/qKOQ0XLmEv1zQ6w=;
-	b=AYcY8+B/XJKIJ9djbbwes8AiGWwkWQtHoqcbE7RYPyg3edZpD42JpX1xu3IYDm7MZDZ6
-	 e62aWtvz/KyMBhV82hC8BvQqyk/aznkGq02xiTR601t/8oc0QoNF4gJC0JsQ1hITL3uWz
-	 mVOP8C6MYtf03I5Jhbcf77MInX4Xd29DbC+sam3u1ysjRB3pV5z9ByfZQhb/bIodKujRO
-	 6oeVdj0zAKMATdWkioeY5iFZiYiXw089ovMC44KY4JYlrIJglJNdz6Q5IZZLewVyLTIMF
-	 s0c/dqbpfiv4D8YxrNcDTFVqulmCXymWx2ESh68NZiYg4CD7L9hndgAdtqtQXS9SeIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047051;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=gUS6XlPJMgEvsO/pX6ifUlbfxccvJcUvOr5hh7u+pws=;
+	b=AI6hwg9QcUgM6FZjRAXUWHQiZpbs3Aj1GFCExmi8Syqv9ZdDPABQfCnQ8VSaAqLehWPY
+	 WW1q7y4DPetptAh/eyP+Kej1f2GQaa46xaA+TByFvdgXeEKvQiWvf64WsgosSS0zCP56I
+	 ysBSBIb2EjTnSkvaETMN+x9QK8DSL2ef/0RLoGdhQGZqMaLxIbGN0tt3LFWcdd7AoqE2B
+	 5jz1YY+g7AhJ+UHzwHsxLmG8DPYjg6n70DkomfwO/uF3zyaqMuq1EEsd1Uy1+VZaU0uXZ
+	 AjiT50peZk5BPkzmYhFOP8p7GuYSvP7lhzaLI2TbVSHWHxYczGjQDlwZ7Y4D8BZHXmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=uPRWcZAO;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=RZljqt7Y;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3767606A329
-	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 13:50:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3767606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2D36606A320;
+	Mon, 30 Nov 2026 13:57:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2D36606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=uPRWcZAO
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 26D9EC2AC68;
-	Mon, 30 Nov 2026 13:50:59 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0B9A46007C;
-	Mon, 30 Nov 2026 13:50:49 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2742D11EA055B;
-	Mon, 30 Nov 2026 14:50:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796046647; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=djMR/MWWEKLJKA13neLuAdCAdqz/qKOQ0XLmEv1zQ6w=;
-	b=uPRWcZAOw612Wats380rNZSNuwu2I8QBVaHbd1uD85EUF1eyI+qBU3FCsxA2/9ppEMrR4p
-	dsN6SMoP3dHDKBRRf+Ye6ahB2h9xsZzXUPlrkU4bOURZ4+XDkS8swi1CYu/tztezWRsuWC
-	pKtSC08611QQ8jlxaA3DdmDi+mcCkK1xICictXQkv/HZ3zp7g38nYGXTW8v/Uhs1jYK6mT
-	KQMXfXxenPGsqioio+z4diP6EgeL7aUWNxmHToyO9cZUs81yFoCRcFY+PjEUvaxJxvZ/Cu
-	G/s7UWgQvi32RljfkRKDms+JX9aGyBG9Hu7mLsX2+iGFybTYYO3o8dhEUb4dvA==
-Date: Mon, 30 Nov 2026 14:50:39 +0100
-From: Herve Codina <herve.codina@bootlin.com>
-To: Andi Shyti <andi.shyti@kernel.org>
-Cc: Andrew Lunn <andrew@lunn.ch>, Rob Herring <robh@kernel.org>, Saravana
- Kannan <saravanak@kernel.org>, Wolfram Sang
- <wsa+renesas@sang-engineering.com>, Tomi Valkeinen
- <tomi.valkeinen@ideasonboard.com>, Luca Ceresoli
- <luca.ceresoli@bootlin.com>, Peter Rosin <peda@lysator.liu.se>, Mauro
- Carvalho Chehab <mchehab@kernel.org>, linux-i2c@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, Allan Nielsen
- <allan.nielsen@microchip.com>, Horatiu Vultur
- <horatiu.vultur@microchip.com>, Daniel Machon
- <daniel.machon@microchip.com>, Steen Hegelund
- <steen.hegelund@microchip.com>, Thomas Petazzoni
- <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH v10 5/6] i2c: atr: Set adapter physical device
-Message-ID: <20261130145039.2951e152@bootlin.com>
-In-Reply-To: <aw1qxUWguBWqroT4@zenone.zhora.eu>
-References: <20261118133927.366482-1-herve.codina@bootlin.com>
-	<20261118133927.366482-6-herve.codina@bootlin.com>
-	<aw1qxUWguBWqroT4@zenone.zhora.eu>
-Organization: Bootlin
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=RZljqt7Y
+Received: from killaraus.ideasonboard.com (p773008-ipoe.ipoe.ocn.ne.jp [153.242.130.7])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 2D7E94B0;
+	Mon, 30 Nov 2026 14:54:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796046892;
+	bh=/aH/VAgvwYhNk6GT9Dj01Lfsly7nMoPIswgoPh+wI88=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=RZljqt7Y/g4fQiRK/p0QiCAwNLcrBrf3h9cLQhgeagFYWi5RmDdrLrs7N1delaNLM
+	 kRMVZXug155c0Wes49YAxpUNsvc0NxzT0NsFUHFD4DvYCX5BtUsKsPKZs0I+Pw2uZE
+	 CpRUYY7Hv4Ka1NP+AMBXLI6wHurgslaAuqy+0jAs=
+Date: Mon, 30 Nov 2026 22:57:24 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	linux-media@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v5 06/11] media: imx8-isi: Add RAW14 output format support
+Message-ID: <20261130135724.GB57763@killaraus.ideasonboard.com>
+References: <20261116-isi_imx952-v5-0-46de1d24efd4@oss.nxp.com>
+ <20261116-isi_imx952-v5-6-46de1d24efd4@oss.nxp.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,51 +69,108 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261116-isi_imx952-v5-6-46de1d24efd4@oss.nxp.com>
 
-Hi Andy,
+Hi Zhou,
 
-On Mon, 30 Nov 2026 13:26:54 +0100
-Andi Shyti <andi.shyti@kernel.org> wrote:
-
-> Hi Herve,
+On Mon, Nov 16, 2026 at 11:28:24AM +0800, Guoniu Zhou wrote:
+> From i.MX8ULP onwards, the ISI added RAW14 output format. Add its
+> register definition and use it for all 14-bit RAW formats in the format
+> table instead of RAW16.
 > 
-> ...
+> Include RAW14 in isi_out_raw_shifted() so the RAW16 workaround covers
+> it on platforms that lack LSB-aligned RAW output.
 > 
-> > @@ -824,6 +824,7 @@ int i2c_atr_add_adapter(struct i2c_atr *atr, struct i2c_atr_adap_desc *desc)
-> >  	chan->adap.algo = &atr->algo;
-> >  	chan->adap.algo_data = chan;
-> >  	chan->adap.dev.parent = desc->parent;
-> > +	chan->adap.physdev = desc->parent;  
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+> ---
+> Changes in v4:
+> - New patch
+> ---
+>  drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h  |  5 ++++-
+>  drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c | 10 +++++-----
+>  2 files changed, 9 insertions(+), 6 deletions(-)
 > 
-> Can we drop this patch? dev.parent already points to
-> desc->parent, and patch 2 uses it when physdev is NULL.
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+> index 0f3ada30e71e..5f66b7c9cd1c 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+> @@ -89,6 +89,8 @@
+>  #define CHNL_IMG_CTRL_FORMAT_YUV420_3P10P			0x3a
+>  #define CHNL_IMG_CTRL_FORMAT_YUV420_2P12			0x3d
+>  #define CHNL_IMG_CTRL_FORMAT_YUV420_3P12			0x3e
+> +#define CHNL_IMG_CTRL_FORMAT_RAW14				0x41	/* i.MX{8ULP,91,93,95} */
 
-Yes, we can drop the patch. I though it was clearer to set the value even if
-it matches the default value.
+This patch can be squashed with 05/11, adding this macro doesn't call
+for making it a separate patch.
 
-Do you expect an new series iteration with the patch dropped or do you plan
-to handle it on your side by just skipping the patch?
-
-Best regards,
-Hervé
-
-> 
-> Thanks,
-> Andi
-> 
-> >  	chan->adap.retries = parent->retries;
-> >  	chan->adap.timeout = parent->timeout;
-> >  	chan->adap.quirks = parent->quirks;
-> > -- 
-> > 2.56.0
-> >   
-
-
+> +
+>  #define CHNL_IMG_CTRL_GBL_ALPHA_VAL(n)				((n) << 16)
+>  #define CHNL_IMG_CTRL_GBL_ALPHA_VAL_MASK			GENMASK(23, 16)
+>  #define CHNL_IMG_CTRL_GBL_ALPHA_EN				BIT(15)
+> @@ -431,7 +433,8 @@
+>  static inline bool isi_out_raw_shifted(u32 format)
+>  {
+>  	return format == CHNL_IMG_CTRL_FORMAT_RAW10 ||
+> -	       format == CHNL_IMG_CTRL_FORMAT_RAW12;
+> +	       format == CHNL_IMG_CTRL_FORMAT_RAW12 ||
+> +	       format == CHNL_IMG_CTRL_FORMAT_RAW14;
+>  }
+>  
+>  #endif /* __IMX8_ISI_REGS_H__ */
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> index 978a637f539d..ca8fe8782af8 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> @@ -250,7 +250,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+>  		.mbus_code	= MEDIA_BUS_FMT_Y14_1X14,
+>  		.fourcc		= V4L2_PIX_FMT_Y14,
+>  		.type		= MXC_ISI_VIDEO_CAP,
+> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
+> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW14,
+>  		.mem_planes	= 1,
+>  		.color_planes	= 1,
+>  		.depth		= { 16 },
+> @@ -376,7 +376,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+>  		.mbus_code	= MEDIA_BUS_FMT_SBGGR14_1X14,
+>  		.fourcc		= V4L2_PIX_FMT_SBGGR14,
+>  		.type		= MXC_ISI_VIDEO_CAP,
+> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
+> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW14,
+>  		.mem_planes	= 1,
+>  		.color_planes	= 1,
+>  		.depth		= { 16 },
+> @@ -385,7 +385,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+>  		.mbus_code	= MEDIA_BUS_FMT_SGBRG14_1X14,
+>  		.fourcc		= V4L2_PIX_FMT_SGBRG14,
+>  		.type		= MXC_ISI_VIDEO_CAP,
+> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
+> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW14,
+>  		.mem_planes	= 1,
+>  		.color_planes	= 1,
+>  		.depth		= { 16 },
+> @@ -394,7 +394,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+>  		.mbus_code	= MEDIA_BUS_FMT_SGRBG14_1X14,
+>  		.fourcc		= V4L2_PIX_FMT_SGRBG14,
+>  		.type		= MXC_ISI_VIDEO_CAP,
+> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
+> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW14,
+>  		.mem_planes	= 1,
+>  		.color_planes	= 1,
+>  		.depth		= { 16 },
+> @@ -403,7 +403,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+>  		.mbus_code	= MEDIA_BUS_FMT_SRGGB14_1X14,
+>  		.fourcc		= V4L2_PIX_FMT_SRGGB14,
+>  		.type		= MXC_ISI_VIDEO_CAP,
+> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
+> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW14,
+>  		.mem_planes	= 1,
+>  		.color_planes	= 1,
+>  		.depth		= { 16 },
 
 -- 
-Hervé Codina, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Regards,
+
+Laurent Pinchart
