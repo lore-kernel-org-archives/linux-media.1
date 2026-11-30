@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796043807;
-	b=uSHuE+WL8O9Y8cILlhI9vsEhyyrp8fbJvmjmSWWce7PtpgHgcScWnp4FyAFJEeGRvD8n
-	 bxYhjySRe027H03aAw5vDogBDB6QYNoRdLQwQcc7Sgua/+ACzfZksOA7x/zHfjhsO4yQp
-	 5lopiz4XWVBFLIQjf6DfMEXuwVBeGpVnIzoRKcwasHCTdaAcM1SV3Ly+/QnCN+F6Zc7JS
-	 my9UcQqwEHYNxIepY8oi9j94jiM5S5s20K7E+BMJt7to5yup+sS8dLI7Fq4vboMFwol9/
-	 w07ghLnPNvfoabnabmJDY/+GyMVXD44grUp4mn4zYK0PpMWPS5xsSb55vtDx5yoaa0Q==
+	t=1796043808;
+	b=Z4KscqNn2CAoelI6SsAXOBSZ5zdnFC45QVBksRAMyRi546eiAUZa3NpD/fzMLs3lZ0NC
+	 enmQrj5W4wd2Ert6wl9JPIvMtscavhJ0BxK9cY5qUROkifQk8inq1T29KAkQHX9RZnel1
+	 t2WKTOgG2uRZZUkTE9l3QwWeMPp0UoG0P5ntRRBCEqFQ/Vkq4bUFAbFwvQkNrXYJs35bL
+	 aH/SUyh5R57/c0iHIIbaaLpuGnyZtbsqIicMdOW+rN/4GO8B6tEpJH25v+kSHQ15iWqIz
+	 sZGGphES47y/NnEfT8iHFcR1Y2dKqmkvgB1yIS9P6jGOiTJRBCXJh2uTYFUGdB4H2cw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043807;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043808;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kqRyP/AmS/DZguIgIcq/9mRQ4+XsnuUgEuIE90/195g=;
-	b=Xx+ZXUpmf/lXHKIoy8IqWRbjwdEvVrv8LerfR8C7zxh0etcx5DCZUNSMuxra5M23hyqW
-	 wYDEFONeZ4IfknAKRAviPZrUATdt2o+Pjba/KPHi5GTtaC6uHCUk1SJeBBauAdaE0UKq7
-	 mzWyMaULOwnPnCN2JiAqCuiHvd7gh0r0fQ8u0S/z52fJz2qUwJew47fguQ5ZtydsRauJi
-	 DIO00ET1fFg6VHXBPlq8sOEk7u6gJk0/nw/FwRDkjLNwf6PzOUJOuh93C3m536eV7y9+J
-	 nwSShu5imFm+nfhYInZBmHicHLhTci+V25F9gumL9W79th2VKly3z4qQX4rhpyI4lbQ==
+	bh=yfLp5jtG8eJuN/jGPtCp6QbLF8t/r5Vbz6TnndtyXIU=;
+	b=DiE7S2PY+20vzarv4wsif8Fwzwrw8IfHMwje8vgvNudRBkb3bOmghNICLwsL6qStr69F
+	 9a3OsiiJOoPomWn6MGA/QKEM/eVVgDij7MAGaNFXteA1FcJsXAN1hTmj+CGvpcrSQEVQP
+	 6LkD5nHbsNz3TJa5XjSaxmSqjgJoQMfbDMSXJkvSbIeszn1YOFielFkB9z9SGYhNWtX8T
+	 njthiLbbN2KXNu0RtApV8rbwZctUeAC/moXdiVoSf8Qne5BGX91Wb1mwRokDFoaVEYw8p
+	 Mevo//iUPNBL5bcXCPRu2j12NfHAnfiebVnDigM/aqXIJFCeagIWLwctLAysJ1V81xA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ncosxF1f;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ayAnZ2aH;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B937B606A6B5;
-	Mon, 30 Nov 2026 13:03:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E73660A260A;
+	Mon, 30 Nov 2026 13:03:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ncosxF1f
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ayAnZ2aH
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796043807;
-	b=g8E+Jm7B8TA0JBT8uSW0qM9m/JkSPrJMTT6NTKjlYidTUcnFqr/6CV7ENO3GAnTAg0lt
-	 S3V89Smm9mywv9croXIv7Q/9T7uoQ6FJiHRFJJLrMxrkRkd0X7nEAI9HswXO6o31iapZi
-	 uuZ54xM/3Q7cRHo77LU3G6wgNC3+b4iHQKF/gmvq5A+bkoL+PtZk/1z5rMjE0d+OTpLrA
-	 i0QiaxgJVqXd8zIR+V3Tt7BEcL5dNB9J4E7W1yPF45uN5RHITo5XKZ4O+xOqgOSkBWW4h
-	 hf0YMQB4kO6SCsKgAowNrTpCbYCNVD4g87Nf0oa7Gq0d0dNdzXtENVLSEGCkRRyBaSw==
+	t=1796043808;
+	b=AXd3QZ5BjJlXnWbV2NEmgzyRo/reVSH6GQMaK9MVp5rAc6K/U3i95WiGvxakRXMQg2Ic
+	 DgTS7MCd2LedRn7FoK+qbQzSS4N62uO8YEcvtG02reGshSqKFCJV8117C2YhP2/hqrKFj
+	 MDlpWP1JJhpOfHcmOus3v5EFF/ZgZbJpedVBjaNYFIPNdpkkc2LeXu++MfTCEBJ58ARJx
+	 iQ1fsSnd7rb5IK9o9nBn3qnHJ+TujK1bZRAzjd30X4JLJN1FaK9yxxte/ghKS/qyROsX9
+	 Ky+FCfR+fIbL2Ga2cRK6YUbcscbqugfvYgzU8MXxkZry5SfHOM5y5/qTC1s8Pf20teA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796043807;
+	c=relaxed/relaxed; t=1796043808;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kqRyP/AmS/DZguIgIcq/9mRQ4+XsnuUgEuIE90/195g=;
-	b=VmfA+iMZoOR7TPDELNG3qGKQKGVyAGWMuWaeK15Ti36R4DBbVtIPjLxFF3DkjqBDRYpd
-	 jlvl+gTkJlV4XUdfdlWZwWV2jwe9sSuGQqPAE2WiRmk2b86SdbNwdm7Fvp+CWgx8TGy01
-	 5wqagUrn/CS0nNr2Df0MRJAEg2txQP8yaJfzdxk8mJiqVbSuAMN8Nv4dmqYu/O99yTmS8
-	 ZvXLyBjZsvKrYZrOxyBONiUiMdWMwSQpZq0s6/lGdp71YhyL98Qzn2ea6T8o0NZ1cemGn
-	 dOPyRlS5H5RZu58yvw8g7v0QQr9lCDO4NtGuG9KnIA9TNAgyGy9CBR5CvQa2Fi66cTQ==
+	bh=yfLp5jtG8eJuN/jGPtCp6QbLF8t/r5Vbz6TnndtyXIU=;
+	b=zUDbgW2Z7LRED7evqcCixRk1BwlN233MJCPXWkIzQ78P6nJ+VzS+5wFIQdJJEbcm/e6u
+	 YxoTsM3Zdv+/0SHLBf6mEdzUYRW9wefdwWUnSJCXqKksnyj1ptpgNWJUgzaktyiu5deiM
+	 eJRAzW+TH72+mrJNq256h/1J58nqPHsF7DdrrNoqWnkxtHn763kyxciEh+M5NsuHHmEw/
+	 xGcVWquPlLqftdO7zHayqUGofks6g3Gj5T0/1mNwwvwU8KznC4aBZMNJe1NQM6qgXubXu
+	 jd0PEHNhSC6AaPm+GPWpfMb2THU+r7u1IOnTw69b+8LYBVhEdQZEIaigTo1+fsFZPtw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 48DF21F00923;
+	by smtp.kernel.org (Postfix) with ESMTPS id 460941F00919;
 	Mon, 30 Nov 2026 13:03:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796043807;
-	bh=kqRyP/AmS/DZguIgIcq/9mRQ4+XsnuUgEuIE90/195g=;
+	s=k20260515; t=1796043808;
+	bh=yfLp5jtG8eJuN/jGPtCp6QbLF8t/r5Vbz6TnndtyXIU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ncosxF1f7q7oPmTL/HvTenNBAQJ1AbMOFX2sgl5PSaeSWsEidqpBDyH4W6cdRfnkH
-	 xcGNKdLtsbcMsw1e2+XI9dUiWu78SrMoX9IEiW8nJyLi7kD20qXrJO/HKJkd8p3/c2
-	 vX4bo22LJ4YKxRJHJykuVgZyaCuupV0NMqXTRXASlIae/SDnTN/kySuNVKh7hsmcRP
-	 q5OVoZv/CHB0ZNWQjT8lHI0JNbf/lB4u3oyQFzwxeXxTOJKaRju5TIvxabqmbZN2mZ
-	 iuq/bVNnohv8uXZgTBkXOgS4v+nUtCroDoC/7jTGBczPDfgRoHiAU5ISNGH44mXJaA
-	 4OWLANuAA4mmw==
+	b=ayAnZ2aHCW6o9/0c0XSf9hibIinebBntJza5S+Ilgm7ck7P/F6O+FdLkUzssRSMuY
+	 r/SXVhWNlwqrDD/ZzKJ/7555tyUPhmFS/4TEC32Px8pZ5SYqP5xOIHW39N/tBD189J
+	 Zy6UuHJe2Nl4uj8gPDeuJ2h1XmOkMarbcwT6aJIiDzuhF6lhEJh0gFG2d64uSltVLe
+	 +Vb1+0LdnssLJZ4D3whkzprpSQzZr99v+PPj/d9WqvtvKNWAfO+9DmzRgTYwO9UZ7D
+	 tXtWVEjvVNiAaG47sFuSVHP2cT83QhxsdCtaEBqcdofzPrA9QB419gy5IDI02RQsQE
+	 k4Zf4JAiyLcUQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B115E4E893;
+	by lkml.kernel.org (Postfix) with ESMTP id 8EB3A4E88F;
 	Mon, 30 Nov 2026 13:03:07 +0000 (UTC)
 From: Shigeaki Asai via B4 Relay <devnull+y-asai.0816.docomonet.jp@kernel.org>
-Date: Mon, 30 Nov 2026 22:02:37 +0900
-Subject: [PATCH 6/7] media: s5p-mfc: allow subscribing to control events
+Date: Mon, 30 Nov 2026 22:02:36 +0900
+Subject: [PATCH 5/7] media: s5p-mfc: support VIDIOC_TRY_DECODER_CMD
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-s5p-mfc-seek-v1-6-6787e278c1d1@docomonet.jp>
+Message-Id: <20261130-s5p-mfc-seek-v1-5-6787e278c1d1@docomonet.jp>
 References: <20261130-s5p-mfc-seek-v1-0-6787e278c1d1@docomonet.jp>
 In-Reply-To: <20261130-s5p-mfc-seek-v1-0-6787e278c1d1@docomonet.jp>
 To: Marek Szyprowski <m.szyprowski@samsung.com>, 
@@ -94,11 +94,11 @@ To: Marek Szyprowski <m.szyprowski@samsung.com>,
 Cc: linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Shigeaki Asai <y-asai.0816@docomonet.jp>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796043786; l=2777;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796043786; l=2256;
  i=y-asai.0816@docomonet.jp; s=20261004; h=from:subject:message-id;
- bh=RC+cS2cTY8rL1uY5/fx0QAFsFCV3EPdEC0gbRC8YdMo=;
- b=emxRjAhn66AD5YGmblecrKaptVOFn9C/0B0qdYYvmpN1utdv3B1JoX2tqdAeC+QB9pDJ7uxjv
- omFfq3LaH3HCD3xnUjSCFCfrlmyMVKLvuvFdnwZuiqghmbTjBBJphdf
+ bh=CyodjPxFG3bPsJgwbSP9HlEjayq1l1ZxQsvja3z2Qz8=;
+ b=vmvqdX8OhmnnecTagE10WINV1EuYUOBOMkfAtcqjkQA1gMDrIIOrJaWrJhgeNp8wltKPgmaXZ
+ RpwkRsYuhyAAw6zN8fbpx0RGtWgQ4oZzct6HhWQB7t5aEbWk4k7ih1Q
 X-Developer-Key: i=y-asai.0816@docomonet.jp; a=ed25519;
  pk=jkd95ViSn8i/X3oPMHYG1A8mae8IOwOKGE64kzLqC5c=
 X-Endpoint-Received: by B4 Relay for y-asai.0816@docomonet.jp/20261004 with
@@ -109,28 +109,18 @@ Content-Transfer-Encoding: 7bit
 
 From: Shigeaki Asai <y-asai.0816@docomonet.jp>
 
-The decoder has controls, but vidioc_subscribe_event() only accepts
-V4L2_EVENT_EOS and V4L2_EVENT_SOURCE_CHANGE, so subscribing to control
-events fails with -EINVAL. v4l2-compliance reports:
+The stateful decoder interface lets clients check a decoder command
+with VIDIOC_TRY_DECODER_CMD, but the driver only implements
+VIDIOC_DECODER_CMD, so v4l2-compliance reports:
 
-  fail: v4l2-test-controls.cpp(1128): subscribe event for control 'User Controls' failed
-  test VIDIOC_(UN)SUBSCRIBE_EVENT/DQEVENT: FAIL
-  fail: v4l2-test-time32-64.cpp(141): doioctl(node, VIDIOC_SUBSCRIBE_EVENT, &sub)
-  test TIME32/64: FAIL
+  fail: v4l2-test-codecs.cpp(119): ret == ENOTTY
+  test VIDIOC_(TRY_)DECODER_CMD: FAIL
 
-Handle V4L2_EVENT_CTRL with v4l2_ctrl_subscribe_event(). The file
-handle already points to the control handler of the context.
-
-Control events are removed in v4l2_fh_exit(), which looks up the
-controls in the handler, so free the control handler after
-v4l2_fh_exit() in s5p_mfc_release(). Otherwise closing the device after
-subscribing to a control event uses the freed handler:
-
-  WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xba8/0x1088
-  DEBUG_LOCKS_WARN_ON(lock->magic != lock)
-   v4l2_ctrl_find [videodev] from v4l2_ctrl_del_event+0x1c/0x78 [videodev]
-   ...
-   v4l2_fh_exit [videodev] from s5p_mfc_release+0xfc/0x25c [s5p_mfc]
+Add a try_decoder_cmd handler that accepts V4L2_DEC_CMD_STOP and
+V4L2_DEC_CMD_START and clears the fields the driver does not support,
+like v4l2_m2m_ioctl_try_decoder_cmd() does for mem2mem drivers. The
+driver does not use the mem2mem framework, so that helper cannot be
+used directly.
 
 Tested on an ODROID-XU4 (Exynos5422) with Kodi/FFmpeg and
 v4l2-compliance 1.32.0 on a 7.3.4 kernel (LibreELEC).
@@ -140,40 +130,46 @@ of Claude (AI).
 
 Signed-off-by: Shigeaki Asai <y-asai.0816@docomonet.jp>
 ---
- drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c     | 2 +-
- drivers/media/platform/samsung/s5p-mfc/s5p_mfc_dec.c | 2 ++
- 2 files changed, 3 insertions(+), 1 deletion(-)
+ drivers/media/platform/samsung/s5p-mfc/s5p_mfc_dec.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c b/drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c
-index ea0fbf970340..0450c762e5ac 100644
---- a/drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c
-+++ b/drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c
-@@ -1018,11 +1018,11 @@ static int s5p_mfc_release(struct file *file)
- 	}
- 	if (dev)
- 		dev->ctx[ctx->num] = NULL;
--	s5p_mfc_dec_ctrls_delete(ctx);
- 	v4l2_fh_del(&ctx->fh, file);
- 	/* vdev is gone if dev is null */
- 	if (dev)
- 		v4l2_fh_exit(&ctx->fh);
-+	s5p_mfc_dec_ctrls_delete(ctx);
- 	kfree(ctx);
- 	mfc_debug_leave();
- 	if (dev)
 diff --git a/drivers/media/platform/samsung/s5p-mfc/s5p_mfc_dec.c b/drivers/media/platform/samsung/s5p-mfc/s5p_mfc_dec.c
-index 99df8f5e36c8..6b52617254d9 100644
+index 281bb733ffa8..99df8f5e36c8 100644
 --- a/drivers/media/platform/samsung/s5p-mfc/s5p_mfc_dec.c
 +++ b/drivers/media/platform/samsung/s5p-mfc/s5p_mfc_dec.c
-@@ -939,6 +939,8 @@ static int vidioc_subscribe_event(struct v4l2_fh *fh,
- 		return v4l2_event_subscribe(fh, sub, 2, NULL);
- 	case V4L2_EVENT_SOURCE_CHANGE:
- 		return v4l2_src_change_event_subscribe(fh, sub);
-+	case V4L2_EVENT_CTRL:
-+		return v4l2_ctrl_subscribe_event(fh, sub);
- 	default:
- 		return -EINVAL;
- 	}
+@@ -853,6 +853,24 @@ static int vidioc_g_selection(struct file *file, void *priv,
+ 	return 0;
+ }
+ 
++static int vidioc_try_decoder_cmd(struct file *file, void *priv,
++				  struct v4l2_decoder_cmd *cmd)
++{
++	switch (cmd->cmd) {
++	case V4L2_DEC_CMD_STOP:
++		cmd->stop.pts = 0;
++		break;
++	case V4L2_DEC_CMD_START:
++		cmd->start.speed = 0;
++		cmd->start.format = V4L2_DEC_START_FMT_NONE;
++		break;
++	default:
++		return -EINVAL;
++	}
++	cmd->flags = 0;
++	return 0;
++}
++
+ static int vidioc_decoder_cmd(struct file *file, void *priv,
+ 			      struct v4l2_decoder_cmd *cmd)
+ {
+@@ -946,6 +964,7 @@ static const struct v4l2_ioctl_ops s5p_mfc_dec_ioctl_ops = {
+ 	.vidioc_streamon = vidioc_streamon,
+ 	.vidioc_streamoff = vidioc_streamoff,
+ 	.vidioc_g_selection = vidioc_g_selection,
++	.vidioc_try_decoder_cmd = vidioc_try_decoder_cmd,
+ 	.vidioc_decoder_cmd = vidioc_decoder_cmd,
+ 	.vidioc_subscribe_event = vidioc_subscribe_event,
+ 	.vidioc_unsubscribe_event = v4l2_event_unsubscribe,
 
 -- 
 2.43.0
