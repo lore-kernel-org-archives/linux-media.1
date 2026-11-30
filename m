@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796078389;
-	b=Ceyzybj5ANdysSEWiw2H8eedCHmup2Ceh6cl7KWGeWA6ddge5R8lGnGSCOYmdprf7oAZ
-	 M5LbrAd4GgCCW3hFN5oKvWO9GbVf2Ztv/YJKhS5AM4mO0Yerau7tzGt7JGJCOXBWTgBs0
-	 j/wYxfVaH8p8REYbOLOYmlq5qHQlfaZtnp2VnDj0oZgDwM7bjqRgAZmtUb5iT7EjveP/u
-	 xaLH/NrkPocLO+ikJtPFZfhwz5zbYZ2kBs+3NUIySCEo8/1OLCfX1KPeHyOtnGH2LhJAY
-	 LBQwQsknwwybjhAviiL0tbtTsmz0+B4tQbpL7thBg1aX1El4b84+rerHloDvv2j6HdQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796078389;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Organization:Content-Type:
-	 User-Agent:MIME-Version;
-	bh=SNarSp/q/hSF4SsvWBLqRzvTp/APUOt5jl7u3PkeQBs=;
-	b=bbj4mjTjvX37I5ksF5FvS6BUyNsWlo1eYvNnVOW4zBB3EyNP20rHaiMbiw33B6RyiWuT
-	 4NS3Lw/9l/FVAffivNfclVO+QKr/UzckJBbCfT6S+8RvcBdwm2QleMuuPRoH/xYuuzbeU
-	 PU+p1F52bpft2Uz09UCcNh9m0khgg8FQrj+OrfTvEJ6HBXanwuKMHSioSc3ljeKcRHT7o
-	 E4XAXQxdbNdpFHPVKOU0jAbaHcBkpCQS8Pf2aeEdt8sbso4dLH1ZvRJvRZoFGAZpxKJQO
-	 bH+D8CfBPxGccZrVSqfljNgE/LpBein6v7x1qOTqvj1VBnMXVY/1WvyzTYtFqsn0lWQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=clfUv6gM;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796079349;
+	b=r/YHO6PQGju880PQJixf2Ai+Bu96uLkdj3J5wmxB7A4jCCywxn59ovJdCuBGypgO/StN
+	 MkoY/dciwS+bCSXJbtMc/hy2mmvcvG2XoSH2DfW3umicNOL6frBnU7GhOHDd+3GzURkuN
+	 hZZoH10g580kf48nQuVRcvS1JFfoCNPL0P/M8eZkKbXi5A38GhV55/hLlH6QTUzSWdB0C
+	 ntrjuvlBa7rEHa7Mz+CvI+J32YLpk6RXq4nL7WnRyzdZqMnzKtvERmXXrj1nEwgw+Gg9Z
+	 iapy2zzSxbPUoBEyAurqh8qsFytFTWitwFYswssVgwNUciMUYe/16vegkbUZmuoO1pA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079349;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=7hgieZZTvIbhAPS7TI+g1xTIOLUFpWBYl88nEweLiHM=;
+	b=V42COAeiBH8u2Sjb64kSyxOj3Gq/HwbFpetDe7HBEQD8y8446Hq4SRhtOf13744AbJU6
+	 7To6YxJI5QR5icXhMd+e5O+flVHvXngZ1JYmiM9xR2LOpWnBrWLVTRf5OfHqmv46Pth1/
+	 i//l46w2bc8XyfsYv+aP+xX9z6mkQkxA0tevO+pKoGOTm8xrdDC8WFLm8Ovk0aKESBTa7
+	 KNjJJG4BaPB2Z75uCpDkMwksYAz/TwQ6ng1y444GYThJw35AH0Yjfcv8SnMiw0FRkl1f4
+	 k2ekY6jAsOtaitvcLtrydRnCQhu8tLrSbY/+TOTEjcbOV1htOD4i7q0d7cLZ+quNmRg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRsZS3Yd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE947606A31A
+	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 22:55:49 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRsZS3Yd
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796079348;
+	b=ofCUiskCr0MhnG/xRx8UEi+/Ewrmm9PLX3LfIcJKmJRwVW6UbmBaIGsEv/a6/9uefCaB
+	 v6HcWypc3XWkCLfTspadqBQT3zvTU6eMHnr+ltPiLaPyC8yHBUAuO4ilOO5TQ7Wwo6tqK
+	 ZeKh1crS2+CbMBp7J6a1ncFH+tgglimnTYTvr3RvdQL+YxOfSnEAiP9hmvf99Syhr9bpP
+	 1x6SOuQAYDFxSzXVSOsB9lDET5iy9UnVaAPMW1FvaxZ+PtiqSQQPcqdjOO+UUJu0d2Gg0
+	 QnqJn7pDCCRixidGdJ6PpTMnBFiM6LOaz8hoW+Ud5LwpAyws/1mq7l+S3EYGr5SBZBQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796079348;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=7hgieZZTvIbhAPS7TI+g1xTIOLUFpWBYl88nEweLiHM=;
+	b=ku/MYpj7c5KSUVUcEoh/dwkJtSue2Uip+8+l2Y2avi4IHLpg4jffXJ2fCx0dAT0RLuSS
+	 YHXllvyN8MxgJtURwPPBw2OMQ1UCu6OQP900W7JFkVVnVkQC/79aKQjxWLCy5jg4m9rP4
+	 ILquMHxvPZmFXAz1wDyEreX5ZglJ0WubaXc3UTPU/0+HuhVaR554S1iQlVsNtjparFec0
+	 uk4FV91Mz8w8sIpQUO5hIO5WJbP2+jKgjqhW+zXi5qJndZ7ZeysDqeejp+AgwOPZxRK/W
+	 YOqdKiYKU9GiGF43tw4nz0bjlWCL+gAl0IKJU/POLhGpubsBl9LcmdOLKunrntuu9Gg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2339606A31A;
-	Mon, 30 Nov 2026 22:39:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2339606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=clfUv6gM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796078387;
-	bh=PnNiO1d1CeGqAEpMm62zk9l1Jde5qUct+VsHTukxzHo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=clfUv6gMJYQ3+x/7/wgYZkBZI+30eHAxoAxGiWL9geT4F27Buuz62SY7jkOK8h5Y1
-	 7T9zkMD335qd0rFXfA6vc/9oEimHy1Q2N+Y+fOMTiZ/LSjUjXhk4CcsDvIKjAeJnoQ
-	 SEB1xMXh3dtXet6vbG+B/CrsZBWjbdKCXQOAqH1n6GGyVx64fcQKpJCJIjjJ4u+DEr
-	 pNzK4SjXmEd6aRfB/DMuZEwqz3vLXSNobXDY9jtEvzhr33o9r7Zb0rbvWJQjWkOqhq
-	 mNHB2e7siherxpsUi+YFtGZiAaE1j/LgVngjiXMAEYCy6ZsBpADbbWLWh3TuJU9Flz
-	 LIK6xC+nCQrXg==
-Received: from [100.64.0.214] (unknown [100.64.0.214])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 781EA17E0048;
-	Mon, 30 Nov 2026 23:39:45 +0100 (CET)
-Message-ID: <5b0d87ab643bbff722b6dc4e02eca92479c4fecd.camel@collabora.com>
-Subject: Re: [PATCH v3 1/5] media: verisilicon: Size the VP8 segment map for
- the largest frame
-From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: aiyengar1990@gmail.com, Benjamin Gaignard
- <benjamin.gaignard@collabora.com>,  Philipp Zabel <p.zabel@pengutronix.de>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Andrzej Pietrasiewicz	
- <andrzej.p@collabora.com>, Hans Verkuil <hverkuil@kernel.org>, Jernej
- Skrabec	 <jernej.skrabec@gmail.com>, Ezequiel Garcia
- <ezequiel@vanguardiasur.com.ar>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Mon, 30 Nov 2026 17:39:43 -0500
-In-Reply-To: <20261130-hantro-fixes-v3-1-5324f239c22e@gmail.com>
-References: <20261130-hantro-fixes-v3-0-5324f239c22e@gmail.com>
-	 <20261130-hantro-fixes-v3-1-5324f239c22e@gmail.com>
-Autocrypt: addr=nicolas.dufresne@collabora.com; prefer-encrypt=mutual;
- keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
- /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
- cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
- CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
- abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
- nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
- AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
- smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
- AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
- iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
- ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
- bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
-Organization: Collabora Canada
-Content-Type: multipart/signed; micalg="pgp-sha512";
-	protocol="application/pgp-signature"; boundary="=-11SgrO/uNkaZLNbqCpGB"
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	by smtp.kernel.org (Postfix) with ESMTPS id 3C7821F008A0;
+	Mon, 30 Nov 2026 22:55:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796079348;
+	bh=7hgieZZTvIbhAPS7TI+g1xTIOLUFpWBYl88nEweLiHM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=oRsZS3YdEZMUmHyFo5rC8dD8hkkJG67Mo7lVkgJCjolvp95RkReHMspGsKyE4R+y8
+	 8fHqsd4UPglGLB55sAjL8eV0FvCgi7gPloBzbn4QHUW28sKukS6pcmiAqKZPTBbYsF
+	 dyn/Lu/MOnBN75CdrAR3emjg8JRcFhOIFKNjhNDfbpxDZrrV1tGq5bLN/2PXgjWuJM
+	 B2+lcD6/jtvh8jiy1R/seL232phG9JELbGyjKSVVLeibFdHAU0LyXa3qqev0qIEcAq
+	 yPLSAFi4+yYdT4W2z3mF6zGszPGRJpu6Bfw3UDQ/Ki/r9zN1areNXQdzbLI8LiKFET
+	 pPquPz+h1GE3g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B974B4EAAD;
+	Mon, 30 Nov 2026 22:55:40 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Tue, 01 Dec 2026 02:55:38 +0400
+Subject: [PATCH] media: i2c: alvium-csi2: Fix runtime PM put after failed
+ resume
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -92,68 +83,78 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
---=-11SgrO/uNkaZLNbqCpGB
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Le lundi 30 novembre 2026 =C3=A0 21:53 +0000, Arun Iyengar via B4 Relay a =
-=C3=A9crit=C2=A0:
-> From: Arun Iyengar <aiyengar1990@gmail.com>
->=20
-> The segment map is sized at STREAMON, but the CAPTURE format can grow
-> while streaming and overrun it. Size it for the largest frame, as VP9
-> does.
-
-Its shouldn't really grow while streaming, I wonder if some VP9 feature did=
-n't
-leak into VP8 and if we shouldn't simply protect VP8 against that, instead =
-of
-supported something that will break anyway, and just use more memory for no=
- good
-reason.
-
-Nicolas
-
->=20
-> Fixes: bbd267daf4fc ("media: verisilicon: vp9: Allow to change resolution=
- while streaming")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Benjamin Gaignard <benjamin.gaignard@collabora.com>
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-> ---
->  drivers/media/platform/verisilicon/hantro_vp8.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->=20
-> diff --git a/drivers/media/platform/verisilicon/hantro_vp8.c b/drivers/me=
-dia/platform/verisilicon/hantro_vp8.c
-> index 65648c017e76..19a89722bf05 100644
-> --- a/drivers/media/platform/verisilicon/hantro_vp8.c
-> +++ b/drivers/media/platform/verisilicon/hantro_vp8.c
-> @@ -150,8 +150,8 @@ int hantro_vp8_dec_init(struct hantro_ctx *ctx)
->  =09int ret;
-> =20
->  =09/* segment map table size calculation */
-> -=09mb_width =3D DIV_ROUND_UP(ctx->dst_fmt.width, 16);
-> -=09mb_height =3D DIV_ROUND_UP(ctx->dst_fmt.height, 16);
-> +=09mb_width =3D DIV_ROUND_UP(ctx->vpu_src_fmt->frmsize.max_width, 16);
-> +=09mb_height =3D DIV_ROUND_UP(ctx->vpu_src_fmt->frmsize.max_height, 16);
->  =09segment_map_size =3D round_up(DIV_ROUND_UP(mb_width * mb_height, 4), =
-64);
-> =20
->  =09/*
-
---=-11SgrO/uNkaZLNbqCpGB
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-s2p-c05-v1-1-1748d4115378@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDQyNL3WKjAt1kA1NdQ8Mko8S0lMQUIxNjJaDqgqLUtMwKsEnRsRB+cWl
+ SVmpyCUi7Um0tAC/OfTFrAAAA
+X-Change-ID: 20261129-s2p-c05-11b2afdad243
+To: Tommaso Merciai <tomm.merciai@gmail.com>, 
+ Martin Hecht <mhecht73@gmail.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796079339; l=1503;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=GjhbnbuHmoWymt+rxTSlJK6tfWM2ZuHYH3q3QXAD66Y=;
+ b=ruL+2VeZu1egF/p//wnsQYCxqIYRampCRUCuPJ0XeUN84zFGPoC+kRLSHNNuIVYUkfmVGfFfr
+ 2wsKOV7zHEcCc9bRGSfBXRDbMInPOBr04Cg7raYSiyW4AUCN1i9kngo
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
 Content-Transfer-Encoding: 7bit
 
------BEGIN PGP SIGNATURE-----
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaw37LwAKCRDZQZRRKWBy
-9MmcAP9dFQ6Tv87ro6OLJ9ZuT1bjwBgqa3CICMwJOQzg4snm9wEAlZyKMdZUTs1x
-yhk368Eu6ryU3Y2Z/QOyT4k/e64bugo=
-=Off9
------END PGP SIGNATURE-----
+When pm_runtime_resume_and_get() fails in alvium_s_stream(), the code
+jumps to the out label, which calls pm_runtime_put(). The usage count
+was not taken, so it would be dropped once more than it was raised.
 
---=-11SgrO/uNkaZLNbqCpGB--
+The path is not reachable today, because probe never drops its runtime
+PM reference and the resume cannot fail. Fix it so that the error path
+is correct on its own.
+
+Unlock the state and return the error directly in that case.
+
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+---
+Found by checks derived from the spec2patch kernel API specifications,
+with the help of an AI coding assistant (Claude); I reviewed the
+analysis and the fix.
+---
+ drivers/media/i2c/alvium-csi2.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/i2c/alvium-csi2.c b/drivers/media/i2c/alvium-csi2.c
+index 1fc8c5e8c86b..0afa171456ab 100644
+--- a/drivers/media/i2c/alvium-csi2.c
++++ b/drivers/media/i2c/alvium-csi2.c
+@@ -1819,8 +1819,10 @@ static int alvium_s_stream(struct v4l2_subdev *sd, int enable)
+ 
+ 	if (enable) {
+ 		ret = pm_runtime_resume_and_get(&client->dev);
+-		if (ret < 0)
+-			goto out;
++		if (ret < 0) {
++			v4l2_subdev_unlock_state(state);
++			return ret;
++		}
+ 
+ 		ret = __v4l2_ctrl_handler_setup(&alvium->ctrls.handler);
+ 		if (ret)
+
+---
+base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+change-id: 20261129-s2p-c05-11b2afdad243
+
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+
+
