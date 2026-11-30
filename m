@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046173;
-	b=KmvvG19UcCIfxXwQTIjXZM0xqIbThFoFNX8yHa+lIkC3rJhH/ZGcPvt1Ls0izVRMahjT
-	 Mo2BYInvuhyxgswRreyf3MrmP2GkJfkNTnSdN9MZDjhvxxlmjsTlKgNgUEh2oEl8bA5of
-	 qGGlhAnFUJNlw/cpRpWB6+W4cTuzBJsYYpwhoQ0lmQ+HtSUjve9qe3IWaf1b0Sh6+9ww1
-	 YRbiSHYCU4HvsClH0TRQDU8P3Lr7mHoUJtFK8l0oEORxYutkt1ndwkyuikxQ0mClwUWLC
-	 B7CJ5Db0ZFcjVzuoaFNUT1cB1oecrd0g7Pxj9OpmBTVBpQ6BNQISY++xnKzGFa8bFXg==
+	t=1796046207;
+	b=Fa0qmT3iAfk1elERfptNhdpYLWhUjBIWpgTvgscdektR53zM9XR0pxNJsYCcELM6yeDd
+	 AQDGjl7AiDa7aDbNi1hgVVqUvdsYSDcEzTaZYuD86kNADrUZOJjZbt3u9mNJ4MYdCiEGx
+	 2vtc2Mtzt+UzgKR/q5oIXNm80R5P486LTYs6ao7nvucRixxOSLRkg5k4aU8uY+17O87kl
+	 kEjRjUP23EHk4ifLvgscK8XQ7WtZ6zj5kLgoyMBgIn+mNYtdpXBssdtHJ7HYB6ioMRhkZ
+	 qzbFFvMCUyXH74PJ4Dm3RgqjvQHpLaWx2iX6n0+bNI0cn6bcpG6sSi8ldBs3n4DoKwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046173;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046207;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=W83f0EbA62DVIAIATZM8x8sOrHGQ468xEXJjss+D4Y8=;
-	b=AATetmGZHcjZYAxABq6RceuoJI/5Pz5zsraDIrd1cAGsQYdQtPTigJNv/gswmGfId0+r
-	 kqw4qjo7AljOfgxADIaUvQg3yyBIrlw7cZSRWgIsHHSmzWYWr2D1me3pABgjKDqqIdMdA
-	 GLEjgTBHQfm3loCC1E7yDiKYwEoh8cTevPjMpGlHetiSVVmIe7DRGDugh/lBpL3atfRzH
-	 orXfTUFXxaHSmBl9zgL3sec/u2e+yUg3lFEfOlGmIV3CUWgGcOZBvBcypbClFyiDZT/h2
-	 zyhpV3Kvmb9RwZE220cQHUn6TDm042Gn57YoSA5l8v4LCeLzN899llC4NNnb9Qu4olQ==
+	 Message-Id:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=uaRn2S0/CkDOOcddAaYc3dh1lz6XWLhU+07sIWilpR0=;
+	b=sTARMhLxTBaLFUsPSamLcsKOqdbDAFLL86oSXEb2XVSDWISh3r7oKpLsUFzdGotAP4G+
+	 bFB5aowAW4aDkZ/seAKpI8p1PieKW2ek8iqMUA/wlcf4aXD9meb6ynkutIqQx1efOeRUx
+	 ZeTiz6FQzWnWqLf9yOMYw0P3LAG8EOpeNT5QW7fyskNgg36uxA2RGlOy91LWEE9Mo3anx
+	 foDrGfRualMHIbXB8pqmPNwATSZRRwwFP9bbmesOoS6EeAz9XGd8BLzT39Q81ez3YjX3j
+	 uUo8E36qB3GT4+n9gz/LeXhnjBumfd/QGdx9NuvLFKjYCwb9FeZeawBxQgRUyWZH2Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=C5NGfeqP;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D863606A33C;
-	Mon, 30 Nov 2026 13:42:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D863606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=C5NGfeqP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=W8
-	3f0EbA62DVIAIATZM8x8sOrHGQ468xEXJjss+D4Y8=; b=C5NGfeqPUrK9kRcXRD
-	Ilpn9MXO9nxf/qcZDxDTuKeR2KHwqKJphKoStbecK5//gM/nOCdP/G8kZp44ved5
-	+OoCRPxI7uIKosl7SS9B/OHHkz2ZIokAU4IXq5DhoeR5r8ju+vASdtCYAsgiVAYI
-	JRaHHwq+lbvCQ01jBckkwC6rc=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgDnvTxEfQ1rh8e2JA--.46592S2;
-	Mon, 30 Nov 2026 21:42:28 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Hans Verkuil <hverkuil@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] media: tw68: guard empty active list and serialize stop_streaming
-Date: Mon, 30 Nov 2026 21:42:28 +0800
-Message-ID: <20261130134228.1412109-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 75C1F606A327
+	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 13:43:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75C1F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=uaRn2S0/CkDOOcddAaYc3dh1lz6XWLhU+07sIWilpR0=; b=64NH2k4Vk2Thm
+	TSLO/b38bVfJCxveMvY/UgTsVOmcQSsdf1NedPDB+eI0twGJCv9ZzJnOyA/5h2Z4
+	D+NM6kWD320F0bO6GfjLlkoKWLS6+zZH9k1KnejvWQB16h7CLYf3x1p6tSWt4BVF
+	xkVGnFgDoYF6i8SsEfCfA9kyijD/0c=
+Received: from LAPTOP-FRMFRHCN.localdomain (unknown [240e:454:8410:45b8:6483:1778:838b:6eb1])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkCGjgFmfQ1rN_FoAg--.45043S2;
+	Mon, 30 Nov 2026 21:43:04 +0800 (CST)
+From: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+To: mchehab@kernel.org
+Cc: hverkuil@kernel.org,
+	linux-media@vger.kernel.org,
+	syzbot+09b54b89ef0ae7af3c2b@syzkaller.appspotmail.com,
+	25031212117@stu.xidian.edu.cn,
+	byu@xidian.edu.cn
+Subject: [PATCH] media: v4l2-tpg: check bounds for SAV/EAV markers
+Date: Mon, 30 Nov 2026 21:42:59 +0800
+Message-Id: <20261130134259.3057600-1-26031212468@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -61,113 +58,118 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgDnvTxEfQ1rh8e2JA--.46592S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAryDGw43AFW8tF4fuFy8Xwb_yoWrXrykpa
-	95tFy5C3yxJF4rua1UZw43GF4Yvw1rWFW7urWrCwn3ZF4UtF48WFWav347Jry8GrW29r4D
-	Wr45XrZ7Wr4DuF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jAl19UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gWO3msNfUXHfwAA3d
+X-CM-TRANSID:BbQMCkCGjgFmfQ1rN_FoAg--.45043S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxCrykWF4ftw17KrWkXF1UKFg_yoW5ZrWrp3
+	Z093ZFkF98tF12va1jgr48Xryqy3Z3GFyUJrW7Gw1fuw15Jw4Iva90kr1j9FWYyF1rAFWa
+	y3WDAr429F4fu37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9j14x267AKxVWUJVW8JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
+	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
+	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr
+	0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8v
+	x2IErcIFxwCY1x0262kKe7AKxVWUAVWUtwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7x
+	kEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E
+	67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCw
+	CI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1x
+	MIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvf
+	C2KfnxnUUI43ZEXa7VUjJ3vUUUUUU==
+X-CM-SenderInfo: yswqjiasrskluy6v33wo0lvxldqovvfxof0/1tbiAQUNEWsMP9rIAgAAsQ
 
-tw68_irq_video_done() unconditionally calls list_entry(dev->active.next,
-...) and vb2_buffer_done() on TW68_DMAPI interrupts without checking for
-an empty list, while tw68_stop_streaming() drains dev->active without
-masking video IRQs, calling synchronize_irq(), or holding dev->slock. A
-racing interrupt during STREAMOFF/close therefore operates on a bogus
-struct tw68_buf derived from &dev->active. tw68_resume() has the same
-unconditional container_of() on dev->active.next when no buffer is queued.
+The SAV and EAV insertion paths write a four-byte marker at an offset
+derived from the compose width. On a horizontally subsampled plane, that
+offset can leave fewer than four bytes in the line. For example, a 16-pixel
+chroma line has an img_width of 8 bytes, while the EAV offset can be 5.
+The final marker byte then falls just beyond the line. If that line is at
+the end of the final plane, the write reaches beyond the vmalloc-backed
+buffer.
 
-Use list_first_entry_or_null() in tw68_irq_video_done() and tw68_resume(),
-and mask video IRQs, synchronize_irq(), and lock dev->slock in
-tw68_stop_streaming().
+Check that the complete marker fits within img_width before writing it.
+Skip the marker when fewer than four bytes remain. Apply the same guard to
+SAV and EAV, since both paths perform the same unchecked four-byte write.
 
-Found by LLM-assisted static analysis and runtime-tested in QEMU+KASAN
-(VB2 state warning and corrupted active list before the fix;
-0 findings after).
-
-Fixes: e15d1c12c587 ("[media] tw68: refactor and cleanup the tw68 driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Fixes: 9991deff1ac9 ("[media] vivid-tpg: add helper functions to simplify common calculations")
+Reported-by: syzbot+09b54b89ef0ae7af3c2b@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=09b54b89ef0ae7af3c2b
+Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
 ---
-v1 -> v2: correct Fixes tag to e15d1c12c587 ("[media] tw68: refactor and cleanup the tw68 driver") where the vb2 conversion removed the list_empty() guards and introduced tw68_stop_streaming() (thanks to Sashiko AI review), and add Cc: stable@vger.kernel.org.
+ drivers/media/common/v4l2-tpg/v4l2-tpg-core.c | 48 ++++++++++++++++-----------
+ 1 file changed, 28 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/media/pci/tw68/tw68-core.c b/drivers/media/pci/tw68/tw68-core.c
---- a/drivers/media/pci/tw68/tw68-core.c
-+++ b/drivers/media/pci/tw68/tw68-core.c
-@@ -394,10 +394,9 @@
- 
- 	/*resume unfinished buffer(s)*/
- 	spin_lock_irqsave(&dev->slock, flags);
--	buf = container_of(dev->active.next, struct tw68_buf, list);
--
--	tw68_video_start_dma(dev, buf);
--
-+	buf = list_first_entry_or_null(&dev->active, struct tw68_buf, list);
-+	if (buf)
-+		tw68_video_start_dma(dev, buf);
- 	spin_unlock_irqrestore(&dev->slock, flags);
- 
- 	return 0;
-diff --git a/drivers/media/pci/tw68/tw68-video.c b/drivers/media/pci/tw68/tw68-video.c
---- a/drivers/media/pci/tw68/tw68-video.c
-+++ b/drivers/media/pci/tw68/tw68-video.c
-@@ -16,6 +16,7 @@
-  *  Copyright (C) 2014 Hans Verkuil <hverkuil@kernel.org>
-  */
- 
-+#include <linux/interrupt.h>
- #include <linux/module.h>
- #include <media/v4l2-common.h>
- #include <media/v4l2-event.h>
-@@ -505,16 +506,23 @@
- static void tw68_stop_streaming(struct vb2_queue *q)
- {
- 	struct tw68_dev *dev = vb2_get_drv_priv(q);
-+	unsigned long flags;
- 
- 	/* Stop risc & fifo */
- 	tw_clearl(TW68_DMAC, TW68_DMAP_EN | TW68_FIFO_EN);
-+	dev->pci_irqmask &= ~dev->board_virqmask;
-+	tw_clearl(TW68_INTMASK, dev->board_virqmask);
-+	synchronize_irq(dev->pci->irq);
-+
-+	spin_lock_irqsave(&dev->slock, flags);
- 	while (!list_empty(&dev->active)) {
- 		struct tw68_buf *buf =
--			container_of(dev->active.next, struct tw68_buf, list);
-+			list_first_entry(&dev->active, struct tw68_buf, list);
- 
- 		list_del(&buf->list);
- 		vb2_buffer_done(&buf->vb.vb2_buf, VB2_BUF_STATE_ERROR);
+diff --git a/drivers/media/common/v4l2-tpg/v4l2-tpg-core.c b/drivers/media/common/v4l2-tpg/v4l2-tpg-core.c
+index e1d5c220f738..2904d7f02c0c 100644
+--- a/drivers/media/common/v4l2-tpg/v4l2-tpg-core.c
++++ b/drivers/media/common/v4l2-tpg/v4l2-tpg-core.c
+@@ -2417,33 +2417,41 @@ tpg_fill_plane_extras(const struct tpg_data *tpg,
  	}
-+	spin_unlock_irqrestore(&dev->slock, flags);
- }
+ 	if (tpg->insert_sav) {
+ 		unsigned offset = tpg_hdiv(tpg, p, tpg->compose.width / 3);
+-		u8 *p = vbuf + offset;
++
+ 		unsigned vact = 0, hact = 0;
  
- static const struct vb2_ops tw68_video_qops = {
-@@ -982,13 +990,17 @@
- 		struct tw68_buf *buf;
- 
- 		spin_lock(&dev->slock);
--		buf = list_entry(dev->active.next, struct tw68_buf, list);
--		list_del(&buf->list);
-+		buf = list_first_entry_or_null(&dev->active, struct tw68_buf,
-+					       list);
-+		if (buf)
-+			list_del(&buf->list);
- 		spin_unlock(&dev->slock);
--		buf->vb.vb2_buf.timestamp = ktime_get_ns();
--		buf->vb.field = dev->field;
--		buf->vb.sequence = dev->seqnr++;
--		vb2_buffer_done(&buf->vb.vb2_buf, VB2_BUF_STATE_DONE);
-+		if (buf) {
-+			buf->vb.vb2_buf.timestamp = ktime_get_ns();
-+			buf->vb.field = dev->field;
-+			buf->vb.sequence = dev->seqnr++;
-+			vb2_buffer_done(&buf->vb.vb2_buf, VB2_BUF_STATE_DONE);
+-		p[0] = 0xff;
+-		p[1] = 0;
+-		p[2] = 0;
+-		p[3] = 0x80 | (params->sav_eav_f << 6) |
+-			(vact << 5) | (hact << 4) |
+-			((hact ^ vact) << 3) |
+-			((hact ^ params->sav_eav_f) << 2) |
+-			((params->sav_eav_f ^ vact) << 1) |
+-			(hact ^ vact ^ params->sav_eav_f);
++		if (offset <= img_width && img_width - offset >= 4) {
++			u8 *p = vbuf + offset;
++
++			p[0] = 0xff;
++			p[1] = 0;
++			p[2] = 0;
++			p[3] = 0x80 | (params->sav_eav_f << 6) |
++				(vact << 5) | (hact << 4) |
++				((hact ^ vact) << 3) |
++				((hact ^ params->sav_eav_f) << 2) |
++				((params->sav_eav_f ^ vact) << 1) |
++				(hact ^ vact ^ params->sav_eav_f);
 +		}
- 		status &= ~(TW68_DMAPI);
- 		if (0 == status)
- 			return;
+ 	}
+ 	if (tpg->insert_eav) {
+ 		unsigned offset = tpg_hdiv(tpg, p, tpg->compose.width * 2 / 3);
+-		u8 *p = vbuf + offset;
++
+ 		unsigned vact = 0, hact = 1;
+ 
+-		p[0] = 0xff;
+-		p[1] = 0;
+-		p[2] = 0;
+-		p[3] = 0x80 | (params->sav_eav_f << 6) |
+-			(vact << 5) | (hact << 4) |
+-			((hact ^ vact) << 3) |
+-			((hact ^ params->sav_eav_f) << 2) |
+-			((params->sav_eav_f ^ vact) << 1) |
+-			(hact ^ vact ^ params->sav_eav_f);
++		if (offset <= img_width && img_width - offset >= 4) {
++			u8 *p = vbuf + offset;
++
++			p[0] = 0xff;
++			p[1] = 0;
++			p[2] = 0;
++			p[3] = 0x80 | (params->sav_eav_f << 6) |
++				(vact << 5) | (hact << 4) |
++				((hact ^ vact) << 3) |
++				((hact ^ params->sav_eav_f) << 2) |
++				((params->sav_eav_f ^ vact) << 1) |
++				(hact ^ vact ^ params->sav_eav_f);
++		}
+ 	}
+ 	if (tpg->insert_hdmi_video_guard_band) {
+ 		unsigned int i;
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.34.1
 
