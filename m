@@ -1,54 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.12
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796027381;
-	b=3W5/+B4p/GyGRhdEJEIh21pvNewnlXAq8aRX4O1dU9OKvt15qfCS4JJWz6ZJPlLtUd6u
-	 hJ4A/Rgefg7Ix2HTgrTroNdCYoD2kEwDAWAvN/Zn3oJM00DCc7aOpMWDcE12e2XpOiV25
-	 Myv29V+/071DLXUTVFwqqMVeF+dKgNc2wLk+TiPkBXWrsRKYSl3U0ykhja59yddy/mqCM
-	 K4zpRoRCcOsQeoJfp7OoJGhOjlENyRkvqcWbFRiBnCNYpHvKt/PZjBU8ifaqoISJsdH5R
-	 V4qTN8ZL/zQNP8mjeGvwScT5mYk+n2/isFG7OtghS8DwdmJeyhK1rXfWjFZxcXF3rUw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027381;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=7mL7HJUcyYrTbjTjb4XPGfTSwsvHrvMck805i4ddgkc=;
-	b=C8yMyYk7FwczWbGueOb/GpVUmJJjLfsfATUAci8g8Fpg1Pbgip3FB/P7uLUaQxh6Wmte
-	 6J09E/Do/NIGkw4Vpgol+KQjiySepIaIr7KZFEo8XJUzCq+UiMjhBl8xHcPZ2kA0rfBB9
-	 R16V4IeTMk+uHK5lvN1MKrnh+I5VkjJXgI5cNlDKNJr03yHHbbN/bnxpqGWVkAUKccUn5
-	 13VfbH40u2OvJUmwyMKh/E5fCef3ZZOgdZ6bKxWtYWN4jMmgDXODF+IxaO81FPRKxAtPz
-	 cSEtPZJw7KthG4jHFTJyU+4fMmy8J/85W/DrBRQSTWDsVS6ubtZlhmFAQ40jCXzq5ng==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Cb7IdGeW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.12
-Received: from sender5-op-o12.zoho.com (sender5-op-o12.zoho.com [165.173.182.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796028097;
+	b=HcLOy5HgR6mNPwOQGqfu+5EkdiR9qZ/p4lJ1v8XYiO07oXxl2QM9F5hKFdn3fzjMWkOZ
+	 vuESw1Lzix/Mo2518Ue3C7t5dTexecFxEtXxmbLSpWPaOzRMyBia4vVaJQ+bNd4aEIssQ
+	 FxrcP7JNP5fYL7Eme1z7z5hAOAmOZcYPyQbcbY9KofMVcFnKQQPLk3aP03tb/3YBESap6
+	 SQjHvkgTiCDHxcY3HSb9gz3nKnT8xv6YWL9KmMGCXTNJGkEImmtfD8KKxX1dR4a/46tRK
+	 9a9AVyeHmLS8Ymvox2jbFfSEBDwlygm0Lxp9sj2CZyAGZX/5Wwe/aQ1MuGRQy+3nLWQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796028097;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=njyBrSc4Lp5YZx9smZh45h3bY+F+Pa765PUr2BJTdFA=;
+	b=45z5PJVDVX59KajC/oaqgbkl74bahmEB/PsxNorUg7K/Bx7YBYvDTEdbQiL6TERuCet8
+	 sSy1a7uAj6TvtIgI6QJnawZbLV6WQ8e7NUOA84xJxOwsIxNoAopEuCmofshgXddZLyjtO
+	 YPU5LsbHoUni93AzXmJyOL0fqjhLHqiZjPQWb8ynAO2UlqiM0LsDzNyCy4dWiSGQb3GBA
+	 dWuotNR2T5ZHNisOn2Ps1zFgbjYtrc9ZrFo9lbG3PD9afe8wYZGjb6OwATPzL3/DUsQRo
+	 ROYgqmKGSFUO85Aefv3ITUPIxF38+jzp7e5lsaojKvsy09kGSV2h0mDnc2dV0NhkBtA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mANy4i61;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6788C606A32F;
-	Mon, 30 Nov 2026 08:29:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6788C606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEC57606A33B;
+	Mon, 30 Nov 2026 08:41:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEC57606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Cb7IdGeW
-ARC-Seal: i=1; a=rsa-sha256; t=1796027369; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=fqI7iRNGPNtnstHtkJdQVYKw1H6UGGcS7hPljpnucA95/WsJ8D71hTHnoPF1ohSy1gkNUe82SjhTJMQajc6fPlAHZaNU541kc9k/qkTQO4avUhCGa6AQlhP9C/g6aFE8+oiMYPD7+y72yeGU+oU3Z+RwYMLUM8jTfldFeIv6KoI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796027369; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=7mL7HJUcyYrTbjTjb4XPGfTSwsvHrvMck805i4ddgkc=; 
-	b=OT8WTUk20w3gBN5vE2YgnN8tcO6JTjBGhfoL2QYmWM0TU24evv0U4uJjwznTTKUWgF3HmElDP8o4edmqYwn/zIwG9ktzUfsZoSFtTBpG57gXDc4grsPftODb6BVW3H0OLCLNxn/9Jb3LngEWwMSUZEGZJ7XO4QGP/EIDkBVY+xA=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=michael.riesch@collabora.com;
-	dmarc=pass header.from=<michael.riesch@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=Cb7IdGeWdK3QhY7hWKWufSSLybZMKNqLA6XFQOIDZGW3G5X3GoXR0qHkxFuYjLzx8AuIiAYMwPxQT4XjHxCkxhXqeVMe1AT8HSzRmGHb1tcMS2iI9egWDOIWa6F8BaqfKc/fE1gFutjAA5npQHm3+ax6DTmtLrq1ABhZOtg4CyE=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=7mL7HJUcyYrTbjTjb4XPGfTSwsvHrvMck805i4ddgkc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796027367107810.7393581120604;
-	Mon, 30 Nov 2026 00:29:27 -0800 (PST)
-Message-ID: <5edd0889-401f-4ce8-935e-582f269e9d3a@collabora.com>
-Date: Mon, 30 Nov 2026 09:29:23 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mANy4i61
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796028097; x=1827564097;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=njyBrSc4Lp5YZx9smZh45h3bY+F+Pa765PUr2BJTdFA=;
+  b=mANy4i61sir8LT5ia9Vlryqy8GGVSH4lcTCCXFiDc++lFMU+y4ivExAv
+   b8yTIfdW25CU6nyb8ewUYtEejNzg084dxf5XqpRFwVWUdiv7hk5lztgfw
+   7KcpL4mgr8BcwAaBwRrzW1Ao1OVptop0g2+WKHyyWuMMqZMoZJr+mkeD8
+   4HPY1It5BKkyvPo9tAkSCuvICuoKxwXk/Rncx9USPEAuhr/vkKrgWTjYI
+   oosSjou4/wZIgy85KYi1fesRPyh8S3fsfXmTX8UPftqkEx4Es5e3E025C
+   uvb67cKKLFik0AvHSeGo/5mgTHtJQzNyaDAFUGy6XM2k45nsnTo3ui+OL
+   g==;
+X-CSE-ConnectionGUID: kuLuWHYaRAW4icn8Ju3srg==
+X-CSE-MsgGUID: J1VJMLY3QqaTKs99k5kFJA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4845059"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4845059"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 00:41:37 -0800
+X-CSE-ConnectionGUID: 0vboDFcqTRy5dR9Y+itR5Q==
+X-CSE-MsgGUID: WXhIhavQTF6tXChIG0Vljw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="13406644"
+Received: from szadworn-mobl.ger.corp.intel.com (HELO alaakso-desk) ([10.245.246.73])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 00:41:35 -0800
+Date: Mon, 30 Nov 2026 10:41:31 +0200
+From: Antti Laakso <antti.laakso@linux.intel.com>
+To: Asif Azam <email@asifazam.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-media@vger.kernel.org
+Subject: Re: [BUG] int3472-tps68470: no board-data for MSI Prestige 13 AI+
+ Evo A2VMG (MS-13Q3), OV5675 camera never powered
+Message-ID: <aw02u5lyg9QVURNL@alaakso-desk>
+References: <06319350-6412-4e79-8145-d4cf9c38ec4d@asifazam.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,99 +78,60 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: i2c: imx415: Use the new VBLANK value for SHR0
-To: petrkr@petrkr.net, Sakari Ailus <sakari.ailus@linux.intel.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Hans Verkuil <hverkuil@kernel.org>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261128-imx415-vblank-fix-v1-1-0878e9928fd6@petrkr.net>
-Content-Language: en-US
-From: Michael Riesch <michael.riesch@collabora.com>
-In-Reply-To: <20261128-imx415-vblank-fix-v1-1-0878e9928fd6@petrkr.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <06319350-6412-4e79-8145-d4cf9c38ec4d@asifazam.com>
 
-Hi Petr,
+Hi Asif,
+On Sun, Nov 29, 2026 at 04:49:07AM +0000, Asif Azam wrote:
+> Hello,
+> 
+> The built-in camera on my MSI Prestige 13 AI+ Evo A2VMG does not work on
+> Linux. The TPS68470 PMIC glue driver has no board data for this model, so
+> the OV5675 sensor is never powered and the IPU7 reports no sensor.
+> 
+> Hardware:
+> - System product name: Prestige 13 AI+ Evo A2VMG
+> - Board name: MS-13Q3
 
-On 11/28/26 01:31, Petr Kracík via B4 Relay wrote:
-> From: Petr Kracík <petrkr@petrkr.net>
-> 
-> When V4L2_CID_VBLANK is set, imx415_s_ctrl() writes the new VMAX and then
-> falls through to the exposure case to program SHR0 = VMAX - exposure.
-> The exposure case computes VMAX from sensor->vblank->cur.val, which still
-> holds the old value at this point, because the control core updates
-> cur.val only after s_ctrl() has returned. SHR0 is therefore calculated
-> for the previous frame length. If the exposure control is not written
-> afterwards, SHR0 stays wrong and the actual exposure differs from the
-> requested one (for example when the frame rate is changed).
-> 
-> Take the VBLANK value from the control being set instead.
+Support for Prestige 13 is already there:
+https://lore.kernel.org/all/20260319155031.1989179-2-antti.laakso@linux.intel.com/
 
-This patch:
-https://lore.kernel.org/linux-media/20261018-fix-imx415-vblank-exposure-sync-20261018-v1-1-920383f39185@gmail.com/
-was submitted a while ago, can you check whether this fixes your issue?
+Could you re-test with 7.2 or later.
 
-Best regards,
-Michael
-
+> - BIOS: E13Q3IMS.112
+> - CPU: Intel Core Ultra 9 288V (Lunar Lake)
+> - Camera controller: Intel Lunar Lake IPU [8086:645d]
+> - Camera sensor (ACPI): OVTI5675:00 (OV5675)
+> - PMIC: INT3472:06 (TPS68470)
+> - Other camera-related ACPI devices present: HIMX1092:00, OVTI01AF:00-02,
+> OVTI13B1:00, INT3472:00-0b
 > 
-> Fixes: 3bcae55ab96a ("media: i2c: imx415: Add read/write control of VBLANK")
-> Cc: stable@vger.kernel.org
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Petr Kracík <petrkr@petrkr.net>
-> ---
->  drivers/media/i2c/imx415.c | 9 +++++++--
->  1 file changed, 7 insertions(+), 2 deletions(-)
+> Software:
+> - Ubuntu 26.04 (resolute), kernel 7.0.0-44-generic
+> - [UPDATE IF TESTED: also tested on kernel X.Y.Z, same/different result]
+> - libcamera 0.7.0
 > 
-> diff --git a/drivers/media/i2c/imx415.c b/drivers/media/i2c/imx415.c
-> index 7bb27bdf1446..282dc0c3e021 100644
-> --- a/drivers/media/i2c/imx415.c
-> +++ b/drivers/media/i2c/imx415.c
-> @@ -697,6 +697,7 @@ static int imx415_s_ctrl(struct v4l2_ctrl *ctrl)
->  	struct v4l2_subdev_state *state;
->  	u32 exposure_max;
->  	unsigned int vmax;
-> +	unsigned int vblank;
->  	unsigned int flip;
->  	int ret;
->  
-> @@ -715,10 +716,14 @@ static int imx415_s_ctrl(struct v4l2_ctrl *ctrl)
->  	if (!pm_runtime_get_if_in_use(sensor->dev))
->  		return 0;
->  
-> +	vblank = sensor->vblank->cur.val;
-> +
->  	switch (ctrl->id) {
->  	case V4L2_CID_VBLANK:
-> +		/* cur.val is updated only after s_ctrl returns */
-> +		vblank = ctrl->val;
->  		ret = cci_write(sensor->regmap, IMX415_VMAX,
-> -				format->height + ctrl->val, NULL);
-> +				format->height + vblank, NULL);
->  		if (ret)
->  			break;
->  		/*
-> @@ -729,7 +734,7 @@ static int imx415_s_ctrl(struct v4l2_ctrl *ctrl)
->  		fallthrough;
->  	case V4L2_CID_EXPOSURE:
->  		/* clamp the exposure value to VMAX. */
-> -		vmax = format->height + sensor->vblank->cur.val;
-> +		vmax = format->height + vblank;
->  		ctrl->val = min_t(int, ctrl->val, vmax);
->  		ret = cci_write(sensor->regmap, IMX415_SHR0,
->  				vmax - ctrl->val, NULL);
+> Relevant kernel log:
+> int3472-tps68470 i2c-INT3472:06: TPS68470 REVID: 0x21
+> int3472-tps68470 i2c-INT3472:06: error -ENODEV: No board-data found for this
+> model
+> intel-ipu7 0000:00:05.0: no subdev found in graph
 > 
-> ---
-> base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
-> change-id: 20261128-imx415-vblank-fix-32d83a43da46
+> The ov5675 module is loaded and the IPU7 firmware authenticates fine, but
+> "cam -l" lists no cameras ("No sensor found for /dev/media0").
 > 
-> Best regards,
-> --  
-> Petr Kracík <petrkr@petrkr.net>
+> I noticed the commit "platform: int3472: Add MSI prestige board data" (Antti
+> Laakso) adds board data for the ov5675 on the MSI Prestige 14 AI EVO+, using
+> dev_name i2c-INT3472:06, which looks like the same design as mine. There are
+> also later commits matching MSI board names and adding more MSI AI Evo
+> laptops. Could MS-13Q3 be added to the DMI match table, if it is not already
+> there?
 > 
+> I am happy to test patches and can provide acpidump, full dmesg or media-ctl
+> output if useful.
 > 
-
+> Thanks,
+> 
+> Asif Azam
+> 
