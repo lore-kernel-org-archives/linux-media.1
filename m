@@ -1,97 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063467;
-	b=pQSUKhrd0S+J22U4ZZ+2LTN1z0nwnqeTiaeG8L0fjqgWBkHpQyiP85Zdq5yhoS7L9ZKJ
-	 P1za3y+Pa+Oeac9oaYW9/dJnQB7yJ2J2scSofyCww3WVfNW7PPCKt33kHKjgkFL/ytcin
-	 5y5YDE6IKL/QX3rHIv0u332Va5GpmWYz1NJ3x1otZL+lAO2+ua6FV6QXhVDVsUxuqp8PZ
-	 QNjhNXwGPWbnBDS0QnZlMCupAf4+oDI3qAzP7FPB1cJrLEGQao/PlUBqB/Ndln3a54SEL
-	 5EiYS07vzWv1QcvKccLye9hOuZpqwXBy+Vwj3izp/Z28vuX5Kf54Yopz4PQefE3mfjA==
+	t=1796063469;
+	b=U8ExXHmvGiCG2HFDneuAfa2zeyc39w8jd9whlTx6wKOmpAQl4MMEETP10+NLH1oQhjrN
+	 xK4EFxr0aaHkDKvBytqV8fBbjWn2z1pNh7ca3+7uZAN5X7IJXY2qz8JG0Kp8LynMF80Ve
+	 Q2nzzP77MiGjmy5IJykeihT0S+R00cn4Yn5hTaocenFvsa8Rh9PZm3QP5Mz4hZwXvbtr3
+	 ELPWDII6iiBnpIUgJr0NH8iWLSBRphJo8jHNDB0kQAprcmH2n3X4uYYKOYd7C/VpVyhVK
+	 UL9Sda0yIg/dGofzf/zQWbolRcI2QUoI35eJ+iOx2TseFZN/1F5RSR20TYHwY8rkSew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063467;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063469;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=O5rr0hHaL9FbyHSxlhuzh6O36t565UC85sJy1SQoIRI=;
-	b=rlpJwOrSmCw54V8JtU2DtztUmNlYzxFsmV9gQO0O/a4c5KSp8EJzzd2iRoZmt4+BOYAe
-	 DMOpr+5Wpt6HUMnZUx4CcWZZU4c+v39uKvoX/v/d0tk8/pKGqVFc+brfYtWc6qciz61SN
-	 XEQ5QeDKikvk7UZS4eBYoNz1fj9iKWNI0e76s7aBYt1DJl329O0ephTHEMCm2KGUK0mem
-	 coN/vLbf/zXWjRrkLvTR+TnsYw0lHuxT7a1X2mrFFUJLMs3WkoEN4owbbheXeJQRo27gP
-	 rmW81pm3Zq8CiJMEsdwKdMj6YbTdtGjMvFXec+PTQxEY/aU0zdvjgHeIpH9Ics4RLGw==
+	bh=QeWHZIAMMO40AvIoDz/qTv4xTM3ghWqQJBnAiaRRd3k=;
+	b=MhZQRJSbD4uQY7yr1Gm2MwllYaTpwxmo7VLJfERjdNj85wde1chk5OAuei9x69/eWqHR
+	 raH+KwDu+Y44gwV+wpEJyueqWdfkoIEHOiLTEpDnU147hoZw+FYmPk8mSMosnn8xumWp6
+	 HGEomf9zClfJwRqiw8YxgIRFDvej05QNMxGXPNWEmmTUPFNtaiXDB9bB9uU+hirGqFvja
+	 DlQbQTKLvaYgH+pqOPq09ud+TgTHpFjcs3kuGhmUUZDc+uEThlXx9E/8utIII+bzVLiA9
+	 n5ONPcViA9IeToPMYRqURixgvRoEZ9vQMdEIjIjk3uBidIKQl50nphO7bipVkT/bb6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=VZ4CAiYz;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ByXH1I5o;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1CF7606A6BC;
-	Mon, 30 Nov 2026 18:31:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1CF7606A6BC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39F0F60A3824;
+	Mon, 30 Nov 2026 18:31:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39F0F60A3824
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=VZ4CAiYz
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ByXH1I5o
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063465;
-	bh=VgapIyMcSEB9jqoR/CzcotryKSjo+WjI79eMBcistCs=;
+	s=mail; t=1796063467;
+	bh=7/JDfbhCPvonYlSXxYCaszrZC4psz2znUttzXd2GGX4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=VZ4CAiYzs2pYI0Q+FAQdC8t+RtJoon6siSaCXDMvmfrLBB0bhLZbYrF8OA6u3xhCB
-	 kh3k+St3RnDinzf5RtWKVzzbovpgb63SnbClpDWfOAQbbIzOuNIeKdFH2azksHYB4e
-	 yeTwkgjFFh9lIVR+KKK4EakrHl5SI709g0dLo000RuJNJo5ltjJg1uSIan2Fm75O0k
-	 HQkjjI2h4RiqdQsmn+rfKcEr2Pwgf0wKAetlUMWvn3rfNaJqmnYslZLVLZFy3T4xXr
-	 P/r9dtGpSnnT7qhXcbliAh9OFFtgcEG1ZDq0fr6MsKJC/WlUJmctciVhSLTKN/TgXk
-	 0zSy6odRTxVeg==
+	b=ByXH1I5og7n/+lZm5eyPO66O+9o+mttVYYWLtcj8D7Otgb2fZBKsDnrk61eJdeX3m
+	 crbeR8sjt00+sPmNJe47WpLBs2jCZodD3Ko/wM2lhc3uhdqTK4ax0IsYcF3FlkbPtU
+	 xPr4911GFg3AkI5zqyAVl/OMXY6HtnoS5ehIo1ilq02M6tPd8ngaep0vmkT3UCkiCv
+	 1UG8h/xTBCp2kbEDVAOwgw2AXlm5goPYg7kS05Gu+3xPZ1qillNsyaidSxx0VwOxrW
+	 eP5TTs0YiMx5EDXaQ7O4QUOyHtvus+SK2ImI5vY6wkHZk//nRptWXaRLUs9H/F5qP9
+	 ZHvvTSGLoCyIQ==
 Received: from nicolas-x1.lan (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9553C17E151D;
-	Mon, 30 Nov 2026 19:31:00 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id B57C317E154C;
+	Mon, 30 Nov 2026 19:31:05 +0100 (CET)
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: Daniel Scally <dan.scally@ideasonboard.com>,
-	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Eddie James <eajames@linux.ibm.com>,
-	Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Minghsiu Tsai <minghsiu.tsai@mediatek.com>,
-	Houlong Wei <houlong.wei@mediatek.com>,
-	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
-	Tiffany Lin <tiffany.lin@mediatek.com>,
-	Yunfei Dong <yunfei.dong@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Joseph Liu <kwliu@nuvoton.com>,
-	Marvin Lin <kflin@nuvoton.com>,
-	Dmitry Osipenko <dmitry.osipenko@collabora.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Paul Kocialkowski <paulk@sys-base.io>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+To: benjamin.gaignard@collabora.com,
+	p.zabel@pengutronix.de,
+	Mariia Nikitash <nikitash.mariiaw@gmail.com>
 Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
+	mchehab@kernel.org,
+	hverkuil+cisco@kernel.org,
 	linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	openbmc@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-aspeed@lists.ozlabs.org,
-	linux-mediatek@lists.infradead.org,
-	kernel@collabora.com,
-	linux-staging@lists.linux.dev,
-	linux-sunxi@lists.linux.dev
-Subject: Re: (subset) [PATCH v2 0/6] media: Use devm_of_reserved_mem_device_init()
-Date: Mon, 30 Nov 2026 13:29:44 -0500
-Message-ID: <179606297686.348956.5101815177909265989.b4-ty@collabora.com>
+	linux-hardening@vger.kernel.org,
+	kees@kernel.org,
+	justinstitt@google.com,
+	morbo@google.com,
+	david.laight.linux@gmail.com
+Subject: Re: [PATCH v2] media: verisilicon: Replace strlcat() with scnprintf()
+Date: Mon, 30 Nov 2026 13:29:45 -0500
+Message-ID: <179606297692.348956.3153925576840326489.b4-ty@collabora.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260902200703.2016410-1-mukesh.ojha@oss.qualcomm.com>
-References: <20260902200703.2016410-1-mukesh.ojha@oss.qualcomm.com>
+In-Reply-To: <20261111032446.29803-1-nikitash.mariiaw@gmail.com>
+References: <20261105084518.386234-1-nikitash.mariiaw@gmail.com> <20261111032446.29803-1-nikitash.mariiaw@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -105,23 +84,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 03 Sep 2026 01:36:57 +0530, Mukesh Ojha wrote:
-> Several media drivers manually manage reserved memory lifetime by calling
-> of_reserved_mem_device_init() in probe and of_reserved_mem_device_release()
-> in remove. Drivers that fail to release on every error path between the two
-> calls leak the reserved memory region until the driver is unloaded.
+On Tue, 10 Nov 2026 19:24:46 -0800, Mariia Nikitash wrote:
+> In preparation for removing the deprecated strlcat() API [1], replace the
+> strscpy() and strlcat() calls in hantro_add_func() with a single
+> scnprintf() call.
 > 
-> devm_of_reserved_mem_device_init() was recently introduced to tie the
-> release to the device's devres lifetime automatically. Convert the affected
-> media drivers to use it, removing the manual release calls and any wrapper
-> devres actions.
+> This preserves the resulting string, including NUL termination
+> and truncation behavior.
 > 
 > [...]
 
 Applied, thanks!
 
-[6/6] staging: media: cedrus: Use devm_of_reserved_mem_device_init()
-      commit: 0948cdb2ebfd7359f9f670341e003017a7323ce5
+[1/1] media: verisilicon: Replace strlcat() with scnprintf()
+      commit: b9094b6e6fa85c21220446f43f0f71cde4ba8003
 
 Best regards,
 -- 
