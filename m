@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796069447;
-	b=ghljvQtOo8dkCgoCsJ2lmIjsgO10YC5zuDFgpw6jgZqigj7SaxZ5hxTge50nj3Zuz0V4
-	 rYOxPXgNgjWm0LHPgpE9s4LVIBsCXmuxXflxEWPykNZ+wWR43++ka2WK/zKjg4tmwze26
-	 b9a0ZBu7WsbpKzqDHG8HyE7jQ33VZpu7Jtr1RhdtgiMJrsIFv0I9U94jG1rbtbi4GkjTv
-	 qc8gcLUFRUvo92BgvWrtsgo2UmvHOx5ixGKHiGTcIOXdD1Zx2JnzOqfBx5XCNsK+D5swP
-	 OYYybVbka5ThYreI0p+ICIC68vMB42+c0sNkI9+lriA8VOY83YYzvH8Le7/tqJobl2w==
+	t=1796069448;
+	b=e+lVEbnosyEn5GovokD8TXJT6KIYhExX3nzv+oh/cNZrbsVYue2GEdyQed/S2GTsEpzD
+	 h8weUIeYKTKnUBh+52h4C75ZZ4KaTkUdj/dx1nm+jR3giFMuE8/Anx8u91nrOQXg6Ozih
+	 IaOvleqeY5J/J+jV+4cjnTJl7YLm/l6Z5Z7QnN6jEtEX2dZQDdLaZe6PIRO9qMS3vFuS8
+	 /gSkO6jvX8SOmfrxAGF87yjPk8SzpYK/xy/ED2AfZ+ZVZggaq8itRaf68LenLqJzfAEwI
+	 BNzOZrU/YEsxsWPE7Sw760sHw8Xkvj0bfbyvucjoNB1t431ahMUlNp2FWG9CAUp60JQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796069447;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796069448;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=saHkxtXdtB5F92mJCVQeg4InRQ3TfHUf4tQAeQ4hBdg=;
-	b=2icvN2VnaeDEXqqtPMkh2u+BL7fzXLLtb8BWd8zCVQlLf6GxnJHuUHZuCLyTxQUf5LED
-	 /HWGDPTg9mAS5zFHPjC5tIneoR4MAMkLUmFd5ZDXaV37yuiM9OkPnKs2a4yjK3GMLYLkj
-	 20VJXCj/fuBLzeof5lYlAPbgGZqyoh1hY2DhvqTloKCB7UGqgErSp4pPPHmzZwgDNveIC
-	 q3ORMbyLHE+TI/JU9A15T2t02pCPunTbaEo/rgH3PNPQMeaG1/3lbtMCG0SuxAkJ80jtg
-	 541NdJL31rk27XdLHvwfz9djJBktVxJ5ylT1cKZvHaYZKTXbxdlJn/6sTzoVqqZlZwA==
+	bh=HF0DXjECFlnQxyjOjm0ixtO4Nbn0PzTgyPHmb5Gvx3U=;
+	b=yIH6tSWXiZgxxK4IIUEf7dm+i0GzkgSs9YpcuVF3wvrx4MZfzgNh6l3I7vDgpyqliuL7
+	 jJdefR/RnmxDlBPSglfxmBcMZwhMF2l4nZR5AqU1Yz8K3dHkBxGIdtDgFthOtoHvoe5L5
+	 diY+ou50uzt2OG4bE6tw+1BlizDnSsgl6ZDxP5nWUpzbKo8FAzcHEUXxrsohiaD1SYgkN
+	 JtZp6YttxugA3kHCMDPzsQTzE/kpJkFXuVNBnvVPSKoJlueCleL7/yGYTyK9vjT9MIaNT
+	 zGSaiaxRYevEmAZqoqP5nyFfL+BUeMUeNhN51qiBFsXSN4RtbyrfWypC0337Kw0EKPQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S3AB9j1t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kgc2Ftd3;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9017606A332;
-	Mon, 30 Nov 2026 20:10:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E53606A335;
+	Mon, 30 Nov 2026 20:10:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S3AB9j1t
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kgc2Ftd3
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796069446;
-	b=2YTHP0JeUw6igX8NXfnYhnoGzmGJ7C83S0i63IwLxWUw67I0Uz7m3KGygdiBvW2sMa4Q
-	 KS57VZb/ThZnK0OXhr3plhhFgBHXUncvf7oZ3ZeUaWI5WNT/6AZjiSNzyghBzQyWsTxT/
-	 fb2Af7aVVfHDmToL3MTTHgnOgNUHTfvWGPBEO8pP+qcFHoS/DrIz2DQ+BrD4i2pBXJfbR
-	 izy5dV3tnymHRh+AcOVg1mzgG/CWarWCUS9NXjGtjXKHyMVTTtaXaRTWs3PzmA3fKM7tx
-	 Vu1xtQvSIG05idkWL5V0Qy4oC1I80umEioicamJBqZmsr5b6Edxuq6WWjkLqvfsd2cQ==
+	t=1796069448;
+	b=uxHNGXdPYg/E96mkCEEDbWFxL6RUwV1C4cwjIjN4qrRrCRn/TYBP8wYIQSE7YuUiTqLx
+	 U047pzLta3dunp4RjTBlA7rtCJawIA4C5fjtr3CYSJH3bZbxUQFRJx73o3EwwEAlfAAQj
+	 mnrgKCsC9r+NBoscnup+OBS9l0VO8hl9HUwjVhrNgYYx8vTFSM6AG1j7PlbnVV1TnapJt
+	 v7nG8rXaHl/wk5P8Oo1hjDI4AvSW6BhevzXx4wB7PIPyqslAXnnuKUJASchTtX0XX3J1c
+	 r0bn3qlu6Ei5xQYTaYZBu9IbKb9W4/a84WL0lIb9HNcYsF+0nsZv7ojHNaimPzodufQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796069446;
+	c=relaxed/relaxed; t=1796069448;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=saHkxtXdtB5F92mJCVQeg4InRQ3TfHUf4tQAeQ4hBdg=;
-	b=JyO0jTP6hXSeh/iKhFzbGanb3KaqcuBMWYcK/2zVjTY9JIS2jB08B/HtIX0RBU63atU8
-	 yZ5HRFcZo7cn2eGAu5BZeTT974nyEBgp3JlAdtdjHxZIMcb6PHS6TR2l4doDpGidSGtlK
-	 5jzhz0HFfZu6b5E8abFw7paSfAxPMIerzUXiM8pMIsW2PAufuCl8QW/G8HoREy1ttod3O
-	 BYgxFGFApm155vudOwI/FmzodvJsl81/Mo2K2XzQcMRhHLU2ebk++XMhP0sgDSnAUG4Ui
-	 DY/IIE1GAGsAhX+IOlFGlwCqXMENcvvRXJ8givRSiynZCntty9VU3/OgMVmZevLcuiQ==
+	bh=HF0DXjECFlnQxyjOjm0ixtO4Nbn0PzTgyPHmb5Gvx3U=;
+	b=fpYGYTfkptygEHuVnfC7t5YSJynEMFIiGiNHkeGvM0iR8cW3oxesSZFbMQcskg9c0RR3
+	 HfioPCl2qLSz2dgmSH0p0FJVUghP7Gf3TyTtT25kXpgLRdOOfqVc9MIddP3Brw88kYMKq
+	 Xz3Uf4qa3Twj1xbI9P8er8/GH4RcGfnU2qoCSV4VIM9JOIDC2jeO5D/oI3KlwKTKd9uOh
+	 mtfIbjVc22t3xI7Tzl2SChLqCvsuafEiL7eiXiWoSs80O2Bm9ehy8IHjC9FK9bg6WQAdt
+	 nMJ9Fd5BkaG3r0uA7T3cdL+t+aO0KRYFhHEdi6u/Nw9NiJ8ufyXSOaojvu0fUMQNx8A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2E9A71F0092A;
+	by smtp.kernel.org (Postfix) with ESMTPS id 51B4A1F00896;
 	Mon, 30 Nov 2026 20:10:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796069446;
-	bh=saHkxtXdtB5F92mJCVQeg4InRQ3TfHUf4tQAeQ4hBdg=;
+	s=k20260515; t=1796069448;
+	bh=HF0DXjECFlnQxyjOjm0ixtO4Nbn0PzTgyPHmb5Gvx3U=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=S3AB9j1tKveIRFy/9rwL2sP1RUioCgKK5Qc68qAo3dW2CtGnPb/tc1kvbDr80NjOy
-	 qi7XINFnzGT1ge3knPDuORcmNKMfc/HWT2lmr1po1Tai8Riok8xrNpOgHmSyWF8Cjb
-	 ipTgeW5CpO4Z1RLdlKse38Fk4x+7T6bXbDs8uvKgujS1+JMwe8YQIBMk0SA/XlzZd+
-	 tPZ3QgBdY+retyReBgesFjsu3KLJGcSaeDVg+tk/QMhdILn17xFJbQobMpar9K4Ltk
-	 j+BfVJAWFweDCvmIwTMTg0hxFAHQfyPTfWC/IfhsU2/4mMTN6UH7g6SJcdxCBsg61y
-	 moaURs2n0Wxzg==
+	b=kgc2Ftd3gO7FK8FkoWGaXEljg6QJYFDVwqO5lJOal2+ke2YKt2oCl1PRREdAd4C1u
+	 woew5V+/YzMf5KarJ4bUX/snYINbIXK4nr1XNHIGiLK6JH0fhTGnHbpFobVYmgfkH/
+	 uQ+bYaxNbwEtwmrniKKCqWQOLiKMd+a6uYnJ5ymotoBVSivn3NKduZ1ZFE0mEcewBu
+	 tO+j1jlpTw09WN9l7h5/S7ARr6yZAfzZ16z8kM5Y9Cqg6SFDZNVwd/i04MGsy0W3bF
+	 fZkuu1Nl/rhWqMU91Fcu9yCzRjd0eNYjnjPSU3hcC1pWaf2PEdrzGrTl6wzRuruwz1
+	 5w2d95vJlH4QQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B44C24E9B3;
+	by lkml.kernel.org (Postfix) with ESMTP id D70114E9B7;
 	Mon, 30 Nov 2026 20:10:36 +0000 (UTC)
 From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
-Date: Mon, 30 Nov 2026 21:10:35 +0100
-Subject: [PATCH v3 3/4] media: dt-bindings: ovti,ov7251: allow
- clock-noncontinuous
+Date: Mon, 30 Nov 2026 21:10:36 +0100
+Subject: [PATCH v3 4/4] media: i2c: ov7251: support non-continuous MIPI
+ clock mode
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-ov7251-strobe-ncont-v3-3-cc706dd0e716@gmail.com>
+Message-Id: <20261130-ov7251-strobe-ncont-v3-4-cc706dd0e716@gmail.com>
 References: <20261130-ov7251-strobe-ncont-v3-0-cc706dd0e716@gmail.com>
 In-Reply-To: <20261130-ov7251-strobe-ncont-v3-0-cc706dd0e716@gmail.com>
 To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
@@ -99,11 +99,11 @@ Cc: Antoine Pichot <antoine.pichot@gmail.com>,
  linux-kernel@vger.kernel.org, Robert Ijtsma <robertijtsma@gmail.com>, 
  Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796069435; l=924;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796069435; l=1840;
  i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
- bh=l4t+C6e2NPTpHs2Tz8CTX61drRN6Gogv5q16haOXzcA=;
- b=CGihJI2F0cj3SpFEHx+59/SA12bzsC3xIW/XqeW1Pb/ZSvTYelJdX69PBsDO/0gZZj1r0joTC
- UtrA5286DL0DCwyJeh0+0bFVTXJVAhEJlPOAYo6l3CLvuup52HdBROW
+ bh=iYMD7W8d2+XvLhklCu7QmGnta3lKpQRyUp4O5aryU5g=;
+ b=i/dGdtQ3zNZIqoEKYdCGbYVH+s8kdMn9xBSCvqmZDeTuU31NaLOSKT6vcLoHWk4uRgmR1iZ+h
+ 0OrNCoHb3DDAhOMd/fZWxFP+0conlMCn88+K46YN/S0HQak/mFPPQV6
 X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
  pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
 X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
@@ -114,31 +114,67 @@ Content-Transfer-Encoding: 7bit
 
 From: Robert Ijtsma <robertijtsma@gmail.com>
 
-The OV7251 supports gating its MIPI CSI-2 clock lane in LP-11 during
-blanking intervals, which is required by CSI-2 receivers such as
-Qualcomm CAMSS on SC8180X.
-
-Allow the standard clock-noncontinuous property on the sensor's CSI-2
-endpoint.
+Check V4L2_MBUS_CSI2_NONCONTINUOUS_CLOCK from the parsed CSI-2 endpoint
+in ov7251_check_hwcfg() and set BIT(5) (CLOCK_LANE_GATE) in
+OV7251_MIPI_CTRL00 (0x4800) during power-on when non-continuous clock
+mode is configured, allowing the sensor to gate the MIPI clock lane in
+LP-11 idle periods (required by Qualcomm SC8180X CSIPHY).
 
 Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
 ---
- Documentation/devicetree/bindings/media/i2c/ovti,ov7251.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/media/i2c/ov7251.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/media/i2c/ovti,ov7251.yaml b/Documentation/devicetree/bindings/media/i2c/ovti,ov7251.yaml
-index 922996da59b2..8aee4c9799ae 100644
---- a/Documentation/devicetree/bindings/media/i2c/ovti,ov7251.yaml
-+++ b/Documentation/devicetree/bindings/media/i2c/ovti,ov7251.yaml
-@@ -60,6 +60,8 @@ properties:
-           clock-lanes:
-             maximum: 1
+diff --git a/drivers/media/i2c/ov7251.c b/drivers/media/i2c/ov7251.c
+index 8c6e610586cd..f4ba9e000a66 100644
+--- a/drivers/media/i2c/ov7251.c
++++ b/drivers/media/i2c/ov7251.c
+@@ -81,6 +81,8 @@
+ #define OV7251_TIMING_VTS_REG		0x380e
+ #define OV7251_TIMING_MIN_VTS		1
+ #define OV7251_TIMING_MAX_VTS		0xffff
++#define OV7251_MIPI_CTRL00		0x4800
++#define OV7251_MIPI_CTRL00_CLOCK_LANE_GATE	BIT(5)
+ #define OV7251_INTEGRATION_MARGIN	20
  
-+          clock-noncontinuous: true
+ struct reg_value {
+@@ -171,6 +173,7 @@ struct ov7251 {
+ 	u8 timing_format2;
+ 
+ 	bool power_on;
++	bool clock_ncont;
+ 
+ 	struct gpio_desc *enable_gpio;
+ };
+@@ -714,6 +717,19 @@ static int ov7251_set_power_on(struct device *dev)
+ 		goto err_power_off;
+ 	}
+ 
++	if (ov7251->clock_ncont) {
++		u8 val;
 +
-           data-lanes:
-             maxItems: 1
++		ret = ov7251_read_reg(ov7251, OV7251_MIPI_CTRL00, &val);
++		if (ret < 0)
++			goto err_power_off;
++
++		ret = ov7251_write_reg(ov7251, OV7251_MIPI_CTRL00,
++				       val | OV7251_MIPI_CTRL00_CLOCK_LANE_GATE);
++		if (ret < 0)
++			goto err_power_off;
++	}
++
+ 	return 0;
  
+ err_power_off:
+@@ -1309,6 +1325,8 @@ static int ov7251_check_hwcfg(struct ov7251 *ov7251)
+ 	}
+ 
+ 	ov7251->link_freq_idx = j;
++	ov7251->clock_ncont = bus_cfg.bus.mipi_csi2.flags &
++			      V4L2_MBUS_CSI2_NONCONTINUOUS_CLOCK;
+ 
+ out_free_bus_cfg:
+ 	v4l2_fwnode_endpoint_free(&bus_cfg);
 
 -- 
 2.56.0
