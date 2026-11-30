@@ -1,77 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063451;
-	b=pWEsjhDLf2X2sZz6DFg8xkOd6GKxEnsSgOob+nC0KcEL2OCEUFnSDUL5uU1ebbDS3U79
-	 W77Mm4V+1p7d1+npkfTZr561OSBqBa90ebPpDkPfKBz3Z6gCvgGDIav3fSer4Cr3OpjAl
-	 IgU518JTlw2/5mxDZnC5RcXQmLwXFQDm8B/yzxieu2795EMJK+XWu6tKPq1lGygZ5TSft
-	 iTzzl/4BC6KIEA2rlK9hWsg29lrfe6f3ooGL0JiyPQG8OWP7r/kZPeKPSgBQ7fATcbypb
-	 R4eCFIXA5BAlFxo36y5EGodzUaVw5yXjTGEw+ou/KXbM1uDrtA6F93DpZ/xWdkVwy3g==
+	t=1796063449;
+	b=M4bMENL0/6XWzbx7bph0AVgCIOs7ic8QvTVq+SP4fZHc+QCh4Fz4L1a6riTyBJMiS2Qj
+	 iMcml9/uEBuwaS2I5ozbQk1rXkFZD4nKkoElaVGgv/gfap40vyXfFwqOjmRX3T298WQMW
+	 6oN306dvGxhXQTbrsQM9IpBmdH1BcotD19YGuF85arlah9RsBEIrdh0vEviImqqK0mKOf
+	 +wKOYGexA4cKYrHCULLcUO/SVoyIXVOGOxkgpR4Kz56GwgOXCyBphGEZbeufq+k2JHIXY
+	 lF5q3tx8NSVSTwVK3D6LL2/4bhdU+hUiZsL4UX4ygVQcWgY7em3K/81cJE9B1luWmXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063451;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063449;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=0pD/PF7w2aczt0K4X5vQx8RWa38p3rtKkSLkCwjHXlM=;
-	b=O+PEvbRr+Vl14vB2LRqXV/9jNCoW8XH8Rkvw63StdXGQ9k/VBRUi7x2edKLcMdn9SGNw
-	 Y5q7H+V+ntWpFYlR1nvveczDAuMbzYB561147aD5MwGJjT/jsG4+2zs6BAgDRAnV4rkEK
-	 nBuR4ftUVEm7q5FJvPqKIq0k/h6EzroGgeZJ/4JkUvnq0ao7zvgy4+6GOx5K2Uj4FIk0R
-	 OWYEZcM27fd1ly+1vbjkOMbn66Ht/qWOaDbJAuM5v+EtJ057NGYnoHlWMu3sagbNpIw+d
-	 moxw6Z+sZ+eabaMKNcoTMVH4xi/1KYN00okPKlws+3NF5FZY5sLAAHyiNMU5b0V8HIg==
+	bh=cK/gglpATXw53LZh8EQRPtujIaV8iTAc34gL0edVm/M=;
+	b=I+27rQWJd0OrQH7k4q3H2f8Fosgi1Ry5LYEUnhmXXxVej9zI5dPupKAPdvyDk0RHWGf+
+	 yvqKGa++z2rrIwvvPqWaU08F7fOs2y1353dbFdruzU00HHimOGlQDaIO/DJ5sK8Zi87OI
+	 k2C5N8QJVV/ivUkm6ThTJ5Qmj0e4k7dxWJ6tqbRvonQ9HtgEoXZiv5cbn75ACMO3I5pu4
+	 W8BH0azVmBiFs2j5v7iYrCxgi0Zy8Fkn2ZHlqtmCRQclxXRMZpaYR9Rfo65ZRS3EJIVog
+	 oGCUcUOqVMUlAbzs6tY2PUmGJ8aal4rKuzGUdtumurztx8SxTgU4oMnkXtbJQW5wZ4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=diL0wXvA;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=kYQsoikR;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF66760A2609;
-	Mon, 30 Nov 2026 18:30:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF66760A2609
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6227460A2601;
+	Mon, 30 Nov 2026 18:30:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6227460A2601
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=diL0wXvA
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=kYQsoikR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063449;
-	bh=OrORXCAESSNybHGqkc0JvK40bHsTrwpOl88CDJg2wN8=;
+	s=mail; t=1796063446;
+	bh=5vKIiXWbXznVX5zqb8Ax0+tnD3Q9ntoCi+xBXEbr1C4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=diL0wXvAxYnpxTDaO+YVPecnfEd+T2RQZxEO0lywr2BvBaDpf//4Q7E88gBfZfm2m
-	 jEBoZ+WiW2n2GS19YLK2zL8MLDWYYypRCOOmObkgb2QKRkXfK9X1AEHqDH6Q5hWeCF
-	 yJRzYlSzwDd4I0lX1D4Hjt6eBd2sg8WNpBp0wLBiphQ61wV5qLxhEXgFTJBVlO5Wzu
-	 1FhAk3juePHJehXrb6iaBu8SX2UU0DippAj6+OtP94XuVbKB4CDf3d5+pVbXJxpthH
-	 J5y7MWB2qmt1fLvR68VjcErcXBb+ikr/LlykLD/636b9m7Qpfp0JTWEy9OG74Pt+X6
-	 O/cTxrC8wokCg==
+	b=kYQsoikRsVDtL4LQfGQfXHMvOl2C+kfmghNQHou6AssWMtSSshJBQIVzQTdO//l0S
+	 LjWWOHk5yLfjFtDxYJZZkkkHQKXf2o0sQj6Ovl5lH4gXUjjyMLMrf2+bECQGZqwj/T
+	 tU7Cqm7uoaAEnpB9+HwCNpQVfFtxD7hAw8Atn+ZOW4/Y4NwRbdczoJJ4BaW29oJygN
+	 QQrMu2+CMenY8IE3dbZ/7r5IzX02tmPIZUbAvkIP0oshzbHnkv2oAw7rrwKoKWK/NK
+	 iV13w9VW+ff/X2+aYqUbcLBWER/D045n9WF2xCwm2Pt+6Xp0CcdRbRewPOPdM9keG4
+	 InFmJ7gXt7qcw==
 Received: from nicolas-x1.lan (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 062E317E12EB;
-	Mon, 30 Nov 2026 19:30:46 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id E661017E12AA;
+	Mon, 30 Nov 2026 19:30:44 +0100 (CET)
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: Detlev Casanova <detlev.casanova@collabora.com>,
+To: Jacob Chen <jacob-chen@iotwrt.com>,
 	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Igor Velkov <iav@iav.lv>
 Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil@kernel.org>,
 	Heiko Stuebner <heiko@sntech.de>,
-	Diederik de Haas <diederik@cknow-tech.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
 	linux-media@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] media: rkvdec: Do not keep the clocks enabled from probe
-Date: Mon, 30 Nov 2026 13:29:38 -0500
-Message-ID: <179606297701.348956.13811482124364500509.b4-ty@collabora.com>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] media: rockchip: rga: Keep the clocks enabled without CONFIG_PM
+Date: Mon, 30 Nov 2026 13:29:37 -0500
+Message-ID: <179606297701.348956.15015374398988054516.b4-ty@collabora.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261030-rkvdec-runtime-pm-clocks-v2-1-8ff510a231de@iav.lv>
-References: <20261030-rkvdec-runtime-pm-clocks-v2-1-8ff510a231de@iav.lv>
+In-Reply-To: <20261102-rga-runtime-pm-clocks-v1-1-1bad7807f037@iav.lv>
+References: <20261102-rga-runtime-pm-clocks-v1-1-1bad7807f037@iav.lv>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -85,26 +81,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 30 Oct 2026 18:02:04 +0000, Igor Velkov wrote:
-> Since commit 6a846f7d72c7 ("media: rkvdec: Enable all clocks without
-> naming them") the clocks are fetched with devm_clk_bulk_get_all_enabled(),
-> which keeps them enabled from probe until unbind. rkvdec_runtime_suspend()
-> disables them on top of that, so their enable count never drops to zero
-> and the clock gates stay open while the decoder is idle.
+On Mon, 02 Nov 2026 17:48:57 +0000, Igor Velkov wrote:
+> Only rga_runtime_resume() enables the clocks. Without CONFIG_PM the
+> runtime PM callbacks are not registered, so rga_probe() reads the
+> version register with the clocks disabled.
 > 
-> On RK3399 this also breaks restore from hibernation when the boot kernel
-> has not enabled these clocks, for example with rkvdec built as a module:
-> the gates are closed when the restored kernel takes over, while it still
-> counts the clocks as enabled. Powering on the vdu power domain then finds
-> the count at 1 and leaves the gates closed, and the first QoS register
-> write of the domain never returns.
+> Enable the clocks from probe in that case, as etnaviv and v3d do.
+> 
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] media: rkvdec: Do not keep the clocks enabled from probe
-      commit: 3c51e909f29f03ef409e2a914f75da87938062ab
+[1/1] media: rockchip: rga: Keep the clocks enabled without CONFIG_PM
+      commit: bcc468d5729bee156ea28e02ca2aba84c9ab3cfe
 
 Best regards,
 -- 
