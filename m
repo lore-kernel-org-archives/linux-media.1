@@ -1,66 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796026960;
-	b=WGNewblr4fmakwWtMfFudcTVjhWWQDsYYm7YRz/W0iZdbaBZCl2PjaoFJ1z0d4/ula5i
-	 UYYZiGEaSxjtmm76GIt/nFWcGoPckxaKi4dnIJjE7meMCkvafV5ShSwMu779jRRlR912O
-	 kpn54TOzh60OQcIh8hwkSsNjfw+MJiDLLDZ9zW2uCJ7KUvhRNrRnEyTxU/hw5KbwpFaKS
-	 veXvl+3dF2L2lJrq8JGSoLkyiBEfhzKNmnLRrvnJaMY+Y80+m5jh1F91qPpKhFxvVoCLK
-	 dTWXnyU9vaUq7JLT31PPbyiiqUTGWWArG5hbrkahGo+BB1wrqYRgpzjd7KnDo2d2zow==
+	t=1796026969;
+	b=fByFCkucwPDUcg404s03tgQsq/DopUYSUY5vdNjwvfIGwgRKB7vGt9lAG5tl+/dOuqkS
+	 oRsWAjp0Ri+OA95w0icwU86GzGbj1UbjJQkee5OnHY4de+daz3aNr6CIGV8OMzHDAXQgG
+	 y31JCACrlbMI+COA3fkA0NINWy8A6lQWTHYrKJhbuPzUASG7TitrU7WvdKC6EHSRI60KF
+	 2SHbUDYb0icmVbkPt2MNbMjb49KYBKmv7oNv3KhPNT0/N6NbX7dqFfH/C8/OmaUz4MpkE
+	 rtd4mUaRc1YBPRQOhfCh5cCZqT064sBAtfhhlGFsjW/KGWLv6d9ftiG4BB300ZCaUyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796026960;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=TWvsoOOt7W8OEfFMFADmTP2mUKe53rIJHZrnFwIhXZg=;
-	b=3WRXvpIfYrom5lOL0XVTp2TC0J8FJgaj2mEq14J+eeJ+WbEUSvV1zFSPrdtmX66Di0US
-	 lXLR2TrD+vddOxoxhyAS44MDzeq9esajnMza6ocFjaaeLEE6zRHC4NQWd97CeIvPrX41q
-	 IMV3cVNjKtspUZTDuZb2ZbGnipkNasfm3CgIbNV/y+MEl76/sLGSAhsJJ4p2/+mjRTC1+
-	 GeJUt4jb2flEE3AFhStN9ICev7C1I1I+sSHc1e3g+XTvvx0+bE0mTWnhBpBnIpcJ7kUz+
-	 l/fYw5hwmdOU6AyOmG6HRTZEBiHiev16YRX8n0JfAtX4CRnJHAxxfw3SXyNVAx6Ttkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796026969;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
+	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=B/IfRxx1lbGTtkyVcuuIQo4sfWtk1nOYO8HRfLremso=;
+	b=h2/0QrTeHOSL169fzV4T9G+b9zWayvvZPZghYvaeEyHF1cnihzjaWRd8zp+m8O230bm0
+	 OfLdNmEPoAJ8vGzHl3lTV61P+UFrXcvqDFB3LsfX/bptUmOxjpeFkd+zb3jomJ0m9Kabf
+	 GdIjF6ieahQZabFEG1ajWqJQFWNpyxphmXM1TTylCPohDDJGsDLVE1gfx/DbHTck7rpA4
+	 d3gEsnVe2QgzDtz4Etm6UMNJ781CjKGxNLKwiEEYoX2Nb4LhAJfH6Mi3QBYr4dHKxRj61
+	 snTmVyl34Hg6wLyUsj9pLPrTLueJaZjbheqKHlZMKuc2sdh3rqr+MOEXBrT9jgxbthQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=iK0rKs7b;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gAHpBMMq;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F5BE606A320;
-	Mon, 30 Nov 2026 08:22:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F5BE606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC160606A320;
+	Mon, 30 Nov 2026 08:22:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC160606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=iK0rKs7b
-Received: from killaraus.ideasonboard.com (unknown [IPv6:2400:2411:160:2f00:6854:c2c9:122:442c])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 58AA04DC;
-	Mon, 30 Nov 2026 09:20:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796026801;
-	bh=1qPh+IzW+ut3BSKu0Jvx1S5VPU/OyGEihTrqulC0OHU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=iK0rKs7bROEzQj69ICL5g1oGf5VXLDOxpFH1ZcyD+KzN/xczHUH7pmcuhHth9CkiN
-	 Ts240HWxvsOhkMz98rvZqN+phCe25EByi8yoY13evkOeH4rTHMhaFiP5mgDeQkzT4r
-	 Ao8p+slhu/kH0elV06HAK1pGIolSWhRgrdhjaShY=
-Date: Mon, 30 Nov 2026 17:22:33 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	linux-media@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v5 03/11] media: imx8-isi: Support mbus_code filtering in
- format enumeration
-Message-ID: <20261130082233.GD24781@killaraus.ideasonboard.com>
-References: <20261116-isi_imx952-v5-0-46de1d24efd4@oss.nxp.com>
- <20261116-isi_imx952-v5-3-46de1d24efd4@oss.nxp.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gAHpBMMq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796026969; x=1827562969;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=B/IfRxx1lbGTtkyVcuuIQo4sfWtk1nOYO8HRfLremso=;
+  b=gAHpBMMqqjz/L8R3GXan7IIQBRLP6BILhSNbvxbJDooL5+3WrH59ZpJI
+   lnUHU/x90zUrdPjKg7H/fqgL/84VxREMjxnbxHAm1wPTLVfk3h3yhzpLd
+   f+Of2d08iRWtbYPLMsKwhbXzoWr4konJj4TLpuDWj86HA18bkYbiLksbQ
+   DprdY3CwDO0kSp9nGQpfi/k6szWDzyArBblNit+rXmBCGo2cYw0/xXErO
+   vLqyOdgpWvVz8NWv3pEZauvsClU3Sn/oaUTdBMDXwpJ+thrBab+svuk5A
+   vI/9tU6f2rlY+YfwtUKBEIGhiULxzS3p9yF9Z38/GP1pOcrnmI5tFsdxD
+   Q==;
+X-CSE-ConnectionGUID: 2s/4Kz2kQu2XpwoJY0WFUg==
+X-CSE-MsgGUID: InmFPwWMTnioN/zf6JTuRA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4726493"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4726493"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 00:22:48 -0800
+X-CSE-ConnectionGUID: shnhQvoCRkGITVCIfk4p3A==
+X-CSE-MsgGUID: eQnw3+CmQ/OaKRYoTv+kwA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="13404673"
+Received: from mkosciow-mobl1.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.244.62])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 00:22:46 -0800
+Received: from kekkonen.localdomain (localhost [IPv6:::1])
+	by kekkonen.fi.intel.com (Postfix) with SMTP id 83EB411FBCC;
+	Mon, 30 Nov 2026 10:22:54 +0200 (EET)
+Date: Mon, 30 Nov 2026 10:22:54 +0200
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: Sakari Ailus <sakari.ailus@linux.intel.com>
+To: Sun Xiaoyi <sunxiaoyinjust@163.com>
+Cc: linux-media@vger.kernel.org,
+	Michael Riesch <michael.riesch@collabora.com>,
+	Gerald Loacker <gerald.loacker@wolfvision.net>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH] media: i2c: imx415: Report the supported frame size in
+ set_fmt
+Message-ID: <aw0yXtaPyib4Y3D9@kekkonen.localdomain>
+References: <20261128151301.e2e2826046a249b1-1-sunxiaoyinjust@163.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -70,87 +85,65 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261116-isi_imx952-v5-3-46de1d24efd4@oss.nxp.com>
+In-Reply-To: <20261128151301.e2e2826046a249b1-1-sunxiaoyinjust@163.com>
 
-On Mon, Nov 16, 2026 at 11:28:21AM +0800, Guoniu Zhou wrote:
-> Extend mxc_isi_format_enum() to accept a v4l2_fmtdesc pointer instead
-> of a plain index, allowing callers to filter formats by mbus_code.
+Hi Sun,
+
+On Sat, Nov 28, 2026 at 11:13:01PM +0800, Sun Xiaoyi wrote:
+> The IMX415 driver enumerates a single frame size of 3864x2192 on its
+> source pad. However, imx415_set_format() copies the requested width and
+> height into the pad state. A request for 641x481 therefore succeeds,
+> and a subsequent G_FMT reports 641x481 for either TRY or ACTIVE.
 > 
-> This is a preparatory change for capture format enumeration. No
-> functional change is introduced by this patch. For the M2M device,
-> mbus_code is always cleared by the V4L2 framework for devices without
-> V4L2_CAP_IO_MC (v4l2-ioctl.c), so format enumeration remains unchanged.
+> Use the same pixel array dimensions as imx415_enum_frame_size() when
+> setting the pad format. This keeps the negotiated size consistent with
+> the only size the driver advertises.
 > 
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
-> Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-
-Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-
+> For the test on my RK3568 board, I chose to compare the same eight
+> requests on the IMX415 source pad before and after the fix. The sensor
+> wiring and power configuration stayed the same.
+> 
+> Before the fix, TRY and ACTIVE both returned the requested dimensions
+> for all six requests with non-native sizes. With the fix, all eight
+> requests returned 3864x2192 with MEDIA_BUS_FMT_SGBRG10_1X10 in both
+> states.
+> G_FMT on two independently opened file handles confirmed the result.
+> Testing covered format negotiation only. No frames were captured.
+> 
+> Fixes: 14cd15e7a1e2 ("media: i2c: add imx415 cmos image sensor driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Sun Xiaoyi <sunxiaoyinjust@163.com>
 > ---
-> Changes in v5:
-> - Clarify that this preparatory patch introduces no functional change (Laurent).
+>  drivers/media/i2c/imx415.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
-> Changes in v4:
-> - New patch
-> ---
->  drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h  | 2 +-
->  drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c   | 2 +-
->  drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c | 6 +++++-
->  3 files changed, 7 insertions(+), 3 deletions(-)
+> diff --git a/drivers/media/i2c/imx415.c b/drivers/media/i2c/imx415.c
+> index 7bb27bdf1446..31527794f846 100644
+> --- a/drivers/media/i2c/imx415.c
+> +++ b/drivers/media/i2c/imx415.c
+> @@ -1029,8 +1029,8 @@ static int imx415_set_format(struct v4l2_subdev *sd,
+>  
+>  	format = v4l2_subdev_state_get_format(state, fmt->pad);
+>  
+> -	format->width = fmt->format.width;
+> -	format->height = fmt->format.height;
+> +	format->width = IMX415_PIXEL_ARRAY_WIDTH;
+> +	format->height = IMX415_PIXEL_ARRAY_HEIGHT;
+
+This isn't quite right still: the driver supports several different output
+sizes, which it selects from at probe time. There are probably other bugs
+related to this in the driver, too.
+
+>  	format->code = MEDIA_BUS_FMT_SGBRG10_1X10;
+>  	format->field = V4L2_FIELD_NONE;
+>  	format->colorspace = V4L2_COLORSPACE_RAW;
 > 
-> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
-> index 58b47335afc7..a30633a7e2e9 100644
-> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
-> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
-> @@ -322,7 +322,7 @@ mxc_isi_bus_format_by_index(unsigned int index, unsigned int pad);
->  const struct mxc_isi_format_info *
->  mxc_isi_format_by_fourcc(u32 fourcc, enum mxc_isi_video_type type);
->  const struct mxc_isi_format_info *
-> -mxc_isi_format_enum(unsigned int index, enum mxc_isi_video_type type);
-> +mxc_isi_format_enum(const struct v4l2_fmtdesc *f, enum mxc_isi_video_type type);
->  const struct mxc_isi_format_info *
->  mxc_isi_format_try(struct mxc_isi_pipe *pipe, struct v4l2_pix_format_mplane *pix,
->  		   enum mxc_isi_video_type type);
-> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
-> index b729eecad0fe..1178947bb548 100644
-> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
-> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
-> @@ -492,7 +492,7 @@ static int mxc_isi_m2m_enum_fmt_vid(struct file *file, void *fh,
->  		MXC_ISI_VIDEO_M2M_OUT : MXC_ISI_VIDEO_M2M_CAP;
->  	const struct mxc_isi_format_info *info;
->  
-> -	info = mxc_isi_format_enum(f->index, type);
-> +	info = mxc_isi_format_enum(f, type);
->  	if (!info)
->  		return -EINVAL;
->  
-> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> index fc907d357149..a904cd2739ea 100644
-> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> @@ -482,13 +482,17 @@ mxc_isi_format_by_fourcc(u32 fourcc, enum mxc_isi_video_type type)
->  }
->  
->  const struct mxc_isi_format_info *
-> -mxc_isi_format_enum(unsigned int index, enum mxc_isi_video_type type)
-> +mxc_isi_format_enum(const struct v4l2_fmtdesc *f, enum mxc_isi_video_type type)
->  {
-> +	unsigned int index = f->index;
->  	unsigned int i;
->  
->  	for (i = 0; i < ARRAY_SIZE(mxc_isi_formats); i++) {
->  		const struct mxc_isi_format_info *fmt = &mxc_isi_formats[i];
->  
-> +		if (f->mbus_code && fmt->mbus_code != f->mbus_code)
-> +			continue;
-> +
->  		if (!(fmt->type & type))
->  			continue;
->  
+> base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+> 
 
 -- 
 Regards,
 
-Laurent Pinchart
+Sakari Ailus
