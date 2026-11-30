@@ -1,49 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055964;
-	b=GdwV8Hm18XdZe1ByiDdjQVcqydeRlvtdFgFjCmsjVICjIFh4uSS4UKAX3sDIfHKJRuEY
-	 nWyhURMDYrMSDuy7Zqh7MEGs38YtkoIM1x70BceBElzxGPU9DGKObNxxs610txC3x9MB5
-	 B1HftEPCIG4uVzMPSoS0F0+y1txLsNmzyhQZ43iB+UtSydnEQSYROtmQASH+SacGf6dZ2
-	 A4YyOT/nn7RiS5nA+m9ZfmXtKe2e22EpDocTmAhlTffeVUlFYfwuCaDaD+3ZC/LMTdkz0
-	 MENpp8EuIhzcW1d4ShWIsy2dOE7VDsGaUBiph/r2Wo5nX93/t35tVuFNspn6W4aiQHQ==
+	t=1796056175;
+	b=VjYV1AhiBJYi8c+kwGUubgDR9Xjg8tNdfIsutEPfSvNKHuVASeiBlnt/2LFIO3QCkWnN
+	 6WDkc1JKpo0gItGpKxViYvWkoi0314Ok3xACv8XAhIbyRfbJjVufBB086gkku0S68be6s
+	 u+R5UKyyCC3iaMWAazktTVkcLPg5j1q7ce3SNslg6hTJK6+5B9RRsrPGZRqvwI1JGgjnS
+	 5vpGCISFEruBkBK4/PgUVlHGtMvbDg0lSXVP59Gj/zPEyXDyGb7EYMrB/sJCNs3swEnWD
+	 3+VSGHAWgtg+YUBgjBuHopQ1WAalZbA4wMVp6ZF46JlU/9SOal1F+12YQf9x57W98ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055964;
-	h=DMARC-Filter:Received:DKIM-Signature:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:In-Reply-To:References:Subject:From:Cc:To:
-	 Date:Message-ID:User-Agent;
-	bh=zg1+KQHyE9E9gAg3FnEzdq28tYsrMuZ1Sfu3jLvtADQ=;
-	b=oRyZ+AzTY4MpbrlT+5SW12zQBw+Ek4Me907sAVjZjvtNIf/tPihcatP34a3qS2z/YR6u
-	 dxCKlXj8s4UhpHeSfDmHCT+V9NYtxsWMpKVvPA9u3stimkfrlZI721YEwBWDd8xhuNBHN
-	 n/B63utkFVPEToHDjBq9yxbhv54a+aT1qWvDegGhEzAHxF+nBAw+9E2KyFQJKfEIjMN5+
-	 +6WLeJWea1JCVD4VCGMVNrqeaL92dBID++AyFHvR8O7yguds7UWFPSDedBpvNPu/APNzS
-	 ZXxpNZIeI1GTT8qRNHhMUFF5azXJtEiDkpdwIkKFC+ARkRUYVz85An7/37KkQ3/Bn9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056175;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=ZFJ4ujY4Ys48BtPj96Tf2Dls2E35AKjMEp/9UK4CuOU=;
+	b=LAJfD+kCvWGDpCRrMheVbyTo8fsoPwXK+knwDVQy2wHfYkL3p3JCOvUKG4RosydQ+4va
+	 IGlQ5L+Pg24kcjSIcSe+G9obkWUwq+F2XnnZunZmZV7sS9zUYE/rizj8HDPezSqUWaHeM
+	 VYqrGgXJ7K1ntr/nEbMZ6oZHn1/ZPdQsURqxHCDGlTybPBnmIg9mODgrZoimtKwk4mN5x
+	 9vDl0KSlDn6iSQY9xwlb2Y5JEfKph+r0c4PYw22v4oz/wX1PokUgJbwtS/CjVWrXFxpfW
+	 FlqENIz95vjWlvORPME2671hSKdCs7FraTlPwrCqCt5G/QqgIUguS5J/qK4fEYbHcwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=GcGylSJo;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	dmarc=pass header.from=ragnatech.se;
+	spf=pass smtp.mailfrom=ragnatech.se;
+	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=ivH6b8Jm;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=YDZ6L2zm;
+	arc=none smtp.remote-ip=103.168.172.158
+Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4434C606A31C;
-	Mon, 30 Nov 2026 16:26:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4434C606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 311C9606A325
+	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 16:29:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 311C9606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=GcGylSJo
-Received: from mail.ideasonboard.com (unknown [IPv6:2401:4900:1c67:cdf:7464:6c04:36e4:ee87])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 864684B0;
-	Mon, 30 Nov 2026 17:23:23 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796055804;
-	bh=JU0dYqVSBOl0w/FuMaY00lmvRAqEo7lxjI+z/a1hbhE=;
-	h=In-Reply-To:References:Subject:From:Cc:To:Date:From;
-	b=GcGylSJoGIFgcVPIHCgAZMigXlmFNXhUW6J1So9Q2bT2bLHRPEX2PyoYFsjjQXxUc
-	 Wi+8vYGoih4t+doIzrQ7bt0bu9Xr0J/WMrZuhMWhQjaIRmU/k2xm1ptygXuMZ6iMD+
-	 T6JgwXW8HYnx6777EUR/ztD1xndOyvUUDrfdOYzs=
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=ivH6b8Jm;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=YDZ6L2zm
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 4E8351400933
+	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 11:29:34 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-10.internal (MEProxy); Mon, 30 Nov 2026 11:29:34 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796056174;
+	 x=1796142574; bh=ZFJ4ujY4Ys48BtPj96Tf2Dls2E35AKjMEp/9UK4CuOU=; b=
+	ivH6b8JmgUX1kcEgZ6QGBI+VbQp4BgK1Qv/tAmdTD+MX5kfyZKQGg9DumaXTwNoN
+	4nNOWYWj1JQTI7wHjXeucToG/jQt6vDtptwydvVUdMEBo9lkwQtFb58v8R0NC/8T
+	BRq7kFX37htlTiK147zts4uYOvZls1Bu+yE08rqbY7wo0BVBPdgBP4cQfrYv793B
+	4ed+zNJMpJnwVSIahzjXc++KwoRE1qvycnM0f9zW9KBLhmfQ6/P88KhH9j7Juojl
+	QSOe4Tt+n1Z700trzC4s9/AWp5l0VK5um2TQ8tVyb78Y+y17ztGPhjTrZ3K0Qf3S
+	SDCb+Zh/N3UMdE2wwGYSKg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796056174; x=
+	1796142574; bh=ZFJ4ujY4Ys48BtPj96Tf2Dls2E35AKjMEp/9UK4CuOU=; b=Y
+	DZ6L2zmWuhDd/k7wikZs2lD+pXGyteyppGAKYozNXLzzvOEb44K2+BJJRC8BCf2A
+	D5r5HrPa/hh3DrtHcgWHrsFT5eHGVcBzU2GBGeCLtfuiA0uE4kfY786ZefM1yO+h
+	tHxDkxea93KWxo0613lA8W4HK0Tm6wvnEb/A2FOwC3Aqg77AN5DU14v7Ydi3I57F
+	Ul3rUDhMflTBzqZknZfogDjp/l2WEbYxD02tDxVba6RW74+WDd9wp+DDJTnZrGQ6
+	tgsEhGeF3tI+7IY4WOX80pL8EeOPrsYUK+5VkvbAza+xm0L6xg1IVFD6nJ8FFmNp
+	1V+CAUlCMbTth7bKj/WSQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ragnatech.se a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796056174; d=ragnatech.se;
+	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
+	rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm2:rsa-sha256:fP7CarDbnR2OQKKKWsH5arMlNc08Wn+IfK86XqwSqttEcwT
+	KLYET2LYM2GxHUPbXrjqn4Nso4+vXrTHFiAlf6cfKkj70zvXva/ElHB3Ye1VavQL
+	mOj10G8+XQptxnFBSZG85KDHXcZEb2QfNRKTJPkafgS0H89T6L3qVP1I6KLITg6I
+	g0ZS9C1A1v2sbivxNExXIl4dMQ4VoJUYvz93EfeJRvedGOag+ZGgJ9YN6sQ5/JIi
+	/0ipSQKK2aW9W4D4n5U9NdzfauKzyRXLAeR1LZ9DLd9Y3s76drCSxT4nITULkfq9
+	UwI40c5hXF00bChjyCgpXtbBjK04D5vjKf9MdnQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:A07fBUsqQUHUEnPja3No6QS1f3jCaSaoSA1U7K7Dh0c=:m6xH5cuccPYlB47oQC07XPwPieiVifABWqJRjdOinS8=;
+X-ME-Sender: <xms:bqQNawGMH1XJ0obNEvBAki6MCj7IG1VZqsKbPY25XP5Qmh-LZnX2VA>
+    <xme:bqQNa15p7_wIRTTohndDesxFJGJSJJKMMoC3ARBCwlDPrqtTMy-XL55nFkUGuwQ9X
+    qXM6ZzsCCIP1tkvCRqaBLLR9oKcjBOq16MLHCMgMrzXeD3-5AQ21ME>
+X-ME-Received: <xmr:bqQNa-mJ6OTeHBxcesTC9uzPRcZg_8LIUD8z5TQF4Cdv8kMiFJqt7oWNRwtgYCKiJg30t5aujV4I3LmCPOg1Q1Ic6KLC_EQ>
+X-ME-Proxy-Cause: dmFkZTGaKie21/XPxha+Ai7cTevwvZ+wpmT8utUe7SMeck7ShXlS5OVPNGnke+mMYu0LQm
+    3SwceN78rT+Sg2TO0S20i2rNNI+5cN6nTOc9lmZa/QJIeHnQNwsJXIsMuI0TOCQo/gWE6k
+    lX+rPC9qaR5k/FKsjLswlcHgGytsjwKwUw0KuTGL1rzIcPiNtVUY7ApvWyPQpTHOLb/eDz
+    zgZ7PGSqcpKSKAKnehqSTLKv6KK0921IX85M4onasgYh5bIVxfPFGdC7BpCme687HCLYtU
+    Z4BX5f/LnQ3NoSOlhxh3YjMeTBMBe3Ym4hyCuuOMZ16tusIHD1QxdueuAtbSLgGHizifIq
+    jQeW43UHhrk4H4xP+HwUdxYCnAkeqr1zUr2EAyyBEZTHGLzywRFtfRU9/NmQF0btGajjOH
+    8qGo3NUM71N3IHtkJRcoZFEgTmAhzBDe+vGRfBsOQWxWoYknj0nialpjTrX5vCfrnRR8bb
+    7rqUiU0/7Cmdnzejk3B0c0CaMOVFXJW7pKRGI5x7qHyd0F7y9/uRnKihZOg8c2fKgpsTp5
+    JXY06vh2MqnbL9+v8Hf58uoQR4K3DqtsEWlRTYEL1+t0WnlFEPYuffJkBJ4DMtCPgYvyR6
+    MI6fNiCkXA5YT6jqX760OsxK2106codjZet7Foc7TP/ECws5YKCwuPvKBFPQ
+X-ME-Proxy: <xmx:bqQNa44PK8T_qccj_G2nJTEeIJ6Y8xQonpXfAquG_183kebSB6K3rg>
+    <xmx:bqQNa3QLVQ08vAV72FyExNAnb2kSiMep6SKFd--Bw6XD03Uh3brrlQ>
+    <xmx:bqQNa-yPchUPsl80g96ry_YMY_Anxscl-_5p0BHaYM1S_ResoL39JQ>
+    <xmx:bqQNa3q4ZfhAkjU56E6U2rNUoO93TAcdyST29xVW8bR9lugob5Eofg>
+    <xmx:bqQNa5mdkdcMXW3zp16CwleKd7cgAG_Ap320IDKGPK4FhD3luBGH-m7g>
+Feedback-ID: i80c9496c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 30 Nov 2026 11:29:33 -0500 (EST)
+Date: Mon, 30 Nov 2026 17:29:17 +0100
+From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+To: =?utf-8?Q?Barnab=C3=A1s_P=C5=91cze?= <barnabas.pocze+renesas@ideasonboard.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+	linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v1] media: rcar-vin: Use V4L2_COLORSPACE_RAW for raw
+ formats
+Message-ID: <20261130162818.GD3157946@ragnatech.se>
+References: <20261127102942.2208296-1-barnabas.pocze+renesas@ideasonboard.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -53,299 +131,74 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <CAPY8ntC+qNamsweAGYt5kuzCik3f571htdo8=BF9nQ9A+2AWmg@mail.gmail.com>
-References: <20261029-media-starvis2-v7-0-b33a1332fdfc@raspberrypi.com> <20261029-media-starvis2-v7-11-b33a1332fdfc@raspberrypi.com> <20261130040811.GF4286@killaraus.ideasonboard.com> <CAPY8ntC+qNamsweAGYt5kuzCik3f571htdo8=BF9nQ9A+2AWmg@mail.gmail.com>
-Subject: Re: [PATCH v7 11/18] media: sony-starvis2: Add support for IMX662
-From: Jai Luthra <jai.luthra@ideasonboard.com>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Alexander Shiyan <eagle.alexander923@gmail.com>, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-To: Dave Stevenson <dave.stevenson@raspberrypi.com>, Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Date: Mon, 30 Nov 2026 21:55:53 +0530
-Message-ID: <179605595333.15503.5537212855160862455@freya>
-User-Agent: alot/0.13.dev36+g0928cd14e
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261127102942.2208296-1-barnabas.pocze+renesas@ideasonboard.com>
 
-Hi Laurent, Dave,
+Hi Barnabás,
 
-Quoting Dave Stevenson (2026-11-30 21:13:12)
-> Hi Laurent
->=20
-> On Mon, 30 Nov 2026 at 04:08, Laurent Pinchart
-> <laurent.pinchart@ideasonboard.com> wrote:
-> >
-> > On Thu, Oct 29, 2026 at 02:18:32PM +0000, Dave Stevenson wrote:
-> > > IMX662 is a 1080p Starvis 2 sensor that follows the same programming
-> > > pattern as IMX678, so add it to the newly parameterised common
-> > > driver.
-> > >
-> > > Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
-> > > ---
-> > >  drivers/media/i2c/sony-starvis2.c | 155 ++++++++++++++++++++++++++++=
-++++++++++
-> > >  1 file changed, 155 insertions(+)
-> > >
-> > > diff --git a/drivers/media/i2c/sony-starvis2.c b/drivers/media/i2c/so=
-ny-starvis2.c
-> > > index 27357cc293be..2db9ac28308a 100644
-> > > --- a/drivers/media/i2c/sony-starvis2.c
-> > > +++ b/drivers/media/i2c/sony-starvis2.c
-> > > @@ -8,6 +8,8 @@
-> > >   * Currently supported are:
-> > >   * IMX678: Diagonal 8.86 mm (Type 1/1.8) CMOS image sensor with 8.40=
- M effective
-> > >   *         pixels.
-> > > + * IMX662: Diagonal 6.45mm (Type 1/2.8) CMOS image sensor with 2.12 =
-M effective
-> > > + *         pixels.
-> >
-> > Let's sort entries alphabetically, here and everywhere below.
-> >
-> > >   *
-> > >   * Copyright (C) 2026 Ideas On Board Oy.
-> > >   * Copyright (C) 2026 Raspberry Pi
-> > > @@ -663,6 +665,136 @@ static const struct starvis2_variant imx678_var=
-iant_def =3D {
-> > >       .hmax_min_pixel_array =3D 550,
-> > >  };
-> > >
-> > > +static const struct cci_reg_sequence imx662_common_regs[] =3D {
-> > > +     { CCI_REG8(0x3444), 0xac },
-> > > +     { CCI_REG8(0x3492), 0x08 },
-> > > +     { CCI_REG8(0x3b00), 0x39 },
-> > > +     { CCI_REG8(0x3b23), 0x2d },
-> > > +     { CCI_REG8(0x3b45), 0x04 },
-> > > +     { CCI_REG8(0x3c0a), 0x1f },
-> > > +     { CCI_REG8(0x3c0b), 0x1e },
-> > > +     { CCI_REG8(0x3c38), 0x21 },
-> > > +     { CCI_REG8(0x3c44), 0x00 },
-> > > +     { CCI_REG8(0x3cb6), 0xd8 },
-> > > +     { CCI_REG8(0x3cc4), 0xda },
-> > > +     { CCI_REG8(0x3e24), 0x79 },
-> > > +     { CCI_REG8(0x3e2c), 0x15 },
-> > > +     { CCI_REG8(0x3edc), 0x2d },
-> > > +     { CCI_REG8(0x4498), 0x05 },
-> > > +     { CCI_REG8(0x449c), 0x19 },
-> > > +     { CCI_REG8(0x449d), 0x00 },
-> > > +     { CCI_REG8(0x449e), 0x32 },
-> > > +     { CCI_REG8(0x449f), 0x01 },
-> > > +     { CCI_REG8(0x44a0), 0x92 },
-> > > +     { CCI_REG8(0x44a2), 0x91 },
-> > > +     { CCI_REG8(0x44a4), 0x8c },
-> > > +     { CCI_REG8(0x44a6), 0x87 },
-> > > +     { CCI_REG8(0x44a8), 0x82 },
-> > > +     { CCI_REG8(0x44aa), 0x78 },
-> > > +     { CCI_REG8(0x44ac), 0x6e },
-> > > +     { CCI_REG8(0x44ae), 0x69 },
-> > > +     { CCI_REG8(0x44b0), 0x92 },
-> > > +     { CCI_REG8(0x44b2), 0x91 },
-> > > +     { CCI_REG8(0x44b4), 0x8c },
-> > > +     { CCI_REG8(0x44b6), 0x87 },
-> > > +     { CCI_REG8(0x44b8), 0x82 },
-> > > +     { CCI_REG8(0x44ba), 0x78 },
-> > > +     { CCI_REG8(0x44bc), 0x6e },
-> > > +     { CCI_REG8(0x44be), 0x69 },
-> > > +     { CCI_REG8(0x44c0), 0x7f },
-> > > +     { CCI_REG8(0x44c1), 0x01 },
-> > > +     { CCI_REG8(0x44c2), 0x7f },
-> > > +     { CCI_REG8(0x44c3), 0x01 },
-> > > +     { CCI_REG8(0x44c4), 0x7a },
-> > > +     { CCI_REG8(0x44c5), 0x01 },
-> > > +     { CCI_REG8(0x44c6), 0x7a },
-> > > +     { CCI_REG8(0x44c7), 0x01 },
-> > > +     { CCI_REG8(0x44c8), 0x70 },
-> > > +     { CCI_REG8(0x44c9), 0x01 },
-> > > +     { CCI_REG8(0x44ca), 0x6b },
-> > > +     { CCI_REG8(0x44cb), 0x01 },
-> > > +     { CCI_REG8(0x44cc), 0x6b },
-> > > +     { CCI_REG8(0x44cd), 0x01 },
-> > > +     { CCI_REG8(0x44ce), 0x5c },
-> > > +     { CCI_REG8(0x44cf), 0x01 },
-> > > +     { CCI_REG8(0x44d0), 0x7f },
-> > > +     { CCI_REG8(0x44d1), 0x01 },
-> > > +     { CCI_REG8(0x44d2), 0x7f },
-> > > +     { CCI_REG8(0x44d3), 0x01 },
-> > > +     { CCI_REG8(0x44d4), 0x7a },
-> > > +     { CCI_REG8(0x44d5), 0x01 },
-> > > +     { CCI_REG8(0x44d6), 0x7a },
-> > > +     { CCI_REG8(0x44d7), 0x01 },
-> > > +     { CCI_REG8(0x44d8), 0x70 },
-> > > +     { CCI_REG8(0x44d9), 0x01 },
-> > > +     { CCI_REG8(0x44da), 0x6b },
-> > > +     { CCI_REG8(0x44db), 0x01 },
-> > > +     { CCI_REG8(0x44dc), 0x6b },
-> > > +     { CCI_REG8(0x44dd), 0x01 },
-> > > +     { CCI_REG8(0x44de), 0x5c },
-> > > +     { CCI_REG8(0x44df), 0x01 },
-> > > +     { CCI_REG8(0x4534), 0x1c },
-> > > +     { CCI_REG8(0x4535), 0x03 },
-> > > +     { CCI_REG8(0x4538), 0x1c },
-> > > +     { CCI_REG8(0x4539), 0x1c },
-> > > +     { CCI_REG8(0x453a), 0x1c },
-> > > +     { CCI_REG8(0x453b), 0x1c },
-> > > +     { CCI_REG8(0x453c), 0x1c },
-> > > +     { CCI_REG8(0x453d), 0x1c },
-> > > +     { CCI_REG8(0x453e), 0x1c },
-> > > +     { CCI_REG8(0x453f), 0x1c },
-> > > +     { CCI_REG8(0x4540), 0x1c },
-> > > +     { CCI_REG8(0x4541), 0x03 },
-> > > +     { CCI_REG8(0x4542), 0x03 },
-> > > +     { CCI_REG8(0x4543), 0x03 },
-> > > +     { CCI_REG8(0x4544), 0x03 },
-> > > +     { CCI_REG8(0x4545), 0x03 },
-> > > +     { CCI_REG8(0x4546), 0x03 },
-> > > +     { CCI_REG8(0x4547), 0x03 },
-> > > +     { CCI_REG8(0x4548), 0x03 },
-> > > +     { CCI_REG8(0x4549), 0x03 },
-> > > +     { STARVIS2_REG_WDMODE, 0x00 },
-> > > +     { STARVIS2_REG_MDBIT, 0x01 },
-> > > +     { STARVIS2_REG_XXS_DRV, 0x00 },
-> > > +};
-> > > +
-> > > +static const u16 imx662_min_hmax_2lane[] =3D {
-> > > +     [STARVIS2_LINK_FREQ_297MHZ] =3D 1980,
-> > > +     [STARVIS2_LINK_FREQ_360MHZ] =3D 1980,
-> > > +     [STARVIS2_LINK_FREQ_445MHZ] =3D 1188,
-> > > +     [STARVIS2_LINK_FREQ_594MHZ] =3D 990,
-> > > +     [STARVIS2_LINK_FREQ_720MHZ] =3D 990,
-> > > +     [STARVIS2_LINK_FREQ_891MHZ] =3D 990,
-> > > +     [STARVIS2_LINK_FREQ_1039MHZ] =3D 990,
-> > > +     [STARVIS2_LINK_FREQ_1188MHZ] =3D 990,
-> > > +};
-> > > +
-> > > +static const struct starvis2_variant imx662_variant_def =3D {
-> >
-> > There are no variants other than this one, so you can call it
-> > imx662_variant (or starvis2_variant_imx662). Same for all other models.
-> >
-> > > +     .name =3D "imx662",
-> > > +     .id_reg =3D CCI_REG16_LE(0x4d1c),
-> > > +     .id_mask =3D 0x3ff,
-> > > +     .id_value =3D 0x296,
-> > > +     .native_area =3D {
-> > > +             .top =3D 0,
-> > > +             .left =3D 0,
-> > > +             .width =3D 1937,
-> > > +             .height =3D 1101,
-> > > +     },
-> > > +     .active_area =3D {
-> > > +             .top =3D 0,
-> > > +             .left =3D 0,
-> > > +             .width =3D 1936,
-> > > +             .height =3D 1096,
-> > > +     },
-> > > +     .pixel_rate =3D 222750000,
-> > > +     .pix_per_clk =3D 3,
-> >
-> > 3 is a fairly strange value. Where does it come from ?
->=20
-> See your request to reinstate the comment
-> -/*
-> - * The internal readout clock runs at 74.25 MHz. In one cycle the AD rea=
-ds 8
-> - * pixels, thus giving us a rate of 74.25 * 8 =3D 594 MPix/s
-> - */
-> It's the number of pixels per 74.25MHz clock that the sensor reads out.
-> IMX678 reads out 8. IMX662 reads out 3. HMAX is programmed in units of
-> 74.25MHz clock.
->=20
-> Same on IMX908 where it reads 16 pixels per 74.25MHz clock cycle.
->=20
+Thanks for your work.
 
-I think for both IMX908 and Starvis 2 sensors, this multiplication factor
-can be mapped quite cleanly to the `num_of_vt_lanes` defined in the CCS
-specification (I know these sensors are no where close to that model, but
-still)
+On 2026-11-27 11:29:42 +0100, Barnabás Pőcze wrote:
+> In `rvin_mc_try_format()`, `RVIN_DEFAULT_COLORSPACE` is used unconditionally.
+> That corresponds to the SRGB color space. However, this is reported even for
+> raw formats, where `V4L2_COLORSPACE_RAW` would be a better fit.
+> 
+> So check if the adjusted pixel format has bayer encoding and if so, report
+> the raw color space, otherwise fall back to `RVIN_DEFAULT_COLORSPACE`.
+> 
+> Fixes: e87c1a81f158d ("media: rcar-vin: Add support for MEDIA_BUS_FMT_SRGGB8_1X8 format")
+> Signed-off-by: Barnabás Pőcze <barnabas.pocze+renesas@ideasonboard.com>
+> ---
+> 
+> This is an RFC because this approach feels a bit ad-hoc, and while it solves the
+> issue at hand, maybe there is a better solution.
 
-"line_length_pck shall be based on vt_pix_clk_freq_mhz * num_of_vt_lanes."
+I thin this works and it solves the issue,
 
-Which does make me think 3 is a bit odd (in both senses of the word), and a
-value of 4 might make more sense. We'll need input from Sony to be sure.
+Reviewed-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
 
-> (More likely there's a PLL multiplying by that factor rather than it
-> actually actioning multiple pixels per clock cycle, but that's
-> semantics)
->=20
+> 
+> ---
+>  drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c | 10 +++++++---
+>  1 file changed, 7 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c b/drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c
+> index 4961d28f42c78..28573c0bde863 100644
+> --- a/drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c
+> +++ b/drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c
+> @@ -543,19 +543,23 @@ static int rvin_subscribe_event(struct v4l2_fh *fh,
+>  static void rvin_mc_try_format(struct rvin_dev *vin,
+>  			       struct v4l2_pix_format *pix)
+>  {
+> +	rvin_format_align(vin, pix);
+> +
+>  	/*
+>  	 * The V4L2 specification clearly documents the colorspace fields
+>  	 * as being set by drivers for capture devices. Using the values
+>  	 * supplied by userspace thus wouldn't comply with the API. Until
+>  	 * the API is updated force fixed values.
+>  	 */
+> -	pix->colorspace = RVIN_DEFAULT_COLORSPACE;
+> +	if (v4l2_is_format_bayer(v4l2_format_info(pix->pixelformat)))
+> +		pix->colorspace = V4L2_COLORSPACE_RAW;
+> +	else
+> +		pix->colorspace = RVIN_DEFAULT_COLORSPACE;
+> +
+>  	pix->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(pix->colorspace);
+>  	pix->ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(pix->colorspace);
+>  	pix->quantization = V4L2_MAP_QUANTIZATION_DEFAULT(true, pix->colorspace,
+>  							  pix->ycbcr_enc);
+> -
+> -	rvin_format_align(vin, pix);
+>  }
+>  
+>  static int rvin_mc_try_fmt_vid_cap(struct file *file, void *priv,
+> -- 
+> 2.56.1
+> 
 
-But yes, for now I think 3 is fine. Practical implication of getting this
-wrong is reporting negative values for the HBLANK. IIRC you mentioned
-testing the sensor with various link frequencies and lanes to find the
-value of 3, so it should be alright.
-
-Thanks,
-Jai
-
-> > > +     .common_regs =3D imx662_common_regs,
-> > > +     .num_common_regs =3D ARRAY_SIZE(imx662_common_regs),
-> > > +     .vmax_default =3D 1136,
-> > > +     .hmax_min_link_freq =3D imx662_min_hmax_2lane,
-> > > +     .hmax_min_pixel_array =3D 990,
-> > > +};
-> > > +
-> > >  struct starvis2_model_info {
-> > >       enum starvis2_type type;
-> > >       const u32 *codes;
-> > > @@ -693,6 +825,26 @@ static const struct starvis2_model_info imx678_a=
-utodetect_info =3D {
-> > >       .auto_detect_mono =3D &imx678_aamr_info,
-> > >  };
-> > >
-> > > +static const struct starvis2_model_info imx662_aaqr_info =3D {
-> > > +     .type =3D STARVIS2_COLOR,
-> > > +     .codes =3D codes_bayer,
-> > > +     .num_codes =3D ARRAY_SIZE(codes_bayer),
-> > > +     .variant =3D &imx662_variant_def,
-> > > +};
-> > > +
-> > > +static const struct starvis2_model_info imx662_aamr_info =3D {
-> > > +     .type =3D STARVIS2_MONOCHROME,
-> > > +     .codes =3D codes_monochrome,
-> > > +     .num_codes =3D ARRAY_SIZE(codes_monochrome),
-> > > +     .variant =3D &imx662_variant_def,
-> > > +};
-> >
-> > Given that the media bus codes are the same across all variants, it
-> > could be nice not to store them in starvis2_model_info structure.
->=20
-> Agreed, and I've just made the same comment on 4/12.
-> It was keeping the code in the same style as the original imx678,
-> although it was largely redundant there too.
->=20
->   Dave
->=20
-> > > +
-> > > +static const struct starvis2_model_info imx662_autodetect_info =3D {
-> > > +     .variant =3D &imx662_variant_def,
-> > > +     .auto_detect_colour =3D &imx662_aaqr_info,
-> > > +     .auto_detect_mono =3D &imx662_aamr_info,
-> > > +};
-> > > +
-> > >  static const char * const starvis2_supply_name[] =3D {
-> > >       "avdd",  /* Analog (3.3V) supply */
-> > >       "dvdd",  /* Digital Core (1.1V) supply */
-> > > @@ -1528,9 +1680,12 @@ static const struct dev_pm_ops starvis2_pm_ops=
- =3D {
-> > >  };
-> > >
-> > >  static const struct of_device_id starvis2_of_match[] =3D {
-> > > +     { .compatible =3D "sony,imx662-aamr", .data =3D &imx662_aamr_in=
-fo },
-> > > +     { .compatible =3D "sony,imx662-aaqr", .data =3D &imx662_aaqr_in=
-fo },
-> > >       { .compatible =3D "sony,imx678-aamr", .data =3D &imx678_aamr_in=
-fo },
-> > >       { .compatible =3D "sony,imx678-aaqr", .data =3D &imx678_aaqr_in=
-fo },
-> > >       /* for non-conforming DTs that rely on runtime check */
-> > > +     { .compatible =3D "sony,imx662", .data =3D &imx662_autodetect_i=
-nfo },
-> >
-> > See my comment in 04/18.
-> >
-> > >       { .compatible =3D "sony,imx678", .data =3D &imx678_autodetect_i=
-nfo },
-> > >       { /* sentinel */ }
-> > >  };
-> >
-> > --
-> > Regards,
-> >
-> > Laurent Pinchart
+-- 
+Kind Regards,
+Niklas Söderlund
