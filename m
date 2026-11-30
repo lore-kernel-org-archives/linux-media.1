@@ -1,47 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045490;
-	b=sQAP0y2kPU7RzsAWAMgMTgJHMHmYcI7Ivg2VSZ7Uwr+RLSKG8xtUTaIZyFyfLqNQMe+T
-	 fPThPQjDnzCzwdEpxogSwJJ3lsSsqq+iNxcrL1i2YeNxLCN4sIUlDKuzWODkgYi0k6hQw
-	 kncvaczWJ0uD/lSFkRDfneZkbHFDpspjkooSGNlX3fvQbaJLEDWZIhKCs9WWPpz7GhSz8
-	 NevDAcOjajwhiCwhb+uw5aUL2xkoq7cVgW23JN7voeCIpLdT89Kly081jZ1U8EfnxDL6V
-	 zqTiagCM9hv6Lc9f0pMUhTxDicjnyaI/rXE770RbjVFjTaUrNoq+Zz5iLwunZXOSfNQ==
+	t=1796045509;
+	b=XLQQ8Yi0aj1btrgO7qO5F4QAF92j0OBo/scRVC4C5AYPHsi66QO7Feyy2ZNIEx8NHYbV
+	 xuZovwgRMnVaRxdsEClyO6acWazODyaCcWI2qCyuglQuBRjutrHX8cwSgWoSziz6aZogt
+	 12EbINHFfT3LpMP9l2IE3E92qnuJYGGuxJuSiTy6avTWDbX0QfypoGBNNboxD+c2hOrjy
+	 cqtReNMLAbLiHKHD/+X/091emidumIuUNt72sZpQFj0TkaFkmyRJE/au/8lcmlULlFtU6
+	 vg6is/eBplHtVnCUq3noNcw2pnx6P8oK2hAimGj1mDe/BI3BBwX5UW8GQk5rWziYdPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045490;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=gsplKPhnJIKAQ/u5T2KE12b5xZUeLLnEgcD2pys59as=;
-	b=2z8jl6dpjIhFAJ3yJLxcgb8MBun9+O4Gxi85YOwdKdb9pl3VUJlu+uRDnDqQmzIfvJu7
-	 4yb3bu1iLqM2t4qrG4dfBYTjzoPvNQ+x9pKW21gJPnrBApnsBYpHdoUlm36I7QhCCHBOd
-	 3YToPadXda+oAlRM+ENzLktzh+TnH6aOh8uT3hSDAWn7+hlv6QlbirAjO8BMbdTAYcZ8T
-	 FpJFvNtm5tjUuORoQJhn6VDEzioBQaFA5RbXzXuHhqV1Hbal9HLpRyuANz+qtfv3n9djX
-	 kJAMKz27Sy171MnSE7aHmJ13psq+H2d8LNJNfRYq6nDY+IZ+PcJ3VblAlR1dkIxvwMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045509;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=NTYQeJFcDXgDc00PBwXt5QYKCIwT+hLbyQZ2PGaYcTY=;
+	b=nvlIO5zshmg3se1u4PfUbsD5Cr/Ka6JkWht8KljYex6ze+6TnxeiTLmcxEmt7j0f/bJT
+	 uy3W9bNA5WInDOv0yduFMhjhXV8eLRwMSuez4n0LFcSXlwo0GzT00xJXWrVbWRWj15upi
+	 lYQ9k0n07HpuHWfW5ELPLwc+m9GSqnOYDDu+fO95RoPjxCaNXqjmD6FN+kmvTgw9ksBWL
+	 ovuFSqFGzEm/RLrBNfFEyTBX7QM6S7mq2R3MXcFbARJuV8yQXBXxpGVBDdy3S2MTtdjzh
+	 IflDmKYQga/LBvzVMPb/fRYhaJTHCvHEI1HjvLtnpRA8nb1kYY1SX4iS/tNIBIytIAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4NYhTsq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=L+RRTzqH;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E039606A336;
-	Mon, 30 Nov 2026 13:31:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A12C7606A329;
+	Mon, 30 Nov 2026 13:31:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A12C7606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4NYhTsq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A4EE1F0089A;
-	Mon, 30 Nov 2026 13:31:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796045489;
-	bh=gsplKPhnJIKAQ/u5T2KE12b5xZUeLLnEgcD2pys59as=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=l4NYhTsqnijYS83Y/mh/SRYJsDjDHRp25aZPMJH+7xR/vDzC102kymvoLG8FiaY0+
-	 D3Vfcnz6eBny/icAFWkhykiI6CDkv4zKREexGa6onKcRzfVPE1KVrsnnRqRI1bJwaK
-	 JM4FIIvje6p8TPfIbybqJUDk0tX5Ir1/ArLpBwytoYJeHQh3LWRPGB9fiFcACIWVzq
-	 XMcE9M/PB7GfFKGXwc0XlP5WD6p2w5OKUgDovmbKSpFUpdXrRxv2Iv6ZxN76iOS9UZ
-	 Pp4lGaTiC+0oSEESDawGGqLZi/D+gi8zIySpbyajWW64FrCPAxhS3GYYlODe6MQLT9
-	 7yV+B5jX5qCyg==
-Message-ID: <b1edb704-4185-4ca5-9519-dde3db860f78@kernel.org>
-Date: Mon, 30 Nov 2026 14:31:26 +0100
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=L+RRTzqH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=NT
+	YQeJFcDXgDc00PBwXt5QYKCIwT+hLbyQZ2PGaYcTY=; b=L+RRTzqHxmMXMBfb32
+	JEnQOjwB0630tOjArmKC60yxXH/QY5W1VoYi4/9WKnG0Pty0/KvYHvusIdP3qTIz
+	L1brMRTS26ZwiiD67AFvyXi1RcAPk03A4+kPS85Q5MUP50QxVE94jsZiL+sLLpHe
+	iteV+n+V4+gRDzVp7YVhYJlZU=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3P1mqeg1rj+JtMA--.59849S2;
+	Mon, 30 Nov 2026 21:31:23 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: mchehab@kernel.org
+Cc: y-abhilashchandra@ti.com,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	hppiscas@163.com
+Subject: [PATCH] media: ti: cal: select REGMAP_MMIO
+Date: Mon, 30 Nov 2026 21:31:20 +0800
+Message-ID: <20261130133120.85015-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -51,110 +61,45 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] media: uvcvideo: Sort all the uvc_ids quirks
-To: Ricardo Ribalda <ribalda@chromium.org>,
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261002-uvc-sorted-v1-0-65f52e4d7e16@chromium.org>
- <20261002-uvc-sorted-v1-3-65f52e4d7e16@chromium.org>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261002-uvc-sorted-v1-3-65f52e4d7e16@chromium.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3P1mqeg1rj+JtMA--.59849S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWrKw13AFW5ur13Ww1xGFykKrg_yoW8Jry8pr
+	Z7K3yfAr97G3yYya1jya4fuFW3uwnYqFW7uF93uw4kuF98CF9I9w12qa13tFyDJrn3G3y3
+	WryFga1fAa1UZr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRRbyPUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7gvmr2sNeqtGVAAA3J
 
-Hi,
+cal.c initializes an MMIO regmap using regmap_init_mmio(), but
+VIDEO_TI_CAL does not select REGMAP_MMIO. The driver can therefore
+be enabled without the required register-transport implementation
+and fail to build.
 
-On 2-Oct-26 17:29, Ricardo Ribalda wrote:
-> We seemed to have some devices out of order. Fix them.
-> 
-> Also, add a couple of auto comments to help the CI identify what parts
-> needs to be sorted.
-> 
-> Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
+Select REGMAP_MMIO so the backend is enabled at the linkage level
+required by this consumer, rather than relying on another driver to
+pull it in.
 
-Thanks, patch looks good to me:
+The issue was found by our static-analysis tool and manually reviewed.
 
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Fixes: 65ee4280f19c ("media: ti-vpe: cal: Add per platform data support")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+AI assistance: gpt 5 (patch preparation and review).
 
-Regards,
+ drivers/media/platform/ti/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-Hans
+diff --git a/drivers/media/platform/ti/Kconfig b/drivers/media/platform/ti/Kconfig
+index 03df561..e0fed67 100644
+--- a/drivers/media/platform/ti/Kconfig
++++ b/drivers/media/platform/ti/Kconfig
+@@ -24,6 +24,7 @@ config VIDEO_TI_CAL
+ 	depends on SOC_DRA7XX || ARCH_K3 || COMPILE_TEST
+ 	select VIDEOBUF2_DMA_CONTIG
+ 	select V4L2_FWNODE
++	select REGMAP_MMIO
+ 	help
+ 	  Support for the TI CAL (Camera Adaptation Layer) block
+ 	  found on DRA72X SoC.
 
-
-
-> ---
->  drivers/media/usb/uvc/uvc_driver.c | 35 +++++++++++++++++++----------------
->  1 file changed, 19 insertions(+), 16 deletions(-)
-> 
-> diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
-> index 049566a4e5f7..45267a59003a 100644
-> --- a/drivers/media/usb/uvc/uvc_driver.c
-> +++ b/drivers/media/usb/uvc/uvc_driver.c
-> @@ -2550,6 +2550,7 @@ static const struct uvc_device_info uvc_quirk_force_y8 = {
->   * Sort these by vendor/product ID.
->   */
->  static const struct usb_device_id uvc_ids[] = {
-> +	/* keep-sorted start block=yes */
->  	/* HP Webcam HD 2300 */
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x03f0, 0xe207, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
-> @@ -2582,6 +2583,22 @@ static const struct usb_device_id uvc_ids[] = {
->  	/* Logitech, Webcam B910 */
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x0823, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_WAKE_AUTOSUSPEND) },
-> +	/* Logitech HD Pro Webcam C920 */
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x082d, USB_CLASS_VIDEO, 1, 0),
-> +	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_RESTORE_CTRLS_ON_INIT
-> +					       | UVC_QUIRK_INVALID_DEVICE_SOF) },
-> +	/* Logitech HD Pro Webcam C925e */
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x085b, USB_CLASS_VIDEO, 1, 0),
-> +	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_INVALID_DEVICE_SOF) },
-> +	/* Logitech HD Pro Webcam C922 */
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x085c, USB_CLASS_VIDEO, 1, 0),
-> +	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_INVALID_DEVICE_SOF) },
-> +	/* Logitech Rally Bar Huddle */
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x087c, USB_CLASS_VIDEO, 1, 0),
-> +	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
-> +	/* Logitech Rally Bar */
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x089b, USB_CLASS_VIDEO, 1, 0),
-> +	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
->  	/* Logitech Quickcam Fusion */
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c1, USB_CLASS_VENDOR_SPEC,
->  					1, 0) },
-> @@ -2600,22 +2617,6 @@ static const struct usb_device_id uvc_ids[] = {
->  	/* Logitech Quickcam OEM Cisco VT Camera II */
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c7, USB_CLASS_VENDOR_SPEC,
->  					1, 0) },
-> -	/* Logitech HD Pro Webcam C920 */
-> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x082d, USB_CLASS_VIDEO, 1, 0),
-> -	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_RESTORE_CTRLS_ON_INIT
-> -					       | UVC_QUIRK_INVALID_DEVICE_SOF) },
-> -	/* Logitech HD Pro Webcam C925e */
-> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x085b, USB_CLASS_VIDEO, 1, 0),
-> -	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_INVALID_DEVICE_SOF) },
-> -	/* Logitech HD Pro Webcam C922 */
-> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x085c, USB_CLASS_VIDEO, 1, 0),
-> -	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_INVALID_DEVICE_SOF) },
-> -	/* Logitech Rally Bar Huddle */
-> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x087c, USB_CLASS_VIDEO, 1, 0),
-> -	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
-> -	/* Logitech Rally Bar */
-> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x089b, USB_CLASS_VIDEO, 1, 0),
-> -	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
->  	/* Logitech Rally Bar Mini */
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08d3, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
-> @@ -2810,6 +2811,8 @@ static const struct usb_device_id uvc_ids[] = {
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x1156, USB_CLASS_VIDEO, 1,
->  					UVC_PC_PROTOCOL_UNDEFINED),
->  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
-> +	/* keep-sorted end */
-> +
->  	/* Generic USB Video Class */
->  	{ USB_INTERFACE_INFO(USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_UNDEFINED) },
->  	{ USB_INTERFACE_INFO(USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_15) },
-> 
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
