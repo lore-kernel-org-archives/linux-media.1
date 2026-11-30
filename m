@@ -1,65 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047051;
-	b=hWzIS79OqAD43ohwt3+kgkWuVtr9VOlKDmPOG5yHtLpc8kvj6L9H4ZXGUFxr5iyFBU6R
-	 1CRLGNZTSpkJ2AvAy3xSDkGe+aGGPRzzMNvT1Ivd/v9R82H+h0nv9ie+fAlbsTUoIDGQn
-	 oDFp0vApG0CVpYcNFciZ6MWaiFdkYCi0lz9WMZcnVrKq55BQsvdg5OV4k+1qYf6sLt5Fd
-	 ixF0TGWudeehn3qHlzLS0MuAPB+ca3UwhTIMA45oFvwaR8kHFsjZjD+zu5BnquesaBnGb
-	 q756xBB7az3pYUk/8+f+WMxGKCkSRML3a9DJsDNtqv5PgrisTXuh/PH9L3H8VhOcVRg==
+	t=1796047150;
+	b=p06Mo4Pzvidwix2COAAhjIDZ6vunn3TpLjI8Aq64dWIjX8G8qqPot8KOIy3R6XpCHFNU
+	 Ypyq1QGcHAzKqbwi6C2AuUHSGzKaEOQi8YMyRILafBuMj3M/P04Y5BKUGe4EEvgDAsWVc
+	 QJMYHMa2Sp1TYJAkU5cf6XXXFhuSDElnIPl4b7QYxU0knTWQTzacKX0ES0u6ZP7n6fd9Y
+	 QIIbCeaSCmg1GHH07mMQH7tOJfk00uDvdZ1GAuodG7NVPNhMTRDvGTLiXYsg6Qe8WWiFG
+	 cTnyLgccn2oLts8EmACzffW0a3bkrnjcN6+es1cVPSBI8XxUJQBycv2KgY4xmG16o1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047051;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=gUS6XlPJMgEvsO/pX6ifUlbfxccvJcUvOr5hh7u+pws=;
-	b=AI6hwg9QcUgM6FZjRAXUWHQiZpbs3Aj1GFCExmi8Syqv9ZdDPABQfCnQ8VSaAqLehWPY
-	 WW1q7y4DPetptAh/eyP+Kej1f2GQaa46xaA+TByFvdgXeEKvQiWvf64WsgosSS0zCP56I
-	 ysBSBIb2EjTnSkvaETMN+x9QK8DSL2ef/0RLoGdhQGZqMaLxIbGN0tt3LFWcdd7AoqE2B
-	 5jz1YY+g7AhJ+UHzwHsxLmG8DPYjg6n70DkomfwO/uF3zyaqMuq1EEsd1Uy1+VZaU0uXZ
-	 AjiT50peZk5BPkzmYhFOP8p7GuYSvP7lhzaLI2TbVSHWHxYczGjQDlwZ7Y4D8BZHXmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047150;
+	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
+	bh=/hQzz2wYB9cQCS0O4twnhgb1olfZc2EQZUlN9vaM1fk=;
+	b=pCBPjKHqXDG0VJananSigqj4yUBiuTHLXklxFHXOAM6DOOCR5HdoXsxAUZ6RPX0wvqhb
+	 sIIW4t++o4M+wr3RKI4gi8T9EjcGpOpvQOSVgydjGe0XtUszv8eGQQpg7rT9l2CV2VZsQ
+	 HlRlllLwMdLBGuz9Fh5NG7f1+wLyDSfZC3Ti5KO1rNZHPwfsHPAbDmp7FnBKiWsZBTPYV
+	 YMialW/hLg9bJPkW29Pnt/ZjGLZzrFxruiiupJCv4hRgcgUARnRB41rRokbJfwIDjCHaI
+	 1dPtskqblFp4qoBrK2KOTJQh/JLhmVzrGK4qTlHEicpqeT2XE2qm8NEJy+vMbTfY1Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=RZljqt7Y;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6CyQngI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2D36606A320;
-	Mon, 30 Nov 2026 13:57:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2D36606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 279D3606A32F;
+	Mon, 30 Nov 2026 13:59:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=RZljqt7Y
-Received: from killaraus.ideasonboard.com (p773008-ipoe.ipoe.ocn.ne.jp [153.242.130.7])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 2D7E94B0;
-	Mon, 30 Nov 2026 14:54:50 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796046892;
-	bh=/aH/VAgvwYhNk6GT9Dj01Lfsly7nMoPIswgoPh+wI88=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=RZljqt7Y/g4fQiRK/p0QiCAwNLcrBrf3h9cLQhgeagFYWi5RmDdrLrs7N1delaNLM
-	 kRMVZXug155c0Wes49YAxpUNsvc0NxzT0NsFUHFD4DvYCX5BtUsKsPKZs0I+Pw2uZE
-	 CpRUYY7Hv4Ka1NP+AMBXLI6wHurgslaAuqy+0jAs=
-Date: Mon, 30 Nov 2026 22:57:24 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	linux-media@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v5 06/11] media: imx8-isi: Add RAW14 output format support
-Message-ID: <20261130135724.GB57763@killaraus.ideasonboard.com>
-References: <20261116-isi_imx952-v5-0-46de1d24efd4@oss.nxp.com>
- <20261116-isi_imx952-v5-6-46de1d24efd4@oss.nxp.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6CyQngI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AFE21F000C1;
+	Mon, 30 Nov 2026 13:59:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796047149;
+	bh=/hQzz2wYB9cQCS0O4twnhgb1olfZc2EQZUlN9vaM1fk=;
+	h=Date:From:Cc:To:In-Reply-To:References:Subject;
+	b=O6CyQngINGI+zgNKJnJ05i1/hNxFLaT/fivXjQaAMlpG5Lt9XiKJ8uzlnArSbUbmX
+	 JOoiKAN5BabOXd9iWou43WosO8trSOt1wtV9K1tMOLfz1BvXRtvaRh+wc/1KxYTasC
+	 xYWRRM8naH4J3faPp4wa7vD3xbLX1yh/SwnFZhRQ8RqF3gPw51+T1bFJCtNI9WIxoB
+	 t0NKmpKt3Wkc81qrMGx68thA1t2WkpRrPsSkIuYWPIg3jw1NiRdUL3WngKHouWj6of
+	 F4+BdNgb+eQqArCnScOaPPgzUfBYVt5oj1fSEL0xhU239etP8aMqQAyWUuzEFPAJkz
+	 0p1SomnkNoG/g==
+Date: Mon, 30 Nov 2026 07:59:07 -0600
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -69,108 +51,71 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261116-isi_imx952-v5-6-46de1d24efd4@oss.nxp.com>
+From: "Rob Herring (Arm)" <robh@kernel.org>
+Cc: Sean Paul <sean@poorly.run>, Abel Vesa <abelvesa@kernel.org>, 
+ linaro-mm-sig@lists.linaro.org, Sumit Semwal <sumit.semwal@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, linux-kernel@vger.kernel.org, 
+ Conor Dooley <conor+dt@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>, 
+ devicetree@vger.kernel.org, Thomas Zimmermann <tzimmermann@suse.de>, 
+ linux-media@vger.kernel.org, Philipp Stanner <phasta@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, freedreno@lists.freedesktop.org, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Mahadevan P <mahap@oss.qualcomm.com>, dri-devel@lists.freedesktop.org, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, David Airlie <airlied@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Flemin Jose <flemin.jose@oss.qualcomm.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+In-Reply-To: <20261126-jshekhar-v3-dcp-v3-1-f1e9d7505039@oss.qualcomm.com>
+References: <20261126-jshekhar-v3-dcp-v3-0-f1e9d7505039@oss.qualcomm.com>
+ <20261126-jshekhar-v3-dcp-v3-1-f1e9d7505039@oss.qualcomm.com>
+Message-Id: <179604700082.3822983.825697126174928116.robh@kernel.org>
+Subject: Re: [PATCH v3 01/21] dt-bindings: display: msm: Add Qualcomm DCP
 
-Hi Zhou,
 
-On Mon, Nov 16, 2026 at 11:28:24AM +0800, Guoniu Zhou wrote:
-> From i.MX8ULP onwards, the ISI added RAW14 output format. Add its
-> register definition and use it for all 14-bit RAW formats in the format
-> table instead of RAW16.
+On Thu, 26 Nov 2026 11:59:09 +0530, Jayant Shekhar wrote:
+> Add a binding for the Qualcomm DCP VirtIO display function.
+> Document the framebuffer IOMMU context, DCP INTF output graph, DSI host
+> indices, and connections to the external display chain. Firmware-owned
+> display resources and internal paths are discovered at runtime.
 > 
-> Include RAW14 in isi_out_raw_shifted() so the RAW16 workaround covers
-> it on platforms that lack LSB-aligned RAW output.
-> 
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
-> Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+> Assisted-by: LLM
+> Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 > ---
-> Changes in v4:
-> - New patch
-> ---
->  drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h  |  5 ++++-
->  drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c | 10 +++++-----
->  2 files changed, 9 insertions(+), 6 deletions(-)
+>  .../devicetree/bindings/display/msm/qcom,dcp.yaml  | 159 +++++++++++++++++++++
+>  1 file changed, 159 insertions(+)
 > 
-> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
-> index 0f3ada30e71e..5f66b7c9cd1c 100644
-> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
-> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
-> @@ -89,6 +89,8 @@
->  #define CHNL_IMG_CTRL_FORMAT_YUV420_3P10P			0x3a
->  #define CHNL_IMG_CTRL_FORMAT_YUV420_2P12			0x3d
->  #define CHNL_IMG_CTRL_FORMAT_YUV420_3P12			0x3e
-> +#define CHNL_IMG_CTRL_FORMAT_RAW14				0x41	/* i.MX{8ULP,91,93,95} */
 
-This patch can be squashed with 05/11, adding this macro doesn't call
-for making it a separate patch.
+My bot found errors running 'make dt_binding_check' on your patch:
 
-> +
->  #define CHNL_IMG_CTRL_GBL_ALPHA_VAL(n)				((n) << 16)
->  #define CHNL_IMG_CTRL_GBL_ALPHA_VAL_MASK			GENMASK(23, 16)
->  #define CHNL_IMG_CTRL_GBL_ALPHA_EN				BIT(15)
-> @@ -431,7 +433,8 @@
->  static inline bool isi_out_raw_shifted(u32 format)
->  {
->  	return format == CHNL_IMG_CTRL_FORMAT_RAW10 ||
-> -	       format == CHNL_IMG_CTRL_FORMAT_RAW12;
-> +	       format == CHNL_IMG_CTRL_FORMAT_RAW12 ||
-> +	       format == CHNL_IMG_CTRL_FORMAT_RAW14;
->  }
->  
->  #endif /* __IMX8_ISI_REGS_H__ */
-> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> index 978a637f539d..ca8fe8782af8 100644
-> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> @@ -250,7 +250,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_Y14_1X14,
->  		.fourcc		= V4L2_PIX_FMT_Y14,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW14,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
-> @@ -376,7 +376,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_SBGGR14_1X14,
->  		.fourcc		= V4L2_PIX_FMT_SBGGR14,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW14,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
-> @@ -385,7 +385,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_SGBRG14_1X14,
->  		.fourcc		= V4L2_PIX_FMT_SGBRG14,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW14,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
-> @@ -394,7 +394,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_SGRBG14_1X14,
->  		.fourcc		= V4L2_PIX_FMT_SGRBG14,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW14,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
-> @@ -403,7 +403,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_SRGGB14_1X14,
->  		.fourcc		= V4L2_PIX_FMT_SRGGB14,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW14,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
+yamllint warnings/errors:
 
--- 
-Regards,
+dtschema/dtc warnings/errors:
+Documentation/devicetree/bindings/virtio/qcom,dcp-virtio.example.dtb: virtio@9be8000 (qcom,dcp-virtio): iommu-ranges: [[0,2214592512,0,67108864]] has less than 4 items
+	from schema $id: http://devicetree.org/schemas/virtio/qcom,dcp-virtio.yaml
+Documentation/devicetree/bindings/virtio/qcom,dcp-virtio.example.dtb: virtio@9be8000 (qcom,dcp-virtio): iommu-ranges:0: [0,2214592512,0,67108864] is not of type "integer"
+	from schema $id: http://devicetree.org/schemas/virtio/qcom,dcp-virtio.yaml
+Documentation/devicetree/bindings/virtio/qcom,dcp-virtio.example.dtb: virtio@9be8000 (qcom,dcp-virtio): iommu-ranges:0: [0,2214592512,0,67108864] is not of type "integer"
+	from schema $id: http://devicetree.org/schemas/virtio/qcom,dcp-virtio.yaml
 
-Laurent Pinchart
+doc reference errors (make refcheckdocs):
+
+See https://patchwork.kernel.org/project/devicetree/patch/20261126-jshekhar-v3-dcp-v3-1-f1e9d7505039@oss.qualcomm.com
+
+The base for the series is generally the latest rc1. A different dependency
+should be noted in *this* patch.
+
+If you already ran 'make dt_binding_check' and didn't see the above
+error(s), then make sure 'yamllint' is installed and dt-schema is up to
+date:
+
+pip3 install dtschema --upgrade
+
+Please check and re-submit after running the above command yourself. Note
+that DT_SCHEMA_FILES can be set to your schema file to speed up checking
+your schema. However, it must be unset to test all examples with your schema.
+
