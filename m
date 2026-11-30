@@ -1,91 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796050787;
-	b=WJmXGitRo7Ygob1WW6SsnZIM9qt8HHAvBFi7qaLGebc+UxXRHCeE0/Of8Gq/JXLA9oMK
-	 VFilX7sikk55kQSzjZXuabwhYOX9X/TmRzv2OhFcLAmlMuXQgR9ucmBrrAhD3tnJwzRqv
-	 RP/M7kO1nivcD8KDk1hQKqZDwlfs/CtKdqVM3fWu8liRWF5APJSVDKkJ1BMNXIWEJi1jN
-	 iRzcJAupX7r8GcVzoM3gZ5wrYc0TWWS3vssRJqwbcrusWefnu2x8N+K05WsSjTy+nRCZu
-	 7C5KHDtC70J0fnYxlBcOIFD2vYltug0gxtKhVUQjulAoenZM+9VwV0/mjkg10fT19Yg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050787;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796050988;
+	b=snPMsxXWHQZLwnTXJLIArpcR/sx57n54w0f7ycPNAqjigLVB3lBSQhsm+40iGjYalaFO
+	 3rC28h9wYdpXD+S98l3Qf+E2Mze5t/jOFpaMjOQUeHRTsanSX0NGYWwDQMtKbIKWHny/L
+	 Or01q/Ewf6LH4jGreiKNB6tW4X3wEbSnkLurqzACKxSPCIw7NIQfB00X3y1k9dAwZ1a2B
+	 UtKMLXbell5d8CfxhhVX4dCdmGQkWLJsdic54qX4jhUANZjyhSxl4jPzUTW3b84itPoGM
+	 dV9edQLfxu1IGU4q2W8v1XJ/OY1byCHKPQ1h4pgPhHqVWZANIiarSDFerGryqaOV3fw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796050988;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Xu8HgV1X+wnD0os1PkNq+ds3V43B78rAOOZoQdSo+F8=;
-	b=lc6CWxbPV8yuFStTH2O1Mucucxh0dFRlYgi3qsUydmncwxA/+5AeObV/p5UshIR2zBRX
-	 6iISuei+G04pf18UCNBUj+7As2eGp59HXEh7YreXFGYirPMka2908B8BXassQyuOdhnp/
-	 PHHyr73I1YqFOPPH67tdM6Uf9IrlWIdpKn4dJIYThF8AoeDhhTwOeTuB+uWxfh2dlR/79
-	 6JXHLcIfYucAoAIyErmBMn33Ph37t1tk8eDvFpIRcN0mikXzaZUPugaqDa3sS27yvhlEh
-	 mBZ4zn8RZ5V8c94dyDqBC/FF7akDSZX03zPePtJZ/RBee1l6OXk+Vhqoyv3OYUJfiFQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=8JKIr2dkrjr5/FAv2+ttw8OYKgUsJD/vNv8T6Ri7rYg=;
+	b=niEcstejYmPLAiC6P+vUe6J38MbaotrGb7A4zb1EP94nTxsnYNwdVhFG4aSGE09lMrLQ
+	 rBr3aV0C3DYkCEntpWSLtrH0E7bbWX/hJ6R3s9ssbJrPVmyYbIRBfTO+1DQJtI9boxJj2
+	 laL25DLGMyfZ2HizoB5tDdJJ99F0/tvirQQ5SkNUvfF8ZbON5Kf/c4/8R9xLEI9FmOQPN
+	 xIPd0u/fMunK6i+C/gzSZ/fqx+CrjEgiE+5NEIQPFJMfqlKUOFK2lUOQ/v0j998sj5F6D
+	 WSsVAAOmZvMUpQiN9INtlu8ZUAadB9JnddGFAZdIsBr4xWrTDCL00msB/c7OiAl/WLA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0PB69ANE;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nlc312wu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.48
+Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com [209.85.160.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8663606A325
-	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 14:59:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8663606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F44606A333
+	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 15:03:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2F44606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0PB69ANE
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3866a784546so14914683eec.0
-        for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 06:59:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nlc312wu
+Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-483a66818edso5390838fac.0
+        for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 07:03:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796050986; cv=none;
+        d=google.com; s=arc-20260327;
+        b=f+fihW6XM7YFp6cXUvKa7+7XBqSb9GstdFnEigI//a8tXuM1w92sAaVVLS2aMqHcVo
+         jnRb0wAevCpQoe/Ba4F4Bv2Ge2U8Y43EWSI/ETScyCHdOdEwWopGtFbwR2pyc1YGJz4N
+         2d5n6KBP+NBpACRdx30pmNV1tWF3MKmFS9Ku7VH9uipW58jNiGAVHV5W4I/1cXa7sOGv
+         MK8VCIEf7cVNHSrO5PcefP1Aj1wyvGG3+gdD8DydV6gNp5ObDgSEOj+awbhA8cn9eBT9
+         6hlYLGKhIl0T7hzYFP24IHn9qnM6otSGvgKE7wUJsB574Amyw87iaw7ZbA4b2IpBV3Ex
+         hUGg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=8JKIr2dkrjr5/FAv2+ttw8OYKgUsJD/vNv8T6Ri7rYg=;
+        fh=FDWZc08y6mi3N/lj7hAd+x2K8IfjDIolh9z2hXIrOSQ=;
+        b=ZwaqrJ9Ur9JOlN6/2L/t736lKL0VPIpB0rVBHBwqTcSyPbCSQYpBf3vWy93ma9J0Mu
+         1E/a8eHy03gE8J/SBxzbfB1vC5aUgq6rcVIzOg4HwDevANjicqtmiVQxaRkVRIQY5l/J
+         mKYGmLUbrS/5YATy+7O0+Z0LpExEWBoQz4gFMdOpL2QXv4ibNP8l4ahaszXElQa+HUCo
+         OI4NqrpxoywVtaWnl+9ikiutqarZXS+D0I4uCvcFJY9mvnN1vXpP7SMz3jDZPS7Bnlyw
+         sOB7aAWPjF7gV+ZxRQEcF7LMFususKq/gvsSJ5xiuGnmXtP8yKI0GS4/WMgVbwon3RRJ
+         5zbg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796050786; x=1796655586; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Xu8HgV1X+wnD0os1PkNq+ds3V43B78rAOOZoQdSo+F8=;
-        b=0PB69ANEvpqZ5MucQ9sDQ4/Q6H9YJqKy0cez+mVC1GQhR9OOCdOUyOFEIePk1jkruP
-         BVWuhCKeFCBWNkVSYefrYHAAGdiDfSxdMTWyULaLAI8bCvLjcQDaR/Bv6o3NDmQoxCAv
-         6/Y3EuZF4bqWEKgiE+vLzSNjHBh3Rl1NASU9bbaaFO59S2tV/EacIcmRbZiLAbA5/UES
-         oKTaFg+eRJU1BcpRcqG4rD6Y0jiZZBKCQU2c1Cjz9z49pt2iC3aaGWjZstkPdE0m4TGU
-         CHJqY99c3ei6S27OZvyxvXzGbJVtB2uMng5FKuthPfogwWA/mD70dN/LC3BVxewuSQiA
-         ub8Q==
+        d=gmail.com; s=20260707; t=1796050986; x=1796655786; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8JKIr2dkrjr5/FAv2+ttw8OYKgUsJD/vNv8T6Ri7rYg=;
+        b=Nlc312wu1tOzJKkNC3EsLIAt5OGKRmjL8s8ZGi1TZ/fagoTg640Wodjw2/UPD8fkPt
+         WyeX4ax7H5cKxVB7PrlQz0ql6HFT1yOds1JFUuSVrPMOMlAk6IvgcPi9YuVk+F76DQgJ
+         hS3Zxn2il1b68sauClOubPuzvmd2I8efP0CEp+xizEggb9hUr8KR2aW2Ghwp2mBt+X+k
+         VQflSrYX6AMsGWsWD7GnkEpwwgksfkgMdcZERnIllF78qhIl81sSJNuqVuJq1i22mJ1a
+         /hSaqSqo9VrsYftXtIQDWyu2BVJVqFfxahfFYXvZthID9XQkraVp5fairWPPqr/pHni1
+         qbTQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796050786; x=1796655586;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Xu8HgV1X+wnD0os1PkNq+ds3V43B78rAOOZoQdSo+F8=;
-        b=hmeVOfYaO9D9YfCrttf2IWSw4E0TC68KXOZxJ3VBQLpAaCkz05gF47k4eilBPy04zV
-         2vqxXAa/oOJ6Kkm6s1WlMR10dR/9ilP3H1iACJEpGkY+E8VpsrsF94q23D0cQB60dB9P
-         Mv0P0KOpreLW07R/fgjnuHEQY5JhrW+j35D51xv4i8+RHXEANBsNNw1FDzH0MUaqmi3O
-         9MXgL2BmiUY/Q//yvnYLEY7SLTqSnR9CzS/y522rk8rm6ndYs8K2ssfbdSGXP5O39PjT
-         N0aAmYvyp97+xlSs22euITS7BJxXBUsVfCREj57cUrqFqhohVpQmzApWgRH0sWZSDnNi
-         cM/g==
-X-Gm-Message-State: APuU4Z9Pkz3Y0Rn3Lp4FIccbUrji8jdrVOK1xm+AsHiM1f832ipWdHp8
-	4iU9lDzwlUzjn8ptjlt9uK9gJ9G/BwbhNli1hn1whLITKXd4dKSta7+nSbUhHMOO4W4=
-X-Gm-Gg: AZFdTZdNDPD0SR5optpxO0LHvrBjur6XvGyRZPLKmiUCZj1LXqIicCwFTc67KeZkfe+
-	jrSOHPSl/sJNVQyfBPKG2pjB6rZDTynyBWpDfZnSWWsJQIUdBFNw8dfeiTeEbx58K5KdMKNEjQR
-	maIZlkyRAH7Qtq+IF+JsrqYyozSvbeQndC6E/W1mEPx9IMojOwGAFB54le2n90gb+2saDQZCe/m
-	h/AnjA25YQTnf4c48S+8XKZzDb1Zzut+Oh71FmKNeKm0hfVUcVQn5AvKediossyBlAsod0Slzon
-	OGsVb6QqSvLC6CRw8WkIN2bYhNVKPc05Oz/5ODL2FmL7tHeY3DgVeYcdZjZ0vBDOhxqdLxTVtz9
-	asPDjZk6+BQkaf8rDJtkiZ/XyHwS6WzIh/AkG5/efgxYuQtTAkb7N1Qj/dN9SPEgnS/I813C8UK
-	F/Zsq2eJFzjCdt/tr9ov3GqL+pdiDFwk3VYF9vMbAcRdHDivfvwYk9te1h2mEM8xep3n5P/onro
-	RazvCjVDSmiOBDKGbbnZynKLw2wpbfshmqkICehzTEjK350Anvbr6wJ5XPd+Qx/cA/K91plXD/N
-	BLjzKVjmkw3nxkq6TO0tyBCoWDLp4fjos8D01eMFSNv7IduA4ZjQcUuh7DG5QPg4Nf9/IUW39JX
-	Aam3mVr3+UTJDXWsNG8Kexw==
-X-Received: by 2002:a05:7301:700d:b0:383:600a:4577 with SMTP id 5a478bee46e88-385702565damr35825048eec.23.1796050785740;
-        Mon, 30 Nov 2026 06:59:45 -0800 (PST)
-Received: from acemagic-m1 ([2401:7400:c804:b668:201b:f838:b7fe:aaf7])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386aa203267sm64832988eec.0.2026.11.30.06.59.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 06:59:45 -0800 (PST)
-From: Ho Jie Feng <hjf3108@gmail.com>
-To: linux-media@vger.kernel.org
-Cc: stable@vger.kernel.org,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Sean Young <sean@mess.org>
-Subject: [PATCH v2] media: dvb-usb: do not clear the raw IR change_protocol
-Date: Mon, 30 Nov 2026 22:59:22 +0800
-Message-ID: <20261130145937.933260-1-hjf3108@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1796050986; x=1796655786;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8JKIr2dkrjr5/FAv2+ttw8OYKgUsJD/vNv8T6Ri7rYg=;
+        b=PV9b8oqIQsnRS/lr+i0YEDtu7X/6plElDYR4NqL0hC68XHzrsj4kM+MYWkhsqZ4Ux3
+         9bT+tC0Dqppyao4pYiNFQnAsl4RmRBKDj+VACp9eZ+3ilJ8DcF43TfkckrNrLOs0mvK6
+         +1IJ8zhP8jmFRdMmLNPNuigiCFsEKRAwFK8kHY4KJCLm+j+RqN50MxL70ESkUYeItfaC
+         MPhb3fLEKBrBdhpBJCZ+3sC3ZImuHkKkSAJ9I5HciRB+Y9upPBo36/ZB4vPjGrdCQq3A
+         2L8SsOjPI3fSaLyuKekLiEzHqv1Yq8QYR3zfJDkFZ7JStQJOq+nM3Qkln/fLZvZhERhV
+         F22w==
+X-Gm-Message-State: APuU4Z+FGDE9+sgO8pLKKZGCEDmZHnQZkxPYk1ExGozQq13kjaun2QcS
+	fFEtpx7V5nHEQlkas4k60WZHazmuCWuJuhBSlr40bF5sErVtXsauuF3ETu44LFVsF9gGIy7Ycg9
+	pv8/1jBwJm22zLdUDWYTmDRLTD32+1uk=
+X-Gm-Gg: AZFdTZceYpdDJw2KzenAiBQP2g+e0Rp6jFLWg2nlWopRNL9h0IYaOs2Q1GtFjAH38rX
+	emJwPIddOGO/SpOzABURp4EvKok7Y5g09TrKh73zJclV3Zpfh+kT8ZQb3hIYC2m3L0bSJKwpVFt
+	JZGP3W8Wke5OKkGi4coarDos6sxINBwjDS8XCVRFzS2Iu2CTlPrMfvOwvQYbk2zlpYGhdegh8I8
+	rPhhDzhC99I1loTrMAeWP6OqiKFn+wIhyTZsStzI/c5FwpZ8Psyn99JV3ACSp1F6u/L0pnRb/RR
+	ZSwrsH42Pz1JguNXTEanLkaDEdbUFt8Yt4YV8EOFMRUDGAwlD1TjaVA7KxsI+0QwE829B21juyX
+	1D1eqd+Qftph/XtqTK+AnfC+K7h+/T91tYpJrg9gCmOKZw71EPzSV8kdjsL86gnWDfsuu/5IMBT
+	a2a6xNhkehFVPnG/0MThSWOpLN2lzPc50=
+X-Received: by 2002:a05:6870:b0d6:b0:4ad:8667:442f with SMTP id
+ 586e51a60fabf-4bc8289cfebmr30060725fac.25.1796050973892; Mon, 30 Nov 2026
+ 07:02:53 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -95,62 +103,196 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <cover.1785338381.git.sean@mess.org> <1178dae8744431b7adf8cc92dfb42270cd56b700.1785338381.git.sean@mess.org>
+In-Reply-To: <1178dae8744431b7adf8cc92dfb42270cd56b700.1785338381.git.sean@mess.org>
+From: Jie Feng <hjf3108@gmail.com>
+Date: Mon, 30 Nov 2026 23:02:17 +0800
+X-Gm-Features: Aa3M54ootCAeSJnU0NulYHssNP60mMH64qynfWU-oum9kjNiOT0lK71LsNSVq2U
+Message-ID: <CABOQOSWde4BJ4std=4ULmOwOPoDnGLrCHE=-_6=67c8J7pj4nw@mail.gmail.com>
+Subject: Re: [PATCH v5 13/15] media: rc: Fix race condition during rc_register_device()
+To: Sean Young <sean@mess.org>
+Cc: linux-media@vger.kernel.org, Mauro Carvalho Chehab <mchehab@kernel.org>, stable@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Hans Verkuil <hverkuil+cisco@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-Since commit ec7cb49871e5 ("media: rc: Fix race condition during
-rc_register_device()"), rc_allocate_device() prepares raw IR handling,
-which sets dev->change_protocol for RC_DRIVER_IR_RAW devices.
+Hi,
 
-dvb-usb and dvb-usb-v2 then overwrite dev->change_protocol with the
-callback from the device properties, which is NULL for raw IR devices
-such as rtl28xxu. Without it, rc-core enables no protocol decoder
-when the device is registered, so keys are no longer decoded.
+I had realised I did not include a good explanation for my other patch
+at https://lore.kernel.org/linux-media/20261130145937.933260-1-hjf3108@gmail.com/,
+so here it is:
 
-Only set change_protocol when the device provides one.
+On Tue, 24 Nov 2026 at 19:46, Sean Young <sean@mess.org> wrote:
+>
+> Device drivers can call ir_raw_event_store() or ir_raw_event_handle()
+> right after rc_allocate_device(). This means that while
+> rc_register_device() is being called, those functions can be called
+> from e.g. interrupt handlers.
+>
+> Currently dev->raw is being allocated and populated by
+> ir_raw_event_prepare() which is called from rc_register_device(). This
+> is not done in a safe way, e.g. dev->raw is being set before the
+> raw members are populated.
+>
+> Call ir_raw_event_prepare() from rc_allocate_device() instead.
+>
+> Fixes: a3572c34da8d ("V4L/DVB: ir-core: Add logic to decode IR protocols at the IR core")
+> Signed-off-by: Sean Young <sean@mess.org>
+> Cc: stable@vger.kernel.org
+> ---
+>  drivers/media/rc/rc-ir-raw.c | 20 +-------------------
+>  drivers/media/rc/rc-main.c   | 19 +++++++++++--------
+>  2 files changed, 12 insertions(+), 27 deletions(-)
+>
+> diff --git a/drivers/media/rc/rc-ir-raw.c b/drivers/media/rc/rc-ir-raw.c
+> index ba24c2f22d39..46c50f423798 100644
+> --- a/drivers/media/rc/rc-ir-raw.c
+> +++ b/drivers/media/rc/rc-ir-raw.c
+> @@ -71,9 +71,6 @@ static int ir_raw_event_thread(void *data)
+>   */
+>  int ir_raw_event_store(struct rc_dev *dev, struct ir_raw_event *ev)
+>  {
+> -       if (!dev->raw)
+> -               return -EINVAL;
+> -
+>         dev_dbg(&dev->dev, "sample: (%05dus %s)\n",
+>                 ev->duration, TO_STR(ev->pulse));
+>
+> @@ -102,9 +99,6 @@ int ir_raw_event_store_edge(struct rc_dev *dev, bool pulse)
+>         ktime_t                 now;
+>         struct ir_raw_event     ev = {};
+>
+> -       if (!dev->raw)
+> -               return -EINVAL;
+> -
+>         now = ktime_get();
+>         ev.duration = ktime_to_us(ktime_sub(now, dev->raw->last_event));
+>         ev.pulse = !pulse;
+> @@ -129,9 +123,6 @@ int ir_raw_event_store_with_timeout(struct rc_dev *dev, struct ir_raw_event *ev)
+>         ktime_t         now;
+>         int             rc = 0;
+>
+> -       if (!dev->raw)
+> -               return -EINVAL;
+> -
+>         now = ktime_get();
+>
+>         spin_lock(&dev->raw->edge_spinlock);
+> @@ -166,9 +157,6 @@ EXPORT_SYMBOL_GPL(ir_raw_event_store_with_timeout);
+>   */
+>  int ir_raw_event_store_with_filter(struct rc_dev *dev, struct ir_raw_event *ev)
+>  {
+> -       if (!dev->raw)
+> -               return -EINVAL;
+> -
+>         /* Ignore spaces in idle mode */
+>         if (dev->idle && !ev->pulse)
+>                 return 0;
+> @@ -200,9 +188,6 @@ EXPORT_SYMBOL_GPL(ir_raw_event_store_with_filter);
+>   */
+>  void ir_raw_event_set_idle(struct rc_dev *dev, bool idle)
+>  {
+> -       if (!dev->raw)
+> -               return;
+> -
+>         dev_dbg(&dev->dev, "%s idle mode\n", idle ? "enter" : "leave");
+>
+>         if (idle) {
+> @@ -226,7 +211,7 @@ EXPORT_SYMBOL_GPL(ir_raw_event_set_idle);
+>   */
+>  void ir_raw_event_handle(struct rc_dev *dev)
+>  {
+> -       if (!dev->raw || !dev->raw->thread)
+> +       if (!dev->raw->thread)
+>                 return;
+>
+>         wake_up_process(dev->raw->thread);
+> @@ -612,9 +597,6 @@ EXPORT_SYMBOL(ir_raw_encode_carrier);
+>   */
+>  int ir_raw_event_prepare(struct rc_dev *dev)
+>  {
+> -       if (!dev)
+> -               return -EINVAL;
+> -
+>         dev->raw = kzalloc_obj(*dev->raw);
+>         if (!dev->raw)
+>                 return -ENOMEM;
+> diff --git a/drivers/media/rc/rc-main.c b/drivers/media/rc/rc-main.c
+> index dda3479ea3ad..d93e98189c1a 100644
+> --- a/drivers/media/rc/rc-main.c
+> +++ b/drivers/media/rc/rc-main.c
+> @@ -1701,14 +1701,24 @@ static const struct device_type rc_dev_type = {
+>  struct rc_dev *rc_allocate_device(enum rc_driver_type type)
+>  {
+>         struct rc_dev *dev;
+> +       int ret;
+>
+>         dev = kzalloc_obj(*dev);
+>         if (!dev)
+>                 return NULL;
+>
+> +       if (type == RC_DRIVER_IR_RAW) {
+> +               ret = ir_raw_event_prepare(dev);
+> +               if (ret < 0) {
+> +                       kfree(dev);
+> +                       return NULL;
+> +               }
+> +       }
+> +
+This breaks dvb-usb rc handling, mainly around how
+dev->change_protocol is written.
+For example, in rtl2832u_get_rc_config, it does not set
+change_protocol, so d->rc.change_protocol is NULL
 
-Tested with a rtl28xxu device.
+Before:
+- rc_allocate_device(): does not change dev->change_protocol
+- dvb-usb setup: sets it to d->rc.change_protocol (which is NULL)
+- rc_register_device(): calls ir_raw_event_prepare() which sets it
 
-Fixes: ec7cb49871e5 ("media: rc: Fix race condition during rc_register_device()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
----
-v2:
-- Correct the signed off by line.
+After:
+- rc_allocate_device(): calls ir_raw_event_prepare() which sets it
+- dvb-usb setup: sets it to d->rc.change_protocol (which is NULL)
+- rc_register_device(): does not change dev->change_protocol
+the result is that dev->change_protocol is NULL and no IR protocols work.
 
- drivers/media/usb/dvb-usb-v2/dvb_usb_core.c | 3 ++-
- drivers/media/usb/dvb-usb/dvb-usb-remote.c  | 3 ++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c b/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-index bd86d25043..218397cc68 100644
---- a/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-+++ b/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-@@ -149,7 +149,8 @@ static int dvb_usbv2_remote_init(struct dvb_usb_device *d)
- 	dev->driver_name = d->props->driver_name;
- 	dev->map_name = d->rc.map_name;
- 	dev->allowed_protocols = d->rc.allowed_protos;
--	dev->change_protocol = d->rc.change_protocol;
-+	if (d->rc.change_protocol)
-+		dev->change_protocol = d->rc.change_protocol;
- 	dev->timeout = d->rc.timeout;
- 	dev->priv = d;
- 
-diff --git a/drivers/media/usb/dvb-usb/dvb-usb-remote.c b/drivers/media/usb/dvb-usb/dvb-usb-remote.c
-index 6dc11718df..f5f30d714e 100644
---- a/drivers/media/usb/dvb-usb/dvb-usb-remote.c
-+++ b/drivers/media/usb/dvb-usb/dvb-usb-remote.c
-@@ -277,7 +277,8 @@ static int rc_core_dvb_usb_remote_init(struct dvb_usb_device *d)
- 
- 	dev->driver_name = d->props.rc.core.module_name;
- 	dev->map_name = d->props.rc.core.rc_codes;
--	dev->change_protocol = d->props.rc.core.change_protocol;
-+	if (d->props.rc.core.change_protocol)
-+		dev->change_protocol = d->props.rc.core.change_protocol;
- 	dev->allowed_protocols = d->props.rc.core.allowed_protos;
- 	usb_to_input_id(d->udev, &dev->input_id);
- 	dev->device_name = d->desc->name;
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
--- 
-2.53.0
-
+>         if (type != RC_DRIVER_IR_RAW_TX) {
+>                 dev->input_dev = input_allocate_device();
+>                 if (!dev->input_dev) {
+> +                       ir_raw_event_free(dev);
+>                         kfree(dev);
+>                         return NULL;
+>                 }
+> @@ -1724,6 +1734,7 @@ struct rc_dev *rc_allocate_device(enum rc_driver_type type)
+>                 spin_lock_init(&dev->rc_map.lock);
+>                 spin_lock_init(&dev->keylock);
+>         }
+> +
+>         mutex_init(&dev->lock);
+>
+>         dev->dev.type = &rc_dev_type;
+> @@ -1917,12 +1928,6 @@ int rc_register_device(struct rc_dev *dev)
+>                 dev->sysfs_groups[attr++] = &rc_dev_wakeup_filter_attr_grp;
+>         dev->sysfs_groups[attr++] = NULL;
+>
+> -       if (dev->driver_type == RC_DRIVER_IR_RAW) {
+> -               rc = ir_raw_event_prepare(dev);
+> -               if (rc < 0)
+> -                       goto out_minor;
+> -       }
+> -
+>         if (dev->driver_type != RC_DRIVER_IR_RAW_TX) {
+>                 rc = rc_prepare_rx_device(dev);
+>                 if (rc)
+> @@ -1979,8 +1984,6 @@ int rc_register_device(struct rc_dev *dev)
+>  out_rx_free:
+>         ir_free_table(&dev->rc_map);
+>  out_raw:
+> -       ir_raw_event_free(dev);
+> -out_minor:
+>         ida_free(&rc_ida, minor);
+>         return rc;
+>  }
+> --
+> 2.55.0
+>
+>
