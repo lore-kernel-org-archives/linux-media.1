@@ -1,81 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063435;
-	b=dbNKxcqhD+qrr47/EJtdVwVRJnAaapCQV8AX4A6U6lbFZinI4rsoeFN92+tLaVj6bC8Q
-	 WrC6SpVsO/GUws2upDE+eaBpFSM255qXb7jk0t0SmjfSzlZVz6Sy0fbsYD2fmIkue+N5x
-	 z7xwwOEdObAZicW1dizZPpS9zWopSc2H8204KGd8yTAZks/70onXCVU2OZwyDWQLpJ/vX
-	 JIwb0780fY5Q1cpIzPVLx//IUuNQZmzpwUAHRl+xpPAJXTc62Jtc3vqRhT8oWivuDrDiU
-	 rg0TpZ757rYsjJaZTkGj8moAjZwmtDEEF7O2OMnxcD4Eerm8Nqd/fcNNdC3wrMNFIow==
+	t=1796063437;
+	b=Hp0q+Rd0YOdMqS6+scZAHBcH3PNvUiTpuQz9H7nIVPZPqj7Bdi8pR0+WtSoJu5n6kH6H
+	 kParXWErI0ZXg21ZOGKSMcC192EwYRJRvUVpPXA8CX59wDl0kUq1dVfRY77N/8inFNlaX
+	 MEKpbsurRENrDmw+gviLXIouS+u1r05WBn5WbyBYwCuFqPApDJ8sNQ4K1U8498H2i+Xeo
+	 GI6HWoOO+EM81Yid2GYvX7OPrYQ8xdvkImXYY/MI4dhyRu9qsy7NCqZX1ID5Qgwgw0hTA
+	 nTbEH+4ZKoXS4T1jmZVp/8duW65irbczeTAZLi0R7j+Od6KJbAqQTXSKtFhY+8S/FHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063437;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=y30x6b8KMDTofCF/cJKClDKNoGN7octOqm32JLM25Hc=;
-	b=yYXihQ1MIqr+p4Ox1F2YdJFhJkGy5mN845No1mXguZ/UCzZU1p/+0j4SA/JXuJwW177W
-	 y9xHnfSUqP84T5hJiwNSxs0OX8nKQG2TzPcpoMiGB6LxnhtzvQNUiURRYSbUcLKbTs94c
-	 Ae7UnqSOJMgEhmCFHkGeIe9yavW+OwZHLN+2dQ2KpdKXidEnuSuxMzRHoIVeLMCV+vvOa
-	 e2y7GW4iMQsQUohFgQAgfZYnw3vTuPyb54tJQjhcQIf90kFcVcJhtfXgHbxN63gHQRdIH
-	 tJIk1vkx1d7BZWNvU9QYx7EIDOBnL0U/UgMtenGeiMH8fVnygiNLSOtvPYC1MxyertQ==
+	bh=0PCtIfV1JzyP/BM0lNFTo9sM6xqE4F3RGzzr8SkErMk=;
+	b=z9DCX4GLWzL3s3tO9sXOwdUrDpO/5S8tmBq+Vcd7tlKQrX6QSKBzwbOPaphwM1XMWL4s
+	 ws19Vw2yMJV8zoNkVCUrE3LOYt6xeuW8mfXw0SeIQXaEOtd9nSX5TwvjFkEqUhvqEJ3w+
+	 JpGCJimlwRNWJaKa/GCaC5yBCp1sIdqFbUTbumm7juUj/TOG6PSs2/KAkf0sN5HD/baD/
+	 eBtxYpkNTu9D+OTRSKUKw45ccOHmSIAEVCvqAz0DSDFXE0vWNPQkaArqwvYzr9htYjbcJ
+	 DT9zrL4vRNXpsyz1fFvdSEes57vIut3wVH92cTr5HP8ZxFv+fJnrN0cTKBmGUudlZfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=X8HpqyGH;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jreVhSLh;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB7C606A6B7;
-	Mon, 30 Nov 2026 18:30:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EB7C606A6B7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26A9260A260A;
+	Mon, 30 Nov 2026 18:30:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26A9260A260A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=X8HpqyGH
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jreVhSLh
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063433;
-	bh=95BM9BMUFqHRUER81wT5jxZ80zFQbpw4B2ou+FuKekw=;
+	s=mail; t=1796063435;
+	bh=KadujsNWnn4c+zy5mSVVgS0tM/LiJzg9Y18AaWSsN/U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=X8HpqyGHkpGy+jlK9y7oxVkdE3WtKYKbCfhLIinWiEoT6YLP/NkpJ2399XXRl7AAx
-	 QwkPPRTbUBamO4K6DKWmkk6Q4ZN9Jyl0Jyhp1WkONDQmPRzKb98eINRgQ+Gd+qIG7t
-	 00XFudq3eQEITZa7tmjAxr9+il6FYIknXSuD2dhf7iAh0IHUl/qL5a79A7HkuLUnXZ
-	 DBucTNOy47TNU+Pug9QRk5Fr/2k9n8K+rKKIaF6FgCTKWTQvO0MdC6sbMEfWfZwBzY
-	 NUrxp5qGeVcsk84/IjF07ch6ZXcUMvMGepNLbae8Br1HmbOtLYEcN1C0iEWiUXWUcQ
-	 4zkZ1TEZZzERg==
+	b=jreVhSLhFVqZSatrh6pLujkFfacWiYgNZW/7yLirAMvxJVJEUjtvkEA59rG+4fquI
+	 PPv25XNTFybOCmWVvisywdFfxw0UNocCTgFmyT04Yf5s08fbWvV3joiG/oxVvkNUby
+	 hGjgqRIdFAX9exW5UzmWz7eV/VtDtrveqcIpjwNHi++EsskoW91YMjOtCJ1w5+X08W
+	 3+pVMOrxo65nJBcGS8T2cYH5nR2Jnxk2Z6Wj5EBtEYGHULa76UG5zwZBd9GhdbSB8+
+	 O5V3IQF+USYY4PUUyIqdxCxWBrPcohe/i+Kv7rKbkfXidX+mFHUJSDXPkxU23ZcciD
+	 5GalLI0KdW3rA==
 Received: from nicolas-x1.lan (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id C082117E0E34;
-	Mon, 30 Nov 2026 19:30:30 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id DDD4617E0A61;
+	Mon, 30 Nov 2026 19:30:33 +0100 (CET)
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
 To: p.zabel@pengutronix.de,
 	mchehab@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	Frank.Li@nxp.com,
-	s.hauer@pengutronix.de,
-	kernel@pengutronix.de,
-	festevam@gmail.com,
-	conor@kernel.org,
+	heiko@sntech.de,
+	hverkuil@kernel.org,
 	Benjamin Gaignard <benjamin.gaignard@collabora.com>
 Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	linux-kernel@vger.kernel.org,
 	linux-media@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
 	kernel@collabora.com
-Subject: Re: [PATCH v6 0/3] media: verisilicon: remove unused variant and code clean up
-Date: Mon, 30 Nov 2026 13:29:30 -0500
-Message-ID: <179606297689.348956.13164210369115973770.b4-ty@collabora.com>
+Subject: Re: [PATCH v9 0/4] media: verisilicon: Create AV1 helper library
+Date: Mon, 30 Nov 2026 13:29:31 -0500
+Message-ID: <179606297704.348956.8235403491770813728.b4-ty@collabora.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260930151241.58233-1-benjamin.gaignard@collabora.com>
-References: <20260930151241.58233-1-benjamin.gaignard@collabora.com>
+In-Reply-To: <20261125122825.236422-1-benjamin.gaignard@collabora.com>
+References: <20261125122825.236422-1-benjamin.gaignard@collabora.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -89,25 +81,30 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 30 Sep 2026 17:12:38 +0200, Benjamin Gaignard wrote:
-> "nxp,imx8mq-vpu" variant has been tagged as deprecated since 4 years
-> now. This series remove it and make some context's fields useless so
-> remove them too.
+On Wed, 25 Nov 2026 13:28:21 +0100, Benjamin Gaignard wrote:
+> Regroup all none hardware related AV1 functions into a helper library.
+> The goal is to avoid code duplication for future AV1 codecs.
 > 
-> changes in v6:
-> - rework patch 1 commit message
-> - remove pw-bot tag from commit messsage 2
+> Tested on rock 5b board Fluster score remains the same 204/241.
+> 
+> changes in v9:
+> - Split core changes and drivers changes
+> - Add V4L2_AV1_REF_FRAME_INVALID
+> - Rework checks in validate_av1_reference_index() to be sure that
+>   all values of ref_frame_idx[] are in the correct range.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/3] media: verisilicon: Remove deprecated nxp,imx8mp-vpu variant
-      commit: c2860fc0edcd999990564464b518fbada705967d
-[2/3] media: dt-bindings: media: nxp, imx8mq-vpu: Remove nxp,imx8mq-vpu
-      commit: bc38ad1e92786ca21bb26d6d774521184881dc05
-[3/3] media: verisilicon: Remove useless internal fields
-      commit: de3be265186f52f0e3abd8de87b579fa4286731c
+[1/4] media: v4l2-ctrls: validate AV1 reference frame index
+      commit: fe3cf051968eb8b1f7bcd21d01184dd1ddc538cb
+[2/4] media: verisilicon: Use V4L2_AV1_PRIMARY_REF_NONE and V4L2_AV1_REF_FRAME_INVALID
+      commit: d15afc1af346f69c84864980c2325f5bc5735a19
+[3/4] media: verisilicon: AV1: Fix luma size
+      commit: 7459c0b007fe21cdbaa0b293fa7f984b6c6e220b
+[4/4] media: verisilicon: Create AV1 helper library
+      commit: 615f958f949398b4d209ab0e6046b169d70fb87a
 
 Best regards,
 -- 
