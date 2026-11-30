@@ -1,111 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058441;
-	b=XOpuad7WWAf1kH4gyehVMKqk81Avo1ryDswGPgOtbw39okgbH54wuAw8j1dJKd4rnuUH
-	 GKvt8TWfIRUwUldJ5KGtbBWapHA2LiKU2saRx91JWnfHgeHOEve/lmooz6FilYmXUqgwr
-	 vbN9sPu5nVwgexzo7P3bk85Zw7i6oFPsxXALOZLyu5MP90W1dZloHVZey0zrJfR+xxkQa
-	 PHLt08L6jlx/Wd97DbSbowDcniMxme+RNBWIkq++J6VYH/1e+Kjtpxn9fLlTeE2BG48AU
-	 Cb7ov2ozq7g+OvYDs9HjiFJhWXkOYViN9zGLk1X63FLt3KD/TaMlF1CMZuPqUkFY8sA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058441;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=3YWgWJIeiQBE1IfyC0qXNm9nrev5TfAzCI3nBZ28EF4=;
-	b=GW6GMlyhwFztZ7t3uQBICnMIxCcUf+AgQcBs1G63v9V5k4r7NyghSKIPv9t/0bf5UAB5
-	 KRCgNw/usXQHi3X86pOqEIIvLAGJ4juyhTcHkzXEhxghNRdMKtGZi6VkMdOYEIdW8dAfK
-	 8JaCqrQAuHhFzrCj8ZrIl/OB2VJJXq1h/DE+6iZk315Htvzsm6fLNQHdcA8/DyHCKd5uK
-	 u5TaBzrrJ3ZIH3ojPzjRCcCSrscAE1vPnTNwh5CO0y3lihVmcHTlPkRuZhqZxj4Cv+Uyr
-	 etq27vMvBDZT/iiBKODH8aCn6uEURKp5oUM1ME5wHxCGidUAD6ffVbw76CFshWcaz5w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TCwJqi4D;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iuWzaaFG;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796058551;
+	b=t6Sy1dgZqfnHxfaBnPFooua7qAjuqhmWUac70nItkvRZkenjw9r0uEVTB7I8Y2y/LiS9
+	 WK2Z0mSH70//PIiXpZw6cJbKe31fPZ3+jFDmaFJyk/+FY5X195TYjihsXo9Tt8g2fOH/a
+	 jNP4QslWTU2fIR/dUX5LbxMsRrP9AZsywu36qz436kVLCYutz4V5zLyLbzaX7E4xD/X42
+	 rqeVddgTo1K8kEhUIOwS2TTkeyyKHu9zLp29xslgcZ7p9XUG0GNogNO8DW9WQtjE5qoDV
+	 SxVK3l6s20u6LN8jwU8ZIJ9X7Q1ZuEJkzxSHrEWvL+qLl6h0Q7nfha9MO41MvGMoEmA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058551;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=eesOgrKpgobmM4Ol3UEy7mrUnX5KMP2rtSmBdVV8D6Q=;
+	b=03LzkveJ6TF92mCceTbCTWD+I5Jn+wGXdyG2pwsOR2ht2ai5/cE9rTu2dyycSseLNht5
+	 f4/jhz/GaUkHsT8GhzgNV0EbiXmE2J1vD4ZUZ7jHuuIpC8waN9/8+NvDrXT44GqRTHNhy
+	 ytLAgx4IInUp6ml76E9p+BwuLjtqdTG/eTQbrPtR1tISdUFYu7cWC8vM8FS51CEU9jyHs
+	 QW/6baa/3JiG3qusa2SZ6iR1ecFnzBcg70dfJYu1LzHAwbp+NY5F6DrtJ5kr3ZyEVEoaB
+	 uAOkLJlwRIggMaQQwC5DScmYLXCnwSBj+N8+k6DeXTnq0yVmPteN4omjA/xKSwkAqcQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=petrkr.net;
+	spf=pass smtp.mailfrom=petrkr.net;
+	dkim=pass header.d=petrkr-net.20260707.gappssmtp.com header.i=@petrkr-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tJB9vcIB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1351606A320
-	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 17:07:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1351606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FFD4606A32C
+	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 17:09:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FFD4606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=petrkr.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=petrkr.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TCwJqi4D;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iuWzaaFG
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUFjswb3116171
-	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 17:07:20 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	3YWgWJIeiQBE1IfyC0qXNm9nrev5TfAzCI3nBZ28EF4=; b=TCwJqi4DX7KhMh1Z
-	XPNXFb3lQ0XT58juqw1nPQQ/m+VIv41QVsR2YybMa84OBt786kIFzqaEfPPNe66H
-	VgDE3xF2xhvh9NdKN7cn/5v1r9CJseQZyVM4CouUXeDJNXrI1khGTVPU1dNB3xcK
-	CUb2mHZdyVqHVkUWxtVObe14m8B0GHLapo+VGUvp/K9R5gu8sewRiniL4DPqCKFk
-	2QtIB7b1prkXxRbQxjv38+oTI+8KtWIOw4g0SfqVxNjfeTfzzcyXiaCZfdEBnY3x
-	2EHuUFdjxnoGxfzwaWVN3MpMgSG/RfrTGdQMGuH7fU01TfzXuWvmenrMzPE8k/gM
-	wXPpEQ==
-Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j95ndt3kg-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 17:07:19 +0000 (GMT)
-Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-8626dd59f73so9930113a34.1
-        for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 09:07:19 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=petrkr-net.20260707.gappssmtp.com header.i=@petrkr-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tJB9vcIB
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3adfc004920so104361091fa.3
+        for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 09:09:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796058548; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NifcE4pP9xdgGwlYf0YptAcmw93lCfspVLjxqIxlsBxaK3aI4TuJwiiM3mrhH783Pn
+         brmrxuyVtfSVK5kt1X9J3wHS0ggB1jjKUCydLdyIhqGCFfRw6a4A8MuvnYq5ZItTrocC
+         2LxehauEzBb9mHYbsJ1Ho79p6ZJ7+ikIWlQFv9pHBc5bBfv5WGt/Cr8Y6Q3MHqaKUD8P
+         0xic2eg7+zc3w3qg0C954J+wK+wFGzCEfXi7R53LOKj6oqZI6ksgKuB7nPNoeZ2swnrK
+         BUyNceUehpSohI6mwxolnZvU32DVxHvffmSTbrnw1x0hRwR34auzFYANnYzfRDX1va9m
+         g9HQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=eesOgrKpgobmM4Ol3UEy7mrUnX5KMP2rtSmBdVV8D6Q=;
+        fh=Z8MgY95+J8pUnkCnOHTs7+RJA6rTbid9q4z8IxdHfI4=;
+        b=KZqROBj7M0qduQCiZgK0USTOXowmojJW4iaFebpGa7e4IbvkXKowCr5M9VO8vh4rdo
+         f+xoS6ylO1GLKry1YYil7RMurUS04hVf5kDLzemPnJzRr/Ywh3TF/OGPwvmKqVgAp8JM
+         Kok9DdS049jwyWCKLPBivP1eHltdsjb/YATfCQzFHtTmfdUdOW6J34rkmzlUsKRyVPPg
+         ChWZM3u5PSuGWx/X/RlZdjiETnRxjTJPT6EWWHADnuw4FPOsXnMia4pO0D1gF4VSPwEO
+         YhH7tVj68exPWQlS6YbNu34uzaPv27UDEkF16VhwoTNUuKpos5MoAjsEz0k7p7Ns8Fek
+         qzgA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796058439; x=1796663239; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3YWgWJIeiQBE1IfyC0qXNm9nrev5TfAzCI3nBZ28EF4=;
-        b=iuWzaaFGcLDRbjt8W7c4DN/dtkeXHUuZxDAUs4f/yEPn63wJADO3A5AR1rYxsvNTQO
-         MCBIwCm0UHwTjknY1eYnaxTWRC6manttIn47XNVuttho37ODXv3+V6r7WupojbkREE31
-         5IKsv0swAmoS3C/rSUlR4ub9NV76SFtQGEzOHwzklZOgEMKGXraZVzfazfV0rhVUpX1V
-         rufXCsS+q8Wt5VzCSdBKxTXFYH8TpRzC+yjkS8VGrizZiT8EbviXviX2wynnISIpNJFQ
-         vq550RWAbvpqG7fkBFI/Ji+5CuUyvDlV+XQl3/OTY2MVP+sv0ykQDdySPNxm3H1YT/Zu
-         a83w==
+        d=petrkr-net.20260707.gappssmtp.com; s=20260707; t=1796058548; x=1796663348; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=eesOgrKpgobmM4Ol3UEy7mrUnX5KMP2rtSmBdVV8D6Q=;
+        b=tJB9vcIBhkmMoJNiW3grKqNhWdabZMHw8auPQVqmHuFadagxrdTeKvGJuoZjXBhdwh
+         2hSS+MPJBcRLOi7SGlOaJl3JsW7LSPV2rzQQw2qTeJXtlSFJik0KWAY3WC4wZjVJTU52
+         E/jX7Adf4bno1vKJjIHHqe59zmPdtnl4n7Xc5m5tTxoi4SBouA6ke9s9WmIV+WCDH+na
+         dc0FEc3PjxSfGGuVXqxjIX6RJh9uFCAwaob+2ka2UEeaf0QVskLuGZLNml2QTOt6hYrY
+         4VqXN6bxGGFw/0pCPajQFAwGc/r8p+7qF6+d7EVcFKG/SyOt7/vJEinnau1X6RTapa7x
+         0PSg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796058439; x=1796663239;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3YWgWJIeiQBE1IfyC0qXNm9nrev5TfAzCI3nBZ28EF4=;
-        b=IwFKUWCh3wpuomlIlX3kzsgZiUqe+0Xb+TE8CLeQu8pT3piXLyd9WIQGod/9DCPiNC
-         1TBeTNmaMV7Oth1xHP4fc8oq/W5ludssATAFQmPVVjzM3CJ1s4N3Fw2VCg9IsW5gqdUP
-         fcfL/bTrjkg90DdJNwxDB6rbpBHZQbqyThSLnAVww6xjttErDtxBI570iRgoJd34HeBx
-         sa592BgXWSWgbUh50dQg2XHwe/mGOD/9FkpsUXVDPZ/T0WvVYeyQ8aGGJGhMI4tbbYJZ
-         uLTLsX/WMWevkqsL89aXowIiq3F5PlwlNeVrvbgUr0kqdZ3UeKmLuBbgWaHK4MW/4JM/
-         aX/Q==
-X-Forwarded-Encrypted: i=1; AL+hErFD1A7hbsL0UKtgznt82PN1HjOIBLKm/BDjaZJ8El447mlP9b5Syu+/Ytp1/h0/7hv+KlLDbs2IvKkOuQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+32KYYyWXk2TfGG5uscdPTuC6S38j2lOde33f1OcQNF0V8FIX9
-	sRRxEkFHHrc5L1Hm+e4Rw2vusA+lCuB/gvTtSkvl6oqIUkg5CBFkvQEC85pVkAIEm81XeG6saho
-	+jJcDP9ALvu6SMiRCuC8MgaUXN4yFQoCWetwSobBiqqn6BMcMaq9El5mIO/YfhYRjUQ==
-X-Gm-Gg: AZFdTZdpPTvVquE5goDigmiG9EQtA+zIWGZ85ogHiBAYGYRzbtWVZfH4mxXLmdCFhCA
-	eRy/SxpEXzt2ddeUkEZse81QwCsy22vQAYf9vpe9W7ZlqMgTDt3b74sQLeQMDf8WRiMmHL2UUbu
-	aZpfZyuJflBKtRasaZxcR7UZmtf5W9uYmYh+dqUmcbcTrRGF4T+Cxc5gVfizv/ZEmJsqcki0Obo
-	bNdPoyxJphQG1/COdgEEdEzjAPT9wiDJD4+aMIIYlTMpZcBRORygdptRtxyF8wRX1Q1v1aF2mIf
-	n1EefaWivLTZgND2PZz9Gp3vgJvqt7FK7nOwssNjJsIaCUqdkm+bcP2BUWNuI7ltowPyLbPIh9/
-	ciyrGXZQyfzkuldkRgsDjG+uV5LYc+8VE5cKAi43g6Pd+ypmFzR5eb6u6CC4oQezW/o/by73SUK
-	2a6yP58SL2Q/YLkXfPqbIIw69lkdChxRC7RHtsoXSu9urplY3ihBavFvEghJPw98QuRVb15mI4z
-	QPpEMIAZwujBgZ4tvPvawdn33VKLe285CuZBgCGOV8=
-X-Received: by 2002:a05:6820:570b:20b0:71a:d8a5:4d1b with SMTP id 006d021491bc7-71b3947aef8mr20312803eaf.36.1796058438547;
-        Mon, 30 Nov 2026 09:07:18 -0800 (PST)
-X-Received: by 2002:a05:6820:570b:20b0:71a:d8a5:4d1b with SMTP id 006d021491bc7-71b3947aef8mr20312769eaf.36.1796058438073;
-        Mon, 30 Nov 2026 09:07:18 -0800 (PST)
-Received: from ?IPV6:2001:1c00:c32:7800:5bfa:a036:83f0:f9ec? (2001-1c00-0c32-7800-5bfa-a036-83f0-f9ec.cable.dynamic.v6.ziggo.nl. [2001:1c00:c32:7800:5bfa:a036:83f0:f9ec])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ad00232sm1202372366b.12.2026.11.30.09.07.16
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 09:07:17 -0800 (PST)
-Message-ID: <4ebba595-7343-4cab-9e78-7aa07535cbbd@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 18:07:15 +0100
+        d=1e100.net; s=20260707; t=1796058548; x=1796663348;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eesOgrKpgobmM4Ol3UEy7mrUnX5KMP2rtSmBdVV8D6Q=;
+        b=qtjGSJY4IgPfo4kmHUSxFHr7hpKd+uKI0JcgEjyiG13dmbKpBGgt6ivNCbqSisOTZY
+         7/35nBaTcorC8mCcu52M0TenuHmyaK6QPi3bLfHijbhdM//ViiOExNNsdHlWYvUbyIPf
+         C6lea6wzTLQBKtc21rnaonQrbec/COIAwOvW5WtyB7sNVjrWXE7Ty7gsiJLz340kBMsi
+         ymGmZDmRZbha9+7BZX2kyKv1mHGW1kajHCGTlf4CcDrMDB0/jxMP6GOwIMjB5M58sn2r
+         73FFyjvq4Owaad1OJhD+I8XNj72HCGWtuy5xglZ/VDGFkFGoQgOnUJCekEehMxqAzZ++
+         FIMg==
+X-Forwarded-Encrypted: i=1; AL+hErFZbkcnyY8K5aEJqRC+rpicUmhgFoaG4niTP6KIYOANN9JgtA2veBJWZ4Sj6AVjRhBRF8QxF9solpdyTg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+iTuvQG2H2g2g1oIqz29ZVvT8AwyeWcAsua5PGd7B3OBRbwJFL
+	eQDjCvkR3KchjkVGMDbg6giSnvrYmBK63z0KNIgm+/pvpHz9jGOpUl7eC7uk+aBf/TLNQk17CzF
+	4i/fvmCKmkTVtZ2xP7KJFmAaofp/RlGi5PSU26oXZdg==
+X-Gm-Gg: AZFdTZcJpuw0Mt+V+mOC1SiNYYof4fKkKY8j4/HpGx8k4fYpPOcoUx8EGCufbbuWq+g
+	KGIxsms6gxTg6mlhf1MBeHSdk19MPRBiOF8fw5nzqHWvfxvqE4kdknj2q2+Fkyv1sed/8SaISrj
+	9QJK64Y6BFvkZcOrlOuEz5RHZTd+B0bsSVGGk1e3SULowUGxOoh3jQI1/EY1B/o5SVOPqeix3/l
+	0OwujE6yYFekRtMPI9snBGXXmzi60zPFEiUqlBliwmzoGzlapzGgo42XeJ2mpUyGWaizlheKkQa
+	VSht5fxYcTGR6xVknQiLQ+GBkqBaXhIEVVxSgFhe35QKZD9nz18OJ7BtOCS2RQhWam47JdTp0rP
+	NtSQdpofX8WYCtv9T+86qQAkAiLzV3JFZ/y4yDF2abVlk48XcGcLLDjL4fZWqb0+mZiPGFGbjLd
+	KAdxU2WPTh8eBGeC7WxhT8SE3plqUaYywlqLjwCZxPiXqXPjTETJKWdj14aBSJiKXOt7qR/J/ri
+	2oZ4Y449qdHoSw=
+X-Received: by 2002:a2e:bcc3:0:b0:3ac:f164:4449 with SMTP id
+ 38308e7fff4ca-3ae7fa96e1emr113008371fa.29.1796058548211; Mon, 30 Nov 2026
+ 09:09:08 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -115,181 +106,119 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: johannes.goede@oss.qualcomm.com
-Subject: Re: [PATCH] media: v4l2-async: link ancillary device runtime PM to
- the sensor's
-To: Dave Stevenson <dave.stevenson@raspberrypi.com>,
-        Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: =?UTF-8?Q?C=C3=A9dric_Bellegarde?= <cedric.bellegarde@adishatz.org>,
-        Kieran Bingham <kieran.bingham@ideasonboard.com>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
-        phone-devel@vger.kernel.org,
-        Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-        Hans Verkuil <hans@jjverkuil.nl>
-References: <20260922-sensors_pm-v1-1-05adf2098b5e@adishatz.org>
- <arNzDkG8JmIWedwF@kekkonen.localdomain>
- <179014670130.2497080.16248724869350735374@ping.linuxembedded.co.uk>
- <arZX1fhR_hvg0nfM@kekkonen.localdomain>
- <7e748fc5-43d1-4200-9ad4-45d43d659e47@adishatz.org>
- <awm-4sz5H2NAcXsj@kekkonen.localdomain>
- <CAPY8ntCb21q85iGgjemUJnHbKkjWvhMraweaUHiKzEWoxW+kAg@mail.gmail.com>
-Content-Language: en-US, nl
-In-Reply-To: <CAPY8ntCb21q85iGgjemUJnHbKkjWvhMraweaUHiKzEWoxW+kAg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=BPgmP1QG c=1 sm=1 tr=0 ts=6b0dad47 cx=c_pps
- a=+3WqYijBVYhDct2f5Fivkw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=QyXUC8HyAAAA:8 a=gzZrYUWBj4t7OEho43cA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=eYe2g0i6gJ5uXG_o6N4q:22
-X-Proofpoint-GUID: JaK4qjB8Bq6KeyoIBrjjyM1Ho_SU4CSr
-X-Proofpoint-ORIG-GUID: JaK4qjB8Bq6KeyoIBrjjyM1Ho_SU4CSr
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2OCBTYWx0ZWRfX7InTRoXjgOCf
- HPx5m3XBZqR5Guj097VvokHWqE6pDts9zRyaXmGvTu0CvMhBUT6FJS7m/hOS4nmzHoFM5BcCvF3
- +UTODUEABUPwpjhoizf6Vud4xOHCeVA=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2OCBTYWx0ZWRfXyJpeEFSft/ha
- ppOowhn616uC0PUce187A6cHW4FxUi2bloex4q59jbwmMk6sEyOnUUHoNmTVqA4AuskkENKGHXv
- ehJCqCNuukPb7EByqIYEj9f3+sblRdWE7tl4udnDaQqZUamjliacRBJpdeQKUqU8M0AAaVSsrim
- /f9Qt/qYjvfd/72ZtWJiR+yObe7Mcp2gYHv2FH71za7SiH7KPycwZfPVCMk7UW3abkeU5q3n+j+
- Kyu/zQyerpGAA4xyPSNqsBKxqsmX2+Bc5cexd/XjLEEiW8m6Sxmqk8qhhUbI34QygNibjaKLMjN
- xMzM1qsyHEGEq7/tz2JhdFa9RpjEcCVV2IAkTC/5B7spfRGfbQtQPZ7Aef3Yg0AJINpY6rnF9U3
- JJI7CpbeDx+RmPhCF4j0ltavFHtJrTsw2lZnXAoyK7YcNkH6RyLsVKNVw5zl12QPNRyyZWEj2yE
- xONOsHnIka0WBR6fLRQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_04,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 malwarescore=0 suspectscore=0
- phishscore=0 clxscore=1015 impostorscore=0 bulkscore=0 spamscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300068
+References: <20261128-imx415-vblank-fix-v1-1-0878e9928fd6@petrkr.net> <5edd0889-401f-4ce8-935e-582f269e9d3a@collabora.com>
+In-Reply-To: <5edd0889-401f-4ce8-935e-582f269e9d3a@collabora.com>
+From: Petr Kracik <petrkr@petrkr.net>
+Date: Mon, 30 Nov 2026 18:08:57 +0100
+X-Gm-Features: Aa3M54oEGb8-e1zXfoeh7yxUCxndLR07KJVELtsKJtr8QYiSnBvUvcJhhV8NnFE
+Message-ID: <CAC+H8Q4Dm8dnxCS3zkVK1pyPBm-oJPQ_M8AuvvSAR=wx5oVetg@mail.gmail.com>
+Subject: Re: [PATCH] media: i2c: imx415: Use the new VBLANK value for SHR0
+To: Michael Riesch <michael.riesch@collabora.com>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil <hverkuil@kernel.org>, 
+	Dave Stevenson <dave.stevenson@raspberrypi.com>, linux-media@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Dave,
+Hi Michael and Sakari
 
-On 30-Nov-26 17:38, Dave Stevenson wrote:
-> Hi Sakari and others.
-> 
-> On Fri, 27 Nov 2026 at 17:33, Sakari Ailus <sakari.ailus@linux.intel.com> wrote:
->>
->> Hi Cédric,
->>
->> On Thu, Nov 26, 2026 at 07:23:32AM +0100, Cédric Bellegarde wrote:
->>> Hello,
->>>
->>> Le 25/09/2026 à 13:15, Sakari Ailus a écrit :
->>>> Hi Kieran,
->>>>
->>>> On Wed, Sep 23, 2026 at 07:58:21AM +0100, Kieran Bingham wrote:
->>>>> Quoting Sakari Ailus (2026-09-23 07:34:54)
->>>>>> Hi C�dric,
->>>>>>
->>>>>> On Tue, Sep 22, 2026 at 09:39:12PM +0200, C�dric Bellegarde wrote:
->>>>>>> When a sensor's fwnode references an ancillary lens or flash device
->>>>>>> (e.g. via the "lens-focus" or "flash-leds" properties),
->>>>>>> v4l2_async_create_ancillary_links() already creates a media controller
->>>>>>> link between the two entities, but their runtime PM states remain
->>>>>>> independent.
->>>>>>>
->>>>>>> This is a problem for devices such as VCM lens actuators, which are
->>>>>>> typically spring-loaded: holding a position away from the spring's
->>>>>>> rest point requires continuous power, and the position is not retained
->>>>>>> once power is cut. If such an actuator is allowed to runtime-suspend
->>>>>>> independently of the sensor, the lens can drift back to its rest
->>>>>>> position during an otherwise active capture session.
->>>>>>>
->>>>>>> Add V4L2_SUBDEV_FL_PM_LINK to allow an ancillary subdevice to request
->>>>>>> that its runtime PM state be linked to the associated sensor.
->>>>>>
->>>>>> Interesting idea.
->>>>>>
->>>>>> The IPU bridge has created such a device link between the VCM and the
->>>>>> sensor as on some ACPI systems the VCM is in fact relying on the power
->>>>>> resources of the sensor. But to do this everywhere?
->>>>>
->>>>> Same on any Raspberry Pi camera module. The VCM is powered by the same
->>>>> enable lines as the Sensor there I think which has made things
->>>>> interesting in handling VCMs for those devices.
->>>>
->>>> Yes, this has been an issue in DT for a long time. :-( I'm not sure if this
->>>> approach could extend into a solution for that though.
-> 
-> It was a related issue that I've cheated on downstream. I added a
-> regulator notifier hook so that if the shared regulator is powered up
-> then the lens position is restored to the programmed position, so you
-> can capture in-focus images without worrying about the lens driver
-> subdev.
-> If only the lens driver subdev is opened then that will power up the
-> sensor as well, but normally it'll sit in standby mode until told to
-> do otherwise over I2C.
-> 
-> I know it's not acceptable to mainline as I'm relying on there being a
-> common regulator, but it was a pragmatic solution for those not using
-> libcamera on the Pi.
-> 
-> I'd not noticed that libcamera keeps the lens node open, so I guess we
-> will still get hit by that issue and it'll keep the regulators powered
-> up but the sensor in standby.
-> 
->>>>>
->>>>>
->>>>>> VCMs traditionally have been powered through opening their sub-device node
->>>>>> and that hasn't been exactly neat API-wise. It has been practical still,
->>>>>> AFAIK, as in order to control the VCM, you have to have a sub-device node
->>>>>> open.
->>>>>
->>>>> This is an issue though, as libcamera opens the device nodes and holds
->>>>> the file descriptor when it has a camera. This means that even if the
->>>>> camera isn't streaming, the VCM is powered on and causes power
->>>>> consumption on mobile devices which people then attribute to pipewire.
->>>>
->>>> A practical fix for that could be to set the current to 0 when streaming is
->>>> off.
->>>
->>> For the zero-current route: lens subdevs have no s_stream, so how would the
->>> VCM driver learn that streaming stopped? The device link gets this from
->>
->> libcamera would have to do that. I don't see why it couldn't.
-> 
-> I'm going to play devil's advocate here. This is still "Video 4 Linux
-> 2", not "Video for Libcamera 2" (I'm waiting for the proposal of a
-> name change).
-> Mandating that the use of a VCM requires using libcamera would be quite a step.
-> Then again it's libcamera that is keeping the lens driver open and
-> causing problems in the first place, so fixing it there is likely
-> valid.
-> 
-> It's worth noting that devices like DW9817 are bidirectional driver
-> ICs for +/-100mA drive. So the zero current V4L2_CID_FOCUS_ABSOLUTE
-> value would be 512 (of 0-1023) and not 0.
-> Is it better to add a new control to the VCM subdev that gives
-> userspace a device agnostic zero current power down? The driver can
-> then take whatever steps to adopt a minimal current state is
-> appropriate for the particular driver IC (probably with ramping to
-> avoid "ticks" as lenses hit endstops).
+Yes, it seems that patch fixes the same issue in the same way.
+Please take it and drop mine.
 
-Interesting timing on your reply, I just did a top-level reply
-today in this thread with what hopefully can be a solution which works
-for everyone:
+Sorry for the duplicate, I missed it.
 
-https://lore.kernel.org/linux-media/462ca475-5b95-4804-83b9-15e7040a9997@oss.qualcomm.com/
+You can add
+Tested-By: Petr Krac=C3=ADk <petrkr@petrkr.net>
 
-TL;DR: I believe that the sensor + VCM should be treated as a single
-entity from a power-management pov, with all power-management controlled
-by the sensor driver.
+Tested on a SigmaStar SSC338Q board (IMX415, 4 lanes, 891 Mbps)
 
-The idea being that proper sensor drivers already turn the sensor on
-when streaming and off when they are done streaming and with a runtime-pm
-link we can simply make the runtime-pm framework turn on the VCM when
-ever the sensor runtime-resumes.
+Regards.
 
-See my reply for some more details.
-
-Regards,
-
-Hans
-
-
+po 30. 11. 2026 v 9:29 odes=C3=ADlatel Michael Riesch
+<michael.riesch@collabora.com> napsal:
+>
+> Hi Petr,
+>
+> On 11/28/26 01:31, Petr Krac=C3=ADk via B4 Relay wrote:
+> > From: Petr Krac=C3=ADk <petrkr@petrkr.net>
+> >
+> > When V4L2_CID_VBLANK is set, imx415_s_ctrl() writes the new VMAX and th=
+en
+> > falls through to the exposure case to program SHR0 =3D VMAX - exposure.
+> > The exposure case computes VMAX from sensor->vblank->cur.val, which sti=
+ll
+> > holds the old value at this point, because the control core updates
+> > cur.val only after s_ctrl() has returned. SHR0 is therefore calculated
+> > for the previous frame length. If the exposure control is not written
+> > afterwards, SHR0 stays wrong and the actual exposure differs from the
+> > requested one (for example when the frame rate is changed).
+> >
+> > Take the VBLANK value from the control being set instead.
+>
+> This patch:
+> https://lore.kernel.org/linux-media/20261018-fix-imx415-vblank-exposure-s=
+ync-20261018-v1-1-920383f39185@gmail.com/
+> was submitted a while ago, can you check whether this fixes your issue?
+>
+> Best regards,
+> Michael
+>
+> >
+> > Fixes: 3bcae55ab96a ("media: i2c: imx415: Add read/write control of VBL=
+ANK")
+> > Cc: stable@vger.kernel.org
+> > Assisted-by: Claude:claude-opus-5-5
+> > Signed-off-by: Petr Krac=C3=ADk <petrkr@petrkr.net>
+> > ---
+> >  drivers/media/i2c/imx415.c | 9 +++++++--
+> >  1 file changed, 7 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/drivers/media/i2c/imx415.c b/drivers/media/i2c/imx415.c
+> > index 7bb27bdf1446..282dc0c3e021 100644
+> > --- a/drivers/media/i2c/imx415.c
+> > +++ b/drivers/media/i2c/imx415.c
+> > @@ -697,6 +697,7 @@ static int imx415_s_ctrl(struct v4l2_ctrl *ctrl)
+> >       struct v4l2_subdev_state *state;
+> >       u32 exposure_max;
+> >       unsigned int vmax;
+> > +     unsigned int vblank;
+> >       unsigned int flip;
+> >       int ret;
+> >
+> > @@ -715,10 +716,14 @@ static int imx415_s_ctrl(struct v4l2_ctrl *ctrl)
+> >       if (!pm_runtime_get_if_in_use(sensor->dev))
+> >               return 0;
+> >
+> > +     vblank =3D sensor->vblank->cur.val;
+> > +
+> >       switch (ctrl->id) {
+> >       case V4L2_CID_VBLANK:
+> > +             /* cur.val is updated only after s_ctrl returns */
+> > +             vblank =3D ctrl->val;
+> >               ret =3D cci_write(sensor->regmap, IMX415_VMAX,
+> > -                             format->height + ctrl->val, NULL);
+> > +                             format->height + vblank, NULL);
+> >               if (ret)
+> >                       break;
+> >               /*
+> > @@ -729,7 +734,7 @@ static int imx415_s_ctrl(struct v4l2_ctrl *ctrl)
+> >               fallthrough;
+> >       case V4L2_CID_EXPOSURE:
+> >               /* clamp the exposure value to VMAX. */
+> > -             vmax =3D format->height + sensor->vblank->cur.val;
+> > +             vmax =3D format->height + vblank;
+> >               ctrl->val =3D min_t(int, ctrl->val, vmax);
+> >               ret =3D cci_write(sensor->regmap, IMX415_SHR0,
+> >                               vmax - ctrl->val, NULL);
+> >
+> > ---
+> > base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+> > change-id: 20261128-imx415-vblank-fix-32d83a43da46
+> >
+> > Best regards,
+> > --
+> > Petr Krac=C3=ADk <petrkr@petrkr.net>
+> >
+> >
+>
