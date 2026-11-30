@@ -1,54 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046207;
-	b=Fa0qmT3iAfk1elERfptNhdpYLWhUjBIWpgTvgscdektR53zM9XR0pxNJsYCcELM6yeDd
-	 AQDGjl7AiDa7aDbNi1hgVVqUvdsYSDcEzTaZYuD86kNADrUZOJjZbt3u9mNJ4MYdCiEGx
-	 2vtc2Mtzt+UzgKR/q5oIXNm80R5P486LTYs6ao7nvucRixxOSLRkg5k4aU8uY+17O87kl
-	 kEjRjUP23EHk4ifLvgscK8XQ7WtZ6zj5kLgoyMBgIn+mNYtdpXBssdtHJ7HYB6ioMRhkZ
-	 qzbFFvMCUyXH74PJ4Dm3RgqjvQHpLaWx2iX6n0+bNI0cn6bcpG6sSi8ldBs3n4DoKwA==
+	t=1796046247;
+	b=01Bf28SzScaxG09s1jVRRKeuMEw4VxHoPcNyqxV5mdJdQ97z+Lm1pX9uOKRwloDvSFjy
+	 ztIvZQ+lM24pXx1BCymuzamIzQ1/8SJ5Hd0ZY+xBZteHPu0swe3vn12EDJnTncJeaDmk8
+	 /bMHGM8LEW2mPMMbzGSLx/zar3EnaNfy3wKpk/dOQ9HR6yCYugDhER8W4hIUu+ZrAiiEG
+	 P+CEGiO2j8MZr1V//l/i2uvi7HB4XFvR29z6doLQgvSYMMi/VEP7PeigPbElU87DGJrZz
+	 kUlX6j7yJevLGWle54TmESSqkV1oHSZbGT16iAAlsJZQ5J70cmNlBI7zi0aeYHF+4Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046207;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=uaRn2S0/CkDOOcddAaYc3dh1lz6XWLhU+07sIWilpR0=;
-	b=sTARMhLxTBaLFUsPSamLcsKOqdbDAFLL86oSXEb2XVSDWISh3r7oKpLsUFzdGotAP4G+
-	 bFB5aowAW4aDkZ/seAKpI8p1PieKW2ek8iqMUA/wlcf4aXD9meb6ynkutIqQx1efOeRUx
-	 ZeTiz6FQzWnWqLf9yOMYw0P3LAG8EOpeNT5QW7fyskNgg36uxA2RGlOy91LWEE9Mo3anx
-	 foDrGfRualMHIbXB8pqmPNwATSZRRwwFP9bbmesOoS6EeAz9XGd8BLzT39Q81ez3YjX3j
-	 uUo8E36qB3GT4+n9gz/LeXhnjBumfd/QGdx9NuvLFKjYCwb9FeZeawBxQgRUyWZH2Jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046247;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=0yFjaQG0ljcTbJvj44/XzUNTZm1ZinE3nuAy7aSlKdo=;
+	b=ObJYLCMffvn0/rG6DJoRxawhJyj2p+HgZTokQXxXxoIES1amNtw96igsJJ6F8mU70LMl
+	 NrMhTtwTDpRK3TEjXCpZO++mCDLt/d+zq3S9UjuiseajdxftkxS6NnU0WRdbfDTr4VpqA
+	 aEd+qltZYIrSbAiPpbx6u7gAaRSZIb/t+B7SBCwbmQ4ml0sM1IxDGol8/kIPXJ0QiyM86
+	 WK1neP35gY0hmeku3cdu5g3b7tQfuTFlbmx2msGswytNlan1jKrgRO0vBYXqHhtmFmEvf
+	 fLJbK7F+QO8x92M00mLti0BwyxvLOvtdEa93zlo6084KPS2Mz3aqAPAiae7lEb0R2Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 75C1F606A327
-	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 13:43:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75C1F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=uaRn2S0/CkDOOcddAaYc3dh1lz6XWLhU+07sIWilpR0=; b=64NH2k4Vk2Thm
-	TSLO/b38bVfJCxveMvY/UgTsVOmcQSsdf1NedPDB+eI0twGJCv9ZzJnOyA/5h2Z4
-	D+NM6kWD320F0bO6GfjLlkoKWLS6+zZH9k1KnejvWQB16h7CLYf3x1p6tSWt4BVF
-	xkVGnFgDoYF6i8SsEfCfA9kyijD/0c=
-Received: from LAPTOP-FRMFRHCN.localdomain (unknown [240e:454:8410:45b8:6483:1778:838b:6eb1])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkCGjgFmfQ1rN_FoAg--.45043S2;
-	Mon, 30 Nov 2026 21:43:04 +0800 (CST)
-From: Haoli Zhang <26031212468@stu.xidian.edu.cn>
-To: mchehab@kernel.org
-Cc: hverkuil@kernel.org,
-	linux-media@vger.kernel.org,
-	syzbot+09b54b89ef0ae7af3c2b@syzkaller.appspotmail.com,
-	25031212117@stu.xidian.edu.cn,
-	byu@xidian.edu.cn
-Subject: [PATCH] media: v4l2-tpg: check bounds for SAV/EAV markers
-Date: Mon, 30 Nov 2026 21:42:59 +0800
-Message-Id: <20261130134259.3057600-1-26031212468@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=WK3csnGx;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F692606A325;
+	Mon, 30 Nov 2026 13:44:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F692606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=WK3csnGx
+Received: from killaraus.ideasonboard.com (p773008-ipoe.ipoe.ocn.ne.jp [153.242.130.7])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 438474B0;
+	Mon, 30 Nov 2026 14:41:26 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796046088;
+	bh=kra3RosJp6zdjR4MBuHILu0aRfCBBW1SY7iXj0PFbzA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=WK3csnGxfC4hNTom0uqt5y3Rmkm7j+8gUbDnJbpoXZYDgFtEg8Qa71Yea90lIx2bN
+	 +3oM96Q12fa3lyW2Sxcbpz596+MIi/+23q9POB1astDaRi7b+rCUa1o4Pix9uHZUAR
+	 mHLqVH18boI4aBWAsP7qsVlgMpwe/n29WumVCGRI=
+Date: Mon, 30 Nov 2026 22:43:59 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	linux-media@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v5 05/11] media: imx8-isi: Apply RAW output format
+ workaround at runtime
+Message-ID: <20261130134359.GE24781@killaraus.ideasonboard.com>
+References: <20261116-isi_imx952-v5-0-46de1d24efd4@oss.nxp.com>
+ <20261116-isi_imx952-v5-5-46de1d24efd4@oss.nxp.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,118 +70,205 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkCGjgFmfQ1rN_FoAg--.45043S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxCrykWF4ftw17KrWkXF1UKFg_yoW5ZrWrp3
-	Z093ZFkF98tF12va1jgr48Xryqy3Z3GFyUJrW7Gw1fuw15Jw4Iva90kr1j9FWYyF1rAFWa
-	y3WDAr429F4fu37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9j14x267AKxVWUJVW8JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
-	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
-	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr
-	0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8v
-	x2IErcIFxwCY1x0262kKe7AKxVWUAVWUtwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7x
-	kEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E
-	67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCw
-	CI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1x
-	MIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvf
-	C2KfnxnUUI43ZEXa7VUjJ3vUUUUUU==
-X-CM-SenderInfo: yswqjiasrskluy6v33wo0lvxldqovvfxof0/1tbiAQUNEWsMP9rIAgAAsQ
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261116-isi_imx952-v5-5-46de1d24efd4@oss.nxp.com>
 
-The SAV and EAV insertion paths write a four-byte marker at an offset
-derived from the compose width. On a horizontally subsampled plane, that
-offset can leave fewer than four bytes in the line. For example, a 16-pixel
-chroma line has an img_width of 8 bytes, while the EAV offset can be 5.
-The final marker byte then falls just beyond the line. If that line is at
-the end of the final plane, the write reaches beyond the vmalloc-backed
-buffer.
+Hi Zhou,
 
-Check that the complete marker fits within img_width before writing it.
-Skip the marker when fewer than four bytes remain. Apply the same guard to
-SAV and EAV, since both paths perform the same unchecked four-byte write.
+On Mon, Nov 16, 2026 at 11:28:23AM +0800, Guoniu Zhou wrote:
+> Refactor the RAW format handling by storing the actual hardware output
+> format (RAW10/RAW12) in the format table instead of the workaround value
 
-Fixes: 9991deff1ac9 ("[media] vivid-tpg: add helper functions to simplify common calculations")
-Reported-by: syzbot+09b54b89ef0ae7af3c2b@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=09b54b89ef0ae7af3c2b
-Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
----
- drivers/media/common/v4l2-tpg/v4l2-tpg-core.c | 48 ++++++++++++++++-----------
- 1 file changed, 28 insertions(+), 20 deletions(-)
+It's not a workaround, it's just the correct way for all platforms
+supported so far to produce the RAW10/12/14 formats that V4L2 expect.
 
-diff --git a/drivers/media/common/v4l2-tpg/v4l2-tpg-core.c b/drivers/media/common/v4l2-tpg/v4l2-tpg-core.c
-index e1d5c220f738..2904d7f02c0c 100644
---- a/drivers/media/common/v4l2-tpg/v4l2-tpg-core.c
-+++ b/drivers/media/common/v4l2-tpg/v4l2-tpg-core.c
-@@ -2417,33 +2417,41 @@ tpg_fill_plane_extras(const struct tpg_data *tpg,
- 	}
- 	if (tpg->insert_sav) {
- 		unsigned offset = tpg_hdiv(tpg, p, tpg->compose.width / 3);
--		u8 *p = vbuf + offset;
-+
- 		unsigned vact = 0, hact = 0;
- 
--		p[0] = 0xff;
--		p[1] = 0;
--		p[2] = 0;
--		p[3] = 0x80 | (params->sav_eav_f << 6) |
--			(vact << 5) | (hact << 4) |
--			((hact ^ vact) << 3) |
--			((hact ^ params->sav_eav_f) << 2) |
--			((params->sav_eav_f ^ vact) << 1) |
--			(hact ^ vact ^ params->sav_eav_f);
-+		if (offset <= img_width && img_width - offset >= 4) {
-+			u8 *p = vbuf + offset;
-+
-+			p[0] = 0xff;
-+			p[1] = 0;
-+			p[2] = 0;
-+			p[3] = 0x80 | (params->sav_eav_f << 6) |
-+				(vact << 5) | (hact << 4) |
-+				((hact ^ vact) << 3) |
-+				((hact ^ params->sav_eav_f) << 2) |
-+				((params->sav_eav_f ^ vact) << 1) |
-+				(hact ^ vact ^ params->sav_eav_f);
-+		}
- 	}
- 	if (tpg->insert_eav) {
- 		unsigned offset = tpg_hdiv(tpg, p, tpg->compose.width * 2 / 3);
--		u8 *p = vbuf + offset;
-+
- 		unsigned vact = 0, hact = 1;
- 
--		p[0] = 0xff;
--		p[1] = 0;
--		p[2] = 0;
--		p[3] = 0x80 | (params->sav_eav_f << 6) |
--			(vact << 5) | (hact << 4) |
--			((hact ^ vact) << 3) |
--			((hact ^ params->sav_eav_f) << 2) |
--			((params->sav_eav_f ^ vact) << 1) |
--			(hact ^ vact ^ params->sav_eav_f);
-+		if (offset <= img_width && img_width - offset >= 4) {
-+			u8 *p = vbuf + offset;
-+
-+			p[0] = 0xff;
-+			p[1] = 0;
-+			p[2] = 0;
-+			p[3] = 0x80 | (params->sav_eav_f << 6) |
-+				(vact << 5) | (hact << 4) |
-+				((hact ^ vact) << 3) |
-+				((hact ^ params->sav_eav_f) << 2) |
-+				((params->sav_eav_f ^ vact) << 1) |
-+				(hact ^ vact ^ params->sav_eav_f);
-+		}
- 	}
- 	if (tpg->insert_hdmi_video_guard_band) {
- 		unsigned int i;
+> RAW16. The RAW16 workaround is now applied at runtime in
+> mxc_isi_channel_set_output_format() via the new isi_out_raw_shifted()
+> helper in imx8-isi-regs.h.
+> 
+> This makes the format table accurately reflect the real hardware
+> capability.
+
+The commit message should explain why.
+
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+> ---
+> Changes in v4:
+> - New patch
+> ---
+>  drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c  |  7 ++++-
+>  .../media/platform/nxp/imx8-isi/imx8-isi-regs.h    | 13 ++++++++++
+>  .../media/platform/nxp/imx8-isi/imx8-isi-video.c   | 30 ++++++++--------------
+>  3 files changed, 30 insertions(+), 20 deletions(-)
+> 
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
+> index 6aa760ce3605..cc52a90c2477 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
+> @@ -411,13 +411,18 @@ void mxc_isi_channel_set_output_format(struct mxc_isi_pipe *pipe,
+>  				       struct v4l2_pix_format_mplane *format)
+>  {
+>  	u32 val;
+> +	u32 fmt;
+>  
+>  	/* set outbuf format */
+>  	dev_dbg(pipe->isi->dev, "output format %p4cc", &format->pixelformat);
+>  
+> +	fmt = isi_out_raw_shifted(info->isi_out_format)
+> +	    ? CHNL_IMG_CTRL_FORMAT_RAW16
+> +	    : info->isi_out_format;
+> +
+>  	val = mxc_isi_read(pipe, CHNL_IMG_CTRL);
+>  	val &= ~CHNL_IMG_CTRL_FORMAT_MASK;
+> -	val |= CHNL_IMG_CTRL_FORMAT(info->isi_out_format);
+> +	val |= CHNL_IMG_CTRL_FORMAT(fmt);
+>  	mxc_isi_write(pipe, CHNL_IMG_CTRL, val);
+>  
+>  	/* line pitch */
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+> index c704be882705..0f3ada30e71e 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+> @@ -421,4 +421,17 @@
+>  /* Channel Input Buffer Extended Address Bits */
+>  #define CHNL_IN_BUF_XTND_ADDR					0x00b8
+>  
+> +/*
+> + * The ISI shifts the 10-bit and 12-bit RAW formats left by 6 and 4 bits when
+> + * using CHNL_IMG_CTRL_FORMAT_RAW10 or CHNL_IMG_CTRL_FORMAT_RAW12 respectively,
+> + * to align the bits to the left and pad with zeros in the LSBs. The
+> + * corresponding V4L2 formats are however right-aligned, so
+> + * CHNL_IMG_CTRL_FORMAT_RAW16 must be used to avoid the left shift.
+> + */
+> +static inline bool isi_out_raw_shifted(u32 format)
+
+Reading this function, and other similar helpers in subsequent patches,
+I think the APIs need to be improved. This series makes the code
+complicated to follow, with functions whose names are confusing. It
+gives me a feeling of LLM-generated code, that is not completely wrong,
+but also not quite right.
+
+> +{
+> +	return format == CHNL_IMG_CTRL_FORMAT_RAW10 ||
+> +	       format == CHNL_IMG_CTRL_FORMAT_RAW12;
+> +}
+> +
+>  #endif /* __IMX8_ISI_REGS_H__ */
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> index af91bd65b2c1..978a637f539d 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> @@ -218,15 +218,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+>  		.depth		= { 32 },
+>  		.encoding	= MXC_ISI_ENC_RGB,
+>  	},
+> -	/*
+> -	 * RAW formats
+> -	 *
+> -	 * The ISI shifts the 10-bit and 12-bit formats left by 6 and 4 bits
+> -	 * when using CHNL_IMG_CTRL_FORMAT_RAW10 or MXC_ISI_OUT_FMT_RAW12
+> -	 * respectively, to align the bits to the left and pad with zeros in
+> -	 * the LSBs. The corresponding V4L2 formats are however right-aligned,
+> -	 * we have to use CHNL_IMG_CTRL_FORMAT_RAW16 to avoid the left shift.
+> -	 */
+> +	/* RAW formats */
+>  	{
+>  		.mbus_code	= MEDIA_BUS_FMT_Y8_1X8,
+>  		.fourcc		= V4L2_PIX_FMT_GREY,
+> @@ -240,7 +232,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+>  		.mbus_code	= MEDIA_BUS_FMT_Y10_1X10,
+>  		.fourcc		= V4L2_PIX_FMT_Y10,
+>  		.type		= MXC_ISI_VIDEO_CAP,
+> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
+> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW10,
+>  		.mem_planes	= 1,
+>  		.color_planes	= 1,
+>  		.depth		= { 16 },
+> @@ -249,7 +241,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+>  		.mbus_code	= MEDIA_BUS_FMT_Y12_1X12,
+>  		.fourcc		= V4L2_PIX_FMT_Y12,
+>  		.type		= MXC_ISI_VIDEO_CAP,
+> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
+> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW12,
+>  		.mem_planes	= 1,
+>  		.color_planes	= 1,
+>  		.depth		= { 16 },
+> @@ -312,7 +304,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+>  		.mbus_code	= MEDIA_BUS_FMT_SBGGR10_1X10,
+>  		.fourcc		= V4L2_PIX_FMT_SBGGR10,
+>  		.type		= MXC_ISI_VIDEO_CAP,
+> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
+> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW10,
+>  		.mem_planes	= 1,
+>  		.color_planes	= 1,
+>  		.depth		= { 16 },
+> @@ -321,7 +313,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+>  		.mbus_code	= MEDIA_BUS_FMT_SGBRG10_1X10,
+>  		.fourcc		= V4L2_PIX_FMT_SGBRG10,
+>  		.type		= MXC_ISI_VIDEO_CAP,
+> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
+> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW10,
+>  		.mem_planes	= 1,
+>  		.color_planes	= 1,
+>  		.depth		= { 16 },
+> @@ -330,7 +322,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+>  		.mbus_code	= MEDIA_BUS_FMT_SGRBG10_1X10,
+>  		.fourcc		= V4L2_PIX_FMT_SGRBG10,
+>  		.type		= MXC_ISI_VIDEO_CAP,
+> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
+> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW10,
+>  		.mem_planes	= 1,
+>  		.color_planes	= 1,
+>  		.depth		= { 16 },
+> @@ -339,7 +331,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+>  		.mbus_code	= MEDIA_BUS_FMT_SRGGB10_1X10,
+>  		.fourcc		= V4L2_PIX_FMT_SRGGB10,
+>  		.type		= MXC_ISI_VIDEO_CAP,
+> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
+> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW10,
+>  		.mem_planes	= 1,
+>  		.color_planes	= 1,
+>  		.depth		= { 16 },
+> @@ -348,7 +340,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+>  		.mbus_code	= MEDIA_BUS_FMT_SBGGR12_1X12,
+>  		.fourcc		= V4L2_PIX_FMT_SBGGR12,
+>  		.type		= MXC_ISI_VIDEO_CAP,
+> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
+> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW12,
+>  		.mem_planes	= 1,
+>  		.color_planes	= 1,
+>  		.depth		= { 16 },
+> @@ -357,7 +349,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+>  		.mbus_code	= MEDIA_BUS_FMT_SGBRG12_1X12,
+>  		.fourcc		= V4L2_PIX_FMT_SGBRG12,
+>  		.type		= MXC_ISI_VIDEO_CAP,
+> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
+> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW12,
+>  		.mem_planes	= 1,
+>  		.color_planes	= 1,
+>  		.depth		= { 16 },
+> @@ -366,7 +358,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+>  		.mbus_code	= MEDIA_BUS_FMT_SGRBG12_1X12,
+>  		.fourcc		= V4L2_PIX_FMT_SGRBG12,
+>  		.type		= MXC_ISI_VIDEO_CAP,
+> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
+> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW12,
+>  		.mem_planes	= 1,
+>  		.color_planes	= 1,
+>  		.depth		= { 16 },
+> @@ -375,7 +367,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+>  		.mbus_code	= MEDIA_BUS_FMT_SRGGB12_1X12,
+>  		.fourcc		= V4L2_PIX_FMT_SRGGB12,
+>  		.type		= MXC_ISI_VIDEO_CAP,
+> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
+> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW12,
+>  		.mem_planes	= 1,
+>  		.color_planes	= 1,
+>  		.depth		= { 16 },
 
 -- 
-2.34.1
+Regards,
 
+Laurent Pinchart
