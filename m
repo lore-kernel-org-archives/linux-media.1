@@ -1,65 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796017553;
-	b=SY79ScH9ypsMVZLaZI7oebnslhzvTEgIBE71Xx7nNtUKq6eujQpextMGOsNTMLuohEmx
-	 sj7Uxc26/pRVxbkT3dQiVT0cvpXMxSfYL+qKuTLeeVfJlVquKPga0V2YcUphg44mosMid
-	 MZr4wBpuexKPezM95eapoWNolIDfITA3mvvIgYth6UxBHKnR1G1WAgJv82YeX+SsM/n4p
-	 rVrIuTnDVQy+KQMioGgQ8fkOFwywd3dZkS6UKDEuBT8HHwS2gjXwd09bTWYc7GpHfWQDD
-	 FnRCcae7bgdY6BuTOX9g207xjjocyDUaA4YrvyuyjumMv1v4DLJo/3m9Wkh5UECSWpQ==
+	t=1796018286;
+	b=pDL41L5p4W/3Oj72vrVVvd4AO6obKSFHZgaXMmulpDqEIgkhkfkHexMttlbfCFz86fK0
+	 0PdzTIK0LWdkxOgp7EPEsL9cYYtYdlLbGLy8RSJziShh11/q3YTWZH4IGGHvYMgdzyzwE
+	 Uvzq60KLb1+bdlQsbw4Y5tUXXmpA0tX43NpB3f6rTwTVaMtZ3rUyJ0ZZnSmxfP6aSKaey
+	 VBzx0P696TLzNvJdgTdb13G9udMloxtziAbxRVG/GzxTVc/ywzIKb9psopf5buK9WSH5s
+	 8lokdtFGFKxaWqAw/izmILIu4DZy7F1It8UO8KL8AkikyGxPGbEnzXg2GQbdKwEhGhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796017553;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=1QqJl/4ePJlv2Pgsp3Qyx2ajfwB640Eq88bvaMxO4vs=;
-	b=FjkQvuPRSLi6aCHoR+KJT9it0mzmTZFgjyTD4c3u6VQHZdgfUowaiOv+I+1A8wrl/+bY
-	 mpsfxyJSTNurEv3sG7MvOsmLO91XE8hFISOlgTDjAJh+Uhd0roo9RgZRHnbc493GkU/Lk
-	 kANXkP/HVQzWH1/svpCnZVJjZeViO+NyhVi+Q5zxn9a0hrzeoTNoRfp004uj7bkGqvRy+
-	 cVcePtP2UEU36wueHpFrn2fpXNP2tXMU2Ign/BQzEm2wzAgACxvS0P7VncBE/jmM0VqvP
-	 3ZOsQUk2qhmfXA0YjtQwldNnoHNFwY+7zfPSAZ9r0tyBoDFjyN0DCWQfnfmSvvdqLUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796018286;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=xISW1uKQ3nUffwxXmd4ab/EIcXQydW6ZBa3XnzXlSVA=;
+	b=Y9zgLAmZAfWt4a3YQemuXn0oaiNt3nd3r6vznPeJ/24XLz1zC47N/FfAEBuC5vOyf6YW
+	 +7NO97a67/pYHGgjpMflGRe796yaL9zAUkGgKsc1TGfeGZY4UcQ9+BamWlO8dhyAAye4R
+	 Uzfmi/zFwzcGiyEelUB+zx76se+Y1Jm/a0VqKugLgt6G+Dpx7qP9aDqc25slDmEju6yWu
+	 y2dt3YtMSgkIBaSrNTQDkSu0wklhuywSudnqC8Nuep+saxdniztD811E2ddTAxptPMRVR
+	 02FoxlyYrE0u2hHtomFfwfqkPwf2w9o4InHFqR9um/n/joiVzSSenxjy6xMuqtsv8QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=QQhQxC8h;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=hi3hfpwA;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4295E606A31C;
-	Mon, 30 Nov 2026 05:45:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4295E606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A9F6606A329
+	for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 05:58:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A9F6606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=QQhQxC8h
-Received: from killaraus.ideasonboard.com (unknown [IPv6:2400:2411:160:2f00:6854:c2c9:122:442c])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 5CFE34B0;
-	Mon, 30 Nov 2026 06:43:13 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796017394;
-	bh=SGYm32mbwMhxcR2ojabnXmTg/KuvxIaOHEQ0Mrv61To=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=QQhQxC8h4K1EPQxLEQziN6cJLRLqfS5aDoXu7FjuWULS6+Dg+2688TGxrGVeZWhuL
-	 inEvMKMM7deOAPnud2GUmLzPa/tS0GaG8qCz9Qk1T9EVaJPJ1TLdtU0IShhRwuwsor
-	 2E5Ilkj8gZHOq+7lPd3PbHZcDdjw2aokrYgy3DW0=
-Date: Mon, 30 Nov 2026 14:45:47 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Dave Stevenson <dave.stevenson@raspberrypi.com>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Jai Luthra <jai.luthra@ideasonboard.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Alexander Shiyan <eagle.alexander923@gmail.com>,
-	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v7 00/18] Update imx678 to act as a common Sony Starvis 2
- driver.
-Message-ID: <20261130054547.GH4286@killaraus.ideasonboard.com>
-References: <20261029-media-starvis2-v7-0-b33a1332fdfc@raspberrypi.com>
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=hi3hfpwA
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b3b4944a0eso7186154c88.0
+        for <linux-media@vger.kernel.org>; Sun, 29 Nov 2026 21:58:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796018285; x=1796623085; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=xISW1uKQ3nUffwxXmd4ab/EIcXQydW6ZBa3XnzXlSVA=;
+        b=hi3hfpwA6FXqhGrMB0SJOjHee+oi3nptY7PDa+gc16BrxnL2+liIF2JHRitQz3929w
+         ZsFrdyMYNnPoveYSqNqeozmpL2WxMW8sKnwRO+Vx99BeDrUCz6ItGRXd8r2itHpg1Ne4
+         lwUhibj6UnNXpNfXjVDesLE0JEdPMsSRLuXGg=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796018285; x=1796623085;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=xISW1uKQ3nUffwxXmd4ab/EIcXQydW6ZBa3XnzXlSVA=;
+        b=w9g8o0Im3MtViDc7S2yEgze4yORvFXGXxblIZbGwbaliCkEfSf+LVN+NYhIRLLzZLi
+         DYQftpJsUPoY5a1WyMQSZ6/gT2d5t2lTGGKwrWC67pTyrBEc48vDOmIFWzwNjzwf2ddy
+         XApvqn7YCIJ66vpsufz+rZI0cyCavPNlmv7tGMFJ4MDtzUa4KaXi8H/PfNwRAzd1w0mq
+         ygGho2GNhreTyxTdbVpO+8SzjhOggtJQuTU6p9JpdFmBBL1ZI0Ow3fAGWOop7Kcj3puJ
+         RmfxDeHHZxeuhG1uSM9WGBd1g9cxDeKLrqTebb333MlohqfXoV7iJL/GEipiqOCH8Efu
+         iJPw==
+X-Forwarded-Encrypted: i=1; AL+hErGmcnFbCr94iwnXavOy/nGeblvfHeg5TYyGuj8e01I5SXGbWVG9SlCGEjuZZ9z6QmWMopsOZ0bOL3wk/A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ZAUQebgk0OfJEC3qdLS9KjSWKKi2s1zl4oDsWMA1HS1xuN0QU
+	1g/kt5Ihg409TPrnX1esznqms9qBw4pY+YyydmZWRaxb44GNAUHZx77xp6nEsXo7Kw34giGrcXP
+	pvsk=
+X-Gm-Gg: AZFdTZfZu+EPzbC3uxi/koYivKqLS7agTbVj4lMNAAS3havMZxCD+9Od1ljivUGe9s4
+	VigPOQNwHpytvlggeHpeOiJOoX0YgHMVArOF1cFr6m54YryM5QjYAQtPm2Cox7wzQO0nud9vsR/
+	BlOjGAngwAmiUQ9ZRwXIR4WW2EgHKPpydOI8PEPSKASNWHmIOiuS3iwGfumLoxiMpRRZfzILgjI
+	gGUS7xzZMPyKJxwklnL4+ovZ6aCr1MJxwFJrPUXkK+4BZvQP/LVcAJilrQj/i4qky5DDcLhaceo
+	Kfcvj5/+jOZGF8JWaVcQ9ani7cFbDoyE2IMAGmLGBKwq2pxQMuwNM7GukB/gCy3Ualb0+i7mlKI
+	db55WIlBLmfCo+/s88H/YBq3g3lJColx0WXdx94AjT4jGszPjn0lJygHvAs8VnBH/B+g8rTTGQL
+	8oC1zO1j1/9N76rMpcJIZqd9T8IgwqXqAg1MEN391DIm3MT31kudgt0bxGvMDWph4RuIEo1L6F6
+	D2jgM7rSASkthO+WLoEbq6DFlHRaxp6KCsLyJaYXJd1H4X7kLNzwmLZJr1SwDrauKqjGNC6rheq
+	FmeDqzgFiBOL8q8tHj/Sut3QzhtrjuipAkzz4tSK8RDGYU9fRA3FIXK6xhkCPn/QqOgIGiicW5x
+	OiuRFru3RcqqxowQHEsD6BrI1uH0ygnQ1hhlZwrCb5KI=
+X-Received: by 2002:a05:7022:45a7:b0:1a8:4997:65f6 with SMTP id a92af1059eb24-1b5568c7032mr45583301c88.20.1796018285174;
+        Sun, 29 Nov 2026 21:58:05 -0800 (PST)
+Received: from fshao-cloudtop.c.googlers.com (123.142.199.104.bc.googleusercontent.com. [104.199.142.123])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm111914927c88.14.2026.11.29.21.58.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 21:58:04 -0800 (PST)
+From: Fei Shao <fshao@chromium.org>
+Date: Mon, 30 Nov 2026 13:57:47 +0800
+Subject: [PATCH v4] media: mediatek: vcodec: Validate source buffer vaddr
+ in buf_prepare
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -69,157 +90,119 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261029-media-starvis2-v7-0-b33a1332fdfc@raspberrypi.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-vcodec-null-va-v4-1-7a488076979f@chromium.org>
+X-B4-Tracking: v=1; b=H4sIAFoQDWsC/5WPQQ7CIBBFr2JYSzMMLa2uvIdxUelUMFoMtERje
+ ndBF02MG5c/+e/NnycL5C0Ftl09madog3VDCuV6xbRphxNx26XMEFAJgTWP2nWk+TBdLjy2XHc
+ A0NCmF1KxBN089fb+Fu4Pnxym45n0mC250Xt35aPx1C5iQAl1pUospKpFAxUXvA+mdTttUt1O1
+ 8L5U6aNDaPzj/feiPnKX4Y8KcoF+/FRlAklLCsU0ChQ+GWY5/kFIZB7PDYBAAA=
+X-Change-ID: 20261127-vcodec-null-va-cd0008e9f136
+To: Nicolas Dufresne <nicolas@ndufresne.ca>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Hans Verkuil <hverkuil@kernel.org>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>, 
+ Yunfei Dong <yunfei.dong@mediatek.com>, linux-media@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Fei Shao <fshao@chromium.org>
+X-Mailer: b4 0.16.0
 
-Hi Dave,
+If an OUTPUT buffer has no kernel mapping, vb2_plane_vaddr() returns
+NULL. Both the stateful and stateless decoder workers only peek the
+source buffer and finish the m2m job without returning it, so the buffer
+stays at the head of the ready list and the same job is scheduled again.
+In the stateless decoder, the media request is also never completed; in
+the stateful decoder, vb2ops_vdec_stateful_buf_queue() also passes the
+source address to vdec_if_decode() without a NULL check.
 
-Overall the series seems fine. I've replied to some patch with
-miscellaneous small comments. Would you send follow-up patches to
-address them ? I can also help if needed.
+Add a vb2_plane_vaddr() NULL check for OUTPUT buffers in the shared
+vb2ops_vdec_buf_prepare() instead, then remove the late checks from both
+workers. Unmappable buffers are rejected before entering the queue, and
+userspace gets immediate feedback.
 
-The only part I dislike is extending the sensor type identification to
-all models. I'm fine with the feature, but it needs to be approved in
-the DT bindings first.
+Fixes: 590577a4e525 ("[media] vcodec: mediatek: Add Mediatek V4L2 Video Decoder Driver")
+Fixes: 7b182b8d9c85 ("media: mediatek: vcodec: Refactor get and put capture buffer flow")
+Signed-off-by: Fei Shao <fshao@chromium.org>
+---
+Changes in v4:
+- Return -EINVAL instead of -EFAULT to match the V4L2 spec:
+  https://www.kernel.org/doc/html//latest/userspace-api/media/v4l/vidioc-prepare-buf.html#return-value
+- Split the OUTPUT check and CAPTURE payload setup into two separate if
+  statements using V4L2_TYPE_IS_OUTPUT() and V4L2_TYPE_IS_CAPTURE().
+- Link to v3: https://lore.kernel.org/all/20261127-vcodec-null-va-v3-1-e24521086062@chromium.org/
 
-On Thu, Oct 29, 2026 at 02:18:21PM +0000, Dave Stevenson wrote:
-> The IMX678 (8MPix) driver has already been accepted into the
-> kernel.
-> 
-> Whilst preparing a patchset for IMX662 (1080p), I observed such
-> commonality between the two that it seemed sensible to attempt
-> a common driver rather than submitting a separate IMX662 series
-> again.
-> 
-> On checking my box of sensors, I found I had an IMX675 (5MPix) as
-> well, so that has been incorporated. Subsequently I was able to
-> add IMX585 (8MPix) and IMX832 (1080p).
-> 
-> The Sony datasheets are rather lacking on the limits for HMAX.
-> They list HMAX (and VMAX) values for nice round framerates at
-> a number of the supported link frequencies.
-> These limits have been adopted for IMX662 and IMX832, but for
-> IMX675 and IMX585 they have been determined empirically by
-> observing values of HMAX that start to introduce image issues.
-> 
-> Now cleaned up over the RFC V1.
-> 
-> Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
-> ---
-> Changes in v7:
-> - Made imx676_variant_def static (Sashiko and Patchwork)
-> - Added description of imx676 to the list of supported sensors
->   at the top of the driver
-> - Replace "generic" in patch 1 with "common" as there is a
->   requirement for customisation per sensor (Sakari).
-> - Link to v6: https://lore.kernel.org/r/20261022-media-starvis2-v6-0-374343f55fd3@raspberrypi.com
-> 
-> Changes in v6:
-> Addressing Sakari's comments:
-> - Updated CAMERA SENSOR DRIVERS in MAINTAINERS
-> - Used tabs instead of spaces in register defines
-> - Added myself to MODULE_AUTHOR
-> - Added Raspberry Pi Ltd to Copyright header
-> - Reworded dtbinding description to avoid needing a paragraph
-> - Removed unneeded parentheses and assignment to ret in link freq
->   patch.
-> Sashiko:
-> - pm_runtime accounting error.
-> - REG_INTERFACE_SEL and the mono ID register have moved for IMX585.
->   Now parameterised.
-> Jai:
-> - Added IMX676 support. Copied from https://lore.kernel.org/linux-media/20261022105623.4179467-2-jai.luthra@ideasonboard.com/
->   with minor fixups due to the above changes.
-> - Link to v5: https://lore.kernel.org/r/20261019-media-starvis2-v5-0-eef935347ce9@raspberrypi.com
-> 
-> Changes in v5:
-> Fix Sashiko issues that were present in V3 but it didn't report.
-> - v4l2_ctrl_new_int_menu failing for LINK_FREQ could avoid
->   printing an error.
-> - Make setting common_regs_written conditional on all cci_write
->   calls having succeeded.
-> - Please note that the checkpatch failure on the first patch is
->   a false positive. starvis2_of_match does have the sentinel, but
->   it's not shown in this patch as it's being renamed from
->   imx678_of_match. I'll report the false positive.
-> - Link to v4: https://lore.kernel.org/r/20261015-media-starvis2-v4-0-75fcdb4163f3@raspberrypi.com
-> 
-> Changes in v4:
-> - Added Krzysztof's tag
-> - Made the variant_def structs static (sparse)
-> - Put the sensor back into standby after identify in case PM is
->   disabled (sashiko)
-> - New patch to enable pm_runtime_autosuspend.
-> - Not fixed a Sashiko report of potential use-after-free with
->   v4l2_subdev_cleanup vs v4l2-ctrl_handler_free. It is a
->   pre-existing issue in imx678, and many others are sharing the
->   same pattern. There is no immediately obvious solution as the
->   active state is sharing the control handler lock, so the
->   suggested inversion of operations will use a destroyed mutex.
->   https://sashiko.dev/#/message/sashiko-outbox-171674%40kernel.org
-> - Checkpatch error "missing sentinel in ID array" is a false
->   positive, confused by the comment in the middle of the array.
->   That comment was pre-existing in imx678.
-> - Link to v3: https://lore.kernel.org/r/20261014-media-starvis2-v3-0-c958362b5d06@raspberrypi.com
-> 
-> Changes in v3:
-> - Sorted compatibles list (Krzysztof)
-> - Corrected exposure limits for imx585 via parameterization (Jai)
-> Issues identified by Sashiko-bot
-> - Fixed the Kconfig for VIDEO_IMX678 still depending on GPIOLIB
-> - Removed the remnant build rule for imx678.o
-> - Fixed sending the common registers if CONFIG_PM is disabled.
-> - Fixed potential NULL deref and lockdep in link freq handling.
-> - Fixed the duplicated active_area definition for imx585
-> - Link to v2: https://lore.kernel.org/r/20261013-media-starvis2-v2-0-3670722d250a@raspberrypi.com
-> 
-> Changes in v2:
-> - Switched from an RFC to a patch set.
-> - Add the dtbinding changes.
-> - Added IMX832 and IMX585. Tested and fully working on all 5 modules.
-> - Updated 2 lane handling so that the higher link frequencies achieve
->   the maximum frame rates.
-> - Adds a patch that corrects the minimum exposure time.
-> - Allow userspace selection of all link frequencies specified via DT
->   (makes testing all the link frequency options far easier).
-> - Link to v1: https://lore.kernel.org/r/20260805-media-starvis2-v1-0-91e8e4eae44f@raspberrypi.com
-> 
-> ---
-> Dave Stevenson (17):
->       media: imx678: Rework into a common Starvis 2 sensor driver.
->       media: sony-starvis2: Reorder link frequencies to remove lookup
->       media: sony-starvis2: Always program the sensor in window mode
->       media: sony-starvis2: Parameterise the configuration to allow for other models
->       media: sony-starvis2: Rework 2 lane support for higher link freqs
->       media: sony-starvis2: Allow runtime control of link frequency
->       media: sony-starvis2: Correct the exposure range
->       media: sony-starvis2: Put module into standby after identify
->       media: sony-starvis2: Use pm_runtime_autosuspend
->       media: dt-bindings: sony,imx678: Add other Starvis 2 family members
->       media: sony-starvis2: Add support for IMX662
->       media: sony-starvis2: Add support for IMX675
->       media: sony-starvis2: Add support for IMX832
->       media: sony-starvis2: Only update bits for window mode
->       media: sony-starvis2: Parameterise exposure min and step
->       media: sony-starvis2: Parameterise the mono ID register
->       media: sony-starvis2: Add support for IMX585
-> 
-> Jai Luthra (1):
->       media: sony-starvis2: Add support for IMX676
-> 
->  .../devicetree/bindings/media/i2c/sony,imx678.yaml |   44 +-
->  MAINTAINERS                                        |   15 +-
->  drivers/media/i2c/Kconfig                          |   19 +-
->  drivers/media/i2c/Makefile                         |    2 +-
->  drivers/media/i2c/imx678.c                         | 1447 -----------
->  drivers/media/i2c/sony-starvis2.c                  | 2568 ++++++++++++++++++++
->  6 files changed, 2628 insertions(+), 1467 deletions(-)
-> ---
-> base-commit: 27285b099fbc5cb2ae3aef20f3bbd7b3c88b3005
-> change-id: 20260804-media-starvis2-65a5bc405b74
+Changes in v3:
+- Consolidate into a single patch.
+  Validate OUTPUT buffer in shared vb2ops_vdec_buf_prepare() and drop
+  the late checks from both workers per suggestion in v2.
+- Link to v2: https://lore.kernel.org/all/20261023075642.3671805-1-fshao@chromium.org/
 
--- 
-Regards,
+Changes in v2:
+- Call media_request_manual_complete() instead of
+  mtk_vdec_stateless_cap_to_disp() to avoid dequeuing a capture buffer
+  that may be in use by the core workqueue on MediaTek LAT platforms.
+- Link to v1: https://lore.kernel.org/all/20261019060825.4163770-1-fshao@chromium.org/
+---
+ drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.c    | 7 ++++++-
+ .../platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c     | 6 ------
+ .../platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c    | 6 ------
+ 3 files changed, 6 insertions(+), 13 deletions(-)
 
-Laurent Pinchart
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.c
+index d76e891f784b..45cc73f7bb20 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.c
+@@ -811,7 +811,12 @@ int vb2ops_vdec_buf_prepare(struct vb2_buffer *vb)
+ 					  i, vb2_plane_size(vb, i), q_data->sizeimage[i]);
+ 			return -EINVAL;
+ 		}
+-		if (!V4L2_TYPE_IS_OUTPUT(vb->type))
++		if (V4L2_TYPE_IS_OUTPUT(vb->type) && !vb2_plane_vaddr(vb, i)) {
++			mtk_v4l2_vdec_err(ctx, "failed to get vaddr for plane %d", i);
++			return -EINVAL;
++		}
++
++		if (V4L2_TYPE_IS_CAPTURE(vb->type))
+ 			vb2_set_plane_payload(vb, i, q_data->sizeimage[i]);
+ 	}
+ 
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c
+index aa9bdee7a96c..fbd5791e78c1 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c
+@@ -347,12 +347,6 @@ static void mtk_vdec_worker(struct work_struct *work)
+ 	buf.va = vb2_plane_vaddr(&src_buf->vb2_buf, 0);
+ 	buf.dma_addr = vb2_dma_contig_plane_dma_addr(&src_buf->vb2_buf, 0);
+ 	buf.size = (size_t)src_buf->vb2_buf.planes[0].bytesused;
+-	if (!buf.va) {
+-		v4l2_m2m_job_finish(dev->m2m_dev_dec, ctx->m2m_ctx);
+-		mtk_v4l2_vdec_err(ctx, "[%d] id=%d src_addr is NULL!!", ctx->id,
+-				  src_buf->vb2_buf.index);
+-		return;
+-	}
+ 	mtk_v4l2_vdec_dbg(3, ctx, "[%d] Bitstream VA=%p DMA=%pad Size=%zx vb=%p",
+ 			  ctx->id, buf.va, &buf.dma_addr, buf.size, src_buf);
+ 	dst_buf->vb2_buf.timestamp = src_buf->vb2_buf.timestamp;
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c
+index ab1894fba0d9..3d5f9e11a49b 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c
+@@ -342,12 +342,6 @@ static void mtk_vdec_worker(struct work_struct *work)
+ 	bs_src->va = vb2_plane_vaddr(vb2_src, 0);
+ 	bs_src->dma_addr = vb2_dma_contig_plane_dma_addr(vb2_src, 0);
+ 	bs_src->size = (size_t)vb2_src->planes[0].bytesused;
+-	if (!bs_src->va) {
+-		v4l2_m2m_job_finish(dev->m2m_dev_dec, ctx->m2m_ctx);
+-		mtk_v4l2_vdec_err(ctx, "[%d] id=%d source buffer is NULL", ctx->id,
+-				  vb2_src->index);
+-		return;
+-	}
+ 
+ 	mtk_v4l2_vdec_dbg(3, ctx, "[%d] Bitstream VA=%p DMA=%pad Size=%zx vb=%p",
+ 			  ctx->id, bs_src->va, &bs_src->dma_addr, bs_src->size, vb2_src);
+
+---
+base-commit: a9c48428cbd8d96b26f92631d0db6f8519c5fcc5
+change-id: 20261127-vcodec-null-va-cd0008e9f136
+
