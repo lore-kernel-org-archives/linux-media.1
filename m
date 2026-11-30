@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796008444;
-	b=F4c98gDvP2CFybscVw1PZC4cyZ5JkXWxWMVYr9PpCK547bdrwet+jRNNxhx2E34+33S8
-	 EKgIyvfHims93LsGKcqxdwJinFYxD6V6HDv2jZCXd19aF+HM0fvxDV5w2yEiE0Yup7qFP
-	 eEDjHFYRgx/C+z8jgxWBYK5Nj7Cuek9Qkswn6+UHml3ivcVROPO/Uw1m/nhp4z5sjhA6o
-	 YU51vH7I4RWZpih5uB31Hufrhkxl11Z/pvIsGwHIdFt0QEIXCAyxEV4cTA35wA80zKvLe
-	 M7KruQVW4XuVwQV6EsZpy9EFGnEGJCYDO9mJPK+m9S9qmotnT94LS76MFJPIYIjkweg==
+	t=1796009284;
+	b=mb91dZzHnpBA1Wm4ozzadFFtxj/Pqn2IjRZPEeVQvpv/Q/ZQnzxH8eByVhoM3ERkEcOk
+	 g5iF0BpcF7Wjj06WPbPb9Jn//y06fFxbttHw62IcDkQ/VRiHZzhdrt0vmQBf4eZMb+laR
+	 s/WuDfRzR3HOD9Vkoz6A3dzZDFTcJKigWy4dEyyw15Tyxqp1EL3lhwspwE5KrwJ0FmacA
+	 jIcpkRTEwzVcg7lkZ+iATyN3OzR/7Vz2FSnnu8A3Yv1fQtMhMy2Q10l8+nrCIR1DZTMRe
+	 1vXbEcnTZzFiNkWxh/e3Ra+IcdBumBwwwdX++nh3cW37dZLYjqY7S3HYwSGPLP1nljA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796008444;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796009284;
 	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=HiomXUIHLIgD5oc/oZTcKdDwZzCD3pZxBUqQ3H6i+Gk=;
-	b=GIZnM/prGhiO61IsasClAX2mDPzAyhpucqBuGLl8CqX6ZwCET01AvqshK/2Vw7C9DYKk
-	 ddByKDMFsprel2ZkRexI/AUD4gKk33tVibStketcoHfvKwDJMHy0IYKZLCT3LZl3RIB7X
-	 wLqn9mgfGREY0hPs/FHvJrwIWfXyW2lNNA7PFLVqt6KK04KSfQJS3vQaYcedNa3YK3NUi
-	 0k5VobozRvvAmqPgOd0Wlx8leW3Bz1SjJuwQXVP7Kq91ZsFN1yo+yQ9QqtONp/5XJH9Xg
-	 woQZWUX3Uzm5+jmrnAQRBuZ7PlB22TYpnqko3303TqTJUsBo0TBV2pGrrWw4XtLC8GQ==
+	bh=2KuQIYH4/royY7vc0xbwmFkhbHHi03+CQxFVVUwJ9eA=;
+	b=GvwCDtjonaJmBG6fIZWXHLNrG7qNJgJxLqoc4RfS6VPANAVUkrMMIzvf91sMJp+XtsD7
+	 IAFnhkkhC3RPq4Cng9UNW4VqKgau+oyijxm5dmuPY4K8gY3lp9STG6Pd+GMD8LFCo2J4r
+	 UXJNnUeEog/AHAny+LK34GIThNLg93tqOuaWXDmm0eJyB2sZd5ArGS+13SdTHhT8OyYNo
+	 uwCneGVjg7E0uJ53G/uKvyHJ/ZisWNVZPS/7C7Z51ZeuZu9BcHaHfgrRGoq7il91CZtcK
+	 NqTzor3Hs2WLC/sKDaT3LzYMxsBL03LGtrahvO6l3jPtWJ+EADqW7z8HIgXQuapf2+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ideasonboard.com;
 	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Ah00LRgt;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=sO9PiIII;
 	arc=none smtp.remote-ip=213.167.242.64
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A927606A329;
-	Mon, 30 Nov 2026 03:14:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A927606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 999A0606A31C;
+	Mon, 30 Nov 2026 03:28:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 999A0606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Ah00LRgt
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=sO9PiIII
 Received: from killaraus.ideasonboard.com (sp49-96-232-4.msc.dcmisp.ne.jp [49.96.232.4])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id CCD226DC;
-	Mon, 30 Nov 2026 04:11:22 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id A8B582F8;
+	Mon, 30 Nov 2026 04:25:21 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796008284;
-	bh=XzcyceOA0/q63KxQwY2cdZkFmm6yHzYCLDk9jjXl8f8=;
+	s=mail; t=1796009124;
+	bh=iUGDcCKsFIXrfBftQhAwGvBxajX6AZ+BLZit51KsDfk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Ah00LRgt/ZNzKY/whbF/6qxan5dG7OGdeo8Mxf1LS59tyjTKwQxzrMJnj6Mp2+nV4
-	 wE2LrVy7IYpbeGurbicrzBNx5U1UYrmYFRV+tWbtgmOAYC1iTmWG2Wz7LS1vzuqPbk
-	 Aki/Mqv82i3YDRJjtcRiDgPsxYNcQQWzArbqkTKA=
-Date: Mon, 30 Nov 2026 12:13:52 +0900
+	b=sO9PiIIIAt4hxopF7IeY2xK0Opoz33DEsV5/lSQqsemUhlyo3UFnKz2EXdW479MNO
+	 cBFItcqXItwJyfsNpwLC+Swy1ZI5+gxiJEFSlRVcArbNuKe+VYMXcSPUYGZQANQeIr
+	 Ynt8QU9tU217YIIGA0/tO6jPFi2DsaopvLYIyL48=
+Date: Mon, 30 Nov 2026 12:27:51 +0900
 From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 To: Dave Stevenson <dave.stevenson@raspberrypi.com>
 Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
@@ -55,11 +55,11 @@ Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
 	Alexander Shiyan <eagle.alexander923@gmail.com>,
 	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
 	devicetree@vger.kernel.org
-Subject: Re: [PATCH v7 04/18] media: sony-starvis2: Parameterise the
- configuration to allow for other models
-Message-ID: <20261130031352.GE4286@killaraus.ideasonboard.com>
+Subject: Re: [PATCH v7 06/18] media: sony-starvis2: Allow runtime control of
+ link frequency
+Message-ID: <20261130032751.GA24781@killaraus.ideasonboard.com>
 References: <20261029-media-starvis2-v7-0-b33a1332fdfc@raspberrypi.com>
- <20261029-media-starvis2-v7-4-b33a1332fdfc@raspberrypi.com>
+ <20261029-media-starvis2-v7-6-b33a1332fdfc@raspberrypi.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -71,467 +71,197 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261029-media-starvis2-v7-4-b33a1332fdfc@raspberrypi.com>
+In-Reply-To: <20261029-media-starvis2-v7-6-b33a1332fdfc@raspberrypi.com>
 
-Hi Dave,
-
-It appears Sakari has merged this series without any reviews. Could you
-please address the comments below as follow-up patches ? Same for
-comments to the other patches in the series, if any.
-
-On Thu, Oct 29, 2026 at 02:18:25PM +0000, Dave Stevenson wrote:
-> Several of the Sony Starvis 2 sensors are identical in the
-> majority of their programming, but differ largely only in the
-> size of pixel array and some timing parameters.
+On Thu, Oct 29, 2026 at 02:18:27PM +0000, Dave Stevenson wrote:
+> DT allows configuration of multiple link frequencies.
+> V4L2_CID_LINK_FREQ allows read write control.
 > 
-> Parameterise those parameters in preparation for supporting other
-> variants.
+> Join these up so that link frequency can be configured at run time,
+> as long as the sensor isn't streaming.
 > 
 > Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
 > ---
->  drivers/media/i2c/sony-starvis2.c | 178 ++++++++++++++++++++++++--------------
->  1 file changed, 114 insertions(+), 64 deletions(-)
+>  drivers/media/i2c/sony-starvis2.c | 79 +++++++++++++++++++++++++++------------
+>  1 file changed, 55 insertions(+), 24 deletions(-)
 > 
 > diff --git a/drivers/media/i2c/sony-starvis2.c b/drivers/media/i2c/sony-starvis2.c
-> index 31aa1ec6ba40..b54e1c68afa0 100644
+> index 5dcd760c1a27..340f2ff0ef87 100644
 > --- a/drivers/media/i2c/sony-starvis2.c
 > +++ b/drivers/media/i2c/sony-starvis2.c
-> @@ -52,17 +52,9 @@
->  /* Lane Count */
->  #define STARVIS2_REG_LANEMODE		CCI_REG8(0x3040)
+> @@ -727,6 +727,7 @@ struct starvis2 {
+>  	struct v4l2_ctrl *exposure;
+>  	struct v4l2_ctrl *vblank;
+>  	struct v4l2_ctrl *hblank;
+> +	struct v4l2_ctrl *link_freq;
 >  
-> -/*
-> - * The internal readout clock runs at 74.25 MHz. In one cycle the AD reads 8
-> - * pixels, thus giving us a rate of 74.25 * 8 = 594 MPix/s
-
-This is an important comment, please restore it.
-
-> - */
-> -#define IMX678_PIXEL_RATE		594000000
-> -#define IMX678_PIX_PER_CLK		8
-> -
->  /* VMAX - Frame Length in Lines */
->  #define STARVIS2_REG_VMAX		CCI_REG24_LE(0x3028)
->  #define STARVIS2_VMAX_MAX		0xfffff
-> -#define IMX678_VMAX_DEFAULT		2250
+>  	/* Track VMAX for exposure updates */
+>  	u32 vmax;
+> @@ -757,6 +758,7 @@ static int starvis2_set_ctrl(struct v4l2_ctrl *ctrl)
+>  	struct starvis2 *starvis2 = container_of_const(ctrl->handler, struct
+>  						       starvis2, ctrl_handler);
+>  	struct i2c_client *client = v4l2_get_subdevdata(&starvis2->sd);
+> +	const struct starvis2_variant *variant = starvis2->variant;
+>  	const struct v4l2_mbus_framefmt *format;
+>  	struct v4l2_subdev_state *state;
+>  	int ret = 0;
+> @@ -780,6 +782,23 @@ static int starvis2_set_ctrl(struct v4l2_ctrl *ctrl)
+>  			return ret;
+>  	}
 >  
->  /* HMAX - Line Length in Cycles */
->  #define STARVIS2_REG_HMAX		CCI_REG16_LE(0x302c)
-> @@ -103,8 +95,6 @@
->  /* Sensor Identification */
->  #define STARVIS2_REG_MONOCHROME		CCI_REG8(0x4d18)
->  #define STARVIS2_TYPE			BIT(0)
-> -#define IMX678_REG_MODULE_ID		CCI_REG16_LE(0x4d1c)
-> -#define IMX678_ID			0x02a6
->  #define STARVIS2_MODULE_ID_DELAY	80000
->  
->  /* Common configuration registers */
-> @@ -137,7 +127,6 @@
->  #define STARVIS2_TPG_COLORWIDTH_320PIX	2
->  #define STARVIS2_TPG_COLORWIDTH_640PIX	3
->  
-> -#define STARVIS2_REG_INTERFACE_SEL	CCI_REG8(0x4e3c)
->  #define STARVIS2_INTERFACE_2L_4L	0x07
->  #define STARVIS2_INTERFACE_8L_2x4L	0x7f
->  
-> @@ -154,32 +143,11 @@
->  /* Subdev pads */
->  #define STARVIS2_SOURCE_PAD		0
->  
-> -/* IMX678 native and active pixel array size. */
-> -static const struct v4l2_rect imx678_native_area = {
-> -	.top = 0,
-> -	.left = 0,
-> -	.width = 3857,
-> -	.height = 2201,
-> -};
-> -
-> -static const struct v4l2_rect imx678_active_area = {
-> -	.top = 20,
-> -	.left = 0,
-> -	.width = 3856,
-> -	.height = 2180,
-> -};
-> -
->  enum starvis2_type {
->  	STARVIS2_COLOR = 0,
->  	STARVIS2_MONOCHROME = 1,
->  };
->  
-> -struct starvis2_model_info {
-> -	enum starvis2_type type;
-> -	const u32 *codes;
-> -	unsigned int num_codes;
-> -};
-> -
->  enum starvis2_lanemode {
->  	STARVIS2_LANEMODE_2L = 1,
->  	STARVIS2_LANEMODE_4L = 3,
-> @@ -208,7 +176,7 @@ static const u64 link_freqs[] = {
->  	[STARVIS2_LINK_FREQ_1188MHZ] = 1188000000,
->  };
->  
-> -static const u16 min_hmax_4lane[] = {
-> +static const u16 imx678_min_hmax_4lane[] = {
->  	[STARVIS2_LINK_FREQ_297MHZ] = 1584,
->  	[STARVIS2_LINK_FREQ_360MHZ] = 1320,
->  	[STARVIS2_LINK_FREQ_445MHZ] = 1100,
-> @@ -268,7 +236,7 @@ static const int starvis2_tpg_val[] = {
->  };
->  
->  /* Common configuration */
-> -static const struct cci_reg_sequence common_regs[] = {
-> +static const struct cci_reg_sequence imx678_common_regs[] = {
->  	{ STARVIS2_REG_THIN_V_EN, 0x00 },
->  	{ STARVIS2_REG_VCMODE, 0x01 },
->  	{ CCI_REG8(0x306b), 0x00 },
-> @@ -651,16 +619,76 @@ static const u32 codes_monochrome[] = {
->  	MEDIA_BUS_FMT_Y12_1X12,
->  };
->  
-> +struct starvis2_variant {
-> +	const char *name;
-> +	u32 id_reg;
-> +	u32 id_mask;
-> +	u32 id_value;
-> +	u32 interface_sel_reg;
-
-I suppose two per-variant register addresses are not too bad, as long as
-we don't introduce more later.
-
-> +	struct v4l2_rect native_area;
-> +	struct v4l2_rect active_area;
-> +	u64 pixel_rate;
-> +	unsigned int pix_per_clk;
-> +	const struct cci_reg_sequence *common_regs;
-> +	unsigned int num_common_regs;
-> +	unsigned int vmax_default;
-> +	const u16 *hmax_min;
-> +};
+> +	if (ctrl->id == V4L2_CID_LINK_FREQ) {
+> +		u32 hmax = variant->hmax_min_link_freq[ctrl->val];
+> +		s32 hblank;
 > +
-> +static const struct starvis2_variant imx678_variant_def = {
-> +	.name = "imx678",
-> +	.id_reg = CCI_REG16_LE(0x4d1c),
-> +	.id_mask = 0x3ff,
-
-There was no masking in the imx678 driver, why do you introduce one here
-? This should have been a separate commit.
-
-> +	.id_value = 0x2a6,
-> +	.interface_sel_reg = CCI_REG8(0x4e3c),
-> +	.native_area = {
-> +		.top = 0,
-> +		.left = 0,
-> +		.width = 3857,
-> +		.height = 2201,
-> +	},
-> +	.active_area = {
-> +		.top = 20,
-> +		.left = 0,
-> +		.width = 3856,
-> +		.height = 2180,
-> +	},
-> +	.pixel_rate = 594000000,
-> +	.pix_per_clk = 8,
-> +	.common_regs = imx678_common_regs,
-> +	.num_common_regs = ARRAY_SIZE(imx678_common_regs),
-> +	.vmax_default = 2250,
-> +	.hmax_min = imx678_min_hmax_4lane,
-> +};
+> +		if (starvis2->lane_mode == STARVIS2_LANEMODE_4L)
+> +			hmax = max(hmax >> 1, variant->hmax_min_pixel_array);
 > +
-> +struct starvis2_model_info {
-> +	enum starvis2_type type;
-> +	const u32 *codes;
-> +	unsigned int num_codes;
-> +	const struct starvis2_variant *variant;
-> +
-> +	const struct starvis2_model_info *auto_detect_colour;
-> +	const struct starvis2_model_info *auto_detect_mono;
-
-I don't like this. There is a comment in the match table that states
-
- 	/* for non-conforming DTs that rely on runtime check */
-
-We shouldn't extend non-conforming behaviour to new sensors in the
-driver.
-
-> +};
-> +
->  static const struct starvis2_model_info imx678_aaqr_info = {
->  	.type = STARVIS2_COLOR,
->  	.codes = codes_bayer,
->  	.num_codes = ARRAY_SIZE(codes_bayer),
-> +	.variant = &imx678_variant_def,
->  };
->  
->  static const struct starvis2_model_info imx678_aamr_info = {
->  	.type = STARVIS2_MONOCHROME,
->  	.codes = codes_monochrome,
->  	.num_codes = ARRAY_SIZE(codes_monochrome),
-> +	.variant = &imx678_variant_def,
-> +};
-> +
-> +static const struct starvis2_model_info imx678_autodetect_info = {
-> +	.variant = &imx678_variant_def,
-> +	.auto_detect_colour = &imx678_aaqr_info,
-> +	.auto_detect_mono = &imx678_aamr_info,
->  };
->  
->  static const char * const starvis2_supply_name[] = {
-> @@ -675,6 +703,7 @@ struct starvis2 {
->  	struct regmap *cci;
->  
->  	const struct starvis2_model_info *info;
-> +	const struct starvis2_variant *variant;
->  
->  	struct clk *xclk;
->  	u32 xclk_freq;
-> @@ -771,7 +800,8 @@ static int starvis2_set_ctrl(struct v4l2_ctrl *ctrl)
->  		cci_write(starvis2->cci, STARVIS2_REG_GAIN, ctrl->val, &ret);
->  		break;
->  	case V4L2_CID_HBLANK: {
-> -		u32 hmax = (format->width + ctrl->val) / IMX678_PIX_PER_CLK;
-> +		u32 hmax = (format->width + ctrl->val) /
-> +						starvis2->variant->pix_per_clk;
+> +		hblank = hmax * variant->pix_per_clk -
+> +					variant->active_area.width;
 
 Wrong indentation.
 
->  
->  		cci_write(starvis2->cci, STARVIS2_REG_HMAX, hmax, &ret);
+> +
+> +		ret = __v4l2_ctrl_modify_range(starvis2->hblank, hblank,
+> +					       starvis2->hblank->maximum,
+> +					       starvis2->hblank->step, hblank);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+>  	/*
+>  	 * Only apply control values when device is powered on (RPM ACTIVE)
+>  	 * and streaming (usage count != 0)
+> @@ -826,6 +845,12 @@ static int starvis2_set_ctrl(struct v4l2_ctrl *ctrl)
+>  		cci_write(starvis2->cci, STARVIS2_REG_WINMODEV, ctrl->val,
+>  			  &ret);
 >  		break;
-> @@ -852,18 +882,20 @@ static int starvis2_get_selection(struct v4l2_subdev *sd,
->  				  struct v4l2_subdev_state *sd_state,
->  				  struct v4l2_subdev_selection *sel)
->  {
-> +	struct starvis2 *starvis2 = to_starvis2(sd);
+> +	case V4L2_CID_LINK_FREQ:
+> +		/* The STARVIS2_LINK_FREQ_ enums match up with the register */
+> +		cci_write(starvis2->cci, STARVIS2_REG_DATARATE_SEL, ctrl->val,
+> +			  &ret);
+> +		break;
 > +
->  	switch (sel->target) {
->  	case V4L2_SEL_TGT_CROP:
->  		sel->r = *v4l2_subdev_state_get_crop(sd_state, sel->pad);
->  		return 0;
->  
->  	case V4L2_SEL_TGT_NATIVE_SIZE:
-> -		sel->r = imx678_native_area;
-> +		sel->r = starvis2->variant->native_area;
->  		return 0;
->  
->  	case V4L2_SEL_TGT_CROP_DEFAULT:
->  	case V4L2_SEL_TGT_CROP_BOUNDS:
-> -		sel->r = imx678_active_area;
-> +		sel->r = starvis2->variant->active_area;
->  		return 0;
->  	}
->  
-> @@ -878,12 +910,12 @@ static int starvis2_init_state(struct v4l2_subdev *sd,
->  	struct v4l2_rect *crop;
->  
->  	crop = v4l2_subdev_state_get_crop(state, STARVIS2_SOURCE_PAD);
-> -	*crop = imx678_active_area;
-> +	*crop = starvis2->variant->active_area;
->  
->  	format = v4l2_subdev_state_get_format(state, STARVIS2_SOURCE_PAD);
->  	format->code = starvis2_default_mbus_code(starvis2);
-> -	format->width = imx678_active_area.width;
-> -	format->height = imx678_active_area.height;
-> +	format->width = starvis2->variant->active_area.width;
-> +	format->height = starvis2->variant->active_area.height;
->  	format->field = V4L2_FIELD_NONE;
->  	format->colorspace = V4L2_COLORSPACE_RAW;
->  	format->ycbcr_enc = V4L2_YCBCR_ENC_DEFAULT;
-> @@ -897,8 +929,12 @@ static int starvis2_write_common(struct starvis2 *starvis2)
->  {
->  	int ret = 0;
->  
-> -	cci_multi_reg_write(starvis2->cci, common_regs, ARRAY_SIZE(common_regs),
-> -			    &ret);
-> +	if (!starvis2->variant)
-> +		/* Powered on during probe to do detection. Variant unknown. */
-> +		return 0;
-
-Is the common_regs_written logic introduced in patch 01/18 meant to go
-with this ? A separate patch would have been nice.
-
-> +
-> +	cci_multi_reg_write(starvis2->cci, starvis2->variant->common_regs,
-> +			    starvis2->variant->num_common_regs, &ret);
+>  	default:
+>  		dev_warn(&client->dev,
+>  			 "ctrl(id:0x%x,val:0x%x) is not handled\n",
+> @@ -940,9 +965,6 @@ static int starvis2_write_common(struct starvis2 *starvis2)
 >  
 >  	cci_write(starvis2->cci, STARVIS2_REG_INCK_SEL, starvis2->inck_sel_val,
 >  		  &ret);
-> @@ -908,8 +944,9 @@ static int starvis2_write_common(struct starvis2 *starvis2)
+> -	cci_write(starvis2->cci, STARVIS2_REG_DATARATE_SEL,
+> -		  __fls(starvis2->link_freq_bitmap),
+> -		  &ret);
 >  	cci_write(starvis2->cci, STARVIS2_REG_LANEMODE, starvis2->lane_mode,
 >  		  &ret);
 >  
-> -	cci_write(starvis2->cci, STARVIS2_REG_INTERFACE_SEL,
-> -		  STARVIS2_INTERFACE_2L_4L, &ret);
-> +	if (starvis2->variant->interface_sel_reg)
-> +		cci_write(starvis2->cci, starvis2->variant->interface_sel_reg,
-> +			  STARVIS2_INTERFACE_2L_4L, &ret);
+> @@ -1022,6 +1044,8 @@ static int starvis2_enable_streams(struct v4l2_subdev *sd,
+>  		goto err_rpm_put;
+>  	}
 >  
->  	if (!ret)
->  		starvis2->common_regs_written = true;
-> @@ -925,10 +962,10 @@ static int starvis2_program_window(struct starvis2 *starvis2,
->  	cci_write(starvis2->cci, STARVIS2_REG_ADDMODE, 0x00, &ret);
->  	cci_write(starvis2->cci, STARVIS2_REG_WINMODE, 0x04, &ret);
->  	cci_write(starvis2->cci, STARVIS2_REG_PIX_HST,
-> -		  crop->left - imx678_active_area.left, &ret);
-> +		  crop->left - starvis2->variant->active_area.left, &ret);
->  	cci_write(starvis2->cci, STARVIS2_REG_PIX_HWIDTH, crop->width, &ret);
->  	cci_write(starvis2->cci, STARVIS2_REG_PIX_VST,
-> -		  crop->top - imx678_active_area.top, &ret);
-> +		  crop->top - starvis2->variant->active_area.top, &ret);
->  	cci_write(starvis2->cci, STARVIS2_REG_PIX_VWIDTH, crop->height, &ret);
->  	cci_write(starvis2->cci, STARVIS2_REG_ADBIT, 0x01, &ret);
->  
-> @@ -1082,11 +1119,16 @@ static int starvis2_identify_model(struct starvis2 *starvis2)
->  {
->  	struct i2c_client *client = v4l2_get_subdevdata(&starvis2->sd);
->  	const struct starvis2_model_info *info;
-> +	const struct starvis2_variant *variant;
->  	enum starvis2_type detected;
->  	int ret = 0;
->  	u64 val = 0;
->  
->  	info = device_get_match_data(&client->dev);
-> +	if (!info)
-> +		return -EINVAL;
+> +	__v4l2_ctrl_grab(starvis2->link_freq, true);
 > +
-> +	variant = info->variant;
->  
->  	/*
->  	 * This sensor's ID registers become accessible 80ms after coming out
-> @@ -1095,7 +1137,7 @@ static int starvis2_identify_model(struct starvis2 *starvis2)
->  	cci_write(starvis2->cci, STARVIS2_REG_MODE_SELECT, 0, &ret);
->  	fsleep(STARVIS2_MODULE_ID_DELAY);
->  
-> -	cci_read(starvis2->cci, IMX678_REG_MODULE_ID, &val, &ret);
-> +	cci_read(starvis2->cci, variant->id_reg, &val, &ret);
->  
->  	if (ret) {
->  		dev_err(&client->dev,
-> @@ -1103,9 +1145,10 @@ static int starvis2_identify_model(struct starvis2 *starvis2)
->  		return ret;
->  	}
->  
-> -	if (val != IMX678_ID) {
-> -		dev_err(&client->dev,
-> -			"Chip ID mismatch: %x!=%llx\n", IMX678_ID, val);
-> +	val &= variant->id_mask;
-> +	if (val != variant->id_value) {
-> +		dev_err(&client->dev, "Chip ID mismatch: %x!=%llx\n",
-> +			variant->id_value, val);
->  		return -ENXIO;
->  	}
->  
-> @@ -1120,7 +1163,7 @@ static int starvis2_identify_model(struct starvis2 *starvis2)
->  	detected = val & STARVIS2_TYPE;
->  
->  	/* Prefer to use sensor type specified in device tree */
-> -	if (info) {
-> +	if (info->codes) {
->  		starvis2->info = info;
->  		if (detected != info->type)
->  			dev_err(&client->dev,
-> @@ -1129,11 +1172,12 @@ static int starvis2_identify_model(struct starvis2 *starvis2)
->  				info->type == STARVIS2_COLOR ? "color" : "mono");
->  	} else {
->  		starvis2->info = detected == STARVIS2_MONOCHROME ?
-> -			       &imx678_aamr_info : &imx678_aaqr_info;
-> +			    info->auto_detect_mono : info->auto_detect_colour;
->  		dev_info(&client->dev,
->  			 "sensor type missing in DT; detected %s sensor\n",
->  			 detected == STARVIS2_MONOCHROME ? "mono" : "color");
->  	}
-> +	starvis2->variant = starvis2->info->variant;
-
-If starvis2->variant is always equal to starvis2->info->variant you can
-drop the former.
-
->  
 >  	return 0;
->  }
-> @@ -1164,7 +1208,7 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
->  {
->  	struct v4l2_ctrl_handler *ctrl_hdlr;
->  	const u32 hmax_4lane =
-> -			min_hmax_4lane[__fls(starvis2->link_freq_bitmap)];
-> +		starvis2->variant->hmax_min[__fls(starvis2->link_freq_bitmap)];
->  	const u32 lane_scale =
->  			starvis2->lane_mode == STARVIS2_LANEMODE_2L ? 2 : 1;
->  	struct i2c_client *client = v4l2_get_subdevdata(&starvis2->sd);
-> @@ -1183,13 +1227,14 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
+>  
+>  err_rpm_put:
+> @@ -1046,6 +1070,8 @@ static int starvis2_disable_streams(struct v4l2_subdev *sd,
 >  	if (ret)
->  		return ret;
+>  		dev_err(&client->dev, "%s failed to stop stream\n", __func__);
 >  
-> -	starvis2->vmax = IMX678_VMAX_DEFAULT;
-> +	starvis2->vmax = starvis2->variant->vmax_default;
->  	hmax = hmax_4lane * lane_scale;
+> +	__v4l2_ctrl_grab(starvis2->link_freq, false);
+> +
+>  	pm_runtime_put(&client->dev);
 >  
+>  	return ret;
+> @@ -1212,7 +1238,6 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
+>  	struct i2c_client *client = v4l2_get_subdevdata(&starvis2->sd);
+>  	const struct starvis2_variant *variant = starvis2->variant;
+>  	struct v4l2_fwnode_device_properties props;
+> -	struct v4l2_ctrl *link_freq;
+>  	s32 hblank, max_hblank, vblank, max_vblank;
+>  	u32 hmax;
+>  	int ret;
+> @@ -1228,25 +1253,26 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
+>  
+>  	starvis2->vmax = starvis2->variant->vmax_default;
+>  
+> -	hmax = variant->hmax_min_link_freq[__fls(starvis2->link_freq_bitmap)];
+> -	if (starvis2->lane_mode == STARVIS2_LANEMODE_4L)
+> -		hmax = max(hmax >> 1, variant->hmax_min_pixel_array);
+> -
 >  	/* PIXEL_RATE is fixed and read-only */
 >  	v4l2_ctrl_new_std(ctrl_hdlr, &starvis2_ctrl_ops, V4L2_CID_PIXEL_RATE,
-> -			  IMX678_PIXEL_RATE, IMX678_PIXEL_RATE, 1,
-> -			  IMX678_PIXEL_RATE);
-> +			  starvis2->variant->pixel_rate,
-> +			  starvis2->variant->pixel_rate, 1,
-> +			  starvis2->variant->pixel_rate);
+>  			  starvis2->variant->pixel_rate,
+>  			  starvis2->variant->pixel_rate, 1,
+>  			  starvis2->variant->pixel_rate);
 >  
->  	/* LINK_FREQ is also read only */
->  	link_freq = v4l2_ctrl_new_int_menu(ctrl_hdlr, &starvis2_ctrl_ops,
-> @@ -1201,23 +1246,25 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
->  	if (link_freq)
->  		link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
+> -	/* LINK_FREQ is also read only */
+> -	link_freq = v4l2_ctrl_new_int_menu(ctrl_hdlr, &starvis2_ctrl_ops,
+> -					   V4L2_CID_LINK_FREQ,
+> -					   ARRAY_SIZE(link_freqs) - 1,
+> -					   __ffs(starvis2->link_freq_bitmap),
+> -					   link_freqs);
+> -
+> -	if (link_freq)
+> -		link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
+> +	starvis2->link_freq =
+> +		v4l2_ctrl_new_int_menu(ctrl_hdlr, &starvis2_ctrl_ops,
+> +				       V4L2_CID_LINK_FREQ,
+> +				       __fls(starvis2->link_freq_bitmap),
+> +				       __ffs(starvis2->link_freq_bitmap),
+> +				       link_freqs);
+> +	if (!starvis2->link_freq)
+> +		goto err_free_handler;
+> +
+> +	v4l2_ctrl_modify_range(starvis2->link_freq,
+> +			       __ffs(starvis2->link_freq_bitmap),
+> +			       __fls(starvis2->link_freq_bitmap),
+> +			       ~starvis2->link_freq_bitmap,
+> +			       __ffs(starvis2->link_freq_bitmap));
 >  
-> -	vblank = starvis2->vmax - imx678_active_area.height;
-> -	max_vblank = STARVIS2_VMAX_MAX - imx678_active_area.height;
-> +	vblank = starvis2->vmax - starvis2->variant->active_area.height;
-> +	max_vblank = STARVIS2_VMAX_MAX - starvis2->variant->active_area.height;
->  	starvis2->vblank = v4l2_ctrl_new_std(ctrl_hdlr, &starvis2_ctrl_ops,
+>  	vblank = starvis2->vmax - starvis2->variant->active_area.height;
+>  	max_vblank = STARVIS2_VMAX_MAX - starvis2->variant->active_area.height;
+> @@ -1254,6 +1280,10 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
 >  					     V4L2_CID_VBLANK, vblank, max_vblank,
 >  					     2, vblank);
 >  
-> -	hblank = hmax * IMX678_PIX_PER_CLK - imx678_active_area.width;
-> -	max_hblank = STARVIS2_HMAX_MAX * IMX678_PIX_PER_CLK -
-> -		     imx678_active_area.width;
-> +	hblank = hmax * starvis2->variant->pix_per_clk -
-> +					starvis2->variant->active_area.width;
-
-Wrong indentation. I wonder where that comes from, as the next line is
-correct.
-
-> +	max_hblank = STARVIS2_HMAX_MAX * starvis2->variant->pix_per_clk -
-> +		     starvis2->variant->active_area.width;
->  	starvis2->hblank = v4l2_ctrl_new_std(ctrl_hdlr, &starvis2_ctrl_ops,
->  					     V4L2_CID_HBLANK, hblank, max_hblank,
-> -					     IMX678_PIX_PER_CLK, hblank);
-> +					     starvis2->variant->pix_per_clk,
-> +					     hblank);
->  
->  	starvis2->exposure = v4l2_ctrl_new_std(ctrl_hdlr, &starvis2_ctrl_ops,
->  					       V4L2_CID_EXPOSURE,
->  					       STARVIS2_EXPOSURE_MIN,
-> -					       IMX678_VMAX_DEFAULT -
-> +					       starvis2->variant->vmax_default -
->  					       STARVIS2_SHR_MIN,
->  					       STARVIS2_EXPOSURE_STEP,
->  					       STARVIS2_EXPOSURE_DEFAULT);
-> @@ -1358,6 +1405,9 @@ static int starvis2_probe(struct i2c_client *client)
->  	if (ret)
->  		goto error_power_off;
->  
-> +	v4l2_i2c_subdev_set_name(&starvis2->sd, client, starvis2->variant->name,
-> +				 NULL);
+> +	hmax = variant->hmax_min_link_freq[starvis2->link_freq->val];
+> +	if (starvis2->lane_mode == STARVIS2_LANEMODE_4L)
+> +		hmax = max(hmax >> 1, variant->hmax_min_pixel_array);
 > +
->  	pm_runtime_set_active(dev);
->  	pm_runtime_enable(dev);
+>  	hblank = hmax * starvis2->variant->pix_per_clk -
+>  					starvis2->variant->active_area.width;
+
+There's a similar calculation in starvis2_set_ctrl(). Please factor them
+out to a separate function, with a comment to explain the logic.
+
+>  	max_hblank = STARVIS2_HMAX_MAX * starvis2->variant->pix_per_clk -
+> @@ -1288,17 +1318,18 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
 >  
-> @@ -1438,7 +1488,7 @@ static const struct of_device_id starvis2_of_match[] = {
->  	{ .compatible = "sony,imx678-aamr", .data = &imx678_aamr_info },
->  	{ .compatible = "sony,imx678-aaqr", .data = &imx678_aaqr_info },
->  	/* for non-conforming DTs that rely on runtime check */
-> -	{ .compatible = "sony,imx678" },
-> +	{ .compatible = "sony,imx678", .data = &imx678_autodetect_info },
->  	{ /* sentinel */ }
->  };
+>  	v4l2_ctrl_new_fwnode_properties(ctrl_hdlr, &starvis2_ctrl_ops, &props);
 >  
+> -	if (ctrl_hdlr->error) {
+> -		ret = ctrl_hdlr->error;
+> -		dev_err(&client->dev, "%s control init failed (%d)\n",
+> -			__func__, ret);
+> -		v4l2_ctrl_handler_free(ctrl_hdlr);
+> -		return ret;
+> -	}
+> +	if (ctrl_hdlr->error)
+> +		goto err_free_handler;
+>  
+>  	starvis2->sd.ctrl_handler = ctrl_hdlr;
+>  
+>  	return 0;
+> +
+> +err_free_handler:
+> +	dev_err(&client->dev, "%s control init failed (%d)\n",
+> +		__func__, ctrl_hdlr->error);
+> +
+> +	return v4l2_ctrl_handler_free(ctrl_hdlr);
+>  }
+>  
+>  static int starvis2_check_hwcfg(struct device *dev, struct starvis2 *starvis2)
 
 -- 
 Regards,
