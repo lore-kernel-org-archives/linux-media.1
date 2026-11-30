@@ -1,56 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796034840;
-	b=mUjX/sxnAuRoL9QatmRJ0K59HqCnLwtJ74TCag+WO26/1hKD0PFDTHIFKMyQ3GxIZnWo
-	 QktcUoYVjwdoj4pd6Wf4B7OU8lArxgeaKRziQPn2tUbQQPsgdvYYFFe1GPaQywXKbME7d
-	 n1utcw7egWQT08VlsYsiLqp3Cu8hGcb0+f2en/AlPBKO3hJIMbSpL6id5sRt+qA4YDRxg
-	 lZnTFaQHRo2uGPS+Wrhsa7794fqt3WDawjcTfDeiHmVe6EGREclI17qPrOqDfn9+OKhoE
-	 qmdhvs/HkvPgwKcEpdmYoXDSelKezV1Enj9cim7rmmEZvM+Ro3SByZ5yDNIWnVRHbWw==
+	t=1796035512;
+	b=vg6Q1D+ZmWB9ip8m+werOr/1Wa2bNsRPvzkv9Ir0AlPWg3Z4t9k3CCE51k23IRkRT0OH
+	 /wkC0jsojpT7BvDIITKw9wDfbRWEcvQZ7cXn6htRplWACf6Lm8sLTcQOTyfqiWxyU0t7V
+	 Qk1BrT4kzdRUvqcfR9ysPnKJL0mDqstjaaaK5aC1j/iUqhCaNhInyuifENpYfoMDb380K
+	 VEkxGnnqyDtJh4scUj+9QzGpNZ+NeZSReyJjy7uOnGY97yxUvE4SFsBjOHoduMmTFtcaR
+	 6nHrU3pXtCO/QCf6tEqOuwK5GaMXAIz0pJOtNEzfsQSZ/cwdeyKPJWn+J0n6qepkJkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796034840;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=pNO1Sx8wn2Dyjh4pzYxXrXbIstnr5IwbRMy9c77Ai/I=;
-	b=JWu4zCWIjjlurhSfzxcjCqwWZPwWNEe8j6kd9jGZlAWX4TNtSHbiaX3DMroN1YBzT500
-	 /IpWvHbRlafLEXpsq/iFTTdvLc29u47z9mk7NJo1igTPgdle1YCFB9ymTnuTRwPBW+R8j
-	 VodFcLx0t6iAqwAzN6O045jRDhCTUdhLAFSex6W1gCkIMUG1p6a4GvRNo0e48/vCH6CKd
-	 XtLtukFGM3morxKO9KsafopkQW+RxTNtRFWemPDcCJw9U6MJL01YRHRbdGMPxDYt0hkQw
-	 oITpic52iE+sLLLOV+XU/Sj+WQKqI5VxWAVdlrKyV6f52lUNt7WDrmZFViA3Z/EppaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796035512;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
+	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=EArkhU4VUD7gPJVVSTeFRQ3hZ0Ki42vl58QNh2PZVaE=;
+	b=HWOIlFfPvl0iKUmQ0L8a2ahqYvkkF2rqOAl8mGXnVBInRaKRT8EZJhJv60qAfKrtlh/O
+	 RAAtWJeaRfXfujELghZ+EXjuxg8ocvoMD+UeMK1lRFyoOvEkerzo3s1c4kgmaq+jkIhfx
+	 iadEwoiU98Qvuc97FYwDSU7/4194YeOJKGjlsZga7YUbpH5n3Yf1F/0GyhqTq34C87LlE
+	 U4GxufZqoC4VoLOkf61d7Ap6XLcBW++20gN1DDTfBbrOhiy17n1H8z00BNDhAGEN6WTcm
+	 oMOfLsHuXYaJAE1l8kuHIrNt9j0/IYz+81ft2MO2u65xkqp4FQhLCMQBNI2mIAmdyfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Fn+k7glP;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O+sL8Oij;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4C53606A31C;
-	Mon, 30 Nov 2026 10:33:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4C53606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CA5D606A32F;
+	Mon, 30 Nov 2026 10:45:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CA5D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Fn+k7glP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=pN
-	O1Sx8wn2Dyjh4pzYxXrXbIstnr5IwbRMy9c77Ai/I=; b=Fn+k7glPVZHmWI6d9m
-	hCqp9ymBgCvwFIuOVeEDVPjTuteS3g59PHsOV6a5a4F7Q+CEakyEh/PaWhQidUEs
-	94Fq4l+YmwMBXXxTOUGnDoeAyJyfo+U1eUVBrZTcTy965Bext7oKHZ8VQGEsju3Y
-	68Sz3NGuYolNweOD45zgYV9fg=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wDnDwQNUQ1rQPZNMA--.48411S2;
-	Mon, 30 Nov 2026 18:33:49 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Hans Verkuil <hverkuil@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: tw68: guard empty active list and serialize stop_streaming
-Date: Mon, 30 Nov 2026 18:33:49 +0800
-Message-ID: <20261130103349.1383941-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O+sL8Oij
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796035513; x=1827571513;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=EArkhU4VUD7gPJVVSTeFRQ3hZ0Ki42vl58QNh2PZVaE=;
+  b=O+sL8OijGCU5BvUQ93oUkkBxpIOz0M46uP/wOaSJzkvGSWjrnhP0zdkh
+   hlaxhPoAQJ1obOSSICvae2HK8ptbzb9SHJDDZHhWd+Nad/+oJwamqc3hC
+   hpF9CbmbaZYNCJNxT3RT291g6+Hxr6JbzHDbKuB+NxKSYIA03SxmDrzBz
+   zmtDPNTt+8CPqfnFxADvTGjSawnbTI7HOroEBCHdnJPBBAvdCwfcHz0cZ
+   yCRDkaIdsxK+8TLjIUr6YOjLQHpKYxCxnVayrd4bC4gFGhfsc363LKsO/
+   5V7NJlYZwjpn2I6rF9Mb4RlqBRuj0BWi2d/J50WyBq9b7IFrc4N48oMW/
+   g==;
+X-CSE-ConnectionGUID: zBVrTj/GRzCuitk1g+nVRg==
+X-CSE-MsgGUID: QqcXWoZ4TXOzKEINraddSw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4748967"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4748967"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 02:45:12 -0800
+X-CSE-ConnectionGUID: +zlBDbJmSne7Y6QYoIpx0g==
+X-CSE-MsgGUID: QBVoaFf/RlaEO49YQjTjlw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="12932513"
+Received: from mkosciow-mobl1.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.244.62])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 02:45:10 -0800
+Received: from kekkonen.localdomain (localhost [IPv6:::1])
+	by kekkonen.fi.intel.com (Postfix) with ESMTP id 70B9911F92C;
+	Mon, 30 Nov 2026 12:45:17 +0200 (EET)
+Date: Mon, 30 Nov 2026 12:45:17 +0200
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: Sakari Ailus <sakari.ailus@linux.intel.com>
+To: Benjamin Mugnier <benjamin.mugnier@foss.st.com>
+Cc: Jizhou Tong <fqwqf@fqwqf.xyz>, sylvain.petinot@foss.st.com,
+	mchehab@kernel.org, hverkuil@kernel.org,
+	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] media: i2c: vd55g1: stop streaming after an
+ exposure read error
+Message-ID: <aw1TvUO3tp3z2u96@kekkonen.localdomain>
+References: <010601a1332f1462-5fb80a97-80fa-4d49-bed0-555152da0354-000000@ap-northeast-1.amazonses.com>
+ <010601a1333dc788-a5673ae3-b4b1-44a3-b10e-9698fc58f2ea-000000@ap-northeast-1.amazonses.com>
+ <029be84f-fe2d-411c-87af-ce7de8af45ee@foss.st.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -60,118 +87,36 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnDwQNUQ1rQPZNMA--.48411S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAryDGw43AFW8tw13Gw4xXrb_yoWrWF43pa
-	93ta45C3yxXrZ8ua17Aw43Gr4Yvw1rWFWxurWfCwn3ZF4UtF48WFWYq347Ar18GrW2vrs8
-	Wr45XrZ7Wr4UuFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jlZXrUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7g51xWsNUQ6QKQAA3Q
+In-Reply-To: <029be84f-fe2d-411c-87af-ce7de8af45ee@foss.st.com>
 
-tw68_irq_video_done() unconditionally calls list_entry(dev->active.next,
-...) and vb2_buffer_done() on TW68_DMAPI interrupts without checking for
-an empty list, while tw68_stop_streaming() drains dev->active without
-masking video IRQs, calling synchronize_irq(), or holding dev->slock. A
-racing interrupt during STREAMOFF/close therefore operates on a bogus
-struct tw68_buf derived from &dev->active. tw68_resume() has the same
-unconditional container_of() on dev->active.next when no buffer is queued.
+Hi Benjamin,
 
-Use list_first_entry_or_null() in tw68_irq_video_done() and tw68_resume(),
-and mask video IRQs, synchronize_irq(), and lock dev->slock in
-tw68_stop_streaming().
+On Tue, Oct 13, 2026 at 11:24:56AM +0200, Benjamin Mugnier wrote:
+> Hi,
+> 
+> Le 13/10/2026 à 05:10, Jizhou Tong a écrit :
+> > Stream-off saves exposure settings for the next automatic-exposure cold
+> > start. If that read fails, its error is passed to the subsequent CCI
+> > operations, which skip accesses when the error accumulator is nonzero.
+> > The sensor stop command is therefore never issued, although the runtime
+> > PM reference is released.
+> > 
+> > Log the exposure snapshot failure separately and clear the accumulator
+> > before stopping the sensor. Treat the optional snapshot failure as a
+> > warning: a successful stop returns success, while a stop failure is
+> > returned to the caller. Completing stream shutdown takes precedence
+> > over saving exposure settings for the next start.
+> > 
+> > Signed-off-by: Jizhou Tong <fqwqf@fqwqf.xyz>
+> 
+> Reviewed-By: Benjamin Mugnier <benjamin.mugnier@foss.st.com>
 
-Found by LLM-assisted static analysis and runtime-tested in QEMU+KASAN
-(VB2 state warning and corrupted active list before the fix;
-0 findings after).
+Reviewed-*b*y: -- I only noticed when Media CI failed. Just FYI. :-)
 
-Fixes: 5740f4e75f71 ("[media] tw68: add original tw68 code")
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- drivers/media/pci/tw68/tw68-core.c  |  7 +++----
- drivers/media/pci/tw68/tw68-video.c | 26 +++++++++++++++++++-------
- 2 files changed, 22 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/media/pci/tw68/tw68-core.c b/drivers/media/pci/tw68/tw68-core.c
-index 1263e26ec..bd4a88281 100644
---- a/drivers/media/pci/tw68/tw68-core.c
-+++ b/drivers/media/pci/tw68/tw68-core.c
-@@ -394,10 +394,9 @@ static int tw68_resume(struct device *dev_d)
- 
- 	/*resume unfinished buffer(s)*/
- 	spin_lock_irqsave(&dev->slock, flags);
--	buf = container_of(dev->active.next, struct tw68_buf, list);
--
--	tw68_video_start_dma(dev, buf);
--
-+	buf = list_first_entry_or_null(&dev->active, struct tw68_buf, list);
-+	if (buf)
-+		tw68_video_start_dma(dev, buf);
- 	spin_unlock_irqrestore(&dev->slock, flags);
- 
- 	return 0;
-diff --git a/drivers/media/pci/tw68/tw68-video.c b/drivers/media/pci/tw68/tw68-video.c
-index 6232bac17..8e9ce000c 100644
---- a/drivers/media/pci/tw68/tw68-video.c
-+++ b/drivers/media/pci/tw68/tw68-video.c
-@@ -16,6 +16,7 @@
-  *  Copyright (C) 2014 Hans Verkuil <hverkuil@kernel.org>
-  */
- 
-+#include <linux/interrupt.h>
- #include <linux/module.h>
- #include <media/v4l2-common.h>
- #include <media/v4l2-event.h>
-@@ -505,16 +506,23 @@ static int tw68_start_streaming(struct vb2_queue *q, unsigned int count)
- static void tw68_stop_streaming(struct vb2_queue *q)
- {
- 	struct tw68_dev *dev = vb2_get_drv_priv(q);
-+	unsigned long flags;
- 
- 	/* Stop risc & fifo */
- 	tw_clearl(TW68_DMAC, TW68_DMAP_EN | TW68_FIFO_EN);
-+	dev->pci_irqmask &= ~dev->board_virqmask;
-+	tw_clearl(TW68_INTMASK, dev->board_virqmask);
-+	synchronize_irq(dev->pci->irq);
-+
-+	spin_lock_irqsave(&dev->slock, flags);
- 	while (!list_empty(&dev->active)) {
- 		struct tw68_buf *buf =
--			container_of(dev->active.next, struct tw68_buf, list);
-+			list_first_entry(&dev->active, struct tw68_buf, list);
- 
- 		list_del(&buf->list);
- 		vb2_buffer_done(&buf->vb.vb2_buf, VB2_BUF_STATE_ERROR);
- 	}
-+	spin_unlock_irqrestore(&dev->slock, flags);
- }
- 
- static const struct vb2_ops tw68_video_qops = {
-@@ -982,13 +990,17 @@ void tw68_irq_video_done(struct tw68_dev *dev, unsigned long status)
- 		struct tw68_buf *buf;
- 
- 		spin_lock(&dev->slock);
--		buf = list_entry(dev->active.next, struct tw68_buf, list);
--		list_del(&buf->list);
-+		buf = list_first_entry_or_null(&dev->active, struct tw68_buf,
-+					       list);
-+		if (buf)
-+			list_del(&buf->list);
- 		spin_unlock(&dev->slock);
--		buf->vb.vb2_buf.timestamp = ktime_get_ns();
--		buf->vb.field = dev->field;
--		buf->vb.sequence = dev->seqnr++;
--		vb2_buffer_done(&buf->vb.vb2_buf, VB2_BUF_STATE_DONE);
-+		if (buf) {
-+			buf->vb.vb2_buf.timestamp = ktime_get_ns();
-+			buf->vb.field = dev->field;
-+			buf->vb.sequence = dev->seqnr++;
-+			vb2_buffer_done(&buf->vb.vb2_buf, VB2_BUF_STATE_DONE);
-+		}
- 		status &= ~(TW68_DMAPI);
- 		if (0 == status)
- 			return;
-
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
-2.43.0
+Regards,
 
+Sakari Ailus
