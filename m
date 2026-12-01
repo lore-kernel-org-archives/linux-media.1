@@ -1,55 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145410;
-	b=iMQd2r5ZORZ/3ec2558Wijb2wuMlWFf61xc2WPNN/UX/vR1cDtXu4ZyILLwT9EjWR25j
-	 DZAoHHJ4TLqnZv+j60b/1jExJfDkphkwfQIAHxUIPY8b24Bwfxg+G0vP/mP3XolZsVwkh
-	 XtO8Trm6jlBp1VT8n8TemjacvwNRIqdbNczCQHPPB7mlpsg12FMSXrs8XadwVX6UPSWEy
-	 Pr0YdjvBoOg+6IH+gaDXgy1zo8RlcdSCx3kzV74A5FtXV2qP7c9FWrC1GZu1Y/fRdHf8n
-	 h1uJiI+lcrn17uAOCSBcVY8B3EZc+3noj774fmm9MfJtEAsP5LG9KSvypPlUPLbHedw==
+	t=1796145477;
+	b=DXjeo8Ct8Gk7s1DTOHZQkgP06zlFnu2Bb5PL+MfqvBSdkZgn5RQ+soscj6QU0BdXHNZP
+	 dpUJce5IVAOxQ98l8mqYxNEgtgEoIsnqMHsItYWwMquWnwMaanp186atTT7SHK0gMpWPy
+	 FzRSNkv/7qF9iZnwyOcn7FOS2GGAQZkcM2LEr0CuU0yeiqaJ32G3EQ8ljg0lG8fNYhP4f
+	 Hgf5Gs9K9GAlVNebgb6OYEQSfJMx9dLzhwAHjlGA64CSsqS3cjssLeJ/BnceVoKnSmBim
+	 KTLLjjboB6EC3cT9bCGWt0z7EtN1033I5jl5VFnFnPfLVicv8cNs4EOD0o4OLq+Y14Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145410;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=4jeaOrfCjRs/awVeuaMUwVmYbf8hDGKbvQRrAZGRANg=;
-	b=dChEXNRhNiHNnZzGbeYX+nKaeBIWBfLehmeo28bxFCfKdgmUUmYB+FUSJcC74mINjacI
-	 o5pZVmi+du12YCjXfuTgNZJ2efudfJLaB1azlk7QGhydDhfJxLpD3OO6vzPVhEjxZYvv1
-	 FqMqZQ2yiK7NUs5oAgddTHHRDDawPYSTaDc6a6xiYQmSpIwtJz5n6xoXVp9D7S9PbZWAy
-	 1sOfu6wnCtHuBXF1OlIpqI/z/xNSOLRRQhzgoRC1CvZ/DZCl2o9TLx7KJXdXH5hCf/A11
-	 zIxAJaqgBW0cAa6gLiHeHrz7C0cskNanKTF7tVXGS+DQ9gne0edK4lu+mf7aZiPGNKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145477;
+	h=DMARC-Filter:Date:To:From:Cc:Subject:Message-ID:In-Reply-To:
+	 References:Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Zw/axa8mNdks/C+OUPo52lQDSMw0w0NNJV8uvfb2HCw=;
+	b=5AFvGD2FKVNt3jz/QAvNLGGjLa3eiLUS+nuVUTv1iJOSEfpdHAra9z8uj/XSNzFOPsyr
+	 EvK8nQ+QpwdTg79jmeIksMuamKNp3JpJjp7WNpZ2Qx44UBL8ZRXTGel19HjqjeX1n6+uB
+	 czNTrkq0u1xzIxXK2UjqH2T/P4FllJ1KXpwLyN2dML655rFGkxyaz+nhemC1s4Jgdb8e3
+	 XEuT3jeFdHt2VPr4OCZ/XCW9adw265zz+HC1PSc5gb9L+JqwVeNsvoW20/sEMUI2tP63m
+	 WTkN9d8G8XcSuwsI+xHXj1o8yZaolh1V6TiPL+PxgfuWUfV5PypwCRVFUHdCyGnlgsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MoqedApd;
-	arc=none smtp.remote-ip=91.218.175.226
-Received: from mta0.migadu.com (out-226.mta0.migadu.com [91.218.175.226])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=loafecho.com;
+	spf=pass smtp.mailfrom=loafecho.com;
+	arc=none smtp.remote-ip=185.70.43.20
+Received: from mail-4320.protonmail.ch (mail-4320.protonmail.ch [185.70.43.20])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3936606A32F
-	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 17:16:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3936606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MoqedApd
-X-Envelope-To: linux-media@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=6Z3avfNNt+bA3WipeNg8Ym8/e8pBi4MRiBvO7Zhsek8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796145407; v=1; x=1796750207;
- b=MoqedApdYSUwrrsmIfCuMT39pUJ3DFYe+JXPbyC75G2tbGMB5v3gjL3lCq6bOdn+X0SQVDko
- LOGIfUr0zuCTjt7PJE16W03Ba7rU2Y3iGCFnM9RpqMU6PRqAbvERo/4EW//5ecmFgVAmLVCsGlD
- nmg8pPkKHQQWWGYckY3yudf8=
-X-Envelope-To: linux-media@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 880de5b3446ec2b6;
-	Tue, 01 Dec 2026 17:16:47 +0000
-X-Mizu-Trace-ID: 880de5b3446ec2b6
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Tue, 01 Dec 2026 12:16:21 -0500
-Subject: [PATCH v3 2/3] udmabuf: map huge page backed ranges with PMDs
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70253606A320
+	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 17:17:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70253606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=loafecho.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loafecho.com
+Date: Tue, 01 Dec 2026 17:17:49 +0000
+To: Marco Ziliani <rylos78@gmail.com>
+From: Tony Garcia <tony@loafecho.com>
+Cc: Daniel Scally <dan.scally@ideasonboard.com>, Sakari Ailus <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, Chris Simpson <chris@nilk.net>, Simon Kruse <simon0x+git@proton.me>, "D. Manresa" <dmanresa@gmail.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/4] media: i2c: ov5693: Fix mode changes, flips and autosuspend
+Message-ID: <listreply-76b57ee473a13c274b13@loafecho.com>
+In-Reply-To: <20261128-ov5693-fixes-v3-0-bcdd169958b6@gmail.com>
+References: <20261128-ov5693-fixes-v3-0-bcdd169958b6@gmail.com>
+Feedback-ID: 118140192:user:proton
+X-Pm-Message-ID: eb75619feca5b7e38adea92d1ad5dd7a761071a0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -59,175 +49,78 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-feat-udmabuf-huge-pfnmap-v3-2-144cc7a48f09@linux.dev>
-References: <20261201-feat-udmabuf-huge-pfnmap-v3-0-144cc7a48f09@linux.dev>
-In-Reply-To: <20261201-feat-udmabuf-huge-pfnmap-v3-0-144cc7a48f09@linux.dev>
-To: Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Shuah Khan <shuah@kernel.org>
-Cc: =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- "T.J. Mercier" <tjmercier@google.com>, Philip Yang <Philip.Yang@amd.com>, 
- linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linaro-mm-sig@lists.linaro.org, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>, 
- Natalie Vock <nat@pixelcluster.dev>
-X-Mailer: b4 0.13.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-QEMU and crosvm hand guest memory to the host renderer and display as
-udmabufs for virtio-gpu blob resources. The guest memory is a memfd that
-is often backed by 2 MiB huge pages, and the host process mmap()s the
-dma-buf to access it with the CPU.
+Hi Marco,
 
-udmabuf maps every page with its own PTE: the first fault inserts a PFN
-for each 4 KiB page of the whole VMA. Mapping and touching 4 GiB this way
-takes over 200 ms and a million PTEs, although the memory behind it is
-2048 huge pages.
+Tested v3 on a Surface Pro 7 (Ice Lake). Its front OV5693 sits behind an
+IPU4P, which I run with ruslanbay's IPU4P-on-IPU6 RFC series on
+linux-surface 7.3.0-rc7. The four patches were applied to the 7.3
+ov5693.c. One hunk of patch 2 needed a context-only fix, because
+set_fmt() has no client_info argument on 7.3; the added
+ov5693_mode_update() is unchanged and the diff is still 106+/25-. Raw
+capture from the ISYS video node with v4l2-ctl, frames saved and checked
+buffer by buffer, no libcamera. Each of the tests below was also run on
+the unpatched 7.3 driver as a control.
 
-Add a ->huge_fault() handler that maps a PMD-sized range with one PMD when
-it is backed by an aligned run of contiguous PFNs, and falls back to PTEs
-otherwise. Limit the pre-mapping on a fault to the PMD-sized range of the
-fault, so that it stays within one page table and never covers a range that
-is mapped with a PMD. Buffers backed by 4 KiB pages now take a fault for
-each PMD-sized range rather than one for the whole VMA, about 1.5 us each,
-or under 1 ms per GiB. The THP settings in sysfs don't apply to VM_PFNMAP
-mappings, so only MADV_NOHUGEPAGE and PR_SET_THP_DISABLE stop the PMD
-mappings.
+Patch 2, format changes on a powered sensor: with the sensor held
+powered (power/control=3Don), 8 changes from 2592x1944 to a centred
+1920x1080 crop and 8 back. OUTPUT_SIZE_X/Y (0x3808/0x380a) read over I2C
+during each stream matched 16 of 16 times and all 16 streams delivered
+frames. Unpatched: 0x3808 stayed at 2592 after each of 3 changes to the
+crop and none of those streams produced a frame.
 
-This depends on the series "mm: fix races between huge and non-huge
-faults in PFN mappings", which keeps a PTE fault that races with a PMD
-fault on the same range, after THP was disabled, from hitting a
-VM_BUG_ON or failing with VM_FAULT_OOM.
+Patch 2, during the autosuspend delay: with autosuspend_delay_ms set to
+3000, I set the other format on the sensor pad right after a stream
+stopped and read 0x3808/0x380a about 50 ms later, with no stream
+running. 6 of 6 showed the new size, the sensor active before and after.
+Unpatched, same test: 0 of 6, the registers kept the old size.
 
-Mapping a udmabuf over a memfd filled with data and reading a byte of
-each 4 KiB page through the mapping, base and patched kernels alternating
-over 6 rounds of 5 runs (7 runs for shmem 4K), median of the per-round
-medians and range in parentheses; nothp marks a task with
-PR_SET_THP_DISABLE set:
+Patch 2, -EBUSY: 1 s into a 90-frame stream, VIDIOC_SUBDEV_S_FMT
+(1296x972) and VIDIOC_SUBDEV_S_SELECTION (the 1920x1080 crop) on the
+active state both failed with EBUSY, 3 of 3 runs. The active format and
+crop were unchanged and the streams carried on normally. Unpatched, both
+calls returned 0 and the stream broke up (CSI-2 FIFO overflow and frame
+sync errors).
 
-  backing         size         before (ms)         after (ms)   change
-  hugetlb         256M    12.7 (12.6-13.9)      0.9 (0.9-0.9)     -93%
-  hugetlb           1G    50.5 (50.5-50.9)      3.7 (3.6-3.7)     -93%
-  hugetlb           4G       201 (201-202)   13.8 (13.5-13.9)     -93%
-  hugetlb           8G       402 (402-403)   26.8 (26.3-27.0)     -93%
-  shmem THP         1G    50.6 (50.6-50.8)      3.7 (3.6-3.7)     -93%
-  shmem THP         4G       201 (199-203)   13.7 (13.3-13.8)     -93%
-  shmem 4K          1G    50.5 (50.0-50.6)   51.4 (51.2-52.1)      +2%
-  shmem 4K nothp    1G    50.5 (50.2-50.7)   51.4 (51.1-51.5)      +2%
-  shmem 4K          4G       202 (201-202)      204 (204-205)      +1%
+Patch 3, flips: 2592x1944 at all four hflip/vflip settings. The sensor
+reported SBGGR10 and the 2x2 sub-plane test found the green pair on the
+BGGR/RGGB diagonal in all four. Unpatched it moved to the GBRG/GRBG
+diagonal at both single-flip settings. Image profiles against
+hflip=3D0/vflip=3D0 confirmed the three flipped settings really mirrored
+the image. One caveat: the room was dark, so I raised exposure and gain
+for this, and I couldn't check the blue/red order this time as I did on
+v1.
 
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
----
- drivers/dma-buf/udmabuf.c | 73 +++++++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 68 insertions(+), 5 deletions(-)
+Patch 4, autosuspend at stream stop: after a 60-frame stream the sensor
+was suspended at the 1.1 s sample in one run and the 1.3 s sample in two
+(100 ms sampling, default 1 s delay). Unpatched it was already suspended
+at the first sample, 3 of 3.
 
-diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
-index 018937435356e..dd98d5a1b69fc 100644
---- a/drivers/dma-buf/udmabuf.c
-+++ b/drivers/dma-buf/udmabuf.c
-@@ -44,12 +44,67 @@ struct udmabuf {
- 	struct miscdevice *device;
- };
- 
-+#ifdef CONFIG_ARCH_SUPPORTS_HUGE_PFNMAP
-+/*
-+ * Return whether the PMD-sized range of @vma at @addr is backed by one aligned
-+ * run of contiguous PFNs, which can then be mapped with a single PMD.
-+ */
-+static bool udmabuf_pmd_mappable(struct vm_area_struct *vma, unsigned long addr,
-+				 unsigned long *pfn)
-+{
-+	struct udmabuf *ubuf = vma->vm_private_data;
-+	const pgoff_t nr = PMD_SIZE >> PAGE_SHIFT;
-+	unsigned long first;
-+	pgoff_t pgoff, i;
-+
-+	if (!IS_ENABLED(CONFIG_ARCH_SUPPORTS_PMD_PFNMAP))
-+		return false;
-+
-+	if (!IS_ALIGNED(addr, PMD_SIZE) || addr < vma->vm_start ||
-+	    vma->vm_end - addr < PMD_SIZE)
-+		return false;
-+
-+	pgoff = vma->vm_pgoff + ((addr - vma->vm_start) >> PAGE_SHIFT);
-+	if (pgoff >= ubuf->pagecount || ubuf->pagecount - pgoff < nr)
-+		return false;
-+
-+	first = page_to_pfn(ubuf->pages[pgoff]);
-+	if (!IS_ALIGNED(first, nr))
-+		return false;
-+
-+	for (i = 1; i < nr; i++) {
-+		if (page_to_pfn(ubuf->pages[pgoff + i]) != first + i)
-+			return false;
-+	}
-+
-+	*pfn = first;
-+	return true;
-+}
-+
-+/*
-+ * The THP settings in /sys/kernel/mm/transparent_hugepage/ don't apply to
-+ * VM_PFNMAP mappings, so this is called even when THP is set to "never".
-+ * Only MADV_NOHUGEPAGE or PR_SET_THP_DISABLE keep it from being called.
-+ */
-+static vm_fault_t udmabuf_vm_huge_fault(struct vm_fault *vmf,
-+					unsigned int order)
-+{
-+	unsigned long pfn;
-+
-+	if (order != PMD_ORDER ||
-+	    !udmabuf_pmd_mappable(vmf->vma, vmf->address & PMD_MASK, &pfn))
-+		return VM_FAULT_FALLBACK;
-+
-+	return vmf_insert_pfn_pmd(vmf, pfn, vmf->flags & FAULT_FLAG_WRITE);
-+}
-+#endif
-+
- static vm_fault_t udmabuf_vm_fault(struct vm_fault *vmf)
- {
- 	struct vm_area_struct *vma = vmf->vma;
- 	struct udmabuf *ubuf = vma->vm_private_data;
- 	pgoff_t pgoff = vmf->pgoff;
--	unsigned long addr, pfn;
-+	unsigned long addr, end, pfn;
- 	vm_fault_t ret;
- 
- 	if (pgoff >= ubuf->pagecount)
-@@ -61,11 +116,16 @@ static vm_fault_t udmabuf_vm_fault(struct vm_fault *vmf)
- 	if (ret & VM_FAULT_ERROR)
- 		return ret;
- 
--	/* pre fault */
--	pgoff = vma->vm_pgoff;
--	addr = vma->vm_start;
-+	/*
-+	 * Pre-fault the rest of the PMD-sized range of the fault. Staying
-+	 * within its page table keeps the walk off the ranges that
-+	 * udmabuf_vm_huge_fault() maps with a PMD.
-+	 */
-+	addr = max(vma->vm_start, vmf->address & PMD_MASK);
-+	end = pmd_addr_end(vmf->address, vma->vm_end);
-+	pgoff = vma->vm_pgoff + ((addr - vma->vm_start) >> PAGE_SHIFT);
- 
--	for (; addr < vma->vm_end; pgoff++, addr += PAGE_SIZE) {
-+	for (; addr < end; pgoff++, addr += PAGE_SIZE) {
- 		if (addr == vmf->address)
- 			continue;
- 
-@@ -89,6 +149,9 @@ static vm_fault_t udmabuf_vm_fault(struct vm_fault *vmf)
- 
- static const struct vm_operations_struct udmabuf_vm_ops = {
- 	.fault = udmabuf_vm_fault,
-+#ifdef CONFIG_ARCH_SUPPORTS_HUGE_PFNMAP
-+	.huge_fault = udmabuf_vm_huge_fault,
-+#endif
- };
- 
- static int mmap_udmabuf(struct dma_buf *buf, struct vm_area_struct *vma)
+Patch 1 has no test of its own, but everything above ran with it
+applied. The first buffer of a stream was often partly empty, with and
+without the series, so that's not from these patches.
 
--- 
-2.43.0
+One more thing I ran into, which is not caused by this series:
+VIDIOC_SUBDEV_S_FMT with which=3DTRY oopses with a divide error in
+ov5693_set_fmt(), e.g. "v4l2-ctl -d /dev/v4l-subdevN --try-subdev-fmt
+pad=3D0,width=3D1296,height=3D972". I hit it with this series and also with
+the 7.3 driver I normally run, which doesn't have patch 2. I didn't run
+it on the pure stock build, but the code there is the same. The driver
+has no init_state, so I think the TRY crop is 0x0, width gets clamped
+to 0 and DIV_ROUND_CLOSEST(crop->width, width) divides by it. It
+matters a bit more with patch 2 though: set_fmt() now holds the lock
+through guard(mutex) when the oops hits, so afterwards stream stop and
+get_selection hang and the module can't be unloaded until a reboot.
+With my usual driver the camera kept working after the oops. Since
+you're in this function anyway, an init_state that sets the default crop
+and format might fit in v4. Happy to test it.
+
+The tests were scripted and run on my Surface Pro 7 by an AI coding
+assistant (Claude) at my direction, and it drafted this summary.
+
+For the series, on the Surface Pro 7 (IPU4P):
+
+Tested-by: Tony Garcia <tony@loafecho.com>
 
