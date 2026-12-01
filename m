@@ -1,47 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128965;
-	b=tN32mUH+jiZmOgOQD9uUGDMBp2B0ig+ISaimyvr0X/zqPt11HfebiRUma0Nl+31XemEq
-	 aDv6vx+C/nsS99lIILUPY9j5ixniCgvaP1PFjUILsD0HKCvEA0sK4Ftl49yUxAgxXzjbS
-	 vO2VVBree7LbkF7RgjAyc2yFlxPiFcYlnmdgLoGJY6cHzWVFeAoWNMi8zJRkaWTNDe1lK
-	 uVnX0h62PDLGMrZhw7OuV/s0nf4zUpJUipn/P93nAYPrBKyfVhscpJkLk1pTAE5LaWgOJ
-	 5hwipExcE5h1prDCCKcrf+yF85rt2MGn4GpeBoA9eCOmjQ62JN9NXATDejEhcrKsxyA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128965;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=EEIkMj6J/Vcb6Z+Tn32Aw47uegQUVnbzG0qEiUUyEKs=;
-	b=Nw7RNvrmtereCsz4LWKwpg0CdiYPidmku5aK/Kj1xXCJSCl76N/BgyfXq2w/rRr1BowU
-	 0mnZfvuDBv6BgHAGwmclylReRxo6m8jdkYj12gPj9n8XqCGyo2ZUxdOP0gdT4hZPaxdij
-	 jEmYJyIXu1yYVcgVfwgwBlMvpl0YOlK9aO0mwldy74cXyA4KDY/aga7zzNVStw9M/8R9E
-	 aalvN28soYv6SDl1ypYwduDtmRo9JFEe5rA73V6RNQdlQERjL2wc1e47LXLZlGfy/tASF
-	 8FHUPGb4FZNQL9Hb9AxV0d0CfYB7nkp2VBPYz2A9RXvZ1lBjrJIapjQkdJSOr/Gm5Ig==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bcgSw7+B;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796129572;
+	b=V41xuJ0mNOgiyR68Z+UC8lnE5l5Ag5JFqGrI++g6AXtccjiXL6TBIYMZvEfRH3HezF/U
+	 e/V0zGXPwF6RgskzQgQXXzvNiv3rwAcdB0c1GpbAxZ3j32LBLO6MxmPco78+BmOV21ckD
+	 4phgqS7fFMEpVaI+IIIYysd4S44+syt5gyDCPsXTRwjJnSG/F6EECgW7x+lYdDqCVJ0oU
+	 NmP8t8uL6oAxkxKyQOeB57w0jVfw7CLqupSFxwCDuyvAcqzQUi/lNwReKqXpx1Hpi00ba
+	 PsmX3KosLcM9Rg8D8PfmiC3r2piiR2668eQs9hp4wdqPkj6rB3wJS7nVXtjmKI2GpcQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129572;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=y2ERGzG9F9l3zQTsVtC6dMIOge6kipj8aEFGmlLR86Y=;
+	b=qwL07OOxB0XF/BDOMbWwIVjZuUOXQQcvwkPA1gdjh5F+4qHyh9Jj5UOIWFoXZ3eWU/bZ
+	 svndzQm02FzilhMAOGk17kOFvPn3gZ6ier63UH8D25Ojs3LeVDm1M2H8QHvjMrZB5JTmL
+	 SMEL7Pzc/hjwWdMx/3ix4MWB0UUSMBL6QpH/auy6c/FOTWNd46BI68IibxvNpb2DIHT9B
+	 050SabxAZtrH4exohgcG1w/4te7o4xgS8d7nRJ4RWTS0rTxdrDyi0RCUkROIxyvyfuKdk
+	 tVRbU0uQtRhOz9wYit6dLqpJNrrxzK4x9BhXaWU1yOv82Qq4hvfa2/Z6Q4aA2fPRUdw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VFBffdEz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8EE2606A31A
-	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 12:42:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C992606A681
+	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 12:52:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C992606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bcgSw7+B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95CCB1F00893;
-	Tue,  1 Dec 2026 12:42:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796128965;
-	bh=EEIkMj6J/Vcb6Z+Tn32Aw47uegQUVnbzG0qEiUUyEKs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=bcgSw7+BH5/Xjl7p/hx86HjaQ96AIaANb5WcKUypb6S9tM8USwXmDPUWv19rkofJH
-	 ZwNnZQnEtTsuwLtNbsKc9h3g95k6U0CC22LmORHYxhcPmhd8iYjTLiy1ArUTnghG+h
-	 fqrwWnpFwP0UTohSNKU7DH/F6ZgMmGNSaT26R0ZVQvR7ef0MDRU6ELwBXcBJbErHdG
-	 IpuQbI83ZJnsvBTuBOfYWD/mi1j2+9991P6rY8FxDFsob7PY4jWC7dzj3ZM71Aod3I
-	 /o/PeaL/3s9h/+zZEq4ln938zdAIdWD2+KtAbVi9P0hU0OTgpipkGNYHSLuvdrC9L9
-	 K0soWNWByzQRw==
-Message-ID: <e0f6627b-41ef-411b-b473-2b9eb21c0b9b@kernel.org>
-Date: Tue, 1 Dec 2026 13:42:42 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VFBffdEz
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-5495d549924so122930581cf.1
+        for <linux-media@vger.kernel.org>; Tue, 01 Dec 2026 04:52:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796129571; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cafwS8j+tYXGGzhDS1lF6I1ez0LH1koSCGguMy7BQsnoM8eKG6sPwnfOmkQlzxC9Ye
+         AzAR9Na+TABJLbe0mkmNKqP/tK0Tq6bgH0uxbhJ7DjMArFWzq5pZwLZ7/E2A+lM0bw/T
+         zsb1frRuHzv6z3NyeV3b3Nk+LAOPUAurE67xxA7dPX7BOWqPaNoTDNH5JguU3n2BT9wF
+         JT/BN1wpiy7l7httyfsxXn/YLOj/zlOC3X3UXjq7uWYQfJyzfxEKCx6FZSdA58RPy3oV
+         HLHvQGUFRCWvt6DzLjNOd8omdqZGEOBc1InkP8QX4klS4YBYY9suRPDvw60Ba5EOx9Og
+         IDaw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=y2ERGzG9F9l3zQTsVtC6dMIOge6kipj8aEFGmlLR86Y=;
+        fh=WNnpakOhH4VMFPJwd/Hql7lPK28ookjacYLBsT0kZkw=;
+        b=GtUzDImw3caXlMOYesA6t+s0ScGDVAYyMnrwJh9TJyfKghUkmvGQK6NE7yiUySya2L
+         uZLXzBfpNbcoBy6cKFfUzwx1qJxxJY7OYQHhT3G1bHrl+1QUISkBci/GwzCDRz7DxEOd
+         +Oh/taiD7j3aOkqreqjWSOYAICFlCuSR/NMTFqPFI7DlDuPePKLcEllh6SuXTshooa9s
+         Bs8VGxdgfS+lp58KzASHzcHbaLVombsBzO150oj0WghTrR7rN6PA1ySFrReXMV9ffPxw
+         6+10bFO3us3RF0CfPH0txp9e4oj/NqQDVVm5A9u/4HXL7JRfOF3NIhea0jzwir82pMtz
+         WuxQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796129571; x=1796734371; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=y2ERGzG9F9l3zQTsVtC6dMIOge6kipj8aEFGmlLR86Y=;
+        b=VFBffdEzcCEmQghPdtF13d0Vg7f6khp6yuTAssLglVMQ49jiWCXboi0iIWc5VGqwWy
+         vFeW5PugwCd01HJXaTgMHg14gddyVXr4K73Ap401IoQb4C9MurlN5iX7hq9LhvVOmsgH
+         ycmp+rrHb9pJKXK+hFm8Ty95NBkr2EuQrJwgrQqBIVDGRG/IF89zoy+AuRk+CgEGw+X2
+         MiA9iMmnTrd/fL8GrXB92Vt/t/EBXhNwK5fSdUj/9X9aicueHHzqzEfurVIazUAcF4Db
+         lBVAoOAzbZ2WHtCKrtLYQWQo+Ld6h5zx44db2HLQKOWHEXkznkacpgJC1nBUVQpOx/gX
+         mnlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796129571; x=1796734371;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=y2ERGzG9F9l3zQTsVtC6dMIOge6kipj8aEFGmlLR86Y=;
+        b=ErvclRotKatc/EIZNTGTHo2pt5N1pqoLIuDQXR0UlAt06w/7VktUVbbL2eOsJ6yLAc
+         HtVx5+MC8PYrIkPVwb2cd3d0tl6yAbnnWmKuj8TXSaErVMKFL5Bs7O6Mha/eCtP7G1UI
+         q6qTjzSOlXRW1Pd8dIyGMF64RgGX52nKJ1HFWCRQzrchLd4YJlpkVAFDJrlX+rbp+h+S
+         33ZSHUlQzCAa4jPNdfH68ytn+OGJtPwyVs7QvfQ3zqtJXvc0xe/0huoOGIX38OOBPqtb
+         l5OMwrA9/OYE0bN9qkr5svQa4zG09UU8N8rs3jB9G1y4JbPauL3xJMyMWLQkswDegd+t
+         0q6w==
+X-Gm-Message-State: APuU4Z/0j1D48E0vHMQF+iawv00EC17XZkLhwo0UehA4TJBPtO4wf1i8
+	0T2yiqe/zqBHnsxtScYxs4BLkw172t7en1AKmWM539P3NgEUVCM8HfBRbnt6SAjNvA66Yurbh15
+	D5TWF+jXr5fBMgJcCWOIm7bopBNFbdKk=
+X-Gm-Gg: AZFdTZeDoDs/yDf/r9Q7NtUHRiakVxSAgNt9b8o/JlDD6vwjKG32YyKeCG82Gygom7i
+	IrNJiQhQU5YS15j46pF5fQO4AlEKRgnS5gaPbPRHAgjZ1laEHjBj3os8Q53KISLNqrEGQ3N+NzO
+	FfVhxLtLpvwL5q6M0tJnYFYVdYx0VR1p4uYWM/oLoq1ep0iArWIsAUmqyvQyioRdzV1VAVd4HV2
+	UMOQcxJdO92yQKXD6itjzNHJGLnC3qMz5KJGSDiEjV8GmXZ6cWRUAYxSpwOEI4ZLtUJyzzacI4J
+	eRD51M9KCQdkYNbVmx/p7EmrPujb8nYZTuW415Epu1Qmve2z0lHpLj4uk4ddJfMJl/BTfUBpr36
+	NA5UFMIxejQ0Z5xIwyIcBp5WudfUYo4Mhv9XV35Zi2y8bu0zhZFTmCyHpf2pu
+X-Received: by 2002:a05:622a:1f0c:b0:533:8b99:fcd2 with SMTP id
+ d75a77b69052e-55d76a182d4mr683179451cf.40.1796129571317; Tue, 01 Dec 2026
+ 04:52:51 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -51,67 +102,38 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: stm32: dcmipp: pixelproc: Fix width limit for
- downsize block
-To: Lin Huiyi <xinghui79@qq.com>, hugues.fruchet@foss.st.com,
- alain.volmat@foss.st.com
-Cc: mchehab@kernel.org, mcoquelin.stm32@gmail.com,
- alexandre.torgue@foss.st.com, linux-media@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org
-References: <tencent_DD0D5C43E6880672BA8E753F24E7EB37CD06@qq.com>
-From: Hans Verkuil <hverkuil+cisco@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <tencent_DD0D5C43E6880672BA8E753F24E7EB37CD06@qq.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261201110235.3327189-1-huynhtuankiet33@gmail.com>
+In-Reply-To: <20261201110235.3327189-1-huynhtuankiet33@gmail.com>
+From: Hikmah Gumelar <hikmahgumelar@gmail.com>
+Date: Tue, 1 Dec 2026 19:52:39 +0700
+X-Gm-Features: Aa3M54q-cBHP386kKQHfRJNH5Z6f_FLD9SuM0rPIErqyb7KBgOdlLiSQoO8UHlQ
+Message-ID: <CADA=zOMiL_b=Um75022qghGtfhgY_Y0zm8irDk3cogH0JWZbyA@mail.gmail.com>
+Subject: Re: [PATCH v4 0/2] media: i2c: Add Samsung S5K5E8 camera sensor driver
+To: Tuan Kiet Huynh <huynhtuankiet33@gmail.com>
+Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+	sakari.ailus@linux.intel.com, mchehab@kernel.org, robh@kernel.org, 
+	krzk+dt@kernel.org, conor+dt@kernel.org, chernyav.a@gmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-Alain,
+Hi Tuan,
 
-Can you review this? It sounds plausible, but someone with the datasheet should
-verify this.
+Thank you for reaching out and for your willingness to
+coordinate.
 
-Regards,
+I'm still testing the camera driver on the Xiaomi Mi A1
+(tissot) with kernel v7.4.0-rc1 to validate the driver
+and its integration before sending the next patch revision.
 
-	Hans
+I'm happy to follow your preferred approach for combining
+our work, whether that means rebasing your series onto my
+driver or integrating your improvements into a common
+implementation.
 
-On 29/11/2026 18:42, Lin Huiyi wrote:
-> The pixelproc subdev advertises a maximum width of
-> DCMIPP_FRAME_MAX_WIDTH (4096), but the downsize block target size
-> register DCMIPP_PxDSSZR stores the width in a 12-bit field
-> (GENMASK(11,0)) which can hold at most 4095. Composing a full
-> 4096-pixel wide stream therefore writes 4096 into the register,
-> setting bit 12 outside of the HSIZE field and leaving the field
-> itself at 0.
-> 
-> Clamp the pixelproc width to the largest value the field can
-> represent (4095).
-> 
-> Fixes: 239cf9e5fda1 ("media: stm32: dcmipp: pixelproc: addition of dcmipp-pixelproc subdev")
-> Signed-off-by: Lin Huiyi <xinghui79@qq.com>
-> ---
->  .../platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c     | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c
-> index 7d8e5f0863..779c898793 100644
-> --- a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c
-> +++ b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c
-> @@ -455,8 +455,14 @@ dcmipp_pixelproc_adjust_fmt(struct dcmipp_pixelproc_device *pixelproc,
->  	if (!vpix)
->  		fmt->code = PIXELPROC_MEDIA_BUS_FMT_DEFAULT;
->  
-> +	/*
-> +	 * The downsize target size register DCMIPP_PxDSSZR stores the
-> +	 * output width in a 12-bit field which can not hold
-> +	 * DCMIPP_FRAME_MAX_WIDTH, clamp the width to the largest value
-> +	 * the field can represent.
-> +	 */
->  	fmt->width = clamp_t(u32, fmt->width, DCMIPP_FRAME_MIN_WIDTH,
-> -			     DCMIPP_FRAME_MAX_WIDTH);
-> +			     DCMIPP_PxDSSZR_HSIZE_MASK);
->  	fmt->height = clamp_t(u32, fmt->height, DCMIPP_FRAME_MIN_HEIGHT,
->  			      DCMIPP_FRAME_MAX_HEIGHT);
->  
+I'd be glad to collaborate on the integration and testing,
+particularly for the MSM8953 platform.
 
+I'm also happy to follow the maintainers' preference on
+the common implementation.
+
+Best regards,
+Hikmah Gumelar
