@@ -1,64 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796098179;
-	b=DZ+T2O8YDt92u9AARkfZU+SAdRB8Fz4YjhTOwNhZJfQ6K0cyJ3DExU9/IhBdrSzzMKzf
-	 33hxSl2rvL4+Zo1IsXbSnjkA6YB82vLZEZcXWgyTOtS5VZBv6mUurfwCKMigrfcLW69Z0
-	 3M1VcxM6IwV+AONzE3Eh9cdqYWD2lmn7mE2VDoJUy0G6cnMzBLy41FELEBdTnzsgWZlYn
-	 HRmNBP34Ahzl8NiLCb5SegeMjx/fzIOkImCiMTaWDetAf9KZlnfcAAcEFc+v3VMMiD5Dk
-	 QuTSpy8sVn93LOhlRwyuGqWcxBfFLqCvFnCQHpOGiA0T40RQwliwXkSsO1J5ukEwlFQ==
+	t=1796099222;
+	b=l2Wknn9fu/Dihixr2PhDt4oVz9jOPlz3+Nny62KwdG6DDN2IWIgthYHqd7JDVbcd7sfT
+	 /slYEg/XvP4L7i6gFH+BKJk52+ssyvc6LkTlL6fCE9KngeaSsSliZVHqR/KZDW4870dEe
+	 pOAQSyI//kIrHLz5Xx+L3P7tn+XVstnoDwCpcmi5z/LpBpYKYNPLnQXt1HeJlds4qD87u
+	 kPf+eoWlIwNpCOmF+Rf2JSnjo+OQcKSocHUxC2rlOzXgI6FmhuvueWbu8XKayKbED0wdT
+	 CXF2wAjCnka/jrqnL3PYCFDZ7qbSKmwCpnrtCdRoszqAGXQAZGBhVKVnUsVMzXrLIvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796098179;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
-	 X-Mailer:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
-	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=oHqlBXQP26w38BoxD8b7iA1jqwBSbcrxS8LQCIDyfSQ=;
-	b=FrrNmRjAg/Cp7HMUQucU7u0CLY7itS4wiO6ljGjFRVPRfXsUIvufc3ecoW0/ARdnVa93
-	 TizKS1MOvW3c9T8Y88HAMMRYtPveQlkjA6PMlwQ3Tbp1e6zOjUF7bjD1EcbOF0OOxXP49
-	 wL83oKZgjb/vVkNb4XBKEhQU2zn31TZjXxL5r0wD7Wb0LhNAbi+4kJfD5sYPDXK6RSsmN
-	 IL5b5ED/+8YLaJeuReCB4KwJkSkGXxxx00AWlu62rhjiNC04h89mRuouIKKj6J+xd5sUL
-	 F/gO+FK0QJI63hqAFxX6Ck2tA77MzKmiCcRBiJQcoMvfTpU8l7q8vhqlIkUy4VGXtYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796099222;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=7NhMp2XoSkWX9hkLqt2XNe0cbc78i+7xuXPuYqAkrDc=;
+	b=JV2SRkSMHsBA1Gmmws6JOHLLmPiRVLw4rRvAftsuu/YGHUheHLOg+x1U17yVlaQ9MqRg
+	 MsadzRgilSA/HVb1+duKdIiYQxSOeeuIEA/fyJZBU2LgjqG7MvaOHOjOf9Jc8D43q94XQ
+	 wOuVJsHQ4jhlLwqJpgrEYCoqLbPKuJyTlS7uf4C4K3tqklYcqGRZlqfT2/2z6QXjN8KUf
+	 8/BDBCc6Ou6KABtf+aXxakQSdvXLsIGKa4KBy+Y3cQRfo6l5mepWdOaGtkRykUtd6T3wZ
+	 REJTvnwSzyyXkghnnEDi6OpNjyKTYNDMWujWBEzzi6GLXRky4OKN8J9jnauGp9sPT1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fqwqf.xyz;
-	spf=pass smtp.mailfrom=send.fqwqf.xyz;
-	dkim=pass header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=egTiUwW5;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=UxiKHWLn;
-	arc=none smtp.remote-ip=23.251.234.55
-Received: from e234-55.smtp-out.ap-northeast-1.amazonses.com (e234-55.smtp-out.ap-northeast-1.amazonses.com [23.251.234.55])
+	dmarc=none header.from=null-ptr.net;
+	spf=pass smtp.mailfrom=null-ptr.net;
+	dkim=pass header.d=null-ptr.net header.i=@null-ptr.net header.a=rsa-sha256 header.s=google header.b=F5UN3Yjt;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DD90606A329
-	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 04:09:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DD90606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fqwqf.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.fqwqf.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFBD5606A329
+	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 04:27:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFBD5606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=null-ptr.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=null-ptr.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=egTiUwW5;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=UxiKHWLn
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=fqwqf.xyz; t=1796098178;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=oHqlBXQP26w38BoxD8b7iA1jqwBSbcrxS8LQCIDyfSQ=;
-	b=egTiUwW5nrFJBYQrL7TDKFKAlsY/0SV62Prph3h0gAKW/ytx6hye6+37/CdwCnyn
-	txd+zD6Xcm+Q6kiXQRtxL9EoVOSeAD9p2Rq4kma6loMo2fpe1yPi9cqCGZSb93XHINr
-	30qz79WTqXFJmNfCMxWk2xuz1viOni7qZJS/bcn8=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796098178;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=oHqlBXQP26w38BoxD8b7iA1jqwBSbcrxS8LQCIDyfSQ=;
-	b=UxiKHWLnaYDliOt4Ue/+wHkof3jFrpIyFexp8E5zgCsWqRUNxZxHSa1Umd7fbttX
-	Wj4PnzC0Tiy1VnUDJHacYkSN0NY47KQfqEark9GC/0hWgDWZFOTw/c3Z2+OR23aaXyn
-	+FCtDqKFUY6nBdNmWIlT+C9kAFldDzq9oCj2GHv8=
-In-Reply-To: <awbi7CelGQ5VibWb@kekkonen.localdomain>
-References: <awbi7CelGQ5VibWb@kekkonen.localdomain>
-X-Mailer: git-send-email 2.53.0
-From: Jizhou Tong <fqwqf@fqwqf.xyz>
-To: sakari.ailus@linux.intel.com, pm@petermarshall.ca
-Cc: benjamin.mugnier@foss.st.com, linux-media@vger.kernel.org
-Subject: Re: media: i2c: vd55g1: correct VD55G0 register access widths
-Message-ID: <010601a22fcb3bda-921eb245-1473-401f-9d05-34c3f5d2a1ff-000000@ap-northeast-1.amazonses.com>
-Content-Transfer-Encoding: 7bit
-Date: Tue, 1 Dec 2026 04:09:38 +0000
+	dkim=pass (2048-bit key) header.d=null-ptr.net header.i=@null-ptr.net header.a=rsa-sha256 header.s=google header.b=F5UN3Yjt
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8b68e59ab33so8253198b3a.2
+        for <linux-media@vger.kernel.org>; Mon, 30 Nov 2026 20:27:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=null-ptr.net; s=google; t=1796099221; x=1796704021; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=7NhMp2XoSkWX9hkLqt2XNe0cbc78i+7xuXPuYqAkrDc=;
+        b=F5UN3YjtKbLrqzC6VdnEAyUA+h/Etjr2IWh+s8pHlIZSrlp3V/lsX1jR9fhyZjM9T2
+         s0T63bINujwISzoFU5rUgT0NJEDNYfA703WSr5+cYEG2Ew4qekd3ijKaumKEtzoMnTK8
+         mDBkYMXm4E3roHv2oNa5fOvqsUOwtKpfMjM9aA2H29ib/iTzgFqmSS2D7ouE0jbnAR0P
+         o5qZf3tYOrHgxZnApL2axuYBwK6+A6CVkzt/hHs4nlWwvKXnxfwL4CDeLIoweyswf/7T
+         nswSMUW4OnldMGCwl6jECiRy9s2iOt3sBwhum39eZ95qHev+anc519ImPiTGvIa2OGE4
+         BEZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796099221; x=1796704021;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7NhMp2XoSkWX9hkLqt2XNe0cbc78i+7xuXPuYqAkrDc=;
+        b=ab6mSA+UZJB4pt5EH6RBeCWY/tqNtDyI/+OaqEt0PI7vCTrIIk6+n4Lnq72TLUQf4r
+         utNbY6sf31BJFc1YoUJFQSXaw4nBvu1pxEUdOs17vE047Jo7da/yGb9SG3A0xzoOLeDR
+         vVJf0eaJpBq4Y2QM6UxWEubg2Iz9Cjn5cHs3oeR1Ie1wvoXIXWTG9g8ClW9vMquNlgam
+         O9o58pFLOF6X/OBZZcGZCE78MdznS4QrtzmgfeXdbVywthMtkv1qm3smckZpnn1tIcHK
+         qaeh3MD1P7gcICo1L3+Cke2NJiQFGZ+D9cE37ig8nmJVrWzIBJD/XIKrK9+6XKYPQ3HF
+         kQuA==
+X-Forwarded-Encrypted: i=1; AL+hErEhq8/bh0yJybx6A45/gCbB6q63N8Fi/Z33itNTgULxJk99OtZhkjSjJClLLeKgvnNI+eEtWFJvDbzOsg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+TtjRAYTzQ6zLNuMLVP3v2HuQUPNUwsjBBa/JXLnwUXO7t+sGp
+	vEaaMmzFP4Y2ifWMJTFX1dOYRyjk7gKqBi0wCltOVbIZYT7CcWqMduHemSuOs3loxwI=
+X-Gm-Gg: AZFdTZeWKNMqwH3P0XiCjnkdcXYbt8O8eD6adNrQBUjDsO+9AAsJXX51dakVBE9IxJ0
+	gNal14Mt/EicarodYLvBNnrDTjiERamyt7KcYc9AoHzy8e9uX7RZFmi6PRd+1+Wd5pYQt25Tsdh
+	BRBUkBwOq9fdQWk4tMauRz4adjoFDBp4Y2dirZOjOIOZ8WaXbPqwh4U1UqD3rGdo/iwUnHK5Lhx
+	P2jaK3gwnRR/IXGlZFKGIgNWT1hJsOzW3aBGiCkBRGC9pyly+ZzWHb3r8b6YJhHxFIoBnUCJwlL
+	0cLRjMP/6jGzMMNNxqyV6eYkA5XDpqoxhFWZL/BogDMdnlvVbpRjxYuZbjVT0xo7zJxDzLn4JWZ
+	80dW45F29iX5K5tu0a0jkaKv+lzMPwCo/wPGAEU/i4ks+drzcoSGZB8DHHlvhob9TZV6oD6pkro
+	hFp+CTmjmPqU6NFC25xSs0yMts73KZKpQioGAbDhAsOBOX2JicCSlkGMRZyIy49WKkQUBttyPeq
+	OpYNPvK/1tMA+J2UErHyUTiFvgCozO0xmSxKB5fm2VYCzjw4UwBcVUbkU75AA+mYQKbkwPCHamT
+	EfZ8r3MJmr8vZHgSadVBQu5iO/nj6Phm2IVlWZWRPqaSEW9ku7Jcv/P8Dec9fM7sm34hyAM=
+X-Received: by 2002:a05:6a20:430a:b0:3f9:bcb9:30f1 with SMTP id adf61e73a8af0-4014c3508ccmr41699107637.44.1796099221307;
+        Mon, 30 Nov 2026 20:27:01 -0800 (PST)
+Received: from ?IPv6:2601:601:600:2b0:23b9:73f7:5a72:1c44? ([2601:601:600:2b0:23b9:73f7:5a72:1c44])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cfc8829sm19222523a12.8.2026.11.30.20.27.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 20:27:01 -0800 (PST)
+Message-ID: <bad938cae603f60b550f7efc1c5f37082cb5bab0.camel@null-ptr.net>
+Subject: Re: [RFC PATCH 0/6] media: rockchip: RKVENC v1 H.264/HEVC encoder
+ for the RV1126
+From: Dustin Lundquist <dustin@null-ptr.net>
+To: Daniel Golle <daniel@makrotopia.org>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring
+ <robh@kernel.org>,  Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Heiko Stuebner	 <heiko@sntech.de>, Stephen Boyd
+ <sboyd@kernel.org>, Brian Masney	 <bmasney+clk@redhat.com>, Jerome Brunet
+ <jbrunet+clk@baylibre.com>, Philipp Zabel <p.zabel@pengutronix.de>, Sakari
+ Ailus <sakari.ailus@linux.intel.com>, Michael Riesch	
+ <michael.riesch@collabora.com>, Mehdi Djait <mehdi.djait@linux.intel.com>, 
+ Hans Verkuil <hverkuil+cisco@kernel.org>, Gerald Loacker
+ <gerald.loacker@wolfvision.net>, Nicolas Dufresne	
+ <nicolas.dufresne@collabora.com>, detlev.casanova@collabora.com, 
+	paulk@sys-base.io, ezequiel@vanguardiasur.com.ar,
+ linux-media@vger.kernel.org, 	linux-rockchip@lists.infradead.org,
+ devicetree@vger.kernel.org, 	linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, 	linux-clk@vger.kernel.org
+Date: Mon, 30 Nov 2026 20:27:00 -0800
+In-Reply-To: <cover.1794666330.git.daniel@makrotopia.org>
+References: <cover.1794666330.git.daniel@makrotopia.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -68,18 +113,24 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.ap-northeast-1.6BGMgStFQE7EJYq5syaCRzdneEHVt/+DAaGDrqUmDs9QLO4/SllUBZ3fHvnZ8rcAX/3IjUyTRgi5JFZsWrikFHwlPJqCkqEMlxDFM4JXh+ycxH/J5Tudg5bGdz6h4331g1L1EFsGR8kuYNfGLsrxz4Nym4YXoPcZxeVkrHry4Zx21n8vEVLEjc7s+OCM8PU9:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
-X-SES-Outgoing: 2026.12.01-23.251.234.55
 
-Hi Sakari, Peter,
+Hi Daniel,
 
-Agreed. Peter, please fold the width changes into your combined driver
-if you reroll it. Sergey's standalone v5 already uses 16-bit accesses
-for frame length and cold-start exposure, and an 8-bit access for
-applied analogue gain [1].
+I tested this series on an RV1126 (GL.iNet Comet "RM1", RTL8211F) on top
+of mainline master (v7.4-rc5), with a small out-of-tree carry to bring the
+board up.
 
-[1] https://lore.kernel.org/r/20261114095815.74012-3-lsa.uz@pm.me
+The H.264 encode path works. Via V4L2 M2M I encoded both v4l2-ctl's
+internal pattern and real content (an MP4 decoded to NV12 1280x720,
+120 frames), and the resulting bitstreams decode cleanly elsewhere:
+H.264 High@4.0, correct GOP (IDR + P-frames), every frame valid. The
+PD_VEPU clock tree (2/6), the encoder driver (3/6) and the RV1126 DT
+nodes (5/6, 6/6) all behaved; no oopses or warnings during encode.
 
-Thanks,
-Jizhou
+I did not exercise HEVC.
+
+Tested-by: Dustin Lundquist <dustin@null-ptr.net>
+
+Thanks for doing this work.
+
+Dustin
