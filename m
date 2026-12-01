@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131511;
-	b=5VRRPMVSz5GfecOR8yRZ8bnrkAKBFWxFClczSm6ordY+Mkl0DYcBNFcHicA6N+7E/l8Z
-	 oPlAVS1puBQnrEcOjYfUXz2Z/dFZsIsQjLLXE8rwL0yv8aMOoSZbYbgV2tAMN0xMdGYum
-	 HAHGUuM07Y9j5HcWNY4obCw5jtn5bhX3/ZyT/PKs1zrsktDZN4lxL30Fm/wbccklGQM6H
-	 pkHugdpnhVDp97SXj6rDZYLGM6v8kxuS8i0H+FVitREEq4fvGlHNwrUiOkqDGRUaSpf8I
-	 BjYyjTFFn2+KHifoFtDVGMqzCOVRppFq4tr7qmrmv+euyNlAedArmXnVpREhfZfwdPQ==
+	t=1796131559;
+	b=g/Je0aYCkDAZ/PSz1JtFBEkYbiFVa05yH+h/49sR3HMaCl49hip26JsMq+hyE0mLA7Zd
+	 lO/uyef9A5mmycdqXlVUVlE/0q9n0ScrdvbnjIZqY7+2LHMx2T/c4HOAXW+I79hJiXh/g
+	 gbO7GMFhDyvcMpsXcNjNkQjwtapsMYOjja520vz56QKWnnK1enzDi/i3p+rEKhB/+6jsw
+	 2eseMKrro8Egx2tOKwmyP294jg8NLE784CtAwfu7Dg2XEN4M/xy/KBdrdtTzkWHghyghf
+	 65mVvTSzGCIvV/F6uOEc/S/wdSdRHP+HjcmsCyxIsPhQCZC6enXTAr+s+oIj1YH8Dpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131559;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=LXQZ+uVbc92qm+nT6fA5mtwLJH62ZEgq2ukBGbKvg6w=;
-	b=JP7tLITsdQCxMyhllQTp+mIE8X1ex4q93uZ2m3U29F6JkU48SC8Lnuq/gAxN6RNTSAE0
-	 vnhzUFMhlipv00I2qE8uJwQ5lt6ctoBs61HSIrP6xDIHUKAPaNPCfQDU/cZ2AoVjbXVEK
-	 w4N5Vsc6rV6EBtLfr2QyuPxBJwjjBP1qwwXAEuiji+dNaSsHRwpTCv13u3+g4AYMnDGIF
-	 oX7Q2hh3n78aSZkNazcxRPohythpPdZTcagSpNRtL7lc9E9HmSCGD+4Tk3ytBMubG4GoW
-	 xvbZsZQaO3eGQJCfFf23k2lVsmNYnFArTOb1NuLiBkLj7v0crIQQ9RYAVpVjVB49Fyg==
+	 Subject:To:References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=rJlHLqJ0c+86kby69q0u6La4ONSqh2Frlyb0clh4hGo=;
+	b=JGMz3QbcabKPLGKoTjtJGdFSmMOSAPt95CDdlWIRzT1aXarEmfl73V43ie9LRMEhjveZ
+	 JOI40OtfFBSoQAa03gSPgh/N44EwXJi1qqZJ6QTxCNsJaPW5z8AipsWvwJC8y8NTFQN+t
+	 BVJ8PjlLBiwpVMt01Ruk927aaYWFOnKN4XTsKEy+1wt3xXCjLk/nJNO6znAuAjQV9fqzu
+	 ovjdwgTr7xRL/QUxfxW/dATtugfpIoPA5MyxfxCySyc+IQAOJ74z0246g4i66vFPLPNgh
+	 zKnWLZN78b8sbM55yo+IjpHkd4P0aczH4HXclw/U99rgCPXFzmah/OOoJBdMmVJPvQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrrRRPD0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNeircbd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 732A4606A32D
-	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 13:25:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7D23606A329
+	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 13:25:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrrRRPD0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0A291F00927;
-	Tue,  1 Dec 2026 13:25:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNeircbd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5B7B1F0089B;
+	Tue,  1 Dec 2026 13:25:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796131511;
-	bh=LXQZ+uVbc92qm+nT6fA5mtwLJH62ZEgq2ukBGbKvg6w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=GrrRRPD0l3p/o8z+iJ0Wk1u1Kn4X18rIKParqftiYtcUO5UfHntIBal9Os+NkEVpZ
-	 mJCefZDMdr0Ym4jjhcd3BQ+adBgd0082PhGdGCA5YPQL+kJfCQso/h9jPd+Oe9N8ZH
-	 7BRj81J6eW8gwHN2EET60WAHRaTaXgmpD0DISG9HVe00Dskp/Z5CwmIPrQeH9xoKR9
-	 DK0BO/DZFGiEH3eGRrZ35mOofkPZbb6oBHiZivj+Nts3aQ+TAUXA10AGxOisGuGg3T
-	 ewUuMtP12/dB4pUHUu+WYYZjnrchM53L2c6pkWdFk3PBWLDS6M5l/DjIzl70RFtLdg
-	 DGWKkBGvmwxXg==
-Message-ID: <6fc9b497-3fc1-4309-a6b0-97be807080cd@kernel.org>
-Date: Tue, 1 Dec 2026 14:25:08 +0100
+	s=k20260515; t=1796131559;
+	bh=rJlHLqJ0c+86kby69q0u6La4ONSqh2Frlyb0clh4hGo=;
+	h=Date:Subject:To:References:From:In-Reply-To;
+	b=nNeircbdTaySqnwzNuZPRH/hPdN1JRd85EsF2jYBMG0f+KQvdFzyxrA6gv/wu2vS2
+	 1gPP62+5g9TvCf+YTT0dilOmEE6FIbOJ708NfvSMGmXKOgMk5C3iJ/06neYoIvve/Z
+	 ylW1mgBksPH+ifiA5z2Tdhy6JB+O4l+vetw1mMA8Z8aFRQJ2MmN6WvFtGq3KeQjkY8
+	 Zb9+bgCOhng/DDhPhPtR9nbijkF5OdRwJKim3zQMyl9aefbvDCp7qsGK7jHDyZtaBm
+	 vCrEAKNAmrgtMlqHL9vW/4bhWRnZ87JCeIa4vo59PaxzXZqBhHvqCMYdSwpul3JjKQ
+	 fTj/Yl7ltygIw==
+Message-ID: <c9aab952-6763-405e-95fc-167dc5c0a8a0@kernel.org>
+Date: Tue, 1 Dec 2026 14:25:57 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -52,36 +52,21 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/1] media: v4l2-subdev: match secondary fwnode in
- 1-to-1 pad lookup
-To: vunny.sodhi@intel.com, linux-media@vger.kernel.org
-Cc: sakari.ailus@linux.intel.com, chang.ching.yew@intel.com,
- kris.pan@intel.com
-References: <20261201074024.2853606-1-vunny.sodhi@intel.com>
- <20261201093412.2927187-1-vunny.sodhi@intel.com>
+Subject: Re: [PATCH 1/1] media: v4l2-ctrl: Improve v4l2_ctrl_g_ctrl{,int64}
+ documentation
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, linux-media@vger.kernel.org
+References: <20261201101906.3255-1-sakari.ailus@linux.intel.com>
 From: Hans Verkuil <hverkuil+cisco@kernel.org>
 Content-Language: en-US, nl
-In-Reply-To: <20261201093412.2927187-1-vunny.sodhi@intel.com>
+In-Reply-To: <20261201101906.3255-1-sakari.ailus@linux.intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 01/12/2026 10:34, vunny.sodhi@intel.com wrote:
-> From: Khai Wen Ng <khai.wen.ng@intel.com>
+On 01/12/2026 11:19, Sakari Ailus wrote:
+> Improve documentation of v4l2_ctrl_g_ctrl() and v4l2_ctrl_g_ctrl_int64()
+> by documenting what the function returns on error (i.e. 0).
 > 
-> v4l2_subdev_get_fwnode_pad_1_to_1() only matches the endpoint's
-> port-parent fwnode against the subdev device's primary fwnode. When the
-> subdev's fwnode has a secondary fwnode (e.g. a software node attached to
-> an ACPI device), the port parent may be that secondary node and the
-> lookup fails with -ENXIO.
-> 
-> Also match the port-parent fwnode against sd->fwnode->secondary, with
-> NULL checks before dereferencing.
-> 
-> Signed-off-by: Khai Wen Ng <khai.wen.ng@intel.com>
-> Co-developed-by: Yew, Chang Ching <chang.ching.yew@intel.com>
-> Signed-off-by: Yew, Chang Ching <chang.ching.yew@intel.com>
-> Co-developed-by: Sodhi, Vunny <vunny.sodhi@intel.com>
-> Signed-off-by: Sodhi, Vunny <vunny.sodhi@intel.com>
+> Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 
 Reviewed-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 
@@ -90,22 +75,29 @@ Regards,
 	Hans
 
 > ---
->  drivers/media/v4l2-core/v4l2-subdev.c | 4 ++++
+>  include/media/v4l2-ctrls.h | 4 ++++
 >  1 file changed, 4 insertions(+)
 > 
-> diff --git a/drivers/media/v4l2-core/v4l2-subdev.c b/drivers/media/v4l2-core/v4l2-subdev.c
-> index ca77aebcd8fe..d914f6df96e2 100644
-> --- a/drivers/media/v4l2-core/v4l2-subdev.c
-> +++ b/drivers/media/v4l2-core/v4l2-subdev.c
-> @@ -1317,6 +1317,10 @@ int v4l2_subdev_get_fwnode_pad_1_to_1(struct media_entity *entity,
->  	if (device_match_fwnode(sd->dev, fwnode))
->  		return endpoint->port;
+> diff --git a/include/media/v4l2-ctrls.h b/include/media/v4l2-ctrls.h
+> index cec9217d97ac..ac94bca52a3d 100644
+> --- a/include/media/v4l2-ctrls.h
+> +++ b/include/media/v4l2-ctrls.h
+> @@ -1111,6 +1111,8 @@ const s64 *v4l2_ctrl_get_int_menu(u32 id, u32 *len);
+>   * used from within the &v4l2_ctrl_ops functions.
+>   *
+>   * This function is for integer type controls only.
+> + *
+> + * Returns: the value of the control or 0 on error.
+>   */
+>  s32 v4l2_ctrl_g_ctrl(struct v4l2_ctrl *ctrl);
 >  
-> +	if (sd->fwnode && sd->fwnode->secondary &&
-> +	    sd->fwnode->secondary == fwnode)
-> +		return endpoint->port;
-> +
->  	return -ENXIO;
->  }
->  EXPORT_SYMBOL_GPL(v4l2_subdev_get_fwnode_pad_1_to_1);
+> @@ -1162,6 +1164,8 @@ static inline int v4l2_ctrl_s_ctrl(struct v4l2_ctrl *ctrl, s32 val)
+>   * used from within the &v4l2_ctrl_ops functions.
+>   *
+>   * This function is for 64-bit integer type controls only.
+> + *
+> + * Returns: the value of the control or 0 on error.
+>   */
+>  s64 v4l2_ctrl_g_ctrl_int64(struct v4l2_ctrl *ctrl);
+>  
 
