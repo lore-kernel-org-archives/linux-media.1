@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796110090;
-	b=Q7APnRLhuu70JXVxGLMeuzTvQWqFqE/k5wTbA3hZpVVCV1fKc+d9/EhFhXxYMyKNPpBP
-	 +BFXWzQInXkfu+kFV586PnDL26ls/HWgf3o2N0nhSX9hERRzuNjS9gG3+57zjDfON38P9
-	 eczvHI45iRcNsiEWNdEOolab//ioiTk116PYA+r9Ai8zxMkUHcNwxwuvnFNUlKLmcAu7F
-	 L7JwBh/NEImwn0oF6Z+PYCw9iAipoAYqzb40v+8PQ5cnNv6MPFCQaxnQMLZbWeqvMK3ZC
-	 vI/vpfIvUrJJpCSV6PZg8RUE0XWdvFQiD1mkvcGrKEvJMb0BjGT2K9OUdTqp3iZoCSw==
+	t=1796110094;
+	b=0eFWOaxjORVM1JvS0uov7Zn7hMMYU9Q40FOrn9XBohnnZNb5qeN7waOgknknuug5WVOX
+	 6njry1N5JvJpNoCpYtS4T2Gau0xq4MRbv5lgKuA+zVqP0LC4Rdp++z4fWp5C6kEOnDXIu
+	 8zP1CphjPxC1AJ/umh40w7jzZOL9hQANYIbN+B//TPwXRaxnIqtIcIaTfBi0S2WMjTgG5
+	 GvunidvoION3RyVm/tmgoVn9Iw2z/1EII4TuhsjLjbwbH0QTH2aM/zIfR+a+/pnRD9lNf
+	 szV5nShPePGFGRlHOFO9uu59ZEK4EAjACPvihH9qaT3VpznLagC61IhnX5nPimqjSRA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796110090;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=hDCAw1klQU8BucSo2F+q1EVaJATwQyxpCyjN5nCb4h8=;
-	b=C+bvP5f9RHUf0xRrxbJuf3julZNFzNmnNsAr+VvTlgIP+gyd2fW3bzgAfG7OAy2vjkTY
-	 ActPkqXMvQ/TLwB69OGr3+QmlULjelsXMeYfZzQc7PJKq6JwAt+85hCZm8bii6tePgr6e
-	 IPOSY5QONPu3bD+61arHu00VsOJA5dlJJhKQkrbKqj25W86d+sMesR+U4ET1PmvVMmhsY
-	 d6bP+Mg2PES3DLY/Wq87+QvvuJPv1N4MUtV1wpfb4HG3YijA2+eq/zd52GRgBIyqOmbko
-	 N5DFGB0ljzEUc1A9zdGeRX/XcqFo6jSU7dC/LiRNOXmaElx27rVx84PFVJ1LFLPmH8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796110094;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hcoyVrKQ2fOzEMro+Q1fH0qI7QcPm+iXpwYawBb34L4=;
+	b=UiiW34+GYv51SoqJ1DSDinOOxG0OAMUvJitiueXQ5UD68gJC2CWM3g60t5upR5bBgjRJ
+	 vNTaO8UlznDA29s2aq7KpKK1yTJVxun3w3qTFKeLfyq854F2nv9su4uZjP1VG+EAgkyMq
+	 FodjglsUNXSNT0ZFBxC69DdKnnjOb8ldi4LoC3IxVvtIAfDuilCbQCOs9Z203PzWWtlTC
+	 3DdhHXsTbhQmjbzJ7cq8/9bu2VVhlMsM0nuG0e217YrnQpeKPOLDbKADB4PPpigz5aHTj
+	 pDyMeGbQTl7ApYZgpYZQJQlQcyjjQvQKyEehH6Mr4HChn1vL9QeI/fgz4wC96XCxVTw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BnMF3Wrh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+s732Wn;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07C6F606A33C;
-	Tue,  1 Dec 2026 07:28:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EE46606A685;
+	Tue,  1 Dec 2026 07:28:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BnMF3Wrh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+s732Wn
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796110089;
-	b=Reti6tHnW0XIbkyr2L2/FMut6hLB7zpFv4oIY/SJFUJk1KQ9mlkpDZgETh7gOAjdMmgj
-	 NwWjMXzEXzw4UI0HkR1fqiULeERgCWCO3lTCZfR2Qw2xK39XRk1VznCPjySrKCDjQH11R
-	 aOVQCLKwf8/kSVLCOUljOTowT/kwfSExOrw3Ij4kpJnNEa96tJfw/qe/GVhNqGiLYNy4L
-	 S5K27I1mnCcV5Rzj7rZehWYrxxnDXf3EkGQaX2m3ay3yjxNlKU3m1dolY/PsrI/pozadT
-	 iUL+12HeIs6XbqCg9ODvZcXHKmdZ80/c+QEN2sPBq2rN18UabuMuKeZWEwI/9XJCeXw==
+	t=1796110094;
+	b=BBOO8xEG14lxCpad4tRdrDpbvCRYuqu+t/LQJJ2UCiq9aRs6RL4twqE2fmd85hJEijSD
+	 AKjqRjAH8N0I4VTLTHFmZAYGJi91lzETtG6FpO97TR8syOeEeHKwY6uNroBMV4Bs8xWkV
+	 0LF5M6PGnyX0Abre4AOiuZG7uNuBLj8tSt7zLyggKJxUiKdlOAY0lFUwP6I7SIHaenaCC
+	 OYMCFLvt//JmH+Li56E3tsowXmYkKo/RSJdYsz7gWF5WrVp3XDlooLcQlKRF0HRI7k07X
+	 hJEUyMJSuEgWovdul01NB9/0o5b/3Uv1f24dvucIL8Xwz/JsYzT/NDrYzWXD5O9g6AA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796110089;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=hDCAw1klQU8BucSo2F+q1EVaJATwQyxpCyjN5nCb4h8=;
-	b=KkWfDaOSktXArOv7TBfqRusMeCu1H1TKJLjTDM76qvqZaYiN29YKcHi+I4E14lY0dMHA
-	 abrfGBLieCDvuv/exzC0KzH0yXe4Jmq1RdhtmihtiYbtMsWrjFSsONvMF/0lYFSVnLZZ1
-	 A4jn/IDY3S0mk96mgaabULftyiNa3y7f4bJPlvt5TDGh1JIqy2ljumUh22uOkzLiK4pkH
-	 z6hAym0il14NEso7F+DNfLu+wola8fHN7/izEv8y91/Gcmq7cNufLB+UPG2EyUCDKpto/
-	 NYdwWh9hoysp+elc4gbNiDslWIGGVY3G6CdS0b/gIDjFvG7OnP+sRbhJ7sgkmJf1ioA==
+	c=relaxed/relaxed; t=1796110094;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hcoyVrKQ2fOzEMro+Q1fH0qI7QcPm+iXpwYawBb34L4=;
+	b=d7C6zosCkDLVf0nQWLwqLnonqNgbhGSOKyq0m3rGFp2U8an50biGGVKJ050i3WKtGOla
+	 1tIl5XYtqTqWFqwovWUtU5FM3LRkZTtPzyck9im5WvCLjxdCIbrtRirc9+lhb2aqz6n7p
+	 YsG8oYb693r4O5IKr/GwS0R6bbpnpcQ/DcdgetuH9e6yO53KkJLvpIcQ9kAxlwgGlVG6i
+	 CuBVtQh6Oa1lWGdBWdV7b6yujYwbSfe3lfTedo2GLvvKvUC+oCc7HSdWkh9FQ5Iuyq8vF
+	 9elPxEOWrsc06OZoiHgevzpO1g52CM3J84aawrx8/mIQ9z3jQ565BLWOY86V2KLzrEA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C11BC1F00897;
-	Tue,  1 Dec 2026 07:28:08 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id F29041F00893;
+	Tue,  1 Dec 2026 07:28:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796110089;
-	bh=hDCAw1klQU8BucSo2F+q1EVaJATwQyxpCyjN5nCb4h8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=BnMF3WrhlTz7oS6OI5gX1wgCtU1SjP4oeHxk41w1/FjcLd8jA3i8qspMqUh93ZVPc
-	 R7Xad5CX4pIKdTJrmiRfkSvx0Ln6+YaXKEV87cqE24XhC5sBDkPVjLZa5qr9sS6UZP
-	 TujTrGjBYafeJAVqVrF2POsJXArSRV7PZBME5B7u73+U+DvIswjQlDladQa/a/09pr
-	 dapd4UHKlSXpELd5NWyvZav412+rVhfRayK7Fm1fKnltX22xCjfpRc1CY0/pKn82qu
-	 7aWKI5LKqI9fyESipLfwRBCbTAlEX//Ss2Nu+394IS53M+SjF74F00QLCeK53NoA8a
-	 b3VE19J2DDmiA==
+	s=k20260515; t=1796110094;
+	bh=hcoyVrKQ2fOzEMro+Q1fH0qI7QcPm+iXpwYawBb34L4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=F+s732Wn90ZYTWNQLe29COSHVQm0bdQfxcy9WV/MECd3jNsCzxxP/C5fN44PwRHkN
+	 /Hj35noBK9QbSNMw3WLR4KELPGQeusyYXaqy3KU1bgwRjC2wuHbXvJq04T4ScFVMWx
+	 /YNRq4MHyJuW8369Et/l/lPIO0tBL3YEEbk6lNgjGitQIkd+MUs6KysV9DZ/OTU9fr
+	 uDLjdPVsxey6EF0rlMocUdREOA9zmjl0BCqUtMuEYbvU3VVYcIFCnc9KE93xfnD5s4
+	 XBbWUlktwWYxgsD+l53KZ6mtLJSvLAsYh03MAeq0zHVZBnVST8WmKc+2jqn7MToe9Q
+	 89DOd869+nc3A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3BF544EC3D;
-	Tue,  1 Dec 2026 07:28:08 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 7FA154EC31;
+	Tue,  1 Dec 2026 07:28:10 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Subject: [PATCH 0/2] accel/rocket: Fix file close and reset with a job on
- the NPU
-Date: Tue, 01 Dec 2026 07:28:07 +0000
-Message-Id: <20261201-rocket-fixes-v1-0-986c3e5ceb44@gmail.com>
+Date: Tue, 01 Dec 2026 07:28:10 +0000
+Subject: [PATCH] media: verisilicon: av1: Fix the reference scale register
+ order
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -85,57 +84,120 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QpAQBSE4VfRubZldyV5FblgDQ6F9iAl725x+
- TX9c5HAM4SK6CKPg4WXOUDHEbmhnnsoboPJJCbT2ibKL27Cpjo+IQo6tbmrjW0ACsnq8Q2hKKv
- fsjcj3PZ+0H0/8SgZT3AAAAA=
-X-Change-ID: 20261130-rocket-fixes-e1438ca23bee
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>, 
- Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, Midgy BALON <midgy971@gmail.com>, 
- Jiaxing Hu <gahing@gahingwoo.com>, dri-devel@lists.freedesktop.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+Message-Id: <20261201-av1-ref-scale-v1-1-f0a1002cd279@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwND3cQyQ92i1DTd4uTEnFRd4xQjE4M0A8Mks5QkJaCeAqBUZgXYvOh
+ YCL+4NCkrNbkEZIhSbS0A1dTkiHEAAAA=
+X-Change-ID: 20261201-av1-ref-scale-3d240f01b6db
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
  stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796110087; l=1043;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796110090; l=4067;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=kuGe1XJNYkf5gDcpzyypltnw9shopA6+bAoSOmJTovU=;
- b=8MT+ybocA8p9MZuiT+MCJAldZEnjjWTAEDDhjKfSwxyXz5L1Vk9+RCaQoCkoXSo2ccByxpM94
- IpCrRBh+TSDDMvwkeiwUsjcGLBHdfi9T2NZVvKLkQQNLaDX9oqF24Sx
+ bh=gYH37YK4hmZ7dxPt0CGlqkYLijUdBBmEV9HQxU5vQdQ=;
+ b=X8k8I7K221gjLFwyxZlO3KSXCVihLeA3aVs2xyaSShHc5FvNEyJ0l/K4uzjI/PYIvdH2LdYM6
+ Si2s4CdcAMgBz3Rmt39vIoppigeJuxv6bt+z4WTQxpLpRB4ROQEbXM3
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
  auth_id=1480
 X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
 Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Patch 2 is the same change as Midgy Balon's RK3568 RFC; see the patch.
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Tested on an Orange Pi 5 (RK3588), 7.3 with both patches, KASAN: 70
-SIGKILLs during inference, no job timeout (before: 12 in 10 kills); 10
-faulting jobs, no IOMMU stall timeout or warning (before: 75 and 10),
-also with the next-20261127 rockchip-iommu.c.
+The horizontal scale field is bits 16-31 and the vertical one bits 0-15.
+The driver wrote the width ratio into the vertical field and the height
+ratio into the horizontal one, so references whose width and height
+ratios differ were scaled with the wrong factors.
 
-Developed with Claude (Anthropic) as a coding assistant; I reviewed and
-tested it.
-
+Fixes: 727a400686a2 ("media: verisilicon: Add Rockchip AV1 decoder")
+Cc: stable@vger.kernel.org
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
-Arun Iyengar (2):
-      accel/rocket: Wait for in-flight jobs before releasing the file's BOs
-      accel/rocket: Reset the core before detaching its IOMMU
+Tested on RK3588 with five libaom streams whose references scale
+differently in x and y: bit-exact with libdav1d, wrong before.
 
- drivers/accel/rocket/rocket_drv.c | 28 ++++++++++++++++++++++++++--
- drivers/accel/rocket/rocket_drv.h |  2 ++
- drivers/accel/rocket/rocket_job.c | 24 ++++++++++++++++++------
- 3 files changed, 46 insertions(+), 8 deletions(-)
+Developed with Claude (Anthropic), which wrote the code and the commit
+message. I reviewed every change.
 ---
-base-commit: 9f333c38eac95cef6e1d54681b010c6531a7dcb2
-change-id: 20261130-rocket-fixes-e1438ca23bee
+ .../verisilicon/rockchip_vpu981_hw_av1_dec.c       | 28 +++++++++++-----------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
+
+diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+index f143df99cdb5..3dcbd8095938 100644
+--- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
++++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+@@ -86,44 +86,44 @@ rockchip_vpu981_av1_dec_set_ref(struct hantro_ctx *ctx, int ref, int idx,
+ 	case 0:
+ 		hantro_reg_write(vpu, &av1_ref0_height, height);
+ 		hantro_reg_write(vpu, &av1_ref0_width, width);
+-		hantro_reg_write(vpu, &av1_ref0_ver_scale, scale_width);
+-		hantro_reg_write(vpu, &av1_ref0_hor_scale, scale_height);
++		hantro_reg_write(vpu, &av1_ref0_hor_scale, scale_width);
++		hantro_reg_write(vpu, &av1_ref0_ver_scale, scale_height);
+ 		break;
+ 	case 1:
+ 		hantro_reg_write(vpu, &av1_ref1_height, height);
+ 		hantro_reg_write(vpu, &av1_ref1_width, width);
+-		hantro_reg_write(vpu, &av1_ref1_ver_scale, scale_width);
+-		hantro_reg_write(vpu, &av1_ref1_hor_scale, scale_height);
++		hantro_reg_write(vpu, &av1_ref1_hor_scale, scale_width);
++		hantro_reg_write(vpu, &av1_ref1_ver_scale, scale_height);
+ 		break;
+ 	case 2:
+ 		hantro_reg_write(vpu, &av1_ref2_height, height);
+ 		hantro_reg_write(vpu, &av1_ref2_width, width);
+-		hantro_reg_write(vpu, &av1_ref2_ver_scale, scale_width);
+-		hantro_reg_write(vpu, &av1_ref2_hor_scale, scale_height);
++		hantro_reg_write(vpu, &av1_ref2_hor_scale, scale_width);
++		hantro_reg_write(vpu, &av1_ref2_ver_scale, scale_height);
+ 		break;
+ 	case 3:
+ 		hantro_reg_write(vpu, &av1_ref3_height, height);
+ 		hantro_reg_write(vpu, &av1_ref3_width, width);
+-		hantro_reg_write(vpu, &av1_ref3_ver_scale, scale_width);
+-		hantro_reg_write(vpu, &av1_ref3_hor_scale, scale_height);
++		hantro_reg_write(vpu, &av1_ref3_hor_scale, scale_width);
++		hantro_reg_write(vpu, &av1_ref3_ver_scale, scale_height);
+ 		break;
+ 	case 4:
+ 		hantro_reg_write(vpu, &av1_ref4_height, height);
+ 		hantro_reg_write(vpu, &av1_ref4_width, width);
+-		hantro_reg_write(vpu, &av1_ref4_ver_scale, scale_width);
+-		hantro_reg_write(vpu, &av1_ref4_hor_scale, scale_height);
++		hantro_reg_write(vpu, &av1_ref4_hor_scale, scale_width);
++		hantro_reg_write(vpu, &av1_ref4_ver_scale, scale_height);
+ 		break;
+ 	case 5:
+ 		hantro_reg_write(vpu, &av1_ref5_height, height);
+ 		hantro_reg_write(vpu, &av1_ref5_width, width);
+-		hantro_reg_write(vpu, &av1_ref5_ver_scale, scale_width);
+-		hantro_reg_write(vpu, &av1_ref5_hor_scale, scale_height);
++		hantro_reg_write(vpu, &av1_ref5_hor_scale, scale_width);
++		hantro_reg_write(vpu, &av1_ref5_ver_scale, scale_height);
+ 		break;
+ 	case 6:
+ 		hantro_reg_write(vpu, &av1_ref6_height, height);
+ 		hantro_reg_write(vpu, &av1_ref6_width, width);
+-		hantro_reg_write(vpu, &av1_ref6_ver_scale, scale_width);
+-		hantro_reg_write(vpu, &av1_ref6_hor_scale, scale_height);
++		hantro_reg_write(vpu, &av1_ref6_hor_scale, scale_width);
++		hantro_reg_write(vpu, &av1_ref6_ver_scale, scale_height);
+ 		break;
+ 	default:
+ 		pr_warn("AV1 invalid reference frame index\n");
+
+---
+base-commit: 95c189b26efb07257888ccf9d873a5c366aafbc6
+change-id: 20261201-av1-ref-scale-3d240f01b6db
 
 Best regards,
 --  
