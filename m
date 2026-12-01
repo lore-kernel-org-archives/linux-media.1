@@ -1,95 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796159034;
-	b=RlwnPPsMRtTmN0ruz3ahx5PmAaYmVF/ZFTLsoyOoJrQEZiwTJuji0bP8HvOGE9nvJsAC
-	 RrNYnTKybNjwacoS25APUnSRTDz6ccPQT3aCjyvtB9KpYL3Ur7uNWPfnnjyawbQ7UkV8f
-	 nUWJMjFiVD/yQ1KlrAjr9n2FdJ0bzGdrA6SbLwbu3aI1K9RPaZlHjFkLWa/mt+zbU+gIO
-	 5PP9/WnjdC8DG74ixNzIEm515LSaKob9YKRRCi1lodun9YXgjY1yP/jvXJtDylyFQXOwd
-	 zm6rNyopAcWVV6WVxzNFDbMauUThusdR2BRy9O2moA3EJ1gSyZmnzS9sFXIZmLatOMw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796159034;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
-	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=+TbB6+2wFh1DP4EKHrFopYeANmGRktOpa5FU2hva2Qo=;
-	b=AlHPPRyLeAZvWP0q0f9Zzo2ktAijk2K5Jwe3DQfafDQgT64IunN1pyghAKjuQ+iAvgCY
-	 xZskQnffwiOeRu2AVXPFMKzgzxlBeP7hY/grWJKBZlJPa6geJadNNdH6/F2gYWPITJWIg
-	 dPAPHyfvE0rslpVMj+edIjxU4r14dV7cFPtP3OMLTTYuhB+BkJZKrrbeWdJivzpKNRz0K
-	 fCajqi+YOqSblhtOW4tU8jIRrJf0xqdBTcp5yJAwhIyH/OHeJwwJ0lz8OC+JsHq7CW+iR
-	 WEB1pPnAVYwIiI6BNHEOchZ8DtvCxTKiEptXGXkXVgQlbVIeKSEK2VjHHS1rVxABjkw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MZcWOJ3t;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796159416;
+	b=Ds63Ziy+Iko5LiYuJIraeVc/FUMp3poAzRSVXDzlOnLwYkCIo285aMNNxPBY6YThBQ+7
+	 Ob9uuQ2yCSI90xjz1Z4YN0ovIxw+g1Pg4zcGGYMLMwG5B7MYrECvO2yAtLrjyOueQrTqf
+	 6iq+YqdQbCUdj86gOGTA5eyALd/5RRMcghb87D3ZbV/UtT+hRKHJm6l24WEjqM6JoUJ8x
+	 53PPDk1QKS3OzouDCucesbieH34J+3CZf468GG6pv57gFSYL/RglR9HYVrstwb6S8MfT2
+	 wBllCHvHr/sFDPETn7/uQIlexbsgyertmfjdHdWvuyZO0HkUEN9hXSql4ZgajOZi9Ug==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796159416;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=rWpZ/1AOW7KYGABQP0+CaiNXf7Z0tN5u2xFLWgUcUmo=;
+	b=FTig9Nvfv1QmAmavQtmXEqNJYb7S5IEMmvPE/saEDSx/kDSU5yJnBuWl7xQmYWtlwrZl
+	 WAyLAEV2By9foJPob2MXkBVuCT5ryBlUC6bVyLN5O31zD2ouqFZEYP6ZOrDAPo+aFV1Mq
+	 DzIRvSNbFeA0qzErzFRwL6NC+AY3XqdX/2cZtTgbmhePpD3iFeFVdlo811bzVeudO7NDB
+	 U44rx9Pav8/spgL9bR7JHwQWQF099ZXqJFhtb7NXyYPw+9MTJxH1wVTYdNairEsyoM5ma
+	 Z9Memivy1EUJNcVR5BQas9/gVefrNAIeWzAz4DNmWB36E6h0ycmOt384hEVpvPGWJFQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UcdU+1rO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81E04606A31A;
-	Tue,  1 Dec 2026 21:03:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81E04606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03F4C606A334
+	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 21:10:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03F4C606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MZcWOJ3t
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UcdU+1rO
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so3075ad.1
+        for <linux-media@vger.kernel.org>; Tue, 01 Dec 2026 13:10:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796159415; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DsFkHdKNTY65lgdbjqwJeZlxPtCUf6fzAIFqspi3r3O8L373DToOStoUMeP0Vn+A44
+         FxU4Kd4EEZIAJsqDSNXQb8BTfxGSukzjbgMwaFxQ1xhA3kRy2vZFqUaP1dnDdaJ+75Xa
+         aGej26lKpdJc9piJDuwxwa6D3qksoaaS1p1kUlHOCFUh5fZAqQfNzitMR0sjza3vu7L3
+         SyWlhKKoJ4kMxmKhwvaBSocSlRMCXxPBNBhi4KmP0DgGXTqZ8PlhaZ6D9u6UVNkQTb/Y
+         VC/qzAeFgzsVitwbz5Ff6uL/knqzMqLpf2AMPuC16/on/VMaDzM+TxjcVRwjGOYCT+gL
+         xKZQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=rWpZ/1AOW7KYGABQP0+CaiNXf7Z0tN5u2xFLWgUcUmo=;
+        fh=b9xnAV/TL4uS1p6CA3GIab0RmD+0UZpk5QwUJXAJ0GA=;
+        b=bsdvcJD4L8eCuLVvlfwe8h/eSqww+i6p1AaAnR5DTJB9ywdqtWV3Y834C3w8Cn6wHH
+         i8eOX4ttsG/1tEiF+wiNoKptT7ITFbTorhp2o43o5lUIQ+mJ8bfHYst06qp90FwznV7I
+         xUC7gPbX7iufjL5vN0Hdl2Jrngze9rPBndJ+f2HXFpmOLnyNbhfFFOoKgS7xAYFZ+ES8
+         uRQaADOa7wLcXbEkBC+wmqoDDdoOntd2VhmOIX30OHQzHtdCsX6CFYiXbpN5EpZRSRwW
+         dq8PRkPnyNaG/RZyeDedXwcfuZIwW46helPtHGzFHV9IRV0OjTIoQxOFAM0jb93QeKHz
+         Lp3g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796159034; x=1827695034;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=+TbB6+2wFh1DP4EKHrFopYeANmGRktOpa5FU2hva2Qo=;
-  b=MZcWOJ3tMSC1n6x/oizMVqaB9vvVlvDtwIrC4hu7ZwFI6/Uf2QDo/KHK
-   pXlN1tMeUWnbUPfDeUnFvBLzdz6GEeXfAn4c8c3qPWk9MaFJkuEs8oeWV
-   HjxTfocqMZssX3KEfR64gpyoj36exnPQW2yfnebqZMzt91GrwAs3iKGFK
-   9W/Vzi7hyNi0Au7kyyKgaSE1UibSBdTnI4bWI0u+WsnU1Jbvwtj5DaIyR
-   5J9ipnfhP1KKPuwDhhx8g5rmZNwEx4yaYZlZSMtPWL5Nz+FcTi4gFsHjg
-   own/fgPanfEVXZnKM6pt28PLrQ5a8IhvrczXV499UIlXB2J2JzcKCLSvQ
-   w==;
-X-CSE-ConnectionGUID: kGfKp6ulRGKWn3hI7hX75g==
-X-CSE-MsgGUID: YChbktBTQGCGcftgOB6ySA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5025036"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="5025036"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 13:03:53 -0800
-X-CSE-ConnectionGUID: Sqv4U3VuRQazOvgQlW5J6Q==
-X-CSE-MsgGUID: 4E4aAjoBRfWk1h8HMV2Inw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13342978"
-Received: from carterle-desk.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.97])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 13:03:48 -0800
-Received: from kekkonen.localdomain (localhost [IPv6:::1])
-	by kekkonen.fi.intel.com (Postfix) with SMTP id 91701122C79;
-	Tue, 01 Dec 2026 23:03:45 +0200 (EET)
-Date: Tue, 1 Dec 2026 23:03:45 +0200
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
-To: "Nirujogi, Pratap" <pnirujog@amd.com>
-Cc: Seifelden Abdelmonem <saif.elden.hatim@gmail.com>,
-	Mario Limonciello <superm1@kernel.org>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Bin Du <bin.du@amd.com>, Nirujogi Pratap <pratap.nirujogi@amd.com>,
-	Benjamin Chan <benjamin.chan@amd.com>, King Li <King.Li@amd.com>,
-	Caspar Adriani <caspar.adriani@proton.me>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Arec Kao <arec.kao@intel.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
-	platform-driver-x86@vger.kernel.org, linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 2/3] platform/x86: amd_isp4: add the OV13B10
- (OMNI13B1) board configuration
-Message-ID: <aw82MeD7PGx1vsbi@kekkonen.localdomain>
-References: <20261103155313.114347-1-saif.elden.hatim@gmail.com>
- <20261103155313.114347-3-saif.elden.hatim@gmail.com>
- <avMH5glolytc9L86@kekkonen.localdomain>
- <886d2fe0-ac06-407f-b1db-f8d7857282c5@amd.com>
+        d=google.com; s=20260707; t=1796159415; x=1796764215; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rWpZ/1AOW7KYGABQP0+CaiNXf7Z0tN5u2xFLWgUcUmo=;
+        b=UcdU+1rOBICrqg3BtA+l+dMk0CJsZ00RyjRzDioi8HGFlpsi9Z5SdXX2N5F9scM6Rx
+         YP0kDzAm0/taGFncP5IYnNVlG/5LbKjB6PEuyiCpJG0vKPMU/xNZwypkK7sQ7vrEf9ir
+         4FogFgukpeDfVP3L052PBnK/GY8j0VGnBdv8RfOtm+VqxWRhswAQ7HLqU0AR37uIlRFV
+         3cowzOEpxxUz4xvBtr3eWfgvy4ZreSdQZjTDmQltFI58uIKcjZ0SSnGBlCaCezRlWIcy
+         MD3nABTzZ5VEjmWfPxbSOL1YsmADECHzsWDPKrvYt1FKjAAmoylKDBKe+AoU5KsMHRzx
+         Dj7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796159415; x=1796764215;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rWpZ/1AOW7KYGABQP0+CaiNXf7Z0tN5u2xFLWgUcUmo=;
+        b=VXnNy4UZBzdqmXSNOUKvoi6OsoOIKYiyfacm6Y6qOPiDxd+s463HMqzr5vJ4jkrtJ/
+         eXkFA+9elC4rbCqOwh9btnud3c2n3J1zSwOkNFh4n9/FcZWiGABP/DiOYiQ+BxuOgnbo
+         jNPXkL5e05CGW4Au12folBUUnbmpdPqDJJUoJQvZ+R+fpir6nD8/3rN7TQMQC/CwkyPT
+         9fEKbV1aIwebznFtCMEpDBbWZfQdm0qjFaPt4zd4gVNE32FDhxNUvSMlW8CSe+09an31
+         JF9hSXrpvazbWBRwhUAcLluN4c5OakJu3rIw3G+Q3o7m56Z89yWz/a0WlPsM1Ays16zY
+         zowQ==
+X-Gm-Message-State: APuU4Z+7g+V9LNkb1n/88Lr2wRh2wCtNuZjZgFljPykq+GAWaYFgxgeE
+	G8Jhw6cKH5Zll4yf11/CTGdfyLLwiP+GDydKBn9YW+IZ5oQz2zd0ppMnArA9d6LDOjoQO4aAPxQ
+	ZaVwAHrWwfuNCpOP05BXjANXqujvadpNtwnuj9LHClYYEcD8d3EUPLCg=
+X-Gm-Gg: AZFdTZeQrha13ZWXLpXNEob1gOYu0/JYdYxnC8oOLYTEo9FWHYXM9FYaPiDd1EjC9LI
+	G+xK7iGcW9tRtCvAWwnJhBzbfmJ+a2L762iGJL4G2hHMU8hrxByLgYTUo/56wHRGMWQNWtVc2Zm
+	jMXc1yfCgOPSF49KVwGeDPiMaW3OyYcEi1SI/mkNmI1PrnAqZFIe2qac3/j9N4rToO6Xw+OjJwH
+	3mC70nTGH7ai4BC3uOx2mszVo2c/i62jBhmOFvVZwyrdzAnmYTy50TprrkR8INQyPtT8KcRWKTg
+	ocFNCzTOWlJI0DXXG39/3q6BQbZDLkCiShGjN2g7RztQolpA5OL1AlOxPeqeTOUSGve6sul/pT5
+	JBm6kfp5wv9Cm6kPKQXKFldD12FpoS/NDty5+tEdJwH4Fy+ZuS/PBb37LIc7HeTFE7w==
+X-Received: by 2002:a17:902:8641:b0:2e6:d25:d874 with SMTP id
+ d9443c01a7336-2f1782eefaemr141375ad.10.1796159414576; Tue, 01 Dec 2026
+ 13:10:14 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -99,49 +103,180 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <886d2fe0-ac06-407f-b1db-f8d7857282c5@amd.com>
+References: <20261201192957.790894-1-briandaniels@google.com> <6b0f2dd7.af12d3bd.2ac852.b195@mx.google.com>
+In-Reply-To: <6b0f2dd7.af12d3bd.2ac852.b195@mx.google.com>
+From: Brian Daniels <briandaniels@google.com>
+Date: Tue, 1 Dec 2026 16:10:03 -0500
+X-Gm-Features: Aa3M54r_yh29xLnBKKYdy6aE0NXIs4lS8Yr1EpEtcCeuIa8lt05YoeHrtsyb8zU
+Message-ID: <CAD4i_GQ=m1vkLk3sar7B2PqjJ2utEtaUX6Z_WWg=T=m6kQAOKw@mail.gmail.com>
+Subject: Re: [v13,0/6] media: add virtio-media driver
+To: linux-media@vger.kernel.org
+Cc: Linux Media CI <media-ci@linuxtv.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Pratap,
+Note that the above warnings are expected (I get them locally too). I
+believe these are false positives.
 
-On Fri, Nov 20, 2026 at 03:54:26PM -0500, Nirujogi, Pratap wrote:
-> Hi Sakari,
-> 
-> On 11/10/2026 7:02 AM, Sakari Ailus wrote:
-> > Caution: This message originated from an External Source. Use proper caution when opening attachments, clicking links, or responding.
-> > 
-> > 
-> > Hi Seifelden,
-> > 
-> > Thanks for the set.
-> > 
-> > On Tue, Nov 03, 2026 at 06:53:12PM +0300, Seifelden Abdelmonem wrote:
-> > > +#define AMDISP_OV13B10_HID           "OMNI13B1"
-> > 
-> > Any idea who allocates these HIDs? Omnivision ACPI ID prefix is "OVTI" and
-> > "OMNI" is indeed unallocated. I presume these HIDs have been "allocated" by
-> > AMD? This is not the first time something like this happens but it would be
-> > good to avoid it from happening in the future.
-> > 
-> Apologies for the delayed response.
-> 
-> Thank you for bringing this up. You are correct that "OMNI" is not
-> registered with the UEFI Forum. The OMNI5C10 and OMNI13B1 IDs were created
-> by AMD. Since these IDs are already present on shipped platforms, they need
-> to continue to be recognized by the kernel to maintain compatibility with
-> those platforms.
 
-Agreed, hopefully "OMNI" will remain unallocated.
-
-> 
-> Going forward, we will use IDs registered with the UEFI Forum
-> (https://uefi.org/ACPI_ID_List?acpi_search) i.e. "OVTI" for OmniVision.
-
-Do bear in mind "OVTI" namespace is managed by Omnivision. Only Omnivision
-can allocate ACPI IDs in it. If you need to allocate one, then use "AMDI".
-
--- 
-Regards,
-
-Sakari Ailus
+On Tue, Dec 1, 2026 at 3:28=E2=80=AFPM Patchwork Integration
+<patchwork@media-ci.org> wrote:
+>
+> Dear Brian Daniels:
+>
+> Thanks for your patches! Unfortunately the Media CI robot detected some
+> issues:
+>
+> # Test doc:test-kernel-doc
+>
+> Ignoring drivers/staging/media/atomisp/pci/isp/kernels/xnr/xnr_3.0/ia_css=
+_xnr3_types.h
+> Ignoring drivers/staging/media/atomisp/pci/isp/kernels/ipu2_io_ls/yuv444_=
+io_ls/ia_css_yuv444_io_types.h
+> Ignoring drivers/staging/media/atomisp/pci/isp/kernels/ipu2_io_ls/yuv444_=
+io_ls/ia_css_yuv444_io.host.h
+> Ignoring drivers/staging/media/atomisp/pci/isp/kernels/ipu2_io_ls/yuv444_=
+io_ls/ia_css_yuv444_io_param.h
+> Ignoring drivers/staging/media/atomisp/pci/isp/kernels/ipu2_io_ls/common/=
+ia_css_common_io_param.h
+> Ignoring drivers/staging/media/atomisp/pci/isp/kernels/ipu2_io_ls/common/=
+ia_css_common_io_types.h
+> Ignoring drivers/staging/media/atomisp/pci/isp/kernels/tnr/tnr3/ia_css_tn=
+r3_types.h
+> Ignoring drivers/staging/media/atomisp/pci/isp/kernels/eed1_8/ia_css_eed1=
+_8_types.h
+> Ignoring drivers/staging/media/atomisp/pci/isp/kernels/conversion/convers=
+ion_1.0/ia_css_conversion_types.h
+> Ignoring drivers/staging/media/atomisp/pci/isp/kernels/hdr/ia_css_hdr_typ=
+es.h
+> Ignoring drivers/staging/media/atomisp/pci/css_2401_system/pixelgen_globa=
+l.h
+> Ignoring drivers/staging/media/atomisp/pci/css_2401_system/host/isys_irq_=
+private.h
+> Ignoring drivers/staging/media/atomisp/pci/css_2401_system/host/isys_stre=
+am2mmio_private.h
+> Ignoring drivers/staging/media/atomisp/pci/css_2401_system/host/pixelgen_=
+private.h
+> Ignoring drivers/staging/media/atomisp/pci/css_2401_system/host/csi_rx_pr=
+ivate.h
+> Ignoring drivers/staging/media/atomisp/pci/ia_css_prbs.h
+> Ignoring drivers/staging/media/atomisp/pci/ia_css_host_data.h
+> Ignoring drivers/staging/media/atomisp/pci/camera/util/interface/ia_css_u=
+til.h
+> Ignoring drivers/staging/media/atomisp/pci/runtime/isys/interface/ia_css_=
+isys.h
+> Ignoring drivers/staging/media/atomisp/pci/runtime/rmgr/interface/ia_css_=
+rmgr_vbuf.h
+> Ignoring drivers/staging/media/atomisp/pci/runtime/rmgr/interface/ia_css_=
+rmgr.h
+> Ignoring drivers/staging/media/atomisp/pci/runtime/tagger/interface/ia_cs=
+s_tagger_common.h
+> Ignoring drivers/staging/media/atomisp/pci/runtime/eventq/interface/ia_cs=
+s_eventq.h
+> Ignoring drivers/staging/media/atomisp/pci/runtime/debug/interface/ia_css=
+_debug_pipe.h
+> Ignoring drivers/staging/media/atomisp/pci/runtime/debug/interface/ia_css=
+_debug.h
+> Ignoring drivers/staging/media/atomisp/pci/runtime/isp_param/interface/ia=
+_css_isp_param_types.h
+> Ignoring drivers/staging/media/atomisp/pci/runtime/binary/interface/ia_cs=
+s_binary.h
+> Ignoring drivers/staging/media/atomisp/pci/runtime/pipeline/interface/ia_=
+css_pipeline.h
+> Ignoring drivers/staging/media/atomisp/pci/runtime/bufq/interface/ia_css_=
+bufq.h
+> Ignoring drivers/staging/media/atomisp/pci/base/circbuf/interface/ia_css_=
+circbuf_desc.h
+> Ignoring drivers/staging/media/atomisp/pci/base/circbuf/interface/ia_css_=
+circbuf_comm.h
+> Ignoring drivers/staging/media/atomisp/pci/base/circbuf/interface/ia_css_=
+circbuf.h
+> Ignoring drivers/staging/media/atomisp/pci/ia_css_frame_public.h
+> Ignoring drivers/staging/media/atomisp/pci/hive_isp_css_common/timed_ctrl=
+_global.h
+> Ignoring drivers/staging/media/atomisp/pci/ia_css_stream.h
+> Ignoring drivers/staging/media/atomisp/pci/ia_css_pipe_public.h
+> Warning: drivers/media/virtio/session.h:114 struct member '__dma_from_dev=
+ice_group_begin(' not described in 'virtio_media_session'
+> Warning: drivers/media/virtio/session.h:114 struct member '__dma_from_dev=
+ice_group_end(' not described in 'virtio_media_session'
+> Warning: drivers/media/virtio/session.h:114 struct member '__dma_from_dev=
+ice_group_begin(' not described in 'virtio_media_session'
+> Warning: drivers/media/virtio/session.h:114 struct member '__dma_from_dev=
+ice_group_end(' not described in 'virtio_media_session'
+> Warning: drivers/media/virtio/virtio_media.h:72 struct member '__dma_from=
+_device_group_begin(' not described in 'virtio_media'
+> Warning: drivers/media/virtio/virtio_media.h:72 struct member '__dma_from=
+_device_group_end(' not described in 'virtio_media'
+> Warning: drivers/media/virtio/virtio_media.h:72 struct member '__dma_from=
+_device_group_begin(' not described in 'virtio_media'
+> Warning: drivers/media/virtio/virtio_media.h:72 struct member '__dma_from=
+_device_group_end(' not described in 'virtio_media'
+>
+> # Test checkpatch:./0002-media-virtio-Add-V4L2-ioctl-forwarding-infrastru=
+ctur.patch checkpatch
+> WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
+> #51:
+> new file mode 100644
+>
+> CHECK: Macro argument 'payload_t' may be better as '(payload_t)' to avoid=
+ precedence issues
+> #751: FILE: drivers/media/virtio/virtio_media_ioctls.c:222:
+> +#define SIMPLE_WR_IOCTL(name, ioctl, payload_t)                       \
+> +static int virtio_media_##name(struct file *file, void *fh,   \
+> +       payload_t *payload)            \
+> +{                                                             \
+> +struct v4l2_fh *vfh =3D file_to_v4l2_fh(file);          \
+> +return virtio_media_send_wr_ioctl(vfh, ioctl, payload,\
+> +  sizeof(*payload),   \
+> +  sizeof(*payload));  \
+> +}
+>
+> CHECK: Macro argument 'payload_t' may be better as '(payload_t)' to avoid=
+ precedence issues
+> #760: FILE: drivers/media/virtio/virtio_media_ioctls.c:231:
+> +#define SIMPLE_R_IOCTL(name, ioctl, payload_t)                       \
+> +static int virtio_media_##name(struct file *file, void *fh,  \
+> +       payload_t *payload)           \
+> +{                                                            \
+> +struct v4l2_fh *vfh =3D file_to_v4l2_fh(file);         \
+> +return virtio_media_send_r_ioctl(vfh, ioctl, payload,\
+> + sizeof(*payload));  \
+> +}
+>
+> CHECK: Macro argument 'payload_t' may be better as '(payload_t)' to avoid=
+ precedence issues
+> #768: FILE: drivers/media/virtio/virtio_media_ioctls.c:239:
+> +#define SIMPLE_W_IOCTL(name, ioctl, payload_t)                       \
+> +static int virtio_media_##name(struct file *file, void *fh,  \
+> +       payload_t *payload)           \
+> +{                                                            \
+> +struct v4l2_fh *vfh =3D file_to_v4l2_fh(file);         \
+> +return virtio_media_send_w_ioctl(vfh, ioctl, payload,\
+> + sizeof(*payload));  \
+> +}
+>
+> total: 0 errors, 1 warnings, 3 checks, 1101 lines checked
+>
+>
+>
+> Please fix your series, and upload a new version. If you have a patchwork
+> account, do not forget to mark the current series as Superseded.
+>
+> For more details, check the full report at:
+> https://linux-media.pages.freedesktop.org/-/users/patchwork/-/jobs/117840=
+948/artifacts/report.htm .
+>
+>
+>
+> Best regards, and Happy Hacking!
+> Media CI robot on behalf of the linux-media community.
+>
+> ---
+> Check the latest rules for contributing your patches at:
+> https://docs.kernel.org/driver-api/media/maintainer-entry-profile.html
+>
+> If you believe that the CI is wrong, kindly open an issue at
+> https://gitlab.freedesktop.org/linux-media/media-ci/-/issues or reply-all
+> to this message.
+>
