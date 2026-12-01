@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796137351;
-	b=3VBrZbnqsNrSc1fKoPGyl1FpI98/9aw4aHU7iDN9R/s97jMZwbWdzhzcIm2zIZokflPE
-	 2JDa7H66m8l92Pap1bFDE0ufhyTNNt5mxm2AtistNkzTERQhS8sIOz9TIBHEmX+M2AHqz
-	 r5ThSFXr9vqYGRU8wmk1PeVmpMNO7NctWK4wOWP9acBUPr7xoEhomBt7o+PzTePv6/E0V
-	 LLwyeResY84av32qKdQ++8xwGFRMJGj56DeunsnAQ84m2pMZA56trMpDNprODMlRcEkTk
-	 STBLB2nPg+ycsKeEd6iyXCjTb27AJOC4FziCPTTh/u0/nMFwARk0cOTQ5MACHltoAUg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137351;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=LDN3q+g2db5nsQeAX54RyeenFS0QpTJ6ME5QS8mUzDM=;
-	b=hQgRT8rmve8W2vA/W3necJypQc17qkngypTba/1QctVmT6zDg+jRumFuRHY0oWK05iKi
-	 Z1KRgu5FXdwCRqClWswKzTdY7a3AxKa6KdZu+LTGTw/KJAPLHLNpX++ROwCrZ4lLOdac8
-	 Vc1VKJYMILdo06rTso9IxRJJWUTTSjTJ9WW1AnZaKIAiUn5Sn9tnj/KZ0PEuvUs8Hrrs2
-	 g9JA7FzFN9Un40Kk4UZJOrp2BnRI7VL4m3T7OprxGa8m1Q20gbvZiVANlziwFXsAQ+I4z
-	 SNwODIMrUHPpu//yHl7aVs99WcbqfzOqfqXMnJ4J8UysZySEaqSBEIOEASh6ZAjHLKw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=h62EuWi5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796137469;
+	b=1Jbd+MMZBvg4qgxrAMaP9cXq9WIupADfheYFc7M5pp49P8q0C6s4Mba0wLfDFREbnrpk
+	 XDCda5jRFe1lUDxsVTiPjxUQx2k1LVC0hfO/xtVtdkbbmMfeJ7365ySnCVtqlu0ITufZv
+	 feBBH5WYXhGNfQUEJuw/DfVJ3eaJyDTY/rWz4aSWao0MFaoNBXjN1x3cvYTQd1Oxt22d5
+	 FcffViQRw+vDBkfOHO3kOnBkTvGc5WTZQAryij1vjFCohCFwYul2FydG5UiAZsfcFHvn1
+	 a6eO2fbe7a8J1e60+LfPh/BNJKyL5qBKeMuqHcUamCiUOArtvIa2FMhe7o1EvSrSOmw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137469;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=a3CqGkvhrTzoknsvUlX+SjTfMEuvCzVdBQLv5zLKOuU=;
+	b=oEx3VHU6Z3FaDCMTKmhlGsLcYEL6LjCpzsdnSGtcfsR0ZRRxfhbAlmRzmSomGm4rH2oT
+	 92zBZ1GHLG/f6ivTkVv4aumTDiacBzWVGdEG2eU9IPO3DJqxvv5TbXLhEU9mtMPD0Jpe3
+	 lQ/doq1EJKmklp9P0cvtb55l+fONdzZBy2E+BrowkEdgkiIpoGztoHFJY8EibstTag1QF
+	 TPH3Ihw6dgmHzf4PtmxGDKhChPLEpEs08l5u72deVh+fl5DAdDyu0IM1i2NJPEmDu1keB
+	 lLPgaSl0LmjvlKMIBJo6p72cXdkTMUXfYcRMKrZq/geupO9FUJWbCiGNjHFwyjR52UQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=YQymqEAM;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9000E606A320;
-	Tue,  1 Dec 2026 15:02:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9000E606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E265606A31A
+	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 15:04:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E265606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=h62EuWi5
-ARC-Seal: i=1; a=rsa-sha256; t=1796137319; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=lm/chbWzPzsp/4wYyuwVzkc5nB2cAxO3KuGKfgvOR9nqjRbprOf4NDa6YFRJdbA1Gn3/9tI50j9/V4fniBrzUcPaYcezRMOC7RfFm53PKKWr9Z+lKEpCffakW95ELtpkfL0YtlS+lLxOpm3CLflWnNha8Cpys3h8p1xB9N7TJ5U=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796137319; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=LDN3q+g2db5nsQeAX54RyeenFS0QpTJ6ME5QS8mUzDM=; 
-	b=AnqI31l4Wee0GBBqnAJrCNSO11xt88PjMAn0qVGktlwrFDtlIc2xvZC/f/QwTtopXGPHtIlTNYbZNUReRmXE2P6kcye6v/ujGRI0PjND5IxFy8ayFcNjxnvEt9WNIJ0RoNy+SdE56ezShYFLloNIMxT7zi6Zsn58Y22aBNl/m1E=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=benjamin.gaignard@collabora.com;
-	dmarc=pass header.from=<benjamin.gaignard@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=h62EuWi5SOALjtcHNlCPqfEmYyybIjB6jJNYzmwVhhOCjNT3KNsyQn0w7YpEd/q4Yl8f9C5O9JlePXO71J6n7Hb9BavaEGmUmOnlVH2JG2z14+rD3yrRZ+kGQL9ifgwNQpD9FcUCMmrYo936HrXVRZ4X6rcAOV56GYhLM4KlXoA=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=LDN3q+g2db5nsQeAX54RyeenFS0QpTJ6ME5QS8mUzDM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796137315715389.57474457209366;
-	Tue, 1 Dec 2026 07:01:55 -0800 (PST)
-Message-ID: <11818069-341b-44df-8810-7c539c7e4c85@collabora.com>
-Date: Tue, 1 Dec 2026 16:01:51 +0100
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=YQymqEAM
+Received: from killaraus.ideasonboard.com (p773008-ipoe.ipoe.ocn.ne.jp [153.242.130.7])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id EC0151F8;
+	Tue,  1 Dec 2026 16:01:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796137307;
+	bh=wRzwFgbtWUC95PpzCtMsN9I8P0qiYxrQ39SIvLYtffc=;
+	h=Date:From:To:Cc:Subject:From;
+	b=YQymqEAMkMfCawqRAFK+/MnKFaVcaDljfvFIxCS9wn68r5xzwv8CeljFCMoLzKTKS
+	 6YBxZN2wxW/mk1XJALbHEPXKHy+S9Z4zZPQry3ylZfNOPG7UxAC6Rr9lAgKYAX2OKP
+	 KQUI/MqLW8vq1iQTq672ZmugbEQc2MPQjYN5CcB8=
+Date: Wed, 2 Dec 2026 00:04:20 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Hans Verkuil <hans@jjverkuil.nl>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, Alice Yuan <alice.yuan@nxp.com>,
+	Diederik de Haas <diederik@cknow-tech.com>,
+	Guoniu Zhou <guoniu.zhou@oss.nxp.com>,
+	Frank Li <Frank.li@oss.nxp.com>
+Subject: [GIT PULL FOR v7.5] Changes to NXP camera drivers
+Message-ID: <20261201150420.GA355730@killaraus.ideasonboard.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,116 +61,56 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: verisilicon: av1: Fix the reference scale register
- order
-To: aiyengar1990@gmail.com, Nicolas Dufresne
- <nicolas.dufresne@collabora.com>, Philipp Zabel <p.zabel@pengutronix.de>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Heiko Stuebner
- <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261201-av1-ref-scale-v1-1-f0a1002cd279@gmail.com>
-Content-Language: en-US
-From: Benjamin Gaignard <benjamin.gaignard@collabora.com>
-In-Reply-To: <20261201-av1-ref-scale-v1-1-f0a1002cd279@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 
+Hi Hans, Mauro,
 
-Le 01/12/2026 à 08:28, Arun Iyengar via B4 Relay a écrit :
-> From: Arun Iyengar <aiyengar1990@gmail.com>
->
-> The horizontal scale field is bits 16-31 and the vertical one bits 0-15.
-> The driver wrote the width ratio into the vertical field and the height
-> ratio into the horizontal one, so references whose width and height
-> ratios differ were scaled with the wrong factors.
->
-> Fixes: 727a400686a2 ("media: verisilicon: Add Rockchip AV1 decoder")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+The following changes since commit 52fec895d81d2b587f1b2c43e661509c1276096d:
 
-Reviewed-by: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+  media: tw68: guard empty active list and serialize stop_streaming (2026-12-01 14:28:16 +0100)
 
-> ---
-> Tested on RK3588 with five libaom streams whose references scale
-> differently in x and y: bit-exact with libdav1d, wrong before.
->
-> Developed with Claude (Anthropic), which wrote the code and the commit
-> message. I reviewed every change.
-> ---
->   .../verisilicon/rockchip_vpu981_hw_av1_dec.c       | 28 +++++++++++-----------
->   1 file changed, 14 insertions(+), 14 deletions(-)
->
-> diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-> index f143df99cdb5..3dcbd8095938 100644
-> --- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-> +++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-> @@ -86,44 +86,44 @@ rockchip_vpu981_av1_dec_set_ref(struct hantro_ctx *ctx, int ref, int idx,
->   	case 0:
->   		hantro_reg_write(vpu, &av1_ref0_height, height);
->   		hantro_reg_write(vpu, &av1_ref0_width, width);
-> -		hantro_reg_write(vpu, &av1_ref0_ver_scale, scale_width);
-> -		hantro_reg_write(vpu, &av1_ref0_hor_scale, scale_height);
-> +		hantro_reg_write(vpu, &av1_ref0_hor_scale, scale_width);
-> +		hantro_reg_write(vpu, &av1_ref0_ver_scale, scale_height);
->   		break;
->   	case 1:
->   		hantro_reg_write(vpu, &av1_ref1_height, height);
->   		hantro_reg_write(vpu, &av1_ref1_width, width);
-> -		hantro_reg_write(vpu, &av1_ref1_ver_scale, scale_width);
-> -		hantro_reg_write(vpu, &av1_ref1_hor_scale, scale_height);
-> +		hantro_reg_write(vpu, &av1_ref1_hor_scale, scale_width);
-> +		hantro_reg_write(vpu, &av1_ref1_ver_scale, scale_height);
->   		break;
->   	case 2:
->   		hantro_reg_write(vpu, &av1_ref2_height, height);
->   		hantro_reg_write(vpu, &av1_ref2_width, width);
-> -		hantro_reg_write(vpu, &av1_ref2_ver_scale, scale_width);
-> -		hantro_reg_write(vpu, &av1_ref2_hor_scale, scale_height);
-> +		hantro_reg_write(vpu, &av1_ref2_hor_scale, scale_width);
-> +		hantro_reg_write(vpu, &av1_ref2_ver_scale, scale_height);
->   		break;
->   	case 3:
->   		hantro_reg_write(vpu, &av1_ref3_height, height);
->   		hantro_reg_write(vpu, &av1_ref3_width, width);
-> -		hantro_reg_write(vpu, &av1_ref3_ver_scale, scale_width);
-> -		hantro_reg_write(vpu, &av1_ref3_hor_scale, scale_height);
-> +		hantro_reg_write(vpu, &av1_ref3_hor_scale, scale_width);
-> +		hantro_reg_write(vpu, &av1_ref3_ver_scale, scale_height);
->   		break;
->   	case 4:
->   		hantro_reg_write(vpu, &av1_ref4_height, height);
->   		hantro_reg_write(vpu, &av1_ref4_width, width);
-> -		hantro_reg_write(vpu, &av1_ref4_ver_scale, scale_width);
-> -		hantro_reg_write(vpu, &av1_ref4_hor_scale, scale_height);
-> +		hantro_reg_write(vpu, &av1_ref4_hor_scale, scale_width);
-> +		hantro_reg_write(vpu, &av1_ref4_ver_scale, scale_height);
->   		break;
->   	case 5:
->   		hantro_reg_write(vpu, &av1_ref5_height, height);
->   		hantro_reg_write(vpu, &av1_ref5_width, width);
-> -		hantro_reg_write(vpu, &av1_ref5_ver_scale, scale_width);
-> -		hantro_reg_write(vpu, &av1_ref5_hor_scale, scale_height);
-> +		hantro_reg_write(vpu, &av1_ref5_hor_scale, scale_width);
-> +		hantro_reg_write(vpu, &av1_ref5_ver_scale, scale_height);
->   		break;
->   	case 6:
->   		hantro_reg_write(vpu, &av1_ref6_height, height);
->   		hantro_reg_write(vpu, &av1_ref6_width, width);
-> -		hantro_reg_write(vpu, &av1_ref6_ver_scale, scale_width);
-> -		hantro_reg_write(vpu, &av1_ref6_hor_scale, scale_height);
-> +		hantro_reg_write(vpu, &av1_ref6_hor_scale, scale_width);
-> +		hantro_reg_write(vpu, &av1_ref6_ver_scale, scale_height);
->   		break;
->   	default:
->   		pr_warn("AV1 invalid reference frame index\n");
->
-> ---
-> base-commit: 95c189b26efb07257888ccf9d873a5c366aafbc6
-> change-id: 20261201-av1-ref-scale-3d240f01b6db
->
-> Best regards,
-> --
-> Arun Iyengar <aiyengar1990@gmail.com>
+are available in the Git repository at:
+
+  https://gitlab.freedesktop.org/linux-media/users/pinchartl.git tags/next-media-nxp-20261201
+
+for you to fetch changes up to 527c1572568b944f53defa0f59d9d8c64c9c6b18:
+
+  media: imx8-isi: Reuse mxc_isi_format_enum() in capture format enumeration (2026-12-01 23:59:20 +0900)
+
+----------------------------------------------------------------
+Changes to NXP camera drivers
+
+- imx-mipi-csis: Add support for non-standard YUYV format
+- imx8-isi: Minor leak fix and misc refactoring
+- rkisp1: Use modern PM macros
+
+----------------------------------------------------------------
+Alice Yuan (1):
+      media: imx-mipi-csis: add support for MEDIA_BUS_FMT_YUYV8_1X16
+
+Diederik de Haas (1):
+      media: rkisp1: Switch to modern PM_OPS
+
+Guoniu Zhou (4):
+      media: imx8-isi: Reorder mxc_imx95_data to follow mxc_imx93_data
+      media: imx8-isi: Extend output format mask to 7 bits
+      media: imx8-isi: Support mbus_code filtering in format enumeration
+      media: imx8-isi: Reuse mxc_isi_format_enum() in capture format enumeration
+
+Laurent Pinchart (1):
+      media: imx8-isi: Fix small memory leak at unbind time
+
+ drivers/media/platform/nxp/imx-mipi-csis.c         |  5 +++
+ .../media/platform/nxp/imx8-isi/imx8-isi-core.c    | 27 ++++++++--------
+ .../media/platform/nxp/imx8-isi/imx8-isi-core.h    |  2 +-
+ drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c |  2 +-
+ .../media/platform/nxp/imx8-isi/imx8-isi-regs.h    |  2 +-
+ .../media/platform/nxp/imx8-isi/imx8-isi-video.c   | 36 +++++-----------------
+ .../media/platform/rockchip/rkisp1/rkisp1-dev.c    | 11 +++----
+ 7 files changed, 35 insertions(+), 50 deletions(-)
+
+-- 
+Regards,
+
+Laurent Pinchart
