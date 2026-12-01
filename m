@@ -1,89 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796140900;
-	b=a90o2but5z7MyXKW14PI1aJQsebOOAQurzVqz1+Q8lM2y8F+ueIeih3REUiOHmvtcwQ4
-	 bQY9EohtykF4CezxZUxpnQVhKadN6Fft4G+VvefVC/9MJk0m4/wn60oQ2dxlorstlCVwF
-	 Mv4zLWonAe6ZhR81EGqm9hi/EWiDkfFbgOQ82N4OsGxRbT2mj61JhoX1bdyvoinSf0CWf
-	 zJarxnXAiHpNx0fcuXcNFGHGT7hc/++jeD10Qdo0bWHL9sw9UgOsvEujG/yOu6lviy8Vl
-	 QN61nOh9ufEMP9d1PndIout6mRI9mpGWvxsC4ibfAqMMQAMDJk0CnY9UH1ZYwmVzzdA==
+	t=1796140897;
+	b=wUH4FyHOmN7kP0nqDIJdHjN0L0ZE3jjGqOs7kJ0vYwvBYfoEwobiwCZv54Gd74q/vn8g
+	 3UNikyYNxxOgvWGIg2CQxEq0lgXZXseIA0B99LjwSo+SdchoLbPKSErotfc0+B4vYJkIM
+	 uhgq4JK5gguwwJZCLrNOb0bRnJcWxgtTKQAeUBAfzLUhCXtedR/g4LbdlMN0rNpYcPvpR
+	 XxpFWyc2PqCgat9T3L+AHlYXLhJ/lUcLvV20WruLmjH05RIIUcAXdHg+peOHWPMLFytV5
+	 5weJAFW2dl2Rn01Z7ZiS/7qCWZHz514Yxo+47hBIKAK/jkqPKfxmD3/Wi/bnZ/8lfAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796140900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796140897;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=pR9rDP5Xidr0UyM1eFf7/PdAGH8GtcAx4LVdRZgYG6M=;
-	b=LUxAUyyng+1xeLU4pL7blEZcCfERSTocuo3Zxr9y3HxCPtrhP5bdpBymvFXwgMhjCoVY
-	 /Z/oJzA030AY0ihHj74nC8dgAZ2D0qYOQMQk4NcVD4gBd1bfGMJrVkF5mT5cOHYmzMWXK
-	 3DSzaUYw1fbLQ+nds32M2oB/gtk0DpuXu3/lmZvwpEtM9410hznebRcH62kZNomWDRrQS
-	 G0JTQzgGNMWilj8uqKLvnIHKlvYwzijBDOTDN50Ps4guMRkEcp1+wHShG/IsRjOy6nb8W
-	 0nikS7YXv3OP1GDoEpRAZY5UvAxW+wUcnnyShYXihMSvexlpwe4HjNsynwiOAN5X3WA==
+	bh=vw9pCgtF+/WiT2FY+5kJvLbLmyaVzzvKtt4LnDJusIY=;
+	b=J4slGiFcl5aC/5LqMpparK/x9ANudVDkhfosO4swCSer2M/fDV51NUTwrTlhmJmqjDfB
+	 QJKx0W8/pu9Wn/6bMLJ94TGszic3Cpixr0ih8KIMfW+X0LO++p5IR7T+7XYsn4pyGovbT
+	 NMOM6mUkYNdMqcBhEGCd8fP6s2HlyJuyr5+Thu24l90fpwsjl5wo4CzWCI7UwFlQ+kzvK
+	 8oj73fEOjzP6T60TxXDilktREXNB7k9vCUh0H6ZWDa+w6ju12OlEdGVPVdKmT775r9nPD
+	 SJaUQlvqg55xJER2QKFld485bm5rVQRrQbnnDd1V5vn49wX0YeRwudu5UhcATcqc3pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fairphone.com;
 	spf=pass smtp.mailfrom=fairphone.com;
-	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b="qV/Ludj/";
-	arc=none smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=M+qfHQ5I;
+	arc=none smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31241606A688
-	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 16:01:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31241606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36502606A31A
+	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 16:01:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36502606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=qV/Ludj/
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b87a92c17eso16990615a12.3
-        for <linux-media@vger.kernel.org>; Tue, 01 Dec 2026 08:01:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=M+qfHQ5I
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6ba380cd8dbso16195297a12.3
+        for <linux-media@vger.kernel.org>; Tue, 01 Dec 2026 08:01:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=fairphone.com; s=fair; t=1796140897; x=1796745697; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pR9rDP5Xidr0UyM1eFf7/PdAGH8GtcAx4LVdRZgYG6M=;
-        b=qV/Ludj/n5tKlw1LghRhXwR6XrNaDbT+y8u482pwxBWFqbQBw3P0G6O0NnHYxhtHPo
-         m5puSvfcwdKpMyRrj7aJjQFHoCp95lSOYv9aI+w7kfIZWMczYqwuAXHS23H+OYQGLTpR
-         HNcfBEntIIJ6KNmvXnvvgA+TOkD2qrkhOsKYhwzXu8PQhFU+cDOjgicDGOEnS9dcZ9Fb
-         bYyna0/7+ZQptg9EdNGfkKtuWP5sKJtQJtnSzQ75fIpp0bjDtG5pTSADqLflDRMyQy8B
-         uiKv6hJUxOHZ6R25Z0UgIOF3vTjQkcUtfdMsHkOcE2NAHCkLZ0NIdupwjZpeps1OHOEK
-         dxvA==
+        d=fairphone.com; s=fair; t=1796140895; x=1796745695; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=vw9pCgtF+/WiT2FY+5kJvLbLmyaVzzvKtt4LnDJusIY=;
+        b=M+qfHQ5IUhTHUDE1Iiys2chP1jxkH7vkOfsK63daRCDB5gEYxB8orx+S65YsmGZXov
+         KMjaRhxnnkWDInvcE/+1NKupPuM+SE09MU0D4FGkIUse8TBlo24n2wL6zJta64nmtFgL
+         KP3M5UXQgLc7dT+bz3QPjaQ3ajvx6C6j9M+ogN3m8GsBA5jikGTaW1WAEyFWX4QZ9s/4
+         N0HNswA7bDAg5VkTC2HthSL1CyEPbtEe21Q6CT4VtwytEzCCvMY3AD2+HPTcOH9qfn3s
+         tPFSarwg56fQkCu3Ed8BBol/TfPJStyzCgk1HHNnIC8aflcvI20ctLouHLdtEbi8hViE
+         IFWA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796140898; x=1796745698;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pR9rDP5Xidr0UyM1eFf7/PdAGH8GtcAx4LVdRZgYG6M=;
-        b=WOjrlcnIB/+CmM1pfDums/AJwBb8ojk4ic6VSrnrjC8U36Q0SAqqKf6ZMyIfjuDoar
-         udiaG8FCr2ys7Qx9MgVNvLoNIJp7ZogfELfz1BU7Kw+3UrlIMlEz3wmxIdhLXYuqbbc+
-         7fx1WiFu7MVar/KB7Qj8PEFxapl8XpGIbEf63ysNhVQ/e1SA1rUIMgfTpeSStdF9GRp9
-         ig+3lohM3X+s0MNTkL/Erv7ymFAq9ykHe2NU8Pk7kRD8KqwkyK36yzFJw9ebTYu6KfOD
-         ubq4AkZgX86p5UkBU/SHMK501D7slZH4+VJ9PTud+gkPBIf1hA3Ft9VEcIcvQL/xTPpS
-         jG6g==
-X-Forwarded-Encrypted: i=1; AL+hErGC80zLHzE2DMAUIx1LTLBYkpgNruXnX8F+BrOdTokDoUAUIqIMkxNxxWFHF0vkFKJ8wQ11rhpqKlpVEQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8e8nQO/t8sjD1kFxLhS5j9VRuYVaSGMofqvhZV/LDwkRgZMffl
-	64IVOAPV1IyuNyR79mw5TUwGHIFWEcFuCZVjAd0n39wupQdIqbhGme9IUQ+Dg4SJlLs=
-X-Gm-Gg: AZFdTZfzScUa6RDYpyh6h3z7xDUqQ+tV+ghsM2AUmV5ROjXKpVIF6UKS09rABoHEP2x
-	Mb4szr8+r7rmV+EfdHHD6pX1nfRBRmvGvYqXWVHu+KFGjlby11crIXskPjvQ4Zgcbm3jRSqg2Uy
-	bsnOKVss5r1h39fZUrcbrdsNquhRXX2cJ7hR7hDtU8xigmivj1nFB4dTgIm+cTyiDX50j0dsZXy
-	nkQKIAxgr2E4KX/tA/q3UPh5UkofuutK2qqw/75K8MWAHnubltUEbOd83psAnBcgrdPEzBEh8hI
-	1wH0ktI/fWdzyQQebDNf8KC4Kgfl55qqU6RgUQhMmXwVpKVpLkf/p16lL80VJm5qavdtJJeU+AJ
-	mULbWlgo7+Cv3U8tqIeSYgJkJFtfiGofDgzXQ88V8TWGskMi6V6p42+zsG/n/X/w0WJLwV9krF/
-	KonbxVRoXmDFa2Wih4Qtnd79hDiekSIQthymhaVvOd+yzJGwOIl4BKOwLGojfzIG++yfinOUh0L
-	oTTEWRdM4YaW2ZJ8dujSYAqMoKbpKYUdSe4v1SOio3yO1dkAI/ofoKO6bfKYQ0RonJaCCql0F3U
-	uBXaCDU7RUueBAbQlr8vC22aEmhqrB6dI+ZZCfSGpPbRq4u5de+Ongba8GYJ7t/VvOl9
-X-Received: by 2002:a05:6402:4001:b0:6b7:a357:3761 with SMTP id 4fb4d7f45d1cf-6ba37ec0a9fmr27155826a12.31.1796140896558;
-        Tue, 01 Dec 2026 08:01:36 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796140895; x=1796745695;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=vw9pCgtF+/WiT2FY+5kJvLbLmyaVzzvKtt4LnDJusIY=;
+        b=rMMAxsR0M+2dGXCbUzJhe9ykCe1HbVNwXU63ccMOOGcnCm1Ojqg4uCRiqpl2Rs4uT4
+         8gbRyFzPx+tH4MjH/Rk6gqDKPWtwSCNk+hmC2yWM288lO4cCfSvbhuS5p9NoAHXvLExS
+         VPl5EmevW3YoZzir6WIxsNJQgVeKeHETWagMaugsJ+DsH1kQ+DWqZ2MCr/v03Rsvihoy
+         C0OyqW3bw+CzUqAooIHZWtRXzKxoYU76N9ulE5EDzhqiXmvrLu4hbNDCgYG3vFyS6zLJ
+         WAWm4NCObfR5MCd0YQnqOryujw0GyVy+FAt5Xq6I/c7R24Iii1cEFSfAbH1Wn4GgoG3J
+         a+Rw==
+X-Forwarded-Encrypted: i=1; AL+hErF/1qQ/VjXXrsafHPqdQQdOCGsfnZu+NLeSFw7Ll4s0Q3YQIknmP5B0O4kupdZ98ZpOaDt355RxYj8poQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+K1Pc1PFsMbAK51U72uW2cZB52UzqRLt0uGO5zpIwbkaF2HrcE
+	M9SVixETf9UW4zF+g7S5LukJKzX9Pl3SjDdTRe9Q8O1kg+KISy0c4qFsEB4WxnN3f9g=
+X-Gm-Gg: AZFdTZewdJz1h5z58TZ+CJZF91XTOaEwgZe6hS80SlxHwsJS9ltnjI34JEWY/VZXDoS
+	+n6RR0L5hP0PQGKyhXzZaR7h2o53UgPhLWnEBs9bVR1XQdo570RW+9PnkSRmaMugHdMxpuQwi04
+	ufQU0lNXEdj9LeiH6VbbXHgi3AjZd1A1q2s7Yt7x2xMeJlByCmQFd88yZsg+WSMtlsv5NXziYTA
+	ASSkkOwXB/O3nBhHcsBgYFYzTiLr9PqloP7YwROKTurtINl2ddHc76I2mAxXixqeLt1m140xoYs
+	5xGi80lnguLNkwkcmfbBwvElbBi9Ax6BPIVz+vJrZ89cXAHB+tep7ULBEMYncvJOdUn0x0G/Yo5
+	AHlSkVWMfUkh0Yf0NSzfOzmSYVgs81POYm4oFwAr3Y+3r8AzRC1mCcqi/J6Bs4mQ+lM7MyOXhWb
+	N9aD0uc3WyZ40nhN0N5Fi03+XhN9Nhuf3gMrU2R+Qm5Mtd/+GK6/iBgkneIlAcj6zUB4PXjmozL
+	5EsKU7/8MrowAZA0EMkGeQbpc7OLuDj3NsAt6Rj03YNWW7F64LbfRtNM1bwb6SOz6CLkZJrS/HI
+	LFxPqcINzdplj9EjplAtWmiyN5W5kYW4Jzkam4LqfIVAM+If9V51o5RBlNwDXc3Jgui7laAyGwd
+	kLyw1dxA=
+X-Received: by 2002:a05:6402:4447:b0:6b8:6f17:5a44 with SMTP id 4fb4d7f45d1cf-6ba37eadbefmr25548446a12.24.1796140895149;
+        Tue, 01 Dec 2026 08:01:35 -0800 (PST)
 Received: from [172.16.220.101] (144-178-202-138.static.ef-service.nl. [144.178.202.138])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba370e8ad0sm15395305a12.18.2026.12.01.08.01.36
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba370e8ad0sm15395305a12.18.2026.12.01.08.01.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:01:36 -0800 (PST)
+        Tue, 01 Dec 2026 08:01:34 -0800 (PST)
 From: Luca Weiss <luca.weiss@fairphone.com>
-Date: Tue, 01 Dec 2026 17:01:19 +0100
-Subject: [PATCH v2 2/2] arm64: dts: qcom: sm8650: Fix swapped CSI*PHY &
- CSI*PHYTIMER clocks
+Subject: [PATCH v2 0/2] Fix swapped CSI*PHY & CSI*PHYTIMER clocks for
+ SM8650 CAMSS
+Date: Tue, 01 Dec 2026 17:01:17 +0100
+Message-Id: <20261201-sm8650-camss-clocks-v2-0-aa78a823751b@fairphone.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -95,9 +96,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-sm8650-camss-clocks-v2-2-aa78a823751b@fairphone.com>
-References: <20261201-sm8650-camss-clocks-v2-0-aa78a823751b@fairphone.com>
-In-Reply-To: <20261201-sm8650-camss-clocks-v2-0-aa78a823751b@fairphone.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32Nyw6CMBBFf4XM2pq2PERX/odhMdRBRi0lHSQaw
+ r8LuHd5knPPnUAoMgmckgkijSwcugXsLgHXYncjxdeFwWpbGKuNEl8WuVYOvYhyz+AeonJCOtZ
+ IWY0NLMs+UsPvrXqpfiyv+k5uWFOr0bIMIX6229Gs3v+H0SijbKp1pssUy0NxbpBj34aO9i54q
+ OZ5/gI5hbB/zAAAAA==
+X-Change-ID: 20261201-sm8650-camss-clocks-5eae9bae4baf
 To: Bryan O'Donoghue <bod@kernel.org>, 
  Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
  Loic Poulain <loic.poulain@oss.qualcomm.com>, 
@@ -111,59 +114,36 @@ Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org,
  devicetree@vger.kernel.org, Luca Weiss <luca.weiss@fairphone.com>, 
  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796140894; l=1843;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796140894; l=882;
  i=luca.weiss@fairphone.com; s=20250611; h=from:subject:message-id;
- bh=tSbYgEYxZBWeMO6AZMBEY4sZuSvK4h3xuBWp25b21lU=;
- b=P3JwKl1c4dDPAS3CqDw5xN9706uTdlbpPR5nNL35lT0Dc2fltaO45Zmx+AQMJ9Ao+qQ54Miq7
- LAEn8j37KEgB8YI0JRCoNBm6DPaN+EjefeRe/qoGULgZnxEwVCeXM7O
+ bh=SA2/goEtNIDYA0HQl9EWul/Q8KQoKvtQzsgrTI5XXdw=;
+ b=ArPCfxdZlx+P33fWy9BVB+7aTOh6r8J05scg3Lqh4HDOI+OuMoxR0EFaq8x919JjUvJWLtf01
+ 3+UBowljOegCzy+t8quRUe5QYEjYQGJz18KuOvcowz5S4xEoSiNi+Fn
 X-Developer-Key: i=luca.weiss@fairphone.com; a=ed25519;
  pk=O1aw+AAust5lEmgrNJ1Bs7PTY0fEsJm+mdkjExA69q8=
 
-While CSI PHY 0 uses CSIPHY0_CLK for "csiphy0" and CSI0PHYTIMER_CLK for
-"csiphy0_timer", the CSI PHYs 1-5 have those swapped around.
+Just a small fix in the dt-bindings example and sm8650.dtsi
 
-Fix this situation by swapping the clocks around to match.
-
-Found by manual code review. Since in the current camss driver both
-clocks get the same rate set, I don't expect any changes in behavior.
-
-Fixes: e8560ac937d9 ("arm64: dts: qcom: sm8650: Add CAMSS device tree node")
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
 Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
 ---
-Not tested on a device.
+Changes in v2:
+- Add patch to also fix up dt-bindings example (Vladimir)
+- Pick up tags
+- Link to v1: https://patch.msgid.link/20261201-sm8650-camss-clocks-v1-1-23004083a876@fairphone.com
+
 ---
- arch/arm64/boot/dts/qcom/sm8650.dtsi | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Luca Weiss (2):
+      dt-bindings: media: qcom,sm8650-camss: Fix swapped clocks in example
+      arm64: dts: qcom: sm8650: Fix swapped CSI*PHY & CSI*PHYTIMER clocks
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8650.dtsi b/arch/arm64/boot/dts/qcom/sm8650.dtsi
-index 86fbb0fd6472..bb771c95c3bc 100644
---- a/arch/arm64/boot/dts/qcom/sm8650.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm8650.dtsi
-@@ -5492,16 +5492,16 @@ camss: isp@acb6000 {
- 				 <&camcc CAM_CC_CSID_CLK>,
- 				 <&camcc CAM_CC_CSIPHY0_CLK>,
- 				 <&camcc CAM_CC_CSI0PHYTIMER_CLK>,
--				 <&camcc CAM_CC_CSI1PHYTIMER_CLK>,
- 				 <&camcc CAM_CC_CSIPHY1_CLK>,
--				 <&camcc CAM_CC_CSI2PHYTIMER_CLK>,
-+				 <&camcc CAM_CC_CSI1PHYTIMER_CLK>,
- 				 <&camcc CAM_CC_CSIPHY2_CLK>,
--				 <&camcc CAM_CC_CSI3PHYTIMER_CLK>,
-+				 <&camcc CAM_CC_CSI2PHYTIMER_CLK>,
- 				 <&camcc CAM_CC_CSIPHY3_CLK>,
--				 <&camcc CAM_CC_CSI4PHYTIMER_CLK>,
-+				 <&camcc CAM_CC_CSI3PHYTIMER_CLK>,
- 				 <&camcc CAM_CC_CSIPHY4_CLK>,
--				 <&camcc CAM_CC_CSI5PHYTIMER_CLK>,
-+				 <&camcc CAM_CC_CSI4PHYTIMER_CLK>,
- 				 <&camcc CAM_CC_CSIPHY5_CLK>,
-+				 <&camcc CAM_CC_CSI5PHYTIMER_CLK>,
- 				 <&camcc CAM_CC_CSID_CSIPHY_RX_CLK>,
- 				 <&gcc GCC_CAMERA_HF_AXI_CLK>,
- 				 <&camcc CAM_CC_QDSS_DEBUG_XO_CLK>,
+ Documentation/devicetree/bindings/media/qcom,sm8650-camss.yaml | 10 +++++-----
+ arch/arm64/boot/dts/qcom/sm8650.dtsi                           | 10 +++++-----
+ 2 files changed, 10 insertions(+), 10 deletions(-)
+---
+base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+change-id: 20261201-sm8650-camss-clocks-5eae9bae4baf
 
--- 
-2.56.1
+Best regards,
+--  
+Luca Weiss <luca.weiss@fairphone.com>
 
