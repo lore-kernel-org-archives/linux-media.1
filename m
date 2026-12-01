@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145396;
-	b=q5JKBx2I5AtKLINgVIOQ7wrUeARNDmx9CE8Gx8jKWyYHJdp1PRgvz+piiSQyLiTODG28
-	 nQvAICeN5a/wuUGDjdXMUQ48wAHGH+P1pelJilsq3/q69lQeKQyxINiyDI4ECXB9JZXVE
-	 7dKBAZLMrUlCmK3DAi5VDlOPxG1S2R2KcxH5nabx4/h0keU+nnyEGgE2hEhMxpmO6+2zb
-	 h1ixoTsjDK5FUJa/TFv35HIZfmruYHz8jaOCiHxZukEDoaczwgda8F7ekKJ5gmmHEEf5D
-	 bFv8UKRHDmszf3J7z4jQo2lPKkKWjEqKX9NkGxT0CvHRwLkc1SHgZkOtDWlHUYXrRgw==
+	t=1796145403;
+	b=d0jzJ+moua/mIRrnSyPB4QdVTAvy0M8JL4g8rLPVcqk5KRCB2P9U7Us6H3Jrb6kX8wWf
+	 MKwJ01bbd24F31lD6ZmLaH4HIaHJs8vReu0LsMpR9S0op6n3+Zp06DuYQ3hFxv0yrdZD9
+	 CNJ2jEIKYrkB/tXoNPoGU4ScxCBXyys3lHS36J74F1kF7VZ52Lt0LTcp0pbFKxCKQkXdm
+	 5E9V5p6j5AoP9Sv46oaPcU2y7BKq1h8tE8BJtLl/fkfef5ZcSKIsNOohxH4GsP4h7oXZQ
+	 HXKSFeNd+2gnOAMRQMX9lfezZQrZhPTrhUnjOe5rjwlLdZvya5vw3o2oPMTf/fyIaqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145396;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145403;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
-	 Cc:X-Mailer;
-	bh=eSeICIpg2BL8dRciZJev7wQhaHNo8MKicVB0P6zMCVY=;
-	b=c0Dce6MjXFVvMUlM2+lBzm4PyVG6iXE5+u4JNTvtFqaxQRR3SDoOGsBYZcgJoReqHJVP
-	 w/CUk6iAzOmMKKzl59gVC5cUk2WDx6FbHnCa/x6016o9xQEnipIszO58xWupEadW0J68e
-	 AoEWP9guiyyflEX01/dA6gltdRE54EBiwEWooT7gCGQ3Hg4YZWFNOPAh15Ik+gy0/4Y6l
-	 2+XI44uo6/UvIvgsaum2+oSzRdQVsAiiYXzbBJKP7EWgUSWfKEune5wO6tbyTZuZjEQj9
-	 j3Wyo6n7LJQYJmf1KX/v3jiRD83btnyn7uqwXFhoPIUzsyUxmRtI233TMT+7F3mmYTQ==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=QKRZb0CtS3VfuBUFxFCSPqiUG41AsnZBOUI7vZVpe90=;
+	b=Q72vN0BQzRmWjPpa9LHJCULsVTReX0Ahdbp9uKPdLJGg3OuOXVyZnCODe/6xrPw4Iy+k
+	 DdDJhFrE6ye67AlYX8TghRP7MgUsjof41SQvMu0OS0xiI1fkViFI1n2IqURNbvYvnqaWH
+	 MEgyGg4/nv+FXofNPtKrfPRlogef/nkEHYrbvJRJsU11AU5jznBVC+ojWyIXZekI8QJXp
+	 AkORkpxvl2oDDf/M90MDYpqK69moZouFgX3MmBX8dW8GeAQsaHEViYiMAXEkV+7fWrLw1
+	 yVgvrtR9KQS9X1QPe/XfvhfKGJQLVqVRe28t1RVxSiKe/7/ssf34USPCsp/4n+Ql9GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="j/Kd5XJP";
-	arc=none smtp.remote-ip=95.215.58.49
-Received: from mta1.migadu.com (out-49.mta1.migadu.com [95.215.58.49])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tegyKK7e;
+	arc=none smtp.remote-ip=91.218.175.219
+Received: from mta0.migadu.com (out-219.mta0.migadu.com [91.218.175.219])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C115B606A335
-	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 17:16:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C115B606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D99BF606A320
+	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 17:16:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D99BF606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=j/Kd5XJP
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tegyKK7e
 X-Envelope-To: linux-media@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=+DI+JNkd4/VZKMQrOb89NaEw0OBjyKfbKLkPzFFhco0=;
+DKIM-Signature: a=rsa-sha256; bh=UpvmOX6EFKlzxamPB54cGsg3Jd81xo4cgjAtG2ND8Ss=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796145392; v=1; x=1796750192;
- b=j/Kd5XJPIFUs7HkS/UEynatVrnuqLOx+5dTP1aX9+105HaMj4O7BOlgk3jfVXlBHS5m3b036
- wo0HkbAhyaR8qYByasHKluH51qm81UZuYRyek13Vre8pB9g66COSNElSXsSwpoohtCZisthk/oi
- qQDS3lHNyW3YOsPft0naOl0M=
+ t=1796145400; v=1; x=1796750200;
+ b=tegyKK7en+yqyouwUkTCFfhQr+faqXr5jG4kAhHkwIyZDSx63xQYB9d25h9qF3U/fq5Z5jgO
+ hGL92cGRAR3Y3+ZJbXGonXjV2g+2463jz3zWRnKbB2LBN5AhAH7GlbpJFiR+LRUeySMK2ZBXxjY
+ MbcZD404+aQC8oA5csj6Z3Mc=
 X-Envelope-To: linux-media@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 219b377793ebaf82;
-	Tue, 01 Dec 2026 17:16:32 +0000
-X-Mizu-Trace-ID: 219b377793ebaf82
+Received: by smtp.migadu.com with ESMTPS id 4cf38a889e8eb841;
+	Tue, 01 Dec 2026 17:16:40 +0000
+X-Mizu-Trace-ID: 4cf38a889e8eb841
 X-Migadu-Flow: FLOW_OUT
 From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Subject: [PATCH v3 0/3] udmabuf: speed up mmap() of huge page backed
- buffers
-Date: Tue, 01 Dec 2026 12:16:19 -0500
-Message-Id: <20261201-feat-udmabuf-huge-pfnmap-v3-0-144cc7a48f09@linux.dev>
+Date: Tue, 01 Dec 2026 12:16:20 -0500
+Subject: [PATCH v3 1/3] dma-buf: align large mappings to PMD boundaries
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -63,10 +61,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAOMAD2sC/33OQQ6DIBAF0KsY1qWBwSrtqvdoukAYKkmrBoTYG
- O9eNGnipl3+yfw3M5OA3mEgl2ImHpMLru9yEIeC6FZ1D6TO5EyAQcU5cGpRjTSal2qipW3MC4P
- tXmqgAk4SajCsrpHk+uDRummjb/ecWxfG3r+3S4mv0y8Kv9HEKaNGN0pKeS6ZhuvTdXE6GkxkR
- RPsIfEHggzlF0srGbdaVHtoWZYPmdYQpwkBAAA=
+Message-Id: <20261201-feat-udmabuf-huge-pfnmap-v3-1-144cc7a48f09@linux.dev>
+References: <20261201-feat-udmabuf-huge-pfnmap-v3-0-144cc7a48f09@linux.dev>
+In-Reply-To: <20261201-feat-udmabuf-huge-pfnmap-v3-0-144cc7a48f09@linux.dev>
 To: Sumit Semwal <sumit.semwal@linaro.org>, 
  =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
  Philipp Stanner <phasta@kernel.org>, Gerd Hoffmann <kraxel@redhat.com>, 
@@ -79,65 +76,39 @@ Cc: =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Natalie Vock <nat@pixelcluster.dev>
 X-Mailer: b4 0.13.0
 
-QEMU and crosvm export virtio-gpu blob resources from guest memory as
-udmabufs, which the host renderer and display mmap(). The guest memory is
-often backed by 2 MiB huge pages, yet udmabuf maps it 4 KiB at a time:
-mapping and touching a 4 GiB buffer inserts a million PTEs and takes over
-200 ms.
+A dma-buf exporter whose buffer is backed by physically contiguous memory
+can map it with PMDs from a ->huge_fault() handler, which only works where
+the user address and the buffer offset are aligned alike to PMD_SIZE.
 
-Patch 1 has mmap() of a dma-buf align large mappings to PMD boundaries,
-which any exporter mapping contiguous memory with PMDs needs, such as the
-proposed VFIO dma-buf mmap() [1]. Patch 2 maps the huge page backed
-ranges of a udmabuf with PMDs, which cuts the time to map and touch it
-by 93% for hugetlb and shmem THP backed buffers and adds under 1 ms
-per GiB for 4 KiB backed ones. It depends on Lorenzo's series in mm/core
-[2]. Patch 3 adds selftests.
+dma_buf_fops has no ->get_unmapped_area(), so mmap() places a dma-buf at
+whatever page aligned address the default allocator returns. A 4 GiB
+udmabuf, for one, lands 616 KiB past a 2 MiB boundary, and then none of
+its PMD-sized ranges can be mapped with a PMD.
 
-[1] https://lore.kernel.org/r/20260527102319.100128-1-mattev@meta.com
-[2] https://lore.kernel.org/r/20261117-huge-pfnmap-fault-races-v2-0-276007e73bcb@kernel.org
+Use thp_get_unmapped_area(), as filesystems that support huge mappings
+do. It aligns a mapping that covers at least one whole PMD to the buffer
+offset and leaves smaller mappings where they would be placed anyway.
 
 Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+Reviewed-by: Christian König <christian.koenig@amd.com>
+Reviewed-by: T.J. Mercier <tjmercier@google.com>
 ---
-V2 -> V3:
-- 1/3: Add Reviewed-by (T.J. Mercier).
-- 2/3: Pre-fault only the PMD-sized range of the fault in all cases and
-  drop the THP check before it (T.J. Mercier).
-- 2/3: Say in the commit message that it depends on Lorenzo's series and
-  that 4 KiB backed buffers now take a fault per PMD-sized range, with
-  numbers for them under PR_SET_THP_DISABLE (T.J. Mercier).
-- 2/3: Comment that the THP sysfs settings don't apply to the mapping
-  (T.J. Mercier).
-- 3/3: Size the buffer from hpage_pmd_size and Hugepagesize, use 8 huge
-  pages, and test a buffer at a one page offset and a fault next to a
-  PMD after THP was disabled (T.J. Mercier).
+ drivers/dma-buf/dma-buf.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-V1 -> V2:
-- 1/3: Add Reviewed-by (Christian König).
-- 2/3: Pre-fault only the faulting PMD range when the VMA can't have
-  PMDs, so that disabling THP after a PMD was mapped no longer has
-  vmf_insert_pfn() walk into that PMD (Sashiko review).
-- 3/3: Give each huge page its own data pattern, skip the alignment
-  check for 32-bit tasks and read the inherited mapping in the forked
-  child (Sashiko review).
+diff --git a/drivers/dma-buf/dma-buf.c b/drivers/dma-buf/dma-buf.c
+index c81c0e2ed4f87..2db3059824c71 100644
+--- a/drivers/dma-buf/dma-buf.c
++++ b/drivers/dma-buf/dma-buf.c
+@@ -608,6 +608,7 @@ static void dma_buf_show_fdinfo(struct seq_file *m, struct file *file)
+ static const struct file_operations dma_buf_fops = {
+ 	.release	= dma_buf_file_release,
+ 	.mmap		= dma_buf_mmap_internal,
++	.get_unmapped_area = thp_get_unmapped_area,
+ 	.llseek		= dma_buf_llseek,
+ 	.poll		= dma_buf_poll,
+ 	.unlocked_ioctl	= dma_buf_ioctl,
 
-v2: https://lore.kernel.org/r/20261123-feat-udmabuf-huge-pfnmap-v2-0-3254f801fc36@linux.dev
-v1: https://lore.kernel.org/r/20261122-feat-udmabuf-huge-pfnmap-v1-0-dcba888940c2@linux.dev
-
----
-Qiliang Yuan (3):
-      dma-buf: align large mappings to PMD boundaries
-      udmabuf: map huge page backed ranges with PMDs
-      selftests/udmabuf: test mapping a huge page backed udmabuf
-
- drivers/dma-buf/dma-buf.c                         |   1 +
- drivers/dma-buf/udmabuf.c                         |  73 ++++++++-
- tools/testing/selftests/drivers/dma-buf/udmabuf.c | 171 +++++++++++++++++++++-
- 3 files changed, 239 insertions(+), 6 deletions(-)
----
-base-commit: 28f286b0dfa9610d4ee2447415e964e8bc603056
-change-id: 20261121-feat-udmabuf-huge-pfnmap-3258272d077e
-
-Best regards,
 -- 
-Qiliang Yuan <qiliang.yuan@linux.dev>
+2.43.0
 
