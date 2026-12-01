@@ -1,98 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796129572;
-	b=V41xuJ0mNOgiyR68Z+UC8lnE5l5Ag5JFqGrI++g6AXtccjiXL6TBIYMZvEfRH3HezF/U
-	 e/V0zGXPwF6RgskzQgQXXzvNiv3rwAcdB0c1GpbAxZ3j32LBLO6MxmPco78+BmOV21ckD
-	 4phgqS7fFMEpVaI+IIIYysd4S44+syt5gyDCPsXTRwjJnSG/F6EECgW7x+lYdDqCVJ0oU
-	 NmP8t8uL6oAxkxKyQOeB57w0jVfw7CLqupSFxwCDuyvAcqzQUi/lNwReKqXpx1Hpi00ba
-	 PsmX3KosLcM9Rg8D8PfmiC3r2piiR2668eQs9hp4wdqPkj6rB3wJS7nVXtjmKI2GpcQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129572;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=y2ERGzG9F9l3zQTsVtC6dMIOge6kipj8aEFGmlLR86Y=;
-	b=qwL07OOxB0XF/BDOMbWwIVjZuUOXQQcvwkPA1gdjh5F+4qHyh9Jj5UOIWFoXZ3eWU/bZ
-	 svndzQm02FzilhMAOGk17kOFvPn3gZ6ier63UH8D25Ojs3LeVDm1M2H8QHvjMrZB5JTmL
-	 SMEL7Pzc/hjwWdMx/3ix4MWB0UUSMBL6QpH/auy6c/FOTWNd46BI68IibxvNpb2DIHT9B
-	 050SabxAZtrH4exohgcG1w/4te7o4xgS8d7nRJ4RWTS0rTxdrDyi0RCUkROIxyvyfuKdk
-	 tVRbU0uQtRhOz9wYit6dLqpJNrrxzK4x9BhXaWU1yOv82Qq4hvfa2/Z6Q4aA2fPRUdw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VFBffdEz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796129627;
+	b=eE3dwfal1rCUQZ7f0DdiDRxHF/bTorVKylzhX7S6VhK8AlULf7oI7AjgjQZ9hcc0DRGj
+	 Ua3JGCKK6Cd8DYy4kiEStv7qCY+kLomYwb+/jSrm0dlPiHlDLwK4Pft54jiD6viFZj32U
+	 NTov2mmA0KuKkvHi00lnUtwxFZkg5hoD6h5luLrbU/ARbASE0wYmU392tEb64mYa0HZZ5
+	 sg0hRBtbW0CZjTP2JeSaoyZxyLfoIUOUoqGDrWfzuKqaVvy7A/Pc7gLdKLhYzK8yxaJqL
+	 dTGPX7/Shj8X92Dq8Oh15aoCrNl0f3mducqA4ZH/vR1UiVwJhrR3Lz9IGOJUOkoXICA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129627;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Ifa/x6HjY7VSDJLiRIi4Vnq79fhLKXJdRHRhLmjYna8=;
+	b=UXKVGJro+GPCjo51WJYH8oxLr0hD/2y1JtzOGRbUEO13KF74rgPN6y862gp3LZvIR4iU
+	 wWiJVt1lEgUlSTiTdSrG1225R3oIn8b2UG2BlY8vyMpWP+7wdc7/LPIGA960XIggj8Plk
+	 b779PqRXeyE7loLeUAoB+RgUtTvb+FdvqYd6IrsE40iH4oeCyQNl+NMpiHxFIm/NWEnIg
+	 O4oa0UhablZOARFOmCJ8dOSWwcEM4R0pYNlyyfGWG9lv9uuHxc/S36oiGUXJO0XFHm+tA
+	 Z39K9bG05HRQnhdhjwxIefnHsHJ28YjS0i4OZehlg+qG6k+hHG2qZRxl+911P3y8Fdw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="b/1HVhFH";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C992606A681
-	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 12:52:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C992606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C93EA606A31A;
+	Tue,  1 Dec 2026 12:53:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VFBffdEz
-Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-5495d549924so122930581cf.1
-        for <linux-media@vger.kernel.org>; Tue, 01 Dec 2026 04:52:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796129571; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cafwS8j+tYXGGzhDS1lF6I1ez0LH1koSCGguMy7BQsnoM8eKG6sPwnfOmkQlzxC9Ye
-         AzAR9Na+TABJLbe0mkmNKqP/tK0Tq6bgH0uxbhJ7DjMArFWzq5pZwLZ7/E2A+lM0bw/T
-         zsb1frRuHzv6z3NyeV3b3Nk+LAOPUAurE67xxA7dPX7BOWqPaNoTDNH5JguU3n2BT9wF
-         JT/BN1wpiy7l7httyfsxXn/YLOj/zlOC3X3UXjq7uWYQfJyzfxEKCx6FZSdA58RPy3oV
-         HLHvQGUFRCWvt6DzLjNOd8omdqZGEOBc1InkP8QX4klS4YBYY9suRPDvw60Ba5EOx9Og
-         IDaw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=y2ERGzG9F9l3zQTsVtC6dMIOge6kipj8aEFGmlLR86Y=;
-        fh=WNnpakOhH4VMFPJwd/Hql7lPK28ookjacYLBsT0kZkw=;
-        b=GtUzDImw3caXlMOYesA6t+s0ScGDVAYyMnrwJh9TJyfKghUkmvGQK6NE7yiUySya2L
-         uZLXzBfpNbcoBy6cKFfUzwx1qJxxJY7OYQHhT3G1bHrl+1QUISkBci/GwzCDRz7DxEOd
-         +Oh/taiD7j3aOkqreqjWSOYAICFlCuSR/NMTFqPFI7DlDuPePKLcEllh6SuXTshooa9s
-         Bs8VGxdgfS+lp58KzASHzcHbaLVombsBzO150oj0WghTrR7rN6PA1ySFrReXMV9ffPxw
-         6+10bFO3us3RF0CfPH0txp9e4oj/NqQDVVm5A9u/4HXL7JRfOF3NIhea0jzwir82pMtz
-         WuxQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796129571; x=1796734371; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=y2ERGzG9F9l3zQTsVtC6dMIOge6kipj8aEFGmlLR86Y=;
-        b=VFBffdEzcCEmQghPdtF13d0Vg7f6khp6yuTAssLglVMQ49jiWCXboi0iIWc5VGqwWy
-         vFeW5PugwCd01HJXaTgMHg14gddyVXr4K73Ap401IoQb4C9MurlN5iX7hq9LhvVOmsgH
-         ycmp+rrHb9pJKXK+hFm8Ty95NBkr2EuQrJwgrQqBIVDGRG/IF89zoy+AuRk+CgEGw+X2
-         MiA9iMmnTrd/fL8GrXB92Vt/t/EBXhNwK5fSdUj/9X9aicueHHzqzEfurVIazUAcF4Db
-         lBVAoOAzbZ2WHtCKrtLYQWQo+Ld6h5zx44db2HLQKOWHEXkznkacpgJC1nBUVQpOx/gX
-         mnlQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796129571; x=1796734371;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=y2ERGzG9F9l3zQTsVtC6dMIOge6kipj8aEFGmlLR86Y=;
-        b=ErvclRotKatc/EIZNTGTHo2pt5N1pqoLIuDQXR0UlAt06w/7VktUVbbL2eOsJ6yLAc
-         HtVx5+MC8PYrIkPVwb2cd3d0tl6yAbnnWmKuj8TXSaErVMKFL5Bs7O6Mha/eCtP7G1UI
-         q6qTjzSOlXRW1Pd8dIyGMF64RgGX52nKJ1HFWCRQzrchLd4YJlpkVAFDJrlX+rbp+h+S
-         33ZSHUlQzCAa4jPNdfH68ytn+OGJtPwyVs7QvfQ3zqtJXvc0xe/0huoOGIX38OOBPqtb
-         l5OMwrA9/OYE0bN9qkr5svQa4zG09UU8N8rs3jB9G1y4JbPauL3xJMyMWLQkswDegd+t
-         0q6w==
-X-Gm-Message-State: APuU4Z/0j1D48E0vHMQF+iawv00EC17XZkLhwo0UehA4TJBPtO4wf1i8
-	0T2yiqe/zqBHnsxtScYxs4BLkw172t7en1AKmWM539P3NgEUVCM8HfBRbnt6SAjNvA66Yurbh15
-	D5TWF+jXr5fBMgJcCWOIm7bopBNFbdKk=
-X-Gm-Gg: AZFdTZeDoDs/yDf/r9Q7NtUHRiakVxSAgNt9b8o/JlDD6vwjKG32YyKeCG82Gygom7i
-	IrNJiQhQU5YS15j46pF5fQO4AlEKRgnS5gaPbPRHAgjZ1laEHjBj3os8Q53KISLNqrEGQ3N+NzO
-	FfVhxLtLpvwL5q6M0tJnYFYVdYx0VR1p4uYWM/oLoq1ep0iArWIsAUmqyvQyioRdzV1VAVd4HV2
-	UMOQcxJdO92yQKXD6itjzNHJGLnC3qMz5KJGSDiEjV8GmXZ6cWRUAYxSpwOEI4ZLtUJyzzacI4J
-	eRD51M9KCQdkYNbVmx/p7EmrPujb8nYZTuW415Epu1Qmve2z0lHpLj4uk4ddJfMJl/BTfUBpr36
-	NA5UFMIxejQ0Z5xIwyIcBp5WudfUYo4Mhv9XV35Zi2y8bu0zhZFTmCyHpf2pu
-X-Received: by 2002:a05:622a:1f0c:b0:533:8b99:fcd2 with SMTP id
- d75a77b69052e-55d76a182d4mr683179451cf.40.1796129571317; Tue, 01 Dec 2026
- 04:52:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b/1HVhFH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E61441F00893;
+	Tue,  1 Dec 2026 12:53:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796129627;
+	bh=Ifa/x6HjY7VSDJLiRIi4Vnq79fhLKXJdRHRhLmjYna8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=b/1HVhFH3UC4JeenHEFiQPirALKvXm5DFpgjHFNTcJ3KgJu8WFLZ4uXR+uTybZ+xf
+	 OPsthddywX/79xMgso+nYuDPOTdHYz4slQP48xF5vNenFI+8Z/X+/QTI6ggofQ89tb
+	 jziz5ol2cl1BbSdBXIbRaIRsgytPxHF9/STeY9yh5YFpB2HwsOTmGXndfdynYz7Zc7
+	 G/hGiz1JntoGDNSiKAMIqp6tc1RataasYOYLdascEd0NHS/S4lsftO+AM+schzRHVl
+	 LuKkbYwGkrtHB9H0IjdpaA8J1gAyqYfCdmu74QoY2DQTUcNTSdUCavCJLQ/eL5rVnh
+	 lh445Ui78VqjA==
+Message-ID: <81343316-a3d5-4210-838b-ea524f666c38@kernel.org>
+Date: Tue, 1 Dec 2026 13:53:43 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -102,38 +51,89 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201110235.3327189-1-huynhtuankiet33@gmail.com>
-In-Reply-To: <20261201110235.3327189-1-huynhtuankiet33@gmail.com>
-From: Hikmah Gumelar <hikmahgumelar@gmail.com>
-Date: Tue, 1 Dec 2026 19:52:39 +0700
-X-Gm-Features: Aa3M54q-cBHP386kKQHfRJNH5Z6f_FLD9SuM0rPIErqyb7KBgOdlLiSQoO8UHlQ
-Message-ID: <CADA=zOMiL_b=Um75022qghGtfhgY_Y0zm8irDk3cogH0JWZbyA@mail.gmail.com>
-Subject: Re: [PATCH v4 0/2] media: i2c: Add Samsung S5K5E8 camera sensor driver
-To: Tuan Kiet Huynh <huynhtuankiet33@gmail.com>
-Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
-	sakari.ailus@linux.intel.com, mchehab@kernel.org, robh@kernel.org, 
-	krzk+dt@kernel.org, conor+dt@kernel.org, chernyav.a@gmail.com
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/7] media: s5p-mfc: fix seeking and some v4l2-compliance
+ failures
+To: y-asai.0816@docomonet.jp, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Andrzej Hajda <andrzej.hajda@intel.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Kyngmin Park <kyungmin.park@samsung.com>, Kamil Debski
+ <k.debski@samsung.com>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261130-s5p-mfc-seek-v1-0-6787e278c1d1@docomonet.jp>
+From: Hans Verkuil <hverkuil+cisco@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <20261130-s5p-mfc-seek-v1-0-6787e278c1d1@docomonet.jp>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Tuan,
+On 30/11/2026 14:02, Shigeaki Asai via B4 Relay wrote:
+> On the ODROID-XU4 (Exynos5422), MFC decoding stops after a seek in
+> Kodi on LibreELEC, which uses the FFmpeg v4l2m2m decoder.
+> 
+> Patches 1, 2 and 4 fix seeking. FFmpeg drains the decoder with
+> V4L2_DEC_CMD_STOP before a seek and resumes it with V4L2_DEC_CMD_START,
+> but the driver did not handle this sequence correctly.
+> (FFmpeg also needs a fix to queue the empty capture buffer again after
+> a drain. I will send it to FFmpeg separately.)
+> 
+> Patch 3 reports the supported H.264 profiles, so that applications can
+> use another decoder for profiles that the MFC cannot decode (e.g. High
+> 10).
+> (FFmpeg does not check this control yet. I will send a patch for it to
+> FFmpeg separately.)
+> 
+> Patches 5, 6 and 7 fix failures found by v4l2-compliance.
+> 
+> Tested on the ODROID-XU4 (Exynos5422, MFC v8) with a 7.3.4 kernel
+> (LibreELEC):
+> 
+> - Kodi plays and seeks H.264 and MPEG-2 videos, with no errors or
+>   warnings in dmesg.
+> - fluster, JVT-AVC_V1 with FFmpeg-H.264-v4l2m2m: 122/135 passed. The
+>   other 13 use features that the MFC does not support (Extended
+>   profile, FMO), are decoded wrongly by the MFC itself, or hit a crop
+>   offset issue in FFmpeg.
+> - v4l2-compliance 1.32.0: 42/49 passed without this series, 44/49 with
+>   it. The remaining 5 failures come from reading controls and formats
+>   before the stream header is parsed, and from the limit on the number
+>   of instances.
+> 
+> The analysis, the code and the changelogs were prepared with the help
+> of Claude (Anthropic), an AI assistant. I wrote this cover letter
+> myself, and Claude checked my English. I reviewed the code and tested
+> it on the hardware myself.
 
-Thank you for reaching out and for your willingness to
-coordinate.
+Nice series! Thank you for working on this, I'll merge it.
 
-I'm still testing the camera driver on the Xiaomi Mi A1
-(tissot) with kernel v7.4.0-rc1 to validate the driver
-and its integration before sending the next patch revision.
+Regards,
 
-I'm happy to follow your preferred approach for combining
-our work, whether that means rebasing your series onto my
-driver or integrating your improvements into a common
-implementation.
+	Hans
 
-I'd be glad to collaborate on the integration and testing,
-particularly for the MSM8953 platform.
+> 
+> Signed-off-by: Shigeaki Asai <y-asai.0816@docomonet.jp>
+> ---
+> Shigeaki Asai (7):
+>       media: s5p-mfc: clear the EOS flag when a buffer is queued
+>       media: s5p-mfc: support V4L2_DEC_CMD_START
+>       media: s5p-mfc: report the supported H.264 decoder profiles
+>       media: s5p-mfc: keep the remaining capture buffers queued after a drain
+>       media: s5p-mfc: support VIDIOC_TRY_DECODER_CMD
+>       media: s5p-mfc: allow subscribing to control events
+>       media: s5p-mfc: do not fail V4L2_DEC_CMD_STOP when not streaming
+> 
+>  drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c   | 17 ++++--
+>  .../media/platform/samsung/s5p-mfc/s5p_mfc_dec.c   | 66 +++++++++++++++++++++-
+>  2 files changed, 76 insertions(+), 7 deletions(-)
+> ---
+> base-commit: 0b19af378cd5004bdf6bfaf7b3809fbbb0711a9b
+> change-id: 20261126-s5p-mfc-seek-10faff7c28e3
+> 
+> Best regards,
+> --  
+> Shigeaki Asai <y-asai.0816@docomonet.jp>
+> 
+> 
+> 
 
-I'm also happy to follow the maintainers' preference on
-the common implementation.
-
-Best regards,
-Hikmah Gumelar
