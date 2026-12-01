@@ -1,110 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143080;
-	b=WD3E6Mud4j2x7lPWMwymbu9k7rGb3QlkW/4Di17/jczrSbM3avEFX/mT62fptUfhtE+s
-	 JXT6gS32czpw1XhTTpbW7vTNOBhbl9TX0RY+1kELq37t+kteydrjSqzPq0ZQ0ousE5HhW
-	 rqXave8Hfmddadc+/MXv8lpH+UVHP7XT0Ae7HiVzoRkA1fiJDs7D3w5KS3KzMKt7dhI1X
-	 +JvUrjNwv+2PbX/I03HDyQaMW7RdchaCobRigHNyWZqnO5RHj+K9Zs/agGyzhS/iuHNSd
-	 d6hauh7I3Te1qbCeNdeLW0Ez1ytL6Xg8AdaAUM4sO6R/H4GKZzcoharZKZAhCa0ac6Q==
+	t=1796143469;
+	b=dg7Bc+rWbOTTtPhzyuejj7AOLrw5QRqMhokBzVNyWMbEJkoHvbnJzJmgMpQvTTEjHiE7
+	 IsJ/88RM0+Mrj/F6WwzGsK7lXWkUZoklcpbZsaOQt9HJgLGIdFA51YtYhO/RhF64mZNMF
+	 tzWjnrWB17zVf3dLV17Cw3zovuE/pGSnRF0lJVLiIUDIIKX/zvqXJuJ5U3FeJ6WpYPWvm
+	 jkg8tHZknI7e74NkR+k7nBx3OrRAMqK4bIhMrwdCeO6jlIk8DpP38wa5POynC/BlE/Mn3
+	 fv3nMvuDdKwOYnyfCzgqP1iuJRxJFN9GSS0bGctghc5YkA0FkgELBrTqaHV3lqmJxzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143080;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=V3JZ8bdaaqxtUFWA4nZ4xdzaLgGlin/gELshMDA8jXc=;
-	b=Y1IMhtdAIqr6OivSSKewq/oZWTstBfL+FGE7iKgQw81Q/BjEN2eVIRDRydtdfs38wf4j
-	 aDtqlr0yCDonl1RGXwP3W0MgTUV581/QuKUbzduGz+TUzZZKzxg77kuxfdvvnuIVlzM1a
-	 s9UZ71AAj9yk2RJn4t5+iIzQZO+tt44LyijiZIiHT8MvbDh3Hh7SutxTNvp4pnCukZKO6
-	 a2G3d+Iwo1Oxz16jU8/4qIbmNIDnwBqL9XcUdfkFvUrWgWFbCE7djMMRaUowJ8I+4/PSJ
-	 D2buCaXqjdwhJMTsuMqDjpm/FQ3BPapckSxFYcP3cuFwZdbqJ4ALV71Xl8kMSl1A01Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143469;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=u997MXmjPHnI1sj6+dt+ODXIWWH3zej6CO7JhR7gqjs=;
+	b=42LZb67FT6yjFdGS+ilnvhsFHMUcbAbrrYLHKm2U4R4M7woKib5qAQjSdBtGO3H3tX+c
+	 hp7oIxwQktDFMsp31863rfeaqsuERtvWkyWWp7G6uyvFDqUm1bU8MRP1JzwBw0Xwb3PIW
+	 EaAXzJZVJEtjBEk2hPmTycPX5E/yLHWBn+YlNqDooHdP9xKhqwXJ4DrivoZETAaUzh2Y6
+	 nqNInd/QY7YzVjZ1bP1dZp7WNKaJeXgX7xzOzSMO8UshmIL2qfExzk4bl9jP5tRzRIPXK
+	 /kIudd00jk1LEBMizcyxeDIKw4gWxDnrO5DbeoH+2fi5PmNUaN+PUb7sdxUgDVKp4mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgjI8Dj2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ewtHRSpY;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C51A1606A320;
-	Tue,  1 Dec 2026 16:38:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3EFD606A31A;
+	Tue,  1 Dec 2026 16:44:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3EFD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgjI8Dj2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3C6F1F00893;
-	Tue,  1 Dec 2026 16:37:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796143080;
-	bh=V3JZ8bdaaqxtUFWA4nZ4xdzaLgGlin/gELshMDA8jXc=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=XgjI8Dj2xKAKOzeeJynacq1xSC+S8/ntb/h7SdJsk5NHAZ3ynMMbS2wzvc24VZ5o1
-	 +Zil1PNmOZB9c3VkLOMQVgBCJfC0iqHN2PNCmhsjqeiJhbdaTy68ytUy8p7SrNaoam
-	 vZRsgR54ZBxcR4KKXpsEC09dwpsLtE8nDoJmakYJzuKqXbzGKbKODS6qPPkegisg4W
-	 9dOsdB0sHjPuWiqngsc19l98KWN+bJgIduGjBIR1V+TZ7RkVndAEB3paaHh75DKYll
-	 YuUjZnAnYuU69+eDl9GFhn0bie8qKe6xVW+DAsz+vSIF1Q+drB7FcetUD6duPgbZiO
-	 bhqPb+fBJaoow==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Dave Hansen <dave.hansen@intel.com>, linux-coco@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Mike Rapoport <rppt@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
-	Brian Starkey <Brian.Starkey@arm.com>,
-	John Stultz <jstultz@google.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Radu Rendec <radu@rendec.net>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	"K . Y . Srinivasan" <kys@microsoft.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Long Li <longli@microsoft.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Vitaly Kuznetsov <vkuznets@redhat.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v10 02/13] mm: Zero memory during shared memory transitions
-In-Reply-To: <c6c28dd9-4312-4b2c-9809-29c537418df5@intel.com>
-References: <20261116091137.94252-1-aneesh.kumar@kernel.org>
- <20261116091137.94252-3-aneesh.kumar@kernel.org>
- <c6c28dd9-4312-4b2c-9809-29c537418df5@intel.com>
-Date: Tue, 01 Dec 2026 22:07:38 +0530
-Message-ID: <yq5apkvl3qjx.fsf@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ewtHRSpY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796143467;
+	bh=7zaWDA5P84DmsTXmkHORbYOtuG8QbTfbpihkH/RLV8c=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=ewtHRSpYmvFsn9b+1ghjgfuE+t09pOMHJWgDPMmrxNZq3LVVaTT1ZOmRM7I17j5R5
+	 5mY0CmZko93jmCrZ7SdhxN+Ao9rP6KvXj+NHRfdINo3pOrXozxEy3qVX+CXz4NCmfb
+	 hdgaoeZznOqBKoQo9GTjSD8vnMN0f+T4agWadSfOrbQOneWSnenuLwe5MZ1eU0miSL
+	 rzvq0pLPI0Ihpm7QuqzFy4HPPNXd0w4hopQunW/toXQRrrWuwxlxKTj0LXIQrL7REX
+	 csArBoNx02WzM53iZ8tsKZRM/iu69vvuHWb3vUEfqMg3qzs800fftnCDa8nBep3+dP
+	 RlmC4AroErL7w==
+Received: from fedora1.home (unknown [100.64.0.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bbrezillon)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 1496817E03C7;
+	Tue, 01 Dec 2026 17:44:26 +0100 (CET)
+Date: Tue, 1 Dec 2026 17:44:21 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Tvrtko Ursulin <tursulin@ursulin.net>
+Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>, Chris Diamand
+ <chris.diamand@arm.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Sumit Semwal <sumit.semwal@linaro.org>,
+ Christian =?UTF-8?B?S8O2bmln?= <christian.koenig@amd.com>, Philipp Stanner
+ <phasta@kernel.org>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org, Xianzhong Li <xianzhong.li@nxp.com>
+Subject: Re: [PATCH] drm/panthor: Skip job dependencies when we can
+Message-ID: <20261201174421.40287b7e@fedora1.home>
+In-Reply-To: <39c6db02-b9c0-4542-bb71-da0ca3efc166@ursulin.net>
+References: <20261201-panhtor-dep-skip-v1-1-432f313dea0f@collabora.com>
+	<e8831f94-a948-41c0-83c2-6e006731493a@ursulin.net>
+	<20261201171438.504a0ccd@fedora1.home>
+	<20261201172039.00326c32@fedora1.home>
+	<39c6db02-b9c0-4542-bb71-da0ca3efc166@ursulin.net>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -114,51 +83,123 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Dave Hansen <dave.hansen@intel.com> writes:
+On Tue, 1 Dec 2026 16:28:58 +0000
+Tvrtko Ursulin <tursulin@ursulin.net> wrote:
 
-> On 11/16/26 01:11, Aneesh Kumar K.V (Arm) wrote:
->>  	if (cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT)) {
->> -		r = set_memory_decrypted((unsigned long) hvclock_mem,
->> +		r = set_memory_decrypted((unsigned long)hvclock_mem,
->>  					 1UL << order);
->
-> NAK on this specific patch.
->
-> Good idea, but this needs to be broken out to do fewer things at once.
->
+> On 01/12/2026 16:20, Boris Brezillon wrote:
+> > On Tue, 1 Dec 2026 17:14:38 +0100
+> > Boris Brezillon <boris.brezillon@collabora.com> wrote:
+> >   
+> >> On Tue, 1 Dec 2026 14:11:23 +0000
+> >> Tvrtko Ursulin <tursulin@ursulin.net> wrote:
+> >>  
+> >>> On 01/12/2026 13:58, Boris Brezillon wrote:  
+> >>>> If a job is passed a dependency that's coming from the same queue the
+> >>>> job is targeting, we can get rid of the dependency because of the
+> >>>> implicit serialization provided by the queue. This will allow us to take
+> >>>> benefit of the pipelining provided by the ring buffer (no extra
+> >>>> MCU <-> CPU round-trip to have the job pushed to the ring buffer).
+> >>>>
+> >>>> Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+> >>>> Cc: Xianzhong Li <xianzhong.li@nxp.com>
+> >>>> ---
+> >>>> Some recent effort to improve job pipelining [1] showed that the
+> >>>> MCU <-> CPU round-trip that lets us signal job fences adds a
+> >>>> non-negligible overhead, and this problem seems to be easier and
+> >>>> more systematically fixed if it's addressed at the KMD side, so
+> >>>> here's a patch doing exactly that.
+> >>>>
+> >>>> [1]https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46172
+> >>>> ---
+> >>>>    drivers/gpu/drm/panthor/panthor_drv.c | 41 +++++++++++++++++++++++++++++++++++
+> >>>>    1 file changed, 41 insertions(+)
+> >>>>
+> >>>> diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
+> >>>> index dc8d0191aef4..cfffb9e2dec8 100644
+> >>>> --- a/drivers/gpu/drm/panthor/panthor_drv.c
+> >>>> +++ b/drivers/gpu/drm/panthor/panthor_drv.c
+> >>>> @@ -7,6 +7,8 @@
+> >>>>    #include <asm/arch_timer.h>
+> >>>>    #endif
+> >>>>    
+> >>>> +#include <linux/dma-fence-array.h>
+> >>>> +#include <linux/dma-fence-chain.h>
+> >>>>    #include <linux/list.h>
+> >>>>    #include <linux/module.h>
+> >>>>    #include <linux/of_platform.h>
+> >>>> @@ -591,6 +593,40 @@ panthor_submit_ctx_push_fences(struct panthor_submit_ctx *ctx)
+> >>>>    	}
+> >>>>    }
+> >>>>    
+> >>>> +static bool can_skip_dep(const struct drm_sched_job *job, struct dma_fence *fence)
+> >>>> +{
+> >>>> +	if (!fence)
+> >>>> +		return true;
+> >>>> +
+> >>>> +	/* This fence comes from our queue, and the serialization happening at
+> >>>> +	 * the queue level makes it so we can skip the CPU wait.
+> >>>> +	 */
+> >>>> +	if (fence->context == job->entity->fence_context ||
+> >>>> +	    fence->context == job->entity->fence_context + 1)
+> >>>> +		return true;
+> >>>> +
+> >>>> +	if (dma_fence_is_chain(fence)) {
+> >>>> +		dma_fence_chain_for_each(fence, fence) {
+> >>>> +			if (!can_skip_dep(job, dma_fence_chain_contained(fence)))
+> >>>> +				return false;
+> >>>> +		}
+> >>>> +
+> >>>> +		return true;
+> >>>> +	} else if (dma_fence_is_array(fence)) {
+> >>>> +		struct dma_fence *sub_fence;
+> >>>> +		u32 index;
+> >>>> +
+> >>>> +		dma_fence_array_for_each(sub_fence, index, fence) {
+> >>>> +			if (!can_skip_dep(job, sub_fence))
+> >>>> +				return false;
+> >>>> +		}
+> >>>> +
+> >>>> +		return true;
+> >>>> +	}
+> >>>> +
+> >>>> +	return false;
+> >>>> +}
+> >>>> +
+> >>>>    /**
+> >>>>     * panthor_submit_ctx_add_sync_deps_to_job() - Add sync wait operations as
+> >>>>     * job dependencies.
+> >>>> @@ -637,6 +673,11 @@ panthor_submit_ctx_add_sync_deps_to_job(struct panthor_submit_ctx *ctx,
+> >>>>    				return ret;
+> >>>>    		}
+> >>>>    
+> >>>> +		if (can_skip_dep(job, fence)) {
+> >>>> +			dma_fence_put(fence);
+> >>>> +			continue;
+> >>>> +		}
+> >>>> +
+> >>>>    		ret = drm_sched_job_add_dependency(job, fence);
+> >>>>    		if (ret)
+> >>>>    			return ret;  
+> >>>
+> >>> Alternatively you could do:
+> >>>
+> >>>     dma_fence_unwrap_for_each(..)
+> >>> 	drm_sched_job_add_dependency(..)
+> >>>
+> >>> And no can_skip_dep would be required.  
+> >>
+> >> Yeah, I guess unwrapping things before adding deps works too and avoids
+> >> open-coding the is-this-the-same-queue logic. Thanks for the suggestion.  
+> > 
+> > It's a bit of shame those are not eliminated before being inserted in
+> > the Xarray, but that's good enough for me.  
+> 
+> I cannot guarantee I am not forgetting some gotcha, but from the top of 
+> my head I can't remember a reason why we couldn't do that. On balance 
+> it's probably cheaper to do it straight away. Send a patch? :)
 
-Are you suggesting that this be split into per-architecture patches?
-
-> The vga changes, for instance, are not explained anywhere.
-
-modified    arch/x86/include/asm/vga.h
-@@ -14,7 +14,7 @@
-  *	On the PC, we can just recalculate addresses and then
-  *	access the videoram directly without any black magic.
-  *	To support memory encryption however, we need to access
-- *	the videoram as decrypted memory.
-+ *	the videoram as decrypted memory without clearing its contents.
-  */
- 
- #define VGA_MAP_MEM(x, s)					\
-@@ -22,7 +22,7 @@
- 	unsigned long start = (unsigned long)phys_to_virt(x);	\
- 								\
- 	if (IS_ENABLED(CONFIG_AMD_MEM_ENCRYPT))			\
--		set_memory_decrypted(start, (s) >> PAGE_SHIFT);	\
-+		set_memory_decrypted_nozero(start, (s) >> PAGE_SHIFT);	\
- 								\
- 	start;							\
- })
-
-
-The VGA change is an API substitution intended to preserve the existing
-behavior: set_memory_decrypted_nozero() avoids the newly added memset().
-I have not audited the VGA-specific memory encryption handling in detail.
-
-I had intended the updated comment to explain this, but I can also split
-the patch and add that explanation.
-
--aneesh
+Oops, sorry, I was to quick. I can send a separate patch for that
+though.
