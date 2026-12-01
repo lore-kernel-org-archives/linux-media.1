@@ -1,103 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796158625;
-	b=eknanFF71JRw5ghx9zNyU5qw+toEbiYyz8WkVFic7lwageHcoG/fncixJWjvfVnVLEVk
-	 9fr6/n48fyMKpHqYKx29ivESEMuoi2IlfYTrfPpaM1WOB56ukwr/r9mKcHvhlA7xia7gv
-	 v48ROZXaX3gaEsor6ol8g8NyAlz46FTge5JuLkSTbupFYCE9Z/+Nt3agb4vez03zdDS4S
-	 48D/xgOe19ImYuzGu77aVji8XhS4Gt2mwKgr/qRWxqNTygWTNnZH71FrQb5S/0ifTZIC/
-	 9ImyVxFVFHpGAMECbE1BvprVVxgtPc9L0N9A4oWkXhaW7oRbMkBxLVHbe6P42xL7Y2w==
+	t=1796158933;
+	b=5HaCNPFJPpM0RXijsZPHt5HchnygB+uD0LYXWdu25nXpyQ8SWKjz4cTdhJyKTLfb31Fn
+	 PhtJSGqmgubKJZcNs9jji0t1U1h81UasW+V3A295ssLD9y7VO6/Xyb1C9KsJ41RurfF5Q
+	 asZo7lRfDZMO4HV/jSc4dBLKh5PhQ+Cob843jhvmmoyPUSJZXpDsvUJiEFHtgYyjRFbmD
+	 pOaU3hMqb5UEtDJtjhy7elh9TIF/08TJ+OAR5Is/ae/kjZRqNK7voGLh1Euiei2lDAL84
+	 q54p+veqBA26JEBIbPCdPjdGxDOt7+p0loMQYYC6Ipwgq32r/kfYXs6bnFN+3J/9ELQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796158625;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=QMF8WWwvXIgd2mbcYaQsslmjhCn53ZZyAyncERCsJNg=;
-	b=sDEYYdFH2SJBMFVfDiQTND11MkUEq8Jd0yneB07juyiZWD6s9NE/iNROSjGenOBS/ahr
-	 oOJZTwCe5irvNzo3wUq4bi9saQ5k91/Xu01sB32mLnqYJhOAWOemgv3R/XSxnFyHj6943
-	 d5XF5M26bhIIMPR+JVXHyWGeaqxermlHmOG9xksxmMOhXDoIVd7RayYYGedPeR/UM0vDP
-	 B44VGZrJgcc6soa/c3tsR/yPLUhubh75TAPtsdIj2b69Jqv9u/bBtecvwtVjqoJMr3Z6P
-	 ke9aYBJ5oKsUKJtdcif4RYwcbjodLJpLk0Fy9QJ2y2Z0nsTJRFhoz7NSjOXwOnW46jQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796158933;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Gq+LmpbEkXd7EjB7JO6lReFqHZyN/gZitEV4Zm//CY0=;
+	b=3SBs45c95UIhxY/p5kbuwRlqimbpUdlEt1UaXUnRCrAcmaXJddD9wtRbMKocJ1Os9zF0
+	 bm+NOQQUBqHtMBX+sq24AhEhLf3idZCWjV4cWf8U1VgE8CcHeeQb1uP3pp4jj54oFZDWB
+	 gbkB2kvr2aJ3ZZoE7k6HPLsgmEwBSgblpuWg9q1KQhPl8zZL7V/x4VGx4JNpig/IQnlbb
+	 W5O5Spu63QiXhNBQfZqcKkIqxkTtobOHgAL/UpmrRI7bxktax/gXVYeBBrrbWsSUE+a8x
+	 czyoLuLHURG5SHnSyt8a9evdq5tqDRul6SzjhlHL+LLpq13x8oh2GazLJ1+1o+w7swg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a4UvPLNi;
-	arc=none smtp.remote-ip=74.125.229.6
-Received: from mail-dy2-f6.google.com (mail-dy2-f6.google.com [74.125.229.6])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GqGF9E3y;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aFYznTEG;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FC51606A333
-	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 20:57:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FC51606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB25C606A322
+	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 21:02:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB25C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a4UvPLNi
-Received: by mail-dy2-f6.google.com with SMTP id 5a478bee46e88-33e48934fa8so2370367eec.0
-        for <linux-media@vger.kernel.org>; Tue, 01 Dec 2026 12:57:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GqGF9E3y;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aFYznTEG
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1JfUUs079579
+	for <linux-media@vger.kernel.org>; Tue, 1 Dec 2026 21:02:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=Gq+LmpbEkXd7EjB7JO6lReFqHZyN/gZitEV
+	4Zm//CY0=; b=GqGF9E3y4YR4q1IlxpjRlfdk+VRZFUnIC9kZMjQ7fWF7r28HELS
+	V4zVoeJGPdUAFqiGEXF/vf/ee98gMGFCLg1Y0VhU2fuNJz0eNo8MOO2/ny0MJXK8
+	vqfbqDsygR3FNmvS1qIOGO97dN40VgspngIM1nXt2i9aO6pPIa4Dz6sis06S6J79
+	QC0pszXkQevhRMsbHtRF4QYNkc3vCb0BjYTCMl2uztUZMd1MSjXH/uKzCRVNTF6A
+	MpK6qsDupBCoPhiCNPotFAZBKkAZeSFFMp9EfCrqcQlm3dGruC97g2Cy/rYsipAZ
+	21q92KRtXZL5ntBGmEGfRUGuiU08NSeN7PA==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4m8884r-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-media@vger.kernel.org>; Tue, 01 Dec 2026 21:02:11 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-341eff9e381so17866679eec.1
+        for <linux-media@vger.kernel.org>; Tue, 01 Dec 2026 13:02:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796158625; x=1796763425; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QMF8WWwvXIgd2mbcYaQsslmjhCn53ZZyAyncERCsJNg=;
-        b=a4UvPLNitNbrzSCj7Fe0c89aQqJJdTIs+29k8geyl5G4N0Xfv/O2v/LrFTBvtc1ukU
-         42+/JKL+VYamajDYi1vxwG9a2OX6GFYPc3xMWe2hFEZPdweK/mDbvYzf5NzkRvthjYd8
-         hLzc7zvvMRsLkH86IZHaRvMzyPKErACPOgpdNBB+uFvLJqlJ4rmyLHrVAPiFu3v+exWS
-         NtJW4/dnk4lERbP6vEdzcLuplk23ouMftVKTn6OAQ7/3hQ92WK9p9klnQqXfj7Z5of72
-         hZWpXPn8hxzQsnQRdcc+cEfYdsLX8Q4p8VWNEpE2O4zsILXGNbWfbw4PM3essvW3Rhn4
-         iFBw==
+        d=oss.qualcomm.com; s=google; t=1796158930; x=1796763730; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Gq+LmpbEkXd7EjB7JO6lReFqHZyN/gZitEV4Zm//CY0=;
+        b=aFYznTEGQG3F8bku+Z113qkR5fxdOgbwegLpekuaXiwwt7bVu0TzAmWlrIH57jrAeW
+         mG9NbPgjg1mmpavX7iluE5ScQLQ5EcVPZxJ02I6iJnIlqweFNugsU2z7EfMd56Y4UaF+
+         ZwAm1amk+Fih+CM6ikji1vzolwdbVHu0farzNHfBVCiyQabR4k5ywtIAsezzlnCo8fSM
+         /dfQYPU8mhiFBXFBrIqdwCVQ/7Yc/5/ZU4rlHa0DgN6fowdiYZi4wTb35cCKV6Thc0QW
+         ItUKNIjq6ATIornoJ+SZcOGYeszn4vs2UBfVXhPkApl+MYFY1lHuqsBIkJaDemM4E6LT
+         VVGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796158625; x=1796763425;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QMF8WWwvXIgd2mbcYaQsslmjhCn53ZZyAyncERCsJNg=;
-        b=25mXm36UsIYXwidFDV15u20O2o0lIfBnfRBXnPgEAt/XVGElN85Rt2ut3oAxE8rkgU
-         B84PRa+enGSBdzMascBm7goKkPtaUCKlmY80FJHDRb4HhDAUAO7NglmL9O4lLYsSWdyB
-         pWhHE7Hk6A/itBRFyeACoiXQy/4ynB6EvLgcu94d6yBNX+g1V8VJ+1VDVu7Fsese5/9k
-         1DJVcXAPY0U7C/rBMZg9RrZp4NKeIVKibXcAs9acGvC1gE2BXkefoBcnItdXWZ4xZfFq
-         TrJkA/2z70voKGg83bL6A2vci9Ls8PLLtTOIkCWQgbNhFqQzGfw7W10/wmjlI6hc7MDJ
-         s9eg==
-X-Forwarded-Encrypted: i=1; AL+hErFQYEFRQ72fYKnfxhr3eQ2Q6TEGuA4Kl4rf9jJIzpLe/xKj/7WYVnIop8YKmh9GBB4DsAZnkI4890qXrQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9SkxN5avTSnrjR4C3YKL7dEjYJoo/ckBBWuYaZ63mS6NzW8vfw
-	+5t+vLo3xb19AHagG1g4MIINsqKVvwDpiJseY3Gl2An/gxTp4p9Cbtgr
-X-Gm-Gg: AZFdTZc4EDQ4ly/ansSChnRyoXaDa70ZPnMCCF0ffbpwnWXT0iYRc7Yq4kFi66YyX7r
-	xU8sCiTOUEMdUio1yyXS7YS1Gz8Ao3ijaPiMZ/GjuayhNTtKnp2S729jh8e8qREoQErkXhM/NJ3
-	P+tGB7df3/9AUuRIOc/QrNx5QhttNAPLB+DmpefUK5Ut1kIrGseCWC/FptzPu1Ak3+E5fGkasbT
-	RwABuWZpoJadORuT9lW5z9yoJ5byQGpolPLrznBf3fQn8kfey1DEJQjycRHyzqxDHJFBWWqC5vu
-	kOS1v2vDYSKlFvp6zccBi0f40Vxn/5Mx8ww2Lahhk24a8XtTudEwqv4Cdko29B0934T8j5/y8YI
-	iZ3EyVxmDNb5Qrd/Jdj0TzJhmW70QNWK0iHw6FOeXBEvdbOT7kWt95v+7K+7BpG5ZMRNNMuCqEv
-	eQQbARUh1OoAZBeWShNIb1qs8yruNEV+Q9VA9DBZw7H1QiRZGp3LomDOkmT6+/OPfLMrtnQnMKA
-	CheTt1zhAmaoNxxxK2D4t7izhk7zEk/wzH/BSqOvpLImDO+/52+d9e0eOLpL1hKk+fWabGUkjX+
-	JYZYXYta0vdb4saSv96DaJJ4n9LM1hbImAWPDqIv5IdQ9GlC5PPeuJwi3Y6QoDo7fT+pC+Y8NJq
-	7hj/oP0hdIjkLbykR3gn68h3uZblnWXDhFBJKOQpQiQ==
-X-Received: by 2002:a05:7022:f516:b0:14c:8461:b3ef with SMTP id a92af1059eb24-1b5568fbf43mr31774072c88.24.1796158624469;
-        Tue, 01 Dec 2026 12:57:04 -0800 (PST)
-Received: from localhost.localdomain ([76.33.234.50])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567ff27bsm103208079c88.6.2026.12.01.12.57.03
+        d=1e100.net; s=20260707; t=1796158930; x=1796763730;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Gq+LmpbEkXd7EjB7JO6lReFqHZyN/gZitEV4Zm//CY0=;
+        b=mLz1O+LYVlw4+Wbe/EGMVecWXHuAaHNvbLyY/Y+3AMLjhToE1YYYa8nNmtmdjXSc95
+         a5wNNR9VlrW2Fle1yv+R4VnOQz1wiM5JLR9t/GUU8URX72C+B7W76p1JCei7WUqcGdIe
+         /z78B8WFs5uZq5ET9Z0rVA3CeCcBnmBeEgFysDZUYxJa8VhiPUBNCDNP9NLVuElK5YkD
+         I35iJqOvXaRk9nu9EV3G1cAzgLRkf4sKF2T1kEgZgbBwkIqyn3S2AIG4ePnaeg0Xxr8s
+         khyLat91BsCowdvdYKfd1ZDNRXhx9nQ3qiwVB5D4bFJRbwYVQQon0sWJMtHDTMghLKkI
+         KSJA==
+X-Forwarded-Encrypted: i=1; AL+hErGVMcPY/ob6ETaXdKbgRaD+DxBtOYy4oj3yMrknkrSdl1ZBIFudxeNbxv/EewQ+YnX+JvvL3hMSIOu4zQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9G+S8l92UVZQo/D8oyb2e78nhpSAhnQnIWuCNx+u8K3pXK1HRk
+	B10Fk5LkUa+wGhUmqU3RKuildMeJFfGPu74y1YaZtgICE9hxoN9GdmcxMggffq1dY5xoxzDlo+W
+	gjNskM55oV7ejLpqZyzxWW+BglLZnr9KaH8lBnTvnRhr4oaKezbhTuugA8jNIWtGxfA==
+X-Gm-Gg: AZFdTZeCZ5Fb8bXmptuZsNluPfQEA0ZRnTu6WeGcCVmswtzXfbixB1VIjpOb+2Ei4Kf
+	MK/RmaYE186Hef1ARfrw/pijGZK7LOZnrc+vUBLjx4oDW64K2ZPa/JG7Kh8dCUvQoP76kM7VKC9
+	4j0QzmB10UuVqmgYBAe5oaudkgolPyDDWbQqZcnCvLpLGTGvHVBNZNG78nCo1ORyRxiCeXlqLEa
+	WMPvYCioCjd/Ac1Ublev/kVLBLFKk9Hz2opDEXhUDk3ODpWSacrkiRVS/cJKZUfrY5Vm9Phm8f7
+	DTHxvNFcROUTgSbAupYOcdfwVyac2sSDb73f2QyDxBvh6LWx2L1qct2VKzk0LJOv99aDiAJavPI
+	LRXqsavQyIJG7f87f5aP2lk9gvIH1iswsM2YbUMJ+0f3HNekXTnNj7liWzuEC/nBZMlCPV9l7AZ
+	OW8zPIN01G1zFl5Mj0+XkT+7lXuDuZ
+X-Received: by 2002:a05:7301:2419:b0:367:185e:867a with SMTP id 5a478bee46e88-38571027a5dmr40752908eec.38.1796158930139;
+        Tue, 01 Dec 2026 13:02:10 -0800 (PST)
+X-Received: by 2002:a05:7301:2419:b0:367:185e:867a with SMTP id 5a478bee46e88-38571027a5dmr40752872eec.38.1796158929252;
+        Tue, 01 Dec 2026 13:02:09 -0800 (PST)
+Received: from hu-aarunnan-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm140911461eec.11.2026.12.01.13.02.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 12:57:04 -0800 (PST)
-From: Hungyu Lin <dennylin0707@gmail.com>
-To: vikash.garodia@oss.qualcomm.com,
-	dikshita.agarwal@oss.qualcomm.com
-Cc: abhinav.kumar@linux.dev,
-	bod@kernel.org,
-	konrad.dybcio@oss.qualcomm.com,
-	mchehab@kernel.org,
-	hverkuil@kernel.org,
-	stefan.schmidt@linaro.org,
-	linux-media@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	dennylin0707@gmail.com
-Subject: [PATCH v3 3/3] media: iris: fix out-of-bounds read in gen1 sequence change event
-Date: Tue,  1 Dec 2026 20:56:42 +0000
-Message-ID: <20261201205642.32436-4-dennylin0707@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201205642.32436-1-dennylin0707@gmail.com>
-References: <20261201205642.32436-1-dennylin0707@gmail.com>
+        Tue, 01 Dec 2026 13:02:08 -0800 (PST)
+From: Anusha Arun Nandi <anusha.nandi@oss.qualcomm.com>
+To: Bryan O'Donoghue <bod@kernel.org>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        gjorgji.rosikopulos@oss.qualcomm.com,
+        hariram.purushothaman@oss.qualcomm.com, akapatra@quicinc.com,
+        jigarkumar.zala@oss.qualcomm.com, linux-phy@lists.infradead.org,
+        linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+Subject: [PATCH v4 0/5] phy: qcom-mipi-csi2: Add D-PHY support for sa8775p, qcs8300 and sc7280
+Date: Tue,  1 Dec 2026 13:02:02 -0800
+Message-Id: <20261201210207.1049452-1-anusha.nandi@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -108,172 +123,127 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA4MyBTYWx0ZWRfX+bZFRrP8Hw5C
+ S6zIgtr1l5efQkOOGqgZX1bn3HrNwYC3PAGfn6emeYw9YBhDTBE6pvUi1S1Sr9bTytkSHwFPW+o
+ hP6hN6CDYif+36ADcL87ME9Pu62MPP8=
+X-Authority-Analysis: v=2.4 cv=P6CvFSAu c=1 sm=1 tr=0 ts=6b0f35d3 cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=1CCf0RsV3WIdBB_ArQoA:9 a=PxkB5W3o20Ba91AHUih5:22
+X-Proofpoint-ORIG-GUID: MkJhT2rh_ZkBFm9D-q5B8DCD2ddcDrLe
+X-Proofpoint-GUID: MkJhT2rh_ZkBFm9D-q5B8DCD2ddcDrLe
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA4MyBTYWx0ZWRfXxx23+LVJRdQi
+ FL84cVu4SVeC7CWhnWn8UngPWDcfm+fVQk7I8YJWIXCL1LWu5KyXYh6V1k76zrEV23TSRDVgq6a
+ zp88cwPJLVLN5YVBFiaKMN9UYy19aH97h05EyFnbnyFNnyvqlFNIsYvvYyuLdE4CkHcp2wXI6SM
+ zLEirb657ZFM6HtqkdH0j/VkjK4VkmADGHudl3NG3Q6MPid8NZ9Gqd6EHWp70+I1polprLbsdsR
+ Lb80sZV4lZj/6WMoc2ZzsqFvKEBV4G/KdJb0odrPiarXoCEDUR66Fyqq8klaGJ63C6Gj1J3p+16
+ 5i3CfFCQrLzKG4UczLj7CFTdl+MPLR5qfAOihKmG5CRG9n1MwqnIQnrzbswEeOqRr749AwAJ50h
+ MBdicEc8SUy215QPM9Hoqb5jHY6uLLEMfbFTFx88ILc4ivMXqLGzlYQTRbkZj2uNj+S76PIMbJ2
+ PUJM5fPh3fDmtm5lMuA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_04,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015
+ priorityscore=1501 bulkscore=0 malwarescore=0 spamscore=0 phishscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010083
 
-iris_hfi_gen1_read_changed_params() walks the properties of a
-HFI_EVENT_SESSION_SEQUENCE_CHANGED event. The number of properties comes
-from the firmware in event_data2 and the payload is never checked against
-the size of the packet. A count that is larger than what the packet holds
-makes the loop read past the end of the packet and, if it is large enough,
-past the end of the response buffer. The values that are read end up in
-the formats and in the crop rectangle that user space can query.
+This series extends the generic Qualcomm MIPI CSI2 PHY driver
+(drivers/phy/qualcomm/phy-qcom-mipi-csi2-*) with three additional
+CSIPHY variants: SA8775P, QCS8300 and SC7280. The driver currently
+only supports x1e80100; these SoCs let CAMSS consume the CSIPHY through
+the common PHY framework instead of the CSIPHY logic embedded in the
+legacy in-tree CAMSS driver.
 
-The same code in venus was fixed by commit 06d6770ff0d8 ("media: venus:
-Fix OOB read due to missing payload bound check"). Do the same here: keep
-track of the bytes that are left in the packet and put the instance into
-the error state when a property does not fit. A property type that is
-not known has no known size, so end the walk there, which is also what
-the current code ends up doing, instead of reading its payload as the
-next property type.
+QCS8300 shares the same CSIPHY D-PHY hardware as SA8775P, so it does
+not need its own of_device_id entry: the qcom,csi2-phy.yaml binding
+declares "qcom,sa8775p-csi2-phy" as QCS8300's fallback compatible, and
+QCS8300 CSIPHY nodes bind through patch 4's existing
+"qcom,sa8775p-csi2-phy" match entry.
 
-Fixes: 84e17adae3e3 ("media: iris: add support for dynamic resolution change")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
----
- .../qcom/iris/iris_hfi_gen1_response.c        | 75 ++++++++++++++-----
- 1 file changed, 55 insertions(+), 20 deletions(-)
+Patch 3 restructures phy-qcom-mipi-csi2-3ph-dphy.c before sa8775p and
+sc7280 land in patches 4-5. Up to now that one file held both the only
+D-PHY register-programming code the driver has, and every SoC's
+register data (x1e80100's lane_regs[]/soc_cfg so far), fine for a
+single SoC, but adding two more would mean two more multi-hundred-line
+register tables piling into the same file as the programming logic,
+with no line between "code a reviewer needs to read" and "data a
+reviewer just needs to skim for correct addresses/values". Patch 3
+splits that: the programming functions move into
+phy-qcom-mipi-csi2-core.c, next to the rest of the PHY-framework glue,
+so there's a single file for all D-PHY logic, the register tables move
+into a new, pure-data phy-qcom-mipi-csi2-dphy-regs.h, #included at the
+top of core.c. Patches 4 and 5 then add sa8775p's and sc7280's tables
+straight into that data header instead of the old mixed file. No
+functional change in patch 3 itself, register addresses, values, and
+param_type tags are unchanged, only relocated.
+The restructured files looks something like this -
 
-diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-index ffa98139f0eb..f7957dca50b0 100644
---- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-+++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-@@ -34,75 +34,105 @@ static void iris_hfi_gen1_read_changed_params(struct iris_inst *inst,
- 	struct hfi_framesize *frame_sz;
- 	struct vb2_queue *dst_q;
- 	struct v4l2_ctrl *ctrl;
--	u32 full_range, ptype;
-+	u32 full_range, ptype, rem_bytes;
-+	u32 size_read = 0;
-+
-+	rem_bytes = pkt->shdr.hdr.size - sizeof(*pkt);
- 
- 	do {
-+		if (rem_bytes < sizeof(u32))
-+			goto error;
- 		ptype = *((u32 *)data_ptr);
-+
-+		data_ptr += sizeof(u32);
-+		rem_bytes -= sizeof(u32);
-+
- 		switch (ptype) {
- 		case HFI_PROPERTY_PARAM_FRAME_SIZE:
--			data_ptr += sizeof(u32);
-+			if (rem_bytes < sizeof(struct hfi_framesize))
-+				goto error;
-+
- 			frame_sz = (struct hfi_framesize *)data_ptr;
- 			event.width = frame_sz->width;
- 			event.height = frame_sz->height;
--			data_ptr += sizeof(*frame_sz);
-+			size_read = sizeof(struct hfi_framesize);
- 			break;
- 		case HFI_PROPERTY_PARAM_PROFILE_LEVEL_CURRENT:
--			data_ptr += sizeof(u32);
-+			if (rem_bytes < sizeof(struct hfi_profile_level))
-+				goto error;
-+
- 			profile_level = (struct hfi_profile_level *)data_ptr;
- 			event.profile = profile_level->profile;
- 			event.level = profile_level->level;
--			data_ptr += sizeof(*profile_level);
-+			size_read = sizeof(struct hfi_profile_level);
- 			break;
- 		case HFI_PROPERTY_PARAM_VDEC_PIXEL_BITDEPTH:
--			data_ptr += sizeof(u32);
-+			if (rem_bytes < sizeof(struct hfi_bit_depth))
-+				goto error;
-+
- 			pixel_depth = (struct hfi_bit_depth *)data_ptr;
- 			event.bit_depth = pixel_depth->bit_depth;
--			data_ptr += sizeof(*pixel_depth);
-+			size_read = sizeof(struct hfi_bit_depth);
- 			break;
- 		case HFI_PROPERTY_PARAM_VDEC_PIC_STRUCT:
--			data_ptr += sizeof(u32);
-+			if (rem_bytes < sizeof(struct hfi_pic_struct))
-+				goto error;
-+
- 			pic_struct = (struct hfi_pic_struct *)data_ptr;
- 			event.pic_struct = pic_struct->progressive_only;
--			data_ptr += sizeof(*pic_struct);
-+			size_read = sizeof(struct hfi_pic_struct);
- 			break;
- 		case HFI_PROPERTY_PARAM_VDEC_COLOUR_SPACE:
--			data_ptr += sizeof(u32);
-+			if (rem_bytes < sizeof(struct hfi_colour_space))
-+				goto error;
-+
- 			colour_info = (struct hfi_colour_space *)data_ptr;
- 			event.colour_space = colour_info->colour_space;
--			data_ptr += sizeof(*colour_info);
-+			size_read = sizeof(struct hfi_colour_space);
- 			break;
- 		case HFI_PROPERTY_CONFIG_VDEC_ENTROPY:
--			data_ptr += sizeof(u32);
-+			if (rem_bytes < sizeof(u32))
-+				goto error;
-+
- 			event.entropy_mode = *(u32 *)data_ptr;
--			data_ptr += sizeof(u32);
-+			size_read = sizeof(u32);
- 			break;
- 		case HFI_PROPERTY_CONFIG_BUFFER_REQUIREMENTS:
--			data_ptr += sizeof(u32);
-+			if (rem_bytes < sizeof(struct hfi_buffer_requirements))
-+				goto error;
-+
- 			bufreq = (struct hfi_buffer_requirements *)data_ptr;
- 			event.buf_count = bufreq->count_min;
--			data_ptr += sizeof(*bufreq);
-+			size_read = sizeof(struct hfi_buffer_requirements);
- 			break;
- 		case HFI_INDEX_EXTRADATA_INPUT_CROP:
--			data_ptr += sizeof(u32);
-+			if (rem_bytes < sizeof(struct hfi_extradata_input_crop))
-+				goto error;
-+
- 			crop = (struct hfi_extradata_input_crop *)data_ptr;
- 			event.input_crop.left = crop->left;
- 			event.input_crop.top = crop->top;
- 			event.input_crop.width = crop->width;
- 			event.input_crop.height = crop->height;
--			data_ptr += sizeof(*crop);
-+			size_read = sizeof(struct hfi_extradata_input_crop);
- 			break;
- 		case HFI_PROPERTY_PARAM_VDEC_DPB_COUNTS:
--			data_ptr += sizeof(u32);
-+			if (rem_bytes < sizeof(struct hfi_dpb_counts))
-+				goto error;
-+
- 			iris_vpu_dpb_count = (struct hfi_dpb_counts *)data_ptr;
- 			event.buf_count = iris_vpu_dpb_count->fw_min_count;
--			data_ptr += sizeof(*iris_vpu_dpb_count);
-+			size_read = sizeof(struct hfi_dpb_counts);
- 			break;
- 		default:
--			break;
-+			goto done;
- 		}
-+		data_ptr += size_read;
-+		rem_bytes -= size_read;
- 		num_properties_changed--;
- 	} while (num_properties_changed > 0);
- 
-+done:
- 	pixmp_ip->width = event.width;
- 	pixmp_ip->height = event.height;
- 
-@@ -170,6 +200,11 @@ static void iris_hfi_gen1_read_changed_params(struct iris_inst *inst,
- 			event.bit_depth, event.pic_struct);
- 		iris_inst_change_state(inst, IRIS_INST_ERROR);
- 	}
-+
-+	return;
-+
-+error:
-+	iris_inst_change_state(inst, IRIS_INST_ERROR);
- }
- 
- static void iris_hfi_gen1_event_seq_changed(struct iris_inst *inst,
+                 camss.c
+                     |
+                     v
+                phy-core.c
+                     |
+                     v
+          phy-qcom-mipi-csi2-core.c
+                     ^
+                     | (#include)
+      +--------------+--------------+
+      |              |              |
+    D-PHY.h         C-PHY.h     Future Modes
+      |              |              |
+      +--------------+--------------+
+       Mode-specific register headers
+       phy-qcom-mipi-csi2-dphy-regs.h
+       phy-qcom-mipi-csi2-cphy-regs.h
+
+Tested on sa8775p, qcs8300 and sc7280.
+
+Changes in v4:
+- Added patch 3, "restructure D-PHY into core.c and dphy-regs.h" (see
+  above for why).
+- Dropped the "Reviewed-by: Jigarkumar Zala" tags from patches 1 and
+  5: that review happened internally, not on this list, and Krzysztof
+  pointed out in v3 that a Reviewed-by with no public lore link isn't
+  verifiable.
+- Patch 2 are otherwise unchanged from v3.
+- Patches 4 and 5 are now in the header file.
+
+Link to v3: https://lore.kernel.org/all/20261105235137.2635442-1-anusha.nandi@oss.qualcomm.com/
+
+Depends-on: https://lore.kernel.org/all/20261102213936.1251316-1-anusha.nandi@oss.qualcomm.com/
+
+Anusha Arun Nandi (5):
+  dt-bindings: phy: qcom: Add common qcom,csi2-phy
+  phy: qcom-mipi-csi2: Make OPP table optional
+  phy: qcom-mipi-csi2: restructure D-PHY into core.c and dphy-regs.h
+  phy: qcom-mipi-csi2: Add sa8775p D-PHY support
+  phy: qcom-mipi-csi2: Add sc7280 D-PHY provider
+  
+Jigarkumar Zala (5):
+  dt-bindings: phy: qcom: Add common qcom,csi2-phy
+  phy: qcom-mipi-csi2: Make OPP table optional
+  phy: qcom-mipi-csi2: restructure D-PHY into core.c and dphy-regs.h
+  phy: qcom-mipi-csi2: Add sa8775p D-PHY support
+  phy: qcom-mipi-csi2: Add sc7280 D-PHY provider
+
+ .../bindings/phy/qcom,csi2-phy.yaml           | 201 +++++++++
+ drivers/phy/qualcomm/Makefile                 |   3 +-
+ .../qualcomm/phy-qcom-mipi-csi2-3ph-dphy.c    | 385 -----------------
+ .../phy/qualcomm/phy-qcom-mipi-csi2-core.c    | 306 ++++++++++++--
+ .../qualcomm/phy-qcom-mipi-csi2-dphy-regs.h   | 388 ++++++++++++++++++
+ drivers/phy/qualcomm/phy-qcom-mipi-csi2.h     |  24 +-
+ 6 files changed, 875 insertions(+), 432 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/phy/qcom,csi2-phy.yaml
+ delete mode 100644 drivers/phy/qualcomm/phy-qcom-mipi-csi2-3ph-dphy.c
+ create mode 100644 drivers/phy/qualcomm/phy-qcom-mipi-csi2-dphy-regs.h
+
+Best regards,
 -- 
-2.43.0
+Anusha Arun Nandi <anusha.nandi@oss.qualcomm.com>
+-- 
+2.34.1
 
