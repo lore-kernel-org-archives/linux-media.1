@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129627;
-	b=eE3dwfal1rCUQZ7f0DdiDRxHF/bTorVKylzhX7S6VhK8AlULf7oI7AjgjQZ9hcc0DRGj
-	 Ua3JGCKK6Cd8DYy4kiEStv7qCY+kLomYwb+/jSrm0dlPiHlDLwK4Pft54jiD6viFZj32U
-	 NTov2mmA0KuKkvHi00lnUtwxFZkg5hoD6h5luLrbU/ARbASE0wYmU392tEb64mYa0HZZ5
-	 sg0hRBtbW0CZjTP2JeSaoyZxyLfoIUOUoqGDrWfzuKqaVvy7A/Pc7gLdKLhYzK8yxaJqL
-	 dTGPX7/Shj8X92Dq8Oh15aoCrNl0f3mducqA4ZH/vR1UiVwJhrR3Lz9IGOJUOkoXICA==
+	t=1796129795;
+	b=rNN45hk++5qAujga2m/w9lZTUyO1C3GeWzows+NTItJRQ8iCkrnF3X9v7enjppX4eREp
+	 X4zhdKvvCSMir97GrvV2FyN8ncr7kxOqTcaCwrnuLcOQp0MhGYUDPxx1fJj/P2/OkWVjD
+	 KRf05dXsuIQjDo99h8JWAmEZqWEnfqvt7EwA29hqF9r8dOHfu/v1GybTtfB5roJMbNoxl
+	 kQYrwxt2fcmBr8msOXnBBpS2MZiqXUlxX947QGIHAX3D/lbfm8Qmi3UGUxakkWIXuI+U3
+	 WvVAbbI18FJEctUfFWc4Q05Jh+cLNRN8GIoAlYjB4EaGex9LOhZ1FcAxS55M7gnfRYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129627;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129795;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=Ifa/x6HjY7VSDJLiRIi4Vnq79fhLKXJdRHRhLmjYna8=;
-	b=UXKVGJro+GPCjo51WJYH8oxLr0hD/2y1JtzOGRbUEO13KF74rgPN6y862gp3LZvIR4iU
-	 wWiJVt1lEgUlSTiTdSrG1225R3oIn8b2UG2BlY8vyMpWP+7wdc7/LPIGA960XIggj8Plk
-	 b779PqRXeyE7loLeUAoB+RgUtTvb+FdvqYd6IrsE40iH4oeCyQNl+NMpiHxFIm/NWEnIg
-	 O4oa0UhablZOARFOmCJ8dOSWwcEM4R0pYNlyyfGWG9lv9uuHxc/S36oiGUXJO0XFHm+tA
-	 Z39K9bG05HRQnhdhjwxIefnHsHJ28YjS0i4OZehlg+qG6k+hHG2qZRxl+911P3y8Fdw==
+	bh=cZSqeel/03TSKoXTN+DGqoMjoHwUX3hWXaHKXjpSB+M=;
+	b=g6mGkumVm4Lb05d8Z0chwmD+0eAvI3ybAprBL5ZXnY9X9RiO5xllXH9CgGBGugW3hs5U
+	 OXXNsU/KhtzqJKFrWZUsF1E+NBpTqCS4OeyeWGpB6xBOOZwenCpRKn78XHQlDiziJzFkX
+	 57laT0j4RYC+6C+a9CGh2T0KAxg/ZXFuJokXrpjkWa48QbYZk3/NeeXsGZLCJkz+5Hq3p
+	 YbY0bA75H13B9aRWpibuM3yiMWdpiTh6m2UEkp3sEmTq5UBg81b5B5nU4c4DGNwtUfosu
+	 sjN9vpedJgR6xHYp9u21R4HyuCoa2swWVNA9vdmScoB59S4FdNP10HuOkcTqncu3rxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="b/1HVhFH";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtmNtgIo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C93EA606A31A;
-	Tue,  1 Dec 2026 12:53:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0029E606A31A;
+	Tue,  1 Dec 2026 12:56:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b/1HVhFH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E61441F00893;
-	Tue,  1 Dec 2026 12:53:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtmNtgIo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B61F1F000C1;
+	Tue,  1 Dec 2026 12:56:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796129627;
-	bh=Ifa/x6HjY7VSDJLiRIi4Vnq79fhLKXJdRHRhLmjYna8=;
+	s=k20260515; t=1796129794;
+	bh=cZSqeel/03TSKoXTN+DGqoMjoHwUX3hWXaHKXjpSB+M=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=b/1HVhFH3UC4JeenHEFiQPirALKvXm5DFpgjHFNTcJ3KgJu8WFLZ4uXR+uTybZ+xf
-	 OPsthddywX/79xMgso+nYuDPOTdHYz4slQP48xF5vNenFI+8Z/X+/QTI6ggofQ89tb
-	 jziz5ol2cl1BbSdBXIbRaIRsgytPxHF9/STeY9yh5YFpB2HwsOTmGXndfdynYz7Zc7
-	 G/hGiz1JntoGDNSiKAMIqp6tc1RataasYOYLdascEd0NHS/S4lsftO+AM+schzRHVl
-	 LuKkbYwGkrtHB9H0IjdpaA8J1gAyqYfCdmu74QoY2DQTUcNTSdUCavCJLQ/eL5rVnh
-	 lh445Ui78VqjA==
-Message-ID: <81343316-a3d5-4210-838b-ea524f666c38@kernel.org>
-Date: Tue, 1 Dec 2026 13:53:43 +0100
+	b=mtmNtgIoUdvVXZGQhOVK7XlBo9qpsacw9WVoqBIM+HrQu0nIxPG430io0UkX3tF2l
+	 s60e4mCZK0nhDkg8SEkl8ah/lMZLozm/eS8uiERpS7HC1J7N6KHJhOGCL+YQY8CsPd
+	 NR2b0hWttFXXLusMLwdZrjIqgXUoJQsVlXQEgemxd33Z9rbc01tpHj1rcy8uo64mhk
+	 IX544o4pLRlWuJ82csyhOzmiJMIBtDukfus0wXlZp886HtHYkj89KZ7C8pV6P1ZA3T
+	 rGV+c1ZXvUusQ15gnGfqQwFjp7pfjXK/DYtL5j6IFNcixO4kEUhnvrgROoee7vNCMG
+	 ROyQQ5O1zckOQ==
+Message-ID: <1482eb78-0306-4d3a-9ada-c699c6a32cc0@kernel.org>
+Date: Tue, 1 Dec 2026 13:56:31 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -52,88 +52,54 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/7] media: s5p-mfc: fix seeking and some v4l2-compliance
- failures
-To: y-asai.0816@docomonet.jp, Marek Szyprowski <m.szyprowski@samsung.com>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
+Subject: Re: [PATCH v2 1/3] media: v4l2-common: add V4L2_PIX_FMT_Y10 to
+ v4l2_format_info
+To: Quentin Schulz <foss+kernel@0leil.net>,
  Mauro Carvalho Chehab <mchehab@kernel.org>,
- Kyngmin Park <kyungmin.park@samsung.com>, Kamil Debski
- <k.debski@samsung.com>, Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261130-s5p-mfc-seek-v1-0-6787e278c1d1@docomonet.jp>
+ Mehdi Djait <mehdi.djait@linux.intel.com>,
+ Michael Riesch <michael.riesch@collabora.com>,
+ Heiko Stuebner <heiko@sntech.de>, Bryan O'Donoghue <bod@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ Quentin Schulz <quentin.schulz@cherry.de>
+References: <20261102-v4l-y8-y10-csi-vicap-v2-0-0a4149d96dae@cherry.de>
+ <20261102-v4l-y8-y10-csi-vicap-v2-1-0a4149d96dae@cherry.de>
 From: Hans Verkuil <hverkuil+cisco@kernel.org>
 Content-Language: en-US, nl
-In-Reply-To: <20261130-s5p-mfc-seek-v1-0-6787e278c1d1@docomonet.jp>
+In-Reply-To: <20261102-v4l-y8-y10-csi-vicap-v2-1-0a4149d96dae@cherry.de>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 30/11/2026 14:02, Shigeaki Asai via B4 Relay wrote:
-> On the ODROID-XU4 (Exynos5422), MFC decoding stops after a seek in
-> Kodi on LibreELEC, which uses the FFmpeg v4l2m2m decoder.
+On 02/11/2026 21:22, Quentin Schulz wrote:
+> From: Quentin Schulz <quentin.schulz@cherry.de>
 > 
-> Patches 1, 2 and 4 fix seeking. FFmpeg drains the decoder with
-> V4L2_DEC_CMD_STOP before a seek and resumes it with V4L2_DEC_CMD_START,
-> but the driver did not handle this sequence correctly.
-> (FFmpeg also needs a fix to queue the empty capture buffer again after
-> a drain. I will send it to FFmpeg separately.)
+> Add Y10 format to the v4l2_format_info table.
 > 
-> Patch 3 reports the supported H.264 profiles, so that applications can
-> use another decoder for profiles that the MFC cannot decode (e.g. High
-> 10).
-> (FFmpeg does not check this control yet. I will send a patch for it to
-> FFmpeg separately.)
-> 
-> Patches 5, 6 and 7 fix failures found by v4l2-compliance.
-> 
-> Tested on the ODROID-XU4 (Exynos5422, MFC v8) with a 7.3.4 kernel
-> (LibreELEC):
-> 
-> - Kodi plays and seeks H.264 and MPEG-2 videos, with no errors or
->   warnings in dmesg.
-> - fluster, JVT-AVC_V1 with FFmpeg-H.264-v4l2m2m: 122/135 passed. The
->   other 13 use features that the MFC does not support (Extended
->   profile, FMO), are decoded wrongly by the MFC itself, or hit a crop
->   offset issue in FFmpeg.
-> - v4l2-compliance 1.32.0: 42/49 passed without this series, 44/49 with
->   it. The remaining 5 failures come from reading controls and formats
->   before the stream header is parsed, and from the limit on the number
->   of instances.
-> 
-> The analysis, the code and the changelogs were prepared with the help
-> of Claude (Anthropic), an AI assistant. I wrote this cover letter
-> myself, and Claude checked my English. I reviewed the code and tested
-> it on the hardware myself.
+> Co-developed-by: Michael Riesch <michael.riesch@collabora.com>
+> Signed-off-by: Michael Riesch <michael.riesch@collabora.com>
+> Signed-off-by: Quentin Schulz <quentin.schulz@cherry.de>
 
-Nice series! Thank you for working on this, I'll merge it.
+Reviewed-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 
 Regards,
 
 	Hans
 
-> 
-> Signed-off-by: Shigeaki Asai <y-asai.0816@docomonet.jp>
 > ---
-> Shigeaki Asai (7):
->       media: s5p-mfc: clear the EOS flag when a buffer is queued
->       media: s5p-mfc: support V4L2_DEC_CMD_START
->       media: s5p-mfc: report the supported H.264 decoder profiles
->       media: s5p-mfc: keep the remaining capture buffers queued after a drain
->       media: s5p-mfc: support VIDIOC_TRY_DECODER_CMD
->       media: s5p-mfc: allow subscribing to control events
->       media: s5p-mfc: do not fail V4L2_DEC_CMD_STOP when not streaming
+>  drivers/media/v4l2-core/v4l2-common.c | 1 +
+>  1 file changed, 1 insertion(+)
 > 
->  drivers/media/platform/samsung/s5p-mfc/s5p_mfc.c   | 17 ++++--
->  .../media/platform/samsung/s5p-mfc/s5p_mfc_dec.c   | 66 +++++++++++++++++++++-
->  2 files changed, 76 insertions(+), 7 deletions(-)
-> ---
-> base-commit: 0b19af378cd5004bdf6bfaf7b3809fbbb0711a9b
-> change-id: 20261126-s5p-mfc-seek-10faff7c28e3
-> 
-> Best regards,
-> --  
-> Shigeaki Asai <y-asai.0816@docomonet.jp>
-> 
-> 
+> diff --git a/drivers/media/v4l2-core/v4l2-common.c b/drivers/media/v4l2-core/v4l2-common.c
+> index 11ab684024c54..8d5020e3d5e2a 100644
+> --- a/drivers/media/v4l2-core/v4l2-common.c
+> +++ b/drivers/media/v4l2-core/v4l2-common.c
+> @@ -333,6 +333,7 @@ const struct v4l2_format_info *v4l2_format_info(u32 format)
+>  		{ .format = V4L2_PIX_FMT_YVU420,  .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 3, .bpp = { 1, 1, 1, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 2, .vdiv = 2 },
+>  		{ .format = V4L2_PIX_FMT_YUV422P, .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 3, .bpp = { 1, 1, 1, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 2, .vdiv = 1 },
+>  		{ .format = V4L2_PIX_FMT_GREY,    .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 1, .bpp = { 1, 0, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 1, .vdiv = 1 },
+> +		{ .format = V4L2_PIX_FMT_Y10,     .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 1, .bpp = { 2, 0, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 1, .vdiv = 1 },
+>  		{ .format = V4L2_PIX_FMT_Y12,     .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 1, .bpp = { 2, 0, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 1, .vdiv = 1 },
+>  
+>  		/* Tiled YUV formats */
 > 
 
