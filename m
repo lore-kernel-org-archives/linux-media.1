@@ -1,110 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796115360;
-	b=il8QLGVgvWITZJ4cB98pNh/i/LQLSrg/7RmoV0WNBZU9ue4ZdHcqeqvVi6qAYZKdfMwe
-	 hWmFrdlGpzeiwy/zdw5QUnNqccdD1bFgMyajQ/zyslwLwyXqMzEU+IVGbx618Z2XzjH8/
-	 EYpwLoUlSiidp44/9b/A69+ZlYoaOtIra+uAwHHNm4qy/o8ptEQweRhHfTyoh5790gZYc
-	 ZImVxNmGXTSUTQ5P9qtS/Wq2TMZxq4k2KL5VQy8ZM5MJSNNu5fXBaVWSr5NsTUHIUG4RH
-	 I3JZTK4mOHwwKy2NXNV4FyccbElwfO1+Cnnhb+uWXh2T1b/qLRhmkPtO7wE0ONpSCsg==
+	t=1796115635;
+	b=tteqvhUmbYi02SyB+Ygb37buX6P3XEVAxRjmTDlE3i5lCqwIGX9iGYXCrfrsKtWtyF2V
+	 ZFwUU8dgvCIhBCnp+k2//oVSeQ7bx9KDiYSOM6Hxqac8HEzXzoRJELLw9Z3e4VEbllKUA
+	 fU+H/5WyZDTwFJ57eQk1DqbmZvKsnGpjlffHsg5o0E8dcuyQVZPMZ+TTFkEsLrQq8bnVl
+	 8MUcGODEWfhDqN9Xz2XuPpvryXmsBuz6bm9VXDlUSO/lbfYTR3ARZypwbsnlDFccxX1PT
+	 XHiNmzMXNiiv7RSUz66JWD5sobzkHbKJ6/qXD4AuQBJ0XBJku4xqh58il2DWP4sizKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796115360;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:Content-Language:To:Cc:
-	 References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=9lTuGEUMxWbrxuzqC01ewCbe+DPeKQC0yVx1rmKMeK4=;
-	b=sceo7NbT8y8xkAugM3udKMy96MHzrbaQ/rRHvuAxI8wB4/xAMgQjrW73HUgXm7MjCnvH
-	 3U4EC4HYJpFhlhT81GTnZZTxFSMugHTwLpYNeKotkDtc6yDkilOe+qJhuSrxC8fM/KYS3
-	 UbGwO/Fk9XSw3OroWkaH/0+HEWHWoTPhd0h3ANbGHOyR352muiDk2LPfEAzHna+HjRU5d
-	 irjK4Gj6ATBS2ba2Ov/EqMxc0k2KvWyW4hAh8vjntsy908zSasbbA3S6sognA8yrvwUYp
-	 ERu7aeuF+ZTTYfzs6rIIIaHP+ifQMn1dVRvnykX3sLhFeljbNSdEtuiQXdmZuwLwz7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796115635;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Kpf1k9LFw9GSTBLFXc/X6neMJQzoFkucyYUTmW+b7BM=;
+	b=YSOD++DJP0nCyvhha9nIN4Dom1TSj93OoWlWckuP4t+i4lxhJIDoZeop6E/3VmkVmDkU
+	 oawFlTNZi5qSNz0eWCg1Abq4wWobJfBm5+ncwsTyKxR/LEY/ygHc0FHwFodu6iQB30UxK
+	 jsKS2l4Vzyfvxw87wwkj4p35JesL6LM9g+jYvh/woPshzk2GTbXRNffo2Z5S55dsOJwh1
+	 Rt2715NZCOvtKXZh9S0lWIZt8w4i39NW66IX8kIOdvJDVjAXGpxs3UOkPbirJYlpzVohD
+	 m73v9k2pnLdMcaxc0TBN5e1r6NRL1KsTj+Lx/5FlsO8TtsZoPRDNPsKpWnr2O/vqLMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iSRNYLxs;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DEGzud7K;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GScrXPMO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE83D606A325
-	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 08:55:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE83D606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64963606A332;
+	Tue,  1 Dec 2026 09:00:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iSRNYLxs;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DEGzud7K
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B18DBvY1240001
-	for <linux-media@vger.kernel.org>; Tue, 1 Dec 2026 08:55:59 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	9lTuGEUMxWbrxuzqC01ewCbe+DPeKQC0yVx1rmKMeK4=; b=iSRNYLxs2gieL55x
-	hOlGY3QvyyHbpUM65v+e7JtTf7ul64S8ngye6ZWBH1BcrFS3Nh42mL+np3A8XQq8
-	pepPBdrCOSPDypsKX3HOsMbvp50nzg1burv5FrEoF7oXsDetTYhJExSzIkF+2rCx
-	p2z0QiMX9rCRoyZBqS1oZph7eemHw9ysftIUTraV3z/5NjOoSK+yfgvWREyn4p9L
-	6ljMoUT7nAe7edgxulbzXJUDdBECf1Uv1aiaryoiR+REHAKkW7Fhy/NAcfzBou8X
-	X80tmNF3wP87+Te6jFEBpAbZU2jI5NiTljEoLUmRHPt252bteYYC/Cm6I4qnP2RR
-	IqJvfg==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9nb61dgu-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Tue, 01 Dec 2026 08:55:59 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-3869865a304so12954299eec.0
-        for <linux-media@vger.kernel.org>; Tue, 01 Dec 2026 00:55:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796115359; x=1796720159; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9lTuGEUMxWbrxuzqC01ewCbe+DPeKQC0yVx1rmKMeK4=;
-        b=DEGzud7K+OIeq9t36sX2e0le/U3CDWxCnvpDOdy5JrQLFlw2eOjXSiC7aWp89Gze7O
-         7JMq6NsQPkKdQPw+OnKL6Mh9N2KevUNjqVB5v69kTumvtC1l9S+6kvU8vrtlQcj2A0a4
-         Bs9+8tjfX/tVL+BS/Ea+Rgo5oG33FWkfB7zlhfX5+E5p5gHkdHS7cYS11OoqX4xEIMhw
-         cNpVS8CvaKk7R40Bdt5ZW/cKBN87BNssAH6U2yMHzoi2lKpZR72Tch7XSxPtQfvnvYLj
-         W2DOxfIRtujy3UKg8UTJFe9VcifRqwXtpiLxqUvPSIIqwxFsSooAjqVykkqBC8VMWN/g
-         SM3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796115359; x=1796720159;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9lTuGEUMxWbrxuzqC01ewCbe+DPeKQC0yVx1rmKMeK4=;
-        b=MKGQLsN0M1JnhBmeFL3INGsq5hbXp0A88Fm/vd8djQXfx3mgskRPCc4ahRXdc4Nwcn
-         OiIQxU0uUqF/IXMk2kNNkP7oLiZBHA9YSZeSdAQZ98DAYzQv82yJ6j7sCx3NhC/whl7I
-         9DqQ2lJMD8Sm5qu0iY3RNOKDhIrtiTcVvvgk1vnlC0g18WCzQARcxvGyulON3FDlxPMb
-         ZxohY7kNa61sC8tIrhAesQwUFt0PY13KrUtE6QT3vOy9ogG/POHG45Xgfsnhm4nQCn8g
-         4rxcMBkv3qVKhs+qaOg+c4LlcU9ArIWGVA/yhYL6XStRLqUDLxzvB0O64pLtNa8g6J5Z
-         XaGA==
-X-Forwarded-Encrypted: i=1; AL+hErEuzXrTV84WqsvnujP+aWAAoOu1wOsrkiRnNbiV13BXrrFiXyf9XnSqtUXMsQpA+1nperrJ0r7lDdB2/g==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/TzvHB6oIzXvty27rn1R9KP+tD81Smbpwqeu+OOLSyRM/f8KiH
-	TNZNoGfsGhQySWjTJ6j1DMWctoJ3BDh6pp7uz/tzEvx//8x0VoAQzFB5+XbGqM2yZ9qTtn1vHhF
-	is972eKw3rgKcxqByzKgQpd9y/EP+3AVvTEvor85GknK8Nf8v78x1lv8kuefJCNqvZw==
-X-Gm-Gg: AZFdTZfNrY/ktrIhfbPqvHgHxIK2rd+Rf031VHg4JyHBJsNMbLmftsd8wPp6smK+EDh
-	cpFK8PxkhxMacbXLxfSsx01ItfgL+GzdHiEVvDiXAk6lCUJ+NQ3fcCk0MagKlploAwPD29XEDWk
-	jNQHXQ8jmd/uceHRJu5r9R+niYc8XcUffC9J+izj8QSbXAs70UoD1zlaCM2NIxWATKmxCunJ3p1
-	19MumSewJcXL1M7ekFFkwRWbaR5Z0l8JmsnIdxg9nfkszpiOVWBQkVISyxd+YodJEQSPN4ORw+E
-	6+MtVoSzMfa8FzxMLqeaA5ArEXQW9CufZ1Ss175na/rTlfT9qhnRErKal5Qhd6+GIoC16AZgkEO
-	EUCRjUX4lnDpVMK1j+LUaiGPK58wjUHK2zYBDs6pokeZ3p12y1vo3fKhPac8juFym0BJOajq4EM
-	GZaSA=
-X-Received: by 2002:a05:7300:f797:b0:386:95e7:848c with SMTP id 5a478bee46e88-38695e79009mr32167361eec.7.1796115358541;
-        Tue, 01 Dec 2026 00:55:58 -0800 (PST)
-X-Received: by 2002:a05:7300:f797:b0:386:95e7:848c with SMTP id 5a478bee46e88-38695e79009mr32167345eec.7.1796115358040;
-        Tue, 01 Dec 2026 00:55:58 -0800 (PST)
-Received: from [10.204.100.41] ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385672ce402sm101101329eec.16.2026.12.01.00.55.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 00:55:57 -0800 (PST)
-Message-ID: <ae6f35d3-03e3-82d9-3645-6bfe4cdd065b@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 14:25:51 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GScrXPMO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 596621F000C1;
+	Tue,  1 Dec 2026 09:00:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796115634;
+	bh=Kpf1k9LFw9GSTBLFXc/X6neMJQzoFkucyYUTmW+b7BM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=GScrXPMO/Th0D1+a1NV6Y/rhffxli4TlLf0hvV+2ydoRdKSU2EmV6/oNSH9sRFaFK
+	 ylTCuYFre1QWCKnomov3dgUi4MR78bQuw6nn8BopomxvtkUA3reoacFBF3SD9iubOh
+	 I3eM77YdX1kgqtSWfuf1wKK4jZp0E8Soxrsop7TCsU7c2fA7Js9MjoZDO21Tt1GpVI
+	 62O8+mPZUBuVZY7EvNGCR5s0NJ/RsdEFRqZcd13wRhTu2yGQKbVbK3DiEm6eoP1NAF
+	 6aJE+onEcUYHqCwBwFU0xgtULU319ELiI+JEHMavb5QDb/mBdYw2ABWxQbrkwG0STP
+	 yfzMbPf6KFNkA==
+Message-ID: <f1050411-2e0a-4ba4-8364-e1c0099027df@kernel.org>
+Date: Tue, 1 Dec 2026 10:00:31 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -114,101 +51,216 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Gecko/20100101
- Thunderbird/102.8.0
-Subject: Re: [PATCH v5 1/2] media: venus: hfi: disable IRQ before freeing HFI
- device
-Content-Language: en-US
-To: Myeonghun Pak <mhun512@gmail.com>,
-        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>
-Cc: Bryan O'Donoghue <bod@kernel.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>,
-        stable@vger.kernel.org, Ijae Kim <ae878000@gmail.com>,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-References: <20261023223635.3c895c4752c4-1-mhun512@gmail.com>
- <20261023223635.3c895c4752c4-2-mhun512@gmail.com>
-From: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-In-Reply-To: <20261023223635.3c895c4752c4-2-mhun512@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/4] media: zoran: add KUnit tests for capture format
+ negotiation
+To: Minseo Park <hiyoukou@gmail.com>, clabbe@baylibre.com,
+ mchehab@kernel.org, hverkuil@kernel.org, linux-media@vger.kernel.org
+Cc: mjpeg-users@lists.sourceforge.net, linux-kernel@vger.kernel.org
+References: <20261125070548.28989-1-hiyoukou@gmail.com>
+ <20261125070548.28989-5-hiyoukou@gmail.com>
+From: Hans Verkuil <hverkuil+cisco@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <20261125070548.28989-5-hiyoukou@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzNSBTYWx0ZWRfX9Bwx6HG6+JgT
- ccQGwE2pDL5sPm4qqtdpBu/lsV+m/k446v35KboBhlXwKMD/o7Me15yT6kjgcXi+hpWqGHdJTfl
- 4VPeh/yv0s8FIuhmcLaTIEhVzKIh/SE=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzNSBTYWx0ZWRfX1wVt019v3OFO
- AG2IRUunzeIpt30XDE9MCBiT1Nr8E7wbg4Dhtk67mQSrXSBZC5Jku8wKWq2lqt3IiqvmHC93YR6
- DlexSzLIDTmZBK7m0ZRT/xlc2MdM4W6uGgqAAfR2imECuXqLRaq6ZQZ+eLop1jwqlTmmsI76vHF
- d7zHOkcEuUp00HjKrcrqPl+Y0AiEcIRtYXj5A5ysrqwBrN4USXxtkyl68xKMqr7AAIf+DPR9JPA
- xMwbILLijFWtTzJDUbLwN/Yh5Ik0v8jOGrVnuVEwGTkoCGyEZYVDpLjXqtmaZlmCREbOIli868a
- AF/biOkQdHCE//FrKv+KxhLV8/X33pujOVavpMsSa3/9UFJAckfuqeB5UopKDCQqI4s2CExwGKu
- kNPcRhl29/Bd/R33JPagGyXB+5dYFhNF7zlxwZ6HOJPoazPe6Nh0vnH3J8B/aBZsuQPAklIIZd5
- Z7sJiwpkJLSFsr4iYEA==
-X-Authority-Analysis: v=2.4 cv=fc44WEQF c=1 sm=1 tr=0 ts=6b0e8b9f cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=KKAkSRfTAAAA:8 a=oHauYeV7cRVRJoA7zsUA:9
- a=QEXdDO2ut3YA:10 a=6Ab_bkdmUrQuMsNx7PHu:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-ORIG-GUID: rPcBFiK7wuG_sb16F_HeETrRK7NNIQeb
-X-Proofpoint-GUID: rPcBFiK7wuG_sb16F_HeETrRK7NNIQeb
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 lowpriorityscore=0 impostorscore=0 phishscore=0 adultscore=0
- suspectscore=0 clxscore=1015 bulkscore=0 priorityscore=1501 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010035
 
+Hi Minseo,
 
-On 10/24/2026 8:10 AM, Myeonghun Pak wrote:
-> venus_hfi_destroy() frees hdev and its interface queues before disabling
-> the IRQ. A handler that already loaded core->priv can therefore access
-> freed state even after core->priv is cleared.
->
-> Move disable_irq() before clearing core->priv and releasing HFI state so
-> both the hard and threaded handlers have completed before teardown.
->
-> Fixes: d96d3f30c0f2 ("[media] media: venus: hfi: add Venus HFI files")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/all/20260612103333.5585D1F000E9@smtp.kernel.org/
-> Cc: stable@vger.kernel.org
-> Assisted-by: LLM
+On 25/11/2026 08:05, Minseo Park wrote:
+> Check that zoran_v4l_set_format() leaves zr->buffer_size and
+> zr->v4l_settings describing the last accepted format when a format is
+> rejected, and that an accepted format leaves the two consistent with
+> each other.
+> 
+> zr_vb2_queue_setup() sizes the capture buffers from zr->buffer_size
+> while zr36057_set_memgrab() and zr_set_buf() program the chip from
+> zr->v4l_settings, so a disagreement between them makes the chip DMA a
+> frame that does not fit the buffers it was given.
+> 
+> The tests are included into zoran_driver.c because the function under
+> test is static.
 
-Checkpatch reports an error for the Assisted-by: LLM tag:
+I'm taking patches 1-3, but will drop this one. It is overkill to add a
+KUnit test for such an old driver.
 
-WARNING: Non-standard signature: Assisted-by:
-#18:
-Assisted-by: LLM
-ERROR: Unrecognized email address: 'LLM'
-#18:
-Assisted-by: LLM
-total: 1 errors, 1 warnings, 0 checks, 12 lines checked
+Regards,
 
-> Co-developed-by: Ijae Kim <ae878000@gmail.com>
-> Signed-off-by: Ijae Kim <ae878000@gmail.com>
-> Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
-> Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+	Hans
+
+> 
+> Signed-off-by: Minseo Park <hiyoukou@gmail.com>
 > ---
->  drivers/media/platform/qcom/venus/hfi_venus.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/drivers/media/platform/qcom/venus/hfi_venus.c b/drivers/media/platform/qcom/venus/hfi_venus.c
-> index bd82066bb6e77f68ac3fe1440a8b5429ad62a192..e7e4e78a186adaa7fd80deeb094ed53d54f27ba6 100644
-> --- a/drivers/media/platform/qcom/venus/hfi_venus.c
-> +++ b/drivers/media/platform/qcom/venus/hfi_venus.c
-> @@ -1689,11 +1689,11 @@ void venus_hfi_destroy(struct venus_core *core)
+>  drivers/media/pci/zoran/Kconfig             |  14 +++
+>  drivers/media/pci/zoran/zoran_driver.c      |   4 +
+>  drivers/media/pci/zoran/zoran_driver_test.c | 123 ++++++++++++++++++++
+>  3 files changed, 141 insertions(+)
+>  create mode 100644 drivers/media/pci/zoran/zoran_driver_test.c
+> 
+> diff --git a/drivers/media/pci/zoran/Kconfig b/drivers/media/pci/zoran/Kconfig
+> index 3fb3e27e04a8..fd3d3c2e5ff5 100644
+> --- a/drivers/media/pci/zoran/Kconfig
+> +++ b/drivers/media/pci/zoran/Kconfig
+> @@ -24,6 +24,20 @@ config VIDEO_ZORAN
+>  	  To compile this driver as a module, choose M here: the
+>  	  module will be called zr36067.
+>  
+> +config VIDEO_ZORAN_KUNIT_TEST
+> +	bool "KUnit tests for the Zoran driver" if !KUNIT_ALL_TESTS
+> +	depends on VIDEO_ZORAN && KUNIT
+> +	default KUNIT_ALL_TESTS
+> +	help
+> +	  Enable the KUnit tests for the Zoran capture format negotiation.
+> +	  They check that a format which fails validation leaves the buffer
+> +	  size and the capture geometry describing the previously accepted
+> +	  format.
+> +
+> +	  For more information on KUnit see Documentation/dev-tools/kunit.
+> +
+> +	  If you are unsure, say N.
+> +
+>  config VIDEO_ZORAN_DC30
+>  	bool "Pinnacle/Miro DC30(+) support"
+>  	depends on VIDEO_ZORAN
+> diff --git a/drivers/media/pci/zoran/zoran_driver.c b/drivers/media/pci/zoran/zoran_driver.c
+> index ec8ed5601f50..894653a97fb0 100644
+> --- a/drivers/media/pci/zoran/zoran_driver.c
+> +++ b/drivers/media/pci/zoran/zoran_driver.c
+> @@ -976,3 +976,7 @@ void zoran_queue_exit(struct zoran *zr)
 >  {
->  	struct venus_hfi_device *hdev = to_hfi_priv(core);
->  
-> +	disable_irq(core->irq);
->  	core->priv = NULL;
->  	venus_interface_queues_release(hdev);
->  	mutex_destroy(&hdev->lock);
->  	kfree(hdev);
-> -	disable_irq(core->irq);
->  	core->ops = NULL;
+>  	vb2_queue_release(zr->video_dev->queue);
 >  }
->  
+> +
+> +#if IS_ENABLED(CONFIG_VIDEO_ZORAN_KUNIT_TEST)
+> +#include "zoran_driver_test.c"
+> +#endif
+> diff --git a/drivers/media/pci/zoran/zoran_driver_test.c b/drivers/media/pci/zoran/zoran_driver_test.c
+> new file mode 100644
+> index 000000000000..424b2fd065c8
+> --- /dev/null
+> +++ b/drivers/media/pci/zoran/zoran_driver_test.c
+> @@ -0,0 +1,123 @@
+> +// SPDX-License-Identifier: GPL-2.0-or-later
+> +/*
+> + * KUnit tests for the Zoran capture format negotiation.
+> + *
+> + * This file is included at the end of zoran_driver.c so that the tests can
+> + * reach zoran_v4l_set_format(), which is static.
+> + */
+> +
+> +#include <kunit/test.h>
+> +
+> +/* zoran_card.c: PAL square pixel timings, the largest supported geometry. */
+> +static const struct tvnorm zoran_test_pal = { 944, 768, 83, 880, 625, 576, 16 };
+> +
+> +static const struct zoran_format *zoran_test_format(u32 fourcc)
+> +{
+> +	unsigned int i;
+> +
+> +	for (i = 0; i < NUM_FORMATS; i++)
+> +		if (zoran_formats[i].fourcc == fourcc)
+> +			return &zoran_formats[i];
+> +
+> +	return NULL;
+> +}
+> +
+> +static struct zoran *zoran_test_alloc(struct kunit *test)
+> +{
+> +	struct zoran *zr;
+> +
+> +	zr = kunit_kzalloc(test, sizeof(*zr), GFP_KERNEL);
+> +	KUNIT_ASSERT_NOT_NULL(test, zr);
+> +
+> +	/*
+> +	 * zoran_v4l_set_format() only reads zr->timing and only reports
+> +	 * through pci_dbg(), so a zeroed struct pci_dev is enough.
+> +	 */
+> +	zr->pci_dev = kunit_kzalloc(test, sizeof(*zr->pci_dev), GFP_KERNEL);
+> +	KUNIT_ASSERT_NOT_NULL(test, zr->pci_dev);
+> +	zr->timing = &zoran_test_pal;
+> +
+> +	return zr;
+> +}
+> +
+> +/*
+> + * A format that fails validation must leave the device state describing the
+> + * last format that was accepted.  zr_vb2_queue_setup() sizes the capture
+> + * buffers from zr->buffer_size while zr36057_set_memgrab() and zr_set_buf()
+> + * program the chip from zr->v4l_settings, so the two must never disagree.
+> + */
+> +static void zoran_set_format_rejected_keeps_state(struct kunit *test)
+> +{
+> +	const struct zoran_format *bgr32, *rgb555, *bgr24;
+> +	struct zoran *zr = zoran_test_alloc(test);
+> +
+> +	bgr32 = zoran_test_format(V4L2_PIX_FMT_BGR32);
+> +	rgb555 = zoran_test_format(V4L2_PIX_FMT_RGB555);
+> +	bgr24 = zoran_test_format(V4L2_PIX_FMT_BGR24);
+> +	KUNIT_ASSERT_NOT_NULL(test, bgr32);
+> +	KUNIT_ASSERT_NOT_NULL(test, rgb555);
+> +	KUNIT_ASSERT_NOT_NULL(test, bgr24);
+> +
+> +	/* 4 bytes per pixel, so the line alignment check cannot trigger. */
+> +	KUNIT_ASSERT_EQ(test, 0, zoran_v4l_set_format(zr, 768, 576, bgr32));
+> +	KUNIT_EXPECT_EQ(test, 768u * 576 * 4, zr->buffer_size);
+> +	KUNIT_EXPECT_EQ(test, 768, zr->v4l_settings.width);
+> +	KUNIT_EXPECT_EQ(test, 576, zr->v4l_settings.height);
+> +	KUNIT_EXPECT_EQ(test, 768 * 4, zr->v4l_settings.bytesperline);
+> +
+> +	/* 2 bytes per pixel and an odd width: rejected by the alignment check. */
+> +	KUNIT_EXPECT_EQ(test, -EINVAL, zoran_v4l_set_format(zr, 33, 24, rgb555));
+> +	KUNIT_EXPECT_EQ(test, 768u * 576 * 4, zr->buffer_size);
+> +	KUNIT_EXPECT_EQ(test, 768, zr->v4l_settings.width);
+> +	KUNIT_EXPECT_EQ(test, 576, zr->v4l_settings.height);
+> +	KUNIT_EXPECT_EQ(test, 768 * 4, zr->v4l_settings.bytesperline);
+> +
+> +	/* 3 bytes per pixel and a width that is not a multiple of four. */
+> +	KUNIT_EXPECT_EQ(test, -EINVAL, zoran_v4l_set_format(zr, 33, 24, bgr24));
+> +	KUNIT_EXPECT_EQ(test, 768u * 576 * 4, zr->buffer_size);
+> +	KUNIT_EXPECT_EQ(test, 768 * 4, zr->v4l_settings.bytesperline);
+> +}
+> +
+> +/* An accepted format must describe the same frame through both fields. */
+> +static void zoran_set_format_accepted_is_consistent(struct kunit *test)
+> +{
+> +	const struct zoran_format *fmt = zoran_test_format(V4L2_PIX_FMT_YUYV);
+> +	struct zoran *zr = zoran_test_alloc(test);
+> +
+> +	KUNIT_ASSERT_NOT_NULL(test, fmt);
+> +
+> +	KUNIT_ASSERT_EQ(test, 0, zoran_v4l_set_format(zr, 704, 576, fmt));
+> +	KUNIT_EXPECT_EQ(test, (unsigned int)(zr->v4l_settings.bytesperline *
+> +					     zr->v4l_settings.height),
+> +			zr->buffer_size);
+> +}
+> +
+> +/* Geometry outside the active area is rejected before anything is stored. */
+> +static void zoran_set_format_out_of_range(struct kunit *test)
+> +{
+> +	const struct zoran_format *fmt = zoran_test_format(V4L2_PIX_FMT_BGR32);
+> +	struct zoran *zr = zoran_test_alloc(test);
+> +
+> +	KUNIT_ASSERT_NOT_NULL(test, fmt);
+> +
+> +	KUNIT_EXPECT_EQ(test, -EINVAL, zoran_v4l_set_format(zr, 769, 576, fmt));
+> +	KUNIT_EXPECT_EQ(test, 0u, zr->buffer_size);
+> +	KUNIT_EXPECT_EQ(test, -EINVAL, zoran_v4l_set_format(zr, 768, 577, fmt));
+> +	KUNIT_EXPECT_EQ(test, 0u, zr->buffer_size);
+> +	KUNIT_EXPECT_EQ(test, -EINVAL, zoran_v4l_set_format(zr, 31, 24, fmt));
+> +	KUNIT_EXPECT_EQ(test, 0u, zr->buffer_size);
+> +}
+> +
+> +static struct kunit_case zoran_test_cases[] = {
+> +	KUNIT_CASE(zoran_set_format_rejected_keeps_state),
+> +	KUNIT_CASE(zoran_set_format_accepted_is_consistent),
+> +	KUNIT_CASE(zoran_set_format_out_of_range),
+> +	{}
+> +};
+> +
+> +static struct kunit_suite zoran_test_suite = {
+> +	.name = "zoran",
+> +	.test_cases = zoran_test_cases,
+> +};
+> +
+> +kunit_test_suite(zoran_test_suite);
+
