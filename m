@@ -1,82 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136374;
-	b=ILiz+EF7HWzUaNvFfewkLunFUdzGxZnCdj+MuLoBJOk1CleFvi4jT3N5egvCGetQtTnO
-	 2KT+c0gH5Wbavr/mtg7QM7SzuXS7H/0B5prw3CN+gRkcTHlBwb1RIBjbaWk7T9mkwieFd
-	 Dmuj/3yEfDjsDViIkkp7eMMS1NktyBhRyKQA9vzrZNkLgyg7lBY2fH8s2xKHMHkuSVRmL
-	 NgSLjNWrEMuTJVNXz4mKQFvuaYeqKRrID0cCWvWmPr2HMGJPlfhQ5rPkzKxP7cShklpOS
-	 SHxhS4ejPbGalbQTPZ/WiyD7sABU9klv+btxdD+S+qZfbC6KFm4zO0hNdgPG07dTkqw==
+	t=1796137231;
+	b=I8dsKpWW8DgtqFyrbLTlwjwM9ncnNqpxwYvvHJQI2OsQEv2gKWOf98x20mW6xgEBFJCu
+	 pyDd3yIHFiZUGa9GdruQkivvZ3QWejxA7yWA3YN2s+EDhXx80fcEHIhbLsxnT2Lv2ctWq
+	 8q+Zc8byCG+X5qCQI/1mUu9quLr55AXPCs/wnO1vHIiaR6Jw3VdyFojwb79jpaeek4iuY
+	 V4FsSRNhvk1hf3zA3Wmoq/Xgv2CCAusdgjNZSYmWnQ3AzoWHb1/Fnz/27eugSWUrphsQD
+	 5jPfJrt9Uz+7pAjUZr81kghCeIUjqeIyW77a1T0SdXDzecIMfHPCjtuAcDdc0ZeK6UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136374;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
-	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
-	 X-MBO-RS-META;
-	bh=gSUCwVsAIf4h2ioCm4mVKWxIwSKm//Okiov2htZEqyI=;
-	b=B2v06AT3XWPj7FK8dnIa7JH13mjVGF1TCkKcqyenaqQfNNtVhUY7+KolBQrLMP7AzMFZ
-	 u0MezrQ+I+ip2km7I+d5JcwJcDj5N+chExaix+kodpTioS43/eDOhzpPOTUK6cAIJUWNU
-	 tjF4lvBT0g3MLxyLsxC+ihgfUqtAhDZYYQmghypctm2Gr3oKjt6sxHeNNCIGD7Tmbsrvy
-	 NhnAw4x4hZkHfREQ0cet5dNdk/DWtMDpAm4AM5FpWIL/37MRrEBngQVUNAaU9/PfDV+Hk
-	 JnmyvrZ3YjM0JHlGs56tSc9CdcJh5V1HWPNF25d/R259L3pEdk1cgbiLODQ+y/65WAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137231;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=w56xJV3JC9bIn9QifjF8Coi4Lkc+P3OzZx02Bsoqgno=;
+	b=NnEGCjYe3Qbq/U6ps5rpExWEzAma0tybX49SoApbqZQRkq2p03sM2RIlTNm+QC9V+JGG
+	 t4KX/NOdmJOyEB1mnk+w40YfL7BzEkMUU/jsbD4Yyxqcv9RwAtKytKeLBDFlSU3D//QyE
+	 DVVU2y9xdsrJYG+KGD5ir3hBNSkPEI3Xo6k5dG45/dQ1Z+o8hYFqnog9YNeWiLg286a4G
+	 umjo+n6i30rPgaCR1A/bfC3riMQZPMO7sykYIph4KnGvtpi1jCv5sGPr0y27G4POb4W5m
+	 Yo9S4RBW+wjC9ZRBDBgS0swsU+mRWPoBwl+BRw3HNsLInUDDvrGX+fMxSz8HemMh3Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=e1UkEJJw;
-	arc=none smtp.remote-ip=80.241.56.172
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p4T5O1mt;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 408E7606A31A;
-	Tue,  1 Dec 2026 14:46:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 408E7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2602606A31A
+	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 15:00:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2602606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=e1UkEJJw
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jf3c139wlzMlsd;
-	Tue, 01 Dec 2026 15:46:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796136369; h=from:from:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gSUCwVsAIf4h2ioCm4mVKWxIwSKm//Okiov2htZEqyI=;
-	b=e1UkEJJw2unYkfCw7W10CMtoqumPswaoNV2w5JD5FrzRLMQZuYVzvyyacpYDiBDS5icoje
-	QxuzArs4O+jY4CkB7uQu8o/A6nEUMVBpyWI4ShI4reVNABWQ5TNHw0KvqTGpEL7hdi1HIU
-	A876Pw2iJvz7Zce+jV9Xj/kbSIqv1tXYlRY44mOjnKWNqidXPvF/07i+IBsC9KHGksi3Hy
-	BVvH9VVcxtDFxZJ0IvMg+vv5M09WSrsDEMhUhyGYt7Qieyhc/wVNiNcuhnubzADq/5Xa91
-	9/4YyLnjWeFkf5adOXykk/N4maSK4Q7zLZcjsUryBBE8CVLEumr/QCFsKBYGBg==
-Message-ID: <5a133e6a9173715422baf2ad30e5036c9f53d70f.camel@mailbox.org>
-Subject: Re: [PATCH v2 0/3] dma-fence: Properly order timestamps
-From: Philipp Stanner <phasta@mailbox.org>
-Reply-To: phasta@kernel.org
-To: Danilo Krummrich <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>
-Cc: Sumit Semwal <sumit.semwal@linaro.org>, Christian
- =?ISO-8859-1?Q?K=F6nig?=	 <christian.koenig@amd.com>, Alex Deucher
- <alexander.deucher@amd.com>, David Airlie <airlied@gmail.com>, Simona
- Vetter <simona@ffwll.ch>, Matthew Brost	 <matthew.brost@intel.com>, Maarten
- Lankhorst <maarten.lankhorst@linux.intel.com>,  Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, Tvrtko
- Ursulin	 <tvrtko.ursulin@igalia.com>, Pierre-Eric Pelloux-Prayer	
- <pierre-eric.pelloux-prayer@amd.com>, Shahyan Soltani
- <shahyan.soltani@amd.com>,  Ruslan Vagner <rusya92266@gmail.com>, "Mario
- Limonciello (AMD)" <superm1@kernel.org>, Gustavo Padovan	
- <gustavo.padovan@collabora.com>, Chris Wilson <chris@chris-wilson.co.uk>, 
-	linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org
-Date: Tue, 01 Dec 2026 15:46:05 +0100
-In-Reply-To: <DN9GZLN9FOKT.3IESTSA0G3IRP@kernel.org>
-References: <20261201091712.716354-2-phasta@kernel.org>
-	 <DN9GZLN9FOKT.3IESTSA0G3IRP@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p4T5O1mt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=w5
+	6xJV3JC9bIn9QifjF8Coi4Lkc+P3OzZx02Bsoqgno=; b=p4T5O1mtqqmTYj01RZ
+	YkulcTdEVvsX2UMjhyeSgMHi/La/EdvSBGKu4rqCNFCqDJLzmKvY4DNikKvWa1Zz
+	6jryWXTCPudYuKWW+dBM2Zi8bUngqIdMjiUULfYU/yyRAnkNGmvwkJBAVKHqVq6A
+	84JKQ5eXwP9RQgROzwksjXCF4=
+Received: from Ubuntu26.04LTS (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3vzbe4A5ru+WWMQ--.34971S2;
+	Tue, 01 Dec 2026 22:59:42 +0800 (CST)
+From: Jiaqi Shi <shijiaqi_develop@163.com>
+To: linux-media@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-staging@lists.linux.dev
+Cc: slongerbeam@gmail.com,
+	p.zabel@pengutronix.de,
+	mchehab@kernel.org,
+	gregkh@linuxfoundation.org,
+	Frank.Li@nxp.com,
+	kernel@pengutronix.de,
+	festevam@gmail.com,
+	Jiaqi Shi <shijiaqi_develop@163.com>
+Subject: [PATCH v7 0/2] media: imx: staging cleanup and remove frame interval monitor
+Date: Tue,  1 Dec 2026 22:59:37 +0800
+Message-ID: <20261201145939.840441-1-shijiaqi_develop@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -86,72 +67,64 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MBO-RS-ID: c1165d344891bbe40f0
-X-MBO-RS-META: wkubt6rqfasfqufctfecg8ba5yg6orfu
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3vzbe4A5ru+WWMQ--.34971S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Cry7uFy7Gry3Zw17AF13urg_yoW5JF45pF
+	WSk3sxC347JFs8Zr1DJ3W7AFy5X3WfCaykKwnrX34Fqa4rAasxXr18ta48tr98Jry3A3y3
+	ZF15WrWUWa1jyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEHGQDUUUUU=
+X-CM-SenderInfo: xvklyxpdtlsvxhyhz0rs6rljoofrz/xtbC7x-NIWsO4N+c0AAA3K
 
-On Tue, 2026-12-01 at 15:36 +0100, Danilo Krummrich wrote:
-> On Tue Dec 1, 2026 at 10:17 AM CET, Philipp Stanner wrote:
-> > =C2=A0 - Avoid "hotfix" rhetoric. (Danilo)
->=20
-> This wasn't about terminology. I'm questioning why this is needed as a la=
-te
-> cycle fix.
->=20
-> You pointed out that this gap already exists for a very long time and we =
-don't
-> have any reports for this causing issues in practice.
+Changes in v7:
+- As requested by Hans, do not export the frame interval monitor to
+  v4l2-core. Instead remove it entirely: it is disabled by default, is
+  only used by the CSI driver, has no documentation of a real use-case,
+  and its private controls/event have no standard equivalent.
+- Keep the legacy video node control and format handling removal. Per
+  Frank's review, legacy_api is left enabled: the remaining legacy-only
+  ioctls (STD, frame-interval) are outside the TODO scope, and the MC
+  path does not yet implement g_selection or SOURCE_CHANGE, so switching
+  would silently drop them. A full legacy removal can be a follow-up.
 
-Yes, I have understood that already.
+This series cleans up the i.MX staging media driver by removing the
+legacy control inheritance and source-dependent format handling from
+capture video nodes, and by dropping the i.MX-private frame interval
+monitor.
 
-This series is about: this is a problem, so let's merge into into drm-
-misc-fixes, some time in the near to mid future.
+Validation:
+- allmodconfig build and sparse on drivers/staging/media and drivers/media
+- checkpatch.pl --strict is clean
+- i.MX register-level and hardware DMA paths remain untested
 
-This is not intended as a "late cycle fix", just as a fix.
+Jiaqi Shi (2):
+  media: imx: remove legacy video node control and format handling
+  media: imx: remove frame interval monitor
 
-> Additionally, you mention below that you work on a proper solution that y=
-ou will
-> post soon.
->=20
-> So, why do we need this as a quick late cycle fix? Why can't we just go w=
-ith
-> your proper fix? What does the proper fix look like?
+ Documentation/admin-guide/media/imx.rst       |  31 +-
+ .../userspace-api/media/drivers/imx-uapi.rst  | 125 -----
+ .../userspace-api/media/drivers/index.rst     |   1 -
+ MAINTAINERS                                   |   2 -
+ drivers/staging/media/imx/Makefile            |   2 +-
+ drivers/staging/media/imx/TODO                |  13 -
+ drivers/staging/media/imx/imx-ic-prp.c        |   1 -
+ drivers/staging/media/imx/imx-ic-prpencvf.c   |  11 +-
+ drivers/staging/media/imx/imx-media-capture.c | 418 ++++++-----------
+ drivers/staging/media/imx/imx-media-csi.c     |  72 +--
+ .../staging/media/imx/imx-media-dev-common.c  | 113 +----
+ drivers/staging/media/imx/imx-media-dev.c     |   1 -
+ drivers/staging/media/imx/imx-media-fim.c     | 431 ------------------
+ drivers/staging/media/imx/imx-media-utils.c   |   9 +-
+ drivers/staging/media/imx/imx-media-vdic.c    |   1 -
+ drivers/staging/media/imx/imx-media.h         |  21 +-
+ include/linux/imx-media.h                     |  25 -
+ include/media/imx.h                           |  11 -
+ 18 files changed, 181 insertions(+), 1107 deletions(-)
+ delete mode 100644 Documentation/userspace-api/media/drivers/imx-uapi.rst
+ delete mode 100644 drivers/staging/media/imx/TODO
+ delete mode 100644 drivers/staging/media/imx/imx-media-fim.c
+ delete mode 100644 include/linux/imx-media.h
+ delete mode 100644 include/media/imx.h
 
-https://lore.kernel.org/dri-devel/20261127101812.2706432-2-phasta@kernel.or=
-g/
+-- 
+2.53.0
 
-
-> Now, of course the regression potential of this series is surveyable, but=
- given
-> that you say it is temporary and you send a proper fix soon, it seems
-> unnecessary.
-
-
-It's small and easy to backport.
-
-The "proper solution", linked above, once again might not be so easy to
-roll out, because (surprise /s):
-
-- fence lock and fence context lock are shared, for example in
-  sync_file.
-- Some parties call dma_fence_timestamp() from a fence callback,
-  thereby deadlocking because the fence callbacks are called with the
-  lock held. I guess these we *might* be able to port to just
-  ktime_get().
-- Users have ossified the API, most notably i915. It could be that
-  removal of the TIMESTAMP bit would have to be reverted should i915
-  regress.
-
-
-So same story as always. The toughest nut to crack for a cleaner
-solution would be sync_file, which doesn't use inline_lock right now,
-therefore is condemned to a manual test_bit().
-
-I currently am inclined to think that dma_fence_timestamp() should work
-with manual barriers for now, then the broken users be ported, and then
-one day dma_fence_timestamp() can be locked. Maybe together with the
-signaled-bit, depending on how our discussions there unfold.
-
-
-Clear now?
-
-P.
