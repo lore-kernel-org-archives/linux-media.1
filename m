@@ -1,104 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122454;
-	b=HMj9ClfUxMqRcNro3G8EJqr/Ma4gp177CyiXRMT0WpNdb9I3LGMb8zWqDdk0hCH2x/FN
-	 ypHPpH0uF79YoSj7eUx049vELAAct6zG5FMjl9DPg9gwBBjOa2XcHtRRI+h0MpigSZub9
-	 ipbfy/G1vb5hGJcpPTOUf4aSIc1GmOomnldljcrXO/R4Qv7Z6QgTb+O0QqH7cQsZHHw9c
-	 SCk9owshx/6nBljnsA2WfJi9rHypmh0gXr8Qgv5qnNl56sjPn9lfNMmndIYgShqQBF7Gx
-	 rbo9TVMKsqEEsw8/F8VskotNBq8a6vqpyiQBL9FkUrrDM9p6HmpJFAING9TycknzS8Q==
+	t=1796122649;
+	b=fQwpmAnhH7fIfyqGE8RfBudf8K7t6xyxnrBG90+mbBAqWym6P4lOAwhyhoO3VlmvJpFM
+	 otpmG8cJZx2OzaZ9ju3E5gzW5J3e+izHyZliJuJnKUM051rMEisp0HMsJrGIFkzQVCAWN
+	 Y45yQqi7gYiQuF/xZCBJxu/Pc54lhGVrrq/e9/Ka0FnR0mjHgEeDDAQAuatJdpGmOcZK2
+	 HHzNQgUIpAQsDYCNiigHj4IIxiZtpfpYvVQX/frBAiiN9aD9aqY8n5D24gxstTbRyUReO
+	 YCp22/Bx53RAtHAhkssxAcizxbDFFzYtGIkqbTGX6mi7aldH65DTa8MkqzpYrA0ar4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122454;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZpojM4nowq9z82gKnk0AZ1HHbQm9BAztEf+b/Zba240=;
-	b=dcB4p9botTRu4ljvNO4+OVw9WF1KxVS1MPxt/rkx5m3M/Knj4EYrXhH/oowA2LGqFffW
-	 ARmUKhNGDd5uPl/O0RAm6AYefGcut1yhdOvKm5sR1XTVq5Af6i64lZfiHBZdUVXtWeB3h
-	 fwh8RaIRABDavYwi2kKnhslfthtmm9p3/9goBgomhwepYulvc5sSkI5JnRvQ3CIJcBQY9
-	 awIEEcXaJI1ZqsKfQlEkcqzANMLLF6C4VtdghTwUycTJWB1g8+Fu3EJVvNllp23hruUGP
-	 HGjKmzicXh9f97HtUZ+usB1cNaW/rYiqJlgeS+PnEW9RAYdNhqF9A3umV3YkyZ0uVpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122649;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mkvWh19CVFdTOrC4Z0qNqPw1uRirP0iV9ZNaoeqiTeM=;
+	b=WLSnQ7mEbJ9/8BsYBjTbKk0yopK/nkNM9Q9Rqj2/8esiPkVVqrbptpEO0TEs+TDDYqiz
+	 GKn02E4rNtYyt3qLXGuzLRcCSIlZzncXxy2EarsPmDIXvcBA4qphHBfX2CEvaGByajTzr
+	 UB73vvScua1wjwuOCAw5/Fm+S1l/bEQWlDcarq3TDEtiFPydwlPy/p9DF7DApcJe4LxNN
+	 gQiafrFFRrvlCpaAhbZV6rKg2Sgaq8e4mSd8/6czMzBzwleAWngOl7jXng8GDoWAjoPAT
+	 AG6ljacjEqC2DTFe2RZiAjNRO47aLWICXdKPoCs+juwMH5Pa+Ozd34h/omGOGj1YcaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hm4elc+1;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=ejUkxk+u;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB07E606A31A
-	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 10:54:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB07E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE28606A31A;
+	Tue,  1 Dec 2026 10:57:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAE28606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hm4elc+1
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-35159e0092aso1183432eec.2
-        for <linux-media@vger.kernel.org>; Tue, 01 Dec 2026 02:54:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796122453; x=1796727253; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZpojM4nowq9z82gKnk0AZ1HHbQm9BAztEf+b/Zba240=;
-        b=Hm4elc+1xEFyjZRpwJ8ihYQx/m2auAC+w6TSeJKyQvjdag5XXQlJZe6gc0UakwiC7J
-         fvjuArEJIJMwS+Uj4Hu5urMX2gWmxOsqf9JJetVtq0OvxGD4Fpx43HC7dCk4HQ2wsHhh
-         hoN+EbTPiYxcfbgXPM3FiHIUfdnDj0Ap/IxgHtW0bbW1eIqVKewZX5VDLyC8KjqIsOda
-         cgMM6gJc12PMprGtijR4G4OMZwLklAAZmgPWdX0MuYgLp+OipJNaztzsElIEHt/HBOQ1
-         pC9PoRXmCrrpEAxJgDnQQeXbCVRlA315fNd2B1JvkkEWvxAuwDWeOuh61T2qzwenZHGM
-         6IEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796122453; x=1796727253;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZpojM4nowq9z82gKnk0AZ1HHbQm9BAztEf+b/Zba240=;
-        b=kRNrKw9/lbnb5pwmhkHdlZfNtA4WhnsWRusYsq0w/R3V1c3NFtIQKRvVGUbgbL+Hox
-         EnRIwthOm+pjlSBL0ymf7vgh9j77ZqY0L22fJbg11bfFu1t0s13sFSQf5yTZBdQHRChl
-         CFbGaI3/r6daTiP7UHScDZPOdAT4lR99daXpGRahWu+ZcQMD/WzuFaAcbmMmeOtR03oe
-         08Lhs4fBU4eS7ansbzGni8q5krTL4jyavis4b+GMVvLr58i5E9x0LuzrNqgThqCHHb6y
-         Lg9FmBuWb/G6DDEkuDh2doanpdc+AYpCYunQiD1B5iogklLsI8zwZIrho7NZnGzHN0FX
-         ghQA==
-X-Forwarded-Encrypted: i=1; AL+hErE1wEsDKnxqV5fSrfMmQZacNPpHcQL7uW3K9/Bz1KNyu0GHxrBhU/9cQc48ySzaTcY++8nB/jAVI88Naw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8rME56Y/RjGuEokzH0rrYlYMq1rser1KcH6Ux/N2iUp1A4zPWR
-	9bNfqLw/Gu5ub/ColadtPJigEvF0LHqfsBdyJeaIjOjvvP+V6U6aX51E
-X-Gm-Gg: AZFdTZeEB1lp8o0t4bwvb4Z0HgLgC8ctwzwpAVMf6d/Wfnos2GsorK+hVxoubZ+nB4z
-	EYZPov+RNg9eoibtH06BZ0VAiJDiYhfhOnGkVo1SfYXoAcaGo69jgBMU9RIN1Dw6fWbcdFf2py3
-	JmbNOJFQ3I0reLZVSy/6+NQKxFnAdVGF1HwojcbLy9tP4+C7rTNTrFAP/KvleWsvVsgzzD7zl59
-	GV+y7ikoR0SjTBU25DHlDGzZzF+7TUSHz/IOnu1seoIRNTXKA26c//hkAszUQa222ZfZZ2No/I3
-	o9kdzevbrippXN6WcaHhhsToU+hqEruSsdz6zSOzqwfWAo1Ezy1MWrTVIy3LKEaMZUdbvlM3WZ+
-	PhTiwDKtfQ0/PC6vpDCliaUcO1peBuRDH7mFqxDpk+xsKgiPUDb2BI4CuF3LWn5+VGvHENx2tCQ
-	X9exV6QXRVNaxkcShYDx6030yh0Chishrr+368o6bQcghhXPXtazVToGC7tFAegJZTT6g9KXrJP
-	5fnW4ZT9RbIq9s6MBi10P4MD4VNoDBXExlRId32rjv9zkiS6TEVWCJJeS9PeunOmUiEO8rx1Spr
-	7SpHYtXtF0Y2TeiEsm6ttqkPU75komBayN7sEDYNkt5s6FNmQvR02npv/6wmRtirZQu+AL6MF/6
-	Mikpe5UBSHeUM9dytsMdAS/W70LX7RKrncWQcX9+RA93Wfbc4CHt9afYUfeqE4U4ha8sQlqV4qD
-	30cPDDE4cN7bSY
-X-Received: by 2002:a05:693c:63d2:b0:386:c9b4:86e9 with SMTP id 5a478bee46e88-386c9b4a666mr30101342eec.2.1796122452916;
-        Tue, 01 Dec 2026 02:54:12 -0800 (PST)
-Received: from esteban.lan ([2001:f71:5160:2b00:ae2a:b9d5:71b7:3bb9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386b9bdafb5sm75005584eec.9.2026.12.01.02.54.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 02:54:12 -0800 (PST)
-From: Antoine Pichot <antoine.pichot@gmail.com>
-To: Tony Garcia <tony@loafecho.com>
-Cc: Ruslan Bay <ruslanbey@proton.me>,
-	linux-media@vger.kernel.org,
-	sakari.ailus@linux.intel.com,
-	mchehab@kernel.org,
-	hansg@kernel.org,
-	andriy.shevchenko@linux.intel.com,
-	dan.scally@ideasonboard.com,
-	djrscally@gmail.com,
-	dmanresa@gmail.com,
-	dave.stevenson@raspberrypi.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/9] media: i2c: ov7251: fixes and infrared strobe for Surface Book 2
-Date: Tue,  1 Dec 2026 19:54:09 +0900
-Message-ID: <20261201105409.503504-1-antoine.pichot@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <listreply-54add1dd7a4c348da7bd@loafecho.com>
-References: <20261113024059.1087031-1-antoine.pichot@gmail.com> <listreply-e807c0bae167d0ba7e4b@loafecho.com> <listreply-54add1dd7a4c348da7bd@loafecho.com>
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=ejUkxk+u
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:From:Reply-To;
+	bh=mkvWh19CVFdTOrC4Z0qNqPw1uRirP0iV9ZNaoeqiTeM=; t=1796122648; x=2111482648; 
+	b=ejUkxk+un0KlwPA6Zd+08hJWeseiXb1fUerj7tVR+OmMyBLIrwuK7zYlBuT9EdYI1Qbt8+By171
+	AgOwd+fGnar6JxXjyut+XuddeK5Z6rvJQ2kuq9huVkBJKwrUHMlWB1PvxDGnH2BXgJBXd67KX7xSU
+	Ag/O4ks7M5RO9jA7b6s5Vnm9+muYxqZoFibXnK/q7hWsTRQgMkgjvehZg02FOXAHr/24Go3ujKZS6
+	6PWD8h3JhzBECcO8DZhjRM6pVfvLoIBQPt3vKjdPvQ2hb3khhjoMnEGsbADH8vJxlLDibxgan62OR
+	kafMESfmdLcS+zi1YZt00q5ZM481bQfHkR6A==;
+Received: from [81.79.79.1] (helo=[192.168.0.116])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+	id 1xYLXu-00000000bjQ-3LWg;
+	Tue, 01 Dec 2026 11:57:14 +0100
+Message-ID: <b1fbbeee-4521-4ccf-8f2b-d399cf1f6bdb@igalia.com>
+Date: Tue, 1 Dec 2026 10:57:13 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -108,32 +58,103 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/3] dma-buf: dma-fence: Fix timestamp misordering
+To: Philipp Stanner <phasta@kernel.org>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Matthew Brost <matthew.brost@intel.com>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
+ Shahyan Soltani <shahyan.soltani@amd.com>,
+ Ruslan Vagner <rusya92266@gmail.com>,
+ "Mario Limonciello (AMD)" <superm1@kernel.org>,
+ Gustavo Padovan <gustavo.padovan@collabora.com>,
+ Chris Wilson <chris@chris-wilson.co.uk>
+Cc: linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org,
+ stable@vger.kernel.org
+References: <20261201091712.716354-2-phasta@kernel.org>
+ <20261201091712.716354-3-phasta@kernel.org>
+Content-Language: en-GB
+From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+In-Reply-To: <20261201091712.716354-3-phasta@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Tony,
 
-Thank you for testing Howdy end to end, it's great to see face unlock
-working on the Pro 7. I've copied Ruslan, as his series is cited below.
+On 01/12/2026 09:17, Philipp Stanner wrote:
+> fence timestamps can be written and read without any memory ordering
+> since, presumably, forever. This can cause real bugs for parties whose
+> algorithms depend on valid timestamp values.
+> 
+> The current misordering allows for the bit DMA_FENCE_FLAG_TIMESTAMP_BIT
+> to be read as true before the union containing the timestamp actually
+> gets the timestamp set. Thus, a reader could interpret the list-head in
+> the union as a timestamp value by accident.
+> 
+> So currently, both direct users of dma_fence_timestamp() and parties
+> that check the flag DMA_FENCE_FLAG_TIMESTAMP_BIT manually rely on UB,
+> which is especially likely to produce bugs on weakly ordered
+> architectures.
+> 
+> Fix the problem for now by adding appropriate memory barriers to ensure
+> ordering.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 76250f2b743b ("dma-buf/fence: Avoid use of uninitialised timestamp")
+> Signed-off-by: Philipp Stanner <phasta@kernel.org>
+> ---
+>   drivers/dma-buf/dma-fence.c | 9 +++++++++
+>   include/linux/dma-fence.h   | 6 +++++-
+>   2 files changed, 14 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/dma-buf/dma-fence.c b/drivers/dma-buf/dma-fence.c
+> index bd58688b81a7..ccb8258690f7 100644
+> --- a/drivers/dma-buf/dma-fence.c
+> +++ b/drivers/dma-buf/dma-fence.c
+> @@ -378,6 +378,15 @@ void dma_fence_signal_timestamp_locked(struct dma_fence *fence,
+>   	list_replace(&fence->cb_list, &cb_list);
+>   
+>   	fence->timestamp = timestamp;
+> +	/*
+> +	 * TODO:
+> +	 * This is a (temporary?) fix to prevent misordering until we can
+> +	 * completely remove the TIMESTAMP bit.
+> +	 *
+> +	 * The counterpart of this barrier is the test_bit_acquire() in
+> +	 * dma_fence_timestamp().
+> +	 */
+> +	smp_mb__before_atomic();
+>   	set_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags);
+>   
+>   	list_for_each_entry_safe(cur, tmp, &cb_list, node) {
+> diff --git a/include/linux/dma-fence.h b/include/linux/dma-fence.h
+> index 64330bf52561..fcfdf302f1d9 100644
+> --- a/include/linux/dma-fence.h
+> +++ b/include/linux/dma-fence.h
+> @@ -718,7 +718,11 @@ static inline ktime_t dma_fence_timestamp(struct dma_fence *fence)
+>   	if (WARN_ON(!test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)))
+>   		return ktime_get();
+>   
+> -	while (!test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags))
+> +	/*
+> +	 * The test_bit_acquire() calls order against the
+> +	 * smp_mb__before_atomic() in dma_fence_signal_timestamp_locked().
+> +	 */
+> +	while (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags))
+>   		cpu_relax();
+>   
+>   	return fence->timestamp;
 
-The "DPHY non-recoverable synchronization error" string comes from
-Ruslan's IPU4P series ("[RFC PATCH v2 09/12] media: ipu6: Add IPU4P
-ISYS ISR handling"). Patch 10/12 writes the receiver's termination and
-settle delays as computed by the IPU6 function
-ipu6_isys_csi2_calc_timing() from the sensor's link frequency. Patch
-11/12 replaces them with a value reverse-engineered from the Windows
-driver, but only for port 2 with two lanes (the front camera), because
-its commit message says the calculated timings cause capture errors
-there. Your error is on csi2-1, so with v2 that port still gets the
-calculated timings.
+LGTM.
 
-With patches 1 and 2 of my series, the sensor runs at 319.2 MHz, the
-only link frequency ipu-bridge gives it; before them it ran at 240 MHz.
+Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 
-My hunch is that the delays calculated for 319.2 MHz leave little
-margin on that port, which would fit an error that comes and goes
-between boots. I don't have the hardware to test it, so I'm not sure I
-can help much more. On my Surface Book 2 (IPU3) I have seen no DPHY or
-CSI-2 receiver error.
+Regards,
 
-Kind regards,
-Antoine
+Tvrtko
+
