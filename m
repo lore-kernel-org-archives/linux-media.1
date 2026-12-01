@@ -1,79 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134195;
-	b=r5lPRVHfOOX5qcXwdkrHC/OMAPb4dRAdkSEiXSJWC3PYH9cK2Y2WXq0NE6bUf3EcwwkB
-	 NSqw1dgUzMeTzIq2a6HGkemJ8RFn2bRRGc7rFo4aa9x3KSCNZcm4Z2iqdGYAuZSV+pMTN
-	 2sud1JHsUzZHVT0OYp1JwnIVLNIDYsT4ZKoI1RCGMgdqI2eOXbECFaBa1NSfqF6yZbc3p
-	 uPUFUuCosmWL+DPPaj/2Aeaqb88R4OS8mJXt0brkR8rMa8KD2gr/tQBC+0dfELeXcBCIm
-	 UAR/vs6X08KEWnuCG6gDjwJMFficxih+/dzmCO3iCAiu4VBjLcstUiccW6Aarjd6NAQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134195;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
-	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-META:
-	 X-MBO-RS-ID;
-	bh=ZSRvOi8An0KjhqZYFDagBS4VuWgRSH3hs1oZU/1uOU4=;
-	b=AGFny2rfbGyq1JYcY0Phk7rG88R2hhlQ4n/lKHSI3kvKMGxL7eHTR+/nSXI2mLIJbvSr
-	 WSMrE46GL3b/QL6eRclF7jah2EcH5udmy3lXvlgtH7pZp6vogb4a48NTQxrKB1Lg219C4
-	 DqhU/rrTgca5bwiVtLlK3wJ4Mg6ak2uzOzDEgsAs/53isKDdV6GngHileUJUCdFIrkWAK
-	 YDcAsjz/15w9bwatlo2Z+RwiCyI/4s9Hr70Og7u/zcgSIfQCLGRA0wFruYPisXa/YOIJc
-	 w2g7U76TsuDXhJ3aaAAYOhh9ZBJraV2Q2pB6RMf4Hm4CzolqKaI2K9PM6KIxi/yBmow==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=nWHoxto8;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.56
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796134250;
+	b=hAWeBWTSp7p8fQCy7NC2HM9vNbFH6gzogdnYy6BRTNS1XsmrTavwA691p9X8ee8y+MdH
+	 dBA9ha4N1hHJAGGUEKyofvAbYJvTvtz1xmDphMppLOngpQKwoiGOwzHAcV2KDopu96bwi
+	 xis0FOogPwoWFVEkurRHbxFT3GNzF71WE4xybRAGWU6ajn44sOLi1bGCootwZ8zOUIUcs
+	 eCIMDE7Xy4XXuvhYT2JtIjQyU7nPxFOpOXM6F5WGg5CHu/qHcaynywmh0zC57kV6TsbFq
+	 0Yo4+p1LEvNG96vWYkh3DndJh/Hn286oHP4raKp6MjyrZycICG6rOzEft98a34HSo/Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134250;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=4KwJB0FOkY22aFK0gcGVEVqj2PE1GuujLHxGIdJXesQ=;
+	b=BN1d6UsEj8Tp+N8OChPtB1RK6OgocY9AJflT4JFLHXkNVLAx9jYSq5iIca+Oqnsnrx+O
+	 /ebxAqJkPUX1ARilqyfAcVosZOsBEwJAl4rwmW7b721rs3p48lRUjfkovlgibSFYbALNM
+	 /8JoyIRq2KE5SzcRxbC5cU9vaqqoD+u+/glULvS5mUgkM/i8WcsJoOMb0ILWwWogSZwn5
+	 pV+2eU4ztJt9n5aeINKe0Cra/i/3LqSLDfBg1PnpZhuLIwXaWKIz0VRAfxoYbus2v7e5L
+	 Y78yk0HWSDN6eMuDjeI5Dlahvbeq/JyHTyinhrDaUZB5wtKTfqC+W7QJHL8Br16tGFQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=YKzV8i4t;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.56
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010056.outbound.protection.outlook.com [52.101.201.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16366606A325;
-	Tue,  1 Dec 2026 14:09:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16366606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E231C606A322;
+	Tue,  1 Dec 2026 14:10:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E231C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=nWHoxto8
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jf2p65fjgzKp21;
-	Tue, 01 Dec 2026 15:09:50 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796134190; h=from:from:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ZSRvOi8An0KjhqZYFDagBS4VuWgRSH3hs1oZU/1uOU4=;
-	b=nWHoxto8NlqgyfCZEW6OFHacHkZv8kOj98GZxH+s2jUncbxKPofyzyWXoZri5w0dcqfP1v
-	yFZDAl0hq6HcMzR7h6VJ1eNtEMUO+u5mJizdFoogSUkBshvCdm8GdMGM2O+ue6By9lk/s+
-	SNylnw51ooId+EH2kfCH3+NmDdSMIIn4HO+Tz9Vb3L3I2cX5vH7xo72NkjOGII1icxLdeN
-	57FnwcrqLfsH5tMSnjrXAlcdpOMHLj68Zl/oKtLqI6jhKlqgogmFbGPjEzKBGqMWz2YdqT
-	dqjz9QgV04LAUTIoGzQuhntjMzHsBD70nr7rWszeOlSVtKTnXFLSuZ0gTnCD/g==
-Message-ID: <e53389813348fb03d55eb0e4f9a5826f3b4c6981.camel@mailbox.org>
-Subject: Re: [PATCH] drm/panthor: Skip job dependencies when we can
-From: Philipp Stanner <phasta@mailbox.org>
-Reply-To: phasta@kernel.org
-To: Boris Brezillon <boris.brezillon@collabora.com>, Steven Price	
- <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, Akash Goel	
- <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, Lukas
- Zapolskas	 <lukas.zapolskas@arm.com>, Chris Diamand <chris.diamand@arm.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard	
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
-	 <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Sumit Semwal	
- <sumit.semwal@linaro.org>, Christian =?ISO-8859-1?Q?K=F6nig?=	
- <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, Xianzhong Li	
- <xianzhong.li@nxp.com>
-Date: Tue, 01 Dec 2026 15:09:47 +0100
-In-Reply-To: <20261201-panhtor-dep-skip-v1-1-432f313dea0f@collabora.com>
-References: <20261201-panhtor-dep-skip-v1-1-432f313dea0f@collabora.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=YKzV8i4t
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kzjmFdXMjWZ2ftHuVFFqn9R6mdtCjEWvPF8DeInEyGt51cj5XhprK0sW8n611SzQ4zbyTIK92t+LK7RMZkYTVscw7cxdvCMDHy6Rkw9+CmoNtDJJWpVGY9Jo5yVLWUL7J0dpolSoFnPhXd/M4xFQX7dKpBG8/ZxN3hrRlLlXrQ+du/X581LQeuG02wThf93PCXtZC8fDuWL/N5QBHMvfVNtZ8Pl70rguHJUrrGnRv88ZDhj8SVsdpvrnHWr47WSqzkcZtNv4IBc7n4g40+xG83Uwd/Evz3BlmN+yFLq1SoDLEDutd+gaI7HX7SVuieXgpGFlBzpax2o+gfyzjK4ufw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4KwJB0FOkY22aFK0gcGVEVqj2PE1GuujLHxGIdJXesQ=;
+ b=iVVuSFjryZN+zU2DpRQ3n1BEEl062scaCjLSW82lV34T/6eAzNsBMvz99Llpv+y9h/MAmi8KQ/7xHCxaAHJf2hHWgHJpRrRtDFiqWoebBO77szdjEkfdnlVuKglUxuUPVE+6NpE+m7DhdR2/mR5YtDXCycoDGyEMHpQYhVrpwu5GiGkh/wBvSxpLF9PCgvhebHSLjaEKTAm2BmPj+qXAoBW6a3vmjvCirIFN0jkpQWX9rUJyBNl+mXk0VIKUAWqF3EoE8T60hRz6MCZfFuQ5ucE0eSHNkkdxwLRYode4/U2M/+qg5Ek/iJR/dzleqrb0EU+ee8u24oT1FViiSPxGfQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4KwJB0FOkY22aFK0gcGVEVqj2PE1GuujLHxGIdJXesQ=;
+ b=YKzV8i4t0UuzfXollUokMcLGUVb+ZYzx9ZPFkmKI/scbQ6IgDwfsSwfZL/M2MBrD7b2UJnD+v1Zegykuwyoj1fCbpB1lG6OtDM9uzyCphqiahPJDYLe+3J077ax+C88PN+WLgS+CE7R/ehrkpzM449StumdRsITLyNfuIMdp9Zk=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by CYYPR12MB8870.namprd12.prod.outlook.com (2603:10b6:930:bb::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
+ 2026 14:10:34 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
+ 14:10:34 +0000
+Message-ID: <64705913-aeb2-40e0-9ebd-5a22da974ce8@amd.com>
+Date: Tue, 1 Dec 2026 15:10:26 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/3] drm/amdgpu: Fix timestamp misordering
+To: Philipp Stanner <phasta@kernel.org>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Alex Deucher <alexander.deucher@amd.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Matthew Brost <matthew.brost@intel.com>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+ Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
+ Shahyan Soltani <shahyan.soltani@amd.com>,
+ Ruslan Vagner <rusya92266@gmail.com>,
+ "Mario Limonciello (AMD)" <superm1@kernel.org>,
+ Gustavo Padovan <gustavo.padovan@collabora.com>,
+ Chris Wilson <chris@chris-wilson.co.uk>
+Cc: linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org,
+ stable@vger.kernel.org
+References: <20261201091712.716354-2-phasta@kernel.org>
+ <20261201091712.716354-5-phasta@kernel.org>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261201091712.716354-5-phasta@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR4P281CA0244.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:f5::13) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,74 +111,111 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MBO-RS-META: 9ku77tejch3grnunwr59bkdmcfehybor
-X-MBO-RS-ID: 0915840fcf3d518d752
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|CYYPR12MB8870:EE_
+X-MS-Office365-Filtering-Correlation-Id: fe65d5e3-b891-40c7-cedc-08df4fb4dd8e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|5023799004|11063799006|4143699003|22082099003|18002099003|261009223027099003|921020|56012099006|260925021311599003|260925022911599003|10067099003|260925021911599003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261102123227099003|261021123027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	QFljgy1KqZ/HujNTU3Y9AQxxWoCcl8DSfPcPAFUGzAuO3WNtMjDrVknWqaKhiLcNKkOEb/6e1wsWDFBvKDWf9Rs7cx2e7oZmY8FNfatR2N8bxxL4WpfeswZLSO7KJ0fMw300dxvdzjdHRGKJz6drMKs3ng5Ha0ZBEnLzuY+ZqajntMHC5/C0Ds9fajia0KoQ0APMJ+uzUeacp55fEJDU6uqSHxLObaH8D5Apvv5VHHQtQHgUJPIXyPDy5If0gKO1THAkE2cy3ztAkqTiVaMEO9LSnvUN2VAFywQSNWmRWhEzuiWr09ES3UUstCZ3Iim/YWUShjpD4n4s9YxLoxsQdd5C23n1VlB0lLv5tkhtUIsfl3TtMYQ/MY12xeG2v8qUxYlaDr1lrsWB1ZMyGfah80S56VVMLLiXBanDZmaKNaO/DzLj2FSDLB2SiqwCMTUXVLj8zokPxdyvKxfJ8RPPG2e/g5Gel8WieRB6peaG/dNyUihcqj832PtBNIItyf4qB8R1mNeGKpBobgNGo70Vvc2eGHfGwkG3UYvvZki/HrqKZTbJjOsRUyRC5k4TVhRcLsSQTRs2pQI5FlJ+h7XkA6xq07jr40HYuuKpjDpXVSsqXg5WGFywGgYpJ1knHUP2qyeoVMWjrbZWcUuUGxTqRv+Q8tKo5phU1q3l9flzJPx/QaIn2Q1fuNSv/jbJIhwASuVp38WlrCU5P1XXKkONQQ==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(5023799004)(11063799006)(4143699003)(22082099003)(18002099003)(261009223027099003)(921020)(56012099006)(260925021311599003)(260925022911599003)(10067099003)(260925021911599003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261102123227099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TVAxVUpWa295WGplVzRoc0h0a0VQQ01qK3dPbHpiQ3R0RC94c3ZIRmduN0l5?=
+ =?utf-8?B?bitBREIyZ0xyM0JnTTRFSkRSZUowSU9JMmM1RXJuMTZrNDZOS1FsTEtOMVhT?=
+ =?utf-8?B?WVdDNU14YS85cit5bUZJTUFqdm1sUVVnR3BndnNoa0xBbnU2UEZLVFRJc1Vo?=
+ =?utf-8?B?QnE0T1lqc3NsWmltNXVjM092ODZtNm92Q0RBbGRiL0JQQ1FvUEpncWI0UjNG?=
+ =?utf-8?B?TzRVb2VvckV5bTh6cjVyWWFMRXlsdTBQZHppS25WSkhJY0FiSXZybDBBSEdQ?=
+ =?utf-8?B?Vlk1WFFaZ1VQcDhoeWs5ek5LYTdSbC9wMU5hdUlROCtRM0dwTmVSeVZBZElU?=
+ =?utf-8?B?SG9UaHhwWFVQYkRwRklDQ1JUQmY1dW5wbVRzMVNwdTY2L2RhMzVCaEhXcjRX?=
+ =?utf-8?B?Q3BRa0dIWGlBRVRiMHd2Y3FyZTJmMlpTNTE3WHNVaGF3dmxUTy92ZnBZKzYy?=
+ =?utf-8?B?YjEwZWdXd241RkRqM1dvOUsyTE5RSlM3cVF0TWdPeWMyZ0dLSTgrMWNPL01K?=
+ =?utf-8?B?dUQ3WDVoV1ZDbG5LVWJnTGFiQlh3OTZZSnZaMllhdGJyOUxxbXZ6cTJIVHZu?=
+ =?utf-8?B?T3oxaDNqTjJ5MzZDaVk5eFgrd0hlckRtUmJuZE5wd284amJjbC9RR3ZSdW5h?=
+ =?utf-8?B?dGVvWXR4RXBvbjRBbGNPRHhXY2loR04rc2R6ekpVRlZkcDdmWFJRNjl4dXRP?=
+ =?utf-8?B?RWRidURnMVI1VkpHUmZsbXRCZFQ2ZGl3aHZrU2RRMXd0VldYZ3NjQWpFM2w1?=
+ =?utf-8?B?Sng4TGptYThzN1NJRjJmSEFSTzE4Q3lROERWOTFYdDlIOWFYVkQycWw0NUFX?=
+ =?utf-8?B?VTBJMVo3Z0JCckQwcmpteno4cGZySDBqSk1VSlc5MEQ1Sm9OQzhWdmV3VEZK?=
+ =?utf-8?B?UThlMUVyMjQrYytBQmk0SWlHU2p1QnQzOFF1dWFaSmNsUWNsMHdYa0ZTdmI0?=
+ =?utf-8?B?SE1DakhUZnpsNktGQmtyTFNJN1FySXFUV0ZEZjdwK1pwZjV2Y0cvSlFTUGhN?=
+ =?utf-8?B?VnZKMmVReVNtTFdMSWVzdE14TGI1UzlXdDNmNzhQUWdjYnBqK3lmeDNmelhr?=
+ =?utf-8?B?UW9RcHFsYVZFTCtxcGNvVlNPSEZsVjNXWDVxYUxLRnNmR0lDeDdkL3RQSWJ0?=
+ =?utf-8?B?akZEY1Y1bnRZc1NWUW1HV1ZWd29qSkZOTHdXbTZ1dm9GaVNkQXpzWE02Rjc5?=
+ =?utf-8?B?NWpvckJCZVJHakpvN3lUZXZJNVVzMStrd3l3NzQyb28vYTFkd0kxNzlZbG90?=
+ =?utf-8?B?Nm12SXE3VGIwMms2MmRSdTZGbWNFQ1BBTW5YMVBnUHhSVW9LYXIwODI4emJW?=
+ =?utf-8?B?ajgwbkpuV1U5YmMzNlZNQXRKMVM3YkNFY3lCM25YbGh0VVN5cTRkekQ4ZDZ0?=
+ =?utf-8?B?aFJBdVlES0JMaWNlUmFCRTJwL2E5N2JDSDBRSkpieUt4N21rN3lnUWo1M2Ji?=
+ =?utf-8?B?NXp4RUpuSWNqd1FyQVA1N1BmUk9ZNjlZd20xeGZsN0tvYkRtT084Y3dMekM4?=
+ =?utf-8?B?UjVPdGNmdkxsK2tKd3dhMFZuNG5OTVM2bEpJS3VmRVFlVGxUMHhXSnFjYjdt?=
+ =?utf-8?B?UFhkOHB1MDJvWVBvckIxeEhkOHhDekNYb0xUNElFM3BZVTEvb1VtSUgzS3Zw?=
+ =?utf-8?B?aTg4Y0RxdkJ1M0Q4VWFvQWlMSnN1MEdVUHR5R0theCtVaGxvaS9RMDRlSWVT?=
+ =?utf-8?B?QzVBN2wyQU1BTTlEWU9TWjFPbDFnUjVwWmp3WnVKeS9kNUd5bXNQVVJESEk3?=
+ =?utf-8?B?dGVsZll4OW5DcS93b1haRExHL2hsWlpNeFpibnlxZWtuMEJSRVM0NlVodWMv?=
+ =?utf-8?B?NjhlYVpqdFVnZ285cjlSMjNQRS8za0lhL0I0WFBuNW04ZVk1SXU2Skc1Umdk?=
+ =?utf-8?B?aDJOS2hsa0w3YU5CeXk3b3BndE8zNWpma3hRV0pjMG1YVElTQlEzTjBxU3Yy?=
+ =?utf-8?B?Wi9HMFdrYlFwYmsyOFlFVFJsRDlKOWNwRVRqcXl1djl1RGxWTDk3RlJiSVlU?=
+ =?utf-8?B?ZDZ3NEdQUXpaVTJ4N29RUUtMbDRYbWhDZTBEN25TWUZyamV1T1YrVGxhbk8w?=
+ =?utf-8?B?amRRK2V1Z0JVYWVWVlplbDROSzRJTUM0YjhYYndIQ2hNL2VSMkxrSlpjNFhX?=
+ =?utf-8?B?SDRSaHk5dVk5NElMeit1dkpOc1dacm1SWHpKNk5oTkE4WHNYcHM1N2hKaS9T?=
+ =?utf-8?B?bmk4VG11bWtOUGhpS3F2N1lsRFBUMHhYSThBRit5TW42YitxM0VYYmZNSjRP?=
+ =?utf-8?B?UjVaUUY5ejNNNWRkZEVlcjdTRDU3WFl2U0RYazFkTDd3NlJjeFAwaDhRblpz?=
+ =?utf-8?Q?bAZzhO6QOjSDkf+itr?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fe65d5e3-b891-40c7-cedc-08df4fb4dd8e
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 14:10:34.5527
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: boE/HLJd2QeROhGLV3wvkc2oflxCDA3L8M3bGiE9C/YoWVOilmx+QfaRqybig6b4
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR12MB8870
 
-On Tue, 2026-12-01 at 14:58 +0100, Boris Brezillon wrote:
-> If a job is passed a dependency that's coming from the same queue the
-> job is targeting, we can get rid of the dependency because of the
-> implicit serialization provided by the queue.
+On 12/1/26 10:17, Philipp Stanner wrote:
+> dma_fence timestamps could so far be written and read without any memory
+> ordering, a bug that presumably got overlooked because x86 is strongly
+> ordered.
+> 
+> The current misordering allows for the bit DMA_FENCE_FLAG_TIMESTAMP_BIT
+> to be read as true before the union containing the timestamp actually
+> gets the timestamp set. Thus, amdgpu could interpret the list-head
+> pointer in the union as a timestamp value by accident.
+> 
+> Fix amdgpu's manual timestamp evaluation with test_bit_acquire().
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: af0b54167009 ("drm/amdgpu: Convert to common fdinfo format v5")
+> Signed-off-by: Philipp Stanner <phasta@kernel.org>
+> Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+> ---
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
+> index 2f0349233695..415f23aa08a0 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
+> @@ -177,11 +177,11 @@ static ktime_t amdgpu_ctx_fence_time(struct dma_fence *fence)
+>  
+>  	/* When the fence is not even scheduled it can't have spend time */
+>  	s_fence = to_drm_sched_fence(fence);
+> -	if (!test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->scheduled.flags))
+> +	if (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->scheduled.flags))
 
-Shouldn't drm_sched be doing that already? See below.
+That one looks unnecessary to me because we don't really care about the timestamp value.
 
-Am I understanding correctly that someone sets a dependency for
-something on the same userspace context, not merely relying on FIFO
-behavior?
+Christian.
 
-JobQueue currently is not deadlock-resistant against that because I
-expected drivers to ignore such deps.
+>  		return ns_to_ktime(0);
+>  
+>  	/* When it is still running account how much already spend */
+> -	if (!test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->finished.flags))
+> +	if (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->finished.flags))
+>  		return ktime_sub(ktime_get(), s_fence->scheduled.timestamp);
+>  
+>  	return ktime_sub(s_fence->finished.timestamp,
 
->=20
->=20
-
-[=E2=80=A6]
-
-> =C2=A0
-> +static bool can_skip_dep(const struct drm_sched_job *job, struct dma_fen=
-ce *fence)
-> +{
-> +	if (!fence)
-> +		return true;
-> +
-> +	/* This fence comes from our queue, and the serialization happening at
-> +	 * the queue level makes it so we can skip the CPU wait.
-> +	 */
-> +	if (fence->context =3D=3D job->entity->fence_context ||
-> +	=C2=A0=C2=A0=C2=A0 fence->context =3D=3D job->entity->fence_context + 1=
-)
-> +		return true;
-> +
-
-[=E2=80=A6]
-
-> +		if (can_skip_dep(job, fence)) {
-> +			dma_fence_put(fence);
-
-drm_sched does:
-
-static bool drm_sched_entity_add_dependency_cb(struct drm_sched_entity *ent=
-ity,
-					       struct drm_sched_job *sched_job)
-{
-	struct drm_gpu_scheduler *sched =3D entity->rq->sched;
-	struct dma_fence *fence =3D entity->dependency;
-	struct drm_sched_fence *s_fence;
-
-	if (fence->context =3D=3D entity->fence_context ||
-	    fence->context =3D=3D entity->fence_context + 1) {
-		/*
-		 * Fence is a scheduled/finished fence from a job
-		 * which belongs to the same entity, we can ignore
-		 * fences from ourself
-		 */
-		dma_fence_put(entity->dependency);
-		return false;
-	}
-
-
-
-I seem to be missing something, because at first glance drm_sched
-should ignore your added dependencies.
-
-
-P.
