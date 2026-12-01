@@ -1,89 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796141983;
-	b=LPUtdsB4/9NZIkwVuxdR/9OzRk/F4+gjtGqKftZbaO4yplit/d9RigLyFtAziSX15G0J
-	 +l7fiFJet77USHfYdiAxK3H8qGR4Coa+TQ5yX0ku06wfQIYouYjfiWlCewNe77KD94o4n
-	 O97EIMEJD71A1FWLxjNbo/1tgnT6Lk54gwVSPJZR3Nt7wuu4ynVnZJLHIvmEodonpo416
-	 2avkksqiWz5hagW1n/X6hikqrJztvMcsuIrNJ2WzNvl0j0uXv1HycA8ASfF+V9k/cLj7L
-	 k66IyvlQYM0CmcE9wmM73SSoAunJfqRK2J3+uL66iI7+q8Qd9dYfgbFSW3i2gvPxAew==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141983;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=aF67dzuq0D6bB95bmWwoIyzn5YIhy9gE4zuP/CVOXnQ=;
-	b=ZTF3hwYMHNRgI1pKGbkZEJb3hbnY0XB1G5sJ5roKil80+P+fFfjfj2ydPO8jNMEHyYui
-	 a2qBBobmB5lTcFIT8z53OglKL8trMQ5h/sLvvqrHqaWy1EykKRLqf6QHcnS6YP4pUDm0j
-	 5ZhYqYjlhPmGBMm9McOEb67rkjfXSXkwBHvFkdO6QGYA6l2knmfk2q/cly3RseGozUSe9
-	 n8+L/Ec/E/xNsg5nq4kLxvkHE9mK3m+DRM9SvWctBZ3obcoNfWp85MkNaooTnluWDmDt5
-	 6WYh1e2y7FBFLSeHLvBjqa1IeQXbutZzMtx7cHxLzminuf9vJSJzOeaQYlGztbiRpxQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Sv3iQv7G;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796142046;
+	b=kb6jDfhvL4Yahl1phCCshYYGDSdgD5iIQcoC/NgAlgUtR7pwc8NoIW6NJZpT5NETjGzj
+	 awp9i/LXKmmlk3EiJyE42/C2F/Qa6Yw8RmRdigc+kELWfqyiJiDNEfEs9HnDCgcZvqcL1
+	 a6lVrSitJ1abZxrfhxEm/N9WhOqOl8BRue5XRLanEl1NvOIVG/PapZupLZkjrHETaxQjo
+	 Fpb/1XzUFz9bz6NcDyh7kFL6WxX/DeOLf2Xrp28BrUy1ZngEyy2XUmuCoL5kU5660GJV6
+	 BfyhnFNKnNyX2YO2xH9pgGazmQl4D8bcDqJTa1MVrBoiGjhLPfWsIizaCtohifZdujw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142046;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=INidFGQlHhFm0Y0Z+wpS7axmBU+Kt3iS+Gp7MubEDlQ=;
+	b=4UJ4r2pDATxnkVIHkJ0AEsThD+Q6Qwl9VrpWnDRy0/LD9y/LtXmSANvhZFJMS73bg6cA
+	 CSMmUL3VxGCK5Hx6RA8n499A+lBBZ2vROjYxKk3+JhBliekWei5wCPlVigGgGVA87Gk4Y
+	 OOkmZdcC7DUqd8F37WS2qey6vIzEmpSUEkcMTpl0dRzQtGV+VIfoDOPK/TUHJqw5RboRR
+	 YUMFP5dPipckgZ2gEpg9F8+oqvin0iOm546qonIpXceMCaUfhsFjlJeHYnEiEbiGI9YWy
+	 2e/alX0np01JfE0BP5tFeWp8xMVFt+ThhrJammvfHRPgfywoUXlqwVqQVqFQ5DbG+bA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=cYMrlox4;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF87D60A2604;
-	Tue,  1 Dec 2026 16:19:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF87D60A2604
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FE6B606A337;
+	Tue,  1 Dec 2026 16:20:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FE6B606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Sv3iQv7G
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id B6E05200883;
-	Tue, 01 Dec 2026 17:19:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796141975;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=aF67dzuq0D6bB95bmWwoIyzn5YIhy9gE4zuP/CVOXnQ=;
-	b=Sv3iQv7G36kXlYTsg212gUvLPazis2hxoct+FlDdR2pVdFZcfea1xYLHUlHJoz7G85UxBP
-	BU2EovcD4+aqQoDRNPzFLae4lNctR/UEunGEPq5e5bXy6/j6oyTHhdcZzUYUCvtd8C/1+8
-	yzwU4YixdMGSJVZtgCYfsW8SuJ6E5NDsKpqJ/5kwmJrS5pI087K32T35ERkLkBQUKAIEzm
-	yUwpYB5u0H8f9ilz78SXV8N78U/jHLeFQNe0a+cqB2QJWNZBWmsAZ4tW+ZficdfQGyCvWA
-	P5MgNMlx3Q+HINDPRB0aVfOIVe8LuImotK4HEObd1V4CdvJc1NrbEKz6bOO3vw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796141975;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=aF67dzuq0D6bB95bmWwoIyzn5YIhy9gE4zuP/CVOXnQ=;
-	b=MfEKB2SF683v0nAtPyH3UcKtrDspP5RE8B6AituvPHfbCYBVg+tn9ywqWESsUWlcrXQ6mu
-	O7fjrim27jGAhoqbm52o5vL24w85uPnXCkuD4i2yvBcJz7m7WUq8I+d4Y57J6sp0I7lUTe
-	0lViCmdtuFmjr2jbP3C7Y0+QMXvrsOW0BQwlihIztPw20uqnkCK3mcD0vI+GCIGwBAqe5o
-	wtwV6n2fotZtIN2XTszL0Hk3hJezB7UR5gm9jKavp+wo9arV19WTwAFbi2ueeQYN1sfuhh
-	kQwF5UiHlbiik3UZzwKR5dWYZf3ai05xfuLBBuMoUcU+t6HjqP5r0vg37/J1wA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796141975; a=rsa-sha256;
-	cv=none;
-	b=Gn4lsJNK11VzkxN0fuDy4PuJfAui4OBdyXDygksvHJ8YsEFK+yRYz7Ph0RhNwZq7ccrM0k
-	hppCiGMcP3F8vNsG5UfxI0272e0bFjDJCm4fIu95jM1T5mm9ilkSe5TFkydJK9PYhypeSM
-	ZeEZBcAwK48mx0D9bs/q+9LI5R5HgpHtmq2/k4iSB8FycGLSNya145G2keR4McD3Ojb9/u
-	MB3k2m9ro5v7Ka7c8Vfukvzr0xcSHVkee242pqLHXaxZf5T5yMss7Q7qNFRaUwm1vUsecK
-	d7+hsGwZd28srXS48egzKdjxoxZsmM0Ah1gg3Yv9U9kiLkkoWhkmCJs5WQcouw==
-Message-ID: <aea40f53bb443db310b37e28231a15c20419edab.camel@pengutronix.de>
-Subject: Re: [PATCH] media: v4l2-jpeg: do not rewind the stream after
- Huffman tables
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: aiyengar1990@gmail.com, Mauro Carvalho Chehab <mchehab@kernel.org>, Hans
- Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 17:19:35 +0100
-In-Reply-To: <20261201-v4l2-jpeg-dht-rewind-v1-1-edf8b91a5c0f@gmail.com>
-References: <20261201-v4l2-jpeg-dht-rewind-v1-1-edf8b91a5c0f@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=cYMrlox4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796142044;
+	bh=qdCOO+ja4gfAX6gESrqu5s9/F58YWW1EVAqQEbm2Zok=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=cYMrlox410y0N2uJ8bQ/YJ9Whk7BKd9wzYu8JiB/zY1u0TmglkjgGZfIQz5g0gI1l
+	 p7ssmSnAkHx2VGsbpVFLJ08lMvs63wcnLPVSXbDkjk8wcwfy1kmeqoLyd5ICNmWOAs
+	 hy2TcZlT+Ed6SBRTXYWU8zm3gkZ4shUXxKwmtkkLYL499rHtSeQQSd+mEQGrFi9d20
+	 zgD9y0GD8QZsb5S/ZhKt6hiZkJ93kPWSvb53BrMqqPxdLmaWmLYMP76X7uc4sWBd9c
+	 llRGAQA9TPitLQm8nkRMmnXvxOgpuRhhVkO+ST/ZVjm/uvtq0jkBrB3rGstTI47+96
+	 q5nXL2jn23dlw==
+Received: from fedora1.home (unknown [100.64.0.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bbrezillon)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 6D8C917E004B;
+	Tue, 01 Dec 2026 17:20:43 +0100 (CET)
+Date: Tue, 1 Dec 2026 17:20:39 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Tvrtko Ursulin <tursulin@ursulin.net>
+Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>, Chris Diamand
+ <chris.diamand@arm.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Sumit Semwal <sumit.semwal@linaro.org>,
+ Christian =?UTF-8?B?S8O2bmln?= <christian.koenig@amd.com>, Philipp Stanner
+ <phasta@kernel.org>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org, Xianzhong Li <xianzhong.li@nxp.com>
+Subject: Re: [PATCH] drm/panthor: Skip job dependencies when we can
+Message-ID: <20261201172039.00326c32@fedora1.home>
+In-Reply-To: <20261201171438.504a0ccd@fedora1.home>
+References: <20261201-panhtor-dep-skip-v1-1-432f313dea0f@collabora.com>
+	<e8831f94-a948-41c0-83c2-6e006731493a@ursulin.net>
+	<20261201171438.504a0ccd@fedora1.home>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -93,57 +81,112 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Di, 2026-12-01 at 15:29 +0000, Arun Iyengar via B4 Relay wrote:
-> From: Arun Iyengar <aiyengar1990@gmail.com>
->=20
-> After the table loop len is normally 0, so jpeg_skip(stream, len - 2)
-> moves the stream back two bytes and the next marker search rescans the
-> end of the last table.
->
->  Return 0, as the quantization table parser does.
+On Tue, 1 Dec 2026 17:14:38 +0100
+Boris Brezillon <boris.brezillon@collabora.com> wrote:
 
-I think the DQT parser is wrong. If there is remaining len, it should
-skip over it.
+> On Tue, 1 Dec 2026 14:11:23 +0000
+> Tvrtko Ursulin <tursulin@ursulin.net> wrote:
+> 
+> > On 01/12/2026 13:58, Boris Brezillon wrote:  
+> > > If a job is passed a dependency that's coming from the same queue the
+> > > job is targeting, we can get rid of the dependency because of the
+> > > implicit serialization provided by the queue. This will allow us to take
+> > > benefit of the pipelining provided by the ring buffer (no extra
+> > > MCU <-> CPU round-trip to have the job pushed to the ring buffer).
+> > > 
+> > > Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+> > > Cc: Xianzhong Li <xianzhong.li@nxp.com>
+> > > ---
+> > > Some recent effort to improve job pipelining [1] showed that the
+> > > MCU <-> CPU round-trip that lets us signal job fences adds a
+> > > non-negligible overhead, and this problem seems to be easier and
+> > > more systematically fixed if it's addressed at the KMD side, so
+> > > here's a patch doing exactly that.
+> > > 
+> > > [1]https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46172
+> > > ---
+> > >   drivers/gpu/drm/panthor/panthor_drv.c | 41 +++++++++++++++++++++++++++++++++++
+> > >   1 file changed, 41 insertions(+)
+> > > 
+> > > diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
+> > > index dc8d0191aef4..cfffb9e2dec8 100644
+> > > --- a/drivers/gpu/drm/panthor/panthor_drv.c
+> > > +++ b/drivers/gpu/drm/panthor/panthor_drv.c
+> > > @@ -7,6 +7,8 @@
+> > >   #include <asm/arch_timer.h>
+> > >   #endif
+> > >   
+> > > +#include <linux/dma-fence-array.h>
+> > > +#include <linux/dma-fence-chain.h>
+> > >   #include <linux/list.h>
+> > >   #include <linux/module.h>
+> > >   #include <linux/of_platform.h>
+> > > @@ -591,6 +593,40 @@ panthor_submit_ctx_push_fences(struct panthor_submit_ctx *ctx)
+> > >   	}
+> > >   }
+> > >   
+> > > +static bool can_skip_dep(const struct drm_sched_job *job, struct dma_fence *fence)
+> > > +{
+> > > +	if (!fence)
+> > > +		return true;
+> > > +
+> > > +	/* This fence comes from our queue, and the serialization happening at
+> > > +	 * the queue level makes it so we can skip the CPU wait.
+> > > +	 */
+> > > +	if (fence->context == job->entity->fence_context ||
+> > > +	    fence->context == job->entity->fence_context + 1)
+> > > +		return true;
+> > > +
+> > > +	if (dma_fence_is_chain(fence)) {
+> > > +		dma_fence_chain_for_each(fence, fence) {
+> > > +			if (!can_skip_dep(job, dma_fence_chain_contained(fence)))
+> > > +				return false;
+> > > +		}
+> > > +
+> > > +		return true;
+> > > +	} else if (dma_fence_is_array(fence)) {
+> > > +		struct dma_fence *sub_fence;
+> > > +		u32 index;
+> > > +
+> > > +		dma_fence_array_for_each(sub_fence, index, fence) {
+> > > +			if (!can_skip_dep(job, sub_fence))
+> > > +				return false;
+> > > +		}
+> > > +
+> > > +		return true;
+> > > +	}
+> > > +
+> > > +	return false;
+> > > +}
+> > > +
+> > >   /**
+> > >    * panthor_submit_ctx_add_sync_deps_to_job() - Add sync wait operations as
+> > >    * job dependencies.
+> > > @@ -637,6 +673,11 @@ panthor_submit_ctx_add_sync_deps_to_job(struct panthor_submit_ctx *ctx,
+> > >   				return ret;
+> > >   		}
+> > >   
+> > > +		if (can_skip_dep(job, fence)) {
+> > > +			dma_fence_put(fence);
+> > > +			continue;
+> > > +		}
+> > > +
+> > >   		ret = drm_sched_job_add_dependency(job, fence);
+> > >   		if (ret)
+> > >   			return ret;    
+> > 
+> > Alternatively you could do:
+> > 
+> >    dma_fence_unwrap_for_each(..)
+> > 	drm_sched_job_add_dependency(..)
+> > 
+> > And no can_skip_dep would be required.  
+> 
+> Yeah, I guess unwrapping things before adding deps works too and avoids
+> open-coding the is-this-the-same-queue logic. Thanks for the suggestion.
 
-> Fixes: 50733b5b9102 ("media: add v4l2 JPEG helpers")
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-> ---
-> Host test, parser built in userspace: a DHT ending in FF C4 gives -EINVAL
-> before and 0 after; a normal header parses the same.
-
-I expect you can trigger the same -EINVAL by adding a DHT segment
-header to the end of a DQT right now.
-
-> arm64 allmodconfig W=3D1 build is clean. Not run on coda hardware.
->=20
-> Developed with Claude (Anthropic) as a coding assistant, which wrote the
-> code and this message. I reviewed it.
-> ---
->  drivers/media/v4l2-core/v4l2-jpeg.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/drivers/media/v4l2-core/v4l2-jpeg.c b/drivers/media/v4l2-cor=
-e/v4l2-jpeg.c
-> index 36a0f1a1b0d9..8b80f4b5311b 100644
-> --- a/drivers/media/v4l2-core/v4l2-jpeg.c
-> +++ b/drivers/media/v4l2-core/v4l2-jpeg.c
-> @@ -525,7 +525,7 @@ static int jpeg_parse_huffman_tables(struct jpeg_stre=
-am *stream,
->  		}
->  	}
-> =20
-> -	return jpeg_skip(stream, len - 2);
-> +	return 0;
-
-The error here is that this tries to subtract the two bytes for the
-segment length value again. Those were already subtracted at the start
-of the for loop. Wouldn't
-
-	return jpeg_skip(stream, len);
-
-be correct?
-
-
-regards
-Philipp
+It's a bit of shame those are not eliminated before being inserted in
+the Xarray, but that's good enough for me.
