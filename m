@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116656;
-	b=q5Lk0Bvd8XQVYdMDheM7TtCEFo3nYx8ab+oU7+tX0sKY7K1QUvY9OaEqmH0/XA1Agv4b
-	 deDzVhOa5c9YLjLD9F2jl06L7GDqRJHkhcZDtd4ksMO3n8qxnzYqNh3PrY2t8bLtJF0Xt
-	 OjW7Dgy9Oqx8WuJEz9Fmj2gfdfHfqL6X8Q2SKSbDJrvONbvUSGx9XONjWzvMQF0fW8WTm
-	 6YcupPC+TTONenSUGik4SnBDDUmzWfZTiMtdNuydzYmrF/DvYZ8i/WOn4BpLSunF6e6Gb
-	 u8YV4uZieJxJt1kENc0xz1wvpcqhhFbHU/qJQQuO/T9mSQhdRdLzTqpteJLAS896BTA==
+	t=1796116662;
+	b=nxjjjc/J8CneUarjqANeSOh7NZuHR1e4HIbftAIEYL4IAr8lzF5pTY8n/ultgtyW/C4S
+	 sll4s5SGnvy6ZZgnINbwF9bgyTV+cEbNhE8BbJpBD7wQl4Z/LgIxV0xPJD67fbgi6qelQ
+	 E2aMbxDTSHsOg0SEGwS6/objWrCL7El14dZbL5MbMyfkiuEZuNhsn0+m1J1PHYf8esh+2
+	 fT/Q06xHd4PEMDhnvyC+HKjQRY4rbONRAVck+I9WvCYYTQek5YYQHwXYEaZLY60IjIb9f
+	 Wf78jBDomLC2x6ZPxFobr46E1MAcc8F3/DFW9D6+D03AqKQO6D+UtsOtz/zHYPK2V0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116656;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116662;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=SjjrfTUSQ+cIbuqyCBLSPfpuG2I+MpcYL/bSAKke3H8=;
-	b=18WZbIeNnIA5cb5RvUWa+n2+OW0f4cF3J7fLj8jjA67r+6BRpAan9xVB0L6jXPDg7Og5
-	 VtFQp3NQXeNX9I0cjku2ttrT4qIRvmgfGKdmgYhQrxX2WtTKeeYYv5hfTxrz5wYeP8bJl
-	 D8d03RR7elIfcA+Gnp/shXOWineiMdKRXIVFID5cn/0dbzph3gijqpg1SZDtrNcBRa1R9
-	 hg0JBK7s5ZNhSXVIbzLU5IdZFu2ddYkXr+57bHn5StEmo2WuJsaaC2nMpsIvn7n1JLO4d
-	 1dz3+/vDGMbY6DbTNidqYepnL6KEkLYrF/grPruKX8ke+sXqgYkeJ2lxT34uJnq/vdw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=DuN9DE1QyfD23zdWva7OHuejJdZZBJ/XZtzzgI1/WmQ=;
+	b=0Zw6DN4ieAK6RVQzjVyc5EV6br1OHpklcRu+SKVMcxZmhkGv1T7kqSJraL6zSeL/J5NY
+	 zCZznJGyZanf+qsD7r0swOr3GvWI+E8IXJ6Reww88LJvFcLaOMX8Tg4Nym1e8dpgVXCto
+	 xp/nRB6PLNNQHA/+VhPaZBq4x+qibTxRXNquPxf1mEeJ2F/MKDVMbkftYohR5cVlpiCqX
+	 Ao7YopI68S0FVRVIVwcokJmfGFSOHpgZn/zD5HqenURR9aIjfl1c7oXbA56p0/7UOLICP
+	 TEtf2MQAJ1MX9lj9LN//vdepu6hf+mN7ALF+XhVA4s52orQLSBMrXrex94NShUlYyXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQg26dtI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EVyvdxaS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A556606A69B;
-	Tue,  1 Dec 2026 09:17:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B739606A31A;
+	Tue,  1 Dec 2026 09:17:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQg26dtI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 689F51F000C1;
-	Tue,  1 Dec 2026 09:17:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EVyvdxaS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECD751F00924;
+	Tue,  1 Dec 2026 09:17:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796116656;
-	bh=SjjrfTUSQ+cIbuqyCBLSPfpuG2I+MpcYL/bSAKke3H8=;
-	h=From:To:Cc:Subject:Date;
-	b=DQg26dtIaQBHzFvDvRKIMPuHlXJ0znRS0lueHwJz8H6qxcc/y/R4JKM+J/f3QqiYP
-	 /T+r7MlfxdfKQX+iTFwqO2eqL6ZhskmBQrLoxNnFPdB3V89V9FU7DLprwIK9nriWg/
-	 47axI63y+nN2kcvSrul1bHbyP4mkPhOWPVeVUwy2asR9X5RbX8XtRtAMMk1Jlkze2J
-	 9wdM4oZSjUyDk66eiO9/8hI33mIYW7iMLOvF4bMHLqo1mjNaE1X6/gwmcAfSZk64br
-	 cMjN9Flso0noEWNosXYxJ2sQ0fikIijz7oAItqIk+AluXeAItd4vOp7aRH8a+AJ8Iq
-	 Rm/oYa/14ghnA==
+	s=k20260515; t=1796116662;
+	bh=DuN9DE1QyfD23zdWva7OHuejJdZZBJ/XZtzzgI1/WmQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=EVyvdxaSwCndKkYIvgGz9U8Dwxl41KYO7qqgIlCdWFVdTQ6/MqBTpZ82vavPuOuf+
+	 KotlvB38NoCzAsEORLo+xqLefVbC2N96qKfUeKAMFVAGdrrHd+f+2Saxn5yP35zLbl
+	 dxzSzX8Sy0ecsfbDHJEB9oJKT8PM339BBGb0v8bfNpNPPdp8pH6rv4wTxCt2laFyZR
+	 1dPyNvqbB16i2pivC/xvHf7WfhqfBKYuBUtH9tuZ61KSBcurFmV5Z6Ic7ukBTlokeE
+	 sHTwh6epm9EkuFYycU7tUHC99gryDaBw9n+UYzA2Q979lcdty3J5yKkdB1Ag/uvZ6s
+	 m6O4AJ9SjnNkw==
 From: Philipp Stanner <phasta@kernel.org>
 To: Sumit Semwal <sumit.semwal@linaro.org>,
 	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
@@ -61,11 +61,14 @@ To: Sumit Semwal <sumit.semwal@linaro.org>,
 Cc: linux-media@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
-	amd-gfx@lists.freedesktop.org
-Subject: [PATCH v2 0/3] dma-fence: Properly order timestamps
-Date: Tue,  1 Dec 2026 10:17:10 +0100
-Message-ID: <20261201091712.716354-2-phasta@kernel.org>
+	amd-gfx@lists.freedesktop.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/3] dma-buf: dma-fence: Fix timestamp misordering
+Date: Tue,  1 Dec 2026 10:17:11 +0100
+Message-ID: <20261201091712.716354-3-phasta@kernel.org>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261201091712.716354-2-phasta@kernel.org>
+References: <20261201091712.716354-2-phasta@kernel.org>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -77,29 +80,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Changes in v2:
-  - Expand commit messages. (Tvrtko)
-  - Avoid "hotfix" rhetoric. (Danilo)
+fence timestamps can be written and read without any memory ordering
+since, presumably, forever. This can cause real bugs for parties whose
+algorithms depend on valid timestamp values.
 
-I propose stuffing these hotfixes into the stable kernel / misc-fixes
-while we move on on misc-next with a more proper solution. I'll post a
-series for that soonish, too.
+The current misordering allows for the bit DMA_FENCE_FLAG_TIMESTAMP_BIT
+to be read as true before the union containing the timestamp actually
+gets the timestamp set. Thus, a reader could interpret the list-head in
+the union as a timestamp value by accident.
 
-P.
+So currently, both direct users of dma_fence_timestamp() and parties
+that check the flag DMA_FENCE_FLAG_TIMESTAMP_BIT manually rely on UB,
+which is especially likely to produce bugs on weakly ordered
+architectures.
 
-Philipp Stanner (3):
-  dma-buf: dma-fence: Fix timestamp misordering
-  drm/sched: Prevent overwrite of non-existing timestamp
-  drm/amdgpu: Fix timestamp misordering
+Fix the problem for now by adding appropriate memory barriers to ensure
+ordering.
 
- drivers/dma-buf/dma-fence.c             |  9 +++++++++
- drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c |  4 ++--
- drivers/gpu/drm/scheduler/sched_main.c  | 15 +++++++++++++--
- include/linux/dma-fence.h               |  6 +++++-
- 4 files changed, 29 insertions(+), 5 deletions(-)
+Cc: stable@vger.kernel.org
+Fixes: 76250f2b743b ("dma-buf/fence: Avoid use of uninitialised timestamp")
+Signed-off-by: Philipp Stanner <phasta@kernel.org>
+---
+ drivers/dma-buf/dma-fence.c | 9 +++++++++
+ include/linux/dma-fence.h   | 6 +++++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
 
-
-base-commit: 9f333c38eac95cef6e1d54681b010c6531a7dcb2
+diff --git a/drivers/dma-buf/dma-fence.c b/drivers/dma-buf/dma-fence.c
+index bd58688b81a7..ccb8258690f7 100644
+--- a/drivers/dma-buf/dma-fence.c
++++ b/drivers/dma-buf/dma-fence.c
+@@ -378,6 +378,15 @@ void dma_fence_signal_timestamp_locked(struct dma_fence *fence,
+ 	list_replace(&fence->cb_list, &cb_list);
+ 
+ 	fence->timestamp = timestamp;
++	/*
++	 * TODO:
++	 * This is a (temporary?) fix to prevent misordering until we can
++	 * completely remove the TIMESTAMP bit.
++	 *
++	 * The counterpart of this barrier is the test_bit_acquire() in
++	 * dma_fence_timestamp().
++	 */
++	smp_mb__before_atomic();
+ 	set_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags);
+ 
+ 	list_for_each_entry_safe(cur, tmp, &cb_list, node) {
+diff --git a/include/linux/dma-fence.h b/include/linux/dma-fence.h
+index 64330bf52561..fcfdf302f1d9 100644
+--- a/include/linux/dma-fence.h
++++ b/include/linux/dma-fence.h
+@@ -718,7 +718,11 @@ static inline ktime_t dma_fence_timestamp(struct dma_fence *fence)
+ 	if (WARN_ON(!test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)))
+ 		return ktime_get();
+ 
+-	while (!test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags))
++	/*
++	 * The test_bit_acquire() calls order against the
++	 * smp_mb__before_atomic() in dma_fence_signal_timestamp_locked().
++	 */
++	while (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags))
+ 		cpu_relax();
+ 
+ 	return fence->timestamp;
 -- 
 2.56.0
 
