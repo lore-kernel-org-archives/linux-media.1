@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796122982;
-	b=oJ1IwXFLdYv9yRIhjO/gbsdQ6YqjVAsYp9a9+30bO3J3inOyytzmsCawz39tTdMG780/
-	 F4dBAEhOxrIJ5HZOOhVgnwR78HvAjkLV1MuS5ckiRyi9W7lXAPg2NQEYAxrZNDca4UKfv
-	 lSVcLpyePxrKtL4MQ0C9NZXXtpjngJDQGhBnACGd+pakJUfYQ8uyKi5NV/jZ3ehC9G3St
-	 l2UcPjxNlwRi1EU4QEdC7BS8cfg4bwz4bOzzDnEhqKpmzYCVU50gDiaMVL4UhtP58kv0F
-	 j3+B7hWf7H3xYA6IFuRM6WeK41lvPlGoh5YHwEAWPmce6GRJ2cGsFCow1fIaXByjCYQ==
+	b=X9ggZxGj97vF0WvsAM6PEPL2qaM5IYbqGE+Jd+KjwveKdRNliHiamzHsldkO7kvZa5oL
+	 sTxmy+f3kkMumJS6ZY9oYu5KPDbLVd2izARIpL9+SwAgax3vKFRN1u31wQoAcODGhVrNU
+	 GbhlarOdpsHofoK8m84SgpWgQybLimLaWoL9iVYXrrRkxIAgVeZSqYnRtArcICBLvcgdf
+	 cHz6tOY+j95y6aSAI+kJOMRNOVZfaH00yBuPcWTVOmojfib4JK7o8EnkffJBrpx4PC0ob
+	 nxwSlpDv8tSV+QytjeWMhk/KzdxFMop/MBEibbXFU76QwmgXcpYSDSLKc6qruW7r08A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796122982;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oL0VVeUAMS/cAYw5aae+AnVEUFV+4AZfMFXvaIb7Mos=;
-	b=3aiwr/F6U78QYbGQAyzR+mHYoJ9xICT2uHtK6CYu05mHz3idwN/xuTHxcv9wvvsu4Edj
-	 b8s9s4jDP/M3fQP+epeQI/5/O1wKi+08eR90StHo6NkQO9JF1BHPiEeXnB7xcarMZrJ3V
-	 XD2NczHaOCDfl0MW2QwXADDhCgdGErX2AIgmd1nRk/Jc2r8ZBBeior5fvnytUaMYmwLGj
-	 /Rawm7xCsXv9lcMkrGQwDdLKx8cZ/D7baZ+fCgMTPWReqt2cNweCKUwdZIochlFrXc83d
-	 QcWiH7DXQMzudxWSS0xztMHIerpc3eQYl/rNqKI9qfA7lcNA84jbVU1eiw0Ol1diEwA==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=Mn0BVCJqSi1T/8z+BSg3NCjDcaLROMHsG7oJy2qIm4A=;
+	b=lgKk1mtkTxuIW/Xy/3GA7Xp8Y2v1drQjzSCQPSi9iMvHpLiz2VkrsIgyZQHvSgRBmTnJ
+	 dwTiOgya02Uuqzhbx/R9/jh2F8mahI0TA1xk304h3cdxQQNE8fFn/UENK3wkq2eZWD5dU
+	 VALWnMPAmoB35NIT7Ksg+nOJ2xURKlKGogzODHAg6Tr74AnR0WGLDDxWbaUQjX5ixFT2E
+	 J7bJhvB8IjfSs0OvuNVQgVDsg1PPvUEzqPKO1281bELG3lq2BC2+A7yTAh+m67ToP8PbT
+	 yQacLm/umUiharCZL7QtLy8LM9W8aVAp2ElwAToZl6jh/JuD6MJNPAgfuvdC2vZnuDQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxGbaI6d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6wwfJd4;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDC24606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21AAA606A329;
 	Tue,  1 Dec 2026 11:03:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxGbaI6d
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6wwfJd4
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796122981;
-	b=LptWGa28yIVa0diiQjLJPsoKtdnZCaOiRC+JUZraC4cL5ifN0ZIh6lI8TuTW9UIWqe/a
-	 EUyNTotbva3kMB+GYMsVNPhA/Ah9ZSMcPGse8Oxjazr7E1U7FtYXSUxKv54z4OH6WLM9a
-	 C+YwuEm38nDirot8fnha5i/jCYZ1REsrOnI5qaLd7Q4eQqbdKyCWAgqGMtudm1ax9kvPe
-	 l7uZ0KFoCPZEe9Cd+0tXRojTU1X2VN9a+YC93jKAWFFjMECT91RI3qmbE0LUaOcSm1rOi
-	 e1OKyrrEB/Ya5WOnxXNDUTdB8k4rUrlmxQfAvpcwDxfDq8cweNAAJgmcRrp33SB1sYw==
+	b=rnOyJOpiMZmkgLF6gBO6K2BVsOxhgxxFOrvanR2Gd0G9HA7TsRxNKJ03XGpkXDK4MHns
+	 B2cHCntcM3g6DtT06PfspXvX22zkheOTR0BECzOMLeUGyu847Kh6S832IYpjFWx1NJG+l
+	 sWIkWvmuafoytuYU6uLgp6IrmZLeYESUrqb+m04nSZ3ZKGCbi7QXLUVvoZBhxAC5z16nn
+	 QQNtaDRmjgXsJN5YfSm6yMlzt/kj8jK1C+S7S+T/sil9s9/aN8edc7PYxSLbqcBAOSUkb
+	 CDSm1Pa5QaghFNTM1TPv6GqmhRVb5T7PlcsBipK8ACyukRhD3hPW/IGo27MSOj6eliw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796122981;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oL0VVeUAMS/cAYw5aae+AnVEUFV+4AZfMFXvaIb7Mos=;
-	b=M1qSzwH4cz0IBpkX4Tc2+EmNSiE1+FU8x3wP8qph5PZY5lu/UcZKRoQpaVZTL7rsDgHt
-	 c9Suw5SFKoXoit16rvXO8ZknsymPuDoh2VDABsktn5VyuinLoDbcUXmKzJ/ktfyW+Y5Qd
-	 hLKyisFfY3JFHA+8d+dx6WDzI0K1UVeqz9qaOec7a3wcET+AEKrJHy0WAUEHeyATmvAtg
-	 /ChNKQa1BnoVRfS5ezuG6qrOyj/JRhhIPEJw9z20Y1Lyp1p6NkDIEYTlv4HskRzMCvL46
-	 0s1Nx7MWn0xieiqlCUdEuvcc3zQvQ9wyIfEmuU5jaCMt6PLgOm3L4w+NPlOSVmE64ZA==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Mn0BVCJqSi1T/8z+BSg3NCjDcaLROMHsG7oJy2qIm4A=;
+	b=2nkvZHewmqwCusVVYZW/6AviBBBOlDkbE7i1bGOdNCVFqa3XcmW7TG03YYAQFTbfheV3
+	 /sUS+8ErF9zt4dueK81r8rzVj1HZ7y+0FVAFG9Y8aknF5KCVt3aMIR2UT9bzfuiRq2CpD
+	 oKehs0VULSH707j0Iev2eoZ3y/USyxVMX7aYpHa+5YmZdmtx4lTtAM5VAR/tOisOs8vS3
+	 DadafbnxDCCc54JgW4M8JR5g0UnZpBUtLoqYVwsxrGucBKj33sJb/ZUbojYElBuzOH7Mc
+	 bvvJuJXrlzumo8jdcZl/6yqEzwJCQ3yO9qQeHf2Lw/KUwJlJufur3F1fbx5/F/ltRpQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EF2391F00897;
+	by smtp.kernel.org (Postfix) with ESMTPS id EF20F1F00893;
 	Tue,  1 Dec 2026 11:03:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796122981;
-	bh=oL0VVeUAMS/cAYw5aae+AnVEUFV+4AZfMFXvaIb7Mos=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=VxGbaI6dysmQeCkX827QDSLPhoG2c83IS4BY5oHL1G+F8XJB+nOLwl1aOcIKH3nIs
-	 y8AvbCoq2mH9mJaZsyjbetvthKesvr4x6z220GtL1hD0g0RBMJTLeBBz/xh5cXPB3I
-	 eJ632ggmme045F/lc4ZRhsUForkNMwNc2JrXt9MrGoVgOS1BW59yqtRXKjk5RnCRvh
-	 +tS+fDUsR/caRghVdIPfa0GpAxOv8XBjEAV/0zOcY4n68ra8TUVryz3EANy2xUQbF9
-	 89Ssj3emIKieTIgQ7trMo25Uc50kI/ybh4z4vMwfKWgGNm9UhBzWdqDblcFCZCdN4U
-	 JmTSMNmy16nlA==
+	bh=Mn0BVCJqSi1T/8z+BSg3NCjDcaLROMHsG7oJy2qIm4A=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=h6wwfJd47HOXdKjhE4+4+vWZ+edlG31yHwo8y8DijvCuNulZMapK6BvdADcBZ5kcS
+	 SUlqhYaHK2I1A8/vfQGaSo+yzUzKtNJwCcGfuhxAew3WBG6G1nl4F18gNYoU6F0XXL
+	 hKROp7pKTmCDcHypKHnKJIrx+Fl/vbbaB+1HbWsuTIXDGW8G3aRpD3uCcjnrLmt0wk
+	 7b1iUa6umy1ZKkRKXhKFDzhd8Nbf8kc5YjcehiaKv8IBvbgGrDDPilVV58M4QKp95z
+	 rB/HqELBmoqFAwu/lEWqeqTjt+V7CjqUbwn45NGnvAIlO/6XMcOiJpbXAJ2hCq3XYH
+	 OVcTwwiuseAyQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 769AF4ED3B;
+	by lkml.kernel.org (Postfix) with ESMTP id 4E75A4ED1C;
 	Tue,  1 Dec 2026 11:03:00 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 11:02:59 +0000
-Subject: [PATCH v2 1/2] media: rkvdec: vdpu381: Compress the co-located
- motion vectors of H.264
+Subject: [PATCH v2 0/2] media: rkvdec: vdpu381: compress the co-located
+ motion vectors
+Date: Tue, 01 Dec 2026 11:02:58 +0000
+Message-Id: <20261201-rkvdec-colmv-v2-0-8ba3e18eab46@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -84,9 +85,12 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-rkvdec-colmv-v2-1-8ba3e18eab46@gmail.com>
-References: <20261201-rkvdec-colmv-v2-0-8ba3e18eab46@gmail.com>
-In-Reply-To: <20261201-rkvdec-colmv-v2-0-8ba3e18eab46@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNwQ6CMBAFf4Xs2Zq2tKKc/A/DAcoCq5SaFhsN4
+ d+lePY4ybx5CwT0hAHKbAGPkQK5aQN5yMAM9dQjo3ZjkFyehBCc+Uds0TDjRhuZ0prrwjT5pVC
+ wTZ4eO3rvuVv14/Bq7mjm1EjGQGF2/rP/RZG8P+koGGdcyOassFZ5V1x7W9N4NM5Cta7rFw52Y
+ me6AAAA
+X-Change-ID: 20261110-rkvdec-colmv-455057cb3974
 To: Detlev Casanova <detlev.casanova@collabora.com>, 
  Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
  Mauro Carvalho Chehab <mchehab@kernel.org>, 
@@ -95,90 +99,54 @@ Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
  Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796122980; l=2917;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796122979; l=1629;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=xUcDexkDvXpP9NvQ7Yeaxf7cUJh7BnBc4mUP/T8FmOw=;
- b=HrrWiJNMgiZEVuv40t6tdVgnXESAgrshJK4XbPHzx42nyz/kSEEADci/xU0TuPdEuNIA/VEC0
- uKzLMfD3wwrAYTEbWhMElNsRbf/7Vlxxn9DYbWs52A5vw8ZThcS/r2d
+ bh=GcdhPxODuxePzDTUIghK8qQQP5t+O27CWdR+L8XePRo=;
+ b=6GfWbg7cSuyu0fxZkP9zXKti73ff98/wXabmiXHKWdSmUWy6Y68SKJv04pR1WIq9yEIBoeZFS
+ ZU9/xVoM2s9CfiA7wPt4aTz3nJXU7Arpxu93oCZP8oVgu9uToD3nhFs
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
  auth_id=1480
 X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
 Reply-To: aiyengar1990@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+The VDPU381 can store the co-located motion vectors of a frame
+compressed. The Rockchip MPP does so for frame-only H.264 and for HEVC;
+mainline never does. The H.264 worst case needs twice the space reserved
+today: 8.3 MB instead of 4.1 MB per 4K CAPTURE buffer.
 
-The VDPU381 can store the co-located motion vectors compressed (reg012
-colmv_compress_en). Enable it for frame-only H.264 streams, as the
-vendor code (MPP, hal_h264d_vdpu34x.c) does. On RK3588 a 4K stream
-decodes at 68.4 instead of 65.4 fps and a 1080p one at 234 instead of
-214 fps, with identical frames.
+Patch 1 enables it for H.264 and reserves the worst case.
+Patch 2 enables it for HEVC.
 
-Compressed, a 64x16 segment takes up to 1 KiB plus a header byte, twice
-the 128 bytes per macroblock reserved today. Reserve that, as the vendor
-code does: 8.3 MB instead of 4.1 MB per 4K CAPTURE buffer, also for
-HEVC.
+Tested on an Orange Pi 5 (RK3588S), GStreamer into fakevideosink, 240
+frames, compression off -> on: H.264 4K 65.4 -> 68.4 fps, 1080p 214 ->
+234 fps, HEVC 4K 98.6-102.8 -> 104.6 fps. The frame checksums are the
+same off and on and match FFmpeg's software decoders. Fluster is
+unchanged (JCT-VC-HEVC_V1 146/147, JVT-AVC_V1 129/135, JVT-FR-EXT 65/69).
 
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Developed with Claude (Anthropic), which wrote the code and the commit
+messages; I reviewed and tested every change.
+
+Changes in v2:
+- Shorter messages and comments. No functional change.
+- Link to v1: https://lore.kernel.org/r/20261110-rkvdec-colmv-v1-0-012b84ea43f7@gmail.com
+
 ---
+Arun Iyengar (2):
+      media: rkvdec: vdpu381: Compress the co-located motion vectors of H.264
+      media: rkvdec: vdpu381: Compress the co-located motion vectors of HEVC
+
  drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-h264.c |  2 ++
+ drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-hevc.c |  2 ++
  drivers/media/platform/rockchip/rkvdec/rkvdec.c              | 12 +++++++++++-
- 2 files changed, 13 insertions(+), 1 deletion(-)
+ 3 files changed, 15 insertions(+), 1 deletion(-)
+---
+base-commit: 95c189b26efb07257888ccf9d873a5c366aafbc6
+change-id: 20261110-rkvdec-colmv-455057cb3974
 
-diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-h264.c b/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-h264.c
-index b961fddc8583..afc7f5b49b1d 100644
---- a/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-h264.c
-+++ b/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-h264.c
-@@ -242,6 +242,8 @@ static void config_registers(struct rkvdec_ctx *ctx,
- 	 * with some frames, it will try to use the address set in the register.
- 	 */
- 	regs->common.reg012_secondary_en.scanlist_addr_valid_en = 1;
-+	regs->common.reg012_secondary_en.colmv_compress_en =
-+		!!(run->sps->flags & V4L2_H264_SPS_FLAG_FRAME_MBS_ONLY);
- 
- 	/* Set IDR flag */
- 	regs->common.reg013_en_mode_set.cur_pic_is_idr =
-diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec.c b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
-index 6cd7445b18c4..6bbb6c065e8b 100644
---- a/drivers/media/platform/rockchip/rkvdec/rkvdec.c
-+++ b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
-@@ -20,6 +20,7 @@
- #include <linux/platform_device.h>
- #include <linux/pm.h>
- #include <linux/pm_runtime.h>
-+#include <linux/sizes.h>
- #include <linux/slab.h>
- #include <linux/videodev2.h>
- #include <linux/workqueue.h>
-@@ -93,6 +94,15 @@ static u32 rkvdec_colmv_size(u16 width, u16 height)
- 	return 128 * DIV_ROUND_UP(width, 16) * DIV_ROUND_UP(height, 16);
- }
- 
-+/* Compressed H.264 worst case: a header byte and 1 KiB per 64x16 segment */
-+static u32 vdpu381_colmv_size(u16 width, u16 height)
-+{
-+	u32 seg_w = DIV_ROUND_UP(width, 64);
-+	u32 seg_h = DIV_ROUND_UP(height, 16);
-+
-+	return ALIGN(ALIGN(seg_w, 16) * seg_h + seg_w * seg_h * SZ_1K, 128);
-+}
-+
- static u32 vdpu383_colmv_size(u16 width, u16 height)
- {
- 	return ALIGN(width, 64) * ALIGN(height, 16);
-@@ -1719,7 +1729,7 @@ static const struct rcb_size_info vdpu381_rcb_sizes[] = {
- 
- static const struct rkvdec_variant_ops vdpu381_variant_ops = {
- 	.irq_handler = vdpu381_irq_handler,
--	.colmv_size = rkvdec_colmv_size,
-+	.colmv_size = vdpu381_colmv_size,
- 	.flatten_matrices = transpose_and_flatten_matrices,
- };
- 
-
--- 
-2.55.0
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
 
 
