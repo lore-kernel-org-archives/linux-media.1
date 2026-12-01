@@ -1,113 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135925;
-	b=BIni1majOeydLhuLOwlcDkv8KMKI1TVuh6EaSDiC8Jnh8715JDZHhApHVtfCQq6AgTRM
-	 WqqBRjYpVccW6CgEoUm/47CiAsfNgOVGP8ridcCZOZaPoFPkyBJtoOAmTFk2L1VY4RGiI
-	 p9UQVtRUL0OyjWU8QCUOPqeU4DM4yhQDe8DJxqGqVlBYcZebgkX4O3DVBefdUP+eaKLFr
-	 7OFsY+COD1xnjL1gbEJGTGDTs2nTq5d3pEI7oVN2mxjkEhNGqq6eFhm0dh+89vJdA+9cW
-	 v6dVXjtBsnjoN0pkDBUKVsWy7H0gVGO6wMsJGxMtWy15CTiBatx7czloa+pbJ00yvMw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135925;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=N6FBsZPF8qG81vsCbEQnuIqgUxLgr4Urw/u58RJSqeI=;
-	b=X6SOyW0RmIhPWGzkglRdXlUF1nRqoDPGvDiUlVEboAaHf4u2Tqfjnhow5wW7nuPPtCe5
-	 TACtqSvRW2hbXDAS39mw0pgcfMCHJnbn2Jxi3gJ4QOOhOvtsBGdmRBsiKx/8FPVq4JNMJ
-	 8nNSIwPTnjNodcZHGsGIMaKngA3DkqsoZ9ISMN69LH2MsnXKbmgw3mewPA+44aEAEYMQa
-	 MH6VfL3o+/t2H67+XG2KY4ZaEW831yTPlzRrp1O3J8pMXD2AUsPiZFUK7Y05v+f/5BOOM
-	 8is1ZeF7MZRop6ouqYfOR02JebbFNFqWeijlC0a1Cr+6Crs9HvpKFkbYPelFj1plQQA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JNEJ0xFl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.1
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796136027;
+	b=EuO+7zh6hGIrDmMQiznohBz7jbqKP4YiaIO0IKO9PLCjHrROIycUA9qaTotdof0YuPg9
+	 kSpYRw33W/pVoFnbeMcUSsjxwhx4HhqIImVBTdzS6QzJ8Ah/9nNFlS3rS5SBuT8tKcUO5
+	 Oi1R7jpllHam5SZgjpr1qR2FvEUfXDsJ+nHvAeXQ/QrshXu/pHVpLGY76PDm5nXKA/PMU
+	 XOGwo4jDGOi7jgks+Isk03KknQS7mRQeuSGG6GWtRzHf5M4XKx0EAdfsQyxoIJGjovuep
+	 InwMrz3qZ1wElgj50a9JkbrGjK/GnO3XPMzwWv6/f7BBJMU4s2amymUpLMBLjhNZ6UA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136027;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=bOiGMcOdazVHXHJAqFa76Y5yohXpvvrGgQYIvKmqvDs=;
+	b=NoORzstbIP8RCTkzx7DNBRUc7QuD4lRMWQmT0IctWH7Cf6JPmKT80PR0a8LTAwPMU7p8
+	 IUy1ZCH5zEttREXkNlU/M6irzptbM/SAqdw1Eq0FX2RA+IJC0Bltl5yQz9Flx+fbXtc40
+	 lcDnqi7njKWWXqWWEm+pwHirCxadBmVzQcwhlZqd84EIUv+sxIFHLJ+CDjhCWuv/u4CmN
+	 QwY8eQT7WrO1cNXQ+vgoK3Y6fa+1XYMaOc2bjWCyZ8juDDfPWc5mL/J1AaAa9q3AVtR6T
+	 w7s0LCdrQGXttlIoDEPKZBkWTq78HIzLOYHVcqCkVgIr5XuCwLddQp+eCHm9gkoJhQQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="psqg/nsU";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.1
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011001.outbound.protection.outlook.com [52.101.52.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37859606A31A;
-	Tue,  1 Dec 2026 14:38:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5647606A32F;
+	Tue,  1 Dec 2026 14:40:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5647606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JNEJ0xFl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6731E1F00926;
-	Tue,  1 Dec 2026 14:38:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796135924;
-	bh=N6FBsZPF8qG81vsCbEQnuIqgUxLgr4Urw/u58RJSqeI=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=JNEJ0xFl3uW+jiXvVSXhv7NQJWuWZiW2rckcU7WhW3ImICaVN+IvHS6TCJzSHq8yO
-	 h5ILqmUERdUYP7vhhN2itxROWYxsO1+QD4gq2QLaoy2gcFisQRqOuBN8uvjO+8yxBo
-	 GH59rBzqrAPi4KqkHmazajbIJ0sQLxCMQ7D3oODrQ31lHqzFqzsiJGa+bcuc7Xzhb9
-	 g1+nLqQlGqV38itBIemPyO0DJzMto2He0CUwOahripq087Cg6KhiFd9nZr3kkH2dtZ
-	 P+HU8PnVCzQQRuVfldThacoTp8xFY6ZNtyAxfZKLfMtv9nj45TiNKXneDctfP/+lE0
-	 rOpXpvKxlln8A==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Mike Rapoport <rppt@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Christian K?nig <christian.koenig@amd.com>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
-	Brian Starkey <Brian.Starkey@arm.com>,
-	John Stultz <jstultz@google.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Radu Rendec <radu@rendec.net>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	"K . Y . Srinivasan" <kys@microsoft.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Long Li <longli@microsoft.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Vitaly Kuznetsov <vkuznets@redhat.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v10 04/13] irqchip/gic-v3-its: Allocate shared tables
- using CoCo shared memory allocator
-In-Reply-To: <20261201132156.GC1856591@ziepe.ca>
-References: <20261116091137.94252-1-aneesh.kumar@kernel.org>
- <20261116091137.94252-5-aneesh.kumar@kernel.org>
- <awQd81MwZqi55gf8@arm.com> <yq5aa4mybbmv.fsf@kernel.org>
- <20261124134621.GI9566@ziepe.ca> <awhVoDXluqpncgcd@arm.com>
- <yq5ao6b83o6y.fsf@kernel.org> <20261201132156.GC1856591@ziepe.ca>
-Date: Tue, 01 Dec 2026 20:08:21 +0530
-Message-ID: <yq5a5wxd5an6.fsf@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=psqg/nsU
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ipgJy9+UcuIByLiv7F4YkSnV3g4jcVOhnN/9yWIt+p2V4zlXRO8PwKyT7jI+YUHXyX5X/L+UmTw27NbZDnR/qZ8VWwpcyaRgnwXfuwBjW2S4IGR1XUZsyE9njlP7rnTaNtHDb6L1YtSxijEyz6u2N5ltD59x3dwe6iIRjZDQMTaeIxsxxR5eU0ycquXUj5PBTFT/sk/pUroWoapnXMIicTf7RPTPnGGmNMhzJnSIswRZSUpVFHFAuskpzJuv8MeJduAElGTDZVhFTK63uh3mL3GnOMsf+0iRhFB9BXIZHXxDlHVNodzYyUV/xA6wEE095P5Rqo8q1Io6uL3An5oX3A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=bOiGMcOdazVHXHJAqFa76Y5yohXpvvrGgQYIvKmqvDs=;
+ b=NPPyekoD8htuKWq8Y4eurCRHSNOdzZ5IsPRwLYPjXe8iMKtpdtRykWFT8fZ7fwlnpMzromX+Ug26Z3/YIHckCiPCZLQadm1oZK9D2AY8obPa86nVplL7JBgC9i5OYjIacFtEQWLik/1jdeZbSVXu4Shx3o+nNfEVJtFZz7I6K2bGzrwGOz4AvMBp+vPmxCARXBLuGUcpR5aDsB1l+nQHQy9SYf1ERM/sSfiPb3ePArQ4ooXXrmzY+3VzvaMGqaHkvVxZjyzr8xN71Br+woxDJRFkMaNKgiDc6E1kWVAg/vwl+KN4NwePjgj7WbQGSe8htwOyb4d4CqXerlzQFNAd5g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=bOiGMcOdazVHXHJAqFa76Y5yohXpvvrGgQYIvKmqvDs=;
+ b=psqg/nsUc1K1PuXEjy7bjv/EkRU4H4PoKQ56eIwRhPDgxxWdofEKUFL20gKwHTLdG3KD3zsjZoxsApgKiMkWHyYv7xpFcu5Y+J1CXOQbp+k0W+cKAvsR/oMrjX9nMsqLPzkuvPZcoAjMrKX6B58g9ioBvlF72LXqakP6ex6kNw0=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by DS0PR12MB8413.namprd12.prod.outlook.com (2603:10b6:8:f9::7) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.13; Tue, 1 Dec 2026 14:40:12 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
+ 14:40:11 +0000
+Message-ID: <af10ec48-efce-4a2e-84e2-270113f74ecd@amd.com>
+Date: Tue, 1 Dec 2026 15:40:03 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/panthor: Skip job dependencies when we can
+To: Boris Brezillon <boris.brezillon@collabora.com>,
+ Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>,
+ Chris Diamand <chris.diamand@arm.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ Xianzhong Li <xianzhong.li@nxp.com>
+References: <20261201-panhtor-dep-skip-v1-1-432f313dea0f@collabora.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261201-panhtor-dep-skip-v1-1-432f313dea0f@collabora.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: BL1P221CA0018.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:208:2c5::30) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -117,78 +104,171 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DS0PR12MB8413:EE_
+X-MS-Office365-Filtering-Correlation-Id: ac33fad9-4616-4512-56ea-08df4fb90090
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|7416014|56012099006|10067099003|261028144727099003|261026121527099003|261022113327099003|261022105027099003|261021121427099003|261022075727099003|261026140227099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	Zx7B04n+UAwaaEwKPu6G8uyVEf0bT4ob9BEN013y1UzNBOZ/bmBix+d1e2XrM/804NCQ/YfP609M8e6CVa2YTFW+nSSnDRLZx95QQb6jYUR/QTT20iDHRN/Ojzlx434h4ObrZunLeleNpa32Sk7mgXGxh2rGdgcz+eiGYtxqX66b9wXNaN3Mpc0F4cx60w/3OA0QzJYlFZLA0SoTx6jkEkqKulaeuzi8mhs+Ps7kpHBKz/umSRJTr8HTnshxVtQ1tj+wf92ljm7GgwAnDzrGrhyC2E+eJu7/lz8hQ2NRA8nyTit8DBaBYjFeuIne/qKkqRW1tbngfikT96GNIHRMJo+WynH4k7hDAgEk3VyFhja8Xu8yCVWxHiJnwDN+ifyUKezvh97FrpfxLQ2ZQqBr2FvkCZNdoc//CTVIo9G938oBgfE6haI6Wq6OJD/yvUpYeFBMiu2OsD6iHdf2Jz/JMaJWuf87qWIRjSoRi3YkmvO6pedXprS8PV4hLctlLqG+GZsOHucmXbhOUOukN/ecYi7L4a9zhaVN1y+vDSfhtfKrJod3jSXppG0hAT5AqRYT08+4kl5pIXyGADVyTHIKwn/ngOZXzKapoyQtTuP1OkU=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(56012099006)(10067099003)(261028144727099003)(261026121527099003)(261022113327099003)(261022105027099003)(261021121427099003)(261022075727099003)(261026140227099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?cUIvazR5SzR6MFJ0aFBpYTNQQmloWDdCMVhsYzhFV1FHYU9lbDRoQXJiRERz?=
+ =?utf-8?B?MFpMZ1ROQTRBcXJtQlhHY3F2ZlQvMnJtcE05QlpOdHkvbUUwUG1jaDU1a2sw?=
+ =?utf-8?B?RnFER2tGOHdEZEhOckdKWktzV1dRcjAzQUd5WnVZWWp2My80dGw0b2lKMkMv?=
+ =?utf-8?B?SmNlakdjSU1aYmd4RWFOZ1dxcnU3WEg1clQ2OE1xQjl1eGpSTk80dTNUYkNR?=
+ =?utf-8?B?MDZtZXB4S0lMWTlvUC9BbWpJNTFMdHJKbWh4NFljWnMzUk8zWU5jR2RpVFlX?=
+ =?utf-8?B?SzROYmxlbnp5MjE1U2FYeWdlOW9XNmtkTmR4a24yUklPZFpQZjlvMWdndUEv?=
+ =?utf-8?B?RG1iTXpKSUVvU1M0U1JQMnpVRC82R256Yi9YdWoyYVZ6aGFMSS9mSWVnQUpP?=
+ =?utf-8?B?YkoyeWlsM3RmUzVXYy9rSUQ2VE83MmxVSFA2Mjh1b1VTUllmdUlhMVRpa2lP?=
+ =?utf-8?B?dEZDWjd2VFlsaDUxckxQeUhldjhldTZJSTBaK0JBUEdXZ3FrSEx5dTlMcFh3?=
+ =?utf-8?B?amlqaXlhWVVvZDRvdFkxMEpPWWRLMU9VZk9RVHdMS0tpNEdCemhzUEJobDYx?=
+ =?utf-8?B?dTBUaHp6NmM5UWc0cDh2RE5IcURVbTB6V0ZVdllxNkxHSVlKeG8wM3BIck9S?=
+ =?utf-8?B?bUJ3Y3VKd3hyK3JFL2xpTzN2bG5wVGI0NW9EQWxQSEVoUlUzOUdQamppWUpH?=
+ =?utf-8?B?YUhOYUovbklrUjlzbnR4RnFKTHhOY0V1OUVjUzhoU3NrdS80bENSVExyMzBQ?=
+ =?utf-8?B?bkZzeWVDVnRKbGUyS0tRYS9uaEF1NWlVRHJ6OEkxaDZEd2pLb1BiUUdrWEJX?=
+ =?utf-8?B?ZGd4ZGxkV3hRQVR4Y0xISy9qUlBnRFhleTF1Nlp4VzBWckpCRWlBT2lPT2pJ?=
+ =?utf-8?B?RWVYR1BiWVpMdC9sYmo1OTJ5TCtkK0ZJSVEwdVpsOEt6TVIyd1J3TzdGd1p0?=
+ =?utf-8?B?eWtkQWdnbGxMVlBValJPZ0JzcS80YXV2Ynhjdm5ZQWxXZXg0VHd3QUtTMUJt?=
+ =?utf-8?B?UmNQRGdYaEVXeWpOeWh5L1M0YVM0NWhHck1nOTVDWDlTOWNTNU1kL1lXOTgx?=
+ =?utf-8?B?cW9DUVhza05lY211TFlZVkZWYU5za2UrTWdSaGhSQUNoSVBTNGZsVmRYeXBp?=
+ =?utf-8?B?NWs3L3hIck5jb0NFcmcrQ010UmZzckdEM3BaM3QzUVJGTnRJeVlWYnFKcE04?=
+ =?utf-8?B?N1VVZ0VnQ092N3c0Tm1DSnl2eTNWVmVPWkFhQy9FUDhHYyt6d1o0MnJDNlZk?=
+ =?utf-8?B?QmVheDJ3SUxPVklmUDNnQjlndTczRWg4TnNGamFWeHJYZGF5R2U0MklFWFdX?=
+ =?utf-8?B?WHkyUU80Vm5ZU3g5c2hDbzIweHF1WkZ5Nnd4RUtZbHVjM1JTa2g1cHhGUzVp?=
+ =?utf-8?B?MHJyT1cxWm5zSkNnTXQ3UWVQMk1ycVRPanRINDl4bk9zdlRFUVVLQzl5Tkxy?=
+ =?utf-8?B?VE5WSVpHaDNGWmpXajZNNjhnNnJldUkrc2tlcWh4Zk9rSnBkSHJKblJscVZK?=
+ =?utf-8?B?M0IzMldSd1RDaXk0WnBTczVhK1V0M0oxc3l3ZktKbkgwVDFsZU42QWhicDVM?=
+ =?utf-8?B?NGRIb0RVNUE5TkdhRTdiZEdXNHhaVmkyN2p3NThMeGdidnNqUVZPT0JTUGI4?=
+ =?utf-8?B?aDhUVmNjbXZGMjNSRU51aEtnUHRMNWpGWENaTGJSbEpKVHhERnQxajdHZkJs?=
+ =?utf-8?B?dC9NdHpuNU1KcGY5WE1jRW1hUi9GZjhmbk80b2RpY3dvcE1IVzlVLzRqSndQ?=
+ =?utf-8?B?UUhzQThQVmJkYVBhZUtCSjFJUjZGcUVQeCtYZnBaWGpkaGVkcENLSUpGTXQ0?=
+ =?utf-8?B?OFFXTUdDSThMS0orNkh5Uk5DcFJBWTBvTWQzQkhXWElya3QzNHR2YTYvZnc5?=
+ =?utf-8?B?cng0MjlkY0RneDhPV2RteVNVL3J3ZnkwYTFlc0dmcmZzdFNvVEZ1WjhkdUJW?=
+ =?utf-8?B?c0RuVjNiNkNmRmIzTVVyS3F2UlNFci9RSk1JaUVMMmVlR29PSk5jRmFWYW00?=
+ =?utf-8?B?Y2V1NU1XNHE4UDR6czNYOUxRUnIxd1NOTzBJSFlwRG9QbE85bnR6MVltN2JZ?=
+ =?utf-8?B?bHRJUGoyM3NaaE9uRk40d042ZGtVWitnYzAwaWRhaHJHbEt6VEpmR0l2SWhi?=
+ =?utf-8?B?Sjh1ZmpMZmJCcHdVZ1BHS2Y0U0tYVmZ2VTVwQlVlcjFtZ2kwb0VTTjBrOWJ1?=
+ =?utf-8?B?eE0yRU9Ob1RMcGVHZ0IyNmdvK2dEMEVndkZNOTNXUnhGZHpmWGg3d3RqZ3JQ?=
+ =?utf-8?B?MzZpcWFNTCt1YVl0WXQveC9QOHlQZzN2UmVFVzE2enhKVGxDMGR6VDZSZjZr?=
+ =?utf-8?Q?A8Mka+HCUxd3cVKIWg?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ac33fad9-4616-4512-56ea-08df4fb90090
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 14:40:10.8880
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7cHo4aGKkm8oOT6/Hga3B1Dmxt+WUOVTA4ZB/pIQ06Cx7hWBcbMy+JfQIeA+eWbl
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8413
 
-Jason Gunthorpe <jgg@ziepe.ca> writes:
+On 12/1/26 14:58, Boris Brezillon wrote:
+> If a job is passed a dependency that's coming from the same queue the
+> job is targeting, we can get rid of the dependency because of the
+> implicit serialization provided by the queue. This will allow us to take
+> benefit of the pipelining provided by the ring buffer (no extra
+> MCU <-> CPU round-trip to have the job pushed to the ring buffer).
+> 
+> Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+> Cc: Xianzhong Li <xianzhong.li@nxp.com>
+> ---
+> Some recent effort to improve job pipelining [1] showed that the
+> MCU <-> CPU round-trip that lets us signal job fences adds a
+> non-negligible overhead, and this problem seems to be easier and
+> more systematically fixed if it's addressed at the KMD side, so
+> here's a patch doing exactly that.
+> 
+> [1]https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46172
+> ---
+>  drivers/gpu/drm/panthor/panthor_drv.c | 41 +++++++++++++++++++++++++++++++++++
+>  1 file changed, 41 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
+> index dc8d0191aef4..cfffb9e2dec8 100644
+> --- a/drivers/gpu/drm/panthor/panthor_drv.c
+> +++ b/drivers/gpu/drm/panthor/panthor_drv.c
+> @@ -7,6 +7,8 @@
+>  #include <asm/arch_timer.h>
+>  #endif
+>  
+> +#include <linux/dma-fence-array.h>
+> +#include <linux/dma-fence-chain.h>
+>  #include <linux/list.h>
+>  #include <linux/module.h>
+>  #include <linux/of_platform.h>
+> @@ -591,6 +593,40 @@ panthor_submit_ctx_push_fences(struct panthor_submit_ctx *ctx)
+>  	}
+>  }
+>  
+> +static bool can_skip_dep(const struct drm_sched_job *job, struct dma_fence *fence)
+> +{
+> +	if (!fence)
+> +		return true;
+> +
+> +	/* This fence comes from our queue, and the serialization happening at
+> +	 * the queue level makes it so we can skip the CPU wait.
+> +	 */
+> +	if (fence->context == job->entity->fence_context ||
+> +	    fence->context == job->entity->fence_context + 1)
+> +		return true;
+> +
+> +	if (dma_fence_is_chain(fence)) {
+> +		dma_fence_chain_for_each(fence, fence) {
+> +			if (!can_skip_dep(job, dma_fence_chain_contained(fence)))
 
-> On Sat, Nov 28, 2026 at 10:09:33PM +0530, Aneesh Kumar K.V wrote:
->> Catalin Marinas <catalin.marinas@arm.com> writes:
->> 
->> > On Tue, Nov 24, 2026 at 09:46:21AM -0400, Jason Gunthorpe wrote:
->> >> On Tue, Nov 24, 2026 at 07:00:00PM +0530, Aneesh Kumar K.V wrote:
->> >> 
->> >> > Taking Jason's feedback into account, we could have the allocator
->> >> > request compound pages and recover the actual allocation order with
->> >> > compound_order(). That would avoid passing an order to free:
->> >> > 
->> >> > void *alloc_cc_shared_node(int nid, gfp_t gfp, unsigned int order);
->> >> > void *alloc_cc_shared(gfp_t gfp, unsigned int order);
->> >> > void free_cc_shared(void *addr);
->> >> 
->> >> It probably shouldn't be order here, that is hard to use. Just size_t
->> >> len
->> >> 
->> >> And round up internally
->> >
->> > Minor point in favour of keeping the '_pages' naming and order is that
->> > it makes it more obvious what alignment is returned for code that needs
->> > it like the ITS. Otherwise we can just document it, I don't have a
->> > strong opinion either way (only that it's simpler than what was proposed
->> > earlier).
->> >
->> 
->> Thanks. I'll keep the byte-based interface for now and document the
->> returned alignment:
->> 
->> void *alloc_cc_shared_node(int nid, gfp_t gfp, size_t len);
->> void *alloc_cc_shared(gfp_t gfp, size_t len);
->> void free_cc_shared(void *addr);
->> 
->> This leaves room for a kmalloc-style shared buffer cache in the future,
->> where allocations could come from already-shared backing memory. Callers
->> would request a byte count without needing to know the underlying
->> allocation order.
->> 
->> For now, the implementation will round up the size internally, allocate
->> compound pages, and share the entire allocation. Will add this to the
->> kernel doc?
->> 
->>  * Allocate a physically contiguous block of at least @len bytes, rounded
->>  * up to the sharing granule and then to a power-of-two number of pages.
->>  * The physical base address is aligned to the full allocation size.
->>  * The entire allocation is shared and zeroed.
->
-> It is "power-of-two sharing granule" right?
->
-> And when doing the ITS conversions you'll need to min() to the
-> required alignments that Mark explained.
->
+Recursion is usually not allowed inside the Linux kernel even when like in this case it is limited.
 
-Yes, the allocation size is a power-of-two multiple of the sharing
-granule, since the sharing granule is itself a power-of-two multiple of
-PAGE_SIZE. However, is that the clearest way to document it? The code
-does:
+But you can use the dma_fence_unwrap_for_each() helper for this which should make the code much easier to write and understand.
 
-	cc_shared_round_size(len, &size);
-	order = get_order(size);
-	page = alloc_pages(gfp, order);
+But let me send you the cleanup patch for the dma_fence_unwrap_for_each() helper as well.
 
-Would it be clearer to describe the returned alignment in terms of
-PAGE_SIZE and the resulting order?
+Regards,
+Christian.
 
-The ITS code already sizes its requests assuming that the allocator
-returns memory aligned to the allocation size. Since the new allocator
-preserves that guarantee, I thought those requests would continue to
-meet the ITS alignment requirements.
+> +				return false;
+> +		}
+> +
+> +		return true;
+> +	} else if (dma_fence_is_array(fence)) {
+> +		struct dma_fence *sub_fence;
+> +		u32 index;
+> +
+> +		dma_fence_array_for_each(sub_fence, index, fence) {
+> +			if (!can_skip_dep(job, sub_fence))
+> +				return false;
+> +		}
+> +
+> +		return true;
+> +	}
+> +
+> +	return false;
+> +}
+> +
+>  /**
+>   * panthor_submit_ctx_add_sync_deps_to_job() - Add sync wait operations as
+>   * job dependencies.
+> @@ -637,6 +673,11 @@ panthor_submit_ctx_add_sync_deps_to_job(struct panthor_submit_ctx *ctx,
+>  				return ret;
+>  		}
+>  
+> +		if (can_skip_dep(job, fence)) {
+> +			dma_fence_put(fence);
+> +			continue;
+> +		}
+> +
+>  		ret = drm_sched_job_add_dependency(job, fence);
+>  		if (ret)
+>  			return ret;
+> 
+> ---
+> base-commit: 28f286b0dfa9610d4ee2447415e964e8bc603056
+> change-id: 20261201-panhtor-dep-skip-9c6a3e2f7cc7
+> 
+> Best regards,
 
--aneesh
