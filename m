@@ -1,100 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.1
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796136027;
-	b=EuO+7zh6hGIrDmMQiznohBz7jbqKP4YiaIO0IKO9PLCjHrROIycUA9qaTotdof0YuPg9
-	 kSpYRw33W/pVoFnbeMcUSsjxwhx4HhqIImVBTdzS6QzJ8Ah/9nNFlS3rS5SBuT8tKcUO5
-	 Oi1R7jpllHam5SZgjpr1qR2FvEUfXDsJ+nHvAeXQ/QrshXu/pHVpLGY76PDm5nXKA/PMU
-	 XOGwo4jDGOi7jgks+Isk03KknQS7mRQeuSGG6GWtRzHf5M4XKx0EAdfsQyxoIJGjovuep
-	 InwMrz3qZ1wElgj50a9JkbrGjK/GnO3XPMzwWv6/f7BBJMU4s2amymUpLMBLjhNZ6UA==
+	t=1796136080;
+	b=OFjxdNU+FQt086acU9GEPVDJDVM1bZxlHQsTCnICuFezyNFIj94Jlr64LXdnPn/tsmMt
+	 9Sx/B0BWdBGCg+cBnQbWncgqgHkqbcA85VhmbiiLQtdODxE0RFljDP0FntGhinTlDVGSO
+	 8MT+MV455eu9QyOdqso30d+k3j3GVRxdA6G/MwtE4fYMItAldEqZhzwIW44lubDPBwUln
+	 X/41wPFHkrLNMHcalGGQAoRzG3tGgLH4KhRZuOU/ox3ZzKiXWFGrBDXm8VEOr84ssDgM+
+	 SJycR6o0SwoBd3JHKvP+KokVkLnfBE+YJ/LKYCGWUQK4S1UQpDSXCVM4s7ZNcz3kcJg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136027;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=bOiGMcOdazVHXHJAqFa76Y5yohXpvvrGgQYIvKmqvDs=;
-	b=NoORzstbIP8RCTkzx7DNBRUc7QuD4lRMWQmT0IctWH7Cf6JPmKT80PR0a8LTAwPMU7p8
-	 IUy1ZCH5zEttREXkNlU/M6irzptbM/SAqdw1Eq0FX2RA+IJC0Bltl5yQz9Flx+fbXtc40
-	 lcDnqi7njKWWXqWWEm+pwHirCxadBmVzQcwhlZqd84EIUv+sxIFHLJ+CDjhCWuv/u4CmN
-	 QwY8eQT7WrO1cNXQ+vgoK3Y6fa+1XYMaOc2bjWCyZ8juDDfPWc5mL/J1AaAa9q3AVtR6T
-	 w7s0LCdrQGXttlIoDEPKZBkWTq78HIzLOYHVcqCkVgIr5XuCwLddQp+eCHm9gkoJhQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136080;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=+zyUFgOUxL0062eGT+6Pk259NFxoGkNiZHNgRI+XPy8=;
+	b=J4Xx2Dhvn7NAj3Id66wD79O0FqlsY3e3I/BK6U7ptBUva4Bj0Jh/AW803a6tfSpVqOYx
+	 EmHR3YRWeJg6Xq24wEqpnxYy1KA968Bag8u0qnNUaeneB1LzjLN64FIFIJYzEPxx1jqVR
+	 vVPDla+VtmW7zqZCy0OUfMKwkm2nw6D5tZGq0N0yXTbc7UnkYMZfm0xHll5f/M1zosFkm
+	 +5g90rczgmUdQgBDEc+KwmYAlxbTmDA8BjkrFAt9ubgZZ//XgdgIZNa73AJ80uyLYJX8t
+	 YlFU+OX+4r4dpx4F7l3g/lLy03FkwJLgxNH6qpqYYnlwTUOXwYUUIiG0GWbdO6uSsuA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="psqg/nsU";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.1
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011001.outbound.protection.outlook.com [52.101.52.1])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ATYGrrvv;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=O6Ku7bVa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5647606A32F;
-	Tue,  1 Dec 2026 14:40:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5647606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E352606A31A
+	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 14:41:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E352606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=psqg/nsU
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ipgJy9+UcuIByLiv7F4YkSnV3g4jcVOhnN/9yWIt+p2V4zlXRO8PwKyT7jI+YUHXyX5X/L+UmTw27NbZDnR/qZ8VWwpcyaRgnwXfuwBjW2S4IGR1XUZsyE9njlP7rnTaNtHDb6L1YtSxijEyz6u2N5ltD59x3dwe6iIRjZDQMTaeIxsxxR5eU0ycquXUj5PBTFT/sk/pUroWoapnXMIicTf7RPTPnGGmNMhzJnSIswRZSUpVFHFAuskpzJuv8MeJduAElGTDZVhFTK63uh3mL3GnOMsf+0iRhFB9BXIZHXxDlHVNodzYyUV/xA6wEE095P5Rqo8q1Io6uL3An5oX3A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=bOiGMcOdazVHXHJAqFa76Y5yohXpvvrGgQYIvKmqvDs=;
- b=NPPyekoD8htuKWq8Y4eurCRHSNOdzZ5IsPRwLYPjXe8iMKtpdtRykWFT8fZ7fwlnpMzromX+Ug26Z3/YIHckCiPCZLQadm1oZK9D2AY8obPa86nVplL7JBgC9i5OYjIacFtEQWLik/1jdeZbSVXu4Shx3o+nNfEVJtFZz7I6K2bGzrwGOz4AvMBp+vPmxCARXBLuGUcpR5aDsB1l+nQHQy9SYf1ERM/sSfiPb3ePArQ4ooXXrmzY+3VzvaMGqaHkvVxZjyzr8xN71Br+woxDJRFkMaNKgiDc6E1kWVAg/vwl+KN4NwePjgj7WbQGSe8htwOyb4d4CqXerlzQFNAd5g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=bOiGMcOdazVHXHJAqFa76Y5yohXpvvrGgQYIvKmqvDs=;
- b=psqg/nsUc1K1PuXEjy7bjv/EkRU4H4PoKQ56eIwRhPDgxxWdofEKUFL20gKwHTLdG3KD3zsjZoxsApgKiMkWHyYv7xpFcu5Y+J1CXOQbp+k0W+cKAvsR/oMrjX9nMsqLPzkuvPZcoAjMrKX6B58g9ioBvlF72LXqakP6ex6kNw0=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by DS0PR12MB8413.namprd12.prod.outlook.com (2603:10b6:8:f9::7) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.13; Tue, 1 Dec 2026 14:40:12 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
- 14:40:11 +0000
-Message-ID: <af10ec48-efce-4a2e-84e2-270113f74ecd@amd.com>
-Date: Tue, 1 Dec 2026 15:40:03 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/panthor: Skip job dependencies when we can
-To: Boris Brezillon <boris.brezillon@collabora.com>,
- Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
- Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
- Lukas Zapolskas <lukas.zapolskas@arm.com>,
- Chris Diamand <chris.diamand@arm.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- Xianzhong Li <xianzhong.li@nxp.com>
-References: <20261201-panhtor-dep-skip-v1-1-432f313dea0f@collabora.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261201-panhtor-dep-skip-v1-1-432f313dea0f@collabora.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: BL1P221CA0018.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:208:2c5::30) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ATYGrrvv;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=O6Ku7bVa
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1D1aro006812
+	for <linux-media@vger.kernel.org>; Tue, 1 Dec 2026 14:41:18 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	+zyUFgOUxL0062eGT+6Pk259NFxoGkNiZHNgRI+XPy8=; b=ATYGrrvvpBzf4coU
+	sIDd+1uZWeaESShxgVenyzimWsZfLumL1gFAuk8osXkEh6U0r+8iZ+sguiPHk2Z6
+	vzRuxSzk7tbXkOIXs5IktGMYlsoah2jKcOP/t32wKmZvSpWPdy6/OEuRctaqo8qa
+	rMg4aI3E6QFLHFxhSOWM0ujjM1MjToCxHHw4VJ/o+cOhJEqP5Jn99J18Brktas3m
+	6CUEH/uZjvcmlvyvGhLAsKkj7uBNfQSENG2Z16ONu6f2Ga5jswldzCConQJXW4iq
+	vp1B1myxyaCTHcVfmfIrKBz6WM4WEIlUcY2g8cLWa98MuZYolzlmJdaKgt9okvwN
+	w94V7g==
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9tng1k3m-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-media@vger.kernel.org>; Tue, 01 Dec 2026 14:41:18 +0000 (GMT)
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4e937c5bd4fso10513646b6e.2
+        for <linux-media@vger.kernel.org>; Tue, 01 Dec 2026 06:41:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796136078; cv=none;
+        d=google.com; s=arc-20260327;
+        b=q1JLHnBnwIR3QjyLax11tf4QVnRdE4Gk7ioY3qQMypzQR2G+VIHoTFBkpZi8iqSJqw
+         0Q5UC9wSKs3DVT1vMPZrNJ50ak2Bpl5L0qoMWsZZ0W2vbKG6os8N414X/tUIGzrZcsVl
+         S5byBwCq0lft6FbBXpzM3wpUuOpgsVxvYrL2nxKMLRPwbsS6DsrFPoQ6wNrAt5mZqjJC
+         TO6hzfItORzc5cHJTFJHgP/YuLdpG9Lba+tWSmCmVIQmqWNxkHz/LpWpqPIS4Hz2CuOj
+         BGOc/Upmu29bIcav5I7ZbLVqWDSSq/nXQ0ios2Jt+BrTPMEteN/Zp3WrW4Wpqb1s0fRv
+         zj2A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=+zyUFgOUxL0062eGT+6Pk259NFxoGkNiZHNgRI+XPy8=;
+        fh=7QYSNDjbYzkbgONSYcnRU69YLbP0LzJrq8BvIUKBZ7Y=;
+        b=iIycCRY+n/UpitRM38VA3GX4zP/wbFUp9nckA2Q4bqkdck9TcHEqvV8t1g8PbsI0kG
+         fak63zFIjnTndq+q3rOz0SwxmiIuDHmp762lSyf/Fko+a3NKlQHrFGKz3RW7hD9JuWML
+         f78Ee+rmLX3qDQiHhtPofkVhwzpTpCjk2Z4tqZulwgqVcrg/qdMCx6u+6w4VSWgDUhd3
+         V5iPHzMQGxJX2Bl3v0hH9MkyvvrYvKQWPDHXKdF5MmPk22VjTfd4m2+Kg1kKxAp2bCPE
+         AaplsvurWldQADI5YMNTzPDgX1Li/6s0rGc0f8k+/7mQrdvzeWyihukS7uvwtdp/UuXa
+         DREg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796136078; x=1796740878; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+zyUFgOUxL0062eGT+6Pk259NFxoGkNiZHNgRI+XPy8=;
+        b=O6Ku7bVaRHtsoinj2uFyecICHltilmkEdmnPShD0qFXXQIN/6DfVGffMFRwy9dqUeo
+         O9iuC6vuuG637zMhWQjBb8UMTFfr1H7n6VZ6YsQgt2PG81jGTCoWvsFmWuL5OzVSCeQt
+         Cn138LWk9VYNKAdjcPw2z+IIM0jvj6b4B1PFoxUzzJHaO1W2Xye0lUy5JuVu7iXL6Zqa
+         B2kAeGZJH0m36YqtA5JXIgh2LZPX19KWn7Z9UdK/H20Tdi2/e9S9H4vsSh1H7Z6g/XaX
+         MSTmtKAHa6qG3Qkp6HbKvYt4cBlWlXlUZ+DkOcUEoVohEshX+wXTBl8RN/0dAex2EDIF
+         iFhA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796136078; x=1796740878;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+zyUFgOUxL0062eGT+6Pk259NFxoGkNiZHNgRI+XPy8=;
+        b=TYgq94nJH6nPH5IY5ui6r9MlIDpQuSMgogRgJiiWV5zuA8JQSicgE1/1j/Prs8MbRj
+         UwwvDmuFTeIzZSKMrs6DLsZ5KRniZovMzE32c98miUWxXvGownusLs0kEX2PwfIG6PuR
+         FOuWYeQ3sFy5IfVroQvnCmgWP9kuDUga47+hT22iaIVkukuuB3x0t/8sX+yHxVJNhlAI
+         ESm5xoOIANuNuyfQAyzGpuVO/TOsBU/U6jJihECF43tRalGeNSDKnggFc4WXyaCRuPqu
+         CWJzTXvfkD9jnI8OGoNMYpJMLdv/AHry69DHQaYr28MCUIa5HgHR3XdLnBvH9Ma3gFXB
+         0P9g==
+X-Forwarded-Encrypted: i=1; AL+hErFllHoxAD+aRwEjieg6xvUCOB1izaZxyARChsJzU4Mhtx/LolEHC3Ugg13rtcGWOi7E9ihboM7SmBzq6A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ZCTD7CzOcTo7Tbt/8y4ciz3QqJAEc8Clxi6knScEWyWVRFZTi
+	Ow2y3w70emLzRPsPOWVjKAlusanw7UXJSToq7awbMwb50cuIYL7/ZYax0q8K3qnH5EuDgoS8Dgs
+	6MLftyZpSnreTLKZJ/vN1CodD/DfpNqiEq+sfn2C4sLhimfVRp89g5OyE5f4w850wRzZOlm2ga1
+	/z59+QT7M1xGEHK5QXVlXfOerYD14DtRTdw+niEUUG
+X-Gm-Gg: AZFdTZeCeNrESex8RG+FwmQgm9/f0hopNV0v8KtM45Pnfkx67S+uefOugz0k9UEggdW
+	68qBzaJlD3jczCC4vcTUQkqZ+/EH21K8C9GhDMd5g6pk/1Of/nRrjBx77/VIY9Dtdu4FGyaM4m8
+	gybdpb5NqnxCAgWT6YkJ4O4HLm2333Z9t5KdE6vqUKtaZ93xTWFdEWaNhwBTQkihpVUxKgb64nE
+	YwrJQp5vDfEt/Hg910TWAsR58QY/k1dB3sK4IcBnezZvy5v6/JtOI0lYjCRO7RDeaOjjF8iBl8=
+X-Received: by 2002:a05:6808:19a8:b0:56a:716f:e239 with SMTP id 5614622812f47-57a0a10c7c8mr38267285b6e.12.1796136077722;
+        Tue, 01 Dec 2026 06:41:17 -0800 (PST)
+X-Received: by 2002:a05:6808:19a8:b0:56a:716f:e239 with SMTP id
+ 5614622812f47-57a0a10c7c8mr38267266b6e.12.1796136077233; Tue, 01 Dec 2026
+ 06:41:17 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -104,171 +128,191 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DS0PR12MB8413:EE_
-X-MS-Office365-Filtering-Correlation-Id: ac33fad9-4616-4512-56ea-08df4fb90090
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|7416014|56012099006|10067099003|261028144727099003|261026121527099003|261022113327099003|261022105027099003|261021121427099003|261022075727099003|261026140227099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	Zx7B04n+UAwaaEwKPu6G8uyVEf0bT4ob9BEN013y1UzNBOZ/bmBix+d1e2XrM/804NCQ/YfP609M8e6CVa2YTFW+nSSnDRLZx95QQb6jYUR/QTT20iDHRN/Ojzlx434h4ObrZunLeleNpa32Sk7mgXGxh2rGdgcz+eiGYtxqX66b9wXNaN3Mpc0F4cx60w/3OA0QzJYlFZLA0SoTx6jkEkqKulaeuzi8mhs+Ps7kpHBKz/umSRJTr8HTnshxVtQ1tj+wf92ljm7GgwAnDzrGrhyC2E+eJu7/lz8hQ2NRA8nyTit8DBaBYjFeuIne/qKkqRW1tbngfikT96GNIHRMJo+WynH4k7hDAgEk3VyFhja8Xu8yCVWxHiJnwDN+ifyUKezvh97FrpfxLQ2ZQqBr2FvkCZNdoc//CTVIo9G938oBgfE6haI6Wq6OJD/yvUpYeFBMiu2OsD6iHdf2Jz/JMaJWuf87qWIRjSoRi3YkmvO6pedXprS8PV4hLctlLqG+GZsOHucmXbhOUOukN/ecYi7L4a9zhaVN1y+vDSfhtfKrJod3jSXppG0hAT5AqRYT08+4kl5pIXyGADVyTHIKwn/ngOZXzKapoyQtTuP1OkU=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(56012099006)(10067099003)(261028144727099003)(261026121527099003)(261022113327099003)(261022105027099003)(261021121427099003)(261022075727099003)(261026140227099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?cUIvazR5SzR6MFJ0aFBpYTNQQmloWDdCMVhsYzhFV1FHYU9lbDRoQXJiRERz?=
- =?utf-8?B?MFpMZ1ROQTRBcXJtQlhHY3F2ZlQvMnJtcE05QlpOdHkvbUUwUG1jaDU1a2sw?=
- =?utf-8?B?RnFER2tGOHdEZEhOckdKWktzV1dRcjAzQUd5WnVZWWp2My80dGw0b2lKMkMv?=
- =?utf-8?B?SmNlakdjSU1aYmd4RWFOZ1dxcnU3WEg1clQ2OE1xQjl1eGpSTk80dTNUYkNR?=
- =?utf-8?B?MDZtZXB4S0lMWTlvUC9BbWpJNTFMdHJKbWh4NFljWnMzUk8zWU5jR2RpVFlX?=
- =?utf-8?B?SzROYmxlbnp5MjE1U2FYeWdlOW9XNmtkTmR4a24yUklPZFpQZjlvMWdndUEv?=
- =?utf-8?B?RG1iTXpKSUVvU1M0U1JQMnpVRC82R256Yi9YdWoyYVZ6aGFMSS9mSWVnQUpP?=
- =?utf-8?B?YkoyeWlsM3RmUzVXYy9rSUQ2VE83MmxVSFA2Mjh1b1VTUllmdUlhMVRpa2lP?=
- =?utf-8?B?dEZDWjd2VFlsaDUxckxQeUhldjhldTZJSTBaK0JBUEdXZ3FrSEx5dTlMcFh3?=
- =?utf-8?B?amlqaXlhWVVvZDRvdFkxMEpPWWRLMU9VZk9RVHdMS0tpNEdCemhzUEJobDYx?=
- =?utf-8?B?dTBUaHp6NmM5UWc0cDh2RE5IcURVbTB6V0ZVdllxNkxHSVlKeG8wM3BIck9S?=
- =?utf-8?B?bUJ3Y3VKd3hyK3JFL2xpTzN2bG5wVGI0NW9EQWxQSEVoUlUzOUdQamppWUpH?=
- =?utf-8?B?YUhOYUovbklrUjlzbnR4RnFKTHhOY0V1OUVjUzhoU3NrdS80bENSVExyMzBQ?=
- =?utf-8?B?bkZzeWVDVnRKbGUyS0tRYS9uaEF1NWlVRHJ6OEkxaDZEd2pLb1BiUUdrWEJX?=
- =?utf-8?B?ZGd4ZGxkV3hRQVR4Y0xISy9qUlBnRFhleTF1Nlp4VzBWckpCRWlBT2lPT2pJ?=
- =?utf-8?B?RWVYR1BiWVpMdC9sYmo1OTJ5TCtkK0ZJSVEwdVpsOEt6TVIyd1J3TzdGd1p0?=
- =?utf-8?B?eWtkQWdnbGxMVlBValJPZ0JzcS80YXV2Ynhjdm5ZQWxXZXg0VHd3QUtTMUJt?=
- =?utf-8?B?UmNQRGdYaEVXeWpOeWh5L1M0YVM0NWhHck1nOTVDWDlTOWNTNU1kL1lXOTgx?=
- =?utf-8?B?cW9DUVhza05lY211TFlZVkZWYU5za2UrTWdSaGhSQUNoSVBTNGZsVmRYeXBp?=
- =?utf-8?B?NWs3L3hIck5jb0NFcmcrQ010UmZzckdEM3BaM3QzUVJGTnRJeVlWYnFKcE04?=
- =?utf-8?B?N1VVZ0VnQ092N3c0Tm1DSnl2eTNWVmVPWkFhQy9FUDhHYyt6d1o0MnJDNlZk?=
- =?utf-8?B?QmVheDJ3SUxPVklmUDNnQjlndTczRWg4TnNGamFWeHJYZGF5R2U0MklFWFdX?=
- =?utf-8?B?WHkyUU80Vm5ZU3g5c2hDbzIweHF1WkZ5Nnd4RUtZbHVjM1JTa2g1cHhGUzVp?=
- =?utf-8?B?MHJyT1cxWm5zSkNnTXQ3UWVQMk1ycVRPanRINDl4bk9zdlRFUVVLQzl5Tkxy?=
- =?utf-8?B?VE5WSVpHaDNGWmpXajZNNjhnNnJldUkrc2tlcWh4Zk9rSnBkSHJKblJscVZK?=
- =?utf-8?B?M0IzMldSd1RDaXk0WnBTczVhK1V0M0oxc3l3ZktKbkgwVDFsZU42QWhicDVM?=
- =?utf-8?B?NGRIb0RVNUE5TkdhRTdiZEdXNHhaVmkyN2p3NThMeGdidnNqUVZPT0JTUGI4?=
- =?utf-8?B?aDhUVmNjbXZGMjNSRU51aEtnUHRMNWpGWENaTGJSbEpKVHhERnQxajdHZkJs?=
- =?utf-8?B?dC9NdHpuNU1KcGY5WE1jRW1hUi9GZjhmbk80b2RpY3dvcE1IVzlVLzRqSndQ?=
- =?utf-8?B?UUhzQThQVmJkYVBhZUtCSjFJUjZGcUVQeCtYZnBaWGpkaGVkcENLSUpGTXQ0?=
- =?utf-8?B?OFFXTUdDSThMS0orNkh5Uk5DcFJBWTBvTWQzQkhXWElya3QzNHR2YTYvZnc5?=
- =?utf-8?B?cng0MjlkY0RneDhPV2RteVNVL3J3ZnkwYTFlc0dmcmZzdFNvVEZ1WjhkdUJW?=
- =?utf-8?B?c0RuVjNiNkNmRmIzTVVyS3F2UlNFci9RSk1JaUVMMmVlR29PSk5jRmFWYW00?=
- =?utf-8?B?Y2V1NU1XNHE4UDR6czNYOUxRUnIxd1NOTzBJSFlwRG9QbE85bnR6MVltN2JZ?=
- =?utf-8?B?bHRJUGoyM3NaaE9uRk40d042ZGtVWitnYzAwaWRhaHJHbEt6VEpmR0l2SWhi?=
- =?utf-8?B?Sjh1ZmpMZmJCcHdVZ1BHS2Y0U0tYVmZ2VTVwQlVlcjFtZ2kwb0VTTjBrOWJ1?=
- =?utf-8?B?eE0yRU9Ob1RMcGVHZ0IyNmdvK2dEMEVndkZNOTNXUnhGZHpmWGg3d3RqZ3JQ?=
- =?utf-8?B?MzZpcWFNTCt1YVl0WXQveC9QOHlQZzN2UmVFVzE2enhKVGxDMGR6VDZSZjZr?=
- =?utf-8?Q?A8Mka+HCUxd3cVKIWg?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ac33fad9-4616-4512-56ea-08df4fb90090
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 14:40:10.8880
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 7cHo4aGKkm8oOT6/Hga3B1Dmxt+WUOVTA4ZB/pIQ06Cx7hWBcbMy+JfQIeA+eWbl
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8413
+References: <20261127-camss-hw-ts-v3-0-e4b6ad98ce9c@oss.qualcomm.com>
+ <20261127-camss-hw-ts-v3-7-e4b6ad98ce9c@oss.qualcomm.com> <a1b8fc8f-db33-4bce-8119-2bc2bd652906@oss.qualcomm.com>
+In-Reply-To: <a1b8fc8f-db33-4bce-8119-2bc2bd652906@oss.qualcomm.com>
+From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Date: Tue, 1 Dec 2026 15:41:04 +0100
+X-Gm-Features: Aa3M54rG77FoYU5y1n3Jms9UV85iR-q-nmPGMtO09rU5yhjpGlBO5IWCA0LQeUc
+Message-ID: <CAFEp6-0r_Q8c2neRF6=ttA94xwNR_HD27jctX5-yGFpS9Zx1rQ@mail.gmail.com>
+Subject: Re: [PATCH v3 7/8] media: qcom: camss: Timestamp buffers at start of frame
+To: "Gjorgji Rosikopulos (Consultant)" <gjorgji.rosikopulos@oss.qualcomm.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+        "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+        linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-ORIG-GUID: eCmkJqMZeedQjHqXGOb4tAFab0TRN4vd
+X-Proofpoint-GUID: eCmkJqMZeedQjHqXGOb4tAFab0TRN4vd
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1OCBTYWx0ZWRfX69BGv3aPX4rl
+ OaPaBJ56jnilJrYX+754G4+oBEOMbOyGThv8ezPcZOzOw4bcTNjRZb+7AIemXukTIuGf1YWito1
+ ld+7/8lT2o2QsLy4NAKo2PT4FQ7oawmRPtFiL0q6NjEEEDYa5kKROvDbtp5+JSOo9oP/PO4RVhe
+ W2+bfK7/Ud5QeAXitbIbcbi/7gBDzRcQchBZAi/w0yh1IhXYNCqzRxhVgTO6hRYk0bYfl+it26V
+ Rnzd9sfZyaIzJyVBTcKcdDEr+ZOilPDbYbD/87AoGSzfeCbnpivsu0t7tGJbO8RZjLYmvS/hKZp
+ bQLuzag3JQqIlsNWQykKEqq6fessvPX1tCJGl7YVrauHuMHH/9ErPtmUeJGHGi0U99vih8HEVHy
+ TAac5Hx3aE6ZqHehvWwzXdSE9ADSDrbHbfV8YxAOK5H3zwGKoBz2d70IGR8QrJGHPN3GMxQV7/h
+ I3n7mxtgeupbxvrOvWA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1OCBTYWx0ZWRfX6usddZD+G6CW
+ DKmF/s6gRb/zI+F6FDtK31gaTEXzhHBWRxOxWBDErdA5T3as2fP+P46qhDlxt3+FofODs/yx+ky
+ 0weqlrTMRMA2RpuzooX/6SicSYatUCc=
+X-Authority-Analysis: v=2.4 cv=O5ysLx9W c=1 sm=1 tr=0 ts=6b0edc8e cx=c_pps
+ a=WJcna6AvsNCxL/DJwPP1KA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8 a=61eosLWR6pIHzJddI_8A:9
+ a=QEXdDO2ut3YA:10 a=_Y9Zt4tPzoBS9L09Snn2:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 malwarescore=0 phishscore=0 lowpriorityscore=0 bulkscore=0
+ priorityscore=1501 adultscore=0 impostorscore=0 spamscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010058
 
-On 12/1/26 14:58, Boris Brezillon wrote:
-> If a job is passed a dependency that's coming from the same queue the
-> job is targeting, we can get rid of the dependency because of the
-> implicit serialization provided by the queue. This will allow us to take
-> benefit of the pipelining provided by the ring buffer (no extra
-> MCU <-> CPU round-trip to have the job pushed to the ring buffer).
-> 
-> Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
-> Cc: Xianzhong Li <xianzhong.li@nxp.com>
-> ---
-> Some recent effort to improve job pipelining [1] showed that the
-> MCU <-> CPU round-trip that lets us signal job fences adds a
-> non-negligible overhead, and this problem seems to be easier and
-> more systematically fixed if it's addressed at the KMD side, so
-> here's a patch doing exactly that.
-> 
-> [1]https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46172
-> ---
->  drivers/gpu/drm/panthor/panthor_drv.c | 41 +++++++++++++++++++++++++++++++++++
->  1 file changed, 41 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
-> index dc8d0191aef4..cfffb9e2dec8 100644
-> --- a/drivers/gpu/drm/panthor/panthor_drv.c
-> +++ b/drivers/gpu/drm/panthor/panthor_drv.c
-> @@ -7,6 +7,8 @@
->  #include <asm/arch_timer.h>
->  #endif
->  
-> +#include <linux/dma-fence-array.h>
-> +#include <linux/dma-fence-chain.h>
->  #include <linux/list.h>
->  #include <linux/module.h>
->  #include <linux/of_platform.h>
-> @@ -591,6 +593,40 @@ panthor_submit_ctx_push_fences(struct panthor_submit_ctx *ctx)
->  	}
->  }
->  
-> +static bool can_skip_dep(const struct drm_sched_job *job, struct dma_fence *fence)
-> +{
-> +	if (!fence)
-> +		return true;
-> +
-> +	/* This fence comes from our queue, and the serialization happening at
-> +	 * the queue level makes it so we can skip the CPU wait.
-> +	 */
-> +	if (fence->context == job->entity->fence_context ||
-> +	    fence->context == job->entity->fence_context + 1)
-> +		return true;
-> +
-> +	if (dma_fence_is_chain(fence)) {
-> +		dma_fence_chain_for_each(fence, fence) {
-> +			if (!can_skip_dep(job, dma_fence_chain_contained(fence)))
+On Tue, Dec 1, 2026 at 12:53=E2=80=AFPM Gjorgji Rosikopulos (Consultant)
+<gjorgji.rosikopulos@oss.qualcomm.com> wrote:
+>
+> Hi Loic,
+>
+> On 11/27/2026 6:11 PM, Loic Poulain wrote:
+> > Buffers are stamped from the write master done interrupt, once the fram=
+e
+> > has been written out to memory, while V4L2 defines vb2_buf.timestamp as
+> > the time the first data byte was captured. Use the SOF time the CSID
+> > already computes instead, handed to the VFE the same way as the SOF
+> > sequence number. Hardware without SOF tracking keeps using the buf done
+> > time.
+> >
+> > Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+> > ---
+> >  drivers/media/platform/qcom/camss/camss-vfe-17x.c | 7 +++++--
+> >  drivers/media/platform/qcom/camss/camss-vfe.c     | 8 ++++++--
+> >  drivers/media/platform/qcom/camss/camss-vfe.h     | 1 +
+> >  3 files changed, 12 insertions(+), 4 deletions(-)
+> >
+> > diff --git a/drivers/media/platform/qcom/camss/camss-vfe-17x.c b/driver=
+s/media/platform/qcom/camss/camss-vfe-17x.c
+> > index 4972d3ab65078387735ef2e853bf1c9c3d82baee..6b8df1f6e2a731ccd0e739e=
+daa82221c18203f74 100644
+> > --- a/drivers/media/platform/qcom/camss/camss-vfe-17x.c
+> > +++ b/drivers/media/platform/qcom/camss/camss-vfe-17x.c
+> > @@ -472,7 +472,6 @@ static void vfe_isr_wm_done(struct vfe_device *vfe,=
+ u8 wm)
+> >       struct vfe_output *output;
+> >       unsigned long flags;
+> >       u32 index;
+> > -     u64 ts =3D ktime_get_ns();
+> >
+> >       spin_lock_irqsave(&vfe->output_lock, flags);
+> >
+> > @@ -490,7 +489,11 @@ static void vfe_isr_wm_done(struct vfe_device *vfe=
+, u8 wm)
+> >               goto out_unlock;
+> >       }
+> >
+> > -     ready_buf->vb.vb2_buf.timestamp =3D ts;
+> > +     if (line->sof_ts)
+> > +             ready_buf->vb.vb2_buf.timestamp =3D atomic64_read(line->s=
+of_ts);
+> > +     else
+> > +             ready_buf->vb.vb2_buf.timestamp =3D ktime_get_ns();
+>
+> I am not sure that this correct thing to do. WM done can be received
+> after the next SOF in pixel path. I think that i have commented this for =
+the sof_seq as well.
+> The proper way is during SOF or RUP or EPOC to check what is the current =
+active
+> buffer (which is filled) and fill the sequence and timestamp there.
 
-Recursion is usually not allowed inside the Linux kernel even when like in this case it is limited.
+Probably yes, The assumption here is that, under normal operation,
+WM_DONE is received before the next SOF, so the SOF timestamp stored
+by CSID still corresponds to the frame being completed. If that
+assumption does not hold, then we likely have a more fundamental
+scheduling or throughput issue.
 
-But you can use the dma_fence_unwrap_for_each() helper for this which should make the code much easier to write and understand.
+That said, I agree that explicitly associating the timestamp with the
+active buffer would be more robust and would avoid relying on this
+timing assumption.
 
-But let me send you the cleanup patch for the dma_fence_unwrap_for_each() helper as well.
+Now, the question is to find a reliable way to identify the currently
+active/filling buffer from these events (SOF).
+
+For example in the sequence you describe we have:
+SOF0 SOF1 WM_DONE SOF2 WM_DONE SOF3...
+
+When processing SOF1, which buffer should be associated with that
+timestamp? Is SOF1 received because frame/buffer 0 was dropped, or
+because it already corresponds to buffer 1?
+
+We would need a reliable way to determine which future WM_DONE event
+should be associated with a given SOF event before we can safely move
+the timestamping logic there. Otherwise, we may simply be moving the
+same ambiguity from WM_DONE to SOF.
 
 Regards,
-Christian.
+Loic
 
-> +				return false;
-> +		}
-> +
-> +		return true;
-> +	} else if (dma_fence_is_array(fence)) {
-> +		struct dma_fence *sub_fence;
-> +		u32 index;
-> +
-> +		dma_fence_array_for_each(sub_fence, index, fence) {
-> +			if (!can_skip_dep(job, sub_fence))
-> +				return false;
-> +		}
-> +
-> +		return true;
-> +	}
-> +
-> +	return false;
-> +}
-> +
->  /**
->   * panthor_submit_ctx_add_sync_deps_to_job() - Add sync wait operations as
->   * job dependencies.
-> @@ -637,6 +673,11 @@ panthor_submit_ctx_add_sync_deps_to_job(struct panthor_submit_ctx *ctx,
->  				return ret;
->  		}
->  
-> +		if (can_skip_dep(job, fence)) {
-> +			dma_fence_put(fence);
-> +			continue;
-> +		}
-> +
->  		ret = drm_sched_job_add_dependency(job, fence);
->  		if (ret)
->  			return ret;
-> 
-> ---
-> base-commit: 28f286b0dfa9610d4ee2447415e964e8bc603056
-> change-id: 20261201-panhtor-dep-skip-9c6a3e2f7cc7
-> 
-> Best regards,
 
+>
+> ~Gjorgji
+>
+>
+> > +
+> >       if (line->sof_seq)
+> >               ready_buf->vb.sequence =3D atomic_read(line->sof_seq);
+> >       else
+> > diff --git a/drivers/media/platform/qcom/camss/camss-vfe.c b/drivers/me=
+dia/platform/qcom/camss/camss-vfe.c
+> > index f9bd2367671f6e50c6948a6405f78b8c2b03e5f7..ab4edb14ed7486724f12fbd=
+024e0600d70f8355d 100644
+> > --- a/drivers/media/platform/qcom/camss/camss-vfe.c
+> > +++ b/drivers/media/platform/qcom/camss/camss-vfe.c
+> > @@ -456,7 +456,6 @@ void vfe_buf_done(struct vfe_device *vfe, int wm)
+> >       struct vfe_output *output;
+> >       unsigned long flags;
+> >       u32 index;
+> > -     u64 ts =3D ktime_get_ns();
+> >
+> >       spin_lock_irqsave(&vfe->output_lock, flags);
+> >
+> > @@ -474,7 +473,11 @@ void vfe_buf_done(struct vfe_device *vfe, int wm)
+> >               goto out_unlock;
+> >       }
+> >
+> > -     ready_buf->vb.vb2_buf.timestamp =3D ts;
+> > +     if (line->sof_ts)
+> > +             ready_buf->vb.vb2_buf.timestamp =3D atomic64_read(line->s=
+of_ts);
+> > +     else
+> > +             ready_buf->vb.vb2_buf.timestamp =3D ktime_get_ns();
+> > +
+> >       if (line->sof_seq)
+> >               ready_buf->vb.sequence =3D atomic_read(line->sof_seq);
+> >       else
+> > @@ -532,6 +535,7 @@ int vfe_enable_output_v2(struct vfe_line *line)
+> >
+> >       csid_pad =3D media_pad_remote_pad_first(&line->pads[MSM_VFE_PAD_S=
+INK]);
+> >       line->sof_seq =3D csid_get_sof_seq(csid_pad);
+> > +     line->sof_ts =3D csid_get_sof_ts(csid_pad);
+> >
+> >       spin_lock_irqsave(&vfe->output_lock, flags);
+> >
+> > diff --git a/drivers/media/platform/qcom/camss/camss-vfe.h b/drivers/me=
+dia/platform/qcom/camss/camss-vfe.h
+> > index c37526caf9a6fc052c3f4ab4215e635167f6da95..8eda4592257169d04027a9a=
+3c45233ac937eecae 100644
+> > --- a/drivers/media/platform/qcom/camss/camss-vfe.h
+> > +++ b/drivers/media/platform/qcom/camss/camss-vfe.h
+> > @@ -95,6 +95,7 @@ struct vfe_line {
+> >       const struct camss_format_info *formats;
+> >       unsigned int nformats;
+> >       atomic_t *sof_seq;
+> > +     atomic64_t *sof_ts;
+> >  };
+> >
+> >  struct vfe_device;
+> >
+>
