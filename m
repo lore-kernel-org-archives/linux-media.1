@@ -1,76 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141687;
-	b=M+U9so+zsljIT5Te3H2OydSlf/fVQcKu1FZD+vpiFqvI5TFi1sjnwi5R6z4sIju8j8+B
-	 HoLV4dDgnzCuNkl/mUlUEh9pobkDc07j8IlncjqlyhpbzlW9s50n1EUiOBoCSx46FDUCq
-	 nw4BZkMOTuhPPyMnlvJEtTiEC08KxqF6d5QA+G2eScZtog9TMwwZGBOV83tavSuuYLO4m
-	 jNPFBUPGF+IzdyWrylBy8QSJkE7K55D5RGjABf9DaTJKu+KT/zb/NN4jGMbYDlWrSqyHS
-	 lsx2TLvpJboWdotqJPUzN0pI2t1ebhwBq/6kqMCnWeXPlOw7c9NOcA9rRjwin3BohUQ==
+	t=1796141730;
+	b=OA2hpwm0/httbN4Sv906lupuppgd084KkHbwYn+7lRXYTiZWyCgJvoFGtNnKOBc4PoQy
+	 wSIDRxkvF7LAB4oDrU2nLJn8dcK0zhoV6ixlbuj/eWGsJuQ24P9gBMsjDnMokCwK3RE3R
+	 uVaqLZBpaOrGeO7/+Hz/y9RGmFUCooHLHW6WPu1rSvd+pR3lm22SPQEQwjCcwwsOEmx/U
+	 q2XfFK93ICDtt1Z9Slc6uP2BVB67UsYy8+Kw0arIIP+vhWamfyU+Yj0VTFIy+WhNI3si/
+	 ml3YpWgJkW2DXaUcaMwS2gO2hg9YQrlnlMHMftQeSYosEy8sJD4Ngu6EHacMzqMt3Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141687;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=IyI0+T/pZPtHKq7oaDjtjVLhgHTdw8QVhrt24+TheCo=;
-	b=r2oZXWJwv24PZRgkNFBHSdbcDpmA4ZBooxDqxTX51Pw5b/h50R4y3zREd32JVbA015bv
-	 +SCtB34RTXUtosuRWnxMA4kna9WUZVUr9rJV3wqJp6DIF4TojTS74RazKP/dts2uAwQp7
-	 +ekL6i66/wNRcDytwLa7pAHkPfy1Faqb+OO9mTF3bbMx4J1OPCwtlAru8t06aE0TFO7ss
-	 ngdO3a+7pjxuBC/Pw4d6t074zfWi5sVbS6jiao5MbbPDEtx4/spIiMMk/fT8EUjBWg3HY
-	 /yg2uU2gQt+ROWSLL3PGugScq/iBaaLTXNvwRbq9lmy+IxGII+GgYr1YlcNfC+0bDPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141730;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ZvIwN8lP/EGQV8ZXwqSAIqZtMwyWAjQrzttOt8s5BGQ=;
+	b=LmYdbcDmjjswLasMgFR1jJH2yaQ2ClJQk/siPV6SEyWRKeaV69eOryGOkzcZ3vEGQE8G
+	 i4Kzn23ghokpDJ7XwNhc+3vyXDTj8TFYkz6mTg2sWnubBT48xMkpTaa42FXhlaIrPbTa4
+	 5SJIzk+3RdBcs7lQ+veobLXtP/LfsBYKNY9OjasZQbvclZf+FHVKUdTH/hFGRLSIHaMy+
+	 zlbyHTIuTVGoWhCusy+p5koORnihOhBx73NoG+y3fvpnOj5NKrlJJV0tXrfXn5yJbu8Rf
+	 rLcA3zJJ+mtyct92cYBJg8ncjz9sf6MZJqDMnMtC5PwMAeVq3PNcTbvlmyJ7UxRhdfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jK0L1eku;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IH3wJUfY;
+	arc=none smtp.remote-ip=209.85.208.182
+Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 919D0606A31A;
-	Tue,  1 Dec 2026 16:14:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 919D0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C65F606A325
+	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 16:15:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C65F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jK0L1eku
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796141684;
-	bh=rL3lyFMZG+i7mq5j9OA/1SzZ5A+o4oaRfCNyebHc6fw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=jK0L1ekuO+NAdvZFAdM0hw5dAUbF5HDIonZKjTIAlQ2IRulXSl6FB9KI6bBLuMDSX
-	 Epl+io15A5IdM4tRYxKU0nrrTRcZ9GFz2o14et1nEfMlNABfgU1sq8WVt9OM559WgX
-	 z1LVNuWXXqHHWhUq0jbJFPvb16JrrxGJW9nV0Wq00rJsdcp1fxz7bqs+FuL26w6VJh
-	 6eKJ00t3Z78L3pbqmSpvzVznXKa4ZEhhMtyM+XNhDZ1Axwi6GBFBvBJ9BVuqluWejI
-	 rHjhTOSAsNmd7dmy12Vib4eIXGzq414dfcp7UT572uycvlWqPvseYQS3nE2oLtGU5t
-	 YKOANOgByjRhQ==
-Received: from fedora1.home (unknown [100.64.0.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bbrezillon)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id CBD7617E0657;
-	Tue, 01 Dec 2026 17:14:43 +0100 (CET)
-Date: Tue, 1 Dec 2026 17:14:38 +0100
-From: Boris Brezillon <boris.brezillon@collabora.com>
-To: Tvrtko Ursulin <tursulin@ursulin.net>
-Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
- Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
- Lukas Zapolskas <lukas.zapolskas@arm.com>, Chris Diamand
- <chris.diamand@arm.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Sumit Semwal <sumit.semwal@linaro.org>,
- Christian =?UTF-8?B?S8O2bmln?= <christian.koenig@amd.com>, Philipp Stanner
- <phasta@kernel.org>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
- linaro-mm-sig@lists.linaro.org, Xianzhong Li <xianzhong.li@nxp.com>
-Subject: Re: [PATCH] drm/panthor: Skip job dependencies when we can
-Message-ID: <20261201171438.504a0ccd@fedora1.home>
-In-Reply-To: <e8831f94-a948-41c0-83c2-6e006731493a@ursulin.net>
-References: <20261201-panhtor-dep-skip-v1-1-432f313dea0f@collabora.com>
-	<e8831f94-a948-41c0-83c2-6e006731493a@ursulin.net>
-Organization: Collabora
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IH3wJUfY
+Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3adfb744fa6so9934111fa.2
+        for <linux-media@vger.kernel.org>; Tue, 01 Dec 2026 08:15:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796141727; x=1796746527; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ZvIwN8lP/EGQV8ZXwqSAIqZtMwyWAjQrzttOt8s5BGQ=;
+        b=IH3wJUfYcyEGtKX6Ev8z9T5AyCGpubkdmFCZW8r2nBVLULxSOrcMCUk2QNh3YkR1A9
+         ekY4chpNzo4nJ0rkiTqs5Qd87VltoB8KJzQprT7J6iN+2Cjzl0kCdt9NuIyrCi5IXY/V
+         xb5s5ENcLYMn9WB0bP+TRKHiA1EP3UIba2OLjflDfYkM78Yjh7mPlBzFoechMg+0Z3Z0
+         JPA9p7EBWiP3xFi7T3xP4GtcYc8Tpx02ZSFFFEG+4+m2wY/jTke5azksQpdF00DSCxDZ
+         padEm6wdoDn7ks2SnwLJUkrzQuhWJVJ0TirjZ4TqJklGxrCM3LRJsRE/1PAM5IlXTARb
+         3p6Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796141727; x=1796746527;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZvIwN8lP/EGQV8ZXwqSAIqZtMwyWAjQrzttOt8s5BGQ=;
+        b=CBe7NEtVXAVD9AZBl9vG7ZX3haFqXdA3G0bR5o/oYFasa9o4TYmC8rvxP9m01hp7XA
+         /+5RL36BQ1fZAA0RiU7CQlMl8ztw5ziUjDfYtnRFQ43BWOHSTV3MOSDqujbeCeIORbQy
+         3zfobvAjdGQAyX7Nn1LW62yrjhhnKEuCgSws4HbacqXwLwRAAxaGHEnmx1nY3hXThnqV
+         mgKuJxKiMocu+7TjB82HXo01Jrm+EQ45sAF2mkU5eRe7NCLzgS4a+PFQF4XkqenAU+/6
+         o3gLnr644JJCqXek4879xnrh/PuZuLo2NJxYNirEvEO8xONxZBRl9EDxB9qaw/rss54W
+         WYbQ==
+X-Forwarded-Encrypted: i=1; AL+hErGKe6rjtttyTA5IK1GU32W/9BiNQT2iQIZTBcgAJx6WqtG13BuhdaXC9G+Ia3fzsfv4tE2V0N1OKg4JQA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ibyNgpCDZRtJBzqJ4Ty3fieQvYtbbHDaH+8Q8aTCB+ibWBSMm
+	FLPlT/lOJYL6iFODAFem1KtclfKB4uwxdBhUmx7NlZvsHd4C/EayKoasD7QcLNn/Bhw=
+X-Gm-Gg: AZFdTZcae5BYc+/CGDENKp3629WmMLJGH3RwLaOuEGoWpXVWep6hgnmYtSExVW/Obw9
+	L/sqzc1K+IBPMDes+Af3qi87CWpWdWJPF1PxAEnufr9+5iQmWmZqGKBFb7j3G/xQ6gJ4o/0z4sW
+	HkUXvO01ZmVwEhjnndKab0pBSCo05zfObwYFdq0E+r3LzBObIN7d+pi8l0dw65K7HA+BWAZ1kPl
+	EwSfulHakrS+mG63EH7+C4W1m/4B5ZTzAAx/oE82bURuh4HqTSvAcbzLCNUno6RQDKDHC1i/32P
+	4bnQdUh6L//LeHtRwBAm2G87dm4GqjeP+QI6ZdsaMXm4/JJaFrONLnr9Fy6xctGOmkKAdBE04cO
+	NPIVX/WKBHBtc3rlEh60WMdV+X/bzxd6xUbwbFDyKDTCaNpt5tasiPVFl2+svfJP7I/rPEx9zqn
+	5tJQG2ovK95295doI+13WxQVQVmuN8X7Ko47GX9aShpgATNjv53DiGOnExoSw+mQhfsqlF00W3F
+	obyKnFWHWXBOgNoWYp4yGIGSR065VlBm1L3QC0mEpX9uUrtW31jxcaawj23mpWiGsRQ9JCPX90V
+	r1lpWoq54pCj+VopaSypzRdxqQ7AtUFf3JRE/OBD5jXFst2Jhh+xbPBNGlumtdnv0/EfOyZItYs
+	Yp1BMuQ==
+X-Received: by 2002:a05:6512:1320:b0:5bf:cf6d:ef1 with SMTP id 2adb3069b0e04-5c1bc5767fdmr13897265e87.0.1796141727367;
+        Tue, 01 Dec 2026 08:15:27 -0800 (PST)
+Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bcff8bc8sm9295426e87.20.2026.12.01.08.15.25
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 08:15:26 -0800 (PST)
+Message-ID: <9e468f1d-0744-4670-88a8-bddb3f7fac99@linaro.org>
+Date: Tue, 1 Dec 2026 18:15:24 +0200
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -80,106 +91,70 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] dt-bindings: media: qcom,sm8650-camss: Fix swapped
+ clocks in example
+To: Luca Weiss <luca.weiss@fairphone.com>, Bryan O'Donoghue <bod@kernel.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org,
+ linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org
+References: <20261201-sm8650-camss-clocks-v2-0-aa78a823751b@fairphone.com>
+ <20261201-sm8650-camss-clocks-v2-1-aa78a823751b@fairphone.com>
+From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+In-Reply-To: <20261201-sm8650-camss-clocks-v2-1-aa78a823751b@fairphone.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On Tue, 1 Dec 2026 14:11:23 +0000
-Tvrtko Ursulin <tursulin@ursulin.net> wrote:
+On 12/1/26 18:01, Luca Weiss wrote:
+> While CSI PHY 0 uses CSIPHY0_CLK for "csiphy0" and CSI0PHYTIMER_CLK for
+> "csiphy0_timer", the CSI PHYs 1-5 have those swapped around.
+> 
+> Fix this situation by swapping the clocks around to match.
+> 
+> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+> ---
+>   Documentation/devicetree/bindings/media/qcom,sm8650-camss.yaml | 10 +++++-----
+>   1 file changed, 5 insertions(+), 5 deletions(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/media/qcom,sm8650-camss.yaml b/Documentation/devicetree/bindings/media/qcom,sm8650-camss.yaml
+> index 9c8de722601e..4d9f37915196 100644
+> --- a/Documentation/devicetree/bindings/media/qcom,sm8650-camss.yaml
+> +++ b/Documentation/devicetree/bindings/media/qcom,sm8650-camss.yaml
+> @@ -254,16 +254,16 @@ examples:
+>                        <&camcc CAM_CC_CSID_CLK>,
+>                        <&camcc CAM_CC_CSIPHY0_CLK>,
+>                        <&camcc CAM_CC_CSI0PHYTIMER_CLK>,
+> -                     <&camcc CAM_CC_CSI1PHYTIMER_CLK>,
+>                        <&camcc CAM_CC_CSIPHY1_CLK>,
+> -                     <&camcc CAM_CC_CSI2PHYTIMER_CLK>,
+> +                     <&camcc CAM_CC_CSI1PHYTIMER_CLK>,
+>                        <&camcc CAM_CC_CSIPHY2_CLK>,
+> -                     <&camcc CAM_CC_CSI3PHYTIMER_CLK>,
+> +                     <&camcc CAM_CC_CSI2PHYTIMER_CLK>,
+>                        <&camcc CAM_CC_CSIPHY3_CLK>,
+> -                     <&camcc CAM_CC_CSI4PHYTIMER_CLK>,
+> +                     <&camcc CAM_CC_CSI3PHYTIMER_CLK>,
+>                        <&camcc CAM_CC_CSIPHY4_CLK>,
+> -                     <&camcc CAM_CC_CSI5PHYTIMER_CLK>,
+> +                     <&camcc CAM_CC_CSI4PHYTIMER_CLK>,
+>                        <&camcc CAM_CC_CSIPHY5_CLK>,
+> +                     <&camcc CAM_CC_CSI5PHYTIMER_CLK>,
+>                        <&camcc CAM_CC_CSID_CSIPHY_RX_CLK>,
+>                        <&gcc GCC_CAMERA_HF_AXI_CLK>,
+>                        <&camcc CAM_CC_QDSS_DEBUG_XO_CLK>,
+> 
 
-> On 01/12/2026 13:58, Boris Brezillon wrote:
-> > If a job is passed a dependency that's coming from the same queue the
-> > job is targeting, we can get rid of the dependency because of the
-> > implicit serialization provided by the queue. This will allow us to take
-> > benefit of the pipelining provided by the ring buffer (no extra
-> > MCU <-> CPU round-trip to have the job pushed to the ring buffer).
-> > 
-> > Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
-> > Cc: Xianzhong Li <xianzhong.li@nxp.com>
-> > ---
-> > Some recent effort to improve job pipelining [1] showed that the
-> > MCU <-> CPU round-trip that lets us signal job fences adds a
-> > non-negligible overhead, and this problem seems to be easier and
-> > more systematically fixed if it's addressed at the KMD side, so
-> > here's a patch doing exactly that.
-> > 
-> > [1]https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46172
-> > ---
-> >   drivers/gpu/drm/panthor/panthor_drv.c | 41 +++++++++++++++++++++++++++++++++++
-> >   1 file changed, 41 insertions(+)
-> > 
-> > diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
-> > index dc8d0191aef4..cfffb9e2dec8 100644
-> > --- a/drivers/gpu/drm/panthor/panthor_drv.c
-> > +++ b/drivers/gpu/drm/panthor/panthor_drv.c
-> > @@ -7,6 +7,8 @@
-> >   #include <asm/arch_timer.h>
-> >   #endif
-> >   
-> > +#include <linux/dma-fence-array.h>
-> > +#include <linux/dma-fence-chain.h>
-> >   #include <linux/list.h>
-> >   #include <linux/module.h>
-> >   #include <linux/of_platform.h>
-> > @@ -591,6 +593,40 @@ panthor_submit_ctx_push_fences(struct panthor_submit_ctx *ctx)
-> >   	}
-> >   }
-> >   
-> > +static bool can_skip_dep(const struct drm_sched_job *job, struct dma_fence *fence)
-> > +{
-> > +	if (!fence)
-> > +		return true;
-> > +
-> > +	/* This fence comes from our queue, and the serialization happening at
-> > +	 * the queue level makes it so we can skip the CPU wait.
-> > +	 */
-> > +	if (fence->context == job->entity->fence_context ||
-> > +	    fence->context == job->entity->fence_context + 1)
-> > +		return true;
-> > +
-> > +	if (dma_fence_is_chain(fence)) {
-> > +		dma_fence_chain_for_each(fence, fence) {
-> > +			if (!can_skip_dep(job, dma_fence_chain_contained(fence)))
-> > +				return false;
-> > +		}
-> > +
-> > +		return true;
-> > +	} else if (dma_fence_is_array(fence)) {
-> > +		struct dma_fence *sub_fence;
-> > +		u32 index;
-> > +
-> > +		dma_fence_array_for_each(sub_fence, index, fence) {
-> > +			if (!can_skip_dep(job, sub_fence))
-> > +				return false;
-> > +		}
-> > +
-> > +		return true;
-> > +	}
-> > +
-> > +	return false;
-> > +}
-> > +
-> >   /**
-> >    * panthor_submit_ctx_add_sync_deps_to_job() - Add sync wait operations as
-> >    * job dependencies.
-> > @@ -637,6 +673,11 @@ panthor_submit_ctx_add_sync_deps_to_job(struct panthor_submit_ctx *ctx,
-> >   				return ret;
-> >   		}
-> >   
-> > +		if (can_skip_dep(job, fence)) {
-> > +			dma_fence_put(fence);
-> > +			continue;
-> > +		}
-> > +
-> >   		ret = drm_sched_job_add_dependency(job, fence);
-> >   		if (ret)
-> >   			return ret;  
-> 
-> Alternatively you could do:
-> 
->    dma_fence_unwrap_for_each(..)
-> 	drm_sched_job_add_dependency(..)
-> 
-> And no can_skip_dep would be required.
+Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
 
-Yeah, I guess unwrapping things before adding deps works too and avoids
-open-coding the is-this-the-same-queue logic. Thanks for the suggestion.
+Thank you for the fix!
+
+-- 
+Best wishes,
+Vladimir
