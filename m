@@ -1,60 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796117770;
-	b=Vts8sLzvNxTruEVAOdXMpY+49ifscsnHVrmnqX+AWnpU44Opk+AOjwqT/HPap21juBdv
-	 2HZ9CQ2eRmBc3Wxx/zhRLd5Gi8cFikivIQyvdhd7nHRiskBISL09HTJCp7HtdcU6YfhDN
-	 NoUtvHApxu0te/31MSiTEjOI+pxOp+DA+UjnvIAfVf2sqRy2QzrYOv6qK2XRPnzmey+nm
-	 JK7So1CNqPznPbd76wGAqlN/PrIoekgaL46OrvTK+U+tJd7Xf44rBbjM9ZCFCBI7b/JUf
-	 dsiRTb7nZqSKxB6Go/P7rg1O5gUpwPR+ghiYLVTWMn7SptEmXxW2S+pVeAwXgQTgIAg==
+	t=1796117914;
+	b=I4HfD8jQYnocUBsW+bQmdcjdmTk7xPav38xHMQWeINt5QYTlKNP3dZcqhXEoHBtHIhFC
+	 JtylgphZHKakAC0PAKk31mFv/Ktq4Y9CvYOYVjN0UaSHiHhQ8Xahb3h9823kA5DyuPVoE
+	 8lxrmrpi8+BYZL9DiJnJIfwmEWBJCWNEIidYJFVGIU6lxtMDivrH+dXUDQ9ug4fPK37jd
+	 LCdkLVnPthgpNrxoeIxvbkTUo3VCz+3quy5SQ6JvZKxSaQK71iiSywuwMpQVrurKsaJKv
+	 LZh7aUXzJT8UNlWW4hykoRBvxJaD3UxJwjuq3fufDDRDeFfke737CFhl79GdyQl9r1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117770;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=X0ukY915MCR1qiMt43ltf2NlCtT+z6EM5X3HRuvWQk0=;
-	b=5sjZZhH4mInNfOolUUWMnq+qR7u4agIUAoTua/m0q7fdce8/0rPRY74Du2aQDPL+yU5x
-	 HGY+bNIHg0EjVUZu6S8ClYbVQZ9fu8AN74QKgWJy1mkF8F5ydthjcroJtKu+IltbHoq88
-	 /eI7mRgf17x85wq8Fn42KvqWp3gYYRhrxqIzo3038ZOtjIbaDt/qgz0jNVAyx220ZAIC3
-	 sm3z3dWODluzGEQTue2AnSOkpMHvTmxan8azFcLzzibU+sQWMvsTOikUfVF8dirnWz9dr
-	 dX9gNl1UjDZgSPIPio7fJrqjCjY+UYmEH8KafArI9O7OQyskI5hFs6wpooG1pcaj6mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796117914;
+	h=DMARC-Filter:Date:To:From:Cc:Subject:Message-ID:In-Reply-To:
+	 References:Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+tOFVEfI/uFW4xxwguZQUsxiQQsXcuO9epfF3YhsqF8=;
+	b=lFJA926cvJ/IBzrozH42YqfpicbDnoNUnUWCNjROR/ZM3rs9IE81NmDXj3JZMkAvx0LX
+	 jvj/rrYLhwvTXB9dBUxDiKEVDt9O7iT4nji5M7JNj0B8J7DTo2CbdxG/S4U3alvbY/Fpm
+	 9ze30DmlG4+YQCTIKbogB/4LJFvFJY66nJIQzZweafveLe75mgHko47XU7o0uWJ9cBytu
+	 W1C3A3pnU2J7CMMzG/Bgzy/1BC1edeprHui8PQgaF2zwgR+IEwvABeePJZlkuDNbnEjhl
+	 YRQZwFpWK5MOlVg0z9DKsQwWZmpcAAr9jvFv8Y5gASLZ37ZRvDzLpF2ecuYX71sexyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2jYfJzF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=loafecho.com;
+	spf=pass smtp.mailfrom=loafecho.com;
+	arc=none smtp.remote-ip=185.70.43.17
+Received: from mail-4317.protonmail.ch (mail-4317.protonmail.ch [185.70.43.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA22606A32C;
-	Tue,  1 Dec 2026 09:36:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2jYfJzF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93F231F00898;
-	Tue,  1 Dec 2026 09:36:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796117770;
-	bh=X0ukY915MCR1qiMt43ltf2NlCtT+z6EM5X3HRuvWQk0=;
-	h=From:To:Cc:Subject:Date;
-	b=W2jYfJzF6glvEeCW55SdbDt8DG07eNuiEwum21nuyrHFqkQCSqluwfi7aHSnRco8h
-	 bzjzfbqY8zLhsrKJNDy0gL7fM4wtBGZ6S+Ofa59ixexKmuBjuyQSjUKvT+9yFOuZ3s
-	 ngyMkZTPilLPvWr2LZYZBgzlo/xjigxAs5IWDLIFrJ0prUUqVEGOQep7tR4LVsGcq7
-	 Qp2RrC3DkFnZI0yBqM9lJyCs5PsLdsI7ls2HhfHYMYiDx3P8PBTAvlMGerLCtdh3V/
-	 5DvYLyYFqefJuFsKqwOe8z4jkqYQEabhF28FB07p2XzSToUQkjXjb0PlV1+gb+AL41
-	 oVPV8TUTZrOEA==
-From: Philipp Stanner <phasta@kernel.org>
-To: Matthew Brost <matthew.brost@intel.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Philipp Stanner <phasta@kernel.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <ckoenig.leichtzumerken@gmail.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Cc: dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	linux-media@vger.kernel.org
-Subject: [PATCH v2] drm/sched: Document reclaim restrictions for ops->prepare_job()
-Date: Tue,  1 Dec 2026 10:35:52 +0100
-Message-ID: <20261201093551.731091-2-phasta@kernel.org>
-X-Mailer: git-send-email 2.56.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF77606A325
+	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 09:38:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEF77606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=loafecho.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loafecho.com
+Date: Tue, 01 Dec 2026 09:38:25 +0000
+To: Antoine Pichot <antoine.pichot@gmail.com>
+From: Tony Garcia <tony@loafecho.com>
+Cc: linux-media@vger.kernel.org, sakari.ailus@linux.intel.com, mchehab@kernel.org, hansg@kernel.org, andriy.shevchenko@linux.intel.com, dan.scally@ideasonboard.com, djrscally@gmail.com, dmanresa@gmail.com, dave.stevenson@raspberrypi.com, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/9] media: i2c: ov7251: fixes and infrared strobe for Surface Book 2
+Message-ID: <listreply-54add1dd7a4c348da7bd@loafecho.com>
+In-Reply-To: <listreply-e807c0bae167d0ba7e4b@loafecho.com>
+References: <20261113024059.1087031-1-antoine.pichot@gmail.com> <listreply-e807c0bae167d0ba7e4b@loafecho.com>
+Feedback-ID: 118140192:user:proton
+X-Pm-Message-ID: c56aeec79288686e4afe5118f319455e10466787
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -64,41 +49,31 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-drm_sched_backend_ops->prepare_job() gets called from
-drm_sched_entity_pop_job(). Thus, it's in the fence critical path where
-a memory reclaim might wait for the job / fence to complete.
+Hi Antoine,
 
-Sleeping in general seems to be (currently) allowed in prepare_job(),
-but a sleeping allocation risks deadlock.
+A follow-up to my Tested-by above, which listed Howdy end to end as
+not tested yet. It works now on the Surface Pro 7.
 
-Document the allocation pitfals for prepare_job().
+Same build as before: patches 1-8 from surface-ir-camera commit
+83b3ca1 plus the local "avdd" fallback, on linux-surface 7.3.0-rc7 with
+ruslanbay's IPU4P series. Howdy 3.0.1 reads the IR camera through a
+small userspace relay into v4l2loopback. With your driver loaded, the
+GNOME lock screen accepted my face 3 s after the camera turned on, with
+the emitter on the lit frames (medians 33.9 lit, 8.3 unlit). The same
+test also passes with the ov7251 driver from my own tree, though there
+the first try after a cold boot failed and the second one worked.
 
-Signed-off-by: Philipp Stanner <phasta@kernel.org>
----
-Changes in v2:
-  - Be more precise about the fence critical section. (Danilo)
----
- include/drm/gpu_scheduler.h | 5 +++++
- 1 file changed, 5 insertions(+)
+One thing I saw on this boot with both drivers, so I don't think it
+comes from your series: "csi2-1 error: DPHY non-recoverable
+synchronization error" at stream start, two per test run of about a
+dozen streams and one at each lock-screen try. None on 27 Nov. I'm still
+looking into it on my side.
 
-diff --git a/include/drm/gpu_scheduler.h b/include/drm/gpu_scheduler.h
-index 3b0978fa8cf0..30f7b2107c73 100644
---- a/include/drm/gpu_scheduler.h
-+++ b/include/drm/gpu_scheduler.h
-@@ -447,6 +447,11 @@ struct drm_sched_backend_ops {
- 	 *
- 	 * Can be NULL if no additional preparation to the dependencies are
- 	 * necessary. Skipped when jobs are killed instead of run.
-+	 *
-+	 * This gets called after the job's dma_fence may have been published,
-+	 * thus, it must be considered a dma_fence signaling critical section.
-+	 * You must not perform sleeping allocations in your implementation,
-+	 * otherwise deadlocks can occur.
- 	 */
- 	struct dma_fence *(*prepare_job)(struct drm_sched_job *sched_job,
- 					 struct drm_sched_entity *s_entity);
--- 
-2.56.0
+The tests were run on my Surface by an AI coding assistant (Claude) at
+my direction, and it drafted this note.
+
+Tony
 
