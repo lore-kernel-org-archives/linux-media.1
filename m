@@ -1,17 +1,16 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.30
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796108919;
-	b=DpWmugBwMRiGRaFW6+DYqmdp4lI2AK2NoNqnZ68N5QKHhN0IS1E/2M8e1xiFbQgUPXP9
-	 By68EjuydIWUXDlHRYLV4vZvkRJwEKmE3lYV4+ljB5sgJRekAyqY+pmDgrmyk4IzXmGRE
-	 7k58xFh9HasFGnNVyZbSrUX1kgz+LCTjHbhKpnE+gR1gkVQ4a7kef47PtDw+oZuad4z9w
-	 e3jAFksnE7yKtvuaCbX6NC+lFyNvdbMDubX6ZyGotmWovyzLnPXpBOYUQSzY057lN32PS
-	 r0lQPRDz2/INgTU6XXPyKSK+gS6c+3KecN+PXzNZW9tGqvGkxmb6eDxEmF1NK+/gc0Q==
+	t=1796109192;
+	b=yRv//vwBGlI2zm62xatZt+QfFqfzjC+avYeR7UOpvMtlDSx2x7naP8tTqioYUFplQI9N
+	 kStz4sTUdTJyT+NB0y6s3b9aa3qGjYm7cjUZ0jkzG+RVvh9U8ZvkJEr1A1oRpr5/kBm/X
+	 FQOD/JLtAPXHKkq5uzDmKjiPcZ++HAVGd17u8i0x8LPr0jn0ovSMsbcyKNfIfA+Ai8A0H
+	 N8CWtZMPptNA0OWg5onqVVCTDXhQ1jqGn01Snp7ivdPo8AXUjRN9cImFl9E6lbS2TiQxj
+	 d0clB7UYKGn8U8oAUOkGWHfpCje1XtilwzHwrIklgNk30nOo7ABYuear/TXtuVwUGrg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796108919;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796109192;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
@@ -25,98 +24,92 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=tNgLKi3EVrjULDkdPrDSMSZ5E6xxZCp+HCa+nsUAzwA=;
-	b=sWI4WP6Y0F4g53aM8VOilPczVtZUox26OWxTuksr71Yp9TdzHwROOX2Lh7g3A+9zHtyQ
-	 4I/nnwqebzwAjteESj9FUFqNA+pP0N1Zt6PV1Dlqy4vedPDPnbWADWpks9ahWkw9MhiQo
-	 whFhy2LaIR2bCy8YxiqXYX0+m33Ee4g5LynFhry6o5H9U3OnQgwkCha2n8bRblICDV2Yu
-	 LitCNR/CgFODKrp8oD5TKoYrH2um0tIoFUSwvw8rprt5l+VUpdfgGm75D3E0RAZh6UFIW
-	 qpZDgC4RNyyREXwexpxHVgreONjPliAA54dqqpUh0C497JFy22p4w7CMbtyJxQwB7Mw==
+	bh=1fRcFTq6RPTh5qA25K0UhgTH5P0nCknghouOqFEQ4jY=;
+	b=y/DCi0nEL23U4yT+i/bwStuOPWcTuo5cfMZzIy27oTH9vM/dDzjNxbyGsaWgkMcFHihp
+	 la0yX+IuvrjtuZqtKCy2/dIpSx2K61HgSrFHhhFDvYF8jFrFYiOq8dc50tmtOsxhX3ZwJ
+	 /mtca89kUjzSn8FOIjm0ZDp3D+EG1ztMfV3+sv14HdYI148LT/+V3jUQ85gIij6JaRH7p
+	 sRnBAcyP3vdldwahJANoipajD89cRDUoKlwv+bRDbzs50e/nOpcCjA4u/eFX+ekluniMC
+	 d0+lClOSuFvM50XCnB1gzZVH9zxaEa1HCNG6fAQ6gVvAqUrLtmhaixj9Z1mnzbFTMUg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=pYwilP5W;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.30
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013030.outbound.protection.outlook.com [40.93.201.30])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=tFq0CMip;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.42
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011042.outbound.protection.outlook.com [52.101.52.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49A5F606A69E;
-	Tue,  1 Dec 2026 07:08:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49A5F606A69E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E189606A682;
+	Tue,  1 Dec 2026 07:13:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E189606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=pYwilP5W
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=tFq0CMip
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Vc8Au1ErUQxwYgTY7l7WyyTFcI5s2tBXIeTeF7HYw2r9Fr1+79woBwP6JdCTyLneN0kWY4JHaZ1pRPQ4Kf2NySrVqQJXJinYclduFrCtWgSqRrNqy1pncJM2RDQ8iVCrx9krLAdojQShtQf9UVCoJguEHzjv93/4lPZLAKxid+ft2vma3A37bESILo05G0HJ44eLLTwGyG0EhqtwPwsYLM1nsk6E/BuQdNON/SkC9478se524W3XQe4BGhMQ83NZ0xs1PZw5S4js8niso+iTUsYbebbKp/s8zLuMIrE5hO6rUgP6CxWvaEJ8ayDCZk55AWg5GHh2Sl4MB0D7iZhzCA==
+ b=dD3EXnqdK6sZp07x43e20kbMKu65Yvq2wt4k/F1I4so9SNLk+Wc66KZjb0GOb7W5FjTV6o1JgDltolELZ02BVvM5LSwIpEsbva3RTDLT4pmeD/Y2ouJMqu0YiECCQ9tyN1u6YyNf9D78YfEeCJBhGfzUtbqNV9wn6amUnLZqbZURFHdK07DVwcchrtUX6tqjBlowvoxLQKUY3/WGKvbyVpVEC8XemuG2pjjZAa1XjquBwoo0CIEDlrJaER9fKnJsU+OSFho5FEJZE4kannHEKaLws2ez2vrEhbjEEt8CzpnQ9BgGCbOhXeR/Tav1reduvA5GhldrPbeWHW4zB461gQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tNgLKi3EVrjULDkdPrDSMSZ5E6xxZCp+HCa+nsUAzwA=;
- b=urjqW9CVljC5NGEOv8CRYXvco3hhyAvVuaHybSiUNd+YCfatdu3vMd/MJd2K7nl4drufJtkmIbVIybYVMCKJ8iao+xFbTEm6sJbgEIJwmX56IqwsaBXOGwKVv84DWM5op26UVvSIeYs+R5Wnyt6JX21TNKKe2Hwdcx3OViRh09+yGsKAJoqh4aMBLO2i6Xq0OyTn80XxvZKy70r2ioHuB7lUbJ3CEW70xjBJOnmWN8q7KyDg8qdDdT9zDDqsLpzeYqNaLkuyRku8Gb6myTe91k7gxa8XfT4qRiFjDaQxs2/qk8bqTrphO5DJPyxZ49H7HYo3puZ3w4pLX53EmpjktA==
+ bh=1fRcFTq6RPTh5qA25K0UhgTH5P0nCknghouOqFEQ4jY=;
+ b=wLA/nfCK0axBSk14mZq+agZLoabCyV1nLpEnZXCsrc5ZKKnBMatp9SnZRwQrGRsG/fU0ZL4LJEHW4WMkpKBP8GU4UeEajZH1YsDR+LzRvGisj5RX4nzdOy4CvRgssC+6SGFN+xuXRuzLHmOz1XBouoMSH9+G4w46S5Sglu3z62l70nSj8Bj7JLVomvuHWrcL9Z75GlcVrGLPlVtjw+cS9V+uoQuuZMAZfZKEtEvxJh72HnVyJp64uUfpWheyOI3YhNBkeCw2OVXRtWJmibR8VbRb/E7T+r0Qlu4btnnVnZ+HspqPkdodoBBW6EsBZ/ayd38LBvt+adXQDbdPWAO8Ag==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tNgLKi3EVrjULDkdPrDSMSZ5E6xxZCp+HCa+nsUAzwA=;
- b=pYwilP5WXtzFIxSna8vb9GR6sBBvVWJzHdD7x8E6JaCLnqJbiT0LwAIv1EiYlJcD8QhoqUAp2kXMPr1qCtLGkQB2VxWGBov6rSobK3Gg8lUivYpkk8sNPTA7BLXqR0V/l9fNep/ysAP3taMT3OZjP1lmyifI2BucEe2RvAItnDbbts5+uBu+FPxGTgp8JQkxWrw9u52CWI52QNUIsYVmV9klkzy93FTXOdYPLTH0v/HpFKUHW+Lh7JZG20nHoYDyRb6DPUaa9lboNLQNp3uGIgAneZIshMrK6FxodS6cY7dZuezRtox+lB9O4/wYNyUTmUhu5hSv+RA6Mtbgjuj2aQ==
+ bh=1fRcFTq6RPTh5qA25K0UhgTH5P0nCknghouOqFEQ4jY=;
+ b=tFq0CMipgN3C7stVOytmR/t2Vytgy8KlSE+6wI2hAAOTAMG5mJ9wU7r2RVxtv6/VHI4Ukjtu/GDOXNagNtemIhj6GezAIIjvfjD6qvNXG2oQZzYHSh2NlMWT4YXir9qDEpd7zMST3yPsy3fH+kRY4JG45On5tjyEhfKt1wN9XhtZt/t+l0eAZvIeyROzGI3S/9bq0z9Z9A6ys98K0U33DzSYHyDphVTdRJNmZPiVpLZMsxUV3WWa6t4fJUArPKOdkR9ERSL+yDCypsX6s5vVH6jUF3DwoXiampU9VsTYTFDMlVAZXM8oYwg4+m13QaE3BBYjj4fWj01YvP9EW/lAmg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from SA3PR12MB598757.namprd12.prod.outlook.com
- (2603:10b6:806:52d::14) by PH8PR12MB6721.namprd12.prod.outlook.com
- (2603:10b6:510:1cc::18) with Microsoft SMTP Server (version=TLS1_2,
+ (2603:10b6:806:52d::14) by MW4PR12MB6803.namprd12.prod.outlook.com
+ (2603:10b6:303:20e::10) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
- 2026 07:08:21 +0000
+ 2026 07:13:07 +0000
 Received: from SA3PR12MB598757.namprd12.prod.outlook.com
  ([fe80::e206:100:5946:a777]) by SA3PR12MB598757.namprd12.prod.outlook.com
  ([fe80::e206:100:5946:a777%5]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 07:08:20 +0000
+ 07:13:06 +0000
+Date: Tue, 1 Dec 2026 18:13:01 +1100
 From: Alistair Popple <apopple@nvidia.com>
-Date: Tue, 01 Dec 2026 18:06:31 +1100
-Subject: [PATCH RFC 15/16] drm/xe/dma-buf: Export a dma_shared_buf instead
- of mapping the buffer
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-15-b672717c7fc9@nvidia.com>
-References: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com>
-In-Reply-To: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com>
-To: Karol Wachowski <karol.wachowski@linux.intel.com>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Rodrigo Vivi <rodrigo.vivi@intel.com>, 
- Matthew Brost <matthew.brost@intel.com>, 
- =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, 
- Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
- Alex Williamson <alex@shazbot.org>, Kevin Tian <kevin.tian@intel.com>, 
- "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>
-Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org, 
- linaro-mm-sig@lists.linaro.org, intel-xe@lists.freedesktop.org, 
- linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-hardening@vger.kernel.org, kvm@vger.kernel.org, iommu@lists.linux.dev, 
- Alexey Kardashevskiy <aik@amd.com>, Mina Almasry <almasrymina@google.com>, 
- Baolu Lu <baolu.lu@linux.intel.com>, chaitanyak@nvidia.com, 
- Dongwon Kim <dongwon.kim@intel.com>, 
- Felix Kuehling <felix.kuehling@amd.com>, jhubbard@nvidia.com, 
- Karl Mehltretter <kmehltretter@gmail.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Xu Yilun <yilun.xu@linux.intel.com>, zhipingz@meta.com, 
- Alistair Popple <apopple@nvidia.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796108809; l=12784;
- i=apopple@nvidia.com; s=20261105; h=from:subject:message-id;
- bh=Ktk/Tk7+Q3kn0JEDACYAzWYLQH19KkI6hI4ahoVOaiU=;
- b=QursEO7bfY+OuXmxigvZA2vZi2AaVPi2t1DdstKDWFuYXQOXJp6xdSmzsS9heGvk3taP1rc2q
- UlxEK2uzqtvAaqVHn/n/CxnNcXalfgqx0YvJhR0/I2V/HMhZL9xyrxM
-X-Developer-Key: i=apopple@nvidia.com; a=ed25519;
- pk=WdWPT9rAq3YNfXldbGv1NSGVLGxzQGFGJvRUiShhNqs=
-X-ClientProxiedBy: SY8P300CA0006.AUSP300.PROD.OUTLOOK.COM
- (2603:10c6:10:29d::16) To SA3PR12MB598757.namprd12.prod.outlook.com
- (2603:10b6:806:52d::14)
+To: Dave Airlie <airlied@gmail.com>
+Cc: Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, Sumit Semwal <sumit.semwal@linaro.org>, 
+	Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, Simona Vetter <simona.vetter@ffwll.ch>, 
+	Matthew Brost <matthew.brost@intel.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Dongwon Kim <dongwon.kim@intel.com>, Kevin Tian <kevin.tian@intel.com>, 
+	Xu Yilun <yilun.xu@linux.intel.com>, Karl Mehltretter <kmehltretter@gmail.com>, 
+	Baolu Lu <baolu.lu@linux.intel.com>, Felix Kuehling <felix.kuehling@amd.com>, 
+	Alex Deucher <alexander.deucher@amd.com>, linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, linux-media@vger.kernel.org, 
+	linaro-mm-sig@lists.linaro.org, linux-rdma@vger.kernel.org, iommu@lists.linux.dev, 
+	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, 
+	Sagi Grimberg <sagi@grimberg.me>, linux-nvme@lists.infradead.org, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org, Alexey Kardashevskiy <aik@amd.com>, 
+	zhipingz@meta.com, treding@nvidia.com, jhubbard@nvidia.com, chaitanyak@nvidia.com, 
+	Leon Romanovsky <leon@kernel.org>
+Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
+Message-ID: <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
+References: <20261123165716.GM179082@ziepe.ca>
+ <7ac7edd0-5c38-440a-b26a-21bcbb6f4702@amd.com>
+ <awT8prWsj11TBdmP@nvdebian.thelocal>
+ <63eb7b6e-e0a8-4443-a434-0301ed59beae@amd.com>
+ <CAPM=9txheaE3=fp7=n4fYh-xshxOm+Tv=eQn9wvHVAc-b1JKDQ@mail.gmail.com>
+ <79d62f9a-cea8-4149-a673-7ef86942410d@amd.com>
+ <20261127125753.GS246011@ziepe.ca>
+ <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com>
+ <aw1S9_aGYflXPzjU@nvdebian.thelocal>
+ <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
+X-ClientProxiedBy: SY5P282CA0079.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:201::10) To DS4PR12MB634945.namprd12.prod.outlook.com
+ (2603:10b6:8:514::7)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -127,448 +120,125 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|PH8PR12MB6721:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5062dca4-6d58-4d9f-9ae7-08df4f79e1c2
+X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|MW4PR12MB6803:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0623b753-f0b8-483c-1159-08df4f7a8be2
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|5023799004|11063799006|261009223027099003|18002099003|22082099003|921020|10067099003|261028144727099003|56012099006|261026121527099003|261102130727099003|261026140227099003|261022075727099003|261021121427099003|261022105027099003|261102123227099003|261021123027099003;
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|10067099003|56012099006|261026121527099003|261026140227099003|261021121427099003|261028144727099003|261022105027099003|261102130727099003|261102123227099003|261009223027099003|22082099003|18002099003|11063799006|4143699003|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	bK6TkOe20JXptAF49qonyCXK2ck7bIaRAz6ovJgQEQnagwaru7byD4CdPnXvrYO/nT2YEDLPNiHJurajfpyl4rPdvsct6/1xKnK3EWc423n4r/kzVFEFvsI6zLiEzTmy7pMIot42glAH3RyqUHYqj9HALrNxdIxdTFj0fN6cZl7NC29Qx008MPoQ0z8Oy4rDwkdUoCta2lQWVnZKAo+mLPs7ZsMag8HZsINqBbdGDkWsNc+LFdTf2BnIJjd5HPNEj+VgMtJPV/rjbNcHFFYZ56HSDNGmIPJ+OI00xLx3icVva19xTJAQrSaqVRN1Zeq5UjGlN+5ehYKKrnfjTCeuf7dgrDkg0wj7y9BE7vG49FHNqccaM6Ttc1IhziQvrCO1NXKan809PgPT5Nm3+WYj7wz+DKTbFlx8bYDwW69Opqqc9eV4nkY2r3ctg7V/fysvHW6glUbIzgNGAT27v1C93JEbeb2V4Fe4swE8WsP64G3GzBSbrv6JCs+F1xftdKwMRUSp0RlVJzZXdVS2w6MF3pDb6rIcBUOEF8SoSuVR6XPHXO9K8AVvB1Yf6z/kliHOPeaUfUmwxHEgzC1ifQ4VkCIWgWWetLPxsHsWTYubjxPKdG1iTaNnxhZX3wQ73NcpDK66yPMjkbFQa/LmEOAJwMPTwdHUwm6I2yuZW4/bbPFH8NmP8N0FEM2WEh89h2BlR3B5bPHufPufQOcf5YT1fw==
+	jFc0gcHFyvNBbgMl2kvB6GH7XFF1RHHAiyiVfHu7dKRST7aadmx+ZnkhusZ/jYukJNZf8lZaydZ9XHCinHtnOqqeSHwlcUENhtupntKx/Uw/g7D2Hw2UUI9HBCkFBfLp65Upsasl6mbgWFAue6mMwSAup2XhLgCXtGvzpR53tlEHMYt9UCi8G2S7drhRsge8e5CEdF3dbhJNhVhLP7slv/lCT1X/HGE1TC3yHGxxchzgjQ4FhXQmsvJL/Fi7zDaNl2gZD8BGvFWsIudWhrB403dhbcdJXFu7/1Fn4FUhaGKqSRm7eXwiXWeuUH2p2YhshfgDZg9v74V9ZFE4QHp+wSUGIBhYFO3MjbWOs1L9gUTZaQ2KpFXHpbh1MNbLyH00CTP2dLdF9KJMN2TScKBgBlOgoRm6Pi9J0NFgPCEneJPypK0/PYUkoc8qFNeW/SxrGCULGsai6sqYfLuMTzVR3xxBBSMoz08mEyWJHtQnB0DYIfxwfnA0omzPuu5q71uMJiH/k+hBZq21kZzBZUK0iSjL2SKZDpdGDKcZfmHHLzT0FSERS3aFEKKu1XuCZGXK5CdOqA8BhdN42jGeMFoAu7Q4pcXF2ho9rSmXhrbCJxdGEELvv+XuEmcJYBZVcPGKs7E/8B1ORWx/sU9XGoEdQa3y7nGossKGS+a8NcqPqnE=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR12MB598757.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(5023799004)(11063799006)(261009223027099003)(18002099003)(22082099003)(921020)(10067099003)(261028144727099003)(56012099006)(261026121527099003)(261102130727099003)(261026140227099003)(261022075727099003)(261021121427099003)(261022105027099003)(261102123227099003)(261021123027099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR12MB598757.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261021121427099003)(261028144727099003)(261022105027099003)(261102130727099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Uy9ZRHBKT21VT21seHB5bXlFTU1NRHhwMVRnZmwxWUZlNHVuK2ZLSnFTUGwv?=
- =?utf-8?B?dlFLeGYyQm1XN2trQnJheXQ4dUZscTNxT0RQZ1BtTUNvSkhFS0JpVE9ydWJn?=
- =?utf-8?B?SjBUTVNYS1VWMGlVMSt2TEU4UnFPK1ZRQWVORDI1S0dvMDgzK1ZnR3NPNU0y?=
- =?utf-8?B?MEtXRHAzR3FaVmRjNkRTbUhCRVJoamFuamVWSnBobE1FenRRdWtIMXZJMHhn?=
- =?utf-8?B?NmplT0xROXkzUFFOUGwxZURLNndFN3lVU2VLZXc1MzNJWWJJSWZKRkozeSt1?=
- =?utf-8?B?Zjh5aXBnSEVkaEhBeVp3QlN1WnBXaVhLTWlSQVdqQ2QvYzFodE1sV2ZNVnVv?=
- =?utf-8?B?WDRoWXY3eVZnZmp5bndpaFJjLzlkRG9saFN0ZDV3bEc1MzhzcTB1dWVvc0No?=
- =?utf-8?B?cUEwdVVyL2FCTC9nSHd0TFVOaGg2UnRteVBqV3ZsNjJnZ1dYRmtsL2xOMUtV?=
- =?utf-8?B?MERpRUlDY1pxcnQ1UCtjYXRHSFNmOTRwQ09Vd3RPTGE0QTVoYUtIK016ZUsr?=
- =?utf-8?B?cjdINUp3QmJlME9CNXhDVmZTTzUxSVM1ZzJ0UG42b3pFek84S2YrRUZoa2hu?=
- =?utf-8?B?UUpYV1dmdVlYZ0pvcW44OUY5bHJ4d3c3cUxVaFdhZkJKNnNTcjFCem1oenF3?=
- =?utf-8?B?dFFyK0xaZ0g0WUxsNHVUek96UVh5K0REb1hmci9NQXZ0TlE0WENOcldLQUJN?=
- =?utf-8?B?OGk0d2dQbkZ4WVU1NHA1UVJnK0JhcmgzQ1VzbGk0L1hQbVNjVUlXc0ZNZU5J?=
- =?utf-8?B?WGZwRzZwRWxHY25iUE0wRDhGR2hNdGs3NStRUGh2UUdGQjZvanhRYUwvYzhB?=
- =?utf-8?B?Q3phd3MxMnJld3NoOFhRV0FqZjd3S0hmSm1HcUhOUGd1NkxVTThpaFVNckIz?=
- =?utf-8?B?V3NBYjdDcmMya3I3aExUYW1CY0JrbjdXTml3K2xCb1dhQ05KTzRDM3lIZnpD?=
- =?utf-8?B?dXRrOFpWWkZzcnUzak9vL1lFZmFDOGROWno5WGE0SkxmL0gwbDhzTXlyRVR4?=
- =?utf-8?B?bWdwQW0rVVcxd1pFRXpRSWRSOExocTBWVkZXbkJkeEJxL25uR1Q5Qy84S2Nk?=
- =?utf-8?B?aHdsRXk4NHJTMWpnT0QzZERIV0gxVWdrdFRoYlFydFNHWFI5VURWVjZJNzQx?=
- =?utf-8?B?aWQ0NU5lVGg1QTN4MmpkZWNyZEhhd3VCOEpEVVIxeXllVjlCOEpac2ZQcGtl?=
- =?utf-8?B?cXJocnc2WVdmZGdOSGlaV1FnUGVGMjBQYXNZcnBFeTR5Q2hxaXFnS24xbHpj?=
- =?utf-8?B?TTBCQytBQmE2NDdGUkY4SHBSMW84QXBid2ZrdTdpVUdHSFRhZmR2UFpMMmJO?=
- =?utf-8?B?YWl3dGN3Tkh5YVUvMEdWM0p0MFRXWFBqb0dSTnIwaEFPT3VBSmRpZS9neWw1?=
- =?utf-8?B?dm5JZGRwQURNamppY1N1VFc1QkduSHBhUDJxZzRyT0hmZ3NCeUwvWE5wcVl1?=
- =?utf-8?B?dXRpNlZneXJCNkZ1SnIvOFFMMUZuRjhMallvM3FEVTZqUXdGaDY2dTNIMlpH?=
- =?utf-8?B?ZkdxK051MWVja1ZyazBHQWJ6NXhETWZtVldJbHNsaUpLMTB2K0pDSkMyUVdR?=
- =?utf-8?B?aEtCUVlYdXBSZ1RoSW1hSlBISkJSc25tbFRaM0hIWjRrMWNrTzkyaHgrUy95?=
- =?utf-8?B?Y1lwdlQyeEdUamhIbzNvY3ZpOFEzdC9mNC92V0UxdGhnbElCeDN3QUdLa1l3?=
- =?utf-8?B?eFd5MFdlM3V5dHA2VVZLd0RZVFdYL0YySjJKd0NMOGdJY1RoNk9uc0J0UTlG?=
- =?utf-8?B?L3dsMlFyWXl2NWx1V3lKVnJBcC92VFgzYWV2RWZFSnZtMm9UZ1RkeUxkc0Y0?=
- =?utf-8?B?SXR0OTc5SDR2Z2RLMmZOOTQwV25kVmZFTDhiaWFhL0YzUTE2eXMxeGZyKzJM?=
- =?utf-8?B?dHFwM3BTZGlEeXRBbG03MlRDaE9mOGM3RDMwSTdFalZqWm84dmdvbDcxeVhG?=
- =?utf-8?B?VzlBczdjY0tpaTZHSTJxUkJ2RFpoUklXYWtsOWZVRUFKbXFpNUNSVFUrbkdq?=
- =?utf-8?B?WC9jWko4aGEvRDdXNkllVVdvMktHWFl6SHlwcmloWXpYVndqTEpQcmtubGRI?=
- =?utf-8?B?bENCZ1ZmYjJhRHE3ZVRCN1lCWEtHUXZWcHBMWlR2Qyt3T0g5RmpnZVRyU1U2?=
- =?utf-8?B?ak0vUHNmVWVtVmlkczNDTG5yaGw2dWVLbWNINWEvb29DRXd5ODZRNisyVndI?=
- =?utf-8?B?OUxEQ2tQbjI4VjdERGdrZUhqN1hGNDNxMHlPTmdFd0NRZ3djWk5DVGZPbEpX?=
- =?utf-8?B?cmo4d2NzL0xOVXBRSG1pUlIyN1NueWdvWVhBZ3cvcEU1M0ZiUHpTNFJWVFk0?=
- =?utf-8?B?KzBCemdtOUVGdnd2U1NreW51OEZua2Nqc2FiVDFOUFdweEVlMzNqQT09?=
+	=?us-ascii?Q?RqQoS5c8UPRG93CQ0GnxpfTmu4JmGYwttjIDHzL5BA/kOE+iP4AYqHv4QpFb?=
+ =?us-ascii?Q?LSPATRin0WKDGR2pvXpDqYWjUgIIidDYyB8Esf+jlLRHqp7QTnwFjKo+unC3?=
+ =?us-ascii?Q?ciN0c3ijMGqfhttyA6uxKCFgdXl4/4Kf/fjrrxu3wEQT1YzgYrceTrjjcdcB?=
+ =?us-ascii?Q?eVHtTrY/5puDQ60nqPXpnbt0oIFHOMtBDBPSw3fgayTrjOpgJE0tVR0beYoi?=
+ =?us-ascii?Q?PnDCrvPCwvRvMaiE9K/Jcbzni+k1AWDXMkHTMc2wtgwptAveavjciH7UxCdt?=
+ =?us-ascii?Q?q+sa5yYWZU5eeG/cHikeqenWmDu8mNS2n41h9nzVdTjNKScA/VtyqPOfKb/g?=
+ =?us-ascii?Q?MNvQvky6Iey/eajV+ToNcjVsK6y1uDkLPgx/sgVVZDFwQ9NstaJMlC8/NK83?=
+ =?us-ascii?Q?wCYaN+SyXeX0qTXZpZjpEilqTMAmyePZfJckdTeLY5j4sSLvsY42POo46g2a?=
+ =?us-ascii?Q?c0B9V1aNawj1PY8tcD4zhEd9XVPoxg/P8rRftbjgCu5WrmC2ZpH3MOIIHz9g?=
+ =?us-ascii?Q?wmNBEJCxHZ0aWJoXAEKjama0wXUEubpNspUdMWiFPmJK6+wQ+lXzC7NZQRxn?=
+ =?us-ascii?Q?rD6hIEsOl+w1G2evKABSIvrLsA6veBSt2bTT/d+C5Sh+IvF2oCsSe7nzRR9T?=
+ =?us-ascii?Q?6bAGnjnPb0US6/S3LOrsabeCIt04JH2nv2DNvRtF3Pc2qnpx1imYuBNlIHBv?=
+ =?us-ascii?Q?6JJPYfUPsH8OzYXGBPM2WVJR12V0pvfDmFVOwjhYgPLGqt1PhSnK88X3CLPj?=
+ =?us-ascii?Q?Nhza8oGP7F2k6QNvLgVADclNqua8GRhcjRGsMoboJVo2md5lvXVtjaYpy/TP?=
+ =?us-ascii?Q?xTrzYX8opZtrhgArzrJuPvH9XVFMtLvMcom3hXkc0MuzdIrLD6SserfKgtHk?=
+ =?us-ascii?Q?B3tGbFakBJOhzTRqYzoMHRuCsFayGJgrjBF8I3v/YwiPSpfcflsY0u1Mgbxu?=
+ =?us-ascii?Q?ahFJuUpvdsYBsCGDRXRSyeDDBMqx1wIvzmDttQIlyYhAkwEVN+apgmbeLZKV?=
+ =?us-ascii?Q?+WjzK6WmnDcoHudy0AYTT9LFu7Jl19aPtS5d3UxW3lDur9D69nkpjGlJeNtX?=
+ =?us-ascii?Q?eSeZNyjJIuTZNKsvy7n7pGbEwFPQfguCvP+9HoDNbsnL7mO65xVvNzLHA1XT?=
+ =?us-ascii?Q?pyJj4xmm6nLW9iwSN+/3yY/HN1AmC4tSbGoFlhBf65J4MkJyOJTH3/92Sowl?=
+ =?us-ascii?Q?Y4/1nh6tz3NfZDnexWBhU4hsZl3WJ3gaJk7Zqo7ojZaIugtTTra/19dtNCni?=
+ =?us-ascii?Q?JPewjYXLlX7AmFOnhvqEMNu3K3dQmQteuEdBDku7QuP05YE6z3BCLqY6JWNb?=
+ =?us-ascii?Q?Vy7yKx24bM6hyX5dN7ycqZlhBZHq7GqMqP8y8z/p8c/shn/DVNVgt87StOiV?=
+ =?us-ascii?Q?Nm5IKZvMbdWoLjrETmiYwIGXjhMhEjOdMRFFTmeURcIWNDrWHG2XnGnjOeqL?=
+ =?us-ascii?Q?A17HPgXHgXYP245lh25NxcPWCXfDI5tHK5R9s6wpUPRKLHQpUTvLKa5NL7Gw?=
+ =?us-ascii?Q?vbHIl/jGeu/ED61F9aQ3JatwNfNFtmc1ov4SbEv+oZ5MX8A9vGZI+mzOCIbo?=
+ =?us-ascii?Q?msHOHiYGa6X0//MDonJfrVvpd1ndlvm88G/PEMfpAJbMimp+vvBrj6ZJBpZO?=
+ =?us-ascii?Q?lWW9Ji6nfJzEvJB7xh0OTZTXBpCOhkY8EfhqrziWEtsYB8yQENjSPIZe4XrC?=
+ =?us-ascii?Q?b0LvtkZ4uP0ODiBKYow/ZUd/w0Qo83am3KGXdovtUz76bG++fZJI+I8o9Nmq?=
+ =?us-ascii?Q?wgilkO2JEQ=3D=3D?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5062dca4-6d58-4d9f-9ae7-08df4f79e1c2
-X-MS-Exchange-CrossTenant-AuthSource: SA3PR12MB598757.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0623b753-f0b8-483c-1159-08df4f7a8be2
+X-MS-Exchange-CrossTenant-AuthSource: DS4PR12MB634945.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 07:08:20.8162
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 07:13:06.7818
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ObdNE3gBdfBknRvgGva5CWeG4lPDkE6tZpUFSGjNefgQx6o6OLe6uimMWw56WorTqKmHNocGxUSK2EkWdp/3Fw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB6721
+X-MS-Exchange-CrossTenant-UserPrincipalName: CO8YBErpiuszv/7KKFlkyA0YERlgURdfdN2QUg/OJ7nXJxUD//SfZM51qZwnDv2SMXMe6yNQTFSsSoWfSmpoZg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB6803
 
-Xe DMA maps its DMA-bufs for the importing device itself. A buffer in
-system memory has its pages put in an sg_table and mapped with
-dma_map_sgtable(). A buffer in VRAM has the address of each of its
-blocks in the VRAM BAR mapped with dma_map_resource() and put in an
-sg_table without pages. However nothing in either path depends on the
-driver other than where the buffer currently is, and the VRAM path
-duplicates what the dma-shared-buf code now does for exporters of MMIO.
+On 2026-12-01 at 15:05 +1100, Dave Airlie <airlied@gmail.com> wrote...
+> > The problem is I can't figure out how to build that low level API.
+> >
+> > The current low level DMA API can't correctly handle PCIe P2P, or IOMMUFD, or
+> > the KVM/confidential compute use-cases (I'm less familiar with those). It can
+> > only handle creating a DMA mapping for system memory for a specific importing
+> > device.
+> >
+> > So I assume you are talking about some new API. Following Dave's lead lets call
+> > that shared_buf_map(). That would need to take some importing device context
+> > so that it could dispatch to the correct mapping code and a list of physical
+> > locations the exporter needs mapped.
+> >
+> > At a high level something like:
+> >
+> > struct dma_addr_list *shared_buf_map(import_context, location_list);
+> >
+> > Where the import_context is some importer specific struct opaque to the exporter
+> > and the location list is a list of either PCIe MMIO or system RAM physical
+> > addresses.
+> >
+> > Every exporter ->map_dma_buf() should call shared_buf_map() instead of
+> > open-coding their own mapping code, as I think we all agree we don't want that
+> > open-coded.
+> >
+> > Placement selection can be dealt with as a separate topic, so setting that
+> > aside means passing in the same location list regardless of importing device.
+> > shared_buf_map() then has to dispatch to the correct mapping generation code -
+> > either DMA API, PCIe peer-to-peer API, IOMMUFD API, KVM API or maybe some other
+> > importing device/driver specific API.
+> >
+> > I could see how that could be made to work, but it seems more complex than
+> > a dma_buf exporter op that returns a list of physical locations and a helper
+> > library that importers call to do the mapping into whatever importer specific
+> > context is needed. Instead you would have to add importer specific callbacks
+> > that the shared_buf_map code could call along with plumbing the importer context
+> > through.
+> 
+> This is where I got to thinking it might end up, not that we have an
+> export function that actually exports anything, but merely advertises
+> this provider has an object with this fd and it can export it in these
+> ways.
+> 
+> Then on import we'd have to go into the exporter and setup the object
+> that gets shared between that specific importer/exporter combination
+> and not always have a singular export, but one per import, that I
+> suppose could be refcounted per export if lots of importers wanted the
+> same thing.
 
-Instead hand out a dma_shared_buf through map_dma_shared_buf() and
-unmap_dma_shared_buf(). The dma_shared_buf for a buffer in system memory
-is built from its pages by dma_shared_buf_from_pages(). A buffer in VRAM
-is a list of its blocks with the p2pdma provider of the VRAM BAR, so
-call pcim_p2pdma_init() at probe to have one. The placement is still
-decided when the importer maps, and importers without allow_peer2peer
-still have the buffer migrated to system memory first, so the
-dma_shared_buf always matches what the core will hand that importer.
+That sounds reasonably complex. Do you have a vague plan, ideally in the form
+of data-structures/API definitions, that would help explain what it would look
+like?
 
-This removes open-coding of VRAM mapping, instead using the PCI
-peer-to-peer core to correctly map it, and allows iommufd to create
-mappings for GPU buffers.
+For now I have sent a simplified RFC series -
+https://lore.kernel.org/dri-devel/20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com/T/#t - that drops the placement
+bits and implements the rough plan I outlined in
+https://lore.kernel.org/dri-devel/awZ_Os1pXelOGaFP@nvdebian.thelocal/ . I'm not
+sure it addresses everything, but I'd be interested in getting feedback on what
+it gets right and what specifically needs fixing/changing, and how, to satisfy
+the design constraints.
 
-Signed-off-by: Alistair Popple <apopple@nvidia.com>
----
- drivers/gpu/drm/xe/xe_dma_buf.c      |  55 +++++-----------
- drivers/gpu/drm/xe/xe_ttm_vram_mgr.c | 117 +++++++++++++----------------------
- drivers/gpu/drm/xe/xe_ttm_vram_mgr.h |  13 ++--
- drivers/gpu/drm/xe/xe_vram.c         |  21 +++++++
- drivers/gpu/drm/xe/xe_vram.h         |   2 +
- 5 files changed, 84 insertions(+), 124 deletions(-)
+Thanks.
 
-diff --git a/drivers/gpu/drm/xe/xe_dma_buf.c b/drivers/gpu/drm/xe/xe_dma_buf.c
-index 97299ca8f831..8727ca456f2f 100644
---- a/drivers/gpu/drm/xe/xe_dma_buf.c
-+++ b/drivers/gpu/drm/xe/xe_dma_buf.c
-@@ -111,14 +111,14 @@ static void xe_dma_buf_unpin(struct dma_buf_attachment *attach)
- 	xe_bo_unpin_external(bo);
- }
- 
--static struct sg_table *xe_dma_buf_map(struct dma_buf_attachment *attach,
--				       enum dma_data_direction dir)
-+static struct dma_shared_buf *
-+xe_dma_buf_map_dma_shared_buf(struct dma_buf_attachment *attach)
- {
- 	struct dma_buf *dma_buf = attach->dmabuf;
- 	struct drm_gem_object *obj = dma_buf->priv;
- 	struct xe_bo *bo = gem_to_xe_bo(obj);
- 	struct drm_exec *exec = XE_VALIDATION_UNSUPPORTED;
--	struct sg_table *sgt;
-+	struct dma_shared_buf *shared_buf;
- 	int r = 0;
- 
- 	if (xe_bo_is_purged(bo))
-@@ -138,49 +138,24 @@ static struct sg_table *xe_dma_buf_map(struct dma_buf_attachment *attach,
- 
- 	switch (bo->ttm.resource->mem_type) {
- 	case XE_PL_TT:
--		sgt = drm_prime_pages_to_sg(obj->dev,
--					    bo->ttm.ttm->pages,
--					    obj->size >> PAGE_SHIFT);
--		if (IS_ERR(sgt))
--			return sgt;
--
--		if (dma_map_sgtable(attach->dev, sgt, dir,
--				    DMA_ATTR_SKIP_CPU_SYNC))
--			goto error_free;
--		break;
--
-+		shared_buf = dma_shared_buf_from_pages(bo->ttm.ttm->pages,
-+						       obj->size >> PAGE_SHIFT);
-+		if (!IS_ERR(shared_buf))
-+			shared_buf->attrs = DMA_ATTR_SKIP_CPU_SYNC;
-+		return shared_buf;
- 	case XE_PL_VRAM0:
- 	case XE_PL_VRAM1:
--		r = xe_ttm_vram_mgr_alloc_sgt(xe_bo_device(bo),
--					      bo->ttm.resource, 0,
--					      bo->ttm.base.size, attach->dev,
--					      dir, &sgt);
--		if (r)
--			return ERR_PTR(r);
--		break;
-+		return xe_ttm_vram_mgr_alloc_shared_buf(xe_bo_device(bo),
-+							bo->ttm.resource);
- 	default:
- 		return ERR_PTR(-EINVAL);
- 	}
--
--	return sgt;
--
--error_free:
--	sg_free_table(sgt);
--	kfree(sgt);
--	return ERR_PTR(-EBUSY);
- }
- 
--static void xe_dma_buf_unmap(struct dma_buf_attachment *attach,
--			     struct sg_table *sgt,
--			     enum dma_data_direction dir)
-+static void xe_dma_buf_unmap_dma_shared_buf(struct dma_buf_attachment *attach,
-+					    struct dma_shared_buf *shared_buf)
- {
--	if (sg_page(sgt->sgl)) {
--		dma_unmap_sgtable(attach->dev, sgt, dir, 0);
--		sg_free_table(sgt);
--		kfree(sgt);
--	} else {
--		xe_ttm_vram_mgr_free_sgt(attach->dev, dir, sgt);
--	}
-+	kvfree(shared_buf);
- }
- 
- static int xe_dma_buf_begin_cpu_access(struct dma_buf *dma_buf,
-@@ -230,8 +205,8 @@ static const struct dma_buf_ops xe_dmabuf_ops = {
- 	.detach = xe_dma_buf_detach,
- 	.pin = xe_dma_buf_pin,
- 	.unpin = xe_dma_buf_unpin,
--	.map_dma_buf = xe_dma_buf_map,
--	.unmap_dma_buf = xe_dma_buf_unmap,
-+	.map_dma_shared_buf = xe_dma_buf_map_dma_shared_buf,
-+	.unmap_dma_shared_buf = xe_dma_buf_unmap_dma_shared_buf,
- 	.release = xe_dma_buf_release,
- 	.begin_cpu_access = xe_dma_buf_begin_cpu_access,
- 	.mmap = drm_gem_dmabuf_mmap,
-diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-index f28550b29f6b..6e41af57ef78 100644
---- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-+++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-@@ -6,6 +6,7 @@
- 
- #include <linux/cgroup_dmem.h>
- #include <linux/debugfs.h>
-+#include <linux/dma-buf.h>
- 
- #include <drm/drm_managed.h>
- #include <drm/drm_drv.h>
-@@ -27,6 +28,7 @@
- #include "xe_res_cursor.h"
- #include "xe_ttm_stolen_mgr.h"
- #include "xe_ttm_vram_mgr.h"
-+#include "xe_vram.h"
- #include "xe_vram_types.h"
- 
- static inline struct gpu_buddy_block *
-@@ -500,98 +502,63 @@ int xe_ttm_vram_mgr_init(struct xe_device *xe, struct xe_vram_region *vram)
- 				      PAGE_SIZE);
- }
- 
--int xe_ttm_vram_mgr_alloc_sgt(struct xe_device *xe,
--			      struct ttm_resource *res,
--			      u64 offset, u64 length,
--			      struct device *dev,
--			      enum dma_data_direction dir,
--			      struct sg_table **sgt)
-+/**
-+ * xe_ttm_vram_mgr_alloc_shared_buf() - dma_shared_buf of a VRAM resource
-+ * @xe: xe device
-+ * @res: The VRAM resource, all of which must be CPU visible
-+ *
-+ * The ranges are the addresses of the resource's blocks in the VRAM BAR, for
-+ * a dma-buf exporter to hand out through &dma_buf_ops.map_dma_shared_buf.
-+ *
-+ * Return: The dma_shared_buf, to be freed with kvfree(), or an ERR_PTR() on
-+ * failure.
-+ */
-+struct dma_shared_buf *
-+xe_ttm_vram_mgr_alloc_shared_buf(struct xe_device *xe,
-+				 struct ttm_resource *res)
- {
- 	struct xe_tile *tile = &xe->tiles[res->mem_type - XE_PL_VRAM0];
- 	struct xe_ttm_vram_mgr_resource *vres = to_xe_ttm_vram_mgr_resource(res);
-+	struct p2pdma_provider *provider = xe_vram_p2pdma_provider(xe);
-+	struct dma_shared_buf *shared_buf;
- 	struct xe_res_cursor cursor;
--	struct scatterlist *sg;
--	int num_entries = 0;
--	int i, r;
-+	size_t nr_ranges = 0;
-+	size_t i;
- 
- 	if (vres->used_visible_size < res->size)
--		return -EOPNOTSUPP;
-+		return ERR_PTR(-EOPNOTSUPP);
- 
--	*sgt = kmalloc_obj(**sgt);
--	if (!*sgt)
--		return -ENOMEM;
-+	/* Without a provider the core would map the BAR as system memory */
-+	if (!provider)
-+		return ERR_PTR(-EOPNOTSUPP);
- 
- 	/* Determine the number of GPU_BUDDY blocks to export */
--	xe_res_first(res, offset, length, &cursor);
-+	xe_res_first(res, 0, res->size, &cursor);
- 	while (cursor.remaining) {
--		num_entries++;
--		/* Limit maximum size to 2GiB due to SG table limitations. */
--		xe_res_next(&cursor, min_t(u64, cursor.size, SZ_2G));
-+		nr_ranges++;
-+		xe_res_next(&cursor, cursor.size);
- 	}
- 
--	r = sg_alloc_table(*sgt, num_entries, GFP_KERNEL);
--	if (r)
--		goto error_free;
--
--	/* Initialize scatterlist nodes of sg_table */
--	for_each_sgtable_sg((*sgt), sg, i)
--		sg->length = 0;
--
--	/*
--	 * Walk down GPU_BUDDY blocks to populate scatterlist nodes
--	 * @note: Use iterator api to get first the GPU_BUDDY block
--	 * and the number of bytes from it. Access the following
--	 * GPU_BUDDY block(s) if more buffer needs to exported
--	 */
--	xe_res_first(res, offset, length, &cursor);
--	for_each_sgtable_sg((*sgt), sg, i) {
--		phys_addr_t phys = cursor.start + xe_vram_region_io_start(tile->mem.vram);
--		size_t size = min_t(u64, cursor.size, SZ_2G);
--		dma_addr_t addr;
--
--		addr = dma_map_resource(dev, phys, size, dir,
--					DMA_ATTR_SKIP_CPU_SYNC);
--		r = dma_mapping_error(dev, addr);
--		if (r)
--			goto error_unmap;
--
--		sg_set_page(sg, NULL, size, 0);
--		sg_dma_address(sg) = addr;
--		sg_dma_len(sg) = size;
--
--		xe_res_next(&cursor, size);
--	}
-+	shared_buf = kvmalloc(struct_size(shared_buf, ranges, nr_ranges),
-+			      GFP_KERNEL);
-+	if (!shared_buf)
-+		return ERR_PTR(-ENOMEM);
- 
--	return 0;
-+	shared_buf->provider = provider;
-+	shared_buf->attrs = 0;
-+	shared_buf->size = res->size;
-+	shared_buf->nr_ranges = nr_ranges;
- 
--error_unmap:
--	for_each_sgtable_sg((*sgt), sg, i) {
--		if (!sg->length)
--			continue;
-+	xe_res_first(res, 0, res->size, &cursor);
-+	for (i = 0; i < nr_ranges; i++) {
-+		shared_buf->ranges[i].paddr = cursor.start +
-+			xe_vram_region_io_start(tile->mem.vram);
-+		shared_buf->ranges[i].len = cursor.size;
- 
--		dma_unmap_resource(dev, sg->dma_address,
--				   sg->length, dir,
--				   DMA_ATTR_SKIP_CPU_SYNC);
-+		xe_res_next(&cursor, cursor.size);
- 	}
--	sg_free_table(*sgt);
--
--error_free:
--	kfree(*sgt);
--	return r;
--}
- 
--void xe_ttm_vram_mgr_free_sgt(struct device *dev, enum dma_data_direction dir,
--			      struct sg_table *sgt)
--{
--	struct scatterlist *sg;
--	int i;
--
--	for_each_sgtable_sg(sgt, sg, i)
--		dma_unmap_resource(dev, sg->dma_address,
--				   sg->length, dir,
--				   DMA_ATTR_SKIP_CPU_SYNC);
--	sg_free_table(sgt);
--	kfree(sgt);
-+	return shared_buf;
- }
- 
- u64 xe_ttm_vram_get_cpu_visible_size(struct ttm_resource_manager *man)
-diff --git a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h
-index d77f067d197b..c1613efde23a 100644
---- a/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h
-+++ b/drivers/gpu/drm/xe/xe_ttm_vram_mgr.h
-@@ -8,7 +8,7 @@
- 
- #include "xe_ttm_vram_mgr_types.h"
- 
--enum dma_data_direction;
-+struct dma_shared_buf;
- struct xe_device;
- struct xe_tile;
- struct xe_vram_region;
-@@ -18,14 +18,9 @@ int __xe_ttm_vram_mgr_init(struct xe_device *xe, struct xe_ttm_vram_mgr *mgr,
- 			   u64 default_page_size);
- int xe_ttm_vram_mgr_init(struct xe_device *xe, struct xe_vram_region *vram);
- void xe_ttm_vram_debugfs_init(struct xe_device *xe, struct dentry *root);
--int xe_ttm_vram_mgr_alloc_sgt(struct xe_device *xe,
--			      struct ttm_resource *res,
--			      u64 offset, u64 length,
--			      struct device *dev,
--			      enum dma_data_direction dir,
--			      struct sg_table **sgt);
--void xe_ttm_vram_mgr_free_sgt(struct device *dev, enum dma_data_direction dir,
--			      struct sg_table *sgt);
-+struct dma_shared_buf *
-+xe_ttm_vram_mgr_alloc_shared_buf(struct xe_device *xe,
-+				 struct ttm_resource *res);
- 
- u64 xe_ttm_vram_get_avail(struct ttm_resource_manager *man);
- u64 xe_ttm_vram_get_cpu_visible_size(struct ttm_resource_manager *man);
-diff --git a/drivers/gpu/drm/xe/xe_vram.c b/drivers/gpu/drm/xe/xe_vram.c
-index dcedd8cfd731..c0b040582b81 100644
---- a/drivers/gpu/drm/xe/xe_vram.c
-+++ b/drivers/gpu/drm/xe/xe_vram.c
-@@ -5,6 +5,7 @@
- 
- #include <kunit/visibility.h>
- #include <linux/pci.h>
-+#include <linux/pci-p2pdma.h>
- 
- #include <drm/drm_managed.h>
- #include <drm/drm_print.h>
-@@ -320,6 +321,11 @@ int xe_vram_probe(struct xe_device *xe)
- 		return err;
- 	drm_info(&xe->drm, "VISIBLE VRAM: %pa, %pa\n", &lmem_bar.io_start, &lmem_bar.io_size);
- 
-+	/* VRAM is exported to other devices as ranges of the BAR */
-+	err = pcim_p2pdma_init(to_pci_dev(xe->drm.dev));
-+	if (err && err != -EOPNOTSUPP)
-+		return err;
-+
- 	remain_io_size = lmem_bar.io_size;
- 
- 	for_each_tile(tile, xe, id) {
-@@ -355,6 +361,21 @@ int xe_vram_probe(struct xe_device *xe)
- 	return devm_add_action_or_reset(xe->drm.dev, vram_fini, xe);
- }
- 
-+/**
-+ * xe_vram_p2pdma_provider - Get the p2pdma provider of the VRAM BAR
-+ * @xe: xe device
-+ *
-+ * Return: the provider, or NULL if the device has no VRAM BAR or the BAR
-+ * cannot be used for PCI peer-to-peer DMA
-+ */
-+struct p2pdma_provider *xe_vram_p2pdma_provider(struct xe_device *xe)
-+{
-+	if (!IS_DGFX(xe))
-+		return NULL;
-+
-+	return pcim_p2pdma_provider(to_pci_dev(xe->drm.dev), LMEM_BAR);
-+}
-+
- /**
-  * xe_vram_region_io_start - Get the IO start of a VRAM region
-  * @vram: the VRAM region
-diff --git a/drivers/gpu/drm/xe/xe_vram.h b/drivers/gpu/drm/xe/xe_vram.h
-index 38425d81f777..3abe6c6e50f9 100644
---- a/drivers/gpu/drm/xe/xe_vram.h
-+++ b/drivers/gpu/drm/xe/xe_vram.h
-@@ -8,12 +8,14 @@
- 
- #include <linux/types.h>
- 
-+struct p2pdma_provider;
- struct xe_device;
- struct xe_vram_region;
- struct ttm_resource;
- 
- struct xe_vram_region *xe_map_resource_to_region(struct ttm_resource *res);
- int xe_vram_probe(struct xe_device *xe);
-+struct p2pdma_provider *xe_vram_p2pdma_provider(struct xe_device *xe);
- 
- struct xe_vram_region *xe_vram_region_alloc(struct xe_device *xe, u8 id, u32 placement);
- 
+ - Alistair
 
--- 
-2.54.0
-
+> Now maybe we can't call this dma-buf, but I think dma-buf is a subset of this.
+> 
+> Dave.
