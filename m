@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796138818;
-	b=2GQTRCcIANukoQR0W3mSGlfKeRwvm5gujvNEmbIBvbYwKmlsoE2RFq6HO6j+kIssRzTH
-	 ctJ2B0qad8ogBHcDQH2heQO5zzTtcqJHBbB8xmQkeuYYlzu8d6Ry/V+w7Wr5UDJnVHAoQ
-	 jYxXlBVZ+Hc28QmDvcSAoTmmOWJN9vZXU2bLazKwljz2VAHU+2RCFGAcFeDGAf5DRV6hS
-	 ibq1X0GXYjq8N1eOyCcn4JhT2L0spoU411XE2AlUkVVzaiHyfrYcn1Dx/8YR2Gs9zZ8oy
-	 qk0N8DbcttgCZVGF053H2gJqNV9gGx21beHIHwn6c5BtdYy1oeGJPHnW6ggqaglxxtA==
+	t=1796138828;
+	b=DTuDlnw5/Phv0CQDbiF0GZy/FC6ze4jz70eBVaDpA6X2rHe1VqkEtgACW+5+iUvw2kFo
+	 dHHXFHtdOOfOW6N4MLF0W3zBCodTitsAAhsQ7At/ENIe6r0/4UR1siM2mDE4RAVXzyoa5
+	 XZny+AG8seLd81IioVojPsn3vorwV0MmI6zDYQSQhifgyAKtZVW241+Oe0+b7woZBFniA
+	 HRLSdkqnPMuTLAqUjxZvDa5xZYhUtE9mMnNDO1y4J4RGdsREpxvaEJyJXxGmCWanqwKFV
+	 L2c/n2AumJii4MWSqRhuLmwT5bR7N51Bj2yxsp13A+9qZLLWUPIsqgWUxb/4NYbd7/A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138818;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=elsHpj2YmTBoRkaANCCEeSB3WYVDYBTYuS7GPNedXCM=;
-	b=UZ71XUwWpR5eEzDGasa8j+YlEk05WzyFLrupynpzcwdf3BDdKT1/rnYvwaQkXKhDPgGs
-	 mWf+ZupaYsHOtshoGfAW4TmZBTtkBDeyeJ2i3lZ8PvY9Y88iILV3Xu5/r7HNZHNHM/T9F
-	 7PMkqpdfmvYNMYYabvxxrOSVCULxfKf9VTq/oCOvAuymjpAUQeoLXBSig1w21pfCcZgTD
-	 YFYVynFWxqTcVvpy0hzikt2KLF6IOQUylkSLZ71OeTNHOMhBDJM0RPRK/bZJIIvMBDaOn
-	 Jxacm+ySNMB5mzqbrjW+KCIOS3TrsZvBH3FQ9XdxHYW8L2nKZM8UiJ7r2bDAgTpdGZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138828;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=YjHoPPy2Ya1T0Jou1HzhOOXieyIz1Avqi8MB58HiOwQ=;
+	b=a21xSMxxma+02meX+yeOky/K5AGIEt/utixxXICk7JAKqoISoe1n+cszAb6EL8/XYKgI
+	 HLeJiR38FTscBWwAJ4/exlViac2s/jB8tLsa8dxfESB7Rux1sld80IeuoLoOuuff+oKph
+	 iP0h1BkuEX183HQR1ekJrYJQ2ALAp1sAG/Kibhef6UUGUZ3x5DOMA0iOMUemCb9ufEpqF
+	 0bc9J4qUS9ZyYossWzaNgXI7J7XOBV65udTDm1Lj7gbuCmwZvovuhdM/e1d0HtJRR/de4
+	 27Sy8w0Izpuwdc3T/AMXhJvuzWEe+KsOD3gH7jRgC82qHynk6GCci90qQ2F/jwkmOtA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PauG4q5p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DlGGWe26;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5BEF606A31A;
-	Tue,  1 Dec 2026 15:26:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B7A0606A329;
+	Tue,  1 Dec 2026 15:27:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PauG4q5p
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DlGGWe26
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796138818;
-	b=GAtFTC/QRAIAo+upZ4OKGjK9M5JMhC9XcVZVgyvS5a0gVzw9WafFjPW6MWy7tPuFYxHh
-	 mTjb65zOw2uEhKlduNb9l1zDO5xcj5jLpfOjG4RpDDphht7JQfFrfXJ/QYlm4BjEwzIGK
-	 VxKiFZCU+8Wc1M4xbJJGdUCBKHIKgNpG1gmXJOGDb64CY+RFDAQ4RBQ9vNBfQyRZ2Kagt
-	 n/HyKsNGd48iu9lL7AD5Pl1eNvGehKYZ2dx6PTydqVuJkCC5lCuXQbyTX5TN3oMDkhoEr
-	 v+Ty3w9+ryshaPW8UqQfBAjoZedNfyzjjxGPdeU4Syq3LgwYQ4o6HNTKKH1ZOgSbZjQ==
+	t=1796138828;
+	b=BpYTrNcf2lLNzE3eA8Qkj6/QKUfHf2AYSeLxBLcAY1QyudybXv8oJHsqGTtqqSbIG1Pf
+	 M+UMcXY+vxPRGrdFBUHbhqg8q/hmCEwdcrS1gbWp7OPQqfZunugP3uXgaRmVPCPa8IrPN
+	 r9J97hwjLOm+jxau83j+opFf9YU637T5FnDxAWWAoRL2isguWESoVeVx4HqDM6QkTtfHo
+	 azD+MuHdvR3qTLow7x+OP+gn/VrVMtYlI6T4FgqROnUm0WET9+7mv17ERXtecmK80KyHX
+	 e9zHmWTvY9h6aPU02IRzWWbhjcds/U2tBNOgT5nQO8viXcVZxLefo+v/goR7yxlE3bA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796138818;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=elsHpj2YmTBoRkaANCCEeSB3WYVDYBTYuS7GPNedXCM=;
-	b=3IVTocuI2hkBCdXhjEGxmiIq25miwvNpAUiChjqXBFx5/90V5q1n9I0CiLd+DcM4qU/7
-	 g5vXlIZ0ZQ4EwDunF5uenouqdeUYdOm+O4QT+hXtMon+bwHx0E8cZClnenpGRH1I+kWhT
-	 1mWW74QNlJrEM2p6S63avY3Bx4gxTdmrajGy0lPh9W7BlaPNj5vDeUFXvvLyqGDm1HbNR
-	 4Cz1cMGZKqKfSs32HF4UHrXvHnjKr9IxpLlj0Tq7Rndk2Q5dEPKKndDhF/ykkPAf21iO2
-	 lqWsxEfWvJt9j0KloZCWcSUH5PkR1njIQSbsc9YsxfE5lQQo/lnnQGvD5I5QPmNpLpA==
+	c=relaxed/relaxed; t=1796138828;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=YjHoPPy2Ya1T0Jou1HzhOOXieyIz1Avqi8MB58HiOwQ=;
+	b=wlP34KiRphZYapZgQpQTWCA8eMNbJusOGncz9fa6J7PKEHzIjuAMjKhnqxHPmFCVzEup
+	 JpDlZiqtwDuV0SDmZIERmHYs1OsyeuF0/6WMljtXFHDCLC67YCiGL16iWVD7mkuiNIcnT
+	 HjQiExW/SpHuib2j51BkdKNq0n79G988h57g2yEBj8meaRl6rMG5jcLyY9YfLUecxPp7Z
+	 zYIBlMwdc/IJ584uYEmlqE02TK77eWvn7aee4rE6zuwCjvdtDsJCop4TJt7gHjp9LhSGk
+	 3oR165sEAJ49Xrsdq5sX7Z/Z0JWtFU65tDC3WTOWt/EYjOKncf70rpME3mD3Y9o8U7Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C4BD91F00899;
-	Tue,  1 Dec 2026 15:26:57 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2D6451F00898;
+	Tue,  1 Dec 2026 15:26:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796138818;
-	bh=elsHpj2YmTBoRkaANCCEeSB3WYVDYBTYuS7GPNedXCM=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=PauG4q5p7B51KP/f3kt9UYYNCYf10NEc5ngpMN8BexOh7IPC7b/kFUb6e5GhncOYv
-	 kdlvdn2yW4vdoHEO+3F58PY8VYY5qviN1nM7/GBWg2DbvYbeOHwyRgbzs7KELm2HLq
-	 HeZHKnYvJWBSoDLg9szfAE6y3tXDX/vk1nDzAOrCX4z1jmM9OOvzSBAicNVNUACft3
-	 VcXw4+34Alyrhn3LXzO+ZVOk3w7D0k+QX2xkXYnMM3XEIoNSdOCjwBkVqz6ZskB9fi
-	 1W3urusYKMbDXyogtDCfuCvmfKd3dcDB+3CDCBlqeh/m48ciwhiYbbDz0Egu9GKzX2
-	 F/r3dkVcrsfRw==
+	s=k20260515; t=1796138827;
+	bh=YjHoPPy2Ya1T0Jou1HzhOOXieyIz1Avqi8MB58HiOwQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=DlGGWe261i9GGmk69nwprkyQsxE9C78ytWr+284TiPdcJK8ObHiuOFHrJHT4EZQDO
+	 1T8YKEUrPrVyYJXqVfWBwSiBswofoSA2ZMZBggsunka6XEI7TDMWfHZR1wGj16fdGE
+	 8PBZ34npMkPmF1CDjgqi45Fp5byEb+qD32ykz3ZDoJOpZ3/F44L0zLUZRJxT9EdJgv
+	 fQuj6Sqg+T2vnXTR6S63AVwZDpcuKXBMF0qjKsQgfFT4Vv0uMOexoW3eiBgk3bkdzY
+	 2PqetMMVt8c9PyDxcZpgUG998xBWYQXLQ8W3By4DJF9ZcLHxnN7goOcSSYjTFha2OF
+	 7WKixI8kVjMkw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1DF5D4EE5A;
+	by lkml.kernel.org (Postfix) with ESMTP id A74ED4EE5E;
 	Tue,  1 Dec 2026 15:26:57 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Subject: [PATCH 0/5] media: staging: cedrus: bound and check the bit reader
- setup
-Date: Tue, 01 Dec 2026 15:26:56 +0000
-Message-Id: <20261201-b4-cedrus-bitreader-v1-0-678ded51faf1@gmail.com>
+Date: Tue, 01 Dec 2026 15:26:58 +0000
+Subject: [PATCH 2/5] media: staging: cedrus: h264: reject a slice header
+ larger than the slice
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -85,11 +84,9 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMMQ7CMAxG4atUnrFEogharoIYkvgvmKEgu0VIV
- e9OgPEb3lvJYQqnU7eS4aWuj6kh7DqqtzxdwSrNFPfxEELsuSSuEFuci86GLDBOQ+5FxnIcEqi
- VT8Oo79/1fPnbl3JHnb8r2rYP828YsXcAAAA=
-X-Change-ID: 20261128-b4-cedrus-bitreader-49a8ddfb794e
+Message-Id: <20261201-b4-cedrus-bitreader-v1-2-678ded51faf1@gmail.com>
+References: <20261201-b4-cedrus-bitreader-v1-0-678ded51faf1@gmail.com>
+In-Reply-To: <20261201-b4-cedrus-bitreader-v1-0-678ded51faf1@gmail.com>
 To: Maxime Ripard <mripard@kernel.org>, 
  Paul Kocialkowski <paulk@sys-base.io>, 
  Mauro Carvalho Chehab <mchehab@kernel.org>, 
@@ -104,57 +101,47 @@ Cc: linux-media@vger.kernel.org, linux-staging@lists.linux.dev,
  Nicolas Dufresne <nicolas.dufresne@collabora.com>, stable@vger.kernel.org, 
  Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796138816; l=1855;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796138816; l=963;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=Esv4GGftyOz8FYPDqpYvx1D4chNrGvbZhiN7xyAHvTA=;
- b=rBAe3BQ+oAOLE7JsTCI38VZNFR/GKiDSJ1MKgrT0K+5HyGg2TG4GlNqriBBRb7fAmRIEPAKRH
- Qp0w847aOVRBr55KsgPY/CnWFV6T50c/HEovwLy2G6jYOQhiMhR9UEU
+ bh=T76nhLvJBZq9g8P1TbaUzzVZJrDUUzRLXIRhekpx50g=;
+ b=3NcuFgycv+B/5Myd5Aj4wAD2buoFk3OcaRD0+pE53iZiPXXztafZxyD8MtK5xXLH0NMhVmWgI
+ DGzeT0h5CfDBWB2tv/A/tAMarZQS4dgOMFnqhqgxHiPqw6qHqs602S1
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
  auth_id=1480
 X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
 Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Cedrus sets up each slice with its bit reader in device_run(), with
-req_queue_mutex held when called from the request queue ioctl:
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-- patch 1: the H.264 bit skip can wait forever, hanging every close();
-- patches 2-3: userspace bit offsets past the slice can lock up the SoC;
-- patches 4-5: H.265 and VP8 ignore bit reader timeouts. Patch 4 is
-  Dmitry Osipenko's 2022 v1 [1], rebased.
+header_bit_size comes from userspace and is not checked; skipping up to
+2^31 bits takes seconds. Fail the job when it is larger than the slice.
 
-Tested on an Orange Pi Zero 2 (H616), 7.3 based kernel, with the bit
-reader stalled by holding the VE's IOMMU masters in reset. Before: the
-H.264 skip spun until a VE reset, H.265 offsets past the slice locked
-up the board in 2 of 3 tries, VP8 decoded until the watchdog. After:
--EINVAL or one -ETIMEDOUT within 30 ms, no lockup in 9 tries, and 42
-conformance decodes run afterwards match the control. On this base:
-build only.
-
-Developed with Claude (Anthropic) as a coding assistant; I reviewed and
-tested it.
-
-[1] https://lore.kernel.org/all/20220914150105.209484-1-dmitry.osipenko@collabora.com/
-
+Fixes: 61ad123318c2 ("media: cedrus: Fix decoding for some H264 videos")
+Cc: stable@vger.kernel.org
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
-Arun Iyengar (5):
-      media: staging: cedrus: h264: bound the wait for the bit skip
-      media: staging: cedrus: h264: reject a slice header larger than the slice
-      media: staging: cedrus: h265: reject a slice data offset past the slice
-      media: staging: cedrus: h265: fail the job when the bit reader times out
-      media: staging: cedrus: vp8: fail the job on a bit reader timeout
+ drivers/staging/media/sunxi/cedrus/cedrus_h264.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
- drivers/staging/media/sunxi/cedrus/cedrus_h264.c |  31 +++--
- drivers/staging/media/sunxi/cedrus/cedrus_h265.c |  40 ++++--
- drivers/staging/media/sunxi/cedrus/cedrus_vp8.c  | 159 +++++++++++++----------
- 3 files changed, 143 insertions(+), 87 deletions(-)
----
-base-commit: 95c189b26efb07257888ccf9d873a5c366aafbc6
-change-id: 20261128-b4-cedrus-bitreader-49a8ddfb794e
+diff --git a/drivers/staging/media/sunxi/cedrus/cedrus_h264.c b/drivers/staging/media/sunxi/cedrus/cedrus_h264.c
+index c683f1261da7..5ff13fea9f55 100644
+--- a/drivers/staging/media/sunxi/cedrus/cedrus_h264.c
++++ b/drivers/staging/media/sunxi/cedrus/cedrus_h264.c
+@@ -384,6 +384,9 @@ static int cedrus_set_params(struct cedrus_ctx *ctx,
+ 	u32 reg;
+ 	int ret;
+ 
++	if (slice->header_bit_size > slice_bytes * 8)
++		return -EINVAL;
++
+ 	cedrus_write(dev, VE_H264_VLD_LEN, slice_bytes * 8);
+ 	cedrus_write(dev, VE_H264_VLD_OFFSET, 0);
+ 
 
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
+-- 
+2.55.0
 
 
