@@ -1,75 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134506;
-	b=YKQ720X7/BSWpUla2CQQCdE+aYAEcFBdnQRdhjHPojm/zrtjh9b+Kt6ioPuT1imH0l6B
-	 eXAPrEY7PicCS2Qy0Bm72aJzjTAosNh+jiA0UYCYVUgZ8MpmBrxTP1vg4q0zD9C5y8cMS
-	 V6UHlHotZ0UWa8ZHIgNytBPF0FdVlxtUFstHHyRdb5uSNvJgs4rMF99sOTtxM93UBcZCg
-	 9zB5/pjNJwU2IndRJiqZbFcXFuRsFSu6+1iP7Th+VPIi17ebBkuSIbQxRweTWsvkPtarD
-	 3/Qx0Vy8DVldHSP4IblO9toMop6m0USjuyjersQ97J2N1exak2i78MdZfSPLmye9QxA==
+	t=1796134745;
+	b=peK53pEOrfqBaM1Hjfcc9ODDPV0GXsw2fwqMq/D0ZEQvWVDC+6fZG2UZShAUTXFdFe2f
+	 DQQhxTT2R11kwpLuEwAwGoQx7H03DUIgA4ewrs3m/ru8neWgZVR/Ome9sNY5cifiYzAUc
+	 u4d8G9GApVJB4d2HblcKslUVfqShFNqLLeDowZqQ/qGzXNMBSn6V9unZqdsQpJMt6VViP
+	 Fk4vizVmhe2W09rIaNW9TG4qt8klt/poefe5O4jeB7Q9vMmM/iTbst1qERvLqenM3AwPR
+	 Z0kmcoiLvkZpclFqxYugy1/pJPu5ZZkwo3NbaR2+/qN6ylkGxTbCKdpH3DPIK9hpayA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134506;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=8klWWVVE/1i+T4p+tjF+lPMaprKtM6bJWESK1yLmXzU=;
-	b=gfEfuedFHQnI7xQK69yJFGRszJXz03fcRJCCDKLgTGdN98z7xvv5+56PZsqSxPD6nXCo
-	 pys7XWjiJhHi7njUpceIdmrHj+mebAAXb7LEBrNPJjy591lGQHgkQ6wLDp+IHyaFMMQIE
-	 AklkpYvpVOk8j96bPObBpJA6MKMbbSLqjwqW3AmmBArGtyx9YzPawMuVTnClTF8Z0zGur
-	 GzVt7Nqp9nGvdQR0L7bUqm7ca5wVyFr6Ak2vkphE7nMKX+Pss3fMIdX7z84sAjPE4nq+V
-	 4gn1Y5p+GdwXv877odF6Rwu+gMwFvkbx2fseSL62rzauEs+/fGQgdoPoGYpfRq1Mvrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134745;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
+	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-META:
+	 X-MBO-RS-ID;
+	bh=YcNydu4y5L4CuAKYzzJ1CYYqpnDWj1zDEhtVGf4Hm4Q=;
+	b=QXIPqn37nxMgMkIi+nPXulb89KnhOHp2P9bzW/jHBtFjYAGzOg+VqfU2sRo/UNQt5B+U
+	 deLfSK+i6lkapqx8Xd2PV88FYYdiym2UIUTm0q6GJWf8KFhrrT7G9RfldYZQ9EnAwxBKO
+	 7D+hCrsGCigWQcsHELMfQC+41jO4UAp40xYgXI/lYtRs+0eTxqviUE/SfQlrTJ2UiEp8/
+	 8OdBhfm8FacaEef4DUkI2xIWq2kBadoitvdA6SwmxzosO1NNvKXSrAjXy86xOiSw4fOsr
+	 kxjtU3NG34UXQQGaaNNy3gWY8GtrUjoaEwPgZ8Vce9ZcYWOa2AMJ00LG5zf+VBu4Fww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=lJ8hX2gT;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=L282wCmI;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05521606A325;
-	Tue,  1 Dec 2026 14:15:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05521606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 555DA606A32A;
+	Tue,  1 Dec 2026 14:19:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 555DA606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=lJ8hX2gT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796134503;
-	bh=7FBUdCqMfno3vjdjLZmDtl6AeRNdaFxQlESGVOtGDVQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=lJ8hX2gTQZZQS9nRy+SwNC8OSnNSDWPb4ChcSnAF73sVTflWoVFK2ISBNmIwg51OG
-	 p33TZccBrGIGkOAYTYVsT87/mhfUpx4y2uHidKpGvOQUn4ZamBAhDNVuhHyk46Zaxr
-	 /VMyxja2/FxBKPg7WmhuFov73NSCH97xI84C55vwUvPM5eukrwJT3WHEjoJ04DuXAK
-	 jfsJN2y1AfS6D5lyN2xt1unlpC2Kc8tApatg9KhF8g4GB4zHFTzLDXMXojKS8JjSY2
-	 t2OVgZlk2i3L5LndVzbIXOoAuGrXLCQfV3v6zauwEl5A0nEigw3315UjhVSw9rx5YN
-	 A+grzd5Z7Hi2Q==
-Received: from fedora1.home (unknown [100.64.0.11])
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=L282wCmI
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	(Authenticated sender: bbrezillon)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id F18FB17E004B;
-	Tue, 01 Dec 2026 15:15:02 +0100 (CET)
-Date: Tue, 1 Dec 2026 15:14:54 +0100
-From: Boris Brezillon <boris.brezillon@collabora.com>
-To: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
- Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
- Lukas Zapolskas <lukas.zapolskas@arm.com>, Chris Diamand
- <chris.diamand@arm.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Sumit Semwal
- <sumit.semwal@linaro.org>, Christian =?UTF-8?B?S8O2bmln?=
- <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, Xianzhong Li
- <xianzhong.li@nxp.com>
-Subject: Re: [PATCH] drm/panthor: Skip job dependencies when we can
-Message-ID: <20261201151454.2f7ce848@fedora1.home>
-In-Reply-To: <20261201-panhtor-dep-skip-v1-1-432f313dea0f@collabora.com>
-References: <20261201-panhtor-dep-skip-v1-1-432f313dea0f@collabora.com>
-Organization: Collabora
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jf30g45tvzKsk5;
+	Tue, 01 Dec 2026 15:18:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796134739; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YcNydu4y5L4CuAKYzzJ1CYYqpnDWj1zDEhtVGf4Hm4Q=;
+	b=L282wCmIi3dLX4vGCM2/nnryYgtQxES5zv6zEmiN8EGrtwrCUvOAT+11J57b2aWcUAnAuj
+	B7lr/54ikyClR/0n5mMP4HN9PveAmm3V6Aq7bAnoez1P/Az5ZYMlEsty0Whk+vYgygo4b1
+	GOhDGPhTNP9dy+g9Fg5seb8mhSCB9acJbmnsD4tubIuES79Y/wNW7feHrUVhfJyPQ0nbsk
+	JGLXhJgJbVHRsnvoVCUw1YDTj0eQFsNeNQ32+MX5GOnjHWilX91KUQQbxMCxYB9jOjKDTl
+	ouzuVkWKDNKG9GGhc1BT1Q3bQ1Km0rgWQli8KJQFPlPcNJI8s6zHlG19+eeO4g==
+Message-ID: <8707fa1a4a42139cf0e0e1d6b7d02ace68c824d8.camel@mailbox.org>
+Subject: Re: [PATCH v2 3/3] drm/amdgpu: Fix timestamp misordering
+From: Philipp Stanner <phasta@mailbox.org>
+Reply-To: phasta@kernel.org
+To: Christian =?ISO-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>, Philipp
+ Stanner <phasta@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>, Alex
+ Deucher	 <alexander.deucher@amd.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter	 <simona@ffwll.ch>, Matthew Brost <matthew.brost@intel.com>,
+ Danilo Krummrich	 <dakr@kernel.org>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>,  Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, Tvrtko Ursulin	
+ <tvrtko.ursulin@igalia.com>, Pierre-Eric Pelloux-Prayer	
+ <pierre-eric.pelloux-prayer@amd.com>, Shahyan Soltani
+ <shahyan.soltani@amd.com>,  Ruslan Vagner <rusya92266@gmail.com>, "Mario
+ Limonciello (AMD)" <superm1@kernel.org>, Gustavo Padovan	
+ <gustavo.padovan@collabora.com>, Chris Wilson <chris@chris-wilson.co.uk>
+Cc: linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org, 
+	stable@vger.kernel.org
+Date: Tue, 01 Dec 2026 15:18:54 +0100
+In-Reply-To: <64705913-aeb2-40e0-9ebd-5a22da974ce8@amd.com>
+References: <20261201091712.716354-2-phasta@kernel.org>
+	 <20261201091712.716354-5-phasta@kernel.org>
+	 <64705913-aeb2-40e0-9ebd-5a22da974ce8@amd.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -79,106 +88,38 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+X-MBO-RS-META: 11zbgd6dkzx6u1xdjxrt8sfcr1yc4pqc
+X-MBO-RS-ID: 07862edb557d390d8ec
 
-On Tue, 01 Dec 2026 14:58:53 +0100
-Boris Brezillon <boris.brezillon@collabora.com> wrote:
+On Tue, 2026-12-01 at 15:10 +0100, Christian K=C3=B6nig wrote:
+> On 12/1/26 10:17, Philipp Stanner wrote:
+> >=20
 
-> If a job is passed a dependency that's coming from the same queue the
-> job is targeting, we can get rid of the dependency because of the
-> implicit serialization provided by the queue. This will allow us to take
-> benefit of the pipelining provided by the ring buffer (no extra
-> MCU <-> CPU round-trip to have the job pushed to the ring buffer).
-> 
-> Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
-> Cc: Xianzhong Li <xianzhong.li@nxp.com>
-> ---
-> Some recent effort to improve job pipelining [1] showed that the
-> MCU <-> CPU round-trip that lets us signal job fences adds a
-> non-negligible overhead, and this problem seems to be easier and
-> more systematically fixed if it's addressed at the KMD side, so
-> here's a patch doing exactly that.
-> 
-> [1]https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46172
-> ---
->  drivers/gpu/drm/panthor/panthor_drv.c | 41 +++++++++++++++++++++++++++++++++++
->  1 file changed, 41 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
-> index dc8d0191aef4..cfffb9e2dec8 100644
-> --- a/drivers/gpu/drm/panthor/panthor_drv.c
-> +++ b/drivers/gpu/drm/panthor/panthor_drv.c
-> @@ -7,6 +7,8 @@
->  #include <asm/arch_timer.h>
->  #endif
->  
-> +#include <linux/dma-fence-array.h>
-> +#include <linux/dma-fence-chain.h>
->  #include <linux/list.h>
->  #include <linux/module.h>
->  #include <linux/of_platform.h>
-> @@ -591,6 +593,40 @@ panthor_submit_ctx_push_fences(struct panthor_submit_ctx *ctx)
->  	}
->  }
->  
-> +static bool can_skip_dep(const struct drm_sched_job *job, struct dma_fence *fence)
-> +{
-> +	if (!fence)
-> +		return true;
-> +
-> +	/* This fence comes from our queue, and the serialization happening at
-> +	 * the queue level makes it so we can skip the CPU wait.
-> +	 */
-> +	if (fence->context == job->entity->fence_context ||
-> +	    fence->context == job->entity->fence_context + 1)
-> +		return true;
-> +
-> +	if (dma_fence_is_chain(fence)) {
-> +		dma_fence_chain_for_each(fence, fence) {
-> +			if (!can_skip_dep(job, dma_fence_chain_contained(fence)))
-> +				return false;
+[=E2=80=A6]
 
-Oops, missing dma_fence_put() here (dma_fence_chain_for_each() owns a
-fence ref which needs to be released if we bail out early).
+> > =C2=A0
+> > =C2=A0	/* When the fence is not even scheduled it can't have spend time=
+ */
+> > =C2=A0	s_fence =3D to_drm_sched_fence(fence);
+> > -	if (!test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->scheduled.flags=
+))
+> > +	if (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->schedul=
+ed.flags))
+>=20
+> That one looks unnecessary to me because we don't really care about the t=
+imestamp value.
 
-> +		}
-> +
-> +		return true;
-> +	} else if (dma_fence_is_array(fence)) {
-> +		struct dma_fence *sub_fence;
-> +		u32 index;
-> +
-> +		dma_fence_array_for_each(sub_fence, index, fence) {
-> +			if (!can_skip_dep(job, sub_fence))
-> +				return false;
-> +		}
-> +
-> +		return true;
-> +	}
-> +
-> +	return false;
-> +}
-> +
->  /**
->   * panthor_submit_ctx_add_sync_deps_to_job() - Add sync wait operations as
->   * job dependencies.
-> @@ -637,6 +673,11 @@ panthor_submit_ctx_add_sync_deps_to_job(struct panthor_submit_ctx *ctx,
->  				return ret;
->  		}
->  
-> +		if (can_skip_dep(job, fence)) {
-> +			dma_fence_put(fence);
-> +			continue;
-> +		}
-> +
->  		ret = drm_sched_job_add_dependency(job, fence);
->  		if (ret)
->  			return ret;
-> 
-> ---
-> base-commit: 28f286b0dfa9610d4ee2447415e964e8bc603056
-> change-id: 20261201-panhtor-dep-skip-9c6a3e2f7cc7
-> 
-> Best regards,
+You do care, you read it at the end of the function. It's just that
+coincidentally another memory barrier is in between which should do the
+ordering.
 
+I suggest we do this formally correct here.
+Originally btw I wrote it like that because the entire code can be made
+more readable with two helper variables. So this code here could then
+use the new dma_fence_timestamp().
+
+But ultimately your choice, since it's your user whose bypassing the
+API here.
+
+
+P.
