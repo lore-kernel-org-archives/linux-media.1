@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128656;
-	b=s/md3ZR10iOyvy2mbgmGydpKyLpXerTc6M9wgsOZB9JRm3IPL2vizcfjF2rJGOgReyUE
-	 JURXMp/8N0dmfNl/dqIBHL8gQi5lmvyJ/ZJ5d/g1+TVz5O+TFLgwKblsTxYRe4JKJdtbj
-	 v/J66tY77Dqst2KXAkyNyCIvqiWYaSpeMoj2pg4opDpyQp0Nd1iIDSdfCRnHgHAWEkAM0
-	 /ePnX2qAnrgiWZt2w1WkwwrxdJprc5PWXZw+edJ4NvFxvR9W9i22fx4LePEXglkeN5dsU
-	 tNIoZosFpgHedEJC/CRflViMIZW0LolLKqjLasccsVA96qr9Mc+uettDNc4QTizJE4g==
+	t=1796128965;
+	b=tN32mUH+jiZmOgOQD9uUGDMBp2B0ig+ISaimyvr0X/zqPt11HfebiRUma0Nl+31XemEq
+	 aDv6vx+C/nsS99lIILUPY9j5ixniCgvaP1PFjUILsD0HKCvEA0sK4Ftl49yUxAgxXzjbS
+	 vO2VVBree7LbkF7RgjAyc2yFlxPiFcYlnmdgLoGJY6cHzWVFeAoWNMi8zJRkaWTNDe1lK
+	 uVnX0h62PDLGMrZhw7OuV/s0nf4zUpJUipn/P93nAYPrBKyfVhscpJkLk1pTAE5LaWgOJ
+	 5hwipExcE5h1prDCCKcrf+yF85rt2MGn4GpeBoA9eCOmjQ62JN9NXATDejEhcrKsxyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128656;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128965;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=owQhpduaVZp7G1YRzN+ge8Kzkf1uYNZp5Wf8ryHyYjY=;
-	b=HpE7QUw708cbg3J+aPe1cydqh1T51H2+NxN5tAA4B3cwsYlTQA2UEmITDDeS+cQ2qzDZ
-	 mg0El9BKm0zPPJhE7ZCOCdqnDB0oE8SKl+hveStP03EwAnxG70pnpaljMAGUVjappcnvP
-	 UqYxg0qGPq6w/iArHUed96rCmtp4YFfDVcjsbJge5eaEeBKBFwYwwanRzSoKFM5RfG8sq
-	 7gi+dcWsoH3DlbwVz18MhLCYosQ9/cPH/rtmOOhLSFf/I0qchQsyQXnH+I3mqqWrRA0E2
-	 8v1jUGHRmSTojqNFu0+3iUhRnt/HD2/SiMKBBc83WxOoAnY7I/2Te97UU4wUrY4ozNw==
+	bh=EEIkMj6J/Vcb6Z+Tn32Aw47uegQUVnbzG0qEiUUyEKs=;
+	b=Nw7RNvrmtereCsz4LWKwpg0CdiYPidmku5aK/Kj1xXCJSCl76N/BgyfXq2w/rRr1BowU
+	 0mnZfvuDBv6BgHAGwmclylReRxo6m8jdkYj12gPj9n8XqCGyo2ZUxdOP0gdT4hZPaxdij
+	 jEmYJyIXu1yYVcgVfwgwBlMvpl0YOlK9aO0mwldy74cXyA4KDY/aga7zzNVStw9M/8R9E
+	 aalvN28soYv6SDl1ypYwduDtmRo9JFEe5rA73V6RNQdlQERjL2wc1e47LXLZlGfy/tASF
+	 8FHUPGb4FZNQL9Hb9AxV0d0CfYB7nkp2VBPYz2A9RXvZ1lBjrJIapjQkdJSOr/Gm5Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AHX/PGYF";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bcgSw7+B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F0E8606A320;
-	Tue,  1 Dec 2026 12:37:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8EE2606A31A
+	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 12:42:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHX/PGYF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FE7F1F000C1;
-	Tue,  1 Dec 2026 12:37:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bcgSw7+B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95CCB1F00893;
+	Tue,  1 Dec 2026 12:42:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796128656;
-	bh=owQhpduaVZp7G1YRzN+ge8Kzkf1uYNZp5Wf8ryHyYjY=;
+	s=k20260515; t=1796128965;
+	bh=EEIkMj6J/Vcb6Z+Tn32Aw47uegQUVnbzG0qEiUUyEKs=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=AHX/PGYFtgS8GGSM11paNo5jNIn2hSjtCFRmD6lywvUOfPwuR8aBHknVBIBj01sFU
-	 PdN6ujpiyxoGXkb2tdEUNykKI7YThLa4ZtNccXlwfSsQw69gyZ0tSAFEuzp6gW+W0r
-	 iLpxi144VHEIMlvAhs7gvhZvc72cP8yxR+giU2xOwX42Vo2ZL6wKhDYAEMU4wqXklK
-	 7Ily+6IXN8IeEsIZBqi4h+pJAYkerkv22m4KDIGUu3JNnLFYh7rV2J5IHXP1Jw6HRG
-	 VITih3KlmIpI1pIizHSDdw0mrYOkG2PRfvPBXN1Tmhy8x0AQ2qPUHosak8zsC6S/bz
-	 6XqJgHXe8isoQ==
-Message-ID: <22c24d86-6909-432d-af8c-8fe7a5c10b60@kernel.org>
-Date: Tue, 1 Dec 2026 13:37:32 +0100
+	b=bcgSw7+BH5/Xjl7p/hx86HjaQ96AIaANb5WcKUypb6S9tM8USwXmDPUWv19rkofJH
+	 ZwNnZQnEtTsuwLtNbsKc9h3g95k6U0CC22LmORHYxhcPmhd8iYjTLiy1ArUTnghG+h
+	 fqrwWnpFwP0UTohSNKU7DH/F6ZgMmGNSaT26R0ZVQvR7ef0MDRU6ELwBXcBJbErHdG
+	 IpuQbI83ZJnsvBTuBOfYWD/mi1j2+9991P6rY8FxDFsob7PY4jWC7dzj3ZM71Aod3I
+	 /o/PeaL/3s9h/+zZEq4ln938zdAIdWD2+KtAbVi9P0hU0OTgpipkGNYHSLuvdrC9L9
+	 K0soWNWByzQRw==
+Message-ID: <e0f6627b-41ef-411b-b473-2b9eb21c0b9b@kernel.org>
+Date: Tue, 1 Dec 2026 13:42:42 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -52,76 +52,66 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: exynos4-is: fimc: Fix reading uninitialized plane
- sizes
-To: Lin Huiyi <xinghui79@qq.com>, s.nawrocki@samsung.com
-Cc: mchehab@kernel.org, krzk@kernel.org, peter.griffin@linaro.org,
- alim.akhtar@samsung.com, linux-media@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org
-References: <tencent_3AEB0A8D1E5C4AA6AE465EFAB4B504E4D606@qq.com>
+Subject: Re: [PATCH] media: stm32: dcmipp: pixelproc: Fix width limit for
+ downsize block
+To: Lin Huiyi <xinghui79@qq.com>, hugues.fruchet@foss.st.com,
+ alain.volmat@foss.st.com
+Cc: mchehab@kernel.org, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, linux-media@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org
+References: <tencent_DD0D5C43E6880672BA8E753F24E7EB37CD06@qq.com>
 From: Hans Verkuil <hverkuil+cisco@kernel.org>
 Content-Language: en-US, nl
-In-Reply-To: <tencent_3AEB0A8D1E5C4AA6AE465EFAB4B504E4D606@qq.com>
+In-Reply-To: <tencent_DD0D5C43E6880672BA8E753F24E7EB37CD06@qq.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 29/11/2026 17:54, Lin Huiyi wrote:
-> fimc_get_sensor_frame_desc() pre-fills the media bus frame descriptor
-> entries from plane_fmt[].sizeimage before invoking the sensor subdev
-> operation. The only call site that sets the frame description
-> (__video_try_or_set_format(), try=true) passes a properly initialized
-> array, but fimc_pipeline_validate() passes a plain uninitialized stack
-> array and only wants to query the sensor with get_frame_desc(). The
-> pre-fill thus reads uninitialized stack memory and passes it to the
-> sensor driver.
-> 
-> Only fill the descriptor entries when the caller is going to set the
-> frame description.
-> 
-> Signed-off-by: Lin Huiyi <xinghui79@qq.com>
-> ---
->  .../media/platform/samsung/exynos4-is/fimc-capture.c   | 10 ++++++++--
->  1 file changed, 8 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/media/platform/samsung/exynos4-is/fimc-capture.c b/drivers/media/platform/samsung/exynos4-is/fimc-capture.c
-> index 8d7e7b1905..ecfff86f9c 100644
-> --- a/drivers/media/platform/samsung/exynos4-is/fimc-capture.c
-> +++ b/drivers/media/platform/samsung/exynos4-is/fimc-capture.c
-> @@ -858,8 +858,14 @@ static int fimc_get_sensor_frame_desc(struct v4l2_subdev *sensor,
->  	int i, ret;
->  	int pad;
->  
-> -	for (i = 0; i < num_planes; i++)
-> -		fd.entry[i].length = plane_fmt[i].sizeimage;
-> +	/*
-> +	 * Pre-fill the frame descriptor with the caller provided plane
-> +	 * sizes. Callers which only query the sensor pass an uninitialized
-> +	 * array here, so only do this when setting the frame description.
-> +	 */
-> +	if (try)
-> +		for (i = 0; i < num_planes; i++)
-> +			fd.entry[i].length = plane_fmt[i].sizeimage;
->  
->  	pad = sensor->entity.num_pads - 1;
->  	if (try)
+Alain,
 
-I'm not sure this code is right, and it may have been wrong in the first place.
-
-It calls set_frame_desc if try == true, but when called from fimc_cap_s_fmt_mplane()
-the 'try' argument is false, and in that case fimc_get_sensor_frame_desc actually
-calls get_frame_desc. That doesn't feel right.
-
-I wonder if anyone from Samsung has a board to test with, since I think the current
-code is just wrong. Not helped by poor naming.
-
-I think that:
-
-1) Make a fimc_set_sensor_frame_desc function that calls set_frame_desc, and the
-   existing fimc_get_sensor_frame_desc just calls get_frame_desc. Both functions
-   can drop the 'bool try'. For the 'set' variant initialize fd.entry[i].length
-   as per your current patch.
-2) Call the correct function elsewhere in the code.
+Can you review this? It sounds plausible, but someone with the datasheet should
+verify this.
 
 Regards,
 
 	Hans
+
+On 29/11/2026 18:42, Lin Huiyi wrote:
+> The pixelproc subdev advertises a maximum width of
+> DCMIPP_FRAME_MAX_WIDTH (4096), but the downsize block target size
+> register DCMIPP_PxDSSZR stores the width in a 12-bit field
+> (GENMASK(11,0)) which can hold at most 4095. Composing a full
+> 4096-pixel wide stream therefore writes 4096 into the register,
+> setting bit 12 outside of the HSIZE field and leaving the field
+> itself at 0.
+> 
+> Clamp the pixelproc width to the largest value the field can
+> represent (4095).
+> 
+> Fixes: 239cf9e5fda1 ("media: stm32: dcmipp: pixelproc: addition of dcmipp-pixelproc subdev")
+> Signed-off-by: Lin Huiyi <xinghui79@qq.com>
+> ---
+>  .../platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c     | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c
+> index 7d8e5f0863..779c898793 100644
+> --- a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c
+> +++ b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c
+> @@ -455,8 +455,14 @@ dcmipp_pixelproc_adjust_fmt(struct dcmipp_pixelproc_device *pixelproc,
+>  	if (!vpix)
+>  		fmt->code = PIXELPROC_MEDIA_BUS_FMT_DEFAULT;
+>  
+> +	/*
+> +	 * The downsize target size register DCMIPP_PxDSSZR stores the
+> +	 * output width in a 12-bit field which can not hold
+> +	 * DCMIPP_FRAME_MAX_WIDTH, clamp the width to the largest value
+> +	 * the field can represent.
+> +	 */
+>  	fmt->width = clamp_t(u32, fmt->width, DCMIPP_FRAME_MIN_WIDTH,
+> -			     DCMIPP_FRAME_MAX_WIDTH);
+> +			     DCMIPP_PxDSSZR_HSIZE_MASK);
+>  	fmt->height = clamp_t(u32, fmt->height, DCMIPP_FRAME_MIN_HEIGHT,
+>  			      DCMIPP_FRAME_MAX_HEIGHT);
+>  
+
