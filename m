@@ -1,67 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796102495;
-	b=2vpJuZR7HfN+QgMaotCyIl16iE7QoBu+cq83JnWXgGuDD5S77aI73BzMrXyu9K1iQd6V
-	 bVfl91SjNj3LN5CVcgpT9s93b9Md/pgVyUJwVnJMgTcUDnDoqn579Oz2fkChkrD38Bsdg
-	 0tQgdmDrmMMdjwDoE1M6lbMaB+oXTeE8U0iMwCPc/Hp0FkKJosGNOkyvBIpblSytK1k0O
-	 x8tOe063bwnBffch8LH6ePiBi3b2z0s6zU/XoPUtQ/Sg6eLD1nMAtJ4tavRO72/dar9J9
-	 fSfF60rPxdpEItu7k5q7I01rIW2/m9W/fy/mybDRkXgcFWIJk/4xoNossy/vv0mZWpw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796102495;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=KuXpbX1gt2t4XwUVhLhMQZa7zbA1erUSkEYikkpkYt0=;
-	b=s74Bl8WRn7YlZQ8SsZm5Ty1mTYNi/G0IImkjjuMwu6Z78FGhxHBVIjbPc6i+O6HSjaJZ
-	 H2g+JCWj1m4hii+ZkU2e2nVKUAHexW2DWNLeehDGHWV+77uDVA+93ElAS+bVEOcri9Qsq
-	 Vd8QzoEQ0oeRf+gUI1RAKw1Cm6zEDgHA2i36MLLP1+B1UBjhXiVCiecvM5SHY9KQsahDn
-	 LW2mtHKmtiZsz/WomCduIQ0sbEQhmYAG44C0hCQZqwowVC0yNLbyEH/j80nzAcOKarZOB
-	 G6TC/hNHAgOL1ZQFewzzr1t8sVEckOjDK0gTfBcdtBlWWyqMbabwqpMEDHXcCAq9HXw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=rY0vp9rw;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796102835;
+	b=hKjfVoWG43xSjTgCmsJUdGNdNRfx8ipMeRsOE6aXadcXaBQ1jW5tFn2GVgQ3BRK4XbmX
+	 d7w0zGX5HxKhH3t+LdInMuXA90twpXPhX8NGHC4FyCEpfa18agXCkJ5MTncztKNifebu0
+	 Gb66F46qUCPjz48ypeSJogqh1bLZn/4gOG7Q6KSbImtCliCVr/AJA33xK0kdbbNbkkZgj
+	 NaBYW1bPrda9ov8gLHKvTPKKC8Ol9FHuyeOcsAovGPfeIt2BqKTD5GBeMfmNo7ecsBpaa
+	 L0WFs8k4cA3VtFaNz1n7i8pgiAHbclquC4RxWXxruiWRe21PyjPTA5aBwlOwRdgcsyA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796102835;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:CC:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=PS85VQ/unqLR4yXVyeh79wPSB2suGq2PbOpEEjpL12w=;
+	b=1q+KIeWQE49ZmMtVYxycpoSr7t0pd6EXcq/KUngbYFMOeWLwdSsIKgosabuxp2yhslCg
+	 +ri3MfgfalaaVOOzKKoJrkyhICGgv+hiSvxz0y5uxCHD555qDLpQeknbOywdlC6ljNkyg
+	 SJFWwEeghXzg/qBxxlCAguZ3oScHRY0eoLjk7GN84QIL8s7n/+JrxxU7roujDVknZgI4Q
+	 vmAeZm7hDLCnih9TMs0fMslo1tPQ2hXW06pX32iOmf3VFLYviYni5cSgyfHBjOKl5lzae
+	 MMnwODPxvXGSAXPo3ZGMil9rM58Sr73bd2rghDRKoHay7WLZKn+AhaqR/1y/CoYVY7Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ti.com;
+	spf=pass smtp.mailfrom=ti.com;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=GrxxXOQP;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=HmY+pzyA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
+Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72B20606A31A;
-	Tue,  1 Dec 2026 05:21:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72B20606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64FE9606A31A
+	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 05:27:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64FE9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=rY0vp9rw
-Received: from killaraus.ideasonboard.com (fp7965754b.ap.nuro.jp [121.101.117.75])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id A9B53D0;
-	Tue,  1 Dec 2026 06:18:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796102334;
-	bh=r72mkCUnpWxCqWUUqMp6OYdqREnaLPtBKhop6ktLc0M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=rY0vp9rwayZe5E+MKAXWCHzUKtebKLjTDMmebxJ68+S9m50n0QZ8yKxQAhb4abhXr
-	 MzXjHVYsAvpQfH6IjBKQYiRjNOyg8v4rjgPy5ULQ9VeXLPakg2pOX+zG8hSsexnhZW
-	 Qo0cE0RwyBdFhWEpJnGr9pCCAxmc8mbZgnByargk=
-Date: Tue, 1 Dec 2026 14:21:27 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Jai Luthra <jai.luthra@ideasonboard.com>
-Cc: Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Alexander Shiyan <eagle.alexander923@gmail.com>,
-	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v7 11/18] media: sony-starvis2: Add support for IMX662
-Message-ID: <20261201052127.GS24781@killaraus.ideasonboard.com>
-References: <20261029-media-starvis2-v7-0-b33a1332fdfc@raspberrypi.com>
- <20261029-media-starvis2-v7-11-b33a1332fdfc@raspberrypi.com>
- <20261130040811.GF4286@killaraus.ideasonboard.com>
- <CAPY8ntC+qNamsweAGYt5kuzCik3f571htdo8=BF9nQ9A+2AWmg@mail.gmail.com>
- <179605595333.15503.5537212855160862455@freya>
+	dkim=pass (2048-bit key, unprotected) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=GrxxXOQP;
+	dkim=pass (1024-bit key, unprotected) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=HmY+pzyA
+Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
+	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B12KOsi2877031;
+	Mon, 30 Nov 2026 23:26:58 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=PS85VQ/unqLR4yXVyeh79wPSB2suGq2PbOpEEjpL1
+	2w=; b=GrxxXOQPTxthTGK1PnWbasXQ0pZ8Kvl+XweWrKF6bj7ez25oFYCnp76+o
+	F4XTBPPDGWXOVoiXo4oT6Jx/kg+Q/+hlgXDOz7zYD699uf1t9GiskB6pdxg7Kmaz
+	Rh7tFdmed3qdpnPSxe5FclA+BiQQk8xCj+xvbIuY5dexqvXrNvfCRlGyjP4WBjOX
+	INZbHkxseKGVEXGyRtr17MreSow8l2IqO1NWTYg6JYMkF4C3f42CNhpafZltFqTU
+	pM+FQdoIaCJvS11xldlr9Pascj6S5/3yO8udzbt5Ebg7gOsOkwoyZ/ThONOOR4Y+
+	F3gCp2BB9aAVpKAtE0J2uAI/6H3yQ==
+Received: from sn4pr0501cu005.outbound.protection.outlook.com (mail-southcentralusazon11011040.outbound.protection.outlook.com [40.93.194.40])
+	by m0384305.ppops.net (PPS) with ESMTPS id 4j9dpk3bpg-2
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 23:26:58 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ksH9li7lAToTQGPIbTF7Gam0YPmvGhAshDII1HCqZ0XbqfNMr8WqDM+XDExIUqfAnEHR8pHpr2YfmlRihhL2TrOM6x6q5mrpSTyTjOZmC/tjmmXHChjxkyAei9v2KBe8UUsYrob+FJ3N4CAlGwc7iuie3iBInRYbrjU5WBvpm2B+hEJIJ/ESFzvWGBH8Fw8j5DTrh9p2s+0AP+TGtS19MJDySMq6DMWnG/1d6B/HAIw66NGFTfcgBxSXF7F8KA4WZOdXUumDvRDvYvQxy5ek9iG+58tr1Uvqw0qPPGqoMrrNwQJjqP+4LjgfWEmSl/T4wZ06OTzHxJbQFAT012K+Hg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=PS85VQ/unqLR4yXVyeh79wPSB2suGq2PbOpEEjpL12w=;
+ b=NjdUJ7iIRaPgQzQ1XIHGXF1vD84/7dV8ru1VXqRMygDgrLJF6i882Op/sWTVXiAmTpkZgn4E/tjhdcGwimKBottj9kvtc4KEy1UiWV/ECvCsOaFxgexzXBNVvCMNodpEkgN6i80EqVs/AreRZBQZla1hdRuISmsKIl2Y8ikCTnP/lEYE1I3eJfcyp+DjBjQ4TXABvVvv5Z7kt6RUvJqNLGzGj4BJiH3ahzxF++cqgzdKJce4B3GvYz6jvKqIGrkJjP/a9ZqfsWlVJGLvSUMQG6EydixEMVIC97Erp43IE9IvLf4VrAe2RKEcjlpZlvCFfPlNvmGMHr6ZBGRbKLRPRw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 198.47.21.194) smtp.rcpttodomain=lists.infradead.org smtp.mailfrom=ti.com;
+ dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=PS85VQ/unqLR4yXVyeh79wPSB2suGq2PbOpEEjpL12w=;
+ b=HmY+pzyAUCICVKIsdu9uqpYtDy3N8DHawrXPq7E5fihj8C7Cn/koNC+oSIsyAAK7IpA1tVbxqnaWiQSHwGKkPJjOuRQCXJzCp3I+7J5AzisDRytpSfm2QrGRWoQ+ym9IBeM/fRCMcvkOv4Vi3IOLrRcBYJW1tAaFeZIcVdwBvOM=
+Received: from DS7P220CA0006.NAMP220.PROD.OUTLOOK.COM (2603:10b6:8:1ca::10) by
+ SJ0PR10MB4813.namprd10.prod.outlook.com (2603:10b6:a03:2d2::7) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.12; Tue, 1 Dec 2026 05:26:54 +0000
+Received: from CY8PEPF0000005A.namprd21.prod.outlook.com
+ (2603:10b6:8:1ca:cafe::8d) by DS7P220CA0006.outlook.office365.com
+ (2603:10b6:8:1ca::10) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
+ Dec 2026 05:26:54 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
+ 198.47.21.194 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
+Received: from flwvzet200.ext.ti.com (198.47.21.194) by
+ CY8PEPF0000005A.mail.protection.outlook.com (10.167.247.23) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.0 via Frontend Transport; Tue, 1 Dec 2026 05:26:52 +0000
+Received: from DFLE200.ent.ti.com (10.64.6.58) by flwvzet200.ext.ti.com
+ (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
+ 2026 23:26:09 -0600
+Received: from DFLE215.ent.ti.com (10.64.6.73) by DFLE200.ent.ti.com
+ (10.64.6.58) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
+ 2026 23:26:09 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE215.ent.ti.com
+ (10.64.6.73) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
+ Transport; Mon, 30 Nov 2026 23:26:09 -0600
+Received: from [10.24.68.238] (uhda0492258.dhcp.ti.com [10.24.68.238])
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B15Q5Q72700152;
+	Mon, 30 Nov 2026 23:26:06 -0600
+Message-ID: <265be1d1-317c-4831-b5c5-d59ffdd5630f@ti.com>
+Date: Tue, 1 Dec 2026 10:56:04 +0530
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -71,270 +133,132 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <179605595333.15503.5537212855160862455@freya>
+User-Agent: Mozilla Thunderbird
+CC: <mchehab@kernel.org>, <jai.luthra@linux.dev>,
+        <detlev.casanova@collabora.com>, <hverkuil+cisco@kernel.org>,
+        <sakari.ailus@linux.intel.com>, <richard.leitner@linux.dev>,
+        <jackson.lee@chipsnmedia.com>, <linux-media@vger.kernel.org>,
+        <linux-arm-kernel@lists.infradead.org>, <devarsht@ti.com>,
+        <vigneshr@ti.com>, <srk@ti.com>, <s-vadapalli@ti.com>
+Subject: Re: [PATCH 1/3] media: v4l2: Add V4L2_EVENT_BUF_PROGRESS to report
+ progress of capture
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+References: <20261129132825.4031308-1-s-vadapalli@ti.com>
+ <20261129132825.4031308-2-s-vadapalli@ti.com>
+ <a531bccd7b36304f150d3c25cfc6f4fa74f2ccd9.camel@collabora.com>
+Content-Language: en-US
+From: Siddharth Vadapalli <s-vadapalli@ti.com>
+In-Reply-To: <a531bccd7b36304f150d3c25cfc6f4fa74f2ccd9.camel@collabora.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY8PEPF0000005A:EE_|SJ0PR10MB4813:EE_
+X-MS-Office365-Filtering-Correlation-Id: c79d8bbe-96d7-47fa-626b-08df4f6bb52b
+X-LD-Processed: e5b49634-450b-4709-8abb-1e2b19b982b7,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+ BCL:0;ARA:13230040|7416014|82310400026|376014|36860700016|1800799024|23010399003|4143699003|261009223027099003|22082099003|18002099003|56012099006|261026121527099003|261102130727099003|261021123027099003|10067099003|261028144727099003|261021121427099003|261022075727099003|261102123227099003|261021135927099003|261026140227099003|261022113327099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+ ItmJXsYz8ocuXmUBiRT9iEfwIRm24f4GlDgoDlYQmtvAq7pv8w6+wz1GrGGgrgdCC5lQ0VUVoOdl/ItvLNliShJ3xt1bN0Grfx2deTETvUGF4Vbpsf2tXJzan17k9vnum8tvR9i0Y2tgNPShfFOBa3ItUq+bbAyya1qiN1EgJzxpFj0N1wLoY4qpD99MQVcGlUkDDuhoNgrg4UnyNfiuGyu/uiWy4oLgBSVL5fwItooQ6JcgPQ19loKdrEi3NScOnPc63dJxK7XMgjDXs+LFrNNSxxxXX8wqp9iWfs8aqOF8vCdqnEdn/wBYKP7ZqTWufnnB9qy99qrwD+uu4VZJTisWCI8pThuwItR616xGhncT01d0m4hk0dwyaxREXjoGT5t4nOa0SWzPYOax3L/yqCDVEAqXFmUmJpKyt3KZLUntXfa5LHwOF13z/9Qkkb8V0G+mJIUVVDZl/vFs7sJ5XYLGl5WsqdVSND5VxWbpcOINxMy0sIVvCS9Wode+4inqHcMpa97dLBJivUeyGyGcVLHH45K+kMNHeYfaiqEEb8DbMrdB9aHIcHLase24E6/EMprT597VRP2wOAm6zntRAHk1DLrCOxvD/NmRokZCu3ZLhMRUWnqaDW8Pgp3FrDAQvDphn1fVeZByi8098rlCUj10wMWUBzm4WaDNFWYMmdrB9yZdBwvnDASXd2FUdXm6AyawqE/aBV0wbp0SDxuUcw==
+X-Forefront-Antispam-Report:
+ CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(7416014)(82310400026)(376014)(36860700016)(1800799024)(23010399003)(4143699003)(261009223027099003)(22082099003)(18002099003)(56012099006)(261026121527099003)(261102130727099003)(261021123027099003)(10067099003)(261028144727099003)(261021121427099003)(261022075727099003)(261102123227099003)(261021135927099003)(261026140227099003)(261022113327099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+ I9iby3kwUUl4z4jVeR3qugk2/a81vD5PaFjyCjKjB4PFMLK2U3GRwHE9RzJ3pXETCNotRnFyIUA9kSq9UU+k7bB66LCS0RdKrLfEBDIw93opsfG0IwKO6JLVhBaqZSFN/gqr/k2AJmLt7KJZ/XrOv5bcvRuLI8hn0VTIE5+k4TAHg1lP4WcYpa/NQFxtFv58W7APYX9UwF8rysf7b8RahkapbEd7Dnlb2qrEClUYY/13WhN5iP0h71WpiwcpY7/aZjVwSxGNCMzGdB4Nr2Whlf/h1LCriZGJqxKX8fVtoQiJe9i0hIt3qNTpGUWPMu/VejbXIZ5GaqWW9l4/fVZb533eIDA+IIwzC7X8KHNQI9QRS5bmvAR8E9CrsrWwfhbspjcMFsEfbfKUjNCyl2XK/7wPvg2S6JowfgJMorYxg8iD04HyQxjARMqxCodcPjjz
+X-Exchange-RoutingPolicyChecked:
+	GiSGMgNDqeFBQxciwIDf9HdYDdJq00djtXmCBIW6XgmdMLPYy9Uneg1qr8vDdVziigQAIU1/3m2c6uY12TkoNtrQty5kyFoSGiBs2NVIfM7kCeyuE2nVtLVRzFBKG62incbKZKKWVlBfDm3IWkQOofe6a1BRcT1sxUltm0DZPB2CosRURCIDfRWtsEfqmQtxerUPfLNZ6hTpGcuJIPiGOc8t4cHq5NJvh/d50wxa+dk49CIQNrllM1OeBPpYAbQoUn3eqdGrJ4qg4WiQGpeCofUVouJn3gIpADiAayLQkNvMrCj2wWIwRCHafJrwePB0tic9wKDMJSjrMNrzSKnjMQ==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 05:26:52.8575
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: c79d8bbe-96d7-47fa-626b-08df4f6bb52b
+X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource: CY8PEPF0000005A.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR10MB4813
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyMSBTYWx0ZWRfX8zJfFQqiFsVF
+ UTjYpsgPumKSxjBrgQHUNEQ/UHu9w2BPJUtNwbmTek/chEiSc2gUE/63JRaLTcCHVFmiFK7BZJm
+ yDgjFiq7eSSnvB3gws7J7hg35+lxyNU=
+X-Proofpoint-GUID: IpDk2DTuhq_h0gQBetdyhe6R06kiltvj
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyMSBTYWx0ZWRfXzyApyZRcOpqS
+ q03LHjrZLVxiA3GqDDUieLXR9qE0zfqZhI4RkzidDnWNn9RJ8bomPcmmdxQ24vYTPWipN96LVrO
+ cbhqJ9+1Y9n/RvuAzd3QgYNCDvNDfOr8rjBGuVXIlKx7K+hnpIuhXF9lmN9z/+zgHUwtid7XndE
+ 61TbxcCyOlVkdgyh09iB7fpmVuOKVH6uvzEEekzm49dVbC37IjcfzC2hwWZxNomy5q2Nw0yhzBg
+ 772/cQmbPJobazdD7+iJRAIf4VYLhB9lrL10hEPRzbuZ6DgXFYy2lNcyq6Cwq2ObflgI2YOEP3H
+ ELb1yWAhyCGj1zeowU8+ZUM2TANREe0a6FuyPXHu9DcqRzHzyv5TRVoHQYeTJlioQiqLtzF5Saw
+ hOzAWHc9V4tp9F2u9AabAEM0VBpvtENU+ExyW5nBKYXuyRkvMxBSFV69vvtXTA/TLw+53fG/3tC
+ EvNARlRBMKpapW4Tdiw==
+X-Authority-Analysis: v=2.4 cv=BbpNQbt2 c=1 sm=1 tr=0 ts=6b0e5aa2 cx=c_pps
+ a=lexSm1xfraBw67q2grWtcw==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
+ a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
+ a=taLDd7a_hP9WKsMzeGRc:22 a=J3kiY860ZjfUTAL5We0A:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: IpDk2DTuhq_h0gQBetdyhe6R06kiltvj
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 spamscore=0 suspectscore=0 phishscore=0 priorityscore=1501
+ bulkscore=0 lowpriorityscore=0 clxscore=1015 adultscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010021
 
-On Mon, Nov 30, 2026 at 09:55:53PM +0530, Jai Luthra wrote:
-> Quoting Dave Stevenson (2026-11-30 21:13:12)
-> > On Mon, 30 Nov 2026 at 04:08, Laurent Pinchart wrote:
-> > > On Thu, Oct 29, 2026 at 02:18:32PM +0000, Dave Stevenson wrote:
-> > > > IMX662 is a 1080p Starvis 2 sensor that follows the same programming
-> > > > pattern as IMX678, so add it to the newly parameterised common
-> > > > driver.
-> > > >
-> > > > Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
-> > > > ---
-> > > >  drivers/media/i2c/sony-starvis2.c | 155 ++++++++++++++++++++++++++++++++++++++
-> > > >  1 file changed, 155 insertions(+)
-> > > >
-> > > > diff --git a/drivers/media/i2c/sony-starvis2.c b/drivers/media/i2c/sony-starvis2.c
-> > > > index 27357cc293be..2db9ac28308a 100644
-> > > > --- a/drivers/media/i2c/sony-starvis2.c
-> > > > +++ b/drivers/media/i2c/sony-starvis2.c
-> > > > @@ -8,6 +8,8 @@
-> > > >   * Currently supported are:
-> > > >   * IMX678: Diagonal 8.86 mm (Type 1/1.8) CMOS image sensor with 8.40 M effective
-> > > >   *         pixels.
-> > > > + * IMX662: Diagonal 6.45mm (Type 1/2.8) CMOS image sensor with 2.12 M effective
-> > > > + *         pixels.
-> > >
-> > > Let's sort entries alphabetically, here and everywhere below.
-> > >
-> > > >   *
-> > > >   * Copyright (C) 2026 Ideas On Board Oy.
-> > > >   * Copyright (C) 2026 Raspberry Pi
-> > > > @@ -663,6 +665,136 @@ static const struct starvis2_variant imx678_variant_def = {
-> > > >       .hmax_min_pixel_array = 550,
-> > > >  };
-> > > >
-> > > > +static const struct cci_reg_sequence imx662_common_regs[] = {
-> > > > +     { CCI_REG8(0x3444), 0xac },
-> > > > +     { CCI_REG8(0x3492), 0x08 },
-> > > > +     { CCI_REG8(0x3b00), 0x39 },
-> > > > +     { CCI_REG8(0x3b23), 0x2d },
-> > > > +     { CCI_REG8(0x3b45), 0x04 },
-> > > > +     { CCI_REG8(0x3c0a), 0x1f },
-> > > > +     { CCI_REG8(0x3c0b), 0x1e },
-> > > > +     { CCI_REG8(0x3c38), 0x21 },
-> > > > +     { CCI_REG8(0x3c44), 0x00 },
-> > > > +     { CCI_REG8(0x3cb6), 0xd8 },
-> > > > +     { CCI_REG8(0x3cc4), 0xda },
-> > > > +     { CCI_REG8(0x3e24), 0x79 },
-> > > > +     { CCI_REG8(0x3e2c), 0x15 },
-> > > > +     { CCI_REG8(0x3edc), 0x2d },
-> > > > +     { CCI_REG8(0x4498), 0x05 },
-> > > > +     { CCI_REG8(0x449c), 0x19 },
-> > > > +     { CCI_REG8(0x449d), 0x00 },
-> > > > +     { CCI_REG8(0x449e), 0x32 },
-> > > > +     { CCI_REG8(0x449f), 0x01 },
-> > > > +     { CCI_REG8(0x44a0), 0x92 },
-> > > > +     { CCI_REG8(0x44a2), 0x91 },
-> > > > +     { CCI_REG8(0x44a4), 0x8c },
-> > > > +     { CCI_REG8(0x44a6), 0x87 },
-> > > > +     { CCI_REG8(0x44a8), 0x82 },
-> > > > +     { CCI_REG8(0x44aa), 0x78 },
-> > > > +     { CCI_REG8(0x44ac), 0x6e },
-> > > > +     { CCI_REG8(0x44ae), 0x69 },
-> > > > +     { CCI_REG8(0x44b0), 0x92 },
-> > > > +     { CCI_REG8(0x44b2), 0x91 },
-> > > > +     { CCI_REG8(0x44b4), 0x8c },
-> > > > +     { CCI_REG8(0x44b6), 0x87 },
-> > > > +     { CCI_REG8(0x44b8), 0x82 },
-> > > > +     { CCI_REG8(0x44ba), 0x78 },
-> > > > +     { CCI_REG8(0x44bc), 0x6e },
-> > > > +     { CCI_REG8(0x44be), 0x69 },
-> > > > +     { CCI_REG8(0x44c0), 0x7f },
-> > > > +     { CCI_REG8(0x44c1), 0x01 },
-> > > > +     { CCI_REG8(0x44c2), 0x7f },
-> > > > +     { CCI_REG8(0x44c3), 0x01 },
-> > > > +     { CCI_REG8(0x44c4), 0x7a },
-> > > > +     { CCI_REG8(0x44c5), 0x01 },
-> > > > +     { CCI_REG8(0x44c6), 0x7a },
-> > > > +     { CCI_REG8(0x44c7), 0x01 },
-> > > > +     { CCI_REG8(0x44c8), 0x70 },
-> > > > +     { CCI_REG8(0x44c9), 0x01 },
-> > > > +     { CCI_REG8(0x44ca), 0x6b },
-> > > > +     { CCI_REG8(0x44cb), 0x01 },
-> > > > +     { CCI_REG8(0x44cc), 0x6b },
-> > > > +     { CCI_REG8(0x44cd), 0x01 },
-> > > > +     { CCI_REG8(0x44ce), 0x5c },
-> > > > +     { CCI_REG8(0x44cf), 0x01 },
-> > > > +     { CCI_REG8(0x44d0), 0x7f },
-> > > > +     { CCI_REG8(0x44d1), 0x01 },
-> > > > +     { CCI_REG8(0x44d2), 0x7f },
-> > > > +     { CCI_REG8(0x44d3), 0x01 },
-> > > > +     { CCI_REG8(0x44d4), 0x7a },
-> > > > +     { CCI_REG8(0x44d5), 0x01 },
-> > > > +     { CCI_REG8(0x44d6), 0x7a },
-> > > > +     { CCI_REG8(0x44d7), 0x01 },
-> > > > +     { CCI_REG8(0x44d8), 0x70 },
-> > > > +     { CCI_REG8(0x44d9), 0x01 },
-> > > > +     { CCI_REG8(0x44da), 0x6b },
-> > > > +     { CCI_REG8(0x44db), 0x01 },
-> > > > +     { CCI_REG8(0x44dc), 0x6b },
-> > > > +     { CCI_REG8(0x44dd), 0x01 },
-> > > > +     { CCI_REG8(0x44de), 0x5c },
-> > > > +     { CCI_REG8(0x44df), 0x01 },
-> > > > +     { CCI_REG8(0x4534), 0x1c },
-> > > > +     { CCI_REG8(0x4535), 0x03 },
-> > > > +     { CCI_REG8(0x4538), 0x1c },
-> > > > +     { CCI_REG8(0x4539), 0x1c },
-> > > > +     { CCI_REG8(0x453a), 0x1c },
-> > > > +     { CCI_REG8(0x453b), 0x1c },
-> > > > +     { CCI_REG8(0x453c), 0x1c },
-> > > > +     { CCI_REG8(0x453d), 0x1c },
-> > > > +     { CCI_REG8(0x453e), 0x1c },
-> > > > +     { CCI_REG8(0x453f), 0x1c },
-> > > > +     { CCI_REG8(0x4540), 0x1c },
-> > > > +     { CCI_REG8(0x4541), 0x03 },
-> > > > +     { CCI_REG8(0x4542), 0x03 },
-> > > > +     { CCI_REG8(0x4543), 0x03 },
-> > > > +     { CCI_REG8(0x4544), 0x03 },
-> > > > +     { CCI_REG8(0x4545), 0x03 },
-> > > > +     { CCI_REG8(0x4546), 0x03 },
-> > > > +     { CCI_REG8(0x4547), 0x03 },
-> > > > +     { CCI_REG8(0x4548), 0x03 },
-> > > > +     { CCI_REG8(0x4549), 0x03 },
-> > > > +     { STARVIS2_REG_WDMODE, 0x00 },
-> > > > +     { STARVIS2_REG_MDBIT, 0x01 },
-> > > > +     { STARVIS2_REG_XXS_DRV, 0x00 },
-> > > > +};
-> > > > +
-> > > > +static const u16 imx662_min_hmax_2lane[] = {
-> > > > +     [STARVIS2_LINK_FREQ_297MHZ] = 1980,
-> > > > +     [STARVIS2_LINK_FREQ_360MHZ] = 1980,
-> > > > +     [STARVIS2_LINK_FREQ_445MHZ] = 1188,
-> > > > +     [STARVIS2_LINK_FREQ_594MHZ] = 990,
-> > > > +     [STARVIS2_LINK_FREQ_720MHZ] = 990,
-> > > > +     [STARVIS2_LINK_FREQ_891MHZ] = 990,
-> > > > +     [STARVIS2_LINK_FREQ_1039MHZ] = 990,
-> > > > +     [STARVIS2_LINK_FREQ_1188MHZ] = 990,
-> > > > +};
-> > > > +
-> > > > +static const struct starvis2_variant imx662_variant_def = {
-> > >
-> > > There are no variants other than this one, so you can call it
-> > > imx662_variant (or starvis2_variant_imx662). Same for all other models.
-> > >
-> > > > +     .name = "imx662",
-> > > > +     .id_reg = CCI_REG16_LE(0x4d1c),
-> > > > +     .id_mask = 0x3ff,
-> > > > +     .id_value = 0x296,
-> > > > +     .native_area = {
-> > > > +             .top = 0,
-> > > > +             .left = 0,
-> > > > +             .width = 1937,
-> > > > +             .height = 1101,
-> > > > +     },
-> > > > +     .active_area = {
-> > > > +             .top = 0,
-> > > > +             .left = 0,
-> > > > +             .width = 1936,
-> > > > +             .height = 1096,
-> > > > +     },
-> > > > +     .pixel_rate = 222750000,
-> > > > +     .pix_per_clk = 3,
-> > >
-> > > 3 is a fairly strange value. Where does it come from ?
-> > 
-> > See your request to reinstate the comment
-> > -/*
-> > - * The internal readout clock runs at 74.25 MHz. In one cycle the AD reads 8
-> > - * pixels, thus giving us a rate of 74.25 * 8 = 594 MPix/s
-> > - */
-> > It's the number of pixels per 74.25MHz clock that the sensor reads out.
-> > IMX678 reads out 8. IMX662 reads out 3. HMAX is programmed in units of
-> > 74.25MHz clock.
-> > 
-> > Same on IMX908 where it reads 16 pixels per 74.25MHz clock cycle.
+On 11/30/26 8:51 PM, Nicolas Dufresne wrote:
+> Hi,
 > 
-> I think for both IMX908 and Starvis 2 sensors, this multiplication factor
-> can be mapped quite cleanly to the `num_of_vt_lanes` defined in the CCS
-> specification (I know these sensors are no where close to that model, but
-> still)
+> Le dimanche 29 novembre 2026 à 18:58 +0530, Siddharth Vadapalli a écrit :
+>> +	The buffer remains owned by the driver until it is dequeued, and the
+>> +	driver does not perform any cache maintenance on the part of the
+>> +	buffer that was reported. An application that reads that part before
+>> +	the buffer is dequeued must make sure that its mapping is coherent
+>> +	with DMA, which is not the case for memory allocated with
+>> +	``V4L2_MEMORY_FLAG_NON_COHERENT``. For buffers with memory type
+>> +	``V4L2_MEMORY_DMABUF``, cache management is the responsibility of
+>> +	the exporter of the buffer.
 > 
-> "line_length_pck shall be based on vt_pix_clk_freq_mhz * num_of_vt_lanes."
 > 
-> Which does make me think 3 is a bit odd (in both senses of the word), and a
-> value of 4 might make more sense. We'll need input from Sony to be sure.
+> I think outside of write-combine, which you likely use, this is completely
+> unusable. Its not possible to do device cache management properly without the
+> context the driver has.
 
-4 with a pixel rate of 297 MHz would not have looked odd to me. I don't
-know if it's correct though, but if 3 is enough to avoid negative
-hblank, then 4 should be fine too, and seems more logical.
+The limitation has been documented to warn users. While I agree that 
+'write-combine' (pgprot_writecombine / pgprot_dmacoherent mapping on ARM64) 
+is one scenario where this is usable, there is another scenario as well 
+where it is usable => Hardware-Managed Coherence.
 
-> > (More likely there's a PLL multiplying by that factor rather than it
-> > actually actioning multiple pixels per clock cycle, but that's
-> > semantics)
-> 
-> But yes, for now I think 3 is fine. Practical implication of getting this
-> wrong is reporting negative values for the HBLANK. IIRC you mentioned
-> testing the sensor with various link frequencies and lanes to find the
-> value of 3, so it should be alright.
-> 
-> > > > +     .common_regs = imx662_common_regs,
-> > > > +     .num_common_regs = ARRAY_SIZE(imx662_common_regs),
-> > > > +     .vmax_default = 1136,
-> > > > +     .hmax_min_link_freq = imx662_min_hmax_2lane,
-> > > > +     .hmax_min_pixel_array = 990,
-> > > > +};
-> > > > +
-> > > >  struct starvis2_model_info {
-> > > >       enum starvis2_type type;
-> > > >       const u32 *codes;
-> > > > @@ -693,6 +825,26 @@ static const struct starvis2_model_info imx678_autodetect_info = {
-> > > >       .auto_detect_mono = &imx678_aamr_info,
-> > > >  };
-> > > >
-> > > > +static const struct starvis2_model_info imx662_aaqr_info = {
-> > > > +     .type = STARVIS2_COLOR,
-> > > > +     .codes = codes_bayer,
-> > > > +     .num_codes = ARRAY_SIZE(codes_bayer),
-> > > > +     .variant = &imx662_variant_def,
-> > > > +};
-> > > > +
-> > > > +static const struct starvis2_model_info imx662_aamr_info = {
-> > > > +     .type = STARVIS2_MONOCHROME,
-> > > > +     .codes = codes_monochrome,
-> > > > +     .num_codes = ARRAY_SIZE(codes_monochrome),
-> > > > +     .variant = &imx662_variant_def,
-> > > > +};
-> > >
-> > > Given that the media bus codes are the same across all variants, it
-> > > could be nice not to store them in starvis2_model_info structure.
-> > 
-> > Agreed, and I've just made the same comment on 4/12.
-> > It was keeping the code in the same style as the original imx678,
-> > although it was largely redundant there too.
-> > 
-> > > > +
-> > > > +static const struct starvis2_model_info imx662_autodetect_info = {
-> > > > +     .variant = &imx662_variant_def,
-> > > > +     .auto_detect_colour = &imx662_aaqr_info,
-> > > > +     .auto_detect_mono = &imx662_aamr_info,
-> > > > +};
-> > > > +
-> > > >  static const char * const starvis2_supply_name[] = {
-> > > >       "avdd",  /* Analog (3.3V) supply */
-> > > >       "dvdd",  /* Digital Core (1.1V) supply */
-> > > > @@ -1528,9 +1680,12 @@ static const struct dev_pm_ops starvis2_pm_ops = {
-> > > >  };
-> > > >
-> > > >  static const struct of_device_id starvis2_of_match[] = {
-> > > > +     { .compatible = "sony,imx662-aamr", .data = &imx662_aamr_info },
-> > > > +     { .compatible = "sony,imx662-aaqr", .data = &imx662_aaqr_info },
-> > > >       { .compatible = "sony,imx678-aamr", .data = &imx678_aamr_info },
-> > > >       { .compatible = "sony,imx678-aaqr", .data = &imx678_aaqr_info },
-> > > >       /* for non-conforming DTs that rely on runtime check */
-> > > > +     { .compatible = "sony,imx662", .data = &imx662_autodetect_info },
-> > >
-> > > See my comment in 04/18.
-> > >
-> > > >       { .compatible = "sony,imx678", .data = &imx678_autodetect_info },
-> > > >       { /* sentinel */ }
-> > > >  };
+    On the J784S4 SoC from TI, the MSMC (Multicore Shared Memory 
+Controller) guarantees Coherence between DMA transactions and the ARM 
+Cortex-A Cores running Linux. So a partial frame transfer to RAM (System 
+Memory) by DMA will also be kept in-sync with the Cortex-A Cores' view of 
+memory without the need for explicit cache-management.
 
--- 
+> 
+> May I propose for the event to deliver a dma fence. Then the driver that do use
+
+I believe that a DMA Fence defeats the purpose here given that the 
+objective is to reduce the latency. Adding DMA Fence for sub-frames will 
+add a latency overhead and at that point we don't get a real benefit with 
+sub-frames anymore.
+
+> device caches can spawn a worker that will signal the fence when the memory is
+> actually ready. On top of which, you can deliver the fence once the transfer is
+> proven to have started, rather then when its complet. Sub-frame, unless you only
+> care about really slow devices, introduce very tight timing which only dma
+> fences will really cover.
+On platforms where sub-frames work without DMA Fences (Hardware-Managed 
+Coherence or ARM64 pgprot_dmacoherent mapping), I assume that the latency 
+advantage is noticeable (as documented in the cover-letter). The usage of 
+DMA Fences will cover other platforms as well, but that would defeat the 
+purpose of sub-frames due to higher latency. Hence, a limited support for 
+sub-frames looks better despite not being supported on all platforms.
+
+Kindly let me know what you think regarding this and please correct me in 
+case I have misunderstood your proposition for the usage of DMA Fences. I 
+look forward to your feedback.
+
 Regards,
-
-Laurent Pinchart
+Siddharth.
