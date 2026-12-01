@@ -1,69 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141927;
-	b=xRLp7utKROzZfVNRP9kpNSE67ZAK2BxKo92iOFcMLXb8iE6oPBKLB+9lSUiQ00yEIVXT
-	 07dki/JtEcB3tSWZRprqb6UDEcygLRkjTikh3XEgF3QP+f0Lm4W3SnG58yIUXt1kPLC9j
-	 RfprKmy6rGGlm0J/308RW2qCqTbVW+NTj2i3OF3IxjEsDnTxYhgB8cmMbV2Spc2x6YtuQ
-	 FkRTa8UinHirukcz8/fVCOSpkiq50rSuhI5nLZaSumZSIEb9RN5MgUOM8v4PkHBS80ZWb
-	 MnkuwCavBxlwrZ8LDOJ63yxpk3KWxrEkiaOC5K2meilGAHMl9EHbqpvJOVGBtc0joPQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141927;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=PTc1PSm8uSFGf843oaA98uvnA5THBsOyVGT7kf2yb5E=;
-	b=F1xePITloSg3qaZ17iV5YfZRsTOp3d9DcPeXQ3BgnvTPIZWYDJ8BoYShHSNsFDJNucNv
-	 /kuOD/JBduK7sckCd0xPY8fp2wasuetUGbimw3KSkD1VHGyS3eCXBqNRBd/8Ih68J1+09
-	 f1CWyBb9bGUPvBKC0UnKRAROtV1zfobNEtXqjcIswDu24S9IPaGytVQFRe40ZViwVRtNK
-	 0tb4coQseYFXmpyXZZM9kEHqIoQhIw1TvPxr5bj1OyGfK1IbQoBEcYfWEJdbawPvAP9lO
-	 D+MvpESU1UW3Xvf/0KwEA1Nww8nZGX68SK3RriE6Wb+TRKjwj4zX1ADv8ie64h6H+FA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SBaEYG+b;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796141983;
+	b=LPUtdsB4/9NZIkwVuxdR/9OzRk/F4+gjtGqKftZbaO4yplit/d9RigLyFtAziSX15G0J
+	 +l7fiFJet77USHfYdiAxK3H8qGR4Coa+TQ5yX0ku06wfQIYouYjfiWlCewNe77KD94o4n
+	 O97EIMEJD71A1FWLxjNbo/1tgnT6Lk54gwVSPJZR3Nt7wuu4ynVnZJLHIvmEodonpo416
+	 2avkksqiWz5hagW1n/X6hikqrJztvMcsuIrNJ2WzNvl0j0uXv1HycA8ASfF+V9k/cLj7L
+	 k66IyvlQYM0CmcE9wmM73SSoAunJfqRK2J3+uL66iI7+q8Qd9dYfgbFSW3i2gvPxAew==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141983;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=aF67dzuq0D6bB95bmWwoIyzn5YIhy9gE4zuP/CVOXnQ=;
+	b=ZTF3hwYMHNRgI1pKGbkZEJb3hbnY0XB1G5sJ5roKil80+P+fFfjfj2ydPO8jNMEHyYui
+	 a2qBBobmB5lTcFIT8z53OglKL8trMQ5h/sLvvqrHqaWy1EykKRLqf6QHcnS6YP4pUDm0j
+	 5ZhYqYjlhPmGBMm9McOEb67rkjfXSXkwBHvFkdO6QGYA6l2knmfk2q/cly3RseGozUSe9
+	 n8+L/Ec/E/xNsg5nq4kLxvkHE9mK3m+DRM9SvWctBZ3obcoNfWp85MkNaooTnluWDmDt5
+	 6WYh1e2y7FBFLSeHLvBjqa1IeQXbutZzMtx7cHxLzminuf9vJSJzOeaQYlGztbiRpxQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Sv3iQv7G;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F171E606A32F
-	for <linux-media@vger.kernel.org>; Tue,  1 Dec 2026 16:18:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F171E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF87D60A2604;
+	Tue,  1 Dec 2026 16:19:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF87D60A2604
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SBaEYG+b
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796141927; x=1827677927;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=PTc1PSm8uSFGf843oaA98uvnA5THBsOyVGT7kf2yb5E=;
-  b=SBaEYG+bXbIANyF66aRTXONKwd2ehbH8pIyMWo6fAL/Ij40lcK5OoKHP
-   LL1neNOsqSGNPWDCl9KE+6ONoP6EYVf/l2Q+nLqT8WUkXQ557eiT+it26
-   Bexce46ZjP/83GfW7MnP+I8Ar9YwmFmX90YhofndixcywEY5BIP9E/naG
-   XrZwCehE7bgw/fDM/8/Suxgzj+REn/rt8A1Hj9sqQEQShjIGYCOJwqkn3
-   FqOr+U2Ocn4IDg726XKFSgqe2YnRPLaprENm6LXXAOcckeBEOq5OoB4mx
-   fHOSLDGsVgnMjMZ7tP2Og3i5oJjteVlrOMRATDdGjWFFz/CnOsItKtc/s
-   A==;
-X-CSE-ConnectionGUID: MgiMYD61Sim/eiuorHlogw==
-X-CSE-MsgGUID: xM3cuOPGTNGrR53zYsjdSQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4993017"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4993017"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 08:18:46 -0800
-X-CSE-ConnectionGUID: B9uKl429SQiSsbgh781l/g==
-X-CSE-MsgGUID: fFLKpv8AToiTdtoC6e9n0w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="15011171"
-Received: from jjgreens-desk24.amr.corp.intel.com (HELO [10.125.111.28]) ([10.125.111.28])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 08:18:44 -0800
-Message-ID: <c6c28dd9-4312-4b2c-9809-29c537418df5@intel.com>
-Date: Tue, 1 Dec 2026 08:18:42 -0800
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Sv3iQv7G
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id B6E05200883;
+	Tue, 01 Dec 2026 17:19:35 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796141975;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=aF67dzuq0D6bB95bmWwoIyzn5YIhy9gE4zuP/CVOXnQ=;
+	b=Sv3iQv7G36kXlYTsg212gUvLPazis2hxoct+FlDdR2pVdFZcfea1xYLHUlHJoz7G85UxBP
+	BU2EovcD4+aqQoDRNPzFLae4lNctR/UEunGEPq5e5bXy6/j6oyTHhdcZzUYUCvtd8C/1+8
+	yzwU4YixdMGSJVZtgCYfsW8SuJ6E5NDsKpqJ/5kwmJrS5pI087K32T35ERkLkBQUKAIEzm
+	yUwpYB5u0H8f9ilz78SXV8N78U/jHLeFQNe0a+cqB2QJWNZBWmsAZ4tW+ZficdfQGyCvWA
+	P5MgNMlx3Q+HINDPRB0aVfOIVe8LuImotK4HEObd1V4CdvJc1NrbEKz6bOO3vw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796141975;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=aF67dzuq0D6bB95bmWwoIyzn5YIhy9gE4zuP/CVOXnQ=;
+	b=MfEKB2SF683v0nAtPyH3UcKtrDspP5RE8B6AituvPHfbCYBVg+tn9ywqWESsUWlcrXQ6mu
+	O7fjrim27jGAhoqbm52o5vL24w85uPnXCkuD4i2yvBcJz7m7WUq8I+d4Y57J6sp0I7lUTe
+	0lViCmdtuFmjr2jbP3C7Y0+QMXvrsOW0BQwlihIztPw20uqnkCK3mcD0vI+GCIGwBAqe5o
+	wtwV6n2fotZtIN2XTszL0Hk3hJezB7UR5gm9jKavp+wo9arV19WTwAFbi2ueeQYN1sfuhh
+	kQwF5UiHlbiik3UZzwKR5dWYZf3ai05xfuLBBuMoUcU+t6HjqP5r0vg37/J1wA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796141975; a=rsa-sha256;
+	cv=none;
+	b=Gn4lsJNK11VzkxN0fuDy4PuJfAui4OBdyXDygksvHJ8YsEFK+yRYz7Ph0RhNwZq7ccrM0k
+	hppCiGMcP3F8vNsG5UfxI0272e0bFjDJCm4fIu95jM1T5mm9ilkSe5TFkydJK9PYhypeSM
+	ZeEZBcAwK48mx0D9bs/q+9LI5R5HgpHtmq2/k4iSB8FycGLSNya145G2keR4McD3Ojb9/u
+	MB3k2m9ro5v7Ka7c8Vfukvzr0xcSHVkee242pqLHXaxZf5T5yMss7Q7qNFRaUwm1vUsecK
+	d7+hsGwZd28srXS48egzKdjxoxZsmM0Ah1gg3Yv9U9kiLkkoWhkmCJs5WQcouw==
+Message-ID: <aea40f53bb443db310b37e28231a15c20419edab.camel@pengutronix.de>
+Subject: Re: [PATCH] media: v4l2-jpeg: do not rewind the stream after
+ Huffman tables
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: aiyengar1990@gmail.com, Mauro Carvalho Chehab <mchehab@kernel.org>, Hans
+ Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 17:19:35 +0100
+In-Reply-To: <20261201-v4l2-jpeg-dht-rewind-v1-1-edf8b91a5c0f@gmail.com>
+References: <20261201-v4l2-jpeg-dht-rewind-v1-1-edf8b91a5c0f@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -73,107 +93,57 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 02/13] mm: Zero memory during shared memory
- transitions
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
- linux-coco@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>,
- Catalin Marinas <catalin.marinas@arm.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Thomas Gleixner
- <tglx@kernel.org>, Will Deacon <will@kernel.org>,
- Russell King <linux@armlinux.org.uk>,
- Benjamin Gaignard <benjamin.gaignard@collabora.com>,
- Brian Starkey <Brian.Starkey@arm.com>, John Stultz <jstultz@google.com>,
- Mark Rutland <mark.rutland@arm.com>, Radu Rendec <radu@rendec.net>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
- Christophe Leroy <chleroy@kernel.org>, Ritesh Harjani
- <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H . Peter Anvin" <hpa@zytor.com>,
- Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe
- <rick.p.edgecombe@intel.com>, "K . Y . Srinivasan" <kys@microsoft.com>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Vitaly Kuznetsov <vkuznets@redhat.com>,
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
- patches@lists.linux.dev
-References: <20261116091137.94252-1-aneesh.kumar@kernel.org>
- <20261116091137.94252-3-aneesh.kumar@kernel.org>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20261116091137.94252-3-aneesh.kumar@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 11/16/26 01:11, Aneesh Kumar K.V (Arm) wrote:
->  	if (cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT)) {
-> -		r = set_memory_decrypted((unsigned long) hvclock_mem,
-> +		r = set_memory_decrypted((unsigned long)hvclock_mem,
->  					 1UL << order);
+On Di, 2026-12-01 at 15:29 +0000, Arun Iyengar via B4 Relay wrote:
+> From: Arun Iyengar <aiyengar1990@gmail.com>
+>=20
+> After the table loop len is normally 0, so jpeg_skip(stream, len - 2)
+> moves the stream back two bytes and the next marker search rescans the
+> end of the last table.
+>
+>  Return 0, as the quantization table parser does.
 
-NAK on this specific patch.
+I think the DQT parser is wrong. If there is remaining len, it should
+skip over it.
 
-Good idea, but this needs to be broken out to do fewer things at once.
-The vga changes, for instance, are not explained anywhere.
+> Fixes: 50733b5b9102 ("media: add v4l2 JPEG helpers")
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+> ---
+> Host test, parser built in userspace: a DHT ending in FF C4 gives -EINVAL
+> before and 0 after; a normal header parses the same.
+
+I expect you can trigger the same -EINVAL by adding a DHT segment
+header to the end of a DQT right now.
+
+> arm64 allmodconfig W=3D1 build is clean. Not run on coda hardware.
+>=20
+> Developed with Claude (Anthropic) as a coding assistant, which wrote the
+> code and this message. I reviewed it.
+> ---
+>  drivers/media/v4l2-core/v4l2-jpeg.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/media/v4l2-core/v4l2-jpeg.c b/drivers/media/v4l2-cor=
+e/v4l2-jpeg.c
+> index 36a0f1a1b0d9..8b80f4b5311b 100644
+> --- a/drivers/media/v4l2-core/v4l2-jpeg.c
+> +++ b/drivers/media/v4l2-core/v4l2-jpeg.c
+> @@ -525,7 +525,7 @@ static int jpeg_parse_huffman_tables(struct jpeg_stre=
+am *stream,
+>  		}
+>  	}
+> =20
+> -	return jpeg_skip(stream, len - 2);
+> +	return 0;
+
+The error here is that this tries to subtract the two bytes for the
+segment length value again. Those were already subtracted at the start
+of the for loop. Wouldn't
+
+	return jpeg_skip(stream, len);
+
+be correct?
+
+
+regards
+Philipp
