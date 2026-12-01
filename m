@@ -1,65 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796137576;
-	b=cMfTgtCO/afj8rCHWvLJjp235oEv6tPgUdFINAWpRaWUb9YRsLbkhTh1rKRN+RAFQnwc
-	 lXEhESeg3gGbAWqalb6dE9oqnEA/LmoNRAx0AoVItIxDb5FIiFLSJ3wTgOXWJ8idDxQDJ
-	 r5SCSaS26muG+dWj/lAAfuHO86+cb8+TiUMA/ffn7j/0doHIHn72JNaAMQ081DDFfVqJZ
-	 jHCsFWMbktllUSMI/a8I3yqiD3SJ2edTOaqc+7SHOgtrThRxTUAyqJe3IX0HrTVFFfY/Y
-	 G6z0DgWdp8p+mPFCnzOenoxzawLqCOOI8gYiMcCYaFYRzeTaPWzy/TZH8o4mmoPNRIQ==
+	t=1796137780;
+	b=r7gUQjiWNAn7C6Dc5DrhUSImfj010wkDjikW2vp28bs5/O8oP7aYiHwhqJHVa6jFoLCV
+	 47o8ulmXJXas6CVgOIzgwq2NUL1eoZOWqidTUCR+p2YwtbVyr009T8w3jCjG2C8bZSDz0
+	 bB4qvbovqvS2FaHfPXkGeIjHz5zLLPqmVomqyDqhf3MNTe9h/J3qDdRwSuGfqvd51ojLL
+	 0lpBRIanjRL2VSNV16ECFyxzXXl0Q2Bpy2HjJsjUg0HNl+vAGve3UbDWvpy3Em8Xon/OJ
+	 8p6oqveKqwWk+LYyH6RZCHMyn+A19RkScRt6rAJJiphaScspbLymccKc2iUFcipceVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137576;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=PBLSIkN8T+j/hgms0KT/TA93kwO7Hmq3BCo8/+HkbM8=;
-	b=sLspSn6X2NNa4D44gTtiee7Wkvod9aRlkMxFMHEOHF/6/tfSy5dSVNKVCdNF1W4xnkFn
-	 X24OLwYKCYXM2g0yQb/9wlGIqxmbV9e27ZKC4EV039yM2P65eaKcRhi8hf8CAsCit0RIr
-	 ChKGa443jmhW9zyeOHDYRLUHu8dr9Nu8PhTWo7yDghtKiRO1NO2bOayQDWEolJU0LwSNr
-	 5INARfQeTA1sEIEiWqEOvA/FNo0X+AAdIpApHKh/e3EitZ6n6qz3nD86DfbC3rc9532ca
-	 fDQPh53x2adcCTa6rXwHZvxPAIX+Khj3SY+O5By94lSL9c7VHybpjc12GKX99PgGOBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137780;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=vQCGqad8Afr3wop6/vjSBgZwMzEPvD3MQbKY4Sb8Ej8=;
+	b=uxXyygc7kstciIsOGroIiRFp8poh+ANVWJUwgxNToovBKe72ZyLKfNHYMiQvEBpDxiQd
+	 qfgsYSNFkV9fvevPWnqkW3qPLylcFA6ZvXqUtRhjN17r03iCRSEmAULTvmXMBK7RIqsW1
+	 XsKDYVMt6CC+RCObympQ+KRs9tsvGka2NOuFNpfRmmh6ABZCatMf2PpA+SPj5/q3We1zV
+	 dyAk5jIBZFj2nvxPqjwL6OyWaZ062ydO+u9eL7Z8xo1+aGGEpIkahzmfabQ3og0Srfzn9
+	 5aY8HTEUazvLsKej3cwHM2kwdikRKSlc5S55PK41BW1qql7GHCR6OEYOqb9J+YrRW4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=I1EEjJLa;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=IiCF0Zm9;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44B71606A32D;
-	Tue,  1 Dec 2026 15:06:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44B71606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AADB606A31A;
+	Tue,  1 Dec 2026 15:09:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AADB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=I1EEjJLa
-Received: from killaraus.ideasonboard.com (p773008-ipoe.ipoe.ocn.ne.jp [153.242.130.7])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id C39E59A4;
-	Tue,  1 Dec 2026 16:03:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796137416;
-	bh=HUw7gWIYAtM7nSoKD/MLUrrQMMP+8J9+ptov+BrjpWk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=I1EEjJLatr8TEALRcGXZ0TpnQ3ng35+42Sqw9v9LeUZpjuU3SRvGoAdlIWM7w2awD
-	 Xm6EfpEHNmybPIxeb5tB2twC80SVh6cBWLJqj20hEt26a2Y1Fylql0mAF3bb73fhf4
-	 BlEC1xT/MBGcj7v7/pmT5oFPAZCvCKPC3ZJd6q9Q=
-Date: Wed, 2 Dec 2026 00:06:10 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	linux-media@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Conor Dooley <conor.dooley@microchip.com>
-Subject: Re: [PATCH v5 00/11] media: imx8-isi: Add i.MX952 ISI support
-Message-ID: <20261201150610.GA356542@killaraus.ideasonboard.com>
-References: <20261116-isi_imx952-v5-0-46de1d24efd4@oss.nxp.com>
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=IiCF0Zm9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796137778;
+	bh=DRQvBUlA6y+H2/HdJDC5HgrGQ/hfVAJzM+89rJ79U/s=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=IiCF0Zm9TOV+DKNZ4L+2zrs6J+fj04ASr9eoiTk+JXkax5wkBG5TOYo8eVtzsb1Jj
+	 845ox8abMY3pwWzuLkmcqY9COo5lJAPydpI6LdWpkTvEhSIq9KJgaoNbL7JWUpnlrp
+	 4qoirmkX0oq8f/ub56iLnMyiVIoh8zs1FWc3iQUN1J72hRO7yImEToNbBynwrpIdB3
+	 XS8XTqTwCH90rv9464RuYobzs5NtGjsxLKm/j/MXMLQ9ov4j6ClfNct6TmfTcpVS4Q
+	 2uWskKZYyA+Qs3BsAUp9Kvvu0Lz2i68JnbpvicAFaBQSDm/hXGBsZ+xOQuleXHsyqj
+	 nE8yoYjeT2pAA==
+Received: from fedora1.home (unknown [100.64.0.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bbrezillon)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 604CF17E004B;
+	Tue, 01 Dec 2026 16:09:37 +0100 (CET)
+Date: Tue, 1 Dec 2026 16:09:30 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Christian =?UTF-8?B?S8O2bmln?= <christian.koenig@amd.com>
+Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>, Chris Diamand
+ <chris.diamand@arm.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Sumit Semwal <sumit.semwal@linaro.org>,
+ Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org, Xianzhong Li <xianzhong.li@nxp.com>
+Subject: Re: [PATCH] drm/panthor: Skip job dependencies when we can
+Message-ID: <20261201160930.10feff50@fedora1.home>
+In-Reply-To: <af10ec48-efce-4a2e-84e2-270113f74ecd@amd.com>
+References: <20261201-panhtor-dep-skip-v1-1-432f313dea0f@collabora.com>
+	<af10ec48-efce-4a2e-84e2-270113f74ecd@amd.com>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -69,135 +79,79 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261116-isi_imx952-v5-0-46de1d24efd4@oss.nxp.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 16, 2026 at 11:28:18AM +0800, Guoniu Zhou wrote:
-> The series adds support for the i.MX952 Image Sensing Interface (ISI),
-> which is a minor silicon revision of the i.MX95 ISI.
-> 
-> The i.MX952 ISI reuses the i.MX95 ISI core with the same 8-channel
-> pipeline and 4 pixel link inputs. The key hardware improvement is the
-> addition of RAW10/12/14 output LSB alignment, which allows the ISI to
-> output right-aligned RAW data directly, matching the V4L2 format
-> requirement without the RAW16 workaround needed on earlier platforms.
-> 
-> The series is organized as follows:
-> 
->    1. Reorder mxc_imx95_data definition to follow mxc_imx93_data,
->       matching the order in the of_match array.
->    2. Extend output format mask to 7 bits unconditionally since
->       bit 30 is unused on older platforms.
->    3. Support mbus_code filtering in mxc_isi_format_enum().
->    4. Reuse mxc_isi_format_enum() in capture format enumeration.
+On Tue, 1 Dec 2026 15:40:03 +0100
+Christian K=C3=B6nig <christian.koenig@amd.com> wrote:
 
-I have sent a pull request for v7.5 with patches 1 to 4.
+> On 12/1/26 14:58, Boris Brezillon wrote:
+> > If a job is passed a dependency that's coming from the same queue the
+> > job is targeting, we can get rid of the dependency because of the
+> > implicit serialization provided by the queue. This will allow us to take
+> > benefit of the pipelining provided by the ring buffer (no extra
+> > MCU <-> CPU round-trip to have the job pushed to the ring buffer).
+> >=20
+> > Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+> > Cc: Xianzhong Li <xianzhong.li@nxp.com>
+> > ---
+> > Some recent effort to improve job pipelining [1] showed that the
+> > MCU <-> CPU round-trip that lets us signal job fences adds a
+> > non-negligible overhead, and this problem seems to be easier and
+> > more systematically fixed if it's addressed at the KMD side, so
+> > here's a patch doing exactly that.
+> >=20
+> > [1]https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46172
+> > ---
+> >  drivers/gpu/drm/panthor/panthor_drv.c | 41 +++++++++++++++++++++++++++=
+++++++++
+> >  1 file changed, 41 insertions(+)
+> >=20
+> > diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/pa=
+nthor/panthor_drv.c
+> > index dc8d0191aef4..cfffb9e2dec8 100644
+> > --- a/drivers/gpu/drm/panthor/panthor_drv.c
+> > +++ b/drivers/gpu/drm/panthor/panthor_drv.c
+> > @@ -7,6 +7,8 @@
+> >  #include <asm/arch_timer.h>
+> >  #endif
+> > =20
+> > +#include <linux/dma-fence-array.h>
+> > +#include <linux/dma-fence-chain.h>
+> >  #include <linux/list.h>
+> >  #include <linux/module.h>
+> >  #include <linux/of_platform.h>
+> > @@ -591,6 +593,40 @@ panthor_submit_ctx_push_fences(struct panthor_subm=
+it_ctx *ctx)
+> >  	}
+> >  }
+> > =20
+> > +static bool can_skip_dep(const struct drm_sched_job *job, struct dma_f=
+ence *fence)
+> > +{
+> > +	if (!fence)
+> > +		return true;
+> > +
+> > +	/* This fence comes from our queue, and the serialization happening at
+> > +	 * the queue level makes it so we can skip the CPU wait.
+> > +	 */
+> > +	if (fence->context =3D=3D job->entity->fence_context ||
+> > +	    fence->context =3D=3D job->entity->fence_context + 1)
+> > +		return true;
+> > +
+> > +	if (dma_fence_is_chain(fence)) {
+> > +		dma_fence_chain_for_each(fence, fence) {
+> > +			if (!can_skip_dep(job, dma_fence_chain_contained(fence))) =20
+>=20
+> Recursion is usually not allowed inside the Linux kernel even when like i=
+n this case it is limited.
+>=20
+> But you can use the dma_fence_unwrap_for_each() helper for this which sho=
+uld make the code much easier to write and understand.
 
->    5. Apply RAW output format workaround at runtime, storing the
->       actual hardware format in the format table.
->    6. Add RAW14 output format support (available from i.MX8ULP).
->    7. Select MSB-aligned RAW input from pixel link on i.MX95.
->    8. Exclude RAW10/12/14 output formats on i.MX95.
->    9. Add the i.MX952 compatible string to the DT binding.
->   10. Add the i.MX952 platform data and of_match entry.
->   11. Enable RAW10/12/14 output LSB alignment on i.MX952.
-> 
-> Review status
-> ==============
-> 
-> Most review comments received on previous revisions have been addressed
-> and several patches have already collected Reviewed-by/Acked-by tags.
-> 
-> The only remaining open topic in this series is the RAW alignment
-> handling discussed at:
-> 
-> https://lore.kernel.org/all/ar028ZyZg56Mk60M@lizhi-Precision-Tower-5810/
-> https://lore.kernel.org/all/ar00qevdwDHYAEy9@SMW015318/
-> 
-> The discussion affects the final patch:
-> 
->   media: imx8-isi: Enable RAW10/12/14 output LSB alignment on i.MX952
->   media: imx8-isi: Select MSB-aligned RAW input from pixel link on i.MX95
-> 
-> I would especially appreciate Laurent Pinchart's feedback on the
-> proposed approach, as this is the last unresolved topic before the
-> series is ready for merging.
-> 
-> Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-> ---
-> Changes in v5:
-> - Rebase to latest media/next(7969a6f407cf)
-> - [3/11] Clarify that this preparatory patch introduces no functional change (Laurent)
-> - Collect Reviewed-by tags
-> - Link to v4: https://lore.kernel.org/r/20260929-isi_imx952-v4-0-e69f89c7c651@oss.nxp.com
-> 
-> Changes in v4:
-> - Rebase to latest media/next(2dcdfb625c3b)
-> - Split the original patch 5/5 into multiple focused patches:
->   patches 3-8 are new, each addressing a specific aspect
-> - [3/11] New: Support mbus_code filtering in mxc_isi_format_enum()
-> - [4/11] New: Reuse mxc_isi_format_enum() in capture format enumeration
-> - [5/11] New: Apply RAW output format workaround at runtime
-> - [6/11] New: Add RAW14 output format support
-> - [7/11] New: Select MSB-aligned RAW input from pixel link on i.MX95
-> - [8/11] New: Exclude RAW10/12/14 output formats on i.MX95
-> - [11/11] Split RAW_IN_MSB_ALIGN into a separate preceding patch
-> - [11/11] Split RAW format table and RAW14 changes into separate preceding patches
-> - [11/11] Move isi_out_raw_shifted() to regs.h in the preceding workaround patch
-> - [11/11] Rewrite commit message
-> - Link to v3: https://lore.kernel.org/r/20260915-isi_imx952-v3-0-3d8ff1363dda@oss.nxp.com
-> 
-> Changes in v3:
-> - [1/5] Add Reviewed-by tag from Laurent
-> - [2/5] Use unconditional 7-bit mask instead of per-platform approach (Laurent)
-> - [2/5] Drop Reviewed-by from Frank Li due to significant change and request to review again
-> - [3/5] Add Reviewed-by/Acked-by tag from Frank, Laurent and Dooley
-> - [4/5] Extend mask globally instead of per-platform (Laurent)
-> - [4/5] Add Reviewed-by tag from Frank
-> - [5/5] Use CHNL_IMG_CTRL_FORMAT_MASK instead of the removed per-platform format_mask (Laurent)
-> - [5/5] Derive raw_out_lsb from the model field instead of dedicated platform data (Laurent)
-> - [5/5] Clarify the CHNL_IMG_CTRL_FORMAT_RAW14 comment: the format is documented
->   on i.MX{8ULP,91,93,95,952} but only used on i.MX952
-> - [5/5] Rewrite commit message to explain why the RAW16 workaround fails on i.MX95+ (Laurent)
-> - [5/5] Add Reviewed-by tag from Frank
-> - Drop "Remove unused model field" patch; model field is now used to derive
->   raw_out_lsb capability (Laurent)
-> - Link to v2: https://lore.kernel.org/r/20260831-isi_imx952-v2-0-fafdb4b446d4@oss.nxp.com
-> 
-> Changes in v2:
-> - Use fallback compatible fsl,imx95-isi for imx952 (Frank)
-> - Remove unused model field from platform data (Frank)
-> - Add Reviewed-by tag from Frank Li for patch 1/6 and 2/6
-> - Link to v1: https://lore.kernel.org/r/20260826-isi_imx952-v1-0-cbfaaa3f0000@oss.nxp.com
-> 
-> ---
-> Guoniu Zhou (11):
->       media: imx8-isi: Reorder mxc_imx95_data to follow mxc_imx93_data
->       media: imx8-isi: Extend output format mask to 7 bits
->       media: imx8-isi: Support mbus_code filtering in format enumeration
->       media: imx8-isi: Reuse mxc_isi_format_enum() in capture format enumeration
->       media: imx8-isi: Apply RAW output format workaround at runtime
->       media: imx8-isi: Add RAW14 output format support
->       media: imx8-isi: Select MSB-aligned RAW input from pixel link on i.MX95
->       media: imx8-isi: Exclude RAW10/12/14 output formats on i.MX95
->       media: dt-bindings: nxp,imx8-isi: Add i.MX952 ISI compatible string
->       media: imx8-isi: Add i.MX952 ISI support
->       media: imx8-isi: Enable RAW10/12/14 output LSB alignment on i.MX952
-> 
->  .../devicetree/bindings/media/nxp,imx8-isi.yaml    |  18 ++--
->  .../media/platform/nxp/imx8-isi/imx8-isi-core.c    |  37 ++++---
->  .../media/platform/nxp/imx8-isi/imx8-isi-core.h    |   7 +-
->  drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c  |  56 ++++++++++-
->  drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c |   2 +-
->  .../media/platform/nxp/imx8-isi/imx8-isi-regs.h    |  22 ++++-
->  .../media/platform/nxp/imx8-isi/imx8-isi-video.c   | 110 ++++++++++-----------
->  7 files changed, 171 insertions(+), 81 deletions(-)
-> ---
-> base-commit: 7969a6f407cf55b5254c824c87875452655ef11e
-> change-id: 20260817-isi_imx952-66ca65f9b638
+Oh yeah, I was definitely looking for something like that, just didn't
+look in the right place. I'll send a v2 making use of this helper.
 
--- 
-Regards,
+Thanks,
 
-Laurent Pinchart
+Boris
