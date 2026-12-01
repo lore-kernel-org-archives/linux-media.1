@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126857;
-	b=HwrTu8aKLifiArcBXgk/47QyqeGf1cQ5woNmdcNJcpQncQ+KYakdLUfHnSlH3z9v+o7x
-	 cbrP7w5mcwmaIfXGiII/aIc0vJlIFask2ft/dfdYhtZJCS/JfqPqalW7pTHLxtQxEKh3N
-	 wg5u8mhe4QRAYEI4vXZTFoaxfhhgd+/W6l6lGDUDmO8t8H5a/02LVUCmZHWPIPLkH/SwW
-	 hf33dnFEwANt6TG5vqlF+O1rDpv+ONYSJUSfOkUbwQGY56jnm8uy5NqxuaOsYzEv7OOqN
-	 PZacoIqZchOjUmLmSNFxqb82jidsU/pqEzJwcsuBa1sLwaHIV/TVa9xTW40cdSE75ZQ==
+	t=1796127193;
+	b=O3QUkqZTpTnoNeFzfkWNdzP/xko7OR0BpQMjSsfe600KmDcVItMqD+m9GMfDdsTKz1vk
+	 JHfh8itWp99pHbX4IQYjigGaokLgggz/+sKkKM/tqYyboT3JWfdjm71sVFrY2XxdWvIkj
+	 4BAcVA+HW/PeKSClHVg4bnvFXi2yaBBgqCqTU4DqMREKz9CACqfk6L9g4JgAoW2KUPtP5
+	 eLmwSbeEo9VF/cOIVnz4AcvKJa5GVtXBwzJJnNjpl8XnUzY43jJdG9d6O1LtHXJDMLaid
+	 9B+5j0r3J/2QvfJw5upqEyq0fDpCna7OtQU0RP59WMqS+6EBXgA5aNk3KyI5ZGjuMSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127193;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=YxL26t4UHIFT8m2MMgYV9s5seA3RwKBWSwH3s8Rv7QI=;
-	b=4DD7YLoXviJFjJ2X1fkiNzZkfL5enBPQMf9M5q9aOhVxpKFrvtbc5zFEbvifM2YWYZq+
-	 sHORKvhv2bheXz4ouyKjs1wG3NefzfQYjDS15ftIXrmfJecb8kypuoybG4Ir1Uy0W6QbR
-	 COL6x8snWo3HJwD/4dCeBtSmF6U5mgMbQfpT3QQr57Q12w2IAh8Rcs1P0BHw7VaFz/tuv
-	 QdyP5f4Qo+CCLZYsHUM8P9Laaud5v2VFzdvxkCojpRIF/pBJGPkVmpgzBa1cLSH9dM2H2
-	 1eaUyioXwPcs3/mcouKtOU4U5hfEi4WTvIaJ97JbHfrE2NRo0cOj20VZ1sjcSlWl1/g==
+	bh=hTV62jp9+uYUFTgqz2c9eWcuWSooFtprQ6/rKxK+Bbs=;
+	b=QM3nAiQlwEhDGnL6N5Jwzp7qpDiC5/nR8TOIBB1H22Ta5fapz+lU6c7Fbus2w5aQ529f
+	 qKXai2jTJmtJeo582ahgi23H6r95ZK734UKp2mFA89qKeUJivi7A9xMkJFWow/ghq2yZd
+	 9Eur073rlGm/K3ffSMHjHeBaQ/XrXyKyXhOofGPTVVaS3cY59Tb1zH9+BPBpCn2OnSi+X
+	 6wTyS3NFFabRUVkLStHdEt1riBiMCQ3VFG3Gl8RWQTrelWewgGblc94ulRzniiAis75vu
+	 CNl3JlIkq6iMoXSBZpGxQzBNVFr2AmhqxQjMbiZ1VLw77o1kY6ryxMH4kSMl0WUpuAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BNZ6/XBV";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkID+RhK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F27606A31A;
-	Tue,  1 Dec 2026 12:07:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEDB8606A31A;
+	Tue,  1 Dec 2026 12:13:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BNZ6/XBV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB47B1F00893;
-	Tue,  1 Dec 2026 12:07:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkID+RhK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD4FE1F000C1;
+	Tue,  1 Dec 2026 12:13:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796126856;
-	bh=YxL26t4UHIFT8m2MMgYV9s5seA3RwKBWSwH3s8Rv7QI=;
+	s=k20260515; t=1796127193;
+	bh=hTV62jp9+uYUFTgqz2c9eWcuWSooFtprQ6/rKxK+Bbs=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=BNZ6/XBVXWNY7L+AoNVB5BS96H45M0uPPiGPuZ+wpN44tQn/HcUKwTBuuhxM1zkdS
-	 ZgWpdox3AQEEZ3EmBQLdWuFwue2PO1e/mjGoW/VIOI9Vaz+gwMJ/2vMtq/MG9ddzJE
-	 jgpWlnUZvutSo/ybiHeR4ylzm74jxx6OeO4AwCf9B1NV/0McMvT1pHkTVw8F4gdMBP
-	 PdUH8FtEiQStQW2q+sXagTN1lJP05qbJYaB3FW6BBeu61P9nQW5g9V9JiQZ69QQkCb
-	 ri51m8CQmQBXT4xIMSWaqAWjDN8WeqiqxECJE/k0qUoNt5+Te/TBTo3zV7g7YBzXG8
-	 rBPK0ABQwCgnA==
+	b=fkID+RhKyF09xjgZdY2YIfVJta3QUoQJ65b99VDAa6BZIKaFEZFfOGcWhfoAtxlTX
+	 a9sluMQd6eX+EfdsGX3qBI+VvpKMTxl2QzuHQirQxV078JbjaJ/EHc8i9FMSbJMId0
+	 2mXemh5qTsItIfKbCAwmfXnrTLhAnUpBRKvJJBD1HW19cfAdkp3lCb+rslw4Ki6gUL
+	 k7ac+5BFnUC8EwTY/3Qps0kuURAbK2ICG+HRZ/InV9+6wbVFFashoyc3vne4tsQz63
+	 3uAb9Wu4ewyX2Sk8Ysi96dwFiMCR2Zq25p07mT24iQGIyQ198fV1Ng/470ErpDyyI1
+	 Ad6mx03zf7Zbg==
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -51,8 +51,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 2/3] media: iris: check the packet size after
- reading from shared memory
+Subject: Re: [PATCH v2 3/3] media: iris: fix out-of-bounds read in gen1
+ sequence change event
 From: bod@kernel.org
 To: Hungyu Lin <dennylin0707@gmail.com>
 Cc: vikash.garodia@oss.qualcomm.com, dikshita.agarwal@oss.qualcomm.com, 
@@ -60,49 +60,174 @@ Cc: vikash.garodia@oss.qualcomm.com, dikshita.agarwal@oss.qualcomm.com,
  mchehab@kernel.org, hverkuil@kernel.org, stefan.schmidt@linaro.org, 
  linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
  linux-kernel@vger.kernel.org
-In-Reply-To: <20261126212904.27207-3-dennylin0707@gmail.com>
+In-Reply-To: <20261126212904.27207-4-dennylin0707@gmail.com>
 References: <20261126212904.27207-1-dennylin0707@gmail.com>
- <20261126212904.27207-3-dennylin0707@gmail.com>
-Date: Tue, 01 Dec 2026 12:07:28 +0000
-Message-Id: <179612684878.1465785.10723484205957573851.b4-reply@b4>
+ <20261126212904.27207-4-dennylin0707@gmail.com>
+Date: Tue, 01 Dec 2026 12:13:08 +0000
+Message-Id: <179612718871.1465785.9639799348758757254.b4-reply@b4>
 X-Mailer: b4 0.17-dev-cdd92
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1026; i=bod@kernel.org;
- h=from:subject:message-id; bh=txBBKWbwCALgJ1B7LX9wjG8bKszje3g8tdIljIV6ktU=;
- b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDriAiKCrJCnh/5H11/GFLQkuBJDB+D2CGOp39
- icQSeB9UcqJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCaw64gAAKCRAicTuzoY3I
- OsFaEACpiTSp9viGgYz13GRMHzbRcAG8eS3W1Ri6UV57IqB7dpnojp2N9w23X6uvid1RdjkUQFb
- 3/iumQsmXStgm/hshLFDCNi5PDAYqliIymcrKTMrLlPRTqpenzYhPxgjrf62ZlM7mTknLSZq1Q8
- hi89cYJJ8vBfqk+QAE2yewhUL89k78SOtL0jXODnkEhe0jTkSNfi90xu/z2XFep8t0KR6cwXOaO
- TRm7s5+dl+LxXagrItKD2aDW93qIzmqnhrcxYObYxUXcDvVT0e7GC9eG32cGHzR7q/C4eaukkbA
- WzlmNuUwXqPPP7POhZfIEwXI0p1YXMvACqCG+TRGzElX9swqEuQHn6JxMvy8y4xfu0AjC26jqp7
- 2BO2QfY6HcTYxEgPSUa4nDudrh6L1amDu3rPzqpyGt026ESFLeJ2H9IKV36k4ejBeHX+0RLwES2
- P78tsdnoM4cTdNk7U8qfQsLtDfuuc8SthPnoi54ga9zMPCN67/eTNqmy/k7CjV68lgFgILebV5F
- 7p4w4IfhvaWCOW7M4x42YnXvA/yym+8Bw2bmo8TgD++6ibmynni5/uvIEzJMCxPnKZxIkhXvFmJ
- 6G+6xRFJmAybhxKpHAKg3kFpd5ubsH+G3WurupzOLP23pDC1oErcirWXJE/kjSi2t4rhDbHIP2P
- DVnSgxeLy92v3Dg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5666; i=bod@kernel.org;
+ h=from:subject:message-id; bh=umW7xS9PciXfE2f+KBwiac3u8ZkKLJixWNqJPGciIfI=;
+ b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDrnUEQyHgzXRM1yiFMxvb4lVYOdpa620Wo616
+ kS3sMUuG+OJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCaw651AAKCRAicTuzoY3I
+ OuofD/92M8aVS2wSVn2c8mqAyh6S/3hOlW1AInA77XN9nj6lSfJHrosJc+PGQav3WcEbMR6Wnwt
+ SrkHyn+yd0WbvaKOZlpq2YoAQWgPDqK1DPW07eFL8HNsrx3OURqt6XTn7egfsM2WWp/vOd9uMws
+ RAxoPfgZFXIaQ2+gYgo78kHyVp/vTfU5EbE0enhcqp/ppfS00e0UO7tXzu3WZ7yDDq94leSRKaA
+ 9rECY9c4cV/t1NwMrTO7DHFWCCzLvkdgzy7+u4CssbB7WPOiJneCkW0pH6u78y024ae4RnS+irT
+ OE0DEajZPu09tD2z9XpEmjL9ps3fY7ScsKUe+Wl+rOEpg75Zx/05hPN1hmiBegz7nW9w45b95qm
+ lbuVv94u4AdQ6CNXuHatsFkXe/a5CwrtP710pwfGK9C1fS1p1d6HQ1LuTBXErN8ai+LrfnHf2dF
+ /Eca9rETYohM4bcZ7XSbXLVtqeCIKAcJufCcY0TaIyFDcagI2eK79L0yeGpNF9KyjqHFI6eUGXO
+ j20hyFdtdq+7FUtKRb3eKY0FWRnTkFQv97L53EfgledDcyo3xisFgvb31lYtbzrRq4hr5e/QZxI
+ pDXJ3a93Saoh+LFxMEOerZrQIXLUhHdaWJrs/OeStuh8ceUSzeg9Of/ABMVICj1DdxKnKgggw4b
+ WWqGkNtu9j1kbgA==
 X-Developer-Key: i=bod@kernel.org; a=openpgp;
  fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
 
 On 2026-11-26 21:29 +0000, Hungyu Lin wrote:
-> iris_hfi_queue_read() takes the size of a packet from the first word of
-> the packet in the shared queue and then copies that many bytes, including
-> that word, out of the queue. The firmware can change the word in between,
-> so the size field of the copy can be larger than what was copied. The
-> gen1 response handlers use that field as the length of the packet, for
-> example to walk the buffer requirements in
-> iris_hfi_gen1_session_property_info().
+> iris_hfi_gen1_read_changed_params() walks the properties of a
+> HFI_EVENT_SESSION_SEQUENCE_CHANGED event. The number of properties comes
+> from the firmware in event_data2 and the payload is never checked against
+> the size of the packet. A count that is larger than what the packet holds
+> makes the loop read past the end of the packet and, if it is large enough,
+> past the end of the response buffer. The values that are read end up in
+> the formats and in the crop rectangle that user space can query.
 > 
-> venus got the same check in commit 49befc830daa ("media: venus: Add a
-> check for packet size after reading from shared memory"). Compare the
-> size field of the copy with the size that was used for the copy and fail
-> the read if they differ.
+> The same code in venus was fixed by commit 06d6770ff0d8 ("media: venus:
+> Fix OOB read due to missing payload bound check"). Do the same here: keep
+> track of the bytes that are left in the packet and put the instance into
+> the error state when a property does not fit.
 > 
-> Fixes: fb583a214337 ("media: iris: introduce host firmware interface with necessary hooks")
+> Fixes: 84e17adae3e3 ("media: iris: add support for dynamic resolution change")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
 > ---
+>  .../qcom/iris/iris_hfi_gen1_response.c        | 73 ++++++++++++++-----
+>  1 file changed, 54 insertions(+), 19 deletions(-)
+> 
+> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+> index ffa98139f0eb..a5b43a408e55 100644
+> --- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+> +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+> @@ -34,72 +34,102 @@ static void iris_hfi_gen1_read_changed_params(struct iris_inst *inst,
+>  	struct hfi_framesize *frame_sz;
+>  	struct vb2_queue *dst_q;
+>  	struct v4l2_ctrl *ctrl;
+> -	u32 full_range, ptype;
+> +	u32 full_range, ptype, rem_bytes;
+> +	u32 size_read = 0;
+> +
+> +	rem_bytes = pkt->shdr.hdr.size - sizeof(*pkt);
+>  
+>  	do {
+> +		if (rem_bytes < sizeof(u32))
+> +			goto error;
+>  		ptype = *((u32 *)data_ptr);
+> +
+> +		data_ptr += sizeof(u32);
+> +		rem_bytes -= sizeof(u32);
+> +
 
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+This part is obviously correct a good reduction.
+
+>  		switch (ptype) {
+>  		case HFI_PROPERTY_PARAM_FRAME_SIZE:
+> -			data_ptr += sizeof(u32);
+> +			if (rem_bytes < sizeof(struct hfi_framesize))
+> +				goto error;
+> +
+>  			frame_sz = (struct hfi_framesize *)data_ptr;
+>  			event.width = frame_sz->width;
+>  			event.height = frame_sz->height;
+> -			data_ptr += sizeof(*frame_sz);
+> +			size_read = sizeof(struct hfi_framesize);
+>  			break;
+>  		case HFI_PROPERTY_PARAM_PROFILE_LEVEL_CURRENT:
+> -			data_ptr += sizeof(u32);
+> +			if (rem_bytes < sizeof(struct hfi_profile_level))
+> +				goto error;
+> +
+>  			profile_level = (struct hfi_profile_level *)data_ptr;
+>  			event.profile = profile_level->profile;
+>  			event.level = profile_level->level;
+> -			data_ptr += sizeof(*profile_level);
+> +			size_read = sizeof(struct hfi_profile_level);
+>  			break;
+>  		case HFI_PROPERTY_PARAM_VDEC_PIXEL_BITDEPTH:
+> -			data_ptr += sizeof(u32);
+> +			if (rem_bytes < sizeof(struct hfi_bit_depth))
+> +				goto error;
+> +
+>  			pixel_depth = (struct hfi_bit_depth *)data_ptr;
+>  			event.bit_depth = pixel_depth->bit_depth;
+> -			data_ptr += sizeof(*pixel_depth);
+> +			size_read = sizeof(struct hfi_bit_depth);
+>  			break;
+>  		case HFI_PROPERTY_PARAM_VDEC_PIC_STRUCT:
+> -			data_ptr += sizeof(u32);
+> +			if (rem_bytes < sizeof(struct hfi_pic_struct))
+> +				goto error;
+> +
+>  			pic_struct = (struct hfi_pic_struct *)data_ptr;
+>  			event.pic_struct = pic_struct->progressive_only;
+> -			data_ptr += sizeof(*pic_struct);
+> +			size_read = sizeof(struct hfi_pic_struct);
+>  			break;
+>  		case HFI_PROPERTY_PARAM_VDEC_COLOUR_SPACE:
+> -			data_ptr += sizeof(u32);
+> +			if (rem_bytes < sizeof(struct hfi_colour_space))
+> +				goto error;
+> +
+>  			colour_info = (struct hfi_colour_space *)data_ptr;
+>  			event.colour_space = colour_info->colour_space;
+> -			data_ptr += sizeof(*colour_info);
+> +			size_read = sizeof(struct hfi_colour_space);
+>  			break;
+>  		case HFI_PROPERTY_CONFIG_VDEC_ENTROPY:
+> -			data_ptr += sizeof(u32);
+> +			if (rem_bytes < sizeof(u32))
+> +				goto error;
+> +
+>  			event.entropy_mode = *(u32 *)data_ptr;
+> -			data_ptr += sizeof(u32);
+> +			size_read = sizeof(u32);
+>  			break;
+>  		case HFI_PROPERTY_CONFIG_BUFFER_REQUIREMENTS:
+> -			data_ptr += sizeof(u32);
+> +			if (rem_bytes < sizeof(struct hfi_buffer_requirements))
+> +				goto error;
+> +
+>  			bufreq = (struct hfi_buffer_requirements *)data_ptr;
+>  			event.buf_count = bufreq->count_min;
+> -			data_ptr += sizeof(*bufreq);
+> +			size_read = sizeof(struct hfi_buffer_requirements);
+>  			break;
+>  		case HFI_INDEX_EXTRADATA_INPUT_CROP:
+> -			data_ptr += sizeof(u32);
+> +			if (rem_bytes < sizeof(struct hfi_extradata_input_crop))
+> +				goto error;
+> +
+>  			crop = (struct hfi_extradata_input_crop *)data_ptr;
+>  			event.input_crop.left = crop->left;
+>  			event.input_crop.top = crop->top;
+>  			event.input_crop.width = crop->width;
+>  			event.input_crop.height = crop->height;
+> -			data_ptr += sizeof(*crop);
+> +			size_read = sizeof(struct hfi_extradata_input_crop);
+>  			break;
+>  		case HFI_PROPERTY_PARAM_VDEC_DPB_COUNTS:
+> -			data_ptr += sizeof(u32);
+> +			if (rem_bytes < sizeof(struct hfi_dpb_counts))
+> +				goto error;
+> +
+>  			iris_vpu_dpb_count = (struct hfi_dpb_counts *)data_ptr;
+>  			event.buf_count = iris_vpu_dpb_count->fw_min_count;
+> -			data_ptr += sizeof(*iris_vpu_dpb_count);
+> +			size_read = sizeof(struct hfi_dpb_counts);
+>  			break;
+>  		default:
+> +			size_read = 0;
+
+This will treat the payload as the next type though which is not what you want.
 ---
 bod
 
