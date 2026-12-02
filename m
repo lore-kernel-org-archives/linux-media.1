@@ -1,55 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.41.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200812;
-	b=rC3NdG9n/hJZx1pb9zfJY+EfHj/U286kSjypILurTPyIx/ynF+5NSxQMcaqP7DP9e7u4
-	 oGn7K9apwgvoDh4uupWmTXRfwNcJTc4sM8mnOOb/XOAXz89b9xC/cUGBi6rrtfelJZhjy
-	 8GPIahu/RD+742t5Wa1CTzwb9jIHoMG582wfXzS935VLXtkxcKU+sVvlCcULV5Mx6h9ZS
-	 3fgb9C9nQsGIGG/xCZSiS+ybZlN1/AI3MZxeqmn0bmQwaa9Vx6GYI3p8JydeI/5EgFCwe
-	 94ekzLycMg0ddWrwm5/cwRbAo3/H2etvNY1CZhEVK8cUP3zVAjDbx/isLe+HDg+1FFQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200812;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Spam-Score:X-Spam-Bar:X-Spam-Report;
-	bh=MPTiBmWcYoOVGPioPYk1NMX73yD6oL/8uSc3//NToX8=;
-	b=zgDJ25lmEHIbGkyWVLyV4avJM8bDBYVJEBQd7qhyrponlFaljyDZbESUtARKkKYhwD7G
-	 oB0pfE7I59tLNB6tP8Q+1LOemimAlljaon44LZp0zUoGFytig+jXiuubYnI67PfXHgEEg
-	 ScBEuzD+xaJeHHaPgqYDGTnyVsh/bju9qNQWeaH3LpQmDRqalxtUPsTSsXytOby7SxSM4
-	 xsvntncbF7QKrfYRQgxOXMmOXWhF1IBsivipK4IlfUdyqnOzc154IFSUQ4woYoUDA+RW+
-	 cJOKT0o9tldRXzRLw+hvUcgS4ioalFymaAaqZy37mTPJmukt7ueKF6PqIQYl36kFSDA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=emfend.at;
-	spf=pass smtp.mailfrom=emfend.at;
-	dkim=pass header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b="faHW/SOF";
-	arc=none smtp.remote-ip=168.119.41.54
-Received: from lx20.hoststar.hosting (lx20.hoststar.hosting [168.119.41.54])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.28
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796200873;
+	b=CaZHl3a6kI65HyeDVE58C603HoggTXbXG4YG4oiTnuNw5okxzVlnyJRDGa/WooSGLvjn
+	 n0K/m37ImHPDZr3vdgD8pnHUPsvVT8KBmVxneQsBmUG+Amy/BXdtKvxJrHN9FYAP0Lg4K
+	 MqqvZ00+tL5mDvJIUf7VTgtMhzCY47SyoGyh8c386RdafJ3nb9M6eFR6qOm1aXnwBybTu
+	 J9vxfRBqZR6UvX1qMHTG4JBMpj66OWVfafODoUbl7ZyuMMGATOK6q4niIATN3tuV87jsO
+	 /Xbyy/vWW+SAgwI3WYYG3IoWX/1aA74fEqTugNc4gE8ImAqIhIDavUFtDUgms0Zf6CQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200873;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-Disclaimer:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=zbU/WtPv38vvL0YOyUW+JEU6s3gRJOOBP4GAngtYyrs=;
+	b=H4/Mr3KPx9MJcNFiRTW7+IwlceN/u9nJ2qs+wNVQpgIDVxG8PLkZwIDedDL+owEGNBHa
+	 OKQya1ie+yXRpDcpNtoU2BwPiGTht9uIVi3fyWcBvmpEaAJ/uXxF/q09oewRXOouiW9r/
+	 A8iwr0BkLioayCab13iEufi6I7mm7ZkXWvkaxTpDBiF4NKkkNyWFereB7x0nTWSQUh80k
+	 UK1/eqH8xyRxWytf520cruERNgCbBLJfueysRuo0YYkc1v2DrNjVc53TWfLUgCGgESZ1L
+	 e2IssVRcVGPrhkSijF2CkId3wUCQDBOL/w3SwFvFctwBSryTDJerR+YSqX1oljhAW7g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foss.st.com;
+	spf=pass smtp.mailfrom=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=m8HpWlMo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.28
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013028.outbound.protection.outlook.com [40.107.162.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7984A606A329;
-	Wed,  2 Dec 2026 08:40:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7984A606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=emfend.at
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=emfend.at
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7A0B606A329
+	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 08:41:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7A0B606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=faHW/SOF
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=emfend.at;
-	 s=mail; h=Cc:To:In-Reply-To:References:Message-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Subject:Date:From:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=MPTiBmWcYoOVGPioPYk1NMX73yD6oL/8uSc3//NToX8=; b=faHW/SOFjBmHXElAP0/YvUnmj7
-	V3yn3+/CRwCosVa2TIMvQIh32fvKYRQk5UShbfnRGK50TWHmbOFuPMQnV1kWU+jdeZ6an1GBPBFlB
-	A8eJXRAfm84jOXIKq60F3+fuitsu70XvbZrw4wrwqlAafmbl8ZwFdCJ9UNfbtklLo4Rw=;
-Received: from 194-208-226-106.tele.net ([194.208.226.106]:49300 helo=[127.0.1.1])
-	by lx20.hoststar.hosting with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.93)
-	(envelope-from <matthias.fend@emfend.at>)
-	id 1xYfsh-000vbM-3V; Wed, 02 Dec 2026 09:40:03 +0100
-From: Matthias Fend <matthias.fend@emfend.at>
-Date: Wed, 02 Dec 2026 09:40:01 +0100
-Subject: [PATCH 2/3] media: i2c: ov08d10: fix vertical blanking
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=m8HpWlMo
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=OIBsrHgXmZvhfZi+UjL3X94s2OxKsIKmM2/fIWLqc2rfZYLZkSr8K4M8AktMPhhjwYaOmklzYLc5qoih2ElczEa9sHGI+g1HaIl68eIrNrQKwfEeR/dvHkiiWICsX3BUxkVDrvXJOR2TGLgSynlx41YY7dkqdHiqml0L6rJkJ8gLGwH4Y069tp4FhNQqJUXyOucg1m0V0OhBUi4XzzqlQVhbXSNuGkfm0wvltdq6eQyfgswGX9MvgUMdJ2O4BoXmcUN2tUlL+Ebz6bFEb2/xq7/htMjQCODCsys/mdnPRThTLxE9jKRBG/5SCnDMpnYMjKVgO2yrxGqUo48F+vbSBA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=zbU/WtPv38vvL0YOyUW+JEU6s3gRJOOBP4GAngtYyrs=;
+ b=RkGXSW80j3bLBmNbyBNkTZWUY841oCUyYodrFtB3ZS1eqOZ5HCbJSVrR6qj45IWeJeddMl0PXnZj9dQou3UC53R6Sou3HGw67VqNP0RNHgjvC5tM7lT19QNcgv4Y0h1q/+3DxX4ox00rrnCck7xDp/pypmTvm0SCwDIPLjWdVD+pe1Lwq53NzFm83zuqAtrRIQFQqPiFn7X3sZieZEoVHF5KZxefKd5QzOlOyJKCNjwmboQco2b9Xef7Mk94fKkC6BZWKuCduG2ZIVkEXcvDZrSJ/13rh2SH2wWG3Sq0Fzc9Fy0XeNtu7o+2PiFgRqwjZXmwcD3Lwjjak5LUU/yltw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=zbU/WtPv38vvL0YOyUW+JEU6s3gRJOOBP4GAngtYyrs=;
+ b=m8HpWlMoqMNJDeCzgiUjuOqani837i7a5/C2QtBi0ICA75DnzI+ioWbtAELCFDbHR8fFgPoDIliC87pf8a3x9A8EIeQQuIs6I1dYDFNCYtKSVbBQjmSJ+ICf+ZaoMFZHXJtNXsNoaAn34/FONlRPjyMH8Uc0woeJtbgpw8kLFkJvGo5T7CSHUE/Rmd24sJ3W9tKEjIhYRioc1xwOknZhnTOr1gQq9cFoalI9yNlsSF0s0aO/BfSxmfxWw9Dha2LlzqlXAz9nW4D6kMYB5uFgSzIUZnq7LesS1sfbpYnfuIf0kTAnAB7Vjyoyfvz2hDFoq3w7LgrUse7rZyVeR7Ys6g==
+Received: from PR1P264CA0176.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:344::17)
+ by PAVPR10MB7139.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:102:313::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.4; Wed, 2 Dec 2026
+ 08:40:57 +0000
+Received: from MI3PEPF0000848E.eurprd03.prod.outlook.com
+ (2603:10a6:102:344:cafe::5c) by PR1P264CA0176.outlook.office365.com
+ (2603:10a6:102:344::17) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
+ Dec 2026 08:40:57 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.60; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.60) by
+ MI3PEPF0000848E.mail.protection.outlook.com (10.167.240.149) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.3 via Frontend Transport; Wed, 2 Dec 2026 08:40:57 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
+ (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
+ 2026 09:42:16 +0100
+Received: from gnbcxd0016.gnb.st.com.gnb.st.com (10.130.77.119) by
+ STKDAG1NODE2.st.com (10.75.128.133) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 2 Dec 2026 09:40:56 +0100
+Date: Wed, 2 Dec 2026 09:40:41 +0100
+From: Alain Volmat <alain.volmat@foss.st.com>
+To: Hans Verkuil <hverkuil+cisco@kernel.org>
+CC: Lin Huiyi <xinghui79@qq.com>, <hugues.fruchet@foss.st.com>,
+	<mchehab@kernel.org>, <mcoquelin.stm32@gmail.com>,
+	<alexandre.torgue@foss.st.com>, <linux-media@vger.kernel.org>,
+	<linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>
+Subject: Re: [PATCH] media: stm32: dcmipp: pixelproc: Fix width limit for
+ downsize block
+Message-ID: <aw_Zic7hUki6iOWs@gnbcxd0016.gnb.st.com.gnb.st.com>
+References: <tencent_DD0D5C43E6880672BA8E753F24E7EB37CD06@qq.com>
+ <e0f6627b-41ef-411b-b473-2b9eb21c0b9b@kernel.org>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -59,123 +114,97 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-ov08d10-ctrl-fixes-v1-2-778dc83babdd@emfend.at>
-References: <20261202-ov08d10-ctrl-fixes-v1-0-778dc83babdd@emfend.at>
-In-Reply-To: <20261202-ov08d10-ctrl-fixes-v1-0-778dc83babdd@emfend.at>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
- Jimmy Su <jimmy.su@intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Matthias Fend <matthias.fend@emfend.at>
-X-Mailer: b4 0.14.2
-X-Spam-Score: -1.0
-X-Spam-Bar: -
-X-Spam-Report: Spam detection software, running on the system "lx20.hoststar.hosting",
- has NOT identified this incoming email as spam.  The original
- message has been attached to this so you can view it or label
- similar future email.  If you have any questions, see
- the administrator of that system for details.
- 
- Content preview:  According to the datasheet, the exposure register is simply
-    in units of half lines. The previous, more complex calculation was only approximately
-    correct in the full resolution modes (+3.4%) and far o [...] 
- 
- Content analysis details:   (-1.0 points, 5.0 required)
- 
-  pts rule name              description
- ---- ---------------------- --------------------------------------------------
- -1.0 ALL_TRUSTED            Passed through trusted hosts only via SMTP
-  0.0 TVD_RCVD_IP            Message was received from an IP address
-  0.0 KAM_DMARC_STATUS       Test Rule for DKIM or SPF Failure with Strict
-                             Alignment (older systems)
-  0.0 Local_hs_NotFromHoststar Sender is NOT hoststar.(ch|at|com)
-  0.0 Local_hs_NotToHoststar Recipient is NOT hoststar.(ch|at|com)
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <e0f6627b-41ef-411b-b473-2b9eb21c0b9b@kernel.org>
+X-Disclaimer: ce message est personnel / this message is private
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PEPF0000848E:EE_|PAVPR10MB7139:EE_
+X-MS-Office365-Filtering-Correlation-Id: 86873c93-2846-4d4f-5791-08df504ffc54
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|11063799006|4143699003|261009223027099003|22082099003|18002099003|3023799007|56012099006|10067099003|261102123227099003|261022105027099003|261021121427099003|261021123027099003|261028144727099003|261026121527099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info:
+	GDZqpN1iMv5XJUwIGJxRUGr+LWi0UC8No7tK+bB3GG29fmflttC9uHdwhmrDeaGNjVERwO+7jw+CpzOEi2f6IO7iN8Cn72QrVRy8HCkm7vLYgqq3Uzr5UrYWJfmBJOuM0JevCbOpLhbeq+LD7sLl1ME6YGOK60jHv6Mo8Xac4JzeEvlaD0etQ0GlW+QD6y1ygUDF4LfwcJGTaCLB0NMbsj+9P8rInZb4n8nWoB3IRkkAGbDQI4CRvN4jGGJl6//KL+0XQDhVXhqFzdnQHZ++uxtErldYCfcgI0YD1URRnYRamLdMpvuym6Ovogrcwfs9XG3EVzzZq/jb586R7sk2jWo6+AftOzs3uaLb90PVXBF6mmMy1TvuC19+x11cv9CsWe10yFplgP61vfWObiSYL/rsbZZZc4+vjVLYZa1yyZaycwAnrGtDnb0rGYKsIqAeuaQgxNUO7gx9EmhOWA0CbUkVC2TzQYlCmChNYSTykf55U1HT8ZOAhyx/KyJj+SHZITY13oSkJvLL9tJQgGn3JejA4SExSA9jyy47zbMJjtXbX79gNMDDZTohxVur4o89zajkts5vlmWg0BNbIDumORnYkq9UVjDZeH7yzju3NXPnYW/nDu8I0WWFNTS6xjTX/FpzXKHvUlwbGgbTKGm8VYoeOx4BpzzA8sqm/HybGeukTledaTa0SuUOcbLtor2uM1nFsErpkZPH+RRqWwFnwA==
+X-Forefront-Antispam-Report:
+	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(11063799006)(4143699003)(261009223027099003)(22082099003)(18002099003)(3023799007)(56012099006)(10067099003)(261102123227099003)(261022105027099003)(261021121427099003)(261021123027099003)(261028144727099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	tGEvX9hIJTzqg+QSJgvOUF6thPR4l4JqfKBP3naOr2gjQYj4StheNILCiL8TbU6jFTI7HcJ/U6QCVniB6LBVubvRY3JXMy+9MlFZiwtulHVyopul9weht9BwHNOcj3bl5pb+RKaLDTq9InHPmvzoz+rMNz1uU415I3uMGD6aO2u08JAZ/Pch1snR6wBk5SZcmZzazchji72n/a2LhRO+v1znhPljRG7tRKO5qF2ym2DtxnGP80OM9Wbhhb5uHo+yA34UriIeaGmjT3fsAS0JvwFFQ+b2nE2rqgirlH4ooR87AUQXFL+anyiN7bf54HuODkF+u9MfBbaG6JcXsigkHP+ODdXQ1H/vXZw/WVEz4CyuAEoeAEXE2LScteN9biCN4Gm58u4b0F7nQ8Ep2HJWBpWqtVkYgztySJM5Re7q4+fjrkPfMEmpAjlzAegd5Z6r
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 08:40:57.5608
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 86873c93-2846-4d4f-5791-08df504ffc54
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MI3PEPF0000848E.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAVPR10MB7139
 
-Previously, the vblank value was written unchanged to the dummy line
-registers. But according to the datasheet, these registers are in units of
-half lines and are added to the minimum VTS of the mode. Measurements and
-register readouts show that the sensor applies them in steps of 4 lines
-only.
+Hi Hans,
 
-As a result, the frame rates were wrong. For example, a frame duration of
-33333 us resulted in 30.38 fps at 3280x2460, and the default VTS of 3736
-lines in the 1632x1224 mode resulted in 30.03 fps instead of 20.16 fps.
-As vts_min was equal to vts_def, the 1632x1224 mode was also limited to
-30 fps instead of 60 fps.
+On Tue, Dec 01, 2026 at 01:42:42PM +0100, Hans Verkuil wrote:
+> Alain,
+> 
+> Can you review this? It sounds plausible, but someone with the datasheet should
+> verify this.
 
-Set vts_min to the actual minimum VTS of each mode, set the dummy line
-registers correctly and set the VBLANK step to 4, to which OV08D10_VTS_MAX
-is aligned as well. Set the default VTS of the 1632x1224 mode to 2508,
-which keeps its previous default frame rate of ~30 fps.
+Indeed, 4096 is too big for this field. However 4095 is also too big
+since the maximum value is 4094. As a matter of fact I have a downstream
+kernel commit fixing that and have in my todo to push it but just haven't
+done it yet since I am currently focusing on preparation of the ISP
+statistics and control block upstreaming.
 
-Fixes: 7be91e02ed57 ("media: i2c: Add ov08d10 camera sensor driver")
-Signed-off-by: Matthias Fend <matthias.fend@emfend.at>
----
- drivers/media/i2c/ov08d10.c | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+Regards,
+Alain
 
-diff --git a/drivers/media/i2c/ov08d10.c b/drivers/media/i2c/ov08d10.c
-index 22eee655b52628f162810c1b38607b6b25e7f0e6..4a6ec91d0b9f60501882a4458ca15d3ef90df996 100644
---- a/drivers/media/i2c/ov08d10.c
-+++ b/drivers/media/i2c/ov08d10.c
-@@ -31,7 +31,8 @@
- /* vertical-timings from sensor */
- #define OV08D10_REG_VTS_H		0x05
- #define OV08D10_REG_VTS_L		0x06
--#define OV08D10_VTS_MAX			0x7fff
-+#define OV08D10_VTS_MAX			0x7ffc
-+#define OV08D10_VBLANK_STEP		4
- 
- /* Exposure controls from sensor */
- #define OV08D10_REG_EXPOSURE_H		0x02
-@@ -654,8 +655,8 @@ static const struct ov08d10_lane_cfg lane_cfg_2 = {
- 		.width = 1632,
- 		.height = 1224,
- 		.hts = 1912,
--		.vts_def = 3736,
--		.vts_min = 3736,
-+		.vts_def = 2508,
-+		.vts_min = 1252,
- 		.reg_list = {
- 			.num_of_regs = ARRAY_SIZE(lane_2_mode_1632x1224),
- 			.regs = lane_2_mode_1632x1224,
-@@ -827,9 +828,12 @@ static int ov08d10_set_exposure(struct ov08d10 *ov08d10, u32 exposure)
- static int ov08d10_set_vblank(struct ov08d10 *ov08d10, u32 vblank)
- {
- 	struct i2c_client *client = v4l2_get_subdevdata(&ov08d10->sd);
-+	const struct ov08d10_mode *mode = ov08d10_get_mode(ov08d10);
- 	u8 val;
- 	int ret;
- 
-+	vblank = (mode->height + vblank - mode->vts_min) * 2;
-+
- 	/* CIS control registers */
- 	ret = i2c_smbus_write_byte_data(client, OV08D10_REG_PAGE, 0x01);
- 	if (ret < 0)
-@@ -1016,8 +1020,8 @@ static int ov08d10_init_controls(struct ov08d10 *ov08d10)
- 	ov08d10->vblank =
- 		v4l2_ctrl_new_std(ctrl_hdlr, &ov08d10_ctrl_ops,
- 				  V4L2_CID_VBLANK, vblank_min,
--				  OV08D10_VTS_MAX - mode->height, 1,
--				  vblank_def);
-+				  OV08D10_VTS_MAX - mode->height,
-+				  OV08D10_VBLANK_STEP, vblank_def);
- 
- 	h_blank = to_pixels_per_line(ov08d10->priv_lane->link_freq_menu,
- 				     mode->hts, mode->link_freq_index,
-@@ -1225,8 +1229,8 @@ static int ov08d10_set_format(struct v4l2_subdev *sd,
- 		vblank_def = mode->vts_def - mode->height;
- 		__v4l2_ctrl_modify_range(ov08d10->vblank,
- 					 mode->vts_min - mode->height,
--					 OV08D10_VTS_MAX - mode->height, 1,
--					 vblank_def);
-+					 OV08D10_VTS_MAX - mode->height,
-+					 OV08D10_VBLANK_STEP, vblank_def);
- 		__v4l2_ctrl_s_ctrl(ov08d10->vblank, vblank_def);
- 		h_blank = to_pixels_per_line(ov08d10->priv_lane->link_freq_menu,
- 					     mode->hts,
-
--- 
-2.34.1
-
+> 
+> Regards,
+> 
+> 	Hans
+> 
+> On 29/11/2026 18:42, Lin Huiyi wrote:
+> > The pixelproc subdev advertises a maximum width of
+> > DCMIPP_FRAME_MAX_WIDTH (4096), but the downsize block target size
+> > register DCMIPP_PxDSSZR stores the width in a 12-bit field
+> > (GENMASK(11,0)) which can hold at most 4095. Composing a full
+> > 4096-pixel wide stream therefore writes 4096 into the register,
+> > setting bit 12 outside of the HSIZE field and leaving the field
+> > itself at 0.
+> > 
+> > Clamp the pixelproc width to the largest value the field can
+> > represent (4095).
+> > 
+> > Fixes: 239cf9e5fda1 ("media: stm32: dcmipp: pixelproc: addition of dcmipp-pixelproc subdev")
+> > Signed-off-by: Lin Huiyi <xinghui79@qq.com>
+> > ---
+> >  .../platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c     | 8 +++++++-
+> >  1 file changed, 7 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c
+> > index 7d8e5f0863..779c898793 100644
+> > --- a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c
+> > +++ b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c
+> > @@ -455,8 +455,14 @@ dcmipp_pixelproc_adjust_fmt(struct dcmipp_pixelproc_device *pixelproc,
+> >  	if (!vpix)
+> >  		fmt->code = PIXELPROC_MEDIA_BUS_FMT_DEFAULT;
+> >  
+> > +	/*
+> > +	 * The downsize target size register DCMIPP_PxDSSZR stores the
+> > +	 * output width in a 12-bit field which can not hold
+> > +	 * DCMIPP_FRAME_MAX_WIDTH, clamp the width to the largest value
+> > +	 * the field can represent.
+> > +	 */
+> >  	fmt->width = clamp_t(u32, fmt->width, DCMIPP_FRAME_MIN_WIDTH,
+> > -			     DCMIPP_FRAME_MAX_WIDTH);
+> > +			     DCMIPP_PxDSSZR_HSIZE_MASK);
+> >  	fmt->height = clamp_t(u32, fmt->height, DCMIPP_FRAME_MIN_HEIGHT,
+> >  			      DCMIPP_FRAME_MAX_HEIGHT);
+> >  
+> 
