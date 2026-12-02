@@ -1,78 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211609;
-	b=xS/biOJe4MvqCHzNtCloqf3fUyWbqZADIzHH+NKeW9HPn9a2u0wEsrWXnJhiqoooMhQi
-	 FK0iCGzg4V137dgs/N3B4yNP87YN9la4YSu+SehG/uZ77/RwmmuWskCaFJAzIw9x7+Ix8
-	 sOcT5Mgk7hktiwCVIGC3uxG8/Uh6BLWkKzdhlpaawBVoQh0pJY9B7ONNJ02p6j8tTXT8O
-	 W2tzSdYtbgGuj9TKN3ooIlPJYFqKAODx7+ZSMif9QY1KVVgefFhiKZyLEw65ARO/odnYk
-	 mpcTSvmQBHuZuehhrIS3Uv/ahXFafuLLWeAdFTNLg6lNjcdmivrJIu4SXu3DqvqetHA==
+	t=1796211605;
+	b=GRRtWtjYFDRi8pneTln+YFLSKAjA2EW/WrG1VH1PwU4Bqvqy91v5uSSNfAxs18aEoTni
+	 +5m9iVYwR2Z4nXF2rpNOKXNZTkD2BtJlhwyMv5k+ln9rkkFyl8JZIM6x3r6zlpkf093It
+	 u8B9TsDPrRz8PWMNUx7tUnq/art5cw9wy3s49O89a7Sa9NazSZX/dUd0QAfbgXO60HeKK
+	 rHQnAfZTPWyOnQ6Ni8/PP8lVWQSZquBi4l+6IkiwTGwd/GkKH1KbSfkLV2I4oNsAMe9bR
+	 Q4QgI1Ur7dWltd9VRL2JhPFrLQt2hKNgGFI/iKqHTilLwgtoBf2dZqr2LVlZCnY+ZPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211609;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=OLWrgbrRS2X0XZDUobYSH/pRZss8JV96u5Q3xBf1NOs=;
-	b=uopAC/7urEcJbj4j1FGda1TeP4OhniHdzPy/57JTnjAAzy5ZXbzM+RddQ8n0pu7nF6St
-	 9/zx6jn8/EKiyMUCiOt0A6Ee3NQO5Dhd4KR37w7lCErf29ug0iPvsnOUt+0qIwyfe6yi8
-	 Kutly6tpSEH7Oqja4G2c9af8yTGljKdoaL8UjPY9+EzcKphZ59uyX/43zc+nJTqg+qasv
-	 K/hAMxnJXOvW6GZD2dHSlAjc0it3te9yns2ka2NN2OIOy+N0uqaD65CdHdriA1TjlyFyY
-	 50DblxIxXLrFaO6rPibiCTy+yCjHcu4tLFQhsN5KyZyvXf5e0SkbWqkxvOthdKaZM7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211605;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=VO+6gAJrOp59+MXrrq8Or1SjjZ3E7FM1oDCbJqbwEn4=;
+	b=W/se3Ja4gEQ9Qi5l9MVgYzY8Mi/kopi4ZaZPaIl/Wb8RtTt0QG8+Thwj/NDeUjlJcURo
+	 ZctmWhJdmrvn46BDwAqsa5hixjrlJVV+r0gUvEI+1I/MCH9YboMD2CgPK4pSWepS09tn7
+	 1Coh1ZHDoJ9DPuedoqfdZluBhGN9Ab1RCjCi/74ZRBuEeBp3Q0XOg9Z3bF80bb3LtAn2G
+	 ZOa2XeVAm+ZW1tmkKc5U9ExphVtquTYXMb2KRuUbkaWv+N2SCmLACBc0nvM+KrPB5M6NP
+	 jDH2xk0eLXZi3QgsSf44fq6hhsJGNP46zgsrYsynSq07+idAVf4LdCqjAGWyAbHIt8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=EYOw4SgS;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TscUHgKW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5582E606A31A;
-	Wed,  2 Dec 2026 11:40:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5582E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D86CA606A323;
+	Wed,  2 Dec 2026 11:40:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=EYOw4SgS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796211607;
-	bh=D4CSAVvSkD7VPRfVMeeKcdFUfvl6j7HAy4oIGTAfnns=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=EYOw4SgSyeuwJIo0eiISU9qVfAoOtC29Otwa0iPqL3F/tge/7ToXmXALcjzl0sA60
-	 6bwKPe5+fJ0YsgnPdMz6VKl3dGiXc+cDdSPh3pxrt7uj78sbGAP9KNAxsn1awqik/m
-	 EXcsoF2GfFz3uB/oG0bdrH7gN+ubZCblZh8rVID8OPZWngF4sC9sgBTKo9JQc0WvFf
-	 zl4t1n7tGjTk45bQ0h/2VS1Gtd7rMFxTkpohcSKs6uE9diM0V7wt5ofFgg/rFrav0G
-	 1Dt9+fRAG/BWNpo9WwcNunJLycnRa2zMVf8Jsu7MR6WJ8JEbGpD0dd3yejWzt7Ubm3
-	 tcqbsEv9+zaLQ==
-Received: from fedora1.home (unknown [100.64.0.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bbrezillon)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 787B917E0967;
-	Wed, 02 Dec 2026 12:40:06 +0100 (CET)
-Date: Wed, 2 Dec 2026 12:40:02 +0100
-From: Boris Brezillon <boris.brezillon@collabora.com>
-To: Tvrtko Ursulin <tursulin@ursulin.net>
-Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
- Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
- Lukas Zapolskas <lukas.zapolskas@arm.com>, Chris Diamand
- <chris.diamand@arm.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Sumit Semwal <sumit.semwal@linaro.org>,
- Christian =?UTF-8?B?S8O2bmln?= <christian.koenig@amd.com>, Philipp Stanner
- <phasta@kernel.org>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
- linaro-mm-sig@lists.linaro.org, Xianzhong Li <xianzhong.li@nxp.com>
-Subject: Re: [PATCH v3 2/2] drm/sched: Eliminate NOP dependencies at
- insertion time
-Message-ID: <20261202124002.6b38bd91@fedora1.home>
-In-Reply-To: <0efbca00-a2d6-4602-9e97-ee3d1573cb73@ursulin.net>
-References: <20261202-panhtor-dep-skip-v3-0-81c141ee0461@collabora.com>
-	<20261202-panhtor-dep-skip-v3-2-81c141ee0461@collabora.com>
-	<0efbca00-a2d6-4602-9e97-ee3d1573cb73@ursulin.net>
-Organization: Collabora
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TscUHgKW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1D501F000C1;
+	Wed,  2 Dec 2026 11:39:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796211605;
+	bh=VO+6gAJrOp59+MXrrq8Or1SjjZ3E7FM1oDCbJqbwEn4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=TscUHgKWcblAV7uG5RDGh4uklKJKNZC85pcLs5TzeT75J76DkjA6MIX+zcL88OT34
+	 R6SLQhYhAA+qetRkkCNxeDtYShd4Dhe2npw6OOFirkzXUflzj/gZLGgpSmLURH/iW3
+	 rhYh870i6nyQBnY0W5DYl34rGFynn4sx3K7l/FzhkFcj1AtukuLTzSzrCYmFZUC1ux
+	 QiTMJjQr6rbjzt5peQ3Kc4THB4kPcNknBvdLDKjCbLrZODSZlr7kNSzkmnGQ+mL8uY
+	 zJFbOxxQKAzG6pMK7+/HpZO48Q9VCEZBbVNQAGjnmf/+XCuqvYACE4Q8fHSmfjbt5o
+	 AwIi0WZi236Kw==
+From: Philipp Stanner <phasta@kernel.org>
+To: Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	Matthew Brost <matthew.brost@intel.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>,
+	Lyude Paul <lyude@redhat.com>,
+	"Joel Fernandes (NVIDIA)" <joel@joelfernandes.org>,
+	Boris Brezillon <boris.brezillon@collabora.com>,
+	Yuvan Shen <yuvi.shen@outlook.com>
+Cc: rust-for-linux@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	rcu@vger.kernel.org
+Subject: [PATCH v3 1/9] rust: rcu: Add RcuState
+Date: Wed,  2 Dec 2026 12:39:07 +0100
+Message-ID: <20261202113914.1660411-3-phasta@kernel.org>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261202113914.1660411-2-phasta@kernel.org>
+References: <20261202113914.1660411-2-phasta@kernel.org>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -82,73 +92,78 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Wed, 2 Dec 2026 09:11:02 +0000
-Tvrtko Ursulin <tursulin@ursulin.net> wrote:
+Currently, Rust's RCU abstractions only provide a full
+synchronize_rcu(). Many users, however, only want to wait for one grace
+period if a specific grace period has not already passed.
 
-> On 02/12/2026 09:00, Boris Brezillon wrote:
-> > All dependencies get added through drm_sched_job_add_dependency() or
-> > variants that call drm_sched_job_add_dependency() internally. At this
-> > point, the job is already attached an entity, and we can do the
-> > same-entity check there, so we don't insert the fence in the XArray in
-> > the first place.
-> > 
-> > Note that we keep the elimination logic in
-> > drm_sched_entity_add_dependency_cb() too, because dependencies returned
-> > by ::prepare_job() could also potentially be coming from the same
-> > entity.
-> > 
-> > Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
-> > ---
-> >   drivers/gpu/drm/scheduler/sched_entity.c |  8 +-------
-> >   drivers/gpu/drm/scheduler/sched_main.c   |  5 +++++
-> >   include/drm/gpu_scheduler.h              | 20 ++++++++++++++++++++
-> >   3 files changed, 26 insertions(+), 7 deletions(-)
-> > 
-> > diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
-> > index 03e68b4102d5..39419b3ac552 100644
-> > --- a/drivers/gpu/drm/scheduler/sched_entity.c
-> > +++ b/drivers/gpu/drm/scheduler/sched_entity.c
-> > @@ -473,13 +473,7 @@ static bool drm_sched_entity_add_dependency_cb(struct drm_sched_entity *entity,
-> >   	struct dma_fence *fence = entity->dependency;
-> >   	struct drm_sched_fence *s_fence;
-> >   
-> > -	if (fence->context == entity->fence_context ||
-> > -	    fence->context == entity->fence_context + 1) {
-> > -		/*
-> > -		 * Fence is a scheduled/finished fence from a job
-> > -		 * which belongs to the same entity, we can ignore
-> > -		 * fences from ourself
-> > -		 */
-> > +	if (drm_sched_entity_can_skip_dependency(entity, fence)) {
-> >   		dma_fence_put(entity->dependency);
-> >   		return false;
-> >   	}
-> > diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
-> > index 85a49e219837..5f123a5e39ff 100644
-> > --- a/drivers/gpu/drm/scheduler/sched_main.c
-> > +++ b/drivers/gpu/drm/scheduler/sched_main.c
-> > @@ -678,6 +678,11 @@ int drm_sched_job_add_dependency(struct drm_sched_job *job,
-> >   	if (!fence)
-> >   		return 0;
-> >   
-> > +	if (drm_sched_entity_can_skip_dependency(job->entity, fence)) {
-> > +		dma_fence_put(fence);
-> > +		return 0;  
-> 
-> I thought we could be braver and unwrap, snipping at the root much more 
-> than just the plain fences. As written it is not super exciting, but I 
-> am also not saying the two have to come together. It can be considered 
-> as a follow up.
+Add RcuState, an object identifying a grace period, and implement a
+method to conditionally synchronize for that grace period.
 
-Just sent a new version introducing a
-drm_sched_job_add_dependency_unwrapped() helper so drivers don't have
-to do that manually. Sorry for the fast iteration rate BTW, but I
-oscillate between mesa and kernel a lot these days, and every time I
-leave something unfinished on the kernel side it tends to rot and
-eventually fall through cracks, so I thought this time I'd try to push
-this through as fast as possible, especially since there seems to be no
-controversy on the proposed changes. Please let me know if you want me
-to slow things down a bit.
+Signed-off-by: Philipp Stanner <phasta@kernel.org>
+Suggested-by: Gary Guo <gary@garyguo.net>
+---
+ rust/helpers/rcu.c      |  5 +++++
+ rust/kernel/sync/rcu.rs | 35 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 40 insertions(+)
+
+diff --git a/rust/helpers/rcu.c b/rust/helpers/rcu.c
+index 481274c05857..570ee76b7247 100644
+--- a/rust/helpers/rcu.c
++++ b/rust/helpers/rcu.c
+@@ -11,3 +11,8 @@ __rust_helper void rust_helper_rcu_read_unlock(void)
+ {
+ 	rcu_read_unlock();
+ }
++
++__rust_helper void rust_helper_cond_synchronize_rcu(unsigned long cookie)
++{
++	cond_synchronize_rcu(cookie);
++}
+diff --git a/rust/kernel/sync/rcu.rs b/rust/kernel/sync/rcu.rs
+index 0daa1ac87d81..7cb5a7d31e57 100644
+--- a/rust/kernel/sync/rcu.rs
++++ b/rust/kernel/sync/rcu.rs
+@@ -86,3 +86,38 @@ pub fn synchronize_rcu() {
+     // SAFETY: `synchronize_rcu()` is always safe to be called from process context.
+     unsafe { bindings::synchronize_rcu() };
+ }
++
++/// An RCU grace period snapshot.
++///
++/// Useful for waiting for said grace period if necessary. If you just drop this
++/// object, nothing happens.
++#[derive(Copy, Clone)]
++pub struct RcuState(usize);
++
++impl RcuState {
++    /// Create a new RcuState. It stores an identifier of the current grace
++    /// period so that you can later water on it.
++    pub fn new() -> Self {
++        // SAFETY: `get_state_synchronize_rcu()` is always safe to be called.
++        let cookie: usize = unsafe { bindings::get_state_synchronize_rcu() };
++
++        Self(cookie)
++    }
++
++    /// Make sure that a full RCU grace period has passed since this RcuState
++    /// was created.
++    ///
++    /// Executes a [`synchronize_rcu()`] if that's not the case. Thus, you must
++    /// not call this in atomic context.
++    pub fn cond_synchronize(self) {
++        // SAFETY: This is the right cookie. The function runs in process context.
++        unsafe { bindings::cond_synchronize_rcu(self.0) };
++    }
++}
++
++impl Default for RcuState {
++    #[inline]
++    fn default() -> Self {
++        Self::new()
++    }
++}
+-- 
+2.56.0
+
