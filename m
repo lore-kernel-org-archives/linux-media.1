@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796212929;
-	b=bE5FbLghpLu/sYmv43lp90tT8jg0Ej7hnf7cb6fAElLTu9aOmAl0+40hBl9QLWeuK5Br
-	 C4JwL8Lt66LfhGWTpzMsqb1MhhCQGaooVRSJAKGokFippZsqJNZY1eZnvUCHfP0nWdGfZ
-	 Jq5ala10JDZn9Djx03MoUNSZUBBBfF1PvIxCjAWHH9SM9xlQtkJUvMxz/tCVtkFndopFd
-	 FxyqJkA07+lkJx1cqvVfqnaIS1Wiucawas2zBNt4syHyV7ZkXg/IcksmAG68k9VrchHQc
-	 krgTkE/tICu/gpJuK5KNFTU+d4Z6BEE8+e1AMTqZAn6PABeroB2AG3fg+5knYS6G5ww==
+	t=1796213035;
+	b=rnF1QJqEH78C4siD1p89iWNdHHWZR2KZWRiOdoGKN6PtQIhooRPLgkEQ2Y10P4/W2k2x
+	 HxQQ332eScCNKYy5A/Gc+OACtI0cC+OO/xgV3g4/BiASs+/DN8K+8D08YhAQSYCG3rUvf
+	 CuvULdVTjWqQ8N3cQpsiYTVNRs9YCKCvpfGZE3nKVqc5ceUQvSusyhO6kAVy2SBy0xUXV
+	 uQS0atL9a2X6+YjUnb7Yl5k31/jTFctchOQctqcp82MZZ9iJ+/YA7W4+GziG2BMxgRZ0s
+	 lHA/l7sww2QA9Ej047NE1ZHlWgyFXI22owwSEYMnxJL8hro8+Wbo4hASOz2xWh4sMKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796212929;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=5ykNddFLMjWOTfqJO8nVUs/I0DBVv7G84AbWxN9nyIU=;
-	b=ybXOqt+zvBV3+BYW8M4n6pvEU/F1t7ym+AhgeHwyeyaZb02ZXS9LgbygY1NA1NqQ5/oD
-	 p0O8H+3cvEYyyMiOQBAcnTk8Fd1/24NpD5pxKhbZny6/cKsuFA6JSPhjQQXKtAxeZyFWl
-	 g8G3ZNlT28WXDztu2QoI/PbI2h9LW4lrCW6CPTxgx2paS/BJ+RXJZElL90AYM3g4mc003
-	 a5RC94rvb1cusXPSzoyHV+yUR7lXW2HRMW5A1NvSQNOiK9xRPzaiiQ8fqc1KKnuFozIU4
-	 kC/XRbB1PHHC/pAQlOuAmwq04S74LpM71K5Fm6xnEFqsPfjlGX+pUgROuA0Votc3ebA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213035;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=HADXydiT/pZQBzzhX9RDVfJgO7Tu0tm/ef4Viz3X07w=;
+	b=mjQz4vL36xfDT/xydm0Ez/fBgl2mSHnAb9GzqCK5OcgsjRYHwLrPzvePLHIA2wqC5wlk
+	 sHK9kcQn4RsJxEFoRyOxlHzFlxTxViSAHwwSjbnVr6A3Pf7FpPAVXqQupf7VSZ4T20vTR
+	 RCwN0H4+NBz3QPaDMMaxNjDJ4oramrBEo7G1QECxY+gWsF9x03Hb+eUDa/n8Akg/k3KNT
+	 oOg4ED2bBuA+c61vK8HLr+FnYhXAQcvuHzSkK2AW1/q9D7+Vv28DDbDslCWtLWY5lQihs
+	 eN8JAzPZrvsjMJ44If/K2E8hSbAdNdta2rsdk/mzxfef/6+nWoqqqauSiJWQGMi/Duw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E29606A33A
-	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 12:02:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72E29606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4c467e19391so18177998b6e.3
-        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 04:02:09 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796212928; x=1796817728;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=5ykNddFLMjWOTfqJO8nVUs/I0DBVv7G84AbWxN9nyIU=;
-        b=LU+jZ3tjHf7fe4bapryFx4OqCxcJimM2l1llpSO+Ol52pNmR3f1OZt+ZMQMie/THVe
-         ZhWyIDxNN23w2QByk8pH49yYqBJ/Mgq9WxBb09qnXCTv5VPAGeEdLdKOSx/oqS4Dr0Lz
-         lnjAZSjDsb/VdHfgqmNvNFlMnFaiQt9fnY3c+Sqi7sutlK1AN8Cmo/5bRhVoUxWDQ3OM
-         YoMUZ1dT7ZtK9BdNu4LjV0sTpF9KK6Vs62xpHVK7sRTwFQ7KTwSQaGQBKnjLWOYLe9oT
-         gfzggaVXQmWi0qDd6BUL5CZ3T8MGMeqDOpGcTgPpOsMNQnHipmsT2NwbPQbwQp9gOdQl
-         Lm5g==
-X-Forwarded-Encrypted: i=1; AL+hErGyhxL3cGQkGh6jyAAur9f3FGhlmTH53oebOA2RpAsI5vqdGWkoY0/1mjn/6ghWCaeYaBCLiByKpGCHvg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ZcuamJB8Xbt8MloFNKh1+UavXUg2PaPw7DmFCOGX72a2QTPeQ
-	cMXBdDlDOEKv2ik0T4bTO+07c8aAgzEhgX0k4rn6HtMvR8wwNjq4f3Za1EfY/VI3X6ZMbgxwm6y
-	Shfi7kdlUZesUZuQUhoQGcWBKdDrhRQ7iUTHAUAXI71eK0DIr6DO+oilJVmk=
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D679B606A325;
+	Wed,  2 Dec 2026 12:03:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D679B606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=HADXydiT/p
+	ZQBzzhX9RDVfJgO7Tu0tm/ef4Viz3X07w=; b=kxv30m5NCRyY4Fv5Gkm9Jshmjr
+	5ZczvlAwuhEKqjG7aOrmRC/auLtRzFTsr0SkefSEg2y4VCcrfzEandddCgl11B16
+	QuOBmNOWsMNVsacuBB8fgN/farz9uS2iqdhPFX4AQTh/DsfMHMkijzIOVEjV6xi+
+	MRiaHmv+r2qbskhdI=
+Received: from q.localdomain (unknown [113.200.174.40])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkBWlvv3CBBrFIV3Ag--.3638S2;
+	Wed, 02 Dec 2026 20:03:30 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Bluecherry Maintainers <maintainers@bluecherrydvr.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH] media: tw5864: Keep video state alive until the last file is closed
+Date: Wed,  2 Dec 2026 20:03:03 +0800
+Message-Id: <20261202120303.15306-1-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,146 +59,161 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:4fe3:b0:4b9:e6ab:d07a with SMTP id
- 5614622812f47-57a0a503358mr42785208b6e.26.1796212928535; Wed, 02 Dec 2026
- 04:02:08 -0800 (PST)
-Date: Wed, 02 Dec 2026 04:02:08 -0800
-In-Reply-To: <6b088253.28411dd9.2968b4.0009.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b1008c0.449a30c8.3a672f.00f3.GAE@google.com>
-Subject: Re: [syzbot] [media?] general protection fault in __media_device_register
-From: syzbot <syzbot+8769efb8c3d52870334c@syzkaller.appspotmail.com>
-To: hverkuil@kernel.org, laurent.pinchart@ideasonboard.com, 
-	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, mchehab@kernel.org, 
-	mchehab@osg.samsung.com, sakari.ailus@linux.intel.com, 
-	syzkaller-bugs@googlegroups.com, wangjichen@kaihong.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BLQMCkBWlvv3CBBrFIV3Ag--.3638S2
+X-Coremail-Antispam: 1UD129KBjvJXoW3GF1Utry3GFW5Xw4fCFy8Zrb_yoW7Xr1kpa
+	9xXa4Yya47KF4Dua17Jw42gF95Zan3X3yrCrWUGw18trsxuFy8AryrXFyUJrW8Xa97CF4j
+	qryjgF4UWr45uFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvlb7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_JF0_Jw1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr
+	0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY
+	17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcV
+	C0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY
+	6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvj
+	DU0xZFpf9x07j5txhUUUUU=
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUPCWsO4trEtAAAsv
 
-syzbot has found a reproducer for the following issue on:
+Unbinding a TW5864 device while a video file is open can leave that file
+pointing to freed driver state. The input, video_device, VB2 queue and
+control handler are embedded in a devres allocation. Unregistering the
+video nodes does not wait for all open files to be closed, but remove
+frees the control handlers immediately and devres then frees the inputs.
+Closing an old file or registering a new video node can consequently
+access freed memory.
 
-HEAD commit:    693c2e04e3f1 mm: kvmalloc: Bail if called with soft or har..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=159dd903580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=8979a1c07b42ca5b
-dashboard link: https://syzkaller.appspot.com/bug?extid=8769efb8c3d52870334c
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=139dd903580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=101e88cd580000
+Allocate the parent independently of devres and free it from the
+v4l2_device release callback. The references taken for registered video
+nodes then keep the parent alive until all files have gone away. Release
+each control handler and input mutex from the video_device release
+callback, after file-handle and event cleanup has finished. Hold a PCI
+device reference for the same lifetime.
 
-Downloadable assets:
-disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-693c2e04.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/023ae32ca246/vmlinux-693c2e04.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/8a559f2e0c51/bzImage-693c2e04.xz
+Keep the initial V4L2 reference until probe failure or remove has finished
+cleaning up the hardware, queues and buffers. Explicitly free the managed
+IRQ before cancelling frame work so the handler cannot queue new work
+after the work has been drained or outlive the parent allocation.
 
-The issue was bisected by AI to:
+Fixes: 34d1324edd31 ("[media] pci: Add tw5864 driver")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+---
+ drivers/media/pci/tw5864/tw5864-core.c  | 25 +++++++++++++++++++++----
+ drivers/media/pci/tw5864/tw5864-video.c | 11 +++++++++--
+ 2 files changed, 30 insertions(+), 6 deletions(-)
 
-commit 37ecc7b1278f4184a6869504f7074b4a54f112c5
-Author: Mauro Carvalho Chehab <mchehab@osg.samsung.com>
-Date:   Wed Jan 27 09:07:24 2016 +0000
+diff --git a/drivers/media/pci/tw5864/tw5864-core.c b/drivers/media/pci/tw5864/tw5864-core.c
+index 7e38900f71c34f2d0cebd98b63fd5e5ca69ed0cd..1fd6e9ba256a2da413e046ba40f947044658f2cb 100644
+--- a/drivers/media/pci/tw5864/tw5864-core.c
++++ b/drivers/media/pci/tw5864/tw5864-core.c
+@@ -238,25 +238,35 @@ static void tw5864_timer_isr(struct tw5864_dev *dev)
+ 	}
+ }
+ 
++static void tw5864_release(struct v4l2_device *v4l2_dev)
++{
++	struct tw5864_dev *dev =
++		container_of(v4l2_dev, struct tw5864_dev, v4l2_dev);
++
++	pci_dev_put(dev->pci);
++	kfree(dev);
++}
++
+ static int tw5864_initdev(struct pci_dev *pci_dev,
+ 			  const struct pci_device_id *pci_id)
+ {
+ 	struct tw5864_dev *dev;
+ 	int err;
+ 
+-	dev = devm_kzalloc_obj(&pci_dev->dev, *dev);
++	dev = kzalloc_obj(*dev);
+ 	if (!dev)
+ 		return -ENOMEM;
+ 
+ 	snprintf(dev->name, sizeof(dev->name), "%s:%s", DRIVER_NAME,
+ 		 pci_name(pci_dev));
+ 
++	dev->pci = pci_dev_get(pci_dev);
++	dev->v4l2_dev.release = tw5864_release;
+ 	err = v4l2_device_register(&pci_dev->dev, &dev->v4l2_dev);
+ 	if (err)
+-		return err;
++		goto free_dev;
+ 
+ 	/* pci init */
+-	dev->pci = pci_dev;
+ 	err = pcim_enable_device(pci_dev);
+ 	if (err) {
+ 		dev_err(&dev->pci->dev, "pcim_enable_device() failed\n");
+@@ -308,6 +318,11 @@ static int tw5864_initdev(struct pci_dev *pci_dev,
+ 	tw5864_video_fini(dev);
+ unreg_v4l2:
+ 	v4l2_device_unregister(&dev->v4l2_dev);
++	v4l2_device_put(&dev->v4l2_dev);
++	return err;
++free_dev:
++	pci_dev_put(dev->pci);
++	kfree(dev);
+ 	return err;
+ }
+ 
+@@ -317,13 +332,15 @@ static void tw5864_finidev(struct pci_dev *pci_dev)
+ 	struct tw5864_dev *dev =
+ 		container_of(v4l2_dev, struct tw5864_dev, v4l2_dev);
+ 
+-	/* shutdown subsystems */
++	/* Drain the IRQ handler before cancelling the work it can schedule. */
+ 	tw5864_interrupts_disable(dev);
++	devm_free_irq(&pci_dev->dev, pci_dev->irq, dev);
+ 
+ 	/* unregister */
+ 	tw5864_video_fini(dev);
+ 
+ 	v4l2_device_unregister(&dev->v4l2_dev);
++	v4l2_device_put(&dev->v4l2_dev);
+ }
+ 
+ static struct pci_driver tw5864_pci_driver = {
+diff --git a/drivers/media/pci/tw5864/tw5864-video.c b/drivers/media/pci/tw5864/tw5864-video.c
+index 0a08708e52b08283074db66611969312762182a8..593c01641c081c6c35e70209e4936a9052e71b94 100644
+--- a/drivers/media/pci/tw5864/tw5864-video.c
++++ b/drivers/media/pci/tw5864/tw5864-video.c
+@@ -918,11 +918,19 @@ static const struct v4l2_ioctl_ops video_ioctl_ops = {
+ #endif
+ };
+ 
++static void tw5864_video_release(struct video_device *vdev)
++{
++	struct tw5864_input *input = video_get_drvdata(vdev);
++
++	v4l2_ctrl_handler_free(&input->hdl);
++	mutex_destroy(&input->lock);
++}
++
+ static const struct video_device tw5864_video_template = {
+ 	.name = "tw5864_video",
+ 	.fops = &video_fops,
+ 	.ioctl_ops = &video_ioctl_ops,
+-	.release = video_device_release_empty,
++	.release = tw5864_video_release,
+ 	.tvnorms = TW5864_NORMS,
+ 	.device_caps = V4L2_CAP_VIDEO_CAPTURE | V4L2_CAP_READWRITE |
+ 		V4L2_CAP_STREAMING,
+@@ -1190,7 +1198,6 @@ static int tw5864_video_input_init(struct tw5864_input *input, int video_nr)
+ static void tw5864_video_input_fini(struct tw5864_input *dev)
+ {
+ 	vb2_video_unregister_device(&dev->vdev);
+-	v4l2_ctrl_handler_free(&dev->hdl);
+ }
+ 
+ void tw5864_video_fini(struct tw5864_dev *dev)
 
-    [media] em28xx: add media controller support
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=cc710625-e1fd-46cf-b43b-f649c55c924b
-
-AI-generated root cause summary:
-In drivers/media/usb/em28xx/em28xx-cards.c, em28xx_init_dev() calls
-em28xx_media_device_init() without checking its return value. When the
-kzalloc_obj(*mdev) allocation in em28xx_media_device_init() fails and returns
--ENOMEM, dev->media_dev remains NULL while device initialization continues.
-Later in em28xx_usb_probe(), media_device_register(dev->media_dev) is called
-unconditionally with dev->media_dev == NULL, triggering a NULL-pointer
-dereference in __media_device_register() at mdev->devnode = devnode.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=8769efb8c3d52870334c
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+8769efb8c3d52870334c@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 37ecc7b1278f ("[media] em28xx: add media controller support")
-
-R13: 0000000000000000 R14: 00007f78f6e35fa0 R15: 00007f78f6e35fa0
- </TASK>
-em28xx 5-1:0.0: Config register raw data: 0xfffffffb
-em28xx 5-1:0.0: AC97 chip type couldn't be determined
-em28xx 5-1:0.0: No AC97 audio processor
-Oops: general protection fault, probably for non-canonical address 0xdffffc0000000001: 0000 [#1] SMP KASAN NOPTI
-KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
-CPU: 0 UID: 0 PID: 5833 Comm: syz.3.31 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-RIP: 0010:__media_device_register+0x6e/0x3c0 drivers/media/mc/mc-device.c:745
-Code: 30 89 6e 06 ba 60 05 00 00 be c0 0d 00 00 e8 b9 5f 0d fa 48 85 c0 0f 84 7a 01 00 00 49 89 c6 4d 8d 6f 08 4d 89 ec 49 c1 ec 03 <41> 80 3c 1c 00 74 08 4c 89 ef e8 a3 61 19 fa 4c 89 2c 24 4d 89 75
-RSP: 0018:ffffc9000d1f77c0 EFLAGS: 00010202
-RAX: ffff8880142f5000 RBX: dffffc0000000000 RCX: 90435aea4802f800
-RDX: 00000000000016c9 RSI: ffffffff8e6b0246 RDI: 00000000ffffffff
-RBP: 0000000000000000 R08: ffffffff91be6dbf R09: 1ffffffff237cdb7
-R10: dffffc0000000000 R11: fffffbfff237cdb8 R12: 0000000000000001
-R13: 0000000000000008 R14: ffff8880142f5000 R15: 0000000000000000
-FS:  0000555578874500(0000) GS:ffff88808a9e5000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007f2e577dbd50 CR3: 0000000043067000 CR4: 0000000000352ef0
-Call Trace:
- <TASK>
- em28xx_usb_probe+0x1c5e/0x2dd0 drivers/media/usb/em28xx/em28xx-cards.c:4444
- usb_probe_interface+0x751/0xe00 drivers/usb/core/driver.c:399
- call_driver_probe drivers/base/dd.c:-1 [inline]
- really_probe+0x254/0xae0 drivers/base/dd.c:707
- __driver_probe_device+0x1e8/0x360 drivers/base/dd.c:869
- driver_probe_device+0x4f/0x240 drivers/base/dd.c:899
- __device_attach_driver+0x270/0x410 drivers/base/dd.c:1027
- bus_for_each_drv+0x258/0x2f0 drivers/base/bus.c:500
- __device_attach+0x2bd/0x430 drivers/base/dd.c:1131
- proc_ioctl+0x409/0x660 drivers/usb/core/devio.c:2370
- proc_ioctl_default+0xc4/0x110 drivers/usb/core/devio.c:2405
- usbdev_do_ioctl drivers/usb/core/devio.c:2769 [inline]
- usbdev_ioctl+0x139d/0x21a0 drivers/usb/core/devio.c:2829
- vfs_ioctl fs/ioctl.c:52 [inline]
- __do_sys_ioctl fs/ioctl.c:598 [inline]
- __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:584
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f78f6ba9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007ffd452e6878 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
-RAX: ffffffffffffffda RBX: 00007f78f6e35fa0 RCX: 00007f78f6ba9c99
-RDX: 0000200000000340 RSI: 00000000c0105512 RDI: 0000000000000004
-RBP: 00007ffd452e68e0 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000002
-R13: 0000000000000000 R14: 00007f78f6e35fa0 R15: 00007f78f6e35fa0
- </TASK>
-Modules linked in:
----[ end trace 0000000000000000 ]---
-RIP: 0010:__media_device_register+0x6e/0x3c0 drivers/media/mc/mc-device.c:745
-Code: 30 89 6e 06 ba 60 05 00 00 be c0 0d 00 00 e8 b9 5f 0d fa 48 85 c0 0f 84 7a 01 00 00 49 89 c6 4d 8d 6f 08 4d 89 ec 49 c1 ec 03 <41> 80 3c 1c 00 74 08 4c 89 ef e8 a3 61 19 fa 4c 89 2c 24 4d 89 75
-RSP: 0018:ffffc9000d1f77c0 EFLAGS: 00010202
-RAX: ffff8880142f5000 RBX: dffffc0000000000 RCX: 90435aea4802f800
-RDX: 00000000000016c9 RSI: ffffffff8e6b0246 RDI: 00000000ffffffff
-RBP: 0000000000000000 R08: ffffffff91be6dbf R09: 1ffffffff237cdb7
-R10: dffffc0000000000 R11: fffffbfff237cdb8 R12: 0000000000000001
-R13: 0000000000000008 R14: ffff8880142f5000 R15: 0000000000000000
-FS:  0000555578874500(0000) GS:ffff88808a9e5000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007f2e577dbd50 CR3: 0000000043067000 CR4: 0000000000352ef0
-----------------
-Code disassembly (best guess):
-   0:	30 89 6e 06 ba 60    	xor    %cl,0x60ba066e(%rcx)
-   6:	05 00 00 be c0       	add    $0xc0be0000,%eax
-   b:	0d 00 00 e8 b9       	or     $0xb9e80000,%eax
-  10:	5f                   	pop    %rdi
-  11:	0d fa 48 85 c0       	or     $0xc08548fa,%eax
-  16:	0f 84 7a 01 00 00    	je     0x196
-  1c:	49 89 c6             	mov    %rax,%r14
-  1f:	4d 8d 6f 08          	lea    0x8(%r15),%r13
-  23:	4d 89 ec             	mov    %r13,%r12
-  26:	49 c1 ec 03          	shr    $0x3,%r12
-* 2a:	41 80 3c 1c 00       	cmpb   $0x0,(%r12,%rbx,1) <-- trapping instruction
-  2f:	74 08                	je     0x39
-  31:	4c 89 ef             	mov    %r13,%rdi
-  34:	e8 a3 61 19 fa       	call   0xfa1961dc
-  39:	4c 89 2c 24          	mov    %r13,(%rsp)
-  3d:	4d                   	rex.WRB
-  3e:	89                   	.byte 0x89
-  3f:	75                   	.byte 0x75
