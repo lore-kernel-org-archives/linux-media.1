@@ -1,89 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209801;
-	b=kcwsvT864a3K/oM+CendoPxAkvC+JWqpBSeL7C2fzRbE1EnwXK2o0guMq45TOp8qOTLH
-	 09xM+kLWSQr0yH5QCvm7M+abL0oVKRV1LAuQKU3ru3AkHXxEAPZiPJPBe1L2nlvpY/aDb
-	 NxcsrQkKgKb/+avKN9M1MGVmS6xpd3zHB48sV6dKOOvA2LtH4gXXhnTV7LNiYcqo+/59X
-	 QLJj2yaCQ0Re67y190iRIfPjaGBTbwd5YvgsVNhNEQ+IGc/silQb/30QaBSYqHeC2bj98
-	 8hY9CFarQzMax4OAXaCexeuNFbuRhiOrBxybEj47bNe71s6fpIaGGJjREvWz3tkHt/g==
+	t=1796210310;
+	b=d2FQ6AfAF2SAYP0t7182Nzw3qjEB//1SMPU1wJTThDEtZaRZt58Wc1RiE33gYbMiF4jl
+	 cHBqU3jT9TSL2WmULJuyN8k4YGwAQvVA7ajFIbeDHTyb+OSXDFAZav2hOY8gOkSJJ89t5
+	 /Zp2/vqwL1/kB3d1vlNZFFkikzux0Yhhc05cBa2TAZmPNLgI9G3xkhK8ta58DRO5zC4bx
+	 GPeFhug8pheaPqcLRji4rtMJ1zEyTX3vvtYbUUga8aZk2c9UQwslhjUjK+sOQeDPxEWZK
+	 xfTmMkOen+6SYhpJoovyFZoKGbBgR/5YZs+mUTNMIg2xx8PMaX6U/3Gn3OSYtZ7Oa/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210310;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=GLYrHA1uoQUtTJgM3/TYIUg4w9ePXfgLxgWylqwOZWk=;
-	b=T2X+XFi8GmSYdA3UF9fbuux8I14Ak2dWwKJkiNp1TYDxCq2hW5sx68G31p364lgVeLMe
-	 Z3mu9iTvJ/I9Cz4f96wfjL6t9hXZCTelTZ6ZiKdGIquqwq9G6b6+9pEMiie/UvCH5JUiM
-	 PlQ2VqyU0nqNc25y3DGKHvk1FsK2lENQ9NfgewWASyEw//qbWYC0m1HqVtj1vqlIfHfgN
-	 BAf/b16i1qKue5frymYsBllqU40hGnoBf8JHq1fcmr0mB9h4Et/womvYj0NnA5DkpwmZ/
-	 M/xC4qO2jr+yT/V4LH4pLXENLkPyTSyDwYfHDQjWj0uAl0SPNdEYsoG3f4R4fsacHXA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=EODEg5bYKtcmB/erwWbnX0+dUhpNVVjESaqQdrOlO/k=;
+	b=I8Jl9wfP1W1XZoNu4Wj39mpohjJ6ZLqvlqfwxnxZ9o/Fbg0M6xtvEpR8ZLk1Sxf/+vk4
+	 whoQvP27b5YyJfM1+KGZ8ggf+VgP6vXb2bBqlhNHsnUAjuYJBtOvnJGCjROUuo9MM1Dsj
+	 dadjPrZfRdNmBLeYMJLCPdBH9CRUPs/bJMAQ+omvMWoVTWKsaGc7e/TSbcq3am8YTnY0q
+	 0Gundf9egHXI2hr1ODarIdmqUICM5QHC7ggRn03fu5cwWxC5MiGjSQh4b9g8rV/seCS/p
+	 igpmfluu9SaPXX5ngXSONaExBwRBkCLWkg+LVvZCorkKHSaLMGB8FxuWgylWNOJqlDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d2ZCMtSB;
-	arc=none smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="Lsv14/L/";
+	arc=none smtp.remote-ip=209.85.167.46
+Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D62B7606A31A
-	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 11:10:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D62B7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F328E606A329
+	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 11:18:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F328E606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d2ZCMtSB
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6bc48670261so2388341a12.1
-        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 03:10:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Lsv14/L/
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c09dbe96b1so833441e87.3
+        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 03:18:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796209799; x=1796814599; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GLYrHA1uoQUtTJgM3/TYIUg4w9ePXfgLxgWylqwOZWk=;
-        b=d2ZCMtSBAS3vXZwy6gUadlaoxmLyq+g19BdvspooScSh1IAchYmNuvC38MSgqyUzim
-         Il5q/FzER9cC/vcHVHdLT9NJ9nJfekuxCCNU6qq3nd7xfWffAhkNtaHutL9O+KxnvlLW
-         ISaC1gdjh6nC9+Plfa6Qf0h7frhW36sl2OdR9/FpZhk2nasucppBBnq850pK4ip7dQSA
-         zFoIjvCQ8KdpU/qeyUWyJPePASRYvz2mM1NVH3dYLfNBvV1UjsDZwDoqeDEhuwVESSMp
-         hsWK7OUwA6EsyS/Sek/eWtV2WewTTj0opuMoTZ24ZcPHo8xohh6nfu21rFCWlOX3HnYd
-         GgNA==
+        d=linaro.org; s=google; t=1796210308; x=1796815108; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EODEg5bYKtcmB/erwWbnX0+dUhpNVVjESaqQdrOlO/k=;
+        b=Lsv14/L/c86s76EIhEOB2CloKZFDQHQnfej3N+dLrTg7VQ4rXtpKa9eQWITk+k0QnB
+         +ziBYSpzSTJoUOiKs90x6fMxdQytYJgz/kabXggrQdZdFPIZA/j0mx6wxvPygFc/CnsK
+         wJ87O4NW7LFP7ibucxmNiTvtCGX+fplGbK3IOH7VFZdeSly1GFI7b/b2TwkQERlLkX+i
+         2/n5tNxFxCiyijLLBVkzn7r3+8OQnu9tVlfLaWWTW170tql0MlN3DVyCMkfsfKP2RCau
+         1C5MjNlBZ2a5eard8MglnClmtFXX80+MYJHJ8/2GAr9DgZ26Jbb+1gFr+Glg5tFEx4NL
+         OsGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796209799; x=1796814599;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GLYrHA1uoQUtTJgM3/TYIUg4w9ePXfgLxgWylqwOZWk=;
-        b=s9fTAc8shBd7Xo2GTLgTw7AF5StK6sdGm647l98G8G29Pzs9I0ftTyihmv8WfyYgeQ
-         A8X5/HCI3PLsK9A7hZv+nERBqzgmDFwWDG1rcPgWTcQxsa6bUXuPw+6P3Nt3R3i2P6TT
-         gu69fPMHxGixIFpLBpG+l6D1VYIi7oHwicx6HwVwDVm4WflF/5x7ek8/szV0Ht8pMTr3
-         KWK7zj4LLMTHtBe8RD3F3jJG/NlbbksD0VGTY5gTyYoikLp4iXOxxvzRDkrWh/3VaN98
-         ZVLQlN7+caf0TU/9RgPCOAUzz40aYnt8Xbncc44Uf0iVjZEPJYBC+OWL3B7tDy+1h5Yr
-         bh5Q==
-X-Gm-Message-State: APuU4Z8Mijahh8igt1TkckHa0GiOZOosavvaZ1oagbmZUqCGeGp7uk0d
-	O8b0YqAmg38WmwxxfPCxXPDRFsDeszGRtvL7sppwNDmxUQIlM4x2TuzKwyDg6pkgbqk=
-X-Gm-Gg: AZFdTZf6A8lEsd5N7zHLR74tO4CJa1mHyOZXk+bkNx1gYA8/EzIorwHiqL+d2+5atec
-	WctKGgRVsVC1y50oV6sqmvCX2L+YSX8QYEgB3GvguuUOzaaFGoLL/oi/ltoa2e+hCjXOQB9wQwD
-	pfdo7GUToVQzb8tzQ2htgp6QGzflR9yfwBCdmodjypokDEP2XB/qgjUCrLBIfbeDzpJUL39N2/d
-	Ts/db17q9aAV8o0D4PKa2RB/THCollLqocXRQhz0kxUXFpBfXe5xPEadx75Z/eL0thgTy14jlOo
-	66qVWhPoHxKwLx0zPj89XF+KPH3X2/DH8p4468pqIe/0y19pEq4kQxEe0cT63ALQzvgJ5Ww/cHr
-	40JCUUyM2ZlLwLsz64vXS0Rw+9Egl0qG7sv1PmmroRbjlEiNNN4VD33tYw9LOVq1p03iG2wuAsY
-	Sm92kEXOcyZcrqFp0npvOQwcoaC2FPI5V4jVXQNzHgA8uiNopQHyJZ2kTwfmIKocAW50wXzFTT5
-	tMSU3f7bj0vWMU8K7YbnY7Y4FitEYFiX5dkmH1YOaWTn1Zt1+gqz2rKUhxKKa9pxs+6PeYE7WmV
-	xwvOhce5tD1L3w+bPlA+10C6zR6sjMvZgNUbCkGm/lvm9q+RDRF6pCVivMiB62yBC6f1orQKq14
-	HaAo9vIFg5ecOYGv4S0Cdv7+dwJ0iPyb0IHkDQe7k+fpr+46UgvWlJBMt1Lomnkuas07gf1QS18
-	DxFilP37WPeaoDvtpjG+HdzebnDmTbkN9atnvOSmsofAHEHd5uOGPnhp+/PZzArgB7J/Y6ZHeTq
-	JHYQK0+HPc=
-X-Received: by 2002:a17:906:99c9:b0:c48:a838:c17e with SMTP id a640c23a62f3a-c5131848f19mr3136196366b.14.1796209799112;
-        Wed, 02 Dec 2026 03:09:59 -0800 (PST)
-Received: from [192.168.100.100] (87-205-15-91.static.ip.netia.com.pl. [87.205.15.91])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae8ce16sm1314920966b.37.2026.12.02.03.09.58
+        d=1e100.net; s=20260707; t=1796210308; x=1796815108;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EODEg5bYKtcmB/erwWbnX0+dUhpNVVjESaqQdrOlO/k=;
+        b=RPjv/tMJJnm9ncrWjwoXAjmremOz+9li6KdkDsZDYWL8Ip+hwQ4C0ZKmgmxo8XYOe8
+         y7FomvhscfZjaNRyGpKLaVFTT8qxvta+GUQk0j+qVClCk4mFc14y9m2+Pxzu4WJGGNrh
+         oa+09Mp0yMq2rsH45ctFfz87e3a1+XwibQDUwx/MBbDFm7KvvsbHT99nW1kOUxVgfR5g
+         BoHT209ca4hh8AQ/kDASf1JQnZUKqyggzb3/siFisZVmeEt3kImJLpeA+We5bwZR3zY0
+         l0U6AtkerLB6szd93IdKXEljfdDu05PrO9DNQZJsDMN+qsIVXWNbd1VyQWGGDzLVksdn
+         Y0sw==
+X-Forwarded-Encrypted: i=1; AL+hErF/cVFvbRWFbWg50TTijegUpEEd9e2Y88HzIT7ld3UF3HiNKJWh1/wfyPsDLgJoLcu8Km+EoyqhaIYcmw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+XDBTHicmoIpnitOOE7L5GFfR4ohIb4P76/JwLD8Wd+aJ08tlg
+	4NcbtPgvq2W842+KU+anlp7gevj+NreiE3wWKRafY8ZOgaTCWa+VWWvCwReJbJBg8Qs=
+X-Gm-Gg: AZFdTZdzCwUPPDIwjNIMNcr+9a6JHt1kORq8kGOQkILNNWK7wJzPl2Xt/ORW39PDkAS
+	cDmIZ55ODeRni2jOhxMYo3/Z/CqUZPmN5JTCMcc/DFMOcAp6qEzt/zbGR0MXPqXBJeTk+8/0Ut/
+	aDjeLiK1SOanZhyUTQeG5IpZGXaQ/FuUyUQGOtl8btNSCSNLrOSNw0bbPzfMVYTzBW+hLrQSP55
+	LzzKEf9Dy+mTG8qpfQQObyk3nHPvTAFA7kcEvN/8R0xbZ6Vmfhgbknm76LHghX+W2q2Wa3CzFqW
+	b0fMKJm01kSSJOZs9bwot/AaU2T4BNWM4CKeW3EohW8FjCJ70Bvexkq8r+l6CuBA9hdcSCLuA6s
+	UT99agc1Yc+dV4wNVgFNZWckAgAdnOQlYYhnaTEHzOl0ild5KPRUOG0Vr/PMwLIpzgtKkXqxfFH
+	qEuip6Y2mXsP2paNvwGOD1j7Ln+jkY9iHAfZYc1uFCUzODAxwwroq6y7nP0uMwRPq1n+JeGQam2
+	CpR0HVMe60Qd6Ns9G/rbOIEE4srILO4zdVYtdkvRKn/BHV69bZrKu/mnUy8mRa7aKfAeM3h/jqe
+	FNZiQKyMFXdA881SwO2SYG+NUOC5ahIeBW18a7HUHNfiTedUGJoXoQXbTucE7ZmvA1gP4He/tBQ
+	UNMIrvEk=
+X-Received: by 2002:a05:6512:1151:b0:5c0:62:7fc3 with SMTP id 2adb3069b0e04-5c1bc7ceb5fmr16920843e87.5.1796210308110;
+        Wed, 02 Dec 2026 03:18:28 -0800 (PST)
+Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bcf33a96sm9868484e87.11.2026.12.02.03.18.26
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 03:09:58 -0800 (PST)
-Message-ID: <58f4675d-7cb0-4517-8837-427c8ac78880@gmail.com>
-Date: Wed, 2 Dec 2026 12:09:58 +0100
+        Wed, 02 Dec 2026 03:18:27 -0800 (PST)
+Message-ID: <da7b88c6-8102-487f-a5b7-8cb83f0995b9@linaro.org>
+Date: Wed, 2 Dec 2026 13:18:26 +0200
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -94,62 +92,99 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: dvb-core: avoid dropping device ref on frontend
- open failure
-To: Yousef Alhouseen <alhouseenyousef@gmail.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, syzbot+40339ea82afa8184ad5d@syzkaller.appspotmail.com
-References: <20260628091844.37577-1-alhouseenyousef@gmail.com>
-Content-Language: en-US
-From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-In-Reply-To: <20260628091844.37577-1-alhouseenyousef@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH v8 22/23] arm64: dts: qcom: eliza-mtp: Enable rear camera
+To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
+ Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Robert Foss
+ <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Frank Li <Frank.Li@nxp.com>
+Cc: linux-phy@lists.infradead.org, linux-media@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org
+References: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
+ <20261202-add-support-for-camss-on-sm8750-v8-22-a07210023c55@oss.qualcomm.com>
+From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+In-Reply-To: <20261202-add-support-for-camss-on-sm8750-v8-22-a07210023c55@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 6/28/26 11:18, Yousef Alhouseen wrote:
+On 12/2/26 11:59, Wenmeng Liu wrote:
+> Enable the rear camera on the Eliza MTP: a Samsung S5KJN1 on CCI1 I2C
+> bus 0, connected to CSIPHY2 over four data lanes. The sensor takes MCLK2
+> at 24 MHz, is powered from the PM8010 regulators added in the previous
+> patch and is reset through GPIO125.
+> 
+> Also enable CAMSS, CSIPHY2 and CCI1.
+> 
+> Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+> ---
+>   arch/arm64/boot/dts/qcom/eliza-mtp.dts | 71 ++++++++++++++++++++++++++++++++++
+>   1 file changed, 71 insertions(+)
+> 
+> diff --git a/arch/arm64/boot/dts/qcom/eliza-mtp.dts b/arch/arm64/boot/dts/qcom/eliza-mtp.dts
+> index af7450fa2020d29a4ce98eb958dabd0cd8c61860..c0d3e67b66a75200b7b390fe7a2457a42573d3a6 100644
+> --- a/arch/arm64/boot/dts/qcom/eliza-mtp.dts
+> +++ b/arch/arm64/boot/dts/qcom/eliza-mtp.dts
+> @@ -6,6 +6,7 @@
+>   /dts-v1/;
+>   
+>   #include <dt-bindings/gpio/gpio.h>
+> +#include <dt-bindings/media/video-interfaces.h>
+>   #include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
+>   #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
+>   #include "eliza.dtsi"
+> @@ -538,6 +539,69 @@ vreg_l7n: ldo7 {
+>   	};
+>   };
+>   
+> +&camss {
+> +	status = "okay";
+> +};
+> +
+> +&camss_csiphy2_in_port {
+> +	camss_csiphy2_in_ep: endpoint {
+> +		data-lanes = <1 2 3 4>;
+> +		remote-endpoint = <&csiphy2_out_ep>;
+> +	};
+> +};
+> +
+> +&cci1 {
+> +	status = "okay";
+> +};
+> +
+> +&cci1_i2c0 {
+> +	camera@56 {
+> +		compatible = "samsung,s5kjn1";
+> +		reg = <0x56>;
+> +
+> +		reset-gpios = <&tlmm 125 GPIO_ACTIVE_LOW>;
+> +		pinctrl-0 = <&cam_mclk2_default &cam2_reset_default>;
+> +		pinctrl-names = "default";
+> +
+> +		clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK2_CLK>;
+> +		assigned-clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK2_CLK>;
+> +		assigned-clock-rates = <24000000>;
+> +
+> +		vdda-supply = <&vreg_l4m>;
+> +		vddd-supply = <&vreg_l2m>;
+> +		vddio-supply = <&vreg_l5n>;
+> +
+> +		port {
+> +			s5kjn1_out_ep: endpoint {
+> +				data-lanes = <1 2 3 4>;
 
-Hi Yousef,
+The same thing about the sensor, 'data-lanes' property is fixed, which makes
+its description redundant.
 
-On Sun, Jun 28, 2026 at 11:18:44AM +0200, Yousef Alhouseen wrote:
-> dvb_device_open() takes a device reference before calling the frontend
-> open callback and drops that reference itself if the callback fails.
-> However, the frontend error path calls dvb_generic_release(), which drops
-> the same reference while merely trying to undo the user counters changed
-> by dvb_generic_open().
-
-The same double put is behind the older syzbot report "KASAN:
-slab-use-after-free Read in dvb_device_open", open since December
-2024. With vidtv it can be hit on demand: open the frontend read-write
-while another thread keeps sending the opener a caught signal, so that
-dvb_frontend_start() returns -EINTR after dvb_generic_open() has
-succeeded. On v7.4-rc4 with the syzbot config, the second such failure
-frees the frontend's dvb_device while dvb_minors[] still points to it,
-and the next open gives exactly the syzbot report. Failing the
-kthread_create_info allocation with fail-nth does the same through
--ENOMEM, and a single failure followed by an unbind of vidtv ends in a
-use-after-free in dvb_media_device_free(). The syzbot program itself
-gets -EINTR on every frontend open, which is why it hits the bug within
-seconds. I can post the small test program if that helps.
-
-With this patch on v7.4-rc4 (it still applies, with an offset after
-the dvb_frontend_open() split), 200 interrupted opens and repeated
--ENOMEM failures leave the device usable, a second writer still gets
--EBUSY, unbinding vidtv after a failed open is clean, and the syzbot C
-and syz reproducers of the older report run cleanly.
-
-Two remarks on the tags. The double put on this path exists only since
-a2dd235df435 ("media: dvbdev: drop refcount on error path in
-dvb_device_open()"). With 0fc044b2b5e2 alone the dvb_generic_release()
-call balanced the reference taken in dvb_device_open(), so I think the
-Fixes tag should name a2dd235df435 instead. And the same patch can
-close the older report:
-
-  Reported-by: syzbot+1eb177ecc3943b883f0a@syzkaller.appspotmail.com
-  Closes: https://syzkaller.appspot.com/bug?extid=1eb177ecc3943b883f0a
-
-Tested-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-
-Thanks,
 -- 
-Krystian Kaniewski
+Best wishes,
+Vladimir
