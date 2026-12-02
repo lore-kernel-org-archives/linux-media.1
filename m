@@ -1,107 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796216309;
-	b=SAj13jX7yCKI9vmfhFxOInBrHPmYYrWTb0/nBVf7UegvPXC6hH9jsC26wLnEHy+o4V9u
-	 mYb3FvyM+cmnYDL1sqgsasauaZayOuZ2w9vJD0flbXcaV6ceNJkBkxNoM2sXzTdoPbisI
-	 gR5yo9DkgfJUs0Spt/mmCUYPA836BzSRNGVJW6vwtOq+Xv/c/4aVCpzdOFOl6DJZ0nGb6
-	 Yt0TxeglFkOlTt05lH6oKUooSA5RqyUM3yKv+d1gl6h/1qCLITvf4zzuYOTwnZcs8nceK
-	 5tAk/xx0nTODHxRPTLsM17OeJE3yD7PuvcIkzGfA3LKG2g2S/DB4OCUI5KK/dwOBrcw==
+	t=1796216382;
+	b=J56254ZC2Ec4uP/mKTUp/MXCXYqRhlzYqqv5S4/Zcv/fdwnFuAyAKh1fc2PvOImZJ0Uo
+	 pD3j8g9KoYe2etJXT2aRkn7sI8aFghfmOgc0p16sISO1kfu1f45mAkKnQLK3nY7VYljfp
+	 AhvwObQK7wC/MYLaCtQFRIeKh95Ez1HNPAfK4lL0ndZOuk9R8Sqqs3t/2Ei1MQwkTxLez
+	 3VYIzC351VHWfRkVwvPTVoMAYRv/ZNMbfwW+EWiwib50Mt9oYZlH1jMmMQIvX/ZFxv3Id
+	 Hk//2VsozcFuV+EuIWgqHYIkB69PX5pr5VUUwkhbgUCpqjWqhe/kPYL+B5xCP3DV2Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796216309;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
-	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=w6uUJEiBcRuZx60ILPufza60h3j6YUT0O0LBgV3KApU=;
-	b=0bKFLyoMtcA8Bb6gfqtVifpuhWkE8OBkmmsCkweIu4t0/iSZJZR3UGFJohOtmkJLCKAc
-	 VeXu+ABYal28+cxdKDkAOR68JTg1xhmRVdEoE4IAuHim8jL3AABNWjY8B7W8ACg9/C5SU
-	 lDOsrf4qMdZv818YdW2hAUzYwY7EdlNmn5h2JlFKB48Kl4vFtjQoGicR01GMvsGLM2OfI
-	 jtf0XnoETDa3M60kMVykeJqChP+HiTW6xq21MDI7JPRHcWqLNDJQ6jPUu7RHE2srcFFJ0
-	 X/UtGeSCj/y5LFaFQldYZ9Fyfmg1NGgDBJy24pDDfrXEqiMa0vwuFgbz3CTtbrxTReg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796216382;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ykHT3/HhVy14kUy65oyjffEwzo4TgMuiGumSQfOYu34=;
+	b=Ga7Bgqwblx9CMKYUp0/rYzYOY73/YWb/HTTh+PKqYcPh5CfuXOII7x0GhVz/z462rNA8
+	 Jb3TP3HeYV8PvHj4WL81RG8cbZZLRZxWUZbGQtEWSV5dfkqtlksu3ic2mt6OkMPFNnIRg
+	 6XWtOa0I15wUTzuDoKltB0mxKRshx8k4XY7THDmTf0Yq1hOciGV1VPdaoy1/cKsUjr7og
+	 euCOp/fgxWP/TOaHIsSHKywMqSpUtzDRsooxIs7gwPpbVKYQWNNKY5JiR2J52CRB8xRB5
+	 oki8wd6ilXciYuzuwVEphbWZQNdBiYCKo/yrMDHSfYiDfWqSL5UMH3+Esch7BQ/LR3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jW1UtXbj;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FD1qQCTd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CE7E606A31A
-	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 12:58:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CE7E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03B3E606A31A
+	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 12:59:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jW1UtXbj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796216308; x=1827752308;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=w6uUJEiBcRuZx60ILPufza60h3j6YUT0O0LBgV3KApU=;
-  b=jW1UtXbjkTJm049b2V5uY6dyBsZLZ8NurBfqqpWdmSaR3IPLptWXXsdV
-   a0BcC9j+8Ho5EhE9U5ndtElIQ02bSxC09S2OC6CP2IltX4C4QDDp4vux7
-   emhiS6nPjaXciJiSoe77cWTtXbIV/ljQp/+FKP+pNsC+lrBGE+W0hOOQz
-   u0p+Xr0/bloKe/SfplgvozG5p+QoNEJtYBpdDeZ3kaZNy14V84EEbHMQ3
-   cLsz6JXLGsXnD2K4qqJpXw6YMrMIrKuG0d5HgvTq300AudWff57uZPwbt
-   bRJUI8fuTGJhsCiuCCAFR+hfHQRFmptSyOGQwbqEtE0L61Q8O8grPe5ZR
-   w==;
-X-CSE-ConnectionGUID: aZx1zdNCSGm9IEw042SVVQ==
-X-CSE-MsgGUID: Ek+h8+NzSPO2BTVSaXaNzQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5145070"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5145070"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 04:58:27 -0800
-X-CSE-ConnectionGUID: I2pk0ViKSB604TNzpNMdiA==
-X-CSE-MsgGUID: CKKs2qSCREa7OUIxfW84hw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="15487883"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.138])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 04:58:21 -0800
-Received: from kekkonen.localdomain (localhost [IPv6:::1])
-	by kekkonen.fi.intel.com (Postfix) with SMTP id 5898911F92C;
-	Wed, 02 Dec 2026 14:58:19 +0200 (EET)
-Date: Wed, 2 Dec 2026 14:58:19 +0200
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
-To: Hans Verkuil <hverkuil+cisco@kernel.org>
-Cc: linux-media@vger.kernel.org, laurent.pinchart@ideasonboard.com,
-	Prabhakar <prabhakar.csengg@gmail.com>, Kate Hsuan <hpa@redhat.com>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	Tommaso Merciai <tomm.merciai@gmail.com>,
-	Benjamin Mugnier <benjamin.mugnier@foss.st.com>,
-	Sylvain Petinot <sylvain.petinot@foss.st.com>,
-	Christophe JAILLET <christophe.jaillet@wanadoo.fr>,
-	Julien Massot <julien.massot@collabora.com>,
-	Naushir Patuck <naush@raspberrypi.com>,
-	"Yan, Dongcheng" <dongcheng.yan@intel.com>,
-	Stefan Klug <stefan.klug@ideasonboard.com>,
-	Mirela Rabulea <mirela.rabulea@nxp.com>,
-	=?iso-8859-1?Q?Andr=E9?= Apitzsch <git@apitzsch.eu>,
-	Heimir Thor Sverrisson <heimir.sverrisson@gmail.com>,
-	Kieran Bingham <kieran.bingham@ideasonboard.com>,
-	Mehdi Djait <mehdi.djait@linux.intel.com>,
-	Ricardo Ribalda Delgado <ribalda@kernel.org>,
-	Hans de Goede <hansg@kernel.org>,
-	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
-	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
-	David Plowman <david.plowman@raspberrypi.com>,
-	"Yu, Ong Hock" <ong.hock.yu@intel.com>,
-	"Ng, Khai Wen" <khai.wen.ng@intel.com>,
-	Jai Luthra <jai.luthra@ideasonboard.com>,
-	Rishikesh Donadkar <r-donadkar@ti.com>,
-	Mattijs Korpershoek <mkorpershoek@kernel.org>,
-	Antti Laakso <antti.laakso@linux.intel.com>,
-	"Bajpai, Manik" <manik.bajpai@intel.com>,
-	Divyamani Tripathi <divyamani.tripathi@intel.com>
-Subject: Re: [PATCH v13 05/73] media: uapi: Add V4L2_CID_CONFIG_MODEL control
-Message-ID: <axAV673FGR5paSAm@kekkonen.localdomain>
-References: <20261118132819.213473-1-sakari.ailus@linux.intel.com>
- <20261118132819.213473-6-sakari.ailus@linux.intel.com>
- <213fafaa-754b-411d-8080-7741f747ce24@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FD1qQCTd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D2421F008A0
+	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 12:59:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796216381;
+	bh=ykHT3/HhVy14kUy65oyjffEwzo4TgMuiGumSQfOYu34=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=FD1qQCTdcb/MpDB/0fYnyFOwRICvCg56uEswx0PjE6cH6lhTL4T85UaGZ7/A2re12
+	 kSwk55x4CWIFnqHL8AThjvFrAdn6raY54DimUY7Vi6WP73POUC9OhVWBAHODyMBxVa
+	 pncBWcsx2XKVQrjb49jWc3zYeL0ePvOz2E1Brm6bVJ/UEgHdOyuuk4/fi7U/arvrY/
+	 Ef4QAOgfKIZ0XHDX+JqmpgIBFvs9as7V6aCzOSnpbdbjr/fERR4h06PkQPA1KXtOz/
+	 gmIwRJpYvQjiSm6ZyL3kStPMwcvwTHQ4pcRyG/REnP6PklGPmphZUmXt7uFE26tzy1
+	 9s2yCVFrwVwyA==
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c31369ae36so5580728e87.0
+        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 04:59:41 -0800 (PST)
+X-Gm-Message-State: APuU4Z+U3sA7wdA9FS1//XiiudSS9H1g2pl3/MBQ0ra5mLtn/SczH6dV
+	iwSyceDcIyp6JLAYfyCfo6lH/FypcqJSMDKFCSmiPmHXMR4jySl13AMuOofeDb3gmRG2Yx8EKtK
+	gEqlYidvU4+vxYXRp77w7Pq/ZHMqUp84=
+X-Received: by 2002:a05:6512:23a9:b0:5c1:6065:40d with SMTP id
+ 2adb3069b0e04-5c1bc867b6dmr11246995e87.38.1796216380060; Wed, 02 Dec 2026
+ 04:59:40 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -111,44 +58,39 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <213fafaa-754b-411d-8080-7741f747ce24@kernel.org>
+References: <20261202-mali-c55-irq-supend-resume-v4-1-74cbed02e1c4@kernel.org> <6b10143a.7e650fc9.5f16c.7076@mx.google.com>
+In-Reply-To: <6b10143a.7e650fc9.5f16c.7076@mx.google.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Wed, 2 Dec 2026 13:59:26 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnu5KT+oXU-XBNps=1X=-0B5GkVpOsg3uQ-VsQQuHkpZg@mail.gmail.com>
+X-Gm-Features: Aa3M54qIvIKSLEALZ7BfmXGaXIMmHdajTIIQ-uvoGjpwq2GC93lqRpxJZ2doNmw
+Message-ID: <CAD++jLnu5KT+oXU-XBNps=1X=-0B5GkVpOsg3uQ-VsQQuHkpZg@mail.gmail.com>
+Subject: Re: [v4] media: mali-c55: Keep IRQ requested during suspend
+To: linux-media@vger.kernel.org
+Cc: Linux Media CI <media-ci@linuxtv.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Hans,
+On Wed, Dec 2, 2026 at 1:51=E2=80=AFPM Patchwork Integration
+<patchwork@media-ci.org> wrote:
 
-On Fri, Nov 27, 2026 at 12:29:31PM +0100, Hans Verkuil wrote:
-> On 18/11/2026 14:27, Sakari Ailus wrote:
-> > Add the V4L2_CID_CONFIG_MODEL control for the configuration model.
-> > 
-> > Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
-> > Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-> > Reviewed-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-> > ---
-> >  .../userspace-api/media/v4l/ext-ctrls-image-process.rst      | 4 ++++
-> >  drivers/media/v4l2-core/v4l2-ctrls-defs.c                    | 5 +++++
-> >  include/uapi/linux/v4l2-controls.h                           | 3 +++
-> >  3 files changed, 12 insertions(+)
-> > 
-> > diff --git a/Documentation/userspace-api/media/v4l/ext-ctrls-image-process.rst b/Documentation/userspace-api/media/v4l/ext-ctrls-image-process.rst
-> > index 57c2baf34acf..15566f409ca5 100644
-> > --- a/Documentation/userspace-api/media/v4l/ext-ctrls-image-process.rst
-> > +++ b/Documentation/userspace-api/media/v4l/ext-ctrls-image-process.rst
-> > @@ -59,3 +59,7 @@ Image Process Control IDs
-> >      control value divided by e.g. 0x100, meaning that to get no
-> >      digital gain the control value needs to be 0x100. The no-gain
-> >      configuration is also typically the default.
-> > +
-> > +``V4L2_CID_CONFIG_MODEL (bitmask)``
-> > +    Which configuration models the sub-device supports. Please see
-> > +    :ref:`media_subdev_config_model`. This is a read-only control.
-> 
-> The reference is to media_subdev_config_model, but that isn't added until patch 23/73.
+> # Test build-basic:x86_64
+> drivers/platform/x86/intel/int3472/discrete.c: In function =E2=80=98skl_i=
+nt3472_handle_gpio_resources=E2=80=99:
+> drivers/platform/x86/intel/int3472/discrete.c:440:24: warning: =E2=80=98e=
+rr_msg=E2=80=99 may be used uninitialized [-Wmaybe-uninitialized]
+>   440 |                 return dev_err_probe(int3472->dev, ret, err_msg);
+>       |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+> drivers/platform/x86/intel/int3472/discrete.c:332:21: note: =E2=80=98err_=
+msg=E2=80=99 was declared here
+>   332 |         const char *err_msg;
+>       |                     ^~~~~~~
+> drivers/platform/x86/intel/int3472/discrete.c:440:24: warning: =E2=80=98e=
+rr_msg=E2=80=99 may be used uninitialized [-Wmaybe-uninitialized]
 
-I'll squash this to the patch adding the Common Raw Sensor Model. It's
-already big but this won't make it much bigger.
+This again?
 
--- 
-Regards,
+Ignoring this for the same reasons as the last time.
 
-Sakari Ailus
+Yours,
+Linus Walleij
