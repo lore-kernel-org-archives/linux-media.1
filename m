@@ -1,81 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796216045;
-	b=f3BxK6m0EVpGNpwHyPPwiEAwAgBXbKRwao9om52DPGUZ+we4uZcXkX0O8PyXljqZQfqS
-	 omYN0fKMvybFoJRsTX3S8HXP1W5ASHsqgZXv2ObsLyTSy0cDCEdhexQxzAbBBtxH1GFX8
-	 T0iPlVJHsliQGzrMpc8LMnCHWxJoUT3tAu49bkZV5dIhieMn2lj1tOPPL8ej9Fba8fTzX
-	 nJiVEhI+rCd2rRTvUlj5H4CSwHPuwKpXm9HRRYzO0Ksp+eS8lf2dEIHhUxeynGRxR0Nvk
-	 CEMF+L8ie9xDja8QhyayMX9aHLFjWqePgZLFCsGHCc8N/9lOY4pMRkLIP5pyMPKy3kg==
+	t=1796216309;
+	b=SAj13jX7yCKI9vmfhFxOInBrHPmYYrWTb0/nBVf7UegvPXC6hH9jsC26wLnEHy+o4V9u
+	 mYb3FvyM+cmnYDL1sqgsasauaZayOuZ2w9vJD0flbXcaV6ceNJkBkxNoM2sXzTdoPbisI
+	 gR5yo9DkgfJUs0Spt/mmCUYPA836BzSRNGVJW6vwtOq+Xv/c/4aVCpzdOFOl6DJZ0nGb6
+	 Yt0TxeglFkOlTt05lH6oKUooSA5RqyUM3yKv+d1gl6h/1qCLITvf4zzuYOTwnZcs8nceK
+	 5tAk/xx0nTODHxRPTLsM17OeJE3yD7PuvcIkzGfA3LKG2g2S/DB4OCUI5KK/dwOBrcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796216045;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
-	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
-	 X-MBO-RS-META;
-	bh=wD/y6WmMKPKSbtEHCA0QI185XNcoeXSgqFS4rGc7tfU=;
-	b=3qaRdLb2ADtvoabThFMo9ylApLJwm0H596Els70Jonu3wWKRtHj74YvqQBluIpSaPhBk
-	 OkIhVGcAeEIWk5OQujhmKaPTG+I3OTq/WqHOLDhmNL/LqcC2n1GhzlMyHCLnM4AeutAdM
-	 qGytJcGUo+qGshoXIZh64FHUqJKRobDvETTIPX06/8PemeBecvt29Z70gWETiOUbzdvzV
-	 rr40CSVRAsKE1Ws7MkrRROVssEQiPSHq+6H9iSkBJfCA0qSqEQy3M8Jlj3Ljbuuql9GTr
-	 bZWGjNCq5S7CXXKnUqOidaayGE+lspvHu6L40SbiIEZK54EoSXqpy7+0Qvg0NEwJ9UQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796216309;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
+	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=w6uUJEiBcRuZx60ILPufza60h3j6YUT0O0LBgV3KApU=;
+	b=0bKFLyoMtcA8Bb6gfqtVifpuhWkE8OBkmmsCkweIu4t0/iSZJZR3UGFJohOtmkJLCKAc
+	 VeXu+ABYal28+cxdKDkAOR68JTg1xhmRVdEoE4IAuHim8jL3AABNWjY8B7W8ACg9/C5SU
+	 lDOsrf4qMdZv818YdW2hAUzYwY7EdlNmn5h2JlFKB48Kl4vFtjQoGicR01GMvsGLM2OfI
+	 jtf0XnoETDa3M60kMVykeJqChP+HiTW6xq21MDI7JPRHcWqLNDJQ6jPUu7RHE2srcFFJ0
+	 X/UtGeSCj/y5LFaFQldYZ9Fyfmg1NGgDBJy24pDDfrXEqiMa0vwuFgbz3CTtbrxTReg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=HwXIv4p+;
-	arc=none smtp.remote-ip=80.241.56.171
-Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jW1UtXbj;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8777B606A323;
-	Wed,  2 Dec 2026 12:54:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8777B606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CE7E606A31A
+	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 12:58:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CE7E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=HwXIv4p+
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jfd486PGQzMllQ;
-	Wed, 02 Dec 2026 13:54:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796216040; h=from:from:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wD/y6WmMKPKSbtEHCA0QI185XNcoeXSgqFS4rGc7tfU=;
-	b=HwXIv4p+OcmxDEn5In9b+kM3W8HAQfj1Bk11A6QkXxZ4wcj3GTzabW5J6PcN5HhaLLeWj4
-	I3luE8Tr0gr17tdaXa+nNDT44mjmOktVs1km1LaatpvvS9z4bh5UQRBGXJVWb7gWoJNc4j
-	gBY8oJ2ePsYPc7BgY7QrW1kJvc3u1JgrVLe8/b5e90hZai2aD/DI+I6EkTKTPuTeSsPzOq
-	vKx0LTbCfTXG7WGba/Ux4EWmKfqGcWFaGF63ZaLHU4d3I/y4LdhCPP3nNm9lcodWgrt3bj
-	CLNl5xGaShVW7El3fCgpz0tnWHx1lxDqREbw3nMjr7U4ZIElzk7ovtBsP9Te9A==
-Message-ID: <812d4ff157dfab49a019e85b04f609f10cfcbc5d.camel@mailbox.org>
-Subject: Re: [PATCH v4 2/3] drm/sched: Add a
- drm_sched_job_add_dependency_unwrapped() helper
-From: Philipp Stanner <phasta@mailbox.org>
-Reply-To: phasta@kernel.org
-To: Boris Brezillon <boris.brezillon@collabora.com>, Steven Price	
- <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, Akash Goel	
- <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, Lukas
- Zapolskas	 <lukas.zapolskas@arm.com>, Chris Diamand <chris.diamand@arm.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard	
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
-	 <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Sumit Semwal	
- <sumit.semwal@linaro.org>, Christian =?ISO-8859-1?Q?K=F6nig?=	
- <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, Xianzhong Li	
- <xianzhong.li@nxp.com>
-Date: Wed, 02 Dec 2026 13:53:58 +0100
-In-Reply-To: <20261202-panhtor-dep-skip-v4-2-f84482d7a49c@collabora.com>
-References: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
-	 <20261202-panhtor-dep-skip-v4-2-f84482d7a49c@collabora.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jW1UtXbj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796216308; x=1827752308;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=w6uUJEiBcRuZx60ILPufza60h3j6YUT0O0LBgV3KApU=;
+  b=jW1UtXbjkTJm049b2V5uY6dyBsZLZ8NurBfqqpWdmSaR3IPLptWXXsdV
+   a0BcC9j+8Ho5EhE9U5ndtElIQ02bSxC09S2OC6CP2IltX4C4QDDp4vux7
+   emhiS6nPjaXciJiSoe77cWTtXbIV/ljQp/+FKP+pNsC+lrBGE+W0hOOQz
+   u0p+Xr0/bloKe/SfplgvozG5p+QoNEJtYBpdDeZ3kaZNy14V84EEbHMQ3
+   cLsz6JXLGsXnD2K4qqJpXw6YMrMIrKuG0d5HgvTq300AudWff57uZPwbt
+   bRJUI8fuTGJhsCiuCCAFR+hfHQRFmptSyOGQwbqEtE0L61Q8O8grPe5ZR
+   w==;
+X-CSE-ConnectionGUID: aZx1zdNCSGm9IEw042SVVQ==
+X-CSE-MsgGUID: Ek+h8+NzSPO2BTVSaXaNzQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5145070"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5145070"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 04:58:27 -0800
+X-CSE-ConnectionGUID: I2pk0ViKSB604TNzpNMdiA==
+X-CSE-MsgGUID: CKKs2qSCREa7OUIxfW84hw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="15487883"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.138])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 04:58:21 -0800
+Received: from kekkonen.localdomain (localhost [IPv6:::1])
+	by kekkonen.fi.intel.com (Postfix) with SMTP id 5898911F92C;
+	Wed, 02 Dec 2026 14:58:19 +0200 (EET)
+Date: Wed, 2 Dec 2026 14:58:19 +0200
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: Sakari Ailus <sakari.ailus@linux.intel.com>
+To: Hans Verkuil <hverkuil+cisco@kernel.org>
+Cc: linux-media@vger.kernel.org, laurent.pinchart@ideasonboard.com,
+	Prabhakar <prabhakar.csengg@gmail.com>, Kate Hsuan <hpa@redhat.com>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Tommaso Merciai <tomm.merciai@gmail.com>,
+	Benjamin Mugnier <benjamin.mugnier@foss.st.com>,
+	Sylvain Petinot <sylvain.petinot@foss.st.com>,
+	Christophe JAILLET <christophe.jaillet@wanadoo.fr>,
+	Julien Massot <julien.massot@collabora.com>,
+	Naushir Patuck <naush@raspberrypi.com>,
+	"Yan, Dongcheng" <dongcheng.yan@intel.com>,
+	Stefan Klug <stefan.klug@ideasonboard.com>,
+	Mirela Rabulea <mirela.rabulea@nxp.com>,
+	=?iso-8859-1?Q?Andr=E9?= Apitzsch <git@apitzsch.eu>,
+	Heimir Thor Sverrisson <heimir.sverrisson@gmail.com>,
+	Kieran Bingham <kieran.bingham@ideasonboard.com>,
+	Mehdi Djait <mehdi.djait@linux.intel.com>,
+	Ricardo Ribalda Delgado <ribalda@kernel.org>,
+	Hans de Goede <hansg@kernel.org>,
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
+	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+	David Plowman <david.plowman@raspberrypi.com>,
+	"Yu, Ong Hock" <ong.hock.yu@intel.com>,
+	"Ng, Khai Wen" <khai.wen.ng@intel.com>,
+	Jai Luthra <jai.luthra@ideasonboard.com>,
+	Rishikesh Donadkar <r-donadkar@ti.com>,
+	Mattijs Korpershoek <mkorpershoek@kernel.org>,
+	Antti Laakso <antti.laakso@linux.intel.com>,
+	"Bajpai, Manik" <manik.bajpai@intel.com>,
+	Divyamani Tripathi <divyamani.tripathi@intel.com>
+Subject: Re: [PATCH v13 05/73] media: uapi: Add V4L2_CID_CONFIG_MODEL control
+Message-ID: <axAV673FGR5paSAm@kekkonen.localdomain>
+References: <20261118132819.213473-1-sakari.ailus@linux.intel.com>
+ <20261118132819.213473-6-sakari.ailus@linux.intel.com>
+ <213fafaa-754b-411d-8080-7741f747ce24@kernel.org>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -85,56 +111,44 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MBO-RS-ID: ac88e06489544a04de6
-X-MBO-RS-META: xif3keozzherjkouhpt9g5pgdk8ekhp8
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <213fafaa-754b-411d-8080-7741f747ce24@kernel.org>
 
-On Wed, 2026-12-02 at 12:34 +0100, Boris Brezillon wrote:
->=20
+Hi Hans,
 
-[=E2=80=A6]
+On Fri, Nov 27, 2026 at 12:29:31PM +0100, Hans Verkuil wrote:
+> On 18/11/2026 14:27, Sakari Ailus wrote:
+> > Add the V4L2_CID_CONFIG_MODEL control for the configuration model.
+> > 
+> > Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+> > Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+> > Reviewed-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+> > ---
+> >  .../userspace-api/media/v4l/ext-ctrls-image-process.rst      | 4 ++++
+> >  drivers/media/v4l2-core/v4l2-ctrls-defs.c                    | 5 +++++
+> >  include/uapi/linux/v4l2-controls.h                           | 3 +++
+> >  3 files changed, 12 insertions(+)
+> > 
+> > diff --git a/Documentation/userspace-api/media/v4l/ext-ctrls-image-process.rst b/Documentation/userspace-api/media/v4l/ext-ctrls-image-process.rst
+> > index 57c2baf34acf..15566f409ca5 100644
+> > --- a/Documentation/userspace-api/media/v4l/ext-ctrls-image-process.rst
+> > +++ b/Documentation/userspace-api/media/v4l/ext-ctrls-image-process.rst
+> > @@ -59,3 +59,7 @@ Image Process Control IDs
+> >      control value divided by e.g. 0x100, meaning that to get no
+> >      digital gain the control value needs to be 0x100. The no-gain
+> >      configuration is also typically the default.
+> > +
+> > +``V4L2_CID_CONFIG_MODEL (bitmask)``
+> > +    Which configuration models the sub-device supports. Please see
+> > +    :ref:`media_subdev_config_model`. This is a read-only control.
+> 
+> The reference is to media_subdev_config_model, but that isn't added until patch 23/73.
 
-> +/**
-> + * drm_sched_job_add_dependency_unwrapped - unwrap the fence (if this is=
- a
-> + * container) and add the resulting fences as job dependencies
-> + * @job: scheduler job to add the dependencies to
-> + * @fence: the dma_fence to add to the list of dependencies.
+I'll squash this to the patch adding the Common Raw Sensor Model. It's
+already big but this won't make it much bigger.
 
-Not entirely true, this is the container containing the dependencies,
-not the actual dependency. Right?
+-- 
+Regards,
 
-Maybe just call  it "dependencies" or "deps" and below "fence" then
-singular, "dep"?
-
-> + *
-> + * Note that @fence is consumed in both the success and error cases.
-> + *
-> + * Returns:
-
-same nit, "Return: "
-
-> + * 0 on success, or an error on failing to expand the array.
-> + */
-> +int drm_sched_job_add_dependency_unwrapped(struct drm_sched_job *job,
-> +					=C2=A0=C2=A0 struct dma_fence *fence)
-> +{
-> +	struct dma_fence *inner_fence;
-> +	int ret;
-> +
-> +	dma_fence_unwrap_for_each(inner_fence, fence) {
-> +		ret =3D drm_sched_job_add_dependency(job, dma_fence_get(inner_fence));
-> +		if (ret)
-> +			break;
-> +	}
-> +
-> +	dma_fence_put(fence);
-> +	return ret;
-> +}
-> +EXPORT_SYMBOL(drm_sched_job_add_dependency_unwrapped);
-
-
-But makes sense to me.
-
-With the docu:
-
-Reviewed-by: Philipp Stanner <phasta@kernel.org>
+Sakari Ailus
