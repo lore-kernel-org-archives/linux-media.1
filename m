@@ -1,101 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796212790;
-	b=gLwpfls5X52vfviFkiFMoIkO4O7uIctxD4HZKmvAgb9eLGdBEnR6Pe7BS1Fy1CljtesV
-	 DGNOoKgqhSwIVMM1PRQG2zS4TlhA/m/t28qpai5skaKucaas75xBSjQBaUek5ECaYbjup
-	 tyV7XT/3KElEMr+PzoSHPdMIYotb1sCMIh+qQvO5Ez9MAtyp2wA4Wz0vKN2JOgJwFJweS
-	 DeS91+41c7lrD4rfD9rduiSSt9T5LMjTFLvO4i4/I/pV5AUQLaumab+9Dtszbsk4EyqEL
-	 a1WB2LyQDzzmS9WnPOR6f+b1hNlcQVSNUbSoCVQMGIeEsgY4gwUm5Qtvfk23PuDH16A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796212790;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=anf26sOr+H4s7UQke08x5ekjUoA/LQGrNrxUj/jGB5s=;
-	b=FGBiyBFyunvL9eQZRS8WzToTrHsv0vYVcsEtsNwIzGHE/YJd3KzEMjEMfROZ5Lc9qph9
-	 isqySScd+0pCmqe1bByzpzTT5nxyMzWJN9cnaMLiPK7zg55ELaozjOsnH6+/Pzt7WEc4N
-	 1iZ1R9UzoLVNDrCXC7sz/y8ywx8KfPJMixHwxFQbAdDmAH70jUmY+PJdgFHigo2tEvW55
-	 vRnNba7vrR4WrFY8J45fYdkFD4xeQwWL9sNOsBPSVZ6m/L1R+XU/zJbI/8MRFEs4Gx4kI
-	 uKNnS9kghPmCIA7XVbpl3io1v3yS0F+Hnq0Cb9XX17dJpoggbdzx3Ouyuqvc0x9pNmg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raspberrypi.com;
-	spf=pass smtp.mailfrom=raspberrypi.com;
-	dkim=pass header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=gqgIQcpT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.41
-Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796212929;
+	b=bE5FbLghpLu/sYmv43lp90tT8jg0Ej7hnf7cb6fAElLTu9aOmAl0+40hBl9QLWeuK5Br
+	 C4JwL8Lt66LfhGWTpzMsqb1MhhCQGaooVRSJAKGokFippZsqJNZY1eZnvUCHfP0nWdGfZ
+	 Jq5ala10JDZn9Djx03MoUNSZUBBBfF1PvIxCjAWHH9SM9xlQtkJUvMxz/tCVtkFndopFd
+	 FxyqJkA07+lkJx1cqvVfqnaIS1Wiucawas2zBNt4syHyV7ZkXg/IcksmAG68k9VrchHQc
+	 krgTkE/tICu/gpJuK5KNFTU+d4Z6BEE8+e1AMTqZAn6PABeroB2AG3fg+5knYS6G5ww==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796212929;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=5ykNddFLMjWOTfqJO8nVUs/I0DBVv7G84AbWxN9nyIU=;
+	b=ybXOqt+zvBV3+BYW8M4n6pvEU/F1t7ym+AhgeHwyeyaZb02ZXS9LgbygY1NA1NqQ5/oD
+	 p0O8H+3cvEYyyMiOQBAcnTk8Fd1/24NpD5pxKhbZny6/cKsuFA6JSPhjQQXKtAxeZyFWl
+	 g8G3ZNlT28WXDztu2QoI/PbI2h9LW4lrCW6CPTxgx2paS/BJ+RXJZElL90AYM3g4mc003
+	 a5RC94rvb1cusXPSzoyHV+yUR7lXW2HRMW5A1NvSQNOiK9xRPzaiiQ8fqc1KKnuFozIU4
+	 kC/XRbB1PHHC/pAQlOuAmwq04S74LpM71K5Fm6xnEFqsPfjlGX+pUgROuA0Votc3ebA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A51A0606A31A
-	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 11:59:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A51A0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=raspberrypi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raspberrypi.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=gqgIQcpT
-Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-71b945cc4a6so3711978eaf.2
-        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 03:59:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796212787; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QSGMGco+8PM4zVcMqrt6OtwGcsJN31mMssVpeETHjPIBx/Zk4LaOgVzfwfeyVxYCdg
-         zpm+molHXNBaSTG+4TruELaif5MS1WpY28rYJU4ielNPhjY6ieY5ch88LLOLrfUwJUH8
-         haNnpRcnEgn1lcr5/kvrJoGo/E+4PHe66qRfzUJYbdTzpdoB4S/2oOzKEj64HaHJ1OyH
-         Ojhx7dfxOeeDnouFwUJ21kgdjcVzgXq03Y2IkLThNcZ36JPEvZupjcN9IRsi8lbbTnVD
-         /kjTIiKT8OLpkbFUEM9+puwQZhE7r3ObMZmNrRU2v/RKa4Eo4sge4JZ+I2pOoZGjMibU
-         Da2w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=anf26sOr+H4s7UQke08x5ekjUoA/LQGrNrxUj/jGB5s=;
-        fh=NY/ffXnjDf2MT6b//OyHDVbCPL4s9HN75rRU6zlboSQ=;
-        b=oXCP+IPNVX5/RgqsiM6+D0yMRWsB0wyzPAcUB2x6hX+E2R2bp+kYm3jEQC7ZQvkme8
-         SJVOATwFIqlHXfXKWUCL+YkX2CkCNBByC/8Cxi23AiGJfKv7z+DaUEQYfOjz1k2O3fDg
-         QAMss7KQmUi0JGkWV1mLt2lcAPnFj7tSVHybWqSaiE+8MK1tHRW29zFZRdDf79bogswU
-         IP22BomzcCBVvTSIj+AeqPcpXLip86P4mc1czbjfl/ZUsdpUCu8vJ8hmIjTjVTpFENPa
-         qSb1r0ONbUBrXOxhxWG0+hfcSRkqYWcGijpCHpN7HovqimpeodAebRt0Hp4tvMLWIb46
-         a0sg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=raspberrypi.com; s=google; t=1796212787; x=1796817587; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=anf26sOr+H4s7UQke08x5ekjUoA/LQGrNrxUj/jGB5s=;
-        b=gqgIQcpTOzvgEW4BxMC18SRMNeBGUQRYwwCf7WeaZX8B9FC0OpQU9RjUJY4YNI4Pnh
-         4j3DdYDqb1Q6XPKu4RHRfY1X5S0fwCe8FstotXn+h9t1xo2CHZSukePtmNuzG+93VfHi
-         hIEK8b4eVIZhrRgDhvFvMwrrknhqN7Cb4F8zI9R0TGVbjFVCTWNpeqdVU3qXhHNfl62/
-         YKe1xLxbBNi5/OwLJDYgmU1Mm8DEneEsic3LLDlcJQt1BDyl72aytPwQbMM9Xil7FmSw
-         uUyGBUi61aPKKK76uHLkz9mSoGcVU43PRV7yioOB5TFsRTVt23hZUUEPwBtdpCahAHtw
-         Us6A==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E29606A33A
+	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 12:02:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72E29606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4c467e19391so18177998b6e.3
+        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 04:02:09 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796212787; x=1796817587;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=anf26sOr+H4s7UQke08x5ekjUoA/LQGrNrxUj/jGB5s=;
-        b=EkVZghy54rwJEveFU0nM5wR7D+svt9cEHIoCMrYftr1UQ7wHlq4vfNxuGdAjJz/PTb
-         KqaMlVhkemh8NEngy38WIGZaInyjJnsf1ibXMSxVlzz/iTSJ56+1XmM4YYn8yAYgUNj7
-         C1qy3kZWitHUxcjVxlw8ZHVV2cr402dSDY17qooK6SjAKlspIDrcYxkXY95nfVf9nLN2
-         KZRDJ4p+IcOPZ+6LrXvDj5t7ypEQdjp3dAnL1zZ1veQrswgd2ZcXZnrhR+Qv4A2Zk9iv
-         0AJjqineaqDkjJSIvP/IjsyKstuJ47EvwWWjMYHUu7IHazpbbXTsFUZRHdIRZd1kWU+K
-         R3mg==
-X-Forwarded-Encrypted: i=1; AL+hErGFvfH04qQtd3q6Y0ESuXExCEzY8Qr99WVgeo1/nfbym1FA4XrqHcBUaa2HcqeGykf+twPFIxPb2QNfFQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/gX/aaTqQvTXEPN5YDa+vJfYGN8VMoSbnj7LuPSyk/37Abacat
-	TxIvmQhCI5w8Agu7+3fPP6BMA9nAcrnF76bUBcc1aFtfeurZGSDWsLS+mPiEvZh10zfNLQ29Hur
-	hp6MYDnQKlM72MC5isH6Lcp23IWxiy4ad94i4CBK3Goj+ffG6HPhn5As=
-X-Gm-Gg: AZFdTZdlyoI9n00hnNg5wZi9LRYpIaCyKCdL1qS/QBHNgUgj38UPMCsMsquKBVmIAru
-	0b146sV3XxUpQ2k6S+xSpfUufqRC7rwcZjFaKCV+eQPY+cS9G5QR6o78NTr6Pce7gpreCqSaXlz
-	9nX+OTs0K04dh3L88nHib2bmWNrCyj9Gg7FlQU+CmNBkHfrZROvHpxZy+KVcSSaRCarZW7jDgkL
-	qdReZFPK6IP8hWPUggjfFV1o8YcFpqM7O/2CrJ9olNdCIDWC0qZukBzi4FfJM+Y00az7jnbEc9m
-	fYWQewEsu72FjLMH0+qShGbqgv5PE6N8lppDxtLjFP0vSZrtZ1Lh5Io4USmlRppsTTd3aoLQkKC
-	oxJZssGBYnEMrYE4cShIm5YADs7oM66gpUyHAQhDCzCo+JDKoFm/4qBr6ogaMfVI3CWH8eL3YI7
-	ul6Ss7A/mMVo2een9hhEJAcYqCFCoX1frmjRudNpZl2+76EB8NfsEpbeZ/XNcpx3FFH61g2XGoV
-	jY=
-X-Received: by 2002:a05:6820:2209:b0:702:6977:34db with SMTP id
- 006d021491bc7-71bc1c90773mr8450971eaf.72.1796212787163; Wed, 02 Dec 2026
- 03:59:47 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796212928; x=1796817728;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=5ykNddFLMjWOTfqJO8nVUs/I0DBVv7G84AbWxN9nyIU=;
+        b=LU+jZ3tjHf7fe4bapryFx4OqCxcJimM2l1llpSO+Ol52pNmR3f1OZt+ZMQMie/THVe
+         ZhWyIDxNN23w2QByk8pH49yYqBJ/Mgq9WxBb09qnXCTv5VPAGeEdLdKOSx/oqS4Dr0Lz
+         lnjAZSjDsb/VdHfgqmNvNFlMnFaiQt9fnY3c+Sqi7sutlK1AN8Cmo/5bRhVoUxWDQ3OM
+         YoMUZ1dT7ZtK9BdNu4LjV0sTpF9KK6Vs62xpHVK7sRTwFQ7KTwSQaGQBKnjLWOYLe9oT
+         gfzggaVXQmWi0qDd6BUL5CZ3T8MGMeqDOpGcTgPpOsMNQnHipmsT2NwbPQbwQp9gOdQl
+         Lm5g==
+X-Forwarded-Encrypted: i=1; AL+hErGyhxL3cGQkGh6jyAAur9f3FGhlmTH53oebOA2RpAsI5vqdGWkoY0/1mjn/6ghWCaeYaBCLiByKpGCHvg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ZcuamJB8Xbt8MloFNKh1+UavXUg2PaPw7DmFCOGX72a2QTPeQ
+	cMXBdDlDOEKv2ik0T4bTO+07c8aAgzEhgX0k4rn6HtMvR8wwNjq4f3Za1EfY/VI3X6ZMbgxwm6y
+	Shfi7kdlUZesUZuQUhoQGcWBKdDrhRQ7iUTHAUAXI71eK0DIr6DO+oilJVmk=
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -105,1253 +58,146 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202074143.3830501-1-vunny.sodhi@intel.com> <20261202074143.3830501-3-vunny.sodhi@intel.com>
-In-Reply-To: <20261202074143.3830501-3-vunny.sodhi@intel.com>
-From: Dave Stevenson <dave.stevenson@raspberrypi.com>
-Date: Wed, 2 Dec 2026 11:59:27 +0000
-X-Gm-Features: Aa3M54qWtdQy1idJ6SnvVIXieUxrwdc-4EZ_XSfHA8BrQlQnzH60UFdlTDXUsmM
-Message-ID: <CAPY8ntAjGwWCAvLwyBZXv6GkKmJ+LzTBtZOp4Cr_NDL+HPikvw@mail.gmail.com>
-Subject: Re: [PATCH v4 2/2] media: i2c: add isx031 sensor driver
-To: vunny.sodhi@intel.com
-Cc: sakari.ailus@linux.intel.com, linux-media@vger.kernel.org
+X-Received: by 2002:a05:6808:4fe3:b0:4b9:e6ab:d07a with SMTP id
+ 5614622812f47-57a0a503358mr42785208b6e.26.1796212928535; Wed, 02 Dec 2026
+ 04:02:08 -0800 (PST)
+Date: Wed, 02 Dec 2026 04:02:08 -0800
+In-Reply-To: <6b088253.28411dd9.2968b4.0009.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b1008c0.449a30c8.3a672f.00f3.GAE@google.com>
+Subject: Re: [syzbot] [media?] general protection fault in __media_device_register
+From: syzbot <syzbot+8769efb8c3d52870334c@syzkaller.appspotmail.com>
+To: hverkuil@kernel.org, laurent.pinchart@ideasonboard.com, 
+	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, mchehab@kernel.org, 
+	mchehab@osg.samsung.com, sakari.ailus@linux.intel.com, 
+	syzkaller-bugs@googlegroups.com, wangjichen@kaihong.com
 Content-Type: text/plain; charset="UTF-8"
 
-Hi
+syzbot has found a reproducer for the following issue on:
 
-I did a brief read through as I see this sensor is offered by a few
-companies with a GMSL serializer, so that opens up use cases.
+HEAD commit:    693c2e04e3f1 mm: kvmalloc: Bail if called with soft or har..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=159dd903580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=8979a1c07b42ca5b
+dashboard link: https://syzkaller.appspot.com/bug?extid=8769efb8c3d52870334c
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=139dd903580000
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=101e88cd580000
 
-I may have failed in my searching, but I couldn't find V1 or V2 of
-this series on linux-media, nor any note about what changed between
-versions. Those would have been useful to see what previous reviewers
-had said.
+Downloadable assets:
+disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-693c2e04.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/023ae32ca246/vmlinux-693c2e04.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/8a559f2e0c51/bzImage-693c2e04.xz
 
-On Wed, 2 Dec 2026 at 09:36, <vunny.sodhi@intel.com> wrote:
->
-> From: "Yew, Chang Ching" <chang.ching.yew@intel.com>
->
-> Add a V4L2 sub-device driver for the Sony ISX031 YUV422 image sensor.
-> The sensor is controlled over I2C with the CCI helpers and outputs
-> MIPI CSI-2.
->
-> Supported modes:
->   - 1920x1536 at 30 fps
->   - 1920x1080 at 30 fps
->   - 1280x720 at 30 fps
->
-> The frame rate is selected according to the configured CSI-2 lane
-> count. The driver supports runtime PM, auto/manual exposure controls
-> and an optional external frame-sync input (fsin GPIO).
->
-> The driver is ACPI-only: it binds through the INTC113C HID and relies
-> on the IPU bridge for the endpoint (lane count) and device properties.
->
-> Co-developed-by: Hao Yao <hao.yao@intel.com>
-> Signed-off-by: Hao Yao <hao.yao@intel.com>
-> Co-developed-by: Jonathan Lui <jonathan.ming.jun.lui@intel.com>
-> Signed-off-by: Jonathan Lui <jonathan.ming.jun.lui@intel.com>
-> Co-developed-by: Wei Khang, Goh <wei.khang1.goh@intel.com>
-> Signed-off-by: Wei Khang, Goh <wei.khang1.goh@intel.com>
-> Signed-off-by: Yew, Chang Ching <chang.ching.yew@intel.com>
-> Reviewed-by: Kris Pan <kris.pan@intel.com>
-> Signed-off-by: Sodhi, Vunny <vunny.sodhi@intel.com>
-> ---
->  MAINTAINERS                |    7 +
->  drivers/media/i2c/Kconfig  |   11 +
->  drivers/media/i2c/Makefile |    1 +
->  drivers/media/i2c/isx031.c | 1052 ++++++++++++++++++++++++++++++++++++
->  4 files changed, 1071 insertions(+)
->  create mode 100644 drivers/media/i2c/isx031.c
->
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index ccbcdc0799b9..ccb3a1e077e9 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -26266,6 +26266,12 @@ S:     Maintained
->  F:     Documentation/devicetree/bindings/media/i2c/sony,imx678.yaml
->  F:     drivers/media/i2c/imx678.c
->
-> +SONY ISX031 SENSOR DRIVER
-> +M:     Yew, Chang Ching <chang.ching.yew@intel.com>
-> +L:     linux-media@vger.kernel.org
-> +S:     Maintained
-> +F:     drivers/media/i2c/isx031.c
-> +
->  SONY MEMORYSTICK SUBSYSTEM
->  M:     Maxim Levitsky <maximlevitsky@gmail.com>
->  M:     Alex Dubov <oakad@yahoo.com>
-> @@ -29374,6 +29380,7 @@ F:      drivers/media/i2c/ar*
->  F:     drivers/media/i2c/gc*
->  F:     drivers/media/i2c/hi*
->  F:     drivers/media/i2c/imx*
-> +F:     drivers/media/i2c/isx*
->  F:     drivers/media/i2c/mt*
->  F:     drivers/media/i2c/og*
->  F:     drivers/media/i2c/ov*
-> diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
-> index 11c30252540e..cdca5c8fcf53 100644
-> --- a/drivers/media/i2c/Kconfig
-> +++ b/drivers/media/i2c/Kconfig
-> @@ -300,6 +300,17 @@ config VIDEO_IMX415
->           To compile this driver as a module, choose M here: the
->           module will be called imx415.
->
-> +config VIDEO_ISX031
-> +       tristate "ISX031 sensor support"
-> +       depends on ACPI || COMPILE_TEST
-> +       select V4L2_CCI_I2C
-> +       help
-> +         This is a Video4Linux2 sensor-level driver for the
-> +         Sony ISX031 camera.
-> +
-> +         To compile this driver as a module, choose M here: the
-> +         module will be called isx031.
-> +
->  config VIDEO_IMX471
->         tristate "Sony IMX471 sensor support"
->         select V4L2_CCI_I2C
-> diff --git a/drivers/media/i2c/Makefile b/drivers/media/i2c/Makefile
-> index 59e31af457cd..53449ed01969 100644
-> --- a/drivers/media/i2c/Makefile
-> +++ b/drivers/media/i2c/Makefile
-> @@ -67,6 +67,7 @@ obj-$(CONFIG_VIDEO_IMX576) += imx576.o
->  obj-$(CONFIG_VIDEO_IMX678) += imx678.o
->  obj-$(CONFIG_VIDEO_IR_I2C) += ir-kbd-i2c.o
->  obj-$(CONFIG_VIDEO_ISL7998X) += isl7998x.o
-> +obj-$(CONFIG_VIDEO_ISX031) += isx031.o
->  obj-$(CONFIG_VIDEO_IT6625) += it6625.o
->  obj-$(CONFIG_VIDEO_KS0127) += ks0127.o
->  obj-$(CONFIG_VIDEO_LM3560) += lm3560.o
-> diff --git a/drivers/media/i2c/isx031.c b/drivers/media/i2c/isx031.c
-> new file mode 100644
-> index 000000000000..22bfa016265e
-> --- /dev/null
-> +++ b/drivers/media/i2c/isx031.c
-> @@ -0,0 +1,1052 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +// Copyright (c) 2022-2026 Intel Corporation.
-> +
-> +#include <linux/clk.h>
-> +#include <linux/delay.h>
-> +#include <linux/gpio/consumer.h>
-> +#include <linux/i2c.h>
-> +#include <linux/iopoll.h>
-> +#include <linux/module.h>
-> +#include <linux/pm_runtime.h>
-> +#include <linux/property.h>
-> +#include <linux/regmap.h>
-> +#include <linux/units.h>
-> +
-> +#include <media/mipi-csi2.h>
-> +#include <media/v4l2-cci.h>
-> +#include <media/v4l2-ctrls.h>
-> +#include <media/v4l2-device.h>
-> +#include <media/v4l2-fwnode.h>
-> +
-> +#define to_isx031(_sd) container_of(_sd, struct isx031, sd)
-> +
-> +#define ISX031_OTP_TYPE_NAME           CCI_REG16_LE(0x7E8A)
-> +#define ISX031_OTP_TYPE_NAME_MASK      0x0FFF
-> +#define ISX031_OTP_MODULE_ID_L         0x031
-> +
-> +#define ISX031_REG_MODE_SET_F          CCI_REG8(0x8A01)
-> +#define ISX031_MODE_STANDBY            0x00
-> +#define ISX031_MODE_STREAMING          0x80
-> +
-> +#define ISX031_REG_SENSOR_STATE                CCI_REG8(0x6005)
-> +#define ISX031_STATE_STREAMING         0x05
-> +#define ISX031_STATE_STARTUP           0x02
-> +
-> +#define ISX031_REG_MODE_SET_F_LOCK     CCI_REG8(0xBEF0)
-> +#define ISX031_MODE_UNLOCK             0x53
-> +
-> +#define ISX031_REG_MODE_SELECT         CCI_REG8(0x8A00)
-> +#define ISX031_MODE_4LANES_30FPS       0x17
-> +
-> +#define ISX031_NUM_LANES               4
-> +
-> +#define ISX031_REG_AEMODE              CCI_REG8(0xABC0)
-> +#define ISX031_AEMODE_AUTO             0x00
-> +#define ISX031_AEMODE_FULL_ME          0x03
-> +#define ISX031_REG_FME_SHTVAL          CCI_REG32_LE(0xABEC)
-> +#define ISX031_REG_FME_SHTVAL_UNIT     CCI_REG8(0xABF0)
-> +#define ISX031_REG_FME_SHTVAL_S1       CCI_REG32_LE(0xABF4)
-> +#define ISX031_REG_FME_SHTVAL_S1_UNIT  CCI_REG8(0xABF8)
-> +#define ISX031_FME_SHTVAL_UNIT_USEC    0x03
-> +
-> +/* Exposure time applied by the sensor in either AE mode, in 100 us units */
-> +#define ISX031_REG_SHT_TIME_SP1                CCI_REG16_LE(0x61A2)
-> +#define ISX031_SHT_TIME_SP1_UNIT_USEC  100
-> +
-> +#define ISX031_INCK_FREQ               (24 * HZ_PER_MHZ)
-> +
-> +#define ISX031_READ_REG_RETRY_TIMEOUT  50
-> +#define ISX031_REG_SLEEP_50MS          50
-> +
-> +/*
-> + * Exposure is in microseconds. Full manual exposure (Full ME, AEMODE=3) is
-> + * limited to one frame period so it does not lower the frame rate.
-> + */
-> +#define ISX031_EXPOSURE_MIN            1200
-> +#define ISX031_EXPOSURE_STEP           1
-> +#define ISX031_EXPOSURE_DEF            ISX031_EXPOSURE_MIN
-> +
-> +struct isx031_reg_list {
-> +       u32 num_of_regs;
-> +       const struct cci_reg_sequence *regs;
-> +};
-> +
-> +struct isx031_mode {
-> +       u32 width;      /* Frame width in pixels */
-> +       u32 height;     /* Frame height in pixels */
-> +       u32 code;       /* MEDIA_BUS_FMT */
-> +       u16 fps;        /* MODE_FPS */
-> +       u8 datatype;    /* CSI-2 data type ID */
-> +
-> +       /* Sensor register settings for a specific resolution */
-> +       const struct isx031_reg_list reg_list;
-> +};
-> +
-> +struct isx031 {
-> +       struct v4l2_subdev sd;
-> +       struct v4l2_ctrl_handler ctrls;
-> +       struct v4l2_ctrl *ctrl_exposure_auto;
-> +       struct v4l2_ctrl *ctrl_exposure;
-> +
-> +       struct device *dev;
-> +       struct regmap *regmap;
-> +
-> +       struct gpio_desc *reset_gpio;
-> +       struct gpio_desc *fsin_gpio;
-> +       struct media_pad pad;
-> +
-> +       bool frame_sync;        /* External frame sync over GMSL (opt-in) */
-> +};
-> +
-> +static const s64 isx031_link_frequencies[] = {
-> +       288 * HZ_PER_MHZ,       /* 576 Mbps/lane DDR */
-> +};
-> +
-> +static const struct cci_reg_sequence isx031_init_reg[] = {
-> +       {CCI_REG8(0xFFFF), 0x00}, /* Select mode */
-> +       {CCI_REG8(0x0171), 0x00}, /* Close F_EBD */
-> +       {CCI_REG8(0x0172), 0x00}, /* Close R_EBD */
-> +       {CCI_REG8(0xBF14), 0x00}, /* SG_MODE_APL */
-> +       {CCI_REG8(0x8AF0), 0x00}, /* Internal sync */
-> +};
-> +
-> +static const struct cci_reg_sequence isx031_framesync_stream_reg[] = {
-> +       {CCI_REG8(0x8AF0), 0x02}, /* External pulse-based sync */
-> +       {CCI_REG8(0x8AF1), 0x00},
-> +       {CCI_REG8(0x8AFE), 0x00},
-> +       {CCI_REG8(0x8AFF), 0x0C},
-> +       {CCI_REG8(0xBF14), 0x02}, /* SG_MODE_APL */
-> +};
-> +
-> +/*
-> + * Crop settings are frame-rate independent; the frame rate is selected
-> + * separately through ISX031_REG_MODE_SELECT.
-> + */
-> +static const struct cci_reg_sequence isx031_1920_1536_reg[] = {
-> +       {CCI_REG8(0x8AA8), 0x01}, /* Crop enable */
-> +       {CCI_REG8(0x8AAA), 0x80}, /* H size = 1920 */
-> +       {CCI_REG8(0x8AAB), 0x07},
+The issue was bisected by AI to:
 
-CCI_REG16_LE(0x8AAA), 0x0780) ?
-Ditto for most of the other registers.
+commit 37ecc7b1278f4184a6869504f7074b4a54f112c5
+Author: Mauro Carvalho Chehab <mchehab@osg.samsung.com>
+Date:   Wed Jan 27 09:07:24 2016 +0000
 
-> +       {CCI_REG8(0x8AAC), 0x00}, /* H croped 0 */
-> +       {CCI_REG8(0x8AAD), 0x00},
-> +       {CCI_REG8(0x8AAE), 0x00}, /* V size 1536 */
-> +       {CCI_REG8(0x8AAF), 0x06},
-> +       {CCI_REG8(0x8AB0), 0x00}, /* V cropped 0 */
-> +       {CCI_REG8(0x8AB1), 0x00},
-> +       {CCI_REG8(0x8ADA), 0x03}, /* DCROP_DATA_SEL */
-> +       {CCI_REG8(0xBF04), 0x01},
-> +       {CCI_REG8(0xBF06), 0x80},
-> +       {CCI_REG8(0xBF07), 0x07},
-> +       {CCI_REG8(0xBF08), 0x00},
-> +       {CCI_REG8(0xBF09), 0x00},
-> +       {CCI_REG8(0xBF0A), 0x00},
-> +       {CCI_REG8(0xBF0B), 0x06},
-> +       {CCI_REG8(0xBF0C), 0x00},
-> +       {CCI_REG8(0xBF0D), 0x00},
+    [media] em28xx: add media controller support
 
-All these registers appear to be reuse of values from the struct
-isx031_mode, or simple computation for offsets based on those values
-and the array size. Could they be set programmatically instead of
-tables of registers?
+reasoning:      https://syzkaller.appspot.com/ai_job?id=cc710625-e1fd-46cf-b43b-f649c55c924b
 
-> +};
-> +
-> +static const struct cci_reg_sequence isx031_1920_1080_reg[] = {
-> +       {CCI_REG8(0x8AA8), 0x01}, /* Crop enable */
-> +       {CCI_REG8(0x8AAA), 0x80}, /* H size = 1920 */
-> +       {CCI_REG8(0x8AAB), 0x07},
-> +       {CCI_REG8(0x8AAC), 0x00}, /* H croped 0 */
-> +       {CCI_REG8(0x8AAD), 0x00},
-> +       {CCI_REG8(0x8AAE), 0x38}, /* V size 1080 */
-> +       {CCI_REG8(0x8AAF), 0x04},
-> +       {CCI_REG8(0x8AB0), 0xE4}, /* V cropped 228*2 */
-> +       {CCI_REG8(0x8AB1), 0x00},
-> +       {CCI_REG8(0x8ADA), 0x03}, /* DCROP_DATA_SEL */
-> +       {CCI_REG8(0xBF04), 0x01},
-> +       {CCI_REG8(0xBF06), 0x80},
-> +       {CCI_REG8(0xBF07), 0x07},
-> +       {CCI_REG8(0xBF08), 0x00},
-> +       {CCI_REG8(0xBF09), 0x00},
-> +       {CCI_REG8(0xBF0A), 0x38},
-> +       {CCI_REG8(0xBF0B), 0x04},
-> +       {CCI_REG8(0xBF0C), 0xE4},
-> +       {CCI_REG8(0xBF0D), 0x00},
-> +};
-> +
-> +static const struct cci_reg_sequence isx031_1280_720_30fps_reg[] = {
-> +       {CCI_REG8(0x8AA8), 0x01}, /* Crop enable */
-> +       {CCI_REG8(0x8AAA), 0x00}, /* H size = 1280 */
-> +       {CCI_REG8(0x8AAB), 0x05},
-> +       {CCI_REG8(0x8AAC), 0x40}, /* H croped 320*2 */
-> +       {CCI_REG8(0x8AAD), 0x01},
-> +       {CCI_REG8(0x8AAE), 0xD0}, /* V size 720 */
-> +       {CCI_REG8(0x8AAF), 0x02},
-> +       {CCI_REG8(0x8AB0), 0x98}, /* V cropped 408*2 */
-> +       {CCI_REG8(0x8AB1), 0x01},
-> +       {CCI_REG8(0x8ADA), 0x03}, /* DCROP_DATA_SEL */
-> +       {CCI_REG8(0xBF04), 0x01},
-> +       {CCI_REG8(0xBF06), 0x00},
-> +       {CCI_REG8(0xBF07), 0x05},
-> +       {CCI_REG8(0xBF08), 0x40},
-> +       {CCI_REG8(0xBF09), 0x01},
-> +       {CCI_REG8(0xBF0A), 0xD0},
-> +       {CCI_REG8(0xBF0B), 0x02},
-> +       {CCI_REG8(0xBF0C), 0x98},
-> +       {CCI_REG8(0xBF0D), 0x01},
-> +};
-> +
-> +static const struct isx031_reg_list isx031_init_reg_list = {
-> +       .num_of_regs = ARRAY_SIZE(isx031_init_reg),
-> +       .regs = isx031_init_reg,
-> +};
-> +
-> +static const struct isx031_reg_list isx031_framesync_stream_reg_list = {
-> +       .num_of_regs = ARRAY_SIZE(isx031_framesync_stream_reg),
-> +       .regs = isx031_framesync_stream_reg,
-> +};
-> +
-> +static const struct isx031_reg_list isx031_1920_1536_reg_list = {
-> +       .num_of_regs = ARRAY_SIZE(isx031_1920_1536_reg),
-> +       .regs = isx031_1920_1536_reg,
-> +};
-> +
-> +static const struct isx031_reg_list isx031_1920_1080_reg_list = {
-> +       .num_of_regs = ARRAY_SIZE(isx031_1920_1080_reg),
-> +       .regs = isx031_1920_1080_reg,
-> +};
-> +
-> +static const struct isx031_reg_list isx031_1280_720_30fps_reg_list = {
-> +       .num_of_regs = ARRAY_SIZE(isx031_1280_720_30fps_reg),
-> +       .regs = isx031_1280_720_30fps_reg,
-> +};
-> +
-> +static const struct isx031_mode supported_modes[] = {
-> +       {
-> +               .width          = 1920,
-> +               .height         = 1536,
-> +               .code           = MEDIA_BUS_FMT_UYVY8_1X16,
-> +               .datatype       = MIPI_CSI2_DT_YUV422_8B,
-> +               .fps            = 30,
-> +               .reg_list       = isx031_1920_1536_reg_list,
-> +       },
+AI-generated root cause summary:
+In drivers/media/usb/em28xx/em28xx-cards.c, em28xx_init_dev() calls
+em28xx_media_device_init() without checking its return value. When the
+kzalloc_obj(*mdev) allocation in em28xx_media_device_init() fails and returns
+-ENOMEM, dev->media_dev remains NULL while device initialization continues.
+Later in em28xx_usb_probe(), media_device_register(dev->media_dev) is called
+unconditionally with dev->media_dev == NULL, triggering a NULL-pointer
+dereference in __media_device_register() at mdev->devnode = devnode.
 
-There's been a push for free-form cropping from sensors rather than
-tables of modes. Is there a reason that this sensor has to have a
-specific table of modes?
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=8769efb8c3d52870334c
 
-code and datatype don't change between modes and that's acknowledged
-in isx031_enum_mbus_code(), so they could be removed.
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+8769efb8c3d52870334c@syzkaller.appspotmail.com
 
-> +       {
-> +               .width          = 1920,
-> +               .height         = 1080,
-> +               .code           = MEDIA_BUS_FMT_UYVY8_1X16,
-> +               .datatype       = MIPI_CSI2_DT_YUV422_8B,
-> +               .fps            = 30,
-> +               .reg_list       = isx031_1920_1080_reg_list,
-> +       },
-> +       {
-> +               .width          = 1280,
-> +               .height         = 720,
-> +               .code           = MEDIA_BUS_FMT_UYVY8_1X16,
-> +               .datatype       = MIPI_CSI2_DT_YUV422_8B,
-> +               .fps            = 30,
-> +               .reg_list       = isx031_1280_720_30fps_reg_list,
-> +       },
-> +};
-> +
-> +static int isx031_wait_state(struct isx031 *isx031, u32 state)
-> +{
-> +       u64 val = 0;
-> +       int read_ret;
-> +       int ret;
-> +
-> +       /*
-> +        * read_poll_timeout() retries the read itself; the register value has
-> +        * to be checked here so that a refused transition is reported.
-> +        */
-> +       ret = read_poll_timeout(cci_read, read_ret,
-> +                               !read_ret && val == state,
-> +                               10 * USEC_PER_MSEC,
-> +                               ISX031_READ_REG_RETRY_TIMEOUT * 10 * USEC_PER_MSEC,
-> +                               false, isx031->regmap,
-> +                               ISX031_REG_SENSOR_STATE, &val, NULL);
-> +       /* Seen over GMSL: DEVSTS never reports the new state, yet streaming works */
-> +       if (ret)
-> +               dev_warn(isx031->dev,
-> +                        "Sensor state 0x%02llx, expected 0x%02x, continuing\n",
-> +                        val, state);
-> +
-> +       return 0;
-> +}
-> +
-> +static int isx031_mode_transit(struct isx031 *isx031, int state)
-> +{
-> +       struct device *dev = isx031->dev;
-> +       int ret;
-> +       u32 mode;
-> +
-> +       if (state == ISX031_STATE_STARTUP)
-> +               mode = ISX031_MODE_STANDBY;
-> +       else if (state == ISX031_STATE_STREAMING)
-> +               mode = ISX031_MODE_STREAMING;
-> +       else
-> +               return -EINVAL;
-> +
-> +       ret = cci_write(isx031->regmap, ISX031_REG_MODE_SELECT,
-> +                       ISX031_MODE_4LANES_30FPS, NULL);
-> +       if (ret) {
-> +               dev_err(dev, "Failed to set drive mode\n");
-> +               return ret;
-> +       }
-> +
-> +       ret = cci_write(isx031->regmap, ISX031_REG_MODE_SET_F_LOCK,
-> +                       ISX031_MODE_UNLOCK, NULL);
-> +       if (ret) {
-> +               dev_err(dev, "Failed to unlock mode\n");
-> +               return ret;
-> +       }
-> +
-> +       ret = cci_write(isx031->regmap, ISX031_REG_MODE_SET_F, mode, NULL);
-> +       if (ret) {
-> +               dev_err(dev, "Failed to set mode 0x%x\n", mode);
-> +               return ret;
-> +       }
-> +
-> +       return isx031_wait_state(isx031, state);
-> +}
-> +
-> +static int isx031_initialize_module(struct isx031 *isx031)
-> +{
-> +       int ret;
-> +       u64 val;
-> +
-> +       ret = cci_read(isx031->regmap, ISX031_REG_SENSOR_STATE, &val, NULL);
-> +       if (ret) {
-> +               dev_err(isx031->dev, "Failed to read sensor state\n");
-> +               return ret;
-> +       }
-> +
-> +       /* If sensor is streaming, transition to startup before initialization */
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 37ecc7b1278f ("[media] em28xx: add media controller support")
 
-isx031_initialize_module is only called from isx031_resume, which
-brings the sensor out of reset and therefore it is presumably in
-ISX031_STATE_STARTUP already.
-Admittedly the reset_gpio is optional, but it would feel cleaner to
-put the sensor into ISX031_STATE_STARTUP in isx031_power_off before
-asserting reset to cover that, therefore guaranteeing the state.
-
-Actually you do call isx031_mode_transit(isx031,
-ISX031_STATE_STARTUP); from disable_streams, which really makes me
-wonder how you got into this state in the first place.
-
-> +       if (val == ISX031_STATE_STREAMING) {
-> +               ret = isx031_mode_transit(isx031, ISX031_STATE_STARTUP);
-> +               if (ret)
-> +                       return ret;
-> +       }
-> +
-> +       cci_multi_reg_write(isx031->regmap, isx031_init_reg_list.regs,
-> +                           isx031_init_reg_list.num_of_regs, &ret);
-> +
-> +       return ret;
-> +}
-> +
-> +static int isx031_identify_module(struct isx031 *isx031)
-> +{
-> +       struct device *dev = isx031->dev;
-> +       u64 name = 0;
-> +       int read_ret;
-> +       int ret;
-> +
-> +       /* After reset the sensor first NAKs, then reads 0xffff until OTP is loaded */
-> +       ret = read_poll_timeout(cci_read, read_ret,
-> +                               !read_ret && (name & ISX031_OTP_TYPE_NAME_MASK) ==
-> +                                            ISX031_OTP_MODULE_ID_L,
-> +                               10 * USEC_PER_MSEC,
-> +                               ISX031_READ_REG_RETRY_TIMEOUT * 10 * USEC_PER_MSEC,
-> +                               false, isx031->regmap, ISX031_OTP_TYPE_NAME,
-> +                               &name, NULL);
-> +       if (read_ret) {
-> +               dev_err(dev, "Failed to read OTP type name register\n");
-> +               return read_ret;
-> +       }
-> +       if (ret) {
-> +               dev_err(dev,
-> +                       "Invalid module ID: expected 0x%04x, got 0x%04llx\n",
-> +                       ISX031_OTP_MODULE_ID_L,
-> +                       name & ISX031_OTP_TYPE_NAME_MASK);
-> +               return -ENODEV;
-> +       }
-> +
-> +       return 0;
-> +}
-> +
-> +static void isx031_update_pad_format(const struct isx031_mode *mode,
-> +                                    struct v4l2_mbus_framefmt *fmt)
-> +{
-> +       fmt->width = mode->width;
-> +       fmt->height = mode->height;
-> +       fmt->code = mode->code;
-> +       fmt->field = V4L2_FIELD_NONE;
-> +       fmt->colorspace = V4L2_COLORSPACE_SRGB;
-> +       fmt->ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(V4L2_COLORSPACE_SRGB);
-> +       fmt->quantization = V4L2_QUANTIZATION_FULL_RANGE;
-> +       fmt->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(V4L2_COLORSPACE_SRGB);
-> +}
-> +
-> +static int isx031_parse_endpoint(struct device *dev)
-> +{
-> +       struct fwnode_handle *endpoint;
-> +       struct v4l2_fwnode_endpoint bus_cfg = {
-> +               .bus_type = V4L2_MBUS_CSI2_DPHY,
-> +       };
-> +       unsigned long link_freq_bitmap;
-> +       int ret;
-> +
-> +       endpoint =
-> +               fwnode_graph_get_endpoint_by_id(dev_fwnode(dev),
-> +                                               0, 0,
-> +                                               FWNODE_GRAPH_ENDPOINT_NEXT);
-> +       if (!endpoint)
-> +               return dev_err_probe(dev, -EPROBE_DEFER,
-> +                                    "waiting for fwnode graph endpoint\n");
-> +
-> +       ret = v4l2_fwnode_endpoint_alloc_parse(endpoint, &bus_cfg);
-> +       fwnode_handle_put(endpoint);
-> +       if (ret)
-> +               return dev_err_probe(dev, ret,
-> +                                    "Failed to parse endpoint node\n");
-> +
-> +       if (bus_cfg.bus.mipi_csi2.num_data_lanes != ISX031_NUM_LANES) {
-> +               dev_err(dev, "Only %u data lanes are supported\n",
-> +                       ISX031_NUM_LANES);
-> +               ret = -EINVAL;
-> +               goto out_err;
-> +       }
-> +
-> +       /* Endpoints created for the sensor behind a GMSL link carry no frequencies */
-
-Doesn't the GMSL serializer need to be configured at any level to know
-what rate data is coming in, or have Sony really combined the
-serializer into the sensor such that there is no CSI bus?
-
-The comment at the top of the file says "The sensor is controlled over
-I2C with the CCI helpers and outputs MIPI CSI-2.", so it feels a
-little odd that there are any references to GMSL in the driver at all.
-
-> +       if (bus_cfg.nr_of_link_frequencies) {
-> +               ret = v4l2_link_freq_to_bitmap(dev, bus_cfg.link_frequencies,
-> +                                              bus_cfg.nr_of_link_frequencies,
-> +                                              isx031_link_frequencies,
-> +                                              ARRAY_SIZE(isx031_link_frequencies),
-> +                                              &link_freq_bitmap);
-> +               if (ret)
-> +                       goto out_err;
-> +       }
-> +
-> +out_err:
-> +       v4l2_fwnode_endpoint_free(&bus_cfg);
-> +       return ret;
-> +}
-> +
-> +static const struct isx031_mode *
-> +isx031_state_mode(struct v4l2_subdev_state *state)
-> +{
-> +       const struct v4l2_mbus_framefmt *fmt;
-> +
-> +       fmt = v4l2_subdev_state_get_format(state, 0);
-> +
-> +       return v4l2_find_nearest_size(supported_modes,
-> +                                     ARRAY_SIZE(supported_modes),
-> +                                     width, height, fmt->width, fmt->height);
-> +}
-> +
-> +static int isx031_enable_streams(struct v4l2_subdev *subdev,
-> +                                struct v4l2_subdev_state *state,
-> +                                u32 pad, u64 streams_mask)
-> +{
-> +       struct isx031 *isx031 = to_isx031(subdev);
-> +       struct device *dev = isx031->dev;
-> +       const struct isx031_mode *mode = isx031_state_mode(state);
-> +       const struct isx031_reg_list *reg_list;
-> +       int ret;
-> +
-> +       ret = pm_runtime_resume_and_get(dev);
-> +       if (ret < 0)
-> +               return ret;
-> +
-> +       /* Mode registers must be reprogrammed in standby */
-> +       cci_write(isx031->regmap, ISX031_REG_MODE_SET_F_LOCK,
-> +                 ISX031_MODE_UNLOCK, &ret);
-> +       cci_write(isx031->regmap, ISX031_REG_MODE_SET_F,
-> +                 ISX031_MODE_STANDBY, &ret);
-> +       if (ret) {
-> +               dev_err(dev, "Failed to enter standby: %d\n", ret);
-> +               goto err_put;
-> +       }
-> +       msleep(ISX031_REG_SLEEP_50MS);
-> +
-> +       reg_list = &mode->reg_list;
-> +       cci_multi_reg_write(isx031->regmap, reg_list->regs,
-> +                           reg_list->num_of_regs, &ret);
-> +       if (isx031->frame_sync) {
-> +               reg_list = &isx031_framesync_stream_reg_list;
-> +               cci_multi_reg_write(isx031->regmap, reg_list->regs,
-> +                                   reg_list->num_of_regs, &ret);
-> +       }
-> +       if (ret) {
-> +               dev_err(dev, "Failed to set stream mode: %d\n", ret);
-> +               goto err_put;
-> +       }
-> +
-> +       ret = isx031_mode_transit(isx031, ISX031_STATE_STREAMING);
-> +       if (ret) {
-> +               dev_err(dev, "Failed to start streaming: %d\n", ret);
-> +               goto err_stop;
-> +       }
-> +
-> +       cci_write(isx031->regmap, ISX031_REG_FME_SHTVAL_UNIT,
-> +                 ISX031_FME_SHTVAL_UNIT_USEC, &ret);
-> +       cci_write(isx031->regmap, ISX031_REG_FME_SHTVAL_S1_UNIT,
-> +                 ISX031_FME_SHTVAL_UNIT_USEC, &ret);
-> +       if (ret) {
-> +               dev_err(dev, "Failed to set exposure unit: %d\n", ret);
-> +               goto err_stop;
-> +       }
-> +
-> +       /*
-> +        * The STREAMING transition resets the AE registers, so re-apply the
-> +        * cached control values once the sensor runs. This runs with the state
-> +        * lock held, which v4l2_subdev_enable_streams() also uses as the
-> +        * control handler lock, as required by __v4l2_ctrl_handler_setup().
-> +        */
-> +       ret = __v4l2_ctrl_handler_setup(&isx031->ctrls);
-> +       if (ret) {
-> +               dev_err(dev, "Failed to apply controls, stopping stream: %d\n",
-> +                       ret);
-> +               goto err_stop;
-> +       }
-> +
-> +       /* AEMODE must not be changed while streaming */
-> +       __v4l2_ctrl_grab(isx031->ctrl_exposure_auto, true);
-> +
-> +       return 0;
-> +
-> +err_stop:
-> +       isx031_mode_transit(isx031, ISX031_STATE_STARTUP);
-> +err_put:
-> +       pm_runtime_put(dev);
-> +
-> +       return ret;
-> +}
-> +
-> +static int isx031_disable_streams(struct v4l2_subdev *subdev,
-> +                                 struct v4l2_subdev_state *state,
-> +                                 u32 pad, u64 streams_mask)
-> +{
-> +       struct isx031 *isx031 = to_isx031(subdev);
-> +       int ret;
-> +
-> +       __v4l2_ctrl_grab(isx031->ctrl_exposure_auto, false);
-> +
-> +       ret = isx031_mode_transit(isx031, ISX031_STATE_STARTUP);
-> +       if (ret)
-> +               dev_err(isx031->dev, "Failed to stop streaming: %d\n", ret);
-> +
-> +       pm_runtime_put(isx031->dev);
-> +
-> +       return 0;
-> +}
-> +
-> +static int isx031_power_off(struct device *dev)
-> +{
-> +       struct i2c_client *client = to_i2c_client(dev);
-> +       struct v4l2_subdev *sd = i2c_get_clientdata(client);
-> +       struct isx031 *isx031 = to_isx031(sd);
-> +
-> +       /* Active low gpio reset, set 1 to power off sensor */
-> +       gpiod_set_value_cansleep(isx031->reset_gpio, 1);
-> +
-> +       return 0;
-> +}
-> +
-> +static int isx031_resume(struct device *dev)
-> +{
-> +       struct i2c_client *client = to_i2c_client(dev);
-> +       struct v4l2_subdev *sd = i2c_get_clientdata(client);
-> +       struct isx031 *isx031 = to_isx031(sd);
-> +       int ret;
-> +
-> +       /* Active low; isx031_identify_module() polls until the sensor has booted */
-> +       gpiod_set_value_cansleep(isx031->reset_gpio, 0);
-> +
-> +       /* S4 clears the GPIO bias/config, so re-set fsin direction and level */
-> +       gpiod_direction_output(isx031->fsin_gpio, 0);
-> +
-> +       ret = isx031_identify_module(isx031);
-
-Is there a need to identify the module on every resume?
-
-> +       if (ret) {
-> +               dev_err(dev, "Failed to identify sensor module: %d\n", ret);
-> +               return ret;
-> +       }
-> +
-> +       return isx031_initialize_module(isx031);
-> +}
-> +
-> +static int isx031_get_frame_desc(struct v4l2_subdev *sd,
-> +                                unsigned int pad,
-> +                                struct v4l2_mbus_frame_desc *desc)
-> +{
-> +       struct v4l2_subdev_state *state;
-> +       const struct isx031_mode *mode;
-> +
-> +       state = v4l2_subdev_lock_and_get_active_state(sd);
-> +       mode = isx031_state_mode(state);
-> +       v4l2_subdev_unlock_state(state);
-> +
-> +       desc->type = V4L2_MBUS_FRAME_DESC_TYPE_CSI2;
-> +       desc->num_entries = 1;
-> +       desc->entry[0].pixelcode = mode->code;
-> +       desc->entry[0].stream = 0;
-> +       desc->entry[0].bus.csi2.vc = 0;
-> +       desc->entry[0].bus.csi2.dt = mode->datatype;
-> +       return 0;
-> +}
-> +
-> +static u32 isx031_exposure_max(u16 fps)
-> +{
-> +       return USEC_PER_SEC / fps;
-> +}
-> +
-> +/* Called with the control handler lock (sd->state_lock) held */
-> +static int isx031_update_exposure_range(struct isx031 *isx031,
-> +                                       const struct isx031_mode *mode)
-> +{
-> +       struct v4l2_ctrl *exposure = isx031->ctrl_exposure;
-> +       s64 max = isx031_exposure_max(mode->fps);
-> +
-> +       return __v4l2_ctrl_modify_range(exposure, exposure->minimum, max,
-> +                                       exposure->step,
-> +                                       min(exposure->default_value, max));
-> +}
-> +
-> +static int isx031_set_format(struct v4l2_subdev *sd,
-> +                            const struct v4l2_subdev_client_info *ci,
-> +                            struct v4l2_subdev_state *sd_state,
-> +                            struct v4l2_subdev_format *fmt)
-> +{
-> +       struct isx031 *isx031 = to_isx031(sd);
-> +       const struct isx031_mode *mode;
-> +       struct v4l2_fract *interval;
-> +
-> +       /* The sensor keeps the old mode until the next stream start. */
-> +       if (fmt->which == V4L2_SUBDEV_FORMAT_ACTIVE &&
-> +           media_entity_is_streaming(&sd->entity))
-> +               return -EBUSY;
-> +
-> +       mode = v4l2_find_nearest_size(supported_modes,
-> +                                     ARRAY_SIZE(supported_modes),
-> +                                     width, height,
-> +                                     fmt->format.width, fmt->format.height);
-> +
-> +       isx031_update_pad_format(mode, &fmt->format);
-> +       *v4l2_subdev_state_get_format(sd_state, fmt->pad) = fmt->format;
-> +
-> +       interval = v4l2_subdev_state_get_interval(sd_state, fmt->pad);
-> +       interval->numerator = 1;
-> +       interval->denominator = mode->fps;
-> +
-> +       if (fmt->which == V4L2_SUBDEV_FORMAT_ACTIVE)
-> +               return isx031_update_exposure_range(isx031, mode);
-> +
-> +       return 0;
-> +}
-> +
-> +static int isx031_init_state(struct v4l2_subdev *sd,
-> +                            struct v4l2_subdev_state *sd_state)
-> +{
-> +       struct v4l2_fract *interval = v4l2_subdev_state_get_interval(sd_state, 0);
-> +
-> +       isx031_update_pad_format(&supported_modes[0],
-> +                                v4l2_subdev_state_get_format(sd_state, 0));
-> +       interval->numerator = 1;
-> +       interval->denominator = supported_modes[0].fps;
-> +
-> +       return 0;
-> +}
-> +
-> +static int isx031_enum_mbus_code(struct v4l2_subdev *sd,
-> +                                struct v4l2_subdev_state *sd_state,
-> +                                struct v4l2_subdev_mbus_code_enum *code)
-> +{
-> +       /* All modes share a single media-bus code */
-> +       if (code->index > 0)
-> +               return -EINVAL;
-> +
-> +       code->code = supported_modes[0].code;
-> +
-> +       return 0;
-> +}
-> +
-> +static int isx031_enum_frame_size(struct v4l2_subdev *sd,
-> +                                 struct v4l2_subdev_state *sd_state,
-> +                                 struct v4l2_subdev_frame_size_enum *fse)
-> +{
-> +       unsigned int i, count = 0;
-> +
-> +       for (i = 0; i < ARRAY_SIZE(supported_modes); i++) {
-> +               if (supported_modes[i].code != fse->code)
-> +                       continue;
-> +
-> +               /* Skip fps variants that repeat an already-listed resolution */
-> +               if (i > 0 &&
-> +                   supported_modes[i].code == supported_modes[i - 1].code &&
-> +                   supported_modes[i].width == supported_modes[i - 1].width &&
-> +                   supported_modes[i].height == supported_modes[i - 1].height)
-
-There aren't any modes that are repeats, and you've stated earlier that
- * Crop settings are frame-rate independent; the frame rate is selected
- * separately through ISX031_REG_MODE_SELECT."
-so why are the mode tables (if they remain) including a frame rate in
-the first place?
-
-> +                       continue;
-> +
-> +               if (count == fse->index) {
-> +                       fse->min_width = supported_modes[i].width;
-> +                       fse->max_width = supported_modes[i].width;
-> +                       fse->min_height = supported_modes[i].height;
-> +                       fse->max_height = supported_modes[i].height;
-> +                       return 0;
-> +               }
-> +               count++;
-> +       }
-> +
-> +       return -EINVAL;
-> +}
-> +
-> +static int isx031_enum_frame_interval(struct v4l2_subdev *sd,
-> +                                     struct v4l2_subdev_state *sd_state,
-> +                                     struct v4l2_subdev_frame_interval_enum *fie)
-> +{
-> +       unsigned int i, count = 0;
-> +
-> +       for (i = 0; i < ARRAY_SIZE(supported_modes); i++) {
-> +               if (supported_modes[i].code != fie->code ||
-> +                   supported_modes[i].width != fie->width ||
-> +                   supported_modes[i].height != fie->height)
-> +                       continue;
-> +
-> +               if (count == fie->index) {
-> +                       fie->interval.numerator = 1;
-> +                       fie->interval.denominator = supported_modes[i].fps;
-> +                       return 0;
-> +               }
-> +               count++;
-> +       }
-> +
-> +       return -EINVAL;
-> +}
-> +
-> +/* Each resolution has a single fixed frame rate, set along with the format */
-> +static int isx031_set_frame_interval(struct v4l2_subdev *sd,
-> +                                    struct v4l2_subdev_state *sd_state,
-> +                                    struct v4l2_subdev_frame_interval *fi)
-> +{
-> +       fi->interval = *v4l2_subdev_state_get_interval(sd_state, fi->pad);
-> +
-> +       return 0;
-> +}
-> +
-> +static const struct v4l2_subdev_video_ops isx031_video_ops = {
-> +       .s_stream = v4l2_subdev_s_stream_helper,
-> +};
-> +
-> +static const struct v4l2_subdev_pad_ops isx031_pad_ops = {
-> +       .set_fmt = isx031_set_format,
-> +       .get_fmt = v4l2_subdev_get_fmt,
-> +       .get_frame_desc = isx031_get_frame_desc,
-> +       .enable_streams = isx031_enable_streams,
-> +       .disable_streams = isx031_disable_streams,
-> +       .enum_mbus_code = isx031_enum_mbus_code,
-> +       .enum_frame_size = isx031_enum_frame_size,
-> +       .enum_frame_interval = isx031_enum_frame_interval,
-> +       .get_frame_interval = v4l2_subdev_get_frame_interval,
-> +       .set_frame_interval = isx031_set_frame_interval,
-> +};
-> +
-> +static const struct v4l2_subdev_ops isx031_subdev_ops = {
-> +       .video = &isx031_video_ops,
-> +       .pad = &isx031_pad_ops,
-> +};
-> +
-> +static const struct v4l2_subdev_internal_ops isx031_internal_ops = {
-> +       .init_state = isx031_init_state,
-> +};
-> +
-> +static int isx031_set_exposure_value(struct isx031 *isx031, u32 val)
-> +{
-> +       int ret = 0;
-> +
-> +       cci_write(isx031->regmap, ISX031_REG_FME_SHTVAL, val, &ret);
-> +       cci_write(isx031->regmap, ISX031_REG_FME_SHTVAL_S1, val, &ret);
-> +
-> +       return ret;
-> +}
-> +
-> +static int isx031_apply_ctrls(struct isx031 *isx031)
-> +{
-> +       struct device *dev = isx031->dev;
-> +       bool manual = isx031->ctrl_exposure_auto->val == V4L2_EXPOSURE_MANUAL;
-> +       u32 val;
-> +       int ret = 0;
-> +
-> +       val = manual ? ISX031_AEMODE_FULL_ME : ISX031_AEMODE_AUTO;
-> +
-> +       cci_write(isx031->regmap, ISX031_REG_AEMODE, val, &ret);
-> +       if (ret) {
-> +               dev_err(dev, "Failed to write AEMODE=0x%02x: %d\n", val, ret);
-> +               return ret;
-> +       }
-> +
-> +       if (manual)
-> +               return isx031_set_exposure_value(isx031,
-> +                                                isx031->ctrl_exposure->val);
-> +
-> +       return 0;
-> +}
-> +
-> +static int isx031_set_ctrl(struct v4l2_ctrl *ctrl)
-> +{
-> +       struct isx031 *isx031 = container_of(ctrl->handler,
-> +                                            struct isx031, ctrls);
-> +       struct device *dev = isx031->dev;
-> +       int ret;
-> +
-> +       /* Cached values are applied by __v4l2_ctrl_handler_setup() at stream start */
-> +       ret = pm_runtime_get_if_in_use(dev);
-> +       if (ret <= 0)
-> +               return 0;
-> +
-> +       ret = isx031_apply_ctrls(isx031);
-> +
-> +       pm_runtime_put(dev);
-> +
-> +       return ret;
-> +}
-> +
-> +static int isx031_get_ctrl(struct v4l2_ctrl *ctrl)
-> +{
-> +       struct isx031 *isx031 = container_of(ctrl->handler,
-> +                                            struct isx031, ctrls);
-> +       struct device *dev = isx031->dev;
-> +       struct v4l2_ctrl *exposure;
-> +       u64 val;
-> +       int ret;
-> +
-> +       /* If not powered up, the framework falls back to cur.val */
-> +       ret = pm_runtime_get_if_in_use(dev);
-> +       if (ret <= 0)
-> +               return 0;
-> +
-> +       /*
-> +        * FME_SHTVAL only applies in Full ME mode and keeps the last manual
-> +        * value under AE, so report the exposure the sensor actually applies.
-> +        * This is called on the cluster master, so update the exposure control.
-> +        */
-> +       ret = cci_read(isx031->regmap, ISX031_REG_SHT_TIME_SP1, &val, NULL);
-> +       if (ret) {
-> +               dev_err(dev, "Failed to read SHT_TIME_SP1: %d\n", ret);
-> +               goto out;
-> +       }
-> +       exposure = isx031->ctrl_exposure;
-> +       exposure->val = clamp_t(s64, val * ISX031_SHT_TIME_SP1_UNIT_USEC,
-> +                               exposure->minimum, exposure->maximum);
-> +
-> +out:
-> +       pm_runtime_put(dev);
-> +
-> +       return ret;
-> +}
-> +
-> +static const struct v4l2_ctrl_ops isx031_ctrl_ops = {
-> +       .s_ctrl = isx031_set_ctrl,
-> +       .g_volatile_ctrl = isx031_get_ctrl,
-> +};
-> +
-> +static int isx031_ctrls_init(struct isx031 *sensor)
-> +{
-> +       struct v4l2_fwnode_device_properties props;
-> +       struct v4l2_ctrl *link_freq;
-> +       struct v4l2_ctrl_handler *hdl = &sensor->ctrls;
-> +       int ret;
-> +
-> +       ret = v4l2_fwnode_device_parse(sensor->dev, &props);
-> +       if (ret)
-> +               return ret;
-> +
-> +       v4l2_ctrl_handler_init(hdl, 5);
-> +
-> +       /* There's a need to set the link frequency because IPU6 dictates it. */
-> +       link_freq = v4l2_ctrl_new_int_menu(hdl, &isx031_ctrl_ops,
-> +                                          V4L2_CID_LINK_FREQ,
-> +                                          ARRAY_SIZE(isx031_link_frequencies) - 1, 0,
-> +                                          isx031_link_frequencies);
-> +
-> +       sensor->ctrl_exposure_auto =
-> +               v4l2_ctrl_new_std_menu(hdl, &isx031_ctrl_ops,
-> +                                      V4L2_CID_EXPOSURE_AUTO,
-> +                                      V4L2_EXPOSURE_MANUAL, 0,
-> +                                      V4L2_EXPOSURE_AUTO);
-> +
-> +       sensor->ctrl_exposure =
-> +               v4l2_ctrl_new_std(hdl, &isx031_ctrl_ops, V4L2_CID_EXPOSURE,
-> +                                 ISX031_EXPOSURE_MIN,
-> +                                 isx031_exposure_max(supported_modes[0].fps),
-> +                                 ISX031_EXPOSURE_STEP, ISX031_EXPOSURE_DEF);
-> +
-> +       /* Expose the orientation/rotation properties of the module. */
-> +       ret = v4l2_ctrl_new_fwnode_properties(hdl, &isx031_ctrl_ops, &props);
-> +       if (ret) {
-> +               v4l2_ctrl_handler_free(hdl);
-> +               return ret;
-> +       }
-> +
-> +       link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
-> +       sensor->ctrl_exposure_auto->flags |= V4L2_CTRL_FLAG_EXECUTE_ON_WRITE;
-> +       sensor->ctrl_exposure->flags |= V4L2_CTRL_FLAG_EXECUTE_ON_WRITE;
-
-There's no check that these three controls were created successfully
-and hence not NULL before the flags are set.
-Amend the
-if (ret)
-following v4l2_ctrl_new_fwnode_properties() to
-if (ret || ctrl_hdlr->error)
-would cover that.
-
-> +
-> +       /*
-> +        * Exposure is read back from the sensor in auto mode, so it has to be
-> +        * part of an auto cluster: that makes the core mark it volatile (and
-> +        * inactive) while auto exposure is selected.
-> +        */
-> +       v4l2_ctrl_auto_cluster(2, &sensor->ctrl_exposure_auto,
-> +                              V4L2_EXPOSURE_MANUAL, true);
-> +
-> +       sensor->sd.ctrl_handler = hdl;
-> +
-> +       return 0;
-> +}
-> +
-> +static void isx031_remove(struct i2c_client *client)
-> +{
-> +       struct v4l2_subdev *sd = i2c_get_clientdata(client);
-> +       struct isx031 *isx031 = to_isx031(sd);
-> +
-> +       v4l2_async_unregister_subdev(sd);
-> +       v4l2_subdev_cleanup(sd);
-> +       media_entity_cleanup(&sd->entity);
-> +       v4l2_ctrl_handler_free(&isx031->ctrls);
-> +
-> +       pm_runtime_disable(&client->dev);
-> +       if (!pm_runtime_status_suspended(&client->dev)) {
-> +               isx031_power_off(&client->dev);
-> +               pm_runtime_set_suspended(&client->dev);
-> +       }
-> +}
-> +
-> +static int isx031_probe(struct i2c_client *client)
-> +{
-> +       struct device *dev = &client->dev;
-> +       struct v4l2_subdev *sd;
-> +       struct isx031 *isx031;
-> +       unsigned long freq;
-> +       struct clk *clk;
-> +       int ret;
-> +
-> +       isx031 = devm_kzalloc(&client->dev, sizeof(*isx031), GFP_KERNEL);
-
-There's just been a tree-wide conversion to devm_kzalloc_obj. This
-should follow suit.
-
-> +       if (!isx031)
-> +               return -ENOMEM;
-> +
-> +       isx031->dev = dev;
-> +
-> +       ret = isx031_parse_endpoint(dev);
-> +       if (ret)
-> +               return ret;
-> +
-> +       clk = devm_v4l2_sensor_clk_get(dev, NULL);
-> +       if (IS_ERR(clk))
-> +               return dev_err_probe(dev, PTR_ERR(clk), "Failed to get clock\n");
-> +
-> +       freq = clk_get_rate(clk);
-> +       if (freq != ISX031_INCK_FREQ)
-> +               return dev_err_probe(dev, -EINVAL,
-> +                                    "External clock %lu Hz not supported\n",
-> +                                    freq);
-> +
-> +       isx031->reset_gpio = devm_gpiod_get_optional(dev, "reset",
-> +                                                    GPIOD_OUT_HIGH);
-> +       if (IS_ERR(isx031->reset_gpio))
-> +               return dev_err_probe(dev, PTR_ERR(isx031->reset_gpio),
-> +                                    "Failed to get reset gpio\n");
-> +
-> +       /*
-> +        * With external frame sync, FSIN arrives over GMSL, so the line must not
-> +        * be claimed and driven locally.
-> +        */
-> +       if (!isx031->frame_sync) {
-> +               isx031->fsin_gpio = devm_gpiod_get_optional(dev, "fsin",
-> +                                                           GPIOD_OUT_LOW);
-> +               if (IS_ERR(isx031->fsin_gpio))
-> +                       return dev_err_probe(dev, PTR_ERR(isx031->fsin_gpio),
-> +                                            "Failed to get fsin gpio\n");
-> +       }
-> +
-> +       isx031->regmap = devm_cci_regmap_init_i2c(client, 16);
-> +       if (IS_ERR(isx031->regmap))
-> +               return dev_err_probe(dev, PTR_ERR(isx031->regmap),
-> +                                    "Failed to init regmap\n");
-> +
-> +       /* Initialize subdevice */
-> +       sd = &isx031->sd;
-> +       v4l2_i2c_subdev_init(sd, client, &isx031_subdev_ops);
-> +
-> +       /* The sensor may not be in reset at this point, so reset it explicitly */
-> +       isx031_power_off(dev);
-> +       if (isx031->reset_gpio)
-> +               msleep(ISX031_REG_SLEEP_50MS);
-> +
-> +       ret = isx031_resume(dev);
-> +       if (ret) {
-> +               dev_err_probe(dev, ret, "Failed to power on sensor\n");
-> +               goto err_power_off;
-> +       }
-> +
-> +       ret = isx031_ctrls_init(isx031);
-> +       if (ret) {
-> +               dev_err_probe(dev, ret, "Failed to init sensor ctrls\n");
-> +               goto err_power_off;
-> +       }
-> +
-> +       sd->flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
-> +       sd->internal_ops = &isx031_internal_ops;
-> +       sd->entity.function = MEDIA_ENT_F_CAM_SENSOR;
-> +
-> +       /* Initialize subdev media pad */
-> +       isx031->pad.flags = MEDIA_PAD_FL_SOURCE;
-> +       ret = media_entity_pads_init(&sd->entity, 1, &isx031->pad);
-> +       if (ret) {
-> +               dev_err_probe(dev, ret, "Failed to init entity pads\n");
-> +               goto err_ctrl_free;
-> +       }
-> +
-> +       isx031->sd.state_lock = isx031->sd.ctrl_handler->lock;
-> +       ret = v4l2_subdev_init_finalize(&isx031->sd);
-> +       if (ret) {
-> +               dev_err_probe(dev, ret, "Failed to finalize V4L2 subdev\n");
-> +               goto err_media_cleanup;
-> +       }
-> +
-> +       pm_runtime_set_active(dev);
-> +       pm_runtime_enable(dev);
-
-pm_runtime_use_autosuspend?
-
-> +
-> +       ret = v4l2_async_register_subdev_sensor(&isx031->sd);
-> +       if (ret) {
-> +               dev_err_probe(dev, ret, "Failed to register V4L2 subdev\n");
-> +               goto err_pm_disable;
-> +       }
-> +
-> +       pm_runtime_idle(dev);
-> +
-> +       return 0;
-> +
-> +err_pm_disable:
-> +       pm_runtime_disable(dev);
-> +       pm_runtime_set_suspended(dev);
-> +       v4l2_subdev_cleanup(&isx031->sd);
-> +err_media_cleanup:
-> +       media_entity_cleanup(&isx031->sd.entity);
-> +err_ctrl_free:
-> +       v4l2_ctrl_handler_free(&isx031->ctrls);
-> +err_power_off:
-> +       isx031_power_off(dev);
-> +
-> +       return ret;
-> +}
-> +
-> +static DEFINE_RUNTIME_DEV_PM_OPS(isx031_pm_ops, isx031_power_off,
-> +                                isx031_resume, NULL);
-
-More commonly these would be named _power_off and _power_on, or
-_suspend and _resume. One of each feels odd.
-
-  Dave
-
-> +
-> +static const struct acpi_device_id isx031_acpi_ids[] = {
-> +       { "INTC113C" },
-> +       {}
-> +};
-> +
-> +MODULE_DEVICE_TABLE(acpi, isx031_acpi_ids);
-> +
-> +static struct i2c_driver isx031_i2c_driver = {
-> +       .driver = {
-> +               .name = "isx031",
-> +               .acpi_match_table = isx031_acpi_ids,
-> +               .pm = pm_sleep_ptr(&isx031_pm_ops),
-> +       },
-> +       .probe = isx031_probe,
-> +       .remove = isx031_remove,
-> +};
-> +
-> +module_i2c_driver(isx031_i2c_driver);
-> +
-> +MODULE_DESCRIPTION("isx031 sensor driver");
-> +MODULE_AUTHOR("Hao Yao <hao.yao@intel.com>");
-> +MODULE_AUTHOR("Jonathan Lui <jonathan.ming.jun.lui@intel.com>");
-> +MODULE_AUTHOR("Wei Khang, Goh <wei.khang1.goh@intel.com>");
-> +MODULE_AUTHOR("Yew Chang Ching <chang.ching.yew@intel.com>");
-> +MODULE_LICENSE("GPL");
-> --
-> 2.43.0
->
->
+R13: 0000000000000000 R14: 00007f78f6e35fa0 R15: 00007f78f6e35fa0
+ </TASK>
+em28xx 5-1:0.0: Config register raw data: 0xfffffffb
+em28xx 5-1:0.0: AC97 chip type couldn't be determined
+em28xx 5-1:0.0: No AC97 audio processor
+Oops: general protection fault, probably for non-canonical address 0xdffffc0000000001: 0000 [#1] SMP KASAN NOPTI
+KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
+CPU: 0 UID: 0 PID: 5833 Comm: syz.3.31 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+RIP: 0010:__media_device_register+0x6e/0x3c0 drivers/media/mc/mc-device.c:745
+Code: 30 89 6e 06 ba 60 05 00 00 be c0 0d 00 00 e8 b9 5f 0d fa 48 85 c0 0f 84 7a 01 00 00 49 89 c6 4d 8d 6f 08 4d 89 ec 49 c1 ec 03 <41> 80 3c 1c 00 74 08 4c 89 ef e8 a3 61 19 fa 4c 89 2c 24 4d 89 75
+RSP: 0018:ffffc9000d1f77c0 EFLAGS: 00010202
+RAX: ffff8880142f5000 RBX: dffffc0000000000 RCX: 90435aea4802f800
+RDX: 00000000000016c9 RSI: ffffffff8e6b0246 RDI: 00000000ffffffff
+RBP: 0000000000000000 R08: ffffffff91be6dbf R09: 1ffffffff237cdb7
+R10: dffffc0000000000 R11: fffffbfff237cdb8 R12: 0000000000000001
+R13: 0000000000000008 R14: ffff8880142f5000 R15: 0000000000000000
+FS:  0000555578874500(0000) GS:ffff88808a9e5000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f2e577dbd50 CR3: 0000000043067000 CR4: 0000000000352ef0
+Call Trace:
+ <TASK>
+ em28xx_usb_probe+0x1c5e/0x2dd0 drivers/media/usb/em28xx/em28xx-cards.c:4444
+ usb_probe_interface+0x751/0xe00 drivers/usb/core/driver.c:399
+ call_driver_probe drivers/base/dd.c:-1 [inline]
+ really_probe+0x254/0xae0 drivers/base/dd.c:707
+ __driver_probe_device+0x1e8/0x360 drivers/base/dd.c:869
+ driver_probe_device+0x4f/0x240 drivers/base/dd.c:899
+ __device_attach_driver+0x270/0x410 drivers/base/dd.c:1027
+ bus_for_each_drv+0x258/0x2f0 drivers/base/bus.c:500
+ __device_attach+0x2bd/0x430 drivers/base/dd.c:1131
+ proc_ioctl+0x409/0x660 drivers/usb/core/devio.c:2370
+ proc_ioctl_default+0xc4/0x110 drivers/usb/core/devio.c:2405
+ usbdev_do_ioctl drivers/usb/core/devio.c:2769 [inline]
+ usbdev_ioctl+0x139d/0x21a0 drivers/usb/core/devio.c:2829
+ vfs_ioctl fs/ioctl.c:52 [inline]
+ __do_sys_ioctl fs/ioctl.c:598 [inline]
+ __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:584
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f78f6ba9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007ffd452e6878 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+RAX: ffffffffffffffda RBX: 00007f78f6e35fa0 RCX: 00007f78f6ba9c99
+RDX: 0000200000000340 RSI: 00000000c0105512 RDI: 0000000000000004
+RBP: 00007ffd452e68e0 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000002
+R13: 0000000000000000 R14: 00007f78f6e35fa0 R15: 00007f78f6e35fa0
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:__media_device_register+0x6e/0x3c0 drivers/media/mc/mc-device.c:745
+Code: 30 89 6e 06 ba 60 05 00 00 be c0 0d 00 00 e8 b9 5f 0d fa 48 85 c0 0f 84 7a 01 00 00 49 89 c6 4d 8d 6f 08 4d 89 ec 49 c1 ec 03 <41> 80 3c 1c 00 74 08 4c 89 ef e8 a3 61 19 fa 4c 89 2c 24 4d 89 75
+RSP: 0018:ffffc9000d1f77c0 EFLAGS: 00010202
+RAX: ffff8880142f5000 RBX: dffffc0000000000 RCX: 90435aea4802f800
+RDX: 00000000000016c9 RSI: ffffffff8e6b0246 RDI: 00000000ffffffff
+RBP: 0000000000000000 R08: ffffffff91be6dbf R09: 1ffffffff237cdb7
+R10: dffffc0000000000 R11: fffffbfff237cdb8 R12: 0000000000000001
+R13: 0000000000000008 R14: ffff8880142f5000 R15: 0000000000000000
+FS:  0000555578874500(0000) GS:ffff88808a9e5000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f2e577dbd50 CR3: 0000000043067000 CR4: 0000000000352ef0
+----------------
+Code disassembly (best guess):
+   0:	30 89 6e 06 ba 60    	xor    %cl,0x60ba066e(%rcx)
+   6:	05 00 00 be c0       	add    $0xc0be0000,%eax
+   b:	0d 00 00 e8 b9       	or     $0xb9e80000,%eax
+  10:	5f                   	pop    %rdi
+  11:	0d fa 48 85 c0       	or     $0xc08548fa,%eax
+  16:	0f 84 7a 01 00 00    	je     0x196
+  1c:	49 89 c6             	mov    %rax,%r14
+  1f:	4d 8d 6f 08          	lea    0x8(%r15),%r13
+  23:	4d 89 ec             	mov    %r13,%r12
+  26:	49 c1 ec 03          	shr    $0x3,%r12
+* 2a:	41 80 3c 1c 00       	cmpb   $0x0,(%r12,%rbx,1) <-- trapping instruction
+  2f:	74 08                	je     0x39
+  31:	4c 89 ef             	mov    %r13,%rdi
+  34:	e8 a3 61 19 fa       	call   0xfa1961dc
+  39:	4c 89 2c 24          	mov    %r13,(%rsp)
+  3d:	4d                   	rex.WRB
+  3e:	89                   	.byte 0x89
+  3f:	75                   	.byte 0x75
