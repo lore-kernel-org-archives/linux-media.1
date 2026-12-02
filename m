@@ -1,59 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211265;
-	b=bW7To/qDlKSnKhDy/h0Ck6L/MlTxYw9CGJ+14LqLm+Wj55Qyqp4kEg3uJqniGfVqWyS4
-	 GUCyPMaWX0OQ6h37ZzJ8SZWrV0LoZ2Q+px/rilrdakwZXfRnH0j75aJpbM1LvGQMQmXfm
-	 h6ZylSTUQBUahOdH95VY+W/+nmPb5BbC463v0jLdxFDBNlggHu4GBDxtr5U2ISHfz4rP+
-	 gZ5WlJ1OL5pKq6NljhTZZuBEAhlRwYGh7tPP/dYdbq4J046q2ANrXAQCRa5gYv75UJgTs
-	 xZ41GivTvzLQMeYFEQapo4hoemocg982Ahy9FdrsEf9gV3+VicCPHwo9GyDRBR5jWPA==
+	t=1796211393;
+	b=eIks8QxbD3CZZE8QlXTpjlPWZLfqOs/Qx2sXBKVzREDdum8b9PSzFgA2Yo6mQiPKjIMW
+	 twaf7ed1aYI0Lg0Tuvy+iB32xFwrEvJtPgSPXkjB9wBGvKST5Wkc9KtX79qm9C2htvEtk
+	 vOMObHUxjovwaloYnVGLnbRfq4Uq8ORM5zQAMEn0g7nVSYAnZlkIfc42J9KSWeHUiicxW
+	 6OgzpBdj95oAsoSLTJL1YFCyAK7xFK0wsh2GylxL5oU222vCwoVLSYNxp2n4VMKFKkK08
+	 o1TBAkVEa0vDyGn0irlZkiXnP4/7YZD+CnM5mRBxKK9SoQSSjFA8R1YZa7YqVlUYmSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211265;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=1+WhZZd5ajXsI+GHicObLMlmKx7pMZUkSR41alFftl8=;
-	b=iFQOR52/fJomzxHlyIAwrEpbVDYeogTVc6IAPwCw+XDg7RVrAQXUCIj+jUDDFZxyHLEd
-	 GQa5DzVLLUkGpFUhrEz/aDKNFlLxxbrL6HKnyVicNADbYNxiGywK6Y9J+N4354vHWjKI7
-	 H/fVxXHaFrXsRHrwY7qwOg9BQGpJ2h9ssCi6FVBuHz0ouNjVBGJJD56+l6ko1fJqveQh7
-	 CA7fqkPv+/qxb8X8w1dhbBWOBQuQgYiG/Dtlmf84eopG0e7EmSIMcOBXIRIZRbLaMcILe
-	 P24FNKpTMZVyk/k2FbYjAq5seczzp7PmZ7BJ35PkWq/lvSLSQGlsCX3iv4Qlz/gviFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211393;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=AI6r4WvqpeX+Za98Q8RmhrmymDvKGObxTZAH0ROB1po=;
+	b=ScfuB15pXLujjmRrQo2mnMUbfHOkeQkLyKqky0mqrjDD5gdnXMyROOH3wAXFFtoDN2pp
+	 y4oM4kGiL0y3hHRPnwI7zfz97W5Fnns6B/o2oVMvFjbebN3ZJW/PrBF2EJnEevvStzptq
+	 BLI0qNzUSGE/szoAqzte/hqGQ0k0LEgXMO9ECt1IG5Iq9w3zY2bk3141nL957hhZ/xgTI
+	 Gm9LvX1NLpBVzgRORef1C2x4ihaz2rItWNDvwUvAjrlCqm18qb7DCHU/dvMYevzppeaDw
+	 Un46B0ij+Pd6TAP8BkNzoEUPZIC/idBgoi7rq/iq0GBbYg/dmZ5iBUT8iFyl9dy4XKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=lsMyV5mK;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h9iL9G7T;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBBB4606A33A;
-	Wed,  2 Dec 2026 11:34:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBBB4606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F2E0606A685;
+	Wed,  2 Dec 2026 11:36:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F2E0606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=lsMyV5mK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796211263;
-	bh=XlLa2+m5ZMw+ze+YpFGprrPGNwYrbrRm8XWRuY8Nwnc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=lsMyV5mK9ZvXFxek0Z/i0aULDq6cayTocU8j9MZADrGlwGH+jZDlH5zHytRoJLR3s
-	 ssLykF79MOvoAMsQoxSwsbW9GmabehUjO6QMO/c45Gt7evm/Rcnwb4pAOjKfOuewXe
-	 jqF2DTqIZwCv4vArj+GSW4/Nd/5Bb5TNTKMkCr8Cg0ifHjnUDyAUqnc7c65BnAVfGT
-	 5bbk58cqDFNv25JmJ804jyGLFdjv/PJQO6UPTyRBiSYLX/X1dyERMXgsuBI2jq7VK7
-	 b2BZjzqtIZY4nW3ZZYm0qRxbur03PR5sSuYv9AHeTGpSULxb23l+H0r9zacQz2j8rh
-	 4FRc4lv7KMZRQ==
-Received: from fedora1.home (unknown [100.64.0.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bbrezillon)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 46D5C17E09D8;
-	Wed, 02 Dec 2026 12:34:22 +0100 (CET)
-From: Boris Brezillon <boris.brezillon@collabora.com>
-Date: Wed, 02 Dec 2026 12:34:18 +0100
-Subject: [PATCH v4 2/3] drm/sched: Add a
- drm_sched_job_add_dependency_unwrapped() helper
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h9iL9G7T
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796211393; x=1827747393;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=AI6r4WvqpeX+Za98Q8RmhrmymDvKGObxTZAH0ROB1po=;
+  b=h9iL9G7T2fu0IWEGaSSNubg3QWxp2ed1FYnFKUCR8S3lDe1EuSer1Cbi
+   kuuI9Qdbl9wDV2edZ/8ZIttie+58Q3qH7ht862THZrNdugQCmZRLEJo+G
+   BzXG1AB55An0Npnq3lcjdaXBd8RJR52Zes17d3k0mFMMDyfyi9vW4MSQ3
+   hrob6auh9RKj8mBGZjz7grxx6apAqMY7OX6ZIMycLJf32xjuqVNHcMjEJ
+   0hmCQFo6GaatvYLBO8Y1V0IHafa4D3aI+g8cwzpoLHvBvcdEmcs2L5UoS
+   wiv2f3w3AnBKFxl7SAPZ5b5UfoCYqKcSObqobSXZFwvPeNAIxJXCb0zCq
+   w==;
+X-CSE-ConnectionGUID: X7FMhlWOT++CmGbp6D1acg==
+X-CSE-MsgGUID: EQixuQ8SSbaEuqj9RP5u9A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5171577"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5171577"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 03:36:32 -0800
+X-CSE-ConnectionGUID: Oyrb+GwSSBqpVFUXFseuYA==
+X-CSE-MsgGUID: Rpy38Fh7SvGRjOZU9arsyQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="13868246"
+Received: from pg12hl01tchew6.png.intel.com ([10.107.246.123])
+  by orviesa009.jf.intel.com with ESMTP; 02 Dec 2026 03:36:30 -0800
+From: vunny.sodhi@intel.com
+To: linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Cosmin Tanislav <cosmin.tanislav@analog.com>,
+	sakari.ailus@linux.intel.com,
+	chang.ching.yew@intel.com,
+	kris.pan@intel.com,
+	vunny.sodhi@intel.com
+Subject: [RESEND PATCH 0/2] media: i2c: maxim-serdes: fix format and status handling
+Date: Wed,  2 Dec 2026 17:41:55 +0800
+Message-ID: <20261202094157.3843305-1-vunny.sodhi@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -63,113 +81,30 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-panhtor-dep-skip-v4-2-f84482d7a49c@collabora.com>
-References: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
-In-Reply-To: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
-To: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
- Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, 
- Lukas Zapolskas <lukas.zapolskas@arm.com>, 
- Chris Diamand <chris.diamand@arm.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
- linaro-mm-sig@lists.linaro.org, Xianzhong Li <xianzhong.li@nxp.com>, 
- Boris Brezillon <boris.brezillon@collabora.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796211260; l=3119;
- i=boris.brezillon@collabora.com; s=20260429; h=from:subject:message-id;
- bh=XlLa2+m5ZMw+ze+YpFGprrPGNwYrbrRm8XWRuY8Nwnc=;
- b=9EwBTs8AjoNOgohIGGOqKX3FAJv9G36ZHY/vf7d0v/u6KqtMrrgJaSPQ6HFsr4E3zPmhm4VSy
- KfC0dajzW+FBUlFQwfe/39Z6ceaNBSV62oiYAauBAcf8iEDlqloiP8y
-X-Developer-Key: i=boris.brezillon@collabora.com; a=ed25519;
- pk=eN+ORdOgQY7d5U+0kA8h5bf67XdD8bhKbjD/TCHexSY=
+Content-Transfer-Encoding: 8bit
 
-drm_sched_job_add_dependency() adds the dependency as is to the job,
-but drivers like to have containers unwrapped and each individual fence
-added as a dependency so they can skip same-queue dependencies and
-benefit from hardware pipelining.
+From: "Sodhi, Vunny" <vunny.sodhi@intel.com>
 
-We don't make this behavior the default to not regress the existing
-drm_sched_job_add_dependency() users. Note that
-drm_sched_job_add_{resv,implicit}_dependencies() don't need this
-unwrapping because it already happened at resv update time. We could
-add a drm_sched_job_add_syncobj_dependency_unwrapped() variant, but
-there's no known user for that yet, so let's postpone this until
-someone actually needs it.
+Resending with Cosmin Tanislav, the MAXIM GMSL2/3 driver maintainer,
+in Cc. No changes.
 
-Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
----
- drivers/gpu/drm/scheduler/sched_main.c | 29 +++++++++++++++++++++++++++++
- include/drm/gpu_scheduler.h            |  2 ++
- 2 files changed, 31 insertions(+)
+This series fixes two issues in the Maxim serializer/deserializer
+drivers:
 
-diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
-index 5f123a5e39ff..6449d74b5218 100644
---- a/drivers/gpu/drm/scheduler/sched_main.c
-+++ b/drivers/gpu/drm/scheduler/sched_main.c
-@@ -66,6 +66,7 @@
-  * This implies waiting for previously executed jobs.
-  */
- 
-+#include <linux/dma-fence-unwrap.h>
- #include <linux/export.h>
- #include <linux/wait.h>
- #include <linux/sched.h>
-@@ -708,6 +709,34 @@ int drm_sched_job_add_dependency(struct drm_sched_job *job,
- }
- EXPORT_SYMBOL(drm_sched_job_add_dependency);
- 
-+/**
-+ * drm_sched_job_add_dependency_unwrapped - unwrap the fence (if this is a
-+ * container) and add the resulting fences as job dependencies
-+ * @job: scheduler job to add the dependencies to
-+ * @fence: the dma_fence to add to the list of dependencies.
-+ *
-+ * Note that @fence is consumed in both the success and error cases.
-+ *
-+ * Returns:
-+ * 0 on success, or an error on failing to expand the array.
-+ */
-+int drm_sched_job_add_dependency_unwrapped(struct drm_sched_job *job,
-+					   struct dma_fence *fence)
-+{
-+	struct dma_fence *inner_fence;
-+	int ret;
-+
-+	dma_fence_unwrap_for_each(inner_fence, fence) {
-+		ret = drm_sched_job_add_dependency(job, dma_fence_get(inner_fence));
-+		if (ret)
-+			break;
-+	}
-+
-+	dma_fence_put(fence);
-+	return ret;
-+}
-+EXPORT_SYMBOL(drm_sched_job_add_dependency_unwrapped);
-+
- /**
-  * drm_sched_job_add_syncobj_dependency - adds a syncobj's fence as a job dependency
-  * @job: scheduler job to add the dependencies to
-diff --git a/include/drm/gpu_scheduler.h b/include/drm/gpu_scheduler.h
-index 3b0978fa8cf0..5308f53d3168 100644
---- a/include/drm/gpu_scheduler.h
-+++ b/include/drm/gpu_scheduler.h
-@@ -694,6 +694,8 @@ void drm_sched_job_arm(struct drm_sched_job *job);
- void drm_sched_entity_push_job(struct drm_sched_job *sched_job);
- int drm_sched_job_add_dependency(struct drm_sched_job *job,
- 				 struct dma_fence *fence);
-+int drm_sched_job_add_dependency_unwrapped(struct drm_sched_job *job,
-+					   struct dma_fence *fence);
- int drm_sched_job_add_syncobj_dependency(struct drm_sched_job *job,
- 					 struct drm_file *file,
- 					 u32 handle,
+- Correct the MAX9296A video pipe status register offset.
+- Resolve V4L2_FIELD_ANY in set_fmt.
+
+Khai Wen Ng (1):
+  media: i2c: max9296a: fix video pipe status register offset
+
+Sodhi, Vunny (1):
+  media: i2c: maxim-serdes: resolve V4L2_FIELD_ANY in set_fmt
+
+ drivers/media/i2c/maxim-serdes/max9296a.c | 2 +-
+ drivers/media/i2c/maxim-serdes/max_des.c  | 3 +++
+ drivers/media/i2c/maxim-serdes/max_ser.c  | 3 +++
+ 3 files changed, 7 insertions(+), 1 deletion(-)
 
 -- 
-2.56.1
+2.43.0
 
