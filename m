@@ -1,81 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.58
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796236522;
-	b=AyWg8KM8p7SWWp68dRGAhTQqyiki/Er6gad21BZTqffYJa1n30Yj34Y9j3kf/7+IZQMI
-	 dUthbvONDTUezfdpHi3kvB3wwaT4LNmShjPZW93WwMR268LaJxdRhT9o3YFKlu4yuwdSx
-	 v1VqtPt7asnkdu4B8jTnR0VNZapM4MkDQnF4D3g+TLPwz17jFP5V0uP955iNwX75QX/ap
-	 0F73jqaAxu7+0TmdWHrUz5HbpPI5y6WK8saRg8ZYSBDVBYYrYd6JLqXFt0TDmVCs9oNru
-	 8+9wB/9NnQOLNWWjOk9lcmO5nakrS4RX8NLWyKi5ukisIQ7es66cYwYtI0HA0NwUsGA==
+	t=1796241455;
+	b=ffbGuFPHgGvmzomo33hy2PPPoVqK8BJSZ/B7K2s7AWomQ6722G+dBwElINyiuHOAx/kv
+	 hY6rcNLgvDTt0nfYMi0IUbiQH8SIlXk8mIn7S21HoN6GRcHZ1tcJW6IdESlG6fstCRvbc
+	 g3MnU+/XububXWp8eHeB4t8oa7x1g6o54anlTK1c16QxRWve3BScMRd4CqsnQ4LDJ5ai9
+	 SVuaqVilx2cAVnbiP+/vKJBkSfd9gCRehxbYmjjnXzyZVoYnFvCV29MikYC4UYhpFIDxR
+	 glN5HkO2QmL9tOhl0vNcYIwhhRxBuSxuRWdcvG7zfLoH01GrkhK/e50F1xpMHpQIqeA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236522;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-ZohoMailClient;
-	bh=2ouKyB/ksshCNy79MM5SkmQYaJM8iUmYg86YBAUvDJg=;
-	b=J/nF7sWdPgdywsE6hN6W1LNtRJKCxx+3VmZRwPcrknMQlm7urrzLQt5sqCmbKb3r/Csn
-	 5ZNOwy8jFEjEznMi5CsMAXGwrirBxUNOg8yO6G/X0XMotl62ZzXowsmYfCTNm1DcoIThA
-	 AJcD6LxlTM85VEIPxxpKZtZx1pbq827ksjR+ybYq1RDR2ILgh+VAnaJ4D+g/DMAivu3a4
-	 DY+58e/Hn9xzZiHVECDGvBmhl7IxPzLE7hogHqQ1n3kHC7jp+FTBJzE5oa4cu3ECwI7cF
-	 vV7DdzlPr/++NscDxmha9vegrfH0HGsKXH/xy8BZXtokXAkI8BWCz8K7+tfhD0MYFDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796241455;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=pkuEMXCr//dkdfdd+OUCoRv0mRCBPhiWC0rW1AmHN/w=;
+	b=kbAVJyer9gvhZ0KfDC0KLXBqh56iOpk1103qxA58u72ZFrm7EsBpW/K5wzl/4CLd8ERD
+	 YwFbEMgSxAJm4YqcwB+shc1IwAeZHop7zkQ0ZimS6E5t9WhLS5RDKcJg2iOwjz/+BHn+X
+	 rLsi4QiFACnHBtDaeNYDGzDhQclBhVRxZpvaXvcweU8XlIkLq/psCoHZV3c96oS8bF/de
+	 QsC5eaXVbWmx1NpWIFBY0Vgx/PPTsxDA8L8hWfx1xb1E1MtDFG50csgu7L42dcn6l0H2t
+	 e48UdnhF4Ws1JT80HhDJWdrWBqQ5ySSnuYb9cWPpk0NXet657PJ3Va5gUW8AHl5pwoQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Ftn45ANj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Nbq2ZFw2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.58
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011058.outbound.protection.outlook.com [52.101.65.58])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D3CE606A6A1;
-	Wed,  2 Dec 2026 18:35:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D3CE606A6A1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D891606A32C
+	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 19:57:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D891606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Ftn45ANj
-ARC-Seal: i=1; a=rsa-sha256; t=1796236458; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=E8wpmDlJWwS+pMCP2wlfLo8VcerHYIvCsJLH9UMXe6b0GuFifA3zqq6d1KkX159hVv5DVe3TNVvJllM1Zx4aGmMDLmrDktYln46m1KGXNS1riBnHkWMiWHlHShXYe9kO7gTGxRLurl8UQVxK/3VAQJSoWzhEpDrTfwfwNnlFImk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796236458; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=2ouKyB/ksshCNy79MM5SkmQYaJM8iUmYg86YBAUvDJg=; 
-	b=HCsruwk4jo+UiESBKC2Ky0Ef9HMIkKBvsuGeP/+duLq8OUpG/sVB4fQ5BkZyqmoQhLYLwWoOvgSgb2XYM1EfTqhMFgX5NXh4pR7TTEFaNCnxVeYhxqJP2+LX3vJnmqs4yLo5ROhhQKiB40VM8S3Di/UdchOqP1UsfdF/7sHb7M0=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=detlev.casanova@collabora.com;
-	dmarc=pass header.from=<detlev.casanova@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=Ftn45ANjqALhNd8YbutPPoAcypx2WzdRJ55Liz4zKqcXoBYmXM0pmMT1+mgPzGOy5WE/aWj3ZmMkJvTvBAclAJ36sydexD2lvc1PNbLNNZo7JNaM2NF/MTZeoysfUr5+XRLkOrmE0tRBCqazmmxnlD+S+Ut8aGIbN03ZfOunKhw=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=2ouKyB/ksshCNy79MM5SkmQYaJM8iUmYg86YBAUvDJg=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179623645659827.36550352070776;
-	Wed, 2 Dec 2026 10:34:16 -0800 (PST)
-From: Detlev Casanova <detlev.casanova@collabora.com>
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
- Daniel Golle <daniel@makrotopia.org>
-Cc: Paul Kocialkowski <paulk@sys-base.io>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Hans Verkuil <hverkuil+cisco@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
- Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Philipp Zabel <p.zabel@pengutronix.de>,
- Sakari Ailus <sakari.ailus@linux.intel.com>,
- Michael Riesch <michael.riesch@collabora.com>,
- Mehdi Djait <mehdi.djait@linux.intel.com>,
- Gerald Loacker <gerald.loacker@wolfvision.net>,
- Dustin Lundquist <dustin@null-ptr.net>, linux-media@vger.kernel.org,
- linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-clk@vger.kernel.org
-Subject:
- Re: [RFC PATCH 0/6] media: rockchip: RKVENC v1 H.264/HEVC encoder for the
- RV1126
-Date: Wed, 02 Dec 2026 13:34:13 -0500
-Message-ID: <LLbdZnDpR_Ocos6pPUNxeA@collabora.com>
-In-Reply-To: <aw7daSLpIzp5eKtc@makrotopia.org>
-References:
- <cover.1794666330.git.daniel@makrotopia.org>
- <aw7daSLpIzp5eKtc@makrotopia.org>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Nbq2ZFw2
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JA2hg42aWnJuV1FDd6zBgkqbcaDcerikFd9YKXSXJvk73OMnHamhfdHJxhkgu2QNlCz9F4qZ9G0JvmIX9ZI4ywZfCZC/mW2VV/8zU+NuuofRIod7BrlB8palOIHaTRXYpYXK7WtpkUSo2+xHEmtJ8hi6fVbUcB2YIqdn8RlZOJDIZS0whKj5P6IkHhq7QCHWiWLTJM3hdWhN0lUwtH1S1hvyBj4Xu3jgSW0NRgzu1gRtCUmhbfPagCCqV5qEh91tb+yMKe5mDH5ZSQfGn4+rrnrWQq+nUIjAgw3gj1cFvTEm34Kq8VcwJbiJX269jLwU+GyvJS9L/HnwV5TYEr8wMA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pkuEMXCr//dkdfdd+OUCoRv0mRCBPhiWC0rW1AmHN/w=;
+ b=rCaIZgX/aWYYs6sk97A3w++446O8zuAqOl3qxgmy0TWRpecXdrkuCPMT4XOmMdQ1Z4lW3UffsBAZsSD3WObv86JYJHxs5oh6n+i9wow5zmAWxfce1ml0gEmXhIozyagmhGouHlE7jzXmeT2GMo/ueelljPSVCibE4E2ioE4mhodqJV5Q1qBTnijriSq6R7K8mRyuGt8P4oHcKj01G1XyCkbfpiu75bLC1i3Qmw3DLXNlUCpSIQaHBy3XSU2Rq/kWlJ66PCgsWa5oYFrk3XjtOP+oW4hqTZOCAllKmGPCOmedpbtmw0rk6A798Ac7wehMUO6lKMqDBbyHTDAgm54YcQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=pkuEMXCr//dkdfdd+OUCoRv0mRCBPhiWC0rW1AmHN/w=;
+ b=Nbq2ZFw2GZednkG4NYA8+0JafELsgngyKxX2mwABriSSWZpJoMlVd4m9obMRXlNGGBhww4/eugv3lBnwMuyFi4KU00Tw0/ztb/ScKWLlys2IRqSeQNoEz6DkoL9dHf/axJsUFmCxrwQPTgJEWzleVeUZMFUZSabIdq3rJbWRIFocQpkCGc2y8JpURV4au70xnoqtKrOR+t9fAm13YiKwCMWG9GtOnXfgnVwVjnW2KUHjGMzC5lsNIc15zec3tDb9o3n8/nPgucYQXrz0fwxEBEDuymA9H+zCdbcmycbsazTl3mFeEIEYYe+bFkR1jf/EpNdK9eYs/JlytvMAMAtfLA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by OSKPR04MB11367.eurprd04.prod.outlook.com (2603:10a6:e10:9d::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 19:57:31 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 19:57:31 +0000
+Date: Wed, 2 Dec 2026 13:57:20 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Jiaqi Shi <shijiaqi_develop@163.com>
+Cc: linux-media@vger.kernel.org, imx@lists.linux.dev,
+	linux-staging@lists.linux.dev, slongerbeam@gmail.com,
+	p.zabel@pengutronix.de, mchehab@kernel.org,
+	gregkh@linuxfoundation.org, Frank.Li@nxp.com, kernel@pengutronix.de,
+	festevam@gmail.com
+Subject: Re: [PATCH v9 0/3] media: imx: staging cleanup
+Message-ID: <axB4IN9AfrGH2ivr@SMW015318>
+References: <20261202171827.867089-1-shijiaqi_develop@163.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202171827.867089-1-shijiaqi_develop@163.com>
+X-ClientProxiedBy: PH8PR15CA0014.namprd15.prod.outlook.com
+ (2603:10b6:510:2d2::17) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -85,96 +98,115 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"
-X-ZohoMailClient: External
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|OSKPR04MB11367:EE_
+X-MS-Office365-Filtering-Correlation-Id: 690851d0-e787-4355-25a5-08df50ae7fc5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|376014|7416014|10067099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	uwKb8Zoa3hHsr5GWjzdmaBhApnFb1ZOciG1LqEtRxusl3M7sML9JOG76S4m33sa9ZERDyZdqOA250P8/eyOvF2aLKXrwo0e6Mg+qOhQkcDHVPaPm0DacAnZUdYliL2NE6tzITOQAc1AoJpu7IMD9Mhy8UsRLZvHyX1KvqmVA0G85+D/UAbc+pixH7kMSiF+0ViIFBbomA+I6rC2WUVXtobHLJqbE+RmiooXVNPzS7mhvoUQyB9AMmuW2G2/ly/fJcdyOHPWNAA8ncVX1RkYbY6DUx64x87U+n9iJzJR8I8o6QMcO/wOD1ufjomDMbTQXGwfqy7U+VgKE005tSrZ4l1R16fChZvcbbd+ppCrlVtAopHQWKYvAH8MunXxC3H8h7jloylMPapZxQkxUOIBUPsyqaEWr96TNydpiwa8P4asteyAPuUnxD4074mNOXGkql/bX8RoI4C0JdPUagLtNRdhdcAxiAxOHGK5Uiv79cJpF1Bzt9i/M8HKUVZgAy5ZsIXLFVCGbQuydCccHzsionF3Vb1K+aNhrb1uF9C3NIdXI93H23F/f77hSUMUSqiNvqQqr8O7k7BhwbUuoGAfdLEtqdmR+IgSUr0bFkB93bqZqXmxEtKk/0bYUkEGZQDZkNKHQmnZWf4ba1OTx7C0cuURte1Ul5NqpRFcz7h6LZMo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(376014)(7416014)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?PZPbhQ9FKfzzhzI3Aw6GO4BVomuTemeR4TPfYrhynu73KulFJjOqKxgqNqQX?=
+ =?us-ascii?Q?+c5mI0zR6jioetJbv4emS7GUAxS57+MsEvJeG8QlMMMe3Dg6loU8jli14b/K?=
+ =?us-ascii?Q?nraOnC6Spx18Q/y99SpZCmbzGIlTpaJEFe+YuqaBUgrPYayjbkXTk99YQ60H?=
+ =?us-ascii?Q?4q7YVtJdB5atojFHbTE+Ou0RNdgykdFBUcaReVqT4vvUI6Xq9YlVamgMgp6Z?=
+ =?us-ascii?Q?LQ34ra47bEgcPGbN4RtqCZN0Mi2ckUQ/iwSDde+QmQNEb9BOmmJdQ/FFZeau?=
+ =?us-ascii?Q?1QcNRjp3WXICVjmD/zWGDeDTIAwY6RDdzW3PQ41x+Lb2M/9KP8DWDlaWQi95?=
+ =?us-ascii?Q?jh6ggMshfztUAHXyXH12yQIdsMKAAb/O4LOOKNZUBSeebwGL7qIXuuvzULa+?=
+ =?us-ascii?Q?phBoedBfGvk+OOQGI2wey8Dt6IjKI7BCjp4QXVT53yio5XOyxEV3J+o+p6V5?=
+ =?us-ascii?Q?r/NCJvXFd7b7blPGcSZAqpjbE0uS0Z4flOxOykmt8nKcy/J5bOlxEpzid+eN?=
+ =?us-ascii?Q?DcWPNWXx+Fyr8P4BTiXhlPD9kIDrq79icUOsip0whc98fF0/GmGmiNFa861g?=
+ =?us-ascii?Q?eR0XPkiLbjXCZu7eVtwa5IF11FgKJ3MTp6xl6m+/+LWYTtbXKMyWrQNCeYlG?=
+ =?us-ascii?Q?Mn2Gem0A6wgAhqAFJqetjOA5OHVmOVYq9x2M0Xe534SoIdmaZo8kFZmVAv+C?=
+ =?us-ascii?Q?In6whRmrgw/qR7FvwXgF+qeAcjb/rQ9242lR996u/tUf/OfUmlJcef/S68F6?=
+ =?us-ascii?Q?CuU516XzeyqAL0N4q/fmY70KF2z4liec2pUm1exhjKLs4Z0Dxua/Wry4g33L?=
+ =?us-ascii?Q?39x0xnqN9mXD1392q3TimjO6NxWzek0bfTy3hsFkWyy1gkXtGEgMFGDZDxc/?=
+ =?us-ascii?Q?f7x7lFvwt98xROj3zxikq07NsBl+FRhICha3MLshFSPS0CI3VJZD53jOTltr?=
+ =?us-ascii?Q?eObjbnsf2inxsVp5VuP1ZzoZeuMxhbM+uufbqM/BccQncjmumpEvI+WnhVsK?=
+ =?us-ascii?Q?thH2S+s3v7g13TaHX6JFFRPPAjkmJDBGTzCjJzrlkYCNZNVqD1IzVQiGGCae?=
+ =?us-ascii?Q?6DDZsKEE83IKnYrSizPu8M0HLphzXs7bSCHwjf9CiXklvgXEeXr3W6aXqrhV?=
+ =?us-ascii?Q?3+wP9v28r0vna58c7lywZckM4IwIbIR1STFPihsr4Jk+dq9akq2fSsCNlcKi?=
+ =?us-ascii?Q?cKz/3PVmsLPM/fHQu9NgdOPNKFS6HN7+9dEClSTo9vrWoG1bWxxzVaS4Dqig?=
+ =?us-ascii?Q?DD7dvhFvTBhN4zAJKwjcgv24/h9ILnOtfyIZxxvNtZmTyt8Xiuw2/HrzBsAh?=
+ =?us-ascii?Q?A2VzduvUpoxFbRqmbf948rpTDV2gZ/4hGKAF1lIy5GWA4qutEvCaMbUuBCQN?=
+ =?us-ascii?Q?UP2tx13weoBl92IsuQJ5mTa3cfxR4EgKFjkhu6fg7teIZshCccWs3yth5vno?=
+ =?us-ascii?Q?Mnd9W4ZKpMS9Xi7MDgXj4I3Psb98w5g8PIG9iZQbDjZVl4zhR3R6hlJCMkBM?=
+ =?us-ascii?Q?lupB7/n7W4TrhzU/ZYF178+HbZRvn8qud53XYrJYul70p9F0OkdQ42fCHYrZ?=
+ =?us-ascii?Q?7y2A85jjlQGCc4rMogGoU4xiWAsMzQSAXWpM6pWdUwqjlmP/Ae5Rfz9ujgSp?=
+ =?us-ascii?Q?NH6ygEv0r7s4sC0asHIzA0DBl1HaZu3xAMFve3JlXSiUc9NFKauZY72f4gaN?=
+ =?us-ascii?Q?PNs7J3DgndOVEiKUK93W/eVLolDLR4iSx+OQl41+kRfJ1evcKQqND6encf7q?=
+ =?us-ascii?Q?d76+g+GiAYFOi4U70DNyCj1yqVkUQYXCP6S9dOJIZhbhTfwe1lMd?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 690851d0-e787-4355-25a5-08df50ae7fc5
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 19:57:31.0352
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: O0J7m5CbLoz2c+yNp2zHZEmXw+y/my54GCi6nvBrCnuxAbqKimhwE4BFtpo0Kw591o928NZM5kC3ZL3L6msFahh0Xu/zAnR5/aMlDrsFuzMdWIuTqSmr3F4Of21nEiFN
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSKPR04MB11367
 
-Hi Daniel,
+On Thu, Dec 03, 2026 at 01:18:24AM +0800, Jiaqi Shi wrote:
+> Changes in v9:
+> - Split the previous cleanup into three smaller patches as requested by
+>   Frank: control inheritance removal, format handling rework, and FIM
+>   removal.
+> - imx_media_capture_device_remove() removal is a consequence of dropping
+>   the per-video-device control handler, not a separate bug fix; the
+>   original error paths had no leak.
+>
+> The result is identical to v8 apart from the commit split.
+>
+> Validation:
+> - builds on media-committers next; applies cleanly with git am
+> - checkpatch.pl --strict is clean
+> - i.MX register-level and hardware DMA paths remain untested
+>
+> Jiaqi Shi (3):
+>   media: imx: remove subdev control inheritance to capture video nodes
+>   media: imx: drop legacy capture format handling and validate formats
+>   media: imx: remove frame interval monitor
+>
 
-On Tuesday, 1 December 2026 09:44:57 EST Daniel Golle wrote:
-> Hi Nicolas, Detlev,
-> 
-> A follow-up on question 3 of this RFC, after reading the VEPU510
-> thread [1] again. There the deciding criterion was memory protection:
-> an encoder that can confine its DMA through an IOMMU gets the
-> DRM-style driver with Vulkan Video in Mesa, and the V4L2 stateless
-> interface is for hardware that cannot. RKVENC v1 has its own IOMMU
-> (two MMU instances, venc_mmu in patch 5/6), so by that criterion it
-> belongs on your side, not under a V4L2 interface. My cover letter did
-> not take that into account. 
+Basic look good, I need some time to find a board to run a test for it.
 
-It is not that set in he stone, encoders with an IOMMU can have a v4l2 driver, 
-but the DRM-style driver requires an IOMMU for security reasons.
+I hope more peoples can join review.
 
-That being said, because of how device tree influence the IOMMU subsystem, it 
-is possible that both v4l2 and DRM-style driver can't live together easily, 
-because the DRM-style driver will probably have to manage the IOMMU itself, 
-whereas the v4l2 driver can just rely on the IOMMU subsystem.
+Frank
 
-> So, more precisely than question 3:
-> 
-> 1. Is RKVENC v1 (RV1109/RV1126 "vepu541", RK3566/RK3568 "vepu540") in
->    scope for the DRM and Vulkan Video work, or is that limited to the
->    VEPU5xx generation (VEPU510/VEPU580) for the foreseeable future?
-
-I see no reason why they wouldn't qualify for the DRM-style driver, as long as 
-they have an IOMMU.
-
-> 2. If it is in scope: is there a branch or a description of the
->    kernel interface I could start from? The RV1126 back end (register
->    image builder, recovery, devfreq and cooling) would carry over, and
->    I would rather contribute it there than build a V4L2 driver you
->    would then have to retire. One practical point for that path: the
->    RV1126 is a Cortex-A7 camera SoC without a GPU, typically running
->    OpenWrt or Buildroot with GStreamer serving RTSP. Is a GPU-less
->    Vulkan Video device in Mesa something you expect to be practical on
->    such targets?
-
-My current working branch is at [1] (rust kernel driver) and [2] (mesa UMD).
-Make sure to always have both synced as the uAPI is not stable yet. There is a 
-preliminary Variant support (vepu580 + vepu510) in the kernel (same repo but 
-branch detlev/tyr-dev/rkvenc-variants), but not in mesa yet.
-
-Part of the work was to create the mesa vkcodec vulkan video driver, to have 
-an UMD only for video, not linked to any GPU.
-
-The kernel driver manages iommu/clock/power/reset... While mesa translates 
-Vulkan Video commands to register values for each HW.
-
-The interface allows userspace programs to send register values to the driver 
-for writing (the driver also validates values and ranges). Address registers, 
-in the uAPI are passed as BO handle + offset in that BO and the driver 
-translates that to a DMA address.
-
-Userspace is then signalled by a fence when the work is done and gets the 
-register values it requested to be read back (like the output bitstream 
-length)
-
-> 3. If it is not in scope: would a V4L2 driver be acceptable for it?
->    Paul's stateless encoder series needs a second implementation from
->    another vendor [2], and RKVENC v1 would be one; I have offered it to
->    him in that thread [3]. Your concern in [1] was that an exposed API
->    cannot be transitioned later. Without DRM work planned for this
->    block, the V4L2 driver would be its only interface, not an interim
->    one.
-
-As mentioned, there is work (close to an RFC) on the DRM side. Using the DRM 
-subsystem is more future-proof (beacuse of the move of complexity to user-
-space and simpler uAPI to maintain. e.g.: FFMpeg officially still has no support 
-for v4l2 stateless decoder)
-
-> On the rest of the RFC: the Sashiko findings and the Media CI checks
-> are being worked through, the bitstream overflow handling in
-> particular. Question 5 is settled: I have an RK3568 board and will
-> test the vepu540 variant before the next version. The next version
-> waits for your answer here, since it decides its shape.
-> 
-> Dustin, thanks for testing this on the Comet. Noted that your
-> Tested-by covers H.264 only.
-
-Detlev,
-
-[1]: https://gitlab.collabora.com/detlev/linux
-[2]: https://gitlab.freedesktop.org/detlev.c/mesa
-
-
+>  Documentation/admin-guide/media/imx.rst       |  31 +-
+>  .../userspace-api/media/drivers/imx-uapi.rst  | 125 -----
+>  .../userspace-api/media/drivers/index.rst     |   1 -
+>  MAINTAINERS                                   |   2 -
+>  drivers/staging/media/imx/Makefile            |   2 +-
+>  drivers/staging/media/imx/TODO                |  13 -
+>  drivers/staging/media/imx/imx-ic-prp.c        |   1 -
+>  drivers/staging/media/imx/imx-ic-prpencvf.c   |  11 +-
+>  drivers/staging/media/imx/imx-media-capture.c | 418 ++++++-----------
+>  drivers/staging/media/imx/imx-media-csi.c     |  84 +---
+>  .../staging/media/imx/imx-media-dev-common.c  | 113 +----
+>  drivers/staging/media/imx/imx-media-dev.c     |   1 -
+>  drivers/staging/media/imx/imx-media-fim.c     | 430 ------------------
+>  drivers/staging/media/imx/imx-media-utils.c   |   9 +-
+>  drivers/staging/media/imx/imx-media-vdic.c    |   1 -
+>  drivers/staging/media/imx/imx-media.h         |  21 +-
+>  include/linux/imx-media.h                     |  25 -
+>  include/media/imx.h                           |  11 -
+>  18 files changed, 182 insertions(+), 1117 deletions(-)
+>  delete mode 100644 Documentation/userspace-api/media/drivers/imx-uapi.rst
+>  delete mode 100644 drivers/staging/media/imx/TODO
+>  delete mode 100644 drivers/staging/media/imx/imx-media-fim.c
+>  delete mode 100644 include/linux/imx-media.h
+>  delete mode 100644 include/media/imx.h
+>
+> --
+> 2.53.0
+>
+>
