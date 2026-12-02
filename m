@@ -1,47 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217376;
-	b=SXOnUxl1piKQ0vqLFQKu6PIyPxG6Dn7XWZMxSEgukpMzsZJOeqK54eLY9B00CEplvANv
-	 zOG1FEpx27QKuKcdYoO1u3zNqZhfhL4eBG+2FEu1tA/9zqGOKMkJ1H6PL6f7755J2Qiyt
-	 TOrhF18qC0Pn9QMiDcJtBrULwHXKwi6b4clVjl1iCFhK4B5UEpKULMzBaRx4vwQ6gvHRr
-	 bss3nbPuDRlvpqrkZ0gWyT/n87oXjVwZVK7hZRSb/yuFVDWwglUtv9WNJKx/VsgPa8ntl
-	 KUDxYRiTUkfypf9SdReRd4EmlpJNCvfjUD/i3bRM1KOjBDNy1lG9imv9s0PjOdJMXNQ==
+	t=1796217838;
+	b=bYX8qDRP5usU9wOuC6QLWyUbeATKpDJrHjiWWtWtZL1vpguqdWEWCQgO65PU2Dg7G3AJ
+	 nYoQt0y98ZTE4jWegqQc/LSnBC9JEo5p95Y2A0uIu8HmuupCqWrWkQ1n0SFigWoDGP8sH
+	 sA1aM94f1y9JMLg32jzhde610ZrlwlDK1ErwppRtE/7HEHDv1UJIckz6Zb35EkRSq4boH
+	 Ngk9kRbteV6nThhs/1PBkeC0j4dN6K8iWgc7Eg6Zi21J/lwpdiAkaMjQfWYojwjRmOj+V
+	 Kgg2EFRlrKu861KUmGOqL8ilUWNy5eRilMfStHiOMJ7VynpMvDYKZnnM5eRXCDVQHZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217376;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=smRY6MVoPA2RhAjVTFWkfcBxGLjdRhWB8qQo+32mLXg=;
-	b=dUXkywdM0Xo9eh8OSxnxCzG8NZKnugxng2VQmOa49b0S6+ogpX+A30enq8mWHsOEm9S/
-	 94YnSzJ9uerP3p0ZPjKjVtwQ2lpj25PX5UymzI1BNUHOd9IYkbFzEdDqB2uVrVqkJ1d9t
-	 ek3Lou6fYCayuTvkIcwijj5PmlWs4TL/h/sk7r4FnnVMlJB93qg4C2kwUCoM3nvDO3aHm
-	 StB1PKA+qi+7scFIp7OpwvbGfLxRmr4mTeK6shlzwr2nkg7mKC6MeKMfG+OQgPRcaqbtP
-	 lHabKiLSHL5XPI3jKsnd56ws23Ev2E7tHX0B2ylfEk95Yfj+c5xOmIQqwi//CYqZ6fQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217838;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5x/89/qxNYcxNI++Qwxc3rKlP3Iat468QnQPMLvPdaQ=;
+	b=OTXRi/6jCJHsFNYAVzvqAseuRnWF8eqf11BlF2JWm1sWksQpPC7p68AkfU6RIzoPOGS6
+	 5/XIr0CCczLuBgpbD5uQwGbQNgck1EgTagrMsQzFKgaDjp5Xh56mJW7wxuwGC09PY+5rz
+	 iuQZ8DCjtFCNyyrKYbo/59+ClFi/F02yofWK/lgdDAbxn8OWdcrYczVZ7zak7v3ZTqxTN
+	 if3OxaCmdXI1efnM0UfRPMeu376ItEzT+yk4BE7lmZ8Hb6GF6w7bLp/QX+ga4f8l3HKrP
+	 5KIWmRZ8ejkzDSthzdPaao7ZFP2mtkV8jHKWxbqBy5ASV86J2emPIxiLDW9+viXlxtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUYix0yX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=awgqjdfy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF342606A31A;
-	Wed,  2 Dec 2026 13:16:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58084606A31A;
+	Wed,  2 Dec 2026 13:23:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUYix0yX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E195C1F00893;
-	Wed,  2 Dec 2026 13:15:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=awgqjdfy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 754C11F0089A;
+	Wed,  2 Dec 2026 13:23:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796217376;
-	bh=smRY6MVoPA2RhAjVTFWkfcBxGLjdRhWB8qQo+32mLXg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cUYix0yXptxyM/8sw9L5dQDygPwqjEopw8EgPhCwdLGb8NQ42XwcbXugSVnw2K3sl
-	 IAARNvYBd39PLoTH2id3bAjHLzjMZOVAIBuG6icf1zgJWg+f3Aw2o7rUcA5EEoq0Ho
-	 lU59jxlnXikeR0rXcMxKHIAtdgbxWdaniFBIGOkW3PGB+cHUGnNUtrZ6In1lxBy3EY
-	 /3p3OOKjALu2GaXd5HnhcWjaAluhUpHgMwifcr21uWIjfM/t9Rro+3qOHwSkPTr0+G
-	 vpK84d5VAjzBrZZ9s1J+Xmrj+yYvflbohj4aTHYokfZNqzMDRW0zYbmOxbzuqdKTYs
-	 LP5K9lla5uCAg==
-Message-ID: <e9bd2bc9-19ef-4618-b23b-801e738b1f55@kernel.org>
-Date: Wed, 2 Dec 2026 14:15:44 +0100
+	s=k20260515; t=1796217837;
+	bh=5x/89/qxNYcxNI++Qwxc3rKlP3Iat468QnQPMLvPdaQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=awgqjdfy1CwGbdF9aRjfQb9/RXoTXkDk8sLs5yiJOz1eIBMhQtJzdBjI5BBh1lO79
+	 uNVPT7a2kogFqKoSsMhA4YlGI51Szna+2wVyRD6XlGiBQd3se5YQHF4+kDAS8iDrWV
+	 cTnjpcrPjgd11flqpQyP1QtfC9kVTmDZAFqXnB8g6q9TdGTyH+SeEeRBSDF+He9088
+	 s3Vw/3btzfYzldsiNcMwXtJR/RjEdZW7dj+DMXfnFt8LcE2mzkxYPi3VBKV6t3t/Mg
+	 7fUvUtPdtsU0M9g8HjtiFut5WN8Pt9ObnbDHxsZeO3z4rJ9R7AlQyl4FOQXxezNGkz
+	 nnYVJl/CQkamA==
+Date: Wed, 2 Dec 2026 14:23:53 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+Cc: Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
+	Loic Poulain <loic.poulain@oss.qualcomm.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+	Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Frank Li <Frank.Li@nxp.com>, linux-phy@lists.infradead.org, 
+	linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org
+Subject: Re: [PATCH v8 01/23] dt-bindings: phy: qcom,x1e80100-csi2-phy: Add
+ SM8750 CSI2 PHY
+Message-ID: <20261202-hissing-dodo-of-ampleness-bedfa9@quoll>
+References: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
+ <20261202-add-support-for-camss-on-sm8750-v8-1-a07210023c55@oss.qualcomm.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -51,131 +67,25 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
- selection on arm64
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
- Eric Curtin <ericcurtin17@gmail.com>
-Cc: linux-kernel@vger.kernel.org, Eric Curtin <eric.curtin@docker.com>,
- Ryan Roberts <ryan.roberts@arm.com>, linux-arm-kernel@lists.infradead.org,
- =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
- Alexander Lobakin <aleksander.lobakin@intel.com>,
- Muchun Song <muchun.song@linux.dev>, Mike Rapoport <rppt@kernel.org>,
- Vladimir Oltean <vladimir.oltean@nxp.com>,
- Sabrina Dubroca <sd@queasysnail.net>, Christian Brauner
- <brauner@kernel.org>, Kees Cook <kees@kernel.org>,
- Tony Luck <tony.luck@intel.com>, "Guilherme G. Piccoli"
- <gpiccoli@igalia.com>, Richard Cochran <richardcochran@gmail.com>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Yixun Lan <dlan@kernel.org>, Troy Mitchell
- <troy.mitchell@linux.spacemit.com>, Miguel Ojeda <ojeda@kernel.org>,
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
- =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
- Danilo Krummrich <dakr@kernel.org>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
- <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- Russell King <linux@armlinux.org.uk>,
- Samuel Holland <samuel.holland@sifive.com>, Chen Wang <chen.wang@linux.dev>,
- Inochi Amaoto <inochiama@gmail.com>, Gary Yang <gary.yang@cixtech.com>,
- Fugang Duan <fugang.duan@cixtech.com>,
- CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>,
- Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe
- <rick.p.edgecombe@intel.com>, Dave Hansen <dave.hansen@linux.intel.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>, Nick Terrell <terrelln@fb.com>,
- David Sterba <dsterba@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
- Geert Uytterhoeven <geert+renesas@glider.be>,
- Magnus Damm <magnus.damm@gmail.com>, Heiko Stuebner <heiko@sntech.de>,
- Guo Ren <guoren@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
- <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, linux-security-module@vger.kernel.org,
- netdev@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
- linux-mm@kvack.org, linux-riscv@lists.infradead.org,
- spacemit@lists.linux.dev, rust-for-linux@vger.kernel.org,
- sophgo@lists.linux.dev, x86@kernel.org, linux-coco@lists.linux.dev,
- kvm@vger.kernel.org, bpf@vger.kernel.org,
- linux-mediatek@lists.infradead.org, linux-renesas-soc@vger.kernel.org,
- linux-rockchip@lists.infradead.org, linux-csky@vger.kernel.org,
- llvm@lists.linux.dev, linux-media@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org
-References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
- <aw_jWZ_swp33wzh7@gremlin>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <aw_jWZ_swp33wzh7@gremlin>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261202-add-support-for-camss-on-sm8750-v8-1-a07210023c55@oss.qualcomm.com>
 
-> >>
->>  .clang-format                                 |    807 +
+On Wed, Dec 02, 2026 at 05:59:33PM +0800, Wenmeng Liu wrote:
+> From: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
 > 
-> <... 12 MiB of text ...>
+> SM8750 integrates the same CSI2 PHY IP as Kaanapali. Add
+> qcom,sm8750-csi2-phy falling back to qcom,kaanapali-csi2-phy.
 > 
+> Signed-off-by: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
+> Co-developed-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+> ---
+>  Documentation/devicetree/bindings/phy/qcom,x1e80100-csi2-phy.yaml | 4 ++++
+>  1 file changed, 4 insertions(+)
 
-Lol, Thundbird froze trying to reply to the original message. Not sure what went
-wrong here.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Congrats Eric, you are the first person (agent?) to crash my mail client with AI
-schlop.
+Best regards,
+Krzysztof
 
--- 
-Cheers,
-
-David
