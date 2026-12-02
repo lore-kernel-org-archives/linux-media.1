@@ -1,81 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211885;
-	b=MW4DHUbD7ngdCa38RrDbNPb5OXR/qMUn+JZj6MN/f/gDsRYyShnqsJEcZxZmr17ZUPwb
-	 wrfdp8dkrm41KO9FhVNk2TEgY5dEuEE9nikApuI72GpWJ0OvotGDp8YkPE/8ytuV+qhl9
-	 +vqUWMAJTEqHB/+KjEyJRpsCOf7xflCGd1HA/YwYAV+GLgA4JAtwGv5si8pvpARDsUMqj
-	 2KBeDnjhIxyuTaBuGHAvc5y7g2xa1+/Qgqg/6a6Gzm0o2dKOmIvodPQSKsryglqJ/DO0W
-	 NONL8XR73m2Up3fhOwviEJYx/bdYNv0UXZR8ho7qODAByP3lo7BiKA7zXK0jOVwzgQQ==
+	t=1796212323;
+	b=j9SWNce350CqnsMS1dfmi7mrPUwAsa7q29UkxP9E8FynRV4FCOgb13EddH2SqHANuSPq
+	 ZQwXiPlWhTT78AoBm48quhw2vy+MVnKKmokYuqVfT1Uaah8lU5VGL+s3mLBcARXNbz/8d
+	 lpJIMKfB/d56pF2ifNxDR8Gjf4xw1kXqhKW9EGujaY36e5eePlxlIPdB9oFKADq8rtyzR
+	 8CPIjCxas5Jb25sn2eMS9ckQgkRPT2YDc11vhEq8vsvfxrlaCGq/o2Cve3DdH/4puM2R6
+	 OFK0G9bRwStV1sIySIMRGOzPn+7nRVg9wKUXgHcbHcZKsPdd5gQda/cGW+Jly4NkMmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211885;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
-	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-META:
-	 X-MBO-RS-ID;
-	bh=3Yox/wWcZMjm9suJt/RViVVYBJE946lsRPSgCD0E6fY=;
-	b=XiswVg29WTWQefT87cEkpMSO0JdTDJaZuc2WoF00bMqT+8BuDPKWDF2hjfcqn+AbXsDO
-	 brGC3pKHzOCTH6sCvPJoPNBw9EhXnFEU7pS3Fz4md+HoCJlKU7V8In/iiyydJIzDau7xK
-	 y1mpuTif6lRp+L4IE/r317pGv/2ZZEo4hAXAOYwMvL833jMd72Xe6HadOEvetZ4KilGFm
-	 3PmaMn6YrXs51SaKAcca69mkk3h/8iU5HzO2JlD46z0MXGdDlS7D/CfFWrdBFvIScIlpi
-	 hGnGFhbzkmL8bxEu/AL+AbXxBinHJT0Kug+bUF5mQJHeUrFw1KvP7ZBDqLnWZ13sJmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796212323;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer;
+	bh=T4oqy0HdlokklFu4p74JkkIVoOtq6d3+6d5rVmMS8oY=;
+	b=e0mo8JJLuxD2u2sRxpmOinQH0ZJ8jLW9iQi1v5Z/YliOHIfpze8/xrcu2PSnVgeTdl5L
+	 A7tsokXFhjYEDKjP4ylxlJH86rYI/eI2YOEVsLdpo8qOMkUWdehwuak93L4wJNgTBP57G
+	 v3CBkKdwGvveV9ppQCc7Pmcg4eDfaAlX1gJQNb6N3PZWQL1RvQEsy0vkG1aVtCQA+B2GR
+	 6ymjmOGE1r7v2SRAvZRgeThP1SjUb/WmfG1WmLr/x1mjxgdNh80a2qvc/x5puq756vY5h
+	 HitPbhr2+dWvied7TSYJg+XPhRjx7e4ka0hPuM+sK0eO1oB6tttOfQ0+G73ywaCeO7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=TFsIda3S;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Mjiv/UeX";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27E41606A31A;
-	Wed,  2 Dec 2026 11:44:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27E41606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49A35606A31A;
+	Wed,  2 Dec 2026 11:52:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=TFsIda3S
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jfbX94t9rz8v6V;
-	Wed, 02 Dec 2026 12:44:41 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796211881; h=from:from:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3Yox/wWcZMjm9suJt/RViVVYBJE946lsRPSgCD0E6fY=;
-	b=TFsIda3SHRbkYJezleEha731LOzpeLgV5+YejRts2nUy9QviWTGy9RMFzvoGJnLOfbv/Xw
-	uDtBNeX4jnW4b6ec0BAmBbSWJua/xmPTBILkjFBjIhTF3k8sSGiLzV/5mJdhiyFn1pI0FW
-	49VRbo+FubdWfoqmL28V/dWSVnqAEoQ94IxSk8uBkxLgeKdnbOCqBIQlFHQBTT861i1tYJ
-	3RTiNnUJP7itWr2mhoxT3EQ7zhYTnEhYqxmKAYa5eLKCrswST+ACf82ChsbyVnGlfoMrfX
-	O8GZr2PfWi0QVDctgGs4WhzJFEAdNV6GNSa9PyiKIgSVLmUNqfkrFoWgQsc32w==
-Message-ID: <ea7b2b10879f2337f34541b8608261b52b8c4cc6.camel@mailbox.org>
-Subject: Re: [PATCH v4 1/3] drm/sched: Eliminate NOP dependencies at
- insertion time
-From: Philipp Stanner <phasta@mailbox.org>
-Reply-To: phasta@kernel.org
-To: Boris Brezillon <boris.brezillon@collabora.com>, Steven Price	
- <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, Akash Goel	
- <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, Lukas
- Zapolskas	 <lukas.zapolskas@arm.com>, Chris Diamand <chris.diamand@arm.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard	
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
-	 <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Sumit Semwal	
- <sumit.semwal@linaro.org>, Christian =?ISO-8859-1?Q?K=F6nig?=	
- <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, Xianzhong Li	
- <xianzhong.li@nxp.com>
-Date: Wed, 02 Dec 2026 12:44:39 +0100
-In-Reply-To: <20261202-panhtor-dep-skip-v4-1-f84482d7a49c@collabora.com>
-References: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
-	 <20261202-panhtor-dep-skip-v4-1-f84482d7a49c@collabora.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mjiv/UeX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F1521F000C1;
+	Wed,  2 Dec 2026 11:52:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796212323;
+	bh=T4oqy0HdlokklFu4p74JkkIVoOtq6d3+6d5rVmMS8oY=;
+	h=From:Date:Subject:To:Cc;
+	b=Mjiv/UeXbghld+y8iQ4jpPVwf2t1Ki/l99UhjwyyTTLEIvhUFJhb4t+NmjGqT1WDt
+	 r4YQlnZiYqSG5rjEJro8uGK2jSmA7YBRTnkDWIqf1mduxwDV8km4RG2zA+DUdOMcsu
+	 ETbZ+vXH+jhPEwC6J+1R30Qka2ad85wiW8ydAcKuL2EB8eJsybfvstXT2lVLCjxFJv
+	 3KmrVfwTTmMorB4yxomvYhdEj5PtL2FwzTCP8X7NZIk5qHCLL/7FJUQMBqUfeAVBh1
+	 stK9xktjqNhdF/O390+i9OYYzohkzV6VgflFphFTrpTydL2wltVOTy3v24rjtPqtqd
+	 M1JP6MwRjE1Rg==
+From: Linus Walleij <linusw@kernel.org>
+Date: Wed, 02 Dec 2026 12:51:59 +0100
+Subject: [PATCH v4] media: mali-c55: Keep IRQ requested during suspend
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -85,26 +52,181 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MBO-RS-META: isfd4fdizmiti53s38xzk7cn1jg6fhb7
-X-MBO-RS-ID: 36636836e42e197a39b
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-mali-c55-irq-supend-resume-v4-1-74cbed02e1c4@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/33NTW7CMBBA4atYs84gz0xMfla9R9WFk4zBKiRgl
+ 6gVyt0RCFFVlbJ9i+9dIWuKmqE1V0g6xxynEVpTFgb6vR93inGA1gBb3tqGajz6Q8TeOYzpjPl
+ y0nHApPlyVBTbOVt5tpYICgOnpCF+P/D3j8LAPuavKf08XjPd65PlZo2dCS2q+CClDyEQv31qG
+ vWwmdIO7u7ML4ssV6sWI2Hlmk6C67gPwz9Lfi1iWbUECWvfiNTbUivv/1jLstwAaXVFtl0BAAA
+ =
+X-Change-ID: 20260918-mali-c55-irq-supend-resume-30b507a20011
+To: Li Youhong <dayou5941@163.com>, 
+ Daniel Scally <dan.scally@ideasonboard.com>, 
+ Jacopo Mondi <jacopo.mondi@ideasonboard.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Hans Verkuil <hverkuil+cisco@kernel.org>, 
+ Nayden Kanchev <nayden.kanchev@arm.com>
+Cc: linux-media@vger.kernel.org, stable@vger.kernel.org, 
+ Linus Walleij <linusw@kernel.org>
+X-Mailer: b4 0.16.0
 
-I don't want to appear overly nitty, but could we follow the "wait 24
-hours before submitting new revisions" rule?
-Our inboxes aren't getting smaller these days=E2=80=A6
+The interrupt is currently freed on every runtime suspend and requested
+again on runtime resume. Apart from tying interrupt ownership to the
+power state rather than to the driver lifetime, this leaves remove to
+guess whether an action is installed for the IRQ.
 
-Thanks
-Philipp
+Request the interrupt once during probe and free it during remove.
 
-On Wed, 2026-12-02 at 12:34 +0100, Boris Brezillon wrote:
-> All dependencies get added through drm_sched_job_add_dependency() or
-> variants that call drm_sched_job_add_dependency() internally. At this
-> point, the job is already attached an entity, and we can do the
-> same-entity check there, so we don't insert the fence in the XArray in
-> the first place.
->=20
-> Note that we keep the elimination logic in
-> drm_sched_entity_add_dependency_cb() too, because dependencies returned
-> by ::prepare_job() could also potentially be coming from the same
-> entity.
->=20
-> Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+Disable and synchronize the IRQ before powering the ISP off, and enable
+it only after a successful power-on.
+
+Hold a runtime PM reference during probe until the IRQ is installed,
+and stop runtime PM and drain the IRQ before unregistering the media
+entities during remove.
+
+Fixes: d5f281f3dd29 ("media: mali-c55: Add Mali-C55 ISP driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Linus Walleij <linusw@kernel.org>
+---
+This is essentially my reply with the "proper fix" for:
+https://lore.kernel.org/linux-media/20260903025526.2657105-1-dayou5941@163.com/
+
+Keep the Mali-C55 interrupt requested for the driver's lifetime instead
+of changing interrupt ownership along with the runtime power state.
+Synchronize and disable the IRQ before power-off, and enable it after
+power-on. Hold a PM reference until probe installs the IRQ, and stop
+runtime PM and drain the IRQ before removing the media entities.
+
+Tested on the Renesas RZ/V2H board with the other in-flight patches
+(DTS changes and the TPG enablement) doing full suspend/resume cycles
+with wakeup from RTC and NMI and capturing images before and after
+the test.
+
+This patch was authored with the assistance of an LLM.
+---
+Changes in v4:
+- Clarify the probe PM reference and why power-off follows media teardown.
+- Link to v3: https://patch.msgid.link/20261123-mali-c55-irq-supend-resume-v3-1-8a933864e7aa@kernel.org
+
+Changes in v3:
+- Explain the probe PM reference and drop the threaded IRQ comment.
+- Link to v2: https://patch.msgid.link/20261027-mali-c55-irq-supend-resume-v2-1-759b3f5b2cfd@kernel.org
+
+Changes in v2:
+- Drop the wakeup-source binding patch and all ISP wakeup handling.
+- Drop the patch retaining ISP power for wakeup; keep the IRQ lifetime fix.
+- Link to v1: https://patch.msgid.link/20260929-mali-c55-irq-supend-resume-v1-0-e3af34afff12@kernel.org
+---
+ .../media/platform/arm/mali-c55/mali-c55-core.c    | 45 ++++++++++++----------
+ 1 file changed, 25 insertions(+), 20 deletions(-)
+
+diff --git a/drivers/media/platform/arm/mali-c55/mali-c55-core.c b/drivers/media/platform/arm/mali-c55/mali-c55-core.c
+index f28e9f4354ac..5e270d37fbe9 100644
+--- a/drivers/media/platform/arm/mali-c55/mali-c55-core.c
++++ b/drivers/media/platform/arm/mali-c55/mali-c55-core.c
+@@ -675,8 +675,7 @@ static int __maybe_unused mali_c55_runtime_suspend(struct device *dev)
+ {
+ 	struct mali_c55 *mali_c55 = dev_get_drvdata(dev);
+ 
+-	if (irq_has_action(mali_c55->irqnum))
+-		free_irq(mali_c55->irqnum, dev);
++	disable_irq(mali_c55->irqnum);
+ 	__mali_c55_power_off(mali_c55);
+ 
+ 	return 0;
+@@ -745,20 +744,9 @@ static int __maybe_unused mali_c55_runtime_resume(struct device *dev)
+ 	if (ret)
+ 		return ret;
+ 
+-	/*
+-	 * The driver needs to transfer large amounts of register settings to
+-	 * the ISP each frame, using either a DMA transfer or memcpy. We use a
+-	 * threaded IRQ to avoid disabling interrupts the entire time that's
+-	 * happening.
+-	 */
+-	ret = request_threaded_irq(mali_c55->irqnum, NULL, mali_c55_isr,
+-				   IRQF_ONESHOT, dev_driver_string(dev), dev);
+-	if (ret) {
+-		__mali_c55_power_off(mali_c55);
+-		dev_err(dev, "failed to request irq\n");
+-	}
++	enable_irq(mali_c55->irqnum);
+ 
+-	return ret;
++	return 0;
+ }
+ 
+ static const struct dev_pm_ops mali_c55_pm_ops = {
+@@ -825,27 +813,41 @@ static int mali_c55_probe(struct platform_device *pdev)
+ 	pm_runtime_set_autosuspend_delay(&pdev->dev, 2000);
+ 	pm_runtime_use_autosuspend(&pdev->dev);
+ 	pm_runtime_set_active(&pdev->dev);
++
++	/*
++	 * Media registration exposes video nodes before the IRQ is installed.
++	 * Keep the ISP active so runtime PM cannot touch the IRQ yet.
++	 */
++	pm_runtime_get_noresume(dev);
+ 	pm_runtime_enable(&pdev->dev);
+ 
+ 	ret = mali_c55_media_frameworks_init(mali_c55);
+ 	if (ret)
+ 		goto err_pm_runtime_disable;
+ 
+-	pm_runtime_idle(&pdev->dev);
+-
+ 	mali_c55->irqnum = platform_get_irq(pdev, 0);
+ 	if (mali_c55->irqnum < 0) {
+ 		ret = mali_c55->irqnum;
+ 		goto err_deinit_media_frameworks;
+ 	}
+ 
++	ret = request_threaded_irq(mali_c55->irqnum, NULL, mali_c55_isr,
++				   IRQF_ONESHOT, dev_driver_string(dev), dev);
++	if (ret) {
++		dev_err(dev, "failed to request irq\n");
++		goto err_deinit_media_frameworks;
++	}
++
++	pm_runtime_put_autosuspend(dev);
++
+ 	return 0;
+ 
+ err_deinit_media_frameworks:
+ 	mali_c55_media_frameworks_deinit(mali_c55);
+ err_pm_runtime_disable:
+-	pm_runtime_set_suspended(&pdev->dev);
+ 	pm_runtime_disable(&pdev->dev);
++	pm_runtime_put_noidle(dev);
++	pm_runtime_set_suspended(&pdev->dev);
+ 	kfree(mali_c55->context.registers);
+ err_power_off:
+ 	__mali_c55_power_off(mali_c55);
+@@ -859,12 +861,15 @@ static void mali_c55_remove(struct platform_device *pdev)
+ {
+ 	struct mali_c55 *mali_c55 = platform_get_drvdata(pdev);
+ 
++	pm_runtime_disable(&pdev->dev);
++	free_irq(mali_c55->irqnum, &pdev->dev);
++
++	/* Unregistering an active capture queue can still access the ISP. */
+ 	mali_c55_media_frameworks_deinit(mali_c55);
+-	if (!pm_runtime_suspended(&pdev->dev)) {
++	if (!pm_runtime_status_suspended(&pdev->dev)) {
+ 		__mali_c55_power_off(mali_c55);
+ 		pm_runtime_set_suspended(&pdev->dev);
+ 	}
+-	pm_runtime_disable(&pdev->dev);
+ 	kfree(mali_c55->context.registers);
+ 	of_reserved_mem_device_release(&pdev->dev);
+ }
+
+---
+base-commit: cee9395acd8043be0644b25c34bfa86623f2b935
+change-id: 20260918-mali-c55-irq-supend-resume-30b507a20011
+
+Best regards,
+--  
+Linus Walleij <linusw@kernel.org>
+
