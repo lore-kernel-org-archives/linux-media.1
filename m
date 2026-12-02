@@ -1,76 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206163;
-	b=BiBxA/aFMtFsU5XT77/ajmeMkyemd2UR3aqQV2tlZAk0sAgED1qIeiyNcd/bZMSxS9Qe
-	 XY0R6IkY4iozYR2aidLwO/nphyUeNxeercHUfKIwIT6xisCwMttw5U0E060E/7uolOGEa
-	 cBpFOLTm4qjA+45wq7XOZVXJA6nIV7dIBE7G2zDc9FA1qi5pl7XLumHaDEXYS2paORUHa
-	 G6lyxmRyu0k2WpSEGoxEHWmA4cseuNECyjCBZqkcTjpqx0ZmKwiVDGYpSExpPO2lBavh8
-	 TWxNnc35+ITnEj9ee5HMim8HmTb/fUuViIRafSYLIbxT1L2KQ+JLgiQgfEzxGxK8zmA==
+	t=1796206484;
+	b=kXYTRLZV8CaoHCEK/XreiUIb8a2pDCIz5QafYLUiFI29TVKhRgvgkA/lKFx3eS+jPsxg
+	 ib+VhWsULoRrzwrg8XZBXs43D1HXvhuUCcbFkcYyXlal/CSawyYiJnChT5JW2jIwCw6nz
+	 TNpWBsn2L7ru4h8PSabFnHqOmk8q/MqNSx4KKXGfleETaZLf3GYvwEFGgmQfHKnluJgNi
+	 xt6rP0RHYDCZcAhXrKX08CUJBoM3gGuOuy7Wl3TkXhfUJdS62lhAJGj8kTDyKDxTjdWgK
+	 ZW358HLcT112UlqRxcKzcKSRX08r4NasvLB76osikKMwUySZ09lhygZ91R6slGVyv2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206163;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=UENOeCGf+r/xXXCuVNMt2aAV+YYyyGSO+z8aWpLaB7w=;
-	b=4dCwbRQGZ4EhcV+glyDEvafNkDaQwNnaJ94XpCHl4+A5zX2XKgSilkpQyioOPWtUBTph
-	 LNIbO30iB6d2pfaYyuhtjh6PXZA2EyANQ7GmbEK1Uy3RcL4lkJQV2nkPK31z/5r4ZVlGt
-	 HpnSrQtSGSzcn+h1QEHowEjomJdix0U/G+Jb+20SDyyy3TiLRbaiDGV3mWnCHDtJS61UZ
-	 ttgOsVD6WNhBKYP1yzJ2V4yw0GpBDplzPiOA1sTchU6axPVQXWxXL4hYzbL2dTnFKwHFe
-	 vvI/rBzwvOTFaYlo774cJESB3KMcwP6RMve+Gw1VnXxHh3lZLMZFB7rDrxzJSa4dEOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206484;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=b7rz76kJghnY1DCoDDr48skMB8BGlZ0NeVQl8FO3Ojk=;
+	b=jrKzURlRgR6AG6QfmsdGZU4B5vDluf0xZg1yYcqv8sOGFwB+RcnhkARc/Qy8DqIdaU5b
+	 rfmyB3fvCXHcuVa+mm+Q1O25LjB9aJbyqmYnpq6s7SJ4z2YJOrF9eqszOjx1bs7+t/BdX
+	 bXMOh6MpTKaUPs0UJ8bLsw7qzvg5JgjqSjvTeoJ39q8ZPKPIajT0SmX17XtquPzwH5mCf
+	 AC6A6GL3vG3VahHvk2+r3qyarKeTVUEaSOzpQF+BvzP/eRZTNrC4y02LTwWQIzeiBP5+f
+	 RD01hqgTeJn9fUgG30+xOj/yN17nppmEXbo8nSlUKlqaoGapiavo1l323JJx9OwlrZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=SqhP4x3W;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PAc7Qmsj;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 959E2606A325;
-	Wed,  2 Dec 2026 10:09:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 959E2606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C6A606A323
+	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 10:14:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62C6A606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=SqhP4x3W
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796206160;
-	bh=hVZX9fm/yd2oczP6XIeNol/sjxjkLse65C9FSyMQghg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=SqhP4x3WmJHGLRKemfGKD1N21Zzz8Yw0ex0PLpqhAjta08XdF7VpIPvGVIEa4IFaR
-	 lHTdQPBJtYtKUsG3TLXjyw4RntBXO96qxF4EAegRaqRQtIV1DO3FWxJwwGTm6egZPu
-	 XpLto/4zHvAAGwfGZ4en3OKAYPTIs+Td1SG8f0GywZoA6wBNXlUtt8/ROuOjG/Zefj
-	 BD2iz/01jJrBZLQgQYc19maVl1arIK+D86u1knwaAqtDLOAqDAzIXFRYzI8x7HwL8z
-	 zzqf96zakWK6qqpPI9Oj+CNQ1zCzFQjQ1sGYmREiIrsht7DQgnBQOFjJbb6RwBPTQC
-	 DrcGKn3/fs1wQ==
-Received: from fedora1.home (unknown [100.64.0.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bbrezillon)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id AC1F617E054F;
-	Wed, 02 Dec 2026 11:09:19 +0100 (CET)
-Date: Wed, 2 Dec 2026 11:09:14 +0100
-From: Boris Brezillon <boris.brezillon@collabora.com>
-To: Philipp Stanner <phasta@mailbox.org>
-Cc: phasta@kernel.org, Steven Price	 <steven.price@arm.com>, Liviu Dudau
- <liviu.dudau@arm.com>, Akash Goel	 <akash.goel@arm.com>, Karunika Choo
- <karunika.choo@arm.com>, Lukas Zapolskas	 <lukas.zapolskas@arm.com>, Chris
- Diamand <chris.diamand@arm.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard	 <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie  <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Sumit Semwal	 <sumit.semwal@linaro.org>,
- Christian =?UTF-8?B?S8O2bmln?=	 <christian.koenig@amd.com>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, Xianzhong Li	
- <xianzhong.li@nxp.com>
-Subject: Re: [PATCH] drm/panthor: Skip job dependencies when we can
-Message-ID: <20261202110914.24479237@fedora1.home>
-In-Reply-To: <e53389813348fb03d55eb0e4f9a5826f3b4c6981.camel@mailbox.org>
-References: <20261201-panhtor-dep-skip-v1-1-432f313dea0f@collabora.com>
-	<e53389813348fb03d55eb0e4f9a5826f3b4c6981.camel@mailbox.org>
-Organization: Collabora
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PAc7Qmsj
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so7717909f8f.0
+        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 02:14:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796206483; x=1796811283; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=b7rz76kJghnY1DCoDDr48skMB8BGlZ0NeVQl8FO3Ojk=;
+        b=PAc7QmsjY9Jlb8CCS3xnjRFJA0O+/IxWaMlCLmdNmUirLeBn2IYyV1HopX1n1BsRW1
+         OQtvN7CywH8cxNc3h3PbcV7CZP8oktZlXWUmVCcS5Cnw7Z1joJLXJrYsTzMUg/KcfoGE
+         YwwU2wY49i5/mNzJgokbOCbFGj1HaaldbAkHyPKig7nh/LcLBibB30TQ9BFbniVM/Y9D
+         US9ENP6ggR/WtTcZIRHypTPRhIk13fnz+R7+BdWlXdBwpxdySJ20pxeAcYQqyMbRF1SZ
+         2ELjdRiL+b8kkqoKAi378+Z4j2Sxiu8GqS8i4SeoS6Hn5s/0+6lePARxgLEltDWxHTRq
+         vNYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796206483; x=1796811283;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=b7rz76kJghnY1DCoDDr48skMB8BGlZ0NeVQl8FO3Ojk=;
+        b=fk/swiyDJzpmVSXM3UtEJf2UQWdm1PaHY9dqRQYt80eDDU/X8lHC9346cQPSMpYGeL
+         cbrL46PqAbbBvRa0dFURIRuFON9tDLd/gt5GmLEZOaosSXgQILSVBNbso9bvnHq4eCHA
+         2VHS0EXVDBYFI0rwrPxb4ZMzZZlAFw5lz7cYurYpq4DOD2AgOdp/yp4OBFKcprT6kCa/
+         9ryEK4Z3lqiQrmlhDyy7LMyhbgZJNw7YHn/iVPe/qaByv2dxO9wASkA09NCOzq0RF4h8
+         ff6ujvoRR+jx/2ZKd2yGfYA8FPqfLd4Ow/kw4YJbPsmuodFABQZY8w4P8r2XB8WN68BI
+         ZBOg==
+X-Gm-Message-State: APuU4Z+05Ktp1NP4Rnk3NWzN7TF3YgaqBPgc2ZF7kGj9ekVGlcM4Cg2Q
+	VRT4jflKpJgppPWq6PiUaIeN+kxS94UmssMq7N+O5VZfNhv27L+d5PQI9VeZSuz/Mfg=
+X-Gm-Gg: AZFdTZf9RYCYccXPsZXIxC0Ky4mWnjg6aIGbPQQERQdoRwaVCaEiDjxjfHVOpZr1sY2
+	mlNhzVxyPNCgWJKexEGnqMC/3NOgvdtcTtZbxtgUfFid89up3kxmaHF4UGjt88ShDMg6qg2bDJ8
+	h6M9gOTdhaAiucAU8ZMqZqdCY6Z+8hugrFEOufQ9/o2UElPns55sn4VAM+Lmw5G/TNQi7T39Pe8
+	9iXzZaeFfDWUzwMGil3wB/ORE4bYFSYRkDs5SRklGwZIT+feV0igyCeqLFhMhWjEXoeFLZnvQoq
+	b+qI073zZXdh+4irH2nVU/LVkfbaWv+1lrlLzRgNtHic1JnglCsiaWae90Hsn6vnc50Zqs7aMhG
+	bKcCW1U4VN3EsnL0KI6z73z5hbIMsLxL1Pd3vmy8iNWKyArUHOKCLsWbqPW14GHDULTsEo7cZnu
+	OwHjVK4B+Xk5QirPB4p/1r+xZnT1rz1DmHEB80roG3cd0gCAKI8gKSeN/oR6fbcSsswRTcRNPIF
+	FyRQPmj5/J5OxSOq+6U62K4EUqxtxmZGFIbFYf1zZAX6BzYkKn4CLalGSY6fhiOp0ymV/de8IDh
+	3n1sg84a+JftyCG5uHCfD1V/FYRKryWIGlG9bqYsvk9bE/FSJOg=
+X-Received: by 2002:a05:6000:455c:b0:4b2:1d92:211b with SMTP id ffacd0b85a97d-4b21d922811mr40546514f8f.17.1796206482495;
+        Wed, 02 Dec 2026 02:14:42 -0800 (PST)
+Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cd29a369c1sm2223116f8f.57.2026.12.02.02.14.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:14:41 -0800 (PST)
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Date: Wed, 02 Dec 2026 11:14:39 +0100
+Subject: [PATCH] media: qcom: iris: gen2: support
+ V4L2_CID_MPEG_VIDEO_H264_8X8_TRANSFORM
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -80,113 +91,167 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-topic-sm8x50-iris-venc-8x8-transform-v1-1-8f427de3b2a4@linaro.org>
+X-B4-Tracking: v=1; b=H4sIAI7vD2sC/yXNQQrCMBCF4auUWTuQRCrBq4iLJp3oCE3KTCyB0
+ rsbdfPg2/xvByVhUrgOOwhtrFxyhz0NEJ9TfhDy3A3OuIvtg7WsHFEX30aDLKy4UY7om8cqU9Z
+ UZEHnxtmEEM/WJ+ipVShx+93c7n/rO7wo1m8bjuMDRcLSmogAAAA=
+X-Change-ID: 20261202-topic-sm8x50-iris-venc-8x8-transform-225d0bbc318f
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ Neil Armstrong <neil.armstrong@linaro.org>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5813;
+ i=neil.armstrong@linaro.org; h=from:subject:message-id;
+ bh=up8GHhf0qnYy9zc+R2+Qbo+IpYPd3xdq1sTy9Fzx3sc=;
+ b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrD++RrnlYg5GN0/ntHuXvT1T0mKh7u2rnXZcqxAS4
+ z3jKJiOJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaw/vkQAKCRB33NvayMhJ0cvYD/
+ 9mkA1WElFFB5VTE8WxQivk8IEzQpsmOAoTuMmfcZlMW/j73GnLu1cuuHChzD/XW+Uq9UTHgQbuvATo
+ UNQncelfGoeC3R6hqPxWssaChXsgWMcNPhFV2EXkduB9hTBVTf2ZA7i4LVhYfSKhK8Zw/GZitTVuFc
+ YckPYNx+sk6v9wavdZWo7pOeJPTohYVSLVOG9nQXEpv9fPwpr4kJeXscgVnya2hZsvq1w/GfFp3fqp
+ IHB8z/+MmoY56v+oFqMG/Ivs0fzA5b2uGX2l/lMu3Q+pjrXBhy3U/42rTS+tyk5irTSBVFdLkZbZw8
+ b/y0aulpov6boRI//GIS6xZkEGrnulQ8TLV0i4cRG34ctD7FBlTqaETj9C3ZK6im7eSFL64uThgT0o
+ Dt/+FWnq0R3tNy6AdZppSJ40XdZ9rS+cFQyYky87wCKaOFRjrVppMV9BhKxzK50pdWc8DKrpt4XdCt
+ G8bLf+/2z2HfHMBNnxgE+gpJevVzWuxNKYj4KrcPb8iPTHzsflYpKZIfRZlcp49bBA7NEc6i059n+P
+ sfZYq0SmbukLSWhfgI4ya6ItuB+IlHQREBf3XJjaIQxX+4knQQ9iMex9K4xTiRiPqTjClS7rr13Eeg
+ euwQ9tFRacyXK8TC+otFN9Hbh6laXbMszJUJd8LiNLcYw2v/cpdmTq9ce22g==
+X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
+ fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
 
-On Tue, 01 Dec 2026 15:09:47 +0100
-Philipp Stanner <phasta@mailbox.org> wrote:
+Add support for the V4L2_CID_MPEG_VIDEO_H264_8X8_TRANSFORM control
+to enable H.264 8x8 Transform with the HFI_PROP_8X8_TRANSFORM firmware
+property. Only allow it for High Profile encodings.
 
-> On Tue, 2026-12-01 at 14:58 +0100, Boris Brezillon wrote:
-> > If a job is passed a dependency that's coming from the same queue the
-> > job is targeting, we can get rid of the dependency because of the
-> > implicit serialization provided by the queue. =20
->=20
-> Shouldn't drm_sched be doing that already? See below.
+Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+---
+ drivers/media/platform/qcom/iris/iris_ctrls.c      | 29 ++++++++++++++++++++++
+ drivers/media/platform/qcom/iris/iris_ctrls.h      |  1 +
+ drivers/media/platform/qcom/iris/iris_hfi_gen2.c   | 10 ++++++++
+ .../platform/qcom/iris/iris_hfi_gen2_defines.h     |  1 +
+ .../platform/qcom/iris/iris_platform_common.h      |  1 +
+ 5 files changed, 42 insertions(+)
 
-It does do that if the dependency added to the XArray is not a
-container fence. But the case we're having here is a fence_array
-(sync_fd export) or fence_chain (timeline syncobj) being added directly
-to the dependency list.
+diff --git a/drivers/media/platform/qcom/iris/iris_ctrls.c b/drivers/media/platform/qcom/iris/iris_ctrls.c
+index 4f2633bbb49f..2c794102a7bf 100644
+--- a/drivers/media/platform/qcom/iris/iris_ctrls.c
++++ b/drivers/media/platform/qcom/iris/iris_ctrls.c
+@@ -55,6 +55,8 @@ static enum platform_inst_fw_cap_type iris_get_cap_id(u32 id)
+ 		return GOP_SIZE;
+ 	case V4L2_CID_MPEG_VIDEO_H264_ENTROPY_MODE:
+ 		return ENTROPY_MODE;
++	case V4L2_CID_MPEG_VIDEO_H264_8X8_TRANSFORM:
++		return TRANSFORM_8X8;
+ 	case V4L2_CID_MPEG_VIDEO_H264_MIN_QP:
+ 		return MIN_FRAME_QP_H264;
+ 	case V4L2_CID_MPEG_VIDEO_HEVC_MIN_QP:
+@@ -206,6 +208,8 @@ static u32 iris_get_v4l2_id(enum platform_inst_fw_cap_type cap_id)
+ 		return V4L2_CID_MPEG_VIDEO_GOP_SIZE;
+ 	case ENTROPY_MODE:
+ 		return V4L2_CID_MPEG_VIDEO_H264_ENTROPY_MODE;
++	case TRANSFORM_8X8:
++		return V4L2_CID_MPEG_VIDEO_H264_8X8_TRANSFORM;
+ 	case MIN_FRAME_QP_H264:
+ 		return V4L2_CID_MPEG_VIDEO_H264_MIN_QP;
+ 	case MIN_FRAME_QP_HEVC:
+@@ -876,6 +880,31 @@ int iris_set_entropy_mode_gen2(struct iris_inst *inst, enum platform_inst_fw_cap
+ 				     &entropy_mode, sizeof(u32));
+ }
+ 
++int iris_set_transform_8x8_gen2(struct iris_inst *inst, enum platform_inst_fw_cap_type cap_id)
++{
++	const struct iris_hfi_session_ops *hfi_ops = inst->hfi_session_ops;
++	u32 transform_8x8 = inst->fw_caps[cap_id].value;
++	u32 hfi_id = inst->fw_caps[cap_id].hfi_id;
++	u32 profile;
++
++	if (inst->codec != V4L2_PIX_FMT_H264)
++		return 0;
++
++	profile = inst->fw_caps[PROFILE_H264].value;
++
++	if (profile != V4L2_MPEG_VIDEO_H264_PROFILE_HIGH &&
++	    profile != V4L2_MPEG_VIDEO_H264_PROFILE_CONSTRAINED_HIGH)
++		transform_8x8 = 0;
++
++	inst->fw_caps[cap_id].value = transform_8x8;
++
++	return hfi_ops->session_set_property(inst, hfi_id,
++					 HFI_HOST_FLAGS_NONE,
++				     iris_get_port_info(inst, cap_id),
++				     HFI_PAYLOAD_U32,
++				     &transform_8x8, sizeof(u32));
++}
++
+ int iris_set_min_qp(struct iris_inst *inst, enum platform_inst_fw_cap_type cap_id)
+ {
+ 	const struct iris_hfi_session_ops *hfi_ops = inst->hfi_session_ops;
+diff --git a/drivers/media/platform/qcom/iris/iris_ctrls.h b/drivers/media/platform/qcom/iris/iris_ctrls.h
+index 08db80744420..6c81c14153e6 100644
+--- a/drivers/media/platform/qcom/iris/iris_ctrls.h
++++ b/drivers/media/platform/qcom/iris/iris_ctrls.h
+@@ -29,6 +29,7 @@ int iris_set_bitrate_mode_gen1(struct iris_inst *inst, enum platform_inst_fw_cap
+ int iris_set_bitrate_mode_gen2(struct iris_inst *inst, enum platform_inst_fw_cap_type cap_id);
+ int iris_set_entropy_mode_gen1(struct iris_inst *inst, enum platform_inst_fw_cap_type cap_id);
+ int iris_set_entropy_mode_gen2(struct iris_inst *inst, enum platform_inst_fw_cap_type cap_id);
++int iris_set_transform_8x8_gen2(struct iris_inst *inst, enum platform_inst_fw_cap_type cap_id);
+ int iris_set_min_qp(struct iris_inst *inst, enum platform_inst_fw_cap_type cap_id);
+ int iris_set_max_qp(struct iris_inst *inst, enum platform_inst_fw_cap_type cap_id);
+ int iris_set_frame_qp(struct iris_inst *inst, enum platform_inst_fw_cap_type cap_id);
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2.c b/drivers/media/platform/qcom/iris/iris_hfi_gen2.c
+index 79bbd06ef8d2..a8848ce522ed 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_gen2.c
++++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2.c
+@@ -357,6 +357,16 @@ static const struct platform_inst_fw_cap inst_fw_cap_milos_enc[] = {
+ 		.flags = CAP_FLAG_OUTPUT_PORT | CAP_FLAG_MENU,
+ 		.set = iris_set_entropy_mode_gen2,
+ 	},
++	{
++		.cap_id = TRANSFORM_8X8,
++		.min = 0,
++		.max = 1,
++		.step_or_mask = 1,
++		.value = 1,
++		.hfi_id = HFI_PROP_8X8_TRANSFORM,
++		.flags = CAP_FLAG_OUTPUT_PORT,
++		.set = iris_set_transform_8x8_gen2,
++	},
+ 	{
+ 		.cap_id = MIN_FRAME_QP_H264,
+ 		.min = MIN_QP_8BIT,
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2_defines.h b/drivers/media/platform/qcom/iris/iris_hfi_gen2_defines.h
+index 2b8b057d35a9..10d4750c036e 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_gen2_defines.h
++++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2_defines.h
+@@ -53,6 +53,7 @@
+ #define HFI_PROP_LUMA_CHROMA_BIT_DEPTH		0x0300010f
+ #define HFI_PROP_CODED_FRAMES			0x03000120
+ #define HFI_PROP_CABAC_SESSION			0x03000121
++#define HFI_PROP_8X8_TRANSFORM			0x03000122
+ #define HFI_PROP_BUFFER_HOST_MAX_COUNT		0x03000123
+ #define HFI_PROP_BUFFER_FW_MIN_OUTPUT_COUNT	0x03000124
+ #define HFI_PROP_PIC_ORDER_CNT_TYPE		0x03000128
+diff --git a/drivers/media/platform/qcom/iris/iris_platform_common.h b/drivers/media/platform/qcom/iris/iris_platform_common.h
+index cddab9a9c375..8ebd1107df00 100644
+--- a/drivers/media/platform/qcom/iris/iris_platform_common.h
++++ b/drivers/media/platform/qcom/iris/iris_platform_common.h
+@@ -158,6 +158,7 @@ enum platform_inst_fw_cap_type {
+ 	FRAME_RC_ENABLE,
+ 	GOP_SIZE,
+ 	ENTROPY_MODE,
++	TRANSFORM_8X8,
+ 	MIN_FRAME_QP_H264,
+ 	MIN_FRAME_QP_HEVC,
+ 	MAX_FRAME_QP_H264,
 
->=20
-> Am I understanding correctly that someone sets a dependency for
-> something on the same userspace context, not merely relying on FIFO
-> behavior?
+---
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+change-id: 20261202-topic-sm8x50-iris-venc-8x8-transform-225d0bbc318f
 
-Most of the time userspace gets passed objects to wait on
-(Vk[Timeline]Semaphore/Fence) without knowing where they come from, so
-extracting info on whether this is the same queue or not is hard to
-figure out at this level. The KMD has full knowledge of this, which
-makes it the perfect place to do the NOP-dep eviction.
+Best regards,
+--  
+Neil Armstrong <neil.armstrong@linaro.org>
 
->=20
-> JobQueue currently is not deadlock-resistant against that because I
-> expected drivers to ignore such deps.
-
-Yep, it's not so much that we're running into a deadlock. This patch
-really is about optimizing stuff by letting drm_sched queue the job
-before its predecessor on the same queue are done. By doing that, we
-avoid an extra FW <-> CPU round-trip to signal the fence and wake up
-drm_sched to re-evaluate the current entity dependency and finally
-push the job to the ringbuf.
-
->=20
-> >=20
-> >  =20
->=20
-> [=E2=80=A6]
->=20
-> > =C2=A0
-> > +static bool can_skip_dep(const struct drm_sched_job *job, struct dma_f=
-ence *fence)
-> > +{
-> > +	if (!fence)
-> > +		return true;
-> > +
-> > +	/* This fence comes from our queue, and the serialization happening at
-> > +	 * the queue level makes it so we can skip the CPU wait.
-> > +	 */
-> > +	if (fence->context =3D=3D job->entity->fence_context ||
-> > +	=C2=A0=C2=A0=C2=A0 fence->context =3D=3D job->entity->fence_context +=
- 1)
-> > +		return true;
-> > + =20
->=20
-> [=E2=80=A6]
->=20
-> > +		if (can_skip_dep(job, fence)) {
-> > +			dma_fence_put(fence); =20
->=20
-> drm_sched does:
->=20
-> static bool drm_sched_entity_add_dependency_cb(struct drm_sched_entity *e=
-ntity,
-> 					       struct drm_sched_job *sched_job)
-> {
-> 	struct drm_gpu_scheduler *sched =3D entity->rq->sched;
-> 	struct dma_fence *fence =3D entity->dependency;
-> 	struct drm_sched_fence *s_fence;
->=20
-> 	if (fence->context =3D=3D entity->fence_context ||
-> 	    fence->context =3D=3D entity->fence_context + 1) {
-> 		/*
-> 		 * Fence is a scheduled/finished fence from a job
-> 		 * which belongs to the same entity, we can ignore
-> 		 * fences from ourself
-> 		 */
-> 		dma_fence_put(entity->dependency);
-> 		return false;
-> 	}
->=20
->=20
->=20
-> I seem to be missing something, because at first glance drm_sched
-> should ignore your added dependencies.
-
-The catch here is that it doesn't work with container fences. So,
-either we explode container fences at insertion time (when
-drm_sched_job_add_dependency() & co is called), or we do it in
-drm_sched_entity_add_dependency_cb() and try to see through the
-container. The former potentially means adding more entries in the
-Xarray, the latter implies reworking the entity dep tracking logic to
-save the position inside the container being considered (so basically
-an _unwrap() cursor stored somewhere). There's also the case where the
-GPU <-> CPU round-trip doesn't matter because the HW pipeline
-capabilities are too limited (if you have a queue of exactly one job,
-you'll have to wait for the previous job to signal its fence before
-pushing a new job anyway, so there's no point splitting container
-fences if it doesn't save you this round-trip).
-
-TL;DR yes drm_sched has this logic baked in, but it's highly dependent
-on how the driver adds its dependencies, and panthor was just ignoring
-this fact until now.
