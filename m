@@ -1,101 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796252617;
-	b=zffF9WpAM8fP8ocuGh9zeyKxASE+i+iuA5L4IfvgerCwEOVahIpKGvRzUvaYSNLs1DS1
-	 fk/4kZUU3JH31GlCkKIbeLoc2QVKBa0mkHKvZRfTTwjyQ4mb5NL+GQCP16ejbe0SOhSKv
-	 Sg5ER25Frq1Q8Btuh0itcXJ3yXhzYhVidN7w1o2wGBna8xZ3B6slgFWIEz+fiRIXj0CYW
-	 cfij5KINwOAaEBMXa4jREP6HkRFxhMnZrH5zgRRQyZU6jfczX21zob7ob1vb00SfuTyMV
-	 yDKSd41Onn56sQd0R7aBfxKx3YOsZrgSSTQMrL6cVxDALK6TZlAB2tfW3cRc2yCuDFQ==
+	t=1796253584;
+	b=Ms/BIBmeS3Y6iT1Rr+RGcAypUbE4nALMOvzhoKos2+bPIscf9yv4ewC+7UX74vtffOc+
+	 Q2I1k0vxxnh5V5zLI+TNGvCLVSjoj5/1VI8lwyT8fRiip0W98NKLXwTe4J6xMm5fjIQWP
+	 kJyDuy3G+empnvGT5GKVMaBhmC1fFos/nQuT8+SaiZJQK0uLQoG+siBiIgC214dbkH5Rd
+	 ltlafPVEKwl7G6h4LfN8Mqj0JLaZfXKXCMe77Ltf8JmD7WTxPPWs1+QkXG872M09T2n0j
+	 VJvyHnp5DxgL0YH+nkAz7Z9ZzYZ4mDo5e9GxFO3ZafbaBSygntZizQa9lcFFPp4Bc7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796252617;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=QQVSJb8VOnA2+z1pNrJBvAxtKedZaXYdLVbw1iXj8/8=;
-	b=MkCkdqyZtbW22LyN/aU2wolqh8VGB4YNTybdQFcPlLBFWsUGDh15NDvsVixfa+zmMSHe
-	 IzC72mrapwt64r69034J1DxvToU98Bk14ZXMuvSUZm9J9voqnAwZySNFs0ZSSTrCu41AJ
-	 rKAh9fvp+fpeVQ2qTYFaWe4KT5ztyuREg81u9HoQCRMGkG57AJbSHdfbYqYQsQpRAth/7
-	 TyVUd2zzjRewbWbdwdK4v9D+m9li0epwqqJqDyzgzZDa2lIhU1pcGR7LgCTxvSR5lVoE5
-	 Yq3CN8jSrI9MXQlLGyb0B4531Ca2a7MkXM1lEyNMA/Wv32Yp853ZRkBZq/6kep32w2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796253584;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=M0kWpO0xmUA/aLLLky+zUz37HyUUdFOEEtJy5seodeo=;
+	b=bxjrvNMXs3Wcs+TeN5EH+70riUgm1kuqkRzJyhpFwINkAXR5T/SUVc9y5s4ilkUd05/a
+	 ieMMnob74EFdLS64VHfq0Quj9RuI6ChqVqAhyTrvUEV25+uBobrxnDt+coDK0lIA4U8M2
+	 x7iKnzNbFwVpMX+LzAi4RJq8uelIW7N/O5/Gfk1AbT9EsRwOuq9iLkyOuPRWgs6WOJTGQ
+	 XPcaViEztHFahaF6Qu+Vgkt/+a9l9Z9WtsGANOf/gJtubWRr/KDSXj1QwzPrpeAX4HoLn
+	 w4RSv8g0oWqIrlPaOyGjTJnD6LBgLoQyHuRTTq+zWyRbdrr5UgXmjVMwe3TyQ5JFuTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="mErs/IHi";
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=CoSjUVpQ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=GIPBOhx6;
+	arc=none smtp.remote-ip=103.168.172.145
+Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 994FF606A334
-	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 23:03:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 994FF606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98991606A32F
+	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 23:19:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98991606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mErs/IHi
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-48dee593f18so13022969f8f.3
-        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 15:03:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796252615; x=1796857415; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QQVSJb8VOnA2+z1pNrJBvAxtKedZaXYdLVbw1iXj8/8=;
-        b=mErs/IHixZZHMeEDEQuKXj9u3nSB/lMf5V/Py8MZibV51DZdHv/x5KbM28rtiAB7m7
-         R2STcmcD7lXPWsdi9RfvL3P1SRRQz3xIMdqEOF0vxcGfD1/klG7CYg3TPVzlhhHPceYL
-         tznC+F2tcW438XLNhnljomQbAWOFQitTyrgVUdOc8wzmbPnCTvlMfaCivcaIWn50LfGX
-         8bE3EoFahRhg6dwb7izq6L91J49Z8u0xwnvT3lvQU9F00TWTKGL6KBS37nmH85ENNQAK
-         UScZQx/zF/rF/ipBl+XkjGn2kdNvjZ2IALoiVAhCBSR1vzZ/rS2uchTVWDpZBJ/BXHe0
-         0g9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796252615; x=1796857415;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QQVSJb8VOnA2+z1pNrJBvAxtKedZaXYdLVbw1iXj8/8=;
-        b=eTJlV6fDj6tJ+yVQafCZs173ZzxG/MiTIM8/xD0gCFGAehSUYRgwZNFyrqgR0s9M+F
-         ZAgKBX7m1zx5G2lmmy0sbUXScm+OW45CtztUmi3QDOSU7WnrXYjlQVaNKwZrAO4P7eiO
-         HswSGppVyh+AYVtNBo8O93D1V7hGHfK6I0fewa8oWyNB5l5yq0EPGU4ATJL7d9qQG79r
-         +qYPMl3XBM097AorBnU52uIzp57D/XaGEMlephMzFDPC7PiPO5CLMzWYr05EeJxJt/1h
-         Nj490rR5UISbcBbcl6pEjsewg9mGihrfcKd2v5/67dAXAJgtv5UQLcBhBHE1ejNJkuin
-         hwDA==
-X-Gm-Message-State: APuU4Z9qzgeNx79LVCag3SntnFBssL/v5xqk2Kr++p6ZAPUCMQI4QW61
-	g6JA4+5DvJFKtq3tEnY8nGZxfGPcKQWLA1CQWSjtEgacEyQi1SlEoFqa
-X-Gm-Gg: AZFdTZdw0AT6Z2VzJMAkmKZzNMZnbEGoG+iWWb3sgJWQc+LUfB556bbjhD0DgajGfdZ
-	tmBuvZByd2aNLtIaqjo99V7IS3rGsGpZXwNBR8PrLiZ9CdBSwE3BEHW+5oDxjkWykWMNyv6eolF
-	A2fzqvzjHUS3sYqgVwumnUbJAeJ2oKfDQCMlYWTWm2C3OEZYt5PfiCV7Im/aRvINZg+CRgR7cp/
-	2IhR/qum/+kbm+w5cjzoXgncGUitkC87KfCJniCV9qrGk6F7Rb7hr/IX8BEjPF7lfATHNiTsTqK
-	wTkXrc8U01txFFsYz6WQMkdQXg5rCc41OGuF0K9VVowaIlhVUOLijGnEFMGsgP3LkqxiqgfJV9m
-	znf8LEh8zsholQlt+2QgPg+r/2nENzE7fCcrWN6AH8erMmNqet49RLBieu+glQ7VFc5VM3RGYhj
-	2uidBp/9PpFxpBPIGNr4zahE/yOEnZowQc0D1ry8NR1cVtuz95yGdZ0fBiP6mJ4Qz+V04t/ZJY8
-	XJUYHm24W3Xt6mAm82DHKuY/5D7cwf9nT+KQhD8VnEgJ9Jyi33n5xA5pph2uQvi4fzW2gcZYdlZ
-	ZngK6bVmPBsXAJKsMXmiJ1YnrGw/IxLO3V9jU0rR
-X-Received: by 2002:a5d:5888:0:b0:48e:60ed:b012 with SMTP id ffacd0b85a97d-4abb514607bmr79409062f8f.57.1796252614936;
-        Wed, 02 Dec 2026 15:03:34 -0800 (PST)
-Received: from unknown.m0rf30.ray ([2a02:b021:8011:256b:d13a:b0f2:c168:28e9])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ab658e2c8csm81180838f8f.2.2026.12.02.15.03.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 15:03:34 -0800 (PST)
-From: Gianluca Boiano <morf3089@gmail.com>
-To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: linux-media@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	phone-devel@vger.kernel.org,
-	David Heidelberg <david@ixit.cz>,
-	stable@vger.kernel.org,
-	Gianluca Boiano <morf3089@gmail.com>
-Subject: [PATCH v2 5/5] media: ccs: Apply rule-based manufacturer register blocks at stream start
-Date: Thu,  3 Dec 2026 00:03:02 +0100
-Message-ID: <6d953564d6a05776da4513e7fdbfdaf4132d06c9.1796251498.git.morf3089@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796251498.git.morf3089@gmail.com>
-References: <cover.1796251498.git.morf3089@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=CoSjUVpQ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=GIPBOhx6
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.phl.internal (Postfix) with ESMTP id 9E1C2EC0360
+	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 18:19:41 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Wed, 02 Dec 2026 18:19:41 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796253581;
+	 x=1796339981; bh=M0kWpO0xmUA/aLLLky+zUz37HyUUdFOEEtJy5seodeo=; b=
+	CoSjUVpQCqJNXEN0FwDUaFPiw3B2sefvEo7lVSE8+zbhGGem4KniBdp2N6HUCPuE
+	X1THLog85n9bCmckRgROphfJENJphCMMYWZubmN3I7PzGFJGlgv14fShbDxlwJE1
+	aes4SePIEkdAfw7QXrxrgwN94dB4R8MVvmGVgEgr+NcJYVU/RWcfYsmtCNya4NSZ
+	/Jrn7eZNcHXIdcefBPFmAfssW0/8IgIyspys99QV9gIEyn10SWlU07zvXiFO5h5G
+	MW44BjadTmy1x5P7HP94SUOh5IcLrPAhoprpCYb67jdwmTZt7pgaL4IxLha+2cKe
+	cKlrImHJIlQ4+CEYYcLGHg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796253581; x=
+	1796339981; bh=M0kWpO0xmUA/aLLLky+zUz37HyUUdFOEEtJy5seodeo=; b=G
+	IPBOhx6iWF295jgewMpmQJlLrpwXR1VYiunDs8LKibnzggbDOfE+IJsEliz5NdZI
+	hPQ8d/2WxDJEdN50KMOyg+xNZbhIbPdOJILIihLlAwg7SOKlxzVXQXW8pQ7jnoWx
+	vh9kgYah7psMUQdX4ujRU3lYiUA5OQ74uFwXPJB2AzSDLPdDNq9yFoxiciy8k+os
+	BiPOuz7aQFM1ipmHPgxYyrRCb6J+BRHdXDiN2EnjbrabEiTt27lch8f9tXfXMTsh
+	2VCvaOBXOOZGSCLcYC2Z6hdnmwyxLf2hUMGiuyafmJU7QsexHU0rBBKvFsZo2c6S
+	Jj+sSa5+2/zI5gXUN4HcA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796253581; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+;
+	rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm3:rsa-sha256:GWGrEYWNhxGbl9yQHfR0rHTrRTME8Gz8iviwVL43UdwUiKg
+	fgZMzNIyZD0owOMc6CptHBhbX38w7YpBUWfy1bUWvXnB//3uy+mDf0ydE3bkKpzt
+	Elneu0B7oJN/XoAsXfi+5F2D3C/MWdOUcohidC9fQMKgMrZeKQrfILQEqYcecya6
+	eJW8HcyejHIFiHiwI6USINoBo+SvlEp7x2/NKlSWbfg6nvIjAdnGV109aNE5poZi
+	kf5hrXfkGG4RPrkpL9TTuFeRXRNp6z9zPInROiInxA7PL0cV/pnSGlO4jud+eNmG
+	TtRUGKHO3osLP5ZpdHHkk8jTZ62oEAWYEGQpxmg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:EtPPNx1EjygbFezPDbQP3Pz38JHidk8WRLLfNCkDfEE=:XUSBbsYugn43EQPUknnDJWwHDsp6ILuJpzA02y+Jgpg=;
+X-ME-Sender: <xms:jacQa3WSr_mEahFCoBPSr5SuM8Qzfs8-HptJZW18-0BYKPJo5iMvRQ>
+    <xme:jacQa3tLMbKeWaHt3JvSnxyu-gsBDxIQjg2tWJlrKnDnZ9XFdIRls0DgA-FdkPTJF
+    adPkFLhaLMixxEUwZ_YUY04dtDa8VVPcwe3Kp2lOZH4B3pePef6Jnk>
+X-ME-Received: <xmr:jacQay6zyjE6PWMoeqUrZPPRCeMzD0O2hyHju3_xRmHl2O0bFccpC5sJSAhZ6A>
+X-ME-Proxy-Cause: dmFkZTEXyJb/eDIsSuK7ylBpLNPCpyBiPHtP5oCEDymQX6axQbKaf//wvBpF5DodnHZQmQ
+    CPcje2n4s4+jBJlsN5S4zJn5/+3MY94vy8XAJ5zfIVL9vALh9DKVxdzS4+p+FXyDMg3Qq5
+    gCv7O1RNVQoPOK2cUfwQx8KrqlLE4ZKVuVahi8OTwdk1v0o4xuAJX32kPNM9Xxlm4sugYa
+    hQIMy30wwn1jJAIi93mvI3Mj2yo8Ks3GSQbaVyIrn2V/fXGk345CghTD8xQ3I8y68y1+bp
+    bwCW9rFjOYYdIvmp2b3gUCcXkFG16jep2G4r/+dNf77mkLDHUv/rGMo3vDMdWkfP5DoAtH
+    nWHXVBgkC9jFb0rAsSNtcJzwGNCr7YS6PRY9x3Pd5MY9LofzPqq6cF0Xc5Jz/EpJV3MXvx
+    bUo4eb85Ev9HI5sWbmnzEJMoyPygs17tk9rm15PtWWc5RNC4oUfQAOtXYUYQJQtofyUXTG
+    2sgxpFCGJmTUfkkOY5Lx8K7ZNoQrQuxDpsBp7V9oF66zlX2f/eHku/oWH618GM7t6EVnL6
+    tDborG6To1zvHVIQJdNUdyAG9HBNpwvscZpmPMoSzSgI48Fm9ernkMM/C1oYRY1hB/o+cW
+    rjq8UjwDaT8nCmzgyKMZ5NK6f5kXwAKZDgF8aW0E/RYOJwR5ZD6ANX5pdTyA
+X-ME-Proxy: <xmx:jacQayQdHLVS2QwH4ETVlfYacZF8FQC2BF8JikdNs8Wm_tEDXr_WJA>
+    <xmx:jacQa9vhRvFyS6uKZAT5V7idncuCa8Idzr4qERy_zKtXwysOwjxBKA>
+    <xmx:jacQa8-Lau_39RGvPKV9-ulgmx5MG0kKyBrJuTyOI32RELM3rOH0Gg>
+    <xmx:jacQa-yLt6cKmVVFDj47ZLs9H8PIHXPZr0weePyJgHHmEuasEkdHjg>
+    <xmx:jacQa0gt4GahztrzA0wBwDaASpZwv7pqt8oQvNNVxiBihEJUUUX6CPsX>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 2 Dec 2026 18:19:40 -0500 (EST)
+Date: Wed, 2 Dec 2026 16:19:11 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: <mhonap@nvidia.com>
+Cc: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <sumit.semwal@linaro.org>,
+ <kvm@vger.kernel.org>, <virtualization@lists.linux.dev>,
+ <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linaro-mm-sig@lists.linaro.org>, <linux-cxl@vger.kernel.org>,
+ alex@shazbot.org
+Subject: Re: [PATCH 5/5] vfio/pci: Refuse ioeventfds and dma-buf exports
+ over excluded ranges
+Message-ID: <20261202161911.1fc80ac4@shazbot.org>
+In-Reply-To: <20261202093250.1683744-6-mhonap@nvidia.com>
+References: <20261202093250.1683744-1-mhonap@nvidia.com>
+	<20261202093250.1683744-6-mhonap@nvidia.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -105,115 +130,128 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-The static data rule based blocks were parsed but never used. Before
-streaming, write the base manufacturer register set again (undoing any
-earlier rule) and then the manufacturer registers of each sensor and
-module rule whose if-rules all match the current register values, e.g.
-binning_mode, which is already written at that point. This lets one
-static file carry settings that depend on the readout mode.
+On Wed, 2 Dec 2026 15:02:50 +0530
+<mhonap@nvidia.com> wrote:
 
-Tested on a Xiaomi Mi A2 (Sony IMX376) with a static file whose base set
-is the 2x2 binned mode and whose rule on binning_mode 0 holds the full
-resolution deltas: both 2592x1940 and 5184x3880 stream correctly from the
-same file. Without the rule application full resolution output is corrupt.
+> From: Manish Honap <mhonap@nvidia.com>
+> 
+> vfio_pci_bar_rw() keeps the excluded ranges of a BAR off the device, but
+> two other paths can reach BAR MMIO without it.
+> 
+> An ioeventfd writes the BAR directly when it fires, through
+> vfio_pci_core_iowriteN(). Refuse an ioeventfd whose range overlaps a
+> write-excluded range. This replaces the open-coded MSI-X test: the MSI-X
+> table is a write-excluded range, and the BAR length test already refuses
+> the part of a table past the BAR.
+> 
+> A dma-buf export of a BAR range lets an importer map it for DMA, which
+> reaches a range that the BAR keeps off mmap. Refuse an export whose
+> ranges overlap an mmap-excluded range in validate_dmabuf_input(), so the
+> dma-buf follows the same rule as mmap.
 
-Signed-off-by: Gianluca Boiano <morf3089@gmail.com>
----
- drivers/media/i2c/ccs/ccs-core.c | 72 ++++++++++++++++++++++++++++++++
- 1 file changed, 72 insertions(+)
+These are different things they fall into different categories.  An
+ioeventfd is just a write triggered by an eventfd.  The WRITE exclusion
+series is incomplete without it.  MSI-X shouldn't be left open coded
+relative to ioeventfds.
 
-diff --git a/drivers/media/i2c/ccs/ccs-core.c b/drivers/media/i2c/ccs/ccs-core.c
-index acea07d90..db98590c1 100644
---- a/drivers/media/i2c/ccs/ccs-core.c
-+++ b/drivers/media/i2c/ccs/ccs-core.c
-@@ -1620,6 +1620,72 @@ static int ccs_write_msr_regs(struct ccs_sensor *sensor)
- 				   sensor->mdata.num_module_manufacturer_regs);
- }
- 
-+static int ccs_rule_matches(struct ccs_sensor *sensor,
-+			    const struct ccs_rule *rule)
-+{
-+	for (unsigned int i = 0; i < rule->num_if_rules; i++) {
-+		const struct ccs_if_rule *if_rule = &rule->if_rules[i];
-+		u32 val;
-+		int rval;
-+
-+		rval = ccs_read_addr_8only(sensor, CCI_REG8(if_rule->addr),
-+					   &val);
-+		if (rval)
-+			return rval;
-+
-+		if ((val & if_rule->mask) != (if_rule->value & if_rule->mask))
-+			return 0;
-+	}
-+
-+	return 1;
-+}
-+
-+static int ccs_apply_rule_list(struct ccs_sensor *sensor,
-+			       const struct ccs_rule *rules, size_t num_rules)
-+{
-+	for (unsigned int i = 0; i < num_rules; i++) {
-+		int rval = ccs_rule_matches(sensor, &rules[i]);
-+
-+		if (rval < 0)
-+			return rval;
-+		if (!rval)
-+			continue;
-+
-+		rval = ccs_write_data_regs(sensor, rules[i].manufacturer_regs,
-+					   rules[i].num_manufacturer_regs);
-+		if (rval)
-+			return rval;
-+	}
-+
-+	return 0;
-+}
-+
-+/*
-+ * Apply the manufacturer-specific registers of the matching rule based
-+ * blocks. The conditions refer to registers that are already set for this
-+ * stream (e.g. binning_mode). The base set is written first, undoing what a
-+ * previous stream's rules may have left in the sensor.
-+ */
-+static int ccs_apply_rules(struct ccs_sensor *sensor)
-+{
-+	int rval;
-+
-+	if (!sensor->sdata.num_sensor_rules && !sensor->mdata.num_module_rules)
-+		return 0;
-+
-+	rval = ccs_write_msr_regs(sensor);
-+	if (rval)
-+		return rval;
-+
-+	rval = ccs_apply_rule_list(sensor, sensor->sdata.sensor_rules,
-+				   sensor->sdata.num_sensor_rules);
-+	if (rval)
-+		return rval;
-+
-+	return ccs_apply_rule_list(sensor, sensor->mdata.module_rules,
-+				   sensor->mdata.num_module_rules);
-+}
-+
- static int ccs_update_phy_ctrl(struct ccs_sensor *sensor)
- {
- 	struct i2c_client *client = v4l2_get_subdevdata(&sensor->src->sd);
-@@ -1993,6 +2059,12 @@ static int ccs_enable_streams(struct v4l2_subdev *subdev,
- 			goto err_pm_put;
- 	}
- 
-+	rval = ccs_apply_rules(sensor);
-+	if (rval) {
-+		dev_err(&client->dev, "applying rules failed (%d)\n", rval);
-+		goto err_pm_put;
-+	}
-+
- 	rval = ccs_call_quirk(sensor, pre_streamon);
- 	if (rval) {
- 		dev_err(&client->dev, "pre_streamon quirks failed\n");
--- 
-2.56.1
+dma-buf export is a memory access through DMA.  It's more related to
+mmap.  It should be implemented along with VFIO_PCI_EXCLUDE_MMAP.
+Thanks,
+
+Alex
+
+> 
+> Suggested-by: Alex Williamson <alex@shazbot.org>
+> Signed-off-by: Manish Honap <mhonap@nvidia.com>
+> ---
+>  drivers/vfio/pci/vfio_pci_core.c   |  4 ++--
+>  drivers/vfio/pci/vfio_pci_dmabuf.c | 10 ++++++++--
+>  drivers/vfio/pci/vfio_pci_priv.h   |  3 +++
+>  drivers/vfio/pci/vfio_pci_rdwr.c   |  6 ++----
+>  4 files changed, 15 insertions(+), 8 deletions(-)
+> 
+> diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
+> index 0b9da823456e..5d54d624982f 100644
+> --- a/drivers/vfio/pci/vfio_pci_core.c
+> +++ b/drivers/vfio/pci/vfio_pci_core.c
+> @@ -988,8 +988,8 @@ static int vfio_pci_for_each_slot_or_bus(struct pci_dev *pdev,
+>  	return walk.ret;
+>  }
+>  
+> -static bool vfio_pci_bar_range_excluded(struct vfio_pci_core_device *vdev,
+> -					int bar, u64 start, u64 len, u32 flags)
+> +bool vfio_pci_bar_range_excluded(struct vfio_pci_core_device *vdev, int bar,
+> +				 u64 start, u64 len, u32 flags)
+>  {
+>  	struct range r = DEFINE_RANGE(start, start + len - 1);
+>  	struct vfio_pci_excluded_range *x;
+> diff --git a/drivers/vfio/pci/vfio_pci_dmabuf.c b/drivers/vfio/pci/vfio_pci_dmabuf.c
+> index 7d1d34029b95..6f28cc285e78 100644
+> --- a/drivers/vfio/pci/vfio_pci_dmabuf.c
+> +++ b/drivers/vfio/pci/vfio_pci_dmabuf.c
+> @@ -193,7 +193,8 @@ int vfio_pci_core_get_dmabuf_phys(struct vfio_pci_core_device *vdev,
+>  }
+>  EXPORT_SYMBOL_GPL(vfio_pci_core_get_dmabuf_phys);
+>  
+> -static int validate_dmabuf_input(struct vfio_device_feature_dma_buf *dma_buf,
+> +static int validate_dmabuf_input(struct vfio_pci_core_device *vdev,
+> +				 struct vfio_device_feature_dma_buf *dma_buf,
+>  				 struct vfio_region_dma_range *dma_ranges,
+>  				 size_t *lengthp)
+>  {
+> @@ -207,6 +208,11 @@ static int validate_dmabuf_input(struct vfio_device_feature_dma_buf *dma_buf,
+>  		if (!len || !PAGE_ALIGNED(offset) || !PAGE_ALIGNED(len))
+>  			return -EINVAL;
+>  
+> +		if (vfio_pci_bar_range_excluded(vdev, dma_buf->region_index,
+> +						offset, len,
+> +						VFIO_PCI_EXCLUDE_MMAP))
+> +			return -EINVAL;
+> +
+>  		if (check_add_overflow(length, len, &length))
+>  			return -EINVAL;
+>  	}
+> @@ -260,7 +266,7 @@ int vfio_pci_core_feature_dma_buf(struct vfio_pci_core_device *vdev, u32 flags,
+>  	if (IS_ERR(dma_ranges))
+>  		return PTR_ERR(dma_ranges);
+>  
+> -	ret = validate_dmabuf_input(&get_dma_buf, dma_ranges, &length);
+> +	ret = validate_dmabuf_input(vdev, &get_dma_buf, dma_ranges, &length);
+>  	if (ret)
+>  		goto err_free_ranges;
+>  
+> diff --git a/drivers/vfio/pci/vfio_pci_priv.h b/drivers/vfio/pci/vfio_pci_priv.h
+> index 6def038cb213..a969ae3025c9 100644
+> --- a/drivers/vfio/pci/vfio_pci_priv.h
+> +++ b/drivers/vfio/pci/vfio_pci_priv.h
+> @@ -55,6 +55,9 @@ struct vfio_pci_excluded_range {
+>  	u32			flags;
+>  };
+>  
+> +bool vfio_pci_bar_range_excluded(struct vfio_pci_core_device *vdev, int bar,
+> +				 u64 start, u64 len, u32 flags);
+> +
+>  #ifdef CONFIG_VFIO_PCI_VGA
+>  ssize_t vfio_pci_vga_rw(struct vfio_pci_core_device *vdev, char __user *buf,
+>  			size_t count, loff_t *ppos, bool iswrite);
+> diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c b/drivers/vfio/pci/vfio_pci_rdwr.c
+> index 04aed725325c..e620798f9007 100644
+> --- a/drivers/vfio/pci/vfio_pci_rdwr.c
+> +++ b/drivers/vfio/pci/vfio_pci_rdwr.c
+> @@ -475,10 +475,8 @@ int vfio_pci_ioeventfd(struct vfio_pci_core_device *vdev, loff_t offset,
+>  	if (pos + count > pci_resource_len(pdev, bar))
+>  		return -EINVAL;
+>  
+> -	/* Disallow ioeventfds working around MSI-X table writes */
+> -	if (bar == vdev->msix_bar &&
+> -	    !(pos + count <= vdev->msix_offset ||
+> -	      pos >= vdev->msix_offset + vdev->msix_size))
+> +	if (vfio_pci_bar_range_excluded(vdev, bar, pos, count,
+> +					VFIO_PCI_EXCLUDE_WRITE))
+>  		return -EINVAL;
+>  
+>  	io = vfio_pci_core_get_iomap(vdev, bar);
 
