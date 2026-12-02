@@ -1,56 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213089;
-	b=2fwWB57365gvqRrcY2ZdhSCvd+atOZh54PRD0BUS125TgiJqKMxSJsYd8oJEaWR4KCm5
-	 Ga2M3lZYdjhtz7w6J2qc3irUT4qmFzM+CuoOJI1r/L0YN0TjsAQ0xdFejhh91TrnxmO/q
-	 uCmyxVyU4GvRtp+1L+rup2WkJk/N8+CHpFs6jZAr3AgakDyJW+6Q2I7bii+AF4USCBKjj
-	 0cil54joCoIZ7HL91nroUrjOSKtRmJTonoyhyNYYZmseTVNN9pvkqvEEvWHahgyr/qmf+
-	 dJWTD/YGEOKAqIZ6d9GkuTX24WNmF1xXCaBD0rIPlhkwyFcGkxHhLyLR0gqF33VIuIg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213089;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=yDEZTYlUvsAhEIM5jRT/EWKvv+YxDbidv9m1WbrXcB0=;
-	b=AFEgH9QnQguvTUnMbJdkMRz2G7l5bDdZJdneo2YjhB4CZga+gNXDsi6W1HGV+Dri5UJQ
-	 6IVAbVMveQYipf5gJC2ubJVjC6gt3SdLXzifvPCdbPZowDxe8eiS5bfM3fzBNG/VKwUte
-	 n4lJVt9VWRP2Dtk8MEAzwE1NXXd+mlN5L2pCXF0G3WSe2QtvtaxTD+wiPzxb8TUI02XeS
-	 F12yoOOjtYxOhwVxvnmTedrFErqZI4iHsN3ZkM0b2wS09M9qLH4xsXfXmbJRFgj96n/dM
-	 kAHQCgpaR++2qhjsHdVPuewjJ60l2B3B3eXPVszWpBzI0xlCJDABLSWcWHinds1iqPA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B1E63606A322;
-	Wed,  2 Dec 2026 12:04:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1E63606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=yDEZTYlUvs
-	AhEIM5jRT/EWKvv+YxDbidv9m1WbrXcB0=; b=CGaQNM+sDysRMhRdCdeN4v+mpZ
-	tB7w1UzLYDjfjVyJM+qKC1qlQe/PAuTskjFzQifXITX3ePp8eihDpxuqMS1ltKtY
-	P3XqnF96MH2LYPPqtFvf5qreSCx/w10jmMWHPlvd3delKZlANpLZdCHgSmsafOoU
-	833WN31iBAlIM1KhM=
-Received: from q.localdomain (unknown [113.200.174.40])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkC21vwTCRBrN3l3Ag--.3490S2;
-	Wed, 02 Dec 2026 20:04:39 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Bluecherry Maintainers <maintainers@bluecherrydvr.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	Arnd Bergmann <arnd@arndb.de>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH] media: tw5864: Reject video standards without capture support
-Date: Wed,  2 Dec 2026 20:03:31 +0800
-Message-Id: <20261202120331.15321-1-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796213791;
+	b=XjZkuIOp/FKU3bIDreFaxEgi3WZaj9m2YLYMogIAU6VUjkW37yAmFzsmR/hysaW64ge0
+	 bj091Y9lpfIhFKZn6ZvAfDSmbVxGjXH9+yB/hQ6/z8FjRxqxxfkqK7D+6Owd+XMnB02fI
+	 c6njwsoEkbjzRU6bUYi4n6uwJqfKA9C7HU6vjGa/XzJFxsL5mUxK0wtrpvtYh3M8FIZFP
+	 VBhtemzSe40uiKz7Jyof7lGCOJJkwJ6AT8nWexHfZJ8plpbWKWfnL/CAeqKxsxnHx+CZ+
+	 F9QGLt4yBvtGpWBjBTqhsRGMBWBIOvVmzEc6ZpRrtqgEt8JePUX4YCY+TVX78AHH4QA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213791;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=HISceGojOQqxM4uZcbrWfPdw6agmRtOkrIJq1Y7+rW0=;
+	b=KUdx93fpFc6yM6orKL1aFxjKrdjnZ54HvtVsorN/wO15OWEO+28CctjPzYdtrLCPKrzI
+	 vPs0wHHEC8bJczGs7dFcziFC/JMS2HrocbaaW7HT1tmm5P8xUbCu82lJp2pYgbA/ZVc3S
+	 9jewX5y9baRsN7aMvgqWtxgWasAr5+9xZAhdiCOIR+cwnf3xCjoZTqHLDRHZA/z0Dsq5r
+	 ypg/h8uTk7lJ7PrmNb2mPc6Ei0cCrTQSYg6sRQJk672YhVloRtoBE76DS+aMYF5SaH6RF
+	 PAiAQ7EyZndvsDReEdhQFZ05ZS3ouVQ4Vi9XSPMeyIoDDmelKeUn/j17fcjDoERm1jg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=goymWB8X;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.49
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010049.outbound.protection.outlook.com [52.101.193.49])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89BCA606A32A;
+	Wed,  2 Dec 2026 12:16:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89BCA606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=goymWB8X
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=vJr9+jkfV565WTb43UknlemRXwvLAxZ9H7FTbI10w2NFs88LiAEsQ2Mj0LyyPvSj0jjWKHgFIItZD+laKGb67IZT0d2Zx32APqP68ZRpkCJQMstP9s6i5QM7Q2OhJmIqWsY8FVkA7BUoTmt49fubvWnuorgQRtFCcS0jGTSM7EHJhOz3MTmnizFEZu/AWfBHR3Txb/2O8myWnCYiqD/RWb/Rj0uzbVRm4p2V7G45bUUvdg84U2/6gZRCT4ARKQQxglki0nVBYgFi50LM1KwUythw0qk3ze1VQ2pTefmXW1SrjIfLFpDXBXagtHMapRb4KDK6a5UHlzFcrqsle2RBdQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=HISceGojOQqxM4uZcbrWfPdw6agmRtOkrIJq1Y7+rW0=;
+ b=Q4siBly9E6/4E642pfDNETGHtc0o/v0ILbwtABAHfOmWJ1ok2KkpIyZrTQ8B+plT5WLz1w/f8Llk7O5GnkIIHLzxm842Q9qyclHzABP+0RPZ1Un6znYhdcRQ2Pow4LSqBCapawD7xzoJfeatStPTES7xKi3BmwdbHR69QEuJsEifZWihFho2+LpPGmRzpmUbuG7uVmPJM8EkM9H3J5R2DSv8L12m2zhMIWa4do5iJYYLjE7mnO6W0+AuFMxJA5Fm34nLLLJFMTJTWHsN5Doogr2FGqEkp3N68dLGPuWSLfHVy2RopC79G8bXOV9gNntuH2Z2Q64j0nLkIisV8H/rtg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=HISceGojOQqxM4uZcbrWfPdw6agmRtOkrIJq1Y7+rW0=;
+ b=goymWB8XGb0j+WqW+2zHSFM58vLAItHSlfhnG3XVrWykr5UywrF5BRZEpEj1tvxNPmaAsvaUAQqFbSFqR4x3MEjXEAnFM1BWwuJwydKB/ytal07z24uuK8TY6Ij5bgDUAWAMZH51C3R9CJDylLZZ0U0MPgZtg6okCE511wJjBWI=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by CY5PR12MB6204.namprd12.prod.outlook.com (2603:10b6:930:23::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 12:16:23 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0662.007; Wed, 2 Dec 2026
+ 12:16:22 +0000
+Message-ID: <5a9a6d8f-291d-406f-9f9a-350f375ea47a@amd.com>
+Date: Wed, 2 Dec 2026 13:16:17 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/2] drm/sched: Eliminate NOP dependencies at insertion
+ time
+To: Boris Brezillon <boris.brezillon@collabora.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>
+Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>,
+ Chris Diamand <chris.diamand@arm.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ Xianzhong Li <xianzhong.li@nxp.com>
+References: <20261202-panhtor-dep-skip-v3-0-81c141ee0461@collabora.com>
+ <20261202-panhtor-dep-skip-v3-2-81c141ee0461@collabora.com>
+ <0efbca00-a2d6-4602-9e97-ee3d1573cb73@ursulin.net>
+ <20261202124002.6b38bd91@fedora1.home>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261202124002.6b38bd91@fedora1.home>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR4P281CA0125.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:b9::13) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -60,127 +110,146 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkC21vwTCRBrN3l3Ag--.3490S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxGw1xZrW8tFW7WFyrGw15Jwb_yoWrZF15pa
-	y3XFWay3y7JFyxCw4xtw4jgFn8Za95JrW5Wry3uw10vry5Cr4v9rn0qa48ArWjqas2kF15
-	tFy2qFsrGrW5ZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r
-	15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6ryUMxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
-	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8SdgPUUUUU==
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUPCWsO4trEtAABsu
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|CY5PR12MB6204:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9c6ce3e8-8efa-4c03-94ce-08df506e142f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|22082099003|18002099003|10067099003|56012099006|261028144727099003|261021123027099003|261102123227099003|261021121427099003|261022075727099003|261022105027099003|261026121527099003|261026140227099003|261009221227099003|261009223027099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	RPFdM1mDeIQa0JlrC5L0141uBcqS6DIY30BLGNaaIZutQCVshnsog2zRS1ObuQzketqvH9hWIVN/KrDrDWsQeN5RJAqFkEcmCPblGA8/kmmFg00cT4GrM8rW1kjX1vmnrSuJvXLh4PMZUXC15LNz2HxeoVZtw4P/GB5yKHpul6d1PMHwFP3F7HkTnIrbUhcv1eB5jOEnMYfK4Sd0RL4+wz466FprVrix1liqzUiPuQRxgTTMODqnN/zXUAsBMZ24IxwI0X3JYF20sfAAntT/Xk0S3k2IR0prC39ncwG0IPrpJOgnlAzpX1ZMNOVAwXde3R698flpZn/QuK+CymLcSqKXPv8/Zg3qEpgOgjrOulQX/mJy55xXYcEYgygAoKxc2wcXotVQqQYC31ENEyzbS3UtmcveVjfmWhgYi7t8MkgQY7+RV8o2MYCv1b2tzPre5W4zb+HOLOpNGKJk4OzJT9GUmYxiEVCYzCYKPqu3c9ar2ToFPyDMSc9jVfKW0beIMdb0UPHHbm33G/VASazkcU2JBSF5pfxWuPvT3b1C7Tevh9ZKJWsZR2tnBmSenK0SgyELE1iCNuq3UWSWkeXjetvULKZai6f7pKY92+ccchavogpyrljZiEPvcvzz4fvsujbI9IvSbxsLgLmk4qBT2eHGVIb6bl9hHbOkI+tt9QM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261021123027099003)(261102123227099003)(261021121427099003)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261009221227099003)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ZDlhRGdxQlVPa1FYM1BVSDhiaDlLbFFnUFZ6d2N0cHlqanBGMDZ5WG5ZNGZV?=
+ =?utf-8?B?V2JRSmFPMTRXbW5mdmJTcDc5RTBVWkJmWWNRWGxycVk5dUNuVXB0R0F4eGhp?=
+ =?utf-8?B?ejZ5NVNjU0V6QVczOGlleWtMbGRMUkV1MDlKWEdQb3BOTkxNQ3BrUGNUbzZq?=
+ =?utf-8?B?RW82ZjFGSjdMN3YyKzVZSFBFalo2dUdHTXBwb1JIbTNzT3A5YUZsNDRCNlJD?=
+ =?utf-8?B?WHh0RmlVSytFYXF1UldteXhGT1BRNGZKREdKSForTXpwZk83Z3ZsOEJLWERw?=
+ =?utf-8?B?Zm5PMW82WDllc1ZZVGxRZk1EZGdrdTY1ZkJKdm52aG5CUWVYNHBiakMyS1py?=
+ =?utf-8?B?eGlmUk9xVDZlVkVYK2U3NUVUU0I0cWJGenNzcUQvbXZVOUtyUlRFVWZJN0F1?=
+ =?utf-8?B?dEw5SWRvTWVIVUhxNHZMSlp3TXY1eTg5SzVydnowdkN1cExKbkU1NFhnUmlU?=
+ =?utf-8?B?dWV5bysrKy9RcVo4aG1LL084ckFyOXlTaXV5Ni8vQWlrd2VRMXBuOEZyS2pi?=
+ =?utf-8?B?bGdKR0k3U1BPR3NaemtxWUUwU2ZiOUkrSFM5cVdBQWw0Q2JvWVlybTVVSElh?=
+ =?utf-8?B?NG1uR2llSEdQR3QvODl4cjhiaXZLZFF5ZHgxRWFQemJDRnQ3TVNiWDkyejV0?=
+ =?utf-8?B?Qk4vV2RHVUxkVmRQaWYxaTBqaURtNFFnWTIwdHFnTlI3VndKQ1lCWlNPN0xN?=
+ =?utf-8?B?MTk3U0o2cXBNUURKeklaM1VBSW9jNmlLMlRvOHdVZER6ZWFycHJNZTJqdTRx?=
+ =?utf-8?B?S25HdzRkREZMUmc3SWN4M0NvaGFEMXQ1WDJWdENJTDQ3ZUo0VjltelQxa0pX?=
+ =?utf-8?B?R0VwZVRSS3oySjQ5a2tkaGpDaGxVWHV1N3pWNVM0RldqYldkRmtxbUY5SC8x?=
+ =?utf-8?B?TjdPY2dFcjl0a0tKd3RZeUp5VGg3VHVTNU8vcnBNUTVjOUtWSDVtNkxNWEhD?=
+ =?utf-8?B?bGVpUmdPWDM2ZjE1Z2xwMzFlMWhRQUtHbWlHZi94d1QyNjJqRXQ3d2JnOCtk?=
+ =?utf-8?B?Ynl5ZFdXQWJ6aERCTmF4VlRyNkVHeFd6Nm1WTmM4S01DczllS1F6cUV1a1RK?=
+ =?utf-8?B?dXRLZldRT0Mrd0R3aGVrOXNaKzVJRGIxTFhrNWlXRm8waVZzWFU1bWE1aFRv?=
+ =?utf-8?B?dDJtaC95Ui8rWGF3dXZ5cktwbml2QVJOeWdzN0xtdFA1TU9CZDR1TkxDaGpp?=
+ =?utf-8?B?UExkamZ5WW9CZjZoMEdyNm9nb2k0YXdJcWoyMkVQVFFCVm9RbkdVbnAwR3JD?=
+ =?utf-8?B?cnhKeVNBVm1qbktZc01lMlltamE5K2c2YWFMS1hxd0VEVGhnK1UrYWE1QkFX?=
+ =?utf-8?B?V1owb0JCeUxQc3pvSEtxd0F3eEtYMU8vRGhJL0QwcnpIbDZUWnhscHNYY1pO?=
+ =?utf-8?B?eVpib05EU0pxb1Fvd3VIaE5zV3hyN0pOU1FSZjUvQ3p1bVNIUHdnS1JBbU15?=
+ =?utf-8?B?UzRXaXdiSTZRM1c5VWprSGlxMjRQczVXbXY3OGdqVFZvLzdXbXBsdjFDa0VU?=
+ =?utf-8?B?SlBkQTlvRGVZWTd6dVdqZllQR2Qxdnd4Y2NsTUJ2U2d4R0JiS0paQ0JvZHA2?=
+ =?utf-8?B?aEhFL0R1T0NUaUQ0cUM2aFFxU3djanV2SmFVZkdkcUdNdDB5UlpLYkwzQU5q?=
+ =?utf-8?B?b1h3NHFvS2E1UEhuWjg1T0h2Z3hESFZhRENaNmpucTNBdnFLWUw4aXFhZGlX?=
+ =?utf-8?B?WDJyWWhkWGtTMGorTnEwNWJ4TXVRdmlYUEhLM3JEVVQwcktoMXcrOVRuY3Rq?=
+ =?utf-8?B?T043MmU5SGF3TkRzd0N5T25qdE01ZXlWM1lvVFBER0ZjWk44blg1YmEweWtV?=
+ =?utf-8?B?ZEdzZGJRdHZ4NENRbitoTlYvRlpOb3JTUnZZdkVyZEx1bEZsM3IzYnRod2tM?=
+ =?utf-8?B?NmN6c3R4UnMvVXgzR2tmb2p4ODRoalI5SFZrekhtYnl1OTJZM210eC83ZDJP?=
+ =?utf-8?B?QjQ5TGZSM0xEMDVtTG9kckl0SnFZcWFpakRrMXpwWFRia0l3SmVieTRTTDBq?=
+ =?utf-8?B?ZTZuRTVpRTRzWjY5bHlQNTVTdE5NSUNNNXpCcVhtSnZGaWRnQ1lLeURFT1J5?=
+ =?utf-8?B?ZUxEenVDSGdhOE0yN2REZVdIckZ2TnlWdFVlNXhkSDVmOGhPU3dmd09SUCtO?=
+ =?utf-8?B?Ty9jWTdXSW4zM21LUmtUZkVCYVRiREo3b29IcHA5eWRnNUNWZDg2QnhwSkFG?=
+ =?utf-8?B?UDRtZXB6N2w0VEpraG1CT1VXMGRUZlJ4T3FoMzhDNXROejVjeVRyRlVqTDFk?=
+ =?utf-8?B?QjhLOENLNDZqRStzYWw5dDhlRzFxVjhjY2FBbXhJMzNxTXQ2TkpJaDI4cUIw?=
+ =?utf-8?Q?nkfhlLcNVOI9fH2XiQ?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9c6ce3e8-8efa-4c03-94ce-08df506e142f
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 12:16:22.7571
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: usPZYlBqB37xyO40SLL6VEMguBRYX42BXr/R1kF1yC3xRn2iDVRWHY1vHRqRmCps
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6204
 
-The driver advertises V4L2_STD_ALL, but its format and frame-interval
-handlers only support STD_NTSC, STD_PAL and STD_SECAM. For example,
-VIDIOC_S_STD with V4L2_STD_PAL_N succeeds and stores STD_INVALID because
-the conversion helper has no matching entry. A subsequent VIDIOC_G_FMT
-then reaches the WARN in tw5864_fmt_vid_cap(). The extended standards
-recognized by the conversion helper also lack complete capture support.
+On 12/2/26 12:40, Boris Brezillon wrote:
+> On Wed, 2 Dec 2026 09:11:02 +0000
+> Tvrtko Ursulin <tursulin@ursulin.net> wrote:
+> 
+>> On 02/12/2026 09:00, Boris Brezillon wrote:
+>>> All dependencies get added through drm_sched_job_add_dependency() or
+>>> variants that call drm_sched_job_add_dependency() internally. At this
+>>> point, the job is already attached an entity, and we can do the
+>>> same-entity check there, so we don't insert the fence in the XArray in
+>>> the first place.
+>>>
+>>> Note that we keep the elimination logic in
+>>> drm_sched_entity_add_dependency_cb() too, because dependencies returned
+>>> by ::prepare_job() could also potentially be coming from the same
+>>> entity.
+>>>
+>>> Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+>>> ---
+>>>   drivers/gpu/drm/scheduler/sched_entity.c |  8 +-------
+>>>   drivers/gpu/drm/scheduler/sched_main.c   |  5 +++++
+>>>   include/drm/gpu_scheduler.h              | 20 ++++++++++++++++++++
+>>>   3 files changed, 26 insertions(+), 7 deletions(-)
+>>>
+>>> diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
+>>> index 03e68b4102d5..39419b3ac552 100644
+>>> --- a/drivers/gpu/drm/scheduler/sched_entity.c
+>>> +++ b/drivers/gpu/drm/scheduler/sched_entity.c
+>>> @@ -473,13 +473,7 @@ static bool drm_sched_entity_add_dependency_cb(struct drm_sched_entity *entity,
+>>>   	struct dma_fence *fence = entity->dependency;
+>>>   	struct drm_sched_fence *s_fence;
+>>>   
+>>> -	if (fence->context == entity->fence_context ||
+>>> -	    fence->context == entity->fence_context + 1) {
+>>> -		/*
+>>> -		 * Fence is a scheduled/finished fence from a job
+>>> -		 * which belongs to the same entity, we can ignore
+>>> -		 * fences from ourself
+>>> -		 */
+>>> +	if (drm_sched_entity_can_skip_dependency(entity, fence)) {
+>>>   		dma_fence_put(entity->dependency);
+>>>   		return false;
+>>>   	}
+>>> diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
+>>> index 85a49e219837..5f123a5e39ff 100644
+>>> --- a/drivers/gpu/drm/scheduler/sched_main.c
+>>> +++ b/drivers/gpu/drm/scheduler/sched_main.c
+>>> @@ -678,6 +678,11 @@ int drm_sched_job_add_dependency(struct drm_sched_job *job,
+>>>   	if (!fence)
+>>>   		return 0;
+>>>   
+>>> +	if (drm_sched_entity_can_skip_dependency(job->entity, fence)) {
+>>> +		dma_fence_put(fence);
+>>> +		return 0;  
+>>
+>> I thought we could be braver and unwrap, snipping at the root much more 
+>> than just the plain fences. As written it is not super exciting, but I 
+>> am also not saying the two have to come together. It can be considered 
+>> as a follow up.
 
-Advertise only the three standard bits that currently map to fully
-handled capture modes. Validate the selected mode before changing the
-input or programming the decoder, and return -EINVAL for unsupported
-modes. Save the corresponding single V4L2 standard so G_STD reports the
-mode actually selected from a mask.
+IIRC I tried that once and it caused problems.
 
-Initialize the default standard before publishing the video node, so
-early ioctls cannot observe or overwrite partially initialized state.
+The background was that you have cases where you need to have a CPU round trip between submissions to the same engine because the run_job() callback needed the information from the previous submission to correctly stitch together the current one.
 
-This completes input validation for the capture path; the older
-frameinterval_get() warning changes did not prevent S_STD from accepting
-an unsupported mode. Previously accepted but unimplemented modes are now
-rejected at S_STD rather than failing later during capture queries.
+I then later cleaned that up by introducing the DRM_SCHED_FENCE_DONT_PIPELINE flag, so it should work now but please keep in mind that this might cause regressions.
 
-Link: https://lore.kernel.org/all/20170227203252.3295528-1-arnd@arndb.de/
-Fixes: 34d1324edd31 ("[media] pci: Add tw5864 driver")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
----
- drivers/media/pci/tw5864/tw5864-video.c | 31 +++++++++++++++++--------
- drivers/media/pci/tw5864/tw5864.h       |  2 +-
- 2 files changed, 22 insertions(+), 11 deletions(-)
+Regards,
+Christian.
 
-diff --git a/drivers/media/pci/tw5864/tw5864-video.c b/drivers/media/pci/tw5864/tw5864-video.c
-index 0a08708e52b08283074db66611969312762182a8..1c7a81bbf60eb10efe109c4fbede723603a144f0 100644
---- a/drivers/media/pci/tw5864/tw5864-video.c
-+++ b/drivers/media/pci/tw5864/tw5864-video.c
-@@ -633,9 +633,20 @@ static int tw5864_s_std(struct file *file, void *priv, v4l2_std_id std)
- 	struct tw5864_input *input = video_drvdata(file);
- 	struct tw5864_dev *dev = input->root;
- 
--	input->v4l2_std = std;
--	input->std = tw5864_from_v4l2_std(std);
--	tw_indir_writeb(TW5864_INDIR_VIN_E(input->nr), input->std);
-+	enum tw5864_vid_std tw_std = tw5864_from_v4l2_std(std);
-+
-+	switch (tw_std) {
-+	case STD_NTSC:
-+	case STD_PAL:
-+	case STD_SECAM:
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	input->std = tw_std;
-+	input->v4l2_std = tw5864_get_v4l2_std(tw_std);
-+	tw_indir_writeb(TW5864_INDIR_VIN_E(input->nr), tw_std);
- 	return 0;
- }
- 
-@@ -1159,13 +1170,6 @@ static int tw5864_video_input_init(struct tw5864_input *input, int video_nr)
- 	input->gop = GOP_SIZE;
- 	input->frame_interval = 1;
- 
--	ret = video_register_device(&input->vdev, VFL_TYPE_VIDEO, video_nr);
--	if (ret)
--		goto free_v4l2_hdl;
--
--	dev_info(&input->root->pci->dev, "Registered video device %s\n",
--		 video_device_node_name(&input->vdev));
--
- 	/*
- 	 * Set default video standard. Doesn't matter which, the detected value
- 	 * will be found out by VIDIOC_QUERYSTD handler.
-@@ -1177,6 +1181,13 @@ static int tw5864_video_input_init(struct tw5864_input *input, int video_nr)
- 	/* to initiate auto format recognition */
- 	tw_indir_writeb(TW5864_INDIR_VIN_F(video_nr), 0xff);
- 
-+	ret = video_register_device(&input->vdev, VFL_TYPE_VIDEO, video_nr);
-+	if (ret)
-+		goto free_v4l2_hdl;
-+
-+	dev_info(&input->root->pci->dev, "Registered video device %s\n",
-+		 video_device_node_name(&input->vdev));
-+
- 	return 0;
- 
- free_v4l2_hdl:
-diff --git a/drivers/media/pci/tw5864/tw5864.h b/drivers/media/pci/tw5864/tw5864.h
-index 2da5f4215fd90affb571c7de3feaae7959eff8d7..e9e65c0ba02143406b1ff5aa0c545855cdc83a26 100644
---- a/drivers/media/pci/tw5864/tw5864.h
-+++ b/drivers/media/pci/tw5864/tw5864.h
-@@ -24,7 +24,7 @@
- 
- #define PCI_DEVICE_ID_TECHWELL_5864 0x5864
- 
--#define TW5864_NORMS V4L2_STD_ALL
-+#define TW5864_NORMS (V4L2_STD_NTSC_M | V4L2_STD_PAL_B | V4L2_STD_SECAM_B)
- 
- /* ----------------------------------------------------------- */
- /* card configuration   */
+> 
+> Just sent a new version introducing a
+> drm_sched_job_add_dependency_unwrapped() helper so drivers don't have
+> to do that manually. Sorry for the fast iteration rate BTW, but I
+> oscillate between mesa and kernel a lot these days, and every time I
+> leave something unfinished on the kernel side it tends to rot and
+> eventually fall through cracks, so I thought this time I'd try to push
+> this through as fast as possible, especially since there seems to be no
+> controversy on the proposed changes. Please let me know if you want me
+> to slow things down a bit.
 
