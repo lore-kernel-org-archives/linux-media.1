@@ -1,69 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224012;
-	b=kyBpSbgaUzkyMV1+36AvrghaXjsIHY79ifa3Bl2TG99Z8hbOSyCYXBIq9FK8fGXT1J6T
-	 ExgMXz5E1ZZrkaJHBl3hqM1aZRGAKPQY3qkP35fL4BB4bfzuAuIjuHWnhJEI+TXBFPxvh
-	 +Cn0zZA/yVRz4KYFgugQk6XN+uCWJCuFXhMPEkdZzH0sSgnIOPUNuEVyFcUg4RrbtK6cw
-	 84is8oFT7Rn3Vwv93GC6w/G1gvrEzY4dXY5XD/yuG43BigOrvr9vdRzYLSq4KxzsM2CRa
-	 NAkctJcCxo33e+9ht3vR9tdql/77wq1CsJrSOlK1IAARh68g3HIzPxJsEPXLQieIgDw==
+	t=1796224216;
+	b=uE1/o+v+t5WgSyLlAX+EAorfDTmQJfi8XJtcU5g6Fx4vOVIc2QhgVJqXF2E1OWBqEOLu
+	 +dGgqJrlc75fYECilPtDrVDHm+41Zi09s4N4xjDSrg8DVLvQQtWKrThpdCqa0dmKFcYTE
+	 RbJxhVopEa1Nn1RE1WhTcjYD/4y6wDCDNGhS5AIBEmZSuz/d0zrDGhQtCEbUXA+Cz+poh
+	 MJfh+5LC72GskpLood3PVfau/ccY+awAVgidiYJu2yLBu9Petvl0KXkhtI0H3oXb4r1Gc
+	 bHFQNZ2/N+10DEYZb1v0Wh6LO305LvojBCEcjW8PinsztrIDZu6dfjhFh/k0DR/eqiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224012;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=r3hd9mzSOW30nQaSEc1veQx9FnWAmg6LJviwhdSzUEM=;
-	b=z+MF2nR1sfqI6yX9pWR6l3Cv+TQpTuM6qqYd67UAkRPuUNgqec3CJdD4nA5OpoUnLFhc
-	 4iu+9EnPmYvSYh3AESzDJJp6M+gJMpfNIwm7pPV9QcPVUmfBkwlmIyQm2j50myF6BvA1k
-	 6eiblsE7x1672msfdl5zRuVXj9Ccs5uZpVxhhWQ6lDQ3UDnGRQQZmIJnEhmlDIqo50CZC
-	 MNQ5nsly6WqXaq0blAJ/qlwYNFDzQwQzLNUJHB1vkbkBj5ZTKct8MxHnPWRlklGVaHCwk
-	 6A08J0qTPzLyU93oYzi6uqIv/BGd6UnDRntIJnuFpzYdiZejqnm7rywEojJLPmTXP/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224216;
+	h=DMARC-Filter:Received:DKIM-Signature:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:In-Reply-To:References:Subject:From:Cc:To:
+	 Date:Message-ID:User-Agent;
+	bh=Rlq8yHWkxPRMM3NBcadwnWxlcf5FtB7xf3RNWVggrvU=;
+	b=fOBPtWbcDOUX70RzAhFsiVgmYs/3NEXFgolQdhkxtU65r9Z8jvWvUvRtxqKJChtXHwwT
+	 2sdH0coFxvbCBcl/H2fYTyGPESoE9e/uN37awla+FVMSN20RYww3/4T943ziWQvQjFgRQ
+	 WmKdyxXRxvzj8NOgjh5s+jKvO05/v/2qfeMBRlwydg0xO4UV0zd9GfJaRWNvKMujxkp2G
+	 a6iLjDj1nx7wWoovBrW6CIa2DyMfZ7xWw3BwZTMGPOfBmPd1AXKMKpR+zg+ba/gJoSy6U
+	 fVk3/TM9LRN2UoliY8eVvdLR7DAiEMx2AmrDq34qlCoVsP+ZlKvjfihB9B8YxD39S2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XQCNe7QH;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=T1CSpBVz;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0167606A329
-	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 15:06:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0167606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0758C606A322
+	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 15:10:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0758C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XQCNe7QH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796224012; x=1827760012;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=r3hd9mzSOW30nQaSEc1veQx9FnWAmg6LJviwhdSzUEM=;
-  b=XQCNe7QHnyLeLcqJsTqannpSdQPFMmJzD6GHEIwfiakJjw4HrCINqUpR
-   AkrcIlsq8bQ7npAwaP30a8Di1cwnG/7UinBbZsVXSCkG9Q9ZzGWOpgEuK
-   yzw5sm16oaKDcs43PCmzRdy8dkhLoQT5dhLQ9aMjyka17iWsriv9mkCyb
-   ri28yESGaizjCSF/vmwFm0THD2DJkCPbd3yFzJYof8UP8aUDXOxSv2xRw
-   wSTaEyUXbTKURcDjjZvvhaSuxl/pKZEOECvug9LpXbS5f91UktrV6Ha8U
-   DG0SrU+ymKJ4mjxzCHTmFOmYOQzIoVcUo+NtpTHiaWEmaiiIWTRf1eocB
-   w==;
-X-CSE-ConnectionGUID: 3eIvqzU4Qt6jatdgwT/ICQ==
-X-CSE-MsgGUID: tvKJIoTqTv+IB+N8r89UqA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5257156"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5257156"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:06:51 -0800
-X-CSE-ConnectionGUID: kEdWp1CAQTiOhwaqvrQCCQ==
-X-CSE-MsgGUID: VL7W0YKGQ5Olsdwi0eH2eA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="15302745"
-Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.33]) ([10.125.108.33])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:06:46 -0800
-Message-ID: <dc5bc322-0967-47d2-b279-464abd706e22@intel.com>
-Date: Wed, 2 Dec 2026 07:06:44 -0800
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=T1CSpBVz
+Received: from monstersaurus.ideasonboard.com (cpc89244-aztw30-2-0-cust6594.18-1.cable.virginm.net [86.31.185.195])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 0FA8033D;
+	Wed,  2 Dec 2026 16:07:35 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796224055;
+	bh=q42+gEPTZfrN9l4ZZzS6lIG6cOD54hh9DAPi5XZa+9w=;
+	h=In-Reply-To:References:Subject:From:Cc:To:Date:From;
+	b=T1CSpBVz1Qx9KvRsBlIKpEBV9hxzlr4lvUjFM4ur4/l+zRZdgGkf0FHflI3e074pN
+	 i9t6yIF4ofCEDiWgEHNa3M3/l2uOnA8c7fbnoOLUNlatPagzx+jz9JUIpaBITmFanX
+	 FmMgOIU6aiWRTmwwsy7CX53JNfVu5R9aLo2SFOS8=
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -73,99 +53,135 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v11 00/23] coco: guest: Add a shared-granule allocator for
- host-shared memory
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
- linux-coco@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Catalin Marinas <catalin.marinas@arm.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
- Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
- patches@lists.linux.dev
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <CAC+H8Q7S6D9zwUpNbOo+2H+PpxmcVe7gXTCnEHhdesBEARgKLQ@mail.gmail.com>
+References: <20261202-imx415-dgain-v1-1-f9602627cbc8@petrkr.net> <dab2d7c0-7f8c-4ef2-bbcb-6af7e961208c@collabora.com> <CAC+H8Q7S6D9zwUpNbOo+2H+PpxmcVe7gXTCnEHhdesBEARgKLQ@mail.gmail.com>
+Subject: Re: [PATCH RFC] media: i2c: imx415: Add V4L2_CID_DIGITAL_GAIN
+From: Kieran Bingham <kieran.bingham@ideasonboard.com>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, Gerald Loacker <Gerald.Loacker@wolfvision.net>, libcamera devel <libcamera-devel@lists.libcamera.org>
+To: Michael Riesch <michael.riesch@collabora.com>, Petr Kracik <petrkr@petrkr.net>
+Date: Wed, 02 Dec 2026 15:10:11 +0000
+Message-ID: <179622421102.265547.1211070921473397333@ping.linuxembedded.co.uk>
+User-Agent: alot/0.9.1
 
-On 12/2/26 01:54, Aneesh Kumar K.V (Arm) wrote:
-> This series tightens the alignment requirements for buffers that are shared
-> between confidential-computing guests and the host, and adds a common
-> allocator for host-shared memory.
+Quoting Petr Kracik (2026-12-02 13:36:02)
+> Hi Michael.
+>=20
+> sorry,, google on "reply" defaults only you not "reply all"...
+>=20
+> st 2. 12. 2026 v 13:48 odes=3DC3=3DADlatel Michael Riesch
+> <michael.riesch@collabora.com> napsal:
+> >
+> > Hi Petr,
+> >
+> > Thanks for your patch.
+> >
+> > On 12/2/26 02:43, Petr Krac=3DC3=3DADk via B4 Relay wrote:
+> > > From: Petr Krac=3DC3=3DADk <petrkr@petrkr.net>
+> > >
+> > > The sensor has a single gain register, GAIN_PCG_0 (0x3090), 0 to 240 =
+in
+> > > 0.3 dB steps. According to the datasheet, 0 to 30 dB is analogue gain
+> > > and 30.3 to 72 dB is 30 dB analogue plus digital gain; there is no
+> > > separate digital gain register. The driver only exposes
+> > > V4L2_CID_ANALOGUE_GAIN (0..100, 0-30 dB), so the range above 30 dB
+> > > cannot be used.
+> >
+> > May I ask what you are using in user space that controls the sensor?
+> >
+> > IIRC we restricted ourselves to the analogue gain because the ISP offers
+> > some digital gain too.
+> >
+> > Cc: Gerald who may recall the details with more confidence.
+>=20
+>=20
+> SigmaStar SSC338Q cam board with its own vendor driver, which I am
+> trying to replace by mainline drivers, and it uses this digital part
+> of gain in order to control AE and AWB (currently on dark scene it
+> sets up gain around 42dB by setting gain register)
+>=20
+> Whether an ISP can apply digital gain or not, the sensor has it. So it
+> more reflects actual HW. I think there it is on user-space whenever
+> they will use the digital gain part or own path. But now drivers are
+> forced to use the ISP part only (if it exists).
+>=20
+> > > Add V4L2_CID_DIGITAL_GAIN (0..140, 0-42 dB in 0.3 dB steps). As in the
+> > > hardware, it applies only on top of the full analogue gain: it is
+> > > inactive while ANALOGUE_GAIN is below its maximum, and the register is
+> > > programmed with 100 + digital gain only at full analogue gain. Both
+> > > controls form a cluster, so the register is written once. The default
+> > > of 0 keeps the behaviour for existing users.
+> > >
+> > > Assisted-by: Claude:claude-opus-5-5
+> > > Signed-off-by: Petr Krac=3DC3=3DADk <petrkr@petrkr.net>
+> > > ---
+> > > RFC: which way of exposing the digital range is preferred?
+> > >
+> > > Motivation: 30 dB of analogue gain is not enough in low light; at the
+> > > maximum exposure the image stays dark. The full 72 dB range fixes tha=
+t.
+> > >
+> > > Same register layout elsewhere: imx290, imx335 and imx678 limit gain
+> > > to the analogue range (79d6b42e139b), imx334 exposes 0..240 as
+> > > ANALOGUE_GAIN.
+> > >
+> > > Options:
+> > > 1) DIGITAL_GAIN applies only at full analogue gain, inactive below
+> > >    (this patch).
+> >
+> > Makes sense to me, especially because this provides some backwards
+> > compatibility.
+>=20
+> Yes, for actual user-space nothing changes...  Who wants to use only
+> analog gain, still have only 0..30dB available and rest can do other
+> way.. Who wants to use digital gain, this adds the ability to do so.
 
-Thanks for splitting things out. So, serious question here: Have you,
-Aneesh, the human, gone and looked through this series?
+This sounds the best to me. It's clear what digital gain will be
+available and applied, and that it can only be applied after the
+analogue gain is at max.
 
-Because, I suspect that you want me, Dave, the human to go through
-these.
+That's something we can manage in libcamera at least.
 
-There's already quite an asymmetry between submitter bandwidth and
-reviewer bandwidth. If you're not looking at these, in detail, before
-they go out the door but you expect me to do so, I'm not sure wor that
-could possible work.
+
+> > > 2) DIGITAL_GAIN > 0 forces full analogue gain.
+
+I don't think I'd make setting digital gain change analogue gain. You'd
+get unexpected jumps beyond what you asked for.
+
+> > > 3) Values are added: again 5 + dgain 5 =3D3D 10, still analogue only.
+> > > 4) 0..240 as ANALOGUE_GAIN, as imx334 does.
+
+That sounds like there's a bug in imx334 which should be corrected...
+
+I don't think analogue gain and digital gain should be mixed into a
+single control.
+
+They have different properties, and at least some userspace should be
+able to know what they are setting and getting.
+
+> > If this was a new driver, and if we absolutely need the digital gain,
+> > then I guess this would be my preferred way. This is because it's a
+> > single register in terms of HW and a single value that some algorithm
+> > calculates in terms of user space SW.
+>=20
+> This option 4 is actually now littlebit,, how to write in english...
+> imx334 has the same approach as imx415.. but the driver already
+> "fakes" digital gain as part of analogue one. Would be nice to have
+> both the same, but I do not want to break user-spaces, which already
+> use the imx334 driver as-is.
+
+I'm afraid I think imx334 has a bug in it in that case.
+
+I would expect any userspace to read the analogue gain limits at
+runtime, so correcting this shouldn't break things. Only 'correct'
+things.
+
+>=20
+> >
+> > But let's ask the libcamera folks, shall we?
+>=20
+> Sure, let's have some more opinions.
+>=20
+
+--
+Kieran
