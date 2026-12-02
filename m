@@ -1,60 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230051;
-	b=RoXtZa5gkTcRYOYlT7UWsfXPRcei0nHTO70QcTdFKNCzJFrfbQJeP9BKxHGtHO8aIuhR
-	 fDupyuAl2izEBNtCT6siM/xQKcjDxjI3u+IVkrdBUHjSs9FzFDjc94zPNy3k2bsFqNKnw
-	 yuk3eSscoZRZ+Gbps9pJAfpHiqacV9ZC1NqQnU+CKSJL/gwZjRYOgrmy6drBNDBN+0GwD
-	 aZuOpWNc2BWl2kSGR/vuV2D7ONwO7obwU7w000PCCvpNi0gAJOOgvDacC3lJdHONR697+
-	 IBb38aCQPsLsO+VoSZTzE/6waFSOkbuS0iZfxDRngMg8DNPi6UIz++uZ4ZWwOlFCNHw==
+	t=1796230333;
+	b=v8st+aPtTEOQA7zuNg5VkrZWobwJnJHW6pxBM5vscNBniz+VrTvONVx+BsITCKGkDwFT
+	 a4GajNRuWLe7ZrZvqgEbAZvLQ3CELdB+s5/103ZDJy227EjcfRpPhpzH3xVNtnzhpPQOh
+	 k2wMT8VwIM9jp1bkidfDwtx8eJNu+8fbTPWMXre9LXlUJLT04+cNYOwVcdt+uZ0qSyttr
+	 vkkZcZYE9IqMQYg4wMJf5GnNYIjaperU7dhTSlHvm9yi+sC2eQ44uSXUF1m5iaW/jxqEI
+	 4XjTHpa7EaaZrQMOTLUcZKbydARF4dCr1SMvFnOOugmRIecRQB4jbVCFfQZH7vc3vQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230051;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=mpNi9/BzhBtnbzcKW5E8sWEKjgG7pz00JhmuaYMJBnY=;
-	b=xjnvBILtI9jHckJRFZRj7hedD9CRc11j05gqBZapmv+0BCUDa0E6Pg8/5ap8dIcoL1vj
-	 6P3G1Hv5jLbVsgI+q9+tJyXkhp4AuJs/9XrL8dyzWWFSVwVqYWQi1vUWXRivaBmWVfo+5
-	 3da4L6NLYHbeaXEry2hz1N3LndEcVB+CxNpDQPLVc0ycSdLLsGFEpW28oaKIlOj2T1vXF
-	 D5W7fUT0DkuoTuYKPTEccJdl33SZmuEPN4kD8KCkS3iT/U+NXmC59YPWPkC8ZhkCBcSk0
-	 o1G+jiZSMZlmgVUaeXz39FlOuodCiep3+JtPIlSjDZ12rhAnzd5EUeoKNsB8OamvAmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230333;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=d6xR999wWAQLGDaBDs+4nqRrbeje489eJKxNumTh30Y=;
+	b=uckkRi4z3PnQ4MnTeDxkqwxaL5mwIQ0TQhrpwyOXTzXorYUboAUpqsfsyv3dIVizSld/
+	 txAw5bVRdrdhHSE57GtqgZma94OCIXPer+2fFrzgHnl1haR2hWUJ0PXuMJr1clRg6ojny
+	 fEMoK6lFAaoDkSl5LdVf2LMNNyQn/9A+bZ5+xlC7afPGMYd42KHXUohDH0Q9DgqYZqGGk
+	 a2BGFACqWXtGmje2/gP7bEe4S4JtZ9cOFEpFO/V4KUky4lKQiKrQ06fQrl74GVFhWgS9y
+	 J2j8ubOG8/y03LNVJhO9FBSQa6ecDg0dFgksMnlwjMO6g+x34kRkb6LzM9gSMt8sO2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=uA62VcB7;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=ursulin.net;
+	spf=pass smtp.mailfrom=ursulin.net;
+	dkim=pass header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=wukHxEmE;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A233F606A68B
-	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 16:47:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A233F606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAEC4606A323
+	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 16:52:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAEC4606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ursulin.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ursulin.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=uA62VcB7
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261202164728euoutp01e4d37ac41c8c0dbc6031e411d3a9c572~tfbZx3eUd0156201562euoutp01a
-	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 16:47:28 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261202164728euoutp01e4d37ac41c8c0dbc6031e411d3a9c572~tfbZx3eUd0156201562euoutp01a
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796230048;
-	bh=mpNi9/BzhBtnbzcKW5E8sWEKjgG7pz00JhmuaYMJBnY=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=uA62VcB77PBHiKM2PDg45oq8idEi4SYAb+CQEbgQyGjAIX6YZPx4C+FFUF6FMVjLX
-	 3gF5x4cB6vDKjsz5ebKLNx4OGjViSRb478e9md7AQbpCXsdizHc4R8tzoO3TIyIF9/
-	 N0ZwOaF5hviMtKJgJNf2EbFn8Hg3pQ3XnNdkmu+Y=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202164728eucas1p215d92994d3fe9c45b973bad4581014e3~tfbZY8z2b3228332283eucas1p24;
-	Wed,  2 Dec 2026 16:47:28 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202164726eusmtip2b2f13d1a0d2fdf62c64029b672f82ffa~tfbXcN3ZC2308323083eusmtip2t;
-	Wed,  2 Dec 2026 16:47:26 +0000 (GMT)
-Message-ID: <26a76b1a-18df-4321-9b51-f09db3bd5624@samsung.com>
-Date: Wed, 2 Dec 2026 17:47:25 +0100
+	dkim=pass (2048-bit key) header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=wukHxEmE
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso103919305e9.0
+        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 08:52:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ursulin.net; s=google; t=1796230331; x=1796835131; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=d6xR999wWAQLGDaBDs+4nqRrbeje489eJKxNumTh30Y=;
+        b=wukHxEmEY1HK0LMq0o0wZu2TKz2Hxw1t8tBDLl+/e4h+nNc654RwuRvapCXnpxy/aT
+         G9+qdvZPppzWwKeM3UyOCNZk7td11BwXjiNB2Eay4MCsTeMHgzL4nmm1UQZVsDevtl2I
+         Ok2XncY1KvX3Okmi4cC5gAqwnxHaOxBgbzdRcyRcCBNNC2AvZ+Ntsoe81JH/T6k/sXpO
+         eO0LblTsJG94mpMtbum/TXQ3aEzxru7qH6B03XRSDOVz5R2fNzVM0Potc93Mks5vKFCy
+         pnRgZrdKcNyLfDJgJ09vpCNU2VTEKG3NJJxcBvPazqIYuiVWl7CAneb6dtldwJUoy5Z0
+         nb9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796230331; x=1796835131;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=d6xR999wWAQLGDaBDs+4nqRrbeje489eJKxNumTh30Y=;
+        b=CoelaMepIqWcdCXDRs8xsnWFOTAmG/v/ptyH17+XA5iZi4hGJ6CZCnLMB3NTOHXT52
+         l3zXClGt7nJDnwWYQcDhs1rHiPwd1YhxAaMY5zW+TpicF5/fjJ1bZcOl8F5C5hDDKKq3
+         66cxwmn6rEJLJuflgDfBn0byTPLfv1uDFFnDkKAAbB5ltikUAAiXkBwgV2PQv2iwaOWm
+         13StoLaqJRX9NN1ivKA0dU6PoUEO40WMZls5hG3rGcT1fWWnrYIV5vda35kIcDtdnRyt
+         HUVLuMBY9iiEmXJNFdkrqzvNtXqko8tSXIJdp5nnTcsLQn892uzpdMGrL6dTIIJKwBAn
+         akzA==
+X-Forwarded-Encrypted: i=1; AL+hErEOnGSDxcIeYykItDnc4VpKkmGRBWh7oHvpqAle27cv6SuZz5owU9PP+5wsl16pQ299CXKbJeB1DEAgRw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+XM4QQCxW3P+cclwKgANm/weu3NOrOnFHjckpy3Zb7NH0gWXHi
+	MFlV/UyRVXRRPna7HelP4Aa3nIA2krsSJNybwbtwGS/a3K9oJyG+K5F/lprZlqIuVNA=
+X-Gm-Gg: AZFdTZdACBmsJIvnXX6cGlwyXnAtWN4rn3BpH76NdKJQ99o4K2mE87xx1qwOz3q/3tc
+	cly4QOeIq53EFnT9vTrOf0dGDv+DVRsEHiZjOgaXrf6E1LguXQY69fPJcDmiWvjnpy04NSr0Nql
+	fpaaiOa8jDzIpwWAkvAae3XSSXVabEQ+cthVWB4pbpooQuco6oeGca3yKOBf8TlgVJmak4znN6c
+	172EF04ZNTmfbsBXpPcE1iGhhfnZnWtIMOi8Td5ARCqMX7/2yaslIzWEN3CT5XY3s9r9Fv+eD/E
+	vo4p4uWTS1Ua0/aCOc3/8bn3EBCmiuur3kH5O93SZs1ytcL7aVs/CMQA1RBs63HPr7jS+ovc7+f
+	gykgHIsUeaVQpTxUV7T/g+DCcqRtNw5NtDF4wcKjLM8nXh39B5ppQesu25M64X94vxzM2kIQvxB
+	IP0myTFgDgg/xmrFeBV6kqL45iCtE1Qj+mPur9lKDjuWkOrfWov3GK1i4H3BQI5OMXxla/RWV3C
+	iD+Dh6rPJTZ+eioHUeWEiIkvkfQgo+5WEhjyuG7qMuZPdjEnNE+BQM52zfl4oorZZfGqZzGPhyN
+	1NohGhBJYsq1aJotHP0eI0kT/f0of/JHpWWM4NaaFUms0w==
+X-Received: by 2002:a05:600c:a0d:b0:4a1:825a:56fd with SMTP id 5b1f17b1804b1-4bb88826c1fmr789387435e9.32.1796230330893;
+        Wed, 02 Dec 2026 08:52:10 -0800 (PST)
+Received: from [192.168.0.116] ([81.79.79.1])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853c9170sm1158101635e9.14.2026.12.02.08.52.10
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 08:52:10 -0800 (PST)
+Message-ID: <287283e4-261b-4ebb-92a5-14d5d2a2b443@ursulin.net>
+Date: Wed, 2 Dec 2026 16:52:10 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -64,96 +92,266 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH 1/4] media: venus: use dma_iova_size() to check the
- reserved IOVA size
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: Bryan O'Donoghue <bod@kernel.org>, Vikash Garodia
-	<vikash.garodia@oss.qualcomm.com>, iommu@lists.linux.dev,
-	linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	kvm@vger.kernel.org, linux-kernel@vger.kernel.org, Robin Murphy
-	<robin.murphy@arm.com>, Joerg Roedel <joro@8bytes.org>, Will Deacon
-	<will@kernel.org>, Leon Romanovsky <leon@kernel.org>, Sibi Sankar
-	<sibi.sankar@oss.qualcomm.com>, Honglei Huang <honghuan@amd.com>,
-	prakash.gupta@oss.qualcomm.com, Alex Williamson <alex@shazbot.org>, Dikshita
-	Agarwal <dikshita.agarwal@oss.qualcomm.com>, Abhinav Kumar
-	<abhinav.kumar@linux.dev>, Mauro Carvalho Chehab <mchehab@kernel.org>, Hans
-	Verkuil <hverkuil+cisco@kernel.org>, stable@vger.kernel.org
-Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <20261202153839.GD868208@nvidia.com>
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261202164728eucas1p215d92994d3fe9c45b973bad4581014e3
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202153849eucas1p1b7e0b36314bf67a03c66d92e1e6cc495
-X-EPHeader: CA
-X-CMS-RootMailID: 20261202153849eucas1p1b7e0b36314bf67a03c66d92e1e6cc495
-References: <20261127115849.2780625-2-m.szyprowski@samsung.com>
-	<nohVXMHveO5nQuD8sOn0QoENkIUC-GQzMCh8HTX6v2eezbtW6OM5gX5JwJ7_MSwfWj3bC4Zmfz1CrxTDKJeFGg==@protonmail.internalid>
-	<20261127142912.GK114472@nvidia.com>
-	<dcc8689e-41bc-4a18-87fc-2fa76e11eab1@kernel.org>
-	<20261127172626.GQ114472@nvidia.com>
-	<jk8KC4TbYLfUJ3WnOhkB8TdJYegz6BL9hXHNDJ-BDxox8Z7CgeESIHpc_5o0pQXOtc1k7LyPXk0xM2kNM9YcrA==@protonmail.internalid>
-	<0b76ccad-877d-41b9-a7a6-02266a7bfd56@oss.qualcomm.com>
-	<21a54a2a-9df8-49c7-a7a2-e0cadd075270@kernel.org>
-	<20261130195457.GW114472@nvidia.com>
-	<e656d896-e59f-4f49-a7a7-91e702d77e88@samsung.com>
-	<CGME20261202153849eucas1p1b7e0b36314bf67a03c66d92e1e6cc495@eucas1p1.samsung.com>
-	<20261202153839.GD868208@nvidia.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/3] drm/sched: Eliminate NOP dependencies at insertion
+ time
+To: Boris Brezillon <boris.brezillon@collabora.com>,
+ Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>,
+ Chris Diamand <chris.diamand@arm.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org, Xianzhong Li <xianzhong.li@nxp.com>
+References: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
+ <20261202-panhtor-dep-skip-v4-1-f84482d7a49c@collabora.com>
+Content-Language: en-GB
+From: Tvrtko Ursulin <tursulin@ursulin.net>
+In-Reply-To: <20261202-panhtor-dep-skip-v4-1-f84482d7a49c@collabora.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 02.12.2026 16:38, Jason Gunthorpe wrote:
-> On Wed, Dec 02, 2026 at 04:16:18PM +0100, Marek Szyprowski wrote:
->
->>>>         /*
->>>>          * We're using some static addresses that are not accessible by VDE
->>>>          * to trap invalid memory accesses.
->>>>          */
->>>>         shift = iova_shift(&vde->iova);
->>>>         iova = reserve_iova(&vde->iova, 0x60000000 >> shift,
->>>>                             0x70000000 >> shift);
->>> Is this HW or software that is motivating this carve out? I was never
->>> clear on that..
->> If I got it right, the addresses below 600M have special meaning for the hw,
->> so it is the driver role to avoid putting generic buffers there. IMHO it is
->> not strictly a HW limitation and I'm not sure if the early mentioned
->> device-tree based approach is the right way of solving this.
-> Is it a special meaning the driver setup and programmed in or a
-> special meaning hard wired into the HW
 
-Such limits are rather wired into the HW...
+On 02/12/2026 11:34, Boris Brezillon wrote:
+> All dependencies get added through drm_sched_job_add_dependency() or
+> variants that call drm_sched_job_add_dependency() internally. At this
+> point, the job is already attached an entity, and we can do the
+> same-entity check there, so we don't insert the fence in the XArray in
+> the first place.
+> 
+> Note that we keep the elimination logic in
+> drm_sched_entity_add_dependency_cb() too, because dependencies returned
+> by ::prepare_job() could also potentially be coming from the same
+> entity.
+> 
+> Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+> ---
+>   drivers/gpu/drm/scheduler/sched_entity.c   |  8 +-------
+>   drivers/gpu/drm/scheduler/sched_internal.h | 20 ++++++++++++++++++++
+>   drivers/gpu/drm/scheduler/sched_main.c     |  5 +++++
+>   3 files changed, 26 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
+> index 03e68b4102d5..39419b3ac552 100644
+> --- a/drivers/gpu/drm/scheduler/sched_entity.c
+> +++ b/drivers/gpu/drm/scheduler/sched_entity.c
+> @@ -473,13 +473,7 @@ static bool drm_sched_entity_add_dependency_cb(struct drm_sched_entity *entity,
+>   	struct dma_fence *fence = entity->dependency;
+>   	struct drm_sched_fence *s_fence;
+>   
+> -	if (fence->context == entity->fence_context ||
+> -	    fence->context == entity->fence_context + 1) {
+> -		/*
+> -		 * Fence is a scheduled/finished fence from a job
+> -		 * which belongs to the same entity, we can ignore
+> -		 * fences from ourself
+> -		 */
+> +	if (drm_sched_entity_can_skip_dependency(entity, fence)) {
+>   		dma_fence_put(entity->dependency);
+>   		return false;
+>   	}
+> diff --git a/drivers/gpu/drm/scheduler/sched_internal.h b/drivers/gpu/drm/scheduler/sched_internal.h
+> index 32d3ddb820be..b7afed36b915 100644
+> --- a/drivers/gpu/drm/scheduler/sched_internal.h
+> +++ b/drivers/gpu/drm/scheduler/sched_internal.h
+> @@ -122,6 +122,26 @@ drm_sched_entity_is_ready(struct drm_sched_entity *entity)
+>   	return true;
+>   }
+>   
+> +/**
+> + * drm_sched_entity_can_skip_dependency() - Check if a dependency can be skipped.
+> + * @entity: entity the dependency will be waited on
+> + * @fence: fence representing the dependency
+> + *
+> + * Returns true if the dependency can be skipped, false if it can't.
+> + */
+> +static inline bool
+> +drm_sched_entity_can_skip_dependency(struct drm_sched_entity *entity,
+> +				     struct dma_fence *fence)
+> +{
+> +	/*
+> +	 * Fence is a scheduled/finished fence from a job
+> +	 * which belongs to the same entity, we can ignore
+> +	 * fences from ourself
+> +	 */
+> +	return fence->context == entity->fence_context ||
+> +	       fence->context == entity->fence_context + 1;
+> +}
+> +
+>   void drm_sched_entity_stats_release(struct kref *kref);
+>   
+>   /**
+> diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
+> index 85a49e219837..5f123a5e39ff 100644
+> --- a/drivers/gpu/drm/scheduler/sched_main.c
+> +++ b/drivers/gpu/drm/scheduler/sched_main.c
+> @@ -678,6 +678,11 @@ int drm_sched_job_add_dependency(struct drm_sched_job *job,
+>   	if (!fence)
+>   		return 0;
+>   
+> +	if (drm_sched_entity_can_skip_dependency(job->entity, fence)) {
+> +		dma_fence_put(fence);
+> +		return 0;
+> +	}
 
-> And what is the special meaning anyhow?
-Commit 953439251b59 ("media: venus: Fix iova allocation from restrict region")
-gives very cryptic explanation:
+I did some testing today and I can confirm that this is the part which 
+can eliminate most dependencies. More on why later.
 
- +-----------------------------------------------------------+
- | non-pixel stream addressable range (600 MB - 3.5 GB)      |
- | 0x25800000 - 0xe0000000                                   |
- +-----------------------------------------------------------+
- | pixel stream addressable range (0 - 3.5 GB)               |
- | 0x00000000 - 0xe0000000                                   |
- +-----------------------------------------------------------+
+What I still cannot 100% remember if at some point in the past I tried 
+it and something wasn't quite safe, but at least in my today's testing 
+it looked okay.
 
-Whatever the 'non-pixel stream' means. BTW, this also shows that the upper 0.5GB
-of IOVA space is also not supported by this device. What if the buffer lands
-there?
+I am also unsure of and I think needs discussing is whether it makes 
+sense to allow drivers to choose whether to unwrap or not, or we should 
+follow the same approach for everyone.
 
-IMHO allowing the drivers to mark some IOVA space as reserved (for whatever reasons)
-would let us cleanly support such weird cases (it would also cover my case of legacy
-Exynos drivers, which have very limited IOVA address space; it must not start
-at 0, so it was not possible to limit it via dma_mask).
+In my testing I captured stats from one second duration of the Cyberpunk 
+2077 benchmark on the Steam Deck. That's around 700 submitted jobs 
+across all GPU engines. Give or take, because I wasn't super precise 
+with capture start end.
 
-> Answering those questions will be important if asking Robin to add a
-> reserved allocation to dma-iommu.c
->
-> Who builds HW that should work with Linux and gives special meaning to
-> IOVA anyhow :( :(
-Its not that uncommon in multimedia integrated peripherals world, I already saw
-it a few times in other IPs.
+I looked at these numbers:
 
-Best regards
--- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
+  * How many unwrapped fences per add dep on average?
+  * How many we can squash with strict same context but earlier?
+  * How many we can squash with the same scheduled+finished fence check?
+  * How many XArray dependecies per job on average we end up with all of 
+the above scenarios.
+
+I think the most interesting data point is actually the last one.
+
+With the stock kernel I saw around ~0.9 XArray dep entries per job.
+
+Squashing with this patch gets that down to ~0.3 deps per job.
+
+Unwrapping everything and applying the new and existing filtering on top 
+is pretty much the same average deps per job. Which is I think the most 
+interesting number since it directly sets the limit to the reduction of 
+theoretical run_job<->pop_job round-trips before job can actually get 
+submitted.
+
+(Talking about round-trips, I am slightly unclear how on panthor this 
+ends up a firmware cycle? Not a workqueue cycle?)
+
+Anway.. back to the main story - why unwrapping changes the picture so 
+little? This is because ~80% of submissions are a single dep which 
+unwraps to a single fence. Which means vast majority of those get 
+eliminated.
+
+And even though when I unwrapped everything I saw around ~1800 real 
+fences, those ~20% of submissions with multiple deps still only resolve 
+to one dependency, never to zero like single dep submission almost 
+always do.
+
+So there we have it. It seems unwrapping does not buy us much. Perhaps 
+on the signaling side, given we can always resolve to a single fence 
+(which I find interesting on its own), we can say it's better to unwrap 
+to a single dma-fence than suffer the potentially inefficient signalling 
+side of dma-fence-array or dma-fence-chain?
+
+I guess I need to come up with a different benchmark and look at 
+different metrics. Like (soft)irq/s, power, not sure.
+
+Regards,
+
+Tvrtko
+
+P.S. For reference the full unwrap I tested with this patch:
+
+diff --git a/drivers/gpu/drm/scheduler/sched_main.c 
+b/drivers/gpu/drm/scheduler/sched_main.c
+index ba2a06e22707..ec50be7e44a4 100644
+--- a/drivers/gpu/drm/scheduler/sched_main.c
++++ b/drivers/gpu/drm/scheduler/sched_main.c
+@@ -71,6 +71,7 @@
+  #include <linux/sched.h>
+  #include <linux/completion.h>
+  #include <linux/dma-resv.h>
++#include <linux/dma-fence-unwrap.h>
+  #include <uapi/linux/sched/types.h>
+
+  #include <drm/drm_print.h>
+@@ -675,34 +676,52 @@ EXPORT_SYMBOL(drm_sched_job_arm);
+  int drm_sched_job_add_dependency(struct drm_sched_job *job,
+  				 struct dma_fence *fence)
+  {
++	struct drm_sched_entity *entity = job->entity;
++	struct dma_fence_unwrap iter;
+  	struct dma_fence *entry;
+-	unsigned long index;
+-	u32 id = 0;
+-	int ret;
++	int ret = 0;
+
+  	if (!fence)
+  		return 0;
+
+-	/* Deduplicate if we already depend on a fence from the same context.
+-	 * This lets the size of the array of deps scale with the number of
+-	 * engines involved, rather than the number of BOs.
+-	 */
+-	xa_for_each(&job->dependencies, index, entry) {
+-		if (entry->context != fence->context)
++	dma_fence_unwrap_for_each(entry, &iter, fence) {
++		struct dma_fence *dep;
++		unsigned long index;
++		bool found = false;
++
++		if (entry->context == entity->fence_context ||
++		    entry->context == entity->fence_context + 1)
+  			continue;
+
+-		if (dma_fence_is_later(fence, entry)) {
+-			dma_fence_put(entry);
+-			xa_store(&job->dependencies, index, fence, GFP_KERNEL);
+-		} else {
+-			dma_fence_put(fence);
++		xa_for_each(&job->dependencies, index, dep) {
++			if (entry->context != dep->context)
++				continue;
++
++			found = true;
++
++			if (dma_fence_is_later(entry, dep)) {
++				xa_store(&job->dependencies, index,
++					 dma_fence_get(entry), GFP_KERNEL);
++				dma_fence_put(dep);
++			}
++
++			break;
++		}
++
++		if (!found) {
++			u32 id = 0;
++
++			ret = xa_alloc(&job->dependencies, &id,
++				       dma_fence_get(entry),
++				       xa_limit_32b, GFP_KERNEL);
++			if (ret) {
++				dma_fence_put(entry);
++				break;
++			}
+  		}
+-		return 0;
+  	}
+
+-	ret = xa_alloc(&job->dependencies, &id, fence, xa_limit_32b, GFP_KERNEL);
+-	if (ret != 0)
+-		dma_fence_put(fence);
++	dma_fence_put(fence);
+
+  	return ret;
+  }
+
+
+> +
+>   	/* Deduplicate if we already depend on a fence from the same context.
+>   	 * This lets the size of the array of deps scale with the number of
+>   	 * engines involved, rather than the number of BOs.
+> 
 
