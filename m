@@ -1,80 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211396;
-	b=yZm11FSvwMIVvfRz0gQMeLFwvqWq2YrI0MbxIagsKU6XtBrUpEuKDxbYzRa1xMWduKaH
-	 bDE0aa/3OeHocGlmjtZeIWabDMT0oBuVHBXex9OQC6DZrcAuDFLB2yzGeKALQQLg6EJP6
-	 yjBEosJL6IcaSkw42XmtBPnb4JHtWoptyutWmzdmmJOWryMeR70wfVZ42f+DfN5GuB90Y
-	 RtlgTBla9luwPnkkKO2eWEeY623+Y0yWcnEXoIVmVcHRtEdr4UECqUHxoNOShDiZGgVF6
-	 NJr/kL4c/BI6qonVp4xnbdcsTHNKJk1e0URnYLN8Dew5lVeHJj3XLCDlUdY7w/Z6Blw==
+	t=1796211404;
+	b=h9Gr/r2d04kcC6q2FXthHBPOPo5xKtPsn0iqjLPGXhXzXBYRNLb8rHZHSj1AiA3kS3RW
+	 DELDn5iJ6Q4gnlv1U/JId+aku5U+rPnj53Cypc3h2H8PKbN9KrJnl1+tCwCLvyTnOb59Y
+	 NTm71LElh133DfsNOb/zo2SUhiQxzywkAe5R5Oy8WPoHRHfj1f8kWnwPJ+V2IxGjYH9Ta
+	 4SQc4+XgxXfvOCHZnTWdV7BgHL4HLO+GFvZFoWWsUYKHmfnOs7jfDBdVnDvSHf22i0x78
+	 d564K+QpAlVMAqhhSYo3sA6mCgZbA/Kokx1ejEDSh/0mTO72jCYieEC9eClfLw1Yc1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211396;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3KCwUg1WqdmF00t3Yn9ixBomr5x7FdJbT7jIEEZwbyQ=;
-	b=za0R+QDe+W93lw46ZguFo7GpCeNzrErOb7YhGKMLiZN/skTLu2mEnRM+SjRRuNjudTzH
-	 xC3MmSY+hrEKAV1iRLpmzqGhSfp645KJVNOSakITxTcnV2v7XBbGJCXQT6B3GdkXd/Eiq
-	 8/mXowwdcFMojA+977RfqdNW7isJcvg7U68+AwXwHfLw8hXzKGSvuNc6BFzp3zv2H/6op
-	 r3Lj3ExUEjjd9ZVf/o8iuyfUUiEY902S8qV+EOgJWRKB3nTeXYpEEHFXCIqUf8I0bf6o9
-	 j2vTh5RJPcawWRLz9hIjPC0SJ6Fn/3flLxuGagfFVSgyedUIkH20jI9rv6Io9trlQow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211404;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=iAkuKM4uf6dFnPM/YOmisld/1KQXIzGAsVaEJEjJvto=;
+	b=UJz8HFTX+KhmKwa+G6V2lZtY+CbziNmOe6U13BzsFofjXaOhaknOWCcsRsHF09GR3ezB
+	 USEBUoAycE5dLQcnwpFE3lsECEL3vJlnZmx/CoE51/fhRejvDQvBXKetKJjwiWGhBe+s+
+	 0uVsSNnHx8Zrt+9wyGDUFnFKD5Cin+F7ZQ72XrPpwwwTp65ZY0qmPxMwFY8ukqWpyhdhF
+	 bvDYYlWx5Bf7LkofgL9L9klcr+Uo6upWGpoImnGLuxRgchDHOv1mqce5Wo7od2xnkCzpI
+	 CoiTEXly8iHNrclzVtzwZBNAMzCX4cbKeuRSQy4uHvsAhBL90XN1y7mOyCQEekhEPwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mANPVy4s;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lq++r6Ob;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECEE7606A686;
-	Wed,  2 Dec 2026 11:36:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECEE7606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E678606A681
+	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 11:36:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mANPVy4s
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796211396; x=1827747396;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=3KCwUg1WqdmF00t3Yn9ixBomr5x7FdJbT7jIEEZwbyQ=;
-  b=mANPVy4s9Xq1xxJ0C57AYStcN1KqWFXxM/0126WhrexN6EYaRAyE96Mu
-   yzSX3fi1VkrWzKzXA7SkClriP0LwjelJoBxGJOj/H+x2c2CY5B4/MkvR6
-   MDN+8RqLs9pMWDQA7iA5JJS1LBwWlocPa0BGZY+pfxUQ401m7mboE4Hbk
-   JDL+298lY3K+pOwHOhgTUqViybgYIbpG65QB0nugJzwD705nvml/qq3+C
-   bZFYgNVfZ6egEY35Y++lxq3/F6HodZztoOqNo9Gn503PY+5Ue2FjkDx++
-   qji4tf28mAAHIwZyzcgD4Qa0a5aQSk7yKswlIa9oksEFy85dV+B8OeyFn
-   A==;
-X-CSE-ConnectionGUID: a9eOVb9ORD6MTQrfjYgiiA==
-X-CSE-MsgGUID: SKgBnkQvSYaRw6KdP0/RFw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5171582"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5171582"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 03:36:35 -0800
-X-CSE-ConnectionGUID: j08yrszOQ2u65rWjS+cN3Q==
-X-CSE-MsgGUID: KwWtD/HxSoKjxFexBH+w/A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="13868260"
-Received: from pg12hl01tchew6.png.intel.com ([10.107.246.123])
-  by orviesa009.jf.intel.com with ESMTP; 02 Dec 2026 03:36:34 -0800
-From: vunny.sodhi@intel.com
-To: linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Cosmin Tanislav <cosmin.tanislav@analog.com>,
-	sakari.ailus@linux.intel.com,
-	chang.ching.yew@intel.com,
-	kris.pan@intel.com,
-	vunny.sodhi@intel.com
-Subject: [RESEND PATCH 2/2] media: i2c: maxim-serdes: resolve V4L2_FIELD_ANY in set_fmt
-Date: Wed,  2 Dec 2026 17:41:57 +0800
-Message-ID: <20261202094157.3843305-3-vunny.sodhi@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202094157.3843305-1-vunny.sodhi@intel.com>
-References: <20261202094157.3843305-1-vunny.sodhi@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lq++r6Ob
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8C7C1F0093A
+	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 11:36:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796211403;
+	bh=iAkuKM4uf6dFnPM/YOmisld/1KQXIzGAsVaEJEjJvto=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=lq++r6OblcQxyWO1ktHgOxNsWGxwINCWqsy4oipef8vKjD0LZRbFOfcQS3Lx6vRJb
+	 PAVCE1hr6/naCTNaiWr+OP3ywSCOImpHSgWqTPVRDyWl4NL4JaooZEMRSRn+dSGQAk
+	 LmRqcPZSALed+ZcgVeSFvzwLLjLl7iciHzshpsAHXxVZKj6wPUxWE0y0g5DwbGVpIf
+	 3psATpZQLLBY1EFah9bNJhOq/0IwaDqQjqL5T5jJHTfrXsSfwsJRL53EmSTL0XFUTn
+	 R92b02+ti+jsDsgi0c1bVJJOuQeH9PPvqxVnTqXZk4P0BCme9PaAaMEL/UUwOn+o2S
+	 o5vG3MF7dvhyw==
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c14a204305so8703679e87.3
+        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 03:36:43 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG7AglJpAaIBCzpyiL+ayO3SA5YPssDz4HBXqaJTCp1W/Cq6zkck4M/Na3+vX8c5gn4bcs82XLcSku8gQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+vuav6JXRHyd1HWGcFrYknXBDsm/ekXjpaCMKIOBKVlBtqvYx7
+	NPXWGufpcDT11srNIWSM5tfCggSmi6pl7q4GWb7qG9LVoRbI+Wv3ktMT5P2jRPm4D5iVE0jMBgA
+	z5dkLPzs90+gR0c7OS4rEtpjT0Wq18y4=
+X-Received: by 2002:a05:6512:39c8:b0:5c3:3614:22bd with SMTP id
+ 2adb3069b0e04-5c33614234cmr6999938e87.23.1796211402703; Wed, 02 Dec 2026
+ 03:36:42 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -84,64 +59,72 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261027-mali-c55-irq-supend-resume-v2-1-759b3f5b2cfd@kernel.org>
+ <avMP-y1B9K0cp4M8@zed> <CAD++jLnuS9ZE8mRwkCizsqo3f40s5etqOJAUqLJNsCtE5eEkDg@mail.gmail.com>
+ <awP0mKeNtrJj8zh6@zed> <CAD++jLnTCEPKG5hNtfQ8rbijxF8nsk3H_K+R4H+f1HJak3Dhvw@mail.gmail.com>
+ <awQYXLhEd2royiLw@zed>
+In-Reply-To: <awQYXLhEd2royiLw@zed>
+From: Linus Walleij <linusw@kernel.org>
+Date: Wed, 2 Dec 2026 12:36:29 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=j31WRk=Lp3YsyYLqkwWX77e9DnGNBEtn3QZPk82UFWw@mail.gmail.com>
+X-Gm-Features: Aa3M54p8NHb2nCFnoLfxKSZqixJPQb-Y4NQx8BbY20Vjg8cBrU4tkVAQrdTflWc
+Message-ID: <CAD++jL=j31WRk=Lp3YsyYLqkwWX77e9DnGNBEtn3QZPk82UFWw@mail.gmail.com>
+Subject: Re: [PATCH v2] media: mali-c55: Keep IRQ requested during suspend
+To: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+Cc: Li Youhong <dayou5941@163.com>, Daniel Scally <dan.scally@ideasonboard.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil <hverkuil+cisco@kernel.org>, 
+	Nayden Kanchev <nayden.kanchev@arm.com>, linux-media@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: "Sodhi, Vunny" <vunny.sodhi@intel.com>
+On Mon, Nov 23, 2026 at 12:12=E2=80=AFPM Jacopo Mondi
+<jacopo.mondi@ideasonboard.com> wrote:
 
-V4L2_FIELD_ANY (0) is the value applications use to tell the driver that
-any field order is acceptable, and it is also what a zero-initialized
-struct v4l2_mbus_framefmt carries when userspace does not care about the
-field. Per Documentation/userspace-api/media/v4l/field-order.rst, the
-driver must then pick a field order supported by the hardware, and
-"Drivers must never return V4L2_FIELD_ANY".
+> > An alternative is to call pm_runtime_force_suspend() before
+> > free_irq() so you know for sure the device is powered off,
+> > I can try this if you like it better.
+>
+> Reading the pm_runtime_force_suspend() documentation
+>
+>  * Typically this function may be invoked from a system suspend callback =
+to make
+>  * sure the device is put into low power state and it should only be used=
+ during
+>  * system-wide PM transitions to sleep states.  It assumes that the analo=
+gous
+>  * pm_runtime_force_resume() will be used to resume the device.
+>
+> Do you think it is appropriate at remove() ?
 
-max_ser_set_fmt() and max_des_set_fmt() instead copy the requested format
-into the pad state unchanged. V4L2_FIELD_ANY is thus stored as the active
-format and returned to userspace, violating the API. It also breaks
-pipeline validation, since the upstream sensor correctly reports a
-concrete field (V4L2_FIELD_NONE):
+It seems this doesn't really work as I wanted because the
+force suspend is designed to be used for runtime suspend only,
+as it has no effect on !PM systems.
 
-  v4l2_subdev_link_validate_default: field does not match (source 1, sink 0)
+> Is pm_runtime_force_suspend() different than open coding
+>
+>         pm_runtime_disable(&pdev->dev);
+>         if (pm_runtime_status_suspended(&pdev->dev) {
+>                 __mali_c55_power_off(mali_c55);
+>                 pm_runtime_set_suspended(&pdev->dev);
+>         }
+>         free_irq(mali_c55->irqnum, &pdev->dev);
+>
+>
+> Is it different because of the dev_pm_enable_wake_irq_check() (which I
+> don't the purpose of) ?
 
-and VIDIOC_STREAMON fails with -EPIPE.
+The open coding is necessary because of the !PM stubs as it
+turns out.
 
-Resolve V4L2_FIELD_ANY to V4L2_FIELD_NONE, matching the default format
-the drivers already use. Other field values are left untouched.
+I'll repost a v4 with just changes to the comments so maybe
+it's a bit clearer...
 
-Signed-off-by: Sodhi, Vunny <vunny.sodhi@intel.com>
----
- drivers/media/i2c/maxim-serdes/max_des.c | 3 +++
- drivers/media/i2c/maxim-serdes/max_ser.c | 3 +++
- 2 files changed, 6 insertions(+)
+Dealing with sporadic events from the framework going up and
+down is also a bit dubious but if we don't handle them the AI
+bots will go bananas and it is indeed a theoretical problem, I
+guess the framework could be fixed to not create this ambiguity
+but I'm not smart enough to do that :/
 
-diff --git a/drivers/media/i2c/maxim-serdes/max_des.c b/drivers/media/i2c/maxim-serdes/max_des.c
-index 37f438608616..8e9ebfae0956 100644
---- a/drivers/media/i2c/maxim-serdes/max_des.c
-+++ b/drivers/media/i2c/maxim-serdes/max_des.c
-@@ -1923,6 +1923,9 @@ static int max_des_set_fmt(struct v4l2_subdev *sd,
- 	if (format->format.code == ~0U)
- 		format->format.code = MEDIA_BUS_FMT_UYVY8_1X16;
- 
-+	if (format->format.field == V4L2_FIELD_ANY)
-+		format->format.field = V4L2_FIELD_NONE;
-+
- 	fmt = v4l2_subdev_state_get_format(state, format->pad, format->stream);
- 	if (!fmt)
- 		return -EINVAL;
-diff --git a/drivers/media/i2c/maxim-serdes/max_ser.c b/drivers/media/i2c/maxim-serdes/max_ser.c
-index 1c4cec2efb95..b4c1afd6cad4 100644
---- a/drivers/media/i2c/maxim-serdes/max_ser.c
-+++ b/drivers/media/i2c/maxim-serdes/max_ser.c
-@@ -510,6 +510,9 @@ static int max_ser_set_fmt(struct v4l2_subdev *sd,
- 	if (format->format.code == ~0U)
- 		format->format.code = MEDIA_BUS_FMT_UYVY8_1X16;
- 
-+	if (format->format.field == V4L2_FIELD_ANY)
-+		format->format.field = V4L2_FIELD_NONE;
-+
- 	fmt = v4l2_subdev_state_get_format(state, format->pad, format->stream);
- 	if (!fmt)
- 		return -EINVAL;
--- 
-2.43.0
-
+Yours,
+Linus Walleij
