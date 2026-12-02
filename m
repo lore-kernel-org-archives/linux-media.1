@@ -1,95 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796249343;
-	b=NdHorzn3eTgI8skWSlA+C2Zpj9T/jSGr6JGdsutjsRsCIaexCMFoI5Ph/9ReCudVDTMi
-	 eIkW+0fgnwroYPPyAQG8COJS/PjDuYbxNs1QHRd6aQnSSBmcZ8X5yjYYfO17acuKSe6Kv
-	 FfZ1dPj6/d+m3Cn6Q2KDBQUJpadS39xwahbSEfWomM44d3d/vBoTyg0DVXrnqUP28HaYm
-	 gwnhQ/j4KS4zcdvYshADeYHq/CI22mZEWbu+3x5wDa/rHwWERqKD8tYEKCZ6jsqcpSWpD
-	 AVcgqeGv0YgvWX9kgiekw0H3CoOCUmuJHnhsCQms/kr27KXqLOkXGsJsQU3YiR0tbHw==
+	t=1796252609;
+	b=OXJQAoFj64yuKFki1M0NQOc28nqm+fEyE0r0yfe+xaz5sI9GlirF8GK7W4RPQIjHY7L8
+	 K49KR9BJWYtKwcrYPIP4VgW9207xazbEgk9af0NuP2c9SHIBwdccaqCfJYOTXU7spa/d/
+	 KNHp9rkGhp4hmEc6C5sZQaW3u2S7spMtEgsGPQbcxSMtJR84lHNKT4n7gtmD5Wk1jvwt5
+	 CRv+FfOVy+VyNEolQlVpIaqOnE3/I0sl0BNQB4tIaVolhr87riiGEjCi/jPY4aZcRRVwp
+	 QBJKPiXk8XR0eaRZcgzNAchECgGseeGcBcQmtGAhyk84eu1NhXpgdoVZhap/sg+rZRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796249343;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796252609;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=bJXqcOy14U1kKLB6YZUVJyaOt0NjPjfwbJv2Hd7NCqg=;
-	b=oM2lMIb9sw5+/j+ECRplUZk1HUzTcwN4obX8T9NZXFUczmG6tpgT8gEA2IiWCIp+vE+v
-	 SmMcl+CIXVVls6c2+He50/8dmzZEYrgpqQkMW39GmDXOBB4sFhDfSyjtMeTok2EZ1ejdv
-	 jAJjV8hvxMdEW3Irh+ALj7OVRpWyZEiEz3G0N8OSeH0sAth6XLhUsO7fazeGhPZqJtEBD
-	 bij5uMuk7aE5Mrr4/WL24WFQ2v5vJ0ykuF7cYvdgXa1SOXvrkdv33nmJ4NmceQQQcu6HR
-	 msDXx/I7C5lu8jnW9exWViu03m+HmSt6YEvNjh6pQx4uP7+Nu/KIy9cmd8xt8CGdHOg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=bJdYL3SnylmYD5eivxOY1+0vkQ24nkPlButNRUDGDOs=;
+	b=AfLu5YMgtI8cfOukAjntG8ApCzaBynD8qv/L3U4XCRrYZOrQXjJzw82UGBQEJZb3jwHI
+	 KL3kWZWVpqN/ib8TFy0I3tw8GnBxnxrj0JyImWabctf/UDju21xJZa0Pr5pZJlwyw0vJP
+	 vKxwif4WTvwA8vPB8YgY9DEN/DlVgB06KbolzxyCCeXAMlBDGewHC3QTEK/a8RPsR5nWl
+	 WLNdpBpZXq7ufek8BljAmQA2RFR69rCfvbKJhUWz4WRQ1KRErSRM/D9qX6YRowlkbLVPQ
+	 PvBsRsRG6yOJczJVuFeMXIDv2Vlk/DTbEMsbdIBy/JLlNr1PPxpcbh2s9fwO9tZX0xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i7SBo7vH;
-	arc=none smtp.remote-ip=209.85.128.179
-Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oP7viA2s;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 967FF606A32F
-	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 22:09:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 967FF606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC05B606A333
+	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 23:03:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC05B606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i7SBo7vH
-Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b4d07494b0so3941777b3.0
-        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 14:09:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oP7viA2s
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-491846221ffso11934013f8f.3
+        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 15:03:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796249341; x=1796854141; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796252607; x=1796857407; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bJXqcOy14U1kKLB6YZUVJyaOt0NjPjfwbJv2Hd7NCqg=;
-        b=i7SBo7vHknxiMyJRTAR66XDAS7FgVvP1K/+grP7rUCgBipbiZGjS9CDGeZBsIJTPTR
-         6l7FerK7fFf/6UXdgOIqYdIKuMt7PSc8MrRkQOFEOSPrMrPU7uzudGGkN9rDwQsUKtxp
-         1xADHhCr+AdytC4IVE4MOTXLPQSdgjaeFGfM8+XiehjCKjBZ5eAmgq/r2r2CKQ4C8vIu
-         sKeQp2hFplawCbenB/1XNwDpNM93J/M7ptXdLsNDOMC7qb4BRsGyfKKhslS7cNeU76m9
-         GOJNFWUlYc6yfSzoHevf5kzAcVSsSxH2JJqLxBG9kdzh9awGZlFzqQ9kv0BXBWGNCFS5
-         90Uw==
+        bh=bJdYL3SnylmYD5eivxOY1+0vkQ24nkPlButNRUDGDOs=;
+        b=oP7viA2swDnVDKGxt2n+FlQVvYuD6p57FAQ0osXtY/hUR1lgrG6tBpN+NKJZIUT99o
+         ZlnKTz1p6S5CsXm/J0F6w1XATCeSRkb0sbAfCN6WC+m+7M+Rqx/qI453VZUDYATHlT/H
+         jlxAfgQRBc39jnkObYh2fCT6VrnVDhOQIKty33jwA3UNk82G74On9hP2T1BD1Qawzzi8
+         hBEKgErWjk2NAdKB8XgS/1SlBd6fQ23svviSlNjPcjPK8JMbtAPIRYXMAiOow0Vqh+Qp
+         wJxTHi8tFLyy5cpVeJSfOL1nvRaLOMCISVKUe0pBHdIIHg/jXlbIHPQQyH8PH9MNL5HJ
+         ucmA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796249341; x=1796854141;
+        d=1e100.net; s=20260707; t=1796252607; x=1796857407;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bJXqcOy14U1kKLB6YZUVJyaOt0NjPjfwbJv2Hd7NCqg=;
-        b=eYUcta8KGIpcPoqh1TjIsKi6qL4ua9IJ47V4j+9B6B/J62DA7GnPfyVwEU4pDFN09t
-         knuedKInc+rsvHDkMAe0HVEKVpu+QthxbYGUfyOu1Zw4hgbrwirBOh7br6qC1oxmcseh
-         itD/DVixyF8NL67yPojWz2zmoqceTVcyJjyX+PcXQS7kdRF+2uBypLx2hvo99i5E+8kE
-         u6SSAHWnDcU7OqQQgm9nrfzw/XtG5zBfWuKBqlG8m0fL9NlYMY998CbZBtUNVIWLEOHj
-         BVwhrq5N0kcz8qrKqkiqj2I/bsLLeMLDaWvX8Vq6qXCt12X1ECGlPv0B2FX+AvsETywW
-         v/4A==
-X-Forwarded-Encrypted: i=1; AL+hErF+BdwzcUWFwwIwMCzVZ579jCypsQWsQJi1r1Af/M7wY6PWBEJ14XSiAD6csaMWH9S8Z9syEqrrDOKbXQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+I0wLTD8GOU+rMbQrjlq6c1sEK2Sk9599JG9rRXwdTHjDbVKl2
-	ueXlrxRRDrWJc3Gfg73h25y6E/3UTX2QsnGUFQqEXjv0yvzPt50iiFq8
-X-Gm-Gg: AZFdTZev0S6ObUjwVmPzM/JuSwlxoNGB7JKMU5F5F26d6VmW9y4UIpMlBkuqED38c5U
-	rmuGKYKPgnjwDpOH4Zyzf2pXt0RjD0IX9y6SE3fe/CWO0PEWI95RyxMXn9SGs/I0HMw46x9ZRxC
-	80twSdH8JcdRGsoiuUW3TFYyTWxijDWxFqdi1MCaN6svnWFel78wshkD4rYxLnbN8M3UkqtRoMO
-	PuDAIapiGQW6EYnP1eK+t/lx27Ja+nhYyqDW+shqjHdxztP0BQgVut6cvkc1PbAn62G3dFFfrj5
-	71cfYmTJuS7Bi/1es07Prho5sWg0Y1LyCSjvM9Jqzgw+yMU8Z5j8K4LbRYxza4VOr/DRxk1Idbe
-	QwO2Yz+KTPMP+YoPVKNrq1Meb60C6J4bQalc27VZYkMlCKCQnsIrp4XAPCVek3fgeZZ3tIKMwJ9
-	xZp9bd7v5x6LUw2qHDvFJbyy/LnCt6+GL0u4mFfINI3WbdnSB0P3dwhOkF4IIthCDqPqelOt1MZ
-	yll901YH9hT7UD77yOlSgzQKkFEx83EuY7EunLA9fk74lcoCAEoTqbnl7BcpIXxN/jKWH5QcmuO
-	k/+3a7POBku8X0piuFdv3tl/hJkj3nS+HuhUoC8rbDJzfqT5MkLE5b2Eh26I6RlJFOahOEubB1H
-	xKin7la3Go+wG5uS1IuCGJDvzg3KK3yGAaeSr3jMzDCeZmRc=
-X-Received: by 2002:a05:690c:c4f9:b0:8b1:533a:e19 with SMTP id 00721157ae682-8b5f636af91mr874687b3.35.1796249341409;
-        Wed, 02 Dec 2026 14:09:01 -0800 (PST)
-Received: from DESKTOP-CCCBR7P.localdomain (99-107-70-189.lightspeed.miamfl.sbcglobal.net. [99.107.70.189])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b520c5b6f7sm164826497b3.9.2026.12.02.14.09.00
+        bh=bJdYL3SnylmYD5eivxOY1+0vkQ24nkPlButNRUDGDOs=;
+        b=OHH7UNs91hQ7KtstTpqjb6H0CCSVfAqG+3kK2vBeYOme7ociCjtG1MYlRHnXTmdwki
+         ulUScPx/a/4WS2ZOrKUvdJXQDOdpeE4jeKzWhLG1tPwseWcohYvunNJ/pOGRtqr5jf3s
+         PXkiZpmwK1nUcaxedkQd9z1MgeyP2c0g0saNR3Dm77yZTuL8DTd9pMmTHZIge5itaGps
+         GepBSswYTX3RAtxmfWm/sul/oUYNPz0SQCaemqrq9Fp9oyKZS98OliMHCQyjXmMxdLqK
+         0DJGYc/MQg4dIveNaZH/ZxM1nTKQCFgWEu6j2Inge1387SqktYo2WdE58GovFTUAknhm
+         v86Q==
+X-Gm-Message-State: APuU4Z/BMCSnpgPS88y/ozunIXbaeUaGC0+0RiVGjcyn20ZJVl4rm3b6
+	Nz8+Cq0p1k0oyi0NQV6PsMwJe+/wWcvWCKE+KifHf/TN+JDJdWlRvXrG
+X-Gm-Gg: AZFdTZcksjpLyMmVNs/CMSAOQ3KmEJIVbS8m2EnLNOe3XD8015MqV05Aw3BYNLnSnwu
+	aaMSteaya1Z71TLAceUKjvv0zo0m/BzfTePI+JJZNNX9RKIUfeTamOeDhXoJDhxcsvU7mOv1TG4
+	34yWW8hYms69vDmMA8hkWFb9uooaDqGmndZSGIxD8cippH0h9QHUNpKrI78KyzNVlAaBQSZuS4a
+	0mLDDoswtJKyRAlEqXYTrusT7cY7VtZDQ/rtpXfceC6A5EWGuLuXxaXcFKtVCsN8fOK6CppfdFp
+	TcJ0dNweREcN0GoPb2rIX1b7tx8/jHOZnVavC5P+YRhd15AXDFt1Jq9ChVN2k8FnZ5Qw/6x/ZqP
+	ld49iIRfwjEa78+9qaCs1E1ZcI12Lt9+LHERfP+R5qUumQJLzyFDPID7JCgbpEMjo/wLFtFPyS8
+	7mdan6UDV3VKDzWU8OddTKj7QJkhApDGlYDIkPedUN2pziSVcYP4pyq3gm42njGvOLm5nhiAHPz
+	s0gdNQ2Bq2WZGMq668j+OWubNgRQzuMheuezVubZakFBCQ+qhgzx8LGn6VFZy3BnSsQNU0ysay+
+	aLfjGZtW4TKXSPCp3RTEk2J2e5QuwfqP0JcasuFb
+X-Received: by 2002:a5d:5d85:0:b0:4aa:e105:381a with SMTP id ffacd0b85a97d-4abb58ec01dmr82102878f8f.51.1796252606964;
+        Wed, 02 Dec 2026 15:03:26 -0800 (PST)
+Received: from unknown.m0rf30.ray ([2a02:b021:8011:256b:d13a:b0f2:c168:28e9])
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ab658e2c8csm81180838f8f.2.2026.12.02.15.03.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 14:09:01 -0800 (PST)
-From: Liam Georgiou <epikman20@gmail.com>
-To: Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
-	linux-media@vger.kernel.org,
-	linux-staging@lists.linux.dev,
+        Wed, 02 Dec 2026 15:03:26 -0800 (PST)
+From: Gianluca Boiano <morf3089@gmail.com>
+To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: linux-media@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Liam Georgiou <epikman20@gmail.com>
-Subject: [PATCH] media: atomisp: Removed unused custom V4L2 control IDs
-Date: Wed,  2 Dec 2026 17:08:48 -0500
-Message-ID: <20261202220848.76736-1-epikman20@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	phone-devel@vger.kernel.org,
+	David Heidelberg <david@ixit.cz>,
+	stable@vger.kernel.org,
+	Gianluca Boiano <morf3089@gmail.com>
+Subject: [PATCH v2 0/5] media: qcom: camss, ccs: Sony IMX376 on SDM660 using the MIPI CCS driver
+Date: Thu,  3 Dec 2026 00:02:57 +0100
+Message-ID: <cover.1796251498.git.morf3089@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -101,61 +103,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Removed IDs:
+Hi,
 
-  V4L2_CID_ENABLE_VFPP
-  V4L2_CID_ATOMISP_CONTINUOUS_MODE
-  V4L2_CID_START_ZSL_CAPTURE
-  V4L2_CID_EXPOSURE_ZONE_NUM
-  V4L2_CID_ATOMISP_SELECT_ISP_VERSION
+These make the Sony IMX376 work with the mainline MIPI CCS driver behind
+the Qualcomm CAMSS on SDM660. Nothing specific to the sensor is added to
+the driver: the DT node uses "mipi-ccs-1.1", and the manufacturer specific
+register settings come from CCS static data (sensors/sony,imx376.yaml,
+https://github.com/M0Rf30/ccs-static-data/pull/1, to be submitted to
+ccs-static-data).
 
-This works towards the "Remove/disable custom v412-ctrls" TODO Items
-"
-* Remove/disable custom v4l2-ctrls
-"
+Tested on a Xiaomi Mi A2 (SDM660, rear IMX376, 4 lanes, link frequencies
+500 and 864 MHz):
 
-Nothing was using the IDs so I removed them.
-So they are currently missing
-if it is perferred I can come back and re-add
-them and just comment them out.
+  - 2592x1940 (2x2 binned), 36 fps at 500 MHz
+  - 5184x3880, 29 fps at 864 MHz
+  - switching between the two repeatedly
+  - cropping the pixel array (4096x3000 binned to 2048x1500)
+  - the front IMX376 and the IMX486, which use dedicated drivers, still
+    stream
 
-Signed-off-by: Liam Georgiou <epikman20@gmail.com>
+Patches:
 
-Date:      Wed Dec 2 16:47:12 2026 -0500
+1: CAMSS calls s_stream on every sub-device from the video node up to the
+   sensor. For a sensor with several sub-devices (CCS has a pixel array, a
+   binner and a scaler) that includes the pixel array, whose s_stream
+   fails with -EINVAL as only the CSI-2 source pad can be enabled. Stop at
+   the sub-device that is bound to CAMSS, as the other CSI-2 receiver
+   drivers do (ipu3-cio2, rkisp1, ti-cal, ipu6, rcar-vin): that
+   sub-device is responsible for starting what is upstream of it. This
+   touches the loops that Qianhui Xu's "media: camss: video: factor
+   pipeline stream on/off into a helper" also changes; I'm happy to
+   rebase on top of it.
+
+2: The link frequency and the pixel clock were looked up from the pixel
+   array of a CCS sensor, whose pixel rate is not the one on the CSI-2
+   bus. Use the sub-device bound to CAMSS instead.
+
+3, 4: Two CCS bugs found while doing the above, both regressions from the
+   switch to sub-device active state: the format set on a sink pad is not
+   stored, and the format of a source pad does not follow the crop
+   rectangle. Link validation fails with -EPIPE for anything but the
+   native size.
+
+5: CCS static data can carry manufacturer register blocks conditional on
+   sensor register values (rules); the driver parses them but never
+   writes them. Apply the matching blocks at stream start. The IMX376
+   needs this for its full resolution mode, which uses different
+   readout registers than the binned one.
+
+The pipeline is configured the usual way, from the pixel array to the
+source of the CSI-2 bus (here the scaler), setting the binning with the
+compose rectangle of the binner and then the size of the sink pad of the
+scaler:
+
+  media-ctl -V '"ccs binner 2-001a":0[fmt:SRGGB12_1X12/5184x3880 compose:(0,0)/2592x1940]'
+  media-ctl -V '"ccs scaler 2-001a":0[fmt:SRGGB12_1X12/2592x1940 crop:(0,0)/2592x1940 compose:(0,0)/2592x1940]'
+  media-ctl -V '"ccs scaler 2-001a":1[fmt:SRGGB10_1X10/2592x1940]'
+
+Changes in v2:
+- 1/5: Inline the hostdata check in the stream on/off loops instead of a
+  one-line helper (David).
+- Link to v1: https://lore.kernel.org/r/20261123-b4-ccs-imx376-v1-0-2b26850a6f11@gmail.com
+
 ---
- drivers/staging/media/atomisp/include/linux/atomisp.h | 6 ------
- 1 file changed, 6 deletions(-)
+Gianluca Boiano (5):
+  media: qcom: camss: Don't stream sub-devices upstream of the sensor
+  media: qcom: camss: Look up link frequency from the sub-device on the
+    CSI-2 link
+  media: ccs: Store the format set on a sink pad
+  media: ccs: Make the source pad format follow the crop rectangle
+  media: ccs: Apply rule-based manufacturer register blocks at stream
+    start
 
-diff --git a/drivers/staging/media/atomisp/include/linux/atomisp.h b/drivers/staging/media/atomisp/include/linux/atomisp.h
-index 7d7f57c2d..18a0c9684 100644
---- a/drivers/staging/media/atomisp/include/linux/atomisp.h
-+++ b/drivers/staging/media/atomisp/include/linux/atomisp.h
-@@ -855,8 +855,6 @@ enum atomisp_burst_capture_options {
- #define ATOMISP_RUN_MODE_MIN			1
- #define ATOMISP_RUN_MODE_MAX			3
- 
--#define V4L2_CID_ENABLE_VFPP			(V4L2_CID_CAMERA_LASTP1 + 21)
--#define V4L2_CID_ATOMISP_CONTINUOUS_MODE	(V4L2_CID_CAMERA_LASTP1 + 22)
- #define V4L2_CID_ATOMISP_CONTINUOUS_RAW_BUFFER_SIZE \
- 						(V4L2_CID_CAMERA_LASTP1 + 23)
- #define V4L2_CID_ATOMISP_CONTINUOUS_VIEWFINDER \
-@@ -867,16 +865,12 @@ enum atomisp_burst_capture_options {
- #define ATOMISP_VFPP_DISABLE_SCALER		1
- #define ATOMISP_VFPP_DISABLE_LOWLAT		2
- 
--#define V4L2_CID_START_ZSL_CAPTURE	(V4L2_CID_CAMERA_LASTP1 + 28)
- /* Lock and unlock raw buffer */
- #define V4L2_CID_ENABLE_RAW_BUFFER_LOCK (V4L2_CID_CAMERA_LASTP1 + 29)
- 
--#define V4L2_CID_EXPOSURE_ZONE_NUM	(V4L2_CID_CAMERA_LASTP1 + 31)
- /* Disable digital zoom */
- #define V4L2_CID_DISABLE_DZ		(V4L2_CID_CAMERA_LASTP1 + 32)
- 
--#define V4L2_CID_ATOMISP_SELECT_ISP_VERSION	(V4L2_CID_CAMERA_LASTP1 + 38)
--
- #define V4L2_BUF_FLAG_BUFFER_INVALID       0x0400
- #define V4L2_BUF_FLAG_BUFFER_VALID         0x0800
- 
+ drivers/media/i2c/ccs/ccs-core.c              | 106 ++++++++++++++++--
+ .../media/platform/qcom/camss/camss-video.c   |  11 ++
+ drivers/media/platform/qcom/camss/camss.c     |   6 +-
+ 3 files changed, 112 insertions(+), 11 deletions(-)
+
+
+base-commit: aa0f4c41d4870a18e65772a1817af16427200371
 -- 
-2.53.0
+2.56.1
 
