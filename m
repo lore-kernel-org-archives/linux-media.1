@@ -1,113 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205619;
-	b=vkftXVdiFPMjaZUizqINCFrd93666tTq1IkQXdDAZ2MjBoFPFnf73u5zFHXxHMRGdY4E
-	 An8esspUR1PiJF5/KoT8UZRYZNr1yqzDDGou7BZs60ewef7X7ZzTFjGLAhX3CwuQo7wwS
-	 RGOfJuaIEg9pALWimhOwBfpy/vQ1af6OKRa0khUyPyNiw3K5kGROio9XLzsk225zuJl4n
-	 3V+F/fifqjnRsHk7TUQMs0Cxpj2TeHaLb8BbodGtJbuyqMex7k3whks4gLW7zO8TKuO5o
-	 KUnsOvugR8ikXm7cEtMfK49fsgKQG72L8WNs3M4HMLxiBUF171rj2kQqIjB4lZsnjwQ==
+	t=1796205623;
+	b=0XBtgcaDyItXsFJyGpAlZNyqT95+Pw50heFc2Z1ys5cBNuBdD20kjU3VI7QYulsdXe5U
+	 s/F/gU9WSaBKyFV4Sol0GnZ4otQtiI/qfva/b5BgjKPHLBbjl3PI3Cr98d9NMi6OB6/Il
+	 GQT8qajmaSuLrmvL/aN80/zCPccESgbHGGF6u2GQL86UPgbKkZ0L7A16RVgz/fqxLYT7i
+	 DgSZWyNktCokuDYyJ2a1xK/B775hFokuwKc1biouN6EuGHzlFhouAPKCpnaFQwg2/TlMf
+	 ytVTj3gCmoqqABCQ+Zw0rz9iTeecRad22cLX6kgLdS8n3iEfjuyYXrcDZ64QiJD6a7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205619;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=FBk6xYZWP02QiScjD8TXFxj2kEmMIWR6pMDHT2tlO58=;
-	b=C5ca3LMk5a8MBxYJnQITfGw4aOdZonh90C8ql6dhjiu9/1W3kvuA8TckdT8h14bfcpA9
-	 W1wYIs8HK8iGGpSzK/d5EBb7UqdA3+Rk2a8KA9brpmxtUumMsB1RPBtlcQENBH+gGIyga
-	 SDFTDlwaJGieNX9PiARqnUpRzsAErhKQlyjOfy2GweY2dVt6L+UoiJMNMTsMA1MJAdoPx
-	 QH1lE6PuWYBCxsyOH65/GLtBNhRQO4axHwUJRw33/DBbx2aAdySeTKonS6RaXIXlz42LK
-	 KzQi/kerbHqqwij5DibglgljwXGEfX5v3ztqXiLHXwo8XRKZnh2B2r34/GRRNpj+vIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205623;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=xO/mPMmKondO7aGSg6/2Lwkwym4bwHABYUqhvlFKOlk=;
+	b=AedT++0QRVTVn5k4e415VCCB4aUEzyMNMk+HCxcsNF63gQMFVDSnHIsZAqF59XMVP4F4
+	 2uohdk2tnpO5ksCIb3a7NYGhRhwsOCTPi2doTnBp4l8W226WkNydJE9ke8r2FvyJ9bqCA
+	 dz7wnVaNJP5YCEv2Ou8aQtytBH7T+rar3zYxvt/XVhH9IXhkJ7/1jNFIVlcBNnbjgWO2b
+	 +6ccXNAdwDTqI+RQSEg0AIY+TFuLTVAMi9Eq2WaZzZwGO9L7/iRsJwfujOaWwcVzJQwnV
+	 qc8wB7ZOU56c322/bGJWdwfeTAy8CYMlskuE5kF2ZyL/gFy2iaK0rAL8guvBigBg1ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jrGCyn7g;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="MJ6yqI/l";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfvoCO5F;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CDDB606A32E
-	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 10:00:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CDDB606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33BC0606A322;
+	Wed,  2 Dec 2026 10:00:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jrGCyn7g;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MJ6yqI/l
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26pLd63193174
-	for <linux-media@vger.kernel.org>; Wed, 2 Dec 2026 10:00:18 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	FBk6xYZWP02QiScjD8TXFxj2kEmMIWR6pMDHT2tlO58=; b=jrGCyn7gva0KmTEu
-	TmSe18jsP4GrdvVBwrOV5c8NwvIuHVv0q4UgvARg/i6mNNgsKOcJ7vO2mP1nsYGy
-	MEwKkZD0tukQOizD70WOIKC5Dz+mAPhZwhAD9ePOe1+eiidQsp9rZTqwq4UyWCQp
-	mbWBcKoaNF8V52EccPGW3qCzNUc2cM7VT6ANodj3sE2YXpt0ex4pDQIPIIbl8cXo
-	OE5QEPV1TZScGDQMsqr5Y9KxRyfwYJ4iOz+XJX/B79FEyJjDSPK9wwXAiNHtTXyZ
-	HlS7tDsLnGdH98U7ljHvh37ei/2hYc/da2p6mfgGmMZ+ceWAo+gF5/3cPYG2dFJv
-	NXnGeg==
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4m930nx-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 10:00:17 +0000 (GMT)
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-9212335e257so139081326d6.3
-        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 02:00:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796205617; x=1796810417; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FBk6xYZWP02QiScjD8TXFxj2kEmMIWR6pMDHT2tlO58=;
-        b=MJ6yqI/lcq1VfatfiGNqlKhVKZSloW+m5cmeeS2uQTvwseEt/MtUr+SgUfXVU7BdCf
-         AL8sF+/ET+zi7Go8t+95/UUqKXEdQyhKsF+CMS+/AzKDA1kE0TZ7rYysEgGNRvtzWCMx
-         8Nj1dhfItG69wwyQsDPcYwV4PFj524JOzlqtaTBuVS/RYl+BbRpQPy2UXQa2CcJXq3St
-         OffKKcx2AUZia53e6Q5l8pXzMlbemGZKIEMWcqNxH5iH/3odT7gJOLFIrCZMxu8ol+AI
-         1SIIuM24J7ANQpkkxYdMxNf7lH1Uy0XGlp9djUCN+WiNBilIAJRRG1/m4aK4gkfQ3s2E
-         ONiQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796205617; x=1796810417;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FBk6xYZWP02QiScjD8TXFxj2kEmMIWR6pMDHT2tlO58=;
-        b=eV716XmJoe7QrHBhCCrDCYPA+T796fZ03v0WtnyY77XDAkEZzpC73KUwE66X0/EuBy
-         6K+D3PgzOrOx0+D/ffOORnqtXXU2EgmdSkBYfSBwYrhr1QQj2e+0U6tjbgmvUG+KiyDM
-         hcqtHYxm+9pe2xI58FBhWd5XzGS4XgAWGe5vtZPGZtTmJpo1b9Px/bEXqI3mBnsXWTNA
-         Cqp95l0lR+4g4RhcJQZhHs6CplhgLeqMMsmONLW4YTQNMB5kpTKWmhSt63GGJbWqOAO8
-         NvSs0DlcVcW9iAAVMgiDMjyWia2tqRxl+125ejVVjqX1edVaLsDktv7MW/RLLEaTeNFr
-         GQqQ==
-X-Forwarded-Encrypted: i=1; AL+hErEy3vAyge+Fy32+ukP+MTdqGHmzqF1X2RNlRqcugEgdcOwqAEOD3TeTbWpRfXb74iNDOqR4VoQrjYIrxg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+KPKl+cf3KYZdeAPjATnI2n+Em7ntsBPEAD5jOFswN4CLvw/gT
-	humArPbHqh60F9RPECUHkfEaQYh+LE+dnoJfxlFr8LJmOEf9QWD8LBfE18m7xDu2yzlobc4ouRG
-	1pCZmSO1anUwQQ2lTdUcqravxYFPurcU21Ia3kD5nYxEuXWKEKhQ3zSmScltnXTzUow==
-X-Gm-Gg: AZFdTZeHS7FPLs+z7DIUepH4Up/nieFaFOPRr4siW0XnArNT9RowRhSlku7EW1Qjq5n
-	/Bvgnp8nipadfjJkCuJiE6w3YlESuVTwRDOaypkEESsrpIibF70Ubw2e4shXfZHTkg+oRZqm9Cb
-	9bSw8a3buWHYkHmvDlNPgzpKldpcdykh6SBPVfio1/jzN8WQdJjcxsP9MNZXkzwsj9+3ysvTxcm
-	eYk+Z5K2rqzMOUZy+c/iN96r/Tu85Rzo+r5FHZZaayuWYU8Rkct0+sGbbgQ1HGt5BzjfdR2kVTI
-	bVQRJntVCEfHzp8j6zgmlZ0B3FElFw0dly5jd6+iJb2yEuXxAL2AKtbwN33p/nZpGPNfEZUzzd8
-	WfYo9dEKZMpCtxQ3UGXFIueajg6qmhOt0pxCH/s9nQwUSXX4egvdBwwUAxBg3b9OXWyvjdzciss
-	xY81IVN6mtLK8cTbXixbA1OL8ktcw/xLlznjqRBoSQdg==
-X-Received: by 2002:a05:6214:5243:b0:920:fd83:6976 with SMTP id 6a1803df08f44-92134b3f391mr750028156d6.50.1796205616777;
-        Wed, 02 Dec 2026 02:00:16 -0800 (PST)
-X-Received: by 2002:a05:6214:5243:b0:920:fd83:6976 with SMTP id 6a1803df08f44-92134b3f391mr750026816d6.50.1796205616132;
-        Wed, 02 Dec 2026 02:00:16 -0800 (PST)
-Received: from WENMLIU-LAB01.ap.qualcomm.com (Global_NAT1_IAD_FW.qualcomm.com. [129.46.232.65])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a0f5d7sm347274266d6.37.2026.12.02.02.00.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:00:15 -0800 (PST)
-From: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-Date: Wed, 02 Dec 2026 17:59:34 +0800
-Subject: [PATCH v8 02/23] dt-bindings: phy: qcom,x1e80100-csi2-phy: Add
- Eliza CSI2 PHY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfvoCO5F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ABEC1F00A16;
+	Wed,  2 Dec 2026 10:00:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796205622;
+	bh=xO/mPMmKondO7aGSg6/2Lwkwym4bwHABYUqhvlFKOlk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=lfvoCO5FneJcbA8ppr2bzaqQx3dzqbd2Jbh1JYj/GuYHfGNNHh6HNd1vh11afXtO5
+	 eVSZRvC8Lef+Tlec3ARLth2tZRNcp2JJb5ty+b7RTVgHOKtJjrINtFjs/WVtXfMd29
+	 UrayS2qkwj/7rOizoSPv9aBVfNsH2I1M7uPQa/KlcATXwgkQ6bm1TnnEX46bsqhEoI
+	 XOjhN+o8UNR/rYhvhtnQlNSU5D6vEMfNjNgJXwdzek4DIh3j2zSpmpoaBHTR2Xyg5X
+	 p6hAVswcn4eL6cod8Jvp7A491IfZDSlVHV0f82tqVpJzKJziH41R3A5MV/bNF87TKs
+	 hDEcJfoAmPJgA==
+From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
+To: linux-coco@lists.linux.dev
+Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	x86@kernel.org,
+	dri-devel@lists.freedesktop.org,
+	iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org,
+	linux-mm@kvack.org,
+	kvmarm@lists.linux.dev,
+	patches@lists.linux.dev
+Subject: [PATCH v11 23/23] swiotlb: Make rounded shared pool capacity allocatable
+Date: Wed,  2 Dec 2026 15:24:46 +0530
+Message-ID: <20261202095446.2029567-24-aneesh.kumar@kernel.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -117,104 +98,178 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-add-support-for-camss-on-sm8750-v8-2-a07210023c55@oss.qualcomm.com>
-References: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
-In-Reply-To: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
-To: Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-        Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Frank Li <Frank.Li@nxp.com>
-Cc: linux-phy@lists.infradead.org, linux-media@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org,
-        Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796205591; l=1652;
- i=wenmeng.liu@oss.qualcomm.com; s=20250925; h=from:subject:message-id;
- bh=SpyN4bB/niwBFGAqhdOlRIa1Ze6fqvGRKP0ZRLx2ZUo=;
- b=qOK/ouMXIaZXKoCg1pOYdihG2//Xz+FsbJoa1oVM9lE4GbYg3vjUeANaOEG9N89WCaAkqZ8WZ
- Rd+cWcrYBFRBoUIut3h8mrFBAjClessMxMay217Xu8pTqDc/G2exs3E
-X-Developer-Key: i=wenmeng.liu@oss.qualcomm.com; a=ed25519;
- pk=fQJjf9C3jGDjE1zj2kO3NQLTbQEaZObVcXAzx5WLPX0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzOSBTYWx0ZWRfXwAj1WLiGROjk
- PBC4ZpjOTa1N5kryWHqjSULYka8PV4jtEJQdc2h3G+mF/1CLlvWD+pWXQWknmQ3PL9jLyIRrREB
- yWFydqULB1TZTIZpPINlY9rHYOyqyZKA5BC6r+/j8cvxb3LufzMFCZruuCuWF8BecF6EOBMa8Jf
- piqSvzLg/Cu3bPdn4SB4+Fg9+OHflwugVbehxPROvtbAKNPbqtYNRYjcFOnjYsFaPkEGrbnrDHE
- CsyLDC+ggEmqp/ZxLOFxFQDGg3PTOl0i5iWCLjnuJTDiOsKpW6IuU/EIz0sC7mygiciM3eUSvZT
- 1lzDTiT0GVU3HMAOKdx9bFWBB4V3vvlVMNeCrRPBayto5Q8QLjx3Pv8GgPJajY518iSz24Z/hYl
- JLjEGwEJx8te+zaCfYvzIMq4saHktOaBnh4v5hFlvIIINwYtWaM7ft6A1SbRkhuTJhmNZu0LSiY
- Rrag6RPqQpzzB/sFnxA==
-X-Authority-Analysis: v=2.4 cv=S/ZMU4sP c=1 sm=1 tr=0 ts=6b0fec31 cx=c_pps
- a=UgVkIMxJMSkC9lv97toC5g==:117 a=C3Dk8TwHQYyIj7nOf9RCJw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=KKAkSRfTAAAA:8 a=EUspDBNiAAAA:8 a=EkbDzaazYXS0S9PKDw0A:9 a=QEXdDO2ut3YA:10
- a=1HOtulTD9v-eNWfpl4qZ:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzOSBTYWx0ZWRfX1Tf29g5moOFm
- IpEf2esa2P/OyqSQHEHIDIgajyCrj0ihgy+9zRU1k8PMrjCDAGsfyJWOB8Bn0mp9NvjB32ULzvt
- 66TzX7czQSLsWwCAvC+nRR03VZa1BZU=
-X-Proofpoint-ORIG-GUID: h_hVJs-DlCj1nElSIaxqrJm16E6ZG_eG
-X-Proofpoint-GUID: h_hVJs-DlCj1nElSIaxqrJm16E6ZG_eG
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 suspectscore=0 lowpriorityscore=0
- bulkscore=0 spamscore=0 malwarescore=0 phishscore=0 clxscore=1015
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612020039
+Content-Transfer-Encoding: 8bit
 
-Add "qcom,eliza-csi2-phy" falling back to "qcom,x1e80100-csi2-phy", as
-Eliza integrates the same CSI2 PHY IP.
+CoCo shared memory may need to be allocated and transitioned in units larger
+than the requested object. Before this change, users handled the resulting
+capacity as follows:
 
-Eliza has no MMCX and MXC rails: CX feeds the existing "mmcx" input and
-MX the "mx" input, so only the power-domain descriptions need updating.
+  User                         Rounded capacity reused
+  dma-buf system heap          no
+  DMA-direct                   no
+  regular GIC tables           no
+  small GIC ITTs               yes, through a gen_pool
+  early SWIOTLB pool           no
+  late SWIOTLB pool            yes
+  persistent dynamic SWIOTLB   no
+  transient dynamic SWIOTLB    no, one mapping only
+  atomic DMA pools             yes, through a gen_pool
+  restricted SWIOTLB pool      no additional padding
 
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+Improve the early and persistent dynamic SWIOTLB pools. They already own
+and transition backing rounded to the shared granule size, and SWIOTLB
+is itself a suballocator. Advertise the rounded extent as slots, size
+the slot metadata to match. This makes the extra capacity available
+without reserving more backing memory.
+
+Record the rounded capacity for buddy-backed shared transient pools too.
+Keep the original suballocation size for non-blocking shared transient
+pools, which allocate from the atomic DMA pools.
+
+With pool start and end recording the rounded backing extent, use the
+recorded size for memory transitions and freeing without aligning it
+again. Keep the atomic-pool return first in swiotlb_free_tlb(), so those
+suballocations are returned using their original size.
+
+Do not attempt the same optimization for dma-buf, DMA-direct or regular
+GIC objects. Those allocations have independent caller-visible sizes and
+lifetimes. Reusing their padding requires a shared-granule suballocator
+with reference counting, per-object mappings and accounting.
+
+Note:
+For the current 64 KiB CCA shared granule size, SWIOTLB pool sizes are
+already multiples of the 256 KiB IO_TLB segment size. Consequently, the
+rounding does not change any runtime values on current CCA systems. It
+instead makes the code express the intended invariant that pool metadata
+describes the complete shared-granule-aligned backing allocation.
+
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: Robin Murphy <robin.murphy@arm.com>
+Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- Documentation/devicetree/bindings/phy/qcom,x1e80100-csi2-phy.yaml | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ kernel/dma/swiotlb.c | 40 +++++++++++++++++++++++++++++-----------
+ 1 file changed, 29 insertions(+), 11 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/phy/qcom,x1e80100-csi2-phy.yaml b/Documentation/devicetree/bindings/phy/qcom,x1e80100-csi2-phy.yaml
-index d410b8fb9a13ca26ddb99ffd22ffe08e0288140b..42718bdc58baf9558a327d2cd72aa16adec56e5a 100644
---- a/Documentation/devicetree/bindings/phy/qcom,x1e80100-csi2-phy.yaml
-+++ b/Documentation/devicetree/bindings/phy/qcom,x1e80100-csi2-phy.yaml
-@@ -26,6 +26,7 @@ properties:
-           - const: qcom,kaanapali-csi2-phy
-       - items:
-           - enum:
-+              - qcom,eliza-csi2-phy
-               - qcom,glymur-csi2-phy
-               - qcom,sm8450-csi2-phy
-           - const: qcom,x1e80100-csi2-phy
-@@ -53,8 +54,8 @@ properties:
-   power-domains:
-     items:
-       - description: Titan Top GDSC - Titan ISP Block, Global Distributed Switch Controller.
--      - description: MMCX voltage rail
--      - description: MXC or MXA voltage rail
-+      - description: MMCX or CX voltage rail
-+      - description: MXC, MXA or MX voltage rail
+diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
+index dbeb600cbf24..2ef9cdda4d7b 100644
+--- a/kernel/dma/swiotlb.c
++++ b/kernel/dma/swiotlb.c
+@@ -329,6 +329,15 @@ static inline unsigned long nr_slots(u64 val)
+ 	return DIV_ROUND_UP(val, IO_TLB_SIZE);
+ }
  
-   power-domain-names:
-     items:
-
++static unsigned long swiotlb_align_nslabs(unsigned long nslabs)
++{
++	unsigned long bytes = nslabs << IO_TLB_SHIFT;
++
++	bytes = ALIGN(bytes, cc_shared_granule_size());
++
++	return bytes >> IO_TLB_SHIFT;
++}
++
+ static void swiotlb_mark_pool_used(struct io_tlb_pool *pool)
+ {
+ 	unsigned long i;
+@@ -369,7 +378,7 @@ void __init swiotlb_update_mem_attributes(void)
+ 	if (!mem->nslabs || mem->late_alloc)
+ 		return;
+ 
+-	bytes = ALIGN(mem->nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
++	bytes = mem->nslabs << IO_TLB_SHIFT;
+ 
+ 	if (io_tlb_default_mem.cc_shared) {
+ 		int ret;
+@@ -432,11 +441,12 @@ static void add_mem_pool(struct io_tlb_mem *mem, struct io_tlb_pool *pool)
+ }
+ 
+ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
+-		unsigned int flags,
++		unsigned long *alloc_nslabs, unsigned int flags,
+ 		int (*remap)(void *tlb, unsigned long nslabs))
+ {
++	unsigned long aligned_nslabs = swiotlb_align_nslabs(nslabs);
++	size_t bytes = aligned_nslabs << IO_TLB_SHIFT;
+ 	void *tlb;
+-	size_t bytes = ALIGN(nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
+ 
+ 	/*
+ 	 * By default allocate the bounce buffer memory from low memory, but
+@@ -454,12 +464,13 @@ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
+ 		return NULL;
+ 	}
+ 
+-	if (remap && remap(tlb, nslabs) < 0) {
++	if (remap && remap(tlb, aligned_nslabs) < 0) {
+ 		memblock_free(tlb, bytes);
+ 		pr_warn("%s: Failed to remap %zu bytes\n", __func__, bytes);
+ 		return NULL;
+ 	}
+ 
++	*alloc_nslabs = aligned_nslabs;
+ 	return tlb;
+ }
+ 
+@@ -472,6 +483,7 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
+ {
+ 	struct io_tlb_pool *mem = &io_tlb_default_mem.defpool;
+ 	unsigned long nslabs;
++	unsigned long alloc_nslabs;
+ 	unsigned int nareas;
+ 	size_t alloc_size;
+ 	void *tlb;
+@@ -496,14 +508,16 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
+ 		swiotlb_adjust_nareas(num_possible_cpus());
+ 
+ 	nslabs = default_nslabs;
+-	nareas = limit_nareas(default_nareas, nslabs);
+-	while ((tlb = swiotlb_memblock_alloc(nslabs, flags, remap)) == NULL) {
++	while ((tlb = swiotlb_memblock_alloc(nslabs, &alloc_nslabs, flags,
++					     remap)) == NULL) {
+ 		if (nslabs <= IO_TLB_MIN_SLABS)
+ 			return;
+ 		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
+-		nareas = limit_nareas(nareas, nslabs);
+ 	}
+ 
++	nslabs = alloc_nslabs;
++	nareas = limit_nareas(default_nareas, nslabs);
++
+ 	if (default_nslabs != nslabs) {
+ 		pr_info("SWIOTLB bounce buffer size adjusted %lu -> %lu slabs",
+ 			default_nslabs, nslabs);
+@@ -684,7 +698,7 @@ void __init swiotlb_exit(void)
+ 	io_tlb_default_mem.nslabs = 0;
+ #endif
+ 	tbl_vaddr = (unsigned long)phys_to_virt(mem->start);
+-	tbl_size = ALIGN(mem->end - mem->start, cc_shared_granule_size());
++	tbl_size = mem->end - mem->start;
+ 	slots_size = PAGE_ALIGN(array_size(sizeof(*mem->slots), mem->nslabs));
+ 
+ 	if (io_tlb_default_mem.cc_shared) {
+@@ -824,9 +838,6 @@ static void swiotlb_free_tlb(void *vaddr, size_t bytes, bool cc_shared)
+ 	    dma_free_from_pool(NULL, vaddr, bytes))
+ 		return;
+ 
+-	if (cc_shared)
+-		bytes = ALIGN(bytes, cc_shared_granule_size());
+-
+ 	/* Intentional leak if pages cannot be encrypted again. */
+ 	if (!cc_shared ||
+ 	    !cc_make_private(vaddr, bytes))
+@@ -883,6 +894,13 @@ static struct io_tlb_pool *swiotlb_alloc_pool(struct device *dev,
+ 		tlb_size = nslabs << IO_TLB_SHIFT;
+ 	}
+ 
++	/* Account for granule rounding in buddy-backed shared allocations. */
++	if (mem->cc_shared &&
++	    (!dev || gfpflags_allow_blocking(gfp))) {
++		nslabs = swiotlb_align_nslabs(nslabs);
++		tlb_size = nslabs << IO_TLB_SHIFT;
++	}
++
+ 	slot_order = get_order(array_size(sizeof(*pool->slots), nslabs));
+ 	pool->slots = (struct io_tlb_slot *)
+ 		__get_free_pages(gfp, slot_order);
 -- 
-2.34.1
+2.43.0
 
