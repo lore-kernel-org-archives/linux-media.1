@@ -1,47 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219102;
-	b=4EbweFyD88yGTRBS9pWDOvZHpCx/uxk5Xp17SpN3on8Q370Q+Oi628nZotl/6m7ygpuk
-	 HJ6YqHbf9oc4XCfIhcGHaqf6Rub8z9IFBFufOYN8ta8ZimorEbYBmR4csyYO5iffv4e8p
-	 2E8dUhcp1KHaxfxVdnMjVwvxbp+bwJEuWwXVfqHdBXUcG/JdVVsU90S+1aJW3zbn6zzeB
-	 UWvYR5YH1qdJ9yQVKStHfDHhAHaroeyLqBg6gD/x3fvKWyHxESVfRMhuNGqNUbgQ7iNX3
-	 0Igv/gAqeXmZ/HpGtZ8OvqVQJqnAFB5C2fCFgaPM7A1ayBd3HpJHS1blJ5ZqfZtsS1A==
+	t=1796219256;
+	b=rkz4xUNxOFUGilgb3rSKKzjvNoZvz73n9YwdD+qYHIdbIrnkySPplqdJT85U0leG3fst
+	 n3Nh6HEYAQ5pzZ0TqjUgkX4CNZ7jb7Fp1XV30c2uIdX7SW27sTSbdvWvogGsOczzFy60i
+	 NkUkkCiT3ZFSgHhy06PC8ENYPPQ/7uBlIIbuKXkuB1x/7ujz2tv2vs3uEsudyvSFni9BV
+	 zzIXZ1jwg7oZ5++L9P1y5v0C8VnVBeUkO61ma66emHewuvu33uSclXwbuJnnoFhtcxuKm
+	 6NJB8WbS84/AeGqlmBI2LNzmovTX0CqaVDNAECebB/pN6jM+NCNL8kgsv++ipYUVuzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219102;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219256;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=h5vIWLlSbKTxXVyubEyYOTJMyjIlGIBFbWFIQiNSyFM=;
-	b=CPfzPOOHbqYZkKpJucdmOIK2VlkOy1UMhUhmvMIpE/zWaFONsgXN3c90F4AOxPIL2kJP
-	 8Z/ICr+Lc5xq1V8LZsJagPAWCadneIrD2Ibhr2IMp9sj7PVxeHIjH5hgkQVcEy1dGZL0X
-	 NFI1k6g7mZwuvJm8IqQgWEWQAxFFOy1bcr2vU69RjPFIiz03oSqbn3ueujCf0saMs4lHY
-	 EySvU+xtj2ufh9KVeVY2RR4d2ifmllXibJuRgUcea17YRF9iraUFI//qG8a5bFD3jV3jy
-	 l3Pl089MaK9QkS+NdkO69xoVajuDmbXPrR7Oa4qHwP0E4siLU+5FRgq7MybYCTUVEzw==
+	bh=CiXhhpeyKjRXCR4wqhB2lm3ygaKsv62MrzJFbL3zCUc=;
+	b=xd42kKGm3f1PAVbW2mObmPKtM8LFnJGeLgnHOUSHuYHAdUgmy8GCYyHSty643gbQr4+o
+	 1RZmbuY7BaESi19j5zC4zql5P9UfqmsMrWqT9/1ralb0NqDK5Lr+pxE9r7icp/HRjBo9T
+	 9W//5pIpVldYOUASsEN2QmZ169hCTYzSmpID1ao/VUgbTcJ0jALatYZhXGguUN6TSJpZf
+	 nLprvjl8+wouno3XRUxOEjV/e7e2BNSIauMgJ3z0uWCobnHr6XmxHGvr6UIf+CeN55PSs
+	 z9SwRZ/bbXWbRHwItdfP+7d6KOCr5q2DfcDp3e1Tuxd7Oak1JvqSzNCOTav6HAXTk1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fB9NTKa8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ezJCj7YG;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1160A606A323
-	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 13:45:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0BE1606A31A;
+	Wed,  2 Dec 2026 13:47:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0BE1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fB9NTKa8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8CBB1F000C1;
-	Wed,  2 Dec 2026 13:45:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219101;
-	bh=h5vIWLlSbKTxXVyubEyYOTJMyjIlGIBFbWFIQiNSyFM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=fB9NTKa8PC0iQN74OtYWDnM4usQjdESwwD/jrVax/JfuLcdb3wFmcWbn/S6r9qQYt
-	 Iml3iiOtAcBtUYv4R/uhTqkybOo+jwkVumBrK/3hVweAlwFhCaEV/c8YAIWX9rXm/V
-	 5DWbUltm7l7me9crd5oPb3RXEI9rSCErb2mekgXTg8d5U75yoc+k7sbOETiqlojzjQ
-	 fLmpcTAzjIbcINDsqngsRp8fDUrkLcKpNiyL1IOWm/HVs2Oy3XlfxnpeM1Q8MfotK9
-	 sHCLlolt903WdDAUiBcr5smj2TZRq909j9yKbyE/cU9pC3VQa/2JEHkdbsmURrDW0E
-	 1lepIwbJqNi7A==
-Message-ID: <2bf4e131-d44f-4d5c-b251-5d25d0a7b1ab@kernel.org>
-Date: Wed, 2 Dec 2026 14:44:58 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ezJCj7YG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796219253;
+	bh=OH2xPEvficnM99tWtKpoVS466piolu/9bEcYK39dDuk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=ezJCj7YGoKSG405FjB6i01kTG5VajmUsYwy8H9dWyH02XOb+s7kYe62hJ6Zoa1Mcr
+	 Di830QbT4yBB1rQHdhFcPBtvAlFa/7PoJ466SsWs7Cb075rVuJDGCt5uPSangakBiw
+	 gePoA+wufpCvdhmYpW8ZH3Kuh+odRlGv7+34tKhN6bhA4VKKEp2xiFw0O0g+kq7z5Y
+	 33CYAx64r4FOwDOWfGSTKKe05el70a4cj0aN8CkQc04MW4zCjVJkC1XJDa2/ClUW3h
+	 YFVZpHhnxM4fYTY61vB4XjwfspykY+n4aABb3Zn5De6yfJff9lMkLj4egvxcIS03oA
+	 Fhd0eDyv0+Jzw==
+Received: from fedora1.home (unknown [100.64.0.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bbrezillon)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id EE3E217E079B;
+	Wed, 02 Dec 2026 14:47:32 +0100 (CET)
+Date: Wed, 2 Dec 2026 14:47:27 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Philipp Stanner <phasta@mailbox.org>
+Cc: phasta@kernel.org, Steven Price	 <steven.price@arm.com>, Liviu Dudau
+ <liviu.dudau@arm.com>, Akash Goel	 <akash.goel@arm.com>, Karunika Choo
+ <karunika.choo@arm.com>, Lukas Zapolskas	 <lukas.zapolskas@arm.com>, Chris
+ Diamand <chris.diamand@arm.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard	 <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie  <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Sumit Semwal	 <sumit.semwal@linaro.org>,
+ Christian =?UTF-8?B?S8O2bmln?=	 <christian.koenig@amd.com>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, Xianzhong Li	
+ <xianzhong.li@nxp.com>
+Subject: Re: [PATCH v4 2/3] drm/sched: Add a
+ drm_sched_job_add_dependency_unwrapped() helper
+Message-ID: <20261202144727.71174d87@fedora1.home>
+In-Reply-To: <812d4ff157dfab49a019e85b04f609f10cfcbc5d.camel@mailbox.org>
+References: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
+	<20261202-panhtor-dep-skip-v4-2-f84482d7a49c@collabora.com>
+	<812d4ff157dfab49a019e85b04f609f10cfcbc5d.camel@mailbox.org>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -51,103 +82,80 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC] Media Summit 2027: one or two days?
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: Linux Media Mailing List <linux-media@vger.kernel.org>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-References: <adeb9e3e-ba93-420f-a9c6-f56a7d3b6bbf@kernel.org>
- <20261111142158.GA192350@killaraus.ideasonboard.com>
-From: Hans Verkuil <hverkuil+cisco@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261111142158.GA192350@killaraus.ideasonboard.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 
-On 11/11/2026 15:21, Laurent Pinchart wrote:
-> Hi Hans,
-> 
-> On Wed, Nov 11, 2026 at 11:12:00AM +0100, Hans Verkuil wrote:
->> Hi all,
->>
->> I propose to again co-locate the Media Summit 2027 with Embedded Recipes:
-> 
-> Thank you for taking the lead in organizing the media summit once again.
-> 
->> https://embedded-recipes.org/2027/
->>
->> That conference is on May 27-28 (Thursday and Friday), again in Nice, France, but at a
->> different venue.
->>
->> I have three questions:
->>
->> 1) Should we use the same meeting room again in hotel Campanile? I really liked that meeting
->> room, and the price was reasonable. It is a 20 minute bus ride from the new ER venue, so
->> that's not too bad.
-> 
-> It was convenient. The main downside was the very limited interesting
-> lunch options around, so we may end up in the same restaurant again.
-> It's not a good enough reason to move to a different venue, so no
-> objection against the Campanile.
-> 
->> 2) Should we do a two day summit? The Media Summit from this year really had too many
->> topics and we had to rush at the end. So either we stick to one day and I have to be
->> more strict with regards to the number of topics, or we expand to two days, but keep it
->> shorter (e.g. start at 10 AM, stop at 17 AM or earlier). Stopping earlier also makes
->> it possible to split off in smaller groups if there are specific issues (not directly
->> part of the Summit) that people want to discuss.
-> 
-> This is a more tricky question. Two days is a lot in a crowded week. I
-> understand that Embedded Recipes will be part of an "Embedded Week"
-> again next year (and this overlaps with the third point below).
-> 
-> We definitely ran out of time last year.  I'd argue it was caused by not
-> just the number of topics, but also their nature. There were quite a few
-> topics that were of interest to only a very limited number of people in
-> the audience. Part of the trouble is that there are a few core people
-> who are interested in most topics, so splitting in two groups for half
-> of the day would likely not be a great solution either.
+On Wed, 02 Dec 2026 13:53:58 +0100
+Philipp Stanner <phasta@mailbox.org> wrote:
 
-It's unavoidable, I think, given that the media subsystem consists of
-multiple sub-subsystems that are quite specialized and with little or no
-overlap with the other parts of the subsystem. Even though not all topics
-are of interest to everyone, it is still good to learn what is happening
-in other parts.
+> On Wed, 2026-12-02 at 12:34 +0100, Boris Brezillon wrote:
+> >  =20
+>=20
+> [=E2=80=A6]
+>=20
+> > +/**
+> > + * drm_sched_job_add_dependency_unwrapped - unwrap the fence (if this =
+is a
+> > + * container) and add the resulting fences as job dependencies
+> > + * @job: scheduler job to add the dependencies to
+> > + * @fence: the dma_fence to add to the list of dependencies. =20
+>=20
+> Not entirely true, this is the container containing the dependencies,
+> not the actual dependency. Right?
 
-> 
-> I wonder if we should try the LPC style, where sessions focus on
-> discussions instead of presentations. Some of the topics this year had a
-> long presentation for limited discussions. This would require topic
-> leads to submit the presentation ahead of time (with a very strict
-> deadline of at least a week before the event) in order for all attendees
-> to have a chance to read through presentations.
-> 
-> This wouldn't forbid presentations completely, I think there's still a
-> need for them for topics that aim at informing the audience, not
-> gathering feedback.
+It can be both: if it's a container fence, it's what you say, but if
+it's a singular fence, the fence is added directly to the XArray. It's a
+bit hard to express that in a short sentence, unfortunately...
 
-If we decide to have only a single day, then this is probably the way to
-go.
+>=20
+> Maybe just call  it "dependencies" or "deps" and below "fence" then
+> singular, "dep"?
 
-> 
->> 3) When do we hold the summit? I.e. for a one-day summit do we pick May 25 or 26? For a
->> two-day summit that would be May 24-25 or 25-26. I suspect there may be workshops on the
->> Wednesday (May 26), so keeping the Wednesday free might be better. Nice is not the worst
->> place to spend a day :-)
-> 
-> Yes, there will most likely be workshops, and we need to avoid
-> conflicting with them. I expect we'll organize a libcamera workshop
-> again. We need to align the agenda with the Embedded Recipes organizers.
-> 
+Well, the fact it can be both a singular fence or a container makes me
+think we should keep the naming vague enough to apply to both. When you
+think about it, it is a single dependency we get passed. We just
+extract non-container fences out of it when we're being passed a
+container, and add the resulting fences get added the dep list.
 
-My preference is to have a 2 day summit: see how that goes. But I will talk to the
-organizers first to make sure it fits with what their plans are.
+>=20
+> > + *
+> > + * Note that @fence is consumed in both the success and error cases.
+> > + *
+> > + * Returns: =20
+>=20
+> same nit, "Return: "
 
-Please, if anyone else wants to pitch in to this discussion, then just reply!
+Will fix.
 
-I didn't get much feedback, and I'm late following up to this myself since I was
-ill. So more feedback is very much appreciated.
+>=20
+> > + * 0 on success, or an error on failing to expand the array.
+> > + */
+> > +int drm_sched_job_add_dependency_unwrapped(struct drm_sched_job *job,
+> > +					=C2=A0=C2=A0 struct dma_fence *fence)
+> > +{
+> > +	struct dma_fence *inner_fence;
+> > +	int ret;
+> > +
+> > +	dma_fence_unwrap_for_each(inner_fence, fence) {
+> > +		ret =3D drm_sched_job_add_dependency(job, dma_fence_get(inner_fence)=
+);
+> > +		if (ret)
+> > +			break;
+> > +	}
+> > +
+> > +	dma_fence_put(fence);
+> > +	return ret;
+> > +}
+> > +EXPORT_SYMBOL(drm_sched_job_add_dependency_unwrapped); =20
+>=20
+>=20
+> But makes sense to me.
+>=20
+> With the docu:
+>=20
+> Reviewed-by: Philipp Stanner <phasta@kernel.org>
 
-Regards,
+Thanks for the review.
 
-	Hans
+Boris
+
