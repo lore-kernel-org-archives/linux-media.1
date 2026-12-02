@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796245711;
-	b=gle42I3RUiyJ5Isn9BrIGl5Wji384pIq58Ae7O4ERTvpPsejKvMmsNtVO/VIum1IhTZF
-	 wE1EcYLV527RPevz7/snOqViNbsFqEk5qw305fm/mhy6SEHz8i+SgDSn/Qfc9UShmGsoZ
-	 wekmTIu8kBS1YoeGuGvGwnLt+uXNEdHDptb5JMZ9KqfY7KBsXHWATzUhN0W1cs48GbCum
-	 4klndEoPk1wZX2hQxQBaJ7+qeIiQxQzew6moBfkaZajHXn1E3wqOUFs4dhGcxGuTYRcYV
-	 7isU0KDNsisBpLTJlYc4DAzYZBHs39z7AK3GzAvL6x5htGvVorLqry5JJogVWqJk+ZA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245711;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796249343;
+	b=NdHorzn3eTgI8skWSlA+C2Zpj9T/jSGr6JGdsutjsRsCIaexCMFoI5Ph/9ReCudVDTMi
+	 eIkW+0fgnwroYPPyAQG8COJS/PjDuYbxNs1QHRd6aQnSSBmcZ8X5yjYYfO17acuKSe6Kv
+	 FfZ1dPj6/d+m3Cn6Q2KDBQUJpadS39xwahbSEfWomM44d3d/vBoTyg0DVXrnqUP28HaYm
+	 gwnhQ/j4KS4zcdvYshADeYHq/CI22mZEWbu+3x5wDa/rHwWERqKD8tYEKCZ6jsqcpSWpD
+	 AVcgqeGv0YgvWX9kgiekw0H3CoOCUmuJHnhsCQms/kr27KXqLOkXGsJsQU3YiR0tbHw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796249343;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=QDLOwfecATTq1WLWYd2hl1Lto5HwYVay1D40RUTcWE0=;
-	b=sUQa6tX6JbTJTwu8OfS4AXWB7J5jqN42P6NLWv5nquGDjTOvrkhbUOc+9O4JsarFE1Wd
-	 ilm0mk+4BpGG4vg1B9Sag95MBfVWHFFB3njRhNCNWkjncxTI8sVR1porfyjNS9qMC4R3W
-	 DqYDGKmySvRUfOFeDvhL8A+8y9R41j99xgr0yOPtn121My+f9MPjYlrAOt+ZxEU3VRK/1
-	 1TM7oebg7tg4v9AO2ZHBdLvW7VQF7yBbsA6QDPaRAYUpvdk/eaULaSnF/9mh4lKxLMKFi
-	 089Ik/OCxjVQeHgunTRnSP3gSSuDCSTc3YNvfvfyx8wZEmMk7yPI5O7avPLXC4sX8cg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=j-ernberg.se;
-	spf=none smtp.mailfrom=j-ernberg.se;
-	dkim=pass header.d=j-ernberg-se.20260707.gappssmtp.com header.i=@j-ernberg-se.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hbKUK3QG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=bJXqcOy14U1kKLB6YZUVJyaOt0NjPjfwbJv2Hd7NCqg=;
+	b=oM2lMIb9sw5+/j+ECRplUZk1HUzTcwN4obX8T9NZXFUczmG6tpgT8gEA2IiWCIp+vE+v
+	 SmMcl+CIXVVls6c2+He50/8dmzZEYrgpqQkMW39GmDXOBB4sFhDfSyjtMeTok2EZ1ejdv
+	 jAJjV8hvxMdEW3Irh+ALj7OVRpWyZEiEz3G0N8OSeH0sAth6XLhUsO7fazeGhPZqJtEBD
+	 bij5uMuk7aE5Mrr4/WL24WFQ2v5vJ0ykuF7cYvdgXa1SOXvrkdv33nmJ4NmceQQQcu6HR
+	 msDXx/I7C5lu8jnW9exWViu03m+HmSt6YEvNjh6pQx4uP7+Nu/KIy9cmd8xt8CGdHOg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i7SBo7vH;
+	arc=none smtp.remote-ip=209.85.128.179
+Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46CF5606A322
-	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 21:08:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46CF5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=j-ernberg.se
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=j-ernberg.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 967FF606A32F
+	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 22:09:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 967FF606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=j-ernberg-se.20260707.gappssmtp.com header.i=@j-ernberg-se.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hbKUK3QG
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b59dfe466bso7202589c88.1
-        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 13:08:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796245708; cv=none;
-        d=google.com; s=arc-20260327;
-        b=HE+OAVBe1zn2Tpu+E3/Q5yl4zGmbBSRwFbs9jyAi3+CHjqw6TQaLa7R6c9AZzF+/iJ
-         uQh5ByKc4sBL6oCMbbi10iQJDuwPaKhuFFkUMVcwYPE+naWFvYCyZMVr/SrPVS2NYt2n
-         Ibw1upbzrianM8KXJS3DFhvvFizNwrDBeRT61jfdGyUPLWSz/xenrDIg3uc4dnU9O0jK
-         tjumUrU6FC0UWu49f1HELa+VdhV/pJ7X2wT3OpftRKaouz6sfL1Vk1XRAffApWIIJeG/
-         LQQtxPcijcObxgLvtzZm1IJinEsaZzVMWF58lZEWevl/EKxCOQPoqlHiXhJinnBknA0s
-         fGoQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=QDLOwfecATTq1WLWYd2hl1Lto5HwYVay1D40RUTcWE0=;
-        fh=SUHx3lxdVvcKTVR88pDt0PHq6iishJqJW0D71/wP8Fc=;
-        b=CK0p/TS89CMgRZaHmIvCRzRDziA3qejRr9SHqdejJqETsTuertaC4UdXI/+oeMBi8w
-         /a/oRphrdOVlQAFMxSWigdPjSz2RIsSFExtsgTdpD5lHXTPWVXPExUdgCF2tFjl11W/t
-         k/BggiMeUcGpbyu+2tgq11PtSfGYj5YXDcKU9UCOIM/GtezUaHZsFkynDQSt7Hr1glI0
-         BOb+tIfmcLBaBTNdPfaGKuAwzZoJy/L9J7WX+hL/XOeCyZjwAOCKkNdIGGY1D4+nEidh
-         tM1Y064LAob+UDsg3AiV9Ltr9GA356l51icN18gPZnvdOS3+W/LymRHeetY7dEUzAt3+
-         7n9g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i7SBo7vH
+Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b4d07494b0so3941777b3.0
+        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 14:09:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=j-ernberg-se.20260707.gappssmtp.com; s=20260707; t=1796245708; x=1796850508; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QDLOwfecATTq1WLWYd2hl1Lto5HwYVay1D40RUTcWE0=;
-        b=hbKUK3QG3JSTcm8QsUXu4eXEixLPscVmmZ6FDyRYI4+SlbiQUx1kFLUcShwL5l3S2z
-         X+Boz7g70nI8d2m073Ux2ht5tUaVE2Mt8Oi89Vp1rU+l8hVSO6luD6/d6fpBc5RdrWqR
-         HRXereyybo/FCw8Rxe/IXMRLKNVEAdRXNYFaPRIzbPljms+Iq9KEcxlAOFuElCb0s6f+
-         5An8Z1sG7BeayuS2Gwuc1VE6VXoLDZjJ7EtR42Q7sIB34k/h4mjiI6OxXqahNkvWJHeA
-         jADC1DM2zdbFHKrcknbSWwEvNXUEdXidleQh8XnWu/uzUsIFuu6iT4aDaStKOBMZYqt+
-         am0w==
+        d=gmail.com; s=20260707; t=1796249341; x=1796854141; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bJXqcOy14U1kKLB6YZUVJyaOt0NjPjfwbJv2Hd7NCqg=;
+        b=i7SBo7vHknxiMyJRTAR66XDAS7FgVvP1K/+grP7rUCgBipbiZGjS9CDGeZBsIJTPTR
+         6l7FerK7fFf/6UXdgOIqYdIKuMt7PSc8MrRkQOFEOSPrMrPU7uzudGGkN9rDwQsUKtxp
+         1xADHhCr+AdytC4IVE4MOTXLPQSdgjaeFGfM8+XiehjCKjBZ5eAmgq/r2r2CKQ4C8vIu
+         sKeQp2hFplawCbenB/1XNwDpNM93J/M7ptXdLsNDOMC7qb4BRsGyfKKhslS7cNeU76m9
+         GOJNFWUlYc6yfSzoHevf5kzAcVSsSxH2JJqLxBG9kdzh9awGZlFzqQ9kv0BXBWGNCFS5
+         90Uw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796245708; x=1796850508;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QDLOwfecATTq1WLWYd2hl1Lto5HwYVay1D40RUTcWE0=;
-        b=tr3mHh6Mh4gTXq6ZheNExk5yI47LGLbeTWqZh2n3vPmZQWIkaKVogeOwrlCpEzW7Tu
-         YWWUYujVMO3Qki8hI77+Xx2VBdm1oUCc/iZ4yCUeBrDKScxQJLHQZBz5f0oCQbIgXxp6
-         iULUXuDnnrJcIgpFWe6lJb6HF84nTkquBCgTbsMGTYxXhugrv8lGByp/dGG9ijfjWHe5
-         TieZO+aasnjEKwrvB1/3C8YNgMqkUhQxSgQIiKtJXKqKip+e48CAZkERTnGnzAuj0nAc
-         4pNiBBwLYWKyfr9T4GFzi7/pGjD+tk6Slfhx2z7is3ryGgqoj4M/AI6RmESGjLHK0YFM
-         78Tg==
-X-Gm-Message-State: APuU4Z9J8kf0mFi12m0BG43buKylYPNUpJ/2paDi03AaxVQuZeAn4rku
-	27qdZmqq63O8PO45g7TxShP/enBLniC4FI1cTAttkBwO2MUAOSBhd5f7r7ezBRvp17hCaXxlzhv
-	jyFieUVCfLmhxerFaGalpwJT9embBrFu1S2RKVH4cmuyrFPKQX3ZPS/kJGA==
-X-Gm-Gg: AZFdTZdL7JV+R0axraXuHxmjQ6hk138BwFxYDfLWpyI0FHvcSCOIkSEoV1o+BYEZ1K9
-	+W7RdF2WAIWthzi3fUERgLaKPKwNIBHVIX7wLDvPxINNThL1OYvcPD7Y0GfXPYuz/EW0jsyCaTb
-	4HVn9P9QhnnPS1WI1TAIRYD9Mm+YMqD/t4dIDOw8gEfc5rnZOQ6882bMrphRlRo1FVXTFvzxRaL
-	mjdOZZ3JCpGopSo3/3mWMV7AbfES4LCJl55co5OF2b1ufiaLpsPX5MKFnHMS5VlJVW85Jp0pbSl
-	ptHJupzNOcCXz8XGGmnQsVeWzEABIxWkYfuZHHL9pnJ9hHBJLaWhlKmwbDd4x//HUpKbsMZY8VI
-	gnAyoXXo4GKyfcPJQC1+f/09Qw5fIy3pac5OUY0mXvbTXPDwm9KiyOGVI19QzJCayiM41QHtFQS
-	0F+CNYdrORgUQuXVf4U871qww=
-X-Received: by 2002:a05:701a:844d:10b0:1b5:8f84:57c1 with SMTP id
- a92af1059eb24-1b58f8457f2mr23202668c88.21.1796245707751; Wed, 02 Dec 2026
- 13:08:27 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796249341; x=1796854141;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bJXqcOy14U1kKLB6YZUVJyaOt0NjPjfwbJv2Hd7NCqg=;
+        b=eYUcta8KGIpcPoqh1TjIsKi6qL4ua9IJ47V4j+9B6B/J62DA7GnPfyVwEU4pDFN09t
+         knuedKInc+rsvHDkMAe0HVEKVpu+QthxbYGUfyOu1Zw4hgbrwirBOh7br6qC1oxmcseh
+         itD/DVixyF8NL67yPojWz2zmoqceTVcyJjyX+PcXQS7kdRF+2uBypLx2hvo99i5E+8kE
+         u6SSAHWnDcU7OqQQgm9nrfzw/XtG5zBfWuKBqlG8m0fL9NlYMY998CbZBtUNVIWLEOHj
+         BVwhrq5N0kcz8qrKqkiqj2I/bsLLeMLDaWvX8Vq6qXCt12X1ECGlPv0B2FX+AvsETywW
+         v/4A==
+X-Forwarded-Encrypted: i=1; AL+hErF+BdwzcUWFwwIwMCzVZ579jCypsQWsQJi1r1Af/M7wY6PWBEJ14XSiAD6csaMWH9S8Z9syEqrrDOKbXQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+I0wLTD8GOU+rMbQrjlq6c1sEK2Sk9599JG9rRXwdTHjDbVKl2
+	ueXlrxRRDrWJc3Gfg73h25y6E/3UTX2QsnGUFQqEXjv0yvzPt50iiFq8
+X-Gm-Gg: AZFdTZev0S6ObUjwVmPzM/JuSwlxoNGB7JKMU5F5F26d6VmW9y4UIpMlBkuqED38c5U
+	rmuGKYKPgnjwDpOH4Zyzf2pXt0RjD0IX9y6SE3fe/CWO0PEWI95RyxMXn9SGs/I0HMw46x9ZRxC
+	80twSdH8JcdRGsoiuUW3TFYyTWxijDWxFqdi1MCaN6svnWFel78wshkD4rYxLnbN8M3UkqtRoMO
+	PuDAIapiGQW6EYnP1eK+t/lx27Ja+nhYyqDW+shqjHdxztP0BQgVut6cvkc1PbAn62G3dFFfrj5
+	71cfYmTJuS7Bi/1es07Prho5sWg0Y1LyCSjvM9Jqzgw+yMU8Z5j8K4LbRYxza4VOr/DRxk1Idbe
+	QwO2Yz+KTPMP+YoPVKNrq1Meb60C6J4bQalc27VZYkMlCKCQnsIrp4XAPCVek3fgeZZ3tIKMwJ9
+	xZp9bd7v5x6LUw2qHDvFJbyy/LnCt6+GL0u4mFfINI3WbdnSB0P3dwhOkF4IIthCDqPqelOt1MZ
+	yll901YH9hT7UD77yOlSgzQKkFEx83EuY7EunLA9fk74lcoCAEoTqbnl7BcpIXxN/jKWH5QcmuO
+	k/+3a7POBku8X0piuFdv3tl/hJkj3nS+HuhUoC8rbDJzfqT5MkLE5b2Eh26I6RlJFOahOEubB1H
+	xKin7la3Go+wG5uS1IuCGJDvzg3KK3yGAaeSr3jMzDCeZmRc=
+X-Received: by 2002:a05:690c:c4f9:b0:8b1:533a:e19 with SMTP id 00721157ae682-8b5f636af91mr874687b3.35.1796249341409;
+        Wed, 02 Dec 2026 14:09:01 -0800 (PST)
+Received: from DESKTOP-CCCBR7P.localdomain (99-107-70-189.lightspeed.miamfl.sbcglobal.net. [99.107.70.189])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b520c5b6f7sm164826497b3.9.2026.12.02.14.09.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 14:09:01 -0800 (PST)
+From: Liam Georgiou <epikman20@gmail.com>
+To: Hans de Goede <hansg@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	linux-media@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Liam Georgiou <epikman20@gmail.com>
+Subject: [PATCH] media: atomisp: Removed unused custom V4L2 control IDs
+Date: Wed,  2 Dec 2026 17:08:48 -0500
+Message-ID: <20261202220848.76736-1-epikman20@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -104,89 +99,63 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260918164751.3617371-1-j@j-ernberg.se> <68a9ff99-4d8f-472d-9833-f14e825a80cc@kernel.org>
-In-Reply-To: <68a9ff99-4d8f-472d-9833-f14e825a80cc@kernel.org>
-From: John Ernberg <j@j-ernberg.se>
-Date: Wed, 2 Dec 2026 22:08:15 +0100
-X-Gm-Features: Aa3M54rgoHx8AGVqUg1POQ8gGVkV2cw-52mUL1FkYs_YpsizPYgZPlgsxhxLPrk
-Message-ID: <CAAHg4ZiHAokViMQnq9YR3_Ph7BfvPLJ=fVH4+NMWLv53xRisYw@mail.gmail.com>
-Subject: Re: [PATCH v4l-utils] contrib: gconv: Don't clobber gconv-modules on install
-To: Hans Verkuil <hverkuil+cisco@kernel.org>
-Cc: linux-media@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Hans,
+Removed IDs:
 
-On Wed, Dec 2, 2026 at 12:01=E2=80=AFPM Hans Verkuil <hverkuil+cisco@kernel=
-.org> wrote:
->
-> Hi John,
->
-> On 18/09/2026 18:47, John Ernberg wrote:
-> > Since glibc 2.34 the gconv-modules can be installed in a subdirectory
-> > called gconv-modules.d to make it easier for 3rd party projects to add
-> > their own definitions.
-> >
-> > Keep the gconv-modules filename as is in the repository to keep the
-> > structure self-documenting.
-> >
-> > Signed-off-by: John Ernberg <j@j-ernberg.se>
-> >
-> > ---
-> >
-> > glibc 2.34 was released in 2021
-> > meson 0.46.0 (added rename directive in install_data()) was released in=
- 2018
-> >
-> > --- libv4l-1.28.1/contrib/gconv/meson.build.old       2026-05-03 21:06:=
-00.999985109 +0200
-> > +++ libv4l-1.28.1/contrib/gconv/meson.build   2026-05-03 21:08:56.23502=
-0477 +0200
-> > @@ -41,4 +41,4 @@
-> >
-> >  dep_en300_468_tab00 =3D declare_dependency(link_with : en300_468_tab00=
-)
-> >
-> > -install_data('gconv-modules', install_dir : gconv_install_dir)
-> > +install_data('gconv-modules', install_dir : gconv_install_dir, rename =
-: [ 'gconv-modules.d/v4l.conf' ])
-> >
->
-> I'm a bit concerned about two things:
->
-> If gconv-modules was installed before, after installing v4l-utils with th=
-is change
-> you end up with a gconv-modules file (from the old install) and a gconv-m=
-odules.d/v4l.conf
-> file (from the new install): can that cause problems?
->
+  V4L2_CID_ENABLE_VFPP
+  V4L2_CID_ATOMISP_CONTINUOUS_MODE
+  V4L2_CID_START_ZSL_CAPTURE
+  V4L2_CID_EXPOSURE_ZONE_NUM
+  V4L2_CID_ATOMISP_SELECT_ISP_VERSION
 
-The crux is that glibc gconv installs their own gconv-modules file,
-which meson happily overwrites given the chance. That's how I
-initially ran into the problem.
-I'm not sure how people are using this today without doing custom
-post-processing during their packaging, unless most users never need
-the regular gconv stuff.
+This works towards the "Remove/disable custom v412-ctrls" TODO Items
+"
+* Remove/disable custom v4l2-ctrls
+"
 
-> I'm no expert on gconv, so I'd like to have a confirmation that this is O=
-K.
+Nothing was using the IDs so I removed them.
+So they are currently missing
+if it is perferred I can come back and re-add
+them and just comment them out.
 
-I'm no expert either unfortunately.
+Signed-off-by: Liam Georgiou <epikman20@gmail.com>
 
->
-> Secondly, v4l-utils can be installed on old systems (often embedded) as w=
-ell with an older
-> glibc version. I wonder how easy it is to check the glibc version and kee=
-p the old behavior
-> if it is older than 2.34.
+Date:      Wed Dec 2 16:47:12 2026 -0500
+---
+ drivers/staging/media/atomisp/include/linux/atomisp.h | 6 ------
+ 1 file changed, 6 deletions(-)
 
-We're maybe in luck? glibc abolished the standalone pthread.so library
-file with the same release. [1]
-It might be possible to find if the sysroot contains this file, and if
-it doesn't, use the new method.
-Assuming we do want to keep the old behavior for older glibcs.
+diff --git a/drivers/staging/media/atomisp/include/linux/atomisp.h b/drivers/staging/media/atomisp/include/linux/atomisp.h
+index 7d7f57c2d..18a0c9684 100644
+--- a/drivers/staging/media/atomisp/include/linux/atomisp.h
++++ b/drivers/staging/media/atomisp/include/linux/atomisp.h
+@@ -855,8 +855,6 @@ enum atomisp_burst_capture_options {
+ #define ATOMISP_RUN_MODE_MIN			1
+ #define ATOMISP_RUN_MODE_MAX			3
+ 
+-#define V4L2_CID_ENABLE_VFPP			(V4L2_CID_CAMERA_LASTP1 + 21)
+-#define V4L2_CID_ATOMISP_CONTINUOUS_MODE	(V4L2_CID_CAMERA_LASTP1 + 22)
+ #define V4L2_CID_ATOMISP_CONTINUOUS_RAW_BUFFER_SIZE \
+ 						(V4L2_CID_CAMERA_LASTP1 + 23)
+ #define V4L2_CID_ATOMISP_CONTINUOUS_VIEWFINDER \
+@@ -867,16 +865,12 @@ enum atomisp_burst_capture_options {
+ #define ATOMISP_VFPP_DISABLE_SCALER		1
+ #define ATOMISP_VFPP_DISABLE_LOWLAT		2
+ 
+-#define V4L2_CID_START_ZSL_CAPTURE	(V4L2_CID_CAMERA_LASTP1 + 28)
+ /* Lock and unlock raw buffer */
+ #define V4L2_CID_ENABLE_RAW_BUFFER_LOCK (V4L2_CID_CAMERA_LASTP1 + 29)
+ 
+-#define V4L2_CID_EXPOSURE_ZONE_NUM	(V4L2_CID_CAMERA_LASTP1 + 31)
+ /* Disable digital zoom */
+ #define V4L2_CID_DISABLE_DZ		(V4L2_CID_CAMERA_LASTP1 + 32)
+ 
+-#define V4L2_CID_ATOMISP_SELECT_ISP_VERSION	(V4L2_CID_CAMERA_LASTP1 + 38)
+-
+ #define V4L2_BUF_FLAG_BUFFER_INVALID       0x0400
+ #define V4L2_BUF_FLAG_BUFFER_VALID         0x0800
+ 
+-- 
+2.53.0
 
-Best regards // John Ernberg
-
-[1]: https://lwn.net/Articles/864920/
