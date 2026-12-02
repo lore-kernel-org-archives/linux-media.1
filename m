@@ -1,54 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796215745;
-	b=IIOh5ogxpF04t79Ign/VvG3CDmrehI/tt6mSHybk7FfdBBYV+KW3dJGvxrk4w+bisDup
-	 MfCm2N/5RLok1gBTxHByoH2oZnz/xsbqdalqQl0Z+q5x2q9ODfhklxaU6Oab6vbwvutHx
-	 Zvyv/KR032TsHqo0yhffo2vyKBHmzhd7MCM7616P2E4H6lwGnNN6WgQ8+1DShb8wvNin/
-	 /QObsleP7zHeaagoPy7V6qc7LGzFTayoAwQ8iNiTlv+mFf6JVSHtYJKilXbecdhEl77XV
-	 hzI+9goqT1gDlMRdu1tI0G2Q6jkb1SLpRwtUOmG/90eVaArEzjaC5YOIvSQg5So9tmw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215745;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=fi5cqZz3i6KL1mfl56TEDj7zyPMI6zDPtEoxYMOZt20=;
-	b=cQAaOhwJlIAbwKzKv6z4p8R8ZjNAxh6e7/YI7hzrAjfHWkerDNxKsOHrfhNX4G98LFZC
-	 LJsTb9GR/VFFGgdUheLSgwG1V0YShDxLaY+WzDyz/JMrQk0wqYMLgb4oEPsN9/bS2izvA
-	 sV7HpgT1oTMHgVunULQgQmi2gwUNjwWWNnDg9kvhTj/TdxqBsgGXu3Ch5p4YR25+GXFvH
-	 B4oz3+JzY3dR9bcKXb67mexyWTB3LGCdvxtI2hHWDURgTnUHrvb6T3SoUV9q10EgGlWN6
-	 Ktct0gOTaqFWYTobYf50nbheoTqaKMQsoqS1sxFiog3OjfLBlFGP0Eym5SFN+tESewg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=jAZ6v1m1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796216045;
+	b=f3BxK6m0EVpGNpwHyPPwiEAwAgBXbKRwao9om52DPGUZ+we4uZcXkX0O8PyXljqZQfqS
+	 omYN0fKMvybFoJRsTX3S8HXP1W5ASHsqgZXv2ObsLyTSy0cDCEdhexQxzAbBBtxH1GFX8
+	 T0iPlVJHsliQGzrMpc8LMnCHWxJoUT3tAu49bkZV5dIhieMn2lj1tOPPL8ej9Fba8fTzX
+	 nJiVEhI+rCd2rRTvUlj5H4CSwHPuwKpXm9HRRYzO0Ksp+eS8lf2dEIHhUxeynGRxR0Nvk
+	 CEMF+L8ie9xDja8QhyayMX9aHLFjWqePgZLFCsGHCc8N/9lOY4pMRkLIP5pyMPKy3kg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796216045;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
+	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
+	 X-MBO-RS-META;
+	bh=wD/y6WmMKPKSbtEHCA0QI185XNcoeXSgqFS4rGc7tfU=;
+	b=3qaRdLb2ADtvoabThFMo9ylApLJwm0H596Els70Jonu3wWKRtHj74YvqQBluIpSaPhBk
+	 OkIhVGcAeEIWk5OQujhmKaPTG+I3OTq/WqHOLDhmNL/LqcC2n1GhzlMyHCLnM4AeutAdM
+	 qGytJcGUo+qGshoXIZh64FHUqJKRobDvETTIPX06/8PemeBecvt29Z70gWETiOUbzdvzV
+	 rr40CSVRAsKE1Ws7MkrRROVssEQiPSHq+6H9iSkBJfCA0qSqEQy3M8Jlj3Ljbuuql9GTr
+	 bZWGjNCq5S7CXXKnUqOidaayGE+lspvHu6L40SbiIEZK54EoSXqpy7+0Qvg0NEwJ9UQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=HwXIv4p+;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 622A1606A31A
-	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 12:49:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 622A1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8777B606A323;
+	Wed,  2 Dec 2026 12:54:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8777B606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=jAZ6v1m1
-ARC-Seal: i=1; a=rsa-sha256; t=1796215731; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=km52fMM1H8FB71s95x2PPVhvxujCVyfjKaYMbzGHVkufVX7UDh2kK6oNBN3qphN/YRTiHuoXV6QxgSCMO9ZM7ZRcnF6wRPzMNBmKo3RbNFJBix+zpN0QmZn7oiZthJgtuIE+4ZGJWRHZqBQWeatR2NmHvAzVpBPYQGxDKNVd99A=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796215731; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=fi5cqZz3i6KL1mfl56TEDj7zyPMI6zDPtEoxYMOZt20=; 
-	b=XOTeZasdq/gKm8QfAy4h7gyVAVHTEnp/Jg6pGkbBnqerMmL/IO/AECi6Sjn6wWOlAVHQdGv1XoG6dXQXP0F6aCFvZUfWVXdFjmT+ECISvYN1q6IVFOjcbsRP6uMATw4pTx/FtrQSCF49jNi0N8zW8GIooOYvIyVVpEnhzeNexPY=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=michael.riesch@collabora.com;
-	dmarc=pass header.from=<michael.riesch@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=jAZ6v1m1zhZOQ8dNuPjsWWl9XcpRfjPhFez1i+P/Q6wX1GKKO3Hju+PejbpXCnLcAiyj/TgDCQCXE9uKX/kNTpz+xndwG1ZiVpHnTLdXhlRmvSChBzvpF9Qt4a4kino5ivYgClmRwstscV6fcIwJPtyLUZPTZZooAxYW3WsWxrU=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=fi5cqZz3i6KL1mfl56TEDj7zyPMI6zDPtEoxYMOZt20=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796215729353749.9626376089551;
-	Wed, 2 Dec 2026 04:48:49 -0800 (PST)
-Message-ID: <dab2d7c0-7f8c-4ef2-bbcb-6af7e961208c@collabora.com>
-Date: Wed, 2 Dec 2026 13:48:45 +0100
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=HwXIv4p+
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jfd486PGQzMllQ;
+	Wed, 02 Dec 2026 13:54:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796216040; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=wD/y6WmMKPKSbtEHCA0QI185XNcoeXSgqFS4rGc7tfU=;
+	b=HwXIv4p+OcmxDEn5In9b+kM3W8HAQfj1Bk11A6QkXxZ4wcj3GTzabW5J6PcN5HhaLLeWj4
+	I3luE8Tr0gr17tdaXa+nNDT44mjmOktVs1km1LaatpvvS9z4bh5UQRBGXJVWb7gWoJNc4j
+	gBY8oJ2ePsYPc7BgY7QrW1kJvc3u1JgrVLe8/b5e90hZai2aD/DI+I6EkTKTPuTeSsPzOq
+	vKx0LTbCfTXG7WGba/Ux4EWmKfqGcWFaGF63ZaLHU4d3I/y4LdhCPP3nNm9lcodWgrt3bj
+	CLNl5xGaShVW7El3fCgpz0tnWHx1lxDqREbw3nMjr7U4ZIElzk7ovtBsP9Te9A==
+Message-ID: <812d4ff157dfab49a019e85b04f609f10cfcbc5d.camel@mailbox.org>
+Subject: Re: [PATCH v4 2/3] drm/sched: Add a
+ drm_sched_job_add_dependency_unwrapped() helper
+From: Philipp Stanner <phasta@mailbox.org>
+Reply-To: phasta@kernel.org
+To: Boris Brezillon <boris.brezillon@collabora.com>, Steven Price	
+ <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, Akash Goel	
+ <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, Lukas
+ Zapolskas	 <lukas.zapolskas@arm.com>, Chris Diamand <chris.diamand@arm.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard	
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+	 <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Sumit Semwal	
+ <sumit.semwal@linaro.org>, Christian =?ISO-8859-1?Q?K=F6nig?=	
+ <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, 
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, Xianzhong Li	
+ <xianzhong.li@nxp.com>
+Date: Wed, 02 Dec 2026 13:53:58 +0100
+In-Reply-To: <20261202-panhtor-dep-skip-v4-2-f84482d7a49c@collabora.com>
+References: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
+	 <20261202-panhtor-dep-skip-v4-2-f84482d7a49c@collabora.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,194 +85,56 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC] media: i2c: imx415: Add V4L2_CID_DIGITAL_GAIN
-To: petrkr@petrkr.net, Sakari Ailus <sakari.ailus@linux.intel.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
- Gerald Loacker <Gerald.Loacker@wolfvision.net>,
- libcamera devel <libcamera-devel@lists.libcamera.org>
-References: <20261202-imx415-dgain-v1-1-f9602627cbc8@petrkr.net>
-Content-Language: en-US
-From: Michael Riesch <michael.riesch@collabora.com>
-In-Reply-To: <20261202-imx415-dgain-v1-1-f9602627cbc8@petrkr.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+X-MBO-RS-ID: ac88e06489544a04de6
+X-MBO-RS-META: xif3keozzherjkouhpt9g5pgdk8ekhp8
 
-Hi Petr,
+On Wed, 2026-12-02 at 12:34 +0100, Boris Brezillon wrote:
+>=20
 
-Thanks for your patch.
+[=E2=80=A6]
 
-On 12/2/26 02:43, Petr Kracík via B4 Relay wrote:
-> From: Petr Kracík <petrkr@petrkr.net>
-> 
-> The sensor has a single gain register, GAIN_PCG_0 (0x3090), 0 to 240 in
-> 0.3 dB steps. According to the datasheet, 0 to 30 dB is analogue gain
-> and 30.3 to 72 dB is 30 dB analogue plus digital gain; there is no
-> separate digital gain register. The driver only exposes
-> V4L2_CID_ANALOGUE_GAIN (0..100, 0-30 dB), so the range above 30 dB
-> cannot be used.
+> +/**
+> + * drm_sched_job_add_dependency_unwrapped - unwrap the fence (if this is=
+ a
+> + * container) and add the resulting fences as job dependencies
+> + * @job: scheduler job to add the dependencies to
+> + * @fence: the dma_fence to add to the list of dependencies.
 
-May I ask what you are using in user space that controls the sensor?
+Not entirely true, this is the container containing the dependencies,
+not the actual dependency. Right?
 
-IIRC we restricted ourselves to the analogue gain because the ISP offers
-some digital gain too.
+Maybe just call  it "dependencies" or "deps" and below "fence" then
+singular, "dep"?
 
-Cc: Gerald who may recall the details with more confidence.
+> + *
+> + * Note that @fence is consumed in both the success and error cases.
+> + *
+> + * Returns:
 
-> Add V4L2_CID_DIGITAL_GAIN (0..140, 0-42 dB in 0.3 dB steps). As in the
-> hardware, it applies only on top of the full analogue gain: it is
-> inactive while ANALOGUE_GAIN is below its maximum, and the register is
-> programmed with 100 + digital gain only at full analogue gain. Both
-> controls form a cluster, so the register is written once. The default
-> of 0 keeps the behaviour for existing users.
-> 
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Petr Kracík <petrkr@petrkr.net>
-> ---
-> RFC: which way of exposing the digital range is preferred?
-> 
-> Motivation: 30 dB of analogue gain is not enough in low light; at the
-> maximum exposure the image stays dark. The full 72 dB range fixes that.
-> 
-> Same register layout elsewhere: imx290, imx335 and imx678 limit gain
-> to the analogue range (79d6b42e139b), imx334 exposes 0..240 as
-> ANALOGUE_GAIN.
-> 
-> Options:
-> 1) DIGITAL_GAIN applies only at full analogue gain, inactive below
->    (this patch).
+same nit, "Return: "
 
-Makes sense to me, especially because this provides some backwards
-compatibility.
-
-> 2) DIGITAL_GAIN > 0 forces full analogue gain.
-> 3) Values are added: again 5 + dgain 5 = 10, still analogue only.
-> 4) 0..240 as ANALOGUE_GAIN, as imx334 does.
-
-If this was a new driver, and if we absolutely need the digital gain,
-then I guess this would be my preferred way. This is because it's a
-single register in terms of HW and a single value that some algorithm
-calculates in terms of user space SW.
-
-But let's ask the libcamera folks, shall we?
-
-Cc: libcamera devel
-
-Best regards,
-Michael
-
-> I prefer 1, as it matches the hardware and uses the standard inactive
-> flag.
-> 
-> Tested on SigmaStar SSC338Q (4-lane, 3840x2160).
-> ---
->  drivers/media/i2c/imx415.c | 40 +++++++++++++++++++++++++++++++++-------
->  1 file changed, 33 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/media/i2c/imx415.c b/drivers/media/i2c/imx415.c
-> index 7bb27bdf1446..f3feaefcff54 100644
-> --- a/drivers/media/i2c/imx415.c
-> +++ b/drivers/media/i2c/imx415.c
-> @@ -64,6 +64,9 @@
->  #define IMX415_AGAIN_MIN	  0
->  #define IMX415_AGAIN_MAX	  100
->  #define IMX415_AGAIN_STEP	  1
-> +#define IMX415_DGAIN_MIN	  0
-> +#define IMX415_DGAIN_MAX	  140
-> +#define IMX415_DGAIN_STEP	  1
->  #define IMX415_BLKLEVEL		  CCI_REG16_LE(0x30e2)
->  #define IMX415_BLKLEVEL_DEFAULT	  50
->  #define IMX415_TPG_EN_DUOUT	  CCI_REG8(0x30e4)
-> @@ -565,6 +568,11 @@ struct imx415 {
->  	struct v4l2_ctrl *hflip;
->  	struct v4l2_ctrl *vflip;
->  	struct v4l2_ctrl *exposure;
-> +	/* gain cluster, both in GAIN_PCG_0 */
-> +	struct {
-> +		struct v4l2_ctrl *again;
-> +		struct v4l2_ctrl *dgain;
-> +	};
->  
->  	unsigned int cur_mode;
->  	unsigned int num_data_lanes;
-> @@ -712,6 +720,11 @@ static int imx415_s_ctrl(struct v4l2_ctrl *ctrl)
->  					 sensor->exposure->default_value);
->  	}
->  
-> +	/* digital gain applies only on top of the full analogue gain */
-> +	if (ctrl->id == V4L2_CID_ANALOGUE_GAIN)
-> +		v4l2_ctrl_activate(sensor->dgain,
-> +				   sensor->again->val == IMX415_AGAIN_MAX);
+> + * 0 on success, or an error on failing to expand the array.
+> + */
+> +int drm_sched_job_add_dependency_unwrapped(struct drm_sched_job *job,
+> +					=C2=A0=C2=A0 struct dma_fence *fence)
+> +{
+> +	struct dma_fence *inner_fence;
+> +	int ret;
 > +
->  	if (!pm_runtime_get_if_in_use(sensor->dev))
->  		return 0;
->  
-> @@ -736,9 +749,14 @@ static int imx415_s_ctrl(struct v4l2_ctrl *ctrl)
->  		break;
->  
->  	case V4L2_CID_ANALOGUE_GAIN:
-> -		/* analogue gain in 0.3 dB step size */
-> +		/*
-> +		 * Cluster master, also called for DIGITAL_GAIN. GAIN_PCG_0 is
-> +		 * analogue gain up to 30 dB with digital gain on top of it.
-> +		 */
->  		ret = cci_write(sensor->regmap, IMX415_GAIN_PCG_0,
-> -				ctrl->val, NULL);
-> +				sensor->again->val == IMX415_AGAIN_MAX ?
-> +				IMX415_AGAIN_MAX + sensor->dgain->val :
-> +				sensor->again->val, NULL);
->  		break;
->  
->  	case V4L2_CID_HFLIP:
-> @@ -790,7 +808,7 @@ static int imx415_ctrls_init(struct imx415 *sensor)
->  	if (ret < 0)
->  		return ret;
->  
-> -	v4l2_ctrl_handler_init(&sensor->ctrls, 10);
-> +	v4l2_ctrl_handler_init(&sensor->ctrls, 11);
->  
->  	for (i = 0; i < ARRAY_SIZE(link_freq_menu_items); ++i) {
->  		if (lane_rate == link_freq_menu_items[i] * 2)
-> @@ -814,10 +832,16 @@ static int imx415_ctrls_init(struct imx415 *sensor)
->  					     V4L2_CID_EXPOSURE, 4,
->  					     exposure_max, 1, exposure_max);
->  
-> -	v4l2_ctrl_new_std(&sensor->ctrls, &imx415_ctrl_ops,
-> -			  V4L2_CID_ANALOGUE_GAIN, IMX415_AGAIN_MIN,
-> -			  IMX415_AGAIN_MAX, IMX415_AGAIN_STEP,
-> -			  IMX415_AGAIN_MIN);
-> +	sensor->again = v4l2_ctrl_new_std(&sensor->ctrls, &imx415_ctrl_ops,
-> +					  V4L2_CID_ANALOGUE_GAIN,
-> +					  IMX415_AGAIN_MIN, IMX415_AGAIN_MAX,
-> +					  IMX415_AGAIN_STEP, IMX415_AGAIN_MIN);
+> +	dma_fence_unwrap_for_each(inner_fence, fence) {
+> +		ret =3D drm_sched_job_add_dependency(job, dma_fence_get(inner_fence));
+> +		if (ret)
+> +			break;
+> +	}
 > +
-> +	/* digital gain on top of the full analogue gain, 0.3 dB steps */
-> +	sensor->dgain = v4l2_ctrl_new_std(&sensor->ctrls, &imx415_ctrl_ops,
-> +					  V4L2_CID_DIGITAL_GAIN,
-> +					  IMX415_DGAIN_MIN, IMX415_DGAIN_MAX,
-> +					  IMX415_DGAIN_STEP, IMX415_DGAIN_MIN);
->  
->  	hblank_min = (cur_mode->hmax_min[sensor->num_data_lanes == 2 ? 0 : 1] *
->  		      IMX415_HMAX_MULTIPLIER) - IMX415_PIXEL_ARRAY_WIDTH;
-> @@ -857,6 +881,8 @@ static int imx415_ctrls_init(struct imx415 *sensor)
->  		v4l2_ctrl_handler_free(&sensor->ctrls);
->  		return sensor->ctrls.error;
->  	}
-> +	v4l2_ctrl_cluster(2, &sensor->again);	/* again + dgain */
-> +	sensor->dgain->flags |= V4L2_CTRL_FLAG_INACTIVE;
->  	sensor->subdev.ctrl_handler = &sensor->ctrls;
->  
->  	return 0;
-> 
-> ---
-> base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
-> change-id: 20261202-imx415-dgain-000c89ba284b
-> 
-> Best regards,
-> --  
-> Petr Kracík <petrkr@petrkr.net>
-> 
-> 
+> +	dma_fence_put(fence);
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL(drm_sched_job_add_dependency_unwrapped);
 
+
+But makes sense to me.
+
+With the docu:
+
+Reviewed-by: Philipp Stanner <phasta@kernel.org>
