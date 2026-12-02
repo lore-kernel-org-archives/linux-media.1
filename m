@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211264;
-	b=Z47+nMCYtQPWiDYmCE1PrNr9eVYBLKZKIZv+A4LFb3hH13e6VPNscMfsnJ84rWdZO5BK
-	 MrS15GwWhTPS7R+t7O0I4yhakS/02YqGKo67HrGgaUTyyGVIm8HoSpra8g6UJPVy53my+
-	 SWu2p52MY7DGJPIe2KMrTQ3XbEYhs9cOTh+f0tKHRESD0YH7SaXNvpIbes/d7EMQJLG71
-	 ZoLU8TTUgCbXBOYqO4q8/ZX4GIzBDItdTjOUGr/w3sh/P+WQ5b5l7LH5jcQe8aC0RSdvp
-	 Wto4UnXhOMouw8zY7VZ4EGVvfyo+RlAD8vVOhHvK8UgxLcTZNbO7EMgypDgomE88kDw==
+	t=1796211266;
+	b=gk0IqdUgaBhSwD6H+JNh29zoGUfuU5huskak3RT2/H4Q7etlqsvYq2ZDswBvYFTAYzF8
+	 oFXZUWZHry9S8FYsUhOh7bj5jKr9ATP6qcB8mB5ITksDogATkbmKWcpoZaBrSo0SVmW2Q
+	 3YpTsDQQfP50Pepcwm3Pf0LsSDsINvQ+SMMBQI8+gjwR35dZjanD1J4K5OCbZ5OunQ5pP
+	 4ZRmTBHqjeosUjPhQRdMDWY8BMU2HMpp1j82JbHvTBSm3muaNAxmLMT+3OUYts6Xc9AsM
+	 qoqrC2brMTih1Yeu3RG1qc1QUAJcaMqchkzvkohb/q7xZKLk876DTKPrlUB6a4PyRdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211264;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211266;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=xbkgf2FyfGtYR+c+qwEc8FhmxuWFdHTHV1fLJmiwcnA=;
-	b=vun6Mvk1kbR7OgFLZDdIou+XODkM9V8YPNv+xTPiQm4Sd/SB2rOup0Kk2i0kxPxK8H0C
-	 YdJ3zChpuyGZ/rqaypyVFgWTbkicZy9N0O3kPxZspffnuw3OY1/IEcWx24D3SMB1Uc2Qc
-	 ebxPcOWSTfCbxkrPOzrcTnql6KbJfGP3iI8bWUzDUEQNN4+ANYbF/tUcsLPeY1zpCX3f1
-	 N4LvrYoxDvH6xk0P4Hd7Y6A3kcPhV4VZKVoUZawseE7j7HhugiXC22ImHcC3gkz78nJg5
-	 qW2LqbOaBrNUsowzhHd4gYAfdGMWHWw1ar42aVzNt0mFQ+DYqDkkWRxFHt/La7nPboQ==
+	bh=qsefV9FFVvh1Y/nnMTyfyZkfgbSDAcMfHm0lT0vickM=;
+	b=kUpEvKdSARoRHYJCB5YhywVnWzO1JQtFxMKIlg4u5+5ZHz+bL8toLR5/BOC06h/2o0+4
+	 p5eskW3qxY5Hy8jFr0BVvzzMK2U2rM3av3WN9KX70yRiBMdJAopkY+mwokGbAE58ZKJcK
+	 NSOIyWqWivmKicbBS56n28PsdR8YTmLmiX+L/2egpNEedWMq+TLlVGqrXDRpWlGlw/a2r
+	 JJyrnQ2oTiyZFvhw3R++q8Sf5ygwFpxwMS9NJ89Os/GpvtpjSjd7ACiz1WgTLBnZmf8dY
+	 d/+NTEWKdRn/lnSMDRXIZAG962SP5I7zc2GLyI9xyRRDjTlmSHS/xwtfHNMcVnFaZiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Ypul5xxq;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=PkuULpHe;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5AEC606A32C;
-	Wed,  2 Dec 2026 11:34:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5AEC606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FBEA606A689;
+	Wed,  2 Dec 2026 11:34:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FBEA606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Ypul5xxq
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=PkuULpHe
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796211262;
-	bh=S7Re4baVkYTauCtLaR9GeC71c5W5oqG8l4HODG/jecQ=;
+	s=mail; t=1796211264;
+	bh=rjFytCva9RyhXtvDMc7icQRgtuGzcMfuA/rsPZ6G508=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Ypul5xxqjJisZlqysN5qilFMXHLVji9pTxfa/qqYQ7NzgxaAUd5V1NsprAaixjDmE
-	 Xfk/mTyrY8WD9v7z/NBiPMVLMg1vESEhSDW9xx9bla4O629EA/EUdAs8j+Opuy8pxG
-	 KP0p0e/fUCJmUOb3+C3GcE9k+H0SibkHHNkbXo6ZBoijolOvLQJCa/vRquhNngEqn7
-	 ZyVXnENhG/JxhZdsVxs8MSr1mmJ+R0qiG+OuBzj0/HJpDmZOTHe1DhlBaWuGpILcCa
-	 06JRaqi6e9aGMpcpoEZZa2V5QeRDWxMwj8cjrg8CTfEBbY8mnZUcZhRuPvqsCivb8S
-	 c38qOZFZTrMrA==
+	b=PkuULpHei2zhOQpv0m/rlpMA6BHV54QCK8rn3xmAwrnARvC3luwclvLzHeH+NTEvj
+	 M5vzxxou+AhBzEtsxdKbRAbJf8KdlGswmXy1+D3SHF12vF9IKpD3p1NeTaKAeCI/eG
+	 EzJ03o9v2phwZIQPtCKN0j9KS6l5Aw88IMLyddf4wkNhJ8BGuPdMDoEBJ4UN20Z+1X
+	 8HhlmdyQSe2QjaflGtdvLqaUewFpgJJhl8gT43/K0X9JuLZMdzDH32j75AJrcEhl9F
+	 7YtqUIP2ZEuYpU47iIvIXapzKtooXMDxRRgP7baDMRGTh6d3NYChgQfd/tAGBo9CQd
+	 VaCdfDtfXI0KQ==
 Received: from fedora1.home (unknown [100.64.0.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bbrezillon)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3B7B917E052D;
-	Wed, 02 Dec 2026 12:34:21 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 5532317E0A61;
+	Wed, 02 Dec 2026 12:34:23 +0100 (CET)
 From: Boris Brezillon <boris.brezillon@collabora.com>
-Date: Wed, 02 Dec 2026 12:34:17 +0100
-Subject: [PATCH v4 1/3] drm/sched: Eliminate NOP dependencies at insertion
- time
+Date: Wed, 02 Dec 2026 12:34:19 +0100
+Subject: [PATCH v4 3/3] drm/panthor: Explode container fences to optimize
+ pipelining
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-panhtor-dep-skip-v4-1-f84482d7a49c@collabora.com>
+Message-Id: <20261202-panhtor-dep-skip-v4-3-f84482d7a49c@collabora.com>
 References: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
 In-Reply-To: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
 To: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
@@ -82,98 +82,47 @@ Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  linaro-mm-sig@lists.linaro.org, Xianzhong Li <xianzhong.li@nxp.com>, 
  Boris Brezillon <boris.brezillon@collabora.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796211260; l=3357;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796211260; l=1173;
  i=boris.brezillon@collabora.com; s=20260429; h=from:subject:message-id;
- bh=S7Re4baVkYTauCtLaR9GeC71c5W5oqG8l4HODG/jecQ=;
- b=565h1nf93zHdsG33jhge7GU2vkfQM2Z9OVROURaYxwylX8DC21Z2snnrHR30Tsf9HvtiCSMIj
- f18+6goeTD7DWx0lMWNG5jP8tva8WDARMUQ2rRebjcxUQ8BwgYxBvaY
+ bh=rjFytCva9RyhXtvDMc7icQRgtuGzcMfuA/rsPZ6G508=;
+ b=XJLIQ4cE5ydR1WfnQ6qHkZ7AJkkQHcyjZkDCABK2Z1fJ0yO2A5SBJxa+7IRFluKJnXv+khfyQ
+ Rc1IfWHtPTCDVOpn4HkV7FGmqEYreOdold9rMnoWcHW7nMYHw1Nx7Ay
 X-Developer-Key: i=boris.brezillon@collabora.com; a=ed25519;
  pk=eN+ORdOgQY7d5U+0kA8h5bf67XdD8bhKbjD/TCHexSY=
 
-All dependencies get added through drm_sched_job_add_dependency() or
-variants that call drm_sched_job_add_dependency() internally. At this
-point, the job is already attached an entity, and we can do the
-same-entity check there, so we don't insert the fence in the XArray in
-the first place.
-
-Note that we keep the elimination logic in
-drm_sched_entity_add_dependency_cb() too, because dependencies returned
-by ::prepare_job() could also potentially be coming from the same
-entity.
+Use drm_sched_job_add_dependency_unwrapped() to benefit from the
+fence-coming-from-same-queue eviction even when fence containers
+are involved. In some cases, this allows to queue jobs more
+agressively and benefit from the pipelining provided by the CS
+ring buffer.
 
 Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+Cc: Xianzhong Li <xianzhong.li@nxp.com>
 ---
- drivers/gpu/drm/scheduler/sched_entity.c   |  8 +-------
- drivers/gpu/drm/scheduler/sched_internal.h | 20 ++++++++++++++++++++
- drivers/gpu/drm/scheduler/sched_main.c     |  5 +++++
- 3 files changed, 26 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/panthor/panthor_drv.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
-index 03e68b4102d5..39419b3ac552 100644
---- a/drivers/gpu/drm/scheduler/sched_entity.c
-+++ b/drivers/gpu/drm/scheduler/sched_entity.c
-@@ -473,13 +473,7 @@ static bool drm_sched_entity_add_dependency_cb(struct drm_sched_entity *entity,
- 	struct dma_fence *fence = entity->dependency;
- 	struct drm_sched_fence *s_fence;
+diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
+index dc8d0191aef4..d84ca3701bbb 100644
+--- a/drivers/gpu/drm/panthor/panthor_drv.c
++++ b/drivers/gpu/drm/panthor/panthor_drv.c
+@@ -7,6 +7,7 @@
+ #include <asm/arch_timer.h>
+ #endif
  
--	if (fence->context == entity->fence_context ||
--	    fence->context == entity->fence_context + 1) {
--		/*
--		 * Fence is a scheduled/finished fence from a job
--		 * which belongs to the same entity, we can ignore
--		 * fences from ourself
--		 */
-+	if (drm_sched_entity_can_skip_dependency(entity, fence)) {
- 		dma_fence_put(entity->dependency);
- 		return false;
++#include <linux/dma-fence-unwrap.h>
+ #include <linux/list.h>
+ #include <linux/module.h>
+ #include <linux/of_platform.h>
+@@ -637,7 +638,7 @@ panthor_submit_ctx_add_sync_deps_to_job(struct panthor_submit_ctx *ctx,
+ 				return ret;
+ 		}
+ 
+-		ret = drm_sched_job_add_dependency(job, fence);
++		ret = drm_sched_job_add_dependency_unwrapped(job, fence);
+ 		if (ret)
+ 			return ret;
  	}
-diff --git a/drivers/gpu/drm/scheduler/sched_internal.h b/drivers/gpu/drm/scheduler/sched_internal.h
-index 32d3ddb820be..b7afed36b915 100644
---- a/drivers/gpu/drm/scheduler/sched_internal.h
-+++ b/drivers/gpu/drm/scheduler/sched_internal.h
-@@ -122,6 +122,26 @@ drm_sched_entity_is_ready(struct drm_sched_entity *entity)
- 	return true;
- }
- 
-+/**
-+ * drm_sched_entity_can_skip_dependency() - Check if a dependency can be skipped.
-+ * @entity: entity the dependency will be waited on
-+ * @fence: fence representing the dependency
-+ *
-+ * Returns true if the dependency can be skipped, false if it can't.
-+ */
-+static inline bool
-+drm_sched_entity_can_skip_dependency(struct drm_sched_entity *entity,
-+				     struct dma_fence *fence)
-+{
-+	/*
-+	 * Fence is a scheduled/finished fence from a job
-+	 * which belongs to the same entity, we can ignore
-+	 * fences from ourself
-+	 */
-+	return fence->context == entity->fence_context ||
-+	       fence->context == entity->fence_context + 1;
-+}
-+
- void drm_sched_entity_stats_release(struct kref *kref);
- 
- /**
-diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
-index 85a49e219837..5f123a5e39ff 100644
---- a/drivers/gpu/drm/scheduler/sched_main.c
-+++ b/drivers/gpu/drm/scheduler/sched_main.c
-@@ -678,6 +678,11 @@ int drm_sched_job_add_dependency(struct drm_sched_job *job,
- 	if (!fence)
- 		return 0;
- 
-+	if (drm_sched_entity_can_skip_dependency(job->entity, fence)) {
-+		dma_fence_put(fence);
-+		return 0;
-+	}
-+
- 	/* Deduplicate if we already depend on a fence from the same context.
- 	 * This lets the size of the array of deps scale with the number of
- 	 * engines involved, rather than the number of BOs.
 
 -- 
 2.56.1
