@@ -1,79 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201214;
-	b=yGpODRBIPjHio9HDGvpswc43LCBYTOALxgKdVg8H9TJVEN2E1IvcaUvnuTygAOqC/qmx
-	 3QNRuLE28wN0Sn1JvMifkxDFbqecYoHVnwk5NhgVeIJu+60wHSqL0f1FJvfkxwLg17nkN
-	 9M/bOa1jFw7LYSJ1ADi0OuHhoW8RuXD6SmjnN3mhkfPuN/YQrcSkNM2PBJgw0qEZu6LUq
-	 9KBWzAxqbnVNyWHnP4AIntvgCm7DWqxtyVmuIPDVKK+Vxbfmwb7/Yiu87cIqwYgEfaObX
-	 7IjJ8Or2EZwDyLokHmrunKj5J799jLmvGa4fyUf38PJeZwmIy1zytSoSMlduvUvejrw==
+	t=1796201840;
+	b=h9QbnUVCwBmhFHuTclFnEacXtlhGgb9gbgRHiTZ1zza62kTaEc4Hc6jyHtJLlOBIuT+9
+	 yplwgAUn3MWl7AJRW7vkYeiR70mzWVpMH4E2qZ/jLygzZpv8DmKExPbeRfylIra8jw3LK
+	 fShRFq4WE/toRa15qFYjcfyuJ3JCJvPvs5A38figeOE4dtk8OFk9K5FGGwFHN12Vjbp9D
+	 yikno5Lkf74ku1HUZfSnjUKr0qzSRqTRvYyyZ28wwE5p3j9IMsFk/wW97biHMqPSrdlvF
+	 lB46mucQKabCx2/RzDOzyKmfFuWsqSRbbI9o1B60CAbQbMm2sApH7PhvfRLB1TQ32aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201214;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=SqLoADQqL6M+qrCqUAAr6qfZWhMX0sHSpNjBD7suNzM=;
-	b=u13sBlkn82XJntZ1j9Bg5QEYX0k2OqvpaHoOEkbwQlTlU0M6m3bM9FFnDS0KQHK5/kWX
-	 lFpwKwNnVNRhtyFFczwtL3kQ0jkcW9Zg8pm34rsH6LF2V4tDH/CsVrVPJ92cJAi6nY1SU
-	 p+ZLBXTT847ePmt6cGdBquz7+GDhpq1jETdZINnpph2xjWHavejeBsb/ohtqUYCiElI25
-	 kd2G0w8LljSvHhnV6Xfjg7JCRMXzWqZs+SrrxxkxFBpl3zopg/XpUTKJhKJRXOkuxgOyM
-	 dOJTJFanF6nYsd+yeDTG3CEiVHF1sEtoMYec3ITTVklZurZMdATOEmUQbXn6Ouwqoog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201840;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=spNgCHwmzZAzl1mZGl/F49y934cLmk82M74iN9pzy/I=;
+	b=a4qjO7T4+57gz199FleQpPGo5+HwIt7uTi+Cm4b1t6yVU8N2in4v9Ubo1aYTdjBNOSI7
+	 nSqIMzZdRy58j2NfZ2VH/saFKPdMiC/KVjhK5l02lG92j7941+2Lg2t2JYlOm53y3WeDj
+	 I3LMbiM/AT8gY/Mm2oFm85jA95ZELrGB0Kj/ErrOvDaUnOWqgp6uFO3PGFbEMkdoeRhRa
+	 VxPG7q0C0ksPI62XuNSPtadHjRyfRx3wujRWGQH1kq+sxyDQe4kYYtic2GTSWzMW4j9Ou
+	 MPm6OCSW+ofNkVzTbs0q1qJ5k9OvlRbKZjs0Dh8eVlfmndECiw2w8Is7PEho+Pqpkyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=noQQqEOL;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OKuH3JL6;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30133606A32D;
-	Wed,  2 Dec 2026 08:46:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30133606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B35C0606A322
+	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 08:57:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B35C0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=noQQqEOL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796201212;
-	bh=JzEhqohYI1bKLvrBw+4XtavhSvAsrrGaVORxv/V+GdE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=noQQqEOLXRwHiuMa/faAiC10AShmN7/xlbwLQO4F2eejSVVjuH7AAbFD99ut3Or5S
-	 JL5/oeXh2+fOyVrASi85CdKkR0vVT0WIcqXpdot5mYTwgZFh/WhyLdtAfFjGUroKNE
-	 HfI1NTAvKen6VZQPHte2XAqXollp9eAE4r4lf09lNudq92rpfItRAmfQSbyZgRUqiV
-	 uyg4WsNoSej+IFlL8+xPnHpnNEW8SyacZA+HHEjeeON0Y888XoDvfL+NNW3XHuqwOr
-	 NBL0hkny3Jmyq/ZIIwwIspFKPHLvIRj5l8Oxy1cl/utz9lYxE2lO+npLySOCRKorST
-	 RzgIkBhZ2Nhig==
-Received: from fedora1.home (unknown [100.64.0.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bbrezillon)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3687717E03F1;
-	Wed, 02 Dec 2026 09:46:51 +0100 (CET)
-Date: Wed, 2 Dec 2026 09:46:46 +0100
-From: Boris Brezillon <boris.brezillon@collabora.com>
-To: Xianzhong Li <xianzhong.li@nxp.com>
-Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
- Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
- Lukas Zapolskas <lukas.zapolskas@arm.com>, Chris Diamand
- <chris.diamand@arm.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Sumit Semwal <sumit.semwal@linaro.org>,
- Christian =?UTF-8?B?S8O2bmln?= <christian.koenig@amd.com>, Philipp Stanner
- <phasta@kernel.org>, "dri-devel@lists.freedesktop.org"
- <dri-devel@lists.freedesktop.org>, "linux-kernel@vger.kernel.org"
- <linux-kernel@vger.kernel.org>, "linux-media@vger.kernel.org"
- <linux-media@vger.kernel.org>, "linaro-mm-sig@lists.linaro.org"
- <linaro-mm-sig@lists.linaro.org>
-Subject: Re: [PATCH v2] drm/panthor: Explode container fences to optimize
- pipelining
-Message-ID: <20261202094646.7cac808f@fedora1.home>
-In-Reply-To: <PA1PR04MB12199E5EAFD9467022C94F4FA924C2@PA1PR04MB12199.eurprd04.prod.outlook.com>
-References: <20261201-panhtor-dep-skip-v2-1-1b38efda8a0d@collabora.com>
-	<PA1PR04MB12199E5EAFD9467022C94F4FA924C2@PA1PR04MB12199.eurprd04.prod.outlook.com>
-Organization: Collabora
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OKuH3JL6
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B274cSH2398155;
+	Wed, 2 Dec 2026 08:56:04 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=spNgCH
+	wmzZAzl1mZGl/F49y934cLmk82M74iN9pzy/I=; b=OKuH3JL6j5xy+xOXMD8Tik
+	TeKLGtwL6QiHGPuDJkM2dpYokJ5kQGI9C/F7UDe8ScNqH/1NgcG9GjSxT2LfdpYa
+	e+eWHIKB2sRr5ZnrI5yse3I1qUFRQa628gCQkdvsJzhqEBkGJODUfGRzeIJ+L1UV
+	0/B1uoUpZKw3chVCxjY/hMkNyf6RbSDvUxb3VK1lLxrCJH9KQcE8j2+y00836KOV
+	RcH0pbVbngk5GqMz1b+CYFoO7Iwib+8ZKEtrVMbse/eX55f3Y1v/NvVvrMj/BxCh
+	EsnPxnsg0Zxx2jFO/q5ehkn1+wj829I+s+g7qGIX7sLUsgOFR166OdYtoVsf+04w
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmt8uxt-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 08:56:03 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26nIHW3858173;
+	Wed, 2 Dec 2026 08:56:02 GMT
+Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv2qxt-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 08:56:02 +0000 (GMT)
+Received: from smtpav04.fra02v.mail.ibm.com (smtpav04.fra02v.mail.ibm.com [10.20.54.103])
+	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B28tt5U29688532
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 2 Dec 2026 08:55:56 GMT
+Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D827F20067;
+	Wed,  2 Dec 2026 08:55:55 +0000 (GMT)
+Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id BF5B12004F;
+	Wed,  2 Dec 2026 08:55:54 +0000 (GMT)
+Received: from [9.68.16.159] (unknown [9.68.16.159])
+	by smtpav04.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  2 Dec 2026 08:55:54 +0000 (GMT)
+Message-ID: <b7b1e0b6-05fb-4ede-a1a4-1fb5ffde7a8b@linux.ibm.com>
+Date: Wed, 2 Dec 2026 09:55:54 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,15 +86,123 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 02/13] mm: Zero memory during shared memory
+ transitions
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+        linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+        Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>,
+        Pasha Tatashin <pasha.tatashin@soleen.com>,
+        Pratyush Yadav <pratyush@kernel.org>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+        Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+        Marc Zyngier <maz@kernel.org>,
+        Marek Szyprowski <m.szyprowski@samsung.com>,
+        Robin Murphy <robin.murphy@arm.com>,
+        Steven Price <steven.price@arm.com>,
+        Sumit Semwal <sumit.semwal@linaro.org>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Thomas Gleixner
+ <tglx@kernel.org>, Will Deacon <will@kernel.org>,
+        Russell King <linux@armlinux.org.uk>,
+        Benjamin Gaignard <benjamin.gaignard@collabora.com>,
+        Brian Starkey <Brian.Starkey@arm.com>,
+        John Stultz <jstultz@google.com>, Mark Rutland <mark.rutland@arm.com>,
+        Radu Rendec <radu@rendec.net>, "T.J. Mercier" <tjmercier@google.com>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        Christophe Leroy <chleroy@kernel.org>,
+        Ritesh Harjani
+ <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>, Ingo Molnar <mingo@redhat.com>,
+        Borislav Petkov <bp@alien8.de>,
+        Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+        "H . Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
+        Rick Edgecombe
+ <rick.p.edgecombe@intel.com>,
+        "K . Y . Srinivasan" <kys@microsoft.com>,
+        Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+        Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
+        Paolo Bonzini <pbonzini@redhat.com>,
+        Vitaly Kuznetsov <vkuznets@redhat.com>,
+        Andy Lutomirski <luto@kernel.org>,
+        Peter Zijlstra <peterz@infradead.org>, dri-devel@lists.freedesktop.org,
+        iommu@lists.linux.dev, linaro-mm-sig@lists.linaro.org,
+        linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+        linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+References: <20261116091137.94252-1-aneesh.kumar@kernel.org>
+ <20261116091137.94252-3-aneesh.kumar@kernel.org>
+Content-Language: en-US
+From: Christian Borntraeger <borntraeger@linux.ibm.com>
+In-Reply-To: <20261116091137.94252-3-aneesh.kumar@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: 10i3VDPe3pJhFIHfEtc-jOpnMqP5Pxtt
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzNCBTYWx0ZWRfX7etrvizCsX4h
+ K1hikU2K/0xrVFcv8rHDjKFOjWidN4KLsQ3CTu7SuD0vxaLH7liYqxiGlkMA1JTYWp98Rl6hKLm
+ nvG5EJ/G5weABmxtZPMKrqAIoJs/GWVyI+DoBDvfSVWeLImJUxA1jqBZtWcX4yM+qEHVkXrVpS5
+ p4bsolN52Az2nhOO+j0IqvtYwKWwtst2MNvZwUQwI+cWYPXE5ySgLe6cfiVep33FXCDnzg/Q3Vf
+ 08rapd6/ZBmmHpLFoaV1c41YaPUCw6IxLVe62v5IJiMpv0xfLLh+JVfKYRnLmuDipJZ0gIdmwcJ
+ a8EN6GYyNtfqfPbSWxjzPUzCOJv4TBQpg0GpRv459pu073msCD1HsITu49t5rEOsqPXHCwHRtsH
+ 2TAKwH4ZqlvrCaQPKS8aQrHgyE0OQGruYWwNulsOoesCHrugOZfel0ev3ZhDvvGieXD3WQX77F2
+ hy3Gd4wDstx35iQh9LQ==
+X-Proofpoint-GUID: RhXoBCJpc0whtapR92P6aGtGte9-I4n5
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzNCBTYWx0ZWRfX9T3/EhEeBCDK
+ 88MquWpADeGSLc8DXIIBatXna6CiNM+EWEe9vrsYOjN0U+BEToISpo7Ev/3gfo5Kdk96mX92xpi
+ iPhwEpamsuYIi7Ljc/7JPSFFZ51WO58=
+X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b0fdd24 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
+ a=95sBkpiFIwu-DRD_llIA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
+ lowpriorityscore=0 clxscore=1011 spamscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020034
 
-On Wed, 2 Dec 2026 03:41:17 +0000
-Xianzhong Li <xianzhong.li@nxp.com> wrote:
+Am 16.11.26 um 10:11 schrieb Aneesh Kumar K.V (Arm):
+[..]
 
-> Hi Boris,
-> 
-> The v2 patch is causing kernel panic when run glmark2 on NXP i.MX95 board, can you please fix the kernel error?
+> diff --git a/arch/s390/mm/init.c b/arch/s390/mm/init.c
+> index be7e009e7b59..fdacd9380286 100644
+> --- a/arch/s390/mm/init.c
+> +++ b/arch/s390/mm/init.c
+> @@ -129,6 +129,13 @@ int set_memory_encrypted(unsigned long vaddr, int numpages)
+>   int set_memory_decrypted(unsigned long vaddr, int numpages)
+>   {
+>   	int i;
+> +
+> +	/*
+> +	 * uv_set_shared() exposes existing contents to the host; see the data
+> +	 * leakage warning in share() in asm/uv.h. Clear private data first.
+> +	 */
+> +	memset((void *)vaddr, 0, (size_t)numpages << PAGE_SHIFT);
+> +
+>   	/* make specified pages shared (swiotlb, dma_alloca) */
+>   	for (i = 0; i < numpages; ++i) {
+>   	
+	uv_set_shared(virt_to_phys((void *)vaddr));
+s390 parts look sane.
 
-Yes, I've already replied to myself saying this version is broken and
-why. I'll send a v3 shortly.
+Acked-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+
+This is the right order to memset before share if we want to guarantee that the memory
+does not expose things on s390.
+The only side effect could be double zeroing., e.g. the default swiotlb pool gets
+an extra memset (memblock already zeroed it). Should not matter I guess.
+
+All users are basically dma and swiotlb users and then device drivers like virtio
+use dma_alloc_coherent and do not call set_memory_decrypted directly.
