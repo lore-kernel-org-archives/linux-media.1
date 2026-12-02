@@ -1,132 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796175046;
-	b=LoY50tVWHvJpXNIN7akBlwe4EbKyn9ApOcAFTO+8fY3TxHuNWBgni52hmIbsnHVu32fd
-	 Qy631g+iiNXbFQ34kCIN8hT6ucb+VBS0sUWW9r7xWVBXXTD94q1ZKK/S9y9h3ui5kJ7lj
-	 ezSx4mpm5hO/m6RTqBABA0zCThpEHeZIq6O/pU05Jfxa38hU4Q97Iv+OR5vHMX8txgsLO
-	 4IRQpiJgeOURA8LwM4qYbbEml4a/GL8ImrKikmRl/8WsvH8DJaYG1I9Alat3dldrF7iZl
-	 gdsdOqk5HhBt2oyPmsbXp7R8h5+8mhaSRXCYKa6rjR+X6zyOfF84x6yGwSt/W9KuPZw==
+	t=1796175232;
+	b=lg8niLO+Nkj3cQ9w88RyOC30xwESeqYB/656j22Kd0ufvIlvJ7C8g4iqsf61+axx9wKe
+	 MZk5qmOa8It5A9hI2v2ucRhNtzK+cAiFqDkyo8Cd2cqIqmcO+rBjVcsw7GXYdXPo27XVu
+	 2hWaMnT6mL2DymeME7+Avt3vwT+6kh+FnbPKOHWTlSmNeFnehA97wKaiqg5hCyrNqGp1V
+	 oop6ZHbe5H6dKkGyrvXe26tXgJn8S8e/LQVOL8+Lpf6I1QUbrtfEYU0R1sUNTORpFiFbi
+	 tfErE4Dmm/aucnA3qL5Kr3fZ9n1dUmM2vBzjPkCFVqprReGA+Fr7sDBS354MLKoXraQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796175046;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=VcUZtXBpZV3hq1xptmeqiTmPBPnOG37CB0gnMZjEpPQ=;
-	b=n6OVInvXgyn2hyzRMA6K6AYnjZ/7xDIM6bqPu5iIeivgIMT+jHImzNI853NfHDOGZ9Sa
-	 lOU+DHN5M0aQLmtM9Zxmp+/6pqVaT9fragMD6/95HffdyjtgI9t0HF4lOfQK0oz17AZsA
-	 +9f/Qbx8tLiwRsWIGo/asIyGpJ3Ozpx/qnEykADjneW+LyfA4FtUlyNWKOmv7G5C//BJ1
-	 EE4DHLAfGSPCVoB0OlC9PYVgV+QrQusDLVefVrzl1jr//wkq37Ivjsa/s9a9lvXo8NlRm
-	 3rs9QLB6libCAZ/WfpYqEJ0IFtH73PmN9S9pjWVd+bJIWq3SMICf/YxY9/KbL5Vq9Hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796175232;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=ewJ8EFmlYCxgZ8f4j+eoXgy2UWExcE1eGDwXEh0YEnE=;
+	b=z8NDPme1OraSxvYjFrcLQwcf9EHZxRKgcmCXhuzHs3ANGzgPGLAdZ9lCxjN51UsayIDl
+	 l63QQx9pp9rF+JpTok3mcsA7Ycl+PKpmM4Os8kUGq7A5RptKK/flh3KbOrOOEHCHDcupx
+	 IO+joIzS0hmorxaL54JuJ5haO8wOtoi8XJ7SMz/6QwhqW7sNYWyZ2OdfYVrV341cI20EO
+	 c0xSB032QuJt1kbA5Uk0WzRKv2EbK8ZmxyBu/EdbqEgqIvlaGmMlSJvsIFFhDqk7ysYwd
+	 R5uyB+fKPMFt9om3zzoTqO8AHqn4cadau3xrDZ0S6n3nAJuRJYU8Xb1BBBrUD+DSIgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=RzGJBypn;
-	arc=none smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=CyrXTc9l;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4BC6606A327
-	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 01:30:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4BC6606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D28F5606A31A;
+	Wed,  2 Dec 2026 01:33:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D28F5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=RzGJBypn
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55d2d380f6aso132169231cf.2
-        for <linux-media@vger.kernel.org>; Tue, 01 Dec 2026 17:30:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796175044; x=1796779844; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VcUZtXBpZV3hq1xptmeqiTmPBPnOG37CB0gnMZjEpPQ=;
-        b=RzGJBypnxqUv0oLWpqeWbyZhnXKki3Bbo0OWHBesxF1n3n2peOuFhjdqT9hvMklW7S
-         4JULiCC1zoups8kyhXvOvshQF502u6Y9a58zt2zFk/Ak+P1meJmuwbDADvI9ARfcMKBt
-         gPJCBhz7lnlnPEv2SO4LQIUcwdDEnLvHpngOQlbQ3MgbJ8YwTK609NNYJQR1LwbNPsP2
-         Hu835z3vbSQlUmlc3Kmr10Vju6MOA2iHQDlcpIM4hM8uHrxboFB+9B+edZMOhWzhXYxq
-         jBmxgfIyoHGVBrc7RGF3TlK8NgQpThjTnx9GF8/cAs5fAG5g3ms7t44u7aTNSfSb/mxx
-         dKtA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796175044; x=1796779844;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VcUZtXBpZV3hq1xptmeqiTmPBPnOG37CB0gnMZjEpPQ=;
-        b=AhjGXKHkA2bbcZN9USGKQeOuBIa8GoysfZsyh6z5PJcgC0W3RvkPTrC8MFfiwl8cba
-         B5Xoq+SSOswL8anHvEq95AI66SfzqWMQV8+xEV0C+8P5FqKWKdwWeXuMpL+3Ovj7zrVx
-         zSQBchwpfaTtLFM3RCTHc+E/Qn5BuE5YQsX++GO6+pvsy5f4Wv6SYBavxqXp0VB5xHfY
-         06hKoSTne3aOnEvuRy2OrS5aMJ/Yz2sPu0f+x7/P/KpsUI7tsjWnLhl3BaxOIRamVYAc
-         MUHxqvIGi7kMsnOW7zf6VGn4qEAdzMVa+ogmApxXm158IP3wG+e9JEdyPzwJOrKA3FNM
-         KMYg==
-X-Forwarded-Encrypted: i=1; AL+hErHYIvZccebU2+7c3C91qmDjHFBOJ92SSOf8MdJLDZ064gVHNjuO1AdqRL1gykChri2UqHjWlxxgnAGQdw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+EJHxphQjSLAaT/OOFB9yUSjPID0ShCEor76Q0F9nEMM6MbdwT
-	DJddjlgrS6RSvwK38c/3CGPwZIGHzeklmwMNIsNGR2Fkwxdboc/x62HyTADgyKRyr7M=
-X-Gm-Gg: AZFdTZcyLYQDfxF1uPByFyrQLuC4LgJc1rG8YIstxIrrEz8LTSpdEXX1n8OJ/+Xkk6N
-	mmd82zQ7bTVHzUpgxj2pukOp9R+O/gAX/SDAbfqB+bCt+GfxBKr7a/J0VTk+6riyP2F8A1XQT7j
-	jBOcrJDJEIjcSqyt548oDit8hRu+j7nNumcxLWd6CBxRIlLu29rxTpIrxsaD8wjd7ba0l5mzR60
-	SIOeF6GiZeBeOCDgtTKabbkK8rUOcaWOciGH4XX0rX8/AfO8ijOmXy812xAEk+hH/HlbFVlo+p9
-	5/DFXB/jjt8u3/1XbePIRCf4hsYEkjY5PWefADe+CZaq7X0SQQR+3/nlZSMJd2gDa9rVGTN9YJF
-	1cy0VWDH21HfnvzBulcHWsnyUQacAZPHZqLqTuEEMbhDV12KLoEKRfU91J0CcRj5JBg3s0nHJPr
-	cpkY2+CBaveaaWSV8OUcK4UZnLeC3pOB2eeQNBpKzVERjH6FmRyg91RNBp0Q8w7XNaUmmSTwkp4
-	nAjoGWrqrmWi+cIJ6dfmgLFCf9Q6uSSG4x8Zp4KL459JZ6KFgrMIdl7SZf68yXT8xxgmt1ay8XG
-	CL8zqZs0phQYYzZLKhdoT3+clw==
-X-Received: by 2002:a05:622a:ab0a:10b0:55d:bd82:16b3 with SMTP id d75a77b69052e-55dbd821b79mr299151141cf.77.1796175044341;
-        Tue, 01 Dec 2026 17:30:44 -0800 (PST)
-Received: from ziepe.ca ([142.177.118.84])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9217efd0637sm181779596d6.42.2026.12.01.17.30.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 17:30:43 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xYZBD-00000002Dzt-0J13;
-	Tue, 01 Dec 2026 21:30:43 -0400
-Date: Tue, 1 Dec 2026 21:30:43 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Dave Airlie <airlied@gmail.com>
-Cc: Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Alistair Popple <apopple@nvidia.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Simona Vetter <simona.vetter@ffwll.ch>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Vivek Kasireddy <vivek.kasireddy@intel.com>,
-	Dongwon Kim <dongwon.kim@intel.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Baolu Lu <baolu.lu@linux.intel.com>,
-	Felix Kuehling <felix.kuehling@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
-	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
-	linux-rdma@vger.kernel.org, iommu@lists.linux.dev,
-	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-	linux-nvme@lists.infradead.org,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org,
-	Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com,
-	treding@nvidia.com, jhubbard@nvidia.com, chaitanyak@nvidia.com,
-	Leon Romanovsky <leon@kernel.org>
-Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
-Message-ID: <20261202013043.GC351887@ziepe.ca>
-References: <79d62f9a-cea8-4149-a673-7ef86942410d@amd.com>
- <20261127125753.GS246011@ziepe.ca>
- <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com>
- <aw1S9_aGYflXPzjU@nvdebian.thelocal>
- <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
- <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
- <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
- <aw6MunWRlt-_MIke@nvdebian.thelocal>
- <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
- <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=CyrXTc9l
+Received: from killaraus.ideasonboard.com (M106072015001.v4.enabler.ne.jp [106.72.15.1])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 458EC2E9;
+	Wed,  2 Dec 2026 02:31:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796175070;
+	bh=0Ila9dLExK8wk+byvhIkYveNr/g56fwWTdF80PMoH50=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=CyrXTc9lQAcUlcjCiVJ4RpfvoxOciF5jYweQzT04Qkserdl+T6UYK1Hj3sySJy6F2
+	 TvXpMkauf/oZaWNrAAH3SUDn/+38t+aVGHxQppiwhzzIfTl1koccjbpGbi/Dw9gfNT
+	 l5UgVd5PtxZT3gCa3J4qhBkMexPh8kPfeAdDGg3I=
+Date: Wed, 2 Dec 2026 10:33:43 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Geert Uytterhoeven <geert+renesas@glider.be>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Magnus Damm <magnus.damm@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Kieran Bingham <kieran.bingham+renesas@ideasonboard.com>,
+	Paul Elder <paul.elder+renesas@ideasonboard.com>
+Cc: linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-media@vger.kernel.org,
+	Phong Hoang <phong.hoang.wz@renesas.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v4 00/13] media: rcar-fcp, vsp1: Enable on R-Car X5H
+Message-ID: <20261202013343.GA406412@killaraus.ideasonboard.com>
+References: <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-0-1b2072e8c37e@ideasonboard.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -136,82 +75,37 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
+In-Reply-To: <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-0-1b2072e8c37e@ideasonboard.com>
 
-On Wed, Dec 02, 2026 at 10:47:28AM +1000, Dave Airlie wrote:
+Hi Paul,
 
-> I think this is clearly where the divide is. I'm with Christian here,
-> the exporter allocate the resource, then it owns the lifetime of the
-> resource. In order for it to have complete ownership of the lifetime
-> of the resource it needs the ability to remove the resource from other
-> users (i.e. importers). If the exporter wasn't to free some pages, it
-> should have all the information necessary to do so but traversing a
-> list of places the object has been imported and a method to forcible
-> unlink it from that side.
+On Mon, 09 Nov 2026 22:34:21 +0900, Paul Elder wrote:
+> This series is based on Geert's
+> "topic/rcar-x5h-ironhide-scmi-cpg-mdlc-remapping-v4-rebased" branch [0].
+> A branch including this series is available here [1].
+> 
+> This series enables the FCPV{B,I,D} and the VSP{B,I,D} blocks on the Renesas
+> R-Car X5H SoC.
+> 
+> [...]
 
-If you change iommu mappings without telling the driver you will
-create data corruption as new mappings can fall to places the device
-is still doing DMA.
+I've applied the driver part of this series, excluding the vsp race fix
+that needs more work.
 
-The driver MUST be involved in any reclaim/move/revoke process and
-DMABUF already has APIs for that. Managing this lifetime is one of the
-main things it does.
+[06/13] media: vsp1: Support full VSPB on R-Car M3-W, M3-N and E3
+        commit: f2fc5e1264f49abbe71fa21e7a2f28de6c772277
+[07/13] media: vsp1: Add device info entries for VSPD on X5H
+        commit: a5061a05af8591309976a1e8885daadcae9f3c7c
+[08/13] media: rcar-fcp: Handle resets
+        commit: cc8142c0e415a7849c356997c3039fde6e094bc2
+[09/13] media: vsp1: Fix access to reserved registers
+        commit: 2c7e4592dde57195d40b1662aa556b73decf35cc
+[12/13] media: vsp1: Complete buffers as queued in start_streaming error path
+        commit: f75bcea38973859c4b4dc430e92e68792e522b96
 
-I don't like this notion we can trust one side more than the other, it
-isn't like the exporter drivers are amazing clean things either. There
-is a reasonable level of nannying..
+-- 
+Regards,
 
-Importers are expected to unmap. I think we have to consider any one
-that doesn't to be broken. You can't fix broken with more broken
-things like force DMA unmapping and hoping that there is an iommu,
-then hoping no corruption happens to crash the system.
-
-> This directly conflicts with Jason's idea that I'm not giving
-> exporters the importers iommu_domain. I think we have to break this
-> deadlock to move forward.
-
-I just saw someone in drivers/media do the most insane thing with the
-new DMA API, unbelievable. No matter what we build someone will find a
-creative way to abuse it.
-
-We need to have a 3rd party "Switzerland" if you want to keep this
-direction that limits the exposure of either side to the details.
-
-> I think I'm still with Christian though. I think you need to export a
-> "dma-buf" with a list of supported both platform and device specific
-> types that it can be imported into.
-
-This was the entire idea behind the mapping type series, it came out
-of Intel asking for support for ualink.
- 
-> for dma-buf the import meta-data is the struct device, the output
-> meta-data is a mapped sg for  that device.
-> for PCI P2P, import meta-data might be just the PCI address of the
-> importer, snooping, atomic access?, maybe we validate it can be
-> reached, but then we return PCI BAR + offset/length lists.
-
-No, the output is always a dma_addr_t, the dma api natively supports
-P2P. You have to decorate it in a special flow to make it work.
-
-Also nothing uses PCI BAR + offset/length. If you want to make that
-you can in your own "Switzerland" <shrug> but it is an unnatural
-interface in practice.
-
-Even the P2P permitted placement selection shouldn't be open coded in
-drivers, this is a bit tricky to do well and none of the DRM drivers
-get there.
-
-> for iommufd, import meta-data is the iommu_domain, the exporter maps,
-> and hands back the correct table of addresses
-
-FWIW it is a huge pita to make things work like this inside iommufd
-and if it gets messed up then iommufd will explode in a bad way.
-It is so much easier to feed through phys_addr_t since we already have
-this infrastructure.
-
-But if that end up being the only thing that we disagree on then fine,
-but no giving it directly to any DRM drivers.
-
-Jason
+Laurent Pinchart
