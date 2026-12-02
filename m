@@ -1,88 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211674;
-	b=kSWk/3hiuxfwE1t9tFQYFNHfkS3nCHT1/Cyj00p1vwAbOmu9ysWzJt3IL/hiJgZLnLcX
-	 eQ5g4mKukq1m5ee9PTKMyFFyrWK2qU2shBiX20X4W7ExsIYbTmZ/LxqmUHDX7go5KtbZR
-	 eSQ0F/Oytlls66CvC2fs0gyBtRkcGJGirlUALoSJFdrOrQAQOL8A6w8+rIH6cCvAopNil
-	 AX4QdyrzHGGgmgti8hC1dT6YhDwKhHm9UfoPO/StxcxhL6LRX7DL7LFqwhbVVnHcJOoUT
-	 VUZiW5923/w22QvzB7skD8UybbmMfxWEm3HBd1FgvcKl2ZUwK2Kw/KvSpY34O07eZ/A==
+	t=1796211725;
+	b=30DpBwYZtxqjb9LpgiVo+t5YW2fmeZ63U/hOHk3tSQ2m49kIE2GrSTq90A4RiJYM/nRI
+	 rRRV/MlM7OciXAvNwqp9s8mHwuBpXi4fmsjYvdxszzXFQDrjtbL6ApK7m3onKkU4N7nQB
+	 cKl0LcFuyPrMYaQ0YKL6GGMHNEZcg9aQPM0qnzRoSOwop+WcjgHJgYJBiJdttMupmd6X0
+	 SG+hq3lOtmqjlYTNUTNSsqdmCR0M1cHBytOxZotM8mFratzWcbeYmeAARr2YznZHlu4eR
+	 AG6sYzhKOMiGYPHEr2KtKiJHIWMzkDvyJ5ahdjCfFAlv+xH8m+Igp7uif/RZ6HNKh/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211674;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=VNp12YEnvd0ryL09OTM4yDACw+B7mRG2efhueX/BrKI=;
-	b=ITqWygKhMov6drYhAy+55zIi25sqn0Yd22Wjwtu5E03l2g/OhfNGimms+Ntaejxt4hmZ
-	 6vuz1SESB80UesYLlPI/Dm7+WTPe012CYkpJhQnoD/CIDKyQuRcO80WLlRs3E+4sIhj2c
-	 f99cPV5aMzrHPu27x6OK4Fsjod8TBP6JiVWGbIZhHvfjkltunLnicfgAzWaWRKmAMz4Ur
-	 lyAPw/wJmAnN5eRxisb1rVbeG7UcIcG5zCVPq62PLUaqfhV/3/BPCjnzCsfeQ6ypTvVf0
-	 1LaWtwtwNXcv19dtzvyykD0cQvNabeXhOiJ1TuVgsYYHmSdcWVQdqMMoPTihYGOx4ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211725;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=AI6r4WvqpeX+Za98Q8RmhrmymDvKGObxTZAH0ROB1po=;
+	b=VPZa3tzKDpn67xifC39vW3NM5xKkmnpp7vh5nKB42DXNy2tNmA4DN0XHMZ+QxaG6kdKV
+	 aRo7HmYlzNWR6Y/AQA9eJKqoQ2Tqy02jSmRNNA3bxlqSvXCfPwvWiOio4/fn1sk+Btg2H
+	 rMNX1880WYwOwl1tFbAqUpKws3HHYXagI2mlnh2AqtUrQQWn64GYHJP7Y1RXNHeDwb8DF
+	 uoVpjMD6wTSc6JVkILqn8V6K07C/jw7th34TZohS/BxnLIWzeCSwyc8h7PAB+Cb2wRBHp
+	 tywJu8D/L7mK5HaoIiOFrj8Px2yIoT04DTSxoW6FaJw4kHyQb2N3lqXpbNLxtymoniQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLLc+0Ui;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A5pTUUbP;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B55D606A323;
-	Wed,  2 Dec 2026 11:41:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB1C9606A31A
+	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 11:42:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB1C9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLLc+0Ui
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 594D61F0089C;
-	Wed,  2 Dec 2026 11:41:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796211674;
-	bh=VNp12YEnvd0ryL09OTM4yDACw+B7mRG2efhueX/BrKI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dLLc+0UitJ7wM3/uSF9kVvnwtMpcsBgu/jjO6PZ+dmmIT284KAV2ca9hjP21wt5DK
-	 eTgoII32Q6k45FGhrw7P2K8Z56YV64YdLCASAvcR21InNif4AGGAdjkFrNxjUibV/u
-	 DHjfJIS0JqHdL+y3hnulAMxmsqK4kKBii62ehJeZM4+HSc5CaVYygpskMZJU3lJ3lY
-	 QOgB0mN6xWSzCCXKPE6v5QDpmRnHrcYBMMxuTRSXQrC/mDX2Ahj/7SfiNtQH+5LTCG
-	 BTjNLLXufRaFUyk2U9Sg9HWykL15xfT3muM7ajDrGVCjJ/mm70ZJ5pr+X2k5kWIWEg
-	 Uh+pHLp1jPivw==
-From: Philipp Stanner <phasta@kernel.org>
-To: Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	Matthew Brost <matthew.brost@intel.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Lyude Paul <lyude@redhat.com>,
-	"Joel Fernandes (NVIDIA)" <joel@joelfernandes.org>,
-	Boris Brezillon <boris.brezillon@collabora.com>,
-	Yuvan Shen <yuvi.shen@outlook.com>
-Cc: rust-for-linux@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	rcu@vger.kernel.org
-Subject: [PATCH v3 9/9] MAINTAINERS: Add drm::JobQueue to drm_sched's entry
-Date: Wed,  2 Dec 2026 12:39:15 +0100
-Message-ID: <20261202113914.1660411-11-phasta@kernel.org>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261202113914.1660411-2-phasta@kernel.org>
-References: <20261202113914.1660411-2-phasta@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A5pTUUbP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796211725; x=1827747725;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=AI6r4WvqpeX+Za98Q8RmhrmymDvKGObxTZAH0ROB1po=;
+  b=A5pTUUbPg13aayR2+Ew1lyxL2YVq8eRwyL6EtrYhLHsUUmczw0Rns0qy
+   K7JcaDyzyaApQt4+6/UpobfLzIZSIOr2wpKJ1T6Cd5Hgh5xWNGv0lXz21
+   69w7e6+iK1Hhu0SItxdtDW3XgqyjZ2igj2Ox218CV4Z8fYZD0ORKYh7x5
+   5ULA9TlfjrGS/LVKOk2Eso1PIB2B7e/ikH9SKkVdvptUIrd/eYOY0JdMO
+   6++wYX38l4dklYgMElo3KpTekOaHt5MK0fPDVUpWzqRhWVdtHXb4Zlip0
+   OurVuU5wSBgy1okiyxkWxGbQ/lusnkdpkSWLnkXWyQXKGgDbpveCelUHQ
+   w==;
+X-CSE-ConnectionGUID: nxGZpL48Re+RizUM1zineA==
+X-CSE-MsgGUID: wrRIIxWnQoC+UKJNpknQVQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5095514"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5095514"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 03:42:05 -0800
+X-CSE-ConnectionGUID: lAm2GMKASIOUVFat5UT5aw==
+X-CSE-MsgGUID: WFIhE7k2QIq7MEEuKzdQPA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="13605326"
+Received: from pg12hl01tchew6.png.intel.com ([10.107.246.123])
+  by fmviesa005.fm.intel.com with ESMTP; 02 Dec 2026 03:42:03 -0800
+From: vunny.sodhi@intel.com
+To: linux-media@vger.kernel.org
+Cc: Cosmin Tanislav <demonsingur@gmail.com>,
+	sakari.ailus@linux.intel.com,
+	chang.ching.yew@intel.com,
+	kris.pan@intel.com,
+	vunny.sodhi@intel.com
+Subject: [RESEND PATCH 0/2] media: i2c: maxim-serdes: fix format and status handling
+Date: Wed,  2 Dec 2026 17:47:27 +0800
+Message-ID: <20261202094729.3847088-1-vunny.sodhi@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -94,29 +82,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The DRM subsystem now provides drm::JobQueue, a Rust dependency manager
-and load balancer for GPUs with firmware scheduling. Since it resides in
-the same problem space as drm_sched, it is reasonable to maintain it
-through a common entry.
+From: "Sodhi, Vunny" <vunny.sodhi@intel.com>
 
-Signed-off-by: Philipp Stanner <phasta@kernel.org>
-Reviewed-by: Gary Guo <gary@garyguo.net>
----
- MAINTAINERS | 1 +
- 1 file changed, 1 insertion(+)
+Resending with Cosmin Tanislav, the MAXIM GMSL2/3 driver maintainer,
+in Cc. No changes.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index d35cdeb5f730..e4ff2dde1780 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -9267,6 +9267,7 @@ T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
- F:	drivers/gpu/drm/scheduler/
- F:	include/drm/gpu_scheduler.h
- F:	include/drm/spsc_queue.h
-+F:	rust/kernel/drm/job_queue.rs
- 
- DRM GPUVM
- M:	Danilo Krummrich <dakr@kernel.org>
+This series fixes two issues in the Maxim serializer/deserializer
+drivers:
+
+- Correct the MAX9296A video pipe status register offset.
+- Resolve V4L2_FIELD_ANY in set_fmt.
+
+Khai Wen Ng (1):
+  media: i2c: max9296a: fix video pipe status register offset
+
+Sodhi, Vunny (1):
+  media: i2c: maxim-serdes: resolve V4L2_FIELD_ANY in set_fmt
+
+ drivers/media/i2c/maxim-serdes/max9296a.c | 2 +-
+ drivers/media/i2c/maxim-serdes/max_des.c  | 3 +++
+ drivers/media/i2c/maxim-serdes/max_ser.c  | 3 +++
+ 3 files changed, 7 insertions(+), 1 deletion(-)
+
 -- 
-2.56.0
+2.43.0
 
