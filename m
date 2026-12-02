@@ -1,59 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202048;
-	b=5s12o69AnaaX94TxH8hA4NTNBYXSj3k0K8vtXw4lQQfeaYelqiqd0nYy3sZeX3wY9sLA
-	 d/UYAg3iDsPUbqj7ykr3bt8XCXWGWlbVxK2A2lcJ0psNlX+y1xWIZS0Sxwb7tGw/Px7P1
-	 CZeDeH1N+CYW/7mBqIqnW/G65o40fXlueu9fpIw37Zgsn2reCShrlS3CC+6iu6RAUj3an
-	 XC7OgIw25QKE7SvrTdiVQ0H3B9NE2W2ByjFVGgtRUGFhS/t3/oJbmNswNjDyXJVZp+boC
-	 yBM50Ew0UaQ6/XHATIb7rsJNckSHSnROsKrzB4Oe8iDvf8Aq2kA6yIxUr8vY4fYYbhQ==
+	t=1796202194;
+	b=4ikAl551xhjaN0PR05w4hZHT8A//ATa2uh9t4Aq74hdIFPXa3n8UnIvN33e7kl8TqZyB
+	 BS5a4FoVdPj9ItDcC71ycM77BizZTR7RKxFwwJ5PzLGv6YxP79oEcvdGO6v3tnDnRyvGE
+	 H9Xsmh2FjbC9dGdwZ227rQ9KbjfixCxFGZ3BvXU+weDdWZ/2b227LOzjHxmwjq+WByu3k
+	 XDvZvpytENmLRnB+60vHuuwM3yvAMz6luNFUobS4Hca1zEMepi6UbNbEHd2oazXRwOBAl
+	 WGSEK+BhMMOCXCAyhIf5KDSUKW0sitaerq7A7zCb7MmpwBEMvmTe5ZPS7V4vHlVLTsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202048;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=PYrDZ1Wll2HwxIlRNwoEZUXOsNd8ybXXYEzHCiRei6U=;
-	b=cbJFL4UY6u7QporZMDHZ3A0GjsvdigMqvxvVqRj5KhIQZMt5s8VYgj8VBQiFRTFXvqIa
-	 zBCJexHgoSvVpot8AXkoNx4s3K6eazagE0LqAczJg63KPQ53cs2OnCWvG3/9MICT3TKJH
-	 +w0fniY60bH8f8uTjsZK9AdRYVrVZZVrvyykOHAt8ilVWbagGTYXX+aCybHg8IyVzr9QM
-	 aMEo0a46C6t6jX/DuNclWGKEBCNK4FFv1cRt6gps7azD9hFVzLpTW41Emyc9+WQaLdycG
-	 asr0/nuXenQ3D+zLEXz+uT2QCHzDm89riNKcOBhFCEaUYuH/RPngeXino/TOHvz5+kQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202194;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ubFP/AhR+vWCtPM+b01/569xFBgeiNopbJXfyFmuTAg=;
+	b=jE8HGzKBvSyUFywkq+fzZBm0fgin6G8MsFu2e4DX3odNk/M4P6gTOhnH5QKMdy0lE60l
+	 wOq3nixKQNqTtNo/hFglW4Yff6hJlNHfs+EDvCGF6L5XP4VtGnmh3cF0HZJ1YhdCDNR7x
+	 nuEBI9F+eyj/EvQqhywnBa48kWXOQI+pbdzDTqLbQCcvzjXmJDLr1FAKYTQ4knlFqG90q
+	 4T9wxSRc7HBFopcxn2i8f6TqWwwzAYyzUwkohwEIhIf753bI0w/706BR9tu+0VIGxZHea
+	 zkf67S07hX9chKAKJO4O0oTxugCaQ//2QMx7jgpEf8XnyFJoFVqz3WTeRmXZkrCPbTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jJNA8Vax;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=BboVaRoL;
+	arc=none smtp.remote-ip=185.125.188.123
+Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1331A606A322;
-	Wed,  2 Dec 2026 09:00:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1331A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94BFF606A339
+	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 09:03:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94BFF606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jJNA8Vax
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796202045;
-	bh=WPb2H0yvGsvnVGw5oH6WQzBa6s7qwAXcULQHgRuYt/I=;
-	h=From:Subject:Date:To:Cc:From;
-	b=jJNA8VaxEN4AdA3LEFUlCIH5eb4itbYL5zY59BEK7EK2Q1KU25tK21uY2hac7wt1P
-	 iSbvNz6kSQnsxCQiyW72iUgQyR+Scl9l+CAYSe/zSjQpG/cDpxLpW/v4ojyWRIL1YG
-	 tmHZzMbPAB7qel81ferKHFpq7NoZIBdA7IP/8ALsJw3wl8ge7LIKGixjO40QEpBdU2
-	 qHTAfs5rEzSOg8sHSw3QrirOTumZT16KoyRNUxo81KSv+EWzP4UtPh1GSXquCqPi+A
-	 kcBHzjb4bBRobWleD1Aw062EAsE0q8sBfiqLWgPkYfrDrV7vzfcp5xeppfjDotKend
-	 hEc6Z9S/I9h6Q==
-Received: from fedora1.home (unknown [100.64.0.11])
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=BboVaRoL
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com [209.85.221.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	(Authenticated sender: bbrezillon)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id E9CCC17E054F;
-	Wed, 02 Dec 2026 10:00:44 +0100 (CET)
-From: Boris Brezillon <boris.brezillon@collabora.com>
-Subject: [PATCH v3 0/2] drm/panthor: Improve job pipelining
-Date: Wed, 02 Dec 2026 10:00:40 +0100
-Message-Id: <20261202-panhtor-dep-skip-v3-0-81c141ee0461@collabora.com>
+	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id D8A243F1B8
+	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 09:03:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1796202190;
+	bh=ubFP/AhR+vWCtPM+b01/569xFBgeiNopbJXfyFmuTAg=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version;
+	b=BboVaRoLR0nWkyRM00ME+koNBPi/se8QvmL+MMVLYNW0r0fiyBA2yLSlCgK3hmByY
+	 RZ/WwOkBIlpI+zN6wenR0F155xNcnw3XBpHw6X4a/uTNB/COEfP40WXgeyI0qpANSO
+	 cpfUhg7jPs15VE3TdlkFM8lunlub9VopaoMWokkKtPgg1xos66GEyW1bj8JCKfmJdg
+	 Gj5GqCUzBK2GLwGTuYu3QQiqWmM3MXpqsA3bAPAL//AfvBeBynWQIMGRAdxRP+XwVw
+	 etepv0b1du3NU27NhybwsxgSJ1bi3QwVCjg8b5WDIDA0gh0ev3rjImpKeCHwJqIj5J
+	 DvxFe51p70tQd3DT8Yi3/UK3nzUDVAjid6Ab2BEk8OzFjuKLlqtkTfzubNb8S/MJpa
+	 R7SklaxyCwLyIggYxoPgy5UNyQHlqRX7/qXdB8YhpkKJ4X/TVS73jrlM7v2m88uuO5
+	 SvBJwSoluwWbL2TbOpzZxU5Vj+GBQlRi44nF2EKkmQJtnQg+MfOHQobGXjgHBkC3bC
+	 Kyy5U65OZtkSWkRrVhLb9LzsXArSdlNziFZZQf6daSepOQn2YQberGhWn27QhvfujO
+	 IC2quAqQpj+AejOFn1IikufE/rXRSO2WAUiiy1KYYCYwyeeIxMwqkUrTVBB+uTsyXl
+	 COOza/Zvl/Q69NbYtA5uhk5U=
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-48e0af48c18so7843049f8f.2
+        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 01:03:10 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796202190; x=1796806990;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ubFP/AhR+vWCtPM+b01/569xFBgeiNopbJXfyFmuTAg=;
+        b=QIcB+0XvCykTQiNLEwCEYw4ULiUpQK3jOLTQOMzZZ7rGgBl+cmRYNRaV5PvC7fIHuH
+         J0CMuvh2ayDvN6WXGeS3PmrJ6SCrD9pYUjfxlmVQCU7EDze+NbYggMkDljUd5YrEviUu
+         7ONj140qTksXERvqgakR68gFbDqJh1aZhbJ7iKIunfJOsTVQlruCDvNMn2vKxbOnGAzE
+         4XloqjwdmfOakaoDN/L17IbL1KiDaMu+hpRJkUQ5daKCKba5kVyO65Apo33/lSNNTcfJ
+         KoW+f8n3/Ev9BSnZndAhXNJ+fF/tXCV8qMjuxkP7yrE5awoi/dO4GjB+dQN6vzFWqTDz
+         vcmA==
+X-Forwarded-Encrypted: i=1; AL+hErExVMVKAdMdrlq8Q0eLGM/ZZEmHC+ryy6XZ8EpacFzOLRqPH0OI5woPUMvRT/2MrKiIGmksNArqTjXbjA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9RJqLbdE4N5pvOP772jz7CNms31pU+cNUnw5XyYemloNV2cgDU
+	9Msk9u654x4y9IU5SDJus3iK91ygjP+oQ2+3XPYXRKx/QLrKICVdFaPugpWvHjy90JcpzPFPwmN
+	DIaSyrxZ/X5uVoTPlLaK4lBGazrpSwZtdq9RxgcKT7j4Bu4zpQL92M74GBBdwrqONM6mSrXb5NB
+	9waoUG
+X-Gm-Gg: AZFdTZd7xC1jPpjfJZP/FMCg5Jg/j64vB81GAAuqDbhBwca2odZBHopo+sPl3eAqH9h
+	DJ2qM6sU3YuI56X9goleq5zwEP7LwapbIxrdkei3dgrgD7VMqu+QVupsWeu5KwdDaA4qjUFyYqd
+	SmcnHUPDAvChGjFYz/qE0bfhydNU8wzRxG3kL5dfsW0n4rjH5OKdXANVFVY9msxTinQWEBVmNN7
+	p7ah2tWNNtDGfbhZrbHZzojfR65417LUzIrkUp50I1ONGPEJZyQmx64auBrPvnaUElBn2nWMdve
+	fbiYdu5Sk+IMKTleJ59IUKDTQ4WUND0qOfwhiu1cWh64LUbUeGUAf0s7G9Tns5E6FcUpN1ziJwP
+	53Ens0//q70FP+PIkCbICsU5Uo3thhmkzkFR5MpanrLTPrh1n7mk+cr+lBbGVlOZc6BLe51QM71
+	Nxm6/TLFtEn5LaT0/+7RK47JCJAoN1w9vxV3DbJSvmYnvy+RRdb8ufBIZSf/Rbecvp1q2a34p4
+X-Received: by 2002:a05:6000:1861:b0:48d:f99d:a0d3 with SMTP id ffacd0b85a97d-4abb8f8bfaamr82901885f8f.46.1796202190066;
+        Wed, 02 Dec 2026 01:03:10 -0800 (PST)
+X-Received: by 2002:a05:6000:1861:b0:48d:f99d:a0d3 with SMTP id ffacd0b85a97d-4abb8f8bfaamr82901834f8f.46.1796202189588;
+        Wed, 02 Dec 2026 01:03:09 -0800 (PST)
+Received: from t-14 (2a01cb000883230047e89f5bb6ff8494.ipv6.abo.wanadoo.fr. [2a01:cb00:883:2300:47e8:9f5b:b6ff:8494])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b70c05b9desm51820139f8f.54.2026.12.02.01.03.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 01:03:09 -0800 (PST)
+From: Fabrice Derepas <fabrice.derepas@canonical.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Fabrice Derepas <fabrice.derepas@canonical.com>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] media: dvb-core: bound section filter compare to the section buffer
+Date: Wed,  2 Dec 2026 10:03:03 +0100
+Message-ID: <20261202090305.3523178-1-fabrice.derepas@canonical.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -63,76 +108,91 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4WQzW6DMBCEX8XaM0b+SQigqsp7VDks9jqsEjC1K
- WoV8e4VRL300F7n8H0z84BMiSlDKx6QaOHMcYRW2EKA63G8kmQPrQCjTKWN0nLCsZ9jkp4mmW8
- 8ycZVaMmEk3MnKARMiQJ/7si3SyGg5zzH9LUbFr2lf8AWLbU8WBOstp5QhbOL9zt2MWHp4gAbc
- DH/QYzUUne2puCxRuV/Q9ZnzUTvH5x5fnaFDjNJF4eB51aYOpi66pQP2GyrBsoZ9zda8fKj1tW
- xUqpsDvootXR94jwzjuUt0sjXMw5+873CZV2/AXqHT7xpAQAA
-X-Change-ID: 20261201-panhtor-dep-skip-9c6a3e2f7cc7
-To: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
- Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, 
- Lukas Zapolskas <lukas.zapolskas@arm.com>, 
- Chris Diamand <chris.diamand@arm.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
- linaro-mm-sig@lists.linaro.org, Xianzhong Li <xianzhong.li@nxp.com>, 
- Boris Brezillon <boris.brezillon@collabora.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796202044; l=1793;
- i=boris.brezillon@collabora.com; s=20260429; h=from:subject:message-id;
- bh=WPb2H0yvGsvnVGw5oH6WQzBa6s7qwAXcULQHgRuYt/I=;
- b=WZaMafTU9ltG7ezzTu7cN7HK+5T/CU9rTPkzRi70/6AIEAhJ0jH1+F2FJ/pmEMFVUmuon1WAE
- U4aB7nPH3l6AtAFIQY9kUgv2lzq47sUwnzfYJmq83IDc/hvU1bwDrD3
-X-Developer-Key: i=boris.brezillon@collabora.com; a=ed25519;
- pk=eN+ORdOgQY7d5U+0kA8h5bf67XdD8bhKbjD/TCHexSY=
+Content-Transfer-Encoding: 8bit
 
-Some recent effort to improve job pipelining [1] showed that the
-MCU <-> CPU round-trip that lets us signal job fences adds a
-non-negligible overhead, and this problem seems to be easier and
-more systematically fixed if it's addressed at the KMD side, so
-here's a patch doing exactly that.
+dvb_dmx_swfilter_sectionfilter() always compares a fixed
+DVB_DEMUX_MASK_MAX (18) bytes of the current section against the filter:
 
-[1]https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46172
+	for (i = 0; i < DVB_DEMUX_MASK_MAX; i++)
+		... feed->feed.sec.secbuf[i] ...
 
-Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+secbuf points at secbuf_base + secbufp, so the loop reads
+secbuf_base[secbufp .. secbufp + 17]. The section-dump loop in
+dvb_dmx_swfilter_section_copy_dump() only guards the section body
+(secbufp + 2 < limit, seclen + secbufp <= limit, limit <=
+DMX_MAX_SECFEED_SIZE), and a section can be as short as 3 bytes. It
+therefore admits secbufp up to DMX_MAX_SECFEED_SIZE - 3 (4281) with a
+valid 3-byte section, while nothing bounds the fixed-width compare
+against the end of secbuf_base[DMX_MAX_SECFEED_SIZE].
+
+With a 3-byte section placed at secbufp = 4281, the compare reads
+secbuf_base[4284 .. 4298] -- 15 bytes past the buffer and into the
+members that follow secbuf_base[] in struct dmx_section_feed. On x86_64
+those 15 bytes are secbufp/seclen/tsfeedp (6 bytes), 6 bytes of padding,
+and the low 3 bytes of the set() function pointer. The read stays inside
+the vmalloc'd feed array, so it does not fault.
+
+The bytes read are compared against section-match positions 3..17,
+which dvb_dmxdev_filter_start() fills from bytes 1..15 of the userspace
+filter. A local process that both feeds the stream and sets the filter
+can therefore tell from section delivery whether those bytes match a
+value of its choosing, including the low 24 bits of a dvb-core function
+pointer (of which the low 12 are a fixed page offset).
+
+Clamp the number of compared bytes to what is left in the buffer. For
+every section with at least DVB_DEMUX_MASK_MAX bytes before the buffer
+end the behaviour is unchanged. For a short section starting in the last
+17 bytes of the buffer the filter positions past the clamp are no longer
+compared (they previously ran against the adjacent bytes), so such a
+section that was dropped on a spurious mismatch may now be delivered.
+
+Found with AWP (https://github.com/canonical/awp).
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Fabrice Derepas <fabrice.derepas@canonical.com>
 ---
-Changes in v3:
-- Fix UAF and leak
-- Add a patch to move the dep-coming-from-same-entity eviction from
-  drm_sched_entity_add_dependency_cb() to drm_sched_job_add_dependency()
-- Base things on top of the dma_fence_unwrap_for_each() refactor
-- Add a patch to evict NOP deps at insertion time
-- Link to v2: https://lore.kernel.org/r/20261201-panhtor-dep-skip-v2-1-1b38efda8a0d@collabora.com
+This was first sent to security@kernel.org, where it was judged not to
+be a security issue and I was asked to handle it as a regular bug.
 
-Changes in v2:
-- Explode container fences with dma_fence_unwrap_for_each() instead of
-  and rely on drm_sched_entity_add_dependency_cb() elimination instead
-  of open-coding it
+Compile-tested: drivers/media/dvb-core/dvb_demux.o builds clean against
+base b6a9fa34ce41 (Linux 7.4-rc4) with CONFIG_DVB_CORE=y.
 
----
-Boris Brezillon (2):
-      drm/panthor: Explode container fences to optimize pipelining
-      drm/sched: Eliminate NOP dependencies at insertion time
+The out-of-bounds read was reproduced under clang AddressSanitizer on a
+standalone user-space replica (the struct layout, the section-dump cursor
+loop and the matcher), where secbuf_base[] is a separate allocation so the
+index escape is caught: a 3-byte section at secbufp = 4281 faults one byte
+past secbuf_base[] before the fix and is clean after, with the compare site
+still covered. In the kernel the read runs past secbuf_base[] but stays
+inside the vmalloc'd feed array, so KASAN would not flag it.
 
- drivers/gpu/drm/panthor/panthor_drv.c    | 14 ++++++++++++--
- drivers/gpu/drm/scheduler/sched_entity.c |  8 +-------
- drivers/gpu/drm/scheduler/sched_main.c   |  5 +++++
- include/drm/gpu_scheduler.h              | 20 ++++++++++++++++++++
- 4 files changed, 38 insertions(+), 9 deletions(-)
----
-base-commit: 28f286b0dfa9610d4ee2447415e964e8bc603056
-change-id: 20261201-panhtor-dep-skip-9c6a3e2f7cc7
-prerequisite-message-id: <20261201165600.9415-1-christian.koenig@amd.com>
-prerequisite-patch-id: d44ba41cc1e717a9618004c360c92dfd22f42a4a
+ drivers/media/dvb-core/dvb_demux.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-Best regards,
--- 
-Boris Brezillon <boris.brezillon@collabora.com>
+diff --git a/drivers/media/dvb-core/dvb_demux.c b/drivers/media/dvb-core/dvb_demux.c
+index 290fc7961..498d88836 100644
+--- a/drivers/media/dvb-core/dvb_demux.c
++++ b/drivers/media/dvb-core/dvb_demux.c
+@@ -135,9 +135,16 @@ static int dvb_dmx_swfilter_sectionfilter(struct dvb_demux_feed *feed,
+ 					  struct dvb_demux_filter *f)
+ {
+ 	u8 neq = 0;
+-	int i;
++	int i, n;
++
++	/*
++	 * A short section can start near the end of secbuf_base[]; clamp the
++	 * fixed-width compare so it never reads past the buffer.
++	 */
++	n = min_t(int, DVB_DEMUX_MASK_MAX,
++		  DMX_MAX_SECFEED_SIZE - feed->feed.sec.secbufp);
 
+-	for (i = 0; i < DVB_DEMUX_MASK_MAX; i++) {
++	for (i = 0; i < n; i++) {
+ 		u8 xor = f->filter.filter_value[i] ^ feed->feed.sec.secbuf[i];
+
+ 		if (f->maskandmode[i] & xor)
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+--
+2.53.0
