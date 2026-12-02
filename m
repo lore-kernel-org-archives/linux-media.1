@@ -1,99 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224675;
-	b=1KBoc7ey2BT9wBaMpwmFZVnp9auXogDt6g/Sb/tXm46UHcttJNvWuC5A1RNXMy/0GhvT
-	 lYdKXHyF0BWtukXBLHCMazAt6K0CvmCCZrKJuiZ0FqjkcfpcAfFqt4dnGmG5cSFSLkmIH
-	 t64szZIRGtnsM3mpV4nruooljquV+/wc0SxWOKWwSG8Uce0ItObfilTsgXPfoWRLF8sk7
-	 FhBsgRGn74DXoRdAhp2WTAVSV1nguS4ruyZRpOJWG5js3bAmkFz+PC0McoPADXkDoud/W
-	 wej6IWVskWOftlSfurl9sIW9276r1lssnHuYC82VGvpfuEPE3AzkVFPhNBaH8jSVLRg==
+	t=1796225221;
+	b=T+EO7BoVoprmdU6jcyz09CPS/i/omIOyI2JaFA0G79/JFdQLSpamcZ63P2GRCkD+qB6H
+	 GfqfBRCuM4uXRXMF9hqw2whvmmTNyEeny+2OVq/jVuK+8n/I+mAGVs/hJxMnVjxek3RNb
+	 6pZ9kQtLOK1fEk3/Ce/cKLiFJG/gF5CwiOGLqpLfInT7DXRkSNuZgf6pv7xvkAbVrVSoS
+	 XAuH44dJESu7Uu5RD3kyfMlLOGAH2xv7BugawpnETZhpm6VPvN7uOsmmNGbMNMhcZ339v
+	 kIibQ69nrqw31ZOaB1xxW7ZdS0cbM0zpfsS6BcJvT/HeTID+KKL+HIFQF/NV3v1ECAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224675;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225221;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=KKREgam4R+15oaSwLutjzmzJ7MVFi9G0LZYjsMw98dI=;
-	b=y2DoObYD0IEULHhXGgKoq/EP4mPjwfE1daFin5zfbsAZ8DeR2qp5KDhNIyXEn0bc4Mwh
-	 ottycdOjJDroiJTXBUuurq0zIm0OVMEg/g1lbBUcUZyXGuPWREn9Tj5Kh7WRyHzYY89je
-	 nbj7+BdfNgvS1eDr2XKnA/wtzeGJfvQjMOQz6dLcXZN4Zsm6zTgd5p61JxHCX2GjEPsaJ
-	 Gtu+vm5zWr9tJe0DItrvaN7NaQG/w71JH+8/QvsRmWe9M/3r0AOZyBMazORHx7zbGsp3/
-	 81RX5vMr6K8/QSKL8pMs9t3ZySXBP2eSZoIfKv+eR2MvThWJI4/PF2/cYAVsG6XGH7Q==
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=7QjjZ/HsAzX2StKLbSZeRnaXg8Nf2KLcJ8KTBkN4qB8=;
+	b=CSFiU+vIV0P+E7uehqrIEqZ3yIeDyreMHpItu5Tz+HvZDAvf9q9fijja/lLciCq80+JS
+	 e0kalOGouU+ibQ4VVplf+hQ9Mli3nj5qvzsav1/E92eoB3uwWCQNn9jxAe3HY+Lwnu7Dr
+	 OcVBc6C39vCJ5+sNl8ERB91ktm7zg0R2UuePUJS7EZGyi1TEFe2kxH9H9Xn6UJvK1qOEG
+	 Iso3U6+AIlS3hZtpf6CnYO/6VsToWfqiPnj4CjwFujGAIEyqx7DcD0CtklTy2KGxVuqMl
+	 09pvf3Dl8d1EFNhI5nLsaWYsil29p50NGk5zgViRMvnPfAo5JsDbhcBXp3z7bk7qldw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SekmYhy4;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CZY057Fw;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01F59606A323
-	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 15:17:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01F59606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2EB9606A325
+	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 15:27:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2EB9606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SekmYhy4
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38190551625so24453233eec.1
-        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 07:17:54 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CZY057Fw
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a358881793so7069761f8f.0
+        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 07:27:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796224674; x=1796829474; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KKREgam4R+15oaSwLutjzmzJ7MVFi9G0LZYjsMw98dI=;
-        b=SekmYhy4mexnBquSLGB6Eh7PaJTa9XEffoezU29gG/S8gxHwBKKcOBXzCBhOMC4bp5
-         BO/XakO1gWb/fjpREaytN4dTfN/NuHMR6MRDfphwyiU5rTnpgoXmPo1PJ3NyyuyK5jHc
-         rWz0VQbEoiIMuc5lakTcENeVPMUwkr3ywCz75yiC8Z+S5OASI/Ckd/z9+odImnLpDmX6
-         gEvjgDVyB/1r4sVfk8zcm1/3/uTxMLR0QreT4/BcINqfIDVZngHdguX2f1doSOGUEwn8
-         316ZvTHAVxBbkMfAPHY/SCuj+wu6B9NL+sJ1tMuY6K/UjvTrwrrH1NhtDFUejTHTbBzX
-         i9cw==
+        d=gmail.com; s=20260707; t=1796225219; x=1796830019; darn=vger.kernel.org;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7QjjZ/HsAzX2StKLbSZeRnaXg8Nf2KLcJ8KTBkN4qB8=;
+        b=CZY057FwNYL887xdHmjNo7/m/1Xq1NkUgJYfO+YvhSGLsoo/LXgtZiyHkFzLOZ22z/
+         2JG1xQgtH1x9i3ctJGkWj/dCx2zA+1PljrvaJ1rJOoJMGh5Fvl0wayqN2qFBkqCUTqnD
+         SHrrVXAEBlcO0cyDB41LVtNE7NwMKpfmh2dO05tEU9jv81yNl7DJdiBaRs3yWQTNNr6d
+         78K8XF6gEDIgJAZ6lNJMJEzWlw7W1TsWz8VNbBNOUDPx7DaO2QjMVewZWd5cqK24VhTJ
+         PffrvnrtSBwuYGsx86aZXEkUd5YvO+nebNjzXnNTD/rb0M8Onc4PuY/wACxpqgeiEkSy
+         BtmA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796224674; x=1796829474;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KKREgam4R+15oaSwLutjzmzJ7MVFi9G0LZYjsMw98dI=;
-        b=h5/qvQhOlDBVIH/F27tVG2Xf30swaD1RRYwXtwe3f/N81DpwBcjwq71uNU55IivVgY
-         jr1fCi8fQwKowCO+G15eG8P4mTjxwz1pjwM3ATwcz3J9HU+8x9kiiRvaAzNIHrlWad7w
-         ME4NLwuHyBIoQhXowAxWuYPfI0gADS7xNkAitflCphaEeMNyMCYpfylmu76rmXz5AmWY
-         QH8GxeG0hFkvapSjpwvMbEt+nwdV/eSv6cfg++L9uZpA5UB1nsXh9KNKkeyiEkkpz9UY
-         FYy193/nOT5/3GtHr1M91fnP5fGdXVfhGRulyypu1eAtAcIGs9Jw4tNHIbZbrhVvjfgt
-         FQeQ==
-X-Forwarded-Encrypted: i=1; AL+hErGPJNjiUk+oAlOISFYKdDbZe1fsuGL0vzbPGO43MpFuFtrCU5XFwflkmpoobv/odd0baJdd4R2abZPF0A==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/JOUxuwth/v9iCLC1iNUjauNCo2q88mgDog6AT2h5V/C209Y5C
-	Csgpni1LODV48lPKP7XKOYcmL3FbEmFYjPrtO2o84BppDKKccA9rVtq/
-X-Gm-Gg: AZFdTZeXQpdKDau4YpMkQoFzsn4JuxUrUBIZEagllhN/+sIQMCtu24eXNn97cQ+1aKT
-	WtDxpOonk1cyfAuFl0j9XSgiyATohi/kbrATTgLJ7lYT2djFqBqgKZBGho0KUXOkAK/x6wktQsm
-	pLf5yzyEnkYb6baimHGYHiE8uHDypLUk7L/kdS4DkUd284FJqQA8no161dOzUsgVaNymz6m7Hv8
-	8QnzQ8COrXi2UpCvmEVneabZSWDjaR7sgJ1MaisPkfEmT/oQxpxigUcTbKAEEF5xpunGZM1lgQH
-	/3noz6RM1DI9YZFaRvHIhbzBqArnnip4Jl62nyzEnhdDR6fxPE+DaYVcMQ5qFvZNPSrIz/pFMvB
-	o123ybmkKoi5EeAGzLVPFJPsl7iFEtHTc8CD6YtJkB6oRQ0xlRdG5GQPhGVFkJio4Tc9rz56tCU
-	6A3A3sPqDzT2o0MZGpu1K7Mt09DN6JU/HUKGjWpBGjHPqniDxGbIkpm8egfBKT4e9LgHZp6iLSE
-	5ZdsRaIxPP0fzrtIBndpumLSzyzSfsLCckk/MXj+Mbzs/Fh7OIJpjPlo1zpDUj+LSfLddKlE+qg
-	8LzaucCSvN3FCGSV+B73mw4xd4jFn8wFf7Q9EJrIbfGkRjkq8MEpSaYrFGUsyEo+H/s0qU46t/f
-	1IC4dv9FwvO9IAw==
-X-Received: by 2002:a05:7301:4298:b0:387:3b28:1b4d with SMTP id 5a478bee46e88-3873b28275dmr319006eec.9.1796224673976;
-        Wed, 02 Dec 2026 07:17:53 -0800 (PST)
-Received: from hyeonjun-ThinkPad-X13-Gen-1.. ([124.197.199.8])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386aaae4960sm83959681eec.18.2026.12.02.07.17.51
+        d=1e100.net; s=20260707; t=1796225219; x=1796830019;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7QjjZ/HsAzX2StKLbSZeRnaXg8Nf2KLcJ8KTBkN4qB8=;
+        b=I0CM6nLY9BXDRejjMMcksYUehdd2gPj0ii17U3rTpK58fGI2kvkL0e1Mmm3yfjneAn
+         PvBN94HXdSnpR8AMMxMUu2q+v5QXA4bCYdAozMNQ4vh3uNlgSTBPvRvb1aqU/GGbRV6h
+         SN3jaLZiaQbho2GxOJ9d7fwILT7sRymv1OaOFS6aDdAiv+cxbs+Nel1VCCknmvZbChdL
+         lBM9P+iII8007H1wqu8nrziNf+2vn8OMyQ6My3fiY1/XNbLYRr86iToDNZUPUOpRPNoR
+         +b5gdcaEGqiOu9mn1BQapRJHlcLVEyyk+gfsmgMlIxcJnYaMfujDk6X8/lKdP7aVizck
+         ubbg==
+X-Forwarded-Encrypted: i=1; AL+hErHvevw/YFlIo6sMcpluKj1pob77XDZlF6n5JadWhqmSU0MHAMzTs6i4QkdTycK50sRtqPSS5sqITsUKjw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+/kCzjJA1TkQRUysYsXjSijJ3s9r5uF5Oa1oXABQ8HDfxDRKta
+	RKOxY4q3RdLnrizQUp5r0qXtTC2CfhlYVVyms9YOoZvLxNAD7goVp9Rf
+X-Gm-Gg: AZFdTZeknIvIYhlL/weUw5o+vFlJa12yaIHMAsiyvtyHsNfa16qiqdrs3G9g47TFyuu
+	Mi5TS8/77Kwm09U9cJ4Pbu+CcJu7QfqaxKzvwl0xMT12QNqFPYFZlf7j8dEjzXanWebCJWTZ86X
+	kF3EUAc0tc7Rnq9JoT/faQFN4GkXPTVi+nNPygrNYQa679aSKxqTKvGtrcRwfK/wZkaVpI/Gfc2
+	2eymzTRWKFxvq+Bimdq5ab/p3LGRc7D8was8WGkp4YfkgqgQYL12zsle/JsmsrmYU0VIjRW0N7j
+	irT7MNVt03tH0VFOhqkXWnYP9Ir2Xf6YrL86DcFhDdFiqcZeIDzZUM0xdBBXqLqs2fQLibUphlx
+	AiS968tk1iFxv2+vBdYjqrmc34mhNDpwLGBGX9MmARJGAjQ4mpqcICZ9GZj0vA+Q3Ebv7xyHcGB
+	NoLNXvbzU3NzjwE4gGf2FusqpEs8WE/ckqvpYOAKsKv4DzkU4j7Ye0aS/FvxT77tCV8NJiB1jVi
+	0M8wqdTOarreQ42REhPoarUvB6sIdVyae2V2JWcy1nyPir1KmKH6qqIXuxruOcct/dkk7MShrRu
+	9JPWqoKdxvdVu/NwrH3UvbtUo5GN3eKhGogZ8a1ji6LP4cxu26pWw3J6RO0GGL47rZPZBL2gibE
+	LfMvKO0/9alkThLOQKrb98Zzw5QecQ1q9OqNw6bgA0YnABmtTDNG+KmxQqPixntwGFG+04V6oeP
+	l6CzE2bocVTo4gZJ0wtwWNSlrVQWdJGyNuOoLUiGLn9WqXi6uM87bSZDGHtytR9hCy5WYTqLZRX
+	M/tlT3kEXsUBhhh82V1ydnjmQXyHKTFrWmEm7j1fZ+GGhH0fCUno3a33V0Pgx8A
+X-Received: by 2002:a5d:5e85:0:b0:492:b5d9:f627 with SMTP id ffacd0b85a97d-4abb6eed70bmr71067351f8f.46.1796225218914;
+        Wed, 02 Dec 2026 07:26:58 -0800 (PST)
+Received: from jernej-laptop.localnet (77-38-48-93.dynamic.telemach.net. [77.38.48.93])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf61e8sm80646752f8f.11.2026.12.02.07.26.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 07:17:53 -0800 (PST)
-From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-To: =?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	linux-media@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] media: rcar-isp: Fail buffer preparation if the ConfigDMA buffer is full
-Date: Thu,  3 Dec 2026 00:17:18 +0900
-Message-Id: <20261202151718.694973-3-hyeonjunhong330@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202151718.694973-1-hyeonjunhong330@gmail.com>
-References: <20261202151718.694973-1-hyeonjunhong330@gmail.com>
+        Wed, 02 Dec 2026 07:26:58 -0800 (PST)
+From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
+To: Arun Iyengar <aiyengar1990@gmail.com>
+Cc: Maxime Ripard <mripard@kernel.org>, Paul Kocialkowski <paulk@sys-base.io>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>,
+ Hans Verkuil <hverkuil@kernel.org>, linux-media@vger.kernel.org,
+ linux-staging@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Emmanuel Gil Peyrot <linkmauve@linkmauve.fr>,
+ Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+ Dmitry Osipenko <dmitry.osipenko@collabora.com>,
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>, stable@vger.kernel.org
+Subject:
+ Re: [PATCH 0/5] media: staging: cedrus: bound and check the bit reader setup
+Date: Wed, 02 Dec 2026 16:26:57 +0100
+Message-ID: <FAd1yRacTxWZWCQiF0QQjg@gmail.com>
+In-Reply-To:
+ <CAEy9hNXVgYK6gWCzrK5eh-_SX8Q-UyHkVn7RLEncGqUszBzJAA@mail.gmail.com>
+References:
+ <20261201-b4-cedrus-bitreader-v1-0-678ded51faf1@gmail.com>
+ <KlrStotqSi2pajqlEaiobw@gmail.com>
+ <CAEy9hNXVgYK6gWCzrK5eh-_SX8Q-UyHkVn7RLEncGqUszBzJAA@mail.gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -103,66 +114,37 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-risp_conf_dma_prepare() returns -ENOMEM when the ConfigDMA buffer is
-full, but the rppx1 block handlers that call it do not check the result
-of the write callback. rppx1_params() then returns 0, the remaining
-register writes are dropped without notice and the truncated
-configuration is queued.
+Dne torek, 1. december 2026 ob 18:38:02 Srednjeevropski standardni =C4=8Das=
+ je Arun Iyengar napisal(a):
+> Hi Jernej,
+>=20
+> On Tue, Dec 1, 2026, Jernej =C5=A0krabec wrote:
+> > Which part of stop sending patch series you didn't understand?
+> >
+> > Nothing of this will land in v7.4.
+>=20
+> I am looking through my e-mails (me, the actual person, not any LLM)
+> and I am not seeing any such message in my inbox. If I missed this or
+> I accidentally deleted this e-mail, my apologies - it was not
+> intentional.
+>=20
+> If you would like this to be dropped, I can re-send later. There were
+> also a few other things I was working on vetting; if you'd prefer I
+> hold off on those too, no issues there.
+>=20
 
-Record the condition in the write descriptor and fail
-risp_io_params_buffer_prepare() if it was hit, instead of adding error
-handling to every write in the rppx1 block handlers.
+https://lore.kernel.org/linux-sunxi/dc39a5fb6768ad667c79f004f3ff505ee12fa76=
+0.camel@d-silva.org/T/#m679af3737f6ad2ce3ae21ba3f18ed3f349f0f888
 
-Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
----
- drivers/media/platform/renesas/rcar-isp/core-io.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Jernej
 
-diff --git a/drivers/media/platform/renesas/rcar-isp/core-io.c b/drivers/media/platform/renesas/rcar-isp/core-io.c
-index 5c6018491160..a5f18aeb1f28 100644
---- a/drivers/media/platform/renesas/rcar-isp/core-io.c
-+++ b/drivers/media/platform/renesas/rcar-isp/core-io.c
-@@ -501,6 +501,7 @@ struct risp_conf_dma_write_desc {
- 	u32 *buf;
- 	u32 base;
- 	unsigned int count;
-+	bool overflow;
- };
- 
- static int risp_conf_dma_prepare(void *priv, u32 offset, u32 value)
-@@ -508,8 +509,10 @@ static int risp_conf_dma_prepare(void *priv, u32 offset, u32 value)
- 	struct risp_conf_dma_write_desc *desc = priv;
- 
- 	/* Bounds check, 8 bytes header + 8 bytes = address (4) + value (4). */
--	if (8 + (desc->count + 1) * 8 > RISP_IO_PARAMS_BUF_SIZE)
-+	if (8 + (desc->count + 1) * 8 > RISP_IO_PARAMS_BUF_SIZE) {
-+		desc->overflow = true;
- 		return -ENOMEM;
-+	}
- 
- 	(*desc->buf++) = desc->base | offset;
- 	(*desc->buf++) = value;
-@@ -534,6 +537,7 @@ static int risp_io_params_buffer_prepare(struct vb2_buffer *vb)
- 	desc.buf = cpu_addr + 2;
- 	desc.base = io->core->rppaddr;
- 	desc.count = 0;
-+	desc.overflow = false;
- 
- 	/* Fill params body. */
- 	ret = rppx1_params(io->core->rpp, vb, io->format.fmt.meta.buffersize,
-@@ -541,6 +545,10 @@ static int risp_io_params_buffer_prepare(struct vb2_buffer *vb)
- 	if (ret)
- 		return ret;
- 
-+	/* The block handlers do not check the result of the write callback. */
-+	if (desc.overflow)
-+		return -ENOMEM;
-+
- 	/* Fill params header. */
- 	cpu_addr[0] = desc.count;
- 	cpu_addr[1] = 0x0;
--- 
-2.34.1
+> Thank you,
+> Arun
+>=20
+
+
+
 
