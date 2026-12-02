@@ -1,87 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206484;
-	b=kXYTRLZV8CaoHCEK/XreiUIb8a2pDCIz5QafYLUiFI29TVKhRgvgkA/lKFx3eS+jPsxg
-	 ib+VhWsULoRrzwrg8XZBXs43D1HXvhuUCcbFkcYyXlal/CSawyYiJnChT5JW2jIwCw6nz
-	 TNpWBsn2L7ru4h8PSabFnHqOmk8q/MqNSx4KKXGfleETaZLf3GYvwEFGgmQfHKnluJgNi
-	 xt6rP0RHYDCZcAhXrKX08CUJBoM3gGuOuy7Wl3TkXhfUJdS62lhAJGj8kTDyKDxTjdWgK
-	 ZW358HLcT112UlqRxcKzcKSRX08r4NasvLB76osikKMwUySZ09lhygZ91R6slGVyv2g==
+	t=1796206565;
+	b=ojk411ogjh6TKrAZPC6pfy3S0ateuJ7iDCBGu0LNqupOBTjmJSFwkTjHmUeDl9v1BLkf
+	 ySY1AzJ1FdjVwvo/LhMSLsnKkObqwNOkyrgJ44qQCwl58FGfQrJY3GWaPTPEQinzyK8qP
+	 AHpIFZoR+EyeLn9B+HJX0SQ9QK7t+XyHToNgCy2zONYXAoNf/8+61YE1mCd1NNQQMNNgQ
+	 uw69KTU6VlSPs9ME1PgkZD9ZPKynrpxIhd3FxIDaVpPMwaOsWr0t9iC/Jvo0ccCGWS1hI
+	 l5gMXW6wOQPkR/PM9CwQ3w7SlacbtybHvcS3GyFEYrxrVyNd2cuiz1KPjpC3yA15iXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206484;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=b7rz76kJghnY1DCoDDr48skMB8BGlZ0NeVQl8FO3Ojk=;
-	b=jrKzURlRgR6AG6QfmsdGZU4B5vDluf0xZg1yYcqv8sOGFwB+RcnhkARc/Qy8DqIdaU5b
-	 rfmyB3fvCXHcuVa+mm+Q1O25LjB9aJbyqmYnpq6s7SJ4z2YJOrF9eqszOjx1bs7+t/BdX
-	 bXMOh6MpTKaUPs0UJ8bLsw7qzvg5JgjqSjvTeoJ39q8ZPKPIajT0SmX17XtquPzwH5mCf
-	 AC6A6GL3vG3VahHvk2+r3qyarKeTVUEaSOzpQF+BvzP/eRZTNrC4y02LTwWQIzeiBP5+f
-	 RD01hqgTeJn9fUgG30+xOj/yN17nppmEXbo8nSlUKlqaoGapiavo1l323JJx9OwlrZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206565;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=pFem02AM/aI07k3navnpqLNBekNxuqABDAfsH7idf3M=;
+	b=mhpu16Z2GTMykxwTV8AQnh7A88I8OOukR41uHFc+GonY+YvdB7HiaosRY8keyZ838FPP
+	 LiuGlFOpWWZ/O64uZXnfB9+csm32O5Rgsr5ZRcAQgMXJA1crX00qXrPGPvsGOsRVjbarS
+	 JwW5+uIIKmXghmMRabf7CKvEtS/TEOxo44FA2+O91quIz4yWozXEl9cl2GVAwNzd210dN
+	 kiJYBPUQAgEIT2qbBQfTITbxOCJdg/d7q0IojGB5JHhhQ3sJ1TAkMdlgJJZQK4Q70JBlm
+	 n1sx+b+uSs9Hlt5edYDKcajNkZBJ2uA25eB3FusWBQ2ZeXYI3GcvqHPv6wy9eZ7G3Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PAc7Qmsj;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=UUXMJJHZ;
+	arc=none smtp.remote-ip=103.168.172.138
+Received: from flow-a3-smtp.messagingengine.com (flow-a3-smtp.messagingengine.com [103.168.172.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C6A606A323
-	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 10:14:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62C6A606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2955B606A31A;
+	Wed,  2 Dec 2026 10:16:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2955B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PAc7Qmsj
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so7717909f8f.0
-        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 02:14:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796206483; x=1796811283; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=b7rz76kJghnY1DCoDDr48skMB8BGlZ0NeVQl8FO3Ojk=;
-        b=PAc7QmsjY9Jlb8CCS3xnjRFJA0O+/IxWaMlCLmdNmUirLeBn2IYyV1HopX1n1BsRW1
-         OQtvN7CywH8cxNc3h3PbcV7CZP8oktZlXWUmVCcS5Cnw7Z1joJLXJrYsTzMUg/KcfoGE
-         YwwU2wY49i5/mNzJgokbOCbFGj1HaaldbAkHyPKig7nh/LcLBibB30TQ9BFbniVM/Y9D
-         US9ENP6ggR/WtTcZIRHypTPRhIk13fnz+R7+BdWlXdBwpxdySJ20pxeAcYQqyMbRF1SZ
-         2ELjdRiL+b8kkqoKAi378+Z4j2Sxiu8GqS8i4SeoS6Hn5s/0+6lePARxgLEltDWxHTRq
-         vNYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206483; x=1796811283;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=b7rz76kJghnY1DCoDDr48skMB8BGlZ0NeVQl8FO3Ojk=;
-        b=fk/swiyDJzpmVSXM3UtEJf2UQWdm1PaHY9dqRQYt80eDDU/X8lHC9346cQPSMpYGeL
-         cbrL46PqAbbBvRa0dFURIRuFON9tDLd/gt5GmLEZOaosSXgQILSVBNbso9bvnHq4eCHA
-         2VHS0EXVDBYFI0rwrPxb4ZMzZZlAFw5lz7cYurYpq4DOD2AgOdp/yp4OBFKcprT6kCa/
-         9ryEK4Z3lqiQrmlhDyy7LMyhbgZJNw7YHn/iVPe/qaByv2dxO9wASkA09NCOzq0RF4h8
-         ff6ujvoRR+jx/2ZKd2yGfYA8FPqfLd4Ow/kw4YJbPsmuodFABQZY8w4P8r2XB8WN68BI
-         ZBOg==
-X-Gm-Message-State: APuU4Z+05Ktp1NP4Rnk3NWzN7TF3YgaqBPgc2ZF7kGj9ekVGlcM4Cg2Q
-	VRT4jflKpJgppPWq6PiUaIeN+kxS94UmssMq7N+O5VZfNhv27L+d5PQI9VeZSuz/Mfg=
-X-Gm-Gg: AZFdTZf9RYCYccXPsZXIxC0Ky4mWnjg6aIGbPQQERQdoRwaVCaEiDjxjfHVOpZr1sY2
-	mlNhzVxyPNCgWJKexEGnqMC/3NOgvdtcTtZbxtgUfFid89up3kxmaHF4UGjt88ShDMg6qg2bDJ8
-	h6M9gOTdhaAiucAU8ZMqZqdCY6Z+8hugrFEOufQ9/o2UElPns55sn4VAM+Lmw5G/TNQi7T39Pe8
-	9iXzZaeFfDWUzwMGil3wB/ORE4bYFSYRkDs5SRklGwZIT+feV0igyCeqLFhMhWjEXoeFLZnvQoq
-	b+qI073zZXdh+4irH2nVU/LVkfbaWv+1lrlLzRgNtHic1JnglCsiaWae90Hsn6vnc50Zqs7aMhG
-	bKcCW1U4VN3EsnL0KI6z73z5hbIMsLxL1Pd3vmy8iNWKyArUHOKCLsWbqPW14GHDULTsEo7cZnu
-	OwHjVK4B+Xk5QirPB4p/1r+xZnT1rz1DmHEB80roG3cd0gCAKI8gKSeN/oR6fbcSsswRTcRNPIF
-	FyRQPmj5/J5OxSOq+6U62K4EUqxtxmZGFIbFYf1zZAX6BzYkKn4CLalGSY6fhiOp0ymV/de8IDh
-	3n1sg84a+JftyCG5uHCfD1V/FYRKryWIGlG9bqYsvk9bE/FSJOg=
-X-Received: by 2002:a05:6000:455c:b0:4b2:1d92:211b with SMTP id ffacd0b85a97d-4b21d922811mr40546514f8f.17.1796206482495;
-        Wed, 02 Dec 2026 02:14:42 -0800 (PST)
-Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cd29a369c1sm2223116f8f.57.2026.12.02.02.14.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:14:41 -0800 (PST)
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Date: Wed, 02 Dec 2026 11:14:39 +0100
-Subject: [PATCH] media: qcom: iris: gen2: support
- V4L2_CID_MPEG_VIDEO_H264_8X8_TRANSFORM
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=UUXMJJHZ
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 8DBCC1380174;
+	Wed,  2 Dec 2026 05:16:02 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 05:16:04 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796206562; x=
+	1796210162; bh=pFem02AM/aI07k3navnpqLNBekNxuqABDAfsH7idf3M=; b=U
+	UXMJJHZbolTzamxm+Jl8gOYlLYmm8mFsccPkk/AYV8qTLhFMoYccKTuVltLNZBAq
+	mAwqAElUfhJS37G+S+DXGwbeOUBlhaOdhzLv7aRjy2KXUMPv7RUY0bVR8vH2iK5F
+	sihW+rrytwtQDaPV6He1Th8nnB2Mk7tVo2iyWwYEnt/Fs20wRbpO4CZdiYpGCozj
+	CkCi9+jIuI13Xm3QHHzCErvKbLNVLzVxyE2uQ5YWP4pLRFxRVabxOgIV+b+nNhzV
+	9Y/mx5700Eo8s10gqhbTQsiRoxdyxWcFZgx/0aW2USUOU7WS0G5xibpfsieOx47s
+	ImuuUoxKLlHElvkRTQ6ZA==
+X-ME-Sender: <xms:3O8Pa1a4SXtYQaVzmH-zuNNfRe2XQxV575IsUtZG3w-MUI7FfBaAjg>
+    <xme:3O8Pa3OU1xhfHzf_OjIiYzbZJsnwxZ_WZIZn7dnS3umOTjJpn94eYN8TBrV_jaCfG
+    lfzjiCzJI6l2lCHA60pV24vj3ZhUoWX3dpgfJcv8FUKVcCk9_JDX18>
+X-ME-Proxy-Cause: dmFkZTF60FZvfdEAHazA8ydHbhdjvGLdTpS7KUoQCDT6b+ALHrUPOB+xWw2l79ACDzwOss
+    qs25TE4YPmE+Tkt8QIT65GS4gQL0PrNateS+6+8bbwEUm4pA0DqaI3wuY6OGsfjm04JQUL
+    PWzP5m8/JZqtqzCjsY0LDYO8h0pn0h+tQsEfOMqRrerC9rACWe3YMbYPnYBWYSuxA/vq3x
+    TSNxIGEp87yQOKIA7TM8WALYhKeRRaNlBwS3FWfvWyw0/+0zzbA2EIAJ4HNAIEWy2c0S2F
+    ZOpGIFW+CXq6KimXyHy9gcdrI2Y9HO6ttb3lHLKupGBpOAEnYsgR09RvSsQZkEsBTc6Zre
+    4KGmMCeCNNROFoY/4Ebk5QCV+/Ude9CvT5WlErEdJOX3aSBP+bfYXdGl8WEEm1pj3ZoaAu
+    C1gvEOezX4ecz/brwtaYu4uLSJOmUK4lNv5OZAmXtiH1XVUrhsy/puLIBF+CNOao+3ZlfS
+    Q/90/K2WO+nM/DIPkJoywNaMRRrp2BCV9Tp4Wbv2i+5MrjX3j/GhwiMhgkzT2OXgsoP8nr
+    w1vSU6XFsfF0RFcJqKNvsNigN8wXz1YiY0XHQV5uwQLL93uap9T7HqkKfBJvqs3L3DavlL
+    cn0fREHN5+rqY2uz8IQjB+eyjAmv+A+4mFXqFQJjbgJorKU/gJjYkbhBTo1Q
+X-ME-Proxy: <xmx:3-8Pa24XdISRkj-3nEmGAAlmQU_Qn99-zLMgkf18tMLjK9Pmhw7SvA>
+    <xmx:3-8Pa7wc5osfB_r2x3RU1YR2JK5on-ZQPc31tpbMZYUrpYpxnsAPMg>
+    <xmx:3-8Paw8LL91ugj5z0KNOtm0Tb8d34BXKWVh3YpAwPm5DLkqlg6IPSw>
+    <xmx:3-8Pa3EZPvgNyz2REAVAfZOsW5gDsJWJSKNCqp99NO9RzsILlfRegw>
+    <xmx:4e8Pa4gMPPgzS-QK40fJtOAs-_ucs_4nw1KtHpJLkaHR9P_vri3-Nvd5>
+Feedback-ID: i59e84a84:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 90FF0F8009C; Wed,  2 Dec 2026 05:15:56 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -91,167 +83,89 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+X-ThreadId: ARRLx_8nQwf3
+Date: Wed, 02 Dec 2026 11:15:36 +0100
+From: "Geert Uytterhoeven" <geert@linux-m68k.org>
+To: "Laurent Pinchart" <laurent.pinchart@ideasonboard.com>
+Cc: "Paul Elder" <paul.elder+renesas@ideasonboard.com>,
+ "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
+ "Ulf Hansson" <ulfh@kernel.org>,
+ "Mauro Carvalho Chehab" <mchehab@kernel.org>,
+ "Philipp Zabel" <p.zabel@pengutronix.de>,
+ "Kieran Bingham" <kieran.bingham+renesas@ideasonboard.com>,
+ linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-media@vger.kernel.org
+Message-Id: <c0cff31c-e6b1-4fa4-879e-eb5e78cd6b75@app.fastmail.com>
+In-Reply-To: <20261202023222.GB372687@killaraus.ideasonboard.com>
+References: 
+ <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-0-1b2072e8c37e@ideasonboard.com>
+ <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-3-1b2072e8c37e@ideasonboard.com>
+ <CAMuHMdVKr2fGN3k0LYHhoFp3Rp7_=KfTB6tQkGYDof0Em0HVtA@mail.gmail.com>
+ <20261202023222.GB372687@killaraus.ideasonboard.com>
+Subject: Re: [PATCH v4 03/13] arm64: renesas: r8a78000: Add FCPV[BI] nodes
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-topic-sm8x50-iris-venc-8x8-transform-v1-1-8f427de3b2a4@linaro.org>
-X-B4-Tracking: v=1; b=H4sIAI7vD2sC/yXNQQrCMBCF4auUWTuQRCrBq4iLJp3oCE3KTCyB0
- rsbdfPg2/xvByVhUrgOOwhtrFxyhz0NEJ9TfhDy3A3OuIvtg7WsHFEX30aDLKy4UY7om8cqU9Z
- UZEHnxtmEEM/WJ+ipVShx+93c7n/rO7wo1m8bjuMDRcLSmogAAAA=
-X-Change-ID: 20261202-topic-sm8x50-iris-venc-8x8-transform-225d0bbc318f
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- Neil Armstrong <neil.armstrong@linaro.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5813;
- i=neil.armstrong@linaro.org; h=from:subject:message-id;
- bh=up8GHhf0qnYy9zc+R2+Qbo+IpYPd3xdq1sTy9Fzx3sc=;
- b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrD++RrnlYg5GN0/ntHuXvT1T0mKh7u2rnXZcqxAS4
- z3jKJiOJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaw/vkQAKCRB33NvayMhJ0cvYD/
- 9mkA1WElFFB5VTE8WxQivk8IEzQpsmOAoTuMmfcZlMW/j73GnLu1cuuHChzD/XW+Uq9UTHgQbuvATo
- UNQncelfGoeC3R6hqPxWssaChXsgWMcNPhFV2EXkduB9hTBVTf2ZA7i4LVhYfSKhK8Zw/GZitTVuFc
- YckPYNx+sk6v9wavdZWo7pOeJPTohYVSLVOG9nQXEpv9fPwpr4kJeXscgVnya2hZsvq1w/GfFp3fqp
- IHB8z/+MmoY56v+oFqMG/Ivs0fzA5b2uGX2l/lMu3Q+pjrXBhy3U/42rTS+tyk5irTSBVFdLkZbZw8
- b/y0aulpov6boRI//GIS6xZkEGrnulQ8TLV0i4cRG34ctD7FBlTqaETj9C3ZK6im7eSFL64uThgT0o
- Dt/+FWnq0R3tNy6AdZppSJ40XdZ9rS+cFQyYky87wCKaOFRjrVppMV9BhKxzK50pdWc8DKrpt4XdCt
- G8bLf+/2z2HfHMBNnxgE+gpJevVzWuxNKYj4KrcPb8iPTHzsflYpKZIfRZlcp49bBA7NEc6i059n+P
- sfZYq0SmbukLSWhfgI4ya6ItuB+IlHQREBf3XJjaIQxX+4knQQ9iMex9K4xTiRiPqTjClS7rr13Eeg
- euwQ9tFRacyXK8TC+otFN9Hbh6laXbMszJUJd8LiNLcYw2v/cpdmTq9ce22g==
-X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
- fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
 
-Add support for the V4L2_CID_MPEG_VIDEO_H264_8X8_TRANSFORM control
-to enable H.264 8x8 Transform with the HFI_PROP_8X8_TRANSFORM firmware
-property. Only allow it for High Profile encodings.
+Hi Laurent,
 
-Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
----
- drivers/media/platform/qcom/iris/iris_ctrls.c      | 29 ++++++++++++++++++++++
- drivers/media/platform/qcom/iris/iris_ctrls.h      |  1 +
- drivers/media/platform/qcom/iris/iris_hfi_gen2.c   | 10 ++++++++
- .../platform/qcom/iris/iris_hfi_gen2_defines.h     |  1 +
- .../platform/qcom/iris/iris_platform_common.h      |  1 +
- 5 files changed, 42 insertions(+)
+On Wed, Dec 2, 2026, at 03:32, Laurent Pinchart wrote:
+> On Thu, Nov 12, 2026 at 03:46:34PM +0100, Geert Uytterhoeven wrote:
+>> On Mon, 9 Nov 2026 at 14:35, Paul Elder wrote:
+>> > Add DT nodes for the FCPVB and FCPVI IP cores in the R-Car X5H SoC.
+>> >
+>> > Use the SGD1 clock as it is likely to be the clock used for data flow.
+>> >
+>> > Signed-off-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+>> > Signed-off-by: Paul Elder <paul.elder+renesas@ideasonboard.com>
+>> > Reviewed-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+>> > Tested-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+>> 
+>> Thanks for your patch!
+>> 
+>> > --- a/arch/arm64/boot/dts/renesas/r8a78000.dtsi
+>> > +++ b/arch/arm64/boot/dts/renesas/r8a78000.dtsi
+>> > @@ -1574,6 +1574,78 @@ mdlc_aon: system-controller@c1338000 {
+>> >                         bootph-all;
+>> >                 };
+>> >
+>> > +               fcpvi0: fcp@c5030000 {
+>> 
+>> Please preserve sort order:
+>>   1. Sort by unit address,
+>>   2. Keep similar nodes together.
+>
+> I don't see where this patch breaks sorting. It inserts nodes in the
+> 0xc503xxxx range between system-controller@c1338000 and
+> system-controller@ca410000, and all inserted nodes are sorted by unit
+> address.
 
-diff --git a/drivers/media/platform/qcom/iris/iris_ctrls.c b/drivers/media/platform/qcom/iris/iris_ctrls.c
-index 4f2633bbb49f..2c794102a7bf 100644
---- a/drivers/media/platform/qcom/iris/iris_ctrls.c
-+++ b/drivers/media/platform/qcom/iris/iris_ctrls.c
-@@ -55,6 +55,8 @@ static enum platform_inst_fw_cap_type iris_get_cap_id(u32 id)
- 		return GOP_SIZE;
- 	case V4L2_CID_MPEG_VIDEO_H264_ENTROPY_MODE:
- 		return ENTROPY_MODE;
-+	case V4L2_CID_MPEG_VIDEO_H264_8X8_TRANSFORM:
-+		return TRANSFORM_8X8;
- 	case V4L2_CID_MPEG_VIDEO_H264_MIN_QP:
- 		return MIN_FRAME_QP_H264;
- 	case V4L2_CID_MPEG_VIDEO_HEVC_MIN_QP:
-@@ -206,6 +208,8 @@ static u32 iris_get_v4l2_id(enum platform_inst_fw_cap_type cap_id)
- 		return V4L2_CID_MPEG_VIDEO_GOP_SIZE;
- 	case ENTROPY_MODE:
- 		return V4L2_CID_MPEG_VIDEO_H264_ENTROPY_MODE;
-+	case TRANSFORM_8X8:
-+		return V4L2_CID_MPEG_VIDEO_H264_8X8_TRANSFORM;
- 	case MIN_FRAME_QP_H264:
- 		return V4L2_CID_MPEG_VIDEO_H264_MIN_QP;
- 	case MIN_FRAME_QP_HEVC:
-@@ -876,6 +880,31 @@ int iris_set_entropy_mode_gen2(struct iris_inst *inst, enum platform_inst_fw_cap
- 				     &entropy_mode, sizeof(u32));
- }
- 
-+int iris_set_transform_8x8_gen2(struct iris_inst *inst, enum platform_inst_fw_cap_type cap_id)
-+{
-+	const struct iris_hfi_session_ops *hfi_ops = inst->hfi_session_ops;
-+	u32 transform_8x8 = inst->fw_caps[cap_id].value;
-+	u32 hfi_id = inst->fw_caps[cap_id].hfi_id;
-+	u32 profile;
-+
-+	if (inst->codec != V4L2_PIX_FMT_H264)
-+		return 0;
-+
-+	profile = inst->fw_caps[PROFILE_H264].value;
-+
-+	if (profile != V4L2_MPEG_VIDEO_H264_PROFILE_HIGH &&
-+	    profile != V4L2_MPEG_VIDEO_H264_PROFILE_CONSTRAINED_HIGH)
-+		transform_8x8 = 0;
-+
-+	inst->fw_caps[cap_id].value = transform_8x8;
-+
-+	return hfi_ops->session_set_property(inst, hfi_id,
-+					 HFI_HOST_FLAGS_NONE,
-+				     iris_get_port_info(inst, cap_id),
-+				     HFI_PAYLOAD_U32,
-+				     &transform_8x8, sizeof(u32));
-+}
-+
- int iris_set_min_qp(struct iris_inst *inst, enum platform_inst_fw_cap_type cap_id)
- {
- 	const struct iris_hfi_session_ops *hfi_ops = inst->hfi_session_ops;
-diff --git a/drivers/media/platform/qcom/iris/iris_ctrls.h b/drivers/media/platform/qcom/iris/iris_ctrls.h
-index 08db80744420..6c81c14153e6 100644
---- a/drivers/media/platform/qcom/iris/iris_ctrls.h
-+++ b/drivers/media/platform/qcom/iris/iris_ctrls.h
-@@ -29,6 +29,7 @@ int iris_set_bitrate_mode_gen1(struct iris_inst *inst, enum platform_inst_fw_cap
- int iris_set_bitrate_mode_gen2(struct iris_inst *inst, enum platform_inst_fw_cap_type cap_id);
- int iris_set_entropy_mode_gen1(struct iris_inst *inst, enum platform_inst_fw_cap_type cap_id);
- int iris_set_entropy_mode_gen2(struct iris_inst *inst, enum platform_inst_fw_cap_type cap_id);
-+int iris_set_transform_8x8_gen2(struct iris_inst *inst, enum platform_inst_fw_cap_type cap_id);
- int iris_set_min_qp(struct iris_inst *inst, enum platform_inst_fw_cap_type cap_id);
- int iris_set_max_qp(struct iris_inst *inst, enum platform_inst_fw_cap_type cap_id);
- int iris_set_frame_qp(struct iris_inst *inst, enum platform_inst_fw_cap_type cap_id);
-diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2.c b/drivers/media/platform/qcom/iris/iris_hfi_gen2.c
-index 79bbd06ef8d2..a8848ce522ed 100644
---- a/drivers/media/platform/qcom/iris/iris_hfi_gen2.c
-+++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2.c
-@@ -357,6 +357,16 @@ static const struct platform_inst_fw_cap inst_fw_cap_milos_enc[] = {
- 		.flags = CAP_FLAG_OUTPUT_PORT | CAP_FLAG_MENU,
- 		.set = iris_set_entropy_mode_gen2,
- 	},
-+	{
-+		.cap_id = TRANSFORM_8X8,
-+		.min = 0,
-+		.max = 1,
-+		.step_or_mask = 1,
-+		.value = 1,
-+		.hfi_id = HFI_PROP_8X8_TRANSFORM,
-+		.flags = CAP_FLAG_OUTPUT_PORT,
-+		.set = iris_set_transform_8x8_gen2,
-+	},
- 	{
- 		.cap_id = MIN_FRAME_QP_H264,
- 		.min = MIN_QP_8BIT,
-diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2_defines.h b/drivers/media/platform/qcom/iris/iris_hfi_gen2_defines.h
-index 2b8b057d35a9..10d4750c036e 100644
---- a/drivers/media/platform/qcom/iris/iris_hfi_gen2_defines.h
-+++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2_defines.h
-@@ -53,6 +53,7 @@
- #define HFI_PROP_LUMA_CHROMA_BIT_DEPTH		0x0300010f
- #define HFI_PROP_CODED_FRAMES			0x03000120
- #define HFI_PROP_CABAC_SESSION			0x03000121
-+#define HFI_PROP_8X8_TRANSFORM			0x03000122
- #define HFI_PROP_BUFFER_HOST_MAX_COUNT		0x03000123
- #define HFI_PROP_BUFFER_FW_MIN_OUTPUT_COUNT	0x03000124
- #define HFI_PROP_PIC_ORDER_CNT_TYPE		0x03000128
-diff --git a/drivers/media/platform/qcom/iris/iris_platform_common.h b/drivers/media/platform/qcom/iris/iris_platform_common.h
-index cddab9a9c375..8ebd1107df00 100644
---- a/drivers/media/platform/qcom/iris/iris_platform_common.h
-+++ b/drivers/media/platform/qcom/iris/iris_platform_common.h
-@@ -158,6 +158,7 @@ enum platform_inst_fw_cap_type {
- 	FRAME_RC_ENABLE,
- 	GOP_SIZE,
- 	ENTROPY_MODE,
-+	TRANSFORM_8X8,
- 	MIN_FRAME_QP_H264,
- 	MIN_FRAME_QP_HEVC,
- 	MAX_FRAME_QP_H264,
+OK, so you prefer to sort the FCPs within the FCP group by unit address
+(same for the VPSs), which seems to be what we did before.
+Note that it's different for e.g. (H)SCIF([AB]).
 
----
-base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
-change-id: 20261202-topic-sm8x50-iris-venc-8x8-transform-225d0bbc318f
+That does mean [PATCH v4 06/13] needs to move the VSP nodes added in
+[PATCH v4 05/13] again, as it adds more VSP nodes with a lower address.
 
-Best regards,
---  
-Neil Armstrong <neil.armstrong@linaro.org>
+>> > +               fcpvb0: fcp@c5038000 {
+>> 
+>> Do you want to sort the FCPs within the FCP group by unit address,
+>> or by label?
+>
+> As you maintain this file, please tell us what you prefer :-) 
 
+I am fine with sort by unit address.
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
