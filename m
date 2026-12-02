@@ -1,87 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210693;
-	b=Oy33XODeBNiHBykXx21eX/Vu2AzqHA6qImCEZTm525NzT8D2VFWKnlos+nNa3Nr626Hb
-	 TTqPEQ4iAI6YJ1m1tqANjplUj1/UX3lAP7ZBN208deX8L8jJd6HywwJVoC5uepCLNJ2TO
-	 Oy8DjwJfVhwDl0b2AK1Y75nirF4k6K4+gJ+XZMtF7uR3H6BTFXbdYT0/gNCAU1MinWn3O
-	 WqlapKSJ/xO7SREuAvEGV+tWQReQaHNN75wNj8ZZGUb4mpo0JCBXX4ezWjKWm7M1XmiFh
-	 rFXAEdFlS1YwA6qY6+ywcpAnrjwc/y3xeXWHWTTyugG3Qub5ZzKkMu8XBrvMH3XUh0w==
+	t=1796210996;
+	b=uL+ZS+d8AbotrS5/+0eU3GmA8ygSTO9nUwsygfFEQ32sf8mG0FQLNBz9PrMmadyqhDju
+	 tynhYzt10yZz5gq2msrmehQE5oxLFQV00q8myhDl+C+7szMRbuLXOdNAh5BNMd+ZDSBfB
+	 q0xQc4/6er+a+wEBix79pL//sOfXBPYyo4Xs6tDssYmRP3/ynEOJkZhkco0cziHU7kRld
+	 BVQ9foby/eVwIAcWgx0X/bsSzk6h9jNHwUs1Jjcp78bDvR8yKiw5gjvOmEy066JXh6oze
+	 1cgXM2k6U1vMl9mHOuH0PM1cAE79W4ldtahShxZQ8XsH3oN5Eoja/HwJPIH39R3V89w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210693;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=vwsPQAa5dXv8NDVwWbsvo6jL30bVaDm/6B4sx/1QvHM=;
-	b=NsePDt0jDEQckd66+rksGHEe7vPJNZgG9yLA21i7y2rJOnAvfj25yS9SKjA5llM/ZX7A
-	 iELpJZT7zL5VU4av4SMhWoqLxWPg+r/8T3W4SfhSk21a+yMzEa+2wtuOEzi0+ULL+AJj1
-	 RdrZ/SOeF3USmKpx5i48PxfN6dlOo+8im7pHspMORHiG1BhvGPhI/sI8nR/DczzJzEIVc
-	 T/CeDmtVahjInxvF2U55s3pUCj4g4yoKak6xsTJpEffZsNMC7pJocAwXISBLmk9McHjnr
-	 JiWYlScGlmfgoRfUP9+4QkdGUuKrKqHKjY+SGVF7IMfhJPTXTF5q9gkLLQQPn8eRPuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210996;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=cA+AXHPlzrlPFiLh4YMdzB0JNhDptFvGmVgTu9Ygmmg=;
+	b=fP0Ym6b7EPid8FfY8zxFW1wEQFTEWWpInasXb6PdunnLDi/3CuYarbOC2/MzeiLxTigx
+	 oCJX5DE5O61+Prhed81sTpWU3CCEiGBzF494DPrl70I2YGbO7YXDCURlA9B7ImfxTBXf8
+	 cr4jtqBovlvL8mGnNeeIjZhFiRo9a4vqe5OcSQsaFXqrup0jbP8mwrVmiYFhDnNrzOu/W
+	 0RhIn/1Th6Z2+hZoqdHfw5FDixDBJkPDWJTvghqrDA6MxjEvLuyS2cbcydkYqXblp8HH9
+	 kxOj8MdApNWFz54RtCd6r4gLUSOR35Z1rkx6jTung3UHhq9A9H38WMzay/AvTbh0wSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Nzcl0aPe;
-	arc=none smtp.remote-ip=209.85.167.46
-Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="fVe8I8X/";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bctmOHxE;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59B95606A329
-	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 11:24:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59B95606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F1B6606A31A
+	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 11:29:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F1B6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Nzcl0aPe
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c0ea47f5b8so1519811e87.3
-        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 03:24:52 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fVe8I8X/;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bctmOHxE
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BPJKB018913
+	for <linux-media@vger.kernel.org>; Wed, 2 Dec 2026 11:29:55 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	cA+AXHPlzrlPFiLh4YMdzB0JNhDptFvGmVgTu9Ygmmg=; b=fVe8I8X/mcpkT4N8
+	ovMzXE4K8wIiM2rPGwJy1FT+PInSLIGd6x9LpNZS469tHGWlMr2EGA0H4ahkB02R
+	3yBHb8zUzREwzl4D9VPUKz9zwwwqkjsfA+e/ElMEGe/PTu+R1K8FhSqexyVCU/QH
+	eA43mVTfF9w2V2yI3RQ37MrQ46p0HRgRPPuQFPXV5wEH0wn4SKrmG8pR+g2v6PLr
+	5KcDSRxW4qbmsW8oTpzi5mdTUkKs22lmXMKigtM2FT7k1uuLql2HKqfZrD/KAe4D
+	ApFINy5Fe0Qq8nXufpLe3msMv7tEGYpqu4f2fC8ng+CjErep5jz7sanQU4d/29Lx
+	72OkAA==
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4k0b9yh-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 11:29:55 +0000 (GMT)
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cd5fd34fee0so7667972a12.3
+        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 03:29:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796210691; x=1796815491; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=vwsPQAa5dXv8NDVwWbsvo6jL30bVaDm/6B4sx/1QvHM=;
-        b=Nzcl0aPejFcetyfsHCBwufITEHhgRF0zl8FrsEymInjLM1PO2Octm/42XYPR5uOWND
-         FpLUVO4+PeyAkZFosccoqxP93iyKtIy5l4O3eV7uOikCOacAYirkEXCAH0HAVzG9ozdn
-         ie61JjTqPusozq/rirgC6bJKXtFxTIP2GDrJ5Fp2dltPmcaHr0lt9mEAm3S+TV43LwH0
-         2rk9bYttSkgrBsNF0m5NqlzUiyh3TCXvfW6raj3xBmPfjUp7niWFG0j9jCjj8W/B5TaD
-         DjI7SaWJFqcaGkNtFtxVEM2L7l4rLZ3wTH3QjGPTmyCebrOViJRNoF16eLaIDY6Q57Ad
-         uVIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796210691; x=1796815491;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1796210994; x=1796815794; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vwsPQAa5dXv8NDVwWbsvo6jL30bVaDm/6B4sx/1QvHM=;
-        b=1Z9Gu15ad1DaxozWF/r8MxQjyVrO+S6mTCy+RgP5oTedQogWmJtq92GVUx8hkWHVmm
-         TblZp4kIdO+c72FNTkAQjM3FnVV5i5B+19OAs3dzO+ba6sIE2sfpYOR+lJDEQhoPA0ed
-         NmQJUu1uSuji5k4qPueCGSKaegBzbOglniF1VM6ieMUus3hOf9OFlxZF/IiMdR6vthOt
-         F57bCJKqUCqI0gCEGN1j2VyoY+1aOU6kAAaAubx48MlvI+LUvxsZ5AGa1d/LN99WEllj
-         EmXK+/+f7fY44o7/z1UP6xqjZrPcQMlOIr5LlUrXrTcPfOM5iigFWcnF6lsSLRa8RC01
-         BBxg==
-X-Forwarded-Encrypted: i=1; AL+hErGyOUIiYvl4z+w0CYQE7nI/G+bjKOyF34bsLRqnq+GYdGLMxJXNEfZlE5VxirNBJfMzhrUQxpjd4q2A3Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z//PF/RAYwNwf7cmCkZk9rJIGJeShmBBv5xj8p1wfJHwsmjVcbO
-	EcC6UkGknZjsPJv7aivUGVU3PIembcliybHDmHXbOsnffGhymumx1fgdR517y7RPpow=
-X-Gm-Gg: AZFdTZd8mqUsNAfeIAFXlL6uGBC6uWA0GV/VUUC6J2neWjjLSlglDN//cZmXhoBMAyd
-	zcFm/d3ALBrpLwemq5jzYMyWLBXI1iquCbchRR+uwcjNaaFRjegLJjZQwqRBWxW9VEB+CcoaRzA
-	eKISWGWTvSlE+yXHnP2+L7Rhz84/ag7NPsoSjJpnIkxvwvk6ReJGnEcRA/EPyfbienL3WqgGSx6
-	6MWnDX+mbfDZOHUZH+37XB3FyPsGnReKYaUpFC0h3aD/lTSac6RzRgUvNZSyPrtOrKilVlGExbA
-	kNgFC3M323ifMJaDpiKkeQlgALm/j37xnEzvYHEOaexiabxQkRtU4oqAJcgmfY53tSDaihAP6QN
-	uHyoStrdHRvsytk+R/nfgmRmIrsLAuy2ASImYjqqki91tetchlHe6vTn27dMtqlJk+KhfEmc/ql
-	k0bk7NR23bLTdya9429AOZWIf6ip3PUzMMo+LOuG5somCaDbABEGEFetTaZt0vU+aowrwQyoPyD
-	xsjLJaJotgb9RiTFFtdkT61eDpSnWhMJElcjAw1KpzRyvjo068emsvHn0ZnChv+M5u/9MliphOB
-	j46hL53TywebapdY+iEd3ZIhm999fan7OCF7SSDKhRtJND5yQRKObtM7CFmG/lGW8llLrXWS7y2
-	sS0C1xl8pvf56Ykh3zIn7mNVgyiU=
-X-Received: by 2002:a05:6512:65c9:20b0:5c3:17a6:7bb6 with SMTP id 2adb3069b0e04-5c317a67d6emr6805767e87.5.1796210690485;
-        Wed, 02 Dec 2026 03:24:50 -0800 (PST)
-Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd06d1efsm10026438e87.72.2026.12.02.03.24.49
+        bh=cA+AXHPlzrlPFiLh4YMdzB0JNhDptFvGmVgTu9Ygmmg=;
+        b=bctmOHxEZLa9ZcJtg+i7mxKsDxdtW6gNNlgWXILkriJxW9K4XUcq3FQh+6fS3IsMF8
+         s9frFMxkTdtlxjwHNdcUF4TbNsUYe5Pmjb/US1pHN/NjiI+81qLmsYLddpt4GuJr9CrK
+         2jSDNBEuvmfPWnw9NG7k5aV5p8X3JyLy5Kr8kfBZbGSLxP4aBEeYiyLtNgUz9or9VKyA
+         0DVkT7xgQqhfh+CMNb2N410UGN3ypUVBavgKZaeimnQyQzpH+Y+I14bBvOufY0r32wmT
+         rd/QYmX5sVvUrA8qfeBJUzVdItzsxnmDFzTX6Yx/eyLKmRRYL7ZQdO+JSjQqSpe+euiq
+         7UjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796210994; x=1796815794;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cA+AXHPlzrlPFiLh4YMdzB0JNhDptFvGmVgTu9Ygmmg=;
+        b=RRbKqOY8a8RC0GHRsgwDaHaABVYVNhZoWAkPHl1JB2rViwVgfuEcXuMbWF+acdTSzG
+         ArEkmMhoT14KFJmApBT/pAf57Rz3GbFMVjjp+1sPlNXvH4VFvKnBpQDnhTrhRdbW2WgL
+         J72LGXlcx0TFBFoa5+Ujm8JrsUrq6wQERnrZ/U/9rTuHyvtYjOhFSX9mPysbTlTuDekR
+         Az+F1fAauxv+gKvc+8rzXy0eYmNGyB8ftrn3t5W0NV3pKi+7faISMTCa+CkJvV+efjw4
+         +yLxTfhPtbGmQYNN5t3MdF94Si6sr2YEfVWYoeS2d5+2VqSI3o0xG2SBOb+XzCs51H7d
+         ofbA==
+X-Gm-Message-State: APuU4Z9w77ufIunlfRa/iW8en6AJKcenwDf8sSqSOaDEa7rXUn7pkePw
+	fgsGstzr4aQqRCqhpMgPqQoc/pZ3ViZrrwv9jY9cFg1+xQrPrBI9Mw5yWWgH4Z6m94fsCWHqLBK
+	eyFhPPafTf4vX/hwIBzvNySv8Agzton0mCELv/5LijVaqAeahaoZOvMNgYuyGu0c3rzd+c+m7pQ
+	==
+X-Gm-Gg: AZFdTZdesGiSa+CGkWp/ypdYx42lNNSdw5KvCnF6RRxcU/2WYFbaBerS1U3qZ/hLQ6M
+	FXBzSWLU3phQci5NMJiONbnl0NARIvHCNUIigz7SE9kLdDdIl1gh2AaYbIr3TdaKlH4DB+CEuY6
+	k+uhFrJfhXAAzA06dxNQWVReju9Fh1uVCzxkbzH59Stp6lny2VI0NSRlZXEQVDdTrKYTRuHNSAr
+	Yv5M+vuocTOQjvumVCklMv0NLF6Z/VSepf7MTZ7zhtFR7s2vMgutGZTVr0KCJz4JKZD3bnktE1D
+	RI6D0p9sDPxCSZK/x8Y3ZMKpIhZ+PBTCk49HKqqewRxfX5dmzdQ65csi46K6S2dPCSks4BTgaKf
+	0NqU8sQWDO7JFGI2tQhJhLbQmFdxSyLMkirrEasihRCrF+4Uh3VgMxz1WjBdceIdyE7xh2aGhXz
+	qt4r4=
+X-Received: by 2002:a05:6a21:e113:b0:400:78ff:badc with SMTP id adf61e73a8af0-4014db64259mr43785684637.47.1796210994206;
+        Wed, 02 Dec 2026 03:29:54 -0800 (PST)
+X-Received: by 2002:a05:6a21:e113:b0:400:78ff:badc with SMTP id adf61e73a8af0-4014db64259mr43785650637.47.1796210993647;
+        Wed, 02 Dec 2026 03:29:53 -0800 (PST)
+Received: from [10.204.101.118] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87343f83dsm21803864b3a.39.2026.12.02.03.29.50
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 03:24:50 -0800 (PST)
-Message-ID: <c1c0664f-b917-4c7c-9aa4-7e5b19f93c0b@linaro.org>
-Date: Wed, 2 Dec 2026 13:24:49 +0200
+        Wed, 02 Dec 2026 03:29:53 -0800 (PST)
+Message-ID: <40725be7-1891-4c44-8966-489da172d346@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 16:59:49 +0530
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -92,128 +116,363 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 23/23] arm64: dts: qcom: eliza-evk-imx577-camera: Add
- DT overlay
-To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
- Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>,
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Robert Foss
- <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Frank Li <Frank.Li@nxp.com>
-Cc: linux-phy@lists.infradead.org, linux-media@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org
-References: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
- <20261202-add-support-for-camss-on-sm8750-v8-23-a07210023c55@oss.qualcomm.com>
-From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-In-Reply-To: <20261202-add-support-for-camss-on-sm8750-v8-23-a07210023c55@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [PATCH v4 3/3] media: iris: add new rate control type MBR for
+ encoder
+To: Sachin Kumar Garg <sachin.garg@oss.qualcomm.com>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261116-b4-add_sc7280_mbr-v4-0-636fb6bc8772@oss.qualcomm.com>
+ <20261116-b4-add_sc7280_mbr-v4-3-636fb6bc8772@oss.qualcomm.com>
+Content-Language: en-US
+From: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
+In-Reply-To: <20261116-b4-add_sc7280_mbr-v4-3-636fb6bc8772@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0NSBTYWx0ZWRfX/Ub7VLMTNxXh
+ YMuRYeKKz9u7J25XilblKtmrVBlIX1gDAsz2JiTZRBrePHYV+jOnTtXpevfyS/ZZfGri3ObiprO
+ Oj+5T3G/hK03qDzt+lH3Rw6Ua8NyOrY5JRDLxsvGjc12aWcqv3DgmHp6EQAq8VFslUPKe5thwZy
+ 0hzpbDukfSG9ddNIbncNkcghEOkJTJ0vRm/CnwElkMay7iBkqZlXH6TbW2mEYie3SzrEuE558n7
+ LzyeIQc/JhCjAigXXf0Ajl5JWjQUg+bdCoLDc7x5XLxkZr7erkYnvYiRBwOkhFYhQbvTYaFBBUi
+ wJroIwYFyIs07qmFikJ5GL/W2QzjKivRh6wwCq1TdvnYac8UQ+njOmNU3v//f38na7hSi6Vwb6Q
+ M9ALkh91x+78l6mnoroJDbNOILKP4YOeLAKjqkqa8/GA5738TiQZWJ4aASyX4CSe8iu6X6OKY+3
+ 8AX2u96xrPb3R7knz0g==
+X-Proofpoint-GUID: upYL5OHI7h0FTY1UY51nrkX7foOWticr
+X-Proofpoint-ORIG-GUID: upYL5OHI7h0FTY1UY51nrkX7foOWticr
+X-Authority-Analysis: v=2.4 cv=I+Tw19gg c=1 sm=1 tr=0 ts=6b100133 cx=c_pps
+ a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=EUspDBNiAAAA:8 a=Zy0x1iM4sA0llQ3JAVYA:9 a=QEXdDO2ut3YA:10
+ a=_Vgx9l1VpLgwpw_dHYaR:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0NSBTYWx0ZWRfX6o1WXGII3RRQ
+ dvRvTHhR/iClff2it8U6YvYSqZwbWWZC4CvFWr5dU+d6AKd+ywVk1jOwxtOXiXrClqDB9+RmaOQ
+ sS2U/7xP2eZi9oj4G3I5xJuKCcEWDng=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 suspectscore=0 clxscore=1015 malwarescore=0 spamscore=0
+ phishscore=0 adultscore=0 lowpriorityscore=0 bulkscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020045
 
-On 12/2/26 11:59, Wenmeng Liu wrote:
-> Add an overlay for optional IMX577 integration on the Eliza CQS EVK,
-> shared by the eMMC and UFS variants. The sensor is on CCI0 I2C bus 0,
-> uses MCLK0 with its reset on GPIO8 and connects to CSIPHY0 over CSI-2.
-> The overlay enables CAMSS, CSIPHY0 and CCI0.
+On 11/16/2026 10:35 PM, Sachin Kumar Garg wrote:
+> Add support for the MBR rate-control mode on the encoder.
+> MBR has no corresponding V4L2-spec definition, it is exposed as a
+> Qualcomm IRIS vendor-specific control rather than a generic
+> bitrate-mode value.
 > 
-> Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+> Implement the V4L2_CID_QCOM_MBR_RATE_CONTROL boolean control, defined
+> in include/uapi/linux/media/qcom/iris-config.h, to enable it. When
+> set, the driver programs the firmware with the MBR rate-control mode,
+> taking priority over V4L2_CID_MPEG_VIDEO_BITRATE_MODE when both are
+> client-set. MBR only applies when frame-level rate control is
+> enabled, and V4L2_CID_MPEG_VIDEO_BITRATE_PEAK is not used in this
+> mode.
+> 
+> MBR is currently supported only on sc7280. Rather than duplicating
+> the encoder capability table per platform, add a mbr_rc_supported
+> flag to struct iris_platform_data, and merge in a small
+> platform-specific capability table containing only the MBR cap for
+> platforms that support it.
+> 
+> Signed-off-by: Sachin Kumar Garg <sachin.garg@oss.qualcomm.com>
 > ---
->   arch/arm64/boot/dts/qcom/Makefile                  |  4 ++
->   .../boot/dts/qcom/eliza-evk-imx577-camera.dtso     | 84 ++++++++++++++++++++++
->   2 files changed, 88 insertions(+)
+>  drivers/media/platform/qcom/iris/iris_ctrls.c      | 108 +++++++++++++++++----
+>  .../platform/qcom/iris/iris_hfi_gen1_command.c     |   1 +
+>  .../platform/qcom/iris/iris_hfi_gen1_defines.h     |   1 +
+>  .../platform/qcom/iris/iris_hfi_gen2_defines.h     |   1 +
+>  .../platform/qcom/iris/iris_platform_common.h      |   2 +
+>  .../media/platform/qcom/iris/iris_platform_vpu2.c  |   1 +
+>  6 files changed, 95 insertions(+), 19 deletions(-)
 > 
-> diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-> index 19310879349d0d9292bd48e5da54d9938ec92deb..e50c01c66e5864ba633f34ccfe6a941282b55a32 100644
-> --- a/arch/arm64/boot/dts/qcom/Makefile
-> +++ b/arch/arm64/boot/dts/qcom/Makefile
-> @@ -16,6 +16,10 @@ dtb-$(CONFIG_ARCH_QCOM)	+= apq8096sg-db820c.dtb
->   dtb-$(CONFIG_ARCH_QCOM)	+= apq8096-ifc6640.dtb
->   dtb-$(CONFIG_ARCH_QCOM)	+= eliza-cqs-evk-emmc.dtb
->   dtb-$(CONFIG_ARCH_QCOM)	+= eliza-cqs-evk-ufs.dtb
-> +eliza-cqs-evk-emmc-imx577-camera-dtbs := eliza-cqs-evk-emmc.dtb eliza-evk-imx577-camera.dtbo
-> +eliza-cqs-evk-ufs-imx577-camera-dtbs := eliza-cqs-evk-ufs.dtb eliza-evk-imx577-camera.dtbo
-> +dtb-$(CONFIG_ARCH_QCOM)	+= eliza-cqs-evk-emmc-imx577-camera.dtb
-> +dtb-$(CONFIG_ARCH_QCOM)	+= eliza-cqs-evk-ufs-imx577-camera.dtb
->   dtb-$(CONFIG_ARCH_QCOM)	+= eliza-mtp.dtb
->   dtb-$(CONFIG_ARCH_QCOM)	+= eliza-nothing-froggerpro.dtb
->   dtb-$(CONFIG_ARCH_QCOM)	+= glymur-asus-ascent-qn10.dtb
-> diff --git a/arch/arm64/boot/dts/qcom/eliza-evk-imx577-camera.dtso b/arch/arm64/boot/dts/qcom/eliza-evk-imx577-camera.dtso
-> new file mode 100644
-> index 0000000000000000000000000000000000000000..6f66fd0b68414548e4b2a9a4bcaf97257368d7c2
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/eliza-evk-imx577-camera.dtso
-> @@ -0,0 +1,84 @@
-> +// SPDX-License-Identifier: BSD-3-Clause
-> +/*
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + */
-> +
-> +/dts-v1/;
-> +/plugin/;
-> +
-> +#include <dt-bindings/clock/qcom,eliza-cambistmclkcc.h>
-> +#include <dt-bindings/gpio/gpio.h>
-> +#include <dt-bindings/media/video-interfaces.h>
-> +
-> +&camss {
-> +	status = "okay";
+> diff --git a/drivers/media/platform/qcom/iris/iris_ctrls.c b/drivers/media/platform/qcom/iris/iris_ctrls.c
+> index 4f2633bbb49f..b86dd11f7293 100644
+> --- a/drivers/media/platform/qcom/iris/iris_ctrls.c
+> +++ b/drivers/media/platform/qcom/iris/iris_ctrls.c
+> @@ -6,6 +6,7 @@
+>  #include <linux/math64.h>
+>  #include <linux/types.h>
+>  #include <media/v4l2-mem2mem.h>
+> +#include <uapi/linux/media/qcom/iris-config.h>
+>  
+>  #include "iris_ctrls.h"
+>  #include "iris_hfi_gen1_defines.h"
+> @@ -163,6 +164,8 @@ static enum platform_inst_fw_cap_type iris_get_cap_id(u32 id)
+>  		return SLICE_MAX_BYTES;
+>  	case V4L2_CID_MPEG_VIDEO_MULTI_SLICE_MAX_MB:
+>  		return SLICE_MAX_MB;
+> +	case V4L2_CID_QCOM_MBR_RATE_CONTROL:
+> +		return MBR_RATE_CONTROL;
+>  	default:
+>  		return INST_FW_CAP_MAX;
+>  	}
+> @@ -314,6 +317,8 @@ static u32 iris_get_v4l2_id(enum platform_inst_fw_cap_type cap_id)
+>  		return V4L2_CID_MPEG_VIDEO_MULTI_SLICE_MAX_BYTES;
+>  	case SLICE_MAX_MB:
+>  		return V4L2_CID_MPEG_VIDEO_MULTI_SLICE_MAX_MB;
+> +	case MBR_RATE_CONTROL:
+> +		return V4L2_CID_QCOM_MBR_RATE_CONTROL;
+>  	default:
+>  		return 0;
+>  	}
+> @@ -352,6 +357,17 @@ static const struct v4l2_ctrl_ops iris_ctrl_ops = {
+>  	.s_ctrl = iris_op_s_ctrl,
+>  };
+>  
+> +static const struct v4l2_ctrl_config iris_mbr_rate_control_ctrl_config = {
+> +	.ops = &iris_ctrl_ops,
+> +	.id = V4L2_CID_QCOM_MBR_RATE_CONTROL,
+> +	.name = "MBR Rate Control",
+> +	.type = V4L2_CTRL_TYPE_BOOLEAN,
+> +	.min = 0,
+> +	.max = 1,
+> +	.step = 1,
+> +	.def = 0,
 > +};
 > +
-> +&camss_csiphy0_in_port {
-> +	camss_csiphy0_in_ep: endpoint {
-> +		data-lanes = <1 2 3 4>;
-> +		remote-endpoint = <&csiphy0_out_ep>;
-> +	};
+>  int iris_ctrls_init(struct iris_inst *inst)
+>  {
+>  	struct platform_inst_fw_cap *cap = &inst->fw_caps[0];
+> @@ -385,7 +401,11 @@ int iris_ctrls_init(struct iris_inst *inst)
+>  			goto error;
+>  		}
+>  
+> -		if (cap[idx].flags & CAP_FLAG_MENU) {
+> +		if (v4l2_id == V4L2_CID_QCOM_MBR_RATE_CONTROL) {
+> +			ctrl = v4l2_ctrl_new_custom(&inst->ctrl_handler,
+> +						    &iris_mbr_rate_control_ctrl_config,
+> +						    NULL);
+> +		} else if (cap[idx].flags & CAP_FLAG_MENU) {
+>  			ctrl = v4l2_ctrl_new_std_menu(&inst->ctrl_handler,
+>  						      &iris_ctrl_ops,
+>  						      v4l2_id,
+> @@ -428,6 +448,38 @@ int iris_ctrls_init(struct iris_inst *inst)
+>  	return ret;
+>  }
+>  
+> +static const struct platform_inst_fw_cap inst_fw_cap_sc7280_only_enc[] = {
+
+Nit: this table is selected by mbr_rc_supported, not by platform, so a
+name like inst_fw_cap_mbr_enc would be clearer.
+
+> +	{
+> +		.cap_id = MBR_RATE_CONTROL,
+> +		.min = 0,
+> +		.max = 1,
+> +		.step_or_mask = 1,
+> +		.value = 0,
+> +		.flags = CAP_FLAG_OUTPUT_PORT,
+> +	},
 > +};
 > +
-> +&cci0 {
-> +	status = "okay";
-> +};
+> +static void iris_copy_enc_caps(struct iris_core *core, const struct platform_inst_fw_cap *caps,
+> +			       u32 num_cap)
+> +{
+> +	u32 i, cap_id;
 > +
-> +&cci0_i2c0 {
-> +	#address-cells = <1>;
-> +	#size-cells = <0>;
+> +	for (i = 0; i < num_cap; i++) {
+> +		cap_id = caps[i].cap_id;
+> +		if (!iris_valid_cap_id(cap_id))
+> +			continue;
 > +
-> +	camera@1a {
-> +		compatible = "sony,imx577";
-> +		reg = <0x1a>;
+> +		core->inst_fw_caps_enc[cap_id].cap_id = caps[i].cap_id;
+> +		core->inst_fw_caps_enc[cap_id].min = caps[i].min;
+> +		core->inst_fw_caps_enc[cap_id].max = caps[i].max;
+> +		core->inst_fw_caps_enc[cap_id].step_or_mask = caps[i].step_or_mask;
+> +		core->inst_fw_caps_enc[cap_id].value = caps[i].value;
+> +		core->inst_fw_caps_enc[cap_id].flags = caps[i].flags;
+> +		core->inst_fw_caps_enc[cap_id].hfi_id = caps[i].hfi_id;
+> +		core->inst_fw_caps_enc[cap_id].set = caps[i].set;
+> +	}
+> +}
 > +
-> +		reset-gpios = <&tlmm 8 GPIO_ACTIVE_LOW>;
-> +		pinctrl-0 = <&cam_mclk0_default &cam0_reset_default>;
-> +		pinctrl-names = "default";
+>  void iris_session_init_caps(struct iris_core *core)
+>  {
+>  	const struct platform_inst_fw_cap *caps;
+> @@ -461,23 +513,12 @@ void iris_session_init_caps(struct iris_core *core)
+>  		}
+>  	}
+>  
+> -	caps = core->iris_firmware_data->inst_fw_caps_enc;
+> -	num_cap = core->iris_firmware_data->inst_fw_caps_enc_size;
+> +	iris_copy_enc_caps(core, core->iris_firmware_data->inst_fw_caps_enc,
+> +			   core->iris_firmware_data->inst_fw_caps_enc_size);
+>  
+> -	for (i = 0; i < num_cap; i++) {
+> -		cap_id = caps[i].cap_id;
+> -		if (!iris_valid_cap_id(cap_id))
+> -			continue;
+> -
+> -		core->inst_fw_caps_enc[cap_id].cap_id = caps[i].cap_id;
+> -		core->inst_fw_caps_enc[cap_id].min = caps[i].min;
+> -		core->inst_fw_caps_enc[cap_id].max = caps[i].max;
+> -		core->inst_fw_caps_enc[cap_id].step_or_mask = caps[i].step_or_mask;
+> -		core->inst_fw_caps_enc[cap_id].value = caps[i].value;
+> -		core->inst_fw_caps_enc[cap_id].flags = caps[i].flags;
+> -		core->inst_fw_caps_enc[cap_id].hfi_id = caps[i].hfi_id;
+> -		core->inst_fw_caps_enc[cap_id].set = caps[i].set;
+> -	}
+> +	if (core->iris_platform_data->mbr_rc_supported)
+> +		iris_copy_enc_caps(core, inst_fw_cap_sc7280_only_enc,
+> +				   ARRAY_SIZE(inst_fw_cap_sc7280_only_enc));
+>  }
+>  
+>  static u32 iris_get_port_info(struct iris_inst *inst,
+> @@ -524,6 +565,13 @@ int iris_set_u32(struct iris_inst *inst, enum platform_inst_fw_cap_type cap_id)
+>  					     &hfi_value, sizeof(u32));
+>  }
+>  
+> +static bool iris_mbr_rate_control_enabled(struct iris_inst *inst)
+> +{
+> +	/* MBR_RATE_CONTROL takes priority over BITRATE_MODE when both are client-set */
+> +	return (inst->fw_caps[MBR_RATE_CONTROL].flags & CAP_FLAG_CLIENT_SET) &&
+> +		inst->fw_caps[MBR_RATE_CONTROL].value;
+> +}
 > +
-> +		clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK0_CLK>;
-> +		assigned-clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK0_CLK>;
-> +		assigned-clock-rates = <24000000>;
-> +
-> +		dovdd-supply = <&vreg_l7b>;
-> +
-> +		port {
-> +			imx577_out_ep: endpoint {
-> +				data-lanes = <1 2 3 4>;
+>  int iris_set_stage(struct iris_inst *inst, enum platform_inst_fw_cap_type cap_id)
+>  {
+>  	const struct iris_hfi_session_ops *hfi_ops = inst->hfi_session_ops;
+> @@ -537,7 +585,8 @@ int iris_set_stage(struct iris_inst *inst, enum platform_inst_fw_cap_type cap_id
+>  		if (iris_res_is_less_than(width, height, 1280, 720))
+>  			work_mode = STAGE_1;
+>  	} else if (inst->domain == ENCODER) {
+> -		if (inst->fw_caps[BITRATE_MODE].value == V4L2_MPEG_VIDEO_BITRATE_MODE_CBR)
+> +		if (inst->fw_caps[BITRATE_MODE].value == V4L2_MPEG_VIDEO_BITRATE_MODE_CBR &&
+> +		    !iris_mbr_rate_control_enabled(inst))
+>  			work_mode = STAGE_1;
 
-For instance note the difference, here the 'data-lanes' property is
-justified, because the sensor supports another option of 2-lane interface.
+CBR forces STAGE_1, but with this change MBR runs in STAGE_2.
+commit message explaining why would help.
 
-And even here it may be removed, if there is a match with a selected
-"default" hardware configuration, though I didn't check the .yaml,
-if it is the case or not.
+>  	}
+>  
+> @@ -758,7 +807,8 @@ int iris_set_peak_bitrate(struct iris_inst *inst, enum platform_inst_fw_cap_type
+>  	u32 bitrate = inst->fw_caps[BITRATE].value;
+>  	u32 hfi_id = inst->fw_caps[cap_id].hfi_id;
+>  
+> -	if (rc_mode != V4L2_MPEG_VIDEO_BITRATE_MODE_CBR)
+> +	if (rc_mode != V4L2_MPEG_VIDEO_BITRATE_MODE_CBR ||
+> +	    iris_mbr_rate_control_enabled(inst))
+>  		return 0;
+>  
+>  	if (inst->fw_caps[cap_id].flags & CAP_FLAG_CLIENT_SET) {
+> @@ -777,6 +827,20 @@ int iris_set_peak_bitrate(struct iris_inst *inst, enum platform_inst_fw_cap_type
+>  				     &peak_bitrate, sizeof(u32));
+>  }
+>  
+> +static int iris_set_mbr_rate_control(struct iris_inst *inst, u32 rc_mode)
+> +{
+> +	const struct iris_hfi_session_ops *hfi_ops = inst->hfi_session_ops;
+> +	u32 hfi_id = inst->fw_caps[BITRATE_MODE].hfi_id;
+> +
+> +	inst->hfi_rc_type = rc_mode;
+> +
+> +	return hfi_ops->session_set_property(inst, hfi_id,
+> +					     HFI_HOST_FLAGS_NONE,
+> +					     iris_get_port_info(inst, BITRATE_MODE),
+> +					     HFI_PAYLOAD_U32_ENUM,
+> +					     &rc_mode, sizeof(u32));
+> +}
+> +
+>  int iris_set_bitrate_mode_gen1(struct iris_inst *inst, enum platform_inst_fw_cap_type cap_id)
+>  {
+>  	const struct iris_hfi_session_ops *hfi_ops = inst->hfi_session_ops;
+> @@ -786,6 +850,9 @@ int iris_set_bitrate_mode_gen1(struct iris_inst *inst, enum platform_inst_fw_cap
+>  	u32 hfi_id = inst->fw_caps[cap_id].hfi_id;
+>  	u32 rc_mode = 0;
+>  
+> +	if (frame_rc && iris_mbr_rate_control_enabled(inst))
+> +		return iris_set_mbr_rate_control(inst, HFI_RATE_CONTROL_MBR);
+> +
+>  	if (!frame_rc)
+>  		rc_mode = HFI_RATE_CONTROL_OFF;
+>  	else if (bitrate_mode == V4L2_MPEG_VIDEO_BITRATE_MODE_VBR)
+> @@ -813,6 +880,9 @@ int iris_set_bitrate_mode_gen2(struct iris_inst *inst, enum platform_inst_fw_cap
+>  	u32 hfi_id = inst->fw_caps[cap_id].hfi_id;
+>  	u32 rc_mode = 0;
+>  
+> +	if (frame_rc && iris_mbr_rate_control_enabled(inst))
+> +		return iris_set_mbr_rate_control(inst, HFI_RC_MBR);
+> +
+>  	if (!frame_rc)
+>  		rc_mode = HFI_RC_OFF;
+>  	else if (bitrate_mode == V4L2_MPEG_VIDEO_BITRATE_MODE_VBR)
+> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c b/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
+> index 47e9147a9b6d..50d38fe89792 100644
+> --- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
+> +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
+> @@ -621,6 +621,7 @@ iris_hfi_gen1_packet_session_set_property(struct hfi_session_set_property_pkt *p
+>  		case HFI_RATE_CONTROL_VBR_CFR:
+>  		case HFI_RATE_CONTROL_VBR_VFR:
+>  		case HFI_RATE_CONTROL_CQ:
+> +		case HFI_RATE_CONTROL_MBR:
+>  			break;
+>  		default:
+>  			return -EINVAL;
+> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_defines.h b/drivers/media/platform/qcom/iris/iris_hfi_gen1_defines.h
+> index 6981e6e84fd8..33c238a1c9bb 100644
+> --- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_defines.h
+> +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_defines.h
+> @@ -132,6 +132,7 @@
+>  #define HFI_RATE_CONTROL_VBR_CFR		0x1000003
+>  #define HFI_RATE_CONTROL_CBR_VFR		0x1000004
+>  #define HFI_RATE_CONTROL_CBR_CFR		0x1000005
+> +#define HFI_RATE_CONTROL_MBR			0x1000006
+>  #define HFI_RATE_CONTROL_CQ				0x1000008
+>  
+>  #define HFI_H264_ENTROPY_CAVLC			0x1
+> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2_defines.h b/drivers/media/platform/qcom/iris/iris_hfi_gen2_defines.h
+> index 2b8b057d35a9..cac2f3225754 100644
+> --- a/drivers/media/platform/qcom/iris/iris_hfi_gen2_defines.h
+> +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2_defines.h
+> @@ -64,6 +64,7 @@ enum hfi_rate_control {
+>  	HFI_RC_OFF		= 0x00000003,
+>  	HFI_RC_CBR_VFR		= 0x00000004,
+>  	HFI_RC_LOSSLESS		= 0x00000005,
+> +	HFI_RC_MBR		= 0x00000006,
+>  };
+>  
+>  #define HFI_PROP_RATE_CONTROL			0x0300012a
+> diff --git a/drivers/media/platform/qcom/iris/iris_platform_common.h b/drivers/media/platform/qcom/iris/iris_platform_common.h
+> index cddab9a9c375..c150dbb559f0 100644
+> --- a/drivers/media/platform/qcom/iris/iris_platform_common.h
+> +++ b/drivers/media/platform/qcom/iris/iris_platform_common.h
+> @@ -211,6 +211,7 @@ enum platform_inst_fw_cap_type {
+>  	SLICE_MODE,
+>  	SLICE_MAX_BYTES,
+>  	SLICE_MAX_MB,
+> +	MBR_RATE_CONTROL,
+>  	INST_FW_CAP_MAX,
+>  };
+>  
+> @@ -348,6 +349,7 @@ struct iris_platform_data {
+>  	u32 num_vpp_pipe;
+>  	bool no_aon;
+>  	bool no_rpmh;
+> +	bool mbr_rc_supported;
+>  	u32 wd_intr_mask;
+>  	u32 icc_ib_multiplier;
+>  	u32 max_session_count;
+> diff --git a/drivers/media/platform/qcom/iris/iris_platform_vpu2.c b/drivers/media/platform/qcom/iris/iris_platform_vpu2.c
+> index becbe3776544..35a5c42c6ab7 100644
+> --- a/drivers/media/platform/qcom/iris/iris_platform_vpu2.c
+> +++ b/drivers/media/platform/qcom/iris/iris_platform_vpu2.c
+> @@ -132,6 +132,7 @@ const struct iris_platform_data sc7280_data = {
+>  	.tz_cp_config_data_size = ARRAY_SIZE(tz_cp_config_vpu2),
+>  	.num_vpp_pipe = 1,
+>  	.no_aon = true,
+> +	.mbr_rc_supported = true,
+>  	.wd_intr_mask = WRAPPER_INTR_STATUS_A2HWD_BMSK,
+>  	.icc_ib_multiplier = 1,
+>  	.max_session_count = 16,
+> 
 
-> +				link-frequencies = /bits/ 64 <600000000>;
-> +				remote-endpoint = <&csiphy0_in_ep>;
-> +			};
-> +		};
-> +	};
-> +};
+As these are only minor:
 
--- 
-Best wishes,
-Vladimir
+Reviewed-by: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
