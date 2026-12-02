@@ -1,59 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167834;
-	b=VFpwkJPPwze8siSidLp+IBxLtN4uYupPaqhCqENdxDFXNkj7UxDDM3qKB6lzpPVTdX6o
-	 zxHDMAJvz2tb7cdtPDoZwitE/RlnvVdQrrg2wqVc0ZrRshn9IQrm8MYUPyn0AHZF6xHpx
-	 CIlzxKylqw95p0D+WE4OE24j5rhqNv4KekK+WcsenZD9zDqVW0ZKGzkXEfn9paENydkT9
-	 OwtZUV6JGvtuyEx3TgO/UCIBq2uHK1H1Xgs9fYZqgrMCejejOkJy4+Z8p/GqKLXu2x9xm
-	 GHJ1f+z6bBjAi8DE+LEHn9uutVa3jPABwoaCN03roYFF7jM1da5BNfFlVIz1CBEIM9g==
+	t=1796170435;
+	b=J/mUz9sknyXVfGxOW1O98BLVifkto2jiuAFAflhSc65bD4s5SeJrb7Dbsu+gCY4nlnXR
+	 ucKocTlTgEDEu/CNL2IYvIqqtkn4W8KKXlgghnxXS53ysRMUWFNtlsJKhijTojPUzdvEw
+	 Xnn11ANIwbu9/fpAggGPLjvV4dPgrQbtNFVTxuCLLNtv8bRDB/ay+XHMvNBlp5PmAMkA0
+	 yB1R6s2uiyuo+NGkpLpJu5+y2nbD0Q/5Fpd8trXkxf9kNGtLdnLnYkbPf4DaSdllqzOqD
+	 XAz5MxgJ6EdE0qVvBm2NjZHOTBReymHjEtwTEjh6Z+MZ7RcnLdG/anBpiPDNY7LjNEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167834;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7I/cbsUK4f4d65kl6Hq19wS+VCPI/rDa6HLbv3SdxbE=;
-	b=2Tris2/nIucb4bkBXaiWREi49PZUkYXdKg85jx8qT7jdO8gmQKgh5mbzysdU3XuNucdU
-	 JmV/QHOKU0GqRFAtpF0K54hkuEozEq94u82wPRCU+HkDlIj+mYLu/nQlKOM1G97drni+X
-	 fCHsFxxOyVvIPECn2mJwcanrBQy0l+ta23BrTI+p8vCvrmEVf4XpTBmySuDEE3BcW5927
-	 CeKH5MzC1JDD9fyntSZwY281d/u7bd/kudduxedfRmVtNYeQplv3jn1SWqkDNf6yf5QEV
-	 iljwDPMxI+8g2PaaeiiA1/hMSFF3LaCkSk++5hQnnaNegSXx0wtICDEIpIEUeqlgPFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170435;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=psLQWWUvUYKJfXm2H8bW6v9xIZk1Ut+eLT69lyw5FBc=;
+	b=oIfQRSyrve34IotjrvXqVXkWDBHjhkGfCDvfDNWXLxdaRzM8zKRafFV8ARPEsb2vIED7
+	 WiTuuATrSZ4RVCG/23pH5qCgXBLm8CmdGaN0BF3uaAYa6ydIVZAxrmyqO5BxQXqU/MgnQ
+	 mkgfFR0WIu3y65Ve00VwX0z0HYL0NGH/qRulfFoL6MJLX4gDiAx6sogj6wl0u1cjG2lBI
+	 UvUcCeAsfur2Mx0mbf4XCX/eCW3QgS/I7PtEfKeEGJdcejuYofwALQRjd2UNprgVpHWAk
+	 oclkru0KWwvd7IPpqkG/xDkxfxR/5V/MwPt0oDOjV/PEzvAD8EUPma9IB4ikxS5aBxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G7ihEEpN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lr2n2YOc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9C6F606A31A;
-	Tue,  1 Dec 2026 23:30:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED383606A31A;
+	Wed,  2 Dec 2026 00:13:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G7ihEEpN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 746B01F000C1;
-	Tue,  1 Dec 2026 23:30:34 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lr2n2YOc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 984061F00893;
+	Wed,  2 Dec 2026 00:13:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796167834;
-	bh=7I/cbsUK4f4d65kl6Hq19wS+VCPI/rDa6HLbv3SdxbE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=G7ihEEpNYWTCHFXznwTZVWPH0qIwa5ZLQdE3UJELdpzuG4w3lzuICholCj+oBND0k
-	 gfHCaHEYdrrc4soBEkDJcBmLqsqHt8I3OKIUhya6Ji3qKpVPV7Loj1iglqferdLVEA
-	 TtUaga9qzZ5ad94y1P1QGlUXtFfF0kdVlTJidn4FdrrJglXk764moYT1KqBXCvEoQJ
-	 eN0yr0m5kAb5UzXgUyIK0k2/atL+SHJrEuT35X4hipzD6FkpT8xfeg+11n9JV/gSXH
-	 ShGOZZUhymKk8/3MlwbcHENUW60r/dLUMbCmmQ2c60x0wzTFoRC46aG0+b+ZEQ84cE
-	 OAD6PCocMqRsg==
-Date: Tue, 1 Dec 2026 17:30:32 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Gianluca Boiano <morf3089@gmail.com>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Dongchun Zhu <dongchun.zhu@mediatek.com>,
-	devicetree@vger.kernel.org, phone-devel@vger.kernel.org,
-	David Heidelberg <david@ixit.cz>, linux-media@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: media: i2c: dongwoon,dw9768: add DW9763
-Message-ID: <179616783242.768025.16852643813264458749.robh@kernel.org>
-References: <20261121-dw9763-v1-0-f215290602f0@gmail.com>
- <20261121-dw9763-v1-1-f215290602f0@gmail.com>
+	s=k20260515; t=1796170433;
+	bh=psLQWWUvUYKJfXm2H8bW6v9xIZk1Ut+eLT69lyw5FBc=;
+	h=Date:From:To:Cc:Subject;
+	b=lr2n2YOcat8gv72rxXcd8oNAApzs5tY42rQHWZ7H0l0PwaupWRvoBZ1WHj4F1+HMH
+	 1LRDg3o5kcMDPimR7hONJSxJl4SypgZy4EPqmM96zjVI1B+HFxjR/oFzzkGT1SdbXl
+	 Fnx3c9OyRNfy49Xa16CFlZKT83BQ2nlHCfnUy3PWzkkj46xObaZbn9wcdG56WwSkCn
+	 El0LFmm8Q+aNI8GyXeydPlzUDr5xMRcvGs3cYSEDiWCqcAzoekUb0sp2pMWMXrEhTg
+	 G39jf0ofKWCiMnzzLpXHQjzBHcJDkrYBVJ23vQyFniVR+8DYH7oQ4yWtM7JVttbhUd
+	 Eyc9M+CNgP1Cg==
+Date: Wed, 2 Dec 2026 01:13:49 +0100
+From: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Andrew Morton
+ <akpm@linux-foundation.org>, Linux Media Mailing List
+ <linux-media@vger.kernel.org>, Linux Kernel Mailing List
+ <linux-kernel@vger.kernel.org>
+Subject: [GIT PULL for v7.4-rc6] media fixes
+Message-ID: <20261202011349.24f97ac0@foz.lan>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -63,36 +58,82 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261121-dw9763-v1-1-f215290602f0@gmail.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
+Hi Linus,
 
-On Sat, 21 Nov 2026 17:49:05 +0100, Gianluca Boiano wrote:
-> The Dongwoon DW9763 is a 10-bit VCM driver with 8 KiB of embedded
-> eFlash. No public register map exists, but the Rockchip and MediaTek
-> vendor drivers program it exactly like the DW9768: control at 0x02,
-> 10-bit DAC at 0x03/0x04, status at 0x05, mode/prescaler at 0x06 and
-> resonance timing at 0x07. The chip ID reads 0xf9 and DAC writes read
-> back as expected.
-> 
-> The only register-level difference is the naming of the 0x06[7:5]
-> mode field: the DW9763 calls the values SAC1/2/2.5/3/4 (0/1/2/3/5),
-> the DW9768 AAC2/3/4/8 (1/2/3/5). The encodings match, so the existing
-> dongwoon,aac-mode and dongwoon,aac-timing properties apply unchanged.
-> The dw9768 driver's settle-delay estimate assumes the AAC4 multiplier
-> for mode 3, which may be slightly off for SAC3; this only affects the
-> wait after a move, not the lens position. The eFlash is not covered by
-> this binding.
-> 
-> Document dongwoon,dw9763 with dongwoon,dw9768 as fallback. No driver
-> change is needed.
-> 
-> Signed-off-by: Gianluca Boiano <morf3089@gmail.com>
-> ---
->  .../devicetree/bindings/media/i2c/dongwoon,dw9768.yaml         | 10 +++++++---
->  1 file changed, 7 insertions(+), 3 deletions(-)
-> 
+Please pull from:
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+	git://git.kernel.org/pub/scm/linux/kernel/git/mchehab/linux-media.git media/v7.4-3
 
+For:
+
+- two videobuf2 core fixes related to finish prepared buffers on mmap lock
+  and at VIDIOC_REMOVE_BUFS ioctl;
+- driver fixes for Intel iPU6:
+  - fix image height calculus;
+  - address a race contition at ipu6-isys-video;
+  - fix a return condition and print an error at klog if frame
+    descriptior is not found;
+  - Check if firmware is started before close on suspend;
+- driver fixes for AMD ISP4:
+  - fix API mmap dequeue of progressive-only framebuffers;
+  - fix bad lock issues affecting stream start logic;
+- driver fix at ivsc csi driver, addressing an issue afecting camera
+  support on Dell XPS 13 9340 when used with libcamera.
+
+Regards,
+Mauro
+
+---
+
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/mchehab/linux-media.git tags/media/v7.4-3
+
+for you to fetch changes up to 37760be5a04b538bbd25099000e37d3208c27efe:
+
+  media: amd: isp4: return capture buffers with V4L2_FIELD_NONE (2026-11-16 09:25:30 +0100)
+
+----------------------------------------------------------------
+[GIT PULL for v7.4-rc6] media fixes
+
+----------------------------------------------------------------
+Arpith Alexander (2):
+      media: ipu6: Check firmware is started before close
+      media: ivsc: csi: Add sensor node in bound callback
+
+Caspar Adriani (1):
+      media: amd: isp4: fix self-deadlock in isp4sd_start_stream() error path
+
+Karl Mehltretter (1):
+      media: videobuf2: finish prepared buffers in VIDIOC_REMOVE_BUFS
+
+Ricardo Ribalda (1):
+      media: videobuf2: publish buffers in bufs_bitmap under mmap_lock
+
+Sakari Ailus (1):
+      media: ipu6: Tell about not being able to obtain frame descriptor
+
+Seifelden Abdelmonem (2):
+      media: amd: isp4: hold buf_list_lock while sending buffers at stream start
+      media: amd: isp4: return capture buffers with V4L2_FIELD_NONE
+
+Valerii Sokolov (2):
+      media: intel/ipu6: move busy check to ipu6_isys_vidioc_s_fmt_vid_cap()
+      media: intel/ipu6: clamp crop top offset in ipu6_isys_csi2_set_sel()
+
+ drivers/media/common/videobuf2/videobuf2-core.c | 154 ++++++++++++++++--------
+ drivers/media/pci/intel/ipu6/ipu6-isys-csi2.c   |   8 +-
+ drivers/media/pci/intel/ipu6/ipu6-isys-video.c  |   6 +-
+ drivers/media/pci/intel/ipu6/ipu6-isys.c        |  14 ++-
+ drivers/media/pci/intel/ivsc/mei_csi.c          |  15 ++-
+ drivers/media/platform/amd/isp4/isp4_subdev.c   |  15 ++-
+ drivers/media/platform/amd/isp4/isp4_video.c    |  10 +-
+ include/media/videobuf2-core.h                  |   8 +-
+ 8 files changed, 155 insertions(+), 75 deletions(-)
