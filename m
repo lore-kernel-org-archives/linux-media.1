@@ -1,47 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796188814;
-	b=OeScEIgsMSUfdUK8UL/tfH9MrMGv43CFc78nSRoNrZd6xChpFIItR6xFRYKir6pddQzm
-	 ZriW4mU8dLwRHGzSe+byrRoAaQiZZRw1BB0GovCq5S0frbegnzBVcwq+Sjwkq+THTUGsA
-	 B57OBLfG4HzKLda4zlcXX9GEh7I2FW8LobRlpROljsFhRRmNJjfWgQ/67re3tW/5O+Bhl
-	 P4SnjABN8o4K1htEdXMo1bx+9AEWqWEbg1ELFH1uFqSf4YsgKVjbIBpzUo1ZTRfhCN6Je
-	 D9ZxBEoeOCKx4NJYsJhoExnxO9otSER5MmvvUw90yOj/4KCZSnn73LhxJAo8UWKCDcw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796188814;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=jwnmW6DmW8OFSLKPnUppBS6skDJXw7uqKbIdoHyMWtU=;
-	b=RdvYTLcaI6EiHzs05UlUMkNIMGClzI9tCNWY28MGwhda9rRkZ43dR7ekYonoPhNWdrVw
-	 ZXOF/ca/sFFyy7/Lo+CxaIgR4tZDZruScw3aze2OSbhmsrpT/oRlMMmbMcuXn8PzXVfqm
-	 fV94pGR0sGrfKS5ViatHu+DhmlMmUdgX3vbLZfRw8EEV58ICprd9qZR3YaqAt+bWIt3Wg
-	 ziod1j9u3bT8bVdg1Ui6mCo/MZ2GWtibPZgjRRT+IVB7wlDGVzbsYyZanxIzRKU6f9BCs
-	 KUJO0nW+flvObfWf+n6ApOQ0XFTXVRLRNyCqg6liJmFxpGj5SR2QLqHqoWYcG513bug==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7FEtCIs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796191083;
+	b=QJOx06wRnJlrMjoQrLr0gvKBLA/wB8sk+9R+iPLtBiv0XfnyvzLP3uckIcRHTqwbFyiq
+	 H2UQG9dw1piokQkDQn4NfIRtobAJqRptRzWD4hzYwkcLgIBNT2dcBXodZkfzRzfNuAetg
+	 rYnAX+pPc5lJW4uJH5WDJSRlHZW+smpQjBIlCO+21uKLCoG6V7pMHZ/kO+vj/e4gGCpdf
+	 H2v8hywrjrZkKivLvgil3sw2XF9k1KajrQ3ZxomJUNWRFHFKDFx+KP+jxmqGnTRaxvzTO
+	 v+ElBdCHaRVnLQ59SM+BJXPDyRmjqn++PTDW64+Y36U4FvgwkROWdOj/Dsnb0kYqCDg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796191083;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:CC:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=sCX/osZyfvx/iRjYuz+ZjMr6FKlwNIKo8yEd+NndpR4=;
+	b=Cf10q4tytZtUNieka4LsS58pPBQBSHoNuSjn7gAXzkr78TGSFv5Zri0hwAW3pvYeIVCt
+	 +SaSaw5I2zsW7DC9RlEkghjIDZBH9WoV/Rnzs0p9jiwXzsf3gN2nh4p+7yPjFgxl7Gobr
+	 9h9SFruUxKGJfTjCy5IXHsVMpzN3qTMHfcHjJRS6TbAZFNI1QJjCyDM4Spi/17oIFrfSe
+	 wyoG6j5vKtff+zb45EhGNUM+DCy524mqtN/3fh6bB7K81h1ljfM+7MgNhN1PD4FTi3eNR
+	 WZN7m5UTzvu9MzsTaPvPdTTmPU1TrWOsz1+/9IVMaWfvcSH1rDltrv3XsZgMaXym5mg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ti.com;
+	spf=pass smtp.mailfrom=ti.com;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=E5eaeAUF;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=bi3U8UTo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71B2D606A31A;
-	Wed,  2 Dec 2026 05:20:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11BE0606A31A
+	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 05:58:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11BE0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7FEtCIs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E7E81F00896;
-	Wed,  2 Dec 2026 05:20:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796188814;
-	bh=jwnmW6DmW8OFSLKPnUppBS6skDJXw7uqKbIdoHyMWtU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=M7FEtCIsiNyL734PNnQ2tMFt5PH1aY9Yexu7JA/x9LwAbl7nmPYjxmHf+O4xbL2c9
-	 yNtbLluRkMmIqMYAmxUZKcFEqPK1DvJ4y9NvnOCR++kuFROFm7SKF2epscSNgMW4kE
-	 a4wpkv4eMqmclpDYEadnXsuXPsv/DeFfcjUsMmZf2sR2TWBPbNOxDUj8LFTEu++C2o
-	 oXKeP6vROee33D15itVjbBKLK+GkQOYVeiGekw/qXLG9xmSZqx52yvtqbADs3ECA12
-	 P5zFs6Wn1Hw1iiCDllTyyOEPDkJMsjEe4hHR1mbu7dAsmf2WPZJufzQXPNtRoomv4n
-	 ubU5J9NHC/k2A==
-Message-ID: <29bdc9ed-8625-4717-90d4-f77d4b148a80@kernel.org>
-Date: Wed, 2 Dec 2026 05:20:09 +0000
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=E5eaeAUF;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=bi3U8UTo
+Received: from pps.filterd (m0374955.ppops.net [127.0.0.1])
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B22uh672309077;
+	Tue, 1 Dec 2026 23:57:47 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=sCX/osZyfvx/iRjYuz+ZjMr6FKlwNIKo8yEd+Nndp
+	R4=; b=E5eaeAUFUlrSFmO/s+hFPlNS1QaTqmSlxk+7AanIvRUCZQttQdLirYDmN
+	VlO0g8mq+HCpVXaWIufnVwPv09c35o+niDXvZBY5riOS3/vnFtPtSam2Pi0wOwzM
+	1Br3ocKKxxhnEtKWzJMPKkBWx+lU1ahSxorbD2OSl9gHHO6xUFlqrm8uouPv9x6H
+	UhqFbkC77LO/2w2JiPQ5yVjFuVzUyCVR4Bxv+BEJuO4zcFNGj+axoC2M4rbnjvgg
+	ShpAIsmLeMFwQxsiHmjrrOcRV9V3IVLpSOYI5ldHBCMuOIWP4sQbV4Ty3x+wQ5IN
+	If2Ywuc8mNj+WT4Ga69i2CzDysYFQ==
+Received: from ph7pr06cu001.outbound.protection.outlook.com (mail-westus3azon11010054.outbound.protection.outlook.com [52.101.201.54])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4ja2sjucqd-2
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 23:57:46 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ARTE/glmUrfqOIm7pcDC5XA/nU5XZr9Ja2cmQls+Tyb6aNbL7qu1rtLP5F8MWKD3aj0b0RJe57iNt1qeInoK0IbVTdKmAEZ8BpRMUwl+2ttRTxvgiPBm10kTUKJdlMB+mxmJfzb5sbPNF0/flwnuFzk1Go5HehHO5aI2ITh5JugN08uUYPss2XppN6X0A+DGl5si2cJKddPz7O3HNOYdcN/IlxZAXjAuvmqv3OOgE40NdjnuSDimZpdBkwpbeuVdNgcHDY5shw+wMmKEual1ax6FFjdXPO3/x1MdHymBxWjo+d3rUbd3FEU3ZWs32pJ3704AT1405ns3GKcNkdJSqA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=sCX/osZyfvx/iRjYuz+ZjMr6FKlwNIKo8yEd+NndpR4=;
+ b=NG0cWw/S5rrYOKnSdQs6nLZdqw6IytVDs8H5Sg9+bupgiWz7Jbybdl2Q24DhM3HOqTHMV8Pztgd3o6xaYHMgsg37AwpGsHYZlEt2/rRWU2zoK6gLNfHKXPKpEc9B9MFdBkLNhIkEiOTsjgakgNg7d1f1M21Pfgs90WJpdUk0j4VVlv6Gn/K9HJGoRizg+TKaEIeihRSZQEvzjTs4aEfzJvQMvUTrOwXi3+E5Zot0LqTXjJT688XfKRBVXSboCN8od7wDUkrGAp6HUnxuycdT5/P4aATlO7Izl+d61HYrYOMX4rzcmh1m2BRsQINCfk8gTpeSefvtyMKnonj1/PaBZg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 198.47.21.195) smtp.rcpttodomain=lists.infradead.org smtp.mailfrom=ti.com;
+ dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=sCX/osZyfvx/iRjYuz+ZjMr6FKlwNIKo8yEd+NndpR4=;
+ b=bi3U8UToTSbB5UC2lTokkrhoqQz3Sh+RMAOdy7YLAK/yruMEY+WCuFhfxw0Z3wK1rX71ht5IXPfJBkL5L7pH0/L0OxK1PVJf1pP+Q3+9HwNS/sHAALuMTtYNXg15Cq9LEOuRXVtp87eo1wgoMHpNZfmLoWlOllrUKWxS8WjAgmM=
+Received: from DS3P221CA0009.NAMP221.PROD.OUTLOOK.COM (2603:10b6:8:45e::14) by
+ IA3PR10MB8092.namprd10.prod.outlook.com (2603:10b6:208:50d::9) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.13; Wed, 2 Dec 2026 05:57:37 +0000
+Received: from DS1PEPF00053450.namprd04.prod.outlook.com
+ (2603:10b6:8:45e:cafe::58) by DS3P221CA0009.outlook.office365.com
+ (2603:10b6:8:45e::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.11 via Frontend Transport; Wed, 2
+ Dec 2026 05:57:36 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 198.47.21.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
+ 198.47.21.195 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.21.195; helo=flwvzet201.ext.ti.com; pr=C
+Received: from flwvzet201.ext.ti.com (198.47.21.195) by
+ DS1PEPF00053450.mail.protection.outlook.com (10.167.23.232) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 05:57:35 +0000
+Received: from DFLE204.ent.ti.com (10.64.6.62) by flwvzet201.ext.ti.com
+ (10.248.192.32) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 1 Dec
+ 2026 23:56:58 -0600
+Received: from DFLE209.ent.ti.com (10.64.6.67) by DFLE204.ent.ti.com
+ (10.64.6.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 1 Dec
+ 2026 23:56:58 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE209.ent.ti.com
+ (10.64.6.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
+ Transport; Tue, 1 Dec 2026 23:56:58 -0600
+Received: from [10.24.68.238] (uhda0492258.dhcp.ti.com [10.24.68.238])
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B25usUw747580;
+	Tue, 1 Dec 2026 23:56:55 -0600
+Message-ID: <d075c74a-a16e-4eac-8079-a9ffbfb7e613@ti.com>
+Date: Wed, 2 Dec 2026 11:26:53 +0530
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -52,395 +133,198 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/5] phy: qcom-mipi-csi2: restructure D-PHY into core.c
- and dphy-regs.h
-To: Anusha Arun Nandi <anusha.nandi@oss.qualcomm.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
- <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>,
- gjorgji.rosikopulos@oss.qualcomm.com,
- hariram.purushothaman@oss.qualcomm.com, akapatra@quicinc.com,
- jigarkumar.zala@oss.qualcomm.com, linux-phy@lists.infradead.org,
- linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-References: <20261201210207.1049452-1-anusha.nandi@oss.qualcomm.com>
- <i5lZ9pG_IWR_1Hvi22zdsjmfFY_K6FwBWccAlLyhXMMKrFCNJ2xClfNHEXW0rHxAw8wyecYfydounUzMbwqTAw==@protonmail.internalid>
- <20261201210207.1049452-4-anusha.nandi@oss.qualcomm.com>
-From: Bryan O'Donoghue <bod@kernel.org>
-Content-Language: en-GB
-Autocrypt: addr=bod@kernel.org; keydata=
- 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
-In-Reply-To: <20261201210207.1049452-4-anusha.nandi@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+CC: <mchehab@kernel.org>, <jai.luthra@linux.dev>,
+        <detlev.casanova@collabora.com>, <hverkuil+cisco@kernel.org>,
+        <sakari.ailus@linux.intel.com>, <richard.leitner@linux.dev>,
+        <jackson.lee@chipsnmedia.com>, <linux-media@vger.kernel.org>,
+        <linux-arm-kernel@lists.infradead.org>, <devarsht@ti.com>,
+        <vigneshr@ti.com>, <srk@ti.com>, <s-vadapalli@ti.com>
+Subject: Re: [PATCH 1/3] media: v4l2: Add V4L2_EVENT_BUF_PROGRESS to report
+ progress of capture
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+References: <20261129132825.4031308-1-s-vadapalli@ti.com>
+ <20261129132825.4031308-2-s-vadapalli@ti.com>
+ <a531bccd7b36304f150d3c25cfc6f4fa74f2ccd9.camel@collabora.com>
+ <265be1d1-317c-4831-b5c5-d59ffdd5630f@ti.com>
+ <e09d4f47a10f9e94b9d01b4afad5336dd57e6316.camel@collabora.com>
+Content-Language: en-US
+From: Siddharth Vadapalli <s-vadapalli@ti.com>
+In-Reply-To: <e09d4f47a10f9e94b9d01b4afad5336dd57e6316.camel@collabora.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS1PEPF00053450:EE_|IA3PR10MB8092:EE_
+X-MS-Office365-Filtering-Correlation-Id: ef777a7b-4e56-4376-f5ee-08df503929a3
+X-LD-Processed: e5b49634-450b-4709-8abb-1e2b19b982b7,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+ BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|376014|7416014|261026121527099003|10067099003|56012099006|261028144727099003|261022105027099003|261102123227099003|261022075727099003|261022113327099003|261021135927099003|261021121427099003|261021123027099003|261026140227099003|18002099003|22082099003|4143699003|5023799004|6133799003;
+X-Microsoft-Antispam-Message-Info:
+ 50dK2SkDgjklR6siHJZeK17nCR0V6a/uxCtmmP+X0yb36MJco7xMpbYbraQMIfOA/GzE4yaIjgCilcVPD2VUyey1RFalrLRi8rCu3UTwFGtjkH0CtMgXTxvk6Gh/BI11nri8UP0TEGGnArToOeiToPxsO6FU8GnuhAdjWl4QeR40f9THwMc/J4nns/dA3K5xCiTyHvnfmsKWS2rgu65ylTwVBetXiw05V0gbgyfUSV1VBjRDmCrGD3NzKJ8btLiEZfhtc9tz7vy9Mys2jvRbgcDBLkKY08T4E2mMTSZc3MVhqGW+li6cnAn5kU9DUv8zXQD5Jw1dW/tiZ4tOZA02fMcrValO2CU//cvKwToAtlvSXBljMuE+jFbkiFkBsi6IHw8g04NKu8Jnp7/0lpopPZrtbwv1Elh2w+x+h7CnGbk27DG41G4qNcymBvTpAMpz4Uob06Y0G8bxgFwxmjlR9pn+1PLD5xoNmIUqGGnbLlgctSc6fQJn6hLmkUayYfRlzZTx19yBIa6XCjZiT5Xq6SoHUtTinKEvGOaWJ5c5nMNhk4KhFXJ8ih9zeeX41nfE1gITuncMBRtIgSIE/OnKy/V8uZMvs+Pzm/UsDHhdCC+cTn/FYX3K+pc0OCd1kikBGY1KgFSBC89nRLXZiOT5nbwHSwSIXQZDa6SNp7CyV6nzlULlxhX2SzFq7m4YOgIPgaJXYAvT1myx6l3q54/Pmw==
+X-Forefront-Antispam-Report:
+ CIP:198.47.21.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet201.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(7416014)(261026121527099003)(10067099003)(56012099006)(261028144727099003)(261022105027099003)(261102123227099003)(261022075727099003)(261022113327099003)(261021135927099003)(261021121427099003)(261021123027099003)(261026140227099003)(18002099003)(22082099003)(4143699003)(5023799004)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+ GVFOXefhDmfTtpD33SnxmcCHUwylKAWSn8xooafM2qgGlG4gcNj3B8XcTDyXnvOz4OAPuUaBGww8qS7QPARLmEG3xMGfAbnOAKcTRCZfaTG7GQa04Zq0GnZP/zqmISi0Jnih4JzAz4lxGvSV+wNLGdaUXNJ9DjUwooUl+JZXzIUhiHsXq+ii+8IfHqTRQ5mQXIvMSn/dOkkOTjLpa1alEw+vLlzhhe0ebgNFQ1RnwpZWaqstvW3i6o5Xje+SbGZB1r0xZOyQFtyaZbQXhD59URqAKtL4yemCNFIDV4bSFE2ZjtYU0BxwFEVkzPmhB2ypWh9JCSrBMv8zzTKMt7hMkHbKQkKQZ8XowWY2ukoAx/Z+BVjtqkcJoG3HNbxzfKFQjiDD92wpN4QOlwnNWZ3ef1xOv1rNXZSpn40Xsbgw98SxFsb75Q0EMcaR11Ff3R7M
+X-Exchange-RoutingPolicyChecked:
+	QAh+8Cup90GWJdiAYAMS04cX4ZGkh7T1DCE4ywBomPI1BZ3teJ5m36qgEpLUcx1kFTto940MGoYd0AUxY3dAYYrSqFVCL5QaWlUqB0A5bLI4LRvGvqmhO0eK8MBUxxWfZnVVKHQ47C2JeQ/xmmNXuejNEbNNJKCLo2gJGBCJQexxG3xilb+VhKBORu9/TgldsdSYZFNZR36j3KPO0DOcwQZip3ZExvMcLnT/w4sx+dU/8Wk8O61LqK1ZuYe4FDTujoYb5SYb14hk+MTgswjv1SBaBCqbhYs48rc+455JUBQjJiZv9juH3hiiKfckmN4XJwpatmYvHzFSfvxyqLo4/g==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 05:57:35.0854
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: ef777a7b-4e56-4376-f5ee-08df503929a3
+X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.195];Helo=[flwvzet201.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource: DS1PEPF00053450.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR10MB8092
+X-Proofpoint-GUID: KdcbQlNfGfzSjFRzegkAlbUFBcDxIq19
+X-Authority-Analysis: v=2.4 cv=XsFvqlF9 c=1 sm=1 tr=0 ts=6b0fb35a cx=c_pps
+ a=LPqnct3xGwQwGN9n+XDEZg==:117 a=tJyPKKxUohctrY4NYmUjkA==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
+ a=fPAWb5peG099m5CrUpKH:22 a=HRt_kGDN0YhfOd2Exk8A:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAyMyBTYWx0ZWRfX2kPSqLnPIsUL
+ CE14T8THZxkzm/PSGmjrtvaL9+bWJitNWKCNQEA+bwp1aOaK37Qo8QBiUzAH45c0dmRylKVg16a
+ 41II4h91UE886phJawzw8QWj6JCA+wTamxI+qvacQRbQa5YExf48dOitEGS2FYpbMQoxLGNzYB+
+ 6g6lvbOChUfctAEezUWwKOZQ2raBZeB2I0Aooh+c2VaS2nG5fZAhc88WBtPJV1OZ7vI4o0ZL6v1
+ 37iwImV2DcoWIxGVOoPszPcZaC3Cf6Ntud5WoO3MqZvsJrC6cSIr6ZIhI5+1n1rsGDWlL7/THgE
+ C3FzqEk6hDlLg6zuu2u+q/f1qgavXenXabnBCxbtem3qNX9ktwVN1gG7RdpIelt/6yvBlTCUD/9
+ /4zJP5gG+dBs9vpL87yIIjbKedx8dINGpsjIo7hamcoscNday0OnF8L73ZprhYf2rji/FJWF5Kx
+ m0ObuPaLRf8tjU2At0A==
+X-Proofpoint-ORIG-GUID: KdcbQlNfGfzSjFRzegkAlbUFBcDxIq19
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAyMyBTYWx0ZWRfX+IvbGuliIF6s
+ 9/G1tRrF49ovJLzIpDihJyaQx/7ebjWfTSUZ3v28IPYRbFySucbPqG/voOF0ieI/hj3AwYJRZS6
+ qGzPKssapt/6bhlhDZKB6DEP8J8JDy8=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_01,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 suspectscore=0 impostorscore=0 phishscore=0 spamscore=0
+ clxscore=1015 priorityscore=1501 adultscore=0 lowpriorityscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612020023
 
-On 01/12/2026 21:02, Anusha Arun Nandi wrote:
-> Restructure phy-qcom-mipi-csi2-3ph-dphy.c: its functions
-> (csi2phy_dev_to_regs(), hw_version_read()/reset()/settle_cnt_calc()/
-> gen2_config_lanes()/lanes_enable()/lanes_disable()) and the D-PHY
-> hw_ops table move into phy-qcom-mipi-csi2-core.c, while its register
-> data (lane_regs_x1e80100[] and the x1e80100 soc_cfg plus its clk/
-> supply/genpd name arrays) moves into a new
-> phy-qcom-mipi-csi2-dphy-regs.h. There is no longer a separate
-> code-bearing D-PHY source file: core.c now holds every PHY-framework
-> and D-PHY register-programming function plus the hw_ops table that
-> binds them, and the new header holds nothing but const data, #included
-> at the top of core.c. The per-SoC soc_cfg reaches the hw_ops table
-> through an extern in the shared phy-qcom-mipi-csi2.h.
-> This keeps the maintainability and readability.
+Hello Nicolas,
+
+On 12/2/26 12:59 AM, Nicolas Dufresne wrote:
+> Hi Siddharth,
 > 
-> The CSIPHY_3PH_CMN_* common-control register macros and the
-> CSIPHY_DEFAULT_PARAMS/_SETTLE_CNT_LOWER_BYTE/_SKEW_CAL param_type
-> values both move into that shared header too, since the new
-> dphy-regs.h's register tables need the param_type values and
-> core.c's register-write/read functions need the CTRL/STATUS offset
-> macros, the mipi_csi2_dphy_4nm_x1e extern drops out of the shared
-> header, since the soc_cfg object is now static and consumed only by
-> core.c.
+> Le mardi 01 décembre 2026 à 10:56 +0530, Siddharth Vadapalli a écrit :
+>>> device caches can spawn a worker that will signal the fence when the memory is
+>>> actually ready. On top of which, you can deliver the fence once the transfer is
+>>> proven to have started, rather then when its complet. Sub-frame, unless you only
+>>> care about really slow devices, introduce very tight timing which only dma
+>>> fences will really cover.
+>> On platforms where sub-frames work without DMA Fences (Hardware-Managed
+>> Coherence or ARM64 pgprot_dmacoherent mapping), I assume that the latency
+>> advantage is noticeable (as documented in the cover-letter). The usage of
+>> DMA Fences will cover other platforms as well, but that would defeat the
+>> purpose of sub-frames due to higher latency. Hence, a limited support for
+>> sub-frames looks better despite not being supported on all platforms.
+>>
+>> Kindly let me know what you think regarding this and please correct me in
+>> case I have misunderstood your proposition for the usage of DMA Fences. I
+>> look forward to your feedback.
 > 
-> No functional change: register addresses, values, and param_type
-> tags are unchanged.
-
-I don't see much justification for this move.
-
-> Co-developed-by: Jigarkumar Zala <jigarkumar.zala@oss.qualcomm.com>
-> Signed-off-by: Jigarkumar Zala <jigarkumar.zala@oss.qualcomm.com>
-> Signed-off-by: Anusha Arun Nandi <anusha.nandi@oss.qualcomm.com>
-> ---
->   drivers/phy/qualcomm/Makefile                 |   3 +-
->   .../phy/qualcomm/phy-qcom-mipi-csi2-core.c    | 232 ++++++++++++++++-
->   ...-dphy.c => phy-qcom-mipi-csi2-dphy-regs.h} | 238 +-----------------
->   drivers/phy/qualcomm/phy-qcom-mipi-csi2.h     |  21 +-
->   4 files changed, 249 insertions(+), 245 deletions(-)
->   rename drivers/phy/qualcomm/{phy-qcom-mipi-csi2-3ph-dphy.c => phy-qcom-mipi-csi2-dphy-regs.h} (56%)
+> I really don't see your logic how DMA fence has **much higher latency**
+> then polling for a V4L2 event. But let's me describe from a video receiver
+> point of view what I had in mind:
 > 
-> diff --git a/drivers/phy/qualcomm/Makefile b/drivers/phy/qualcomm/Makefile
-> index 4b5e6640a6fa..bae82e18c674 100644
-> --- a/drivers/phy/qualcomm/Makefile
-> +++ b/drivers/phy/qualcomm/Makefile
-> @@ -7,8 +7,7 @@ obj-$(CONFIG_PHY_QCOM_IPQ806X_SATA)	+= phy-qcom-ipq806x-sata.o
->   obj-$(CONFIG_PHY_QCOM_M31_USB)		+= phy-qcom-m31.o
->   obj-$(CONFIG_PHY_QCOM_M31_EUSB)		+= phy-qcom-m31-eusb2.o
+> - HW signals the start frame
+> - As needed, update the sub-frame signalling (e.g. if it changed)
+> - Emit one V4L2 event with an array of fences for each sync point
 > 
-> -phy-qcom-mipi-csi2-objs			+= phy-qcom-mipi-csi2-core.o \
-> -					   phy-qcom-mipi-csi2-3ph-dphy.o
-> +phy-qcom-mipi-csi2-objs			+= phy-qcom-mipi-csi2-core.o
->   obj-$(CONFIG_PHY_QCOM_MIPI_CSI2)	+= phy-qcom-mipi-csi2.o
+> At this point, the buffer is empty, but userspace software can already
+> start programming the lower half of the ultra-low latency pipeline.
 > 
->   obj-$(CONFIG_PHY_QCOM_PCIE2)		+= phy-qcom-pcie2.o
-> diff --git a/drivers/phy/qualcomm/phy-qcom-mipi-csi2-core.c b/drivers/phy/qualcomm/phy-qcom-mipi-csi2-core.c
-> index 8bebc943a771..8a89ece01261 100644
-> --- a/drivers/phy/qualcomm/phy-qcom-mipi-csi2-core.c
-> +++ b/drivers/phy/qualcomm/phy-qcom-mipi-csi2-core.c
-> @@ -9,20 +9,233 @@
->   #include <linux/err.h>
->   #include <linux/io.h>
->   #include <linux/kernel.h>
-> +#include <linux/math64.h>
->   #include <linux/module.h>
->   #include <linux/of.h>
-> -#include <linux/pm_opp.h>
->   #include <linux/phy/phy.h>
->   #include <linux/phy/phy-mipi-dphy.h>
->   #include <linux/platform_device.h>
->   #include <linux/pm_domain.h>
-> +#include <linux/pm_opp.h>
->   #include <linux/pm_runtime.h>
-> -#include <linux/regmap.h>
->   #include <linux/regulator/consumer.h>
-> -#include <linux/reset.h>
->   #include <linux/slab.h>
-> +#include <linux/time64.h>
+> Software component would simply poll on the fence, like they would do for
+> the V4L2 event. With the benefit that each thread can have its own poll, so
+> you can wake directly in the thread doing the processing.
 > 
->   #include "phy-qcom-mipi-csi2.h"
-> +/* D-PHY register tables and per-SoC soc_cfg objects (pure data). */
-> +#include "phy-qcom-mipi-csi2-dphy-regs.h"
-
-Data that was previously kept in a .c file now migrates to a .h file 
-with one user..
-
-> +
-> +#define CSIPHY_2PH_LN_CSI_2PHASE_CTRL9n(n)		((0x200 * (n)) + 0x24)
-> +
-> +/*
-> + * 3 phase CSI has 19 common status regs with only 0-10 being used
-> + * and 11-18 being reserved.
-> + */
-> +#define CSI_COMMON_STATUS_NUM				11
-> +/*
-> + * There are a number of common control registers
-> + * The offset to clear the CSIPHY IRQ status starts @ 22
-> + * So to clear CSI_COMMON_STATUS0 this is CSI_COMMON_CONTROL22, STATUS1 is
-> + * CONTROL23 and so on
-> + */
-> +#define CSI_CTRL_STATUS_INDEX				22
-> +
-> +/*
-> + * There are 43 COMMON_CTRL registers with regs after # 33 being reserved
-> + */
-> +#define CSI_CTRL_MAX					33
-> +
-> +static inline const struct mipi_csi2phy_device_regs *
-> +csi2phy_dev_to_regs(struct mipi_csi2phy_device *csi2phy)
-> +{
-> +	return &csi2phy->soc_cfg->reg_info;
-> +}
-> +
-> +static void phy_qcom_mipi_csi2_hw_version_read(struct mipi_csi2phy_device *csi2phy)
-> +{
-> +	const struct mipi_csi2phy_device_regs *regs = csi2phy_dev_to_regs(csi2phy);
-> +	u32 tmp;
-> +
-> +	writel(CSIPHY_3PH_CMN_CSI_COMMON_CTRL6_SHOW_REV_ID, csi2phy->base +
-> +	       CSIPHY_3PH_CMN_CSI_COMMON_CTRLn(regs->common_regs_offset, 6));
-> +
-> +	tmp = readl_relaxed(csi2phy->base +
-> +			    CSIPHY_3PH_CMN_CSI_COMMON_STATUSn(regs->common_regs_offset, 12));
-> +	csi2phy->hw_version = tmp;
-> +
-> +	tmp = readl_relaxed(csi2phy->base +
-> +			    CSIPHY_3PH_CMN_CSI_COMMON_STATUSn(regs->common_regs_offset, 13));
-> +	csi2phy->hw_version |= (tmp << 8) & 0xFF00;
-> +
-> +	tmp = readl_relaxed(csi2phy->base +
-> +			    CSIPHY_3PH_CMN_CSI_COMMON_STATUSn(regs->common_regs_offset, 14));
-> +	csi2phy->hw_version |= (tmp << 16) & 0xFF0000;
-> +
-> +	tmp = readl_relaxed(csi2phy->base +
-> +			    CSIPHY_3PH_CMN_CSI_COMMON_STATUSn(regs->common_regs_offset, 15));
-> +	csi2phy->hw_version |= (tmp << 24) & 0xFF000000;
-> +
-> +	dev_dbg_once(csi2phy->dev, "CSIPHY 3PH HW Version = 0x%08x\n", csi2phy->hw_version);
-> +}
-> +
-> +/*
-> + * phy_qcom_mipi_csi2_reset - Perform software reset on CSIPHY module
-> + * @csi2phy: CSIPHY device
-> + */
-> +static void phy_qcom_mipi_csi2_reset(struct mipi_csi2phy_device *csi2phy)
-> +{
-> +	const struct mipi_csi2phy_device_regs *regs = csi2phy_dev_to_regs(csi2phy);
-> +
-> +	writel(CSIPHY_3PH_CMN_CSI_COMMON_CTRL0_PHY_SW_RESET,
-> +	       csi2phy->base + CSIPHY_3PH_CMN_CSI_COMMON_CTRLn(regs->common_regs_offset, 0));
-> +	usleep_range(5000, 8000);
-> +	writel(0x0, csi2phy->base +
-> +	       CSIPHY_3PH_CMN_CSI_COMMON_CTRLn(regs->common_regs_offset, 0));
-> +}
-> +
-> +static void
-> +phy_qcom_mipi_csi2_lanes_disable(struct mipi_csi2phy_device *csi2phy,
-> +				 struct mipi_csi2phy_stream_cfg *cfg)
-> +{
-> +	const struct mipi_csi2phy_device_regs *regs = csi2phy_dev_to_regs(csi2phy);
-> +
-> +	writel(0, csi2phy->base +
-> +	       CSIPHY_3PH_CMN_CSI_COMMON_CTRLn(regs->common_regs_offset, 5));
-> +
-> +	writel(0, csi2phy->base +
-> +	       CSIPHY_3PH_CMN_CSI_COMMON_CTRLn(regs->common_regs_offset, 6));
-> +}
-> +
-> +/*
-> + * phy_qcom_mipi_csi2_settle_cnt_calc - Calculate settle count value
-> + *
-> + * Helper function to calculate settle count value. This is
-> + * based on the CSI2 T_hs_settle parameter which in turn
-> + * is calculated based on the CSI2 transmitter link frequency.
-> + *
-> + * Return settle count.
-> + */
-> +static u8 phy_qcom_mipi_csi2_settle_cnt_calc(s64 link_freq, u32 timer_clk_rate)
-> +{
-> +	u32 t_hs_prepare_max_ps;
-> +	u32 timer_period_ps;
-> +	u32 t_hs_settle_ps;
-> +	u8 settle_cnt;
-> +	u32 ui_ps;
-> +
-> +	ui_ps = div64_u64(PSEC_PER_SEC, link_freq);
-> +	ui_ps /= 2;
-> +	t_hs_prepare_max_ps = 85000 + 6 * ui_ps;
-> +	t_hs_settle_ps = t_hs_prepare_max_ps;
-> +
-> +	timer_period_ps = div_u64(PSEC_PER_SEC, timer_clk_rate);
-> +
-> +	if ((t_hs_settle_ps / timer_period_ps) < 6)
-> +		return 0;
-> +
-> +	settle_cnt = t_hs_settle_ps / timer_period_ps - 6;
-> +
-> +	return settle_cnt;
-> +}
-> +
-> +static void
-> +phy_qcom_mipi_csi2_gen2_config_lanes(struct mipi_csi2phy_device *csi2phy,
-> +				     u8 settle_cnt)
-> +{
-> +	const struct mipi_csi2phy_device_regs *regs = csi2phy_dev_to_regs(csi2phy);
-> +	const struct mipi_csi2phy_lane_regs *r = regs->init_seq;
-> +	int i, array_size = regs->lane_array_size;
-> +	u32 val;
-> +
-> +	for (i = 0; i < array_size; i++, r++) {
-> +		switch (r->param_type) {
-> +		case CSIPHY_SETTLE_CNT_LOWER_BYTE:
-> +			val = settle_cnt & 0xff;
-> +			break;
-> +		case CSIPHY_SKEW_CAL:
-> +			/* TODO: support application of skew from dt flag */
-> +			continue;
-> +		default:
-> +			val = r->reg_data;
-> +			break;
-> +		}
-> +		writel(val, csi2phy->base + r->reg_addr);
-> +		if (r->delay_us)
-> +			udelay(r->delay_us);
-> +	}
-> +}
-> +
-> +static int phy_qcom_mipi_csi2_lanes_enable(struct mipi_csi2phy_device *csi2phy,
-> +					   struct mipi_csi2phy_stream_cfg *cfg)
-> +{
-> +	const struct mipi_csi2phy_device_regs *regs = csi2phy_dev_to_regs(csi2phy);
-> +	struct mipi_csi2phy_lanes_cfg *lane_cfg = &cfg->lane_cfg;
-> +	u8 settle_cnt;
-> +	u8 val;
-> +	int i;
-> +
-> +	if (cfg->link_freq <= 0)
-> +		return -EINVAL;
-> +
-> +	settle_cnt = phy_qcom_mipi_csi2_settle_cnt_calc(cfg->link_freq, csi2phy->timer_clk_rate);
-> +	if (!settle_cnt)
-> +		return -ENODEV;
-> +
-> +	/*
-> +	 * CSI_COMMON_CTRL5 is a physical lane power-up bitmap:
-> +	 * - Bits [0,2,4,6] → D-PHY data lanes(LN0, LN2, LN4, LN6)
-> +	 * - Bits [1,3,5] → C-PHY trio lanes(LN1, LN3, LN5)
-> +	 * - Bit [7] → D-PHY clock lane(LNCK) dedicated clock enable
-> +	 */
-> +	val = BIT(lane_cfg->clk.pos);
-> +	for (i = 0; i < cfg->num_data_lanes; i++)
-> +		val |= BIT(lane_cfg->data[i].pos * 2);
-> +
-> +	writel(val, csi2phy->base +
-> +	       CSIPHY_3PH_CMN_CSI_COMMON_CTRLn(regs->common_regs_offset, 5));
-> +
-> +	/* Lane configuration for polarity @ CSIPHY-base + CTRL9 */
-> +	for (i = 0; i < cfg->num_data_lanes; i++) {
-> +		if (lane_cfg->data[i].pol) {
-> +			u8 pos = lane_cfg->data[i].pos;
-> +
-> +			writel(BIT(2), csi2phy->base + CSIPHY_2PH_LN_CSI_2PHASE_CTRL9n(pos * 2));
-> +		}
-> +	}
-> +
-> +	if (lane_cfg->clk.pol)
-> +		writel(BIT(2), csi2phy->base + CSIPHY_2PH_LN_CSI_2PHASE_CTRL9n(lane_cfg->clk.pos));
-> +
-> +	val = CSIPHY_3PH_CMN_CSI_COMMON_CTRL6_COMMON_PWRDN_B;
-> +	writel(val, csi2phy->base +
-> +	       CSIPHY_3PH_CMN_CSI_COMMON_CTRLn(regs->common_regs_offset, 6));
-> +
-> +	val = 0x02;
-> +	writel(val, csi2phy->base +
-> +	       CSIPHY_3PH_CMN_CSI_COMMON_CTRLn(regs->common_regs_offset, 7));
-> +
-> +	val = 0x00;
-> +	writel(val, csi2phy->base +
-> +	       CSIPHY_3PH_CMN_CSI_COMMON_CTRLn(regs->common_regs_offset, 0));
-> +
-> +	phy_qcom_mipi_csi2_gen2_config_lanes(csi2phy, settle_cnt);
-> +
-> +	/* IRQ_MASK registers - disable all interrupts */
-> +	for (i = CSI_COMMON_STATUS_NUM; i < CSI_CTRL_STATUS_INDEX; i++) {
-> +		writel(0, csi2phy->base +
-> +		       CSIPHY_3PH_CMN_CSI_COMMON_CTRLn(regs->common_regs_offset, i));
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +const struct mipi_csi2phy_hw_ops phy_qcom_mipi_csi2_ops_3ph_1_0 = {
-> +	.hw_version_read = phy_qcom_mipi_csi2_hw_version_read,
-> +	.reset = phy_qcom_mipi_csi2_reset,
-> +	.lanes_enable = phy_qcom_mipi_csi2_lanes_enable,
-> +	.lanes_disable = phy_qcom_mipi_csi2_lanes_disable,
-> +};
+> For hardware component, ideally they handle fences in the kernel. This is
+> true for all the GPU and NPU driver today, V4L2 is lagging behind. This
+> way, driver can go as far as using dma_fence_add_callback(), and trigger
+> the next block with the smallest possible latency really.
 > 
->   static int
->   phy_qcom_mipi_csi2_set_clock_rates(struct mipi_csi2phy_device *csi2phy,
-> @@ -239,11 +452,10 @@ static int phy_qcom_mipi_csi2_attach_pm_domains(struct mipi_csi2phy_device *csi2
+> To continue the video reveiver:
 > 
->   	/* Single power-domain devices are already attached by the bus core. */
->   	if (csi2phy->soc_cfg->num_genpds == 1)
-> -		return dev_pm_domain_attach(csi2phy->dev, 0);
-> +		return dev_pm_domain_attach(csi2phy->dev, false);
-
-?
-
-Your patch said "no functional change" but then you're changing this.
-
+> - HW signal sync point 0 (irq), fence 0 is signalled
+> - ...
+> - HW signal sync point N, fence N is signalled
 > 
-> -	pd_names = devm_kzalloc(csi2phy->dev,
-> -				sizeof(char *) * csi2phy->soc_cfg->num_genpds,
-> -				GFP_KERNEL);
-> +	pd_names = devm_kcalloc(csi2phy->dev, csi2phy->soc_cfg->num_genpds,
-> +				sizeof(*pd_names), GFP_KERNEL);
+> You cannot really achieve all this with just the V4L2 event alone. Remember
+> that this is how video games maximize their use of GPU hardware, its really
+> mean to achieve the best. Another aspect is that fences can be safely
+> shared accross process, where if you share you v4l2 device, you also give
+> control over it, its unsafe.
+Thank you for explaining your proposition in detail. I agree that my 
+earlier point about the DMA fence signaling latency was incorrect because 
+the driver on the SoC (j721e-csi2rx.c) polls for DMA progress using 
+HRTIMERs as a trigger to measure progress and it does _not_ get interrupts 
+for sub-frame completion.
 
-And this.
+Just to be sure that I have understood it correctly, I am attempting to 
+describe it below:
 
-You're sliding several changes into something that says "no functional 
-change"
+1. Instead of a V4L2 event every sub-frame, there should be just one event 
+at the start of a new frame.
+2. The event at the start of a new frame should contain an array of DMA 
+Fences passed via a sync_file file-descriptor containing Fence0, Fence1, 
+....until the last sub-frame is covered
+3. Userspace applications can submit the DMA Fence file-descriptors to a 
+Video-Processing Pipeline
+4. When sub-frame X completes, the Capture Driver (CSI2RX in the case of 
+this patch series) in its IRQ handler will invoke dma_fence_signal(fence_X) 
+to notify completion of sub-frame X and the Video-Processing Pipeline that 
+was polling on the DMA Fence for sub-frame X can start processing that 
+sub-frame
 
-If your overall objective is to move the tables out, you don't need the 
-churn here or the stealth changes to achieve it.
+If my description above is accurate, then, I would like to list a few 
+reasons why the above will not work for the SoC/Hardware that I am using:
+1. The Hardware doesn't support interrupts for Start-of-Frame and I have to 
+rely on a HRTIMER-based approach where DMA-progress is tracked via the DMA 
+Engine API (get residue from DMA State using dmaengine_tx_status() API).
+2. With the number of lines in a sub-frame being small (10 lines for 
+example), the number of sync-points and therefore their corresponding 
+File-Descriptors for a given Frame will be large. For 1280x720 resolution 
+at 30 FPS and the sub-frame size being 10 lines, it will mean 72 
+sync-points per frame (i.e. sub-frames) at 30 FPS which is about 2,160 
+File-Descriptors being created and destroyed every second. At 60 FPS, it 
+will be even higher with a value of 4,320. Overhead here is that of 
+sync_file allocation and installation involving locking. Additionally, if a 
+userspace application that consumes the sync_file slows down momentarily or 
+isn't scheduled for a short period, the number of FDs that are open will 
+increase and lead to a ulimit exhaustion for that application/process. 
+Moreover, each FD has an associated 'open' and 'close' syscall overhead as 
+well so it translates to about 4,320 x 2 syscalls per second.
+3. Currently, "struct v4l2_event" has a payload limit of 64 Bytes (__u8 
+data[64]) which can only accommodate up to 14 Fence FDs (4 Bytes for 
+Sequence + 4 Bytes for Index + 14 FDs each being 4 Bytes in size)
 
-Sorry this is a NAK from me, I don't get why you can't just add the 
-tables beside where they are already defined for hamoa and glymur.
+It appears to me that the current patch series and your proposition are 
+addressing different problems:
+For Coherent platforms, the current patch series is a lightweight and 
+simple approach to enable sub-frames at a fine granularity to lower the 
+processing latency as much as possible.
+For non-Coherent platforms (not in the scope of the current patch series), 
+your proposition of a DMA Fence based approach with the aforementioned 
+overhead and a limited sub-frame granularity at the cost of a relatively 
+higher latency is suited.
 
----
-bod
+Therefore, I would like to know if the current series is acceptable with 
+the predefined scope of Coherent platforms with the aim of being a 
+lightweight implementation that provides high sub-frame granularity and low 
+latency. Kindly let me know if you have any suggestion regarding other ways 
+of implementing this while still taking advantage of Coherence and keeping 
+the overhead to a minimum on such platforms.
+
+Lastly, thank you very much for reviewing this patch and providing valuable 
+feedback to improve the implementation.
+
+Regards,
+Siddharth.
