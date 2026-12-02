@@ -1,99 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223887;
-	b=dH4nBwK0J1+Gnz+VKr+gVCAhkFSd/VHj7K/l6rsFrIoNyh2QZnW4Unq4KBmein4nOu0n
-	 o7NZOu5Gi9dfbcsv3oXZfEt1xIyykHQakyrBqPN9h/nm1bq63kB0gbGsQiBG96gMb9o6X
-	 F6+Rs6xTu39wyaoGViZXWBJ1zV+KLj+r7pewL2Vor2J4+2pfzBX5+TWIPf7XIHoOu7/h6
-	 qKaeOH+3dCuwH8K03IyDM4qnAKOZiaPLo1uz/DwzHtluabUQXSRup0QBnS6QjIwlf56f2
-	 ylVF/M9OVTLPzCoHG7SbSIleeJwcLeANDamLihnQiR4mElpDpv/LnMvX+uJGaJ0qaLQ==
+	t=1796224012;
+	b=kyBpSbgaUzkyMV1+36AvrghaXjsIHY79ifa3Bl2TG99Z8hbOSyCYXBIq9FK8fGXT1J6T
+	 ExgMXz5E1ZZrkaJHBl3hqM1aZRGAKPQY3qkP35fL4BB4bfzuAuIjuHWnhJEI+TXBFPxvh
+	 +Cn0zZA/yVRz4KYFgugQk6XN+uCWJCuFXhMPEkdZzH0sSgnIOPUNuEVyFcUg4RrbtK6cw
+	 84is8oFT7Rn3Vwv93GC6w/G1gvrEzY4dXY5XD/yuG43BigOrvr9vdRzYLSq4KxzsM2CRa
+	 NAkctJcCxo33e+9ht3vR9tdql/77wq1CsJrSOlK1IAARh68g3HIzPxJsEPXLQieIgDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223887;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224012;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Nn7PPPxceXh1SrZGx9ArSFPvy0HtZy0idUMixTC8vpo=;
-	b=D0TYPHq+N5R/lcZOOKn3bcaprIuQKpvbKfqja3iz1gFKJyY1amlKs+0Uw1v38JrySGHC
-	 6kCyeIwV4CREisYWwSjyhZFk7yeJrycKp/HIuCcos7IRbRAXR7sh/Ca+JwYmpK35RKTeT
-	 +U3FsG/eKw5zeTDijb0D1qCuxUlqxPr2hcaxdGvjyV+1B9zZ5SBLOTXGwSiNRRqDXDfqQ
-	 kaejjQ+e9WFEjsO7W+iwmh5suT6N3MxnjYzD6DLHrgdsfgIqfWT2NYOgUkaSFOzfIfMIq
-	 0WJyBthwyDxHBUeU4+LrCFO+I5NYO4jaSrHN8P4Rs3bJk6kVQMLfgufHoVTDO+/fryQ==
+	bh=r3hd9mzSOW30nQaSEc1veQx9FnWAmg6LJviwhdSzUEM=;
+	b=z+MF2nR1sfqI6yX9pWR6l3Cv+TQpTuM6qqYd67UAkRPuUNgqec3CJdD4nA5OpoUnLFhc
+	 4iu+9EnPmYvSYh3AESzDJJp6M+gJMpfNIwm7pPV9QcPVUmfBkwlmIyQm2j50myF6BvA1k
+	 6eiblsE7x1672msfdl5zRuVXj9Ccs5uZpVxhhWQ6lDQ3UDnGRQQZmIJnEhmlDIqo50CZC
+	 MNQ5nsly6WqXaq0blAJ/qlwYNFDzQwQzLNUJHB1vkbkBj5ZTKct8MxHnPWRlklGVaHCwk
+	 6A08J0qTPzLyU93oYzi6uqIv/BGd6UnDRntIJnuFpzYdiZejqnm7rywEojJLPmTXP/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=embeddedlinux.blog;
-	spf=pass smtp.mailfrom=embeddedlinux.blog;
-	dkim=pass header.d=embeddedlinux.blog header.i=@embeddedlinux.blog header.a=rsa-sha256 header.s=google header.b=rKg8Al0n;
-	arc=none smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XQCNe7QH;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1414606A327
-	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 15:04:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1414606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=embeddedlinux.blog
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=embeddedlinux.blog
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0167606A329
+	for <linux-media@vger.kernel.org>; Wed,  2 Dec 2026 15:06:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0167606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=embeddedlinux.blog header.i=@embeddedlinux.blog header.a=rsa-sha256 header.s=google header.b=rKg8Al0n
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so8466168a12.0
-        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 07:04:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XQCNe7QH
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=embeddedlinux.blog; s=google; t=1796223886; x=1796828686; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Nn7PPPxceXh1SrZGx9ArSFPvy0HtZy0idUMixTC8vpo=;
-        b=rKg8Al0nO28Q8ELbUjxmKDGV67Mk4XPOYuNk8O6QnjRMN7QW7pSylGqX6yJVKlw75r
-         +GoOcC9Q6kzcVvNj21ZL0jBzqvcE8hoGYWaVq3YHsgqBnIl5H+fXgH6PHe27sayqRC5D
-         zqcAm0MhoVV068C7tYAtRUukx8EJFj7izavzD30X7hJHe2rxvobPbUuvDuDgV6RjHu3x
-         UubmaFPsjKP9lCe2sjR+4kfkf/TVdxTPUKfCzsVnKYN/hP3VAdELGaKE0gtwmEYIi5Mb
-         59q9FTJIGHCQalx06VDUsHzXiqkRbtfocNO+Cjrd5MJpRzWe1yaLeaxji5mSwEYseAp1
-         EY+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796223886; x=1796828686;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Nn7PPPxceXh1SrZGx9ArSFPvy0HtZy0idUMixTC8vpo=;
-        b=PZlS98bQHXaX4sJaCmHFXOkVq/QQkokmeP5D60YYHlQZSk3Q1Q+U9zsUGftKm86DCE
-         mzMCUmpd9hsW0WNVfMb1GlL9JW8cb79kqsyWydnLUmgz3NhTCYAuYwfJ8FyF3No91BHE
-         CyabiBA9xRfZ0iq8Cs8/GsJp4Z4ZMyFfBwWq1NSR8GD4F/wCRkwV/7IaT3CyrTtmim5w
-         yZ95+14Qip9RC7REsbX+myOZsX+egO2NPB6uJz6laQ7ksJPbVAAqUcsIg3KV9/YaB6wv
-         hI2pJU6VO9Vdu2xEwbIHNJgYDjk8PjQNZgk60IozswLFpCw6Tvlt7G9ZHS4nz6mhgCf7
-         hqDw==
-X-Forwarded-Encrypted: i=1; AL+hErGROJe5+DqDFPA9bvWG1Iu6uNVS+1AjiCEyXIcKIlMZgrp8CfuSFwrpBMXpw7FLt3OvuhOIhZ2deGrF5g==@vger.kernel.org
-X-Gm-Message-State: APuU4Z87BY7r5Wkr9yjuhDqXjeCSVmEf+I8dXroVmbzYhgCXlSI3ndM5
-	bABfDOqL7jHlQtjvQ94DKkvaEqeSc6M3WFky46/vcY3mah9BpJFSNAlaujy8CU6MG60V
-X-Gm-Gg: AZFdTZefW2w0OrWTkUW32OSz3mnFUK0dam6MYtbbJ5WFnjE4GZzdJB56EO5Hr+KlK9c
-	3HpK9jODIi/lzC3r70a8OcUPW4+dsRXcsxGH1d6bcYoUCkhMTixNxE1lsiIiYKDyRa/MY1yFTN1
-	pnGQR6YffHLXvIw36WmCVwIL4AVHUM+xeZvWyiKbxj4hJ7rvUG+UZSH115CtxGmrYhV2fzSoWhX
-	sUMlFE9jC2gudx5r3oThSqAudAhd4hckp4vN1OQYz7QP1oqHImUoxaoF1T46+gmJtv81V7IboHu
-	/kywkIZJ4Qe3Lk6qSVxhTzccalopyqpQqoBRBahwbP3C9v9FcJil0h7oVsHcyLm3zgGFo727nVe
-	XWfsKXQUktEj41RKJNiRgSdA8Ol0haPjgYd5YQ2SVIVAH70MznTByy/aLYvjcW8hvER3K8dkFtF
-	9D24JbKjZf6zfM1njWo6xlNkFWAYRG1FGCY5jJBM6rHKI3b5CLs7UoKHXsrElpe9dfNtBYvz//y
-	CLkrMnTtJmVtrq3piEuGUQvLowAHp4ZyOS4oXvZe+P8mqbJdwLz7l8bdY73dXFMHcGtwTzzK53A
-	HbXY/XFl+HcB22MtsfdMf5uqSYMoVcTjWfqnLtA=
-X-Received: by 2002:a17:90b:4490:b0:3ae:a531:4e73 with SMTP id 98e67ed59e1d1-3b41c7b606cmr41838261a91.7.1796223885784;
-        Wed, 02 Dec 2026 07:04:45 -0800 (PST)
-Received: from ltu.. ([171.245.23.133])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b776a14sm29653786a91.2.2026.12.02.07.04.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 07:04:45 -0800 (PST)
-From: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	linux-media@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev
-Subject: [PATCH] dt-bindings: media: sunxi-ir: Add Allwinner A733 compatible
-Date: Wed,  2 Dec 2026 22:04:38 +0700
-Message-Id: <20261202150438.174717-1-tien.nguyenminh@embeddedlinux.blog>
-X-Mailer: git-send-email 2.34.1
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796224012; x=1827760012;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=r3hd9mzSOW30nQaSEc1veQx9FnWAmg6LJviwhdSzUEM=;
+  b=XQCNe7QHnyLeLcqJsTqannpSdQPFMmJzD6GHEIwfiakJjw4HrCINqUpR
+   AkrcIlsq8bQ7npAwaP30a8Di1cwnG/7UinBbZsVXSCkG9Q9ZzGWOpgEuK
+   yzw5sm16oaKDcs43PCmzRdy8dkhLoQT5dhLQ9aMjyka17iWsriv9mkCyb
+   ri28yESGaizjCSF/vmwFm0THD2DJkCPbd3yFzJYof8UP8aUDXOxSv2xRw
+   wSTaEyUXbTKURcDjjZvvhaSuxl/pKZEOECvug9LpXbS5f91UktrV6Ha8U
+   DG0SrU+ymKJ4mjxzCHTmFOmYOQzIoVcUo+NtpTHiaWEmaiiIWTRf1eocB
+   w==;
+X-CSE-ConnectionGUID: 3eIvqzU4Qt6jatdgwT/ICQ==
+X-CSE-MsgGUID: tvKJIoTqTv+IB+N8r89UqA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5257156"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5257156"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:06:51 -0800
+X-CSE-ConnectionGUID: kEdWp1CAQTiOhwaqvrQCCQ==
+X-CSE-MsgGUID: VL7W0YKGQ5Olsdwi0eH2eA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="15302745"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.33]) ([10.125.108.33])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:06:46 -0800
+Message-ID: <dc5bc322-0967-47d2-b279-464abd706e22@intel.com>
+Date: Wed, 2 Dec 2026 07:06:44 -0800
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -103,31 +73,99 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v11 00/23] coco: guest: Add a shared-granule allocator for
+ host-shared memory
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+ linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+ patches@lists.linux.dev
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The A733 main and always-on IR receivers use the register interface
-already supported by the A31 driver. Add the A733 identifier with the
-A31 fallback so future SoC nodes can describe these receivers.
+On 12/2/26 01:54, Aneesh Kumar K.V (Arm) wrote:
+> This series tightens the alignment requirements for buffers that are shared
+> between confidential-computing guests and the host, and adds a common
+> allocator for host-shared memory.
 
-Signed-off-by: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
----
- .../devicetree/bindings/media/allwinner,sun4i-a10-ir.yaml        | 1 +
- 1 file changed, 1 insertion(+)
+Thanks for splitting things out. So, serious question here: Have you,
+Aneesh, the human, gone and looked through this series?
 
-diff --git a/Documentation/devicetree/bindings/media/allwinner,sun4i-a10-ir.yaml b/Documentation/devicetree/bindings/media/allwinner,sun4i-a10-ir.yaml
-index 18b28feac..a93c54ea8 100644
---- a/Documentation/devicetree/bindings/media/allwinner,sun4i-a10-ir.yaml
-+++ b/Documentation/devicetree/bindings/media/allwinner,sun4i-a10-ir.yaml
-@@ -29,6 +29,7 @@ properties:
-               - allwinner,sun50i-h6-ir
-               - allwinner,sun50i-h616-ir
-               - allwinner,sun55i-a523-ir
-+              - allwinner,sun60i-a733-ir
-           - const: allwinner,sun6i-a31-ir
- 
-   reg:
+Because, I suspect that you want me, Dave, the human to go through
+these.
 
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
--- 
-2.34.1
-
+There's already quite an asymmetry between submitter bandwidth and
+reviewer bandwidth. If you're not looking at these, in detail, before
+they go out the door but you expect me to do so, I'm not sure wor that
+could possible work.
