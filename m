@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796181553;
-	b=TFmCn3fNXJpxKRwiQHhOMZJwGYVZjqXJQlsAPe5weRu28sFLJK6NfrbW5c4DBfmN2089
-	 L+ds4mgu6NC41i/tyNm33fScYAbU6tjGatq0kvgnPP/YBw8JHTeeEC2rNTaC2fJysfxqW
-	 aYryB1VgyIx9q/8ahgpEsRExtk9WfSrdyWrFXR+EkEn9YKi67/rpX9tXsXMcPWSL44OIg
-	 PuEnv2+0ptRpOEeGciHMAr/bV5oijFSucSWfmVf9YPrQV+9wpOxtvfRoE4A9Ys4I71T9W
-	 8BwdiBuFF8a0fP/A4BnHG865LYms9cQh2SNOsf0C0gLJyUS3E7E1aAbNQ0O2Txk5uQQ==
+	t=1796181549;
+	b=F6Mgg+3IWJSi+F+cenFaCCO+V8N3PETfmIiHCICcwu8dqAGfoghoQfQ5kWQOqk0Lgaar
+	 nJbuzev4XN5h6YjT+UZEciv0AgDWMxrn9mhZTfIPfX+BYPyhSqlknhn2F2IfOMNlatY9x
+	 3Y0NhpnzSHy47Kpr+K/wjLikSJXm7XRVafq+L7p76S214tRogbMKnOEQlont5yr/1Q6+V
+	 W9RvhGMfGDFRND3omuPbGxdxvHAziyRRisrtqYmZMZQ3pYmcFyteaQf/5QUvrna0I6F6E
+	 nWEO6Ye0egqA9ZJzRphR1HTfKQ7gCvsSQA9bfoaYgNdDUChBD7fjJMTtkhoJIcjtp6Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181553;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181549;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1ajDXKGyChgANCRo8m4vG1LVZh8SS843LmTlk9MM5dY=;
-	b=XUzbnOhZ5K25ikg/fGWuSNKF4Mt1bDXKaCQlwTEbyqhyQ8x5Q7Cg5WHBplmrJ0KDnmOr
-	 Q7+jF3WUS1qNfAWGW3OwLkhHMKBfdH0ZxvHSOx2wyIOjhcX/FIBOKKff0iEkQjSRK7WwN
-	 RWYDEHnHgoI0ZOTjnU41gFX0mJVz24q85JZWdvhqPLjWb0ad+qW5mBEKay2QzMs9QqPrY
-	 GBLNfqwwB60iCOFbeBfRU52YuvwlrX/p09HTbmn/EjwagzpUuv3tIhOIee/2DI9ib1WWf
-	 iDnjkRkYlz5o6v+8xdBgfw8FzHCReqSlyrF08env6a9LfpLLpnkrcdjES21dvlzQM1Q==
+	bh=SbDenylm6hWFBj8pg5tj1Zv6noG0Vpidu5ukQwTmm8Y=;
+	b=qsBEBZeNVmkaHr3k7rOJMOlH/2B7q+1Sduo8356TinhEWfmx0EcLc9IxJUPiVI2A80l7
+	 Mv4Dyrro4j/GFSeURESS9/r5CkF7Xpce6Wetp7lli+LkwAqPhpIR60U3uWD6WrxC/+5yB
+	 vByNKpWPgz+Wlapmb6jiI3Tkh4yx/nvm/zFZd9+tENhXvHPxU+YFnmitxl00tZHElxAfY
+	 Pz/sU3AfTbxtZSpHiLhl2Y2KinwR8BtyeSUQqROQ86MfKURciVOfKhxW65sNHMB3K/doG
+	 NoAqh3In+X7BRMclOXRUy+e0wHIt6GUMdmmcK86mOn1M9MHHmfJRn38cS6ma0QrU/eQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPW2tPLt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4o2Z1US;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07F52606A6B6;
-	Wed,  2 Dec 2026 03:19:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B920606A332;
+	Wed,  2 Dec 2026 03:19:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPW2tPLt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4o2Z1US
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796181552;
-	b=LUYoP832v4cXqggWN0VNvpLHWzcAH4N4Nb2EA+tRwXTAtswqbkBDsr5D5PgT2b1xmJ2b
-	 ptEdlAgUEcFmtY0M/B0NcgWumm9n3m05NtaizN+btZlM/6gjKEt+9pJsSpvNNu5tT8usN
-	 iZ9a8I7PYXfpLKAcfWbG8fk5f4v3EbUDo8CeBdvMvVZyzkYg5g9/eIur+7DpkaC79tDgG
-	 272QbnYUjuXGLFWx07txn48qKV7UUKDWUmzVJoBmB/5fEIsaHnS6xz2z1PiMXh7nAa4zL
-	 feqIEk+lhnBm3kzr3FMJjYUL7SwQTFxj9kH0WYPv505uoWHmRdGgcjhSOa379wOk/oQ==
+	t=1796181549;
+	b=OSof7Rh/5Vm6fZdS8AcALGECQiDAeQgDHT7XUL7dwdRn3FnTf6kQkLB/3WSr8psmZ5Tp
+	 Mc07QoAOU1gcbd4F3mbF/mSU1/4PqOPf1fD3YRxQI74Ok3UmW8YmpNvez0X/tVOV2RjuE
+	 eeD4bMjbZiZXHq6fisopb8tsg6b+t/U4NoCCUS1krb2BsM/phRPHNuMgth+Te9X/j0Kuw
+	 23IZ1E20DaY5+QImF70nK7dLe9+rjCK7fjtlJy9VYkzkfl0AMcLc6McaT26iFmr0ERhTy
+	 g0FPdKExtNM3yQyPKILLPYguPgqgXnyKxhs2SMLJYDSdrYjFmIU77dqXvRGpoItSghg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796181552;
+	c=relaxed/relaxed; t=1796181549;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1ajDXKGyChgANCRo8m4vG1LVZh8SS843LmTlk9MM5dY=;
-	b=Clh7I6XWJTC9IItBoRMtqsrSvnYJcfqzEIO0ySw+eJSkw3aV02B5koLtSFglpfvm7VuS
-	 G5fMBiLgNVYZ/NV/chUvZ5JTBW5M36CT6sZHFb6w56ya284DRZyuhOocAMa3sTlGGHVeB
-	 qCE8EdhY2m9eavbcH+rGPaQDl8JNeiMvZfvkw6haauLBQVFAvPTD8otaj7wut2/ewxyZR
-	 B45TxQ4DNHOC79geWN2a2ZuWQe3dYoJ6dFY6Z2QJboHq6ScWYy519XxDP7ECVc+6NH57N
-	 87RmoP7QUmOOo4NkhOLinkaJlK3TaceUzJWeamJyBdSD6F3N3fzGvrJYyW/D8iB8H0w==
+	bh=SbDenylm6hWFBj8pg5tj1Zv6noG0Vpidu5ukQwTmm8Y=;
+	b=EkXVJKK5idVFeiy0f3aCLUFV6gcoJsMegy5QNXXxZpveO9483oh39gFaxiKMLRDkXKEt
+	 P7kZjrM/oiXQSVXAGFuqM7qbVMsYXSMvSvEGMyTnSvG/GomHQ0YJeRGYBT6Y5j0JvYnxm
+	 B3bfAAHcP4QBzAdpIeTaswvVGx6gutzrEeUYOouEjR993HKiZN9/KVjUYgG7Nj1SSGBi7
+	 AgnNKn3Gz7RnOrfzOPrf7380AvcHgRryIZzQ+3PWJMamxmSqgqz9ahkumS3s8WalhInm8
+	 J7QACD+BDypuJCQU8oh8LG/HckeLfpfyuvVRz0LDgneFnQ5CanJwY2vAwSpeTP8Umgw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EF2431F00936;
-	Wed,  2 Dec 2026 03:19:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796181552;
-	bh=1ajDXKGyChgANCRo8m4vG1LVZh8SS843LmTlk9MM5dY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FPW2tPLtpQSOK/ubNiAZpTeqYiwDWLH3284LHB0CrN3YYBdDJclz+yyTq+Ttj0Uco
-	 pOz1uNGr8QFuVR3E/B7f6oH56Gjm+H3+0f6aC6vW3i0w3eGYhDO48guSMWZUj0z2pe
-	 yFXsCjiXJTCxiOflBRvPJcUXO+vqor7pQqlOlOz7K7f4FskJiJQztclMvOF2IDQZml
-	 79FVamxLlb8F0nByX5EwxCIXaSgr5D+nWQ/CSG+l3Ov2somA6uw2h/6XwmKW1+aSqp
-	 wehobrSN+7HIY+aa7jxgvBthMUPZWUJ4Us9gHnOEfn8j7tyxWQFKF0sO2804P5lQp5
-	 obvA77f5hCprA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CA9504F223;
+	by smtp.kernel.org (Postfix) with ESMTPS id 4F2F31F000C1;
 	Wed,  2 Dec 2026 03:18:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796181549;
+	bh=SbDenylm6hWFBj8pg5tj1Zv6noG0Vpidu5ukQwTmm8Y=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=k4o2Z1USriHD4sso0ILMqI5splmd3jw46CQWjoaC+OSNxk2ILRFFhtdfEffCmK4AE
+	 40w5/HOHkFkRJCWD2vB9Ih31irK0ozYPb7rlqg1MfPYitR32MxfUepIfI6/djAss0U
+	 wAVvc25qxo2ww6RAHzLQAJ10uIItrlepSD+qUKOaY/rJiHsEQTGG8OngEIr7oOgqei
+	 k5tCCfHLF/LLloDfMCheJThRGFc26Qk85TpY6QHxWK/lQMZ+NNog8LU9SXyiW4kwaG
+	 IwubH1VUEdmvGsl8tr9+/kd0chr7tDkY9WYQ6M1QiexjT6OHkpqJ3qtEUllkB1dyx/
+	 Fn2db+rZD17+g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CDC674F20B;
+	Wed,  2 Dec 2026 03:18:57 +0000 (UTC)
 From: Hermes Wu via B4 Relay <devnull+Hermes.wu.ite.com.tw@kernel.org>
-Date: Wed, 02 Dec 2026 11:19:02 +0800
-Subject: [PATCH v3 8/9] media: i2c: it6625: use the standard audio rate and
- present controls
+Date: Wed, 02 Dec 2026 11:18:56 +0800
+Subject: [PATCH v3 2/9] media: v4l2-ctrls: add the DV RX audio type control
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-upstream-it6625-alsa-i2s-v3-8-4747dd34b30c@ite.com.tw>
+Message-Id: <20261202-upstream-it6625-alsa-i2s-v3-2-4747dd34b30c@ite.com.tw>
 References: <20261202-upstream-it6625-alsa-i2s-v3-0-4747dd34b30c@ite.com.tw>
 In-Reply-To: <20261202-upstream-it6625-alsa-i2s-v3-0-4747dd34b30c@ite.com.tw>
 To: Hermes Wu <Hermes.Wu@ite.com.tw>, 
@@ -98,11 +97,11 @@ Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org,
  Liam Girdwood <lgirdwood@gmail.com>, linux-sound@vger.kernel.org, 
  linux-api@vger.kernel.org, Hermes Wu <Hermes.wu@ite.com.tw>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796181536; l=2309;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796181536; l=5492;
  i=Hermes.wu@ite.com.tw; s=20241230; h=from:subject:message-id;
- bh=Zb0g7OgEcborbaVA118wYETqHs33yycZRRmg9y+vWqg=;
- b=3dM5Qfy97QWsuTBxSXejizLLCVkYmZtPaIi004DMNIExQzllOvBzcSFTlF5RKglzExtXTtcPA
- O/cUbaZc369A4iWaWUJ9n/nraWxWNHCxnVqfIpd1YFCNTzMRR4glLOB
+ bh=BvVHfTVyfQs3FF4xyPQlxiWQD/fyeHwm+PdvWj8oY2g=;
+ b=pcMPED7iM0FD73Guw3SXI7hXmLcCEnwqjj2SBgBuw4Jqwo6T3dihXb4yFKzwcfxTsr7uNsUcN
+ 5kAadXqAVnKDO/srXkgsO8PqiASus5bLhb/XNi7+gw84iVZOlwwHqE+
 X-Developer-Key: i=Hermes.wu@ite.com.tw; a=ed25519;
  pk=qho5Dawp2WWj9CGyjtJ6/Y10xH8odjRdS6SXDaDAerU=
 X-Endpoint-Received: by B4 Relay for Hermes.wu@ite.com.tw/20241230 with
@@ -113,69 +112,126 @@ Content-Transfer-Encoding: 7bit
 
 From: Hermes Wu <Hermes.wu@ite.com.tw>
 
-The driver reports the HDMI audio sampling rate and whether audio is
-present through the driver-specific controls
-V4L2_CID_IT6625_AUDIO_SAMPLING_RATE and V4L2_CID_IT6625_AUDIO_PRESENT.
-There are now standard controls for both.
+An HDMI or DisplayPort receiver can pass on linear PCM, compressed audio
+in IEC 61937 format, high bit rate (HBR) compressed audio, or one bit
+(DSD) audio. Userspace capturing that audio needs to know which kind it
+is, for example to decide whether the samples can be played as PCM or
+must be passed through to a decoder.
 
-Report V4L2_CID_DV_RX_AUDIO_SAMPLING_RATE and
-V4L2_CID_DV_RX_AUDIO_PRESENT instead, with the same range and the same
-values. The driver-specific control IDs are no longer used.
+Add a standard read-only menu control, V4L2_CID_DV_RX_AUDIO_TYPE, to the
+DV control class with these four values. It describes how the audio is
+carried, not the codec: the codec of compressed audio is identified by
+the IEC 61937 data.
 
 Signed-off-by: Hermes Wu <Hermes.wu@ite.com.tw>
 ---
- drivers/media/i2c/it6625.c | 30 ++++--------------------------
- 1 file changed, 4 insertions(+), 26 deletions(-)
+ .../userspace-api/media/v4l/ext-ctrls-dv.rst       | 25 ++++++++++++++++++++++
+ drivers/media/v4l2-core/v4l2-ctrls-defs.c          | 12 +++++++++++
+ include/uapi/linux/v4l2-controls.h                 |  7 ++++++
+ 3 files changed, 44 insertions(+)
 
-diff --git a/drivers/media/i2c/it6625.c b/drivers/media/i2c/it6625.c
-index 0b8fff8fd993b2090e97390e090043d4af32561c..3e63eb2054c5f6c5f133a4656acf3481390c03d1 100644
---- a/drivers/media/i2c/it6625.c
-+++ b/drivers/media/i2c/it6625.c
-@@ -2139,28 +2139,6 @@ static const struct v4l2_subdev_internal_ops it6625_internal_ops = {
- 	.init_state = it6625_init_state,
- };
+diff --git a/Documentation/userspace-api/media/v4l/ext-ctrls-dv.rst b/Documentation/userspace-api/media/v4l/ext-ctrls-dv.rst
+index 17e18bf6536c4b60caedea57df20a56d33a036fa..2f3bb5d20bb7055905f37999c8ecce39d2e8db82 100644
+--- a/Documentation/userspace-api/media/v4l/ext-ctrls-dv.rst
++++ b/Documentation/userspace-api/media/v4l/ext-ctrls-dv.rst
+@@ -169,3 +169,28 @@ enum v4l2_dv_it_content_type -
+ ``V4L2_CID_DV_RX_AUDIO_PRESENT (boolean)``
+     Detects whether the receiver receives audio from the source. This
+     read-only control is applicable to HDMI and DisplayPort connectors.
++
++``V4L2_CID_DV_RX_AUDIO_TYPE``
++    (enum)
++
++enum v4l2_dv_rx_audio_type -
++    Reads how the source sends the audio that the receiver receives. It
++    describes the kind of audio stream, not the codec of compressed
++    audio. The value is only meaningful while
++    ``V4L2_CID_DV_RX_AUDIO_PRESENT`` is set. This read-only control is
++    applicable to HDMI and DisplayPort connectors. Possible values are:
++
++.. flat-table::
++    :header-rows:  0
++    :stub-columns: 0
++
++    * - ``V4L2_DV_RX_AUDIO_TYPE_LPCM``
++      - Linear PCM audio.
++    * - ``V4L2_DV_RX_AUDIO_TYPE_IEC61937``
++      - Compressed audio carried as IEC 61937 data, for example AC-3 or
++	DTS. The codec is identified by the IEC 61937 data itself.
++    * - ``V4L2_DV_RX_AUDIO_TYPE_HBR``
++      - High bit rate compressed audio, carried as IEC 61937 data in HDMI
++	High Bit Rate audio packets.
++    * - ``V4L2_DV_RX_AUDIO_TYPE_ONE_BIT``
++      - One bit audio (DSD).
+diff --git a/drivers/media/v4l2-core/v4l2-ctrls-defs.c b/drivers/media/v4l2-core/v4l2-ctrls-defs.c
+index 579b2d297cc8246dddb4e8d4ab74aed1e6084744..05e8e781d964c488f3f8ce941c10b8474609e86f 100644
+--- a/drivers/media/v4l2-core/v4l2-ctrls-defs.c
++++ b/drivers/media/v4l2-core/v4l2-ctrls-defs.c
+@@ -491,6 +491,13 @@ const char * const *v4l2_ctrl_get_menu(u32 id)
+ 		"No IT Content",
+ 		NULL,
+ 	};
++	static const char * const dv_rx_audio_type[] = {
++		"LPCM",
++		"IEC 61937",
++		"High Bit Rate",
++		"One Bit",
++		NULL,
++	};
+ 	static const char * const detect_md_mode[] = {
+ 		"Disabled",
+ 		"Global",
+@@ -722,6 +729,8 @@ const char * const *v4l2_ctrl_get_menu(u32 id)
+ 	case V4L2_CID_DV_TX_IT_CONTENT_TYPE:
+ 	case V4L2_CID_DV_RX_IT_CONTENT_TYPE:
+ 		return dv_it_content_type;
++	case V4L2_CID_DV_RX_AUDIO_TYPE:
++		return dv_rx_audio_type;
+ 	case V4L2_CID_DETECT_MD_MODE:
+ 		return detect_md_mode;
+ 	case V4L2_CID_MPEG_VIDEO_HEVC_PROFILE:
+@@ -1182,6 +1191,7 @@ const char *v4l2_ctrl_get_name(u32 id)
+ 	case V4L2_CID_DV_RX_IT_CONTENT_TYPE:	return "Rx IT Content Type";
+ 	case V4L2_CID_DV_RX_AUDIO_SAMPLING_RATE: return "Rx Audio Sampling Rate";
+ 	case V4L2_CID_DV_RX_AUDIO_PRESENT:	return "Rx Audio Present";
++	case V4L2_CID_DV_RX_AUDIO_TYPE:	return "Rx Audio Type";
  
--static const struct v4l2_ctrl_config it6625_ctrl_audio_sampling_rate = {
--	.id = V4L2_CID_IT6625_AUDIO_SAMPLING_RATE,
--	.name = "Audio Sampling Rate",
--	.type = V4L2_CTRL_TYPE_INTEGER,
--	.min = 0,
--	.max = 1536000,
--	.step = 1,
--	.def = 0,
--	.flags = V4L2_CTRL_FLAG_READ_ONLY,
--};
--
--static const struct v4l2_ctrl_config it6625_ctrl_audio_present = {
--	.id = V4L2_CID_IT6625_AUDIO_PRESENT,
--	.name = "Audio Present",
--	.type = V4L2_CTRL_TYPE_BOOLEAN,
--	.min = 0,
--	.max = 1,
--	.step = 1,
--	.def = 0,
--	.flags = V4L2_CTRL_FLAG_READ_ONLY,
--};
--
- static int it6625_v4l2_init_controls(struct v4l2_subdev *sd)
- {
- 	struct it6625 *it6625 = sd_to_6625(sd);
-@@ -2175,11 +2153,11 @@ static int it6625_v4l2_init_controls(struct v4l2_subdev *sd)
- 				  0, 1, 0, 0);
+ 	case V4L2_CID_FM_RX_CLASS:		return "FM Radio Receiver Controls";
+ 	case V4L2_CID_TUNE_DEEMPHASIS:		return "De-Emphasis";
+@@ -1407,6 +1417,7 @@ void v4l2_ctrl_fill(u32 id, const char **name, enum v4l2_ctrl_type *type,
+ 	case V4L2_CID_DV_TX_IT_CONTENT_TYPE:
+ 	case V4L2_CID_DV_RX_RGB_RANGE:
+ 	case V4L2_CID_DV_RX_IT_CONTENT_TYPE:
++	case V4L2_CID_DV_RX_AUDIO_TYPE:
+ 	case V4L2_CID_TEST_PATTERN:
+ 	case V4L2_CID_DEINTERLACING_MODE:
+ 	case V4L2_CID_TUNE_DEEMPHASIS:
+@@ -1687,6 +1698,7 @@ void v4l2_ctrl_fill(u32 id, const char **name, enum v4l2_ctrl_type *type,
+ 	case V4L2_CID_DV_RX_IT_CONTENT_TYPE:
+ 	case V4L2_CID_DV_RX_AUDIO_SAMPLING_RATE:
+ 	case V4L2_CID_DV_RX_AUDIO_PRESENT:
++	case V4L2_CID_DV_RX_AUDIO_TYPE:
+ 	case V4L2_CID_RDS_RX_PTY:
+ 	case V4L2_CID_RDS_RX_PS_NAME:
+ 	case V4L2_CID_RDS_RX_RADIO_TEXT:
+diff --git a/include/uapi/linux/v4l2-controls.h b/include/uapi/linux/v4l2-controls.h
+index 52124b7acdeab787978029aa49ea75d0ad4cc534..942a1df3057e3e49c9111f6a27ec1883d964bf64 100644
+--- a/include/uapi/linux/v4l2-controls.h
++++ b/include/uapi/linux/v4l2-controls.h
+@@ -1303,6 +1303,13 @@ enum v4l2_dv_it_content_type {
+ #define V4L2_CID_DV_RX_IT_CONTENT_TYPE		(V4L2_CID_DV_CLASS_BASE + 102)
+ #define V4L2_CID_DV_RX_AUDIO_SAMPLING_RATE	(V4L2_CID_DV_CLASS_BASE + 103)
+ #define V4L2_CID_DV_RX_AUDIO_PRESENT		(V4L2_CID_DV_CLASS_BASE + 104)
++#define V4L2_CID_DV_RX_AUDIO_TYPE		(V4L2_CID_DV_CLASS_BASE + 105)
++enum v4l2_dv_rx_audio_type {
++	V4L2_DV_RX_AUDIO_TYPE_LPCM	= 0,
++	V4L2_DV_RX_AUDIO_TYPE_IEC61937	= 1,
++	V4L2_DV_RX_AUDIO_TYPE_HBR	= 2,
++	V4L2_DV_RX_AUDIO_TYPE_ONE_BIT	= 3,
++};
  
- 	it6625->ctrl_audio_sampling_rate =
--		v4l2_ctrl_new_custom(hdl,
--				     &it6625_ctrl_audio_sampling_rate,
--				     NULL);
-+		v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_DV_RX_AUDIO_SAMPLING_RATE,
-+				  0, 1536000, 1, 0);
- 	it6625->ctrl_audio_present =
--		v4l2_ctrl_new_custom(hdl, &it6625_ctrl_audio_present, NULL);
-+		v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_DV_RX_AUDIO_PRESENT,
-+				  0, 1, 1, 0);
- 	it6625->ctrl_audio_type =
- 		v4l2_ctrl_new_std_menu(hdl, NULL, V4L2_CID_DV_RX_AUDIO_TYPE,
- 				       V4L2_DV_RX_AUDIO_TYPE_ONE_BIT, 0,
+ #define V4L2_CID_FM_RX_CLASS_BASE		(V4L2_CTRL_CLASS_FM_RX | 0x900)
+ #define V4L2_CID_FM_RX_CLASS			(V4L2_CTRL_CLASS_FM_RX | 1)
 
 -- 
 2.34.1
