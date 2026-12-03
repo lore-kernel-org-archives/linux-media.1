@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796268954;
-	b=PmVSC0FVOzNf5kgCUDA6xfnCvJLpo9Z2G8gPuIBOIR4MV6SWqJ7AugfRmh1MFR/lgvWx
-	 xUD/sC2f5hQCnuBLdhC3MByTelVK9ZXOp2hknHaJHs/iyj10iAd948jYJr/1QdCA3gEPV
-	 Zh9Ilp/Y6qu4Te+lDQ4Bi8M3XwQPRX2U8/ljwtIgv8S7ArpaC+ccWAeOfxoGiIRqMI9iT
-	 e1ERLJ56REpiVFazygoncxzNLcjoahsTmQqNteTzRmEW5nDTVXHYfY3i+voGHwbOc5C6G
-	 cBfzqOoXsKO4cV665SeoYvxaV8BN8XxIU7oAF93+zEGKO3k6iXpoh92Hkle79CnYGxA==
+	t=1796269059;
+	b=Xa1L12PQ884apVScndIJO+9aBONGO5+gL15pABpbcom8bQ4LMkHm/klv2Es4PFzcxOBQ
+	 sw5YaoK0Cajz6XMUjwzQGR+gK6wxbj+hhDmWqK6sNxhgVvzk7+S1sDOZlOrwRjeqWvgF4
+	 a93FsrtJC+4WUMm3wuUQ1BFHVDcd8lFE6It5TOo+LUn4zduMmRsM4Ybg0ltHk1sFSUYle
+	 KpDmb6gnjYh4F24GNKmpfEyBksHImWN9mOMaBplmTZgqmFdDyM7aHCzzvtPzU9KWO6zc1
+	 67VTQ/BjuHY1RQFCMQ8RcW5OX5/h2T+u7gsMm1McLUlfqzktxwg/4QcVH4oXgrcqyDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796268954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269059;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=9I8UE2JjapjWjZ6aFpO8GVQMfqC+rqsklAxt09fSqZs=;
-	b=oRs27H4fDzJw3ZGLOwGBxzrql4kKA1S2Os7bbKWaXN/JhFvo+3kvrBTFdPdlky2qTgYV
-	 yvCJF6rcrJNnRF0+XUqBJKVvm/OhhRsc7xPNXhQXkT1ag0fQJWcyRxOLAA3jPpgrlHuv6
-	 N+d1lWJ0luppQeawiAWW0kweDeZpuSIG8ueLZoEzKCJOicsXY/Lle1hJe9sBs71cs5Y/M
-	 X7MkyMA5/QvA/zimvfFpLHhEvZ9gI/SRTMfXPpBWm+3yP98keXUIgehp3frC3CDo74BBH
-	 jt/M0mGsfnu8uKR2E27B3ep33//WWJzaaFPfDOHF2BSCnirJnrvpSLGJ2P0IZ4LMpqQ==
+	bh=nhwAd2QT/Nh9Fwklkgdy/CBehO6Br7DAs7iM3xqzBsM=;
+	b=K4MezVr+O6uwpx3Z2Hpi4yUv2LuOgoFPGcGgbfEq4QkjZgxmyFuI6JVCC543u23o29AX
+	 XP1DEijr53vaee/Mv/+ZzI92cTIVpr6rVefIWMQpU8/O5MtX2PQdYO90L8gXbW5kI7AaZ
+	 jhoEmIg2zPMHifHCoSfW1YPlbDOt6cCGJ4xYnnqPA2v+9tygBph2mPQhV9qjFkhUH+9JK
+	 x1XCgIZUR8nPX9qho05qTjRMaCrCdS4ZKOfJJqYSvjIJlqRbQYZey+loRMfWYoWM3LXv4
+	 tXI78w7HUSEBRRC2qMa615OWAkm2ijHRYxcOOKw0zbwuvO+TYtzRmBLDf2DOdjgS9xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DVMrZl4Z;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="f9/pl0AN";
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF50A606A322;
-	Thu,  3 Dec 2026 03:35:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF50A606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF80606A684;
+	Thu,  3 Dec 2026 03:37:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EF80606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DVMrZl4Z
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=f9/pl0AN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=9I8UE2JjapjWjZ6aFpO8GVQMfqC+rqsklAxt09fSqZs=;
-	b=DVMrZl4ZUSr6yBS5JCnTw+EwTYaE7jiefALLR0PQcrKZUqgzQt+kNztaw6BPGG
-	NQ/6OBHkexTHQBMe0h1ArwAUCu9LyqoN3XDEKGQSky76FpT6XLBATjmPL+NlU37Z
-	ph3FKmy812iz3brIjVCKjVnBzXN3USlPofd85aV1utITI=
+	MIME-Version; bh=nhwAd2QT/Nh9Fwklkgdy/CBehO6Br7DAs7iM3xqzBsM=;
+	b=f9/pl0ANvhcYyKQyCiU+k5q4e3T1FJC2M8rY5LXL4sne3h3qCNQLH9mi7AjMf8
+	gNiJeyoD61JVB/BVDl0QTJLrvT+QtbGMWh834joOHDmfYF96TmmuVTfFat1SDjFs
+	OfcyUKWYsFnHYdKPRhENRVlpJHd3Llgh0TTHaDUfQaBVQ=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp2 (Coremail) with SMTP id PSgvCgB3ohmL4xBrzJgjJA--.34865S2;
-	Thu, 03 Dec 2026 11:35:40 +0800 (CST)
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD332PL4xBrRXMFLw--.3852S2;
+	Thu, 03 Dec 2026 11:36:44 +0800 (CST)
 From: Pengpeng Hou <hppiscas@163.com>
-To: mchehab@kernel.org
+To: kwliu@nuvoton.com
 Cc: Pengpeng Hou <hppiscas@163.com>,
-	y-abhilashchandra@ti.com,
+	kflin@nuvoton.com,
+	mchehab@kernel.org,
 	linux-media@vger.kernel.org,
+	openbmc@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] media: ti: cal: select REGMAP_MMIO
-Date: Thu,  3 Dec 2026 11:35:37 +0800
-Message-ID: <20261203033537.58786-1-hppiscas@163.com>
+Subject: [PATCH v2] media: nuvoton: select REGMAP_MMIO
+Date: Thu,  3 Dec 2026 11:36:41 +0800
+Message-ID: <20261203033641.59276-1-hppiscas@163.com>
 X-Mailer: git-send-email 2.50.1
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-media@vger.kernel.org
@@ -64,46 +66,45 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PSgvCgB3ohmL4xBrzJgjJA--.34865S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Ww4rXFW7GF45JF1xAw4Dtwb_yoW8Gw4rpF
-	Z2k34xAr9rGw4Yyw48JF1xuFWrCws3XrWUWFyfuw4kur98WFnru3y2yayjqF9rJrsIkay3
-	Wr1FqrWfAF4UZrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRCALiUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7Qz6w2sQ44yomgAA3+
+X-CM-TRANSID:_____wD332PL4xBrRXMFLw--.3852S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Ww1DuFykKrWrKF15trWfuFg_yoW8XF1DpF
+	W2ga4xAFyxWa1rta1UJa4xuFWrAws3JrW0qw1I9w4kuas3Zay2g39Fyay5t34qyrs7AFy2
+	9ryF9ryfGF4jvrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRwa9cUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7gwL02sQ48zLPgAA3b
 
-CAL first looks up the PHY control regmap through syscon. If that
-lookup fails, the legacy resource path calls regmap_init_mmio(). That
-call needs the MMIO backend at link time even on systems using syscon.
-Select REGMAP_MMIO from VIDEO_TI_CAL.
+The NPCM video driver initializes both the VCD register block and the
+optional ECE block with devm_regmap_init_mmio(). Select REGMAP_MMIO to
+make the backend available to both paths.
 
 The issue was found by our static-analysis tool and manually reviewed.
 
-Fixes: 65ee4280f19c ("media: ti-vpe: cal: Add per platform data support")
+Fixes: 46c15a4ff1f4 ("media: nuvoton: Add driver for NPCM video capture and encoding engine")
 Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 ---
 Changes since v1:
 Rebase on the media fixes branch.
-Previous version: https://lore.kernel.org/r/20261130133120.85015-1-hppiscas@163.com
+Previous version: https://lore.kernel.org/r/20261130133733.86797-1-hppiscas@163.com
 
 Codex assisted with patch preparation and the changelog.
 Current review: Codex (Assisted-by: gpt 5).
 Static review only; this revision was not built.
 
- drivers/media/platform/ti/Kconfig | 1 +
+ drivers/media/platform/nuvoton/Kconfig | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/media/platform/ti/Kconfig b/drivers/media/platform/ti/Kconfig
-index 03df5617e99df94dabaa0de49f1becff314a613b..e0fed6744334e8f59d73318902eb089305cbc7b6 100644
---- a/drivers/media/platform/ti/Kconfig
-+++ b/drivers/media/platform/ti/Kconfig
-@@ -24,6 +24,7 @@ config VIDEO_TI_CAL
- 	depends on SOC_DRA7XX || ARCH_K3 || COMPILE_TEST
+diff --git a/drivers/media/platform/nuvoton/Kconfig b/drivers/media/platform/nuvoton/Kconfig
+index 40b36d1be8dc3d36c23f6645227be60bd707dda2..490e9d5515baec25fd76713560ccd0983bb4e264 100644
+--- a/drivers/media/platform/nuvoton/Kconfig
++++ b/drivers/media/platform/nuvoton/Kconfig
+@@ -7,6 +7,7 @@ config VIDEO_NPCM_VCD_ECE
+ 	depends on V4L_PLATFORM_DRIVERS && VIDEO_DEV
+ 	depends on ARCH_NPCM || COMPILE_TEST
  	select VIDEOBUF2_DMA_CONTIG
- 	select V4L2_FWNODE
 +	select REGMAP_MMIO
  	help
- 	  Support for the TI CAL (Camera Adaptation Layer) block
- 	  found on DRA72X SoC.
+ 	  Support for the Video Capture/Differentiation Engine (VCD) and
+ 	  Encoding Compression Engine (ECE) present on Nuvoton NPCM SoCs.
 
 base-commit: 37760be5a04b538bbd25099000e37d3208c27efe
 
