@@ -1,74 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796280293;
-	b=j9LAcTDmaMLtWJsf+5idBDMlWR++87QNQ4eKSWY4AqWHu90vJXSGc+HhNEi3QqJa7pMs
-	 M09erMSvF6ZLw88kdGWfdDYm+AZAeJt5BAUdtvDSMA1pHPU0/QPOMctmr/gDcbHLHjrcm
-	 6/M0sgI8PEcKd1EiSC5VilmM/hCdktW5rNSwePJK5LbncdevTfX1zJGvM/iZPSexWapQ1
-	 Y67xnq1Q+1CndMNOoqtir0MZn0QeyJOPrKd+udsrxY5eOtb/e6QJnGCa9spapY5FYXV5k
-	 ZWRhr1r7anDyFfqBkQ4q7aoerKyU1JKXAPvi8Fe4kZzFjQeR+AQ8jZSk2eu6Vb+Kk8g==
+	t=1796281131;
+	b=kqMbvxZ7Ucph7BcS2wJcxeqxum7rcJdc4N/wKgYmH11dFOcG4IF/dExhYATceHF+tSiQ
+	 uYdxNuGnQeZI+k0Dmg73nAtkjG8THMTvdfe5bOIQUSDjuOltNHecShU1j5dYfLy9PSj9c
+	 DxrHnGIO+jfZX9KTYOSVqBcIeYN+DSdF6Hl8LdQwVymHW3ySaw4vK42YOytNKMj20i8m5
+	 uBSUl/8tii1IHVE2cVOQss8D59/CNqDiPZrz4p81An+yBGNDeUkc0v4hPjIVfs7AxwfBt
+	 HyGCFLPI02+Rz+sVB2HBxVcMB8IwGDvQS94CmkH7s5toPHt027SgKFSolifPsq3dO0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280293;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Z6zoNs17BNvXLu7RfqNi5c032NfZ3rNar+K2ZAJQeis=;
-	b=hiMUaQDAW0UbD/2pcsc5ZudYGRQaoaGFNcW+JDGav8UkUZcztbq7lMYqdUGh1M6843bQ
-	 ejNbMzKkTgDFqopIf1LupIziXlf44QUPAJuLXxlZqJZTgz8lgU52usKu5YNzDIpxyt0AR
-	 dkAJRIzk/gA7wMlCERdix0xqoYCpv2+QdhMC2LIt5LD/Ix1FSKn3MMkOyJVHXaqJ9AdJO
-	 qggJ+u1T2bM3gWcgxtqxqEoXqouTBb+RbRDnAqwuN48GsVHQZEYq2MFPa0Wa1KYKhwtje
-	 dLIYb9ccCVvZGAZrSBnI01KDqYUxKYb4lE/9Q/ygTUUWy3YhUU5RGZelSu8Yd+ooS3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796281131;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MbHDe5ffU4wtTml33zfmJgMwEMDv8sCghOnrKlgm9pk=;
+	b=K6PaP299mH4qqZ+tFDpHYxyLbeQ/IGHYYxXw7zxCQdtUVsEAkls1S5mlVn+WHZ9Y1cCt
+	 n1i/RR9PmGzXZFes2m6LrSRVxtKg87GpiHIDpBOA9F9o6+babLheaBar6kVVMzVS/oN68
+	 aET/cAcKmYExlFyxYo2YhtL91LwayBeHqzjzxjYeS7xJ+FuAOUK2CZdhe2WPO3LNpW0Zc
+	 ZHEVek9TPtEQKEYQOy0zUB9pFj1Z696VHryo9sdPyeT7/6xZ7v7a2AimENLhlD93eoUv6
+	 kwp4Oa/pNYhRAp12vvhLWIXqq2MqdAMUpYgNCQOzkIU/52/RZaL3W1HUaLH+XwJ+NsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=PsnTUEc4;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="RBEEi/OJ";
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EE0E606A32C;
-	Thu,  3 Dec 2026 06:44:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EE0E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C5D1606A322
+	for <linux-media@vger.kernel.org>; Thu,  3 Dec 2026 06:58:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C5D1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=PsnTUEc4
-Received: from killaraus.ideasonboard.com (fp7965754b.ap.nuro.jp [121.101.117.75])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 30A848FD;
-	Thu,  3 Dec 2026 07:42:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796280123;
-	bh=mjv5C1j7gGP+eFSkatwypYdEyCqUsIOwWUTF8gSsRd8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=PsnTUEc4foM2qbqIrx7UPWmqH2QrooorDmmvvxJZkphUMaBoVLAze/QrzHqUy1RY+
-	 0/iY/FwHBGb+2Z6FgopgOA2wfCHeQpof4Kg/H0CFkP9TBuQWd0TPAv66+MxDjCHtaB
-	 L6f66/XkzL2nFddbgBmRmp+PiDX+E5Snovim86gw=
-Date: Thu, 3 Dec 2026 15:44:39 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>,
-	Paul Elder <paul.elder+renesas@ideasonboard.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Magnus Damm <magnus.damm@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Kieran Bingham <kieran.bingham+renesas@ideasonboard.com>,
-	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-media@vger.kernel.org
-Subject: Re: [PATCH DNI v4 13/13] media: rcar-fcp: Check device revision at
- probe time
-Message-ID: <20261203064439.GA535199@killaraus.ideasonboard.com>
-References: <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-0-1b2072e8c37e@ideasonboard.com>
- <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-13-1b2072e8c37e@ideasonboard.com>
- <CAMuHMdVh2RiRhBHmuYupK5H81njgaqNCuFWVUiHjTN17+8a+dQ@mail.gmail.com>
- <20261202025919.GD372687@killaraus.ideasonboard.com>
- <20261202165559.GJ3157946@ragnatech.se>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RBEEi/OJ
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so110662935e9.3
+        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 22:58:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796281129; x=1796885929; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MbHDe5ffU4wtTml33zfmJgMwEMDv8sCghOnrKlgm9pk=;
+        b=RBEEi/OJCnXfHdJDNMU67e7uIyurmOzzOx2X8UOevsxnlYaIlKso7t0QgLIHLawvKP
+         nGe9UvzV5ATLS2UFiqoG+mc1cz8jxxhU8+5eqJOkwZDC4BYki5KaMlGwwh2tWvEFswzE
+         DfPj8j9eWF8boFcMzZT6Xv9AJ3lLTVh4HLCswXa75Sa7dFuWsU0ilR9nhtHC/4WizGvl
+         2BZSu1X1lcoKHt2nhz2Vr0f+gcwc1N8xLThoB5BMsR1ITpjm+MvqLolcRP12AcPpfc4l
+         T/0l/s0NSaX3jmUJpwCxqhzigB574IBGD6KX1naXNnt0X4sNWbSjmiv0dV1q9NHaV5JQ
+         VsFQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796281129; x=1796885929;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MbHDe5ffU4wtTml33zfmJgMwEMDv8sCghOnrKlgm9pk=;
+        b=NDyuEvchNfecopYjG2Ho+iVul14k9/e/rLepZoPQGyzyDW+6WChFIzdcPyzkxrI2Ew
+         WqYvcs60/Z28jHNZSt3fjdJUZQa3RfHiBjau7dH1MfiHWZx2K0lFGHpfV/VB0JbTwham
+         68xXWiy8T0dYeyu8Yf7XpDgn5CIJ5Ol0SA1ENwgU4FqtfyPErVVyeZi8HmY/jbn6zn9V
+         T6UIx/nx/5CdpMk0k7sGpzEmQF1grga84Jm4Yt9hg22EoT22AsTlSq89/rwPZDoJFcxB
+         RRTK5aGl+QOlb/pLMXZysiSqR5tFWzw+TFibkbNp4t5owdtlLoPWfFFdQ+59ABLWNUXH
+         5H4g==
+X-Forwarded-Encrypted: i=1; AL+hErHBxZ6tItH2L7VzzEALrMOKxER1o3ajWi4TvjOcDb8NF6NBhFnju7+1xt0zmf+hGTZDIfT75zfyC42L7A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z//m6yv6tp+zulKsKYdDnrL7GmrCx0K/kmp1lMbFBa0jhyddRt/
+	iFzvtt78NUr/dopsl6HDy1ZVGpiqdJ5IeDPSfSPaKDvZBcvgBhmXOJR8
+X-Gm-Gg: AZFdTZfSsoXbkXK+N6VgWzXWpZh5qwhSbH/2N8Q49zutRBCxFKkV4KkIwhoUcaxrGAN
+	1zBdbOXfNXlHZpVdGIiBsB3NBHW81Q+9CML10y5YhHM7Y1atiozQrSyJI7B/AwhYTPqdGhY7MLU
+	He3xoi83XKaxmSTKSUDs61CSjRw6A1Tk+Nb+3mzZUjlpHy9cWsL3SmkFr0OePKFPilxDofuUJbu
+	2GQ5cc4fqDkCmobSe6Vj1zWHZd2QsWwZMI9AFeEZft5Ny5+dvsQqv9nkbqZOoQU/ixwSwAm+OqE
+	x3cW3GhgeKrLNx6q7F3TXPZWep/AmnHxfcSbK9IkyLTIvUNNiFdA4O2pP4xW3H2jIZqYPJxsKyf
+	hl05VzuG+xZQj3LbFSJKUCogHriN/+fM6SFw1nZY+CcMTp7KJ80xqFzMlj/AudKA+pc1ODWW7tx
+	s2SVo7xfFzxXX9c1YxrKe8LMs/g+kJgVrkiwQzyNxOX+1AgHnD7zDUPkP1ZUUsxV6AosSmKr+AJ
+	t7wtPrzZCh6nBqDZ+0VSa6VlZrcZwMlQ62FhicmpcC3vqsbLr/ml3Z9dy+bLiQOQqLMbaHDL1Cx
+	S4dxV0VngTLZn40Pk1DkiFcAc7S1RdCVhuCieg7DkACKOqGEU7orasp0xuTmi8GQ9WY=
+X-Received: by 2002:a05:600c:1389:b0:4af:83ad:8f70 with SMTP id 5b1f17b1804b1-4bb88924f66mr837662355e9.35.1796281129322;
+        Wed, 02 Dec 2026 22:58:49 -0800 (PST)
+Received: from archlinux (46-133-72-180.mobile.vf-ua.net. [46.133.72.180])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb905f1489sm805868585e9.0.2026.12.02.22.58.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 22:58:48 -0800 (PST)
+From: Andrii Hatsuk <andrii2014hatsuk@gmail.com>
+To: gregkh@linuxfoundation.org,
+	mchehab@kernel.org
+Cc: linux-staging@lists.linux.dev,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Andrii Hatsuk <andrii2014hatsuk@gmail.com>
+Subject: [PATCH] staging: media: av7110: replace msleep(10) with usleep_range()
+Date: Thu,  3 Dec 2026 08:58:24 +0200
+Message-ID: <20261203065824.10020-1-andrii2014hatsuk@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -78,99 +97,31 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261202165559.GJ3157946@ragnatech.se>
 
-On Wed, Dec 02, 2026 at 05:55:59PM +0100, Niklas Söderlund wrote:
-> On 2026-12-02 11:59:19 +0900, Laurent Pinchart wrote:
-> > CC'ing Niklas.
-> > 
-> > On Mon, Nov 09, 2026 at 03:10:41PM +0100, Geert Uytterhoeven wrote:
-> > > On Mon, 9 Nov 2026 at 14:36, Paul Elder wrote:
-> > > > From: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
-> > > >
-> > > > Verify that the device revision register reports a valid value,
-> > > > otherwise reject the device.
-> > > >
-> > > > Signed-off-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
-> > > > Signed-off-by: Paul Elder <paul.elder+renesas@ideasonboard.com>
-> > > 
-> > > Thanks for the update!
-> > > 
-> > > > ---
-> > > > Changes since v2:
-> > > 
-> > > You missed the changes since v3...
-> > > 
-> > > > --- a/drivers/media/platform/renesas/rcar-fcp.c
-> > > > +++ b/drivers/media/platform/renesas/rcar-fcp.c
-> > > > @@ -14,28 +14,80 @@
-> > > 
-> > > >
-> > > > -#define RCAR_FCP_REG_RST               0x0010
-> > > > -#define RCAR_FCP_REG_RST_SOFTRST       BIT(0)
-> > > > -#define RCAR_FCP_REG_STA               0x0018
-> > > > -#define RCAR_FCP_REG_STA_ACT           BIT(0)
-> > > > +#define RCAR_FCP_REG_VCR                       0x0000
-> > > > +#define RCAR_FCP_REG_VCR_CATEGORY              (1 << 8)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_H3_ES1       (1 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_M3W          (2 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_V3M          (3 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_H3           (4 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_D3           (5 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_M3N          (6 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_V3H          (7 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_E3           (8 << 0)
-> > > 
-> > > For R-Car V3U, the revision number is 9 (according to the documentation,
-> > > I haven't boot-verified this), which is missing.
-> > 
-> > Niklas, do you still have a Falkon board ? Would you be able to read the
-> > value of the RCAR_FCP_REG_VCR register ?
-> 
-> I added a print,
-> 
-> diff --git a/drivers/media/platform/renesas/rcar-fcp.c b/drivers/media/platform/renesas/rcar-fcp.c
-> index 93584fdc19cf..132fbc4e0bdf 100644
-> --- a/drivers/media/platform/renesas/rcar-fcp.c
-> +++ b/drivers/media/platform/renesas/rcar-fcp.c
-> @@ -235,6 +235,8 @@ static int rcar_fcp_setup(struct rcar_fcp_device *fcp)
->         /* Check the device version register. */
->         version = rcar_fcp_read(fcp, RCAR_FCP_REG_VCR);
-> 
-> +       pr_err("version: 0x%08x\n", version);
-> +
->         for (i = 0; i < ARRAY_SIZE(versions); ++i) {
->                 if (versions[i].version == version)
->                         break;
-> 
-> And got this,
-> 
-> [    3.010125] version: 0x00000109
-> [    3.040161] version: 0x00000109
-> [    3.057781] version: 0x00000109
-> [    3.075450] version: 0x00000109
-> [    3.093067] version: 0x00000109
-> [    3.110683] version: 0x00000109
-> 
-> So 9 seems to be correct?
+msleep() for values under 20ms can sleep for up to 20ms.
+Replace msleep(10) with usleep_range(10000, 11000) in the PLL lock
+polling loop to ensure a more accurate delay, as suggested by
+checkpatch.pl.
 
-Thank you very much.
+Signed-off-by: Andrii Hatsuk <andrii2014hatsuk@gmail.com>
+---
+ drivers/staging/media/av7110/av7110.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_V4H          (10 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_V4M          (11 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_X5H_V1       (12 << 0)
-> > > 
-> > > "git grep -l renesas,fcp -- arch/arm64/boot/dts/renesas/*dtsi"
-> > > shows a few more SoCs having FCP blocks.
-> > > 
-> > > Interestingly, the documentation for all of the recent RZ parts (G2UL,
-> > > G2L, V2L, G3L, G3E, V2N, V2H, T2H, N2H) claims they use 9, just like
-> > > R-Car V3U.
-
+diff --git a/drivers/staging/media/av7110/av7110.c b/drivers/staging/media/av7110/av7110.c
+index 432404ece..8679d5cd7 100644
+--- a/drivers/staging/media/av7110/av7110.c
++++ b/drivers/staging/media/av7110/av7110.c
+@@ -1818,7 +1818,7 @@ static int nexusca_stv0297_tuner_set_params(struct dvb_frontend *fe)
+ 		if (i2c_transfer(&av7110->i2c_adap, &readmsg, 1) == 1)
+ 			if (data[0] & 0x40)
+ 				break;
+-		msleep(10);
++		usleep_range(10000, 11000);
+ 	}
+ 
+ 	return 0;
 -- 
-Regards,
+2.56.1
 
-Laurent Pinchart
