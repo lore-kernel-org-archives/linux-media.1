@@ -1,47 +1,166 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294172;
-	b=a7A/qYyuUBfBshCrxMjITSMQEEqXFTUnYH4iH81MqZvi3LMk4Dd4IWBN9qnkm74oFqJy
-	 n6eDoMwRZkRQkrWzvMJBSEX4Oe4pkO1VsVjX58Luc4wHOkkdIijx7HqlqoEW4jQceEm8A
-	 rfQb6dlXRYVKnvSWL3fBE1SDPx3JQ1+eHfINXcbemY0DPoGijWwLg33UhZDDnlaY6UkNA
-	 X8R70TwjFPj+9XDij243nO1skXtQ5MjGaS4cf2F5xZrrGiz4Q2OXPrW7WVLMUFLE37j0h
-	 7W19uR+U37U18MZk0MVyfeO6rRSqfe2j8x8DdLJe14LMoCh9QHygX3DbaVKQosqZY2A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294172;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=MVApDyUbSLpWPjjF4xJ+wij1QAQ9nF+K6O5nEtnenBc=;
-	b=XQVxbVqf6qzYLbMOjNBZJdr8iXr98F+0JGxuujWiooazMtHD0+3gCNruQw/rcIfjpZ82
-	 3pAS281ojzyPpza2FhIm98lK0pnm0324oYq1/SvMHOL1qGkGRDok9Kq4mHXi01nKHCokR
-	 FvK3quGN6btde4+xW8GHrDAaRG5v4CRukbHG46ZP4dnsUDkcYW0IbVDvoRD+2Cpf6DT5z
-	 n37hVvA7UPve/D17dAzh7TjljWEOMgtzCBckU9DAR1unrcFoTZROaiYekXIX7MNWN1Okv
-	 KYpEUQMEMjwImzfhWg2rJlU6OzJOWsDUg/P/pr8TEv2f4DmRnJxMZqDpoQ7rw9QAY8g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e892RX+Y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796294339;
+	b=hqpWUjzNsA6jXFTCrb8aUB8RX/KGTcy5Gk17TEQLyzhh3psg+G0SdHMu6l19YhVuqUcZ
+	 KfYYMP5UyikpDIt+KHkQK7hVVdmrtzhgAq2ks9XtKH5SW74v+SSDcQ+mcsm+6/tikcquk
+	 ZZl9V3JJMI2JDVqomh6wkJBnASURZ4t6UbBKLP3qmfPuBceHjwjMHws9fGsljtVOtVATA
+	 fPZTK/5f1UX2xQJJeH/BZNecxqZeLWIw3owHlhiMrFXzTwITo0aLEaFowVn5VKelWlZmK
+	 97hPJHNweXg1Q6MFQUVGwfRIZqxIFIibMo8wFA6wqIalgPl0zMwOMqnCyqkiWN3PkQw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294339;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=PpVeOI3kSuFZerNaiSxdqkGsuL8zceeK0q/AzbgrFoI=;
+	b=z6RSN5seZzSY6cocZTad+CsGKWOYV5dlppqfBxpYtMEPoJhdpSdk0pQgUGE3a4ARBPr0
+	 CwQR7DGm5WYgmSkuENehLHGq1byw3kTlngsmUxOgKvhX8KyOU/wsOuo9IKCeXQKyekUI0
+	 R2u+u0+AX4dsaBE0wzuXKKBO3k3nwmT2a7Yx85YTmhJ0aBqJ5OAwJ67li1lLGHXzzvOUv
+	 a03UhTlom7SRJvaE3o2BYDmCS8qtiI4sgVVAqZyqB36TOE3tTVXT+6UJYMr55aJ7uxX/+
+	 dOnINPJS9lsnS5fwQ67oAbJL6zJu+hEo5XwvEfrAsXpoJkJ0lIYKCaI4qnxwurMei5w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=douR8P7N;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.43
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011043.outbound.protection.outlook.com [52.101.70.43])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C5DF606A32C;
-	Thu,  3 Dec 2026 10:36:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BF36606A322;
+	Thu,  3 Dec 2026 10:38:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BF36606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e892RX+Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DF071F000C1;
-	Thu,  3 Dec 2026 10:36:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796294171;
-	bh=MVApDyUbSLpWPjjF4xJ+wij1QAQ9nF+K6O5nEtnenBc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=e892RX+YS475MRUQzJxYl0RucalZhQYkk84j70414gWJFzrGyELh/OeNwhSaDRuJ5
-	 R85moGH2g3hPnv1HkFClJm+B2Zu/ps8P0uSGs++NLsAkHZ4ymu04fjslti2WuzRaT5
-	 kHi4pFNySPeaiznSfZ/xQXOfnViTqWsdER889XkDE2KUVh46X/6E9PHjXrwjA8GQof
-	 jTPOAwqczWgFQdaz3rQizO7vLvUKETezRmjJdwiBAYOFbrDtaUxc/36aW+RnsgFoiP
-	 FY9Xzr4de6FWEByoaOwPadZDda/EM/2+l8YhHXF+dHS0lkuRk4xGszMrtCIO0Wi+It
-	 SFy6A4hwbzwig==
-Message-ID: <87ea11b5-54f1-4c61-9707-9ce0d0b2d0fa@kernel.org>
-Date: Thu, 3 Dec 2026 11:36:05 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=douR8P7N
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=dRpatiGGNNmkhjWchWfh3JeBkOxnDJ1cW0gBqETTMMIYByPZkhAE1Jsb0fXaA/Ax4FHf+oNWpn1KbEqTDZeSQzDVUr/KAXklb1SvBkmsZZ/P2hNYmW1CBh4wFqynbzjOqlhxgV0Xt6I6B8McXFbi5A8VvG3SVvRGzbZfO+ihix6GctKoSrBvR5LPyvMViokP+k47LCJflpldIR1WP6q6cUup0O2cYhh+FpngTTdHzwjxjtrmx8W7H7FF7OmDtT8lF3M5M57B1BF/FlHTrgNfD83qMiKSvRtciVGm/fIlPKvcMPB+LRGGoT+UAZqQKvUJ/d2jydJZwebBPd1eDamgYQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=PpVeOI3kSuFZerNaiSxdqkGsuL8zceeK0q/AzbgrFoI=;
+ b=u8FoNvAL23KWZkBG1tWy9om5FNjDIpAxU4Ed/hN3dlPebzjPI++GW/4wIsvMYSf0BbKj0g8qPwlt5VEUSFDFhTA2fSz90rdWjJsHGMIeGXOdePHz05cYG7h88zbEgyuUiniWaf6aEqDz3AvjL6KB08BIt/cfi6JVnZwyKDm+b0dIHTxY13JzwYOBdHpOb1ckQxyW2S2a3a632nGNlA8d7CDf4tEK5P5VtFDN4OnZYqseE63OkAfpCKX4syJUnOqekRFhnmxzAu+lUAAeyut3BL/F1MWt+x/Fv4cVK5RzrP9N8svFnXMEVdufhr6omd7mq8spMew1iVEopnKvuOZ3gg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=PpVeOI3kSuFZerNaiSxdqkGsuL8zceeK0q/AzbgrFoI=;
+ b=douR8P7Nb+NnIc3d1C0s8/z87HABrcPkXcErsbyogTuJcMDqKq2NCkiN5vpladlp5DV6190yUZAAwckBAnOYxGsXzsBEaIPAKuw+uVIMab2D4GuShIQN10kHqqw9PkSGXz+mE7bI19jXNZw9usWOculfquGIfVgKMMMOneBH5mclKxhWNeMbBrQZ9M9ZpHI1AhjSV4kzUJfWCKq9nWqTHJX22JRv+QND0+x6RV9JWmtn7rN+fM8yBGHnhCvHgRw0qg80Y0qQxmiG1IMHxnYoNn3+40ClylzOBKznqcUiA2WU4v+CrYuXwD0zNkmyshzO4UyAgTYNtthdkt75UGYowg==
+Received: from PA1PR04MB12199.eurprd04.prod.outlook.com
+ (2603:10a6:102:560::10) by BR0PR04MB280690.eurprd04.prod.outlook.com
+ (2603:10a6:2c8:33::16) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
+ 2026 10:38:55 +0000
+Received: from PA1PR04MB12199.eurprd04.prod.outlook.com
+ ([fe80::9ced:186:b5d5:d062]) by PA1PR04MB12199.eurprd04.prod.outlook.com
+ ([fe80::9ced:186:b5d5:d062%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 10:38:54 +0000
+From: Xianzhong Li <xianzhong.li@nxp.com>
+To: Boris Brezillon <boris.brezillon@collabora.com>, Tvrtko Ursulin
+	<tursulin@ursulin.net>
+CC: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+	Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, Lukas
+ Zapolskas <lukas.zapolskas@arm.com>, Chris Diamand <chris.diamand@arm.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Sumit Semwal
+	<sumit.semwal@linaro.org>, =?utf-8?B?Q2hyaXN0aWFuIEvDtm5pZw==?=
+	<christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>,
+	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
+	"linaro-mm-sig@lists.linaro.org" <linaro-mm-sig@lists.linaro.org>
+Subject: RE: [PATCH v4 1/3] drm/sched: Eliminate NOP dependencies at insertion
+ time
+Thread-Topic: [PATCH v4 1/3] drm/sched: Eliminate NOP dependencies at
+ insertion time
+Thread-Index: AQHdglEWQIZ0OWxo3Uqn5trELrBRA7dJ9k8AgAEZLoCAAArUAIAABNpw
+Date: Thu, 3 Dec 2026 10:38:54 +0000
+Message-ID:
+ <PA1PR04MB12199827939B2E9933752769C924B2@PA1PR04MB12199.eurprd04.prod.outlook.com>
+References: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
+	<20261202-panhtor-dep-skip-v4-1-f84482d7a49c@collabora.com>
+	<287283e4-261b-4ebb-92a5-14d5d2a2b443@ursulin.net>
+	<20261203103833.0f99048a@fedora1.home> <20261203111718.76144d52@fedora1.home>
+In-Reply-To: <20261203111718.76144d52@fedora1.home>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+ MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_Enabled=True;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_SiteId=686ea1d3-bc2b-4c6f-a92c-d99c5c301635;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_SetDate=2026-12-03T10:34:40.0000000Z;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_Name=NXP
+ Confidential;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_ContentBits=3;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_Method=Standard
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: PA1PR04MB12199:EE_|BR0PR04MB280690:EE_
+x-ms-office365-filtering-correlation-id: a0d21151-3dac-4315-8d9e-08df5129a0fe
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|19092799006|7416014|376014|366016|1800799024|23010399003|11063799006|4143699003|18002099003|22082099003|10067099003|56012099006|261102123227099003|261026140227099003|261022075727099003|261028144727099003|261022105027099003|261102130727099003|261021121427099003|261026121527099003|38070700021;
+x-microsoft-antispam-message-info:
+ c4eyVlNxCcWFO4gIUiCNd5J70DT15MV91svDHthDLjJTNH6SESE7ybgj6JEJBRaBsY4X9pJgA1YBw874jVj35XarAf5vW3aTI/1hCXRtjHm0QAgkkx8EuE/wjW29lGnjhwbHaOdiFhmw/EfRTWunVVKcQKcaIuHhPujpBHDkmJFLyEYcNrzmNlCu3WSFHm/QOOhn67cL9R5gaC3Yo0o/FyMu7vH6DplLQBoM4iLfZpoNPJXqED3AlAWhgqLcMpo7jpGjv3VDqBmDCXXV3EyNBABpIxEHaHNAgY8TRMRKSeVJzEih40pe+8m+mkuvGrT9gQ0v6eAHCxXKj9AilYkuVCYxvyetHZMy4XviWZBj5XlAA1JQ1gdbLbDR/1wW41ddItFqrUd2IgskRAW9WZBnQWoRbKyyoPh7u5u6PcBgPIbjo5EkXclfM2kuqgp1G9TXQ0q/sP3BEiu8iMAsV7eRhN/30ZKgyfMKWWOEHUfF5uwLb1K8GFJsr5CVsUfZtDQBByzpIPqxN0ZIiQbqB0s6AlwiOtPRy0mUMqv7KgIrvTPIjFTq3ZStYshDzk9vFzEqa3dVBdrQK6EOl5mL7ht1hmwwiwgIoru5W+8A5jFnZktqRRwXohDQJv1CRS7XsExS+lUAJS2mkDhVD5CdiC/jBdMeWqr+ZMePIRijcHM2pKTg3NiaRBddvKPG5txrvZVelhFJT70N14TgOkdCPX1Fn0URwQ3TPXPGKFilpm0StxI=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PA1PR04MB12199.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(376014)(366016)(1800799024)(23010399003)(11063799006)(4143699003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261026140227099003)(261022075727099003)(261028144727099003)(261022105027099003)(261102130727099003)(261021121427099003)(261026121527099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?S1kvZVhyZElmQXNtRlZlQVBac01zMGlJNG8reldSajdDVFNoMkNhbkU5QTc3?=
+ =?utf-8?B?YkU1TFV0OTBRRG9FRTdVY3BnQk9NeWY4NDBDVHBsMUdCZEYrWCs4QmRENy80?=
+ =?utf-8?B?Njg5QzMyUVFvQVY4U2drYzFnRXh3OSttSGRHbkN6dWpPU0Jwem1pMWF3OVRN?=
+ =?utf-8?B?dFJLdDliRS96SXZEd0JJaUlmdXZGSTIvZTBDQlY3SlB1cWRYZnFtcElOclFL?=
+ =?utf-8?B?UVh2RVBaRDRHbHB1ZDlrZVlkVkV6Qm1SUXhBQk5yRjYzS0FDQVRqQmFIUTFO?=
+ =?utf-8?B?dk0xUTA3YndMdVhUaGJvQWlmSlloZW11YlVwOHVoZ0lSR3F5YzMzNE81S1JL?=
+ =?utf-8?B?akNNQlFlQUlPdmd2V0I2ZENIalIyTHh3V3V3eVBVckRheitXU3ZvYm1YdnVE?=
+ =?utf-8?B?VWIxbzI1amw4UGNtWVJBZUFIcjVFSGxwdmIxS3VGcU1jYXFsaUtJQ3dmb3dy?=
+ =?utf-8?B?ci9teUFsUk9KRWtDSW50V1R2OHJLK1JBNUhwalN0ZGxTNVRucVVsKy9ZRlN5?=
+ =?utf-8?B?b05oNGpVLzd0R2RpVHFjR0w2UTRZaCtwVzJpRXQ1bnRyTWFxR0Y4NkZGMk1U?=
+ =?utf-8?B?dW9rcUlwVlRwRVYxRWxMTzJkRDZTWnY5Zis2QWRXRmFsbjBwL04yUnVwL1dh?=
+ =?utf-8?B?TnozS0g5VExHTzNJUVgvWlFldUx3aE1lZWpYemYxdEwrUGQrSmZPRTlmYW55?=
+ =?utf-8?B?aUJqTkQwOUgyRjVsK3pDVnlWREJCbDYyTk5taHN1VkZTNVhEc0tHL2RPRTB0?=
+ =?utf-8?B?cldJMXFsczB1YmkwUHlITjl3cm5sMFV1NVpoSVpsai9ZYy9xandyTzlrYS8x?=
+ =?utf-8?B?N1U5K0pOQWQ1NXJ0ZVd3cHNSOEZaM0dPSGZxc0E5Uk9NdkFZRTJhZ3BFaEZM?=
+ =?utf-8?B?aGI1KzV1Y2ZSU2RyVGtvY25FdmNKQmRqMHNkT1dCNkJrMjZUd1FKaUZ4QVdF?=
+ =?utf-8?B?N0JxS1NnYmJPWkxtdC9DSXJKRFlvTE1UMjBpQjBFRHVOMkpiUUFXZVl2eTdX?=
+ =?utf-8?B?VXl0b2ljZjkzN1RNQjl6SHBzOGpseVYvYVp2eDhoZlBwRkV0S3NWZzlxNGRR?=
+ =?utf-8?B?OG02YjNWRHJBaW9JWDV0VGtIamx1ZldUVzFpU0JUajhQMzNCdGJ5RGhvRmlQ?=
+ =?utf-8?B?V3JtSy9yb1JyOFZwUVdGNDFORjBUMU9GQy9aS3pQOENValBzcmlNMDA3Nk5l?=
+ =?utf-8?B?SFZzM1hHcytVV2pzU2pOOWJybjBjTGxLWUpwdzg2aFJpZi9WellKeUhLSDRo?=
+ =?utf-8?B?NFYrVUk3ODUwTldCbjh1YWljY1pNVFQxdGM3N3VhV0xBdno2UnM5WnNXRkJz?=
+ =?utf-8?B?SldWT1Z6QVNrTmRwdjVpY29zVTVNeWhycVdxb0d6cnBFdzFOM2MrMDhrN2x1?=
+ =?utf-8?B?bzNqeU8xSVdSNkJMWFhYanZEamthTkdaaTQ1dEpwU0VoWUVtclV4L29tdHJ0?=
+ =?utf-8?B?QWFSZ0UzVWovQUFsakJ2WGR2RWtoa0tPcGZjdkptWVJNY0tQV1BrL2NDTlVC?=
+ =?utf-8?B?ZjdiYkFVK01oSENoRVZrMU5OTlI0R2pVVmZmSTgwVXc1ZFg4Yk4xVUxWcWpC?=
+ =?utf-8?B?Uk5aOWttTCtiNHV3cExOY3R4L0tiRXJaVGFNSE00WWNHR0d6S2V5YlNyRGl2?=
+ =?utf-8?B?Mlc4THRydGF1bCt6T3NaSnBKK29KOHpkYWVQRTNONUU0RnBxaG42cEJPMVBX?=
+ =?utf-8?B?RWt3MnB6bDJJWFl6MDlKUUZMcDFYajhrWUlIRktCR2E3dmcrMFRzNWtEV0tr?=
+ =?utf-8?B?TXBwcDBjQ2tXdHd5OS9Cb2tNTSttSmhsMXZyYlBaRzAwMHVvZy95ZnkvMkJz?=
+ =?utf-8?B?WFFRNURRMEh3S21lc1F1bSs2LzIvTHl1TTA2MjR1NmNJWFBBbjMycUtBRXAz?=
+ =?utf-8?B?R1pnU1dxYWNFaHIrQ0M4Qkg2RlN6N2NuVjIzZjZxVTEzSWM3Zk04NC9HSmh6?=
+ =?utf-8?B?alBGb1RHYXNYSVdNWE44SkFCL2VlMHN3OXBNS2pPL1JXbHR2ZFYyWEwxNVZR?=
+ =?utf-8?B?SjFoMkZ4QmhCUEhvNGo2WGpCb09VY1llL3ZIU0ZpWDJORTR3RjZOYUhGN29y?=
+ =?utf-8?B?aDZSVnAzNnlEcjlsZkNlcFE3VU5YRUUrRjdib0VRZXR0OXNSTDhTMVprUjVo?=
+ =?utf-8?B?bXhUVTU3Q0oyamRPZER1K0t5bkJwck91Z3lXaUphT0xNWlR6VW1NOU1tTTdi?=
+ =?utf-8?B?SGQrcHpKazdzd0lxM285WXozMVhOMmg5YTZaQy9TUjZUVEZWY0RhTjdyNlJh?=
+ =?utf-8?B?d2dVRGEzUEg0SFlFdVI4SFBGcHl2NzJhcERQRlU5Qm5EcCtodjl3TFdzcE9U?=
+ =?utf-8?Q?wSKHSGmyFjDh3aqXAf?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -51,238 +170,102 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC v2 00/16] media: Fault-Tolerant V4L2
-To: Mattijs Korpershoek <mkorpershoek@kernel.org>,
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Kieran Bingham <kieran.bingham@ideasonboard.com>,
- Sakari Ailus <sakari.ailus@linux.intel.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Andy Walls <awalls@md.metrocast.net>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: Nicolas Dufresne <nicolas.dufres@collabora.com>,
- Hans de Goede <hansg@kernel.org>,
- Michael Riesch <michael.riesch@collabora.com>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>,
- Maxime Ripard <mripard@kernel.org>, linux-media@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org,
- Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
-References: <20261118-v4l2-sensor-detect-v2-0-1bb1a445b556@kernel.org>
-From: Hans Verkuil <hverkuil+cisco@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261118-v4l2-sensor-detect-v2-0-1bb1a445b556@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PA1PR04MB12199.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a0d21151-3dac-4315-8d9e-08df5129a0fe
+X-MS-Exchange-CrossTenant-originalarrivaltime: 03 Dec 2026 10:38:54.5964
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: Lqm20kaasyF58zwvCLIAuzSaz77wTK1FNnAaAE+YzyT1KdA9cREZC/Vq69fg3SP+J9/14VK9ShKeNVEPu5egRQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BR0PR04MB280690
 
-Hi Mattijs,
-
-On 18/11/2026 13:43, Mattijs Korpershoek wrote:
-> On media-centric camera pipelines, every entity is known at boot time
-> and described statically (for example via device-tree).
-> 
-> The V4L2 framework assumes that every entity of the camera
-> pipeline is always present. This is a reasonable assumption for
-> integrated cameras in laptops or phones. However, in automotive systems,
-> cameras (e.g. rear-view or surround-view) can be damaged or disconnected.
-> When the framework assumes all sensors are present, a single missing
-> camera can prevent the entire pipeline from operating.
-> 
-> This is a known problem and has been discussed at various conferences:
-> * https://www.linuxtv.org/downloads/presentations/media_summit_2026/Michael%20-%20The%20Butterfly%20Effect.pdf
-> * https://www.linuxtv.org/news.php?entry=2022-11-14-0.hverkuil
-> * https://lore.kernel.org/linux-media/20261021224119.GA383235@killaraus.ideasonboard.com/T/#u
-> 
-> For example, in the following pipeline:
-> """
->   imx219  9-0010 -> ds90ub953 7-0044 -> ds90ub960 pad0 -+
->                                                         |-- pad4 -> cdns_csi2rx -> ticsi2rx
->   imx219 10-0010 -> ds90ub953 7-0045 -> ds90ub960 pad1 -+
-> """
-> 
-> If imx219 9-0010 fails to probe, media-ctl -p will show:
-> """
->                     ds90ub953 7-0044 -> ds90ub960 pad0 -+
->                                                         |-- pad4 -> cdns_csi2rx -> ticsi2rx
->   imx219 10-0010 -> ds90ub953 7-0045 -> ds90ub960 pad1 -+
-> """
-> 
-> Now, if ds90ub953 7-0044 fails to probe(), media-ctl -p will only show the
-> following topology:
-> """
->                                                                     cdns_csi2rx -> ticsi2rx
-> """
-> 
-> To solve this, we chose to go for a simple solution inspired by
-> DRM connectors.
-> 
-> We created an ioctl for media entitities to report their current
-> connection status.
-> This allows applications to discover an entity state when discovering
-> the graph (using media-ctl -p, for example)
-> The entity status is then cached. When applications start streaming,
-> the status is polled on a regular basis and reported as a media event
-> every time it changes.
-> This mandates that the driver can probe even when the device is
-> not connected.
-> 
-> This has the benefits of being fairly simple to implement, understand
-> and support in drivers.
-> 
-> This new behaviour is opt-in. It is enabled via a module parameter
-> for the Media Controler: mc.fault_tolerant.
-> 
-> Patch 1-9 Add event support at media device level
-> Patch 10-14 Add entity status and ioctls to interact with it
-> Patch 15-16 implement this pattern switch for the imx219 driver.
-> 
-> With this, we can hot-plug the sensor and get notified via the media
-> device of the status:
-> 
-> [root@fedora]# ./media-event-monitor
-> Subscribed to ENTITY_REGISTRATION and ENTITY_STATUS_CHANGE on /dev/media0
-> Waiting for events (Ctrl-C to quit)...
-> event: type=2 (ENTITY_STATUS_CHANGE) id=0 seq=0 ts=403045107120 pending=0
->   entity_id=40 status=DISCONNECTED
-> event: type=2 (ENTITY_STATUS_CHANGE) id=0 seq=1 ts=415292362587 pending=0
->   entity_id=40 status=CONNECTED
-> 
-> The code for this demo is available at:
-> https://gitlab.com/-/snippets/6077614
-> 
-> The media device event code is mostly Sakari's work which can be found at:
-> https://git.linuxtv.org/sailus/media_tree.git/log/?h=partial-reg
-> 
-> Current known limitations:
-> * Only leaf entities (typically sensor nodes) are covered. We should
->   also address entities that are in the middle of the media graph
-> 
-> This has been tested on a SK-AM69 board on top of the following series:
-> * https://lore.kernel.org/all/20260824121451.3348583-1-sakari.ailus@linux.intel.com/
-> * https://lore.kernel.org/all/20261104-j721e-csi2rx-crash-sd-enable-streams-v1-1-b77ee38c8dcf@kernel.org/
-
-Sorry for the late reply, I was ill for a bit, then very busy.
-
-So what I really want to see is an RFC post explaining the outlines of how this
-feature is designed.
-
-So not a patch series, that comes next. Just a high-level design document. And not
-just explaining the design, but also the reasons for making the choices that went
-into that design. I.e.: 'I decided to choose this method, because...'.
-
-The cover letter goes some way into that direction, but it is lacking the reasoning
-behind the choices. It also seems geared towards failing sensors. But what if a CSI
-bridge fails? A camera flash chip? A lens driver?
-
-A practical real-life example is also with FPGA devices where part of the video pipeline
-is implemented inside the FPGA. What happens if the FPGA is unloaded, for example to
-save power when the device goes into standby? Can this uAPI be used to signal that it is
-gone, and when the FPGA is reloaded later, that it is back?
-
-In other words, think big. And it is fine if we decide not to support certain use-cases,
-either 'at all' or 'not yet'. But what I want to see is that someone thought about it.
-
-I have loads of questions: what about critical devices that must be present for the
-device to work? Who decides what is critical and what failures can be tolerated? If a
-device does not come up, how long do you wait before deciding it is broken? Can that
-be implemented in the media core or is that userspace that decides?
-
-What happens when a device breaks after bring up: who decides when it is broken? And
-what can be tolerated and what failure is critical?
-
-And of course how to enable this mechanism. You chose a module parameter for the
-mc module, but that will enable it for all drivers that use the mc. I don't think
-that's right. It should be specific to the top-level bridge driver. A module parameter
-for that driver makes sense, and it can pass that on to the media device when it is
-created.
-
-I wonder if it has to be even more granular, i.e. select it for a specific instance
-of a bridge driver device. That might be overkill.
-
-Regards,
-
-	Hans
-
-> 
-> Thanks,
-> Mattijs
-> 
-> ---
-> Changes in v2:
-> - Notifications are now done at media device level (Laurent, Nicolas)
-> - Connection status is tracked at entity level (Laurent)
-> - imx219: Fail the probe if CHIP_ID does not match (Dave)
-> - Dropped patch 'media: imx219: Move LP-11 state switch to power_on()'
->   as we did not get any feedback from cadence on this
-> - Replaced VIDIOC_SUBDEV_G_CONNECTION_STATUS with a media controller
->   ioctl instead: MEDIA_IOC_G_ENTITY_STATUS
-> - Do status polling in generic framework (Dave)
-> - Increase polling interval to 10s (Dave)
-> - Polling/Fault tolerance is only enabled when mc.faul_tolerance=1
->   module param is set (Dave, Hans V, Sakari)
-> - Reworked .detect() polling to be only done when streaming is on. This
->   should address the privacy led blinking concerns (Dave, Hans D)
-> - Link to v1: https://lore.kernel.org/r/20261001-v4l2-sensor-detect-v1-0-a45993be17b8@kernel.org
-> 
-> ---
-> Laurent Pinchart (1):
->       media: mc: Add per-file-handle data support
-> 
-> Mattijs Korpershoek (7):
->       media: media.h: Add entity connection status
->       media: mc: Add .detect() to media_entity_operations
->       media: mc: Add MEDIA_IOC_G_ENTITY_STATUS ioctl
->       media: mc: Add MEDIA_EVENT_ENTITY_STATUS_CHANGE event
->       media: mc: Add detect polling helpers for drivers
->       media: imx219: Allow driver probe with missing sensor
->       media: imx219: Implement .detect() sensor operation
-> 
-> Sakari Ailus (8):
->       media: mc: Add struct media_device_fh pointer to media device IOCTL op
->       v4l: event: Separate event related information from struct v4l2_fh
->       v4l: event: Rework data structures for separating events and V4L2
->       v4l: event: Split the event framework into generic and V4L2 bits
->       media: mc: Maintain a list of open file handles in a media device
->       media: mc: Add MEDIA_IOC_DQEVENT
->       media: mc: Add MEDIA_EVENT_ENTITY_REGISTRATION
->       Documentation: media: Add Media controller event documentation
-> 
->  .../userspace-api/media/mediactl/media-funcs.rst   |   3 +
->  .../media/mediactl/media-ioc-dqevent.rst           | 130 +++++++++
->  .../media/mediactl/media-ioc-g-entity-status.rst   |  92 ++++++
->  .../media/mediactl/media-ioc-subscribe-event.rst   | 112 +++++++
->  drivers/media/Kconfig                              |   3 +
->  drivers/media/i2c/imx219.c                         | 117 +++++---
->  drivers/media/mc/Kconfig                           |   3 +
->  drivers/media/mc/Makefile                          |   3 +-
->  drivers/media/mc/mc-device.c                       | 236 ++++++++++++++-
->  drivers/media/mc/mc-devnode.c                      |  19 +-
->  drivers/media/mc/mc-entity.c                       |  59 ++++
->  drivers/media/mc/mc-evbase.c                       | 260 +++++++++++++++++
->  drivers/media/mc/mc-event.c                        | 244 ++++++++++++++++
->  drivers/media/pci/ivtv/ivtv-fileops.c              |   2 +-
->  drivers/media/usb/uvc/uvc_ctrl.c                   |  36 ++-
->  drivers/media/v4l2-core/v4l2-ctrls-api.c           |  16 +-
->  drivers/media/v4l2-core/v4l2-ctrls-core.c          |  20 +-
->  drivers/media/v4l2-core/v4l2-event.c               | 324 +++++++++------------
->  drivers/media/v4l2-core/v4l2-fh.c                  |  12 +-
->  include/media/media-device.h                       |  24 ++
->  include/media/media-devnode.h                      |  18 +-
->  include/media/media-entity.h                       |  77 +++++
->  include/media/media-evbase.h                       | 200 +++++++++++++
->  include/media/media-event.h                        | 181 ++++++++++++
->  include/media/media-fh.h                           |  37 +++
->  include/media/v4l2-event.h                         | 106 ++++---
->  include/media/v4l2-fh.h                            |  32 +-
->  include/uapi/linux/media.h                         |  51 +++-
->  28 files changed, 2079 insertions(+), 338 deletions(-)
-> ---
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-> change-id: 20260923-v4l2-sensor-detect-32a0b2936cc1
-> 
-> Best regards,
-> --  
-> Mattijs Korpershoek <mkorpershoek@kernel.org>
-> 
-> 
-
+SGkgQm9yaXMsDQoNCkkgZmluaXNoZWQgcGF0Y2ggdjQgcGF0Y2ggdmVyaWZpY2F0aW9uIHdpdGgg
+Z2xtYXJrMiBvbiBOWFAgaS5NWDk1MihHUFU6IE1hbGktRzMxMC1WMkAxR0h6LCBDUFU6IDR4QTU1
+QDEuN0dIeiksDQpUaGVyZSBpcyA3LjMzJSBpbXByb3ZlbWVudCB3aXRoIHBhdGNoIHY0LCBhIGxp
+dHRsZSBiZXR0ZXIgdGhhbiBwYXRjaCB2MSBhbmQgdjIsIHNlZSBwZXItc2NlbmUgaW1wcm92ZW1l
+bnQgYXMgYmVsb3cNCg0KVE9UQUw6IFsxNTkxLDE1OTYsMTU5My41MF0gLT4gWzE3MDgsMTcxMiwx
+NzEwLjI1XSwgKzcuMzMlDQpbYnVpbGRdIHVzZS12Ym89ZmFsc2U6IFsxNTEyLDE1NDQsMTUyOC4w
+MF0gLT4gWzE0OTcsMTUyMywxNTEwLjAwXSwgLTEuMTglDQpbYnVpbGRdIHVzZS12Ym89dHJ1ZTog
+WzI3OTcsMjgxOCwyODA3LjUwXSAtPiBbMjg3NywyOTQ1LDI5MDkuMjVdLCArMy42MiUNClt0ZXh0
+dXJlXSBuZWFyZXN0OiBbMjgxMywyODM1LDI4MjQuMDBdIC0+IFsyOTA3LDI5NjYsMjk0MS43NV0s
+ICs0LjE3JQ0KW3RleHR1cmVdIGxpbmVhcjogWzI3OTQsMjc5OCwyNzk2LjAwXSAtPiBbMjkwNSwy
+OTcyLDI5NDcuMDBdLCArNS40MCUNClt0ZXh0dXJlXSBtaXBtYXA6IFsyODQ4LDI4NjAsMjg1NC4w
+MF0gLT4gWzI5MzEsMzAzMiwyOTc3LjUwXSwgKzQuMzMlDQpbc2hhZGluZ10gZ291cmF1ZDogWzIx
+MzEsMjEzOCwyMTM0LjUwXSAtPiBbMjQxNiwyNDMxLDI0MjMuMDBdLCArMTMuNTIlDQpbc2hhZGlu
+Z10gYmxpbm4tcGhvbmctaW5mOiBbMTkzOSwxOTQxLDE5NDAuMDBdIC0+IFsyMjA5LDIyMTEsMjIx
+MC4wMF0sICsxMy45MiUNCltzaGFkaW5nXSBwaG9uZzogWzE0OTcsMTUwMiwxNDk5LjUwXSAtPiBb
+MTY3MSwxNjc2LDE2NzQuMDBdLCArMTEuNjQlDQpbc2hhZGluZ10gY2VsOiBbMTM1NSwxMzU4LDEz
+NTYuNTBdIC0+IFsxNDk2LDE1MDEsMTQ5OS41MF0sICsxMC41NCUNCltidW1wXSBoaWdoLXBvbHk6
+IFs4NzMsODc0LDg3My41MF0gLT4gWzkzNiw5MzgsOTM3LjI1XSwgKzcuMzAlDQpbYnVtcF0gbm9y
+bWFsczogWzI5MTQsMjk1MCwyOTMyLjAwXSAtPiBbMzAyMSwzMDg0LDMwNTcuMjVdLCArNC4yNyUN
+CltidW1wXSBoZWlnaHQ6IFsyNzczLDI4NDMsMjgwOC4wMF0gLT4gWzI4ODAsMjkwNiwyODkzLjI1
+XSwgKzMuMDQlDQpbZWZmZWN0MmRdIDN4MzogWzExMTUsMTExNiwxMTE1LjUwXSAtPiBbMTIxNCwx
+MjIwLDEyMTcuNzVdLCArOS4xNyUNCltlZmZlY3QyZF0gNXg1OiBbNDE4LDQxOSw0MTguNTBdIC0+
+IFs0MzMsNDM0LDQzMy43NV0sICszLjY0JQ0KW3B1bHNhcl06IFsyMzkyLDI0MjUsMjQwOC41MF0g
+LT4gWzI1MDcsMjU0MCwyNTIxLjAwXSwgKzQuNjclDQpbZGVza3RvcF0gYmx1cjogWzMyNiwzMjYs
+MzI2LjAwXSAtPiBbNDIzLDQyNSw0MjQuMDBdLCArMzAuMDYlDQpbZGVza3RvcF0gc2hhZG93OiBb
+MTA2NywxMDczLDEwNzAuMDBdIC0+IFsxMTg5LDEyMTksMTIwMy4wMF0sICsxMi40MyUNCltidWZm
+ZXJdIG1hcCAobm9uLWludGVybGVhdmUpOiBbMjA0LDIwOCwyMDYuMDBdIC0+IFsyMDUsMjA3LDIw
+Ni4wMF0sICswLjAwJQ0KW2J1ZmZlcl0gc3ViZGF0YSAobm9uLWludGVybGVhdmUpOiBbMjAyLDIw
+NiwyMDQuMDBdIC0+IFsyMDcsMjA4LDIwNy4yNV0sICsxLjU5JQ0KW2J1ZmZlcl0gbWFwIChpbnRl
+cmxlYXZlKTogWzMyNCwzMzAsMzI3LjAwXSAtPiBbMzIxLDMyMywzMjIuNTBdLCAtMS4zOCUNCltp
+ZGVhc106IFs1NzcsNTgwLDU3OC41MF0gLT4gWzU1OSw1NjMsNTYwLjc1XSwgLTMuMDclDQpbamVs
+bHlmaXNoXTogWzc2MCw3NjAsNzYwLjAwXSAtPiBbODAwLDgwNyw4MDQuNTBdLCArNS44NiUNClt0
+ZXJyYWluXTogWzU2LDU3LDU2LjUwXSAtPiBbNTgsNjEsNjAuMjVdLCArNi42NCUNCltzaGFkb3dd
+OiBbMTE2OSwxMTc1LDExNzIuMDBdIC0+IFsxMzg3LDEzOTUsMTM5MS43NV0sICsxOC43NSUNClty
+ZWZyYWN0XTogWzE2MywxNjMsMTYzLjAwXSAtPiBbMTc0LDE3NywxNzYuMDBdLCArNy45OCUNCltj
+b25kaXRpb25hbHNdIDAvMDogWzI2NzgsMjcwMiwyNjkwLjAwXSAtPiBbMjc4OCwyODYzLDI4Mjku
+NzVdLCArNS4yMCUNCltjb25kaXRpb25hbHNdIDUvMDogWzE5MzQsMTkzNCwxOTM0LjAwXSAtPiBb
+MjE5NCwyMjAxLDIxOTcuMjVdLCArMTMuNjElDQpbY29uZGl0aW9uYWxzXSAwLzU6IFsyNjc5LDI3
+MDUsMjY5Mi4wMF0gLT4gWzI3OTksMjg0MiwyODE5Ljc1XSwgKzQuNzUlDQpbZnVuY3Rpb25dIGxv
+dzogWzIzODQsMjM4NywyMzg1LjUwXSAtPiBbMjU2NSwyNTk2LDI1NzguNzVdLCArOC4xMCUNCltm
+dW5jdGlvbl0gbWVkaXVtOiBbMTUwMSwxNTAyLDE1MDEuNTBdIC0+IFsxNjY5LDE2NzcsMTY3NC4y
+NV0sICsxMS41MSUNCltsb29wXSBmcmFnbWVudC1sb29wPWZhbHNlOiBbMjM1MSwyMzU1LDIzNTMu
+MDBdIC0+IFsyNTU4LDI1NzMsMjU2NS43NV0sICs5LjA0JQ0KW2xvb3BdIGZyYWdtZW50LXVuaWZv
+cm09ZmFsc2U6IFsyMzU0LDIzNTksMjM1Ni41MF0gLT4gWzI1NTMsMjU3NiwyNTYyLjAwXSwgKzgu
+NzIlDQpbbG9vcF0gZnJhZ21lbnQtdW5pZm9ybT10cnVlOiBbMTU2MiwxNTYyLDE1NjIuMDBdIC0+
+IFsxNzQ2LDE3NTIsMTc0OS41MF0sICsxMi4wMCUNCg0KQmVzdCBSZWdhcmRzLA0KWGlhbnpob25n
+DQoNCk5YUCBDb25maWRlbnRpYWwNCi0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQpGcm9tOiBC
+b3JpcyBCcmV6aWxsb24gPGJvcmlzLmJyZXppbGxvbkBjb2xsYWJvcmEuY29tPg0KU2VudDogVGh1
+cnNkYXksIERlY2VtYmVyIDMsIDIwMjYgNjoxNyBQTQ0KVG86IFR2cnRrbyBVcnN1bGluIDx0dXJz
+dWxpbkB1cnN1bGluLm5ldD4NCkNjOiBTdGV2ZW4gUHJpY2UgPHN0ZXZlbi5wcmljZUBhcm0uY29t
+PjsgTGl2aXUgRHVkYXUgPGxpdml1LmR1ZGF1QGFybS5jb20+OyBBa2FzaCBHb2VsIDxha2FzaC5n
+b2VsQGFybS5jb20+OyBLYXJ1bmlrYSBDaG9vIDxrYXJ1bmlrYS5jaG9vQGFybS5jb20+OyBMdWth
+cyBaYXBvbHNrYXMgPGx1a2FzLnphcG9sc2thc0Bhcm0uY29tPjsgQ2hyaXMgRGlhbWFuZCA8Y2hy
+aXMuZGlhbWFuZEBhcm0uY29tPjsgTWFhcnRlbiBMYW5raG9yc3QgPG1hYXJ0ZW4ubGFua2hvcnN0
+QGxpbnV4LmludGVsLmNvbT47IE1heGltZSBSaXBhcmQgPG1yaXBhcmRAa2VybmVsLm9yZz47IFRo
+b21hcyBaaW1tZXJtYW5uIDx0emltbWVybWFubkBzdXNlLmRlPjsgRGF2aWQgQWlybGllIDxhaXJs
+aWVkQGdtYWlsLmNvbT47IFNpbW9uYSBWZXR0ZXIgPHNpbW9uYUBmZndsbC5jaD47IFN1bWl0IFNl
+bXdhbCA8c3VtaXQuc2Vtd2FsQGxpbmFyby5vcmc+OyBDaHJpc3RpYW4gS8O2bmlnIDxjaHJpc3Rp
+YW4ua29lbmlnQGFtZC5jb20+OyBQaGlsaXBwIFN0YW5uZXIgPHBoYXN0YUBrZXJuZWwub3JnPjsg
+ZHJpLWRldmVsQGxpc3RzLmZyZWVkZXNrdG9wLm9yZzsgbGludXgta2VybmVsQHZnZXIua2VybmVs
+Lm9yZzsgbGludXgtbWVkaWFAdmdlci5rZXJuZWwub3JnOyBsaW5hcm8tbW0tc2lnQGxpc3RzLmxp
+bmFyby5vcmc7IFhpYW56aG9uZyBMaSA8eGlhbnpob25nLmxpQG54cC5jb20+DQpTdWJqZWN0OiBS
+ZTogW1BBVENIIHY0IDEvM10gZHJtL3NjaGVkOiBFbGltaW5hdGUgTk9QIGRlcGVuZGVuY2llcyBh
+dCBpbnNlcnRpb24gdGltZQ0KDQpPbiBUaHUsIDMgRGVjIDIwMjYgMTA6Mzg6MzMgKzAxMDANCkJv
+cmlzIEJyZXppbGxvbiA8Ym9yaXMuYnJlemlsbG9uQGNvbGxhYm9yYS5jb20+IHdyb3RlOg0KDQo+
+ID4gSSBndWVzcyBJIG5lZWQgdG8gY29tZSB1cCB3aXRoIGEgZGlmZmVyZW50IGJlbmNobWFyayBh
+bmQgbG9vayBhdA0KPiA+IGRpZmZlcmVudCBtZXRyaWNzLiBMaWtlIChzb2Z0KWlycS9zLCBwb3dl
+ciwgbm90IHN1cmUuDQo+DQo+IFdlbGwsIHRoZSB0aGluZyBpcywgaXQgcHJvYmFibHkgdmFyaWVz
+IGJldHdlZW4gZHJpdmVycyBhbmQgZGVwZW5kcyBvbg0KPiBkaWZmZXJlbnQgZmFjdG9yczoNCj4N
+Cj4gMS4gaG93IEhXIC0+IENQVSBzaWduYWxpbmcgd29ya3MsIGFuZCBob3cgbG9uZyBpdCB0YWtl
+cyB0byBwcm9jZXNzDQo+ICAgIHRoZSBJUlEsIHNjaGVkdWxlIHRoZSB3b3JrIGFuZCBwdXNoIGEg
+am9iIHRvIHRoZSBGVyByaW5nIGJ1ZmZlciAyLg0KPiBob3cgZGVlcCB0aGUgcmluZyBidWZmZXIg
+aXMgMy4gaG93IGxpa2VseSB3ZSBhcmUgdG8gaGF2ZSBxdWV1ZVggLT4NCj4gcXVldWVYIGRlcHMg
+d2l0aCBubyBvdGhlciBkZXBzDQo+ICAgICh5b3Ugc2VlbSB0byBwcm92ZSB0aGF0IHRoaXMgYWxt
+b3N0IG5ldmVyIGhhcHBlbnMgb24gdGhlIGFtZGdwdQ0KPiAgICBzdGFjaywgYnV0IEknbSBzdXJl
+IHRoYXQncyB0cnVlIG9uIHBhbmZyb3N0L3BhbnRob3IpLCBvciBldmVuIGhvdw0KPiAgICBleHRl
+cm5hbC9pbnRlcm5hbCBkZXBzIGFyZSBvcmRlcmVkIGluIHRoZSBjaGFpbi9hcnJheSA0LiB3aGF0
+IHRoZQ0KPiBVTUQgZG9lcyAoaW50ZXJuYWwgdGltZWxpbmVfc3luY29iaiwgZXhwb3J0L2ltcG9y
+dCBTWU5DX0ZEDQo+ICAgIGRhbmNlcywgLi4uKQ0KDQpGb3Jnb3QNCg0KICA1LiBIb3cgYmVlZnkg
+eW91ciBDUFUgaXMgPT4gSSd2ZSB0ZXN0ZWQgb24gYW4gcmszNTg4LCB3aGljaCBJIGd1ZXNzDQog
+ICAgIGlzIG1vcmUgcG93ZXJmdWwgKG1vcmUgY29yZXMsIGhpZ2hlciBmcmVxKSB0aGFuIHRoZSBO
+WFAgcGxhdGZvcm0NCiAgICAgWGlhbnpob25nIGlzIHRlc3Rpbmcgb24sIGFuZCBJIGRvbid0IHNl
+ZSBzdWNoIGEgaHVnZSBkaWZmZXJlbmNlDQogICAgIGJldHdlZW4gd3JhcHBlZCBhbmQgdW53cmFw
+cGVkICh+MS41JSBpbXByb3ZlbWVudCwgd2hpY2ggaXMgY2xvc2UgdG8NCiAgICAgdGhlIG5vaXNl
+IHdlIHVzdWFsbHkgZ2V0IGJldHdlZW4gZ2xtYXJrIHJ1bnMpLiBUaGUgdGVzdHMgd2VyZSBkb25l
+DQogICAgIHdpdGggYm90aCBkZXZmcmVxIGFuZCBjcHVmcmVxIGdvdmVybm9yIHNldCB0byBwZXJm
+b3JtYW5jZSwgYW5kIFJQTQ0KICAgICBkaXNhYmxlZC4NCg==
