@@ -1,110 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293370;
-	b=ylUPKhbAa0tLvsHgiEWNCA2LxQR1j2xyHet7JloK1QFBbFRIhKXUbgNoz+fFhPebBSqT
-	 MKYCe1ldR1Uez59zlKC+SjznbK73iedhpFQp9bSpWQbwCGMwkwaEewyS//SIkMBEdZ33b
-	 MPhd7XAL5SaVT9NVgehkljVMjHxMqGd99QVWBZiubd0hTWx9M4PRymaIW9bfFlr4VXDKJ
-	 gECowjRs2oC+6onphuMafU+yLRY2LZtzajDiiVy6eRC3fc2RvdB3DxpmhrJ2V74VkorVc
-	 PHLAFRplhkDC8JU7WyFxz/v+4+xAQJOwVjeRrU3PJhpO56yysFXG7EVzNn24GZMoI6A==
+	t=1796293575;
+	b=Bo1A38pnzIpQDPSvta39OPUfEpvOOgSbPs2iN2abfbde6RfyQJ1s9wAxKr1T5/Y0wUVf
+	 Izz5tfU8RFBp3WtXfh62pgnDPYzX8FXVxGR1DSfRCw/alsDi/b3m1eOF6y4qauyAjh+FV
+	 13utz77o/wz/8JkpSV9lAaVqcJgz+i+3fcu845XnpRcqAWzfwnfyl5YvXgZK4RItajP+w
+	 PHmIt8b/YA1DGWpUa1O/5GCpIqhZL9VmytuQUzFUOkKKn+ohyAtjf4QpkFffXHDIAk452
+	 IqxB/53O9p7+I9o73mxM5oO3oKG9EjqlMN3pdPcLIk3LTP4HTWwkSEFA/kQmMZEecIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293370;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=trh2IdzSfHB+zF+JvXFQZ1FhQlW4/eXhHvNktH2x9iY=;
-	b=e2XwTS1lgJ3PfBKlqOfI8LwgR+vYseRnEl00k50o29kWQ7I+X0unBSmE3xwkLjPmwYG+
-	 td3IVFJSCLMGhxrBdw4sJIJd6qf7urHmoy7PhhufhUFakfr8DYECxnFWKRmyB5nvRrGka
-	 H2YNe+0FeJ+rVEGZGL5d6lrd5sgs76uX30BRn6Chx8kyiRUcIhu4bPoOSq7StbVrAQz1J
-	 EtAITO+YS5lcGHNCPZsHoEzDuXL5VbPI8nVGbrg0PhLe7xjuvwCU3eUhRgbn6wzi24chA
-	 pNTj1P2a41FNEkiHM2uQgkV1DUFFZgwJ3Mgwp11+T7z/Fto62Y/kzTeg4t1Mg+OTkmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293575;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
+	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
+	 X-MBO-RS-META;
+	bh=M/4O09+KSgRA1yWqpMfrwKvVP1wT7+t+Pd9+LFXJgH0=;
+	b=AnnlLdH8oEmloPYfBbXjAv/RQ+WCb5n9553eMWJ0QbZZvd1rs22Zo+DoBn3q0mAiUlky
+	 Q9Qv+bVJv5UPXcoKJap4IZ+CbQlD0/CC2VpgJesjEKwxvN8HQ3Fr+sAcm1cnm/ndSisJ7
+	 NMVia4uqUqZgNTZfNOzCklFnXoSfOA91jLMPFAGAKHBxJ2KQPs+vWBnzsf9RyCpxqBwxG
+	 YtZ+/zqu+M0Y3/WajSabvo/6LVvcbjMFwvzguC/8pyIolcfQQDN+QAWMUW89LPoPwAxAS
+	 xaHzByllGRRRIBuvRBK16TdZzxaxylzdn6sihjiduTIRYkGIZrYFc6DApn84BYi30UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="pW+Xe/Q4";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Gp0WcQi+;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=f9cldh1M;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D51E4606A333
-	for <linux-media@vger.kernel.org>; Thu,  3 Dec 2026 10:22:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D51E4606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0035606A322;
+	Thu,  3 Dec 2026 10:26:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0035606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pW+Xe/Q4;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Gp0WcQi+
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AGa2i3324025
-	for <linux-media@vger.kernel.org>; Thu, 3 Dec 2026 10:22:49 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	trh2IdzSfHB+zF+JvXFQZ1FhQlW4/eXhHvNktH2x9iY=; b=pW+Xe/Q4AegLbFDx
-	tpMw4e3F5UACV/FsQsez6+/fUMHgxhJBFMX3t85LnDm2IKMDFY/mTfo1jaDgmqqW
-	agJw4DcN6UMUkbim2fAL0ZrdQwiL29628hWewkd0pXldBvdNv9wpFx6OUnORxB6/
-	AkQlOtDdP09HhobGEG01055KLxA4Fq/h2SR+gXr1EgQk1Y3BwYe/86WBU1usTcRg
-	52Nzd0QF8ep1fz6l6tM1+CafHjJbnrWu1BQ58NEtpVKtYplu31iXweli9nAiBIAK
-	PJwfLZ2FBvTKUrSC3P7Yki9w3jJthI0PbdsPOUuC6W1Vkq42MheRbLpm3UFYDlzM
-	tWnAsg==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb1y79b4d-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Thu, 03 Dec 2026 10:22:48 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2efa9aea3c0so193102195ad.1
-        for <linux-media@vger.kernel.org>; Thu, 03 Dec 2026 02:22:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796293368; x=1796898168; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=trh2IdzSfHB+zF+JvXFQZ1FhQlW4/eXhHvNktH2x9iY=;
-        b=Gp0WcQi+s+ZnBnEf4MT8n6BRrBM7lij0X4JXdm2k4OH7zpDElnWYS08EHsyXtBx2Pa
-         97345xDBIxDf9C5uGsSJ9P0coPayU8aLsd42teHk30x92bMB1Z7hSTuJ7lCrcU3v2qkv
-         v5EtIvSHsglWt6+B2dZLBPOGf2m4i1JypgxVMlsUwr9XR6PiPuB4e/XPMsZXE8jtjstk
-         zuKVcVDRkcye14lHJPZUfDiwoxwp2h8etB7MI6W7FwYWszv6e+mVyOB7URp5W2Dsyafb
-         mmHe/82kmqudVxhNsqAEFkvNW1ur3m0nGrLXnLyC1OSlGbpVfWfZBIPSfUd8sLRESGGz
-         R+LQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796293368; x=1796898168;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=trh2IdzSfHB+zF+JvXFQZ1FhQlW4/eXhHvNktH2x9iY=;
-        b=J2ypDYhWv7TRtuorx5XsC+Kusvdt8Lo+UfNZfYr3v9wsV5461QeWIOhdFAYgz/73AU
-         MLQD10N9AhNnajQBTWJbFRklM67Egkhxs9YH9ZT/CnwfoTUbjLiKfNrgAt+2dRA619c4
-         6IOsllf3vXuD725pW5PEWcTBnOJ8pcNNAd2XeHxYTafZvD63oY62hj02vUk92PYd+xEU
-         1YNfWEzV/zOFF5qe6Gqu9lM2zM7VUZXAQXwbQ3k85AMI9UV7yFTbjKFaVicmsYbhyudu
-         VefK0rzrwcrjr8JhkXCQEmgOHn/Wa5W89IQPJ4bHvBfPoxK2FjEiEmC1nYvVVi4ctjGG
-         zH7w==
-X-Gm-Message-State: APuU4Z+RXzEjm2tYPCOBo5ujcEsT3L12MF92fOgA9NDYg8xY6cyIGFK5
-	vHUGi5oRAgOOBVvMrRlM0JZtIhaPgvyXD3+noIJBUvzXFqOPHWL3KQv5RQRit9i8eecBzBvj0nA
-	nM473je8Wk5txUC+Bjgh5AQHZeYgsvTyqxE0vtO8RXdpcIpsG92Si1aNhS8Ra5iX4OA==
-X-Gm-Gg: AZFdTZcbFV25rwv4CTEGajfnvqL441jopOQNcBNSvTKTs0hIkK9ywllnKB8aXivTJBT
-	q77kT3w48GtPsGWaUX/m+kT7DlBBariqXymWbGSzfS1n7eYkoLFROcurp6Zz8rlruAwCWQK/GH5
-	PkBDDxiX1rGBm3N9G6H5kI3qMKj9RW+oJTHkWSCzmcL3+oj3EjxsK4ewv/wucD0dUoKRZz970XX
-	x7k8bzd+Jud3qPcd73oSzG2YD7vN3XnUNIfPVmeUFZVNkbKbFisCx7whIvVhZg9pUimFI5KY15t
-	7nItIirTt7ikl9fwQLiFX0y/hZ+BOeOKCUzjnLvwdnhdSHuvdp1GkmI3PRhDgmPmmwL/sFvtR36
-	XyPi7MRvShpLOcG1Yr5wT6DFL7FmmX6i9XnuEHKxUp+HOMnyFrSfzo/Ayj2x6If7pLa+AvHBva1
-	O7xIcv
-X-Received: by 2002:a17:903:32c3:b0:2f0:6576:280f with SMTP id d9443c01a7336-2f065762a04mr493316545ad.19.1796293367593;
-        Thu, 03 Dec 2026 02:22:47 -0800 (PST)
-X-Received: by 2002:a17:903:32c3:b0:2f0:6576:280f with SMTP id d9443c01a7336-2f065762a04mr493316405ad.19.1796293367186;
-        Thu, 03 Dec 2026 02:22:47 -0800 (PST)
-Received: from hu-gouravk-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f17040cc30sm37274135ad.16.2026.12.03.02.22.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 02:22:46 -0800 (PST)
-From: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
-Date: Thu, 03 Dec 2026 15:52:08 +0530
-Subject: [PATCH 4/4] media: iris: Drop duplicate defines
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=f9cldh1M
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jg9l72fQbz8tx7;
+	Thu, 03 Dec 2026 11:26:11 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796293571; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=M/4O09+KSgRA1yWqpMfrwKvVP1wT7+t+Pd9+LFXJgH0=;
+	b=f9cldh1Mzl6VgO/Ba2rJBV2zPH8YSp6+5cZRPWZZhNai2n+NjIHr/eOwpXXH9gBmkXdiXP
+	hGiBUe7U+hstNOxSOhbU4TD5CZVo1O9OmMyLTax3GuAKzRHOOygWpjd8xuUzA/KHkxFJD4
+	ZBOPDVrd2NsbBx8JnfWrI0ygtLFA7B5mxKRWORVHlYCve5xardgyzrTYmS9zpdP4+q+tCv
+	o9Nz+rr2wiclioRN/3CvF9n1N0lE4hsEWnrLal4ADBiMtWg+jeC9Lv/Pt6bWSjtrdLuiKo
+	t+ldNOXTY0VyCa/1/dJ4Kx9w7ryt0GXlKqU8uUjrD9jU+7O9GZkn0WpgksgjfQ==
+Message-ID: <0475e49c9ef2c122f784f2fd449eb48e731ba1ee.camel@mailbox.org>
+Subject: Re: [PATCH v3 1/9] rust: rcu: Add RcuState
+From: Philipp Stanner <phasta@mailbox.org>
+Reply-To: phasta@kernel.org
+To: Gary Guo <gary@garyguo.net>, Philipp Stanner <phasta@kernel.org>, Miguel
+ Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+ =?ISO-8859-1?Q?Bj=F6rn?= Roy Baron	 <bjorn3_gh@protonmail.com>, Benno
+ Lossin <lossin@kernel.org>, Andreas Hindborg	 <a.hindborg@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross	 <tmgross@umich.edu>,
+ Danilo Krummrich <dakr@kernel.org>, Daniel Almeida	
+ <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, Onur =?ISO-8859-1?Q?=D6zkan?=
+ <work@onurozkan.dev>, Sumit Semwal	 <sumit.semwal@linaro.org>, Christian
+ =?ISO-8859-1?Q?K=F6nig?=	 <christian.koenig@amd.com>, Matthew Brost
+ <matthew.brost@intel.com>, David Airlie <airlied@gmail.com>, Simona Vetter
+ <simona@ffwll.ch>, "Paul E. McKenney"	 <paulmck@kernel.org>, Frederic
+ Weisbecker <frederic@kernel.org>, Neeraj Upadhyay
+ <neeraj.upadhyay@kernel.org>, Joel Fernandes <joelagnelf@nvidia.com>, Josh
+ Triplett	 <josh@joshtriplett.org>, Uladzislau Rezki <urezki@gmail.com>,
+ Steven Rostedt	 <rostedt@goodmis.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>,  Lai Jiangshan <jiangshanlai@gmail.com>,
+ Zqiang <qiang.zhang@linux.dev>, Lyude Paul <lyude@redhat.com>, "Joel
+ Fernandes (NVIDIA)" <joel@joelfernandes.org>, Boris Brezillon
+ <boris.brezillon@collabora.com>, Yuvan Shen	 <yuvi.shen@outlook.com>
+Cc: rust-for-linux@vger.kernel.org, linux-media@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, rcu@vger.kernel.org
+Date: Thu, 03 Dec 2026 11:26:07 +0100
+In-Reply-To: <DNAETMXKVD6W.235BUDGLHC8QH@garyguo.net>
+References: <20261202113914.1660411-2-phasta@kernel.org>
+	 <20261202113914.1660411-3-phasta@kernel.org>
+	 <DNAETMXKVD6W.235BUDGLHC8QH@garyguo.net>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -114,126 +95,59 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-iris-core-open-error-fixes-v1-4-c932ddcee73a@oss.qualcomm.com>
-References: <20261203-iris-core-open-error-fixes-v1-0-c932ddcee73a@oss.qualcomm.com>
-In-Reply-To: <20261203-iris-core-open-error-fixes-v1-0-c932ddcee73a@oss.qualcomm.com>
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Stefan Schmidt <stefan.schmidt@linaro.org>,
-        Hans Verkuil <hverkuil@kernel.org>,
-        Vedang Nagar <quic_vnagar@quicinc.com>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-        Gourav Kumar <gourav.kumar@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796293340; l=2562;
- i=gourav.kumar@oss.qualcomm.com; s=20260921; h=from:subject:message-id;
- bh=phOsCr6eyzVN0t9dZ8elQypY4XUCIka1HEMkkyB/8sk=;
- b=d6oElIMCq3wOMfmftM55AOacxpNszDvmm+Tjk/GeA2hwfDM8kk3oWsBf+f9ZWscZU24XRQ7xS
- ddd0nmqbt8KDMDyuIORYPNhzGhJ3+j4uNN5U1xv4hcsYBXMilvf0jT4
-X-Developer-Key: i=gourav.kumar@oss.qualcomm.com; a=ed25519;
- pk=pp/OfJjGYucjyEYKqArAaVDesbfWZ44Dom+QtAdDZ8E=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0MSBTYWx0ZWRfX7BGxwauPWdP3
- X1cx+53NT17eJ6+te5WRrt9wKYDL7HzIgZa3+heashfwHaT8hV3E2EcB6iI4Y7TiofHQ7rQBuW3
- 6x6yZzE+xpN+tugMYKJlF4KfalkYJYEB/Ss5GwO9gXN4dhXAfKWgXyWQdVfImH9PlCRa+yPVb80
- iD1nkX8e4C5vkUJ4eNdbNBjv7ceDascBIrtN6Gq9vmH3G1bqa5f6SmybKdbvBT+w1xMHpbYmBjE
- sURwIXUuFb9INvN49PkBtgVjx7+VrEV1Kdis3CDHGSOCUFoDVdgm2wwtIXqqNmDZ7rI9zAGM9Os
- pLAJdrpB0y+wG/a7uF4UEH36YciRv3JJ2TL08MkCzF/UdgPYuaPPnmM4nkgIhskyiuK9beqVFWz
- +Q9Nyl9/PRa7k11nMe0NgQBCDBFwa7QpPvRnOWxE3LCv/zR0B8Swlu3336cr12FJccD0ROZDyi0
- WO3xLRwlfEMlKwp/brQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0MSBTYWx0ZWRfX8mI6c8iXBfch
- DJD/xTAWIs7J7hy/CuTvSDZw55feD8nnQPNNyCXT41bPkUhYR0DGGwL1snIy1NV292+LHI1u0I6
- h5VMNgXGx5OXdUFI3/sp1dTDQI/1120=
-X-Proofpoint-ORIG-GUID: QXFuZv3Asyod1ZNrTSfqyzHkONaxfJXS
-X-Proofpoint-GUID: QXFuZv3Asyod1ZNrTSfqyzHkONaxfJXS
-X-Authority-Analysis: v=2.4 cv=a+elZkSF c=1 sm=1 tr=0 ts=6b1142f8 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=nepAaaA2jC4sTnA6g80A:9 a=QEXdDO2ut3YA:10
- a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 suspectscore=0
- priorityscore=1501 spamscore=0 bulkscore=0 impostorscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030041
+X-MBO-RS-ID: 8a84d19cb304a0d38a5
+X-MBO-RS-META: a1a8enoi6qi9perq9srfetcrsctxmeyy
 
-Several defines are defined twice with the same value, either within
-iris_vpu_buffer.h or again in iris_buffer.c, which already includes that
-header.
+On Wed, 2026-12-02 at 17:06 +0000, Gary Guo wrote:
+> On Wed Dec 2, 2026 at 11:39 AM GMT, Philipp Stanner wrote:
+> > Currently, Rust's RCU abstractions only provide a full
+> > synchronize_rcu(). Many users, however, only want to wait for one grace
+> > period if a specific grace period has not already passed.
+> >=20
+> > Add RcuState, an object identifying a grace period, and implement a
+> > method to conditionally synchronize for that grace period.
+> >=20
+> > Signed-off-by: Philipp Stanner <phasta@kernel.org>
+> > Suggested-by: Gary Guo <gary@garyguo.net>
+>=20
+> Please ensure `#[inline]` is added as Sashiko points out.
+>=20
+> Acked-by: Gary Guo <gary@garyguo.net>
 
-Remove the second definitions. No functional change.
+Thx for the Ack
 
-Signed-off-by: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
----
- drivers/media/platform/qcom/iris/iris_buffer.c     | 3 ---
- drivers/media/platform/qcom/iris/iris_vpu_buffer.h | 6 ------
- 2 files changed, 9 deletions(-)
+in this case inline is kind of non-controversial, but I still don't get
+what the inline-rules are for Rust.
 
-diff --git a/drivers/media/platform/qcom/iris/iris_buffer.c b/drivers/media/platform/qcom/iris/iris_buffer.c
-index eb8de60c1177f..5801679bb07eb 100644
---- a/drivers/media/platform/qcom/iris/iris_buffer.c
-+++ b/drivers/media/platform/qcom/iris/iris_buffer.c
-@@ -12,8 +12,6 @@
- #include "iris_vpu_buffer.h"
- 
- #define PIXELS_4K 4096
--#define MAX_WIDTH 4096
--#define MAX_HEIGHT 2304
- #define Y_STRIDE_ALIGN 128
- #define Y_STRIDE_ALIGN_P010 256
- #define UV_STRIDE_ALIGN 128
-@@ -24,7 +22,6 @@
- #define UV_SCANLINE_ALIGN_QC08C 32
- #define META_STRIDE_ALIGNED 64
- #define META_SCANLINE_ALIGNED 16
--#define NUM_MBS_4K (DIV_ROUND_UP(MAX_WIDTH, 16) * DIV_ROUND_UP(MAX_HEIGHT, 16))
- 
- /*
-  * NV12:
-diff --git a/drivers/media/platform/qcom/iris/iris_vpu_buffer.h b/drivers/media/platform/qcom/iris/iris_vpu_buffer.h
-index 2085e316a6bd8..404e1b1c89263 100644
---- a/drivers/media/platform/qcom/iris/iris_vpu_buffer.h
-+++ b/drivers/media/platform/qcom/iris/iris_vpu_buffer.h
-@@ -106,7 +106,6 @@ struct iris_inst;
- #define MAX_PE_NBR_DATA_LCU16_LINE_BUFFER_SIZE 96
- #define MAX_PE_NBR_DATA_LCU32_LINE_BUFFER_SIZE 192
- 
--#define MAX_FE_NBR_CTRL_LCU64_LINE_BUFFER_SIZE	64
- #define MAX_SE_NBR_CTRL_LCU64_LINE_BUFFER_SIZE	16
- #define MAX_PE_NBR_DATA_LCU64_LINE_BUFFER_SIZE	384
- #define MAX_PE_NBR_DATA_LCU64_LINE_BUFFER_SIZE_AR50LT	176
-@@ -117,8 +116,6 @@ struct iris_inst;
- #define AV1D_LCU_MAX_SIZE_PELS 128
- #define AV1D_LCU_MIN_SIZE_PELS 64
- #define AV1D_MAX_TILE_COLS     64
--#define MAX_PE_NBR_DATA_LCU32_LINE_BUFFER_SIZE 192
--#define MAX_PE_NBR_DATA_LCU16_LINE_BUFFER_SIZE 96
- #define AV1D_NUM_HW_PIC_BUF    16
- #define AV1D_NUM_FRAME_HEADERS 16
- #define SIZE_AV1D_SEQUENCE_HEADER 768
-@@ -155,9 +152,6 @@ struct iris_inst;
- #define BITS_PER_PIX                   16
- #define NUM_LINES_LUMA                 10
- #define NUM_LINES_CHROMA               6
--#define AV1D_LCU_MAX_SIZE_PELS         128
--#define AV1D_LCU_MIN_SIZE_PELS         64
--#define AV1D_MAX_TILE_COLS             64
- #define BITS_PER_CTRL_PACK             128
- #define NUM_CTRL_PACK_LCU              10
- 
+Sashiko-bro for example also wants this to be inline, which does not
+seem reasonable to me for status():
 
--- 
-2.34.1
 
+    unsafe fn __status(&self) -> Result {
+        // SAFETY: Safe by the function's safety requirements.
+        let res =3D unsafe { (*self.as_raw()).error };
+
+        to_result(res)
+    }
+
+    /// Query a fence's status at the moment of the function call.
+    ///
+    /// If it is signaled, return the fence's result, i.e., determine if it=
+ was
+    /// signaled with an error.
+    pub fn status(&self) -> Poll<Result> {
+        // SAFETY: `self` is valid.
+        if unsafe { bindings::dma_fence_is_signaled(self.as_raw()) } {
+            // SAFETY: The fence is signaled. The C backend ensures orderin=
+g.
+            let status =3D unsafe { self.__status() };
+
+            return Poll::Ready(status);
+        }
+
+        Poll::Pending
+    }
+
+In C we spent years explaining to people that the compiler should
+decide what to inline, with only some exceptions. Yet for Rust we shall
+decide ourselves. Why?
