@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796320512;
-	b=Zo3+7E/BPFGRNglFwjKJBP55cgFvPu1vujBTA3+Q9yaYrYBE1Vp04R7cvINliKB9xCkV
-	 7f5jDHF6GMLQbV+5AV/VFlIjB2m9rWU9FfRMhjinqpgpHAzlqUpt3SnJexJFB9cYDx40z
-	 Eofg7XLP64bPVcgF6C4x4JHd+VVSBk9HkYlX/Z6qLfWEAHcDcD/KhEwlT+lCdxCyAN5VV
-	 ki1+nAWhIXy+oK658IwiZrHPHS2wyocogH+XnYXy+71aE6A2k/JU5cufbynm78JH500Qz
-	 QRZ+iFeOL2AqE0pGoUB18uybZVcrf/ARO0UOYICikgRlxWyzoxyRmzaJMOjVTB/Jn7Q==
+	t=1796320513;
+	b=mCo6rCaDWBlwL6d2PPvC+2DYWOQgl3FJmq/t0QUjjIXpbWEvqngOruZWwK5CVynKNqq6
+	 7BNjU5NHsuoeKpXfPrQl8IqzkC4gc7no+8iOKKwQ87KZM6rO2l4R7+WddWMx8QtoRN8uc
+	 uzs3oP4FQIAui3+S7jqSUpwm6ctyFXGI885hvOlnbAx2XbjG5GLD4poE28hOXzqMsJ864
+	 oRMWcbaym4pi5TvRndSs7enJxXLSew5tMnM1fdulK1AvxnWWuYd8VNu/IdNjLKFFlPf8Y
+	 79JNP3zKr3WZ3lXHV1rVZF9Z/6/v1A1N12LoJwFotV2RIJsbTm6Z5lMOnKlTfwBEGmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796320512;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796320513;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=SHKaT111RctPqI4/Dg6vgIr3PjfUw4DdIvl8o44p78Y=;
-	b=37f1XBqJdIrqoJXK1xPL3Q5RxuucJ1C3y6TpXcpB5u4aPI7B+GbkTghtihbkch+I/0N4
-	 /Xdox+RXkIb9hePBIyzIIFgM/+Ud0PsYfoN3wuqvAkA7a/R4rnooN8a+KEQfGmGSNrNXN
-	 DHERxmwD4d/8PTwe2aEaesMyV3phQDy8425LqeIgk6peQBSZQxxmmZ/HVVbSbCL5PG6+T
-	 ryro+0as5EWQo9wuF+UmAv22pSUtoUwAJ7zA2ycaqKVRz20VrJLZZ+/QWDqw3P65flcWn
-	 yuPYxBHnTqFAacK52ZVT/evNiNZVPcrcRnVnRRN8QLTTA0wnR9AUgfjBGW2wfG0R1TA==
+	bh=+MknDB+FPR+oSUNLEGJRMr4r5Db/DsNwbiO4iAXm52U=;
+	b=OHCoKoQx8kqbB3OSGzdZZ1W3QBaviEjbo/CCS+g6r5I8c1tlW7uHNW5aOu2hCfa1ZXMW
+	 17GcvJ0mapKmXo7CbK8j8ujr4j+yATy/kigZDyY2PnXkhN2GijT85/ufho3pK0Zq5R1vR
+	 Mlx1eheA31LYvkuDvB+8oDLNMuBkfSpWUCSOxeIMr3j3PNyR+sxpXdmETMxfMkfbeQCD5
+	 MaqNclfT46on0sAZ1wbuMSiya2JOQF1rDzDZ9MAgq4xXll9bqQ0B0BTJQ5zKLYm7pF4zK
+	 wsW1cW1jPEnOwJY1uqxYMWG86lbg2qj0/ITDPXmzvAj9NT8YkOa1OzdsspXoRPiSsNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lmREMoTL;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="s71P9/o/";
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EF05606A693
-	for <linux-media@vger.kernel.org>; Thu,  3 Dec 2026 17:55:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EF05606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 278B6606A68E
+	for <linux-media@vger.kernel.org>; Thu,  3 Dec 2026 17:55:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 278B6606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lmREMoTL
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so201215e9.3
-        for <linux-media@vger.kernel.org>; Thu, 03 Dec 2026 09:55:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s71P9/o/
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso159043f8f.0
+        for <linux-media@vger.kernel.org>; Thu, 03 Dec 2026 09:55:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796320510; x=1796925310; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796320511; x=1796925311; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SHKaT111RctPqI4/Dg6vgIr3PjfUw4DdIvl8o44p78Y=;
-        b=lmREMoTLL/SEztyJqMoCPqLYg0F9/2V8nNPYhPxzZdTHpnsgHS7o9+d0wHWdkDZT3h
-         u6Qq8R362K06mB7QjhPGz1nV54FdmH6s0ZL1gFw9FMGKBi7ifmFrnbh9OeQ6AfqM/cC8
-         JtHREbrcRpUeWExhCfOj/MZG18hrgBbHLuZNwCpoqEv/ttV5mufj6PyAeQmz0lApnTVq
-         bDo9dx8JK9j2nCFB7Jie+Ka2jqsmKvp+gwKI65orJhd3umLnwEpV2iqhAdpbyUy3gfVr
-         5dZSp32VECnn4EVqaxbK65uq4PMKUBDBU/BPipl3FEaiw1NG/ZSW0Tpg4fk0vH2/QpoD
-         fCzQ==
+        bh=+MknDB+FPR+oSUNLEGJRMr4r5Db/DsNwbiO4iAXm52U=;
+        b=s71P9/o/qJ6fZO0aOjDumUDlnXlZkekhDplwRRex2ScDFDmbxe6INbkyu6/FwiOogu
+         AmprndLTAA9N1hkoeiFH0eYMINasbxjtpmaiDgLWf0It6Cut9fhfQWRMTTOlELMVmEXl
+         cRJuGtdwyVacu/5Olnv3qHQI6dsyzPRJZJUe/W23G0twiIE4a0KSIJAp7vG4NSPg5WzF
+         qs4bu9x2aqtcxDIWwKMp4y+4PEHhjsSjss7D51p94/eFt+9OJACKbKEfmaMt28tzhuRO
+         AKSfn1kikmiLL28YbI5KbYXxsdFytxevhDYTrzKJn37yBOnucGqWz5PNeVbVb49kMiFn
+         RjiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796320510; x=1796925310;
+        d=1e100.net; s=20260707; t=1796320511; x=1796925311;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=SHKaT111RctPqI4/Dg6vgIr3PjfUw4DdIvl8o44p78Y=;
-        b=fba1ezjeV1Ft+K+Y5HYGrZwXO4jeDq54xrWqREhx/DvRFIFjpTRVshjSdlF9Hlnv8a
-         eBCY8k3E7GeBUt9hgSib6Wg9bbCS7QfdEDDncPFd1WvwEGDVP1MH9HU0zliqcf5UJdu0
-         ntrlhciVx5MTk5eJZoS0CCnLK0uqD7PwMec0X/y277//5QjCVK1sAA5Q9Cs9lMR6tMGu
-         RiZrc+wzj+gNVXP/QcqBymKZ/M/aT/v1hgkeAykSuuIySR00TS1cphxyRZnVFI80motq
-         SWM34QahXc6CXyF9CkLYyDUMw26SvAhBWd827zHpHei6M4BkD0+U75tv94KKI9GLf46m
-         gArw==
-X-Forwarded-Encrypted: i=1; AL+hErH7f9IiPB1uw5rN0cDGQH1AClTQFjI/gwUtS61rnH4gHvecltJLB1u8tdboQp7WFo6UYktw9IHIAGpHlg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/BURpyuP0Gxr+fp/020tjYTKsULdmawIw1YBf6pkR+2nVCWhPo
-	myN1MwKv4l+Z6rRFbqXNU6vAYVbL4gKX6AxzRw7mGeoSMMHE03u7zg2i4ZzF7bxT
-X-Gm-Gg: AZFdTZfrCyBiVkTB4pBH9sB3kknslEutWu2z636S5bDd5JMuk5YSac7y/uzjwZD8EmM
-	7w29g1saPxpB94UeudbPSfJNsy9Aj+yBkuXc4VXkqryhtbDtFqEbCNVFOscNzhpGymaB6em+N3h
-	y5Vg2iqOzDGi/lweWXuK8/m8pYQ8Objm9v3c+j0e5P3uc5RsEZ+fi6A7HA/55ttrQ5xIk9FU+9E
-	2QLNKtNSLwHddMCDagtXr8h7mC8UuiPKSfCXxWvVkg9QFnTRbivcdi3J3mow4wn4wJ09UohyN+y
-	oaCm/Su3R/cJzYDD3zamuYPxm+NDS/BIEa67Vq8ZaSBKIWIfwrTNVjgT6DE6XGwnZfRR19/uG6d
-	xnZFmMc4opW4h6i19hi1ATo1/PoHU+YWEe7ZLB1ouEiyVJibODltmlbZ3FHQnY2gzKJRWcBLO8M
-	LgWJZylfOkuPuyoAubXOn8o6vsvYKCjugie/KE0Ep4w5zTAQbJCQsASzAL3YrmseClf1LmlCVAm
-	Pj4egW7D/meVmxf2UcujHnUDCsXEVhOBZrk1OU8aFisVCpzKBgjrzJKJ8MhegU+8MVk0XdGOaH9
-	8xXOxmCBcQ/N3a/YzvggOlqv5EjWQys56YETv2r6JKXnPM5dmierHfy0PSNY4xZutuEHlwp297S
-	wx+B9ly3oPCPZfT6zzdlB3332Gbs92DX4v9ISUEzul8EuhaXHVf86ZibojyglejteSEfm
-X-Received: by 2002:a05:600c:4514:b0:4bb:6823:3d3c with SMTP id 5b1f17b1804b1-4bb888169d0mr949566935e9.20.1796320510246;
-        Thu, 03 Dec 2026 09:55:10 -0800 (PST)
+        bh=+MknDB+FPR+oSUNLEGJRMr4r5Db/DsNwbiO4iAXm52U=;
+        b=VBi86R8X8a4afgdwOF5y8ucC1jmN8ZtOpm8C7KdsS0jrVE67sDp0Sz2z9TBaAvfpTL
+         eBw/8J67q3pRu0RkSQ7untZFSYGIJMPf51JRBOwUd3xJgZHbyncFqp0yYo/mUPAArqe5
+         ksug5oHa5lb7Ug3gtC6RNhcDfROdkkFKdFRs7ZuLa46zNtbPMW7PKEElJtMN1+vFjJWQ
+         tZr+O6NN7SuiJI7xRS8p8nxPlHyC5a9iKVZJ6dKx44g28HS79tJrzjVfdK3I/xjupWOD
+         F4hqPuuN9p2m3LFoOhTvLNS4dq86iddHJm2xudfjo8O03NujLKuDTwL8eT9cUf6uPqvG
+         9SyA==
+X-Forwarded-Encrypted: i=1; AL+hErFqBc3YwjBiUSz5WcJGDJ+p3ihWGnM/1H1x2ylTM0WqMKN+8FRpeyAxB6Cdjxx6eJOCgU+8dvTJr46jFA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8d9oQnA5NF0HLDkeiOpuZdh3JhT0lsKr8VKaWVz/x5n9dTLEs0
+	2BCG2iloZYyLkI7grOgjGNIsSEDWnV4nlNZswt7BF0GbtfyLVECNqOPk
+X-Gm-Gg: AZFdTZenmHfJ5Dyen24zCBeR2AxyCgMWLBbI9NENmFsxH2iusUAi25nN3aH+9TZ4tkJ
+	v/bkg7//KFJu6JwsOf+y9H5JUrZfn+JsaTKuci3reXBE/aWg385TnlaOS97kM4SimRSKF5bg8cu
+	hk5tZzlz7cn7rcLSkueZ7+bZeMQQD3XMcfCYXasoJN+KsoTiezl3otkAzjw6AE33NzaYsdBOIez
+	akd8BonMmAA51TUWw00fzRUNmAMeirUErRfSSA9CVDRIlQxKScavgx9FWu2X6UlHCOxToRfeT6n
+	sem/FPmDzyU0H62zuOoHtuEdT8ePr/o+kHkp5FIy6cM79Z1nzJE2HL9hFQ131p9JQzzo2aVg7sI
+	IgXUaj91EA0ARFz/EJ08Ev5cyhvYgkm5sKzUF+4mDlanf20UpqIcDUWBu68tQwg5F6PjV0klNRe
+	GTIwDpfYU4kS4VE2/9i53t5RyRjH+kDu8v5TRWMhIJFaxgXjP7Z67wJTIDa0evHlydhBC3kcwGS
+	7xFoA9bqgO0hQBetGkcnwRnqbgCu8D9KgT3MHDJ6HKbL556BI1rV3qrXcBvz4/cnOb6r25yzfQd
+	afjfqNtbmINBkPpiDocAEyFZV2zOegov5Ar9hFtdCC17OSqQr8dogElQNRio0SUpx0SMKw3JYXE
+	AA414AtbetUcAf+6yq6oKiNOfqAJTcbdsEtqR3eaBnQ8akI8YdDl2qm3SII4YrK4ApuQw
+X-Received: by 2002:a05:6000:2881:b0:4a7:1fca:e52e with SMTP id ffacd0b85a97d-4b80908279fmr50772763f8f.50.1796320511327;
+        Thu, 03 Dec 2026 09:55:11 -0800 (PST)
 Received: from PC-Marco.local ([151.59.145.20])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174452809sm486985f8f.53.2026.12.03.09.55.09
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174452809sm486985f8f.53.2026.12.03.09.55.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 09:55:09 -0800 (PST)
+        Thu, 03 Dec 2026 09:55:10 -0800 (PST)
 From: Marco Ziliani <rylos78@gmail.com>
-Date: Thu, 03 Dec 2026 18:55:00 +0100
-Subject: [PATCH 2/3] media: i2c: ov8865: Reset VBLANK on mode change
+Date: Thu, 03 Dec 2026 18:55:01 +0100
+Subject: [PATCH 3/3] media: i2c: ov8865: Allow fine analogue gain steps
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-ov8865-fixes-v1-2-2bedf7e05579@gmail.com>
+Message-Id: <20261203-ov8865-fixes-v1-3-2bedf7e05579@gmail.com>
 References: <20261203-ov8865-fixes-v1-0-2bedf7e05579@gmail.com>
 In-Reply-To: <20261203-ov8865-fixes-v1-0-2bedf7e05579@gmail.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
@@ -103,52 +103,49 @@ To: Mauro Carvalho Chehab <mchehab@kernel.org>,
 Cc: Daniel Scally <dan.scally@ideasonboard.com>, 
  linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796320506; l=1728;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796320506; l=1643;
  i=rylos78@gmail.com; s=20261027; h=from:subject:message-id;
- bh=8iVAVbrRv6sqvYhyRGo8NKqfco+4l8/0sJoN83uElyY=;
- b=uitMlIy5onEwLsfHDQTvvEj40EtbP5UMZhSCn1XjPc5kbvAYTAN996IgHS7sln6xYT3hCxKEL
- HWAL+Q90mcdC/4msbxHulj/ytNNXQYxUIPIT5RHKBCPLzWKKBT1FwdW
+ bh=ZaPZG8/6XXl2w3LjFnO4UasGDKRmZpjHIfs5QfXhHZ0=;
+ b=XYgTtQ0LjhmoYacvbBbsddwv8ClNGISJkGOftFvuE8FR0x5IGh/h2oucHDlU197SJltVEZHQ0
+ Fzj7EeVWyyqC2Iyj78u8mJVVdfUmBs4bBAw3f2EPgUWdrMfRpaILPFw
 X-Developer-Key: i=rylos78@gmail.com; a=ed25519;
  pk=nXCfiK5yExPZCMp+lfKif3gdXkfjkUK2qk7bDW+ixMo=
 
-set_fmt() updates the VBLANK range and default for the new mode but
-keeps the current value when it is still in range. A value left over
-from the previous mode then keeps that mode's frame length: after the
-full-size mode (VBLANK 22) the 800x600 mode runs faster than its nominal
-90 fps, and the VTS a previous user set stays on the sensor for users
-that never set VBLANK themselves. On a Surface Book 2, after one run of
-libcamera master, which sets VBLANK, a libcamera 0.7.2 run kept that
-frame length and ran at 18.8 fps instead of 91 fps.
+The analogue gain register (0x3508/0x3509) holds the gain with 7
+fractional bits, 128 being 1x, but the control has a step of 128, which
+limits the gain to the integer values 1x to 16x. An AGC can then only
+move in steps of a whole stop or more at low gain, and it oscillates
+between adjacent steps: on a Surface Book 2 at about 2.5x-2.9x gain,
+libcamera's AGC gave a luma standard deviation of 1.4-1.7 with a step
+of 16, 0.5-0.8 with a step of 8 and 0.03-0.10 with a step of 1. On a
+Surface Pro 7+ the software ISP stayed at a low gain in a dark room
+with a step of 128, and ramped up to the maximum with a step of 1.
 
-Set VBLANK to the mode default on every format change on the active
-state, as other sensor drivers do.
+Set the step to 1. The sensor resolves about 1/128 of the current gain
+(1/64x at 2x, 1/32x at 4x, 1/16x at 8x) and ignores finer codes, so the
+finer steps stay monotonic.
 
-Fixes: 9293aafe3745 ("media: i2c: Add vblank control to ov8865")
-Link: https://github.com/linux-surface/kernel/pull/181#issuecomment-7234331346
+Tested-by: irishchug <75328733+irishchug@users.noreply.github.com>
+Tested-by: Firas Sharary <29305778+T-Caster@users.noreply.github.com>
+Link: https://github.com/linux-surface/kernel/pull/181#issuecomment-7225079329
 Signed-off-by: Marco Ziliani <rylos78@gmail.com>
 ---
- drivers/media/i2c/ov8865.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/media/i2c/ov8865.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/media/i2c/ov8865.c b/drivers/media/i2c/ov8865.c
-index 855da1d04..e85e4c974 100644
+index e85e4c974..0977f2b3b 100644
 --- a/drivers/media/i2c/ov8865.c
 +++ b/drivers/media/i2c/ov8865.c
-@@ -2756,6 +2756,14 @@ static int ov8865_set_fmt(struct v4l2_subdev *subdev,
- 				 OV8865_TIMING_MAX_VTS - mode->output_size_y,
- 				 1, mode->vts - mode->output_size_y);
+@@ -2528,7 +2528,7 @@ static int ov8865_ctrls_init(struct ov8865_sensor *sensor)
  
-+	/*
-+	 * Start every mode from its default frame length: a VBLANK value left
-+	 * over from the previous mode would keep that mode's timing.
-+	 */
-+	if (format->which == V4L2_SUBDEV_FORMAT_ACTIVE)
-+		__v4l2_ctrl_s_ctrl(sensor->ctrls.vblank,
-+				   mode->vts - mode->output_size_y);
-+
- 	hblank = mode->hts - mode->output_size_x;
- 	__v4l2_ctrl_modify_range(sensor->ctrls.hblank, hblank, hblank, 1,
- 				 hblank);
+ 	/* Gain */
+ 
+-	v4l2_ctrl_new_std(handler, ops, V4L2_CID_ANALOGUE_GAIN, 128, 2048, 128,
++	v4l2_ctrl_new_std(handler, ops, V4L2_CID_ANALOGUE_GAIN, 128, 2048, 1,
+ 			  128);
+ 
+ 	/* White Balance */
 
 -- 
 2.56.1
