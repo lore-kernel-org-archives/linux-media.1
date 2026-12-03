@@ -1,81 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292987;
-	b=Du/5pdnQ/ySpPU8o/Irj61wetZUNVoQgNTAjHlx7af/B3iA5DkzUj7LSyJqcp9mdpFKB
-	 ewA0IRl7VmAI2L/k6On5G3jCthmbvhT0Lf65ww1mGrdyRY6HcxQH4Jsol0G7Dw92vyxeh
-	 J3tveKmIMYPw4P7wNul++Y+6i6pp4H0/SPL/Y2Ao90nGhnV+3xaLN6irKJSiQVzr2zDLL
-	 sk25Ue1c/v6R9LhfeHEBPBNEU0sMVHbg4+AxCwahCXCCOMbX1QnRVz1UGJsAFZ9c4KvTH
-	 3FrVkeHPwHMp9xFlHQBgfFqNEK3Sy2T9FeGy3rn/SOL77L03UqVk3MrLYB6VSld2V1g==
+	t=1796293046;
+	b=Son/qbh5K4VSs6gXOJhsZAFJR33ATOsuyIDoCH9mu5ey3NKVQzeTHOQmBHO10SsGGByM
+	 gqic0XP+zeBYXZMQrqL5MZxpkmN/Ih82CYgtVtxFKKBFOm3dvFjhcyFa8sk9upUpD3YDU
+	 tM3uWvA6GF7F4wtb6tLDO3I1jyFWxY862iEExJEoJsW8hCnk+pQsdDBS9PLrmWlmgONgl
+	 F3aET6NGz3Qpibss6GX6pRSAhqX5KzmRn/vGkOI0d1Pljg5OLX224IwXXaY81i+6r6Z0N
+	 nhXdoW9u6WSlhq/sH+66gRd0UYAEf+LFqNgdf8D4nplCcaBDCZpB0KmA390SqJKB/YQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292987;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
-	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=v3MAL4W06/IzfZaQofpNdNflf7tm+/RaOW0AlikMCKw=;
-	b=Zlv5M6Io+M/pCmEmzsF5utnTVWx9Gb3PT//pnEMgL7RznvrQpdE1SoYbrIJMWAO/Udkr
-	 /kqVKiYU2hk91TViG5eQ20VRK9W4wwhtYJ3DNVihH/deVby0xTvN5XAzzA2U7LAl5DD2z
-	 UB0jwQPXkAPaEY+vgpXsSBv6zIdHfR7u+DikKxbSGXMhdD42QrQMPhCn2BipDg0Sb3cO4
-	 x5ibHVjDkC1zCWg1xHgAdmc1TpeEPdEAKJ0kOpsib2jqwfPPGcdH5OUU7c9q1/VgzNYfm
-	 bhTgbD0Q+R2vxLP8ycpkIYAqvs6EcD3CWJ+yuo7cJnwSKGOCoRBjRyKtjB12jAejT+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293046;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=o2F3sDTUJfWsV2ACd4J8q7Oa3HlyJmM0S5rZsNgtHwY=;
+	b=rfOQXlzF8trWWOveR3FzJOKFpO98fTLww+KIu2LIwQ1iKyPhWxQ9fIWvyn/qLIKJT3fP
+	 Qqp/oBqVK71ls68xWcd/Fu8cnhJLnRtBzwCk2U/kOl8+QsUZmpnfMyIuB2PpbVzWN8d5Q
+	 FAaWuCvtoImPeePyMGLp5QH6a7U+KbO2Onol9Ges0ZQWA/37VShe7GSpJ3DdGNlYAwd23
+	 VzAdpz8Egre7a+2HQF7loSzH7ccnpdhxddR7SzuF+Od5AGmoWw1EjF7n4M8i/nWP08xjW
+	 OfCgbXu9d3WcxYfOEwpDiF0VKPIUEVn0fCP77HgUf73AfqaAlYCWSGLRbBqTcOAq7AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dUQ9H9kd;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=kGRyKtaW;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92193606A32C
-	for <linux-media@vger.kernel.org>; Thu,  3 Dec 2026 10:16:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92193606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AE59606A322;
+	Thu,  3 Dec 2026 10:17:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AE59606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dUQ9H9kd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796292987; x=1827828987;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=v3MAL4W06/IzfZaQofpNdNflf7tm+/RaOW0AlikMCKw=;
-  b=dUQ9H9kdtDi6Kdw+GbfofXetL8V4zu2dC114QtwzAr04fJs63laqilDX
-   yX+eLLnvXTZHpm58uA/6TcEspU2LjC2BqSaPYfswzROSo7S6K0tsHzNrY
-   GFtEjhzBKrC0WVAPBdu7GqrqeIVfOLTZlDGSBB3GTJus93Lf8lZQW6zV2
-   RApLKgNOf9ahueszDm7enyx+5EBDjfLdRxalkkRj2deMAFjCNawdXgYIR
-   g+2aM4c4AefJirs7IlcPyukq6hjvLoLwp1mhk6OJEw0Mo+XGuKD6ekz+3
-   Kn4CLcKC049aEASpNWwbqBqDaz66/344QQH7kNIigL8yxLNHahMpZ6wcF
-   A==;
-X-CSE-ConnectionGUID: NZrYl7GiSyKJb+9/3eeHfg==
-X-CSE-MsgGUID: 7d2ibb47TJW7rUhUPqr1kQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5150448"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5150448"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:16:27 -0800
-X-CSE-ConnectionGUID: ofi4YX7sTI6GGaHBZAi/jA==
-X-CSE-MsgGUID: ifNv8VmjQXiYtfDzwnx+0g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13910271"
-Received: from mkosciow-mobl1.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.244.74])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:16:25 -0800
-Received: from kekkonen.localdomain (localhost [IPv6:::1])
-	by kekkonen.fi.intel.com (Postfix) with SMTP id 486B31225B3;
-	Thu, 03 Dec 2026 12:16:23 +0200 (EET)
-Date: Thu, 3 Dec 2026 12:16:23 +0200
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
-From: "sakari.ailus@linux.intel.com" <sakari.ailus@linux.intel.com>
-To: "Sodhi, Vunny" <vunny.sodhi@intel.com>
-Cc: Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	"linux-media@vger.kernel.org" <linux-media@vger.kernel.org>
-Subject: Re: [PATCH v4 2/2] media: i2c: add isx031 sensor driver
-Message-ID: <axFBdxraU1b9qAPJ@kekkonen.localdomain>
-References: <20261202074143.3830501-1-vunny.sodhi@intel.com>
- <20261202074143.3830501-3-vunny.sodhi@intel.com>
- <CAPY8ntAjGwWCAvLwyBZXv6GkKmJ+LzTBtZOp4Cr_NDL+HPikvw@mail.gmail.com>
- <LVXPR11MB97073363CAE2CABDDBA2D6E7E24B2@LVXPR11MB9707.namprd11.prod.outlook.com>
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=kGRyKtaW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796293043;
+	bh=8gf2b4POhGDE3L+cMDRBk+sqAV4gF7l8DDS6Cv3floI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=kGRyKtaWNSW1q1eVbW/SsjhoaQTd6+7YRol7ODPxVWX1MSLsYyZVv+LyNVlh0CYcI
+	 jHhHpib2lq1NVbWOd4wEpc19ZNBcAZcbh8Hxh/HVBKSll/qwMYpWvaPZBIbNXewStb
+	 9fmMgud4oS1I/92V97I7nKS7jxCC9XXEPmg7u389zprLvRc4GBVd9WGLtJAq+uPPPP
+	 bOgYxwvjlGo+Wyn0laLPS8kzUiOxYyOFpxGi6AbGBxHT6z8cN7D7/D1SdReDDhrMPN
+	 xafLOsaNz0GKXIYGW83FcPYgtz7Fffm/QyIXXs/FQXT/DUcDCtsv094aihpfICRlk+
+	 lrEiAcNCcAhEg==
+Received: from fedora1.home (unknown [100.64.0.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bbrezillon)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 8AD0F17E05F2;
+	Thu, 03 Dec 2026 11:17:22 +0100 (CET)
+Date: Thu, 3 Dec 2026 11:17:18 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Tvrtko Ursulin <tursulin@ursulin.net>
+Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>, Chris Diamand
+ <chris.diamand@arm.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Sumit Semwal <sumit.semwal@linaro.org>,
+ Christian =?UTF-8?B?S8O2bmln?= <christian.koenig@amd.com>, Philipp Stanner
+ <phasta@kernel.org>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org, Xianzhong Li <xianzhong.li@nxp.com>
+Subject: Re: [PATCH v4 1/3] drm/sched: Eliminate NOP dependencies at
+ insertion time
+Message-ID: <20261203111718.76144d52@fedora1.home>
+In-Reply-To: <20261203103833.0f99048a@fedora1.home>
+References: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
+	<20261202-panhtor-dep-skip-v4-1-f84482d7a49c@collabora.com>
+	<287283e4-261b-4ebb-92a5-14d5d2a2b443@ursulin.net>
+	<20261203103833.0f99048a@fedora1.home>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -85,43 +83,34 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <LVXPR11MB97073363CAE2CABDDBA2D6E7E24B2@LVXPR11MB9707.namprd11.prod.outlook.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Vunny, Dave,
+On Thu, 3 Dec 2026 10:38:33 +0100
+Boris Brezillon <boris.brezillon@collabora.com> wrote:
 
-On Thu, Dec 03, 2026 at 07:24:34AM +0000, Sodhi, Vunny wrote:
-> > > +       /* Expose the orientation/rotation properties of the module. */
-> > > +       ret = v4l2_ctrl_new_fwnode_properties(hdl, &isx031_ctrl_ops,
-> > &props);
-> > > +       if (ret) {
-> > > +               v4l2_ctrl_handler_free(hdl);
-> > > +               return ret;
-> > > +       }
-> > > +
-> > > +       link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
-> > > +       sensor->ctrl_exposure_auto->flags |=
-> > V4L2_CTRL_FLAG_EXECUTE_ON_WRITE;
-> > > +       sensor->ctrl_exposure->flags |=
-> > > + V4L2_CTRL_FLAG_EXECUTE_ON_WRITE;
-> > 
-> > There's no check that these three controls were created successfully and hence
-> > not NULL before the flags are set.
-> > Amend the
-> > if (ret)
-> > following v4l2_ctrl_new_fwnode_properties() to if (ret || ctrl_hdlr->error)
-> > would cover that.
-> > 
+> > I guess I need to come up with a different benchmark and look at 
+> > different metrics. Like (soft)irq/s, power, not sure.  
 > 
-> v4l2_ctrl_new_fwnode_properties() returns hdl->error straight away if an earlier control failed, 
-> so ret is already non-zero in that case and we bail out before touching ->flags.
->  I'll switch to checking hdl->error directly to make that obvious.
+> Well, the thing is, it probably varies between drivers and depends
+> on different factors:
+> 
+> 1. how HW -> CPU signaling works, and how long it takes to process
+>    the IRQ, schedule the work and push a job to the FW ring buffer
+> 2. how deep the ring buffer is
+> 3. how likely we are to have queueX -> queueX deps with no other deps
+>    (you seem to prove that this almost never happens on the amdgpu
+>    stack, but I'm sure that's true on panfrost/panthor), or even how
+>    external/internal deps are ordered in the chain/array
+> 4. what the UMD does (internal timeline_syncobj, export/import SYNC_FD
+>    dances, ...)
 
-Please don't. The functions operating on control handler return the
-handler's error, including v4l2_ctrl_new_fwnode_properties().
+Forgot
 
--- 
-Regards,
-
-Sakari Ailus
+  5. How beefy your CPU is => I've tested on an rk3588, which I guess
+     is more powerful (more cores, higher freq) than the NXP platform
+     Xianzhong is testing on, and I don't see such a huge difference
+     between wrapped and unwrapped (~1.5% improvement, which is close to
+     the noise we usually get between glmark runs). The tests were done
+     with both devfreq and cpufreq governor set to performance, and RPM
+     disabled.
