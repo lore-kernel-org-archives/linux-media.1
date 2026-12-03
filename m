@@ -1,64 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796308686;
-	b=MuGqY4aC3vsRtkruQ50GuYUyJnEp/iXllaw1Vo9d3NZpZxR1T+f7YmsVVyzoGZCMQs2o
-	 bSPtTUhYiFoN9732g6U7K2M6uugyNPM7gwL64xhVF26ZJ8llz64J+TEfu5qxzvtyxxR/K
-	 mEs7+BR9w+ydLm1uCT9qfSgAwwlsWdZgCpRRB3H7SGtf4qWGEolMeVj9rtXD3irjVEzHs
-	 5jRDOWDd6D7235ZY6KzitYsdvDPB3O+fWeOt7DyeMqkdpDBBXIXLKez/Kxjn3oFmHapIO
-	 p8o3h+DAT5ftJs1x3U1qN/xzvQiLo3m+f9msqiQ3elnKAAq7PZBN93uCYViXqmSHKdA==
+	t=1796309818;
+	b=P4uq+C9K7zjsfdyIkmrPuD4i4G1GYqXNVkCr2e5VgcnXEKOb8cpxdTHehSJF90kr8EJL
+	 4xYfbY12q7HKep5hup9FHUWsamZLNk81ibgHv+eSCmuS4McpCCG6HeMymcSjhQR5hfqo/
+	 fPk8Byzgj5cIvIJhxJ1otDMJ7+UrvI5gLKXpU9cwnu2eK/cL0/7V3fed2Azx8I6gCqY7W
+	 WBls+lNFE9nutfBC7DtKrj0a4GLZ+EAdIkat3bTnnuOIOBdMZFYHiF+kzuW4mFcz1qDU5
+	 sg8iVpBIJk8GObRaXR4M+Rk3AbED4a3asvx2r2FnTGc5m1hcnTE5r03zOOl5BtMDHFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796308686;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=MglQHv94OfOpnnO5DzRjTVhUg0ufYuB2e8wK9a2KcLk=;
-	b=R4W8Xse1Ki7il7xHrHXq+IeMHb66sl6+48TPnMJrSQuuCNUSYpS6eblAZlGOsLmrpCYN
-	 1wiw17ecBswIg50PmudB6RFrqxyrwUKyx2BC34iEYU/OYrrbhd/GDbA3+UqHyoZpIp33e
-	 Ogk3dguc01ORkPaiOuDLu3lGXaucIfGqQMJMFF8SOgukdW/86uSu9EwLfDbW4zth4Tk/W
-	 lZ57X/NsxQ2fjVjAykULBfTAy/S2nop+Z7lE6vOT2w8576m1dJpYjsfv9KEfdW9JDOzh3
-	 QfQKMSqrdlobqXXQce3zCmKP7LyLdmEp99iFp6cVaefEpLiGNtK6d4xUcLwBBbaG5fA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309818;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=7yKxDOec6lZ5eNsHBmNIccxzl1NLipeyxM3LTtisVjI=;
+	b=OfLgDSdaqqctf/6h5b9KYcIDo/ekuHg2zqMKe5VJkP4/ae68FVmgopmY8a8VpDWKAyY2
+	 5uBL4SruHMiJUPcxq0UaTWpxiITixmdaV7ghgAxV9/SeExZJjdAqdnu0yE70Xep/OhORb
+	 bIYBxirPzTHUrZIhgnNzC6FfTqKg3I5VPu/mZOXETXjVucjCCLM36MK2d85s7W0vZU7Ib
+	 7DUHv4I1mygLsSbXLwyFljn4+9Zh0VI14Z8h9KrUW6g4t8Xk0FuBRcLAQSwn/SHys7NP7
+	 jb++2UQeyBf8wwipV3ZZiwqk2EQa/iwuLqBPtP/jMbBahHn5vI0sUrabFrKfi0ACBkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=OqUAgsiL;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0BB8A606A32D;
-	Thu,  3 Dec 2026 14:38:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BB8A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tn7ptamf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D00F3606A338;
+	Thu,  3 Dec 2026 14:56:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=OqUAgsiL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=MglQHv94OfOpnnO5DzRjT
-	VhUg0ufYuB2e8wK9a2KcLk=; b=OqUAgsiLhGK3aGCE0l25ByaxB77jscv3tYef7
-	NqcIfdNUVSJ9R+oXUX+W7c9dkXbrLUqtYHxTrlWGY2hGb4LjrwVIMRa+B7ZtVP5t
-	fPpC8mruP9a9RHcXThM3Qb+Tpf7Rg5EHdUawufC004PuOAJbb3n9Ys4UQcWng/3F
-	xECZE0=
-Received: from [127.0.1.1] (unknown [114.214.181.162])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgBHuCy9fhFrgoMjAQ--.651S2;
-	Thu, 03 Dec 2026 22:37:49 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
- linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] media: camss: video: factor pipeline stream on/off
- into a helper
-Date: Thu, 03 Dec 2026 22:37:49 +0800
-Message-ID: <179630866936.3175234.9569113122711398222@mail.ustc.edu.cn>
-In-Reply-To:
- <CAFEp6-2PjOg6wJ5SotsdGkkOvqeDHLbZo8w9s746LgfJTnpfvw@mail.gmail.com>
-References: <20261031041154.308030-1-xiaqinghuan@mail.ustc.edu.cn>    
- <20261031041154.308030-3-xiaqinghuan@mail.ustc.edu.cn>    
- <CAFEp6-2PjOg6wJ5SotsdGkkOvqeDHLbZo8w9s746LgfJTnpfvw@mail.gmail.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tn7ptamf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 704B91F00896;
+	Thu,  3 Dec 2026 14:56:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796309818;
+	bh=7yKxDOec6lZ5eNsHBmNIccxzl1NLipeyxM3LTtisVjI=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Tn7ptamfBM9UReVVX8bIbPvmIaiustHrVci4FMFQu9VmgPsB4A/G9lD5/Cs2QvSuV
+	 OdsX0RairNwAr8iN6wuWM9Mmve6QqwTdF2xSPt2w4NOowhgpgfoNKeF0S+kCQsyKNI
+	 fMspIarpbSXVCrzwfrDhG0xeHeni+ujj8wbzsMkXfWnBXbojAx1A5okX3TJVBgc/iX
+	 wDsZFhFZc/unYAI9Nrd28tFl5QxvCMSpz1dD81dn9+kere46uLb+je2WVQhQu0/mkn
+	 neI10U/YGP5tPUCgMNdR4nI79q4+29GdLFen/+24iycF65ueTMs9i7ZSRTDlv9u4DH
+	 3nGSpMmcXTLog==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from
+ DMA attributes
+In-Reply-To: <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <CGME20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d@eucas1p2.samsung.com>
+ <20261202095446.2029567-16-aneesh.kumar@kernel.org>
+ <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
+Date: Thu, 03 Dec 2026 20:26:42 +0530
+Message-ID: <yq5acxri2z11.fsf@kernel.org>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -68,43 +98,66 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:3pYKCgBHuCy9fhFrgoMjAQ--.651S2
-X-Coremail-Antispam: 1UD129KBjvdXoW7Xry3JF4kZF4kWFyrJr4rGrg_yoWDGrc_ur
-	W5Kr9rG3WqqFWqya1fGFy7uFZxKw4j9ry5Jr47Aan2k3s5ArZ8G398twn5Zr1xtayIyrnr
-	XrZ3G34Ika4jvjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUb28YjsxI4VWDJwAYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
-	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0
-	cI8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
-	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r4UMc
-	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCF04k2
-	0xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI
-	8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41l
-	IxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIx
-	AIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2
-	jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07je2NtUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREKB2sQqiJ67AAVst
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Loic,
-Sorry for the late reply, and thanks for reading it. Point by point:
+Marek Szyprowski <m.szyprowski@samsung.com> writes:
 
-1. Shape of the walk: taken, no change planned.
-2. The -ENOTUNIQ case is worse than a loud error: it hits the plain break
-   at camss-video.c:284-285, so the walk ends and the helper returns 0,
-   with nothing started, stopped or logged. Every entity on the walk has
-   one sink pad (camss-vfe.h:22-24, camss-csid.h:21-23), so the helper is
-   correct as used today.
-3. A VFE with two enabled source links is real for the pixel-path work,
-   but that loop is Bryan's series to shape and I would rather not guess
-   it here.
-4. Merge as-is or handle it now: still waiting for Bryan. If he wants it
-   now, v3 is three lines at 284 - treat -ENOLINK as the end of the
-   pipeline, return any other error - so an -ENOTUNIQ graph fails in
-   video_start_streaming instead of half-starting.
+> On 02.12.2026 10:54, Aneesh Kumar K.V (Arm) wrote:
+>> Confidential-computing shared DMA allocations require CMA backing memory
+>> to be aligned to the architecture shared-memory granule. Passing explicit
+>> alignment orders through the DMA allocation stack exposes this derived
+>> constraint to callers and requires separate preferred and mandatory valu=
+es.
+>>
+>> The DMA core already records whether an allocation needs shared backing =
+in
+>> __DMA_ATTR_ALLOC_CC_SHARED. Pass allocation attributes to the DMA-contig=
+uous
+>> entry points and derive the mandatory alignment there before calling CMA.
+>> Preserve the existing alignment clamping for ordinary allocations, while
+>> rejecting shared allocations whose granule exceeds CONFIG_CMA_ALIGNMENT =
+so
+>> callers can fall back to the page allocator.
+>
+> Do we really need to pass the information about required alignment to eve=
+ry
+> low-level allocator? I think that all low-level allocator obey the common=
+ rule
+> that the buffer is aligned to the nearest power-of-2 larger/equal to the
+> requested size.
+>
+> IMHO it would be much easier to ensure that the caller simply aligns the
+> requested buffer size=C2=A0to the shared-memory granule size?
+>
 
-No v3 has been sent; v2 still applies to current master.
-Regards, Qianhui
----
-Prepared with AI assistance (pi coding agent); reviewed and edited by me.
 
+We already round the size in paths such as dma_direct_alloc(), using
+cc_shared_round_size() before passing the rounded size to
+__dma_direct_alloc_pages() -> dma_alloc_contiguous().
+
+	if (mark_mem_decrypt) {
+		if (cc_shared_round_size(size, &shared_size))
+			return NULL;
+	}
+
+	/* we always manually zero the memory once we are done */
+	page =3D __dma_direct_alloc_pages(dev, size, gfp & ~__GFP_ZERO,
+					allow_highmem, attrs);
+
+
+But dma_alloc_contiguous() caps the alignment at CONFIG_CMA_ALIGNMENT
+(also documented in Kconfig). The rounded size alone cannot tell us the
+required minimum alignment. We pass the DMA attribute so the CMA
+allocation code can derive that minimum from the shared granule size and
+check it against CONFIG_CMA_ALIGNMENT.
+
+When the shared-memory granule's alignment order exceeds
+CONFIG_CMA_ALIGNMENT, we need to skip CMA so that the caller can fall
+back to the page allocator.
+
+Rather than passing an explicit alignment value through the call chain,
+I thought it was clearer to pass the DMA attribute and derive the
+required alignment where we check the CMA limit.
+
+-aneesh
