@@ -1,91 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293575;
-	b=Bo1A38pnzIpQDPSvta39OPUfEpvOOgSbPs2iN2abfbde6RfyQJ1s9wAxKr1T5/Y0wUVf
-	 Izz5tfU8RFBp3WtXfh62pgnDPYzX8FXVxGR1DSfRCw/alsDi/b3m1eOF6y4qauyAjh+FV
-	 13utz77o/wz/8JkpSV9lAaVqcJgz+i+3fcu845XnpRcqAWzfwnfyl5YvXgZK4RItajP+w
-	 PHmIt8b/YA1DGWpUa1O/5GCpIqhZL9VmytuQUzFUOkKKn+ohyAtjf4QpkFffXHDIAk452
-	 IqxB/53O9p7+I9o73mxM5oO3oKG9EjqlMN3pdPcLIk3LTP4HTWwkSEFA/kQmMZEecIg==
+	t=1796293822;
+	b=a9o4LBONjn4Jen4hxW4M7vyWVR5RRe7FarL92lQm6+RN3BYwQlF4jtXnG6cxhOqOH8LX
+	 9p07Q2pRv2yolC9eHaZNGOqn5MNk7p7o5+IvhZ0erdQoH6A03SZAJi+t0YZGhbkSOH3cr
+	 whkHRwh7c2fAqJmax/D8buNz8Mv0eGsqaYuiOQqjTRGflWMNFKac6bVNArmqq3Yd+KTi/
+	 rjStQQLPZKxtA/Sfq40n0u+WdlMVf1OLrJhMyYIUKKdWlW4p/i9Aob/4dNbtPEUrhxK0i
+	 j5CT01QliQ3SxpCr6e1B6shtKkWdCFG5w4NxgV/CqjUFcgn4DxTxjaGABBqdIW7Xp2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293575;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
-	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
-	 X-MBO-RS-META;
-	bh=M/4O09+KSgRA1yWqpMfrwKvVP1wT7+t+Pd9+LFXJgH0=;
-	b=AnnlLdH8oEmloPYfBbXjAv/RQ+WCb5n9553eMWJ0QbZZvd1rs22Zo+DoBn3q0mAiUlky
-	 Q9Qv+bVJv5UPXcoKJap4IZ+CbQlD0/CC2VpgJesjEKwxvN8HQ3Fr+sAcm1cnm/ndSisJ7
-	 NMVia4uqUqZgNTZfNOzCklFnXoSfOA91jLMPFAGAKHBxJ2KQPs+vWBnzsf9RyCpxqBwxG
-	 YtZ+/zqu+M0Y3/WajSabvo/6LVvcbjMFwvzguC/8pyIolcfQQDN+QAWMUW89LPoPwAxAS
-	 xaHzByllGRRRIBuvRBK16TdZzxaxylzdn6sihjiduTIRYkGIZrYFc6DApn84BYi30UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293822;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=LsI+FxS5bpJ+KBEwSNhaCkPp5cnA8i3HFxihKyNCA8M=;
+	b=qPL5aRfUszLwP9eF9Nj1qwDooWHL5sGb0EqcTgUJfCrrLhMnsr4uK87ymNMmBCS1ILsS
+	 CpKug6igcgXIArbeg23Ioy1IrZgacYI3347+h3tnl6YXpESrKLwraHQ24cllJwjIM9obn
+	 rp5nYof7DAWVMWIrUbqOqonnFj7+HNwprIId0vuwJducwQ4wE+H/GiyHiTqEfndgQKxUV
+	 UKCd77S/H7rInu7htO19m/mqcVUnYoN2xY1xOhLC0tOCWJouZUgAegx4K5TFVB8YASmJr
+	 zdsKsgzw7mawZEZMmjd3q/96ohk9+KhoLOOFdufsw3z3cEsJ4qJXXIF5hUejc3/2khw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=f9cldh1M;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=RGg2JWHW;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0035606A322;
-	Thu,  3 Dec 2026 10:26:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0035606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA97A606A322;
+	Thu,  3 Dec 2026 10:30:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA97A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=f9cldh1M
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jg9l72fQbz8tx7;
-	Thu, 03 Dec 2026 11:26:11 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796293571; h=from:from:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=M/4O09+KSgRA1yWqpMfrwKvVP1wT7+t+Pd9+LFXJgH0=;
-	b=f9cldh1Mzl6VgO/Ba2rJBV2zPH8YSp6+5cZRPWZZhNai2n+NjIHr/eOwpXXH9gBmkXdiXP
-	hGiBUe7U+hstNOxSOhbU4TD5CZVo1O9OmMyLTax3GuAKzRHOOygWpjd8xuUzA/KHkxFJD4
-	ZBOPDVrd2NsbBx8JnfWrI0ygtLFA7B5mxKRWORVHlYCve5xardgyzrTYmS9zpdP4+q+tCv
-	o9Nz+rr2wiclioRN/3CvF9n1N0lE4hsEWnrLal4ADBiMtWg+jeC9Lv/Pt6bWSjtrdLuiKo
-	t+ldNOXTY0VyCa/1/dJ4Kx9w7ryt0GXlKqU8uUjrD9jU+7O9GZkn0WpgksgjfQ==
-Message-ID: <0475e49c9ef2c122f784f2fd449eb48e731ba1ee.camel@mailbox.org>
-Subject: Re: [PATCH v3 1/9] rust: rcu: Add RcuState
-From: Philipp Stanner <phasta@mailbox.org>
-Reply-To: phasta@kernel.org
-To: Gary Guo <gary@garyguo.net>, Philipp Stanner <phasta@kernel.org>, Miguel
- Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
- =?ISO-8859-1?Q?Bj=F6rn?= Roy Baron	 <bjorn3_gh@protonmail.com>, Benno
- Lossin <lossin@kernel.org>, Andreas Hindborg	 <a.hindborg@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross	 <tmgross@umich.edu>,
- Danilo Krummrich <dakr@kernel.org>, Daniel Almeida	
- <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, Onur =?ISO-8859-1?Q?=D6zkan?=
- <work@onurozkan.dev>, Sumit Semwal	 <sumit.semwal@linaro.org>, Christian
- =?ISO-8859-1?Q?K=F6nig?=	 <christian.koenig@amd.com>, Matthew Brost
- <matthew.brost@intel.com>, David Airlie <airlied@gmail.com>, Simona Vetter
- <simona@ffwll.ch>, "Paul E. McKenney"	 <paulmck@kernel.org>, Frederic
- Weisbecker <frederic@kernel.org>, Neeraj Upadhyay
- <neeraj.upadhyay@kernel.org>, Joel Fernandes <joelagnelf@nvidia.com>, Josh
- Triplett	 <josh@joshtriplett.org>, Uladzislau Rezki <urezki@gmail.com>,
- Steven Rostedt	 <rostedt@goodmis.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>,  Lai Jiangshan <jiangshanlai@gmail.com>,
- Zqiang <qiang.zhang@linux.dev>, Lyude Paul <lyude@redhat.com>, "Joel
- Fernandes (NVIDIA)" <joel@joelfernandes.org>, Boris Brezillon
- <boris.brezillon@collabora.com>, Yuvan Shen	 <yuvi.shen@outlook.com>
-Cc: rust-for-linux@vger.kernel.org, linux-media@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, rcu@vger.kernel.org
-Date: Thu, 03 Dec 2026 11:26:07 +0100
-In-Reply-To: <DNAETMXKVD6W.235BUDGLHC8QH@garyguo.net>
-References: <20261202113914.1660411-2-phasta@kernel.org>
-	 <20261202113914.1660411-3-phasta@kernel.org>
-	 <DNAETMXKVD6W.235BUDGLHC8QH@garyguo.net>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=RGg2JWHW
+Received: from killaraus.ideasonboard.com (fp7965754b.ap.nuro.jp [121.101.117.75])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 9BAB4BC;
+	Thu,  3 Dec 2026 11:27:39 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796293660;
+	bh=WjUdpM2NZXAkTJiDxWOBSqyoz4VIgRvyLNZ48a2cJ+k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=RGg2JWHWmGWIPFHIHEEwZgc25gvdNrJOoJlG1DIXzU5B0IaTg1tnfGUV0sSdVLBgH
+	 v90tlH/FIVEWKPescqu4YGV+w+m0v2hMnnE6ZT2EFpwO9kh3jlhPpsbTdP27T0b0Bn
+	 g4ptVuMZK5m37a4u/WeHNpKfDJed0ybjUTmvYuiU=
+Date: Thu, 3 Dec 2026 19:30:15 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Martin Kepplinger-Novakovic <martink@posteo.de>,
+	Rui Miguel Silva <rmfrfs@gmail.com>,
+	Purism Kernel Team <kernel@puri.sm>,
+	Bryan O'Donoghue <bod@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, guoniu.zhou@oss.nxp.com,
+	Frank Li <Frank.Li@nxp.com>, imx@lists.linux.dev,
+	linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, Alice Yuan <alice.yuan@nxp.com>
+Subject: Re: [PATCH] media: imx-mipi-csis: add support for
+ MEDIA_BUS_FMT_YUYV8_1X16
+Message-ID: <20261203103015.GA325850@killaraus.ideasonboard.com>
+References: <20261009-csis_sam-v1-1-81f2b0fb76ef@oss.nxp.com>
+ <179443170878.3989516.10436477074407728108.b4-ty@b4>
+ <20261111213721.GA449775@killaraus.ideasonboard.com>
+ <avTkTKerXE1RoLuO@SMW015318>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -95,59 +73,48 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MBO-RS-ID: 8a84d19cb304a0d38a5
-X-MBO-RS-META: a1a8enoi6qi9perq9srfetcrsctxmeyy
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <avTkTKerXE1RoLuO@SMW015318>
 
-On Wed, 2026-12-02 at 17:06 +0000, Gary Guo wrote:
-> On Wed Dec 2, 2026 at 11:39 AM GMT, Philipp Stanner wrote:
-> > Currently, Rust's RCU abstractions only provide a full
-> > synchronize_rcu(). Many users, however, only want to wait for one grace
-> > period if a specific grace period has not already passed.
-> >=20
-> > Add RcuState, an object identifying a grace period, and implement a
-> > method to conditionally synchronize for that grace period.
-> >=20
-> > Signed-off-by: Philipp Stanner <phasta@kernel.org>
-> > Suggested-by: Gary Guo <gary@garyguo.net>
->=20
-> Please ensure `#[inline]` is added as Sashiko points out.
->=20
-> Acked-by: Gary Guo <gary@garyguo.net>
+Hi Frank,
 
-Thx for the Ack
+On Wed, Nov 11, 2026 at 03:55:24PM -0600, Frank Li wrote:
+> On Wed, Nov 11, 2026 at 11:37:21PM +0200, Laurent Pinchart wrote:
+> > On Wed, Nov 11, 2026 at 04:15:09PM -0500, Frank.Li@oss.nxp.com wrote:
+> > > From: Frank Li <Frank.Li@nxp.com>
+> > >
+> > > On Fri, 09 Oct 2026 18:58:41 +0800, guoniu.zhou@oss.nxp.com wrote:
+> > > > Add MEDIA_BUS_FMT_YUYV8_1X16 to the list of supported bus formats.
+> > > >
+> > > > The format uses the same CSI-2 YUV422 8-bit data type and 16-bit
+> > > > parallel bus width as MEDIA_BUS_FMT_UYVY8_1X16, but with a different
+> > > > component ordering. Supporting YUYV allows sensors and bridge devices
+> > > > that output YUYV formatted YUV422 data to be used with the i.MX MIPI
+> > > > CSIS driver without requiring format conversion.
+> > > >
+> > > > [...]
+> > >
+> > > Applied, thanks!
+> > >
+> > > [1/1] media: imx-mipi-csis: add support for MEDIA_BUS_FMT_YUYV8_1X16
+> > >       commit: 3fccdc8f246af658716b8b64393253b28838f355
+> >
+> > I have applied this to my tree already. Please don't handle
+> > imx-mipi-csis yourself.
+> 
+> It is okay, but
+> 
+> I have not seen you sent out "applied" email and at patchwork, have not
+> marked delegate under your names
+> https://patchwork.linuxtv.org/project/linux-media/patch/20261009-csis_sam-v1-1-81f2b0fb76ef@oss.nxp.com/
+> 
+> If you plan take care it, can you mark it patchwork or send out applied
+> email to avoid confuse?
 
-in this case inline is kind of non-controversial, but I still don't get
-what the inline-rules are for Rust.
+I'll send better notifications going forward. Sorry about that.
 
-Sashiko-bro for example also wants this to be inline, which does not
-seem reasonable to me for status():
+-- 
+Regards,
 
-
-    unsafe fn __status(&self) -> Result {
-        // SAFETY: Safe by the function's safety requirements.
-        let res =3D unsafe { (*self.as_raw()).error };
-
-        to_result(res)
-    }
-
-    /// Query a fence's status at the moment of the function call.
-    ///
-    /// If it is signaled, return the fence's result, i.e., determine if it=
- was
-    /// signaled with an error.
-    pub fn status(&self) -> Poll<Result> {
-        // SAFETY: `self` is valid.
-        if unsafe { bindings::dma_fence_is_signaled(self.as_raw()) } {
-            // SAFETY: The fence is signaled. The C backend ensures orderin=
-g.
-            let status =3D unsafe { self.__status() };
-
-            return Poll::Ready(status);
-        }
-
-        Poll::Pending
-    }
-
-In C we spent years explaining to people that the compiler should
-decide what to inline, with only some exceptions. Yet for Rust we shall
-decide ourselves. Why?
+Laurent Pinchart
