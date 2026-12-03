@@ -1,55 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796308179;
-	b=VJILzjEe/trUqxMCK5r0Rl3eokSRTUiIfo2S4gesmwtYvXmKtaZCheyRbXcQlAfv5D0b
-	 e+8fkaLEs8zonLH7rxAh47xOR+qJGWKobct+ZjPRCn6qHlvNOdqA0f+5ov0tXwkA6erB4
-	 7rf4nd7HjlKC5XzBKguzK+hg2KLdU7rZm8rIO5EBe9oc2O/SuhNu4DL5CvTkHgcg4zQaX
-	 ZJvIMonLFFk9gOnpTx4YvOEYoWMKfgV+/YCkrWa6OmSsiTADocXJ3XjPQfHZQzAbu/kYq
-	 3Tzw7lMMXCNtDh1NWIzTTekPO5ebJqgls6IQHntdq56hEB/wINkKByShfPYNXeI/tBw==
+	t=1796308686;
+	b=MuGqY4aC3vsRtkruQ50GuYUyJnEp/iXllaw1Vo9d3NZpZxR1T+f7YmsVVyzoGZCMQs2o
+	 bSPtTUhYiFoN9732g6U7K2M6uugyNPM7gwL64xhVF26ZJ8llz64J+TEfu5qxzvtyxxR/K
+	 mEs7+BR9w+ydLm1uCT9qfSgAwwlsWdZgCpRRB3H7SGtf4qWGEolMeVj9rtXD3irjVEzHs
+	 5jRDOWDd6D7235ZY6KzitYsdvDPB3O+fWeOt7DyeMqkdpDBBXIXLKez/Kxjn3oFmHapIO
+	 p8o3h+DAT5ftJs1x3U1qN/xzvQiLo3m+f9msqiQ3elnKAAq7PZBN93uCYViXqmSHKdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796308179;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=K3EtgI/cpHha1lFDJVkM8/Ye1EWxmw309IJRLgweIG8=;
-	b=fytrzSkME2kR89E+OqmcfxWuDk/aSjrflv8V+z6UPy60r99y/1VJFBePJmwUyMQ504Aw
-	 BD78A6iWT4t+S+xRfJYwYl3TRqCZoumJH8Iudnz+uHW3Yf4cTtDOVNM8eFhiqKeGVP+1Z
-	 qPolHRJ8QuohDfYKWJKcPm4YlT38No6TDhOcNhoRlYK9uBZ6E/izK6mnaTY0fqw9U7m46
-	 xmsdcUYohR6G5wSKJLyaAqynVdWuwIMQmL3zwqAjw6YECuCAukHiZs5SW3GyfvYLXHFmc
-	 a7NCbM80lOCZo1z0L4hc2dBMZ516aOZsXzM3GtEW0RUif6o1zymwPtA4GcogG7+PiCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308686;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=MglQHv94OfOpnnO5DzRjTVhUg0ufYuB2e8wK9a2KcLk=;
+	b=R4W8Xse1Ki7il7xHrHXq+IeMHb66sl6+48TPnMJrSQuuCNUSYpS6eblAZlGOsLmrpCYN
+	 1wiw17ecBswIg50PmudB6RFrqxyrwUKyx2BC34iEYU/OYrrbhd/GDbA3+UqHyoZpIp33e
+	 Ogk3dguc01ORkPaiOuDLu3lGXaucIfGqQMJMFF8SOgukdW/86uSu9EwLfDbW4zth4Tk/W
+	 lZ57X/NsxQ2fjVjAykULBfTAy/S2nop+Z7lE6vOT2w8576m1dJpYjsfv9KEfdW9JDOzh3
+	 QfQKMSqrdlobqXXQce3zCmKP7LyLdmEp99iFp6cVaefEpLiGNtK6d4xUcLwBBbaG5fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g01q0BMa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED57606A335
-	for <linux-media@vger.kernel.org>; Thu,  3 Dec 2026 14:29:39 +0000 (UTC)
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=OqUAgsiL;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0BB8A606A32D;
+	Thu,  3 Dec 2026 14:38:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BB8A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g01q0BMa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C33391F0093A
-	for <linux-media@vger.kernel.org>; Thu,  3 Dec 2026 14:29:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796308178;
-	bh=K3EtgI/cpHha1lFDJVkM8/Ye1EWxmw309IJRLgweIG8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=g01q0BMawr1f49ZLSNc1uwtGcnAsQZCKa0GRtcZzyNsE9E8ZQHMIoOkiIilSCWChF
-	 GItuwA8/5IuuBbakxFvLEm2rl8KAYtGv51hD9Oadqi4fGrRqV6aBpKrh1mKPhhP1UF
-	 J8D7/0khRUAucupINyeFiSXp9lRdeBElLlLiwT6J0w+9a9KB2ywh+TSGrL0kM96k9I
-	 APPsgZ6k8WMZ6IP8Cb7mPjF9/RSDCPIx8RnSJCTu/o8PfacbA3Zf22nDRCGmFKJdti
-	 ehraBDYYX9EZd1oZF/PhUx88+biYdG8dkIjhHJVdI18su9c1ExoUsRR2LwCtntNjmM
-	 DLU6YgqFAPgRQ==
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3acd239776cso126715541fa.0
-        for <linux-media@vger.kernel.org>; Thu, 03 Dec 2026 06:29:38 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFvdimah6hnkpKpKF8Fo/lnBLmHlSyEuGv8rsaSKgep8rMaWL7ZyMGqqnzc7RjAmOPRdY6DvvNl7Fb8Ag==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/IItCoN3jfjNUuJAdJ/cwfGLFYxcbdHU83L9fhw8We5tPKUPVK
-	EyuXHwwTooGg1AXSNtHA9QQjoKcM3R2Or6p/ie8o8JQmHYj2VUYu+la23N+KmulWXI4Pldl43xj
-	ICEI+y2iInw8RES1hOw2k/bk8LefjrtA=
-X-Received: by 2002:a05:6512:3043:b0:5c1:ac74:db7a with SMTP id
- 2adb3069b0e04-5c1bc67f0edmr12429255e87.4.1796308177571; Thu, 03 Dec 2026
- 06:29:37 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=OqUAgsiL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=MglQHv94OfOpnnO5DzRjT
+	VhUg0ufYuB2e8wK9a2KcLk=; b=OqUAgsiLhGK3aGCE0l25ByaxB77jscv3tYef7
+	NqcIfdNUVSJ9R+oXUX+W7c9dkXbrLUqtYHxTrlWGY2hGb4LjrwVIMRa+B7ZtVP5t
+	fPpC8mruP9a9RHcXThM3Qb+Tpf7Rg5EHdUawufC004PuOAJbb3n9Ys4UQcWng/3F
+	xECZE0=
+Received: from [127.0.1.1] (unknown [114.214.181.162])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgBHuCy9fhFrgoMjAQ--.651S2;
+	Thu, 03 Dec 2026 22:37:49 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] media: camss: video: factor pipeline stream on/off
+ into a helper
+Date: Thu, 03 Dec 2026 22:37:49 +0800
+Message-ID: <179630866936.3175234.9569113122711398222@mail.ustc.edu.cn>
+In-Reply-To:
+ <CAFEp6-2PjOg6wJ5SotsdGkkOvqeDHLbZo8w9s746LgfJTnpfvw@mail.gmail.com>
+References: <20261031041154.308030-1-xiaqinghuan@mail.ustc.edu.cn>    
+ <20261031041154.308030-3-xiaqinghuan@mail.ustc.edu.cn>    
+ <CAFEp6-2PjOg6wJ5SotsdGkkOvqeDHLbZo8w9s746LgfJTnpfvw@mail.gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -59,35 +68,43 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202-mali-c55-irq-supend-resume-v4-1-74cbed02e1c4@kernel.org> <axArDhcm7k4WfU7x@zed>
-In-Reply-To: <axArDhcm7k4WfU7x@zed>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 3 Dec 2026 15:29:24 +0100
-X-Gmail-Original-Message-ID: <CAD++jLn+TNM6Bm4LHvydkqvZvL=4CU1O3bSqEpWOX3eojm=htg@mail.gmail.com>
-X-Gm-Features: Aa3M54q1CeiY9EJYCmvs7AvQnzGIUOyd8JUXsyZgtIzC9VCborEyzDsI1uZEwgM
-Message-ID: <CAD++jLn+TNM6Bm4LHvydkqvZvL=4CU1O3bSqEpWOX3eojm=htg@mail.gmail.com>
-Subject: Re: [PATCH v4] media: mali-c55: Keep IRQ requested during suspend
-To: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Cc: Li Youhong <dayou5941@163.com>, Daniel Scally <dan.scally@ideasonboard.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil <hverkuil+cisco@kernel.org>, 
-	Nayden Kanchev <nayden.kanchev@arm.com>, linux-media@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-CM-TRANSID:3pYKCgBHuCy9fhFrgoMjAQ--.651S2
+X-Coremail-Antispam: 1UD129KBjvdXoW7Xry3JF4kZF4kWFyrJr4rGrg_yoWDGrc_ur
+	W5Kr9rG3WqqFWqya1fGFy7uFZxKw4j9ry5Jr47Aan2k3s5ArZ8G398twn5Zr1xtayIyrnr
+	XrZ3G34Ika4jvjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUb28YjsxI4VWDJwAYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
+	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r4UMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCF04k2
+	0xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI
+	8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41l
+	IxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIx
+	AIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2
+	jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07je2NtUUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREKB2sQqiJ67AAVst
 
-On Wed, Dec 2, 2026 at 3:31=E2=80=AFPM Jacopo Mondi
-<jacopo.mondi@ideasonboard.com> wrote:
+Hi Loic,
+Sorry for the late reply, and thanks for reading it. Point by point:
 
-> Ack, I feel this version is easier to grasp, thanks!
->
-> Reviewed-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+1. Shape of the walk: taken, no change planned.
+2. The -ENOTUNIQ case is worse than a loud error: it hits the plain break
+   at camss-video.c:284-285, so the walk ends and the helper returns 0,
+   with nothing started, stopped or logged. Every entity on the walk has
+   one sink pad (camss-vfe.h:22-24, camss-csid.h:21-23), so the helper is
+   correct as used today.
+3. A VFE with two enabled source links is real for the pixel-path work,
+   but that loop is Bryan's series to shape and I would rather not guess
+   it here.
+4. Merge as-is or handle it now: still waiting for Bryan. If he wants it
+   now, v3 is three lines at 284 - treat -ENOLINK as the end of the
+   pipeline, return any other error - so an -ENOTUNIQ graph fails in
+   video_start_streaming instead of half-starting.
 
-Thanks!
+No v3 has been sent; v2 still applies to current master.
+Regards, Qianhui
+---
+Prepared with AI assistance (pi coding agent); reviewed and edited by me.
 
-> I already sent the PR for v7.5 but maybe there still is a little time
-> to sneak this one in ?
-
-Maybe Mauro can apply it directly?
-
-Yours,
-Linus Walleij
