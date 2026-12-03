@@ -1,112 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316834;
-	b=s03usAQ0d3jCr7BvcROXKISUK0tIcGEqCcGxfvuy/Psgsb1EAYIAxWYO1QYKu1zvLt7F
-	 4f5icm2FirlPAYZh56zuHHBqYsc1y5vl92wzPXLr1EmSVtNYBwQFdPUNZTjDOaXkcfwbO
-	 HCJZz7JyrsaGICQSK9K+LH01UV3/+o9yRUeDqC6ZcHrbQWVopOA+QGW1BkT5yisIktVQ1
-	 zA5WQY16noNeRWv3ZlaHTGjvHiOeSwHA/kdH4QZ2NmzNEl3tH6MmHX/sEquvlVL1w63Qk
-	 fF6SzLEXqXB3uVchh4MP9HgYwD6P7dMkCp73cOid8r/hgbh1SN6KGgcRrjKtqvcF7Yg==
+	t=1796316836;
+	b=AHNMGckhTwuotuEZAqdqKTbURKKnW/T4/DSyY2fvAzx68/OIjDZb0JXil7EhmTr/wwW3
+	 KFpMqLJNcD+Qnv35Cl5C9v9qsXE+B5bGtzX4rdBgm5ObxUFaVvUGewqmbGvDK0hXp0cho
+	 LXcI2p8mKO3UCf+8Gz2Be6UMB3AzDyTD12h39r1yvYrA47fjFZA3GwHCWdk22BXDMaBCZ
+	 qq77TKXk9tD6uIhD2nS7nE+KN9eXVqgAbFJ0chj2v/h21EYuPJL+g7Idt9VYuIhuISTrs
+	 guQ6EAvikCGX9pRI2dFLU5/jiAE1/aJDvlwnAgg0tpG2v9aOt2vcwSzoRhmj5KKX/cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316834;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316836;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=2jRSMzTbrlhz8P387xOxNYbvNBDCXoMZtXwpUfZ168M=;
-	b=WIOMHdRIicme5/Pccb7FZAAgjkdIuEad5TFCEOL6FOoP75UqaWx7H3dbggqd21qDXjlS
-	 gTJHxq5Wx+kK3q04Gfl+qvf1yWMIfK3Cky3gMbAntzezbZdj5w9QPuFwlgNY7AeQpSDXk
-	 4z2vV6PCXyHxvhoej6ASWGWwV5F28oxgS8c+msq68xi1iQOoyoieK2IZBx1+2yiuUnSnp
-	 j+Qg2DCRPClBqaSE0pG0VvqxIi2xCjaM7Zxe9+PLQ84qm7vtMzScqjsTpANaziB9dXZwU
-	 Sj/0fxFbLxs32LriLWsgDohLgIzeFSgzg3aLtTxiZYlA/KpDWk8+enSlQ9uQ1Iv5Lwg==
+	bh=ImwyBFQWbUwd0t6IuX9ZETXjo06rtL2tWGsBWX/ypLk=;
+	b=LzPTkV5PJURRtuyhwNbG2NWVEocfLB8onAEA2CbbNxFjJuNC4Mo8c/TcOVsKUqWroscz
+	 r75sp0+YvkW4MHNtnlRdSazf5S4aiXtH7f4UOtqDQPaWB5kbMaDTpsnJTCgJwnpitOVOv
+	 ZYJquraEBLina1CVtQN6AcrSQpPIROYQR6ATRtZhnWUUQRrmXgFYFIMYtPaiMwj6m57ai
+	 oQ2izHetYPST2WJXp/jSZuhywIjLgUNNnpTeAQwazYKVLElu/Q1OIkqeTYV3eNHm2QEuZ
+	 PNb2H6gtDl72NA3FUnVLhi0mjGVLfPTW640gg7dVkA93CjGAdQaQHZp5HUvqsnt9pOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MJR0X8jI;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SX7bNzVS;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NKPqmBbA;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KsP4ic+I;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D8DC60A380F
-	for <linux-media@vger.kernel.org>; Thu,  3 Dec 2026 16:53:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D8DC60A380F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B0360A381D
+	for <linux-media@vger.kernel.org>; Thu,  3 Dec 2026 16:53:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4B0360A381D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MJR0X8jI;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SX7bNzVS
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3FmQPd2433136
-	for <linux-media@vger.kernel.org>; Thu, 3 Dec 2026 16:53:53 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NKPqmBbA;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KsP4ic+I
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3Gr6hr1992475
+	for <linux-media@vger.kernel.org>; Thu, 3 Dec 2026 16:53:54 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	2jRSMzTbrlhz8P387xOxNYbvNBDCXoMZtXwpUfZ168M=; b=MJR0X8jIFDFY+pFF
-	sDTrPQ9ceRuq+iQcjxjaITqYvnR7xP15BZapj2KIIeNsmn0JwQ1631Skv4YYWU4b
-	auVFUe2PQ/1+UCGuwLbEPmEKbrorJHwHZAscawO74zdS83jdXX1zVcLqTXbme4d1
-	9nz5ORGN+fnROrTqXCLnKF5cvof3bHFNBAC2utMjaluf8uZioZ2tNaCX7Kcly/p4
-	xsbYAkxFRnqqmzwyV8VmxeI4BSYq85rERlAdu4KEDF3mM//zWlwg/lAxuB26Fl9J
-	aZLX78CmNIKUrNNiwc02acW1QIkj6r8uw5pOVyHqtR/q8h4/Mp3zxl7XTsQR5t0j
-	AEsz9A==
-Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb6duspng-1
+	ImwyBFQWbUwd0t6IuX9ZETXjo06rtL2tWGsBWX/ypLk=; b=NKPqmBbACiPdKB8J
+	JEoIjb8gEuOQ3DPGCFO9VWjhNJ2m0nlAOxtdOibrH3tPSgbUR9YfTfEK1ZG5AzAh
+	uaLL2I5NtI3hcuYq7q5GRPIi/3Ax4YKkcfL6vUULCgeSFuNn/4QTFRO7cgHpQfaT
+	eCl4En6dWzjbO+DqNYjIWhTugXNDO8C36K6s3G24q14dlDntAUJM8A9EL6bDIj+q
+	eJ6KZVVgPjABqlfhPM4wiyWoyes4y8dkQPPOpKAJC64yJtZKjpauwa0zAq5VfDu1
+	i3X8n9WwC17Bvcmt9UyEuDe3/pmRpLIskwciVXnW4HUucnYa1BM952EDVc89oaX0
+	2MCrdw==
+Received: from mail-vs1-f72.google.com (mail-vs1-f72.google.com [209.85.217.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbcbc003u-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Thu, 03 Dec 2026 16:53:53 +0000 (GMT)
-Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7d57f6ea49bso22264137.2
-        for <linux-media@vger.kernel.org>; Thu, 03 Dec 2026 08:53:53 -0800 (PST)
+	for <linux-media@vger.kernel.org>; Thu, 03 Dec 2026 16:53:54 +0000 (GMT)
+Received: by mail-vs1-f72.google.com with SMTP id ada2fe7eead31-7cc37ee6562so19589137.1
+        for <linux-media@vger.kernel.org>; Thu, 03 Dec 2026 08:53:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796316832; x=1796921632; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796316834; x=1796921634; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2jRSMzTbrlhz8P387xOxNYbvNBDCXoMZtXwpUfZ168M=;
-        b=SX7bNzVSsJFO0WGd/Q+zypiKWhoMN8fGVhLi7N0Hmq2+y2QgZmjoUtfn+D2AhyuOrG
-         2GxbAIbfoCLFbCLrecznAXJZGnbQWKk8hO1EjS513BKuq+werB48bhbkyLb5u3chcTXC
-         XxD6A2y9g7Y8v4ArP2P8M8ZvogiDRTRFELFix3st4rhYE81osxOxaseOWwguu1HP0PVN
-         +d2V41UgH3hLCGbU9X1lRjjP8EPSn/PYUexTGohwgBIbWMTTP6tvnpCYbEYf07bjmb2X
-         r9fwUE8IlbIdLdtvC+vb0nzG/yR7TUEn1BFNbLvDCwWMlxtOpOATS1ydLqUhsSJAOQTr
-         tyVA==
+        bh=ImwyBFQWbUwd0t6IuX9ZETXjo06rtL2tWGsBWX/ypLk=;
+        b=KsP4ic+ITHMbNa2an/qrgWT3FW6TUbmyq4jHWqy6bwyxoa/uwrMxhPbibhtW/XE8ko
+         p+zJawbPKbKdfTqRJOqoVWSrgymp5DmaA1VmpXRSI4b3Qis1T1WNfY9iAnoVqxKyVISl
+         YOySBfCih3BYXI57V0oFbsdHfpAzD4eN+ErAbr7A730cl3Zqkjh0ysRexkiNEcEsMeB6
+         4bVZRvBR6wvCGeujRtc8wOQD+jI3KccGSmthOp3X9CnqIydfK48uraK8E92ukkGyGs5+
+         8xpebKWTP3zX8lha8pnqVY6T17t49xfAECAEMf3e+V7SeMY6iv+arsJe0XwMNJe/e84l
+         939Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796316832; x=1796921632;
+        d=1e100.net; s=20260707; t=1796316834; x=1796921634;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2jRSMzTbrlhz8P387xOxNYbvNBDCXoMZtXwpUfZ168M=;
-        b=ZnP1j/jYBAg0CNjCFYdfBHQj5YrLk6kNoWIjjbuhQtf88jkSLw0xVxZ6VNvhWfFRFp
-         aJojlaTGVfuh2qb8HTFo11FIWdGpe0KJjGJY/KeWels2DJ8dKB0xX2DX3zc759S6jpm5
-         iqnd58JEJ89lfWowANyd0gVyQqsAifY/a/W2LRHeyNAuqjvi7/wAQ3q9wXVR4EezdAYw
-         0Z64taj8MPSStlJJwNAbBbaG7E1bJsVOV6n372t64DvFRTeYdMraXHwQeSAn6MHfpuOP
-         R5rd2x6VvkLWdMBwTNNJiTenqpPEiONHuIPusyrlb+u8rHaMXo3ETYnKgb9QOv5n98RI
-         8alw==
-X-Gm-Message-State: APuU4Z9TZ8IrkoCOASXgiNOnN8wkeL+S7AUc9FNpM4Nmi6F73JfkW0ox
-	RfjaFDUYh6yHA4noIUSopJQtj31zpt/Wy6i7U53Ru7CQxOJ1Fw8bIixW+ruTOBeEikwp6CDm9kT
-	GnjRHmCfG7LFp7uCoPkuKXCac0sfKr0BO8Kc3oeGcyAFGGpc/TY6/rWNXVqorBnVAoA==
-X-Gm-Gg: AZFdTZcZzoNUTmIi7HYY7WgVb/BckpsLqFKATNjk0tszHodAuqIMmE5nNkU4l1j3rm9
-	rHZAO3dJfeHxGYypE/8GC6doB4Y9wCaY+qOoxWpR3BbM5+wIV4qOzNikrBFhfswi+ffU6A0iuZb
-	PiF5y5OTLq/SnT7slZHq7cbLvPGmZSgBqB5H0t0Gtpb8R+GmJwC8e36CgErRyDysxWL3HN/sP+J
-	hHfsHuh0DWb3RzicThs1FFlP5KA67pUtsmBf+OGJHqp6/jN02eFqiGJMN3ITop1Hy7s1JTEPN+F
-	PPSCm6icpBJqijo4arPitAflchUPM5bLDht4eM0AMxShoAp7b90sIsPrgehZJNgLBImfeB8lBSD
-	QaYBVfKOTrdbtkLfEfZ6sbs5txkUR2xaQAiHEIm09i9N5ZVkfm3YkTui2rkdQy45iSRUOlc1r9d
-	WwwXKOGcSdzJ2pGQeZtYSyCQoBeRYeO3681lxe0j4+NBdIwnAQjRVxJWOcjCDXCsFBjc6npiOPR
-	/ljcXyPukUX49u8HL8RBF9He2Sd
-X-Received: by 2002:a05:6102:a52:b0:7d0:9587:1b99 with SMTP id ada2fe7eead31-7d71e344b33mr29413731137.0.1796316832461;
-        Thu, 03 Dec 2026 08:53:52 -0800 (PST)
-X-Received: by 2002:a05:6102:a52:b0:7d0:9587:1b99 with SMTP id ada2fe7eead31-7d71e344b33mr29413699137.0.1796316831948;
-        Thu, 03 Dec 2026 08:53:51 -0800 (PST)
+        bh=ImwyBFQWbUwd0t6IuX9ZETXjo06rtL2tWGsBWX/ypLk=;
+        b=XvofnF29Q4AmiKfBRZjxW7VyZxQGmNjTMf+8YlMv9oXTo2gDVNeSUBr+75TAMytyL2
+         zAbWTsQRHcNzWtHKYdtMbExqSTVkUuiT4Zp5jVD4tl/LLZuEkqXdoawkbRQSDw/Clhq9
+         EJ4ZVupjFW5SW/XmvIe48jk/kylofaVZ+KtqCSui90v21w75t9O2cKGjjYYbIt6AYx9i
+         LMEJxHzv5QNEp5qGubNnsZ1ZRsOsTfYx3/kIbD3Jy43jK6fWZOamTwXKbExy+Y+HAZIS
+         63J3HaE4IvLlzHSnSqSLxlNLwHhnw5RmRDMpUkHIv5/9V+zAHhvU8qhSdB7HanNVPfwy
+         7BRw==
+X-Gm-Message-State: APuU4Z/QcRH975Zfj6fa7iJi0zQvusmIvuBXW0X05i5i948HvlPD3R/Y
+	o+lnyYpHJHthe7lGNi65zj3/CwWvgTi+jrhrxrvmE9Tx5q93BgGlGOA+3hx1IWKYT4yX5Slpizu
+	HIqVPP+JVmQVWbtWsJyOi3+whAJHpMx5rUngqPJ4E38HDTyv1On3e9UTbcxtM7lZqj5cD9PLarK
+	by
+X-Gm-Gg: AZFdTZeA5EK03jGv/4qdXsIvKmhWOlK3MIsW/WsJes0Ou0Hl3On1MK1rBZCYi/cccqB
+	wc0bvGoTbeXLNqvEHCW2K2xHjtIySTV4Bqgom1TaFHB/ORCSn4k6YkHqKjH6lOrdDwaVp1T+2Q5
+	z1zdxYQ0Tyjyxp6SYXUM517sCXz+m0DuPPnbrpxnf8UCO1KJuGmJS5gwUUwjtffaJS83EQG2J3H
+	nQfAdLp7OnEz4taawnKbZCixkyWxVOxSFNZUOvE7OkU+XIr7cvQXzybNNUQ2fNpzsOI6EjDsGGo
+	fJfN1FB+sSoqoldTZYajOiJXXQwKb7hM4fuOQCkIBmTosk0PzNbsb6Aacj26j3mwmCgtXmNirjK
+	V6F+gVJs7YAMo8oTHKbAtfjPtwch72MO+i5UXhBv5NLVuzY+0d9DddRLWEbUHjrRRGA77Yq3GR/
+	/DR6zk9g+WxD0/k5lT213BNUu9F/w81p7VrPP9MocUAYACHvXJcUKNSRlY2+IP2pTRWHpIGrfrv
+	RfTBa/KvuaglRVoUZXpmvg6pzzW
+X-Received: by 2002:a05:6102:f86:b0:7d6:5e38:3418 with SMTP id ada2fe7eead31-7d72b361662mr25278897137.1.1796316833842;
+        Thu, 03 Dec 2026 08:53:53 -0800 (PST)
+X-Received: by 2002:a05:6102:f86:b0:7d6:5e38:3418 with SMTP id ada2fe7eead31-7d72b361662mr25278878137.1.1796316833284;
+        Thu, 03 Dec 2026 08:53:53 -0800 (PST)
 Received: from QCOM-eG0v1AUPpu.na.qualcomm.com ([2a01:e0a:830:450:2022:3328:5af7:2b49])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm179348f8f.41.2026.12.03.08.53.50
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm179348f8f.41.2026.12.03.08.53.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 08:53:51 -0800 (PST)
+        Thu, 03 Dec 2026 08:53:52 -0800 (PST)
 From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Thu, 03 Dec 2026 17:53:44 +0100
-Subject: [PATCH v4 09/14] media: qcom: camss: Tell userspace we're using
- start-of-frame timestamps
+Date: Thu, 03 Dec 2026 17:53:45 +0100
+Subject: [PATCH v4 10/14] media: qcom: camss: csid: Let a consumer hook
+ into the frame start
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -118,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-camss-hw-ts-v4-9-c271022b4b0d@oss.qualcomm.com>
+Message-Id: <20261203-camss-hw-ts-v4-10-c271022b4b0d@oss.qualcomm.com>
 References: <20261203-camss-hw-ts-v4-0-c271022b4b0d@oss.qualcomm.com>
 In-Reply-To: <20261203-camss-hw-ts-v4-0-c271022b4b0d@oss.qualcomm.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>,
@@ -128,91 +129,133 @@ Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
         linux-arm-msm@vger.kernel.org,
         Loic Poulain <loic.poulain@oss.qualcomm.com>
 X-Mailer: b4 0.14.2
-X-Proofpoint-GUID: CMoRBSTJFk5uyGYUYKa-KbDRRqON3y14
-X-Proofpoint-ORIG-GUID: CMoRBSTJFk5uyGYUYKa-KbDRRqON3y14
-X-Authority-Analysis: v=2.4 cv=ZsJ4uN7G c=1 sm=1 tr=0 ts=6b119ea1 cx=c_pps
- a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-GUID: y2mSNsxwq78yxfT7Mvta1NRfL0Ly3mff
+X-Proofpoint-ORIG-GUID: y2mSNsxwq78yxfT7Mvta1NRfL0Ly3mff
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2NyBTYWx0ZWRfX7omqvf8UacXv
+ RBoWp3o/Fo1NunY8lvr/KQnFdydN6hL8eW8T2tLVjT5WxhhUh9Oh5Nrdqlxqs68UVTGfVay3LTq
+ cEv2AqgeF8Whmac48hLR2xIs7b0fm/0=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2NyBTYWx0ZWRfX+x2fq00c7dNE
+ rea5cG6EcDhmZ9wUxOKNcgQpIGBM/gLv12HY8iq6CqYwDGKWai8XXbniRDPQ1ityarma6Ixnq4B
+ DMoDxVsSjYNQslwuWtgkKioDp+InDlx3YMqwftXo4y5cr5Ik/TJVXy3bN6MdEAa7tlHOU64PVMj
+ YS4x3oQSDrqTbvM/0j4slTh81dbt/26ER1nFeO8q1aIFUpc6EP0erj1KnqkzVdGcy8uDSq51e37
+ IxsOQ/WjXQfTxOKEK1KPDk32vgUCGfZfiiC6noCnXZRxO/AQBbekxA1YZJiwRiCKPlqdH0fBL8K
+ j+ipd0+XOeagcZ/+yrozk3/sx4gqPpxhMZSbvuCZcn+UWl94KH1DyGkSWUFc5DjUl7UVjF+MI+o
+ NGlo3d4IXStfl4lxeoYLRX1yyKGjX45FWOkvjxC2ToS/YRDqfJY9Lrz+qkrndt++pR6MyGFGg0N
+ ENUe1pDVs+6ZHkwQKgw==
+X-Authority-Analysis: v=2.4 cv=F+/C5ahN c=1 sm=1 tr=0 ts=6b119ea2 cx=c_pps
+ a=DUEm7b3gzWu7BqY5nP7+9g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
- a=uxdOUlAlRnt6KrNjghUA:9 a=QEXdDO2ut3YA:10 a=crWF4MFLhNY0qMRaF8an:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2NyBTYWx0ZWRfXzBC6Dx82KBVJ
- 1FOoFTwut4EOOTaD8TqNIHbqwTzI/bQVSIrxvYnIWO6P3L2sCPBVV65+YjJkDvjhYeuyRuc16W9
- tAZCEtq3aq9vbTaUP8ow7fkl11A17NVWqOPShvVl0uML1Xm0fFSe4H6ZFXg8YZ/5UUDzlLdhZJX
- V481LVHxaSSDIYXq+ZOWlQiVveGd7MgPSAO/UzK/Ofi+Ebf9+fHWZ+6RfEVRENOCAEhNNp0OAkL
- pa3gjvY6QZtedhzQVOo63uBmYa3h/KHUx1cKtnX7r4rJjFwaIVUf89gGx/gLddrA2EhaJYyRldy
- //sGhlSfB8ormIXiAkG9pPvPDMZSbcBkGrNBgyPYoDDsR6wP3yuitw55m6QZ6mEkeCq9k0hRPH2
- 02I+H/kFw7RoqbwHjvTQL0jGC2EShM0u/c3QJ6J+M3JhuJcLsSeSPvNMdkDDop0P2ww94mzQ8px
- GKJrY3Qwat3kj87Clow==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2NyBTYWx0ZWRfX7K+ZgTFD3+fU
- mp6/ScHrC52FQ6vK/oYR52pfDh4eUPS94KGh1HJxnqje9fZVuyDY/hTdoLc6mD02jiGujB0jMuE
- 8JGi6/37QR6J/xhmDFiIAcrJb5b1nJE=
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
+ a=govXUWdrQUeuwYonCxEA:9 a=QEXdDO2ut3YA:10 a=-aSRE8QhW-JAV6biHavz:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_04,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 phishscore=0 priorityscore=1501 impostorscore=0
- suspectscore=0 spamscore=0 adultscore=0 malwarescore=0 bulkscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030067
+ clxscore=1015 bulkscore=0 suspectscore=0 phishscore=0 priorityscore=1501
+ malwarescore=0 impostorscore=0 spamscore=0 lowpriorityscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030067
 
-On the SoCs whose CSID can track the start of frame, the buffer
-timestamp is taken when the reception of the frame begins, not once it
-has been written out to memory. Show this to userspace with the
-V4L2_BUF_FLAG_TSTAMP_SRC_SOE buffer flag, the closest the API has to
-offer, it is defined as the start of the exposure, which on a rolling
-shutter sensor precedes the start of the readout by the exposure time
-of the first row.
+The CSID publishes what it knows about a frame start and leaves a
+consumer to read it whenever it next needs it. That is too late. By the
+time the VFE handles a buffer done, the published state may already
+describe a later frame, so neither the timestamp nor the sequence number
+can be attributed to the buffer the VFE is completing. With two frames
+in flight,
+
+  SOF_0 BUF_DONE_0 SOF_1 SOF_2 BUF_DONE_1 BUF_DONE_2
+
+BUF_DONE_1 reads back what SOF_2 published, and the two buffers end up
+carrying the same timestamp and the same sequence number.
+
+Add an optional callback, invoked from the CSID interrupt handler once
+the SOF state describes the frame that just started, so a consumer can
+act while that frame is still the one being captured. Nobody registers
+one yet.
 
 Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 ---
- drivers/media/platform/qcom/camss/camss-video.c | 2 ++
- drivers/media/platform/qcom/camss/camss.c       | 6 ++++++
- drivers/media/platform/qcom/camss/camss.h       | 1 +
- 3 files changed, 9 insertions(+)
+ drivers/media/platform/qcom/camss/camss-csid.c | 15 +++++++++++++++
+ drivers/media/platform/qcom/camss/camss-csid.h | 17 +++++++++++++++++
+ 2 files changed, 32 insertions(+)
 
-diff --git a/drivers/media/platform/qcom/camss/camss-video.c b/drivers/media/platform/qcom/camss/camss-video.c
-index 5de6ff5ecc76a2863e536fca1c40ae6b2de6dc0c..4ce87527b9b984068f5c9a9cc3bbdca645cff1d3 100644
---- a/drivers/media/platform/qcom/camss/camss-video.c
-+++ b/drivers/media/platform/qcom/camss/camss-video.c
-@@ -698,6 +698,8 @@ int msm_video_register(struct camss_video *video, struct v4l2_device *v4l2_dev,
- 	q->type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
- 	q->io_modes = VB2_DMABUF | VB2_MMAP | VB2_READ;
- 	q->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_MONOTONIC;
-+	if (camss_has_frame_sync(video->camss))
-+		q->timestamp_flags |= V4L2_BUF_FLAG_TSTAMP_SRC_SOE;
- 	q->buf_struct_size = sizeof(struct camss_buffer);
- 	q->dev = video->camss->dev;
- 	q->lock = &video->q_lock;
-diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
-index 26e3f2aa3ef2485e0486eaa89f93b804926b6e32..e60aa29051e71cd70bd3564a01655251ba2f37e6 100644
---- a/drivers/media/platform/qcom/camss/camss.c
-+++ b/drivers/media/platform/qcom/camss/camss.c
-@@ -4839,6 +4839,12 @@ int camss_get_pixel_clock(struct media_entity *entity, u64 *pixel_clock)
- 	return 0;
+diff --git a/drivers/media/platform/qcom/camss/camss-csid.c b/drivers/media/platform/qcom/camss/camss-csid.c
+index fd53e854454a6fc9d7cbe0c946a852a6f009cab3..b237eb6a47c59626f33ed8342104b333dff98e44 100644
+--- a/drivers/media/platform/qcom/camss/camss-csid.c
++++ b/drivers/media/platform/qcom/camss/camss-csid.c
+@@ -1400,6 +1400,14 @@ struct csid_sof *csid_get_sof(struct media_pad *pad)
+ 	return &csid->sof[csid_pad_to_port(pad->index)];
  }
  
-+bool camss_has_frame_sync(struct camss *camss)
++void csid_set_sof_notify(struct csid_sof *sof, void (*notify)(void *priv), void *priv)
 +{
-+	/* All the CSIDs of a given SoC have the same capability */
-+	return camss->res->csid_res[0].csid.frame_sync_en;
++	if (notify)
++		sof->priv = priv;
++
++	WRITE_ONCE(sof->notify, notify);
 +}
 +
- int camss_pm_domain_on(struct camss *camss, int id)
+ static u64 csid_timestamp_to_ns(u64 ticks)
  {
- 	int ret = 0;
-diff --git a/drivers/media/platform/qcom/camss/camss.h b/drivers/media/platform/qcom/camss/camss.h
-index 8154fab54f99b12456cb377dc4ddfcadfcf8278e..da1095c436323639bc0fda5ebac8026a09565108 100644
---- a/drivers/media/platform/qcom/camss/camss.h
-+++ b/drivers/media/platform/qcom/camss/camss.h
-@@ -177,6 +177,7 @@ struct media_pad *camss_find_sensor_pad(struct media_entity *entity);
- s64 camss_get_link_freq(struct media_entity *entity, unsigned int bpp,
- 			unsigned int lanes);
- int camss_get_pixel_clock(struct media_entity *entity, u64 *pixel_clock);
-+bool camss_has_frame_sync(struct camss *camss);
- int camss_pm_domain_on(struct camss *camss, int id);
- void camss_pm_domain_off(struct camss *camss, int id);
- int camss_vfe_get(struct camss *camss, int id);
+ 	return mul_u64_u32_div(ticks, CSID_TIMESTAMP_NS_MUL, CSID_TIMESTAMP_NS_DIV);
+@@ -1488,6 +1496,7 @@ void csid_sof_event(struct csid_device *csid, unsigned int id)
+ {
+ 	/* Read before the sequence number below, which arms the first SOF */
+ 	u64 ts = csid_hw_sof_ts(csid, id);
++	void (*notify)(void *priv);
+ 	struct v4l2_event event = {
+ 		.type = V4L2_EVENT_FRAME_SYNC,
+ 		.u.frame_sync.frame_sequence =
+@@ -1496,6 +1505,12 @@ void csid_sof_event(struct csid_device *csid, unsigned int id)
+ 
+ 	atomic64_set(&csid->sof[id].ts, ts);
+ 
++	/* Internal notification */
++	notify = READ_ONCE(csid->sof[id].notify);
++	if (notify)
++		notify(csid->sof[id].priv);
++
++	/* User notification */
+ 	if (atomic_read(&csid->frame_sync_users))
+ 		v4l2_event_queue(csid->subdev.devnode, &event);
+ }
+diff --git a/drivers/media/platform/qcom/camss/camss-csid.h b/drivers/media/platform/qcom/camss/camss-csid.h
+index 4925ea714aa74081a2b602f08696734b1087babb..53c82b0546cde02b07ffc6f841ff02b8088e3d9a 100644
+--- a/drivers/media/platform/qcom/camss/camss-csid.h
++++ b/drivers/media/platform/qcom/camss/camss-csid.h
+@@ -168,10 +168,14 @@ struct csid_subdev_resources {
+  * struct csid_sof - What the CSID tracks at start of frame, per src stream
+  * @seq: Frame sequence number, -1 until the first SOF of the stream
+  * @ts: CLOCK_MONOTONIC time of the frame start, 0 until the first SOF
++ * @notify: Consumer to tell about a frame start, NULL if nobody asked
++ * @priv: Handed to @notify
+  */
+ struct csid_sof {
+ 	atomic_t seq;
+ 	atomic64_t ts;
++	void (*notify)(void *priv);
++	void *priv;
+ };
+ 
+ struct csid_device {
+@@ -298,4 +302,17 @@ void csid_sof_event(struct csid_device *csid, unsigned int id);
+  */
+ struct csid_sof *csid_get_sof(struct media_pad *pad);
+ 
++/*
++ * csid_set_sof_notify - Ask to be told about every start of frame
++ * @sof: SOF state of a CSID source stream, as returned by csid_get_sof()
++ * @notify: Called from the CSID interrupt handler with @sof already describing
++ *	    the frame that started, or NULL to stop being called
++ * @priv: Handed to @notify
++ *
++ * Unregistering does not wait for a call already in progress, so @notify has to
++ * cope with running once the consumer has started tearing its stream down.
++ */
++void csid_set_sof_notify(struct csid_sof *sof, void (*notify)(void *priv),
++			 void *priv);
++
+ #endif /* QC_MSM_CAMSS_CSID_H */
 
 -- 
 2.34.1
