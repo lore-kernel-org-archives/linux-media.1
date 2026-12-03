@@ -1,148 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796273491;
-	b=dlLpwVMPIEolbsPpY92F8gzpWjp9IBdxVN20+QUXJgoMoYBEcVNKOd6otf2kcW5Rv/0m
-	 nwRAOMJQly8tByDP6VLFGWr9MFiFDwRCdQeFEwC4S55y+UsfX/H+AtDAqFCuo3EO9SiSX
-	 yxHH2QDqknwOGCd6ZITnBy+lZuoVU+WCDqJjpyAmspH+sj4PbzHGUJfWYzXInM1Kz4UB2
-	 CikyPrQ+0818nON8eAq5hiG4F+yIo9qxjYrPGi7wQS4++ZXIRrZmRumZUNuTeAwJAUKGA
-	 ezM/nGpgP02aa464hfQtBWl2Mk+dJ1wAdV17UM6Url6kxGMKfdHhhxW5cz+UT+GN/rw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796273491;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=xPT2CAu5muf4lgdzNFHdpOX79aiXAokcWNMugbSyySU=;
-	b=weAIWj55wd4lZY+gB2rNwCnAs9vkpvRaSgW9leyqzBGiIQPnSWes7RugOfrVG9MNq7H0
-	 gEhodPWVlTMW2Ukb8VNS+B6+hIza7q89yQJtpEhHqt78AiSNC/ZEyuYLFzoEpNwhqBP3U
-	 2+bDmBAIQZptXQ979MPjOYxZbs80MjYyqxXTXwUVTz2AzXAQ/RKUnjLQM0DoBNfyUXcLS
-	 ehRCgP3AUSInB5KAAoSRuAIMP+EQDLGr/ShPSFNwJ+2gZQKA50QniBhtRLTZxEm46r+Ne
-	 zeRPNX93N31bIzkTnoIyZiNWbCU1XsAqMnQGFbGzksMgasi4s9aMJp0JWAGJPjAXRrg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=MHGxVHLr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.18
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012018.outbound.protection.outlook.com [52.101.43.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796273716;
+	b=m24lqz5y+J7Pvx+j1c5xlsP17G83pmjXEvT7XrhwBs20UbzRDB2W5/oLaHv398uQ5N/c
+	 4MvVI4PIEwhEM1neD/vmNK6Uwlk3//T56te3XDMM31Ms6yeRLW0occLPnr90F+d48+SyC
+	 QIhnl9VGRPgOOuqOJublCoj4RbCDUYbKumvzhriSMAtrkJyJHbRiVElEGx1TRb9ntoV60
+	 WDV3JY8+yFZu3Kx7fWltMILPXSKc42ICHKcyLfHr+M7Qdb3JIx4DGdzXbgYlsIf9ziNUV
+	 wLKvO1w7snUsT1iPcn8o6QZR4iwwOJ8l/4A04byqRbLpGl9ROQZNyH24v1juogprU4g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796273716;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=4zEy9C6Mx/0jBjYBhVjXTUuLEmUsEQwrObsXrhRBBpQ=;
+	b=lHKxLx5nGj+Lh3G2jnHPz0UUk7BQCtDmHSiahzYS2n9FyW7e7kjM0Y++ycYLem9i+4w1
+	 o2niRBSZpNnlLtRJMcX6nEqFtv/eIJ4TNjtTfv+Td/q2/v2k6DXg4jSKJ8STxJPbbkAxk
+	 M++75CWwuqn7jS2i+zi2nM1or3P40/6uLcXF4JmnvCsoRSw5oPipAs4uiW1Rb1F+Z7OAR
+	 /WMvMc0P43mNf4vyW+dMM/8ALHb5w1uJHDP/8UMl4stoG1t+B42VNK9EhVWaPpnUQ91HV
+	 RXhmt9eMREW+AN1SP115ou/9UVMYQvtG1ofg6A7FK5CLLJx3riiD2PHhSblpBRxsMcg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ckM2noae;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="Ihdmq/M9";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E76606A32C;
-	Thu,  3 Dec 2026 04:51:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6E76606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0197606A333
+	for <linux-media@vger.kernel.org>; Thu,  3 Dec 2026 04:55:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0197606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=MHGxVHLr
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=E6Ba5t8OiN6pItHBbqs4dDG1fVHGDwSs0yovUh5k8kVFYVQzaY7YVfPXIMWTr8w96lpO1vdS/F2EFpkrTRBViEwPXNMMUx10YOlrNgCFO9VaPKvAf3vOBe0xaNLChI6HCGP9lnAt7RYvWMwXPLmjwQX27VDLqScRQNujSwVUD9iM8gs+1y5dHFK0yARHDaCDhZ+dWU2fxPukpRbPsxwlXdQiHk+hvCKobCw17aPbdOQ0SKCZJ9XNAxey1szKEDCahE0iqRfuLBeRrqA+j8MT2ilwKiNjMYStknyNsXIL7IYcOwiMMZkYnBEkU8XEACXk6i4vFDbUkeRTgsgWL6bvJw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xPT2CAu5muf4lgdzNFHdpOX79aiXAokcWNMugbSyySU=;
- b=V3pvHliWoEDeXw0YkF5lCHpbY5tN0B7HBfFzhWFNiXxd7E48uDAN//OvT8S74o1dl5JRpStyi28O4TdtTFCM8c4GMFuH2hsRJEfqfzqBSkIFNL5YHVURQre2FOTTtCV1LykFoEQdmVy+Nct7vmH2FQNjWSqn594/89+3n5Twq4fLMCFLALdS763/Vj44RBhXAnhkwbDoGGaSfmJA07KctWlELhr0JSLtDNWdG6tEqHH8gM06iofy9jcC/xRf//fuK3sm43G2tOVv3oY7gz2cE0QWy1mFuC6HZCNPqGLv1dyfbyc72iWgoP/AY6dSFZEcyq8PM9Gyz+zHj440mKONpw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xPT2CAu5muf4lgdzNFHdpOX79aiXAokcWNMugbSyySU=;
- b=MHGxVHLrZqPONowxVuvF5t3bszOOImUSU/gy+ccauActaSwtuDsP39Wnb/sQqaGqc1XfAzNMBRtFKAJ+qPNgih/kMl2CeD1lERaaj0fePK/INEcVu2+WrqA3WE6rm7LebV7d7KY8/0+/6EsXZnkTLC3ZSEYKWCnz1Vs6t0ik6xTUeb0Lhn8VksvBAzkiyEsfsh7WM57NbyqrNar2ZKWS6FEotYLITzw0uSvhs0OLvRESehCMkjC8x0rApSwHdDsaQSvmDjj3vIFZI5tBeHyB+yhgofsx3WFSAFva6luDYJwKrYVVqeqoXD4U6nsJ2tnwaZadvemumm+8Q0kxf7VG8w==
-Received: from IA1PR12MB9030.namprd12.prod.outlook.com (2603:10b6:208:3f2::22)
- by PH7PR12MB6956.namprd12.prod.outlook.com (2603:10b6:510:1b9::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 04:51:27 +0000
-Received: from IA1PR12MB9030.namprd12.prod.outlook.com
- ([fe80::2c1d:ed27:b53a:97d2]) by IA1PR12MB9030.namprd12.prod.outlook.com
- ([fe80::2c1d:ed27:b53a:97d2%6]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 04:51:27 +0000
-From: Manish Honap <mhonap@nvidia.com>
-To: Alex Williamson <alex@shazbot.org>
-CC: "jgg@ziepe.ca" <jgg@ziepe.ca>, Yishai Hadas <yishaih@nvidia.com>,
-	"sumit.semwal@linaro.org" <sumit.semwal@linaro.org>, "kvm@vger.kernel.org"
-	<kvm@vger.kernel.org>, "virtualization@lists.linux.dev"
-	<virtualization@lists.linux.dev>, "linux-media@vger.kernel.org"
-	<linux-media@vger.kernel.org>, "dri-devel@lists.freedesktop.org"
-	<dri-devel@lists.freedesktop.org>, "linaro-mm-sig@lists.linaro.org"
-	<linaro-mm-sig@lists.linaro.org>, "linux-cxl@vger.kernel.org"
-	<linux-cxl@vger.kernel.org>, Manish Honap <mhonap@nvidia.com>
-Subject: RE: [PATCH 5/5] vfio/pci: Refuse ioeventfds and dma-buf exports over
- excluded ranges
-Thread-Topic: [PATCH 5/5] vfio/pci: Refuse ioeventfds and dma-buf exports over
- excluded ranges
-Thread-Index: AQHdgkBGs/TLUBBZ8Eicm2OMT2NyG7dKYpKAgABcTOA=
-Date: Thu, 3 Dec 2026 04:51:27 +0000
-Message-ID:
- <IA1PR12MB90307DE990B7B7A6DCC3869FBD4B2@IA1PR12MB9030.namprd12.prod.outlook.com>
-References: <20261202093250.1683744-1-mhonap@nvidia.com>
-	<20261202093250.1683744-6-mhonap@nvidia.com>
- <20261202161911.1fc80ac4@shazbot.org>
-In-Reply-To: <20261202161911.1fc80ac4@shazbot.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: IA1PR12MB9030:EE_|PH7PR12MB6956:EE_
-x-ms-office365-filtering-correlation-id: c88ea823-718d-4835-6814-08df50f91723
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|11063799006|4143699003|6133799003|261009223027099003|22082099003|18002099003|56012099006|10067099003|261022075727099003|261022105027099003|261021121427099003|261102123227099003|261028144727099003|261021123027099003|261102130727099003|261026121527099003|261026140227099003|38070700021;
-x-microsoft-antispam-message-info:
- IezO3cx3nRWKEo/G5hql06sIqGJHOSJVDxetdvI7ovBO8SnvvJTbGvlJ+Z76jXJuugI2n5vxUmC8bha6cQEniv1Z4GVTDMOq7VVyry/SZdVbCSNlyryz29/tim751A2+Ln6d+sxwEQRw1f6vA4nKh9Gk+Ycbnj2Ajn8GGbaSqZ9zNJ/Ow86JWHGT0hb3AQKgEsrjRUXlyufF3MYcf7o1JL4ozM6twug04mQOtmymr6vmSwW/2o9ZkdfcKxJLXmSemid0xRYNpOT3TVpx93NfSbXQnwzdF+VHea7deLBIAEzesfDya65gixQXgNbhh5zKYdbElgpKW6p+zqK6I1cCoHZ/DcrwOfyGTF6JbC4lj7irmb5jRZvUDeGofg7yNbv187x+jV596a/0WLK8hMEfF1a+zkhNDgi0yr+7IwNz3DMPleyBjPCxnaaKAFxFe8g3Vfu/PU5L4r9fnu/loxbWsLwbo7f3O+KCjK7+2XGffWaFbg4CWKNMqSnlwodViFsVsTcwU7F9mc0Wtw6N+p94H6cm50GBik5Em7biDb/SnCvOsyfuVrZKKiLaDXT8mb051dyWWd02p3ADkxdOjGQiSpuzhAl/KMGZbEri8GJFurWtcwSdzgL2oCFBnJlSqaBIXR0ZU2cermua2YreQMZ/rJrY94BM2zu0RrqzwF5fqNwfpVA6xBZBfT46yqS2pfeD/EubpOnGS67R7IXrmVxLW6xQqxSaeTYfUMhrEdsQYUw=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR12MB9030.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261022075727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261028144727099003)(261021123027099003)(261102130727099003)(261026121527099003)(261026140227099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?eFZBknqk0U69q/8sNMGgyvpyxss2jxCqYJvzurdFmulde3ZBdxj4Y63cCEt0?=
- =?us-ascii?Q?8tkSTwxpzEL35RAG77F7LAifK+1LeKUKpTiiZGW3qX2SbpHcEdup4OXPHsOb?=
- =?us-ascii?Q?GYAB5j9Ndi4BwqBqzEzHt/UbDJX9+lo2UCZBmHPcjaqSNI21uVYSHI9G8uoE?=
- =?us-ascii?Q?jeoTne//9khWiUx8m2qApIgt0fO5Z5vpUsRjbLYEi8ECjbGz5azNuT6h472I?=
- =?us-ascii?Q?8SyTVcpqjAUVG9cOdICYHGkj7Xy7mtP4BNrdPTxkIXBEYzEULTSinMaXWP6x?=
- =?us-ascii?Q?qAXhpFB8LZfzVbR1BrgQCFF3gSZ1Gh9dCEznGALfdn8MtgrJjd62jBKe69Jz?=
- =?us-ascii?Q?qMWzS4Ga6kijLKwjy/EgiDA5vIm62ACIwm2W5t1klVXCsZl3GfknhTBuOv9z?=
- =?us-ascii?Q?VBQTlsPMdsJAAL/n/myMTbjcBrKT0aDpTC5vPapnWnCIX6RopPcmtaFVB0V2?=
- =?us-ascii?Q?1f0RwmXdGqjr+dC0LBdekQmo4bbBB+iy2yOWjVkA+ja59osoHI+LJ7NAhFaq?=
- =?us-ascii?Q?tetXs1bMYAk9g0HOT9R0nhiWXgXTWx0Ab3IIRUY8mqDJNM2psJWOkQ/qouy4?=
- =?us-ascii?Q?9ym8E3Uz3MopBXbGIF156dvFYUeMdlpzBL8DEgCEWhxCH/2A8G1E2yJ0wY10?=
- =?us-ascii?Q?aD/6/tBjZ2CHKcql300bpTIrocCxClilcrfKbwklaUmlEt19DP5z4+wf3a+N?=
- =?us-ascii?Q?uxRz2lBJD85rlX2kghOzOvqTNHLPc9NYOuB9Plujnh4Qqh2OSH+FL64cB34N?=
- =?us-ascii?Q?CoVj94Uz9ycifhgagVQcF+kNoptN8gquvCKBo20mAZNcRmyiQmjVveYVJBAW?=
- =?us-ascii?Q?EqLhPAOxDdtWqrag6J2jbLiRYPgK70oDAxvaT+DNh8Fnk07/cibgLFlC+Rfm?=
- =?us-ascii?Q?vMtm7GvuUr8FYWPCcj514l2Sa6qJdrxpDnUXp0lEENwCjsuQpRGuxj85zQZO?=
- =?us-ascii?Q?EupsugQV9fgF/dHvfYM+rm8zcTvMUW2jFlFJOMpsKqbM20VOhNIQqNtsgiSO?=
- =?us-ascii?Q?OI2mJ8OwhDqe3NZg5hcPmHI3/1SAKbpDYuko0R43EHVLDRJVU25t94BA1ObI?=
- =?us-ascii?Q?k2Kp7MzQeQHVOI/htvPhUvtgBVaFqyzQpxpT7AdPcI35YYgfMA10hB6f49fe?=
- =?us-ascii?Q?OHAa83XByQ9Z2M0ohL8SkXWNV/HY0KxH+mNXoXIsjcxENKKi9AYOuqLdi1J0?=
- =?us-ascii?Q?Cn+mqKtJDWHzGrJwoU6p2KKoKBPGvWbMDxVAynF6OGtq7IoPVeGwBEP8ekRE?=
- =?us-ascii?Q?5BGWcpaKRYik5dODWHvnXeYnd6JhllZD+VKMAiTTkeetb1EPsNsNzpfAdwVd?=
- =?us-ascii?Q?do8yjNbiPGrJYyW0VsrGcmTN4Xogybk6gblU40KoaEEKIL/SZHT9yIwBS3iR?=
- =?us-ascii?Q?9eEFSBfxlWrhDj1fXzACFzXsLV8vB3ZAQj004fApVPl+SHUOWYJJtb9EogWn?=
- =?us-ascii?Q?qXHeUKFopUer+SQa2MUEg2O79J7KbBFZrk/NwkMwM+JmkD4E82TWhCVilFo8?=
- =?us-ascii?Q?cDLXAq04aLdDbnwCIfTyoBwiyNe1OQwzkRjzbUq1Oad9lA69lrG2SXsL4/GM?=
- =?us-ascii?Q?AJjsQYlQieUkGZVI6sBE74Mgjjx9bDEv49MxVp+vn7AwioEQEK4JXfxajOfe?=
- =?us-ascii?Q?UvIRwGr3paUUUj1tSiyELkKIq3EoLbKRx9sef4AvePuJU2IZ3EbgDxfhgfkc?=
- =?us-ascii?Q?/6vqRbkOtwg0dLZ5++aczbpsqxZtiOHvZIAk3iYcE9brJJXN?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ckM2noae;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ihdmq/M9
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3364nu2727173
+	for <linux-media@vger.kernel.org>; Thu, 3 Dec 2026 04:55:14 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	4zEy9C6Mx/0jBjYBhVjXTUuLEmUsEQwrObsXrhRBBpQ=; b=ckM2noaeMb8IO7kp
+	RgpQTQfEijmHOapa2ssh1CzDx6IATvTvQ0bw89J9j9ppoCkqg/7d6qtva8iOYP4X
+	dI5O6LUm3bJZ6j05XwY583Hnubms2hK9C/v4Oq/FibdSFIp1T7Z62ct3j/xFK6pT
+	WbgC/O+aNXu1th13QlbohTO9Ni8FQExnazTl+K7JPiUaKHmRqBOf1qWElkTt42ra
+	gKk24/brs6e7dAaPtIswL4i8kzZegO/OAb8uf8SSwxAj9VF6522JmN2YVR6uVosb
+	VoqMPwa5euhkidGG9jX4fVnE3rbbrSY8BhR0DrUdDthnKr69PTKKDLF427DO3awQ
+	wwRliA==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jamhyudqq-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-media@vger.kernel.org>; Thu, 03 Dec 2026 04:55:14 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-3846d5f54c1so15178285eec.1
+        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 20:55:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796273714; x=1796878514; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4zEy9C6Mx/0jBjYBhVjXTUuLEmUsEQwrObsXrhRBBpQ=;
+        b=Ihdmq/M9HwMZ+bF/OIx6hsEZGy61/bEfHyWMlnMG470W1S+PIOVkiNuL/Xxt21R9l9
+         +uhzgE1pH1q5BSZAjykKPiHLj4rK3Q5CHrU46yfGYPkZ/lTIRexhhJCNMlP5gmjTOL7i
+         m+DptDioM040uM1pxPH/csmv9OwnrZw5BQ2XiN6IfWw4JokBYBTjJSiiiu9PTAbTc1hi
+         DcTCoH3+moT55JG31IxxuvBVXmSIQ8pIM++AvHRrW6X3wBkJxYEOUMp4tTERoSEBBgOG
+         aSQPCRMk/vDIiK1OsrlXyd1Hq5/bWj3Pvp7zEdMuL5sHQ74wEhvrxIkIEv7VQ9xoaQf3
+         +eXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796273714; x=1796878514;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4zEy9C6Mx/0jBjYBhVjXTUuLEmUsEQwrObsXrhRBBpQ=;
+        b=Rqvdu3HvcC+cakE21hj0M2lObBbMQNYgVXYk0QZ+sgy5jTi8Xm2vRNaMZZqkpJUZHF
+         82tVQx6GqwyBT38Edj83l1bI7uNxL+f+eF2lAPJLDrYLnBmsTxhFmiw3nJBnIvVP4gxz
+         sU9e9RGvJmk6yGVb3vUUbrijVr33gd/qwizQvQ44wNMiRy28b948FWrxcGZeDD4y1SjA
+         YnaKn2hd5VEF6LBGl+kWwMBLtbYygS+HXnvN15noQox59J3ktcMluGBVaJITSbPbHrUE
+         MH3d3tdfXKBeo9ebazNbEx+z4a7tY4MSZv4eqHviFb5VWJNfL4jEtiOybuFBJr8h48dG
+         gCpw==
+X-Forwarded-Encrypted: i=1; AL+hErFICmQ33+WadamlWfZUiD2dWv4erQFF3VCxmDPj0q0DIKI+vitPcAAm3RSS2YUgnIVuHs8N2SAHFGVT/Q==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Xqn4uug5EK5ZRN+d6IuzWXd/8pjsYkG2fYsZXUZA0QUaDyF98
+	hsL2EiZb3g0pK4HajpxRtQmKiIRHfCEp/Z/4nt4CWs65GbcnYH8K2kGdfVNjooCyXfJEVArIce7
+	mvypHW0jz3t91fikPC6MPLC9WU62su+0FfpH8SWi/AyyWZVhFA/pdMTS0G9BM89Qlaw==
+X-Gm-Gg: AZFdTZcbMRv571KMc+rpeERHYR5qH5NRG4U3dMytyXSXCOF/kexn3BJ+19LHwmHFtML
+	zoytPFXIbPKLKa8gprtqTovgvUuZ/mJQE3Uzd/oEG/GNSZNP9rOu4y3nmc11DI05gsUe1alTB2y
+	mXDoT7hhdMVk52v0wgYoGMSrswuhkdu+jQXEHUvoh9j9GOP6AYIcpmJRklS9dEPXMzRvaTX767i
+	Gyo1JOKvTHmUNdOl/WOcXytbrWBwg+TC39+LuX2BBrTa52sLu4prNnCWsWpzhDbB11By+x3eUqo
+	TL0ND2xDijnzzqx1z+iKSbZqwS5y8Qy9IZzThBj7/4uuBPnsM03hqoWDeVM/UJ/Q0T0+flPCaz1
+	zBMY9bPovXe8PiwJ3twK9PTq8VK8WzJqSQLWnJm1kCW0zu2BDBrfvBqz1KLVC67L0on+eHPhbIx
+	Z1tged
+X-Received: by 2002:a05:7300:f68e:b0:386:240c:19d6 with SMTP id 5a478bee46e88-386241b6d72mr37780945eec.6.1796273713552;
+        Wed, 02 Dec 2026 20:55:13 -0800 (PST)
+X-Received: by 2002:a05:7300:f68e:b0:386:240c:19d6 with SMTP id 5a478bee46e88-386241b6d72mr37780924eec.6.1796273712956;
+        Wed, 02 Dec 2026 20:55:12 -0800 (PST)
+Received: from [192.168.0.167] ([24.165.82.17])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385646633d0sm213596725eec.3.2026.12.02.20.55.12
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 20:55:12 -0800 (PST)
+Message-ID: <5901d2a7-38e2-4259-9bad-3627ff8cd233@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 20:55:10 -0800
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -152,184 +116,361 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: IA1PR12MB9030.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c88ea823-718d-4835-6814-08df50f91723
-X-MS-Exchange-CrossTenant-originalarrivaltime: 03 Dec 2026 04:51:27.4534
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: SG6wJ+au2Crlc/Db1rVbW25wosqZ/63+4OJkFfrO0aV88qC4kuuzkbx+LRFBr6vqJGaUTmVL0zOxdd51tz6GJw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6956
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/5] dt-bindings: phy: qcom: Add common qcom,csi2-phy
+To: Bryan O'Donoghue <bod@kernel.org>,
+        Anusha Arun Nandi <anusha.nandi@oss.qualcomm.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+ <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        gjorgji.rosikopulos@oss.qualcomm.com,
+        hariram.purushothaman@oss.qualcomm.com, akapatra@quicinc.com,
+        linux-phy@lists.infradead.org, linux-media@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        devicetree@vger.kernel.org
+References: <20261201210207.1049452-1-anusha.nandi@oss.qualcomm.com>
+ <reD4z74DxiR_o1xMByCWdneFnBFr-N29k9ZG84ngbmFWrh7ZrfWEARjQm2iEDkiKkQ60l52LHATMvO1EU0D1rw==@protonmail.internalid>
+ <20261201210207.1049452-2-anusha.nandi@oss.qualcomm.com>
+ <ae08e8df-29dd-44e7-8add-ce8684c7cd55@kernel.org>
+Content-Language: en-US
+From: Jigarkumar Zala <jigarkumar.zala@oss.qualcomm.com>
+In-Reply-To: <ae08e8df-29dd-44e7-8add-ce8684c7cd55@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: 6r1ccmMJxmfFBiJ-Qaw7Z7uH9NqSrZwu
+X-Proofpoint-ORIG-GUID: 6r1ccmMJxmfFBiJ-Qaw7Z7uH9NqSrZwu
+X-Authority-Analysis: v=2.4 cv=EYBd0/mC c=1 sm=1 tr=0 ts=6b10f632 cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=DEjEkZBjyNSUHtkqXcrZmg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=gEfo2CItAAAA:8 a=EUspDBNiAAAA:8 a=8D0eaBQaRSSyeZIwN9MA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=6Ab_bkdmUrQuMsNx7PHu:22 a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAxOSBTYWx0ZWRfXxZI3ztyXf9ZB
+ uTQRezNc3tDRcPDJ962DCcsqrCCXX6pET5+gpQZPeeF2zeFJ6gzF14/N+MjYCUKtRIBJQit4nBn
+ oXSU6qf0pAGloV6LNgeWDpW2LSM4BGo=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAxOSBTYWx0ZWRfXzSKv1kDGc/mM
+ Si/ufX2+l/+04fg1j1m8nkXHD5BLmowS/VNgqqAzQC9xnDXHiMbR0d/n1slbfu0bK4N8LAwC/VK
+ KofLPb9PSUiNGQ89zuxye7IUOXX+bipFLZjWu6PUk+Aeijgwp4hsk9vzLVd1kkNGxxP8IXSkfdR
+ fIgCTEe9lI8F6ADqMI5B2A6teoE3zbpPm5kvSyYFkxlLYNtAL/lPfmtikcC4kpQN0rMDg24Z534
+ Og3lYrbhBr9x1KhACey3T7MRErADzXCtzlK/UJzoDf5xheVESF2lisWKrZY7WFq5yXIA8Nm5745
+ HHhwScWstpbOEl2zZ97eslNMKLGSEB+9Jn33APjDJ6pWmjSZXskbOXTvGlgWn/+9ngiaT1p54dQ
+ JBJhV78tkYvl1Ive3C9V5NA3m7EC8vpJponjcErkk96YsL+NaD6I3n2phTzZ1F4t+g9V42CJ8AR
+ DkR5lqcq4diBDxE792w==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_01,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 lowpriorityscore=0 spamscore=0 adultscore=0 bulkscore=0
+ clxscore=1015 priorityscore=1501 suspectscore=0 malwarescore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030019
 
+Hi Bryan,
 
+On 12/1/2026 8:49 PM, Bryan O'Donoghue wrote:
+> On 01/12/2026 21:02, Anusha Arun Nandi wrote:
+>> SA8775P, QCS8300 and SC7280 CSI2 PHYs are bit-for-bit identical in
+>> devicetree shape (ports, bus-type, data-lanes, operating-points-v2,
+>> clocks, single "top" power-domain, vdda-hs/vdda-lp supplies).
+>>
+>> Describe all three with a single qcom,csi2-phy.yaml and a compatible
+>> oneOf, rather than one standalone schema per SoC. QCS8300 is further
+>> required to be paired with a qcom,sa8775p-csi2-phy fallback
+>> compatible. This lets the driver bind QCS8300 nodes via its
+>> qcom,sa8775p-csi2-phy match entry rather than carrying a duplicate.
+>>
+>> qcom,x1e80100-csi2-phy.yaml is a separate PHY with a different shape
+>> (3 clocks, 3 power-domains, different supply names, DPHY split-mode
+>> support) and is left untouched, but port@0's DPHY split-mode
+>> definition (two endpoints, lane-count constraint) is cloned into this
+>> schema rather than dropped, since this PHY supports the same split
+>> mode.
+>
+> Which is alot of cloning.
+>
+>> The supply names are vdda-hs/vdda-lp rather than the hardware's own
+>> power-rail names, since those names aren't guaranteed to stay
+>> consistent across future platforms using this binding.
+>
+> Shape appears twice here, I suspect a bit of LLMese needs tidying up.
+>
+> Leaving that aside you _could_ represent all of the different changes 
+> you want in the existing PHY description.
+>> Co-developed-by: Jigarkumar Zala <jigarkumar.zala@oss.qualcomm.com>
+>> Signed-off-by: Jigarkumar Zala <jigarkumar.zala@oss.qualcomm.com>
+>> Signed-off-by: Anusha Arun Nandi <anusha.nandi@oss.qualcomm.com>
+>> ---
+>>   .../bindings/phy/qcom,csi2-phy.yaml           | 201 ++++++++++++++++++
+>>   1 file changed, 201 insertions(+)
+>>   create mode 100644 
+>> Documentation/devicetree/bindings/phy/qcom,csi2-phy.yaml
+>
+> Leading me to my second point why is this file now the core file with 
+> the x1e/x2e file being the odd one out. You end up with _alot_ of 
+> copy/paste
+>
+> By my count you're one clock, two power-domains and two different rail 
+> names.
+>
+>> diff --git a/Documentation/devicetree/bindings/phy/qcom,csi2-phy.yaml 
+>> b/Documentation/devicetree/bindings/phy/qcom,csi2-phy.yaml
+>> new file mode 100644
+>> index 000000000000..44791802a3ed
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/phy/qcom,csi2-phy.yaml
+>> @@ -0,0 +1,201 @@
+>> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+>> +# Copyright (c) 2026 Qualcomm Innovation Center, Inc. All rights 
+>> reserved.
+>> +%YAML 1.2
+>> +---
+>> +$id: http://devicetree.org/schemas/phy/qcom,csi2-phy.yaml#
+>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>> +
+>> +title: Qualcomm CSI2 PHY
+>> +
+>> +maintainers:
+>> +  - Anusha Arun Nandi <anusha.nandi@oss.qualcomm.com>
+>> +
+>> +description:
+>> +  Qualcomm MIPI CSI2 D-PHY. Connects MIPI CSI2 sensors to Qualcomm's 
+>> Camera
+>> +  CSI Decoder.
+>> +
+>> +properties:
+>> +  compatible:
+>> +    oneOf:
+>> +      - enum:
+>> +          - qcom,sa8775p-csi2-phy
+>> +          - qcom,sc7280-csi2-phy
+>> +      - items:
+>> +          - enum:
+>> +              - qcom,qcs8300-csi2-phy
+>> +          - const: qcom,sa8775p-csi2-phy
+>> +
+>> +  reg:
+>> +    maxItems: 1
+>> +
+>> +  clocks:
+>> +    maxItems: 2
+>> +
+>> +  clock-names:
+>> +    items:
+>> +      - const: core
+>> +      - const: timer
+>> +
+>> +  interrupts:
+>> +    maxItems: 1
+>> +
+>> +  operating-points-v2: true
+>> +
+>> +  opp-table:
+>> +    type: object
+>> +
+>> +  power-domains:
+>> +    items:
+>> +      - description: Titan Top GDSC - Titan ISP Block, Global 
+>> Distributed Switch Controller.
+>> +
+>> +  power-domain-names:
+>> +    items:
+>> +      - const: top
+>
+> I'm finding this a bit suspect. Up to v3 my submission was one power 
+> domain, then we added MX/MMCX because the camcc lists those rails, 
+> you're saying here your PHYs don't have those rails ?
+>
+> Odd, to be honest, doesn't sound right.
+We will update in the next patch set.
+>
+>> +
+>> +  vdda-hs-supply:
+>> +    description: Phandle to PHY supply.
+we will change the description to hs supply.
+>> +
+>> +  vdda-lp-supply:
+>> +    description: Phandle to PLL supply.
+Need to update PLL with lp supply.
+>>
+>
+> But what is the justification for giving these names instead of 
+> voltages ? If you name them by voltage what are those voltages.
+>
+> Ok, checked the inline CAMSS for this - sa8755p and qcs8300 are 
+> vreg_l4a_0p88 and vreg_l1c_1p2, sc7280 is vreg_l10c_0p88 and 
+> vreg_l6b_1p2 so these are two new names.
+>
+> Documentation/devicetree/bindings/media/qcom,qcs8300-camss.yaml:    
+> vdda-phy-supply = <&vreg_l4a_0p88>;
+> Documentation/devicetree/bindings/media/qcom,sa8775p-camss.yaml:    
+> vdda-phy-supply = <&vreg_l4a_0p88>;
+>
+> Documentation/devicetree/bindings/media/qcom,sc7280-camss.yaml: 
+> vdda-pll-supply = <&vreg_l6b_1p2>;
+>
+> So these are two new names, why ? We've established the PHY binding 
+> names by voltage.
 
-> -----Original Message-----
-> From: Alex Williamson <alex@shazbot.org>
-> Sent: Thursday, December 3, 2026 4:49 AM
-> To: Manish Honap <mhonap@nvidia.com>
-> Cc: jgg@ziepe.ca; Yishai Hadas <yishaih@nvidia.com>;
-> sumit.semwal@linaro.org; kvm@vger.kernel.org;
-> virtualization@lists.linux.dev; linux-media@vger.kernel.org; dri-
-> devel@lists.freedesktop.org; linaro-mm-sig@lists.linaro.org; linux-
-> cxl@vger.kernel.org; alex@shazbot.org
-> Subject: Re: [PATCH 5/5] vfio/pci: Refuse ioeventfds and dma-buf exports
-> over excluded ranges
->=20
-> External email: Use caution opening links or attachments
->=20
->=20
-> On Wed, 2 Dec 2026 15:02:50 +0530
-> <mhonap@nvidia.com> wrote:
->=20
-> > From: Manish Honap <mhonap@nvidia.com>
-> >
-> > vfio_pci_bar_rw() keeps the excluded ranges of a BAR off the device,
-> > but two other paths can reach BAR MMIO without it.
-> >
-> > An ioeventfd writes the BAR directly when it fires, through
-> > vfio_pci_core_iowriteN(). Refuse an ioeventfd whose range overlaps a
-> > write-excluded range. This replaces the open-coded MSI-X test: the
-> > MSI-X table is a write-excluded range, and the BAR length test already
-> > refuses the part of a table past the BAR.
-> >
-> > A dma-buf export of a BAR range lets an importer map it for DMA, which
-> > reaches a range that the BAR keeps off mmap. Refuse an export whose
-> > ranges overlap an mmap-excluded range in validate_dmabuf_input(), so
-> > the dma-buf follows the same rule as mmap.
->=20
-> These are different things they fall into different categories.  An ioeve=
-ntfd is
-> just a write triggered by an eventfd.  The WRITE exclusion series is inco=
-mplete
-> without it.  MSI-X shouldn't be left open coded relative to ioeventfds.
->=20
-> dma-buf export is a memory access through DMA.  It's more related to mmap=
-.
-> It should be implemented along with VFIO_PCI_EXCLUDE_MMAP.
-> Thanks,
->=20
+We need to bind the name with operational prospective of CSIPHY hw. 
+"vdda-phy-supply" is actually powring up "hs domain" and 
+"vdda-pll-supply" is powering up "lp domain".
 
-Agreed; In v2, I will keep the ioeventfd check as last patch of this series=
-.
-dma-buf check will be moved to vfio-cxl series which introduces the=20
-EXCLUDE_MMAP flag/mmap check.
+Hence, we are changing the name with what they are actually powering 
+up.  We are not enabling PHY or PLL with respective regulator, but 
+rather we are enabling the
 
-Thanks,
-Manish
+domains that is required for CSIPHY hardware to be functional and these 
+names suggests that.
 
-> Alex
->=20
-> >
-> > Suggested-by: Alex Williamson <alex@shazbot.org>
-> > Signed-off-by: Manish Honap <mhonap@nvidia.com>
-> > ---
-> >  drivers/vfio/pci/vfio_pci_core.c   |  4 ++--
-> >  drivers/vfio/pci/vfio_pci_dmabuf.c | 10 ++++++++--
-> >  drivers/vfio/pci/vfio_pci_priv.h   |  3 +++
-> >  drivers/vfio/pci/vfio_pci_rdwr.c   |  6 ++----
-> >  4 files changed, 15 insertions(+), 8 deletions(-)
-> >
-> > diff --git a/drivers/vfio/pci/vfio_pci_core.c
-> > b/drivers/vfio/pci/vfio_pci_core.c
-> > index 0b9da823456e..5d54d624982f 100644
-> > --- a/drivers/vfio/pci/vfio_pci_core.c
-> > +++ b/drivers/vfio/pci/vfio_pci_core.c
-> > @@ -988,8 +988,8 @@ static int vfio_pci_for_each_slot_or_bus(struct
-> pci_dev *pdev,
-> >       return walk.ret;
-> >  }
-> >
-> > -static bool vfio_pci_bar_range_excluded(struct vfio_pci_core_device *v=
-dev,
-> > -                                     int bar, u64 start, u64 len, u32 =
-flags)
-> > +bool vfio_pci_bar_range_excluded(struct vfio_pci_core_device *vdev, in=
-t
-> bar,
-> > +                              u64 start, u64 len, u32 flags)
-> >  {
-> >       struct range r =3D DEFINE_RANGE(start, start + len - 1);
-> >       struct vfio_pci_excluded_range *x; diff --git
-> > a/drivers/vfio/pci/vfio_pci_dmabuf.c
-> > b/drivers/vfio/pci/vfio_pci_dmabuf.c
-> > index 7d1d34029b95..6f28cc285e78 100644
-> > --- a/drivers/vfio/pci/vfio_pci_dmabuf.c
-> > +++ b/drivers/vfio/pci/vfio_pci_dmabuf.c
-> > @@ -193,7 +193,8 @@ int vfio_pci_core_get_dmabuf_phys(struct
-> > vfio_pci_core_device *vdev,  }
-> > EXPORT_SYMBOL_GPL(vfio_pci_core_get_dmabuf_phys);
-> >
-> > -static int validate_dmabuf_input(struct vfio_device_feature_dma_buf
-> > *dma_buf,
-> > +static int validate_dmabuf_input(struct vfio_pci_core_device *vdev,
-> > +                              struct vfio_device_feature_dma_buf
-> > +*dma_buf,
-> >                                struct vfio_region_dma_range *dma_ranges=
-,
-> >                                size_t *lengthp)  { @@ -207,6 +208,11
-> > @@ static int validate_dmabuf_input(struct vfio_device_feature_dma_buf
-> *dma_buf,
-> >               if (!len || !PAGE_ALIGNED(offset) || !PAGE_ALIGNED(len))
-> >                       return -EINVAL;
-> >
-> > +             if (vfio_pci_bar_range_excluded(vdev, dma_buf->region_ind=
-ex,
-> > +                                             offset, len,
-> > +                                             VFIO_PCI_EXCLUDE_MMAP))
-> > +                     return -EINVAL;
-> > +
-> >               if (check_add_overflow(length, len, &length))
-> >                       return -EINVAL;
-> >       }
-> > @@ -260,7 +266,7 @@ int vfio_pci_core_feature_dma_buf(struct
-> vfio_pci_core_device *vdev, u32 flags,
-> >       if (IS_ERR(dma_ranges))
-> >               return PTR_ERR(dma_ranges);
-> >
-> > -     ret =3D validate_dmabuf_input(&get_dma_buf, dma_ranges, &length);
-> > +     ret =3D validate_dmabuf_input(vdev, &get_dma_buf, dma_ranges,
-> > + &length);
-> >       if (ret)
-> >               goto err_free_ranges;
-> >
-> > diff --git a/drivers/vfio/pci/vfio_pci_priv.h
-> > b/drivers/vfio/pci/vfio_pci_priv.h
-> > index 6def038cb213..a969ae3025c9 100644
-> > --- a/drivers/vfio/pci/vfio_pci_priv.h
-> > +++ b/drivers/vfio/pci/vfio_pci_priv.h
-> > @@ -55,6 +55,9 @@ struct vfio_pci_excluded_range {
-> >       u32                     flags;
-> >  };
-> >
-> > +bool vfio_pci_bar_range_excluded(struct vfio_pci_core_device *vdev, in=
-t
-> bar,
-> > +                              u64 start, u64 len, u32 flags);
-> > +
-> >  #ifdef CONFIG_VFIO_PCI_VGA
-> >  ssize_t vfio_pci_vga_rw(struct vfio_pci_core_device *vdev, char __user=
- *buf,
-> >                       size_t count, loff_t *ppos, bool iswrite); diff
-> > --git a/drivers/vfio/pci/vfio_pci_rdwr.c
-> > b/drivers/vfio/pci/vfio_pci_rdwr.c
-> > index 04aed725325c..e620798f9007 100644
-> > --- a/drivers/vfio/pci/vfio_pci_rdwr.c
-> > +++ b/drivers/vfio/pci/vfio_pci_rdwr.c
-> > @@ -475,10 +475,8 @@ int vfio_pci_ioeventfd(struct vfio_pci_core_device
-> *vdev, loff_t offset,
-> >       if (pos + count > pci_resource_len(pdev, bar))
-> >               return -EINVAL;
-> >
-> > -     /* Disallow ioeventfds working around MSI-X table writes */
-> > -     if (bar =3D=3D vdev->msix_bar &&
-> > -         !(pos + count <=3D vdev->msix_offset ||
-> > -           pos >=3D vdev->msix_offset + vdev->msix_size))
-> > +     if (vfio_pci_bar_range_excluded(vdev, bar, pos, count,
-> > +                                     VFIO_PCI_EXCLUDE_WRITE))
-> >               return -EINVAL;
-> >
-> >       io =3D vfio_pci_core_get_iomap(vdev, bar);
-
+>> +
+>> +  ports:
+>> +    $ref: /schemas/graph.yaml#/properties/ports
+>> +
+>> +    properties:
+>> +      port@0:
+>> +        $ref: /schemas/graph.yaml#/$defs/port-base
+>> +        description:
+>> +          Sensor input. Always present. A single sensor is described 
+>> by a
+>> +          single endpoint with one to four data lanes, numbered 1-4. 
+>> The
+>> +          clock lane is position 0.
+>> +
+>> +          DPHY split mode, where two independent sensors share the 
+>> PHY, is
+>> +          described by two endpoints. endpoint@0 uses data lanes 1 
+>> or 1-2,
+>> +          clock lane position 0; endpoint@1 uses data lane 3, clock 
+>> lane
+>> +          position 4.
+>> +
+>> +        unevaluatedProperties: false
+>> +
+>> +        patternProperties:
+>> +          "^endpoint(@[01])?$":
+>> +            $ref: /schemas/media/video-interfaces.yaml#
+>> +            unevaluatedProperties: false
+>> +            properties:
+>> +              bus-type:
+>> +                enum:
+>> +                  - 1 # MEDIA_BUS_TYPE_CSI2_CPHY
+>> +                  - 4 # MEDIA_BUS_TYPE_CSI2_DPHY
+>> +                default: 4
+>> +
+>> +              data-lanes:
+>> +                minItems: 1
+>> +                maxItems: 4
+>> +                items:
+>> +                  minimum: 1
+>> +                  maximum: 4
+>> +                description:
+>> +                  Data lane positions following this endpoint's clock
+>> +                  lane. Positions are a per-port logical numbering, not
+>> +                  package pad or ball positions.
+>> +
+>> +            required:
+>> +              - data-lanes
+>> +              - remote-endpoint
+>> +
+>> +        allOf:
+>> +          - if:
+>> +              required:
+>> +                - endpoint@1
+>> +            then:
+>> +              properties:
+>> +                endpoint@0:
+>> +                  properties:
+>> +                    data-lanes:
+>> +                      maxItems: 2
+>> +                      items:
+>> +                        maximum: 2
+>> +                endpoint@1:
+>> +                  properties:
+>> +                    data-lanes:
+>> +                      items:
+>> +                        - const: 3
+>> +              required:
+>> +                - endpoint@0
+>> +
+>> +      port@1:
+>> +        $ref: /schemas/graph.yaml#/properties/port
+>> +        description: Output to the CAMSS CSID controller.
+>> +
+>> +    required:
+>> +      - port@0
+>> +      - port@1
+>> +
+>> +required:
+>> +  - compatible
+>> +  - reg
+>> +  - clocks
+>> +  - clock-names
+>> +  - interrupts
+>> +  - operating-points-v2
+>> +  - power-domains
+>> +  - power-domain-names
+>> +  - vdda-hs-supply
+>> +  - vdda-lp-supply
+>> +  - ports
+>> +
+>> +additionalProperties: false
+>> +
+>> +examples:
+>> +  - |
+>> +    #include <dt-bindings/clock/qcom,sa8775p-camcc.h>
+>> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+>> +    #include <dt-bindings/media/video-interfaces.h>
+>> +
+>> +    phy@ac9c000 {
+>> +        compatible = "qcom,sa8775p-csi2-phy";
+>> +        reg = <0x0ac9c000 0x2000>;
+>> +
+>> +        clocks = <&camcc CAM_CC_CSIPHY0_CLK>,
+>> +                 <&camcc CAM_CC_CSI0PHYTIMER_CLK>;
+>> +        clock-names = "core",
+>> +                      "timer";
+>> +
+>> +        interrupts = <GIC_SPI 477 IRQ_TYPE_EDGE_RISING>;
+>> +
+>> +        operating-points-v2 = <&csiphy_opp_table>;
+>> +
+>> +        power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+>> +        power-domain-names = "top";
+>> +
+>> +        vdda-hs-supply = <&vreg_l4a>;
+>> +        vdda-lp-supply = <&vreg_l1c>;
+>> +
+>> +        ports {
+>> +            #address-cells = <1>;
+>> +            #size-cells = <0>;
+>> +
+>> +            port@0 {
+>> +                reg = <0>;
+>> +                csiphy0_in: endpoint {
+>> +                    bus-type = <MEDIA_BUS_TYPE_CSI2_DPHY>;
+>> +                    data-lanes = <1 2 3 4>;
+>> +                    remote-endpoint = <&sensor_out>;
+>> +                };
+>> +            };
+>> +
+>> +            port@1 {
+>> +                reg = <1>;
+>> +                csiphy0_out: endpoint {
+>> +                    remote-endpoint = <&csid_in>;
+>> +                };
+>> +            };
+>> +        };
+>> +
+>> +        csiphy_opp_table: opp-table {
+>> +            compatible = "operating-points-v2";
+>> +
+>> +            opp-300000000 {
+>> +                opp-hz = /bits/ 64 <300000000>;
+>> +            };
+>> +        };
+>> +    };
+>> -- 
+>> 2.34.1
+>
+Best Regards,
+Jigar
