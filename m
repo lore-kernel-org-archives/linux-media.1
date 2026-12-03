@@ -1,58 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289569;
-	b=V7VtLmGIY1JIY8F2TEIOJCWZyOC5jznouroNBcOpwZyfvexRty6gtbF1ER5cQyhragI4
-	 eCyfzQ7sF4ldEqihdlb+P9vaWkc45ad5ytxRCXG//4MZy+tTsQYzm6jsULTNK2wu3NE6p
-	 KKZp+8IAw327abS5nGM9eSe5Adu8qDLcH+4c2XtpTEJRn7cHlbEdX1+X+KWLjL8CtbhZ2
-	 6lBL2tFictif3u642pJOyBbxibMKPDmN/h+GIZCVEtMIGhEYnldk58G+SfQqY5AKZ0VXj
-	 LV2QJnM9DHoPUW3f5FpXa2mdN5b3IBxNtY9Bf0TXyLxejUdVO9wnEH09ThxI35geAhQ==
+	t=1796289835;
+	b=M4KQfqeqfjdHcSFuE39qhWLKgy+2N72NUTOWTZHejamxa9xsI0hmGY9KQeJw17J61bQe
+	 ygXEEl3AxvjFb88xYzrwVYCHw4eXIKGc1sz3zL596sYihEempD8k6xhXQRVIxbIvyeufO
+	 vbapoCkZbsl/RW2BYq66QRDMQ7n3ZPXGsUHcsUCdPvF+3X1ouxQI/eSRbgA98eoz9r5x6
+	 LMUcInYQVMPjKE4A35fHh0MYYrARys0CSDjYrg75JOsolSzLrrgWBVZkLQ4ry8Pa/dr70
+	 WnSvYDbbxoZew2X5YIOAF9vAke4nQUy3wyJbvDnfUF1cjdpJ9VY+JjR4XTaVVZ1m3UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289569;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=oC6zlLZ4dH7eaQ9z1t/DRh6bUjzs7LqwqxzzMdLpmvw=;
-	b=G50NdiHQfm6XrkQZm2pDoHv7plA21Hdk1X/bR6/Yu2j5Cc50iABC0yxXcmfzroXhk0Da
-	 Yu/Vj2jr/zKGY1LWt6XPbwVSsYrLXl4F21Hx3Np5w5ssyLqpDB0+H8WyQ1hjKXtL6LIeL
-	 Tl/bitUJBoIZsOGJY1puslJ+KG7xYGOfQJAmUT2bNa3JprfGR2KE67a86AyUIKoPH4Pbo
-	 wCmfEVaLs0ivq/iQrhKRs/D6XVIjLyjc7E6p58VQuauNukiDbqtXTIrB9karMOYRyP51s
-	 elJ+rVRVZFSE7DeMj0nFKp6jhG70jEUeLkQihLn4qgLAmgo1VXBJcZmYoIy8cASthCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289835;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=qp7KrShtxiN+IuqaMIqAX0lwYJArqIRhQolGDluYQoY=;
+	b=pI0g+H8HpFFkVdCLRCPWiRrFSH5C8wb3wq1MeaqAJOrdsmY005wZVvi3x4rxh9eAboTd
+	 zJhqmY+WMD5To4YsCxSS4MrLwpnEWdFQdml7ligNeY0pa/CzQQl4gu75xLX3QWXA5ftG3
+	 2xkFXGWE6e3taId+797yo3dem7U3PMpwwaLCo+Opmg4Hj6clIrSbvh3/VHIi5VEhQf9Pu
+	 YwJicot10KJRZp5BtAuw2zcSlysiEMTG7VwMC7EI4vNDnz9WyWmQ6Xtc6iIa5wp3PHKvG
+	 OqHv0qbuzz95EYaHENeT9V7yOCYOTXBbL5VbRSzemnE6f9IhW1yv+97qwlRipaB8uKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=GTODtos5;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rE2TAerr;
+	arc=none smtp.remote-ip=209.85.167.51
+Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5878606A688;
-	Thu,  3 Dec 2026 09:19:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5878606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14D97606A322
+	for <linux-media@vger.kernel.org>; Thu,  3 Dec 2026 09:23:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14D97606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=GTODtos5
-Received: from ideasonboard.com (unknown [93.65.100.155])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 3EF7782A;
-	Thu,  3 Dec 2026 10:16:46 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796289406;
-	bh=yymc/ttLBGNyoKB+HWailB9vluQA6WykzS27rDdeP0g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=GTODtos5ngJZNFgauEqpT03YkVGZLhTsJX5jJMzM9fwF+7d1aFXq7HAEnJSywgtZg
-	 PJ7I4Nfdhq4n/aEoXUbDyKj7EStjtNbmTvn6OtkvLbUEtIw7vYggRwifDL/td2uNb/
-	 YG5D+xBpLZx34uDRDU0uBX78v06SueC99mpNTzwE=
-Date: Thu, 3 Dec 2026 10:19:22 +0100
-From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-To: Yaohan Li <shunsheng1218@gmail.com>
-Cc: Daniel Scally <dan.scally@ideasonboard.com>, 
-	Jacopo Mondi <jacopo.mondi@ideasonboard.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Hans Verkuil <hverkuil@kernel.org>, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] media: renesas: rzv2h-ivc: stop interrupt before
- disabling clocks on suspend
-Message-ID: <axEyoRy2-xx3BmwU@zed>
-References: <20261203085319.2392838-1-shunsheng1218@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rE2TAerr
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c36b5109e5so176139e87.1
+        for <linux-media@vger.kernel.org>; Thu, 03 Dec 2026 01:23:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796289833; x=1796894633; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qp7KrShtxiN+IuqaMIqAX0lwYJArqIRhQolGDluYQoY=;
+        b=rE2TAerrnCu3Qwiqs5UDSRYRBfgPNo5cJVTLWl9me5ZvSARpBUQUFn1evYi38ogkWQ
+         vXCvgYJNFpimCB86PIASN2YHmzgXer0EiBrkTyYky6rfu5owMHyG46C6+pvjbr2pqmME
+         Q/W7WIYHS599Q5A6zvpj8nrq8i0pH5xm2RLzFkRDuoHe+t/wdYr6+w/VdKwvay/c5DZK
+         yIdIRFj1/2fj9Be+Mjs+GS5bKXbx1kVgcgvjyFqnFRTiSYIcMGjdBDJD9iF3aQ+O78B7
+         HYpNFY01xmOGlNxGViTdUtQ/uPoXYfBLWOVq8hW54nLNco+0OYTrmH8KdHuvdoo+xl49
+         4tVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796289833; x=1796894633;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qp7KrShtxiN+IuqaMIqAX0lwYJArqIRhQolGDluYQoY=;
+        b=mNn/cOnsAoeI0gTS4EarYeze9FTojg7a5gUXTnA25YclpTShjMCWsuPeL4riNnkTeZ
+         VkvoXT2Eua0p7U+hYBVcdCH8TiuCpCQUtf8UCVBw0tjd6iN53WO+GuyuWbRC20Lw/1Tp
+         pefpD0Z7KHgmo0fdfY8HbGZeJXTnw/3/rH+vtAGa9Lc5fQ2Gxc8dbIISOrZTcno/z+Dn
+         pZtpprquNnIsJ5ySJ9C0qnMUihjjB/k86ezoscph5uAMn/3M6DMoLN+hB044uD/H5JXt
+         xEsAksUmam8qabDeY0HD6p/m0RrTUtUXiGVoNi3TyNVZkyy0sbbXJKdGXlXQrg5KQMmx
+         vpGA==
+X-Forwarded-Encrypted: i=1; AL+hErF+GhPf5+/oHt1L6whhU3k1GRegATh51rMmD7R86iib7qksK4FfJiUkEUGRidiTNeXCeYKR7uzvuAmbiw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8aZwBUzSgHynC/QGK+uUcGom5cP6guZYsIqKwjKwh15R+GaFos
+	zPuUWsPXR0M1bW0DeNX+ZU+5yewLXpKH1j2xkdUXvWyGBTxUmLIG32ebTNATG1UUiNw=
+X-Gm-Gg: AZFdTZdYgoKfLH2DBJsrnngPbmesVUkdfODYW2U9CBhqTxiurv91DHy8jOzEZY9Hrr2
+	zAPElq9iysq5Sq5O0gv+RSYf506PwoPqPbZdvQoCJ+Gv6s8k1q1Um9QgGncKdEynfbiE6uHFs9f
+	D8lmdPB8ZctY06fkU6ZZAcd6rGPowypS+UuzLHqm8VE2dgExh8oFukUaQJ5D7R8pHAHUYnMgDv1
+	O1+6ipCI5wplW1D5V9b5sLrWZ4lJ7WotS7ZXCkwM6+hfsK2LupKV7owRjMXJ0pgUkLmSdYuLGZ5
+	EqkyTwfeB4jfiWAA2w7tr28agmx3H+uS0upfWWD3Bmr2EchydaLawswbHfdPrS1foR3rR4w1e8z
+	PVhJA9EfKLCO23pyx/FkXzwcCvAY+h7tONzlAlNIEthdIiR6eb8Fg8i89GaRZWxMNoPSdqspRSv
+	l7zDE9UJiVDOnH+3xF5kfVMvTrJUrLL8D50TCvGRJbnQbV32+ahBFVb0QnVg5mFL6Wipu3jPPiO
+	bSGHALa2LKIepyur0nke4IQQLSq9ucATcmv6cMKmWp0D4kRvcNE88+2VgsqZ3I73DIbgVa556FN
+	VVKLgE9Dct0zU4xQ0aktjzwa1PABigb/Bcc/1hcx8U7ik0ltgWGkcjX80wEO5xEmiqGA7THXSFn
+	p2ftrgk0AxRpXBhb185MZso29Cm+s
+X-Received: by 2002:ac2:51cf:0:b0:5c1:57ce:d4b4 with SMTP id 2adb3069b0e04-5c37afa9cd9mr456462e87.2.1796289832969;
+        Thu, 03 Dec 2026 01:23:52 -0800 (PST)
+Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd079047sm10302679e87.76.2026.12.03.01.23.52
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 01:23:52 -0800 (PST)
+Message-ID: <a17130c5-4ee8-4b0b-9d21-ac1bb6ee220e@linaro.org>
+Date: Thu, 3 Dec 2026 11:23:51 +0200
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -62,67 +91,54 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261203085319.2392838-1-shunsheng1218@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/8] dt-bindings: media: Add qcom,sm8150-camss
+To: gauravsuman007@gmail.com, Andrew Gigena <mail@andrewgigena.dev>
+Cc: Bryan O'Donoghue <bod@kernel.org>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Sakari Ailus <sakari.ailus@linux.intel.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+ linux-media@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261109-sm8150-camera-v1-0-3d2e7b407516@gmail.com>
+ <20261109-sm8150-camera-v1-1-3d2e7b407516@gmail.com>
+From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+In-Reply-To: <20261109-sm8150-camera-v1-1-3d2e7b407516@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 03, 2026 at 04:53:19PM +0800, Yaohan Li wrote:
-> rzv2h_ivc_runtime_resume() enables the clocks, deasserts resets, unmasks
-> RZV2H_IVC_REG_FM_INT_EN, and finally requests ivc->irqnum.
->
-> rzv2h_ivc_runtime_suspend() tears these down in the wrong order: it
-> asserts resets and disables all three clocks while RZV2H_IVC_REG_FM_INT_EN
-> is still enabled and before calling free_irq().  If an interrupt arrives
+Hello Gaurav.
 
-How can an interrupt arrive ater the reset signal has been asserted ?
+On 11/10/26 00:38, Gaurav Suman via B4 Relay wrote:
+> From: Gaurav Suman <gauravsuman007@gmail.com>
+> 
+> Add bindings for the camera subsystem on the Qualcomm SM8150
+> (Titan 175): four CSIPHYs, two CSIDs and two VFEs, plus two lite
+> CSID/VFE pairs. Like the SDM670 binding, only the CAMSS core blocks
+> are described.
+> 
+> SM8150's camera clock controller has no SOC_AHB branch clock; the
+> slow AHB clock source is listed instead, as the downstream driver
+> does.
+> 
+> This was written and tested with the help of an AI coding assistant
+> (Claude Opus 5.5, Anthropic); I reviewed the change and the results.
+> 
+> Signed-off-by: Gaurav Suman <gauravsuman007@gmail.com>
 
-> or is still running during that window, rzv2h_ivc_isr() can call
-> rzv2h_ivc_transfer_buffer() and write MMIO registers while the block is
-> held in reset with its clocks gated.
->
-> Mask RZV2H_IVC_REG_FM_INT_EN and free ivc->irqnum before asserting resets
-> and disabling the clocks, matching the resume path in reverse.
->
-> Fixes: f0b3984d821b ("media: platform: Add Renesas Input Video Control block driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
-> ---
-> Based on v7.4-rc5 (fe6ff8d5d675); applies cleanly on media-committers fixes
-> and next.  Scoped strictly to the rzv2h_ivc_runtime_suspend() teardown
-> order; active-remove / V4L2 lifetime is left untouched.
->
-> I don't have physical Renesas RZ/V2H hardware, so I tested this in QEMU
-> (x86_64, KASAN + PROVE_LOCKING) with the in-tree rzv2h-ivc.ko bound to a
-> platform device backed by reserved MMIO, three CCF clk_hw clocks, and a
-> virtual IRQ across 5 runtime suspend/resume and system force-suspend/resume
-> cycles (unmodified driver disables all three clocks while FM_INT_EN is still
-> set and ivc->irqnum is still bound; patched clears FM_INT_EN and frees the
-> IRQ first with 0 KASAN or lockdep warnings).  Also build-tested on x86_64
-> and arm64 with W=1 (0 warnings).
->
-> AI assistance: Claude and Gemini helped check the runtime PM ordering, write
-> the QEMU test module, and draft the changelog.  I reviewed the driver code,
-> test logs, and final patch myself.
->
->  drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c b/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c
-> index e2a14ebeb1141..937891e45e38b 100644
-> --- a/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c
-> +++ b/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c
-> @@ -164,9 +164,10 @@ static int rzv2h_ivc_runtime_suspend(struct device *dev)
->  {
->  	struct rzv2h_ivc *ivc = dev_get_drvdata(dev);
->
-> +	rzv2h_ivc_write(ivc, RZV2H_IVC_REG_FM_INT_EN, 0x0);
-> +	free_irq(ivc->irqnum, dev);
->  	reset_control_bulk_assert(ARRAY_SIZE(ivc->resets), ivc->resets);
->  	clk_bulk_disable_unprepare(ARRAY_SIZE(ivc->clks), ivc->clks);
-> -	free_irq(ivc->irqnum, dev);
->
->  	return 0;
->  }
-> --
-> 2.34.1
->
+Thank you for your time and efforts, apparently this series competes
+with the SM8150 CAMSS support done by Andrew:
+
+https://lore.kernel.org/linux-media/20261106-sm8150-v7.4-rc1-camss-v3-0-0103e8a0bbcd@andrewgigena.dev/
+
+In many aspects the latter works seems to be cleaner than this one,
+perphaps you would like to combine your efforts to bring the CAMSS up
+on the SM8150 platform and boards, participate in patch reviews and
+so on.
+
+-- 
+Best wishes,
+Vladimir
