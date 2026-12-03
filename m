@@ -1,113 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796281183;
-	b=uRISxe+2VRYX+7x6AAnU25B/N66Tnl4gcjSresw3bHIylv4FBmotxCXmmLUgHERGRjs0
-	 rcobXNeH8+Hu7Wll1JLEcHEkxIxElDcPkuJwvQXshUPk2SNSxdkoUcyKG8JpF+pXPJMbm
-	 uyePPcUXeTa8DSlCctaUg5dIJ2x42wLCghNL1k1z2bjzT7w/JDvwV/sjyQZ78mRSmFT5d
-	 /UxmuIQQn2kQWVrm3/ouj8+KBvElTOehmZNXT+iOiDRwLDMn70fc8hYeY/18nmqIfxWFS
-	 uMI6gelrfZIkTaJz4X4iYK/m0CtJCWZ3BLJzWQXxK5CdGrdkqlzyUsmJ8CV2TwtJCIw==
+	t=1796282555;
+	b=RBeBB0kuJFyS7Guqlzpox3GZaPZQbiSevIXAbgT2HQ9tHjLVdxNLss1OWy/RELWk6yN3
+	 RlNmC9zlLk+bzsW7aVblVBBR1qLmNCedVPtoALSzhWKXQr7+KiE4TQgmFgPG06v1GHF24
+	 uikG6N55K11/e0l+I9OeyFb5FSCv6nXXftmeZDrAA3Ab7NuWNhvbBICbOqbXPfv9WKeka
+	 4NpAQqjjodb6HoBk+vjkY2HPsdwKHtqMSMmunFQ2/K72BphFSsnxpiJ4KcsLwCJUWUqUB
+	 KoKwOFih/0TspXuHqZHJi4KErqyKc+v+kcJ5ywOysncLkGvFII6HrTbCfFfk5TSWYBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796281183;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796282555;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=RH6FTOW6LzYl/mkw2sTE44XDksnzpTP5EmLgjofELtE=;
-	b=wL58DceXCuAUSxR3rf6O5kU9OB9lVZAGSLAv7XNWsJ3cnupFrpVUTyjkMdDsG+JieHas
-	 iA2QC1DDh03W8+s6I4ptPgQ4rHP27s+72r3Q35Vc9FYvl0ekJNneKJV2skwl3BIwa1rQH
-	 AydOmrFHlwJT9+zFzMiYbK61co9TLjmyCOO1L90JS45u9RBB0Ifmm+o9JnJWSng51napT
-	 3bplb1RhvyfcWjGA5vd1mp07mg1k9B6l0dUxu+ocGSwLSfTeJKvAmN2yh5Lc+WWMtpSkP
-	 pyKOl/BNG4siyzOdAcm1gdDDa7qjrxUPTy5eaaFQfKzS+YR7MXfIfLPi6z3lfxCO6oA==
+	bh=gZ/GI2+e1BNkmB3n5fo+I3o/i/nA1ly3WLysocl7QT0=;
+	b=eJYMuyhnkcdcDNsPSbki/U5nodwovhpdHUKNnSCDsYEEPaEiax+u9ZOGUC8uGbLYeQv1
+	 RFXhf5EZYoBRmuJDtgMdkesAyHG50tbna11BO7zwcnOR0Z9q8YIzgIou/P/HYp8jRojLq
+	 Mjz2qpcAYtQexEcZik+VmZ8UO5ndb4JKSd9lltdZV1f+ovlyEHTmkFT8eEArqGkxowQnw
+	 hs1B+oLsjOdbFtzCvLBznuezIYkYV0WyPAuExy8olFVYFn7+11JAZ8hfTJCKarxZT2bWe
+	 ++EwdIMFg1+k3JzosiPIkzpiXxJ77Xcj5W/PnGdquFuAONCXpX6RIZ4GZVifQ9eevaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hifkik6s;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="gV/RHflT";
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TRglw9Pa;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZsevP9Bg;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BEEB606A330
-	for <linux-media@vger.kernel.org>; Thu,  3 Dec 2026 06:59:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BEEB606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50435606A322
+	for <linux-media@vger.kernel.org>; Thu,  3 Dec 2026 07:22:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50435606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hifkik6s;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gV/RHflT
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B36kcSe1388713
-	for <linux-media@vger.kernel.org>; Thu, 3 Dec 2026 06:59:41 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TRglw9Pa;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZsevP9Bg
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B36jroC3478813
+	for <linux-media@vger.kernel.org>; Thu, 3 Dec 2026 07:22:34 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	RH6FTOW6LzYl/mkw2sTE44XDksnzpTP5EmLgjofELtE=; b=hifkik6sQMFk577z
-	hsNwrup6V9GGLHxo1+7mI4Qb7zw3FHHy632O6CW8/qDpyAYpy6UDsI8giZhu0uzk
-	4Y0yvi4z0ij12blXVPmpZnTVhdGxtIdFK6ptK4rNJjSZmX7Inu1OXmLhbjqZclbK
-	RFRjo8dE8qggNHjh39SbPuhPp1N3VbmQZ645QlN2GtHdA+UvcYf8oBcG+wEL5XR/
-	vGHkXMH2990mLj1xRSzB4m3is+xsTHqj6Ec2OyKsl3n9KTk9+incUzDCydpFBwgM
-	LTBUcB+hS3rwCNYdcm8QHsiUq4fjlSzhCVw9shoJL+ipVmQzh07vUhCJrxek96t/
-	0QiA7g==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb3f281g3-1
+	gZ/GI2+e1BNkmB3n5fo+I3o/i/nA1ly3WLysocl7QT0=; b=TRglw9PaQq19hFz1
+	2SkIX9Xr5UzYNKLCb3NPfP64vTqZxB4hBXDXp4JezCNKQqthzX9ztslyWBuh6yek
+	irXVAJy+ffxZvaNVEYC0ejVQ25VGwGJDW9gVhsY/yc9M/X9Figf4g+Cqn4u7QVqq
+	xemVAvLGKHD1n2k51rPoo9zZorjhOfKRvnEXAfSxKLaprGqwOWobF9QVeUbxD1JA
+	1ov00uCkLQmfQgxnaMJmHnlE2yUyfXd7ifImBgg2Mf/k4lIqQUykabrYKE7eHFBd
+	Zo8j6Z+ewHxSXdTnvS7ncroe9VnFObxjuksCNTG32z+WWWdUOTZoLYHYTD/WSbXX
+	oUnG1A==
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb395g61h-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Thu, 03 Dec 2026 06:59:41 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b41f4ca1bfso11283688a91.1
-        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 22:59:41 -0800 (PST)
+	for <linux-media@vger.kernel.org>; Thu, 03 Dec 2026 07:22:34 +0000 (GMT)
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdb96533adfso8811756a12.3
+        for <linux-media@vger.kernel.org>; Wed, 02 Dec 2026 23:22:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796281181; x=1796885981; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RH6FTOW6LzYl/mkw2sTE44XDksnzpTP5EmLgjofELtE=;
-        b=gV/RHflTiiNMN/69qpjMkamdBXk/JjOSvDqJY0YQ+WWLzyrkWmP24eXluXR7uoQOQE
-         2d+ocVTXQq79IJ1vu8QA5qeHHkiTv8OqxjaJhd6S40FlB4avcq0fMxGzROhRaJMxnvjq
-         U3jvd2ZhIQX/zIUk3X/5+GGLXTKFunIsF9yutepf4cAyCpgTxlreSeziPe/7CNeXskKu
-         bHUV58D2b/y9Pf93oIfIp0UF/9FdFlUmJbmZK7ccybKN81hjJmxkcQmHezO4h7O1kAEK
-         i+h3pDPWA2b/OcqiR2c0QTrUkOKvutSxPEDLSRg6Da6UxnzwOyd98RA0evro0TUZIavA
-         TpDQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796281181; x=1796885981;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1796282554; x=1796887354; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RH6FTOW6LzYl/mkw2sTE44XDksnzpTP5EmLgjofELtE=;
-        b=1lpG5/nH2YSD66iN3js/ksASD5q+WyMCJDnhtrCk3yasAdR/Qc6pm6RddMobks7Q3n
-         gLYo03ooy6xJzey3ILH0OaUwRBm0AXEF61mTXtI981sNsWYPw3vRoeKGH/PGn4opVwBW
-         iff34F4/OBCOEv1OsUcjjQDJpTlJG6kf9wv0Kgr9Me5ibysId7qf56vcMEfGx9I3zfrT
-         wbUpPjmBM55zTi4xqRZZuva0AMcnRgJzvlm86C62Ebrhk92bHiVvqVUUZman1GlJqdFa
-         1vIwrMbvdJrToWdLX2yEuYE811c8EyIGJPQuVIlAapCqlzPWGb9amQmy49cjK9kqrwdP
-         SCbw==
-X-Forwarded-Encrypted: i=1; AL+hErGK7IduMsJE2FIO0Wl5lppVY9YsfZuRa3CTp0EtNi2h3efkx331MyKa7iAQjHgcY5RTZsFbYETiXID+Dg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8H6D/PLN36a3hTgv5UA9kCOyQlyD4LeZF80wcqC+YEnKsJyx0b
-	fZ9k9F8R6u6eyQrBACXnYZoX/3nq2DBzaNBgbZNPcLFpTCYEYUiFhsjS0Eofi9A8uVXw7UuNTqO
-	Eyvccx2MYD8AnBPpldJWSrnFzcCEg0oGmpVvzpEh5Bs2gzT/RWY9NYVmRNwGpTlupOQ==
-X-Gm-Gg: AZFdTZfONvHKONdV3rlfPP1wbc91BcOkhtDuxdd/R1uGriXSdWua78V8FlWSxhOFCSc
-	pCPE9E9ApVplHnDlVcsi7Oe3OekNfgZqX3wWKDJGH/PWNWYQUgb0t4L86Jg7X5/yvC6Sxhlcz2h
-	M//zS+kmSKHI6G6I1Y9IuRv5A8VG/TyyyRmRm46JSrLt59c682HSqQETpIRSnGOHnDCTxEP6D2B
-	x36VYKHUIpwaEaHwjse6x6RxIY7oLjw5lEJUGK85pNmz86Ksi21bA4CVAkGk5StsMnr9WsUjweB
-	6EqFA6ovigqW/NKa/hmfGEvjSZS/EGesFYGgmmfbGWc8cSwBPSgr/EI93UvLvsgXDnWOQnQq6RW
-	EFle2hH/IFG1l+1jglTUwCbkB1BeXVLjv27yHUSiXGWRgW8FgpFbHmKc2MeNvrBK9pOYapfaA6z
-	LDC6B3gvo=
-X-Received: by 2002:a17:90b:4d10:b0:3b1:b66a:c05 with SMTP id 98e67ed59e1d1-3b41c8e0c5dmr37174756a91.14.1796281180860;
-        Wed, 02 Dec 2026 22:59:40 -0800 (PST)
-X-Received: by 2002:a17:90b:4d10:b0:3b1:b66a:c05 with SMTP id 98e67ed59e1d1-3b41c8e0c5dmr37174741a91.14.1796281180333;
-        Wed, 02 Dec 2026 22:59:40 -0800 (PST)
-Received: from hu-bvisredd-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d32fe5sm2886842a91.7.2026.12.02.22.59.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 22:59:39 -0800 (PST)
-From: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-Date: Thu, 03 Dec 2026 12:29:07 +0530
-Subject: [PATCH v4 3/3] media: qcom: iris: Skip register access in IRQ
- handler after power-off
+        bh=gZ/GI2+e1BNkmB3n5fo+I3o/i/nA1ly3WLysocl7QT0=;
+        b=ZsevP9BgbhjJOol1dWduPQw9jOtL8kUrPvU1mFqKthgtMWIS0CgO/S+rKQRlDZljkt
+         1E/6ZFxucojzTajRzUnrJbw8m+AYQ5Ntqdz4FECAIllAcA8TQUlFsLI0W2w29E16OaHT
+         b+rhIhoPysMDHF26qYVb1GzkxORXL9mtc/WTGuP5as3oMvT0bfWcEMbntBtTyKQJP4XW
+         0CnK9IDzlIZ0jTjfkasQbNwlQerp4GIty+nFQ2+eO5yFlOGJKhLoJBiw7LM3jGRNpLk8
+         m9Gr5kMw325+IbcRKUqy4R3ZQ/si7mSOEiv9f6jvV58wcGsY57rgKNejiVy5F4U//67W
+         rUfA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796282554; x=1796887354;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gZ/GI2+e1BNkmB3n5fo+I3o/i/nA1ly3WLysocl7QT0=;
+        b=kmEx5eaD85J+cZPE9LkUwgtyZ+ZRHgYu4J/Hnxs1yhikIgEz/O90k3Ai9u9lzdQsh7
+         qSj8ieoVexPUGfX3E+lfTdbgU4+zQfwIqjqJejSrn+S4Rwfd3/Voumqz6g8t7eMX/EBx
+         Zo53N5nlNFABxcqkQG7fssEqI0k8+j94T4RNafpjBGlJ4PykRPfhgtysQwVBG007TUh7
+         ljirCImlcCGnNpcNOTzC+ugNtbxwDE38ZmxI1lx7AFMrZJViFzsc5eQLohMYwOL+P3/K
+         ukBne8bMsqRJ+6Ylu9z/ez1cZGLGGsoDer+UuuTNGeEmxlQpmZu6thv3e6EIAQGZpc6c
+         99uA==
+X-Forwarded-Encrypted: i=1; AL+hErF8p88ZNXFLnpFqgI5BvrIKQSD0g1t2UnQiSIfMcYKrYIJituGm5RXx8H8NaejmhyOwEcGzjhUMvgF85A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/fxJCO1DreGfcZ1vROThZeDqqIC+69DmO1AKTrWMwCkaGxQalD
+	+pxGp+wspoLpGcsjNqt510Tz8WjgJeuFcED86Y3IWvxrrsIAzlqljQvrdVIkwE1138BEFKLjd1h
+	75PgCJ7Vsdjg8hnYGqKYqemLSL0PGTCEON1v797Mu/A2mAZVVnPyT5wC/JpE4dJTGYQ==
+X-Gm-Gg: AZFdTZcYHGV6oROETTACH+9HIoJHOwihD9qDDHUjKCKMFiMDnsSpx4AyKcg1vUHgvte
+	2+xoCesBQUjTr5DocAgjJfK+ddpQP2GLJsvSq4GO3c9qiykO+qdtOMwBJl2F43yaZ6c2yT8A8ff
+	JlgK3PWK41BeIhu70gg9MvGJWrY1i9uFmI3TKbF3IfDGpA2o9lHip2meE505i0ByIfySVEWC9yW
+	r4i08JDkk/YfHr/pUmiZVdu3qDL0US5frSuFbblegv+RI/ujTSk3RxkJaz7FYUq9l85ZUknRj1l
+	CWab2NWqqjS6mPQD6/objS1yyCsaf8Q5M5KUnJIMBIsdYxnS1+1wXddDvXGsbLib4LQ8eww1MBt
+	1Uws6tiFwq1Nz3dz9y8y1ybchkbNdwiJPXcoNfH0p++SQEj5wjdpX+6ITOzkyAe9DSN5CFgzuOc
+	/nHXM=
+X-Received: by 2002:a17:90b:2f8f:b0:3b0:d070:3c46 with SMTP id 98e67ed59e1d1-3b41c98a389mr38592709a91.12.1796282553651;
+        Wed, 02 Dec 2026 23:22:33 -0800 (PST)
+X-Received: by 2002:a17:90b:2f8f:b0:3b0:d070:3c46 with SMTP id 98e67ed59e1d1-3b41c98a389mr38592698a91.12.1796282553147;
+        Wed, 02 Dec 2026 23:22:33 -0800 (PST)
+Received: from [10.204.101.118] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d11sm2898438a91.6.2026.12.02.23.22.29
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 23:22:32 -0800 (PST)
+Message-ID: <cc7ce37e-4d2b-4f85-87ac-40d989cedb32@oss.qualcomm.com>
+Date: Thu, 3 Dec 2026 12:52:28 +0530
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -117,120 +116,311 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/3] media: qcom: iris: improve probe error reporting
+To: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>, linux-media@vger.kernel.org
+Cc: vikash.garodia@oss.qualcomm.com, dikshita.agarwal@oss.qualcomm.com,
+        abhinav.kumar@linux.dev, bod@kernel.org, mchehab@kernel.org,
+        p.zabel@pengutronix.de, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261106153126.120858-1-dipayaan.roy@oss.qualcomm.com>
+ <20261106153126.120858-2-dipayaan.roy@oss.qualcomm.com>
+Content-Language: en-US
+From: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
+In-Reply-To: <20261106153126.120858-2-dipayaan.roy@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-fix-disable-irq-safely-v4-3-2774a9e036b2@oss.qualcomm.com>
-References: <20261203-fix-disable-irq-safely-v4-0-2774a9e036b2@oss.qualcomm.com>
-In-Reply-To: <20261203-fix-disable-irq-safely-v4-0-2774a9e036b2@oss.qualcomm.com>
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Hungyu Lin <dennylin0707@gmail.com>,
-        Stefan Schmidt <stefan.schmidt@linaro.org>,
-        Hans Verkuil <hverkuil@kernel.org>
-Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, linux-media@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Vishnu Reddy <busanna.reddy@oss.qualcomm.com>, stable@vger.kernel.org,
-        Wangao Wang <wangao.wang@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796281159; l=2555;
- i=busanna.reddy@oss.qualcomm.com; s=20260216; h=from:subject:message-id;
- bh=bStMM5+qTOUVyOcgvZdDAF7LCHB1F1tGNRMjQL6CD14=;
- b=RCjDrmDT3RKBHgMe0E8HhauHoFqmTJfaV6wnh3/l8dW1CPtCm3l65tJRaycqSQjw65fabOk7X
- X5sYRN7ddk7CdGeAotgTIApuu88sV/4yDot3Uojnit2qtX8Hw88cxtL
-X-Developer-Key: i=busanna.reddy@oss.qualcomm.com; a=ed25519;
- pk=9vmy9HahBKVAa+GBFj1yHVbz0ey/ucIs1hrlfx+qtok=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAyNyBTYWx0ZWRfX2/AeyHswoApI
- CAOUFBwQ7BBoj0nw6ZP9SUUP+Pfhu/i504n9WEorAI7dDCwHK4T3g9hdxFaZSIWW9b4X+tp84bR
- 5vNAgyf82hZFc4rRq2RT0H5C+oe8obN6DJQACMeRUf20HMEQRHMY6P80OiP2+HNAGoXIJXPBfm7
- ORTSFkuO8kmIbxX6hsePqf55UPReDplojoKDzFIad3Z/Rm7DtWLScO/uDdHbf5iSTfZ+2I+WxFZ
- xS1uvI/yvf2p8fG5NJRvCvFLZFs95slQSSxaG5E1r3XDq9ACghAh3athKN3SXYaFUIqh7k0WvcO
- uWIwzFcwqmYZrtu4HlxqTlBmWTaxQ+COirH/pG4n1Xo+K6Ul9qiiDArqQlXIB4Ha/GvPUsH3KnN
- 13CJwCSqy0aCehLe1YG/9UBkRAXgGfd1A0uW+G/uV6Z+X9hbhc98xaPCOmwRx1IBg+7XSicNuWX
- nBYAnwAxCWmTr6I5Now==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAyNyBTYWx0ZWRfX1UkRpj2sFu7a
- yPKR7iOiei/2bUihYZRrIULms5U4rmYzGVAYqSvxUKmlS9p1WM4HJFaPspNDgmopCfMYer+RLux
- Y3nO9RGAJoO7ScyqQtJF5xruMxQMUFE=
-X-Proofpoint-ORIG-GUID: qi2MxICUMgYEIK2za6sjDr_4nP06lut7
-X-Proofpoint-GUID: qi2MxICUMgYEIK2za6sjDr_4nP06lut7
-X-Authority-Analysis: v=2.4 cv=QYPzLcbv c=1 sm=1 tr=0 ts=6b11135d cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Authority-Analysis: v=2.4 cv=DK8acCNb c=1 sm=1 tr=0 ts=6b1118ba cx=c_pps
+ a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=Hq6AXxkF2pLUmTS5_VcA:9 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=8uMNyUy4aQJ3eW2DilUA:9 a=QEXdDO2ut3YA:10
+ a=_Vgx9l1VpLgwpw_dHYaR:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAyOSBTYWx0ZWRfX4C/Pmx8wYHpM
+ xG6ujQnAtbdK0y18z2/PoWFysugO5LtzVoXLNfmuwr+rjONhkmDBh7GP6KtXkdpsIFl7R+PqsJB
+ LA7E6doUs5xhKY+sdalbPiIrjyFlgPxAnNnRstrDufSGQ85ZZ9lDjhggaYn/GR4AsIbqfUsvKVN
+ 4TGhOyo6S+43gpu3jCVBGWYD3M0NAeCeeQif12rhYZgMGFgqgVSIcrZvSYoiRN1kb8GwIXvlzPB
+ qkrZw+cx4ILwaBYDEn7UuyUkncwPfzeSFbYaoafuVtuxuiAVYZctthYPFxMIz6djda2uMnaYKYF
+ ce5l0sY2zCmlODcKyQu/tthykDSF58Rp69XxxJ2d6fAYPd6NaN9aKoJ8gTyOMLjPZbnDzQ0JMfu
+ bPTRFbP50BmYGU5KK2i5E3U0tsc0NpxihQXsk1QO7GgTi97GtmcsiT2F9pVEFfwCV5lmhauHzBn
+ pa/Nu50iLG8BLEAk1uQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAyOSBTYWx0ZWRfX/WIPghB2TPcj
+ apf3RrPcLxlo8GB39kVvuAOMw8ktIuiukNzJJQh9xYSaFaG6G/d6xG4mpTX8Ocq6DW3ITujVEWs
+ M7ZjUGjGpAycZ/1xNbCCvc/Rr/O+Jz0=
+X-Proofpoint-ORIG-GUID: bP9Nwaf60TMYWhUzQZL4sJ49CYvTrp5P
+X-Proofpoint-GUID: bP9Nwaf60TMYWhUzQZL4sJ49CYvTrp5P
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 lowpriorityscore=0 phishscore=0 clxscore=1015
- impostorscore=0 malwarescore=0 adultscore=0 bulkscore=0 spamscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030027
+ lowpriorityscore=0 priorityscore=1501 malwarescore=0 impostorscore=0
+ suspectscore=0 adultscore=0 phishscore=0 clxscore=1015 spamscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030029
 
-The threaded IRQ handler reads and clears the interrupt registers
-under core->lock. Power-off disables the IRQ without waiting for a
-queued handler. If the handler is woken and queued around the same
-time power-off is entered, it runs after the VPU is powered down and
-accesses the registers of powered-off hardware.
+On 11/6/2026 9:01 PM, Dipayaan Roy wrote:
+> The Iris probe path returned errors from resource initialization and
+> device registration without identifying the operation that failed. This
+> made failures difficult to diagnose, especially when several resources
+> were acquired during probe.
+> 
+> Use dev_err_probe() at probe and resource initialization failure paths to
+> report useful context while preserving deferred-probe handling. Also
+> validate the platform match data before it is dereferenced.
+> 
+> Successful probe behavior and existing cleanup paths remain unchanged.
+> 
+> Signed-off-by: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
+> ---
+>  drivers/media/platform/qcom/iris/iris_probe.c | 98 ++++++++++++++++++++-------
+>  1 file changed, 74 insertions(+), 24 deletions(-)
+> 
+> diff --git a/drivers/media/platform/qcom/iris/iris_probe.c b/drivers/media/platform/qcom/iris/iris_probe.c
+> index 41dec90f3e2b..dd48fa750013 100644
+> --- a/drivers/media/platform/qcom/iris/iris_probe.c
+> +++ b/drivers/media/platform/qcom/iris/iris_probe.c
+> @@ -19,6 +19,7 @@
+>  static int iris_init_icc(struct iris_core *core)
+>  {
+>  	const struct icc_info *icc_tbl;
+> +	int ret;
+>  	u32 i = 0;
+>  
+>  	icc_tbl = core->iris_platform_data->icc_tbl;
+> @@ -36,7 +37,12 @@ static int iris_init_icc(struct iris_core *core)
+>  		core->icc_tbl[i].peak_bw = 0;
+>  	}
+>  
+> -	return devm_of_icc_bulk_get(core->dev, core->icc_count, core->icc_tbl);
+> +	ret = devm_of_icc_bulk_get(core->dev, core->icc_count, core->icc_tbl);
+> +	if (ret)
+> +		return dev_err_probe(core->dev, ret,
+> +				     "failed to acquire interconnects\n");
+> +
+> +	return 0;
+>  }
+>  
+>  static int iris_init_power_domains(struct iris_core *core)
+> @@ -62,7 +68,8 @@ static int iris_init_power_domains(struct iris_core *core)
+>  
+>  	ret = devm_pm_domain_attach_list(core->dev, &iris_pd_data, &core->pmdomain_tbl);
+>  	if (ret < 0)
+> -		return ret;
+> +		return dev_err_probe(core->dev, ret,
+> +				     "failed to attach power domains\n");
+>  
+>  	ret =  devm_pm_domain_attach_list(core->dev, &iris_opp_pd_data, &core->opp_pmdomain_tbl);
+>  	/* backwards compatibility for incomplete ABI SM8250 */
+> @@ -73,13 +80,20 @@ static int iris_init_power_domains(struct iris_core *core)
+>  						 &core->opp_pmdomain_tbl);
+>  	}
+>  	if (ret < 0)
+> -		return ret;
+> +		return dev_err_probe(core->dev, ret,
+> +				     "failed to attach OPP power domains\n");
+>  
+>  	ret = devm_pm_opp_set_config(core->dev, &iris_opp_clk_data);
+>  	if (ret)
+> -		return ret;
+> +		return dev_err_probe(core->dev, ret,
+> +				     "failed to configure OPP clocks\n");
+>  
+> -	return devm_pm_opp_of_add_table(core->dev);
+> +	ret = devm_pm_opp_of_add_table(core->dev);
+> +	if (ret)
+> +		return dev_err_probe(core->dev, ret,
+> +				     "failed to add OPP table\n");
+> +
+> +	return 0;
+>  }
+>  
+>  static int iris_init_clocks(struct iris_core *core)
+> @@ -88,7 +102,8 @@ static int iris_init_clocks(struct iris_core *core)
+>  
+>  	ret = devm_clk_bulk_get_all(core->dev, &core->clock_tbl);
+>  	if (ret < 0)
+> -		return ret;
+> +		return dev_err_probe(core->dev, ret,
+> +				     "failed to acquire clocks\n");
+>  
+>  	core->clk_count = ret;
+>  
+> @@ -97,8 +112,10 @@ static int iris_init_clocks(struct iris_core *core)
+>  
+>  static int iris_init_reset_table(struct iris_core *core,
+>  				 struct reset_control_bulk_data **resets,
+> -				 const char * const *rst_tbl, u32 rst_tbl_size)
+> +				 const char * const *rst_tbl, u32 rst_tbl_size,
+> +				 const char *name)
+>  {
+> +	int ret;
+>  	u32 i = 0;
+>  
+>  	*resets = devm_kzalloc(core->dev,
+> @@ -110,25 +127,34 @@ static int iris_init_reset_table(struct iris_core *core,
+>  	for (i = 0; i < rst_tbl_size; i++)
+>  		(*resets)[i].id = rst_tbl[i];
+>  
+> -	return devm_reset_control_bulk_get_exclusive(core->dev, rst_tbl_size, *resets);
+> +	ret = devm_reset_control_bulk_get_exclusive(core->dev, rst_tbl_size,
+> +						    *resets);
+> +	if (ret)
+> +		return dev_err_probe(core->dev, ret,
+> +				     "failed to acquire %s resets\n", name);
+> +
+> +	return 0;
+>  }
+>  
+>  static int iris_init_resets(struct iris_core *core)
+>  {
+> +	const struct iris_platform_data *data = core->iris_platform_data;
+>  	int ret;
+>  
+>  	ret = iris_init_reset_table(core, &core->resets,
+> -				    core->iris_platform_data->clk_rst_tbl,
+> -				    core->iris_platform_data->clk_rst_tbl_size);
+> +				    data->clk_rst_tbl,
+> +				    data->clk_rst_tbl_size,
+> +				    "clock");
+>  	if (ret)
+>  		return ret;
+>  
+> -	if (!core->iris_platform_data->controller_rst_tbl_size)
+> +	if (!data->controller_rst_tbl_size)
+>  		return 0;
+>  
+>  	return iris_init_reset_table(core, &core->controller_resets,
+> -				     core->iris_platform_data->controller_rst_tbl,
+> -				     core->iris_platform_data->controller_rst_tbl_size);
+> +				     data->controller_rst_tbl,
+> +				     data->controller_rst_tbl_size,
+> +				     "controller");
+>  }
+>  
+>  static int iris_init_resources(struct iris_core *core)
+> @@ -195,6 +221,8 @@ static int iris_reserve_iova_region(struct device *dev, struct dma_iova_state **
+>  	return 0;
+>  
+>  err_free_iova:
+> +	dev_err(dev, "failed to reserve IOVA range %#lx-%#lx\n",
+> +		end - chunk, end - 1);
 
-disable_irq() cannot be used to wait for the handler. The caller of
-power-off holds core->lock and blocks in disable_irq() waiting for the
-handler, while the handler blocks waiting for core->lock.
+probe also prints "failed to reserve IOVA region" when this func
+fails, so  same failure is reported twice. One message is enough.
+The one here has the useful range information, so caller can just return.
 
-The IRQ is enabled only in power-on and disabled only in power-off,
-both under core->lock, and it starts disabled due to IRQF_NO_AUTOEN.
-So the IRQ disabled state tells whether the VPU is powered on. In the
-threaded handler, check it after taking core->lock. If the IRQ is
-already disabled, the handler was queued before power-off and the VPU
-is already powered off, so return without accessing the hardware.
-
-Fixes: bb8a95aa038e ("media: iris: implement power management")
-Cc: stable@vger.kernel.org
-Reviewed-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
-Tested-by: Wangao Wang <wangao.wang@oss.qualcomm.com>
-Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
----
- drivers/media/platform/qcom/iris/iris_hfi_common.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/drivers/media/platform/qcom/iris/iris_hfi_common.c b/drivers/media/platform/qcom/iris/iris_hfi_common.c
-index ed8d6e0368b4..bbc5d632473d 100644
---- a/drivers/media/platform/qcom/iris/iris_hfi_common.c
-+++ b/drivers/media/platform/qcom/iris/iris_hfi_common.c
-@@ -3,6 +3,7 @@
-  * Copyright (c) 2022-2024 Qualcomm Innovation Center, Inc. All rights reserved.
-  */
- 
-+#include <linux/irq.h>
- #include <linux/pm_runtime.h>
- 
- #include "iris_firmware.h"
-@@ -98,6 +99,18 @@ irqreturn_t iris_hfi_isr_handler(int irq, void *data)
- 		return IRQ_NONE;
- 
- 	mutex_lock(&core->lock);
-+	/*
-+	 * Power-on enables the IRQ and power-off disables it, both under
-+	 * core->lock, so with core->lock held the IRQ is disabled only when
-+	 * the VPU is powered off. This happens when the threaded handler was
-+	 * queued and then blocked on core->lock while power-off was running.
-+	 * Bail out without touching the registers of the powered-off VPU.
-+	 */
-+	if (irqd_irq_disabled(irq_get_irq_data(irq))) {
-+		mutex_unlock(&core->lock);
-+		return IRQ_HANDLED;
-+	}
-+
- 	pm_runtime_mark_last_busy(core->dev);
- 	iris_vpu_clear_interrupt(core);
- 	if (iris_vpu_watchdog(core, core->intr_status))
-
--- 
-2.34.1
+>  	iris_unreserve_iova_region(dev, state);
+>  	dev->bus_dma_limit = dma_limit;
+>  
+> @@ -204,8 +232,17 @@ static int iris_reserve_iova_region(struct device *dev, struct dma_iova_state **
+>  static int iris_register_video_device(struct iris_core *core, enum domain_type type)
+>  {
+>  	struct video_device *vdev;
+> +	const char *name;
+>  	int ret;
+>  
+> +	if (type == DECODER)
+> +		name = "decoder";
+> +	else if (type == ENCODER)
+> +		name = "encoder";
+> +	else
+> +		return dev_err_probe(core->dev, -EINVAL,
+> +				     "invalid video device type %d\n", type);
+> +
+>  	vdev = video_device_alloc();
+>  	if (!vdev)
+>  		return -ENOMEM;
+> @@ -220,18 +257,18 @@ static int iris_register_video_device(struct iris_core *core, enum domain_type t
+>  		strscpy(vdev->name, "qcom-iris-decoder", sizeof(vdev->name));
+>  		vdev->ioctl_ops = core->iris_v4l2_ioctl_ops_dec;
+>  		core->vdev_dec = vdev;
+> -	} else if (type == ENCODER) {
+> +	} else {
+>  		strscpy(vdev->name, "qcom-iris-encoder", sizeof(vdev->name));
+>  		vdev->ioctl_ops = core->iris_v4l2_ioctl_ops_enc;
+>  		core->vdev_enc = vdev;
+> -	} else {
+> -		ret = -EINVAL;
+> -		goto err_vdev_release;
+>  	}
+>  
+>  	ret = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
+> -	if (ret)
+> +	if (ret) {
+> +		dev_err_probe(core->dev, ret,
+> +			      "failed to register %s video device\n", name);
+>  		goto err_vdev_release;
+> +	}
+>  
+>  	video_set_drvdata(vdev, core);
+>  
+> @@ -306,17 +343,22 @@ static int iris_probe(struct platform_device *pdev)
+>  		return core->irq;
+>  
+>  	core->iris_platform_data = of_device_get_match_data(core->dev);
+> +	if (!core->iris_platform_data)
+> +		return dev_err_probe(dev, -ENODEV,
+> +				     "missing platform match data\n");
+>  
+>  	core->ubwc_cfg = qcom_ubwc_config_get_data();
+>  	if (IS_ERR(core->ubwc_cfg))
+> -		return PTR_ERR(core->ubwc_cfg);
+> +		return dev_err_probe(dev, PTR_ERR(core->ubwc_cfg),
+> +				     "failed to get UBWC configuration\n");
+>  
+>  	ret = devm_request_threaded_irq(core->dev, core->irq, iris_hfi_isr,
+>  					iris_hfi_isr_handler,
+>  					IRQF_TRIGGER_HIGH | IRQF_NO_AUTOEN,
+>  					"iris", core);
+>  	if (ret)
+> -		return ret;
+> +		return dev_err_probe(dev, ret, "failed to request IRQ %d\n",
+> +				     core->irq);
+>  
+>  	iris_init_ops(core);
+>  
+> @@ -327,11 +369,14 @@ static int iris_probe(struct platform_device *pdev)
+>  	ret = iris_reserve_iova_region(dev, &core->iova_state, IRIS_NP_RESERVE_IOVA_START,
+>  				       IRIS_NP_RESERVE_IOVA_SIZE);
+>  	if (ret)
+> -		return ret;
+> +		return dev_err_probe(dev, ret,
+> +				     "failed to reserve IOVA region\n");
+>  
+>  	ret = v4l2_device_register(dev, &core->v4l2_dev);
+> -	if (ret)
+> +	if (ret) {
+> +		dev_err_probe(dev, ret, "failed to register V4L2 device\n");
+>  		goto err_unresv_iova_region;
+> +	}
+>  
+>  	ret = iris_register_video_device(core, DECODER);
+>  	if (ret)
+> @@ -346,8 +391,11 @@ static int iris_probe(struct platform_device *pdev)
+>  	dma_mask = core->iris_platform_data->dma_mask;
+>  
+>  	ret = dma_set_mask_and_coherent(dev, dma_mask);
+> -	if (ret)
+> +	if (ret) {
+> +		dev_err_probe(dev, ret, "failed to set DMA mask %#llx\n",
+> +			      (unsigned long long)dma_mask);
+>  		goto err_vdev_unreg_enc;
+> +	}
+>  
+>  	dma_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
+>  	dma_set_seg_boundary(&pdev->dev, DMA_BIT_MASK(32));
+> @@ -355,8 +403,10 @@ static int iris_probe(struct platform_device *pdev)
+>  	pm_runtime_set_autosuspend_delay(core->dev, AUTOSUSPEND_DELAY_VALUE);
+>  	pm_runtime_use_autosuspend(core->dev);
+>  	ret = devm_pm_runtime_enable(core->dev);
+> -	if (ret)
+> +	if (ret) {
+> +		dev_err_probe(dev, ret, "failed to enable runtime PM\n");
+>  		goto err_vdev_unreg_enc;
+> +	}
+>  
+>  	return 0;
+>  
+> 
 
