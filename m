@@ -1,47 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796297169;
-	b=QCxtP/4/biyrNlwTrWsys7Udfk7cj5plxiyiKJRt5i/vImCekaCvSos7ydn6e6NyDFHk
-	 6qvUu5zQfnbeD32nPn1TB5IPM4U1QmIPpraJSIZgRncNi9JfTWutlxvKsYl6X+spGHPWP
-	 yhmLuhYYr8Fab1zIVwwEo8tRKxa3Ez9Bk3wf/NgDiBNwVJQdIckbo59utSd91MC8/dSo1
-	 b7u6hblfWbbUH7AnRuyDUSMFcNZMuEZOb+uwIts7690Pc9EW3xKRgZ3hqXKtFnCvhL8NE
-	 Q1wQKuRIiUwR8kdnSL8Rddxp+cmfH8HSxO8l2v2L7bxdKE0FFR29kF2/v5v+3VIaBDw==
+	t=1796298158;
+	b=3iq7wFj00j/dFJmg4PvVhHTfLY1hCU1mQ925uCdyTobhL9KGLJWzc9mjLtPgGXoqFv87
+	 jLO/8jQ3XmVt+XWLJSwKfM4azjrl+Ju7nXw30uVEB9O5KAqdm3xR3lVq/X/8LuAbj7YFS
+	 XXoe1OTeODKXI2AMCcCeLrKUKX3Ar2zNsj7tCcKUuETAdQkrP9+nawJWbwuJSRLhcWAHJ
+	 e2UzHp4MBGw/Z8YA25NyK6q0uRfClFUNG96SX5LrEJ9FDpkBAwhMfcTjhfQArovfpXdqc
+	 +r9NfXv6vB7s1A80/flw4AXN2KYroy9GfbjV3G6/SMQ4LtbATzYnrBP7YeAuBtXfv2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297169;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=zALp1PBMm5vqJesm71utBajXAW4CXE2cWkyHGba1ehU=;
-	b=pHp6WQZg8J6THk2EAEMrX7TZK5o+KcKA+fcfPiSmWNLqLw7/6YFZQ6vW3P0gA1nzwCnt
-	 i/P5UD+dj1bAgzy+dL3+l5O0+LpwseXtq1caA6p2oSw3NzIAjN/PG5uyaaXRYhkvH/hWI
-	 eRhQeRIKHdfCnqNQzPI7CubDQIsVp8KHbBcx2699+o5TcN/73WsnpmcYUI22dpAmcH3TO
-	 7RvkzetWLFcG/XhwK8bXL/JkpwMal3JCxe2n4ANcJRiGgTbot2rktRuu/s7KYXDHdOIvw
-	 gwu2jnCQBG48GserQF36eLyI4W0xHfxzYfd0AFrcREMdgD6j4e7WhKoQsBLFGq4K1pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298158;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qe28CtrTSnYUJIN9Ey5Snc84xxZlrND5jcM3onHLZw4=;
+	b=RrLjc5V8T7pGCUcT8zxocteetW+ydEg/ethkRRWGxU1qo6ZY/XQfKcEQLn4WsAEUCUcM
+	 ByDkTvXkRZs1B9uxMiJEUS8iczEF7oALQl5yyK03a8hf7Ryy0WL++9VMuebnOQ+2pRAEj
+	 WbbGnYDLEwj3TGZYnBxy4zWRjDqRlj8/CXQ5DQSTRn5r1m4L2cpsY+Hudd4zDlYw8tnAb
+	 +TPETAO9GswoThlS97eALHmXg0r+qcJahWni6pf9lIegjjcwb+tpZ4bi+Wsu6tpnGgcQc
+	 4t4EDTD0BJ/UkSXbq36e31CUoLvscgpbyDoSzCxYQMt2ZC2iBHyZ1ZSFkDJ03to/uRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9R0i1TT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BoKnYCwD;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF3C9606A33A
-	for <linux-media@vger.kernel.org>; Thu,  3 Dec 2026 11:26:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24B1B606A334
+	for <linux-media@vger.kernel.org>; Thu,  3 Dec 2026 11:42:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24B1B606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9R0i1TT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9628C1F000C1;
-	Thu,  3 Dec 2026 11:26:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796297169;
-	bh=zALp1PBMm5vqJesm71utBajXAW4CXE2cWkyHGba1ehU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=c9R0i1TThS63IuzE5L8DpokNPGZPMfvm49Y9Hmj39Q4KkmBFEDkQISpyQMsl5r44T
-	 V6Ct7u6ItSUo0uG5vBcksDAqDZvYz1Ny5VgR0/I9P09qKZ3yas1KrXpBVahuDN+LZ9
-	 T+DfI0uZsMhxgCKHDS1ZHzy5nXG+OoFo6C6nREbD7UmQZZ/Pkdl1zGnZlfhGNRPEIG
-	 ed23lzupT/y0sG5PkuOf72UYXnmIBEvUTqv9nJEtXofP2F2v1DLUFZ0Lls+VwlZH+j
-	 ZnKfF9D+DgM/QrhkKJ9V+S7dCsFAEwxqSAmEu5NUHT8eWGBLDs+xZgLhKo6eLJrpM4
-	 Ri34weT5Nhqjg==
-Message-ID: <1e93deeb-8633-4e16-8711-c67fd048fbdd@kernel.org>
-Date: Thu, 3 Dec 2026 12:26:05 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BoKnYCwD
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3ac78f4c10bso6209870a91.1
+        for <linux-media@vger.kernel.org>; Thu, 03 Dec 2026 03:42:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796298157; x=1796902957; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qe28CtrTSnYUJIN9Ey5Snc84xxZlrND5jcM3onHLZw4=;
+        b=BoKnYCwDA+IWjd/D3IQp6wz8qIZ2xZECEWEPCOjAu5Pm0u8SKvpUujeGuxGprx5xO1
+         PcYI4VrUz5zOiA3kSl0FIOYSl/TL34KU0vHINcjWkjifZ8WgdM8jMLVDnFc67zJGgrMO
+         U2HtgVrMH64L0S/nOwjZgLB+KHmod4tyYs2FxklcfzyW+dv5bcf2sa26luyw8miHD2vp
+         vXGbUPId3grPuXEe1tbmzDf9Fh/EEHynkXjet8iJQDY/gmFZha9GTB6QJrMnbJQj9Uc1
+         1fVGP77DRcFT6iP5DXswTDDvSI6m67YN+Ie0ckpv/vJCYdxY2cdHT7GETG8VrQi6mYAz
+         52Ow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796298157; x=1796902957;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qe28CtrTSnYUJIN9Ey5Snc84xxZlrND5jcM3onHLZw4=;
+        b=TjPPWpgshwYaXofc8nL6Ppfh8y3QhYxRg+l8zpY3flGa8DG3nWRpawpceWZE9c/ys4
+         5N/u5npSOT/OZqHEEfgrB/F35seh5sv8ctqSTiqeFFjXvGC18EeK2OCefcOucCN1TpHb
+         dNn9dFpVtJsF6VMAsBQx/GuEVd1kA0ofHs8qHvl/94dQXF4uVYumGPeBh7JUfdWTBRZE
+         9dpyFc+oiX994J4qpngl+ItD2XREmbUEEyM0QGqnOQgjC1Zgkq8vh929C2b3lln8n+tf
+         9SSxlMfWeqYk1wKGQG8NiJ2TRVQWIg3WFMXHknDZX5EYD/HemHDD6f6lUXsK1c7TKUJj
+         rj9Q==
+X-Forwarded-Encrypted: i=1; AL+hErFrhaJ5/yq276N4iy6V0NNGwiR9UbZAiGvlB1Sem/Wg2t7Wenu3wShRNY/er8irD/rVg3+BifXnTOYLSA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/8cROai5C/aMo4Zs8ff0eva2KSYWcuBzk26jYL2HSQG3vUvUWu
+	xBzPcButMV1HlGvFWAO9BRhl5wChVi+/c8l1iH2RUUYXCjWZKY1J7OPb
+X-Gm-Gg: AZFdTZfuN9n/xdQNAZVDtt41xnJiSGvCfgEOqGVzTo5Wl3vnuH+Hn6Kul7s2HuBbnFw
+	cSWRwphMux505jzZ1Gx4acLAHso3zzNGMLKityx/RVMKt6S3tEV3JRGWTrqTJ0fP/Ofe+IjKiBw
+	oJzNrReKQ7zkrIbhUJ4GWLpgafZCgzYxPTIgE0ztQLkH7ZChYZz0UTEMr9vCQ/fRxvpVO3Tc0va
+	nGQlZPRzwAgvK4gBvIOySjC/ZAA+ST9OkTVFGGNlVWH+QNmMhG75APs/4+GD56ifScJNIEPtLpP
+	6C62aKyOutGyHoaGvB67d1/Bdz/8tUaDHH23oHNBgkb8zR+1VCOY6lqiu43P7f5xxPeuNC+fcvo
+	SXip609i4TCXwlmEr3Ab2bQO5RNBkZPvjQe++Ez79qzXFymIkTtCrnPXKmzXwkrNB6hJAqwA7zb
+	sGhDzcGFBD48fyjGDic4Y0kpR+cseW+PpA2+ndJVWp00mL/Nk7a2/q4c+u0T5VngK7FARhN6rvb
+	OC87cZL5d8p5AFxVAXeyWDYXRJiIRR7/BdCuao0eY6KDJOVSctAJh6daDSN26kiYBmx0IkkJtsV
+	tA3kpf1Wtf6xs6eaNObvKbAQYKUhR7u51mYrng==
+X-Received: by 2002:a17:90a:d2cf:b0:3b3:b595:2473 with SMTP id 98e67ed59e1d1-3b41c906b61mr41122194a91.24.1796298157029;
+        Thu, 03 Dec 2026 03:42:37 -0800 (PST)
+Received: from cfe_v1_final.eml ([177.2.22.201])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d9893asm3920259a91.16.2026.12.03.03.42.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 03:42:36 -0800 (PST)
+From: Haoran Wang <haoranwangsec@gmail.com>
+To: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] media: raspberrypi: cfe: guard against empty dma_queue when scheduling
+Date: Thu, 03 Dec 2026 19:42:27 +0800
+Message-ID: <179629814789.16896.15718250883599448511@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -51,91 +93,60 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: stm32: dcmipp: pixelproc: Fix width limit for
- downsize block
-To: Alain Volmat <alain.volmat@foss.st.com>
-Cc: Lin Huiyi <xinghui79@qq.com>, hugues.fruchet@foss.st.com,
- mchehab@kernel.org, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- linux-media@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org
-References: <tencent_DD0D5C43E6880672BA8E753F24E7EB37CD06@qq.com>
- <e0f6627b-41ef-411b-b473-2b9eb21c0b9b@kernel.org>
- <aw_Zic7hUki6iOWs@gnbcxd0016.gnb.st.com.gnb.st.com>
-From: Hans Verkuil <hverkuil+cisco@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <aw_Zic7hUki6iOWs@gnbcxd0016.gnb.st.com.gnb.st.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On 02/12/2026 09:40, Alain Volmat wrote:
-> Hi Hans,
-> 
-> On Tue, Dec 01, 2026 at 01:42:42PM +0100, Hans Verkuil wrote:
->> Alain,
->>
->> Can you review this? It sounds plausible, but someone with the datasheet should
->> verify this.
-> 
-> Indeed, 4096 is too big for this field. However 4095 is also too big
-> since the maximum value is 4094. As a matter of fact I have a downstream
-> kernel commit fixing that and have in my todo to push it but just haven't
-> done it yet since I am currently focusing on preparation of the ISP
-> statistics and control block upstreaming.
+cfe_schedule_next_csi2_job() and cfe_schedule_next_pisp_job() call
+list_first_entry() on node->dma_queue without checking that the queue
+is non-empty.  Both run only when cfe->job_ready is true, which
+cfe_check_job_ready() establishes by requiring every enabled node to
+have a non-empty queue, so the invariant currently holds but there is
+no guard at the scheduling site.  If it is ever broken, list_first_entry()
+returns a pointer into struct cfe_node instead of a struct cfe_buffer,
+list_del() corrupts the empty list head and the CSI2 path programs a
+garbage DMA address into the hardware.
 
-OK, in that case I'll drop this patch and wait for your patch.
+Use list_first_entry_or_null() and skip the node, or abort the FE
+submit for the PISP path, if the queue is unexpectedly empty.  A broken
+invariant then yields a WARN_ON() instead of wild dereferences, list
+corruption and a bogus DMA address.
 
-Regards,
+This was found by static analysis and the trigger is theoretical, so
+the change is a defensive guard at the scheduling site only.
 
-	Hans
+Fixes: 6edb685abb2a ("media: raspberrypi: Add support for RP1-CFE")
+Signed-off-by: Haoran Wang <haoranwangsec@gmail.com>
+---
+ drivers/media/platform/raspberrypi/rp1-cfe/cfe.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-> 
-> Regards,
-> Alain
-> 
->>
->> Regards,
->>
->> 	Hans
->>
->> On 29/11/2026 18:42, Lin Huiyi wrote:
->>> The pixelproc subdev advertises a maximum width of
->>> DCMIPP_FRAME_MAX_WIDTH (4096), but the downsize block target size
->>> register DCMIPP_PxDSSZR stores the width in a 12-bit field
->>> (GENMASK(11,0)) which can hold at most 4095. Composing a full
->>> 4096-pixel wide stream therefore writes 4096 into the register,
->>> setting bit 12 outside of the HSIZE field and leaving the field
->>> itself at 0.
->>>
->>> Clamp the pixelproc width to the largest value the field can
->>> represent (4095).
->>>
->>> Fixes: 239cf9e5fda1 ("media: stm32: dcmipp: pixelproc: addition of dcmipp-pixelproc subdev")
->>> Signed-off-by: Lin Huiyi <xinghui79@qq.com>
->>> ---
->>>  .../platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c     | 8 +++++++-
->>>  1 file changed, 7 insertions(+), 1 deletion(-)
->>>
->>> diff --git a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c
->>> index 7d8e5f0863..779c898793 100644
->>> --- a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c
->>> +++ b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c
->>> @@ -455,8 +455,14 @@ dcmipp_pixelproc_adjust_fmt(struct dcmipp_pixelproc_device *pixelproc,
->>>  	if (!vpix)
->>>  		fmt->code = PIXELPROC_MEDIA_BUS_FMT_DEFAULT;
->>>  
->>> +	/*
->>> +	 * The downsize target size register DCMIPP_PxDSSZR stores the
->>> +	 * output width in a 12-bit field which can not hold
->>> +	 * DCMIPP_FRAME_MAX_WIDTH, clamp the width to the largest value
->>> +	 * the field can represent.
->>> +	 */
->>>  	fmt->width = clamp_t(u32, fmt->width, DCMIPP_FRAME_MIN_WIDTH,
->>> -			     DCMIPP_FRAME_MAX_WIDTH);
->>> +			     DCMIPP_PxDSSZR_HSIZE_MASK);
->>>  	fmt->height = clamp_t(u32, fmt->height, DCMIPP_FRAME_MIN_HEIGHT,
->>>  			      DCMIPP_FRAME_MAX_HEIGHT);
->>>  
->>
-> 
-
+diff --git a/drivers/media/platform/raspberrypi/rp1-cfe/cfe.c b/drivers/media/platform/raspberrypi/rp1-cfe/cfe.c
+index 8375ed3e97b9..9d0ac4262bb4 100644
+--- a/drivers/media/platform/raspberrypi/rp1-cfe/cfe.c
++++ b/drivers/media/platform/raspberrypi/rp1-cfe/cfe.c
+@@ -532,8 +532,10 @@ static void cfe_schedule_next_csi2_job(struct cfe_device *cfe)
+ 		if (!check_state(cfe, NODE_STREAMING, i))
+ 			continue;
+ 
+-		buf = list_first_entry(&node->dma_queue, struct cfe_buffer,
+-				       list);
++		buf = list_first_entry_or_null(&node->dma_queue,
++					       struct cfe_buffer, list);
++		if (WARN_ON(!buf))
++			continue;
+ 		node->next_frm = buf;
+ 		list_del(&buf->list);
+ 
+@@ -565,8 +567,10 @@ static void cfe_schedule_next_pisp_job(struct cfe_device *cfe)
+ 		if (!check_state(cfe, NODE_STREAMING, i))
+ 			continue;
+ 
+-		buf = list_first_entry(&node->dma_queue, struct cfe_buffer,
+-				       list);
++		buf = list_first_entry_or_null(&node->dma_queue,
++					       struct cfe_buffer, list);
++		if (WARN_ON(!buf))
++			return;
+ 
+ 		trace_cfe_fe_schedule(node->id, &buf->vb.vb2_buf);
+ 
