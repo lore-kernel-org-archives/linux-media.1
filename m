@@ -1,58 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401473;
-	b=JCBCIGNfQnyPfn7HYxgumRvVIFotoEQNLOCBmVyCsl0vHVEjKCErUoNDTPZcPTCnmJXA
-	 Z2KMgiu0fKoiq9Jj/dhEmsoCsWfMCL6cogkPILGsx/Tr/8JwB3PXdkLGYmIyIcIXdFryW
-	 xjzR8HXN1HpfmtDp52U9TeGs/4apPcHcN9OoopFm3kebpShTlvWsrLypWP/IgY9XjfI5A
-	 lffk8c3LvbFkL+HsiNMltVke48z5BKgJCdeGPUuBn/VyykLDfvYLOe21XDKqLtvq1j1o3
-	 MPJxsrMkKvsMe7ezfex2pHRg7/DOKAY266Uyf/Nh9tLb6WvBpp1OHjeaGpS/cHSxyDQ==
+	t=1796402706;
+	b=tRtNVwf7Lc5l5umRN3/cr82kTmgTIGdGpFFAqgJML8z+9F0wWdCEif8/vVRYdDw5wnVF
+	 kOszsx0WnAnfRrUJGlqszMraI3Q2vk+7RQfXKWMkYeeFEhAhDsy5hRgvLk46IyVo5Ixtw
+	 hSFgVZI+rOyHkCKzdS/YjeTsS+SiBsncHmjDwHk32tW8gfEbCMNIBdlvujpq08y7pGcX5
+	 IjwTGk2DPn1AKnrxgb/pn3OK44r0Nh7gLlFdlUxsWgI37TBU3gDIKYHAnV+hQpQ3fYM42
+	 Cvn7QV8F133ZDml/nCAndB0hBjIebHafQFlkTu0HHDSbFP4VEVHx92We8eLRaKey+fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401473;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=L5j3W5BHujR7e1FEyM14+SWs+wYnIgDy4H21Zd5hPW0=;
-	b=B79a799X60zK2EifuuEAPxKEpg1CGZPI+OrD14k+bT+1d0bfRxshf0AIydGMNo7FjUqu
-	 Fmwxc4JjJqA4PLRotWXQziTwSu5+34hqmMaVzDDnXnSFGnQaGuWwpTmV5GX1pz4uaUWee
-	 L8Z89HP9eYICe6/rPCaXsvKyoq+CsX9iNBoWpruAu+GrpsnztBjWN7Ak4DH/zNOhF1/tB
-	 LKd7xz9buhnwy+AxWQzTkS4D+t2ppQVaMWymVeN/AOuTlwOsDaEWrk9eobm8IpgF0b7pj
-	 gj0GNOkYPKqKNFUBkvCpaLhgtnzq20nmJKsXzJM53mruGlACHHgG1PA7Ilpyz1Erirg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402706;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=QiMsyPufjpyJA96/V6s8no9APbzYM5Qz88e9Gp65pQM=;
+	b=bUfCEeg2ma0aCgc0d6m1k00wA8/BNa9/7bx+nB7qDsmhxDko3Zgm2rq+xxVq8EX4j2AD
+	 fPeOORfkEcKW/2T2ZuFckEaEP4j3ahlP18L+6SSDWbuHj2yFrBf4Vkkfuzx0hQvQDtFVI
+	 FFTCUqgFyYe3zmolCIgwoJjGxKHJFok3JRG6GKmkkSMB0N9yktZgGvfZwJmWnAyDZm9oo
+	 HnSPo8jfBOpY6XA0gOTbigVH7za702jQT6N69l+WEmnb4lHJfcta40GeNynRABRtWAqBf
+	 TEJ/YE+GINh5cZh8ymt7/MtOs/rpVA4KGDu9Q8DUIDivvLUl8pldU0UYt2EVGEUoEEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=IWXVKeaz;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88419606A322;
-	Fri,  4 Dec 2026 16:24:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88419606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=IWXVKeaz
-Received: from ideasonboard.com (93-46-82-201.ip106.fastwebnet.it [93.46.82.201])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 2AAA6BA;
-	Fri,  4 Dec 2026 17:21:50 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796401310;
-	bh=fxdkjPDnixOfGDKVkTJGL+a5JNwb2zvys8CPDVhBQMk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=IWXVKeazwF7eTA93t9tGKw75uRyM/qRpsRHnAC/UYTj9TatrLU6s4o2txROuUPV6U
-	 bjO32RRMZudhPQo8+GkVjgFBDMJHONAiOvtHBHDAL20FOOaVdWbcBsqkpnuJfLzgiA
-	 U9hy5mQf3GX3yYyYYGIWKcZ++09+KJu3t99kljYA=
-Date: Fri, 4 Dec 2026 17:24:27 +0100
-From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Li Youhong <dayou5941@163.com>, 
-	Daniel Scally <dan.scally@ideasonboard.com>, Jacopo Mondi <jacopo.mondi@ideasonboard.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil <hverkuil+cisco@kernel.org>, 
-	Nayden Kanchev <nayden.kanchev@arm.com>, linux-media@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v4] media: mali-c55: Keep IRQ requested during suspend
-Message-ID: <axLpFTIh3D7dkYwb@zed>
-References: <20261202-mali-c55-irq-supend-resume-v4-1-74cbed02e1c4@kernel.org>
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E7953606A322;
+	Fri,  4 Dec 2026 16:45:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7953606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=QiMsyPufjp
+	yJA96/V6s8no9APbzYM5Qz88e9Gp65pQM=; b=hRCT5m9uVa05dgM6vmtKMRXK5M
+	FA53WV6Ki8sx34jsfa81N3p7g0oCS6+5PVrUCq9wlDJqMi1vHaM/dyqHBV23W52H
+	85DyQoAqs/1HRs31UmW0QdmQxf+zqtPpN/kO4xGLBxDCBIMMqpX2oTYcwx4z8C65
+	VqxHSrBRb+VJjMVzA=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkD2+_4J7hJrVmSNAg--.16158S2;
+	Sat, 05 Dec 2026 00:44:58 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
+Cc: Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] media: dvb-core: do not touch a removed adapter at frontend release
+Date: Sat,  5 Dec 2026 00:44:57 +0800
+Message-Id: <20261204170000.kern178-v5@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -62,172 +59,110 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261202-mali-c55-irq-supend-resume-v4-1-74cbed02e1c4@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkD2+_4J7hJrVmSNAg--.16158S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxWrWxJF47WFWkJry5CFyrtFb_yoW5trW5pa
+	93JFW5KayUtw4kur1Dta17Zrn0vw48tay5Ga43Xa4Yyw4rJr97Kry8t34DWr1fGr97Ar42
+	qwn2qFW3C3y7ZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
+	Ij6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
+	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
+	IYCTnIWIevJa73UjIFyTuYvjxU3nNVDUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQURD2sS11oNdgABsU
 
-On Wed, Dec 02, 2026 at 12:51:59PM +0100, Linus Walleij wrote:
-> The interrupt is currently freed on every runtime suspend and requested
-> again on runtime resume. Apart from tying interrupt ownership to the
-> power state rather than to the driver lifetime, this leaves remove to
-> guess whether an action is installed for the IRQ.
->
-> Request the interrupt once during probe and free it during remove.
->
-> Disable and synchronize the IRQ before powering the ISP off, and enable
-> it only after a successful power-on.
->
-> Hold a runtime PM reference during probe until the IRQ is installed,
-> and stop runtime PM and drain the IRQ before unregistering the media
-> entities during remove.
->
-> Fixes: d5f281f3dd29 ("media: mali-c55: Add Mali-C55 ISP driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Linus Walleij <linusw@kernel.org>
+A frontend file descriptor that stays open across USB disconnect is
+released after the driver has freed the adapter.  dvb_frontend_release()
+then dereferences fe->dvb unconditionally:
 
-And, for extra safety, I tested with an imx708 camera as well.
+  KASAN: slab-use-after-free in mutex_lock
+  Write of size 8 at addr ffff88800aa30690
+  ...
+  dvb_frontend_release (dvb_frontend.c:2942)
+  __fput (fs/file_table.c:512)
+  ...
+  kfree (mm/slub.c:6802)
+  dvb_usbv2_disconnect (dvb_usb_core.c:1025)
 
-Tested-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+dvb_frontend_stop() already records that the frontend was removed in
+fe->exit before the driver releases the adapter.  Serialize the release
+path with frontend_mutex and skip the media source teardown when
+fe->exit is set: the media device has been unregistered by then, and
+fe->dvb must not be dereferenced.
 
-> ---
-> This is essentially my reply with the "proper fix" for:
-> https://lore.kernel.org/linux-media/20260903025526.2657105-1-dayou5941@163.com/
->
-> Keep the Mali-C55 interrupt requested for the driver's lifetime instead
-> of changing interrupt ownership along with the runtime power state.
-> Synchronize and disable the IRQ before power-off, and enable it after
-> power-on. Hold a PM reference until probe installs the IRQ, and stop
-> runtime PM and drain the IRQ before removing the media entities.
->
-> Tested on the Renesas RZ/V2H board with the other in-flight patches
-> (DTS changes and the TPG enablement) doing full suspend/resume cycles
-> with wakeup from RTC and NMI and capturing images before and after
-> the test.
->
-> This patch was authored with the assistance of an LLM.
-> ---
-> Changes in v4:
-> - Clarify the probe PM reference and why power-off follows media teardown.
-> - Link to v3: https://patch.msgid.link/20261123-mali-c55-irq-supend-resume-v3-1-8a933864e7aa@kernel.org
->
-> Changes in v3:
-> - Explain the probe PM reference and drop the threaded IRQ comment.
-> - Link to v2: https://patch.msgid.link/20261027-mali-c55-irq-supend-resume-v2-1-759b3f5b2cfd@kernel.org
->
-> Changes in v2:
-> - Drop the wakeup-source binding patch and all ISP wakeup handling.
-> - Drop the patch retaining ISP power for wakeup; keep the IRQ lifetime fix.
-> - Link to v1: https://patch.msgid.link/20260929-mali-c55-irq-supend-resume-v1-0-e3af34afff12@kernel.org
-> ---
->  .../media/platform/arm/mali-c55/mali-c55-core.c    | 45 ++++++++++++----------
->  1 file changed, 25 insertions(+), 20 deletions(-)
->
-> diff --git a/drivers/media/platform/arm/mali-c55/mali-c55-core.c b/drivers/media/platform/arm/mali-c55/mali-c55-core.c
-> index f28e9f4354ac..5e270d37fbe9 100644
-> --- a/drivers/media/platform/arm/mali-c55/mali-c55-core.c
-> +++ b/drivers/media/platform/arm/mali-c55/mali-c55-core.c
-> @@ -675,8 +675,7 @@ static int __maybe_unused mali_c55_runtime_suspend(struct device *dev)
->  {
->  	struct mali_c55 *mali_c55 = dev_get_drvdata(dev);
->
-> -	if (irq_has_action(mali_c55->irqnum))
-> -		free_irq(mali_c55->irqnum, dev);
-> +	disable_irq(mali_c55->irqnum);
->  	__mali_c55_power_off(mali_c55);
->
->  	return 0;
-> @@ -745,20 +744,9 @@ static int __maybe_unused mali_c55_runtime_resume(struct device *dev)
->  	if (ret)
->  		return ret;
->
-> -	/*
-> -	 * The driver needs to transfer large amounts of register settings to
-> -	 * the ISP each frame, using either a DMA transfer or memcpy. We use a
-> -	 * threaded IRQ to avoid disabling interrupts the entire time that's
-> -	 * happening.
-> -	 */
-> -	ret = request_threaded_irq(mali_c55->irqnum, NULL, mali_c55_isr,
-> -				   IRQF_ONESHOT, dev_driver_string(dev), dev);
-> -	if (ret) {
-> -		__mali_c55_power_off(mali_c55);
-> -		dev_err(dev, "failed to request irq\n");
-> -	}
-> +	enable_irq(mali_c55->irqnum);
->
-> -	return ret;
-> +	return 0;
->  }
->
->  static const struct dev_pm_ops mali_c55_pm_ops = {
-> @@ -825,27 +813,41 @@ static int mali_c55_probe(struct platform_device *pdev)
->  	pm_runtime_set_autosuspend_delay(&pdev->dev, 2000);
->  	pm_runtime_use_autosuspend(&pdev->dev);
->  	pm_runtime_set_active(&pdev->dev);
-> +
-> +	/*
-> +	 * Media registration exposes video nodes before the IRQ is installed.
-> +	 * Keep the ISP active so runtime PM cannot touch the IRQ yet.
-> +	 */
-> +	pm_runtime_get_noresume(dev);
->  	pm_runtime_enable(&pdev->dev);
->
->  	ret = mali_c55_media_frameworks_init(mali_c55);
->  	if (ret)
->  		goto err_pm_runtime_disable;
->
-> -	pm_runtime_idle(&pdev->dev);
-> -
->  	mali_c55->irqnum = platform_get_irq(pdev, 0);
->  	if (mali_c55->irqnum < 0) {
->  		ret = mali_c55->irqnum;
->  		goto err_deinit_media_frameworks;
->  	}
->
-> +	ret = request_threaded_irq(mali_c55->irqnum, NULL, mali_c55_isr,
-> +				   IRQF_ONESHOT, dev_driver_string(dev), dev);
-> +	if (ret) {
-> +		dev_err(dev, "failed to request irq\n");
-> +		goto err_deinit_media_frameworks;
-> +	}
-> +
-> +	pm_runtime_put_autosuspend(dev);
-> +
->  	return 0;
->
->  err_deinit_media_frameworks:
->  	mali_c55_media_frameworks_deinit(mali_c55);
->  err_pm_runtime_disable:
-> -	pm_runtime_set_suspended(&pdev->dev);
->  	pm_runtime_disable(&pdev->dev);
-> +	pm_runtime_put_noidle(dev);
-> +	pm_runtime_set_suspended(&pdev->dev);
->  	kfree(mali_c55->context.registers);
->  err_power_off:
->  	__mali_c55_power_off(mali_c55);
-> @@ -859,12 +861,15 @@ static void mali_c55_remove(struct platform_device *pdev)
->  {
->  	struct mali_c55 *mali_c55 = platform_get_drvdata(pdev);
->
-> +	pm_runtime_disable(&pdev->dev);
-> +	free_irq(mali_c55->irqnum, &pdev->dev);
-> +
-> +	/* Unregistering an active capture queue can still access the ISP. */
->  	mali_c55_media_frameworks_deinit(mali_c55);
-> -	if (!pm_runtime_suspended(&pdev->dev)) {
-> +	if (!pm_runtime_status_suspended(&pdev->dev)) {
->  		__mali_c55_power_off(mali_c55);
->  		pm_runtime_set_suspended(&pdev->dev);
->  	}
-> -	pm_runtime_disable(&pdev->dev);
->  	kfree(mali_c55->context.registers);
->  	of_reserved_mem_device_release(&pdev->dev);
->  }
->
-> ---
-> base-commit: cee9395acd8043be0644b25c34bfa86623f2b935
-> change-id: 20260918-mali-c55-irq-supend-resume-30b507a20011
->
-> Best regards,
-> --
-> Linus Walleij <linusw@kernel.org>
->
+The debug statement at the top of the function is the other
+unconditional user of fe->dvb; remove it, as this path can run after
+the adapter is gone.
+
+This replaces the earlier attempt to keep the whole dvb_usb_device and
+its I2C adapter alive past disconnect; the release path only needs to
+stop touching the adapter.
+
+Fixes: 68ff5767ddc4 ("[media] media: dvb-frontend invoke enable/disable_source handlers")
+Cc: stable@vger.kernel.org
+
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+---
+ drivers/media/dvb-core/dvb_frontend.c | 26 +++++++++++++++++---------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/media/dvb-core/dvb_frontend.c b/drivers/media/dvb-core/dvb_frontend.c
+index 0286da57f382..bdedf6cc8a25 100644
+--- a/drivers/media/dvb-core/dvb_frontend.c
++++ b/drivers/media/dvb-core/dvb_frontend.c
+@@ -2927,8 +2927,6 @@ static int dvb_frontend_release(struct inode *inode, struct file *file)
+ 	struct dvb_frontend_private *fepriv = fe->frontend_priv;
+ 	int ret;
+ 
+-	dev_dbg(fe->dvb->device, "%s:\n", __func__);
+-
+ 	if ((file->f_flags & O_ACCMODE) != O_RDONLY) {
+ 		fepriv->release_jiffies = jiffies;
+ 		mb();
+@@ -2939,14 +2937,24 @@ static int dvb_frontend_release(struct inode *inode, struct file *file)
+ 	if (dvbdev->users == -1) {
+ 		wake_up(&fepriv->wait_queue);
+ #ifdef CONFIG_MEDIA_CONTROLLER_DVB
+-		mutex_lock(&fe->dvb->mdev_lock);
+-		if (fe->dvb->mdev) {
+-			mutex_lock(&fe->dvb->mdev->graph_mutex);
+-			if (fe->dvb->mdev->disable_source)
+-				fe->dvb->mdev->disable_source(dvbdev->entity);
+-			mutex_unlock(&fe->dvb->mdev->graph_mutex);
++		/*
++		 * dvb_frontend_stop() sets fe->exit before the driver frees
++		 * the adapter.  If the frontend was removed while this file
++		 * was open, the media device has been unregistered already
++		 * and fe->dvb is gone; do not touch it.
++		 */
++		mutex_lock(&frontend_mutex);
++		if (fe->exit == DVB_FE_NO_EXIT) {
++			mutex_lock(&fe->dvb->mdev_lock);
++			if (fe->dvb->mdev) {
++				mutex_lock(&fe->dvb->mdev->graph_mutex);
++				if (fe->dvb->mdev->disable_source)
++					fe->dvb->mdev->disable_source(dvbdev->entity);
++				mutex_unlock(&fe->dvb->mdev->graph_mutex);
++			}
++			mutex_unlock(&fe->dvb->mdev_lock);
+ 		}
+-		mutex_unlock(&fe->dvb->mdev_lock);
++		mutex_unlock(&frontend_mutex);
+ #endif
+ 		if (fe->exit != DVB_FE_NO_EXIT)
+ 			wake_up(&dvbdev->wait_queue);
+-- 
+2.34.1
+
