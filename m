@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796373095;
-	b=5b8Kt2WQapkAv7DvkX6PEUKt5I0/iE0gEYndParBqlP6fPEX+g/7qdsUgE43Mp2OOIpB
-	 lyka0g6sworEjDUhgQq7FhIhGbJpmcRgKCX1ZBCUzreEz/tUnrTYktNRxzLaIVuFEqG/m
-	 09N2lQs6YZYitPuXD9h38C4wh0zZGaE/LPy1BWI7d6fr/y0IHNS+4XgN9dVu1Of4PZ7a1
-	 /ziIXtIl3eXZcHnWTXDAhlLUCUYoJhPc06Hy5R1qgC90/SlP3idgqDPecvi1j6NZ+rxuj
-	 dYb2Q+OVoJErw74ZNJ+a3VfCOIWiN1ZYpAvfiV9o85WPyJZA0s2DjDccrTpr/uYZASA==
+	t=1796373099;
+	b=xcOnJN2muhMVGXxnU/jVmcfWl9sJINAlE5+YMgwFbRXsqoqHztL0LGNC6z9lm3VBIDZn
+	 gVf+PuNdozIzvKK1rcV/QuZo8vn7FzYvjO0zU2gW0wDxuTbbqdVkiayD0/sLpcdf0+gAj
+	 E3FoH0nrDWpmvV2x9dSFAzHQvaGVCwxPSeW7g3DkY1TAcLBSNfEd+wU+Czdb5LzAiTzhh
+	 rphH7j14UsY6a6ho1SHSF7ubKxp5lknWGvV2IBhbF9MYXFVODoKLURvWPrIMb3qT+gGO4
+	 ANCKDKC+U7x7DecRCNd6nm7MD24FVtEnriYoQ47nyIf8WFZmCMWKlu+ggU/5yNx38lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796373095;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796373099;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gqtxA7d6OCUb18Xg9N/EPJlmenw1U49klpFErVbaBYQ=;
-	b=j4Bpfo/8sNUEIJqIknasao2TU2C9OG+GsDVHm6hUq+RNHvMGld8qkB4JS+SPJCTDsUc2
-	 sovdMYRR/01TfDt4Kqv2t2BqvKWdY+BWTHU8ybekD9C89GmMprxsYapG+WzXqwEO+zYIJ
-	 L+DqYfHYM3po1FRhbRKTyF3k4DsntSUyhtwYfPjVhJlYMV17/opqY8GJpFykdV98WXV78
-	 oOjFC4cC4hr7ohhAVEOOCAhma0RM6adK1fFYtgDOgMLzG81UdQtxjonEtjapy2f9gBrKH
-	 Pl21dqoh2R8P98WBPGAS2wvi/7Uz7cUKR7WghjkQMZ92W3UBhDm/r4fdQqz189R6iMg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=piBhXCK2WWNyRvow38npysu02pV2BrQ77jjAKjoryj4=;
+	b=W+nO5QFxiHmajmisvfD/gFLzgDWOHf/3vROcsV/8M8RdJdsALVA5ZaNW7m3wdzN83pO/
+	 dgk81o4VQUnBrB/GBB6m1B+rHZBWzDBCvF5aWD8kDVu5WDyatzliQdupT3IYDIsAqLczl
+	 Ym6YCYFUfblWMvL0Z8kielwlsnUaqtAZURCWXRtn85t7zO4dGCCSmT+eo2F3OEAG4+XrI
+	 AVFfMXBk9xBa3HfVHf68/NclRzZF8T84VikZf0lqBVA9uuCew0f9JcfwlNBU9w80czDEk
+	 dUWukTg4z8VVAcuz/M5rfqio08THSPHk7OimV+5ow9BDWsz3N/VDs/pDLLm9VybwXRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hmiSlOjN;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=esrL6P8Z;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A32C606A32C
-	for <linux-media@vger.kernel.org>; Fri,  4 Dec 2026 08:31:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A32C606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61A61606A32D
+	for <linux-media@vger.kernel.org>; Fri,  4 Dec 2026 08:31:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61A61606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hmiSlOjN
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso5949805e9.0
-        for <linux-media@vger.kernel.org>; Fri, 04 Dec 2026 00:31:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=esrL6P8Z
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so4360485e9.0
+        for <linux-media@vger.kernel.org>; Fri, 04 Dec 2026 00:31:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796373094; x=1796977894; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gqtxA7d6OCUb18Xg9N/EPJlmenw1U49klpFErVbaBYQ=;
-        b=hmiSlOjNdQx4O51wVa58hPMlAavqliEU3lY20Yid+u4JRsv9M48owsFpjunJUeS41l
-         IvcLYwp5K5pVSemdIyVF7/yp5sPO5hZYpcjQdybAtK1ShwyZph9qkUqnS0pV782N13Bk
-         5PDFQkjp0+k+IvPAYhF2lWrQt4pNRdzvbaYCe9Nw3kd18ZY5vSs7e4sVPdOehGcxq18y
-         PaLYKWaciWDdx2/fl3Oqy0DVzRuOWobUxZpBj03rN/DYAWkMVGGZSybtsuiv13bsrG89
-         ZNhmUf2jQRTeP+oklT+9tYfD7yQEAEqQmY+XubLSPlic5KflPuuWBtsVmgJ1MwuJKqVB
-         2jRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796373094; x=1796977894;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796373098; x=1796977898; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gqtxA7d6OCUb18Xg9N/EPJlmenw1U49klpFErVbaBYQ=;
-        b=Us2V8Lf1WErJpYm51MAOQAQm5cmm7v++LNu+ONvGHZ1pK4C9m4EXI0Km9sENMdFqpE
-         w1czLAYSSfr1AxYMrB9p6uS2i/iZk0buRk97rHDf59l16jz4N0Kmqiho1weE1LzW2W6E
-         G0Twt4YGxodAdJ2r8ebvi7nOaGgFTQDc96qOr2G1qzakw2RUUXSMJ7DuiT/a+PSfROgV
-         uSLoDicq9u0dW+Db99ZkI8XSgpM23Ym9IP+l75FIUXwaT0lLvU84x4ADOCVAnQy6cqnd
-         eCP0omOv3rEi1E1SnK68TYMj96oypQHSGJxP3RdWhPEaMpTse5EFTIi0QBkQ3u6ja8or
-         jK6A==
-X-Forwarded-Encrypted: i=1; AL+hErGb8BrLTJ+5Sfr46Gw63kul1APCwTFAaNS2UikCH8r65nqeX/k+9EwawRahI+VfLxRFxcNi17UERfugtQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/fg2Wervi3qhbOWNS/ReF/fM76gGaB03AyU2rzFutxTa5eudll
-	t/D1u4e62auRdn7nAu4Clf0RTYwAVkj8wLx/Gd9O3tJD+t8jXwZxPPI=
-X-Gm-Gg: AZFdTZcNu7aAfAicnml5DyviuYPkWrt2Hxe7AKmtCNUW8AqNo5fiWNMpVB0fhkpdbii
-	KeTzES4IUwj5YjRTatnUNmoS2Cut6MWcnuAQ9lQzSDjMzuXp+BekM00GXLxLAJohzRYNWA0/elU
-	T+s5tuqk1Jg+u7PeISdZUGbr4yBCDH8HpKvEJrTbCBhhIEhiyrMA7IQ/iFI5qJ6u/N/K/BMMQK/
-	Kj4pnq0ZO0p3AERM72hzrtaAl11naj1A/nrfpnxt3EiDWtHZqF++/jGE95j2TcnyH9g7DHTG9qr
-	BIY7lzP3hSX2hp9x7ssz+k7X5+23f0mRCX+oMtiplyifMI/frZ5I1at4Gngbk+t9ar7MHcp66x3
-	wv57mrS3h10ZBzVmr8kDKawiPGY7nQ9eJj7pKUxUiLlGW038kCZ3gvlAeSj8HBeTtr+9BuVIPMx
-	a1ECexwoKoNTcMvwUmPje1w/pviznjqAI/KNvKVCIUYrPatnts8BY2snvbTVa1yBUuJp7MVD5vn
-	2BXXjpxagKtAIOOFM1Tq/zX7yXCz6spPlORX7zZmGN71Ydun8xivNl9w34apC6HcZgET/7Y4kPo
-	E4U/It4NlnUHxkXCSFcpiNaVVK0buQ37i8EHCj8JTCdv1ttSLQmzb9LuKUMloKf5zS9Pv1fjzRD
-	1N/ucXtU8FsEke5Z4
-X-Received: by 2002:a05:600c:4f84:b0:4bb:60bd:5398 with SMTP id 5b1f17b1804b1-4bbeb879e9dmr22908125e9.10.1796373093665;
-        Fri, 04 Dec 2026 00:31:33 -0800 (PST)
+        bh=piBhXCK2WWNyRvow38npysu02pV2BrQ77jjAKjoryj4=;
+        b=esrL6P8ZW0biStcuEhccBAndv0Bki+qAzr64ZHE0fF3/Cf26+aowpACtg127RBUOS+
+         3VRjhEvQ2ZdnZLHtto2Zuw1ZJnQUrv4QgzJUZUC2KSEGLWCngtcBqHqqAM6RefI4ax8f
+         pNbnR9R0CpaNMg7a8khVp2CAFt4l+6usyR/aIHCUtz00AY2BnN/DLVqTmV0ffBNhdFB/
+         q0GQPnEpqJUOe1B6P1Grwsd8iSm2JfCt6VJ3hQdi+Cr2+9ZtXrG3/b55G9Dw42MmU07o
+         ZOJu+wr8s0WEfUJxN0eMlxOq9d0niVHc3QJ9yq+b1u84vwt63CaxnhJdwJCpYE970akF
+         tOVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796373098; x=1796977898;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=piBhXCK2WWNyRvow38npysu02pV2BrQ77jjAKjoryj4=;
+        b=Ce8mpmCRPjFEmGZ3aeR5Jlb9hep8dbIXLhECtVLLYuCISTc/dmPEU5KflVMEuEU36R
+         YnUjCeNpquIZwZJO0ZTepTpmE9mPGlirMrdCwvuAZNUx5ECdXTpMIYQFynwRNTdeGghM
+         K1KGmwDXGfxa31n2UfaGi64Yd44TJeXfq1z6oXW2PSjLak1SspPGeBJpzpUrvpPM/Lx4
+         AwqBCIE+jzWWxZH0Tw5PNjjE0Z57SN8Zo+EBKx//JhaT4xFJuflspZUUrpL/0jFNILIN
+         qCj765VT+DtvZSzsBjV/iEtGi7gPHWT+C5q2RwyHqYswzCjcz+sUslE8fjACIDK1DHUg
+         F4yg==
+X-Forwarded-Encrypted: i=1; AL+hErGzQ1ZQls2kGTKb+JPbUsgMiWWSRs7WcoakJHEb8DLT+zZsO7qKqbQkGKaKefjdQQR2Z0nsl7N2ouGs8Q==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9PnXby+H9Nnvy27tFIC3b37t0clYuzAnEv26IKKZtQOaWkv9RR
+	Ya/O06bQ6GvcMW1kWfmqcM8EeLqkUVMN+RZDSCIh0UBa38Zs1aag7M4=
+X-Gm-Gg: AZFdTZfPoD0dvgXqdal+VZnhHl3q6YEPgORP3aePCa3/E+Bfla2RbCL4uoxX6YhTqHs
+	BoOemesO4foyKAyL5y6b4t5CFto6YJkpmGRZMGrch+BqmwpClCWRX6y8Wb4zKnSxpBSSBtdGKR1
+	iPm2ceBEB1UQER/W1ek5q3pDfr6pTIdi3bEAwQ2j4RpxKSPNFLPop4crmrHkESy0dklhmiT9ez5
+	cEKAYYYm/Hn0zwpOM7/gBPIynOQ8XFTRPHoc/Vg2JNjR4zDIGI/4RdKFdJ5suO0oywFQscS2QLP
+	1TlBg9bZr//CP+EjQL/UFmqcXuPWMeaYXf276I4JTCp7vr0tiUmuEU8auH2gIjyJelYczJ0HDR2
+	q8IZpvSsV+Eh/m2k2OZnJqqpTpsZgZFxWjkJiN02cWWr4Th8PMlvRKPwhD4FJO1vtKJWrcXg5fx
+	itS5XIfRGWfQP6FgWTSFivZ6dWDzAm9cm/wSacbykFqMYdjuenKtWetlETQ8GskDVyOeTwr1SBg
+	dABy1ihNSg6qhGlPRAWQ4w/NMpZDhNV6PNDQbcChG7FcReUCmE3Vz0AuJ1gKLK/0ntpfWOzAeZk
+	H7oy8kHRI1hvcZYv0+zSOHj5SblXn+f4e6tU6GqKXui88xb/tJ4TiB1DO8ohCQjk1WEelclfw9d
+	ERogtQ35Zv1BHCKjg
+X-Received: by 2002:a05:600c:2307:b0:4b7:6942:39bd with SMTP id 5b1f17b1804b1-4bbeb8eb2a0mr15010075e9.26.1796373097762;
+        Fri, 04 Dec 2026 00:31:37 -0800 (PST)
 Received: from localhost.localdomain ([151.57.87.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792c9sm144669115e9.3.2026.12.04.00.31.31
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792c9sm144669115e9.3.2026.12.04.00.31.36
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 00:31:33 -0800 (PST)
+        Fri, 04 Dec 2026 00:31:37 -0800 (PST)
 From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
 To: Jonas Karlman <jonas@kwiboo.se>,
 	Detlev Casanova <detlev.casanova@collabora.com>,
@@ -90,10 +91,12 @@ Cc: Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
 	linux-rockchip@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 0/3] media: rkvdec: fix the clk leaks on unbind
-Date: Fri,  4 Dec 2026 09:31:19 +0100
-Message-ID: <20261204083123.30740-1-pavone.lawyer@gmail.com>
+Subject: [PATCH v5 1/3] media: rkvdec: split the V4L2 teardown and unregister the devices first
+Date: Fri,  4 Dec 2026 09:31:20 +0100
+Message-ID: <20261204083123.30740-2-pavone.lawyer@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204083123.30740-1-pavone.lawyer@gmail.com>
+References: <20261204083123.30740-1-pavone.lawyer@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -105,93 +108,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+rkvdec_remove() tears the whole V4L2 side down in one call, before
+runtime PM is disabled and the empty IOMMU domain is freed.
 
-This is v5, the one Nicolas was waiting for after my self-review of
-v4. v4 was a single patch; it is now three.
+The next patch lets the runtime suspend callback run during remove().
+rkvdec_runtime_suspend() looks its state up with dev_get_drvdata(), and
+v4l2_device_unregister() clears it: struct rkvdec_dev has v4l2_device
+as its first member, so &rkvdec->v4l2_dev and rkvdec are the same
+address and the check in v4l2_device_disconnect() matches. The V4L2
+device therefore has to be released after the PM teardown.
 
-Patch 1 splits the V4L2 teardown in remove(): the media and video
-devices are unregistered first and the V4L2 device is released last.
-It is the split I proposed in my reply to v4, moved to the front so
-that no step of the series leaves /dev/videoN registered after the
-empty IOMMU domain is freed. Patch 2 is Jonas Karlman's fix for the
-clock reference leak on unbind, with his authorship, rebased on
-patch 1. Patch 3 makes remove() suspend the device also when
-something still holds a runtime PM usage count.
+Moving all of rkvdec_v4l2_cleanup() there would leave /dev/videoN
+registered while the empty IOMMU domain is freed, and a job queued in
+that window would reach rkvdec_iommu_restore() with a freed domain.
 
-Patches 1 and 3 should fix both leaks without patch 2; I did not
-measure that combination. I kept patch 2 because it is Jonas's and it
-is the smaller fix. Patches 2 and 3 carry the Fixes tag and need
-patch 1: without it they call the suspend callback after the driver
-data is cleared.
+Split the teardown instead. Unregister the media and video devices
+first, which stops new ioctls from queueing jobs, and release the m2m
+and V4L2 devices last. The PM calls stay as they are.
+Signed-off-by: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+---
+ drivers/media/platform/rockchip/rkvdec/rkvdec.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-Base: media-committers next at 04b69b3a8acc. Igor Velkov's "Do not
-keep the clocks enabled from probe" is not in it yet. I tested with
-it applied on top, rebuilt locally from the list posting. With it the
-idle enable count is 0, so the v4 numbers (1 -> 2 and 1 -> 1) no
-longer apply.
-
-Test: ROCK 5B+ (RK3588), one decoder instance, fdc38000.video-codec,
-five clocks. After one unbind while idle and six unbinds with
-power/control set to "on", starting from 0, the final clk enable
-count is:
-
-  base (next + Velkov)        7
-  patches 1-2                 6
-  patches 1-3                 0
-
-An unbind while idle runs remove() with the autosuspend timer still
-pending. The base leaves the clocks enabled there, and patch 2 fixes
-it: the count is 0 after that unbind with patches 1-2. An unbind with
-a usage count held, which is what power/control "on" does, cannot
-suspend through autosuspend. That case still leaks one count per
-unbind with patches 1-2, and patch 3 fixes it.
-
-With the device active the count reads 2, not 1, because the power
-domain also enables the clocks through its pm_clk list (3 on hclk and
-aclk, which the IOMMU uses too).
-
-What I did not test:
-
- - No decode was running during any unbind. A job already running
-   when remove() starts is still not waited for.
- - All tests ran with Velkov's change applied; I did not test the
-   series on plain media next.
- - CONFIG_PM=n: not built; arm64 selects PM through ARCH_ROCKCHIP.
-   With PM=n pm_runtime_force_suspend() is a stub that returns 0.
- - I did not exercise the error path of pm_runtime_force_suspend(),
-   which turns runtime PM back on.
- - One board only.
-
-The driver builds with W=1 and no warnings after each patch.
-
-Changes since v4:
-
- - Rebased on media next (04b69b3a8acc).
- - Split in three: the teardown split is new patch 1, Jonas's fix is
-   patch 2, patch 3 is new.
- - Dropped the Assisted-by tags. The tools are declared below.
- - New measurements, redone on the new base.
-
-v4: https://lore.kernel.org/all/20260717154505.83935-1-pavone.lawyer@gmail.com/
-
-I used Claude (Anthropic) to draft the commit messages, the code of
-patches 1 and 3 and the measurement script. I reviewed every line,
-ran the tests on my board and checked the raw counts.
-
-Francesco Saverio Pavone (2):
-  media: rkvdec: split the V4L2 teardown and unregister the devices
-    first
-  media: rkvdec: suspend the device in remove when a usage count is held
-
-Jonas Karlman (1):
-  media: rkvdec: fix clk reference leak on unbind
-
- drivers/media/platform/rockchip/rkvdec/rkvdec.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
-
-
-base-commit: 04b69b3a8acc04460cebf03820e2ee1ec77b549b
+diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec.c b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
+index 6cd7445b18c45..262ff6a407986 100644
+--- a/drivers/media/platform/rockchip/rkvdec/rkvdec.c
++++ b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
+@@ -1432,11 +1432,15 @@ static int rkvdec_v4l2_init(struct rkvdec_dev *rkvdec)
+ 	return ret;
+ }
+ 
+-static void rkvdec_v4l2_cleanup(struct rkvdec_dev *rkvdec)
++static void rkvdec_v4l2_unregister(struct rkvdec_dev *rkvdec)
+ {
+ 	media_device_unregister(&rkvdec->mdev);
+ 	v4l2_m2m_unregister_media_controller(rkvdec->m2m_dev);
+ 	video_unregister_device(&rkvdec->vdev);
++}
++
++static void rkvdec_v4l2_release(struct rkvdec_dev *rkvdec)
++{
+ 	media_device_cleanup(&rkvdec->mdev);
+ 	v4l2_m2m_release(rkvdec->m2m_dev);
+ 	v4l2_device_unregister(&rkvdec->v4l2_dev);
+@@ -1897,12 +1901,15 @@ static void rkvdec_remove(struct platform_device *pdev)
+ 
+ 	cancel_delayed_work_sync(&rkvdec->watchdog_work);
+ 
+-	rkvdec_v4l2_cleanup(rkvdec);
++	rkvdec_v4l2_unregister(rkvdec);
++
+ 	pm_runtime_disable(&pdev->dev);
+ 	pm_runtime_dont_use_autosuspend(&pdev->dev);
+ 
+ 	if (rkvdec->empty_domain)
+ 		iommu_domain_free(rkvdec->empty_domain);
++
++	rkvdec_v4l2_release(rkvdec);
+ }
+ 
+ static int rkvdec_runtime_resume(struct device *dev)
 -- 
 2.54.0
 
