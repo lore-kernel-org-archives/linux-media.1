@@ -1,58 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796360694;
-	b=EKpWhH434Ngi6yq+ABHjcnm6wp61ioymwF4nUbe8KeiAbZjAjFsHSqRaOpOFm4IeRnsO
-	 l/B2WqxQQA8dvW2JojhrETbWkJEt0S0OiPWoQkhnDrzVLhDa+bCkCN4to57CsOpJfkdkz
-	 t4q82VAf1O+O357PB2Ply4f2UziDYtmHM58Yho9AP9+0XCrgVGuQLTC8iQQDxulUZol/B
-	 FBEJmA7PjDdO/eQ2IxUb/4BoyUeTX5FEcjgOREF3mso2Kq6OKcg6s+Q2A6BYlH9PzGyyu
-	 uf4Z7atA8lwtTB1HNPF9k5SOY/QYhxmsKuK4h0sLmU0qGYwSbLaSeWEZI9R3VMM8J2w==
+	t=1796361041;
+	b=03lQKgU4Xe3cM+DrDM3k+07U/+CGkQ/xZdYA8BbkzTmuxctT07mzkOCHGn5nGkd3/320
+	 eM+LmAOW1Y4Wp761riPvR+uVFC99VQ6bKplnCeWEr4Vhw3isuypVWsJ/Bk0fYZbo3AUKW
+	 CvS5riwiDBVmPVyt6vwRDAtIuINzpEfi7aXNKHPkzxau/cO5tsnyrkZUR1sqa60FpRLEY
+	 qjq7nL/T065XN/9WvcCxCQqiRAn2RbvhjEaTjz4w+wbRtxRaDwjKO7wa/c6on42z7DZO0
+	 /EJGJ3r5hetlaCPGXaMdetRzEynq2V08vsEbmyjbFb2GroGHmaYbGFV74Lld11hMUYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796360694;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=VSi7IpQuXVXThL+g8F7Vf8Lzls65J4Fl/Ah9vvKLxWc=;
-	b=m/QCgSjrfsCKkEJISUiVxh0Azb4cqMYoXjSb9CojkCd78zsMWb2u52rErMw/xBAuWlHz
-	 rOfb5+zuvIpMF4znB8YW07FkPdJnKOXXtzcwYeqTYUbD6wP3NOTatiseZE8qV53WraSXM
-	 PRduxF7P4w+n/aUtr8CAf6IzVXuHRsrvR75DDkLVQVcesDCJ1bfqWHE/w1RSFeSIUE8Ol
-	 gmJa6BJXYzd44DfdHx12EEN8B8ncsZ4CwvFrY5IH8VnMSAS39EeHvvu1RycVBLuZkmdJL
-	 EShWer1ebEMkzv8DuwpYkcSNftnq8Th6u4yI7leTf8qEq7WWq6jm3e4eby4WqzdiyEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796361041;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=vG/nEExy7wcvIvKZTrX+TMvUGMDdkpS2JtweCzOm32Q=;
+	b=tnXcqRI4ZKn1EdO43kNU43hgTpJe7iossF3V+mlBN55KeCKSOh7o1jDfxj0JlJ031XoQ
+	 IniGAuQBMyjffc5iBVD/IVUVe4k8X8do6j2S065UA9UUhypSnnyZQekM0n7HGHUHUHzu+
+	 ENKYASsaT+QxCp8ZGIJ7eM9amhZ3FGM11r4xwNTNTwHfef0Z7HczYbGqxXb9zH2Za8Gz1
+	 gbnvs54er/iQrKKF2cXop84xkAs6RoVjyzM/ipJ7OuX5bXmyUbu9aeL3Mvm1gpqkXCf4h
+	 nDn1+3j+34VxtYhOcZacXFlJzb5qXjqEsjfGg8AnYQ2neyHHw3i6LadvrR0HEANC2Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=NGiLqYLb;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PRc9BsAn;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E535606A32F
-	for <linux-media@vger.kernel.org>; Fri,  4 Dec 2026 05:04:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E535606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35CD4606A32D
+	for <linux-media@vger.kernel.org>; Fri,  4 Dec 2026 05:10:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35CD4606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=NGiLqYLb
-Received: from killaraus.ideasonboard.com (fp7965754b.ap.nuro.jp [121.101.117.75])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 31D49227;
-	Fri,  4 Dec 2026 06:02:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796360532;
-	bh=cn82Xo7wlPhhx1jm9/Rl008Rabjk5vwMnWCB1PXfk9w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=NGiLqYLbRS0pdwAgOV6n5ICb1V1Qd2EG7dYGvjDFWOzkEmLbBXYI1XI4cADl9PW4o
-	 UPb5l+8JRmtHlvUj5Np8+1xY/7mttQaQ+zXEqk4NgFHL7fZixViY1rJZ7d/bzR7HRk
-	 tTllQw2/m07zxQsxd/hu7fe+BmzTF0NIuS7LDr2Q=
-Date: Fri, 4 Dec 2026 14:04:45 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Ian Rogers <irogers@google.com>
-Cc: linux-media@vger.kernel.org, Hans Verkuil <hans@jjverkuil.nl>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sakari Ailus <sakari.ailus@iki.fi>
-Subject: Re: [PATCH] [RFC] media: Drop v4l2_file_operations owner field
-Message-ID: <20261204050445.GC597403@killaraus.ideasonboard.com>
-References: <20261204021830.639597-1-laurent.pinchart@ideasonboard.com>
- <CAP-5=fVZz0Cdb-_AyhPtLzTX-XNPtROcZ+5E0v3OM230unjE3g@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PRc9BsAn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796361041; x=1827897041;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=vG/nEExy7wcvIvKZTrX+TMvUGMDdkpS2JtweCzOm32Q=;
+  b=PRc9BsAnsksGU82KzFaEK8O6x59TLHOs6VmdEDxH6mCq//FS4zkKbGS9
+   rEWCtc+SHM241UMCi/3jZX2TnhY/j8prDq5+aQTvOONokZuLqgrDdGe5g
+   P8IpgOvjl4Cdn+A9+lOb8BGdsHxdLQEnks6bKoX0kOI/tfH/2XrwDN5Xj
+   c6A6+T7MWtZSO8qlobyxJbkM3Znm6D9v+1Nf1Pw3Rk1KBwLIRLZkN8bbp
+   gcbsmt/i8RrpKjEca2TRWXZCju7r7hd6e9MBed/Lpaap7TWJEKwtZKJ5O
+   zxCZw3UIvJ+lHB83j1uGYXAjJyIJb+Na1P+n9g/W0lTQti0stlbRImlT3
+   w==;
+X-CSE-ConnectionGUID: auSRkN0NTeCG0Gfd8/G8FA==
+X-CSE-MsgGUID: QuCg2v9HTLeSByDsaLILNg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5348104"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5348104"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 21:10:40 -0800
+X-CSE-ConnectionGUID: BvOod0qkShKcP/m5QUHhOQ==
+X-CSE-MsgGUID: wUVun5RpSji7e7soBPilDA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="15961383"
+Received: from pg12hl01tchew6.png.intel.com ([10.107.246.123])
+  by fmviesa013.fm.intel.com with ESMTP; 03 Dec 2026 21:10:40 -0800
+From: vunny.sodhi@intel.com
+To: sakari.ailus@linux.intel.com
+Cc: linux-media@vger.kernel.org,
+	dave.stevenson@raspberrypi.com
+Subject: [PATCH v6 0/2] media: Add ISX031 sensor support
+Date: Fri,  4 Dec 2026 11:16:03 +0800
+Message-ID: <20261204031605.1187181-1-vunny.sodhi@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -62,79 +77,55 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAP-5=fVZz0Cdb-_AyhPtLzTX-XNPtROcZ+5E0v3OM230unjE3g@mail.gmail.com>
 
-On Thu, Dec 03, 2026 at 08:17:00PM -0800, Ian Rogers wrote:
-> On Thu, Dec 3, 2026 at 6:18 PM Laurent Pinchart wrote:
-> > The owner field of the v4l2_file_operations structure is used only by
-> > the video_register_device() and video_register_device_no_warn() wrappers
-> > to pass the owning module to the __video_register_device() function. It
-> > has to be set by drivers to THIS_MODULE, in order to properly refcount
-> > modules an open() and release() time.
-> >
-> > The V4L2 core silently accepts a NULL owner, making this very
-> > error-prone. Multiple driver forgot to set the owner field, resulting in
-> > refcounting issues that have been unnoticed for years.
-> >
-> > We could fix those individual drivers, but the problem would be likely
-> > to occur again in the future. Fix it by making the error impossible
-> > instead: remove the owner field, and pass THIS_MODULE to
-> > __video_register_device() from the wrapper functions.
-> >
-> > The changes to drivers was generated with the following Coccinelle
-> > semantic patch:
-> >
-> > @@
-> > identifier fops;
-> > @@
-> > struct v4l2_file_operations fops = {
-> >         ...,
-> > -       .owner = THIS_MODULE,
-> >         ...
-> > };
-> >
-> > The only other change in this commit is the removal of the owner field
-> > and the changes to the wrapper functions in include/media/v4l2-dev.h.
-> >
-> > Reported-by: Ian Rogers <irogers@google.com>
-> > Signed-off-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-> 
-> Hi Laurent,
-> 
-> Sorry — I replied to your earlier message before seeing this RFC!
-> 
-> Removing v4l2_file_operations::owner altogether and passing
-> THIS_MODULE directly from video_register_device() is even cleaner than
-> annotating .owner with __must_init, since it eliminates the bug class
-> at the API level (and works for GCC too).
-> 
-> Two quick things I spotted while checking the tree:
-> 
-> 1. drivers/media/radio/tea575x.c:532 (tea->fops.owner = owner;) and
-> drivers/media/radio/radio-tea5777.c:556 (tea->fops.owner = owner;)
-> weren't caught by the Coccinelle rule because they assign .owner at
+From: "Sodhi, Vunny" <vunny.sodhi@intel.com>
 
-I know, I should have mentioned it was a quick RFC. I didn't want to
-spent time auditing every driver before getting feedback on the general
-approach. If people like the idea, I'll send a v2.
+This series adds INTC113C support to ipu-bridge and a V4L2 driver for
+the Sony ISX031 sensor. The driver is ACPI-only and does not add a
+Device Tree binding; it relies on ipu-bridge for endpoint properties.
 
-> runtime from the caller's struct module *owner. Since both are helper
-> modules registering on behalf of a parent driver, they'll need
-> __video_register_device(..., 1, owner) directly instead of
-> video_register_device() (which also lets them drop copying
-> tea575x_fops into mutable tea->fops).
-> 2. For my 5-patch series: patches 1–4 may still be useful for stable
-> backports (since this tree-wide refactor won't backport), and patch 5
-> (media: sunxi: a83t-mipi-csi2) fixes struct phy_ops::owner rather than
-> v4l2_file_operations, so it's independent of this RFC.
-> 
-> Thanks for putting this together!
-> Ian
+Changes since v5:
+- Update sensor power-on and power-off callbacks and initialization.
+- Revise exposure control handling and firmware-property error checking.
+- Remove FSIN GPIO handling and adjust endpoint parsing.
+
+Changes since v4:
+- Replace fixed crop register tables with crop-register programming.
+- Remove the remaining external frame-sync code.
+- Simplify the sensor driver in response to review comments.
+
+Changes since v3:
+- Get and validate the 24-MHz sensor input clock.
+- Reset and power up the sensor explicitly during probe, with cleanup on
+  failure.
+- Disable external frame-sync property handling.
+
+Changes since v2:
+- Add ISX031 to the media sensor MAINTAINERS file pattern.
+- Simplify mode selection for the supported 4-lane, 30-fps configuration.
+- Read the OTP type-name register as little-endian 16-bit data and mask it.
+- Update exposure handling and co-development/review trailers.
+
+Changes since v1:
+- Update the sensor driver, including OTP register access, exposure
+  limits and mode state handling.
+- Update the sensor driver attribution and review trailers.
+
+Kris Pan (1):
+  media: ipu-bridge: add INTC113C for the ISX031 sensor
+
+Yew, Chang Ching (1):
+  media: i2c: add isx031 sensor driver
+
+ MAINTAINERS                          |   7 +
+ drivers/media/i2c/Kconfig            |  11 +
+ drivers/media/i2c/Makefile           |   1 +
+ drivers/media/i2c/isx031.c           | 919 +++++++++++++++++++++++++++
+ drivers/media/pci/intel/ipu-bridge.c |   2 +
+ 5 files changed, 940 insertions(+)
+ create mode 100644 drivers/media/i2c/isx031.c
 
 -- 
-Regards,
+2.43.0
 
-Laurent Pinchart
