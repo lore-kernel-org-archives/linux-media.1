@@ -1,47 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392946;
-	b=DuIdZE8oWIgtrh04vDqCQYvxCi4lE4Hc0QlhCLiWMo3GpQROpOZ+Uw+CQS1fJXiOY9Bx
-	 viDhZ2WigrG23Z3H1GVUyYgsh1CAq4XkEMkB2quSpH84968/vC+zBRctZfxWSPm3stoeo
-	 kZZdxa5AKp+X9DBPBQ0ZwQwsbnaZwnadOa6WfjDA30itvVyjvNNM/+vu9kzMNHNY7u7mB
-	 /0vpbFLsQDSKZPztDIZmHKFKh1y7OZhViHJvXCxeb/CoQcV6mwwZG1ichKUg06NQLM/FF
-	 aNuSuvwo/On7+np72MfDjTVY42Gz1k4ZgRc0gD6vUAGnByyf+WgA7kA66y0bT3Qgf5w==
+	t=1796393643;
+	b=nWhl7PmIT+OWYYPTHH59Gtjiku85/pDOrvJpJOYXowUbI61qr8eOVRYce9gsXhHJP7Ky
+	 dp8eY2dGfW8qiPbFN4n/bmTQEV/v2IqNVzKJsxC7PbBcgUPGwFbicvxtq6+Hw/WxE/tu7
+	 AeSK8VVWDSsVJO50e3rghrSzcYf6qqaPyrNJEQBIPSoSqhSzKuUvJ4JHQKlZ9S+qvpg+Q
+	 FqvlnCXwtt+fTEdfcmJ7p92w+kAuPqmWzt467QxPTELSJBLeooh+ryKBY8WQm1hH4nnXe
+	 WrxIUuDMn40QxCKyOqj+2tXeEShX+RMNNmrpByKjBbUAXHnGBCgjN5pjCZyLrdX3u7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392946;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Ni9YJgmqdtQPBYkmJ7Wtd/EE+7hdl92ziWtHfIP2S1E=;
-	b=tHQv0sGhCqzcKMithtxRpns5efzuHeQhd3YUNdI2KvSHF1Xc7mkQ1VylwGTqtIsGfhaf
-	 IZhK7wkkJvGxigxLyI0REleSsvH8Bh7mF7bk3nZrAEJ0g6f6hLfT5awW1Gi2sC8aP9m5R
-	 w30wSfl79jhNREX2D+9llz5ybO/lWGKBFNmaLUEURsjzeTU6uhehtb/eY8O9C9sn+fJSf
-	 Z9qmPLF/0QOFcG1RFv6pl5K2rIKqJgUlEyPly3TnJA//P0GwjbYiIPtb5iQWZQNck5HNO
-	 bCcfVmfia0m43/pCCCCSWsYgcnb+j1/FNDQOB7lyJvmPcFVlLU2e0UKNKzeCJ7xEJbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393643;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=JzRcq2psAI9IXGSiEn+YV8ggnHBRFufHTi+Kx9DCtwY=;
+	b=gU9heWj043Ws7JeUDE75R3xki6H/VWgsa5ARrgmdJtv/AMkrPVpXCTHUJqc8rx0bAMsF
+	 45saGZ8jbVoldS+djq1J9vNrGjN78C/YwTZ4s1Tq5BRqWc0EHV71Q8U6vDfulfmpO+giK
+	 buyM/auvWEG1uVQOuogrX27/cqLb1hJTqFy/5Rd+gcQS2mPd25esW74QURegJH8t8brBo
+	 5B+860ZClIByCk+SbdqBeWjLPus9IXfogXFtXxhSMhp49sl2P8M+g3+YKNvEa2+VkuvHi
+	 QpL8NhyUSDT3lBwqHnynHZTXYQSwCDrzUQA5QbGT+w95bCvnl0TJe8sgFVhRlOBpjoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTF6tzHi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGQdqoMn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F05F4606A322;
-	Fri,  4 Dec 2026 14:02:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D31CE606A322;
+	Fri,  4 Dec 2026 14:14:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTF6tzHi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3248F1F00933;
-	Fri,  4 Dec 2026 14:02:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGQdqoMn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05AC31F000CE;
+	Fri,  4 Dec 2026 14:13:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796392945;
-	bh=Ni9YJgmqdtQPBYkmJ7Wtd/EE+7hdl92ziWtHfIP2S1E=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=PTF6tzHiG9DaYmEHI2FalVtp63NnrFhGzws4CHKbhSoX2x8Jk39XOYgUmVWHLCDfH
-	 fn9vcsu+VynmWlK197nv5w3GYAu3nP1Tn8UiRkMdrfF+NR+IFWjFAWHKuKHk9JN+qd
-	 usWiehj1OpNXVK9kf3JCARmptKPSWmTdtXThQK5I2ySo/UGiMGTEIXl7LV3QVDXYA1
-	 26sRSR9PJrhI0Y1IsVgEtZfCGiYsUUTzAdZ9AXZQCWfKoFT2vgACxQfEb+Pamu+Lv7
-	 yomym+Rol5RNzFrmiNYVWwlBkeFytD1t5sMFW/27JA9jxanCyVhFZoHiH1wjwQyKUQ
-	 u+PxfZ7OONVYw==
-Message-ID: <13f3e977-ebcf-4713-991d-a1eb09c8ce75@kernel.org>
-Date: Fri, 4 Dec 2026 15:02:20 +0100
+	s=k20260515; t=1796393643;
+	bh=JzRcq2psAI9IXGSiEn+YV8ggnHBRFufHTi+Kx9DCtwY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aGQdqoMnneN3OHBpUL8G14UryZdv8DQjniS+sqgfd5X0OYv0c6LyVlBLqujoE1AiD
+	 36AOufr+RT0EyHuMNeGajD80DZXEnuan8zmIqaHWopCthIQHvv88X3tz6CGz3HTO3Z
+	 4yfZSNB2B1ECHvsBU21Iyu+u5M5l82/zRSDLK8Ue65RsRWYoWMNERMOxEjlTeUJIAu
+	 miRs6iPsFDxE9gyirakpU45qup0X0Jr9ryBmKeiXmKBveTgp6hwhbLJJLeC+PquGTN
+	 K8v6blFGtNehAkb4/EodXhfzdjsr3gxLkbq6sL6hKxMY+lN0z6wZc/py/YokyZXR02
+	 pSBf7brdONMjQ==
+Date: Fri, 4 Dec 2026 14:13:53 +0000
+From: Will Deacon <will@kernel.org>
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Jean-Philippe Brucker <jpb@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>,
+	Tomasz Nowicki <tomasz.nowicki@caviumnetworks.com>,
+	Eric Auger <eric.auger@redhat.com>,
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	Joerg Roedel <jroedel@suse.de>,
+	Srinath Mannam <srinath.mannam@broadcom.com>,
+	Oza Pawandeep <quic_poza@quicinc.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Alex Williamson <alex@shazbot.org>, iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org, virtualization@lists.linux.dev,
+	devicetree@vger.kernel.org, kvm@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
+	Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+Subject: Re: [PATCH v8 1/4] iommu/dma: Keep reserved regions below the IOVA
+ rbtree anchor
+Message-ID: <axLKody1BAlHudmx@willie-the-truck>
+References: <20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com>
+ <20261120-add_iommu_ranges-v8-1-d90486973b73@oss.qualcomm.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -51,144 +81,83 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC v2 00/16] media: Fault-Tolerant V4L2
-To: Michael Riesch <michael.riesch@collabora.com>,
- Mattijs Korpershoek <mkorpershoek@kernel.org>,
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Kieran Bingham <kieran.bingham@ideasonboard.com>,
- Sakari Ailus <sakari.ailus@linux.intel.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Andy Walls <awalls@md.metrocast.net>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: Nicolas Dufresne <nicolas.dufres@collabora.com>,
- Hans de Goede <hansg@kernel.org>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>,
- Maxime Ripard <mripard@kernel.org>, linux-media@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org,
- Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
-References: <20261118-v4l2-sensor-detect-v2-0-1bb1a445b556@kernel.org>
- <87ea11b5-54f1-4c61-9707-9ce0d0b2d0fa@kernel.org>
- <3c7168d4-db76-4b51-867a-3ffff99be5e0@collabora.com>
-From: Hans Verkuil <hverkuil+cisco@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <3c7168d4-db76-4b51-867a-3ffff99be5e0@collabora.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261120-add_iommu_ranges-v8-1-d90486973b73@oss.qualcomm.com>
 
-On 04/12/2026 14:12, Michael Riesch wrote:
-> Hi Mattijs and Hans,
-> 
-> Thanks for this interesting work.
-> 
-> If I may chime in here:
-> 
-> On 12/3/26 11:36, Hans Verkuil wrote:
->> [...]
->>> This has been tested on a SK-AM69 board on top of the following series:
->>> * https://lore.kernel.org/all/20260824121451.3348583-1-sakari.ailus@linux.intel.com/
->>> * https://lore.kernel.org/all/20261104-j721e-csi2rx-crash-sd-enable-streams-v1-1-b77ee38c8dcf@kernel.org/
->>
->> Sorry for the late reply, I was ill for a bit, then very busy.
->>
->> So what I really want to see is an RFC post explaining the outlines of how this
->> feature is designed.
->>
->> So not a patch series, that comes next. Just a high-level design document. And not
->> just explaining the design, but also the reasons for making the choices that went
->> into that design. I.e.: 'I decided to choose this method, because...'.
->>
->> The cover letter goes some way into that direction, but it is lacking the reasoning
->> behind the choices. It also seems geared towards failing sensors. But what if a CSI
->> bridge fails? A camera flash chip? A lens driver?
->>
->> A practical real-life example is also with FPGA devices where part of the video pipeline
->> is implemented inside the FPGA. What happens if the FPGA is unloaded, for example to
->> save power when the device goes into standby? Can this uAPI be used to signal that it is
->> gone, and when the FPGA is reloaded later, that it is back?
->>
->> In other words, think big. And it is fine if we decide not to support certain use-cases,
->> either 'at all' or 'not yet'. But what I want to see is that someone thought about it.
->>
->> I have loads of questions: what about critical devices that must be present for the
->> device to work? Who decides what is critical and what failures can be tolerated? If a
->> device does not come up, how long do you wait before deciding it is broken? Can that
->> be implemented in the media core or is that userspace that decides?
-> 
-> With any recent camera/video capture hardware there are several
-> different use cases with different hardware requirements. To make this
-> future proof, we need to accept that only the user space knows which
-> devices are relevant and what (if any) the plan B is when plan A does
-> not have all the hardware it requires.
-> 
-> If we accept the above, we don't have to try to be super smart about
-> which device is relevant in the kernel. All the kernel can do (and
-> should do) is offer the available hardware (where the availability
-> status may be distinguished, e.g., "present in DT + module loaded",
-> "hardware actually present", ...) and notify the user space about any
-> changes. Anything hardware related is still the kernel's job.
-> 
-> With this in mind, the answers to your questions are
->  - The kernel does not distinguish between critical and uncritical
->    devices.
->  - User space.
->  - This likely depends on the hardware and thus is up to the device
->    driver.
->  - User space.
-> 
->> What happens when a device breaks after bring up: who decides when it is broken? And
->> what can be tolerated and what failure is critical?
-> 
->  - The device driver.
->  - This likely depends on the use case and thus is up to the user space.
-> 
->> And of course how to enable this mechanism. You chose a module parameter for the
->> mc module, but that will enable it for all drivers that use the mc. I don't think
->> that's right. It should be specific to the top-level bridge driver. A module parameter
->> for that driver makes sense, and it can pass that on to the media device when it is
->> created.
-> 
-> Looking at the current situation, I would agree that this should be
-> something specific to the media device. Which AFAIK corresponds to the
-> "top-level bridge driver".
-> 
-> However, please let us stop thinking about such a top-level bridge. The
-> assumption that there is always a thing like that in any recent hardware
-> does not hold. What entity would be the top-level bridge driver in e.g.
-> the RK3588 VICAP/ISP hardware? See the shared media controller
-> discussion that we had in Nice earlier this year. Let's expect e.g. the
-> rkcif driver and the rkisp2 driver to share a media device in the
-> future. Which module param would win in this case?
-> 
-> Let us hide this behind a module parameter for MC, or a kernel config
-> option, or both. Default to non-tolerant behavior, naturally. And if
-> someone enables the fault tolerant magic, trust them to handle it
-> properly in user space.
+On Fri, Nov 20, 2026 at 04:05:13PM +0530, Vikash Garodia wrote:
+> The IOVA allocator tracks address ranges by page frame number (PFN).
+> The highest node in its rbtree is a fixed anchor at PFN ~0UL, which is
+> embedded in the DMA cookie. dma-iommu converts reserved regions to PFNs
+> with iova_pfn(), which returns unsigned long. On x86-32 with PAE,
+> addresses are 64-bit but unsigned long is 32-bit, so the upper bits of
+> the PFN are lost.
+> A reserved region that ends at the top of the address space then gets
+> the anchor's PFN. reserve_iova() merges it into the anchor and lowers
+> the anchor's pfn_lo. At teardown, free_iova_mem() no longer recognises
+> the anchor and frees it to iova_cache, which corrupts the slab. PCI host
+> bridge windows above 16TiB and the reservation after the last PCI DMA
+> window hit the same problem.
+> Compute the PFNs in u64. Skip ranges that start above the PFN space and
+> clamp the end one PFN below the anchor. The allocator never hands out
+> those IOVAs, so nothing is lost. On 64-bit, PFNs never reach ~0UL, so
+> nothing changes there.
 
-So will you write the RFC? Or Mattijs? Or someone else? I want to see an RFC for
-this feature, I've been asking for that for years. It's very frustrating that this
-RFC is still not written.
+Do you have a crash log you could include here?
 
-Regards,
+There is some driver code doing similar things, does that need fixing
+too? (see e.g. ipu7_get_fw_code_region()).
 
-	Hans
+> Fixes: fade1ec055dc ("iommu/dma: Avoid PCI host bridge windows")
+> Fixes: 7c1b058c8b5a ("iommu/dma: Handle IOMMU API reserved regions")
+> Fixes: aadad097cd46 ("iommu/dma: Reserve IOVA for PCIe inaccessible DMA address")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/all/sashiko-outbox-195658@kernel.org/
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
+> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> Co-developed-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+> Signed-off-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+> ---
+>  drivers/iommu/dma-iommu.c | 32 ++++++++++++++++++++------------
+>  1 file changed, 20 insertions(+), 12 deletions(-)
+> 
+> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+> index b66e83cfbc5f195a46d286d376068fcc13148611..2ee30df470730fd03b5dc46b46e3eaba2df130d6 100644
+> --- a/drivers/iommu/dma-iommu.c
+> +++ b/drivers/iommu/dma-iommu.c
+> @@ -505,21 +505,34 @@ static int iommu_dma_ranges_sort(void *priv, const struct list_head *a,
+>  	return res_a->res->start > res_b->res->start;
+>  }
+>  
+> +/*
+> + * IOVA PFNs are unsigned long, and ~0UL is the rbtree anchor. On 32-bit
+> + * with a 64-bit dma_addr_t, iova_pfn() would truncate the range. Compute
+> + * the PFNs in u64 instead, skip a range that starts beyond the PFN space
+> + * and clamp its end below the anchor. Such IOVAs cannot be allocated.
+> + */
+> +static void iova_reserve_range(struct iova_domain *iovad, u64 start, u64 end)
+> +{
+> +	u64 lo = start >> iova_shift(iovad);
+> +	u64 hi = end >> iova_shift(iovad);
+> +
+> +	if (lo < ULONG_MAX)
+> +		reserve_iova(iovad, lo, min(hi, ULONG_MAX - 1));
+> +}
 
-> 
->>
->> I wonder if it has to be even more granular, i.e. select it for a specific instance
->> of a bridge driver device. That might be overkill.
->>
->> Regards,
->>
->> 	Hans
->>
->>>
->>> Thanks,
->>> Mattijs
->>> [...]
-> 
-> Best regards,
-> Michael
-> 
-> 
+I appreciate that you're trying to fix an existing issue here, but the
+terminology used in the IOVA code is really confusing to me. iova_pfn()
+shifts a virtual address (the "va" in "iova" to get a pfn, which is
+completely different to how we think about this on the CPU side where
+the pfn is the shifted _physical_ address (e.g. compare with virt_to_pfn()).
+It would be good to remove iova_pfn() altogether, if we can.
 
+Is there a good reason why IOVAs aren't dma_addr_t instead of unsigned
+long? I suppose it doesn't help that iommu_map() takes an unsigned long,
+so poor old dma-iommu.c gets caught in the middle a bit here.
+
+Anyway, I think what you have here is fine, I just think that we could
+probably do more.
+
+Will
