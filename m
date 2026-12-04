@@ -1,84 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385449;
-	b=QQhrXnYl6zytj9456TfpSeAjd17EAzS8Aw6kbkfOXhg9emSGqenJwwd8ZcqzFHbfWQoN
-	 FDgkTjvWqitfFZR9g1befNQAbTIVWq7ZVMwfTM4zqgdkZZ4/StDHzoSDkdvm6zGThDstW
-	 4AALvcI+HHbcMdopqMij6xlvR0kos1WumVRyXBy/4o852w1nonNxfj7MjaLaInqAI1YIV
-	 TtLB7VWpd19CBCM3tNnzP9vN50WHWQFvXSVEmKYxEMkh0SjGtPVtuVcaLWHqhHuk+cM/B
-	 0cKICRWUItccD6fZ5/DcQ7Qj/o7g9nS7hb36wE7etUygGXd6p9YWsungtlcb1TS7Lxg==
+	t=1796386163;
+	b=4w7Bx3eKj2ZjRGRu+SjrSr7oYKhe68322C+0JpGlxtB7RI3+3+DPDitunlORDiuOdviW
+	 VUGtwQ9UkDKpNv6mdtAwNdJ8vg/c1TOv+KAydOYL4wUFjIjGXLqSLWCT8bst8z6Y7Pcjc
+	 SD3n2HxcPJ4hl4Cw6iUxAfY/pUQiX8IouRMpG3iv41RjJARnVv0+GSR5GE0gO8HswMgQT
+	 2AhzWZWa63KuqAjQgRdf1xH4+rtPl9/It9N07UvxGDMqlHJGYibkexSFzDQO90f1UQwi1
+	 yvtokTDkyMbHfy154o/goLeMrp09mgfY3Z5SKbjvnJ80NIqB95ooO9t6Zr/YNtK//ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385449;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
-	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=zbtEp3HSDLJTPyVjKXny8mmOmzrg/IAHpIvoA11lyK8=;
-	b=dMljKK5FxJvymJnjm7i1G0gXV+3Aa+kpslJdHjsL7kDuovyjtx4ignPCj8pxVrrgqaZC
-	 2ZOvpCEngoTmJ/MRuKLs8au4pUVIKwrVdJjxBTTP7lIIdvDIj+546PBqMBUNQ3ZU1ralh
-	 aRHbCR1M33tyRx+inRuU5MSJE4X7XFB5JMYag7XPs27dBTjpoJkvRGdmkKW1rZtuFa3i8
-	 QahqEMCt3BiVRt+geQkZS5UPVeoa2FBiIhafTT5runnK1SLDG4ATU1js5gH+sD64TUT9y
-	 35Dn5DggrLfW6ET1cDw9MPExtG6gqJ7CTbtovBtqUxRGLJ+ON3FxH4k/X/AoRydQjYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386163;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=46BmxBhDoZ2SaUrjqTvSHIMCbl211ew5ZC2KXOZo+UE=;
+	b=tm4b89SjYCEiFNrtCaLPtOc40PdfaXlkWVOwJFavVXbhviifgkBXLQHoWAKSL7Qcqr8Q
+	 WStmm4LQbRPdK8FUdubI4c/tsvQp3+PIhJzcEergsTCwrehVBj63xByTlmhSknmf6GHcH
+	 T5X9DXh+074Z8YPIK+nBnSVBXidFvRiyBPg5nEcxSzvjoWLkJa4ZPgc/toGi2O84FYOVN
+	 qXVA9sTQQDy05XBaSn0852hWHZD4NQXQKpNPm+NliqRd+JT97lwCJ9SHuj6Z0JOjRneD/
+	 LY2udjeJYc0zkp5bn1hfsF7JdQPP1iz8nZLp1qETig9ePlb4mOcumOdNG3k8gpO1wiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Qkpa4PR2;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b="JPLkG/pj";
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D3AC606A32D
-	for <linux-media@vger.kernel.org>; Fri,  4 Dec 2026 11:57:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D3AC606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51F74606A322;
+	Fri,  4 Dec 2026 12:09:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51F74606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Qkpa4PR2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796385450; x=1827921450;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=zbtEp3HSDLJTPyVjKXny8mmOmzrg/IAHpIvoA11lyK8=;
-  b=Qkpa4PR2vGI/85Y28M7IJsqSs3DEWtmaj7OXs6QvRxUof1TzkIwq7bN2
-   ntripXTNFAkIVrgVuaQqGf602xAXJrR/bRIR0VFV1+bMCQyZxLDbKviaN
-   gieI7fefL+uKi7BLyt/wIjZoQrqyeVFVo5xM82kyjFGyi6O0S547k6sNx
-   5GjVD0Rbg1Vs+iaCZTVOiYZO/t9Kcc/ZOgpfvyCC96HyU8YMhcU27wD01
-   OFyNjupnGfqfw+MGR9kCw7t6GNTTGK/Xmzq9GwoUcxiK0qgmYAyGmHdSV
-   3jNs5XaMWLdDM5oIc2Kp/n1UTVR/40YqJUBzNe3nVmHBjvO13XcMTA55g
-   w==;
-X-CSE-ConnectionGUID: qCqOnGhySVu7DN2chbrYnw==
-X-CSE-MsgGUID: DWLEFsDFR62QbsS9LL53Qg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5287758"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5287758"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 03:57:30 -0800
-X-CSE-ConnectionGUID: O/0wakzuT4SlNf4kcKQd3w==
-X-CSE-MsgGUID: xpAShjsiQ/q6T0EpztphCg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14185901"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.244.252])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 03:57:27 -0800
-Received: from kekkonen.localdomain (localhost [IPv6:::1])
-	by kekkonen.fi.intel.com (Postfix) with SMTP id 6EFD4121B3D;
-	Fri, 04 Dec 2026 13:57:25 +0200 (EET)
-Date: Fri, 4 Dec 2026 13:57:25 +0200
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
-To: Anthony McGivern <anthony.mcgivern@arm.com>
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=JPLkG/pj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796386155;
+	bh=SmENm6Cnp4oItvaFaBDEIfRx217G7g4ecGzkTEgvhBw=;
+	h=From:To:Cc:Subject:Date:From;
+	b=JPLkG/pj6f4D35UxbgJLRKCPG4IvQjM8tuCEEtkMnaGqg+0Y6qCgpc3uq1+2lEYAT
+	 SysWlwM3lFiqFWh/N14go7FVegpCk2gzAIk74kA2nH2B+0Mk+E92UNAeWboAxcsPWn
+	 Nrkjr320DfpBjhSUd3b8bA1xUZg3RF3JVr47vXH1vThpoN6P4zHShdWHFZgnVST6Xg
+	 /ajc8Uo0P/l0qKmDbfi7K3iU8UKNuWtjbizSdhdMP0jhYqR8ecyvQWH60J85mbvN3L
+	 0Gi8QVz7L8Bc4FjRoPcD+ntqsqEzvyOOC7v1S1MkI0gvU3t+cgHd6hntn60K9XBpSM
+	 T7Q5ZnBq2Z98A==
+Received: from benjamin-XPS-13-9310 (unknown [100.64.1.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: benjamin.gaignard)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 0185717E0192;
+	Fri, 04 Dec 2026 13:09:14 +0100 (CET)
+From: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+To: nicolas.dufresne@collabora.com,
+	p.zabel@pengutronix.de,
+	mchehab@kernel.org
 Cc: linux-media@vger.kernel.org,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Nayden Kanchev <nayden.kanchev@arm.com>,
-	Konstantin Babin <konstantin.babin@arm.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	laurent.pinchart@ideasonboard.com
-Subject: Re: [PATCH] media: mc: Reject disconnected pads on an active pipeline
-Message-ID: <axKqpUgxgZiGsgwL@kekkonen.localdomain>
-References: <20261124-mali-c720-media-controller-fix-v1-1-961de9306170@arm.com>
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	kernel@collabora.com,
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>
+Subject: [PATCH v2] media: verisilicon: AV1: Discard none supported profiles
+Date: Fri,  4 Dec 2026 13:09:09 +0100
+Message-ID: <20261204120909.118989-1-benjamin.gaignard@collabora.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -88,57 +71,49 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261124-mali-c720-media-controller-fix-v1-1-961de9306170@arm.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Anthony,
+AV1 hardware can only decode YUV420 pixel format. That means
+that only profile 0 is supported.
+Discard all other profiles when receiving AV1 sequence control and
+inform userspace about hardware capabilities.
 
-On Tue, Nov 24, 2026 at 04:37:52PM +0000, Anthony McGivern wrote:
-> From: Anthony McGivern <Anthony.McGivern@arm.com>
-> 
-> When starting an already active media pipeline, graph validation is skipped
-> and its start count is incremented. This allows a disconnected origin pad
-> to return success even though it does not belong to a pipeline.
-> 
-> Reject a disconnected origin pad with -EINVAL before incrementing the
-> start count.
-> 
-> Signed-off-by: Anthony McGivern <Anthony.McGivern@arm.com>
-> ---
->  drivers/media/mc/mc-entity.c | 7 +++++--
->  1 file changed, 5 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/media/mc/mc-entity.c b/drivers/media/mc/mc-entity.c
-> index 7938f785e2e3c76372a585426faa0482d78083ef..4508afacdd68e2a9ab81261561997317ab525662 100644
-> --- a/drivers/media/mc/mc-entity.c
-> +++ b/drivers/media/mc/mc-entity.c
-> @@ -791,10 +791,13 @@ __must_check int __media_pipeline_start(struct media_pad *origin,
->  		return -EINVAL;
->  
->  	/*
-> -	 * If the pipeline has already been started, it is guaranteed to be
-> -	 * valid, so just increase the start count.
-> +	 * If the pipeline has already been started, ensure the pad is a part of the pipeline.
-> +	 * If so, it is guaranteed to be valid, so just increase the start count.
->  	 */
->  	if (pipe->start_count) {
-> +		if (!origin->pipe)
-> +			return -EINVAL;
+Signed-off-by: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+---
+changes in v2:
+- Add control to inform userspace of the hardware capabilities.
 
-Can this happen somewhere? Presumably, the caller will have provided a
-pipeline that has been started and a pad that isn't a part of it. This case
-was intended to allow dynamically adding entities (or pads) to the
-pipeline, but I don't think this has been implemented anywhere (nor it
-probably works in practice).
+ drivers/media/platform/verisilicon/hantro_drv.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-> +
->  		pipe->start_count++;
->  		return 0;
->  	}
-> 
-
+diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
+index 56cb67846526c..bf6eba62ed70e 100644
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@ -305,7 +305,7 @@ static int hantro_try_ctrl(struct v4l2_ctrl *ctrl)
+ 
+ 		if (sequence->bit_depth != 8 && sequence->bit_depth != 10)
+ 			return -EINVAL;
+-		if (sequence->seq_profile != 0)
++		if (sequence->seq_profile != V4L2_MPEG_VIDEO_AV1_PROFILE_MAIN)
+ 			return -EINVAL;
+ 	}
+ 
+@@ -615,6 +615,14 @@ static const struct hantro_ctrl controls[] = {
+ 		.cfg = {
+ 			.id = V4L2_CID_STATELESS_AV1_FILM_GRAIN,
+ 		},
++	}, {
++		.codec = HANTRO_AV1_DECODER,
++		.cfg = {
++			.id = V4L2_CID_MPEG_VIDEO_AV1_PROFILE,
++			.min = V4L2_MPEG_VIDEO_AV1_PROFILE_MAIN,
++			.def = V4L2_MPEG_VIDEO_AV1_PROFILE_MAIN,
++			.max = V4L2_MPEG_VIDEO_AV1_PROFILE_MAIN,
++		},
+ 	},
+ };
+ 
 -- 
-Regards,
+2.53.0
 
-Sakari Ailus
