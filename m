@@ -1,101 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.55
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796391864;
-	b=K70O3qr5cbOucjudaOwxj0+3yEnaaywA2USPGZUtEMbKL8/J98ajVryJR8j5r6EpeZNn
-	 uG9cFTNrdlx0m1w6Q4IQw/zKzPyXU816HmMT7qJhOWPUxuze13rSbQpPDh7qp/boehfmT
-	 A7Z5/Tko1+yh4+VgZSS5CNygLFQDlntI2u9LaEEaOJ9xEwMhuNOuKDueuDbHXLJrzRX9/
-	 hWUuEYiUmdKaM2ksmD4ET6QlAQOSVAFlr8LGo5pIL8Wo6TMpHAzhU04moB39Uum/g67XK
-	 DIA+ikLf/vDdkv5pf9GyQg/PUGYyjV484BrPdn6TxG5NQkngzuzc8uGJlytc1ipEnjg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391864;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
-	 X-Mailer:X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=MEGuCdRUAmbNesXOA90f7wTWqIxn/zAgcj14q7gjH3U=;
-	b=cedSqM71A5Y84I453UHnx6Uhn1OKhfikOvpvfJ1OWlGmv410X75dPmvD6chB6NSWWL0F
-	 2SyXmLZvnYyT+nw4KRHFd6/0+V8uccgNn87cpVWHnmj09j7S2XR+mob7p4B1ONl+47t6f
-	 f8a9wLBq4vjSPl/vHndLLWJJ4pHKoN1/c717gAYP+iNdDKGq0mke5PgBEKgSnA4fIbUL2
-	 RCCIsH7/L856qZoecefEWnEPAl6T6LkicFvV+ZfRWUejr6KpSyVr2p5C1M1f4sPCnIUi+
-	 s2+URxSjfW/Iur4X7LV2rSjUbqwtuoiZIwp481IxtdvubooYdIzgXGyZhe7Kxb9q2Ww==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b="KC/LEgHg";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.55
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010055.outbound.protection.outlook.com [52.101.69.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796392216;
+	b=f559PW/G12pt45upR5XGjOj2UcrGu4Bd6a0+IEFkeoUB35mM/8NMQEmoz6i8P4ALAgHB
+	 D9Vpw64cTWC9/6pBpmD4OnT/e7/ahx5eafWK2MCiU8fQbUgQ2HCONYUQylLCFrTSDi7wO
+	 IUhZXV/vIDC03IfF8uBQTJVhTmoj8JOAeFqyPLMyknh38hg57EewGhyB/peRrrvT7VUkB
+	 UCdIeV/hk6/v5ZSbxWBOZwDYCwpVYHngrgyJN9WNjhd0VNAPxXWSOBtatXSUQRQ1HCpSu
+	 Ot4InP2rKqeP0sFhzc4b6mSCvk5OHmdM6yPSka90KwHnBVJDNFjLK9rwnD7zwPQ48bw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392216;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=5G2bt+wLTOWnhijN2kn22UsjS+Fbag+zPGm7r7q1xa4=;
+	b=5Vhhz+oXpmNjU5FWmFdwmx2lg/HUKZjqzEgOtKB4bZ6rtG3z+VRyfPZPrFyQYxTEuUnA
+	 JM3cUtvMDyerCeeE1/gJdNBns5naMP2DG3T5aM3ox/mrDJ3DE/Xn8sBUn5bNGlHNdAriT
+	 gRCWoLey1qHnK5Z2e531Mc2YKTw3vvzFp4bwrR9gilZgJ6C9tVbsYYj8fH0uwE6wzYm6t
+	 7uXhDFksFeZhuoYZyiPHoex94Hn0QA5RZ6kysN8uwc1CvO32B+PthxhEvQhOK++aF/kXh
+	 3JyCKL7H3c+RxGTfqvmZCdlg5QffN81ucNZPUcnoaGWSExJWUq7OEnZ5CEV4khmGtQQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jSFCXN1H;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6B4D606A686;
-	Fri,  4 Dec 2026 13:44:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6B4D606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39E3F606A680
+	for <linux-media@vger.kernel.org>; Fri,  4 Dec 2026 13:50:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39E3F606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=KC/LEgHg
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HuqRd6bBJWH50VXf04Qqz36VJytA3KqApTte0pCVShlwc+aIZyg0mMinnYL+8al4XAdCj8oVgWR4Jxb1YoOA9ocONgDCDPBNH8R3FyvFSe68gVk9M0Q8jRi5K5UJAsr1QfuwHqwLUmMidjsNiSDzCKOwIGsD/ghX/xdAcnjKk1ug3/CsYiwkNqLGW0oYM2qzG5vu+2Z9HC6JsLK/zTdrQgfa4BZEdCmceAzRO+RemS9K+NPignnHjZLqrMvM6c4BsX7xj3E7ERCfV04tB9lcP/y2TlSwj1GwgTciPWdAkZzia+JA4A1nw6kisbBmEYkYSNg1fgw8W+t0IQVgxvE8/A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MEGuCdRUAmbNesXOA90f7wTWqIxn/zAgcj14q7gjH3U=;
- b=Nfqp2SGtgPTaQXUd851A4965BkOQj33mCQEt8KDpXrSSIBzdGCUs5KOhvM3poea3M/rRv5F1F6e9S3npja/fjpH9KAsKQa4BYyBh50GMv88NhOjCl90r97bRPI7wMiz9VDdo/89A0catqVAKGlWsEC93DUpGaQeuKKwdPLCT8QJBz6+sl5ceKkwKLT82UCgT7d1VJQJD6Fb0/TksJ6Es8FaL7kXYd98EleJvkhxUzXDJCNTchF5xu73GuZSI8DNsitwpHcz4ZRwdeJWTjF1o1OWo8DGcxW3Tbyn01uay3vyCEsMg+CKDTwHIgNXS3YjSjE3tLKOXNCTkhCh9E9gE2Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=lists.infradead.org
- smtp.mailfrom=foss.st.com; dmarc=fail (p=none sp=none pct=100) action=none
- header.from=foss.st.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MEGuCdRUAmbNesXOA90f7wTWqIxn/zAgcj14q7gjH3U=;
- b=KC/LEgHgJlHOcWmikYgbLa/qQtHXEzvXEb5eWNi5AuyfBBY3OH0ResaSz3gNSrQ0dXfH3YaTmI+pksGIOLrC/xWqAM/2EUAUUt2cluzYHCxqdPrBjI4Hqw8/tPJtu4oLSnmU4OZogA4HdXNcvyhp2CdfrkCuk0CSVqMJ6xbnnYpvGUd6Sepl5DTxlafY/iUH0JagMJ633Ne+gBT1lmkPB0/6bPNQc3J4gSM9NfCRNIs3cjgZqhD5XKP++vJxzV50sV1mBhrT2PBoPTGd58k9qMAliNbDC/kWVNcVQVswqPifra1omD1ydhb8/TSxVZ9etbE4BUpO3waYnEqkGxBOLA==
-Received: from DU2PR04CA0088.eurprd04.prod.outlook.com (2603:10a6:10:232::33)
- by GV2PR10MB6233.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:78::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.7; Fri, 4 Dec 2026
- 13:44:18 +0000
-Received: from DB1PEPF000509F2.eurprd02.prod.outlook.com
- (2603:10a6:10:232:cafe::45) by DU2PR04CA0088.outlook.office365.com
- (2603:10a6:10:232::33) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 13:44:18 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- DB1PEPF000509F2.mail.protection.outlook.com (10.167.242.148) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 13:44:18 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
- 2026 14:45:15 +0100
-Received: from localhost (10.130.77.105) by STKDAG1NODE2.st.com
- (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
- 2026 14:43:54 +0100
-From: Alain Volmat <alain.volmat@foss.st.com>
-Date: Fri, 4 Dec 2026 14:43:49 +0100
-Subject: [PATCH v2 07/11] media: stm32: dcmipp: isp: expose active sink
- format & compose
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jSFCXN1H
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cde1479f76fso463802a12.0
+        for <linux-media@vger.kernel.org>; Fri, 04 Dec 2026 05:50:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796392215; x=1796997015; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=5G2bt+wLTOWnhijN2kn22UsjS+Fbag+zPGm7r7q1xa4=;
+        b=jSFCXN1HGFa+2CUE0lwW0zmPcIqhDn4XDmppegUSqy2+F62DwQhkOWKTFqeuMuLdQZ
+         0MACurnZ9of1UryaZbP55Uaq5Y2LBpgXVb/oEwN0xEGBuIZVfNdtoc0og5AxkObGisPJ
+         D+W0PHruRCl0KcpsWINIHkINCWedDZfs+J6cvy3zGBTy3Kq9JLqpMkrhcuQdrDRzEO3p
+         3SGuFu5Fi9qJVT0FQyd9eP3MNUduiJkIO7DQbG05YaM9OV2xYEMhi6n73XHZ94S/fDsY
+         gceAFDrsp9G2+azoNdzujHrncsRdSdPZmia682HopugUkuzGyy9HJMeZOC298oVjj7fm
+         2Wfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796392215; x=1796997015;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=5G2bt+wLTOWnhijN2kn22UsjS+Fbag+zPGm7r7q1xa4=;
+        b=a5Wbu3xj07p0xTAOJ+aT2qFgh3r9cDlDpsxC02tq9ImLh05BTwCYhdaqPcn8PZk4Wi
+         GsmFt2fhFEDzyXh/mpLY2ZHtgGY/NUqD8BVd84obB24I/LKEboZ8Oq5mCTsFB1ql4KH+
+         wvM8esdJOFeEDXpacrlM2JICKEhpKgOX/lbynXEtLQhnereR51faPGsbBeBz3GoY3fLG
+         zdjKRo6eZABddP4VKujNDLYaADmOfKYUHPNScJHhhxNUa0hIypLKEgSlCA3zw4Z4IPoD
+         sPuyg7r8ub3BZsy9tzJQfYiyhX7mCInFTG5dn8gkl1OVuW1bsqain3XvvbajWKetrC63
+         IqAQ==
+X-Forwarded-Encrypted: i=1; AL+hErEEKur/OzmI0qD3zI++mWWolD8sIvzzkYzbTYMxp2en1B9a8Q4sQCoS84GvRT0djaJ+NorQB92/3/o0zA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGsvcZDK1ifN0DCbsQBIW3qAT14+KbcqQ+zJrm1GEDZL+77zcu5
+	0xyIzei85DP/FDVIXrMPJ+AP1MvwYHPNCfZ7lCwNzPRgmy4Pi/It0lqu
+X-Gm-Gg: AZFdTZcC62jypP+dHAMUIZNEIM87KK1IIXWJ8VK+E/WZuC2qVoY55W6MKitjh6HzQ/I
+	bjGXJSWHQXLN4ot8kZYo1yh0pfOi/UrN9RqHNka1ynB5aRKZbsZw3OgMdY/EZCTrjIt0TovBZxz
+	7a8WU6hVJszNI1GYXkza8daqn4SCpmyQ/ylgTXdyasjASpsVUzlnh5Jmy4PYoQiuofL9HgGZifA
+	0FJ/TJ7uRkb53Z4KxqePVIvZq1u2TtHLwBEj1VrLE1JV4aKVOyTl4ODiU8hAJoQEqSfWczxqH85
+	MLy6UHzByTtexhM6gW+UeIIqUcgmDsc9DJ7y8u8vmRon28zBNLSEql7MYwCqXfaCuWa+qmL5Loe
+	XiGKsHc87KsXB6DVZj3m68W5+UlWmrcwBKj9oyoBs0nqYoun6tUImp3IDRctU0Wd6PCkhlH2yps
+	IthAVNKqTu7rJULXZdHaRAhw2u6nv61hMcQBlo9VL9OiYXMshYlzT2FEhK/IE7BuI8O/7scBnKl
+	7hz5pIZnHOrt0KI8EAuPKG1WG7+0xAI46BV2xyY2V72W74Y9KV0T0SHMQ2u6rWG30nsnaEjrL6y
+	KBsrrBhGmJSyqkXn8RjlyGqhi3Q6w0mHXaI=
+X-Received: by 2002:a17:90b:28d0:b0:3ad:aa1a:312e with SMTP id 98e67ed59e1d1-3b5e05493f2mr1854760a91.3.1796392215452;
+        Fri, 04 Dec 2026 05:50:15 -0800 (PST)
+Received: from [127.0.1.1] ([2404:c0:aa07:ccec:f361:9a05:2119:fd16])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de134963easm1588796b3a.48.2026.12.04.05.50.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 05:50:14 -0800 (PST)
+From: Hikmah Gumelar <hikmahgumelar@gmail.com>
+Subject: [PATCH v6 0/3] arm64: dts: qcom: msm8953: enable CAMSS and front
+ camera on Xiaomi Mi A1
+Date: Fri, 04 Dec 2026 20:49:52 +0700
+Message-Id: <20261204-xiaomi-tissot-lkml-v6-v6-0-385bf76f42d5@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -107,84 +94,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261204-stm32mp-dcmipp-isp-stat-ctrls-v2-7-73b25e8961d7@foss.st.com>
-References: <20261204-stm32mp-dcmipp-isp-stat-ctrls-v2-0-73b25e8961d7@foss.st.com>
-In-Reply-To: <20261204-stm32mp-dcmipp-isp-stat-ctrls-v2-0-73b25e8961d7@foss.st.com>
-To: Hugues Fruchet <hugues.fruchet@foss.st.com>, Mauro Carvalho Chehab
-	<mchehab@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, "Alexandre
- Torgue" <alexandre.torgue@foss.st.com>
-CC: <linux-media@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	"Alain Volmat" <alain.volmat@foss.st.com>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DB1PEPF000509F2:EE_|GV2PR10MB6233:EE_
-X-MS-Office365-Filtering-Correlation-Id: 21efdf70-932c-489f-2497-08df520cb1dd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|36860700016|23010399003|1800799024|82310400026|10067099003|56012099006|261021121427099003|261009223027099003|261102123227099003|261026140227099003|261022105027099003|261028144727099003|18002099003|22082099003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	rzCtp7G9WBYLNj1brBtrAtJSlkgqcBYit5lwvEz6LxHHkyQ2XVb73JirT7Hbd0ecRhabpgeMmT5DwkGFmFYvwDHTNrQn534hPqg2crEE2wZpsqe5glvMIt1hehKJ08j0dwLQZGBPYMmC+elRsEfR8suQoQeyZSHiFUN4V1E83SDzQ69zK9Tju/PBStC5rfGbHu/IHXyU8d2SQZNxi9ce3l/o/S/MzxlCx6/HtXNnjUPENzS7FftAlgdg0/svpNJ/2Xf5PDuz38uGgpiLNekdipJGxs6AB3LjweZ6h+XnJpkivu0stU4peO+iqlofEiXP64TEOUU3dRnnFElQDjitQeGdv4ZHMwKChngtAxanv2RZf/w7dqYrLCCdNcSQH3shCF/ti7wzoXP8O9XCkdCpOGKj3SpN2zEgoKMOOKKS5KWtOfBbw7RnU+7FWS81vejWyn/4f26zWJjlED34ZCvLlLfh5NeV1Ql1Y2Tx6QWVeQCVILm34HogNBTaRhI0c08/YyQZQboAdns/Ch1Ik1/BBA0g4HqDihxghZGOcL79t6irWJxNMJ468nSm1pW+HauwmHAsTh3x0IJsrvXDaazv/4WefIydGKCQLB+sTbANiv99KX7lGKk+9vNemLQSn5mjVvpetwYriuo54AYFRt1/G0jVOgpfCqmVJfIC7lifAMx6wcFly76aCiQ69xirVph0EvYo9n3z94K3O+AzN+abnA==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(10067099003)(56012099006)(261021121427099003)(261009223027099003)(261102123227099003)(261026140227099003)(261022105027099003)(261028144727099003)(18002099003)(22082099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	Y6Sgwx0oQH8G4qxvqxNAuBpceHgPd1Fwig7My6d4C/dAqFcJchDxnEux90a91akzUzfzWSyNMNdc1Qvl0kHgIxjQspwxdyjnx6Eo56CU2JLBU1E2kdtpcIE5EVcRsxwaE+effiS9Zhbh5tpGFSGPeWVu59uHMOcvrBy5vuSMuV9Po6T8CKTFpTCLETmWqNlE6Y3oyivc8mAH+qp1KjwvqJdGqvBA2besFARugg5YZACSoeN3M+dntAqPqTWjB4+nEZb16tKlH7FYmZ5Q0+1V5v3Bkavwgj6aETaLdHXQsszJD0LN1IU4g7bltbzq1i3iYvXTKrnNR9PRB0GeTTVtjvlEkLAjZaFjJOGb+tmJiOctHDvmtwU9NwK91nP2Fm1YncC0T6iNLVM+CI33eUPjJJDu8ihAnm5owjSbhSaAlz4HU0V2I31lXh2YdG7/QUcI
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:44:18.5904
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 21efdf70-932c-489f-2497-08df520cb1dd
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DB1PEPF000509F2.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR10MB6233
+X-B4-Tracking: v=1; b=H4sIAADFEmsC/x3MSwqAMAwA0atI1gZq0Uq9irjQGjX4qTQiBfHuF
+ pdvMfOAUGASaLIHAt0s7I8Ek2fglv6YCXlMBq20KbQqMXLvd8aLRfyF27pveBu0erAV2bp2pYP
+ UnoEmjv+37d73A76NfrlnAAAA
+X-Change-ID: 20261204-xiaomi-tissot-lkml-v6-92b95e977c4c
+To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ =?utf-8?q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>, 
+ Tuan Kiet Huynh <huynhtuankiet33@gmail.com>, linux-arm-msm@vger.kernel.org, 
+ linux-clk@vger.kernel.org, linux-media@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ Hikmah Gumelar <hikmahgumelar@gmail.com>
+X-Mailer: b4 0.14.2
 
-Expose the ISP subdev active sink format and compose size via the dcmipp
-main structure in order to be used by ISP statistics video device.
+This series enables the Camera Subsystem (CAMSS) on the Qualcomm MSM8953
+SoC and wires up the Samsung S5K5E8 front-facing camera sensor on the
+Xiaomi Mi A1 (tissot).
 
-Signed-off-by: Alain Volmat <alain.volmat@foss.st.com>
+Patch 1 fixes the 100 MHz clock source configuration for
+csi_phytimer_clk_src in gcc-msm8953 so that gcc_camss_csi0phytimer_clk
+can be properly enabled.
+
+Patch 2 adds the CAMSS node and MCLK0/1/2 pinctrl states to the base
+MSM8953 SoC Devicetree.
+
+Patch 3 enables CAMSS, CCI, CSIPHY2, and the Samsung S5K5E8 front sensor
+on the Xiaomi Mi A1 board Devicetree.
+
+Depends-on: https://lore.kernel.org/all/20261201110235.3327189-1-huynhtuankiet33@gmail.com/
+
+Changes in v6:
+- Drop the S5K5E8 sensor binding/driver patches in favor of Tuan Kiet
+  Huynh's Samsung S5K5E8 series, and split out the OV12A10 rear camera
+  into a separate follow-up series as suggested by Bryan O'Donoghue.
+- Refined commit messages for gcc-msm8953 and msm8953-xiaomi-tissot
+  based on feedback from Bryan O'Donoghue and Konrad Dybcio.
+- Wrapped commit message lines to adhere to the 72-character limit.
+- Link to v5: https://lore.kernel.org/r/20261127134507.125513-1-hikmahgumelar@gmail.com/
+
+Changes in v5:
+- msm8953-xiaomi-tissot.dts: Move vdd_l23-supply inside the regulators
+  child node under &rpm_requests.
+- Link to v4: https://lore.kernel.org/r/20261125123146.379057-1-hikmahgumelar@gmail.com/
+
+Changes in v4:
+- Wrap commit descriptions at 72 characters (Konrad Dybcio).
+- Keep CAMSS CSIPHY0/CSIPHY2 data-lanes 0-based (<0 1 2 3> and <0 1>) to
+  match legacy_phy lane_base = 0 in camss_parse_endpoint_node().
+- Add vdd_l23-supply = <&pm8953_s3> under &rpm_requests and specify
+  assigned-clocks / assigned-clock-rates (<24000000>).
+- Link to v3: https://lore.kernel.org/r/20261123152722.168879-1-hikmahgumelar@gmail.com/
+
+Changes in v3:
+- Add Fixes trailer to clk: qcom: gcc-msm8953 commit.
+- Drop undocumented interconnects from camss@1b00020 and sort nodes/pins.
+- Link to v2: https://lore.kernel.org/r/20261123123546.152162-1-hikmahgumelar@gmail.com/
+
+Changes in v2:
+- Rebased onto linux-media/media-committers.git next branch.
+- Added MSM8953 SoC CAMSS node and MCLK pinctrl states to msm8953.dtsi.
+- Link to v1: https://lore.kernel.org/r/20261123110805.119610-1-hikmahgumelar@gmail.com/
+
+Signed-off-by: Hikmah Gumelar <hikmahgumelar@gmail.com>
 ---
- drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-common.h | 3 +++
- drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c    | 4 ++++
- 2 files changed, 7 insertions(+)
+Hikmah Gumelar (3):
+      clk: qcom: gcc-msm8953: fix csi_phytimer_clk_src 100MHz parent
+      arm64: dts: qcom: msm8953: add CAMSS node and MCLK pinctrl states
+      arm64: dts: qcom: msm8953-xiaomi-tissot: enable front camera
 
-diff --git a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-common.h b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-common.h
-index b40ed25dcf73..21ee903ae3a8 100644
---- a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-common.h
-+++ b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-common.h
-@@ -267,6 +267,9 @@ struct dcmipp_isp_device {
- 
- 	void __iomem *regs;
- 
-+	u32 sink_code;
-+	struct v4l2_rect sink_compose;
-+
- 	u32 frame_sequence;
- 
- 	u32 vsync_mask;
-diff --git a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c
-index dfa3e27a02ee..4678b6fefafc 100644
---- a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c
-+++ b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c
-@@ -380,6 +380,10 @@ static int dcmipp_isp_enable_streams(struct v4l2_subdev *sd,
- 	/* Configure Demosaicing */
- 	dcmipp_isp_config_demosaicing(isp, state);
- 
-+	/* Make the active frame information available to other entities */
-+	isp->sink_code = v4l2_subdev_state_get_format(state, DCMIPP_ISP_PAD_SINK_VIDEO)->code;
-+	isp->sink_compose = *v4l2_subdev_state_get_compose(state, DCMIPP_ISP_PAD_SINK_VIDEO);
-+
- 	/* First VSYNC will increment the counter, making first frame 0 */
- 	isp->frame_sequence = U32_MAX;
- 
+ arch/arm64/boot/dts/qcom/msm8953-xiaomi-tissot.dts |  59 +++++++++
+ arch/arm64/boot/dts/qcom/msm8953.dtsi              | 145 +++++++++++++++++++++
+ drivers/clk/qcom/gcc-msm8953.c                     |   2 +-
+ 3 files changed, 205 insertions(+), 1 deletion(-)
+---
+base-commit: b7ac871daee981f1963f632586ff9b9d898ce5dd
+change-id: 20261204-xiaomi-tissot-lkml-v6-92b95e977c4c
 
+Best regards,
 -- 
-2.34.1
+Hikmah Gumelar <hikmahgumelar@gmail.com>
 
