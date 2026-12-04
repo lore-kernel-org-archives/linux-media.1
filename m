@@ -1,86 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796424169;
-	b=H6t8gjNQ4GPOyWuFtSgpa4lfCfuq2b3NSulw6BuRtlWpIS9lzQq9wvdwN3JlIyFb1jGp
-	 y1aof7F+lXvJBvdpe2ET9Tsx56LO8TZ3E4M7QDc/8f7adIM1eIEk0SlClpbktv4WoxurD
-	 QmDnBqIDpp8+vThWOl8VcsiA4rcb1YiquSCanVbSlnfRPxH5DEGZiHmiJGhMifWaomlLT
-	 FN45KIMGXnzq0RnC6igSZGqodifB4Cshx2VeHfvQ2/cX0d3fWbcSQ9D0uvIv+kMW72P2v
-	 kWvNeS0d2ucRRxloIWLhDZCT1cwSh+F3AU7S4CUH+SmHR1nHqU8F1Q8kmow/3sY4dcg==
+	t=1796424339;
+	b=4ze+vXlNKKW4dvO/orcCWb69eStn3tSCAYgT5iV6QoU8Z9mYcDaTku77aNh8E6H/+Uq4
+	 m3BlXF26WXX1zHOrMjV+Xh+l5IkJugiWN0hgR8oeaK04eexwjTZTRvYT23BhpnNhJLdsd
+	 bFiTTdlg8vpknreeHfE5xl+NYbIJvbzj/A+LeSLJzMHSpW0R+ksu7YTlnrz+Y6ioYqhDI
+	 SwX4bvbFqBsX794nvk6XOsknm8tzQ+QE09g7bp+v0vatoYd8/Dn3yJT5h5girs2mt732W
+	 8tbHrcDoGWV6btE5aHfJNI5QdRfj5FPvSAjwV7gtO/sz19+rxiQ7DJ0jLzCGVAV/Xiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796424169;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=48GkOHqexmMHYRBFQDSPm111I1QJcIH96x2+dGq/G0c=;
-	b=JWcJHNLxRp4mKuNUKTjPwkFAny7JjzmBn+1syAvmtn9EKztUTbYS7Cp9VoVEAfA6IBEP
-	 Q4wI6YfNjxfc0UX9epVbQOf+a2+OvTvVNSl8OsFJ5bEPIX/R9yl/GQu5M/NQtPVWCYodE
-	 td1IIb/MHj9hGkrl3ehe5Ut4MgqnoH2YZiPXrlqXJSEYz0fazdsWqU5/MOwQse2zTz5ke
-	 bLjYtF2+oWv9Fwb99UqHzis8usPBPl8qLbBLoF1/y3TS6ObJu7cdO3JbwOQbBxKsl/NUF
-	 H6KjdhCMT/3Op1fekEJifsMXOE3IkObL+6C2FJ6QFqSgUp3bOJjZnig2DausbyTZQcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796424339;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9Pe0GffSsSptuf4xFOpihJU9r0tqHjlji5Q+4YN53GM=;
+	b=VS+HPyFa7OCbFeYOAVBxFUByxEkxVXKCLHGi5A/bxJuzc1/tdeprovYDqxmEvTTYrEbL
+	 C+f2sXqFl3VIcxFvrDVnXbCr37gqfzscsh9hKWk88G4AAlrOvbVoBqzcfZ8cChp66gexY
+	 /XHooC5+Uy2bdFFLot35CQEinKp2aC8AT6Gp7aC2On4t5R9wBlAwRDY2i9yzmxctI84ZK
+	 vpmWuQfHIz74MkTqRI2Gp+4uNzc94m9fjOGWC4dZuxHCLj5btJKgxzUeCtyNAKwdtqd+T
+	 jGGcYlYBxfyk82JZur6lETnEq9S5v5d9PAdm52mmKtq36jR5GAcXmnIs+6eN6OgLN7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=u+Oag4YA;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=foobox.net;
+	spf=pass smtp.mailfrom=foobox.net;
+	dkim=pass header.d=foobox.net header.i=@foobox.net header.a=rsa-sha256 header.s=fm1 header.b=RtK+vg2m;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ehrBD44i;
+	arc=none smtp.remote-ip=202.12.124.149
+Received: from fout-b6-smtp.messagingengine.com (fout-b6-smtp.messagingengine.com [202.12.124.149])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EC8F606A32C
-	for <linux-media@vger.kernel.org>; Fri,  4 Dec 2026 22:42:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EC8F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B071C606A322
+	for <linux-media@vger.kernel.org>; Fri,  4 Dec 2026 22:45:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B071C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foobox.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foobox.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=u+Oag4YA
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-49d05d51553so10273735e9.2
-        for <linux-media@vger.kernel.org>; Fri, 04 Dec 2026 14:42:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796424167; x=1797028967; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=48GkOHqexmMHYRBFQDSPm111I1QJcIH96x2+dGq/G0c=;
-        b=u+Oag4YAkcr18XF0BaFWeYTpY/3IWAq4DmjRvjuREEvCAoqiu3adyYmK0pDvgc80EX
-         WMsYOWdC6Bk5F7fZ3FSaCt0VIOQUg5CkSLg82Rnnn1j2WlWnV67vaGlUHhh0uUEpYKwd
-         lq0IcZ8eXtkQmz6mxHIrOP8J2lzXupv1NtfqoCMNdKdS9HvFtohJsCg33c7/Z7GP9/8l
-         UPE7ZEXMcUK3zstKh0SD7BJN1r2kV+FRhmdOaCvOxwONqpioaSVXZEuo95n8htKPC9Ox
-         rj1hZDS58Z3q+QRGrEiBIssRDB75k+4kxgGJD8HA+cwUzRyGulzbUoWPsPtc9osnVK2X
-         nfSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796424167; x=1797028967;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=48GkOHqexmMHYRBFQDSPm111I1QJcIH96x2+dGq/G0c=;
-        b=mmTaruqtTWHujY/YQ1ui/VU9IbTOSRPGxEjBkyn7+ojnOVFOmG+43+r+7unG8SA0lp
-         h9hwII0lHsooJUb357mc9ygBXBYMHIa26GYyTGGu4ks1pcxUe+y+4rGWSODpKpxdNJSb
-         ACELDK/6ji4wEc3szhteQ3sM2E8BiuBKnMtlkF2EcNn3onPHGYbnymCWN5YTIqC5INX7
-         +6oC4CkhdI0qaExh/c7sDGZBSHwBSnwIInsT7+ZgkVRJpzQkjKoEzYpBMCMymL4tRhYB
-         SmgBqc/370KHi1+KPq60KPyX97jKvbjTtvjI1w3HiWsWFgASFaocvIc3vSDzGF30K5Uf
-         ibTg==
-X-Forwarded-Encrypted: i=1; AL+hErEekpg8WtnMOSEp2L0qiDFroy8JTISGrXfYxSvtVlKee6mmuelWDd2B1apaiENnydCHDigUcleDgMlK9g==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/BycCLeB1S2tUqRwxgrdoMQwGhPZVRCq+nDM1XiQTAXAep6xae
-	Cbwl4PcyumBqUE3owTdwXjXk2hHmjyIqVBc4pXb9csH/IWrGaE+tf1fi0Fj3O8rBGW8=
-X-Gm-Gg: AZFdTZcH11XzURJRSriVOHFaNDKmSBXgbX+LVPnaZ5f5qDokpG7mnBUkdAf/B/AYMln
-	HScTZdDHRGCdKg8F7YHXLVfPiNvi5UW/oe9NK9n6zgTzH9oM0PjNsnaJ0a3iq6p6FPu7M/peUk+
-	G6h7JjjaiH1oa2EAvRRRwedrpmjSTtcD8P11X4OJ5RG4jjz0j4Ry6OLE8eaeyXwVBekb9s8u4E+
-	3vmO7ccsg95JakEZkghYiitDHGQaxxRvBsjYvlTnExFbb2RewWbHaKqJbntS+TgmiyhLgA3r0ko
-	4bqFS5ZSLDdTuZQ9kfI42rWqZIkSLomC5GqOqyv92pgwmPhtnEOnOq3+g+AU7q2qpFDtJb9NQYF
-	DlKy3ZkjftQVMjJvyikzwBHVe8ZHmUOkEqQZBrltawxtUYjAYkGCGJkoYo3Ry9qYLa8A6GNOlAN
-	zLRsH8LXFL83CzM+gE0D0RXsyKJIQGa6//TuEmq/Uh/ZPThrR0oQ9/Qz9NogHNwNf5J4e5mJNLR
-	L5Ud0a07JiwMyI/D10dJ9lFDcmhPcnHF9EdFr5y5AGzNWK4+f+C0qN4jsIPEt4FVC4qW5w5A7I4
-	eCML9XbJqgOuj6aZV15fK6JcLVIX2FT7k0vCZU61
-X-Received: by 2002:a05:600c:a0c:b0:4a5:1cf1:b7bd with SMTP id 5b1f17b1804b1-4bbeb8c97camr67023875e9.16.1796424167408;
-        Fri, 04 Dec 2026 14:42:47 -0800 (PST)
-Received: from [192.168.0.167] ([51.37.247.239])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe21895edsm180852025e9.15.2026.12.04.14.42.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 14:42:46 -0800 (PST)
-Message-ID: <ab5b9790-26f7-4cb5-a278-5f54657e36b9@linaro.org>
-Date: Fri, 4 Dec 2026 22:42:44 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=foobox.net header.i=@foobox.net header.a=rsa-sha256 header.s=fm1 header.b=RtK+vg2m;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ehrBD44i
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.stl.internal (Postfix) with ESMTP id A0D6C1D000F1
+	for <linux-media@vger.kernel.org>; Fri,  4 Dec 2026 17:45:36 -0500 (EST)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-05.internal (MEProxy); Fri, 04 Dec 2026 17:45:36 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foobox.net; h=cc
+	:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm1; t=1796424336; x=1796510736; bh=9Pe0GffSsSptuf4xFOpih
+	JU9r0tqHjlji5Q+4YN53GM=; b=RtK+vg2mqMepRS1rhx/0ee4CIqhybw4dUdRTk
+	FusfK/Coyz7iqtkuwzGMhk1d8/PCe1ZyI0puuRoAsNNoxRq5x8Y2ZPX3sFTepbQE
+	lNYZl8rGHs6GQSHG2qcda9DzvpnBVS/ZG9Y9ufzVGVWUZZkZsbMbAwFhdbBUHJ7A
+	mIl4t9jA+Q71dEpWMt/HmRtyEH+E/x4EQwcaiHM+iPY+oFdw7ALdq9oIqlHtjkbU
+	I3J2UW/M/oHnksJNmCUY4rKp5T6AAyV0l3N+4h3jqTXcu8Eps1Af12gsW21yb8cV
+	v8zY38WQxFZJ/t0opl2Q0rnb2d9FLExdVUTveUT5d/01X1Baw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796424336; x=1796510736; bh=9Pe0GffSsSptuf4xFOpihJU9r0tqHjlji5Q
+	+4YN53GM=; b=ehrBD44iG9iYYR/fC1exbLjmOvS6rQYAG2fiOb9m53kk7Q9ECjq
+	o1tdQun7XK/k9Nk+bR1gBqkKNOTO9mdCFn5i+0J6Q5gIcFHM0knGelIaqOjawuzI
+	fuTgJMlfEMCmRyBZzhMcw8liAcDn7RM2RwIYH1dbmqRS7Xq7Dt7O/3o2tUV7h5wN
+	SmQkizMiAFK2ltYowB2EPzBNPn812A5Po7jGSWgqH+BHDXko9z7CD9Ikr9P74bK+
+	1961l+A5HhYo8xdJ66t+NW5WPAyorNygvPjCVO2a2d9gRVw7SBaqdYnSrd4wgayI
+	vRyfG920PGXaULRRqSaqdxMv37tqIEonIRA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=foobox.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796424336; d=foobox.net;
+	mf=PGlob3IubWF0dXNoY2hha0Bmb29ib3gubmV0Pg==;
+	rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:G1N6QfiDJnpsyQnUtyfvAB2NqCJ916a4Kkb5Hpxsy6dl5nA
+	mAL4e1bA676u+r5UuAJn6TQvRXXPc8Tcsj4jXKwAzy0wzbAVuLoAN3LF77F37ZZ7
+	X1NqDMsXnXARUEykCmPjuo1c8B+KMw/w4XraiWbO/tDBJBZEd7pW1qDY6Va9Pr4s
+	oOwa+zv9uQKD8qQJXp/4DOkBInV0ntu6T/rlRi+eqeyY3nt8mXksYeIKnsiB3a9B
+	WMH1FonqUV5/K3QVgLqiAo3+BQ/hJ3VeMBgMewbABF1uci3wF9cn5wU+u5NbZ2pZ
+	Ae+nMxU7UDSM84ORwrGI4HwlLtfUm7nhJOJa+VQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:ap3QdOk4RCAcVf4W7MixzwUxWEb9HwpALy/fDOEuSJA=:biZdJfzO1dqFv5l1ckuuR6CDO3GWMHPyo1kkARnXlrM=;
+X-ME-Sender: <xms:j0ITa1-luSz65r_ctWT_s-81Bh_2C8dY4Q_Vc3SS04aiDWhuKFQDAQ>
+    <xme:j0ITa_s6NYTdL0UPOazkh6VPOKpELJm2EMA_N195-5qpcNsoUXVW6E6R_WDF8epR6
+    x86ClNnYhOnuVFscyrxGFlXR4w3j87snR6bF-WYVoUVl0tu4mON46KZqg>
+X-ME-Received: <xmr:j0ITa90HzLrND20s7x5yJJgbWOTcCyT76ApznLlVa-hVbxSdbbIqdCQVAg-Lzkq0X-7V9LewdYabU1y7baPP-uBM3eIW4pkmqivWFh6jKjKHnA>
+X-ME-Proxy-Cause: dmFkZTG3gHBwF/1HfeOb1sRvKAVvpshOwF7i7lq16WuUwp8A9lhm6GDA23tWjs49pwrBuL
+    hIwuoTx0YMBemF0KMo/NIcDumnlXOl2ZEFcOkIBvDSMp9dDNnKA5vwjcyu6nyAWFrYP2eY
+    bG5OGyrI0a99rhq2mVXUWBJe2W57/ZzrF4ua1alJ+RYBK42V+z8LWY83u/+LpjbBi5JDH7
+    pxqHaF7DArjGmLpEGMb+IixjS/SJ0zliNVyG0TmHbF/nw+Qj8Z+/T+yOBE6r17HGQXaWKa
+    giqiCZASVTnoTkrmjqOI9EjG5Irtlz/Na+Ghiz9zN5byiRqMu4s2CmkGMm8/U8QyGLzgkH
+    lPXb1ZqGdY9lBikEQXu1HsJ0rfk2wHZMNhemDumVQ0xpO1lY+t6oPCg4B4xq1r9A24HR6P
+    /EqkyXy6dcrKyfuJXSZtBtlRqAIldWuTfsAqC3J0btuViBltEQGvDRrBVMS0V/WlSYT0Uz
+    fuDrs/ED32pn9lV9uPSmcMtRejQ+n6ey4L721MHDT0hmtYGt2061ubEcEi6QXM5/it3DPx
+    kVbOV3iEIb39Ju3ZogY3+uR/U2CWhS1PFQLL65XKZcpw3cvKe9GhEutuU6CdHCq0+UpLoi
+    10AuJIxmrelMhopTcFFxUmsJ18gICkdxEXSUjWI4Fh6YtSX5AI6iG5SMV6fA
+X-ME-Proxy: <xmx:j0ITa8T3HYDpE_X1aSngJ5hnLlyUivh_TQXFGM_yktFpmaVA48jjRg>
+    <xmx:j0ITa5dYh2MXGaFiH6ZmJYTRva4lZ1W6XIUVViXZeXR6tMxPpbs2xw>
+    <xmx:j0ITa1fo5Pnh4jfAkXQSyPsC298zn1xPkZpwnHlpsruWpk5eb49dkw>
+    <xmx:j0ITa71at6i_OYbkBW1Y85E97eOT2n5WwoFvTLcIVJ0m__q2Za5Z6g>
+    <xmx:kEITa2N0V--9Eut2rSMecp0GcQuT6PbvWxSFLakY7IX-FJtcrKImBCVB>
+Feedback-ID: i7f494978:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 4 Dec 2026 17:45:33 -0500 (EST)
+From: Ihor Matushchak <ihor.matushchak@foobox.net>
+To: laurent.pinchart@ideasonboard.com,
+	mchehab@kernel.org,
+	linux-media@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Cc: Frank.Li@nxp.com,
+	s.hauer@pengutronix.de,
+	kernel@pengutronix.de,
+	festevam@gmail.com,
+	Ihor Matushchak <ihor.matushchak@foobox.net>
+Subject: [PATCH] media: nxp: imx8-isi: avoid duplicate media device on rebind
+Date: Fri,  4 Dec 2026 23:45:02 +0100
+Message-ID: <20261204224502.16170-1-ihor.matushchak@foobox.net>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -90,54 +128,31 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 1/3] clk: qcom: gcc-msm8953: fix csi_phytimer_clk_src
- 100MHz parent
-To: Hikmah Gumelar <hikmahgumelar@gmail.com>,
- Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: =?UTF-8?B?QmFybmFiw6FzIEN6w6ltw6Fu?= <barnabas.czeman@mainlining.org>,
- Tuan Kiet Huynh <huynhtuankiet33@gmail.com>, linux-arm-msm@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-media@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-References: <20261204-xiaomi-tissot-lkml-v6-v6-0-385bf76f42d5@gmail.com>
- <20261204-xiaomi-tissot-lkml-v6-v6-1-385bf76f42d5@gmail.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <20261204-xiaomi-tissot-lkml-v6-v6-1-385bf76f42d5@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 04/12/2026 13:49, Hikmah Gumelar wrote:
-> The 100 MHz entry in ftbl_csi_phytimer_clk_src selects P_GPLL0_DIV2
-> with a divider of 4, leaving gcc_camss_csi0phytimer_clk stuck off on
-> MSM8953 platforms.
-> 
-> Switch the 100 MHz parent to P_GPLL0 with a divider of 8 (800 MHz / 8 =
-> 100 MHz), matching the downstream MSM8953 GCC clock table and verified
-> on MSM8953 hardware with CAMSS CSIPHY enabled.
-> 
-> Fixes: 9bb6cfc3c77e ("clk: qcom: Add Global Clock Controller driver for MSM8953")
-> Signed-off-by: Hikmah Gumelar <hikmahgumelar@gmail.com>
-> ---
->   drivers/clk/qcom/gcc-msm8953.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/clk/qcom/gcc-msm8953.c b/drivers/clk/qcom/gcc-msm8953.c
-> index 8fe1d3e421440c42e50fdee1ccfc8cc91794707e..8aec5600e8375752a7882f15fb978bad5309da28 100644
-> --- a/drivers/clk/qcom/gcc-msm8953.c
-> +++ b/drivers/clk/qcom/gcc-msm8953.c
-> @@ -964,7 +964,7 @@ static struct clk_rcg2 csi2p_clk_src = {
->   };
->   
->   static const struct freq_tbl ftbl_csi_phytimer_clk_src[] = {
-> -	F(100000000, P_GPLL0_DIV2, 4, 0, 0),
-> +	F(100000000, P_GPLL0, 8, 0, 0),
->   	F(200000000, P_GPLL0, 4, 0, 0),
->   	F(266670000, P_GPLL0, 3, 0, 0),
->   	{ }
-> 
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+The async notifier completes every time when a remote subdev is unbound and
+bound back. Skip media device registration if it's already registered to
+avoid creating an additional /dev/media* node on each rebind.
+
+Signed-off-by: Ihor Matushchak <ihor.matushchak@foobox.net>
+---
+ drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c
+index 2005584a1215..7c22413b1be7 100644
+--- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c
++++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c
+@@ -90,6 +90,9 @@ static int mxc_isi_async_notifier_complete(struct v4l2_async_notifier *notifier)
+ 		return ret;
+ 	}
+ 
++	if (media_devnode_is_registered(isi->media_dev.devnode))
++		return 0;
++
+ 	return media_device_register(&isi->media_dev);
+ }
+ 
+-- 
+2.53.0
+
