@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796376937;
-	b=pmQSc7U1Sz8E8cNUgnuJ6imhBaRqJ4WFfh77rm7IRIFwke0utmWiVvJtJpkf1NoVq72d
-	 qBltTsMYCjV5r8t0rXf16wOFC4iI8wexETzYYNNzWWUZCGmhv8p2LTUE2ubXFeFE0QpoK
-	 7BBVq09W3Dct8w/LV98WUPcEYVDNJMHvTEqliT7NwAwsFWZXftlpSj2/LgbJKZYLNdWHl
-	 q/Vc1C1DY4PhRpfDAUlYbhjwRLLmbG3zJDvRNCHYq0I0k6ML4Cm5wS73NpSG4Om3en1Hp
-	 +LmEEL6iuvC8lHHu+Dy+3FzIQlvXP8NvFim4/epTkey1FE93tntRe4ZziM2e4HKKaNA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376937;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796377579;
+	b=pdEvZ8V828MEkVHFrv8SjQsVPxCfBGmOPX0K6Inm//ZpieJq+O5wo05itLXuSTshyVWI
+	 br/8FsHqw7kTX3m07H60DGIbPTtPIfu24Pbf1IW9QRPDKwce5tV4HJ1Q08V0r4OINXbaL
+	 ig4OCVRJgtjtJGuO3x+9o0XvS6qpc+jAltD369ireYovckbIWyzv7sxX9/E4vZNnuV58z
+	 QpTQHbwDWiWTQyrCdNlblHD88n0j1UjJck1mN72hzqmyQFNI/+BU1Zivh+mtbozhH3boQ
+	 V6a1Xv4wxrXSb5a6ZopbPjMpSkw8BJl1LI1hv9PdOWKHKfPSj00mtiwJcukNTvJHnkQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796377579;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=x+Ezpr/euyEGJ6XkqOOkxfQhAjF8vYDN7KMw2tgUCqs=;
-	b=xIUvuocsNzQkyOMU9UrM8q9jy/gqAEPIdfcKMjRgFYLCiz2Ec5/d/SccZPGMDF7jIvDV
-	 BLiL8Ztfxd2r9OGmDWKjGYuplT0vbzAXdhE+kSWhQawdcQtHQHmOWae0KRVMz/xkohAhR
-	 chNqphrRhilUtAbicOEBps4tyW1YVbi3DNjUeyYuXln57bNMCZIbcpsXwU4ewQ+5PEdyj
-	 d1rAkht4wjy4S2IGNmgWYbtc5scFavhbXUobnZYz/vxjgiMNW3yG9HIbKZeESTA7Vre0c
-	 1QvboBWOIYj07VD7F/+OFrDwcVjEbmzTAolcCTphiqC4JAZ+f4NYdwpl7MTijxRhOsw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=OeoG4Wl8MsyLYnYDyhaWj6Np9sSgheHgz7N5vNylHjc=;
+	b=uB5IVGc8qcy+p7lZ0xey7dxM1cYGR/xhBnVbPcLZ4W+/SUJPJKy87mEB58jcqT9yDL03
+	 UKuyXG2aRbhnnYIuwfc73zgXOPdFs2ieFkbJrkijKPH2qn5pEdhFkUfB5JaiWAjHSE3MI
+	 pJrQiDexNqyfxHH4PS/swXEpyeSal/vtfJKwN5kUM+NVssHbu2vZLgDYvJsYEwyA9Hw+t
+	 xVPMsPqIbNPey9rOU6/a9ScFgIXGCRXgMa72XZwOEvWtLuPUKiW7HzXeAkBUc4HYyArG/
+	 ovBtvdOcIugJUVdmlJlEm2RBogQ5bMvrMOVu0o2v3ASAdY1bwyKK/N9UKSI0AcPh7Bw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FCz2cmPm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YePzKLjz;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B08D3606A32C
-	for <linux-media@vger.kernel.org>; Fri,  4 Dec 2026 09:35:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B08D3606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40C46606A32F
+	for <linux-media@vger.kernel.org>; Fri,  4 Dec 2026 09:46:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40C46606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FCz2cmPm
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-55c48582654so5350391cf.0
-        for <linux-media@vger.kernel.org>; Fri, 04 Dec 2026 01:35:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796376935; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KOZ5XuSXxnfCcKUox4a9v7j27/oyUCSkLI23zHT9Pb5Le/gKLDGUmbD7F9rOApe+nY
-         oe6ojFcTRP4P495/q5rrmlHkKzGbOApelzoSTtfaHLnslvR+MCM1609njTTzOIrvgUIQ
-         /Cg3wsP7+elpMVXxIwwVedraje40MC1CtN1O9ULbvZyYYpjxFKuXlHUVDdsIOc+n81MS
-         a30snMP8bYujFIkA87xnlsHJm+2n3tz3h/s9Mtv86TZg8Cr+3dJOSSsOBu36JQAj+Duo
-         m2/D43iWpFGf0L52nUEJdJEIIZD8bnrJmrCxDcu3ryHjKUKQl3NzczP21qGv7O3ruIUN
-         omdg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=x+Ezpr/euyEGJ6XkqOOkxfQhAjF8vYDN7KMw2tgUCqs=;
-        fh=WNnpakOhH4VMFPJwd/Hql7lPK28ookjacYLBsT0kZkw=;
-        b=nlejsw1Ow5wt9Ole+l1MrO1uQis+sgPf1e7GiDk7oo5XNW/yNADETauo+QCltKj6Ne
-         vd86AKdZ3KvaR2dGGQ0VxQYBNlNa1O2wEa2yYmAnv9ibW1cP/ocaCTwwFW64RVHSUnh1
-         0WlHVRspzcs4bsDGI4/wFSOfvm8I6hgSM1tA/BBHjRoUeWhe4IUepgKf9gtyJRamQeHu
-         L5ndWLgZB+jmgVxQaH1dVY+2HYcw7LawjG5cW+/QrCjjWfTUTEK4pPcIZjdIDSk23hpP
-         wSF6xyWt6kS+UBYPU4/x/FjM0CroIkE0EepEQpzbmMZoCR4B2UBxhXxWLTDX9T6htkOB
-         Vjmg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YePzKLjz
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3874cf36e63so973493eec.0
+        for <linux-media@vger.kernel.org>; Fri, 04 Dec 2026 01:46:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796376935; x=1796981735; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=x+Ezpr/euyEGJ6XkqOOkxfQhAjF8vYDN7KMw2tgUCqs=;
-        b=FCz2cmPmW4RVBA0prl/zf7yNTEeivkz+en4AiwoxLqg0z7lFUJYCxDLZBMox7c8/0w
-         TNq1QGJNNUh1CV1hVHppcVFvsGFVxh8CCvF9c907Qj8Tc4frVlJtCCYUs8b1lViliM69
-         v8OIftraX6C6ZqnAPgApsQu5+4gne2qfADDITaQGsFaMvKkK9qSmdHdN1Ps5ESQ2zyuv
-         ltZ0Qw7kM4GsEpuL85akBnHbmeLkBM+ZZ2Hj/X+a7+xQ2htWwfIOZIsGufgDNOsF0h6O
-         0Txmn2v+8dMF6bPSWY07DOjYojRKyz1OkhGU9zVWZ41/sgU/qzAVCe10FSzrMBO8E95d
-         C6Uw==
+        d=gmail.com; s=20260707; t=1796377578; x=1796982378; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=OeoG4Wl8MsyLYnYDyhaWj6Np9sSgheHgz7N5vNylHjc=;
+        b=YePzKLjz3SC/hldTeyIukyz4GPFYEVUNwZflcg79CdAlvt6Iq86v3Qo9pe53wDMilJ
+         Sk/mtPqmMlZZFjtgkv4D2zWWF4fAeIOqFrNEMPUKWTJ74KN8EO7nLdWQJ7pXex2BqHI5
+         R+a2vXZ1jL0oON8ikhJKxFNYW2JVmKHAOj/ayOIlR+pw+okP7uQGCdJi67puknKN6Kkg
+         3wGi1rqygUwPJejNQ0rkjyDkifwDoKKGhHA117vNistiYevowivIQmYHJzyL4E+48dSP
+         qensN0fTRYofEq0+yKp5nRsNKy6/6DX2XbdLTMo/3dq7QkdnKJrY0SjDLX2tjQwTtcLi
+         E+yQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796376935; x=1796981735;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=x+Ezpr/euyEGJ6XkqOOkxfQhAjF8vYDN7KMw2tgUCqs=;
-        b=dDu+iDjfRHxPaV5E8LQmlZfev4HzJZFLaZGVUxykCXRBuLXL8NpfN6ml9h02o2P9sk
-         FTLlwpXXm7RAgA/zeIV5VJpCWoM35SdaklQ/xnkYtod8+jfsYG+sfswKT9zl4NLY5HiF
-         rwr0J1XIT6VNLXTOUTvlN+aHz+/ALnOq1mbpK7OJKv012zPXYMr7gGEw2EU/3SMmnJJg
-         O5TBfrYxotopbLvhdSmMXFFYHs/H2qarcAPao/vvTf4Wpe9bIIB0yZCU4rViGLkQByLQ
-         nrUWwVREnwGJI8hwDjhCPJKYfdXhFVQ3RIKoq6+vbKXqKxlQmhhKaA4rFB6e9AmmXAUx
-         4SFg==
-X-Gm-Message-State: APuU4Z9z4K++/9r02Qi473bzH4+D4GCDdUqXQU/c+pk2jhSVvITTbAci
-	WaOkR/jWA5pRL6jab6RJjW0WM1yfh4UzTxS07jjtQAJLExEQL4qcL9t2n6jT5/kvmPXjFN3IoRa
-	WFVuLUmMrRBMWTGj8JAP5Np3wb2Gi9h8=
-X-Gm-Gg: AZFdTZfUygKZAVU31orpSCpgXWNp6N637h6SX+K3rnw/WY9e+dqfUKEIo4ZS0MeNm0G
-	5E7h5h9NfggpFPuAoQylIFI+5vJXDLU3GGYbi0vqB/Px7YKq7eW/edGrfZ2LPBD6YUxlp+w1kDT
-	NE5eurDk04jREUqeewnRnUgZfMuA4pC1FuCh4WoparScoLKn0konUxd7ZhgMvXyf6GEVFODXRp+
-	x/BHPPxugoGwHvmHl7jR/XG0zTMkm/S15IJoA9mmjk4eWhFUNHHh9ATzLgKxThE29I8PJDWobGQ
-	un2KrDezpsPZv6Nnqtc1B0QNW28CZLa+oY06JBF1Bpqoe20s9yaB1ID0P6FOo4ZHIz/A0IaQlV+
-	lKQRWlNTJKntkfWKgfeAxLpIPvGEYL2LjY8y3GYWnQ+27SrEiuhOPPeZIuJEU2fHIPcCSqLKYRb
-	3UgiwrvuMEvPst5Q==
-X-Received: by 2002:a05:622a:4c7:b0:55e:2d5e:b116 with SMTP id
- d75a77b69052e-55e385983d3mr19633381cf.9.1796376935548; Fri, 04 Dec 2026
- 01:35:35 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796377578; x=1796982378;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OeoG4Wl8MsyLYnYDyhaWj6Np9sSgheHgz7N5vNylHjc=;
+        b=VhX4bZ3ovkOBDppL7YudYs1BghNCtdsC9AKKPOyVR9PaNc5MjSJhmEeuBghIvIY93t
+         Fpprm3xK35Y7d3X3fwPGUUc3BlUmQY1c83qkzOhsXoo7xQxNjW9qWRsc7KrLLbfstUuJ
+         ewkqB5oE3ugDlhlIjNSmOREcotemdQ3LXyI/xp8WNHzlqPKvXtB0mHQ4pdHT05sv2niF
+         bYF0gm0pVI/q3iVst2qVpAdrfTX63xROV+mJzDucDnypD26I7s1n8uKtYKAuf/loUS+g
+         0Rs1huryeDaBxjCkrZtd6PycWXrtxxG8ki2SGJo+2aywrmJ+rZ7DoezKuB+QpYAD9rUE
+         4yGA==
+X-Forwarded-Encrypted: i=1; AL+hErFOxUlqstF60B2kV0sIUKZvxObxdWY6IlRncGfLWy4QqdvK/erihD/snqBiWIfXO+MhAxPzKiEDfqz+Kw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9VSHiJbL1wepk+lCCP3e1Teh/9CHtbf1zz6Ad1rUJhDKM7yNrF
+	VkJwhp1Fj0t5nuyXWLE4TX5ULfWrNNnPX3/OUZyilQPVmJv3s/srZOZZ
+X-Gm-Gg: AZFdTZdUi3xivzmEkuDP7f829RfAhFA2eVVjrNta91EBsPm1PopO57eRhRQZZyVuXeP
+	3e9zl57LfF8gAJzPWSOmvJD4czZ4ijh9PbZkOoYrWjxsfow0a/lUs7c9NlTCx/a+swQtlTm/77b
+	yXupmedoxk5iGSyxRlbZ79auRhKmGVw63F6W4x1lPx0FwAAd4OGLv/wbZ29YMbC9ng858aB3dOL
+	JhL9MPUChYrMtGCfrTT3K28F16tSq2w9LygBK5+Hb4tJP2ONnTBTI3qAMPae8KQAHfr8vwqEfYw
+	fO9RX3jBL4ekkRn/S1AupKAARH0Q9iGTJSy4U5D2aQLYRs2d13rKIeuGPzZuJMc4x/zc4a0Mf5d
+	56P+GcPl6hUZ6CT4vhDfDCUewEaJZdAm9L5ZcrlkPVA0hLNirkf9il2LN1qBM3vCTBKimN8VyZr
+	zTSFRjUwa9NtumnlgMAddn8pLAfblC8LdzFwmbdieDe0zCplb4yhoipiinImwjOkVbFYKd43ncM
+	ns+mWoMSIQE1uZnElUcydGOy/mnujY8nyXensn7lwvQalCeXJpjvgGuKdXSzF66riXy3RQzEC8i
+	vXumVwc+D8by2h5VwX+Rs1QRg7mh86QSQSG6D33hpRvINqYaLEDVd7HwSy4=
+X-Received: by 2002:a05:7300:d215:b0:386:bc40:1508 with SMTP id 5a478bee46e88-387520ee54emr1517166eec.14.1796377578061;
+        Fri, 04 Dec 2026 01:46:18 -0800 (PST)
+Received: from XP-PC-huhb1.xiaopeng.local ([98.98.112.197])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207adecsm7035009eec.3.2026.12.04.01.46.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 01:46:17 -0800 (PST)
+From: Hongbing Hu <huhb04@gmail.com>
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: Hans de Goede <hansg@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Kieran Bingham <kieran.bingham@ideasonboard.com>,
+	Ricardo Ribalda <ribalda@chromium.org>,
+	linux-media@vger.kernel.org,
+	linux5-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v4] media: uvcvideo: defer cancelled buffer completion until copies finish
+Date: Fri,  4 Dec 2026 17:39:47 +0800
+Message-Id: <20261204093947.2612-1-huhb04@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261203161918.GC575190@killaraus.ideasonboard.com>
+References: <20261009063432.1781-1-huhb04@gmail.com> <20261203161918.GC575190@killaraus.ideasonboard.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -103,272 +103,209 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201110235.3327189-1-huynhtuankiet33@gmail.com> <20261201110235.3327189-2-huynhtuankiet33@gmail.com>
-In-Reply-To: <20261201110235.3327189-2-huynhtuankiet33@gmail.com>
-From: Hikmah Gumelar <hikmahgumelar@gmail.com>
-Date: Fri, 4 Dec 2026 16:35:24 +0700
-X-Gm-Features: Aa3M54pClD7cC3bcU43af_5mRxy9zQ6RXon3AuGm_0UlOqtBeT1qjuVzySYL_1c
-Message-ID: <CADA=zOOoaJrmT6wNeVKevQpsd_gGj50bQP9urSXLrPtwpHksmg@mail.gmail.com>
-Subject: Re: [PATCH v4 1/2] dt-bindings: media: i2c: Add Samsung S5K5E8 image sensor
-To: Tuan Kiet Huynh <huynhtuankiet33@gmail.com>
-Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
-	sakari.ailus@linux.intel.com, mchehab@kernel.org, robh@kernel.org, 
-	krzk+dt@kernel.org, conor+dt@kernel.org, chernyav.a@gmail.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Tuan Kiet and Andrii,
-
-I tested the full v4 series (both patch 1/2 dt-bindings and patch 2/2
-driver) on a Xiaomi Mi A1 (tissot, qcom-msm8953) running v7.4.0-rc1 with
-the CAMSS pipeline.
-
-The sensor probes cleanly via CCI/I2C and successfully captures full-resolution
-frames (2584x1944) through libcamera:
-
-$ cat /proc/device-tree/model; echo ""; uname -a
-Xiaomi Mi A1
-Linux maple-box 7.4.0-rc1-msm8953+ #4 SMP PREEMPT Sat Nov 28 22:42:18
-WIB 2026 aarch64 GNU/Linux
-
-$ cam -l
-[0:06:17.184274101] [1688]  INFO Camera camera_manager.cpp:327 libcamera v0.4.0
-[0:06:17.259942818] [1692]  WARN CameraSensorProperties
-camera_sensor_properties.cpp:458 No static properties available for
-'s5k5e8'
-[0:06:17.260069990] [1692]  WARN CameraSensorProperties
-camera_sensor_properties.cpp:460 Please consider updating the camera
-sensor properties database
-[0:06:17.265982488] [1692]  WARN CameraSensorProperties
-camera_sensor_properties.cpp:458 No static properties available for
-'ov12a10'
-[0:06:17.266042064] [1692]  WARN CameraSensorProperties
-camera_sensor_properties.cpp:460 Please consider updating the camera
-sensor properties database
-[0:06:17.278319400] [1692]  WARN IPAProxy ipa_proxy.cpp:160
-Configuration file 's5k5e8.yaml' not found for IPA module 'simple',
-falling back to 'uncalibrated.yaml'
-[0:06:17.278449904] [1692]  WARN IPASoft soft_simple.cpp:96 IPASoft:
-Failed to create camera sensor helper for s5k5e8
-[0:06:17.281595974] [1692]  WARN IPAProxy ipa_proxy.cpp:160
-Configuration file 'ov12a10.yaml' not found for IPA module 'simple',
-falling back to 'uncalibrated.yaml'
-[0:06:17.281699399] [1692]  WARN IPASoft soft_simple.cpp:96 IPASoft:
-Failed to create camera sensor helper for ov12a10
-Available cameras:
-1: Internal front camera (/base/soc@0/cci@1b0c000/i2c-bus@1/camera@2d)
-2: Internal back camera (/base/soc@0/cci@1b0c000/i2c-bus@0/camera@10)
-
-$ cam -c 1 --capture=5
-[0:06:35.395518653] [1693]  INFO Camera camera_manager.cpp:327 libcamera v0.4.0
-[0:06:35.474926338] [1696]  WARN CameraSensorProperties
-camera_sensor_properties.cpp:458 No static properties available for
-'s5k5e8'
-[0:06:35.475027580] [1696]  WARN CameraSensorProperties
-camera_sensor_properties.cpp:460 Please consider updating the camera
-sensor properties database
-[0:06:35.481332511] [1696]  WARN CameraSensorProperties
-camera_sensor_properties.cpp:458 No static properties available for
-'ov12a10'
-[0:06:35.481424170] [1696]  WARN CameraSensorProperties
-camera_sensor_properties.cpp:460 Please consider updating the camera
-sensor properties database
-[0:06:35.494173709] [1696]  WARN IPAProxy ipa_proxy.cpp:160
-Configuration file 's5k5e8.yaml' not found for IPA module 'simple',
-falling back to 'uncalibrated.yaml'
-[0:06:35.494338019] [1696]  WARN IPASoft soft_simple.cpp:96 IPASoft:
-Failed to create camera sensor helper for s5k5e8
-[0:06:35.497772754] [1696]  WARN IPAProxy ipa_proxy.cpp:160
-Configuration file 'ov12a10.yaml' not found for IPA module 'simple',
-falling back to 'uncalibrated.yaml'
-[0:06:35.497915556] [1696]  WARN IPASoft soft_simple.cpp:96 IPASoft:
-Failed to create camera sensor helper for ov12a10
-Using camera /base/soc@0/cci@1b0c000/i2c-bus@1/camera@2d as cam0
-[0:06:35.499929099] [1693]  INFO Camera camera.cpp:1202 configuring
-streams: (0) 2584x1944-ABGR8888
-[0:06:35.500690030] [1696]  WARN CameraSensor
-camera_sensor_legacy.cpp:501 's5k5e8 3-002d': No sensor delays found
-in static properties. Assuming unverified defaults.
-[0:06:35.501002089] [1696]  INFO IPASoft soft_simple.cpp:251 IPASoft:
-Exposure 4-1964, gain 0-512 (1)
-cam0: Capture 5 frames
-395.707603 (0.00 fps) cam0-stream0 seq: 000000 bytesused: 20093184
-395.741053 (29.90 fps) cam0-stream0 seq: 000001 bytesused: 20093184
-395.774507 (29.89 fps) cam0-stream0 seq: 000002 bytesused: 20093184
-396.008681 (4.27 fps) cam0-stream0 seq: 000003 bytesused: 20093184
-396.276308 (3.74 fps) cam0-stream0 seq: 000004 bytesused: 20093184
-
-Note: Since libcamera does not yet include a dedicated tuning file for
-s5k5e8 (falling back to uncalibrated.yaml), the sample image shows raw
-uncalibrated colors/exposure, while frame capture and streaming over
-MIPI CSI-2 work reliably.
-
-Sample captured image (Xiaomi Mi A1 front camera, S5K5E8):
-https://github.com/hikmahgumelar/xiaomi-tissot-mainline-notes/blob/main/7.4.0-rc1/s5k5e8-front-test.jpg
-
-Tested-by: Hikmah Gumelar <hikmahgumelar@gmail.com>
-
-Best regards,
-Hikmah Gumelar
-
-Pada Sel, 1 Des 2026 pukul 18.02 Tuan Kiet Huynh
-<huynhtuankiet33@gmail.com> menulis:
+On Fri, Dec 04, 2026 at 01:19:18AM +0900, Laurent Pinchart wrote:
+> On Fri, Oct 09, 2026 at 02:34:32PM +0800, Hongbing Hu wrote:
+> > The UVC driver processes frames in URBs. A frame usually is divided
+> > into multiple URBs. The URB handler parses the header and the
+> > metadata, but leaves the expensive memcpy to a workqueue.
+> > 
+> > At any given moment, while streaming we will have:
+> > - the current frame with (0-N) async memcpys waiting to happen. The
+> >   current frame is in queue->irqqueue. It has a refcnt of 1 + N memcpys
+> > - Previous frames with (N) async memcpys waiting to happen. They are
+> >   not in queue->irqqueue. They have a refcnt of N memcpys
+> > 
+> > With the current behaviour, when a URB completes with an error we flush
+> > the queue->irqqueue irrespective of whether the buffers have any
+> > pending memcpys.
+> > 
+> > There can be situations where the memcpy occurs after we have flushed
+> > the frames and they are returned to the user. Instead, we should
+> > exploit the refcnt mechanism to return the frames only after the memcpys
+> > have been completed.
 >
-> From: Andrii Cherniavskyi <chernyav.a@gmail.com>
->
-> Add Device Tree bindings for the Samsung S5K5E8 5MP RAW10 CMOS image
-> sensor, including required regulators, optional reset/powerdown GPIOs,
-> and 2-lane MIPI CSI-2 endpoint properties.
->
-> Signed-off-by: Andrii Cherniavskyi <chernyav.a@gmail.com>
-> Co-developed-by: Tuan Kiet Huynh <huynhtuankiet33@gmail.com>
-> Signed-off-by: Tuan Kiet Huynh <huynhtuankiet33@gmail.com>
-> ---
->  .../bindings/media/i2c/samsung,s5k5e8.yaml    | 109 ++++++++++++++++++
->  MAINTAINERS                                   |   8 ++
->  2 files changed, 117 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/media/i2c/samsung,s5k5e8.yaml
->
-> diff --git a/Documentation/devicetree/bindings/media/i2c/samsung,s5k5e8.yaml b/Documentation/devicetree/bindings/media/i2c/samsung,s5k5e8.yaml
-> new file mode 100644
-> index 000000000..3aa50bd58
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/media/i2c/samsung,s5k5e8.yaml
-> @@ -0,0 +1,109 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/media/i2c/samsung,s5k5e8.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Samsung S5K5E8 Image Sensor
-> +
-> +description:
-> +  Samsung S5K5E8 is a 5MP CMOS image sensor controlled over an I2C-compatible
-> +  serial interface, outputting RAW10 image data over a 2-lane MIPI D-PHY
-> +  interface.
-> +
-> +maintainers:
-> +  - Andrii Cherniavskyi <chernyav.a@gmail.com>
-> +  - Tuan Kiet Huynh <huynhtuankiet33@gmail.com>
-> +
-> +allOf:
-> +  - $ref: /schemas/media/video-interface-devices.yaml#
-> +
-> +properties:
-> +  compatible:
-> +    const: samsung,s5k5e8
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    description: MCLK supply clock.
-> +    maxItems: 1
-> +
-> +  reset-gpios:
-> +    description: Active low GPIO connected to RESET pad of the sensor.
-> +    maxItems: 1
-> +
-> +  powerdown-gpios:
-> +    description:
-> +      Active low GPIO connected to the XSHUTDN (powerdown) pad of the sensor.
-> +    maxItems: 1
-> +
-> +  vdda-supply:
-> +    description: Analogue voltage supply, 2.8 volts.
-> +
-> +  vddd-supply:
-> +    description: Digital core voltage supply, 1.2 volts.
-> +
-> +  vddio-supply:
-> +    description: Digital I/O voltage supply, 1.8 or 2.8 volts.
-> +
-> +  port:
-> +    $ref: /schemas/graph.yaml#/$defs/port-base
-> +    additionalProperties: false
-> +
-> +    properties:
-> +      endpoint:
-> +        $ref: /schemas/media/video-interfaces.yaml#
-> +        unevaluatedProperties: false
-> +
-> +        properties:
-> +          data-lanes:
-> +            items:
-> +              - const: 1
-> +              - const: 2
-> +
-> +        required:
-> +          - data-lanes
-> +          - link-frequencies
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - vdda-supply
-> +  - vddd-supply
-> +  - vddio-supply
-> +  - port
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +      #include <dt-bindings/gpio/gpio.h>
-> +
-> +      i2c {
-> +          #address-cells = <1>;
-> +          #size-cells = <0>;
-> +
-> +          camera@2d {
-> +              compatible = "samsung,s5k5e8";
-> +              reg = <0x2d>;
-> +              clocks = <&camera_mclk 0>;
-> +              assigned-clocks = <&camera_mclk 0>;
-> +              assigned-clock-rates = <24000000>;
-> +              reset-gpios = <&gpio1 10 GPIO_ACTIVE_LOW>;
-> +              powerdown-gpios = <&gpio1 11 GPIO_ACTIVE_LOW>;
-> +              vdda-supply = <&vreg_2p8>;
-> +              vddd-supply = <&vreg_1p2>;
-> +              vddio-supply = <&vreg_1p8>;
-> +
-> +              port {
-> +                  endpoint {
-> +                      data-lanes = <1 2>;
-> +                      link-frequencies = /bits/ 64 <420000000>;
-> +                      remote-endpoint = <&mipi_csi2_ep>;
-> +                  };
-> +              };
-> +          };
-> +      };
-> +...
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index f72ce07a4..10b7bf57a 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -25013,6 +25013,14 @@ M:     Andrzej Hajda <andrzej.hajda@intel.com>
->  S:     Supported
->  F:     drivers/media/i2c/s5k5baf.c
->
-> +SAMSUNG S5K5E8 CAMERA DRIVER
-> +M:     Andrii Cherniavskyi <chernyav.a@gmail.com>
-> +M:     Tuan Kiet Huynh <huynhtuankiet33@gmail.com>
-> +L:     linux-media@vger.kernel.org
-> +S:     Maintained
-> +T:     git git://linuxtv.org/media_tree.git
-> +F:     Documentation/devicetree/bindings/media/i2c/samsung,s5k5e8.yaml
-> +
->  SAMSUNG S5KJN1 CAMERA DRIVER
->  M:     Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
->  S:     Maintained
->
-> base-commit: ccf78740d63813c452c035b57d17a650492562fa
-> --
-> 2.43.0
->
+> How did you test this patch ?
 
+The crash was reported by an end user in normal daily use, and I have
+the original kernel log from the device.
 
--- 
-Best regards,
-Hikmah Gumelar
+Setup: MediaTek MT8676, Android 14 vendor kernel based on 6.1.115
+UVC camera at 1-1.2.3:1.1 (idVendor=345f, idProduct=2132), bulk streaming.
+UVC device info:
+New USB device found, idVendor=345f, idProduct=2132, bcdDevice=21.00
+New USB device strings: Mfr=1, Product=5, SerialNumber=7
+Product: Haigibis
+Manufacturer: MACROSILICON
+SerialNumber: 20210621
+Found UVC 1.00 device Haigibis (345f:2132)
+
+The device rebooted once, after ~52 hours of uptime, while the camera
+was in use. The log shows:
+
+    [188166.491411] uvcvideo 1-1.2.3:1.1: Non-zero status (-71) in video completion handler.
+    ... (repeated 5 times)
+    [188166.493670] list_del corruption. next->prev should be ffffff8239588fb0, but was ffffff837ce977b0. (next=ffffff837ce92fb0)
+    [188166.493712] kernel BUG at lib/list_debug.c:64!
+    ...
+    [188166.517717]  __list_del_entry_valid+0xcc/0xd4
+    [188166.517724]  uvc_queue_cancel+0x88/0xdc
+    [188166.517732]  uvc_video_complete+0x1b0/0x1e0
+    [188166.517739]  __usb_hcd_giveback_urb+0xb0/0x138
+    ...
+    [188167.149087] Kernel panic - not syncing: Oops - BUG: Fatal exception in interrupt
+
+The trigger was a burst of -EPROTO (-71) URB completions, which take
+the non-zero status path in uvc_video_complete() to
+uvc_queue_cancel(queue, urb->status == -ESHUTDOWN). As the status is
+-EPROTO, the queue is not marked disconnected, so userspace keeps
+re-queueing the cancelled buffers while memcpy workers are still
+running on them. Cancel then walked an already corrupted irqqueue and
+BUGged in list_del, panicking the device from softirq context. (44
+seconds earlier, after a first -71 burst, the camera had re-enumerated,
+so the cancel path can be hit repeatedly.)
+
+The same log line is also direct evidence of the duplicate list
+insertion. The node being unlinked, 0xffffff8239588fb0, still had
+->next == 0xffffff837ce92fb0 (the "next=" value; the same address is in
+x23 of the register dump). But that successor's ->prev had been
+rewritten to 0xffffff837ce977b0, a third node. So two nodes point at
+the successor while its own ->prev names only one of them -- the state
+a second list_add_tail() of an already-linked node leaves behind.
+__list_add() rewires new->prev/new->next and prev->next, but it never
+touches the old predecessor, which keeps pointing at the re-linked
+buffer; a normal list_del()/list_add() pair cannot produce that. All
+irqqueue mutations (uvc_buffer_queue(), uvc_queue_buffer_requeue(),
+uvc_queue_cancel(), uvc_queue_next_buffer()) are serialized by
+queue->irqlock, so this chain was not built by concurrent list
+operations -- it was already inconsistent when cancel() took the lock.
+
+The driver path that re-links a buffer without unlinking it first is
+the stale completion: uvc_queue_buffer_complete() ->
+uvc_queue_buffer_requeue() -> uvc_buffer_queue() -> list_add_tail() on
+a buffer that userspace has already QBUF'ed again. uvc_buffer_queue()
+also calls kref_init(), resetting the refcount that the still-pending
+memcpy is waiting on, which is how an old kref_put() can drive the
+count back to zero and re-enter the completion path at all.
+
+The insertion itself is silent: CONFIG_DEBUG_LIST is enabled on this
+kernel (the list_del() sanity check fired), but __list_add_valid() only
+validates the two neighbours and does not check whether "new" is
+already linked, so a re-inserted buffer that is not the current tail
+passes it. The damage only becomes visible at the next list_del(),
+which is the BUG in uvc_queue_cancel(). This is also why there is no
+list_add warning anywhere in the log.
+
+With this patch, cancel() marks the buffers cancelled and drops the
+queue reference instead of returning them while copies are still
+pending; the buffer is completed only when the last memcpy releases its
+reference, so it can no longer be requeued after userspace has QBUF'ed
+it again.
+
+This is an intermittent, timing-dependent race: we have seen the
+failure only once, and we cannot reproduce it on demand. It came from
+an end user's device in ordinary use, where running KASAN, lockdep or
+synthetic stress tests is not possible. The user is a consumer, not a
+test lab: the camera is used through normal applications, with no
+stress script.
+
+With this patch backported to the same 6.1.115-based vendor kernel, the
+user has continued normal use for about one month without a reboot. The
+evidence is admittedly indirect -- the crash signature matches this
+race exactly, but the fix so far has only been validated by the absence
+of a recurrence in real-world use.
+>
+> > Fixes: 01e90464e42e ("media: uvcvideo: queue: Support asynchronous buffer handling")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Hongbing Hu <huhb04@gmail.com>
+> > Reviewed-by: Ricardo Ribalda <ribalda@chromium.org>
+> > ---
+> > v4:
+> > - Reworded the commit message as suggested during review.
+> > - Documented in uvc_queue_buffer_complete() that it may be called with
+> >   queue->irqlock held when buf->cancelled is true.
+> > 
+> >  drivers/media/usb/uvc/uvc_queue.c | 24 ++++++++++++++++++++++--
+> >  drivers/media/usb/uvc/uvcvideo.h  |  1 +
+> >  2 files changed, 23 insertions(+), 2 deletions(-)
+> > 
+> > diff --git a/drivers/media/usb/uvc/uvc_queue.c b/drivers/media/usb/uvc/uvc_queue.c
+> > index 3c002c8f44..c491735cfe 100644
+> > --- a/drivers/media/usb/uvc/uvc_queue.c
+> > +++ b/drivers/media/usb/uvc/uvc_queue.c
+> > @@ -122,6 +122,7 @@ static int uvc_buffer_prepare(struct vb2_buffer *vb)
+> >  
+> >  	buf->state = UVC_BUF_STATE_QUEUED;
+> >  	buf->error = 0;
+> > +	buf->cancelled = false;
+> >  	buf->mem = vb2_plane_vaddr(vb, 0);
+> >  	buf->length = vb2_plane_size(vb, 0);
+> >  	if (vb->type != V4L2_BUF_TYPE_VIDEO_OUTPUT)
+> > @@ -289,10 +290,17 @@ int uvc_queue_init(struct uvc_streaming *stream, struct uvc_video_queue *queue,
+> >   */
+> >  void uvc_queue_cancel(struct uvc_video_queue *queue, int disconnect)
+> >  {
+> > +	struct uvc_buffer *buf;
+> >  	unsigned long flags;
+> >  
+> >  	spin_lock_irqsave(&queue->irqlock, flags);
+> > -	__uvc_queue_return_buffers(queue, UVC_BUF_STATE_ERROR);
+> > +	while (!list_empty(&queue->irqqueue)) {
+> > +		buf = list_first_entry(&queue->irqqueue, struct uvc_buffer, queue);
+> > +		list_del(&buf->queue);
+> > +		buf->error = 1;
+> > +		buf->cancelled = true;
+> > +		uvc_queue_buffer_release(buf);
+> > +	}
+> >  	/*
+> >  	 * This must be protected by the irqlock spinlock to avoid race
+> >  	 * conditions between uvc_buffer_queue and the disconnection event that
+> > @@ -350,13 +358,25 @@ static void uvc_queue_buffer_requeue(struct uvc_video_queue *queue,
+> >  	uvc_buffer_queue(&buf->buf.vb2_buf);
+> >  }
+> >  
+> > +/*
+> > + * kref release callback for uvc_buffer.
+> > + *
+> > + * If buf->cancelled is true, this function may be called with
+> > + * queue->irqlock held, as uvc_queue_cancel() releases the queue's
+> > + * reference on cancelled buffers while holding the lock.
+> > + */
+> >  static void uvc_queue_buffer_complete(struct kref *ref)
+> >  {
+> >  	struct uvc_buffer *buf = container_of(ref, struct uvc_buffer, ref);
+> >  	struct vb2_buffer *vb = &buf->buf.vb2_buf;
+> >  	struct uvc_video_queue *queue = vb2_get_drv_priv(vb->vb2_queue);
+> >  
+> > -	if (buf->error && !uvc_no_drop_param) {
+> > +	/*
+> > +	 * Buffers cancelled from uvc_queue_cancel() are forced to complete as
+> > +	 * errors. They must not be requeued by the corrupted-frame policy even
+> > +	 * when buf->error is set.
+> > +	 */
+> > +	if (!buf->cancelled && buf->error && !uvc_no_drop_param) {
+> >  		uvc_queue_buffer_requeue(queue, buf);
+> >  		return;
+> >  	}
+> > diff --git a/drivers/media/usb/uvc/uvcvideo.h b/drivers/media/usb/uvc/uvcvideo.h
+> > index b6bcee4a22..1b611715fa 100644
+> > --- a/drivers/media/usb/uvc/uvcvideo.h
+> > +++ b/drivers/media/usb/uvc/uvcvideo.h
+> > @@ -317,6 +317,7 @@ struct uvc_buffer {
+> >  
+> >  	enum uvc_buffer_state state;
+> >  	unsigned int error;
+> > +	bool cancelled;
+> >  
+> >  	void *mem;
+> >  	unsigned int length;
+>
+> -- 
+> Regards,
+>
+> Laurent Pinchart
+
+Thanks,
+Hongbing
