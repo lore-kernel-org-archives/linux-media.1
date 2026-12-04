@@ -1,76 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393676;
-	b=dNjxJVyiBRu729+UUrT+OO8/HIG71CEFOiHpKBruQPZ2vEDoSWqwrj+qR19zk6i6qtsR
-	 f8gGyNyfoemjesENSjvOK/rlD++LZwvtv+RLx5x/fMTDNRoJBYWUMJlYwxhmCcGoTrHyx
-	 5ygAzy2zaZ8kARLRIrHfJIsi9abqMadQgQs1NzZX6WYRWHcBpodZduXdG05sEwdyE4HV4
-	 eemKSTGI7UlsgfF7B/AtUmrg1sApxexmHAKeMb6kilp76ngxf0L0kG43ytTcc2XERaq2k
-	 SRuf+YldxU0VYLsehn/bIjZAAXVM7CJmIDEOLANtShtfMIT4etK9huLb3qOvfY1qjSQ==
+	t=1796394558;
+	b=hMkLd0Iwf0W2GPy5JGFw/F3yOjCatCiW7k4/THEXNugPCCBt7rVGr6zMmsmwjsJZKeV8
+	 DtH5INkGjWS6vNuIq7jO81UxjVM7FDToCT09d5OQHmIh0rsz1TjG5rnHVHVlq8rTJYtHp
+	 dzVO8b8w3Rlzv9O9MtXtxKTVG5XY2wi+wrmgyjwu5DnNChkSKq2o9txdnfVOaWns0T/fH
+	 IKcsN6pmuoGLHiGEiHuEf3zB5eQdvElxHf3SG2Yyi1eWNRiAL8xdPBHyW/cfnNHXXyRUM
+	 wiSZxcC4EVtUgJvHWBymzNwxv8DUKYbA1StRPIFm65ASvic/ClHomHx6sWGmmXaWzwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393676;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4cdBOjU+MMbOqqVSAKFdDrDLgwwUGL4edbDZOZF5tUc=;
-	b=QaTN0Uk0h9m2VF27L/e+X/iYN7cw8SeEb835hNJH1IwyniWg1ixH3egRw4kltoV7Q4ba
-	 0RzkgLcExQq3jCOTwZJ1Dpf3GeHsQK9VPqlOhKIyCKO2oPVrxU6zoPBF2RcEkiAU4563B
-	 o8e6UwBU0r4f1uR6OEfstjFUVu2dDuH5K3SyU7PljCsbHxcs6AghqUKIdHchpkgdwoxIt
-	 WjaQMvtvZgdLswmAElJS9Dw6rcp/u1tGQdf5Y7WGVFX+vfjS4Esy5ydNbeoqsoKaGESFj
-	 tJ6nuPQ1FHkPn0YVoiCg8gy9CS4cBaurlHq7rRcnnjuLk36PtHjcSy1uoVMfL3o95Yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394558;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=aIHXui0CoSd/78gxt5/YOUY4HJRQtcsyZhzSXzNhPWU=;
+	b=G0cVb+4BwkBj8rV5G728k3JCgRd68wqJTKmEy86WaJN8AERSor9PY5pqwhT9EMFACQCl
+	 +596xA+Ck76/7RSRwtJy7Jbx6H6wfUH3y/erldGkMn3iIL9tHswUe9s0ExFgk2EySYepi
+	 41/yfUMHnTyDd1WhMBwOYLeiu9HFQSrYubVIbr2fcfgQH9MNNHKajE23iYqsSPOfJg1gz
+	 xDVKxd+BuhFJuS5CDWFIx8nVciazHYz4tmPGTKdPYbdEpCczboC6O5tsg2MQOPu2apktK
+	 BwoRus0mEy9rWp30kvNtTF4hZdomQKAbKfTqeVrrt19fKQtspDLNut5KBfAubAVht7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJUInjuN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F22A7606A322;
-	Fri,  4 Dec 2026 14:14:35 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="RDupuNC/";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C840F606A69A
+	for <linux-media@vger.kernel.org>; Fri,  4 Dec 2026 14:29:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C840F606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJUInjuN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E41B1F000C2;
-	Fri,  4 Dec 2026 14:14:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796393675;
-	bh=4cdBOjU+MMbOqqVSAKFdDrDLgwwUGL4edbDZOZF5tUc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LJUInjuNMDTyaEE79LTgPL9k9Y1J92iy0jdgAmuWZczVkIA7MB8lbzOTqWOl2x0aR
-	 DB2KAFJgBPXvJ9Wuld8y2DxCVSt7CczdUsoTKrVbF7yIy+tWdJ5pNl+qYWsY1kpPuB
-	 2snr6ceCMU/0Hop5DShezXvK1TI8TvxSO8s+4VAzfA5vgnwAFDQmF40sXwOsLt3nWe
-	 YZNRBiDfKK2GaPq9BunPJM+XJJV0Qo2K+GgOZYPzFnWRBKi62E909QDuFNhIwICOl/
-	 Ij9zU7KuxpXA3QUg29ZPnMF6L0d5nsOOqURp9MHNJ3YcUDhsbWIlfNFGpzIBt6vPNL
-	 buebCnqCDX9Ug==
-Date: Fri, 4 Dec 2026 14:14:27 +0000
-From: Will Deacon <will@kernel.org>
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
-Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Jean-Philippe Brucker <jpb@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>,
-	Tomasz Nowicki <tomasz.nowicki@caviumnetworks.com>,
-	Eric Auger <eric.auger@redhat.com>,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	Joerg Roedel <jroedel@suse.de>,
-	Srinath Mannam <srinath.mannam@broadcom.com>,
-	Oza Pawandeep <quic_poza@quicinc.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Alex Williamson <alex@shazbot.org>, iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org, virtualization@lists.linux.dev,
-	devicetree@vger.kernel.org, kvm@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-Subject: Re: [PATCH v8 4/4] iommu/of: Add support for "iommu-ranges" on a
- device node
-Message-ID: <axLKw7wKrpuBUx4A@willie-the-truck>
-References: <20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com>
- <20261120-add_iommu_ranges-v8-4-d90486973b73@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=RDupuNC/
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 483481655;
+	Fri,  4 Dec 2026 06:29:14 -0800 (PST)
+Received: from [10.57.71.178] (unknown [10.57.71.178])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9D25C3F86F;
+	Fri,  4 Dec 2026 06:29:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796394557; bh=doN8RrhzieLWSjKkR3C0ALYqQdt6kbXj9/PZNhDPTJU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=RDupuNC/8K8BTCVO+xmRzto2m20oEtvKJsuAJEMrpj+P248hDTEa5cdQhiKhk+tTq
+	 dNYRTlaobVoWQV9SY3m2Teg6WZXUT6jsCF/aHfdvxym20ov4iAl7kM9VoQ+e3KLKhn
+	 mv1gmDPE2VXxLhYzFCy0nb25Uu91xr9BAK5knurI=
+Message-ID: <86d03a14-5878-4fe2-a5b2-55b5f71546fe@arm.com>
+Date: Fri, 4 Dec 2026 14:29:13 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -80,156 +53,99 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261120-add_iommu_ranges-v8-4-d90486973b73@oss.qualcomm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] media: mc: Reject disconnected pads on an active pipeline
+To: Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: linux-media@vger.kernel.org, Vincenzo Frascino
+ <vincenzo.frascino@arm.com>, Nayden Kanchev <nayden.kanchev@arm.com>,
+ Konstantin Babin <konstantin.babin@arm.com>,
+ Linus Walleij <linusw@kernel.org>, Mauro Carvalho Chehab
+ <mchehab@kernel.org>, Hans Verkuil <hverkuil@kernel.org>,
+ laurent.pinchart@ideasonboard.com
+References: <20261124-mali-c720-media-controller-fix-v1-1-961de9306170@arm.com>
+ <axKqpUgxgZiGsgwL@kekkonen.localdomain>
+Content-Language: en-GB
+From: Anthony McGivern <anthony.mcgivern@arm.com>
+In-Reply-To: <axKqpUgxgZiGsgwL@kekkonen.localdomain>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Nov 20, 2026 at 04:05:16PM +0530, Vikash Garodia wrote:
-> Reserving an IOVA address using "iommu-addresses" requires it to be
-> placed in the reserved-memory node. But when "iommu-addresses" is the
-> only property being described and there is no backing "reg" (i.e. no
-> actual reserved system memory), it does not really belong under
-> /reserved-memory. A device IOVA range is specific to its own address
-> space, and does not describe the system physical memory to make it
-> qualify under reserved-memory. Given this, place "iommu-addresses"
-> inside reserved-memory only when it is paired with a "reg", otherwise,
-> define it within the device own node. It was discussed here:
-> https://lore.kernel.org/all/662f7093-fb0a-4564-9ca0-98e03e68ba9a@kernel.org
 
-nit: Move this to a Link: tag
+Hi Sakari,
 
-> Existing "iommu-addresses" property expects a phandle, which does
-> not make sense when the property is defined within the device node.
-> "iommu-ranges" was introduced to specify the device specific IOVA ranges
-> when there is no backing "reg".
+On 04/12/2026 11:57, Sakari Ailus wrote:
+> Hi Anthony,
 > 
-> Suggested-by: Rob Herring <robh@kernel.org>
-> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
-> Co-developed-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-> Signed-off-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
-> ---
->  drivers/iommu/of_iommu.c | 107 +++++++++++++++++++++++++++++++++++++++++++++++
->  1 file changed, 107 insertions(+)
+> On Tue, Nov 24, 2026 at 04:37:52PM +0000, Anthony McGivern wrote:
+>> From: Anthony McGivern <Anthony.McGivern@arm.com>
+>>
+>> When starting an already active media pipeline, graph validation is skipped
+>> and its start count is incremented. This allows a disconnected origin pad
+>> to return success even though it does not belong to a pipeline.
+>>
+>> Reject a disconnected origin pad with -EINVAL before incrementing the
+>> start count.
+>>
+>> Signed-off-by: Anthony McGivern <Anthony.McGivern@arm.com>
+>> ---
+>>  drivers/media/mc/mc-entity.c | 7 +++++--
+>>  1 file changed, 5 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/drivers/media/mc/mc-entity.c b/drivers/media/mc/mc-entity.c
+>> index 7938f785e2e3c76372a585426faa0482d78083ef..4508afacdd68e2a9ab81261561997317ab525662 100644
+>> --- a/drivers/media/mc/mc-entity.c
+>> +++ b/drivers/media/mc/mc-entity.c
+>> @@ -791,10 +791,13 @@ __must_check int __media_pipeline_start(struct media_pad *origin,
+>>  		return -EINVAL;
+>>  
+>>  	/*
+>> -	 * If the pipeline has already been started, it is guaranteed to be
+>> -	 * valid, so just increase the start count.
+>> +	 * If the pipeline has already been started, ensure the pad is a part of the pipeline.
+>> +	 * If so, it is guaranteed to be valid, so just increase the start count.
+>>  	 */
+>>  	if (pipe->start_count) {
+>> +		if (!origin->pipe)
+>> +			return -EINVAL;
 > 
-> diff --git a/drivers/iommu/of_iommu.c b/drivers/iommu/of_iommu.c
-> index 6675fc900e6c2d55b34c61dc9effaeb48e24f18f..2ee5490ba3572cd9f2d2b7655cbe93055ac87d03 100644
-> --- a/drivers/iommu/of_iommu.c
-> +++ b/drivers/iommu/of_iommu.c
-> @@ -190,6 +190,111 @@ iommu_resv_region_get_type(struct device *dev,
->  	return IOMMU_RESV_RESERVED;
->  }
->  
-> +/**
-> + * of_iommu_derive_resv_regions - derive reserved regions which
-> + *                                are outside of iommu-ranges
-> + * @dev: device for which to get reserved regions
-> + * @list: reserved region list
-> + *
-> + * A device can describe its own usable IOVA ranges directly on its node
-> + * via "iommu-ranges". Everything not under those ranges is derived
-> + * as a reserved region so the IOMMU allocator won't use it. Entries may
-> + * appear in any order in the property.
-> + */
-> +static void of_iommu_derive_resv_regions(struct device *dev, struct list_head *list)
-> +{
-> +	struct of_iommu_range {
-> +		struct list_head node;
-> +		phys_addr_t start;
-> +		phys_addr_t end;
-> +	} *pos, *new, *next_range;
-> +	int size, prot = IOMMU_READ | IOMMU_WRITE;
-> +	struct iommu_resv_region *region;
-> +	const __be32 *maps, *end;
-> +	struct list_head *prev;
-> +	phys_addr_t next = 0;
-> +	LIST_HEAD(ranges);
-> +
-> +	maps = of_get_property(dev->of_node, "iommu-ranges", &size);
-> +	if (!maps)
-> +		return;
-> +
-> +	end = maps + size / sizeof(__be32);
-> +
-> +	while (maps < end) {
-> +		phys_addr_t iova, iova_end;
+> Can this happen somewhere? Presumably, the caller will have provided a
+> pipeline that has been started and a pad that isn't a part of it. This case
+> was intended to allow dynamically adding entities (or pads) to the
+> pipeline, but I don't think this has been implemented anywhere (nor it
+> probably works in practice).
 
-I must say, the types and naming seem like a bit of a mess for the IOVA
-stuff. I'll reply on the first patch, because that's really confusing
-in this area.
+An example would be rkisp1 where it has a mainpath and selfpath, since the
+links between the ISP subdev and the resizers are mutable.
 
-> +		resource_size_t length;
-> +
-> +		maps = of_translate_dma_region(dev->of_node, maps, &iova, &length);
-> +		if (!maps) {
-> +			dev_err(dev, "%pOF: failed to parse iommu-ranges\n",
-> +				dev->of_node);
-> +			goto exit;
-> +		}
-> +
-> +		if (!length)
-> +			continue;
-> +
-> +		iova_end = iova + length - 1;
-> +
-> +		if (iova_end < iova) {
-> +			dev_err(dev, "%pOF: iommu-ranges overflows address space\n",
-> +				dev->of_node);
-> +			goto exit;
-> +		}
-> +
-> +		prev = &ranges;
-> +		list_for_each_entry(pos, &ranges, node) {
-> +			if (pos->start > iova)
-> +				break;
-> +			prev = &pos->node;
-> +		}
-> +
-> +		new = kmalloc_obj(*new);
-> +		if (!new)
-> +			goto exit;
-> +
-> +		new->start = iova;
-> +		new->end = iova_end;
-> +		list_add(&new->node, prev);
-> +	}
-> +
-> +	if (list_empty(&ranges))
-> +		return;
-> +
-> +	if (of_dma_is_coherent(dev->of_node))
-> +		prot |= IOMMU_CACHE;
+Say a user configured the pipeline to enable mainpath and leave selfpath
+disconnected, they would call STREAMON for the mainpath cap dev and the
+ISP would start. However they could then call STREAMON for the selfpath,
+and without this fix the video_device_pipeline_start would return success.
+This is problematic since that path is actually disconnected in the media
+graph and not validated, so neither the ISP-to-resizer nor the resizer-to-cap
+format and dimensions have been checked. Yet rkisp1_sp_config would then
+fetch the cap dev's format and write to registers.
 
-Why do we care about 'prot' at all for IOMMU_RESV_RESERVED regions? This
-is just about the IOVA allocation, so I think we should just pass 0 for
-the prot.
+If the link was originally enabled to the selfpath, it would undergo the usual
+pipeline validation. In rkisp1 specifically, they then allow both paths to be
+started/stopped individually at runtime, which I suppose is similar to the
+usecase you described. I don't see any existing examples where a dynamic link
+can be enabled on a pipeline that is already enabled, in fact I don't see any
+drivers using MEDIA_LNK_FL_DYNAMIC at present. This change would prevent such
+behaviour, but validating that newly enabled link and any downstream entities
+would require additional changes.
 
-> +	list_for_each_entry_safe(pos, next_range, &ranges, node) {
-> +		if (pos->start > next) {
-> +			region = iommu_alloc_resv_region(next, pos->start - next, prot,
-> +							 IOMMU_RESV_RESERVED, GFP_KERNEL);
-> +			if (region)
-> +				list_add_tail(&region->list, list);
-> +		}
-> +
-> +		if (pos->end >= PHYS_ADDR_MAX - 1)
-> +			goto exit;
-> +
-> +		if (pos->end >= next)
-> +			next = pos->end + 1;
-> +
-> +		list_del(&pos->node);
-> +		kfree(pos);
-> +	}
-> +
-> +	region = iommu_alloc_resv_region(next, PHYS_ADDR_MAX - next,
-> +					 prot, IOMMU_RESV_RESERVED, GFP_KERNEL);
-> +	if (region)
-> +		list_add_tail(&region->list, list);
+It could be a case that in the future this fix is dropped to allow such
+usecases, but doing so would require further changes to handle validation
+of the newly attached entities.
 
-Does the list of regions ever get checked for consistency? For example,
-if we have overlapping regions, or if somebody tries to reserve the
-MSI_IOVA_BASE etc?
+> 
+>> +
+>>  		pipe->start_count++;
+>>  		return 0;
+>>  	}
+>>
+> 
 
-Will
+Thanks,
+Anthony
