@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.25.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399111;
-	b=XLRXRBVIbdRVnan3kYvKXDRDqN+1yGFTXsboOiNJA9jgshuxJ/RUTwyHAk6qu5mxRV4B
-	 LhKUrjLdoISMNM2MeJTFYSn/+mmB2aDSfX8BoBgD1WrUDCC2NNQ0RphNSNH0AY8+vLXvI
-	 8s/yLX7LLZtq4GuzMbQ7yVqKgfTKQshooE/zmvr/HHXmBrWiME0+4lI+j+tfKo2NhjmJN
-	 IgckTbpf9zpnMJ/rN5QPdQc2oBZUlv0xzQdj8tIVleiMhIAueZHJt318fe38SJ5Azhb7C
-	 KhgQe+aPkqfvG/gWH6q+o4z8Uc4/du97UYgWbYv/naS+cMS0v9ypUJWF1ebW773APQQ==
+	t=1796400316;
+	b=0cbH/LeqADJieSrhqOTljAmrKMdh8sJ5xRF6yeHGWz5dijmAVJh00/vrOEGgM/zXQ2Fn
+	 MKQHo+m6TFwCTQnuWS58YbB+DJEOXg0G4TmpFTUIfmaRtYd/34cm7RVf0XzZpdPHu54jm
+	 6kWCTC9ZvZU4C2QVFMtuy8C789zDpuRfHHGOAOpc1mkOAiNvLSlqokLiaEQ10eT7LncPA
+	 dv6L+HyHHv6VoDhJ8LKyhkONuS6q693rIyRPNb7F//F7R9hWNizQ69YAW1pn1KotdRkfI
+	 uMHvhi5WXjB1exRMI9KFKZhBMRYoKUSBxo0Tel2wpoAT75lzbfGDsc+SxovwI8iO50A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399111;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Infomaniak-Routing;
-	bh=XT1yletbR6b9FDC03ZAyr8E/s6YfIf7AmpITxN8lUdY=;
-	b=p8Ou7EInyor7h741lo4/xxLf8IXg/lNNzIxrKkxm5sAuUqyuRiPHmAAIdeF43sJuMoJ7
-	 awjPZZu4CEHAL38DpxdAAzjY8xYyymJzXk07E07/EG1RXH+U9bcbAynfZaYWfAcbcbPIU
-	 VvomwvbUreB6ki6FiI1kq6Oolr4fvhWf1maV48wurtShY39AxYPD7yQucf9OpMd0lXO8U
-	 UN4GVHLFR8GC0KaBcAKqHZAte1tpqCOMdByK7rZjNOkBFixBEdhH2pd3KjMYdoBjBHoL3
-	 ZWem/5vnB6208QRJIbC+wIVRlQkjUmMZxTBf4ok2hyimeAJnmn3sRV9+6rIbTtnYPKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400316;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=DZCqiU0XtgzSHiHiHnUvAYq+vKgBGT4U7sDg/rRMnsw=;
+	b=EuHT0GFhXDx3GUS/7l8VpreEsxeEGG5m4Vp8kAGCCe392Bapgx0vWLpK8PzCR8LpOKcl
+	 nSm16W36gXG7kbcjYfVhOAXyyps0BGUkJJQc2C5tCKQnp+8ZaXFQ3JpHwOF2XL9V1FdC5
+	 oxNl/pwdGDbg/ELvO+r6UHkX4Sym/jL8ouLuIzl7rKjsuu6MD/DCcjr6hcYwpysAPsE5S
+	 ohSc57T82JIuwWxEKJHutG3pQUdmpZpkmdK6C7bydSL3vq2/x+qyonaRRMK3W5h/O7JOD
+	 5OYeCiq7tmFayqzRczcGlZ8YrwEf5/EouVORvyOYSDvkU/qFuymPCdasCr5xq1SF2Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mahoux.fr;
-	spf=pass smtp.mailfrom=mahoux.fr;
-	dkim=pass header.d=mahoux.fr header.i=@mahoux.fr header.a=rsa-sha256 header.s=20231119 header.b=hGskTUIf;
-	arc=none smtp.remote-ip=185.125.25.14
-Received: from smtp-190e.mail.infomaniak.ch (smtp-190e.mail.infomaniak.ch [185.125.25.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC447606A322
-	for <linux-media@vger.kernel.org>; Fri,  4 Dec 2026 15:45:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC447606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mahoux.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mahoux.fr
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mahoux.fr header.i=@mahoux.fr header.a=rsa-sha256 header.s=20231119 header.b=hGskTUIf
-Received: from smtp-3-0001.mail.infomaniak.ch (smtp-3-0001.mail.infomaniak.ch [10.4.36.108])
-	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jgwmZ5dyQzwq1;
-	Fri,  4 Dec 2026 16:45:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mahoux.fr;
-	s=20231119; t=1796399102;
-	bh=XT1yletbR6b9FDC03ZAyr8E/s6YfIf7AmpITxN8lUdY=;
-	h=From:Date:Subject:To:Cc:From;
-	b=hGskTUIfbd0+trKcmzyEDtW3Imew8DYKoRSqA1Cik55HrkRs+HYWIYfiCzqlJVcDr
-	 bdZgTPddXaloeq8vfgYF/s3dgJmBub24EUcOszsUQMa5ZRhwnl761bZr+4C+d4BIit
-	 vnQ/hqm6QfGpNw7kP/AqBGte8qq2AbHj6sSCg5EDJ8KIM0Zy2nkL1i+rXxNay6y0Jn
-	 6lsyL7AifPx4JoxRt+YwPCXM+Q7y09hQTTQSYEocXPDnIN6EVD///RRqFpcbyyQ5Bg
-	 9pVbz0fmG4uiK5ZE27wU0qsWI/wgZCygwquN8KNs0d8wN1bFsMlJkvasrVsgLoCLjK
-	 gHJLpTJb3oUiA==
-Received: from unknown by smtp-3-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jgwmX5FVxzBkq;
-	Fri,  4 Dec 2026 16:45:00 +0100 (CET)
-From: Romain Mahoux <romain@mahoux.fr>
-Date: Fri, 04 Dec 2026 16:44:11 +0100
-Subject: [PATCH] media: mediatek: vpu: Prefix IPI IDs with MTK_VPU_
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DD670606A322;
+	Fri,  4 Dec 2026 16:05:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD670606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=DZCqiU0Xtg
+	zSHiHiHnUvAYq+vKgBGT4U7sDg/rRMnsw=; b=0EnzJOQXwOYMi3NwoRb218ZL2W
+	D5EIQN9Zv7zoDoScKk9os2WyRdQZU3kMFazhI6K/eH05yFgbcmHa7ulUQHJMm1cW
+	oCFpkXQygSEehflCCF6BUoM36ODoFJpEk0y6cKY3PWKr+5PeMFIaUZRdsL3ZtSdI
+	27IJO42GHXp9eNJNU=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkC20Pav5BJrocWNAg--.15481S2;
+	Sat, 05 Dec 2026 00:05:04 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Sean Young <sean@mess.org>,
+	Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH] media: ir_toy: fix urb resubmission on transmit
+Date: Sat,  5 Dec 2026 00:05:02 +0800
+Message-Id: <20261204160502.16309-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -61,350 +58,171 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261204-mtk-vpu-prefix-v1-1-d4fe7f94d47f@mahoux.fr>
-X-B4-Tracking: v=1; b=H4sIAMrfEmsC/yXMyw5AMBCF4VeRWZukbdzqVcSCGgxxSYtIxLsrl
- t9Jzn+BI8vkIA8usHSw42X2kGEApq/mjpAbb1BCJVKJCKdtxGPdcbXU8olap1rHJpOibcCf/vk
- LFuVvt9cDme2twH0/Ic18eHIAAAA=
-X-Change-ID: 20261204-mtk-vpu-prefix-997995c810fd
-To: Minghsiu Tsai <minghsiu.tsai@mediatek.com>, 
- Houlong Wei <houlong.wei@mediatek.com>, 
- Andrew-CT Chen <andrew-ct.chen@mediatek.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Tiffany Lin <tiffany.lin@mediatek.com>, 
- Yunfei Dong <yunfei.dong@mediatek.com>
-Cc: Guo Ren <guoren@kernel.org>, Nicolas Dufresne <nicolas@ndufresne.ca>, 
- linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
- Romain Mahoux <romain@mahoux.fr>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796399100; l=13190;
- i=romain@mahoux.fr; s=20261204; h=from:subject:message-id;
- bh=wg2ntONsTkEy6chcRugMmDI2Y/ogZF0oqU4RcjrSsT8=;
- b=7FKh8Q64fAgrk3IV4TZ9vruSqOMGJmEwhPqi57OlJPRmENToXO+HxFN9KJ08CzyagKP4wJBK/
- 63euOD5KminD0wSKJoX7YcAUqyqG3IPiyu5v0uZdwV/9M/8Wann4Q/y
-X-Developer-Key: i=romain@mahoux.fr; a=ed25519;
- pk=H5w3+CEaZhj50N3EdwB956Z3dqmDcC12CWMn4xzlg3Y=
-X-Infomaniak-Routing: alpha
+X-CM-TRANSID:BrQMCkC20Pav5BJrocWNAg--.15481S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxGr4DuF4xZrW5tr4UuryrtFb_yoWrtF1fpa
+	90q3ySkF4DJF17Jr17Ar4I9FyYva1kXF9rKa98W3s8JFnrGr1kJ348Ka4Fqr1DJrZ7Cry2
+	yrn8tFWUKa1UCrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Fb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Jr0_Gr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28I
+	cVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx
+	0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY
+	1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_JwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4
+	IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1r
+	MI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJV
+	WUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j
+	6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcS
+	sGvfC2KfnxnUUI43ZEXa7IU0H5lUUUUUU==
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQURD2sS11oIoAAAsG
 
-The IPI IDs used by the MediaTek media drivers, such as IPI_MDP, have
-generic names that can conflict with identifiers defined in other
-headers. The former IPI_MAX already clashed with the RISC-V IPI_MAX
-from asm/smp.h, and was renamed to IPI_VPU_MAX in commit d1d2645e755b
-("media: mtk-vpu: rename IPI_MAX to IPI_VPU_MAX").
+The driver uses a single out urb for commands and tx data.  A command is
+completed by a response on the in endpoint, but that response does not
+guarantee that the out urb has been given back by the host controller.
+The in endpoint handler also submits tx chunks directly.
 
-Prefix all of them with MTK_VPU_IPI_, consistent with the SCP_IPI_
-names used by the MediaTek SCP driver.
+So when the device delays an out transfer, for example by NAKing it, the
+driver can submit the out urb while it is still active.  usb_submit_urb()
+rejects this with a warning and -EBUSY; the transmission then fails and
+the driver tries to reset an already confused device.
 
-No functional change intended.
+Check whether the out urb is still active before submitting a tx chunk,
+and submit the chunk from the out completion if it is.  Before starting a
+command, drop any pending chunk and wait for the out urb to be released.
 
-Suggested-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
-Link: https://lore.kernel.org/all/arDSR9S3tZPB91Zm@monoceros/
-Signed-off-by: Romain Mahoux <romain@mahoux.fr>
+Fixes: 261463dbc34f ("media: rc: add support for Infrared Toy and IR Droid devices")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 ---
-Follow-up to the IPI_MAX discussion in the thread linked below:
-https://lore.kernel.org/all/arDSR9S3tZPB91Zm@monoceros/
+This was found with syzkaller against a virtual USB IR Toy device.  The
+warning was observed on 7.3.5, and the code is unchanged in v7.4-rc5 and
+media-committers next.
 
-Build-tested with allmodconfig on arm64 and riscv (LLVM=1), no new warnings.
----
- drivers/media/platform/mediatek/mdp/mtk_mdp_ipi.h  |  6 ++--
- drivers/media/platform/mediatek/mdp/mtk_mdp_vpu.c  | 12 +++++---
- .../mediatek/vcodec/decoder/vdec/vdec_h264_if.c    |  2 +-
- .../mediatek/vcodec/decoder/vdec/vdec_vp8_if.c     |  2 +-
- .../mediatek/vcodec/decoder/vdec/vdec_vp9_if.c     |  2 +-
- .../mediatek/vcodec/encoder/venc/venc_h264_if.c    |  2 +-
- .../mediatek/vcodec/encoder/venc/venc_vp8_if.c     |  2 +-
- drivers/media/platform/mediatek/vpu/mtk_vpu.c      | 18 +++++------
- drivers/media/platform/mediatek/vpu/mtk_vpu.h      | 36 +++++++++++-----------
- 9 files changed, 42 insertions(+), 40 deletions(-)
+The change was compile-tested with CONFIG_IR_TOY=y only.
 
-diff --git a/drivers/media/platform/mediatek/mdp/mtk_mdp_ipi.h b/drivers/media/platform/mediatek/mdp/mtk_mdp_ipi.h
-index 9744e00b0066..f18a56794970 100644
---- a/drivers/media/platform/mediatek/mdp/mtk_mdp_ipi.h
-+++ b/drivers/media/platform/mediatek/mdp/mtk_mdp_ipi.h
-@@ -25,7 +25,7 @@ enum mdp_ipi_msgid {
- /**
-  * struct mdp_ipi_init - for AP_MDP_INIT
-  * @msg_id   : AP_MDP_INIT
-- * @ipi_id   : IPI_MDP
-+ * @ipi_id   : MTK_VPU_IPI_MDP
-  * @ap_inst  : AP mtk_mdp_vpu address
-  */
- struct mdp_ipi_init {
-@@ -37,7 +37,7 @@ struct mdp_ipi_init {
- /**
-  * struct mdp_ipi_comm - for AP_MDP_PROCESS, AP_MDP_DEINIT
-  * @msg_id        : AP_MDP_PROCESS, AP_MDP_DEINIT
-- * @ipi_id        : IPI_MDP
-+ * @ipi_id        : MTK_VPU_IPI_MDP
-  * @ap_inst       : AP mtk_mdp_vpu address
-  * @vpu_inst_addr : VPU MDP instance address
-  * @padding       : Alignment padding
-@@ -53,7 +53,7 @@ struct mdp_ipi_comm {
- /**
-  * struct mdp_ipi_comm_ack - for VPU_MDP_DEINIT_ACK, VPU_MDP_PROCESS_ACK
-  * @msg_id        : VPU_MDP_DEINIT_ACK, VPU_MDP_PROCESS_ACK
-- * @ipi_id        : IPI_MDP
-+ * @ipi_id        : MTK_VPU_IPI_MDP
-  * @ap_inst       : AP mtk_mdp_vpu address
-  * @vpu_inst_addr : VPU MDP instance address
-  * @status        : VPU execution result
-diff --git a/drivers/media/platform/mediatek/mdp/mtk_mdp_vpu.c b/drivers/media/platform/mediatek/mdp/mtk_mdp_vpu.c
-index 378a1cba0144..d22b8c113c73 100644
---- a/drivers/media/platform/mediatek/mdp/mtk_mdp_vpu.c
-+++ b/drivers/media/platform/mediatek/mdp/mtk_mdp_vpu.c
-@@ -63,7 +63,7 @@ int mtk_mdp_vpu_register(struct platform_device *pdev)
- 	struct mtk_mdp_dev *mdp = platform_get_drvdata(pdev);
+ drivers/media/rc/ir_toy.c | 54 ++++++++++++++++++++++++++++-----------
+ 1 file changed, 39 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/media/rc/ir_toy.c b/drivers/media/rc/ir_toy.c
+index 58b23d08a897..9633ae04317c 100644
+--- a/drivers/media/rc/ir_toy.c
++++ b/drivers/media/rc/ir_toy.c
+@@ -68,6 +68,7 @@ struct irtoy {
+ 
+ 	void *tx_buf;
+ 	uint tx_len;
++	uint tx_pending;	/* chunk to send once urb_out is idle */
+ 
+ 	uint emitted;
+ 	uint hw_version;
+@@ -77,6 +78,24 @@ struct irtoy {
+ 	char phys[64];
+ };
+ 
++static void irtoy_tx_submit(struct irtoy *irtoy, uint len)
++{
++	int err;
++
++	memcpy(irtoy->out, irtoy->tx_buf, len);
++	irtoy->urb_out->transfer_buffer_length = len;
++	err = usb_submit_urb(irtoy->urb_out, GFP_ATOMIC);
++	if (err) {
++		dev_err(irtoy->dev, "fail to submit tx buf urb: %d\n", err);
++		irtoy->state = STATE_IRDATA;
++		complete(&irtoy->command_done);
++		return;
++	}
++
++	irtoy->tx_buf += len;
++	irtoy->tx_len -= len;
++}
++
+ static void irtoy_response(struct irtoy *irtoy, u32 len)
+ {
+ 	switch (irtoy->state) {
+@@ -165,7 +184,6 @@ static void irtoy_response(struct irtoy *irtoy, u32 len)
+ 			// send next part of tx buffer
+ 			uint space = irtoy->in[0];
+ 			uint buf_len;
+-			int err;
+ 
+ 			if (len != 1 || space > MAX_PACKET || space == 0) {
+ 				dev_dbg(irtoy->dev, "packet length expected: %*phN\n",
+@@ -175,22 +193,13 @@ static void irtoy_response(struct irtoy *irtoy, u32 len)
+ 
+ 			buf_len = min(space, irtoy->tx_len);
+ 
+-			dev_dbg(irtoy->dev, "remaining:%u sending:%u\n",
+-				irtoy->tx_len, buf_len);
+-
+-			memcpy(irtoy->out, irtoy->tx_buf, buf_len);
+-			irtoy->urb_out->transfer_buffer_length = buf_len;
+-			err = usb_submit_urb(irtoy->urb_out, GFP_ATOMIC);
+-			if (err != 0) {
+-				dev_err(irtoy->dev, "fail to submit tx buf urb: %d\n",
+-					err);
+-				irtoy->state = STATE_IRDATA;
+-				complete(&irtoy->command_done);
++			/* urb_out may still be active; the out completion sends it */
++			if (irtoy->urb_out->hcpriv) {
++				irtoy->tx_pending = buf_len;
+ 				break;
+ 			}
+ 
+-			irtoy->tx_buf += buf_len;
+-			irtoy->tx_len -= buf_len;
++			irtoy_tx_submit(irtoy, buf_len);
+ 		}
+ 		break;
+ 	}
+@@ -206,6 +215,13 @@ static void irtoy_out_callback(struct urb *urb)
+ 	} else {
+ 		dev_warn(irtoy->dev, "out urb status: %d\n", urb->status);
+ 	}
++
++	if (irtoy->tx_pending && irtoy->state == STATE_TX) {
++		uint len = irtoy->tx_pending;
++
++		irtoy->tx_pending = 0;
++		irtoy_tx_submit(irtoy, len);
++	}
+ }
+ 
+ static void irtoy_in_callback(struct urb *urb)
+@@ -238,6 +254,11 @@ static int irtoy_command(struct irtoy *irtoy, const u8 *cmd, int cmd_len,
+ {
  	int err;
  
--	err = vpu_ipi_register(mdp->vpu_dev, IPI_MDP,
-+	err = vpu_ipi_register(mdp->vpu_dev, MTK_VPU_IPI_MDP,
- 			       mtk_mdp_vpu_ipi_handler, "mdp_vpu", NULL);
- 	if (err)
- 		dev_err(&mdp->pdev->dev,
-@@ -99,10 +99,11 @@ static int mtk_mdp_vpu_send_ap_ipi(struct mtk_mdp_vpu *vpu, uint32_t msg_id)
- 	struct mdp_ipi_comm msg;
++	/* the in endpoint can complete the command before urb_out is idle */
++	irtoy->tx_pending = 0;
++	irtoy->state = STATE_IRDATA;
++	usb_kill_urb(irtoy->urb_out);
++
+ 	init_completion(&irtoy->command_done);
  
- 	msg.msg_id = msg_id;
--	msg.ipi_id = IPI_MDP;
-+	msg.ipi_id = MTK_VPU_IPI_MDP;
- 	msg.vpu_inst_addr = vpu->inst_addr;
- 	msg.ap_inst = (unsigned long)vpu;
--	err = mtk_mdp_vpu_send_msg((void *)&msg, sizeof(msg), vpu, IPI_MDP);
-+	err = mtk_mdp_vpu_send_msg((void *)&msg, sizeof(msg), vpu,
-+				   MTK_VPU_IPI_MDP);
- 	if (!err && vpu->failure)
- 		err = -EINVAL;
+ 	irtoy->state = state;
+@@ -246,11 +267,14 @@ static int irtoy_command(struct irtoy *irtoy, const u8 *cmd, int cmd_len,
+ 	irtoy->urb_out->transfer_buffer_length = cmd_len;
  
-@@ -118,9 +119,10 @@ int mtk_mdp_vpu_init(struct mtk_mdp_vpu *vpu)
- 	vpu->pdev = ctx->mdp_dev->vpu_dev;
+ 	err = usb_submit_urb(irtoy->urb_out, GFP_KERNEL);
+-	if (err != 0)
++	if (err != 0) {
++		irtoy->state = STATE_IRDATA;
+ 		return err;
++	}
  
- 	msg.msg_id = AP_MDP_INIT;
--	msg.ipi_id = IPI_MDP;
-+	msg.ipi_id = MTK_VPU_IPI_MDP;
- 	msg.ap_inst = (unsigned long)vpu;
--	err = mtk_mdp_vpu_send_msg((void *)&msg, sizeof(msg), vpu, IPI_MDP);
-+	err = mtk_mdp_vpu_send_msg((void *)&msg, sizeof(msg), vpu,
-+				   MTK_VPU_IPI_MDP);
- 	if (!err && vpu->failure)
- 		err = -EINVAL;
- 
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_if.c
-index a95327388f57..09db52fbfc4d 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_if.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_if.c
-@@ -276,7 +276,7 @@ static int vdec_h264_init(struct mtk_vcodec_dec_ctx *ctx)
- 
- 	inst->ctx = ctx;
- 
--	inst->vpu.id = IPI_VDEC_H264;
-+	inst->vpu.id = MTK_VPU_IPI_VDEC_H264;
- 	inst->vpu.ctx = ctx;
- 
- 	err = vpu_dec_init(&inst->vpu);
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp8_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp8_if.c
-index fd15d462b168..368521a1c54a 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp8_if.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp8_if.c
-@@ -396,7 +396,7 @@ static int vdec_vp8_init(struct mtk_vcodec_dec_ctx *ctx)
- 
- 	inst->ctx = ctx;
- 
--	inst->vpu.id = IPI_VDEC_VP8;
-+	inst->vpu.id = MTK_VPU_IPI_VDEC_VP8;
- 	inst->vpu.ctx = ctx;
- 
- 	err = vpu_dec_init(&inst->vpu);
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_if.c
-index 80554b2c26c0..342e7c86240c 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_if.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_if.c
-@@ -783,7 +783,7 @@ static int vdec_vp9_init(struct mtk_vcodec_dec_ctx *ctx)
- 	inst->total_frm_cnt = 0;
- 	inst->ctx = ctx;
- 
--	inst->vpu.id = IPI_VDEC_VP9;
-+	inst->vpu.id = MTK_VPU_IPI_VDEC_VP9;
- 	inst->vpu.ctx = ctx;
- 
- 	if (vpu_dec_init(&inst->vpu)) {
-diff --git a/drivers/media/platform/mediatek/vcodec/encoder/venc/venc_h264_if.c b/drivers/media/platform/mediatek/vcodec/encoder/venc/venc_h264_if.c
-index d2f4d732d2f7..7c99bf0ebfa1 100644
---- a/drivers/media/platform/mediatek/vcodec/encoder/venc/venc_h264_if.c
-+++ b/drivers/media/platform/mediatek/vcodec/encoder/venc/venc_h264_if.c
-@@ -597,7 +597,7 @@ static int h264_enc_init(struct mtk_vcodec_enc_ctx *ctx)
- 	if (is_ext)
- 		inst->vpu_inst.id = SCP_IPI_VENC_H264;
- 	else
--		inst->vpu_inst.id = IPI_VENC_H264;
-+		inst->vpu_inst.id = MTK_VPU_IPI_VENC_H264;
- 
- 	inst->hw_base = mtk_vcodec_get_reg_addr(inst->ctx->dev->reg_base, VENC_SYS);
- 
-diff --git a/drivers/media/platform/mediatek/vcodec/encoder/venc/venc_vp8_if.c b/drivers/media/platform/mediatek/vcodec/encoder/venc/venc_vp8_if.c
-index f739fd5fafcc..f429f3797a52 100644
---- a/drivers/media/platform/mediatek/vcodec/encoder/venc/venc_vp8_if.c
-+++ b/drivers/media/platform/mediatek/vcodec/encoder/venc/venc_vp8_if.c
-@@ -322,7 +322,7 @@ static int vp8_enc_init(struct mtk_vcodec_enc_ctx *ctx)
- 
- 	inst->ctx = ctx;
- 	inst->vpu_inst.ctx = ctx;
--	inst->vpu_inst.id = IPI_VENC_VP8;
-+	inst->vpu_inst.id = MTK_VPU_IPI_VENC_VP8;
- 	inst->hw_base = mtk_vcodec_get_reg_addr(inst->ctx->dev->reg_base, VENC_LT_SYS);
- 
- 	ret = vpu_enc_init(&inst->vpu_inst);
-diff --git a/drivers/media/platform/mediatek/vpu/mtk_vpu.c b/drivers/media/platform/mediatek/vpu/mtk_vpu.c
-index 437ad492374f..3505d3dfa02d 100644
---- a/drivers/media/platform/mediatek/vpu/mtk_vpu.c
-+++ b/drivers/media/platform/mediatek/vpu/mtk_vpu.c
-@@ -211,7 +211,7 @@ struct mtk_vpu {
- 	struct vpu_regs reg;
- 	struct vpu_run run;
- 	struct vpu_wdt wdt;
--	struct vpu_ipi_desc ipi_desc[IPI_VPU_MAX];
-+	struct vpu_ipi_desc ipi_desc[MTK_VPU_IPI_MAX];
- 	struct share_obj __iomem *recv_buf;
- 	struct share_obj __iomem *send_buf;
- 	struct device *dev;
-@@ -221,7 +221,7 @@ struct mtk_vpu {
- 	struct mutex vpu_mutex; /* for protecting vpu data data structure */
- 	u32 wdt_refcnt;
- 	wait_queue_head_t ack_wq;
--	bool ipi_id_ack[IPI_VPU_MAX];
-+	bool ipi_id_ack[MTK_VPU_IPI_MAX];
- };
- 
- static inline void vpu_cfg_writel(struct mtk_vpu *vpu, u32 val, u32 offset)
-@@ -296,7 +296,7 @@ int vpu_ipi_register(struct platform_device *pdev,
- 		return -EPROBE_DEFER;
+ 	if (!wait_for_completion_timeout(&irtoy->command_done,
+ 					 msecs_to_jiffies(TIMEOUT))) {
++		irtoy->state = STATE_IRDATA;
+ 		usb_kill_urb(irtoy->urb_out);
+ 		return -ETIMEDOUT;
  	}
- 
--	if (id < IPI_VPU_MAX && handler) {
-+	if (id < MTK_VPU_IPI_MAX && handler) {
- 		ipi_desc = vpu->ipi_desc;
- 		ipi_desc[id].name = name;
- 		ipi_desc[id].handler = handler;
-@@ -319,7 +319,7 @@ int vpu_ipi_send(struct platform_device *pdev,
- 	unsigned long timeout;
- 	int ret = 0;
- 
--	if (id <= IPI_VPU_INIT || id >= IPI_VPU_MAX ||
-+	if (id <= MTK_VPU_IPI_INIT || id >= MTK_VPU_IPI_MAX ||
- 	    len > sizeof(send_obj->share_buf) || !buf) {
- 		dev_err(vpu->dev, "failed to send ipi message\n");
- 		return -EINVAL;
-@@ -748,10 +748,10 @@ static void vpu_ipi_handler(struct mtk_vpu *vpu)
- 	s32 id = readl(&rcv_obj->id);
- 
- 	memcpy_fromio(data, rcv_obj->share_buf, sizeof(data));
--	if (id < IPI_VPU_MAX && ipi_desc[id].handler) {
-+	if (id < MTK_VPU_IPI_MAX && ipi_desc[id].handler) {
- 		ipi_desc[id].handler(data, readl(&rcv_obj->len),
- 				     ipi_desc[id].priv);
--		if (id > IPI_VPU_INIT) {
-+		if (id > MTK_VPU_IPI_INIT) {
- 			vpu->ipi_id_ack[id] = true;
- 			wake_up(&vpu->ack_wq);
- 		}
-@@ -869,10 +869,10 @@ static int mtk_vpu_probe(struct platform_device *pdev)
- 	}
- 
- 	/* register vpu initialization IPI */
--	ret = vpu_ipi_register(pdev, IPI_VPU_INIT, vpu_init_ipi_handler,
-+	ret = vpu_ipi_register(pdev, MTK_VPU_IPI_INIT, vpu_init_ipi_handler,
- 			       "vpu_init", vpu);
- 	if (ret) {
--		dev_err(dev, "Failed to register IPI_VPU_INIT\n");
-+		dev_err(dev, "Failed to register MTK_VPU_IPI_INIT\n");
- 		goto vpu_mutex_destroy;
- 	}
- 
-@@ -934,7 +934,7 @@ static int mtk_vpu_probe(struct platform_device *pdev)
- #ifdef CONFIG_DEBUG_FS
- 	debugfs_remove(vpu_debugfs);
- #endif
--	memset(vpu->ipi_desc, 0, sizeof(struct vpu_ipi_desc) * IPI_VPU_MAX);
-+	memset(vpu->ipi_desc, 0, sizeof(struct vpu_ipi_desc) * MTK_VPU_IPI_MAX);
- vpu_mutex_destroy:
- 	mutex_destroy(&vpu->vpu_mutex);
- disable_vpu_clk:
-diff --git a/drivers/media/platform/mediatek/vpu/mtk_vpu.h b/drivers/media/platform/mediatek/vpu/mtk_vpu.h
-index 44ab631ec904..f2ea880c7a3a 100644
---- a/drivers/media/platform/mediatek/vpu/mtk_vpu.h
-+++ b/drivers/media/platform/mediatek/vpu/mtk_vpu.h
-@@ -24,43 +24,43 @@ typedef void (*ipi_handler_t) (void *data,
- /**
-  * enum ipi_id - the id of inter-processor interrupt
-  *
-- * @IPI_VPU_INIT:	 The interrupt from vpu is to notfiy kernel
-+ * @MTK_VPU_IPI_INIT:	 The interrupt from vpu is to notfiy kernel
-  *			 VPU initialization completed.
-- *			 IPI_VPU_INIT is sent from VPU when firmware is
-- *			 loaded. AP doesn't need to send IPI_VPU_INIT
-+ *			 MTK_VPU_IPI_INIT is sent from VPU when firmware is
-+ *			 loaded. AP doesn't need to send MTK_VPU_IPI_INIT
-  *			 command to VPU.
-  *			 For other IPI below, AP should send the request
-  *			 to VPU to trigger the interrupt.
-- * @IPI_VDEC_H264:	 The interrupt from vpu is to notify kernel to
-+ * @MTK_VPU_IPI_VDEC_H264:	 The interrupt from vpu is to notify kernel to
-  *			 handle H264 vidoe decoder job, and vice versa.
-  *			 Decode output format is always MT21 no matter what
-  *			 the input format is.
-- * @IPI_VDEC_VP8:	 The interrupt from is to notify kernel to
-+ * @MTK_VPU_IPI_VDEC_VP8:	 The interrupt from is to notify kernel to
-  *			 handle VP8 video decoder job, and vice versa.
-  *			 Decode output format is always MT21 no matter what
-  *			 the input format is.
-- * @IPI_VDEC_VP9:	 The interrupt from vpu is to notify kernel to
-+ * @MTK_VPU_IPI_VDEC_VP9:	 The interrupt from vpu is to notify kernel to
-  *			 handle VP9 video decoder job, and vice versa.
-  *			 Decode output format is always MT21 no matter what
-  *			 the input format is.
-- * @IPI_VENC_H264:	 The interrupt from vpu is to notify kernel to
-+ * @MTK_VPU_IPI_VENC_H264:	 The interrupt from vpu is to notify kernel to
-  *			 handle H264 video encoder job, and vice versa.
-- * @IPI_VENC_VP8:	 The interrupt fro vpu is to notify kernel to
-+ * @MTK_VPU_IPI_VENC_VP8:	 The interrupt fro vpu is to notify kernel to
-  *			 handle VP8 video encoder job,, and vice versa.
-- * @IPI_MDP:		 The interrupt from vpu is to notify kernel to
-+ * @MTK_VPU_IPI_MDP:	 The interrupt from vpu is to notify kernel to
-  *			 handle MDP (Media Data Path) job, and vice versa.
-- * @IPI_VPU_MAX:	 The maximum VPU IPI number
-+ * @MTK_VPU_IPI_MAX:	 The maximum VPU IPI number
-  */
- 
- enum ipi_id {
--	IPI_VPU_INIT = 0,
--	IPI_VDEC_H264,
--	IPI_VDEC_VP8,
--	IPI_VDEC_VP9,
--	IPI_VENC_H264,
--	IPI_VENC_VP8,
--	IPI_MDP,
--	IPI_VPU_MAX,
-+	MTK_VPU_IPI_INIT = 0,
-+	MTK_VPU_IPI_VDEC_H264,
-+	MTK_VPU_IPI_VDEC_VP8,
-+	MTK_VPU_IPI_VDEC_VP9,
-+	MTK_VPU_IPI_VENC_H264,
-+	MTK_VPU_IPI_VENC_VP8,
-+	MTK_VPU_IPI_MDP,
-+	MTK_VPU_IPI_MAX,
- };
- 
- /**
-
----
-base-commit: 50d38f9c1359c0bd13963cc6bc09f4323ee212a2
-change-id: 20261204-mtk-vpu-prefix-997995c810fd
-
-Best regards,
---  
-Romain Mahoux <romain@mahoux.fr>
+-- 
+2.34.1
 
