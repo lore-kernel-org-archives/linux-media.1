@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392216;
-	b=f559PW/G12pt45upR5XGjOj2UcrGu4Bd6a0+IEFkeoUB35mM/8NMQEmoz6i8P4ALAgHB
-	 D9Vpw64cTWC9/6pBpmD4OnT/e7/ahx5eafWK2MCiU8fQbUgQ2HCONYUQylLCFrTSDi7wO
-	 IUhZXV/vIDC03IfF8uBQTJVhTmoj8JOAeFqyPLMyknh38hg57EewGhyB/peRrrvT7VUkB
-	 UCdIeV/hk6/v5ZSbxWBOZwDYCwpVYHngrgyJN9WNjhd0VNAPxXWSOBtatXSUQRQ1HCpSu
-	 Ot4InP2rKqeP0sFhzc4b6mSCvk5OHmdM6yPSka90KwHnBVJDNFjLK9rwnD7zwPQ48bw==
+	t=1796392227;
+	b=eE3qbsxvgTcsfFKusWabl+ddXLpzpks37z3MwTBoXjYfA7l41svSeRKNUi8Se0gOO4Um
+	 4fyAZR0j1Md/lqpFgkrEZcB9FS+oBGVwttXla0SQdCtx9/bleYTOodXCH7Lfw0wrIOBpc
+	 ZaWguLIkuwOkGhcjvody/k+IpZDmSHnAAidYtsjwpUoRfaIbrRtKx5TdWo7tdYuFr8O43
+	 sfIsXo0hpD3MWD6ZsDjLjmOQmFdBDbCeHb8Y+vKuIuRU4pbnRDM+/Bwyz+cC8Cu2LlJqy
+	 2zDbgwZXXAGHh4uNCZ1Rrr8chRgo6aI4j3qJ5eQFplTPzPWO/hpXGwlw4urZjSl51cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392227;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=5G2bt+wLTOWnhijN2kn22UsjS+Fbag+zPGm7r7q1xa4=;
-	b=5Vhhz+oXpmNjU5FWmFdwmx2lg/HUKZjqzEgOtKB4bZ6rtG3z+VRyfPZPrFyQYxTEuUnA
-	 JM3cUtvMDyerCeeE1/gJdNBns5naMP2DG3T5aM3ox/mrDJ3DE/Xn8sBUn5bNGlHNdAriT
-	 gRCWoLey1qHnK5Z2e531Mc2YKTw3vvzFp4bwrR9gilZgJ6C9tVbsYYj8fH0uwE6wzYm6t
-	 7uXhDFksFeZhuoYZyiPHoex94Hn0QA5RZ6kysN8uwc1CvO32B+PthxhEvQhOK++aF/kXh
-	 3JyCKL7H3c+RxGTfqvmZCdlg5QffN81ucNZPUcnoaGWSExJWUq7OEnZ5CEV4khmGtQQ==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=7LYhrgWg5Uvrfd1BPhTtnO5rtsHm3Mjc9XbrCznNXDg=;
+	b=Xxl44R1fCp6bvGbTW0iFuWcccrO0/28x44VStr1MxGJsWljAHteBaqhoImeX1Q9QmalB
+	 XUr4bmELWHtrV+BuDf+6jfC04Bx4+gDIQVgPebTMY22BmgWpJRkphcOxfPbpTY1MZCYKI
+	 xCKakAV9iTh031ehjWTd924HeU4fKH8xeaB0vpaBM2kYhq97sAybmAdPddSTrZFeOjrNZ
+	 ldjNYXPsvf2ySAkWT4RYJmJE2J/jODWS/pPniJidiSso+Q+VuIa6YI//pOhkeMSDknlT0
+	 qP5BoVIOcYPv+8PuJ8PAsKA8fyY8D972i9/iWohZ4yqcaDnXN3WMIYGePzg61io4zdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jSFCXN1H;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GGLBy0K+;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39E3F606A680
-	for <linux-media@vger.kernel.org>; Fri,  4 Dec 2026 13:50:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39E3F606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92BD1606A689
+	for <linux-media@vger.kernel.org>; Fri,  4 Dec 2026 13:50:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92BD1606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jSFCXN1H
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cde1479f76fso463802a12.0
-        for <linux-media@vger.kernel.org>; Fri, 04 Dec 2026 05:50:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GGLBy0K+
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b542b4d7bcso470856a91.0
+        for <linux-media@vger.kernel.org>; Fri, 04 Dec 2026 05:50:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796392215; x=1796997015; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=5G2bt+wLTOWnhijN2kn22UsjS+Fbag+zPGm7r7q1xa4=;
-        b=jSFCXN1HGFa+2CUE0lwW0zmPcIqhDn4XDmppegUSqy2+F62DwQhkOWKTFqeuMuLdQZ
-         0MACurnZ9of1UryaZbP55Uaq5Y2LBpgXVb/oEwN0xEGBuIZVfNdtoc0og5AxkObGisPJ
-         D+W0PHruRCl0KcpsWINIHkINCWedDZfs+J6cvy3zGBTy3Kq9JLqpMkrhcuQdrDRzEO3p
-         3SGuFu5Fi9qJVT0FQyd9eP3MNUduiJkIO7DQbG05YaM9OV2xYEMhi6n73XHZ94S/fDsY
-         gceAFDrsp9G2+azoNdzujHrncsRdSdPZmia682HopugUkuzGyy9HJMeZOC298oVjj7fm
-         2Wfw==
+        d=gmail.com; s=20260707; t=1796392224; x=1796997024; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7LYhrgWg5Uvrfd1BPhTtnO5rtsHm3Mjc9XbrCznNXDg=;
+        b=GGLBy0K+sLUDRo9mRHXffL7WupoSqL74XBDYUi/SGiW2iHzDGzYAMZpP9IsMw3ECA0
+         1e2nz30oA0P6pJohMDK9s9fVHLApMLAN1ZSi69bJfC6wYqa4lHB168p5LObtnhi4v+Un
+         e/nAMbmaVvCpKM3kGdTQhmIYcEcg8xUP7Yx7ExRHGOv6FaGZ0iZvN9Coi5gKD0M/DoTM
+         K+UnEobvy3O4pe60nsJG8FKSztSqelGxx7RQaayRrcJVtkQec+MZq26ZfiVi6wby10kg
+         7zAY1SXZovQF8ZJnFqxfMoA8MOHqlzFbR/cPaiyVRRvbNXCgKvZ+Siu6ftcYxgLp7OTZ
+         k0eg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796392215; x=1796997015;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=5G2bt+wLTOWnhijN2kn22UsjS+Fbag+zPGm7r7q1xa4=;
-        b=a5Wbu3xj07p0xTAOJ+aT2qFgh3r9cDlDpsxC02tq9ImLh05BTwCYhdaqPcn8PZk4Wi
-         GsmFt2fhFEDzyXh/mpLY2ZHtgGY/NUqD8BVd84obB24I/LKEboZ8Oq5mCTsFB1ql4KH+
-         wvM8esdJOFeEDXpacrlM2JICKEhpKgOX/lbynXEtLQhnereR51faPGsbBeBz3GoY3fLG
-         zdjKRo6eZABddP4VKujNDLYaADmOfKYUHPNScJHhhxNUa0hIypLKEgSlCA3zw4Z4IPoD
-         sPuyg7r8ub3BZsy9tzJQfYiyhX7mCInFTG5dn8gkl1OVuW1bsqain3XvvbajWKetrC63
-         IqAQ==
-X-Forwarded-Encrypted: i=1; AL+hErEEKur/OzmI0qD3zI++mWWolD8sIvzzkYzbTYMxp2en1B9a8Q4sQCoS84GvRT0djaJ+NorQB92/3/o0zA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGsvcZDK1ifN0DCbsQBIW3qAT14+KbcqQ+zJrm1GEDZL+77zcu5
-	0xyIzei85DP/FDVIXrMPJ+AP1MvwYHPNCfZ7lCwNzPRgmy4Pi/It0lqu
-X-Gm-Gg: AZFdTZcC62jypP+dHAMUIZNEIM87KK1IIXWJ8VK+E/WZuC2qVoY55W6MKitjh6HzQ/I
-	bjGXJSWHQXLN4ot8kZYo1yh0pfOi/UrN9RqHNka1ynB5aRKZbsZw3OgMdY/EZCTrjIt0TovBZxz
-	7a8WU6hVJszNI1GYXkza8daqn4SCpmyQ/ylgTXdyasjASpsVUzlnh5Jmy4PYoQiuofL9HgGZifA
-	0FJ/TJ7uRkb53Z4KxqePVIvZq1u2TtHLwBEj1VrLE1JV4aKVOyTl4ODiU8hAJoQEqSfWczxqH85
-	MLy6UHzByTtexhM6gW+UeIIqUcgmDsc9DJ7y8u8vmRon28zBNLSEql7MYwCqXfaCuWa+qmL5Loe
-	XiGKsHc87KsXB6DVZj3m68W5+UlWmrcwBKj9oyoBs0nqYoun6tUImp3IDRctU0Wd6PCkhlH2yps
-	IthAVNKqTu7rJULXZdHaRAhw2u6nv61hMcQBlo9VL9OiYXMshYlzT2FEhK/IE7BuI8O/7scBnKl
-	7hz5pIZnHOrt0KI8EAuPKG1WG7+0xAI46BV2xyY2V72W74Y9KV0T0SHMQ2u6rWG30nsnaEjrL6y
-	KBsrrBhGmJSyqkXn8RjlyGqhi3Q6w0mHXaI=
-X-Received: by 2002:a17:90b:28d0:b0:3ad:aa1a:312e with SMTP id 98e67ed59e1d1-3b5e05493f2mr1854760a91.3.1796392215452;
-        Fri, 04 Dec 2026 05:50:15 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796392224; x=1796997024;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7LYhrgWg5Uvrfd1BPhTtnO5rtsHm3Mjc9XbrCznNXDg=;
+        b=rGq8wHFI+0xquvpN/VZGNk9v4b5ttQEMxNqYn673US0qw0LVbzT0hAnLxKiNZ+Lg6g
+         2WgQguNnzFLBiIdUJmv2aMzDlKNp90nkye6myCJI0Pxfgd4uHIqrbWZKIosQJzPqL3PZ
+         wMCZTZMu2UlT0ZfOKkfwFGSLlAoQGFUbGcR8TpoBfymUnODQMesQLPvLUooCaCFw7TGA
+         8p8vyqpY36Q6cJo1CPwJLEqO6I3IV87aaHPqWq9f6WlZKIbdNC7eJMU+yXeWdB+SWHFT
+         5Wj5/63Xk4G5W6YDp+4D4R4LPpOl/bNwln4ShdkET2A8Z/3IwxlbZcsotUdu4ynDVT3Z
+         bxsg==
+X-Forwarded-Encrypted: i=1; AL+hErGExAM581aaaUewMLGxwadgmztgZ+C+nrasMjvE2okJLj717josgSWaRc14iwe3D0w/YRyc9omU1JW4YA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGXC8q5YR73+BjgoTCw6NXP6oV6von7vv34iDKNsehGGyVV1xY2
+	GRQwo+crDOSb1aQrm8flNA02Bk31VtgZBtQPWZPDlcCBQVEmTpvB4Tu5
+X-Gm-Gg: AZFdTZc3R2afrQ9ekSNsUKbB/CAs2kutPUEcBSy2BC/s8DX2SPovyyzO24Hw7KkQ1bY
+	mIzes79DvRzrgRuemLEWG4BoRo2zyXQsMhfFxDP6L+xWbJvXdOmjfA7YrV8te03HnlXGOAVMs+j
+	fXhFCMs3zSArSXaiYQQBLDUkMOkMHIQNMNf321qYd059wIus3uQ/fApX/4gOvEtNwOTzs9eKpLl
+	CamJHEPBEl8ga+L1VMwABFNhXRbUWRf8pDo0WcUWxC7MDqgvN7ZVD3TWhzmEmXsAVsCcijPYhKg
+	iJT2MF9pAmSy52y77OhGdgx2NvQwvimlOtOasGANBN7F3qh0CykRCArN4sWGkg6ue7h2f7z034c
+	w02YaeT+octk7ISjxJfo3q9v10f8JE0RyHObunPCDnvM33nOJFigGG2IXaCo8ZXbBhdFSRZUvS6
+	3iVo23BkgAX0BgiefPq9S9UiKyLOsNDYQDKnohgJmhmGWuRsjtvTigfVoI7aco8tMHhS/nHJ4cv
+	SsMmJ2WWFQe5ARMvP1CooTLzUS2VWLvPxbTEHvV6Xnkkuko+bFFRqspI94U9m4xysVrq1HLm97N
+	zxOUvnhssTyHKx1bfP6a8X1i0QU5/7ub7JpFqIN9pPJiwVCSiIs+cpY=
+X-Received: by 2002:a17:90b:3990:b0:3b3:b858:cc92 with SMTP id 98e67ed59e1d1-3b5e0687e3cmr1783297a91.63.1796392223731;
+        Fri, 04 Dec 2026 05:50:23 -0800 (PST)
 Received: from [127.0.1.1] ([2404:c0:aa07:ccec:f361:9a05:2119:fd16])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de134963easm1588796b3a.48.2026.12.04.05.50.07
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de134963easm1588796b3a.48.2026.12.04.05.50.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 05:50:14 -0800 (PST)
+        Fri, 04 Dec 2026 05:50:23 -0800 (PST)
 From: Hikmah Gumelar <hikmahgumelar@gmail.com>
-Subject: [PATCH v6 0/3] arm64: dts: qcom: msm8953: enable CAMSS and front
- camera on Xiaomi Mi A1
-Date: Fri, 04 Dec 2026 20:49:52 +0700
-Message-Id: <20261204-xiaomi-tissot-lkml-v6-v6-0-385bf76f42d5@gmail.com>
+Date: Fri, 04 Dec 2026 20:49:53 +0700
+Subject: [PATCH v6 1/3] clk: qcom: gcc-msm8953: fix csi_phytimer_clk_src
+ 100MHz parent
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -94,10 +94,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAADFEmsC/x3MSwqAMAwA0atI1gZq0Uq9irjQGjX4qTQiBfHuF
- pdvMfOAUGASaLIHAt0s7I8Ek2fglv6YCXlMBq20KbQqMXLvd8aLRfyF27pveBu0erAV2bp2pYP
- UnoEmjv+37d73A76NfrlnAAAA
-X-Change-ID: 20261204-xiaomi-tissot-lkml-v6-92b95e977c4c
+Message-Id: <20261204-xiaomi-tissot-lkml-v6-v6-1-385bf76f42d5@gmail.com>
+References: <20261204-xiaomi-tissot-lkml-v6-v6-0-385bf76f42d5@gmail.com>
+In-Reply-To: <20261204-xiaomi-tissot-lkml-v6-v6-0-385bf76f42d5@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>, 
@@ -112,70 +111,34 @@ Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
  Hikmah Gumelar <hikmahgumelar@gmail.com>
 X-Mailer: b4 0.14.2
 
-This series enables the Camera Subsystem (CAMSS) on the Qualcomm MSM8953
-SoC and wires up the Samsung S5K5E8 front-facing camera sensor on the
-Xiaomi Mi A1 (tissot).
+The 100 MHz entry in ftbl_csi_phytimer_clk_src selects P_GPLL0_DIV2
+with a divider of 4, leaving gcc_camss_csi0phytimer_clk stuck off on
+MSM8953 platforms.
 
-Patch 1 fixes the 100 MHz clock source configuration for
-csi_phytimer_clk_src in gcc-msm8953 so that gcc_camss_csi0phytimer_clk
-can be properly enabled.
+Switch the 100 MHz parent to P_GPLL0 with a divider of 8 (800 MHz / 8 =
+100 MHz), matching the downstream MSM8953 GCC clock table and verified
+on MSM8953 hardware with CAMSS CSIPHY enabled.
 
-Patch 2 adds the CAMSS node and MCLK0/1/2 pinctrl states to the base
-MSM8953 SoC Devicetree.
-
-Patch 3 enables CAMSS, CCI, CSIPHY2, and the Samsung S5K5E8 front sensor
-on the Xiaomi Mi A1 board Devicetree.
-
-Depends-on: https://lore.kernel.org/all/20261201110235.3327189-1-huynhtuankiet33@gmail.com/
-
-Changes in v6:
-- Drop the S5K5E8 sensor binding/driver patches in favor of Tuan Kiet
-  Huynh's Samsung S5K5E8 series, and split out the OV12A10 rear camera
-  into a separate follow-up series as suggested by Bryan O'Donoghue.
-- Refined commit messages for gcc-msm8953 and msm8953-xiaomi-tissot
-  based on feedback from Bryan O'Donoghue and Konrad Dybcio.
-- Wrapped commit message lines to adhere to the 72-character limit.
-- Link to v5: https://lore.kernel.org/r/20261127134507.125513-1-hikmahgumelar@gmail.com/
-
-Changes in v5:
-- msm8953-xiaomi-tissot.dts: Move vdd_l23-supply inside the regulators
-  child node under &rpm_requests.
-- Link to v4: https://lore.kernel.org/r/20261125123146.379057-1-hikmahgumelar@gmail.com/
-
-Changes in v4:
-- Wrap commit descriptions at 72 characters (Konrad Dybcio).
-- Keep CAMSS CSIPHY0/CSIPHY2 data-lanes 0-based (<0 1 2 3> and <0 1>) to
-  match legacy_phy lane_base = 0 in camss_parse_endpoint_node().
-- Add vdd_l23-supply = <&pm8953_s3> under &rpm_requests and specify
-  assigned-clocks / assigned-clock-rates (<24000000>).
-- Link to v3: https://lore.kernel.org/r/20261123152722.168879-1-hikmahgumelar@gmail.com/
-
-Changes in v3:
-- Add Fixes trailer to clk: qcom: gcc-msm8953 commit.
-- Drop undocumented interconnects from camss@1b00020 and sort nodes/pins.
-- Link to v2: https://lore.kernel.org/r/20261123123546.152162-1-hikmahgumelar@gmail.com/
-
-Changes in v2:
-- Rebased onto linux-media/media-committers.git next branch.
-- Added MSM8953 SoC CAMSS node and MCLK pinctrl states to msm8953.dtsi.
-- Link to v1: https://lore.kernel.org/r/20261123110805.119610-1-hikmahgumelar@gmail.com/
-
+Fixes: 9bb6cfc3c77e ("clk: qcom: Add Global Clock Controller driver for MSM8953")
 Signed-off-by: Hikmah Gumelar <hikmahgumelar@gmail.com>
 ---
-Hikmah Gumelar (3):
-      clk: qcom: gcc-msm8953: fix csi_phytimer_clk_src 100MHz parent
-      arm64: dts: qcom: msm8953: add CAMSS node and MCLK pinctrl states
-      arm64: dts: qcom: msm8953-xiaomi-tissot: enable front camera
+ drivers/clk/qcom/gcc-msm8953.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- arch/arm64/boot/dts/qcom/msm8953-xiaomi-tissot.dts |  59 +++++++++
- arch/arm64/boot/dts/qcom/msm8953.dtsi              | 145 +++++++++++++++++++++
- drivers/clk/qcom/gcc-msm8953.c                     |   2 +-
- 3 files changed, 205 insertions(+), 1 deletion(-)
----
-base-commit: b7ac871daee981f1963f632586ff9b9d898ce5dd
-change-id: 20261204-xiaomi-tissot-lkml-v6-92b95e977c4c
+diff --git a/drivers/clk/qcom/gcc-msm8953.c b/drivers/clk/qcom/gcc-msm8953.c
+index 8fe1d3e421440c42e50fdee1ccfc8cc91794707e..8aec5600e8375752a7882f15fb978bad5309da28 100644
+--- a/drivers/clk/qcom/gcc-msm8953.c
++++ b/drivers/clk/qcom/gcc-msm8953.c
+@@ -964,7 +964,7 @@ static struct clk_rcg2 csi2p_clk_src = {
+ };
+ 
+ static const struct freq_tbl ftbl_csi_phytimer_clk_src[] = {
+-	F(100000000, P_GPLL0_DIV2, 4, 0, 0),
++	F(100000000, P_GPLL0, 8, 0, 0),
+ 	F(200000000, P_GPLL0, 4, 0, 0),
+ 	F(266670000, P_GPLL0, 3, 0, 0),
+ 	{ }
 
-Best regards,
 -- 
-Hikmah Gumelar <hikmahgumelar@gmail.com>
+2.47.3
 
