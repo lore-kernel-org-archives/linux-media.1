@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.47
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.45
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796391861;
-	b=0Jk1clAfcm8dOyBYnA4/aFOVkaVTWrkEm4Spqj2jzTTCbX8rtkMUzJpm1dcojCMOFvkO
-	 LUnvWT1bmz0jDqEQ8jkjfouOqJMsf2Cv5Hh0Za50LO5QnVGdlMPKGJQ611hPPgfaxbKKm
-	 y4yqlZWwC5NXs2+VIm3a4Gzq5n9AF2myjBQjBBSozCLDyrBrNkkFbwKE18IX2P8ofWbE/
-	 3FS6AooL6vA6DZQ2Y+ecsq2LeOPi20YqOGK9MNNLOh/ShmZs3P4Gn7kTTXpBc+1wPA85f
-	 ojMh5+0ChoLQn7XOqNnMBe1WalbYE4EyLt2leLWr/Zfm1lU+Vec+FqYGkU1P6OWETZQ==
+	t=1796391863;
+	b=btjZAKATWq7MqSIN77aWO6ccUivih/HIlu4n5EypcGcSVqs9I2SDIyQsvWFs7f20CMZV
+	 a2vcnGycJjT5iW9qArYCcRvur5FVfLfkYxV+MeaG+jjKVj66k6rNPUs63Q65SHmX0S8cc
+	 nbQQ8BH+diSHlBl5ZZkGmO1+OgGayRoNWGUtd3mKpr1nrgfjq2Xb36FnUnCHGtcodf4ae
+	 D0x1i+Jce+0XK0WajGD3OciLyPYRnwfFjj8uWQ6tcnAZLSWTo5CIWq3hGoN3aUv9iNQMj
+	 f15UDAsUidarvp4k2wcRJfv1TzJPX9IX+qW04ehHOFUaJ49Peho/qFfwCwUImoHN0Hw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391863;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Tc5U3mEdcgvst48seaiwXkY34i6dOfE9L+Hh0jvRoIg=;
-	b=cnMyEmUUayql/4p49gHyRZQituaLPGsk8Hc3Pv+5EEPESqh1vPLQcNqWZafUi7VUN/BK
-	 DPlHHGxa3SF4hf5Y29znyWjEnn3loNdbH7bS5x6mCt6HAedbZQKYQZZkk+aAgEc0zUQyS
-	 YRKmW52VH/i5KNo0xmXOura0FRTtPDK25LFpdLr2BgrD8raof1rnsUBsRGndcAPnpneWV
-	 2UR0PDkbsGqSa7RVP/ulQZuw6EU+QTagWAQwAnQCqeND8Na6vtQf1ozID4uc+EXCGKVK8
-	 nTAuwtr8XFDhT/4J+OJ/dGXJMkaV231ImoVIU0eaANACx1xJrO7IPBeOBAWkHHqSQSw==
+	bh=JiDGUvuCduJghKCMZ/wit9rh1F6SqrEb9KvKkmcfMYc=;
+	b=2j2mKDgGyypaLPMxXNVxWAC9cI+E108tV+J4i6x0Kckw607lCebmPMVboqRQG21HEzbD
+	 a+YjP8vWGnYpKc8mFPG2Ney7co1QOW1z+hhjarkAdMgDLHBSbA2ditJgfHPkJ0kFTV5Cy
+	 b8+Xj8BDrBqqCRPKStIs8TvVGgy2GGbKp2rVMT07LO+CaMj709zl1jLf1MPsEOJ1+q2pb
+	 3VdZAATi1bzuq+hZ0SbDdxtxcCaGhwjWUOt/EGrIRDSVBL9vt/cgiGDljDSPIjKFugbv/
+	 aOpwgvkWU1zgkX3YC88M0fGyyzSQAPWz+Pue8Q/SJE3lbn6fESWZu1DzNjKzSXuk6+w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=foss.st.com;
 	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=eyN+F+yT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.47
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011047.outbound.protection.outlook.com [52.101.70.47])
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=n7oh93OZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.45
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013045.outbound.protection.outlook.com [40.107.162.45])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04BFA606A33C;
-	Fri,  4 Dec 2026 13:44:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04BFA606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5567C606A68F;
+	Fri,  4 Dec 2026 13:44:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5567C606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=eyN+F+yT
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=n7oh93OZ
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KcyZ3ifKj1Gw48z3oO3VvAq9iP5lFnfHkhX1GFj5Fj39DV7zKJjnJDGOfkXp8xWBdnBmpropRGzsBQuwNIF1afbvSKXVxH7zSTG8EbUKUgdZchJxGYPyeCC6kTJvupVtykBpMfMlff8rJpg96M3ppK1VhU0YJ0/BABgqzNgEpTA5q2/moZNFWLKWtoFZT5GJjJuKcq8+okaV74j3sQykAKkdHxs7VPbmno73UOcv1leCQHzI22Yh6sjjmQMhjj/eUQkpxixKbzsKH43EOIv1xfBOTqLayPeVddbC5e0YVMajusyuk6s/C82Kr2HkUai/3WHOuyoG+Vi0Ojvo4qWhbg==
+ b=c+QuBWDD7OQdMmFmavd8y1wdJqeOP5h1UIpMAhTTUvf+G09u4z7Zw1QdUIb7qOxn1mYRra804sGV57wPKowQ6ZAwE8gdC+GVolGO3XUqr1QaI/cusi6kE6/2a0G68Mr5tU2zEN8mbtZqekkdQRCPHjiQqnfF3qFP7f2s7F06f7fbWWhB8ppOXhUIZeejET8OSK0BeM2U/2Frg/tKDeN3lvhRoR9XMZ/bURJHHyebx24jMBJNgkDitKbw/E9FZAJ/vLGT4rw4Nmqev/It6xAcdkL808r5k+K8e0NbNvtfizw2ABt2GnH5cGUnMLaSUMdGa0nS6pi+y/esvZ1MckcGjQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Tc5U3mEdcgvst48seaiwXkY34i6dOfE9L+Hh0jvRoIg=;
- b=vVCbwXlLCA52ShVT5AwR215U/np3h2isUokLMF0qhaKPYGlkRpsWypb5KqY3Zm9Wdwzm5/b143oEj9DJZl41i3NWcVFGavpM+KY+BIkL0Dqx8CmsyzFvlB/ahw5d3vnOgKUJadDz7kXvmz7O8dT92cgc/JcnS9WPKVKKI4Yw6F00647/YU6NLxLwBpoXvzvVDhnvMJxICbC0jgQnWARIZ1RdWvjskuX9EEIysOhBmgukyK3LDkW/Vo9W3cDmcWN5QXucGABxu2pwOO/V9vcedFLx9LBt3bIbey9eGOC6+TBzKo1m2MILjIZZLH66v6yU2KZeI59LXmIgi88BD74rCA==
+ bh=JiDGUvuCduJghKCMZ/wit9rh1F6SqrEb9KvKkmcfMYc=;
+ b=JwWEsSbd7QufNKs2iaTJ7Je9xHwSUbt7T2RvlhJwDUqkwLPs5mqExPd7NLGR8ZElw3JWa9BhVZlFAagII19SQhYvpzFztIausVBiC9Z2gj6tUWLQ8dOxiN/6lt4x2tRn6Kg6CK0qVOpMTdrlRbmyzttZ06eQhqZDj/sryCKIkC0wD9F3A2NVWEVvEoa7JuZnUsBfmkZ36CeqUllvnSutyMLfkVDbOLRo8Q78+efPtdEv+BLBMQDzfvpyP7QQCbCeh5W+5uJmEanoBwvssfIgdXrAGrjGLkIGxRaWbbdfE3Im/Wysf4JxYKcF3eZDKMuQ6E6/GDE08JzulVr2hQh7Ag==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
  164.130.1.60) smtp.rcpttodomain=lists.infradead.org
  smtp.mailfrom=foss.st.com; dmarc=fail (p=none sp=none pct=100) action=none
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Tc5U3mEdcgvst48seaiwXkY34i6dOfE9L+Hh0jvRoIg=;
- b=eyN+F+yTZkKKnyiSs5W+0Pt3YWmmKXOxl/HyJjtNj++wukY6QO+VEakd9KvLpFaWYHmhH4aOPcdYGVwe0zexFIKsPexmnM7Xe3162hJcGjtA5PfXWOgESa5l59du+LI4yqntv+eVUzCEsTqUkDYIy/hLCrFrkyIW1xqgXPI6T4R6EK5/CHZQ9fp9yiN/RBaIZd6VSFOYCPsIHYIN1/0G/sKaDGXx0irEWv4pI4EZhlB3mYVR2MJmOTr0XjXpkMPU/BNoOIYN8t1xwCXHTJ+3XDlAHlL4qU0HtVD6RPl8uLCOx8NsKMudpOqFml3yrf+Gn5XBun1lhrLRFKfZTItrSg==
-Received: from DU2PR04CA0071.eurprd04.prod.outlook.com (2603:10a6:10:232::16)
- by PRAPR10MB5400.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:102:294::12) with
+ bh=JiDGUvuCduJghKCMZ/wit9rh1F6SqrEb9KvKkmcfMYc=;
+ b=n7oh93OZ5R7UXkSAzFrVJ/8bysn6qrOXGFx12G2cR2PB/KRZug7gF7Zmq8P+lZtk9rJc4h6qNlvTdiYHds1OAoYYdR6vtOhsdVxPkphWL5gXDpM0BRe8XnJtz81UZnAWdeeACD6NJFN/DOE5rCAoIYaVDOoh4C/SX+KEakMw3oouA2LjYpxwU4C6idYaeRRVYR7oCUWA4L15y7WJPIcoXEjs/9/6Jv+Qf2Ltuc8TJRCwSR2aIGWwdWNH0m3m7iMrdfpcPh7kCSyZ2LQdJPjq0M12GlF7pB4C07cFjhU5XoKkqYNERDZ+NFaeHC/qXxZi/h8UG52i41uJDQ03n82lZQ==
+Received: from DU2PR04CA0063.eurprd04.prod.outlook.com (2603:10a6:10:232::8)
+ by PA1PR10MB8432.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:102:440::11) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Fri, 4 Dec 2026
- 13:44:15 +0000
+ 13:44:17 +0000
 Received: from DB1PEPF000509F2.eurprd02.prod.outlook.com
- (2603:10a6:10:232:cafe::22) by DU2PR04CA0071.outlook.office365.com
- (2603:10a6:10:232::16) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10a6:10:232:cafe::42) by DU2PR04CA0063.outlook.office365.com
+ (2603:10a6:10:232::8) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 13:44:15 +0000
+ Dec 2026 13:44:17 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
  is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
  header.d=none;dmarc=fail action=none header.from=foss.st.com;
@@ -83,19 +83,19 @@ Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
 Received: from smtpO365.st.com (164.130.1.60) by
  DB1PEPF000509F2.mail.protection.outlook.com (10.167.242.148) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 13:44:15 +0000
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 13:44:17 +0000
 Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
  (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
- 2026 14:45:12 +0100
+ 2026 14:45:14 +0100
 Received: from localhost (10.130.77.105) by STKDAG1NODE2.st.com
  (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
- 2026 14:43:51 +0100
+ 2026 14:43:53 +0100
 From: Alain Volmat <alain.volmat@foss.st.com>
-Date: Fri, 4 Dec 2026 14:43:45 +0100
-Subject: [PATCH v2 03/11] media: stm32: dcmipp: isp: keep a frame sequence
- counter at isp level
+Date: Fri, 4 Dec 2026 14:43:47 +0100
+Subject: [PATCH v2 05/11] media: uapi: st: dcmipp: add description of ISP
+ stats & param buffers
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -107,7 +107,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261204-stm32mp-dcmipp-isp-stat-ctrls-v2-3-73b25e8961d7@foss.st.com>
+Message-ID: <20261204-stm32mp-dcmipp-isp-stat-ctrls-v2-5-73b25e8961d7@foss.st.com>
 References: <20261204-stm32mp-dcmipp-isp-stat-ctrls-v2-0-73b25e8961d7@foss.st.com>
 In-Reply-To: <20261204-stm32mp-dcmipp-isp-stat-ctrls-v2-0-73b25e8961d7@foss.st.com>
 To: Hugues Fruchet <hugues.fruchet@foss.st.com>, Mauro Carvalho Chehab
@@ -121,147 +121,377 @@ X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
  (10.75.128.133)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DB1PEPF000509F2:EE_|PRAPR10MB5400:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2837c52c-bee4-41c8-07a9-08df520cb00a
+X-MS-TrafficTypeDiagnostic: DB1PEPF000509F2:EE_|PA1PR10MB8432:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2509a926-f1e4-4757-ce5f-08df520cb120
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|1800799024|36860700016|82310400026|10067099003|56012099006|261021121427099003|261021123027099003|261009223027099003|261009221227099003|261102130727099003|261102123227099003|261026140227099003|261022105027099003|261022075727099003|261026121527099003|261028144727099003|22082099003|18002099003|11063799006|3023799007;
+	BCL:0;ARA:13230040|82310400026|376014|1800799024|36860700016|23010399003|11063799006|6133799003|261009223027099003|22082099003|18002099003|3023799007|261021121427099003|10067099003|56012099006|261102123227099003|261022075727099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003;
 X-Microsoft-Antispam-Message-Info:
-	2FFHt5C0YD8ewnNkRGrQPqNgVPuXqTRuCI5LoJ04MHJj8OBXvPgmQNuA/M+7aV/75Pp+/K3DHlw/iUksahjvh79ffLNYdTJMPeP9kTZ+EjxAADq2b7KgCJao+OsoyOne9gfXrTIWZlq51IV9cTLAaEc5uCpTfQJVTxcqtWroWSd5zhAqvsDSGXSE89fQRaIfnkw9qiluYSbdC0juGr8FtTcSO0A7+A0tQGwrvunP9wfuBkxRbh0EnFtrtnbTsUqFQOuqNZ9NnnyCXmj6flCyCAAxdzpGXZzMeoaphz/hexRGDVBB3bFnIOHSD5gOHrj3X/QpKIi+tFB0SBQ9iolhad6Jq9Lu7M2wMECcYtJRw0jt4QPeZFxsk5AKgzdPvYNiPwqYsAr8HQw1rM9JRL9iBRobZtyLRlbDv30mSCjSi17zF6XyaGfEHyqqnY7wJcURGZXL+KGOCnyiZ1wovTcrYnPB82shBWzjcvSql3gAFeqOFj96E9gaseG4reskZ519re4PLxAvWkib+u9ANVQ5ZAQlTMtCwh3l4ziQ0DpnG9VKf5eVzLbcyiM9Wa/ij2FtfgKsKtnKZ7RxCykfbjCi6KjpUhQ27prIFIcCDBD42T+wqUUGgOIpi3hRmnRGzIAWqUFQDp2WoxRJOBguFrKk/S8wMuT7kE6Ow/BtqLXkSP/Jad7otnVvhDTMeAIER91nGTELPQxgF5nN76GFgi8wXA==
+	PtAxxwq/oZduWOfAfbJBVpJhcCpFoMfL1dI5fRGueHsdKmTjg5uPKtX1mQ8V1VkabWIM11WKkjvRDu3fKbHZFo2eQu3Fh+XwGWNlv2ATvtRFEf52A8UzLwQE2qUjta4iZ6vwi172r/wNcfKYlqShLPiVLKDwBHNkiGgV7FfAFa4T0c0VyGb1pSqrQA5n4qLvvT+hptCBzwjInUxPN8j29CpHZtHeV2tLP0KpUo5X9Hh4I4dXlPYgoxLm7GAtOzoUnmJ5FLTkFB9W76Xy5WE8au+RVhfJTFptJMGars/Cu5r6Vjwy3ZoIUhcy3stKjDKU7zEGYDgOLi0ndtkfCdGhT8JY+Kq6R6THLujqf2/aE43PIS+pzrCRBy7JinksVZuSLanewUvCsUQ/3vbnQUAeQB61g9aiQxxjLvH8+HW9kqMCvFd/sIaiDKtO9l3E3K5M493j4KX573JfJ2Xw0KEMFRl8jwd+ayJOJ+NlJiZlOmM45V9Qef7AWyWSvLADSi2W3TYJnZTKMouC/POwlVeb+biUTEygIV7Q6tg1/ZxU5JQSCM5ysvJzVHA4BMWEcSDUUVKeq2nxhfD0/AVYrI8PkmpaM3k8ZAHEwItqEzscD0flhNz+p4UkZs44sIdsp9V5zYwYlsLTqj+HzOqdwjtjYZvUQgWcgVyBK5MQBrrvB9dJQJI88JOqqNE86vBgAhtY39grAqYz22YLGKWtodjpUg==
 X-Forefront-Antispam-Report:
-	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(23010399003)(1800799024)(36860700016)(82310400026)(10067099003)(56012099006)(261021121427099003)(261021123027099003)(261009223027099003)(261009221227099003)(261102130727099003)(261102123227099003)(261026140227099003)(261022105027099003)(261022075727099003)(261026121527099003)(261028144727099003)(22082099003)(18002099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(376014)(1800799024)(36860700016)(23010399003)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(3023799007)(261021121427099003)(10067099003)(56012099006)(261102123227099003)(261022075727099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	4EfDFnrl10cFp2TQl1ijskyk9SJ44FyQF4oW56yEYbELMIPwRWtXpDygWyZc5axBWnP6oePoTR7G0dur4bFaIEhK2GJq827JPazarXiLgmbO+xWJep9LcvdNDcnmTjky8sojtZgB/+Pu6jc1XCFwCe8YDQL3P9uHvsaKVcT2a+GpvhWLpPzKPFDqTj2xwxxUldec5Um+ClPoFNbi6gBTI/m2SAsJy3ccaxnADTDLswM7uCXjYTkY26rvcRIVq/QHbu6ZNBgGCeB+NAAKRz9I2s/Moqx3/Aqq0Es1/DORgmI4CWBGlRqlhBSXbwvsEUvG8ofsUfP479SIvih/aYNQRwgkdwqV7nauxyrt1nSSL46c14c5ezvZIOR9KhTQ66fjrbOC0QqN+hZ/aC8KC8NanYHtXpXZi//vlgkaJBea3ObESHuEqak/aSH3NhKn6AxD
+	HL8ZTClGMXjAyQ/oaX1Jn8ZKOYpcyn7GBAD842BT2dfXIdUDPchvKbCDaU8WS8kb9mNzlZTE658JApeJEON2KP/fvCXA/CcMOE7Zw6ayO872w+PVyS9CKo8e+JjkkGGCJVBQMHezSWyajFC0b16dGXYszXqOg9+REWHJi9yNkWmibufC9JTpbqjWFwHkYQYC5InfqJxFt5ChhGlOf5nq4grrr1kS+D91+N9eeRuRRPbjJxU355oTLIkycVvcD5k2UaECfIQsgBErtsULmdorZ6LNsfoZDwtWUI1hp0rqDoxqd59JuB9KP2BU/jTc/24yZ873tI1a+sJeVLXIsggLHGWLX4CRssNn8AI60YzObbsxFkLyvuAZL5knSNnH5m8qDNeSOHp5L90O41Vut5+LASvhbXDc4QRMGOWBsqNvkIwGRO+NL9VSAeqH89iUcwbx
 X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:44:15.5200
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:44:17.3490
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2837c52c-bee4-41c8-07a9-08df520cb00a
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2509a926-f1e4-4757-ce5f-08df520cb120
 X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
 X-MS-Exchange-CrossTenant-AuthSource:
 	DB1PEPF000509F2.eurprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PRAPR10MB5400
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR10MB8432
 
-In preparation of the introduction of ISP statistics and control,
-add frame counting at the ISP subdev level so that this becomes the
-reference for pipe1 (and pipe2 when fed from the ISP) as well as
-ISP statistics and parameter video devices.
-
-Export the helper dcmipp_isp_is_aux_output_enabled so that other
-entities can query whether the ISP feeds the aux pipe.
+Introduce structures used to control DCMIPP ISP as well as gather
+generated statistics.
 
 Signed-off-by: Alain Volmat <alain.volmat@foss.st.com>
 ---
- .../platform/st/stm32/stm32-dcmipp/dcmipp-common.h |  5 ++++
- .../platform/st/stm32/stm32-dcmipp/dcmipp-isp.c    | 31 +++++++++++++++++++---
- 2 files changed, 32 insertions(+), 4 deletions(-)
+ MAINTAINERS                                 |   1 +
+ include/uapi/linux/media/st/dcmipp_config.h | 313 ++++++++++++++++++++++++++++
+ 2 files changed, 314 insertions(+)
 
-diff --git a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-common.h b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-common.h
-index aa32b64acf52..442d4c90e591 100644
---- a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-common.h
-+++ b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-common.h
-@@ -264,6 +264,10 @@ struct dcmipp_isp_device {
- 	struct device *dev;
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 222b7fc2c3aa..cbf3d071801e 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -16953,6 +16953,7 @@ F:	Documentation/devicetree/bindings/media/st,stm32-dcmi.yaml
+ F:	Documentation/devicetree/bindings/media/st,stm32-dcmipp.yaml
+ F:	drivers/media/platform/st/stm32/stm32-dcmi.c
+ F:	drivers/media/platform/st/stm32/stm32-dcmipp/*
++F:	include/uapi/linux/media/st/dcmipp_config.h
  
- 	void __iomem *regs;
+ MEDIA INPUT INFRASTRUCTURE (V4L/DVB)
+ M:	Mauro Carvalho Chehab <mchehab@kernel.org>
+diff --git a/include/uapi/linux/media/st/dcmipp_config.h b/include/uapi/linux/media/st/dcmipp_config.h
+index ad8d146820ea..d833ebe31d1c 100644
+--- a/include/uapi/linux/media/st/dcmipp_config.h
++++ b/include/uapi/linux/media/st/dcmipp_config.h
+@@ -10,7 +10,320 @@
+ 
+ #include <linux/types.h>
+ #include <linux/v4l2-controls.h>
++#include <linux/media/v4l2-isp.h>
+ 
+ #define V4L2_CID_DCMIPP_PIXELPROC_GAMMA_CORRECTION_ENABLE	(V4L2_CID_USER_DCMIPP_BASE + 0x0)
+ 
++/**
++ * enum stm32_dcmipp_params_block_type - STM32 DCMIPP ISP parameters block types
++ *
++ * Block types to be used in &v4l2_isp_block_header.type of the blocks of a
++ * &struct v4l2_isp_buffer (parameters) queued on the isp-params device.
++ * Except for the DM and STAT blocks, each block can be enabled or disabled
++ * using the V4L2_ISP_PARAMS_FL_BLOCK_ENABLE / V4L2_ISP_PARAMS_FL_BLOCK_DISABLE
++ * flags. A disabled block may only contain its header. If none of these flags
++ * is set, the block is configured and its enable state is left unchanged.
++ *
++ * @STM32_DCMIPP_PARAMS_BLOCK_TYPE_BPR: bad pixel removal
++ * @STM32_DCMIPP_PARAMS_BLOCK_TYPE_BLC: black level correction
++ * @STM32_DCMIPP_PARAMS_BLOCK_TYPE_EX: exposure control
++ * @STM32_DCMIPP_PARAMS_BLOCK_TYPE_DM: demosaicing filters
++ * @STM32_DCMIPP_PARAMS_BLOCK_TYPE_CC: color conversion
++ * @STM32_DCMIPP_PARAMS_BLOCK_TYPE_CE: contrast enhancement
++ * @STM32_DCMIPP_PARAMS_BLOCK_TYPE_STAT: statistics extraction
++ */
++enum stm32_dcmipp_params_block_type {
++	STM32_DCMIPP_PARAMS_BLOCK_TYPE_BPR,
++	STM32_DCMIPP_PARAMS_BLOCK_TYPE_BLC,
++	STM32_DCMIPP_PARAMS_BLOCK_TYPE_EX,
++	STM32_DCMIPP_PARAMS_BLOCK_TYPE_DM,
++	STM32_DCMIPP_PARAMS_BLOCK_TYPE_CC,
++	STM32_DCMIPP_PARAMS_BLOCK_TYPE_CE,
++	STM32_DCMIPP_PARAMS_BLOCK_TYPE_STAT,
++};
 +
-+	u32 frame_sequence;
++/**
++ * struct stm32_dcmipp_params_bpr - bad pixel removal
++ *
++ * @header: block header
++ * @strength: strength (aggressiveness) of the bad pixel detection (0-7)
++ * @reserved: reserved for future use, must be set to 0
++ */
++struct stm32_dcmipp_params_bpr {
++	struct v4l2_isp_block_header header;
++	__u8 strength;
++	__u8 reserved[7];
++};
 +
-+	u32 vsync_mask;
- };
- 
- struct dcmipp_pixelproc_device {
-@@ -396,6 +400,7 @@ void dcmipp_capture_ent_release(struct dcmipp_ent_device *ved);
- struct dcmipp_ent_device *dcmipp_isp_ent_init(const char *entity_name,
- 					      struct dcmipp_device *dcmipp);
- void dcmipp_isp_ent_release(struct dcmipp_ent_device *ved);
-+bool dcmipp_isp_is_aux_output_enabled(struct dcmipp_isp_device *isp);
- struct dcmipp_ent_device *
- dcmipp_pixelproc_ent_init(const char *entity_name,
- 			  struct dcmipp_device *dcmipp);
-diff --git a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c
-index d8ce12a2cbcb..dfa3e27a02ee 100644
---- a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c
-+++ b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c
-@@ -37,6 +37,9 @@
- #define DCMIPP_P1DMCR_TYPE_GBRG		0x2
- #define DCMIPP_P1DMCR_TYPE_BGGR		0x3
- 
-+#define DCMIPP_CMSR2_P1VSYNCF	BIT(18)
-+#define DCMIPP_CMSR2_P2VSYNCF	BIT(26)
++/**
++ * struct stm32_dcmipp_params_blc - black level correction
++ *
++ * @header: block header
++ * @blc_r: correction on the red component
++ * @blc_g: correction on the green component
++ * @blc_b: correction on the blue component
++ * @reserved: reserved for future use, must be set to 0
++ */
++struct stm32_dcmipp_params_blc {
++	struct v4l2_isp_block_header header;
++	__u8 blc_r;
++	__u8 blc_g;
++	__u8 blc_b;
++	__u8 reserved[5];
++};
 +
- #define ISP_MEDIA_BUS_SINK_FMT_DEFAULT MEDIA_BUS_FMT_RGB565_1X16
- #define ISP_MEDIA_BUS_SRC_FMT_DEFAULT MEDIA_BUS_FMT_RGB888_1X24
- 
-@@ -302,7 +305,7 @@ static void dcmipp_isp_config_demosaicing(struct dcmipp_isp_device *isp,
- 	reg_set(isp, DCMIPP_P1DMCR, val);
- }
- 
--static bool dcmipp_isp_is_aux_output_enabled(struct dcmipp_isp_device *isp)
-+bool dcmipp_isp_is_aux_output_enabled(struct dcmipp_isp_device *isp)
- {
- 	struct media_link *link;
- 
-@@ -356,10 +359,13 @@ static int dcmipp_isp_enable_streams(struct v4l2_subdev *sd,
- 	s_subdev = media_entity_to_v4l2_subdev(s_pad->entity);
- 
- 	/* Check if link between ISP & Pipe2 postproc is enabled */
--	if (dcmipp_isp_is_aux_output_enabled(isp))
-+	isp->vsync_mask = DCMIPP_CMSR2_P1VSYNCF;
-+	if (dcmipp_isp_is_aux_output_enabled(isp)) {
- 		reg_clear(isp, DCMIPP_P1FSCR, DCMIPP_P1FSCR_PIPEDIFF);
--	else
-+		isp->vsync_mask |= DCMIPP_CMSR2_P2VSYNCF;
-+	} else {
- 		reg_set(isp, DCMIPP_P1FSCR, DCMIPP_P1FSCR_PIPEDIFF);
-+	}
- 
- 	/* Configure Statistic Removal */
- 	crop = v4l2_subdev_state_get_crop(state, DCMIPP_ISP_PAD_SINK_VIDEO);
-@@ -374,6 +380,9 @@ static int dcmipp_isp_enable_streams(struct v4l2_subdev *sd,
- 	/* Configure Demosaicing */
- 	dcmipp_isp_config_demosaicing(isp, state);
- 
-+	/* First VSYNC will increment the counter, making first frame 0 */
-+	isp->frame_sequence = U32_MAX;
++/**
++ * struct stm32_dcmipp_params_ex - exposure control
++ *
++ * @header: block header
++ * @shift_r: red component exposure shift (0-7)
++ * @mult_r: red component exposure multiplier
++ * @shift_g: green component exposure shift (0-7)
++ * @mult_g: green component exposure multiplier
++ * @shift_b: blue component exposure shift (0-7)
++ * @mult_b: blue component exposure multiplier
++ * @reserved: reserved for future use, must be set to 0
++ */
++struct stm32_dcmipp_params_ex {
++	struct v4l2_isp_block_header header;
++	__u8 shift_r;
++	__u8 mult_r;
++	__u8 shift_g;
++	__u8 mult_g;
++	__u8 shift_b;
++	__u8 mult_b;
++	__u8 reserved[2];
++};
 +
- 	ret = v4l2_subdev_enable_streams(s_subdev, s_pad->index, BIT_ULL(0));
- 	if (ret < 0) {
- 		dev_err(isp->dev,
-@@ -459,6 +468,20 @@ void dcmipp_isp_ent_release(struct dcmipp_ent_device *ved)
- 	dcmipp_ent_sd_unregister(ved, &isp->sd);
- }
- 
-+static irqreturn_t dcmipp_isp_irq_callback(int irq, void *arg)
-+{
-+	struct dcmipp_isp_device *isp =
-+			container_of(arg, struct dcmipp_isp_device, ved);
++/**
++ * struct stm32_dcmipp_params_dm - demosaicing filters
++ *
++ * @header: block header
++ * @edge: strength of the edge detection (0-7)
++ * @lineh: strength of the horizontal line detection (0-7)
++ * @linev: strength of the vertical line detection (0-7)
++ * @peak: strength of the peak detection (0-7)
++ * @reserved: reserved for future use, must be set to 0
++ *
++ * The demosaicing block enable/disable is controlled by the
++ * dcmipp isp subdevice depending on formats applied to it.
++ * This only controls the filters applied when enabled.
++ *
++ */
++struct stm32_dcmipp_params_dm {
++	struct v4l2_isp_block_header header;
++	__u8 edge;
++	__u8 lineh;
++	__u8 linev;
++	__u8 peak;
++	__u8 reserved[4];
++};
 +
-+	if (!v4l2_subdev_is_streaming(&isp->sd) ||
-+	    !(isp->ved.cmsr2 & isp->vsync_mask))
-+		return IRQ_HANDLED;
++enum stm32_dcmipp_isp_cc_clamp {
++	STM32_DCMIPP_ISP_CC_CLAMP_DISABLED,
++	STM32_DCMIPP_ISP_CC_CLAMP_Y235_U240_V240,
++	STM32_DCMIPP_ISP_CC_CLAMP_YUV235,
++};
 +
-+	isp->frame_sequence++;
++/**
++ * struct stm32_dcmipp_params_cc - color conversion
++ *
++ * The matrix coefficients (@rr, @rg, @rb, @gr, @gg, @gb, @br, @bg, @bb) are
++ * signed 11-bit values in 2.8 fixed point format in two's complement.
++ * The added values (@ra, @ga, @ba) are signed 10-bit integers in two's complement.
++ * Bits above the 11 (respectively 10) bits of a value must be set to 0.
++ *
++ * @header: block header
++ * @clamp: clamp configuration (from enum stm32_dcmipp_isp_cc_clamp)
++ * @rr: row 1 col 1 value of the matrix
++ * @rg: row 1 col 2 value of the matrix
++ * @rb: row 1 col 3 value of the matrix
++ * @ra: row 1 added value of the matrix
++ * @gr: row 2 col 1 value of the matrix
++ * @gg: row 2 col 2 value of the matrix
++ * @gb: row 2 col 3 value of the matrix
++ * @ga: row 2 added value of the matrix
++ * @br: row 3 col 1 value of the matrix
++ * @bg: row 3 col 2 value of the matrix
++ * @bb: row 3 col 3 value of the matrix
++ * @ba: row 3 added value of the matrix
++ * @reserved: reserved for future use, must be set to 0
++ */
++struct stm32_dcmipp_params_cc {
++	struct v4l2_isp_block_header header;
++	__u32 clamp;
++	__u16 rr;
++	__u16 rg;
++	__u16 rb;
++	__u16 ra;
++	__u16 gr;
++	__u16 gg;
++	__u16 gb;
++	__u16 ga;
++	__u16 br;
++	__u16 bg;
++	__u16 bb;
++	__u16 ba;
++	__u32 reserved;
++};
 +
-+	return IRQ_HANDLED;
-+}
++/**
++ * struct stm32_dcmipp_params_ce - contrast enhancement
++ *
++ * @header: block header
++ * @lum: 9 elements table of luminance enhancement (value 16 is neutral)
++ * @reserved: reserved for future use, must be set to 0
++ */
++struct stm32_dcmipp_params_ce {
++	struct v4l2_isp_block_header header;
++	__u8 lum[9];
++	__u8 reserved[7];
++};
 +
- struct dcmipp_ent_device *dcmipp_isp_ent_init(const char *entity_name,
- 					      struct dcmipp_device *dcmipp)
- {
-@@ -482,7 +505,7 @@ struct dcmipp_ent_device *dcmipp_isp_ent_init(const char *entity_name,
- 				     MEDIA_ENT_F_PROC_VIDEO_PIXEL_FORMATTER,
- 				     ARRAY_SIZE(pads_flag), pads_flag,
- 				     &dcmipp_isp_int_ops, &dcmipp_isp_ops,
--				     NULL, NULL);
-+				     dcmipp_isp_irq_callback, NULL);
- 	if (ret) {
- 		kfree(isp);
- 		return ERR_PTR(ret);
++#define STM32_DCMIPP_ISP_STAT_PROFILE_FULL		0
++#define STM32_DCMIPP_ISP_STAT_PROFILE_AVERAGE_PRE	1
++#define STM32_DCMIPP_ISP_STAT_PROFILE_AVERAGE_POST	2
++
++#define STM32_DCMIPP_ISP_STAT_AVG_FILTER_NONE		0
++#define STM32_DCMIPP_ISP_STAT_AVG_FILTER_EXCL16		1
++#define STM32_DCMIPP_ISP_STAT_AVG_FILTER_EXCL32		2
++#define STM32_DCMIPP_ISP_STAT_AVG_FILTER_EXCL64		3
++
++#define STM32_DCMIPP_ISP_STAT_BIN_COMP_R		0
++#define STM32_DCMIPP_ISP_STAT_BIN_COMP_G		1
++#define STM32_DCMIPP_ISP_STAT_BIN_COMP_B		2
++#define STM32_DCMIPP_ISP_STAT_BIN_COMP_L		3
++
++/**
++ * struct stm32_dcmipp_params_stat - statistics extraction
++ *
++ * @header: block header
++ * @left: left start (in pixel) of the statistics area
++ * @top: top start (in pixel) of the statistics area
++ * @width: width (in pixel) of the statistics area
++ * @height: height (in pixel) of the statistics area
++ * @profile: statistics capture profile (STM32_DCMIPP_ISP_STAT_PROFILE_*)
++ *	     FULL: average and bins, both pre and post demosaicing
++ *	     AVERAGE_PRE: average only, pre demosaicing
++ *	     AVERAGE_POST: average only, post demosaicing
++ * @avg_filter: filter excluding pixels from the average computation
++ *		(STM32_DCMIPP_ISP_STAT_AVG_FILTER_*)
++ * @bin_comp: component used for the bins extraction
++ *	      (STM32_DCMIPP_ISP_STAT_BIN_COMP_*), L being the luminance
++ * @reserved: reserved for future use, must be set to 0
++ *
++ * A width and height of 0 (together with a left and top of 0) select the
++ * whole frame as statistics area.
++ * The statistic block is always enabled hence ENABLE/DISABLE flags
++ * are ignored.
++ */
++struct stm32_dcmipp_params_stat {
++	struct v4l2_isp_block_header header;
++	__u16 left;
++	__u16 top;
++	__u16 width;
++	__u16 height;
++	__u8 profile;
++	__u8 avg_filter;
++	__u8 bin_comp;
++	__u8 reserved[5];
++};
++
++/**
++ * union stm32_dcmipp_params_block - all the STM32 DCMIPP parameters blocks
++ *
++ * @header: common header of all blocks
++ * @bpr: bad pixel removal
++ * @blc: black level correction
++ * @ex: exposure control
++ * @dm: demosaicing filters
++ * @cc: color conversion
++ * @ce: contrast enhancement
++ * @stat: statistics extraction
++ */
++union stm32_dcmipp_params_block {
++	struct v4l2_isp_block_header header;
++	struct stm32_dcmipp_params_bpr bpr;
++	struct stm32_dcmipp_params_blc blc;
++	struct stm32_dcmipp_params_ex ex;
++	struct stm32_dcmipp_params_dm dm;
++	struct stm32_dcmipp_params_cc cc;
++	struct stm32_dcmipp_params_ce ce;
++	struct stm32_dcmipp_params_stat stat;
++};
++
++/* Maximum size of the data[] member of the parameters buffer */
++#define STM32_DCMIPP_PARAMS_MAX_SIZE				\
++	(sizeof(struct stm32_dcmipp_params_bpr) +		\
++	 sizeof(struct stm32_dcmipp_params_blc) +		\
++	 sizeof(struct stm32_dcmipp_params_ex) +		\
++	 sizeof(struct stm32_dcmipp_params_dm) +		\
++	 sizeof(struct stm32_dcmipp_params_cc) +		\
++	 sizeof(struct stm32_dcmipp_params_ce) +		\
++	 sizeof(struct stm32_dcmipp_params_stat))
++
++/**
++ * enum stm32_dcmipp_stats_block_type - STM32 DCMIPP ISP statistics block types
++ *
++ * Block types reported in &v4l2_isp_block_header.type of the blocks of a
++ * &struct v4l2_isp_buffer (statistics) dequeued from the statistics device.
++ *
++ * @STM32_DCMIPP_STATS_BLOCK_TYPE_PRE: average & bins before demosaicing, only
++ *	reported with the FULL and AVERAGE_PRE profiles
++ * @STM32_DCMIPP_STATS_BLOCK_TYPE_POST: average & bins after demosaicing, only
++ *	reported with the FULL and AVERAGE_POST profiles
++ * @STM32_DCMIPP_STATS_BLOCK_TYPE_BPR: bad pixel count, always reported
++ */
++enum stm32_dcmipp_stats_block_type {
++	STM32_DCMIPP_STATS_BLOCK_TYPE_PRE,
++	STM32_DCMIPP_STATS_BLOCK_TYPE_POST,
++	STM32_DCMIPP_STATS_BLOCK_TYPE_BPR,
++};
++
++/**
++ * struct stm32_dcmipp_stats_avr_bins - average & bins statistics
++ *
++ * @header: block header
++ * @average_rgb: average value of the R/G/B components
++ * @bins: 12 values histogram (only valid with the FULL profile)
++ * @reserved: reserved for future use
++ */
++struct stm32_dcmipp_stats_avr_bins {
++	struct v4l2_isp_block_header header;
++	__u32 average_rgb[3];
++	__u32 bins[12];
++	__u32 reserved;
++};
++
++/**
++ * struct stm32_dcmipp_stats_bpr - bad pixel statistics
++ *
++ * @header: block header
++ * @bad_pixel_count: number of bad pixels detected in the frame
++ * @reserved: reserved for future use
++ */
++struct stm32_dcmipp_stats_bpr {
++	struct v4l2_isp_block_header header;
++	__u32 bad_pixel_count;
++	__u32 reserved;
++};
++
++/**
++ * union stm32_dcmipp_stats_block - all the STM32 DCMIPP statistics blocks
++ *
++ * @header: common header of all blocks
++ * @avr_bins: average & bins statistics
++ * @bpr: bad pixel statistics
++ */
++union stm32_dcmipp_stats_block {
++	struct v4l2_isp_block_header header;
++	struct stm32_dcmipp_stats_avr_bins avr_bins;
++	struct stm32_dcmipp_stats_bpr bpr;
++};
++
++/* Maximum size of the data[] member of the statistics buffer */
++#define STM32_DCMIPP_STATS_MAX_SIZE				\
++	(2 * sizeof(struct stm32_dcmipp_stats_avr_bins) +	\
++	 sizeof(struct stm32_dcmipp_stats_bpr))
++
+ #endif /* __UAPI_DCMIPP_CONFIG_H */
 
 -- 
 2.34.1
