@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796391110;
-	b=au2X0tRstqlYvYQMgSbRcP1TVOD24k3uBRN+wA2GLHUbZWV/iszjWF1GVVApJspjdVd3
-	 TCZFLsZHjc+dltdohaWZCYkh1iuOyPCKatH0kCRPbqxF5F1imJgiQ1fV5yIahSEkPFSv/
-	 hEKBGyxjsqczmXCA7kdzfaGkNRw1aKj2pq6IQb6DZ3gU6jSo6dMP841qhF6baNIQN7R7k
-	 ZC4ymy4TzUv0TwyONZbWk5K6nMKCT58utVnPFv59RZbiylXsQeVQO2/5B8A5R+WM/ob/z
-	 LCECbJdefWU3haBQajniMAXtHc9Q2k4hVhqI87UWQp51Xhw21ckeIa7RmTCSYmz0H2g==
+	t=1796391120;
+	b=BTuc+oMbaxnqOGvSbKi3zVemefRoIq9krCM0ymAGcbGJSwyoBLVq5MEnqaXAzS4INiYZ
+	 hDBgjrnSV7j5VoGtUH+h0W5UjFcF3DlcYerHkYs8UXfzvp7iLdITvFHjK5kScvFDTT9Px
+	 6ZSWoEy98XBVHCU24v0uwI2y91ggjQSxgX3vV2ZPR0P8dB+BkRSDtNx3vf6mkymwMhYDr
+	 tiBvN7lZNTNdN6o/jsS07IqSzoN2f8Ppd9f/GNNtp6DuSDQnAHrmYAVsz6+HNq9MU3Q+W
+	 1kEQhAS/TlCeNCn5ljK+jz4hyyDY8AG98Xt3IIPikWUYZk4VbSCJc4IKHctxhJKgmVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391120;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=Wo47aGUYqIk8YOBUbuW1b6pECu/6nvgd2jgff1eTjeQ=;
-	b=W/h8qkhnzpkU8cCEiYkL82SLMFUz4sETrzVmvvcIyRDZ82Fbj7MUql2GtH6m7Xf2dnD9
-	 HVxTSUCXsyV5eZ2cQ1zrh7g5pbPrDrbodR049xjMtqdUib1Ax7BdSHZpUERCT1hHGddlb
-	 N9Kx1woJt63ovjYgpwfY2owjAX3y7JEuuhOvAQVSIOkrjLAWoC4J1RjCZaS4iiM+Tnqkp
-	 yZykjkPbuGMfB9bcZlwreTZhWOHeCn/Z1vi+gNROYqR4IWytFLezEOs6y2lWvB3cOc+65
-	 bsbZWZtAdCyhhc0R3LWPChC8JyRhUa0NHlsmwqjN71ok5LOFfWafZ90Jr0exlpojBHw==
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=eaohXc+k5MG8h9SmE6+O4T3GtjMGnQCoxWN/D34HjdA=;
+	b=vo5rZxwRpBRms19YBnhUvpe5EO+hDTy3Xo6TWLYc0kSNk3ZXuSp8h4u3ufeCMZDgC/d+
+	 ZJCLa/wvhZdVfp7+gNdQTLrU4y1k44AFxo5u+RuOXNkllpN2hFPUBJGoreBR3LB5L1Z2E
+	 OXJdQWKI15NuOTj0nbjP197RLwC4RZcnOvrfPqtCjjroRZMREKh7ABBoR/m4y6OskQriB
+	 uBNUS4AsBdjvObdogQ1A/UOPNBllVKYS8UYlNhzHbHnMuVnE+6OqefXx4UcjWPxsJMoya
+	 bm/1M5lyRS+rNFLKx7qtm4X/ihS5oVSDk9iK2lDcctkZfGaIauCNidiMcYzMH3r9dAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.sdu.edu.cn;
 	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=NG+QlTs2;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=er6f9VbJ;
 	arc=none smtp.remote-ip=45.254.49.197
 Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 097F7606A322;
-	Fri,  4 Dec 2026 13:31:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 097F7606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB2B606A333;
+	Fri,  4 Dec 2026 13:31:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEB2B606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=NG+QlTs2
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=er6f9VbJ
 Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 6fc2e689c;
-	Fri, 4 Dec 2026 21:31:45 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 6fc2e7555;
+	Fri, 4 Dec 2026 21:31:54 +0800 (GMT+08:00)
 From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: mchehab@kernel.org
-Cc: hverkuil@kernel.org,
+To: hverkuil@kernel.org
+Cc: mchehab@kernel.org,
+	hansg@kernel.org,
 	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] media: go7007-usb: Fix potential boot firmware leak
-Date: Fri,  4 Dec 2026 21:31:34 +0800
-Message-Id: <20261204133134.1954814-3-202300460064@mail.sdu.edu.cn>
+Subject: [PATCH 0/2] media: radio-shark: Unwind partial LED registration
+Date: Fri,  4 Dec 2026 21:31:50 +0800
+Message-Id: <20261204133152.1956324-1-202300460064@mail.sdu.edu.cn>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204133134.1954814-1-202300460064@mail.sdu.edu.cn>
-References: <20261204133134.1954814-1-202300460064@mail.sdu.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -57,43 +56,32 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa24140f21e03a2kunmc1544a8c448c7
+X-HM-Tid: 0aa24141167d03a2kunmbe8a9722448dd
 X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHUxPVkkZS05ITUgfSxhLTlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlLVUtVS1VLWQ
-	Y+
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSk9KVh8YTRoaQk9PTE5LSVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
+	NDTFVKS0tVS1kG
 DKIM-Signature: a=rsa-sha256;
-	b=NG+QlTs2akXOLgEkfUeyNx5d3uLTfR+Z06aEZeX3odwFrGgZGv0kOOQQ+d5gM4+qr2QKQt7I1cjRRyDqGH2K9IEwi7bolAxjKRFHwmKypf0VwpsnlFFo9nFgi6t1FmFw2DU1RmJEav29MhfCLzKplSJzdvg6nvklyupJ5ImpofQ=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=Wo47aGUYqIk8YOBUbuW1b6pECu/6nvgd2jgff1eTjeQ=;
+	b=er6f9VbJoHEd8HAo0kMwEUbgebBfod/5pt/N/ffN90jh2hHfWupZyv2p9sg1uHvKxRht7dBFjoQkCIoNEzn5Vks5StueqecNpSo4fO/jW90krr3pkG77I6AHo8KPSFMftUzRKs6PBObRVdHBy6v6CwWF9duO/SugfvSn0JZ/q4s=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=eaohXc+k5MG8h9SmE6+O4T3GtjMGnQCoxWN/D34HjdA=;
 	h=date:mime-version:subject:message-id:from;
 
-A successful encoder boot leaves a firmware copy in go->boot_fw. Later
-initialization failures free go directly, bypassing the normal release
-callback that frees this buffer.
+Both radioSHARK drivers register their LEDs in a loop. Unwind the
+registered LEDs and drain their work when a later registration fails.
 
-Free the cached firmware on the initialization error path.
+Compile-tested both drivers on x86_64 with LED support enabled.
 
-This issue was found by our static analysis tool under development.
+Tian Xuechen (2):
+  media: radio-shark: Unwind partial LED registration
+  media: radio-shark2: Unwind partial LED registration
 
-Fixes: 95ef39403f89 ("[media] go7007: remember boot firmware")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
----
- drivers/media/usb/go7007/go7007-usb.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/media/radio/radio-shark.c  | 5 ++++-
+ drivers/media/radio/radio-shark2.c | 5 ++++-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/media/usb/go7007/go7007-usb.c b/drivers/media/usb/go7007/go7007-usb.c
-index dc5b8750a110..e143a51f4e43 100644
---- a/drivers/media/usb/go7007/go7007-usb.c
-+++ b/drivers/media/usb/go7007/go7007-usb.c
-@@ -1329,6 +1329,7 @@ static int go7007_usb_probe(struct usb_interface *intf,
- 	if (go->i2c_adapter_online)
- 		i2c_del_adapter(&go->i2c_adapter);
- 	go7007_usb_release(go);
-+	kfree(go->boot_fw);
- 	kfree(go);
- 	return -ENOMEM;
- }
+
+base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
 -- 
-2.34.1
+2.43.0
 
