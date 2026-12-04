@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.47
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.55
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796391863;
-	b=IEN7NxWohMcTX2qU8MPFu+0IaJhL3psIDQjONSw6/c16JJS6FtvzcCU+glFYLCOY/tMT
-	 jEXzHZHm7jO30I0RmjU9I4ILJheJKg5+VVDvHeBjQJpdIcRxJTNvD6MeQFQJO2gPDBH05
-	 dJ5NiqTx5w4NSTpq+VHqQj5rU+SmC/Y/WUknj8iti3IWFGQsYtC0jS1GDBGaUZ3Wq8ww7
-	 TAZ26dYkRu88nrTmHFzD8QVZD8c+oaDZKRD9uB0Z9gPg1zyDjLiXWc5MKcmdw+EVWcn6Y
-	 vCHxn64RNUUyFLaMMx2pPg2KAD0Ao+I+VBK5pr+RZYFUA3CLTFrHScsa2bcA3BPU0lQ==
+	t=1796391864;
+	b=K70O3qr5cbOucjudaOwxj0+3yEnaaywA2USPGZUtEMbKL8/J98ajVryJR8j5r6EpeZNn
+	 uG9cFTNrdlx0m1w6Q4IQw/zKzPyXU816HmMT7qJhOWPUxuze13rSbQpPDh7qp/boehfmT
+	 A7Z5/Tko1+yh4+VgZSS5CNygLFQDlntI2u9LaEEaOJ9xEwMhuNOuKDueuDbHXLJrzRX9/
+	 hWUuEYiUmdKaM2ksmD4ET6QlAQOSVAFlr8LGo5pIL8Wo6TMpHAzhU04moB39Uum/g67XK
+	 DIA+ikLf/vDdkv5pf9GyQg/PUGYyjV484BrPdn6TxG5NQkngzuzc8uGJlytc1ipEnjg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391864;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=/s+iBpDYtOkrEkTPjqDz8Edqq7t0CYJA2rKWSRhOkEU=;
-	b=mMJ0LqJupWS/DZ0YDFn0PQwVuyFu2I2rT/HtocCmmnvEkUQRk2tPhs4RGlS1FKO6vyvB
-	 g+iRPMR/DYUsG2netpyxjJrDyO5nTziCiBbXeGErhXFtip6IaMeL6kiKf++IrJsx2Kc7C
-	 aCH8oBySSdzani3Te1QBbzWRNIcDphgQTsPM660NTkCu3g8MmyYHtNKGJvn9dmsU+8AlD
-	 eUbnDql9DwBgNW9VbjGR19DRvQg1xGBET1tIvPXED6S02bcSFLySERfCBymGGIYxHDKUo
-	 Wj0XWn2UHEyjoK3THEKfglaomSqmduquYwyAHSLn3XJKs0OWjNe+tWpo3GpUI8kiNLg==
+	bh=MEGuCdRUAmbNesXOA90f7wTWqIxn/zAgcj14q7gjH3U=;
+	b=cedSqM71A5Y84I453UHnx6Uhn1OKhfikOvpvfJ1OWlGmv410X75dPmvD6chB6NSWWL0F
+	 2SyXmLZvnYyT+nw4KRHFd6/0+V8uccgNn87cpVWHnmj09j7S2XR+mob7p4B1ONl+47t6f
+	 f8a9wLBq4vjSPl/vHndLLWJJ4pHKoN1/c717gAYP+iNdDKGq0mke5PgBEKgSnA4fIbUL2
+	 RCCIsH7/L856qZoecefEWnEPAl6T6LkicFvV+ZfRWUejr6KpSyVr2p5C1M1f4sPCnIUi+
+	 s2+URxSjfW/Iur4X7LV2rSjUbqwtuoiZIwp481IxtdvubooYdIzgXGyZhe7Kxb9q2Ww==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=foss.st.com;
 	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b="n+sLLeZ/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.47
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010047.outbound.protection.outlook.com [52.101.84.47])
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b="KC/LEgHg";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.55
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010055.outbound.protection.outlook.com [52.101.69.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AEE7606A338;
-	Fri,  4 Dec 2026 13:44:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AEE7606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6B4D606A686;
+	Fri,  4 Dec 2026 13:44:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6B4D606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=n+sLLeZ/
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=KC/LEgHg
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=JCyQDInOCIFqowX7/AhfE/30/F7k4CIHbtWwFCDRuU+R/mTsRbzxjcAaH3QxXLCZwJeeXWzuylpTjcZNNfzZ0fJQ12ilNN29GHL5S0oaRxxIHLJWuFuqLr0fyHYT66diontKchOnojJxDDB5eZFZuZXYSvf0rcAWEPrR9gJ5wKt2gS5KzlUuh2oUj7YZsTiHMhOTFMjYnd+Rg2iY8AAUMkcJoDpOKy/1X9Rjxy7McuOY8zMHwucZC0KZZ02ND7iro5oMwbt9GtTmDoGHXVXetgLNvZKfOu1snBjAStWZ38pfxMShYdwZjBgoL0tVDNcpKsioEI0G6LKoimIXYHusJA==
+ b=HuqRd6bBJWH50VXf04Qqz36VJytA3KqApTte0pCVShlwc+aIZyg0mMinnYL+8al4XAdCj8oVgWR4Jxb1YoOA9ocONgDCDPBNH8R3FyvFSe68gVk9M0Q8jRi5K5UJAsr1QfuwHqwLUmMidjsNiSDzCKOwIGsD/ghX/xdAcnjKk1ug3/CsYiwkNqLGW0oYM2qzG5vu+2Z9HC6JsLK/zTdrQgfa4BZEdCmceAzRO+RemS9K+NPignnHjZLqrMvM6c4BsX7xj3E7ERCfV04tB9lcP/y2TlSwj1GwgTciPWdAkZzia+JA4A1nw6kisbBmEYkYSNg1fgw8W+t0IQVgxvE8/A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/s+iBpDYtOkrEkTPjqDz8Edqq7t0CYJA2rKWSRhOkEU=;
- b=RNCjVOC2WSyxIQLW9bRsC0U/7aJPINfoKmWZHgafE+WxyaqJWQzue1LDNlVQb0ID+OrZDbsMvj40FPTTl5va3bI1CK1eJO4lUQznHpN9SqGZMGrVLGl6gMBttX6p32bATnMG6JY+wRnCLnEaDA56AlIOXb83uvvOHD8bBpbw4S8iuCopy4KgssJfR+SxXKMttz7UntvigwUi3GwV2dZmeL0w6NsXE+6xVQ3vBZ0B0w4HCv3x/4mkC2B+OdrSD+YyKJ7RhSeco+m7gl3QeUegaamCaFRE8XNzeuPuyen8r1roY4Dxmxupj7yWRUtCdSJuTv2fNShAlaY4fuZ1NwASWA==
+ bh=MEGuCdRUAmbNesXOA90f7wTWqIxn/zAgcj14q7gjH3U=;
+ b=Nfqp2SGtgPTaQXUd851A4965BkOQj33mCQEt8KDpXrSSIBzdGCUs5KOhvM3poea3M/rRv5F1F6e9S3npja/fjpH9KAsKQa4BYyBh50GMv88NhOjCl90r97bRPI7wMiz9VDdo/89A0catqVAKGlWsEC93DUpGaQeuKKwdPLCT8QJBz6+sl5ceKkwKLT82UCgT7d1VJQJD6Fb0/TksJ6Es8FaL7kXYd98EleJvkhxUzXDJCNTchF5xu73GuZSI8DNsitwpHcz4ZRwdeJWTjF1o1OWo8DGcxW3Tbyn01uay3vyCEsMg+CKDTwHIgNXS3YjSjE3tLKOXNCTkhCh9E9gE2Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
  164.130.1.60) smtp.rcpttodomain=lists.infradead.org
  smtp.mailfrom=foss.st.com; dmarc=fail (p=none sp=none pct=100) action=none
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/s+iBpDYtOkrEkTPjqDz8Edqq7t0CYJA2rKWSRhOkEU=;
- b=n+sLLeZ/hr3cIziUzdn3IyxlqmPzXoKWt2B9TnhJPoFYtnE3zkIdaR8A3K74dKSafDYDuKTP2sz+avvEWJlyLUYwn9pe2aZpylPi22enHpVCRNm3ovyvePZTekhYuMIcgkjQRwIZRmogAfjyjVTYFUyyBCUhQFegvH4SbhWvaTz+UWMWdlNjVeMZiU3WkTcg+M9fF+v+gK3Lx+lSpV6QkaIhjU7VPJvTW6sJZEgVJdX2qN9cpVCWHgdDZiDel1Rlu+lJKpTym5lE44Vo0432mx4ey31zHgeKCLo/O+VEstqOp/UpbSvEAmTMvxt9conzo7WfVg2WGb2XRi244JX/7w==
-Received: from DU2PR04CA0085.eurprd04.prod.outlook.com (2603:10a6:10:232::30)
- by AM7PR10MB3463.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:139::16) with
+ bh=MEGuCdRUAmbNesXOA90f7wTWqIxn/zAgcj14q7gjH3U=;
+ b=KC/LEgHgJlHOcWmikYgbLa/qQtHXEzvXEb5eWNi5AuyfBBY3OH0ResaSz3gNSrQ0dXfH3YaTmI+pksGIOLrC/xWqAM/2EUAUUt2cluzYHCxqdPrBjI4Hqw8/tPJtu4oLSnmU4OZogA4HdXNcvyhp2CdfrkCuk0CSVqMJ6xbnnYpvGUd6Sepl5DTxlafY/iUH0JagMJ633Ne+gBT1lmkPB0/6bPNQc3J4gSM9NfCRNIs3cjgZqhD5XKP++vJxzV50sV1mBhrT2PBoPTGd58k9qMAliNbDC/kWVNcVQVswqPifra1omD1ydhb8/TSxVZ9etbE4BUpO3waYnEqkGxBOLA==
+Received: from DU2PR04CA0088.eurprd04.prod.outlook.com (2603:10a6:10:232::33)
+ by GV2PR10MB6233.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:78::14) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.7; Fri, 4 Dec 2026
- 13:44:19 +0000
+ 13:44:18 +0000
 Received: from DB1PEPF000509F2.eurprd02.prod.outlook.com
- (2603:10a6:10:232:cafe::77) by DU2PR04CA0085.outlook.office365.com
- (2603:10a6:10:232::30) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10a6:10:232:cafe::45) by DU2PR04CA0088.outlook.office365.com
+ (2603:10a6:10:232::33) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 13:44:19 +0000
+ Dec 2026 13:44:18 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
  is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
  header.d=none;dmarc=fail action=none header.from=foss.st.com;
@@ -83,19 +83,19 @@ Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
 Received: from smtpO365.st.com (164.130.1.60) by
  DB1PEPF000509F2.mail.protection.outlook.com (10.167.242.148) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 13:44:19 +0000
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 13:44:18 +0000
 Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
  (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
- 2026 14:45:36 +0100
+ 2026 14:45:15 +0100
 Received: from localhost (10.130.77.105) by STKDAG1NODE2.st.com
  (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
- 2026 14:43:57 +0100
+ 2026 14:43:54 +0100
 From: Alain Volmat <alain.volmat@foss.st.com>
-Date: Fri, 4 Dec 2026 14:43:53 +0100
-Subject: [PATCH v2 11/11] media: stm32: dcmipp: core: add isp-params &
- stats devices
+Date: Fri, 4 Dec 2026 14:43:49 +0100
+Subject: [PATCH v2 07/11] media: stm32: dcmipp: isp: expose active sink
+ format & compose
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -107,7 +107,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261204-stm32mp-dcmipp-isp-stat-ctrls-v2-11-73b25e8961d7@foss.st.com>
+Message-ID: <20261204-stm32mp-dcmipp-isp-stat-ctrls-v2-7-73b25e8961d7@foss.st.com>
 References: <20261204-stm32mp-dcmipp-isp-stat-ctrls-v2-0-73b25e8961d7@foss.st.com>
 In-Reply-To: <20261204-stm32mp-dcmipp-isp-stat-ctrls-v2-0-73b25e8961d7@foss.st.com>
 To: Hugues Fruchet <hugues.fruchet@foss.st.com>, Mauro Carvalho Chehab
@@ -121,79 +121,69 @@ X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
  (10.75.128.133)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DB1PEPF000509F2:EE_|AM7PR10MB3463:EE_
-X-MS-Office365-Filtering-Correlation-Id: 72ce95f5-34f4-45a6-8383-08df520cb27a
+X-MS-TrafficTypeDiagnostic: DB1PEPF000509F2:EE_|GV2PR10MB6233:EE_
+X-MS-Office365-Filtering-Correlation-Id: 21efdf70-932c-489f-2497-08df520cb1dd
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|376014|82310400026|10067099003|56012099006|261021121427099003|261022105027099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|261009221227099003|18002099003|22082099003|11063799006|3023799007;
+	BCL:0;ARA:13230040|376014|36860700016|23010399003|1800799024|82310400026|10067099003|56012099006|261021121427099003|261009223027099003|261102123227099003|261026140227099003|261022105027099003|261028144727099003|18002099003|22082099003|11063799006|6133799003;
 X-Microsoft-Antispam-Message-Info:
-	w/YTMZ0SP6CYwnXDi1+Eo6Y6QvqS2FLv4EGGzmrsx20eCV9JGRxC7y3lPlPmHXwecPumTxwCd59v69Ha+YrzCrm3S+NISeqN5xY9HGmd0ONAQq5Y5o7qG6OMdBGf73uu6xPekuLJm6xkJFcSRio977gmnyTGf3hFzYRVvMfeIzOd3caCQB/0PPpz33bP8bxlvlaeMtnKcGEFyPzOYq+R5vp1n+Avpl7R7PhMA2PcVsIuxt1XlR5MTpwGDloTxNh6nQw1Efh23QQztlij5WuNI3ZeVL6PfWTHSxwndq7tR99vgOkreex3QqsNrICysTuHaLBN7QrsoscJ27gBgvWFnM+3tzYpq8e8h8R/c7oFa4c+dOFvxFno7b0d3wqs6R/YG5GWAVv5oUD4akCgx6r1rkE9/utdBqa1gN6vc1ZWFYJNvQDrMSN85E2n2Z8guN4eWDJAzkcNjRwEiURv2QPDQdMRhvHvNhFiQdfGYVyNaBeqBzuHytQtm5MJkA1/78UU5OykLS0ncZBIThv3y4Pwotfhld9cEk9QsM0eONfv6rYp9HbWytGmFrSAfY5N9rhhy799SSa+XmGRtiSXe0YheW7E3V4axYuG+osdM1/lgjNkEJcgo8MBfnevBwwRUJdDBiBYY4V5yQ4fxoF85ETKiwHAdVgKybgihvbiPouFL9qPIBPzSByPiVktVBaBUz5W48JL8cxZFn1QmSoVq+Qocg==
+	rzCtp7G9WBYLNj1brBtrAtJSlkgqcBYit5lwvEz6LxHHkyQ2XVb73JirT7Hbd0ecRhabpgeMmT5DwkGFmFYvwDHTNrQn534hPqg2crEE2wZpsqe5glvMIt1hehKJ08j0dwLQZGBPYMmC+elRsEfR8suQoQeyZSHiFUN4V1E83SDzQ69zK9Tju/PBStC5rfGbHu/IHXyU8d2SQZNxi9ce3l/o/S/MzxlCx6/HtXNnjUPENzS7FftAlgdg0/svpNJ/2Xf5PDuz38uGgpiLNekdipJGxs6AB3LjweZ6h+XnJpkivu0stU4peO+iqlofEiXP64TEOUU3dRnnFElQDjitQeGdv4ZHMwKChngtAxanv2RZf/w7dqYrLCCdNcSQH3shCF/ti7wzoXP8O9XCkdCpOGKj3SpN2zEgoKMOOKKS5KWtOfBbw7RnU+7FWS81vejWyn/4f26zWJjlED34ZCvLlLfh5NeV1Ql1Y2Tx6QWVeQCVILm34HogNBTaRhI0c08/YyQZQboAdns/Ch1Ik1/BBA0g4HqDihxghZGOcL79t6irWJxNMJ468nSm1pW+HauwmHAsTh3x0IJsrvXDaazv/4WefIydGKCQLB+sTbANiv99KX7lGKk+9vNemLQSn5mjVvpetwYriuo54AYFRt1/G0jVOgpfCqmVJfIC7lifAMx6wcFly76aCiQ69xirVph0EvYo9n3z94K3O+AzN+abnA==
 X-Forefront-Antispam-Report:
-	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(376014)(82310400026)(10067099003)(56012099006)(261021121427099003)(261022105027099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(261009221227099003)(18002099003)(22082099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(10067099003)(56012099006)(261021121427099003)(261009223027099003)(261102123227099003)(261026140227099003)(261022105027099003)(261028144727099003)(18002099003)(22082099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	Ec3WBfBIic+I3CPyf3UF1NB/Nr8hBFYwuMC2J4aww6AMHpAZ0a5Gh+Zl5OW+76uyGYNq5/dSbfA05C/CpbSceTvJ8onn+LB+3J++Tzkwaxi0PdE9I3h4cLmxcC/aDvtzoC0Jc1ZPMHO5sdOQ6fMec6Gvg+wyWU0QKDs+aivuqzHT4xzyF6EEu4I3zKYz0RQ5BqeXJ+tb1GaT+vG92WVGqETt4n/S200nA7iDW5GFknxUyQZrJ2qjcLM39OIV6w8krSezZWpYCu7HDoqThllE2j8+xNQ1uBsxtoAgmZ0+K6R+/cWwAbW2PMQfb4X/RJVaps3BIN+nD10jHeiYtBEoMVb1eBPDDz8n2c6cNQelFI4LtrMaQW3wzla0ifAxaiOL9i4FN4I+kMJGt27GjfB9P7t7gMlsmuwuZwc8DDxMyeaNO6wVFefHH2lv3Gckf2kr
+	Y6Sgwx0oQH8G4qxvqxNAuBpceHgPd1Fwig7My6d4C/dAqFcJchDxnEux90a91akzUzfzWSyNMNdc1Qvl0kHgIxjQspwxdyjnx6Eo56CU2JLBU1E2kdtpcIE5EVcRsxwaE+effiS9Zhbh5tpGFSGPeWVu59uHMOcvrBy5vuSMuV9Po6T8CKTFpTCLETmWqNlE6Y3oyivc8mAH+qp1KjwvqJdGqvBA2besFARugg5YZACSoeN3M+dntAqPqTWjB4+nEZb16tKlH7FYmZ5Q0+1V5v3Bkavwgj6aETaLdHXQsszJD0LN1IU4g7bltbzq1i3iYvXTKrnNR9PRB0GeTTVtjvlEkLAjZaFjJOGb+tmJiOctHDvmtwU9NwK91nP2Fm1YncC0T6iNLVM+CI33eUPjJJDu8ihAnm5owjSbhSaAlz4HU0V2I31lXh2YdG7/QUcI
 X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:44:19.6244
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:44:18.5904
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 72ce95f5-34f4-45a6-8383-08df520cb27a
+X-MS-Exchange-CrossTenant-Network-Message-Id: 21efdf70-932c-489f-2497-08df520cb1dd
 X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
 X-MS-Exchange-CrossTenant-AuthSource:
 	DB1PEPF000509F2.eurprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM7PR10MB3463
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR10MB6233
 
-Connect dcmipp-statcap and dcmipp-isp-param devices to the isp subdev
+Expose the ISP subdev active sink format and compose size via the dcmipp
+main structure in order to be used by ISP statistics video device.
 
 Signed-off-by: Alain Volmat <alain.volmat@foss.st.com>
 ---
- .../media/platform/st/stm32/stm32-dcmipp/dcmipp-core.c   | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-common.h | 3 +++
+ drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c    | 4 ++++
+ 2 files changed, 7 insertions(+)
 
-diff --git a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-core.c b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-core.c
-index 59481be9aa82..d3c85d8fdf70 100644
---- a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-core.c
-+++ b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-core.c
-@@ -80,6 +80,8 @@ static const struct dcmipp_pipeline_config stm32mp13_pipe_cfg = {
- #define	ID_MAIN_CAPTURE	5
- #define	ID_AUX_POSTPROC 6
- #define	ID_AUX_CAPTURE 7
-+#define	ID_ISP_STAT_CAPTURE 8
-+#define	ID_ISP_PARAMS_OUTPUT 9
- static const struct dcmipp_ent_config stm32mp25_ent_config[] = {
- 	{
- 		.name = "dcmipp_input",
-@@ -121,6 +123,16 @@ static const struct dcmipp_ent_config stm32mp25_ent_config[] = {
- 		.init = dcmipp_capture_ent_init,
- 		.release = dcmipp_capture_ent_release,
- 	},
-+	{
-+		.name = "dcmipp_main_isp_stat_capture",
-+		.init = dcmipp_statcap_ent_init,
-+		.release = dcmipp_statcap_ent_release,
-+	},
-+	{
-+		.name = "dcmipp_main_isp_params_output",
-+		.init = dcmipp_isp_params_ent_init,
-+		.release = dcmipp_isp_params_ent_release,
-+	},
- };
+diff --git a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-common.h b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-common.h
+index b40ed25dcf73..21ee903ae3a8 100644
+--- a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-common.h
++++ b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-common.h
+@@ -267,6 +267,9 @@ struct dcmipp_isp_device {
  
- static const struct dcmipp_ent_link stm32mp25_ent_links[] = {
-@@ -131,6 +143,10 @@ static const struct dcmipp_ent_link stm32mp25_ent_links[] = {
- 	DCMIPP_ENT_LINK(ID_MAIN_ISP,	1, ID_MAIN_POSTPROC,  0,
- 			MEDIA_LNK_FL_ENABLED | MEDIA_LNK_FL_IMMUTABLE),
- 	DCMIPP_ENT_LINK(ID_MAIN_ISP,	2, ID_AUX_POSTPROC,  0, 0),
-+	DCMIPP_ENT_LINK(ID_ISP_PARAMS_OUTPUT,	0, ID_MAIN_ISP,	3,
-+			MEDIA_LNK_FL_ENABLED | MEDIA_LNK_FL_IMMUTABLE),
-+	DCMIPP_ENT_LINK(ID_MAIN_ISP,	4, ID_ISP_STAT_CAPTURE,  0,
-+			MEDIA_LNK_FL_ENABLED | MEDIA_LNK_FL_IMMUTABLE),
- 	DCMIPP_ENT_LINK(ID_MAIN_POSTPROC,	1, ID_MAIN_CAPTURE,  0,
- 			MEDIA_LNK_FL_ENABLED | MEDIA_LNK_FL_IMMUTABLE),
- 	DCMIPP_ENT_LINK(ID_INPUT,	3, ID_AUX_POSTPROC,  0, 0),
+ 	void __iomem *regs;
+ 
++	u32 sink_code;
++	struct v4l2_rect sink_compose;
++
+ 	u32 frame_sequence;
+ 
+ 	u32 vsync_mask;
+diff --git a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c
+index dfa3e27a02ee..4678b6fefafc 100644
+--- a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c
++++ b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c
+@@ -380,6 +380,10 @@ static int dcmipp_isp_enable_streams(struct v4l2_subdev *sd,
+ 	/* Configure Demosaicing */
+ 	dcmipp_isp_config_demosaicing(isp, state);
+ 
++	/* Make the active frame information available to other entities */
++	isp->sink_code = v4l2_subdev_state_get_format(state, DCMIPP_ISP_PAD_SINK_VIDEO)->code;
++	isp->sink_compose = *v4l2_subdev_state_get_compose(state, DCMIPP_ISP_PAD_SINK_VIDEO);
++
+ 	/* First VSYNC will increment the counter, making first frame 0 */
+ 	isp->frame_sequence = U32_MAX;
+ 
 
 -- 
 2.34.1
