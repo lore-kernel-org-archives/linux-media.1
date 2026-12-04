@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796357835;
-	b=WQjoazxke1nQ7F3sP4iDusdL0dssbw1Wc/qljYDe6qlLgloXAVEwBNmgVwhk5RE7nbv0
-	 10gHnXqOmaI/f29GKELmeMr5AN3ENPSLUrRBjPXSLTPCkRCBdPqJmDnI2ImWgcu4tkpY2
-	 oJ5htHeEFth5ERUOzKBXl+p7V0L0KZY9RtKEgFXJPSfDOfVgyc7B0QrO/VBbY2njyOlqH
-	 PhKBH2RDILylk3hByVT52tqPXjQk5t5AiJl4T4NoBL+UZ5EbemIA/GJIejDmn86cyRY5j
-	 3VtdQkHD2NrCh4F9BOw5thshIQBi3DzGzmKuTwk3TKqTkk2jcC5Xs1N6+X6CgHXobDQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796357835;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796358077;
+	b=fnHlY+1iUd/MMylfJ1fqX32nGPvYaAYP5+u+TXjaoQ44TJ/XqyxBnKPiSLl6OD6puiSn
+	 SwHLGOjDnwzjNshQ52vPFPGTAL99oSiH8KzmTBPiI5WvHNxaZBdgolU/4U/vgvp9NbouF
+	 Ncs5HMEkq9cs1EX28xU2CG0VDuyYjrGPoLADdRt1tLYImTuQmG9cVreUOpVP+6nJjddiW
+	 8lCTZE7mGk91EOhq5lTzGKSSYGU9oq3v7RbVm1n51ClD0l8biIYzLL+m1wwFiC+JFcAWn
+	 R2O4uJUoCMHaqVhLxckaDWFwxBKoVZnMk1nR03M+StvBa347dfbHjctBTpCxXOcqrZw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358077;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=QelHhJrN64xJZcoGDwo++g3QDH5dyzIbPv1SA88COms=;
-	b=VnFLJMlNvLLLDqcFNp8MPn2qWYoVBaH1RGeWbq2P5Q0NGhKAvAkIsRbOW+APgRssg4tP
-	 GMjz6MOeT9tiD9u1dD6nWPnq7gBR/OHAjRODSNrop1sNK3fUWzJFmgF7wC/t2Ic2II6yJ
-	 RDmGAcp7i0LYspBJoa7JSjo3l8ZAcx3MwXYu/d0FX8NjjtTmfrdgU0Lv4/bnfcsgZ2w/l
-	 BEtKDxa7cP7CPwx2UxaR4q9pxyqLCpivhpW2EmGkIslDnVhWyfuFEksXKkt4z6Eb98KsD
-	 9nA0+X0Ja/Mpx+5KRbKalJCZV0W/vlUDl6OZrGzg3q1mjS+CFAryMZxY2prEK1xMIeg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dWvWMLqC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=OptsSAplXacnn4hCthCyU4xBiYvIW9mUwomxEafvkX0=;
+	b=1cUHXBS+/c0Os7JkgBppb2aqSOSrVq3KDYNnZ4I7ZLkCIoO0RrmyFHuaPiolgfteUL/g
+	 Kb0CKx+fIrUU9zIN1LXC0ufMXvvehvD+VzdjIA3CWaSXUKCUvpt4lFWc4viE4h7GF5tx5
+	 LygxFcUuMNQzgStmMva+n0aevxm+GPMcVlPu3Nc5nBl7o4uoRTbiYuLoOiMICJskOOIMQ
+	 AKcKtthfhRNRIWZuOBjyCePp219RMpdQHgev1OQPxACO7PZLOqKhZ0kujnXhWRPfSB/F8
+	 Ru6iLHiBYpP8MO6pm7/pjQaq8ep/6shXg2umanvft2tdX3qWkeD8geWc3AqMPl3YChQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nLsXAPv1;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E4EA606A68D
-	for <linux-media@vger.kernel.org>; Fri,  4 Dec 2026 04:17:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E4EA606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88550606A680
+	for <linux-media@vger.kernel.org>; Fri,  4 Dec 2026 04:21:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88550606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dWvWMLqC
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55df91cf1e0so149481cf.0
-        for <linux-media@vger.kernel.org>; Thu, 03 Dec 2026 20:17:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796357832; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eOGirdkO625YHqqUZP2eCBKBSkZMIxwK2A2jYHmkGpPex2w0UdzxOhaSFt64cC6++D
-         XHJswVj6bxEy5oUraxkKFMJ1nGDlsnFivvVgWWXHJH/c+uqYRDVasbex6Sg+hZJ5LqbV
-         cEAysCjknde3l8Wvu0taz+Fk+VyyzTqviZFEkbYFWLGOmkphcDI2ZLU/Z+ryPGMaGF+u
-         l0COrf5mmcQBD5rmK4wz3o5Z7XIsPoairg0QQ3WhYn44/OhpMp028Zj1cgjou8OTsUWG
-         cAkwfObR2FxTk3OFy9EwD87rXG8xhbc07Qi7gzPjQZNpLwUoUq1S6tiju/GkXfraiuae
-         kGTw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=QelHhJrN64xJZcoGDwo++g3QDH5dyzIbPv1SA88COms=;
-        fh=LjjcKrTU9+ePBll2Ki5+PwBiWZvtRrNcA5wIQPNxXN8=;
-        b=r466YaxaArp6QAakYVeWVQH7hq9ttcF1hbiynxjSeU6acVMXB2FXoNBo9YNF4ERn8n
-         dEWHl2eWVYlPMjkiC0JPdpmh9eqX3uiYzZSJdRq53PUFOcltjQumiflyHEaYtntC5tyE
-         TFE1VsCqdi5FILVs4IxOa2toH/xJiqYytzLsgB9qxQ8I0w5Nqth9BqLG7poutpsRmsdr
-         Zh4LyIYvi5aOuwV/rvQHi1oAxmPSVcwCE+E/Dg3SvanLkaqEpbg/kJoCZJHpjM/lLsFl
-         2+cDZm0ssmjvQpwx2G8uBLoudix88Xt+4YbFP1sa7oJrqj89PWwynUdXwKTRImF0Bmug
-         4neQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nLsXAPv1
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f03f3631b2so3733945ad.2
+        for <linux-media@vger.kernel.org>; Thu, 03 Dec 2026 20:21:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796357832; x=1796962632; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QelHhJrN64xJZcoGDwo++g3QDH5dyzIbPv1SA88COms=;
-        b=dWvWMLqCrKYruEBaq57SsdH9uE3OQ3uk4F/pcCtsSqAwgGcJ7tdsMFbN9fItSSRY3m
-         SrRneVCUR38+ulqG8WimQNt4lm4tuYb5C7uHcFbvsdl0HjmRnH07Vbx5/2wwtt3ECGvu
-         EthVsn4qqt7HtIwdNnIQpdhwLiaOCFM5yOQUG6+bO2ER2oMwcUmc6t2A2yzOmR3C0IwN
-         VGFybrS8+XwLurLC+4FCoSAaX91hALDm2B/1j1DhIncMQ+jgx97If3adT2divUim+bi3
-         E98zvDrtb2p50ZDRVgOPg7ERwt3q/pAdm+08O85eU79EogN7HMTjGWsWFUlJPrSj0QLG
-         y0iA==
+        d=gmail.com; s=20260707; t=1796358077; x=1796962877; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OptsSAplXacnn4hCthCyU4xBiYvIW9mUwomxEafvkX0=;
+        b=nLsXAPv1SbjwgRczFiCrwtzgLusZfFaak6+5Q49aLUSzDDNduvtk6POOn8y9zBT3M+
+         OTBwJsie//VPylCpFyNyKJXmsdYm+wHV7GCgSSyPWb4Z0PPQAx9hUxhLrZoRfA7XLC5u
+         U6LkWGoOprcT8iuqskPuXGqo7qhQk6lfWnNJDXOVyHkW6askJvHehU4Uf9bjhAEpaWl0
+         Zy5BCpPxhaXd7ym2q4dKM/sC7w1UPpNxhZuky1PPmVwT//ekKuPRNhWAg0cielxKhgmi
+         iZ/x6aCxg1ZHdxkAtqIi23a9eGgYSd4xQR8XSnUBGO+Z6+hyyToDCCjwDY6mawr0q37P
+         xadQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796357832; x=1796962632;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796358077; x=1796962877;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QelHhJrN64xJZcoGDwo++g3QDH5dyzIbPv1SA88COms=;
-        b=cKD9rBfQFcPPpbzlJPSxdnb2vWVU2awm4XPhD3SU2dX7ZuHgQSAi0+xXS54nW0HtCk
-         ljdXeK7kAOD+1AMQ3NeRDJdXgOiydbXyCmTpJTczpj+0uKC/yJx0v+Zxfv1gbt42JSBt
-         1VeKj2XWVpMV/vRBuUL77UZIYahHwP+12u+0RQMvJqAmUHGLvsw73JqJ8K1fdl2gf0Z6
-         sEUBpMHFcYzj9RefjIxVV3f51WO2pkhqpYtowNVu+3ufCMDt09BapkEaJzEY9pfIU3HW
-         +RAEN9o5gWexJj5/MBhHPY7Lrsz8Ran5Um0spUjOJ6iwKN5aWX06vMKPvm57Kxsy7EdZ
-         jz4A==
-X-Gm-Message-State: APuU4Z+KHpHfW/EygF0PUe5eRi+5e43hRp5Bra0EAoOTiXRcpOMcOPWa
-	bdcoq5crsPcP1p8mp/ATpihNfDZcmFkZ+5gHPMuVcKTVuypeBizz96vwL0S9j/0d1v+GWG4Lth1
-	u/RuokxHe0bAOrxp7jQOw47elNIPjSjd3iLme18Lv8LmUOdopOEqctz3dnSA=
-X-Gm-Gg: AZFdTZeUScORvaOxXrku9g+7Hwwe69ABJMgC6/j3TwW1xYdNsYgOkTpvlznSDk3QQpy
-	OLz67JGIsuwcZWRxXetaheR2HQ7A+YMYobNogvyPDpH/nYHylCl6cQubuzVP9p7Vxc7okCJG34N
-	Ksy8+xkarQYU5+Y2kgz4NCstW1HiVjT0GROjALfIJWBhdfLEh8IBzNn508vu+qfCPpuZps23NKL
-	4xV/rMXgOv4xMYCvd87JPXbQ9WetCY3GSsXKU46CWgWt1YG8GkBVlULoFIgotFjg/YfxhV1pc0e
-	DXnlZKFm4XIXnPhc2+hwuAUJRbquytF7P28btu9Y4EJ9dIjwzCTnCly2BA4PMHShN7MaYpg/2rH
-	rnF22qEDLa8sTAtN307ot4DnFNgus95vEXKyJ
-X-Received: by 2002:a05:622a:4d92:b0:55b:d494:187f with SMTP id
- d75a77b69052e-55e33dea74bmr2193251cf.5.1796357831589; Thu, 03 Dec 2026
- 20:17:11 -0800 (PST)
+        bh=OptsSAplXacnn4hCthCyU4xBiYvIW9mUwomxEafvkX0=;
+        b=Kw6D6D7s9ZnzcfNj88OiCX5CFkZXiiXPRBx4Geocp/VjFQShJlqYmbiyeCSc2tmWsN
+         Mlm+oNStroUMMYiIR9BLzRkEdGrVUhDTJBHjBUKx/lsElGO2nEz6rIILmAhjvuZCtZBJ
+         WGGAvrwOCZMcWk66NJJqTRRjKP64R5QtiT0e2U2/Eai6CnaWIRYJeCgk8dheIwmZP2eh
+         A6P4Q0sC2VZ1zxrJ2t2aO8ubbGMfRd7+hkUlSaqXkZhog5sA9zcdjqw/P4b+alTu3n/C
+         Ei7Mkaup6UWz85TfY4B2joh2KZydpGxUAZlFszwvfCZRkTc9kmFyp81pMY0QFoK8adxn
+         okvw==
+X-Forwarded-Encrypted: i=1; AL+hErFV0gn1vIqoRBWHQJ5P+nzJSGLHu0qL79BLem3wn82RYoPA4vvEds2dgykyqme7NX/JDbKoyacrd8hwcQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/4DERaGZ5JRt/3a8V0PbQG4YcqPSazl1JmJJGfmu42zVcRzGzO
+	6EwervrR8cYr2m6WGTIFp6waXTmgSgoN7joBk71RizUyryX6wxv+lwM+OOcgseyjEsCTCw==
+X-Gm-Gg: AZFdTZe8uSSLjsbhjOEZbRTMF1PznaNHkHKNq+ygxmZQjdKdjhpLc9/A2SnV3GnoYqk
+	aiRw/DATx7EyoSceX0/x/dCvg0ZkRPUITtJCncFHySbnmtEbvzT1Yu8IDep40iPfWciltMdS6zs
+	QQZWRTQAZ3M9OxpoOduXiHNFU6CtDP9t2uOkU+oyufdTsI3RMVy/O3UKRpaYrfbrk4ixiiWDYE0
+	zBrnHoZGWCCzBroexSpUwBquTAfkDyUlYsCeWBWbICZgStN1NkkJ16A3l0MfXqZ7LpaEL8rQMHX
+	Kv2OJ183hc9N7ViS2NfJuEGC9VGb+k9hnXcuKznlq7e0xKstTqcLD03KeduvoBUlZK6xzmPmUrl
+	RLgTIC1wrI6eHOtk9vgdpD5lhzwkG1Pt4ZOTvIOALp/Bn1+U243kbBO/8IejJmaBZUrfO2C3eBo
+	mHeqMBABg/Lj/hL6lG5ZAZPcXcM/W7qo3yqgcmVq/xviz9Esp/NYVNBlPtCG6eYadd9GtTHZW6F
+	5Uo2mb2zxTr9jtlgCqmD2oD991HlpGooWfFB2FGyQrJFeJ3C7e3mp7anceBtzMXzds4JV+8lGlK
+	0RMZTPoIb39U0nucDcfaiSN31XQ7e9Vs4tsU8ua3e3vy6xxfx+wgjK6DEKzcuyvcKlYMaLaR0ue
+	PIdxwSmoWPTx6P0tuscsODbmVInVmg1wfLmq1bXb3seWL
+X-Received: by 2002:a17:902:e849:b0:2f1:5992:73ee with SMTP id d9443c01a7336-2f1ba16c19amr7009605ad.52.1796358076720;
+        Thu, 03 Dec 2026 20:21:16 -0800 (PST)
+Received: from [127.0.1.1] ([74.176.208.23])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b798ece3sm4101965ad.71.2026.12.03.20.21.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 20:21:16 -0800 (PST)
+From: Yaohan Li <shunsheng1218@gmail.com>
+To: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+Cc: Daniel Scally <dan.scally@ideasonboard.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Hans Verkuil <hverkuil@kernel.org>, linux-media@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] media: renesas: rzv2h-ivc: stop interrupt before
+ disabling clocks on suspend
+In-Reply-To: <axEyoRy2-xx3BmwU@zed>
+References:
+ <20261203085319.2392838-1-shunsheng1218@gmail.com> <axEyoRy2-xx3BmwU@zed>
+Date: Fri, 04 Dec 2026 12:21:11 +0800
+Message-ID: <179635807187.411924.11989264330254263148@gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -103,79 +104,33 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204021830.639597-1-laurent.pinchart@ideasonboard.com>
-In-Reply-To: <20261204021830.639597-1-laurent.pinchart@ideasonboard.com>
-From: Ian Rogers <irogers@google.com>
-Date: Thu, 3 Dec 2026 20:17:00 -0800
-X-Gm-Features: Aa3M54ok8c2w_JS-vBJSWFtzZxRCD0ctX9GA37RVc9NlL2_E90ecsQIQbRTF2GA
-Message-ID: <CAP-5=fVZz0Cdb-_AyhPtLzTX-XNPtROcZ+5E0v3OM230unjE3g@mail.gmail.com>
-Subject: Re: [PATCH] [RFC] media: Drop v4l2_file_operations owner field
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: linux-media@vger.kernel.org, Hans Verkuil <hans@jjverkuil.nl>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Sakari Ailus <sakari.ailus@iki.fi>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 3, 2026 at 6:18=E2=80=AFPM Laurent Pinchart
-<laurent.pinchart@ideasonboard.com> wrote:
->
-> The owner field of the v4l2_file_operations structure is used only by
-> the video_register_device() and video_register_device_no_warn() wrappers
-> to pass the owning module to the __video_register_device() function. It
-> has to be set by drivers to THIS_MODULE, in order to properly refcount
-> modules an open() and release() time.
->
-> The V4L2 core silently accepts a NULL owner, making this very
-> error-prone. Multiple driver forgot to set the owner field, resulting in
-> refcounting issues that have been unnoticed for years.
->
-> We could fix those individual drivers, but the problem would be likely
-> to occur again in the future. Fix it by making the error impossible
-> instead: remove the owner field, and pass THIS_MODULE to
-> __video_register_device() from the wrapper functions.
->
-> The changes to drivers was generated with the following Coccinelle
-> semantic patch:
->
-> @@
-> identifier fops;
-> @@
-> struct v4l2_file_operations fops =3D {
->         ...,
-> -       .owner =3D THIS_MODULE,
->         ...
-> };
->
-> The only other change in this commit is the removal of the owner field
-> and the changes to the wrapper functions in include/media/v4l2-dev.h.
->
-> Reported-by: Ian Rogers <irogers@google.com>
-> Signed-off-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Hi Jacopo,
 
-Hi Laurent,
+On Thu, Dec 03, 2026 at 10:19:22AM +0100, Jacopo Mondi wrote:
+> On Thu, Dec 03, 2026 at 04:53:19PM +0800, Yaohan Li wrote:
+> > rzv2h_ivc_runtime_suspend() tears these down in the wrong order: it
+> > asserts resets and disables all three clocks while RZV2H_IVC_REG_FM_INT_EN
+> > is still enabled and before calling free_irq().  If an interrupt arrives
+> 
+> How can an interrupt arrive ater the reset signal has been asserted ?
 
-Sorry =E2=80=94 I replied to your earlier message before seeing this RFC!
+You're right -- saying a new interrupt could arrive after reset was
+imprecise.
 
-Removing v4l2_file_operations::owner altogether and passing
-THIS_MODULE directly from video_register_device() is even cleaner than
-annotating .owner with __must_init, since it eliminates the bug class
-at the API level (and works for GCC too).
+My concern is an interrupt handler that is already running on another CPU
+when runtime_suspend() asserts the resets and disables the clocks.  Since
+free_irq() currently runs after both, nothing waits for an in-flight
+handler before the clocks are gated.
 
-Two quick things I spotted while checking the tree:
+Also, the driver gets shared resets via
+devm_reset_control_bulk_get_optional_shared(), so asserting them does not
+necessarily assert the physical reset line if another consumer still holds
+it deasserted.
 
-1. drivers/media/radio/tea575x.c:532 (tea->fops.owner =3D owner;) and
-drivers/media/radio/radio-tea5777.c:556 (tea->fops.owner =3D owner;)
-weren't caught by the Coccinelle rule because they assign .owner at
-runtime from the caller's struct module *owner. Since both are helper
-modules registering on behalf of a parent driver, they'll need
-__video_register_device(..., 1, owner) directly instead of
-video_register_device() (which also lets them drop copying
-tea575x_fops into mutable tea->fops).
-2. For my 5-patch series: patches 1=E2=80=934 may still be useful for stabl=
-e
-backports (since this tree-wide refactor won't backport), and patch 5
-(media: sunxi: a83t-mipi-csi2) fixes struct phy_ops::owner rather than
-v4l2_file_operations, so it's independent of this RFC.
+My QEMU test only checks the teardown order, not real RZ/V2H interrupt
+behavior.  Does the streaming stop path already guarantee that no handler
+can still be running when runtime_suspend() is entered?
 
-Thanks for putting this together!
-Ian
+Thanks,
+Yaohan
