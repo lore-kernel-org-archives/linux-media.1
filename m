@@ -1,54 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796389949;
-	b=ycfiT9yKRg61eQQnGbXJRS6TS8UgJt+vWhvslUND+tTkzV3zXa/yX+5HrBv0P0otE7TN
-	 07KfLB047D/Ku6mumMhVHzCrNgSRBbJl4Ztn9xf9bdI+I9MfoElrvXdxJ3VTi6lgYApkv
-	 yJ6SY6IZQqsiKLfdLaZBKwyq9HdxglTjxaNfRVyP/8oCISTA/LEwWEte22zuDfZH/+rMd
-	 m3S/WHMnhXtH3evU/rG/6jwvrzYlU4hfqcnRFrhXozXh7l8HIimGuTFuL45rs4rXDNpb8
-	 ciWO3saFFHJV0fnX3RCYdR8mQx58//J5/LD7uQ8f9kpZzEXARv/3PQxrVGMJFXHvI2A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389949;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796390334;
+	b=RXxY3zv/9hJ6UP5pNb3eEkEFBW0alKi/bYoNbSlh760/usEblKq6AQtYDOKYX2l6DlIW
+	 yRhYZ9rDVYIA4j7n+bGmsFNimIU/c2bw/5kjSv0gnyzNLHC3KjHtKhVjkMq+Dvflqg1X0
+	 hMGKfxiR2VDDxp5DPbRgEXa7ANByxhdym64EpI0brFBJTzrcM1qBKBI/4uTNtthVvGPYX
+	 Aer8trx74B/+hbVuaGOc9VG9zpd/hntI48Hrm6ECPoo7sRnLJx8u9sSTZfI03c7DNtjuH
+	 Jlj4TPo3zy08Ovj6rIVUrDefS/rWzEw72hu8b7c6POMwcSlFhpqs4sVO1s6jjv79fsw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390334;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=ggY/iu/F/4PmkpyRpJGyW4ACewsy8O7S5bnYgpuD0Mo=;
-	b=GxujMe+68ZBQdtaYb1J47lnAGh0ohJ2cvIBzk4XrEHX9B8JAC8vYNrqgL+DFwJTIWILF
-	 mnyO0nGpj5t1DstJql28SSV2dGHSpCKxLLXjiSW1oVw1vMWe7r/enVSiWLefTZBZ1ii+u
-	 nMFd/PjjVcyKku31k/XEXzE7dW9rvYauVtQwp7EMNiKbhGlN8Ys8if0s0q9yEiEGpSZwC
-	 +flLqHKpp3c4fNBAGkV3IOy/BVH1Eui84/J2ghZTuQwtYfc1splsPiviP7Zh3O9AwK/0U
-	 C419r9PJTXKcznElqfvIFICZ8xsw+LGQzSsWUhfORHkLuN/CQXopByK4NrL94yh3jGQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=GdanrM+H;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=19J66HgTXe9SsVz4pCSj14wOwC/x24ZEhXU/okRuhOc=;
+	b=CxnVsurg61cS808UcrwWupPqElp/vXrZEQfups0XrTODlMhJNRa9IBQ1xbDuuHRlemV6
+	 QTjR3yMgutqzgKWOV1U8YyBSW98OPebXKSvhlL/lQDok9QXRIeg5vmjkWt1dlnkG3Woy+
+	 e9qm20Rw3PzRmCKXqyXMXsNlq/CRPXidyNeQxKu0yykPpTITRLv/s1TmzH3pwmgVXMPU+
+	 QmjAJQ+g9/9tu7fYAMKdjV1ErXQTqFzuz0GhzBWIemlohF6ieX+rderO7ZbAxW+QjWWvJ
+	 sz3J5KmSx3C3HJgeGQHj21mVidCA/eDWx8I0yX/bbpfEG0opEKI/VHOeQnYWoibqvqA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=blbIsknY;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FNqj5ou9;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09F6B606A322;
-	Fri,  4 Dec 2026 13:12:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09F6B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73859606A333
+	for <linux-media@vger.kernel.org>; Fri,  4 Dec 2026 13:18:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73859606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=GdanrM+H
-ARC-Seal: i=1; a=rsa-sha256; t=1796389929; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=YBfwB9xiGt2LpiXtaRGLXsqqgM97lLz/5ChHH9Oa6bEFGured5ejG0ze6MO+BzkwhWUnaOxheGHyX2E+4sNkA5/hLgBh9jh4bQxZFFMEAR7Vc+ic+EMwooTjN0LKqcAyajcEvTKJ8KG85iAy5PMeqAIpbddDqo1+Bo5myeu6rFI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796389929; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=ggY/iu/F/4PmkpyRpJGyW4ACewsy8O7S5bnYgpuD0Mo=; 
-	b=FEqDX5gKR8F28SVBOSLPA2Mh6RCztmXxHiEQ2zXWAljmFvfzzLMgT3LXCzxOS126K/t5XdzGHM2XFcHnYqOhBdfAOusRmPHTq4nKE3npuCprTajbkXaKKePDLmjtM4SKhlGVAAJxsUaDcuMsLR2yLumN6Z+5BK84js9BCC+/7FY=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=michael.riesch@collabora.com;
-	dmarc=pass header.from=<michael.riesch@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=GdanrM+HTuHxMZJp78wqLtveJTum8nrA2hZVjDJoF4fOyGcK8OoKsPxuBy80AHElKIYr+3tBUWekeA//9r856U90KM+mlG4mMwUaTg8Bsp8GnFV7kE9KJ5ogy7Suc9caWAFikTJ7gOX6tSut+Wpclrw7VKEJEZa2zkCZzsRJMkw=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=ggY/iu/F/4PmkpyRpJGyW4ACewsy8O7S5bnYgpuD0Mo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796389926100918.541904905727;
-	Fri, 4 Dec 2026 05:12:06 -0800 (PST)
-Message-ID: <3c7168d4-db76-4b51-867a-3ffff99be5e0@collabora.com>
-Date: Fri, 4 Dec 2026 14:12:00 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=blbIsknY;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FNqj5ou9
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BIcjC241233
+	for <linux-media@vger.kernel.org>; Fri, 4 Dec 2026 13:18:52 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	19J66HgTXe9SsVz4pCSj14wOwC/x24ZEhXU/okRuhOc=; b=blbIsknY0rPTCJzI
+	jwhS7HH9JFp0bJ2Oa0kvsaG4alUFvtJRXr0NicHsj9MUtoTwZgoRSPO7hASEw/pZ
+	YMxlXBW6HTE29+kOIabTOZ7wB2XspNUr8z2u/IJjAShLqGc6F8YACh3LqP+YLZTT
+	RW9NUOXt7le46tBfJVqoJU1LRo5Uth/aPwcOxNkfAz4LhB+c9KebpxRClDHbL3iZ
+	X9J261HZBzr1sN8xOAX4p/nQqAv+KquUzz20PLtGSSqNylSiBMf7vG/35rb/yzMt
+	AvXo9wNeTBp2zOcosZYa0NlV8DF6yNOUMGh+gn1a1unIDNXzkOb9BKKuyngOjOGJ
+	lV/q6g==
+Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7w9eye-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-media@vger.kernel.org>; Fri, 04 Dec 2026 13:18:52 +0000 (GMT)
+Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7d2c7a903a1so594886137.1
+        for <linux-media@vger.kernel.org>; Fri, 04 Dec 2026 05:18:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796390331; x=1796995131; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=19J66HgTXe9SsVz4pCSj14wOwC/x24ZEhXU/okRuhOc=;
+        b=FNqj5ou9aNkgneGk3ESZUii0Mm/CTXe/vYQ5LnwYjncGW46ipdRZXYDUC+v2AU6i9R
+         8azMTSrjfNBFIo2sE4gvWBl0AJuBQ+2LKS2McUIaTGZKwzeDhzNUwcNe+Kztye7VW6Tp
+         ccNak2+c4JlKlSXg5UeKis72o8Envu3pgIPTsmIlvVQvNPvcmZf3LEwwCmVe0Oe5GQqG
+         nNMSxmxlMXaKqjrzF4ZBMFSxhC8/eIohRFkLEDRJeEIs/OHgGUdCPSCJvzAJ2yM0gnhe
+         p831C1xNienA7LQa/qCawGTxcZQalhE23DG7RVvfLH3D5M3za2yf2oFJYEPsL/GSEJp1
+         vd6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796390331; x=1796995131;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=19J66HgTXe9SsVz4pCSj14wOwC/x24ZEhXU/okRuhOc=;
+        b=M+tSfa7j0I1zc0A/No1yxhizmzWZMBX4eIw33lAoc6QsD3ZCCIv21WSGFOUsj1stOi
+         73slbT6Xi3pxB8456UujRm8zQbsez+vQ30FgBwZ1FN6HDlkIqlhlY2Xl3XO+2qDrcf8r
+         u34kMIiwhlgTcfztNPEtH636MKTSFlbeCeEpUQwKkZMrbAj9j+T3PNzoNMC5bRbYwM/h
+         kGb3vuNsuicjQKm5Zbx26SVtiBGdGcHP5+IzwFlyDt6C7fBHJl0mbgiuD/gyRyFYy2Oo
+         SasuhzhXbtHonCsOVlLnQzjwC4N5JjdzNbgL40bkub3CgT9vRIUFBGuXxJz6EKTNjFlb
+         qJHw==
+X-Gm-Message-State: APuU4Z+IzHkQ1kvK/DvbrEdQZlRCi5ejL/4c6Moch+/vTgcL8OZbloF8
+	mTSlb4sRXemtlraWxBwD+AhdslIdyM55q1IG3uw6sIGr16BCQNxcremn/ZEvO7v11yaefnptZRj
+	za6WwE4i7QUUC8R5T+S9X/CQt+5OS9and0cUcoz0K1VkJjau0tnmJjdA9uXD8fRxQHTzREOr79Q
+	==
+X-Gm-Gg: AZFdTZd0dORMcudiW7nE3NrV4S2z9eGwIhOT389x+3iFGnG0cFHq6104KKQSbqiekC/
+	k1AqetaMDPP/s/UxKi0DAGy/3jF5kYCFsixAEDxoFjcDKQFdufKpe5cXo5GnMRjY0BzLjJAcC3n
+	uuVSS+5tWuce0zBZSSDjWEr5HCAibRTKBgK012e0hQGIYU4C8RLAW7Pz2nPOBw4K/xeI+5FVekN
+	gZ8wR+vk9GMWaBhlSxOFTNA+Zda1a/nlOiDvFH6h81hYxh18xcQFWfT1FEQKsuR3YIz8a0tu5E7
+	AhgxZXaw9SQsozctfsCvljxQvWgQAG8peEX7K/dyM3Hz0fjymFmLubRghQCH4PKcgtfQN/IT7W7
+	X3ArtXLD9Ur21utvFckvqMrYZTwvlxcH0Zatk8YLW3ozcrxrXqBEu920ZZP7wkD2EK1HpHgyx/R
+	tohEneEPE00Xo=
+X-Received: by 2002:a05:6102:8092:b0:7da:c57c:d4f2 with SMTP id ada2fe7eead31-7daec8085e6mr1626942137.25.1796390331420;
+        Fri, 04 Dec 2026 05:18:51 -0800 (PST)
+X-Received: by 2002:a05:6102:8092:b0:7da:c57c:d4f2 with SMTP id ada2fe7eead31-7daec8085e6mr1626909137.25.1796390330861;
+        Fri, 04 Dec 2026 05:18:50 -0800 (PST)
+Received: from [192.168.1.35] ([85.196.172.179])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d16e0b0c9bsm5468905f8f.3.2026.12.04.05.18.49
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 05:18:50 -0800 (PST)
+Message-ID: <cdc3058e-4caf-4874-95de-d5873669212b@oss.qualcomm.com>
+Date: Fri, 4 Dec 2026 15:18:48 +0200
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -59,131 +116,164 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC v2 00/16] media: Fault-Tolerant V4L2
-To: Hans Verkuil <hverkuil+cisco@kernel.org>,
- Mattijs Korpershoek <mkorpershoek@kernel.org>,
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Kieran Bingham <kieran.bingham@ideasonboard.com>,
- Sakari Ailus <sakari.ailus@linux.intel.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Andy Walls <awalls@md.metrocast.net>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: Nicolas Dufresne <nicolas.dufres@collabora.com>,
- Hans de Goede <hansg@kernel.org>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>,
- Maxime Ripard <mripard@kernel.org>, linux-media@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org,
- Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
-References: <20261118-v4l2-sensor-detect-v2-0-1bb1a445b556@kernel.org>
- <87ea11b5-54f1-4c61-9707-9ce0d0b2d0fa@kernel.org>
+Subject: Re: [PATCH v4 10/14] media: qcom: camss: csid: Let a consumer hook
+ into the frame start
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org
+References: <20261203-camss-hw-ts-v4-0-c271022b4b0d@oss.qualcomm.com>
+ <20261203-camss-hw-ts-v4-10-c271022b4b0d@oss.qualcomm.com>
 Content-Language: en-US
-From: Michael Riesch <michael.riesch@collabora.com>
-In-Reply-To: <87ea11b5-54f1-4c61-9707-9ce0d0b2d0fa@kernel.org>
+From: "Gjorgji Rosikopulos (Consultant)"
+ <gjorgji.rosikopulos@oss.qualcomm.com>
+In-Reply-To: <20261203-camss-hw-ts-v4-10-c271022b4b0d@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-ZohoMailClient: External
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1MiBTYWx0ZWRfX4vgp28t/XLrg
+ cMjrcqgopbadckt1qqMjC7ev+OlL1bILICFghOtLpRYxIFtNFXHWFgZrweMyA6Di9UonbRvBpEV
+ E/ZsOWgJs0sxKNRSR1/zMSIZ1a7D8FErA2dH5n0xGHOXaR/DtbvYip647FAyKxUD1KzpNbf0CZH
+ VykgU5Ia5F74ZidxCrhKNHxyAq5lamvZddd/4zfCF7jF9Y6KnyOYF0+uvHvXa5+xMlliYgVOy2F
+ MnvV0IFLaK+lJy0IFH1kN4NFt5oMgl0ObOFhm6pXIZlwXmX9M4fzQW5NvNyQZ0dNAbpyLC9/CZg
+ 7wOH1FOIvMXaYejX3aSQQBW1YIzYeoN0fuj1k4PhyY8+P/HJ8ZE++Wsk/mFT9gPuWMxodkQJiiR
+ Qytu52xc/mcJNWdMRjnyedooe6qoWDJIbJ2N3SUmqd/+waiI1MzEkdrYje2gfucWhIdhtSllYeP
+ KwDCcjnwPfbXG2Mg4dA==
+X-Authority-Analysis: v=2.4 cv=S55MU4sP c=1 sm=1 tr=0 ts=6b12bdbc cx=c_pps
+ a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=Q/e3f29T3Hw2hnAEzBPF7w==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=EUspDBNiAAAA:8 a=roehnrkoG0YElRrradsA:9 a=QEXdDO2ut3YA:10
+ a=crWF4MFLhNY0qMRaF8an:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1MiBTYWx0ZWRfX9SJc+S+fQ5Hw
+ 9oqHUGv0Zx0K7Eb2/H8EtCtQ3kXoSm8/sGTpUvXzPrLXe74epqpVAG+EFAownpMUeYEwldTZ6p0
+ ldxdfkf/BXKrmYfcqArT02ioEhfvbk8=
+X-Proofpoint-GUID: xT5KCnRkZCUyERye-FnZEBgntgiGxnH7
+X-Proofpoint-ORIG-GUID: xT5KCnRkZCUyERye-FnZEBgntgiGxnH7
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 phishscore=0 malwarescore=0 adultscore=0 priorityscore=1501
+ impostorscore=0 bulkscore=0 lowpriorityscore=0 suspectscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040052
 
-Hi Mattijs and Hans,
+Hi Loic,
 
-Thanks for this interesting work.
-
-If I may chime in here:
-
-On 12/3/26 11:36, Hans Verkuil wrote:
-> [...]
->> This has been tested on a SK-AM69 board on top of the following series:
->> * https://lore.kernel.org/all/20260824121451.3348583-1-sakari.ailus@linux.intel.com/
->> * https://lore.kernel.org/all/20261104-j721e-csi2rx-crash-sd-enable-streams-v1-1-b77ee38c8dcf@kernel.org/
+On 12/3/2026 6:53 PM, Loic Poulain wrote:
+> The CSID publishes what it knows about a frame start and leaves a
+> consumer to read it whenever it next needs it. That is too late. By the
+> time the VFE handles a buffer done, the published state may already
+> describe a later frame, so neither the timestamp nor the sequence number
+> can be attributed to the buffer the VFE is completing. With two frames
+> in flight,
 > 
-> Sorry for the late reply, I was ill for a bit, then very busy.
+>   SOF_0 BUF_DONE_0 SOF_1 SOF_2 BUF_DONE_1 BUF_DONE_2
 > 
-> So what I really want to see is an RFC post explaining the outlines of how this
-> feature is designed.
+> BUF_DONE_1 reads back what SOF_2 published, and the two buffers end up
+> carrying the same timestamp and the same sequence number.
 > 
-> So not a patch series, that comes next. Just a high-level design document. And not
-> just explaining the design, but also the reasons for making the choices that went
-> into that design. I.e.: 'I decided to choose this method, because...'.
-> 
-> The cover letter goes some way into that direction, but it is lacking the reasoning
-> behind the choices. It also seems geared towards failing sensors. But what if a CSI
-> bridge fails? A camera flash chip? A lens driver?
-> 
-> A practical real-life example is also with FPGA devices where part of the video pipeline
-> is implemented inside the FPGA. What happens if the FPGA is unloaded, for example to
-> save power when the device goes into standby? Can this uAPI be used to signal that it is
-> gone, and when the FPGA is reloaded later, that it is back?
-> 
-> In other words, think big. And it is fine if we decide not to support certain use-cases,
-> either 'at all' or 'not yet'. But what I want to see is that someone thought about it.
-> 
-> I have loads of questions: what about critical devices that must be present for the
-> device to work? Who decides what is critical and what failures can be tolerated? If a
-> device does not come up, how long do you wait before deciding it is broken? Can that
-> be implemented in the media core or is that userspace that decides?
+> Add an optional callback, invoked from the CSID interrupt handler once
+> the SOF state describes the frame that just started, so a consumer can
+> act while that frame is still the one being captured. Nobody registers
+> one yet.
 
-With any recent camera/video capture hardware there are several
-different use cases with different hardware requirements. To make this
-future proof, we need to accept that only the user space knows which
-devices are relevant and what (if any) the plan B is when plan A does
-not have all the hardware it requires.
-
-If we accept the above, we don't have to try to be super smart about
-which device is relevant in the kernel. All the kernel can do (and
-should do) is offer the available hardware (where the availability
-status may be distinguished, e.g., "present in DT + module loaded",
-"hardware actually present", ...) and notify the user space about any
-changes. Anything hardware related is still the kernel's job.
-
-With this in mind, the answers to your questions are
- - The kernel does not distinguish between critical and uncritical
-   devices.
- - User space.
- - This likely depends on the hardware and thus is up to the device
-   driver.
- - User space.
-
-> What happens when a device breaks after bring up: who decides when it is broken? And
-> what can be tolerated and what failure is critical?
-
- - The device driver.
- - This likely depends on the use case and thus is up to the user space.
-
-> And of course how to enable this mechanism. You chose a module parameter for the
-> mc module, but that will enable it for all drivers that use the mc. I don't think
-> that's right. It should be specific to the top-level bridge driver. A module parameter
-> for that driver makes sense, and it can pass that on to the media device when it is
-> created.
-
-Looking at the current situation, I would agree that this should be
-something specific to the media device. Which AFAIK corresponds to the
-"top-level bridge driver".
-
-However, please let us stop thinking about such a top-level bridge. The
-assumption that there is always a thing like that in any recent hardware
-does not hold. What entity would be the top-level bridge driver in e.g.
-the RK3588 VICAP/ISP hardware? See the shared media controller
-discussion that we had in Nice earlier this year. Let's expect e.g. the
-rkcif driver and the rkisp2 driver to share a media device in the
-future. Which module param would win in this case?
-
-Let us hide this behind a module parameter for MC, or a kernel config
-option, or both. Default to non-tolerant behavior, naturally. And if
-someone enables the fault tolerant magic, trust them to handle it
-properly in user space.
+Just to add i am not in favor to this kind of notifications. Apart from
+that it is called from IRQ. So i think is better to have a flag and call
+directly the function you need.
 
 > 
-> I wonder if it has to be even more granular, i.e. select it for a specific instance
-> of a bridge driver device. That might be overkill.
+> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+> ---
+>  drivers/media/platform/qcom/camss/camss-csid.c | 15 +++++++++++++++
+>  drivers/media/platform/qcom/camss/camss-csid.h | 17 +++++++++++++++++
+>  2 files changed, 32 insertions(+)
 > 
-> Regards,
-> 
-> 	Hans
-> 
->>
->> Thanks,
->> Mattijs
->>[...]
+> diff --git a/drivers/media/platform/qcom/camss/camss-csid.c b/drivers/media/platform/qcom/camss/camss-csid.c
+> index fd53e854454a6fc9d7cbe0c946a852a6f009cab3..b237eb6a47c59626f33ed8342104b333dff98e44 100644
+> --- a/drivers/media/platform/qcom/camss/camss-csid.c
+> +++ b/drivers/media/platform/qcom/camss/camss-csid.c
+> @@ -1400,6 +1400,14 @@ struct csid_sof *csid_get_sof(struct media_pad *pad)
+>  	return &csid->sof[csid_pad_to_port(pad->index)];
+>  }
+>  
+> +void csid_set_sof_notify(struct csid_sof *sof, void (*notify)(void *priv), void *priv)
+> +{
+> +	if (notify)
+> +		sof->priv = priv;
+> +
+> +	WRITE_ONCE(sof->notify, notify);
+> +}
+> +
+>  static u64 csid_timestamp_to_ns(u64 ticks)
+>  {
+>  	return mul_u64_u32_div(ticks, CSID_TIMESTAMP_NS_MUL, CSID_TIMESTAMP_NS_DIV);
+> @@ -1488,6 +1496,7 @@ void csid_sof_event(struct csid_device *csid, unsigned int id)
+>  {
+>  	/* Read before the sequence number below, which arms the first SOF */
+>  	u64 ts = csid_hw_sof_ts(csid, id);
+> +	void (*notify)(void *priv);
+>  	struct v4l2_event event = {
+>  		.type = V4L2_EVENT_FRAME_SYNC,
+>  		.u.frame_sync.frame_sequence =
+> @@ -1496,6 +1505,12 @@ void csid_sof_event(struct csid_device *csid, unsigned int id)
+>  
+>  	atomic64_set(&csid->sof[id].ts, ts);
+>  
+> +	/* Internal notification */
+> +	notify = READ_ONCE(csid->sof[id].notify);
+> +	if (notify)
+> +		notify(csid->sof[id].priv);
+> +
+> +	/* User notification */
+>  	if (atomic_read(&csid->frame_sync_users))
+>  		v4l2_event_queue(csid->subdev.devnode, &event);
+>  }
+> diff --git a/drivers/media/platform/qcom/camss/camss-csid.h b/drivers/media/platform/qcom/camss/camss-csid.h
+> index 4925ea714aa74081a2b602f08696734b1087babb..53c82b0546cde02b07ffc6f841ff02b8088e3d9a 100644
+> --- a/drivers/media/platform/qcom/camss/camss-csid.h
+> +++ b/drivers/media/platform/qcom/camss/camss-csid.h
+> @@ -168,10 +168,14 @@ struct csid_subdev_resources {
+>   * struct csid_sof - What the CSID tracks at start of frame, per src stream
+>   * @seq: Frame sequence number, -1 until the first SOF of the stream
+>   * @ts: CLOCK_MONOTONIC time of the frame start, 0 until the first SOF
+> + * @notify: Consumer to tell about a frame start, NULL if nobody asked
+> + * @priv: Handed to @notify
+>   */
+>  struct csid_sof {
+>  	atomic_t seq;
+>  	atomic64_t ts;
+> +	void (*notify)(void *priv);
+> +	void *priv;
+>  };
 
-Best regards,
-Michael
+Just to add i am not in favor to this kind of notifications. Apart from
+that it is called from IRQ. So i think is better to have a flag and call
+directly the function you need.
+
+~Gjorgji
+
+>  
+>  struct csid_device {
+> @@ -298,4 +302,17 @@ void csid_sof_event(struct csid_device *csid, unsigned int id);
+>   */
+>  struct csid_sof *csid_get_sof(struct media_pad *pad);
+>  
+> +/*
+> + * csid_set_sof_notify - Ask to be told about every start of frame
+> + * @sof: SOF state of a CSID source stream, as returned by csid_get_sof()
+> + * @notify: Called from the CSID interrupt handler with @sof already describing
+> + *	    the frame that started, or NULL to stop being called
+> + * @priv: Handed to @notify
+> + *
+> + * Unregistering does not wait for a call already in progress, so @notify has to
+> + * cope with running once the consumer has started tearing its stream down.
+> + */
+> +void csid_set_sof_notify(struct csid_sof *sof, void (*notify)(void *priv),
+> +			 void *priv);
+> +
+>  #endif /* QC_MSM_CAMSS_CSID_H */
+> 
 
