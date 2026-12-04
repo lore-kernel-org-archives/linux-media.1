@@ -1,55 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376391;
-	b=D9mWWINZJuY4/gKy6yL8bDR3kDEd6WnTLEAw0hivSGsh0iry0Hlu3k0s1kNoORCK4iUz
-	 y4z3pnaDFvNo1gMBKAlHAlvkMPL9Ebx57C/01HQeNa9M9B3oJvGuL7bpwOrVFf0J3G3fo
-	 CiQnFX2UCwY4U80j22uQhIwLvXsyZuKRLuaCXQIiv7ns/LP1RmyXXIhiE2Fq1EURqa2tp
-	 f4wsrCbxplpo/ChzVVSuFH82QKy77tFEG7l/oJOGo1dsxtCx3CXbCDonGeM8lPJw3HDEt
-	 3XdoGKhvx+BJKD90dhHL7M/Cql2Y1F0zjImQ0ona5WwoiZPVxgDPyXcrHy7Hp/uYsCw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376391;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=FP+1BBETv4VONtxquyi7siGriof1vwwenrVtrPcYmzM=;
-	b=bGEA1YotEQJ8DgUztmaysw7CtZJf3ofP71P3nG09Ua3CtwuoGWVGPf9/ywazw5haLrlb
-	 /sbkORjo5muQDtwD5HShVRq8eMOKXfa82ePc065NHK5rkOlo8wFdWsw1KOnLtNd/frK9g
-	 kFBIzE9Q3zgDbJ9XxQe93/RAL1cdgOuABfxdDdOK7vE+LaQ1kjDGeNC1OrpYfXWQtUKZo
-	 V2eS9xibmKTjx9y3trsnGaJr/Trp12k286AlpssASuB8eXMX58b4Mqh1IPkvEtPSex70d
-	 EYtt252fJ5HrR95dC+/BKae2gF7ynre0bTropFo0SotD272K1KIuQlLfxbRmBImP66Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E0402606A32C;
-	Fri,  4 Dec 2026 09:26:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0402606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796376937;
+	b=pmQSc7U1Sz8E8cNUgnuJ6imhBaRqJ4WFfh77rm7IRIFwke0utmWiVvJtJpkf1NoVq72d
+	 qBltTsMYCjV5r8t0rXf16wOFC4iI8wexETzYYNNzWWUZCGmhv8p2LTUE2ubXFeFE0QpoK
+	 7BBVq09W3Dct8w/LV98WUPcEYVDNJMHvTEqliT7NwAwsFWZXftlpSj2/LgbJKZYLNdWHl
+	 q/Vc1C1DY4PhRpfDAUlYbhjwRLLmbG3zJDvRNCHYq0I0k6ML4Cm5wS73NpSG4Om3en1Hp
+	 +LmEEL6iuvC8lHHu+Dy+3FzIQlvXP8NvFim4/epTkey1FE93tntRe4ZziM2e4HKKaNA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376937;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=x+Ezpr/euyEGJ6XkqOOkxfQhAjF8vYDN7KMw2tgUCqs=;
+	b=xIUvuocsNzQkyOMU9UrM8q9jy/gqAEPIdfcKMjRgFYLCiz2Ec5/d/SccZPGMDF7jIvDV
+	 BLiL8Ztfxd2r9OGmDWKjGYuplT0vbzAXdhE+kSWhQawdcQtHQHmOWae0KRVMz/xkohAhR
+	 chNqphrRhilUtAbicOEBps4tyW1YVbi3DNjUeyYuXln57bNMCZIbcpsXwU4ewQ+5PEdyj
+	 d1rAkht4wjy4S2IGNmgWYbtc5scFavhbXUobnZYz/vxjgiMNW3yG9HIbKZeESTA7Vre0c
+	 1QvboBWOIYj07VD7F/+OFrDwcVjEbmzTAolcCTphiqC4JAZ+f4NYdwpl7MTijxRhOsw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FCz2cmPm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B08D3606A32C
+	for <linux-media@vger.kernel.org>; Fri,  4 Dec 2026 09:35:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B08D3606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FCz2cmPm
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-55c48582654so5350391cf.0
+        for <linux-media@vger.kernel.org>; Fri, 04 Dec 2026 01:35:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796376935; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KOZ5XuSXxnfCcKUox4a9v7j27/oyUCSkLI23zHT9Pb5Le/gKLDGUmbD7F9rOApe+nY
+         oe6ojFcTRP4P495/q5rrmlHkKzGbOApelzoSTtfaHLnslvR+MCM1609njTTzOIrvgUIQ
+         /Cg3wsP7+elpMVXxIwwVedraje40MC1CtN1O9ULbvZyYYpjxFKuXlHUVDdsIOc+n81MS
+         a30snMP8bYujFIkA87xnlsHJm+2n3tz3h/s9Mtv86TZg8Cr+3dJOSSsOBu36JQAj+Duo
+         m2/D43iWpFGf0L52nUEJdJEIIZD8bnrJmrCxDcu3ryHjKUKQl3NzczP21qGv7O3ruIUN
+         omdg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=x+Ezpr/euyEGJ6XkqOOkxfQhAjF8vYDN7KMw2tgUCqs=;
+        fh=WNnpakOhH4VMFPJwd/Hql7lPK28ookjacYLBsT0kZkw=;
+        b=nlejsw1Ow5wt9Ole+l1MrO1uQis+sgPf1e7GiDk7oo5XNW/yNADETauo+QCltKj6Ne
+         vd86AKdZ3KvaR2dGGQ0VxQYBNlNa1O2wEa2yYmAnv9ibW1cP/ocaCTwwFW64RVHSUnh1
+         0WlHVRspzcs4bsDGI4/wFSOfvm8I6hgSM1tA/BBHjRoUeWhe4IUepgKf9gtyJRamQeHu
+         L5ndWLgZB+jmgVxQaH1dVY+2HYcw7LawjG5cW+/QrCjjWfTUTEK4pPcIZjdIDSk23hpP
+         wSF6xyWt6kS+UBYPU4/x/FjM0CroIkE0EepEQpzbmMZoCR4B2UBxhXxWLTDX9T6htkOB
+         Vjmg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=FP+1BBETv4
-	VONtxquyi7siGriof1vwwenrVtrPcYmzM=; b=HusB1Kz8p74AYkm4pclJUykxEY
-	QNtQKrPnMo4viitaHwY/ygYkl3SB4X15EAHS3JXOh/0kEp1DWX0dNmanvoJUnLZp
-	mNWSggMzFYvn9lBc+x7UBQMMQFTK3J/YTQNDixiubsMB8vyj4bsFW2vu1z0wwtWJ
-	dTy+cGw/cJX44i3Do=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkA2XAI3hxJr5e6KAg--.31421S2;
-	Fri, 04 Dec 2026 17:26:15 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
-Cc: Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Antti Palosaari <crope@iki.fi>,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v4] media: dvb-usb-v2: keep dvb_usb_device alive until frontend release
-Date: Fri,  4 Dec 2026 17:26:14 +0800
-Message-Id: <20261204093000.kern178-v4@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+        d=gmail.com; s=20260707; t=1796376935; x=1796981735; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=x+Ezpr/euyEGJ6XkqOOkxfQhAjF8vYDN7KMw2tgUCqs=;
+        b=FCz2cmPmW4RVBA0prl/zf7yNTEeivkz+en4AiwoxLqg0z7lFUJYCxDLZBMox7c8/0w
+         TNq1QGJNNUh1CV1hVHppcVFvsGFVxh8CCvF9c907Qj8Tc4frVlJtCCYUs8b1lViliM69
+         v8OIftraX6C6ZqnAPgApsQu5+4gne2qfADDITaQGsFaMvKkK9qSmdHdN1Ps5ESQ2zyuv
+         ltZ0Qw7kM4GsEpuL85akBnHbmeLkBM+ZZ2Hj/X+a7+xQ2htWwfIOZIsGufgDNOsF0h6O
+         0Txmn2v+8dMF6bPSWY07DOjYojRKyz1OkhGU9zVWZ41/sgU/qzAVCe10FSzrMBO8E95d
+         C6Uw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796376935; x=1796981735;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=x+Ezpr/euyEGJ6XkqOOkxfQhAjF8vYDN7KMw2tgUCqs=;
+        b=dDu+iDjfRHxPaV5E8LQmlZfev4HzJZFLaZGVUxykCXRBuLXL8NpfN6ml9h02o2P9sk
+         FTLlwpXXm7RAgA/zeIV5VJpCWoM35SdaklQ/xnkYtod8+jfsYG+sfswKT9zl4NLY5HiF
+         rwr0J1XIT6VNLXTOUTvlN+aHz+/ALnOq1mbpK7OJKv012zPXYMr7gGEw2EU/3SMmnJJg
+         O5TBfrYxotopbLvhdSmMXFFYHs/H2qarcAPao/vvTf4Wpe9bIIB0yZCU4rViGLkQByLQ
+         nrUWwVREnwGJI8hwDjhCPJKYfdXhFVQ3RIKoq6+vbKXqKxlQmhhKaA4rFB6e9AmmXAUx
+         4SFg==
+X-Gm-Message-State: APuU4Z9z4K++/9r02Qi473bzH4+D4GCDdUqXQU/c+pk2jhSVvITTbAci
+	WaOkR/jWA5pRL6jab6RJjW0WM1yfh4UzTxS07jjtQAJLExEQL4qcL9t2n6jT5/kvmPXjFN3IoRa
+	WFVuLUmMrRBMWTGj8JAP5Np3wb2Gi9h8=
+X-Gm-Gg: AZFdTZfUygKZAVU31orpSCpgXWNp6N637h6SX+K3rnw/WY9e+dqfUKEIo4ZS0MeNm0G
+	5E7h5h9NfggpFPuAoQylIFI+5vJXDLU3GGYbi0vqB/Px7YKq7eW/edGrfZ2LPBD6YUxlp+w1kDT
+	NE5eurDk04jREUqeewnRnUgZfMuA4pC1FuCh4WoparScoLKn0konUxd7ZhgMvXyf6GEVFODXRp+
+	x/BHPPxugoGwHvmHl7jR/XG0zTMkm/S15IJoA9mmjk4eWhFUNHHh9ATzLgKxThE29I8PJDWobGQ
+	un2KrDezpsPZv6Nnqtc1B0QNW28CZLa+oY06JBF1Bpqoe20s9yaB1ID0P6FOo4ZHIz/A0IaQlV+
+	lKQRWlNTJKntkfWKgfeAxLpIPvGEYL2LjY8y3GYWnQ+27SrEiuhOPPeZIuJEU2fHIPcCSqLKYRb
+	3UgiwrvuMEvPst5Q==
+X-Received: by 2002:a05:622a:4c7:b0:55e:2d5e:b116 with SMTP id
+ d75a77b69052e-55e385983d3mr19633381cf.9.1796376935548; Fri, 04 Dec 2026
+ 01:35:35 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -59,596 +103,272 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkA2XAI3hxJr5e6KAg--.31421S2
-X-Coremail-Antispam: 1UD129KBjvAXoWfKry7Cr1UKr1DWw1kKr4Durg_yoW8ZFyfJo
-	WSgw4fJw4fJryj93yktF1DtrWIgFs7KFn3Xws8ArWvvay7uFn8Cr43GwsIqw1Igr45KF4D
-	t34DtrWrJF48Ja4xn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UjIYCTnIWjp_UUUYm7k0a2IF6w4kM7kC6x804xWl14x267AKxVW8JVW5JwAFc2x0
-	x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj4
-	1l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0
-	I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4
-	vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE
-	52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJV
-	WUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAK
-	I48JMxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW8uwCF04k20xvY0x0EwIxGrwCFx2
-	IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v2
-	6r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67
-	AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IY
-	s7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr
-	0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07bF18QUUUUU=
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgURD2sRiE2DaAACsP
+References: <20261201110235.3327189-1-huynhtuankiet33@gmail.com> <20261201110235.3327189-2-huynhtuankiet33@gmail.com>
+In-Reply-To: <20261201110235.3327189-2-huynhtuankiet33@gmail.com>
+From: Hikmah Gumelar <hikmahgumelar@gmail.com>
+Date: Fri, 4 Dec 2026 16:35:24 +0700
+X-Gm-Features: Aa3M54pClD7cC3bcU43af_5mRxy9zQ6RXon3AuGm_0UlOqtBeT1qjuVzySYL_1c
+Message-ID: <CADA=zOOoaJrmT6wNeVKevQpsd_gGj50bQP9urSXLrPtwpHksmg@mail.gmail.com>
+Subject: Re: [PATCH v4 1/2] dt-bindings: media: i2c: Add Samsung S5K5E8 image sensor
+To: Tuan Kiet Huynh <huynhtuankiet33@gmail.com>
+Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+	sakari.ailus@linux.intel.com, mchehab@kernel.org, robh@kernel.org, 
+	krzk+dt@kernel.org, conor+dt@kernel.org, chernyav.a@gmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-A frontend character device that is still open when the USB device goes
-away is released after dvb_usbv2_disconnect() has freed the
-struct dvb_usb_device that hosts its dvb_adapter.  dvb_frontend_release()
-then takes fe->dvb->mdev_lock and writes into freed memory:
+Hi Tuan Kiet and Andrii,
 
-  KASAN: slab-use-after-free in mutex_lock
-  Write of size 8 at addr ffff88800aa30690
-  ...
-  dvb_frontend_release (dvb_frontend.c:2942)
-  __fput (fs/file_table.c:512)
-  ...
-  kfree (mm/slub.c:6802)
-  dvb_usbv2_disconnect (dvb_usb_core.c:1025)
+I tested the full v4 series (both patch 1/2 dt-bindings and patch 2/2
+driver) on a Xiaomi Mi A1 (tissot, qcom-msm8953) running v7.4.0-rc1 with
+the CAMSS pipeline.
 
-The frontend and its struct dvb_device survive, because the open file
-holds a reference to both, but nothing keeps the parent dvb_usb_device
-alive.  The same happens when probe fails after the frontend has been
-registered: the error path frees the device while a file descriptor may
-already be open.
+The sensor probes cleanly via CCI/I2C and successfully captures full-resolution
+frames (2584x1944) through libcamera:
 
-Add a reference count to struct dvb_usb_device.  Every registered
-frontend takes one reference and drops it from a wrapper around
-fe->ops.release, which the DVB core calls when the frontend is finally
-freed, after dvb_frontend_release() has returned.  Disconnect and the
-probe error path mark the device dead and drop the framework reference.
+$ cat /proc/device-tree/model; echo ""; uname -a
+Xiaomi Mi A1
+Linux maple-box 7.4.0-rc1-msm8953+ #4 SMP PREEMPT Sat Nov 28 22:42:18
+WIB 2026 aarch64 GNU/Linux
 
-The last reference can be dropped by close(), so the final teardown
-(I2C adapter removal, the driver's disconnect callback and the private
-data) runs from a dedicated workqueue.  i2c_del_adapter() waits for
-every i2c_get_adapter() reference, including the one held by an open
-/dev/i2c-N descriptor, and waiting for it in close() would deadlock.
-The workqueue is drained in module_exit(), so the handler cannot
-outlive this module.  The subdriver module is pinned from probe until
-the handler has run, and its owner is also set as the I2C adapter
-owner, so the callbacks, the I2C algorithm and the driver data stay
-valid while the teardown and the frontend release run.
+$ cam -l
+[0:06:17.184274101] [1688]  INFO Camera camera_manager.cpp:327 libcamera v0.4.0
+[0:06:17.259942818] [1692]  WARN CameraSensorProperties
+camera_sensor_properties.cpp:458 No static properties available for
+'s5k5e8'
+[0:06:17.260069990] [1692]  WARN CameraSensorProperties
+camera_sensor_properties.cpp:460 Please consider updating the camera
+sensor properties database
+[0:06:17.265982488] [1692]  WARN CameraSensorProperties
+camera_sensor_properties.cpp:458 No static properties available for
+'ov12a10'
+[0:06:17.266042064] [1692]  WARN CameraSensorProperties
+camera_sensor_properties.cpp:460 Please consider updating the camera
+sensor properties database
+[0:06:17.278319400] [1692]  WARN IPAProxy ipa_proxy.cpp:160
+Configuration file 's5k5e8.yaml' not found for IPA module 'simple',
+falling back to 'uncalibrated.yaml'
+[0:06:17.278449904] [1692]  WARN IPASoft soft_simple.cpp:96 IPASoft:
+Failed to create camera sensor helper for s5k5e8
+[0:06:17.281595974] [1692]  WARN IPAProxy ipa_proxy.cpp:160
+Configuration file 'ov12a10.yaml' not found for IPA module 'simple',
+falling back to 'uncalibrated.yaml'
+[0:06:17.281699399] [1692]  WARN IPASoft soft_simple.cpp:96 IPASoft:
+Failed to create camera sensor helper for ov12a10
+Available cameras:
+1: Internal front camera (/base/soc@0/cci@1b0c000/i2c-bus@1/camera@2d)
+2: Internal back camera (/base/soc@0/cci@1b0c000/i2c-bus@0/camera@10)
 
-Reference the USB interface with usb_get_intf(): holding the usb_device
-alone does not keep the interface alive after the disconnect callback
-returns, and the deferred callback and later transfers still use it.
-The transfer helpers, the frontend init/sleep callbacks and the drivers
-that send their own control messages check ->dead and return -ENODEV
-instead of using a device that is gone; the driver transfer callbacks
-check again after taking their transfer lock.  ->dead is set after the
-adapters have been torn down, so the frontend thread still runs the
-driver's sleep callback that releases its locks.
+$ cam -c 1 --capture=5
+[0:06:35.395518653] [1693]  INFO Camera camera_manager.cpp:327 libcamera v0.4.0
+[0:06:35.474926338] [1696]  WARN CameraSensorProperties
+camera_sensor_properties.cpp:458 No static properties available for
+'s5k5e8'
+[0:06:35.475027580] [1696]  WARN CameraSensorProperties
+camera_sensor_properties.cpp:460 Please consider updating the camera
+sensor properties database
+[0:06:35.481332511] [1696]  WARN CameraSensorProperties
+camera_sensor_properties.cpp:458 No static properties available for
+'ov12a10'
+[0:06:35.481424170] [1696]  WARN CameraSensorProperties
+camera_sensor_properties.cpp:460 Please consider updating the camera
+sensor properties database
+[0:06:35.494173709] [1696]  WARN IPAProxy ipa_proxy.cpp:160
+Configuration file 's5k5e8.yaml' not found for IPA module 'simple',
+falling back to 'uncalibrated.yaml'
+[0:06:35.494338019] [1696]  WARN IPASoft soft_simple.cpp:96 IPASoft:
+Failed to create camera sensor helper for s5k5e8
+[0:06:35.497772754] [1696]  WARN IPAProxy ipa_proxy.cpp:160
+Configuration file 'ov12a10.yaml' not found for IPA module 'simple',
+falling back to 'uncalibrated.yaml'
+[0:06:35.497915556] [1696]  WARN IPASoft soft_simple.cpp:96 IPASoft:
+Failed to create camera sensor helper for ov12a10
+Using camera /base/soc@0/cci@1b0c000/i2c-bus@1/camera@2d as cam0
+[0:06:35.499929099] [1693]  INFO Camera camera.cpp:1202 configuring
+streams: (0) 2584x1944-ABGR8888
+[0:06:35.500690030] [1696]  WARN CameraSensor
+camera_sensor_legacy.cpp:501 's5k5e8 3-002d': No sensor delays found
+in static properties. Assuming unverified defaults.
+[0:06:35.501002089] [1696]  INFO IPASoft soft_simple.cpp:251 IPASoft:
+Exposure 4-1964, gain 0-512 (1)
+cam0: Capture 5 frames
+395.707603 (0.00 fps) cam0-stream0 seq: 000000 bytesused: 20093184
+395.741053 (29.90 fps) cam0-stream0 seq: 000001 bytesused: 20093184
+395.774507 (29.89 fps) cam0-stream0 seq: 000002 bytesused: 20093184
+396.008681 (4.27 fps) cam0-stream0 seq: 000003 bytesused: 20093184
+396.276308 (3.74 fps) cam0-stream0 seq: 000004 bytesused: 20093184
 
-Drivers that release the demodulator, and with it an embedded
-struct dvb_frontend, from ->frontend_detach() free the frontend before
-the last user closes it.  Such a frontend must not take this reference,
-because the release wrapper would never run and the reference would
-leak.  A driver that has a frontend which ->frontend_detach() does not
-release sets fe_survives_detach for it; rtl28xxu does so for the
-cxd2837er frontend that is released by its own ops.release.
+Note: Since libcamera does not yet include a dedicated tuning file for
+s5k5e8 (falling back to uncalibrated.yaml), the sample image shows raw
+uncalibrated colors/exposure, while frame capture and streaming over
+MIPI CSI-2 work reliably.
 
-The same signature was seen with four different dvb-usb-v2 drivers
-(gl861, az6007, lmedm04 and au6610), so the lifetime has to be handled
-by the framework rather than by a single driver.
+Sample captured image (Xiaomi Mi A1 front camera, S5K5E8):
+https://github.com/hikmahgumelar/xiaomi-tissot-mainline-notes/blob/main/7.4.0-rc1/s5k5e8-front-test.jpg
 
-Fixes: c79b339f9292 ("[media] dvb_usb_v2: copy current dvb_usb as a starting point")
-Cc: stable@vger.kernel.org
+Tested-by: Hikmah Gumelar <hikmahgumelar@gmail.com>
 
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
----
-Changes in v4:
-- pin the subdriver module (props->owner) from probe until the work
-  runs, and use it as the I2C adapter owner
-- run the teardown on a dedicated WQ_UNBOUND workqueue drained in
-  module_exit(), instead of system_wq plus a per-work core module
-  reference
-- per-frontend ownership: keep the device reference for frontends that
-  ->frontend_detach() does not release (rtl28xxu cxd2837er)
-- re-check ->dead after taking the driver transfer locks
-- drop the redundant NULL check that ran after the first dereference
+Best regards,
+Hikmah Gumelar
 
- drivers/media/usb/dvb-usb-v2/au6610.c       |   8 +
- drivers/media/usb/dvb-usb-v2/az6007.c       |   8 +
- drivers/media/usb/dvb-usb-v2/ce6230.c       |   8 +
- drivers/media/usb/dvb-usb-v2/dvb_usb.h      |  18 +++
- drivers/media/usb/dvb-usb-v2/dvb_usb_core.c | 154 ++++++++++++++++++--
- drivers/media/usb/dvb-usb-v2/dvb_usb_urb.c  |   3 +
- drivers/media/usb/dvb-usb-v2/ec168.c        |   8 +
- drivers/media/usb/dvb-usb-v2/gl861.c        |   8 +
- drivers/media/usb/dvb-usb-v2/rtl28xxu.c     |   9 ++
- 9 files changed, 215 insertions(+), 9 deletions(-)
+Pada Sel, 1 Des 2026 pukul 18.02 Tuan Kiet Huynh
+<huynhtuankiet33@gmail.com> menulis:
+>
+> From: Andrii Cherniavskyi <chernyav.a@gmail.com>
+>
+> Add Device Tree bindings for the Samsung S5K5E8 5MP RAW10 CMOS image
+> sensor, including required regulators, optional reset/powerdown GPIOs,
+> and 2-lane MIPI CSI-2 endpoint properties.
+>
+> Signed-off-by: Andrii Cherniavskyi <chernyav.a@gmail.com>
+> Co-developed-by: Tuan Kiet Huynh <huynhtuankiet33@gmail.com>
+> Signed-off-by: Tuan Kiet Huynh <huynhtuankiet33@gmail.com>
+> ---
+>  .../bindings/media/i2c/samsung,s5k5e8.yaml    | 109 ++++++++++++++++++
+>  MAINTAINERS                                   |   8 ++
+>  2 files changed, 117 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/media/i2c/samsung,s5k5e8.yaml
+>
+> diff --git a/Documentation/devicetree/bindings/media/i2c/samsung,s5k5e8.yaml b/Documentation/devicetree/bindings/media/i2c/samsung,s5k5e8.yaml
+> new file mode 100644
+> index 000000000..3aa50bd58
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/media/i2c/samsung,s5k5e8.yaml
+> @@ -0,0 +1,109 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/media/i2c/samsung,s5k5e8.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Samsung S5K5E8 Image Sensor
+> +
+> +description:
+> +  Samsung S5K5E8 is a 5MP CMOS image sensor controlled over an I2C-compatible
+> +  serial interface, outputting RAW10 image data over a 2-lane MIPI D-PHY
+> +  interface.
+> +
+> +maintainers:
+> +  - Andrii Cherniavskyi <chernyav.a@gmail.com>
+> +  - Tuan Kiet Huynh <huynhtuankiet33@gmail.com>
+> +
+> +allOf:
+> +  - $ref: /schemas/media/video-interface-devices.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: samsung,s5k5e8
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    description: MCLK supply clock.
+> +    maxItems: 1
+> +
+> +  reset-gpios:
+> +    description: Active low GPIO connected to RESET pad of the sensor.
+> +    maxItems: 1
+> +
+> +  powerdown-gpios:
+> +    description:
+> +      Active low GPIO connected to the XSHUTDN (powerdown) pad of the sensor.
+> +    maxItems: 1
+> +
+> +  vdda-supply:
+> +    description: Analogue voltage supply, 2.8 volts.
+> +
+> +  vddd-supply:
+> +    description: Digital core voltage supply, 1.2 volts.
+> +
+> +  vddio-supply:
+> +    description: Digital I/O voltage supply, 1.8 or 2.8 volts.
+> +
+> +  port:
+> +    $ref: /schemas/graph.yaml#/$defs/port-base
+> +    additionalProperties: false
+> +
+> +    properties:
+> +      endpoint:
+> +        $ref: /schemas/media/video-interfaces.yaml#
+> +        unevaluatedProperties: false
+> +
+> +        properties:
+> +          data-lanes:
+> +            items:
+> +              - const: 1
+> +              - const: 2
+> +
+> +        required:
+> +          - data-lanes
+> +          - link-frequencies
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - vdda-supply
+> +  - vddd-supply
+> +  - vddio-supply
+> +  - port
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +      #include <dt-bindings/gpio/gpio.h>
+> +
+> +      i2c {
+> +          #address-cells = <1>;
+> +          #size-cells = <0>;
+> +
+> +          camera@2d {
+> +              compatible = "samsung,s5k5e8";
+> +              reg = <0x2d>;
+> +              clocks = <&camera_mclk 0>;
+> +              assigned-clocks = <&camera_mclk 0>;
+> +              assigned-clock-rates = <24000000>;
+> +              reset-gpios = <&gpio1 10 GPIO_ACTIVE_LOW>;
+> +              powerdown-gpios = <&gpio1 11 GPIO_ACTIVE_LOW>;
+> +              vdda-supply = <&vreg_2p8>;
+> +              vddd-supply = <&vreg_1p2>;
+> +              vddio-supply = <&vreg_1p8>;
+> +
+> +              port {
+> +                  endpoint {
+> +                      data-lanes = <1 2>;
+> +                      link-frequencies = /bits/ 64 <420000000>;
+> +                      remote-endpoint = <&mipi_csi2_ep>;
+> +                  };
+> +              };
+> +          };
+> +      };
+> +...
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index f72ce07a4..10b7bf57a 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -25013,6 +25013,14 @@ M:     Andrzej Hajda <andrzej.hajda@intel.com>
+>  S:     Supported
+>  F:     drivers/media/i2c/s5k5baf.c
+>
+> +SAMSUNG S5K5E8 CAMERA DRIVER
+> +M:     Andrii Cherniavskyi <chernyav.a@gmail.com>
+> +M:     Tuan Kiet Huynh <huynhtuankiet33@gmail.com>
+> +L:     linux-media@vger.kernel.org
+> +S:     Maintained
+> +T:     git git://linuxtv.org/media_tree.git
+> +F:     Documentation/devicetree/bindings/media/i2c/samsung,s5k5e8.yaml
+> +
+>  SAMSUNG S5KJN1 CAMERA DRIVER
+>  M:     Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+>  S:     Maintained
+>
+> base-commit: ccf78740d63813c452c035b57d17a650492562fa
+> --
+> 2.43.0
+>
 
-diff --git a/drivers/media/usb/dvb-usb-v2/au6610.c b/drivers/media/usb/dvb-usb-v2/au6610.c
-index c20a9469f564..e9bd6e034f29 100644
---- a/drivers/media/usb/dvb-usb-v2/au6610.c
-+++ b/drivers/media/usb/dvb-usb-v2/au6610.c
-@@ -86,12 +86,20 @@ static int au6610_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msg[],
- 	struct dvb_usb_device *d = i2c_get_adapdata(adap);
- 	int i;
- 
-+	if (READ_ONCE(d->dead))
-+		return -ENODEV;
-+
- 	if (num > 2)
- 		return -EINVAL;
- 
- 	if (mutex_lock_interruptible(&d->i2c_mutex) < 0)
- 		return -EAGAIN;
- 
-+	if (READ_ONCE(d->dead)) {
-+		mutex_unlock(&d->i2c_mutex);
-+		return -ENODEV;
-+	}
-+
- 	for (i = 0; i < num; i++) {
- 		/* write/read request */
- 		if (i+1 < num && (msg[i+1].flags & I2C_M_RD)) {
-diff --git a/drivers/media/usb/dvb-usb-v2/az6007.c b/drivers/media/usb/dvb-usb-v2/az6007.c
-index 65ef045b74ca..d5889b1bd0df 100644
---- a/drivers/media/usb/dvb-usb-v2/az6007.c
-+++ b/drivers/media/usb/dvb-usb-v2/az6007.c
-@@ -752,9 +752,17 @@ static int az6007_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[],
- 	int length;
- 	u8 req, addr;
- 
-+	if (READ_ONCE(d->dead))
-+		return -ENODEV;
-+
- 	if (mutex_lock_interruptible(&st->mutex) < 0)
- 		return -EAGAIN;
- 
-+	if (READ_ONCE(d->dead)) {
-+		mutex_unlock(&st->mutex);
-+		return -ENODEV;
-+	}
-+
- 	for (i = 0; i < num; i++) {
- 		addr = msgs[i].addr << 1;
- 		if (((i + 1) < num)
-diff --git a/drivers/media/usb/dvb-usb-v2/ce6230.c b/drivers/media/usb/dvb-usb-v2/ce6230.c
-index 7ebaf3ee4491..9957f28a6806 100644
---- a/drivers/media/usb/dvb-usb-v2/ce6230.c
-+++ b/drivers/media/usb/dvb-usb-v2/ce6230.c
-@@ -89,6 +89,9 @@ static int ce6230_i2c_master_xfer(struct i2c_adapter *adap,
- 	int ret = 0, i = 0;
- 	struct usb_req req;
- 
-+	if (READ_ONCE(d->dead))
-+		return -ENODEV;
-+
- 	if (num > 2)
- 		return -EOPNOTSUPP;
- 
-@@ -97,6 +100,11 @@ static int ce6230_i2c_master_xfer(struct i2c_adapter *adap,
- 	if (mutex_lock_interruptible(&d->i2c_mutex) < 0)
- 		return -EAGAIN;
- 
-+	if (READ_ONCE(d->dead)) {
-+		mutex_unlock(&d->i2c_mutex);
-+		return -ENODEV;
-+	}
-+
- 	while (i < num) {
- 		if (num > i + 1 && (msg[i+1].flags & I2C_M_RD)) {
- 			if (msg[i].addr ==
-diff --git a/drivers/media/usb/dvb-usb-v2/dvb_usb.h b/drivers/media/usb/dvb-usb-v2/dvb_usb.h
-index ecdc20d45132..c78877bc6371 100644
---- a/drivers/media/usb/dvb-usb-v2/dvb_usb.h
-+++ b/drivers/media/usb/dvb-usb-v2/dvb_usb.h
-@@ -11,6 +11,8 @@
- 
- #include <linux/usb/input.h>
- #include <linux/firmware.h>
-+#include <linux/kref.h>
-+#include <linux/workqueue.h>
- #include <media/rc-core.h>
- #include <media/media-device.h>
- 
-@@ -325,6 +327,9 @@ struct usb_data_stream {
-  * @fe: adapter frontends
-  * @fe_init: rerouted frontend-init function
-  * @fe_sleep: rerouted frontend-sleep function
-+ * @fe_release: saved frontend-release callback
-+ * @fe_survives_detach: frontend is not released by ->frontend_detach()
-+ *  and keeps the device reference until its own release callback runs
-  */
- struct dvb_usb_adapter {
- 	const struct dvb_usb_adapter_properties *props;
-@@ -350,6 +355,8 @@ struct dvb_usb_adapter {
- 	struct dvb_frontend *fe[MAX_NO_OF_FE_PER_ADAP];
- 	int (*fe_init[MAX_NO_OF_FE_PER_ADAP]) (struct dvb_frontend *);
- 	int (*fe_sleep[MAX_NO_OF_FE_PER_ADAP]) (struct dvb_frontend *);
-+	void (*fe_release[MAX_NO_OF_FE_PER_ADAP]) (struct dvb_frontend *);
-+	bool fe_survives_detach[MAX_NO_OF_FE_PER_ADAP];
- };
- 
- /**
-@@ -360,6 +367,11 @@ struct dvb_usb_adapter {
-  * @rc_polling_active: set when RC polling is active
-  * @intf: pointer to the device's struct usb_interface
-  * @udev: pointer to the device's struct usb_device
-+ * @kref: reference count; the object is freed once the last user that
-+ *  can outlive USB disconnect (a frontend file descriptor) drops its
-+ *  reference
-+ * @free_work: work that runs the final teardown outside the last put
-+ * @dead: set when the USB device is gone; transfers must not touch it
-  * @rc: remote controller configuration
-  * @powered: indicated whether the device is power or not
-  * @usb_mutex: mutex for usb control messages
-@@ -379,6 +391,12 @@ struct dvb_usb_device {
- 	bool rc_polling_active;
- 	struct usb_interface *intf;
- 	struct usb_device *udev;
-+
-+	/* lifetime */
-+	struct kref kref;
-+	struct work_struct free_work;
-+	bool dead;
-+
- 	struct dvb_usb_rc rc;
- 	int powered;
- 
-diff --git a/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c b/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-index bd86d250433d..1e3608430473 100644
---- a/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-+++ b/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-@@ -7,8 +7,11 @@
-  */
- 
- #include "dvb_usb_common.h"
-+#include <linux/module.h>
- #include <media/media-device.h>
- 
-+static struct workqueue_struct *dvb_usbv2_wq;
-+
- static int dvb_usbv2_disable_rc_polling;
- module_param_named(disable_rc_polling, dvb_usbv2_disable_rc_polling, int, 0644);
- MODULE_PARM_DESC(disable_rc_polling,
-@@ -63,6 +66,7 @@ static int dvb_usbv2_i2c_init(struct dvb_usb_device *d)
- 
- 	strscpy(d->i2c_adap.name, d->name, sizeof(d->i2c_adap.name));
- 	d->i2c_adap.algo = d->props->i2c_algo;
-+	d->i2c_adap.owner = d->props->owner;
- 	d->i2c_adap.dev.parent = &d->udev->dev;
- 	i2c_set_adapdata(&d->i2c_adap, d);
- 
-@@ -88,6 +92,54 @@ static int dvb_usbv2_i2c_exit(struct dvb_usb_device *d)
- 	return 0;
- }
- 
-+static void dvb_usbv2_device_free_work(struct work_struct *work)
-+{
-+	struct dvb_usb_device *d = container_of(work, struct dvb_usb_device,
-+						free_work);
-+
-+	/*
-+	 * Last reference: no frontend file descriptor can start a callback
-+	 * or an I2C transfer any more.  Release what the disconnect path
-+	 * had to keep around for those callbacks.
-+	 *
-+	 * This runs from a workqueue, not from the last put(): the last put()
-+	 * can happen in close(), and i2c_del_adapter() waits for every
-+	 * i2c_get_adapter() reference, including the one held by an open
-+	 * /dev/i2c-N descriptor.  Waiting there would deadlock a process
-+	 * that closes the frontend but still holds the I2C descriptor.
-+	 */
-+	dvb_usbv2_i2c_exit(d);
-+	if (d->props->disconnect)
-+		d->props->disconnect(d);
-+	usb_put_intf(d->intf);
-+	kfree(d->priv);
-+	usb_put_dev(d->udev);
-+	module_put(d->props->owner);
-+	kfree(d);
-+}
-+
-+static void dvb_usbv2_device_release(struct kref *kref)
-+{
-+	struct dvb_usb_device *d = container_of(kref, struct dvb_usb_device,
-+						kref);
-+
-+	/*
-+	 * The workqueue is drained in module_exit(), so the handler cannot
-+	 * outlive this module; the subdriver is pinned until it has run.
-+	 */
-+	queue_work(dvb_usbv2_wq, &d->free_work);
-+}
-+
-+static void dvb_usbv2_device_get(struct dvb_usb_device *d)
-+{
-+	kref_get(&d->kref);
-+}
-+
-+static void dvb_usbv2_device_put(struct dvb_usb_device *d)
-+{
-+	kref_put(&d->kref, dvb_usbv2_device_release);
-+}
-+
- #if IS_ENABLED(CONFIG_RC_CORE)
- static void dvb_usb_read_remote_control(struct work_struct *work)
- {
-@@ -556,6 +608,10 @@ static int dvb_usb_fe_init(struct dvb_frontend *fe)
- 	int ret;
- 	struct dvb_usb_adapter *adap = fe->dvb->priv;
- 	struct dvb_usb_device *d = adap_to_d(adap);
-+
-+	if (READ_ONCE(d->dead))
-+		return -ENODEV;
-+
- 	dev_dbg(&d->udev->dev, "%s: adap=%d fe=%d\n", __func__, adap->id,
- 			fe->id);
- 
-@@ -595,6 +651,10 @@ static int dvb_usb_fe_sleep(struct dvb_frontend *fe)
- 	int ret;
- 	struct dvb_usb_adapter *adap = fe->dvb->priv;
- 	struct dvb_usb_device *d = adap_to_d(adap);
-+
-+	if (READ_ONCE(d->dead))
-+		return -ENODEV;
-+
- 	dev_dbg(&d->udev->dev, "%s: adap=%d fe=%d\n", __func__, adap->id,
- 			fe->id);
- 
-@@ -630,6 +690,27 @@ static int dvb_usb_fe_sleep(struct dvb_frontend *fe)
- 	return ret;
- }
- 
-+static void dvb_usbv2_fe_release(struct dvb_frontend *fe)
-+{
-+	struct dvb_usb_adapter *adap = fe->dvb->priv;
-+	struct dvb_usb_device *d = adap_to_d(adap);
-+	void (*release)(struct dvb_frontend *) = adap->fe_release[fe->id];
-+
-+	if (release) {
-+		release(fe);
-+#ifdef CONFIG_MEDIA_ATTACH
-+		/*
-+		 * __dvb_frontend_free() detaches fe->ops.release, which is
-+		 * this wrapper now, so the driver callback is left attached.
-+		 * Drop the reference dvb_attach() took instead.
-+		 */
-+		dvb_detach(release);
-+#endif
-+	}
-+
-+	dvb_usbv2_device_put(d);
-+}
-+
- static int dvb_usbv2_adapter_frontend_init(struct dvb_usb_adapter *adap)
- {
- 	int ret, i, count_registered = 0;
-@@ -662,8 +743,38 @@ static int dvb_usbv2_adapter_frontend_init(struct dvb_usb_adapter *adap)
- 		adap->fe_sleep[i] = adap->fe[i]->ops.sleep;
- 		adap->fe[i]->ops.sleep = dvb_usb_fe_sleep;
- 
-+		/*
-+		 * A frontend file descriptor can outlive USB disconnect.  Hold
-+		 * a reference for the whole frontend lifetime, so the release
-+		 * callback the core invokes when the frontend is finally freed
-+		 * still runs against a live dvb_usb_device.
-+		 *
-+		 * Drivers that release the demodulator, and with it an embedded
-+		 * struct dvb_frontend, from ->frontend_detach() free the
-+		 * frontend before the last user closes it.  Such a frontend
-+		 * must not take this reference, because the release wrapper
-+		 * would never run and the reference would leak.  A driver that
-+		 * has a frontend which ->frontend_detach() does not release
-+		 * sets fe_survives_detach for it.
-+		 */
-+		if (!d->props->frontend_detach || adap->fe_survives_detach[i]) {
-+			adap->fe_release[i] = adap->fe[i]->ops.release;
-+			dvb_usbv2_device_get(d);
-+#ifdef CONFIG_MEDIA_ATTACH
-+			__module_get(THIS_MODULE);
-+#endif
-+			adap->fe[i]->ops.release = dvb_usbv2_fe_release;
-+		}
-+
- 		ret = dvb_register_frontend(&adap->dvb_adap, adap->fe[i]);
- 		if (ret < 0) {
-+			if (!d->props->frontend_detach || adap->fe_survives_detach[i]) {
-+				adap->fe[i]->ops.release = adap->fe_release[i];
-+#ifdef CONFIG_MEDIA_ATTACH
-+				module_put(THIS_MODULE);
-+#endif
-+				dvb_usbv2_device_put(d);
-+			}
- 			dev_err(&d->udev->dev,
- 					"%s: frontend%d registration failed\n",
- 					KBUILD_MODNAME, i);
-@@ -842,7 +953,8 @@ static int dvb_usbv2_exit(struct dvb_usb_device *d)
- 
- 	dvb_usbv2_remote_exit(d);
- 	dvb_usbv2_adapter_exit(d);
--	dvb_usbv2_i2c_exit(d);
-+
-+	WRITE_ONCE(d->dead, true);
- 
- 	return 0;
- }
-@@ -912,11 +1024,16 @@ int dvb_usbv2_probe(struct usb_interface *intf,
- 		goto err;
- 	}
- 
--	d->intf = intf;
-+	kref_init(&d->kref);
-+	INIT_WORK(&d->free_work, dvb_usbv2_device_free_work);
-+	usb_get_dev(udev);
-+
-+	d->intf = usb_get_intf(intf);
- 	d->name = driver_info->name;
- 	d->rc_map = driver_info->rc_map;
- 	d->udev = udev;
- 	d->props = driver_info->props;
-+	__module_get(d->props->owner);
- 
- 	if (intf->cur_altsetting->desc.bInterfaceNumber !=
- 			d->props->bInterfaceNumber) {
-@@ -992,11 +1109,14 @@ int dvb_usbv2_probe(struct usb_interface *intf,
- 	return 0;
- err_free_all:
- 	dvb_usbv2_exit(d);
--	if (d->props->disconnect)
--		d->props->disconnect(d);
-+	dvb_usbv2_device_put(d);
-+	goto err;
- err_kfree_priv:
- 	kfree(d->priv);
- err_kfree_d:
-+	module_put(d->props->owner);
-+	usb_put_intf(d->intf);
-+	usb_put_dev(d->udev);
- 	kfree(d);
- err:
- 	dev_dbg(&udev->dev, "%s: failed=%d\n", __func__, ret);
-@@ -1018,11 +1138,8 @@ void dvb_usbv2_disconnect(struct usb_interface *intf)
- 
- 	dvb_usbv2_exit(d);
- 
--	if (d->props->disconnect)
--		d->props->disconnect(d);
--
--	kfree(d->priv);
--	kfree(d);
-+	usb_set_intfdata(intf, NULL);
-+	dvb_usbv2_device_put(d);
- 
- 	pr_info("%s: '%s:%s' successfully deinitialized and disconnected\n",
- 		KBUILD_MODNAME, drvname, devname);
-@@ -1124,4 +1241,23 @@ MODULE_VERSION("2.0");
- MODULE_AUTHOR("Patrick Boettcher <patrick.boettcher@posteo.de>");
- MODULE_AUTHOR("Antti Palosaari <crope@iki.fi>");
- MODULE_DESCRIPTION("DVB USB common");
-+
-+static int __init dvb_usbv2_module_init(void)
-+{
-+	dvb_usbv2_wq = alloc_workqueue("dvb_usbv2",
-+				       WQ_UNBOUND | WQ_MEM_RECLAIM, 0);
-+	if (!dvb_usbv2_wq)
-+		return -ENOMEM;
-+
-+	return 0;
-+}
-+
-+static void __exit dvb_usbv2_module_exit(void)
-+{
-+	destroy_workqueue(dvb_usbv2_wq);
-+}
-+
-+module_init(dvb_usbv2_module_init);
-+module_exit(dvb_usbv2_module_exit);
-+
- MODULE_LICENSE("GPL");
-diff --git a/drivers/media/usb/dvb-usb-v2/dvb_usb_urb.c b/drivers/media/usb/dvb-usb-v2/dvb_usb_urb.c
-index 7e817ea506c6..a2bc756fe001 100644
---- a/drivers/media/usb/dvb-usb-v2/dvb_usb_urb.c
-+++ b/drivers/media/usb/dvb-usb-v2/dvb_usb_urb.c
-@@ -13,6 +13,9 @@ static int dvb_usb_v2_generic_io(struct dvb_usb_device *d,
- {
- 	int ret, actual_length;
- 
-+	if (READ_ONCE(d->dead))
-+		return -ENODEV;
-+
- 	if (!wbuf || !wlen || !d->props->generic_bulk_ctrl_endpoint ||
- 			!d->props->generic_bulk_ctrl_endpoint_response) {
- 		dev_dbg(&d->udev->dev, "%s: failed=%d\n", __func__, -EINVAL);
-diff --git a/drivers/media/usb/dvb-usb-v2/ec168.c b/drivers/media/usb/dvb-usb-v2/ec168.c
-index 973b32356b17..f6b68c109b9e 100644
---- a/drivers/media/usb/dvb-usb-v2/ec168.c
-+++ b/drivers/media/usb/dvb-usb-v2/ec168.c
-@@ -106,12 +106,20 @@ static int ec168_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msg[],
- 	int i = 0;
- 	int ret;
- 
-+	if (READ_ONCE(d->dead))
-+		return -ENODEV;
-+
- 	if (num > 2)
- 		return -EINVAL;
- 
- 	if (mutex_lock_interruptible(&d->i2c_mutex) < 0)
- 		return -EAGAIN;
- 
-+	if (READ_ONCE(d->dead)) {
-+		mutex_unlock(&d->i2c_mutex);
-+		return -ENODEV;
-+	}
-+
- 	while (i < num) {
- 		if (num > i + 1 && (msg[i+1].flags & I2C_M_RD)) {
- 			if (msg[i].addr == ec168_ec100_config.demod_address) {
-diff --git a/drivers/media/usb/dvb-usb-v2/gl861.c b/drivers/media/usb/dvb-usb-v2/gl861.c
-index 0538170ccf29..fe684b857255 100644
---- a/drivers/media/usb/dvb-usb-v2/gl861.c
-+++ b/drivers/media/usb/dvb-usb-v2/gl861.c
-@@ -38,6 +38,11 @@ static int gl861_ctrl_msg(struct dvb_usb_device *d, u8 request, u16 value,
- 
- 	mutex_lock(&d->usb_mutex);
- 
-+	if (READ_ONCE(d->dead)) {
-+		ret = -ENODEV;
-+		goto err_mutex_unlock;
-+	}
-+
- 	switch (request) {
- 	case CMD_WRITE:
- 		memcpy(ctx->buf, data, size);
-@@ -94,6 +99,9 @@ static int gl861_i2c_master_xfer(struct i2c_adapter *adap, struct i2c_msg msg[],
- 	u8 request, *data;
- 	u16 value, index, size;
- 
-+	if (READ_ONCE(d->dead))
-+		return -ENODEV;
-+
- 	/* XXX: I2C adapter maximum data lengths are not tested */
- 	if (num == 1 && !(msg[0].flags & I2C_M_RD)) {
- 		/* I2C write */
-diff --git a/drivers/media/usb/dvb-usb-v2/rtl28xxu.c b/drivers/media/usb/dvb-usb-v2/rtl28xxu.c
-index d2957e4bf017..d8a0af93cf85 100644
---- a/drivers/media/usb/dvb-usb-v2/rtl28xxu.c
-+++ b/drivers/media/usb/dvb-usb-v2/rtl28xxu.c
-@@ -144,6 +144,9 @@ static int rtl28xxu_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msg[],
- 	struct rtl28xxu_dev *dev = d->priv;
- 	struct rtl28xxu_req req;
- 
-+	if (READ_ONCE(d->dead))
-+		return -ENODEV;
-+
- 	/*
- 	 * It is not known which are real I2C bus xfer limits, but testing
- 	 * with RTL2831U + MT2060 gives max RD 24 and max WR 22 bytes.
-@@ -169,6 +172,11 @@ static int rtl28xxu_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msg[],
- 	if (mutex_lock_interruptible(&d->i2c_mutex) < 0)
- 		return -EAGAIN;
- 
-+	if (READ_ONCE(d->dead)) {
-+		mutex_unlock(&d->i2c_mutex);
-+		return -ENODEV;
-+	}
-+
- 	if (num == 2 && !(msg[0].flags & I2C_M_RD) &&
- 		(msg[1].flags & I2C_M_RD)) {
- 		if (msg[0].len > 24 || msg[1].len > 24) {
-@@ -1029,6 +1037,7 @@ static int rtl2832u_frontend_attach(struct dvb_usb_adapter *adap)
- 			if (!adap->fe[1])
- 				goto err_slave_demod_failed;
- 			adap->fe[1]->id = 1;
-+			adap->fe_survives_detach[1] = true;
- 			dev->i2c_client_slave_demod = NULL;
- 		} else {
- 			struct si2168_config si2168_config = {};
+
 -- 
-2.34.1
-
+Best regards,
+Hikmah Gumelar
