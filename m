@@ -1,91 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410176;
-	b=EqmJr5jwatU6cW9KOYX248qAJA3nj/J+PEZN8KRFmX/JZ989eZBc9ylYaibtW745U/wj
-	 VsQH8Fvz6ZwEyuAnil2yfsMz/0j/7AMTNvSicCzya7fQfVm/wF2W6UHBKm7mtp2/016kS
-	 2XgiWjIKd8+r3691sUnSdl0gfY4TK0gKA2PZ7EgFirGM7pD3oqhaxYlgdXwIiXdPSxjAW
-	 HoagEB//Ek6lzwBEk6JVE68SAFVoq90p1fJNYNk9/B4Pd29ViG1dV4ckJ4wI3cAhWfrqT
-	 O43cwQrNqk1Vj3CsmfJBt3gzj+tF8a3J00Iw+VRWgFmVhh+5hgvGQL3QpRxprrdIedA==
+	t=1796410259;
+	b=otMfr8N982SAUPHULzZMabaoxlyibmmlG5vsNYw+RJ9cicptkVDPaPU2Qlvz7rMGfgBG
+	 lxtuKVA/HHV3qSVMTMRFXJ0zAkc7N8gKNzyNNU+i1uSdg9zLUWmuSsdh/++xf33anFXch
+	 Fkx/cXzwEG12AemSbuzRplr5EZPfXmu+LU0oC4q6H4aO8jnprjzX5rBcgxwDfPzffQKU1
+	 iPPUq9glrzPDx1MrpI8FNnPqlSGu189UFlJE0OcSzi+VyXOMHD+NBuYag/ZkdpFiOG3uS
+	 BvQA33AKt1qCusowtl7AgoybjLYpmNJUXI2ZfInGN8MoQgICExmr/KfqCrQplkZDBoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410176;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410259;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=aJUsjHpdpfL8mxo3PYZ1c0QxbqiLpHlZkR6oa58gS14=;
-	b=3ynGW6zwWKWQAqhBni9N+w8tqhDLFLP0OzNPQ0ocRXf8PHIa1nQwkDi8gsSMyCMlluQk
-	 eTAMVIEvl0+vzEH/f7f7y4ZMfwrlzYaPrCCuk0WYdSQVUzGKaXcGFISn5JjszFhlfhoGM
-	 NEdVmQj7/Vj+NiHeJ0fuhrCpdzlSZe+WJOEJlgtP53Frd+anV/zMv+axFHBRmqJjNuVX/
-	 saHDmYX8WAgVrtNKj9p5NPXvwNDLHXppzDjHX+7F+ITTX1IGVO5yF5LZMpk1Nu44N04MO
-	 wHZiUg5XBeGJuLQHXGQeDL5yASfsdkEuUX5ql5j4cBFUdIwModh8NLr7Jm/vSTXMkeA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ZXhjr0LQhmbS8C57jvn9nST5Y85ZMjv8jG1ocXT2M/Y=;
+	b=HyhOBJm+AsQgA0ZyYszrdKQZJoK8Fb1AqKKawTkINwWXPzkHJ/K1It8EQLnqGoxAZM21
+	 0WINcsqzxYttmDIFcXHzHV4kbaJdTI7W9GcD1KxbNePzMuCbdPqbfsy4oWtsG4MFZuQ58
+	 cHdDrAz4ufcOIAP0AaexfsIovV16s1tQVgEwbO+DtFhtMk1m4ZwQfUvsRoQU4ZaLUbc4A
+	 NRIDeD3zDgD6l85YoGKWuwKqEejcaAIuUHqaAuC8WqaaDRUpnGd0ud2KAnJBhn4BcPPZS
+	 k5UuOQP5ROjYlNLTbXkhLArpmDbCsdzEVRLuj/2zo4+fO9rIXzG2E3BYDtuYDSXGfDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dTOLFsg+;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q19YsFwe;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31EB8606A32D
-	for <linux-media@vger.kernel.org>; Fri,  4 Dec 2026 18:49:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31EB8606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CBFE606A32D
+	for <linux-media@vger.kernel.org>; Fri,  4 Dec 2026 18:50:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CBFE606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dTOLFsg+
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b59dfe466bso1908416c88.1
-        for <linux-media@vger.kernel.org>; Fri, 04 Dec 2026 10:49:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q19YsFwe
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386c71feeeaso1632748eec.0
+        for <linux-media@vger.kernel.org>; Fri, 04 Dec 2026 10:50:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796410175; x=1797014975; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796410258; x=1797015058; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aJUsjHpdpfL8mxo3PYZ1c0QxbqiLpHlZkR6oa58gS14=;
-        b=dTOLFsg+z1BvdhZ82ShGn4rmTNhzUSAgXrxXeSCCdn/R0z1mWxD6VJkz73aAjUfxAE
-         KjY9ws0aZaRp4rma/o6G/MTufXqHPxBs8KnJ08OXjAiaWaCIa6nthJx5WSC/mt2kdXL2
-         KlGcEwxL+KU2QUMUpOllt9SZv3OZ3LRlX0SlvyISsnNDuphE9YcTpEPka8ZUsUhGbDrA
-         Qavq2KdEa2p89z4YbfldpJeAkkvOkOEYLdsxgd0FshuRfvadjDFlACXHKVUARuy6x3pX
-         mfwsmoYTPNX1KG/m6anBM+Sl5VAC7RzPaLOUaH3BwIIZS32oU5JvxYn7x24QT2M6rD1e
-         4nBQ==
+        bh=ZXhjr0LQhmbS8C57jvn9nST5Y85ZMjv8jG1ocXT2M/Y=;
+        b=Q19YsFwei6/ko6siFnY5u7LG8B8bx1y4J4DtAh+YqHjn0RMZzvBJypj0BP8IOchkQa
+         /k2jw8U618jgMS327rYbpZ9JbWNNkEY4sm5ve2muv/jFwbuf/Op7Dmhua+oj3OXjGUWL
+         BVg8SMuiT94zbSMdeg3LStsw4cz9wogyUgWxWpcQrFCP2B4Zzg+7AiMgihxAO1CWdO7R
+         cNX8Eo2ZL763hzQmKaN0+Hw2wTpLSnQelqkMXPJcWeNrXypnwccW4bMc6CcmdYY/7BfC
+         YQZor4MBFNRDRNon5LibYvoCkqka9jFbBeFZXtYsXQVtx5sWjSBwy3Cha0Zzazgq33og
+         AEJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796410175; x=1797014975;
+        d=1e100.net; s=20260707; t=1796410258; x=1797015058;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aJUsjHpdpfL8mxo3PYZ1c0QxbqiLpHlZkR6oa58gS14=;
-        b=2wau+tBzjWFQaEsoypHqkqeTUQHWNMdYEdIZ0K1sjJ5hiVUyCRiDeB5eqyLROw7EUO
-         lMNtjprcKdwrYbWmRhLpxUnv4cdqunSybC7KgXZm4PFi4wE3XaIJbdahf/RB5wJT9vG5
-         ISH/UDmexQTj8P4assynl9v/mCmpkA45urjRtlEStBesw5x1Sj4Yp1J9mpSaanhQ1Rl4
-         K4BlpeQud3SXCYtWnwteaOTntTeTXMjbHtwP8o8RXqK6oRcoSJxDlEq74xqjTvJZ4UYZ
-         joibdrcdjgM6b5x4m/J7KjnCKlB9Tc0JvqU9ZaW5N3IWNC9ggP9YLhzkpkP0NhsXWAML
-         SaHA==
-X-Gm-Message-State: APuU4Z8eUnvT6n9k5vtJaow8kpwX6eh6/ufvo9ZRyK6MlcLDSAHzVv5u
-	xietUKP8HxmieFRQqUXV6A47mgC2BZg6uyx24OKZBOIyGntBloNwKH9t
-X-Gm-Gg: AZFdTZeKkDfRBKwfz0iErUAWLIRMr0u9piHrMhBcTbbBJVnbvrtYM/ZnBfdyTYVLQ/Z
-	MFw2wM9ZPCd21ACVc7QjOSS+pgRVrXfwHYbKW+TsWkTWsp0ZXDHmkP9pFMXS9rHohIZaEzNcRlH
-	mZMffA1VjZPD8+ztFfMcVows9rn301HqL9jxqYJ8JDKpZ9JARif9KmRaAUkKY2VrelVJ4xZdciy
-	hm8DdI/b9BlxbFYNLSHui9KfUiXrx9ENANCxxgKb4Sr93BZSFSoUGCpnVVk51V6ytXxJruJ3MiF
-	7VmgX+TS9ZG+OsYb3IQkWwy4Rg9ZToMgqQqJJqjI1g5pFstAAwbQC80o+7dclLLiUAST57SjsWk
-	XmRO/NXi5heezIwANxbNWzQMspVS8Abs0FK+9rqTOcOJBq9bCqm/1rkEMd3Cy1eXm+5Mji5f/he
-	aDNFSpLYOAwkSXu6bErGR7ZwJ3wVJVYi9cTggAL4kFTEiYjlC9Q8Kq/p/1eQuIx+H7BJWGBXH8E
-	hwLl0QoUXeRa4OFFnXI616/xms0OECuyubrr/OyiU3GJMZFmMOxkQKvY94HwwZ6NSHcSZWGmwk3
-	Bc8EHBbbC2VKLooo4UiFxSQ8/UErEClicgM4/yTOg2ZRhSxMEqpgcIDZNYQPesrggMKNN+2YS/N
-	UM90ciFMAi+Ul
-X-Received: by 2002:a05:701b:428e:20b0:1b3:755a:ec49 with SMTP id a92af1059eb24-1b5d71240ecmr2403103c88.40.1796410175317;
-        Fri, 04 Dec 2026 10:49:35 -0800 (PST)
+        bh=ZXhjr0LQhmbS8C57jvn9nST5Y85ZMjv8jG1ocXT2M/Y=;
+        b=YkoSWzgpjDdBy68gftijLzPr5fCD/l8a6mSaA9uXHfKYUkH/d8xUzMcD77HhECR3Jo
+         AOd7uNFXA9xiOlExwNTbz7CDC3evGyPQNyqlPIm1EPzgAk40tf6NoJlOr9N1I9w+Md7J
+         0bWwWcVAA3TMEmeIp+aJsoOBGN/krEnkUsMkCjHPzPUsRx8ZCKEZOc7TqEaU1JDDAOe3
+         IJjZZuiCx+2nCjy0lJcJ/l98u35o/w5qh3GBkX2wSVdXZ8TVFl9uMwMohymK/eynqHy8
+         W27MOoFTh9c1sq7o9VtiboILUFpIHHRLzKxLuhW8XZEHzurtYvaGqpPK08gY4+nLX5AO
+         kTVw==
+X-Forwarded-Encrypted: i=1; AL+hErEf6O/B+CA4c/BFfTVH1kESRAug6DJTbKmZ5VrsieyFVpAIF0jWswPOS9BsoVGusHXWSuytNSt1Ajrj/A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGPBurC3IXrjWmmUWNhoNWFZ1HiJ6vVxMU9sXUdiSXCO0x27PWS
+	bxT3cCJnqtZ+HMy/WEo3s+ZgiOPA+byItTtPfQjOdTKzm5G7hYtKOAAE
+X-Gm-Gg: AZFdTZcT9hWImldQqMuIYhbUmkd8IgQ/Rj2DI8C3STHJZMYyLt054FDI0kppw8Yl0Cs
+	RgW0wFW2LjT60Ajr8z7b+SHs91BO3/iLK3KkzUckd438hkvjj4+ffSUkIPzaBUZoCzvOd5D9ZM0
+	p0kHCBYla3lfiAcW3ljU9czacA4W/6FC+qAsYD4TasvS2Mj+alHPaDHZpztNWjwKi4Ki27JNoey
+	LAvCze99mg3Js3FI2+N0QLZxkdoWrce31q8Ftvem2nN8KeNgtb9zhEcxTNmly5bY+wINNQOi5xc
+	4cHRlW4YmlpW6Zxn6XIq0vGJnb7HiBxXmTFq5BaXXhh0McIK9V2+1FxrlEA7ryFGz/z0E9ZjN46
+	l2DVKpiXOQxr8Y9xNpyUM1kv3zuPgB80OsZbPvxtlVib0yWq3MSCDo2pu090VKHv2uDVBofQl5l
+	e9mmwJMHgGRMDEnxukWbO04DdkCuzz0xHRUeAFVJzc6KIUpBYAntm+qJMaBo8F8tt4TCaTbe/2M
+	oXq0fQuqk71HjI9SeXx+0+hTsR8/oZ4ImMuScvFu7D5mxBQ+p4JjSx5A9WBrUH723dekpvIS0Lh
+	Af8X/B+B/DbIcJizvp3l5Om8Wc8KFCv4QniawdJrVszurdZYgHN7Dm6AYKJvv94kwyY=
+X-Received: by 2002:a05:7301:3f0a:b0:387:4f69:3c1a with SMTP id 5a478bee46e88-38752018ef9mr3669963eec.1.1796410258280;
+        Fri, 04 Dec 2026 10:50:58 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6455949sm9217019c88.9.2026.12.04.10.49.34
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm10328311eec.5.2026.12.04.10.50.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:49:35 -0800 (PST)
+        Fri, 04 Dec 2026 10:50:57 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>
-Cc: linux-media@vger.kernel.org,
+To: Sean Young <sean@mess.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Praneeth Balasubramanian <praneethb2002@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] media: bttv: Let the V4L2 core serialize the ioctls with btv->lock
-Date: Fri,  4 Dec 2026 10:49:28 -0800
-Message-Id: <20261204184928.1686871-1-praneethb2002@gmail.com>
+Subject: [PATCH] media: imon: Always take ictx->lock when changing the IR protocol
+Date: Fri,  4 Dec 2026 10:50:55 -0800
+Message-Id: <20261204185055.1687759-1-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
@@ -98,31 +101,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-set_tvnorm() and set_input() must be called with btv->lock held, as
-their comments say, but bttv_s_std() and bttv_s_input() call them
-without it. Commit 587f0d5d6d44 ("[media] bttv: fix mutex use before
-init (BZ#24602)") removed the driver's own locking from the ioctl
-handlers, saying that the V4L2 core would serialize all ioctls from then
-on, but it never set video_device->lock. Only the buffer queue uses
-btv->lock (as q->lock since the vb2 conversion), so the core takes no
-lock for VIDIOC_S_STD, VIDIOC_S_INPUT and the other ioctls that do not
-touch the queue.
+imon_ir_change_protocol() is called from rc_register_device() during
+probe, with ictx->lock held by imon_init_intf0(), and from
+store_protocols() without it. It tells the two apart with
+mutex_trylock(): if the lock is already taken, it assumes that its
+caller holds it. But another task may hold it instead, for example
+lcd_write() while send_packet() waits up to 10 seconds for a packet to
+complete. The protocol change then runs send_packet() without the lock.
+On devices that send with control URBs it refills ictx->tx_urb while
+that URB is in flight, pointing its setup packet at a new control
+request, and frees the request when usb_submit_urb() fails with -EBUSY,
+while the host controller may still use it. The lockdep_assert_held()
+added to send_packet() by commit 7019553ab850 ("media: imon: grab lock
+earlier in imon_ir_change_protocol()") reports this case, but nothing
+prevents it.
 
-Two such calls can therefore run at the same time and leave
-btv->tvnorm, btv->input, the cropping state, the timing registers and
-the subdevice routing out of sync, for example with the chip programmed
-for one standard while the driver reports another.
+The trylock cannot simply become mutex_lock(). While probe holds
+ictx->lock, rc_register_device() can open the new device, which takes
+rdev->lock, and store_protocols() holds rdev->lock when it calls
+imon_ir_change_protocol().
 
-Set vfd->lock to btv->lock for the video, vbi and radio devices, so the
-V4L2 core serializes all ioctls as intended. bttv_try_fmt_vbi_cap() and
-bttv_s_fmt_vbi_cap() took btv->lock themselves; drop that, since the
-core now holds it when they run.
+Drop ictx->lock around rc_register_device() in imon_init_rdev(), so that
+neither caller holds it, and take it unconditionally in
+imon_ir_change_protocol(). The lock order is then always rdev->lock
+before ictx->lock. imon_init_rdev() takes the lock again before it
+returns, so the rest of the probe is unchanged.
 
-The missing lock was found by a static check that turns the locking rule
-in a function's comment into a Clang context-analysis requirement on its
-callers.
+The unlocked call was found by a static check that turns the locking
+rule in a function's comment into a Clang context-analysis requirement
+on its callers.
 
-Fixes: 587f0d5d6d44 ("[media] bttv: fix mutex use before init (BZ#24602)")
+Fixes: 23ef710e1a6c ("[media] imon: add conditional locking in change_protocol")
 Cc: stable@vger.kernel.org
 Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
@@ -141,58 +150,66 @@ Notes:
     allmodconfig). Not runtime-tested; I do not have this hardware, and I
     have not observed the race myself.
 
- drivers/media/pci/bt8xx/bttv-driver.c | 1 +
- drivers/media/pci/bt8xx/bttv-vbi.c    | 8 --------
- 2 files changed, 1 insertion(+), 8 deletions(-)
+ drivers/media/rc/imon.c | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/media/pci/bt8xx/bttv-driver.c b/drivers/media/pci/bt8xx/bttv-driver.c
-index 8b9ca59f9434..a9d5487cd5f7 100644
---- a/drivers/media/pci/bt8xx/bttv-driver.c
-+++ b/drivers/media/pci/bt8xx/bttv-driver.c
-@@ -3078,6 +3078,7 @@ static int vdev_init(struct bttv *btv, struct video_device *vfd,
- 	struct vb2_queue *q;
- 	*vfd = *template;
- 	vfd->v4l2_dev = &btv->c.v4l2_dev;
-+	vfd->lock = &btv->lock;
- 	vfd->release = video_device_release_empty;
- 	video_set_drvdata(vfd, btv);
- 	snprintf(vfd->name, sizeof(vfd->name), "BT%d%s %s (%s)",
-diff --git a/drivers/media/pci/bt8xx/bttv-vbi.c b/drivers/media/pci/bt8xx/bttv-vbi.c
-index 0ca88a2400ee..c2ceda4a15a9 100644
---- a/drivers/media/pci/bt8xx/bttv-vbi.c
-+++ b/drivers/media/pci/bt8xx/bttv-vbi.c
-@@ -247,13 +247,9 @@ int bttv_try_fmt_vbi_cap(struct file *file, void *priv, struct v4l2_format *frt)
- 	const struct bttv_tvnorm *tvnorm;
- 	__s32 crop_start;
+diff --git a/drivers/media/rc/imon.c b/drivers/media/rc/imon.c
+index 56958576a13f..f1f0bd336f21 100644
+--- a/drivers/media/rc/imon.c
++++ b/drivers/media/rc/imon.c
+@@ -1102,20 +1102,21 @@ static void imon_touch_display_timeout(struct timer_list *t)
+  * This function gets called two different ways, one way is from
+  * rc_register_device, for initial protocol selection/setup, and the other is
+  * via a userspace-initiated protocol change request, either by direct sysfs
+- * prodding or by something like ir-keytable. In the rc_register_device case,
+- * the imon context lock is already held, but when initiated from userspace,
+- * it is not, so we must acquire it prior to calling send_packet, which
+- * requires that the lock is held.
++ * prodding or by something like ir-keytable. In neither case is the imon
++ * context lock held (imon_init_rdev() drops it around rc_register_device),
++ * so we must acquire it prior to calling send_packet, which requires that
++ * the lock is held.
+  */
+ static int imon_ir_change_protocol(struct rc_dev *rc, u64 *rc_proto)
+ {
+ 	int retval;
+ 	struct imon_context *ictx = rc->priv;
+ 	struct device *dev = ictx->dev;
+-	const bool unlock = mutex_trylock(&ictx->lock);
+ 	unsigned char ir_proto_packet[] = {
+ 		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x86 };
  
--	mutex_lock(&btv->lock);
--
- 	tvnorm = &bttv_tvnorms[btv->tvnorm];
- 	crop_start = btv->crop_start;
++	mutex_lock(&ictx->lock);
++
+ 	if (*rc_proto && !(*rc_proto & rc->allowed_protocols))
+ 		dev_warn(dev, "Looks like you're trying to use an IR protocol this device does not support\n");
  
--	mutex_unlock(&btv->lock);
--
- 	return try_fmt(&frt->fmt.vbi, tvnorm, crop_start);
+@@ -1147,8 +1148,7 @@ static int imon_ir_change_protocol(struct rc_dev *rc, u64 *rc_proto)
+ 	ictx->pad_mouse = false;
+ 
+ out:
+-	if (unlock)
+-		mutex_unlock(&ictx->lock);
++	mutex_unlock(&ictx->lock);
+ 
+ 	return retval;
  }
+@@ -1999,7 +1999,15 @@ static struct rc_dev *imon_init_rdev(struct imon_context *ictx)
+ 	else
+ 		rdev->map_name = RC_MAP_IMON_PAD;
  
-@@ -265,8 +261,6 @@ int bttv_s_fmt_vbi_cap(struct file *file, void *priv, struct v4l2_format *frt)
- 	__s32 start1, end;
- 	int rc;
- 
--	mutex_lock(&btv->lock);
--
- 	rc = -EBUSY;
- 	if (btv->resources & RESOURCE_VBI)
- 		goto fail;
-@@ -295,8 +289,6 @@ int bttv_s_fmt_vbi_cap(struct file *file, void *priv, struct v4l2_format *frt)
- 	rc = 0;
- 
-  fail:
--	mutex_unlock(&btv->lock);
--
- 	return rc;
- }
- 
++	/*
++	 * rc_register_device() calls imon_ir_change_protocol(), which takes
++	 * ictx->lock, and may open the device, which takes rdev->lock. Since
++	 * store_protocols() calls imon_ir_change_protocol() with rdev->lock
++	 * held, ictx->lock must not be held here.
++	 */
++	mutex_unlock(&ictx->lock);
+ 	ret = rc_register_device(rdev);
++	mutex_lock(&ictx->lock);
+ 	if (ret < 0) {
+ 		dev_err(ictx->dev, "remote input dev register failed\n");
+ 		goto out;
 -- 
 2.25.1
 
