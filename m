@@ -1,110 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796512359;
-	b=P4FpwZgwUNzIXxclG38Iod+iGgPjpB6yHccEXxBi4LrnY1Gic5lgcHGaVzqo26o48VM/
-	 ksprbDifwPWCxXgczBTYLTV7QS21t7MwvCpPAN0h6815lJMNYwsmefBr/lXuVsE9FFVyG
-	 TryitARqW6AjbGYExfSX/9GMcrklBnyL0v0WE/0WnL161xFHJFT00+kPM1QetCp2WovG4
-	 0HBqVCqAN01p1FFj8SDU1BS0MiayvrdOfdBJI9cGs27ctW8wNAD8mvYhLgriEco3oeXyS
-	 IkxcV2DMhR8CvJT1QnYUU41+oMiJz/M/GcRnsZzUI09FIRqLig9/HFSIqoPXWByY3jQ==
+	t=1796512361;
+	b=GQ5iRzFi9OmQNVAVgUa1nqxqpom5xBiCDlyC0L074wupbZCRMwSQX+pTmZLeQYgDFoEy
+	 nCCcvkvEJc4ya5Gs3FBAsV7rmGisn5RUzZZDy57ybQORs7Ypt3KQPgWkvhhw/lxlL1tVO
+	 QPVrceNZ/Or0rfSZg4dUDrtZyHgubRcjHi5tuFgp9k3WtVi311MzZxFcdCycbvHGC/GFN
+	 6s/mUMm1MwDkejOIIVerEmY3q/9wpXRaO8qTw4epVnfZZ1XAYVFksoCX/XV+Yi4oX3XSP
+	 BmworcnTwad+4juZXsRBNRQn6wf99rj7XM08IG9ju/Q4fKO23mzCrnPqayczn7AdcfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796512359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796512361;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=H000/jwmlhtocmhowFUjZs6Bs47mBCnGXAx4yGIy2V0=;
-	b=FNwKQyWwf9ehpy5qGqHEtpxfqMjJ0QAB2DsCK1sIVQ3roW0oHIrDATn7SP3C5mWLEmGz
-	 lpEZ0agQ8ywPD8lkRwr4yujS99tVhCbPBLeUXAbPqRCBNJ0GhZZ8lPy8TGxDjNtFiyHSm
-	 vSbtNVITNJwBOAZc6ePHQuZ1EgHawwlGnPcW17abFBoD+anJJ9pzb/OHI744Xg6J97B7C
-	 If4m+7FbZyxDB9jmS0tIJnaFwfCuZUbq9Y53lov6tBHS2APqZEPF8WGusXmj23rs0/gWh
-	 eolohFKOTEXp/mt07ywAQBbKOdVSnF7pkFJbH300jwR7qXAb8doe18Gr89HM5TVI1xQ==
+	bh=eYx6eaPBkkndLfPiMsVp69IjrvWgUht0YZOyig/JkDg=;
+	b=v2c5g9lN8d6wUe4RBNpwLagrJLAEok9Yun9PumjFgU9ApszIkXr0IZB+Cxs9to38gtTy
+	 VFShadpLBBIGj8ZQ5KL+x1HsW4tRoBP4TkRosML1PcNnSKQXqU20KQH5xU2cDrK9vR98r
+	 oDyokgTJ6y9O2+DQPt/jApdKlB3TX+6Fz+kAKk/XK6ipiC3vDefQsOE3etQL5YNjSbP5l
+	 tHGYiaqxPjppGQeRLGG2fgzcs9BV38FDMXKsLPhWAMiew8m4BNHTE6gCL31cqydhOJKdV
+	 z4W/XNuFAdtCY2x9VwAQkZJqR60d1jt3mPIzai7KsPZuZtPIa6sGsf9dU++2A9siUSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="Mjh/qAQ3";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Pg8GK08Q;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=N44oxdXP;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Da4Nh2Se;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F291606A681
-	for <linux-media@vger.kernel.org>; Sat,  5 Dec 2026 23:12:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F291606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A4A8606A33E
+	for <linux-media@vger.kernel.org>; Sat,  5 Dec 2026 23:12:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A4A8606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Mjh/qAQ3;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Pg8GK08Q
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B5K64RB919038
-	for <linux-media@vger.kernel.org>; Sat, 5 Dec 2026 23:12:37 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=N44oxdXP;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Da4Nh2Se
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B5K664l1784323
+	for <linux-media@vger.kernel.org>; Sat, 5 Dec 2026 23:12:40 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	H000/jwmlhtocmhowFUjZs6Bs47mBCnGXAx4yGIy2V0=; b=Mjh/qAQ3Am5lusx1
-	wIlW3eUJIj81jkZ8+GvCzMvbZvlgkoJoiVCJsYW8ROWXDMrtwt0F+p8qrERSgGsy
-	Q4WUjP1CzbDhl0h0Me45t77/DEH1u8f1tbYt680of1sBYy9eQc0L968mHj+T7g00
-	srvbCioevRX7nr45Sh0rl0zJOkaKWHswn9OtQZDNtodhJ8o7nJWcgPscXadf+taz
-	GzzsAuyZFM6q/3muYoMDcWdXKW33wXOddXb48cBRHXZI3ChB2f6hGGiMgGPG9rwo
-	YQKfa7FfZ/VAcgGKnjAwFbAH1Nt2dyy9P2wBu37YqrGImInNa6jGTx6LvQTutGoR
-	No31RA==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbshj92c-1
+	eYx6eaPBkkndLfPiMsVp69IjrvWgUht0YZOyig/JkDg=; b=N44oxdXPdTUN9aJd
+	VRvR3fmrSA2EAfWJyXqyg+ZToCd8LNBUJcM+Qf0sQ5vmIIIUTxAWYPCc9q6Krg5R
+	riHq6Kc7gQkn+jDtjzYpVlA6tyf8V//1o1GvoPAFapISDCGbtfdicsn29sEUVmCJ
+	Yygj9OQJ1c3FwWtfhA99tKUTChCCRDeP/dPdWZi8g4tEpdFtHrE65Tiv6oa4ynuQ
+	PtlIPnWwV168fPSJb67vGej93csyvIILR449AuSVBknUUSMFeCfcNYYAXVRnOEFu
+	UBgJLK5REdPIil9qvXXB/OfggSISUNsCqcNs+AAdoqjFMuykJ+9Miop8zNURkzEn
+	fKPYcw==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbw8aamk-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Sat, 05 Dec 2026 23:12:37 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f5844cb60so393722185a.0
-        for <linux-media@vger.kernel.org>; Sat, 05 Dec 2026 15:12:37 -0800 (PST)
+	for <linux-media@vger.kernel.org>; Sat, 05 Dec 2026 23:12:40 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f32050e72so621501985a.1
+        for <linux-media@vger.kernel.org>; Sat, 05 Dec 2026 15:12:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796512356; x=1797117156; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796512359; x=1797117159; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=H000/jwmlhtocmhowFUjZs6Bs47mBCnGXAx4yGIy2V0=;
-        b=Pg8GK08QfPpZNo3vRBKUXMNXF1q0/Da9XVr3x1NV/nYAyXZ90nROOXpJs8caMTYf7R
-         gw/6XYwznToPKXPivRzhafo+dhuens5IRe9wIv7oExOWX/fNVLi4EXRWRUg3UVda2G5y
-         mU8BGJWu2xyIhaGF9T1XLneuuLx+gv7pljrv7cJB1q1p213c8lDuM8JqaYOFL6zJ7tiG
-         +OK8rh1iN/Fz0MlN6EFenKtH49OqIhvAoySyApbAPQJlJ/2FtNWZV++slhbxcu/20dvs
-         GtbTRUGhkEH0BVuE3+pW8AJ39gmoZf+7kqd4h81jrnAWjE9wIWYUU7SMmT744FPX3x1H
-         ejeQ==
+        bh=eYx6eaPBkkndLfPiMsVp69IjrvWgUht0YZOyig/JkDg=;
+        b=Da4Nh2SePLOY4BVYnsKry5DlGkE5uU3+nYnypGb8xG6TE1Xlz2X+0A+3NEXLKQVWNC
+         qZkYqSpDwDb98Wjib9z8Ijw41G13fEXPLVeoDNX2Q665y7Q/5N2nvkbHFpW+Nl/awhWK
+         k93y94QY5ZtXasyvILJh0pErCEJ+S7rq5p/IsqPOsRfupcEyWD7DgAL92Xfl3ejDdAAU
+         5N1tqhV/NlLDCVUA17yIsJPJXg69L41vNzHt55k3K1pfUBTUzj3wQ162efnMU6q56TrO
+         XJtsdtXkzbaerHPKIc4cVZpORRwezu2DQ5YXJJpZyXr2if+0hO/p/7i7/rvADd9zcnKw
+         TTiw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796512356; x=1797117156;
+        d=1e100.net; s=20260707; t=1796512359; x=1797117159;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=H000/jwmlhtocmhowFUjZs6Bs47mBCnGXAx4yGIy2V0=;
-        b=TJygcO2LFENwLRTZy5a8TiKJemdkioN4/bvYU3K+sI5C7iEnqNyE6N6yeEbrD/YloY
-         LziBF9tNJsktZDbPZXnmYIxqp9/9PGEM0jyauxYQaDVMwa8VdiTEXOqawK8HsmTxrPa/
-         S2GCXMrnTZlHST/fd4txvkn0Nmd99Am9iWlNytlO1+By3xc/JgmJVnsS1ZD4OzMIUae0
-         HhTgiXwQfbghy6T1jRtxMa1MD2lQgOWkXQAuLQGs3pd311ZI8BvLNf8I1b9bKkcBh1Rw
-         P4a4vVbIz4v1ZmZipnHaNjxS0NVPUpcwZVHi1OLGneQK05PDT/YN7NtJankEbezSEJNr
-         0XiA==
-X-Gm-Message-State: APuU4Z/BQOH7ZJUzzZYEn8Ekanwk/TXtm4ZiuChR1KHUpBhsERrqsKYb
-	o77jSfVVJGg7UyzllPCBxxxLN0w3W+ltRzTaQ8YKbAim4wwHCFAtW/HvE8Z71Rr1XZKjae4t1MQ
-	bet/MyI1DjHG/0hf7NOePWDxMxW9DYAizbRoEedRADExL25Ce8MmZgg0mpl/k0clo/w==
-X-Gm-Gg: AZFdTZeLoolNGkX1YqkCV6rMfPc+vAQ+c+LvCuU62bKwG0W8QAr/wyLdaG1sBbF+XPn
-	H89+oQow98YAH8eyXhN/O47QraDmtBraRsTRvrvOwGOfQhqnsG1tei3JAtKmBZ/RxNU5gBJyl4K
-	WjFsJ1MqaOsbnUoibOlueQ4XV6IoIHo4bGTTw4Cg88w3e20dkypuJGPu/qK6gbSektAtRC2BTkK
-	97pKQkkR7UXI27iAgwhMu46fW+4MC4X5DkMenIZzqRXkBK+Y3vQbg7MOlVaIM84eY6AZ3YTI63C
-	rDi2thGpOCVZI3+e995Fy7yjSSSUUNoRUq0Dmy6ks3KHfNSWFsfIkMbfBhbqCc/UWhGTFAVuDNE
-	wE1QpuKIgSKdvLZJApt0jzRqvgHYoT11coWO8wNc7alPVlAIUeIl+kJwobTKMQQXksuzGUhqlul
-	Fc0LhwHbv2dzCfiChY32mw0UWMbeM/pBMYLwCIp4jJ//UjaLFHHi/KOvVCu+odow==
-X-Received: by 2002:a05:620a:49e:b0:93c:d209:4ea1 with SMTP id af79cd13be357-94a722d2240mr1144828485a.24.1796512356573;
-        Sat, 05 Dec 2026 15:12:36 -0800 (PST)
-X-Received: by 2002:a05:620a:49e:b0:93c:d209:4ea1 with SMTP id af79cd13be357-94a722d2240mr1144824985a.24.1796512356077;
-        Sat, 05 Dec 2026 15:12:36 -0800 (PST)
+        bh=eYx6eaPBkkndLfPiMsVp69IjrvWgUht0YZOyig/JkDg=;
+        b=X47NVmSQ4KHTk9oE/oinxiCgQlTJEwhgEyQZpejgItw9hSOcUiRguHfW1sPLBccgwQ
+         /lYtP1lBYK/lOpZfVhvC8D3WsyPrrANWFTQwgbSXDrkgp3l0RuuCQH+IbLVQY7oxLVf3
+         cLN4iLL5d8hz18nfO5B30Ctkyg049eBxTVlmsrfc2O1zcdaSlZQha+6BJz5Oojzp9uH+
+         1mC1jQfz0qewqsjUU9cd7+UiwuSovsRvIvHEoH/z2P4uExvDYP9Ql3TmJkGHTYIkf5In
+         epwHqk7QgH+cqtRpBA0TbBelJsoG4udTd5eev/51/Q2Cagmx3snM4qxAcj3lfTbCRoJt
+         YQTg==
+X-Gm-Message-State: APuU4Z9L0NV3h+rYxnt1opOBTQcIBZdSYpYHBtDHP25/7COOhDYIkik6
+	wxyORoxjucLDdkMZr0JyvFiKy4RGzDwAUK/wXqc+W2ua/2zBfEoroI0htRk40HPYg/DFbRpJ/+k
+	meXRIwdQNMbVlzWo0oty1Q9M+Ovrw1jjOCVmQ/5LTay/OI6tWftD+38v2eYf4hAp0lQ==
+X-Gm-Gg: AZFdTZeZwnOhUipWjeW9mRUkv00cvUcScqJYFteA5JYC0F/ErmlvgSZOkE826MetG1m
+	Ut3W7E04t3khPBhty6BIcRP4W/DB2kqjS/vxApCykchpaXwU9PWXtfXgIBQMLr5tMYU4fmdlrsP
+	JmeVJviIKtRhnDmAWud20M4Eour5jno5xYofgl1qaAgAUgmg1fiVNFsAQQ8CDGnfh0NkPBCEyf0
+	hOl2e5kTsRmRGO1Wv3EEnQyHnDPkRbLoKh13ly0a+mXyHQizLrj2ofX/IXeS8furzUu9x9qCV+d
+	8GDpW7MQdGsRuX5j/LXysyFNy86SV/7GR9tiEXZneQQ0D0uQg30g+S7HxtFJmQ/B0QL9U2R8mH3
+	XdGrytvxtuCQZEgj1bJuoZgtibSIvPbMrHrnj4QLUWhurW3MPMnBoiso6DdNVUOSA1eAOJYOYx7
+	8SnwXbHemMY4eKxiDKKmZG9oXJTOpWE6KLjXkOpH8VysGylxHyK51txkpRlJ06FQ==
+X-Received: by 2002:a05:620a:2945:b0:947:1d0a:c8b5 with SMTP id af79cd13be357-94a82dfabc0mr997121285a.54.1796512359387;
+        Sat, 05 Dec 2026 15:12:39 -0800 (PST)
+X-Received: by 2002:a05:620a:2945:b0:947:1d0a:c8b5 with SMTP id af79cd13be357-94a82dfabc0mr997118885a.54.1796512358963;
+        Sat, 05 Dec 2026 15:12:38 -0800 (PST)
 Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c393ac6e14sm528447e87.77.2026.12.05.15.12.33
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c393ac6e14sm528447e87.77.2026.12.05.15.12.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 15:12:34 -0800 (PST)
+        Sat, 05 Dec 2026 15:12:37 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Sun, 06 Dec 2026 01:09:50 +0200
-Subject: [PATCH 4/5] media: iris: size the encoder buffers for 10-bit input
+Date: Sun, 06 Dec 2026 01:09:51 +0200
+Subject: [PATCH 5/5] media: iris: encode from P010 and QC10C
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -116,7 +116,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-b4-iris-gen1-10bit-v1-4-a01a8b901ce1@oss.qualcomm.com>
+Message-Id: <20261206-b4-iris-gen1-10bit-v1-5-a01a8b901ce1@oss.qualcomm.com>
 References: <20261206-b4-iris-gen1-10bit-v1-0-a01a8b901ce1@oss.qualcomm.com>
 In-Reply-To: <20261206-b4-iris-gen1-10bit-v1-0-a01a8b901ce1@oss.qualcomm.com>
 To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
@@ -128,156 +128,240 @@ To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
 Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4619;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7631;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=IUhlUMuumeqzQO8yNfik1My1yQP3soFxdKaQEUHljxk=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrFJpRSQrMacxGNtzdpo7I9Z8r/llfyeZ+0t8dr
- relPGlrJueJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCaxSaUQAKCRCLPIo+Aiko
- 1cBLB/4v+IMbi9ColcD7MqITFdyHkx+tjA+O9hlWkvgBeBbr8KqRwDzSOcSVxPAkS0Vos3/EULw
- ynSz94BavQ7vZ1PQvrxfAoP6nQpAdBGTzDZKolm+N6G0zYU8AhxJ2SEpiCY6+kZXDuFdaTm+r5E
- BPc8hLrXSj8SYGpuv0udVcJ7i6vgQ62vGl0DZ3gok2etVU8vFgPvzDzokA5rLs65ysFf9ZhOw5C
- WpGb38zZ9FIwg2ng8IBKbV+U+DckjkmqC3xR3MDXDvwRHJaI+SodcqOdU6wk9hbxhVLrgPLsDQ3
- UxUCacs0pRI6q5WVjUWv44m+WnMcedRN7RF6eZoAc0tAcqt+
+ bh=HKIs0UaJgck7PfLBRAR1cKKaatMilxW4zIBNOWmKraI=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrFJpS9/0hkbqxEc7mwE7pyjWB/6ByaWtKe7BvJ
+ n2Rtjp7r2CJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCaxSaUgAKCRCLPIo+Aiko
+ 1T2AB/kBLVCHQ/keHYJcFh3hbZIVvPL4ugCDb+rAhaiYKBKKBgBNT47Hbqm0XpW107Z5SIicmMq
+ qYTWoMC2+AOfzR52xIavx+np4qTKCvG47/+PTmavn/um08rNeBPkqWs0v9bEfmSp9617OaXDx9W
+ LaIqGjpLAeBS0BUx4N4KM/O2IJp2p2avqFaSFvVoAdInj9HW/echGuUE1bQF0efpJcDT4yFbHeW
+ xiz9u8BXtCtxAhJTPNJWcM5z3CxlVh3DKf39NhnSjzEqoLFRJoNT6b3KrwbSnU4ojZ+LkEZjlod
+ jZyD4vVBw9ORBINIpayFbhB+LdMhE57qJF3eKOjmmK4kOXPy
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDA5MiBTYWx0ZWRfXwrbK4YsRtREU
- E9OxWEkJSD0Lnn0yytz1x/aLNZrOPhd5rMWQJ3gosNNlx16ZVAHlOYQWmd9BhwRIiz9NgL4TxKh
- 8mbxM+sA+w80h6BwcllulDq4d0gjkRM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDA5MiBTYWx0ZWRfX8fdKDRGKYTFt
- 2mzAmD7YB268vBMCvjaYBqYuDUXT/IwGLSkgzJA5+P35KW5z5kbDqbXOB3x6Ts9h9bTGttaX+cI
- swcGp8Im4JWkiiTOS3sY9vubhsm2M9al7sYF1Tx3qkZQzP9FLV9qyQon/JNHGh4bNCiiM8o4K9Z
- 5/ST4D6jmNyC067nOONgCvL7E8ClYKyWIDaWN1h/bEaECZjgt1vYu6HoMaEXA3UaqN6e5IQ1dAU
- 6Hus7LPc1f3AiEG3lI9x48Wy5D6FBMv1gXvnzT8DxvmmNRbMq99r9bDxPf4YpAq/wpgPVpOdFUG
- SpoFOJNj7Hpz3612ZK0eIsLjdUcqpqTfry7P/40GbQ5YwyKcIsPUgtSdc2UoMv0Z12+TYa/ZbqT
- cuENMH9jqVthyIEwTxNYovjN7L0xAepNTlsz2oPa7BPAPyRjpyZF8SU9FBQ80seLQXeScjisBgL
- zveF5ydQMTVgx4gqXbg==
-X-Authority-Analysis: v=2.4 cv=ONiyTiaB c=1 sm=1 tr=0 ts=6b149a65 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDA5MiBTYWx0ZWRfX4PuzLEtGvf5g
+ 7VnwaPY7S4EUlMVOs9yPMPtP+ujs+xbdsUbfw4ZMbOdE+d4Yt9mOEg3ZJWBWccsqFTBVcQpswSV
+ Ec/JSNgutzF3rbsGdKf0oJTDZtgeQac=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDA5MiBTYWx0ZWRfXw2/G0+VHtcC2
+ ABGo49W8wfnCR/5VwzgSb1Q5kQFhs1CxhGgggaTAMe1Q3n4c8Q01U/QS/stqFL3SOXGtoHI6OeO
+ RhCGLckowTc9850HPRRlDufjmtZo8VtKRGScK0zUvepemGFUVNJun5Guk0hTS4y3YSbdBYbVLIS
+ TzXCz5z/L7U2p1FeFAJUeX0vNnbHPFLy4PvFivleR6EnHoSO4JkmOteLBZKC+XWXxliztaQK3iA
+ 1tZ1DUkkRfH0kjpU6N+TiY1Z2WTZRq+/V3vFlioG19NNZHM1l9J+TN0bumyH5+uQM43Jc0yDNo2
+ pxoJcGBjVQN6a36ttd9pR6U4fR1J+HpdGlc2QCPEcGk8X+4OpmlGavlBux/e+rKc0snwcKuwYbU
+ XOszkOkrrfAccYg2p6baaXI5tblfjMPtJvlGI7UmknHSzdGkvuLyI1gl4d6tr8YnlHxiwyeujhP
+ +8WaN/eT/MRvhJH0hvQ==
+X-Proofpoint-GUID: CtKhufnXGe4ElArUEMtvLr9FNrxSllaR
+X-Authority-Analysis: v=2.4 cv=b7cncdGx c=1 sm=1 tr=0 ts=6b149a68 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
- a=Bw1ukwOnCJIiFQ7bcqcA:9 a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-ORIG-GUID: 44v_S64N1Z7erCMCtfSuqOt4USJS1RYV
-X-Proofpoint-GUID: 44v_S64N1Z7erCMCtfSuqOt4USJS1RYV
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8
+ a=3IwqkmSbR4uC4UKh19cA:9 a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
+X-Proofpoint-ORIG-GUID: CtKhufnXGe4ElArUEMtvLr9FNrxSllaR
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-05_06,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 suspectscore=0 lowpriorityscore=0 phishscore=0
- impostorscore=0 adultscore=0 clxscore=1015 bulkscore=0 malwarescore=0
+ phishscore=0 priorityscore=1501 impostorscore=0 malwarescore=0 adultscore=0
+ spamscore=0 bulkscore=0 clxscore=1015 lowpriorityscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612050092
 
-The encoder line, scratch and VPSS buffer calculations take the bit
-depth into account, but every caller passes 8-bit, so a 10-bit encode
-would get buffers sized for 8-bit content.
+The firmware on both HFI generations takes P010 and compressed P030
+(TP10, V4L2 QC10C) frames as encoder input and encodes them as
+HEVC Main 10, but the driver only offers 8-bit input formats, so 10-bit
+content has to be truncated to 8 bits before it can be encoded.
 
-Pass the bit depth of the input format instead.
+Offer P010 and QC10C as encoder input while the codec is HEVC, laid out
+as the decoder lays them out, and switch the input back to NV12 when
+another codec is chosen. On gen1 leave out the NV12-style plane stride
+for QC10C, as the downstream driver does for UBWC input: the firmware
+works the P030 layout out from the resolution.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/media/platform/qcom/iris/iris_vpu_buffer.c | 36 +++++++++++++---------
- 1 file changed, 22 insertions(+), 14 deletions(-)
+ drivers/media/platform/qcom/iris/iris_buffer.c     |  4 +
+ .../platform/qcom/iris/iris_hfi_gen1_command.c     |  4 +
+ drivers/media/platform/qcom/iris/iris_venc.c       | 89 +++++++++++++++++-----
+ 3 files changed, 78 insertions(+), 19 deletions(-)
 
-diff --git a/drivers/media/platform/qcom/iris/iris_vpu_buffer.c b/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
-index 47388036d1b6..95567f403721 100644
---- a/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
-+++ b/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
-@@ -1769,6 +1769,11 @@ u32 hfi_buffer_line_enc_vpu33(u32 frame_width, u32 frame_height, bool is_ten_bit
- 					 frame_width_coded);
- }
+diff --git a/drivers/media/platform/qcom/iris/iris_buffer.c b/drivers/media/platform/qcom/iris/iris_buffer.c
+index da8f3bd37f76..2d1daaf2a100 100644
+--- a/drivers/media/platform/qcom/iris/iris_buffer.c
++++ b/drivers/media/platform/qcom/iris/iris_buffer.c
+@@ -488,6 +488,10 @@ int iris_get_buffer_size(struct iris_inst *inst,
+ 		case BUF_INPUT:
+ 			if (inst->fmt_src->fmt.pix_mp.pixelformat == V4L2_PIX_FMT_QC08C)
+ 				return iris_yuv_buffer_size_qc08c(inst);
++			else if (inst->fmt_src->fmt.pix_mp.pixelformat == V4L2_PIX_FMT_QC10C)
++				return iris_yuv_buffer_size_qc10c(inst);
++			else if (inst->fmt_src->fmt.pix_mp.pixelformat == V4L2_PIX_FMT_P010)
++				return iris_yuv_buffer_size_p010(inst);
+ 			else
+ 				return iris_yuv_buffer_size_nv12(inst);
+ 		case BUF_OUTPUT:
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c b/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
+index 2448fc453061..ecca4bc28332 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
++++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
+@@ -1178,6 +1178,10 @@ static int iris_hfi_gen1_set_stride(struct iris_inst *inst, u32 plane)
+ 	const u32 ptype = HFI_PROPERTY_PARAM_UNCOMPRESSED_PLANE_ACTUAL_INFO;
+ 	struct hfi_uncompressed_plane_actual_info plane_actual_info;
  
-+static bool iris_vpu_enc_is_ten_bit(struct iris_inst *inst)
++	/* the firmware derives the compressed P030 layout from the resolution */
++	if (inst->fmt_src->fmt.pix_mp.pixelformat == V4L2_PIX_FMT_QC10C)
++		return 0;
++
+ 	plane_actual_info.buffer_type = HFI_BUFFER_INPUT;
+ 	plane_actual_info.num_planes = 2;
+ 	plane_actual_info.plane_format[0].actual_stride =
+diff --git a/drivers/media/platform/qcom/iris/iris_venc.c b/drivers/media/platform/qcom/iris/iris_venc.c
+index 91e70da4d7b6..d324f0528895 100644
+--- a/drivers/media/platform/qcom/iris/iris_venc.c
++++ b/drivers/media/platform/qcom/iris/iris_venc.c
+@@ -86,26 +86,56 @@ static const u32 iris_venc_formats_out[] = {
+ 	V4L2_PIX_FMT_QC08C,
+ };
+ 
++static const u32 iris_venc_formats_hevc_out[] = {
++	V4L2_PIX_FMT_NV12,
++	V4L2_PIX_FMT_NV21,
++	V4L2_PIX_FMT_QC08C,
++	V4L2_PIX_FMT_P010,
++	V4L2_PIX_FMT_QC10C,
++};
++
+ static const u32 iris_venc_formats_noubwc_out[] = {
+ 	V4L2_PIX_FMT_NV12,
+ 	V4L2_PIX_FMT_NV21,
+ };
+ 
++static const u32 iris_venc_formats_noubwc_hevc_out[] = {
++	V4L2_PIX_FMT_NV12,
++	V4L2_PIX_FMT_NV21,
++	V4L2_PIX_FMT_P010,
++};
++
++static const u32 *iris_venc_raw_formats(struct iris_inst *inst, unsigned int *size)
 +{
-+	return iris_fmt_is_10bit(inst->fmt_src->fmt.pix_mp.pixelformat);
++	bool ubwc = inst->core->ubwc_cfg->ubwc_enc_version;
++
++	if (inst->codec == V4L2_PIX_FMT_HEVC) {
++		if (ubwc) {
++			*size = ARRAY_SIZE(iris_venc_formats_hevc_out);
++			return iris_venc_formats_hevc_out;
++		}
++
++		*size = ARRAY_SIZE(iris_venc_formats_noubwc_hevc_out);
++		return iris_venc_formats_noubwc_hevc_out;
++	}
++
++	if (ubwc) {
++		*size = ARRAY_SIZE(iris_venc_formats_out);
++		return iris_venc_formats_out;
++	}
++
++	*size = ARRAY_SIZE(iris_venc_formats_noubwc_out);
++	return iris_venc_formats_noubwc_out;
 +}
 +
- static u32 iris_vpu_enc_line_size(struct iris_inst *inst)
+ static bool check_format(struct iris_inst *inst, u32 pixfmt, u32 type)
  {
- 	u32 num_vpp_pipes = inst->core->iris_platform_data->num_vpp_pipe;
-@@ -1778,12 +1783,12 @@ static u32 iris_vpu_enc_line_size(struct iris_inst *inst)
+-	const struct qcom_ubwc_cfg_data *ubwc = inst->core->ubwc_cfg;
+ 	unsigned int size, i;
+ 	const u32 *fmt;
  
- 	if (inst->codec == V4L2_PIX_FMT_HEVC) {
- 		lcu_size = 32;
--		return hfi_buffer_line_enc(width, height, 0, num_vpp_pipes,
--					   lcu_size, HFI_CODEC_ENCODE_HEVC);
-+		return hfi_buffer_line_enc(width, height, iris_vpu_enc_is_ten_bit(inst),
-+					   num_vpp_pipes, lcu_size, HFI_CODEC_ENCODE_HEVC);
- 	}
+ 	switch (type) {
+ 	case V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE:
+-		if (ubwc->ubwc_enc_version) {
+-			fmt = iris_venc_formats_out;
+-			size = ARRAY_SIZE(iris_venc_formats_out);
+-		} else {
+-			fmt = iris_venc_formats_noubwc_out;
+-			size = ARRAY_SIZE(iris_venc_formats_noubwc_out);
+-		}
++		fmt = iris_venc_raw_formats(inst, &size);
+ 		break;
+ 	case V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE:
+ 		fmt = inst->core->iris_firmware_data->enc_fmts;
+@@ -125,19 +155,12 @@ static bool check_format(struct iris_inst *inst, u32 pixfmt, u32 type)
  
--	return hfi_buffer_line_enc(width, height, 0, num_vpp_pipes,
--				   lcu_size, HFI_CODEC_ENCODE_AVC);
-+	return hfi_buffer_line_enc(width, height, iris_vpu_enc_is_ten_bit(inst),
-+				   num_vpp_pipes, lcu_size, HFI_CODEC_ENCODE_AVC);
+ static u32 find_format_by_index(struct iris_inst *inst, u32 index, u32 type)
+ {
+-	const struct qcom_ubwc_cfg_data *ubwc = inst->core->ubwc_cfg;
+ 	unsigned int size;
+ 	const u32 *fmt;
+ 
+ 	switch (type) {
+ 	case V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE:
+-		if (ubwc->ubwc_enc_version) {
+-			fmt = iris_venc_formats_out;
+-			size = ARRAY_SIZE(iris_venc_formats_out);
+-		} else {
+-			fmt = iris_venc_formats_noubwc_out;
+-			size = ARRAY_SIZE(iris_venc_formats_noubwc_out);
+-		}
++		fmt = iris_venc_raw_formats(inst, &size);
+ 		break;
+ 	case V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE:
+ 		fmt = inst->core->iris_firmware_data->enc_fmts;
+@@ -217,6 +240,8 @@ int iris_venc_try_fmt(struct iris_inst *inst, struct v4l2_format *f)
+ 	return 0;
  }
  
- static u32 iris_vpu33_enc_line_size(struct iris_inst *inst)
-@@ -1795,12 +1800,12 @@ static u32 iris_vpu33_enc_line_size(struct iris_inst *inst)
++static int iris_venc_s_fmt_input(struct iris_inst *inst, struct v4l2_format *f);
++
+ static int iris_venc_s_fmt_output(struct iris_inst *inst, struct v4l2_format *f)
+ {
+ 	struct v4l2_format *fmt;
+@@ -263,6 +288,17 @@ static int iris_venc_s_fmt_output(struct iris_inst *inst, struct v4l2_format *f)
+ 	inst->codec = f->fmt.pix_mp.pixelformat;
+ 	memcpy(f, fmt, sizeof(struct v4l2_format));
  
- 	if (inst->codec == V4L2_PIX_FMT_HEVC) {
- 		lcu_size = 32;
--		return hfi_buffer_line_enc_vpu33(width, height, 0, num_vpp_pipes,
--						 lcu_size, HFI_CODEC_ENCODE_HEVC);
-+		return hfi_buffer_line_enc_vpu33(width, height, iris_vpu_enc_is_ten_bit(inst),
-+						 num_vpp_pipes, lcu_size, HFI_CODEC_ENCODE_HEVC);
- 	}
- 
--	return hfi_buffer_line_enc_vpu33(width, height, 0, num_vpp_pipes,
--					 lcu_size, HFI_CODEC_ENCODE_AVC);
-+	return hfi_buffer_line_enc_vpu33(width, height, iris_vpu_enc_is_ten_bit(inst),
-+					 num_vpp_pipes, lcu_size, HFI_CODEC_ENCODE_AVC);
++	if (!check_format(inst, inst->fmt_src->fmt.pix_mp.pixelformat,
++			  V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)) {
++		struct v4l2_format input = *inst->fmt_src;
++
++		input.fmt.pix_mp.pixelformat = V4L2_PIX_FMT_NV12;
++		input.fmt.pix_mp.width = inst->enc_raw_width;
++		input.fmt.pix_mp.height = inst->enc_raw_height;
++
++		return iris_venc_s_fmt_input(inst, &input);
++	}
++
+ 	return 0;
  }
  
- static inline
-@@ -2051,7 +2056,8 @@ static u32 iris_vpu_enc_scratch1_size(struct iris_inst *inst)
- 	}
+@@ -277,11 +313,26 @@ static int iris_venc_s_fmt_input(struct iris_inst *inst, struct v4l2_format *f)
  
- 	return hfi_buffer_scratch1_enc(frame_width, frame_height, lcu_size,
--				       num_ref, false, num_vpp_pipes, is_h265);
-+				       num_ref, iris_vpu_enc_is_ten_bit(inst), num_vpp_pipes,
-+				       is_h265);
- }
+ 	fmt = inst->fmt_src;
+ 	fmt->type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE;
+-	fmt->fmt.pix_mp.width = ALIGN(f->fmt.pix_mp.width, 128);
+-	fmt->fmt.pix_mp.height = ALIGN(f->fmt.pix_mp.height, 32);
+ 	fmt->fmt.pix_mp.num_planes = 1;
+ 	fmt->fmt.pix_mp.pixelformat = f->fmt.pix_mp.pixelformat;
+-	fmt->fmt.pix_mp.plane_fmt[0].bytesperline = ALIGN(f->fmt.pix_mp.width, 128);
++	switch (f->fmt.pix_mp.pixelformat) {
++	case V4L2_PIX_FMT_P010:
++		fmt->fmt.pix_mp.width = ALIGN(f->fmt.pix_mp.width, 128);
++		fmt->fmt.pix_mp.height = ALIGN(f->fmt.pix_mp.height, 32);
++		fmt->fmt.pix_mp.plane_fmt[0].bytesperline = ALIGN(f->fmt.pix_mp.width * 2, 256);
++		break;
++	case V4L2_PIX_FMT_QC10C:
++		fmt->fmt.pix_mp.width = roundup(f->fmt.pix_mp.width, 192);
++		fmt->fmt.pix_mp.height = ALIGN(f->fmt.pix_mp.height, 16);
++		fmt->fmt.pix_mp.plane_fmt[0].bytesperline =
++			ALIGN(fmt->fmt.pix_mp.width * 4 / 3, 256);
++		break;
++	default:
++		fmt->fmt.pix_mp.width = ALIGN(f->fmt.pix_mp.width, 128);
++		fmt->fmt.pix_mp.height = ALIGN(f->fmt.pix_mp.height, 32);
++		fmt->fmt.pix_mp.plane_fmt[0].bytesperline = ALIGN(f->fmt.pix_mp.width, 128);
++		break;
++	}
+ 	fmt->fmt.pix_mp.plane_fmt[0].sizeimage = iris_get_buffer_size(inst, BUF_INPUT);
  
- static inline u32 ubwc_metadata_plane_stride(u32 width,
-@@ -2135,7 +2141,8 @@ static u32 iris_vpu_enc_scratch2_size(struct iris_inst *inst)
- 	u32 frame_width = iris_vpu_enc_get_bitstream_width(inst);
- 	u32 num_ref = hfi_buffer_get_recon_count(inst);
- 
--	return hfi_buffer_scratch2_enc(frame_width, frame_height, num_ref, false);
-+	return hfi_buffer_scratch2_enc(frame_width, frame_height, num_ref,
-+				       iris_vpu_enc_is_ten_bit(inst));
- }
- 
- static u32 iris_vpu_enc_vpss_size(struct iris_inst *inst)
-@@ -2145,7 +2152,7 @@ static u32 iris_vpu_enc_vpss_size(struct iris_inst *inst)
- 	u32 height = f->fmt.pix_mp.height;
- 	u32 width = f->fmt.pix_mp.width;
- 
--	return hfi_buffer_vpss_enc(width, height, ds_enable, 0, 0);
-+	return hfi_buffer_vpss_enc(width, height, ds_enable, 0, iris_vpu_enc_is_ten_bit(inst));
- }
- 
- static u32 iris_vpu_ar50lt_enc_vpss_size(struct iris_inst *inst)
-@@ -2155,7 +2162,8 @@ static u32 iris_vpu_ar50lt_enc_vpss_size(struct iris_inst *inst)
- 	u32 height = f->fmt.pix_mp.height;
- 	u32 width = f->fmt.pix_mp.width;
- 
--	return hfi_buffer_vpss_enc_ar50lt(width, height, ds_enable, 0, 0);
-+	return hfi_buffer_vpss_enc_ar50lt(width, height, ds_enable, 0,
-+					  iris_vpu_enc_is_ten_bit(inst));
- }
- 
- static inline u32 size_dpb_opb(u32 height, u32 lcu_size)
-@@ -2452,8 +2460,8 @@ static u32 iris_vpu4x_enc_line_size(struct iris_inst *inst)
- 	u32 height = f->fmt.pix_mp.height;
- 	u32 width = f->fmt.pix_mp.width;
- 
--	return hfi_vpu4x_buffer_line_enc(width, height, 0, num_vpp_pipes,
--					 lcu_size, inst->codec);
-+	return hfi_vpu4x_buffer_line_enc(width, height, iris_vpu_enc_is_ten_bit(inst),
-+					 num_vpp_pipes, lcu_size, inst->codec);
- }
- 
- static int output_min_count(struct iris_inst *inst)
+ 	fmt->fmt.pix_mp.colorspace = f->fmt.pix_mp.colorspace;
 
 -- 
 2.47.3
