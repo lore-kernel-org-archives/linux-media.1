@@ -1,55 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.33
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796472608;
-	b=ALm1mnInacwR/Dh1eQM7pyz0RkphwEbXTFekmcXF4oDr0YGZzmwOTI2cXRZZIn/pY5ds
-	 PzgVAmTHIFMyCa+ZInWNEU5Z7z0abz0uuJdt0WgcucdOLzNtuWdKi/y6VCgkIFcKgZfDv
-	 hMnQwa39acyWc1OMzj1f128IOGBj1NF2QDyaamuLjM5Gz4/5qA7Jjru5yYXhlEyMod/DE
-	 j2K/bdnTcrGrargT7zJQybd5C9ceGX4PnmUTUFfXjvikFaU0QSHkiHzOrgMiDV49Wgfk4
-	 Fglu9ub3ofGWylI5m+g/fT7TtFciBEOc0hgX8GWcxhahMC8cKsJ5bACgBFbwmqWrswA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796472608;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Message-Id:References:To:X-Mailer;
-	bh=iCoF6M02GPQJzSAHva1aA0Vxt0I9oIGEKtfmWDfU6Tk=;
-	b=zCS0ilV1I0kXhT0RViACZpDb6rb9J84XPvQzt5vOtv+vZLoTJw3c4eoIcBNMuOIee9W/
-	 s4R+yp2Rf1NwRUkevST5hEiQDowD0Eoo1SnTDTlFxMPmpSKJpbmKgRrfHhEiBU9jaSKUu
-	 kUtTvR6Boa1+HZB7TijuhN2scB16tVnOJmIJ8ckA7Oh36miC4frTHSCiMdXc0Sfs3egbi
-	 680G0RB/P3g8ax6FIOLcL6yOE992nHofw0ygJaJW3fKiQE8VMSOlUdIb7oCZ40hKcVdnn
-	 s0h+16e/EwTNa1AxQ6UozRMSeVWl7UnQCVFcF86rnjo94iHDXBuHaP4fBpqd0TW4fvA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=omlcz1Tp;
-	arc=none smtp.remote-ip=95.215.58.33
-Received: from mta1.migadu.com (out-33.mta1.migadu.com [95.215.58.33])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796473119;
+	b=Uw2EcgztnLw0k3vZsgAWPEyV8xCs0YfXjP+jQUV0t4ZtkUXkjR9FFS7XPMCsJ4fBZdWO
+	 KtxwBTnqXpZjrTd5iskTC75ouwYB7gWqwHC+OVSqHz2MXehkNE5PRZtUIFeF5YQjwyD8N
+	 qnOUMEvgSJQfPNpdwJlkxtuuVBctTdE/No5dH1zzPUjpDS3sFRVKYT+5dh9GuBaRV5LKB
+	 ovZ9+UJXmW6wN34D/VMfA/2pbVElzIjE4fqELi9s6szW/gXw6X1iSynQrvntG5dStPC+0
+	 YJ0IXrFFAh5sQoZZmZDBC/TvJJBdvnX9g56gBebp/+5pg+zEvlJe2pj+KFfIJWg5FTw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796473119;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=p9LH+3W0fXxAN2Y+2b0H6cznb0dMGmYx3yFn/6BhM6U=;
+	b=iA63ZvLi4kVySdMq0jOghvJC++H54Q1JHfKATaC49Y8qy0i/mDheD6N4HrqyCoGgnfYV
+	 cNdxvtrzeXQfQvTBh/oBMrSQ3Qd8udUFqQSdcv1Qky8KYZT3EtUM68Xo6zogXrQ43jS/n
+	 Zza0DIJiHA/D8QOi7NrP8mAAK2Q6arSkBzoxySRAx0EDIsU1IwLccHZgUnKE21lPRZCi6
+	 VWB6yCz0l4FT7U6Vvct/ZQOsO5mFfpHem7O0AXGcZFbeIDI1NHi/Pqobaa+0OissmtI5k
+	 LGddQa3azNll4wSScrb2sz8dyTLnEZWkIhieYfURT82HPfUcOwNc4rG8gUPElQivrow==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O/FsnxKj";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B81C3606A699;
+	Sat,  5 Dec 2026 12:18:39 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/FsnxKj
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796473119;
+	b=Yo0dw9/Q+yN07qICzdcfqk0h72y6h/mYH1gu3k5eGudyW+NpsgrbsK3FOWnTnzmGT00h
+	 A8YXBjCatRa3f3e5xPKri7Zt90lRLBNe4Axrh5BJ6NUSGKUvYLv85e7r+oFDaiJiB/YxG
+	 67AwTHHhyJnlcTqwyIWDiFl8eSlVR4y4zkNUNcnvQZKaK7I7iV2S0hOCLU47xqroMOY/6
+	 Dnkp2fYWFw2BEwlApfB4QGJ5s0ImXBOCPiAKy8DgtcPC7Qjp0+jL2AM1qcP6Fq0rHsrx0
+	 hflyPHKz+0HPyBDtKltt1qqoylv8yI6+GH42tkph0Rvz00oDLSUdQ9EVMl19gmYhiIg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796473119;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=p9LH+3W0fXxAN2Y+2b0H6cznb0dMGmYx3yFn/6BhM6U=;
+	b=UJsGpqwmwTHtkkgjCh9bFLm9JDwtaE3cqKZjU4klhKvbmRuF7xYk6FBRLSvYrUgUV4cf
+	 NKvMF3BwHtEN9sAYEUJJhX0S9sEkVooKYPjTHmw8tTbMqnq4dcWeRpNF2acNVM6VeXhko
+	 By20JGZHFFu68/UmUYygJGC1p9s3z/uW7NfUZ3jZ6Mb8an5s/AQJqWeWK34rnicth8Uhy
+	 2x8c+Jz6CuGtyUchWFka/w2/H/zzbQPBym26w65qpcxaaqEI6/CySLaadmCgWaBYh6g9Q
+	 duoiVtJytFaUh8WRmN3p90kgPM/jGNKlawLzKbQ/S2LrWZh/4j3w+RuXDC+qzPqpCaw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E8E6606A322
-	for <linux-media@vger.kernel.org>; Sat,  5 Dec 2026 12:10:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E8E6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=omlcz1Tp
-X-Envelope-To: linux-media@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=aZYpaGfwr4jBFRbyoiQFeYid3FUiLdv5jOPvOri0fXA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796472604; v=1; x=1797077404;
- b=omlcz1Tp+/SqgwukUIohu9PMPbBYKoDGSFLHztBVs6knM37Q9/bulKLkn0c58a6RkYP1ySbU
- U07wCvCEQ+ZJM8YP0U9G8wkqE3aUVveZtW4ksdgBnqppBfcrdkekT1QMXk6yq8AA43zUaxPIAM7
- UciV2p8xOkqD2hWpTqoMR/Hw=
-X-Envelope-To: linux-media@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 05dfa2127caee6a9;
-	Sat, 05 Dec 2026 12:10:03 +0000
-X-Mizu-Trace-ID: 05dfa2127caee6a9
-X-Migadu-Flow: FLOW_OUT
-Content-Type: multipart/signed;
-	boundary="Apple-Mail=_63EF7D8D-FEE8-44DA-9FCA-AEDDE326B285";
-	protocol="application/pgp-signature";
-	micalg=pgp-sha512
+	by smtp.kernel.org (Postfix) with ESMTPS id A2DBF1F00A15;
+	Sat,  5 Dec 2026 12:18:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796473119;
+	bh=p9LH+3W0fXxAN2Y+2b0H6cznb0dMGmYx3yFn/6BhM6U=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=O/FsnxKjO30lf9xkZ9DGgmmFQHT5Zf50Rl2IwswdiTALdvNrMzb7FvixQMbCc0TRN
+	 zIuxJkkY2xkxfcwneJNa3aFiE4QDZ6ySxfsNsDcT2nL6RD8P+03vNbhTEk+edR+6gY
+	 /CNcrbDHJNHF8z7Bh76qzFdyK3eDVTzYsSO7NPSwRuopn38eAJGfH2TTlmeRyNW7Ry
+	 dDPyxobj8kunsWP9eiBQpHXGtSJLeWm/sRgYSpGhUjsInQ9veqt+WTzcED8LgvvHty
+	 Hvd+GUCGitK60B12RKbwA6LyYb/BjFRhBJ12K3xaBHHUcS526iB8w2X+5WzHv0oAKC
+	 zr6JJAYsCdJ3w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 06F3550304;
+	Sat,  5 Dec 2026 12:18:38 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Sat, 05 Dec 2026 12:18:38 +0000
+Subject: [PATCH] media: verisilicon: av1: Set the monochrome flag
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,82 +81,75 @@ List-Subscribe: <mailto:linux-media+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 0/2] media: solo6x10: Fix encoder and MMIO error cleanup
-From: Ben Collins <ben.collins@linux.dev>
-In-Reply-To: <20261205082057.3036190-1-202300460064@mail.sdu.edu.cn>
-Date: Sat, 5 Dec 2026 07:09:46 -0500
-Cc: maintainers@bluecherrydvr.com,
- ismael@iodev.co.uk,
- mchehab@kernel.org,
- gregkh@suse.de,
- linux-media@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- phasta@kernel.org,
- hverkuil@kernel.org
-Message-Id: <333429A8-4A83-4B5D-A6D6-BC652824A202@linux.dev>
-References: <20261205082057.3036190-1-202300460064@mail.sdu.edu.cn>
-To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-
-
---Apple-Mail=_63EF7D8D-FEE8-44DA-9FCA-AEDDE326B285
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;
-	charset=utf-8
-
-
-> On Dec 5, 2026, at 3:20=E2=80=AFAM, Tian Xuechen =
-<202300460064@mail.sdu.edu.cn> wrote:
->=20
-> Fix two error unwinds in solo6x10. Clear the encoder slots during
-> initialization rollback and clear the MMIO pointer if mapping fails.
->=20
-> Built solo6x10-v4l2-enc.o and solo6x10-core.o with x86_64 =
-allmodconfig,
-> GCC 11.4.0 and W=3D1. No runtime tests were performed.
->=20
->=20
-> Tian Xuechen (2):
->  media: solo6x10: Fix potential double free on encoder init failure
->  media: solo6x10: Fix potential invalid access after mapping failure
->=20
-> drivers/media/pci/solo6x10/solo6x10-core.c     | 4 +++-
-> drivers/media/pci/solo6x10/solo6x10-v4l2-enc.c | 5 ++++-
-> 2 files changed, 7 insertions(+), 2 deletions(-)
->=20
->=20
-> base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
->=20
-
-For both:
-
-Signed-off-by: Ben Collins <bcollins@kernel.org>=
-
---Apple-Mail=_63EF7D8D-FEE8-44DA-9FCA-AEDDE326B285
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-av1-mono-flag-v1-1-ed0773444996@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrB1wUhHqVYqLiU50ik1KoiKId
+ 2+qy7f4/4AkUSVBWxwQZdOkwWdQWUA/sR8FdcgGU5mG6FEhb4Sf4AO6mUccGlez4achK5CbbxS
+ n+/V7dbfTat/SL/8JnOcPIrsDJnEAAAA=
+X-Change-ID: 20261130-av1-mono-flag-d6f4a2a921be
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796473117; l=1823;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=wj/7MSvRbzYkJrdWXXBqtN55zELqMyGMhpXbxaybvD0=;
+ b=L5pZRfq7gjkPdTr1vTwF/N2jIlTTzQQh/DOEDgh6goxEMFQhVavnOK5UNdEtO2oF/Q1/5wyDZ
+ gbYNVOY3fE+AmE3OTBn0e/Cr4pKgFCB5berRb/cffAQ3NwebuRVCRm0
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
-	filename=signature.asc
-Content-Type: application/pgp-signature;
-	name=signature.asc
-Content-Description: Message signed with OpenPGP
 
------BEGIN PGP SIGNATURE-----
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-iQJPBAEBCgA5FiEEPsl1mBZylhoRORc6XVpXxyQrIs8FAmsT/wobFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMCwzAAoJEF1aV8ckKyLPocUP/2YqzvgEoWGR3ocPJu5j
-x+1XdrXwtDpxNvETBZejKSNYieCrUXX45MQHcwIZYavG0jJkp2UuBEWu/osGzD4m
-vshh+N3Egn55jCRhE3L3rNbH24YC1mRHHTWluhHLsGRZuPjkIK48JOrNhSwYvxZC
-uSP86esQCy5xQRqt3GKP9Lp7jRh8ioiPIylRqbavHA3d9zrum9UgYRh+zhgOUsMY
-hPU+XXiR7uXvVs/nfDu6NK0/5EcUfmmkoQkoWFFlspMjYA7z0af9BoDS94BtGMZw
-x9EYS98FofMS1/N/Fb3Or7KLYDiwcp77iPMk2tCcRF9w0uvco8wuCEecN/V2fmG4
-hgc8xNcByv/GSHYhLhy9wnWISKZcMYyq14oX62M71uS3412yNFaJwl/hY8OqNK3+
-/KWFii06Nqw72HJai6fEI7GVemL+zngG+gTWZ0Zf14n87/T7A2MERwcd8oU8dt/0
-VjDI6wDeoPGGElNFe9ezHZGh4d3QSwZqvdR/y6kLDX0XZkzwi6QE5b2OPGfU2BR3
-U+OkrOMSVhXQPOrULY72DnBqHt1mi4+W2NjPnQGCVKhZ6RS1KN5WZnicGvHBNfHD
-GTKypXWQhapTnFbmqMp36FW8Sc78Ffq7CY+gVNlOkQ7T8mp1UyOQmJyPL11k/t1H
-0HzTiSQgAxibGnPzColVpce2
-=NnO3
------END PGP SIGNATURE-----
+The decoder's monochrome flag is always cleared, so a 4:0:0 stream is
+parsed as 4:2:0 and decodes to garbage. Set it from the sequence header.
 
---Apple-Mail=_63EF7D8D-FEE8-44DA-9FCA-AEDDE326B285--
+Fixes: 727a400686a2 ("media: verisilicon: Add Rockchip AV1 decoder")
+Cc: stable@vger.kernel.org
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+Tested on an Orange Pi 5 (RK3588S) with fluster av1-1-b8-24-monochrome
+and av1-1-b10-24-monochrome: luma is bit-exact (was wrong). The chroma
+planes of NV12/P010 are not written; a GREY format follows separately.
+
+Developed with Claude (Anthropic), which wrote the code and the commit
+messages. I reviewed every change.
+---
+ drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+index f143df99cdb5..6c8c3f7de2dc 100644
+--- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
++++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+@@ -1259,7 +1259,8 @@ static void rockchip_vpu981_av1_dec_set_parameters(struct hantro_ctx *ctx)
+ 		hantro_reg_write(vpu, &av1_force_interger_mv,
+ 				 !!(ctrls->frame->flags & V4L2_AV1_FRAME_FLAG_FORCE_INTEGER_MV));
+ 
+-	hantro_reg_write(vpu, &av1_blackwhite_e, 0);
++	hantro_reg_write(vpu, &av1_blackwhite_e,
++			 !!(ctrls->sequence->flags & V4L2_AV1_SEQUENCE_FLAG_MONO_CHROME));
+ 	hantro_reg_write(vpu, &av1_delta_q_res_log, ctrls->frame->quantization.delta_q_res);
+ 	hantro_reg_write(vpu, &av1_delta_q_present,
+ 			 !!(ctrls->frame->quantization.flags
+
+---
+base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
+change-id: 20261130-av1-mono-flag-d6f4a2a921be
+
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
+
+
