@@ -1,95 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.11.75.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796469751;
-	b=Z5gLwZbxbg8EcDzQjfpI8IRfrlCv5VbfsT6r/MH6NZiyIRFqjO5nhd8w4sY+u/Q/Wi6p
-	 iS1OPgDekECd5FPiNcei3X5v3YjQCX63Vt/99RH7NsHo6LZsiV78jPMX7WecBi0Vk3Y/q
-	 0MQwP7PTAH/8pMct/+5Kcw/nbP+WPCmvLLAzz0ZUIXTTik3AjDG1EynMDgGezVZHvGAkE
-	 s9e+FoFNt55lTvTUUaZALUvggVOliNR625CwbHqBCuds1QPJ0z0O8cUIPwwAKnWNIHqP6
-	 ew0FpBng+o68zDancYfoVRNkhajHpYX5GPlojDB9bYfTSEeEwge/8qGX5KC8uHQNTGg==
+	t=1796471389;
+	b=TyElyRRWwAinkVApA5t/2mWzBUl+Sol+Ij+jmkuIWugAP4ixdeAdDS1O3hJi1CkZb0cH
+	 UBhHFBw6y6+sGutIl6S0L/XFWYADUvvq7tsE5PvpEl2qP3dpYpa5YvnKf4HljSrUcs6xY
+	 10DackBQPyYa4Rvwlb8i63xeGiA37JZRwRYS4FftkXtVXKRm/NS1N6zAVD08T6/GZnJb6
+	 lP2HvILt43J1W1ON77i1bTpMczWlk1WVHSLB8/Z2tEMJKMDy9DY47Kx74ruHL81upkFUu
+	 5YXWlBDQF/Oq/XElnyL6Cz/kCYb1H6kMC/TpUL2ZPvZBo1SGLyRL0xBJC3AvdxiGNLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796469751;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=0P/1/n10kEkqiBR6G4j+siwJf27yu2tG3UqAjSp8rF8=;
-	b=iPDwVj7EiVjZB88URQTcrZaCHlpqE5PeNRHYf+jJHnGzVpn6664eHBZXfRUfSTjYNgAD
-	 Htf7Y5P3Q9x77ulaAi3d55JJe8oOI5RqWlca3Yx3e9S6DjwLREnM3PlrZjiaQoF7gIJxB
-	 5YNaI2yts+PV9zOkbrnmWbnYPx8RPdEGjyUDqRt6O7BbGJB5fSPPq3qw/1fAH3SoNauiS
-	 1b1pWGTrPXIFyffGExS3G+MP4AZ4AyuRnuhDS2lp5myk1aBwgqVFwLCHlYx42AxWS3kqH
-	 VNfE2EzATFAWF7Sizul5qJ6pUVpwDHTa9thRV/2mQrpcHgrXkoyplsD2WKzIGjANUUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796471389;
+	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Received:From:To:
+	 Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:In-Reply-To:References:X-Originating-IP:
+	 X-SpamExperts-Domain:X-SpamExperts-Username:
+	 X-SpamExperts-Outgoing-Class:X-SpamExperts-Outgoing-Evidence:
+	 X-Recommended-Action:X-Filter-ID:X-Report-Abuse-To:X-Complaints-To;
+	bh=P1ZBWjYjT2t3G8daBOa79SjxaGb/8PqTpXCXjApFl9s=;
+	b=vIf6sdskaH189p+IyEyHVo6+K7tMEUoq5xe2JYW5ncauZPqSf3tM3zlkFqMfoI/fAFLB
+	 8dixtoJF0E7Y5w5BINyg9u352aetOiKHKO43vFRYswBUCQ1tSeYNvETVKT+Cg5UdFQxrc
+	 X0AVNwQSE4gZJGj7L2tYDjGMVIjfVZiD0PPKTxxXj/Tu+1eBY4803U9J77Eg93ZYRMBAI
+	 eyAdRQhoeVleVTZYKm7329LR094yeZg5nQUeXycOn41a4src6BhiEnrrLItYK+vHP3khS
+	 McyEnvaDURfjZSZrHH7fJAv8iWyK14QfCTHyaXbnRCEo7nWlq88GRWL6o2qgsh+JTSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jxkbnxjb;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=yudikurniawan.com;
+	spf=pass smtp.mailfrom=yudikurniawan.com;
+	dkim=pass header.d=spamexpertfilter.idcloudhosting.com header.i=@spamexpertfilter.idcloudhosting.com header.a=rsa-sha256 header.s=selector1 header.b=o9Lg9YyI;
+	dkim=pass header.d=yudikurniawan.com header.i=@yudikurniawan.com header.a=rsa-sha256 header.s=default header.b=YG97o9h+;
+	arc=none smtp.remote-ip=103.11.75.22
+Received: from spfilter-3.idcloudhosting.com (spfilter-3.idcloudhosting.com [103.11.75.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AF2A606A33E
-	for <linux-media@vger.kernel.org>; Sat,  5 Dec 2026 11:22:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AF2A606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7482D606A322;
+	Sat,  5 Dec 2026 11:49:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7482D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=yudikurniawan.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yudikurniawan.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jxkbnxjb
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso1064166a91.2
-        for <linux-media@vger.kernel.org>; Sat, 05 Dec 2026 03:22:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796469750; x=1797074550; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0P/1/n10kEkqiBR6G4j+siwJf27yu2tG3UqAjSp8rF8=;
-        b=Jxkbnxjb/Nk/8VnuLnKJdrZY0BCRW2XAn23mhzCp5wQxSxK7n7sgE0vQeF2lWb+IU4
-         GSWb8vJk5miau3vaIpTg+fpmOVvTCheGUsalvEWTBWDyflo9brZp7ms2yjmEn+pxjk3e
-         bhnjmd3Xz2T1GBdx7S5CNMQEojmDfEWT39faq3/xjZf5PJMJpK8pXRt3rUjBB5ur/09Q
-         Wh3ZvuDIbYZFKlwo0LkHiI95AOxAwM/aoYcWHHE8B4/LrqXFRoyvBUMwxABDA8rYONyr
-         LOGiVaqVHyHEfKkctw1TSBSmSZ7OPfwzRU7ygD5tTA2/jKGpVXxHaT6K63CtmVEAjuoN
-         6i3A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796469750; x=1797074550;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0P/1/n10kEkqiBR6G4j+siwJf27yu2tG3UqAjSp8rF8=;
-        b=Lj/+L71W5Kn6RETc6rntqsqNOIi5SiTZ9HNWC7MFiQHfqrAQ5cvO84ATx0AIUD/pK3
-         LYQYhUgJu0TqTJrNVJ+jiuPCN1YgRFShpfshBqXrKAxtdrc1h69kdv/66BMXz7xqEDDU
-         lsSPqBaZbTkR7jTD/uW2/FAmfTWWzcG4p93mc3tVuE9jTE6iQbn5td9Yjee99clNRL4T
-         iTfn7tKo70O3ZOwG1M8MRcOlvBbpetMBtDVwADtCceNBandQEKAKcsMpKXUTer+jhH3a
-         8BKMu5zIp3U6zGfq/WgUXQoA6D7ZkbsUiFfqKkJzB3Gt1HIzDXDrxD0yt5mOO1CS0wvR
-         veFA==
-X-Forwarded-Encrypted: i=1; AL+hErGFMylER1cFGQ+ntSTLPnJP+Z8Br8r4Opt0UOHo48snKpbOjm1nhBfmQKchjBfI92FWem3C6GFQ9pxAXQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFECXGMhSE+DZWkXs2xXJXnp1AaDeWkh9yHrH4wCjxzMPRNUTV1
-	q4Uawsi+fN5SXKrku+Jz1Mc9VUbw9zB8jcWLSkauw+zyCTTPyxdZREWM
-X-Gm-Gg: AZFdTZetlsNWKSO+iT2qXgZzvVMGRAnFUHI/C9S4zFssWPtO9q/aOnoHFGK29yyFu6f
-	yV17xGmvJ9a1WK1GSzfdRYfXZCXFXtrwsUand2NHhUNc5m3BkkO7hgGrzpsSa9Ua52WNLTNfoRV
-	newYaXeqAQz+c8tWf2NS/WzBgsBgMc5oXQNPCbPXTiLnqT9vxExBMGojKulcVeBtii7IPxSNM19
-	SnWb7kr8bXiwHPVQ9mZNbR+uvNNyoIuaRDmelWd2TkIRRLYn5UgVkUqqw7nrimR4z0K31RqzHfs
-	oXeKzHb2j13PcbMgJKydKJMhOXAVMuFlqxVB2hNtOBHURm0yV/8T6SXjVV9h8cQxRXVPjxE3m0t
-	3Ffa4HFAYqq1hddaHCXptXGPkwBmUz1R5mr62RqHjywGJxbURmWsnph9fKEMuwj//Zbq+ZMxa86
-	kxi/ikrv4QoNMQ7ugFXqEnt8mr/mYdXMUX20GCUDUaYAJnqWKEYCaGW7becY86tr7eO0SgKJTHO
-	cj1sVrqwRoxGKMxzvZDo9jkliKAEver3xhh1rveLp/lHolSzsOyDNougwrnvXFR+J8WDdSU3tWf
-	lBGEQxGKGQDATsQD8CLcqzuS5EAa97EShKseR/cbhQN8AI5jYF5ITDrPIiRJs6e3242vgopE+GY
-	QyUxpUJKHuhN4419lrtOEB6CDNJs8RmRm9Os/Bw==
-X-Received: by 2002:a17:90b:2682:b0:3a4:b0f3:6597 with SMTP id 98e67ed59e1d1-3b5e047a456mr4560489a91.0.1796469750538;
-        Sat, 05 Dec 2026 03:22:30 -0800 (PST)
-Received: from [127.0.0.1] ([140.232.64.5])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6168ca65bsm2052223a91.4.2026.12.05.03.22.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 03:22:30 -0800 (PST)
-From: yusuhao <ryusoohow@gmail.com>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: Bingbu Cao <bingbu.cao@amd.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Tomasz Figa <tfiga@chromium.org>,
- Qingwu Zhang <qingwu.zhang@intel.com>, linux-media@vger.kernel.org,
- stable@vger.kernel.org, yusuhao <2025461029@korea.edu>
-Subject: [PATCH] media: ov2740: release OTP buffer after NVMEM removal
-Date: Sat, 05 Dec 2026 11:22:29 +0000
-Message-ID: <179646974929.118577.2587417512317364517@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=spamexpertfilter.idcloudhosting.com header.i=@spamexpertfilter.idcloudhosting.com header.a=rsa-sha256 header.s=selector1 header.b=o9Lg9YyI;
+	dkim=pass (2048-bit key, unprotected) header.d=yudikurniawan.com header.i=@yudikurniawan.com header.a=rsa-sha256 header.s=default header.b=YG97o9h+
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=spamexpertfilter.idcloudhosting.com; s=selector1; h=References:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:Subject:
+	Cc:To:From:reply-to:sender:bcc;
+	bh=P1ZBWjYjT2t3G8daBOa79SjxaGb/8PqTpXCXjApFl9s=; b=o9Lg9YyIn0KHdSGUePzWFBsjRm
+	2fDl3Z6qrt2gYFBckIdTabzs+FZjhkqSGfGwdGJj2qSkYw4rT1ywfNWbu/iyzshR788vgjGrn/DmX
+	xiLx8OUBqr9a0JgX5V+rP1phzo5g87IsKtlAyz40+5cj7Xnr/WEC7ReXPFpwQrZ1OQlWO0x/H72+/
+	5+WEahoZvpfrLre1tNGU8+g75WZjn4yOr7+b8SdPMQzdJPtVCq2/rDhR45Lzb7uBpgWQvFEtVWbUT
+	yQiMe7LJlFVdNe+YsBE3q4iZyXcvQkkhJozfS4eSf/5fjzLriQUIbOc0bh/7Fgn8A24GPmygAcONC
+	/L9qgvuQ==;
+Received: from sc135.idcloudhosting.cloud ([103.229.73.15])
+	by spfilter-3.idcloudhosting.com with esmtps  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.94.2)
+	(envelope-from <kpatch@yudikurniawan.com>)
+	id 1xZoGb-009JwO-4z; Sat, 05 Dec 2026 18:49:38 +0700
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=yudikurniawan.com; s=default; h=References:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:Subject:
+	Cc:To:From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
+	List-Help:List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:
+	List-Owner:List-Archive; bh=P1ZBWjYjT2t3G8daBOa79SjxaGb/8PqTpXCXjApFl9s=; b=Y
+	G97o9h+Fg+byKZIWvkhIhr2DVwT1jxyYt30+ToTC8COP3OVo5WT4DbD9MR0/wa8CbBnyJwA4rDL1X
+	Zb+R9o8efIMkrOdAWoxwWmCnvZdScs3kchs0HzOw718XRoFEsRT6VI2y9oH0JO4dVWWVIRi5Nnndt
+	uAtdQP2VgE54rA1CVOxxG/kmTErWdnfca0EncxidhaVnI+zwNYHIW9XivDghry9ivnUn6icCJSQMn
+	CytEJuDPzKi/cJPyiiF5/ff+pcTluilaRKfAQpghxPLSK68BrtiBnanzQJoyCwmPHbEKOUo4TJPPr
+	uLbCTb+eJ+3q6hebi1wkAzmqB7C3ye6LA==;
+Received: from [112.215.238.61] (port=55693 helo=yudi.yudikurniawan)
+	by sc135.idcloudhosting.cloud with esmtpa (Exim 4.100.3)
+	(envelope-from <kpatch@yudikurniawan.com>)
+	id 1xZoGa-00000001y0w-1JQq;
+	Sat, 05 Dec 2026 18:49:24 +0700
+From: Yudi Kurniawan <kpatch@yudikurniawan.com>
+To: linux-media@vger.kernel.org
+Cc: mchehab@kernel.org, dwlsalmeida@gmail.com, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] media: dvb-core: stop the feeds that did start when a PES filter fails to start
+Date: Sat, 05 Dec 2026 18:49:18 +0700
+Message-ID: <179647135846.539241.8369050834268106639@yudikurniawan.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -99,61 +85,167 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CABWqakMcXs1d8DQZ_Tascptkkjg2bP7te9zKObEFF=U5pOAjrA@mail.gmail.com>
+References: <CABWqakMcXs1d8DQZ_Tascptkkjg2bP7te9zKObEFF=U5pOAjrA@mail.gmail.com>
+X-SpamExperts-Domain: spamexpertfilter.idcloudhosting.com
+X-SpamExperts-Username: 103.229.73.15
+Authentication-Results: idcloudhosting.com; auth=pass smtp.auth=103.229.73.15@spamexpertfilter.idcloudhosting.com
+X-SpamExperts-Outgoing-Class: ham
+X-SpamExperts-Outgoing-Evidence: SB/global_tokens (0.000963351513074)
+X-Recommended-Action: accept
+X-Filter-ID: 9kzQTOBWQUFZTohSKvQbgI7ZDo5ubYELi59AwcWUnuX5CL/9ZmazEr5AYAv0KRUZiZD9cvT81eE3
+ x35OiC5wQSu2SmbhJN1U9FKs8X3+Nt1z7LVKQCxwORkkbTOi8Bw83utpb4wg63MXbEYvhdb/pllv
+ AqzwkCViFZF9kFJCk5ToJI9x5PQ7cU2ndxUXEY3wm4o6+OOHG41bxJ7WNm9w/bHsMNslPCFjpAg9
+ IRecn+1GBJ86iz33Qh+Mzy03o7No0Xj39ASuwxxd7FEvBhrnQ5RFP/zBMy6U6Mpk6L1ZEn7iTXmZ
+ 0ZbI/gvEnKwY9iEpO3vuw22hdG9yOaJgC54EVD4DAxeL45KpBW8l4C1B5P0rECC8v20lJaEhz/Fd
+ orgVi9XquvzecAQjkxNWwaZ9bF9IlKha13El6tTzAeqsLP6WCIh6nwoBuMKwN8OP5EE2i34V2jII
+ g9I97+iHvV/MsmKS3Ym4wNbqAEpVFRD6REjuxK+BUkpJJGBZH9gqPGZ713noV5pohft3vasmyvsx
+ pN5+hsWeNghYgQ15SjzgXBKoApRBtvfPCJgYxTFuOJRVl1fDYm7l2/n0q0wae9zborfAvZjgXTjX
+ Z7MYLJNQ9qeA+w4aAeY2USOPs/mgk93ryPoL1+OqYW+IZVLENJ4XDNezYqxGMqsKjARq8PBC4qhC
+ WO9lEQOyvV+oIXYzNcsJPfkoNwCkLnHQSkAxnXHZXavgqDGc3D5JHfbV9YOuakrUjRRIgP8LddcQ
+ 1Z/2O3bL1vwcNaiBw6PU3LJLDmvfZFTGkXx1W/AJdj/iYTWr9z+uah3AltqSqBA5fxRiZVe5SLQL
+ Vox8zBj36/1/83n+bnbRcrEIrvrHuqwlLVXxjVkEqaDKT3s9m5iAr+zr0icGNDLrHmC03CipHJwz
+ b53i3EXKFImW/qBqTMlT5GDzfurN+1T9jpGDp8fcTLIBziSfiwQzKw+6v3CaIMG6s7LqJM/kCFz3
+ BDUu1E+DT1QHuOgRjNzTvJIeVWnZcMlgunYp36IiQ91VNfCXxU6dBKw7Mnr7YZ0UGb6qWkMGkBkG
+ 9hQ8CVsONrMJuGzuoGnKTKcyhP8KbDHOGKXCw8V0d0hoLi3hPdzBYOa+6Cnapgf2svXtmVFNyyDt
+ Ou2a7pNEI0y/CdMgmI/bo9IQ38tRXl1DGr0BFnIP76Aotz19u0T6aitkAjuEroQCLhp3mjoUmYEq
+ wDw/fxPvMjP1pVxx6dwmfNcTYtz+yzDL1kjv5BIe0FiDNaxchRYJJUhNvac6liHfI5Bo2U/QCL/Y
+ rWtGsBkrOLBmLvDIDQyfcKWyfEhcJ7b2OKHH5lr9xXvSM4nM3avg
+X-Report-Abuse-To: spam@se01-panel.idcloudhosting.com
+X-Complaints-To: abuse@se01-panel.idcloudhosting.com
 
-From: yusuhao <2025461029@korea.edu>
+dvb_dmxdev_filter_start() starts the feeds of a PES filter one by one.  A
+filter can own several feeds: the one created for the filter PID plus any
+feed added with DMX_ADD_PID.
 
-The OTP buffer is allocated on the first NVMEM read and retained as a
-cache.  It is allocated with kzalloc(), while the containing nvm_data
-structure is managed by devres, so the buffer is not released when the
-sensor is removed.
+If one of them fails to start, the error path calls
+dvb_dmxdev_filter_stop() to undo what was already done.  That does not
+work.  The function returns right away for any state below
+DMXDEV_STATE_GO, and the state is below it at that point: either
+dvb_dmxdev_feed_stop() already lowered it to DMXDEV_STATE_SET earlier in
+the same dvb_dmxdev_filter_start() invocation, or the filter was never
+running and the loop runs at DMXDEV_STATE_SET from the start.  The feeds
+that did start are left running and the driver is never asked to stop
+them.
 
-Register a devres action before registering the NVMEM device.  Devres
-releases actions in reverse order, so the NVMEM device is unregistered
-before the cached buffer is freed.
+The failing start is easy to reach.  dvb_demux allows a single decoder
+feed per DMX_PES_* type, so a filter with a pes_type below DMX_PES_OTHER
+and more than one PID fails on the second feed in dmx_ts_feed_set():
 
-An AI assistant found this leak and drafted the fix.
+  fd = open("/dev/dvb/adapter0/demux0", O_RDWR);
+  ioctl(fd, DMX_SET_PES_FILTER, {pid 0xfff, output DMX_OUT_TSDEMUX_TAP,
+                                 pes_type DMX_PES_AUDIO2, flags 0});
+  ioctl(fd, DMX_ADD_PID, {0x100});
+  ioctl(fd, DMX_ADD_PID, {0x200});
+  ioctl(fd, DMX_START);     /* returns -EINVAL, first feed keeps running */
+  close(fd);
 
-Fixes: 798f1a6b0efc ("media: ov2740: only do OTP data read on demand from user")
-Cc: stable@vger.kernel.org
-Signed-off-by: yusuhao <2025461029@korea.edu>
+With vidtv the mux allocated by vidtv_start_feed() then leaks:
+
+  BUG: memory leak
+  unreferenced object 0xffff88800fba2c30 (size 16):
+    backtrace:
+      vidtv_psi_service_list_desc_init
+      vidtv_nit_table_init
+      vidtv_channel_si_init
+      vidtv_mux_init
+      vidtv_start_feed
+      dmx_ts_feed_start_filtering
+      dvb_dmxdev_start_feed
+      dvb_dmxdev_filter_start
+
+commit 9fa26c971ca3 ("media: dvb-core: fix feed leak on failed
+DMX_ADD_PID") closed the case where the start fails inside
+dvb_dmxdev_add_pid().  The start loop in dvb_dmxdev_filter_start() still
+leaves the same kind of leak behind, so unwind it there.
+
+Stop and release the feeds that did start in the error path itself, and
+clear feed->ts whenever dvb_dmxdev_start_feed() releases a feed it failed
+to set up, so that a later stop or release does not follow a dangling
+pointer.  Skip feeds without a ts_feed in the stop and release loops for
+the same reason.
+
+Tested on 7.4-rc5 in QEMU, 2 vCPU, kmemleak enabled: before the patch the
+sequence above makes DMX_START return -EINVAL and kmemleak reports the
+leaked mux; with the patch applied the same sequence is clean and the
+syzbot reproducer for the DMX_ADD_PID variant stays clean too.
+
+The problem was located and the patch drafted with the help of an AI
+coding assistant (Hermes, deepseek-v4-flash). The reproducer, the kernel
+builds and every test run reported above were executed and checked by
+hand. I could not identify the commit that introduced the error path, so
+there is no Fixes tag.
+
+Signed-off-by: Yudi Kurniawan <yudikur245@gmail.com>
+
 ---
- drivers/media/i2c/ov2740.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+v2: resend. The first submission arrived with the diff damaged by the mail
+    client's whitespace handling, so it could not be applied.
 
-diff --git a/drivers/media/i2c/ov2740.c b/drivers/media/i2c/ov2740.c
-index 31513d1524a3..f0e984cfd68a 100644
---- a/drivers/media/i2c/ov2740.c
-+++ b/drivers/media/i2c/ov2740.c
-@@ -936,6 +936,13 @@ static int ov2740_load_otp_data(struct nvm_data *nvm)
- 	return ret;
- }
+ drivers/media/dvb-core/dmxdev.c | 34 +++++++++++++++++++++++++++-------
+ 1 file changed, 27 insertions(+), 7 deletions(-)
+
+--- a/drivers/media/dvb-core/dmxdev.c
++++ b/drivers/media/dvb-core/dmxdev.c
+@@ -490,8 +490,11 @@ static int dvb_dmxdev_feed_stop(struct dmxdev_filter *dmxdevfilter)
+ 		dmxdevfilter->feed.sec->stop_filtering(dmxdevfilter->feed.sec);
+ 		break;
+ 	case DMXDEV_TYPE_PES:
+-		list_for_each_entry(feed, &dmxdevfilter->feed.ts, next)
++		list_for_each_entry(feed, &dmxdevfilter->feed.ts, next) {
++			if (!feed->ts)
++				continue;
+ 			feed->ts->stop_filtering(feed->ts);
++		}
+ 		break;
+ 	default:
+ 		return -EINVAL;
+@@ -575,6 +578,8 @@ static int dvb_dmxdev_filter_stop(struct dmxdev_filter *dmxdevfilter)
+ 		dvb_dmxdev_feed_stop(dmxdevfilter);
+ 		demux = dmxdevfilter->dev->demux;
+ 		list_for_each_entry(feed, &dmxdevfilter->feed.ts, next) {
++			if (!feed->ts)
++				continue;
+ 			demux->release_ts_feed(demux, feed->ts);
+ 			feed->ts = NULL;
+ 		}
+@@ -652,12 +657,14 @@ static int dvb_dmxdev_start_feed(struct dmxdev *dmxdev,
+ 	ret = tsfeed->set(tsfeed, feed->pid, ts_type, ts_pes, timeout);
+ 	if (ret < 0) {
+ 		dmxdev->demux->release_ts_feed(dmxdev->demux, tsfeed);
++		feed->ts = NULL;
+ 		return ret;
+ 	}
  
-+static void ov2740_free_otp_buffer(void *data)
-+{
-+	struct nvm_data *nvm = data;
-+
-+	kfree(nvm->nvm_buffer);
-+}
-+
- static int ov2740_start_streaming(struct ov2740 *ov2740)
- {
- 	const struct ov2740_reg_list *reg_list;
-@@ -1254,6 +1261,7 @@ static int ov2740_register_nvmem(struct i2c_client *client,
- 	struct nvm_data *nvm;
- 	struct regmap *regmap;
- 	struct device *dev = ov2740->dev;
-+	int ret;
- 	struct nvmem_config nvmem_config = {
- 		.name = dev_name(dev),
- 		.dev = dev,
-@@ -1279,6 +1287,10 @@ static int ov2740_register_nvmem(struct i2c_client *client,
- 	nvm->regmap = regmap;
- 	nvmem_config.priv = nvm;
+ 	ret = tsfeed->start_filtering(tsfeed);
+ 	if (ret < 0) {
+ 		dmxdev->demux->release_ts_feed(dmxdev->demux, tsfeed);
++		feed->ts = NULL;
+ 		return ret;
+ 	}
  
-+	ret = devm_add_action_or_reset(dev, ov2740_free_otp_buffer, nvm);
-+	if (ret)
-+		return ret;
-+
- 	nvm->nvmem = devm_nvmem_register(dev, &nvmem_config);
- 	if (IS_ERR(nvm->nvmem))
- 		return PTR_ERR(nvm->nvmem);
+@@ -775,7 +782,20 @@ static int dvb_dmxdev_filter_start(struct dmxdev_filter *filter)
+ 		list_for_each_entry(feed, &filter->feed.ts, next) {
+ 			ret = dvb_dmxdev_start_feed(dmxdev, filter, feed);
+ 			if (ret < 0) {
+-				dvb_dmxdev_filter_stop(filter);
++				/*
++				 * The filter state is still DMXDEV_STATE_SET
++				 * here: dvb_dmxdev_filter_stop() would bail
++				 * out and leave the feeds that did start
++				 * running, so stop and release them here.
++				 */
++				dvb_dmxdev_feed_stop(filter);
++				list_for_each_entry(feed, &filter->feed.ts, next) {
++					if (!feed->ts)
++						continue;
++					dmxdev->demux->release_ts_feed(dmxdev->demux,
++								       feed->ts);
++					feed->ts = NULL;
++				}
+ 				return ret;
+ 			}
+ 		}
+
