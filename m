@@ -1,98 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796464507;
-	b=MKpD1pAJ4qiqkuOITdxPOgnGkHhCXUQtB8tC7aVPDcbd+QWkCOxf87MEo/+wBfMK+mAY
-	 A0FG71efBbf73kVeMM6GI/4h4T7SS8ibyID/fiv4HS8nxCFpQjua93GjgQKfVS9lSbx9k
-	 eQ3tWuZwcgD8CIc5PHIUi5pRrrNlS2laf3/jHJECz3R2wvv8Ui7AoYuwdloHhxV27Pa68
-	 cXUiF6Vl792LVIr3GotSNscml6+eCS9lSkdXnxUu7UwStzgxt/o/edFh1qy425TAg0SGx
-	 TV9dmfks9erkXNgpzfc/b/My2OBWZz7H0WuYZyvnw3+EJpsCLnrp8qpv45EcXvZlMyw==
+	t=1796466517;
+	b=LYHTcnJ0D/FoNfN31c4IqqF+QdxW+aXTu2f0nnTdCB+Om/vegDr+GJZVlp2SyMVluhGR
+	 9LGKvWb6H1XXZSe9pi9U13YRswgdi5F+b4rbFxuyGP9JsEmUsEh3fEyoYymk7vMEgTRfK
+	 OfWurWGamY2PNuL/Yrl2c54OX6emZV1Er3wCkAllBTyclvHedhwxQrCSb/M9Dkd2eAPWk
+	 MS/8jpGAnqfVcNxELn/qOvcJverx2lX6sjWLD+M4nnVjgGElm8ClYLyrYxFwj77IMSVdy
+	 lhTSyargHl+yheVV5BC3PLm8+qpT5GapdOwthGyMJNuGMgQ4u8M19MahdjYtZnezmow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796464507;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=yMVl9Odx0uzWqNTdItYb+3iDKxz9/sIONq9jc9zTnRk=;
-	b=ImWM+XmzjKzpGZ4sEHxR2sLumSa+ktIknRyl6XWmQccfARFK67512R8MSIi8cTTqurqx
-	 PQBd0NAc7Vy46AjQIXBjLXf4pv/9CeJmFMh5i5qXqbN8HXh8YOjh11pR5iwy/dOz6flue
-	 2oqC3vnU9jA98rE6rbvYGXHZL5tOGQU2ivgM4Xbt7eWVhA230i0Vsh2Icu5LQLbUsATm6
-	 KiMfkPqRsqIHUC7HzA85PDl1WBSFd2eogYmQOxOvxmHZnpUSnd6knoKNCVkOnimjfQQfY
-	 FQ0X1b0LSG89GKW3OFVRPQuJ45vcB1Cq1Tn4bZ6oPat1S35GKy4Mlahfpx2DYjqTd4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796466517;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gqqHMUxmFtD5p/rjP67kz8fhdg6srbUwBkpBtrZN5FQ=;
+	b=01wtmDhOnAk00l1wo5JK//WyXbQT3Ce2LuAsfA23QvG7ckWXPTMrNketB7uAiPiT295o
+	 WK5oWw2XY5v22ae7dhRFRxfGRC+HQ9LRLwu1TGdiJ1WN7e9HMx+X4GqqO15hTK8TbDWtE
+	 4jjO8o0RjO30Pw2uWo6mpLD2hfKUFtqgaeYWBAhd6+r4rF3qLTKRNuHApMYcOB/5MuWk3
+	 maPUuevq+VdsJUMfUvDsP5OhkNDGDgnWVTDR768QTwEvS3dTJNngEy/C+1U1hhrRxoXqf
+	 KDb+1asAi4CphK+fq2xFNFdG3ASq+cJDu6MLuFkM350J5VJGAbdT+9F8kUAUUevce0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="C+Bbf/t7";
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejYKD12P;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F984606A338;
-	Sat,  5 Dec 2026 09:55:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F984606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87299606A322;
+	Sat,  5 Dec 2026 10:28:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C+Bbf/t7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796464508; x=1828000508;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=yMVl9Odx0uzWqNTdItYb+3iDKxz9/sIONq9jc9zTnRk=;
-  b=C+Bbf/t77GSowESxSpqHFLo+5RSE5JoMqw3IBDs9cff/JtIFiUwb8Ziw
-   1up0DVWyv2OfeigNO4Lrzh6dahm9mGvXZeNP4CJ0cquDMWcBqjclTRIvy
-   ceTVfLUXCbBAhT6mtjI3MoWF1pwsu8Mro2s9tpOV/3I76tIQXoci5qIn6
-   DwvlE6kJI0I6bqa3rr2Ps/BinuWPXoOGKtGeetph2v8c/jbIFsp6yxCJ0
-   4cqTAI5aSQ27X/PW7we6A0s90ybiSAgpa8H+FONTulwRpVOk8mHunILPO
-   jjJ8ubDV9Awq2e49RsUq6HiS6dOCVb87EAwO5YqeplGKfbsUdkm6OwtAU
-   A==;
-X-CSE-ConnectionGUID: key4OYRBRSeGNctKEwZ8yA==
-X-CSE-MsgGUID: MVWmz9crRIGqitPFq2z0OQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5378809"
-X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="5378809"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:55:06 -0800
-X-CSE-ConnectionGUID: oR6ArIqSSxOrcGNk3EKMVw==
-X-CSE-MsgGUID: yNoqapRdRdGXwqsIpxztgQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="14700289"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa009.jf.intel.com with ESMTP; 05 Dec 2026 01:55:00 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xZmTo-00000001m0x-2SEx;
-	Sat, 05 Dec 2026 09:54:56 +0000
-Date: Sat, 5 Dec 2026 17:54:46 +0800
-From: kernel test robot <lkp@intel.com>
-To: Ahmed Tiba <ahmed.tiba@arm.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Tony Luck <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>,
-	Hanjun Guo <guohanjun@huawei.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Shuai Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>,
-	Saket Dumbre <saket.dumbre@intel.com>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>,
-	Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
-	Oliver O'Halloran <oohall@gmail.com>,
-	Bjorn Helgaas <helgaas@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org,
-	acpica-devel@lists.linux.dev, linux-cxl@vger.kernel.org
-Subject: Re: [PATCH v8 22/22] RAS: add firmware-first CPER provider
-Message-ID: <20261204145209.BnvJva7d-lkp@intel.com>
-References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b@arm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejYKD12P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 142581F00936;
+	Sat,  5 Dec 2026 10:28:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796466517;
+	bh=gqqHMUxmFtD5p/rjP67kz8fhdg6srbUwBkpBtrZN5FQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ejYKD12Pjz3FwXgC9xXxzUZtT3fphaaj1GunYRFgZ2R2xsN9hrfs4wzqCoVxoRqgQ
+	 nUS9PH5os/ShNhSxDRN0EMFKom0B4YGt2zMwTRb398bWXZQ9Q2aoS8QWYdBbFAFmn5
+	 qYIn1IAyN/55Xr/XH/Y8IQ/uflcppQRQGz4vNNt1gy53P74WdgUKqafHh5IJj5W3YF
+	 5NoBx+GTrpDTOHzHh6HU1CQIebnPPlU/bF2PDCHtyRA5dNbn3+Dbp8mfhJN+SLC5ZT
+	 nbEPFJiYHLYnWR4wWvzrMJNWub3lwD0rpQa3HQXmqtZlS8fN6R+sEDju5jdibL3W7s
+	 bKPjZXwhHqW9w==
+Date: Sat, 5 Dec 2026 11:28:32 +0100
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+Cc: Hans Verkuil <hverkuil@kernel.org>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-hardening@vger.kernel.org, Kees Cook <kees@kernel.org>, 
+	Justin Stitt <justinstitt@google.com>, Bill Wendling <morbo@google.com>, 
+	David Laight <david.laight.linux@gmail.com>
+Subject: Re: [PATCH v2] media: radio: Replace strlcat() with scnprintf() in
+ TEA drivers
+Message-ID: <axPmz3NFRjKWee-u@devuan>
+References: <20261106074639.452630-1-nikitash.mariiaw@gmail.com>
+ <20261204-strlcat-removal-tea-radio-v2-1-107a2e4c9d61@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -102,50 +61,126 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="yxwjtsxqiovqx7uq"
 Content-Disposition: inline
-In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b@arm.com>
+In-Reply-To: <20261204-strlcat-removal-tea-radio-v2-1-107a2e4c9d61@gmail.com>
 
-Hi Ahmed,
 
-kernel test robot noticed the following build errors:
+--yxwjtsxqiovqx7uq
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+Cc: Hans Verkuil <hverkuil@kernel.org>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-hardening@vger.kernel.org, Kees Cook <kees@kernel.org>, 
+	Justin Stitt <justinstitt@google.com>, Bill Wendling <morbo@google.com>, 
+	David Laight <david.laight.linux@gmail.com>
+Subject: Re: [PATCH v2] media: radio: Replace strlcat() with scnprintf() in
+ TEA drivers
+Message-ID: <axPmz3NFRjKWee-u@devuan>
+References: <20261106074639.452630-1-nikitash.mariiaw@gmail.com>
+ <20261204-strlcat-removal-tea-radio-v2-1-107a2e4c9d61@gmail.com>
+MIME-Version: 1.0
+In-Reply-To: <20261204-strlcat-removal-tea-radio-v2-1-107a2e4c9d61@gmail.com>
 
-[auto build test ERROR on fe6ff8d5d675c01793b9f051d16055dd4aa75244]
+Hi Mariia,
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Ahmed-Tiba/ACPI-APEI-GHES-wait-for-RCU-readers-before-unmapping/20261203-134006
-base:   fe6ff8d5d675c01793b9f051d16055dd4aa75244
-patch link:    https://lore.kernel.org/r/20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b%40arm.com
-patch subject: [PATCH v8 22/22] RAS: add firmware-first CPER provider
-config: nios2-randconfig-1000-20261204 (https://download.01.org/0day-ci/archive/20261204/20261204145209.BnvJva7d-lkp@intel.com/config)
-compiler: nios2-linux-gcc (GCC) 11.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204145209.BnvJva7d-lkp@intel.com/reproduce)
+> Date: 2026-12-04 18:03:33-0800
+> From: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+>
+> In preparation for removing the deprecated strlcat() API[1],
+> replace the strscpy() and strlcat() calls used to construct
+> V4L2 card names in the TEA5777 and TEA575x radio drivers.
+>=20
+> Construct each card name with a single scnprintf() call, preserving
+> the original output and truncation behavior.
+>=20
+> Link: https://github.com/KSPP/linux/issues/370 [1]
+> Signed-off-by: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+> ---
+> Changes in v2:
+> - Use scnprintf() instead of seq_buf based on reviewer feedback.
+> ---
+>  drivers/media/radio/radio-tea5777.c | 3 +--
+>  drivers/media/radio/tea575x.c       | 4 ++--
+>  2 files changed, 3 insertions(+), 4 deletions(-)
+>=20
+> diff --git a/drivers/media/radio/radio-tea5777.c b/drivers/media/radio/ra=
+dio-tea5777.c
+> index fb9de7bbcd19..63e7369bedad 100644
+> --- a/drivers/media/radio/radio-tea5777.c
+> +++ b/drivers/media/radio/radio-tea5777.c
+> @@ -257,8 +257,7 @@ static int vidioc_querycap(struct file *file, void  *=
+priv,
+>  	struct radio_tea5777 *tea =3D video_drvdata(file);
+> =20
+>  	strscpy(v->driver, tea->v4l2_dev->name, sizeof(v->driver));
+> -	strscpy(v->card, tea->card, sizeof(v->card));
+> -	strlcat(v->card, " TEA5777", sizeof(v->card));
+> +	scnprintf(v->card, sizeof(v->card), "%s TEA5777", tea->card);
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261204145209.BnvJva7d-lkp@intel.com/
+Should we use ARRAY_SIZE() instead of sizeof()?  It will make sure that
+v->card is actually an array.  And since it's a char array, it shouldn't
+matter whether we count the number of elements or the size in bytes.
 
-All errors (new ones prefixed by >>):
+In any case,
 
-   nios2-linux-ld: drivers/ras/cper-esource.o: in function `cper_esource_get_estatus_len':
-   cper-esource.c:(.text+0x1bc): undefined reference to `cper_estatus_check_header'
->> cper-esource.c:(.text+0x1bc): relocation truncated to fit: R_NIOS2_CALL26 against `cper_estatus_check_header'
-   nios2-linux-ld: drivers/ras/cper-esource.o: in function `cper_esource_process':
-   cper-esource.c:(.text+0x344): undefined reference to `cper_estatus_check'
->> cper-esource.c:(.text+0x344): relocation truncated to fit: R_NIOS2_CALL26 against `cper_estatus_check'
->> nios2-linux-ld: cper-esource.c:(.text+0x37c): undefined reference to `ghes_severity'
->> cper-esource.c:(.text+0x37c): relocation truncated to fit: R_NIOS2_CALL26 against `ghes_severity'
->> nios2-linux-ld: cper-esource.c:(.text+0x398): undefined reference to `__ghes_print_estatus'
->> cper-esource.c:(.text+0x398): relocation truncated to fit: R_NIOS2_CALL26 against `__ghes_print_estatus'
->> nios2-linux-ld: cper-esource.c:(.text+0x400): undefined reference to `ghes_estatus_cached'
->> cper-esource.c:(.text+0x400): relocation truncated to fit: R_NIOS2_CALL26 against `ghes_estatus_cached'
->> nios2-linux-ld: cper-esource.c:(.text+0x414): undefined reference to `ghes_print_estatus'
->> cper-esource.c:(.text+0x414): relocation truncated to fit: R_NIOS2_CALL26 against `ghes_print_estatus'
->> nios2-linux-ld: cper-esource.c:(.text+0x424): undefined reference to `ghes_estatus_cache_add'
->> cper-esource.c:(.text+0x424): relocation truncated to fit: R_NIOS2_CALL26 against `ghes_estatus_cache_add'
->> nios2-linux-ld: cper-esource.c:(.text+0x43c): undefined reference to `ghes_cper_handle_status'
->> cper-esource.c:(.text+0x43c): relocation truncated to fit: R_NIOS2_CALL26 against `ghes_cper_handle_status'
+Reviewed-by: Alejandro Colomar <alx@kernel.org>
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+
+Have a lovely day!
+Alex
+
+>  	strscpy(v->bus_info, tea->bus_info, sizeof(v->bus_info));
+>  	return 0;
+>  }
+> diff --git a/drivers/media/radio/tea575x.c b/drivers/media/radio/tea575x.c
+> index c37315226c42..9a91ccedcf30 100644
+> --- a/drivers/media/radio/tea575x.c
+> +++ b/drivers/media/radio/tea575x.c
+> @@ -223,8 +223,8 @@ static int vidioc_querycap(struct file *file, void  *=
+priv,
+>  	struct snd_tea575x *tea =3D video_drvdata(file);
+> =20
+>  	strscpy(v->driver, tea->v4l2_dev->name, sizeof(v->driver));
+> -	strscpy(v->card, tea->card, sizeof(v->card));
+> -	strlcat(v->card, tea->tea5759 ? " TEA5759" : " TEA5757", sizeof(v->card=
+));
+> +	scnprintf(v->card, sizeof(v->card), "%s%s", tea->card,
+> +		  tea->tea5759 ? " TEA5759" : " TEA5757");
+>  	strscpy(v->bus_info, tea->bus_info, sizeof(v->bus_info));
+>  	return 0;
+>  }
+>=20
+> ---
+> base-commit: 05441d697f7f9a927264f4058cbbc6a03dfcac9d
+> change-id: 20261203-strlcat-removal-tea-radio-8a531e00f706
+>=20
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--yxwjtsxqiovqx7uq
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsT50oACgkQ64mZXMKQ
+wqnMhBAApK0PC1SU2ms2T58eSXPcNod0GrqzxURDVGTC98+KYkW+Dv1/s7YXCqEj
+mtBVzQYqCv820zEpa/skYOF2kTouYGyu+D4UGQ8vkqanOeHGNTRGZ5NnQUwt92nV
+0JjGbtrvT3Amz0hUI0bp1umtLzGWr48gJF5Ms3y26NiuE51ncnc2s09LgMusT+16
+Fc0uGzmfrrZaOSxHlPC6HII0HEb0AnUp6HPuGVM4XsfJKgo/Ce7u+YP5QtTrV/hM
+HmqCyQrmALh3BQPSeEi7Zyp6GikrEwc6eHoig0Gxb+eJJSxUqCbr5M5vZK4jHSdN
+dEvBRxOPmsQBBjC+oem3w9rsYFWADZ/No6W/1rqSG6pLJQJUGjtfEzsyFyfyCpyj
+CidNJm+bud3ZGhI7nrIpDC+5aG5lgAyeIsnMG4WHZaV2+R7NtYfNwVZlR2BSAw3F
+C1PF405MpNpevG0jQtW/d6BbCU78ZqF2BsVg5qMRc+6Q9sTLmz7EUCBdUkrIaGbj
+JLeu2q0DelEjQE+sVyIVuejMzpSBcYaAC9pEm4p0kyEscuqcRHKUXP7teusFv0xt
+eXXu1UMpxblIRTCgiFINQu58LQ8EZeyvBGQxCTh6Z5EX9qPpc1ZRNe5H9ykj7w6K
+SDsnmBwqBM4qIie/a2qW7Qwuwj/3vXg5I/OCYOzi8qk/m3DzZgQ=
+=fqGg
+-----END PGP SIGNATURE-----
+
+--yxwjtsxqiovqx7uq--
