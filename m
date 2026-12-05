@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796462672;
-	b=ux7suiYjcS+BmJw5mWhVqqCfEO7t0rYhMOnxO4H1MKO5ziTsaN12PZNj1Fdqz2QxDNGs
-	 KW/1DyqNxsQ8CPzW1iTbnrsSSMK0La2GxNFzEnOughMN1HT91lzxYqyQM2moJ4M8JiCxZ
-	 NJwAwhAnScJ3iIqcdC4UQ/aQIIr3yupfD89JNXJD4h+MWAvT6HkqvScAelifiC/7R6X2Z
-	 DLE60YbqYnTALiDFW2cwTsuoUvlnizp55UpGetocjX/IVx/i7+thQCOCVg7Ekva97Wkbf
-	 C5H6Dzyf9okCcXSFvBrRbECuRwY66ejxWsr59BwUCHGgiNRtPxSGVXGezmFlrvrKxeQ==
+	b=5qXxOvfU3JXnEC8MNh9MmemXzaxSx73obhNESVfntB9b6PyANeN+8Sg5RkHZ8iaUfaEZ
+	 jIMpCGeZs9tuOCob5vgcYCn5KVMYFEm8XcqE3IdBimyrCQwRwqPxaLiYT9Uv5vrYQidiw
+	 FsfBtvDkHqXZUd1KsX41MPzFCl6lanN6K9Fx0/Ihrog7xq2ylSMDt9vO3t8pKrmVbRXKL
+	 bDm6VakHG2+M1uNTMAMxMkft6pQKMJ7CrHtYM7ccpL5Z9XGQKKAETQe7drRx3scGPl8kx
+	 faXvvSKrChJHvql/eNYq/uqU2cPJmovOwpzhQvVDwPRlBvvR7e4TqFoHLmytle0v75A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796462672;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xpiumPaT8AdOP/geUiaNE2Mdir+S96agfg3LPCf7g0g=;
-	b=Sizn63FwVPI6j1bMZ1/O9lc7SlkDMqpOe1sXqOi7B8eo2k8QyOKf+b0Xe/ZbO9f+k0xZ
-	 uRhZuMqDIhjvkdwlNnGQDA4fZYTF1ZT0u3By64x0taNpjci5Oth/LIp0WLZZYezf8Ll2I
-	 PN1PfujMHKISbOM388FfcfxlPOyXCOQJFWn7b4VultspzVWNAHnKY6upP8KETuN1GLmqV
-	 K5pd2vZ+xVWX9CRGD2Am0F/YL9yrkqyDwDyVElj7QFeKYSeQJuCdPSo/A/EnGQMGmnV/A
-	 h7k784obbt/RcAVZq7N9BQXpm7hl/28txNsYZrBWTiwCH2/inT4LPK2iGcYnDsMqIGA==
+	bh=EnA/T/O+FtuRosaHfMcQHzYHwB22LjvzkH49wA+ePmA=;
+	b=FevAiDgsXTh0LneiKM9IGZDS0qq/QQaljUqjif50Pqu/mzXgOdViPHpscG5QGSQaRTD2
+	 lu4FLnyMQ5LxhwpH3GY5Q9JQDRn5mqkivRvuAPZ/Rfh7CukI6p+euz9gtk7iaWXMTx4rd
+	 gvR56lCA/LDGHnr45Lq2aUBZyx9WxzEU6z1nKoeJLEZkl1oR9D3fCyKBsQ0mmgJIp95bv
+	 sBcS4ahLDQZ+ePBvxrln3MXY4hn1QChGS0AOv1g5/oobhPExIofW+u9R64pwpV7vTOy2/
+	 +1tAO9PwOfQ78qjVQCEUDD7wt95scwtIqN9vulB8rCM/gg93I1B4DnQ8MTMw4AbPFsQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TdqHhoac;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nvd8mofu;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D335606A336;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37EC9606A335;
 	Sat,  5 Dec 2026 09:24:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TdqHhoac
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nvd8mofu
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796462672;
-	b=NJOsVhbtGYoYxm23MKyoivfTbbBD8IluCKsFeQDLi9RNePCdjclm4RBLCA4ZlMV3vZ2j
-	 WwhwM+M6Tk/tsw4EmKjFliWC5qE0sjr/cV2d5wD9VxHxHAb3GUKqqS8TzaTgRupm36BWI
-	 4cAH6hrDwYkFninGeidWRXDY+JxPeqvY8VR24JzxzvyqZxgHqzYdX47pDbgCMTnWFimo7
-	 9107Bi6GFRnidUPXox46D+T+HgWG2ZZ9xfOuZEcW30cAkEb/HX5Xph0O8KYuYmdO/kIsi
-	 ZGDwCkZc+utgYSTCPA33xPYln79deSfnpvzfgyVi7s7H5DbidlDNiAqLAr1vYsvxU9g==
+	b=FL0hAoI9T5zxdUMdMmuaQIz34MzBhEhNnIDZv2lYn//98snUm2ctOp1+YW68RgG5/2CH
+	 5Mp7xnaWJu06bptuWwOhekyjir+KU3tgVi79rlRjmhb7mVVSkK9sgw1YHrvL4bdH/byat
+	 O1wdM1Pls6APbvU4/fzIjaeDvAcXH9WTsJVwXokP6ar3U7kMMPZ725rbW+usDc0wGmyQW
+	 LBB16JN1XfyjLz0ROeVkfmAayg9cNqsz05W9+Irp+UsaMZ4PG9QwBuxESabSt6n6sd+Rf
+	 Uh2Cwa9SkPjG8FfuDc8UdqvcryMt1RHtAweb2N70B7OMOWo+FAwTIVUhXD5w2g3V/Dw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796462672;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xpiumPaT8AdOP/geUiaNE2Mdir+S96agfg3LPCf7g0g=;
-	b=Ke3eiLBh+YCfJXwcQrIGg7Gq+1qgJHkFJ/ZKKcCl1WzE0DgwRUmwpW9kKFURuMgtf1Mv
-	 GPETQQ9XmSSxG6lENUPjpmmRrWQZUiHRB9trmCHUxe9ALH8RbZguqE/Hv6L5SoOoL4lNP
-	 IJzLx8xvOguq2FRG2bHzAFON0oha21/AjDXPp3FPKXt/qMJnIBoB4KndBCgWAEKWVlSac
-	 SekHsXPkEw/TqUIz1LZW2+Fiatitb+K3OLrymtIUmVQ/I3/C/YB7ac5n5VU+KayCKQu1D
-	 Sls0yJ8fBTPzeDFdaChfmEhFNvFws4ZNduZu1hG0+DXRCkmcOLQdys3NYs9rFrQIArg==
+	bh=EnA/T/O+FtuRosaHfMcQHzYHwB22LjvzkH49wA+ePmA=;
+	b=AK835BRNId+UtOyJqS4xydeeicOaJtCDZWv+1iOR/VpwXdFaa7vP/EL6jBje192HOjzj
+	 Y8PSYYkxrAuyi5VDuSOd+af+o/R06vSgFod6gB+dWE4vXY3WQ0eiQQqZ8DxYxgKPgMZ7f
+	 0+DvNJTlGLh5/2cFjpiklqyvwahEYz7CaeZZSp4bK3eIwigfD0CwnoEPte1cvbhiqggVV
+	 rUT8vV5fGHWVq5THrJMFz35//2pS3Y6N6pG52aP65sN4N+OvFyTJBYywh+5c6OwfStIiP
+	 +Z+MYJJiQcJIO5kwnzZmYjQ/SJ5Juzyf4bgcRj3AjNeOo8dMc6uF1mFjwjIjrpst+LA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8B7191F00A11;
+	by smtp.kernel.org (Postfix) with ESMTPS id 618851F00A07;
 	Sat,  5 Dec 2026 09:24:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796462672;
-	bh=xpiumPaT8AdOP/geUiaNE2Mdir+S96agfg3LPCf7g0g=;
+	s=k20260515; t=1796462671;
+	bh=EnA/T/O+FtuRosaHfMcQHzYHwB22LjvzkH49wA+ePmA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=TdqHhoacQlqbuMEmfq9pkqqT500AUm48713eJXDAD6cLRJyv+XlFXIviZhfQIvdwo
-	 CW3/v356Xi7VJ73VBN4uMJfCD5TISOghSKyp5FQG2iDME85em7X21GVqXKHLMjz9YN
-	 SN/NpVCfI2pOm13ShQzRvkUOwdIX0xDSFSPmqnH2Nc8JQrIeb27ki4a0F1AcEfgXPF
-	 KzLO8tYSrrwkTP5bODzqLZvSOcWvYUUSTLyQk5BaxLeD0VS5ZySf52GJ3gBAPtqrnW
-	 EDBAYKUYINpoCVn/lqdDw2RbNusrsJAecyM4z39wzU9HE2KE3263Yta6b4EhiKvv31
-	 OA8a780PbkAuA==
+	b=nvd8mofueY2x2DzZuUdToDxXEKbIsbt4EQPm0JKz+L2ALgFir6m3QeB1H0ALYmsv1
+	 Fzx0UosihmrloBvcGMydqmxTyiYnVx4S2+7BoHt2al/X2NBT3HwxlmvQ96PH2pmPfw
+	 tg08aCSg0NrW8nC+FJgLAE9aElu766zB+tnql0Wo+I2cYLApzK4q0/PxrWAlcK1b35
+	 66CxMAdplAN6ahzTkCsOUIW6WBiT1ZjMvv9dWZJz8U4r2zOn2pjS/2ofg0nbjmsqj7
+	 QTz1fTCpH8piagM2q6OTc+a1b7gWH8ZbRP4WQqCnoDASonfMVNp0GkrgelaSgK0CqH
+	 +5vOQrsD39mqw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1AA4350261;
-	Sat,  5 Dec 2026 09:24:31 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E5A2C5025D;
+	Sat,  5 Dec 2026 09:24:30 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sat, 05 Dec 2026 09:24:32 +0000
-Subject: [PATCH v2 3/4] media: v4l2-jpeg: skip the rest of a quantization
- table segment
+Date: Sat, 05 Dec 2026 09:24:31 +0000
+Subject: [PATCH v2 2/4] media: v4l2-jpeg: check the segment length for
+ 16-bit quantization tables
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-v4l2-jpeg-dht-rewind-v2-3-45a4131c9c7a@gmail.com>
+Message-Id: <20261205-v4l2-jpeg-dht-rewind-v2-2-45a4131c9c7a@gmail.com>
 References: <20261205-v4l2-jpeg-dht-rewind-v2-0-45a4131c9c7a@gmail.com>
 In-Reply-To: <20261205-v4l2-jpeg-dht-rewind-v2-0-45a4131c9c7a@gmail.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
@@ -93,11 +93,11 @@ To: Mauro Carvalho Chehab <mchehab@kernel.org>,
 Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796462670; l=894;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796462670; l=916;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=FiaQ0ltw//4tudEvxu2402lCwDj5x1om6bLEvhcrH9I=;
- b=b/CLheqF1wDWb/wYZfGbBCJIwsk/rQnGazjmCKQKsb8JnJo5knJkJqObVo1ZdRPXaiQLT9ay5
- lICF9d5ITS1BcpvOjxaY7eLwt8GF/6VWKGsv7g/IhrD1VseiQx1E+4a
+ bh=mwwjXEGHWzhkUswMNfYb8Dkf0yLVAZJ6FH+PBg/jbBE=;
+ b=yxPaifhiPYcpXjLQs0PzoJ0R4qx/Kqrux3Sfn8iGlwg0WjbZBq19DL10eQteUX337P/evEnQl
+ fyKsTq0yynBBm9O8YLZffZ7zQyHWozWrel21j3BkKfORm1Cc9EaMd2n
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -108,30 +108,30 @@ Content-Transfer-Encoding: 7bit
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Bytes left in the segment after the last table are not skipped, so the
-next marker search scans them. A segment that ends in FF C4, for
-example, fails with -EINVAL.
+The table loop only makes sure that 65 bytes are left in the segment,
+but a table with 16-bit elements takes 129. Such a table at the end of
+a short segment is read past the end of the segment.
 
 Fixes: 50733b5b9102 ("media: add v4l2 JPEG helpers")
-Suggested-by: Philipp Zabel <p.zabel@pengutronix.de>
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- drivers/media/v4l2-core/v4l2-jpeg.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/media/v4l2-core/v4l2-jpeg.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/drivers/media/v4l2-core/v4l2-jpeg.c b/drivers/media/v4l2-core/v4l2-jpeg.c
-index f900e29f9a84d..3951e4b56a32f 100644
+index ee2b4d91d6086..f900e29f9a84d 100644
 --- a/drivers/media/v4l2-core/v4l2-jpeg.c
 +++ b/drivers/media/v4l2-core/v4l2-jpeg.c
-@@ -470,7 +470,7 @@ static int jpeg_parse_quantization_tables(struct jpeg_stream *stream,
- 		len -= pq ? 129 : 65;
- 	}
+@@ -453,6 +453,9 @@ static int jpeg_parse_quantization_tables(struct jpeg_stream *stream,
+ 		if (tq > 3)
+ 			return -EINVAL;
  
--	return 0;
-+	return jpeg_skip(stream, len);
- }
- 
- /* B.2.4.2 Huffman table-specification syntax */
++		if (len < (pq ? 129 : 65))
++			return -EINVAL;
++
+ 		/* quantization table element */
+ 		qk = stream->curr;
+ 		ret = jpeg_skip(stream, pq ? 128 : 64);
 
 -- 
 2.55.0
