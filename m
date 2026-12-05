@@ -1,64 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796435168;
-	b=Bbu9QR6IUFto/Q2+zKKMd7Dd7I31jOYIgVf9hUBkh138o/Y+wAxOI5sTIpVwJYkWCmGl
-	 /VJ24csmB/XjvSk8tRcEnWBZoyXt1GROFe2QIssHL2KmH9tcto9vSECTSg9g44Aq266sH
-	 3OJ6AEBb75M/6d9+K4efpmNZdmRUxGN9sw5p69j0iUVlLSjhcZiBqXECu4cPL+n0DejD8
-	 hGBDlcA0ZhI5DYImJegZ4QnBDsqBIssoNMfRE+BGwjRof48jdZtC+I5kXLAQ/8RuAnqoi
-	 GHS49NjPftbZzwKIfJVZyrIVlxb73F0FcysbbQf2JnzcwWkMbj8CNFLX3Q8UzjRhMXQ==
+	t=1796436280;
+	b=HjAEdjkUyauBVS7Kz4Ltwk7vGEOf1u8i8uwZEo9tVyuxG92/+k0x23mj5xaPQWY4aHRF
+	 P65TelDRzXjhNtDv/GcC0J+6hlJvj/KuFAGqe31AvFHy3YjeapvXHaWvpqQMlKwAqne5s
+	 Lndd1xfHLGHHBdZVjem+XLhVOxZOY9DewqlR4ezF/Dv1i80VXrwd2h6r95IHFUQExcHwf
+	 trO2lBfslgusYTpft64vcmT+CKW9d/uoouCQF9dN27UoGVn41l6fVxo4Kr0AJq1JPchdA
+	 7w4WGcRFhkKqxYhwszktq3yERPEcYEUEWDMII0UWKZiZC/iN8yUtquoFaYfCaBsN2CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796435168;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=2F3Fhz3naYBDhgus42R5yF3CcXFtAcaIyMsMwSZu7V4=;
-	b=ivpIzjzOkrdsf+jgyJDx74iCQy5Hg+6/AkRxhMl5b0tVEx095EgVPcAZCl1fYaxs5wpJ
-	 QYRz3ARzEcmZjplUl5cp1+6Ozr/9HctlGVYzDCnoBvdFUdLzc1NGAu0lmJLwp7XI5996G
-	 2YOsjyJfEmeFwllfcjVBYIdVP5WwxmUAptzcmcZ2tGxo6uA5Y37gfH/KRu5nVwo++JcYj
-	 Vt5RW5hnRZtngTWsldqJP2A1BgJJdoKi3sDHTHjxyl7VviCQ4c/A9XXSeWAP5eQw+IaOE
-	 bdK1jNuUPKMsY6hLwUfGSdEDNlML1pf0sVL1kkouYCk/hmOvCsXrkLHwS+8iSjtE+jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796436280;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:In-Reply-To:References:To:Cc:X-Mailer;
+	bh=UIZEvC6E24zm7zcailS0YjL15SkstqwszYSl73H39DM=;
+	b=ILeYntf7v8K7v/3qdS3YvOAqwE5sKPWVXQqNBC3TwyVW4qDE4gqRSNgQlH7Ynji7mFe0
+	 fLVg5aRsFYK3Cn0LxIegVlNzvkVddex0mxB5xRgmYGLXmFMD80QJyPVCGgGXqXvIyGly4
+	 X4k9l3syTQMPddeoAT32DFcD5fNyTy4xriRor9ldB+VB77gk/H2E56jOS2H1ea+bYJulu
+	 9/eDNx1v81ZauWjuPC2XHes/ILFMw11vJW2qgyVEeds1w9Pz9GXX273jUTM8DRsBLj7j8
+	 BDSd9Kc/DZSv06EJMNSEAWih5j8LShwaBHhm9I/JYBbBlL5zPKE74D3duokHI8lHfxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZKcan5JH;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Byde+TFO;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B296606A332;
-	Sat,  5 Dec 2026 01:46:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B296606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F72606A322
+	for <linux-media@vger.kernel.org>; Sat,  5 Dec 2026 02:04:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14F72606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZKcan5JH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=2F
-	3Fhz3naYBDhgus42R5yF3CcXFtAcaIyMsMwSZu7V4=; b=ZKcan5JH1bLr45Mi9O
-	POt6linY1/86w6dW6wbkYeIhHKPvKJ4a7rSesDGV6v19BJyqfFQdsA0KpmcPubDC
-	kbpuVmuxEgCiiDZn0p1lkhU4IR0uX38nMw+eQOhHN0Hc4YuiY2BvzSz37b8lqcXC
-	ye7xct8W6YXyMbpuTKxg9M4XU=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3P0PCbBNr1wilMg--.58520S2;
-	Sat, 05 Dec 2026 09:45:39 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
-Cc: Bryan O'Donoghue <bod@kernel.org>,
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	stable@vger.kernel.org,
-	Shirong Zhao <shxzhaosr@163.com>,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Subject: [PATCH v2] media: venus: venc: avoid modulo by zero when computing B-frames
-Date: Sat,  5 Dec 2026 09:45:37 +0800
-Message-ID: <20261205014537.19-1-shxzhaosr@163.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261205012440.140-1-shxzhaosr@163.com>
-References: <20261205012440.140-1-shxzhaosr@163.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Byde+TFO
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-170135e43c7so3552697c88.0
+        for <linux-media@vger.kernel.org>; Fri, 04 Dec 2026 18:04:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796436279; x=1797041079; darn=vger.kernel.org;
+        h=cc:to:references:in-reply-to:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UIZEvC6E24zm7zcailS0YjL15SkstqwszYSl73H39DM=;
+        b=Byde+TFOHY4PN4t/ZsgwzWD10zu/xNNuSzgMkoNAFy4jpAMki63OegtUK1guT37D43
+         JkY6cDD5+76Fb+mmcnq9/FDD6wnkbglo4ChP0Mt9dyVpz55+YBVkj1q/DmT5YYGp9gdY
+         siHMyAY34sXHPiCM7CvgaISJpYOlLIU+EHw+nPSGXR94LpoDyAOkchR0TFUKoWBG6KnD
+         rLVHHgPFjk7e4af+Zm+YeKq+j7J1qGrmvpEJsXbNI/WBcV/50OBRgHSKkwWk0nSHWh5R
+         m8LY72oPjHPgW+zYspZguXa6PWo4yoZtMnERJW3u+ek8q0vGCjKnkNCIc51F/gVA06aC
+         H9aQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796436279; x=1797041079;
+        h=cc:to:references:in-reply-to:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UIZEvC6E24zm7zcailS0YjL15SkstqwszYSl73H39DM=;
+        b=d7tA/uTTzvzQebnYjMu7QvEp0/HbzIvThnNMvaiKuwSDGa3LwElLEOkUg6fzLWDO18
+         H4HYagUCK6KOzvM5pys8ylQZZLCL9sbdgthcGjoLZq8UBwdpxLZPShLkKVxStQKSX2QH
+         3ntfWcc0trQi14zWggUmRd7UK2IuZLD0BRBqJXUTVxyKcb416H3Q2hgzKLmS/yax5MoZ
+         RuBl1aW55QjKcgHubmnaxESPmX16k6kuatgqngzbdt/NtRyEmSnhZqyCuCWJWz46/blV
+         Sn+9/FZKYb9dTz0r10N1p9hmm2qhVc8Dy2HmXjhSKurNMBijwVUN1ThSD/FALKuxNCAx
+         P7ew==
+X-Gm-Message-State: APuU4Z9XxsJSXZckMJBY8AyWy0OKmc0hvgVl2G98qpn6T0oAi0JNMqWK
+	NOd995E6dkQvQWgMdvIhQLNZUQ67hYERu28VKah1Xu0sTse4WIohfq2JA4XH82Bv
+X-Gm-Gg: AZFdTZew7M0GTsjtLxzghmGSc4EkOhe2LzwLgg44HG7rCauWGrb8z9o119Q1oGQxT9O
+	2a1IIax7camO2Z9nz298jj2PLUXN4WpPUnPRX/GnDjbbrPqHdu6auMieOohCuWD6HhBjEwslXev
+	u3l2S926SfJasAbCRw4R4gStj4pk3zFqvUf+NJwr2cnQjBjI6qGsQNOm/wOoJd5zlKJt9VFD737
+	EGr9n+/0UOlHau9eUoQXmM3hjAPv1IKYLWB2oMPpP8DkiypwXEd1ZNb9uA/ZZONZGyQCcyLecN5
+	6kGS2A9TeAi9XrSBZ4MrM2DSVVByCfKn5phVxooWte58E1gN+rUSO//Tsh9f2oGxXRJ2O0IQWQ+
+	YBeV86sUkhJFg8MLhu/Otkh23s9ICjUwT+4Lf32uhBxuRPmpogcjx7dV8Iu+w6eoEm1LzdJYFhG
+	sB2VIHaBzOA1g0NLrL+EyMa4Jj4mabDOmODWbczwkCIP8AzcNEyK39jnuc1O5pS6/oEuFtGoefI
+	whS/ih6eiw9JIm9xMo5DYfybY4h2QWfkGgatQ21io5IOj7+2XFi95a+T++sOPdWk/AlWT+sI83Y
+	xquXjY6H3NrKGFLpz9pH9/m45DO8E2MPHSsvYTNp1w==
+X-Received: by 2002:a05:7022:282:10b0:16d:1e24:5cc3 with SMTP id a92af1059eb24-1b5d70f1982mr3293018c88.19.1796436279097;
+        Fri, 04 Dec 2026 18:04:39 -0800 (PST)
+Received: from [127.0.1.1] ([2603:8002:ad40:56f0:1752:467f:bbe0:66f9])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642de41sm10493155c88.3.2026.12.04.18.04.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 18:04:38 -0800 (PST)
+From: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+Date: Fri, 04 Dec 2026 18:03:33 -0800
+Subject: [PATCH v2] media: radio: Replace strlcat() with scnprintf() in TEA
+ drivers
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -68,53 +91,73 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3P0PCbBNr1wilMg--.58520S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Cw4fuF4UAF4kuFy8AFWkZwb_yoW8Xw18pr
-	WIkr92vFyrJF4Fqa4kA3Wkuas3C3sYqay5Gr9ruw1ru39xta4Sg3WjqayrCryDJFy7Za13
-	XrWavrZ0qan09rJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEDGYJUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7QPqKWsTbMNu6wAA3-
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-strlcat-removal-tea-radio-v2-1-107a2e4c9d61@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAPRwE2sC/yWNyw6CMBBFf4V07ZA+oKgr/8OwmECBiZSaaYMaw
+ r9bcXlOcs/dRHRMLoprsQl2K0UKSwZ9KkQ34TI6oD6z0FJbpaWBmHjuMAE7H1acITkExp4CnLE
+ 2ykk5NNKKvH+yG+h9tO9t5oliCvw5rlb1s/+qklY2lTWXsqq1NRIULPSghHEqPTIRvm6jR5rLL
+ njR7vv+BUp968q2AAAA
+In-Reply-To: <20261106074639.452630-1-nikitash.mariiaw@gmail.com>
+References: <20261106074639.452630-1-nikitash.mariiaw@gmail.com>
+To: Hans Verkuil <hverkuil@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-hardening@vger.kernel.org, Kees Cook <kees@kernel.org>, 
+ Justin Stitt <justinstitt@google.com>, Bill Wendling <morbo@google.com>, 
+ Alejandro Colomar <alx+linux-hardening@kernel.org>, 
+ David Laight <david.laight.linux@gmail.com>, 
+ Mariia Nikitash <nikitash.mariiaw@gmail.com>
+X-Mailer: b4 0.13.0
 
-venc_calc_bpframes() computes half = (gop_size - 1) >> 1, then starts
-b = p = half and runs
+In preparation for removing the deprecated strlcat() API[1],
+replace the strscpy() and strlcat() calls used to construct
+V4L2 card names in the TEA5777 and TEA575x radio drivers.
 
-	for (; b <= gop_size - 1; b++, p--) {
-		if (b % p)
-			...
+Construct each card name with a single scnprintf() call, preserving
+the original output and truncation behavior.
 
-p decreases by one per iteration while b increases.  For small GOP sizes
-p reaches 0 before the loop bound is hit, so b % p becomes b % 0 and the
-kernel raises a divide error.  This happens for gop_size 1..6 (e.g. gop 3
-with conseq_b >= 2: b=1,p=1 passes, then b=2,p=0 -> 2 % 0).  Both
-V4L2_CID_MPEG_VIDEO_GOP_SIZE (0..65535) and
-V4L2_CID_MPEG_VIDEO_B_FRAMES (0..4) are user controls, so userspace can
-trigger it through the V4L2 control API.
-
-Stop the loop once p reaches 0; no valid B/P split can have p == 0, and
-the existing !found path then rejects the configuration.
-
-Fixes: 8fc58186bb41 ("media: venus: venc: set correctly GOP size and number of B-frames")
-Cc: stable@vger.kernel.org
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+Link: https://github.com/KSPP/linux/issues/370 [1]
+Signed-off-by: Mariia Nikitash <nikitash.mariiaw@gmail.com>
 ---
- drivers/media/platform/qcom/venus/venc_ctrls.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes in v2:
+- Use scnprintf() instead of seq_buf based on reviewer feedback.
+---
+ drivers/media/radio/radio-tea5777.c | 3 +--
+ drivers/media/radio/tea575x.c       | 4 ++--
+ 2 files changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/media/platform/qcom/venus/venc_ctrls.c b/drivers/media/platform/qcom/venus/venc_ctrls.c
-index 4d36c44..14ab805 100644
---- a/drivers/media/platform/qcom/venus/venc_ctrls.c
-+++ b/drivers/media/platform/qcom/venus/venc_ctrls.c
-@@ -40,7 +40,7 @@ static int venc_calc_bpframes(u32 gop_size, u32 conseq_b, u32 *bf, u32 *pf)
+diff --git a/drivers/media/radio/radio-tea5777.c b/drivers/media/radio/radio-tea5777.c
+index fb9de7bbcd19..63e7369bedad 100644
+--- a/drivers/media/radio/radio-tea5777.c
++++ b/drivers/media/radio/radio-tea5777.c
+@@ -257,8 +257,7 @@ static int vidioc_querycap(struct file *file, void  *priv,
+ 	struct radio_tea5777 *tea = video_drvdata(file);
  
- 	b = p = half;
+ 	strscpy(v->driver, tea->v4l2_dev->name, sizeof(v->driver));
+-	strscpy(v->card, tea->card, sizeof(v->card));
+-	strlcat(v->card, " TEA5777", sizeof(v->card));
++	scnprintf(v->card, sizeof(v->card), "%s TEA5777", tea->card);
+ 	strscpy(v->bus_info, tea->bus_info, sizeof(v->bus_info));
+ 	return 0;
+ }
+diff --git a/drivers/media/radio/tea575x.c b/drivers/media/radio/tea575x.c
+index c37315226c42..9a91ccedcf30 100644
+--- a/drivers/media/radio/tea575x.c
++++ b/drivers/media/radio/tea575x.c
+@@ -223,8 +223,8 @@ static int vidioc_querycap(struct file *file, void  *priv,
+ 	struct snd_tea575x *tea = video_drvdata(file);
  
--	for (; b <= gop_size - 1; b++, p--) {
-+	for (; b <= gop_size - 1 && p; b++, p--) {
- 		if (b % p)
- 			continue;
- 
--- 
-2.53.0
+ 	strscpy(v->driver, tea->v4l2_dev->name, sizeof(v->driver));
+-	strscpy(v->card, tea->card, sizeof(v->card));
+-	strlcat(v->card, tea->tea5759 ? " TEA5759" : " TEA5757", sizeof(v->card));
++	scnprintf(v->card, sizeof(v->card), "%s%s", tea->card,
++		  tea->tea5759 ? " TEA5759" : " TEA5757");
+ 	strscpy(v->bus_info, tea->bus_info, sizeof(v->bus_info));
+ 	return 0;
+ }
+
+---
+base-commit: 05441d697f7f9a927264f4058cbbc6a03dfcac9d
+change-id: 20261203-strlcat-removal-tea-radio-8a531e00f706
 
