@@ -1,78 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796473119;
-	b=Uw2EcgztnLw0k3vZsgAWPEyV8xCs0YfXjP+jQUV0t4ZtkUXkjR9FFS7XPMCsJ4fBZdWO
-	 KtxwBTnqXpZjrTd5iskTC75ouwYB7gWqwHC+OVSqHz2MXehkNE5PRZtUIFeF5YQjwyD8N
-	 qnOUMEvgSJQfPNpdwJlkxtuuVBctTdE/No5dH1zzPUjpDS3sFRVKYT+5dh9GuBaRV5LKB
-	 ovZ9+UJXmW6wN34D/VMfA/2pbVElzIjE4fqELi9s6szW/gXw6X1iSynQrvntG5dStPC+0
-	 YJ0IXrFFAh5sQoZZmZDBC/TvJJBdvnX9g56gBebp/+5pg+zEvlJe2pj+KFfIJWg5FTw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796473119;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=p9LH+3W0fXxAN2Y+2b0H6cznb0dMGmYx3yFn/6BhM6U=;
-	b=iA63ZvLi4kVySdMq0jOghvJC++H54Q1JHfKATaC49Y8qy0i/mDheD6N4HrqyCoGgnfYV
-	 cNdxvtrzeXQfQvTBh/oBMrSQ3Qd8udUFqQSdcv1Qky8KYZT3EtUM68Xo6zogXrQ43jS/n
-	 Zza0DIJiHA/D8QOi7NrP8mAAK2Q6arSkBzoxySRAx0EDIsU1IwLccHZgUnKE21lPRZCi6
-	 VWB6yCz0l4FT7U6Vvct/ZQOsO5mFfpHem7O0AXGcZFbeIDI1NHi/Pqobaa+0OissmtI5k
-	 LGddQa3azNll4wSScrb2sz8dyTLnEZWkIhieYfURT82HPfUcOwNc4rG8gUPElQivrow==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O/FsnxKj";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796476651;
+	b=oBj4U8gkPFk2VvTJ/ZdedjWV13uy4grypgbyQcJQyGeH24nYdk/7HlmkkP7WjZcBF7eA
+	 +dgSWnxHZRhWlfxcsIiFEpOCwAmeFsCCcuojWXnrygJjEnRKdYGUBrUDKkJkPs7n8E+2c
+	 nnZ1niD5rJatDvejiglDdsxsgn9mEeFF92Dz2ctpdwuKfut7czACTdthwmsAH+LCTK+jt
+	 oYaPVvgPy2pnLiXQP5yhnUt9/HtYTJzwUVMorQRGoAYwpi2BYQqg/zhY/PiS7pHBvAZL9
+	 0A/exwBBoxrgxKUkwDJ56i25O3wzth6KTIFbZDQ64hTel5cMZ2BMzI7T+CNY0c1YTzw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796476651;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=krDzC1bKPB/lYAY6AkwqvSPRq4bVBHx7hWo6EjcgVzI=;
+	b=Ec9cfuF8dIcBPJKCeImNPU88XIDSEE1e1DCdqinYP4sTIas7lftNi39HuJ0d+/3MBWTy
+	 WeNNM/zZzCQbJIJ0841I1B2IwR9VRVtwBJxg1aevAIohwH6PRFk6Wqdh1sqneuAozfe6S
+	 EXRCKkmIlxwj91tNVl6Xk/w1qSienVmQTF5ij20kWGG5IThu5mukvi4SmjmuxvbFpQF6i
+	 J8PQls8irQ+p5yQYO/lTp6+iegCvZUgBEyb9Ol1zv0szgEQ/mH/mnY/wNHYzCcAcOjZr3
+	 5Pi7UBUkAqxTPiS1+uiocpsTSoX8ypKKNrbdH1dHdg91ObJ9TTcQEFS/kuER2y89KKw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=jannau.net;
+	spf=pass smtp.mailfrom=jannau.net;
+	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=mpqYvmQB;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Srg42EWs;
+	arc=none smtp.remote-ip=202.12.124.158
+Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B81C3606A699;
-	Sat,  5 Dec 2026 12:18:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E297606A33B
+	for <linux-media@vger.kernel.org>; Sat,  5 Dec 2026 13:17:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E297606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/FsnxKj
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796473119;
-	b=Yo0dw9/Q+yN07qICzdcfqk0h72y6h/mYH1gu3k5eGudyW+NpsgrbsK3FOWnTnzmGT00h
-	 A8YXBjCatRa3f3e5xPKri7Zt90lRLBNe4Axrh5BJ6NUSGKUvYLv85e7r+oFDaiJiB/YxG
-	 67AwTHHhyJnlcTqwyIWDiFl8eSlVR4y4zkNUNcnvQZKaK7I7iV2S0hOCLU47xqroMOY/6
-	 Dnkp2fYWFw2BEwlApfB4QGJ5s0ImXBOCPiAKy8DgtcPC7Qjp0+jL2AM1qcP6Fq0rHsrx0
-	 hflyPHKz+0HPyBDtKltt1qqoylv8yI6+GH42tkph0Rvz00oDLSUdQ9EVMl19gmYhiIg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796473119;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=p9LH+3W0fXxAN2Y+2b0H6cznb0dMGmYx3yFn/6BhM6U=;
-	b=UJsGpqwmwTHtkkgjCh9bFLm9JDwtaE3cqKZjU4klhKvbmRuF7xYk6FBRLSvYrUgUV4cf
-	 NKvMF3BwHtEN9sAYEUJJhX0S9sEkVooKYPjTHmw8tTbMqnq4dcWeRpNF2acNVM6VeXhko
-	 By20JGZHFFu68/UmUYygJGC1p9s3z/uW7NfUZ3jZ6Mb8an5s/AQJqWeWK34rnicth8Uhy
-	 2x8c+Jz6CuGtyUchWFka/w2/H/zzbQPBym26w65qpcxaaqEI6/CySLaadmCgWaBYh6g9Q
-	 duoiVtJytFaUh8WRmN3p90kgPM/jGNKlawLzKbQ/S2LrWZh/4j3w+RuXDC+qzPqpCaw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A2DBF1F00A15;
-	Sat,  5 Dec 2026 12:18:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796473119;
-	bh=p9LH+3W0fXxAN2Y+2b0H6cznb0dMGmYx3yFn/6BhM6U=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=O/FsnxKjO30lf9xkZ9DGgmmFQHT5Zf50Rl2IwswdiTALdvNrMzb7FvixQMbCc0TRN
-	 zIuxJkkY2xkxfcwneJNa3aFiE4QDZ6ySxfsNsDcT2nL6RD8P+03vNbhTEk+edR+6gY
-	 /CNcrbDHJNHF8z7Bh76qzFdyK3eDVTzYsSO7NPSwRuopn38eAJGfH2TTlmeRyNW7Ry
-	 dDPyxobj8kunsWP9eiBQpHXGtSJLeWm/sRgYSpGhUjsInQ9veqt+WTzcED8LgvvHty
-	 Hvd+GUCGitK60B12RKbwA6LyYb/BjFRhBJ12K3xaBHHUcS526iB8w2X+5WzHv0oAKC
-	 zr6JJAYsCdJ3w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 06F3550304;
-	Sat,  5 Dec 2026 12:18:38 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sat, 05 Dec 2026 12:18:38 +0000
-Subject: [PATCH] media: verisilicon: av1: Set the monochrome flag
+	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=mpqYvmQB;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Srg42EWs
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id AE7A17A0145
+	for <linux-media@vger.kernel.org>; Sat,  5 Dec 2026 08:17:30 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-03.internal (MEProxy); Sat, 05 Dec 2026 08:17:30 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm2; t=1796476646; x=1796563046; bh=kr
+	DzC1bKPB/lYAY6AkwqvSPRq4bVBHx7hWo6EjcgVzI=; b=mpqYvmQBnKHGcC+yN6
+	7A3h2yf9hdPsaogV/RoIQgRx8hSdG51KdUsQq5YAq2zfJVXovIRrxQfSm4PRm8zI
+	nBQpL/tZqeWzjhYjEPxUjPgBRhn/79iLg5YYuRlw2W1lwQGkDo8gmm6tLhfP0J6p
+	r+klRNT8mIMlgc+aEyMkS1ORU2JYvVYa0Go1AdzDi9TueMY0hz9YmsMCaDFHaJnN
+	86z82tyKeOReb2Lp0eu9dsNHcOvjCwPUWf3gnccIcSXV07dnoUuUCZg9QVOk4kfP
+	d8L6jnBzu7UBv5gRWCOfE5e8CnNoZKjawLaoP0ybBXYLOy4lGkQii6c97S1KevEr
+	EIWQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1796476646; x=1796563046; bh=krDzC1bKPB/lYAY6AkwqvSPRq4bV
+	BHx7hWo6EjcgVzI=; b=Srg42EWsEcqfpzPHT1cW5xYtvwi0UvGuphEvLP9u0suj
+	84zn9BMBqBsBxWLxHhf87IaQb9Kh3l9LsKdvSbJbsXX6K3tSck6urahHgke2wyHb
+	2wty4KMXpmsO2SXHUK+s0vBTDwGc3qwOmmJ7bWmyR8Ax7wGfEDpot9Jsf6CqC+n5
+	tpMV8bb5Atu6X8lvrF70H0TbP0uD+JmilkWG3RayyWLKtHOYsgctNwmNc45n2Ayw
+	O0i6Np5MGGsD1IJ3ctD/yssjs8IAmvuFpArbiJph1m7mAe2bZ4YBPvEbJN8BbJgz
+	EkQFzlkPQ9UHtzxlUkSF7NgtgQ5dtJE2DOFzlhkw2Q==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=jannau.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796476646; d=jannau.net;
+	mf=PGpAamFubmF1Lm5ldD4=;
+	rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm2:rsa-sha256:rErkMKd+BLY1lEN5pHHawueUiW8mEYp6LH/zPuwWhysyBEs
+	6b74uJyltbrORM1ElA7MTkTD3/8U+JYxLXEVwS1SrEDA5GPi4lo9M3YmUDEcvF7q
+	T/Uzmlinr1satuA+U1gZgV6tFsRBvQWX8VmLzRwkPEDQAHDZXduCtQIgaNpiJNUN
+	11MPvwnaCcPbSZq8BZFjorFWBsVSqRCJ89b0RcTfJPxgN7yuq+JvTlUaKJm52dkb
+	AJySkZfg2hsqlgHBRMwvtOyjAku0rqJCe6f6MfSPnxnBMOc2JdYzCVJd2AiFswXV
+	2Y+IBCr/3eznL5AAtKR1+a9I9vz5cC3xmnWqFTA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:gFcRgpaRzO42YpsZUceFuJVZ+/22i54+k/kCK1nwk3o=:ZMrEplcZQgEmqvkgP4S3CbJVbLA/HPBmYfSppgf3Kxw=;
+X-ME-Sender: <xms:5Q4Ua6FMMiYOkFpyT_WQsTE2uI1Usy2n2b2DrSRYd7fNxgsqZZSxGQ>
+    <xme:5Q4Ua_kS14iAQIXDp-heT1jFZiYTDEwWdpDzOYbgXYAHxPTTsgbKhLK-BOxB6WNTr
+    N1vlgK-GDF6J5jHnLOL3s1ZFN9YXcAWXBfk9sDbjXiLuHaZkVyd8PQ>
+X-ME-Received: <xmr:5Q4UaxGCEvQd7x-a4aakvKw2DNhQOpllHR3KA-3dNVQsYBBVIFs3YnpIjEysE1roC6B5M6mSvjRSVzTyYfalM3eJhSvi9jafGZqCag>
+X-ME-Proxy-Cause: dmFkZTED63ALYb5qPYpgCS59nnsqGaMviMCIknb4Oll2zmQ+tbk6Q9wwGlS1QDsf1SrR9b
+    TqVD0JJRbH6ETgmpi/mDlLu7mbUnaN9gmdEet6WQDo43SYL4bgPRmunC9YePnvD4AkuM/M
+    8dZky88Ar8BIwb+EShlgnm5RJChWw8LaL481eGDpLp5Tdt0DjSwHg5BEHFJ+r6J6e/V76x
+    joZ8J7BV4+0jjcL6QBt7/33zFMoTDYOW25KPlB8xdUHOAwj2PTQPZsDUOdW1fBdEhc1Vyp
+    E/9YklTO0r+g8TCd2rwZPNTyjRldyyQkSXhzSzwmVJIYOGqpZVB64w9vFShA85/UstrxQ0
+    2gMxkYVu0D1OxYf1JkS0f9Spj+LsMLqIqIdNqINBKhAuXMcSDCg6YDLtGNfreQ1+U0WiIE
+    9JFRZwQP+TrqTfbKZlzzEH92R1ku0o3mbWrdBk/abb3/dbCoLLM9W83CIzYTW7sfAGE+KB
+    fNr6I3flSXoj2/1Jjz6dUmTilX+WlnCZLjFEHDeARBWXRNWRf9OvKnwaZQFulNgOsj/MUX
+    pyxIOzUe/UeAPu1Xy7zVKCIq87pK9ctRx2/lrQIg0pwzJn9SDDGOvG5M2w4kXnK2cc46rp
+    ut0K3WODQRUV43rmHP9WvPclV66dCS0OMYF8NHL6dIxv4D23lK4oApNxgsqQ
+X-ME-Proxy: <xmx:5Q4Uaywo-BWdoP7HbMh0sHaS0qhq3wKQF-oOOiHUA_zs6ukEjkZS3g>
+    <xmx:5Q4Ua6btLoqxI2zJ6M7aiEE_OjJaj20MeA_xVPYudWRh9mh25_ugNg>
+    <xmx:5Q4Ua9lv28WLgz6xc1nv3riwDI_KDpH7jxbB3RyUXO4Z2NboYuiWXA>
+    <xmx:5Q4Ua3n62gKObWCvjwh3ZDHGrhQNo8CttsNVvAqHXBsWFIbQMIqkLw>
+    <xmx:5g4Ua_SHHXKBFEcvyOY5o8HXKfqoffronKXEJ06f95FXxzh4bei_KRbi>
+Feedback-ID: i47b949f6:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 5 Dec 2026 08:17:23 -0500 (EST)
+From: Janne Grunau <j@jannau.net>
+Subject: [PATCH v4 0/5] Fix import of dma-buf buffers as DRM GEM shmem
+ objects
+Date: Sat, 05 Dec 2026 14:17:05 +0100
+Message-Id: <20261205-rust-drm-gem-shmem-imported-sgt-v4-0-f6ccbdafbb76@jannau.net>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,73 +121,134 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-av1-mono-flag-v1-1-ed0773444996@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrB1wUhHqVYqLiU50ik1KoiKId
- 2+qy7f4/4AkUSVBWxwQZdOkwWdQWUA/sR8FdcgGU5mG6FEhb4Sf4AO6mUccGlez4achK5CbbxS
- n+/V7dbfTat/SL/8JnOcPIrsDJnEAAAA=
-X-Change-ID: 20261130-av1-mono-flag-d6f4a2a921be
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796473117; l=1823;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=wj/7MSvRbzYkJrdWXXBqtN55zELqMyGMhpXbxaybvD0=;
- b=L5pZRfq7gjkPdTr1vTwF/N2jIlTTzQQh/DOEDgh6goxEMFQhVavnOK5UNdEtO2oF/Q1/5wyDZ
- gbYNVOY3fE+AmE3OTBn0e/Cr4pKgFCB5berRb/cffAQ3NwebuRVCRm0
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/43NTW7CMBBA4atYs86g8U9Sk1XvUXXhOJPElewg2
+ 0StUO5ewQYhFrB9i+9doHAOXKAXF8i8hRLWBL0wjQC/uDQzhhF6AYpUJ0l1mM+l4pgjzhyxLJE
+ jhnhac+URy1zRtt440w6srIZGwCnzFH5vh6/vRsASSl3z3224yWt9394kEupukq3zTGaQnz8uJ
+ Xc+JK5wxTd1B6Uyr0GFhEQ0fbij94Mdn0B9BxXp16BGQuudPmq2mhU9gPu+/wM3eV9ZcQEAAA=
+ =
+X-Change-ID: 20261026-rust-drm-gem-shmem-imported-sgt-85c4a45be283
+To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Sami Tolvanen <samitolvanen@google.com>, Lyude Paul <lyude@redhat.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>
+Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, nova-gpu@lists.linux.dev, 
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+ Janne Grunau <j@jannau.net>, stable@vger.kernel.org, 
+ Deborah Brouwer <deborah.brouwer@collabora.com>, 
+ stable+noautosel@kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4280; i=j@jannau.net;
+ s=yk2025; h=from:subject:message-id;
+ bh=ZMrEplcZQgEmqvkgP4S3CbJVbLA/HPBmYfSppgf3Kxw=;
+ b=owGbwMvMwCW2UNrmdq9+ahrjabUkhmwRvgdh6555P2/lX2noNfn6t9tCC6Sr9HfsF5D2awt3F
+ ow6fk6lo5SFQYyLQVZMkSVJ+2UHw+oaxZjaB2Ewc1iZQIYwcHEKwEQmfGFkeMZz4vGPB7fC95yt
+ zW95eD7qXIQsc0Bzz2NLjz2LVefcmMXIcGfDXeaKnqNPdBNfhK5nrX2ddaFP8uaquetXR1xTO3I
+ mnAEA
+X-Developer-Key: i=j@jannau.net; a=openpgp;
+ fpr=8B336A6BE4E5695E89B8532B81E806F586338419
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+Hej,
 
-The decoder's monochrome flag is always cleared, so a 4:0:0 stream is
-parsed as 4:2:0 and decodes to garbage. Set it from the sequence header.
+this series is triggered by the discussion of gem/shmem.rs SGTableMap
+issues in [1] which has an additional issue with imported objects.
+Imported objects are supported since GEM shmem's AllocOps use
+drm_gem_shmem_prime_import_sg_table() as gem_prime_import_sg_table which
+sets the same function pointer field in struct drm_driver.
 
-Fixes: 727a400686a2 ("media: verisilicon: Add Rockchip AV1 decoder")
-Cc: stable@vger.kernel.org
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+The code is broken in two ways. SGTableMap::drop() calls
+__drm_gem_shmem_free_sgt_locked() uncondiftionally which it must not do
+for imported objects as the object does not own `sgt`.
+The second issue is that the imported object is allocated by
+__drm_gem_shmem_create() with sizeof(struct drm_gem_shmem_object) as
+size instead of the size of Rust's Object<T>.
+
+The first issue is fixed in the Asahi downstream driver together with a
+drm_gem_is_imported() wrapper change taken from the Tyr downstream
+driver.
+The second issue is fixed by avoiding to allocate Rust GEM objects
+from C. In addition to size issue v1 addressed Rust gem objects may
+contain fields with non-trivial `Drop` implementations. Those fields
+won't be destroyed in error paths in C code which "destroys" the objects
+with `kfree(obj)`. Solve this by re-implementing
+gem_prime_import_sg_table() in Rust.
+The same issues apply to drm_gem_shmem_dumb_create(). As Asahi and Tyr
+as render only devices do not use the `dumb_create` callback just drop
+it. When a future driver uses the callback drm_gem_shmem_dumb_create()
+needs to be re-implemented in Rust as well.
+
+The series is tested in the Asahi downstream driver. As the prime import
+code path is unused in-tree I marked the fixes as not suitable for stable
+backports. The known downstream users of the code are aware of the
+issues and carry fixes downstream. I don't expect new Rust DRM drivers
+to be based on (old) stable trees.
+
+Link: https://lore.kernel.org/rust-for-linux/20261019-rust-shmem-fixes-v1-1-3f7f6de5b5e7@google.com/ [1]
+Signed-off-by: Janne Grunau <j@jannau.net>
 ---
-Tested on an Orange Pi 5 (RK3588S) with fluster av1-1-b8-24-monochrome
-and av1-1-b10-24-monochrome: luma is bit-exact (was wrong). The chroma
-planes of NV12/P010 are not written; a GREY format follows separately.
+Changes in v4:
+- Update shmem documentation as proposed by Alice
+- reordered commits so that the documentation update folded into the "Do
+  not free SG table of imported objects" change preceedes the
+  prime_import_sg_table() implementation
+- use "`private` parameter" in commit message as suggested by Daniel
+- imported Alice's and Daniel's Reviewed-by tags
+- rebased onto drm-rustr-next commit ab51a68d2c0e ("drm/tyr: vm: check
+  the remaining length in pt_unmap()") to avoid resolve in
+  SGTableMap<T>::new() documentation
+- Link to v3: https://lore.kernel.org/r/20261203-rust-drm-gem-shmem-imported-sgt-v3-0-8ca393e83e20@jannau.net
 
-Developed with Claude (Anthropic), which wrote the code and the commit
-messages. I reviewed every change.
+Changes in v3:
+- Bind AllocImpl's Driver to Self
+- Import Alice's Reviewed-by and Deborah's Tested-by:
+- Link to v2: https://lore.kernel.org/r/20261124-rust-drm-gem-shmem-imported-sgt-v2-0-000f7a9ccb8d@jannau.net
+
+Changes in v2:
+- Switch to Rust gem_prime_import_sg_table() implementation
+- Drop unsound drm_gem_shmem_dumb_create() as well
+- Add `#[inline] annotation to BaseObject::is_imported()
+- Drop typoed mail address from To:
+- Added Alice's Reviewed-by tags
+- Link to v1: https://lore.kernel.org/r/20261026-rust-drm-gem-shmem-imported-sgt-v1-0-36f15ace04b1@jannau.net
+
 ---
- drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Janne Grunau (4):
+      rust: drm: gem: shmem: Do not use drm_gem_shmem_dumb_create()
+      rust: drm: gem: shmem: Do not free SG table of imported objects
+      drm/gem/shmem: Initialize private objects via drm_gem_shmem_init() too
+      rust: drm: gem: shmem: Implement prime_import_sg_table callback
 
-diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-index f143df99cdb5..6c8c3f7de2dc 100644
---- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-+++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-@@ -1259,7 +1259,8 @@ static void rockchip_vpu981_av1_dec_set_parameters(struct hantro_ctx *ctx)
- 		hantro_reg_write(vpu, &av1_force_interger_mv,
- 				 !!(ctrls->frame->flags & V4L2_AV1_FRAME_FLAG_FORCE_INTEGER_MV));
- 
--	hantro_reg_write(vpu, &av1_blackwhite_e, 0);
-+	hantro_reg_write(vpu, &av1_blackwhite_e,
-+			 !!(ctrls->sequence->flags & V4L2_AV1_SEQUENCE_FLAG_MONO_CHROME));
- 	hantro_reg_write(vpu, &av1_delta_q_res_log, ctrls->frame->quantization.delta_q_res);
- 	hantro_reg_write(vpu, &av1_delta_q_present,
- 			 !!(ctrls->frame->quantization.flags
+Sami Tolvanen (1):
+      rust: drm: gem: add an is_imported() accessor
 
+ drivers/gpu/drm/drm_gem_shmem_helper.c |  34 +++++-----
+ drivers/gpu/drm/nova/gem.rs            |   4 ++
+ drivers/gpu/drm/tyr/gem.rs             |   4 ++
+ include/drm/drm_gem_shmem_helper.h     |   3 +-
+ rust/helpers/drm.c                     |   6 ++
+ rust/kernel/drm/driver.rs              |   2 +-
+ rust/kernel/drm/gem/mod.rs             |  17 +++++
+ rust/kernel/drm/gem/shmem.rs           | 116 +++++++++++++++++++++++++++++----
+ 8 files changed, 152 insertions(+), 34 deletions(-)
 ---
-base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
-change-id: 20261130-av1-mono-flag-d6f4a2a921be
+base-commit: ab51a68d2c0e39c3df01d48e5c19aefc2ae6b50a
+change-id: 20261026-rust-drm-gem-shmem-imported-sgt-85c4a45be283
 
 Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
-
+-- 
+Janne Grunau <j@jannau.net>
 
