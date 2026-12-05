@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796453468;
-	b=liD6/V6QVIil3Hrn27WTK+avrUyyKWo6nZzo10cebzpKEXUK+IVJSurKPdoYOLaL4iT4
-	 CIhyNQe+TGKLyhPA/Z4F3aLfPMcDddeeiWf7XQQ6i1jRYtj86w8JSmF/sHVhahI+SUDBS
-	 lKC9grDhaF3Lvq0iiNcrJktPPR4DWatuQcnELrTnGluGEaN4RyL+/9vEAihNUoWahsgHl
-	 BE9gSg1ad2zaT9WizbyQ9xpkBT+uQq/w/21HgWGBgd0iCLZHTmoRQ+ZRn5G0bO1fF2diP
-	 izHqsvjNgL7xttapXF4TcBfEKIyPvhbJJcDxz68/+GWiuzsVfQ5+j/XkcpuGBV/oMRA==
+	t=1796453469;
+	b=hJ91C5t1r0cJkGLnulWB2fyndrQ1s94r5RqF1Etn143o1jhF0Xfhi3xvDaO0tas6a0Fa
+	 U4YrFM9j1bFiBpiITpYLdeJvx0hFsXTPyJvv2dxycc1MibVsw2ysP15T9Q2olQzWPEpNH
+	 RCNFKjXVMZ7DL6KUmxdaKU5y4WRN9AzPWQxlxGFnwkO/YJrM2mQ2Nd7f67IFCu6meAdX9
+	 NFfYoqXTBVeVxaCGb2Vazjft7QbTv3LXY1D1q1Jr2GkkTyjt/6+RJKfmBbpPGijO76X+J
+	 0gZqDi4nBM1++oIMS0BSkx9Kh2l/kT7EaDtkwM6Thz5W4WEYDmQXsVcCJHxYoXCbh+g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453469;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LBNlOnyj+ds1VsvmsrZTwxGoq8+x6ANtoupaXEJgf/w=;
-	b=KgMdo9mQnd2NsWSgOXKMfsoCwhz/H7/vyb1Itx8HDrpj36/xSG+WiO2YOCW42Sk5RpyV
-	 IXcXD9AwFXKO8ym8xw4eChjtKKJoyjcGlDiklC9BHnL9b8DkYGQdH9PmyMmwrZBI33eHw
-	 hFAPBxI/ULleZPaxGo5YzWgrxB5gwzSlgrRxio6S0+XKgmDxPHVs7rXiZz1Im/3nLJodr
-	 +0qMX82tC84aGOozfEAs0T+rYq6+lr3IRbAo8zpBtOHK18iq0nY9m6aj7DPrRFDTPiwMK
-	 WByEbCj0SeJRwXJYJbu31qOTEHvVCWIccuFDg/ODhtiI8cJBL3yhUXjNt5E9GO5Arlw==
+	bh=ozZRugbDnypruBhfr1ZnZMKDXPG+m9w6GIw39Q5V3hM=;
+	b=dfe7NHmkHSglH2GCoQz3RlM6NltxEeVTV13T+qi5XuNDx2HjFZ7cHyoGl/fEHzut/jPp
+	 BvzhAdAGCRNHSZTDUA5mPx8+C0Yssh6eCUWugsFJ1SiqeCV02a92tpGmnPPkSb6nLOYwv
+	 r/O9MX1EcwuEIB9JCwVDTj50hYeDkH1M2sRhkXupZ01o93A2ByNqHtNr1m88wwIEobJis
+	 VjHYnhmbJXkfSOgz7dITfg4GC994riev0RZ/NSHQ9WQZfDM4rMjDV196jPVXS1z4atLBz
+	 mVZLVpUUUTZTYIQAj9weWZVCWtWpMJGxj+hSiQz6ulBwrMVuu/RAi+mr6QxHE971Xwg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AKtDNn2h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DOq1L/iM";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 959EF606A68E;
-	Sat,  5 Dec 2026 06:51:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B96606A6AC;
+	Sat,  5 Dec 2026 06:51:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AKtDNn2h
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DOq1L/iM
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796453468;
-	b=bFl/zT5PbUeGBwhW7RJmQpnE99ZS/0hKUdIDAdL+uTxK6hdJoG7WIMIem+u+l2xHjLr0
-	 3fGBlcuVXGbuTsaUzKNewMDNyXrqA6yWkFNQdv8bILronzXYkcRhTLaRgFZCkEillRyYd
-	 warIZ8iQxOtJf6R1n9USzjb6XO6s2uyrsfSTOmdq4VXhPqkoG6h4kYq4QeDmwVSFhM5nm
-	 y4d3ZqjaKvBD3hSlQMINihvopo4GrP2kn9SNPVkbrw2tZvpd43+Xl5wNzrtrloRBVfDEy
-	 YsY/VAhjehDnZULfzmlUeMLViweSuWwZky/TYVPmU9QqA87xfZhYsGWaepSSzHyr9Bg==
+	t=1796453469;
+	b=LzgDxq1FCb97PTJSkDatnXZyOhgL45hgxIfiq8fbP81hOsIJZza+Dei1lmJ4gHGXfu13
+	 NbK//CsGNobvIGISO0hzVwpbDOF9jDIN9r7ZiPNcvw88JKkMFemkMgFw518n5bNKA5Bc3
+	 Xc/rK8TcVQ/mwo/fJBZD8C9E02tHY3NL5mUM6i+zQxxFniQmORUtsUNAyCl3TBOMB/9Lz
+	 XNW1Sb8ds3IWXskptufv+aeeYG/3/0/49ONw/qhmJ7k76rXr/d9q48smYwde1T00bK4Yb
+	 Fj2z14a/ZfT9O7d4416/aXL5tQJz+8W0LNt+DSbMzPuRcP/Kxx9qJlD5QwcorDhztsg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796453468;
+	c=relaxed/relaxed; t=1796453469;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LBNlOnyj+ds1VsvmsrZTwxGoq8+x6ANtoupaXEJgf/w=;
-	b=gUTJQKRwmwPQ9jZwHxB6bZeKw0ZY6qPG3nBP6tVhGKMhCelRnO23l7KhlV2K0vrJBcW6
-	 YB/0OPc1bOj7fTSEDAmN23TvYisEqt9deOJj3Ge8X6NdRBNGubbcRA+ACaTuThO2DyH4D
-	 mjnnq/jD6YeI0UzgovtWj3CaGPWKXaWy4sEwjf5ibYIDyv8+VyGCQrn8Q9gGUyFely0ue
-	 zU6+hQLTzHcW1QgjKPq8hCoqGkZ/GgpMNwke5HVgUDB6TZzFxIUulbV1H0Sj/5krF4rNR
-	 RvKDSYbNFFzMI0PGQsU6iUgJW0D5h/xBWJr8Z19yhqVnxuP4mRyPg7qcwgI8mp2LMcg==
+	bh=ozZRugbDnypruBhfr1ZnZMKDXPG+m9w6GIw39Q5V3hM=;
+	b=J9fbXjVIlYNXjhyum7dJCVYIsWBSowBfcDeHs0gVdBYj40JA/VKrDCuSkNJpPnsQrFuC
+	 nWIZnzKtiMxXWq3HjCN8PepskzkKK3x9ANXdn0k0E4NqlU9JGk1IIokwI7RrbF7fccfrI
+	 C77K0/Si2JFsH1Vzhw9obGeB2yXK4cXZ/wmCoVkmr4pbF3cXDrUie9ivIVHyW5+g9nV2W
+	 ZbDAcSzu8KbSgPxwv39JRFs4fEs4WQpX6aa/KcV0bVYAFvtsFHicDTuvG+WvrFl8s7aRh
+	 xYEiXdCALqi2jj1ZAAhY9Bo/6lnLnls89V+ly1nRmu6Jtqtb1ZqJw3gB2YsMm3X9wpw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A6F161F0092B;
-	Sat,  5 Dec 2026 06:51:07 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 37E311F00A18;
+	Sat,  5 Dec 2026 06:51:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796453468;
-	bh=LBNlOnyj+ds1VsvmsrZTwxGoq8+x6ANtoupaXEJgf/w=;
+	s=k20260515; t=1796453469;
+	bh=ozZRugbDnypruBhfr1ZnZMKDXPG+m9w6GIw39Q5V3hM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=AKtDNn2h24NO2++RhG+0/TNFfA95mi3DZi79eo/eTgNEGVlGKeiIUvFYlbP1h98dO
-	 DV4l+aBs98vWmL2oZArIIO4xSljH/UyqCku22r+L4L0Q/tb4j6Q7lBDpm86B6gbUH2
-	 X4kSLpJvKGO7tBMAmSvfjEpJkciUZ4yyX2tTI0KW64F3qRBTSJ7/SAa4G6aQosijwe
-	 KdxUQcoS0vv+GTgEBd1bj7P+GVI5+0LmTgcsdeVc4gsL7EwjHhgcCUxpN6kpkwSiq/
-	 X/G1mWCf4NMZpqv2mYjakjq+8L6KZ7xw/1tovTksG5zqqj6ehfsVr85GsAGkEvF8fk
-	 QBwfWacVyRRUQ==
+	b=DOq1L/iM7QjfG3JtcWCvd8yoWY1ignumdHOwQ9zrMpXyQOJpKEpXJWsG9zmDxwR3g
+	 dswE90WyCWcoS3kFvbn36i5+FkK/4bBkn8lCr1fhSRO/Gx9cwNAg0RWGeLS6N25ZCn
+	 GZi9fAqo1ENSUfvgG1+xjoeZLyDt1tIgX0tMPSbhPB0RDZLcdif1OVgorSu7C8+uq2
+	 cln9eatFeE29TeXOyu5Hy+Hfi02BXjxvc+EWBUAKwsM/84CPfmcgABzsY8PIVtM77I
+	 XUnFXQdPP/zKQelVP7y0MbP1zqiA5bmbEqCDEKCPiLuL07U3QW1P/NLVH+chFtnPrj
+	 avLvilkDitq7g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9A4EC501DD;
+	by lkml.kernel.org (Postfix) with ESMTP id E61E2501E5;
 	Sat,  5 Dec 2026 06:51:06 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sat, 05 Dec 2026 06:51:09 +0000
-Subject: [PATCH v3 5/7] accel/rocket: Reset the core at unbind
+Date: Sat, 05 Dec 2026 06:51:11 +0000
+Subject: [PATCH v3 7/7] accel/rocket: Move open files off a core at unbind
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-rocket-fixes-v3-5-e5032fa408a3@gmail.com>
+Message-Id: <20261205-rocket-fixes-v3-7-e5032fa408a3@gmail.com>
 References: <20261205-rocket-fixes-v3-0-e5032fa408a3@gmail.com>
 In-Reply-To: <20261205-rocket-fixes-v3-0-e5032fa408a3@gmail.com>
 To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>
@@ -99,11 +99,11 @@ Cc: Heiko Stuebner <heiko@sntech.de>,
  linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
  stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796453465; l=3110;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796453465; l=9215;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=gGPGAXvcHdZGCVDGnFTs/b73ZyqcJhBpqURt4NX1v5E=;
- b=97szEs4gO6dYDPym/8bFcvVmzwFrkfw8pt4/y76n0JXkI1eOlo97Vm8WcqQK5p4eLra4/f4xJ
- 6t/xKNx8ZOyA47jyn4/LBbOFaiVYjCFntxJO9+6/SttY45hN+AxQXD+
+ bh=Ur81oPIibUhI6n4TpNi4nye6b20LaeU2zjbJu9yKDZY=;
+ b=KEXjCpyEgnL43CFAo2A3s24SZG1NGjbOktmo/a2HrASDQqPO51UqPV3QaDRtgC4/MuXwXW7O7
+ z7vgcK7dw+VAeR14CphJ7AmMFkw+KH4202GgWYLEtx4rrM5b3f/VKnB
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -114,92 +114,281 @@ Content-Transfer-Encoding: 7bit
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-drm_sched_fini() leaves the job on the NPU running. If it completes
-before devres frees the interrupt, rocket_job_handle_irq() detaches
-a NULL IOMMU group. If it hangs, its fence never signals and a file
-close waiting for it blocks forever.
+A file's scheduler entity can stay on the run queue of a core that is
+unbound. drm_sched_fini() frees that run queue, and the next submit or
+the file's close then uses it. Jobs queued on that core never run.
 
-Reset the core before stopping the scheduler, as on a timeout, and
-do not start jobs after that. Timeouts from then on leave the core to
-that reset, so none restarts the scheduler during drm_sched_fini().
+At unbind and bind, destroy each open file's entity, which waits until
+its queued jobs have started (those for the unbound core fail with
+-ENODEV), and build it again on the cores that are up. Wait for the
+file's last job before the rebuild: close waits only for that one, and
+the new entity could run another job next to it.
+Jobs submitted on a file left with no core are dropped (-ENODEV inside;
+rocket_ioctl_submit() returns it only with commit 3185975d75f8
+("accel/rocket: Propagate job submission errors")).
+
+Keep sched_lock and the core array until the DRM device is released,
+as files closed after the last core is unbound still use them.
 
 Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
 Cc: stable@vger.kernel.org
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- drivers/accel/rocket/rocket_core.h |  2 ++
- drivers/accel/rocket/rocket_job.c  | 17 +++++++++++++++++
- 2 files changed, 19 insertions(+)
+ drivers/accel/rocket/rocket_core.c   |   2 +
+ drivers/accel/rocket/rocket_device.c |   7 ++-
+ drivers/accel/rocket/rocket_device.h |   2 +
+ drivers/accel/rocket/rocket_drv.h    |   6 ++
+ drivers/accel/rocket/rocket_job.c    | 106 +++++++++++++++++++++++++++++------
+ drivers/accel/rocket/rocket_job.h    |   1 +
+ 6 files changed, 105 insertions(+), 19 deletions(-)
 
-diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/rocket_core.h
-index 0b7e82ae7ef2..6bbdba221e9e 100644
---- a/drivers/accel/rocket/rocket_core.h
-+++ b/drivers/accel/rocket/rocket_core.h
-@@ -64,6 +64,8 @@ struct rocket_core {
- 		atomic_t pending;
- 	} reset;
+diff --git a/drivers/accel/rocket/rocket_core.c b/drivers/accel/rocket/rocket_core.c
+index e51b64845a8b..f49efc18a66e 100644
+--- a/drivers/accel/rocket/rocket_core.c
++++ b/drivers/accel/rocket/rocket_core.c
+@@ -95,6 +95,8 @@ int rocket_core_init(struct rocket_core *core)
  
-+	bool removing;
+ 	dev_info(dev, "Rockchip NPU core %d version: %d\n", core->index, version);
+ 
++	rocket_job_reinit_entities(core->rdev);
 +
- 	struct drm_gpu_scheduler sched;
- 	u64 fence_context;
- 	u64 emit_seqno;
-diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
-index d83306eaeb86..b44101800f85 100644
---- a/drivers/accel/rocket/rocket_job.c
-+++ b/drivers/accel/rocket/rocket_job.c
-@@ -330,6 +330,9 @@ static struct dma_fence *rocket_job_run(struct drm_sched_job *sched_job)
- 	if (unlikely(job->base.s_fence->finished.error))
- 		return NULL;
- 
-+	if (READ_ONCE(core->removing))
-+		return ERR_PTR(-ENODEV);
-+
- 	/*
- 	 * Nothing to execute: can happen if the job has finished while
- 	 * we were resetting the NPU.
-@@ -453,6 +456,10 @@ static enum drm_gpu_sched_stat rocket_job_timedout(struct drm_sched_job *sched_j
- 	struct rocket_device *rdev = job->rdev;
- 	struct rocket_core *core = sched_to_core(rdev, sched_job->sched);
- 
-+	/* The reset work queued by rocket_job_fini() resets the core */
-+	if (READ_ONCE(core->removing))
-+		return DRM_GPU_SCHED_STAT_NO_HANG;
-+
- 	dev_err(core->dev, "NPU job timed out");
- 
- 	atomic_set(&core->reset.pending, 1);
-@@ -466,6 +473,7 @@ static void rocket_reset_work(struct work_struct *work)
- 	struct rocket_core *core;
- 
- 	core = container_of(work, struct rocket_core, reset.work);
-+	atomic_set(&core->reset.pending, 1);
- 	rocket_reset(core, NULL);
+ 	return 0;
  }
  
-@@ -514,6 +522,7 @@ int rocket_job_init(struct rocket_core *core)
- 	int ret;
+diff --git a/drivers/accel/rocket/rocket_device.c b/drivers/accel/rocket/rocket_device.c
+index efd004194c1a..26a65e1b8a24 100644
+--- a/drivers/accel/rocket/rocket_device.c
++++ b/drivers/accel/rocket/rocket_device.c
+@@ -2,6 +2,7 @@
+ /* Copyright 2024-2025 Tomeu Vizoso <tomeu@tomeuvizoso.net> */
  
- 	INIT_WORK(&core->reset.work, rocket_reset_work);
-+	core->removing = false;
- 	spin_lock_init(&core->fence_lock);
- 	mutex_init(&core->job_lock);
+ #include <drm/drm_drv.h>
++#include <drm/drm_managed.h>
+ #include <linux/array_size.h>
+ #include <linux/clk.h>
+ #include <linux/dma-mapping.h>
+@@ -33,7 +34,7 @@ struct rocket_device *rocket_device_init(struct platform_device *pdev,
  
-@@ -553,6 +562,14 @@ int rocket_job_init(struct rocket_core *core)
+ 	rdev->max_cores = num_cores;
  
- void rocket_job_fini(struct rocket_core *core)
+-	rdev->cores = devm_kcalloc(dev, num_cores, sizeof(*rdev->cores), GFP_KERNEL);
++	rdev->cores = drmm_kcalloc(ddev, num_cores, sizeof(*rdev->cores), GFP_KERNEL);
+ 	if (!rdev->cores)
+ 		return ERR_PTR(-ENOMEM);
+ 
+@@ -43,10 +44,12 @@ struct rocket_device *rocket_device_init(struct platform_device *pdev,
+ 	if (err)
+ 		return ERR_PTR(err);
+ 
+-	err = devm_mutex_init(dev, &rdev->sched_lock);
++	err = drmm_mutex_init(ddev, &rdev->sched_lock);
+ 	if (err)
+ 		return ERR_PTR(-ENOMEM);
+ 
++	INIT_LIST_HEAD(&rdev->files);
++
+ 	err = drm_dev_register(ddev, 0);
+ 	if (err)
+ 		return ERR_PTR(err);
+diff --git a/drivers/accel/rocket/rocket_device.h b/drivers/accel/rocket/rocket_device.h
+index c62d56701069..4ee8935def26 100644
+--- a/drivers/accel/rocket/rocket_device.h
++++ b/drivers/accel/rocket/rocket_device.h
+@@ -16,6 +16,8 @@ struct rocket_device {
+ 	struct drm_device ddev;
+ 
+ 	struct mutex sched_lock;
++	/* Open files, under @sched_lock */
++	struct list_head files;
+ 
+ 	struct rocket_core *cores;
+ 	unsigned int num_cores;
+diff --git a/drivers/accel/rocket/rocket_drv.h b/drivers/accel/rocket/rocket_drv.h
+index f7a77ea98467..cfd76b2428e8 100644
+--- a/drivers/accel/rocket/rocket_drv.h
++++ b/drivers/accel/rocket/rocket_drv.h
+@@ -24,8 +24,14 @@ struct rocket_file_priv {
+ 
+ 	struct rocket_vm *vm;
+ 
++	struct list_head node;
++
+ 	struct drm_gpu_scheduler **scheds;
++	unsigned int num_scheds;
+ 	struct drm_sched_entity sched_entity;
++	/* Serialises @sched_entity changes at close, core unbind and bind */
++	struct mutex entity_lock;
++	bool closed;
+ 
+ 	struct dma_fence *last_job_fence;
+ };
+diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
+index 53f0751d7a1e..7ad593984d3a 100644
+--- a/drivers/accel/rocket/rocket_job.c
++++ b/drivers/accel/rocket/rocket_job.c
+@@ -232,6 +232,11 @@ static int rocket_job_push(struct rocket_job *job)
+ 		goto err;
+ 
+ 	scoped_guard(mutex, &rdev->sched_lock) {
++		if (!job->file_priv->num_scheds) {
++			ret = -ENODEV;
++			goto err_unlock;
++		}
++
+ 		drm_sched_job_arm(&job->base);
+ 
+ 		job->inference_done_fence = dma_fence_get(&job->base.s_fence->finished);
+@@ -520,6 +525,62 @@ static irqreturn_t rocket_job_irq_handler(int irq, void *data)
+ 	return IRQ_WAKE_THREAD;
+ }
+ 
++/* Build the entity on the cores that are up. Called with sched_lock held. */
++static int rocket_job_entity_init(struct rocket_file_priv *rocket_priv)
++{
++	struct rocket_device *rdev = rocket_priv->rdev;
++	unsigned int core, n = 0;
++	int ret;
++
++	for (core = 0; core < rdev->max_cores; core++) {
++		struct rocket_core *c = &rdev->cores[core];
++
++		if (!READ_ONCE(c->removing) && drm_sched_wqueue_ready(&c->sched))
++			rocket_priv->scheds[n++] = &c->sched;
++	}
++
++	if (!n)
++		return -ENODEV;
++
++	ret = drm_sched_entity_init(&rocket_priv->sched_entity,
++				    DRM_SCHED_PRIORITY_NORMAL,
++				    rocket_priv->scheds, n, NULL);
++	if (!ret)
++		rocket_priv->num_scheds = n;
++
++	return ret;
++}
++
++/*
++ * Rebuild every open file's entity on the cores that are up. The flush in
++ * drm_sched_entity_destroy() runs the queued jobs; those for a removing
++ * core fail.
++ */
++void rocket_job_reinit_entities(struct rocket_device *rdev)
++{
++	struct rocket_file_priv *rocket_priv;
++
++	guard(mutex)(&rdev->sched_lock);
++
++	list_for_each_entry(rocket_priv, &rdev->files, node) {
++		guard(mutex)(&rocket_priv->entity_lock);
++
++		if (rocket_priv->closed)
++			continue;
++
++		if (rocket_priv->num_scheds) {
++			drm_sched_entity_destroy(&rocket_priv->sched_entity);
++			rocket_priv->num_scheds = 0;
++
++			/* Close waits only for last_job_fence: no second job on the NPU */
++			if (rocket_priv->last_job_fence)
++				dma_fence_wait(rocket_priv->last_job_fence, false);
++		}
++
++		rocket_job_entity_init(rocket_priv);
++	}
++}
++
+ int rocket_job_init(struct rocket_core *core)
  {
-+	/*
-+	 * drm_sched_fini() leaves the job on the NPU. Reset the core on the
-+	 * timeout queue, after any running timeout; that cancels pending jobs.
-+	 */
-+	WRITE_ONCE(core->removing, true);
-+	queue_work(core->reset.wq, &core->reset.work);
-+	flush_work(&core->reset.work);
+ 	struct drm_sched_init_args args = {
+@@ -581,6 +642,9 @@ void rocket_job_fini(struct rocket_core *core)
+ 	queue_work(core->reset.wq, &core->reset.work);
+ 	flush_work(&core->reset.work);
+ 
++	/* drm_sched_fini() frees the run queues the entities are on */
++	rocket_job_reinit_entities(core->rdev);
 +
  	drm_sched_fini(&core->sched);
  
  	cancel_work_sync(&core->reset.work);
+@@ -590,40 +654,48 @@ void rocket_job_fini(struct rocket_core *core)
+ int rocket_job_open(struct rocket_file_priv *rocket_priv)
+ {
+ 	struct rocket_device *rdev = rocket_priv->rdev;
+-	struct drm_gpu_scheduler **scheds = kmalloc_objs(*scheds,
+-							 rdev->num_cores);
+-	unsigned int core;
+ 	int ret;
+ 
+-	if (!scheds)
++	rocket_priv->scheds = kmalloc_objs(*rocket_priv->scheds, rdev->max_cores);
++	if (!rocket_priv->scheds)
+ 		return -ENOMEM;
+ 
+-	for (core = 0; core < rdev->num_cores; core++)
+-		scheds[core] = &rdev->cores[core].sched;
++	mutex_init(&rocket_priv->entity_lock);
+ 
+-	ret = drm_sched_entity_init(&rocket_priv->sched_entity,
+-				    DRM_SCHED_PRIORITY_NORMAL,
+-				    scheds,
+-				    rdev->num_cores, NULL);
+-	if (ret)
+-		kfree(scheds);
+-	else
+-		rocket_priv->scheds = scheds;
++	guard(mutex)(&rdev->sched_lock);
+ 
+-	return ret;
++	ret = rocket_job_entity_init(rocket_priv);
++	if (ret) {
++		mutex_destroy(&rocket_priv->entity_lock);
++		kfree(rocket_priv->scheds);
++		return ret;
++	}
++
++	list_add(&rocket_priv->node, &rdev->files);
++
++	return 0;
+ }
+ 
+ void rocket_job_close(struct rocket_file_priv *rocket_priv)
+ {
+-	struct drm_sched_entity *entity = &rocket_priv->sched_entity;
++	struct rocket_device *rdev = rocket_priv->rdev;
++
++	scoped_guard(mutex, &rocket_priv->entity_lock) {
++		if (rocket_priv->num_scheds)
++			drm_sched_entity_destroy(&rocket_priv->sched_entity);
++		rocket_priv->num_scheds = 0;
++		rocket_priv->closed = true;
++	}
+ 
+-	drm_sched_entity_destroy(entity);
++	scoped_guard(mutex, &rdev->sched_lock)
++		list_del(&rocket_priv->node);
+ 
+ 	if (rocket_priv->last_job_fence) {
+ 		dma_fence_wait(rocket_priv->last_job_fence, false);
+ 		dma_fence_put(rocket_priv->last_job_fence);
+ 	}
+ 
++	mutex_destroy(&rocket_priv->entity_lock);
+ 	kfree(rocket_priv->scheds);
+ }
+ 
+diff --git a/drivers/accel/rocket/rocket_job.h b/drivers/accel/rocket/rocket_job.h
+index 27db6f861250..ff9756cf09cb 100644
+--- a/drivers/accel/rocket/rocket_job.h
++++ b/drivers/accel/rocket/rocket_job.h
+@@ -48,6 +48,7 @@ int rocket_ioctl_submit(struct drm_device *dev, void *data, struct drm_file *fil
+ 
+ int rocket_job_init(struct rocket_core *core);
+ void rocket_job_fini(struct rocket_core *core);
++void rocket_job_reinit_entities(struct rocket_device *rdev);
+ int rocket_job_open(struct rocket_file_priv *rocket_priv);
+ void rocket_job_close(struct rocket_file_priv *rocket_priv);
+ int rocket_job_is_idle(struct rocket_core *core);
 
 -- 
 2.55.0
