@@ -1,87 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796481071;
-	b=3ZfB/oMCzcm3wqf+tLX902NojuzfyOm3SV1UCRgHGuijiziu+U1UvnotqRrv6IJAOtl+
-	 1fh9mV/ywpLn4J2EEfM+HvhZVSAj4B5hXKjB48Z7fVnDmNPO6gA6oeVU1YBbDpVv6ChH8
-	 8+VJ6eB5G1ycKORrOspB2ayZi3Cqp7Ce4Sjxy1Bx5wghAMl+ndqN5wZtzgdYqdJdrwsIx
-	 +Gs3a0axxa/CH4FocBjCDufPPeCMYxT59tuWwJhnZYwblKbEV61onYYoM9/jzA6mrGr8a
-	 +/GyII0yDbNyrPvEwdAFRbcpkR9WbxRtv+hJTADiPsNxQ3eCT5bg5zkhp9VdAs2N0uA==
+	t=1796481989;
+	b=QuEScq0OuivHOwy3W1IMEWGtcE0MXGOFxfgrqf5j03uezGaVBvZWixvw2gVBuc0mv3kU
+	 cdto7CqcNwdnsda0AjPXbAP2stAzAdXtQeHB4FYaM+ICBqJXC1Kzsa1VVhf19eYEzPt7h
+	 5+8AStWxrC04/Wwl40MJw126mK+WwElSo5z3oGoslGqVrBMSm77wMXw3mOrplfuhKPEAv
+	 7/r4D0FbKZSpFuUN5k5ikp5Zv7ga2hwZsuXiZM/CnBg3ksCQqxkNeVDlx9TJJOjG5ZUMn
+	 ys53RyJYBjFRvNBL8kDx/8/ll3V1Ll3nYAKOdpWZI5Ks+1bdGUENJ149QthVJlDDLRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796481071;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Organization:Content-Type:
-	 User-Agent:MIME-Version;
-	bh=oVckJ82vKRgge4bS+Qv10d3JDYC/FWXzQlvmuzoefek=;
-	b=lkmodUdf2eb0vjhRnGNVdFLpCgY8wiYNi671+6XQHOR/x/cE70ISKQ5uwXm4Oejtubgj
-	 fwKD9FBAzqDv+h90007fSsu/eTgMzhQPprctbbUfKw8cOOEwVJ458Ig/oHqDbx8Rwwd19
-	 sSzfw2nkKNnZkecI5JmRoFxOSCX91/8ThMiB1nVC+tEkxBlRMjQzXCG1choCeir43wH+V
-	 7llWOC4AcelcFx0vvFksOksh5lsPHKRD9NxcaITNAV0sJH/Zkwruz0vvR4EJuQUv7J5WM
-	 AkJC7HKjnkYUgMbVMR+D/EmwBmTOJNQ1eaaG90Fmfttl+Lxf85cPGeppaF00rWTejDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796481989;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=zB7rzolG7T+giW92hUuckeFU1oV9dOnMjBfWlO/OGK4=;
+	b=24s61d+Vc1k9dfy4Q5hYbJLq+wkU5YQibmjg72iHaq/wz9SPjZS/pwhDSAiRTviZVytQ
+	 0fUVhhXAEzEkfjck1Zs51tZ5b7/zCXpXCdYotDTzAvBV+DWNFwoL0SIW0AMfIcspEo9ge
+	 6tAeIeZxYfItc5Wm0YIlRIANes9EpfcAui3OvqcXghx0uFvqebr2JO8xEqfX8BdzT5Su6
+	 VFlXtkdNjgkx9xAYe9TufuHBiKaQ968SB/XdCLabqHLXIDpMtcUhJxwY2C65dQ0da26BV
+	 3T03Z/zs/2sdrG6wDZaZuGnzpsHf0zdxJcD8wqL89DYelFc0YF/guR3BtqrlRF+8/jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=p93rHBNT;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dmarc=pass header.from=ragnatech.se;
+	spf=pass smtp.mailfrom=ragnatech.se;
+	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=tDLHtDoE;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=crnAtRPe;
+	arc=none smtp.remote-ip=103.168.172.154
+Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A005B606A322;
-	Sat,  5 Dec 2026 14:31:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A005B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1BBD606A682
+	for <linux-media@vger.kernel.org>; Sat,  5 Dec 2026 14:46:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1BBD606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=p93rHBNT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796481062;
-	bh=QJo6WmVVX4O63Kfw4U9OM8JhVL2p2o6BcXtwJb8Z/VY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=p93rHBNTGRl2+/mQAKwKRTWRH7em6iJllvwY6sr7jzjf6FgaGxue60gSOxpsqoOBO
-	 7WFUim962jE9FR+Y5I29fdFwMit++ZeIvdl2d0yIS8lsAzuG2y8iB04o9+OfzA6uNO
-	 q68THpjhM1O7wMs14KKmIS2in3r9t+lLvRMh2TuJyXtVwEG4o4xHfOZiYOQ88t//wL
-	 0uoi+v198eozPUjzkovxJbAqmAVR2SClggpHC3jFdKPsuJ7MkKFTotv5mP8H6X11G8
-	 oZSaXQ8+Uv0Fl8hsAJc+WPc2xXSDvpFZ2eBMVzr6tVvh03a05qyMcHK+Nxev5A5imE
-	 B2rMmB/0pTT5Q==
-Received: from [100.64.0.214] (unknown [100.64.0.214])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 289F117E0657;
-	Sat, 05 Dec 2026 15:31:01 +0100 (CET)
-Message-ID: <9cc224286c886c263a3908a6db664c795e8c2bca.camel@collabora.com>
-Subject: Re: [PATCH v5 0/2] media: verisilicon: Fix VDPU2 decoder error
- handling
-From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: aiyengar1990@gmail.com, Benjamin Gaignard
- <benjamin.gaignard@collabora.com>,  Philipp Zabel <p.zabel@pengutronix.de>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Heiko Stuebner	
- <heiko@sntech.de>, Jonas Karlman <jonas@kwiboo.se>, Boris Brezillon	
- <boris.brezillon@collabora.com>, Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Date: Sat, 05 Dec 2026 09:30:58 -0500
-In-Reply-To: <20261204-vdpu2-errreset-v5-0-ec5b097a5b0b@gmail.com>
-References: <20261204-vdpu2-errreset-v5-0-ec5b097a5b0b@gmail.com>
-Autocrypt: addr=nicolas.dufresne@collabora.com; prefer-encrypt=mutual;
- keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
- /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
- cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
- CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
- abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
- nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
- AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
- smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
- AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
- iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
- ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
- bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
-Organization: Collabora Canada
-Content-Type: multipart/signed; micalg="pgp-sha512";
-	protocol="application/pgp-signature"; boundary="=-4qPktg0LNPymPSadV8Va"
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=tDLHtDoE;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=crnAtRPe
+Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id C09B4140017D
+	for <linux-media@vger.kernel.org>; Sat,  5 Dec 2026 09:46:27 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-12.internal (MEProxy); Sat, 05 Dec 2026 09:46:27 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm3; t=1796481987; x=1796568387; bh=zB
+	7rzolG7T+giW92hUuckeFU1oV9dOnMjBfWlO/OGK4=; b=tDLHtDoEwCVdOlawAa
+	4/63EnQMKcufvKF4mDtMpc4QnCV/HNejs7zdTrBF4YqBGNwfbm9pHgY5zIk6zLXU
+	T9yV6AHUV+nv2AJ0tB6wrQXjlhKrn0JfiVoBYfUZjzsdL4oWztdNHYhyKOdtcQ+x
+	YOygnoNba6Ge3OZXZRw5DX+JxSort5/jGSvy4tP7KDqhIlE9Xn//oN1sPKxeK2vO
+	2zmh2gAWaq3ZtDupThjeW3wHLXVH5FmOml8OR81RkXUR2HLgXnofiAU9MfgB0DAh
+	gzMSrFEkbbXaZLoHqUnMRl8LIxk2qZkiIe0INzHvbnrGJp9iNi6EwAg/i1vpWwKy
+	q30A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1796481987; x=1796568387; bh=zB7rzolG7T+giW92hUuckeFU1oV9
+	dOnMjBfWlO/OGK4=; b=crnAtRPeMDG5vWmpmaunZygve9kaMjX7ur23smdrhurR
+	DpHb1+PIU9hwvq5JYdauvx8/5L+fHvkBR/cSSYYknESczAtyRVCAXnT5Fl8REh0f
+	TaHrMlICqQTv+l14czOA5JF/hp+1CS4tb8laglh4QyTzYuVobBBeW5/KpdGCt5Dp
+	0scQVQd8PjgLMae6jjTviBhz66DCFMF6IPp3JvVq5URQQglL0VpvOnCb+4xdLXBH
+	nzVPV25bD/HTM2m5ArjoplQdTAfEH/qbdSyQZm6taPq1/boMqHvgNaXglVZ5j2eq
+	wKIT0/sAKqMbyoeI7CSiyvhqPTMrSZDTBrWmE9F+VA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ragnatech.se a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796481987; d=ragnatech.se;
+	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
+	rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm3:rsa-sha256:C9w4RpOoRGUPQ44ZB67xUx/HUlTrv3TFu+5iL4SECkRNB6r
+	uc01NrHNGfMmkebCrzvmv1/kWfB7/Fr2ZA9f80Gr1v03qZZoE94a+gUjpW74EkF8
+	zSQhPpbGLJ0Z01nbdpquJH0dwnwBWvHEGBZ8cKWrIaVNo8xtLrWSDJwZJDqlW6V6
+	uNp+NW0re3zY8VzMk1IrmY7OFlqAbSSw+O7LOnA2vmC47VLp+pmSTDko3gWuEQx+
+	rS17vOuhHXHzyvjJEdFdxV6u7nDz1sF3VYk8CxjIDmgzJxgjQkNC+qOqVZcD6Rq/
+	z4EIwe8ag6Uaty0K+KwcfbKg0AsvNFVURCQ6SIA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:MMIj/18bsggU4OQnBAWUMseJpvkllsiyumM553DIpJU=:su34SbN/c2bLJYWSHTAycOif32eODUb7yNGIv1aWAPU=;
+X-ME-Sender: <xms:wyMUa2ITAEVzIXVX_np5rqiRN4ljE-RymB7U-uFHxc2cbf-U4x68rQ>
+    <xme:wyMUa5Fr-tuA3nf4S995WtBM74evsMDaaOQZPnsoMJKeCjxdjM0CD9G9yAwwjNcgz
+    UqqotVc-xklVQ4TssbGlphK_9eQDjWxz9U0xL2epMM8mMyrTAdRWwc>
+X-ME-Received: <xmr:wyMUa1uJ-JvtQdc0DM8G73SJMF5WfpBVJDDlBtqj5jIf8h6UVPBtGDSo7RAjIP-fDQA7Xvh81QAilfui2w2qoLQSPzG6DLc>
+X-ME-Proxy-Cause: dmFkZTEDiRZfjkigTt3iyLIrg5xID4Ekfrz5TVIYKxex79kPmJLYVgQJ39cnHmUEzo/dCo
+    YKnF2lQ+lWVoYUd0ll2Owk2SeyYXbd40O6XQBp8JeBfpYZcBShFiGED+UI+NYlG+dwb7Ad
+    yXPeqEv3Sa8Z+YG8487PYJ4GmbySQRoY63xP7dk+sUnQp2d60KTWPP/E5KD8DBCTQ9afmw
+    u9ZPNTiolRr/GRzNd5GcdkVpQfo/XyP7vZ9D93ny3fwHG2Nem+L2OiAmHlVL0W9jAgHMDE
+    rwf+bnFTsfwG4906fJ5XiE8PMLqmPA0THm/ivD4qjMmj2qQGpIye3p7SuCyHJmTfI+uFX2
+    w7MUFk6+0hfaqd1i5h40ajsQvhgHkANOhXqfGvqE/eUuLbfnMmguovXklIV0yOu8wtvEfj
+    ziKrxsRgxfFPFPKe2i/F6qmWvUmsmUXNApn71gUgK2s8VDeqwM2FNH2j/AL4sqjd+ksIP9
+    1EAy2ZAVTueuXclovSKBTVZmuKSIzOx0UuXuzBq4PAW383/oUKObd4Iw5pad7KOxJaWDFe
+    +urzJNO2c1RrL17aC8zHzPa3FKLcJfumnpiiFDqBtt09/0aEaSQYEVy/nxq2Fde91HFHK0
+    t1ZJkGEPChkfxI+Amf97A2CJsaEckUXsEitQx0wGrhR8ulp8WBbtSA+Kilcw
+X-ME-Proxy: <xmx:wyMUawtC7DwXhy8wgGLU5xkUC2SRb_s4PIvcUfyXCpOlbxcT8Ep8Cg>
+    <xmx:wyMUa7DcVYumPKXRVBl9_sHdzkCh9lGBZJ3Y9Dn0YNtqgg5UdZMI_w>
+    <xmx:wyMUayOFxBiHEM-F59RgG0_q_YZzQEKQZtg30Dz8V9c_bFQq19PI1w>
+    <xmx:wyMUa0z2QnkAFwksi1lKC3cl-d32DF-S2FciCFQiPXg_73O3qm7eWg>
+    <xmx:wyMUa4OuQw7zxqzc3Iirtv9rTCHshUmOhT59Yk7DjpDllJcxokm7vhQh>
+Feedback-ID: i80c9496c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 5 Dec 2026 09:46:26 -0500 (EST)
+From: =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
+Subject: [PATCH v3 0/3] media: uapi: videodev2: Add 20-, 24- and 28-bit
+ bayer pixel formats
+Date: Sat, 05 Dec 2026 15:46:07 +0100
+Message-Id: <20261205-v4l2-add-raw-pix-v3-0-675e105dda32@ragnatech.se>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -91,103 +120,78 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23NQQ6CMBQE0KuQrv2mv1BSXXkP46K0H6kxQFqsG
+ MLdLWhcqMtJZt5MLJB3FNg+m5in6ILr2hTyTcZMo9szgbMpM8FFyXdcQSyuArS14PUdejeC5EY
+ jKmGMFSzNek+1G1fyeHrlcKsuZIbFWRqNC0PnH+tnxKX35pH/8hGBg+JakZKyKrA6eH1u9UCm2
+ QZiy0MUHwMR5R9DJKMuS2tVTrJW8suY5/kJK/povQkBAAA=
+X-Change-ID: 20260908-v4l2-add-raw-pix-50ca1182ccd2
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-renesas-soc@vger.kernel.org, 
+ =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1731;
+ i=niklas.soderlund+renesas@ragnatech.se; h=from:subject:message-id;
+ bh=su34SbN/c2bLJYWSHTAycOif32eODUb7yNGIv1aWAPU=;
+ b=owEBbQKS/ZANAwAKAQm0/3kE+U0kAcsmYgBrFCO6wl6/4aESLkB1x4nE9tyJ1hw7tSz53vRoM
+ h0W6dQFSfuJAjMEAAEKAB0WIQRwy9J0OLNPX3a0+3gJtP95BPlNJAUCaxQjugAKCRAJtP95BPlN
+ JFyeD/9ucWgWuhu+jagXRHkTc7BJ1Iz7fsC0qrlgHs0l0CSaWQ6HbeFWLLzuDj1DAYvyowvhlLr
+ Uu22Uoj278y+NSvVxuL/fGQmzSxjONKVDrbOr7CzV3eHmjETBp/etAJmNFBP70eZPIA+++nN1s2
+ trSWhhqQhLI7qG8FA1vGIpNEfbrHqsTUz2OVjuH0G3cHU0Y7qBwo6BaZp/9VaaauffL94C+uB8u
+ ZlPeK/j8Zf7/uy+J3jAoaOjcjMWFuA+R53Thl8OUGg7XlWGs7hA/gZ9sFWlEt97TCHM8+eIZgZH
+ dESsD0c8fUQcc+dN+uZjBFvamAie/MiTCap1zAUB86XA40UXFNTxWfZoaf1sj0n5jH19KXr6Xuh
+ slgjHDOtbtz3nrcg3WDRtCNwCjpFasDTuDkDxfh/rtdseYJfJJjuEob8JtxKK2s2MuU/Wgvf0o0
+ IEydpQAAr5IxVqn4zqfObmu+EpMgX26IcQBG5KmT5XslIolYESTfXivrqhTrL67WG8Mxk4fm3XN
+ 4+sJXYrxfa+GvrDOIHTt12LpV4iTbg7IVcnnIgpBNGz2qt5OBpq6+pnm+KqEIgR0DwCdsWmA0Or
+ KwKq+GCdtK0LwQk4JlFM3fRo/+YXyflNld92ZsRWKILsPtkFwomMdhlN/KfsUz4icBbUsX2Gjy0
+ ctObHQbmxfC4v/w==
+X-Developer-Key: i=niklas.soderlund+renesas@ragnatech.se; a=openpgp;
+ fpr=9976695FE98693307BF360A2F1591ABD9588DA5F
 
---=-4qPktg0LNPymPSadV8Va
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Hello,
 
-Hi Arun,
+This series adds the pixel formats and documentation for the 20-, 24- 
+and 28-bit Bayer formats. This is done in preparation of work on the 
+Renesas R-Car video capture pipeline which will support these pixel
+formats in multiple drivers. For this reason it is posted as a separate
+series before the driver work.
 
-Le vendredi 04 d=C3=A9cembre 2026 =C3=A0 06:34 +0000, Arun Iyengar via B4 R=
-elay a
-=C3=A9crit=C2=A0:
-> The VDPU2 decoder reports failed decodes as done, and after an error
-> its interrupt handler can finish a job while the decoder may still be
-> active.
->=20
-> Tested on Orange Pi 5 (RK3588S), v7.3-based KASAN kernel:
-> an MPEG-2 request with an all-zero payload raised the buffer empty
-> interrupt (status 0x41); the decoder was reset and the request failed
-> in 2-5 ms, with no IOMMU fault, interrupt storm or timeout. Decoder
-> timeouts over that run: 0, against 10 unpatched. 88 MPEG streams
-> decode identically to the unpatched kernel; MPEG-1 decoded three
-> times without a hang.
-> 5 bus errors, 5 timeouts and 3 buffer empty interrupts, injected by a
-> test-only patch, each reset the decoder once and ended the job; the
-> next decode was bit-exact. 1097 resets in error-stream stress, no
-> watchdog; VP8 61/61 and H.264 conformance unchanged.
-> Build-tested on media next. Buffer empty was only triggered with
-> MPEG-2. RK3399 and RK3568 untested.
+Signed-off-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
+---
+Changes in v3:
+- See individual patches.
+- Link to v2: https://patch.msgid.link/20261115-v4l2-add-raw-pix-v2-0-f66dd83e5f85@ragnatech.se
 
-I'm not super crazy about attribution in general, but in this case
-attribution can help cross-referencing. The hantro driver suffers a lot of
-code duplication and inconsistencies between variants. I want us to work
-toward fixing this problem, and simply make the variant as boring and
-repetitive (without too much code duplication) as possible. Benjamin is
-pretty aligned with me on that front, we just both endup having little
-time, so I'm really happy you have some time.
+Changes in v2:
+- See individual patches.
+- Link to v1: https://patch.msgid.link/20260910-v4l2-add-raw-pix-v1-0-80a8e855b41b@ragnatech.se
 
-What you might have missed, something we know from Rockchip directly, the
-V(D/E)PU121 IP is an exact replica of the Hantro G1/H1 (its a modified
-licensed IP). Its built with different fuses, but more importantly, its
-register space has been compacted. It has pretty much the same behaviours
-and same flaws as everything G1. And these design reflects into G2, the
-VSI8000 combined cores (not yet upstream), the AV1 pre-release of VC9000
-and even on VC9000 (also not yet upstream). There is no good reason other
-then us doing wild guessed for the large differences in their respective
-implementation.
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
 
-So in short, since this patch is reproducing the work I started in
-19c286b755072, which I didn't understand the extend back then, it would be
-nice to cross reference it. It would also be nice to prepare the field so
-this IRQ implementing, including the G1 specific _RDY bit fix, can be
-checked to be consistant across all G1 variants. Missing VC9000/8000/G2
-code to that can be challenging, I'm not asking for that, but the less we
-have copies of very similar thing, the easiest it is to keep them
-consistent. And it starts here, by cross referencing our work, to show we
-are converging to the same goal of cleaning up the driver.
+---
+Niklas Söderlund (3):
+      media: uapi: videodev2: Add 20-bit Bayer formats
+      media: uapi: videodev2: Add 24-bit Bayer formats
+      media: uapi: videodev2: Add 28-bit Bayer formats
 
-You might also want to jump on IRC (OFTC #linux-media) and ping Benjamin
-and I (ndufresne). We are always happy to test on IMX8MQ for original G1
-and G2 common code. If needed, I'm also happy to resurrect my Tinker, an
-RK3288 board, also the original G1 codecs but with an IOMMU (it can catch
-faults unlike the imx8mq that corrupts itself silently). But I see 32bit
-CPU as going away in the MPU world, so I don't usually put too much effort
-on these.
+ .../userspace-api/media/v4l/pixfmt-bayer.rst       |   3 +
+ .../userspace-api/media/v4l/pixfmt-srggb20.rst     | 103 +++++++++++++++++++++
+ .../userspace-api/media/v4l/pixfmt-srggb24.rst     | 103 +++++++++++++++++++++
+ .../userspace-api/media/v4l/pixfmt-srggb28.rst     | 103 +++++++++++++++++++++
+ drivers/media/v4l2-core/v4l2-common.c              |  12 +++
+ drivers/media/v4l2-core/v4l2-ioctl.c               |  12 +++
+ include/uapi/linux/videodev2.h                     |  12 +++
+ 7 files changed, 348 insertions(+)
+---
+base-commit: 52fec895d81d2b587f1b2c43e661509c1276096d
+change-id: 20260908-v4l2-add-raw-pix-50ca1182ccd2
 
-On that, thanks for you work, I'll be helping with reviews soon, feel free
-to help with other reviews related to the HW you know and run. If you can,
-maybe have a look at Francesco Saverio Pavone rkvdec series and comment.
+Best regards,
+--  
+Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
 
-cheers,
-Nicolas
-
-> Developed with Claude (Anthropic), which wrote the code and the commit
-> messages. I reviewed every change.
->=20
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-> ---
-> Changes in v5:
-> - Patch 2: also reset and fail the job on buffer empty, dropping the
->   keep-job branch (v2) and the DEC_E read (v3): on buffer empty the core
->   does not reset itself and stays enabled waiting for stream a stateless
->   job cannot supply, so keeping the job leaves a running decoder that can
->   only end in a timeout (on RK3588 it read IOVA 0 into an IOMMU fault)
-> - Rebased on media next
-> - Link to v4: https://patch.msgid.link/20261126-vdpu2-errreset-v4-0-a955b=
-1c8b119@gmail.com
-
---=-4qPktg0LNPymPSadV8Va
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-Content-Transfer-Encoding: 7bit
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaxQgIwAKCRDZQZRRKWBy
-9KJeAP9cPH5BSUXlF/gBfGHomIb0sLIjzmpK2rLu8YF/dEgacQD/YILmDzCRDJIf
-/x5WeB2VM5y69LuBpiVShAwl0yPesQE=
-=r79k
------END PGP SIGNATURE-----
-
---=-4qPktg0LNPymPSadV8Va--
