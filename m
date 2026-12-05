@@ -1,96 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796453912;
-	b=DkJ8J9IcDxhQp+Jl9oNNL7kQChRxaLTNYkgLj8BQBUHdjhgUkW4roCzX4C0QRvY6V56i
-	 r+uSugvgkin+qffGfhxTjRp+EteP+c3Pk1Md5V34Q7RibS35snR6Ccxag/zgFxzOpgYik
-	 HhrfrnHBw6jaKXQ0iR3wqUEKVcap2UwWrbRO3v/qNYmXx91ph0W3q5Cr/A4hZuQe/2BuM
-	 GiJ9CSRe0kX6gy4JI6dwuT7dEWMR8BGS7QFne0o5fIE7IjNsdjcVblA8y2OmPMYt244Bc
-	 gi43AYFwkzJZ2caISLzf6HsT+qEKEmVUS+CDW/uXmfHa7rwgAHIEa/1l2onEFhPJzGQ==
+	t=1796457344;
+	b=Q2HGxczOARzOALLBUWEQHIiLuAkhPXPudxLnulfxf1YkYPD0zvnMJSMZtmxWYczDer8b
+	 wV3Il6WeSuWlTGsTKrRh5XtavWVnWxRV6ijABc4Q8r1Tb9+cvx7A92zh9roNNRurNspT1
+	 dJjrgorl2jNBOg3kcd5sHqPcQlNsFYkyF/RrNSOe7xNHqKIBHaPfmAijmG4i6JysG9Oul
+	 70dNdnF5QUaoR0iiJN0AClOxQdCBn53dkDzHXjnBoQqX0qOCjFU6I7PJdeK2C+gJ737nm
+	 qyDJMXWHbaQ91EbpzaMf1xli7L7nN4FrGDpW0G4U6LAzVqFnsJbQZFDZg/C/XyF/m7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453912;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=4y7X1895vrSqteiR3TUFc6V19aP6fkqulI/d46KMmcs=;
-	b=K1pe7lwl9rS34NA1H7JdQX3AzONzYU9h2in+4dn7U+KfdWuIsnLTMnwoJ5t9J3gon6rj
-	 CGMYOEGgZR8gTs3x4PzbVTmDn0+VOr9OaSr14PdBCLHsK1mMlxgP9Vx8NWIaYCGx7Iq3m
-	 9uEor1fkseUUzJirSmNSkU7mhtLMi9OWH95Z/iMkY/uEe+wS8L4FzsVSpbSW4OaGqQir5
-	 1Q7PPchy4s1id8bm7FxR14sm0Wuh4J0qm0PN/XQimhVT5f3smU7Lgz+ML0qgJjOoGxLc3
-	 3gfIe+xW06G3UpUwKlR558Ga1bRJHP5bb4FXiZYITPQCoRMCdKIivXXSGfVybzuQonw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796457344;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Fubyrd6k0GAGAXFMRQkZymwly4zFlfDujJ1U2RX+xUI=;
+	b=li/v0G6SshTNcv/iBWS0LkTBKkcUSldvAtvlUJUlz5f5BtPlbpmELvzVvTsdiMdW0hKS
+	 7xoJt1HFuRahyBjdPKGy36xJWEWIEvOFXf94hivIyEuwO3iyd6JkPCSL0FvO7KvR9t2D9
+	 vraak0VxEfzm7y8XcDuTgc+cD0z2IKRpYOF185ht7vWUyZZbRn6eRRjN32UE0dHbQdniu
+	 ivZEhHd1mLd8BqN2IQuoBOMSv3ij3yQqlGDmWt/RAofNIcBmHe7A45uUsLgfZzlmisDRh
+	 bcEeD7cFBwMeVW8FZfM2wI1jb7Gvb/z8qdKHUjk86PeVwoEmaVJej1lpZ6pkZ2tME4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PHXTEce0;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	dmarc=pass header.from=packett.cool;
+	spf=pass smtp.mailfrom=packett.cool;
+	dkim=pass header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=mFCpNHgn;
+	arc=none smtp.remote-ip=91.218.175.129
+Received: from mta0.migadu.com (out-129.mta0.migadu.com [91.218.175.129])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25FDB606A32F
-	for <linux-media@vger.kernel.org>; Sat,  5 Dec 2026 06:58:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25FDB606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CC58606A322
+	for <linux-media@vger.kernel.org>; Sat,  5 Dec 2026 07:55:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CC58606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=packett.cool
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=packett.cool
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PHXTEce0
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b439e37813so1217603a91.3
-        for <linux-media@vger.kernel.org>; Fri, 04 Dec 2026 22:58:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796453911; x=1797058711; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4y7X1895vrSqteiR3TUFc6V19aP6fkqulI/d46KMmcs=;
-        b=PHXTEce07/3P15hRot/mToA07GfIOdJK3gQ4Ws4vr9+RC8jTSUJrXOIDbmTP40xzVo
-         u2MSinqjn7kBhMey4aN4rklUNNS8QOWK140v3G3oSJBc22ijdLQPvRGAs8juxUK+kJD6
-         BAgnbrJ5MpsEzKoRjGWOUnEUvKwCSG4jnrp77k+kmf7M8tyUVzeFCcjbczU3d/Tc0m0I
-         CiM1+thiwxay2l7/q9rXq1ukiyr7IqG3GfB5CtXCNDfgjF6cYxFcRmSjwn30qept6FM3
-         mf38Oo+bhq6Y+mnp4npiXboy0sXIwumyPecSzSY9mb+BGrT2S/flmHvMhw9e0QmMs61z
-         PjpA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796453911; x=1797058711;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4y7X1895vrSqteiR3TUFc6V19aP6fkqulI/d46KMmcs=;
-        b=K4V28mzNDZ8R0efouoCVsVj2K7uSdSa4raoWor5jnKocAbrySB4bwe+9n4nt5JoxFG
-         iKnWZteVKsZcNC9XdHthKhJSGf7h9vaDhGY4iIhSBjarwMBDnjzkqoRP/B0QtH1LQyrU
-         3r8xn91TpBMLph0QaQOXkVtnu0U97ZJxu/J6yBnPK9DjX0IbUkd05r7gg8GPJLKYGSCY
-         QGlaZJSRNSuDkn2JD5x/5oEMFdzoZ1U2ux/MQqUOuW9f99UCNnH5Wnidg6hzt4XTMX/3
-         LfNGwP2D/mRs2+jBGovqM8Rvz+v3BLdcRd43cts9HM2GVnB7S+vhYUoXEgXrx+G6xHuu
-         uGFA==
-X-Forwarded-Encrypted: i=1; AL+hErGUN07Hmuv+osKPCTI99oL0J1nWcGhraa4KmLFZLiIl0xNdD+83iZ6NUQy2MsOnVtFeskCA1uVK4Pa7ew==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHQ34aXKI1vsuu2dDxQZ8BF5C/eU1wsTBT9G+X3LlZ/rurPjWzp
-	YWg7dU4Jg+DOrzx3cEPkDHIz9dyOT+6o9fRBO3hYwiwAUvQ9wi1j9EcM
-X-Gm-Gg: AZFdTZcdc41Pzti30cFQNWtDao3j0eH3yTSapbBZH6YofH40ID665qPWqpcR1nskOMf
-	QKWG9wiZsvQoH6N2XH3MyjmNH49QVr85qDckxr0KDegFX5wFXWv9xHLjpKLADxNFxeI7itpOXe8
-	jLnGoNXBOWnFdHSdYaZMc4iAjTQ57MSr5Fpwpjvqh00WT1Q6ZnaezWeQ7pA+2aZCjNBAL15p/UL
-	FE+x60wBAPbFAx3NVGPqxHP47NAXqy3K/H/egQeZ+Mp4WKAPauClQSnNjNSoWnffvh3qEzmc44w
-	xR0JP0nr9rTHfqJzoIRrCfze+L32upmBb1FR6eKN7h72pII8vrm+jR5GOYKxsa56l9iKj6qX2Cw
-	Er/hLIWveSr3RXaF25gwUAO6mrf9NeRrim9H/yJwcRtl76vpZABLoulYpqs7lQVFVUm1fe5X3Ks
-	BT2GnG0X6v+SuGjpZnUP5XgZDaph3rkMNndx50NayQLv782U+0C2o8b+35ZTeymTocgfDFR7lD5
-	zgG9KjN88RT4Iz9gaNyEh4pIefzS7Gg0if18w/KL+HEvRFJ79XvsiyET723swKPMPF75vSrnv/6
-	7C1/2PYuDBaB+FsdV1IQds/7bwMzlt8AzdDzOe239DuZVTXOc5s0EoRPpyuO
-X-Received: by 2002:a17:90b:1846:b0:3b0:bd53:8e5d with SMTP id 98e67ed59e1d1-3b5e0659d08mr3113120a91.58.1796453911478;
-        Fri, 04 Dec 2026 22:58:31 -0800 (PST)
-Received: from shaunak ([103.48.102.122])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de121f321asm2885905b3a.15.2026.12.04.22.58.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:58:31 -0800 (PST)
-From: Shaunak Datar <shaunakkdatar@gmail.com>
-To: Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=mFCpNHgn
+X-Envelope-To: linux-media@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=GythVWv20blGs96OveORBJftM2on/EZsJo435GsYk0Y=;
+ c=simple/simple; d=packett.cool;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796457341; v=1; x=1797062141;
+ b=mFCpNHgnQVclKO5PRTU/xIy5m17EOHasz81BsZobslmw+3YcihJ80MeHio+bzD+ohmAXsp+g
+ zTZ+kbP2vnJg+HYiaCAfZpEQG4zgdfSnob0MVV6mP5zg3dng238AcCLMp1XpN/zI7JjFSXskGDe
+ 2vesfEmv7fZEs91QVhDq8Oc5755gUT9zvQK5XhZPdxM4KMn8CtebnqmJYjxm0MO8Xg+4IhDdhq/
+ 5XOKSw1TCP1kz5FdCNwk4rniO+7TJ1s7mUBEds0qLN+HQpKSfIbEvj9/wNz3OmP29qBcQiQ1yr6
+ pNEXt2dMxDowmPj5szu3pc2Jf0gqWWTuvtYcoW8VEfkCA==
+X-Envelope-To: linux-media@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 211fcd2b058722b9;
+	Sat, 05 Dec 2026 07:55:39 +0000
+X-Mizu-Trace-ID: 211fcd2b058722b9
+X-Migadu-Flow: FLOW_OUT
+From: Val Packett <val@packett.cool>
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+	"Bryan O'Donoghue" <bod@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Stanimir Varbanov <stanimir.k.varbanov@gmail.com>
+Cc: Val Packett <val@packett.cool>,
+	"Bryan O'Donoghue" <bryan.odonoghue@linaro.org>,
 	linux-media@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Shaunak Datar <shaunakkdatar@gmail.com>
-Subject: [PATCH] staging: media: atomisp: use kvcalloc() in ia_css_refcount_init()
-Date: Sat,  5 Dec 2026 12:27:35 +0530
-Message-ID: <20261205065735.382138-1-shaunakkdatar@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	linux-arm-msm@vger.kernel.org
+Subject: [PATCH] media: venus: prevent OF node refcount underflow after unload
+Date: Sat,  5 Dec 2026 04:55:26 -0300
+Message-ID: <20261205075529.450472-1-val@packett.cool>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -102,49 +74,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ia_css_refcount_init() was using kvmalloc() and memset(), update that to
-use kvcalloc() which returns zeroed memory.
+of_find_node_by_name calls of_node_put on the parent node, which results
+in a refcount underflow warning after the 2nd load-unload cycle:
 
-Signed-off-by: Shaunak Datar <shaunakkdatar@gmail.com>
+    OF: ERROR: next of_node_put() on this node will result in a kobject warning 'refcount_t: underflow; use-after-free.'
+
+Use of_get_child_by_name instead to prevent the underflow.
+
+Fixes: 687bfbba5a1c ("media: venus: Add support for static video encoder/decoder declarations")
+Signed-off-by: Val Packett <val@packett.cool>
 ---
- .../atomisp/pci/base/refcount/src/refcount.c     | 16 +++++-----------
- 1 file changed, 5 insertions(+), 11 deletions(-)
+ drivers/media/platform/qcom/venus/core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/staging/media/atomisp/pci/base/refcount/src/refcount.c b/drivers/staging/media/atomisp/pci/base/refcount/src/refcount.c
-index 168180f3873e..b4be21955245 100644
---- a/drivers/staging/media/atomisp/pci/base/refcount/src/refcount.c
-+++ b/drivers/staging/media/atomisp/pci/base/refcount/src/refcount.c
-@@ -59,8 +59,6 @@ static struct ia_css_refcount_entry *refcount_find_entry(ia_css_ptr ptr,
+diff --git a/drivers/media/platform/qcom/venus/core.c b/drivers/media/platform/qcom/venus/core.c
+index ad10d9746d1d..710dded3bef4 100644
+--- a/drivers/media/platform/qcom/venus/core.c
++++ b/drivers/media/platform/qcom/venus/core.c
+@@ -306,7 +306,7 @@ static int venus_add_video_core(struct venus_core *core, const char *node_name,
+ 	if (!node_name)
+ 		return 0;
  
- int ia_css_refcount_init(uint32_t size)
- {
--	int err = 0;
--
- 	if (size == 0) {
- 		ia_css_debug_dtrace(IA_CSS_DEBUG_TRACE,
- 				    "%s(): Size of 0 for Ref count init!\n", __func__);
-@@ -71,16 +69,12 @@ int ia_css_refcount_init(uint32_t size)
- 				    "%s(): Ref count is already initialized\n", __func__);
- 		return -EINVAL;
- 	}
--	myrefcount.items =
--	    kvmalloc(sizeof(struct ia_css_refcount_entry) * size, GFP_KERNEL);
-+	myrefcount.items = kvcalloc(size, sizeof(struct ia_css_refcount_entry), GFP_KERNEL);
- 	if (!myrefcount.items)
--		err = -ENOMEM;
--	if (!err) {
--		memset(myrefcount.items, 0,
--		       sizeof(struct ia_css_refcount_entry) * size);
--		myrefcount.size = size;
--	}
--	return err;
-+		return -ENOMEM;
-+
-+	myrefcount.size = size;
-+	return 0;
- }
- 
- void ia_css_refcount_uninit(void)
+-	enp = of_find_node_by_name(dev->of_node, node_name);
++	enp = of_get_child_by_name(dev->of_node, node_name);
+ 	if (enp) {
+ 		of_node_put(enp);
+ 		return 0;
 -- 
-2.53.0
+2.56.0
 
