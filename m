@@ -1,123 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796480366;
-	b=SPwFWfVoeQGCt3PeHBSX2lVadZu7SbVERBSWYEs5DUxUt8APVbnOPYey8dzCGD5/Qomg
-	 Kaix/0AwFtaDrVSDCRETqQaMcGCWahfylzYoGVFanCff2ZtUl8hhqNbs4qE1k5Kh1Yctf
-	 Zt91q+1CYCOH4VKlLAhQpJ6PI9hhK1+QY9s0sqL9mgyhceq9CuXVcOyfEcorKv5AHReO2
-	 QHf/MftqbD5OalbMLfELR3r0j2u9o/a5ylXNYEFMlMtlkgy9wyOk3iLotUEWSN1jkquym
-	 9Wuh2tBHBH9NE0iLtVd8eApZZvS8Z8VUuAl2x7FIEwkCbDrmWMALRUFvzffKwxf/DAw==
+	t=1796481071;
+	b=3ZfB/oMCzcm3wqf+tLX902NojuzfyOm3SV1UCRgHGuijiziu+U1UvnotqRrv6IJAOtl+
+	 1fh9mV/ywpLn4J2EEfM+HvhZVSAj4B5hXKjB48Z7fVnDmNPO6gA6oeVU1YBbDpVv6ChH8
+	 8+VJ6eB5G1ycKORrOspB2ayZi3Cqp7Ce4Sjxy1Bx5wghAMl+ndqN5wZtzgdYqdJdrwsIx
+	 +Gs3a0axxa/CH4FocBjCDufPPeCMYxT59tuWwJhnZYwblKbEV61onYYoM9/jzA6mrGr8a
+	 +/GyII0yDbNyrPvEwdAFRbcpkR9WbxRtv+hJTADiPsNxQ3eCT5bg5zkhp9VdAs2N0uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796480366;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=htVV4c3f4El249Hg4zUcS/UU0WwFIczu4XCz3dg9bTA=;
-	b=Zb41i3bE3QzMKeLXVTwEGGXSuP87v7M1ydVRv2R2vIbNJ+PsnS5nsjfgytkMCavVOVgu
-	 VVC8QNgnk53vnDuftoGkJu6S3ciPc+McNCUIJXUAVt4Ceyqg2jFA1Kf9h7KVtGJqKGdjU
-	 MhSbVSYzx/qua+VHKeU4hWn86ALQvm3hplgj8NpwBLl3dlixZTnf5kBetRdQL6zDeem1I
-	 ClWOhWDf11aqKbw+ykK7G4JM0mncAFBODxavEp3Th6aBAc+DmNMEFTHUutd21rL9XyAME
-	 4y5eTKgR/qdL5AvRym+DN3jifm7oMVrx7gHwFPfwjCV2dejqmz/QwdwYdVDubCJVfgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796481071;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Organization:Content-Type:
+	 User-Agent:MIME-Version;
+	bh=oVckJ82vKRgge4bS+Qv10d3JDYC/FWXzQlvmuzoefek=;
+	b=lkmodUdf2eb0vjhRnGNVdFLpCgY8wiYNi671+6XQHOR/x/cE70ISKQ5uwXm4Oejtubgj
+	 fwKD9FBAzqDv+h90007fSsu/eTgMzhQPprctbbUfKw8cOOEwVJ458Ig/oHqDbx8Rwwd19
+	 sSzfw2nkKNnZkecI5JmRoFxOSCX91/8ThMiB1nVC+tEkxBlRMjQzXCG1choCeir43wH+V
+	 7llWOC4AcelcFx0vvFksOksh5lsPHKRD9NxcaITNAV0sJH/Zkwruz0vvR4EJuQUv7J5WM
+	 AkJC7HKjnkYUgMbVMR+D/EmwBmTOJNQ1eaaG90Fmfttl+Lxf85cPGeppaF00rWTejDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FA9O5w0K;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Bt2tqFws;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=p93rHBNT;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C291606A332
-	for <linux-media@vger.kernel.org>; Sat,  5 Dec 2026 14:19:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C291606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A005B606A322;
+	Sat,  5 Dec 2026 14:31:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A005B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FA9O5w0K;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Bt2tqFws
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B5D6nGD1525578
-	for <linux-media@vger.kernel.org>; Sat, 5 Dec 2026 14:19:24 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=htVV4c3f4El
-	249Hg4zUcS/UU0WwFIczu4XCz3dg9bTA=; b=FA9O5w0KALv5+Taoh10wCKA1osW
-	XctsWGfwVRiDhpgyRB6QZI/qvkgAUlD9Dv3W5nu5Gw+LMPx/dPIXsDi+6N6HLIdb
-	16t3PYpCFlOeGReDH8hH/RC4wY7u3Mwl43wIaK0JQv2KopJkOGa5UKzEKBqUnbH9
-	7f17bOuR1J43AbxAJyWBMBpzaKC+8Pf6rGck5sZXuqHtcFOuJGBzMO9Ijhx0bI2j
-	uSmbTzykGEE2UM7cRTwXMXrL3j3TqpBNpEqPvYeW/kkwrBF8ICtCrPHrQoZpKFW6
-	VjMayoDwPN67M+BRzoW/VaZYO5L/z3pLm7UQc/x+jAclgo4MkThrIGQuxOQ==
-Received: from mail-yw1-f198.google.com (mail-yw1-f198.google.com [209.85.128.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbjth481-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Sat, 05 Dec 2026 14:19:24 +0000 (GMT)
-Received: by mail-yw1-f198.google.com with SMTP id 00721157ae682-8b3b74c495dso28641067b3.0
-        for <linux-media@vger.kernel.org>; Sat, 05 Dec 2026 06:19:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796480364; x=1797085164; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=htVV4c3f4El249Hg4zUcS/UU0WwFIczu4XCz3dg9bTA=;
-        b=Bt2tqFwsBajdjxT6w7/2uUGtO2XNzwnzTIXF5jPx9XCZZslYMachxX7FlQ3OCuCfz8
-         sI0tSKEtKVw+SEt4sS04p4tYSO1oVRg3zqjV1Yrka+tbsLpt/vvOJJHDfTzmx3s1KX7a
-         jxFsmKW6en0rCQDt1uD8APpgROj3MTgPJ0iwpu1Tw2wKxTsXikIeZX1Vr7iHkgJVIfoP
-         HooKITKpHdVbndPkIrfeVXxzBk5toBoIZI54GZFSKLF1Gt9SiDym8YOtjnGxWAPtm19Q
-         MXcbbr/ynqX7PrfnY6hODfj+bR4x2Fge208lnRnij6UwS2H+ynFTNkOo9PIDhSgXYBmC
-         re3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796480364; x=1797085164;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=htVV4c3f4El249Hg4zUcS/UU0WwFIczu4XCz3dg9bTA=;
-        b=GbGpBJxGYQ74Pp1RP0dXw+f/R+uoecggdGU4Vw6b5r9+Rdn/yRlVZFRGzbkFudD2XG
-         RbF+cB9irJG1DXiKpK7NVSrUiKpyq45wY/gTkfGDNMVE0S3A1ah+yF0D4tq5WyijBSIk
-         q178DFrPN5czJcY4E+u1RSDgF0awsZe/6Q+dRoVVDX/6AStXEHCn3pSN6adoTpYnLLgK
-         PxywoSqxe+T8L7RQQ+jIDkN01Rk8uH13mjsjsTn+nPeD813crvDussq4yLDXTDhOP2gJ
-         P0brfkE37GIoFXxB1ffXxu1K719A2BzCXUzkgUoXt+zRkOOH3W45xR0FRdKNBIzm9xUX
-         brLQ==
-X-Forwarded-Encrypted: i=1; AL+hErF1Pv6u3KDd/HQ8c83BSLg2P9vvNDqStqNZvYc8wWO9P4J7ZEeZ2PFO6AMrpkWIJ0J1Hj7PmbYU4VN54g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHuCgLbLLPXJOuRvAKLBb7iedd36IbUHXLPJnoUZ/go4oA+J/tu
-	kb6efbii0yePz/dZtP7+PJt7WVY0nU1kmk1XW0Nrg7nGXt8beSVlQDg2ueAZGGG1UIkCJSHJutH
-	yHn1bZHzEk0QsdzONyTkHaZQinKLbShsmJKYvHuW+mx3AjmfnnTdVwKedskSzZGs71Q==
-X-Gm-Gg: AZFdTZdLqpHhNOyRAN+IyMax0Mm3PlE/Wjc9X8zdkf2hxy/VJJvTsAwUgshnlGLhDv/
-	+3/k+ZsVIDVXXuHoOuLFdOM4PBW88UCOC8fw571dumjE7sqhAADm2/1CCRI7m6TCvUwrbJgBziW
-	yqInD08RN6HEKLLwYKaKjHGnApy80HPX2HwV92FJ/dEASBA59BMUJxGX3wdkHgMXQbvl1R7dd5C
-	y2xkOlt8TODcu4xMs5ITaMdBEV4hYAc+QV2mQbtN81VAKDnXO4fIi2U8XwyBy2/rjg/waWpHYUk
-	Jc/8flAC60INmmHqLTvp86Z0I6n2suCCVE9EqKa5XyOqWipa+aRuXpSyez/EUoO98qB/jSx5F/N
-	11Mo1Q3B+DGriWXI5AbyPEcPpc8BuoTYhCbkrEJcExIoGqlr08clWW2kMrMZtjqsdE+tTscLtUR
-	ev6ZzbdDdeBRg6OoN1ey/D1LxlcfgF5ejYSA==
-X-Received: by 2002:a05:690e:439a:b0:67e:63cf:63d5 with SMTP id 956f58d0204a3-67f7248645emr1198981d50.94.1796480364080;
-        Sat, 05 Dec 2026 06:19:24 -0800 (PST)
-X-Received: by 2002:a05:690e:439a:b0:67e:63cf:63d5 with SMTP id 956f58d0204a3-67f7248645emr1198966d50.94.1796480363504;
-        Sat, 05 Dec 2026 06:19:23 -0800 (PST)
-Received: from x2e.lan (108-208-224-205.lightspeed.gnbonc.sbcglobal.net. [108.208.224.205])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd2afc5sm2278121d50.19.2026.12.05.06.19.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 06:19:22 -0800 (PST)
-From: Tyler Baker <tyler.baker@oss.qualcomm.com>
-To: David Heidelberg <david@ixit.cz>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Stanimir Varbanov <stanimir.k.varbanov@gmail.com>,
-        Hans Verkuil <hverkuil@kernel.org>, Dan Carpenter <error27@gmail.com>,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-        linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH] media: venus: core: look up static codec nodes among children only
-Date: Sat,  5 Dec 2026 09:19:20 -0500
-Message-ID: <20261205141920.2626417-1-tyler.baker@oss.qualcomm.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20260928-venus-of-node-ref-v1-1-7579fb84445a@ixit.cz>
-References: <20260928-venus-of-node-ref-v1-1-7579fb84445a@ixit.cz>
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=p93rHBNT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796481062;
+	bh=QJo6WmVVX4O63Kfw4U9OM8JhVL2p2o6BcXtwJb8Z/VY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
+	b=p93rHBNTGRl2+/mQAKwKRTWRH7em6iJllvwY6sr7jzjf6FgaGxue60gSOxpsqoOBO
+	 7WFUim962jE9FR+Y5I29fdFwMit++ZeIvdl2d0yIS8lsAzuG2y8iB04o9+OfzA6uNO
+	 q68THpjhM1O7wMs14KKmIS2in3r9t+lLvRMh2TuJyXtVwEG4o4xHfOZiYOQ88t//wL
+	 0uoi+v198eozPUjzkovxJbAqmAVR2SClggpHC3jFdKPsuJ7MkKFTotv5mP8H6X11G8
+	 oZSaXQ8+Uv0Fl8hsAJc+WPc2xXSDvpFZ2eBMVzr6tVvh03a05qyMcHK+Nxev5A5imE
+	 B2rMmB/0pTT5Q==
+Received: from [100.64.0.214] (unknown [100.64.0.214])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: nicolas)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 289F117E0657;
+	Sat, 05 Dec 2026 15:31:01 +0100 (CET)
+Message-ID: <9cc224286c886c263a3908a6db664c795e8c2bca.camel@collabora.com>
+Subject: Re: [PATCH v5 0/2] media: verisilicon: Fix VDPU2 decoder error
+ handling
+From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+To: aiyengar1990@gmail.com, Benjamin Gaignard
+ <benjamin.gaignard@collabora.com>,  Philipp Zabel <p.zabel@pengutronix.de>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Heiko Stuebner	
+ <heiko@sntech.de>, Jonas Karlman <jonas@kwiboo.se>, Boris Brezillon	
+ <boris.brezillon@collabora.com>, Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Date: Sat, 05 Dec 2026 09:30:58 -0500
+In-Reply-To: <20261204-vdpu2-errreset-v5-0-ec5b097a5b0b@gmail.com>
+References: <20261204-vdpu2-errreset-v5-0-ec5b097a5b0b@gmail.com>
+Autocrypt: addr=nicolas.dufresne@collabora.com; prefer-encrypt=mutual;
+ keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
+ /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
+ cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
+ CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
+ abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
+ nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
+ AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
+ smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
+ AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
+ iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
+ ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
+ bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
+Organization: Collabora Canada
+Content-Type: multipart/signed; micalg="pgp-sha512";
+	protocol="application/pgp-signature"; boundary="=-4qPktg0LNPymPSadV8Va"
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -127,32 +91,103 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDA1NiBTYWx0ZWRfX+LxTjWtFiEiy
- 7j3+YQOhnVefOaC/8qSyWE732RwqkhO+n/cQ6/ZMBAc/93KwOnYpvfl+upWDWTYEhY+lbM43lMj
- Zgh2E2idI8lmXK0V5YhSm+QWGcIQOoZfMimaCRJSiKWUKPHwt+O5pRld/sBDx/gQenvRwUT8MiX
- EWbh31P2l48PLK265mqICAt3mC0elhmcOJbo27qyktcSdtmktE6JpP94hpaF58O0catZ1qJS14/
- X4pYXCV2pErvddYmqASMwsqzbY7WSbhn7uUw7luNibfZFjq8q1UWnY5imSSmDSrd6p6AOdgE/ig
- aUKDh5YpaVPUzsFs2hljMouWBUXlhbausVGNsrfQrClKw7V8d2Y8g7iVf6ELoSTsf1hlTRUBT6v
- 72f9v9F90urYplsY5WGASCPYFqFaGE4ue/Q6q6nMiLQa6O0VO2qdDQ2vPJPea9Vrwd4BXNw04ap
- X0CgfAB4be59h4PmmmQ==
-X-Proofpoint-GUID: FTtuLgytU6VK1k4nNUwTLEvURun10khM
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDA1NiBTYWx0ZWRfXwN7BxmXRuNQq
- nnUsZ6+PcjM88QYft1ro1CVXZtzQuWuAqbCWgMghLqQSQLSdQFcnJnWD4nh4S1H+d1WHXLdpYVn
- u7D62ONOuJbOm/cM0YzT2QCKgKrUhjI=
-X-Authority-Analysis: v=2.4 cv=c4U+0h9l c=1 sm=1 tr=0 ts=6b141d6c cx=c_pps
- a=g1v0Z557R90hA0UpD/5Yag==:117 a=PFxtTy0squD/fJwW5Be2sw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
- a=EPkoLpHGQP8tqR419VkA:9 a=MFSWADHSvvjO3QEy5MdX:22
-X-Proofpoint-ORIG-GUID: FTtuLgytU6VK1k4nNUwTLEvURun10khM
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-05_04,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 phishscore=0 suspectscore=0 impostorscore=0
- lowpriorityscore=0 spamscore=0 clxscore=1011 bulkscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612050056
 
-Tested-by: Tyler Baker <tyler.baker@oss.qualcomm.com> # qcs615-ride
+--=-4qPktg0LNPymPSadV8Va
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Arun,
+
+Le vendredi 04 d=C3=A9cembre 2026 =C3=A0 06:34 +0000, Arun Iyengar via B4 R=
+elay a
+=C3=A9crit=C2=A0:
+> The VDPU2 decoder reports failed decodes as done, and after an error
+> its interrupt handler can finish a job while the decoder may still be
+> active.
+>=20
+> Tested on Orange Pi 5 (RK3588S), v7.3-based KASAN kernel:
+> an MPEG-2 request with an all-zero payload raised the buffer empty
+> interrupt (status 0x41); the decoder was reset and the request failed
+> in 2-5 ms, with no IOMMU fault, interrupt storm or timeout. Decoder
+> timeouts over that run: 0, against 10 unpatched. 88 MPEG streams
+> decode identically to the unpatched kernel; MPEG-1 decoded three
+> times without a hang.
+> 5 bus errors, 5 timeouts and 3 buffer empty interrupts, injected by a
+> test-only patch, each reset the decoder once and ended the job; the
+> next decode was bit-exact. 1097 resets in error-stream stress, no
+> watchdog; VP8 61/61 and H.264 conformance unchanged.
+> Build-tested on media next. Buffer empty was only triggered with
+> MPEG-2. RK3399 and RK3568 untested.
+
+I'm not super crazy about attribution in general, but in this case
+attribution can help cross-referencing. The hantro driver suffers a lot of
+code duplication and inconsistencies between variants. I want us to work
+toward fixing this problem, and simply make the variant as boring and
+repetitive (without too much code duplication) as possible. Benjamin is
+pretty aligned with me on that front, we just both endup having little
+time, so I'm really happy you have some time.
+
+What you might have missed, something we know from Rockchip directly, the
+V(D/E)PU121 IP is an exact replica of the Hantro G1/H1 (its a modified
+licensed IP). Its built with different fuses, but more importantly, its
+register space has been compacted. It has pretty much the same behaviours
+and same flaws as everything G1. And these design reflects into G2, the
+VSI8000 combined cores (not yet upstream), the AV1 pre-release of VC9000
+and even on VC9000 (also not yet upstream). There is no good reason other
+then us doing wild guessed for the large differences in their respective
+implementation.
+
+So in short, since this patch is reproducing the work I started in
+19c286b755072, which I didn't understand the extend back then, it would be
+nice to cross reference it. It would also be nice to prepare the field so
+this IRQ implementing, including the G1 specific _RDY bit fix, can be
+checked to be consistant across all G1 variants. Missing VC9000/8000/G2
+code to that can be challenging, I'm not asking for that, but the less we
+have copies of very similar thing, the easiest it is to keep them
+consistent. And it starts here, by cross referencing our work, to show we
+are converging to the same goal of cleaning up the driver.
+
+You might also want to jump on IRC (OFTC #linux-media) and ping Benjamin
+and I (ndufresne). We are always happy to test on IMX8MQ for original G1
+and G2 common code. If needed, I'm also happy to resurrect my Tinker, an
+RK3288 board, also the original G1 codecs but with an IOMMU (it can catch
+faults unlike the imx8mq that corrupts itself silently). But I see 32bit
+CPU as going away in the MPU world, so I don't usually put too much effort
+on these.
+
+On that, thanks for you work, I'll be helping with reviews soon, feel free
+to help with other reviews related to the HW you know and run. If you can,
+maybe have a look at Francesco Saverio Pavone rkvdec series and comment.
+
+cheers,
+Nicolas
+
+> Developed with Claude (Anthropic), which wrote the code and the commit
+> messages. I reviewed every change.
+>=20
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+> ---
+> Changes in v5:
+> - Patch 2: also reset and fail the job on buffer empty, dropping the
+>   keep-job branch (v2) and the DEC_E read (v3): on buffer empty the core
+>   does not reset itself and stays enabled waiting for stream a stateless
+>   job cannot supply, so keeping the job leaves a running decoder that can
+>   only end in a timeout (on RK3588 it read IOVA 0 into an IOMMU fault)
+> - Rebased on media next
+> - Link to v4: https://patch.msgid.link/20261126-vdpu2-errreset-v4-0-a955b=
+1c8b119@gmail.com
+
+--=-4qPktg0LNPymPSadV8Va
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+Content-Transfer-Encoding: 7bit
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaxQgIwAKCRDZQZRRKWBy
+9KJeAP9cPH5BSUXlF/gBfGHomIb0sLIjzmpK2rLu8YF/dEgacQD/YILmDzCRDJIf
+/x5WeB2VM5y69LuBpiVShAwl0yPesQE=
+=r79k
+-----END PGP SIGNATURE-----
+
+--=-4qPktg0LNPymPSadV8Va--
