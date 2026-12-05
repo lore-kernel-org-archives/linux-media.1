@@ -1,78 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796464029;
-	b=h/MA9DqhxF9rrjZiVjzVmmxuMoBLqTkUp4HJdkBYKO9XRLchXi8/fDDfu5aAuRJmPKw/
-	 83HInZHYmVQeg9gkVgSdMwpCkgPV82tVRqp47oacPYm7NayzBq28Jv3tjxDl5Og3KLfL5
-	 EctNoSpB/oEPDwk2evrjZHk8TPeYJpM1hF9CLtQD9c3hauWOHGpa3FVf4qtYlFK3hSyqB
-	 ftbgMcn5vDQGeM0yWAl96edHpfv5NUoBP8IOHS+V3bkQO6Kg3gH4XAqldZtoKYhv8e8pA
-	 uuyWsTgh6ENpIbPRiRGKFAfcv6CJliXu1gGvHS+bKFmzgqloCNfcV0Va7YJUKjttv0Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796464029;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=q2UM0cNGCS5hOVQofXRsNKAjurJCFvW57i4Ae+1nqzA=;
-	b=DOD/9ToyfMH/WetVEqjoX60TcBDyAmLeFpP0Zng82Hkp1Fke96zkAJ2upjXo80bEIPxU
-	 JECMYHtwRuAs6GCdWnOG24x0cMn+lQlzcuimlx+1Gy/nyiyH1O+ghB7f9W+COdlxWU9ry
-	 nnQp1E2yu+P9jnmfWGxgHzJKEsTTunc52EPWsEDz9Gdw1tawrFNs8ck/oiRv89zlA+DhP
-	 CEt0Prcocc1U1kCjTRz+Y+uVXiz7+LL+xFF50u1gDTvAnXSyG852m4gGrOidFRwYKZXDZ
-	 E6V6xLax8DiihdHzaZNZQ40pCHselWGlP3UcXRrzBnuvpVE3koLGM83qSpo30qfWzxQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiyXqeel;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796464507;
+	b=MqGN1CB+13lbYAKy6mvy+bQmqUwr92WTw7LTBUO+s+dZ2JYZbQRuRMamtu186CUO1XEa
+	 vSbk461jhB/Y2sp6zDZA2p2eY6dc/GCIxpoMSG2AQuRREQdnJXMr+EAWIeWH5JtTdHBNj
+	 B7MS6Qx2cHAFy9Fbe26hKlDTVmy3wz2m+YGfElhoSMJqPIV4Qm/05S5+KPODt86KDvOrx
+	 fL1GVHOUfHYvso4GvB6UHrWjUsszJGOpHnASfLgOPhCvmLn/StzSSA/cD6lrqJbSDhFTg
+	 dfom/WNR8b36melwhghXyXeOaYONjWGDacBafjCvOaviVxLXPfAHToc23CgbqXWes5A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464507;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=IR0FO3NFU8/Wd8eMTzy1HV/BWWxHvNm5/r3Q7rIajUY=;
+	b=VOZbnia+lNbrBksUrdz13DxsKKezqgmsh+13SXDhUGPROSH4yav687hNRImBxVVJtWOr
+	 Yr7GmdlEoy6/LvF2WqTP4mCuDrJm4lERZnnlc8uQHmRgOeAr4TTzVvJmThB0l4LvVTp7v
+	 8WAifgyFcbOaKdCCvGruvIV/er3WzpjTw0cctBnWlk7ei8qzF9qL5HZ699tNFwKMiXq+B
+	 gaD+mPfALJbLtsRmrG04TOPQzQiACjWTiGM8VCDAfZGr+1pASZEfvtkaprdKXsi0MQW66
+	 uluApvDXcysgMFdX9wQrtvxY9CtJB2HtBlcfqMttbyYf1QUJVZNYHh0hFmurlESy3sg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Sp2swiH7;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07FA1606A336;
-	Sat,  5 Dec 2026 09:47:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0239A606A32F;
+	Sat,  5 Dec 2026 09:55:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0239A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiyXqeel
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796464028;
-	b=YHlIIHF8tIdDusHJM9Owd3H//Mzr719OQ0YCIdSB4/gOEd4fn4iNlwHxRpupEpijfrr8
-	 BAtyDCZ49a4fzeN8q8Guwh1Qu/aPJtgEQ50j63h69LNFmFmW20i38D+RxJVh6D5/SvPj/
-	 89ouQi8N1RGnnnD2P1EUMuHcP283waU6Gq/1oQMisMZ5vt3pSJzjaTT+pkVNznOp/uh8G
-	 +ZTmgThX+ObKGMNSJUQuxFpfQnH5YKgblivcWOGoeuEBMBXqikeCdynvDatLnzqBUBlXX
-	 3C+ISIxR4zEJpszTChhRCOT0BsNHvu5N1nkvUOe5Z9vy6yDn+t1beFptrVExi4ITzmA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796464028;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=q2UM0cNGCS5hOVQofXRsNKAjurJCFvW57i4Ae+1nqzA=;
-	b=YU8c8FXc79nEt7tBGpV77f1ivwSp42Jr5alsx/0xmtGUulVXnm87hH6ZxmadAA0pfdVt
-	 rUdUmswL/Jr4hq5Y5U18zNT2fsfTLYzMnnKtltEnBjerPGc8TUqKGM8HQz5tdIGokv4kK
-	 8SLvqRiShBLh+9H+ScN9tcC8m07eUr3FA0FT2jjQMiEpx9yOKieEs5ehoVcfsB3ABZOJB
-	 ApWItpX7txGVi9vAN5NglYvO3d+RM83sYJMmDbH9xTKGQ6ikNLad36zOofB2w+XEmeXvH
-	 O9Zret0lcAy+DpPypdUw8iFkrOVwnDblUj28luGddRsR+wDGP+fVzKYzpJA239nkV0A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 02C3D1F00936;
-	Sat,  5 Dec 2026 09:47:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796464028;
-	bh=q2UM0cNGCS5hOVQofXRsNKAjurJCFvW57i4Ae+1nqzA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kiyXqeelTNtab89T31pJNbyHX3mO3+QeNL8q0l3+bJxONAZpu4uCgKLRdX6xm0+6f
-	 S3u0UmFiyhcU5IP00cYz4619aPV3wLCf5uE7/yRmw4oAC2LVd/QI2yApEFX4qepdvl
-	 xzC0mrhtBCxWvO7HoUL+9XxhlRZUDprjB3qMzFCm3UXHoDAAcZE73OrGEchues3hzb
-	 jNp/0UySmnx4HjuWN3GwHGKhiV/9GBkbOfhyh0xjjZOMLWOkildIsO10XPgdd8t/4e
-	 NHx5ihSskxEeYmYo7NkCOcjHE0VsmQ9nK2MXfuxlxK2ZjJ5vn9P6szEqMVsoOhvxMv
-	 S9KYgpe+sbfyw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 870015027E;
-	Sat,  5 Dec 2026 09:47:07 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sat, 05 Dec 2026 09:47:06 +0000
-Subject: [PATCH v2 1/2] media: verisilicon: Match the VPU981 line stride
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Sp2swiH7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796464507; x=1828000507;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=IR0FO3NFU8/Wd8eMTzy1HV/BWWxHvNm5/r3Q7rIajUY=;
+  b=Sp2swiH7jCfHNYCoUv2OD8c1unIrc/waS/oiyBzWONDoP2BdGTW11cUG
+   GFg7cf4qt41wVE9I4BgORRSe0IHqEG/AAfuxiwJk9dNE8oXshg10IiEAj
+   ddF40WzzpfNq4HsCQR85XcVTiWGrAFEUkkjLwAwkGu/UKSsG0Lh+FUfi5
+   BUp62WG61taPngQ+AMwSXnW0eZudjJNPuPED223uGeVLXUV8nUh0AzZKo
+   drLL1Tm8rVSweQ54xYWmRhNLikcT650ZRwBK7cWKxsGziSFPA7pAhOqQS
+   2KnnsK0BetJeMREFkHaatunSwT/PRupKgoPTvuU9gbpQrT80q+Dol6pYA
+   Q==;
+X-CSE-ConnectionGUID: iDu7QRfaQDet0YY/y/fuow==
+X-CSE-MsgGUID: V/M23gEATFSVbZTYWk8xbQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5378796"
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="5378796"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:55:06 -0800
+X-CSE-ConnectionGUID: 7CuXEl+/TMOfHSLxd2CPuQ==
+X-CSE-MsgGUID: gyJONDBMQCmeN9NyJ84NgA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="14700287"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa009.jf.intel.com with ESMTP; 05 Dec 2026 01:55:00 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xZmTo-00000001m0z-2X6x;
+	Sat, 05 Dec 2026 09:54:56 +0000
+Date: Sat, 5 Dec 2026 17:54:47 +0800
+From: kernel test robot <lkp@intel.com>
+To: Ahmed Tiba <ahmed.tiba@arm.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Tony Luck <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Shuai Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>,
+	Saket Dumbre <saket.dumbre@intel.com>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>,
+	Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
+	Oliver O'Halloran <oohall@gmail.com>,
+	Bjorn Helgaas <helgaas@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org,
+	acpica-devel@lists.linux.dev, linux-cxl@vger.kernel.org
+Subject: Re: [PATCH v8 22/22] RAS: add firmware-first CPER provider
+Message-ID: <20261204162703.D5ogdaSI-lkp@intel.com>
+References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b@arm.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -82,174 +102,55 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-av1-ref-stride-v2-1-e8bd05192673@gmail.com>
-References: <20261205-av1-ref-stride-v2-0-e8bd05192673@gmail.com>
-In-Reply-To: <20261205-av1-ref-stride-v2-0-e8bd05192673@gmail.com>
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796464026; l=6254;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=Kdy8Ola7nrO5IgG82BZsJw1CI0Eu6cKNm+/CfPmgrXM=;
- b=XQULIC4jRCFE29wtrg0sXCJM9JMTERdAe8igiw5U/z0Xvqji180Gt44SNj0GWfzjW9Q1MNpoG
- /CzCKPvIa1YBjypEU9xB8yLyDqUD0ia8cR52aGpuHt/BotzkhRVkpNH
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b@arm.com>
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+Hi Ahmed,
 
-The VPU981 writes its 4x4 tile rows with a line stride of
-ALIGN(ALIGN(width, 8) * depth, 128) / 8 bytes. The driver took the
-stride from the width rounded up to 16 pixels, without alignment:
+kernel test robot noticed the following build errors:
 
-- 10-bit widths that are not a multiple of 64 got a shorter stride, so
-  the luma overran the chroma and the chroma the motion vectors.
-  av1-1-b10-23-film_grain-50 (352x288) decodes wrong from its second
-  frame.
-- 10-bit widths that are not a multiple of 16 can get a longer one:
-  NV15_4L4 at 328x288 has bytesperline 420, the decoder uses 416.
+[auto build test ERROR on fe6ff8d5d675c01793b9f051d16055dd4aa75244]
 
-Align the 4L4 strides to 16 bytes and round the AV1 and 4L4 widths up to
-8 pixels. The post-processed formats keep their 16 pixel step, so check
-the frame size against the reference format, which can now be narrower.
+url:    https://github.com/intel-lab-lkp/linux/commits/Ahmed-Tiba/ACPI-APEI-GHES-wait-for-RCU-readers-before-unmapping/20261203-134006
+base:   fe6ff8d5d675c01793b9f051d16055dd4aa75244
+patch link:    https://lore.kernel.org/r/20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b%40arm.com
+patch subject: [PATCH v8 22/22] RAS: add firmware-first CPER provider
+config: riscv-randconfig-1000-20261204 (https://download.01.org/0day-ci/archive/20261204/20261204162703.D5ogdaSI-lkp@intel.com/config)
+compiler: riscv64-linux-gcc (GCC) 9.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204162703.D5ogdaSI-lkp@intel.com/reproduce)
 
-Fixes: 003afda97c65 ("media: verisilicon: Enable AV1 decoder on rk3588")
-Cc: stable@vger.kernel.org # 7.2+
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
-For stable: before 7d5e38c070e2 the check is in
-rockchip_vpu981_av1_dec_prepare_run(); change ctx->dst_fmt to
-ctx->ref_fmt there.
----
- drivers/media/platform/verisilicon/hantro.h          |  2 ++
- drivers/media/platform/verisilicon/hantro_av1.c      |  8 ++++----
- drivers/media/platform/verisilicon/hantro_v4l2.c     | 10 ++++++----
- drivers/media/platform/verisilicon/rockchip_vpu_hw.c |  8 +++++---
- 4 files changed, 17 insertions(+), 11 deletions(-)
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261204162703.D5ogdaSI-lkp@intel.com/
 
-diff --git a/drivers/media/platform/verisilicon/hantro.h b/drivers/media/platform/verisilicon/hantro.h
-index 1efa032506e1..8597a8611d8d 100644
---- a/drivers/media/platform/verisilicon/hantro.h
-+++ b/drivers/media/platform/verisilicon/hantro.h
-@@ -285,6 +285,7 @@ struct hantro_ctx {
-  * @frmsize:	Supported range of frame sizes (only for bitstream formats).
-  * @postprocessed: Indicates if this format needs the post-processor.
-  * @match_depth: Indicates if format bit depth must match video bit depth
-+ * @stride_align: Byte alignment of the line stride written by the decoder
-  */
- struct hantro_fmt {
- 	char *name;
-@@ -296,6 +297,7 @@ struct hantro_fmt {
- 	struct v4l2_frmsize_stepwise frmsize;
- 	bool postprocessed;
- 	bool match_depth;
-+	u8 stride_align;
- };
- 
- struct hantro_reg {
-diff --git a/drivers/media/platform/verisilicon/hantro_av1.c b/drivers/media/platform/verisilicon/hantro_av1.c
-index 2e79de145f48..d83a182f8a28 100644
---- a/drivers/media/platform/verisilicon/hantro_av1.c
-+++ b/drivers/media/platform/verisilicon/hantro_av1.c
-@@ -413,13 +413,13 @@ int hantro_av1_prepare_run(struct hantro_ctx *ctx)
- 	/*
- 	 * The frame size comes from userspace. The decoder writes a frame of
- 	 * that size, upscaled to upscaled_width, into buffers that are made
--	 * for the CAPTURE format, so the frame has to fit in that format. As
-+	 * for the reference format, so the frame has to fit in that format. As
- 	 * the format is within the limits of the decoder, this also keeps the
- 	 * frame height in the range the tile column buffers can be sized for.
- 	 */
--	if (ctrls->frame->frame_width_minus_1 >= ctx->dst_fmt.width ||
--	    ctrls->frame->frame_height_minus_1 >= ctx->dst_fmt.height ||
--	    ctrls->frame->upscaled_width > ctx->dst_fmt.width)
-+	if (ctrls->frame->frame_width_minus_1 >= ctx->ref_fmt.width ||
-+	    ctrls->frame->frame_height_minus_1 >= ctx->ref_fmt.height ||
-+	    ctrls->frame->upscaled_width > ctx->ref_fmt.width)
- 		return -EINVAL;
- 
- 	ctrls->film_grain =
-diff --git a/drivers/media/platform/verisilicon/hantro_v4l2.c b/drivers/media/platform/verisilicon/hantro_v4l2.c
-index 8d9545423c65..d6e5834e39ab 100644
---- a/drivers/media/platform/verisilicon/hantro_v4l2.c
-+++ b/drivers/media/platform/verisilicon/hantro_v4l2.c
-@@ -141,8 +141,9 @@ hantro_set_reference_frames_format(struct hantro_ctx *ctx)
- 	ctx->ref_fmt.height = ctx->src_fmt.height;
- 
- 	v4l2_apply_frmsize_constraints(&ctx->ref_fmt.width, &ctx->ref_fmt.height, &fmt->frmsize);
--	return v4l2_fill_pixfmt_mp(&ctx->ref_fmt, fmt->fourcc,
--				   ctx->ref_fmt.width, ctx->ref_fmt.height);
-+	return v4l2_fill_pixfmt_mp_aligned(&ctx->ref_fmt, fmt->fourcc,
-+					   ctx->ref_fmt.width, ctx->ref_fmt.height,
-+					   fmt->stride_align ?: 1);
- }
- 
- const struct hantro_fmt *
-@@ -364,8 +365,9 @@ static int hantro_try_fmt(const struct hantro_ctx *ctx,
- 
- 	if (!coded) {
- 		/* Fill remaining fields */
--		v4l2_fill_pixfmt_mp(pix_mp, fmt->fourcc, pix_mp->width,
--				    pix_mp->height);
-+		v4l2_fill_pixfmt_mp_aligned(pix_mp, fmt->fourcc, pix_mp->width,
-+					    pix_mp->height,
-+					    fmt->stride_align ?: 1);
- 		if (ctx->vpu_src_fmt->fourcc == V4L2_PIX_FMT_H264_SLICE &&
- 		    !hantro_needs_postproc(ctx, fmt))
- 			pix_mp->plane_fmt[0].sizeimage +=
-diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-index 614d54e3a8ef..1248f9086ff1 100644
---- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-+++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-@@ -330,10 +330,11 @@ static const struct hantro_fmt rockchip_vpu981_dec_fmts[] = {
- 		.fourcc = V4L2_PIX_FMT_NV12_4L4,
- 		.codec_mode = HANTRO_MODE_NONE,
- 		.match_depth = true,
-+		.stride_align = 16,
- 		.frmsize = {
- 			.min_width = ROCKCHIP_VPU981_MIN_SIZE,
- 			.max_width = FMT_4K_WIDTH,
--			.step_width = MB_DIM,
-+			.step_width = 8,
- 			.min_height = ROCKCHIP_VPU981_MIN_SIZE,
- 			.max_height = FMT_4K_HEIGHT,
- 			.step_height = MB_DIM,
-@@ -343,10 +344,11 @@ static const struct hantro_fmt rockchip_vpu981_dec_fmts[] = {
- 		.fourcc = V4L2_PIX_FMT_NV15_4L4,
- 		.codec_mode = HANTRO_MODE_NONE,
- 		.match_depth = true,
-+		.stride_align = 16,
- 		.frmsize = {
- 			.min_width = ROCKCHIP_VPU981_MIN_SIZE,
- 			.max_width = FMT_4K_WIDTH,
--			.step_width = MB_DIM,
-+			.step_width = 8,
- 			.min_height = ROCKCHIP_VPU981_MIN_SIZE,
- 			.max_height = FMT_4K_HEIGHT,
- 			.step_height = MB_DIM,
-@@ -359,7 +361,7 @@ static const struct hantro_fmt rockchip_vpu981_dec_fmts[] = {
- 		.frmsize = {
- 			.min_width = ROCKCHIP_VPU981_MIN_SIZE,
- 			.max_width = FMT_4K_WIDTH,
--			.step_width = MB_DIM,
-+			.step_width = 8,
- 			.min_height = ROCKCHIP_VPU981_MIN_SIZE,
- 			.max_height = FMT_4K_HEIGHT,
- 			.step_height = MB_DIM,
+All error/warnings (new ones prefixed by >>):
+
+   In file included from drivers/acpi/apei/ghes_cper.c:42:
+   include/acpi/acpi_io.h: In function 'acpi_os_ioremap':
+>> include/acpi/acpi_io.h:13:15: error: implicit declaration of function 'ioremap_cache'; did you mean 'ioremap_uc'? [-Werror=implicit-function-declaration]
+      13 |        return ioremap_cache(phys, size);
+         |               ^~~~~~~~~~~~~
+         |               ioremap_uc
+>> include/acpi/acpi_io.h:13:15: warning: returning 'int' from a function with return type 'void *' makes pointer from integer without a cast [-Wint-conversion]
+      13 |        return ioremap_cache(phys, size);
+         |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+   cc1: some warnings being treated as errors
+
+
+vim +13 include/acpi/acpi_io.h
+
+652261a7a86c884 include/acpi/acpi_io.h  Mark Salter       2015-03-24   8  
+652261a7a86c884 include/acpi/acpi_io.h  Mark Salter       2015-03-24   9  #ifndef acpi_os_ioremap
+2d6d9fd3a54a28c include/linux/acpi_io.h Rafael J. Wysocki 2011-01-19  10  static inline void __iomem *acpi_os_ioremap(acpi_physical_address phys,
+2d6d9fd3a54a28c include/linux/acpi_io.h Rafael J. Wysocki 2011-01-19  11  					    acpi_size size)
+2d6d9fd3a54a28c include/linux/acpi_io.h Rafael J. Wysocki 2011-01-19  12  {
+2d6d9fd3a54a28c include/linux/acpi_io.h Rafael J. Wysocki 2011-01-19 @13         return ioremap_cache(phys, size);
+2d6d9fd3a54a28c include/linux/acpi_io.h Rafael J. Wysocki 2011-01-19  14  }
+652261a7a86c884 include/acpi/acpi_io.h  Mark Salter       2015-03-24  15  #endif
+2d6d9fd3a54a28c include/linux/acpi_io.h Rafael J. Wysocki 2011-01-19  16  
 
 -- 
-2.55.0
-
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
