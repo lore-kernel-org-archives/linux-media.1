@@ -1,107 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796493851;
-	b=CHGOIwgXQXrwvafQEHqnWG4tnxnijpgqlheb30gRGw3c+ZNLdvYTdJs7jydrl+xVbaeS
-	 dYk1hUcP+YnVna679yGqYa/2B7rRcrkqlSlKd/avIzjJlhhhVHBi8fzuNxYi+pxPwD49i
-	 3AzGqD1YrlrX9c5L9Ur7V0/1/5p0w//uYM63FqfFtJ0g67ld85fPC8AkNlAczaQZGaV6h
-	 hr1Jf5DcoK4c0I0aCCdBo95i555H5y1ecWyG40p4rl2hl6TFytSlwacMD/MLCwjssBRAM
-	 PDGHvXJemZrCOuSmuTIlSturuS3jlZRsZs9XtJfFPpUxIG/q5SDDmn9pWpwaP3lvxqQ==
+	t=1796504838;
+	b=ra5QqK01L7B4A89mBhY5gGTPISebQmc/7lpzMa4qwnQqKY2lAVkQF6IcqgriBTlsGRsT
+	 fVjnDWs9qchyi7WGWVt25tnbHwJ3AvM1HtDqJyIF6e3TSZgISQytcQGELB3rq3j6vfudr
+	 ppUPVDmYs195TdOmr0pepAx2z06+Y/deAYM00Fpk9ZD/2BKpTo1uYAIvVZGqCeaTSdkK3
+	 0CiTviO+Yt6rkWCVdOhTQsf1D75l3Lwr/FyyY1PX6sP2115kJM97pP+Bl5hKXAt+i/QWX
+	 axq9SL7O5PN9gPyMdSL+LHHUJD4lnP5gTQsO+8m6cQeXkpV6rtDSbP70XGhWjqpqRHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796493851;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796504838;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding;
-	bh=8TXEb2/hZCKrTzilMTdLTSR+kQFsxpzoiBs7+uzXpak=;
-	b=cubB0ehgwJmRzeIfYLNtjXX1UNs2oKhj3QHjUl9BASkAjtxV3Z3CgKemmVlPkS5ppSpO
-	 J7R/xJbRRUPIVhoEOJHbcZd8ATa/HOFe1LP0uHZotZQiqCL08RAhsmHhzLtcuJHk8jbGb
-	 gp1CBZ4TdR56ZM6OCVhfLpyYRvXmtUAmnzNQ8rUJ2F9y3OMuHVNP19L/At5PdJgci8uIa
-	 l+7SL07huR3zpzkZ3a7ypxrvtQxav+vi36wIOa6rbKIB7frEfQFJLekA5Z9rY9kvEYK/4
-	 iDF0GGiXRTuyJ5I1Han7g081AkyqqTHnQCg5Uvi3G7mU8BmhvD4MWY9pwIR9TszIhbQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=5nM054kYQda5GHmhGs3f2bY00yKHuBA7C6Cd0pL7Ng0=;
+	b=njNusyClY82LPBdq2LsCYk0gRjMeQ+bG+CmG3HiCmx9OdjGESr/uKj7mZJvm06Okbi0g
+	 MkEsqUHwMaWKSivAL2dzzBH1dDihIapgeppxCxyA9djHYuLlvlsxUphZ0U5+4ndEMRSFX
+	 yx1L2ZjSkeGNYuCMN0bMglShH1LMp0ZXNpqVTFXwFUDG7e4YVgDUoh1VXOb+aIuvCcBvg
+	 sKPlDYgtKbvHZ1d9VK8ekWrjWWDGhq3Ah2389EHiEpmplC7igOc6KYnyO3tXAfUV638rg
+	 n9Id0sHB25mQZ3I/rJbH2BxWHitTzbduEqZ7U7O72h9ZO1ZGPoIJRjQgn+ApD9+AsYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hM7xj2NY;
-	arc=none smtp.remote-ip=209.85.208.178
-Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
+	dmarc=none header.from=j-ernberg.se;
+	spf=none smtp.mailfrom=j-ernberg.se;
+	dkim=pass header.d=j-ernberg-se.20260707.gappssmtp.com header.i=@j-ernberg-se.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JGa6oiBR;
+	arc=none smtp.remote-ip=209.85.208.180
+Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15BAA606A338
-	for <linux-media@vger.kernel.org>; Sat,  5 Dec 2026 18:04:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15BAA606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A19B6606A322
+	for <linux-media@vger.kernel.org>; Sat,  5 Dec 2026 21:07:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A19B6606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=j-ernberg.se
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=j-ernberg.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hM7xj2NY
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3b016e664e2so2717091fa.2
-        for <linux-media@vger.kernel.org>; Sat, 05 Dec 2026 10:04:10 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=j-ernberg-se.20260707.gappssmtp.com header.i=@j-ernberg-se.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JGa6oiBR
+Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3ace304021eso21589641fa.2
+        for <linux-media@vger.kernel.org>; Sat, 05 Dec 2026 13:07:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796493849; x=1797098649; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8TXEb2/hZCKrTzilMTdLTSR+kQFsxpzoiBs7+uzXpak=;
-        b=hM7xj2NYsYasNLmQAn0id1bcNUg+UjtEw4knJCVJfG+HgQXOdTayEDssN/V9TwcLvs
-         liC9/OoIG8+RIPXdQl0LpALNmV+nVrYY3ksetP44F+5iQb3IFTBxjsBZJhelTImh22K9
-         ++Z2a9DgJF8yQM9+qwCRk5E/2zAbwHG7BpHcqs0g8epQy00HMOBm3vIjpZxlc262enev
-         2c4YpRwgDXsuxUHwXv3tyk8TAxYvXWTSnK8zGhAMexPpGG+DpoktU8Zdxj1j5+hlDNZM
-         IFSzDTTKhykrr4FeAmHi9KfKjgqAZyQZn/e2rL/VKBFjR9046oZLQKLIgFh3PgtL6CE5
-         VGdw==
+        d=j-ernberg-se.20260707.gappssmtp.com; s=20260707; t=1796504833; x=1797109633; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5nM054kYQda5GHmhGs3f2bY00yKHuBA7C6Cd0pL7Ng0=;
+        b=JGa6oiBRErZX2fPw+JVfkZMjfepTp35O/WPykzOy5ioEZid2b/CHmW85D1VkjRZ3BU
+         COA/FO/9h17RPT8MazOlCYqGJ62RN6cDckr3GINKWtEmnrslCFdWHwMjxe0NlIppi76G
+         TxvmqbeQF4YlFsC3XJHraikhv7S16uvRjTAkhoUb7G1bRwnuD+Bvyx+JXLwNEFeiPz0F
+         HD2MIjtUPqsimbqptngI9lDhl6n3J++Mk6fZKA5PHgIvl6G49wpsH8rLYOdyjxRofJkH
+         UYwuJMIpqKfKD7b0oB8YN45xpGKP0Q3YIlPoz/6lhO09lszr2Wgm1pxiLgC/ABW5gqWd
+         klRA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796493849; x=1797098649;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8TXEb2/hZCKrTzilMTdLTSR+kQFsxpzoiBs7+uzXpak=;
-        b=drgwjzCLBB2pPIzCPVARoFDWOxl/jbIitN/pUdpf4FlNsM5asDGvDdzykdjKlCd02B
-         6nderQaiuVjl7pOX6fN59lFO2w9+CcUX/RAjzeON1d2mMboVYJ+V9/3gqkA0sBKhlYb5
-         998SaWssaHmRyAK6nEZ5I4Eu/OwZkZgM6GTITHRDduhDoWeGbVBjudJ7yRP3FHtaI2RP
-         /eplGLdLh3zRF2Bij5H81ra0H2VAdesWWPNwddwMK1psb4hSN+n4tCOIDyZZA4CCXEJU
-         nHX2BZwhhBRSEGYRtbdFsBPOIlwBd38Z7y+6njAl90xiAJ0KXdrGqjixF+ctQS0DxLs4
-         aXwA==
-X-Forwarded-Encrypted: i=1; AL+hErHx+9Y1URErQsGWdTSeNIFD9ErrrI2hk1X2Bw0LXPqS1VSFpFSyp6C3Pocfl4pYN6+fwF5NWQSqQGs7sQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF6azeT9kLLtgyCinRbKQV3dcwyWWp60GvBRKb0KPCtApwqHyhN
-	TG+KYngRNWuUAo4uaVrjmp9CKGvbCTy0g6rLOyPjhMJkWZOzMVGrT4q+
-X-Gm-Gg: AZFdTZfDwNuADeqGTOCVwDT/oZeqZm5ncyFSn6hRfspzqRv9W7h4+zp5ogN+mAbb6fp
-	0q5wWBkyvxGt+Qk92RS5TzaAXIms2jpUJiPbFW4kktLpo0kmY4sBQNyJboq1cs3iXq+W6eLpLoO
-	WxAcxe6Vyb7tB1r86Zf20UVdw5dL5IGMpFQAOwzB/NwrC3tjYrhfWakhfRpf0RBo1gM0/xPTTgp
-	tsUuq8o5rDx40WAHW2YSXLJMGz7svh6l9iYEPeKQYIljDY1OKAtZnMoUjiaLyS+jVzPi3yQ94bS
-	JyjKG7nPBARp5EK3Fa3cG4kkRRu4xtB3u/uOmeHeL21GyXzHQZGDzHQVJ251u/kiYLV/nr9Su2m
-	58rlun2RUz+AE0OHHD0cv92A4fsG8SfU84GgsjpWFhCPh/aB9dzE632R3PEZQ+RCLyKwo3TyY6X
-	eLbWCWkii+NpxTgagJkF3vP6gxH/2/Yg5JRCid+nrhwx3dfAPLUUYw/QQnNG8ZAIiAPMYgVcjbB
-	/t2zul2AHfmLDuy2XrdU6GMC9z7f1a9PW2OsgNZrhl0N5e+AZu4d79qUYG6xAZQL4i/SO/Bci4c
-	i/THGcyIodV1THWLEN2oXTh+BaIWVQzDSrCIBYHebRHIhq9/KPlNXL5UaqMP89AWhOF723pZckD
-	ZPxZm6tKiGOsnpmrpoMQrQ9Qw/WE2o5t1s9d+qFf8d6Hz6c6bwg/tH3osWMbSwzGfTyahdTwkTh
-	kRADfF3x4Nz6pontUOUtnDcP7xQaELx1o=
-X-Received: by 2002:a05:6512:252a:b0:5c3:5fb0:8519 with SMTP id 2adb3069b0e04-5c386165aaamr1416475e87.27.1796493849162;
-        Sat, 05 Dec 2026 10:04:09 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0036cb9f9sm20906591fa.5.2026.12.05.10.04.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 10:04:08 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: David Heidelberg <david@ixit.cz>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-	Bryan O'Donoghue <bod@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Stanimir Varbanov <stanimir.k.varbanov@gmail.com>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Dan Carpenter <error27@gmail.com>,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	linux-media@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH] media: venus: core: look up static codec nodes among children only
-Date: Sat,  5 Dec 2026 20:03:53 +0200
-Message-ID: <20261205180353.1404720-2-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20260928-venus-of-node-ref-v1-1-7579fb84445a@ixit.cz>
-References: <20260928-venus-of-node-ref-v1-1-7579fb84445a@ixit.cz>
-Content-Type: text/plain; charset="us-ascii"
+        d=1e100.net; s=20260707; t=1796504833; x=1797109633;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5nM054kYQda5GHmhGs3f2bY00yKHuBA7C6Cd0pL7Ng0=;
+        b=x7HOnqonDW1Tmra4YUC/ftAR3ho1oEaKEzI36X76zUnYOj+SLKJDXziQDrK8dma7pz
+         yiLBa72R0FeN9ejXo4y3YB8WvCM/x3hhtiCgodfhv8rCWZkBXl7wD/YvJfrgf8GRsqmR
+         PrtlLxGwQZyEiZixslbu78u7Va+Nj2cFys68gvjsbgYvfkbkx/nhJEYoDNeHL50ppINX
+         XxQAUy2zT5oHDnYhCbLupUUB6YitSh2HImH0zLN7ZjHGg/vvS8+GwsqnXbuSvZJHOokI
+         Im+9BxFzP3lKl0UhAkCOpZJqb+ui5e3PJdiFFoqLoRtgs9XjZxp6cwsN2KnXl9qG+IZ0
+         u9xg==
+X-Gm-Message-State: AB4q+uGeQZx3sdX3xL+/SKZOwN8rJwN8Q5bbj5JTPX+8fr1bL1rINfKQ
+	NRBZJ0F0Fki74czl0HZ2kCUu63sQ4Lv7FRB+wGyyIbGvztXjM87XEG1zCye5zKvxNLgHCFKQylo
+	ovT91l7c=
+X-Gm-Gg: AZFdTZePmHU8W/R3hYGfkhVVFksoqovyRXwO25OgMUK87pgQ+Vm9TKqUshl6DWAHxjm
+	gjxdYUZC5Dfa+hf48bR4L6Zt6WXj3prNuDqvJaZ3ufEQNc0clO4i9YJVbij5K8myQSBna8IQIxf
+	nzxvKJ6ppTZYvnYd7YAdw7hMC21x+NPw/0AqJEuQvU0vujkr6P4gl+0JGleTGVSbBccaHSHwUY8
+	D9ujPbcCryORYEnP5yKjItLOALQJKNP9AoIMifWP1FrCIFEiG8r5Ogp9pGNOQmWhl0htY8KeMoI
+	cq8k4ekdu3uAw4QrOcxD0f2BsjqwWc7SgVweWSid64UiZISI/tCyT4N9vkZEgHSePno/WYqa4iH
+	B9CtpWf/D7WKmFCF7MDabCKi2OHzPeQLxlToR/OJtndBgi7dkymhljIE8yBdlGphYM9R4evk4uH
+	gx/yCrVIsAT1N1RyV6hXAnRA9DgJ2zIpqIx6nPzMzTS3cezFf1HqSrLSEDTnoVtbxNVLeipizFW
+	ebFXumESDyc8pmXwmjd3Dg+DqhdMfOpcsKKy23sLsvQhzWtW/vbBYMErpySY94wC0+rVli+9689
+	2U2P95hZemsIDmzjMLsof4+tRbFyoRnWxAPWGS6S+lYKZMYtWioKi8wzrKIHOCicDt3/thssMnr
+	ImYkAMiH4Wx3S5vIj7NlNFLO2YyBj/3kMnhptYlBv4k8=
+X-Received: by 2002:a05:651c:2541:20b0:3ac:429f:6d93 with SMTP id 38308e7fff4ca-3b0044fdb5cmr11115021fa.29.1796504833337;
+        Sat, 05 Dec 2026 13:07:13 -0800 (PST)
+Received: from localhost (78-68-185-168-no2360.tbcn.telia.com. [78.68.185.168])
+        by smtp.gmail.com with UTF8SMTPSA id 38308e7fff4ca-3b0036cb9f9sm22653461fa.5.2026.12.05.13.07.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 05 Dec 2026 13:07:11 -0800 (PST)
+From: John Ernberg <j@j-ernberg.se>
+To: linux-media@vger.kernel.org
+Cc: Hans Verkuil <hverkuil+cisco@kernel.org>,
+	John Ernberg <j@j-ernberg.se>
+Subject: [PATCH v4l-utils] contrib: gconv: Don't clobber gconv-modules on install
+Date: Sat,  5 Dec 2026 22:07:02 +0100
+Message-ID: <20261205210702.2982146-1-j@j-ernberg.se>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -113,16 +96,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Mon, Sep 28, 2026 at 11:42:39PM +0200, David Heidelberg wrote:
-> Use of_get_child_by_name(), which only looks at the direct children,
-> where static codec nodes live, and leaves the parent's refcount alone.
+glibc already provides a file gconv-modules, that meson will happily
+overwrite given the chance.
 
-Tested on a Xiaomi Mi 9 SE (SDM712, sdm845-venus-v2), on the
-sdm670-mainline 7.3.7 tree. Without this patch, a few unload and reload
-cycles of venus_core ended in "of_node_release() detected bad
-of_node_put() on /soc@0/video-codec@aa00000" and refcount_t warnings.
-With it, 15 cycles of unloading and reloading venus_core, venus_dec and
-venus_enc, each followed by a hardware H.264 decode, log nothing, and
-every decode works.
+Since glibc 2.34 the gconv-modules can be installed in a subdirectory
+called gconv-modules.d to make it easier for 3rd party projects to add
+their own definitions.
 
-Tested-by: Andrey Derkach <gabin278@gmail.com> # Xiaomi Mi 9 SE (SDM712)
+Utilize this to avoide clobbering the glibc file.
+
+Keep the gconv-modules filename as is in the repository to keep the
+structure self-documenting.
+
+Signed-off-by: John Ernberg <j@j-ernberg.se>
+
+---
+
+glibc 2.34 was released in 2021
+meson 0.46.0 (added rename directive in install_data()) was released in 2018
+
+v2:
+ - Expand commit message to clarify the actual issue. (Hans Verkuil)
+
+v1: https://lore.kernel.org/linux-media/20260918164751.3617371-1-j@j-ernberg.se/
+
+--- libv4l-1.28.1/contrib/gconv/meson.build.old	2026-05-03 21:06:00.999985109 +0200
++++ libv4l-1.28.1/contrib/gconv/meson.build	2026-05-03 21:08:56.235020477 +0200
+@@ -41,4 +41,4 @@
+ 
+ dep_en300_468_tab00 = declare_dependency(link_with : en300_468_tab00)
+ 
+-install_data('gconv-modules', install_dir : gconv_install_dir)
++install_data('gconv-modules', install_dir : gconv_install_dir, rename : [ 'gconv-modules.d/v4l.conf' ])
