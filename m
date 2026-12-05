@@ -1,59 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796468727;
-	b=j1icscEhPGjewvo8DunxD+ZlB/8VgFkQS2Q3sXVlygpZclxls9BsGwVoxHEhrG7t8VFE
-	 4F+mysAFhKeHs3R1NX09i2AMVr3URFrua348tzUomWuC7EjS1dfutxl8I0od4N+6/Dvz3
-	 x2h+Klrhbq+uTUuOoF5K4+RdOMPgxJu4E273yLhFwWE/siL4wphi3UhyjLHMSgIbIu7WX
-	 ARhSxzo+ooQNLG2ZDgcd+XxB7s2gJh9/8glCuDQid4Eo6lI9+ee+kUjAT3OhqhlVwYZFl
-	 Q7jgXIeMAP3eHhQ1GSDAfUK7Mltjnm/9hc1UNaWs1Q1mICsNykL6Ec5yM1INPyPLoog==
+	t=1796469116;
+	b=QVGOMMtTOh4ufIGxEce0vZJ497MiCDR7/FHAUlgGG/wO33ZDTPXojTHlxfplnt0B5pMX
+	 QIVcbND7mdhQuXqFFBpN1vfMe3Qfu+ShuNrEr81iXm221RGv8N0AEMMhL4+RjyaodZt4A
+	 d88EWGvGx9NQ13zjP22nh7fH9sYNr+G1tkLTm321Otn4EZIfdPv+YAagLD2PYBC/BWo5R
+	 kfq4e7v2mu0PEg4DvDzUf1R6qMP17I1km2RWt8i9nw1OnxtvOhwyHpGINs7iOOtIpJCQ9
+	 bHbNg95HaCUKox5idnJ2V3K3MUtAQZvMU6A3vdO+ePR8IcFwLrZyh8sJj+zH6uZSWOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796468727;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=jdrwas5VYpocJncKxlFL0ioqZ0bNuLYxcBN4GHCvlGs=;
-	b=OIETANsjPXkUP0zTNSDc8Xg/f9eVNQRWSlvUzyyP1QpWEqQwTpMNmCrob52VDg0rz58v
-	 FWvRbDXyCFKDshyN15qm2cLM8Z9vUjLRcFEb6qrGKl0Ud9v23MwuvKDqhSHVTHLTySBSR
-	 mc1GHyerwMnfA3xaVxMts90uDCWGnX130RIxlGVt0vw8oGRg+vp/ig2O2MyaAcjTviZsv
-	 jjZQMBGP0cvT0wqRzp42PFT9u1SdFlCcSqYtfZPiCIhsEAc+OGW8EyfWXDoAfpD1xKaLG
-	 UzPaoMG7MnKIgVIuFmGLcY2dJO0QVysYGjZlCPivErdftqZiM1y3ufzz78jm4bY84Ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796469116;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=TVTwRciOS1D9LeDf9AHjRc9XBLNIn88yQbLT62yQVxA=;
+	b=ALii7kKDI73bxKFKTzw1boJTtsOkTDx87UpM0L7SxVGX4E3bxWiM4OyPl3Rkiy73FQ98
+	 MRzcdse3mQVUFO6FS7oW0QaBhxxv77HRiDMEdKruqIy5RMKK4ZaiC9AhbwElAZfn9do8w
+	 xwdjiCGqKyIq0VH9kfAMeje9r7FbwhPWDn+sbpRuI81KuMXYnuQ3K5tE+Lt13dOcvLmFr
+	 wjwlE+o7bPuosKdiJZIpdYFA1e2qxq4ecfnsh6mKvIO69SqvbOgrXwdZbssocHhL/njdj
+	 cnAO65dwbBf6GKbw55MaPNv88XK3VOsgIoXIuDEhjoERkCX1fvdgkS7/2t8jQ5elMpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fJ2a4dAY;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NKn9ZMUg;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CAF6606A332;
-	Sat,  5 Dec 2026 11:05:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CAF6606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9444F606A322;
+	Sat,  5 Dec 2026 11:11:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9444F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fJ2a4dAY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=jd
-	rwas5VYpocJncKxlFL0ioqZ0bNuLYxcBN4GHCvlGs=; b=fJ2a4dAYPPS0idwtUo
-	zr94wn0HFcse9L8NsAkqhgjqq5cDpfwgsAJQV1kPuZSQUMttI0on7PmazDSlEjOd
-	ix3Asv0joK5fzdiAk/rSzgp8M5Ya8qZ4fLKpnWodM/hHoJOuxVD/vgkMwn5N1qcd
-	SLj9NsF6UIsLBkIHQ+tDsu4OA=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD33yrQ7xNrZ0IIMw--.42295S2;
-	Sat, 05 Dec 2026 19:04:49 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-media@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	stable@vger.kernel.org,
-	Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH] media: platform: mtk-mdp3: reject zero-sized crop/compose in scaling check
-Date: Sat,  5 Dec 2026 19:04:48 +0800
-Message-ID: <20261205110448.74-1-shxzhaosr@163.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NKn9ZMUg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796469116; x=1828005116;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=TVTwRciOS1D9LeDf9AHjRc9XBLNIn88yQbLT62yQVxA=;
+  b=NKn9ZMUgfLSZNCvctF/+wESN5FBjeiWAKz/Wv4EKfK4U5FPKOOeaszjA
+   nhlj+uDfqbrgqhtcO6oTJreNrkO/hH8o+563JNIAsBlL9QiAcrbTpoeIU
+   3Qp27Rqt47KebZ/4vAPTtjqQnVQT0ejKHeHQnBtVxVSAVDpOYwmvdIcfo
+   NoyFYDpAYur6IQZG4FTNwBkY4rTzcrio9e6iqtcgJSlvx95nVTR9PG5sY
+   PHFQrcz014tmnbNoyp3oHcjEZLtq6E1rXmX/4B/1k3xSzmZlY4sPn4g+U
+   sltfkXZhGVkl8rCYZQmJf6LWBDHHyAXJMumiwM48ezt+B84vDfnv9aysF
+   A==;
+X-CSE-ConnectionGUID: 6t50/svTSuGRv/VLRFldoQ==
+X-CSE-MsgGUID: HLvRVLpTQSKnBtq54X+fhQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5363045"
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="5363045"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:11:56 -0800
+X-CSE-ConnectionGUID: UxSGeMceTfy2+Xv+1FMxJw==
+X-CSE-MsgGUID: 4sdPI6ULSzas05BE2GyXsQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="14766942"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.126])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:11:52 -0800
+Date: Sat, 5 Dec 2026 13:11:49 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: robertijtsma@gmail.com
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jacopo Mondi <jacopo@jmondi.org>, Todor Tomov <todor.too@gmail.com>,
+	Daniel Scally <djrscally@gmail.com>,
+	Antoine Pichot <antoine.pichot@gmail.com>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	linux-media@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Subject: Re: [PATCH v3 1/4] media: i2c: ov7251: wait for software reset
+ before global init
+Message-ID: <axPxdWhgsGDd8PH3@ashevche-desk.local>
+References: <20261130-ov7251-strobe-ncont-v3-0-cc706dd0e716@gmail.com>
+ <20261130-ov7251-strobe-ncont-v3-1-cc706dd0e716@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -63,50 +90,40 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD33yrQ7xNrZ0IIMw--.42295S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AFyUurW3ZFWfuF1DCr4xtFb_yoW8Wr1UpF
-	40vay7ArWUGr40vw17tw18AFWrAr1Fqw4UWas29w48AFy5GF42krWjya4qvrZ7JFy5tay3
-	Xryqvr9xCaySyaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0p_fOzUUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7hHPDmsT79H5EQAA3Q
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-ov7251-strobe-ncont-v3-1-cc706dd0e716@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-mdp_check_scaling_ratio() divides the crop and compose sizes:
+On Mon, Nov 30, 2026 at 09:10:33PM +0100, Robert Ijtsma via B4 Relay wrote:
+> 
+> ov7251_set_power_on() writes software reset (0x0103 = 0x01) as the first
+> entry of ov7251_global_init_setting[] and immediately follows it with
+> the remaining common initialization registers.
+> 
+> Issue OV7251_SC_SOFTWARE_RESET explicitly and wait 5-10 ms for the
+> sensor to finish resetting before writing ov7251_global_init_setting[]
+> so subsequent I2C writes are not NACKed or lost during reset.
 
-	if ((crop_w / comp_w) > limit->h_scale_down_max ||
-	    ...
-	    (comp_w / crop_w) > limit->h_scale_up_max || ...)
+...
 
-crop and compose come from the userspace selections stored through
-VIDIOC_S_SELECTION.  mdp_try_crop() only clamps the rectangle ends into
-the frame (mdp_clamp_start/end) and never enforces a minimum size, so a
-S_SELECTION with width/height 0 (or flags that collapse the rect) yields a
-zero width/height, and the divisions then trap when streaming starts.
+>  	usleep_range(wait_us, wait_us + 1000);
 
-Reject a zero crop or compose size.
+(*yes, I see the original code uses that, which might be worth to revisit)
 
-Fixes: 61890ccaefaf ("media: platform: mtk-mdp3: add MediaTek MDP3 driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
----
- drivers/media/platform/mediatek/mdp3/mtk-mdp3-regs.c | 4 ++++
- 1 file changed, 4 insertions(+)
+>  
+> +	ret = ov7251_write_reg(ov7251, OV7251_SC_SOFTWARE_RESET,
+> +			       OV7251_SC_SOFTWARE_RESET_ASSERT);
+> +	if (ret < 0)
+> +		goto err_power_off;
 
-diff --git a/drivers/media/platform/mediatek/mdp3/mtk-mdp3-regs.c b/drivers/media/platform/mediatek/mdp3/mtk-mdp3-regs.c
-index 644b223..5b8ba05 100644
---- a/drivers/media/platform/mediatek/mdp3/mtk-mdp3-regs.c
-+++ b/drivers/media/platform/mediatek/mdp3/mtk-mdp3-regs.c
-@@ -296,6 +296,10 @@ int mdp_check_scaling_ratio(const struct v4l2_rect *crop,
- 		comp_h = compose->height;
- 	}
- 
-+	/* mdp_try_crop() can produce a zero-sized rect from S_SELECTION */
-+	if (!crop_w || !crop_h || !comp_w || !comp_h)
-+		return -ERANGE;
-+
- 	if ((crop_w / comp_w) > limit->h_scale_down_max ||
- 	    (crop_h / comp_h) > limit->v_scale_down_max ||
- 	    (comp_w / crop_w) > limit->h_scale_up_max ||
+> +	usleep_range(5000, 10000);
+
+fsleep(5 * USEC_PER_MSEC) ?
+
 -- 
-2.53.0
+With Best Regards,
+Andy Shevchenko
+
 
