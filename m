@@ -1,79 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796490312;
-	b=TsUiJoys0HHx7YOm/kkS4ZdFpe1OmUWJU3B5isfk3K2OcUcVZA7EZtks1hf65DdLUMIy
-	 et4R4nAAawhIFfcngwNrIIz3LD5qRbrtgom4TNZTbcmJO/RqLdlttWJ+ibIA/5UZRjBYd
-	 O+zpYjPlmWlW4DZ81rhzc5aIpMlSr3BALi4brNiqsaLmFnuiCzLSOd/x8vEpFuC0vlcDM
-	 exK0aYwcINkMe+fmsrnzuycD3K6+PT3bQ/sKk+o92Q5hLd5+pm7MqyTk6xNmOjc0wWBFK
-	 qZtn8iwk34tRx+QVpaK3oT3Tqd9hSIVGFkAu1CiBYrYXGV/LTFtVRClwp9FWN3ijIrA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796490312;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=he8BrGxdi7/WJbYpVoa3nv/+fHXZzoVDStiCqStlTks=;
-	b=C/Tan5VLzByjbBKAZ5fiJK31jbMcbugOP2o7nc+z3ntKLUrzHAWby++ewEbH40zdRbse
-	 AkYp5tHTubC5wABEPgDisk3UScQhU5AMxicuV1bmP++3oitmlQmjE7XUhdECITkmnoXUo
-	 GTPCurmqpcNaMd/BHsfRGEi0b/1+VcaxoiyeY0pMfsR9XgUJ8UUIxEhZTvoIh5BrBSmJ1
-	 0UQmBro6lp87/CLktAL5zIkdkVyTfFySMejnsOm9/Vu97xEb5mSZgMHbFnliUMeWCpwjx
-	 mdK/r/GzOXehMQSlcu167l/xfztig1evBfN+oEehsAgC3kdNbuHSjVwaS0xU4kzralQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2vX4NRK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 210F9606A33A
-	for <linux-media@vger.kernel.org>; Sat,  5 Dec 2026 17:05:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2vX4NRK
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796490312;
-	b=yiUHeTqM9Z0lUYiTU+8qkWvmVKrjw4vPXLOg2uA2AnW9Ukn9rI60/XD3h53C3suuxi39
-	 vHPoCZ/tv+4zsfDk6o4RsY4Zg28jpwMn1vbgLDnFSlQSLBGvoS1yAtGHko/vYZebiIXJD
-	 4ybNBkqJGRFOA+Z5TvFitrX12ZjddggcSLYBJqRB9FR/6J6LeuLFy2gK24ljzk0sG77SS
-	 rIkemtgiEh2G4v3WRos0D385FxD1/57ec1qbUpSMO8ClBZiNNpgkVIVoUOkvzqeA95jYy
-	 sdR20Kh2Nt59At4/NgwivhzhFET1Kmls6xlWs2gQL9o/J8tg47WXsCv0kiqRMCbEZsA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796490312;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=he8BrGxdi7/WJbYpVoa3nv/+fHXZzoVDStiCqStlTks=;
-	b=tcCxS39IDrWvvzTVltHpeQnkJg/xogaspiX+cAqhOHeaiYGSOCGhbhXrich44AitAcLo
-	 /qHenAosROpeV11Yc1Gjmi5txeOV2cYFzNDbYrSWLah9uLr39OrOBRF21fP1rW1mKrmd4
-	 jHh80xwMr8LWzecWu3QS+Syf1I5KDbsHDwae2Z2yAvk41GlAUhh86wmcx2L3FoFmn/j1V
-	 vexDuP6dkMKTMrR7fgcc/kMRtVqMXvnhjKOgdmg2tcZi7UHqxNQp6ICs8Ief8QWHZ/GDB
-	 GvqvFM05fyUeW35gZM5rEC3K6eNa6DDRTXRQlWc+x5/r3hu8Bd5019/w452DQiyyYPg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796493851;
+	b=kJncffNDbagWTzq3JwoM19Zj+NU9vo2hhVh1eWRBUbqdxZS6XgnQ3k8z0VIhOcPDSvTC
+	 /BUnBegDrPQNyIvp3HUzqOjDMFl69xTuW5hKA3OS6yVQOqMd4PR9Bs0x0ATGtXS6rBFEt
+	 xEurP1XnaksahUxftsfS6BZsAfR7CFEfS3vN6AVjPvfWP1Py7GV6ybjoovkq9I8q2mnia
+	 R+p0sec1xJ3s5tJwTZUgwdKtevAlBG6ZtTcjfnvX9Y9p2m+3H3Pf/hkrRw2okFr+XdXVd
+	 UXdRindSJTvO/okRGwolk15rpy2vpXbFDHAzuZEzNQLMM4tDKb546aqw2IY0tL9cCCA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796493851;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding;
+	bh=PULJ6ylnP6HpxRy8V+Dcw6bm4fAHVCXF9u00rGwzEyc=;
+	b=dkrufTuyCbI5B6zd1OiieRL5msjKniYCqjLdwCc7pWPDBtofMn+6vSJoBHfUMyRQths9
+	 I+qtqIessrGrlYDi7UzXIIKJBHj+E0lPxSNnvooueE30S3EO0wBHp+ZeJN6lHZ0a5+s2A
+	 ArGx7pgbGPVddK7IQEZwAV9gs7GKVhPQdhY+QnM+ulJF48/VX2RJI6NCfpqk4AvtbdKx3
+	 IFNpMh618nvCg7da/vnvNw5MfzvMKm7QFxILB+goP8utcUVmaaTO76OI/Gp029kr6fGET
+	 ZCxmus6ItaCxyNxQyUNaauD4E0XpveeyXYDSkqYwlwOBQxAg3ugAU9GVOwRMKhJfufA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A0UOBbi2;
+	arc=none smtp.remote-ip=209.85.167.49
+Received: from mail-lf1-f49.google.com (mail-lf1-f49.google.com [209.85.167.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7701A1F00A13;
-	Sat,  5 Dec 2026 17:05:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796490311;
-	bh=he8BrGxdi7/WJbYpVoa3nv/+fHXZzoVDStiCqStlTks=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=E2vX4NRKoe00VzKASHdDTUU4o2GFf+v9sXcUQNk8HkipwFb4ykCaQuGbV6f9DVwos
-	 C5tWs2WteO6iUOR5pXrXwqo3oRj12suzSpSGylDcKQCigYPq/wr/KTtjVoBI7IYlqo
-	 L009JZdG0Pni8vQKlSzAwFIT44FnISZFAe+AsbtrzxIsGVXH2bQINp8wGkn9GFibZ/
-	 NkK6q93I9Xx94ciYS8gqadAAfM6NgM1pKedU2wvlvkGzZgZwzzYQIaNaIZw3wQ9d9h
-	 rmB3wIeCGzYY0PP6ZzWbQ4cRZ9oRzOQfHgdjlPPJXAeuxm+e4pMgiK7d4OuSjEHoxH
-	 nCjsfSyUid5SA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 00128503D7;
-	Sat,  5 Dec 2026 17:05:10 +0000 (UTC)
-From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 01:05:13 +0800
-Subject: [PATCH 4/4] media: ivtv: keep the pack header check inside the
- buffer
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F055606A322
+	for <linux-media@vger.kernel.org>; Sat,  5 Dec 2026 18:04:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F055606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A0UOBbi2
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5be3cff0f6cso1537384e87.0
+        for <linux-media@vger.kernel.org>; Sat, 05 Dec 2026 10:04:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796493848; x=1797098648; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=PULJ6ylnP6HpxRy8V+Dcw6bm4fAHVCXF9u00rGwzEyc=;
+        b=A0UOBbi2hZEyI1w0tWnKCji1epVqdpmnFrvL/aX2gJhzf09FifzNTTqYs7KuzdUlom
+         sb2yXZ8G6pQ0W/8mGx/u/z7P3A4V5RVsqcpybpw4C5ERSitu6nvUeqGBK5uXc7K9+77T
+         +KD3/XBnk9NkVsaUq2Npqib8lF+IcBw1cdefNHfytjGpcXZsRhb5CxBVR4b34f2+Imo0
+         /mI0uDxqqCUskhvKJgeRRSLpAk2ZEkOhCBXE/r3YQieaC/ja/wcTkE34shuI/xIhUl8O
+         l1Kfq5o2/8mGTkJQH1eqNpcUwMu1XnPQAVqSC1GznaEZb/6i0N2sEJgVsCSSePi1jZyV
+         no+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796493848; x=1797098648;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PULJ6ylnP6HpxRy8V+Dcw6bm4fAHVCXF9u00rGwzEyc=;
+        b=uKiqTPAdLpSiWQUnSPegMSi8CK5aNmlYsjQnSU4ZmWJGPZ7RKPLMileDfEXRn2Cpkx
+         9C1heOVyVHmcQsXAygTO9RIKAcRxJ97b4pVpgxuY7d40D/mdPMy9aQ6kfa89ycjpeye1
+         CrjTkqG4jVHcoNCdYhTIcksKp7XsPErf0ok1FJpCLlQ5XjHR4VP2axqFigB4AyzwPeyx
+         MYmTYA0b9IcW3EzfGLvF6pnlDZyJK4gygvAyYNmnaXr9AWMCmrOoHtxULlRh57fBeLJt
+         YXyNreELegqhKzyyvHdrgNnp6iUh1xwNxf1+guHp3r34bkmQrdNLI2NYBTszWsM7l9AU
+         6RtQ==
+X-Forwarded-Encrypted: i=1; AL+hErGUjV7puVteZec1v5iPvR7P19xDtUnzK76g1LYhB/WjZatfpOHVgE/iLBXbc/j4PvK5X30t+U+uCOB2XA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE147KXQ4ocNw0fa6Ymzc5+yQwhefFXiSvsbOGPpP5/jrCj8XE0
+	I2pDrOp5j5dlkY7jLwF9gUAbXeYcZE2IJ4033/1JtwlxMcEDGc0vDDJb
+X-Gm-Gg: AZFdTZeetBjnwhef8XUssRLHKDmHdT8mLyvWT+O2o2aOmJT8/Z+FOuATgBCadNf+1Eb
+	AyIe/cSkTcOVk/MbrAugqSAcZj7uNfbPVHoLjsu4/xXIQiYMU/G1jyhUTHQjOVOpnmNBxfY/kbl
+	9Ir1Nuh3aP0Cce57MTcg/zve5wwRqszqnvDMkQGXmATP4Y/ctb6Kdi9QoMTz7uZoRtyGlBv04nC
+	TzlnEPHPl3ooj7pHsU0bDWIesJ4QJfcGw1yhpI/LmZ1cWk9J4H0s8wXkACCchIgA4/SEQDxxpiT
+	wuv7EzGwc26jPuyNdPm2gE5dLAvWtWSoA48Sd4cuiqOmiwlc+UEuFLxi8RfREZGsxZ//oR5ddIV
+	SvWY29SO4pTqBzoKjtqHUeIuNYATHXFymb32K/6pqAg2JXXg5fLehSRV9ulUebE+0hOtaUpCC28
+	ZhHtPHKPbPmg6ujpetW1QGUcFeAPRjt18KiFG0vA+l6NkkLQ43J8UpHwp0n3saJZYEuwnNT/igq
+	9vqyKpCYTB+BKqYnQYwbn9PTxKcpI1xN4ldqmBdpozyXv7ZPTsxzKsMkMOR+hQravNFVeDjYMN1
+	RTnEC+70StiBkONdnyKro2Hh/o2wr6F90DXNe4i6F3OmN1+X0vbvfvdSe4QymNU22C703FMN9pT
+	kPRw0w7ucGGoY8zpyIOQQqCgJQ+NtPoj3f1tcPIqOCHEjaSmUsSW4HfRVoDTPUnYUCpRnjvCWOX
+	NTq/QOJ4yxSjQLoZyEOmhBGf1eBvwl+H7uXT3XSgtMfxZ5YgkIGEcN
+X-Received: by 2002:a05:6512:1256:b0:5c1:b29a:1ba3 with SMTP id 2adb3069b0e04-5c3861d4c89mr1489287e87.29.1796493847951;
+        Sat, 05 Dec 2026 10:04:07 -0800 (PST)
+Received: from kompukter-Systems ([193.25.177.41])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0036cb9f9sm20906591fa.5.2026.12.05.10.04.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 10:04:07 -0800 (PST)
+From: Andrey Derkach <gabin278@gmail.com>
+To: David Heidelberg <david@ixit.cz>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+	Bryan O'Donoghue <bod@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Stanimir Varbanov <stanimir.varbanov@linaro.org>,
+	Mauro Carvalho Chehab <mchehab+samsung@kernel.org>,
+	linux-media@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] media: venus: vdec: signal EOS with a real buffer
+Date: Sat,  5 Dec 2026 20:03:52 +0200
+Message-ID: <20261205180353.1404720-1-gabin278@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20260928-venus-vdec-eos-v1-1-6e9eb3ce9849@ixit.cz>
+References: <20260928-venus-vdec-eos-v1-0-6e9eb3ce9849@ixit.cz> <20260928-venus-vdec-eos-v1-1-6e9eb3ce9849@ixit.cz>
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,65 +108,31 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-cx18-ivtv-bounds-v1-4-8d451af5ec19@gmail.com>
-References: <20261206-cx18-ivtv-bounds-v1-0-8d451af5ec19@gmail.com>
-In-Reply-To: <20261206-cx18-ivtv-bounds-v1-0-8d451af5ec19@gmail.com>
-To: Andy Walls <awalls@md.metrocast.net>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, Maoyi Xie <maoyixie.tju@gmail.com>, 
- Hans Verkuil <hverkuil@kernel.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796490309; l=1348;
- i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
- bh=p+sTzS9OLJ5gcMNU3p3JemyVoL7x+SaDpja3C27DH00=;
- b=lu0PHjCKuEx1HXTzm23SjXotuf1Vw2kU4MG487ztO3eMsqcFymYZtRnb/Wpl9EBkaUnczJNYU
- DzVHTcuQIRICT4G2RmsBRyyGZRfsuJS9VbRE9rt+osQvAf4z3R5tGak
-X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
- pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
-X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
- auth_id=1755
-X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
-Reply-To: maoyixie.tju@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Maoyi Xie <maoyixie.tju@gmail.com>
+On Mon, Sep 28, 2026 at 11:40:14PM +0200, David Heidelberg wrote:
+> Allocate a small buffer the first time a decoder instance is drained and
+> use its device address for the EOS command, so the firmware gets an
+> address that is mapped and outside the protected regions. The firmware
+> then drains normally: all frames are returned and the last capture
+> buffer carries V4L2_BUF_FLAG_LAST.
 
-ivtv_copy_buf_to_user() tests for a pack header only if at least 16
-bytes are left. The test reads up to q[16 + stuffing]. That is up to 8
-bytes past the data in the buffer. Those bytes then decide if a pack
-header is found.
+Tested on a Xiaomi Mi 9 SE (SDM712, sdm845-venus-v2, firmware
+VIDEO.VE.5.0-00084), on the sdm670-mainline 7.3.7 tree with the phone's
+device tree, which is not upstream yet. That tree sends address 0 for
+the decoder EOS on HFI 4xx; I reverted that first, so the patch was
+tested against the upstream EOS path.
 
-Skip a pack header that does not fit in the buffer.
+With ffmpeg's h264_v4l2m2m, hevc_v4l2m2m and vp9_v4l2m2m decoders, a
+1080p30 clip of 900 frames decodes to the end in each format, and every
+frame, the last one included, matches ffmpeg's software decoder. No
+driver or firmware errors are logged. With address 0, the HEVC drain
+never finished and the end of a VP9 session crashed the firmware.
 
-Found with a CodeQL-based static analysis tool. Reproduced in a
-userspace harness. Not tested on hardware.
+Tested-by: Andrey Derkach <gabin278@gmail.com> # Xiaomi Mi 9 SE (SDM712)
 
-Fixes: 1a0adaf37c30 ("V4L/DVB (5345): ivtv driver for Conexant cx23416/cx23415 MPEG encoder/decoder")
-Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
----
-I used an LLM to help write the harness and this patch.
----
- drivers/media/pci/ivtv/ivtv-fileops.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/media/pci/ivtv/ivtv-fileops.c b/drivers/media/pci/ivtv/ivtv-fileops.c
-index e7fed9698758..20273abce9d2 100644
---- a/drivers/media/pci/ivtv/ivtv-fileops.c
-+++ b/drivers/media/pci/ivtv/ivtv-fileops.c
-@@ -326,6 +326,10 @@ static size_t ivtv_copy_buf_to_user(struct ivtv_stream *s, struct ivtv_buffer *b
- 				continue;
- 			}
- 			stuffing = q[13] & 7;
-+			/* The checks below read up to q[16 + stuffing] */
-+			if ((char *)q + 16 + stuffing >=
-+			    buf->buf + buf->bytesused)
-+				continue;
- 			/* all stuffing bytes must be 0xff */
- 			for (i = 0; i < stuffing; i++)
- 				if (q[14 + i] != 0xff)
-
--- 
-2.34.1
-
-
+The encoder has the same problem on this firmware: V4L2_ENC_CMD_STOP
+queues 0xdeadb000, the firmware rejects it with session error 1001, and
+an SMMU fault and a firmware crash follow. Giving the encoder a buffer
+the same way fixes it here: H.264, HEVC and VP8 encodes drain cleanly.
+I can send that as a patch on top of this series.
