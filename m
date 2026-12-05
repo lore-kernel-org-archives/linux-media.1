@@ -1,96 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796459760;
-	b=QKxX3ohMwYOb+ZX0jg5hb5JAZ9zAKgkMpfGXOE+Glzkw7VXZvgQKrWC1iOFFFC4TbHl3
-	 ZlsRNueCJkFmuf7OgW9x6n0p3w7EVmtFyhaAo71imNh2lz76tVyOsZQ1OpwSoICJ7t8tW
-	 GpbjFR/HiL19CyhcdPxTSSZv/YmmIhfmGO+YEwsm6z/BDoU2nH5hQnSHj/8pkSNv0gNSr
-	 ufRGGMIc5zNC46Pyaw9hIGS7mLeYTRzcZkgHNxRuO9PhviasRB68dI6fuXqKEANqgqALV
-	 AIH/D+kkuJCMuROGT4QCAKEoDFbnKQT517I18qT4dZlFbbJu0pb+Hikeld5oKlWrw0A==
+	t=1796462671;
+	b=TxJOk3vTKMdHtBOufCettGUrlX03w9y68bhF06vVKAWFm4suRS3PHgpYqg9G1WbHH+Hq
+	 uVRZTMibA4sJHUkLyO+I535gK8h0wWC2CGHMOUS8yICquuPK40+Qi2cVNJZ6Ru7O1uDHJ
+	 6KR3xSbUPiHKYETlU/ixm/fz51r/AbD7CWa0z0RSP2Zq4VIpIftjqxLCTeeeXEhRLoa6o
+	 8/OSVrNt5BvgQV7mrDwyQLNlkKYHe1EbVbyV7v54TgeMpsPHvIv+fBSGh4cLSp22TbExb
+	 t/Zl/tD0gFcFarLPoljO0BHfHqg2ev+Uk0Wo7bKv2PXYeZA+Ai/cmXlTbB0mTNnhslA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796459760;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=PlIiCK5uVkTURTVV/Lu4eGW+OTZAvg+tgBpnIOpjqGs=;
-	b=W1QWgguj/cxfloM5ocSa4i9i0FMxHH+5DDzNBCfpjg2pfaWZpPP3j+j8dRTjK5eix95l
-	 4Pj5sCr4IVlm3gP1EGGR3EBN91tBhaIUAp6xTRtMVKlPFMOcBXqYO5ncEqLf9bA8CSx8q
-	 FbyYRUeJbo+e9pEUvdmALaacI7tDg/NtZI7ulW3OvU9+d5bhovXSS+2l/ARFZ16Nsl/1N
-	 /eqvOj5fhl7Fcs4+G6kZHoCZkb5ZrZVEJfQhoA0rbkQc7+kEiet1bpmVO19xlS9q5KKKG
-	 dc+RkvtlUmV/LKOTnq3yjbVCNGqbTEYEzCvsDVC+Fy6Ls5HsOp3UpJCrV/uxL15HVCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796462671;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=f8WcOXocy0yhQsaYk6XWbBSddcyfthx8KKyzizSE0h4=;
+	b=Lxu2c1ouxj7VshzPon0zTcq6DgF4EuL1dQb0ybXxBaSdh+gFTdCHFNnP5S3pgjOna5Kl
+	 Cd7ZNvKVN11xkpWzXo2KSvPsZWhy3cEmPYidGIwQZd9O3A/qLfUIuj8YeWLypMKONuJYI
+	 1YLF/ChkCkJ5R2KAGSyL1XmF+t2aXHjnggTWmD3wydUw5jMsEpTAMhWeTI0OqiKbPLJBs
+	 xAXoHpK4R4xeNqsULOaLkt46YzgcUTHzy8sxpCzJ0wo4d/LYrSquwCYLCI45W9ineb6Gj
+	 MeyUTPlQk4x617+xt/xw5kku5S4uoTfjb0fB8qwMO+ehPwVYUkwWPhPGvBR/9QWrExw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q9h7foML;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YAhYZNy0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3BA5606A322;
+	Sat,  5 Dec 2026 09:24:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YAhYZNy0
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796462671;
+	b=SlSBSbzeyCfEChqTH1Rt99OZw6pK1CGWsKxhjzGvmEtqZfZHqtmQxAV20d5bvfF5GQXI
+	 EqS3tAKRDW0lrgtLPllm/qMdAknAs4fH/3KNaNS4aWR4UauoxR8iFM8vyHGKy9SygG4NP
+	 XguoS7beMqZiDSa2SjvjybWhIvPwIUrACqyal7ncYmO5yTgpUTC3zGV3T4u08PHWB0MO0
+	 Lv3DsFisBGM3N/tpF+mLVyIE3PUH7hnmXj0K7S4UZqtTkZFT2cKRD1/LYeCsktIQ6A2va
+	 5U3XGjy+PFC12+hXtOTwS0qwHw1nWeW83HoFAbzsUS4YdOEUigeZwsqtkKpBzoKG+PQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796462671;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=f8WcOXocy0yhQsaYk6XWbBSddcyfthx8KKyzizSE0h4=;
+	b=CZL44NXUwZuG/6wr3eNubE437t4acqzdY8yIxIJOUOsZb+ZxAGwaMKXIk/UC9VkhYOct
+	 h2/0tOPMnDGfaQFAqUBfKBCb37Iqc9oZAbyXJgLuxQgkVvLECy85Svpg8nyGdOa+ecAli
+	 BSxMMWWBKLfZv+VYbMPBMA0GRjPGYHbvKGO7cjyd8yMSQvF8MviFsUvz31SoFdRlSoMz5
+	 PA9BT4EYoAddH0y+M0iT4DjDDipfOJLW0o6oKTDyFFrf8fhI4k1oed67JERkAuJXhEhcx
+	 PuCJw7Z2qiTQjBPFkxLUkdKP80rJlp8BlXev2omTw9buSCJMxuPcKO7ewrrJmORhTtQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5AEB606A32F
-	for <linux-media@vger.kernel.org>; Sat,  5 Dec 2026 08:35:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5AEB606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q9h7foML
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-49412eb1474so843806f8f.3
-        for <linux-media@vger.kernel.org>; Sat, 05 Dec 2026 00:35:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796459758; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fAM2BGE4O1jXyaOIUD4xWKEmap1iYqMOMbJ8Afg7pyh5THqK+mfNxNoxwJjYKw0L1c
-         dOvILmrAD8XAhPw3nEErPub9ALZ5Kd/fWmWG7vVMkc1nSIhUU8onl0O1rw+3MnNs9Oa4
-         zrpXfmdO4hiSvZkB/oawerDmU/TbiAKSZ65u6RkiyDBByNdxNLMKwFcDpBCqjhuCklEd
-         e2+fe4YQ4QF7C4GYRfPjWdqq78SsJF4zwQmKNoqlkWiZLJpgccbwkPFhUWjNkhmynqGB
-         blinU/a6FLzcT+AWRGm2opd2ooc7jWZIqWAVNQ3EX6jIxnjVOc0Au89Zxy0opGG0O10v
-         nq7g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=PlIiCK5uVkTURTVV/Lu4eGW+OTZAvg+tgBpnIOpjqGs=;
-        fh=SjyELwJrfUMN7bSF/NgS4pCZ7AhM734UqRcWYPQvWjM=;
-        b=muMw68rG882OxkCn86E6HC4HBGRFJWVKZ/8baXeKt/G1e8gMSfU3fNzKZLwY6FgvUd
-         v+C8g7y/Pq1ejiZlBr6GP51F9C9qPhX4o/bfhbPovyQt+161M+1GuYirImSes5mp0jex
-         /P8XbyGydR9nRh1cZ1qcWW1wIPlLVBprbKC6HrmyKFbt/eGT8VD9XOonnr0/cx0dFtpt
-         6u/ojzLcJ54ySYUfhcoJDD4cae4jG3dbkdYKghNKAYN7dxE3ki8hgxImM0yPGJCHeym9
-         LLjoJfpCUzb1EH+disgvUTfLt9zHIiUjASFEzEBpLhO0ziHMtp6l6G35Qmg/GmG7BtDR
-         av4Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796459758; x=1797064558; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PlIiCK5uVkTURTVV/Lu4eGW+OTZAvg+tgBpnIOpjqGs=;
-        b=q9h7foMLdkVepQleZF/47oUvijKr0Glc1j6erHZNE6Do8PyDB33BumWVhtyHOGtfZN
-         pMidQCKxNaX7j5ny4li0HRtJr2gngLjYSnpB/CQkVlJy9r0GgHmFuRpOj8f01DaZbM7H
-         ZyLd+CjS1QkLd5v1zuIgpSQquQ3DkrBLMx0DRrbhYOzKMQj7YndfvgavteBSkUOup+y7
-         gU/brA64+fW8ltrd+SSQCKvsnimYpY2YliqHGtQdWRXHbd/up0xThqxdZbTsAWzRm7EN
-         jDT+7FPFcTvtvPWq/aPRVViOv3qMNkK0es7RadB3zboKUJj2mcWyQFSE6T8NU2jKcRbf
-         TSpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796459758; x=1797064558;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=PlIiCK5uVkTURTVV/Lu4eGW+OTZAvg+tgBpnIOpjqGs=;
-        b=fG78CN+uh1TgN1z4oYC7dROWGxPajugCnKNKygEV/duBGMGuvNAAeOaEHOiNbEHYV1
-         cGJOOcuza97mEwM6Gm9G1sPmBWn2Df1fyIjASyRfq8nyYhcdyI1wbKbEIDeNuNLASkKu
-         gDJMzwOn8Iv0V1wbv5ReEBYUZ3th39gbZcOiDtJ9kYagLW+lJgQm4zcT9LQHmv/uhZo5
-         +PgVESw1Wp65iKJv1xqElLxDEkuV4GfCbQ0ocOcNQaBHof+zaJI0O+8R76Dd7uhLgVQR
-         DQCloL1frWPJ8vCIEzU2VWW5Iaj8uznW3nU8xnsIOrufAvG88ii7XXkgfGZJRPvO+Bwq
-         sNnQ==
-X-Gm-Message-State: AB4q+uFH6rHPNGFNis+Bs0M/feCB+CvaW+nAZSksf0j/I5cm/9yBStVR
-	xYd3t2yXLTsnBKyNy4SBQpJJa++CHIWXUNvooaGp8WPGKKxik8TcogABIJ40k5ad36PWX2hsStD
-	NEOReljslKOaePYSlQYd4lw/mNpzA2u5X6DlS
-X-Gm-Gg: AZFdTZeNwt26w6HQq9Tv8mLvm5kLegiScKZbibtjq2+wBWY8lXuu4TGkt2G41NTFRiu
-	vXOskrmxnxOguH/sRl3jL69QRqJ2p5BR6E7JsXwR+piPxytbtXAwc56ZtKfFYFFno7+bq9AWgWv
-	pYKN42nzoz+RXLUdBzaI5Gx1Nq4wuo9xMj4GtLp3pt3ct+A/WyWULMx3qk50IfkuOoSOuwe5RPR
-	eZTt7sgn2LIp79v/nfft9VirlO6Vum3rQL7KsE1j7b7RClGVsGEutvejfnvFZFW+c6PbLUHBxAi
-	dzMZDlu8efZ/Fuzoi7Bwfa6PyRG/ud401sziqSdIjnvgkZBkqSI1lsPs3ZP5mcEWRq6qgFEqecl
-	KYj85YYqigFenbq/KwZIkcqaxwsHqniVZSmF7CGx6I5uHhDejN8rewFfGG8IhCwn9qid4skwAnl
-	VeQlcl7JY90O+6p24sOTJANbnNA9rMoUi+hRE6zEgdD9PL53QH
-X-Received: by 2002:a5d:63cd:0:b0:48e:7b12:ac9f with SMTP id
- ffacd0b85a97d-4d1eb7d825dmr6286514f8f.40.1796459758115; Sat, 05 Dec 2026
- 00:35:58 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 05EC61F0092B;
+	Sat,  5 Dec 2026 09:24:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796462671;
+	bh=f8WcOXocy0yhQsaYk6XWbBSddcyfthx8KKyzizSE0h4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=YAhYZNy0vYpmhip+yqbSq0hY7uIQy1vczZh0PX6Tg9Ss2pocgG/Y/o5c72UwJzutZ
+	 5MA6/+CCs34TizQ1y+/golCeyt+kZePKQP0DgUN+miFpprcWQMIGa3tpGZAYiaR4Kh
+	 zibOsmXkM8wQ32Jas18xmMKs2HH2jePjWSBe3JXtVY5aE8/IOatFjhb90QH8hMlhW3
+	 abPBxROHl8hjySOq810hr9vQicB7di0SePYYTualPBFIR8LBLb/mQ7o0UJc2YciPih
+	 ZCkFgwmBfUTDunt4ku4txVNZiAqmNI5PipgMsiFyH1zLRrYpXS8l86gST5ZNVukM6o
+	 7YFwoQgkq2TJQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8D40950252;
+	Sat,  5 Dec 2026 09:24:30 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Subject: [PATCH v2 0/4] media: v4l2-jpeg: fix the segment length handling
+ of the DHT, DQT and APP14 parsers
+Date: Sat, 05 Dec 2026 09:24:29 +0000
+Message-Id: <20261205-v4l2-jpeg-dht-rewind-v2-0-45a4131c9c7a@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -100,47 +84,76 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Yudi Kurniawan <yudikur245@gmail.com>
-Date: Sat, 5 Dec 2026 15:35:46 +0700
-X-Gm-Features: Aa3M54rWdePSnwRny6cjrwHqeNtn075AZwhzTEeM14LhNCKbP0Jx4W29wGbcV1Q
-Message-ID: <CABWqakMY7ukJShxJEuP3L7SDzAOimaYrhPPcNRG8HrqQNga_vA@mail.gmail.com>
-Subject: [PATCH] media: dvb-core: stop the feeds that did start when a PES
- filter fails to start
-To: linux-media@vger.kernel.org
-Cc: mchehab@kernel.org, dwlsalmeida@gmail.com, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNyw6CMBBFf4XM2jFt4wNc+R+GRR8DDAFKWqwaw
+ r8L+AEuT3LuuTNECkwRbtkMgRJH9sMK6pCBbfRQE7JbGZRQF6mExHTqFLYj1eiaCQO9eHB4NdL
+ kQrhCW4J1Ogaq+L1nH+WP49O0ZKettRkNx8mHz/6b5Ob9uUgSJZKrclNIfbaiute95u5ofQ/ls
+ ixfKROQzMoAAAA=
+X-Change-ID: 20261201-v4l2-jpeg-dht-rewind-7b1b800d9ace
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Hans Verkuil <hverkuil@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ Mirela Rabulea <mirela.rabulea@nxp.com>, Ming Qian <ming.qian@nxp.com>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796462670; l=2145;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=ZJFgVb7hEcLXfOWxmYF1nFsGcu7S35iLMTqOPWljvOU=;
+ b=TsfTNTUHuN8qrX03oK0QBw/5IAuaa8Zkp6OkzCmU6gD54CU0FaahMyErx5uW+94oSnzd4Lihx
+ Qw2gTrGmzbLCDXb8xZPShFimV6vb5j1R1T8h+fhWee2N9M86A3dz0So
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
 
-Hi,
+The DHT parser steps back two bytes at the end of every segment, and
+neither the DHT nor the DQT parser skips bytes left after the last
+table. Philipp Zabel pointed out the right DHT fix and the DQT problem
+in his review of v1. The APP14 parser steps back on a segment that is
+too short.
 
-this is a fix for the syzbot report "memory leak in
-vidtv_psi_service_desc_init (2)":
+1/4: DHT: skip the rest of the segment, reject a table longer than it.
+2/4: DQT: require 129 bytes for a table with 16-bit elements.
+3/4: DQT: skip the rest of the segment.
+4/4: APP14: reject a length below 2, or below 14 in an Adobe segment.
 
-  https://syzkaller.appspot.com/bug?extid=acc3b75c010446ad403f
+Tested on an Orange Pi Zero2 with the cedrus driver and a JPEG decoder
+for it that is not in mainline and uses v4l2_jpeg_parse_header().
+Patches 1-3: 14 of 14 cases pass, among them a DHT ending in FF C4 and
+DHT and DQT segments with trailing bytes (decoded output identical to
+the plain file), and a DHT table longer than its segment (rejected).
+This decoder refuses every 16-bit DQT, so 2/4 was checked with the
+parser built in userspace: a 16-bit table in a 67-byte segment returns
+-EINVAL.
+4/4: APP14 segments of length 0 and 1 and Adobe segments of length 8 and
+13 are rejected; a full Adobe APP14 file decodes identical to the plain file.
 
-The bug is not in vidtv. The reproducer opens a PES filter with
-DMX_IMMEDIATE_START, adds a PID with DMX_ADD_PID and then calls DMX_START.
+Claude (Anthropic) wrote the patches and the commit messages; I reviewed them and tested as above.
 
-On DMX_START, dvb_dmxdev_filter_start() first calls dvb_dmxdev_filter_stop(),
-which pushes the filter state back to DMXDEV_STATE_SET, and then restarts every
-feed of the filter one by one. The second feed, the one added by DMX_ADD_PID,
-fails in dmx_ts_feed_set() with -EINVAL, because dvb_demux allows only a single
-feed per pes_type and both feeds use the same one.
+---
+Changes in v2:
+- 1/4: skip len bytes instead of returning 0 (Philipp); reject a table longer than the segment.
+- 2/4, 3/4, 4/4: new.
+- Link to v1: https://patch.msgid.link/20261201-v4l2-jpeg-dht-rewind-v1-1-edf8b91a5c0f@gmail.com
 
-The error path then calls dvb_dmxdev_filter_stop() to undo the work, but that
-function returns immediately for any state below DMXDEV_STATE_GO, and the state
-is DMXDEV_STATE_SET at that point. The feed that did start is left running and
-the driver is never asked to stop it, so the mux allocated by
-vidtv_start_feed() leaks.
+---
+Arun Iyengar (4):
+      media: v4l2-jpeg: do not rewind the stream after Huffman tables
+      media: v4l2-jpeg: check the segment length for 16-bit quantization tables
+      media: v4l2-jpeg: skip the rest of a quantization table segment
+      media: v4l2-jpeg: reject APP14 segments that are too short
 
-I reproduced it in QEMU with the syzbot C reproducer on a 7.1 kernel, 2 vCPU,
-kmemleak enabled. Before the patch kmemleak reports five leaked objects with the
-vidtv_psi_service_desc_init <- vidtv_channel_s302m_init <- vidtv_mux_init <-
-vidtv_start_feed backtrace. After the patch the same reproducer runs clean for
-14 consecutive iterations.
+ drivers/media/v4l2-core/v4l2-jpeg.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+---
+base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
+change-id: 20261201-v4l2-jpeg-dht-rewind-7b1b800d9ace
 
-The patch also clears feed->ts whenever dvb_dmxdev_start_feed() releases a feed
-it failed to set up, so a later stop or release cannot follow a dangling
-pointer, and the stop and release loops skip feeds that have no ts_feed.
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
 
-Thanks,
-Yudi Kurniawan
+
