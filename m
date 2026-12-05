@@ -1,85 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796469241;
-	b=Ab1tDXCoHM7OOx3550xvC6bWV315ehTFxbl6nmfpYYyBo0hsZsR85KAGKAaZn1ebCx38
-	 Mxtf20sqIb1r6fZHQQeMWoahlZ4dzuuEHM5esmcEkUvv4Cbkr0Y1dzyUEcOrriU+S0hgV
-	 iP098UZ+SJa9xDmYLSHmel3fuAMPUW0lgkuOrB92NBXbUl+rcZzCN1oPJiDVjLwr5Ka9N
-	 v8frcdZYUiOQqwJQ3jTG2P7Mv5bJo9OpETPlt4akMZO2CBr0p8tRPybGLeyieAUwMQg/+
-	 HWaLmAj28r+8Z6PV9qWcqyhWgxzTkVBFFy2KLCF593tIT3NQGjKreXUcc2NYR/XB6tA==
+	t=1796469751;
+	b=Z5gLwZbxbg8EcDzQjfpI8IRfrlCv5VbfsT6r/MH6NZiyIRFqjO5nhd8w4sY+u/Q/Wi6p
+	 iS1OPgDekECd5FPiNcei3X5v3YjQCX63Vt/99RH7NsHo6LZsiV78jPMX7WecBi0Vk3Y/q
+	 0MQwP7PTAH/8pMct/+5Kcw/nbP+WPCmvLLAzz0ZUIXTTik3AjDG1EynMDgGezVZHvGAkE
+	 s9e+FoFNt55lTvTUUaZALUvggVOliNR625CwbHqBCuds1QPJ0z0O8cUIPwwAKnWNIHqP6
+	 ew0FpBng+o68zDancYfoVRNkhajHpYX5GPlojDB9bYfTSEeEwge/8qGX5KC8uHQNTGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796469241;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=GHbbFU1d2AgnDxcoXoU28NVN3QRnTOGTy0y9y1+Wu+I=;
-	b=wfmdkDrLlRpSASFmrriBvLl/9e5IgGxsMukgieGgzVTLO4xBoGCKQ7OnPmCeLQW7fJrq
-	 gGQrar/2dZQy1x92G++2IOC3YpekdcdjwnEkkSFOnvjGcobcNklfdMQROHoILj3Vh8aT9
-	 EhwlkDT+I+CzFXrTMH1PTXBomL29m5sIY35mxkcKoUUgasu2chYPfZSRG4aNomYmDAaxU
-	 3W7y8NarIZNwzCE5OeOoHdVdxQtdW301Rp/7jAXoiE959pPYbC5G9HjTIu8tHhaknpEPF
-	 MU4l7NxhoaMn6vq6aQ20sf3Kj8qIENGH0zleSOEeH3LWwAxVfCjtZw0e2HlKojugFGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796469751;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=0P/1/n10kEkqiBR6G4j+siwJf27yu2tG3UqAjSp8rF8=;
+	b=iPDwVj7EiVjZB88URQTcrZaCHlpqE5PeNRHYf+jJHnGzVpn6664eHBZXfRUfSTjYNgAD
+	 Htf7Y5P3Q9x77ulaAi3d55JJe8oOI5RqWlca3Yx3e9S6DjwLREnM3PlrZjiaQoF7gIJxB
+	 5YNaI2yts+PV9zOkbrnmWbnYPx8RPdEGjyUDqRt6O7BbGJB5fSPPq3qw/1fAH3SoNauiS
+	 1b1pWGTrPXIFyffGExS3G+MP4AZ4AyuRnuhDS2lp5myk1aBwgqVFwLCHlYx42AxWS3kqH
+	 VNfE2EzATFAWF7Sizul5qJ6pUVpwDHTa9thRV/2mQrpcHgrXkoyplsD2WKzIGjANUUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KVFeI5r7;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jxkbnxjb;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6617606A322;
-	Sat,  5 Dec 2026 11:14:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6617606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AF2A606A33E
+	for <linux-media@vger.kernel.org>; Sat,  5 Dec 2026 11:22:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AF2A606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KVFeI5r7
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jxkbnxjb
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso1064166a91.2
+        for <linux-media@vger.kernel.org>; Sat, 05 Dec 2026 03:22:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796469241; x=1828005241;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=GHbbFU1d2AgnDxcoXoU28NVN3QRnTOGTy0y9y1+Wu+I=;
-  b=KVFeI5r7x1YBEud9mCj9BPQDhxjy5zju6W6l1Cl4a7jbieN7OnJRwp/h
-   EdPWF7S+c0qPnpdJoPqntcIRe5XpYDZzE8gq+QooTkldF89V6xemzl8Qc
-   7znyuzO+KPwA/FRx+Bl1X+3dJxk2Nfo/5DeYh9WjA3fP92BbPnt56O2uE
-   BIIvukEv9jZ3PT1VmedUkr58oIZ5W3RRb3V8cOz5lmX96FURcsetl5YvI
-   nuoSX8RBi+hloKKQ8JHmILulWnIJUpx7zAugKI0KBNbRUJkv6pMqkZlEP
-   GaElZRiWnk4SftRHU4yjmzaePSgY7hHWDrmyPlbjCnbQsJSPgqIK9gxya
-   g==;
-X-CSE-ConnectionGUID: pdvMRycMSoqTFxIpEZT6Aw==
-X-CSE-MsgGUID: x1jQAPIXRJ+4T1UmxEfmsw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5452732"
-X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="5452732"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:14:00 -0800
-X-CSE-ConnectionGUID: n9ws1N6BRdG4rRCjXhZgNg==
-X-CSE-MsgGUID: kwhTSz3hQNW5QBJh6xOcSQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="14845254"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.126])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:13:57 -0800
-Date: Sat, 5 Dec 2026 13:13:54 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: robertijtsma@gmail.com
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jacopo Mondi <jacopo@jmondi.org>, Todor Tomov <todor.too@gmail.com>,
-	Daniel Scally <djrscally@gmail.com>,
-	Antoine Pichot <antoine.pichot@gmail.com>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	linux-media@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
-Subject: Re: [PATCH v3 0/4] media: i2c: ov7251: software reset settle,
- autosuspend, and non-continuous clock
-Message-ID: <axPx8jxjyUfqlTpW@ashevche-desk.local>
-References: <20261130-ov7251-strobe-ncont-v3-0-cc706dd0e716@gmail.com>
+        d=gmail.com; s=20260707; t=1796469750; x=1797074550; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0P/1/n10kEkqiBR6G4j+siwJf27yu2tG3UqAjSp8rF8=;
+        b=Jxkbnxjb/Nk/8VnuLnKJdrZY0BCRW2XAn23mhzCp5wQxSxK7n7sgE0vQeF2lWb+IU4
+         GSWb8vJk5miau3vaIpTg+fpmOVvTCheGUsalvEWTBWDyflo9brZp7ms2yjmEn+pxjk3e
+         bhnjmd3Xz2T1GBdx7S5CNMQEojmDfEWT39faq3/xjZf5PJMJpK8pXRt3rUjBB5ur/09Q
+         Wh3ZvuDIbYZFKlwo0LkHiI95AOxAwM/aoYcWHHE8B4/LrqXFRoyvBUMwxABDA8rYONyr
+         LOGiVaqVHyHEfKkctw1TSBSmSZ7OPfwzRU7ygD5tTA2/jKGpVXxHaT6K63CtmVEAjuoN
+         6i3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796469750; x=1797074550;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0P/1/n10kEkqiBR6G4j+siwJf27yu2tG3UqAjSp8rF8=;
+        b=Lj/+L71W5Kn6RETc6rntqsqNOIi5SiTZ9HNWC7MFiQHfqrAQ5cvO84ATx0AIUD/pK3
+         LYQYhUgJu0TqTJrNVJ+jiuPCN1YgRFShpfshBqXrKAxtdrc1h69kdv/66BMXz7xqEDDU
+         lsSPqBaZbTkR7jTD/uW2/FAmfTWWzcG4p93mc3tVuE9jTE6iQbn5td9Yjee99clNRL4T
+         iTfn7tKo70O3ZOwG1M8MRcOlvBbpetMBtDVwADtCceNBandQEKAKcsMpKXUTer+jhH3a
+         8BKMu5zIp3U6zGfq/WgUXQoA6D7ZkbsUiFfqKkJzB3Gt1HIzDXDrxD0yt5mOO1CS0wvR
+         veFA==
+X-Forwarded-Encrypted: i=1; AL+hErGFMylER1cFGQ+ntSTLPnJP+Z8Br8r4Opt0UOHo48snKpbOjm1nhBfmQKchjBfI92FWem3C6GFQ9pxAXQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFECXGMhSE+DZWkXs2xXJXnp1AaDeWkh9yHrH4wCjxzMPRNUTV1
+	q4Uawsi+fN5SXKrku+Jz1Mc9VUbw9zB8jcWLSkauw+zyCTTPyxdZREWM
+X-Gm-Gg: AZFdTZetlsNWKSO+iT2qXgZzvVMGRAnFUHI/C9S4zFssWPtO9q/aOnoHFGK29yyFu6f
+	yV17xGmvJ9a1WK1GSzfdRYfXZCXFXtrwsUand2NHhUNc5m3BkkO7hgGrzpsSa9Ua52WNLTNfoRV
+	newYaXeqAQz+c8tWf2NS/WzBgsBgMc5oXQNPCbPXTiLnqT9vxExBMGojKulcVeBtii7IPxSNM19
+	SnWb7kr8bXiwHPVQ9mZNbR+uvNNyoIuaRDmelWd2TkIRRLYn5UgVkUqqw7nrimR4z0K31RqzHfs
+	oXeKzHb2j13PcbMgJKydKJMhOXAVMuFlqxVB2hNtOBHURm0yV/8T6SXjVV9h8cQxRXVPjxE3m0t
+	3Ffa4HFAYqq1hddaHCXptXGPkwBmUz1R5mr62RqHjywGJxbURmWsnph9fKEMuwj//Zbq+ZMxa86
+	kxi/ikrv4QoNMQ7ugFXqEnt8mr/mYdXMUX20GCUDUaYAJnqWKEYCaGW7becY86tr7eO0SgKJTHO
+	cj1sVrqwRoxGKMxzvZDo9jkliKAEver3xhh1rveLp/lHolSzsOyDNougwrnvXFR+J8WDdSU3tWf
+	lBGEQxGKGQDATsQD8CLcqzuS5EAa97EShKseR/cbhQN8AI5jYF5ITDrPIiRJs6e3242vgopE+GY
+	QyUxpUJKHuhN4419lrtOEB6CDNJs8RmRm9Os/Bw==
+X-Received: by 2002:a17:90b:2682:b0:3a4:b0f3:6597 with SMTP id 98e67ed59e1d1-3b5e047a456mr4560489a91.0.1796469750538;
+        Sat, 05 Dec 2026 03:22:30 -0800 (PST)
+Received: from [127.0.0.1] ([140.232.64.5])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6168ca65bsm2052223a91.4.2026.12.05.03.22.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 03:22:30 -0800 (PST)
+From: yusuhao <ryusoohow@gmail.com>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Bingbu Cao <bingbu.cao@amd.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Tomasz Figa <tfiga@chromium.org>,
+ Qingwu Zhang <qingwu.zhang@intel.com>, linux-media@vger.kernel.org,
+ stable@vger.kernel.org, yusuhao <2025461029@korea.edu>
+Subject: [PATCH] media: ov2740: release OTP buffer after NVMEM removal
+Date: Sat, 05 Dec 2026 11:22:29 +0000
+Message-ID: <179646974929.118577.2587417512317364517@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -89,36 +99,61 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-ov7251-strobe-ncont-v3-0-cc706dd0e716@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Nov 30, 2026 at 09:10:32PM +0100, Robert Ijtsma via B4 Relay wrote:
-> This series adds four small fixes and Qualcomm SC8180X enablement
-> changes for the OmniVision OV7251 sensor binding and driver, rebased on
-> top of Antoine Pichot's v3 OV7251 series [1]:
-> 
-> 1. Issue software reset (0x0103 = 0x01) explicitly in
->    ov7251_set_power_on() and wait 5-10 ms before writing
->    ov7251_global_init_setting[] so the sensor settles before the common
->    register block is programmed.
-> 2. Use pm_runtime_put_autosuspend() in ov7251_s_ctrl() and
->    ov7251_s_stream() so the 1000 ms autosuspend window configured in
->    probe is actually honored across stream restarts (preserving the
->    common register state introduced in [1]).
-> 3. Allow clock-noncontinuous on the CSI-2 endpoint in the ovti,ov7251
->    Devicetree binding.
-> 4. Support V4L2_MBUS_CSI2_NONCONTINUOUS_CLOCK by setting
->    CLOCK_LANE_GATE (BIT(5)) in OV7251_MIPI_CTRL00 (0x4800) during
->    power-on when requested by the CSI-2 endpoint.
+From: yusuhao <2025461029@korea.edu>
 
-All code (I haven't checked bindings) patches LGTM,
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+The OTP buffer is allocated on the first NVMEM read and retained as a
+cache.  It is allocated with kzalloc(), while the containing nvm_data
+structure is managed by devres, so the buffer is not released when the
+sensor is removed.
 
--- 
-With Best Regards,
-Andy Shevchenko
+Register a devres action before registering the NVMEM device.  Devres
+releases actions in reverse order, so the NVMEM device is unregistered
+before the cached buffer is freed.
 
+An AI assistant found this leak and drafted the fix.
 
+Fixes: 798f1a6b0efc ("media: ov2740: only do OTP data read on demand from user")
+Cc: stable@vger.kernel.org
+Signed-off-by: yusuhao <2025461029@korea.edu>
+---
+ drivers/media/i2c/ov2740.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/drivers/media/i2c/ov2740.c b/drivers/media/i2c/ov2740.c
+index 31513d1524a3..f0e984cfd68a 100644
+--- a/drivers/media/i2c/ov2740.c
++++ b/drivers/media/i2c/ov2740.c
+@@ -936,6 +936,13 @@ static int ov2740_load_otp_data(struct nvm_data *nvm)
+ 	return ret;
+ }
+ 
++static void ov2740_free_otp_buffer(void *data)
++{
++	struct nvm_data *nvm = data;
++
++	kfree(nvm->nvm_buffer);
++}
++
+ static int ov2740_start_streaming(struct ov2740 *ov2740)
+ {
+ 	const struct ov2740_reg_list *reg_list;
+@@ -1254,6 +1261,7 @@ static int ov2740_register_nvmem(struct i2c_client *client,
+ 	struct nvm_data *nvm;
+ 	struct regmap *regmap;
+ 	struct device *dev = ov2740->dev;
++	int ret;
+ 	struct nvmem_config nvmem_config = {
+ 		.name = dev_name(dev),
+ 		.dev = dev,
+@@ -1279,6 +1287,10 @@ static int ov2740_register_nvmem(struct i2c_client *client,
+ 	nvm->regmap = regmap;
+ 	nvmem_config.priv = nvm;
+ 
++	ret = devm_add_action_or_reset(dev, ov2740_free_otp_buffer, nvm);
++	if (ret)
++		return ret;
++
+ 	nvm->nvmem = devm_nvmem_register(dev, &nvmem_config);
+ 	if (IS_ERR(nvm->nvmem))
+ 		return PTR_ERR(nvm->nvmem);
