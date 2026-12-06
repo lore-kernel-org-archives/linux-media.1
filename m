@@ -1,125 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796579305;
-	b=tT9hjFMi4EZAynufLifAz2IHtVXj+I/4Md/YjzXHKkNk7E1nZw9hBKikYuqBHSO+Ytad
-	 zINyby8LP5V58pWmB/bO8Wx/3DWXBX5fLkG9+CKWG/BIV+8jf/vaU1NygLpViHKQIvRZi
-	 +leNKYvfvZCfli+8W1EzrMmHq1htMtkkmM/GfaVa11HKdc7RLcuc/4eFzazqa146HERyl
-	 ZhOktEdGq/NTUIvJPLfyFaC5tRPmpKhevuhkKu7Z/3ipKJ6G3mjDJ9Rb00EhPDTs5R8Sk
-	 NIAWKhHpazvcK+62muTHiWRi2KOedTl2TO1N0j2QxUwBAZJn5oee7AK87KD4nY9yylg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796579305;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=TxgkrVvHqMfv5qDj+nCB3IPhTfEYgPIEc4V8AzJh8KI=;
-	b=Zt5ys4SQscP7w0HGHQahtNW6vjqX9iuNP1kmwoGMbinFGFyFvnkBnsMiYyeKC2MmUPwQ
-	 IIqd4AV+4bD6/yCRIwLi0VZgcG4LS5rrEJ1pfjg9Kty3WX81mzhSxlfwRFNZtLJgjuvci
-	 9vC3NkHYNO83MfYkM1tNqUxNagj7+zEhXFdySSD+xqDSQxKEOinhTPGPzbOLlaynPsEZT
-	 4Z9UWofDtqvMsLAWi2toF5tBw1GhKIioBb62pMCC88ajAdbFXuux5BJafx83U04vnhlyF
-	 6hafktfYkuhOLJgjYWVc2Wb8yLxF3/kCmSMzH+krwrH5oPg79kija0dlNGHtRvIeNpA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ragnatech.se;
-	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=WllOS7xc;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ZmQOBUVo;
-	arc=none smtp.remote-ip=202.12.124.152
-Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796583333;
+	b=gxlRH3vP7UkqWatceyKQ3E0aFSxHLYwvB1iTTSA8bt0FHlVusI8/haMdWsqDQ170FuYH
+	 19iSgih56v/ycPUHLu51o02mwJkXYpzsmZNeZnEMLAR6zWcv30wm6fQgRqcojbu83bx+m
+	 CmXJSB2KqmixXAeQ4EHIEmJlfO+nSI4sOt+ZL4E6pmVJSPMi5uQtySwg89BRGFUKnqZmo
+	 pSVemt82ekfuUEMKjyCSgLOAAs0n02B8PYX/5KEpOn8Eu21i1RvSd6VUyIZx3fWOAU/pL
+	 2hx5cOhbtoHxVClwJgZ+9OnfXbctRYEvB8/D1+qYUErgXLXppGfnY7mtGuboPFojJBg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796583333;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=8hrvKbsBSVy6ysnENHKMgSnQD+PYNIbzMS0GZGwXDjA=;
+	b=ivUmk8mRVICNp1b4HnXDU2oU31KR6TsieeupaJKakm5O2v469vSrbjMCZI8MeYJnxToR
+	 RhEdjDXt9oPcs8yUykCjFnt1Jb4c9wR2mshSn3v/mJm1HGIoguZiomq0DDdfrzhwPZHjz
+	 64fjUejT9MwwYwabvA85sqT1jS2HCiCQsnptrZ90K7cs/E8R9dgvC9NKqpNdQOO9J7bfF
+	 YYO5IKuWTRGvquwuxbnjQVkwOHEx8UVZQ11MP/RBVN2Ltbq5UdmqA43w90LXIAXh427k8
+	 f1Y2bk8rb8cu78VZnwa3nLCDTclSSKj++3EgmzjHg+Hsc4vWddYMc2G/Z+e4An0+rAA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNsfBP51;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEC05606A31F;
+	Sun,  6 Dec 2026 18:55:33 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNsfBP51
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796583333;
+	b=ESwP6X7iIFroc59NZ8UEsTijltnCVU09DhbEa54wKfQJ1Xv+yBA23uhmi2pWglpAvCXA
+	 Qg9Pb86l2nj1E/hcwN1KuYI8G37LA0NEgE1RfEaORhcE4ifptI53KtMvlXFa3+c61q6PJ
+	 28zxrSvkKdunAkYEV9g9KSsevVYgiP4TOi/GIfb7IB5g4c1/LgO2jG/n911HWLMTVCNhE
+	 l4Z2fSw6bYyCBm/lAmyHcHu14ibek8bGsin5k6bPsnaGbVH9o4nbYtBN9v/PmDIyza3zz
+	 r0J6gzmj2zpIJfTGhOSHWJnn8oKXt/pzxSc/F5wVB0cpWxj24vfAltY8EZRjsmbZMww==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796583333;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=8hrvKbsBSVy6ysnENHKMgSnQD+PYNIbzMS0GZGwXDjA=;
+	b=tkujFs1q3DNZgl6+GR5JH/VzBM8hBdi5c0FGFEuEMa6eBov0DcNPsn91Y+VzKwsyYeKd
+	 VspkKaD1A1WJ2XosRXDms2j8YnTOaJcVOZCmnsy5NSZ4Pj8FU6b3537ZWJmJpsc2uVzZD
+	 RNmXDNoAL/io1hCQqEXyzWiwgT2PAIAzy1urAQr2WylL04nYJLNyL0g4otk8n+3SQsFdu
+	 jgCaAnL3qP4dreaOUX/dJVo3dJeVmvpJlCedAbZ6lmP0D1K9vj9kqkuwo6LraesuTq7Ph
+	 k3QQD5fZm2Ep3o5uzSI+L1o/mxbxBZuR54EcL/JsJbueYRNgQtjigx4/bPltS4OdzEg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F45A606A31F
-	for <linux-media@vger.kernel.org>; Sun,  6 Dec 2026 17:48:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F45A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=WllOS7xc;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ZmQOBUVo
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id D52AD7A0190
-	for <linux-media@vger.kernel.org>; Sun,  6 Dec 2026 12:48:24 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Sun, 06 Dec 2026 12:48:24 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796579304;
-	 x=1796665704; bh=TxgkrVvHqMfv5qDj+nCB3IPhTfEYgPIEc4V8AzJh8KI=; b=
-	WllOS7xcZZlCjE8moQX18J3pCqMnhTSXJS+mcOelbu12F6GFRRy0YeCvHMhqrEbh
-	Pe9sn36MvHpEtLpQG6hgiHGKxFybDA0aoSG6645dMyDfvSNLd5qknVpnx5KFYKsL
-	6TlhAnm23A+VyfuRdw0fXkPHTCJ5DLwidF5p6c+6SUfokJVfa7seB+1OzLYfyrO+
-	ZswHR4Zba/Mf3JMHiVz8Zu53cI/cnKRH8FuR4lpJaFlmrjjcyiLOt0ItXkc2KLAE
-	z7i9JwT+yuSMAgWUbTWm1DeV9p40VkL1Cq1qUTFyR41u5cBCZI4VeffAhfgKR6Bg
-	v3aZcKzp0wDIQz402qhOdA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796579304; x=
-	1796665704; bh=TxgkrVvHqMfv5qDj+nCB3IPhTfEYgPIEc4V8AzJh8KI=; b=Z
-	mQOBUVoJqtUZk1oys2jY62KRIfEBPwkP7tehDZIimsK7rmfcG+0664ng7AVXK8hc
-	Iroe5SEhTs05sY+UlWqq0bLIkrRwAAJJBACGAXHbXverMS3RuUAEQjsdPjoWJWN1
-	zv5Dpl76BeQJuULnJwGhvEnAAMW87Cu8/Dq6mWE2mJH57aiCldvprHa+nQwEZ8Pj
-	Lrjt0Tz3wS27R/qfbwmPmrnQNu5kBR0J2mMizcTYTI8Kk2t5Ntet+jBkKwEtBiDB
-	orHDHcRQBashpMbVv6RJvpQPF01VCEpgRhS6pWqUU26Cxi4RWoMarfGJISv+zulU
-	9iLxbJ2d+wdhO8mONSkpA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796579304; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmQrcmVuZXNhc0ByYWduYXRlY2guc2U+;
-	rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm3:rsa-sha256:xdoIB2af1o/R3Ojdgwu8r7I5nkHfJy6BJrmwdauteOrqgkw
-	jy1lI/OLW5x/qDIFfYL2XrrWP2XlvRUYLcPfA6dOSSjO5sdlbGGhmGIjKKQ2/IB3
-	3yAvD+JlcE2c1u7BIMAiatBaaAyhKDcdPMFwR8vpndmyRtlEJRZX1v1o3awhmUxS
-	GIdr0A7YNqM62GUBQhfVTsfg/ababLrboDLHJ4od/z4dl8Zo7blGgn0RlJJEWD7i
-	YimACw4fxOKU5PjbQ3/wz1iwYk1X+uVW6r82SpCeoFIEdTjBhxJnoLw5C5jRrOeQ
-	pKo1BlEJhuA+OXTpGrXsrONMBPK+qVYOvLjhQVQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:LgrLisW5jLaeZN9Esd6bmwOOdLW9jJi7NLj2eh0uoOg=:F5Ja7+KNlP4Dz2ASaCb7SA33dois16VCpnkxj6H1lbs=;
-X-ME-Sender: <xms:6J8Va94aVHBR0S4TFfoVUFLD3wCz-bIOW2xiggNL9b0nxvBUXrvMUg>
-    <xme:6J8Va8YOPDLrlqBrOTxfRAzJ-PkkktHtBQZdgFd5-zZSmTX84_lEC0Vr2ixJiOJ0F
-    pjsnlk5r7RT2BjVBXqHEdUaCXYdIhkX0U2ErKWeuZ_VGf0c43V0ML0>
-X-ME-Received: <xmr:6J8Va0jrdeA9nx9p4D4Ue5ehFfHm3TQtsUptIW3JuITipl1VcsgcLblPi9EPe1bzWBh0ebS0Uk_ltMLDDmAhUFC3JmcpIUw>
-X-ME-Proxy-Cause: dmFkZTG3EKmZS/rb5Xpff27QAjskwsHLWxfFdgQ8nlQd1DtSuu6gzXRM/XMLidabJ0lVBz
-    9ZKodJE1dMXK2X33PQ8jqjUxImt/bfHDkcUX1H7tmNZenPoDFlzBsIhwuD81tlU4EqQFK5
-    +wIq1hdSYdRZZ4ah4NynCodsojoLb1nLAt7Zxjz6XDde13TO8XFyxwPn8vLSGikgT+o2Bl
-    3STT4XqNP7lVXC+aPlmytThtIIDgH0uQaI8y0oGXotfeP4TqErqSD1zox6RIP/LtNqXW+c
-    M5/mDGjeggDQpJbNFAT8bUkuqTRgVCSC0m3Uurm3fOXioFaZnqAw1VaiYLBnmC4aA2vjNs
-    htNEoNLu/k9xiIyQlb2ok7TPc6hdgH03k2L0ERuaEwiz1l7fIj2AdqdBxD7px1w2CG/NpK
-    FaeXNMywHvJngFtmWlOtit5akeocBY5t6DGCbsYNQrjarrcrbKKS1w9EFJyQwhdN2ekbOO
-    1HA5ZTb0MWXih2uyMu40TkvRzK5KNaFZq5O1aNRi5okdez7tljchMaMm4R0ILcr46L4m95
-    Xj45PEeiwnVozX5TYr3HxtLLbbCk9DUNYE4JDyOEl7DYDAkQpFJnhY8OgredzF7ZFsZ2IQ
-    T49rm6itiitslG0qUd6/aa9kD6Wcp1dHdBa+LmwQDNsVnBBnqhPy3J1F4Wxw
-X-ME-Proxy: <xmx:6J8Va1839N34LujSg5Qk0ddLx8fg8Sy1y6EfWnMm8UgIYkanE2zN2g>
-    <xmx:6J8Va3o1iK6Pw6HXwlOfjFgnqs9oiTOgurEWVnCd2fm-KBBFfOrS-w>
-    <xmx:6J8Va1Wi87_0J5KldmaeSgXOM71nHdRV9F1Lx130gc1_FTCpE2jCzw>
-    <xmx:6J8Va-DWs0PJnatk2WYUC_ZmEEz-lT-8FgiqIObSE-MU-uk88J4enQ>
-    <xmx:6J8Va9BtnnD-IxBp-FRGX1rjmPZO1vuBH8GrtdZL8IGTnmF0gq-o8llV>
-Feedback-ID: i80c9496c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 6 Dec 2026 12:48:23 -0500 (EST)
-Date: Sun, 6 Dec 2026 18:48:22 +0100
-From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
-To: Giulio Benetti <giulio.benetti@benettiengineering.com>
-Cc: linux-media@vger.kernel.org,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Paul Elder <paul.elder@ideasonboard.com>
-Subject: Re: [PATCH raw2rgbpnm v2] Fix sign-compare warnings on 32-bit
- platforms
-Message-ID: <20261206174822.GA1344126@ragnatech.se>
-References: <20261206154500.187343-1-giulio.benetti@benettiengineering.com>
- <20261206164303.1570127-1-giulio.benetti@benettiengineering.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 4B9B31F0092B;
+	Sun,  6 Dec 2026 18:55:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796583333;
+	bh=8hrvKbsBSVy6ysnENHKMgSnQD+PYNIbzMS0GZGwXDjA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=nNsfBP51+VHkKAhXrknsTPzy+7EgHXW1UyddcO5ZAvakugqCjteSz9cbH/ovJCsye
+	 Tlq2Hp2qXHKHY5Xy/YpcmVB/uZHPje3nliNPCPfKkJuiblBPhnVYUPj/KV4PihptvE
+	 HJgPTGx9QgZtDpTUkT4H/Q1FxdlQ0hgjVqc7uI9v0LlZ9MYgSkD5sj7J7sUJXOfHpp
+	 1uMfvKSUZy0fmC4fZjW+0zEG6geDqtBFss4zxb5T4SgbBbc5zPyZt6BawY6ibYsn66
+	 fw2sdTvIF/c4EXErJl/QMFn3UGs4rdZU7d7Nla9jFu1Jh9qrUROEGMNlg6AXKLS0d5
+	 lHP9FsmuRsZUg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AF4215085E;
+	Sun,  6 Dec 2026 18:55:32 +0000 (UTC)
+From: Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>
+Subject: [PATCH 0/2] media: qcom: iris: Fix DRC last-buffer error flag and
+ spurious EOS
+Date: Sun, 06 Dec 2026 19:55:26 +0100
+Message-Id: <20261206-iris-drc-fixes-v1-0-3d273c4549a6@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -129,78 +84,59 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261206164303.1570127-1-giulio.benetti@benettiengineering.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAJ6vFWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwMz3cyizGLdlKJk3bTMitRiXQtLk+RkE4O0JPMkAyWgpoKiVLAEUE9
+ 0LIRfXJqUlZpcAjJFqbYWAEESrvlyAAAA
+X-Change-ID: 20261206-iris-drc-fixes-894cc40fb7b0
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796583332; l=1282;
+ i=gollusciolorenzo@gmail.com; s=default; h=from:subject:message-id;
+ bh=EZYV/uqwOXqj2kZHwZrwKEqoj5/q7vWniYzcvbu6U1Q=;
+ b=e8+Y+2YSEK8uDeLhzD6VzaGTUwT1YL75l4GQBpUamoZ+P4oDSOAiVAY+i/yZB7ksRVnnIW9yh
+ B5mwW5EqXwBD4dsiuZ5akM81FOof+ohHHt46dT4c9A54jZwc/QPBCLW
+X-Developer-Key: i=gollusciolorenzo@gmail.com; a=ed25519;
+ pk=vjvEHm9EM/iCs/65F4jmg3XrFaZZvYGvZQRkjy5izFE=
+X-Endpoint-Received: by B4 Relay for gollusciolorenzo@gmail.com/default
+ with auth_id=1767
+X-Original-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Reply-To: gollusciolorenzo@gmail.com
 
-Hi Giulio,
+Two small fixes for Dynamic Resolution Change (DRC) handling in the
+Qualcomm Iris VPU stateful decoder, tested on Qualcomm SM8750 (Iris VPU35):
 
-On 2026-12-06 17:43:03 +0100, Giulio Benetti wrote:
-> On 32-bit platforms long and unsigned int have the same size, so
-> comparing the long file_size with an unsigned int value triggers
-> -Wsign-compare, which breaks the build as werror is enabled by default:
-> 
-> raw2rgbpnm.c:173:36: error: comparison of integer expressions of different signedness: 'unsigned int' and 'long int' [-Werror=sign-compare]
-> raw2rgbpnm.c:185:23: error: comparison of integer expressions of different signedness: 'long int' and 'unsigned int' [-Werror=sign-compare]
-> 
-> Check the value returned by ftell() against UINT_MAX right after
-> getting it, and store it in an unsigned int variable, so that the later
-> comparisons are between unsigned values and the casts can be dropped.
+1. Check the translated V4L2_BUF_FLAG_LAST flag rather than the raw
+   HFI_BUF_FW_FLAG_LAST bit so zero-byte DRC drain buffers carrying
+   HFI_BUF_FW_FLAG_PSC_LAST are not flagged with V4L2_BUF_FLAG_ERROR.
+2. Skip queuing V4L2_EVENT_EOS while IRIS_INST_SUB_DRC_LAST is set, so
+   userspace distinguishes DRC from End of Stream per the V4L2 stateful
+   decoder specification.
 
-This is reworked, and also addressed, in a series fixing NV formats [1].
+Tooling note: patch formatting, upstream linux-next verification, and
+changelog drafting were assisted by Antigravity (Gemini 4 Neon).
 
-1.  https://lore.kernel.org/all/20261021191551.2975000-4-niklas.soderlund%2Brenesas@ragnatech.se/
+---
+Lorenzo Golluscio (2):
+      media: qcom: iris: Check V4L2_BUF_FLAG_LAST on empty capture buffers
+      media: qcom: iris: Do not queue V4L2_EVENT_EOS during DRC drain
 
-> 
-> Assisted-By: Claude Opus 5.5
-> Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
-> ---
-> Changes in v2:
-> - check file_size against UINT_MAX right after ftell() and store it in
->   an unsigned int, dropping the casts, as suggested by Sakari and Laurent
->   on Paul's earlier patch for the same warnings, which I missed:
->   https://lore.kernel.org/linux-media/20261111012621.1701729-1-paul.elder@ideasonboard.com/
-> 
->  raw2rgbpnm.c | 13 +++++++------
->  1 file changed, 7 insertions(+), 6 deletions(-)
-> 
-> diff --git a/raw2rgbpnm.c b/raw2rgbpnm.c
-> index 0c71be3..fcff6a0 100644
-> --- a/raw2rgbpnm.c
-> +++ b/raw2rgbpnm.c
-> @@ -159,8 +159,11 @@ static unsigned char *read_raw_data(char *filename, unsigned int *width,
->  	if (!f) error("fopen failed");
->  	int r = fseek(f, 0, SEEK_END);
->  	if (r!=0) error("fseek");
-> -	long file_size = ftell(f);
-> -	if (file_size==-1) error("ftell");
-> +	long size = ftell(f);
-> +	if (size==-1) error("ftell");
-> +	if ((unsigned long)size > UINT_MAX)
-> +		error("too large file");
-> +	unsigned int file_size = size;
->  	r = fseek(f, 0, SEEK_SET);
->  	if (r!=0) error("fseek");
->  
-> @@ -182,11 +185,9 @@ static unsigned char *read_raw_data(char *filename, unsigned int *width,
->  	if (!line_length || UINT_MAX / line_length < *height ||
->  	    line_length < *width * bpp / 8)
->  		error("stride %u is bad", line_length);
-> -	if (file_size > UINT_MAX)
-> -		error("too large file");
-> -	if ((unsigned int)file_size < line_length * *height)
-> +	if (file_size < line_length * *height)
->  		error("out of input data");
-> -	if ((unsigned int)file_size > line_length * *height)
-> +	if (file_size > line_length * *height)
->  		printf("warning: too large image file\n");
->  	if (file_size % *height == 0) {
->  		padding = file_size / *height - line_length;
-> -- 
-> 2.47.3
-> 
+ drivers/media/platform/qcom/iris/iris_buffer.c            | 3 ++-
+ drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c | 2 +-
+ drivers/media/platform/qcom/iris/iris_vb2.c               | 3 ++-
+ 3 files changed, 5 insertions(+), 3 deletions(-)
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261206-iris-drc-fixes-894cc40fb7b0
 
--- 
-Kind Regards,
-Niklas Söderlund
+Best regards,
+--  
+Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+
+
