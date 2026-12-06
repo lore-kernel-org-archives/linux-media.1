@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.155.165
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796573306;
-	b=zg8LVptyoJ+DiDpwWYHMudF45d4gkxixPBXoRJA15Pg6f9AqPVrfLBycQiFMBMKqg0X+
-	 WWUVnyXF0SFx5hvlMzaok9wA++7wp7Edhf0tZMvsZ8Jrjzs8SwE6aFQgjtNnmnhSkbPYa
-	 nALWN6jVR+T1CdxuCb7BXg2Sqx/F6wNy9IgYSbGeuEBRiU7GN2Jja1Ln6WvPr6w5QwvxI
-	 kKif5NFvR3xlmTLvvKAH7Jje4LkmG4HNrUL+jjrw0ALvRptMzVT4tkCmN9jiQ4fnYBOhT
-	 QIgRhdLE10XnOk41cer1QUl0Ke9b1/Bt6UJi/C41MuYIn4SIvbXQAuxao68IZbh2kvA==
+	t=1796573535;
+	b=mt6lmuxYWWwjB7EbCyaYQAYfv1weRROVwcP8QBlrGxTUXfT2SjWaZkxca9NbV6xDM7tv
+	 yVIl807yfiB39jtOd4yesClx3lsZqXZtea5WBNOFCJdKyBhLVVbWlnk0xniajAikPHLSP
+	 JC9O+NVuOgaZT0r8i359EiPasyGnMpfcLQS2eEn4Sdc9Fhk9aB0LFjZ8A0hmMTRSb5aiT
+	 rY+poigLuZUhtyNH4lBqBtEP7WWjRVJ47D1gj8KWyM1UDabW/iOt/4MKpOX6hOTy5f+oL
+	 J4geMDqU+s7aP4+DNbWx93qQtIX2iQDjCVDv8VN7mCUYN0Y9ciZjnF+miSPWA/mb30A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796573306;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CMAE-Envelope;
-	bh=lQNoLmeUHrDXmUvt8icdrxLKBIZ8W8f1KrqTFlOtfMg=;
-	b=4wq5FJ6eXXDugYyep4VI8xAQ/I3Koct1zkvQJcDwzgkKjuDtOKmWmxH0wu8SQTpBzK8/
-	 sSVvLd9F1TlzIFux9ZaxT/l0aln8JZ0UUL7ihaXp/kkr4S8i+tNfKKPKnvAZwra6JxBL1
-	 C9gD/tbkD14tX3jEd5snfRxcxsS2E8vFrvSU9+4z2Q4/dnKtc1ntmVG5kDy6HF02IhID/
-	 CoG3rRmxg6fttoe5vT66Fb1g945nDfF7Nz+za5a9dtpR9vEucAYZyD9J3+Rx/G3Qm69EN
-	 IILxqfOL9nITxqArSfJSbjG3DliuQqvAkqOqtB18V5hGhcw2ik3w+T27lqwIdsFGvZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796573535;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=N9H5IM6f388nw1E0PhphzNZsMFO6of+a4+ljKic/DeM=;
+	b=iWILEwaj9m0dFTo2ybfCMTgQVVv+kLRs9NyTHcy3tNEzcrXDfoMwSzu2VZCbstWF7brH
+	 n5yklLtu6M0lkJO2jKMP6TfUgTLUlSozieSSXXJuD6ip4gCh/gf/2azaCex2dBexy2v9B
+	 OWYRnRbefPDwlKvGRKRC0v5ld1n1k7H9t76/vrTk2e8u/eVoaVvbfgXlkIqkgjfivCASm
+	 F4ITPvANgzP6X+eO+ek4MS3n6MifqEhTG0Rx5YQwd557lLGnXDz0DGZQPHQ1H+AZFE38/
+	 /vAfIWJaHnuX6XyC656n83yu7Tt5mrR+b5KitJucOoS4OFN0OJK5dcHOI20gt2OJY2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	spf=pass smtp.mailfrom=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=nHytT2T1;
-	arc=none smtp.remote-ip=62.149.155.165
-Received: from smtpdh20-2.aruba.it (smtpdh20-2.aruba.it [62.149.155.165])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC480606A31F
-	for <linux-media@vger.kernel.org>; Sun,  6 Dec 2026 16:08:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC480606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=benettiengineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=benettiengineering.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=nHytT2T1
-Received: from localhost.localdomain ([87.20.76.210])
-	by Aruba SMTP with ESMTPSA
-	id aEmkxaZDWPJBKaEmkx0X6c; Sun, 06 Dec 2026 17:08:22 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1796573302; bh=O5w+v/8ycbKWd2zfB8NKR5bTKCXRMv1SOH2G5AANd0A=;
-	h=From:To:Subject:Date:MIME-Version;
-	b=nHytT2T1ACSOm7IHgZTkMXAwn9FuGaXBAKJatheS9/NfdVESdcYsiGyt+tFqJH/bJ
-	 D2hsd5i9qlmZh1VOesM1nLQ/1DbyNqzMqQlRpgerRYZG9Wid9hKhhKy+BL7YHaMXdO
-	 hkpdaJcDzdo1s/eWSFtSBHTcenJdC/BH/PFggymGi9eAtNi+y6mJbfg3pc7a8l61fj
-	 669WijvScjcNB+NfOp+gkN9eXEOQSHcamvp9qo7PL7wINkar41qmLktIFe65+PZYEd
-	 O8r1WlkcQTeWLGga/WiPtqtqi5aVdC4QThpBdfuHi07VMNjp/PIw49uOI8WxDDomy4
-	 0qE/euuqQ3TDw==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: linux-media@vger.kernel.org,
-	Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: Giulio Benetti <giulio.benetti@benettiengineering.com>,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Paul Elder <paul.elder@ideasonboard.com>
-Subject: [PATCH raw2rgbpnm] Fix build with GCC < 7
-Date: Sun,  6 Dec 2026 17:08:15 +0100
-Message-ID: <20261206160819.479904-1-giulio.benetti@benettiengineering.com>
-X-Mailer: git-send-email 2.47.3
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CF85F606A31F;
+	Sun,  6 Dec 2026 16:12:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF85F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=N9H5IM6f388nw1E0PhphzNZsMFO6of+a4+
+	ljKic/DeM=; b=z2sD9TxxEkXAQOoIVC2HsTWkJ51R1549ERVgMuam3EVxI/4iEG
+	xm/9kvCQS3sj3/1jGV6wDjqnPNZxPDcAbrVLvNcAl2n+C7nARF4taeehlCNxVik2
+	QhchDSyV8GcdGBtZm+a2bLmE/sw+skyVrPPN842lrXmDKnfaM9wbDOYkE=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.72])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkDG75VXiRVrl1gAAA--.350S2;
+	Mon, 07 Dec 2026 00:12:07 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
+Cc: Sean Young <sean@mess.org>,
+	Antti Palosaari <crope@iki.fi>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH v2] media: dvb-usb-v2: initialize rc_query_work for all rc devices
+Date: Mon,  7 Dec 2026 00:12:06 +0800
+Message-Id: <20261206161206.17797-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261204161447.17000-1-25031212351@stu.xidian.edu.cn>
+References: <20261204161447.17000-1-25031212351@stu.xidian.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -65,99 +63,88 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfA461qfF1HttHvCSgn9EymqKsdzv7vlbO5wobCwqxq0zd63EqNj9Q4GSrhv1DIulbmg3SnTIq2ctRp8uzQlwgzv0q316hjKENkZbCjRWNtDkQbi7VqU0
- LJvXDmGZcL67X8LVH3R4K582zNJICq0r8LmeZ0qQMtzJgQepC//49j2tBn07MMPMjLfFA4DElE5uTqBn5S5nLCDLEqgoTHt22ekC1A8+dwIfdaljLyQidF6T
- z/dgiwiVAHUjQdB8MPThzXQX2DyUwkZNIqMSbYccXMwLQp9CSrU/rER/OGQamM8xWKsmYvmgg51jjWDtfFr0caFp7D+IeYtz0/p/5rgrppsaKLnbH1yAD3+T
- JC1MXyF6AWewi1wuWI7zDkqfJ/SOwadHOZ1Yq4Ft+ch/0lNTILHBf30uQg3nn6Mertlm2OVe
+X-CM-TRANSID:BbQMCkDG75VXiRVrl1gAAA--.350S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxXF4UZryfWF4fCr47Xr47Arb_yoW5XFyUpa
+	y3GFWYkFWUGrZxCws8Xw18W3Z5W3Z7AFyUAw4agwnrWw4ru3ZrCry0kFW5tF1kGrWvva4F
+	vF90gayDCFn8Cw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17Mc
+	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
+	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
+	IYCTnIWIevJa73UjIFyTuYvjxUssjjUUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUTD2sVd14IBQAAsB
 
-The fallthrough attribute is only supported since GCC 7, so older
-versions warn about an empty declaration, which breaks the build as
-werror is enabled by default:
+dvb_usbv2_remote_init() initializes d->rc_query_work only when the
+driver requests IR polling, while dvb_usbv2_remote_exit() cancels that
+work whenever an rc device was registered. Drivers which register an rc
+device but decode IR in their own interrupt handler, such as lmedm04,
+never request polling, so the delayed work stays zeroed and
+disconnecting the device trips the flush_work() sanity check:
 
-raw2rgbpnm.c:471:3: error: empty declaration [-Werror]
-   __attribute__((fallthrough));
-   ^~~~~~~~~~~~~
+  WARNING: kernel/workqueue.c:4409 at __flush_work+0x8ed/0xaf0
+  ...
+  cancel_delayed_work_sync
+  dvb_usbv2_remote_exit
+  dvb_usbv2_disconnect
+  usb_unbind_interface
+  ...
 
-Add a fallthrough macro, as done in the Linux kernel, that expands to
-the attribute when the compiler supports it and to a no-op statement
-otherwise. Compilers without the attribute don't warn about implicit
-fallthrough anyway.
+Initialize the work item as soon as the rc device is registered, so
+that the exit path can keep cancelling it unconditionally. Cancelling
+an initialized but never queued work item is a no-op.
 
-Assisted-By: Claude Opus 5.5
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+Gating the cancellation on d->rc_polling_active would not work: the
+polling worker itself clears that flag when rc.query() fails, which is
+what happens while the device is being disconnected, so the exit path
+could skip waiting for a worker that is still running.
+
+Fixes: 05752890411c ("[media] dvb_usb_v2: remote controller changes")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 ---
-This was found while testing raw2rgbpnm in Buildroot with an aarch64
-GCC 6.3 toolchain.
+v2:
+- Initialize rc_query_work unconditionally instead of gating the
+  cancellation on rc_polling_active: the polling worker clears that
+  flag itself when rc.query() fails, so the exit path could skip
+  waiting for a worker that is still running.
 
- raw2rgbpnm.c |  8 ++++----
- utils.h      | 16 ++++++++++++++++
- 2 files changed, 20 insertions(+), 4 deletions(-)
+ drivers/media/usb/dvb-usb-v2/dvb_usb_core.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/raw2rgbpnm.c b/raw2rgbpnm.c
-index 0c71be3..6440896 100644
---- a/raw2rgbpnm.c
-+++ b/raw2rgbpnm.c
-@@ -468,7 +468,7 @@ static void raw_to_rgb(const struct format_info *info,
+diff --git a/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c b/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
+index bd86d250433d..c97e6abd2d38 100644
+--- a/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
++++ b/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
+@@ -161,11 +161,14 @@ static int dvb_usbv2_remote_init(struct dvb_usb_device *d)
  
- 	case V4L2_PIX_FMT_NV21:
- 		color_pos = 0;
--		__attribute__((fallthrough));
-+		fallthrough;
- 	case V4L2_PIX_FMT_NV12:
- 		src_luma = src;
- 		src_chroma = &src[src_width * src_height];
-@@ -682,7 +682,7 @@ static void raw_to_rgb(const struct format_info *info,
- 	case V4L2_PIX_FMT_SRGGB10:
- 		if (raw_layout_to_grbg(info, src, src_width, src_height, src_stride))
- 			error("Can't convert RAW layout to GRBG");
--		__attribute__((fallthrough));
-+		fallthrough;
- 	case V4L2_PIX_FMT_SGRBG16:
- 	case V4L2_PIX_FMT_SGRBG14:
- 	case V4L2_PIX_FMT_SGRBG12:
-@@ -726,7 +726,7 @@ static void raw_to_rgb(const struct format_info *info,
- 	case V4L2_PIX_FMT_SRGGB8:
- 		if (raw_layout_to_grbg(info, src, src_width, src_height, src_stride))
- 			error("Can't convert RAW layout to GRBG");
--		__attribute__((fallthrough));
-+		fallthrough;
- 	case V4L2_PIX_FMT_SGRBG8:
- 		buf = malloc(src_width * src_height * 3);
- 		if (buf==NULL) error("out of memory");
-@@ -794,7 +794,7 @@ static void raw_to_rgb(const struct format_info *info,
+ 	d->rc_dev = dev;
  
- 	case V4L2_PIX_FMT_BGR24:
- 		swaprb = !swaprb;
--		__attribute__((fallthrough));
-+		fallthrough;
- 	case V4L2_PIX_FMT_RGB24:
- 		for (src_y = 0, dst_y = 0; dst_y < src_height; src_y++, dst_y++) {
- 			for (src_x = 0, dst_x = 0; dst_x < src_width; ) {
-diff --git a/utils.h b/utils.h
-index 281b520..b32fc44 100644
---- a/utils.h
-+++ b/utils.h
-@@ -28,4 +28,20 @@
- 
- void error(const char *format, ...);
- 
-+/*
-+ * Mark an explicit switch case fallthrough. The fallthrough attribute is
-+ * only supported by GCC >= 7 and Clang >= 10, so fall back to a no-op
-+ * statement with older compilers, which don't warn about implicit
-+ * fallthrough anyway.
-+ */
-+#if defined(__has_attribute)
-+#if __has_attribute(__fallthrough__)
-+#define fallthrough	__attribute__((__fallthrough__))
-+#endif
-+#endif
++	/*
++	 * Initialize the work item even for devices which do not use
++	 * polling, so that it can always be cancelled on disconnect.
++	 */
++	INIT_DELAYED_WORK(&d->rc_query_work, dvb_usb_read_remote_control);
 +
-+#ifndef fallthrough
-+#define fallthrough	do {} while (0)
-+#endif
-+
- #endif /* __UTILS_H__*/
+ 	/* start polling if needed */
+ 	if (d->rc.query && !d->rc.bulk_mode) {
+-		/* initialize a work queue for handling polling */
+-		INIT_DELAYED_WORK(&d->rc_query_work,
+-				dvb_usb_read_remote_control);
+ 		dev_info(&d->udev->dev,
+ 				"%s: schedule remote query interval to %d msecs\n",
+ 				KBUILD_MODNAME, d->rc.interval);
 -- 
-2.47.3
+2.34.1
 
