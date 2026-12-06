@@ -1,54 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.158.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796574809;
-	b=lnOdozvt+L2OFOdQS8yZANVq3yMnqQVBfVPkxCKd94ElbgAzL5Cl5LG9DgX2S3mrAVPr
-	 58A/OUl2XKroHlPDyGgwOLP8DDBsanJHaeUvGHXdur4ZTonSEr2JdSwULdQDOypsqGal5
-	 V0fYiMG51/efGXsl+Gw1b8QQULIRqiHDx+KZhvgRn3cmtzYyE23oc1W7LykD987uDNrUl
-	 EAeIIMAKzJqNUP2YCDLUzMFklMcdw/0aA18aeT3bmGQmehD6zAuqcb65wGZt/jvSi+5Tn
-	 MP6vt3Y4uy4O8kZosHHq85VflTtoh7l2cEt/V5DzvVprEkvTqVBIr1My7t0LGczCRuw==
+	t=1796575393;
+	b=03ksFripz//BBO+fM8irqp168LskfUI17+RmMI+1md5kfjp1M1a2JFA24DtpAqWu02mB
+	 b1y3d0aFpyK79b+jZv2AtaudLWK3vkU8qFWCADbX+YNH7UxTEdGwMM6p0VwhUFJMadC0K
+	 DXox3lcBmZxDsDsHLdgseqjz1CyF2nT5kU2TmDq0a8rMVd4S8g+SfX01eJ/MQamY3dRYS
+	 DxPNiDdkVJgO4TiMITZ+dPp5CB9fE8RhHgLJMQdlKN1yqzYAzvPM/rRqhFHI65HKeMeBs
+	 98Mo2Y5Ob4rtpa06qz/Uwu1ufyzepITjM/yhOrkByblJh4b13dJH0kf+uH3UhZq4s1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796574809;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=xibqGFDmQ3rULu1cE9qxDq/Pc0nZWI6qSRQgmEVYBHA=;
-	b=WpYuIV+onMGuuf0wBKBIJ1efZzTpGkhfexHeFf3+yohUigVEAhOB8iOOuwHHXb4dJ5fO
-	 rmjdflonZPYfvd02zZ5ZBrCFiR7yRxl1l/hSttxm5xDlrl9VQgmNqxeGdx8MV5CCsdGll
-	 K0T04ns+S+KVZIlBffXd9iQ3hWTjU4TAREwYJvMYDt8EzrCuCURUQ8J1443vyTf4DyhlI
-	 V6qF6jzNWWMG/q3URlkvOi4Yvq5D9R1UYcaoqMob0smVkhgkuqkzO6o7skKR4VZ1ABCvp
-	 cQBquu57mRbhlqvEWkN0NXt+7kr38f6Wua3d6IbJL8fboUtq7Fbo/hSWHJpVLvqDCdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796575393;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CMAE-Envelope;
+	bh=rRv0LLfEnz35z/IkdplEN2xxiro29+jEyCP6NkE8vr0=;
+	b=yJqFzKBYNI9zGouOdZVk23elggn7h9WG/1ii20g2NG7ETHy+AiRwJbjnfrveP7jGP/va
+	 Yf4E+dZmsJOFbBfS/yj6qp5uLJW1gNKEUAQPtuZmDXeoCWHNH8MqT+HrA9E7/OhQcLycs
+	 EF5ig0AduuHyVugTPl1Xvbf9r1X3/dbxAp86ux7QTcVlLJYmQ4ul4qxXtMSbENGZWV1c6
+	 w1uzGlPs7i8XcRWgxdKSItN7zDFwdbw4AUL6yQhTWf4EOK0PUWFBMU21pWDQJ8z17ZtWM
+	 S50N9BCKvaKpBWCyzwfdDnMEm8MAtt7MwJJVtzFO0EMuV7mtq/XRop5IWdaZupPdRgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C11BE606A31F;
-	Sun,  6 Dec 2026 16:33:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C11BE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=xibqGFDmQ3
-	rULu1cE9qxDq/Pc0nZWI6qSRQgmEVYBHA=; b=Vm2UdgjuRckugqXGZLfZdmxZFF
-	Akv7yF5DgRdGjgKd37a91K1RUjzQsYgqC5tGtYI91Xsv7Pd2i1aH8DK0l23IZ5ZY
-	PEXrSEjyzwgXuK16fgRK1A8VSv0zL6StpMTeZaWHfE2E5FCK1ZoQGAnFXh8bbwkL
-	usqLMORgZXRtJ2Rhc=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.72])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkD2u5JUjhVrC38AAA--.515S2;
-	Mon, 07 Dec 2026 00:33:24 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>
-Cc: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v2] media: stk1160: keep the payload inside the buffer
-Date: Mon,  7 Dec 2026 00:33:24 +0800
-Message-Id: <20261206163324.3371-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dmarc=pass header.from=benettiengineering.com;
+	spf=pass smtp.mailfrom=benettiengineering.com;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=cv6dJF6R;
+	arc=none smtp.remote-ip=62.149.158.117
+Received: from smtpcmd03117.aruba.it (smtpcmd03117.aruba.it [62.149.158.117])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73719606A321
+	for <linux-media@vger.kernel.org>; Sun,  6 Dec 2026 16:43:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73719606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=benettiengineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=benettiengineering.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=cv6dJF6R
+Received: from localhost.localdomain ([87.20.76.210])
+	by Aruba SMTP with ESMTPSA
+	id aFKJx1QYJuR3TaFKKxG2nt; Sun, 06 Dec 2026 17:43:04 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
+	t=1796575384; bh=L+UU3XxrheCO246XWlRSU3HxaZxQP7Eim/Dej0+htz4=;
+	h=From:To:Subject:Date:MIME-Version;
+	b=cv6dJF6RyCE2m0BDxN4S2gOwdfYsVFDKFDWz5SCInFjUBnr5eXpQ7xH+1lbC/EaTR
+	 mEHOLy5uwUQtV9l0YQByycFC+HLm4sjEqYOEB5eH/RkA38lssHJNUXvTfTG5erhS9q
+	 XoSjiQ55vG9dl/YXCBhVCPq3d53JE2wBNzFFAYHrPoTsaK/MW4Yq6gwYS7itx/WbiF
+	 aFVeKaXXZwhNQuD8rvBbC6YHzKHBocwCqEwcryM5f7Y7/GwsTv+hjOUM0OV/drGB0r
+	 hP8D/HYQnyhXzDzWXCorINzL7HbtXUOS5aTXtUlNXQc5tAw8+08jTentHwPWpiWxC5
+	 N3fOFq+Pe6lOQ==
+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
+To: linux-media@vger.kernel.org,
+	Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Giulio Benetti <giulio.benetti@benettiengineering.com>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Paul Elder <paul.elder@ideasonboard.com>,
+	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
+Subject: [PATCH raw2rgbpnm v2] Fix sign-compare warnings on 32-bit platforms
+Date: Sun,  6 Dec 2026 17:43:03 +0100
+Message-ID: <20261206164303.1570127-1-giulio.benetti@benettiengineering.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261206154500.187343-1-giulio.benetti@benettiengineering.com>
+References: <20261206154500.187343-1-giulio.benetti@benettiengineering.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -59,88 +68,67 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkD2u5JUjhVrC38AAA--.515S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxXF4kJFWrCF1UCr47CrW3KFg_yoW5WF18pF
-	W5trWDtFWDtF47Gr1kJa1fC3Z0va97JryUGr47u3ZIyr15XFnYvFW3Kr109w15Jr1xCasr
-	tF4qg3sxuFWj9aUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMc
-	Ij6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
-	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
-	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JF
-	I_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
-	JVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
-	IYCTnIWIevJa73UjIFyTuYvjxU3b4fDUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUTD2sVdX8KMAAAsW
+X-CMAE-Envelope: MS4xfHIqh25oAApyn18xlOBaQ8SJTwzpvCIaTVHKewTvXpHy56MyYf6fRf3B40P5okUd5SryRZBNmjxPGSOeB2SYsHFIjZM83pVjN4zOy0MNR3NF1zfZ83mG
+ nt8LUbgrsC5VK0LUBwJ+ngusBHegPHtD7oKmklp/DHG6UA9WtjqLSgy0imq5LPiALlqMfajmzeaid5Xc5/qlhdhVqkFS06zH9Wcv/xGg5PLDiKfJiINRwk8m
+ 7UHEE+iO26RvDfSJvcpf0/BUHwSEo1NxDynIHkJKyr/vOrHXOxcgnP/7BfFrCP3a0cFWH5/zT/iNK8qSxOce9POhKfHWo4Z00HM4/CWg58SlajOVGUskCO+x
+ PibTEPzOtNf6/wXRGCmfksBYflot9Y78opjDH3HsGk8dCbRDSiVSJA8X/+sCUPncB8VzeQJOssxqFW0XSYG8U9xfnCFGUWXefgxeewLBg7P0YjTP2/tcMZOr
+ eL0B6iJhrPivJw0G
 
-stk1160_buffer_done() reports buf->bytesused as the payload of the
-frame, and bytesused is a running total of the bytes copied into the
-buffer.  The total only matches the frame while a frame consists of
-exactly two fields: stk1160_process_isoc() restarts the field at every
-0x80 and 0xc0 marker by resetting pos, but it leaves bytesused alone,
-and stk1160_copy_video() then writes the new field over the very same
-lines.
+On 32-bit platforms long and unsigned int have the same size, so
+comparing the long file_size with an unsigned int value triggers
+-Wsign-compare, which breaks the build as werror is enabled by default:
 
-A stream that repeats the 0x80 marker therefore copies a third field
-segment over lines that were already written, while bytesused keeps
-growing.  Each segment can fill half of the buffer, so bytesused
-reaches 1.5 times the plane size and the WARN_ON_ONCE() in
-vb2_set_plane_payload() is triggered; a long enough stream can even
-wrap it.
+raw2rgbpnm.c:173:36: error: comparison of integer expressions of different signedness: 'unsigned int' and 'long int' [-Werror=sign-compare]
+raw2rgbpnm.c:185:23: error: comparison of integer expressions of different signedness: 'long int' and 'unsigned int' [-Werror=sign-compare]
 
-Account for the part of the buffer the frame actually covers instead
-of summing every copy.  Setting bytesused to the end of the copied
-range keeps it within buf->length by construction, so the reported
-payload stays valid even when the device repeats a field marker, and
-the videobuf2 check keeps catching real accounting mistakes.
+Check the value returned by ftell() against UINT_MAX right after
+getting it, and store it in an unsigned int variable, so that the later
+comparisons are between unsigned values and the casts can be dropped.
 
-Fixes: 9cb2173e6ea8 ("[media] media: Add stk1160 new driver (easycap replacement)")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Assisted-By: Claude Opus 5.5
+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
-v2:
- - Fix the accounting in stk1160_copy_video() instead of clamping the
-   payload in stk1160_buffer_done().  The clamp only silenced the
-   videobuf2 warning, which already clamps the value by itself, and
-   left bytesused counting bytes that were written twice.
- - Drop the claim that gspca_frame_add() does the same thing.  It drops
-   overflowing frames per packet and only trims page-align padding.
- drivers/media/usb/stk1160/stk1160-video.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Changes in v2:
+- check file_size against UINT_MAX right after ftell() and store it in
+  an unsigned int, dropping the casts, as suggested by Sakari and Laurent
+  on Paul's earlier patch for the same warnings, which I missed:
+  https://lore.kernel.org/linux-media/20261111012621.1701729-1-paul.elder@ideasonboard.com/
 
-diff --git a/drivers/media/usb/stk1160/stk1160-video.c b/drivers/media/usb/stk1160/stk1160-video.c
-index 020b75fc5b2d..e93b0a739cfd 100644
---- a/drivers/media/usb/stk1160/stk1160-video.c
-+++ b/drivers/media/usb/stk1160/stk1160-video.c
-@@ -167,7 +167,8 @@ void stk1160_copy_video(struct stk1160 *dev, u8 *src, int len)
+ raw2rgbpnm.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/raw2rgbpnm.c b/raw2rgbpnm.c
+index 0c71be3..fcff6a0 100644
+--- a/raw2rgbpnm.c
++++ b/raw2rgbpnm.c
+@@ -159,8 +159,11 @@ static unsigned char *read_raw_data(char *filename, unsigned int *width,
+ 	if (!f) error("fopen failed");
+ 	int r = fseek(f, 0, SEEK_END);
+ 	if (r!=0) error("fseek");
+-	long file_size = ftell(f);
+-	if (file_size==-1) error("ftell");
++	long size = ftell(f);
++	if (size==-1) error("ftell");
++	if ((unsigned long)size > UINT_MAX)
++		error("too large file");
++	unsigned int file_size = size;
+ 	r = fseek(f, 0, SEEK_SET);
+ 	if (r!=0) error("fseek");
  
- 	memcpy(dst, src, lencopy);
- 
--	buf->bytesused += lencopy;
-+	buf->bytesused = max_t(unsigned int, buf->bytesused,
-+			       offset + lencopy);
- 	buf->pos += lencopy;
- 	remain -= lencopy;
- 
-@@ -212,7 +213,8 @@ void stk1160_copy_video(struct stk1160 *dev, u8 *src, int len)
- 		memcpy(dst, src, lencopy);
- 		remain -= lencopy;
- 
--		buf->bytesused += lencopy;
-+		buf->bytesused = max_t(unsigned int, buf->bytesused,
-+				       offset + lencopy);
- 		buf->pos += lencopy;
- 	}
- }
+@@ -182,11 +185,9 @@ static unsigned char *read_raw_data(char *filename, unsigned int *width,
+ 	if (!line_length || UINT_MAX / line_length < *height ||
+ 	    line_length < *width * bpp / 8)
+ 		error("stride %u is bad", line_length);
+-	if (file_size > UINT_MAX)
+-		error("too large file");
+-	if ((unsigned int)file_size < line_length * *height)
++	if (file_size < line_length * *height)
+ 		error("out of input data");
+-	if ((unsigned int)file_size > line_length * *height)
++	if (file_size > line_length * *height)
+ 		printf("warning: too large image file\n");
+ 	if (file_size % *height == 0) {
+ 		padding = file_size / *height - line_length;
 -- 
-2.34.1
+2.47.3
 
