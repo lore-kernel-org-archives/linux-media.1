@@ -1,63 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.158.117
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796575393;
-	b=03ksFripz//BBO+fM8irqp168LskfUI17+RmMI+1md5kfjp1M1a2JFA24DtpAqWu02mB
-	 b1y3d0aFpyK79b+jZv2AtaudLWK3vkU8qFWCADbX+YNH7UxTEdGwMM6p0VwhUFJMadC0K
-	 DXox3lcBmZxDsDsHLdgseqjz1CyF2nT5kU2TmDq0a8rMVd4S8g+SfX01eJ/MQamY3dRYS
-	 DxPNiDdkVJgO4TiMITZ+dPp5CB9fE8RhHgLJMQdlKN1yqzYAzvPM/rRqhFHI65HKeMeBs
-	 98Mo2Y5Ob4rtpa06qz/Uwu1ufyzepITjM/yhOrkByblJh4b13dJH0kf+uH3UhZq4s1w==
+	t=1796576599;
+	b=ObLYFDM4XK+4AUt15Oep7WZcyL01zjv75mmKb9HvCofv/rUwyeXB25Qjenl7KwLZJKmh
+	 obPb9CCGnBUJDOumnIVvXiljVV+BZwPNodC0NfTYmmeeR13YGaZJj4BPX5t8e+1Nrd9vI
+	 EkuPsSGNUtTowaDmNe6/pJbx4WAd+o0OLQOLOfsrCiPI+9BoBsC4LmfD63HJFmB12ZrU9
+	 Skq5/5Pao38uFtkYJQsNwOZjadQ6QCm5p9dRmeGHrH3ylTQqNnXGIYLUPOcZUfgCq5BJS
+	 MUQ/y1GM7Wg6P7p11qkmT5UVIzqIXuJo4zZQhr+0qaoYzCdGv9J5r0J3Mv1p3YlRtrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796575393;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=rRv0LLfEnz35z/IkdplEN2xxiro29+jEyCP6NkE8vr0=;
-	b=yJqFzKBYNI9zGouOdZVk23elggn7h9WG/1ii20g2NG7ETHy+AiRwJbjnfrveP7jGP/va
-	 Yf4E+dZmsJOFbBfS/yj6qp5uLJW1gNKEUAQPtuZmDXeoCWHNH8MqT+HrA9E7/OhQcLycs
-	 EF5ig0AduuHyVugTPl1Xvbf9r1X3/dbxAp86ux7QTcVlLJYmQ4ul4qxXtMSbENGZWV1c6
-	 w1uzGlPs7i8XcRWgxdKSItN7zDFwdbw4AUL6yQhTWf4EOK0PUWFBMU21pWDQJ8z17ZtWM
-	 S50N9BCKvaKpBWCyzwfdDnMEm8MAtt7MwJJVtzFO0EMuV7mtq/XRop5IWdaZupPdRgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796576599;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=E9aMibFwjCa9dR5f48pjb6BIfIFrW/sLIFyu3ahk1EI=;
+	b=5RqcOT8jrrDkBRHe5LQEi+dkQQMlOTLki2jx3x0+SwaP9GNocUbKXnMEfLgwywybMVAD
+	 e926/KNyfTei9zaC5fQMbstZbPKFrhgWp1EQPp6A+93nLeemmrFpuIvZv5pdO/+r4O66Z
+	 ABkYgPbbvhcS/x0VFkds0NusHVZGJFcCSi5VMj1g/ylOFhfFfjoaM4ZUPasUKp5GDC9ci
+	 NzBffy94IEAoxWSaMq2ruzi88TUBvstNxWQ7xSYfAjorFJtUvzbdj9/2gEDNqeYABGWpA
+	 eXWEvXvtBfVr5R7QzDB2auYNsbOkJi/eLR/TarrEVaRLmjHohNyOLvWvCbOeIqXiSoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	spf=pass smtp.mailfrom=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=cv6dJF6R;
-	arc=none smtp.remote-ip=62.149.158.117
-Received: from smtpcmd03117.aruba.it (smtpcmd03117.aruba.it [62.149.158.117])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=linux-m68k.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.222.51
+Received: from mail-ua1-f51.google.com (mail-ua1-f51.google.com [209.85.222.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73719606A321
-	for <linux-media@vger.kernel.org>; Sun,  6 Dec 2026 16:43:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73719606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=benettiengineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=benettiengineering.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=cv6dJF6R
-Received: from localhost.localdomain ([87.20.76.210])
-	by Aruba SMTP with ESMTPSA
-	id aFKJx1QYJuR3TaFKKxG2nt; Sun, 06 Dec 2026 17:43:04 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1796575384; bh=L+UU3XxrheCO246XWlRSU3HxaZxQP7Eim/Dej0+htz4=;
-	h=From:To:Subject:Date:MIME-Version;
-	b=cv6dJF6RyCE2m0BDxN4S2gOwdfYsVFDKFDWz5SCInFjUBnr5eXpQ7xH+1lbC/EaTR
-	 mEHOLy5uwUQtV9l0YQByycFC+HLm4sjEqYOEB5eH/RkA38lssHJNUXvTfTG5erhS9q
-	 XoSjiQ55vG9dl/YXCBhVCPq3d53JE2wBNzFFAYHrPoTsaK/MW4Yq6gwYS7itx/WbiF
-	 aFVeKaXXZwhNQuD8rvBbC6YHzKHBocwCqEwcryM5f7Y7/GwsTv+hjOUM0OV/drGB0r
-	 hP8D/HYQnyhXzDzWXCorINzL7HbtXUOS5aTXtUlNXQc5tAw8+08jTentHwPWpiWxC5
-	 N3fOFq+Pe6lOQ==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: linux-media@vger.kernel.org,
-	Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: Giulio Benetti <giulio.benetti@benettiengineering.com>,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Paul Elder <paul.elder@ideasonboard.com>,
-	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
-Subject: [PATCH raw2rgbpnm v2] Fix sign-compare warnings on 32-bit platforms
-Date: Sun,  6 Dec 2026 17:43:03 +0100
-Message-ID: <20261206164303.1570127-1-giulio.benetti@benettiengineering.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261206154500.187343-1-giulio.benetti@benettiengineering.com>
-References: <20261206154500.187343-1-giulio.benetti@benettiengineering.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3A03606A31F
+	for <linux-media@vger.kernel.org>; Sun,  6 Dec 2026 17:03:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3A03606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-ua1-f51.google.com with SMTP id a1e0cc1a2514c-98fea7e52b7so1461109241.0
+        for <linux-media@vger.kernel.org>; Sun, 06 Dec 2026 09:03:18 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796576597; x=1797181397;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=E9aMibFwjCa9dR5f48pjb6BIfIFrW/sLIFyu3ahk1EI=;
+        b=VYEqFAUGiQqHzGAi/TppnSL5W8lXwaAZCdFFIfpg39YT4Ykc/QvpA4tQ6sf9BH7rsj
+         88f1y/EJlrUwi7ryCx/PSsRf/k7AH0y2VZ1btz67GItwRpCwzoMrg9BJO2njqSCEUnD9
+         /nRh7BOhxrOy1gEA5t0jBUuPr/FDWHkGW/dVkz0dPI6M2tfZyHA8rZF6zZ7rAOMw+ncn
+         Rvdcfanyy8wfX6/BiKVrhNueeHfUFeCBcPv76aNBpaxmuEE1SNtaMoha88XdHgJjnreX
+         TfP+9n3bxa6+2Ti/uS7NRfEPZWKMJs4EtYrB8Q6mWQUqNQRE8SQ4yxZRZkb9VGRswiCO
+         zv9Q==
+X-Forwarded-Encrypted: i=1; AL+hErGGw9lfq71BivU8grqUQDskkC0SlBiU0oaEcBUA76Fsf33rnVelsDtlyonF7HUNqZRCzbwNpW5okVManA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH7bvd0wHf7zKzDogRUcgS7gK8dByyr7lbwru95NQllfHoo7VmQ
+	avfQ2kvypLJ3XV0g47mPRh0gOwcvK/xFweqBMJrSut7CKqgX9gHImvCBI5ARaNIl
+X-Gm-Gg: AZFdTZf++0ZgKTorqdpGZ22iOLhQNjRLtpsjmteOLvtEZOf78DDWh8i7u83sG2D+uRR
+	mRl1p0kY/ilBqJ5nOQOS3/RhprJgLf1J3Q/sUyK2rs4B1cV2lKEOsB0hbmyN22pLANhjxNDdpqw
+	3rizb9jjESmQeYlN4TJdutji9S6/nw2nEZ1OCUOvIm7jWTLqBtlV/5jFBo2BgSYZi2SKSHdbw/+
+	UXNG947VBuLdccpT7ERrhQ5s8NLvCdzd8DzaFyuKVby/Ys8RUyOAmW25qFLpTVVjVO/4aFzfuxU
+	cNHfTmnTONM1/5KAYOYUlrXQr/GWIMuDfMjT0PhqfxqNP3lEHzDc0arsnA/30hIeZUnQCWHUXi9
+	tFosNbn2OBlo/16urgHqbtBgLC8QHnhJ703VjQfJwJ/qgyjcSV5VVCWqU09Y2pqj03Yq1G0BgSY
+	bDSSp15MQuWmYDbGjx+6RtVmGghdtoEcCWGPj/WBmw8OOcm7Wz88IkwVWXa97er89g0+CCFpQuf
+	0hLlEKotTWyVC5sHGkT4ftp+IwnlxBJlnIY7a+EjFhYSDiooXGNNLPcuQDbOsOF4Sc951VF+5ic
+	LWPuKBfETui6pCHHg4IvDkR9UHvGS1jZWZ3uYBXVZTY4l5M4TVqcJJg6E5Ng1CNiT/EK7g==
+X-Received: by 2002:a05:6122:e230:b0:5f0:3964:5bf6 with SMTP id 71dfb90a1353d-5f039645c53mr865336e0c.14.1796576597493;
+        Sun, 06 Dec 2026 09:03:17 -0800 (PST)
+Received: from mail-vk1-f179.google.com (mail-vk1-f179.google.com. [209.85.221.179])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f01d200988sm4717977e0c.1.2026.12.06.09.03.16
+        for <linux-media@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 09:03:16 -0800 (PST)
+Received: by mail-vk1-f179.google.com with SMTP id 71dfb90a1353d-5f022572c85so1198353e0c.1
+        for <linux-media@vger.kernel.org>; Sun, 06 Dec 2026 09:03:16 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH0IkLFRj6FiX1SnRN+5gwiYKjSER7NOj6nolZkbHKURbdr6YJMUxTV45CDvfGhm/HFPay+xXL0jvmEdg==@vger.kernel.org
+X-Received: by 2002:a05:6122:179c:b0:5ea:c722:b3a with SMTP id
+ 71dfb90a1353d-5f01cfa71e6mr7880764e0c.7.1796576596615; Sun, 06 Dec 2026
+ 09:03:16 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -67,68 +80,104 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfHIqh25oAApyn18xlOBaQ8SJTwzpvCIaTVHKewTvXpHy56MyYf6fRf3B40P5okUd5SryRZBNmjxPGSOeB2SYsHFIjZM83pVjN4zOy0MNR3NF1zfZ83mG
- nt8LUbgrsC5VK0LUBwJ+ngusBHegPHtD7oKmklp/DHG6UA9WtjqLSgy0imq5LPiALlqMfajmzeaid5Xc5/qlhdhVqkFS06zH9Wcv/xGg5PLDiKfJiINRwk8m
- 7UHEE+iO26RvDfSJvcpf0/BUHwSEo1NxDynIHkJKyr/vOrHXOxcgnP/7BfFrCP3a0cFWH5/zT/iNK8qSxOce9POhKfHWo4Z00HM4/CWg58SlajOVGUskCO+x
- PibTEPzOtNf6/wXRGCmfksBYflot9Y78opjDH3HsGk8dCbRDSiVSJA8X/+sCUPncB8VzeQJOssxqFW0XSYG8U9xfnCFGUWXefgxeewLBg7P0YjTP2/tcMZOr
- eL0B6iJhrPivJw0G
+References: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com>
+ <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-2-b672717c7fc9@nvidia.com>
+In-Reply-To: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-2-b672717c7fc9@nvidia.com>
+From: Geert Uytterhoeven <geert@linux-m68k.org>
+Date: Sun, 6 Dec 2026 18:03:04 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdXfNx2XwL6MMH_dgE4Eq_8kWMDr305Jyy7SKa=hBiCgSg@mail.gmail.com>
+X-Gm-Features: Aa3M54okaRYTOYzVCrKLcRHtLjgZ1WFjwdlwXxYT1fu5-sIdY3J6jFlBUyf-FSA
+Message-ID: <CAMuHMdXfNx2XwL6MMH_dgE4Eq_8kWMDr305Jyy7SKa=hBiCgSg@mail.gmail.com>
+Subject: Re: [PATCH RFC 02/16] dma-shared-buf: Add struct dma_shared_buf
+To: Alistair Popple <apopple@nvidia.com>
+Cc: Karol Wachowski <karol.wachowski@linux.intel.com>, Sumit Semwal <sumit.semwal@linaro.org>, 
+	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+	Philipp Stanner <phasta@kernel.org>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Rodrigo Vivi <rodrigo.vivi@intel.com>, Matthew Brost <matthew.brost@intel.com>, 
+	=?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, Kees Cook <kees@kernel.org>, 
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Alex Williamson <alex@shazbot.org>, 
+	Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
+	Robin Murphy <robin.murphy@arm.com>, dri-devel@lists.freedesktop.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+	intel-xe@lists.freedesktop.org, linux-rdma@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
+	kvm@vger.kernel.org, iommu@lists.linux.dev, 
+	Alexey Kardashevskiy <aik@amd.com>, Mina Almasry <almasrymina@google.com>, 
+	Baolu Lu <baolu.lu@linux.intel.com>, chaitanyak@nvidia.com, 
+	Dongwon Kim <dongwon.kim@intel.com>, Felix Kuehling <felix.kuehling@amd.com>, jhubbard@nvidia.com, 
+	Karl Mehltretter <kmehltretter@gmail.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Xu Yilun <yilun.xu@linux.intel.com>, zhipingz@meta.com
+Content-Type: text/plain; charset="UTF-8"
 
-On 32-bit platforms long and unsigned int have the same size, so
-comparing the long file_size with an unsigned int value triggers
--Wsign-compare, which breaks the build as werror is enabled by default:
+Hi Alistair,
 
-raw2rgbpnm.c:173:36: error: comparison of integer expressions of different signedness: 'unsigned int' and 'long int' [-Werror=sign-compare]
-raw2rgbpnm.c:185:23: error: comparison of integer expressions of different signedness: 'long int' and 'unsigned int' [-Werror=sign-compare]
+On Tue, 1 Dec 2026 at 08:08, Alistair Popple <apopple@nvidia.com> wrote:
+> Currently the sg_table is used by dma-buf exporters to describe the
+> range of physical addresses to map to the DMA API. This is then passed
+> directly back to importers.
+>
+> This is problematic for a number of reasons. It exposes exporter side
+> information to importers and doesn't have the capability to describe
+> memory that isn't backed by struct page which is what MMIO such as PCI
+> BAR needs.
+>
+> Add the dma-shared-buf as a library to handle this. A new type to
+> replace the exporter's sg_table, struct dma_shared_buf, is added
+> to describe a range of physical regions for mapping by the library.
+> dma_shared_buf_map() can then be used to map this for a particular
+> device.
+>
+> The mapping function handles either direct P2P mappings using the PCI
+> peer-to-peer core if a p2pdma provider is listed, or system memory
+> otherwise. This allows dma-buf exporters to use common logic to
+> create mappings instead of open-coding it which is hard to get right,
+> especially for P2P cases with complex routing and IOMMU requirements.
+>
+> This is kept in a file of its own as none of it depends on a DMA-buf and
+> it could be a library elsewhere.
+>
+> Signed-off-by: Alistair Popple <apopple@nvidia.com>
 
-Check the value returned by ftell() against UINT_MAX right after
-getting it, and store it in an unsigned int variable, so that the later
-comparisons are between unsigned values and the casts can be dropped.
+Thanks for your patch!
 
-Assisted-By: Claude Opus 5.5
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
----
-Changes in v2:
-- check file_size against UINT_MAX right after ftell() and store it in
-  an unsigned int, dropping the casts, as suggested by Sakari and Laurent
-  on Paul's earlier patch for the same warnings, which I missed:
-  https://lore.kernel.org/linux-media/20261111012621.1701729-1-paul.elder@ideasonboard.com/
+> +/**
+> + * struct dma_addr_list - Memory as a list of ranges of a device's DMA address
+> + *                        space
+> + * @size: Sum of the range lengths
+> + * @nr_ranges: Number of entries in @ranges
+> + * @priv: For the owner of the list, which is whoever called
+> + *        dma_shared_buf_map() or built the list itself
+> + * @state: IOVA state when the list was linked into a single IOVA
+> + * @attrs: The DMA attributes the list was mapped with
+> + * @bus_addr: True when @ranges are PCI bus addresses, which needed no mapping
+> + * @ranges: The DMA addresses covering the memory in order. For a mapped
+> + *          dma_shared_buf that is one entry per range of it, or a single
+> + *          entry when it was linked into one IOVA.
+> + *
+> + * Returned by dma_shared_buf_map() and released by dma_shared_buf_unmap(),
+> + * which is all @state, @attrs and @bus_addr are for. Anyone the owner hands
+> + * the list to reads @size, @nr_ranges and @ranges and nothing else.
+> + */
+> +struct dma_addr_list {
+> +       size_t size;
+> +       unsigned int nr_ranges;
+> +       void *priv;
+> +       struct dma_iova_state state;
+> +       unsigned long attrs;
+> +       bool bus_addr;
+> +       struct dma_addr_range ranges[] __counted_by(nr_ranges);
+> +};
 
- raw2rgbpnm.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+Please keep nr_ranges and bus_addr together, to reduce holes.
 
-diff --git a/raw2rgbpnm.c b/raw2rgbpnm.c
-index 0c71be3..fcff6a0 100644
---- a/raw2rgbpnm.c
-+++ b/raw2rgbpnm.c
-@@ -159,8 +159,11 @@ static unsigned char *read_raw_data(char *filename, unsigned int *width,
- 	if (!f) error("fopen failed");
- 	int r = fseek(f, 0, SEEK_END);
- 	if (r!=0) error("fseek");
--	long file_size = ftell(f);
--	if (file_size==-1) error("ftell");
-+	long size = ftell(f);
-+	if (size==-1) error("ftell");
-+	if ((unsigned long)size > UINT_MAX)
-+		error("too large file");
-+	unsigned int file_size = size;
- 	r = fseek(f, 0, SEEK_SET);
- 	if (r!=0) error("fseek");
- 
-@@ -182,11 +185,9 @@ static unsigned char *read_raw_data(char *filename, unsigned int *width,
- 	if (!line_length || UINT_MAX / line_length < *height ||
- 	    line_length < *width * bpp / 8)
- 		error("stride %u is bad", line_length);
--	if (file_size > UINT_MAX)
--		error("too large file");
--	if ((unsigned int)file_size < line_length * *height)
-+	if (file_size < line_length * *height)
- 		error("out of input data");
--	if ((unsigned int)file_size > line_length * *height)
-+	if (file_size > line_length * *height)
- 		printf("warning: too large image file\n");
- 	if (file_size % *height == 0) {
- 		padding = file_size / *height - line_length;
+Gr{oetje,eeting}s,
+
+                        Geert
+
 -- 
-2.47.3
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                -- Linus Torvalds
