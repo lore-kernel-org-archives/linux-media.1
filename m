@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796536664;
-	b=e+cxGJp5rtG3iGI7Uc1UsrEn5j5OOxpXlE+psb4R+iD5Hx+eGEE26ptT5qtdb9m8+yqp
-	 VjeROopk6pgC3cATnpNDoHrW4ak6J9sCqFZhdgDRGjaiXEHV2yt0GZtLiLeaV2dMQsJkL
-	 +moSQXEqt0lxFdtSn24jyXKMLFYxNG1ZJWGCUydXbPiZhACGFRrd/QHDU51osdyrbmfve
-	 FMuIyKZ/S+7AWytrKXdfJhNxWNt5flh8JEesostFQkf9msEhUSKI42sac9lHUNKMt4+oI
-	 +cP++hlY49Tuyu/76Q5gdJSIhhUY5bHGwjGwaffa6Bi2t9ZXAzZbw/+wP1wJFtYfGjw==
+	t=1796536665;
+	b=dGNahA/d0wRENq7SwW+oUqsnWpjR025I0xFI5FHTyl3O/DbJt7kUBOruqjKkvGPA9tFS
+	 bEdwYFXWnTZmvdk44GPmJ+IDSxwZHQOvVKOXi+rD2mIJuHTy9UU4fnvrLnAc6tdqjSbaj
+	 S212r3uyBECTq9fUCdLBx0GMoOrEGBO5eHTGIElgAUV0317JYl4Y/uZAW0DQu6AI4ZLD0
+	 nXjyQN+SA6wNLbsOHsMx8H2+qOt4KVua5EPOqlPJunVu68fBfyQ2WtR20AwgHxAUjEnI3
+	 emeTEVhPSdvnb509cMeY1EzZswxmI5lJEcd9P5jdiNZW3XQhoMAjFxoZyL9QERfOh2A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796536664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796536665;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FYkTaVV0fWzeKNMvIz4sq8rCJvyMBu+tL9eDOhLcs6U=;
-	b=2XjuHM4fAZyrcAUcfjECK1s6an7yilZfz9xu9isoKOyMf1PVBOvFD201QXynKOQJ19wH
-	 /lJOG1iQPYTAcLqCDHSU3qaV7bjIzR2Sq/Df14eN39QQ4JoTWArVBD8eLxk77xmLjFijc
-	 asrq20ybE9bKxqHJAOxgIyGIQHZ0Ell17J2JcXR0iCaclIhxW2AVhsLnzOR7Fm2lDiM2t
-	 LGmmtwLz8jU5lwU8xveso6ow2/Hpf1jWUupKYPNw/RGPvKobvUrhA2NgX3hcwPDNkHPMc
-	 ODLqLM9w3n8HoRFhew1+/v0fc8cIa7JXtmcznbkXKANI0fiVD3JKzzp6lqPwTvWZ5HQ==
+	bh=95/RwlSC5+X7JtvXqqGeeXL+oWL3Awov8zrNqDV6WhQ=;
+	b=CqyNbfAtqdRcsh1fCrj4xVmgKNhzJIBFm25tF6jQWtt7N3QCHNQRCJFbTw20jzsvWNoE
+	 l63tsYZf670i+KhI3zYHyK6WszedVePe5zJx3/6luQfqddq1raYHRTp5W/FsGBtbi0Lo3
+	 fgi7g4IpNtrVn3SZ9SKYfkNFy7Nxl5k104Qmr5Rq+dnQZRb+pNsDSukXB1cfO8zySq3FS
+	 4TCbnPw1TrvNq/lng6mVx71VILycy0YHxgCQ3zNC45fWbQGAcdhqRfRKC+n3Y2lmENI5Z
+	 l8UXzcEfsP8z6mMckKMWyKNjt1uzkfcawjxvOZVzNDuBhsRQJhsGJ78xtH1kNmTMqXw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uq3HdBlG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9qNjH4o;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4445760A5BE9;
-	Sun,  6 Dec 2026 05:57:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9216F606A6B9;
+	Sun,  6 Dec 2026 05:57:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uq3HdBlG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9qNjH4o
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796536664;
-	b=cdwgyijnLan1xoWjmKObkTn+Sjt9blZrJTgJQ9818YqYnO8oIFrMKbFTYoO9p1W/vI19
-	 RtOmOUyV+RONEmreFmvQCHuv6eQURTErKYWNm1thG3Ii72CfZH41C9eUQaxkbZRjkIPLz
-	 8Fp1ERjY/J9aEPTCnuMtozSNnz4/bcpyABju8zViltr3X6LkfEVfQdYaS1xHnt84lQADp
-	 0DhtptRiVmvwUHUtF7syFZnsR6uh+1BBAHjuOTowLKogZldietauhJAcjiBHRebGTzEIy
-	 3pFR7m5WYGs2bQXS2wjENGIPmNhw0wwHhed5xaRN/7lDd1CDkmqiiEInfeIdj9abJSA==
+	t=1796536665;
+	b=lQNcfUNRV1IP6s1ZYDZrvKVCZ0DmdNSO0ivRgy5wlCyBhp55t7ZongHdClZQOvv1r3q5
+	 24lDIa+svelQ2TuvESCEPkG80xIQUQ92iPpxqQFTm6qn30y0TWH+6uN43Nba1odzvNrCg
+	 SlV9fd6bLLBKBSOn2wxAsDVW6ZJkm1rb6iRzAR3EjLw1vbTDXOwAdewuN1zDEZjBQgkTx
+	 mS1mg2omjbR3XrDo/yvSAEAcWOcjhBad2yWLY8IvAFaNleJPFMI/LoPgVG5SFwX8ZBdtp
+	 ZeY394VdJm0pcVaFS0IRfISM7WX/f9SW1hUJDuyw9ag0FERRxyoJ57n94j/04ux3A1Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796536664;
+	c=relaxed/relaxed; t=1796536665;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FYkTaVV0fWzeKNMvIz4sq8rCJvyMBu+tL9eDOhLcs6U=;
-	b=FtaPfgIuf4jaFwiea8HIymw0PcgVZgXcTgn3BvLiiCVqGu+PC278gS+HVajGadhMn9uB
-	 JhXfN3JVg2aP9Cn7dujyAca4scohg3qLt5tevTNArUQvkoOSL7aAfOVrbFHQUw1bbWgFt
-	 ixhTQoKV/NnVTzd+E/pcE0mxQlzCeZOJ9D/kiaCI4JK2aqzje1SIl+SDEK7jY62dm6H3X
-	 1pkjx0OcJNk/uB4wi/VBNW1sNTo6hNI8U2gtmhglQiDHq1SWmN6ax44cP4zuoKWt3ucJp
-	 9TcCXWTRYd2juIzJzPPvcB0sNelzVAuk304C/H2MRMUJLcPwn/LdAgOMIHt38Ii+jTA==
+	bh=95/RwlSC5+X7JtvXqqGeeXL+oWL3Awov8zrNqDV6WhQ=;
+	b=LZrRIMGbEzIITVDwg1sg4+IbV53s8XWTxvpEqkeNOyaqwHg0U7AUN6p4ls6Pwc0jPsDy
+	 fhVX7bo6k1WhbuoX/7EZ4f6rQx/nr8t+TAM0kNcf8WcfPvpSV/e9MZHNog/s5EfPGwxT6
+	 KuAuYaww3pWYP9r5FG0qHQUOyQ0lQPGDf+X+ydGAIvU1QOAZNVQnr0LDzaOf86A3Ioovf
+	 rUkAhldvA1+pRRrXRusnG3GOmpQKYd+t/9/QTR0n8nA15CDrHeVD2X8Qe2hWbXAEijaOA
+	 LFy8BxFgoX1sQ/1zKOYFfkGnmLoHxruH0vx0WKtytGB3map0UCLqSWAmkubhoej2lCw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8EFF71F00A1C;
-	Sun,  6 Dec 2026 05:57:40 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2D5421F00A1A;
+	Sun,  6 Dec 2026 05:57:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796536664;
-	bh=FYkTaVV0fWzeKNMvIz4sq8rCJvyMBu+tL9eDOhLcs6U=;
+	s=k20260515; t=1796536665;
+	bh=95/RwlSC5+X7JtvXqqGeeXL+oWL3Awov8zrNqDV6WhQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Uq3HdBlGf0bgJ/q1VB+HZ4Q5KFsuzSr9NgHsqdEJHtt4oMxq18aR1ZLLLxwCy9L4V
-	 OkL9HNAsVziqYTNb9CkoAgIGyccLwgbOJqsBFEouqnUJrQWT+g8Hl406SjyB7CGURy
-	 JlXEEYjcJ6lNcQHrFhJHbBdWxZCnmYkeM0UzCgDZHQJn9KDslC0qvfGd/0wumipvGT
-	 hHZj0xNspzMw12ljrru7uq4jBb0RF81TXF6bL1CNsATWqBQA38O+RQ2x+R1kepfH95
-	 fUDsyQDRTqOtkkeYskIuFmSvXOMuuEcHF9qnmRil/Yn1ZTQjiKOYEuITikyhgQL1x2
-	 8y2x6f7vEXhPQ==
+	b=c9qNjH4ofR2RYRq7sYIYBO4V9okvQZ4pRMQ5b0CiC4marCBVgT1BHJTx+CZviO3h3
+	 C5urbSRR/L8qaBGnclcUXFC9aD0ziU6I3ce9ERzJXYkQG7Jy+7QQNs703JTvCOIPtH
+	 yLr9FiGseCswFQcs12ibCkcgAqPEQWlqcrgjirFWWa6FYdQ09TjcGRUWAMr4uXu3Xo
+	 xAk1tVjLsde8cbN+rjKFMxvCF+DS6sn2vWjX2QAN/IoAL/PbpRt4qppf55uEhjUFHa
+	 n+TjFy1TV9h3BvOIvAK0c7hXLZo5PUgEcb+JM6iXEa/9n+byH5BlFwTzYIHlVYEbuc
+	 Pz/nYaGbJ8wHw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0BBE95063A;
+	by lkml.kernel.org (Postfix) with ESMTP id 8F2A250644;
 	Sun,  6 Dec 2026 05:57:40 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 05:57:47 +0000
-Subject: [PATCH v4 12/18] iommu/vsi: Deassert the reset lines on probe
+Date: Sun, 06 Dec 2026 05:57:50 +0000
+Subject: [PATCH v4 15/18] pmdomain: rockchip: Add rockchip_pmu_idle_reset()
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-hantro-robust-v4-12-b99d33a5ec6d@gmail.com>
+Message-Id: <20261206-hantro-robust-v4-15-b99d33a5ec6d@gmail.com>
 References: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
 In-Reply-To: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
 To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
@@ -108,11 +108,11 @@ Cc: linux-media@vger.kernel.org, iommu@lists.linux.dev,
  Sascha Hauer <s.hauer@pengutronix.de>, 
  Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796536657; l=1757;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796536657; l=3657;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=7/YPVx4qDegy0I+GiqV2r/FsoZZRHAX+0GSiqjWtgfw=;
- b=hk64fxfd+9KuGwzr+BOYYha/0GwX56u/WgK6m0mC0sfZID3WtyQ/saERtXPfxRuA8mq3gnkIH
- OwrGXE8OXMLBs/OBAuEI1ojUM0dY5rTQIgMAheYkXO08/RcR27NT6Rq
+ bh=8nsXZAsnlVRWEVfwH9+ATyfwCUrfNDyobG4rP8xTCmc=;
+ b=HEdoOLyI2KVBfhkKargkaUMmwIL8Vi6dpdyPxsDFjbu7axouv79P9IcSqBSIdjTaEN1KYXADy
+ rd5O/UWKaBJBiXukzXkqRNVYm802ItQbSEQqul7zax9j0OYLt3HaR/k
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -123,60 +123,116 @@ Content-Transfer-Encoding: 7bit
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-The RK3588 AV1 IOMMU shares its reset lines with the decoder, and its
-registers can't be accessed while they are asserted. It writes them on
-attach, before the decoder's probe deasserts the resets.
+Randy Li, Caesar Wang and Jeffy Chen posted "soc: rockchip: power-domain:
+export idle request" for this in 2017 and 2019; it was not merged.
 
-Deassert the resets on probe. They are released exclusive controls,
-acquired only for that, so the decoder can still use them.
+A device reset during a bus transfer can hang the bus of its domain.
+Let drivers reset a device with the bus stopped, as the vendor kernel
+does: idle request, reset callback and idle release under the PMU mutex.
 
-Suggested-by: Philipp Zabel <p.zabel@pengutronix.de>
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- drivers/iommu/vsi-iommu.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/pmdomain/rockchip/pm-domains.c | 52 ++++++++++++++++++++++++++++++++++
+ include/soc/rockchip/pm_domains.h      | 12 ++++++++
+ 2 files changed, 64 insertions(+)
 
-diff --git a/drivers/iommu/vsi-iommu.c b/drivers/iommu/vsi-iommu.c
-index 5dac20b143a5..a3ec2fe5ecd5 100644
---- a/drivers/iommu/vsi-iommu.c
-+++ b/drivers/iommu/vsi-iommu.c
-@@ -33,6 +33,7 @@
- #include <linux/of_platform.h>
- #include <linux/platform_device.h>
- #include <linux/pm_runtime.h>
-+#include <linux/reset.h>
- #include <linux/slab.h>
- #include <linux/spinlock.h>
+diff --git a/drivers/pmdomain/rockchip/pm-domains.c b/drivers/pmdomain/rockchip/pm-domains.c
+index db3879846db6..5dc1c4c6e211 100644
+--- a/drivers/pmdomain/rockchip/pm-domains.c
++++ b/drivers/pmdomain/rockchip/pm-domains.c
+@@ -743,6 +743,58 @@ static int rockchip_pd_power_off(struct generic_pm_domain *domain)
+ 	return ret;
+ }
  
-@@ -669,6 +670,7 @@ MODULE_DEVICE_TABLE(of, vsi_iommu_dt_ids);
- static int vsi_iommu_probe(struct platform_device *pdev)
++/**
++ * rockchip_pmu_idle_reset() - Reset a device with the bus of its domain stopped
++ * @dev: device with a single power domain, which must be on
++ * @reset: resets the device; must not access the domain
++ * @data: argument of @reset
++ *
++ * A reset during a bus transfer can hang the bus. The caller must keep the
++ * other devices of the domain off the bus during the call. @reset runs with
++ * the PMU mutex held and must not change the state of a power domain.
++ *
++ * Return: 0, the error of @reset or of enabling the domain clocks, -EINVAL if
++ * @dev does not have exactly one Rockchip power domain, -EIO if the domain is
++ * off, or -ETIMEDOUT if the bus did not stop or restart; its state is then
++ * unknown.
++ */
++int rockchip_pmu_idle_reset(struct device *dev, int (*reset)(void *data),
++			    void *data)
++{
++	struct rockchip_pm_domain *pd;
++	struct generic_pm_domain *genpd;
++	int ret, ret2;
++
++	if (!dev->pm_domain)
++		return -EINVAL;
++
++	genpd = pd_to_genpd(dev->pm_domain);
++	if (genpd->power_on != rockchip_pd_power_on)
++		return -EINVAL;
++
++	pd = to_rockchip_pd(genpd);
++	guard(mutex)(&pd->pmu->mutex);
++
++	if (!rockchip_pmu_domain_is_on(pd))
++		return -EIO;
++
++	ret = clk_bulk_enable(pd->num_clks, pd->clks);
++	if (ret)
++		return ret;
++
++	rockchip_pmu_ungate_clk(pd, true);
++	ret = rockchip_pmu_set_idle_request(pd, true);
++	if (!ret)
++		ret = reset(data);
++	ret2 = rockchip_pmu_set_idle_request(pd, false);
++	rockchip_pmu_ungate_clk(pd, false);
++
++	clk_bulk_disable(pd->num_clks, pd->clks);
++
++	return ret2 ?: ret;
++}
++EXPORT_SYMBOL_GPL(rockchip_pmu_idle_reset);
++
+ static int rockchip_pd_attach_dev(struct generic_pm_domain *genpd,
+ 				  struct device *dev)
  {
- 	struct device *dev = &pdev->dev;
-+	struct reset_control *resets;
- 	struct vsi_iommu *iommu;
- 	int err;
+diff --git a/include/soc/rockchip/pm_domains.h b/include/soc/rockchip/pm_domains.h
+index 7dbd941fc937..e1f488140b12 100644
+--- a/include/soc/rockchip/pm_domains.h
++++ b/include/soc/rockchip/pm_domains.h
+@@ -6,10 +6,16 @@
+ #ifndef __SOC_ROCKCHIP_PM_DOMAINS_H__
+ #define __SOC_ROCKCHIP_PM_DOMAINS_H__
  
-@@ -688,6 +690,20 @@ static int vsi_iommu_probe(struct platform_device *pdev)
- 	if  (iommu->num_clocks < 0)
- 		return iommu->num_clocks;
++#include <linux/errno.h>
++
++struct device;
++
+ #ifdef CONFIG_ROCKCHIP_PM_DOMAINS
  
-+	/* Shared with the decoder. */
-+	resets = devm_reset_control_array_get(dev, RESET_CONTROL_OPTIONAL_EXCLUSIVE_RELEASED);
-+	if (IS_ERR(resets))
-+		return PTR_ERR(resets);
+ int rockchip_pmu_block(void);
+ void rockchip_pmu_unblock(void);
++int rockchip_pmu_idle_reset(struct device *dev, int (*reset)(void *data),
++			    void *data);
+ 
+ #else /* CONFIG_ROCKCHIP_PM_DOMAINS */
+ 
+@@ -20,6 +26,12 @@ static inline int rockchip_pmu_block(void)
+ 
+ static inline void rockchip_pmu_unblock(void) { }
+ 
++static inline int rockchip_pmu_idle_reset(struct device *dev,
++					  int (*reset)(void *data), void *data)
++{
++	return -EOPNOTSUPP;
++}
 +
-+	err = reset_control_acquire(resets);
-+	if (err)
-+		return err;
-+
-+	err = reset_control_deassert(resets);
-+	reset_control_release(resets);
-+	if (err)
-+		return err;
-+
- 	err = clk_bulk_prepare(iommu->num_clocks, iommu->clocks);
- 	if (err)
- 		return err;
+ #endif /* CONFIG_ROCKCHIP_PM_DOMAINS */
+ 
+ #endif /* __SOC_ROCKCHIP_PM_DOMAINS_H__ */
 
 -- 
 2.55.0
