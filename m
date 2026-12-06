@@ -1,76 +1,159 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796576599;
-	b=ObLYFDM4XK+4AUt15Oep7WZcyL01zjv75mmKb9HvCofv/rUwyeXB25Qjenl7KwLZJKmh
-	 obPb9CCGnBUJDOumnIVvXiljVV+BZwPNodC0NfTYmmeeR13YGaZJj4BPX5t8e+1Nrd9vI
-	 EkuPsSGNUtTowaDmNe6/pJbx4WAd+o0OLQOLOfsrCiPI+9BoBsC4LmfD63HJFmB12ZrU9
-	 Skq5/5Pao38uFtkYJQsNwOZjadQ6QCm5p9dRmeGHrH3ylTQqNnXGIYLUPOcZUfgCq5BJS
-	 MUQ/y1GM7Wg6P7p11qkmT5UVIzqIXuJo4zZQhr+0qaoYzCdGv9J5r0J3Mv1p3YlRtrQ==
+	t=1796579173;
+	b=lQGkr6q4Cie7rtbxiEMLDtjdsM5bDDPLKLmFuH1vbagrjLOxy9bfcyiPfnagTMdruiHG
+	 5jSLOtlIRBqzjW+qPQxL1lFQ1i+iUpiC9PieBhDvm50CD7104ow+WrqFZqNLA2MoJpdZw
+	 KHszkci4L1//T9C6moQVYW/DeBQltdIuyQ0BA9JNoswcyzPEP+Jyh0TOjqGwYN970DTJL
+	 nlpGFSGkfs0JzjJqHS38pGSzkFpgjIr6Lz7MYsaUrcYwWOGF0fyNRQ9zfQyHi3fwp8KNV
+	 IrcNOLvEzByWoSWsUaq5cjPJ9VBFv+wttnLFAjOJCB84e4n5Ja59WlWieclrmE8ErEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796576599;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=E9aMibFwjCa9dR5f48pjb6BIfIFrW/sLIFyu3ahk1EI=;
-	b=5RqcOT8jrrDkBRHe5LQEi+dkQQMlOTLki2jx3x0+SwaP9GNocUbKXnMEfLgwywybMVAD
-	 e926/KNyfTei9zaC5fQMbstZbPKFrhgWp1EQPp6A+93nLeemmrFpuIvZv5pdO/+r4O66Z
-	 ABkYgPbbvhcS/x0VFkds0NusHVZGJFcCSi5VMj1g/ylOFhfFfjoaM4ZUPasUKp5GDC9ci
-	 NzBffy94IEAoxWSaMq2ruzi88TUBvstNxWQ7xSYfAjorFJtUvzbdj9/2gEDNqeYABGWpA
-	 eXWEvXvtBfVr5R7QzDB2auYNsbOkJi/eLR/TarrEVaRLmjHohNyOLvWvCbOeIqXiSoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796579173;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=IPc7dlMvU2TbuwczmycRJ/lcF3aB+UReQbE4/ua0BHo=;
+	b=2qVkO6+x2+KtpPxIhWRJftcyMNAza6hnnK8BICbg/3Q4EaXA4HEn038CZa9veFttwdBT
+	 J1zRHx7ckL0e3UCcIOtsv34PWJ86wA/XLs6H9rrp4NRs/yiVM7owCNV71zV4QXxIm6HSL
+	 B/J5fhe4gcULWkQK4nK9C+cXDNoSYaqZ5d1mDZTYE/xOk2l8Kj9lveztSLAHW4h6I+PYs
+	 Pz0ZJrzlYGMz34KzAdD1rwAcCQWuFd4wjVtb0kBRIkuZjmqlz2XwYz9hSdIvFSrloe4d8
+	 /sowF/9UGmWzZhN7tPYsxfV2cLHxluhChDVGd54o343ieFxxKGlP2oGcq6TFyKceuIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.222.51
-Received: from mail-ua1-f51.google.com (mail-ua1-f51.google.com [209.85.222.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ragnatech.se;
+	spf=pass smtp.mailfrom=ragnatech.se;
+	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=17QfMP2O;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=osgCVu3M;
+	arc=none smtp.remote-ip=202.12.124.150
+Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3A03606A31F
-	for <linux-media@vger.kernel.org>; Sun,  6 Dec 2026 17:03:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3A03606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-ua1-f51.google.com with SMTP id a1e0cc1a2514c-98fea7e52b7so1461109241.0
-        for <linux-media@vger.kernel.org>; Sun, 06 Dec 2026 09:03:18 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796576597; x=1797181397;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=E9aMibFwjCa9dR5f48pjb6BIfIFrW/sLIFyu3ahk1EI=;
-        b=VYEqFAUGiQqHzGAi/TppnSL5W8lXwaAZCdFFIfpg39YT4Ykc/QvpA4tQ6sf9BH7rsj
-         88f1y/EJlrUwi7ryCx/PSsRf/k7AH0y2VZ1btz67GItwRpCwzoMrg9BJO2njqSCEUnD9
-         /nRh7BOhxrOy1gEA5t0jBUuPr/FDWHkGW/dVkz0dPI6M2tfZyHA8rZF6zZ7rAOMw+ncn
-         Rvdcfanyy8wfX6/BiKVrhNueeHfUFeCBcPv76aNBpaxmuEE1SNtaMoha88XdHgJjnreX
-         TfP+9n3bxa6+2Ti/uS7NRfEPZWKMJs4EtYrB8Q6mWQUqNQRE8SQ4yxZRZkb9VGRswiCO
-         zv9Q==
-X-Forwarded-Encrypted: i=1; AL+hErGGw9lfq71BivU8grqUQDskkC0SlBiU0oaEcBUA76Fsf33rnVelsDtlyonF7HUNqZRCzbwNpW5okVManA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7bvd0wHf7zKzDogRUcgS7gK8dByyr7lbwru95NQllfHoo7VmQ
-	avfQ2kvypLJ3XV0g47mPRh0gOwcvK/xFweqBMJrSut7CKqgX9gHImvCBI5ARaNIl
-X-Gm-Gg: AZFdTZf++0ZgKTorqdpGZ22iOLhQNjRLtpsjmteOLvtEZOf78DDWh8i7u83sG2D+uRR
-	mRl1p0kY/ilBqJ5nOQOS3/RhprJgLf1J3Q/sUyK2rs4B1cV2lKEOsB0hbmyN22pLANhjxNDdpqw
-	3rizb9jjESmQeYlN4TJdutji9S6/nw2nEZ1OCUOvIm7jWTLqBtlV/5jFBo2BgSYZi2SKSHdbw/+
-	UXNG947VBuLdccpT7ERrhQ5s8NLvCdzd8DzaFyuKVby/Ys8RUyOAmW25qFLpTVVjVO/4aFzfuxU
-	cNHfTmnTONM1/5KAYOYUlrXQr/GWIMuDfMjT0PhqfxqNP3lEHzDc0arsnA/30hIeZUnQCWHUXi9
-	tFosNbn2OBlo/16urgHqbtBgLC8QHnhJ703VjQfJwJ/qgyjcSV5VVCWqU09Y2pqj03Yq1G0BgSY
-	bDSSp15MQuWmYDbGjx+6RtVmGghdtoEcCWGPj/WBmw8OOcm7Wz88IkwVWXa97er89g0+CCFpQuf
-	0hLlEKotTWyVC5sHGkT4ftp+IwnlxBJlnIY7a+EjFhYSDiooXGNNLPcuQDbOsOF4Sc951VF+5ic
-	LWPuKBfETui6pCHHg4IvDkR9UHvGS1jZWZ3uYBXVZTY4l5M4TVqcJJg6E5Ng1CNiT/EK7g==
-X-Received: by 2002:a05:6122:e230:b0:5f0:3964:5bf6 with SMTP id 71dfb90a1353d-5f039645c53mr865336e0c.14.1796576597493;
-        Sun, 06 Dec 2026 09:03:17 -0800 (PST)
-Received: from mail-vk1-f179.google.com (mail-vk1-f179.google.com. [209.85.221.179])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f01d200988sm4717977e0c.1.2026.12.06.09.03.16
-        for <linux-media@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 09:03:16 -0800 (PST)
-Received: by mail-vk1-f179.google.com with SMTP id 71dfb90a1353d-5f022572c85so1198353e0c.1
-        for <linux-media@vger.kernel.org>; Sun, 06 Dec 2026 09:03:16 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH0IkLFRj6FiX1SnRN+5gwiYKjSER7NOj6nolZkbHKURbdr6YJMUxTV45CDvfGhm/HFPay+xXL0jvmEdg==@vger.kernel.org
-X-Received: by 2002:a05:6122:179c:b0:5ea:c722:b3a with SMTP id
- 71dfb90a1353d-5f01cfa71e6mr7880764e0c.7.1796576596615; Sun, 06 Dec 2026
- 09:03:16 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3CA4606A322
+	for <linux-media@vger.kernel.org>; Sun,  6 Dec 2026 17:46:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3CA4606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=17QfMP2O;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=osgCVu3M
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.stl.internal (Postfix) with ESMTP id A4DF11D00153
+	for <linux-media@vger.kernel.org>; Sun,  6 Dec 2026 12:46:11 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Sun, 06 Dec 2026 12:46:11 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796579171;
+	 x=1796665571; bh=IPc7dlMvU2TbuwczmycRJ/lcF3aB+UReQbE4/ua0BHo=; b=
+	17QfMP2O20Eqvoiw8LD0c8MYDFibudMvBFfUDfLrNKuO7HeONMZj7gaOzC1Ibv/Y
+	7h7qRQegGsyJtKX6ZYAwyLQdmpkrmGcrmelXBPE1cLCrQ/coQRkXncOzN9ZIo6oc
+	cCPKpfqqvSdOdOC1OGf3EIspwjjq1XpKeyDTUWHmxByOhHNViPcAmMZrdzUjw436
+	60fwq6u/h1XKsj60sAVW1tLZ3/tBH9s3UcZOVsNuxvkVUb0a/cctoytARlHV/wrT
+	2LUzjUfFpfhYAqo82lAaKVyqbmFli6N+7eoC8yZNtT4Y+nzmMmKgGYCluIhHfpTY
+	91Mu+MBeiZHxB+SIkeNR+A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796579171; x=
+	1796665571; bh=IPc7dlMvU2TbuwczmycRJ/lcF3aB+UReQbE4/ua0BHo=; b=o
+	sgCVu3MdjHgUz72UKg/qEvo6CxE8eJPoj0ws7UziQfRUozwmamVEfdnoda2FOmOx
+	CJ5L9N8lnEMnAxdPjJtrNd0tDan8PtDaLqNImd/JJ+nEX+PB43XT3p5/mwP5fTA3
+	qc43RJNaDE4AoJpM9IJwHkq0C3gE6/u3zfiMgYv+droNyOjROE8/oKypvsESQBB1
+	O2A6JxytNtPyzeh5euIVYATEomBTea+vecheXCwl0tTj5aPY0BngyovAfhAUFj0T
+	mh15ZB5qNqS4tDWteiNFxsXQiOHIvlh64I0Tfa6KA1rtiLMijTUK4GGvdRlCd2NQ
+	kZ0g7D3DUZPn/YTBcvPqA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ragnatech.se a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796579171; d=ragnatech.se;
+	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
+	rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm3:rsa-sha256:1kTqJ6Hy/sAvxNOnSzmeNqyWfLTr/VJONDfI+YEnY9CiVOE
+	1lKlcE2ngOA8rg5y6DB2BD+e/EWf0C//H/SBi5j2LLs347HEGS2aNS7E/5Ar9jyR
+	IEpXDIZa67j2SzfKm5WmnKOd9dtGjPP643Ks4va8ZiqKhAtZ74MX+xU80PwxuBDX
+	s6lXNgw5VOjGA/fZvwC5wr8CNP9MWjMN89lb1tqHtIjT0HgyvAxx5AmdJEbq+VkT
+	AFEE4ksE4fByzT47FfKmwhzh+k+31r5h9GTB+mcD14gytSO4dq6YuvO2WoYemo9n
+	KEkSRaVp0lFDg3rRmp7Iytuzwm9YYMSnjZHb+5w==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:HMLCmxHpK3+nihMltMtjUOQQ4OuAeeUr7866Udbiht0=:8pg+VcB/neJv+5ooHfkr+p/rDO9k8N1sNWaZMGc0gEU=;
+X-ME-Sender: <xms:YJ8VazGn4kylpv5SsfnG1ZLHz2xY1m_CaY3-9hlOLVdxvsS3g9psHA>
+    <xme:YJ8Va77fGgxRfHFUkpwPdTKg_o9y2nkkyrQKVsiiSY5426uBQib2Mz7HWHPvK5yRm
+    bzNMsXmqdpOPOx6RXaZmhkXh7ljDCyHibQ908E1tvK5YQQV3hWZLau3>
+X-ME-Received: <xmr:YJ8Va8ZBbYgsCs5JdTXqv-vbfPX_j55NzhUt9kaflDIjx7exgXK3yGE8UZSGj28kgMYDsCdWuT0vuPBu--8B_0-UMXosv3g>
+X-ME-Proxy-Cause: dmFkZTGx35F96na5jwNlhKhlQlmsRvMVBKEXJ5badvwFnAtX1/RakoGtvesZPgq26W/uPU
+    XUNOyY2r2JVB5btm5McEQ3s72Ph3AHgbG6togZfV5d8qprFqlnf4OBOHB1pILYL05vuq2l
+    QIAoPpzw/DgqvzvaEqTCcn8aecafoPIz9abt7YQB+HzHDsW9i4oe2Vtx29ycvSWD4V/BTI
+    Qtb8G//lce9Bx5zRm/KsS3xJXwvsBAjVPofBrYTPTKTAkHRIkpuWBxKk/dpM39IQHmQKA/
+    QLkPtlDRc2GtKnRY5x29vnicX+L8EgARMWMFnP2rVqMmv/0fN5K5yakSY/e04PwFeGkfNq
+    LdrG1iJq8TXvJwaML0CVyF4KqOu2yP6HOCBmWAfkDttYrqXRgm7V3ynJz9IEdmGDphI2iP
+    lmN0WMy3osjUxEPFvbFYOox2SuFGboHxLKenHcsbHWTk21iJQ/bBowYEnrreFWCF8IUZuH
+    0sSTR0FRpOyy0TMTUJWLIWjLmoDCzgIrToqCCCqGcQ3MlsRjZHTr/hOPX9aQzaYtyMrGjG
+    4G2gGlwWpFBflWwVS/ygQJrG7A+KzEENNvah8lRei84uo1aTaRysTPHjws9W9As9bcn/iq
+    T24ZMHrmgzXN3+w8Qi1PQkZqYco+B3V0YIkr6JX9RlTqyHkV9e6kuomcU0gw
+X-ME-Proxy: <xmx:YJ8Va5co-eX2J8bJNq-8vQBC8OeEC_urKeotpjKHPUbSHoHY3olgZg>
+    <xmx:YJ8Va1H4lpvugENtbU7XHviIIQdGwwhLMY4H0ZfDjyAeMgXdKPriMg>
+    <xmx:YJ8Va7n04ba-1M5dVGSLm8NPoBr8CrksQ3KfmuM68yamWbCXcP4OTQ>
+    <xmx:YJ8Va0PGsYNTiKt8vWaOFWKOzkNuvhKg20b_QQ_Q50jKjVviPYaBPw>
+    <xmx:Y58Va03hPqgNka1YlVLkJvQmMk3ao4ParDN1atuhi946A1fEqqffavdN>
+Feedback-ID: i80c9496c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 6 Dec 2026 12:46:07 -0500 (EST)
+Date: Sun, 6 Dec 2026 18:46:05 +0100
+From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Hans Verkuil <hverkuil+cisco@kernel.org>, linux-media@vger.kernel.org,
+	laurent.pinchart@ideasonboard.com,
+	Prabhakar <prabhakar.csengg@gmail.com>, Kate Hsuan <hpa@redhat.com>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Tommaso Merciai <tomm.merciai@gmail.com>,
+	Benjamin Mugnier <benjamin.mugnier@foss.st.com>,
+	Sylvain Petinot <sylvain.petinot@foss.st.com>,
+	Christophe JAILLET <christophe.jaillet@wanadoo.fr>,
+	Julien Massot <julien.massot@collabora.com>,
+	Naushir Patuck <naush@raspberrypi.com>,
+	"Yan, Dongcheng" <dongcheng.yan@intel.com>,
+	Stefan Klug <stefan.klug@ideasonboard.com>,
+	Mirela Rabulea <mirela.rabulea@nxp.com>,
+	=?utf-8?B?QW5kcsOp?= Apitzsch <git@apitzsch.eu>,
+	Heimir Thor Sverrisson <heimir.sverrisson@gmail.com>,
+	Kieran Bingham <kieran.bingham@ideasonboard.com>,
+	Mehdi Djait <mehdi.djait@linux.intel.com>,
+	Ricardo Ribalda Delgado <ribalda@kernel.org>,
+	Hans de Goede <hansg@kernel.org>,
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
+	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+	David Plowman <david.plowman@raspberrypi.com>,
+	"Yu, Ong Hock" <ong.hock.yu@intel.com>,
+	"Ng, Khai Wen" <khai.wen.ng@intel.com>,
+	Jai Luthra <jai.luthra@ideasonboard.com>,
+	Rishikesh Donadkar <r-donadkar@ti.com>,
+	Mattijs Korpershoek <mkorpershoek@kernel.org>,
+	Antti Laakso <antti.laakso@linux.intel.com>,
+	Dumitru Ceclan <dumitru.ceclan@analog.com>,
+	Martin Hecht <Martin.Hecht@avnet.eu>,
+	Andrian Suciu <Adrian.Suciu@analog.com>,
+	Martin Hecht <mhecht73@gmail.com>,
+	Cosmin Tanislav <demonsingur@gmail.com>,
+	Vivekananda Dayananda <vivekana@amd.com>,
+	Quentin Freimanis <quentin@q-lab.dev>,
+	Cory Keitz <ckeitz@amazon.com>
+Subject: Re: [PATCH 2/2] media: maxim-serdes: Disable test pattern generator
+ for now
+Message-ID: <20261206174605.GA568930@ragnatech.se>
+References: <20261007204135.782415-1-sakari.ailus@linux.intel.com>
+ <20261007204135.782415-3-sakari.ailus@linux.intel.com>
+ <a2d805e4-71bb-4e05-9bd2-53d5f439274e@kernel.org>
+ <asdLdp-Jiba_vc2r@kekkonen.localdomain>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -80,104 +163,71 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com>
- <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-2-b672717c7fc9@nvidia.com>
-In-Reply-To: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-2-b672717c7fc9@nvidia.com>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Sun, 6 Dec 2026 18:03:04 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdXfNx2XwL6MMH_dgE4Eq_8kWMDr305Jyy7SKa=hBiCgSg@mail.gmail.com>
-X-Gm-Features: Aa3M54okaRYTOYzVCrKLcRHtLjgZ1WFjwdlwXxYT1fu5-sIdY3J6jFlBUyf-FSA
-Message-ID: <CAMuHMdXfNx2XwL6MMH_dgE4Eq_8kWMDr305Jyy7SKa=hBiCgSg@mail.gmail.com>
-Subject: Re: [PATCH RFC 02/16] dma-shared-buf: Add struct dma_shared_buf
-To: Alistair Popple <apopple@nvidia.com>
-Cc: Karol Wachowski <karol.wachowski@linux.intel.com>, Sumit Semwal <sumit.semwal@linaro.org>, 
-	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
-	Philipp Stanner <phasta@kernel.org>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Rodrigo Vivi <rodrigo.vivi@intel.com>, Matthew Brost <matthew.brost@intel.com>, 
-	=?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, Kees Cook <kees@kernel.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Alex Williamson <alex@shazbot.org>, 
-	Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
-	Robin Murphy <robin.murphy@arm.com>, dri-devel@lists.freedesktop.org, 
-	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
-	intel-xe@lists.freedesktop.org, linux-rdma@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
-	kvm@vger.kernel.org, iommu@lists.linux.dev, 
-	Alexey Kardashevskiy <aik@amd.com>, Mina Almasry <almasrymina@google.com>, 
-	Baolu Lu <baolu.lu@linux.intel.com>, chaitanyak@nvidia.com, 
-	Dongwon Kim <dongwon.kim@intel.com>, Felix Kuehling <felix.kuehling@amd.com>, jhubbard@nvidia.com, 
-	Karl Mehltretter <kmehltretter@gmail.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Xu Yilun <yilun.xu@linux.intel.com>, zhipingz@meta.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <asdLdp-Jiba_vc2r@kekkonen.localdomain>
 
-Hi Alistair,
+Hi Sakari,
 
-On Tue, 1 Dec 2026 at 08:08, Alistair Popple <apopple@nvidia.com> wrote:
-> Currently the sg_table is used by dma-buf exporters to describe the
-> range of physical addresses to map to the DMA API. This is then passed
-> directly back to importers.
->
-> This is problematic for a number of reasons. It exposes exporter side
-> information to importers and doesn't have the capability to describe
-> memory that isn't backed by struct page which is what MMIO such as PCI
-> BAR needs.
->
-> Add the dma-shared-buf as a library to handle this. A new type to
-> replace the exporter's sg_table, struct dma_shared_buf, is added
-> to describe a range of physical regions for mapping by the library.
-> dma_shared_buf_map() can then be used to map this for a particular
-> device.
->
-> The mapping function handles either direct P2P mappings using the PCI
-> peer-to-peer core if a p2pdma provider is listed, or system memory
-> otherwise. This allows dma-buf exporters to use common logic to
-> create mappings instead of open-coding it which is hard to get right,
-> especially for P2P cases with complex routing and IOMMU requirements.
->
-> This is kept in a file of its own as none of it depends on a DMA-buf and
-> it could be a library elsewhere.
->
-> Signed-off-by: Alistair Popple <apopple@nvidia.com>
+On 2026-10-08 10:51:18 +0300, Sakari Ailus wrote:
+> Hi Hans,
+> 
+> On Thu, Oct 08, 2026 at 08:58:20AM +0200, Hans Verkuil wrote:
+> > On 07/10/2026 22:41, Sakari Ailus wrote:
+> > > Disable the test pattern generator that uses the INTERNAL pad flags for
+> > > now.
+> > > 
+> > > Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+> > > ---
+> > >  drivers/media/i2c/maxim-serdes/max_des.c | 3 +--
+> > >  drivers/media/i2c/maxim-serdes/max_ser.c | 3 +--
+> > >  2 files changed, 2 insertions(+), 4 deletions(-)
+> > > 
+> > > diff --git a/drivers/media/i2c/maxim-serdes/max_des.c b/drivers/media/i2c/maxim-serdes/max_des.c
+> > > index 1cbe4c3a3233..cb43edf7a9ae 100644
+> > > --- a/drivers/media/i2c/maxim-serdes/max_des.c
+> > > +++ b/drivers/media/i2c/maxim-serdes/max_des.c
+> > > @@ -137,8 +137,7 @@ static inline unsigned int max_des_phy_to_pad(struct max_des *des,
+> > >  
+> > >  static inline unsigned int max_des_num_pads(struct max_des *des)
+> > >  {
+> > > -	return des->info->num_links + des->info->num_phys +
+> > > -	       (des->ops->set_tpg ? 1 : 0);
+> > > +	return des->info->num_links + des->info->num_phys;
+> > 
+> > I think you need to add a comment here and also in max_ser.c.
+> > 
+> > E.g. something like this:
+> > 
+> > static inline unsigned int max_des_num_pads(struct max_des *des)
+> > {
+> > 	return des->info->num_links + des->info->num_phys;
+> > 	/*
+> > 	 * TODO: once MEDIA_PAD_FL_INTERNAL is enabled in the uAPI we
+> > 	 * can add the TPG pad:
+> > 	 * return des->info->num_links + des->info->num_phys +
+> > 	 *       (des->ops->set_tpg ? 1 : 0);
+> > 	 */
+> > }
+> > 
+> > That way it is actually recorded in the source why the tpg pad is currently
+> > not added and what to do to add it back.
+> 
+> I'm adding the reverts of the two patches to my metadata series. I can add
+> a comment here, too, if you wish.
 
-Thanks for your patch!
+Just checking what the status of the metadata series is, and where to 
+find it. The TPG was the only function the staging driver provided and 
+this driver replaced. I need the TPG for my CI! ;-)
 
-> +/**
-> + * struct dma_addr_list - Memory as a list of ranges of a device's DMA address
-> + *                        space
-> + * @size: Sum of the range lengths
-> + * @nr_ranges: Number of entries in @ranges
-> + * @priv: For the owner of the list, which is whoever called
-> + *        dma_shared_buf_map() or built the list itself
-> + * @state: IOVA state when the list was linked into a single IOVA
-> + * @attrs: The DMA attributes the list was mapped with
-> + * @bus_addr: True when @ranges are PCI bus addresses, which needed no mapping
-> + * @ranges: The DMA addresses covering the memory in order. For a mapped
-> + *          dma_shared_buf that is one entry per range of it, or a single
-> + *          entry when it was linked into one IOVA.
-> + *
-> + * Returned by dma_shared_buf_map() and released by dma_shared_buf_unmap(),
-> + * which is all @state, @attrs and @bus_addr are for. Anyone the owner hands
-> + * the list to reads @size, @nr_ranges and @ranges and nothing else.
-> + */
-> +struct dma_addr_list {
-> +       size_t size;
-> +       unsigned int nr_ranges;
-> +       void *priv;
-> +       struct dma_iova_state state;
-> +       unsigned long attrs;
-> +       bool bus_addr;
-> +       struct dma_addr_range ranges[] __counted_by(nr_ranges);
-> +};
-
-Please keep nr_ranges and bus_addr together, to reduce holes.
-
-Gr{oetje,eeting}s,
-
-                        Geert
+> 
+> -- 
+> Regards,
+> 
+> Sakari Ailus
+> 
 
 -- 
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
+Kind Regards,
+Niklas Söderlund
