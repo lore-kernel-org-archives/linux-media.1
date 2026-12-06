@@ -1,47 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796552664;
-	b=M3KywGVuduGVBmGsC8vTG8jBOs1dndJPisVoFKIu7Y54J9H1q/naJg1pFNAlVZogSt1B
-	 1Ac7oBrJcmOnESeaJqCfotUYSy1W8zoWGPKZY3u5ePalpOMGIn0yLrR0mWjhmZh7iEl/K
-	 aCJq0043LarILYqVaXL3FFaRcGKu6sRB4SHwV0Q74GWsGqPNEZTl7BJB+OZktwydBqVjd
-	 obAZE1vPohzcJVKPIhKpJbNK9inW1UmKcBj+/tu2T8JoklQg0f3OHaG8wqzSLWFr4uNs2
-	 jqzMi8qNTYpm/n9YAJ8OWZy4jc2UZ9sbMquFOKI0GrBQTRDFYsLMT3lmkD2H6ofVWdA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796552664;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=anjC6TiYuQc9tJRR49GWh8j4z/8BbwHzm3gDLi1W5jQ=;
-	b=PPQLmeGQKIREuwt2XEYAiG5IbBPahTBHfsU5KcpQSKC2b3TSOkdeS0Njr35PgwyrUTEv
-	 FCk+GSx7nMc6oqgeJcnSbYOzfSuDScwmasaVc6f4kNoSbIucmttGLHkZT3nsMrQWx3WOf
-	 P+MKk20teWmFWbFE8im15Bt1VUvNyfN+inHvfuyiQqn+/YJ+5FePgyoDdHGv+lh1EDT70
-	 nN4CppqyW1Cu4P8RlcvrUXMjYfzAqFLXl6vHumwQYSmSCbbt7X6TfwGSjQR+9RlfFAEMW
-	 6R0g7I/BKtOeJUoyUwvVOg8DvwFI07yNZAl5orgZJP1GNAz5nbXSUWQ76Wo35oaC27w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkCTVCiG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.25
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796560765;
+	b=Cpj+zFwRCg52KFN7V3U6dcFB5g2s9gt5xLSL3DF/Q4iqGc4mnO6UkKyc/cy8ZoHYCLEs
+	 Sv07UZeqWCTKBLwUyk7/oFFcm8EtBCe/a/XUEqItisb2rWfZsK4PLZHzP+EPkpFeN38QI
+	 F5+I/IwfR3y2gaSXHU/8zYtpuaKHCu5URsBvSwWtStJQtHuGSKVKPJyhcBxEpdkBZHNeS
+	 +xAr2cRgWih3/1uMwWIrHIebrvxVxIBiU4HRMxuoy0cVLYTuufWona/xwHxblntsxbTjt
+	 SfFViU1j2q48V6yaQ00CppCPKaOiQWbl1uyESTSWOtTkGbtCvX39Sck9MZvSS30FrPQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796560765;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=qf/jT5oOL0Gyyg2RnsVtB2W7j+nYiefQ5t3IOPQsYlc=;
+	b=JFGVPFl0CuuMAcNYhyHOEkaM7spKLOseMjDXwPN1jNJYyMNCiICoK1LTWV5GFwRmdgAK
+	 R40mOHcFcIk2qFAKQ2pyvvKBNXCyZraDoRvPtHZFHQaufvGtSwyUSJoKIhbaXSy9jQ7vu
+	 Zn/bi5bo/Bo7wc4cqdaBK82QhJxz9E3I4IfSpvncPlwjDlVdtMPb3vflJoyBe4AyYFU1k
+	 EzmvDxOiueakcED+lOZdvRkwT1gxZiEbOMKFawTcCr810bKjJGhmE2dyZGpdvZZZ6Oe9g
+	 4wicYkd6kebdX/17gAN1eLaijcvOmBO+ul5C9ZqaL2oBwq6N+4XTJrRORa+Uz9XtZ0w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Dz73BWac;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.25
+Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012025.outbound.protection.outlook.com [40.107.200.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECFE0606A31F;
-	Sun,  6 Dec 2026 10:24:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81C70606A33F;
+	Sun,  6 Dec 2026 12:39:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81C70606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkCTVCiG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F263D1F0093B;
-	Sun,  6 Dec 2026 10:24:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796552663;
-	bh=anjC6TiYuQc9tJRR49GWh8j4z/8BbwHzm3gDLi1W5jQ=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=IkCTVCiGU8B4vdYIDi3U6LoEXPgnQYw72W0kUPbZS/jGwu1HplMqaBmSNHkTHWraf
-	 Xly5Hxud5Nu0uaslp4X0nSMED5gPAhbg9npDwvvyP4qcgj4J2mJXhtxx8I5H/SICHw
-	 3Draq0dWQV7NmOBGIvYfRscZUjEdOve1DmwnYgo0slVRJQHUfnVnimrSHBNv+lWsrz
-	 lkNeRBMrGkkKgMXvgMjBML26oetf6sac/LuFQiznaPzmZ0Tx43hBlwO683Umbn9M5v
-	 Uo06xce0JKzGP+w5MFUqpcBRer/3pfY7izHq89+XnC2+xkLLGqlkbNdXM/tWUEGQ5e
-	 /bZ8qzixxd2xw==
-Message-ID: <25a83b1f-e615-4dcf-bcf0-4e49e3d00e6b@kernel.org>
-Date: Sun, 6 Dec 2026 11:24:20 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Dz73BWac
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=NqsOdbnumA0pzi04+R6STjlKHfLPvBgp63/+x2FQ6jFlOMJxjzvuDxqLXXCmLnVf8MMyq+r0SrTByVGZaQSbWgjMf5LtrpniIW2Uo9ejgc1qZKZcG5ty+M/BtCutjzZffMd94DGHHvWpS93HzsVSTJGMN7lTuCnhma6XABzH/vk9bP/4skQ0FEYw7UuQauAO+7uucYYrM/XD13J2ifwcKB7JuSbD4VHf6Z4CkYxgtZDR6nqgGOYiaAyCu3jvLqAiysYRjTpKc/4zHkXPv030XPi4HdcjI+Bo1KQtAtxG1NDe890tpMp7Z+LfzlCOADxeUd+/6dLYLGsQ9RtPtVJ9ow==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=qf/jT5oOL0Gyyg2RnsVtB2W7j+nYiefQ5t3IOPQsYlc=;
+ b=hEOafNC10t3XFVEZ9mn8s3wTCFHgvcfYmfT4XgQkPoTMI5HA6Xu3yij9iuzsuOJMpR96zvhJEEYnyPIl/LFyFVRD6MpUSHYNdGh+2jTzr9HHkYeQcC9KQlI0hfv9DHJxKdxP5Elp/LY3xKy2DPjriWSPsz/IOr8bthSfuHzQputMAIrmERX0kTY2tU8H5IFa/q4LlKBJZMxImioXukhYJvC7g2SS78pewrv/phW08yQ7ozyyAlJNsTJShj3FcyRT9ymVha0plx8v6cgwbVOAMrf/1wJsmTTwJT6hCRXquiGIM7Zadj4FaqDsIoQ6epumQKwB3MvIZToDUU1rxmcp8g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=ziepe.ca smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=qf/jT5oOL0Gyyg2RnsVtB2W7j+nYiefQ5t3IOPQsYlc=;
+ b=Dz73BWacs9hP36PYvyrmJe3+WIbhv97ys8iHbFtUnSCncM2derqrXPBbwyLzEoIILyxFN5iwMKFKKH4Ql642bBa9xvZrlI2gwPq9tcwYGQ3TJ0xUrlS2GM/coCpv58kXvHgKZ8mFGuOIeKZX8hL0k1m9UXXAs5GC5mdsPC8ZlirOwth0ZeW9Bij0M6EE0vjzH3IQCdXQmLYLpmSkrNWnppWo0pO2uWaRX+cW8bD3FYp3f+V1TdI6FFo8CdrL4IVFbE8Iz/abUZJaSQd3n7UQNjKb8JA42FfP4wyXZLM5v36zD/e1ldWx05Rqt0Onr3hZDObf7z4WJPL9s3uYfNB2yw==
+Received: from BN9PR03CA0354.namprd03.prod.outlook.com (2603:10b6:408:f6::29)
+ by DM6PR12MB4315.namprd12.prod.outlook.com (2603:10b6:5:223::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 6 Dec
+ 2026 12:39:18 +0000
+Received: from BN3PEPF00022BDB.namprd03.prod.outlook.com
+ (2603:10b6:408:f6:cafe::76) by BN9PR03CA0354.outlook.office365.com
+ (2603:10b6:408:f6::29) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Sun, 6
+ Dec 2026 12:39:18 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ BN3PEPF00022BDB.mail.protection.outlook.com (10.167.248.106) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Sun, 6 Dec 2026 12:39:18 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 6 Dec
+ 2026 04:39:04 -0800
+Received: from nvidia-4028GR-scsim.nvidia.com (10.126.231.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Sun, 6 Dec 2026 04:39:00 -0800
+From: <mhonap@nvidia.com>
+To: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <sumit.semwal@linaro.org>
+CC: <kvm@vger.kernel.org>, <virtualization@lists.linux.dev>,
+	<linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<linaro-mm-sig@lists.linaro.org>, <mhonap@nvidia.com>,
+	<linux-cxl@vger.kernel.org>
+Subject: [PATCH v2 0/9] vfio/pci: Per-BAR excluded ranges
+Date: Sun, 6 Dec 2026 18:08:34 +0530
+Message-ID: <20261206123843.1727988-1-mhonap@nvidia.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -51,139 +111,99 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] media: i2c: ov08x40: Do not expose the broken
- 1928x1088 binned mode
-From: Hans de Goede <hansg@kernel.org>
-To: =?UTF-8?Q?Edvinas_=C5=A0ulcas?= <edvinas.sulcas@gmail.com>,
- Pierre PINON <pierre@pinon1.fr>, Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: Jason Chen <jason.z.chen@intel.com>, Jimmy Su <jimmy.su@intel.com>,
- linux-media@vger.kernel.org, Mauro Carvalho Chehab <mchehab@kernel.org>,
- linux-kernel@vger.kernel.org
-References: <c09eb409-a7df-4d9e-8a18-944382a6cf0f@pinon1.fr>
- <20261017132953.45183-1-edvinas.sulcas@gmail.com>
- <24f42252-43ee-429b-a70f-e13ecade1545@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <24f42252-43ee-429b-a70f-e13ecade1545@kernel.org>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN3PEPF00022BDB:EE_|DM6PR12MB4315:EE_
+X-MS-Office365-Filtering-Correlation-Id: c07eda9f-338c-4f51-77f9-08df5395f1e4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|376014|23010399003|1800799024|36860700016|11063799006|261009223027099003|13003099007|18002099003|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	ou/li90igtHdGrcBAhSVUq+cgwBBj8kGiBhaMUFqEtO7YLdbCF3vGNQvSx4LxIF8HmIOF4QPpQYnyWaTVk6QaFafYPo8In9NJReJtnjuOPcLZIEz8W79gJoUWl6rEroDUNgNEhZnyh7f1XWrE5a2Qwznkx0S/HDEheqXzyZNl60cdDrGzTz6xXISbo1Y5CGff+tfJ8DBRilTenh3oVBDe3aFMYFQGLNo/OfWrwSNR9WAme8cOBUagPLlIZpgWlHxagPWvnCoGIhrH7xfPS67Fl5GrpkNMKgL4yiPPY8xXxdQ9W4YxJ87lmdDqQOikBRMNkaiVtFp5K4lOd+k6wZt2so2pQJ2ubcfla07Iu784ohaI62pUicbJACiNo04tjyHYDq+kIcJSsPsysxotefrGdopylloBLrPvyP9ABrzUxpTL489PPRmVXZWpX56R4e++sg1tWYndKZt8NArhwTYr3HB+cFXdR6Np+Tgk025a31KMOvsd2i9cZQbxd8ldPnvIM+oEP6JZxloY9o1iGxp9zlLSx7VKyn/B4EBH1drywtXQJ53TXSSCfm4+ptQbWXdxeokFTxc92t232aMjHjD60+3Tvu0pSldFI5XgIjy/hpKDeX8q4x6vUfsbQY0E9dzUNLbiTIZfVQER13uZ7fr3ljMeiChCSt1YRJAKI7WHAQcuOkphZJiCAU7iDngVKeGuOUGrav8ZhfVS5/2aw/nAw==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(376014)(23010399003)(1800799024)(36860700016)(11063799006)(261009223027099003)(13003099007)(18002099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	1yFBbju0wMtdqEXsmufI4gvFVeyBiwLaNgclg6/Fl+5FbUEUINOYWgiF5JYZtZawy4Bnl22EGUi34DFdMBX2lxUDxyy8ba+sADO8uyjTvaVNJnuBQcQBBOc1xPwBEWFvrp0hyFxyBZOyS20GEByrc98WTPvg/BoRNBTl091Oh6z1HrBzHq3CjZc9ys2+KF+zKerkrJJt5PxkHINbExmvm0oTfOZ0q9XnfHcba8KTsXkrcG8hll7RGYObojkMwGyvRcLJwg7jJCZK0gwjUFg9bIg4Qirjwv0jkRDixTI2OewVzd9i1iou3HEoJSu0RXRyATujGsmJ00Pcce45m+QcseP8pnynQy4Xo595SWQH/g0VdtAaFNq3jbUwrrhBcGJ6YuVBfSbLmN8KoWwJaS0kYZ7lpp119qc+0CLNjBdALS1voekHFO5IcEHpl7F9a0oN
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 12:39:18.1618
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: c07eda9f-338c-4f51-77f9-08df5395f1e4
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN3PEPF00022BDB.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4315
 
-Hi All,
-On 30-Nov-26 15:15, Hans de Goede wrote:
-> Hi,
-> 
-> On 17-Oct-26 15:29, Edvinas Šulcas wrote:
->> Hi,
->>
->> I can confirm this on a second CVS machine, and I think the data
->> supports what Jimmy wrote about CVS and Sakari's suggestion to deal
->> with it on the CVS side.
->>
->> Machine: Dell XPS 14 DA14260 (Panther Lake), OV08X40 (OVTI08F4) behind
->> the CVS chip (ACPI INTC10E1, USB 06cb:0701), 2 data lanes. Ubuntu
->> 7.0.0-38-generic with the in-tree intel_ipu7 and ov08x40 (the latter
->> built out of tree from v7.0 for the tests), intel_cvs from
->> intel/vision-drivers at 845d6f8.
->>
->> - 1928x1088 (2 lanes, 749 MHz link frequency): the kernel logs "error
->>   group 3 code 18 details [0 0]" about twice per frame, which is
->>   INSYS_MSG_ERR_CAPTURE_HW_ERR_BAD_FRAME_DIM as Pierre found. A raw
->>   dump with libcamera's raw stream (stride 3904 bytes) has data only in
->>   line 0 (samples 42-90); the other 1087 lines are entirely 0xffff.
->>   Pierre saw the first and the last line; my buffer has 1088 lines, so
->>   a 1089th line would not fit. In the 3856x2176 mode all 2176 lines
->>   carry data and there are no errors.
->>
->> - It does not depend on the extra registers of the binned list. That
->>   list writes about 110 registers the 3856x2176 list never touches
->>   (0x3a1a-0x3b06, 0x4911-0x497f, 0x49e0-0x49f1) and differs in 0x4501,
->>   0x4542, 0x3894 and 0x5000/0x5001. With a debug parameter that drops
->>   each group alone, all of them, and with 0x4501/0x4542 forced to the
->>   full-mode values, 20 captured frames at 1280x720 gave the same number
->>   of errors (43 or 44) in every case. That fits Jimmy's description
->>   that CVS only handles 1928x1088 as sHDR while the driver programs it
->>   as linear: changing details of the linear programming does not help.
->>
->> - It is not CPU frequency either (all CPUs at 4.3 GHz instead of
->>   400 MHz while capturing, the idea from libcamera issue #328): same
->>   errors.
->>
->> - Pierre's patches 1/2 and 2/2 applied to ov08x40.c from v7.0 (2/2 with
->>   fuzz 1) work here: 640x480, 1280x720, 1920x1080 and 3840x2160 all run
->>   at 28.6 fps with zero ISYS errors, and libcamera no longer complains
->>   about the missing crop rectangles. I have been using it in video
->>   calls. For patch 2/2 as posted:
->>
->>   Tested-by: Edvinas Šulcas <edvinas.sulcas@gmail.com>
->>
->> Oleg's report that the mode streams fine on a Yoga Slim 7x without a
->> vision chip in between points the same way: the mode itself works, it
->> is the combination with CVS that does not. Hiding it unconditionally
->> would take a working mode away from boards without CVS. So I think the
->> better place is on the CVS side, as Sakari suggested: either only make
->> the mode unavailable when the sensor is behind CVS (for example the
->> CVS driver restricting the sizes a sensor may use), or program the
->> sHDR variant of 1928x1088 for that case, which I cannot do without
->> documentation of the sensor's sHDR setup. Until one of these exists,
->> 2/2 is a fine workaround for the affected machines.
->>
->> I can test patches or run experiments on this machine, for example
->> logging the ISYS CSI-2 frame/line counts with dyndbg, or trying a
->> larger minimum size from the CVS driver. I can also send the lsusb
->> output if useful.
-> 
-> So it looks like this is not going anywhere (wrt finding a solution
-> for this) and in the mean time more and more x86 laptop users are
-> being bitten by this, see .e.g:
-> 
-> https://bugzilla.redhat.com/show_bug.cgi?id=2415297
-> 
-> At this point I think it would be best to disable the non max-resolution
-> modes but on x86_64 only.
-> 
-> So basically wrap the lower-res/binned modes in a:
-> 
-> #ifndef CONFIG_X86
-> #endif
-> 
-> pair with a short comment explaining te problem + a link to this kernel
-> thread.
-> 
-> This then would need to be done with both the hi556 and ov08x40 drivers,
-> since there are bug reports for both not working when a binned mode is
-> selected on some x86_64 devices.
-> 
-> Doing this might cause problems for the out of tree proprietary IPU6 psys
-> support, but with that being out of tree I consider that not a problem,
-> while the current status quo is hurting mainline kernel users.
-> 
-> Sakari would wrapping #ifndef CONFIG_X86 .. #endif around the trouble-
-> some modes be an acceptable solution to you ?
+From: Manish Honap <mhonap@nvidia.com>
 
-Sakari, it has now also been (re)confirmed that the binned modes on
-hi556 also are broken on some IPU6 laptops from HP, see:
+vfio-pci keeps the user away from one range of a BAR, the MSI-X table.
+vfio-cxl needs the same for the HDM decoder registers of a CXL device,
+and Piotr's xe RFC [1] for ranges of an xe BAR. Alex asked for one
+generic interface [2]. This series adds it, with the MSI-X table as its
+first user.
 
-https://github.com/intel/ipu6-drivers/issues/202#issuecomment-7440464235
+Patches 1 to 4 are fixes: two error paths that do not destroy the
+mutexes vfio_pci_core_init_dev() initialized, and the two bugs Sashiko
+found in v1.
 
-These are the same HP models which need the long handshake GPIO
-delays. I suspect these have an ivsc / cvs Intel chip with only
-the handshake GPIO connected (or at least only that GPIO described
-in ACPI). So that this is the same issue. But here a fix at the ivcs
-driver level cannot work since the ivcs is not described in the ACPI
-tables.
+Patches 5 to 7 turn the excluded window of vfio_pci_core_do_io_rw()
+into a sorted list of ranges, each excluded from read, write or both.
+No functional change.
 
-Which brings me back to my suggestion to just disable binned modes with
-#ifndef CONFIG_X86 ... #endif on some sensor drivers. For the HP case
-this is the only way how I see we can fix this.
+Patch 8 adds a list for each standard BAR, fixed while the device is
+registered, and puts the MSI-X table on it. The table location is read
+once, at init, instead of at each open.
 
-Regards,
+Patch 9 refuses ioeventfds over write-excluded ranges, in place of the
+MSI-X test.
 
-Hans
+The vfio-cxl series adds the HDM decoder registers, and the mmap and
+dma-buf exclusion with them.
+
+Changes since v1 [3]:
+- Patches 1-7 refactored and added Fixes tag as per review suggestions.
+- Patch 8 reads the MSI-X table location once, at init, and a config
+  read error fails the init with -EIO; patch 9 removes msix_offset and
+  msix_size. A range added after registration gets -EBUSY.
+
+Testing:
+- Series applies cleanly to linux-stable v7.4-rc4 (b6a9fa34ce41)
+- Tested with a passthrough ubuntu guest on VR-NVL72 system with
+  running CUDA/UVM workloads in guest.
+
+[1] https://lore.kernel.org/all/20261105153738.1938345-1-piotr.piorkowski@intel.com/
+[2] https://lore.kernel.org/all/20261105085032.679881ff@shazbot.org/
+[3] https://lore.kernel.org/all/20261202093250.1683744-1-mhonap@nvidia.com/
+
+Manish Honap (9):
+  vfio/virtio: Release vfio-pci-core state when legacy I/O setup fails
+  vfio/pci: Destroy the mutexes when vfio_pci_core_init_dev() fails
+  vfio/nvgrace-gpu: Return 0 for a successful resmem access
+  vfio/pci: Refuse ioeventfds at an unaligned BAR offset
+  vfio/pci: Pass the excluded range of vfio_pci_core_do_io_rw() as a
+    range
+  vfio/pci: Split the contiguous access out of vfio_pci_core_do_io_rw()
+  vfio/pci: Take a list of excluded ranges in vfio_pci_core_do_io_rw()
+  vfio/pci: Add per-BAR excluded ranges and put the MSI-X table on them
+  vfio/pci: Refuse ioeventfds over write-excluded ranges
+
+ drivers/vfio/pci/nvgrace-gpu/main.c |  22 ++--
+ drivers/vfio/pci/vfio_pci_core.c    | 141 +++++++++++++++++++++---
+ drivers/vfio/pci/vfio_pci_rdwr.c    | 165 +++++++++++++++++++---------
+ drivers/vfio/pci/virtio/main.c      |   5 +-
+ include/linux/vfio_pci_core.h       |  18 ++-
+ 5 files changed, 270 insertions(+), 81 deletions(-)
 
 
-
-> 
-> Regards,
-> 
-> Hans
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+-- 
+2.53.0
 
