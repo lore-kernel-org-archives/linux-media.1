@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796512665;
-	b=QjGwBSyYJCin3G1vxfo3auERTJEoQ0DYTCStQX3DJD4YEFF646tzDjaAzjn+m9v3DUBu
-	 vfUH+ZzbeooNxVb3G2HQXWCNX5RzVGJLq4dQFXzBUxZhgYtXe3EJseHuN5odMe1cgG/kJ
-	 P9htLpp9zVimdmDgkAZUR25Hd8iSmTcCKLDxFkWKCHidi1YvLWuqdVklZptIpd3DrWiZX
-	 v20M/KJlsLhqSKOyC3AjKPONEvhodOgnIrUWX1ZJ3gX6LIwdC7LbHQs0rxkAokSyvqrPS
-	 HEOIbOpvmDDiyw3nejbaBDjT6kmC0rqBMGfHq8yyp5dd+AmIOFVtW5K5yTd+WdkiI5A==
+	t=1796526986;
+	b=JVMG/b1l8SZp+/uyd30JeVGSWb7TUounbUxMNJzK1pXjSSjNZFps1RYUCJ2ZTJ8wIYEY
+	 Y0Xp8H/5UDTqy+iOGU1xltqf/aksYR/A7vYRuViHaLofeWvm7FjTmuFhSzKpN0PboHZy1
+	 webJ2NB4CU7TEKavfjj1o+28/ou7k2NnY188p3t/1T/FdmQRpymF4rVSTlk3SgKwCgVS9
+	 MVLdQyIUd2LrtNk6hnM71WNZZB3AlpLNI0Bk6cHrlZqSIkG17g3nwxBcWqolWqJMtK5cK
+	 NGbjRfMC2fCWARloFJO/ZEs4AGr5RlQdNGi42NGLR2ugnUTQSd4RkcfzH5pqEDp9RBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796512665;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=dDEZsFx4vnxYdceTvECh/BERA1VHNHNBlN1CiUOb+9Y=;
-	b=p/8ouB+wTLS8i5xLd4MhBmIZzSF1LRDUvMBOyCqD/HntCOCSZ/+mAi2uNxCfJg5+uwsA
-	 VOMvI/QiuSjLsKLFSpuOEglo27Hn3GBpaM3ceRjF0q98L7f0W2rGNuu2PcgO8XYWJ4dP9
-	 q0GzqFrFbg/PAe+SnRoqNeol8XiShoSha8GiwFMs1HGkUuhlzekFTZqvcfSW0IQEukb6u
-	 OMTagWowYzIYBF6DJDyCXXze4c1sOXxYy78SttOTPHGA9UxRP73aFPZfzAxEApKI4Z9OF
-	 LBzEY1pdhGmpDZqih1EqtjKnUooXl11IFg32xIOwOQiNjmCR0Shcyyfa7QD9FALuNUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796526986;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=/m40OnPdayPndpvQoJcLPjGcIfqc3d7MuKGowFt+iz0=;
+	b=cZJsBJwdnye+q2jVBvnrdpVPW0H0NfGk0Am9Ri+/gfGYDx2XTN8/eemfbp1SgnbCukZO
+	 O1zzFjg8uwbclL9Bpo585agzjAt1yYQSzNvf/JpDvvhOoqx/EBdYpv3mEgnrY+6Ud8UFW
+	 vcuk/WlIG6BYfFtFiRG6IdgjUk0KeuZmj+KlafhcwmUvjx8x12mWTf+39cF95rX/IfR2m
+	 uGFVMO9SZzB4JCGmrkvGLVgIyRy6+yrEJ9Azy4gusmou5BERvQcBrhVN3ymZ7llj+QBHR
+	 wsFJ7vhXJ3z7lct7hzFIzgpr460ZFb3oOnTAYSCbX9dxLIywD18oS1KHlLc9WPfz2FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.203
-Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=HIuQ9VPs;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEAA7606A31F
-	for <linux-media@vger.kernel.org>; Sat,  5 Dec 2026 23:17:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEAA7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-5725b4210ffso808323b6e.1
-        for <linux-media@vger.kernel.org>; Sat, 05 Dec 2026 15:17:44 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796512664; x=1797117464;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dDEZsFx4vnxYdceTvECh/BERA1VHNHNBlN1CiUOb+9Y=;
-        b=lJB8POndCCfXTILkUIIy168Baen4ZOUG5q98ysLN8j4ZRlCccuyuuvBdGVj2m7XTlo
-         VhIxtt9DEmxRDrPTJY0mtb2YPZT7MzD6CtL3Q62GDUSwaTipoh0J4dFPwDNacXPsZpxf
-         rH7gaqFQ5Pfyw0FD9ab7+L1/2PeeeJK6ZAwoPA5NliqTxqPth9O4vf61jV+/pSPzkFeb
-         voJvqT7i8yD3Qgaz09x/dtvbk3n9o39Xcud8TYHtqfbXE5FeuM2uupIxYz5UhyMtudzI
-         1wnnffw1RsHJ3Hilj9GZLN9dJdqFt3Ou8aj+XMgcPBUcKjM9N03q6PgksUxuzQ8AyM9l
-         fiWA==
-X-Forwarded-Encrypted: i=1; AL+hErFcDUpDzdAac0Zlt+Uaq3RcbP/dTJ6uI0qeR5m1LbyRX+8n1DlOxoaTQqenPBYQjgYHRjwNrx9Hqo+iwg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/p6LjLdyA33bppGEOlchgViGekcUqYYbKym2ABpQ+hvcBlgTed
-	5gKW3d+YeRMyO2F428/QF0akcNkL07QqVFU5kcR2QGkKFF/7NWb0VjnsQvP50zvaEp1lS0x1p+B
-	nqfEK94r+17vRoGSzguNt87gCjd4RX40DWv00GeCfSnmkYSWmakuJDjxfymU=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDDA7606A31F
+	for <linux-media@vger.kernel.org>; Sun,  6 Dec 2026 03:16:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDDA7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=HIuQ9VPs
+Received: from killaraus.ideasonboard.com (fp7965754b.ap.nuro.jp [121.101.117.75])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id E492AC43;
+	Sun,  6 Dec 2026 04:13:33 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796526814;
+	bh=GWQfUo+uo5tAmWKsH6t/Rqd9VEFB/Q0YK7bbyXth1uA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=HIuQ9VPsPTQoVcC4gtwtxAuwGk8fr3Zom8q5efLD+d/mlFVLmnoqk/S1CnH9rWUsl
+	 CIMMp1HGnl+qUzoeJh1wdjeHNkXQWjAan5NEt+AdraGU7Ub66Vf8+ZyC4DCn5OWP5H
+	 d28eVhMrYzeTf7xPTinQ3ldNiowNl1oTqeGPCuHo=
+Date: Sun, 6 Dec 2026 12:16:08 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Ihor Matushchak <ihor.matushchak@foobox.net>
+Cc: mchehab@kernel.org, linux-media@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, Frank.Li@nxp.com,
+	s.hauer@pengutronix.de, kernel@pengutronix.de, festevam@gmail.com
+Subject: Re: [PATCH] media: nxp: imx8-isi: avoid duplicate media device on
+ rebind
+Message-ID: <20261206031608.GA933703@killaraus.ideasonboard.com>
+References: <20261204224502.16170-1-ihor.matushchak@foobox.net>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,132 +62,42 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:178a:b0:4d6:92b3:5c8b with SMTP id
- 5614622812f47-57f20891014mr6197533b6e.65.1796512663975; Sat, 05 Dec 2026
- 15:17:43 -0800 (PST)
-Date: Sat, 05 Dec 2026 15:17:43 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b149b97.5bcce40b.3b9993.0089.GAE@google.com>
-Subject: [syzbot] [media?] INFO: trying to register non-static key in dvb_frontend_release
-From: syzbot <syzbot+4520e4f1dd0df92aeaa6@syzkaller.appspotmail.com>
-To: hverkuil+cisco@kernel.org, linux-kernel@vger.kernel.org, 
-	linux-media@vger.kernel.org, max@duempel.org, mchehab@kernel.org, 
-	mchehab@s-opensource.com, ribalda@chromium.org, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261204224502.16170-1-ihor.matushchak@foobox.net>
 
-Hello,
+On Fri, Dec 04, 2026 at 11:45:02PM +0100, Ihor Matushchak wrote:
+> The async notifier completes every time when a remote subdev is unbound and
+> bound back.
 
-syzbot found the following issue on:
+That's not something we support in the media subsystem at the moment.
+There are plenty of object lifetime management issues, workarounds in
+drivers is not the way to go.
 
-HEAD commit:    007722b8211f Merge tag 'net-7.4-rc6' of git://git.kernel.o..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-console output: https://syzkaller.appspot.com/x/log.txt?x=131bc553580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=fc1834b4a2e3ba54
-dashboard link: https://syzkaller.appspot.com/bug?extid=4520e4f1dd0df92aeaa6
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+> Skip media device registration if it's already registered to
+> avoid creating an additional /dev/media* node on each rebind.
+> 
+> Signed-off-by: Ihor Matushchak <ihor.matushchak@foobox.net>
+> ---
+>  drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c
+> index 2005584a1215..7c22413b1be7 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c
+> @@ -90,6 +90,9 @@ static int mxc_isi_async_notifier_complete(struct v4l2_async_notifier *notifier)
+>  		return ret;
+>  	}
+>  
+> +	if (media_devnode_is_registered(isi->media_dev.devnode))
+> +		return 0;
+> +
+>  	return media_device_register(&isi->media_dev);
+>  }
+>  
 
-Unfortunately, I don't have any reproducer for this issue yet.
+-- 
+Regards,
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/1672743bbf86/disk-007722b8.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/be06cebda124/vmlinux-007722b8.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/f36d4929339f/bzImage-007722b8.xz
-
-The issue was bisected by AI to:
-
-commit fe35637b0a9f8837a63ec4ffc52831de2af98fe4
-Author: Max Kellermann <max@duempel.org>
-Date:   Mon Jul 4 12:08:51 2016 +0000
-
-    [media] dvb_frontend: eliminate blocking wait in dvb_unregister_frontend()
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=7ef283f7-c074-4764-8734-d89eabe49d8b
-
-AI-generated root cause summary:
-A lifecycle mismatch in the DVB core causes a use-after-free of struct
-dvb_adapter (fe->dvb) in dvb_frontend_release(). When a DVB frontend device is
-opened, dvb_frontend_open() takes a reference on struct dvb_frontend
-(fe->refcount) and struct dvb_device, but struct dvb_adapter is not
-reference-counted, and dvb_unregister_frontend() and dvb_unregister_adapter()
-return immediately without waiting for open file descriptors to close. Upon
-device disconnect, the driver frees the device structure embedding struct
-dvb_adapter while userspace still holds the frontend fd open. When the fd is
-later closed in dvb_frontend_release(), accessing fe->dvb->mdev_lock hits the
-freed (and here reallocated/zeroed) adapter memory, causing KASAN to see live
-heap memory while lockdep detects an uninitialized non-static lock key.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=4520e4f1dd0df92aeaa6
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+4520e4f1dd0df92aeaa6@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: fe35637b0a9f ("[media] dvb_frontend: eliminate blocking wait in dvb_unregister_frontend()")
-
-INFO: trying to register non-static key.
-The code is fine but needs lockdep annotation, or maybe
-you didn't initialize this object before use?
-turning off the locking correctness validator.
-CPU: 0 UID: 0 PID: 11557 Comm: syz.4.1377 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- assign_lock_key+0x133/0x150 kernel/locking/lockdep.c:1028
- register_lock_class+0xcc/0x2e0 kernel/locking/lockdep.c:1343
- __lock_acquire+0x10c/0x2de0 kernel/locking/lockdep.c:5162
- lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
- __mutex_lock_common kernel/locking/rtmutex_api.c:561 [inline]
- mutex_lock_nested+0x55/0x1d0 kernel/locking/rtmutex_api.c:580
- dvb_frontend_release+0x1c2/0x4d0 drivers/media/dvb-core/dvb_frontend.c:2942
- __fput+0x41a/0xa70 fs/file_table.c:512
- fput_close_sync+0x11f/0x240 fs/file_table.c:618
- filp_close_sync+0x6e/0xa0 fs/open.c:1574
- close_files fs/file.c:572 [inline]
- put_files_struct+0x233/0x3c0 fs/file.c:584
- do_exit+0x6f0/0x2360 kernel/exit.c:977
- do_group_exit+0x22d/0x2f0 kernel/exit.c:1123
- get_signal+0x136a/0x1430 kernel/signal.c:3113
- arch_do_signal_or_restart+0xbb/0x860 arch/x86/kernel/signal.c:337
- __exit_to_user_mode_loop kernel/entry/common.c:66 [inline]
- exit_to_user_mode_loop+0x10e/0x770 kernel/entry/common.c:101
- __exit_to_user_mode_prepare include/linux/irq-entry-common.h:207 [inline]
- syscall_exit_to_user_mode_prepare include/linux/irq-entry-common.h:230 [inline]
- syscall_exit_to_user_mode include/linux/entry-common.h:343 [inline]
- do_syscall_64+0x336/0x540 arch/x86/entry/syscall_64.c:107
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f4b782fa4ce
-Code: Unable to access opcode bytes at 0x7f4b782fa4a4.
-RSP: 002b:00007fff7964d238 EFLAGS: 00000246 ORIG_RAX: 00000000000000e6
-RAX: fffffffffffffdfc RBX: 000055557d526500 RCX: 00007f4b782fa4ce
-RDX: 00007fff7964d290 RSI: 0000000000000000 RDI: 0000000000000000
-RBP: 00007f4b785c7ea0 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 00000000000b2905
-R13: 00007fff7964d3e0 R14: 00000000000b1d4c R15: 00007fff7964d3c0
- </TASK>
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+Laurent Pinchart
