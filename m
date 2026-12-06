@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796541434;
-	b=cpn6PG1eFMjW2o2hM3ZLDK/sIegGEvCkpfTYkaKswrsmkv4hKWZ4yGvuYCyc3dky7Mjb
-	 NsQjZg+N+NAib2XckYHnMpeqn8NiMLdN9al07J9uq6dZIXEWKhyFlhHdqUXQiI3jgi44M
-	 xp4KgUl3jcbWQFbOis6kHSR6fB1vbON4MxxZa8o7sNcxV0tcH353wE7wze9HJXa0xzzK8
-	 P2XTp0Qp7MfvdLqjrjbk8oqsos9cPhLXfzcU9qJU1EST8T1Da5RT0c7EQmOXrduVrxdTr
-	 rqgvmrpCkzQRPAYYbJcdICQDDOpMkvBU5+iZnJUBchHocNLD2R1q3QKk/T4b9/gYDiQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796541434;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=F5SSjqWnQGy0KCvBo8BUd874WB+VhME4w6HyWCsycyg=;
-	b=0voJmwsWLOsglf9vnESmbcyqI/LkqY4nDVpcwkXeYLb+XMf6MBNVt0x1R9OavF7aHG6w
-	 DwwotmRV83w+wNd4svedi4Dw7inplAdo26N+sL/ygju8bx0S4iFgSJjD1767WoDznQb1k
-	 YEnT7ijsGlj4QjF+75wUiuYAQYq+iikpIwiCKQGNCCPBq12Fip0aT8suI2atISlpEdrLw
-	 r6Y6upcM4kc9ygNjcBP7xEYA+FRA61a/uskv9jv4lswlokQnEdJaZVcXFSiLYMBeCip3E
-	 ly6CihYxy/g4CmZ4C8b6Bxj/PvT+TqhAmO92/xKLxsgwo6tuBSEgcQAeXtCOY8JMNvw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IvTxFYsA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B66D606A334;
-	Sun,  6 Dec 2026 07:17:14 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IvTxFYsA
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796541434;
-	b=jezTayEU5rwsYhB0J6NXJZu5o77Jmvw+XOOvrACeQZU1Uqk0QJxB6vj9Umi+6/FEITtk
-	 Xsy1uH55itgqwM+Kqpd5JVn2EYKixlt8r3SVaADPoqSUpZfZumgK2nXn81tgQL7uoniHd
-	 41pp7c5bVvYN00Ol3L209ctfCviYq1tGPMn7R50U7Hibl4gJ3pfYRlRq9U57ZbqFD24H8
-	 yZYFm7Bp31afnn5Pbap4iL83vCZHHRnxtenu1QbY01CxRnUjGhWqON1ZOr6JJ28OHcQmW
-	 o2EiIq6+y9lBFvuD9kbWjuw1iuqixymeX4VArUJWhhbgExyBplVJnqnhCYHApgs90GQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796541434;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=F5SSjqWnQGy0KCvBo8BUd874WB+VhME4w6HyWCsycyg=;
-	b=HDBpbBo+jfrIdL+N4IkEH0BGQZGlJRdGpagYQ7CuanL8mt/FGRvMlP9c7rQ56YzeM2wQ
-	 m3awEnKN3hmbIQpomBnlLDOHH/r6vPFBOSAhHNMjfBJuSppwQ9Jiyu1zmzyTi6/nwBzkT
-	 4HTah+1vvm6cMWWGla7MeRhkZplMcBk+gfOC820W5sreROFc+hbXfiDukO2jN99y0uPZn
-	 A/PVKKMhKenk0K8KJIaOIiXLyDoFjdzTmgJgEygZelSZ/FreHs+rKWbJL/fBT1F9iUlg5
-	 oWEzWEj8ABHiBMAvqgo/1xcxyR3+wCEQxilsPt368kEgKEALGTrF5lx1jzZhtm6D3yg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796541534;
+	b=rgkRriHq0/84RlJOYxIDwf6oEMfS/uHZoCylvaSfmiFw8kslafCbO7jo239W8Vr+loU+
+	 XrgJdbZ+W3rrEi8dpvrlNsAyxjttfXN5Ypo2ZBulItQ4qXQrgmq0mJpzInc1iBxHZgGGK
+	 uR6Hh+mvULj71GSUHHBadvLVMrIwgTlgqMBpgYOaFfo7OaekjPtVe/pAh4vyDA+T8LeHF
+	 NfhdeWIrWZfabNCNcO/Pll/z/f8u7UN6kopxacr8IxlNLkz9lJILYp4ooU+QOj6w3LXhL
+	 FeuKa7iP6/pzYuzaOIj20oFgqo0r9n6bUz2KKPKIgJeiTowTZLE9UTw9WfMYt7l08LQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796541534;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=cz64MCEy6EW3Ae3GtbUJF87pHvVf/uuRZkYwWe/eLB0=;
+	b=e1utpqZZg/ZW65xpMrxYDC1jYqATlXsLwCEGYBd5Oqh9OutpalXwGK1vWq7oBtVq6FRg
+	 Hyqb6juztHW5TgdX2dQj3sSdzeCia8/sPZolz6BxTFY6Wsd4qVLb1vnFz6IUfPC3OZbT2
+	 TNfbPNLx2rWvGwZCKie9G1YCGsBuEUgsc7lS9gbPATV8ShAnCY6V6Mr6+XROkwFjrk/1O
+	 ctUuGxVSUoSJUlWYVUd6B2x+9MtT+flEFcgt2gYtSq1OmGbDc72Cv9r/k3VfSjlxK+MFO
+	 vRjatNBJuFrmmjMJ2NUOvDCisYzDEjDQu9H9bxzQ0yHPwsbs3JTrKMH9LQSEKy8j76Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pfzL412v;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5ACFF1F00A07;
-	Sun,  6 Dec 2026 07:17:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796541434;
-	bh=F5SSjqWnQGy0KCvBo8BUd874WB+VhME4w6HyWCsycyg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=IvTxFYsAhymSv5bK4Sy8PTOFGpp2L2EKiaMSpI5jgVcRYFdiAfUdn+5kzO6vGYcbR
-	 yHvdP2nNixpgAjbgumhOpoNdVXDw1rQTIs3DLDExiVQ3MWuHApuF4YMonQixdu5NKV
-	 c0NlvJj/NzyIPLGCcIG7WWg8ev4GP5kcCCX4BpO1BXOKMrEytbR5+F7lGbVJS0Z0RD
-	 6hOYLoGuzfcJf4QTV8L4Eop3t7BVVJs9wvprQwMulU56EXCgq8o6ng9bJvJ8oJLNzM
-	 TEyH7NSfYy0qABXtbEmzOeh9fGSw1vfrKOYQX9Lp9pDHp1k2+xwWY1c4ftEnBloVdS
-	 pp2fL9CeXmozw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D6FA850679;
-	Sun,  6 Dec 2026 07:17:12 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 07:17:13 +0000
-Subject: [PATCH v4 2/7] accel/rocket: Reset the core before detaching its
- IOMMU
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09D4D606A322;
+	Sun,  6 Dec 2026 07:18:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09D4D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pfzL412v
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=cz
+	64MCEy6EW3Ae3GtbUJF87pHvVf/uuRZkYwWe/eLB0=; b=pfzL412v3/Kx5KaH2m
+	gNuTHM3IIEDHZbWM2jzhOIhE8O1bumdnQ+3qGaRVsrhP3pLeKAzbPA8o/n88Di7R
+	UOFhYBLa3Vcu/kfPxKiCMZxrwzjF/UTHb9e1UDB/ZV9j3BMe0gH3tvDzSu5hYWlk
+	UPWokBfp3zfH3sjpKbQYa/z/A=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wDXnMxHDBVrCL7iMQ--.4993S2;
+	Sun, 06 Dec 2026 15:18:32 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Andy Walls <awalls@md.metrocast.net>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] media: ivtvfb: fix integer overflow and access_ok() check in ivtvfb_prep_frame()
+Date: Sun,  6 Dec 2026 15:18:30 +0800
+Message-ID: <20261206071830.83639-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,85 +61,78 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-rocket-fixes-v4-2-75a6279bce98@gmail.com>
-References: <20261206-rocket-fixes-v4-0-75a6279bce98@gmail.com>
-In-Reply-To: <20261206-rocket-fixes-v4-0-75a6279bce98@gmail.com>
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>, 
- Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
- Matthew Brost <matthew.brost@intel.com>, 
- Igor Paunovic <royalnet026@gmail.com>, Midgy BALON <midgy971@gmail.com>, 
- Jiaxing Hu <gahing@gahingwoo.com>, dri-devel@lists.freedesktop.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796541431; l=1605;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=o3HTGyaEwTrP2ELDNc1jaJZsu/HxreWyt+lII0Ia8vw=;
- b=+BASINF5rUAnei2A9xiLcKMqiDRRdG3n4bKKhcHixrprlLlXdjAv9ketunQPVILMU5SMtAsJx
- pHKPG9D304NB4ze6SirIiZTS62x34I6+m26nMgkeFxTMehn9Irf7hZ6
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDXnMxHDBVrCL7iMQ--.4993S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxur4rCrW3uFW7Gw17GF4rZrb_yoW5WrWUpa
+	95KrZ0yr18Xry2qw4qkws5GFyFvan5J3y5Kr17Jw13ZFWaqr1Yqay8C34Ygr47Gr92vr1I
+	gFn8WryxZF4kWa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07juFALUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Qg1hWsVDEiJMQAA3X
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+In ivtvfb_prep_frame(), called from the IVTVFB_IOC_DMA_FRAME ioctl with
+user-controlled source, dest_offset, and signed int count:
 
-Midgy Balon posted the same change in an RK3568 RFC series [1].
+1. Only count == 0 is rejected, allowing negative count values to pass.
+2. (dest_offset + count) > oi->video_buffer_size can overflow unsigned
+   long when dest_offset is large (or count is negative and sign-extended),
+   bypassing the framebuffer size limit and passing an unbounded count to
+   ivtv_udma_setup() -> pin_user_pages_unlocked(), which overflows the
+   fixed-size dma->map[IVTV_DMA_SG_OSD_ENT] array.
+3. access_ok(source + dest_offset, count) validates the wrong user address
+   (source + dest_offset instead of source, which is what
+   ivtvfb_prep_dec_dma_to_device() actually pins).
 
-A timed-out job leaves the NPU master hung on the bus. The IOMMU then
-cannot enter stall mode, the detach fails and the IOMMU core warns:
+Reject count <= 0, perform an overflow-safe bounds check against
+oi->video_buffer_size, and validate access_ok(source, count).
 
-  rk_iommu fdab9000.iommu: Enable stall request timed out, status: 0x0001cb
-  WARNING: drivers/iommu/iommu.c:157 at __iommu_group_set_core_domain+0x5c/0x98
+Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-Reset the core first, as the vendor driver does.
-
-Link: https://lore.kernel.org/r/20260613070116.438906-5-midgy971@gmail.com [1]
-Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
+Fixes: 32db77545281 ("V4L/DVB (5902): Add ivtv-fb framebuffer driver.")
 Cc: stable@vger.kernel.org
-Cc: Midgy BALON <midgy971@gmail.com>
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/accel/rocket/rocket_job.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ drivers/media/pci/ivtv/ivtvfb.c | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
-index 3fcf1d4ee85f..d83306eaeb86 100644
---- a/drivers/accel/rocket/rocket_job.c
-+++ b/drivers/accel/rocket/rocket_job.c
-@@ -426,15 +426,17 @@ rocket_reset(struct rocket_core *core, struct drm_sched_job *bad)
- 	 */
- 	scoped_guard(mutex, &core->job_lock) {
- 		put_job_ref = core->in_flight_job;
--
--		iommu_detach_group(NULL, core->iommu_group);
--
- 		core->in_flight_job = NULL;
+diff --git a/drivers/media/pci/ivtv/ivtvfb.c b/drivers/media/pci/ivtv/ivtvfb.c
+index 4f55b4473..a5d7d538b 100644
+--- a/drivers/media/pci/ivtv/ivtvfb.c
++++ b/drivers/media/pci/ivtv/ivtvfb.c
+@@ -326,15 +326,18 @@ static int ivtvfb_prep_frame(struct ivtv *itv, int cmd, void __user *source,
+ 	struct osd_info *oi = itv->osd_info;
+ 
+ 	/* Nothing to do */
+-	if (count == 0) {
+-		IVTVFB_DEBUG_WARN("ivtvfb_prep_frame: Nothing to do. count = 0\n");
++	if (count <= 0) {
++		IVTVFB_DEBUG_WARN("%s: Nothing to do. count = %d\n",
++				  __func__, count);
+ 		return -EINVAL;
  	}
  
--	/* Proceed with reset now. */
-+	/*
-+	 * Reset before detaching: the IOMMU cannot stall while a hung job
-+	 * keeps the bus busy, and then the detach fails.
-+	 */
- 	rocket_core_reset(core);
+ 	/* Check Total FB Size */
+-	if ((dest_offset + count) > oi->video_buffer_size) {
+-		IVTVFB_WARN("ivtvfb_prep_frame: Overflowing the framebuffer %ld, only %d available\n",
+-			dest_offset + count, oi->video_buffer_size);
++	if (dest_offset > oi->video_buffer_size ||
++	    (unsigned long)count > oi->video_buffer_size - dest_offset) {
++		IVTVFB_WARN("%s: Overflowing framebuffer (offset %lu, count %d, size %u)\n",
++			    __func__, dest_offset, count,
++			    oi->video_buffer_size);
+ 		return -E2BIG;
+ 	}
  
-+	iommu_detach_group(NULL, core->iommu_group);
-+
- 	if (put_job_ref)
- 		pm_runtime_put_autosuspend(core->dev);
+@@ -350,7 +353,7 @@ static int ivtvfb_prep_frame(struct ivtv *itv, int cmd, void __user *source,
+ 		IVTVFB_WARN("ivtvfb_prep_frame: Count not a multiple of 4 (%d)\n", count);
  
+ 	/* Check Source */
+-	if (!access_ok(source + dest_offset, count)) {
++	if (!access_ok(source, count)) {
+ 		IVTVFB_WARN("Invalid userspace pointer %p\n", source);
+ 
+ 		IVTVFB_DEBUG_WARN("access_ok() failed for offset 0x%08lx source %p count %d\n",
 
+base-commit: 37760be5a04b538bbd25099000e37d3208c27efe
 -- 
-2.55.0
-
+2.43.0
 
