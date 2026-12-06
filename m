@@ -1,58 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796561393;
-	b=4YLWyU2JIMCFbNwh/MjNvs25ymvmyZ900iICwVGL6s3WU4Szq6efavu2AW8QLU+VC76F
-	 zey2k29LjOYpzNJD70LuJ1eT92vteBJ0PJhd86sd7/IleLoXa8o6LqX+EDlNwrkFuopdn
-	 lplo28kIRqwaO62qbjl4WnjUSQc+he/TdrOl/w2CLJf0irK3QC5oE2MLZ70rlWXHci7br
-	 Vi7rfcN6Xa7FAgbkTPo86mdiSOjFvVo9wmhXH64mVQv4HlhkIUL26pKSBwI+E2kgqF8/q
-	 1dSUNl+sKEtmTXXMdPyhONAdR+RmRStP9glP1Q/AeqoCa/YcVmzCfJzE6prF7ZnQ5Sw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796561393;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=YNtgfeRNFEFz0Xq2b4qfe4WPWNpQm18zHpeiVBiwKP4=;
-	b=KWK6TecnRs8lUiDIAY6oMfpPBv4tVT+0AFpb9fmzbb0Dv+WR4kcPTvqgVsQI49w6ZlmS
-	 +cIPl8K885hVLC+6H4BnmAEXrl0IzcenMZ1ZD94jpiiwQ81FqwUBZ51RLtvg/seKaPNPx
-	 mqd20Z6auLmKDnfpXT5wIYfDrM5F3h+68Mvt4/40T+DbSLejxONAnpGAv7kV9I0n7AK6Q
-	 i0GnLQtxpRE2XH8QVicZhmhuP0Ilo0ZVXQECkY0yju634pXZICj9rWYzr775J85p5UCec
-	 CXLrZVJ7qJc1XOH50Zoo3DWXFj1HdQvyjYEVRpTgO/kgV9AjZ4YegVp6WQU5vWmzRzA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ee9Ezn1M;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796568194;
+	b=S/z7mJuyzUMTHzTFeCuLemJ0mNWEK3VUiJWKyQ1A38FoGVaAvtQz1H7qBrqyvZgdaCLR
+	 mT5tr5bGnvdz/VlBC7AgZd8DEe5W8Rc36TV3C0Aq3eVju0ZFd4bNHNokInM9Sl2mEup0d
+	 g9dj88g/o4xbzdtuP8ywbbVHy9uuRCsTASM8W4e81YnXuOtKuM+NzDjujLFivwfrEXpAM
+	 Qoiu7Bfz+Im+NZbVxb/C0BnoooGbtOAj9uH/HblS/WqikPPSe4ytN+7B60rRiTZQE1vtJ
+	 bR3YZsAYtbFJUDsNEodFSZj24+WI07HoC68HZwEHUgEaUPXLpIAASCZ4eCVvtZ0Xccg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796568194;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=2UcjLzZydRnGt3vEc/o+esIn0CM/yNJv/kpdqU37miQ=;
+	b=VAMNKuxUvpHtBvng/9OmQaxfygHumT+fI4s7Wk7MDEp0U7H1BTFxK1tFOhMZJ+JHKKoJ
+	 hVqcOVGvaCBvFRNFW5k2eYNe/x9nrzUu+CEIbofPZlEu3EF+abKcIUFyTGPbux7NiptBy
+	 JfQUUDL+/6BZ1aUGc2CwgN0WDF/Rcw85mjdfHVa5slDxm8SWqex94WLbWcDu8XmNR1Y4/
+	 V3TiFTqvkgEDKXwW7T7KUCVwzJ2oNgeb0nuGC9NTQBSA0NLqM31Il6ubHO7lNBTPdk5JW
+	 dBhOnXkj/NqOytsLNRJ7/0inP+fEOCVGXTKPhcJEQOa2IK90eiG6gmC+BShhiwrJDcQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=k8tURcH3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF934606A321
-	for <linux-media@vger.kernel.org>; Sun,  6 Dec 2026 12:49:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DAFD606A321;
+	Sun,  6 Dec 2026 14:43:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DAFD606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ee9Ezn1M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 452281F0092B;
-	Sun,  6 Dec 2026 12:49:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796561393;
-	bh=YNtgfeRNFEFz0Xq2b4qfe4WPWNpQm18zHpeiVBiwKP4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ee9Ezn1Mw0VQiziXz4yGfpvrE1M98O1m4MaaS9KxsX57iX347KemqENeMkg0hmvBo
-	 I+Dr+1NKWwcSDd7U526NJWNE3/WQJ/mNsxgsLo4+xqBlrdeBvj+Lxp8wm3FHcb+CzU
-	 1ALPTGD0ga42utYM85VfLIUUOvMW6S0biuFjMmF7yjdo4GL47To+cfs3rBqDC6H12/
-	 sD3aVYvTjSc23MM1rCFpBpkgemCUhlpgbOsraNsVq7ltLMPQbm13jVK5YlC3+XA2PW
-	 Gz6xyTuC+glZ+77uZu4Rp5bG+tVN3Ts5VB4JCD8knqEqqRTzLFZNZT07K72dUG4mT+
-	 VsWsC7Ka3Qysg==
-Date: Sun, 6 Dec 2026 13:49:49 +0100
-From: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
-To: Ryuki Maruyama <info@doany.io>
-Cc: "linux-media@vger.kernel.org" <linux-media@vger.kernel.org>, Mauro
- Carvalho Chehab <mchehab@kernel.org>, "tskd08@gmail.com"
- <tskd08@gmail.com>, Hans Verkuil <hverkuil@kernel.org>
-Subject: Re: [RFC] media: dvb: add SYS_ISDBS3 delivery system
-Message-ID: <20261206134949.1f8a6d49@foz.lan>
-In-Reply-To: <20261206-isdbs3-rfc-reply1-8d41b7c2e9f3@doany.io>
-References: <TYCPR01MB88506BC7FF73705F292AAE80A1712@TYCPR01MB8850.jpnprd01.prod.outlook.com>
-	<20261206105104.58f73ce5@foz.lan>
-	<20261206-isdbs3-rfc-reply1-8d41b7c2e9f3@doany.io>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=k8tURcH3
+ARC-Seal: i=1; a=rsa-sha256; t=1796568176; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=hDtBhk/Q8Zg+aAVSYJR0fCmEWiYeHl+eACrfPdtyl8Oythi3dL7ha2AIyXi2ipIGCUTkiEzDlfv4lhs1Pouq4nAXVQTcCAwpO6LYzz7LRlUZYlF4AEMBs3SL1oIl9jgG6ylo2mrjdwFoF9kLaRYWao1ZiC5sT1D2eGO/bshaTKs=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796568176; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=2UcjLzZydRnGt3vEc/o+esIn0CM/yNJv/kpdqU37miQ=; 
+	b=FQMoxinmtHk15+YLRQOXUBG7wq2jp8zhuG7ifKOBsYw3yRc0BAuGWLgjoyto0Hryg6gk6KfSDTqcLRRwWmFZjOlSCYKn+C1fiIcVlFy/3K/L0TqpWkZvOJQOYvkmJIJBFbtnphdIhBsxWlw1ejWZFbKTA3ds/CP7dNKGDCoNvWU=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=benjamin.gaignard@collabora.com;
+	dmarc=pass header.from=<benjamin.gaignard@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=k8tURcH3e3ijqzzKGrLfaFM1gQoMQosJ34fYJfR5JR7E8PnQB48zxqHUir1qVODyjTFRG/ygR3Ka7VmOfzHilt1p1uTiJS2G1EFG3ESCIp5g1+D3VoJBsa0N1a6jGhMwzSc7WL68lY5jvgA+W1tIEpNTttyo4u/StwBW3bGz4KA=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=2UcjLzZydRnGt3vEc/o+esIn0CM/yNJv/kpdqU37miQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796568173655195.08523261636594;
+	Sun, 6 Dec 2026 06:42:53 -0800 (PST)
+Message-ID: <aa19d9be-5490-46df-89a6-b203fc38eb6a@collabora.com>
+Date: Sun, 6 Dec 2026 15:42:50 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -62,141 +58,71 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] media: verisilicon: av1: Set the monochrome flag
+To: aiyengar1990@gmail.com, Nicolas Dufresne
+ <nicolas.dufresne@collabora.com>, Philipp Zabel <p.zabel@pengutronix.de>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Heiko Stuebner
+ <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261205-av1-mono-flag-v1-1-ed0773444996@gmail.com>
+Content-Language: en-US
+From: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+In-Reply-To: <20261205-av1-mono-flag-v1-1-ed0773444996@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Sun, 6 Dec 2026 10:03:53 +0000
-Ryuki Maruyama <info@doany.io> wrote:
 
-> Hi Mauro,
-> 
-> Thanks for the review. Answers inline; I trimmed the parts without
-> questions.
-> 
-> On Sun, 6 Dec 2026 10:51:04 +0100
-> Mauro Carvalho Chehab <mchehab+huawei@kernel.org> wrote:
-> > Makes sense, but v4l-utils (libdvbv5) also need updates.  
-> 
-> Yes, the RFC series would include the libdvbv5 changes.
-> 
-> >> - DTV_SYMBOL_RATE: ISDB-S3 does not fix the symbol rate; the cache
-> >>   default would be the example rate of ARIB STD-B44 (33756100),
-> >>   just as SYS_ISDBS defaults to 28860000  
-> >
-> > How is it controlled? via bandwidth?  
-> 
-> The application sets DTV_SYMBOL_RATE, as for DVB-S2. The bandwidth
-> is derived from it. The carriers in Japan use the example rate, which
-> is why I proposed it as the default.
+Le 05/12/2026 à 13:18, Arun Iyengar via B4 Relay a écrit :
+> From: Arun Iyengar <aiyengar1990@gmail.com>
+>
+> The decoder's monochrome flag is always cleared, so a 4:0:0 stream is
+> parsed as 4:2:0 and decodes to garbage. Set it from the sequence header.
+>
+> Fixes: 727a400686a2 ("media: verisilicon: Add Rockchip AV1 decoder")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 
-Ok, makes sense, if DTV_SYMBOL_RATE is zero, to use default, although
-the best would be for programs (and libdvbv5) to always set it, as
-this is something that can be changed anytime by the carrier.
+Nack.
+If you want to improve monochromatic support you should add a grey pixel format
+before and make sure the driver only enumerate it when V4L2_AV1_SEQUENCE_FLAG_MONO_CHROME
+is set.
 
-> 
-> > We likely need DTV_ROLLOFF to associate bandwidth and symbol rate.  
-> 
-> Agreed. ISDB-S3 always uses a roll-off of 0.03, and there is no
-> ROLLOFF_* value for it. I would add ROLLOFF_3, use it in the
-> bandwidth calculation and report it through DTV_ROLLOFF.
+Regards,
+Benjamin
 
-Ok.
-
-> 
-> > Hmm... we need to double-check how expanding layer[] can be done
-> > without breaking backward-compatibility.  
-> 
-> The proposal does not expand layer[]. DTV_MODULATION and
-> DTV_INNER_FEC would report only the mode that carries most of the
-> selected stream, and layer[] would not be used for SYS_ISDBS3.
-
-In principle, sounds ok, but only if all hardware can autodetect
-and autodetect is mandatory at ARIB docs.
-
-> > We need a DTV property for stream type (MPEG-TS, TLV or ALP - when
-> > we add ATSC/3 support).  
-> 
-> Agreed. A read-only property, set by the driver once it is locked,
-> with values for MPEG-TS and TLV, and later ALP.
-> 
-> > I prefer to keep the dvb stream filtering in kernel, as it reduces the
-> > amount of data copied to userspace.  
-> 
-> Some background on TLV for this. The demodulator selects one stream
-> of the carrier by DTV_STREAM_ID, so only one TS or TLV stream
-> reaches the host. A TLV stream (ITU-R BT.1869) is a sequence of
-> variable-length packets. Each packet starts with the sync byte 0x7F,
-> a packet type (IPv4, IPv6, header-compressed IP, transmission control
-> signal or null) and a 16-bit length. The services in it are IP flows
-> (MMT over UDP). A filter inside the stream would select packets by
-> packet type, and then by the context ID for header-compressed IP or
-> by the IP and UDP fields for plain IPv4 and IPv6 packets, not by
-> PID.
-> 
-> So, to keep filtering in the kernel, would a new demux filter type
-> that splits the stream into TLV packets and selects them by packet
-> type, and then by context ID or IP/UDP fields, be the direction you
-> have in mind?
-
-Yes, something like that. The DVB subsystem has already support for
-a network adapter. It could make sense to have the stream arriving 
-via such adapter.
-
-> > Can you ask its authors to extend its license to GPL-2.0?
-> >
-> > On a quick search, it sounds that there is a driver for such hardware
-> > under GPLv2:
-> > 	https://github.com/otya128/tbs6812_drv/blob/master/LICENSE  
-> 
-> The LICENSE file there is GPL-2.0, but the per-file notices differ:
-> 
-> - the tbsecp3 bridge files say "version 3 of the License, or (at
->   your option) any later version", except tbsecp3-asi.c, which has
->   no notice
-
-Ok. If the author of the bridge acks and the major contributors, this
-can be changed.
-
-> - cxd2857er.c is GPL-2.0-or-later (its SPDX line is misspelled as
->   "SPX-License-Identifier" and would need fixing)
-
-OK.
-
-> - cxd2857.h and cxd2857_priv.h have no notice
-
-Without an specific license, IMHO the project license applies. Also,
-as cxd2857er.c is GPL-2.0 compatible, the original intent were
-probably to release it at the same license.
-
-> The bridge code comes from TBS's own out-of-tree tbsecp3 driver,
-> which has the same GPLv3 notices. Its MODULE_AUTHOR is Luis Alves,
-> so a relicense would need the repository author, Luis Alves and
-> TBS, after checking who else holds copyright. I will ask them and
-> report back.
-
-That sounds the right way to do.
-
-Funny enough, https://github.com/otya128/tbs6812_drv/blob/master/tbsecp3-core.c
-shows:
-
-	MODULE_LICENSE("GPL");
-
-Which is GPLv2:
-	https://docs.kernel.org/process/license-rules.html#id1
-
-At minimum, there is a licensing issue there, as there is a
-conflict between the license header and MODULE_LICENSE().
-
-GPLv3 would require "Proprietary", as license is not compatible with
-GPLv2.
-
-> > We can discuss using a RFC patch series for the API, but merging
-> > without a driver doesn't sound a good idea.  
-> 
-> Understood. I will hold the uAPI until there is a driver to go with
-> it, and send the RFC series once the license question is settled.
-
-Ok, thanks!
-
-Thanks,
-Mauro
+> ---
+> Tested on an Orange Pi 5 (RK3588S) with fluster av1-1-b8-24-monochrome
+> and av1-1-b10-24-monochrome: luma is bit-exact (was wrong). The chroma
+> planes of NV12/P010 are not written; a GREY format follows separately.
+>
+> Developed with Claude (Anthropic), which wrote the code and the commit
+> messages. I reviewed every change.
+> ---
+>   drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c | 3 ++-
+>   1 file changed, 2 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+> index f143df99cdb5..6c8c3f7de2dc 100644
+> --- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+> +++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+> @@ -1259,7 +1259,8 @@ static void rockchip_vpu981_av1_dec_set_parameters(struct hantro_ctx *ctx)
+>   		hantro_reg_write(vpu, &av1_force_interger_mv,
+>   				 !!(ctrls->frame->flags & V4L2_AV1_FRAME_FLAG_FORCE_INTEGER_MV));
+>   
+> -	hantro_reg_write(vpu, &av1_blackwhite_e, 0);
+> +	hantro_reg_write(vpu, &av1_blackwhite_e,
+> +			 !!(ctrls->sequence->flags & V4L2_AV1_SEQUENCE_FLAG_MONO_CHROME));
+>   	hantro_reg_write(vpu, &av1_delta_q_res_log, ctrls->frame->quantization.delta_q_res);
+>   	hantro_reg_write(vpu, &av1_delta_q_present,
+>   			 !!(ctrls->frame->quantization.flags
+>
+> ---
+> base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
+> change-id: 20261130-av1-mono-flag-d6f4a2a921be
+>
+> Best regards,
+> --
+> Arun Iyengar <aiyengar1990@gmail.com>
