@@ -1,54 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796568194;
-	b=S/z7mJuyzUMTHzTFeCuLemJ0mNWEK3VUiJWKyQ1A38FoGVaAvtQz1H7qBrqyvZgdaCLR
-	 mT5tr5bGnvdz/VlBC7AgZd8DEe5W8Rc36TV3C0Aq3eVju0ZFd4bNHNokInM9Sl2mEup0d
-	 g9dj88g/o4xbzdtuP8ywbbVHy9uuRCsTASM8W4e81YnXuOtKuM+NzDjujLFivwfrEXpAM
-	 Qoiu7Bfz+Im+NZbVxb/C0BnoooGbtOAj9uH/HblS/WqikPPSe4ytN+7B60rRiTZQE1vtJ
-	 bR3YZsAYtbFJUDsNEodFSZj24+WI07HoC68HZwEHUgEaUPXLpIAASCZ4eCVvtZ0Xccg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796568194;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=2UcjLzZydRnGt3vEc/o+esIn0CM/yNJv/kpdqU37miQ=;
-	b=VAMNKuxUvpHtBvng/9OmQaxfygHumT+fI4s7Wk7MDEp0U7H1BTFxK1tFOhMZJ+JHKKoJ
-	 hVqcOVGvaCBvFRNFW5k2eYNe/x9nrzUu+CEIbofPZlEu3EF+abKcIUFyTGPbux7NiptBy
-	 JfQUUDL+/6BZ1aUGc2CwgN0WDF/Rcw85mjdfHVa5slDxm8SWqex94WLbWcDu8XmNR1Y4/
-	 V3TiFTqvkgEDKXwW7T7KUCVwzJ2oNgeb0nuGC9NTQBSA0NLqM31Il6ubHO7lNBTPdk5JW
-	 dBhOnXkj/NqOytsLNRJ7/0inP+fEOCVGXTKPhcJEQOa2IK90eiG6gmC+BShhiwrJDcQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=k8tURcH3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796569941;
+	b=b3bBeNnql996INu0aEoXZjiSGV1CA9UEFLcHW5z5M+Aag87sXVTRS4y+xeQVzHpC+eMr
+	 n7Hv6s/77eamB7nIdEoi0qFucCI3igcGplnOdIz7aLHcJFblTskXeTt30KGEPHwOuj4eO
+	 vIgn6qT/NM0ofuV5cmUzRtE00DBmWBNTuBtlz6perIoi4ho3e74zdSdjmJoZJv2jAipVF
+	 UIgoMZlvRBu7dbjMIQmOcukN+10ZovsG3hRiijSHIee4SXO2XMZTjlg4yQNmJCsTK42re
+	 WCDk/GUpAduCnZD+3UMOFKbW7nXD3WUy/ZY0Uilc+NFu1FOU6zr+459fRRC7Khho5Ow==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796569941;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=T3SSXgRN4V3IkIBMS/daG86ilP14YfePVngH8jOYBUg=;
+	b=Pt8/5RuBTtkKZ/z5M4q+A8SOV8nSZTJgBHp5L8EuTnjp0AtFKt+GUIprqI7gfLzXnd2k
+	 tvdSpwYdfTOghoTkemjC9nIlCOMAPT8hYkOlgTfpE7FRbzxBHjhz1dIyFnuPzsi76+RcU
+	 O26gz0NJZQM+s335GZPHuAEySteUFzuOrN6yoTp8BtusKxpSm7T5aqg1oCKFLRriRM4Ts
+	 +PTinXofcLTU5uhAaUpEipJCMAPqijKZ0vp7v12QPknPwOpON5gqhUiU1v1GI3sBAzrXc
+	 TaeQV4PpgXOG7g86OnBZV0NQcb7hBBSpQoT8gbBEMy2NxTl4vrNwlxzul9WncL/ONUw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bKBqOO37;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DAFD606A321;
-	Sun,  6 Dec 2026 14:43:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DAFD606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CBEE606A321
+	for <linux-media@vger.kernel.org>; Sun,  6 Dec 2026 15:12:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CBEE606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=k8tURcH3
-ARC-Seal: i=1; a=rsa-sha256; t=1796568176; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=hDtBhk/Q8Zg+aAVSYJR0fCmEWiYeHl+eACrfPdtyl8Oythi3dL7ha2AIyXi2ipIGCUTkiEzDlfv4lhs1Pouq4nAXVQTcCAwpO6LYzz7LRlUZYlF4AEMBs3SL1oIl9jgG6ylo2mrjdwFoF9kLaRYWao1ZiC5sT1D2eGO/bshaTKs=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796568176; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=2UcjLzZydRnGt3vEc/o+esIn0CM/yNJv/kpdqU37miQ=; 
-	b=FQMoxinmtHk15+YLRQOXUBG7wq2jp8zhuG7ifKOBsYw3yRc0BAuGWLgjoyto0Hryg6gk6KfSDTqcLRRwWmFZjOlSCYKn+C1fiIcVlFy/3K/L0TqpWkZvOJQOYvkmJIJBFbtnphdIhBsxWlw1ejWZFbKTA3ds/CP7dNKGDCoNvWU=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=benjamin.gaignard@collabora.com;
-	dmarc=pass header.from=<benjamin.gaignard@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=k8tURcH3e3ijqzzKGrLfaFM1gQoMQosJ34fYJfR5JR7E8PnQB48zxqHUir1qVODyjTFRG/ygR3Ka7VmOfzHilt1p1uTiJS2G1EFG3ESCIp5g1+D3VoJBsa0N1a6jGhMwzSc7WL68lY5jvgA+W1tIEpNTttyo4u/StwBW3bGz4KA=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=2UcjLzZydRnGt3vEc/o+esIn0CM/yNJv/kpdqU37miQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796568173655195.08523261636594;
-	Sun, 6 Dec 2026 06:42:53 -0800 (PST)
-Message-ID: <aa19d9be-5490-46df-89a6-b203fc38eb6a@collabora.com>
-Date: Sun, 6 Dec 2026 15:42:50 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bKBqOO37
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so15995175e9.3
+        for <linux-media@vger.kernel.org>; Sun, 06 Dec 2026 07:12:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796569939; x=1797174739; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=T3SSXgRN4V3IkIBMS/daG86ilP14YfePVngH8jOYBUg=;
+        b=bKBqOO37X3k0T+UW3G1dyquUReF+AL7Ce+a9mIAE/mIyTQC5t9aZOhpEYoJqPuCzgg
+         xxuCWm1VGR+wBzWFqZrH4cz/rfkuVSElLZGLPTHC3ULaGcYV3bh+2KPo+n8vl4a+Kiqn
+         UeAlcEYYV29O2tcg3qT9wfWJeyMn8SCyNDA2qkkAakyoejzjd6oQl/q3WBZv2i2eB3JM
+         80BSd2+3EfFqE39AD9apn8LcwEkij0+U/Px82sDNicFA2VMsWDEneCQVKMfIUollof7u
+         b6MHQ4llUZzSJ+nHtZcJdI8kgBmY+ssqMVXCevYOYJYrg8X610vWAzrvT097qyHBySN0
+         0HXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796569939; x=1797174739;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=T3SSXgRN4V3IkIBMS/daG86ilP14YfePVngH8jOYBUg=;
+        b=SU0BfPgBmfJx2HE9IidS8biaj8WZo5+m3kzkFmld3K8G0TRuFDMTSZ1e2ACq0cDPbm
+         WXzxiT0ri5pIIr1gKdPOwrXi6OPH6xxyGh7seSlvvVFIInCpDzN1WaJiJYrJY9Oza7yD
+         dUvZmdqFa9mGMgW7mCkHKVmh1gRxPDhRlIBqc0RwGf5L6ASFqO1js4CxGo3cYhcmdJtV
+         brS6ACblayJ7AkQGA+ZzTkr37laIzrwXSfFClNxw9MHEM4+4N6NeV8saI7erXRRtdAF5
+         KVQLfC+5/9ShAHnN3x1sFPNDr6kipPcyOH4XP4duyGopV95V6UH9y6FHrzKkQJsRRnBg
+         C8EA==
+X-Gm-Message-State: APuU4Z9Ms1tmdlkSWM7xKPfLXXd9nWQXFeTi2mro6leoF6GpCScEuIBg
+	REaEoT6QZ6CWBnNbrWqJMnl9nGIuOhqp1oX24wRXRbeB3eEScWo3ZHej
+X-Gm-Gg: AZFdTZdxZdIzlmXk4NbX+zr45+Si8IfpCagzj3nb6djPrwEwNvhmg6+Pg1YzGmgVLuk
+	MOvr9HIRSeefrwYDDBKsjrxjrXAE1Hlc1C0FcyJIvlUJ/8Xo6ouLIZYw/RJwTR0192/drMkiTv4
+	PwJR5EmpVdhL0b4KYsiaqo8g1YiIT7oworOPGBnLUEgnnWdfL/FGTFW10tX+q+rMgX7kTPBP0pz
+	2XzMd7ZzwwVTSWSMiz8ScsUYVKoF1xAav4Imz+GMtdVwDx3ZpMuSmgiq9aZltQjqrqO0M9IL5IM
+	S9OFyWW8g/UBOOKtB7QotWtCUIKNQ4JX7+pr7lo52NcJtHq+SJKiLn7lFnFKp41tydoz06HylNJ
+	DclIUaWHQJqgfJPJIdT54AZNOfyneBD2Az6SA3Z9ggjq5Mhmdl/2gbDgzkQLBrVTZQmvVGbJkfO
+	2djqlui4aTEanubl3eSK60Soh8ItSo6UbtfblsJelBKrDNnbdJNLrPHCA9XvTC3uaXhk8DDrBca
+	KIRKXonsuKgx/w37wR6xSrhSAphXPeGlQ2R6esqx1AWF/LjoArKPChxtVML+ZSkk/EQR0HhWbWs
+	XW1kA0yrauOJcsFSKPxD5XlCsDrvAi9cxG/DotBB7r04DfE+VHfCGbrZapktV/Rj13P6S9lLInm
+	qcCVrm6WW00Ln8BgBs/9E5edRKK17TPaqWOCtg9haLM+3odbn5fnqFhSWjhN/jc0sL/LH2LWF/g
+	==
+X-Received: by 2002:a05:600c:b90:b0:4bb:e287:f4ca with SMTP id 5b1f17b1804b1-4bbeb8eba6amr158189495e9.19.1796569939490;
+        Sun, 06 Dec 2026 07:12:19 -0800 (PST)
+Received: from iku.lan ([2a00:23c8:254f:fd01:d25b:9f7b:26c2:f4bf])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbeeef5176sm191695285e9.0.2026.12.06.07.12.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 07:12:19 -0800 (PST)
+From: Prabhakar <prabhakar.csengg@gmail.com>
+X-Google-Original-From: Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Paul Elder <paul.elder+renesas@ideasonboard.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	Prabhakar <prabhakar.csengg+renesas@gmail.com>,
+	Biju Das <biju.das.jz@bp.renesas.com>,
+	Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Subject: [PATCH] media: rcar-fcp: Request the shared reset control
+Date: Sun,  6 Dec 2026 15:12:10 +0000
+Message-ID: <20261206151210.64756-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,71 +106,38 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: verisilicon: av1: Set the monochrome flag
-To: aiyengar1990@gmail.com, Nicolas Dufresne
- <nicolas.dufresne@collabora.com>, Philipp Zabel <p.zabel@pengutronix.de>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Heiko Stuebner
- <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261205-av1-mono-flag-v1-1-ed0773444996@gmail.com>
-Content-Language: en-US
-From: Benjamin Gaignard <benjamin.gaignard@collabora.com>
-In-Reply-To: <20261205-av1-mono-flag-v1-1-ed0773444996@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
+From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
-Le 05/12/2026 à 13:18, Arun Iyengar via B4 Relay a écrit :
-> From: Arun Iyengar <aiyengar1990@gmail.com>
->
-> The decoder's monochrome flag is always cleared, so a 4:0:0 stream is
-> parsed as 4:2:0 and decodes to garbage. Set it from the sequence header.
->
-> Fixes: 727a400686a2 ("media: verisilicon: Add Rockchip AV1 decoder")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Several RZ SoCs have an FCP and VSP that share a reset line. FCP
+requests it exclusively, while VSP requests it shared. On RZ/V2N,
+this causes VSP probe to fail with -EBUSY:
 
-Nack.
-If you want to improve monochromatic support you should add a grey pixel format
-before and make sure the driver only enumerate it when V4L2_AV1_SEQUENCE_FLAG_MONO_CHROME
-is set.
+  vsp1 16480000.vsp: error -EBUSY: failed to get reset control
 
-Regards,
-Benjamin
+Request the FCP reset as shared so both drivers can acquire it and
+the reset remains deasserted while either consumer needs it.
 
-> ---
-> Tested on an Orange Pi 5 (RK3588S) with fluster av1-1-b8-24-monochrome
-> and av1-1-b10-24-monochrome: luma is bit-exact (was wrong). The chroma
-> planes of NV12/P010 are not written; a GREY format follows separately.
->
-> Developed with Claude (Anthropic), which wrote the code and the commit
-> messages. I reviewed every change.
-> ---
->   drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c | 3 ++-
->   1 file changed, 2 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-> index f143df99cdb5..6c8c3f7de2dc 100644
-> --- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-> +++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-> @@ -1259,7 +1259,8 @@ static void rockchip_vpu981_av1_dec_set_parameters(struct hantro_ctx *ctx)
->   		hantro_reg_write(vpu, &av1_force_interger_mv,
->   				 !!(ctrls->frame->flags & V4L2_AV1_FRAME_FLAG_FORCE_INTEGER_MV));
->   
-> -	hantro_reg_write(vpu, &av1_blackwhite_e, 0);
-> +	hantro_reg_write(vpu, &av1_blackwhite_e,
-> +			 !!(ctrls->sequence->flags & V4L2_AV1_SEQUENCE_FLAG_MONO_CHROME));
->   	hantro_reg_write(vpu, &av1_delta_q_res_log, ctrls->frame->quantization.delta_q_res);
->   	hantro_reg_write(vpu, &av1_delta_q_present,
->   			 !!(ctrls->frame->quantization.flags
->
-> ---
-> base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
-> change-id: 20261130-av1-mono-flag-d6f4a2a921be
->
-> Best regards,
-> --
-> Arun Iyengar <aiyengar1990@gmail.com>
+Fixes: b6b2f3d5779f ("media: rcar-fcp: Handle resets")
+Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+---
+ drivers/media/platform/renesas/rcar-fcp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/media/platform/renesas/rcar-fcp.c b/drivers/media/platform/renesas/rcar-fcp.c
+index 157d4d697571..ab5d792372ad 100644
+--- a/drivers/media/platform/renesas/rcar-fcp.c
++++ b/drivers/media/platform/renesas/rcar-fcp.c
+@@ -172,7 +172,7 @@ static int rcar_fcp_probe(struct platform_device *pdev)
+ 
+ 	dma_set_max_seg_size(fcp->dev, UINT_MAX);
+ 
+-	fcp->rstc = devm_reset_control_get_optional_exclusive(&pdev->dev, NULL);
++	fcp->rstc = devm_reset_control_get_optional_shared(&pdev->dev, NULL);
+ 	if (IS_ERR(fcp->rstc))
+ 		return dev_err_probe(&pdev->dev, PTR_ERR(fcp->rstc),
+ 				     "failed to get reset control\n");
+-- 
+2.56.1
+
