@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796536476;
-	b=u3sFWJTKLk7QlXPRS9J9/sLg1wW6p0X5MXNtJgMyrHRTElYSOs0RsyaKrsLCeQuQ42ua
-	 IwNLv3K+A/GBsz99Un6VtgWmzH6wmaGFb8nAacjizyQFuflfHMoYBi63C0n3YiRzKZRAv
-	 J+2NNFKUpf/sic9lxoGcdn6Pkwb057cDnRtMxOtfXC6odvkHV2g1aTlowSj6SXBfAAUxH
-	 qTUtCXbQPNgJylC8bIEcIyp+3oD/LFDxFGLZBjcgM2Hg2zvmPtimfD+h/sjMgARkcGwS+
-	 vh0qc0BTLOdDreZKwE46ubFKpe+ZtVse1ffzcrQZI6iXt0XJtwqV/Vb4MO70hAE29yg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796536476;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=uwTOUXeLELpW1/ZyCmRahOEhBTFJYnh9AsrVXKhl2hg=;
-	b=u7OjQO+rDrNrcAhV6Z4slidR/GnpNw8VypH4E3Xf+S8EjETK/hlB4NpMV2fvS2WYEaVW
-	 EEoz8CYW7lBVlhL+3VzWW/9byiBfYupv+yadHJzvHNH14WZdTEbjgty76Zxf4bRRHjLjB
-	 YDEdrVFYsCieBh6NVvzQB26K11YCXfCXd5uu/1oj+bG6AZq6VZDPzECVzpNigZlCcIBey
-	 d7IgV5OU2y5E89xV2VDzGu6Sd8FHvgctqxbKYdP8lbuHwhUK8MH6rEAl0rosGNvNzR6ov
-	 D+9LiBk5rCDmmveDQkU3aL0ctv/3GGqc2ayDbETBbObEW/erdAwWYvFk4zyPXzzs52A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=t8kUptrm;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796536659;
+	b=hBWWWu1PFVaMTM/FcyPlCG8maEhu+GEXUl36YIcimikz2NZXFZn5N8eT2O29p4PGYDjs
+	 gcmVa1ML6dAYQU7cVlsAatgGODq55s+OiZuWbz+mTQ/JbLzaw5qvxMfL2f1j4+1horujJ
+	 8qNjR16IsG7BMbdf+ANX2knzciPkpdOw3CTLosw+nRdJ7aSUncOne4mem4vM9QE6D/qSH
+	 SiXGXIJav7bNSdAwiw90xjZXt/fZq0cqwDuN92DlYXRXfNP1x1FlGQ+/gux1ADwD0lr85
+	 wrDDWsbBKyWZ/RTa370VStw+QAd3cFTPU9q5nrrHf2beAFWEo6B2gGjYmth9iUDZPgw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796536659;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Yz/8g0n4NRMp1v0RG/mbf9AW0/DPBjADn4ea0vIBins=;
+	b=EfC8PGcQPhs3hT2LNIhQOHoanOV1i35CkFE74AXDLIcQcEwKSjrbyHbNc7TVPNlk4vKu
+	 F1x0T+JYcMkyD59D+TfGlzjnlG4AReGN4oMzVdVimp+wY3odydFXWAKBRdsGJWNtRQ3/4
+	 GgqA++JnBGWIDi4sPnq6wgrOj4Lk81a7q/uNzwcX3zMmTMPvh56On6T7IYKz7eLOri/1e
+	 +GuWaXX2JMvbAM/MfW+is5okKtogySmJAkXxk7m4kdNUKceMIT7QabED8s/QsU5ep1UlS
+	 Itficv+1qbQjouBGyNU7aay9luIqZBM8KWPiOr8B9AkWz86CO4pXKzViDFe98+rbliQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9BjamXb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5426D606A31F;
+	Sun,  6 Dec 2026 05:57:39 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9BjamXb
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796536659;
+	b=ir4/LAi1SFoCRHBo0J5aWI3S6b5jXlDLhp8RAX/EaM+3EvH7o/20meJ2Jtg33Cq+/8vx
+	 vcZ2arW4vmY7vjEr75EJol5CYscASBlR6x7uZLPAFFatbuaegoEToCdguO2Lbwbcbpa3x
+	 hasi0SQbgE+jVIigzF3er1oxBiMs4N+rDtxrhFWCDU+mC48VR/AdiBo2oJt9GV2B5mlVi
+	 g+6i4WfgUb9nw6rn7pVGkY1yB0Y4Cf/WbRecWiwzPaDK9+E94LysSfPnfuJTLmfAUPliL
+	 8kcQAKiATTGOhGJtNHXb9fQ1eFJc28f6CPRGUnlEPgzVR3GgjJFjp7KeLDW5QAvyRyA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796536659;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Yz/8g0n4NRMp1v0RG/mbf9AW0/DPBjADn4ea0vIBins=;
+	b=WzJvrMu6ATcSFZPEYEh4P944w7BGqz29svXdX0n+yv0hmLAEChvyPSauoVPaMUKh2cVA
+	 yieFP7d7S+4bPWtadWoE9MpPg4+COt9KMHYHJXs3eA859PfJCzVv/xxBWevrqTLXT236H
+	 JsLm849UcJSuZlhKuOF8pAfJeHPlZSZVpsIMDxX60U5PzplmF0PBcQ31us0LbzO4r2OSt
+	 KSM58DQYeguDHxeE2eJ8hxHTUxSDHkbyP3+R477ZVjUAKybkPk6CFhLcFQ6x1n4QURS2s
+	 JH8tyVuhdqs3QRgvylE31pmCgViQVIHwYtxAkN0JSxMvNPqqv9rmt/PmyWBQyNYUkpw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5A7A606A338;
-	Sun,  6 Dec 2026 05:54:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5A7A606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=t8kUptrm
-Received: from killaraus.ideasonboard.com (fp7965754b.ap.nuro.jp [121.101.117.75])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 916FBC3D;
-	Sun,  6 Dec 2026 06:51:51 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796536312;
-	bh=G1GyqLXJUMpYQ1j2jU/xglK4rsKZTnbavUpfZJlydAk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=t8kUptrmvUy9Y6qSN7TzLM2VAjOoic3pqVe/0pgusNb1fDQUjPyky/c+yGswdoAfR
-	 UTr2BXKZZ6iBwmm22SrgH5qP57j+1vez0NbnZ1K6OmDhAEvzCLq+J1dPcQA41Dfn2v
-	 Kp1WvpdjaRFlNzh+cQ9/2TmrP1qqtMvtz526glSI=
-Date: Sun, 6 Dec 2026 14:54:28 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Cc: Philippe Baetens <philippebaetens@gmail.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hans@jjverkuil.nl>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] media: mira016: Update the gain model
-Message-ID: <20261206055428.GA1039490@killaraus.ideasonboard.com>
-References: <20261124-mira016-fixes-v1-0-20a7be606268@ideasonboard.com>
- <20261124-mira016-fixes-v1-1-20a7be606268@ideasonboard.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 940691F0093B;
+	Sun,  6 Dec 2026 05:57:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796536659;
+	bh=Yz/8g0n4NRMp1v0RG/mbf9AW0/DPBjADn4ea0vIBins=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Z9BjamXbw8dEWpY7+3WSLYVxjGDBN7jKDLNr+kpzNQB8HuBTIGhBoHk0UQ77S59KA
+	 SgWAK6NX8hqe7Y3PibOIynbcs9iW7ofx5c0Ni1QGtSzN4iwYDCU0mEpWJnUqZKFE9X
+	 Vi1/vvaf+vLg0Ccw5bqgsoBFUMIlN7oSrKj5yzdQ2FqyLV4UyBR6TsXP57NCNI8EEh
+	 Ht6DSautADgYmPYfu0675jH88cMjXkRRc2W3iyLiqsqU6k+a3t3HQqKrPxap3V9Nzt
+	 ffcWZjpf+IkANr09VSpIW319aMjHsB0GfTxArwpvAbUK1WDlUgGIJVrlv5WUlziTyW
+	 5bDdIf1EVllCQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1CBAE505FD;
+	Sun,  6 Dec 2026 05:57:38 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Sun, 06 Dec 2026 05:57:36 +0000
+Subject: [PATCH v4 01/18] dt-bindings: media: rockchip,rk3568-vepu: Add the
+ reset lines
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -64,268 +83,84 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261124-mira016-fixes-v1-1-20a7be606268@ideasonboard.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261206-hantro-robust-v4-1-b99d33a5ec6d@gmail.com>
+References: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
+In-Reply-To: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+ Nicolas Frattaroli <frattaroli.nicolas@gmail.com>, 
+ Andrzej Pietrasiewicz <andrzej.p@collabora.com>, 
+ Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
+ Hans Verkuil <hverkuil@kernel.org>, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, Ulf Hansson <ulfh@kernel.org>
+Cc: linux-media@vger.kernel.org, iommu@lists.linux.dev, 
+ linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Sergei Khomenkov <shomenkow@gmail.com>, 
+ Tharit Tangkijwanichakul <tharitt97@gmail.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Arun Iyengar <aiyengar1990@gmail.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796536656; l=1209;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=MRydKxLJI0KA7GKlYnR04VTSaxTd+BLkO918wvLJV3w=;
+ b=j4phGawxT015eYdXa8Sd6oqpmrTFiy958VBCeMQNIT/uHHCJx0kwI9dNygG0XGh+tjinNxGHz
+ 7GulbD0HGwYCLai8LySwBiyc1JSqNmDnQGIpcthGacGO2cgr/gdnQtx
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Jacopo, Philippe,
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-On Tue, Nov 24, 2026 at 05:51:11PM +0100, Jacopo Mondi wrote:
-> From: Philippe Baetens <philippebaetens@gmail.com>
-> 
-> The analogue gain handling is currently modeled using tables that
-> contains the values of the three registers that control the gain
-> (ADC_GAIN, RG_MULT and GDIG_PREAMP).
-> 
-> The underlying gain model has been characterized as
-> 
->     analogue_gain =  57 * 2^(2 - RG_MULT) / (ADC_GAIN + 21)
-> 
-> In 8-bits mode the output of the 10-bit ADC is scaled to 8-bit allowing
-> an additional 4x digital gain, for a total achievable 16x gain, compared
-> to the 4x available in 10-bits mode.
+The VEPU121 encoder cores of the RK3588 each have their own AXI and AHB
+reset lines in the CRU (SRST_A_JPEG_ENCODERx and SRST_H_JPEG_ENCODERx).
+They are needed to recover a core that is stuck on the bus, which its
+registers can't stop.
 
-Why does scaling to 8 bits allow an additional digital gain ?
+Describe them as optional, so that existing device trees stay valid.
 
-Given that the gain is exposed through the V4L2_CID_ANALOGUE_GAIN
-control, I would have kept the digital part out, possibly exposed it
-through V4L2_CID_DIGITAL_GAIN. Is there a reason why it has to be
-combined with the analogue gain ?
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ .../devicetree/bindings/media/rockchip,rk3568-vepu.yaml        | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-> Implement the calculation of the [ADC_GAIN, RG_MULT, GDIG_PREAMP]
-> registers values in mira016_fine_gain() and remove the tables.
-> 
-> The expected gain code is the desired gain value multiplied by 1000 to
-> perform all calculations with integers arithmetic.
-> 
-> Signed-off-by: Philippe Baetens <philippebaetens@gmail.com>
-> Signed-off-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-> ---
->  drivers/media/i2c/mira016.c | 143 ++++++++++++++++++++++++--------------------
->  1 file changed, 79 insertions(+), 64 deletions(-)
-> 
-> diff --git a/drivers/media/i2c/mira016.c b/drivers/media/i2c/mira016.c
-> index 082442ffad28..cecef53d8af0 100644
-> --- a/drivers/media/i2c/mira016.c
-> +++ b/drivers/media/i2c/mira016.c
-> @@ -127,8 +127,15 @@
->  /* Fine analogue gain */
->  #define MIRA016_GDIG_PREAMP		CCI_REG8(0x0195)
->  #define MIRA016_BIAS_RG_ADCGAIN		CCI_REG8(0x01f0)
-> +#define MIRA016_BIAS_RG_ADCGAIN_MAX	63
->  #define MIRA016_BIAS_RG_MULT		CCI_REG8(0x01f3)
->  
-> +#define MIRA016_GAIN_UNIT		1000
-> +#define MIRA016_GAIN_MAX_8B		(16 * MIRA016_GAIN_UNIT)
-> +#define MIRA016_GAIN_MAX_10B		(4 * MIRA016_GAIN_UNIT)
-> +#define MIRA016_ADC_GAIN_VAL(n)		(57000 << (n))
-> +#define MIRA016_FINE_GAIN_REF_MULT	2
-> +
->  /* MIPI CSI-2 link frequency for 1.5Mbps per lane */
->  #define MIRA016_LINK_FREQ_750M		750000000
->  
-> @@ -956,55 +963,71 @@ static const struct cci_reg_sequence mira016_soft_reset_assert[] = {
->  	{ CCI_REG8(0xe009), 0x0 },
->  };
->  
-> -struct mira016_gain_lut {
-> +struct mira016_fine_gain {
->  	u8 gdig_preamp;
->  	u8 rg_adcgain;
->  	u8 rg_mult;
->  };
->  
-> -/* Table 29: Lookup table for fine analog gain in 10-bit mode */
-> -static const struct mira016_gain_lut mira016_gain_lut_10bit[] = {
-> -	{ 15, 36, 2 }, { 15, 35, 2 }, { 15, 33, 2 }, { 15, 32, 2 },
-> -	{ 15, 30, 2 }, { 15, 29, 2 }, { 15, 27, 2 }, { 15, 26, 2 },
-> -	{ 15, 24, 2 }, { 15, 23, 2 }, { 15, 22, 2 }, { 15, 62, 1 },
-> -	{ 15, 59, 1 }, { 15, 57, 1 }, { 15, 55, 1 }, { 15, 53, 1 },
-> -	{ 15, 51, 1 }, { 15, 48, 1 }, { 15, 46, 1 }, { 15, 45, 1 },
-> -	{ 15, 43, 1 }, { 15, 41, 1 }, { 15, 39, 1 }, { 15, 37, 1 },
-> -	{ 15, 36, 1 }, { 15, 34, 1 }, { 15, 32, 1 }, { 15, 31, 1 },
-> -	{ 15, 29, 1 }, { 15, 28, 1 }, { 15, 26, 1 }, { 15, 25, 1 },
-> -	{ 15, 24, 1 }, { 15, 22, 1 }, { 15, 63, 0 }, { 15, 61, 0 },
-> -	{ 15, 58, 0 }, { 15, 56, 0 }, { 15, 54, 0 }, { 15, 51, 0 },
-> -	{ 15, 49, 0 }, { 15, 47, 0 }, { 15, 45, 0 }, { 15, 42, 0 },
-> -	{ 15, 41, 0 }, { 15, 39, 0 }, { 15, 37, 0 }, { 15, 35, 0 },
-> -};
-> +/*
-> + * Fine analogue gain of the Mira016, from the formula:
-> + *
-> + * analogue_gain = 57 * 2^(MIRA016_RG_REF - RG_MULT) / (ADC_GAIN + 21)
-> + *
-> + * with ADC_GAIN in the [0, 63] range and MIRA016_RG_REF fixed at 2 for Mira016.
-> + *
-> + * The analogue gain is realized by controlling the ADC ramp current which gives
-> + * a gain multiplier up to 4x. In 8-bit mode the digital gain GDIG_PREAMP takes
-> + * the 10-bit ADC result to 8 bit and gives an additional 4x.
-> + */
-> +static void mira016_fine_gain(u32 code, u32 gain, struct mira016_fine_gain *fg)
-> +{
-> +	unsigned int bit_shift;
-> +	unsigned int n, k, j;
-> +	int adc;
->  
-> -/* Table 26: Lookup table for fine analog gain in 8-bit mode */
-> -static const struct mira016_gain_lut mira016_gain_lut_8bit[] = {
-> -	{ 3, 36, 2 }, { 3, 35, 2 }, { 3, 33, 2 }, { 3, 32, 2 },
-> -	{ 3, 30, 2 }, { 3, 29, 2 }, { 3, 28, 2 }, { 3, 26, 2 },
-> -	{ 3, 27, 2 }, { 3, 25, 2 }, { 3, 23, 2 }, { 3, 22, 2 },
-> -	{ 3, 22, 2 }, { 3, 22, 2 }, { 3, 55, 1 }, { 3, 54, 1 },
-> -	{ 3, 52, 1 }, { 3, 51, 1 }, { 3, 49, 1 }, { 3, 47, 1 },
-> -	{ 3, 44, 1 }, { 3, 43, 1 }, { 3, 42, 1 }, { 3, 40, 1 },
-> -	{ 3, 39, 1 }, { 3, 37, 1 }, { 3, 35, 1 }, { 3, 32, 1 },
-> -	{ 3, 31, 1 }, { 3, 29, 1 }, { 3, 28, 1 }, { 3, 27, 1 },
-> -	{ 3, 26, 1 }, { 3, 24, 1 }, { 3, 23, 1 }, { 3, 22, 1 },
-> -	{ 3, 61, 0 }, { 3, 58, 0 }, { 3, 57, 0 }, { 3, 55, 0 },
-> -	{ 3, 53, 0 }, { 3, 49, 0 }, { 3, 47, 0 }, { 3, 45, 0 },
-> -	{ 3, 42, 0 }, { 3, 40, 0 }, { 7, 39, 1 }, { 7, 36, 1 },
-> -	{ 7, 35, 1 }, { 7, 33, 1 }, { 7, 32, 1 }, { 7, 30, 1 },
-> -	{ 7, 28, 1 }, { 7, 27, 1 }, { 7, 25, 1 }, { 7, 24, 1 },
-> -	{ 7, 22, 1 }, { 7, 60, 0 }, { 7, 58, 0 }, { 7, 55, 0 },
-> -	{ 7, 52, 0 }, { 7, 51, 0 }, { 7, 48, 0 }, { 7, 47, 0 },
-> -	{ 7, 45, 0 }, { 7, 43, 0 }, { 7, 41, 0 }, { 7, 40, 0 },
-> -	{ 15, 38, 1 }, { 15, 36, 1 }, { 15, 35, 1 }, { 15, 34, 1 },
-> -	{ 15, 32, 1 }, { 15, 31, 1 }, { 15, 30, 1 }, { 15, 29, 1 },
-> -	{ 15, 27, 1 }, { 15, 26, 1 }, { 15, 25, 1 }, { 15, 23, 1 },
-> -	{ 15, 21, 1 }, { 15, 61, 0 }, { 15, 59, 0 }, { 15, 57, 0 },
-> -	{ 15, 56, 0 }, { 15, 53, 0 }, { 15, 51, 0 }, { 15, 49, 0 },
-> -	{ 15, 47, 0 }, { 15, 45, 0 }, { 15, 44, 0 }, { 15, 42, 0 },
-> -	{ 15, 41, 0 }, { 15, 39, 0 }, { 15, 37, 0 },
-> -};
-> +	/*
-> +	 * In 8-bit mode the digital gain takes the 10-bit ADC result to 8 bit
-> +	 * and gives another 4x.
-> +	 */
-> +	switch (code) {
-> +	case MEDIA_BUS_FMT_Y8_1X8:
-> +		bit_shift = 2;
-> +		break;
-> +	case MEDIA_BUS_FMT_Y10_1X10:
-> +		bit_shift = 0;
-> +		break;
-> +	default:
-> +		/* 12 bit gain is fixed, we shouldn't be getting here. */
-> +		return;
-> +	}
-> +
-> +	gain = clamp_t(u32, gain, MIRA016_GAIN_UNIT,
-> +		       (4U * MIRA016_GAIN_UNIT) << bit_shift);
-> +
-> +	/*
-> +	 * Analogue octave: largest n with 57 * 2^n <= 84 * gain, or
-
-This doesn't seem to match the code below.
-
-> +	 * floor(log2(84 * gain / 57)).
-> +	 *
-> +	 * 84 is the max adc_gain value of 63 + 21 from the formula.
-> +	 *
-> +	 * Limited to 2 for 10 bits, goes up to 4 for 8 bits. The remainder of
-> +	 * the gain that cannot be obtained through the ADC ramp current goes to
-> +	 * the digital part for the 8-bits mode.
-> +	 */
-> +	for (n = 0; n < 2 + bit_shift; n++) {
-> +		if (MIRA016_ADC_GAIN_VAL(n + 1) > 84U * gain)
-> +			break;
-> +	}
-> +
-> +	k = min(n, 2U);
-> +	j = n - k;
-> +	adc = (int)DIV_ROUND_CLOSEST(MIRA016_ADC_GAIN_VAL(n), gain) - 21;
-> +
-> +	fg->rg_adcgain = clamp(adc, 0, MIRA016_BIAS_RG_ADCGAIN_MAX);
-> +	fg->rg_mult = MIRA016_FINE_GAIN_REF_MULT - k;
-> +	fg->gdig_preamp = (16U << j) / BIT(bit_shift) - 1;
-> +}
->  
->  static const u32 mira016_mbus_formats[] = {
->  	MEDIA_BUS_FMT_Y12_1X12,
-> @@ -1140,10 +1163,10 @@ static int mira016_set_pad_format(struct v4l2_subdev *sd,
->  
->  	switch (fmt->format.code) {
->  	case MEDIA_BUS_FMT_Y8_1X8:
-> -		gain_max = ARRAY_SIZE(mira016_gain_lut_8bit);
-> +		gain_max = MIRA016_GAIN_MAX_8B;
->  		break;
->  	case MEDIA_BUS_FMT_Y10_1X10:
-> -		gain_max = ARRAY_SIZE(mira016_gain_lut_10bit);
-> +		gain_max = MIRA016_GAIN_MAX_10B;
->  		break;
->  	case MEDIA_BUS_FMT_Y12_1X12:
->  	default:
-> @@ -1152,11 +1175,12 @@ static int mira016_set_pad_format(struct v4l2_subdev *sd,
->  		 * changes the line timings while streaming. Only allow 1x
->  		 * for the time being.
->  		 */
-> -		gain_max = 1;
-> +		gain_max = MIRA016_GAIN_UNIT;
->  		break;
->  	}
->  
-> -	ret = __v4l2_ctrl_modify_range(mira016->gain, 1, gain_max, 1, 1);
-> +	ret = __v4l2_ctrl_modify_range(mira016->gain, MIRA016_GAIN_UNIT,
-> +				       gain_max, 1, MIRA016_GAIN_UNIT);
->  	if (ret)
->  		return ret;
->  
-> @@ -1692,23 +1716,17 @@ static int mira016_write_analogue_gain(struct mira016 *mira016,
->  				       struct v4l2_subdev_state *state,
->  				       u32 gain)
->  {
-> -	const struct mira016_gain_lut *lut;
->  	struct v4l2_mbus_framefmt *format;
-> +	struct mira016_fine_gain fg = {};
->  	int ret = 0;
->  
-> -	/*
-> -	 * Use 'gain - 1' as the gain control values are indexed from 1
-> -	 * while the gain luts are 0-indexed.
-> -	 */
->  	format = v4l2_subdev_state_get_format(state, 0);
->  	switch (format->code) {
->  	case MEDIA_BUS_FMT_Y8_1X8:
-> -		lut = &mira016_gain_lut_8bit[gain - 1];
-> -		break;
-> +		fallthrough;
->  	case MEDIA_BUS_FMT_Y10_1X10:
-> -		lut = &mira016_gain_lut_10bit[gain - 1];
-> +		mira016_fine_gain(format->code, gain, &fg);
->  		break;
-> -	case MEDIA_BUS_FMT_Y12_1X12:
->  	default:
->  		/* 12 bit gain is fixed, nothing to do here. */
->  		return 0;
-> @@ -1716,13 +1734,9 @@ static int mira016_write_analogue_gain(struct mira016 *mira016,
->  
->  	cci_write(mira016->regmap, MIRA016_BANK_SEL_REG, 0, &ret);
->  
-> -	cci_write(mira016->regmap, MIRA016_BIAS_RG_ADCGAIN,
-> -		  lut->rg_adcgain, &ret);
-> -	cci_write(mira016->regmap, MIRA016_BIAS_RG_MULT,
-> -		  lut->rg_mult, &ret);
-> -	if (format->code == MEDIA_BUS_FMT_Y8_1X8)
-> -		cci_write(mira016->regmap, MIRA016_GDIG_PREAMP,
-> -			  lut->gdig_preamp, &ret);
-> +	cci_write(mira016->regmap, MIRA016_BIAS_RG_ADCGAIN, fg.rg_adcgain, &ret);
-> +	cci_write(mira016->regmap, MIRA016_BIAS_RG_MULT, fg.rg_mult, &ret);
-> +	cci_write(mira016->regmap, MIRA016_GDIG_PREAMP, fg.gdig_preamp, &ret);
->  
->  	return ret;
->  }
-> @@ -1919,7 +1933,8 @@ static int mira016_init_controls(struct mira016 *mira016)
->  
->  	mira016->gain = v4l2_ctrl_new_std(ctrl_hdlr, &mira016_ctrl_ops,
->  					  V4L2_CID_ANALOGUE_GAIN,
-> -					  1, 1, 1, 1);
-> +					  MIRA016_GAIN_UNIT, MIRA016_GAIN_UNIT,
-> +					  1, MIRA016_GAIN_UNIT);
->  
->  	/*
->  	 * Changing VFLIP requires re-programming the top point, hence we
+diff --git a/Documentation/devicetree/bindings/media/rockchip,rk3568-vepu.yaml b/Documentation/devicetree/bindings/media/rockchip,rk3568-vepu.yaml
+index d246f5d38427..e9fda4373f0f 100644
+--- a/Documentation/devicetree/bindings/media/rockchip,rk3568-vepu.yaml
++++ b/Documentation/devicetree/bindings/media/rockchip,rk3568-vepu.yaml
+@@ -32,6 +32,16 @@ properties:
+       - const: aclk
+       - const: hclk
+ 
++  resets:
++    items:
++      - description: AXI reset line
++      - description: AHB reset line
++
++  reset-names:
++    items:
++      - const: axi
++      - const: ahb
++
+   power-domains:
+     maxItems: 1
+ 
 
 -- 
-Regards,
+2.55.0
 
-Laurent Pinchart
+
