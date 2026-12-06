@@ -1,57 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796541534;
-	b=rgkRriHq0/84RlJOYxIDwf6oEMfS/uHZoCylvaSfmiFw8kslafCbO7jo239W8Vr+loU+
-	 XrgJdbZ+W3rrEi8dpvrlNsAyxjttfXN5Ypo2ZBulItQ4qXQrgmq0mJpzInc1iBxHZgGGK
-	 uR6Hh+mvULj71GSUHHBadvLVMrIwgTlgqMBpgYOaFfo7OaekjPtVe/pAh4vyDA+T8LeHF
-	 NfhdeWIrWZfabNCNcO/Pll/z/f8u7UN6kopxacr8IxlNLkz9lJILYp4ooU+QOj6w3LXhL
-	 FeuKa7iP6/pzYuzaOIj20oFgqo0r9n6bUz2KKPKIgJeiTowTZLE9UTw9WfMYt7l08LQ==
+	t=1796546027;
+	b=p0Mj3iTFuQUkGkXrkJT3wgEA+Lfta7vthuYWIzhqctegY+X+Zg+YVEwNGv1qAGM4WSr0
+	 zOTxHVyo02UndgKNTWV7qXPlIqS4ph6arLfoDHIsLZrE0yoF31IeR3nFr/IpEyQkatXq8
+	 pFFVzAAkDkkaJrLcmJmk0D3sSAbCl+ETWjmh48aOUkB/RQ10v4FgIowb7ivwwCLAttOh8
+	 bMyVk2NLPGzdYSizFcS/CW9e6g6PClHgGxOsYV1xCO3wvhMvSEcuS8JUDwURlWPwj3Jdj
+	 h+/Tszja88kh5fRnKXNxDbkAm2v4cO9deARsmVeMVK1gXniSCAlArggypVKiM++SClQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796541534;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=cz64MCEy6EW3Ae3GtbUJF87pHvVf/uuRZkYwWe/eLB0=;
-	b=e1utpqZZg/ZW65xpMrxYDC1jYqATlXsLwCEGYBd5Oqh9OutpalXwGK1vWq7oBtVq6FRg
-	 Hyqb6juztHW5TgdX2dQj3sSdzeCia8/sPZolz6BxTFY6Wsd4qVLb1vnFz6IUfPC3OZbT2
-	 TNfbPNLx2rWvGwZCKie9G1YCGsBuEUgsc7lS9gbPATV8ShAnCY6V6Mr6+XROkwFjrk/1O
-	 ctUuGxVSUoSJUlWYVUd6B2x+9MtT+flEFcgt2gYtSq1OmGbDc72Cv9r/k3VfSjlxK+MFO
-	 vRjatNBJuFrmmjMJ2NUOvDCisYzDEjDQu9H9bxzQ0yHPwsbs3JTrKMH9LQSEKy8j76Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796546027;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=p1xm1653ejbMsbgY/F7DF15PQwETt+/Yov9ehgsZAoE=;
+	b=aB/r6+Owzubk2byMZBv2qeuOwl5l4ZZNXkFLDYV2mH81eyqo0HXkHoCkvbu8DWMqX7ec
+	 htsPEKl2lcnN5T4UghLSfqcWDNs/xyzMuux/qDBQTOoF7Q7kQNlPMX60RM3eoSo0Ftx4h
+	 68I8mGenA/TH+O2l3B0fFDGeQdwsUz1sW0I4+XaOR5Ryk/8wYKNpvs0ORoeWuZHmZep3x
+	 wLQE/k0d7Cq6QfdPltq5aDna2R24Uxr0P7chOZ9384CBf/xsv1YWJXsdHusuKi9gJMOe7
+	 vYP7S2by0iVtIx6DIWZBzbv1LMmbfv4tXSZNW031BjW9IeVKg6ta1BS0/9Hn74frTQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pfzL412v;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UVvVIDRS;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09D4D606A322;
-	Sun,  6 Dec 2026 07:18:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09D4D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AADF606A31F
+	for <linux-media@vger.kernel.org>; Sun,  6 Dec 2026 08:33:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AADF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pfzL412v
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=cz
-	64MCEy6EW3Ae3GtbUJF87pHvVf/uuRZkYwWe/eLB0=; b=pfzL412v3/Kx5KaH2m
-	gNuTHM3IIEDHZbWM2jzhOIhE8O1bumdnQ+3qGaRVsrhP3pLeKAzbPA8o/n88Di7R
-	UOFhYBLa3Vcu/kfPxKiCMZxrwzjF/UTHb9e1UDB/ZV9j3BMe0gH3tvDzSu5hYWlk
-	UPWokBfp3zfH3sjpKbQYa/z/A=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wDXnMxHDBVrCL7iMQ--.4993S2;
-	Sun, 06 Dec 2026 15:18:32 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Andy Walls <awalls@md.metrocast.net>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: ivtvfb: fix integer overflow and access_ok() check in ivtvfb_prep_frame()
-Date: Sun,  6 Dec 2026 15:18:30 +0800
-Message-ID: <20261206071830.83639-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UVvVIDRS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796546025; x=1828082025;
+  h=date:from:to:cc:subject:message-id;
+  bh=p1xm1653ejbMsbgY/F7DF15PQwETt+/Yov9ehgsZAoE=;
+  b=UVvVIDRSpNUsXyelyPPh0f88oZFYmxOhHQtrHSh1xROT+mlQYOuouZXH
+   2phoZh4hFo8ziy98y5XUGQlh6PEeGgf79tgoFeOsbHHCv2ZXrK6u7egqs
+   rpJCiGtAV1ZL0FRCEykaWWJgZnRlQQh8D97bKs7CQ8KnmO/fZV7Bfo9ZN
+   kyvtwLQ9N/4uyzGka/Sz2DyDmAFh5J4GRQnac0lQtOG4PKf6n5/X2+UMr
+   +Tn/JuYwLM7dCMIyoQFBxoyVM5Y9ecpWmlU1i9Qg9aNqWTJ04FktoJjYX
+   IBty9iG5O671W9noyDkh+mb9/uqPnJBK1Lwg1c+Jzzw+CalfGHz0ck1/U
+   A==;
+X-CSE-ConnectionGUID: LSpKvDHDS0uGS413V0Sskw==
+X-CSE-MsgGUID: hwfMH1CfQcyxKhfHdfyR9Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5519490"
+X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
+   d="scan'208";a="5519490"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 00:33:44 -0800
+X-CSE-ConnectionGUID: oOLqKUf7TzuTQwCQM1r26Q==
+X-CSE-MsgGUID: AZ4ULn+CTVmjdteH/mX1vQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
+   d="scan'208";a="15004748"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa010.fm.intel.com with ESMTP; 06 Dec 2026 00:33:43 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xa7gj-00000001ncT-0EMe;
+	Sun, 06 Dec 2026 08:33:41 +0000
+Date: Sun, 06 Dec 2026 16:33:09 +0800
+From: kernel test robot <lkp@intel.com>
+To: "Bryan O'Donoghue" <bod@kernel.org>
+Cc: linux-media@vger.kernel.org
+Subject: [linuxtv-media-pending:next] BUILD REGRESSION
+ fd568e1139cc43b39fad1108463d1f7681d82ce2
+Message-ID: <20261206163309.DPBGitMY-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -60,79 +79,211 @@ List-Subscribe: <mailto:linux-media+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDXnMxHDBVrCL7iMQ--.4993S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxur4rCrW3uFW7Gw17GF4rZrb_yoW5WrWUpa
-	95KrZ0yr18Xry2qw4qkws5GFyFvan5J3y5Kr17Jw13ZFWaqr1Yqay8C34Ygr47Gr92vr1I
-	gFn8WryxZF4kWa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07juFALUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Qg1hWsVDEiJMQAA3X
 
-In ivtvfb_prep_frame(), called from the IVTVFB_IOC_DMA_FRAME ioctl with
-user-controlled source, dest_offset, and signed int count:
+tree/branch: https://git.linuxtv.org/media-ci/media-pending.git next
+branch HEAD: fd568e1139cc43b39fad1108463d1f7681d82ce2  media: qcom: camss: Add Glymur-specific resources
 
-1. Only count == 0 is rejected, allowing negative count values to pass.
-2. (dest_offset + count) > oi->video_buffer_size can overflow unsigned
-   long when dest_offset is large (or count is negative and sign-extended),
-   bypassing the framebuffer size limit and passing an unbounded count to
-   ivtv_udma_setup() -> pin_user_pages_unlocked(), which overflows the
-   fixed-size dma->map[IVTV_DMA_SG_OSD_ENT] array.
-3. access_ok(source + dest_offset, count) validates the wrong user address
-   (source + dest_offset instead of source, which is what
-   ivtvfb_prep_dec_dma_to_device() actually pins).
+Error/Warning (recently discovered and may have been fixed):
 
-Reject count <= 0, perform an overflow-safe bounds check against
-oi->video_buffer_size, and validate access_ok(source, count).
+    https://lore.kernel.org/oe-kbuild-all/20261129024745.kWnbfDxS-lkp@intel.com
+    https://lore.kernel.org/oe-kbuild-all/20261129061752.3Cv0RBwL-lkp@intel.com
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64.
+    ERROR: modpost: drivers/media/platform/qcom/camss/qcom-camss.ko: symbol 'clk_set_rate_range' undefined!
+    camss-vfe.c:(.text+0x13d4): undefined reference to `clk_set_rate_range'
 
-Fixes: 32db77545281 ("V4L/DVB (5902): Add ivtv-fb framebuffer driver.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- drivers/media/pci/ivtv/ivtvfb.c | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+Error/Warning ids grouped by kconfigs:
 
-diff --git a/drivers/media/pci/ivtv/ivtvfb.c b/drivers/media/pci/ivtv/ivtvfb.c
-index 4f55b4473..a5d7d538b 100644
---- a/drivers/media/pci/ivtv/ivtvfb.c
-+++ b/drivers/media/pci/ivtv/ivtvfb.c
-@@ -326,15 +326,18 @@ static int ivtvfb_prep_frame(struct ivtv *itv, int cmd, void __user *source,
- 	struct osd_info *oi = itv->osd_info;
- 
- 	/* Nothing to do */
--	if (count == 0) {
--		IVTVFB_DEBUG_WARN("ivtvfb_prep_frame: Nothing to do. count = 0\n");
-+	if (count <= 0) {
-+		IVTVFB_DEBUG_WARN("%s: Nothing to do. count = %d\n",
-+				  __func__, count);
- 		return -EINVAL;
- 	}
- 
- 	/* Check Total FB Size */
--	if ((dest_offset + count) > oi->video_buffer_size) {
--		IVTVFB_WARN("ivtvfb_prep_frame: Overflowing the framebuffer %ld, only %d available\n",
--			dest_offset + count, oi->video_buffer_size);
-+	if (dest_offset > oi->video_buffer_size ||
-+	    (unsigned long)count > oi->video_buffer_size - dest_offset) {
-+		IVTVFB_WARN("%s: Overflowing framebuffer (offset %lu, count %d, size %u)\n",
-+			    __func__, dest_offset, count,
-+			    oi->video_buffer_size);
- 		return -E2BIG;
- 	}
- 
-@@ -350,7 +353,7 @@ static int ivtvfb_prep_frame(struct ivtv *itv, int cmd, void __user *source,
- 		IVTVFB_WARN("ivtvfb_prep_frame: Count not a multiple of 4 (%d)\n", count);
- 
- 	/* Check Source */
--	if (!access_ok(source + dest_offset, count)) {
-+	if (!access_ok(source, count)) {
- 		IVTVFB_WARN("Invalid userspace pointer %p\n", source);
- 
- 		IVTVFB_DEBUG_WARN("access_ok() failed for offset 0x%08lx source %p count %d\n",
+recent_errors
+|-- sh-allmodconfig
+|   `-- ERROR:drivers-media-platform-qcom-camss-qcom-camss.ko:symbol-clk_set_rate_range-undefined
+`-- sh-allyesconfig
+    `-- camss-vfe.c:(.text):undefined-reference-to-clk_set_rate_range
 
-base-commit: 37760be5a04b538bbd25099000e37d3208c27efe
+elapsed time: 1508m
+
+configs tested: 178
+configs skipped: 3
+
+tested configs:
+alpha        randconfig-2000-20261204    gcc-8.5.0
+alpha        randconfig-2001-20261204    gcc-8.5.0
+alpha        randconfig-2200-20261204    gcc-8.5.0  smatch
+alpha       randconfig-r2307-20261204    clang-22   sparse
+arc          randconfig-2000-20261204    gcc-15.3.0
+arc          randconfig-2001-20261204    gcc-15.3.0
+arc          randconfig-2002-20261204    gcc-15.3.0
+arc          randconfig-2003-20261204    gcc-15.3.0
+arc          randconfig-2004-20261204    gcc-15.3.0
+arc          randconfig-2005-20261204    gcc-15.3.0
+arc          randconfig-2200-20261205    gcc-12.5.0 smatch
+arc         randconfig-r2105-20261204    gcc-10.5.0 cocci
+arm          randconfig-2000-20261204    gcc-13.5.0
+arm          randconfig-2001-20261204    gcc-15.3.0
+arm          randconfig-2002-20261204    gcc-8.5.0
+arm          randconfig-2200-20261204    gcc-8.5.0  smatch
+arm         randconfig-r2109-20261204    gcc-8.5.0  cocci
+arm         randconfig-r2110-20261204    clang-24   cocci
+arm         randconfig-r2300-20261204    clang-20   sparse
+arm64        randconfig-2000-20261204    clang-24
+arm64        randconfig-2001-20261204    clang-24
+arm64        randconfig-2002-20261204    clang-20
+arm64        randconfig-2200-20261204    gcc-14.4.0 smatch
+arm64       randconfig-r2109-20261204    gcc-12.5.0 cocci
+csky         randconfig-2000-20261205    gcc-16.2.0
+csky         randconfig-2001-20261205    gcc-16.2.0
+csky         randconfig-2200-20261204    gcc-16.2.0 smatch
+csky        randconfig-r2101-20261204    gcc-16.2.0 cocci
+csky        randconfig-r2303-20261204    gcc-9.5.0  sparse
+hexagon      randconfig-2000-20261205    clang-24
+hexagon      randconfig-2001-20261205    clang-17
+hexagon      randconfig-2200-20261204    clang-17   smatch
+hexagon     randconfig-r2100-20261204    gcc-16.2.0 cocci
+hexagon     randconfig-r2101-20261204    clang-24   cocci
+hexagon     randconfig-r2107-20261204    clang-24   cocci
+hexagon     randconfig-r2107-20261204    gcc-12.5.0 cocci
+hexagon     randconfig-r2308-20261204    clang-24   sparse
+i386         randconfig-2000-20261204    gcc-14
+i386         randconfig-2001-20261204    gcc-14
+i386         randconfig-2002-20261204    clang-22
+i386         randconfig-2003-20261204    gcc-14
+i386         randconfig-2004-20261204    gcc-14
+i386         randconfig-2005-20261204    gcc-13
+i386         randconfig-2100-20261204    clang-22   cocci
+i386         randconfig-2100-20261204    gcc-14     cocci
+i386         randconfig-2101-20261204    gcc-14     cocci
+i386         randconfig-2102-20261204    gcc-14     cocci
+i386         randconfig-2103-20261204    gcc-14     cocci
+i386         randconfig-2104-20261204    clang-22   cocci
+i386         randconfig-2104-20261204    gcc-14     cocci
+i386         randconfig-2105-20261204    gcc-12     cocci
+i386         randconfig-2105-20261204    gcc-14     cocci
+i386         randconfig-2200-20261204    gcc-14     smatch
+i386         randconfig-2300-20261204    gcc-14     sparse
+i386         randconfig-2301-20261204    clang-22   sparse
+i386         randconfig-2302-20261204    gcc-14     sparse
+loongarch    randconfig-2000-20261204    clang-24
+loongarch    randconfig-2001-20261204    clang-24
+loongarch    randconfig-2200-20261204    clang-18   smatch
+loongarch   randconfig-r2102-20261204    clang-24   cocci
+loongarch   randconfig-r2311-20261204    clang-22   sparse
+m68k         randconfig-2000-20261204    gcc-8.5.0
+m68k         randconfig-2001-20261204    gcc-8.5.0
+m68k         randconfig-2200-20261204    gcc-16.2.0 smatch
+m68k        randconfig-r2309-20261204    gcc-11.5.0 sparse
+microblaze   randconfig-2000-20261204    gcc-15.3.0
+microblaze   randconfig-2001-20261204    gcc-8.5.0
+microblaze   randconfig-2200-20261204    gcc-13.5.0 smatch
+microblaze  randconfig-r2103-20261204    gcc-16.2.0 cocci
+microblaze  randconfig-r2305-20261204    gcc-9.5.0  sparse
+mips         randconfig-2000-20261204    clang-20
+mips         randconfig-2001-20261204    gcc-11.5.0
+mips         randconfig-2002-20261204    gcc-13.5.0
+mips         randconfig-2200-20261204    gcc-11.5.0 smatch
+mips        randconfig-r2105-20261204    gcc-16.2.0 cocci
+mips        randconfig-r2304-20261204    clang-22   sparse
+mips        randconfig-r2306-20261204    clang-22   sparse
+nios2        randconfig-2000-20261204    clang-24
+nios2        randconfig-2000-20261204    gcc-11.5.0
+nios2        randconfig-2001-20261204    clang-24
+nios2        randconfig-2001-20261204    gcc-9.5.0
+nios2        randconfig-2200-20261204    gcc-8.5.0  smatch
+nios2       randconfig-r2305-20261204    gcc-11.5.0 sparse
+openrisc     randconfig-2000-20261204    gcc-15.3.0
+openrisc     randconfig-2001-20261204    gcc-13.5.0
+openrisc     randconfig-2002-20261204    gcc-16.2.0
+openrisc     randconfig-2200-20261204    gcc-9.5.0  smatch
+openrisc    randconfig-r2104-20261204    gcc-16.2.0 cocci
+openrisc    randconfig-r2301-20261204    gcc-16.2.0 sparse
+parisc       randconfig-2000-20261204    clang-24
+parisc       randconfig-2000-20261204    gcc-9.5.0
+parisc       randconfig-2001-20261204    clang-24
+parisc       randconfig-2001-20261204    gcc-8.5.0
+parisc       randconfig-2200-20261204    gcc-11.5.0 smatch
+parisc      randconfig-r2106-20261204    gcc-12.5.0 cocci
+parisc      randconfig-r2302-20261204    gcc-9.5.0  sparse
+powerpc      randconfig-2000-20261204    clang-17
+powerpc      randconfig-2001-20261204    clang-17
+powerpc      randconfig-2002-20261204    clang-17
+powerpc      randconfig-2200-20261204    clang-24   smatch
+powerpc64    randconfig-2000-20261204    clang-17
+powerpc64    randconfig-2001-20261204    clang-17
+powerpc64    randconfig-2002-20261204    clang-17
+powerpc64   randconfig-r2106-20261204    gcc-10.5.0 cocci
+riscv        randconfig-2000-20261204    clang-24
+riscv        randconfig-2001-20261204    gcc-8.5.0
+riscv        randconfig-2002-20261204    clang-24
+riscv        randconfig-2003-20261204    gcc-8.5.0
+riscv        randconfig-2004-20261204    clang-17
+riscv        randconfig-2005-20261204    clang-24
+riscv        randconfig-2200-20261204    gcc-8.5.0  smatch
+riscv       randconfig-r2102-20261204    gcc-16.2.0 cocci
+riscv       randconfig-r2108-20261204    gcc-12.5.0 cocci
+s390         randconfig-2000-20261204    clang-24
+s390         randconfig-2001-20261204    gcc-16.2.0
+s390         randconfig-2002-20261204    gcc-8.5.0
+s390         randconfig-2003-20261204    gcc-8.5.0
+s390         randconfig-2004-20261204    gcc-10.5.0
+s390         randconfig-2005-20261204    clang-24
+s390         randconfig-2200-20261204    gcc-8.5.0  smatch
+s390        randconfig-r2301-20261204    gcc-9.5.0  sparse
+sh           randconfig-2000-20261204    gcc-11.5.0
+sh           randconfig-2001-20261204    gcc-16.2.0
+sh           randconfig-2002-20261204    gcc-16.2.0
+sh           randconfig-2003-20261204    gcc-13.5.0
+sh           randconfig-2004-20261204    gcc-11.5.0
+sh           randconfig-2005-20261204    gcc-9.5.0
+sh           randconfig-2200-20261204    gcc-9.5.0  smatch
+sh          randconfig-r2104-20261204    gcc-16.2.0 cocci
+sh          randconfig-r2300-20261204    gcc-9.5.0  sparse
+sparc        randconfig-2000-20261204    gcc-14
+sparc        randconfig-2001-20261204    gcc-14
+sparc        randconfig-2200-20261204    gcc-16.2.0 smatch
+sparc64      randconfig-2000-20261204    gcc-14
+sparc64      randconfig-2001-20261204    gcc-14
+sparc64      randconfig-2200-20261204    gcc-8.5.0  smatch
+sparc64     randconfig-r2108-20261204    clang-20   cocci
+sparc64     randconfig-r2308-20261204    clang-22   sparse
+um           randconfig-2000-20261204    gcc-14
+um           randconfig-2001-20261204    gcc-14
+um           randconfig-2200-20261204    clang-21   smatch
+um          randconfig-r2100-20261204    clang-24   cocci
+um          randconfig-r2103-20261204    gcc-14     cocci
+um          randconfig-r2307-20261204    clang-24   sparse
+x86_64                          kexec    clang-22
+x86_64       randconfig-2000-20261204    clang-22
+x86_64       randconfig-2001-20261204    clang-22
+x86_64       randconfig-2002-20261204    gcc-14
+x86_64       randconfig-2003-20261204    clang-22
+x86_64       randconfig-2004-20261204    gcc-14
+x86_64       randconfig-2005-20261204    gcc-14
+x86_64       randconfig-2100-20261204    gcc-14     cocci
+x86_64       randconfig-2101-20261204    gcc-14     cocci
+x86_64       randconfig-2102-20261204    clang-22   cocci
+x86_64       randconfig-2103-20261204    clang-22   cocci
+x86_64       randconfig-2104-20261204    clang-22   cocci
+x86_64       randconfig-2105-20261204    gcc-14     cocci
+x86_64       randconfig-2200-20261204    clang-22   smatch
+x86_64       randconfig-2300-20261204    gcc-14     sparse
+x86_64       randconfig-2301-20261204    gcc-14     sparse
+x86_64       randconfig-2302-20261204    gcc-14     sparse
+x86_64      randconfig-r2111-20261204    gcc-12.5.0 cocci
+x86_64      randconfig-r2111-20261204    gcc-14     cocci
+x86_64      randconfig-r2304-20261204    gcc-9.5.0  sparse
+x86_64      randconfig-r2310-20261204    clang-22   sparse
+x86_64      randconfig-r2311-20261204    gcc-14     sparse
+x86_64                       rhel-9.4    clang-22
+x86_64                   rhel-9.4-bpf    clang-22
+x86_64                  rhel-9.4-func    clang-22
+x86_64            rhel-9.4-kselftests    clang-22
+x86_64                 rhel-9.4-kunit    clang-22
+x86_64                   rhel-9.4-ltp    clang-22
+x86_64                  rhel-9.4-rust    clang-22
+xtensa       randconfig-2000-20261205    gcc-16.2.0
+xtensa       randconfig-2001-20261205    gcc-14.4.0
+xtensa       randconfig-2200-20261204    gcc-11.5.0 smatch
+xtensa      randconfig-r2110-20261204    gcc-12.5.0 cocci
+xtensa      randconfig-r2303-20261204    gcc-16.2.0 sparse
+
 -- 
-2.43.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
