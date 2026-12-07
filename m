@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670025;
-	b=PiloxVdqlES+ZWa7bcHa6LzWfXOP0ZHPMW6LL7Q+tHUHi9CYWN8SH/Wm90vqMZnCue43
-	 BikgOCDBasBXpr+xU9lgbSNEBIR1gT03ENENQ0PA6xpZ6wrQ9477grqvuFe9DCllrA/0s
-	 watYyXc17k9QWhLkIAz4XkZiRO9JcJScREVp0+SRQPQIkFLgbQ9pkSxAipujfKi/oyG+U
-	 pfUeucehygXeX2r9Bwx6BIGB02WpyBuuB3mmcdD7Ebe022YU4LDlrnB10kZvf1aHM6Ozs
-	 9W2yExSGVCyyGJc3CL9z8uzqJsmpGY6FjYViyNKXoCThLjKT42YL6nqGgagtm7Ikxmw==
+	t=1796670065;
+	b=ZWMmXZKuKinPeeXdw/VqsDwH5sRnvQlYZjYhNmIbrBFnsfqbhN9NYXwA6cb+4HD7mzJp
+	 Ld82VUBwKE919UE7D+phQF+qenQIWrLzZqmyq8ZB5cDSpPvUXxQkwjpah7EkWhfAXbsKs
+	 IC3mi4SO8B9l/1TerSJKEqYiDSYxiWX/CMfOlOS1/dbF8twyq8mwialWuwM7Kh19vyRK0
+	 PlAYDBKLPi1QUiJ0yMLhROk3+136UETGcn5/H+WMY4fxw5PluARTMK9ovQ5HQ7W5lGOzZ
+	 ceCRFdshdma7HbtY5S8CnUoGj0+Tk9cVpC8OquHcEBfthHGFLEm7boiZrv9Oj54h/Ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670065;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Autocrypt:Organization:Content-Type:
 	 User-Agent:MIME-Version;
-	bh=JCF4prfP0KhKCH3POGrJi1dWSMuNYn4M06nYwXbd3gA=;
-	b=lZKS3VghvkXEI3qAItvRWkACpOv+pCgVZhljSfIEpwXGddiS/wI8MqXvPPUxQmWvika4
-	 jFwfwgvxIMm5lTD9Cqvzu3ZYjGweDXS8p39FZMujTSy28cxyymSsYCRbLuOMn+VOKj9dG
-	 XwzzHzRrk8i30B1p9oTuS29YxB2Ob4QTtZwwiV+ci13CRzxtg3nMZGGryyC08WaXlKTXo
-	 94Niwd8Uuo1PQ2SYhyCTD05mvywn4Do6EEjqgkx9MkLC6OMiEmGO5wiYwWOlQfJAyaZ+2
-	 8sDO9qGST6KbGwNXOzsre4TjoqKP2COLd1v9Ww3opyA5eb6/wIE+JXRBfiHpdP3qnZw==
+	bh=kmFR/154FRp2pmDiHTNR0QdANZ17dVr7ylMGotklx30=;
+	b=DqKjpcV0D3vNv+BswMnaWAKdusvpRjlsCCBQ8U8tnhatS9/3WjEjmY5SEzHzC85JtRwU
+	 0Dmbvi2dVt8quLqdE1TMx6+ma/GD99gTTcL04SGZzd1JJn63L4NeHlKNfN9AUGl4sdeha
+	 +VF+YybtTs7YKAgFXiat8p87jnaBq23ys9vaUFg9lgKUw6PlwLY6hT1s8RjzNVnEVTSAX
+	 F1Ulv8pU6Epp4M53wV+AClV2ffh89Tut/j4S6SEUHKeGvN4fAL7/5bgpqedepFSScic2w
+	 WzLzcwjR0KSOE4z3YuRwyDgg4ILqg+xkDH8ki4l/0fPuv2FcYQSo+CoNDAvfukDk+Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=n7AqpDdQ;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=V+pHbzKN;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3EEA606A31D;
-	Mon,  7 Dec 2026 19:00:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3EEA606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D660E606A32D;
+	Mon,  7 Dec 2026 19:01:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D660E606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=n7AqpDdQ
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=V+pHbzKN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796670015;
-	bh=duJnYpadt3ziD/wbyDYdduowJVeuwc7omTmKc4vQibY=;
+	s=mail; t=1796670063;
+	bh=MJbMLQ9dp+N83WbQY0KyhIAz9ipVDTSYh8NBKoqUGHQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=n7AqpDdQDuSP25rIUeZpK2HGoul6cQWfAuYa0P3DfwPrWoKYLiGyeZ0lMYcf1rbxO
-	 aFf1xm/fpA+EfrN5Xd8CuIRGfPRMoR6cVDAax/fr8geU0bN2CiiqjIDbf6xFZytYTb
-	 9w67CFon94e8N2roM4FSoER5ykitirZGgSPEafSJWnk4ta40/H1x1qSuvpx7KmMgV4
-	 fJDcsRi5kxepZe3waFxhlcQ1kGTt7SqfgIQBfACJNq3NAr/aMvBgEyRE9/R0ESyEvH
-	 mwzrfrOswU+sRUVm++OJX9vSsBqru3QvS0Hi4Mokh6GeXvIZkg8ddom2z9hEHY+bD9
-	 R4zS2AO7LFJPQ==
+	b=V+pHbzKNqbV+AUHNvz6ZL24nalKTTkltEZkHywzPC5UcRG4lvx/B2i1FffW+foSej
+	 J/VIF3TZtfA00li1i2UrDYjF+4SuJXumFRe+3thEaAkVIst3LNmemEtaYVUI3TTonA
+	 nJegvUE0UtqZOeiAtQ6ZSG9yhexVWGOAL9IgEO6IQVfJz9zLHzpxxrb47qnifhDcdt
+	 IfGT7FQFr/HYKH7gWBhdUzk2yCSilz4STDIw36iwKLF9txRmaYgRviMgLfFDdMb/Ms
+	 qM78zVtksTaxD4Ex+pQZSaQtNod8iKGZwdMre07TLDiPr3nhd1z6GwghyWFt2m6ZB5
+	 eyME/UBW7Bplg==
 Received: from [100.64.0.214] (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange secp256r1)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id AE69317E0B59;
-	Mon, 07 Dec 2026 20:00:13 +0100 (CET)
-Message-ID: <aef4b2b21ad99586b54af1349c411a96abd24261.camel@collabora.com>
-Subject: Re: [PATCH 1/2] media: verisilicon: Match the VPU981 line stride
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id D0D6917E010E;
+	Mon, 07 Dec 2026 20:01:01 +0100 (CET)
+Message-ID: <f8608d9ed9920d8f0162742614e0922a6a47897b.camel@collabora.com>
+Subject: Re: [PATCH 2/2] media: verisilicon: av1: Lower the VPU981 minimum
+ size to 16x16
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
 To: aiyengar1990@gmail.com, Benjamin Gaignard
  <benjamin.gaignard@collabora.com>,  Philipp Zabel <p.zabel@pengutronix.de>,
@@ -60,10 +61,10 @@ To: aiyengar1990@gmail.com, Benjamin Gaignard
 Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
 	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
 	stable@vger.kernel.org
-Date: Mon, 07 Dec 2026 14:00:11 -0500
-In-Reply-To: <20261204-av1-ref-stride-v1-1-5d86fb6d6858@gmail.com>
+Date: Mon, 07 Dec 2026 14:01:01 -0500
+In-Reply-To: <20261204-av1-ref-stride-v1-2-5d86fb6d6858@gmail.com>
 References: <20261204-av1-ref-stride-v1-0-5d86fb6d6858@gmail.com>
-	 <20261204-av1-ref-stride-v1-1-5d86fb6d6858@gmail.com>
+	 <20261204-av1-ref-stride-v1-2-5d86fb6d6858@gmail.com>
 Autocrypt: addr=nicolas.dufresne@collabora.com; prefer-encrypt=mutual;
  keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
  /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
@@ -79,7 +80,7 @@ Autocrypt: addr=nicolas.dufresne@collabora.com; prefer-encrypt=mutual;
  bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
 Organization: Collabora Canada
 Content-Type: multipart/signed; micalg="pgp-sha512";
-	protocol="application/pgp-signature"; boundary="=-sX0M1fuU+S3Os22wuhuK"
+	protocol="application/pgp-signature"; boundary="=-KwCp4xUcBCJX8ZPVgb+M"
 User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
@@ -91,194 +92,55 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
---=-sX0M1fuU+S3Os22wuhuK
+--=-KwCp4xUcBCJX8ZPVgb+M
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-
-Hi,
 
 Le vendredi 04 d=C3=A9cembre 2026 =C3=A0 07:12 +0000, Arun Iyengar via B4 R=
 elay a
 =C3=A9crit=C2=A0:
 > From: Arun Iyengar <aiyengar1990@gmail.com>
 >=20
-> The VPU981 writes its 4x4 tile rows with a line stride of
-> ALIGN(ALIGN(width, 8) * depth, 128) / 8 bytes. The driver took the
-> stride from the width rounded up to 16 pixels, without alignment:
->=20
-> - 10-bit widths that are not a multiple of 64 got a shorter stride, so
->   the luma overran the chroma and the chroma the motion vectors.
->   av1-1-b10-23-film_grain-50 (352x288) decodes wrong from its second
->   frame.
-> - 10-bit widths that are not a multiple of 16 can get a longer one:
->   NV15_4L4 at 328x288 has bytesperline 420, the decoder uses 416.
->=20
-> Align the 4L4 strides to 16 bytes and round the AV1 and 4L4 widths up to
-> 8 pixels. The post-processed formats keep their 16 pixel step, so check
-> the frame size against the reference format, which can now be narrower.
+> Frames below the 64x64 format minimum are decoded today, with the line
+> stride of their own width. For frames narrower than 49 pixels the stride
+> of the 64 pixel wide format does not match that.
 >=20
 > Fixes: 003afda97c65 ("media: verisilicon: Enable AV1 decoder on rk3588")
 > Cc: stable@vger.kernel.org # 7.2+
 > Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+
+Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+
 > ---
-> For stable: hantro_av1.c and its size check are not in 7.4 or older;
-> drop that hunk there.
-> ---
->  drivers/media/platform/verisilicon/hantro.h          |  2 ++
->  drivers/media/platform/verisilicon/hantro_av1.c      |  8 ++++----
->  drivers/media/platform/verisilicon/hantro_v4l2.c     | 10 ++++++----
->  drivers/media/platform/verisilicon/rockchip_vpu_hw.c |  8 +++++---
->  4 files changed, 17 insertions(+), 11 deletions(-)
+>  drivers/media/platform/verisilicon/rockchip_vpu_hw.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 >=20
-> diff --git a/drivers/media/platform/verisilicon/hantro.h b/drivers/media/=
-platform/verisilicon/hantro.h
-> index 1efa032506e1..8597a8611d8d 100644
-> --- a/drivers/media/platform/verisilicon/hantro.h
-> +++ b/drivers/media/platform/verisilicon/hantro.h
-> @@ -285,6 +285,7 @@ struct hantro_ctx {
->   * @frmsize:=09Supported range of frame sizes (only for bitstream format=
-s).
->   * @postprocessed: Indicates if this format needs the post-processor.
->   * @match_depth: Indicates if format bit depth must match video bit dept=
-h
-> + * @stride_align: Byte alignment of the line stride written by the decod=
-er
->   */
->  struct hantro_fmt {
->  =09char *name;
-> @@ -296,6 +297,7 @@ struct hantro_fmt {
->  =09struct v4l2_frmsize_stepwise frmsize;
->  =09bool postprocessed;
->  =09bool match_depth;
-> +=09u8 stride_align;
->  };
-> =20
->  struct hantro_reg {
-> diff --git a/drivers/media/platform/verisilicon/hantro_av1.c b/drivers/me=
-dia/platform/verisilicon/hantro_av1.c
-> index 2e79de145f48..d83a182f8a28 100644
-> --- a/drivers/media/platform/verisilicon/hantro_av1.c
-> +++ b/drivers/media/platform/verisilicon/hantro_av1.c
-> @@ -413,13 +413,13 @@ int hantro_av1_prepare_run(struct hantro_ctx *ctx)
->  =09/*
->  =09 * The frame size comes from userspace. The decoder writes a frame of
->  =09 * that size, upscaled to upscaled_width, into buffers that are made
-> -=09 * for the CAPTURE format, so the frame has to fit in that format. As
-> +=09 * for the reference format, so the frame has to fit in that format. =
-As
->  =09 * the format is within the limits of the decoder, this also keeps th=
-e
->  =09 * frame height in the range the tile column buffers can be sized for=
-.
->  =09 */
-> -=09if (ctrls->frame->frame_width_minus_1 >=3D ctx->dst_fmt.width ||
-> -=09    ctrls->frame->frame_height_minus_1 >=3D ctx->dst_fmt.height ||
-> -=09    ctrls->frame->upscaled_width > ctx->dst_fmt.width)
-> +=09if (ctrls->frame->frame_width_minus_1 >=3D ctx->ref_fmt.width ||
-> +=09    ctrls->frame->frame_height_minus_1 >=3D ctx->ref_fmt.height ||
-> +=09    ctrls->frame->upscaled_width > ctx->ref_fmt.width)
->  =09=09return -EINVAL;
-> =20
->  =09ctrls->film_grain =3D
-> diff --git a/drivers/media/platform/verisilicon/hantro_v4l2.c b/drivers/m=
-edia/platform/verisilicon/hantro_v4l2.c
-> index 8d9545423c65..d6e5834e39ab 100644
-> --- a/drivers/media/platform/verisilicon/hantro_v4l2.c
-> +++ b/drivers/media/platform/verisilicon/hantro_v4l2.c
-> @@ -141,8 +141,9 @@ hantro_set_reference_frames_format(struct hantro_ctx =
-*ctx)
->  =09ctx->ref_fmt.height =3D ctx->src_fmt.height;
-> =20
->  =09v4l2_apply_frmsize_constraints(&ctx->ref_fmt.width, &ctx->ref_fmt.hei=
-ght, &fmt->frmsize);
-> -=09return v4l2_fill_pixfmt_mp(&ctx->ref_fmt, fmt->fourcc,
-> -=09=09=09=09   ctx->ref_fmt.width, ctx->ref_fmt.height);
-> +=09return v4l2_fill_pixfmt_mp_aligned(&ctx->ref_fmt, fmt->fourcc,
-> +=09=09=09=09=09   ctx->ref_fmt.width, ctx->ref_fmt.height,
-> +=09=09=09=09=09   fmt->stride_align ?: 1);
-
-Can't you default stride_align to 1 instead of repeating that?
-
->  }
-> =20
->  const struct hantro_fmt *
-> @@ -364,8 +365,9 @@ static int hantro_try_fmt(const struct hantro_ctx *ct=
-x,
-> =20
->  =09if (!coded) {
->  =09=09/* Fill remaining fields */
-> -=09=09v4l2_fill_pixfmt_mp(pix_mp, fmt->fourcc, pix_mp->width,
-> -=09=09=09=09    pix_mp->height);
-> +=09=09v4l2_fill_pixfmt_mp_aligned(pix_mp, fmt->fourcc, pix_mp->width,
-> +=09=09=09=09=09    pix_mp->height,
-> +=09=09=09=09=09    fmt->stride_align ?: 1);
->  =09=09if (ctx->vpu_src_fmt->fourcc =3D=3D V4L2_PIX_FMT_H264_SLICE &&
->  =09=09    !hantro_needs_postproc(ctx, fmt))
->  =09=09=09pix_mp->plane_fmt[0].sizeimage +=3D
 > diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drive=
 rs/media/platform/verisilicon/rockchip_vpu_hw.c
-> index 614d54e3a8ef..1248f9086ff1 100644
+> index 1248f9086ff1..f3e7c881d85b 100644
 > --- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
 > +++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-> @@ -330,10 +330,11 @@ static const struct hantro_fmt rockchip_vpu981_dec_=
-fmts[] =3D {
->  =09=09.fourcc =3D V4L2_PIX_FMT_NV12_4L4,
->  =09=09.codec_mode =3D HANTRO_MODE_NONE,
->  =09=09.match_depth =3D true,
-> +=09=09.stride_align =3D 16,
->  =09=09.frmsize =3D {
->  =09=09=09.min_width =3D ROCKCHIP_VPU981_MIN_SIZE,
->  =09=09=09.max_width =3D FMT_4K_WIDTH,
-> -=09=09=09.step_width =3D MB_DIM,
-> +=09=09=09.step_width =3D 8,
+> @@ -19,7 +19,7 @@
+>  #define RK3066_ACLK_MAX_FREQ (300 * 1000 * 1000)
+>  #define RK3288_ACLK_MAX_FREQ (400 * 1000 * 1000)
+> =20
+> -#define ROCKCHIP_VPU981_MIN_SIZE 64
+> +#define ROCKCHIP_VPU981_MIN_SIZE 16
+> =20
+>  /*
+>   * Supported formats.
 
-the macro was to give it a meaning, can you de-hadcode it?
-
->  =09=09=09.min_height =3D ROCKCHIP_VPU981_MIN_SIZE,
->  =09=09=09.max_height =3D FMT_4K_HEIGHT,
->  =09=09=09.step_height =3D MB_DIM,
-> @@ -343,10 +344,11 @@ static const struct hantro_fmt rockchip_vpu981_dec_=
-fmts[] =3D {
->  =09=09.fourcc =3D V4L2_PIX_FMT_NV15_4L4,
->  =09=09.codec_mode =3D HANTRO_MODE_NONE,
->  =09=09.match_depth =3D true,
-> +=09=09.stride_align =3D 16,
->  =09=09.frmsize =3D {
->  =09=09=09.min_width =3D ROCKCHIP_VPU981_MIN_SIZE,
->  =09=09=09.max_width =3D FMT_4K_WIDTH,
-> -=09=09=09.step_width =3D MB_DIM,
-> +=09=09=09.step_width =3D 8,
-
-You did not explain why you moved from 16 to 8, and no something like 4.
-Its also hardcoded.
-
-Nicolas
-
->  =09=09=09.min_height =3D ROCKCHIP_VPU981_MIN_SIZE,
->  =09=09=09.max_height =3D FMT_4K_HEIGHT,
->  =09=09=09.step_height =3D MB_DIM,
-> @@ -359,7 +361,7 @@ static const struct hantro_fmt rockchip_vpu981_dec_fm=
-ts[] =3D {
->  =09=09.frmsize =3D {
->  =09=09=09.min_width =3D ROCKCHIP_VPU981_MIN_SIZE,
->  =09=09=09.max_width =3D FMT_4K_WIDTH,
-> -=09=09=09.step_width =3D MB_DIM,
-> +=09=09=09.step_width =3D 8,
->  =09=09=09.min_height =3D ROCKCHIP_VPU981_MIN_SIZE,
->  =09=09=09.max_height =3D FMT_4K_HEIGHT,
->  =09=09=09.step_height =3D MB_DIM,
-
---=-sX0M1fuU+S3Os22wuhuK
+--=-KwCp4xUcBCJX8ZPVgb+M
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: This is a digitally signed message part
 Content-Transfer-Encoding: 7bit
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaxcCOwAKCRDZQZRRKWBy
-9MbgAQDCUJ4pvoDyfO/5Il8N71SuZxGnN0Lkz+E+iw/AXcCssQD/fkRtWolzsC04
-DNDSf55UTf6zFYZ2zbXFT8lXkjcT3gE=
-=VeBD
+iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaxcCbQAKCRDZQZRRKWBy
+9GKUAP99WCuxY0GdfAXKiTugj9lvhOXoQR7DwynrOLRunDdTiAEApebEjiyBnSe3
+fRAFApNzPPw4Gzo0Ct2c+A0a69n6sgM=
+=VIjf
 -----END PGP SIGNATURE-----
 
---=-sX0M1fuU+S3Os22wuhuK--
+--=-KwCp4xUcBCJX8ZPVgb+M--
