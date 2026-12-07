@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796637030;
-	b=dftXqqmjw0CeB+J+3S36ihlKjVIlxuVbhilgMaBJnpG63N6/BRZnB1arNnOsBd16/nhA
-	 Gh5SNiN4KnNcbLC7k5KDb2MwE+w9JFobhufAcyJ8EIRgTdcQmq/I6gXzF0roy/gYn8E7L
-	 fY5P3w9/8ddf+JFx0CIaYwGW0AkM8RaOS7+esZz6R2fjKrljOP4RgYM8NYXCoNp5OSLG4
-	 SVWUKfgzybh4Z69Azf1IjTqFdpJVlxfV+x3wn8CtbZqT436vxJ6U9Bk1xzDLaJAmzM2x3
-	 4tUx8OGpNWNHPNGEZy7yEzBBWkj+IAIqcpdmCQlOWt4/ZNbuiIn8XkkZ21HQSGOOAkQ==
+	t=1796637031;
+	b=wRgHltQi+eVpICEpFbNj+cLmUhaNaVES+lCUc6aDnQhbOGlyBhV1tGkT0UQIF6E6DpBO
+	 Z10WpVheIwz8UeQiiCU/z6l9bDq+DICoDWyophSFgtW3jn2D/ppRtuypZ1lNuo1w5R2vb
+	 gwE7NKz0hpmIfCk5w7vSarq4cdN2qr+/OlTM2Jepw7lBMK3dRFHFu2rHVVGh25QxWVXEC
+	 7UVfozO+bei9PeApw2KuOc7FMrvPq5i00z6ard4UwzKxx8i8XuYHeXuhxVbVVGXD9GUJY
+	 frpoH0VsCCdWhOIetMfXp9KLUjGEy7RGUwhRQh0WGeBVLOqURBzNm8oXqzJ61MHUJtQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796637030;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796637031;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3HQkdF+6GVHVhXGkW8uSp7nZNiL2SLB4UuniruSxMKw=;
-	b=RLKCR9b1oC7kN7wc5Y+CoOp12CN3o8ITQ7S3dmaUPIhgpxWwreMpuI5CODxRIZbImxQh
-	 Od0fGzvZ4SrAVBr0PFZSUZIh6wa77Il6fYDAJfmw1sYNl5T4ZH6hBoTy49+Kh8URbA46N
-	 ZHSg2xHpKMQPUbWq620JiOP4S84x4JyBD17axca3ydykyXgxFMwhX7UiYnVVWVP/oSZgL
-	 Pps63E4WwO1HoHU7q0AbagthkWyNkjcN/7hxUOt8WgslSj0zW4oD9hNcwG/Ge9ZnIEcyg
-	 0mCTYhseQvbixKhSQBtaZwUC+Q6O5GET68vQz+hvV2NoCidyG8NsikY000KsnAk7LPA==
+	bh=RLS/jgeLOKWzdwCj4pd6cH1OV040FEIUeXWjXTT8HNQ=;
+	b=fO1n7U0IcOSGwzzup+aIBd+raBn7LW413REqugaQ8k68tnQDRAe/iLTnftiKPzxg7fZ5
+	 byJXPqlswT/vxEU/J+1jfmI55SPaYJ6AUcqwVkyiU25v7C5Suv+G2E4tsEMrL+M8Lpv5o
+	 0gkDu49Q0GulH9s9KeElTnaxzzOBMeUUR/f10ZOMwKhXoSwZ0AiEVaXqEaBqZMx5Ol5Z0
+	 Kd8DI6VmuCTUHoLuzBi++OMgyQQj7NKXDxy119wgCmZJQ0W+LNIz9BHLnEibmehxzMQs9
+	 SYc9PhzV4h/Iot8CDTMczg/se7pB3EEesQlWQKaJmo//7RL/mfctu6alLJRR8l29X4w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwHC7N9U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lN9I9buU;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A1A606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3422606A321;
 	Mon,  7 Dec 2026 09:50:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwHC7N9U
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lN9I9buU
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796637030;
-	b=bA07NkcU/8Ar0rqg7Y89ikNmBr4c9OURenEcsWqt4Va1ENbpdVUQnyl1ETCL1sw6ZO6k
-	 udbRzLw6JEnOR+Uorir320Bdmu8fHkR05n5Crzu2H/4eL3lnxbkbeLoDVXJx3k/KPBLoa
-	 HxOtyozyJHdH4pNsv5buEYxhb9Ts3UqBEMj6LEnqVuvSsm+J2YLrGrlvI/OtbamO1WWGu
-	 kiqw2xSCoe4UMjajOoVKo6pMdxhcc4cdpb84gfB0xM1708quxNHV9uXNd1wxuSroju018
-	 H4/enthDsw0kyIYcwk4HjKHg2wR10fN4krWhZr8CammGYTQ3ICKbNDcxMag1OMgBQng==
+	b=dStheRNYT4tPkJEj2zBi4ZJPNazEf3pOQrRiK8SMLkquN1YtlRL5/gqOdWPee35BGtrU
+	 6CsvPTP4C48yrYDqMXSNW1N3Ex92SIP7Z4N/uHJ17VH35FfoZaEkTDkCnfdJcRbfxuH62
+	 lY7surjyVP3WE4qtvtWsy689vvodgVVEVJxLLAu5g3LG5q/LVggQHpszK66QPCFToebD4
+	 tH7wX3eF7fWxcmXQYsg8wicygFlNdD+Soj86SMaWwpu94traMaezgBjPqGC/KmPPvqq0q
+	 yV675pihlyhyibL7ausN5GmaeQ8t6Eij5doSczd9YbTj0QpOBQ0QDIoTfhbCyJwO8fA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796637030;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3HQkdF+6GVHVhXGkW8uSp7nZNiL2SLB4UuniruSxMKw=;
-	b=a/E5cdJUQx06Tr4rqzdN5m0CUGjA1BaROAp/i6FH7mBBFk2C7Fy0tlwfI3BjU7zc+wbV
-	 f4J1WCbx/CjBCSiRg/HZeWDBbWj3/dsCFESvSaXIOLJ43LoWx7eZIIAe6BURusLjOlrZs
-	 zF3BrfeCxSHffi8WCKFJRPcvDYEDWTdMbgylB/nsdlD/mXdgIHV1mBol/Lk2QDRZn7M2Q
-	 tjjJdI/1O7aQI25oAcmZSNlHziyhabRYxTQTduchdPBzEnYUMXLe3Z5Vu3p5NMZ1zEj/P
-	 XXRcls82Ru426hf54N+gFUCfNgwFesk4Pc1WGi+U4EmDYvcS72ufsZkYCJ9SO+gpkkg==
+	bh=RLS/jgeLOKWzdwCj4pd6cH1OV040FEIUeXWjXTT8HNQ=;
+	b=V43m8e2Ij4+/8BR3Y9xjPt7nB6q4l0kuMPoGuj7yyglnMzJmW5tVhDyJS1RGyuEHsMq8
+	 D9CFhwMKkbPFpqJgyUCYykEA38F5Qejzw2ohnXSTqsAJE7ojcKdpiu4/mk8SwobLfnRTM
+	 D4RNbMP74z4p5tJu9QX12tuXuYTzOBxTAzT7vsMPUPMOApQniH5V80cNS92Z/JyX5t35X
+	 iBVNIJ87izCQgwTYMUEQs/Ucm1kLN7YxqUxm4LW86NWVeqf49XDg0VOxXlGm1zPQK9KIE
+	 eBhYbdXhXpOsX02IPedIkUFCzp21XUdmkWrNBV8uBGScSCSD4D2buUqhzEagd2gCfkg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0E2F51F0093B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 3C86C1F00A07;
 	Mon,  7 Dec 2026 09:50:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796637030;
-	bh=3HQkdF+6GVHVhXGkW8uSp7nZNiL2SLB4UuniruSxMKw=;
+	bh=RLS/jgeLOKWzdwCj4pd6cH1OV040FEIUeXWjXTT8HNQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=IwHC7N9UG4kF2n8XNmq5W+DDdV1NIpfAeh0JJwxIfO3y34hFWdkaTMzKnnqw8JM1t
-	 MSEesc04j2RlE1nOLgNjyZxDOu31Rb0YoJmQuIOvX1qzLbvjEMfOmMVJypiWzKCh66
-	 2/E9y2FC4I3ccBSJkCVqOvzzWiX9Ts/Dfeowg4TyT0IHbaTllzbZGrLUpNSfkVH03h
-	 8jxymoDY4U/Y6bR6caBpPvy4FwhSUtI6V3wULqaf+8d12wEu8MgkoeVG+V1OFtVBCZ
-	 PFJo0Aa0mMVRTWayaicJmGOOgs/1rPgo0abn9C+y84SEhXHejWDyHYsAC3M3M/hueU
-	 fas6izh6kJ9uw==
+	b=lN9I9buU1U6D7hczwUYM5GzI42ekH1bAMFPtvruV2x2knACLUhodYU9UBd2RdLSWt
+	 NIG19pdNFcWW6XdWhsvX5DpCsXemz/S0gtFsfNB2HtJWYw7V2YPe7ZZzEwOxyLWVgg
+	 OEm/IF8o+7V2eVaSQKs5BL3xMmyoknPTEogu/Gwxkfbx7qtRzQoXHD49NqwEoCi99w
+	 28pGx/z3u6ecWq1WTNjBgdckkl6LEaHyhrPOgI6V+ePFPyRb+eyjnmPopXP0sT8rmA
+	 vA3AN8YjQ9BxnBGouAn6Vg59dMy7++aKemNCWgwpJc1Gl1dC+frIO6ejenqDjwOuMp
+	 8Sn5jeao0bmVw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8A6F550C21;
+	by lkml.kernel.org (Postfix) with ESMTP id B791950C29;
 	Mon,  7 Dec 2026 09:50:29 +0000 (UTC)
 From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
-Date: Mon, 07 Dec 2026 09:50:22 +0000
-Subject: [PATCH RESEND v4 1/2] dt-bindings: media: meson6-ir: Add Amlogic
- A9 IR compatible
+Date: Mon, 07 Dec 2026 09:50:23 +0000
+Subject: [PATCH RESEND v4 2/2] arm64: dts: amlogic: a9: Add IR controller
+ support
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-a9-ir-v4-1-59697b0e7109@amlogic.com>
+Message-Id: <20261207-a9-ir-v4-2-59697b0e7109@amlogic.com>
 References: <20261207-a9-ir-v4-0-59697b0e7109@amlogic.com>
 In-Reply-To: <20261207-a9-ir-v4-0-59697b0e7109@amlogic.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
@@ -95,14 +95,13 @@ To: Mauro Carvalho Chehab <mchehab@kernel.org>,
  Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Xianwei Zhao <xianwei.zhao@amlogic.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+ linux-kernel@vger.kernel.org, Xianwei Zhao <xianwei.zhao@amlogic.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796637027; l=1145;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796637027; l=2083;
  i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
- bh=rmPAoSNSZx5LMEoeF/b4E+Q1f6fRs3+ubaclp6Z1pc8=;
- b=0GE9NfxbsseDoBHTiSoN74DX7/6MkoAepiND9+tk8CCGN0Dn/2js79wxuM4gCK1pGYzaDCh9R
- +Lkb5rPQO+fCUzL2UOVgfTTSn89FUOvJog/CSVzz8BU0Af21ynuDquF
+ bh=uVqKmngtre8D85X97L1agM7jjiKqs/7e0xWwzs/gfjw=;
+ b=yaNpOYAXX+570f+PJBdA1of/2/LtmUO98geUJUVoe08kp/Objs+i5LIPL0c5XqtVnbexQe985
+ z83KHJWn37pDwBo3UkpB6qXvse5WV9OGmnR4pnY6a2TS3i8HS43zkLy
 X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
  pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
 X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
@@ -113,33 +112,65 @@ Content-Transfer-Encoding: 7bit
 
 From: Xianwei Zhao <xianwei.zhao@amlogic.com>
 
-Document the Amlogic A9 IR controller compatible string. The A9 IR
-controller shares the same implementation as the Meson S4 IR block,
-so add "amlogic,a9-ir" with "amlogic,meson-s4-ir" as the fallback
-compatible.
+Add the IR controller node for the Amlogic A9 SoC and describe the
+corresponding remote input pin configuration.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Reviewed-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Enable the IR controller on the Amlogic A9 A311Y3 BY401 board with the
+proper pinctrl setting.
+
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
 ---
- Documentation/devicetree/bindings/media/amlogic,meson6-ir.yaml | 4 ++++
- 1 file changed, 4 insertions(+)
+ arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts |  6 ++++++
+ arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi             | 14 ++++++++++++++
+ 2 files changed, 20 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/media/amlogic,meson6-ir.yaml b/Documentation/devicetree/bindings/media/amlogic,meson6-ir.yaml
-index 0f95fe8dd9ac..db9387e43eff 100644
---- a/Documentation/devicetree/bindings/media/amlogic,meson6-ir.yaml
-+++ b/Documentation/devicetree/bindings/media/amlogic,meson6-ir.yaml
-@@ -23,6 +23,10 @@ properties:
-       - items:
-           - const: amlogic,meson-gx-ir
-           - const: amlogic,meson-gxbb-ir
-+      - items:
-+          - enum:
-+              - amlogic,a9-ir
-+          - const: amlogic,meson-s4-ir
+diff --git a/arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts b/arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts
+index a6b380ca47a5..389c9de3dc3c 100644
+--- a/arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts
++++ b/arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts
+@@ -38,3 +38,9 @@ secmon_reserved: secmon@5000000 {
+ &uart_b {
+ 	status = "okay";
+ };
++
++&ir {
++	status = "okay";
++	pinctrl-0 = <&remote_input_ao_pins>;
++	pinctrl-names = "default";
++};
+diff --git a/arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi
+index 91f4cf319b0d..b1766ea57c2a 100644
+--- a/arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi
++++ b/arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi
+@@ -246,6 +246,13 @@ test_n: gpio@c0 {
+ 					#gpio-cells = <2>;
+ 					gpio-ranges = <&aobus_pinctrl 0 (AMLOGIC_GPIO_TEST_N<<8) 1>;
+ 				};
++
++				func-ir-in {
++					remote_input_ao_pins: group-remote-input-ao-pins {
++						pinmux = <AML_PINMUX(AMLOGIC_GPIO_D, 5, 1)>;
++						bias-disable;
++					};
++				};
+ 			};
  
-   reg:
-     maxItems: 1
+ 			gpio_ao_intc: interrupt-controller@4080 {
+@@ -259,6 +266,13 @@ gpio_ao_intc: interrupt-controller@4080 {
+ 					394 395 396 397 398 399 400 401 402 403>;
+ 			};
+ 
++			ir: ir@14080 {
++				compatible = "amlogic,a9-ir", "amlogic,meson-s4-ir";
++				reg = <0x0 0x14080 0x0 0x30>;
++				interrupts = <GIC_SPI 413 IRQ_TYPE_EDGE_RISING>;
++				status = "disabled";
++			};
++
+ 			uart_b: serial@1e000 {
+ 				compatible = "amlogic,a9-uart",
+ 					     "amlogic,meson-s4-uart";
 
 -- 
 2.52.0
