@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796647599;
-	b=mHBMG2h0RCrfyOyclWxxvTz7r17UiuX1o4yiJAC0uGkCmxfWyREzCCukWQixgaF/74E0
-	 eaQAhG8uk/FXtcJUvptXdVBzlCeNF5+Ku9hR2HHFsywW9fjbdQYQ+pS0buv1G5WY8O+uN
-	 FCxc1qWk/Od91LJ8jx1S0EymuenmDVfPtBAYK9/bQPMHi4eqZaerSml701PshsfWtKP8N
-	 05PHR+xbAYcjhRQGwxidpl+X8lY9cO6w9bPSOOYGh5xMYfJw0FHdt7q8Wl50xLJViY10h
-	 kz0j/AwODw82XbczZ0hkhOUG2Zr+3y0cPwgxknYgmT8Uc9yNrth5ZwklBGMLyCqh2IQ==
+	b=a3rIK8zNy3kBytWLMIFBFrA+sGWDQaYxkYoeUNh+EGOpi9QA5KdVFv2vN5GNaIbPUfOS
+	 /h0a6eAgaJIPEnSUQAm94xs1kDcp89n0CV/w87pkasjk9K9iklwMueBFKZtaE6HNfyl7p
+	 fztxAIpZfDGjVdEU0HYaOgrIHvqzbwCKKXpC104+Wq9nvBzKmqgzYG5nF3mFZKUyCb5w8
+	 fRIEk6Es8H9Gw+m/8SQNtcRn74idY0eDnLuwvUEa7nWMfWr7RAdsejTNYAkn8kyxqYV7m
+	 rPlWjUdAouXHrChpFL26bDvYDwDPs4eCrr0m5sS1igDNvwNUNQgDSYpe45nDznsmXig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796647599;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,60 +13,60 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
 	 Organization:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=bQeMuqlVw8PtXATnsX7AGqyHDqpmLXsmUX9X/ee/VhM=;
-	b=qDnNv0fY/kBFcxaTbFULM9w48CGciEVKOjmJkUWooM4zfGpeIPjev0bzO2A9FN83cIzE
-	 4FeYMNBed1K4/8f6+SONWTV1ZHex0kuFna/q9rbtzG5E4jfPNFTLI2qWoG+DZJtzizBx5
-	 0V2omLodMzpI0AaNtgUG0gTTqq905Kh/vklqRxOqb1OT01CIj8eA8RQk3UhGw5mGO3SdV
-	 c3k4Vk/gUqrQy+9If9jZCkTykbU02FKBQaO1Xpz59q24L2bb3uep5bxu4FR66RfH4539E
-	 5uzMSTDcWPC0+q1+CqqE+1peaam8nEFuowiRMzF4rfMk4UwDcIdjtsxC0b5yZ9SebrA==
+	bh=Fdd8rTYAXPnPQWLDqMzSJwQfd+7mLVegZnH1sjDnNqU=;
+	b=SKvXkawGWMjfeNI39TmJqa9/tmQDhYrpzA4um3qn21DthDNo43RmZQBWL1cu79bVEeuy
+	 JlvSnHeDpTH264jzPB6p1LZcI9FhlBziYNoOFsS0nP1k61aQyRJTe4USHbotXCDFO3PS5
+	 OpIyjNUTFjqznwXAXVBkAfaG+c/sWqLYyQ3xV9fsnirTFGUJtJaTRJgP8bT++f2NW6GJT
+	 vxUAxSwRAxsJayk0lQQ65hcvq0UZQNTJMH19gP/yDpDg8VrMCczadOY55AL2tv0V8T3iE
+	 0lQeBNgQ8Um6kRCq06y4ohJXrT5nvoZ2t2a/Xcc/orYM8PuZUWqe2M9VwHjtCEkFh2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K+m+C4zM;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FAMX1sKW;
 	arc=none smtp.remote-ip=198.175.65.21
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D460606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39B5D606A6B5
 	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 12:46:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D460606A336
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39B5D606A6B5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K+m+C4zM
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FAMX1sKW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796647599; x=1828183599;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=bQeMuqlVw8PtXATnsX7AGqyHDqpmLXsmUX9X/ee/VhM=;
-  b=K+m+C4zMyDXHfB/Fu2kWjjqYlxgf6Y6d7te+Q3g1omKU/pQKGLtgQE6j
-   dU3JOAovxOEVaZ8r4q4hGlawPiGk6ALWWI+g+nUmDNyQWof8SnYVgQ4bk
-   /cB/lNKNvQd78EM98uzyQn3rwSWR/E3MFGknYHAn098GD7SQHb++fjDAl
-   75btDCu7pov3lELN/sKY8BJ/Ggr2z1MmSV5mvN4df71u7ARBwhOaBy0B1
-   w2xKgag/p/AJm7eVmJHSx2jxHFtyrZExa5nAvYy9r/6FzMwwxCvtUVew2
-   Cg4J5CmYJQpqMAHxoieddVMyeayzCUeBBRAUfnpeq1TYCCMdvaC+GcCQK
+  bh=Fdd8rTYAXPnPQWLDqMzSJwQfd+7mLVegZnH1sjDnNqU=;
+  b=FAMX1sKW9Hn3I2MvViPepYDkfGHlzLofE2SyWjP/wIC64x2fvXg6XnBf
+   AVSYmEsDwofOYB5ktSi6yvnlyvMmF7wqmScRNczqpQCea5d5W2UJR2gV2
+   i2JDhgR0nStLN4Jhvt9e7VWMhvFjHaSMYHWclSVXVkyTkApNmP3Npsjvp
+   9qigMghRigazZaCGdWdJDO/gpdqscb/ZLXk1mu5E1vQ56ar1+2tURgCWw
+   vTm9MnsMByVlMFuBoLjqWN6a3uEFMnl7pG0dSy5RtNt9fk8KOXuZNSXpy
+   lcCKtRldV/xnXNQP8S/hQPoYJ1pXMu3PdRJfXXyGQ+sDQ2VpiBnycn+Us
    Q==;
-X-CSE-ConnectionGUID: 1iFO0ayyQEy0EdJ7eUje5w==
-X-CSE-MsgGUID: ty3WxrgkTdqVwCQja/7Yvg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5659105"
+X-CSE-ConnectionGUID: M3L4wOL8Q3q263Ux7FrtXg==
+X-CSE-MsgGUID: Wa60uWilSQW/U3ZkjAmgHA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5659122"
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5659105"
+   d="scan'208";a="5659122"
 Received: from orviesa005.jf.intel.com ([10.64.159.145])
   by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:46:35 -0800
-X-CSE-ConnectionGUID: Qvy6DLzORLSMoriTjas9Yw==
-X-CSE-MsgGUID: u6TCMIhFRF6wTZNoVMUqWA==
+X-CSE-ConnectionGUID: OJ/AGpBgTYWXlptZCzxUjg==
+X-CSE-MsgGUID: YEQCawBpT5qBCwlxKJ/D6Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14495408"
+   d="scan'208";a="14495411"
 Received: from conormcd-mobl2.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.228])
   by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:46:27 -0800
 Received: from punajuuri.localdomain (unknown [192.168.240.130])
-	by kekkonen.fi.intel.com (Postfix) with ESMTP id D902F122BE1;
+	by kekkonen.fi.intel.com (Postfix) with ESMTP id CC4541229A3;
 	Mon, 07 Dec 2026 14:46:17 +0200 (EET)
 Received: from sailus by punajuuri.localdomain with local (Exim 4.98.2)
 	(envelope-from <sakari.ailus@linux.intel.com>)
-	id 1xaY6Y-00000001HFR-1eDZ;
+	id 1xaY6Y-00000001HFF-1Qz5;
 	Mon, 07 Dec 2026 14:46:06 +0200
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
 From: Sakari Ailus <sakari.ailus@linux.intel.com>
@@ -102,9 +102,9 @@ Cc: hans@jjverkuil.nl,
 	Antti Laakso <antti.laakso@linux.intel.com>,
 	"Bajpai, Manik" <manik.bajpai@intel.com>,
 	Divyamani Tripathi <divyamani.tripathi@intel.com>
-Subject: [PATCH v14 09/67] media: uapi: Add generic raw pixelformats for 10, 12 and 14 bits
-Date: Mon,  7 Dec 2026 14:45:08 +0200
-Message-ID: <20261207124606.304453-10-sakari.ailus@linux.intel.com>
+Subject: [PATCH v14 06/67] media: v4l: Remove generic metadata format definitions higher than 16 bpp
+Date: Mon,  7 Dec 2026 14:45:05 +0200
+Message-ID: <20261207124606.304453-7-sakari.ailus@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207124606.304453-1-sakari.ailus@linux.intel.com>
 References: <20261207124606.304453-1-sakari.ailus@linux.intel.com>
@@ -119,181 +119,280 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add generic raw pixelformats for bit depths 10, 12 and 14 unpacked to 16
-bits.
+We do not have any devices using these formats yet so postpone adding them
+for now. The formats weren't exposed to userspace so this does not affect
+the UAPI.
 
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 ---
- .../media/v4l/pixfmt-raw-generic.rst          | 123 +++++++++++++++++-
- drivers/media/v4l2-core/v4l2-ioctl.c          |   3 +
- include/uapi/linux/videodev2.h                |   3 +
- 3 files changed, 126 insertions(+), 3 deletions(-)
+ .../media/v4l/metafmt-generic.rst             | 175 +-----------------
+ .../media/pci/intel/ipu6/ipu6-isys-video.c    |   2 -
+ drivers/media/v4l2-core/v4l2-ioctl.c          |   6 -
+ include/uapi/linux/videodev2.h                |   3 -
+ 4 files changed, 1 insertion(+), 185 deletions(-)
 
-diff --git a/Documentation/userspace-api/media/v4l/pixfmt-raw-generic.rst b/Documentation/userspace-api/media/v4l/pixfmt-raw-generic.rst
-index 254f8f18c7c5..8901db4d700d 100644
---- a/Documentation/userspace-api/media/v4l/pixfmt-raw-generic.rst
-+++ b/Documentation/userspace-api/media/v4l/pixfmt-raw-generic.rst
-@@ -1,8 +1,8 @@
- .. SPDX-License-Identifier: GPL-2.0 OR GFDL-1.1-no-invariants-or-later
+diff --git a/Documentation/userspace-api/media/v4l/metafmt-generic.rst b/Documentation/userspace-api/media/v4l/metafmt-generic.rst
+index 23f69e1a1afa..e9a7b1cca6a8 100644
+--- a/Documentation/userspace-api/media/v4l/metafmt-generic.rst
++++ b/Documentation/userspace-api/media/v4l/metafmt-generic.rst
+@@ -2,7 +2,7 @@
+ .. c:namespace:: V4L
  
--************************************************************************************************************************************
--V4L2_PIX_FMT_RAW_8 ('RAW8'), V4L2_PIX_FMT_RAW_CSI2_10 ('RACA'), V4L2_PIX_FMT_RAW_CSI2_12 ('RACC'), V4L2_PIX_FMT_RAW_CSI2_14 ('RACE')
--************************************************************************************************************************************
-+******************************************************************************************************************************************************************************************************************************
-+V4L2_PIX_FMT_RAW_8 ('RAW8'), V4L2_PIX_FMT_RAW_CSI2_10 ('RACA'), V4L2_PIX_FMT_RAW_CSI2_12 ('RACC'), V4L2_PIX_FMT_RAW_CSI2_14 ('RACE'), V4L2_PIX_FMT_RAW_10 ('RAWA'), V4L2_PIX_FMT_RAW_12 ('RAWC'), V4L2_PIX_FMT_RAW_14 ('RAWE')
-+******************************************************************************************************************************************************************************************************************************
+ ********************************************************************************************************************************************************************************************************************************************************************************
+-V4L2_META_FMT_GENERIC_8 ('MET8'), V4L2_META_FMT_GENERIC_CSI2_10 ('MC1A'), V4L2_META_FMT_GENERIC_CSI2_12 ('MC1C'), V4L2_META_FMT_GENERIC_CSI2_14 ('MC1E'), V4L2_META_FMT_GENERIC_CSI2_16 ('MC1G'), V4L2_META_FMT_GENERIC_CSI2_20 ('MC1K'), V4L2_META_FMT_GENERIC_CSI2_24 ('MC1O')
++V4L2_META_FMT_GENERIC_8 ('MET8'), V4L2_META_FMT_GENERIC_CSI2_10 ('MC1A'), V4L2_META_FMT_GENERIC_CSI2_12 ('MC1C'), V4L2_META_FMT_GENERIC_CSI2_14 ('MC1E')
+ ********************************************************************************************************************************************************************************************************************************************************************************
  
  
- Generic line-based raw image data formats
-@@ -173,3 +173,120 @@ Each cell is one byte. "P" denotes a pixel.
-         P\ :sub:`11 bits 5--2` (bits 3--0)
-       - P\ :sub:`31 bits 5--0` (bits 7--2),
-         P\ :sub:`21 bits 5--4` (bits 1--0)
-+
-+.. _v4l2-pix-fmt-raw-10:
-+
-+V4L2_PIX_FMT_RAW_10
-+-------------------
-+
-+V4L2_PIX_FMT_RAW_10 contains 10-bit image data, with each two consecutive
-+bytes forming a pixel value. This format is typically used by CSI-2 receivers
-+with a source that transmits MEDIA_BUS_FMT_RAW_10 and the CSI-2 receiver writes
-+the received data to memory unpacked.
-+
-+**Byte Order Of V4L2_PIX_FMT_RAW_10.**
-+Each cell is one byte. "P" denotes a pixel.
-+
-+.. tabularcolumns:: |p{2.4cm}|p{1.2cm}|p{1.2cm}|p{1.2cm}|p{1.2cm}|p{1.2cm}|p{1.2cm}|p{1.2cm}|p{1.2cm}|
-+
-+.. flat-table:: Sample 4x2 Image Frame
-+    :header-rows:  0
-+    :stub-columns: 0
-+    :widths: 12 8 8 8 8 8 8 8 8
-+
-+    * - start + 0:
-+      - P\ :sub:`00 bits 7--0`
-+      - P\ :sub:`00 bits 9--8` (bits 1--0)
-+      - P\ :sub:`10 bits 7--0`
-+      - P\ :sub:`10 bits 9--8` (bits 1--0)
-+      - P\ :sub:`20 bits 7--0`
-+      - P\ :sub:`20 bits 9--8` (bits 1--0)
-+      - P\ :sub:`30 bits 7--0`
-+      - P\ :sub:`30 bits 9--8` (bits 1--0)
-+    * - start + 8:
-+      - P\ :sub:`01 bits 7--0`
-+      - P\ :sub:`01 bits 9--8` (bits 1--0)
-+      - P\ :sub:`11 bits 7--0`
-+      - P\ :sub:`11 bits 9--8` (bits 1--0)
-+      - P\ :sub:`21 bits 7--0`
-+      - P\ :sub:`21 bits 9--8` (bits 1--0)
-+      - P\ :sub:`31 bits 7--0`
-+      - P\ :sub:`31 bits 9--8` (bits 1--0)
-+
-+.. _v4l2-pix-fmt-raw-12:
-+
-+V4L2_PIX_FMT_RAW_12
-+-------------------
-+
-+V4L2_PIX_FMT_RAW_12 contains 12-bit image data, with each two consecutive
-+bytes forming a pixel value. This format is typically used by CSI-2 receivers
-+with a source that transmits MEDIA_BUS_FMT_RAW_12 and the CSI-2 receiver writes
-+the received data to memory unpacked.
-+
-+**Byte Order Of V4L2_PIX_FMT_RAW_12.**
-+Each cell is one byte. "P" denotes a pixel.
-+
-+.. tabularcolumns:: |p{2.4cm}|p{1.2cm}|p{1.2cm}|p{1.2cm}|p{1.2cm}|p{1.2cm}|p{1.2cm}|p{1.2cm}|p{1.2cm}|
-+
-+.. flat-table:: Sample 4x2 Image Frame
-+    :header-rows:  0
-+    :stub-columns: 0
-+    :widths: 12 8 8 8 8 8 8 8 8
-+
-+    * - start + 0:
-+      - P\ :sub:`00 bits 7--0`
-+      - P\ :sub:`00 bits 11--8` (bits 3--0)
-+      - P\ :sub:`10 bits 7--0`
-+      - P\ :sub:`10 bits 11--8` (bits 3--0)
-+      - P\ :sub:`20 bits 7--0`
-+      - P\ :sub:`20 bits 11--8` (bits 3--0)
-+      - P\ :sub:`30 bits 7--0`
-+      - P\ :sub:`30 bits 11--8` (bits 3--0)
-+    * - start + 8:
-+      - P\ :sub:`01 bits 7--0`
-+      - P\ :sub:`01 bits 11--8` (bits 3--0)
-+      - P\ :sub:`11 bits 7--0`
-+      - P\ :sub:`11 bits 11--8` (bits 3--0)
-+      - P\ :sub:`21 bits 7--0`
-+      - P\ :sub:`21 bits 11--8` (bits 3--0)
-+      - P\ :sub:`31 bits 7--0`
-+      - P\ :sub:`31 bits 11--8` (bits 3--0)
-+
-+.. _v4l2-pix-fmt-raw-14:
-+
-+V4L2_PIX_FMT_RAW_14
-+-------------------
-+
-+V4L2_PIX_FMT_RAW_14 contains 14-bit image data, with each two consecutive
-+bytes forming a pixel value. This format is typically used by CSI-2 receivers
-+with a source that transmits MEDIA_BUS_FMT_RAW_14 and the CSI-2 receiver writes
-+the received data to memory unpacked.
-+
-+**Byte Order Of V4L2_PIX_FMT_RAW_14.**
-+Each cell is one byte. "P" denotes a pixel.
-+
-+.. tabularcolumns:: |p{2.4cm}|p{1.2cm}|p{1.2cm}|p{1.2cm}|p{1.2cm}|p{1.2cm}|p{1.2cm}|p{1.2cm}|p{1.2cm}|
-+
-+.. flat-table:: Sample 4x2 Image Frame
-+    :header-rows:  0
-+    :stub-columns: 0
-+    :widths: 12 8 8 8 8 8 8 8 8
-+
-+    * - start + 0:
-+      - P\ :sub:`00 bits 7--0`
-+      - P\ :sub:`00 bits 13--8` (bits 5--0)
-+      - P\ :sub:`10 bits 7--0`
-+      - P\ :sub:`10 bits 13--8` (bits 5--0)
-+      - P\ :sub:`20 bits 7--0`
-+      - P\ :sub:`20 bits 13--8` (bits 5--0)
-+      - P\ :sub:`30 bits 7--0`
-+      - P\ :sub:`30 bits 13--8` (bits 5--0)
-+    * - start + 8:
-+      - P\ :sub:`01 bits 7--0`
-+      - P\ :sub:`01 bits 13--8` (bits 5--0)
-+      - P\ :sub:`11 bits 7--0`
-+      - P\ :sub:`11 bits 13--8` (bits 5--0)
-+      - P\ :sub:`21 bits 7--0`
-+      - P\ :sub:`21 bits 13--8` (bits 5--0)
-+      - P\ :sub:`31 bits 7--0`
-+      - P\ :sub:`31 bits 13--8` (bits 5--0)
+@@ -23,10 +23,6 @@ V4L2_META_FMT_GENERIC_8
+ The V4L2_META_FMT_GENERIC_8 format is a plain 8-bit metadata format. This format
+ is used on CSI-2 for 8 bits per :term:`Data Unit`.
+ 
+-Additionally it is used for 16 bits per Data Unit when two bytes of metadata are
+-packed into one 16-bit Data Unit. Otherwise the 16 bits per pixel dataformat is
+-:ref:`V4L2_META_FMT_GENERIC_CSI2_16 <v4l2-meta-fmt-generic-csi2-16>`.
+-
+ **Byte Order Of V4L2_META_FMT_GENERIC_8.**
+ Each cell is one byte. "M" denotes a byte of metadata.
+ 
+@@ -62,11 +58,6 @@ as-is.
+ The packing of the data follows the MIPI CSI-2 specification and the padding of
+ the data is defined in the MIPI CCS specification.
+ 
+-This format is also used in conjunction with 20 bits per :term:`Data Unit`
+-formats that pack two bytes of metadata into one Data Unit. Otherwise the
+-20 bits per pixel dataformat is :ref:`V4L2_META_FMT_GENERIC_CSI2_20
+-<v4l2-meta-fmt-generic-csi2-20>`.
+-
+ This format is little endian.
+ 
+ **Byte Order Of V4L2_META_FMT_GENERIC_CSI2_10.**
+@@ -106,11 +97,6 @@ as-is.
+ The packing of the data follows the MIPI CSI-2 specification and the padding of
+ the data is defined in the MIPI CCS specification.
+ 
+-This format is also used in conjunction with 24 bits per :term:`Data Unit`
+-formats that pack two bytes of metadata into one Data Unit. Otherwise the
+-24 bits per pixel dataformat is :ref:`V4L2_META_FMT_GENERIC_CSI2_24
+-<v4l2-meta-fmt-generic-csi2-24>`.
+-
+ This format is little endian.
+ 
+ **Byte Order Of V4L2_META_FMT_GENERIC_CSI2_12.**
+@@ -180,162 +166,3 @@ Each cell is one byte. "M" denotes a byte of metadata and "x" a byte of padding.
+       - x
+       - x
+       - x
+-
+-.. _v4l2-meta-fmt-generic-csi2-16:
+-
+-V4L2_META_FMT_GENERIC_CSI2_16
+------------------------------
+-
+-V4L2_META_FMT_GENERIC_CSI2_16 contains 8-bit generic metadata packed in 16-bit
+-Data Units, with one padding byte after every byte of metadata. This format is
+-typically used by CSI-2 receivers with a source that transmits
+-MEDIA_BUS_FMT_META_16 and the CSI-2 receiver writes the received data to memory
+-as-is.
+-
+-The packing of the data follows the MIPI CSI-2 specification and the padding of
+-the data is defined in the MIPI CCS specification.
+-
+-Some devices support more efficient packing of metadata in conjunction with
+-16-bit image data. In that case the dataformat is
+-:ref:`V4L2_META_FMT_GENERIC_8 <v4l2-meta-fmt-generic-8>`.
+-
+-This format is little endian.
+-
+-**Byte Order Of V4L2_META_FMT_GENERIC_CSI2_16.**
+-Each cell is one byte. "M" denotes a byte of metadata and "x" a byte of padding.
+-
+-.. tabularcolumns:: |p{2.4cm}|p{1.2cm}|p{.8cm}|p{1.2cm}|p{.8cm}|p{1.2cm}|p{.8cm}|p{1.2cm}|p{.8cm}|
+-
+-.. flat-table:: Sample 4x2 Metadata Frame
+-    :header-rows:  0
+-    :stub-columns: 0
+-    :widths: 12 8 8 8 8 8 8 8 8
+-
+-    * - start + 0:
+-      - M\ :sub:`00`
+-      - x
+-      - M\ :sub:`10`
+-      - x
+-      - M\ :sub:`20`
+-      - x
+-      - M\ :sub:`30`
+-      - x
+-    * - start + 8:
+-      - M\ :sub:`01`
+-      - x
+-      - M\ :sub:`11`
+-      - x
+-      - M\ :sub:`21`
+-      - x
+-      - M\ :sub:`31`
+-      - x
+-
+-.. _v4l2-meta-fmt-generic-csi2-20:
+-
+-V4L2_META_FMT_GENERIC_CSI2_20
+------------------------------
+-
+-V4L2_META_FMT_GENERIC_CSI2_20 contains 8-bit generic metadata packed in 20-bit
+-Data Units, with alternating one or two padding bytes after every byte of
+-metadata. This format is typically used by CSI-2 receivers with a source that
+-transmits MEDIA_BUS_FMT_META_20 and the CSI-2 receiver writes the received data
+-to memory as-is.
+-
+-The packing of the data follows the MIPI CSI-2 specification and the padding of
+-the data is defined in the MIPI CCS specification.
+-
+-Some devices support more efficient packing of metadata in conjunction with
+-16-bit image data. In that case the dataformat is
+-:ref:`V4L2_META_FMT_GENERIC_CSI2_10 <v4l2-meta-fmt-generic-csi2-10>`.
+-
+-This format is little endian.
+-
+-**Byte Order Of V4L2_META_FMT_GENERIC_CSI2_20.**
+-Each cell is one byte. "M" denotes a byte of metadata and "x" a byte of padding.
+-
+-.. tabularcolumns:: |p{2.4cm}|p{1.2cm}|p{1.2cm}|p{1.2cm}|p{1.2cm}|p{1.8cm}|p{1.2cm}|p{1.2cm}|p{1.2cm}|p{1.2cm}|p{1.8cm}
+-
+-.. flat-table:: Sample 4x2 Metadata Frame
+-    :header-rows:  0
+-    :stub-columns: 0
+-    :widths: 12 8 8 8 8 8 8 8 8 8 8
+-
+-    * - start + 0:
+-      - M\ :sub:`00`
+-      - x
+-      - M\ :sub:`10`
+-      - x
+-      - x
+-      - M\ :sub:`20`
+-      - x
+-      - M\ :sub:`30`
+-      - x
+-      - x
+-    * - start + 10:
+-      - M\ :sub:`01`
+-      - x
+-      - M\ :sub:`11`
+-      - x
+-      - x
+-      - M\ :sub:`21`
+-      - x
+-      - M\ :sub:`31`
+-      - x
+-      - x
+-
+-.. _v4l2-meta-fmt-generic-csi2-24:
+-
+-V4L2_META_FMT_GENERIC_CSI2_24
+------------------------------
+-
+-V4L2_META_FMT_GENERIC_CSI2_24 contains 8-bit generic metadata packed in 24-bit
+-Data Units, with two padding bytes after every byte of metadata. This format is
+-typically used by CSI-2 receivers with a source that transmits
+-MEDIA_BUS_FMT_META_24 and the CSI-2 receiver writes the received data to memory
+-as-is.
+-
+-The packing of the data follows the MIPI CSI-2 specification and the padding of
+-the data is defined in the MIPI CCS specification.
+-
+-Some devices support more efficient packing of metadata in conjunction with
+-16-bit image data. In that case the dataformat is
+-:ref:`V4L2_META_FMT_GENERIC_CSI2_12 <v4l2-meta-fmt-generic-csi2-12>`.
+-
+-This format is little endian.
+-
+-**Byte Order Of V4L2_META_FMT_GENERIC_CSI2_24.**
+-Each cell is one byte. "M" denotes a byte of metadata and "x" a byte of padding.
+-
+-.. tabularcolumns:: |p{2.4cm}|p{1.2cm}|p{.8cm}|p{.8cm}|p{1.2cm}|p{.8cm}|p{.8cm}|p{1.2cm}|p{.8cm}|p{.8cm}|p{1.2cm}|p{.8cm}|p{.8cm}|
+-
+-.. flat-table:: Sample 4x2 Metadata Frame
+-    :header-rows:  0
+-    :stub-columns: 0
+-    :widths: 12 8 8 8 8 8 8 8 8 8 8 8 8
+-
+-    * - start + 0:
+-      - M\ :sub:`00`
+-      - x
+-      - x
+-      - M\ :sub:`10`
+-      - x
+-      - x
+-      - M\ :sub:`20`
+-      - x
+-      - x
+-      - M\ :sub:`30`
+-      - x
+-      - x
+-    * - start + 12:
+-      - M\ :sub:`01`
+-      - x
+-      - x
+-      - M\ :sub:`11`
+-      - x
+-      - x
+-      - M\ :sub:`21`
+-      - x
+-      - x
+-      - M\ :sub:`31`
+-      - x
+-      - x
+diff --git a/drivers/media/pci/intel/ipu6/ipu6-isys-video.c b/drivers/media/pci/intel/ipu6/ipu6-isys-video.c
+index 655728e16500..4c16f739c5a4 100644
+--- a/drivers/media/pci/intel/ipu6/ipu6-isys-video.c
++++ b/drivers/media/pci/intel/ipu6/ipu6-isys-video.c
+@@ -105,8 +105,6 @@ const struct ipu6_isys_pixelformat ipu6_isys_pfmts[] = {
+ 	  IPU6_FW_ISYS_FRAME_FORMAT_RAW10, true },
+ 	{ V4L2_META_FMT_GENERIC_CSI2_12, 12, 12, MEDIA_BUS_FMT_META_12,
+ 	  IPU6_FW_ISYS_FRAME_FORMAT_RAW12, true },
+-	{ V4L2_META_FMT_GENERIC_CSI2_16, 16, 16, MEDIA_BUS_FMT_META_16,
+-	  IPU6_FW_ISYS_FRAME_FORMAT_RAW16, true },
+ };
+ 
+ const struct ipu6_isys_pixelformat *
 diff --git a/drivers/media/v4l2-core/v4l2-ioctl.c b/drivers/media/v4l2-core/v4l2-ioctl.c
-index f8fafcc01923..f25b84ec97de 100644
+index 3cc0e57b5744..f8fafcc01923 100644
 --- a/drivers/media/v4l2-core/v4l2-ioctl.c
 +++ b/drivers/media/v4l2-core/v4l2-ioctl.c
-@@ -1438,6 +1438,9 @@ static void v4l_fill_fmtdesc(struct v4l2_fmtdesc *fmt)
- 	case V4L2_PIX_FMT_RAW_CSI2_10:	descr = "10-bit Raw, CSI-2 Packed"; break;
- 	case V4L2_PIX_FMT_RAW_CSI2_12:	descr = "12-bit Raw, CSI-2 Packed"; break;
- 	case V4L2_PIX_FMT_RAW_CSI2_14:	descr = "14-bit Raw, CSI-2 Packed"; break;
-+	case V4L2_PIX_FMT_RAW_10:	descr = "10-bit Raw"; break;
-+	case V4L2_PIX_FMT_RAW_12:	descr = "12-bit Raw"; break;
-+	case V4L2_PIX_FMT_RAW_14:	descr = "14-bit Raw"; break;
- 	case V4L2_PIX_FMT_RAW_CRU20:	descr = "14-bit Raw CRU Packed"; break;
- 	case V4L2_PIX_FMT_SN9C20X_I420:	descr = "GSPCA SN9C20X I420"; break;
- 	case V4L2_PIX_FMT_SPCA501:	descr = "GSPCA SPCA501"; break;
+@@ -1491,9 +1491,6 @@ static void v4l_fill_fmtdesc(struct v4l2_fmtdesc *fmt)
+ 	case V4L2_META_FMT_GENERIC_CSI2_10:	descr = "8-bit Generic Meta, 10b CSI-2"; break;
+ 	case V4L2_META_FMT_GENERIC_CSI2_12:	descr = "8-bit Generic Meta, 12b CSI-2"; break;
+ 	case V4L2_META_FMT_GENERIC_CSI2_14:	descr = "8-bit Generic Meta, 14b CSI-2"; break;
+-	case V4L2_META_FMT_GENERIC_CSI2_16:	descr = "8-bit Generic Meta, 16b CSI-2"; break;
+-	case V4L2_META_FMT_GENERIC_CSI2_20:	descr = "8-bit Generic Meta, 20b CSI-2"; break;
+-	case V4L2_META_FMT_GENERIC_CSI2_24:	descr = "8-bit Generic Meta, 24b CSI-2"; break;
+ 
+ 	default:
+ 		/* Compressed formats */
+@@ -1581,9 +1578,6 @@ static void v4l_fill_fmtdesc(struct v4l2_fmtdesc *fmt)
+ 		case V4L2_META_FMT_GENERIC_CSI2_10:
+ 		case V4L2_META_FMT_GENERIC_CSI2_12:
+ 		case V4L2_META_FMT_GENERIC_CSI2_14:
+-		case V4L2_META_FMT_GENERIC_CSI2_16:
+-		case V4L2_META_FMT_GENERIC_CSI2_20:
+-		case V4L2_META_FMT_GENERIC_CSI2_24:
+ 			fmt->flags |= V4L2_FMT_FLAG_META_LINE_BASED;
+ 			break;
+ 		default:
 diff --git a/include/uapi/linux/videodev2.h b/include/uapi/linux/videodev2.h
-index 69547497df82..39fc5544bf44 100644
+index c9aa21e1a870..0f0f19364ec1 100644
 --- a/include/uapi/linux/videodev2.h
 +++ b/include/uapi/linux/videodev2.h
-@@ -750,6 +750,9 @@ struct v4l2_pix_format {
- #define V4L2_PIX_FMT_RAW_CSI2_10 v4l2_fourcc('R', 'A', 'C', 'A')
- #define V4L2_PIX_FMT_RAW_CSI2_12 v4l2_fourcc('R', 'A', 'C', 'C')
- #define V4L2_PIX_FMT_RAW_CSI2_14 v4l2_fourcc('R', 'A', 'C', 'E')
-+#define V4L2_PIX_FMT_RAW_10 v4l2_fourcc('R', 'A', 'W', 'A')
-+#define V4L2_PIX_FMT_RAW_12 v4l2_fourcc('R', 'A', 'W', 'C')
-+#define V4L2_PIX_FMT_RAW_14 v4l2_fourcc('R', 'A', 'W', 'E')
+@@ -908,9 +908,6 @@ struct v4l2_pix_format {
+ #define V4L2_META_FMT_GENERIC_CSI2_10	v4l2_fourcc('M', 'C', '1', 'A') /* 10-bit CSI-2 packed 8-bit metadata */
+ #define V4L2_META_FMT_GENERIC_CSI2_12	v4l2_fourcc('M', 'C', '1', 'C') /* 12-bit CSI-2 packed 8-bit metadata */
+ #define V4L2_META_FMT_GENERIC_CSI2_14	v4l2_fourcc('M', 'C', '1', 'E') /* 14-bit CSI-2 packed 8-bit metadata */
+-#define V4L2_META_FMT_GENERIC_CSI2_16	v4l2_fourcc('M', 'C', '1', 'G') /* 16-bit CSI-2 packed 8-bit metadata */
+-#define V4L2_META_FMT_GENERIC_CSI2_20	v4l2_fourcc('M', 'C', '1', 'K') /* 20-bit CSI-2 packed 8-bit metadata */
+-#define V4L2_META_FMT_GENERIC_CSI2_24	v4l2_fourcc('M', 'C', '1', 'O') /* 24-bit CSI-2 packed 8-bit metadata */
+ #endif
  
- /* HSV formats */
- #define V4L2_PIX_FMT_HSV24 v4l2_fourcc('H', 'S', 'V', '3')
+ /* priv field value to indicates that subsequent fields are valid. */
 -- 
 2.47.3
 
