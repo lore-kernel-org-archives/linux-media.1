@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796629613;
-	b=SPoCNEXqzIl6KVyCVpAKCVA+bQLr/cjB1hdS2vwvJvpbwza3+LfkO5PmQd0QGHpVdEd9
-	 Dfd0a69+ss3kxfTTTGAxhV+0Bynv2p9LA59fWaZOOtfmCg17B5GootH+lR2kS/EaQvJf5
-	 AKCqaZMneUQxNbgMSSUzE6wErqLUu+MpOb4jiluKM/8/l17Q+RDW9nezXYr89gz2ofa3Y
-	 /dvOgrCOCw8z+Qz2ugfX1c4LO6HobNJ/Be6eNBdLzbW5zrYumV2oMwHClwKTk3z+zDdWu
-	 2Zrx0qliJtq1ZQESMNnhJDbqodwjgdLZ0n6ms7TPvPPxroD4BCNQIK+piZ/RPlmUd6A==
+	t=1796629820;
+	b=ngsCysH+oKhgounk0ZedptXl7sUrkzxRvWycstnvUX9P+SUfDZTCGwR2n3IVhPmnTUgQ
+	 o7FNlkiLXqvw/u+N5zyhAfcNQDqN9t9Y1C24//K6VKQKW2EzW3pe+xVDoH3+t+xd7y58h
+	 DiQIcreNUNDDmDMUFGUcoBaHp4iV/dvuxFIchQpm0pqUt9HSK4dFxUxFxAED+IWZhI9qx
+	 /QqbxtSVrlVORgYNjRJtJLnL566TSwIRAeJmofuK/iDg4b4/EB9Md7V8mPLcle4IOdO2X
+	 tDaXVsMBJCNvGoa8AP8gb2v7naoroZDpiIql2vlvDjt8KwfyB7UTOfvbe+9fk3l2XHQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796629613;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=iInetpVZ0cB1WObInC/rWK+qFYePYVOY0K13O6TnzQA=;
-	b=NVtOBzIP5p103qDuc+7HWnHc0SHtU2KI75eZIRbGFugRQOM6vJVFHhys/qtwTKDJv7T5
-	 JcTlCvcYtFhvr+5PVNi90t1a5QPl5cWZW50sRzCZixcVmaeKLXzv/pnGDggXdNd8iTso5
-	 +IORQLWCM4LCfWW/fuFZtcFrEsjIB3SnLJSwNFWX/gw+YiNhTI+ozXvC8tmEqKTMrgI2J
-	 DOP2t7s26t1T47VIJ+CsC90A3VcgKy+lnEsXAE+vIPGDxTVPYJWIJzh6pY9GysediAgDq
-	 JQJKCt2ejj5eGTqyNd8FD/qOcF48g4n4AjhK8InqjNk2tP5lntkmbU+VtREJBDZAdmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796629820;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nR8fQ1V0uAEFyPkyH9klAVkvkc4Pdsy3TzeT79ISnr8=;
+	b=j8T2l8K/A0YT8sBWbZzNznrbqR2ticzZP46ZScRwNVtWaG37cF3Nx8JwJZ3JaeRZgufz
+	 mzmYOouPyaTQ9VmHZk4q1pQxXcoHtSHOKx3ptIjkhwYk5n+GAr/0+Or05XcNRqU/JNzh9
+	 QklOL6VQ6QYAIJyEeJ08wtT2jWwYZh+mYPUCKOjyfLSOYbvAWSTDyi2f86bbbgXc6xkuL
+	 kfrDEEOd8zm1D3Yo5xCj2yI/tdFbFs9wPi7zixWFVwWfNbE323sFjjORPNWeeOubfUpHt
+	 NqYy0PBPvBZ8Pa+Sh5NTaZx/rcBcd4fKjc0z5sgHlxNsjdlJGpEr/Q4n0AYcP17J+Eg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ndv6AULb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=drkg7rCX;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D601606A32F;
-	Mon,  7 Dec 2026 07:46:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39CF3606A31D;
+	Mon,  7 Dec 2026 07:50:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ndv6AULb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=drkg7rCX
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796629613;
-	b=dd8nb8InoO9IlHc9QO2zzfavodXmNmEPRqwUd1IK3nCRtx9ddDvnEqGpMtLQWa+DyxOH
-	 UsafRY9EyGBjL6A/9Ww8SNS77qMDP50SEg4bum4kcvMs+uaCbIj5HrxPCKH40osF5zEkQ
-	 jgPSWXQCv2Ytdfw6FQI8C0RXcm/U0HbMRW2l1vDNuz+qYd5eqivx4WzdA7YZ9LpmZkOSI
-	 NBiuhKIhZZlhdS07QN0lO+ti1y8sZsMO7EfzZYbV9SWtQn9v8IukHlCatdR/CsWG0EBOz
-	 tcFBIZB2BPZHhA5IeKt/FfO8lrr+4MU1Gthij/wsJohL+to2NfgZ0IS9racm1IY5Now==
+	t=1796629820;
+	b=VcHjp2ALI99XNahSzXzIWRstAA8Cm4R9mLjBkF5KYBspJ/XDG/uCmD05UMRX1VuS4pdt
+	 pJWFdebhKcq3qFgQyvn6DJSfLJaRY8wyGb278Az3ErByOHIyX+wIZw/3CBVXWURtqx9W6
+	 19cvN9tYOwp3V/ytekXRrJsdzuBAotu+wmgLfgzSbrYuEQDhBkFpx1fh+cy1N2bFTIn08
+	 Thn465dZVroXPpde2SyUgFHsjhlSvmiU9XGocz1/eXrst2mjtLIdE9CC0B3bqYJP6ArZq
+	 iDY9AGg4cohqSjv0s+DsqPfX5BTOkOeyTXGYBj0MzDT0v6UxLdmJbX5SwyLZLN9nS+g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796629613;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=iInetpVZ0cB1WObInC/rWK+qFYePYVOY0K13O6TnzQA=;
-	b=JhF8QIZRk1LF5QHQ7xhrjzAfTkDEYVdZgYKOuz/bnfAI9rf7OkUJgqaHCauVXUjFYXIT
-	 x1D/U4L9QBGQs6q8dAZTB6hlj4n8dqVgBE5dQhclSUxDTk1+87MPQh4XwDn5kuqcLSdoK
-	 o9PrKGIt14GX1bTYs0uY4tAx6Kh6Rn8Y2HYqpZ011NCHD11FaFFN/VfFIn9NV2P/F3/pK
-	 KGOWdEVP2vroVXK75070a6wEZ1uTDmpg6BjtX427kyXfn+GfcgVWOIl0anoubW0gUetXo
-	 kp6wx/Sj35yUjUGO75BrNPesppmF3udhtqI4flXXsB7BsQdsy8jaz1GPD0aRQfhHxog==
+	c=relaxed/relaxed; t=1796629820;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nR8fQ1V0uAEFyPkyH9klAVkvkc4Pdsy3TzeT79ISnr8=;
+	b=YaZSjxgdM+Xlp3jFMt1RRTxEklmjiIr6vIqTmNneSJgN0F0fS1AwFABKI3GtFjImwjxs
+	 jL4kD9LNrDe0C7xI2bAs+nUIqwX8kVWTy+6KJ+/fZ5loI2JXPtlBKG+d3LHEUJpdE2Phk
+	 wD2Bp7NTzRufznpHg6+xqx6zMpodqW17R4i2YW1L0WGGkrbWZ7tTFXB/9Bde67zNiz/gn
+	 A3dw/oxlpI5obfYXj4dhQE/cmIbPl6PmDD+kHq86IvCSslk4iPTA1nSi+Sr2+qnTfVsUo
+	 yh0maBNlrlEnLhNQpxzWXZp5wx/7j9bE+wKHjpQv8mv9oraPjtLlE/FsJhdQ36RkREw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 308C41F00936;
-	Mon,  7 Dec 2026 07:46:52 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 87BCF1F00936;
+	Mon,  7 Dec 2026 07:50:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796629613;
-	bh=iInetpVZ0cB1WObInC/rWK+qFYePYVOY0K13O6TnzQA=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Ndv6AULbbZw6XV6adIwAEISpPNZyLNzF/dblL+fEgO59NdfviD1jRhMhoIJEg1tQD
-	 c48d5wgZr0eTK4J+V7woZgN6t08mcM9gzO4b0ZTAr90VMnDbpyAFVDmOGD0T6IyJ2P
-	 aAmbuK/CXaWI26VWg4+jbwHlQ6trHYup2Prd6/lBUOrQZbndHtJd94lmYVfacsQWKe
-	 Wb35bL/0fjs+pLR9pK0OS4vZu3T7wCvw/67XY5SiAWRtLhaoyttA2kQaDE3gQN2rof
-	 WMMSzH20URtlv7iIp4hKD9XiQGovJIDnlnmTvp+bj3thvrbrlQvV0jartEObsUdTt+
-	 2pJsB0Rnt/MwQ==
+	s=k20260515; t=1796629820;
+	bh=nR8fQ1V0uAEFyPkyH9klAVkvkc4Pdsy3TzeT79ISnr8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=drkg7rCXNtL8ZRQaCci91+cG+q2MeWJCm99M0aBWIZZkY0ZqjDQYe3su83xmdAd7u
+	 kfb2zqlztTbdmsIdSjDHvbM5HJZPwBSpheqgLEbUIq0mWsegnGjbnaL35PyHhf0Nlg
+	 7i0TUPX2bAbl80ZXWANLeTJ0ClJpva3F9JipuBywM3cyTSDjiwECWi4scDgPsH+baY
+	 DJ7Rtrei5hvdH1HwZl31xP/zmqW+FUB2D40cxBxom7qd3GmJPxPcyZsu7hbWM+nIGI
+	 RNO/uA2ISnb8nqZ7CDZ95cRkQTnopmKO9b+rvXPsEgk9H1tDYYF8EHq9PiHBNPAbC8
+	 3uyfpK5a558vw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7FD3E50B6E;
-	Mon,  7 Dec 2026 07:46:51 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id DDC2750B64;
+	Mon,  7 Dec 2026 07:50:18 +0000 (UTC)
 From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
-Subject: [PATCH v5 0/3] media: i2c: ov7251: software reset settle,
- autosuspend, and non-continuous clock
-Date: Mon, 07 Dec 2026 08:46:49 +0100
-Message-Id: <20261207-ov7251-strobe-ncont-v5-0-74e17dbc55d9@gmail.com>
+Date: Mon, 07 Dec 2026 08:50:18 +0100
+Subject: [PATCH] media: i2c: ov13858: clamp minimum analogue and digital
+ gain to 1x
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -85,102 +84,83 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33OTU7DMBAF4KtUXmNkj3/pinsgFvFk0hrRGNnBA
- lW5O3ZZEFURyye9+d5cWaEcqbDj4coy1VhimlswDweG52E+EY9jywwEWCnB8VQdGMnLklMgPmO
- aFy69By2DMSoQa5cfmab4dVNfXn9z+QxvhEuneuMcy5Ly9222yt77f6FKLjjSNHi0KECE59Nli
- O+PmC6sL1TYGn7fgGY8afAhBKu0o3tDbQwl9g3V/0An7DgKctLeG/rPAGH3Dd2MSRsLqHAywWy
- NdV1/AGFLgzSUAQAA
-X-Change-ID: 20261127-ov7251-strobe-ncont-188241b553be
+Message-Id: <20261207-ov13858-min-gain-v1-1-92e5063f7846@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwNz3fwyQ2MLUwvd3Mw83fREIJFqkWxsbJhoYmJgaKEE1FZQlJqWWQE
+ 2MjoWwi8uTcpKTS4BmaNUWwsAEMAk63QAAAA=
+X-Change-ID: 20261207-ov13858-min-gain-e8c331a44018
 To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Jacopo Mondi <jacopo@jmondi.org>, Todor Tomov <todor.too@gmail.com>, 
- Daniel Scally <djrscally@gmail.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Antoine Pichot <antoine.pichot@gmail.com>, 
- Dave Stevenson <dave.stevenson@raspberrypi.com>, 
- linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Robert Ijtsma <robertijtsma@gmail.com>
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Hans de Goede <hansg@kernel.org>, Sergey Lebedev <lsa.uz@pm.me>, 
+ George Neacsu <geocausa@gmail.com>, linux-media@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Robert Ijtsma <robertijtsma@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796629610; l=3267;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796629818; l=2154;
  i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
- bh=HBy59svexxcr8EZM1O/KjG66LOypuNV68rxxCiH2nUQ=;
- b=QYVstTT4EuhugKZ8vEW5En9CKlGuleBg1usbsfdgfek/ZvhLfCcGkBV6w2Ko4smEZVGO458RU
- i5mv8ZvzKK2CigK4c+CmC8JYkYHpERRHgzXqHZFMIrTnLUAANDGdEUQ
+ bh=z1QAV9SSlevNE8F0xILgB617r6inS5ASnu3PHcnzx4g=;
+ b=YZJpH9hG093damSk0Vtd22qw2qONbW+XHP91mdBmnZ2lD6BpR/BPUzMS0/Wrk2MfYloviOSbU
+ Rosi9N1eq4PDFFocpcM8NeZrQWZ0MejNej42zK4T4ZJ/ZPWMWRLi5px
 X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
  pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
 X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
  auth_id=1604
 X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
 Reply-To: robertijtsma@gmail.com
+Content-Transfer-Encoding: 7bit
 
-This series adds three small fixes and Qualcomm SC8180X enablement
-changes for the OmniVision OV7251 sensor driver, rebased on top of
-Antoine Pichot's v3 OV7251 series [1]:
+From: Robert Ijtsma <robertijtsma@gmail.com>
 
-1. Issue software reset (0x0103 = 0x01) explicitly in
-   ov7251_set_power_on() and sleep via fsleep(5 * USEC_PER_MSEC) before
-   writing ov7251_global_init_setting[] so the sensor settles before the
-   common register block is programmed.
-2. Use pm_runtime_put_autosuspend() in ov7251_s_ctrl() and
-   ov7251_s_stream() so the 1000 ms autosuspend window configured in
-   probe is actually honored across stream restarts (preserving the
-   common register state introduced in [1]).
-3. Support V4L2_MBUS_CSI2_NONCONTINUOUS_CLOCK by setting
-   CLOCK_LANE_GATE (BIT(5)) in OV7251_MIPI_CTRL00 (0x4800) during
-   power-on when requested by the CSI-2 endpoint.
+OV13858_ANA_GAIN_MIN and OV13858_DGTL_GAIN_MIN are both set to 0, even
+though unity gain (1.0x) on the OV13858 is 0x80 (128, Q7 fixed-point in
+register 0x3508) for analogue gain and 1024 (0x400, Q10 fixed-point in
+MWB registers 0x5100/0x5102/0x5104) for digital gain.
 
-[1] https://lore.kernel.org/linux-media/20261113024059.1087031-1-antoine.pichot@gmail.com/
+When an auto-exposure / auto-gain loop such as libcamera's SoftISP AGC
+queries V4L2_CID_ANALOGUE_GAIN or V4L2_CID_DIGITAL_GAIN minimum and
+drives gain toward 0 in bright scenes, the sensor outputs black frames.
 
+Clamp OV13858_ANA_GAIN_MIN to 0x80 and OV13858_DGTL_GAIN_MIN to 1024,
+matching ov13b10 and ov08x40. Verified on a Microsoft Surface Pro X SQ2
+(SC8180X).
+
+Fixes: 5fcf092e0c9f ("[media] ov13858: add support for OV13858 sensor")
 Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
 ---
-Changes in v5:
-- Drop patch 3/4 ("media: dt-bindings: ovti,ov7251: allow
-  clock-noncontinuous"); the endpoint schema in ovti,ov7251.yaml already
-  references video-interfaces.yaml with unevaluatedProperties: false
-  (Krzysztof Kozlowski).
-- Link to v4: https://patch.msgid.link/20261206-ov7251-strobe-ncont-v4-0-f4562c3cf5b5@gmail.com
+Note: Sergey Lebedev's in-flight patch ("media: i2c: ov13858: cap
+analogue gain at 15.5x", [1]) touches the adjacent OV13858_ANA_GAIN_MAX
+line.
 
-Changes in v4:
-- Use fsleep(5 * USEC_PER_MSEC) with <linux/time.h> instead of
-  usleep_range(5000, 10000) in patch 1/4 (Andy Shevchenko).
-- Collect Andy Shevchenko's Reviewed-by tag on code patches 1/4, 2/4,
-  and 4/4.
-- Link to v3: https://patch.msgid.link/20261130-ov7251-strobe-ncont-v3-0-cc706dd0e716@gmail.com
+[1] https://lore.kernel.org/linux-media/20261129090413.57128-1-lsa.uz@pm.me/
+---
+ drivers/media/i2c/ov13858.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Changes in v3:
-- Add patch 3/4 documenting clock-noncontinuous on the ovti,ov7251
-  CSI-2 endpoint binding (Sakari Ailus).
-- Collect Antoine Pichot's Tested-by tag on patch 2/4.
-- Link to v2: https://patch.msgid.link/20261128-ov7251-strobe-ncont-v2-0-9428bbb6347e@gmail.com
-
-Based-on: 20261113024059.1087031-1-antoine.pichot@gmail.com
-
-Changes in v2:
-- Rebase onto Antoine Pichot's v3 OV7251 series and drop patch 4/4
-  (V4L2_CID_FLASH_STROBE_OE) in favor of Antoine's strobe control patch
-  (Antoine Pichot).
-- Move the software reset (0x0103 = 0x01) out of
-  ov7251_global_init_setting[] and wait 5-10 ms before writing the
-  global init table rather than after it (Antoine Pichot).
-- Drop redundant pm_runtime_mark_last_busy() calls before
-  pm_runtime_put_autosuspend() and point Fixes tag at commit
-  207f4162f1c9 (Antoine Pichot).
-- Program OV7251_MIPI_CTRL00 non-continuous clock gating once per
-  power-on alongside the global init registers.
-- Link to v1: https://patch.msgid.link/20261127-ov7251-strobe-ncont-v1-0-cefa8c6c020b@gmail.com
+diff --git a/drivers/media/i2c/ov13858.c b/drivers/media/i2c/ov13858.c
+index f3f12e8f00de..a4823b4b703b 100644
+--- a/drivers/media/i2c/ov13858.c
++++ b/drivers/media/i2c/ov13858.c
+@@ -62,7 +62,7 @@
+ 
+ /* Analog gain control */
+ #define OV13858_REG_ANALOG_GAIN		0x3508
+-#define OV13858_ANA_GAIN_MIN		0
++#define OV13858_ANA_GAIN_MIN		0x80
+ #define OV13858_ANA_GAIN_MAX		0x1fff
+ #define OV13858_ANA_GAIN_STEP		1
+ #define OV13858_ANA_GAIN_DEFAULT	0x80
+@@ -71,7 +71,7 @@
+ #define OV13858_REG_B_MWB_GAIN		0x5100
+ #define OV13858_REG_G_MWB_GAIN		0x5102
+ #define OV13858_REG_R_MWB_GAIN		0x5104
+-#define OV13858_DGTL_GAIN_MIN		0
++#define OV13858_DGTL_GAIN_MIN		1024	/* Min = 1 X */
+ #define OV13858_DGTL_GAIN_MAX		16384	/* Max = 16 X */
+ #define OV13858_DGTL_GAIN_DEFAULT	1024	/* Default gain = 1 X */
+ #define OV13858_DGTL_GAIN_STEP		1	/* Each step = 1/1024 */
 
 ---
-Robert Ijtsma (3):
-      media: i2c: ov7251: wait for software reset before global init
-      media: i2c: ov7251: use pm_runtime_put_autosuspend()
-      media: i2c: ov7251: support non-continuous MIPI clock mode
-
- drivers/media/i2c/ov7251.c | 46 ++++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 38 insertions(+), 8 deletions(-)
----
-base-commit: 299860c8390892ac175e8d3e13aa5b086c735dd1
-change-id: 20261127-ov7251-strobe-ncont-188241b553be
+base-commit: 4843f6873f7c4835e62f2c73ba0fd538e57a2f22
+change-id: 20261207-ov13858-min-gain-e8c331a44018
 
 Best regards,
 --  
