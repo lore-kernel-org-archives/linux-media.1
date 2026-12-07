@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796647607;
-	b=i0HIjtj16YGv8pwn0E7pSVnSFp0FZc785qADGbVN1W9Zvf7SgT/4hN7TGbBD11Hgk0sk
-	 8LNmz01yo4GSMiIRWTJgbeMN8PeykRm2ZhiAiyErce5clLq3BBk+a4FUzDqQDVVMGM3E0
-	 086TYQgruOEy9CzdYa99tsDVYyqOmmcX+wUG9XD5GOmfhczx2RqTquH9VLl9telwEQZmV
-	 Xo9wYbs9uPnLwT+ru6G46H4fClZyACapR9lK1RrxiKGjwiu4XFXwWE4U2IXHPyrAhSy3c
-	 t04LaJi+cXLFs+Op9wuievWROCkVpSfRnLaXH999eSksjfOJOMN2073W2k9biGAKAGg==
+	b=zjZ5TaqQvQWNDimB4VfiOKG+34Qa2ymkOxHvRe6RC96ft0e1lTnyXZx8JziCzkXszbIL
+	 L2f/YtEsUp0M7sqY/tOK4jM8kOR6sYjBYWu2F/Kt9C3Ssd5UFQdnWpfsD5x/8twHDrjP3
+	 EEnKCmNce826b4nITTnWE4TlubPmph3ubgKZFm5qDgIpFHxsJOk9JQRhTmHbu7Dk2MRpL
+	 YaytBpEl0LqEv+zi6wmW6NttzLNH/ewbp6cAYbwxNEviiGzUHwNsnCXZwj0rt7LMOmMzU
+	 2UKKnOZp2eulTnSW7Y01HCc8jN1RNI4w/CeHa3k9iPfxcXRmIJDB5NyfLC1i0dcJmEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796647607;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,60 +13,60 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
 	 Organization:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=B4LbU3sBCQjPLPlT0U4xrBY8fc1QXNEfLFBSuZCmkj4=;
-	b=ny4L7VTpLzamh04472lkS5KGIJ1YQBif3eaI7SEON0W6BoDnpUolCUPHTXs31iaYTo3a
-	 loe1xoNUbI18gUJ+VK/E1PhZotEyIYO+U2VUxufEQo32A54PUBW+J+GYP/CABj5X165Gd
-	 IFvDitY3aEvRjnyVnre8/KkEq623EliqNX8/LCq/cYlEYAcpGU2cAytGPaFhhslfYpq9m
-	 mbqYbyAwhvOkHfODbpTrqkZmqiAicvNZ1GoNsFjRhzNVVKE9htuCfPYl4HqbmWYzmkhg7
-	 wxYc5lld6eiknhF3WBwcYdnfsmh6CKahn+vm1rpV4iVKie8uANq0iG8I21I3lMq+eBA==
+	bh=5tkAd2YMp4cYK3U5qCt/XTbBBviVz3IjU+jTw9GO8+s=;
+	b=NcIstkA0hV69EpN7E0vlO3qvEXxhpqEToD/n7m7Yi6hip4qiL9KRcST82xz0uh+05ecL
+	 CqgaQHjhsYWoqL/54v6tZ7nE9UF44Ycdw26EKyy/otlKZWtm86HhEMG3w1eCxGkkoRDv6
+	 EW/WYZ2+2F8zBBWc22kXfA2V4whX4XFtdf3OE/Ku9YMSHuOOfsdnQ4BPhIDSGhoC89HwV
+	 ByiQUMTBwmXOER4PpxZSzMTtD2gqoqqGVqT/PLoOQkG2eFIAv0EzffO0xwRPCa8m9zMNp
+	 02JB//02WY4Ctx2K8qZFpe/YYUsYq8NKYvCo1NAiJ1h3YU+4xdo+9bqZm81wTvpZXVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jCKQDhEB;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FujlHC7o;
 	arc=none smtp.remote-ip=198.175.65.21
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2282D606A6A9
-	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 12:46:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2282D606A6A9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35365606A6BF
+	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 12:46:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35365606A6BF
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jCKQDhEB
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FujlHC7o
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796647606; x=1828183606;
+  t=1796647607; x=1828183607;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=B4LbU3sBCQjPLPlT0U4xrBY8fc1QXNEfLFBSuZCmkj4=;
-  b=jCKQDhEBf6Bg+DkxzxkyuC5MyR1K3JrbTzu6w3StZw040iCEp8gkGhSn
-   y0yJNy+TiPUwlNed68cGUs/K6UykMzY8h5ZRq6Rup+CrbbTMC8wZyooh5
-   jxLDKTakxHNrA9m0FOsITZyYCP122FNKxbry3B8bGPSyMlwTpoKaXO7Jj
-   GQKhqwahjkW5UUViEYWUl2DDlJOtrCO31hW8ZNfyag9DQCzFQE7axxH9p
-   vHozAItlzQ3w5THcnxY2yZt8OPQqLQljK60jk85D1H+VjxW2OFm+zNGg5
-   YwI8dEt697ECMlLqJx/i02HDAhiEX/AmsEF4cvs7F86lGkktmuzD5uPAQ
+  bh=5tkAd2YMp4cYK3U5qCt/XTbBBviVz3IjU+jTw9GO8+s=;
+  b=FujlHC7oF6fTgPmbyf4cxusNH+LbcjTqK3PZVwQpbqRhBEFtth/OwKOB
+   MioM5U1X5/DejAqlDYB57jPMhZxHNSpQdzLh0SzNLth7tFpOeEJfBp12n
+   qZpi/l/a1dRva0IsjcRqWOXRFu+4wamlM82DBlcGflsy7MoPDGeVnh9bf
+   veoCLZ8Yze577Nn71qnDfiVbimse/LorT0gICbrBtB53pjluyl1yxEr5v
+   nkWezQJgqoxEpClS/h/ZHRwndJJxMiqXTHQ7w6ZCnIB49jP5leVD73OE6
+   gDS+x19UEczhdQNlwcxPXQz5TZPxMz4pPHjrAL5kd+I/f3zStKt8CIftr
    Q==;
-X-CSE-ConnectionGUID: tCJhiv7cTAK2DgXOdusnjQ==
-X-CSE-MsgGUID: JYjzIJ/qTd2BeeCQfIceSw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5659259"
+X-CSE-ConnectionGUID: UVUvgMHjSM+xWxtrWz3hHg==
+X-CSE-MsgGUID: 4gYnWJA1QVOVsdyDodnXUw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5659279"
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5659259"
+   d="scan'208";a="5659279"
 Received: from orviesa005.jf.intel.com ([10.64.159.145])
   by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:46:44 -0800
-X-CSE-ConnectionGUID: fgRNu7LUSTijqNYZOxoavQ==
-X-CSE-MsgGUID: LT3cry/wQu2+0Z9alvT5cQ==
+X-CSE-ConnectionGUID: Sxk7OMd9QDq7Qv7fAbAfAA==
+X-CSE-MsgGUID: JOFrHl/fRPu5ibYvWsivWQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14495495"
+   d="scan'208";a="14495502"
 Received: from conormcd-mobl2.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.228])
   by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:46:36 -0800
 Received: from punajuuri.localdomain (unknown [192.168.240.130])
-	by kekkonen.fi.intel.com (Postfix) with ESMTP id 0938F122F4D;
+	by kekkonen.fi.intel.com (Postfix) with ESMTP id 1CF8D123006;
 	Mon, 07 Dec 2026 14:46:18 +0200 (EET)
 Received: from sailus by punajuuri.localdomain with local (Exim 4.98.2)
 	(envelope-from <sakari.ailus@linux.intel.com>)
-	id 1xaY6Y-00000001HG1-2IIF;
+	id 1xaY6Y-00000001HGL-2dfB;
 	Mon, 07 Dec 2026 14:46:06 +0200
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
 From: Sakari Ailus <sakari.ailus@linux.intel.com>
@@ -102,9 +102,9 @@ Cc: hans@jjverkuil.nl,
 	Antti Laakso <antti.laakso@linux.intel.com>,
 	"Bajpai, Manik" <manik.bajpai@intel.com>,
 	Divyamani Tripathi <divyamani.tripathi@intel.com>
-Subject: [PATCH v14 18/67] media: Documentation: Refer to metadata layout in metadata documentation
-Date: Mon,  7 Dec 2026 14:45:17 +0200
-Message-ID: <20261207124606.304453-19-sakari.ailus@linux.intel.com>
+Subject: [PATCH v14 23/67] media: v4l: Add V4L2_SUBDEV_ROUTE_FL_STATIC sub-device routing flag
+Date: Mon,  7 Dec 2026 14:45:22 +0200
+Message-ID: <20261207124606.304453-24-sakari.ailus@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207124606.304453-1-sakari.ailus@linux.intel.com>
 References: <20261207124606.304453-1-sakari.ailus@linux.intel.com>
@@ -119,40 +119,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Using generic metadata mbus codes requires the use of
-V4L2_CID_METADATA_LAYOUT control to define the metadata layout. Document
-this in generic metadata format documentation.
+Add a flag to denote static routes, V4L2_SUBDEV_ROUTE_FL_STATIC. Such
+routes cannot be removed as they are related to hardware features.
 
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
-Reviewed-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 ---
- Documentation/userspace-api/media/v4l/metafmt-generic.rst | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../userspace-api/media/v4l/vidioc-subdev-g-routing.rst     | 6 +++++-
+ include/uapi/linux/v4l2-subdev.h                            | 4 ++++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/userspace-api/media/v4l/metafmt-generic.rst b/Documentation/userspace-api/media/v4l/metafmt-generic.rst
-index 22853ef1ef93..66f1fb60f870 100644
---- a/Documentation/userspace-api/media/v4l/metafmt-generic.rst
-+++ b/Documentation/userspace-api/media/v4l/metafmt-generic.rst
-@@ -8,12 +8,16 @@ V4L2_META_FMT_GENERIC_8 ('MET8'), V4L2_META_FMT_GENERIC_CSI2_10 ('MECA'), V4L2_M
+diff --git a/Documentation/userspace-api/media/v4l/vidioc-subdev-g-routing.rst b/Documentation/userspace-api/media/v4l/vidioc-subdev-g-routing.rst
+index 1ef3bbf28091..72787642876f 100644
+--- a/Documentation/userspace-api/media/v4l/vidioc-subdev-g-routing.rst
++++ b/Documentation/userspace-api/media/v4l/vidioc-subdev-g-routing.rst
+@@ -150,7 +150,11 @@ wants to retrieve the missing routes, it can issue a new
+       - 0x0002
+       - The route is immutable. Set by the driver. Indicates that the
+ 	``V4L2_SUBDEV_ROUTE_FL_ACTIVE`` flag of an immutable route may not be
+-	unset.
++	unset. Implies ``V4L2_SUBDEV_ROUTE_FL_STATIC``.
++    * - ``V4L2_SUBDEV_ROUTE_FL_STATIC``
++      - 0x0004
++      - The route is static. Set by the driver. Indicates that the route is
++        always present and cannot be removed.
  
- Generic line-based metadata formats
+ Return Value
+ ============
+diff --git a/include/uapi/linux/v4l2-subdev.h b/include/uapi/linux/v4l2-subdev.h
+index 2be7db814288..477d3ce3ddb4 100644
+--- a/include/uapi/linux/v4l2-subdev.h
++++ b/include/uapi/linux/v4l2-subdev.h
+@@ -212,6 +212,10 @@ struct v4l2_subdev_capability {
+  * unset.
+  */
+ #define V4L2_SUBDEV_ROUTE_FL_IMMUTABLE		(1U << 1)
++/*
++ * Is the route static? Routes with the STATIC flag are not removable.
++ */
++#define V4L2_SUBDEV_ROUTE_FL_STATIC		(1U << 2)
  
--
- Description
- ===========
- 
- These generic line-based metadata formats define the memory layout of the data
--without defining the format or meaning of the metadata itself.
-+without defining the format or meaning of the metadata itself. These formats may
-+only be used with a Media Controller pipeline where the exact metadata layout is
-+reported using the :ref:`V4L2_CID_METADATA_LAYOUT control
-+<image_source_control_metadata_layout>` by the sub-device generating the
-+metadata. See also :ref:`source routes <subdev-routing>`.
-+
- 
- .. _v4l2-meta-fmt-generic-8:
- 
+ /**
+  * struct v4l2_subdev_route - A route inside a subdev
 -- 
 2.47.3
 
