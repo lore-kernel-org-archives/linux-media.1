@@ -1,87 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796630713;
-	b=I6YRks/5rXDX4sUpSCy2AUP5MImUuJbwO3mn3RIei8lOmUPG4ffx+1Irwsrt+G4eXF0k
-	 cKufkPNU+xrTa9nH80jdU1Sv3+CU3jnl8SGJy4D92pI3umTq8iF5MrIj6h3419ikYZPeb
-	 M+lACkA3DqJkTW15cnZU0qSvq4SrKnZtsRFDXUN9cXClmjsMo5dUkRgWDsEhi81fQb/uh
-	 JlH5XM9h9o7pyydvWMvHg9Eoc7aBLpctodMPDkHuNG4V1pUt0s+36nJDdwDnYt7wvrM9f
-	 4duIxep4LrppFAZNJ+Zh83A4DG8aZcrUu6BFVAcJhgPyeZ+QVspcLvC9AJFfxl0TK8w==
+	t=1796630839;
+	b=izk0avYRRETwuiIh56qpGG7kpfv/MZS9VtwIPLHkaHntTSXOD/pDj+SVonYry4V2NRMv
+	 gaZY8AyBpIK5IOn5n90X8YEOmOwATiYqMxOhiJZydssfvfqw+rabHCowUnKXjrQ/8hzqu
+	 omsoX49vVnMd5VwmonqjATYV4Sds4bfEJ9Qp/A1tP5cZr3yGufgWBQxJHdup9aZX97Q8s
+	 UgSTfYPw7L2kq/nB/pqfjs2+kGGeho/EVwZXhHPWlRwUlouB3+ZXTf3FoNWN6E4gOOyRH
+	 Ra5eZ5JsBL3iGcdCqtQXs/hczvtQeXCcKeXexHKNMQvFp83O28/u+R7C0YcPQi+lkQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796630713;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796630839;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=JS+bzXCqPfLefkTgrh5FHZzG3bXiBKx61D9ODu0AeCM=;
-	b=Cn3wb8COECMm9QtpWACemiZYlp+bJTF/zJT/Fe+CAUD79khYxPbeHzT6fy9TZMq1oleM
-	 qbtTxsCe38pVwNA9SD12VaKIlDwb17O6ggcPgYH4fwrOLEqQ+x+6oUb3j1XYRMKUL4vAd
-	 DJ1ZFdN4LYQ/sPokLvfEs+pSSOjK+YCIFmYNnckWU2eeR4Uf8b0kE0I0B+WZgDLmzYq3s
-	 G33WiKjSELOCf8TXg+isRDXd1vbEq/Agf0tfOiEvf66LfxSNqDPVSdKAsM4aIulriaAwf
-	 vnOoMH61abtMioi92Cztt27l4+QQ5+PYx9atMJn+CCp3Ae4KwKymAbeU/zQonN4abjA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=DUSzJ5DtgBqEou8xUrF7IBH5W07VtlELvPiLxgt5Ztc=;
+	b=E7VL4fBuyMVQOm5VIOrWFgAMqgJN+jS4RhhLrQa2NQSyIbuejK15xaTR3PvzW34wtrTq
+	 jeLy/rtNE+ZNhicXYP3+L4E9/Q1lEMSo/W2owkP5r+f1vPGpQUlMX1vCabn3WrSl/1nW3
+	 7DSpImL/zKRBX4k+w3yZcKE0ZDPtUI+60gI6ubRIYmJT9vU1vAZ8684q9vvK88ytonEI0
+	 wZ3y5MpvBn8/TDjEQHAVpaR53ov0hpwzxolaHLoIAX9Jtr1qrcPWl2dMsZO7kJi4REFOT
+	 W6XQMsAsjvxwETfDXnCVI+wFCAjWmIC1cIIDxSQAOnuEHcSerTrMN/ohTHxxfKuaR/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dHEX1RfY;
-	arc=none smtp.remote-ip=209.85.167.51
-Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Eq7mBLNK;
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E5AC606A31D
-	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 08:05:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E5AC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 850F2606A31D
+	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 08:07:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 850F2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dHEX1RfY
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c39ccceacfso56226e87.1
-        for <linux-media@vger.kernel.org>; Mon, 07 Dec 2026 00:05:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Eq7mBLNK
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c4d28f75d62so456372366b.0
+        for <linux-media@vger.kernel.org>; Mon, 07 Dec 2026 00:07:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796630712; x=1797235512; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=JS+bzXCqPfLefkTgrh5FHZzG3bXiBKx61D9ODu0AeCM=;
-        b=dHEX1RfY9Bgh7ZP2pkIzfMDDPVfLeocft8fUY360rKuTeI7/tAQE7eaqeEbA3dD1V3
-         einrM9Xdw73Em1I9Y4/L94JX87cW6mp9e5vJUMa0i7yhvnhABX733mhyPwPmJUickdFi
-         P0eGoFi7ryj6DZYpz+xCPSPytdnbQ+hPM5T8MCbM/p4g2nr/G3gUWicoDlWSmkH4ar/g
-         Qt9lW6JrBvMlh1fFX0X1HpMXdKDMrf7izdrlep/2EaeRxmS9ze/Gc521NiBzfaxnu8GW
-         uIwmCNk3pIF9ta+FxDFvrCmpyPHBgk1YQzjSSozWnZHDNfKi7xuRnab+BZHbx8Qd/NGB
-         rLAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796630712; x=1797235512;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796630838; x=1797235638; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=JS+bzXCqPfLefkTgrh5FHZzG3bXiBKx61D9ODu0AeCM=;
-        b=JEyU1tmIDdES+zhT61rZZuHNUj4+xcb1N043KogC0JpNYP3dSGLVjzxQ7KR38pXl3r
-         Cm8kzUCmrzHMZR6+liViaJfeMrAR6ZnD5dfOzk7hUD37YsVJGpNhemZr8eA4XAyHQz6t
-         Z8IAuSU0sO8sg8cHfDBOarwHtHBKcGCXzd8qVyjccM3Qke7NvZ22OBfswqJg60CTeB3T
-         QXv8BNmlUgmkTQs0QJJFMhxHXjzpjAh9LY4KzTCjuQJHQqTPLf5EkhHa+TWQR56wqCzw
-         7bPQ1LpjdaTJFdE3O57ufOtS6YW6BLi8BsX9AtphTaUlsCZuq+mepoW8SgAHPmg2eY+3
-         HlCg==
-X-Forwarded-Encrypted: i=1; AL+hErHPbcphbNjzzJYlKweiUSd5j+t1JIj0PdX2vynV5tcQ/YfJo31rCCM017ywa51c6xEsYTRnpnfPWup2jQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHQ4JKTGahUNv3SdJI70GsiZAP7YaiW3ICRVxTBVbz7prfmi2ch
-	9Vef8tTZ7pXjhwmTCpx13RMBsiqkBcRktJFS8DmphGw5ql5QfwFUhnffPJdqaad1yec=
-X-Gm-Gg: AZFdTZcBy050v7amxna++e67FhAK5mvs5YEeE9am93YJwdeC4VhaIsDnG4wpXaaRxnl
-	R3l3Dn4LuzS9ysSYG7U9bcCtpF7dr8Maaf4RdWIwng5xsbZRZXBoDBBvQdA5kRj/f7mB9iAnZhD
-	WzyM2+2JgJd/sCZnf4v1s9hmO+2M+OIr5fg3vFcZRgzjpL1NGAbmbg2kegI3Hm1iwsEA4wOZNIf
-	V8yr5QA2gttqyp7uAZFunK2s/E73PnY7urzcyNoQqTP9K/75vtCDgJT7QWz7F0nrrVaH/MfW/vw
-	sQvwMIHlVG07uUY6vsQg8hSbsM0574xATcGXdgJSE8pAJBFf97Lr/yS4xErCXoHIKUHBE8hUBQr
-	wte65lNvjKHFBW8JH3ayRgwTfRgnuRp/YLWLiKCJXWC2Jt7zZsSYWC6iJDJ2oyC2X4fXCXJ644P
-	T8Q9o40XearVTmT2Uk6KlFG8bDwoG1YKAMEbyOzzARGIaL/XhCVL83LZEP4Y7LBgXOZZsoQ7cxb
-	zNA4e2s3VhikDwVAhRmsb0XFkBG4j2+VO5PWzK6ESRi08zAVeMkzAA2nRbLRaRslT6v6iICiY5U
-	ToZzCJaH1Wq4YXCPyIphlF6zpeB7bA2P3K73OQ9/uKS6ovDJPUYBTLUXi0xfiGGWkTDTrnYdmgJ
-	MFnC4pw==
-X-Received: by 2002:a05:6512:3159:b0:5c3:8f67:419d with SMTP id 2adb3069b0e04-5c38f674372mr973630e87.3.1796630711693;
-        Mon, 07 Dec 2026 00:05:11 -0800 (PST)
-Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b01f9bb0c9sm14325501fa.24.2026.12.07.00.05.10
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 00:05:11 -0800 (PST)
-Message-ID: <73159022-cc6e-4603-952e-f1cce41acc36@linaro.org>
-Date: Mon, 7 Dec 2026 10:05:05 +0200
+        bh=DUSzJ5DtgBqEou8xUrF7IBH5W07VtlELvPiLxgt5Ztc=;
+        b=Eq7mBLNKYsjktXkDFj7bao0+4mfsB+7OtArtfyrQwzFGOhRKoS9QnKPf7NOO39CKhR
+         KyKyNDsUWtEYpWpyV0hbp4GhcuszgLgAjhgbILFjeG3wiy00NdrpztX6suc5R6B5wM0K
+         GtktufAloJPb7o/g728h77kcakKQCkCEVYsF9Rt2JP507LC/Adp6O2KJkrmISFexrRa1
+         LtKYQ2nZFO2U2Lc3KAlxOoJNF7hZMue5+davdoBtsHv14O6mNrY6L/1vtzwIpwuaYtMm
+         0xVBmL3KVBhV5GruELk8YPenqCh9SFZnbXhe5qScT1B51uAn+K9VL3ijPpFD10guxZ6s
+         iRdA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796630838; x=1797235638;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DUSzJ5DtgBqEou8xUrF7IBH5W07VtlELvPiLxgt5Ztc=;
+        b=brfuvpoCX8hJKqIjAAIQYobLs5AZH3GvvXtFMoH2eA/uNSRIsjVsjy2fvPNFpyk1lE
+         nqiXyfS1uXjoxuMvS9EVjjzr+m+OUWZ9Lomt6fvlqI6LQkXW+BjBWiAESlWplWe4nYeX
+         NrimuHrBrjJ8jfmgXLMm48+xAavBUQOj18BAKjuZseRP152rT65zbeAcDcLvYa7CKiRm
+         oicqIL2ALf5R7PeLMvpxaUg+S/YCaHDUFzVxdtvta86JLgRrbjacEW2T+jTeSP22mueb
+         k98R6MEdi7uIo3Qv8U6Dbg2j6zaw7Z1Cfqfnvi2UdmD3OtXMufF2rrgKkW0pVvMu7evA
+         6jzg==
+X-Gm-Message-State: APuU4Z+y7fVQL7XtOK1kyhpk5tpV1/KdFA/mfn3U8ghh0nQk2sN0Fhz1
+	aXEjJDcQ4qYtJ0zkwrJJJjcCbx+KvrgafUL1F81zEgOVqcDPGRM8NOhQ1AAGOzpu
+X-Gm-Gg: AZFdTZfgdWb89IIbxcqJUkuOgZbxE+bt2FxK0YDwCNoloh8RPaGUAjdEiAkvP8rSRqM
+	HJFbOfR0TxI9XPQwuEQIN+mPiGE07vdCTAERTC9lKtTwFAflNwDbODJnYK6C5ULRpj3EBJt+Gc3
+	1O+qALRPK5MQSLxICBIuQCAxNWDeudUo+9OgvDeCvG/tx9gLqQgS4+y8pP7ymF59vVNuQuqkYTy
+	Vr4CdgU/gT3hQT2An9mVhsHbyMb68wmN16fJkUC8PC618XUBcFoaMiOSW/o0E7txMrk8pWZva4d
+	N5cBDr8Zf3BM2bVNIqSv0bU54GjSjALFY2PXRppERuY0aUD6asP7jMqtKpm1WfpX+1+iQoREvf2
+	zEWu7aTv9mlq1wdIl76gjyb6r4JqggwOfOKP9V3Khdvyiv5Oi0vJzaJPYzlhCfkkL21+gxmrqpY
+	qK7RtkZXnZZnBf3MmCqbJYSqfRQ6QnAyLmjUCR2WAcF48qYUUooMmbylXaN57P779hM45lo98ha
+	wq8pfGalFcGTxvexJAvlTOvJK9FVOgQBL6YUBS8IaVb6MpRJx9CTErQ/iueQzKjjZDwOmN5otLw
+	eVZGRXLM2cDJZ3IjPCXRIyUHwUbBx4IB0qZ6Dnia11SwH1P94+cbTLE7Ow==
+X-Received: by 2002:a17:907:9618:b0:c2e:40a0:7978 with SMTP id a640c23a62f3a-c52621da5admr546683766b.9.1796630837715;
+        Mon, 07 Dec 2026 00:07:17 -0800 (PST)
+Received: from localhost ([188.146.172.182])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b433f23sm399492466b.69.2026.12.07.00.07.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 00:07:17 -0800 (PST)
+Date: Mon, 7 Dec 2026 09:07:11 +0100
+From: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
+To: linux-media@vger.kernel.org, mchehab@kernel.org, mkrufky@linuxtv.org
+Cc: linux-kernel@vger.kernel.org, stoth@kernellabs.com, 
+	syzkaller-bugs@googlegroups.com, stable@vger.kernel.org, media-ci@linuxtv.org, 
+	patchwork@media-ci.org
+Subject: [PATCH v4] media: dvb-usb-v2: initialize mxl111sf device pointer
+ earlier
+Message-ID: <iirq3owt3lznduvrqfaq7fkogfssb7lpcchkxyjtwpvnsnc6y7@lkmv2rvbgqoi>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -91,65 +94,63 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: qcom: camss: depend on COMMON_CLK
-To: Sasha Levin <sashal@kernel.org>,
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Atanas Filipov <atanas.filipov@oss.qualcomm.com>,
- linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261207002900.2387449-1-sashal@kernel.org>
-From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-In-Reply-To: <20261207002900.2387449-1-sashal@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On 12/7/26 02:29, Sasha Levin wrote:
-> Commit b3c9799138d8 ("media: qcom: camss: share VFE clock sources by the
-> highest rate") made the VFE code call clk_set_rate_range() and
-> clk_drop_range(). Only the common clock framework implements
-> clk_set_rate_range(), but with COMPILE_TEST the driver can also be
-> enabled on platforms that have their own clk implementation, such as sh,
-> m68k ColdFire and MIPS BCM63xx. There <linux/clk.h> declares the
-> function and nothing defines it, so the kernel fails to link:
-> 
->    ld.lld: error: undefined symbol: clk_set_rate_range
-> 
-> Depend on COMMON_CLK, as commit 8771b7f31b7f ("media: bcm2835-unicam:
-> Depend on COMMON_CLK") did for clk_set_min_rate(). ARCH_QCOM always has
-> COMMON_CLK, so this only limits compile testing.
-> 
-> Fixes: b3c9799138d8 ("media: qcom: camss: share VFE clock sources by the highest rate")
-> Reported-by: kernel test robot <lkp@intel.com>
-> Closes: https://lore.kernel.org/oe-kbuild-all/20261129024745.kWnbfDxS-lkp@intel.com/
-> Closes: https://lore.kernel.org/r/20261204094159.dLbRDDa4-lkp@intel.com/
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-> ---
-> Reproduced with clang on MIPS bcm63xx_defconfig plus COMPILE_TEST and
-> VIDEO_QCOM_CAMSS=y. With the patch the option is no longer offered
-> there; arm64 defconfig and x86_64 allmodconfig still enable the driver.
-> 
->   drivers/media/platform/qcom/camss/Kconfig | 1 +
->   1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/media/platform/qcom/camss/Kconfig b/drivers/media/platform/qcom/camss/Kconfig
-> index 0ba39ec7fac76..c79a08f5db1c7 100644
-> --- a/drivers/media/platform/qcom/camss/Kconfig
-> +++ b/drivers/media/platform/qcom/camss/Kconfig
-> @@ -3,6 +3,7 @@ config VIDEO_QCOM_CAMSS
->   	depends on V4L_PLATFORM_DRIVERS
->   	depends on VIDEO_DEV
->   	depends on (ARCH_QCOM && IOMMU_DMA) || COMPILE_TEST
-> +	depends on COMMON_CLK
->   	select MEDIA_CONTROLLER
->   	select VIDEO_V4L2_SUBDEV_API
->   	select VIDEOBUF2_DMA_CONTIG
-> 
+Userspace that can access a newly registered MxL111SF I2C adapter can
+trigger a NULL pointer dereference while the USB device is probing. The
+resulting general protection fault can crash the kernel.
 
-Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+dvb_usbv2_i2c_init() publishes the I2C adapter before frontend
+attachment. However, the frontend-attach callbacks are the first places
+that initialize mxl111sf_state::d. An I2C transfer in this window reaches
+mxl111sf_ctrl_msg() with state->d still NULL, and
+dvb_usbv2_generic_write() dereferences it while taking usb_mutex.
 
+Initialize state->d in mxl111sf_probe(), which runs before the adapter is
+published. This closes the exposure window without changing the I2C
+transfer path or generic DVB USB ordering.
+
+The same probe-time assignment was present in the linked syzbot AI patch
+job, which used Gemini:gemini-3.8-flash. Separate validation narrowed the
+fix to this assignment.
+
+Fixes: 4c66c9205c07 ("[media] dvb-usb: add ATSC support for the Hauppauge WinTV-Aero-M")
+Reported-by: syzbot <syzbot+f9f5333782a854509322@syzkaller.appspotmail.com>
+Closes: https://syzkaller.appspot.com/bug?extid=f9f5333782a854509322
+Link: https://syzkaller.appspot.com/ai_job?id=c5284b5c-3f14-4e95-a4b7-6ee38f0d2e1f
+Cc: stable@vger.kernel.org
+Signed-off-by: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
+---
+Changes since v3:
+- Keep v3's probe-time state->d assignment and narrow the patch to that
+  one line.
+- Leave fe_lock initialization and the later state->d assignments
+  unchanged because neither change is needed for the reported crash.
+- Validation used mainline commit 007722b8211f. The target crash occurred
+  in 4/4 unpatched test VMs and did not occur in 4/4 patched test VMs
+  during 300-second runs. A separate diagnostic run reached the same
+  I2C/control path in 4/4 patched test VMs without the target GPF.
+- Rebase onto v7.4-rc5; the relevant source files are identical between
+  the tested commit and this submission base.
+
+ drivers/media/usb/dvb-usb-v2/mxl111sf.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/media/usb/dvb-usb-v2/mxl111sf.c b/drivers/media/usb/dvb-usb-v2/mxl111sf.c
+index 6404eb74db32..7a060361b3f6 100644
+--- a/drivers/media/usb/dvb-usb-v2/mxl111sf.c
++++ b/drivers/media/usb/dvb-usb-v2/mxl111sf.c
+@@ -1068,6 +1068,7 @@ static int mxl111sf_probe(struct dvb_usb_device *dev)
+ {
+ 	struct mxl111sf_state *state = d_to_priv(dev);
+ 
++	state->d = dev;
+ 	mutex_init(&state->msg_lock);
+ 	return 0;
+ }
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-Best wishes,
-Vladimir
+2.43.0
+
