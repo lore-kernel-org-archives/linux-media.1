@@ -1,75 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.102
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646205;
-	b=OdeEq6dRpf+WoI5DgojX83/7VhsC2fPKzx2XhhSM+jIyA4oH2YFOgSK1uIy0v/rNCSuM
-	 6ZE8WseCxPh29gtP92dYbaXSzoesM3V8bV4/dAcfd9ay54L1zb1fAg2yY1/uWa3r9C9//
-	 g30pjyTw4DtPg1YIYyPf05Xa3qSp17dpOvmR9EZ4wCgQQHp0tqyMEKk+A+W2DYF+WvbS1
-	 anR7zPeJuaOl2ek32e+6coqKijLUkS6fA/6/Qgizg+sAd/Pn6YRy3zhIEip9EIc+SgkXe
-	 e+NEjCN1LFcmXGct7FRJz2luidVNypaR7SJkNRHiw7109MNgTsgSbbIkWrpckCW8+pA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646205;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=b1DfDj4By8J4wVBcVPv2KEppk7F4ehv2RMeyNrET28w=;
-	b=JX/S48TsoO1u/Cd9boxrSf3tSaTmT5x658cuELjLu6z4XirVTMK8GqiGXGw2lK4DqN6r
-	 6VunO9eiesgkPS5aruCN9wX6Tvjw5+GzJUrFBSze+LJV/GCjarSsB2Pu7MeyR3Ef+I2oq
-	 yt4UdvCWbIVtqBN+y22HIhZ1NsHAP3GQJTqbpvUq4xoHwD7O/ITtoFZvuPFBd/K0zGSE0
-	 Wl7uK6ZfizH26cFaRn8QP1B3rTtJH1POnhovsPt8tLjObGoeUotLG08NF4f7TR3HHXmls
-	 rE7nP8SD1iKgN6Rrt8MvDF+vzppq6r0ApmkI+B60dDo97avEi9lUmw6qOqA79cRsTxQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=LVXUUOgR;
-	arc=none smtp.remote-ip=188.68.63.102
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.102])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.185.170.37
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796646315;
+	b=alyABODX7EVyrlQMvBBaaZzgYd29fQQyXYwmGnOMgnko3fbBda9h/hn1GZtNAPDCRds+
+	 xP+nE0+EylymIGDaLxP8hXHKuujl7gRUukhNErvpUrBJnywRVCQruBK+UkquQkNlA6C93
+	 rB8zOZYs+S2VhtbWWtAK8bhcOkb2YycrdKxLWkFl4NyJoCJDJ1MvnYHycok6jXGv/R/Dz
+	 BEi9yEWFyiIGLEGTiE9cGpnQjszr485HTEVrsM9cHJ7X5Y889/9Ovl3NZHPgppt8T3Y/r
+	 mqdN6ZC4xoVPDGbqeMBXnaluAlj0H8hGnL38FLvXmWE5UsfFpBDGbQoWWM71lKmBwQg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646315;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=gvnK0G+IduJsR4tc6VTvNGqNU/Xn0hUt2ksC2D3D330=;
+	b=4PRIOKs9153/d7gswL2xnQY/Z9BblJtBAJBZvDk4bOvoIj5kmA147TWtUD2s3X9Bggg6
+	 AzLHXkbSm4RHeYm0urS9VuCCba3EvvJTO3/InFnVL6Q67/5Q/OX1TjN2Vy9S8HMl/RKpm
+	 eEyMqTWcvjQH54r7R/yN/iWmvHB9agrp+LO1qYqwE8kJ38hmgT68I0B9DHXntp2OuvvW0
+	 H1zLPzKXMoZVm9194jVkXssIgXuH0m+L9es/6MaRSKNnf+AxycRt5hCyC4njkAdkBa34q
+	 z8i8Ma2rQPS5X11KwwsE9NSv5s67zJtRYfoXiunedoNTj5SnZrKLtPpTfZnB0kf6I0Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=iki.fi;
+	spf=pass smtp.mailfrom=iki.fi;
+	dkim=pass header.d=iki.fi header.i=@iki.fi header.a=rsa-sha256 header.s=lahtoruutu header.b="RlGCZ/Fj";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.185.170.37
+Received: from lahtoruutu.iki.fi (lahtoruutu.iki.fi [185.185.170.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89381606A31F;
-	Mon,  7 Dec 2026 12:23:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89381606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 503F9606A31D
+	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 12:25:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 503F9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=iki.fi
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iki.fi
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=LVXUUOgR
-Received: from mors-relay-2502.netcup.net (localhost [127.0.0.1])
-	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jjh7w0Lhxz6JKf;
-	Mon,  7 Dec 2026 13:22:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796646172;
-	bh=AUy5nohrUUYZ0HxLbGD6YC/baUDj7HxX+jkZ7j1rmcI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=LVXUUOgRQvwRuJE0kRaEO+waERgROKBA2gf5HmJQintkHoBoQLus6tF5/NynJX9/L
-	 w/uC468EJctDg3XIF6eAHDE5LPb/xo/EbZWSms9/aHqtQCAKWNNa4joslVQyayUYky
-	 09CiyHvqDffDnAQ3Qskb6wqJaW+cPI/x4jwfnmC/liUJEhhNqjnYhKi3FTmRyJqr3i
-	 kbTukMhcfEd+AnUm64xg4CbYmq4vA6Hrm+8P5Ifj/xhBfQvpnd1samBRmPAc78H5L8
-	 QD3bDfwvJGLdv/3My22roIMleg6QXOEaNrjZfI+Xgnjjmxt+fFvT8MtgAPiwygNmdy
-	 dlUwx6TncjbDQ==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jjh7v6Yy2z4ydb;
-	Mon,  7 Dec 2026 13:22:51 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.898
-X-Spam-Level: 
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	dkim=pass (2048-bit key, unprotected) header.d=iki.fi header.i=@iki.fi header.a=rsa-sha256 header.s=lahtoruutu header.b=RlGCZ/Fj
+Received: from hillosipuli.retiisi.eu (n18ws8cotq5gnfn8-1.v6.elisa-laajakaista.fi [IPv6:2001:99a:0:19f:4ce7:0:938c:d2f4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jjh7v1fbqz8tZM;
-	Mon,  7 Dec 2026 13:22:51 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 6CB645FC45;
-	Mon,  7 Dec 2026 13:22:25 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <ec10832f-c21d-4e57-a848-af2a625097ac@leemhuis.info>
-Date: Mon, 7 Dec 2026 13:22:24 +0100
+	(Authenticated sender: sailus)
+	by lahtoruutu.iki.fi (Postfix) with ESMTPSA id 4jjhBX436Jz49Q33;
+	Mon, 07 Dec 2026 14:25:08 +0200 (EET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=iki.fi; s=lahtoruutu;
+	t=1796646308;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
+	bh=gvnK0G+IduJsR4tc6VTvNGqNU/Xn0hUt2ksC2D3D330=;
+	b=RlGCZ/FjxYM5u/PoYoDglG+K4rYM9WblNupD/NENY17UbAPMlitikKgCTOPnm9op9mJ5NV
+	joCPveOoUaQ2Cwdoq5/21kG+PfES+9ohYWUq+qhbspB0+dNhq9sfKuoIQrbiZapw8lw2J7
+	BSzHvtD/hAiX18+yYMkfWAMDoQOF7SzAaAzOvPPkoohQWTcmduhWhUHO5XtB4mW0DbhZ2n
+	AUiB5/qllNEKahiacuZ5vBW/0SWRQsL2MsVUwRGihqkQdntXror/V9IEbxzOPJbTwZO1Vw
+	v9f3C00zNttMvXLiq1i1kA8WXr90zENTrWYfzx1/lRhAvvRY7u4GMnD+RLNsfA==
+ARC-Seal: i=1; a=rsa-sha256; d=iki.fi; s=lahtoruutu; cv=none; t=1796646308;
+	b=aWkFrM/rOaKsXIHFYB99rtzmJAwuYgdS4PRJdGeFAs5k7kOdlBNcLckpVdDm8giErhmfYu
+	UkLOeLtgPsaZ0ywaE4/dC5y4Dm9m81yunmMcDGKVVOtkyAlJQXQlyrr3tkYUtCJeIH1WMM
+	iyupKnrQVPxgVebB7dofxbvLnit16HjeyJTBQbW0hz2nCbz954dQCav6Qnktgvh+oEDRux
+	xD1KyNCgK4T4Sf6g48FWq3mlr9rEpA76juyr3pibehDnUIE4yo9rxZIe/v8xv4Tq7AG+OW
+	oOPx9x9YfbjC/D55ATFCjH1BDbfL1GVocgAOEPL9iNFt0IOJSbirZ17fQP5unw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=iki.fi;
+	s=lahtoruutu; t=1796646308;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
+	bh=gvnK0G+IduJsR4tc6VTvNGqNU/Xn0hUt2ksC2D3D330=;
+	b=lIj+GkCTES/G4Y6/NthauAQ9NoVLA7Vt2S7Qwkg/nOYUuU8iIOhXqO6DB3noE53UpXuyo2
+	+W+o/xHee8q38NhaEmifdA1Q4NvzKAZ6PnS30/HYTRUeGwVQV3EutcyP9EUBhRXulS7K9V
+	rbCrl4F31nXOQzyzeCZqm5N7GmXbSDs9Ymed97O/AOqwZRnhZpuB3C6bB0YOdqPGUuODg2
+	su/p9/+1zUn3DspquWql6L7Xe+58nlSDhlPmZEGCFN8hT2kQtX+7K2xtvn5I9ZSCiX1Qys
+	W1ZfbMcc/lNQbceyKM0dfONfKvHeroMhmjJSY/tyswNmL9ACxp0T6tQQymAfiQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=sailus smtp.mailfrom=sakari.ailus@iki.fi
+Received: from valkosipuli.retiisi.eu (valkosipuli.local [192.168.4.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by hillosipuli.retiisi.eu (Postfix) with ESMTPS id DECAF634C1F;
+	Mon, 07 Dec 2026 14:25:07 +0200 (EET)
+Date: Mon, 7 Dec 2026 14:25:07 +0200
+From: Sakari Ailus <sakari.ailus@iki.fi>
+To: linux-media@vger.kernel.org
+Cc: hans@jjverkuil.nl
+Subject: [GIT FIXES FOR 7.4] Ipu6 driver CSI-2 receiver count fix
+Message-ID: <axalo9bwMBx3L2i8@valkosipuli.retiisi.eu>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -79,107 +89,38 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: em28xx: fix list corruption on disconnect of
- dual-TS devices
-To: Leontii Maksimov <leontii.maksimov@tuta.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, stable@vger.kernel.org,
- Linux kernel regressions list <regressions@lists.linux.dev>
-References: <20261207-em28xx-fix-v1-1-aa6c332ed31d@tuta.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <20261207-em28xx-fix-v1-1-aa6c332ed31d@tuta.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179664614577.1917997.7170254930684258761@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 6CB645FC45
-X-NC-CID: ipGFc625h+zBoI3++Uwq7RGjOOSDdD1dbcXNKgA4GulQ3Ol5gGs=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On 12/7/26 03:21, Leontii Maksimov wrote:
-> em28xx_close_extension() unconditionally removes dev->dev_next->devlist
-> from em28xx_devlist, but the secondary device of a dual-TS board is not
-> on that list. em28xx_init_extension() links only the primary device,
-> and since commit 95f76f51937f ("media: em28xx: defer audio-only
-> extension registration") no other path links the secondary either.
+Hi Hans, Mauro,
 
-Isn't this fixing the same bug that b0bb9a4fe0d3fc ("media: em28xx: fix
-NULL pointer dereference on disconnect of dual-TS devices")
-[next-20261112] already fixed?
+Please pull.
 
-And BTW:
 
-@Mauro: looks like it would be good to mainline b0bb9a4fe0d3fc rather
-sooner than later, even is this fixing something else: there were quite
-a few reports about the problem that commit fixed, so I assume it should
-go into 7.4, unless Linus stance expressed here changed:
-https://lore.kernel.org/all/CAHk-=wis_qQy4oDNynNKi5b7Qhosmxtoj1jxo5wmB6SRUwQUBQ@mail.gmail.com/
+The following changes since commit 37760be5a04b538bbd25099000e37d3208c27efe:
 
-Ciao, Thorsten
+  media: amd: isp4: return capture buffers with V4L2_FIELD_NONE (2026-11-16 09:25:30 +0100)
 
-> The secondary is created by em28xx_duplicate_dev() with kmemdup() of
-> the primary, at a time when the primary is not linked yet, so its
-> devlist node is all zeroes. Disconnecting any dual-TS device therefore
-> calls list_del() on a node whose next and prev pointers are NULL.
-> 
-> With CONFIG_DEBUG_LIST=y this is caught and the kernel hits a BUG:
-> 
->   em28xx 1-1:0.13: Identified as Hauppauge WinTV-dualHD DVB (card=99)
->   ...
->   em28xx 1-1:0.13: Disconnecting em28xx #1
->   em28xx 1-1:0.13: Disconnecting em28xx
->   list_del corruption, ff1100003fbf8250->next is NULL
->   kernel BUG at lib/list_debug.c:52!
->   RIP: 0010:__list_del_entry_valid_or_report+0xf2/0x200
->   Call Trace:
->    em28xx_close_extension+0x147/0x460
->    em28xx_usb_disconnect+0x1a0/0x5b0
-> 
-> Without CONFIG_DEBUG_LIST the same disconnect ends in a general
-> protection fault in em28xx_close_extension().
-> 
-> Initialize the secondary's devlist node in em28xx_duplicate_dev(), so
-> that it is a valid empty list entry instead of a copy of the primary's
-> node. Removing it in em28xx_close_extension() is then harmless when the
-> secondary was never linked, and still unlinks it in trees where the
-> audio-only path links the secondary, which is the case the offending
-> commit addressed.
-> 
-> Found with syzkaller USB fuzzing, using an AI-assisted loop to triage
-> the fuzzer reports. The crash was then reproduced and analysed by hand.
-> 
-> Fixes: 826915b6b65e ("media: em28xx: fix use-after-free of dev_next->devlist on disconnect")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Leontii Maksimov <leontii.maksimov@tuta.com>
-> ---
->  drivers/media/usb/em28xx/em28xx-cards.c | 7 +++++++
->  1 file changed, 7 insertions(+)
-> 
-> diff --git a/drivers/media/usb/em28xx/em28xx-cards.c b/drivers/media/usb/em28xx/em28xx-cards.c
-> index 1d4f30cba8..c40cf3efe8 100644
-> --- a/drivers/media/usb/em28xx/em28xx-cards.c
-> +++ b/drivers/media/usb/em28xx/em28xx-cards.c
-> @@ -4024,6 +4024,13 @@ static int em28xx_duplicate_dev(struct em28xx *dev)
->  	sec_dev->devno = nr;
->  	snprintf(sec_dev->name, 28, "em28xx #%d", nr);
->  	sec_dev->dev_next = NULL;
-> +	/*
-> +	 * kmemdup() copied the primary's list node, which is not linked yet.
-> +	 * The secondary is reached through dev->dev_next and is not added to
-> +	 * em28xx_devlist, so give it a valid empty node that
-> +	 * em28xx_close_extension() can safely unlink.
-> +	 */
-> +	INIT_LIST_HEAD(&sec_dev->devlist);
->  	dev->dev_next = sec_dev;
->  	return 0;
->  }
-> 
-> ---
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-> change-id: 20261207-em28xx-fix-20a2b8c4b5dc
-> 
-> Best regards,
-> --  
-> Leontii Maksimov <leontii.maksimov@tuta.com>
+are available in the Git repository at:
 
+  git://linuxtv.org/sailus/media_tree.git tags/fixes-7.4-1-signed
+
+for you to fetch changes up to 5ac997f52f5544cfb63cf1684581e155f6c947e3:
+
+  media: ipu6: Fix CSI-2 port count for IPU7.5 and IPU8 (2026-12-07 14:19:07 +0200)
+
+----------------------------------------------------------------
+IPU6 fix for 7.4:
+- Correct the number for CSI-2 receivers for IPU 7.5 and IPU 8
+
+----------------------------------------------------------------
+Yew, Chang Ching (1):
+      media: ipu6: Fix CSI-2 port count for IPU7.5 and IPU8
+
+ drivers/media/pci/intel/ipu6/ipu6.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+-- 
+Kind regards,
+
+Sakari Ailus
