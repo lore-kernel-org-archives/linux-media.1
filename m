@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796647597;
-	b=FKfiYK1+81rU9esRxAVDLtNCJO/SMQuLI5l+co+rSFG27DP0j8S1irYqsn1Nxo5rMFyY
-	 nMm+9SHXEYCjfOFGveq8Z70G30Ndl7os03ybfWMNZbNxFrQy4OdTHPj3Vn9vFJOzSWWAg
-	 QadcaMYBz42N0T3Rj+R+gjkfdcGjfGOe8awPFKVyXBXt2GJquwCtmuHoVna+xLKnHDqxz
-	 qQDdYk2dMMuIUp6J3/g3De8EMAO0z+OBWV9SlR3zq1YMfGdb4gkhuiSYbt5k+VzYpCIh+
-	 4VCbOzPGnWOrc0HJf9Yop7uHFszhDm/dsA00o1KCqcpr0/lJZgYGp0qJnfNztnW268g==
+	b=TaeWn6BzShGBhwQRmh4diim/lRgDRfT/oZ+eTM/CzYnRulyAOj+Mpq2dzp6aN2KKPgi5
+	 qI9le6I257j6uYDfSuLQjMFnWIEMMw1xQdSEAg6BUQbxgn4K6q2X2ABD2sh04JIk0qPB4
+	 nIDZmFLAOAnNJ/rGO2/H0XU0l7jxndOEHfX6hvRCUv7bp0H4KSywy3d8vLz+kDI/oq8lL
+	 u+/BMOuXI9CxMcpyfZqmdG5s3cYq5NyiR4srwOVLgHeKUm3fzG5AgaFaAal73CmQRhqPB
+	 fKVG2/PjbSosxBYx3cvhVDp7pch8wyZ76OZDq2dqI7PfXr25kYjpi5Yi8OjqghgiwoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796647597;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,60 +13,60 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
 	 Organization:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=llcro0Z89UQz9CNqfXHAh9L0ts/YBYaXRoDjeT0ZVM8=;
-	b=Amj9gjYRZYZG24sOQokrMqtU5gTfO2DwMh+z1kUpsJrZiG7E8ZceI8ayOuyOqb6OhqtX
-	 Ehy8nq0QyK5y9HzGTNjCyb23niLGNJaEfpOz6SIFDMIE/MChAMEHuczAdx8wQxqGaDCtD
-	 tJM52lvBgj9zruvhy4ZTDt6NoXpgToNLjemhP2XJCkx71rN2clXCVizO7FTxU0WLE0iNd
-	 zWcBldi93Fal/ohlqw5MzZdoXlQ1IZgJ4Y3Sk8Z+HF/RFwh6fDgfhtUzDBsk6EBphN6QZ
-	 qao/I4XZ27semfCrJZeOKXso5DKfrgfx96f3bZvJQP26boZaFkZj04/3Ua9yGiKv6wQ==
+	bh=+JS5NfiZzDD7y8/f6PFoZ7uT1cp0SObc0Ans0fYkiFg=;
+	b=mkdLBIf2KGcHgCbtb9lZ+3pfnDCTG7SosepzrebPjKK+NZmqLJlrsiCnpFWaz6/j6jCr
+	 12/0yJY9GJe4/EiNxuEfafg4LWVUrdbwWHXMsv7u2hGX3T8kLl9ZEbVsBKjKsEA8gaZe9
+	 iJSVXDYXi3pPSzfRI8XFiEI0o5UGixMqozl5ywSEpibLgwv2MfR/QveajoicnqpBBMtRp
+	 YIBgxBpfIE7mPE36w9VqVIcuNn2AW2JTiEPJTldo/YwtgiItJcscYOYQVuD8sKz9EE7sD
+	 G3tZnhGJ8HhmTNReFK1g/28lIn6kIV7917CC5q1ofVYdQhWoZrqL14NhHYTn0rsYKHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KuQyGOAi;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e8GfwAjv;
 	arc=none smtp.remote-ip=198.175.65.21
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51ADE606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F638606A68E
 	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 12:46:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51ADE606A685
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F638606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KuQyGOAi
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e8GfwAjv
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796647597; x=1828183597;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=llcro0Z89UQz9CNqfXHAh9L0ts/YBYaXRoDjeT0ZVM8=;
-  b=KuQyGOAigtOqMVrvpKu3BoZ2WDaMzQ2i2YSU7RarHTNK3UqpYIuQFmTi
-   qXbIgZxL3TmnfzsMBLHF1mPVsol0eiw0IAKY8A4pIXoNZuwTbPf34FoSP
-   KTcmNyupCjZQeq1j411VxWAj76xz27RvjDVMBv2od/AFOTK6RDS7wXdqE
-   XYqKK/0zNdy/dYI7XP0fWYL1gALykBQlEdHnwDNwfqIiG78ZYeMDccYit
-   YHKvNG4VMWhLpYW1+hwpGmKTw1o9p4Tq5+/z97WM1jGK7Pr/rlcc4Na1q
-   kKcGSIrP7SMdeiKWNrvu04XwRqyZ8aBm2LE2nm0IJIv1aP89oyqTm64Oq
-   w==;
-X-CSE-ConnectionGUID: 72ddZ1E2TlyB5W+bICY9SQ==
-X-CSE-MsgGUID: 2wh4sGybSZOd5qpJKqJSFA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5659061"
+  bh=+JS5NfiZzDD7y8/f6PFoZ7uT1cp0SObc0Ans0fYkiFg=;
+  b=e8GfwAjvNrd2gMzMLHdp32Wn8IhyrhBKFrUbDFSSc+MiOuq4zc9yMqr4
+   tbb9YyOARo3fakg4zQLLmk6GfBm8L9Lrou0cNfu7Ygc9JP/vBKpvozRSk
+   JcXTB3pbE8/SsHGWs7P3GKAW41xPNxeSTY60KJoE3//mhlY4fP+V0nkEM
+   HXaWd8RdvnfwGMBAkKtsB0FK9/Eg1DdZ50kaIRt+bLrkQMBpT+h+a3CqQ
+   M+Vc4n6gZoyWiZrl679Yc7f72ZC6qFw/xm+UdD6IDaruBUSPJHwoNr5Yg
+   4Bm+l3DFE/40K2PQhqERhKjHZJnzDQOOjcXd9fJM8Rdw9Zz/Wyylcp0R3
+   g==;
+X-CSE-ConnectionGUID: BNGvfKJ8SeK7Z6hxAZ6klQ==
+X-CSE-MsgGUID: d0jQJrLISeeT94FSRgokUw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5659026"
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5659061"
+   d="scan'208";a="5659026"
 Received: from orviesa005.jf.intel.com ([10.64.159.145])
   by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:46:34 -0800
-X-CSE-ConnectionGUID: wixcAzOTTV+ji8/Jo0LZqQ==
-X-CSE-MsgGUID: io+AMd70TLyzWSc1JQNjvA==
+X-CSE-ConnectionGUID: gDKz5rZ6Ty28h0GDbIHSiQ==
+X-CSE-MsgGUID: KOWrwjGrTAKvxktS3l1zXQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14495389"
+   d="scan'208";a="14495391"
 Received: from conormcd-mobl2.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.228])
   by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:46:27 -0800
 Received: from punajuuri.localdomain (unknown [192.168.240.130])
-	by kekkonen.fi.intel.com (Postfix) with ESMTP id E50D7122D55;
+	by kekkonen.fi.intel.com (Postfix) with ESMTP id E7CE6122DA3;
 	Mon, 07 Dec 2026 14:46:17 +0200 (EET)
 Received: from sailus by punajuuri.localdomain with local (Exim 4.98.2)
 	(envelope-from <sakari.ailus@linux.intel.com>)
-	id 1xaY6Y-00000001HFd-1sEO;
+	id 1xaY6Y-00000001HFh-1wgV;
 	Mon, 07 Dec 2026 14:46:06 +0200
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
 From: Sakari Ailus <sakari.ailus@linux.intel.com>
@@ -102,9 +102,9 @@ Cc: hans@jjverkuil.nl,
 	Antti Laakso <antti.laakso@linux.intel.com>,
 	"Bajpai, Manik" <manik.bajpai@intel.com>,
 	Divyamani Tripathi <divyamani.tripathi@intel.com>
-Subject: [PATCH v14 12/67] media: Documentation: Reference CFA pattern control in pixelformat docs
-Date: Mon,  7 Dec 2026 14:45:11 +0200
-Message-ID: <20261207124606.304453-13-sakari.ailus@linux.intel.com>
+Subject: [PATCH v14 13/67] media: Documentation: Reference CFA_PATTERN control in raw mbus docs
+Date: Mon,  7 Dec 2026 14:45:12 +0200
+Message-ID: <20261207124606.304453-14-sakari.ailus@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207124606.304453-1-sakari.ailus@linux.intel.com>
 References: <20261207124606.304453-1-sakari.ailus@linux.intel.com>
@@ -119,45 +119,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Refer to the CFA pattern control in the generic raw pixelformat
-documentation.
+Add a reference to the V4L2_CID_CFA_PATTERN control in the generic raw
+media bus code documentation.
 
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Reviewed-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 ---
- .../userspace-api/media/v4l/ext-ctrls-image-source.rst        | 2 ++
- Documentation/userspace-api/media/v4l/pixfmt-raw-generic.rst  | 4 +++-
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ Documentation/userspace-api/media/v4l/subdev-formats.rst | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/Documentation/userspace-api/media/v4l/ext-ctrls-image-source.rst b/Documentation/userspace-api/media/v4l/ext-ctrls-image-source.rst
-index e1ca45a9b577..97ff8a321849 100644
---- a/Documentation/userspace-api/media/v4l/ext-ctrls-image-source.rst
-+++ b/Documentation/userspace-api/media/v4l/ext-ctrls-image-source.rst
-@@ -94,6 +94,8 @@ Image Source Control IDs
-     is reported as being (say) 128, then a value of 192 would represent
-     a gain of exactly 1.5.
+diff --git a/Documentation/userspace-api/media/v4l/subdev-formats.rst b/Documentation/userspace-api/media/v4l/subdev-formats.rst
+index 7d34c2991f81..3aa5bfdd5175 100644
+--- a/Documentation/userspace-api/media/v4l/subdev-formats.rst
++++ b/Documentation/userspace-api/media/v4l/subdev-formats.rst
+@@ -3865,6 +3865,9 @@ Bayer and other Colour Filter Arrays (CFAs) on serial interfaces. The packing of
+ the data on the bus is determined by the hardware, however the bit depth is
+ still specific to the format.
  
-+.. _image-source-control-cfa-pattern:
++The native Colour Filter Array (CFA) pattern is determined by the
++:ref:`V4L2_CID_CFA_PATTERN <image-source-control-cfa-pattern>` control.
 +
- ``V4L2_CID_CFA_PATTERN (integer)``
-     This control determines the color components and native pixel order in the
-     sensor's CFA (Color Filter Array) when used in conjunction with
-diff --git a/Documentation/userspace-api/media/v4l/pixfmt-raw-generic.rst b/Documentation/userspace-api/media/v4l/pixfmt-raw-generic.rst
-index 8901db4d700d..1599ce26f698 100644
---- a/Documentation/userspace-api/media/v4l/pixfmt-raw-generic.rst
-+++ b/Documentation/userspace-api/media/v4l/pixfmt-raw-generic.rst
-@@ -13,7 +13,9 @@ Description
+ .. tabularcolumns:: |p{2.0cm}|p{4.0cm}|p{11.3cm}|
  
- These generic raw image data formats define the memory layout of the data without
- defining the order of the colour components or even the colour components
--themselves.
-+themselves. These formats may only be used with a Media Controller pipeline where
-+the more specific format is reported by the :ref:`V4L2_CID_CFA_PATTERN
-+<image-source-control-cfa-pattern>` control on the source sub-device.
- 
- .. _v4l2-pix-fmt-raw-8:
- 
+ .. cssclass:: longtable
 -- 
 2.47.3
 
