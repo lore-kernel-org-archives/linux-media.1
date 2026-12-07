@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796647604;
-	b=r2o8hEg8rE9DIYxF+tBIf6+ysxA58qlGS3ZwLTZzlLALjVGXlTexTqt27qcYgjP+ZDCL
-	 0nQNhFa+Dv2louu86dbwbKVRXGeOFl6vpRLmsgFi1Zn2W9Y1HW+6wRc4cP174I1lYqat2
-	 PFO7iCAEZeI35SxYx+/OZI9wD8hEo1gYeqe3Yal+n92r0VSOUoJi81/o0raXNlDe0zUas
-	 h1ww/XbRB0bwpFewQN9c7EYxN1R9WMmO4QyG9M8kMJuOs7m4UZ/HdI6dCbBBYXrnmBkFC
-	 rtuZkOdQEPGz+iNMhg9wJSIfqWr25W4c5k+88ri2t/LsZju6JIps9oGJiiit9GeuPQQ==
+	b=YgGbl6Ua0gmzyY/vNH8DtwlR93eA22CKPa6Cs1sqILYKLO4chT0/RxtjUbIVXcnOHEKH
+	 rAefWIYSluhQZGwQQBhwOYb0EPUFMsGbfWkul9luzE69Ea9lIKhgGmuCYgCokGTWtPO8k
+	 RshdHytsXAUVtEzq7iGWTd2UUFSRc77e5JYd9An+8KYi0t7cMe/vFuVu32KCIu7QzfaWU
+	 ZQ9UeqfOFmioDfoeEqa6zJVFwuNP6PE592JOc6c/RfVPt8CmmB2UbdoV6m8/C/+VCPxsB
+	 bLIeH5jTMGS3lXHKtAu3m4NtJyHSdjuEelCvkZNPm/XXii1J3qC7Y1rnt7YULCC/K3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796647604;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,60 +13,60 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
 	 Organization:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=cyHWSLdDlaLThQpP7+FmNs7X72ZEuMnX9GtEtEr0qSc=;
-	b=J1HRSUoWQ3ZvHwKSetSeC9ch5iUn6oo8wOS/xWVZKgTYiQvLH49mO1zM87IIjoCejrxt
-	 vbU+Xt8JUCRIVdalhX7ZuxQ17BT/LP9IXlqHveHkhegbMJfBXhHyPErqaYYTtoOVEIRli
-	 dtVxwmfWtlGyJIy7OMtbeqysCoo3ZbAygq86VZc4183nHym9zDnYbrLN7GhsPkH1mVL+S
-	 3uc5IfLkjYyndrvEKa1oFbffWnNLPf5x/QgBcLNRa3w7UtnW0/y+KFT9n62k8KibXEgaS
-	 MgkwUWjgzk4lGOaBElM6tYIMTGud36uTxtUFerOLVu+iCKXtelCn6VfpzCU8C0NW+eA==
+	bh=/EOyJgUOrGhCKybUyb9D4lbm/V3Mo+Q229Mc7H8ed4A=;
+	b=CHlEtEw1ifuQ2uSO5/NpopYhxIfGR3zAvTqYuaBdX/ajnM0kIohwFTFpyLNmo0t3ZBc0
+	 7xEjYWbKyM3J8Due17gZ062ODaIKlRjWvR+7A4/gn/tH+cpSsmCjuYLhXuCUpSb55AJqm
+	 g6uuOyo7ZWx3L+3Zg1HAVvN2+MaCQ2ok/TBBl471QR2ujcztRtINrI79u2/33yZVxBcnZ
+	 WLucE8Zggvpo2q/UYWbeK0HGZyx+hPdE78MFemFzPW6IsyHQi3jG7FRaka90F4om7YgHZ
+	 1paAwXnyPVWBWNkMY6Pw+eXE/ehDzzzBWXoiL+SaBMlK31/u+SkhnWROks/4iVBr+uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hISpubLO;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FH4kB6+n;
 	arc=none smtp.remote-ip=198.175.65.21
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D8E5606A32D
-	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 12:46:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D8E5606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4748260A380D
+	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 12:46:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4748260A380D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hISpubLO
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FH4kB6+n
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796647603; x=1828183603;
+  t=1796647604; x=1828183604;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=cyHWSLdDlaLThQpP7+FmNs7X72ZEuMnX9GtEtEr0qSc=;
-  b=hISpubLOySUZTuQqxZ6yLvAarZ/ffnNvrObiPRPL+t0Ez9lb06fHnA4b
-   nZWVszhLcTZGWYTYxRFdg+MPcn+vKx+63EzUEPD3HMM4ppGyUSA302pl/
-   F6hmpkEy9Hq/KyIVef3fNtouEckQUOObNB8APPRN+hyOazYRS3CSQ00zD
-   vjxIH+XT2QlrXsuWN/N7epXXqa4nP1Nu7le/5VnJwIMRmYfxcBJ1O9V8g
-   pt2avQmieWS+cywcquEfwJ4R9GFQwzSQS44bihRF1g66EChimvlirpcsB
-   dtHKCCswbWGa80GaUgYG1EPogk/MvSM6b+2jggEYpHA1oG6wj6BhFkSaS
-   g==;
-X-CSE-ConnectionGUID: iIo0BJIrTFePMtw4tr1evA==
-X-CSE-MsgGUID: HUQoJQFBTYqOZgMQpfW5XQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5659200"
+  bh=/EOyJgUOrGhCKybUyb9D4lbm/V3Mo+Q229Mc7H8ed4A=;
+  b=FH4kB6+ntKVrcEKjPpqQ70LDz4FxOlpEQxYxapSpQAwdMlTYfUsLL/i3
+   v3+3ST0macKzQsLOBLvF4jVSAVhEnz7FvFkdafwDlKI5ditU6NUtC5Lle
+   zx5p6VflTiAjc93uenuXNMXO5wrOtHXBtdfPh3dtJC+Nwmb30zs4dYIZ0
+   TGzyF70rEZ0u/IXKiPkDgyONxwPjNe5yS79zae4opEi6IL5hwuJuQO3bN
+   NyeNzmPvcPdCs3n7PRsoOrsthfwbVQ4X5JvOBfUQoA2jzGbBGaPk3hiG3
+   ZrBycGw4zQZfX35Pk9evO1SSNCVFX6u8ETNVOpdQ4IdTp8VWCAIz1r37N
+   w==;
+X-CSE-ConnectionGUID: XwjcXmYtSvCwdOH4di1RMg==
+X-CSE-MsgGUID: QL0UMxJzQ9Gp+/80ISoYKA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5659213"
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5659200"
+   d="scan'208";a="5659213"
 Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:46:42 -0800
-X-CSE-ConnectionGUID: zEofqdTdQCC6tULIKQsxjg==
-X-CSE-MsgGUID: SVF2thUTSzWLMDyeba54jw==
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:46:43 -0800
+X-CSE-ConnectionGUID: 6SDwYvzKTue8Z5zU51AN1A==
+X-CSE-MsgGUID: IXJrsQF+QxStTBr7Pe6uvQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14495485"
+   d="scan'208";a="14495494"
 Received: from conormcd-mobl2.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.228])
   by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:46:36 -0800
 Received: from punajuuri.localdomain (unknown [192.168.240.130])
-	by kekkonen.fi.intel.com (Postfix) with ESMTP id 04B14122F1B;
+	by kekkonen.fi.intel.com (Postfix) with ESMTP id 12353122F72;
 	Mon, 07 Dec 2026 14:46:18 +0200 (EET)
 Received: from sailus by punajuuri.localdomain with local (Exim 4.98.2)
 	(envelope-from <sakari.ailus@linux.intel.com>)
-	id 1xaY6Y-00000001HFx-2E92;
+	id 1xaY6Y-00000001HG9-2RFN;
 	Mon, 07 Dec 2026 14:46:06 +0200
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
 From: Sakari Ailus <sakari.ailus@linux.intel.com>
@@ -102,9 +102,9 @@ Cc: hans@jjverkuil.nl,
 	Antti Laakso <antti.laakso@linux.intel.com>,
 	"Bajpai, Manik" <manik.bajpai@intel.com>,
 	Divyamani Tripathi <divyamani.tripathi@intel.com>
-Subject: [PATCH v14 17/67] media: uapi: Add V4L2_CID_METADATA_LAYOUT control
-Date: Mon,  7 Dec 2026 14:45:16 +0200
-Message-ID: <20261207124606.304453-18-sakari.ailus@linux.intel.com>
+Subject: [PATCH v14 20/67] Revert "media: mc: Keep INTERNAL pad flags just for the kernel, for now"
+Date: Mon,  7 Dec 2026 14:45:19 +0200
+Message-ID: <20261207124606.304453-21-sakari.ailus@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207124606.304453-1-sakari.ailus@linux.intel.com>
 References: <20261207124606.304453-1-sakari.ailus@linux.intel.com>
@@ -119,69 +119,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The metadata layout control defines the layout of the metadata on the bus.
-It is used on sub-devices that use generic metadata mbus codes on at least
-one of the pads.
+This reverts commit 77a10651b2f23b6a56d27570fa9a870f8e977125.
+
+The INTERNAL pads are now documented in media UAPI documentation  so
+revert the patch that made them kernel-only.
 
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
-Reviewed-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
 ---
- .../userspace-api/media/v4l/ext-ctrls-image-source.rst     | 6 ++++++
- drivers/media/v4l2-core/v4l2-ctrls-defs.c                  | 7 +++++++
- include/uapi/linux/v4l2-controls.h                         | 1 +
- 3 files changed, 14 insertions(+)
+ include/uapi/linux/media.h | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/Documentation/userspace-api/media/v4l/ext-ctrls-image-source.rst b/Documentation/userspace-api/media/v4l/ext-ctrls-image-source.rst
-index 74d4f182222d..bdb5ddc257d5 100644
---- a/Documentation/userspace-api/media/v4l/ext-ctrls-image-source.rst
-+++ b/Documentation/userspace-api/media/v4l/ext-ctrls-image-source.rst
-@@ -155,3 +155,9 @@ Image Source Control IDs
-     is provided as well.
+diff --git a/include/uapi/linux/media.h b/include/uapi/linux/media.h
+index 2da6ae4da003..80cfd12a43fc 100644
+--- a/include/uapi/linux/media.h
++++ b/include/uapi/linux/media.h
+@@ -208,13 +208,7 @@ struct media_entity_desc {
+ #define MEDIA_PAD_FL_SINK			(1U << 0)
+ #define MEDIA_PAD_FL_SOURCE			(1U << 1)
+ #define MEDIA_PAD_FL_MUST_CONNECT		(1U << 2)
+-#if defined(__KERNEL__)
+-/*
+- * Forgo INTERNAL pads until proper documentation and v4l2-compliance testing
+- * are merged.
+- */
+ #define MEDIA_PAD_FL_INTERNAL			(1U << 3)
+-#endif /* __KERNEL__ */
  
-     This is a read-only control.
-+
-+``V4L2_CID_METADATA_LAYOUT (integer)``
-+    The metadata layout control defines the metadata layout on the device's data
-+    interface for metadata streams. The control is used in conjunction with
-+    :ref:`generic metadata formats <media-bus-format-generic-meta>` formats to
-+    specify the layout of the data.
-diff --git a/drivers/media/v4l2-core/v4l2-ctrls-defs.c b/drivers/media/v4l2-core/v4l2-ctrls-defs.c
-index 3b326db44f1c..0e59fd93af57 100644
---- a/drivers/media/v4l2-core/v4l2-ctrls-defs.c
-+++ b/drivers/media/v4l2-core/v4l2-ctrls-defs.c
-@@ -1169,6 +1169,7 @@ const char *v4l2_ctrl_get_name(u32 id)
- 	case V4L2_CID_NOTIFY_GAINS:		return "Notify Gains";
- 	case V4L2_CID_CFA_PATTERN:		return "Color Filter Array Pattern";
- 	case V4L2_CID_CFA_PATTERN_FLIP:		return "CFA Pattern Flip";
-+	case V4L2_CID_METADATA_LAYOUT:		return "Metadata Layout";
- 
- 	/* Image processing controls */
- 	/* Keep the order of the 'case's the same as in v4l2-controls.h! */
-@@ -1336,6 +1337,12 @@ void v4l2_ctrl_fill(u32 id, const char **name, enum v4l2_ctrl_type *type,
- 		*min = 0;
- 		*max = *step = 1;
- 		break;
-+	case V4L2_CID_METADATA_LAYOUT:
-+		*type = V4L2_CTRL_TYPE_INTEGER;
-+		*flags |= V4L2_CTRL_FLAG_READ_ONLY;
-+		*min = 0;
-+		*step = 1;
-+		break;
- 	case V4L2_CID_ROTATE:
- 		*type = V4L2_CTRL_TYPE_INTEGER;
- 		*flags |= V4L2_CTRL_FLAG_MODIFY_LAYOUT;
-diff --git a/include/uapi/linux/v4l2-controls.h b/include/uapi/linux/v4l2-controls.h
-index c8d87cea11d4..5c4e833c37e4 100644
---- a/include/uapi/linux/v4l2-controls.h
-+++ b/include/uapi/linux/v4l2-controls.h
-@@ -1265,6 +1265,7 @@ enum v4l2_jpeg_chroma_subsampling {
- #define V4L2_CFA_PATTERN_FLIP_BOTH \
- 	(V4L2_CFA_PATTERN_FLIP_HORIZONTAL | V4L2_CFA_PATTERN_FLIP_VERTICAL)
- 
-+#define V4L2_CID_METADATA_LAYOUT		(V4L2_CID_IMAGE_SOURCE_CLASS_BASE + 12)
- 
- /* Image processing controls */
- 
+ struct media_pad_desc {
+ 	__u32 entity;		/* entity ID */
 -- 
 2.47.3
 
