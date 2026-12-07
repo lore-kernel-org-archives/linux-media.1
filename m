@@ -1,88 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677352;
-	b=w6A18ZtjTqG1GuN0bXf2pyaSPh3X1iDxKvp3fO0M7F0JjSpAFccXIQTDSW7OwNLJfsNp
-	 jBo+fVkiBKsE08LYT0Gtvn/dvS4YO4OOT23UihFVctHa/PTT4UC1VnQT/Uo+AbvzuQ3xX
-	 /g6FzO2HhR8jzm3213e0Go93YyS1hfz2ajvGGi+aNKRn1lP+XURR/AQiR4jZINkssbe9L
-	 aybzK6LoGgnz9HNOOBYd7FrrdSSQLfVe96GlS+WU9xp4FuF+rJ+q6TVucwo8QNBLaWVQr
-	 eW14ECuGoJbtagbysXZBTzE/fikdqmrNG15pTOwikDzFzJk6Z9mkBKaAJNw76UnZvUQ==
+	t=1796682164;
+	b=ZP560rZRDNAmL/5xAcK/x+4HsdPOWg83G1Ny62kOkCMpi+oHbdu7F6BltRNyS0KiljFT
+	 rDucs9P5Bph16vLy+VjK84pm0PB17O5u3xLxZOO9nYOeE7egmArg9rZxnxin1MNb62HG2
+	 wMS3N6GP/YMHUMMFnf5VeHNQ8YkDGFGMnPREsDfUttBruN8BVqy4DrbCzxqJ6QxVoEKJa
+	 R+YxFNxdQeSnjLThBXqJ1wytD3jTh9dKsW7iQblJqWrj/F7hWojHSDuTTIm6P646vclNB
+	 ZrLD5X3t1Q+HxOBapL8R61Cyz4Wirq6nryJFsqkjTbJhGp+IebC+g4A9x6G7zX5CDhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677352;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=QPWe5vqXVRkT9DMwEr8OpibR4unoCmqHypONYP/GAoo=;
-	b=2hoNj0+wUf9HmAbDA0JROD9BQYLAVN0QtzFPj8i3wfyvC/+a52DBzxZsAqORIOGVMp/s
-	 ds9+j26JVBjUvIAPKHccfG0UBJL9XILon2qaieThuWEA4BTQmAGxu+2P4yOeLWp3KMLqQ
-	 rbZm/ihEA+dzzwc1m/98LHmI7HJ+7e1XqB0N+7oLmDanLE+jk4YoKtQOgVXJ/byRmsi6m
-	 mJyOFAC+sN75tzjGrPRTG6ItUpeVRVYvewIqyf9aoUcn5MGqnJOJj0n2MYFyUcd1GU1nG
-	 cXjJs93YnR8eE4uIu79Y0W3NWYpVX3uA5xYGRLDIKCscmnwU9j2lBS2Y/Saf6Vbz8sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796682164;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id;
+	bh=62SYKoUwU7fFsfsvVBpUAgCvAhICEyBjBWq+sxyNQiA=;
+	b=eK7s72uishU8DlWoTMQHqOe6p9rdPTFgqhwbQchRlGjxq8LoiXqyqG4HOUy7Y8QuNXJq
+	 strSL/ypDJvQl4zDWocQyA+NBN5PZQMvWik63BQI6V5eyuAgBlxyOqlhHBHFV1NG1CBa5
+	 q4tljiQQBUlzXAssaIJGV1z6GfkaUHGuoqo6gg/oEcyL71W1xOKouune3iT2x+2c072pn
+	 F+cINYEWGuuEbz8x9BK8kEx1CTsar4/niKPH6yUBBgySCiNUlh2SkekOSglxuoEAkMqAp
+	 /eby8RNozkfh8SHQehCWhlI4R/l/jv86QEfhfHSl5r+RAcYeZ3ZbGOVucXkhoTMXacQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xy3f8GQ3;
-	arc=none smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=timsurber.de;
+	spf=pass smtp.mailfrom=timsurber.de;
+	dkim=pass header.d=timsurber.de header.i=@timsurber.de header.a=rsa-sha256 header.s=MBO0001 header.b=lKJfWsct;
+	arc=none smtp.remote-ip=80.241.56.161
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A2D606A32F
-	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 21:02:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7A2D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 901F3606A336;
+	Mon,  7 Dec 2026 22:22:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 901F3606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=timsurber.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=timsurber.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xy3f8GQ3
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b8815693e2so4258059a12.0
-        for <linux-media@vger.kernel.org>; Mon, 07 Dec 2026 13:02:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796677350; x=1797282150; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QPWe5vqXVRkT9DMwEr8OpibR4unoCmqHypONYP/GAoo=;
-        b=Xy3f8GQ3jAZ/9BXGygFBlMMEGzdR1auF4l+cnA1XuNTq5qIjYcv4RyB+Zv2yTXF5Tk
-         PLbhjp4cisq+rLwjVmSNJPZcG8gXxcQ+vus95luYBklm/mcWKyrfmYagtvRYMfjHy6Jn
-         XWFSW+WUtAiy2rVt4qTD81VqgA+NcaWmhmQq9rdvRarWUhk6kDjfbLzDKw+lIXY/dzkk
-         hod9YdaKPxyVgVgYmrVB15tB5GDy1wfGmxEFGoz2QODPvUEmi2RNxLFMJacptN5TAfrR
-         Ag1WR7RAnZ4sdudo8wa5BAFCivrqd4a/UZveUyZ6nMSb5XMJDqkZYziw4em1HozKpnlH
-         t5Mw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796677350; x=1797282150;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QPWe5vqXVRkT9DMwEr8OpibR4unoCmqHypONYP/GAoo=;
-        b=GrJ+K0TJ3Vj/uWsnbNFPn7fHL/UyWegH780hQZeYZJjjyQ59rRjGXGN+6ivzDDYh8n
-         2PiL7l8AQCVqpzmxtQUWH/BKWr5MaClK/wOgRAnAbYNJPmJg7gHQ2XfYg/NHFFGPEDzA
-         pdHfm1QhqPNXnFtqVScjaFoU9R12yk/3E0B7Ubhx9XnT9Ub5PXUWcNJNkErPbITJuyEP
-         KT9rqp+/TU9SnWP/p7r4EJncJFpPAt4dDT7XRsVGgMy/Is4J07k4ZV0srxd/Jb6uIPCN
-         YvSddEH36iIX347ozEQgIpFJ4jLW6iOQzoeiItIqwj88POWmvhqv3y3Pyi5+oLv4HYXl
-         O+wg==
-X-Forwarded-Encrypted: i=1; AL+hErHdpimhCpJZJgjJZ6ALm0ARvonWsP3jhhAMGQS3GmI1lxwpAGtZIOsVyaKPqb8hzIDbM6rZtKFLOLcdzg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGqq6Zilpp16NeLMGGU816S2eNV6XvU/qrpK8WPWuhJOQN4N/G6
-	z5yw8/pvFfPD4Ax4swfsikHLpOVB9nRO6gxmeyaBCJDHWT2WX0iDcSQ1BwJHUQ==
-X-Gm-Gg: AZFdTZeOBMhtqkBPSWVIY0zvtl/LDEeaxca6jKx4K+zN6PawWpdltqHqODwjWZWbSwA
-	V/8/T9r89aX4AW4LcJs7wJPvHrZ0flm7DHcHmNjafJ62QM8PFaCvFsgboDwEI8MTFAlBDMaGFYM
-	wb7Mf1fBexj6nyWpiehgJUnSUEvIUBf6KOTimzkTt3dkU2BKwmDOrq+UGfQadaDUl9TT4uphVcM
-	tWzR7zYDecTVSPp2Jry5FcejQ74urw5QjmhzCIqjPST5MPzjM21N7xnVYpYny6emC4zB3bJJ6Pc
-	95GNmgXO0ft9WB9/VfHpY6Re7E1vLc4SvgGAYumPMmju/Z20RMJ/J5JqeZk94U/FDGctXnN1GF0
-	MfYwMffkvtSQorWECf+2xdR0EOVPQ8YuKIj+bS+mqEioQiuTQ2VIbmdptetu1LnId5//aALOXoX
-	7baVr4lLH0POMkj3+xxKQ8q9YPTdlODbjjvsCCZoZfzODmy5RtizKiORfJT+2+u3Ek80+HF3lpo
-	oQPAsVYH28rok7CJ2nVKFKOKppAOvMRndEGDZImzfb1ruxXHCXLBv1XY/0oREsijW/snI2naBYj
-	TbnlzdmiJnQzOx3LMALhG0u6F2vSXomo1dzYxKN0XEi5WCOJC7SO
-X-Received: by 2002:a05:6402:5188:b0:6bb:ea98:5111 with SMTP id 4fb4d7f45d1cf-6bcc0c622f6mr7018825a12.28.1796677350054;
-        Mon, 07 Dec 2026 13:02:30 -0800 (PST)
-Received: from [192.168.15.130] (94-240-0-2.lukman.pl. [94.240.0.2])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbfa2167sm3334930a12.11.2026.12.07.13.02.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 13:02:28 -0800 (PST)
-Message-ID: <11086147-d0d1-499e-a943-e56d66ffedf5@gmail.com>
-Date: Mon, 7 Dec 2026 22:02:27 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=timsurber.de header.i=@timsurber.de header.a=rsa-sha256 header.s=MBO0001 header.b=lKJfWsct
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jjxRt2pFBzKmSh;
+	Mon, 07 Dec 2026 23:22:34 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=timsurber.de;
+	s=MBO0001; t=1796682154;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=62SYKoUwU7fFsfsvVBpUAgCvAhICEyBjBWq+sxyNQiA=;
+	b=lKJfWsct0Ghj1nBcYtd0gDzTvXurUZxAEg6+wbJ+2ZJdKAlrMLIYWmmfq69aN/oFpVdpI3
+	W7sv3ane3zxnqbXB+nQyvEnV0o9X6NHdcAZJ4NS3xV2Q9+BLpIsMrDh9cYvxKIqCd/HBri
+	IkDHlvLQnSwwoi8rCYuQFDVAWZFOv1jWG/zu5J+Bk4DaV+HDkD5wgpq6jAheYsUuRLuXZ6
+	xI9BmvxKuSwblKDMsJIkdEzoF8p3FHbVvKyZtazmLyyXzxm5qCFCUlxfqJcBwaCZXHTMHs
+	NnjPFXRoNAl7GGhN2vfaswaUxqGLKjrOmq9J9wVTL9JbzLKPjM1avr+XTJlgiw==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of me@timsurber.de designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=me@timsurber.de
+From: Tim Surber <me@timsurber.de>
+To: Dmitry Osipenko <dmitry.osipenko@collabora.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil@kernel.org>
+Cc: Tim Surber <me@timsurber.de>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Shreeya Patel <shreeya.patel@collabora.com>,
+	Dingxian Wen <shawn.wen@rock-chips.com>,
+	linux-media@vger.kernel.org,
+	kernel@collabora.com,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/4] media: synopsys: hdmirx: Small fixes
+Date: Mon,  7 Dec 2026 23:22:15 +0100
+Message-ID: <20261207222223.863861-1-me@timsurber.de>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -92,60 +80,57 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: s5p-jpeg: reject zero-sized compose rectangle
-To: Shirong Zhao <shxzhaosr@163.com>
-Cc: Jacek Anaszewski <jacek.anaszewski@gmail.com>,
- Sylwester Nawrocki <s.nawrocki@samsung.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261205012452.160-1-shxzhaosr@163.com>
-Content-Language: en-US
-From: Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>
-In-Reply-To: <20261205012452.160-1-shxzhaosr@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jjxRt2pFBzKmSh
 
-Hi Shirong,
+Four small, independent fixes for the Synopsys HDMI RX driver. Tested
+on a FriendlyElec CM3588 NAS (RK3588) with its HDMI TX cabled into the
+receiver, comparing the driver with and without each fix. Reproducers,
+with /dev/video0 as the receiver:
 
-W dniu 5.12.2026 o 02:24, Shirong Zhao pisze:
-> s5p_jpeg_s_selection() passes the userspace-supplied V4L2_SEL_TGT_COMPOSE
-> rectangle straight to exynos3250_jpeg_try_downscale(), which immediately
-> does
-> 
-> 	w_ratio = ctx->out_q.w / r->width;
-> 	h_ratio = ctx->out_q.h / r->height;
-> 
-> A VIDIOC_S_SELECTION with a zero width or height therefore divides by
-> zero in the kernel.  Nothing validates the rectangle before the divide.
-> 
-> Reject a zero-sized rectangle up front.
-> 
-> Fixes: 3246fdaa0ac2 ("[media] s5p-jpeg: Add support for Exynos3250 SoC")
-> Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
-> ---
->   drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c | 3 +++
->   1 file changed, 3 insertions(+)
-> 
-> diff --git a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
-> index 7670cc7..2e8e13a 100644
-> --- a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
-> +++ b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
-> @@ -1703,6 +1703,9 @@ static int exynos3250_jpeg_try_downscale(struct s5p_jpeg_ctx *ctx,
->   {
->   	int w_ratio, h_ratio, scale_factor, cur_ratio, i;
->   
-> +	if (!r->width || !r->height)
-> +		return -EINVAL;
+1. The DMA reset does nothing. Print the return value of
+   reset_control_reset() in hdmirx_reset_dma(), then change the
+   source's mode:
 
-I think -ERANGE would be better here.
+     -> -524 (-ENOTSUPP) on every call
 
-Regards,
+2. VIDIOC_S_FMT accepts a format the signal does not have (v4l2-ctl
+   only offers the enumerated format, so call the ioctl directly). With
+   a 1920x1080 RGB source:
 
-Andrzej
+     python3 -c "import fcntl,struct
+     f=open('/dev/video0','rb',buffering=0); b=bytearray(208)
+     b[0:4]=struct.pack('I',9); fcntl.ioctl(f,0xc0d05604,b)  # G_FMT
+     b[16:20]=b'NV12'; fcntl.ioctl(f,0xc0d05605,b)           # S_FMT
+     print(bytes(b[16:20]), struct.unpack_from('I',b,28)[0])"
+     -> b'NV12' 3110400, but the DMA writes 6220800 bytes per frame.
+        Patched: b'BGR3' 6220800.
 
-> +
->   	w_ratio = ctx->out_q.w / r->width;
->   	h_ratio = ctx->out_q.h / r->height;
->   
+3. Formats with an hsync above 200 pixels never lock. With a source
+   sending DMT 1920x1440@60 (hsync 208):
+
+     v4l2-ctl -d0 --query-dv-timings
+     -> VIDIOC_QUERY_DV_TIMINGS: failed: Numerical result out of range
+
+4. VIDIOC_QUERY_DV_TIMINGS takes 7 to 10 ms, and blocks VIDIOC_QBUF and
+   VIDIOC_DQBUF of a running stream for that time. With any source:
+
+     strace -T -e trace=ioctl v4l2-ctl -d0 --query-dv-timings
+     -> <0.0078> for VIDIOC_QUERY_DV_TIMINGS. Patched: <0.00003>.
+     While streaming and polling it every 50 ms, the slowest
+     VIDIOC_QBUF took 8.1 ms (patched: 0.5 ms).
+
+Tim Surber (4):
+  media: synopsys: hdmirx: Really reset the DMA
+  media: synopsys: hdmirx: Only accept the pixel format of the signal
+  media: synopsys: hdmirx: Accept hsync widths above 200 pixels
+  media: synopsys: hdmirx: Don't sample the +5V pin in ioctls
+
+ .../media/platform/synopsys/hdmirx/snps_hdmirx.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+
+base-commit: 8fd1cd28e9f96e85d2381a046ba2519dbd46c606
+-- 
+2.55.0
 
