@@ -1,79 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.177
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796646700;
-	b=FAtc1jiI10sBL/nKpHu5UB+XMPWZAXBzne5RZKBXre1Ru4LCd7i7Yc+0nCDzSmTJb0lA
-	 i69ntyhWS9K7DyZBIRvWanw8xje/qdUhPkamAiooddJp4DmMlqR9NYA8HeQjZPgEfF9oU
-	 MJeQ1e/mJ0TlqNbzL0Pelx/F5ZamBvCG6UmX9gBOKgtn48fQdCEpxunM7a7QbACx5iEwJ
-	 ozAnrsodPZ37Cr2/uJIDUKz32E92aJwH2zzoeqeKXjkypkpjU1NipV50R/Hu1LGkDtIbS
-	 G+GZ9jgApnj5DT4AFePqItDcBnHQkjovTpp/fd0q0Bp8GzxlJ0C95IJfpKQnVod4nSA==
+	t=1796646719;
+	b=4exbIIqw1kLnMbZN5t3b+6or+h1uX05/OkkvQNWDMqajn69Y2bIXG8uxnov1ncrT63Np
+	 796i6pJvLYtH8xJDM8ws0sLbgmIOC0ROgbWiNkVnkNYBNDxgNht79uTzB719DUVxuXkaG
+	 nEByXe6FWoro9hWtjzIZUscZpTXKuaC/VHDcMocitQLXaBZDyBXm+/cdrKhheNlw9NjxH
+	 h4PYEuBBaZcndeO5ZIWHbMibQwSXn7Vu4gj9mZNjcyZv4VDbnEtCbj+SX86cshA1luzHr
+	 sBN+L2HjQu7aQeUXXuPJy2SrLUi7rdyUYSrQwWd2Jio6gsiDWZclEwwSevlAjI6PdfA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646700;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=A8HoyDUWhMqke1BQIKoqknLw+0HiZMjh3skzh9At+ig=;
-	b=2eWKXAYEzSY2YCIGdrPr+AVwVqn2wr8F9KtyoqNyhu92mEC9QZZPS9wJYFbeFPuycPTj
-	 Hy9xKMnuB+hKp0UmopFIIX7gVyy+OuaVQXVrLfhnalpB0N0DnFrZnzY5ZEG1tYtjkh+o8
-	 YCya0H/oY6iRiybqCCkjIet2kOtuBVa4C715YTGI/zu2bAcLNm8rflYXSg++pjGvpZiac
-	 rSX62ILQumIHyQBWLAF3PaAJFL+tde04xx+Xc/LCKbPz2qJuY7WdOTgryHCRG3TVo3Z0d
-	 o1T+NyesMedWkU9axGc/TQxzKQ9M/fac3casar6TQhGjxe0jHcazDMUMHiNzla1OWUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646719;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Content-Type;
+	bh=+a7TrmgVQmn1/6KmXVoGNQTwockn3n4ZeZCjTFYvWNw=;
+	b=5o70jORxLTyb4uwt97uJGV3W+z08ywlYICdrrJVEFD9Rnh2Ie1jgCuMKfgEsSS3fyL+X
+	 vu/GWPED/kjcbnv1JSHG2fK/MtUdA64iWtU4nlxm3FRHa+odWcdvfbyXC3E64gS2HIQ7p
+	 fMBDHJ2JdSiZ1p7F5CZCTqHX47B3P8UO5wl0qsZeD45UDnhNsJo3yZmXpXDpLVvZpbcum
+	 WkDjN67YjZAwUZWD/KTUc5EwqPGbkOSYEEu/1n4EPGqyt2Kk+7ixyHr7as+5Uay1PD6Ck
+	 YskBFSMnGsOI7aMwVD/h6Ig+NfPBM9SWowNOnjBoumQRsBjxtGfFcukDQ59cJRFaYBw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZZXRFnPV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB7F0606A31D;
-	Mon,  7 Dec 2026 12:31:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZZXRFnPV
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796646700;
-	b=JL4HMOBz4KsTd6BU2zAX8Qr+5mY1mIQ8t+WCl/61MB3F5qzD8lwVsOZFrzhPwEmgwrue
-	 GaEVuuCiQg3x3nP89HpC8Uo+Jmi28R9k0VkcrjEC8ovoX8rSrF9FJmgQ7/BYO+SzodpvJ
-	 Ddz3gFsp8HCcBCa6cJORrGiR0WN0M989Biz2fGfOY90iyDu8qp9yZXYSjhUKXNiPaDB78
-	 mcOOFh9Sbi3M7f4U63FunqwIQ93O33H7T4x/VInpfE7QTQOd4cdLbQv5eazvq0iJ5otFO
-	 Zp4PIxDmrVNXtMvF/xuQk8tm59ligfcOcYoV6lhoXN7NdxwKlwgeYikH0oTrmP1nkFQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796646700;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=A8HoyDUWhMqke1BQIKoqknLw+0HiZMjh3skzh9At+ig=;
-	b=shX1lUz10PMr6Pbh+N8/FRnar/y23EtGuxTBZ/ysY/Ooe4x6Jw2B9n7Z39JR5rumTd/U
-	 A8994v+85p6dfPEJ9x0azejW6pAeTQbTCWrLzRYWaHFqXtPYnQqbUPeD001YyFxMtxI7v
-	 hjhtpD0vAn86uGpICORMG1ekqKop5T7lFM1mJlexzjMdlPRwChjbFF4miQESLXnYYSaUe
-	 I+WTb4y7HpwNTUw27ePAvEe5tVQ9D6Bi0PmNZVuKcDwJeKi8gsmsqnJyu0BP/hzE2QNVt
-	 EA4qsMfgTUqBBQt7OmENn4eBRpZom1Pwmyp5wka8BUEkPEzW18Mvpco+WzLjo2nuHfw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uZaoPLZZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.177
+Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 168A91F0093B;
-	Mon,  7 Dec 2026 12:31:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796646700;
-	bh=A8HoyDUWhMqke1BQIKoqknLw+0HiZMjh3skzh9At+ig=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ZZXRFnPVeOJS9FnYD/HAxhjaVDKQZDfY5x3OJqATUOk0PWzx3xCth79oOZyvT3tpy
-	 asRDyrPBxLNPRM3fkUEzIVuezUQObp7liAT6zE23fvtMUKwo/vmG7nX0msIIcLqUYQ
-	 RKeBY21Mr9EQbcY7MX9v4jWcPeeISBoI4REk50hPDfPh0uM/GPR2I+m69d3u94/C3q
-	 8W0gPmxE65br6pjl6weury7rPnKgsMKGE/EfnakHf2q0tyKbSgKo76ZT4amCMRFwSe
-	 tHKiEScufupGwDEpsZwwDvi/ZsZjRyzntBadpDua8VAHf4OitqicTWzFK4TOIJ0O3d
-	 8gsM7RiGisijw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8BC5750BE4;
-	Mon,  7 Dec 2026 12:31:39 +0000 (UTC)
-From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 13:31:38 +0100
-Subject: [PATCH v2] media: i2c: ov13858: clamp minimum analogue and digital
- gain to 1x
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74420606A31D
+	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 12:31:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74420606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uZaoPLZZ
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3aff2ab0808so26575491fa.0
+        for <linux-media@vger.kernel.org>; Mon, 07 Dec 2026 04:31:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796646718; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dEgMH2OwIV9Cw5Vzl2J/1vkbcwlFnv337FVAbqhDEK8UTCnGb+QQnBB3Lg+81F01bf
+         MBKvOpITXVECwx8jR1EcQKS+/1eziLm2mKTcS7Pg8ytGKMIzqjRjqQRyLjbm2ZPdHSnL
+         3WgJjFqFKCTTF5q4y92DakQ7vXgnQTEL9XZpMFOUtLC9roiNkgtDiHK5vrNE1fhKeYoq
+         6VWMA8/uBiLTewV2HbD3Vue4scOabaB6Unl8Vsg53KOfVofse0Ojx3W81CghOcyNNO2V
+         7rB4flzsoQppWG5H8F/oT1F9K1R1PqNNE8CyuIvpM3tjAJFitt2pMBslRneLJl1agMoU
+         6y0Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:references:in-reply-to
+         :dkim-signature;
+        bh=+a7TrmgVQmn1/6KmXVoGNQTwockn3n4ZeZCjTFYvWNw=;
+        fh=VlkohaSU0pLEeaHFpTuKBvKlWtlAEDfCLxdI9kFgits=;
+        b=PUEF5i0jEWNGQjBcc1YtagB3LGaIKfEvVWb7e3w+II/fKdZFfvqbArErmF2M6gSkOX
+         gO9oP7e2tyhu3zVyyg3LbKoRvOU7lNlfdYGrHKVwL7FZJ9QgDsDpXLakijERLF7KOh9+
+         xu+j531h10aMcyb/Vrc/H70Crt6GLCqdMbYG/W1JZZZoU0W0Iw6qmmTid5kgLaHP8oOf
+         XkuruFbcmSocxaaY19Vq4H/DfvRUzJvJHdIxFyeZIwrjv3peHBsph6Pu1se8U+9yprIL
+         T9wcrcSfX3lZjVCVDP8+1DVeIYvnDXZrDABwni+kKUKFJwjEL4vDxN3VxafwClr67ggn
+         fXRw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796646718; x=1797251518; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+a7TrmgVQmn1/6KmXVoGNQTwockn3n4ZeZCjTFYvWNw=;
+        b=uZaoPLZZr14R7tjQfDzN9mWWBDkA5GTLZGy6q9RM6uL7tevcLhmt1FMTfbA6g0Brhl
+         YoI0+3ANv7rJDDUNorYhTT/aHce9gzNW6eWn5pJH5Gdt8OcCoSbcFuL6pJZMLItkV0KB
+         +dPZRcKydaPrDIFnUi1Uybabu9EuIlksfRih49D+We8upk2abrQ2nZ6lBSsvqTKD2aDL
+         Pgr03YV5huxLx1q7aSOPYvwuf0+4zwTCahwiC1h75uPINwHDTfJkwwk8vN7YtNec3VM7
+         sh800chRZ9B+JAKqtTN8sobNisLGDWo7OrGoL9obcSSOhxNpx/5mB5b9bstm9ttvacnf
+         PV0A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796646718; x=1797251518;
+        h=content-type:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=+a7TrmgVQmn1/6KmXVoGNQTwockn3n4ZeZCjTFYvWNw=;
+        b=2NB+OELrTXFHOEUh4cHbvKnW926wFSCtfFmbV+3Kl1pO7f/98LKrHr6QpmxZtkYtVh
+         9S0Jr92iMv4OFyzBtrykXDKlwWhzYLf2rT4/PhiUgh5q+4zEr3wHYoZA1UHJFBcGa9iE
+         BupF28lv+CczeJxoUsKQcXvvOgFHgTcDgSvYrWAWA0IX+InHao7zKG1EAnjkFvQzk/ks
+         zYfJdXcV9AbgvqB3oao36aZhuBzB5KWZLJhafS1TH1ZY4EnNbdZHpqFAEHxFn2XBN6pw
+         ZDHszXJDcByW28HIGReXcCw1ZKY4XIYTZ5UC1zcyzzbwSNbb0/mqkVENseBTzKv6YaAX
+         6Z+g==
+X-Forwarded-Encrypted: i=1; AL+hErEas+Klqn+SKdQ53FDhsHH+gI0+JdhQrie0uiKVls0DN+4WzGtGqlXnvSaOj1P+RlFe6PapL0x0pv9/PQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF02tzrxywr0GGSQVr60qyo2M6iHX5ZP4HBAy0NoPfbjqeAMGo3
+	r+es+NMgOs+GsZvQUFdjglM3ouDLxeL5oQ1ZTGmSl6/+uWHHXqUx1EBMk341IGvgjrvM5ZlVhUd
+	rUS9MtHJwveoMlBj+ZLrB3uYS9s9hHIM=
+X-Gm-Gg: AZFdTZffoCkygGl5gp6BnIcPOR7KimWNIp76A4rusIA1b8ZSxTYV+WjNZjmdoCsqYFe
+	agrSmhvtGB01h8IvU1pIDF4MB2RrCahIPHzrzSoaUx6V5yjcd7tY86jtSv51N4c3QzHBWbWD+qK
+	3B7cdmvJG97NwofpTPljoagH0+aQv9OlUMET2RKej9Q32mD2p9zFWxaB7K8cvA4dOvsuViDly5z
+	/ucuZseGvTj/IT3xkLKybeT4IQoiKV0HZd/PHIQeiEsCqoYQ3shFHDr4bAm6Wwd/o5MnsENZft0
+	a6qyzz3GOZ30wh4JrrZfXqF9rDajsV5Q5IjSHnETlHFMZ8Wq1LDSvegE3VqBTZUhnlkWtOexdOc
+	kjSIUM3AoatefLnARNzBrO3ebJ4GHUsUS4NkRJ/eyk4ZkRNrTHu8m16Bbq5P6KAU58jqBYfexU1
+	mxHMLfm8VmNVsUW6s9
+X-Received: by 2002:a2e:b88a:0:b0:3b0:277b:562f with SMTP id
+ 38308e7fff4ca-3b0277b5f96mr7071351fa.24.1796646717467; Mon, 07 Dec 2026
+ 04:31:57 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Mon, 7 Dec 2026 07:31:56 -0500
+In-Reply-To: <20261207081338.25332-1-lsa.uz@pm.me>
+References: <20261207-ov13858-min-gain-v1-1-92e5063f7846@gmail.com> <20261207081338.25332-1-lsa.uz@pm.me>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,86 +108,26 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-ov13858-min-gain-v2-1-ca4c3bf897f2@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NzQrCMBCEX6Xs2Ug26U/05HtIDzFu2xXbSFKDU
- vrupnr3MvDBzDcLRApMEY7FAoESR/ZTBrUrwA126knwNTMoqWpUshE+oTaVESNPorc5yDit0Za
- lRAN59gjU8eurPLc/js/Ljdy8ebbGwHH24f39TLj1/ugTChQHRZWsddeYsj71o+X73vkR2nVdP
- 7tXxuzCAAAA
-X-Change-ID: 20261207-ov13858-min-gain-e8c331a44018
-To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Hans de Goede <hansg@kernel.org>, Sergey Lebedev <lsa.uz@pm.me>, 
- George Neacsu <geocausa@gmail.com>, linux-media@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Robert Ijtsma <robertijtsma@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796646698; l=2092;
- i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
- bh=QwEa7MLt+cHAAOGRuwtsv4FTSqAeHbhF9+uclkUue20=;
- b=LZbGqDgOaQeWeQHzc6iIPTgunircSLOLbriIITUHUUl8jDUhVusOmHrnc5vpSD5rbRNN7JNwt
- 52iuGDi1nZlASti22AKRtWAkKhJ1tJjzM+X6wNJcRhMmI05YvBGDazJ
-X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
- pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
-X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
- auth_id=1604
-X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
-Reply-To: robertijtsma@gmail.com
-Content-Transfer-Encoding: 7bit
+From: Robert IJtsma <robertijtsma@gmail.com>
+Date: Mon, 7 Dec 2026 07:31:56 -0500
+X-Gm-Features: Aa3M54qcYb0T1ZE0INlh5Qjs3l4u0I7kjPynqARqCmuhH1uD8H9K4Tr8KnRsPZE
+Message-ID: <CAPcTEm9On1c29v_XtnJdDx_m84g9GFz-NO30tXTZm7etnHXj6w@mail.gmail.com>
+Subject: Re: [PATCH] media: i2c: ov13858: clamp minimum analogue and digital
+ gain to 1x
+To: Sergey Lebedev <lsa.uz@pm.me>, Robert Ijtsma <robertijtsma@gmail.com>, 
+	Sakari Ailus <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Hans de Goede <hansg@kernel.org>, George Neacsu <geocausa@gmail.com>, linux-media@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Robert Ijtsma <robertijtsma@gmail.com>
+On Mon, Dec 07, 2026 at 08:13:45AM +0000, Sergey Lebedev wrote:
+> The 15.5x cap is no longer in flight: it is in media.git next as
+> 0b19af378cd ("media: i2c: ov13858: cap analogue gain at 15.5x"), so
+> OV13858_ANA_GAIN_MAX there is 0x07c0 and the first hunk does not apply.
+> A rebase on media.git next should be all it needs.
 
-OV13858_ANA_GAIN_MIN and OV13858_DGTL_GAIN_MIN are both set to 0, even
-though unity gain (1.0x) on the OV13858 is 0x80 (128, Q7 fixed-point in
-register 0x3508) for analogue gain and 1024 (0x400, Q10 fixed-point in
-MWB registers 0x5100/0x5102/0x5104) for digital gain.
-
-When an auto-exposure / auto-gain loop such as libcamera's SoftISP AGC
-queries V4L2_CID_ANALOGUE_GAIN or V4L2_CID_DIGITAL_GAIN minimum and
-drives gain toward 0 in bright scenes, the sensor outputs black frames.
-
-Clamp OV13858_ANA_GAIN_MIN to 0x80 and OV13858_DGTL_GAIN_MIN to 1024,
-matching ov13b10 and ov08x40. Verified on a Microsoft Surface Pro X SQ2
-(SC8180X).
-
-Fixes: 5fcf092e0c9f ("[media] ov13858: add support for OV13858 sensor")
-Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
----
-Changes in v2:
-- Rebase onto media-committers/next (Sergey Lebedev).
-- Link to v1: https://patch.msgid.link/20261207-ov13858-min-gain-v1-1-92e5063f7846@gmail.com
----
- drivers/media/i2c/ov13858.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/media/i2c/ov13858.c b/drivers/media/i2c/ov13858.c
-index c084a95333d6..56a2331bfd29 100644
---- a/drivers/media/i2c/ov13858.c
-+++ b/drivers/media/i2c/ov13858.c
-@@ -65,7 +65,7 @@
- 
- /* Analog gain control */
- #define OV13858_REG_ANALOG_GAIN		0x3508
--#define OV13858_ANA_GAIN_MIN		0
-+#define OV13858_ANA_GAIN_MIN		0x80
- #define OV13858_ANA_GAIN_MAX		0x07c0
- #define OV13858_ANA_GAIN_STEP		1
- #define OV13858_ANA_GAIN_DEFAULT	0x80
-@@ -74,7 +74,7 @@
- #define OV13858_REG_B_MWB_GAIN		0x5100
- #define OV13858_REG_G_MWB_GAIN		0x5102
- #define OV13858_REG_R_MWB_GAIN		0x5104
--#define OV13858_DGTL_GAIN_MIN		0
-+#define OV13858_DGTL_GAIN_MIN		1024	/* Min = 1 X */
- #define OV13858_DGTL_GAIN_MAX		16384	/* Max = 16 X */
- #define OV13858_DGTL_GAIN_DEFAULT	1024	/* Default gain = 1 X */
- #define OV13858_DGTL_GAIN_STEP		1	/* Each step = 1/1024 */
-
----
-base-commit: c0aa6ecff92a8ec912bcc57c13982f8339def315
-change-id: 20261207-ov13858-min-gain-e8c331a44018
+Thanks for the heads-up! I've rebased onto media-committers/next and sent
+v2.
 
 Best regards,
---  
-Robert Ijtsma <robertijtsma@gmail.com>
-
-
+Robert
