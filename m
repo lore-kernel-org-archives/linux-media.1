@@ -1,49 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671223;
-	b=WhUH4nn78N+EL9/2xr3oQX1QYM8Cth8SD5C46hv6lAboX1oRJyiyYaOtTqKxHnOQS+q4
-	 GWmC8qakPtvGbzPwv6Csj8G5FNHA9/n9zRRNMSXg+s2CoKOO3ZbcEQIVoM4OHM4dK3zMk
-	 UqxWrVNWWg1R4NnCgo3ZJ6/u2/CJyV1uQ1xKQBfuA4knTLbXACqFSncaUVG/pj2OSoIvH
-	 2Rf8KQAPw/WqT9gEF0U+BIbSw/bLyzyrm8XvSav9sAC2z9oIR7bvNNI/x61ksbJuOZbrl
-	 MqPU4XpxjcJhhHE9ey2Fqa0NQiNuMnMSgVG5KVZNPABLE3xxICaXXgyS1VpJqpWiEfg==
+	t=1796671441;
+	b=IDmpQ2K2QleWViP5A3sH7doTFruTSr5NUMs+nQw/bNkp4IBe6TBfwg6th3IqZIDFaPDC
+	 IelaMTONDuBlyTJibxp6La89n+Gj9ylddLk7prtmYk24POI42A0IGyjqsao1IWLog6IR/
+	 mDUri7SGvOq+KJfh65AvUc6pQ7mC56CRFWg6XDsk0XOwEK1rSRQsxkaBGcni9GLNOCcQq
+	 UD0Aw2s0NYL2Ihd/QtfdgPtjoThP7KwYnAk/nfIPVuED+ZmYzLBt9E6EhP1Vpgw1RTMf/
+	 2RlKaui8s2D1m13kTX5A7EvFOQxoyKKLdwmy1Jai5JUj3fiZopMxNrsioq26l+pyeNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671223;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=8F5ofoIr23qFV8dOKHnheE99WBcPRtkAPUv3+MEJwVs=;
-	b=vr05YUaDoHfbFn/1UdXMi0dsmTw65e5TP2KrIkVXAdGmXONjmi5rpfF9T9ijV8M5vP1t
-	 KBBQcZBRu5zlIUgAMJaynE8ak5A/5NNgzfbtt5NciHgm1hJX2qF5MxTKgfrx8zVaE7f+M
-	 wBzQiFb/dHmO6Zo8ghIyyb93SnaLvvT93v+0Nkv3OU9KP2TldwFvxG5OSfjbfw3KeQmOr
-	 WtT5/tVEpwqVV/djTbkTzoLeNDMM51s44mBIEYw4LsaAGUuUEzvYrOg5r4l7NOHIHLqPV
-	 GVBhmqGrJS6Ij5QXVhYrspMUK8tFMQcFiW1KLUsbU+roPa5w2KBAAGeKg1Csf8k9/rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671441;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=4vaLRE9AjOUqhooVLJPYeXCJHGkDyPO7xLMkAUoygGw=;
+	b=iTmI5+1Jl8uTyvlkxA9lTh2+HP0mPRqqvexk2Y5BMINqaEuxHInjSXUldlp3FeJhfzB6
+	 mCygR5GQh1YHvn0AKn0EEcXZDMWy6wGg+CsNm2V+1ZPklFADkUX78l1VE/Qapf10pSziw
+	 D8z6CvakFcQTUOjrpyl+XusUKnAbnqvkmkeqNWNVgWjumlLmB7U+vOkt48mzUXr69aBdn
+	 1oDD0tZJ9qUPdGZie6uPcZHKRd0JTDtO8EcclUpLuMm7May7alxXgp6m0OnVXPzQCIipw
+	 cDELO/9gqWOzcHWyfGWnVn3Pms0q1zehgk3gyjHkggPYRzP+wLXNBzgVYFUmshSYX1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Cgjyl91I;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 31E65606A330;
-	Mon,  7 Dec 2026 19:20:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31E65606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=hn+KcTSS;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1m80Ayl6;
+	arc=none smtp.remote-ip=202.12.124.152
+Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A016606A32F
+	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 19:24:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A016606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Cgjyl91I
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6916D1476;
-	Mon,  7 Dec 2026 11:20:19 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 36D563F7B4;
-	Mon,  7 Dec 2026 11:20:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796671222; bh=C2Na7JjOtDkXuXgxagsvCTrPuMwv5KnjwkRVnil5V/c=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Cgjyl91IwrTxfxCDcQisaT3qsPLWtZhFVf6Fb0NcV4RKejqNIvxvqyVDESNIWfmcE
-	 HbcRzyTVo7bNUvItEPx9vrYxwM4mZDUmpIMh3kLNv8UCY2yUYQb/i212XRaW7H4eGU
-	 6heHTOzdwNETo+x+l3CN0BQYDUtgx+sbr32j6r8g=
-Message-ID: <745926e2-3a17-4695-9590-b1c94095f273@arm.com>
-Date: Mon, 7 Dec 2026 19:20:13 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=hn+KcTSS;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1m80Ayl6
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id DAD0A7A0277
+	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 14:24:00 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-03.internal (MEProxy); Mon, 07 Dec 2026 14:24:00 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796671439;
+	 x=1796757839; bh=4vaLRE9AjOUqhooVLJPYeXCJHGkDyPO7xLMkAUoygGw=; b=
+	hn+KcTSSSbnaCjAwzQ8qY3DMm9ZXFBuEnyM/jSK4/bdCCpCxvc1nggrqCHeC0YMU
+	djgQAY7Jo//sC/rrYPH6HY/bNnVfJcvk/S1BZ4HPT+dnFE+FM+gEsq1DTc3pYVBJ
+	CuzHINuJFBLNeFa+RpNtL1KVQxJU94XGx3sDwElkGeBrZIf/jrv5C6bZkvb9BKAR
+	WehOd36s00PYfL+JQtmVxbtpzQx0kArsxw0++g6bY8KTEAG6txd4ZDsObjMuXP//
+	Y0pdIkHKdCo+PbmHgpDPCb+4s/7dDCVvxsQloGMB8Pt2s6dWgpkoJ/EpBPuzsxNs
+	gO0qE4NLfo4ywf3I8Z09BA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796671439; x=
+	1796757839; bh=4vaLRE9AjOUqhooVLJPYeXCJHGkDyPO7xLMkAUoygGw=; b=1
+	m80Ayl6QCKusA+WpZPpL3/84YlnwjE5KO9fJ6HnDxETVPwwbxbCmMgNX5ltHmE8a
+	j3OPRBRYu1FXoKFZuRz1acwNaGGsGNaaPGYzvrkQkRlxpo4LMU3IXTshungrxbW4
+	/qztXsaaVnO7yXvzJo8aZ+iqv96iR34PtHUsbjq6lxa27vqZfuJb+WMgX0aEv+Vq
+	8Nd/osBJ2h07QQtXYf0dr2mIwM7eLiBRlwBlhSq3J8H3iNILn07Dr2w2FZoLNOiF
+	nVel4KuMcNZF7XURgvLllGlRj4g1mZbDWlRL0mJzv8yB8rgBqETn0YfLNRNAUVAK
+	itYQXv9SOaLP3KKjX0+qw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796671439; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+;
+	rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm3:rsa-sha256:Jy4Lzy3rR+I9ea2SSrfz4ylV0gIPyjaqDBKYcogO/8UyCP9
+	dhzVGmBqQjd5r4KFmtK98879gwUdvert3ZNAEstYGgurIFv6JBcQ5Z6RB3j4XpsO
+	90xBr3AH2epoovU/HYecyn+vuWYVgL5ZRSZZAktLFKnWkk2GE5L3+gjtWUt6b4+8
+	hjEspn3Nf6hz0k4CKxLBJURpk5XDBQ/mEsDucHWYiCuR+okmC9tJbBggdiz3gfhn
+	bAOyQPgwwskPI7DeT0Fnf3ScMFACdv+IVVXL7MsDa6A2RBsGJiyI54cV9X5yCU7B
+	JWTLeLNS9G+TGm4z+5KQQBWrefQwNl9gHDk2qjg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:UgpkOGo5+qKNPrGxMG00j6XDJ3kIxGtvlXxq9IFuC5A=:B29TE8EUGaXJieq56hiDm+Nb3h6jD3A7uK5LOZDOQH8=;
+X-ME-Sender: <xms:zwcXazMFH43SHkr6HPXeq6OoCRFSdlkAXEacI4XP_WwBDf-8U1qrEg>
+    <xme:zwcXa2Ha4yTutJ4Dvw4h6YKz8I3sDmRpTxs-gP3fHEU1vks4fcTPpa9oV-s73sQEp
+    2eMuCAvAZaMBwEPiEgjJPOiPo7T3NRjQQbNShcVzIX7L75h8UV0F8Y>
+X-ME-Received: <xmr:zwcXaxwvPKQ6dhyFWsmgVsjND3AOfBxqgcaqGfDnusbUxB7GpOmpOTwyvjdyKA>
+X-ME-Proxy-Cause: dmFkZTFnHh8MGcTh2g2m2Syae7XqjCJzA3zKOLfoUBgKJcQpayYyy8uIoyOzhmk15yS/zQ
+    aMGXGxrZoXwlbuh+YJli79p2jl3n22jEKTP8pVWt+ZeVKgyAJx6CloSvoxZndsWBUP87ba
+    ua9ynj+0wx1QKOUMo795B5GmrN4IvPJJC/+Co2hySBnyCZzCPOmxHElflGYvZcQPK+se8F
+    wIChTLkgkUzTGiNowbSMQVyShVpVdS1pPnhzT0ckkSiqzygx6xdrfecOpAFJJ9RRGgZPhI
+    Z8IoDqSRvGAgUKlPgHiRBFSbSUpu47TNmCDMHPv6qVkqNbMGBrjCfCKi/s+p/WbEmoP5Oj
+    +9b7QjTyVtPiBWC3rcw8Cue2i6pIXpvBfCLznPe7S/LW0/Uuwn6iGYNYd0THyBMoBqYmhb
+    pkhMXAsriPZS9hKmFg3BlrCP3yGdhxEaKLqht2gMeE/o2AOEfYSWtjau6cuLoxwJxfmRLo
+    0Qb6lDYNKHr2u59soY7zU/kYOz4rJOuC4CHrKs95+4YB6pr6OcYgjE1ogKec5KMzC2qY9I
+    SXpXqEhN+wltvBz+XvSQz+HlcCyjHQjDBD6FI1FuOOMOdfXctOGJtI4DdRWH5FGtbz7LfB
+    jcpLYNmIXl/qXH6lftPVKg2J8+w+uGQ3Jd+DRf6mfMdHljmF/21Ys+ywCydA
+X-ME-Proxy: <xmx:zwcXa3q1LQiiT-83w46PAcAR_RMifRKgdBQ6lA-3RqSWRMjgvWcnlQ>
+    <xmx:zwcXa3kC6iEZEcI_QMm8pqFEJ4z3NpOxUZUn8bFSiAWZ34dirvu5Jg>
+    <xmx:zwcXaxVj1Uln6X8weHpfq9NBjpEv1fySI_xfK8LXsWuzBDSCPj73Mg>
+    <xmx:zwcXa7oYJk3dLlEJ2k9r3Wn6UCdZ8R7fM8t3NpRionFDoBbrpt_YIw>
+    <xmx:zwcXa_6A7KvA2g9YmGPw-0Y8yOmSR5qM9pE6tV8Hi4L3JadT5YDVsSOY>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 14:23:58 -0500 (EST)
+Date: Mon, 7 Dec 2026 12:23:57 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: <mhonap@nvidia.com>
+Cc: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <sumit.semwal@linaro.org>,
+ <kvm@vger.kernel.org>, <virtualization@lists.linux.dev>,
+ <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linaro-mm-sig@lists.linaro.org>, <linux-cxl@vger.kernel.org>,
+ alex@shazbot.org
+Subject: Re: [PATCH v2 3/9] vfio/nvgrace-gpu: Return 0 for a successful
+ resmem access
+Message-ID: <20261207122357.10fa96d8@shazbot.org>
+In-Reply-To: <20261206123843.1727988-4-mhonap@nvidia.com>
+References: <20261206123843.1727988-1-mhonap@nvidia.com>
+	<20261206123843.1727988-4-mhonap@nvidia.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -53,172 +130,94 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 03/16] dma-shared-buf: Add dma_shared_buf_iommu_map()
-To: Alistair Popple <apopple@nvidia.com>,
- Karol Wachowski <karol.wachowski@linux.intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
- Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>,
- Alex Williamson <alex@shazbot.org>, Kevin Tian <kevin.tian@intel.com>,
- "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
- linaro-mm-sig@lists.linaro.org, intel-xe@lists.freedesktop.org,
- linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-hardening@vger.kernel.org, kvm@vger.kernel.org, iommu@lists.linux.dev,
- Alexey Kardashevskiy <aik@amd.com>, Mina Almasry <almasrymina@google.com>,
- Baolu Lu <baolu.lu@linux.intel.com>, chaitanyak@nvidia.com,
- Dongwon Kim <dongwon.kim@intel.com>, Felix Kuehling
- <felix.kuehling@amd.com>, jhubbard@nvidia.com,
- Karl Mehltretter <kmehltretter@gmail.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Xu Yilun <yilun.xu@linux.intel.com>, zhipingz@meta.com
-References: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com>
- <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-3-b672717c7fc9@nvidia.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-3-b672717c7fc9@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On 01/12/2026 7:06 am, Alistair Popple wrote:
-> dma_shared_buf_map() maps a dma_shared_buf for a device through the DMA
-> API. However a caller such as iommufd manages IOMMU domains itself and
-> has no device to map for. It needs the memory a dma_shared_buf describes
-> programmed into a domain at an IOVA of its choosing.
-> 
-> Add dma_shared_buf_iommu_map() to map a window of a dma_shared_buf into
-> an IOMMU domain. The window is mapped IOMMU_MMIO when the dma_shared_buf
-> has a p2pdma provider. Nothing is left mapped if it fails. There is no
-> matching unmap function as nothing is kept for the mapping, so the
-> caller undoes it with iommu_unmap().
+On Sun, 6 Dec 2026 18:08:37 +0530
+<mhonap@nvidia.com> wrote:
 
-It would probably be worth making the guts of this into a general IOMMU 
-API function to map an array of phys_vec, much like iommu_map_sg(). We 
-already have a couple of other places that call iommu_map() in a loop 
-over an array of addresses that should be easy enough to convert to 
-phys_vecs to benefit.
+> From: Manish Honap <mhonap@nvidia.com>
+> 
+> For resmem, nvgrace_gpu_map_and_read() and nvgrace_gpu_map_and_write()
+> return the byte count from vfio_pci_core_do_io_rw(). Their callers
+> treat any nonzero value as an error, so a resmem access returns early,
+> without advancing *ppos and without the 0xff fill of a read past the
+> end of device memory.
+> 
+> Return 0 on success, as the usemem path does.
+
+The scope of the issue isn't well positioned here, we can return short
+reads and writes and (depending on the caller) will continue at the
+next offset.  We're typically using QEMU, which exclusively uses
+pread() and pwrite(), where the positional update isn't used.  This fix
+is therefore limited to streaming use cases, ie. read() and write().
+ 
+> Fixes: 701ab935859f ("vfio/nvgrace-gpu: Add vfio pci variant module for grace hopper")
+> Signed-off-by: Manish Honap <mhonap@nvidia.com>
+> ---
+>  drivers/vfio/pci/nvgrace-gpu/main.c | 22 ++++++++++++++--------
+>  1 file changed, 14 insertions(+), 8 deletions(-)
+> 
+> diff --git a/drivers/vfio/pci/nvgrace-gpu/main.c b/drivers/vfio/pci/nvgrace-gpu/main.c
+> index 5ddec340b73b..40bdb83cd8e4 100644
+> --- a/drivers/vfio/pci/nvgrace-gpu/main.c
+> +++ b/drivers/vfio/pci/nvgrace-gpu/main.c
+> @@ -757,6 +757,7 @@ nvgrace_gpu_map_and_read(struct nvgrace_gpu_pci_core_device *nvdev,
+>  {
+>  	unsigned int index = VFIO_PCI_OFFSET_TO_INDEX(*ppos);
+>  	u64 offset = *ppos & VFIO_PCI_OFFSET_MASK;
+> +	ssize_t done;
+>  	int ret;
+>  
+>  	if (!mem_count)
+> @@ -784,10 +785,12 @@ nvgrace_gpu_map_and_read(struct nvgrace_gpu_pci_core_device *nvdev,
+>  		 * BAR through PCI_COMMAND config space register. Pass
+>  		 * test_mem flag as false.
+>  		 */
+> -		ret = vfio_pci_core_do_io_rw(&nvdev->core_device, false,
+> -					     nvdev->resmem.ioaddr,
+> -					     buf, offset, mem_count,
+> -					     0, 0, false, VFIO_PCI_IO_WIDTH_8);
+> +		done = vfio_pci_core_do_io_rw(&nvdev->core_device, false,
+> +					      nvdev->resmem.ioaddr,
+> +					      buf, offset, mem_count,
+> +					      0, 0, false, VFIO_PCI_IO_WIDTH_8);
+> +		if (done < 0)
+> +			ret = done;
+>  	}
+>  
+>  	return ret;
+
+There's a simpler fix for both:
+
+	return ret < 0 ? ret : 0;
 
 Thanks,
-Robin.
+Alex
 
-> Signed-off-by: Alistair Popple <apopple@nvidia.com>
-> ---
->   drivers/dma-buf/dma-shared-buf.c | 71 ++++++++++++++++++++++++++++++++++++++++
->   include/linux/dma-shared-buf.h   |  4 +++
->   2 files changed, 75 insertions(+)
-> 
-> diff --git a/drivers/dma-buf/dma-shared-buf.c b/drivers/dma-buf/dma-shared-buf.c
-> index 75ab08828ee8..d5d179b771f2 100644
-> --- a/drivers/dma-buf/dma-shared-buf.c
-> +++ b/drivers/dma-buf/dma-shared-buf.c
-> @@ -4,6 +4,7 @@
->    * be mapped for whichever device needs to access it.
->    */
->   #include <linux/dma-shared-buf.h>
-> +#include <linux/iommu.h>
->   #include <linux/overflow.h>
->   #include <linux/pci-p2pdma.h>
->   #include <linux/slab.h>
-> @@ -136,3 +137,73 @@ void dma_shared_buf_unmap(struct device *dev, struct dma_addr_list *addrs,
->   	}
->   	kvfree(addrs);
->   }
-> +
-> +/**
-> + * dma_shared_buf_iommu_map - Map a window of a dma_shared_buf into an IOMMU
-> + *                            domain
-> + * @shared_buf: The memory to map
-> + * @domain: The domain to program
-> + * @iova: Where in @domain the window starts
-> + * @offset: Where in @shared_buf the window starts
-> + * @size: Length of the window
-> + * @prot: IOMMU_READ/IOMMU_WRITE/... for the mapping. IOMMU_MMIO is added
-> + *        and IOMMU_CACHE removed when @shared_buf is MMIO.
-> + * @gfp: Allocation flags for the page tables
-> + *
-> + * For a caller managing an IOMMU domain itself rather than mapping for a
-> + * device. Nothing is left mapped on failure and nothing of @shared_buf is
-> + * referenced once this returns. The caller undoes the mapping with
-> + * iommu_unmap().
-> + *
-> + * Returns: 0 on success, -EINVAL if the window is outside @shared_buf, or the
-> + * error from iommu_map().
-> + */
-> +int dma_shared_buf_iommu_map(const struct dma_shared_buf *shared_buf,
-> +			     struct iommu_domain *domain, unsigned long iova,
-> +			     size_t offset, size_t size, int prot, gfp_t gfp)
-> +{
-> +	unsigned long start_iova = iova;
-> +	const struct phys_vec *vec;
-> +	size_t i;
-> +	int ret;
-> +
-> +	if (offset >= shared_buf->size || size > shared_buf->size - offset)
-> +		return -EINVAL;
-> +
-> +	if (shared_buf->provider) {
-> +		prot &= ~IOMMU_CACHE;
-> +		prot |= IOMMU_MMIO;
-> +	}
-> +
-> +	/* Seek to the range holding @offset, then map up to @size bytes */
-> +	for (i = 0, vec = shared_buf->ranges; i < shared_buf->nr_ranges;
-> +	     i++, vec++) {
-> +		size_t len;
-> +
-> +		if (offset >= vec->len) {
-> +			offset -= vec->len;
-> +			continue;
-> +		}
-> +		if (!size)
-> +			break;
-> +
-> +		len = min(size, vec->len - offset);
-> +		ret = iommu_map(domain, iova, vec->paddr + offset, len, prot,
-> +				gfp);
-> +		if (ret)
-> +			goto err_unmap;
-> +		iova += len;
-> +		size -= len;
-> +		offset = 0;
-> +	}
-> +	if (WARN_ON(size)) {
-> +		ret = -EINVAL;
-> +		goto err_unmap;
-> +	}
-> +	return 0;
-> +
-> +err_unmap:
-> +	if (iova != start_iova)
-> +		iommu_unmap(domain, start_iova, iova - start_iova);
-> +	return ret;
-> +}
-> diff --git a/include/linux/dma-shared-buf.h b/include/linux/dma-shared-buf.h
-> index 53f506e0cc85..2a3f6297d23f 100644
-> --- a/include/linux/dma-shared-buf.h
-> +++ b/include/linux/dma-shared-buf.h
-> @@ -9,6 +9,7 @@
->   #include <linux/dma-mapping.h>
->   #include <linux/types.h>
->   
-> +struct iommu_domain;
->   struct p2pdma_provider;
->   
->   /**
-> @@ -73,5 +74,8 @@ dma_shared_buf_map(struct device *dev, const struct dma_shared_buf *shared_buf,
->   		   enum dma_data_direction dir);
->   void dma_shared_buf_unmap(struct device *dev, struct dma_addr_list *addrs,
->   			  enum dma_data_direction dir);
-> +int dma_shared_buf_iommu_map(const struct dma_shared_buf *shared_buf,
-> +			     struct iommu_domain *domain, unsigned long iova,
-> +			     size_t offset, size_t size, int prot, gfp_t gfp);
->   
->   #endif /* _LINUX_DMA_SHARED_BUF_H */
-> 
+> @@ -900,6 +903,7 @@ nvgrace_gpu_map_and_write(struct nvgrace_gpu_pci_core_device *nvdev,
+>  {
+>  	unsigned int index = VFIO_PCI_OFFSET_TO_INDEX(*ppos);
+>  	loff_t pos = *ppos & VFIO_PCI_OFFSET_MASK;
+> +	ssize_t done;
+>  	int ret;
+>  
+>  	if (!mem_count)
+> @@ -922,10 +926,12 @@ nvgrace_gpu_map_and_write(struct nvgrace_gpu_pci_core_device *nvdev,
+>  		 * through PCI_COMMAND config space register. Pass test_mem
+>  		 * flag as false.
+>  		 */
+> -		ret = vfio_pci_core_do_io_rw(&nvdev->core_device, false,
+> -					     nvdev->resmem.ioaddr,
+> -					     (char __user *)buf, pos, mem_count,
+> -					     0, 0, true, VFIO_PCI_IO_WIDTH_8);
+> +		done = vfio_pci_core_do_io_rw(&nvdev->core_device, false,
+> +					      nvdev->resmem.ioaddr,
+> +					      (char __user *)buf, pos, mem_count,
+> +					      0, 0, true, VFIO_PCI_IO_WIDTH_8);
+> +		if (done < 0)
+> +			ret = done;
+>  	}
+>  
+>  	return ret;
 
