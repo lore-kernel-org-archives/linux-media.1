@@ -1,45 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669385;
-	b=4YIcInzfLKdENWD7csppqBDx1v2ZnU0AwZj8+sbFtDYWf3Isjm7PFImia6sbl10qHdyx
-	 D41yULR+7kGmeINlg8hyDJwGzSYi/4MDibI2joAO2AI9+2EL9W0IBnV/fg66mQMJYuo5W
-	 mx2USvCNXwd+Oj9cIkrcfmfgD3BX8WYC+cwuYphprxetlfzS5kGijIUQlGoCJnEGlDx9x
-	 H9AMBdzo5QDV/pcEpDTX/F/aS746k8q8EgJ5pd7xCLLMo9m2gBvcEPAgpfYTPykQ37Q7/
-	 Mm5Ro8f7SolQvFpZTAtAsazTRMhfiZo8u6IDCWRPP8oO/NqX3Otha04QlJB/5lBDjXQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669385;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=huxT2qwxZJPAcKD+lVDDedSZIua/p9f2UhkJ5arRYu0=;
-	b=cxfhELTBU0D1U6myplAURUqFBeO2SMslUobOpEN7KvP1/VFD9j4HjwuMrXV37Q3ay0AA
-	 JuUX2JiDG+Ihu+UoQK8uRLEJZMDviqzsEehQAyZnr6VzKGDveDw1R4fnJDSRK74QIyPGz
-	 SS4majhfDqg0VdKYghgrXnRQK1zdAQqdXMAmHOOhgZZvMDTkTgyCQqo1HBY+D+BotsHE1
-	 dFmiCfst8iE+7RK3HVte8KoisGZDFZB3P8al4VecqXZwPaAaEOK0OoeUlwLGeDsNHceQQ
-	 wAfTWb4B7t0+XjQwQFX/gEBglb6Ld23gjwPZGsrqtLZk6lahDP/ja6vY+9p6v1EHo8g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="IkbUpG2/";
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796669932;
+	b=gPjOxTDBJ0XYh43cPhWWGOoCAJMx68MOUUkrzBgpUgd9XXtiQktE16W1DXZ8aSIVnmZ4
+	 oqW+1mXgH1pmjowBYgg3wuOpn6j84nq/Mu89yz3WXQ3iQe7wfakDWjmuPldSRkbXYGjpk
+	 qmm6myQZLJzv5l1ldRJGLShWSzEwDFgPoBBvototvOYtCcAyNkTcqmXuceAKKOKFBX5lG
+	 EXzInkiia3kWV9PdljyRa7+axPdp3zrC7R5KXR7f/3RgBbXaOXx+YMI0+itlc53ORtdXC
+	 nM9d9hId5wzbpkN3ILAnYq+J0KQgj+S02A0cXpzVA4etl6z+HbyVJGnZ7xM3tef1Fpw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669932;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Mx603P6x6GQVVfXk1qHkkgrFPvdyEhAQjU08T3zCYHA=;
+	b=ynClnNY8hX4eHpFMW7XKJXDVHiqySW+ipWIZEMS8ktPZqZxCh1QN6SDK5YR2H2EzHVtJ
+	 MMzFVnDr/VylQoS4eV0KKkaFnRpzvkg7XsUqvZ7OD+vU9LBK/MGVFSb3Z3zW9TyLzqJJo
+	 1POcPx3zfFvSpVRD8+OdYzOn3pjKytJUoJ33X422z/v4CzJuHhnNLMEF8xCpP8EjD8nuT
+	 nKJXw3FV69q2qHyCfgLMVDUTFK4QdcsE+VQu0AsJIrJGgyJm4SsuusV+jVcoI2coIXR6V
+	 s2VndXn07SsBD+YdcwVPARm3l3lRzkKaJgUwYUcd3GehSS3CS2amr9aZGfyfcJFUffg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0JEQw1e;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B65A606A338;
+	Mon,  7 Dec 2026 18:58:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0JEQw1e
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796669932;
+	b=b63HK8chZ/8ZHyXy5EKPO2H9W+t97pgydQxB+88gOpuvD88yftrTVNsJMVutc1Nz/Itu
+	 HKklk+/LRaFdz7Tf9TUrEGFpu8ekuEqVkfK76c8SRXa0EMhuP06xRo502YfRYrlsJU71Y
+	 xHcijQWFR7ovt5jZJJWecJo95zHhjupVdTR4wdrqutKSuW4DYkp6fCZzKDNVdy1UcLE7h
+	 +JScj92A96Z81StfrYRe2Vf5AMvh8W7beyRCUSUERByBNbUttX5iXf9B4CeEhp7PPgjsa
+	 bEvqCKi+OZaOW3q4blic1s2A0KXl774J86TGwiNDAGQsvVxQB2KyW0jnRUUOlMWV5ow==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796669932;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Mx603P6x6GQVVfXk1qHkkgrFPvdyEhAQjU08T3zCYHA=;
+	b=PXJhqaM8kSJ9uWgYifE4zk5sanMM/Xci1DYpiQRJSfNO9mkf9duBa+EZU1GZVidvS6jc
+	 PzIvn0EdV5nTPMQrm9ZcD9h65zjAYRM2QP09upwCtXtswQX3jxFuJMP2HyUn1mSDt69Pv
+	 KskmCC+jq5401r4S7Fg85HziAf8xhWDOgTV7j0MNtnGCz7U8D5LCWPdr+fdlaeCBsMC3l
+	 LOiJjiDBPmj2cE8lr2ilrFYHL+87R2C2zMUMtW00esU6O9y4g78Cvd+RX//JULoalEpYF
+	 GYp/43g77BxeptINfYbO49QA6j4cfsYGry1AJ9G/FW2d0YHg5bryDBJiEJMTpi4wI/Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1042606A31D;
-	Mon,  7 Dec 2026 18:49:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1042606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=IkbUpG2/
-Received: from smtpclient.apple (unknown [IPV6:240e:305:1b9d:c001:b47a:e9f6:978c:2c06])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 700a26c7c;
-	Tue, 8 Dec 2026 02:49:40 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	by smtp.kernel.org (Postfix) with ESMTPS id F24A81F0093B;
+	Mon,  7 Dec 2026 18:58:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796669932;
+	bh=Mx603P6x6GQVVfXk1qHkkgrFPvdyEhAQjU08T3zCYHA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=I0JEQw1eF43yde/URYjQuL/JkkbQrWt+MQuooZfKC+p49Yi9KEl7VDkC6P1Sc7pe2
+	 M2lMKVvtCaKxdRu79sBcZsCrN/Jz4YHIb9kZPQo1ieg4qI33xz+A8LAcd5njDznEsX
+	 qWcuxRLvMsT2UAJV7MTCqM5DOCN9NIRrr6ISfDhA7aO/gmzCTF/pZBtQkrpIm3oig+
+	 00HhV1xssh4Q37m9lqJutzi7b4jQNy5VGdGxheSsqQRiG72d1U0oufMtr1NzwiDZol
+	 EJ64H3MDwpaD2n0t/FZCNACl83oMTXz6sRHI3AQatM4xLX0n8tI/9xqh4O55VwMRj7
+	 B6Intuj7reudQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 82E4A50E7B;
+	Mon,  7 Dec 2026 18:58:50 +0000 (UTC)
+From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
+Date: Mon, 07 Dec 2026 19:58:47 +0100
+Subject: [PATCH 1/3] dt-bindings: media: qcom,sm8150-iris: document SM8150
+ and SC8180X Iris VPU
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -48,122 +82,240 @@ List-Subscribe: <mailto:linux-media+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] media: sti: delta: set drvdata before register video device
-Message-Id: <46C5C06E-C733-4D1D-96F9-CF112F51DA1C@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 02:49:30 +0800
-Cc: Peter Griffin <peter.griffin@linaro.org>,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-To: Hugues Fruchet <hugues.fruchet@foss.st.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- linux-media@vger.kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa251d7179103a1kunmbed6fb24125eba
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQk8eVkhNT05NGEsdTRpLH1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJT0seQUhLTkFKGUIfQRhLS0pBGU9MGkEeQh1NQUJMQxhBSR
-	hLTVlXWRYaDxIVHRRZQVlPS0hVSktJSE5DQ1VKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=IkbUpG2/VuMvVZ1Ofuf/lTTwP5NkK74sUEW94PmRSsTot8rVCGkLdmW9pQNtpuE8oTMd0Jiyz0XxTxiC232hZ+QW6PSFT7uAv7RWaC8CVYmLnkO/GRZmM+Zyi8L9Hdrd5E7NiubiMWwm2f0tbPICe90ecr/h0ZYxZ+GgRClwgCk=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=huxT2qwxZJPAcKD+lVDDedSZIua/p9f2UhkJ5arRYu0=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-qcom-iris-sc8180x-v1-1-cea59ec42c95@gmail.com>
+References: <20261207-qcom-iris-sc8180x-v1-0-cea59ec42c95@gmail.com>
+In-Reply-To: <20261207-qcom-iris-sc8180x-v1-0-cea59ec42c95@gmail.com>
+To: Bryan O'Donoghue <bod@kernel.org>, 
+ Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: Dmitry Baryshkov <lumag@kernel.org>, linux-media@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Robert Ijtsma <robertijtsma@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796669928; l=6131;
+ i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
+ bh=TEh1JAY8DeQl4V1UvaLYu/8MS2rPg47b4yiv9PIvRVs=;
+ b=O8apsYx4t8zt0ua/6B6nOw/4/oK+zqdJGcw5YJ3o7QeRjJXYBWjfBLxsZaa178NVkjgS+vaOc
+ qnQG/b10n/zAavLxSQVK+mi20sqhFEkNssmvfmNhPtgQdvehWOeFyS8
+X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
+ pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
+X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
+ auth_id=1604
+X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
+Reply-To: robertijtsma@gmail.com
+Content-Transfer-Encoding: 7bit
 
-delta_register_device() calls video_register_device() first and only
-afterwards stores the video device in delta->vdev and calls
-video_set_drvdata(vdev, delta).
+From: Robert Ijtsma <robertijtsma@gmail.com>
 
-Once __video_register_device() has set V4L2_FL_REGISTERED, the new
-/dev/videoN node can be opened.  An open() that gets in before those
-two assignments runs delta_open() with video_drvdata() still NULL and
-passes &delta->lock to mutex_lock(), which oopses:
+Document the Qualcomm Iris 1 (VPU 1.0) video encode and decode
+accelerator found on the SM8150 and SC8180X SoCs.
 
-    BUG: KASAN: null-ptr-deref in __mutex_lock+0x109/0x1500
-    Read of size 8 at addr 0000000000000130 by task opener/91
-    Call Trace:
-     <TASK>
-     __mutex_lock+0x109/0x1500
-     delta_open+0x42/0x4a0 [st_delta]
-     v4l2_open+0x11a/0x250
-     chrdev_open+0x159/0x370
-     do_dentry_open+0x253/0x850
-     vfs_open+0x5a/0x1b0
-     path_openat+0x96d/0xe40
-     do_file_open+0x17c/0x2a0
-     do_sys_openat2+0xbe/0x160
-     __x64_sys_openat+0xd0/0x140
-     do_syscall_64+0x116/0x5f0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-     </TASK>
-    BUG: kernel NULL pointer dereference, address: 0000000000000130
-    Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+Compared to VPU 2.0 (SM8250), Iris 1 uses an ARM9 controller subsystem
+with dedicated controller AXI (GCC_VIDEO_AXIC_CLK) and Iris AHB
+(VIDEO_CC_IRIS_AHB_CLK) clocks alongside the MVS0 video codec slice
+(GCC_VIDEO_AXI0_CLK and VIDEO_CC_MVS0_CORE_CLK), and is not hardware
+cache-coherent.
 
-Nothing sleeps between the end of __video_register_device() and the
-two stores, so the window is short (a few dozen instructions on a
-production build); the race is won by an open() on another CPU inside
-it, or by the probing CPU being preempted or interrupted there.
-
-Set both before video_register_device().  They are not read before the
-device has been registered: delta_open() and delta_querycap() need a
-successful open(), and delta->vdev is otherwise only used by
-delta_remove() and by delta_probe() after a successful registration.
-
-Fixes: f386509e4959 ("[media] st-delta: STiH4xx multi-format video =
-decoder v4l2 driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
 ---
-Tested on v7.3 (KASAN + lockdep, x86_64 QEMU, st-delta as a module on a
-stub platform device): with the registering CPU held for 3 s after
-__video_register_device(), oops 9/9 opens across 7 boots before this
-change (5 as root, 4 as uid 65534), 0/9 with it.  Without the hold, an
-open()/close() loop against repeated bind/unbind of the driver hit the
-same oops within the first 798, 1251 and 3315 cycles in 3 of 3 runs on
-this debug kernel, and 0 times in ~6,200 cycles with the patch (same
-opener loop; there the driver was bound and unbound by insmod/rmmod of
-the stub device).  Builds without new warnings on v7.3 and on master
-d14d00a5fea1.  Reproducer available on request.
-Unmodified driver still reproduces on v7.4-rc6 (292ac9b693fa): 4/4 boots
-with the same 3 s hold, st-delta.ko taken unchanged from the master =
-tree,
-each reporting BUG: KASAN: null-ptr-deref in __mutex_lock+0x104/0x1510
-from delta_open+0x42/0x490 [st_delta].
----
- drivers/media/platform/st/sti/delta/delta-v4l2.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ .../bindings/media/qcom,sm8150-iris.yaml           | 179 +++++++++++++++++++++
+ 1 file changed, 179 insertions(+)
 
-diff --git a/drivers/media/platform/st/sti/delta/delta-v4l2.c =
-b/drivers/media/platform/st/sti/delta/delta-v4l2.c
-index f1aeed6fb3da..6382b27d0e63 100644
---- a/drivers/media/platform/st/sti/delta/delta-v4l2.c
-+++ b/drivers/media/platform/st/sti/delta/delta-v4l2.c
-@@ -1775,6 +1775,15 @@ static int delta_register_device(struct delta_dev =
-*delta)
- 	snprintf(vdev->name, sizeof(vdev->name), "%s-%s",
- 		 DELTA_NAME, DELTA_FW_VERSION);
-=20
-+	/*
-+	 * Set the drvdata before registering the video device: the
-+	 * device node can be opened as soon as video_register_device()
-+	 * activates it, and delta_open() dereferences the pointer
-+	 * returned by video_drvdata().
-+	 */
-+	delta->vdev =3D vdev;
-+	video_set_drvdata(vdev, delta);
+diff --git a/Documentation/devicetree/bindings/media/qcom,sm8150-iris.yaml b/Documentation/devicetree/bindings/media/qcom,sm8150-iris.yaml
+new file mode 100644
+index 000000000000..74461407971a
+--- /dev/null
++++ b/Documentation/devicetree/bindings/media/qcom,sm8150-iris.yaml
+@@ -0,0 +1,179 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/media/qcom,sm8150-iris.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
- 	ret =3D video_register_device(vdev, VFL_TYPE_VIDEO, -1);
- 	if (ret) {
- 		dev_err(delta->dev, "%s failed to register video =
-device\n",
-@@ -1782,8 +1791,6 @@ static int delta_register_device(struct delta_dev =
-*delta)
- 		goto err_vdev_release;
- 	}
-=20
--	delta->vdev =3D vdev;
--	video_set_drvdata(vdev, delta);
- 	return 0;
-=20
- err_vdev_release:
++title: Qualcomm SM8150 and SC8180X Iris video encoder and decoder
++
++maintainers:
++  - Vikash Garodia <vikash.garodia@oss.qualcomm.com>
++  - Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>
++
++description:
++  The Iris 1 (VPU 1.0) video processing unit on Qualcomm SM8150 and SC8180X
++  SoCs is a video encode and decode accelerator.
++
++properties:
++  compatible:
++    oneOf:
++      - items:
++          - enum:
++              - qcom,sc8180x-iris
++          - const: qcom,sm8150-iris
++      - const: qcom,sm8150-iris
++
++  clocks:
++    maxItems: 5
++
++  clock-names:
++    items:
++      - const: iface
++      - const: iface1
++      - const: bus
++      - const: core
++      - const: vcodec0_core
++
++  interconnects:
++    maxItems: 2
++
++  interconnect-names:
++    items:
++      - const: cpu-cfg
++      - const: video-mem
++
++  iommus:
++    maxItems: 2
++
++  operating-points-v2: true
++  opp-table:
++    type: object
++
++  power-domains:
++    maxItems: 4
++
++  power-domain-names:
++    items:
++      - const: venus
++      - const: vcodec0
++      - const: mx
++      - const: mmcx
++
++  resets:
++    maxItems: 3
++
++  reset-names:
++    items:
++      - const: bus0
++      - const: bus1
++      - const: core
++
++required:
++  - compatible
++  - interconnects
++  - interconnect-names
++  - iommus
++  - power-domain-names
++  - resets
++  - reset-names
++
++allOf:
++  - $ref: qcom,venus-common.yaml#
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/qcom,gcc-sc8180x.h>
++    #include <dt-bindings/clock/qcom,videocc-sm8150.h>
++    #include <dt-bindings/interconnect/qcom,icc.h>
++    #include <dt-bindings/interconnect/qcom,sc8180x.h>
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/power/qcom,rpmhpd.h>
++
++    video-codec@aa00000 {
++        compatible = "qcom,sc8180x-iris", "qcom,sm8150-iris";
++        reg = <0x0aa00000 0x100000>;
++        interrupts = <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>;
++
++        clocks = <&gcc GCC_VIDEO_AXI0_CLK>,
++                 <&gcc GCC_VIDEO_AXIC_CLK>,
++                 <&videocc VIDEO_CC_IRIS_AHB_CLK>,
++                 <&videocc VIDEO_CC_MVSC_CORE_CLK>,
++                 <&videocc VIDEO_CC_MVS0_CORE_CLK>;
++        clock-names = "iface",
++                      "iface1",
++                      "bus",
++                      "core",
++                      "vcodec0_core";
++
++        iommus = <&apps_smmu 0x2300 0x0>,
++                 <&apps_smmu 0x2340 0x0>;
++
++        interconnects = <&gem_noc MASTER_AMPSS_M0 QCOM_ICC_TAG_ACTIVE_ONLY
++                         &config_noc SLAVE_VENUS_CFG QCOM_ICC_TAG_ACTIVE_ONLY>,
++                        <&mmss_noc MASTER_VIDEO_P0 QCOM_ICC_TAG_ALWAYS
++                         &mc_virt SLAVE_EBI_CH0 QCOM_ICC_TAG_ALWAYS>;
++        interconnect-names = "cpu-cfg",
++                             "video-mem";
++
++        memory-region = <&video_mem>;
++
++        operating-points-v2 = <&iris_opp_table>;
++
++        power-domains = <&videocc VENUS_GDSC>,
++                        <&videocc VCODEC0_GDSC>,
++                        <&rpmhpd SC8180X_MX>,
++                        <&rpmhpd SC8180X_MMCX>;
++        power-domain-names = "venus",
++                             "vcodec0",
++                             "mx",
++                             "mmcx";
++
++        resets = <&gcc GCC_VIDEO_AXI0_CLK_BCR>,
++                 <&gcc GCC_VIDEO_AXIC_CLK_BCR>,
++                 <&videocc VIDEO_CC_MVSC_CORE_CLK_BCR>;
++        reset-names = "bus0",
++                      "bus1",
++                      "core";
++
++        iris_opp_table: opp-table {
++            compatible = "operating-points-v2";
++
++            opp-200000000 {
++                opp-hz = /bits/ 64 <200000000>;
++                required-opps = <&rpmhpd_opp_svs>,
++                                <&rpmhpd_opp_low_svs>;
++            };
++
++            opp-240000000 {
++                opp-hz = /bits/ 64 <240000000>;
++                required-opps = <&rpmhpd_opp_svs>,
++                                <&rpmhpd_opp_low_svs>;
++            };
++
++            opp-338000000 {
++                opp-hz = /bits/ 64 <338000000>;
++                required-opps = <&rpmhpd_opp_svs>,
++                                <&rpmhpd_opp_svs>;
++            };
++
++            opp-365000000 {
++                opp-hz = /bits/ 64 <365000000>;
++                required-opps = <&rpmhpd_opp_svs_l1>,
++                                <&rpmhpd_opp_svs_l1>;
++            };
++
++            opp-444000000 {
++                opp-hz = /bits/ 64 <444000000>;
++                required-opps = <&rpmhpd_opp_svs_l1>,
++                                <&rpmhpd_opp_nom>;
++            };
++
++            opp-533000000 {
++                opp-hz = /bits/ 64 <533000000>;
++                required-opps = <&rpmhpd_opp_nom>,
++                                <&rpmhpd_opp_turbo>;
++            };
++        };
++    };
+
+-- 
+2.56.1
+
 
