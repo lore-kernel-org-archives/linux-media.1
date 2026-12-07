@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796647587;
-	b=QrISaR/I34yrUmkHQdh8hvQL3+3Ym39RRH9yYkGsU54uxNDYpI88Z4HdU/MuzxKCWqs0
-	 gIuxwzc+nhJKWNHL9sEnAKG90pvoBURQlN5TUhuovUqdbSDgVD8+s4c069bp4oCorgocm
-	 U6QFA31tFdSEoG8Mt0R1TXAeI2FnCVCcsoaCkPfheVKe3ujiyD/N0ma8nX9ScfQ2HY5+X
-	 alSX5QQUeejmXXC9WuC/fPex5oMSDCC8ZaNHU++l0ScUuBHHO2vQVAWQtp6YGsIsBuwdg
-	 G10si7IQflDbxjHJ18mYR89s/kL4cy+6ZeJEbuBmfpqT23HpWKMHKLCRwbdxUBTWuDA==
+	b=YfeVk2s+7PGTUe7MgDxvfklRxc7mc0CJ8eJu+yu67OTptQKcWA5eZ0B1RNvmbHPF/EQU
+	 QIAdkW/EZPBEAIcEEq7rhm5PefJnyqC/3q3tgrH6aTQvlrqfh6cAIFBNrd+WPEKNrC5wx
+	 qYEA5YUuHoMTJ6dtfDDWEx2Cwz7s59ebqfcE5lQr281H0HWYmhb9Z1ty9wE7qWj1bchtg
+	 /CZ0zmbtnNViIYl8m3ZiMxcXNGMD65VCtIRDl/LgZ2ZayJr6wZ5EOJsnEJbTXqBZTfZ6V
+	 p143CilBU7d1sb2+NVW/vNvqcQ+Q06gw1zsm3LOjHAymXxALskTic8/5vwfFvlOI6Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796647587;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,60 +13,60 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
 	 Organization:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=iruxOlvdE3BrGbI22S7/j7iYMUANeKuKWec0oQ3AV8M=;
-	b=rzSzxHKV5zEBfhRwPGJenU/dzSgVC955GNBciF9nzX+9tomDYs94MZ9JnMRh9UX//7X6
-	 GDyrQK7gTDagM/XXu6/LZGYhvhSWkYxNn+iKRefvaXRkNkB0zdPAqtvbF4zXGp8n3GJrQ
-	 nKtqQm4bW2M2kHrK3JQ0XqIo+1YOz/p0N9L6YiIOBi0y0BRjbuu+zLnSp8gy92uHdx/rN
-	 MKH/WKlHLiQdV8pIX+Ogp4EHvfIefjnv981nHD186aSHJxlBtAm1bBF3oYZLdIe8hMAKE
-	 C2l5zdvoxTYFBuBxT4iqQBCWa6JuzTOReP0LfYtha1mGH0XChrLMMIGrKBsUE4YXNOw==
+	bh=tZOeg2xDWs9Tum9Ou2nCbSBBmP1dIs75gpitHXitnSk=;
+	b=4H02ciGhamCm1QRaGHjKnBLYr9RQDzpPW48ckMouQSW6C6yoPIyi98UzEo7Sd0irdaAY
+	 //FyBw2QLV/5gCTcEDlOH0vQVwDd3cEsZKi4TokvIpZlSSsTLRMs8U3KX+rFKbft7vpTW
+	 k1O5dZBg3yfIjHbv5ifWqIVGRBUOWWYgxz90+P+3IxfpKRShcMnaG0Eb09mE4NVK3MPdj
+	 ANftz1pNEtiQAXJ+IJVgjoiiO+6dPYaaJCyslVVDi6xtw0Pkev4pXuggkHeUru3rzJwls
+	 Npuc7rlnI+qwjArIFllQ+RBG8jZ2y1PewDix06bzMz1GvJSujhWqmFMWuItemIJ7u3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XjwW6KpA;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UIYepVHk;
 	arc=none smtp.remote-ip=198.175.65.20
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F80606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73F38606A685
 	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 12:46:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47F80606A33F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73F38606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XjwW6KpA
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UIYepVHk
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796647587; x=1828183587;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=iruxOlvdE3BrGbI22S7/j7iYMUANeKuKWec0oQ3AV8M=;
-  b=XjwW6KpAwCs48ZCmxyq5AM5m8Y1n3iN6P9Lr6bxfWCAhlSo1ZKLB7Plm
-   hTt1MsMAfIEslUd9rt70xMg/lOKDbahtcliTIidtomoh0ohyQ6SC7ZCsa
-   QYmugI1g9UxPktX8srpcD3EgDwmbsaDLp5ZmLfyTbChCnn15Ei74k+gJv
-   QQNSCm3L2B1ZIV09laKWlVZ/nRfAOMJbQIHjCl1HC3vmXP7G2Yt88GbDr
-   iY5AOdgfbiKk73Ja9oUQzZpFkiOcfbUk24JQ4hWUXiOWFNJq2PM05Bw90
-   /2pR+bTOYGgK/eW+iT03z/kpEQoIXWtPJXXnkU8RRXqJXqgcgdWVz9ADy
-   A==;
-X-CSE-ConnectionGUID: pIRYwIemRgOs7gFzZ3s1pw==
-X-CSE-MsgGUID: GotshkpiQ1Ss0c1z6jBoaA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5599691"
+  bh=tZOeg2xDWs9Tum9Ou2nCbSBBmP1dIs75gpitHXitnSk=;
+  b=UIYepVHkxJ3rt12Ii83AfHhfp6M7EPUYz6MyQgpmafqFj/eBbYvgGSkJ
+   QTlc4n6v/AV9RHdxOzquCuN5poeuyXXeLn62pEJx/DLMZtG2HIBKiF2Hc
+   baq2sEzLMKTS73bXru4hG9/nhkzG+q95oxo5y/9hivkCQA90QwKjVXUWV
+   bLVPLB3jd0xTduht3nzqcbZoWClTtCnlPM/CVnOK6iFMKbElLomxdCX4w
+   LBm5Kh8u8siwCltqfiZp3KCRPIOBUDUbvCBfCTBAnGngQURLSop99Gyjz
+   6YhBeZJ2P9fdW+bZzGWszNm3nDx+Pk7Vlz2kp28IuCaK6oBxus3F7yBTb
+   w==;
+X-CSE-ConnectionGUID: WhVoyJsHQP6GsL1uW/buBQ==
+X-CSE-MsgGUID: 5OuJFj6jQC6oOGcN/1he3A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5599677"
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5599691"
+   d="scan'208";a="5599677"
 Received: from orviesa008.jf.intel.com ([10.64.159.148])
   by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:46:25 -0800
-X-CSE-ConnectionGUID: VuEBUTeJR+6Im6tGE2IAaA==
-X-CSE-MsgGUID: sqoK0jcsTpWy+5iFv0u5Uw==
+X-CSE-ConnectionGUID: 1RTY8yQTTMKJm9xNeNYpRQ==
+X-CSE-MsgGUID: 93eNzlmpS1mqzvKMiS8ZhA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14485589"
+   d="scan'208";a="14485591"
 Received: from conormcd-mobl2.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.228])
   by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:46:18 -0800
 Received: from punajuuri.localdomain (unknown [192.168.240.130])
-	by kekkonen.fi.intel.com (Postfix) with ESMTP id 9F080121C6C;
+	by kekkonen.fi.intel.com (Postfix) with ESMTP id AE872121FD7;
 	Mon, 07 Dec 2026 14:46:07 +0200 (EET)
 Received: from sailus by punajuuri.localdomain with local (Exim 4.98.2)
 	(envelope-from <sakari.ailus@linux.intel.com>)
-	id 1xaY6Z-00000001HIc-0oQ6;
+	id 1xaY6Z-00000001HIw-14sQ;
 	Mon, 07 Dec 2026 14:46:07 +0200
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
 From: Sakari Ailus <sakari.ailus@linux.intel.com>
@@ -102,9 +102,9 @@ Cc: hans@jjverkuil.nl,
 	Antti Laakso <antti.laakso@linux.intel.com>,
 	"Bajpai, Manik" <manik.bajpai@intel.com>,
 	Divyamani Tripathi <divyamani.tripathi@intel.com>
-Subject: [PATCH v14 57/67] media: imx219: Add image stream
-Date: Mon,  7 Dec 2026 14:45:56 +0200
-Message-ID: <20261207124606.304453-58-sakari.ailus@linux.intel.com>
+Subject: [PATCH v14 61/67] media: imx219: Add support for generic raw formats
+Date: Mon,  7 Dec 2026 14:46:00 +0200
+Message-ID: <20261207124606.304453-62-sakari.ailus@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207124606.304453-1-sakari.ailus@linux.intel.com>
 References: <20261207124606.304453-1-sakari.ailus@linux.intel.com>
@@ -119,109 +119,113 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Add support for colour pattern agnostic raw formats, including controls to
+convey the colour pattern and the configuration model (common raw sensor).
 
-In preparation for embedded data stream support, introduce a new
-imx219_stream_ids enumeration for stream IDs, with a single value,
-IMX219_STREAM_IMAGE for the image data stream. Use it when accessing the
-formats, crop and compose rectangles on the source pad. This is meant to
-reduce the size of further commits, and doesn't introduce any functional
-change.
-
-Signed-off-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Co-developed-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 ---
- drivers/media/i2c/imx219.c | 26 ++++++++++++++++++--------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+ drivers/media/i2c/imx219.c | 40 +++++++++++++++++++++++++++++++++++---
+ 1 file changed, 37 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/media/i2c/imx219.c b/drivers/media/i2c/imx219.c
-index 7facb1344e88..3acccb203210 100644
+index d0dad5c4eb46..e073e34df96b 100644
 --- a/drivers/media/i2c/imx219.c
 +++ b/drivers/media/i2c/imx219.c
-@@ -363,6 +363,10 @@ enum imx219_pad_ids {
- 	IMX219_NUM_PADS,
+@@ -306,6 +306,11 @@ static const u32 imx219_mbus_formats[] = {
+ 	MEDIA_BUS_FMT_SBGGR8_1X8,
  };
  
-+enum imx219_stream_ids {
-+	IMX219_STREAM_IMAGE,
++static const u32 imx219_mbus_formats_generic[] = {
++	MEDIA_BUS_FMT_RAW_10,
++	MEDIA_BUS_FMT_RAW_8,
 +};
 +
- struct imx219 {
- 	struct v4l2_subdev sd;
- 	struct media_pad pads[IMX219_NUM_PADS];
-@@ -433,9 +437,10 @@ static void imx219_get_binning(struct v4l2_subdev_state *state, u8 *bin_h,
- 			       u8 *bin_v)
+ /*
+  * Initialisation delay between XCLR low->high and the moment when the sensor
+  * can start capture (i.e. can leave software stanby) must be not less than:
+@@ -408,6 +413,10 @@ static u32 imx219_get_format_code(struct imx219 *imx219, u32 code)
  {
- 	const struct v4l2_mbus_framefmt *format =
--		v4l2_subdev_state_get_format(state, IMX219_PAD_SOURCE);
-+		v4l2_subdev_state_get_format(state, IMX219_PAD_SOURCE,
-+					      IMX219_STREAM_IMAGE);
- 	const struct v4l2_rect *crop =
--		v4l2_subdev_state_get_crop(state, IMX219_PAD_SOURCE);
-+		v4l2_subdev_state_get_crop(state, IMX219_PAD_IMAGE);
- 	u32 hbin = crop->width / format->width;
- 	u32 vbin = crop->height / format->height;
+ 	unsigned int i;
  
-@@ -473,7 +478,8 @@ static int imx219_set_ctrl(struct v4l2_ctrl *ctrl)
- 	int ret = 0;
++	for (i = 0; i < ARRAY_SIZE(imx219_mbus_formats_generic); i++)
++		if (imx219_mbus_formats_generic[i] == code)
++			return code;
++
+ 	for (i = 0; i < ARRAY_SIZE(imx219_mbus_formats); i++)
+ 		if (imx219_mbus_formats[i] == code)
+ 			break;
+@@ -428,12 +437,14 @@ static u32 imx219_get_format_bpp(const struct v4l2_mbus_framefmt *format)
+ 	case MEDIA_BUS_FMT_SGRBG8_1X8:
+ 	case MEDIA_BUS_FMT_SGBRG8_1X8:
+ 	case MEDIA_BUS_FMT_SBGGR8_1X8:
++	case MEDIA_BUS_FMT_RAW_8:
+ 		return 8;
  
- 	state = v4l2_subdev_get_locked_active_state(&imx219->sd);
--	format = v4l2_subdev_state_get_format(state, IMX219_PAD_SOURCE);
-+	format = v4l2_subdev_state_get_format(state, IMX219_PAD_SOURCE,
-+					      IMX219_STREAM_IMAGE);
- 	rate_factor = imx219_get_rate_factor(state);
+ 	case MEDIA_BUS_FMT_SRGGB10_1X10:
+ 	case MEDIA_BUS_FMT_SGRBG10_1X10:
+ 	case MEDIA_BUS_FMT_SGBRG10_1X10:
+ 	case MEDIA_BUS_FMT_SBGGR10_1X10:
++	case MEDIA_BUS_FMT_RAW_10:
+ 	default:
+ 		return 10;
+ 	}
+@@ -447,12 +458,14 @@ imx219_get_embedded_format_code(const struct v4l2_mbus_framefmt *format)
+ 	case MEDIA_BUS_FMT_SGRBG8_1X8:
+ 	case MEDIA_BUS_FMT_SGBRG8_1X8:
+ 	case MEDIA_BUS_FMT_SBGGR8_1X8:
++	case MEDIA_BUS_FMT_RAW_8:
+ 		return MEDIA_BUS_FMT_META_8;
  
- 	if (ctrl->id == V4L2_CID_VBLANK) {
-@@ -700,7 +706,8 @@ static int imx219_set_framefmt(struct imx219 *imx219,
- 	u32 bpp;
- 	int ret = 0;
+ 	case MEDIA_BUS_FMT_SRGGB10_1X10:
+ 	case MEDIA_BUS_FMT_SGRBG10_1X10:
+ 	case MEDIA_BUS_FMT_SGBRG10_1X10:
+ 	case MEDIA_BUS_FMT_SBGGR10_1X10:
++	case MEDIA_BUS_FMT_RAW_10:
+ 	default:
+ 		return MEDIA_BUS_FMT_META_10;
+ 	}
+@@ -688,6 +701,20 @@ static int imx219_init_controls(struct imx219 *imx219)
+ 		/* The "Solid color" pattern is white by default */
+ 	}
  
--	format = v4l2_subdev_state_get_format(state, IMX219_PAD_SOURCE);
-+	format = v4l2_subdev_state_get_format(state, IMX219_PAD_SOURCE,
-+					      IMX219_STREAM_IMAGE);
- 	crop = v4l2_subdev_state_get_crop(state, IMX219_PAD_IMAGE);
- 	bpp = imx219_get_format_bpp(format);
++	v4l2_ctrl_new_std(ctrl_hdlr, NULL, V4L2_CID_CFA_PATTERN,
++			  V4L2_CFA_PATTERN_RGGB, V4L2_CFA_PATTERN_RGGB,
++			  1, V4L2_CFA_PATTERN_RGGB);
++	v4l2_ctrl_new_std(ctrl_hdlr, NULL,
++			  V4L2_CID_CFA_PATTERN_FLIP,
++			  0, V4L2_CFA_PATTERN_FLIP_BOTH,
++			  0, V4L2_CFA_PATTERN_FLIP_BOTH);
++	v4l2_ctrl_new_std(ctrl_hdlr, NULL, V4L2_CID_METADATA_LAYOUT,
++			  0, V4L2_METADATA_LAYOUT_CCS,
++			  1, V4L2_METADATA_LAYOUT_CCS);
++	v4l2_ctrl_new_std(ctrl_hdlr, NULL, V4L2_CID_CONFIG_MODEL,
++			  0, V4L2_CONFIG_MODEL_COMMON_RAW_SENSOR,
++			  0, V4L2_CONFIG_MODEL_COMMON_RAW_SENSOR);
++
+ 	if (ctrl_hdlr->error) {
+ 		ret = ctrl_hdlr->error;
+ 		dev_err_probe(&client->dev, ret, "Control init failed\n");
+@@ -912,10 +939,17 @@ static int imx219_enum_mbus_code(struct v4l2_subdev *sd,
+ 	if (code->stream == IMX219_STREAM_IMAGE) {
+ 		u32 format;
  
-@@ -890,7 +897,8 @@ static int imx219_set_pad_format_compat(struct v4l2_subdev *sd,
- 	u8 bin_h, bin_v, bin_hv;
- 	int ret;
+-		if (code->index >= ARRAY_SIZE(imx219_mbus_formats) / 4)
+-			return -EINVAL;
++		if (code->index >= ARRAY_SIZE(imx219_mbus_formats) / 4) {
++			u32 idx = code->index -
++				ARRAY_SIZE(imx219_mbus_formats) / 4;
++
++			if (idx >= ARRAY_SIZE(imx219_mbus_formats_generic))
++				return -EINVAL;
  
--	format = v4l2_subdev_state_get_format(state, IMX219_PAD_SOURCE);
-+	format = v4l2_subdev_state_get_format(state, IMX219_PAD_SOURCE,
-+					      IMX219_STREAM_IMAGE);
- 
- 	/*
- 	 * Adjust the requested format to match the closest mode. The Bayer
-@@ -922,7 +930,7 @@ static int imx219_set_pad_format_compat(struct v4l2_subdev *sd,
- 	/* Ensure bin_h and bin_v are same to avoid 1:2 or 2:1 stretching */
- 	bin_hv = min(bin_h, bin_v);
- 
--	crop = v4l2_subdev_state_get_crop(state, IMX219_PAD_SOURCE);
-+	crop = v4l2_subdev_state_get_crop(state, IMX219_PAD_IMAGE);
- 	crop->width = format->width * bin_hv;
- 	crop->height = format->height * bin_hv;
- 	crop->left = (IMX219_PIXEL_ARRAY_WIDTH - crop->width) / 2;
-@@ -1007,7 +1015,8 @@ static int imx219_set_pad_format(struct v4l2_subdev *sd,
- 	if (fmt->pad != IMX219_PAD_SOURCE)
- 		return v4l2_subdev_get_fmt(sd, state, fmt);
- 
--	format = v4l2_subdev_state_get_format(state, IMX219_PAD_SOURCE);
-+	format = v4l2_subdev_state_get_format(state, IMX219_PAD_SOURCE,
-+					      IMX219_STREAM_IMAGE);
- 
- 	format->code = fmt->format.code =
- 		imx219_get_format_code(imx219, fmt->format.code);
-@@ -1091,7 +1100,8 @@ static int imx219_init_state(struct v4l2_subdev *sd,
- 	struct v4l2_rect *compose =
- 		v4l2_subdev_state_get_compose(state, IMX219_PAD_IMAGE);
- 	struct v4l2_mbus_framefmt *source_format =
--		v4l2_subdev_state_get_format(state, IMX219_PAD_SOURCE);
-+		v4l2_subdev_state_get_format(state, IMX219_PAD_SOURCE,
-+					     IMX219_STREAM_IMAGE);
- 
- 	/* The image pad models the pixel array, and thus has a fixed format. */
- 	pixel_array_format->code = MEDIA_BUS_FMT_RAW_10;
+-		format = imx219_mbus_formats[code->index * 4];
++			format = imx219_mbus_formats_generic[idx];
++		} else {
++			format = imx219_mbus_formats[code->index * 4];
++		}
+ 		code->code = imx219_get_format_code(imx219, format);
+ 	} else {
+ 		struct v4l2_mbus_framefmt *fmt;
 -- 
 2.47.3
 
