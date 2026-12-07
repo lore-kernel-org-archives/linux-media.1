@@ -1,69 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657154;
-	b=p+5DB1O43IS7ar4LLBYeZ9Qsz/c/w5qBrKTarT5Z0GdM7zykte5YqtcG2qooNvi9mU0T
-	 B8p7wbOBSTvwwYgiLpi8IWKXX3W7RwY8xIyGVogrReBdozADezgrNchZs3PIPgOKAIeLq
-	 n0+lfPRTU7WtYvACliqJAWGeQzVelxoTGtxXBN+7uLglVQ7s+P3v5rRmLzOOA5fANGDei
-	 CYrjDsqVN2Y+FO0dIlzxMbgwuLxKufsBa8KfYpEb2b1ha1JVLzgGLo63L/cF4VexbZ2kf
-	 p/QLuuKuAAaPDbgMJ8x6Ta30xBCSuiWQad+z/CaKzrDqaXZ3ShZ5jkJpDjM3zPtyhLQ==
+	t=1796657570;
+	b=4Q/7WbudVEFfYJPh/EPfcGG4NI/mNhRvhL2ImBT+UTDwVPcrD7kG2r3O8AI1eIkbeNu6
+	 Emd9Z06V+z+1/FbR6gp6RsDqcOC7Tt7SmdvQsW+CMq62HTxkv+kyLCTuNfyb0hgj72Dlo
+	 FGTYVdckkLF5aCVj6ZRiC847I7N+OZZeT5+J77uOEYqAbyBAg3MFAowoQ3nb41iPNuCYj
+	 hVCbtkjWRZJO7dc5Ab3f235BAkAwpXYh1DmERs1NnB0dbJIcaQeZ4dsStMEYWlNhrDXH/
+	 h9A0AVsle7frRNdqXumVdwR9C9HN0FzbM4bcFsm4ZDCJ02ohgiPgxkeP4uaCUVQpXpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657154;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Organization:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657570;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
 	 User-Agent:MIME-Version;
-	bh=nS4qaer61p2qjYSb6ahhkM60GxdyxvbQe1FDFcZSuqM=;
-	b=H15oHu+LllOHG9etQG62994r4wZ1SUDfrx/IFFoPaSFdyDoJBhagXp2COpcrZIGocbPV
-	 dGyqpaneVPwVozV9YSM83PvdG88tys5yjrpE7825X5zdW6Xj6BLpb+5WNC1hj8lTdZYN/
-	 JqYWud62hf40VABgqKia/QBEp7EGWloDyGyQdt7No9GUUM/p45DK1vJ1esEhvU7KVrsO9
-	 RUgCm3G1VItYgGwOUbgoM2bW08i0xgecFmS6sAW2vFCd5ZMxcfYjOdAafDE830gr941zJ
-	 GMvJuvkgvn5hKmMrKXfiaLUm7jLmkzPgAbqV12Ljn1j+e8sFVFs0ELZ0CE2dytJlwhQ==
+	bh=kc4N7uJXzPNwYxZ8LpVxmTTcRs0w3RD/T03d+/xdDFU=;
+	b=CpR9VXK2qx/qEXJBu/bh7IUg8Tf8lpcbX8nggZRGtH9JTdxzp7MYSqh/wooUSJBzNryx
+	 b/IFU3hwmvD4ZmqrkX70EG5BjHy1Nl+WzIF6rOuSp+1+416qPnnIvLf/MTqRhFsHaHeXe
+	 x7j3ly5E3XAsz/BloiDbd9Gd6dfD3LNDH07aqlFTPQIW/XUzt4ZPQ+uEZkhSbrFTBF9oA
+	 qImjDiL93KsN/bNE04o2fSUKe9R1Mjk/bz9RMIKKy3m87RtmG5ivYfaN7bdIB4rfWXQAX
+	 kEieNMwBb+K6vtkIRSZxetGI7RzMq8f0Efh3klTREk32FxJKNmAQGBR4i/6z0nfUePw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=LjPgE6Tx;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=ndufresne.ca;
+	spf=pass smtp.mailfrom=ndufresne.ca;
+	dkim=pass header.d=ndufresne-ca.20260707.gappssmtp.com header.i=@ndufresne-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=P0uBC8c8;
+	arc=none smtp.remote-ip=209.85.221.177
+Received: from mail-vk1-f177.google.com (mail-vk1-f177.google.com [209.85.221.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7152C606A68E;
-	Mon,  7 Dec 2026 15:25:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7152C606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D39AE606A681
+	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 15:32:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D39AE606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ndufresne.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ndufresne.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=LjPgE6Tx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796657148;
-	bh=L+W+P98kBPyHaSIKGCZUcGVftxgIadwH5YT4oUZkcjc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=LjPgE6TxrXTWieFOxzzcqH2Tx7iaqIFCCYJuM/6RTSr0bIyeZ2I9lH7DaMA/GQxLo
-	 yQT3D5nx6wzu3Rvc1i6kWqOZuAYumEvvRe7aESVgViXsERmqGUg2yA/gpun8JRh7oP
-	 iIag2yiNV7LNpNsRDnkVjesXyFTXSGX9ZyOF76Z0fWAOTbt765ewmNxE+aZ6jXqVtq
-	 Un56lMKbf9thu31L6igFECbdtoAtC4shZNLE6hIWuv3plJY3261AqThZmgqeFyDz8C
-	 H6fNlgLxWEZ6yYxtASCjmNXtlPhrdvaVf4BzrMe1W+Q/QDo+5VZfzOWLGeEyIPOYsm
-	 4stv9bSVEDqlw==
-Received: from [100.64.0.214] (unknown [100.64.0.214])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 35EF817E05BD;
-	Mon, 07 Dec 2026 16:25:47 +0100 (CET)
-Message-ID: <88648aedc6af867deaf871da0df490fd29954972.camel@collabora.com>
-Subject: Re: [PATCH] media: verisilicon: av1: Refuse frames 57 to 64 pixels
- high
-From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: aiyengar1990@gmail.com, Benjamin Gaignard
- <benjamin.gaignard@collabora.com>,  Philipp Zabel <p.zabel@pengutronix.de>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Heiko Stuebner	
- <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Date: Mon, 07 Dec 2026 10:25:45 -0500
-In-Reply-To: <20261205-b4-av1-min-height-v1-1-52f646349e56@gmail.com>
-References: <20261205-b4-av1-min-height-v1-1-52f646349e56@gmail.com>
-Autocrypt: addr=nicolas.dufresne@collabora.com; prefer-encrypt=mutual;
+	dkim=pass (2048-bit key, unprotected) header.d=ndufresne-ca.20260707.gappssmtp.com header.i=@ndufresne-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=P0uBC8c8
+Received: by mail-vk1-f177.google.com with SMTP id 71dfb90a1353d-5eae1276409so1211472e0c.3
+        for <linux-media@vger.kernel.org>; Mon, 07 Dec 2026 07:32:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ndufresne-ca.20260707.gappssmtp.com; s=20260707; t=1796657568; x=1797262368; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-type:autocrypt:references
+         :in-reply-to:date:cc:to:from:subject:message-id:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kc4N7uJXzPNwYxZ8LpVxmTTcRs0w3RD/T03d+/xdDFU=;
+        b=P0uBC8c8PYRGZRKNgkMRtDjbabR/z/WKAplJ0JjuUePpGcUhhn0exKkYnifBS5ab0u
+         YnpV4m2KVOsCtCZacJ0Vw8mMUKcLqH88JZ4es5G6keooDI8vKaK/8vnf1257FgodtLLJ
+         xuzwobImnAgwkxAEd6a0R82nJsSd7sXRaqmUmLRsyPePQArn/A2aoyX28gsvCVhxqfWK
+         Y9koht9/khwSaVTJI/pzTrUbjSoC+JhMvEdBr3qsVryhrWuJAPj+fnaBhTwozpaYFwo9
+         bexNHMddyC4YO4JRXQTDnBct9uTZwkbHIpsM3hA4nzy0JLFTU0l7tN8LErD0RFTueh3h
+         dCCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796657568; x=1797262368;
+        h=mime-version:user-agent:content-type:autocrypt:references
+         :in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kc4N7uJXzPNwYxZ8LpVxmTTcRs0w3RD/T03d+/xdDFU=;
+        b=wu3jz+c8L2iREGQA7tLr8bb3C1NP08cc8qxw3NulrtqtlYctcMN7ENcW5Ws5ZBCU6e
+         GuJIfkAehB+I54Cob2oSOtx9ReJMGrUP381RVXvRt+JE1KE777Qmi6DBbudtU+eez9db
+         a3rPJrAjABt0dCNkmq8SKD51BoGWzcfJrLEBPrljsZncNM6lesuS5ZiD8roVaX1Stu6J
+         QoYj06/XBA8QfvLAkOo5FaAF+ass4yzEVqsX9MCSQT+wXPFz96my7yYBmgnLJHgztBBz
+         Z60EAZ6/jDjBoBA9Fw2iF1B56JcqppEhnbShD2suSqAApGSOZX8wmw4j19pAfiaDKvZZ
+         h+Kw==
+X-Gm-Message-State: AB4q+uFiM+8BOHrrCoHRpBwvTfo1gmQCjjiGKmiNRh+pF4WVBcJrb9JN
+	y4jrOg+t8vTnoaNpLqLN8xYFimzChta+sOu9yDSSZdY3LmzrteQjsTDUE+lvfTmnxTi7Y7xF2Z6
+	QVA9Q
+X-Gm-Gg: AZFdTZefkHlRJ7fzBM/rlNA2Ab9d8cNV2K0BlwMiFkeAT9RS+6SxByj0bL5owVHCko6
+	OQSYpVuZf8FKA4qdF6U8NB+Qt0v6eJwYtOgT05X0U0jccL5nUl4ql2/Ey52XlldCHcAFutXt4km
+	JrUS0uNZI5fqGVuq5nRkjAvFPabPrGV3p+hIlE4lZzltRcmq42WoaedRPJ6Bz/Tcvr7hlhhAaud
+	xIWAbyiLqAEXV6bn89QSHW5v6rWc/eSywWTErhiZOuik7o1UAejjVpxC7B2R+oHQB23RrCkXSop
+	hDzqnaErwVKGu6u+1DbNLqjtT4JTwv5uURj8/gq5KtU15LuZy5hHKfI6ZlozAj+8sZljBeQIzKE
+	Aq49Lce596nqmL8gaChqp9RA6WgsowuT0TiD1elWaNlIqpZ9wQeVfxKsqSGR4fl8Nw/tcCjy5ti
+	7T47Endal3DCXbwruVoDP09NQoTMflzGm8xr+7RNNl+62nuA+Xmut5L3uue+9mcqrN8OYvlfbbK
+	YRvgPRj9Pp0Ez/0h42oV8T4QoOtWFvdxqfHTnXRTJ8JqJ06fhfm55C0X4BGh+t0CvLdx4DKoEUa
+	RwkVPb5/t5qqm9Pq+yaUy5pHHI53Y7V7gLMy4tfOEBocwzDg3cMDyo4=
+X-Received: by 2002:a05:6122:1d46:b0:5f0:3ef8:6369 with SMTP id 71dfb90a1353d-5f03ef868eamr1700513e0c.9.1796657567739;
+        Mon, 07 Dec 2026 07:32:47 -0800 (PST)
+Received: from ?IPv6:2606:6d00:11:8ec9::c41? ([2606:6d00:11:8ec9::c41])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f01d3ecd41sm7136412e0c.12.2026.12.07.07.32.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 07:32:46 -0800 (PST)
+Message-ID: <55da4e709ffb199b2e3e661cc81459de0b7d1261.camel@ndufresne.ca>
+Subject: Re: [PATCH 0/5] media: iris: sort out the 10-bit support on HFI Gen1
+From: Nicolas Dufresne <nicolas@ndufresne.ca>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Vikash Garodia	
+ <vikash.garodia@oss.qualcomm.com>, Dikshita Agarwal	
+ <dikshita.agarwal@oss.qualcomm.com>, Abhinav Kumar
+ <abhinav.kumar@linux.dev>,  Bryan O'Donoghue	 <bod@kernel.org>, Mauro
+ Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil	
+ <hverkuil+cisco@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Date: Mon, 07 Dec 2026 10:32:45 -0500
+In-Reply-To: <20261206-b4-iris-gen1-10bit-v1-0-a01a8b901ce1@oss.qualcomm.com>
+References: <20261206-b4-iris-gen1-10bit-v1-0-a01a8b901ce1@oss.qualcomm.com>
+Autocrypt: addr=nicolas@ndufresne.ca; prefer-encrypt=mutual;
  keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
  /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
  cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
@@ -76,9 +106,8 @@ Autocrypt: addr=nicolas.dufresne@collabora.com; prefer-encrypt=mutual;
  iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
  ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
  bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
-Organization: Collabora Canada
 Content-Type: multipart/signed; micalg="pgp-sha512";
-	protocol="application/pgp-signature"; boundary="=-70BDbbDl7RnBQxMOKRm/"
+	protocol="application/pgp-signature"; boundary="=-QpqBAf+uEw2nvH2z5W7n"
 User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
@@ -90,105 +119,57 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
---=-70BDbbDl7RnBQxMOKRm/
+--=-QpqBAf+uEw2nvH2z5W7n
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Arun,
-
-Le samedi 05 d=C3=A9cembre 2026 =C3=A0 22:52 +0000, Arun Iyengar via B4 Rel=
-ay a
+Le dimanche 06 d=C3=A9cembre 2026 =C3=A0 01:09 +0200, Dmitry Baryshkov a =
 =C3=A9crit=C2=A0:
-> From: Arun Iyengar <aiyengar1990@gmail.com>
+> Implement missing bits and pieces to properly handle P010, QC010C
+> (P030+UBWC) and NV21 on HFI Gen1 platforms.=20
 >=20
-> The RK3588 AV1 decoder does not finish a frame that is 8 blocks (57 to 64
-> pixels) high: 64 at widths 16 to 256, and 58, 60 and 62 at width 128,
-> with 64 and 128 pixel superblocks. Each frame ends in the decoder timeout
-> (status 0x00040100) after about 0.7 seconds and its buffer is returned
-> with the error flag. Rockchip's MPP computes the height-dependent
-> registers the same way and has no special case for these heights.
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
+> Dmitry Baryshkov (5):
+>       media: iris: give the gen1 encoder the visible frame size
+>       media: iris: decode 10-bit streams on HFI gen1 platforms
+>       media: iris: add NV21 encoder input
+>       media: iris: size the encoder buffers for 10-bit input
+>       media: iris: encode from P010 and QC10C
+>=20
+>  drivers/media/platform/qcom/iris/iris_buffer.c     |  4 +
+>  .../platform/qcom/iris/iris_hfi_gen1_command.c     | 80 ++++++++++++++--=
+---
+>  .../platform/qcom/iris/iris_hfi_gen1_defines.h     |  8 ++
+>  .../platform/qcom/iris/iris_hfi_gen1_response.c    | 34 +++++++-
+>  .../platform/qcom/iris/iris_hfi_gen2_command.c     | 38 ++++-----
+>  drivers/media/platform/qcom/iris/iris_venc.c       | 91 ++++++++++++++++=
++-----
+>  drivers/media/platform/qcom/iris/iris_vpu_buffer.c | 36 +++++----
+>  7 files changed, 218 insertions(+), 73 deletions(-)
+> ---
+> base-commit: 3191063649dbf7c0d0b768e1f3655e4c5fc6edb5
+> change-id: 20261125-b4-iris-gen1-10bit-fdf18085c4e6
+> prerequisite-change-id: 20260708-iris-vp8-8130cdae989d:v2
+> prerequisite-patch-id: 626f96eadaad3cbdbb42fb21afbb1bf84deb3c78
+> prerequisite-patch-id: 4bf69def16b7dba300d296532d15e98e249d3a2e
 
-Just from you commit message you say that MPP works, we fail, and we simply
-hack around our own bug. Unless I read this the wrong way.
+[ . . . few hundred more ]
 
-Nack.
+Seriously!? what is this based on?
 
 Nicolas
 
->=20
-> Fail these frames before starting the decoder.
->=20
-> Fixes: 727a400686a2 ("media: verisilicon: Add Rockchip AV1 decoder")
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-> ---
-> Tested on an Orange Pi 5 (RK3588S): AV1 frames 128 wide and 57 to 64 high
-> are refused without starting the decoder (before: 0.7 s timeout per frame
-> at heights 58, 60, 62 and 64); heights 49 to 56 and 65 to 80 decode
-> bit-exact with FFmpeg and GStreamer.
->=20
-> Developed with Claude (Anthropic), which wrote the code and the commit
-> messages. I reviewed every change.
-> ---
->  drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c | 7 ++++=
-+++
->  1 file changed, 7 insertions(+)
->=20
-> diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_de=
-c.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-> index f143df99cdb5..171b4088b49e 100644
-> --- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-> +++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-> @@ -1375,6 +1375,7 @@ rockchip_vpu981_av1_dec_set_output_buffer(struct ha=
-ntro_ctx *ctx)
-> =20
->  int rockchip_vpu981_av1_dec_run(struct hantro_ctx *ctx)
->  {
-> +=09struct hantro_av1_dec_ctrls *ctrls =3D &ctx->av1_dec.ctrls;
->  =09struct hantro_dev *vpu =3D ctx->dev;
->  =09struct vb2_v4l2_buffer *vb2_src;
->  =09int ret;
-> @@ -1385,6 +1386,12 @@ int rockchip_vpu981_av1_dec_run(struct hantro_ctx =
-*ctx)
->  =09if (ret)
->  =09=09goto prepare_error;
-> =20
-> +=09/* The decoder times out on frames 8 blocks (57 to 64 pixels) high */
-> +=09if (DIV_ROUND_UP(ctrls->frame->frame_height_minus_1 + 1, 8) =3D=3D 8)=
- {
-> +=09=09ret =3D -EINVAL;
-> +=09=09goto prepare_error;
-> +=09}
-> +
->  =09vb2_src =3D hantro_get_src_buf(ctx);
->  =09if (!vb2_src) {
->  =09=09ret =3D -EINVAL;
->=20
-> ---
-> base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
-> change-id: 20261205-b4-av1-min-height-286621097c81
->=20
-> Best regards,
-> -- =20
-> Arun Iyengar <aiyengar1990@gmail.com>
->=20
->=20
->=20
-> _______________________________________________
-> Linux-rockchip mailing list
-> Linux-rockchip@lists.infradead.org
-> http://lists.infradead.org/mailman/listinfo/linux-rockchip
-
---=-70BDbbDl7RnBQxMOKRm/
+--=-QpqBAf+uEw2nvH2z5W7n
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: This is a digitally signed message part
-Content-Transfer-Encoding: 7bit
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaxbP+QAKCRDZQZRRKWBy
-9GZcAQDwec36bSsNAR3YJfFb/Xp5g74qI5aVTTmt67DZKFIO6QD/T4+KtD5AfaKK
-JF7pyO+PMpZ1ST9c+bht8upbRvtGSAQ=
-=pY73
+iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaxbRngAKCRDZQZRRKWBy
+9KLxAQDjwFMqgBgn/ltQen2vDc7gWFS3eVRwUD8U3T+LPin9cAD+OGimGtCbEYbT
+LI1WvfzeDtOvoTTTbyUcpvPru1Cx9ww=
+=iZfi
 -----END PGP SIGNATURE-----
 
---=-70BDbbDl7RnBQxMOKRm/--
+--=-QpqBAf+uEw2nvH2z5W7n--
