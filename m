@@ -1,99 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633043;
-	b=pRlIQOuc8Np8Zs58xu1VTCcmcaqIbHhh+hMYNFDpq0EomMDxdxs9XL5qB4xnfUS3Ghvx
-	 mCN/pH+zM/pclQZqj1RqwQ1UBmJWpUuOj/lHg3ZmfJidmD7zcfunK5xaRIXcz/rLylaQ5
-	 jI04F5g2z/yFAkWMc83DYotI5wnmtQJqDi+Ky0QPAl+5EgPTdIuhpQqhrI7bIOU9fwbdx
-	 uQAXj/BCdaSVHZUr8BPpvdD36nuydtWrA0xlTentkPnEuB2iUObebyCLvGt9JonrfidB6
-	 b87juwLtJQgmUtLeTXnOEu/kpG01uP/+t1FipS5olilxlnRwB638z1TyPyemAdfRprg==
+	t=1796633678;
+	b=dlmnk0FkrUPvZNxS/R9A6+stl3770MOoMwrmAV48GJVzGBvQiDtMo18zd8UfMY+J9au0
+	 3oaeL898DiRzEPOIWnV8f6UX9M00Wa6Dx5V1a9qVYxKOObsPLa6P9RSDRFazjyk5adDVe
+	 KZeBGUfpJKAc9NNDpJgQj48ErfOP72PSU+IJnCMYALju1hW9UhYHWopFtUkxgmTTFiDZk
+	 K9x7jIhYjnokkWFFrzJhvBLqq6WpTcZdawZsjMCd3up1yU4pFiu+TTWovS1m0yFruilOv
+	 5CUlJpMewPkhfDerJR8iKqjxO+ihyxUBxeuCrqU2PUte8ZyEb3lr+5pWEvEBzDICEyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633043;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=w3th8x5XW8fWGsWWxx8XsZaNgWpbqfFG1M719atQOq0=;
-	b=E0DEN7bW2FUrpusNFHW8vrffJ4dwd5QQozbJgkz0sIr+Bs7gYCzkv6yDQv4qQlYk3LNg
-	 FApGkHrKsgm9jN4a8t6GGfTysK1tOsbrwowKlFSIsQNQwBwHWX7uHqtln3PLGOQK3Xjv7
-	 Yl8BpSNzDI253ApEH5TuTs7tZGVMaXxoYt9TITRsZxVkILpa83gzMx9ks2GYcuI/54vr4
-	 UJeFE7h9jVmR+7r5AeEEVSWVEdHX+zM3LpLSDJ89rXE64qtufhW7W0aZlvE+4QIKBpUf1
-	 uyZ+xMeQmlgvbcaOo5zM3Yb3169/yM9R5fDBuhC5ACrKzLR+HJ2EdgBO7cHv87DFGjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633678;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=5KTh4PFUFhvEMVuAhZrfGhWokg8/TDNJryfJH0Jbo8I=;
+	b=heeot+ts6+F213YuIVANd9EfzkjEBu4TROmjgRkj5o1zzn/OfZWwJxMVocYr/vqlFPpn
+	 S9j0HjhM2nlXHHY65MR88O0rgmYZluPIAJpMAXx811hY7V27ng8uDw0ZFbkE3/ZZFKNIB
+	 gnNWRNtY3DiXY/a83efO4ydIq78MatWMQS2+IdMrChCqJZfcPNydAiTivVXo+NHLay+NH
+	 Tk++1gY/+2A1v4BouNhKEmaIkmsDd2MA8SJ97aNyL+MPMwHq8CxusA99DeiJNFN4FHxnh
+	 RydpT5bhlFA8kZH4vWvEH4PsVdfIEt4g3cwQa9+/cQzwVVI/ZPvfxcT3j1GTvpgMpqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qe8ra0Pj;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Nn2yEyeH;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A38C6606A324
-	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 08:44:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A38C6606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 249E0606A33F;
+	Mon,  7 Dec 2026 08:54:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 249E0606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qe8ra0Pj
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386c71feeeaso3953810eec.0
-        for <linux-media@vger.kernel.org>; Mon, 07 Dec 2026 00:44:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796633042; x=1797237842; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=w3th8x5XW8fWGsWWxx8XsZaNgWpbqfFG1M719atQOq0=;
-        b=qe8ra0Pj256tpE7JFbOA3pqLSlKQZcNHqg0CNcEZd0ujEoPS/euq4CRdIO8HRDwPSP
-         RuRpfcUbzv2ZJktQEHwlovLWerhiAFhUOzR/a+x+3apWbzY9z8cgR1TPm9DK0d+xlLBU
-         gqtgJu3I6z8guB/o+WcVz186O0+bo2lAlKpVBrs8xT2R4u5ePEp1E9VZNWzaKgc34Xwn
-         5+xDZ6V7cmRU5cV83eY+7tvWapz5nUTKbjxiOd+DTHx0zpTtw2k6TwSGUepFB0bT+iV/
-         OvkFmNHOIHh5cjjyd+SYrO7wtYKE788bpKOwNzfLhtBkxRVYh5sjOS6eBV+FDaXuF/6n
-         UcyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796633042; x=1797237842;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=w3th8x5XW8fWGsWWxx8XsZaNgWpbqfFG1M719atQOq0=;
-        b=AxllBxcg56CERTbMf1RBoj+1frn35jy5YOWTuL3P1/CI9BLn8Q+/bOIJ1zSZVM7L4q
-         4AcEJFk9cOs9mRR6H2jsE8Sk9UFJrcZdwqiC71qJP9S62dVCqW2kwlFagK9MM+RP6mOD
-         ngtbpMZ8EqbIS7ZO6Euu8rVFpY0GGFFVJdvAbWBDD4zJsmsfcRnPATQA/MB5eRFj6eTK
-         asvo7eUOY/VrJ8lVEqtDrLZR9EJ41Sv53fKuCVGm4ZGgMgmGpTHBCDhH+bPwaL3ttwRP
-         nPdjquwkCIZe9T8C6itU9EfMFp6xpp2Q377xT+EI0i/rbbnRmuaD4Hiafn0tnMCsMS1Z
-         vp9w==
-X-Forwarded-Encrypted: i=1; AL+hErFyamQphqfAAoCuZ4PxtHkObBYlPDT8XuXacHVDi5UCGe1daSQVjd8ub1ATCA7c1u/O9Xom3iSVmArH3w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFjCdeq2noCyW95hMY4C964dYFVyWJ9J4XyoDQGSat6KNWrbRbZ
-	Z2TVR48anrW2ncOcjZ4Rok5Peehz4vVWRqbE/xTv/y+rd2FZIHsgKyM1
-X-Gm-Gg: AZFdTZfN5z4xc/FRD+pqDi9hdITH9YZ7u9mUcCllxM71/K/GYqWJrYpQTKJVYtMMCvp
-	qF4Yv5RTxcw7eoRCi1ExYSQL8TeX4gjGi2IsMWmve58DegeXGk1VvyJHMq/3r5rSC7GrBkU1mdJ
-	cCaX9qkkM0ZajZwKischt4U0gqzbIBasF2u3ztBDMdmjBj5N5Rc+jsPBCRzOlNFUl3dycmUPrE0
-	dbruiBe40eIDlW717X8rPFDQH58eNNORQZXKShyA99OhV6ON/eCghGEZtlZsSeMJA1zYKFX9E4W
-	u9vxsAKgZiqZnynsAPKHOXlqb/iiOVgeU0XzzTySdoEB/mA/QLzPPhR/lVqGsLwWlqzJQwywssl
-	V1n2M8WfPT5rtDA4XJ5CFGIFkOSS/tuw/MYDrF2Izqwq7nk9otbykqUjrDJiAPSw7S7+4c//VMM
-	MXyoxRnq1/aIajqPaNfVAxC5N4QO2BRVGhNlKqgC61/9D5rIy+xDmVeZe/PpkH14/hqeVGIKE3/
-	SL3MoXN7gpN9dOF84Am75bVKeKrMKVP7e7MUlWV++71GUxfw1esFG87Z46iwp8+B6JNCl0Fkjxi
-	IsU26gxFdh20XeTiYQ6kC2QVUMUu+y3ibocUU5pIzB2PNFPerGERKUN6/i20qjwz39HyYWF4/gK
-	e0GwOUKxmEMiOdK6SP7qneeyJsrCJLnHJBzlLiQpz+6kKHtJdAIFLHiSEIZJDwtqru4NMB+J1UE
-	iLAb6t9QLUIYwKBko/jas=
-X-Received: by 2002:a05:7300:72ce:b0:36f:202c:48 with SMTP id 5a478bee46e88-38752155739mr14102197eec.14.1796633041330;
-        Mon, 07 Dec 2026 00:44:01 -0800 (PST)
-Received: from localhost.localdomain ([47.147.141.107])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207ac8csm44581728eec.2.2026.12.07.00.44.00
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 07 Dec 2026 00:44:01 -0800 (PST)
-From: Rohithmatham12 <rohithmatham@gmail.com>
-To: mchehab@kernel.org
-Cc: hverkuil+cisco@kernel.org,
-	hyeonjunhong330@gmail.com,
-	duoming@zju.edu.cn,
-	akpm@linux-foundation.org,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Rohith Matam <rohithmatham@gmail.com>,
-	syzbot+0d6ef2b7ceb6014d756c@syzkaller.appspotmail.com,
-	syzbot+9fe09db3795456e0b442@syzkaller.appspotmail.com
-Subject: [PATCH v8] media: siano: fix URB work teardown
-Date: Mon,  7 Dec 2026 00:43:53 -0800
-Message-ID: <20261207084353.28974-1-rohithmatham@gmail.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Nn2yEyeH
+Received: from ideasonboard.com (mob-5-92-20-47.net.vodafone.it [5.92.20.47])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id B7AE5B1A;
+	Mon,  7 Dec 2026 09:51:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796633506;
+	bh=WjFPl1e/qmjqd6BPAZ7pa/6XWESi1EJGaJP/X0jGLDg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Nn2yEyeHziN+3kuBCe1wijCCJ5/m1SUWmLfGM9MHMtdThjlkjnYrA25+6JTno7tN9
+	 iAHTptZnowVTzFtLp7nBPWtmRaPfmmoS5QyL90gfm2rwSgo5gL2cp2VM3UgikYNAQ9
+	 Q/KrchIH6mv6uhFNEXl0GRfRUw0sK6QLO3grhInc=
+Date: Mon, 7 Dec 2026 09:54:25 +0100
+From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: Jacopo Mondi <jacopo.mondi@ideasonboard.com>, 
+	Philippe Baetens <philippebaetens@gmail.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Hans Verkuil <hans@jjverkuil.nl>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] media: mira016: Update the gain model
+Message-ID: <axZzVJ4fklD65d5P@zed>
+References: <20261124-mira016-fixes-v1-0-20a7be606268@ideasonboard.com>
+ <20261124-mira016-fixes-v1-1-20a7be606268@ideasonboard.com>
+ <20261206055428.GA1039490@killaraus.ideasonboard.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -103,239 +64,308 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261206055428.GA1039490@killaraus.ideasonboard.com>
 
-From: Rohith Matam <rohithmatham@gmail.com>
+On Sun, Dec 06, 2026 at 02:54:28PM +0900, Laurent Pinchart wrote:
+> Hi Jacopo, Philippe,
+>
+> On Tue, Nov 24, 2026 at 05:51:11PM +0100, Jacopo Mondi wrote:
+> > From: Philippe Baetens <philippebaetens@gmail.com>
+> >
+> > The analogue gain handling is currently modeled using tables that
+> > contains the values of the three registers that control the gain
+> > (ADC_GAIN, RG_MULT and GDIG_PREAMP).
+> >
+> > The underlying gain model has been characterized as
+> >
+> >     analogue_gain =  57 * 2^(2 - RG_MULT) / (ADC_GAIN + 21)
+> >
+> > In 8-bits mode the output of the 10-bit ADC is scaled to 8-bit allowing
+> > an additional 4x digital gain, for a total achievable 16x gain, compared
+> > to the 4x available in 10-bits mode.
+>
+> Why does scaling to 8 bits allow an additional digital gain ?
 
-smsusb_onresponse() reinitializes the URB work item immediately before
-scheduling it. If teardown races with a queued work item,
-cancel_work_sync() can observe workqueue state with WORK_STRUCT_PWQ
-still set and trip the workqueue warning reported by syzbot.
+The only information I got is
 
-The teardown path also has related lifetime bugs. URB_FREE_BUFFER makes
-USB core free a smscore-owned buffer, and a work item can submit an URB
-after usb_kill_urb() has already returned. If that submission fails, the
-worker keeps ownership of the smscore buffer and the streaming pipeline
-loses an URB.
+The digital gain GDIG_PREAMP, 8-bit mode only. The ADC runs with the
+10-bit ramp. GDIG_PREAMP takes the 10-bit result to 8 bit and gives
+another 4x, so the total goes up to 16x. It has three values: ×0.25,
+×0.5 and ×1. The register is digital gain · 16 − 1: 3, 7 or 15.
+GDIG_PREAMP comes before the black level correction, so the black
+pedestal does not change with the gain. In 10-bit mode the digital
+gain stays ×1 (15).
 
-Initialize each work item before any error path can tear down the device,
-remove URB_FREE_BUFFER, stop resubmission before killing URBs, and kill
-URBs again after canceling work so any URB submitted by an already-running
-worker is completed before buffers and the device are freed. Return the
-smscore buffer if URB submission fails.
+>
+> Given that the gain is exposed through the V4L2_CID_ANALOGUE_GAIN
+> control, I would have kept the digital part out, possibly exposed it
+> through V4L2_CID_DIGITAL_GAIN. Is there a reason why it has to be
+> combined with the analogue gain ?
 
-During teardown, wake workers blocked in smscore_getbuffer() by adding an
-abortable buffer wait. Then cancel work before returning any URB-owned
-buffer to avoid racing with workers that are still using surb->cb. Guard
-the wakeup because early probe failure can call teardown before coredev is
-registered.
+Considering that
 
-smscore_getbuffer() waits in an uninterruptible state, so the existing
-wake_up_interruptible() cannot wake its waiters. Return the buffer to the
-pool before calling wake_up() so both USB and SDIO waiters observe an
-available buffer when they wake.
+1) You can't set digital gain alone
+2) The datasheet names these three registers "Analogue gain"
+3) libcamera doesn't have an helper to split the on-sensor gain
+between analogue and digital
 
-Fixes: 564246fd3ff4 ("media: siano: Fix coherent memory allocation failure on arm64")
-Fixes: ebad8e731c1c ("media: usb: siano: Fix use after free bugs caused by do_submit_urb")
-Reported-by: syzbot+0d6ef2b7ceb6014d756c@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=0d6ef2b7ceb6014d756c
-Reported-by: syzbot+9fe09db3795456e0b442@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=9fe09db3795456e0b442
-Tested-by: syzbot+9fe09db3795456e0b442@syzkaller.appspotmail.com
-Tested-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-Signed-off-by: Rohith Matam <rohithmatham@gmail.com>
----
-Changes in v8:
-- Add a Fixes tag for the commit that introduced URB_FREE_BUFFER.
-- Explain why the common buffer wakeup change also affects smssdio.
-- Add Hyeonjun's Tested-by from the QEMU reproducer run.
-- No code changes from v7.
+splitting this control in 2 gives us nothing but troubles
 
-Changes in v7:
-- Rebase onto media_tree master at b4e3c4b6a36f.
-- Add the October report and syzbot Tested-by after the reproducer passed.
-- No code changes from v6.
+>
+> > Implement the calculation of the [ADC_GAIN, RG_MULT, GDIG_PREAMP]
+> > registers values in mira016_fine_gain() and remove the tables.
+> >
+> > The expected gain code is the desired gain value multiplied by 1000 to
+> > perform all calculations with integers arithmetic.
+> >
+> > Signed-off-by: Philippe Baetens <philippebaetens@gmail.com>
+> > Signed-off-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+> > ---
+> >  drivers/media/i2c/mira016.c | 143 ++++++++++++++++++++++++--------------------
+> >  1 file changed, 79 insertions(+), 64 deletions(-)
+> >
+> > diff --git a/drivers/media/i2c/mira016.c b/drivers/media/i2c/mira016.c
+> > index 082442ffad28..cecef53d8af0 100644
+> > --- a/drivers/media/i2c/mira016.c
+> > +++ b/drivers/media/i2c/mira016.c
+> > @@ -127,8 +127,15 @@
+> >  /* Fine analogue gain */
+> >  #define MIRA016_GDIG_PREAMP		CCI_REG8(0x0195)
+> >  #define MIRA016_BIAS_RG_ADCGAIN		CCI_REG8(0x01f0)
+> > +#define MIRA016_BIAS_RG_ADCGAIN_MAX	63
+> >  #define MIRA016_BIAS_RG_MULT		CCI_REG8(0x01f3)
+> >
+> > +#define MIRA016_GAIN_UNIT		1000
+> > +#define MIRA016_GAIN_MAX_8B		(16 * MIRA016_GAIN_UNIT)
+> > +#define MIRA016_GAIN_MAX_10B		(4 * MIRA016_GAIN_UNIT)
+> > +#define MIRA016_ADC_GAIN_VAL(n)		(57000 << (n))
+> > +#define MIRA016_FINE_GAIN_REF_MULT	2
+> > +
+> >  /* MIPI CSI-2 link frequency for 1.5Mbps per lane */
+> >  #define MIRA016_LINK_FREQ_750M		750000000
+> >
+> > @@ -956,55 +963,71 @@ static const struct cci_reg_sequence mira016_soft_reset_assert[] = {
+> >  	{ CCI_REG8(0xe009), 0x0 },
+> >  };
+> >
+> > -struct mira016_gain_lut {
+> > +struct mira016_fine_gain {
+> >  	u8 gdig_preamp;
+> >  	u8 rg_adcgain;
+> >  	u8 rg_mult;
+> >  };
+> >
+> > -/* Table 29: Lookup table for fine analog gain in 10-bit mode */
+> > -static const struct mira016_gain_lut mira016_gain_lut_10bit[] = {
+> > -	{ 15, 36, 2 }, { 15, 35, 2 }, { 15, 33, 2 }, { 15, 32, 2 },
+> > -	{ 15, 30, 2 }, { 15, 29, 2 }, { 15, 27, 2 }, { 15, 26, 2 },
+> > -	{ 15, 24, 2 }, { 15, 23, 2 }, { 15, 22, 2 }, { 15, 62, 1 },
+> > -	{ 15, 59, 1 }, { 15, 57, 1 }, { 15, 55, 1 }, { 15, 53, 1 },
+> > -	{ 15, 51, 1 }, { 15, 48, 1 }, { 15, 46, 1 }, { 15, 45, 1 },
+> > -	{ 15, 43, 1 }, { 15, 41, 1 }, { 15, 39, 1 }, { 15, 37, 1 },
+> > -	{ 15, 36, 1 }, { 15, 34, 1 }, { 15, 32, 1 }, { 15, 31, 1 },
+> > -	{ 15, 29, 1 }, { 15, 28, 1 }, { 15, 26, 1 }, { 15, 25, 1 },
+> > -	{ 15, 24, 1 }, { 15, 22, 1 }, { 15, 63, 0 }, { 15, 61, 0 },
+> > -	{ 15, 58, 0 }, { 15, 56, 0 }, { 15, 54, 0 }, { 15, 51, 0 },
+> > -	{ 15, 49, 0 }, { 15, 47, 0 }, { 15, 45, 0 }, { 15, 42, 0 },
+> > -	{ 15, 41, 0 }, { 15, 39, 0 }, { 15, 37, 0 }, { 15, 35, 0 },
+> > -};
+> > +/*
+> > + * Fine analogue gain of the Mira016, from the formula:
+> > + *
+> > + * analogue_gain = 57 * 2^(MIRA016_RG_REF - RG_MULT) / (ADC_GAIN + 21)
+> > + *
+> > + * with ADC_GAIN in the [0, 63] range and MIRA016_RG_REF fixed at 2 for Mira016.
+> > + *
+> > + * The analogue gain is realized by controlling the ADC ramp current which gives
+> > + * a gain multiplier up to 4x. In 8-bit mode the digital gain GDIG_PREAMP takes
+> > + * the 10-bit ADC result to 8 bit and gives an additional 4x.
+> > + */
+> > +static void mira016_fine_gain(u32 code, u32 gain, struct mira016_fine_gain *fg)
+> > +{
+> > +	unsigned int bit_shift;
+> > +	unsigned int n, k, j;
+> > +	int adc;
+> >
+> > -/* Table 26: Lookup table for fine analog gain in 8-bit mode */
+> > -static const struct mira016_gain_lut mira016_gain_lut_8bit[] = {
+> > -	{ 3, 36, 2 }, { 3, 35, 2 }, { 3, 33, 2 }, { 3, 32, 2 },
+> > -	{ 3, 30, 2 }, { 3, 29, 2 }, { 3, 28, 2 }, { 3, 26, 2 },
+> > -	{ 3, 27, 2 }, { 3, 25, 2 }, { 3, 23, 2 }, { 3, 22, 2 },
+> > -	{ 3, 22, 2 }, { 3, 22, 2 }, { 3, 55, 1 }, { 3, 54, 1 },
+> > -	{ 3, 52, 1 }, { 3, 51, 1 }, { 3, 49, 1 }, { 3, 47, 1 },
+> > -	{ 3, 44, 1 }, { 3, 43, 1 }, { 3, 42, 1 }, { 3, 40, 1 },
+> > -	{ 3, 39, 1 }, { 3, 37, 1 }, { 3, 35, 1 }, { 3, 32, 1 },
+> > -	{ 3, 31, 1 }, { 3, 29, 1 }, { 3, 28, 1 }, { 3, 27, 1 },
+> > -	{ 3, 26, 1 }, { 3, 24, 1 }, { 3, 23, 1 }, { 3, 22, 1 },
+> > -	{ 3, 61, 0 }, { 3, 58, 0 }, { 3, 57, 0 }, { 3, 55, 0 },
+> > -	{ 3, 53, 0 }, { 3, 49, 0 }, { 3, 47, 0 }, { 3, 45, 0 },
+> > -	{ 3, 42, 0 }, { 3, 40, 0 }, { 7, 39, 1 }, { 7, 36, 1 },
+> > -	{ 7, 35, 1 }, { 7, 33, 1 }, { 7, 32, 1 }, { 7, 30, 1 },
+> > -	{ 7, 28, 1 }, { 7, 27, 1 }, { 7, 25, 1 }, { 7, 24, 1 },
+> > -	{ 7, 22, 1 }, { 7, 60, 0 }, { 7, 58, 0 }, { 7, 55, 0 },
+> > -	{ 7, 52, 0 }, { 7, 51, 0 }, { 7, 48, 0 }, { 7, 47, 0 },
+> > -	{ 7, 45, 0 }, { 7, 43, 0 }, { 7, 41, 0 }, { 7, 40, 0 },
+> > -	{ 15, 38, 1 }, { 15, 36, 1 }, { 15, 35, 1 }, { 15, 34, 1 },
+> > -	{ 15, 32, 1 }, { 15, 31, 1 }, { 15, 30, 1 }, { 15, 29, 1 },
+> > -	{ 15, 27, 1 }, { 15, 26, 1 }, { 15, 25, 1 }, { 15, 23, 1 },
+> > -	{ 15, 21, 1 }, { 15, 61, 0 }, { 15, 59, 0 }, { 15, 57, 0 },
+> > -	{ 15, 56, 0 }, { 15, 53, 0 }, { 15, 51, 0 }, { 15, 49, 0 },
+> > -	{ 15, 47, 0 }, { 15, 45, 0 }, { 15, 44, 0 }, { 15, 42, 0 },
+> > -	{ 15, 41, 0 }, { 15, 39, 0 }, { 15, 37, 0 },
+> > -};
+> > +	/*
+> > +	 * In 8-bit mode the digital gain takes the 10-bit ADC result to 8 bit
+> > +	 * and gives another 4x.
+> > +	 */
+> > +	switch (code) {
+> > +	case MEDIA_BUS_FMT_Y8_1X8:
+> > +		bit_shift = 2;
+> > +		break;
+> > +	case MEDIA_BUS_FMT_Y10_1X10:
+> > +		bit_shift = 0;
+> > +		break;
+> > +	default:
+> > +		/* 12 bit gain is fixed, we shouldn't be getting here. */
+> > +		return;
+> > +	}
+> > +
+> > +	gain = clamp_t(u32, gain, MIRA016_GAIN_UNIT,
+> > +		       (4U * MIRA016_GAIN_UNIT) << bit_shift);
+> > +
+> > +	/*
+> > +	 * Analogue octave: largest n with 57 * 2^n <= 84 * gain, or
+>
+> This doesn't seem to match the code below.
 
- drivers/media/common/siano/smscoreapi.c | 14 ++++++-
- drivers/media/common/siano/smscoreapi.h |  2 +
- drivers/media/usb/siano/smsusb.c        | 56 +++++++++++++++++++------
- 3 files changed, 59 insertions(+), 13 deletions(-)
+Why not ?
 
-diff --git a/drivers/media/common/siano/smscoreapi.c b/drivers/media/common/siano/smscoreapi.c
-index 017629e3c..23be7347d 100644
---- a/drivers/media/common/siano/smscoreapi.c
-+++ b/drivers/media/common/siano/smscoreapi.c
-@@ -1644,6 +1644,18 @@ struct smscore_buffer_t *smscore_getbuffer(struct smscore_device_t *coredev)
- }
- EXPORT_SYMBOL_GPL(smscore_getbuffer);
- 
-+struct smscore_buffer_t *
-+smscore_getbuffer_abortable(struct smscore_device_t *coredev, bool *abort)
-+{
-+	struct smscore_buffer_t *cb = NULL;
-+
-+	wait_event(coredev->buffer_mng_waitq,
-+		   READ_ONCE(*abort) || (cb = get_entry(coredev)));
-+
-+	return cb;
-+}
-+EXPORT_SYMBOL_GPL(smscore_getbuffer_abortable);
-+
- /*
-  * return buffer descriptor to a pool
-  *
-@@ -1654,8 +1666,8 @@ EXPORT_SYMBOL_GPL(smscore_getbuffer);
-  */
- void smscore_putbuffer(struct smscore_device_t *coredev,
- 		struct smscore_buffer_t *cb) {
--	wake_up_interruptible(&coredev->buffer_mng_waitq);
- 	list_add_locked(&cb->entry, &coredev->buffers, &coredev->bufferslock);
-+	wake_up(&coredev->buffer_mng_waitq);
- }
- EXPORT_SYMBOL_GPL(smscore_putbuffer);
- 
-diff --git a/drivers/media/common/siano/smscoreapi.h b/drivers/media/common/siano/smscoreapi.h
-index d945a2d6d..f8a9e6ef7 100644
---- a/drivers/media/common/siano/smscoreapi.h
-+++ b/drivers/media/common/siano/smscoreapi.h
-@@ -1117,6 +1117,8 @@ extern void smscore_onresponse(struct smscore_device_t *coredev,
- 
- extern
- struct smscore_buffer_t *smscore_getbuffer(struct smscore_device_t *coredev);
-+struct smscore_buffer_t *
-+smscore_getbuffer_abortable(struct smscore_device_t *coredev, bool *abort);
- extern void smscore_putbuffer(struct smscore_device_t *coredev,
- 			      struct smscore_buffer_t *cb);
- 
-diff --git a/drivers/media/usb/siano/smsusb.c b/drivers/media/usb/siano/smsusb.c
-index 0fdc2e095..98ae94e19 100644
---- a/drivers/media/usb/siano/smsusb.c
-+++ b/drivers/media/usb/siano/smsusb.c
-@@ -58,6 +58,8 @@ struct smsusb_device_t {
- 	unsigned char in_ep;
- 	unsigned char out_ep;
- 	enum smsusb_state state;
-+	bool streaming;
-+	bool stopping;
- };
- 
- static int smsusb_submit_urb(struct smsusb_device_t *dev,
-@@ -71,8 +73,14 @@ static void do_submit_urb(struct work_struct *work)
- {
- 	struct smsusb_urb_t *surb = container_of(work, struct smsusb_urb_t, wq);
- 	struct smsusb_device_t *dev = surb->dev;
-+	int rc;
- 
--	smsusb_submit_urb(dev, surb);
-+	if (!READ_ONCE(dev->streaming))
-+		return;
-+
-+	rc = smsusb_submit_urb(dev, surb);
-+	if (rc < 0 && READ_ONCE(dev->streaming))
-+		pr_err("smsusb_submit_urb(...) failed\n");
- }
- 
- /*
-@@ -143,19 +151,22 @@ static void smsusb_onresponse(struct urb *urb)
- 
- 
- exit_and_resubmit:
--	INIT_WORK(&surb->wq, do_submit_urb);
--	schedule_work(&surb->wq);
-+	if (READ_ONCE(dev->streaming))
-+		schedule_work(&surb->wq);
- }
- 
- static int smsusb_submit_urb(struct smsusb_device_t *dev,
- 			     struct smsusb_urb_t *surb)
- {
-+	int rc;
-+
- 	if (!surb->cb) {
- 		/* This function can sleep */
--		surb->cb = smscore_getbuffer(dev->coredev);
-+		surb->cb = smscore_getbuffer_abortable(dev->coredev,
-+						       &dev->stopping);
- 		if (!surb->cb) {
--			pr_err("smscore_getbuffer(...) returned NULL\n");
--			return -ENOMEM;
-+			pr_debug("device is stopping\n");
-+			return -ESHUTDOWN;
- 		}
- 	}
- 
-@@ -168,20 +179,34 @@ static int smsusb_submit_urb(struct smsusb_device_t *dev,
- 		smsusb_onresponse,
- 		surb
- 	);
--	surb->urb->transfer_flags |= URB_FREE_BUFFER;
-+	rc = usb_submit_urb(surb->urb, GFP_ATOMIC);
-+	if (rc) {
-+		smscore_putbuffer(dev->coredev, surb->cb);
-+		surb->cb = NULL;
-+	}
- 
--	return usb_submit_urb(surb->urb, GFP_ATOMIC);
-+	return rc;
- }
- 
- static void smsusb_stop_streaming(struct smsusb_device_t *dev)
- {
- 	int i;
- 
--	for (i = 0; i < MAX_URBS; i++) {
-+	WRITE_ONCE(dev->streaming, false);
-+	WRITE_ONCE(dev->stopping, true);
-+	if (dev->coredev)
-+		wake_up(&dev->coredev->buffer_mng_waitq);
-+
-+	for (i = 0; i < MAX_URBS; i++)
- 		usb_kill_urb(dev->surbs[i].urb);
--		if (dev->surbs[i].wq.func)
--			cancel_work_sync(&dev->surbs[i].wq);
- 
-+	for (i = 0; i < MAX_URBS; i++)
-+		cancel_work_sync(&dev->surbs[i].wq);
-+
-+	for (i = 0; i < MAX_URBS; i++)
-+		usb_kill_urb(dev->surbs[i].urb);
-+
-+	for (i = 0; i < MAX_URBS; i++) {
- 		if (dev->surbs[i].cb) {
- 			smscore_putbuffer(dev->coredev, dev->surbs[i].cb);
- 			dev->surbs[i].cb = NULL;
-@@ -193,6 +218,9 @@ static int smsusb_start_streaming(struct smsusb_device_t *dev)
- {
- 	int i, rc;
- 
-+	WRITE_ONCE(dev->stopping, false);
-+	WRITE_ONCE(dev->streaming, true);
-+
- 	for (i = 0; i < MAX_URBS; i++) {
- 		rc = smsusb_submit_urb(dev, &dev->surbs[i]);
- 		if (rc < 0) {
-@@ -401,6 +429,11 @@ static int smsusb_init_device(struct usb_interface *intf, int board_id)
- 	if (!dev)
- 		return -ENOMEM;
- 
-+	for (i = 0; i < MAX_URBS; i++) {
-+		dev->surbs[i].dev = dev;
-+		INIT_WORK(&dev->surbs[i].wq, do_submit_urb);
-+	}
-+
- 	memset(&params, 0, sizeof(params));
- 	usb_set_intfdata(intf, dev);
- 	dev->udev = interface_to_usbdev(intf);
-@@ -467,7 +500,6 @@ static int smsusb_init_device(struct usb_interface *intf, int board_id)
- 
- 	/* initialize urbs */
- 	for (i = 0; i < MAX_URBS; i++) {
--		dev->surbs[i].dev = dev;
- 		dev->surbs[i].urb = usb_alloc_urb(0, GFP_KERNEL);
- 		if (!dev->surbs[i].urb)
- 			goto err_unregister_device;
+	for (n = 0; n < 2 + bit_shift; n++) {
+		if (MIRA016_ADC_GAIN_VAL(n + 1) > 84U * gain)
+			break;
+	}
 
-base-commit: b4e3c4b6a36fd76f57bf3e48638f68ddecc54ba4
--- 
-2.54.0
+With
+        MIRA016_ADC_GAIN_VAL(n) = 57 * 2^n
 
+gives the largst n for which 57*2^n <= 84*gain
+
+
+>
+> > +	 * floor(log2(84 * gain / 57)).
+
+This corresponds in facts to log2(84*gain/57)
+
+> > +	 *
+> > +	 * 84 is the max adc_gain value of 63 + 21 from the formula.
+> > +	 *
+> > +	 * Limited to 2 for 10 bits, goes up to 4 for 8 bits. The remainder of
+> > +	 * the gain that cannot be obtained through the ADC ramp current goes to
+> > +	 * the digital part for the 8-bits mode.
+> > +	 */
+> > +	for (n = 0; n < 2 + bit_shift; n++) {
+> > +		if (MIRA016_ADC_GAIN_VAL(n + 1) > 84U * gain)
+> > +			break;
+> > +	}
+> > +
+> > +	k = min(n, 2U);
+> > +	j = n - k;
+> > +	adc = (int)DIV_ROUND_CLOSEST(MIRA016_ADC_GAIN_VAL(n), gain) - 21;
+> > +
+> > +	fg->rg_adcgain = clamp(adc, 0, MIRA016_BIAS_RG_ADCGAIN_MAX);
+> > +	fg->rg_mult = MIRA016_FINE_GAIN_REF_MULT - k;
+> > +	fg->gdig_preamp = (16U << j) / BIT(bit_shift) - 1;
+> > +}
+> >
+> >  static const u32 mira016_mbus_formats[] = {
+> >  	MEDIA_BUS_FMT_Y12_1X12,
+> > @@ -1140,10 +1163,10 @@ static int mira016_set_pad_format(struct v4l2_subdev *sd,
+> >
+> >  	switch (fmt->format.code) {
+> >  	case MEDIA_BUS_FMT_Y8_1X8:
+> > -		gain_max = ARRAY_SIZE(mira016_gain_lut_8bit);
+> > +		gain_max = MIRA016_GAIN_MAX_8B;
+> >  		break;
+> >  	case MEDIA_BUS_FMT_Y10_1X10:
+> > -		gain_max = ARRAY_SIZE(mira016_gain_lut_10bit);
+> > +		gain_max = MIRA016_GAIN_MAX_10B;
+> >  		break;
+> >  	case MEDIA_BUS_FMT_Y12_1X12:
+> >  	default:
+> > @@ -1152,11 +1175,12 @@ static int mira016_set_pad_format(struct v4l2_subdev *sd,
+> >  		 * changes the line timings while streaming. Only allow 1x
+> >  		 * for the time being.
+> >  		 */
+> > -		gain_max = 1;
+> > +		gain_max = MIRA016_GAIN_UNIT;
+> >  		break;
+> >  	}
+> >
+> > -	ret = __v4l2_ctrl_modify_range(mira016->gain, 1, gain_max, 1, 1);
+> > +	ret = __v4l2_ctrl_modify_range(mira016->gain, MIRA016_GAIN_UNIT,
+> > +				       gain_max, 1, MIRA016_GAIN_UNIT);
+> >  	if (ret)
+> >  		return ret;
+> >
+> > @@ -1692,23 +1716,17 @@ static int mira016_write_analogue_gain(struct mira016 *mira016,
+> >  				       struct v4l2_subdev_state *state,
+> >  				       u32 gain)
+> >  {
+> > -	const struct mira016_gain_lut *lut;
+> >  	struct v4l2_mbus_framefmt *format;
+> > +	struct mira016_fine_gain fg = {};
+> >  	int ret = 0;
+> >
+> > -	/*
+> > -	 * Use 'gain - 1' as the gain control values are indexed from 1
+> > -	 * while the gain luts are 0-indexed.
+> > -	 */
+> >  	format = v4l2_subdev_state_get_format(state, 0);
+> >  	switch (format->code) {
+> >  	case MEDIA_BUS_FMT_Y8_1X8:
+> > -		lut = &mira016_gain_lut_8bit[gain - 1];
+> > -		break;
+> > +		fallthrough;
+> >  	case MEDIA_BUS_FMT_Y10_1X10:
+> > -		lut = &mira016_gain_lut_10bit[gain - 1];
+> > +		mira016_fine_gain(format->code, gain, &fg);
+> >  		break;
+> > -	case MEDIA_BUS_FMT_Y12_1X12:
+> >  	default:
+> >  		/* 12 bit gain is fixed, nothing to do here. */
+> >  		return 0;
+> > @@ -1716,13 +1734,9 @@ static int mira016_write_analogue_gain(struct mira016 *mira016,
+> >
+> >  	cci_write(mira016->regmap, MIRA016_BANK_SEL_REG, 0, &ret);
+> >
+> > -	cci_write(mira016->regmap, MIRA016_BIAS_RG_ADCGAIN,
+> > -		  lut->rg_adcgain, &ret);
+> > -	cci_write(mira016->regmap, MIRA016_BIAS_RG_MULT,
+> > -		  lut->rg_mult, &ret);
+> > -	if (format->code == MEDIA_BUS_FMT_Y8_1X8)
+> > -		cci_write(mira016->regmap, MIRA016_GDIG_PREAMP,
+> > -			  lut->gdig_preamp, &ret);
+> > +	cci_write(mira016->regmap, MIRA016_BIAS_RG_ADCGAIN, fg.rg_adcgain, &ret);
+> > +	cci_write(mira016->regmap, MIRA016_BIAS_RG_MULT, fg.rg_mult, &ret);
+> > +	cci_write(mira016->regmap, MIRA016_GDIG_PREAMP, fg.gdig_preamp, &ret);
+> >
+> >  	return ret;
+> >  }
+> > @@ -1919,7 +1933,8 @@ static int mira016_init_controls(struct mira016 *mira016)
+> >
+> >  	mira016->gain = v4l2_ctrl_new_std(ctrl_hdlr, &mira016_ctrl_ops,
+> >  					  V4L2_CID_ANALOGUE_GAIN,
+> > -					  1, 1, 1, 1);
+> > +					  MIRA016_GAIN_UNIT, MIRA016_GAIN_UNIT,
+> > +					  1, MIRA016_GAIN_UNIT);
+> >
+> >  	/*
+> >  	 * Changing VFLIP requires re-programming the top point, hence we
+>
+> --
+> Regards,
+>
+> Laurent Pinchart
