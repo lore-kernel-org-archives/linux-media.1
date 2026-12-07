@@ -1,89 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644398;
-	b=JmwWQhEEXL3Q800IXa+IkXc6wKZfR0v5k+XBdkgmjmDQXZQcyQQyrHpVdMSq2nyZYWSv
-	 yOyysSCOXWSwdO+SO1QGDYJtnS6wO7THHBC2AtzOlMaspWbg75K0HCTN5e+G++Gr9y/H4
-	 rTy9xMNU3SBDugRYIAg1N/LmeQ+ZEmeZ0TyPRsOFANbQZE93+u5VBtqIyGbaI12BBmOB5
-	 6LMW8pYV57VnJPB5XYT3g5W2EFkHmqeLu2Cy7wy/l/EEovr0VaHKNWhn7LwXFxVXt0v8Z
-	 6FPAsViapLKECOjynB6e+T3XvElfeeSqLkbW1uzE1aQhevXhE6g83DHW0QFDtTsFGRQ==
+	t=1796646205;
+	b=OdeEq6dRpf+WoI5DgojX83/7VhsC2fPKzx2XhhSM+jIyA4oH2YFOgSK1uIy0v/rNCSuM
+	 6ZE8WseCxPh29gtP92dYbaXSzoesM3V8bV4/dAcfd9ay54L1zb1fAg2yY1/uWa3r9C9//
+	 g30pjyTw4DtPg1YIYyPf05Xa3qSp17dpOvmR9EZ4wCgQQHp0tqyMEKk+A+W2DYF+WvbS1
+	 anR7zPeJuaOl2ek32e+6coqKijLUkS6fA/6/Qgizg+sAd/Pn6YRy3zhIEip9EIc+SgkXe
+	 e+NEjCN1LFcmXGct7FRJz2luidVNypaR7SJkNRHiw7109MNgTsgSbbIkWrpckCW8+pA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644398;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=j6oZWOF8PqcnXrLhCZ2b/018Y3P0VPQX1y9lxV5/MLM=;
-	b=pIBTyjJpwMxYW0D6x/p+hdxsYeDlFLhMhI+JpgkCZM3hcIrO0kca5jsqnlOJYOCJQ6o5
-	 yLhlPGj3XRfywsZ2EIJ10jhVf26/RgJnyXdw7QY3iLiRCxWtzM/F1Giyq9lcMBFRJDuN1
-	 Zrm/z0ooFfUUueNt6663ZleTl9TNp7A70+GN3SIqcnGwGxeg5M36+UzYpBCWE5zfArSEy
-	 rfwQr7I7adCboby1HNP+ms3BLUzpeFK4Nfuf0k6UZGTonIdQTEz3V8LKZjYaUbWtO3Trs
-	 GZ0LabxRLmDs+LU0rkCSt6BH0DtYi2ov01ku1KxYy9VRBRtJqjNAwP3n8LDP3sOHZ1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646205;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-NC-CID;
+	bh=b1DfDj4By8J4wVBcVPv2KEppk7F4ehv2RMeyNrET28w=;
+	b=JX/S48TsoO1u/Cd9boxrSf3tSaTmT5x658cuELjLu6z4XirVTMK8GqiGXGw2lK4DqN6r
+	 6VunO9eiesgkPS5aruCN9wX6Tvjw5+GzJUrFBSze+LJV/GCjarSsB2Pu7MeyR3Ef+I2oq
+	 yt4UdvCWbIVtqBN+y22HIhZ1NsHAP3GQJTqbpvUq4xoHwD7O/ITtoFZvuPFBd/K0zGSE0
+	 Wl7uK6ZfizH26cFaRn8QP1B3rTtJH1POnhovsPt8tLjObGoeUotLG08NF4f7TR3HHXmls
+	 rE7nP8SD1iKgN6Rrt8MvDF+vzppq6r0ApmkI+B60dDo97avEi9lUmw6qOqA79cRsTxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=taRBbuQV;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=LVXUUOgR;
+	arc=none smtp.remote-ip=188.68.63.102
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 537BF606A322
-	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 11:53:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 537BF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89381606A31F;
+	Mon,  7 Dec 2026 12:23:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89381606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=taRBbuQV
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ccca948203aso1547148a12.3
-        for <linux-media@vger.kernel.org>; Mon, 07 Dec 2026 03:53:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796644397; x=1797249197; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=j6oZWOF8PqcnXrLhCZ2b/018Y3P0VPQX1y9lxV5/MLM=;
-        b=taRBbuQVF2LiLpaltjP5eeaOtyHQ2Fc7V/28lyBYsuE/HWfUU+YiZOg4MXvuXDQ0EU
-         mSO4ZBAXLY885TwnHwhGDBA5e+EH1+90YFqVCM6dS0Vtav94mbfZvZyXUmYmSREUivfA
-         SfL+lTjVcQ0qhIC3q5I05BT3C/8sI0FrtoWF9NFi4go8a0vqDC0n+kdQlUveGviUV6XR
-         9u91gaD5f40pdKVktM75LaneSSiAY5Dyv8JmNnGQTtt9YxE1Kk++YRdpLeDkUweCYb5q
-         vedDUTjSceYuRxhh1ijtY4QGtnkzyzt1GrTKUsFyKURH2lFXz1RNdqGDmsWh/Cg0UUbw
-         zdEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796644397; x=1797249197;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=j6oZWOF8PqcnXrLhCZ2b/018Y3P0VPQX1y9lxV5/MLM=;
-        b=DLvHvFcLXbPgNcNAnbnE+jDP2KMgHnR9T5bapHYXoZLcQnwKjLwJ8URh3OivTZKY7h
-         rICt4YjmwFNfD49Q23mdHVFS1hYq1Fl6Vfi+5FKlTUNisPq28MiYRKJLLhee3g5GcB7g
-         WUvi3qt5RhG3GobdDRHx0QD74z9Sr0dnM+zjO0MlaubdgBM0bAygespuciGXqSqWmIVL
-         YYVUzkiUBUdAm3TyJ706U/H8+iftc5E4mK+a5FssOpyrLI7mpJDr25le8yHmMOvqUQB7
-         YPeJ44hAxUl0tDLK5ThqqRJj7wR4zcEM5xnlogjAaHZ+CGe5uKiyON8+xCiBFNnhquDH
-         C9aQ==
-X-Forwarded-Encrypted: i=1; AL+hErFyjcOq892gVQma5j/sKhN8Le3shFFeuZFAtfpKx07tfOnk7pCm4OhC5+CltdPxqtQDladn9lwaDLzv2Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/NTkkzRVcwZ/mRRjLSlMqfQLGbpQ5H9GwvILydcNRP6BgEJPt1
-	t31zWhNakQ8P7fNjjmq0Ky/5Pyon9qDzBqThfcEyHAXwBpmoS+okVFNk
-X-Gm-Gg: AZFdTZddzXw8ztk0i+Zpa+OrRiFLFkFztvFcWAmSOPtcuPbA9psa1Jyd2yWSyg5EJha
-	GtnsZsQmn5nCqXjaBLj2SIIL5m/Km9LCmD00GxRpE+Cj3nEzlpX35yJS2DFnRMhn0uux91Lrrpo
-	JssF60QSlpgfFQYxV0DIRDK4QZMm2BoOvTLnLzrKlt+8i/pxXA0JHeCqLOpAUMTaR7/9DEqu7u0
-	5x4N8CITWGDX8t018xsnZaG4JxbOodZdXHHdIzmxD01CXANXSz6WkT1rVytNs9lMsC3fs92KpUP
-	PZm7rCrqIv9qbAXTdKoXhgv0eN+xi3qhKkVtmv8w75uEv2jN5eWtnqUTTF4ASAaV88xjhAK76mT
-	PFXnVNLive2yaIrUZvfuhdcjfNCU+hvzsJgZGuBPjKJ4TzWMABHw/oM0ayZWfJEr/NPxansUiBd
-	v4NOfMYHy7DpXONNmcqyCFagyRLPgbhtl/xaT2iDjckPUrFd3smYzXWwdo98p3L9e5SHaICrj49
-	1JwW+1EUs3EliP/Zs1qUngxWozrMDRlLLWj4mwSk4v0n/NvxawbK8GkbyeVc7suEbtBh7Aumv4f
-	IrOZdI09SkznGN8suSD9Zv/ONxqqsAjszlSS94bT9ws1fBVKH5Aj
-X-Received: by 2002:a05:6a21:38f:b0:3e2:8b7b:ba77 with SMTP id adf61e73a8af0-41561939f88mr10330263637.21.1796644397427;
-        Mon, 07 Dec 2026 03:53:17 -0800 (PST)
-Received: from mediatek_vcodec_v3_final.eml ([177.2.22.192])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237f8df2sm4764451a12.28.2026.12.07.03.53.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 03:53:17 -0800 (PST)
-From: Wang Haoran <haoranwangsec@gmail.com>
-To: Tiffany Lin <tiffany.lin@mediatek.com>, Andrew-CT Chen <andrew-ct.chen@mediatek.com>, Yunfei Dong <yunfei.dong@mediatek.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v3] media: mediatek: vcodec: guard list_first_entry on empty fb node pool
-Date: Mon, 07 Dec 2026 19:53:10 +0800
-Message-ID: <179664439031.26828.7276152799574239356@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=LVXUUOgR
+Received: from mors-relay-2502.netcup.net (localhost [127.0.0.1])
+	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jjh7w0Lhxz6JKf;
+	Mon,  7 Dec 2026 13:22:52 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796646172;
+	bh=AUy5nohrUUYZ0HxLbGD6YC/baUDj7HxX+jkZ7j1rmcI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=LVXUUOgRQvwRuJE0kRaEO+waERgROKBA2gf5HmJQintkHoBoQLus6tF5/NynJX9/L
+	 w/uC468EJctDg3XIF6eAHDE5LPb/xo/EbZWSms9/aHqtQCAKWNNa4joslVQyayUYky
+	 09CiyHvqDffDnAQ3Qskb6wqJaW+cPI/x4jwfnmC/liUJEhhNqjnYhKi3FTmRyJqr3i
+	 kbTukMhcfEd+AnUm64xg4CbYmq4vA6Hrm+8P5Ifj/xhBfQvpnd1samBRmPAc78H5L8
+	 QD3bDfwvJGLdv/3My22roIMleg6QXOEaNrjZfI+Xgnjjmxt+fFvT8MtgAPiwygNmdy
+	 dlUwx6TncjbDQ==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jjh7v6Yy2z4ydb;
+	Mon,  7 Dec 2026 13:22:51 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.898
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jjh7v1fbqz8tZM;
+	Mon,  7 Dec 2026 13:22:51 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 6CB645FC45;
+	Mon,  7 Dec 2026 13:22:25 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <ec10832f-c21d-4e57-a848-af2a625097ac@leemhuis.info>
+Date: Mon, 7 Dec 2026 13:22:24 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -93,75 +79,107 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] media: em28xx: fix list corruption on disconnect of
+ dual-TS devices
+To: Leontii Maksimov <leontii.maksimov@tuta.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, stable@vger.kernel.org,
+ Linux kernel regressions list <regressions@lists.linux.dev>
+References: <20261207-em28xx-fix-v1-1-aa6c332ed31d@tuta.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <20261207-em28xx-fix-v1-1-aa6c332ed31d@tuta.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179664614577.1917997.7170254930684258761@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: 6CB645FC45
+X-NC-CID: ipGFc625h+zBoI3++Uwq7RGjOOSDdD1dbcXNKgA4GulQ3Ol5gGs=
 
-Fix a possible NULL pointer dereference when the available frame buffer
-node pool is exhausted.
+On 12/7/26 03:21, Leontii Maksimov wrote:
+> em28xx_close_extension() unconditionally removes dev->dev_next->devlist
+> from em28xx_devlist, but the secondary device of a dual-TS board is not
+> on that list. em28xx_init_extension() links only the primary device,
+> and since commit 95f76f51937f ("media: em28xx: defer audio-only
+> extension registration") no other path links the secondary either.
 
-vp8_dec_finish() and add_fb_to_free_list() call list_first_entry() on
-inst->available_fb_node_list, which returns a wild pointer instead of
-NULL when the list is empty. Switch them to list_first_entry_or_null()
-and bail out when the pool is empty, matching get_disp_fb() and
-get_free_fb() in the same file.
+Isn't this fixing the same bug that b0bb9a4fe0d3fc ("media: em28xx: fix
+NULL pointer dereference on disconnect of dual-TS devices")
+[next-20261112] already fixed?
 
-Found by static analysis. No reproducer on real hardware.
+And BTW:
 
-Fixes: d1fad85f5af3 ("[media] vcodec: mediatek: Add Mediatek VP8 Video Decoder Driver")
-Link: https://lore.kernel.org/r/20261023075633.3662574-1-lixicaicai@gmail.com
-Signed-off-by: Wang Haoran <haoranwangsec@gmail.com>
----
-v2: add Link: tag referencing the v1 submission, as requested by the
-    media CI. No code change.
+@Mauro: looks like it would be good to mainline b0bb9a4fe0d3fc rather
+sooner than later, even is this fixing something else: there were quite
+a few reports about the problem that commit fixed, so I assume it should
+go into 7.4, unless Linus stance expressed here changed:
+https://lore.kernel.org/all/CAHk-=wis_qQy4oDNynNKi5b7Qhosmxtoj1jxo5wmB6SRUwQUBQ@mail.gmail.com/
 
-v3: use the "media: mediatek: vcodec:" subject prefix and shorten the
-    commit message, as requested by the maintainer.
+Ciao, Thorsten
 
- .../mediatek/vcodec/decoder/vdec/vdec_vp8_if.c     | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+> The secondary is created by em28xx_duplicate_dev() with kmemdup() of
+> the primary, at a time when the primary is not linked yet, so its
+> devlist node is all zeroes. Disconnecting any dual-TS device therefore
+> calls list_del() on a node whose next and prev pointers are NULL.
+> 
+> With CONFIG_DEBUG_LIST=y this is caught and the kernel hits a BUG:
+> 
+>   em28xx 1-1:0.13: Identified as Hauppauge WinTV-dualHD DVB (card=99)
+>   ...
+>   em28xx 1-1:0.13: Disconnecting em28xx #1
+>   em28xx 1-1:0.13: Disconnecting em28xx
+>   list_del corruption, ff1100003fbf8250->next is NULL
+>   kernel BUG at lib/list_debug.c:52!
+>   RIP: 0010:__list_del_entry_valid_or_report+0xf2/0x200
+>   Call Trace:
+>    em28xx_close_extension+0x147/0x460
+>    em28xx_usb_disconnect+0x1a0/0x5b0
+> 
+> Without CONFIG_DEBUG_LIST the same disconnect ends in a general
+> protection fault in em28xx_close_extension().
+> 
+> Initialize the secondary's devlist node in em28xx_duplicate_dev(), so
+> that it is a valid empty list entry instead of a copy of the primary's
+> node. Removing it in em28xx_close_extension() is then harmless when the
+> secondary was never linked, and still unlinks it in trees where the
+> audio-only path links the secondary, which is the case the offending
+> commit addressed.
+> 
+> Found with syzkaller USB fuzzing, using an AI-assisted loop to triage
+> the fuzzer reports. The crash was then reproduced and analysed by hand.
+> 
+> Fixes: 826915b6b65e ("media: em28xx: fix use-after-free of dev_next->devlist on disconnect")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Leontii Maksimov <leontii.maksimov@tuta.com>
+> ---
+>  drivers/media/usb/em28xx/em28xx-cards.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+> 
+> diff --git a/drivers/media/usb/em28xx/em28xx-cards.c b/drivers/media/usb/em28xx/em28xx-cards.c
+> index 1d4f30cba8..c40cf3efe8 100644
+> --- a/drivers/media/usb/em28xx/em28xx-cards.c
+> +++ b/drivers/media/usb/em28xx/em28xx-cards.c
+> @@ -4024,6 +4024,13 @@ static int em28xx_duplicate_dev(struct em28xx *dev)
+>  	sec_dev->devno = nr;
+>  	snprintf(sec_dev->name, 28, "em28xx #%d", nr);
+>  	sec_dev->dev_next = NULL;
+> +	/*
+> +	 * kmemdup() copied the primary's list node, which is not linked yet.
+> +	 * The secondary is reached through dev->dev_next and is not added to
+> +	 * em28xx_devlist, so give it a valid empty node that
+> +	 * em28xx_close_extension() can safely unlink.
+> +	 */
+> +	INIT_LIST_HEAD(&sec_dev->devlist);
+>  	dev->dev_next = sec_dev;
+>  	return 0;
+>  }
+> 
+> ---
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+> change-id: 20261207-em28xx-fix-20a2b8c4b5dc
+> 
+> Best regards,
+> --  
+> Leontii Maksimov <leontii.maksimov@tuta.com>
 
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp8_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp8_if.c
-index fd15d462b168..ba34c71f7423 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp8_if.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp8_if.c
-@@ -308,15 +308,23 @@ static void vp8_dec_finish(struct vdec_vp8_inst *inst)
- 	}
- 
- 	/* available_fb_node_list -> fb_use_list */
--	node = list_first_entry(&inst->available_fb_node_list,
--				struct vdec_fb_node, list);
-+	node = list_first_entry_or_null(&inst->available_fb_node_list,
-+					struct vdec_fb_node, list);
-+	if (!node) {
-+		mtk_vdec_err(inst->ctx, "no available fb node");
-+		return;
-+	}
- 	node->fb = inst->cur_fb;
- 	list_move_tail(&node->list, &inst->fb_use_list);
- 
- 	/* available_fb_node_list -> fb_disp_list */
- 	if (inst->vsi->dec.show_frame) {
--		node = list_first_entry(&inst->available_fb_node_list,
--					struct vdec_fb_node, list);
-+		node = list_first_entry_or_null(&inst->available_fb_node_list,
-+						struct vdec_fb_node, list);
-+		if (!node) {
-+			mtk_vdec_err(inst->ctx, "no available fb node");
-+			return;
-+		}
- 		node->fb = inst->cur_fb;
- 		list_move_tail(&node->list, &inst->fb_disp_list);
- 	}
-@@ -352,8 +360,10 @@ static void add_fb_to_free_list(struct vdec_vp8_inst *inst, void *fb)
- 	struct vdec_fb_node *node;
- 
- 	if (fb) {
--		node = list_first_entry(&inst->available_fb_node_list,
--					struct vdec_fb_node, list);
-+		node = list_first_entry_or_null(&inst->available_fb_node_list,
-+						struct vdec_fb_node, list);
-+		if (!node)
-+			return;
- 		node->fb = fb;
- 		list_move_tail(&node->list, &inst->fb_free_list);
- 	}
