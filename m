@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.42.122
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796617419;
-	b=kY3EeTvvG0Ln3CAryBMgH7PXaDo39cG0pGTQFlAUWuK2+WI513J1SmTV50QrOKbIgyYn
-	 WRM66wrccbxnDElvMV9EKP79ZneZkdy8EY58DquXpx8ZeVrY5uRPElEnTKmL0MxsE0RaH
-	 53HZ5/dmy/XcZI9xK4fClj130Da4mpBH+OkSzx91TGTEKQaIpX0tlKph5sv3Yv1Mdhebk
-	 1YT2/PmgWb9sSmoqm9E9+ABNmTxodfKMrKeRByc+v9/EvNVXbvwyoq6nVc9rbG3gv8Nsw
-	 6oDKIO9uSiFUCw7tL2VU/Q7kPFQVS7Bf/Z2MIyEMs3Xqcmb+bQ94NQOJxxvcoPaUEeQ==
+	t=1796617420;
+	b=CQDilYDc5LXR444QTx7JkuBnGiUa6qqhfNMQhB7cqcNpgkPFo6E/EA7lF27nwGQyUeYU
+	 v8FVmPclCobOd8yVfkx1ND2oqktkHB88jsbrNNgelgKvCDG+x9cmhLgiPnP5K1LFz6G9W
+	 HsQTDHz8AtY+0hTTy3mVDVDuXJKvzwATo1LLdWXKWVWqqKRSX+CyENdiLTtFKbJVWQHu9
+	 rrk0o/JI6eUyak5tGTijJUw2nJ6k0xFEpgp5lpQPjwVLRBet+oMizTIyWbZ1kmMT9J/pp
+	 i6+ZAW3zucxw1vxOKICE5Cc47CECFhESguClurgrbewYNHi6AdWUKU/77K6ctZoL2Kw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796617419;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796617420;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
@@ -24,53 +24,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=kOQX0TQiNUzt5gXQ0PVAppbJ61ENVDKbdI+rDHQxY8g=;
-	b=t+bX8LLIqaBL0TsGn3xw8pPyan8l49cL85AvBs9ZiTz6RGdjQKPMbkWiLQ79mpOn7Xy7
-	 uFwUIEaf3xA2V5sbVDMwTRTvo+dvn0wP+tFCYx0Gdqz0gzfnJ7WQTjUsXqlFepqGbmkGc
-	 dJeMP+KWOQwBsHv0EpXW9INHrX24l1v5tLoHzWbG4spvRCcNR4jqd4J6w5bGiS/b4Y6D8
-	 mPsoP7jtQwJBP8YdiI7KjcLfPHheRyQlNyop8Noj1UEftNb6TmgJHiBAraPxsyT6REk4a
-	 JmcRaSE+ZbY1GWYzFqvVEUIWBD0tfLMq88rg4cQYNWC1GFyfm+z1cMm0nvVuNa0OvUQ==
+	bh=2T3X5nFMmuo/LvFvQ2P6lOZ3tNuQjdH9E49JBhgME/g=;
+	b=y24MLKa/i041mGwHMxxbK2NDBYFgdXu4puRDY9C+gafxaItbpFYwFy1rb4/1+Kb5NBrV
+	 Fw5Cn9vgzRDUAQXm9oAAADR4CcFpAIKWDZJjXuH8zin7iNDfmCmJF5jewr+/KVEXhV7IV
+	 uCCKrCOuGU3YXjthXM+owzXvAzKgpWsfuBKW0sW5P9+ORFJc55k2DwVFVDNobQZ+sZuZr
+	 rfRHhpxC9+Tym2irg0mZzLXZSk54EhmOsn8izxulgNQdVOFh9qGd6t1hiISfkYbfngIUO
+	 5oZ/W6KcfH5Acc1Tgi9eW7joEXbM5o5n6d8GTbtjTL3OpG7yjXOX3fWGRrur/4RZzkw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chipsnmedia.com;
 	spf=fail smtp.mailfrom=chipsnmedia.com;
-	dkim=pass header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=eFiSXEtj;
+	dkim=pass header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=ZTNQNVI2;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.42.122
 Received: from SLXP216CU001.outbound.protection.outlook.com (mail-koreacentralazon11021122.outbound.protection.outlook.com [40.107.42.122])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 637F0606A685;
-	Mon,  7 Dec 2026 04:23:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 637F0606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18395606A69A;
+	Mon,  7 Dec 2026 04:23:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18395606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chipsnmedia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=chipsnmedia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=eFiSXEtj
+	dkim=pass (2048-bit key, unprotected) header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=ZTNQNVI2
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sKIhccMtHtTWODJDWnnxotTkiY/UsrETriEWeQMHfK1S+kH8zwxeAglnKWxcB6oL9ghKVaQWR2QpagdONQiWReXFu0hdsrg0tbiT7txyFBdE4DGJ8RY07yZLnY/gHcOSgOrFLL7s4P3YP1h/iN3dgfiDOWGaakldoO7rckHCBMx5DOm97XN46hhxUk/f/aG9i8Gkydcg3Q6RbYbQ+7C8W27nQFvK+bcm8oAoyTCka6w8ezIP8O2jj6TnbCP6L7NefLfTxiFwMu432oWnkrWMiG+afL6M7dp80zF9Exi7MwlyI3YleqX3K1wNHHAZAXLCPzhm+qP5VRKd6lLdT7Hh6A==
+ b=CGI0vlng8gaY4Gba9etAB9QYcQz8oZievw4PBeXmO3qG+zT/naF8YxrgGU/3k3zD9V6UR9GPvqrjp9wXJxFR2y5XZ81COp/n2XkD6mK/nckOasyBgfaCd6lfgVHWBcTcav+ZPG1zQoTEZfXcCYNXiiE15zdRfa7CCr2eJpCFjkFNIJkjUBhBB6WEXcUCodXC5a6YqnTxtas/e5aDeID7WajoostYeYdsICwSv6VZyEQFgrU6a5t13MasSMFXjy16ecs76J5+5nZlb+Le7C5fgQ/CuB3q6b02ELW7wtTw1GTce9unOFFe4xHro7NLubualqdIrQk/dYh8TAqeJ6PdYA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kOQX0TQiNUzt5gXQ0PVAppbJ61ENVDKbdI+rDHQxY8g=;
- b=sc4O6dFU9MWZjoyCD2RK+ZbIUCsg8mZUqLZDd+hiHj7qUx2Xl8mzlMXudVeJhpc+okRHyc7x+dkLLQls/1r0zX5ufYJ8C7ikc+ne1GHLWiZ6rMLM1KUwyp1BIv8fyNViTiUgQNnp1LrUa7uZlWkFftM/cUGTygMDBE75F+tVrUPphLhpoX6BaljmWa9CfzWFsSaqX+sLuNrPjZEiatbJG5eitD7TCpihRzfqMAztpmbe4v+HYC/k7I8XQJrg7DlkgRl+9essM9ASZmJuYaDVp5O4BDUb5Gil0+59DLW0ZftSmB2MSaohgN/ML/litqLcTuIwja1QiCLR9vbTFNVjYw==
+ bh=2T3X5nFMmuo/LvFvQ2P6lOZ3tNuQjdH9E49JBhgME/g=;
+ b=H4fRkLdFztR1k7Qs5XS3CHiNo0BEUdURAFBDTTLeC4z2jQBo+oHvTrUZatoBD1fFf52ClPl1hkRY0m4Ft5CyxHVqySQJSoXOJwLO6Ncf+FMs3E0g4CbHfnRW5JvzIwfBoo5rfyvZ/CcqNzt5mj2Z3col+FPpso1kJaxlj4+pBbvsfxV6ZH7DHeDusjbFod85WSbBoQOVXMOlgva0BED96hFLo+2gS4FeZ75wtKFmaahiuyl4HQdOJQGC4jPw387aEm9V9OOr5EggviV1cio3qnwTKjdUK1h6aEHIHYv2SDPrvBBnGuwo+XSOyMNKxA35dbrhdQyL428DtJ4RACMWFQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=chipsnmedia.com; dmarc=pass action=none
  header.from=chipsnmedia.com; dkim=pass header.d=chipsnmedia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chipsnmedia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kOQX0TQiNUzt5gXQ0PVAppbJ61ENVDKbdI+rDHQxY8g=;
- b=eFiSXEtjCmIuykJPcVRGYEYxZFbyS6S4v0hRcIoD7cHZKLNmERHPt//QyZ0VZfWcCdivGFCmBbPn94XPlbwQIuKuWaTaFf8v9B/hr6zSsx45O660PxL29/1XFOYPZEwPxYD9zMLREVOAI/ErcwZ3ixRdHlC6YuOY/mrbFPpkk0dgm2/nP9c2ux3AvtLJyvOFTRhdw6QQ0jcx4zme02/MgMxhYRKRTnN66POJEqSho+Fr/X2Ubo1ljB/VebJeDeDIcU9ajzTmXSNlr4t3zp9ypHFmFKM7hHbTiQcWje9wTUuc1Ahy9YmtfNIYWQR+2plAoFTMWugx9wbNebRJysIpmw==
+ bh=2T3X5nFMmuo/LvFvQ2P6lOZ3tNuQjdH9E49JBhgME/g=;
+ b=ZTNQNVI2/NqAAXNCoGcbViBRLVTdgreSfuiCdZJF1KWCOQopohYGmhKUySaLpYl1/cppFKXSvtQTbNZPxGF7nHhbbtv+R8kAQ/1wni3BAdskzFqmybHup2yTHVf/SG4nL0IzrHB5hO6P9xpOqWrtWfZDd7hTrVo9D/tt7uYm+Qs0h/WN5Aq78fUTruttMV4IA4vkWDJGDYlWKiu+HDRQTYmgEWY1S6O0Z8orrpeqp1KmHLxRlPXVwiyZhcCWEo5Br6ki6fZmnIbrATgo1OqiKoqtZgUK0HAB9RjRTR5gYuDCckSsWKxW/c/x6ujgABCmP1HeuNs+8CvRU5LPPNO/pA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=chipsnmedia.com;
 Received: from SLXP216MB1148.KORP216.PROD.OUTLOOK.COM (2603:1096:101:f::14) by
  SEWP216MB2978.KORP216.PROD.OUTLOOK.COM (2603:1096:101:29a::14) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.15; Mon, 7 Dec 2026 04:23:33 +0000
+ 15.21.688.15; Mon, 7 Dec 2026 04:23:34 +0000
 Received: from SLXP216MB1148.KORP216.PROD.OUTLOOK.COM
  ([fe80::8f6c:834c:6cef:7be]) by SLXP216MB1148.KORP216.PROD.OUTLOOK.COM
  ([fe80::8f6c:834c:6cef:7be%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 04:23:33 +0000
+ 04:23:34 +0000
 From: "Jackson.lee" <jackson.lee@chipsnmedia.com>
 To: mchehab@kernel.org,
 	hverkuil-cisco@xs4all.nl,
@@ -84,9 +84,9 @@ Cc: linux-media@vger.kernel.org,
 	hverkuil@xs4all.nl,
 	nas.chung@chipsnmedia.com,
 	stable@vger.kernel.org
-Subject: [PATCH v3 3/9] media: chips-media: wave5: wait before retrying a refused flush
-Date: Mon,  7 Dec 2026 13:23:17 +0900
-Message-Id: <20261207042323.4374-4-jackson.lee@chipsnmedia.com>
+Subject: [PATCH v3 4/9] media: chips-media: wave5: ack the interrupt after dispatching it
+Date: Mon,  7 Dec 2026 13:23:18 +0900
+Message-Id: <20261207042323.4374-5-jackson.lee@chipsnmedia.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207042323.4374-1-jackson.lee@chipsnmedia.com>
 References: <20261207042323.4374-1-jackson.lee@chipsnmedia.com>
@@ -106,121 +106,151 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SLXP216MB1148:EE_|SEWP216MB2978:EE_
-X-MS-Office365-Filtering-Correlation-Id: 31f7b600-a98b-4dac-1103-08df5419daf2
+X-MS-Office365-Filtering-Correlation-Id: 86055a5c-fcd0-4fa5-426f-08df5419db31
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|52116014|376014|22082099003|18002099003|38350700014|10067099003|56012099006|261021123027099003|261026121527099003|261102123227099003|261021135927099003|261022075727099003|261028144727099003|261026140227099003|261021121427099003|261022105027099003|261009223027099003|3023799007;
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|52116014|376014|22082099003|18002099003|38350700014|10067099003|56012099006|261021123027099003|261026121527099003|261102123227099003|261021135927099003|261022075727099003|261028144727099003|261026140227099003|261021121427099003|261022105027099003|261009223027099003;
 X-Microsoft-Antispam-Message-Info:
-	coS57TvQ895FT4RY3Gk5FQ1VfWtOjVPkPu86uV4RfsX6U/ByIiBMDch5Rb8zEU8Ayom8ZWgN5Dh+uWxM/Ud8xHTuKXLVtvuQlJNNKKlqtIai+PIjBOXQASEaOaYVvrvEu/oeydH1s/oMU3JetUzVMZ5syk8YZfmIX+SDa3S+pl28TdEZ4UIK7L2eJvDiGECrBTueF/p7Wy7dmlfTw/D++P+y9VrNis9Umrox8hq/Zu78a75qwMP87OdCD5N4Cdj/ZQLV9lAgsjAMIs44/2GdlMggNEzpo/vxWnrC8rj6lyWmdJHlXxPcebRo05HVedsKzV5PISAtFGpIAbmbgLQwmIwymJJVrB/u++B2iI4S1bK2yun7miTUR2EPPumV+1t+dphDTmRm/Cr5gml8mnmKWaEGWWwsjUw7WPQS7+EIJsjhEFNXARUVE9ENm2FwtWYMlgLX8igW35mbipqRfk+bZp2dujt2gLpX/srP/d0Mv/Popgy1z/UfVgvLqgslyzmaF/CNWvzafrYfuwkhRV4vKRwHssC2dB87zBVd5qvNF5VDqPOoWIXf4arte8Fx5YK+lVyyMuwCiyayjEktnjZSbY5fKa7mZ6KtCPxQUUl/HexUy3MD+F2YLq7xj9HRiM9Hv1ylcHZe4E60wzHiCW5nsXVZWPVypo5gb17z17Y90oviCH6WWHY8qacKga/g8MLp2wtxUtK9dfuShUbeLGFcPNigC7JtY67uZrVK/nqNg+A=
+	U5XICdG2RMA271a38TJGdEtYaU1Q73WH7pFGvFsx+wCXdmRpENRfquo4U90E01kIk0au0hVLt3cy+lPGRvpT25iM+oEcH61T9pJVg0vwCMGzvPX1r7s5YHWAybhdox4PkztZBW6hTCMFk1XEncy0Bk63toD1ZDf8C0ux/8DyTbNww0gPEKiJWXGtg3x9hA1KoIvG+VCb1P+7OSiJLqlvE6u6i9Iq8+G0QVHe6arIZ8oCEvgmXBDT22bUIkSgkVdxgESdoMdWuFpeRddZ1EKvKxGc/jhqe1duDIRcntUU6s804BZ6PpQhjpJnf0ggip7fCw1euAcPWgIFnQ2E46ksQlrcucxRRZaGzaYK0w+0l9M9AB91gWXG6uFp+rPr1fjGYj0xdOi5nuBDApq0WMPsLTYB5vcAOsNZqb4mPJbCPmkfoWJnLxSjeMD0uyGxJET/kwmshQB1imnSPf70VCimR1LEx6REbY8uas3DdUGU+Xh89sik1LF9dUtTbSWGSn8w3G+ZIZNGpHv3g3yWKng3NThDts/U602S7roDUwvglmQOILQvKdasOHcBa0kKPv63qAh1b6yBPpx6ZQL0dpmcOZ57S29JKRBmavfhzL0dBKyaEJm9yfLbuApZllSvxUzmlk4j4II2Fa0HgMEsbKOleuL5blDB/5ek6JvQ0lR1PM2Inb3CZ2gcY9Cpa+axEXaTgxBLhA6pkl1tizLur5otudfRhb+WAJY+iKj6xuIMBnA=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SLXP216MB1148.KORP216.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(52116014)(376014)(22082099003)(18002099003)(38350700014)(10067099003)(56012099006)(261021123027099003)(261026121527099003)(261102123227099003)(261021135927099003)(261022075727099003)(261028144727099003)(261026140227099003)(261021121427099003)(261022105027099003)(261009223027099003)(3023799007);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SLXP216MB1148.KORP216.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(52116014)(376014)(22082099003)(18002099003)(38350700014)(10067099003)(56012099006)(261021123027099003)(261026121527099003)(261102123227099003)(261021135927099003)(261022075727099003)(261028144727099003)(261026140227099003)(261021121427099003)(261022105027099003)(261009223027099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?v2bBthPGyXXRUVCqZsLo4IpB3XLnWu2boIg6Hr8wQZFUYdXv0VhUVyIe7/2Y?=
- =?us-ascii?Q?mOqfS8W6wL5/rBAWB5qXB/Ch93O+u0woGFncxiTydQHwn2fGloc7gHO8KeHs?=
- =?us-ascii?Q?7NnijiPDGNWk6sdeAbgXeHlYAc68QNSL3d70qzM/oSRm9HA3ZobjGVMmv0Mf?=
- =?us-ascii?Q?opESOUiZwmJuun0pv1CBQ3z924MOJDA1D1pLBkXhLsWQ+ql1pjOb7sxrWp4Y?=
- =?us-ascii?Q?Uwzec3qEXeh9MzRp2fj8FVbcka1Ivesxc/eI8+MSvey2r/QVMyRt7jQgTSqF?=
- =?us-ascii?Q?bF+pR5nAQFiK52Jy4wWdGBVwdkxVqMBoIC0N9pimH1LllSxXegixCk0pfBHK?=
- =?us-ascii?Q?+zg5qGJQbKTzRY7jL9JR1dElhFv+nh5p86WeiIBYu6AIc/kbuaYu5e4luydJ?=
- =?us-ascii?Q?NsMUsWzg72yYfBrjpc16uvclGCEUCL8HyCn2zuraKk+A4eXSND3LXIL90KnF?=
- =?us-ascii?Q?z9MYKXuP3d+U209YHBVJc9T5b//U5gqQvJawM3XWduNTIt58SCKBakUOMsJC?=
- =?us-ascii?Q?5vDqi2pqHvdrYo690oaSrcZfVnnVFgrWOgEdM0wmDwY+yHE7cXUgrkFVpIE/?=
- =?us-ascii?Q?J26H4fzdMPgouf+jLBXSIlRLj/ccmf59j2mlxEp7D2vcj5ugjrlyxLl9yZmz?=
- =?us-ascii?Q?AfjtZ0oL82SgLJmPi87QsuRtuJ1dfjiQ+oiyiQRW3i1a0nYgHM+30yOnjc8o?=
- =?us-ascii?Q?hKZLx+kdQYYGKKUY0MOs7Uk7Nv6XxFCcgdVuOn+vU3zJLOU1FLoWX/Dq3lMH?=
- =?us-ascii?Q?3eChRyuN/ds5Gmv1sBLq68SAfJRP7wNU6vRU6TH2dIU5A4koXpJgjjM8/8qT?=
- =?us-ascii?Q?xJnBfna3bUUvxTaZTstJQ5x0FmGnAZPBmypQdVFD/hqNrc4yQKwoGdnDGhg9?=
- =?us-ascii?Q?v8XAJyJZlsum7dskt0OgpJ6j+pnxyjFDyE/bgMJ471gWopOyPH5Z4vdbjKcm?=
- =?us-ascii?Q?EPIAeOofoifY/MTf3Z1+3b6LGjoZoiYJ5sfwF0lHOcB/fS9XzDGo5dtL1s37?=
- =?us-ascii?Q?oQxer1h/hQ3t5cLiuyRJS2k7DeU9GM0OOUFcT+3pAMMxnWYi/+60sM+8ynwW?=
- =?us-ascii?Q?QcgcnRWYcJTzL581OU5aR37+QCvHx+K91cI0bdtxaXqmeG9tlCSjl5Yn0odQ?=
- =?us-ascii?Q?THR3l5pp+ugfJprlbqbHPJOuH7CTPy6N68qIPltkilwhcDi0jVfWCsaVOW/Z?=
- =?us-ascii?Q?ujVSRfEktainXN/jZsEaaZkd/ook0gqJVdVbN5FUhX5tG5MlwBZLuQKQ3DDq?=
- =?us-ascii?Q?clBXFvCC8XcrhFilkmA4m7XGhwsdWz7AosAjPftogq9+lNnG2PlWGVVgya+I?=
- =?us-ascii?Q?qWlNMiG1ObNoY8KaCKNlnh8TiMtx4gUbJiXLCwKNn9cx5cD5MI2fgArjTxoS?=
- =?us-ascii?Q?pj9l2cxyrgp7a5zmDuxf7M71ioRtOj6wrrgp3Yfi4MOUIdOnX/afR62bP3Gf?=
- =?us-ascii?Q?Q+6bN5F84iPpS8V3G5UYwq51x0jE3YclQdX9+4hJdkQSN+Gaba9htiMQsl84?=
- =?us-ascii?Q?9iQkrBxbaB5zyK8l3vkFO62DgqylqPno3+yd4RuvITEMaOy2Ky7odqEnh/3X?=
- =?us-ascii?Q?HGRfA9B3ATiMtjwxwrKEfLqrUjq3gZr6tJxc0/5SQK1G9o9g9Az7VCsQ7oo1?=
- =?us-ascii?Q?X4ptScnbKGHBB3e+8f7iTOIVkAjqBSMy9HEuzjGnyHWqoJJylS9meFXy3535?=
- =?us-ascii?Q?v1ntZdVffiJwpSHWH8XLgJX02Dt3vfcMHbGGuixFuOdddOWRXgeEdYIT7qej?=
- =?us-ascii?Q?dvJTpib+UdcemJYbNY/9CqZ5srvsBgk=3D?=
+	=?us-ascii?Q?zo+mkdqouGYqKE3u/8auOa5GNPHC/6E6kTiz63FQ1GVJNQiXSxUDKjIoMf/O?=
+ =?us-ascii?Q?Lnol6eKb3tH0v+Bw/jP1k11XRLvhXw4/oztHloGLMdffdQYOKJtGt+7ga8gb?=
+ =?us-ascii?Q?8+a7iZ4VA1X0MXqz7vjRp8WSyUuDKx5kqm+fbN0EHbLgDIojwH4PgOEaAm5B?=
+ =?us-ascii?Q?Rpa05b9DoP0Tc/68/0shGOfi5eETjlyObIKDgCUjlCftYg1wxb/oWWCUmehF?=
+ =?us-ascii?Q?XOnv9JgnG0qx1c4kLjGliFwOI5IOno1+55fMsclgh08XPfdjFD2SXMw0da3e?=
+ =?us-ascii?Q?p3vP4nCBrhe/qG7vAo1/nWFOQDgiNkeiYWNNZX6H0WLIe7JofBRrdYtcDjVm?=
+ =?us-ascii?Q?mvzM1e3Ds/c2iQI3QT6+D39iTUxn3e5zj8y05wrMzMqYuj0NbpyYAjVaEGHc?=
+ =?us-ascii?Q?n550p1lLEDjxbOI7WzO/vqpeD5E0z9BVfkILYc8Tc0aFM280Gl4dp2xtE8C4?=
+ =?us-ascii?Q?oWUjYzMKH1Xe7SeMvQduDxgU9pE7AaJh7yoS/mRktnbPFAEBXazk3z52LQCn?=
+ =?us-ascii?Q?L0MbDJARqL5KiLDSkDlsQepJhly1F6T6Qz2e/lsyXu4X5yt57TaVzrrfz4js?=
+ =?us-ascii?Q?uEnQh7elARefnPTQRw6LuV5fp9c+S/2KF4MBzBSk62+Q7KGwnAXO0IUCBTZm?=
+ =?us-ascii?Q?+Iat2MAZrssFCHpHWZBN05RVejCevSXZIgNeo7FBsccQ+liCgW2UvGNIi9j2?=
+ =?us-ascii?Q?kpp6EyYLxErvWrP5EPIGMfaAtq/JfP6ldNsmfjfIk7MDlhAH+6DkcDdyTIhB?=
+ =?us-ascii?Q?CxeLTJZk/SEKDGc8gpRUall9SIH0N8O0iVQeLPW+oI3ZViIh7igcT3h95l+/?=
+ =?us-ascii?Q?cR+Q9dJyeT67IjuLrU7rHIgK5divlZQ9c99Bjtd+w67Z3PL2yhNODskJFpy5?=
+ =?us-ascii?Q?670xAXolvcR433ajIPvm6nquUeL63aMpBU4Dw0AeN1khr/fks3gE2GEbRS93?=
+ =?us-ascii?Q?y0oA8O5A3ItTrxM7cpNlYB3TzRs1+wkGngH8xWvGhjeULzCqP494WX5QFyB1?=
+ =?us-ascii?Q?T5ayZT/1zOASM+p/01lU79vNn8G8GVRKw3QYrLA+x3B1NWuUGxnHgp/MzUJi?=
+ =?us-ascii?Q?D7GEArhHXwU3DFd9yIwO+kFtbMRPBdauBDGpU/QJicXIr/ErVHVZSaZX8vWV?=
+ =?us-ascii?Q?L7h4WoSUP33Qd9JRJT2u12hAx4BOzuEB2QaAhf5sghhacGYa0BUb/DtY0kcC?=
+ =?us-ascii?Q?BIWLAey6pmdkZX83LFpcTh7mx98FBSY4hNmhoqCpLsDaf8MZBwsFJUYp6Rra?=
+ =?us-ascii?Q?N8tWWuiSNbHPrh5nCwkfrl/5v0avMH6LlEwYdAvGv9adWRvIl7ESkdY3JIV4?=
+ =?us-ascii?Q?b11A1DIl0pKMy/i8q+VxCup1Vi2iW/ymcWWtSCEohJg4m/43770+q3Y9R/rw?=
+ =?us-ascii?Q?aXqfbdZxQskUQyxXDTQrEgs41JvvX9g3EDaC9a3dQPH5vIZTd1SghnV4cs+c?=
+ =?us-ascii?Q?CcpUA1//rutC25Sz1zwaRceUCOpchC+5dfd3Eze1XOmXQbOw9j7MSbtVd5Dh?=
+ =?us-ascii?Q?DcjbKs7V448f3sbzfzEv71XDdM+5YRq97PgOpk3gYIRWxuGxe9Hppfy7nh/O?=
+ =?us-ascii?Q?+ATuc/jfRg8AoBkpVcKHB8JPD7SfljI7ns3+N5kiferyCJNHhTUZNOI2BxQa?=
+ =?us-ascii?Q?/rXhyg+rWAmAQL5lUKWe5c5KK3Rp+5+ZaxlAb2BvpdllEVvtF32DcEBMFNUz?=
+ =?us-ascii?Q?1PMmz7r1xL9ka6EyAGUlGJzdaxH5hk31X4MlX2y03w6UKBp/DOG4I6lFjaFu?=
+ =?us-ascii?Q?zYJt3u/p6uU/m5+LGdEjIohgC7TyJlA=3D?=
 X-OriginatorOrg: chipsnmedia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 31f7b600-a98b-4dac-1103-08df5419daf2
+X-MS-Exchange-CrossTenant-Network-Message-Id: 86055a5c-fcd0-4fa5-426f-08df5419db31
 X-MS-Exchange-CrossTenant-AuthSource: SLXP216MB1148.KORP216.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 04:23:33.5713
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 04:23:33.9766
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 4d70c8e9-142b-4389-b7f2-fa8a3c68c467
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: AMbxFSUAgwrI8OKORjl8DQVbFUFCOVSSwc0xNlIDi+pqxQ4YGOMpSdqlRYZ31CGiXMCDMJfyROmq6IZJxItsscVgVscUsqjD9wDgalj2jGo=
+X-MS-Exchange-CrossTenant-UserPrincipalName: zGyb8rLYVSvIN+GcDnIDeYxjNmE8blCZqMArScOSji7yoHU6t9ku+8hgkCZyzfBzN64AKlc9BUZQJcykibfVpdeEHiSxcGs+IboumBuZCUs=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEWP216MB2978
 
 From: Jackson Lee <jackson.lee@chipsnmedia.com>
 
-wave5_vpu_flush_instance() repeats FLUSH until it is accepted but never
-waits between attempts, so the whole retry budget is spent in a few hundred
-microseconds - far less than a large frame takes to decode. A flush issued
-while a picture is in flight is refused every time and gives up:
+W5_RET_QUEUE_CMD_DONE_INST is written by both the driver and the VPU:
+the VPU sets the bit of every instance whose command completed, and the
+driver clears the bits it has consumed. The driver does that as a
+read-modify-write over a snapshot taken at the top of the handler, so
+any bit the VPU adds in between is erased.
 
-  Flush of DECODER instance with id: 0 timed out!
+The firmware does not update that register, for any reason, until the
+host acknowledges the interrupt through W5_VPU_VINT_REASON_CLR and
+W5_VPU_VINT_CLEAR, so leaving the interrupt unacknowledged for the whole
+dispatch is what keeps the register still. Acknowledging first opened
+the race instead: the firmware could rewrite the register, and the
+write-back then dropped the instance it had just added. That instance is
+never reported again -- its queue count stays non-zero and no further
+completion arrives, so it stops decoding for good while the others keep
+running.
 
-streamoff_output() then returns -ETIMEDOUT without resetting the ring
-buffer and the instance never decodes again.
+Move both acknowledge writes past the dispatch loop. The re-read of
+W5_VPU_VINT_REASON that tried to narrow the window is no longer needed.
 
-Sleep 1-2 ms between attempts, and only use dec_info when the call that
-filled it succeeded: otherwise index_frame_display would set a display flag
-on an arbitrary frame buffer. With a flushing seek every 500 ms the decoder
-stopped after 519 frames before this change and ran past 2072 with it.
-
-Fixes: 45d1a2b93277 ("media: chips-media: wave5: Add vpuapi layer")
-Fixes: a2c75e964e51 ("media: chips-media: wave5: Fix a hang after seeking")
+Fixes: 9707a6254a8a ("media: chips-media: wave5: Add the v4l2 layer")
 Cc: stable@vger.kernel.org
 Tested-by: Brandon Brnich <b-brnich@ti.com>
 Signed-off-by: Jackson Lee <jackson.lee@chipsnmedia.com>
 Signed-off-by: Nas Chung <nas.chung@chipsnmedia.com>
 Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
 ---
- .../platform/chips-media/wave5/wave5-vpuapi.c  | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ .../platform/chips-media/wave5/wave5-vpu.c    | 29 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/media/platform/chips-media/wave5/wave5-vpuapi.c b/drivers/media/platform/chips-media/wave5/wave5-vpuapi.c
-index 4c1842f02c88..e3cf1d99e510 100644
---- a/drivers/media/platform/chips-media/wave5/wave5-vpuapi.c
-+++ b/drivers/media/platform/chips-media/wave5/wave5-vpuapi.c
-@@ -78,13 +78,27 @@ int wave5_vpu_flush_instance(struct vpu_instance *inst)
- 			return -ETIMEDOUT;
- 		} else if (ret == -EBUSY) {
- 			struct dec_output_info dec_info;
-+			int info_ret;
+diff --git a/drivers/media/platform/chips-media/wave5/wave5-vpu.c b/drivers/media/platform/chips-media/wave5/wave5-vpu.c
+index 37df270b5f99..a3297c12ea41 100644
+--- a/drivers/media/platform/chips-media/wave5/wave5-vpu.c
++++ b/drivers/media/platform/chips-media/wave5/wave5-vpu.c
+@@ -51,7 +51,6 @@ static void wave5_vpu_handle_irq(void *dev_id)
+ 	u32 seq_done;
+ 	u32 cmd_done;
+ 	u32 irq_reason;
+-	u32 irq_subreason;
+ 	struct vpu_instance *inst, *tmp;
+ 	struct vpu_device *dev = dev_id;
+ 	int val;
+@@ -60,8 +59,6 @@ static void wave5_vpu_handle_irq(void *dev_id)
+ 	irq_reason = wave5_vdi_read_register(dev, W5_VPU_VINT_REASON);
+ 	seq_done = wave5_vdi_read_register(dev, W5_RET_SEQ_DONE_INSTANCE_INFO);
+ 	cmd_done = wave5_vdi_read_register(dev, W5_RET_QUEUE_CMD_DONE_INST);
+-	wave5_vdi_write_register(dev, W5_VPU_VINT_REASON_CLR, irq_reason);
+-	wave5_vdi_write_register(dev, W5_VPU_VINT_CLEAR, 0x1);
  
- 			mutex_unlock(&inst->dev->hw_lock);
--			wave5_vpu_dec_get_output_info(inst, &dec_info);
-+			info_ret = wave5_vpu_dec_get_output_info(inst, &dec_info);
-+			if (info_ret) {
-+				/*
-+				 * A flush is refused while a picture is still
-+				 * being decoded, and there is no result to
-+				 * collect yet either. Retrying straight away
-+				 * spends the whole retry budget in microseconds,
-+				 * far less than a large frame takes to decode, so
-+				 * the flush times out and streamoff_output() bails
-+				 * out before resetting the ring buffer. Give the
-+				 * decode time to land instead.
-+				 */
-+				usleep_range(1000, 2000);
-+			}
- 			mutex_ret = mutex_lock_interruptible(&inst->dev->hw_lock);
- 			if (mutex_ret)
- 				return mutex_ret;
--			if (dec_info.index_frame_display >= 0) {
-+			if (!info_ret && dec_info.index_frame_display >= 0) {
- 				mutex_unlock(&inst->dev->hw_lock);
- 				wave5_vpu_dec_set_disp_flag(inst, dec_info.index_frame_display);
- 				mutex_ret = mutex_lock_interruptible(&inst->dev->hw_lock);
+ 	spin_lock_irqsave(&dev->irq_spinlock, flags);
+ 	list_for_each_entry_safe(inst, tmp, &dev->instances, list) {
+@@ -86,14 +83,10 @@ static void wave5_vpu_handle_irq(void *dev_id)
+ 		    irq_reason & BIT(INT_WAVE5_ENC_PIC)) {
+ 			if (cmd_done & BIT(inst->id)) {
+ 				cmd_done &= ~BIT(inst->id);
+-				if (dev->irq >= 0) {
+-					irq_subreason =
+-						wave5_vdi_read_register(dev, W5_VPU_VINT_REASON);
+-					if (!(irq_subreason & BIT(INT_WAVE5_DEC_PIC)))
+-						wave5_vdi_write_register(dev,
+-									 W5_RET_QUEUE_CMD_DONE_INST,
+-									 cmd_done);
+-				}
++				if (dev->irq >= 0)
++					wave5_vdi_write_register(dev,
++								 W5_RET_QUEUE_CMD_DONE_INST,
++								 cmd_done);
+ 				val = BIT(INT_WAVE5_DEC_PIC);
+ 				kfifo_in(&inst->irq_status, &val, sizeof(int));
+ 			}
+@@ -101,6 +94,20 @@ static void wave5_vpu_handle_irq(void *dev_id)
+ 	}
+ 	spin_unlock_irqrestore(&dev->irq_spinlock, flags);
+ 
++	/*
++	 * Acknowledge only now that every instance bit this interrupt carried
++	 * has been consumed. W5_RET_QUEUE_CMD_DONE_INST is written by both
++	 * sides, but the firmware does not update it, for any reason, until
++	 * the interrupt is acknowledged through W5_VPU_VINT_REASON_CLR and
++	 * W5_VPU_VINT_CLEAR. Until then the snapshot taken above stays exact
++	 * and the read-modify-write in the loop cannot lose a bit.
++	 * Acknowledging first would let the firmware add an instance bit
++	 * underneath that snapshot, and the write-back would then drop it --
++	 * an instance whose completion is never reported again.
++	 */
++	wave5_vdi_write_register(dev, W5_VPU_VINT_REASON_CLR, irq_reason);
++	wave5_vdi_write_register(dev, W5_VPU_VINT_CLEAR, 0x1);
++
+ 	if (dev->irq < 0)
+ 		up(&dev->irq_sem);
+ }
 -- 
 2.43.0
 
