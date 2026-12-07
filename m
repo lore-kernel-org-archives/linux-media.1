@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796647613;
-	b=sxh6q5P4XIgEQvZky/lMyuEB+TKu3whDny801gdeui7yPoUfy5csiBQUQpKC5uEeMXZ0
-	 2FIJkbBRdbKroS0V8SQiCe3nkF8A4KeTfnuFE5dKzunHOjJMEmfmqL3fbVefYZKbQqhpl
-	 7jPbaObw4/SqOmyXuvJIK8WK8SAREWjXBzSrGvvioGD99faeQjFpUy2/Yc2hyuoualRDw
-	 oYsNVWsFpqSlB3UwkKzHZDU72hhanGcRZdqF1aREp3O4IUGg9f4dbOA6aXAXaZwQZczCk
-	 gTjDld7veCrNJ2fbbdx4sHGvxaKcE4wtVnkaLwUBc7V1ALJbXdksVXhPDDQViuLhvpA==
+	t=1796647619;
+	b=e5iqUmid+3RD1DFvGDGq/5Hddy9GHkpFObY1cdIDZjDgRkE7v5+btFBD3bgWT6cemajF
+	 HmRqPbalTb9Vxzul5LoRz4gAW7PXtCkJKfwNN+4imWXxNHkY2lp9SYLKmp1IJax9JEGKR
+	 iogVUw4Jnbkvt7zHnIHPebumwsyqMLO8TRnMCG4t4qnjUAN4J3Gc1dIm3o0ro7svXBxWU
+	 7qjz6jvNWuYXSJDph9fMZk4H/8/Y4qJmSEraXIsbfqTv/H35HRa/utGy+DgjY5pHzsjbv
+	 YtuEAN7JqokoA6gjPkCtONLW623cjzvb8IYvP/TNP23lJqYmDdwJ4Vpx+JFZF777L2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647619;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
 	 Organization:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=Dyh09Nag8EPMNrVGsoeBOgZycx50f24PVzcA/Wof4Cs=;
-	b=gag9U2QsBdOQIZ4XvU8J4mvIKPPYRu8LNCQ5sqVDmepPuedwY55lBde7cfiVdX7aZvtd
-	 WHZXoX5VOlJMQblEL4VaWjA47+iQoRks5FWKD5AVLteQWo5phyAV9iDcPYg+xdhw7T+QK
-	 I/QhDxGAQLLG5wjrbDDrt1DUZRnO9cGbCWHbhib38lH5KYaU7gp1DhOZ5EMIm8ldIMusE
-	 yQt856SjG5uKvIVE2OfFluhbe/Ubqf8e1kc8WRcOLEnG7aWu4qmmRxfcA3f1uyKceGkfa
-	 URkArcBSreypyQyG5s/JFM/7C+3XAp4Z0HaXrAEgyHMwETPfo9QL8ILLysdUB4og2qw==
+	bh=CfAKzfWolvSzoMdGPqqivVNlGL2A8cQbrLk++hZTAlc=;
+	b=P3AlFvK2ZKlpzpAt5c22EdaL+dygZZm/daWT9T1bgGXDfQHZTTHf42OH6yU9116bekJR
+	 s/5swsBlPNJjDvgx+UGzPWq8GAXVbJQ+ujyir8KxmWGfOrNkXBdT3AQuEJL3z0qsxAFB2
+	 J5FVCfg+ZmNSPMrUXDRQZ4mn0b4os5UY6wtEFonjMC+z3GxHje/LSUlPMvc47s9j5K7of
+	 MkdvftSs85Y2NfYatqt6jmxzkwsqGFU4mXUq1dBSdZGySYuJxKY1ziXFvX7I2E0cJLld5
+	 E5ORd7KeOxIKBC8yK/7u06y8bJ4vjPLE9QwcQzTpTkks8h9wOV5QemAr9lMa5mxHZGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Qg98UgYL;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bznIU5PG;
 	arc=none smtp.remote-ip=198.175.65.21
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09AA7606B280
-	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 12:46:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09AA7606B280
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 458FE60A2630
+	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 12:46:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 458FE60A2630
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Qg98UgYL
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bznIU5PG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796647612; x=1828183612;
+  t=1796647619; x=1828183619;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=Dyh09Nag8EPMNrVGsoeBOgZycx50f24PVzcA/Wof4Cs=;
-  b=Qg98UgYLc29E8zYpMC5q6YCLXflbPPJfR6u/PHRuAz7xRTYMzyYh0+31
-   GJXKDs6BSdT0xp7llzzoNn0luF7k03qlIeJrDQFTL9CpqxCX1nzDyspfe
-   rC19R5a72zBKtQe0mmHiRW1JQ841wEBw+EUDL1IaENsOZ/LaR2FvSfk6w
-   +VeuykvlUYFWUt1jEWhzKXFARs/HbVnWb66m7UHDMBgWfFnfZ5k2cnCnC
-   C15oKDwqDac4urOYsKMdxndGyFfDQ4F0YTQ2oRVwq1+ZIh51pLxC0Bjs7
-   NojxU4+AYO1scIltlUW43HrL+kW3THIlyivk8bY+2Q3tlk6tqfHfySmj8
+  bh=CfAKzfWolvSzoMdGPqqivVNlGL2A8cQbrLk++hZTAlc=;
+  b=bznIU5PGifdY6PXfSoyNRsMWI8uAYRRaRARc646Ta2kWw2G+BHcA093S
+   c1oliZ9/YsGcg+oCADog6ClkZ1/6ph5ZiT8sSuIJP3S7c1E8N0B1oWJ0a
+   ZFywQbaFHyf5O7JKJCjH0pze9swjxxEqlINY0C61WsGTUVxmTsIqjxoPT
+   d7J8dH7UVJA5DtSd44efW8y2UN4S/aRGozwHWJ4O4qr8fh384q6VyZH+R
+   BrfLBUkwefJN8oyesNtOueFc1aSMZz9RPROdSeTSZvJfiGA6yaEXv55dw
+   Cn4SMiS8XoQyV6vBm7lVDCPPsOeJZtelG41WbFEbSFIKzGS+u0jOWdTxb
    w==;
-X-CSE-ConnectionGUID: WonSABjfSnWjxzpeBkc1Ng==
-X-CSE-MsgGUID: mTVJ7I42T6y3FZ2m6XfPPA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5659425"
+X-CSE-ConnectionGUID: hV5V3ra6ReyCFcsp2lZ3lQ==
+X-CSE-MsgGUID: V99t0Gv1RAaMp5xQwNrukA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5659614"
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5659425"
+   d="scan'208";a="5659614"
 Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:46:45 -0800
-X-CSE-ConnectionGUID: 7Ip2nea9RpOR9qE9iAhPhg==
-X-CSE-MsgGUID: LHtDmJuTTt+/tt7dod0GoA==
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:46:52 -0800
+X-CSE-ConnectionGUID: LlIR2dvxRvKUp7HX5+0dxg==
+X-CSE-MsgGUID: Ru1QEFfiRvu85MJRfey+Hg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14495527"
+   d="scan'208";a="14495582"
 Received: from conormcd-mobl2.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.228])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:46:36 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:46:45 -0800
 Received: from punajuuri.localdomain (unknown [192.168.240.130])
-	by kekkonen.fi.intel.com (Postfix) with ESMTP id 414B71231DA;
+	by kekkonen.fi.intel.com (Postfix) with ESMTP id 6AC3A12325B;
 	Mon, 07 Dec 2026 14:46:18 +0200 (EET)
 Received: from sailus by punajuuri.localdomain with local (Exim 4.98.2)
 	(envelope-from <sakari.ailus@linux.intel.com>)
-	id 1xaY6Y-00000001HGv-3FvM;
+	id 1xaY6Y-00000001HHd-41QI;
 	Mon, 07 Dec 2026 14:46:06 +0200
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
 From: Sakari Ailus <sakari.ailus@linux.intel.com>
@@ -102,9 +102,9 @@ Cc: hans@jjverkuil.nl,
 	Antti Laakso <antti.laakso@linux.intel.com>,
 	"Bajpai, Manik" <manik.bajpai@intel.com>,
 	Divyamani Tripathi <divyamani.tripathi@intel.com>
-Subject: [PATCH v14 32/67] media: uapi: Add subdev configuration models, raw sensor model
-Date: Mon,  7 Dec 2026 14:45:31 +0200
-Message-ID: <20261207124606.304453-33-sakari.ailus@linux.intel.com>
+Subject: [PATCH v14 43/67] media: ccs: Add support for embedded data stream
+Date: Mon,  7 Dec 2026 14:45:42 +0200
+Message-ID: <20261207124606.304453-44-sakari.ailus@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207124606.304453-1-sakari.ailus@linux.intel.com>
 References: <20261207124606.304453-1-sakari.ailus@linux.intel.com>
@@ -117,1301 +117,474 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Sub-device configuration models define what V4L2 API elements are
-available on a compliant sub-device and how do they behave.
+Add support for embedded data stream, in UAPI and frame descriptor.
 
-The patch also adds a model for common raw sensors.
+This patch adds also a new embedded data pad (2) to the source sub-device.
 
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
-Reviewed-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Reviewed-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Reviewed-by: Mirela Rabulea <mirela.rabulea@nxp.com>
-Reviewed-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
 ---
- .../media/drivers/camera-sensor.rst           |   2 +
- .../media/v4l/common-raw-sensor.dia           | 442 ++++++++++++++++++
- .../media/v4l/common-raw-sensor.svg           | 134 ++++++
- .../userspace-api/media/v4l/dev-subdev.rst    |   9 +-
- .../userspace-api/media/v4l/devices.rst       |   1 +
- .../media/v4l/ext-ctrls-image-process.rst     |   4 +
- .../media/v4l/subdev-config-model.rst         | 250 ++++++++++
- drivers/media/v4l2-core/v4l2-ctrls-defs.c     |   2 +
- include/uapi/linux/v4l2-controls.h            |   3 +
- 9 files changed, 843 insertions(+), 4 deletions(-)
- create mode 100644 Documentation/userspace-api/media/v4l/common-raw-sensor=
-.dia
- create mode 100644 Documentation/userspace-api/media/v4l/common-raw-sensor=
-.svg
- create mode 100644 Documentation/userspace-api/media/v4l/subdev-config-mod=
-el.rst
+ drivers/media/i2c/ccs/ccs-core.c | 269 +++++++++++++++++++++++++++++--
+ drivers/media/i2c/ccs/ccs.h      |  15 +-
+ 2 files changed, 265 insertions(+), 19 deletions(-)
 
-diff --git a/Documentation/userspace-api/media/drivers/camera-sensor.rst b/=
-Documentation/userspace-api/media/drivers/camera-sensor.rst
-index e23ba840f806..316d14437658 100644
---- a/Documentation/userspace-api/media/drivers/camera-sensor.rst
-+++ b/Documentation/userspace-api/media/drivers/camera-sensor.rst
-@@ -18,6 +18,8 @@ binning functionality. The sensor drivers belong to two d=
-istinct classes, freely
- configurable and register list-based drivers, depending on how the driver
- configures this functionality.
-=20
-+Also see :ref:`media_subdev_config_model_common_raw_sensor`.
+diff --git a/drivers/media/i2c/ccs/ccs-core.c b/drivers/media/i2c/ccs/ccs-core.c
+index 2615bd85689e..bed3ed3d3e36 100644
+--- a/drivers/media/i2c/ccs/ccs-core.c
++++ b/drivers/media/i2c/ccs/ccs-core.c
+@@ -899,7 +899,7 @@ static int ccs_init_controls(struct ccs_sensor *sensor)
+ 	struct v4l2_fwnode_device_properties props;
+ 	int rval;
+ 
+-	rval = v4l2_ctrl_handler_init(&sensor->pixel_array->ctrl_handler, 21);
++	rval = v4l2_ctrl_handler_init(&sensor->pixel_array->ctrl_handler, 22);
+ 	if (rval)
+ 		return rval;
+ 
+@@ -1105,6 +1105,12 @@ static int ccs_init_controls(struct ccs_sensor *sensor)
+ 			  V4L2_CFA_PATTERN_FLIP_BOTH, 1,
+ 			  V4L2_CFA_PATTERN_FLIP_BOTH);
+ 
++	v4l2_ctrl_new_std(&sensor->pixel_array->ctrl_handler, NULL,
++			  V4L2_CID_METADATA_LAYOUT,
++			  V4L2_METADATA_LAYOUT_CCS,
++			  V4L2_METADATA_LAYOUT_CCS, 1,
++			  V4L2_METADATA_LAYOUT_CCS);
 +
- Freely configurable camera sensor drivers
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-=20
-diff --git a/Documentation/userspace-api/media/v4l/common-raw-sensor.dia b/=
-Documentation/userspace-api/media/v4l/common-raw-sensor.dia
-new file mode 100644
-index 000000000000..24b3f2b2a626
---- /dev/null
-+++ b/Documentation/userspace-api/media/v4l/common-raw-sensor.dia
-@@ -0,0 +1,442 @@
-+<?xml version=3D"1.0" encoding=3D"UTF-8"?>
-+<dia:diagram xmlns:dia=3D"http://www.lysator.liu.se/~alla/dia/">
-+  <dia:diagramdata>
-+    <dia:attribute name=3D"background">
-+      <dia:color val=3D"#ffffffff"/>
-+    </dia:attribute>
-+    <dia:attribute name=3D"pagebreak">
-+      <dia:color val=3D"#000099ff"/>
-+    </dia:attribute>
-+    <dia:attribute name=3D"paper">
-+      <dia:composite type=3D"paper">
-+        <dia:attribute name=3D"name">
-+          <dia:string>#A4#</dia:string>
-+        </dia:attribute>
-+        <dia:attribute name=3D"tmargin">
-+          <dia:real val=3D"2.8222"/>
-+        </dia:attribute>
-+        <dia:attribute name=3D"bmargin">
-+          <dia:real val=3D"2.8222"/>
-+        </dia:attribute>
-+        <dia:attribute name=3D"lmargin">
-+          <dia:real val=3D"2.8222"/>
-+        </dia:attribute>
-+        <dia:attribute name=3D"rmargin">
-+          <dia:real val=3D"2.8222"/>
-+        </dia:attribute>
-+        <dia:attribute name=3D"is_portrait">
-+          <dia:boolean val=3D"true"/>
-+        </dia:attribute>
-+        <dia:attribute name=3D"scaling">
-+          <dia:real val=3D"1"/>
-+        </dia:attribute>
-+        <dia:attribute name=3D"fitto">
-+          <dia:boolean val=3D"false"/>
-+        </dia:attribute>
-+      </dia:composite>
-+    </dia:attribute>
-+    <dia:attribute name=3D"grid">
-+      <dia:composite type=3D"grid">
-+        <dia:attribute name=3D"dynamic">
-+          <dia:boolean val=3D"true"/>
-+        </dia:attribute>
-+        <dia:attribute name=3D"width_x">
-+          <dia:real val=3D"1"/>
-+        </dia:attribute>
-+        <dia:attribute name=3D"width_y">
-+          <dia:real val=3D"1"/>
-+        </dia:attribute>
-+        <dia:attribute name=3D"visible_x">
-+          <dia:int val=3D"1"/>
-+        </dia:attribute>
-+        <dia:attribute name=3D"visible_y">
-+          <dia:int val=3D"1"/>
-+        </dia:attribute>
-+        <dia:composite type=3D"color"/>
-+      </dia:composite>
-+    </dia:attribute>
-+    <dia:attribute name=3D"color">
-+      <dia:color val=3D"#d8e5e5ff"/>
-+    </dia:attribute>
-+    <dia:attribute name=3D"guides"/>
-+    <dia:attribute name=3D"guide_color">
-+      <dia:color val=3D"#00ff00ff"/>
-+    </dia:attribute>
-+    <dia:attribute name=3D"display">
-+      <dia:composite type=3D"display">
-+        <dia:attribute name=3D"antialiased">
-+          <dia:boolean val=3D"true"/>
-+        </dia:attribute>
-+        <dia:attribute name=3D"snap-to-grid">
-+          <dia:boolean val=3D"false"/>
-+        </dia:attribute>
-+        <dia:attribute name=3D"snap-to-guides">
-+          <dia:boolean val=3D"true"/>
-+        </dia:attribute>
-+        <dia:attribute name=3D"snap-to-object">
-+          <dia:boolean val=3D"true"/>
-+        </dia:attribute>
-+        <dia:attribute name=3D"show-grid">
-+          <dia:boolean val=3D"true"/>
-+        </dia:attribute>
-+        <dia:attribute name=3D"show-guides">
-+          <dia:boolean val=3D"true"/>
-+        </dia:attribute>
-+        <dia:attribute name=3D"show-connection-points">
-+          <dia:boolean val=3D"true"/>
-+        </dia:attribute>
-+      </dia:composite>
-+    </dia:attribute>
-+  </dia:diagramdata>
-+  <dia:layer name=3D"Background" visible=3D"true" connectable=3D"false"/>
-+  <dia:layer name=3D"Background" visible=3D"true" connectable=3D"false"/>
-+  <dia:layer name=3D"Background" visible=3D"true" connectable=3D"false"/>
-+  <dia:layer name=3D"Background" visible=3D"true" connectable=3D"true" act=
-ive=3D"true">
-+    <dia:object type=3D"Standard - Box" version=3D"0" id=3D"O0">
-+      <dia:attribute name=3D"obj_pos">
-+        <dia:point val=3D"16.35,11.5"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"obj_bb">
-+        <dia:rectangle val=3D"16.3,11.45;25.8,18.45"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"elem_corner">
-+        <dia:point val=3D"16.35,11.5"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"elem_width">
-+        <dia:real val=3D"9.4000000000000021"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"elem_height">
-+        <dia:real val=3D"6.9000000000000021"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"show_background">
-+        <dia:boolean val=3D"true"/>
-+      </dia:attribute>
-+    </dia:object>
-+    <dia:object type=3D"Geometric - Perfect Circle" version=3D"1" id=3D"O1=
-">
-+      <dia:attribute name=3D"obj_pos">
-+        <dia:point val=3D"25.5627,14.578"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"obj_bb">
-+        <dia:rectangle val=3D"25.4627,14.478;26.0191,15.0344"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"meta">
-+        <dia:composite type=3D"dict"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"elem_corner">
-+        <dia:point val=3D"25.5627,14.578"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"elem_width">
-+        <dia:real val=3D"0.35638032780853468"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"elem_height">
-+        <dia:real val=3D"0.35638032780853468"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"line_width">
-+        <dia:real val=3D"0.10000000000000001"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"line_colour">
-+        <dia:color val=3D"#000000ff"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"fill_colour">
-+        <dia:color val=3D"#ffffffff"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"show_background">
-+        <dia:boolean val=3D"true"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"line_style">
-+        <dia:enum val=3D"0"/>
-+        <dia:real val=3D"1"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"flip_horizontal">
-+        <dia:boolean val=3D"false"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"flip_vertical">
-+        <dia:boolean val=3D"false"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"subscale">
-+        <dia:real val=3D"1"/>
-+      </dia:attribute>
-+    </dia:object>
-+    <dia:object type=3D"Geometric - Perfect Circle" version=3D"1" id=3D"O2=
-">
-+      <dia:attribute name=3D"obj_pos">
-+        <dia:point val=3D"17.7702,13.2656"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"obj_bb">
-+        <dia:rectangle val=3D"17.6702,13.1656;18.24,13.7354"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"meta">
-+        <dia:composite type=3D"dict"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"elem_corner">
-+        <dia:point val=3D"17.7702,13.2656"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"elem_width">
-+        <dia:real val=3D"0.36980024191863681"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"elem_height">
-+        <dia:real val=3D"0.36980024191863681"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"line_width">
-+        <dia:real val=3D"0.10000000000000001"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"line_colour">
-+        <dia:color val=3D"#000000ff"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"fill_colour">
-+        <dia:color val=3D"#ffffffff"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"show_background">
-+        <dia:boolean val=3D"true"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"line_style">
-+        <dia:enum val=3D"0"/>
-+        <dia:real val=3D"1"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"flip_horizontal">
-+        <dia:boolean val=3D"false"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"flip_vertical">
-+        <dia:boolean val=3D"false"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"subscale">
-+        <dia:real val=3D"1"/>
-+      </dia:attribute>
-+    </dia:object>
-+    <dia:object type=3D"Geometric - Perfect Circle" version=3D"1" id=3D"O3=
-">
-+      <dia:attribute name=3D"obj_pos">
-+        <dia:point val=3D"17.7464,16.2056"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"obj_bb">
-+        <dia:rectangle val=3D"17.6464,16.1056;18.2162,16.6754"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"meta">
-+        <dia:composite type=3D"dict"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"elem_corner">
-+        <dia:point val=3D"17.7464,16.2056"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"elem_width">
-+        <dia:real val=3D"0.36980024191863681"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"elem_height">
-+        <dia:real val=3D"0.36980024191863681"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"line_width">
-+        <dia:real val=3D"0.10000000000000001"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"line_colour">
-+        <dia:color val=3D"#000000ff"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"fill_colour">
-+        <dia:color val=3D"#ffffffff"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"show_background">
-+        <dia:boolean val=3D"true"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"line_style">
-+        <dia:enum val=3D"0"/>
-+        <dia:real val=3D"1"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"flip_horizontal">
-+        <dia:boolean val=3D"false"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"flip_vertical">
-+        <dia:boolean val=3D"false"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"subscale">
-+        <dia:real val=3D"1"/>
-+      </dia:attribute>
-+    </dia:object>
-+    <dia:object type=3D"Standard - Line" version=3D"0" id=3D"O4">
-+      <dia:attribute name=3D"obj_pos">
-+        <dia:point val=3D"18.1609,16.3413"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"obj_bb">
-+        <dia:rectangle val=3D"18.1016,14.5712;25.6221,16.4007"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"conn_endpoints">
-+        <dia:point val=3D"18.1609,16.3413"/>
-+        <dia:point val=3D"25.5627,14.7562"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"numcp">
-+        <dia:int val=3D"1"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"line_style">
-+        <dia:enum val=3D"1"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"end_arrow">
-+        <dia:enum val=3D"1"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"end_arrow_length">
-+        <dia:real val=3D"0.5"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"end_arrow_width">
-+        <dia:real val=3D"0.5"/>
-+      </dia:attribute>
-+      <dia:connections>
-+        <dia:connection handle=3D"0" to=3D"O3" connection=3D"8"/>
-+        <dia:connection handle=3D"1" to=3D"O1" connection=3D"2"/>
-+      </dia:connections>
-+    </dia:object>
-+    <dia:object type=3D"Standard - Line" version=3D"0" id=3D"O5">
-+      <dia:attribute name=3D"obj_pos">
-+        <dia:point val=3D"18.14,13.4505"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"obj_bb">
-+        <dia:rectangle val=3D"18.0821,13.3926;25.6206,14.9674"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"conn_endpoints">
-+        <dia:point val=3D"18.14,13.4505"/>
-+        <dia:point val=3D"25.5627,14.7562"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"numcp">
-+        <dia:int val=3D"1"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"end_arrow">
-+        <dia:enum val=3D"1"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"end_arrow_length">
-+        <dia:real val=3D"0.5"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"end_arrow_width">
-+        <dia:real val=3D"0.5"/>
-+      </dia:attribute>
-+      <dia:connections>
-+        <dia:connection handle=3D"0" to=3D"O2" connection=3D"3"/>
-+        <dia:connection handle=3D"1" to=3D"O1" connection=3D"2"/>
-+      </dia:connections>
-+    </dia:object>
-+    <dia:object type=3D"Standard - Line" version=3D"0" id=3D"O6">
-+      <dia:attribute name=3D"obj_pos">
-+        <dia:point val=3D"25.919,14.7562"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"obj_bb">
-+        <dia:rectangle val=3D"25.8686,14.3879;31.0068,15.0497"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"conn_endpoints">
-+        <dia:point val=3D"25.919,14.7562"/>
-+        <dia:point val=3D"30.9564,14.7131"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"numcp">
-+        <dia:int val=3D"1"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"end_arrow">
-+        <dia:enum val=3D"1"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"end_arrow_length">
-+        <dia:real val=3D"0.5"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"end_arrow_width">
-+        <dia:real val=3D"0.5"/>
-+      </dia:attribute>
-+      <dia:connections>
-+        <dia:connection handle=3D"0" to=3D"O1" connection=3D"3"/>
-+      </dia:connections>
-+    </dia:object>
-+    <dia:object type=3D"Standard - Text" version=3D"1" id=3D"O7">
-+      <dia:attribute name=3D"obj_pos">
-+        <dia:point val=3D"17.9551,13.2656"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"obj_bb">
-+        <dia:rectangle val=3D"17.9551,12.5181;22.7051,13.2656"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"text">
-+        <dia:composite type=3D"text">
-+          <dia:attribute name=3D"string">
-+            <dia:string>#image data (1)#</dia:string>
-+          </dia:attribute>
-+          <dia:attribute name=3D"font">
-+            <dia:font family=3D"sans" style=3D"0" name=3D"Helvetica"/>
-+          </dia:attribute>
-+          <dia:attribute name=3D"height">
-+            <dia:real val=3D"0.80000000000000004"/>
-+          </dia:attribute>
-+          <dia:attribute name=3D"pos">
-+            <dia:point val=3D"17.9551,13.1131"/>
-+          </dia:attribute>
-+          <dia:attribute name=3D"color">
-+            <dia:color val=3D"#000000ff"/>
-+          </dia:attribute>
-+          <dia:attribute name=3D"alignment">
-+            <dia:enum val=3D"0"/>
-+          </dia:attribute>
-+        </dia:composite>
-+      </dia:attribute>
-+      <dia:attribute name=3D"valign">
-+        <dia:enum val=3D"1"/>
-+      </dia:attribute>
-+      <dia:connections>
-+        <dia:connection handle=3D"0" to=3D"O2" connection=3D"1"/>
-+      </dia:connections>
-+    </dia:object>
-+    <dia:object type=3D"Standard - Text" version=3D"1" id=3D"O8">
-+      <dia:attribute name=3D"obj_pos">
-+        <dia:point val=3D"17.9313,16.5754"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"obj_bb">
-+        <dia:rectangle val=3D"17.9313,16.5754;25.1825,17.379"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"text">
-+        <dia:composite type=3D"text">
-+          <dia:attribute name=3D"string">
-+            <dia:string>#embedded data (n - 1)#</dia:string>
-+          </dia:attribute>
-+          <dia:attribute name=3D"font">
-+            <dia:font family=3D"sans" style=3D"0" name=3D"Helvetica"/>
-+          </dia:attribute>
-+          <dia:attribute name=3D"height">
-+            <dia:real val=3D"0.80000000000000004"/>
-+          </dia:attribute>
-+          <dia:attribute name=3D"pos">
-+            <dia:point val=3D"17.9313,17.1891"/>
-+          </dia:attribute>
-+          <dia:attribute name=3D"color">
-+            <dia:color val=3D"#000000ff"/>
-+          </dia:attribute>
-+          <dia:attribute name=3D"alignment">
-+            <dia:enum val=3D"0"/>
-+          </dia:attribute>
-+        </dia:composite>
-+      </dia:attribute>
-+      <dia:attribute name=3D"valign">
-+        <dia:enum val=3D"0"/>
-+      </dia:attribute>
-+      <dia:connections>
-+        <dia:connection handle=3D"0" to=3D"O3" connection=3D"0"/>
-+      </dia:connections>
-+    </dia:object>
-+    <dia:object type=3D"Standard - Text" version=3D"1" id=3D"O9">
-+      <dia:attribute name=3D"obj_pos">
-+        <dia:point val=3D"26.1,14.125"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"obj_bb">
-+        <dia:rectangle val=3D"26.1,13.53;30.7475,14.2775"/>
-+      </dia:attribute>
-+      <dia:attribute name=3D"text">
-+        <dia:composite type=3D"text">
-+          <dia:attribute name=3D"string">
-+            <dia:string>#source pad (0)#</dia:string>
-+          </dia:attribute>
-+          <dia:attribute name=3D"font">
-+            <dia:font family=3D"sans" style=3D"0" name=3D"Helvetica"/>
-+          </dia:attribute>
-+          <dia:attribute name=3D"height">
-+            <dia:real val=3D"0.80000000000000004"/>
-+          </dia:attribute>
-+          <dia:attribute name=3D"pos">
-+            <dia:point val=3D"26.1,14.125"/>
-+          </dia:attribute>
-+          <dia:attribute name=3D"color">
-+            <dia:color val=3D"#000000ff"/>
-+          </dia:attribute>
-+          <dia:attribute name=3D"alignment">
-+            <dia:enum val=3D"0"/>
-+          </dia:attribute>
-+        </dia:composite>
-+      </dia:attribute>
-+      <dia:attribute name=3D"valign">
-+        <dia:enum val=3D"3"/>
-+      </dia:attribute>
-+    </dia:object>
-+  </dia:layer>
-+</dia:diagram>
-diff --git a/Documentation/userspace-api/media/v4l/common-raw-sensor.svg b/=
-Documentation/userspace-api/media/v4l/common-raw-sensor.svg
-new file mode 100644
-index 000000000000..1d6055da2519
---- /dev/null
-+++ b/Documentation/userspace-api/media/v4l/common-raw-sensor.svg
-@@ -0,0 +1,134 @@
-+<?xml version=3D"1.0" encoding=3D"UTF-8"?>
-+<svg xmlns=3D"http://www.w3.org/2000/svg" xmlns:xlink=3D"http://www.w3.org=
-/1999/xlink" width=3D"296pt" height=3D"142pt" viewBox=3D"0 0 296 142" versi=
-on=3D"1.1">
-+<defs>
-+<g>
-+<symbol overflow=3D"visible" id=3D"glyph0-0">
-+<path style=3D"stroke:none;" d=3D"M 0.640625 2.265625 L 0.640625 -9.015625=
- L 7.03125 -9.015625 L 7.03125 2.265625 Z M 1.359375 1.546875 L 6.328125 1.=
-546875 L 6.328125 -8.296875 L 1.359375 -8.296875 Z M 1.359375 1.546875 "/>
-+</symbol>
-+<symbol overflow=3D"visible" id=3D"glyph0-1">
-+<path style=3D"stroke:none;" d=3D"M 1.203125 -7 L 2.359375 -7 L 2.359375 0=
- L 1.203125 0 Z M 1.203125 -9.71875 L 2.359375 -9.71875 L 2.359375 -8.26562=
-5 L 1.203125 -8.265625 Z M 1.203125 -9.71875 "/>
-+</symbol>
-+<symbol overflow=3D"visible" id=3D"glyph0-2">
-+<path style=3D"stroke:none;" d=3D"M 6.65625 -5.65625 C 6.9375 -6.164062 7.=
-273438 -6.546875 7.671875 -6.796875 C 8.078125 -7.046875 8.550781 -7.171875=
- 9.09375 -7.171875 C 9.820312 -7.171875 10.382812 -6.914062 10.78125 -6.406=
-25 C 11.175781 -5.894531 11.375 -5.164062 11.375 -4.21875 L 11.375 0 L 10.2=
-1875 0 L 10.21875 -4.1875 C 10.21875 -4.851562 10.097656 -5.347656 9.859375=
- -5.671875 C 9.628906 -6.003906 9.269531 -6.171875 8.78125 -6.171875 C 8.18=
-75 -6.171875 7.710938 -5.972656 7.359375 -5.578125 C 7.015625 -5.179688 6.8=
-4375 -4.640625 6.84375 -3.953125 L 6.84375 0 L 5.6875 0 L 5.6875 -4.1875 C =
-5.6875 -4.863281 5.566406 -5.363281 5.328125 -5.6875 C 5.097656 -6.007812 4=
-.734375 -6.171875 4.234375 -6.171875 C 3.648438 -6.171875 3.179688 -5.96875=
- 2.828125 -5.5625 C 2.484375 -5.164062 2.3125 -4.628906 2.3125 -3.953125 L =
-2.3125 0 L 1.15625 0 L 1.15625 -7 L 2.3125 -7 L 2.3125 -5.90625 C 2.582031 =
--6.332031 2.898438 -6.648438 3.265625 -6.859375 C 3.628906 -7.066406 4.0625=
- -7.171875 4.5625 -7.171875 C 5.070312 -7.171875 5.503906 -7.039062 5.85937=
-5 -6.78125 C 6.222656 -6.519531 6.488281 -6.144531 6.65625 -5.65625 Z M 6.6=
-5625 -5.65625 "/>
-+</symbol>
-+<symbol overflow=3D"visible" id=3D"glyph0-3">
-+<path style=3D"stroke:none;" d=3D"M 4.390625 -3.515625 C 3.460938 -3.51562=
-5 2.816406 -3.40625 2.453125 -3.1875 C 2.097656 -2.976562 1.921875 -2.61718=
-8 1.921875 -2.109375 C 1.921875 -1.703125 2.050781 -1.378906 2.3125 -1.1406=
-25 C 2.582031 -0.898438 2.953125 -0.78125 3.421875 -0.78125 C 4.054688 -0.7=
-8125 4.566406 -1.003906 4.953125 -1.453125 C 5.335938 -1.910156 5.53125 -2.=
-515625 5.53125 -3.265625 L 5.53125 -3.515625 Z M 6.671875 -4 L 6.671875 0 L=
- 5.53125 0 L 5.53125 -1.0625 C 5.269531 -0.632812 4.941406 -0.316406 4.5468=
-75 -0.109375 C 4.160156 0.0859375 3.679688 0.1875 3.109375 0.1875 C 2.39062=
-5 0.1875 1.816406 -0.015625 1.390625 -0.421875 C 0.972656 -0.828125 0.76562=
-5 -1.363281 0.765625 -2.03125 C 0.765625 -2.820312 1.023438 -3.414062 1.546=
-875 -3.8125 C 2.078125 -4.21875 2.867188 -4.421875 3.921875 -4.421875 L 5.5=
-3125 -4.421875 L 5.53125 -4.53125 C 5.53125 -5.0625 5.351562 -5.46875 5 -5.=
-75 C 4.65625 -6.039062 4.171875 -6.1875 3.546875 -6.1875 C 3.140625 -6.1875=
- 2.75 -6.140625 2.375 -6.046875 C 2 -5.953125 1.632812 -5.8125 1.28125 -5.6=
-25 L 1.28125 -6.671875 C 1.695312 -6.835938 2.101562 -6.960938 2.5 -7.04687=
-5 C 2.894531 -7.128906 3.28125 -7.171875 3.65625 -7.171875 C 4.675781 -7.17=
-1875 5.429688 -6.90625 5.921875 -6.375 C 6.421875 -5.851562 6.671875 -5.062=
-5 6.671875 -4 Z M 6.671875 -4 "/>
-+</symbol>
-+<symbol overflow=3D"visible" id=3D"glyph0-4">
-+<path style=3D"stroke:none;" d=3D"M 5.8125 -3.578125 C 5.8125 -4.410156 5.=
-640625 -5.054688 5.296875 -5.515625 C 4.953125 -5.972656 4.46875 -6.203125 =
-3.84375 -6.203125 C 3.226562 -6.203125 2.75 -5.972656 2.40625 -5.515625 C 2=
-.0625 -5.054688 1.890625 -4.410156 1.890625 -3.578125 C 1.890625 -2.753906 =
-2.0625 -2.113281 2.40625 -1.65625 C 2.75 -1.195312 3.226562 -0.96875 3.8437=
-5 -0.96875 C 4.46875 -0.96875 4.953125 -1.195312 5.296875 -1.65625 C 5.6406=
-25 -2.113281 5.8125 -2.753906 5.8125 -3.578125 Z M 6.953125 -0.875 C 6.9531=
-25 0.320312 6.6875 1.207031 6.15625 1.78125 C 5.632812 2.363281 4.828125 2.=
-65625 3.734375 2.65625 C 3.328125 2.65625 2.945312 2.625 2.59375 2.5625 C 2=
-.238281 2.507812 1.890625 2.421875 1.546875 2.296875 L 1.546875 1.171875 C =
-1.890625 1.359375 2.222656 1.492188 2.546875 1.578125 C 2.878906 1.671875 3=
-.21875 1.71875 3.5625 1.71875 C 4.3125 1.71875 4.875 1.519531 5.25 1.125 C =
-5.625 0.726562 5.8125 0.132812 5.8125 -0.65625 L 5.8125 -1.234375 C 5.57031=
-2 -0.816406 5.265625 -0.503906 4.890625 -0.296875 C 4.523438 -0.0976562 4.0=
-82031 0 3.5625 0 C 2.707031 0 2.015625 -0.328125 1.484375 -0.984375 C 0.960=
-938 -1.640625 0.703125 -2.503906 0.703125 -3.578125 C 0.703125 -4.660156 0.=
-960938 -5.53125 1.484375 -6.1875 C 2.015625 -6.84375 2.707031 -7.171875 3.5=
-625 -7.171875 C 4.082031 -7.171875 4.523438 -7.066406 4.890625 -6.859375 C =
-5.265625 -6.648438 5.570312 -6.34375 5.8125 -5.9375 L 5.8125 -7 L 6.953125 =
--7 Z M 6.953125 -0.875 "/>
-+</symbol>
-+<symbol overflow=3D"visible" id=3D"glyph0-5">
-+<path style=3D"stroke:none;" d=3D"M 7.1875 -3.78125 L 7.1875 -3.21875 L 1.=
-90625 -3.21875 C 1.957031 -2.425781 2.195312 -1.820312 2.625 -1.40625 C 3.0=
-50781 -1 3.644531 -0.796875 4.40625 -0.796875 C 4.84375 -0.796875 5.269531 =
--0.847656 5.6875 -0.953125 C 6.101562 -1.066406 6.515625 -1.226562 6.921875=
- -1.4375 L 6.921875 -0.359375 C 6.515625 -0.179688 6.09375 -0.046875 5.6562=
-5 0.046875 C 5.21875 0.140625 4.78125 0.1875 4.34375 0.1875 C 3.21875 0.187=
-5 2.328125 -0.132812 1.671875 -0.78125 C 1.023438 -1.4375 0.703125 -2.32031=
-2 0.703125 -3.4375 C 0.703125 -4.582031 1.007812 -5.488281 1.625 -6.15625 C=
- 2.25 -6.832031 3.085938 -7.171875 4.140625 -7.171875 C 5.078125 -7.171875 =
-5.816406 -6.863281 6.359375 -6.25 C 6.910156 -5.644531 7.1875 -4.820312 7.1=
-875 -3.78125 Z M 6.046875 -4.125 C 6.035156 -4.75 5.859375 -5.25 5.515625 -=
-5.625 C 5.171875 -6 4.71875 -6.1875 4.15625 -6.1875 C 3.507812 -6.1875 2.99=
-2188 -6.003906 2.609375 -5.640625 C 2.222656 -5.285156 2 -4.78125 1.9375 -4=
-.125 Z M 6.046875 -4.125 "/>
-+</symbol>
-+<symbol overflow=3D"visible" id=3D"glyph0-6">
-+<path style=3D"stroke:none;" d=3D""/>
-+</symbol>
-+<symbol overflow=3D"visible" id=3D"glyph0-7">
-+<path style=3D"stroke:none;" d=3D"M 5.8125 -5.9375 L 5.8125 -9.71875 L 6.9=
-53125 -9.71875 L 6.953125 0 L 5.8125 0 L 5.8125 -1.046875 C 5.570312 -0.628=
-906 5.265625 -0.316406 4.890625 -0.109375 C 4.523438 0.0859375 4.082031 0.1=
-875 3.5625 0.1875 C 2.71875 0.1875 2.03125 -0.148438 1.5 -0.828125 C 0.9687=
-5 -1.503906 0.703125 -2.394531 0.703125 -3.5 C 0.703125 -4.59375 0.96875 -5=
-.476562 1.5 -6.15625 C 2.03125 -6.832031 2.71875 -7.171875 3.5625 -7.171875=
- C 4.082031 -7.171875 4.523438 -7.066406 4.890625 -6.859375 C 5.265625 -6.6=
-60156 5.570312 -6.351562 5.8125 -5.9375 Z M 1.890625 -3.5 C 1.890625 -2.644=
-531 2.0625 -1.976562 2.40625 -1.5 C 2.757812 -1.019531 3.238281 -0.78125 3.=
-84375 -0.78125 C 4.457031 -0.78125 4.9375 -1.019531 5.28125 -1.5 C 5.632812=
- -1.976562 5.8125 -2.644531 5.8125 -3.5 C 5.8125 -4.34375 5.632812 -5.00390=
-6 5.28125 -5.484375 C 4.9375 -5.960938 4.457031 -6.203125 3.84375 -6.203125=
- C 3.238281 -6.203125 2.757812 -5.960938 2.40625 -5.484375 C 2.0625 -5.0039=
-06 1.890625 -4.34375 1.890625 -3.5 Z M 1.890625 -3.5 "/>
-+</symbol>
-+<symbol overflow=3D"visible" id=3D"glyph0-8">
-+<path style=3D"stroke:none;" d=3D"M 2.34375 -8.984375 L 2.34375 -7 L 4.718=
-75 -7 L 4.71875 -6.109375 L 2.34375 -6.109375 L 2.34375 -2.3125 C 2.34375 -=
-1.738281 2.421875 -1.367188 2.578125 -1.203125 C 2.734375 -1.046875 3.05078=
-1 -0.96875 3.53125 -0.96875 L 4.71875 -0.96875 L 4.71875 0 L 3.53125 0 C 2.=
-644531 0 2.03125 -0.164062 1.6875 -0.5 C 1.351562 -0.832031 1.1875 -1.4375 =
-1.1875 -2.3125 L 1.1875 -6.109375 L 0.34375 -6.109375 L 0.34375 -7 L 1.1875=
- -7 L 1.1875 -8.984375 Z M 2.34375 -8.984375 "/>
-+</symbol>
-+<symbol overflow=3D"visible" id=3D"glyph0-9">
-+<path style=3D"stroke:none;" d=3D"M 3.96875 -9.703125 C 3.40625 -8.742188 =
-2.988281 -7.796875 2.71875 -6.859375 C 2.445312 -5.929688 2.3125 -4.984375 =
-2.3125 -4.015625 C 2.3125 -3.054688 2.445312 -2.101562 2.71875 -1.15625 C 3=
- -0.21875 3.414062 0.726562 3.96875 1.6875 L 2.96875 1.6875 C 2.34375 0.707=
-031 1.875 -0.253906 1.5625 -1.203125 C 1.25 -2.148438 1.09375 -3.085938 1.0=
-9375 -4.015625 C 1.09375 -4.941406 1.25 -5.875 1.5625 -6.8125 C 1.875 -7.75=
-7812 2.34375 -8.722656 2.96875 -9.703125 Z M 3.96875 -9.703125 "/>
-+</symbol>
-+<symbol overflow=3D"visible" id=3D"glyph0-10">
-+<path style=3D"stroke:none;" d=3D"M 1.59375 -1.0625 L 3.65625 -1.0625 L 3.=
-65625 -8.171875 L 1.40625 -7.734375 L 1.40625 -8.875 L 3.640625 -9.328125 L=
- 4.90625 -9.328125 L 4.90625 -1.0625 L 6.953125 -1.0625 L 6.953125 0 L 1.59=
-375 0 Z M 1.59375 -1.0625 "/>
-+</symbol>
-+<symbol overflow=3D"visible" id=3D"glyph0-11">
-+<path style=3D"stroke:none;" d=3D"M 1.03125 -9.703125 L 2.03125 -9.703125 =
-C 2.65625 -8.722656 3.117188 -7.757812 3.421875 -6.8125 C 3.734375 -5.875 3=
-.890625 -4.941406 3.890625 -4.015625 C 3.890625 -3.085938 3.734375 -2.14843=
-8 3.421875 -1.203125 C 3.117188 -0.253906 2.65625 0.707031 2.03125 1.6875 L=
- 1.03125 1.6875 C 1.582031 0.726562 1.992188 -0.21875 2.265625 -1.15625 C 2=
-.535156 -2.101562 2.671875 -3.054688 2.671875 -4.015625 C 2.671875 -4.98437=
-5 2.535156 -5.929688 2.265625 -6.859375 C 1.992188 -7.796875 1.582031 -8.74=
-2188 1.03125 -9.703125 Z M 1.03125 -9.703125 "/>
-+</symbol>
-+<symbol overflow=3D"visible" id=3D"glyph0-12">
-+<path style=3D"stroke:none;" d=3D"M 6.234375 -3.5 C 6.234375 -4.34375 6.05=
-4688 -5.003906 5.703125 -5.484375 C 5.359375 -5.960938 4.882812 -6.203125 4=
-.28125 -6.203125 C 3.664062 -6.203125 3.179688 -5.960938 2.828125 -5.484375=
- C 2.484375 -5.003906 2.3125 -4.34375 2.3125 -3.5 C 2.3125 -2.644531 2.4843=
-75 -1.976562 2.828125 -1.5 C 3.179688 -1.019531 3.664062 -0.78125 4.28125 -=
-0.78125 C 4.882812 -0.78125 5.359375 -1.019531 5.703125 -1.5 C 6.054688 -1.=
-976562 6.234375 -2.644531 6.234375 -3.5 Z M 2.3125 -5.9375 C 2.5625 -6.3515=
-62 2.867188 -6.660156 3.234375 -6.859375 C 3.597656 -7.066406 4.039062 -7.1=
-71875 4.5625 -7.171875 C 5.40625 -7.171875 6.09375 -6.832031 6.625 -6.15625=
- C 7.15625 -5.476562 7.421875 -4.59375 7.421875 -3.5 C 7.421875 -2.394531 7=
-.15625 -1.503906 6.625 -0.828125 C 6.09375 -0.148438 5.40625 0.1875 4.5625 =
-0.1875 C 4.039062 0.1875 3.597656 0.0859375 3.234375 -0.109375 C 2.867188 -=
-0.316406 2.5625 -0.628906 2.3125 -1.046875 L 2.3125 0 L 1.15625 0 L 1.15625=
- -9.71875 L 2.3125 -9.71875 Z M 2.3125 -5.9375 "/>
-+</symbol>
-+<symbol overflow=3D"visible" id=3D"glyph0-13">
-+<path style=3D"stroke:none;" d=3D"M 2.453125 -1.0625 L 6.859375 -1.0625 L =
-6.859375 0 L 0.9375 0 L 0.9375 -1.0625 C 1.414062 -1.5625 2.066406 -2.22656=
-2 2.890625 -3.0625 C 3.722656 -3.894531 4.242188 -4.429688 4.453125 -4.6718=
-75 C 4.859375 -5.128906 5.140625 -5.515625 5.296875 -5.828125 C 5.460938 -6=
-.140625 5.546875 -6.445312 5.546875 -6.75 C 5.546875 -7.25 5.367188 -7.6562=
-5 5.015625 -7.96875 C 4.671875 -8.28125 4.21875 -8.4375 3.65625 -8.4375 C 3=
-.257812 -8.4375 2.84375 -8.363281 2.40625 -8.21875 C 1.96875 -8.082031 1.5 =
--7.878906 1 -7.609375 L 1 -8.875 C 1.507812 -9.082031 1.984375 -9.238281 2.=
-421875 -9.34375 C 2.867188 -9.445312 3.273438 -9.5 3.640625 -9.5 C 4.609375=
- -9.5 5.378906 -9.253906 5.953125 -8.765625 C 6.523438 -8.285156 6.8125 -7.=
-640625 6.8125 -6.828125 C 6.8125 -6.453125 6.738281 -6.09375 6.59375 -5.75 =
-C 6.445312 -5.40625 6.1875 -5 5.8125 -4.53125 C 5.707031 -4.40625 5.375 -4.=
-054688 4.8125 -3.484375 C 4.257812 -2.910156 3.472656 -2.101562 2.453125 -1=
-.0625 Z M 2.453125 -1.0625 "/>
-+</symbol>
-+<symbol overflow=3D"visible" id=3D"glyph0-14">
-+<path style=3D"stroke:none;" d=3D"M 5.671875 -6.796875 L 5.671875 -5.70312=
-5 C 5.347656 -5.867188 5.007812 -5.992188 4.65625 -6.078125 C 4.300781 -6.1=
-60156 3.9375 -6.203125 3.5625 -6.203125 C 3 -6.203125 2.570312 -6.113281 2.=
-28125 -5.9375 C 2 -5.769531 1.859375 -5.507812 1.859375 -5.15625 C 1.859375=
- -4.882812 1.957031 -4.671875 2.15625 -4.515625 C 2.363281 -4.367188 2.7734=
-38 -4.226562 3.390625 -4.09375 L 3.78125 -4 C 4.601562 -3.832031 5.1875 -3.=
-585938 5.53125 -3.265625 C 5.875 -2.941406 6.046875 -2.5 6.046875 -1.9375 C=
- 6.046875 -1.28125 5.785156 -0.757812 5.265625 -0.375 C 4.753906 0 4.050781=
- 0.1875 3.15625 0.1875 C 2.78125 0.1875 2.390625 0.148438 1.984375 0.078125=
- C 1.578125 0.00390625 1.144531 -0.101562 0.6875 -0.25 L 0.6875 -1.4375 C 1=
-.113281 -1.21875 1.53125 -1.050781 1.9375 -0.9375 C 2.351562 -0.832031 2.76=
-5625 -0.78125 3.171875 -0.78125 C 3.710938 -0.78125 4.128906 -0.875 4.42187=
-5 -1.0625 C 4.710938 -1.25 4.859375 -1.507812 4.859375 -1.84375 C 4.859375 =
--2.15625 4.753906 -2.394531 4.546875 -2.5625 C 4.335938 -2.726562 3.875 -2.=
-890625 3.15625 -3.046875 L 2.765625 -3.140625 C 2.046875 -3.285156 1.53125 =
--3.515625 1.21875 -3.828125 C 0.90625 -4.140625 0.75 -4.566406 0.75 -5.1093=
-75 C 0.75 -5.765625 0.976562 -6.269531 1.4375 -6.625 C 1.90625 -6.988281 2.=
-570312 -7.171875 3.4375 -7.171875 C 3.851562 -7.171875 4.25 -7.140625 4.625=
- -7.078125 C 5 -7.015625 5.347656 -6.921875 5.671875 -6.796875 Z M 5.671875=
- -6.796875 "/>
-+</symbol>
-+<symbol overflow=3D"visible" id=3D"glyph0-15">
-+<path style=3D"stroke:none;" d=3D"M 3.921875 -6.1875 C 3.304688 -6.1875 2.=
-816406 -5.945312 2.453125 -5.46875 C 2.097656 -4.988281 1.921875 -4.332031 =
-1.921875 -3.5 C 1.921875 -2.65625 2.097656 -1.992188 2.453125 -1.515625 C 2=
-.804688 -1.035156 3.296875 -0.796875 3.921875 -0.796875 C 4.535156 -0.79687=
-5 5.019531 -1.035156 5.375 -1.515625 C 5.726562 -2.003906 5.90625 -2.664062=
- 5.90625 -3.5 C 5.90625 -4.320312 5.726562 -4.972656 5.375 -5.453125 C 5.01=
-9531 -5.941406 4.535156 -6.1875 3.921875 -6.1875 Z M 3.921875 -7.171875 C 4=
-.921875 -7.171875 5.703125 -6.84375 6.265625 -6.1875 C 6.835938 -5.539062 7=
-.125 -4.644531 7.125 -3.5 C 7.125 -2.351562 6.835938 -1.453125 6.265625 -0.=
-796875 C 5.703125 -0.140625 4.921875 0.1875 3.921875 0.1875 C 2.910156 0.18=
-75 2.117188 -0.140625 1.546875 -0.796875 C 0.984375 -1.453125 0.703125 -2.3=
-51562 0.703125 -3.5 C 0.703125 -4.644531 0.984375 -5.539062 1.546875 -6.187=
-5 C 2.117188 -6.84375 2.910156 -7.171875 3.921875 -7.171875 Z M 3.921875 -7=
-.171875 "/>
-+</symbol>
-+<symbol overflow=3D"visible" id=3D"glyph0-16">
-+<path style=3D"stroke:none;" d=3D"M 1.09375 -2.765625 L 1.09375 -7 L 2.234=
-375 -7 L 2.234375 -2.8125 C 2.234375 -2.144531 2.363281 -1.644531 2.625 -1.=
-3125 C 2.882812 -0.976562 3.269531 -0.8125 3.78125 -0.8125 C 4.40625 -0.812=
-5 4.894531 -1.007812 5.25 -1.40625 C 5.613281 -1.800781 5.796875 -2.34375 5=
-.796875 -3.03125 L 5.796875 -7 L 6.953125 -7 L 6.953125 0 L 5.796875 0 L 5.=
-796875 -1.078125 C 5.515625 -0.648438 5.191406 -0.332031 4.828125 -0.125 C =
-4.460938 0.0820312 4.035156 0.1875 3.546875 0.1875 C 2.742188 0.1875 2.1328=
-12 -0.0625 1.71875 -0.5625 C 1.300781 -1.0625 1.09375 -1.796875 1.09375 -2.=
-765625 Z M 3.984375 -7.171875 Z M 3.984375 -7.171875 "/>
-+</symbol>
-+<symbol overflow=3D"visible" id=3D"glyph0-17">
-+<path style=3D"stroke:none;" d=3D"M 5.265625 -5.921875 C 5.128906 -5.99218=
-8 4.984375 -6.046875 4.828125 -6.078125 C 4.679688 -6.117188 4.519531 -6.14=
-0625 4.34375 -6.140625 C 3.6875 -6.140625 3.179688 -5.925781 2.828125 -5.5 =
-C 2.484375 -5.082031 2.3125 -4.476562 2.3125 -3.6875 L 2.3125 0 L 1.15625 0=
- L 1.15625 -7 L 2.3125 -7 L 2.3125 -5.90625 C 2.5625 -6.332031 2.878906 -6.=
-648438 3.265625 -6.859375 C 3.648438 -7.066406 4.117188 -7.171875 4.671875 =
--7.171875 C 4.753906 -7.171875 4.84375 -7.164062 4.9375 -7.15625 C 5.03125 =
--7.144531 5.132812 -7.128906 5.25 -7.109375 Z M 5.265625 -5.921875 "/>
-+</symbol>
-+<symbol overflow=3D"visible" id=3D"glyph0-18">
-+<path style=3D"stroke:none;" d=3D"M 6.25 -6.734375 L 6.25 -5.65625 C 5.914=
-062 -5.832031 5.585938 -5.960938 5.265625 -6.046875 C 4.941406 -6.140625 4.=
-613281 -6.1875 4.28125 -6.1875 C 3.53125 -6.1875 2.945312 -5.953125 2.53125=
- -5.484375 C 2.125 -5.015625 1.921875 -4.351562 1.921875 -3.5 C 1.921875 -2=
-.644531 2.125 -1.976562 2.53125 -1.5 C 2.945312 -1.03125 3.53125 -0.796875 =
-4.28125 -0.796875 C 4.613281 -0.796875 4.941406 -0.835938 5.265625 -0.92187=
-5 C 5.585938 -1.015625 5.914062 -1.148438 6.25 -1.328125 L 6.25 -0.265625 C=
- 5.925781 -0.117188 5.59375 -0.0078125 5.25 0.0625 C 4.90625 0.144531 4.539=
-062 0.1875 4.15625 0.1875 C 3.09375 0.1875 2.25 -0.144531 1.625 -0.8125 C 1=
-.007812 -1.476562 0.703125 -2.375 0.703125 -3.5 C 0.703125 -4.632812 1.0156=
-25 -5.53125 1.640625 -6.1875 C 2.273438 -6.84375 3.132812 -7.171875 4.21875=
- -7.171875 C 4.570312 -7.171875 4.914062 -7.132812 5.25 -7.0625 C 5.59375 -=
-6.988281 5.925781 -6.878906 6.25 -6.734375 Z M 6.25 -6.734375 "/>
-+</symbol>
-+<symbol overflow=3D"visible" id=3D"glyph0-19">
-+<path style=3D"stroke:none;" d=3D"M 2.3125 -1.046875 L 2.3125 2.65625 L 1.=
-15625 2.65625 L 1.15625 -7 L 2.3125 -7 L 2.3125 -5.9375 C 2.5625 -6.351562 =
-2.867188 -6.660156 3.234375 -6.859375 C 3.597656 -7.066406 4.039062 -7.1718=
-75 4.5625 -7.171875 C 5.40625 -7.171875 6.09375 -6.832031 6.625 -6.15625 C =
-7.15625 -5.476562 7.421875 -4.59375 7.421875 -3.5 C 7.421875 -2.394531 7.15=
-625 -1.503906 6.625 -0.828125 C 6.09375 -0.148438 5.40625 0.1875 4.5625 0.1=
-875 C 4.039062 0.1875 3.597656 0.0859375 3.234375 -0.109375 C 2.867188 -0.3=
-16406 2.5625 -0.628906 2.3125 -1.046875 Z M 6.234375 -3.5 C 6.234375 -4.343=
-75 6.054688 -5.003906 5.703125 -5.484375 C 5.359375 -5.960938 4.882812 -6.2=
-03125 4.28125 -6.203125 C 3.664062 -6.203125 3.179688 -5.960938 2.828125 -5=
-.484375 C 2.484375 -5.003906 2.3125 -4.34375 2.3125 -3.5 C 2.3125 -2.644531=
- 2.484375 -1.976562 2.828125 -1.5 C 3.179688 -1.019531 3.664062 -0.78125 4.=
-28125 -0.78125 C 4.882812 -0.78125 5.359375 -1.019531 5.703125 -1.5 C 6.054=
-688 -1.976562 6.234375 -2.644531 6.234375 -3.5 Z M 6.234375 -3.5 "/>
-+</symbol>
-+<symbol overflow=3D"visible" id=3D"glyph0-20">
-+<path style=3D"stroke:none;" d=3D"M 4.0625 -8.5 C 3.414062 -8.5 2.925781 -=
-8.175781 2.59375 -7.53125 C 2.269531 -6.894531 2.109375 -5.9375 2.109375 -4=
-.65625 C 2.109375 -3.375 2.269531 -2.410156 2.59375 -1.765625 C 2.925781 -1=
-.128906 3.414062 -0.8125 4.0625 -0.8125 C 4.71875 -0.8125 5.207031 -1.12890=
-6 5.53125 -1.765625 C 5.863281 -2.410156 6.03125 -3.375 6.03125 -4.65625 C =
-6.03125 -5.9375 5.863281 -6.894531 5.53125 -7.53125 C 5.207031 -8.175781 4.=
-71875 -8.5 4.0625 -8.5 Z M 4.0625 -9.5 C 5.113281 -9.5 5.914062 -9.082031 6=
-.46875 -8.25 C 7.019531 -7.425781 7.296875 -6.226562 7.296875 -4.65625 C 7.=
-296875 -3.082031 7.019531 -1.878906 6.46875 -1.046875 C 5.914062 -0.222656 =
-5.113281 0.1875 4.0625 0.1875 C 3.019531 0.1875 2.222656 -0.222656 1.671875=
- -1.046875 C 1.117188 -1.878906 0.84375 -3.082031 0.84375 -4.65625 C 0.8437=
-5 -6.226562 1.117188 -7.425781 1.671875 -8.25 C 2.222656 -9.082031 3.019531=
- -9.5 4.0625 -9.5 Z M 4.0625 -9.5 "/>
-+</symbol>
-+</g>
-+</defs>
-+<g id=3D"surface11910">
-+<rect x=3D"0" y=3D"0" width=3D"296" height=3D"142" style=3D"fill:rgb(100%,=
-100%,100%);fill-opacity:1;stroke:none;"/>
-+<path style=3D"fill-rule:evenodd;fill:rgb(100%,100%,100%);fill-opacity:1;s=
-troke-width:0.1;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,=
-0%);stroke-opacity:1;stroke-miterlimit:10;" d=3D"M 16.35 11.5 L 25.75 11.5 =
-L 25.75 18.4 L 16.35 18.4 Z M 16.35 11.5 " transform=3D"matrix(20,0,0,20,-3=
-25,-228)"/>
-+<path style=3D"fill-rule:evenodd;fill:rgb(100%,100%,100%);fill-opacity:1;s=
-troke-width:0.1;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,=
-0%);stroke-opacity:1;stroke-miterlimit:10;" d=3D"M 25.919141 14.75625 C 25.=
-919141 14.99375 25.562695 14.99375 25.562695 14.75625 C 25.562695 14.518555=
- 25.919141 14.518555 25.919141 14.75625 " transform=3D"matrix(20,0,0,20,-32=
-5,-228)"/>
-+<path style=3D"fill-rule:evenodd;fill:rgb(100%,100%,100%);fill-opacity:1;s=
-troke-width:0.1;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,=
-0%);stroke-opacity:1;stroke-miterlimit:10;" d=3D"M 18.140039 13.450586 C 18=
-.140039 13.69707 17.770117 13.69707 17.770117 13.450586 C 17.770117 13.2039=
-06 18.140039 13.203906 18.140039 13.450586 " transform=3D"matrix(20,0,0,20,=
--325,-228)"/>
-+<path style=3D"fill-rule:evenodd;fill:rgb(100%,100%,100%);fill-opacity:1;s=
-troke-width:0.1;stroke-linecap:butt;stroke-linejoin:miter;stroke:rgb(0%,0%,=
-0%);stroke-opacity:1;stroke-miterlimit:10;" d=3D"M 18.116211 16.39043 C 18.=
-116211 16.637109 17.746484 16.637109 17.746484 16.39043 C 17.746484 16.1439=
-45 18.116211 16.143945 18.116211 16.39043 " transform=3D"matrix(20,0,0,20,-=
-325,-228)"/>
-+<path style=3D"fill:none;stroke-width:0.1;stroke-linecap:butt;stroke-linej=
-oin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-dasharray:1,1;stroke=
--miterlimit:10;" d=3D"M 18.160937 16.341406 L 25.344141 14.80293 " transfor=
-m=3D"matrix(20,0,0,20,-325,-228)"/>
-+<path style=3D"fill:none;stroke-width:0.1;stroke-linecap:butt;stroke-linej=
-oin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d=3D=
-"M 25.016797 15.128711 L 25.45332 14.779687 L 24.912109 14.639844 " transfo=
-rm=3D"matrix(20,0,0,20,-325,-228)"/>
-+<path style=3D"fill:none;stroke-width:0.1;stroke-linecap:butt;stroke-linej=
-oin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d=3D=
-"M 18.140039 13.450586 L 25.342383 14.717383 " transform=3D"matrix(20,0,0,2=
-0,-325,-228)"/>
-+<path style=3D"fill:none;stroke-width:0.1;stroke-linecap:butt;stroke-linej=
-oin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d=3D=
-"M 24.916797 14.896484 L 25.452539 14.736914 L 25.003516 14.403906 " transf=
-orm=3D"matrix(20,0,0,20,-325,-228)"/>
-+<path style=3D"fill:none;stroke-width:0.1;stroke-linecap:butt;stroke-linej=
-oin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d=3D=
-"M 25.918945 14.75625 L 30.732813 14.715039 " transform=3D"matrix(20,0,0,20=
-,-325,-228)"/>
-+<path style=3D"fill:none;stroke-width:0.1;stroke-linecap:butt;stroke-linej=
-oin:miter;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d=3D=
-"M 30.34668 14.968359 L 30.844531 14.714062 L 30.342383 14.468359 " transfo=
-rm=3D"matrix(20,0,0,20,-325,-228)"/>
-+<g style=3D"fill:rgb(0%,0%,0%);fill-opacity:1;">
-+  <use xlink:href=3D"#glyph0-1" x=3D"34.101562" y=3D"34.267687"/>
-+  <use xlink:href=3D"#glyph0-2" x=3D"37.712674" y=3D"34.267687"/>
-+  <use xlink:href=3D"#glyph0-3" x=3D"50.212674" y=3D"34.267687"/>
-+  <use xlink:href=3D"#glyph0-4" x=3D"57.990451" y=3D"34.267687"/>
-+  <use xlink:href=3D"#glyph0-5" x=3D"66.046007" y=3D"34.267687"/>
-+  <use xlink:href=3D"#glyph0-6" x=3D"73.823785" y=3D"34.267687"/>
-+  <use xlink:href=3D"#glyph0-7" x=3D"77.990451" y=3D"34.267687"/>
-+  <use xlink:href=3D"#glyph0-3" x=3D"86.046007" y=3D"34.267687"/>
-+  <use xlink:href=3D"#glyph0-8" x=3D"93.823785" y=3D"34.267687"/>
-+  <use xlink:href=3D"#glyph0-3" x=3D"98.823785" y=3D"34.267687"/>
-+  <use xlink:href=3D"#glyph0-6" x=3D"106.601562" y=3D"34.267687"/>
-+  <use xlink:href=3D"#glyph0-9" x=3D"110.768229" y=3D"34.267687"/>
-+  <use xlink:href=3D"#glyph0-10" x=3D"115.768229" y=3D"34.267687"/>
-+  <use xlink:href=3D"#glyph0-11" x=3D"123.823785" y=3D"34.267687"/>
-+</g>
-+<g style=3D"fill:rgb(0%,0%,0%);fill-opacity:1;">
-+  <use xlink:href=3D"#glyph0-5" x=3D"33.625" y=3D"115.412218"/>
-+  <use xlink:href=3D"#glyph0-2" x=3D"41.402778" y=3D"115.412218"/>
-+  <use xlink:href=3D"#glyph0-12" x=3D"53.902778" y=3D"115.412218"/>
-+  <use xlink:href=3D"#glyph0-5" x=3D"61.958333" y=3D"115.412218"/>
-+  <use xlink:href=3D"#glyph0-7" x=3D"69.736111" y=3D"115.412218"/>
-+  <use xlink:href=3D"#glyph0-7" x=3D"77.791667" y=3D"115.412218"/>
-+  <use xlink:href=3D"#glyph0-5" x=3D"85.847222" y=3D"115.412218"/>
-+  <use xlink:href=3D"#glyph0-7" x=3D"93.625" y=3D"115.412218"/>
-+  <use xlink:href=3D"#glyph0-6" x=3D"101.680556" y=3D"115.412218"/>
-+  <use xlink:href=3D"#glyph0-7" x=3D"105.847222" y=3D"115.412218"/>
-+  <use xlink:href=3D"#glyph0-3" x=3D"113.902778" y=3D"115.412218"/>
-+  <use xlink:href=3D"#glyph0-8" x=3D"121.680556" y=3D"115.412218"/>
-+  <use xlink:href=3D"#glyph0-3" x=3D"126.680556" y=3D"115.412218"/>
-+  <use xlink:href=3D"#glyph0-6" x=3D"134.458333" y=3D"115.412218"/>
-+  <use xlink:href=3D"#glyph0-9" x=3D"138.625" y=3D"115.412218"/>
-+  <use xlink:href=3D"#glyph0-13" x=3D"143.625" y=3D"115.412218"/>
-+  <use xlink:href=3D"#glyph0-11" x=3D"151.680556" y=3D"115.412218"/>
-+</g>
-+<g style=3D"fill:rgb(0%,0%,0%);fill-opacity:1;">
-+  <use xlink:href=3D"#glyph0-14" x=3D"197" y=3D"54.505968"/>
-+  <use xlink:href=3D"#glyph0-15" x=3D"203.666667" y=3D"54.505968"/>
-+  <use xlink:href=3D"#glyph0-16" x=3D"211.444444" y=3D"54.505968"/>
-+  <use xlink:href=3D"#glyph0-17" x=3D"219.5" y=3D"54.505968"/>
-+  <use xlink:href=3D"#glyph0-18" x=3D"224.5" y=3D"54.505968"/>
-+  <use xlink:href=3D"#glyph0-5" x=3D"231.444444" y=3D"54.505968"/>
-+  <use xlink:href=3D"#glyph0-6" x=3D"239.222222" y=3D"54.505968"/>
-+  <use xlink:href=3D"#glyph0-19" x=3D"243.388889" y=3D"54.505968"/>
-+  <use xlink:href=3D"#glyph0-3" x=3D"251.444444" y=3D"54.505968"/>
-+  <use xlink:href=3D"#glyph0-7" x=3D"259.222222" y=3D"54.505968"/>
-+  <use xlink:href=3D"#glyph0-6" x=3D"267.277778" y=3D"54.505968"/>
-+  <use xlink:href=3D"#glyph0-9" x=3D"271.444444" y=3D"54.505968"/>
-+  <use xlink:href=3D"#glyph0-20" x=3D"276.444444" y=3D"54.505968"/>
-+  <use xlink:href=3D"#glyph0-11" x=3D"284.5" y=3D"54.505968"/>
-+</g>
-+</g>
-+</svg>
-diff --git a/Documentation/userspace-api/media/v4l/dev-subdev.rst b/Documen=
-tation/userspace-api/media/v4l/dev-subdev.rst
-index 9168a3a45c9e..3472b0591d79 100644
---- a/Documentation/userspace-api/media/v4l/dev-subdev.rst
-+++ b/Documentation/userspace-api/media/v4l/dev-subdev.rst
-@@ -721,7 +721,8 @@ To configure this pipeline, the userspace must take the=
- following steps:
-    :ref:`VIDIOC_SUBDEV_S_FMT <VIDIOC_SUBDEV_G_FMT>` ioctls to configure ea=
-ch
-    stream endpoint in each sub-device.
-=20
--   In case generic raw and metadata formats are used, :ref:`V4L2_CID_CFA_P=
-ATTERN
--   <image-source-control-cfa-pattern>` and :ref:`V4L2_CID_METADATA_LAYOUT
--   <image_source_control_metadata_layout>` controls are present on the sou=
-rce
--   sub-device to obtain the pixel array CFA pattern and metadata layout.
-+   In case generic raw and metadata formats are used,
-+   :ref:`V4L2_CID_CFA_PATTERN <image-source-control-cfa-pattern>` and
-+   :ref:`V4L2_CID_METADATA_LAYOUT <image_source_control_metadata_layout>`
-+   controls are present on the source sub-device to obtain the pixel array=
- CFA
-+   pattern and metadata layout.
-diff --git a/Documentation/userspace-api/media/v4l/devices.rst b/Documentat=
-ion/userspace-api/media/v4l/devices.rst
-index d4790b9ef81a..4d6b7b55b0b3 100644
---- a/Documentation/userspace-api/media/v4l/devices.rst
-+++ b/Documentation/userspace-api/media/v4l/devices.rst
-@@ -24,4 +24,5 @@ Interfaces
-     dev-touch
-     dev-event
-     dev-subdev
-+    subdev-config-model
-     dev-meta
-diff --git a/Documentation/userspace-api/media/v4l/ext-ctrls-image-process.=
-rst b/Documentation/userspace-api/media/v4l/ext-ctrls-image-process.rst
-index 57c2baf34acf..15566f409ca5 100644
---- a/Documentation/userspace-api/media/v4l/ext-ctrls-image-process.rst
-+++ b/Documentation/userspace-api/media/v4l/ext-ctrls-image-process.rst
-@@ -59,3 +59,7 @@ Image Process Control IDs
-     control value divided by e.g. 0x100, meaning that to get no
-     digital gain the control value needs to be 0x100. The no-gain
-     configuration is also typically the default.
+ 	rval = v4l2_ctrl_handler_init(&sensor->src->ctrl_handler, 0);
+ 	if (rval)
+ 		return rval;
+@@ -1871,6 +1877,39 @@ static int ccs_pm_get_init(struct ccs_sensor *sensor)
+ 	return rval;
+ }
+ 
++#define CCS_EMBEDDED_CODE_DEPTH(depth)					\
++	depth,								\
++	MEDIA_BUS_FMT_META_##depth,					\
 +
-+``V4L2_CID_CONFIG_MODEL (bitmask)``
-+    Which configuration models the sub-device supports. Please see
-+    :ref:`media_subdev_config_model`. This is a read-only control.
-diff --git a/Documentation/userspace-api/media/v4l/subdev-config-model.rst =
-b/Documentation/userspace-api/media/v4l/subdev-config-model.rst
-new file mode 100644
-index 000000000000..cbd12986b977
---- /dev/null
-+++ b/Documentation/userspace-api/media/v4l/subdev-config-model.rst
-@@ -0,0 +1,250 @@
-+.. SPDX-License-Identifier: GPL-2.0 OR GFDL-1.1-no-invariants-or-later
++static const struct ccs_embedded_code {
++	u8 depth;
++	u32 code_legacy;
++} ccs_embedded_codes[] = {
++	{ CCS_EMBEDDED_CODE_DEPTH(8) },
++	{ CCS_EMBEDDED_CODE_DEPTH(10) },
++	{ CCS_EMBEDDED_CODE_DEPTH(12) },
++};
 +
-+.. _media_subdev_config_model:
++static const struct ccs_embedded_code *ccs_embedded_code(unsigned int bpp)
++{
++	unsigned int i;
 +
-+Sub-device configuration models
-+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D
++	for (i = 0; i < ARRAY_SIZE(ccs_embedded_codes); i++)
++		if (ccs_embedded_codes[i].depth == bpp)
++			return ccs_embedded_codes + i;
 +
-+The V4L2 specification defines a subdev API that exposes three type of
-+configuration elements: formats, selection rectangles and controls. The
-+specification contains generic information about how those configuration
-+elements behave, but not precisely how they apply to particular hardware
-+features. We leave some leeway to drivers to decide how to map selection
-+rectangles to device features, as long as they comply with the V4L2
-+specification. This is needed as hardware features differ between devices,=
- so
-+it's the driver's responsibility to handle this mapping.
++	WARN_ON(1);
 +
-+Unfortunately, this lack of clearly defined mapping in the specification h=
-as led
-+to different drivers mapping the same hardware features to different API
-+elements, or implementing the API elements with slightly different
-+behaviours. Furthermore, many drivers have implemented selection rectangle=
-s in
-+ways that do not comply with the V4L2 specification. All of this makes use=
-rspace
-+development difficult.
++	return ccs_embedded_codes;
++}
 +
-+Sub-device configuration models specify in detail what the user space can =
-expect
-+from a sub-device in terms of V4L2 sub-device interface support, semantics
-+included.
++static u32
++ccs_default_embedded_code(struct ccs_sensor *sensor,
++			  const struct ccs_embedded_code *embedded_code)
++{
++	return embedded_code->code_legacy;
++}
 +
-+A sub-device may implement more than one configuration model at the same
-+time. The implemented configuration models can be obtained from the sub-de=
-vice's
-+``V4L2_CID_CONFIG_MODEL`` control.
+ static int ccs_enable_streams(struct v4l2_subdev *subdev,
+ 			      struct v4l2_subdev_state *state, u32 pad,
+ 			      u64 streams_mask)
+@@ -2133,6 +2172,45 @@ static int ccs_enum_mbus_code(struct v4l2_subdev *subdev,
+ 	dev_err(&client->dev, "subdev %s, pad %u, index %u\n",
+ 		subdev->name, code->pad, code->index);
+ 
++	if (subdev == &sensor->src->sd) {
++		if (code->pad == CCS_PAD_META ||
++		    code->stream == CCS_STREAM_META) {
++			struct v4l2_mbus_framefmt *pix_fmt =
++				v4l2_subdev_state_get_format(sd_state,
++							     CCS_PAD_SRC,
++							     CCS_STREAM_PIXEL);
++			const struct ccs_csi_data_format *csi_format =
++				ccs_validate_csi_data_format(sensor,
++							     pix_fmt->code);
++			unsigned int i = 0;
++			u32 codes[2];
 +
-+.. _media_subdev_config_model_common_raw_sensor:
++			switch (csi_format->compressed) {
++			case 8:
++				codes[i++] = MEDIA_BUS_FMT_META_8;
++				break;
++			case 10:
++				codes[i++] = MEDIA_BUS_FMT_META_10;
++				break;
++			case 12:
++				codes[i++] = MEDIA_BUS_FMT_META_12;
++				break;
++			case 14:
++				codes[i++] = MEDIA_BUS_FMT_META_14;
++				break;
++			default:
++				WARN_ON(1);
++			}
 +
-+Common raw camera sensor model
-+------------------------------
++			if (WARN_ON(i > ARRAY_SIZE(codes)) || code->index >= i)
++				return -EINVAL;
 +
-+The common raw camera sensor model defines a set of enumeration and
-+configuration interfaces (formats, selections etc.) that cover the vast ma=
-jority
-+of functionality of raw camera sensors. Not all of the interfaces are
-+necessarily offered by all drivers.
++			code->code = codes[code->index];
 +
-+A sub-device complies with the common raw sensor model if the
-+``V4L2_CONFIG_MODEL_COMMON_RAW_SENSOR`` bit is set in the
-+``V4L2_CID_CONFIG_MODEL`` control of the sub-device.
++			return 0;
++		}
++	}
 +
-+The common raw camera sensor model is aligned with
-+:ref:`media_using_camera_sensor_drivers`. Please refer to that regarding a=
-spects
-+not specified here.
+ 	if (subdev != &sensor->src->sd || code->pad != CCS_PAD_SRC) {
+ 		if (code->index)
+ 			return -EINVAL;
+@@ -2171,8 +2249,11 @@ static int ccs_get_format(struct v4l2_subdev *subdev,
+ 			  struct v4l2_subdev_state *sd_state,
+ 			  struct v4l2_subdev_format *fmt)
+ {
+-	fmt->format = *v4l2_subdev_state_get_format(sd_state, fmt->pad);
+-	fmt->format.code = ccs_get_mbus_code(subdev, fmt->pad);
++	fmt->format = *v4l2_subdev_state_get_format(sd_state, fmt->pad,
++						    fmt->stream);
 +
-+Each camera sensor implementing the common raw sensor model exposes a sing=
-le
-+V4L2 sub-device. The sub-device contains a single source pad (0) and two o=
-r more
-+internal pads: one or more image data internal pads (starting from 1) and
-+optionally an embedded data pad.
++	if (fmt->pad != CCS_PAD_META && fmt->stream != CCS_STREAM_META)
++		fmt->format.code = ccs_get_mbus_code(subdev, fmt->pad);
+ 
+ 	return 0;
+ }
+@@ -2262,6 +2343,63 @@ static int ccs_set_format_source(struct v4l2_subdev *subdev,
+ 	return ccs_pll_update(sensor);
+ }
+ 
++static inline unsigned int ccs_embedded_data_lines(struct ccs_sensor *sensor)
++{
++	return sensor->embedded_end - sensor->embedded_start;
++}
 +
-+Additionally, further internal pads may be supported for other features. U=
-sing
-+more than one image data internal pad or more than one non-image data pad
-+requires these pads documented separately for the given device. The indice=
-s of
-+the image data internal pads shall be lower than those of the non-image da=
-ta
-+pads.
++static int ccs_set_format_meta(struct v4l2_subdev *subdev,
++			       struct v4l2_subdev_state *sd_state,
++			       struct v4l2_mbus_framefmt *fmt)
++{
++	struct ccs_sensor *sensor = to_ccs_sensor(subdev);
++	const struct ccs_csi_data_format *csi_format;
++	struct v4l2_mbus_framefmt *pix_fmt;
++	struct v4l2_mbus_framefmt *meta_fmt;
++	struct v4l2_mbus_framefmt *meta_out_fmt;
++	u32 code;
 +
-+This is shown in :ref:`media_subdev_config_model_common_raw_sensor_subdev`.
++	pix_fmt = v4l2_subdev_state_get_format(sd_state, CCS_PAD_SRC,
++					       CCS_STREAM_PIXEL);
++	meta_fmt = v4l2_subdev_state_get_format(sd_state, CCS_PAD_META, 0);
++	meta_out_fmt = v4l2_subdev_state_get_format(sd_state, CCS_PAD_SRC,
++						    CCS_STREAM_META);
 +
-+.. _media_subdev_config_model_common_raw_sensor_subdev:
++	code = fmt ? fmt->code : 0;
 +
-+.. kernel-figure:: common-raw-sensor.svg
-+    :alt:    common-raw-sensor.svg
-+    :align:  center
++	meta_fmt->width = pix_fmt->width;
++	meta_fmt->height = ccs_embedded_data_lines(sensor);
 +
-+    **Common raw sensor sub-device with two pads**
++	csi_format = ccs_validate_csi_data_format(sensor, pix_fmt->code);
 +
-+Routes
-+^^^^^^
++	switch (csi_format->compressed) {
++	case 8:
++		meta_fmt->code = MEDIA_BUS_FMT_META_8;
++		break;
++	case 10:
++		meta_fmt->code = MEDIA_BUS_FMT_META_10;
++		break;
++	case 12:
++		meta_fmt->code = MEDIA_BUS_FMT_META_12;
++		break;
++	case 14:
++		meta_fmt->code = MEDIA_BUS_FMT_META_14;
++		break;
++	default:
++		WARN_ON(1);
++		return 0;
++	}
 +
-+A sub-device conforming to common raw camera sensor model implements the
-+following routes.
++	meta_out_fmt->width = meta_fmt->width;
++	meta_out_fmt->height = meta_fmt->height;
++	meta_out_fmt->code = meta_fmt->code;
 +
-+.. flat-table:: Routes
-+    :header-rows: 1
++	if (fmt)
++		*fmt = *meta_out_fmt;
 +
-+    * - Sink pad/stream
-+      - Source pad/stream
-+      - Static (X/M(aybe)/-)
-+      - Mandatory (X/-)
-+      - Synopsis
-+    * - 1/0
-+      - 0/0
-+      - X
-+      - X
-+      - Image data
-+    * - 2/0
-+      - 0/1
-+      - M
-+      - \-
-+      - Embedded data
++	return 0;
++}
 +
-+Support for the embedded data stream is optional. Drivers supporting the
-+embedded data stream may allow disabling and enabling the route.
+ static int ccs_set_format(struct v4l2_subdev *subdev,
+ 			  const struct v4l2_subdev_client_info *ci,
+ 			  struct v4l2_subdev_state *sd_state,
+@@ -2271,10 +2409,21 @@ static int ccs_set_format(struct v4l2_subdev *subdev,
+ 	struct ccs_subdev *ssd = to_ccs_subdev(subdev);
+ 	struct v4l2_rect *crop;
+ 
++	if (ssd == sensor->src && fmt->pad == CCS_PAD_META)
++		return ccs_get_format(subdev, sd_state, fmt);
 +
-+Sensor pixel array size, cropping and binning
-+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++	if (ssd == sensor->src && fmt->stream == CCS_STREAM_META) {
++		ccs_set_format_meta(subdev, sd_state, &fmt->format);
 +
-+The sensor's pixel array is divided into one or more areas. The areas arou=
-nd the
-+the visible pixel area in the pixel array, usually one or more sides, may
-+contain optical black pixels, dummy pixels and other non-image pixels. The=
- full
-+size of the pixel array, including pixels that cannot be captured, is conv=
-eyed
-+by the format on (pad, stream) pair 1/0.
++		return 0;
++	}
 +
-+Capturing the non-visible pixels outside the visible pixel area may be sup=
-ported
-+by the sensor. This area corresponds to the ``V4L2_SEL_TGT_CROP_BOUNDS``
-+selection target on (pad, stream) pair 1/0. Non-visible pixels may include
-+optical black pixels, dummy pixels or other non-visible pixels. The visible
-+pixel area corresponds to the ``V4L2_SEL_TGT_CROP_DEFAULT`` selection targ=
-et on
-+(pad, stream) pair 1/0.
+ 	if (fmt->pad == ssd->source_pad) {
+ 		int rval;
+ 
+ 		rval = ccs_set_format_source(subdev, ci, sd_state, fmt);
++		if (ccs_embedded_data_lines(sensor) && ssd == sensor->src)
++			ccs_set_format_meta(subdev, sd_state, NULL);
+ 
+ 		return rval;
+ 	}
+@@ -2526,6 +2675,12 @@ static int ccs_sel_supported(struct v4l2_subdev *subdev,
+ 	struct ccs_sensor *sensor = to_ccs_sensor(subdev);
+ 	struct ccs_subdev *ssd = to_ccs_subdev(subdev);
+ 
++	if (sel->stream != CCS_STREAM_PIXEL)
++		return -EINVAL;
 +
-+A rectangle within the pixel array contains the visible pixels. Capturing =
-the
-+non-visible pixels outside the visible pixel area may be supported by the
-+sensor. The visible pixel area corresponds to the ``V4L2_SEL_TGT_CROP_DEFA=
-ULT``
-+selection target on (pad, stream) pair 1/0.
++	if (sel->pad == CCS_PAD_META)
++		return -EINVAL;
 +
-+Sensors can perform multiple operations that affect the output image size.=
- The first
-+of these is the analogue crop. Analogue crop limits the area of the pixel =
-array
-+which the sensor will read, affecting sensor timing as well. The granulari=
-ty of
-+the analogue crop configuration varies greatly across sensors: some sensors
-+support only a few different analogue crop configurations whereas others m=
-ay
-+support anything divisible by a given number of pixels. The analogue crop
-+configuration corresponds to the ``V4L2_SEL_TGT_CROP`` selection target on=
- (pad,
-+stream) pair 1/0. The default analogue crop rectangle corresponds to the v=
-isible
-+pixel area.
+ 	/* We only implement crop in three places. */
+ 	switch (sel->target) {
+ 	case V4L2_SEL_TGT_CROP:
+@@ -2575,7 +2730,8 @@ static int ccs_set_crop(struct v4l2_subdev *subdev,
+ 
+ 	if (sel->pad == ssd->sink_pad) {
+ 		struct v4l2_mbus_framefmt *mfmt =
+-			v4l2_subdev_state_get_format(sd_state, sel->pad);
++			v4l2_subdev_state_get_format(sd_state, sel->pad,
++						     CCS_STREAM_PIXEL);
+ 
+ 		src_size.width = mfmt->width;
+ 		src_size.height = mfmt->height;
+@@ -2637,7 +2793,9 @@ static int ccs_get_selection(struct v4l2_subdev *subdev,
+ 		} else if (sel->pad == ssd->sink_pad) {
+ 			struct v4l2_mbus_framefmt *sink_fmt =
+ 				v4l2_subdev_state_get_format(sd_state,
+-							     ssd->sink_pad);
++							     ssd->sink_pad,
++							     CCS_STREAM_PIXEL);
 +
-+In the next step, binning is performed on the image data read from camera
-+sensor's pixel array, as determined by the analogue crop configuration. En=
-abling
-+binning will effectively result in an image smaller than the original by g=
-iven
-+binning factors horizontally and vertically. Typical values are 1/2 and 1/=
-3 but
-+others may well be supported by the hardware as well.
+ 			sel->r.top = sel->r.left = 0;
+ 			sel->r.width = sink_fmt->width;
+ 			sel->r.height = sink_fmt->height;
+@@ -2723,6 +2881,18 @@ static int ccs_get_frame_desc(struct v4l2_subdev *subdev, unsigned int pad,
+ 	entry++;
+ 	desc->num_entries++;
+ 
++	if (ccs_embedded_data_lines(sensor)) {
++		struct v4l2_mbus_framefmt *meta_out_fmt =
++			v4l2_subdev_state_get_format(sd_state, CCS_PAD_SRC,
++						     CCS_STREAM_META);
 +
-+Sub-sampling follows binning. Sub-sampling, like binning, reduces the size=
- of
-+the image by including only a subset of samples read from the sensor's pix=
-el
-+matrix, typically every n'th pixel horizontally and vertically, taking the
-+sensor's color pattern into account. Sub-sampling is generally configurable
-+separately horizontally and vertically.
++		entry->pixelcode = meta_out_fmt->code;
++		entry->stream = CCS_STREAM_META;
++		entry->bus.csi2.dt = MIPI_CSI2_DT_EMBEDDED_8B;
++		entry++;
++		desc->num_entries++;
++	}
 +
-+The combined effect of binning and sub-sampling is configured using the
-+``V4L2_SEL_TGT_COMPOSE`` rectangle, relative to the analogue crop rectangl=
-e, on
-+(pad, stream) pair 1/0. The driver implementation determines how to config=
-ure
-+binning and sub-sampling to achieve the desired size.
+ 	v4l2_subdev_unlock_state(sd_state);
+ 
+ 	return 0;
+@@ -3063,7 +3233,8 @@ static int ccs_init_subdev(struct ccs_sensor *sensor,
+ 	ssd->sensor = sensor;
+ 
+ 	ssd->npads = num_pads;
+-	ssd->source_pad = num_pads - 1;
++	ssd->source_pad =
++		ssd == sensor->pixel_array ? CCS_PA_PAD_SRC : CCS_PAD_SRC;
+ 
+ 	v4l2_i2c_subdev_set_name(&ssd->sd, client, sensor->minfo.name, name);
+ 
+@@ -3077,6 +3248,10 @@ static int ccs_init_subdev(struct ccs_sensor *sensor,
+ 		ssd->sd.owner = THIS_MODULE;
+ 		ssd->sd.dev = &client->dev;
+ 		v4l2_set_subdevdata(&ssd->sd, client);
++	} else {
++		ssd->sd.flags |= V4L2_SUBDEV_FL_STREAMS;
++		ssd->pads[CCS_PAD_META].flags =
++			MEDIA_PAD_FL_SINK | MEDIA_PAD_FL_INTERNAL;
+ 	}
+ 
+ 	rval = media_entity_pads_init(&ssd->sd.entity, ssd->npads, ssd->pads);
+@@ -3102,9 +3277,9 @@ static int ccs_init_state(struct v4l2_subdev *sd,
+ 	unsigned int pad = ssd == sensor->pixel_array ?
+ 		CCS_PA_PAD_SRC : CCS_PAD_SINK;
+ 	struct v4l2_mbus_framefmt *fmt =
+-		v4l2_subdev_state_get_format(sd_state, pad);
++		v4l2_subdev_state_get_format(sd_state, pad, CCS_STREAM_PIXEL);
+ 	struct v4l2_rect *crop =
+-		v4l2_subdev_state_get_crop(sd_state, pad);
++		v4l2_subdev_state_get_crop(sd_state, pad, CCS_STREAM_PIXEL);
+ 
+ 	ccs_get_native_size(ssd, crop);
+ 
+@@ -3116,7 +3291,8 @@ static int ccs_init_state(struct v4l2_subdev *sd,
+ 	if (ssd == sensor->pixel_array)
+ 		return 0;
+ 
+-	fmt = v4l2_subdev_state_get_format(sd_state, CCS_PAD_SRC);
++	fmt = v4l2_subdev_state_get_format(sd_state, CCS_PAD_SRC,
++					   CCS_STREAM_PIXEL);
+ 	fmt->code = ssd == sensor->src ?
+ 		sensor->csi_format->code : sensor->internal_csi_format->code;
+ 	fmt->field = V4L2_FIELD_NONE;
+@@ -3126,6 +3302,47 @@ static int ccs_init_state(struct v4l2_subdev *sd,
+ 	return 0;
+ }
+ 
++static int ccs_src_init_state(struct v4l2_subdev *sd,
++			      struct v4l2_subdev_state *sd_state)
++{
++	struct v4l2_subdev_route routes[] = {
++		{
++			.sink_pad = CCS_PAD_SINK,
++			.source_pad = CCS_PAD_SRC,
++			.source_stream = CCS_STREAM_PIXEL,
++			.flags = V4L2_SUBDEV_ROUTE_FL_ACTIVE,
++		}, {
++			.sink_pad = CCS_PAD_META,
++			.source_pad = CCS_PAD_SRC,
++			.source_stream = CCS_STREAM_META,
++			.flags = V4L2_SUBDEV_ROUTE_FL_ACTIVE,
++		}
++	};
++	struct v4l2_subdev_krouting routing = {
++		.routes = routes,
++		.num_routes = 1,
++	};
++	struct ccs_subdev *ssd = to_ccs_subdev(sd);
++	struct ccs_sensor *sensor = ssd->sensor;
++	int rval;
 +
-+The digital crop operation takes place after binning and sub-sampling. It =
-is
-+configured by setting the ``V4L2_SEL_TGT_CROP`` rectangle on (pad, stream)=
- pair
-+0/0. The resulting image size is further output by the sensor on the senso=
-r's
-+data interface.
++	if (ccs_embedded_data_lines(sensor))
++		routing.num_routes++;
 +
-+The sensor's output mbus code is configured by setting the format on the (=
-pad,
-+stream) pair 0/0. When setting the format, always use the same width and h=
-eight
-+as for the digital crop setting.
++	rval = v4l2_subdev_set_routing(sd, sd_state, &routing);
++	if (rval)
++		return rval;
 +
-+Drivers may only support some or even none of these configurations, in whi=
-ch
-+case they do not expose the corresponding selection rectangles. If any sel=
-ection
-+targets are omitted, the further selection rectangle or format is instead
-+related to the previous implemented selection rectangle. For instance, if =
-the
-+sensor supports binning but not analogue crop, then the binning configurat=
-ion
-+(``V4L2_SEL_TGT_COMPOSE`` selection target) is done in relation to the vis=
-ible
-+pixel area (``V4L2_SEL_TGT_CROP_DEFAULT`` selection target).
++	rval = ccs_init_state(sd, sd_state);
++	if (rval)
++		return rval;
 +
-+Also refer to :ref:`Selection targets <v4l2-selection-targets-table>`.
++	if (ccs_embedded_data_lines(sensor))
++		ccs_set_format_meta(sd, sd_state, NULL);
 +
-+.. flat-table:: Selection targets on pads
-+    :header-rows: 1
++	return 0;
++}
 +
-+    * - Pad/Stream
-+      - Selection target/format
-+      - Mandatory (X/-)
-+      - Modifiable (X/-)
-+      - Synopsis
-+    * - 1/0
-+      - Format
-+      - X
-+      - \-
-+      - The width and the height fields indicates the full size of the phy=
-sical
-+        pixel array, including non-visible pixels and pixels that cannot be
-+        captured. The media bus code of this format reflects the native pi=
-xel
-+        depth of the sensor.
-+    * - 1/0
-+      - ``V4L2_SEL_TGT_CROP_BOUNDS``
-+      - X
-+      - \-
-+      - The width and the height fields indicates the full size of the pix=
-el
-+        array that can be captured, including non-visible pixels. Should t=
-he
-+        shape of the pixel array not be a rectangle, this rectangle is the
-+        smallest possible rectangle that covers all capturable pixels of t=
-he
-+        pixel array. This rectangle is relative to the format on the same =
-(pad,
-+        stream).
-+    * - 1/0
-+      - ``V4L2_SEL_TGT_CROP_DEFAULT``
-+      - X
-+      - \-
-+      - The visible pixel area. This rectangle is relative to the format o=
-n the
-+        same (pad, stream).
-+    * - 1/0
-+      - ``V4L2_SEL_TGT_CROP``
-+      - \-
-+      - X
-+      - Analogue crop. Analogue crop typically has a coarse granularity. T=
-his
-+        rectangle is relative to the format on the same (pad, stream).
-+    * - 1/0
-+      - ``V4L2_SEL_TGT_COMPOSE``
-+      - \-
-+      - \-
-+      - Binning and sub-sampling. This rectangle is relative to the
-+        ``V4L2_SEL_TGT_CROP`` rectangle on the same (pad, stream). The
-+        combination of binning and sub-sampling is expressed with this sel=
-ection
-+        target.
-+    * - 2/0
-+      - Format
-+      - X
-+      - \-
-+      - Embedded data format.
-+    * - 0/0
-+      - ``V4L2_SEL_TGT_CROP``
-+      - \-
-+      - X
-+      - Digital crop. This rectangle is relative to the ``V4L2_SEL_TGT_COM=
-POSE``
-+        rectangle on (pad, stream) pair 1/0.
-+    * - 0/0
-+      - Format
-+      - X
-+      - X
-+      - Image data source format. Always assign the width and height field=
-s of
-+        the format to the same values than for the ``V4L2_SEL_TGT_CROP``
-+        rectangle on (pad, stream) pair 0/0. The media bus code reflects t=
-he
-+        pixel data output of the sensor. Setting the media bus code on thi=
-s pad
-+        configures the output format.
-+    * - 0/1
-+      - Format
-+      - X
-+      - \-
-+      - Embedded data source format.
+ static const struct v4l2_subdev_video_ops ccs_video_ops = {
+ 	.s_stream = v4l2_subdev_s_stream_helper,
+ 	.pre_streamon = ccs_pre_streamon,
+@@ -3138,6 +3355,14 @@ static const struct v4l2_subdev_pad_ops ccs_pad_ops = {
+ 	.set_fmt = ccs_set_format,
+ 	.get_selection = ccs_get_selection,
+ 	.set_selection = ccs_set_selection,
++};
 +
-+Embedded data
-+^^^^^^^^^^^^^
++static const struct v4l2_subdev_pad_ops ccs_src_pad_ops = {
++	.enum_mbus_code = ccs_enum_mbus_code,
++	.get_fmt = ccs_get_format,
++	.set_fmt = ccs_set_format,
++	.get_selection = ccs_get_selection,
++	.set_selection = ccs_set_selection,
+ 	.enable_streams = ccs_enable_streams,
+ 	.disable_streams = ccs_disable_streams,
+ 	.get_frame_desc = ccs_get_frame_desc,
+@@ -3154,6 +3379,12 @@ static const struct v4l2_subdev_ops ccs_ops = {
+ 	.sensor = &ccs_sensor_ops,
+ };
+ 
++static const struct v4l2_subdev_ops ccs_src_ops = {
++	.video = &ccs_video_ops,
++	.pad = &ccs_src_pad_ops,
++	.sensor = &ccs_sensor_ops,
++};
 +
-+The embedded data stream is produced by the sensor when the corresponding =
-route
-+is enabled. The embedded data route may also be immutable or not exist at =
-all,
-+in case the sensor (or the driver) does not support it.
-+
-+Generally the sensor embedded data width is determined by the width of the=
- image
-+data whereas the number of lines are constant for the embedded data. The u=
-ser
-+space may obtain the size of the embedded data once the image data size on=
- the
-+source pad has been configured.
-+
-+Also see :ref:`media_using_camera_sensor_drivers_embedded_data`.
-diff --git a/drivers/media/v4l2-core/v4l2-ctrls-defs.c b/drivers/media/v4l2=
--core/v4l2-ctrls-defs.c
-index e6c9373802ae..da1d0e530d29 100644
---- a/drivers/media/v4l2-core/v4l2-ctrls-defs.c
-+++ b/drivers/media/v4l2-core/v4l2-ctrls-defs.c
-@@ -1184,6 +1184,7 @@ const char *v4l2_ctrl_get_name(u32 id)
- 	case V4L2_CID_TEST_PATTERN:		return "Test Pattern";
- 	case V4L2_CID_DEINTERLACING_MODE:	return "Deinterlacing Mode";
- 	case V4L2_CID_DIGITAL_GAIN:		return "Digital Gain";
-+	case V4L2_CID_CONFIG_MODEL:		return "Sub-device Configuration Model";
-=20
- 	/* DV controls */
- 	/* Keep the order of the 'case's the same as in v4l2-controls.h! */
-@@ -1517,6 +1518,7 @@ void v4l2_ctrl_fill(u32 id, const char **name, enum v=
-4l2_ctrl_type *type,
- 	case V4L2_CID_DV_RX_POWER_PRESENT:
- 		*type =3D V4L2_CTRL_TYPE_BITMASK;
- 		break;
-+	case V4L2_CID_CONFIG_MODEL:
- 	case V4L2_CID_CFA_PATTERN_FLIP:
- 		*flags |=3D V4L2_CTRL_FLAG_READ_ONLY;
- 		*type =3D V4L2_CTRL_TYPE_BITMASK;
-diff --git a/include/uapi/linux/v4l2-controls.h b/include/uapi/linux/v4l2-c=
-ontrols.h
-index b09a78207aa0..2ab4b9bb5b19 100644
---- a/include/uapi/linux/v4l2-controls.h
-+++ b/include/uapi/linux/v4l2-controls.h
-@@ -1291,6 +1291,9 @@ enum v4l2_jpeg_chroma_subsampling {
- #define V4L2_CID_TEST_PATTERN			(V4L2_CID_IMAGE_PROC_CLASS_BASE + 3)
- #define V4L2_CID_DEINTERLACING_MODE		(V4L2_CID_IMAGE_PROC_CLASS_BASE + 4)
- #define V4L2_CID_DIGITAL_GAIN			(V4L2_CID_IMAGE_PROC_CLASS_BASE + 5)
-+#define V4L2_CID_CONFIG_MODEL			(V4L2_CID_IMAGE_PROC_CLASS_BASE + 6)
-+
-+#define V4L2_CONFIG_MODEL_COMMON_RAW_SENSOR	(1U << 0)
-=20
- /*  DV-class control IDs defined by V4L2 */
- #define V4L2_CID_DV_CLASS_BASE			(V4L2_CTRL_CLASS_DV | 0x900)
---=20
+ static const struct media_entity_operations ccs_entity_ops = {
+ 	.link_validate = v4l2_subdev_link_validate,
+ };
+@@ -3162,8 +3393,8 @@ static const struct v4l2_subdev_internal_ops ccs_internal_ops = {
+ 	.init_state = ccs_init_state,
+ };
+ 
+-static const struct v4l2_subdev_internal_ops ccs_internal_src_ops = {
+-	.init_state = ccs_init_state,
++static const struct v4l2_subdev_internal_ops ccs_src_internal_ops = {
++	.init_state = ccs_src_init_state,
+ 	.registered = ccs_registered,
+ 	.unregistered = ccs_unregistered,
+ };
+@@ -3305,8 +3536,8 @@ static int ccs_probe(struct i2c_client *client)
+ 
+ 	sensor->src = &sensor->ssds[sensor->ssds_used];
+ 
+-	v4l2_i2c_subdev_init(&sensor->src->sd, client, &ccs_ops);
+-	sensor->src->sd.internal_ops = &ccs_internal_src_ops;
++	v4l2_i2c_subdev_init(&sensor->src->sd, client, &ccs_src_ops);
++	sensor->src->sd.internal_ops = &ccs_src_internal_ops;
+ 
+ 	sensor->regulators = devm_kcalloc(&client->dev,
+ 					  ARRAY_SIZE(ccs_regulators),
+@@ -3573,12 +3804,20 @@ static int ccs_probe(struct i2c_client *client)
+ 		goto out_cleanup;
+ 	}
+ 
+-	rval = ccs_init_subdev(sensor, sensor->scaler, " scaler", 2,
++	rval = ccs_init_subdev(sensor, sensor->scaler, " scaler",
++			       sensor->ssds_used != CCS_SUBDEVS ?
++			       CCS_PADS_NOMETA :
++			       ccs_embedded_data_lines(sensor) ?
++			       CCS_PADS : CCS_PADS_NOMETA,
+ 			       MEDIA_ENT_F_PROC_VIDEO_SCALER,
+ 			       "ccs scaler mutex", &scaler_lock_key);
+ 	if (rval)
+ 		goto out_cleanup;
+-	rval = ccs_init_subdev(sensor, sensor->binner, " binner", 2,
++	rval = ccs_init_subdev(sensor, sensor->binner, " binner",
++			       sensor->ssds_used == CCS_SUBDEVS ?
++			       CCS_PADS_NOMETA :
++			       ccs_embedded_data_lines(sensor) ?
++			       CCS_PADS : CCS_PADS_NOMETA,
+ 			       MEDIA_ENT_F_PROC_VIDEO_SCALER,
+ 			       "ccs binner mutex", &binner_lock_key);
+ 	if (rval)
+diff --git a/drivers/media/i2c/ccs/ccs.h b/drivers/media/i2c/ccs/ccs.h
+index df044dbde23f..122287ab5399 100644
+--- a/drivers/media/i2c/ccs/ccs.h
++++ b/drivers/media/i2c/ccs/ccs.h
+@@ -176,11 +176,18 @@ struct ccs_csi_data_format {
+ #define CCS_SUBDEVS			3
+ 
+ #define CCS_PA_PAD_SRC			0
+-#define CCS_PAD_SINK			0
+-#define CCS_PAD_SRC			1
+-#define CCS_PADS			2
++enum {
++	CCS_PAD_SINK,
++	CCS_PAD_SRC,
++	CCS_PAD_META,
++	CCS_PADS_NOMETA = CCS_PAD_META,
++	CCS_PADS,
++};
+ 
+-#define CCS_STREAM_PIXEL		0
++enum {
++	CCS_STREAM_PIXEL,
++	CCS_STREAM_META,
++};
+ 
+ struct ccs_binning_subtype {
+ 	u8 horizontal:4;
+-- 
 2.47.3
 
