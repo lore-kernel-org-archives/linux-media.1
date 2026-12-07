@@ -1,79 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.180
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796637030;
-	b=o0i1ggxZdgUVUdFBlIQGEy9b7CpB8ZpJBddw9mLuRaF5VNeI76lyXTR+X7fi+CsoAGYU
-	 BX98SEthv1g2x/jnctXf44nqsMpfrN5xU0wLtdfCkpMxgNoO7qEj+RAy8X8iaHAq8Ttlq
-	 itoq5OFtzaepyQRwOVJTaGIvDjXTirTP5d6LvlxuxAc7+AmLMTsYaaci9QaEViYcdFWQ5
-	 wveSo1xSzpyUh1+AbwY8qM5pqWeg6hoKbJYkVkNEfiMTsGj55nClPcCC/3nW8IqUs2d8r
-	 G5HT2DXLMAtiaXA651vZOJTC70nqMhTZ+ou3DjyqSm1nZapwTDqA2z8l55tM+5ZFcrw==
+	t=1796637620;
+	b=ZJT8BBdmJSoLJQX7HakLE2gg839uDXK/T0kK0r0l22qCYSlkIxzouSx5smRNvpV8olIo
+	 /xOlgSkugNSHLcNPj3P6xm0GOFIp5jjk7gbZkwIin9VzAMd778G7L+azayqxOMgeq6gRm
+	 iPLiKO/Srf5LeXpKpKiMeuQC9SfYB7mrrLJvFQMTRyKXmGFiikeD/ZJAgmPbuzNOKSZ5r
+	 tYkSiX7B9VUKF6rG7yLLTLhgAZlSodsqoJdBvT62aXndsLlcKGnrFBloM7hhOci3TS8nY
+	 Mv5Bx19go3kBHjKXze9ro+Bpy41dtEBjWbbxWAJG7g03Y5GNkXyxNhA6LGQYHocT9Lg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796637030;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=VUJ/fAr6VNMby11/vpzUa83loyeR1QjtR4arNWqG7FM=;
-	b=wkpVUlfiaMMetOv2mXuvIFsq2KShde54fFKS1iHGAGKxdLYoIwmeDuITMlbePqqGhP2+
-	 mWAO/+R6GhC6iQfbslrRLOnbiATe9ssjliPO1YAEU+KB8sejkapOpGCmU47B1WRvgHDaq
-	 9s+kg5Iiu3wC8D2//JiN3uCaYnwB+PCVKX0N+zt/LMsNrJjbyM1YeVQl4t/r+OJ49vh8Q
-	 vJhpiIwhyAGprHQzo9vFckAB651pLmR0HDLWE+QUjco2pvNjA3FKarJ9+Ef178vL/KthA
-	 pQ/UdfpKq/5aHPi+Trc3AOwQER/qVq2FR8/JhNuRR02cZRze69FxFX+4YUPXvmWnQAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796637620;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=1xrWHLJrw+D+Oi+2k1y0sDE/9ibjFiIDkHBTmkE7CLI=;
+	b=dh3/MV0sBKYOOImHSEodK7CfY98i9gAmUkTs6hzdtXlpgwTZZf94sNt3IIohhlCWG16P
+	 +OUJGVXqBsX9pT1KA4CW+VU/RLNa1vd8RWNpcnPjqlTeg6j5AzC4UKZhIeXI0Zmbm0I5V
+	 NydRpWBFPAMRiRaGIHIwfYuBrHD46imu/ygxFt61MS3EkjUnkTE53TZ2mx3FXJFKfnmhy
+	 IasNacPrUPAc/IRAsbcSK+no2B8WQI5+CFpe7NWXysNhNTT7sXw1H5zP32UC44I8GpMlh
+	 w/D931v17kUGeRgEu2gi1kQQVPoKc5U1/Ux9QkxsGJnEE9z65hodOXvqHFBfaBdtS1g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Se3di+K3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A37606A31F;
-	Mon,  7 Dec 2026 09:50:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Se3di+K3
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796637030;
-	b=0umV5HOCfUBQKVCSOXEe0JkQgB4mS9cQG3ZesQt88P7xdDI+K+tXmJyCzTUDPOgdT7WH
-	 CYhBjTvcOVFtwh15VRnFhtCDPBrTDZAiCKGjxMZqZX+sVgKCled6Aer4DvKeI67jhKY4J
-	 pHhWnAhFtSAe5vN1gU670JkIEv70GwTYym03LAweUO73obKWqPEE10NXDCPlee3/0SYcK
-	 tAg6LVZEFGfiNmrVG4XnA9qSYwbWn3mKwlhucJVQ5gJDqobp/O+cYty/UREjah1i0w4VY
-	 U4hnnlyOrrumRB4v5aX/J7+LUvERUCd6w5mAc3KSDLp9TYCgcYgf/cduhGEj5Oo9IZw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796637030;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=VUJ/fAr6VNMby11/vpzUa83loyeR1QjtR4arNWqG7FM=;
-	b=V7XCuUKXsM1+1ayNur3VcF7XuhWAR1NurHvyPCz6jMlUPmZ4anaqJ8h5cqLfv2/UVJut
-	 HiA3STzSkLDRLj8ZEXwnNsuTGK4IVqTRc+MuguQCiqmQ3vFpdle0aAN//ItqeFxkId1xi
-	 UH58a8oDSXvMOZ6G1AZYDarKnhkCsTfZHhcfkHWDsW/hAwHeWlyJJr4Dy0r3ve79g8+Wt
-	 f438vugKnkWHWl8DoZARAIcQLYYaQzY8KaGsloal26nvkHjr6Kw/MKAuGdnfmYlP/xo8Y
-	 +Q0cm0GtUm+9cjzNuPrUKZ0p6sqUOPBVHV1NTPewX0xI75J+DSJJyZBucOMF0BZpkKg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dW5ylOYQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E7D8F1F00936;
-	Mon,  7 Dec 2026 09:50:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796637030;
-	bh=VUJ/fAr6VNMby11/vpzUa83loyeR1QjtR4arNWqG7FM=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Se3di+K3QeV+rT48ncknmFClY+buRXycrn2+qMwVc/opuYyUBKItOZDAaJDsiGO9E
-	 YsNZYYTE4P64BAbd0S2U1jAf3bFqa/ko2+pM/sJU4noVXU8vLF/JrM2/i91A/tzbnJ
-	 9x64B7Jx18S3GeWKZnikslkp4n7nWPCSDFAi4PmCkMSOCP1uSFUM+4jIrOIx4S7Yxb
-	 KLe934QzpOs1E3nlqjvjHJqYqAxk6fh3FQ42gAyXWgR0ZgsazMaZLwfqpFCdw7gdCV
-	 +iGPmvo+xRhy16o8l8c5Mo8fF9vR6y5aMqeQS6XaeIUJLtVD9mfEf1HYGSzcLdq7hE
-	 HH8Nsd2/hoPDQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4317850C11;
-	Mon,  7 Dec 2026 09:50:29 +0000 (UTC)
-From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
-Subject: [PATCH RESEND v4 0/2] ir: support IR for Amlogic A9 SoC
-Date: Mon, 07 Dec 2026 09:50:21 +0000
-Message-Id: <20261207-a9-ir-v4-0-59697b0e7109@amlogic.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28F44606A32F
+	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 10:00:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28F44606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dW5ylOYQ
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-3874781f6easo437425eec.3
+        for <linux-media@vger.kernel.org>; Mon, 07 Dec 2026 02:00:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796637619; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VJXeAGnU0V2ocWIBb5j+HemHynBMMKSYx1iXmIrUTBycT5peyE4inGaKbO5QxIG/ch
+         q72vcj+cgFh8FV6+ZT3Q/IqYI/tFaPGiL7QI+YqdGbnmjIpFPfiiwHVR7z1cSEwngW6w
+         n9YFg1Fp1HHs+wMUdFO7X21RMF4rxHHNXpVWoS4ih4MFsH1odr1eh2Vq2x338ar7dpIx
+         HwVmSnBwuNfv0pr4Dm8BtGYkKMOAwai/i2uM/Fi55uwz8VT4pzIbGnl/ctXsHez/5rdi
+         0+Fn8w8xxeL0cTEblhCKkfeduLLDWziA+0RZkEldgIXjtPqCVP6RucAX1Amz9TV2T7Fx
+         /oCw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=1xrWHLJrw+D+Oi+2k1y0sDE/9ibjFiIDkHBTmkE7CLI=;
+        fh=Gna6FNXyY5LolU1wEyQNn7JJSJyNAcOsggojQofvDZc=;
+        b=SfQjRuJ9B1ZzSaDY5cyTUw7y9Mfzym7awyng7CFnywSeAa5QUnTDrNMf6duLMyhU6v
+         m1dXh5pNgwT09mrKHdIc06VPR9HuapDNlbaCvPnPprPHk2UrUhfVQzW+soYT4csAVCRY
+         UJm+JPZ2j6Df/cGcvm3S54oLv8PMtnJyDeo1+WvA5t2B0IIGJxABpBIz9y2redvIfh9m
+         xlX81rGMKriVzSutwnVh5r51alM4pRxzGdJneltpkm3zyOsF6D1QrxdKETFpOzS/7/K2
+         DwqPSuHO+Yc99GSgo8X8AU3B+PoEKM3IKj73I5x2dXTYQCQ0qX1rKHDJty6Yc79xkj5o
+         oFJQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796637619; x=1797242419; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1xrWHLJrw+D+Oi+2k1y0sDE/9ibjFiIDkHBTmkE7CLI=;
+        b=dW5ylOYQQhfFKdVB/gfEoMZEcWcEZcfIrbbWkJNVko9EtAB8Tkka1Opjdms+n2WNMb
+         w9IXVWlYwPy7qDALVxYR48KGtmX1RRY6i3cZa14accSNjECK267ln1TMlxq3hbNy/33d
+         Pd5e3jIxTozH1MsPahOBt+745HwSeiSMgFXXV+5id0jkQM0Np6UaOOmSJBVKaTxPcXpx
+         eH10mQ6zeTYse0oO+WWOWv47Wm6tyFJqZO/wCiCaGEPrF0TtoAqUf5Yj6czzfpVnG5KK
+         337bbbCzSeNOrqnxlwqC6oZ6ou+C7yMkqfcNk2MJbjHweVMWG+LRi9lXfKU4H88ecIOr
+         EXUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796637619; x=1797242419;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=1xrWHLJrw+D+Oi+2k1y0sDE/9ibjFiIDkHBTmkE7CLI=;
+        b=fQk33Ulqe6dv2TMxhtGJ4LmG2PY8FnXhkLr8SQ29mrGL3YcasDE/7Gha4XPK8BvhcT
+         3kEY/bBBkf1F2Xa2ythwiySS3gAUHgqjX2sizJykY7wQUXeKJX0R3IQ5aWEK+iYfZPgF
+         4eGbRZ69NOqg6sGIpPdhOCXuyiVIfst+Jdr0Y7m6rCT12nkkynrvpFcOOfVKcqFRfuPh
+         E+OKdJKTiwP52hEznYEda8hhN/jvexBpZtCNPHyuSQQ+Vl+Nn1O2IagWKSRHgwKOZfOe
+         gRtKHL6AT+Ewg6KTaJlaj1VrALVFiQqUEnD89eCCcaA8Nbx0c93G1riJ0d4lXPV929Xx
+         auqg==
+X-Gm-Message-State: AB4q+uHlbpJhymDx6asxkM9szCYSfHxmorbX20CSClFk/e/RW4v3aAVn
+	17wCDiec1rjQUQmxwGyk0E65W4cunjytPrKz03BLlT7vZOBirJ3hK3eoP9wWkeqxGZ2qjHkS4mf
+	Wzs6XrnF5brHtNhSZgqNlzKYYbR2OvCLCWVEksJI=
+X-Gm-Gg: AZFdTZdeZZzd2QGEyqnWrwPI6cuzcVw48C/xiKb7MtduRxEvYU1B66WpL6yPu1Hz2G7
+	L4P5iSI8SHOVzE0IA9Op4+E7ETOQwRKwmYXB4/s+m1M7tjbYPiM1+xOm5DXtiEVNfe/mhdKnwSY
+	VRE8k27ea9XHqDn/K7ZlfFRxdYqUJPqv/RVgxlJEs+buaTW7/2j5j0yGe6UfbgY6JwRlj4SoP05
+	T9RqM00ad8Uck2SAbGAT56OWpgGmaE1eaQkm30UM22iOtKhYEL8/QLL3NgIj2PVgnTag0C4fCG5
+	65Uf9yeRXQ+4UutkESgfvpOcvSwrR9ItaUSef+8Ocw4UUTt0jicQxglAbtL9QW7DrKC4E7ebrZM
+	8O+8uAB0/fHcAw9W8Wv/eocQtCRtpDbpuric=
+X-Received: by 2002:a05:693c:8808:10b0:389:9ecb:135c with SMTP id
+ 5a478bee46e88-3899ecb177cmr3020681eec.0.1796637618414; Mon, 07 Dec 2026
+ 02:00:18 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,63 +99,55 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Xianwei Zhao <xianwei.zhao@amlogic.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796637027; l=1248;
- i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
- bh=lP8dWaYvlkNxblzfl6GBLSnU86I9FtR51w4nRbCwyHs=;
- b=JO1wcHwj0NlQbzalaEoyjQZd13fHjJNEiXDZcb9pATWbhBl9Rx5pqrUCmohqKyBaCfCnNJLSt
- ogi7FXiKPiWB6pjt37XfAHwirujCOvIFyiIQgmynqwqJ7DWB1psEayn
-X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
- pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
-X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
- auth_id=578
-X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
-Reply-To: xianwei.zhao@amlogic.com
+From: Muhammed Emin Eser <ebotexo3@gmail.com>
+Date: Mon, 7 Dec 2026 11:00:07 +0100
+X-Gm-Features: Aa3M54pAGlZig_5JFuNAGfHBMMl8uv97keqfTPWPLDmCfMLiBa8O7Q2cZPPVVuk
+Message-ID: <CAKMwXoShbVKxomuFx_g0A6trik60qTSUy2t4G3=AhYFtKo4eCA@mail.gmail.com>
+Subject: [BUG] intel_skl_int3472 / ov8856: Rear camera probe fails with -5
+ (-EIO) on Dell Latitude 7350 Detachable
+To: platform-driver-x86@vger.kernel.org
+Cc: linux-media@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Document the Amlogic A9 IR controller compatible string and
-add the IR controller node for the Amlogic A9 SoC.
+Hello Linux Platform x86 & Media Maintainers,
 
-Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
----
-Changes in v4:
-- Add Neil Armstrong's Reviewed-by tag.
-- Link to v3: https://lore.kernel.org/r/20260903-a9-ir-v3-0-cd471c667c15@amlogic.com
+I am reporting a missing ACPI/INT3472 quirk for the rear-facing OV8856
+camera sensor on the Dell Latitude 7350 Detachable (Intel Core Ultra 5
+134U / Meteor Lake, IPU6-v4 [7d19]).
 
-Changes in v3:
-- Align the node of group-remote-input-ao-pins.
-- Link to v2: https://lore.kernel.org/r/20260709-a9-ir-v2-0-42c21d7a6ffc@amlogic.com
+System & Environment:
+- Hardware: Dell Inc. Latitude 7350 Detachable (CPU: Intel Core Ultra 5 134U)
+- OS: Kubuntu 26.04 LTS (Resolute)
+- Kernels tested: 7.0.0-44-generic and 7.0.0-1019-oem
+- libcamera version: v0.7.0 (using simple pipeline handler)
 
-Changes in v2:
-- Rename the IR input pinctrl group and its phandle from remote_pins to remote_input_ao_pins.
-- Link to v1: https://lore.kernel.org/r/20260706-a9-ir-v1-0-4f082ca8aaf1@amlogic.com
+Current Behavior:
+1. The front-facing camera (OVTI08F4:00 / ov08x40 on \_SB_.PC00.LNK1,
+wired via USBIO i2c-18) initializes properly and streams at 3848x2416
+via libcamera.
+2. Both front and rear cameras are enabled in BIOS Setup.
+3. The rear-facing camera (OVTI8856:00 / ov8856 on i2c_designware.1 /
+i2c-1) is detected by ACPI (status: 15) and intel-ipu6 ("Connected 2
+cameras"), along with VCM OVTI00AB:00 on usbio-i2c.0/i2c-17.
+4. However, ov8856 fails during probe with -EIO (-5):
+   ov8856 i2c-OVTI8856:00: failed to find sensor: -5
+   ov8856 i2c-OVTI8856:00: probe with driver ov8856 failed with error -5
 
----
-Xianwei Zhao (2):
-      dt-bindings: media: meson6-ir: Add Amlogic A9 IR compatible
-      arm64: dts: amlogic: a9: Add IR controller support
+Root Cause Details (ACPI & Clock/GPIO Inspection):
+- In /sys/kernel/debug/clk/clk_summary:
+  INT3472:01-clk (19200000 Hz) and INT3472:03-clk (19200000 Hz) remain
+"deviceless", whereas INT3472:02-clk is properly bound to
+i2c-OVTI08F4:00.
+- In DSDT (CDEP / DSC0), Camera 0 (OVTI8856:00) is paired with DSC0
+(INT3472:01) on I2C1 and uses VPIN virtual GPIO definitions, which
+int3472-discrete does not map to i2c-OVTI8856:00. As a result, the
+sensor's clock and reset/powerdown GPIOs are not asserted when ov8856
+probes, causing I2C communication to fail even when reloading the
+ov8856 module after boot.
 
- .../devicetree/bindings/media/amlogic,meson6-ir.yaml       |  4 ++++
- arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts    |  6 ++++++
- arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi                | 14 ++++++++++++++
- 3 files changed, 24 insertions(+)
----
-base-commit: 807a34cf91c1d91f2beb3cacef9eaa98bd56d172
-change-id: 20260706-a9-ir-354fb297e716
+Please let me know if you need the full acpidump or additional dmesg
+output to add a DMI quirk for the Dell Latitude 7350 Detachable in
+intel_skl_int3472.
 
 Best regards,
--- 
-Xianwei Zhao <xianwei.zhao@amlogic.com>
-
-
+Muhammed Emin Eser
