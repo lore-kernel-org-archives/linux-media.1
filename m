@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796647578;
-	b=b2PPT8KayQR4dktLqjh1ppzQ/+8YwTc6+TKgMkk11ZWEGw6Cldj/wbFyOTN2ipJFKM9l
-	 iaeC4qq2bA1J0FdS2HECoNA7ZwT0mHn9YhRmSW78Y6glkYMpfhPwk847KXNaCZRQR2sqN
-	 iKlWM8UVljbefqgO/nCHEwSqf+qXharojeK1C5gh3OE01EegC12uRrsN79vxIukeds4HG
-	 0SyXYf/tfNslr3KHlWcoQDBHtVmPJ8j+tGe5ch1h0SY5gvRW4ZQ+djUKHfAU+giPKcJGk
-	 QP6qZZxoTRpcxB8dVXeORp/gKo2XhFSV4J4AG38DWDzBYwyIFuq7tf+Zp6NsaZltsUA==
+	b=Ii8W/fdTraqCJa6dSjaGy6LMkzO/kkoA4anq3oRTtwBKOLOKYeOw8opAVaj0T2eSs6LN
+	 7uPGmPuXUFMZ9nfHOapa0lPx7CPgdSGtWQltMIHdb9x3czmNT8xvNbdzWd6S3EcgRyjon
+	 gG+ATiWDNfFc8yFtp2eUJhcDpWNAdNQmiVcnwum797UwxmBTAG6Bc85kVPnSft4+m2qfF
+	 Co+QkaHKz7txDkp/kjhaEITT8OOcnxXdLafnOfi7jHMac3fKYn3tM7gizM70wjpjYpOn8
+	 RMHU+g2kM88vbzIKc0AwG5rG4DLj7wdOIMPLCdfblff7JOuI/itSlvjuAR8vaLVifZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796647578;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,60 +13,60 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
 	 Organization:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=v2+JOZclatLWVqRgzq8wEwuAEZrcqZfdw62af1xsKtw=;
-	b=kcYFHi8toCt6IT5IHOWqZU+XPgBivFkzDDWGanMvB+Jyon2vUWc3v4ApegwoCTqmNDFg
-	 u0HDO8xGU/FbY4fvz7YZh4mNgZ4tWQyAgJREN9ugnsJGrIn78JTdt8VxTiqsalZz8Q/zH
-	 7m639Qg66jn280PuEhSpKnFi5uR4V4CRoXR0zmGbkpZjYJYz35hWnP6gVmV9gDxyctb/N
-	 Bh0B3URmeSalBaa1ixJaXGfTaUiPj5GD9l0sE/tln3Zjd0Atq8GHzIRzG46y0ah4xuY31
-	 uNR8m4hpTfxaXT+TmaU+OeNtquDLRoI3K6+YGBFA3qlvbxczGw5N6fsSp42U/kfnUNA==
+	bh=PeDGcz+Gpk5am7aAaSVtYkk4PWJkebrKmfYRPjCZsxM=;
+	b=UTgUfr87km7xDDRp7M90KY+7nnGHF5wt7BsY+tS3psxCK4UxSPg33TQiQNC1gnWd5Vbh
+	 oBSdkA7d9+H2YJxbt9U9FvPYYbsh0rQGMbzuo9cPBZt1IP6hnIRA7vLFqPatKtwqjvaBw
+	 ZnkwuHfVToAOPtIUYnOfYd62yGX0K0FNFjhIQHnkKi0DDVsPYh+Os8E41UUDVyBRX8pRH
+	 xkKtDpNiGn6w2V15ZLRBewKDMnWZCa8zSxJo7KIjvc2bgojLeaJaQnS58Coetxv/AsiE/
+	 WA5omymKkHh1YyA0wRg6d4Il1rz7SVLTDZZ4L8jx1Po2R0xk35YsxJ26U7G/zEe4Rgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="NsTR/QlD";
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OCLsYrNk;
 	arc=none smtp.remote-ip=198.175.65.20
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3404606A332
-	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 12:46:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3404606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B9AD606A338
+	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 12:46:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B9AD606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NsTR/QlD
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OCLsYrNk
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796647578; x=1828183578;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=v2+JOZclatLWVqRgzq8wEwuAEZrcqZfdw62af1xsKtw=;
-  b=NsTR/QlDXZdhanUi8CtKsQbfO9elIXIDnyqSk9ViI/j91GImk20o1osb
-   rGQvSkJWQ3lMgyzJRWQM8P4rYu9iZHl9JNIZPjapcB5n0rDttvcLIH81L
-   qVtMq3U0RWRtGUE8KFsGdzYxUYtEbiGjEUggk/dsxsCFtcvHGmWPF9fQT
-   UQKTozQdfPVeYQajonNllGqv/Dr7cR7JP2xbY9fuPYkynJbfNthXAe8MU
-   Hw7Q6RtXhsaz8kZG1EgJx1F1Dx5egNMWTRpe1Ug+UqMmEcl4IgL1ThH0v
-   J3+kti/LmH+nUsUF9GQpIdE7y3Lwxrv6ayJZsWZmPwQovpg9vQZgJI10q
-   g==;
-X-CSE-ConnectionGUID: Aaiy1TPXQKemT+T/XYa47Q==
-X-CSE-MsgGUID: 5G/UXgU6TmqHKa6WsNRn4A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5599567"
+  bh=PeDGcz+Gpk5am7aAaSVtYkk4PWJkebrKmfYRPjCZsxM=;
+  b=OCLsYrNkDx/eI3wpuZQDkGNQ/1wPxIdNXEHnRbxNc3xNwkWAwGPR/ui/
+   Lnf+m1ZD9wKaT09c3W5H2mz07DS1dBppZ4uer7yNwfq/vMIDQj2alS8GW
+   8ancYunI7ZR0pCo28wzg+BzPI+l+hDjhz9v83Nk38TTCDce/VgsSCUqDc
+   FAseKUUN/cwzSKYUPGbUQGjoYnhGYkJHt74GIN6tTwQWZDnon8KNaX1gV
+   0ZZ9BszZO/ttBy9U6iuNelhvTKJsbNb8/KgpL8kY9Y+6mwwr3TOpgC0kY
+   HlYuGPIGbDEyZpIqgHMiaUX1X/6E9/5cW3myH3g3h7Y2PBmKVGc8GPV73
+   A==;
+X-CSE-ConnectionGUID: 1RFyM5/8TgaX/q/OCWyGuw==
+X-CSE-MsgGUID: 8mT+EQw1QjO11bnz+GY/QA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5599580"
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5599567"
+   d="scan'208";a="5599580"
 Received: from orviesa008.jf.intel.com ([10.64.159.148])
   by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:46:15 -0800
-X-CSE-ConnectionGUID: EH+8dXc9TIafSHYG7XR8HQ==
-X-CSE-MsgGUID: 32qvR6hPRsOp8A16gKFhtA==
+X-CSE-ConnectionGUID: rBbELk7eRaysFjjYr1tAPQ==
+X-CSE-MsgGUID: 0quAPUFhTzavNFUZY+gRvw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14485546"
+   d="scan'208";a="14485548"
 Received: from conormcd-mobl2.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.228])
   by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:46:09 -0800
 Received: from punajuuri.localdomain (unknown [192.168.240.130])
-	by kekkonen.fi.intel.com (Postfix) with ESMTP id 8B24E121B4D;
+	by kekkonen.fi.intel.com (Postfix) with ESMTP id 92744121B8D;
 	Mon, 07 Dec 2026 14:46:07 +0200 (EET)
 Received: from sailus by punajuuri.localdomain with local (Exim 4.98.2)
 	(envelope-from <sakari.ailus@linux.intel.com>)
-	id 1xaY6Z-00000001HID-0Rr5;
+	id 1xaY6Z-00000001HIM-0aH0;
 	Mon, 07 Dec 2026 14:46:07 +0200
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
 From: Sakari Ailus <sakari.ailus@linux.intel.com>
@@ -102,9 +102,9 @@ Cc: hans@jjverkuil.nl,
 	Antti Laakso <antti.laakso@linux.intel.com>,
 	"Bajpai, Manik" <manik.bajpai@intel.com>,
 	Divyamani Tripathi <divyamani.tripathi@intel.com>
-Subject: [PATCH v14 52/67] media: ov2740: Add support for G_SELECTION IOCTL
-Date: Mon,  7 Dec 2026 14:45:51 +0200
-Message-ID: <20261207124606.304453-53-sakari.ailus@linux.intel.com>
+Subject: [PATCH v14 54/67] media: ov2740: Signal common raw sensor model support
+Date: Mon,  7 Dec 2026 14:45:53 +0200
+Message-ID: <20261207124606.304453-55-sakari.ailus@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207124606.304453-1-sakari.ailus@linux.intel.com>
 References: <20261207124606.304453-1-sakari.ailus@linux.intel.com>
@@ -119,58 +119,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add support for the G_SELECTION IOCTL in the ov2740 driver.
+Add support for the CONFIG_MODEL control and signal support for the common
+raw sensor model.
 
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 ---
- drivers/media/i2c/ov2740.c | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+ drivers/media/i2c/ov2740.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/media/i2c/ov2740.c b/drivers/media/i2c/ov2740.c
-index f4269e355d5d..d7bdf1b1bf5f 100644
+index fb38ab5da3aa..0762aa326883 100644
 --- a/drivers/media/i2c/ov2740.c
 +++ b/drivers/media/i2c/ov2740.c
-@@ -1131,6 +1131,32 @@ static int ov2740_set_format(struct v4l2_subdev *sd,
- 				   fmt->pad, fmt->stream);
- }
+@@ -820,7 +820,7 @@ static int ov2740_init_controls(struct ov2740 *ov2740)
+ 	int ret;
  
-+static int ov2740_get_selection(struct v4l2_subdev *sd,
-+				const struct v4l2_subdev_client_info *ci,
-+				struct v4l2_subdev_state *state,
-+				struct v4l2_subdev_selection *sel)
-+{
-+	if (!(ci && ci->caps & V4L2_SUBDEV_CLIENT_CAP_COMMON_RAW_SENSOR))
-+		return -EINVAL;
-+
-+	if (sel->stream != OV2740_STREAM_PIXEL ||
-+	    sel->pad != OV2740_PAD_PIXEL)
-+		return -EINVAL;
-+
-+	switch (sel->target) {
-+	case V4L2_SEL_TGT_CROP_BOUNDS:
-+	case V4L2_SEL_TGT_CROP_DEFAULT:
-+	case V4L2_SEL_TGT_CROP:
-+		sel->r.top = OV2740_CROP_TOP;
-+		sel->r.left = OV2740_CROP_LEFT;
-+		sel->r.width = OV2740_ACTIVE_WIDTH - OV2740_CROP_LEFT;
-+		sel->r.height = OV2740_ACTIVE_HEIGHT - OV2740_CROP_TOP;
-+		return 0;
-+	}
-+
-+	return -EINVAL;
-+}
-+
- static int ov2740_enum_mbus_code(struct v4l2_subdev *sd,
- 				 struct v4l2_subdev_state *sd_state,
- 				 struct v4l2_subdev_mbus_code_enum *code)
-@@ -1255,6 +1281,7 @@ static const struct v4l2_subdev_video_ops ov2740_video_ops = {
- static const struct v4l2_subdev_pad_ops ov2740_pad_ops = {
- 	.get_fmt = v4l2_subdev_get_fmt,
- 	.set_fmt = ov2740_set_format,
-+	.get_selection = ov2740_get_selection,
- 	.enum_mbus_code = ov2740_enum_mbus_code,
- 	.enum_frame_size = ov2740_enum_frame_size,
- 	.enable_streams = ov2740_enable_streams,
+ 	ctrl_hdlr = &ov2740->ctrl_handler;
+-	ret = v4l2_ctrl_handler_init(ctrl_hdlr, 15);
++	ret = v4l2_ctrl_handler_init(ctrl_hdlr, 16);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -890,6 +890,9 @@ static int ov2740_init_controls(struct ov2740 *ov2740)
+ 	v4l2_ctrl_new_std(ctrl_hdlr, NULL, V4L2_CID_METADATA_LAYOUT,
+ 			  0, V4L2_METADATA_LAYOUT_OV2740,
+ 			  1, V4L2_METADATA_LAYOUT_OV2740);
++	v4l2_ctrl_new_std(ctrl_hdlr, NULL, V4L2_CID_CONFIG_MODEL,
++			  0, V4L2_CONFIG_MODEL_COMMON_RAW_SENSOR,
++			  0, V4L2_CONFIG_MODEL_COMMON_RAW_SENSOR);
+ 
+ 	ret = v4l2_fwnode_device_parse(ov2740->dev, &props);
+ 	if (ret) {
 -- 
 2.47.3
 
