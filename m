@@ -1,75 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796630851;
-	b=G/cZivJ5WbfcsLHVy6090xDnITrfG346v/A46BBvrgIu+yBGuzjt9mvAaAlFdY+ELSHO
-	 Gef/TDD1ObMmN2Pj/Au7pn1AD4Ibspb/D/oaeAoMN4FFAVYaBZO/y+PCwjSd2qEgiMvMr
-	 On1tiVvAGO9e6Df5f3hkufiarUyazXXABrro+ZjKhGBFUWUODgDZ2e4agagfpLSBiuuBm
-	 i1MRfQnc2h7anZUeI14x8FjmWYuYf4NYFeHOPEo+0l9SeSz1qq9wUQg9JHDU/mRhosAZ0
-	 dyVJWXjkzPWNtHdxfxcjYUaFTFxqDbpUsbb6g+j/TqIhAPN6UGwTv9Ab6wb05rDmu+w==
+	t=1796630918;
+	b=XqY4hnj658NyrTP5zkig2kM7EbKHr3cWKjFanL/nC0Bl5lVlxmNCYKTjkB2X/nW9jMCG
+	 EyFpJvvLhmL0CdUIhKD02ZHRS62wWpFbQgn8pIPkPPMTNiOWKSe8xwmUsGltbdsw/sz1m
+	 C3rltXUi9E3zhn2cXQTI87X7gGodaDeJlS1xW80WA9AKL6OYhThdnrdgzrId3sibtSEuS
+	 wgQoSSPNlXLx2XUINMnG4PMGAA851O/0NrB8UH5eEgR3rwbqd0o8gDpw2G3gZRPnBSrdM
+	 ynNumuGFmYiWqEhzM0+SgSHWmPwR31bi/ShMSylKJopEk00X3wfuRqZpuV3bSqU9K9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796630851;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=8hlddBsH0ZSbf1VkrXWG3GOMkuK70QX88wqi5DOwHGw=;
-	b=xIYxCI3ycOdsIU8BlltJi+iMAGPPYBzi0KnGdSk+8SkVByGwSOgwrMUAyhTTsshkjNga
-	 zmYglP/jtqWUzpTON00E7L8cP6TECu7f5wuVDLTnWSr5PtLRiudhah2mtgN2hYQ/NdYuP
-	 sxm9OBZAld+YXFLijr5/2TZt5hE7s2wXZlVzmANggngZvuyPOHSu72VLkts6Xp42DCnSr
-	 f/l9VraCZd0qt7SSnX8dcKtxW4VaCIvi0c98lVX1fnm3+KxrTjuQ255o3mvUNhofDl1uz
-	 Kg/b+9shLHc/FQW+W8gA1I+T7mUspu9OfUt5KM2240CpF/iw7c3FREAau2NFOzPnNAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796630918;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=SQff/Ri4w0ZwvH2XYnvcD9Tm2jNVVoBjHny4YxkgUJo=;
+	b=4Lsoxk8Wl4nmz2W7zKNEpVPklXwvfRAvqNCJcJq8S9jQHKJ+8xKKUR8QDo0RhCjDCUGS
+	 gAPPLDK2ZiD+OMxngoiQ10NnUk+6DPEg1zHt+ZI7fUxw3vn2QecaRfwaVC7Qa0836qQIQ
+	 3yESwgp2SuWTLCGedxgazL9UaYCS0myX1PsNtqW3VBPoCI6ZDfyq7gXMNrvnZoh8+CbWM
+	 NUxLe5NILAOksReCJI8M4nEyTI1eIGMD4yr5nD3KICbwm5h5o2qECpd6O34f5u6hynWRB
+	 UgPsl3IRfW+09TmoG69FUiSJga6/wxmiD5EK2XpODmy5W/OIZWZpLL3WUhEtuZoUpgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=XQRFIIpA;
-	arc=none smtp.remote-ip=212.227.17.11
-Received: from mout.web.de (mout.web.de [212.227.17.11])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CnLwnXX6;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FUNl28Xm;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CA33606A32F
-	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 08:07:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CA33606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04B4C606A322
+	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 08:08:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04B4C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=XQRFIIpA
-DKIM2-Signature:  i=1; m=1; t=1796630849;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
- d=web.de;
- s=s29768273:rsa-sha256:BOrXFmp+mNl2F8yV6hFY8twFSGqy
-   ZBjAnY2JCoDWxEt7KkbRQd2NF7dIxynaXm8UC5XvqeXMHLw2vwA26ngxLoPB8/8bHfNMpqMP9bT
-   zjbMRFA61HoWP2UIF0BXaIbTAZ2rr2V7PuKgQyOiIQAFYteHZvQBOgVVDNIv2/+WX5zfeUNxvnV
-   bmobB3v30Q2bj3vmB4S2ZKVASetiA3ky9NiUrhVm+Q/B4qwyDtnryk0ZMeC0wT0a4N3Fx+cWrtw
-   KurlzJEeEh3jFTvfwJv0Xb7ZkH/zckR6BFBoO1jLYk9HDpmMT5loozKpGKQ4rmlVQrhd3rGMQ5z
-   zVrIo1lkiue9qg==;
-Message-Instance:  m=1;
- h=sha256:
-   6MbcfS+2m8HFJINFOM8XgcgqU6aCK7mBr4U1owqd2ek=:
-   /vqJo/U6VDrq0oAOK1q04CZrT2jJ37/FUi2qp/EoGSk=,
-  sha512:
-   IHUnS4qwIrdIsoTZdRdK35KiYRHqJwrlrMhO7j5pxDbf/IGt2W2h2HSBQ0UAQlXT99t3MSfck0XnaDUkkwHT3Q==:
-   ybBFwl2Q9F53ezbkkwY7bFQLQFBORdEZCHQ1q3ladk98t8i8dtefV0T42WV5lPpt0h2+JswV+JHPULwLq6edyg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1796630828; x=1797235628; i=markus.elfring@web.de;
-	bh=8hlddBsH0ZSbf1VkrXWG3GOMkuK70QX88wqi5DOwHGw=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=XQRFIIpAyhpj4ZsKgR0VxG4cRBBFH3Vt3NgjHzogU7QsyxKHdY0OVwBUBFMLrf0B
-	 KgcjzslAJwCsaHQVqER3rqWQbbui9gdZHXZb0Pbv2tWoDFBfLP4mHuBQKaG5T2lVu
-	 SaWpXvp6NYuhZhaO6AXEyI01A62yrrz+HKMS8nSeLExLuiFz8XSHjfvociv6c8myK
-	 TwbCX2v+YVd0MtmPSLR7zOCiCmfHygT0gt+laoc5HYt92NTjHoyRRdSdoJuCzuWf8
-	 9NPTukpjQNv+cEQQaT3y9mE6aogS8pqdNZyjLj4P6jOZcg2YFWWHThQNl4QJ4I6s/
-	 mteLGLs2lPxtOXa0sA==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb106
- [213.165.67.124]) with ESMTPSA (Nemesis) id 1MV2Oi-1xz8AM0ZzK-00NbDu; Mon, 07
- Dec 2026 09:07:08 +0100
-Message-ID: <d3915228-c9b5-4fc5-9a8f-0424c90b1020@web.de>
-Date: Mon, 7 Dec 2026 09:07:06 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CnLwnXX6;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FUNl28Xm
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76jtMI2933015
+	for <linux-media@vger.kernel.org>; Mon, 7 Dec 2026 08:08:37 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	SQff/Ri4w0ZwvH2XYnvcD9Tm2jNVVoBjHny4YxkgUJo=; b=CnLwnXX6sIDSvr6e
+	qjQEeERHzQs8s/1fZYybf71c/6Mgy3oU0brHxYvJ6yJpOF49Zy2HsQjpe10XjD32
+	F1IrlAqiNUuxjkYBabpjkxBQUQK0GFhlOGgQGc78E8RsSXB0nkFr8obA19HqGuKs
+	uYYUquM1f+trORt4Pwt79t+tFfKCNbRgIpZ3Eyh9gvTOzrmvdB8oa2yJrTCA6fEW
+	cPKEH3NHojTGzCJLHcy8elIzbrt6SDpJ+2zwwJA24wUrGVv6CT+KSa8ql7qwm/5A
+	Y7dF+sUN1AQ2x95PdH9o7McTpr76mkDzhL51oxCwT2KbcbpLew35Qqubj+d1Fh/B
+	N3Hnsg==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbpc6h20-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-media@vger.kernel.org>; Mon, 07 Dec 2026 08:08:36 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f03aa5ff3bso39406865ad.1
+        for <linux-media@vger.kernel.org>; Mon, 07 Dec 2026 00:08:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796630916; x=1797235716; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SQff/Ri4w0ZwvH2XYnvcD9Tm2jNVVoBjHny4YxkgUJo=;
+        b=FUNl28XmjT9xo9/h74G3Tnm01ql/DGm5oDjarYBpfhvvsGxAf4/h8srvhJ+p0M+AhN
+         mukq7I0TqIEJFrwS0eYfyT5UVeG/UnGhShCwNl2kpHNq+Y3275aNIy0Xy0pttSabSmOn
+         CRrTv/9WYN9oCHeFtj3WFi644MGEOs+VOqiUwwHsGD/mKL3+64dMmCViuJ06J97bF5Ao
+         5CHnnRpIxvfV21HqClmUsS6EOW6cc5IWdamlbbXrVzltQF585/nAG/5BaHS1HySToi4v
+         NiA3AUHfKvv9VKYF9Q6ptzt27M9pD5nHOpCBSId60VN/7l9tkcVAyoFo04tbL4bxgXdv
+         0eYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796630916; x=1797235716;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SQff/Ri4w0ZwvH2XYnvcD9Tm2jNVVoBjHny4YxkgUJo=;
+        b=Wtc0z750h8lA965qyp7dYbU4EYHXQubJax6HY+LI1mHvVqiU68XSNWLYoqAeMBHu2B
+         mf8NxxwpUC3BvGXFW9M3PXIUcgdWpvV0oYFa48Bnh2/yJPI8o0ob83/6eiV1Ck0pDL3z
+         Zm2lIY80FCxs45yC4CjH24AiqZ1nCsLnrlSWzvfHDp7Udomfc+tFjw/LbAoZiYb8IkeC
+         t7tkg2hzkmJo9Ea4a/1+wSJdmzBYVBgaqDCtvmPL8XbuURFke1Jq8wk3kEwhQ2AICzMb
+         XY0nQeC4O2E6Kek3paYm3cqrGOG46DAp+zqVv3mtCaao51BKM+HZ1+f1ai0eudv4wVKJ
+         NpYA==
+X-Gm-Message-State: AB4q+uGhqADgYl7CY/zprQS4yPNlog25yPIcOx3tuBrXTRzFEN/bX8MG
+	jla6uHGcAOa8zjg9mHit/8NJMdVe5wjaa0V8iPSLEnc6hB+HkvvYftq4/MHZqa3EJJVL84qjaTx
+	sRtn2lZzFffyyjWMc4O/29SNfO50jTuGNkFImJEHeJXYZtRNN9x/fBBZkWK2duPe6XA==
+X-Gm-Gg: AZFdTZe+wikdOgFOm9mkjv32ElLoQOfJYPemnFZ5Kdwj0B3Pt+uKKQd6IJ1qWyyACi4
+	WFdsz0qLK9Wkq54MtXzK+wQSGLDpRxLJ0ZB7MOacvLOY+EXkeSVvwunCU7qA4vgOfNX196uS5Dt
+	jKmrHrbcACHf5VdQMILRE/7nPGncEAqdAdQlC6Vsywg3iUNvFTjYtAAkbfpXEALBSMKV1FFG6d7
+	qxGdRVbNPHg26ljNM1rloCbei0//eS6tdvbrPlsZRWIl6Nk2EVFWzqoQoM+moH74vpPSvGF9dee
+	JNLTD0uUMCPc+k/Ufq/uXHLd/ywucug+n7Bb714n++WQPlN4iO53rEOzoCKUi5wYjcjmY4VtLvr
+	BGpC6Fd7zB3Es3mZ/RmM/ddSGq7wTR4eUbnN5xx+GE8stweEEqxfV23c6jEJQXU/sdvcN+WDdpt
+	teFAM=
+X-Received: by 2002:a17:903:2f87:b0:2f1:8f60:3b8e with SMTP id d9443c01a7336-2f1ba20f6d6mr95007915ad.51.1796630915786;
+        Mon, 07 Dec 2026 00:08:35 -0800 (PST)
+X-Received: by 2002:a17:903:2f87:b0:2f1:8f60:3b8e with SMTP id d9443c01a7336-2f1ba20f6d6mr95007775ad.51.1796630915303;
+        Mon, 07 Dec 2026 00:08:35 -0800 (PST)
+Received: from [10.204.101.118] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791c626sm43173555ad.35.2026.12.07.00.08.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 00:08:34 -0800 (PST)
+Message-ID: <fce1fbe1-dc13-4b71-94d2-32bf26a2926d@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 13:38:30 +0530
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -80,157 +115,205 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-To: Yaohan Li <shunsheng1218@gmail.com>, linux-media@vger.kernel.org,
- Jackson Lee <jackson.lee@chipsnmedia.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Nas Chung <nas.chung@chipsnmedia.com>
-Cc: LKML <linux-kernel@vger.kernel.org>,
- Hans Verkuil <hverkuil+cisco@kernel.org>,
- Nicolas Dufresne <nicolas.dufresne@collabora.com>
-References: <20261207070100.2593211-1-shunsheng1218@gmail.com>
-Subject: Re: [PATCH] media: chips-media: wave5: protect instances insertion
- with irq locks
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261207070100.2593211-1-shunsheng1218@gmail.com>
+Subject: Re: [PATCH v2 10/13] media: iris: support interlaced MPEG2 content
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Hans Verkuil <hverkuil+cisco@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261204-iris-vp8-v2-0-462f9b48d246@oss.qualcomm.com>
+ <20261204-iris-vp8-v2-10-462f9b48d246@oss.qualcomm.com>
+Content-Language: en-US
+From: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
+In-Reply-To: <20261204-iris-vp8-v2-10-462f9b48d246@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:Mmw2O0TFwB3ZEA0EqZAtH2niD8c3O4CwCMb+WTw5apVqYfi/R+m
- N5r94zx0RAc3RTce5qErdrUidpovvjRrZWaRP4CMc/8AXce4SfC3vN0IhTQrZxSLIP4hTCl
- IP+3bvpXmww8GUwChegFjWT0F7nhq5lTMrNUfwK3iblSjdr1xMS/9pde47N8EkX8WBMhGaR
- 5VGbZRrhGgoTAV3EgvsCw==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:/v7ZUqvhg74=;gVcFqHlfof/cV1R04Q19VVLbrEh
- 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
- mbs=
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyMiBTYWx0ZWRfX8173HeUR4PEe
+ ecrvl9hPM54f9CXJELRs3SvXx88fj+uuhroj3lbAGp5cZ5OER+7cu+QycXQcfCDAhAR/9SMRHmb
+ xE6WjXA0Wnz2wxlIworDHLYF+GkVppk=
+X-Proofpoint-ORIG-GUID: lV8lGn8Np7WTvTziX6lZUpp6dkvgEgMx
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyMiBTYWx0ZWRfX8AShEdEo02HD
+ HBmvDfppJV8clHbCtovnroG/VqfiJNNBe/bP8RIcr1vjmM8M4Xdf1yI+Sb9pBbshkCQvL98aoBg
+ kIIT/QvZi57RoY6ZYXQblBXZ9btPEicrLrUmekcg2XHtjZ7Vrz/DaPsWKhtSWPu5Oy0MAdmYtUc
+ 8/2k5oj5SQV1Hbn6lnMgorn8JMRKh22G7bCIbUPymupzo2UgmLSL5hu5ACCehIEcwISB0IvyrgF
+ EvadVJIE075uWZQi0DMo9eiq5M7D0ncw7YsbiJYf3eLZ45ML3YJ53OJtwo67yk1GwjjEu5jDldv
+ bC5mVvg+KGN150jZs0/5B4jTPMPUqxY632K/K7kkhw+iiw7CHxg6Gcq5n9sdixHnlTLYj7/YJyA
+ hytCg3sue4r1sghNeVVKwDYS6iVBfl/ghEpfj/4xnNVMJT0InUvbrjQZJJE4d9kfP4w7U6IMyfG
+ vPvpEgXWBGIQi9eXEBg==
+X-Proofpoint-GUID: lV8lGn8Np7WTvTziX6lZUpp6dkvgEgMx
+X-Authority-Analysis: v=2.4 cv=BI8mP1QG c=1 sm=1 tr=0 ts=6b166984 cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=EUspDBNiAAAA:8 a=Sc_smjBC6LLSHEax-LQA:9 a=QEXdDO2ut3YA:10
+ a=uG9DUKGECoFWVXl0Dc02:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 clxscore=1015 phishscore=0 suspectscore=0 priorityscore=1501
+ lowpriorityscore=0 bulkscore=0 adultscore=0 impostorscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070022
 
-=E2=80=A6
-> +++ b/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c
-=E2=80=A6
-> @@ -1987,13 +1988,14 @@ static int wave5_vpu_open_dec(struct file *filp)
->  	if (inst->dev->product_code !=3D WAVE515_CODE)
->  		wave5_vdi_allocate_sram(inst->dev);
-> =20
-> -	ret =3D mutex_lock_interruptible(&dev->dev_lock);
-> +	ret =3D mutex_lock_interruptible(&dev->irq_lock);
->  	if (ret)
->  		goto cleanup_inst;
-> =20
-> +	spin_lock_irqsave(&dev->irq_spinlock, flags);
->  	list_add_tail(&inst->list, &dev->instances);
-> -
-> -	mutex_unlock(&dev->dev_lock);
-> +	spin_unlock_irqrestore(&dev->irq_spinlock, flags);
-> +	mutex_unlock(&dev->irq_lock);
-> =20
->  	return 0;
-=E2=80=A6
+On 12/4/2026 11:54 PM, Dmitry Baryshkov wrote:
+> The Gen1 firmware reports whether a decoded stream is interlaced through
+> the progressive_only field of HFI_PROPERTY_PARAM_VDEC_PIC_STRUCT. The
+> driver treats any interlaced content as unsupported and moves the
+> instance to the error state, so interlaced MPEG2, which is common, cannot
+> be decoded at all.
+> 
+> Accept interlaced MPEG2. Track the interlaced state on the instance,
+> report V4L2_FIELD_INTERLACED on the capture queue, use a single pipeline
+> stage and skip the bin buffer, as the downstream driver does.
+> 
+> Keep rejecting interlaced H.264: streams mixing frame and field coding
+> (MBAFF and PAFF) make the firmware fail fatally on both SM8250 and
+> SC7280, even with all internal buffers sized as downstream does.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
+>  drivers/media/platform/qcom/iris/iris_ctrls.c             | 5 +++--
+>  drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c | 7 ++++++-
+>  drivers/media/platform/qcom/iris/iris_instance.h          | 2 ++
+>  drivers/media/platform/qcom/iris/iris_vb2.c               | 2 --
+>  drivers/media/platform/qcom/iris/iris_vdec.c              | 2 ++
+>  drivers/media/platform/qcom/iris/iris_vpu_buffer.c        | 7 +++++++
+>  6 files changed, 20 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/media/platform/qcom/iris/iris_ctrls.c b/drivers/media/platform/qcom/iris/iris_ctrls.c
+> index b8414c6da2d0..5efbce4383c9 100644
+> --- a/drivers/media/platform/qcom/iris/iris_ctrls.c
+> +++ b/drivers/media/platform/qcom/iris/iris_ctrls.c
+> @@ -554,8 +554,9 @@ int iris_set_stage(struct iris_inst *inst, enum platform_inst_fw_cap_type cap_id
+>  	u32 work_mode = STAGE_2;
+>  
+>  	if (inst->domain == DECODER) {
+> -		/* The two-stage pipeline cannot decode MPEG1 or MPEG2 */
+> -		if (inst->codec == V4L2_PIX_FMT_MPEG1 ||
+> +		/* The two-stage pipeline cannot decode interlaced, MPEG1 or MPEG2 content */
+> +		if (inst->is_interlaced ||
+> +		    inst->codec == V4L2_PIX_FMT_MPEG1 ||
+>  		    inst->codec == V4L2_PIX_FMT_MPEG2 ||
+>  		    iris_res_is_less_than(width, height, 1280, 720))
+>  			work_mode = STAGE_1;
+> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+> index 3195cf0ffda7..8de6d86e7c66 100644
+> --- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+> +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+> @@ -170,11 +170,15 @@ static void iris_hfi_gen1_read_changed_params(struct iris_inst *inst,
+>  		num_properties_changed--;
+>  	} while (num_properties_changed > 0);
+>  
+> +	/* pic_struct carries progressive_only: 0 means the content is interlaced */
+> +	inst->is_interlaced = !event.pic_struct;
+> +
+>  	pixmp_ip->width = event.width;
+>  	pixmp_ip->height = event.height;
+>  
+>  	pixmp_op->width = ALIGN(event.width, 128);
+>  	pixmp_op->height = ALIGN(event.height, 32);
+> +	pixmp_op->field = inst->is_interlaced ? V4L2_FIELD_INTERLACED : V4L2_FIELD_NONE;
 
-Under which circumstances would you become interested to apply a macro cal=
-l
-like =E2=80=9Cscoped_guard(spinlock_irqsave, &dev->irq_spinlock)=E2=80=9D?
-https://elixir.bootlin.com/linux/v7.4-rc2/source/include/linux/cleanup.h#L=
-325-L328
+Only the format gets INTERLACED.capture buffers returned to userspace
+still have field NONE, so G_FMT and the buffers disagree.
+buffer field should be set to interlaced as well.
 
-Regards,
-Markus
+>  	pixmp_op->plane_fmt[0].bytesperline = ALIGN(event.width, 128);
+>  	pixmp_op->plane_fmt[0].sizeimage = iris_get_buffer_size(inst, BUF_OUTPUT);
+>  
+> @@ -231,7 +235,8 @@ static void iris_hfi_gen1_read_changed_params(struct iris_inst *inst,
+>  
+>  	iris_hfi_gen1_update_profile_level(inst, event.profile, event.level);
+>  
+> -	if (event.bit_depth || !event.pic_struct) {
+> +	if (event.bit_depth ||
+> +	    (inst->is_interlaced && inst->codec != V4L2_PIX_FMT_MPEG2)) {
+>  		dev_err(core->dev, "unsupported content, bit depth: %x, pic_struct = %x\n",
+>  			event.bit_depth, event.pic_struct);
+>  		iris_inst_change_state(inst, IRIS_INST_ERROR);
+> diff --git a/drivers/media/platform/qcom/iris/iris_instance.h b/drivers/media/platform/qcom/iris/iris_instance.h
+> index 771269e705d9..fe702ebc4409 100644
+> --- a/drivers/media/platform/qcom/iris/iris_instance.h
+> +++ b/drivers/media/platform/qcom/iris/iris_instance.h
+> @@ -56,6 +56,7 @@ struct iris_hfi_session_ops;
+>   * @metadata_idx: index for metadata buffer
+>   * @codec: codec type
+>   * @last_buffer_dequeued: a flag to indicate that last buffer is sent by driver
+> + * @is_interlaced: a flag to indicate that decoded content is interlaced
+>   * @last_buf_ns: start time of received input buffer for current one second FPS window
+>   * @frame_counter: input buffer counter for current one second FPS window
+>   * @frame_rate: frame rate of current instance
+> @@ -104,6 +105,7 @@ struct iris_inst {
+>  	u32				metadata_idx;
+>  	u32				codec;
+>  	bool				last_buffer_dequeued;
+> +	bool				is_interlaced;
+>  	u64				last_buf_ns;
+>  	u32				frame_counter;
+>  	u32				frame_rate;
+> diff --git a/drivers/media/platform/qcom/iris/iris_vb2.c b/drivers/media/platform/qcom/iris/iris_vb2.c
+> index 2d5052782975..6638a899ea31 100644
+> --- a/drivers/media/platform/qcom/iris/iris_vb2.c
+> +++ b/drivers/media/platform/qcom/iris/iris_vb2.c
+> @@ -268,8 +268,6 @@ int iris_vb2_buf_prepare(struct vb2_buffer *vb)
+>  	if (V4L2_TYPE_IS_OUTPUT(vb->vb2_queue->type)) {
+>  		if (vbuf->field == V4L2_FIELD_ANY)
+>  			vbuf->field = V4L2_FIELD_NONE;
+> -		if (vbuf->field != V4L2_FIELD_NONE)
+> -			return -EINVAL;
+>  	}
+>  
+>  	if (!(inst->sub_state & IRIS_INST_SUB_DRC)) {
+> diff --git a/drivers/media/platform/qcom/iris/iris_vdec.c b/drivers/media/platform/qcom/iris/iris_vdec.c
+> index 737ccad68314..8ef3aa068c0c 100644
+> --- a/drivers/media/platform/qcom/iris/iris_vdec.c
+> +++ b/drivers/media/platform/qcom/iris/iris_vdec.c
+> @@ -241,6 +241,7 @@ int iris_vdec_s_fmt(struct iris_inst *inst, struct v4l2_format *f)
+>  		fmt = inst->fmt_src;
+>  		fmt->type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE;
+>  		fmt->fmt.pix_mp.pixelformat = f->fmt.pix_mp.pixelformat;
+> +		fmt->fmt.pix_mp.field = f->fmt.pix_mp.field;
+>  		inst->codec = fmt->fmt.pix_mp.pixelformat;
+>  		codec_align = inst->codec == V4L2_PIX_FMT_HEVC ? 32 : 16;
+>  		fmt->fmt.pix_mp.width = ALIGN(f->fmt.pix_mp.width, codec_align);
+> @@ -280,6 +281,7 @@ int iris_vdec_s_fmt(struct iris_inst *inst, struct v4l2_format *f)
+>  		fmt = inst->fmt_dst;
+>  		fmt->type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
+>  		fmt->fmt.pix_mp.pixelformat = f->fmt.pix_mp.pixelformat;
+> +		fmt->fmt.pix_mp.field = f->fmt.pix_mp.field;
+
+It takes field value from userspace without any check, so G_FMT can
+return value which driver never produces (e.g. ALTERNATE or garbage).
+It can also overwrite INTERLACED, which driver sets after source change
+event from firmware, with whatever userspace passes in a later S_FMT.
+
+Could OUTPUT always be NONE, and CAPTURE always follow the interlaced
+state of the stream, instead of userspace input?
+
+>  		fmt->fmt.pix_mp.num_planes = 1;
+>  		switch (f->fmt.pix_mp.pixelformat) {
+>  		case V4L2_PIX_FMT_P010:
+> diff --git a/drivers/media/platform/qcom/iris/iris_vpu_buffer.c b/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
+> index e4add2bd05e2..e74746d73ea7 100644
+> --- a/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
+> +++ b/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
+> @@ -1001,6 +1001,13 @@ static u32 iris_vpu_dec_bin_size(struct iris_inst *inst)
+>  	u32 height = f->fmt.pix_mp.height;
+>  	u32 width = f->fmt.pix_mp.width;
+>  
+> +	/*
+> +	 * The bin (scratch) buffer is not used when decoding interlaced
+> +	 * content.
+> +	 */
+> +	if (inst->is_interlaced)
+> +		return 0;
+> +
+>  	if (inst->codec == V4L2_PIX_FMT_H264)
+>  		return hfi_buffer_bin_h264d(width, height, num_vpp_pipes);
+>  	else if (inst->codec == V4L2_PIX_FMT_HEVC)
+> 
