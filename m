@@ -1,102 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796640915;
-	b=btlA24G1XR4ghxcVKw59C7BHNA+QaAKoFUmiUseuKZDxfHFvXQqpgrZJZzcdkdReL8v0
-	 48ZT4K5ZZcsBB3oq4+SF55aN6v4XTo8xI5TddA/t/1q3P5xOhPVNPSYq7OfwjwgZfQZ5K
-	 YC9/B6hZakibvpZJ5bUSZVbC77JbSxvmdoxxgQIQFNEGGdrF90Hi3covyoo/lxRuZUaQA
-	 ZPw9/CFi88t156NE78N9bVBHcVEsz/pVa0J+AquI6LIokX6m7l2datibLVOkpcX8r0de4
-	 QfDr4STQTO8xnyd6CXiuQDDunhd0Mdxakha63pTburZ19EZUDsNj/+w+r55alBttgpA==
+	t=1796641013;
+	b=ll9KIexLR1jBeRkhHn576jldOlUn76UXNEJOlvsEbaxLzDQH9ZAIX1AZyiy8NaExaWdh
+	 w8dDaXD8Yl5ByechfpuMR4EK+0/xvEBDOGupN5dzrlVohklscJVMj5UeC9dVxZb8/4CuP
+	 G6aiUdljzpdtbKnf8c5FFv/Vmkacbo5vSKtBXZ2xxLP3mEyH4uchXoGc759kDBWDMP2f4
+	 XrEhW2IywW6AAsdfGEwWSlMiNLIup/m4hMiaET8JqzF/LVdNe/6f2+J17kBklA+6JjvqQ
+	 3P6tHK2xIvStFIaJ3XCoiCw67st1OeaS25rfTVdrev6lEO4PiHaWeGI7r2+ijO8hVoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796640915;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796641013;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=3RS+P287uKlEMk2hy7Gau6s+Ylv6wrMtUodfaz3Dn3M=;
-	b=NFyhc0KOH8FbJAlDP3fseR72CtOhUgGaF1bfJLwgVm1D/tNv5M2FK/sJnTMv3RjLLx9f
-	 5pV9+un4tFIlsUQGvCXnluobfYYZOnV1hU4cIoTc4TG/r+4LJVs5YziGwnGrfMw1QhJgy
-	 2C8XqdTx+ddOQdEHezaXicy9LxHanIWXkx/9L9QkEm3sHJnascH9nnMhPdO5MSqG5qU3B
-	 24djKEiq7urwUzoSROmkR3/7wLtJWDZZXjHJrDTQNt4LTN9NQyIDOLcx8UKytV+TdImj7
-	 8rPbdl16FABB/HOrk2sxJZOgPiGAODACw/vJYkkhB5/Q28s/XGNkifQGuoXx93e2/3g==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=lWOijF2aFFUp7sJeU0P6sjJt/8Qyc4W95Vax8sxRrD0=;
+	b=IdT7OJK2fsiHuCvy3617RLVXP5GcU5Tzmd7mTrM2+QST4783/cUoACtA16Fuv97BXGYU
+	 zuC2pF5ROOPzcNA3n95nuQiEdIPk2ORRQlXsftxqweeojVVn7SoMGOZJ9pN4uBeZKhLj+
+	 W73w+Whz0ivXIQxGC9yxxIyQW0wCYtDBf/rwzsKMiGhJRXQdPJbnUCxGvH2TDOzTFNuXU
+	 dPHmbFoeKItoIFI6o6iCkY1ki+/eHBtvkNkp5VcdO/TdHV75W2RnE8kSAvHNOAAG4jDMA
+	 eGgU5W7ZN7cts13w2Rw/8bacK29g6kkoAOLDfL5t9933BbhVlzuONKrc46zETq9VYpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q3lalb6w;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eVWhTl2w;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE6E5606A322
-	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 10:55:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE6E5606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70849606A68E
+	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 10:56:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70849606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q3lalb6w
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-89d6bd67045so1682993b3a.0
-        for <linux-media@vger.kernel.org>; Mon, 07 Dec 2026 02:55:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eVWhTl2w
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb67b3a18aso1770325e9.3
+        for <linux-media@vger.kernel.org>; Mon, 07 Dec 2026 02:56:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796640914; x=1797245714; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
+        d=gmail.com; s=20260707; t=1796641012; x=1797245812; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=3RS+P287uKlEMk2hy7Gau6s+Ylv6wrMtUodfaz3Dn3M=;
-        b=Q3lalb6wE4UQXllhZdka1yhwrSEElxMV1WEbgXP1HNIUCrPCS8DsSWTMXL2sEbvIob
-         ZFzL5e2oLssJ/3glrKPZ3p52jgD7Wuqn6m88ZV9GkViwBSNPM8JHg8/wdSHYwhk96dcz
-         vvRm5AZCEFnK+MW/tDD8qA9dw4MFmSqNFBHAqaS0kf3G1zyAIdsi2hMS/ew9FwFYPJZv
-         cYRaqqiz4IWJAwvrjQh3hEiBTcM00qO8vfrlm6O5LvrB4XD9fxDUkEWKjTK/MbxToyLH
-         NedQm/mMu9PqOnFQrT8Z4pyPk587Mp4Kn+ERaDZJsph5hHTBdH3+zLfmav8Brw3JZrTw
-         PaZw==
+        bh=lWOijF2aFFUp7sJeU0P6sjJt/8Qyc4W95Vax8sxRrD0=;
+        b=eVWhTl2wgusM/pEkfFEiIWjHKMWYm22cAJzX5/ZFYn5Wv1AX8EyDeR4ReYC5fsGAAo
+         hypPko3CxsnaSUKKia7LcxRHah4ofdGw85GrDpftgcieevo8YtN2pq0pRUfNyzTss7uJ
+         ExsL2S7qALLMeUnnNLAfTyEnjCJ8bDoHES3/dojxpVhpNY5JQB1Vp4PkI3ZX6mqH0G+W
+         JJUTxjn5ZwDzGpCZzBTJXCzUuS5RPnDLBGkOghGU5FTLFNAXWxjidMYaBmGfwkhI3lmz
+         DYZq0+hGeEoTOmyFxgoaeYGwsOUEB9R+4b5f94DFhOwIxOpYiOg2PZIq5TpK2dQLLsdk
+         q1hg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796640914; x=1797245714;
-        h=mime-version:content-transfer-encoding:content-type:references
+        d=1e100.net; s=20260707; t=1796641012; x=1797245812;
+        h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3RS+P287uKlEMk2hy7Gau6s+Ylv6wrMtUodfaz3Dn3M=;
-        b=om5M2OE1jwzSjWZoEeRK80TchkoVUYF6IIHfqB4GSGyHXSCiHYp8vXkhWHAZvAshRd
-         8c9V7btlrYO2zyVpdbOMZprUDSE+5mwFGQK+j4rr66r2rCv7f+wqYkJayFpSo8RiqfGz
-         dgMGCWNOLFOU40/2eam6a9Q9NcblANWpQFAodVMTk8CtOSJTlg2tTA8hJnfs4eIp2hj6
-         bSBX6NO0UEPkM5vcXTzt5eh9IOt8OoSltnFpK63rVKyEUden5H61+bmMpyvsQdaKRE65
-         4jZOe/XpEO/adSNfBO8Xlzvmw9BXYRbQaNea+NEvjI9fVlxlfEyvjSTvkfKFs68+5pEf
-         eZKA==
-X-Forwarded-Encrypted: i=1; AL+hErE9R7hSmbo0UQuIQEPZoL+HY7S/Zw0Tju8gWVDaoZATOVwZ4icwMV59uvXVeOxbPlbjRHUgQzeA+zKgwQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+rRkq4G4yZlcbeWM25GWML847LJjPf/0EJH5ZRMN0/75G3wT3H
-	fKTl8yVq67wAPOKT5717yKmiEHwY6ijAaLKdUx1LqzZoziUxgD4LnsJs
-X-Gm-Gg: AZFdTZeP3QtWndNLbhrW1MKpcnRFJk0emNarNxb88Q82ymyU8lkeGdwwB9YbNv8tUy9
-	dssjyfO9FohF4OAa7leC3/rWwOuF06WcWuDF6Qo3tK7ZA1bCzC+dM2AIcSmyKIJME3mFuqms1VL
-	82dmrycg2K9j0UIRl0Dpj4WR9X7s6t0YVWu/MNYiZ0Y492ENRyKR5+TQIu7WkKSonOifV+c6ulv
-	7BZiUespskOdDb0Yq17prm/5qWy2xtiJhbxfN4JKURAINRgKkGb8W7m1EDiuPJvYhXt13Ju55vt
-	WJDJ7MET6+csIv6hVG3kQR4sZ7d991IWlTA9r3wul1VSsXfmUj/KabMOQpnmGNLnX8f1Qpt5UQ2
-	KwyPfH7EFLrgX2Ynci6xQG4+HYAlyFNnriLoBFP7U/28NmN919zvl7P7NNNtVmmy5n6+0uRFWXr
-	mOb7BQdL40k/C7eVvZl/kmfnXExbwNxvwM5/DuGs8P9kRCJjvbKmiu3+CSdwNgjMrothtWUBt7S
-	TlJNHuqBGvIF9VhcIhPUB51uqbxpLUzl5EpEbSK9n3y9QMt4EagKoGs2sp3/+UlSP9m0JIIoJgm
-	5sFQYg13R5H+clrhD4SEBvxb+vETdrC+AArZn4mT21DE55OnVWhde3JYUsbTwhvtyWLEOWnjZ71
-	pld16sxp3fMNO3VhhZe7lD/jv
-X-Received: by 2002:a05:6a00:1f13:b0:8e0:7478:9a49 with SMTP id d2e1a72fcca58-8e074789eb9mr3167366b3a.13.1796640914042;
-        Mon, 07 Dec 2026 02:55:14 -0800 (PST)
-Received: from [127.0.1.1] ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e0f87fa18csm2122526b3a.37.2026.12.07.02.55.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 02:55:13 -0800 (PST)
-From: Yaohan Li <shunsheng1218@gmail.com>
-To: Markus Elfring <Markus.Elfring@web.de>,
- Nas Chung <nas.chung@chipsnmedia.com>,
- Jackson Lee <jackson.lee@chipsnmedia.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
- Hans Verkuil <hverkuil+cisco@kernel.org>, linux-media@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] media: chips-media: wave5: protect instances insertion
- with irq locks
-Date: Mon, 07 Dec 2026 18:55:08 +0800
-Message-ID: <179664090842.2827242.4898707451731770953@gmail.com>
-In-Reply-To: <d3915228-c9b5-4fc5-9a8f-0424c90b1020@web.de>
-References: <20261207070100.2593211-1-shunsheng1218@gmail.com>
- <d3915228-c9b5-4fc5-9a8f-0424c90b1020@web.de>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+        bh=lWOijF2aFFUp7sJeU0P6sjJt/8Qyc4W95Vax8sxRrD0=;
+        b=RKov76g3YCKKhLj5kk59LmucUOFR2R+h9WHQ6O/wYGuAyxMNq9cJ2ITx3zmmn/b619
+         vt3VynIfxcjoJfbl2BkF+S7xtHj9JFeuNB6h4909Pn1O7WZ3rfHB4cowk9fDEINQcnZ1
+         am0tsuzMm07kFiqRwE9YTSk2urYU8x3TsHf4AvsKW4S8zvhk8uHtcnEsM7+gbbPeNsBK
+         gFPK2dZK5agpNKYnl7nFt7K6iM1pCA4j/d86aB8LYkDDSL4j3IVOfqDStltf+sFAvsxL
+         14PAhU33/p2D48YDDURHwG4afP8mHJQIzx/v8hqq3EH8kmOrjiGUAg0tZP0XC0PGOAAE
+         CaCA==
+X-Gm-Message-State: APuU4Z+kuLOEojMEeolXhda9ZpsZZ/+xRlQghtt2DSdSgne7Uz3nzgL/
+	rsVRqeHY+zwqmPVjN4GuKcTAH8rLDxQOC1BLHUrPqwoxofR4sHY8hpVKIUd2efRz
+X-Gm-Gg: AZFdTZf2Y+mpYvbUSIjvAQnGE9Je1IQqf0XEfYKmDpSeUTmebxnWeZJxRqx0kum/Etx
+	YeMGp/kuOrl9wct9RQLNUOzfpyJT0rAkDfbih52NPvLUrHj3GSm3DggTFFKgFmX2SsYolkUr4KE
+	op8PERbyW8xLMRp81HwwzZHl515AlvvaE1J+Mn96jQ0FVP0sYE67JwJmktoazxV+Cu/twAHd8PL
+	b8fXDR78J70Ura7Nrg1xVZFC21PPJ0G67LVD5h3oSy6olpl0TMeTUGmpIczddTGwtLZTLmegZIC
+	O8YszBJjPVE5jBkcel3WLGv0omrh37D57berh+XXmIFrIeqDVXcuHsyR/nAkzb6Uh3voaa+bxAR
+	WjwRGDlgcSovHVoj1NL/t7S3aRmv/khSKCDG7L2JAd8ewuSIiDYtloxYtFPmLTHubERsIJoHTMH
+	DynvUVc+T+6gIriqMWoIq8ptA33DUphiPojR1P/+UzifePagMJvm9tsWHukuiukjAxwPOWobFTd
+	62yO9q2n/lqYk6FKdxHVko2uq+lnl3SX6Avjwo58KJ2GZ5bt1oA0gZNXKFp+zNt/DFrkJ8In5iM
+	xD+g6xBieV/nMF7jciZXPkooKrvYFnyaBaWRJCI1YprEnRHu3bPFXoEKVRe5M9DXlGE=
+X-Received: by 2002:a7b:c356:0:b0:4bb:7ad8:99f2 with SMTP id 5b1f17b1804b1-4bbf101f248mr98522545e9.0.1796641011801;
+        Mon, 07 Dec 2026 02:56:51 -0800 (PST)
+Received: from localhost.localdomain ([193.255.169.14])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2a0484sm288513545e9.11.2026.12.07.02.56.51
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 07 Dec 2026 02:56:51 -0800 (PST)
+From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
+To: linux-media@vger.kernel.org
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Valery Borovsky <vebohr@gmail.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] media: rtl2832_sdr: power down on start_streaming() failure
+Date: Mon,  7 Dec 2026 13:56:48 +0300
+Message-ID: <20261207105649.84315-1-ahmetbilalyazicioglu@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261207072810.64517-1-ahmetbilalyazicioglu@gmail.com>
+References: <20261207072810.64517-1-ahmetbilalyazicioglu@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -106,17 +99,23 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Markus,
+On Mon, Dec 07, 2026 at 10:28:10AM +0300, Bilal Yazıcıoğlu wrote:
+> Undo the power-up in the error path, in the same order as
+> rtl2832_sdr_stop_streaming() does.
 
-Thanks for the suggestion.
+The Sashiko review [1] notes that this duplicates the teardown in
+rtl2832_sdr_stop_streaming() and suggests a shared helper.
 
-The spinlock only protects a single list_add_tail() call, with no branches
-or early exits. I prefer to keep the explicit lock/unlock pair for
-consistency with the surrounding Wave5 code and to minimize the change.
+I kept it as a copy on purpose, so the fix stays small for stable. The
+two paths are also not identical: stop_streaming() kills the URBs
+first, while on the error path rtl2832_sdr_submit_urbs() has already
+done that. If you prefer a helper, I can send a v2 or a follow-up
+cleanup.
 
-If the maintainers prefer scoped_guard(), I can adjust it.
+[1] https://sashiko.dev/#/patchset/20261207072810.64517-1-ahmetbilalyazicioglu@gmail.com
 
 Thanks,
-Yaohan
-
+Bilal
