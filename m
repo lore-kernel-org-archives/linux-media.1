@@ -1,87 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670065;
-	b=ZWMmXZKuKinPeeXdw/VqsDwH5sRnvQlYZjYhNmIbrBFnsfqbhN9NYXwA6cb+4HD7mzJp
-	 Ld82VUBwKE919UE7D+phQF+qenQIWrLzZqmyq8ZB5cDSpPvUXxQkwjpah7EkWhfAXbsKs
-	 IC3mi4SO8B9l/1TerSJKEqYiDSYxiWX/CMfOlOS1/dbF8twyq8mwialWuwM7Kh19vyRK0
-	 PlAYDBKLPi1QUiJ0yMLhROk3+136UETGcn5/H+WMY4fxw5PluARTMK9ovQ5HQ7W5lGOzZ
-	 ceCRFdshdma7HbtY5S8CnUoGj0+Tk9cVpC8OquHcEBfthHGFLEm7boiZrv9Oj54h/Ow==
+	t=1796670171;
+	b=yOek0WHmM0ToZO7KQ93oIcp6TPLQq2KyRJBQBvOgKIoYf2DsYj/pKg2G+5XlRtb8ghR1
+	 B3JYIkEAU5IKpmVuOAwhM0TtY+M/6nJnEPvhVC5jFrVtmDsnFKGJlc2lW0ZSp7nIgZSPD
+	 FCrjDRZ+baaZMe+rHO2x7y7ghBiVXr5o5kbuGOG7A/ytvTLGmF3vDoTUgAu22hwfOpLJk
+	 rJsE1UWAUHTXGBdzMRPgcmiRHFoxpwzBun57VlnmFRXRmSHMRDjhXuXyHUySQu53Wx0ZF
+	 hO7orQiBU+DHgqi+Cw/KWuTc8TeMsc4EjQoCNm+D0HiGWS8tDVsatn9Zt1qgmsUPHLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670065;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Organization:Content-Type:
-	 User-Agent:MIME-Version;
-	bh=kmFR/154FRp2pmDiHTNR0QdANZ17dVr7ylMGotklx30=;
-	b=DqKjpcV0D3vNv+BswMnaWAKdusvpRjlsCCBQ8U8tnhatS9/3WjEjmY5SEzHzC85JtRwU
-	 0Dmbvi2dVt8quLqdE1TMx6+ma/GD99gTTcL04SGZzd1JJn63L4NeHlKNfN9AUGl4sdeha
-	 +VF+YybtTs7YKAgFXiat8p87jnaBq23ys9vaUFg9lgKUw6PlwLY6hT1s8RjzNVnEVTSAX
-	 F1Ulv8pU6Epp4M53wV+AClV2ffh89Tut/j4S6SEUHKeGvN4fAL7/5bgpqedepFSScic2w
-	 WzLzcwjR0KSOE4z3YuRwyDgg4ILqg+xkDH8ki4l/0fPuv2FcYQSo+CoNDAvfukDk+Bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670171;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=TSR687R+/Z02Sb1fqN+J6aNPgA0musY8c5osho0jNL0=;
+	b=vSA3M3JmpctlbG17CsfWAQXfPIQaiT0V9hG8EJjcc2809FsTAQjKOYUbE/7jp9ZelAmk
+	 ORZgUC/vR7MGOpfVgcR+kIu5ya/sUqHYduwEA5JBY8CdNJYaGM8vDUsg2lA1ZGwAhnjXq
+	 8eBXA4azFbQSG7nMeqx7bvaE95Qb72NvHUTfTM7o3woWKLWy3p7euEvINz2dewHmGRMe/
+	 LOV48x8fXWb9/61z9ZF8TKNfpk2RD7C32kxksHsQ/dTVgwsSwCEaOUOkzxHtZricpXk1g
+	 FPVUspasqh2VKbg+ZoPY9vyeaYDadwi5v+qYsK9k7AHjWWL0UY/eE1ZD7LvOxm/VfTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=V+pHbzKN;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D660E606A32D;
-	Mon,  7 Dec 2026 19:01:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D660E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ADC3cJLy;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2E89F606A31D;
+	Mon,  7 Dec 2026 19:02:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E89F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=V+pHbzKN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796670063;
-	bh=MJbMLQ9dp+N83WbQY0KyhIAz9ipVDTSYh8NBKoqUGHQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=V+pHbzKNqbV+AUHNvz6ZL24nalKTTkltEZkHywzPC5UcRG4lvx/B2i1FffW+foSej
-	 J/VIF3TZtfA00li1i2UrDYjF+4SuJXumFRe+3thEaAkVIst3LNmemEtaYVUI3TTonA
-	 nJegvUE0UtqZOeiAtQ6ZSG9yhexVWGOAL9IgEO6IQVfJz9zLHzpxxrb47qnifhDcdt
-	 IfGT7FQFr/HYKH7gWBhdUzk2yCSilz4STDIw36iwKLF9txRmaYgRviMgLfFDdMb/Ms
-	 qM78zVtksTaxD4Ex+pQZSaQtNod8iKGZwdMre07TLDiPr3nhd1z6GwghyWFt2m6ZB5
-	 eyME/UBW7Bplg==
-Received: from [100.64.0.214] (unknown [100.64.0.214])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1)
-	(No client certificate requested)
-	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id D0D6917E010E;
-	Mon, 07 Dec 2026 20:01:01 +0100 (CET)
-Message-ID: <f8608d9ed9920d8f0162742614e0922a6a47897b.camel@collabora.com>
-Subject: Re: [PATCH 2/2] media: verisilicon: av1: Lower the VPU981 minimum
- size to 16x16
-From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: aiyengar1990@gmail.com, Benjamin Gaignard
- <benjamin.gaignard@collabora.com>,  Philipp Zabel <p.zabel@pengutronix.de>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Heiko Stuebner	
- <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	stable@vger.kernel.org
-Date: Mon, 07 Dec 2026 14:01:01 -0500
-In-Reply-To: <20261204-av1-ref-stride-v1-2-5d86fb6d6858@gmail.com>
-References: <20261204-av1-ref-stride-v1-0-5d86fb6d6858@gmail.com>
-	 <20261204-av1-ref-stride-v1-2-5d86fb6d6858@gmail.com>
-Autocrypt: addr=nicolas.dufresne@collabora.com; prefer-encrypt=mutual;
- keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
- /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
- cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
- CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
- abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
- nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
- AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
- smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
- AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
- iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
- ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
- bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
-Organization: Collabora Canada
-Content-Type: multipart/signed; micalg="pgp-sha512";
-	protocol="application/pgp-signature"; boundary="=-KwCp4xUcBCJX8ZPVgb+M"
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ADC3cJLy
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 73066143D;
+	Mon,  7 Dec 2026 11:02:46 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 116853F632;
+	Mon,  7 Dec 2026 11:02:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796670169; bh=YA5F2ruaarN8hKoipZj5/fenuUIN1oQ1ZIYkVs3wmr4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=ADC3cJLyzEAf+CkP/0+BObvaDbJkBIq3g/ME05epTc2Yl99cw6Z7NKl+j6sR197Un
+	 easjeC4ZgaZ/HTARnXBDoKhj+r/y0kayn3sV2FcE64laCqJk1IC8rIz8O0uKnlnvj0
+	 Tc/gBZnzwNJtsHn31YgBH7hktv96ixjyV/WBHSRE=
+Message-ID: <9ba53be0-ea58-4bba-8b1c-d9b1b508f75c@arm.com>
+Date: Mon, 7 Dec 2026 19:02:19 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -91,56 +53,336 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
---=-KwCp4xUcBCJX8ZPVgb+M
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Le vendredi 04 d=C3=A9cembre 2026 =C3=A0 07:12 +0000, Arun Iyengar via B4 R=
-elay a
-=C3=A9crit=C2=A0:
-> From: Arun Iyengar <aiyengar1990@gmail.com>
->=20
-> Frames below the 64x64 format minimum are decoded today, with the line
-> stride of their own width. For frames narrower than 49 pixels the stride
-> of the 64 pixel wide format does not match that.
->=20
-> Fixes: 003afda97c65 ("media: verisilicon: Enable AV1 decoder on rk3588")
-> Cc: stable@vger.kernel.org # 7.2+
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-
-Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-
-> ---
->  drivers/media/platform/verisilicon/rockchip_vpu_hw.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drive=
-rs/media/platform/verisilicon/rockchip_vpu_hw.c
-> index 1248f9086ff1..f3e7c881d85b 100644
-> --- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-> +++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-> @@ -19,7 +19,7 @@
->  #define RK3066_ACLK_MAX_FREQ (300 * 1000 * 1000)
->  #define RK3288_ACLK_MAX_FREQ (400 * 1000 * 1000)
-> =20
-> -#define ROCKCHIP_VPU981_MIN_SIZE 64
-> +#define ROCKCHIP_VPU981_MIN_SIZE 16
-> =20
->  /*
->   * Supported formats.
-
---=-KwCp4xUcBCJX8ZPVgb+M
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC 02/16] dma-shared-buf: Add struct dma_shared_buf
+To: Alistair Popple <apopple@nvidia.com>,
+ Karol Wachowski <karol.wachowski@linux.intel.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
+ Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ Alex Williamson <alex@shazbot.org>, Kevin Tian <kevin.tian@intel.com>,
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org, intel-xe@lists.freedesktop.org,
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-hardening@vger.kernel.org, kvm@vger.kernel.org, iommu@lists.linux.dev,
+ Alexey Kardashevskiy <aik@amd.com>, Mina Almasry <almasrymina@google.com>,
+ Baolu Lu <baolu.lu@linux.intel.com>, chaitanyak@nvidia.com,
+ Dongwon Kim <dongwon.kim@intel.com>, Felix Kuehling
+ <felix.kuehling@amd.com>, jhubbard@nvidia.com,
+ Karl Mehltretter <kmehltretter@gmail.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Xu Yilun <yilun.xu@linux.intel.com>, zhipingz@meta.com
+References: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com>
+ <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-2-b672717c7fc9@nvidia.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-2-b672717c7fc9@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
------BEGIN PGP SIGNATURE-----
+On 01/12/2026 7:06 am, Alistair Popple wrote:
+> Currently the sg_table is used by dma-buf exporters to describe the
+> range of physical addresses to map to the DMA API. This is then passed
+> directly back to importers.
+> 
+> This is problematic for a number of reasons. It exposes exporter side
+> information to importers and doesn't have the capability to describe
+> memory that isn't backed by struct page which is what MMIO such as PCI
+> BAR needs.
+> 
+> Add the dma-shared-buf as a library to handle this. A new type to
+> replace the exporter's sg_table, struct dma_shared_buf, is added
+> to describe a range of physical regions for mapping by the library.
+> dma_shared_buf_map() can then be used to map this for a particular
+> device.
+> 
+> The mapping function handles either direct P2P mappings using the PCI
+> peer-to-peer core if a p2pdma provider is listed, or system memory
+> otherwise. This allows dma-buf exporters to use common logic to
+> create mappings instead of open-coding it which is hard to get right,
+> especially for P2P cases with complex routing and IOMMU requirements.
+> 
+> This is kept in a file of its own as none of it depends on a DMA-buf and
+> it could be a library elsewhere.
+> 
+> Signed-off-by: Alistair Popple <apopple@nvidia.com>
+> 
+> ---
+> 
+> This is supposed to be used as a library for dma-buf exporters/importers
+> so could be moved. I don't love the name so happy for suggestions or
+> alternatives.
+> ---
+>   MAINTAINERS                      |   1 +
+>   drivers/dma-buf/Makefile         |   3 +-
+>   drivers/dma-buf/dma-shared-buf.c | 138 +++++++++++++++++++++++++++++++++++++++
+>   include/linux/dma-shared-buf.h   |  77 ++++++++++++++++++++++
+>   4 files changed, 218 insertions(+), 1 deletion(-)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 84cb98ef4c49..679986e43aca 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -7879,6 +7879,7 @@ F:	include/linux/*fence.h
+>   F:	include/linux/dma-buf.h
+>   F:	include/linux/dma-buf/
+>   F:	include/linux/dma-resv.h
+> +F:	include/linux/dma-shared-buf.h
+>   F:	rust/helpers/dma-resv.c
+>   F:	rust/helpers/dma_fence.c
+>   F:	rust/kernel/dma_buf/
+> diff --git a/drivers/dma-buf/Makefile b/drivers/dma-buf/Makefile
+> index 523731b0f83e..ea24bd1bd75c 100644
+> --- a/drivers/dma-buf/Makefile
+> +++ b/drivers/dma-buf/Makefile
+> @@ -1,6 +1,7 @@
+>   # SPDX-License-Identifier: GPL-2.0-only
+>   obj-y := dma-buf.o dma-fence.o dma-fence-array.o dma-fence-chain.o \
+> -	 dma-fence-unwrap.o dma-resv.o dma-buf-mapping.o dma-buf-io.o
+> +	 dma-fence-unwrap.o dma-resv.o dma-buf-mapping.o dma-buf-io.o \
+> +	 dma-shared-buf.o
+>   obj-$(CONFIG_DMABUF_HEAPS)	+= dma-heap.o
+>   obj-$(CONFIG_DMABUF_HEAPS)	+= heaps/
+>   obj-$(CONFIG_SYNC_FILE)		+= sync_file.o
+> diff --git a/drivers/dma-buf/dma-shared-buf.c b/drivers/dma-buf/dma-shared-buf.c
+> new file mode 100644
+> index 000000000000..75ab08828ee8
+> --- /dev/null
+> +++ b/drivers/dma-buf/dma-shared-buf.c
+> @@ -0,0 +1,138 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * struct dma_shared_buf. Memory described by its owner as a list of ranges, to
+> + * be mapped for whichever device needs to access it.
+> + */
+> +#include <linux/dma-shared-buf.h>
+> +#include <linux/overflow.h>
+> +#include <linux/pci-p2pdma.h>
+> +#include <linux/slab.h>
+> +
+> +/**
+> + * dma_shared_buf_map - Map a dma_shared_buf for a device
+> + * @dev: The device to map for
+> + * @shared_buf: The memory to map
+> + * @dir: Direction of the DMA transfer
+> + *
+> + * A dma_shared_buf with a p2pdma provider goes where the P2P core directs it.
+> + * Bus addresses need no mapping at all, otherwise it is mapped through the host
+> + * bridge like system memory with DMA_ATTR_MMIO. Either way the ranges are
+> + * linked into a single IOVA when @dev has one and mapped one by one otherwise,
+> + * so the result holds one DMA range or one per range of @shared_buf.
+> + *
+> + * Nothing of @shared_buf is referenced once this returns.
+> + *
+> + * Returns: the DMA addresses, to be released with dma_shared_buf_unmap(),
+> + * or a negative error value wrapped into a pointer.
+> + */
+> +struct dma_addr_list *
+> +dma_shared_buf_map(struct device *dev, const struct dma_shared_buf *shared_buf,
+> +		   enum dma_data_direction dir)
+> +{
+> +	struct dma_addr_list *addrs;
+> +	size_t mapped = 0;
+> +	size_t i;
+> +	int ret;
+> +
+> +	if (WARN_ON(!shared_buf->nr_ranges || shared_buf->nr_ranges > UINT_MAX))
+> +		return ERR_PTR(-EINVAL);
+> +
+> +	addrs = kvzalloc(struct_size(addrs, ranges, shared_buf->nr_ranges),
+> +			 GFP_KERNEL);
+> +	if (!addrs)
+> +		return ERR_PTR(-ENOMEM);
+> +	addrs->size = shared_buf->size;
+> +	addrs->nr_ranges = shared_buf->nr_ranges;
+> +	addrs->attrs = shared_buf->attrs;
+> +
+> +	if (shared_buf->provider) {
+> +		addrs->attrs |= DMA_ATTR_MMIO;
+> +		switch (pci_p2pdma_map_type(shared_buf->provider, dev)) {
+> +		case PCI_P2PDMA_MAP_BUS_ADDR:
+> +			for (i = 0; i < shared_buf->nr_ranges; i++) {
+> +				const struct phys_vec *vec =
+> +					&shared_buf->ranges[i];
+> +
+> +				addrs->ranges[i].addr =
+> +					pci_p2pdma_bus_addr_map(shared_buf->provider,
+> +								vec->paddr);
+> +				addrs->ranges[i].len = vec->len;
+> +			}
+> +			addrs->bus_addr = true;
+> +			return addrs;
+> +		case PCI_P2PDMA_MAP_THRU_HOST_BRIDGE:
+> +			break;
+> +		default:
+> +			ret = -EINVAL;
+> +			goto err_free;
+> +		}
+> +	}
+> +
+> +	if (dma_iova_try_alloc(dev, &addrs->state, 0, shared_buf->size)) {
+> +		for (i = 0; i < shared_buf->nr_ranges; i++) {
+> +			ret = dma_iova_link(dev, &addrs->state,
+> +					    shared_buf->ranges[i].paddr, mapped,
+> +					    shared_buf->ranges[i].len, dir,
+> +					    addrs->attrs);
+> +			if (ret)
+> +				goto err_iova;
+> +			mapped += shared_buf->ranges[i].len;
+> +		}
+> +		WARN_ON_ONCE(mapped != shared_buf->size);
+> +		ret = dma_iova_sync(dev, &addrs->state, 0, mapped);
+> +		if (ret)
+> +			goto err_iova;
+> +		addrs->ranges[0].addr = addrs->state.addr;
+> +		addrs->ranges[0].len = mapped;
+> +		addrs->nr_ranges = 1;
+> +		return addrs;
+> +	}
+> +
+> +	for (i = 0; i < shared_buf->nr_ranges; i++) {
+> +		dma_addr_t addr = dma_map_phys(dev, shared_buf->ranges[i].paddr,
+> +					       shared_buf->ranges[i].len, dir,
+> +					       addrs->attrs);
+> +
+> +		ret = dma_mapping_error(dev, addr);
+> +		if (ret)
+> +			goto err_unmap;
+> +		addrs->ranges[i].addr = addr;
+> +		addrs->ranges[i].len = shared_buf->ranges[i].len;
+> +	}
+> +	return addrs;
+> +
+> +err_unmap:
+> +	while (i--)
+> +		dma_unmap_phys(dev, addrs->ranges[i].addr, addrs->ranges[i].len,
+> +			       dir, addrs->attrs);
+> +	goto err_free;
+> +err_iova:
+> +	dma_iova_destroy(dev, &addrs->state, mapped, dir, addrs->attrs);
+> +err_free:
+> +	kvfree(addrs);
+> +	return ERR_PTR(ret);
+> +}
+> +
+> +/**
+> + * dma_shared_buf_unmap - Unmap and free the result of dma_shared_buf_map()
+> + * @dev: The device the dma_shared_buf was mapped for
+> + * @addrs: The DMA addresses it was mapped to
+> + * @dir: The direction it was mapped with
+> + */
+> +void dma_shared_buf_unmap(struct device *dev, struct dma_addr_list *addrs,
+> +			  enum dma_data_direction dir)
+> +{
+> +	unsigned int i;
+> +
+> +	if (addrs->bus_addr) {
+> +		; /* Bus addresses: nothing was mapped */
+> +	} else if (dma_use_iova(&addrs->state)) {
+> +		dma_iova_destroy(dev, &addrs->state, addrs->size, dir,
+> +				 addrs->attrs);
+> +	} else {
+> +		for (i = 0; i < addrs->nr_ranges; i++)
+> +			dma_unmap_phys(dev, addrs->ranges[i].addr,
+> +				       addrs->ranges[i].len, dir, addrs->attrs);
+> +	}
+> +	kvfree(addrs);
+> +}
+> diff --git a/include/linux/dma-shared-buf.h b/include/linux/dma-shared-buf.h
+> new file mode 100644
+> index 000000000000..53f506e0cc85
+> --- /dev/null
+> +++ b/include/linux/dma-shared-buf.h
+> @@ -0,0 +1,77 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+> +/*
+> + * struct dma_shared_buf. Memory described by its owner as a list of ranges, to
+> + * be mapped for whichever device needs to access it.
+> + */
+> +#ifndef _LINUX_DMA_SHARED_BUF_H
+> +#define _LINUX_DMA_SHARED_BUF_H
+> +
+> +#include <linux/dma-mapping.h>
+> +#include <linux/types.h>
+> +
+> +struct p2pdma_provider;
+> +
+> +/**
+> + * struct dma_shared_buf - Memory to be DMA mapped, as described by its owner
+> + * @provider: The P2P provider of all of @ranges when they are MMIO, NULL for
+> + *            system memory
+> + * @attrs: DMA attributes to map with, eg. DMA_ATTR_SKIP_CPU_SYNC when the
+> + *         owner looks after CPU cache synchronisation itself. DMA_ATTR_MMIO
+> + *         is added when there is a @provider.
+> + * @size: Sum of the range lengths
+> + * @nr_ranges: Number of entries in @ranges
+> + * @ranges: The ranges, in order
+> + */
+> +struct dma_shared_buf {
+> +	struct p2pdma_provider *provider;
+> +	unsigned long attrs;
+> +	size_t size;
+> +	size_t nr_ranges;
+> +	struct phys_vec ranges[] __counted_by(nr_ranges);
+> +};
+> +
+> +/**
+> + * struct dma_addr_range - A run of addresses in a device's DMA address space
+> + * @addr: Start of the run
+> + * @len: Length of the run in bytes
+> + */
+> +struct dma_addr_range {
+> +	dma_addr_t addr;
+> +	size_t len;
+> +};
 
-iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaxcCbQAKCRDZQZRRKWBy
-9GKUAP99WCuxY0GdfAXKiTugj9lvhOXoQR7DwynrOLRunDdTiAEApebEjiyBnSe3
-fRAFApNzPPw4Gzo0Ct2c+A0a69n6sgM=
-=VIjf
------END PGP SIGNATURE-----
+We already have an identical struct dma_vec in dmaengine.h to complement 
+phys_vec; I think we could justify hoisting that to types.h next to 
+dma_addr_t itself to complete the symmetry.
 
---=-KwCp4xUcBCJX8ZPVgb+M--
+Thanks,
+Robin.
+
+> +/**
+> + * struct dma_addr_list - Memory as a list of ranges of a device's DMA address
+> + *                        space
+> + * @size: Sum of the range lengths
+> + * @nr_ranges: Number of entries in @ranges
+> + * @priv: For the owner of the list, which is whoever called
+> + *        dma_shared_buf_map() or built the list itself
+> + * @state: IOVA state when the list was linked into a single IOVA
+> + * @attrs: The DMA attributes the list was mapped with
+> + * @bus_addr: True when @ranges are PCI bus addresses, which needed no mapping
+> + * @ranges: The DMA addresses covering the memory in order. For a mapped
+> + *          dma_shared_buf that is one entry per range of it, or a single
+> + *          entry when it was linked into one IOVA.
+> + *
+> + * Returned by dma_shared_buf_map() and released by dma_shared_buf_unmap(),
+> + * which is all @state, @attrs and @bus_addr are for. Anyone the owner hands
+> + * the list to reads @size, @nr_ranges and @ranges and nothing else.
+> + */
+> +struct dma_addr_list {
+> +	size_t size;
+> +	unsigned int nr_ranges;
+> +	void *priv;
+> +	struct dma_iova_state state;
+> +	unsigned long attrs;
+> +	bool bus_addr;
+> +	struct dma_addr_range ranges[] __counted_by(nr_ranges);
+> +};
+> +
+> +struct dma_addr_list *
+> +dma_shared_buf_map(struct device *dev, const struct dma_shared_buf *shared_buf,
+> +		   enum dma_data_direction dir);
+> +void dma_shared_buf_unmap(struct device *dev, struct dma_addr_list *addrs,
+> +			  enum dma_data_direction dir);
+> +
+> +#endif /* _LINUX_DMA_SHARED_BUF_H */
+> 
+
