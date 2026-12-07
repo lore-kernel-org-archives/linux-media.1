@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796626858;
-	b=Y4tExHMJ+gGTiwXkrumJtfYkNQy9ovEkbLgt06v22tOGfGqgQx4bd+3+R5Xxt2hsDDGO
-	 rw3yT6txFqZvMm7s5E7F09jTa53TN9xFX1Nwj1Uy3KF6Ye+X91VYFK8OkZ8PX5HZxzxim
-	 OhUgh53X7yGeo+JVwYek92ro57VxIlvGwcz8NWKkTZpeLLi1E/LS96tkSkyK2jx7NL85O
-	 708V+EWktcUKC4NCeXHAJnYU0OQHVN5GoMdCbMarIXFxt3MwrjdJv15JZ7QgiTEhAtPfK
-	 Dzg6Cagp42UryUmwe5HdcMId3+i+GDJdCFlraOl7FBMMrNTucI8ZcjiSnzgLr+VJ4RQ==
+	t=1796626868;
+	b=Vx3RrRbUf4XmtD+Q4teqXifWvVOws666xFcAYmWUYQkJVI+vgdL4PjBqkoZEo7x43eE4
+	 LxORxUkk5dr7tTYA0Plu69ft68X6gRLofOoQpknBV6zgvCDTe5CYgQhiGm051LtUKLZQZ
+	 p1sFZdc0TD4uxqJKT2W1yZptAlkrwQTOahm7kL0gRe1EwC0jgF+z9ah2faF6cEp8wke0I
+	 99MBtqXyrIrsWiehJZLCmWWDlMNTmtTxvVR1V+qT9F7iROrIDVWCTXctx24KsXWyaZNDx
+	 gKBz0tK2ni/0Lsy1qCKoPCQcWq+5ArsalGmSIP7CbYK4XESxrYsBozrvCFql+1qckUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796626868;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ScEQc9p/+QdDSTd3apKOh3Gwh/68Bnntb+opuo3ikqE=;
-	b=4kxoGotc4jY1bXMmeqjPLnXGLct0PduY2mbKs4bY45Qr+7ARo1R5sUaMxBgzk7dIHqcb
-	 qKJ/QJzVpB0zOnWxetMNJeLbt+vHzEzv1QlKCCbP2SFKAlyZ4DPeg5fHVSUoC2FuREunJ
-	 hqw7J4ZfGqN+kEt2ZcT+C5h5wBjyLrlU6aK9x7qKcpSXFcCO/9lMu2dBZh8JTZf0qduMx
-	 W4+sB+8sUCN8PSuMUFzKCngIqqfSzkpSSIxoamhhmjrK2W8YGbrP1Fxa9MfkE10LX2eGC
-	 WUvqhHV8z1zA1+myRgsNnYMWVmm9jCn+3/YGCEpQiy2y/I9/RsO4qA464G6JWHrHBng==
+	bh=uoDROxqt79IB95T/npT1tP7BjHQrtW1H3BwT+5FBQsA=;
+	b=jNGiUv2Ce+lT3ilPliFz4P64Wo5Ok346qDkAtMjWzMCcEO5lO317VdfvjiFVGfYRqdUF
+	 THSet36+yepU/tYaemKXZBLeh7B/Gt25vh0YLS1CfPd9j9HBMYHsmWHMIVFzhbWDAbed/
+	 TKTpVSaqvWRjJACp3gMUAbdr9U6J1PoDMWZHY4FaNnj2+xctIeugE4ohO1hRPoolPZ1c7
+	 aLYgkOcXwvYemDireg0dvBmHMB0uNHnr5HnUhaSougn+Hsbdfalmb0oFv4lrVWgJN5BsT
+	 f6qor7clB5wXiXYj8J7OCyR0xIH3ylac0gw+A0zMajp7QhVHlJqHB93E4NZmepPlp7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KhSUDZuw;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vUF+cZsl;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27A62606A31D
-	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 07:00:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27A62606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37BDE606A321
+	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 07:01:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37BDE606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KhSUDZuw
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b3fb193c03so1591934a91.2
-        for <linux-media@vger.kernel.org>; Sun, 06 Dec 2026 23:00:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vUF+cZsl
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cde4b4e936fso2034858a12.1
+        for <linux-media@vger.kernel.org>; Sun, 06 Dec 2026 23:01:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796626857; x=1797231657; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796626867; x=1797231667; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ScEQc9p/+QdDSTd3apKOh3Gwh/68Bnntb+opuo3ikqE=;
-        b=KhSUDZuwjffUeQb3gtoAuHhgp7+h0UfWstRETXF0BQh6/525P4OBmyXTZ6oz3+dwFK
-         plVfagj8jzoPiewiVhNCg83VvYaM8nyFk0TzVwHwttvevsO8NmQ45CG5EnnC49UhO30k
-         Nml6S/43WQnZHUUNrtbBfoNqKTEyJr1PvmyR3VDJnLur0pE7raQaO1+WhhQGiSzZtmoZ
-         zw6vkkNEkA2onS9DIMBtGY3msJAO2XlrmBA58eMdR9OvTm8+/BTrAVKwpD6Tn1YBvemN
-         twGLqMyfuxTFBT5n5QfNJ/4EE5RyZaMNtzvRfLq1HlA77O84H4j6a3OZANpt6xPXtGS/
-         Y1tg==
+        bh=uoDROxqt79IB95T/npT1tP7BjHQrtW1H3BwT+5FBQsA=;
+        b=vUF+cZslx3B3x1WAXAwy2Jdsy1UHaP4On9VLbAxOaSOhKx0n+m0YkhiheVmcumz6Fb
+         nMeG/ksSBX319ZlmqFlT0P0ylQ4bI+5UcOM4Ox/ai8Y7DIBR2CRMlyEBnQAePws36YjP
+         sK2JyzaKBRAjlrS+k4Dygdy6Yhz0iGRJwEGW+zIDy2qQwjOko4JEO3uqPOeG6aC37wH3
+         00qPGzrwAKIS4G56rOpr3h7qaB1QRZdh/o9C9aaaPYx5zvDxQa1OEEuGqiFaMNhaTtkR
+         Kmjzrt5DkgBbEAr7OvFlb2YiJ/claLAe8jyHAQtdNG+CjOkjLKggkEiHsPSDgUfNlekL
+         Qcww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796626857; x=1797231657;
+        d=1e100.net; s=20260707; t=1796626867; x=1797231667;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ScEQc9p/+QdDSTd3apKOh3Gwh/68Bnntb+opuo3ikqE=;
-        b=ct/t+vkjh7msKlIZFvHFIy6me43N0566JJsSbtfxZS5+YvVYk3eRqTEE9F4fR5YRlj
-         tbt60zllu63BSvr622UrYtNV9yvtsTXM7B73MHYk/UpbBOe3GagQuPtP1H1X4yzjc/rC
-         GtvI73dTcdqcHJpTsLhFb8Kxho9yryuEor1+gHK+bOdf7mhF9YPvIcRBJONEj9xN3Ivp
-         RrbbObVSlus7g/wM1AH6i620qOrqkYgfS52Eo8aBMQrNIDWuswS3pGjjaIDS4Uq7771X
-         H7yaxWY4R4zz1zBW5zgGeRIz4TqGBmEFGAScw6FNzpHmOnH2cdDLLoWPiApnr3oSytLt
-         4Pfw==
-X-Forwarded-Encrypted: i=1; AL+hErHZU0zvu0xxKYKA6RX+ZE2jPbA0z12zBXbZCccBYyhZEoS3NTmgFftkWQhQ5SVOSLcdrVBF73f2UPbKZg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEcmkLlufC6E6Enu4mmADobAvzt6B+hadkoYBcrs9BEQdKnYZZm
-	iXXRT6tS8hRwebwc6eP32NmlJrGK+HY+PGlN7/2FCETl8WPpmv+vtT/o
-X-Gm-Gg: AZFdTZcHSPWEx0ptEQ5+5nY3FzCHjy6iIUBAg+x/6lD2VAN2She72F3iPKuseuiy6Ve
-	hV/WvID4bkot24RqVVV6ynBfpqdCaOkB00O8sdI8eJG6eHhTNxdDykOU+JbH37vnTAocYgI81WL
-	9uV/K5RIXVfONcMtuqY8V2sGPyKoHKpelCUlAXxgv56BeEdzqnNFkpRK6ZpSReqy5nZ1VG7b1lN
-	Ofa9r0jeiYpSP8TQKV0hekotS8S6asoO68u1hnC9kK7X0C9cFKUcn4V1jm/D4zvWMWeeBbQh5Nk
-	LlUF1B8lje9mpv8kuRw1rMQqjk5O+qxQH6mzZOY8e4XCWL5BmT4b8Cvrl/GAgCw/XJmW0KqSQbL
-	ka5gF3bW2CaIQll9ViTwl81XS6xodWYpRD8y9Up3rO3auoyBRmcYfhB5okLhE0yXxn4yBQ6K9Vb
-	qfxKkysB3Ptgf2QEJJ65yKQjmKFOBQIqJf54r6OAPPAu969kLbSjOzU+nOEtXtvfSRGJThHHPiF
-	1GOA4yBGJu7uoW0nfb6Fq5/OJ8VyxRsyi8d/dsEIwop8XPgAbK5/7LWVY89olFF7RSPTiOPVquB
-	1KV75k6te0Mw9MhZx1xz95gmu99X+XqeJcfqEaHE6W3GQ+Pswk92Vxw1EVpGZJXSJA1DE18z8nc
-	fKsakq8UEQDMDjLnJH0Dg5fPmheUnSDmBi2I32xntKUFYP6Av47AHewEv0G3negL8OJw=
-X-Received: by 2002:a17:90b:2dc3:b0:3b4:1336:4f53 with SMTP id 98e67ed59e1d1-3b5e0539987mr7273955a91.1.1796626857144;
-        Sun, 06 Dec 2026 23:00:57 -0800 (PST)
+        bh=uoDROxqt79IB95T/npT1tP7BjHQrtW1H3BwT+5FBQsA=;
+        b=auWUujWWgb+U7sfMvVjv5dNZDbPMV+E87Hgmx15giP/VonICV/xS71becqNHguPO4D
+         7DxM+JqSYqRCLJDmQylYezVufLLxpYZYbDnlicBs6au2H/RziB50GSom4/5dV6csNkyc
+         3skiaeXTIAyNwGqxFkDVDo0QbHm9S8rIIFpafpp2wlJtx3DUOQExuIJmYfwl7UkjJWF0
+         6i2qcNgipfYALOI4MxdZhWuHJZPO5mQrT7XgorGGSRcdxLZ7IWckwjb3TXzkFlh671IJ
+         RSEQlNmVGqKQi0f74h+ESvhe7d4YpTKneIzcvFxivN8BQ635OctikTCBV7GEAuf6nrLJ
+         nGdA==
+X-Forwarded-Encrypted: i=1; AL+hErFLd8TXh9OEWowxGC+dcU0Dfe9/zNqOksV9E/Wg4E1dosta7APm8fRLQYFz8eH9XsM7HbXfY70Ww4LZyw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Jx8NEIGS60HaxyyHrgjlQ/LtEWy17vPLQv7wUVNriOb065Q2t
+	AAbX4GOYf7Uxh5QTmQiwIt6us0AekfQ3GSPX6DGlAMnzdmLdJeachGag
+X-Gm-Gg: AZFdTZejVlr/wUIEJcSxlmNcQSmusWG40e1NgI66sRg9b0tMfDZZpBilqAZh2MrPgKk
+	PQpm+KlRM6BbNFkW9mRJnMluWMJYcIMHSDqrrVC7Ns1EOtnHxwNWXSFkNsn4amvq3vuEQwg17YA
+	ubJUYa8lSR8stnO0fL1czbVs/W+gSERDJd3N6YRdaQ8BrzZTSViGDAOGD5/R1iIUNTvE9HKAJQw
+	osRpf3cLEjwoj1DQBw2lWoUrg2nXhk1Rukk0noOJ7EFfZzvrcrgNN4IlIGpfgw1JhQS/2norTAG
+	+Z5Wtp0KGWcwdIEZ1hoesKTuU9VSZODFMAVENtpeJ1u+909Cb4Fwn0H3oJXVU1/NZnmFJKo972Z
+	Lf3oLt6a8ju9evAE2Q1pjCeiYlCcEQsZ3ipuIXeqBvDcIGcM/L4klWvecYsidNUedjXON7ASVKX
+	K7bwzI2uQfB1zw9x0wIhQ/gx9F3tqAeHFqHrZ2CCJAjMWkWpIja/p7iEXD9l1+J23BiESyaIUgG
+	QJc+XRdWUioYrQKasIa6aHyG7MXksJeNc89+lDtKCa4W39awjhv21PUOu8YfetWmJcwnWf+6mH6
+	szup0Lymz0pSKSOnPIt0xXLobuOXKOeBSCWVCYTvoIY4D+OjsB3Um3V3iPXaqNMby0EgxeN6V20
+	btSdpAimWM+XyaYSEaQmlyK/AG27xsg6yfj0d5/0PNR/tzg==
+X-Received: by 2002:a05:6a21:9189:b0:3fa:3c72:3ec2 with SMTP id adf61e73a8af0-4155f01507cmr7261236637.2.1796626867222;
+        Sun, 06 Dec 2026 23:01:07 -0800 (PST)
 Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b7d30ccec0sm4316085a91.4.2026.12.06.23.00.54
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce14ac081c7sm1151172a12.29.2026.12.06.23.01.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 23:00:56 -0800 (PST)
+        Sun, 06 Dec 2026 23:01:06 -0800 (PST)
 From: Yaohan Li <shunsheng1218@gmail.com>
 To: Nas Chung <nas.chung@chipsnmedia.com>,
 	Jackson Lee <jackson.lee@chipsnmedia.com>,
@@ -86,9 +86,9 @@ Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
 	Hans Verkuil <hverkuil+cisco@kernel.org>,
 	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: chips-media: wave5: use uninterruptible lock in release
-Date: Mon,  7 Dec 2026 15:00:51 +0800
-Message-Id: <20261207070051.2593032-1-shunsheng1218@gmail.com>
+Subject: [PATCH] media: chips-media: wave5: protect instances insertion with irq locks
+Date: Mon,  7 Dec 2026 15:01:00 +0800
+Message-Id: <20261207070100.2593211-1-shunsheng1218@gmail.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
@@ -101,45 +101,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-wave5_vpu_release_device() runs from the VFS .release() callback, where
-returning an error is ignored and the call is never retried.  Using
-mutex_lock_interruptible(&inst->dev->irq_lock) lets a pending signal
-(such as SIGKILL during process exit) bail out with -EINTR before
-removing inst from dev->instances and cleaning up the instance, leaking
-it and leaving it linked on dev->instances.
+dev->instances is walked under dev->irq_spinlock in
+wave5_vpu_handle_irq(), under dev->irq_lock in the IRQ and polling
+threads, and unlinked under both dev->irq_lock and dev->irq_spinlock in
+wave5_vpu_release_device().
 
-Use mutex_lock() instead so a pending signal cannot abort the unlink and
-cleanup path.  Other close_func() error paths are left untouched.
+wave5_vpu_open_dec() and wave5_vpu_open_enc() still hold dev->dev_lock
+around list_add_tail(&inst->list, &dev->instances), leaving insertion
+unprotected against concurrent IRQ walks and instance removal.
+
+Take dev->irq_lock and dev->irq_spinlock around list_add_tail() in both
+open paths to match wave5_vpu_release_device().
 
 Fixes: e66ff2b08e4e ("media: chips-media: wave5: Fix Null reference while testing fluster")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
 ---
 Compile-tested with W=1 on x86_64 and arm64.  No physical Wave5 hardware
-is available; tested in x86_64 QEMU (KASAN + lockdep) by driving
-wave5-helper.c against in-kernel videodev/v4l2-mem2mem with stubbed VDI
-and sending SIGKILL during /dev/video0 close under irq_lock contention
-(unpatched leaks 1 instance on dev->instances; patched cleans up cleanly).
+is available; tested in x86_64 QEMU (KASAN + DEBUG_LIST + lockdep) with
+wave5-vpu-{dec,enc}.c and wave5-helper.c against in-kernel
+videodev/v4l2-mem2mem under concurrent /dev/video{0,1} open/close and
+IRQ list walks (unpatched hits list_add corruption; patched passes with
+zero warnings).  Scope is limited to open-path list locking.
 Assisted by AI (Claude/Gemini); all code and testing reviewed by the author.
 
- drivers/media/platform/chips-media/wave5/wave5-helper.c | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c | 8 +++++---
+ drivers/media/platform/chips-media/wave5/wave5-vpu-enc.c | 8 +++++---
+ 2 files changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/media/platform/chips-media/wave5/wave5-helper.c b/drivers/media/platform/chips-media/wave5/wave5-helper.c
-index c3d34be833ff0..035fc04dc0769 100644
---- a/drivers/media/platform/chips-media/wave5/wave5-helper.c
-+++ b/drivers/media/platform/chips-media/wave5/wave5-helper.c
-@@ -81,9 +81,7 @@ int wave5_vpu_release_device(struct file *filp,
- 	 * in the wave5_vpu_dec_finish_decode.
- 	 * So the spin lock and mutex were used to protect the list in the release function.
- 	 */
--	ret = mutex_lock_interruptible(&inst->dev->irq_lock);
--	if (ret)
--		return ret;
-+	mutex_lock(&inst->dev->irq_lock);
- 	spin_lock_irqsave(&inst->dev->irq_spinlock, flags);
- 	list_del_init(&inst->list);
- 	spin_unlock_irqrestore(&inst->dev->irq_spinlock, flags);
+diff --git a/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c b/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c
+index 180aac74884e3..274e96dd6a143 100644
+--- a/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c
++++ b/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c
+@@ -1894,6 +1894,7 @@ static const struct v4l2_m2m_ops wave5_vpu_dec_m2m_ops = {
+ static int wave5_vpu_open_dec(struct file *filp)
+ {
+ 	struct video_device *vdev = video_devdata(filp);
++	unsigned long flags;
+ 	struct vpu_device *dev = video_drvdata(filp);
+ 	struct vpu_instance *inst = NULL;
+ 	struct v4l2_m2m_ctx *m2m_ctx;
+@@ -1987,13 +1988,14 @@ static int wave5_vpu_open_dec(struct file *filp)
+ 	if (inst->dev->product_code != WAVE515_CODE)
+ 		wave5_vdi_allocate_sram(inst->dev);
+ 
+-	ret = mutex_lock_interruptible(&dev->dev_lock);
++	ret = mutex_lock_interruptible(&dev->irq_lock);
+ 	if (ret)
+ 		goto cleanup_inst;
+ 
++	spin_lock_irqsave(&dev->irq_spinlock, flags);
+ 	list_add_tail(&inst->list, &dev->instances);
+-
+-	mutex_unlock(&dev->dev_lock);
++	spin_unlock_irqrestore(&dev->irq_spinlock, flags);
++	mutex_unlock(&dev->irq_lock);
+ 
+ 	return 0;
+ 
+diff --git a/drivers/media/platform/chips-media/wave5/wave5-vpu-enc.c b/drivers/media/platform/chips-media/wave5/wave5-vpu-enc.c
+index 34ec681feb166..108fa61f7c830 100644
+--- a/drivers/media/platform/chips-media/wave5/wave5-vpu-enc.c
++++ b/drivers/media/platform/chips-media/wave5/wave5-vpu-enc.c
+@@ -1586,6 +1586,7 @@ static const struct v4l2_m2m_ops wave5_vpu_enc_m2m_ops = {
+ static int wave5_vpu_open_enc(struct file *filp)
+ {
+ 	struct video_device *vdev = video_devdata(filp);
++	unsigned long flags;
+ 	struct vpu_device *dev = video_drvdata(filp);
+ 	struct vpu_instance *inst = NULL;
+ 	struct v4l2_ctrl_handler *v4l2_ctrl_hdl;
+@@ -1797,13 +1798,14 @@ static int wave5_vpu_open_enc(struct file *filp)
+ 
+ 	wave5_vdi_allocate_sram(inst->dev);
+ 
+-	ret = mutex_lock_interruptible(&dev->dev_lock);
++	ret = mutex_lock_interruptible(&dev->irq_lock);
+ 	if (ret)
+ 		goto cleanup_inst;
+ 
++	spin_lock_irqsave(&dev->irq_spinlock, flags);
+ 	list_add_tail(&inst->list, &dev->instances);
+-
+-	mutex_unlock(&dev->dev_lock);
++	spin_unlock_irqrestore(&dev->irq_spinlock, flags);
++	mutex_unlock(&dev->irq_lock);
+ 
+ 	return 0;
+ 
 -- 
 2.34.1
 
