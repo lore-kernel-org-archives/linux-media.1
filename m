@@ -1,63 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666704;
-	b=uIf8XvHoS6+tidd7Pym2tHVczQv+qmSS2xVaV2cCe2pN3ATjNsTG4+XN1BwjL/jeLbOb
-	 BK9UQ5Eu+wVl9MOfiy/aGE0EuWkGDgrZyKwJ2dYJSbuPz7hgInix2uxPjcFrkYJ6x8br5
-	 v+TvL4+pCDbd72ZGLqXT8Ut/nvbehgOBIlhdCAoOc82HWDox9NpLwRK1FCs0IadkV6CNV
-	 GOumna/A+Hn/2oCfpbQ9tKgRQxONcqWoSc8JXs7DCj6OfglOj8wffXBoAwTaj7mErciGQ
-	 v2KuCOqg3pQKSF5sH6Bf+TNfIoAE40RyTBA3k/TMWWGoVaWE5BDa46NXfLXPULujOBw==
+	t=1796667218;
+	b=BnIcv1VW2GFlZQLBMJtxniC7bIwAJ/cu7vvutRp+lYSt2ZT5una4Ofn90a6CvIaf/jkm
+	 HZpJSjBn6jyMAEMvi5VdgEUfDf5B2C323/InwSNhBVeymqS2wIazVN1j+bZT+EtnisOwJ
+	 iDtWJ/eKNtoiKiriI7Jj99GeOejEgzLzAgzPdWjUaEvmYOdC41iD3BKZ9024r0UNNNvzu
+	 7sFYOsCvvJ5N/u5A98n/mkADMjrwfe78Be+b6qXoJKulQIimn/WTflOBWeYW/S980wOoC
+	 ZHNhhbrTFh8SH9Fk5S6iPcjwlenfpLHFsir8hbaS05424jUrey6as/aboIlMsSjquZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666704;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nxW7Qv4TMx1vJRImaKX0cC4UYe4nYiLClETaLTxujr0=;
-	b=Q3Zdk/pzkn3uHQoH7HNiqL0qGo9B71Wl/Oh3AK+LSKQmWK4FqGthvfceu4JcljS5+UgY
-	 toNZWOLnorYFP7Zg3X4NO4BhqruyUMACX926bKPIP8lQdU0i8QL7I0NBt+Jw+rCO0hNEQ
-	 EI/2FtB9RdcF+Ki5VR03Xuev+7s1yw1rBE6983jUqw5uv/bYVbauAwQzxq2nYgBwF104s
-	 45wNRWgjlJkViUs6QsMcDSip62jWW6ltpcUEm5mOpiLKO8TtSvhHQj4031PS9o5DduItA
-	 AS3PrbPD4RGzLbhQocjwqcsIDf6dRalT/jLhltc3hvfEaxAz4bsXvS1EA++qUxV6cYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667218;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=+Q7D0BHbjqKHGEwUd2gJbhqjwB3O3iJq4Nja3Uw8d6k=;
+	b=ZCpGLcIp26c0PKfbhgaGZOPGtphH6327MK7P7efO466bdzWH9L1Rs/VZFDL8TjFc6GLS
+	 9lgVw3w+f9IY6HQn9UKbSfT/U8o3xSPA+9vTD7dgugHjdxaJPFW/Q8j8AqeOOw5V3g8xc
+	 i8jayjxL4w4o5ynYToEGs/j+R85VjfwZg9wkvzM3S1UfqVVQ2G/AJ3MxTbHzD06IaRs3k
+	 sQdk6e7Ac0hYzmiUwT77RAzVK768FCV3bONmtORQ94/UoutLJabKiWaGBec7Os7IAAyot
+	 5xWohR5vLDzS2NXyviwy/LMPAearwb2bZ/g36HHBHl9/bNb4TZDJBBZ/tyd2fdK8gpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vi2bDbP5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O4Cai1R1;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1B7F606A31D;
-	Mon,  7 Dec 2026 18:05:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F97D606A339
+	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 18:13:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F97D606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vi2bDbP5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CEFA1F00A04;
-	Mon,  7 Dec 2026 18:05:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796666704;
-	bh=nxW7Qv4TMx1vJRImaKX0cC4UYe4nYiLClETaLTxujr0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Vi2bDbP5qZsPhWqp4DXSUcvCqTBtJGr7eDkzuaS/aeupE4wxRoEq32Iyc4zElWqh9
-	 Y777tfvc6QeVQJYMMGsBWbs4NHCSWvd6WWJXjFlB1zQ78KMr5nunVbz0IFTJgVRJty
-	 W992Zycg9HqIw/fCLjn/KBUj2DW7xQ+r+y7Gx5aOjo1swSZ5EQK4YjZP+uP7LozDnH
-	 1igwwEg9e2JbAy7iMMdoLoCox8UdT55JYP4ROyFElAWgrTRxF/brgCblj0SRLSSIwR
-	 lB77korvVHhje0CdGmY2Rq40q0KyruWFXxOGBH5lpUitMv9zueJs92QeixfXhl/xdH
-	 eEv55p44nEFIw==
-Date: Mon, 7 Dec 2026 12:05:02 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
-Cc: Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-	Bryan O'Donoghue <bod@kernel.org>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	linux-media@vger.kernel.org,
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O4Cai1R1
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso3039787f8f.3
+        for <linux-media@vger.kernel.org>; Mon, 07 Dec 2026 10:13:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796667217; x=1797272017; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+Q7D0BHbjqKHGEwUd2gJbhqjwB3O3iJq4Nja3Uw8d6k=;
+        b=O4Cai1R15lf15qNu3GQfM6X7xVpznVL8RhESXXfraaeDPbPcy6vcZa+ojZaUaA27EK
+         STsIMkzXOgYGZtgJ2kOfXM9gGN/mySkufzl/4hjvbvQ/EvP7RCJZ8Hy+k8zj9/7CvGeg
+         yBAepJG4dthc/vyopaz/yu/QsjIpG4sKDIfojux9Ac7RYUEMHjMyXVlii30fe8qA5Y+o
+         aHfzyiGraZMfo9QuIhVQVJIl8/tWXWwWFv1a9K+XxM9MOIGa4lIc19A20qkJr9YPJ+1S
+         8Tv3cajnvaX56nNOUqXr8hibcUCsNGg1CNieuX45szp55S4AAvTuHn4lGdyde25q9uiV
+         gnuw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796667217; x=1797272017;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+Q7D0BHbjqKHGEwUd2gJbhqjwB3O3iJq4Nja3Uw8d6k=;
+        b=Yj22VkxutQRn9eim/w9DahhWHRHToA8ebatry10VomkxLN9Soq23a22BUm52pL6dPh
+         coLatU+xRHcPU3TJUJooIPF2E/rio6goRZJvBCvyPSRLh5EvwfsPTi0EXQL8E5NhOKgb
+         9zjSs4EeAsQvH0cZ484l4Ab6ZAAjjlqW5VGxJL9etTMue5jufEw581f6PZ6nJwv4+Hos
+         udXqWrDNcgVwM4dqgWdGOu6RX/nToOTL1DkOMGi91+AJFQk4/W06riwiF5OGJEsv0QvS
+         qs3vTtcHPU85ctNKdgk+jmURaskDDm88PpIpA9xislRntjeRb/qM//hleL2UWNvKj/S0
+         aZBw==
+X-Gm-Message-State: AB4q+uHKZXvb8WZjCXduzq3MHSpmQVSgc8PQsxX0uxPS0iEqdjHDNqcs
+	cCWH5cBDvQl6eiz5Vor2wm6m3QeU83mnF2eFm6pBfZ/zVwQHyx/Mgewx
+X-Gm-Gg: AZFdTZcZhTZZd+ouHu050MHi/atjYnyBvY3tqkXIL55RgQxbnLcISdmpe6uMf3MIXqo
+	1GEOLK8i37Zw1fH2UAXYJmOYMCPQFAFcGtTBPc4UzzDlSiEim5UMoGWy6Oa9eN89hyOtP6+lwEv
+	JTP1D49OL4tL7eC4vpNm6LVX7NAtoDqQZ5bDhIaDANoZJAQBtr2EEbSkBR7uW+ByY0lvfQ/3Irv
+	NQQXIhzoSrx7+aQWVVjocwFGlhVFgbuZVyFMOf4kiRKiVy+7j9cS+dQABA16+9Bzb0VymsOMQ1M
+	dAq40My1XPOCL+FM/g1dSwWwcsWHMsSdhdw6CFvRk8Hm0amjL4wgfEbp/uZnHEfKhBEHuY9zTt/
+	qI+infIikoa/KzaJAyz3jgyAF9BV6i+ZxnQ8w7VUW1fSW76ae7C/h5iLTS3nNnwPTv3CdFyZpw5
+	AdJ3GdLO5eY2X7alg6WNx2dPuDwJZH7i4RvLxW2mSLwOW1C54dqkJKzaFWpTG00hDgjuRRooPCP
+	fgxwxA5RfDIEFt7o0w0H4PO3KGC6/8IwsK79nOwni4JLgrOk7Bcj7s9n88d1c3XftJZJsai5w0G
+	IuML+c9CeVRH3Ory
+X-Received: by 2002:a05:6000:2308:b0:4a6:9f2f:414b with SMTP id ffacd0b85a97d-4d1ea1d5dccmr25196118f8f.32.1796667216560;
+        Mon, 07 Dec 2026 10:13:36 -0800 (PST)
+Received: from q ([169.150.196.161])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dce37dc422sm2264613f8f.37.2026.12.07.10.13.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 10:13:35 -0800 (PST)
+From: Egor Rzhanitsyn <valtrec2@gmail.com>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Vikash Garodia <vikash.garodia@oss.qualcomm.com>
-Subject: Re: [PATCH v2] dt-bindings: media: qcom,nord-iris: Add nord video
- codec
-Message-ID: <179666670237.1446542.6541997553906748833.robh@kernel.org>
-References: <20261126-nord-iris-binding-v2-1-95c960de80ff@oss.qualcomm.com>
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-media@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	Egor Rzhanitsyn <valtrec2@gmail.com>
+Subject: [PATCH] staging: media: ipu3: remove unnecessary blank line
+Date: Mon,  7 Dec 2026 21:13:01 +0300
+Message-ID: <20261207181301.308355-1-valtrec2@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -67,37 +95,28 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126-nord-iris-binding-v2-1-95c960de80ff@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 
+Remove an unnecessary blank line before a closing brace in
+ipu3-v4l2.c to fix a checkpatch.pl check.
 
-On Thu, 26 Nov 2026 18:49:27 +0530, Gourav Kumar wrote:
-> From: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-> 
-> The nord platform uses the same dual-core iris video codec hardware as
-> glymur, with matching clocks and power domains. Add a qcom,nord-iris
-> compatible string that falls back to qcom,glymur-iris, allowing nord to
-> reuse the existing glymur iris devicetree schema.
-> 
-> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-> Co-developed-by: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
-> Signed-off-by: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
-> ---
-> This is the dt-bindings patch of the v1 series, sent on its own so it can
-> go through the media tree. The matching DTS patches enabling iris on the
-> Nord Ride Embedded and Nord RRD boards are sent as a separate series.
-> 
-> Depends on the glymur iris binding, which provides qcom,glymur-iris.yaml:
-> https://lore.kernel.org/all/20261125-glymur-v12-0-5c34dfd73fc2@oss.qualcomm.com/
-> 
-> Changes in v2:
-> - Split out of the v1 series and sent on its own, so it can go through the media tree (Shawn).
-> - Link to v1: https://lore.kernel.org/all/20260919-nord-iris-v1-0-94428761ec06@oss.qualcomm.com/
-> ---
->  Documentation/devicetree/bindings/media/qcom,glymur-iris.yaml | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
-> 
+Signed-off-by: Egor Rzhanitsyn <valtrec2@gmail.com>
+---
+ drivers/staging/media/ipu3/ipu3-v4l2.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+diff --git a/drivers/staging/media/ipu3/ipu3-v4l2.c b/drivers/staging/media/ipu3/ipu3-v4l2.c
+index 61fdefe78c3d..550dd8aa78b4 100644
+--- a/drivers/staging/media/ipu3/ipu3-v4l2.c
++++ b/drivers/staging/media/ipu3/ipu3-v4l2.c
+@@ -753,7 +753,6 @@ static int imgu_fmt(struct imgu_device *imgu, unsigned int pipe, int node,
+ 		} else {
+ 			fmts[i] = &imgu_pipe->nodes[inode].vdev_fmt.fmt.pix_mp;
+ 		}
+-
+ 	}
+ 
+ 	if (!try) {
+-- 
+2.56.1
 
