@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657887;
-	b=UnhDjvBBM24RUcilFMY3n5Mu3GYRJO9MkBW8ERkoXNcir/qEsQvdL3+Ub0kjlalvLaj7
-	 eltrV0DEV7HkNI4pB4T8TK6uy12tglRLV5rFXaIO3ZwyfRUx6FJcW3dwHP+oiG3+6vPFT
-	 94m68riZprNo3bwg7qZi+ZQeGK/oTowPYMHiCafQLHTnPGxjrenJMFqg0coJW9hN1d9i6
-	 H/MzbaE9oJLiR4e40E1BXgA5h9cyWXcVpUyBjJLN4sh6QrX2LNCZD8nQsUme7sQl2bq/Q
-	 Ww4qEp44g5f6JEeE7js81TyEYneutIEU1Q/pjnwv61ePzTNXVnzIzxasrWMNAqVZI2Q==
+	t=1796657878;
+	b=YqqMKQIZEOohyEjIGC58Gr0SVhEdfIy/OQPSJ0aKWplf5tCgEdzm07NqFU15u4wk2irw
+	 Z9TJM98Es0XVNTErp3zURNboOlSp9JAU8K48HMuIA2/rdg854v60fBwqG9en2tEilKoq5
+	 T8ijZMD30NaMiytfLCO0rC34Pe1i7UpGzP7q3c9MgCeBivTZJPK4HJ9fmiSISXDrywr4C
+	 4lijjo/cg5gK0gT8kAdYbQ6dvF5OJa7iWY1mvKMyt6FCm8VBlYxjIFCXKat60TZtfqizi
+	 CGPkRlQCZAwCAHLSPfSEN68gGD3xk8CFoLfZFE5SpJztZbe71yAL+Qw9bj/dVglWW8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657887;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=u2fKvxvlYvFLRxxNvD13mHtJfc7F9W67i7NgdsJvexA=;
-	b=RTXyxO4ELTKYVfFGIWNcXJjDM2zxe0f/7J5NcEWRdg94S89s9AHZxggEtFMoX6yiJuQO
-	 V6Iq46gN1npgP1PIWUTpoIOtmz9+7L2BbppXj/zdOzzJ2HA94MKx4zQC5YWAjhOCrfBJq
-	 YHF3SaSAPF3n+SnwED7KCiq162ypfmP7YCqL8wFJ/Dd6JWvh84S4KJoHkq+7qxaITtZLp
-	 PqVzgdmih0N7hmnYqWQxGBBsifcr6GrbRkpJp4At0LC0qL42UkDT7d7EatN6NbYZG3JbX
-	 za+hu7UqO6BiYmV4qsp2dWGQ4o5HiEzf4w0IjhSrudQMHNR1ps0GQCqQgwXTGy1IAog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657878;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=v3oYmJfz7rRpzb2CbPwBrTmzbMd+k0nmkRBYYi2Yn3w=;
+	b=AEavDlX4odS+A13kWOlSkFo7DJ74RzrneTaprQS8za0shns6TNX4NvS480TfygJoZYFH
+	 vAQD4/TIubviBL6oykUQIMeZZCYoOIXDh03BAwyeA7A/c4uhFp7SRaJMo/GG+Kw9vfkqL
+	 /+SNtfcjfKVworDNlj/vTL8vg51lSqjZ6ea/YKAMHwgFcmcLvdJoHkBWz7R5ePXnfWbDj
+	 HVUZZHkCKOHE5OokCAdJbUU6Ch57sqJ64dlJuY4tUjB8skPE9X0NT38kh9EPP22SFz4Sl
+	 +frnIgNhsl9yxkDYNYs+XZMEWeg+7ATtRhoNvuALidCHax6+u4gz+ENmFQQpoZiPLEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ci66ESGL;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=SIj8xKT6;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90785606A339;
-	Mon,  7 Dec 2026 15:38:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90785606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 621EF606A31D;
+	Mon,  7 Dec 2026 15:37:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 621EF606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ci66ESGL
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=SIj8xKT6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796657884;
-	bh=+aE5LOYGuEPaWYdTYBRE+x7rhfjjg26t66EwhIA2Mso=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=ci66ESGLi4GaQjZ5L9qALrWWohf+/5z/4iJBcAFPC6Bv2CHuC6WiBGolvFDE8XdlM
-	 pQYOZTg/WtRqjdzFRT+gaunnoYpTvRK70PRRUOumn3iao4LBW+grOv6cobUH0x97ff
-	 DVniq9ryHi1qyFeZpIRyKlfS0SuvlsyB9+g0wqfOhQTifD6SaqRMjaQerKh2jNf9ht
-	 pyx8RDfkEk9/o9wRtnNTyqjM7Sj9pw+Fq1RClMMnW54G9OGldnI3A/1eloRvxQDA1o
-	 2BL8sPfPmbJlbgBAhi1UfuOoSfrUXe4UzUSmE/NFtuvaV4UXimk1cQLS01yaknQ4SH
-	 0iUKkU+mxk2ng==
+	s=mail; t=1796657875;
+	bh=2RlvTlgQ9xFHpYaXaVQ3VItct8YLt+9uZFJA9CuXTVg=;
+	h=From:Subject:Date:To:Cc:From;
+	b=SIj8xKT6h/HB3ZTgbzRC9LXmuNwmG+fhMvfLzwWew0fbZnBmtcoUKSteQWho8o4vH
+	 ed0FWiKQEz3Y9H6ov83blBy6BX3qxMqD2/uq1mzGKgkX4mG73VdMmv/KnPzSp48HD6
+	 fVVmCgy20v3MsrjcrLkBYA1sUcJ86UoEC2W+t4BNpU8623MoeoZZyOntVt80YJx5ne
+	 RPTCU1lkH7XWE0UgILpp3ru7Q33M4JQasG79i2sTM5n2dogTZ//reixhEF82Zg2M4v
+	 A0gKg1cSMWe7TfTqaw7A4kYpmVUWmyUxEZ16XpxynlsQYyE7myQr81ZIwAimffi1Aa
+	 wCGxTVctl8MNQ==
 Received: from [192.168.0.15] (unknown [100.64.0.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: detlev)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 501E117E0967;
-	Mon, 07 Dec 2026 16:38:03 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id DE0B717E03CC;
+	Mon, 07 Dec 2026 16:37:53 +0100 (CET)
 From: Detlev Casanova <detlev.casanova@collabora.com>
-Date: Mon, 07 Dec 2026 10:37:51 -0500
-Subject: [PATCH v5 5/6] media: hantro: Add per-context fdinfo usage metrics
+Subject: [PATCH v5 0/6] media: Add fdinfo support for v4l2 drivers
+Date: Mon, 07 Dec 2026 10:37:46 -0500
+Message-Id: <20261207-v4l2-add-fdinfo-v5-0-635dab3d0e5b@collabora.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -64,9 +65,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-v4l2-add-fdinfo-v5-5-635dab3d0e5b@collabora.com>
-References: <20261207-v4l2-add-fdinfo-v5-0-635dab3d0e5b@collabora.com>
-In-Reply-To: <20261207-v4l2-add-fdinfo-v5-0-635dab3d0e5b@collabora.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23Ny04EIRQE0F+ZsBYDl+blyv8wLmi4OJi2MTASz
+ aT/XRjjI/YsK6k6dSYVS8JK7g5nUrClmvLag7w5EH906xPSFHomwEAxxRlt0wLUhUBjSGvM1Gn
+ Lokc3C7Ckr14LxvR+ER8ev3J9m5/RnwYzGsdUT7l8XC4bH71vHXZ645RRDQI4d7M3it/7vCxuz
+ sXd+vxCxkODv4beG9CNANagNR6ZctcM8WtopvaGGIaUSirjozB4zZh+DM5B7o2pGxC8FtEFawX
+ 8N7Zt+wTfV0DskAEAAA==
+X-Change-ID: 20260610-v4l2-add-fdinfo-a790fceab329
 To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
  Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
  Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
@@ -80,205 +84,124 @@ Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
  Christopher Healy <healych@amazon.com>
 X-Mailer: b4 0.15.2
 
-From: Christopher Healy <healych@amazon.com>
+fdinfo is useful to poll information from the driver.
+Unlike the ftrace interface, it lets userspace tools get a snapshot of
+the state of the driver at their own pace, instead of getting events for
+each driver status change.
 
-Add VPU981 hardware utilization metrics to the Hantro VPU stateless
-codec driver, exposed via v4l2_metrics.
+This works better to get information like HW usage time or clock
+frequencies, as well as memory usage.
+This patch set focuses on mem2mem drivers that are per-frame based and
+an implementation is proposed for the Verisilicon Hantro and Rockchip
+rkvdec drivers, limited to main clock frequency and HW usage time, as
+well as HW cycles counting in Hantro.
 
-Update the v4l2_metrics instance each time a job completes with the
-time it took in ns and the nuber of cycles reported by the hardware.
+Even though it is not used yet, per core fields are appended with 
+`-<core_id>` to support multi-core drivers.
 
-This enables userspace monitoring tools to compute per-process decoder
-and encoder utilization. The current and max frequency keys report the
-same value today since the driver lacks devfreq support, but will
-diverge once DVFS is added, allowing userspace to approximate true
-capacity utilization without any fdinfo code changes.
+To ease support in drivers, a v4l2_metrics struct is added.
+It stores metrics information and provides helper functions to write
+the fdinfo file in a standard way.
 
-Signed-off-by: Christopher Healy <healych@amazon.com>
+A client-id is introduced in v4l2-core, attached to each new v4l2_fh.
+This allows userspace to identify streams and avoid accounting metrics
+mutliple times after the streaming program forks or uses dup().
+It makes pid+fd not right to identify a stream, so this field will also
+be used in the ftrace and memory tracking patch sets.
+
+An example of usage of this from userspace is implemented in v4l2top:
+
+https://github.com/cazou/v4l2top (Check the upstream branch)
+
+checkpatch.pl warning: The 2 arguments in the show_fdinfo callback
+definition are kept unnamed to match with the rest of the struct
+definition.
+
 Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
 ---
- drivers/media/platform/verisilicon/hantro.h        |  4 +++
- drivers/media/platform/verisilicon/hantro_drv.c    | 36 ++++++++++++++++++++--
- drivers/media/platform/verisilicon/hantro_hw.h     |  2 ++
- .../platform/verisilicon/rockchip_vpu981_regs.h    |  1 +
- .../media/platform/verisilicon/rockchip_vpu_hw.c   |  5 ++-
- 5 files changed, 45 insertions(+), 3 deletions(-)
+Changes in v5:
+- Rebase on v7.4-rc5
+- Added a client-id to unikely identify streams
+- Store 64 bit metrics in atomic64_t to avoid tearing in 32 bits kernels
+- Introduce a v4l2_core_metrics struct to store per-core information
+- Check video device registration before accessing fields in shw_fdinfo
+- Replace v4l2_metrics_show_clock() by v4l2_metrics_show_max_cur_freq()
+- Let drivers set core count
+- Update metrics per core
+- Don't use ctx after free in drivers
+- rkvdec: manage possibly missing clock
+- Fix a few style issues
+- Link to v4: https://patch.msgid.link/20261125-v4l2-add-fdinfo-v4-0-2dc73fad9932@collabora.com
 
-diff --git a/drivers/media/platform/verisilicon/hantro.h b/drivers/media/platform/verisilicon/hantro.h
-index 0353de154a1e..2c136350d37a 100644
---- a/drivers/media/platform/verisilicon/hantro.h
-+++ b/drivers/media/platform/verisilicon/hantro.h
-@@ -16,6 +16,7 @@
- #include <linux/videodev2.h>
- #include <linux/wait.h>
- #include <linux/clk.h>
-+#include <linux/ktime.h>
- #include <linux/reset.h>
- 
- #include <media/v4l2-ctrls.h>
-@@ -236,6 +237,7 @@ struct hantro_dev {
-  * @bit_depth:		Bit depth of current frame
-  * @need_postproc:	Set to true if the bitstream features require to
-  *			use the post-processor.
-+ * @start_time:		The time at which the running job has been started.
-  *
-  * @codec_ops:		Set of operations related to codec mode.
-  * @postproc:		Post-processing context.
-@@ -268,6 +270,8 @@ struct hantro_ctx {
- 	struct hantro_postproc_ctx postproc;
- 	bool need_postproc;
- 
-+	ktime_t start_time;
-+
- 	/* Specific for particular codec modes. */
- 	union {
- 		struct hantro_h264_dec_hw_ctx h264_dec;
-diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
-index 3734ea701145..103a782ef6d8 100644
---- a/drivers/media/platform/verisilicon/hantro_drv.c
-+++ b/drivers/media/platform/verisilicon/hantro_drv.c
-@@ -21,6 +21,7 @@
- #include <linux/videodev2.h>
- #include <linux/workqueue.h>
- #include <media/v4l2-event.h>
-+#include <media/v4l2-metrics.h>
- #include <media/v4l2-mem2mem.h>
- #include <media/videobuf2-core.h>
- #include <media/videobuf2-vmalloc.h>
-@@ -90,12 +91,16 @@ static void hantro_job_finish(struct hantro_ctx *ctx,
- {
- 	struct hantro_dev *vpu = ctx->dev;
- 
-+	v4l2_metrics_update_hw_time(&ctx->fh.metrics,
-+				    ktime_to_ns(ktime_sub(ktime_get(), ctx->start_time)),
-+				    0);
-+
- 	pm_runtime_put_autosuspend(vpu->dev);
- 	hantro_job_finish_no_pm(ctx, result);
- }
- 
--void hantro_irq_done(struct hantro_dev *vpu,
--		     enum vb2_buffer_state result)
-+void hantro_irq_done_cycles(struct hantro_dev *vpu,
-+			    enum vb2_buffer_state result, u32 cycles)
- {
- 	struct hantro_ctx *ctx =
- 		v4l2_m2m_get_curr_priv(vpu->m2m_dev);
-@@ -106,12 +111,21 @@ void hantro_irq_done(struct hantro_dev *vpu,
- 	 * and will take care of finishing the job.
- 	 */
- 	if (cancel_delayed_work(&vpu->watchdog_work)) {
-+		if (cycles)
-+			v4l2_metrics_update_hw_cycles(&ctx->fh.metrics,
-+						      cycles, 0);
- 		if (result == VB2_BUF_STATE_DONE && ctx->codec_ops->done)
- 			ctx->codec_ops->done(ctx);
- 		hantro_job_finish(ctx, result);
- 	}
- }
- 
-+void hantro_irq_done(struct hantro_dev *vpu,
-+		     enum vb2_buffer_state result)
-+{
-+	hantro_irq_done_cycles(vpu, result, 0);
-+}
-+
- void hantro_watchdog(struct work_struct *work)
- {
- 	struct hantro_dev *vpu;
-@@ -182,6 +196,8 @@ static void device_run(void *priv)
- 
- 	v4l2_m2m_buf_copy_metadata(src, dst);
- 
-+	ctx->start_time = ktime_get();
-+
- 	ret = ctx->codec_ops->run(ctx);
- 	if (ret)
- 		hantro_job_finish(ctx, VB2_BUF_STATE_ERROR);
-@@ -656,6 +672,9 @@ static int hantro_open(struct file *filp)
- 
- 	v4l2_fh_init(&ctx->fh, vdev);
- 	v4l2_fh_add(&ctx->fh, filp);
-+	v4l2_metrics_set_driver_type(&ctx->fh.metrics,
-+				     ctx->is_encoder ? V4L2_DRIVER_TYPE_STATELESS_ENCODER
-+						     : V4L2_DRIVER_TYPE_STATELESS_DECODER);
- 
- 	hantro_reset_fmts(ctx);
- 
-@@ -693,10 +712,23 @@ static int hantro_release(struct file *filp)
- 	return 0;
- }
- 
-+static void hantro_show_fdinfo(struct seq_file *m, struct file *f)
-+{
-+	struct hantro_ctx *ctx = file_to_ctx(f);
-+	struct hantro_dev *vpu = ctx->dev;
-+	unsigned long rate = clk_get_rate(vpu->clocks[0].clk);
-+
-+	v4l2_metrics_show(&ctx->fh.metrics, m);
-+
-+	// Clocks are not dynamic, so we can show the current and max frequency as the same value.
-+	v4l2_metrics_show_max_cur_freq(m, rate, rate, 0);
-+}
-+
- static const struct v4l2_file_operations hantro_fops = {
- 	.owner = THIS_MODULE,
- 	.open = hantro_open,
- 	.release = hantro_release,
-+	.show_fdinfo = hantro_show_fdinfo,
- 	.poll = v4l2_m2m_fop_poll,
- 	.unlocked_ioctl = video_ioctl2,
- 	.mmap = v4l2_m2m_fop_mmap,
-diff --git a/drivers/media/platform/verisilicon/hantro_hw.h b/drivers/media/platform/verisilicon/hantro_hw.h
-index 13e573f1f19d..921823d49168 100644
---- a/drivers/media/platform/verisilicon/hantro_hw.h
-+++ b/drivers/media/platform/verisilicon/hantro_hw.h
-@@ -429,6 +429,8 @@ extern const u32 hantro_vp8_dec_mc_filter[8][6];
- void hantro_watchdog(struct work_struct *work);
- void hantro_irq_done(struct hantro_dev *vpu,
- 		     enum vb2_buffer_state result);
-+void hantro_irq_done_cycles(struct hantro_dev *vpu,
-+			    enum vb2_buffer_state result, u32 cycles);
- void hantro_start_prepare_run(struct hantro_ctx *ctx);
- void hantro_end_prepare_run(struct hantro_ctx *ctx);
- 
-diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_regs.h b/drivers/media/platform/verisilicon/rockchip_vpu981_regs.h
-index e4008da64f19..5a1d1e1e941e 100644
---- a/drivers/media/platform/verisilicon/rockchip_vpu981_regs.h
-+++ b/drivers/media/platform/verisilicon/rockchip_vpu981_regs.h
-@@ -451,6 +451,7 @@
- #define av1_pp0_dup_ver			AV1_DEC_REG(394, 16, 0xff)
- #define av1_pp0_dup_hor			AV1_DEC_REG(394, 24, 0xff)
- 
-+#define AV1_CYCLE_COUNT                 (AV1_SWREG(63))
- #define AV1_TILE_OUT_LU			(AV1_SWREG(65))
- #define AV1_REFERENCE_Y(i)		(AV1_SWREG(67) + ((i) * 0x8))
- #define AV1_SEGMENTATION		(AV1_SWREG(81))
-diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-index 02673be9878e..6371ce72e904 100644
---- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-+++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-@@ -425,15 +425,18 @@ static irqreturn_t rk3588_vpu981_irq(int irq, void *dev_id)
- 	struct hantro_dev *vpu = dev_id;
- 	enum vb2_buffer_state state;
- 	u32 status;
-+	u32 cycles;
- 
- 	status = vdpu_read(vpu, AV1_REG_INTERRUPT);
- 	state = (status & AV1_REG_INTERRUPT_DEC_RDY_INT) ?
- 		VB2_BUF_STATE_DONE : VB2_BUF_STATE_ERROR;
- 
-+	cycles = vdpu_read(vpu, AV1_CYCLE_COUNT);
-+
- 	vdpu_write(vpu, 0, AV1_REG_INTERRUPT);
- 	vdpu_write(vpu, AV1_REG_CONFIG_DEC_CLK_GATE_E, AV1_REG_CONFIG);
- 
--	hantro_irq_done(vpu, state);
-+	hantro_irq_done_cycles(vpu, state, cycles);
- 
- 	return IRQ_HANDLED;
- }
+Changes in v4:
+- Rebase on master branch
+- Add missing documenation fields
+- Fix missing indentation spaces
+- Link to v3: https://patch.msgid.link/20260706-v4l2-add-fdinfo-v3-0-d556568cf38e@collabora.com
 
--- 
-2.56.1
+Changes in v3:
+- Rename the fdinfo key prefix from "media-" to "v4l2-", and "stats" to
+  "metrics"
+- Restructure the documentation to have mandatory and optional keys
+- Add core ID to fields
+- Add HW cycles count support
+- Add ABI documentation
+- Link to v2: https://patch.msgid.link/20260617-v4l2-add-fdinfo-v2-0-d298e98ce06a@collabora.com
+
+Changes in v2:
+- Simplify key/value pairs by removing repeated <eng> suffix
+- Add media type support
+- Add v4l2_stats helpers
+- Add support in rkvdec too
+- Link to v1: https://patch.msgid.link/20260612-v4l2-add-fdinfo-v1-0-723211abc861@collabora.com
+
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+To: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+To: Philipp Zabel <p.zabel@pengutronix.de>
+To: Detlev Casanova <detlev.casanova@collabora.com>
+To: Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: kernel@collabora.com
+Cc: linux-media@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-rockchip@lists.infradead.org
+Cc: linux-arm-kernel@lists.infradead.org
+
+---
+Christopher Healy (2):
+      docs: media: add documentation for V4L2 driver usage metrics
+      media: hantro: Add per-context fdinfo usage metrics
+
+Detlev Casanova (4):
+      media: v4l2: Add callback for show_fdinfo
+      media: v4l2-core: Add a unique client ID to v4l2_fh
+      media: v4l2-core: Add v4l2-metrics interface
+      media: rkvdec: Add per-context fdinfo usage metrics
+
+ Documentation/ABI/testing/procfs-fdinfo-v4l2       | 173 ++++++++++++++++++
+ .../userspace-api/media/drivers/index.rst          |   1 +
+ .../media/drivers/v4l2-usage-metrics.rst           | 194 +++++++++++++++++++++
+ drivers/media/platform/rockchip/rkvdec/rkvdec.c    |  26 +++
+ drivers/media/platform/rockchip/rkvdec/rkvdec.h    |   1 +
+ drivers/media/platform/verisilicon/hantro.h        |   4 +
+ drivers/media/platform/verisilicon/hantro_drv.c    |  36 +++-
+ drivers/media/platform/verisilicon/hantro_hw.h     |   2 +
+ .../platform/verisilicon/rockchip_vpu981_regs.h    |   1 +
+ .../media/platform/verisilicon/rockchip_vpu_hw.c   |   5 +-
+ drivers/media/v4l2-core/Makefile                   |   2 +-
+ drivers/media/v4l2-core/v4l2-dev.c                 |  17 ++
+ drivers/media/v4l2-core/v4l2-fh.c                  |   7 +
+ drivers/media/v4l2-core/v4l2-metrics.c             | 119 +++++++++++++
+ include/media/v4l2-dev.h                           |   2 +
+ include/media/v4l2-fh.h                            |   6 +
+ include/media/v4l2-metrics.h                       |  55 ++++++
+ 17 files changed, 647 insertions(+), 4 deletions(-)
+---
+base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+change-id: 20260610-v4l2-add-fdinfo-a790fceab329
+
+Best regards,
+--  
+Detlev Casanova <detlev.casanova@collabora.com>
 
