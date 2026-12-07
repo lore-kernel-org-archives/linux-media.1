@@ -1,104 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796646719;
-	b=4exbIIqw1kLnMbZN5t3b+6or+h1uX05/OkkvQNWDMqajn69Y2bIXG8uxnov1ncrT63Np
-	 796i6pJvLYtH8xJDM8ws0sLbgmIOC0ROgbWiNkVnkNYBNDxgNht79uTzB719DUVxuXkaG
-	 nEByXe6FWoro9hWtjzIZUscZpTXKuaC/VHDcMocitQLXaBZDyBXm+/cdrKhheNlw9NjxH
-	 h4PYEuBBaZcndeO5ZIWHbMibQwSXn7Vu4gj9mZNjcyZv4VDbnEtCbj+SX86cshA1luzHr
-	 sBN+L2HjQu7aQeUXXuPJy2SrLUi7rdyUYSrQwWd2Jio6gsiDWZclEwwSevlAjI6PdfA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646719;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Content-Type;
-	bh=+a7TrmgVQmn1/6KmXVoGNQTwockn3n4ZeZCjTFYvWNw=;
-	b=5o70jORxLTyb4uwt97uJGV3W+z08ywlYICdrrJVEFD9Rnh2Ie1jgCuMKfgEsSS3fyL+X
-	 vu/GWPED/kjcbnv1JSHG2fK/MtUdA64iWtU4nlxm3FRHa+odWcdvfbyXC3E64gS2HIQ7p
-	 fMBDHJ2JdSiZ1p7F5CZCTqHX47B3P8UO5wl0qsZeD45UDnhNsJo3yZmXpXDpLVvZpbcum
-	 WkDjN67YjZAwUZWD/KTUc5EwqPGbkOSYEEu/1n4EPGqyt2Kk+7ixyHr7as+5Uay1PD6Ck
-	 YskBFSMnGsOI7aMwVD/h6Ig+NfPBM9SWowNOnjBoumQRsBjxtGfFcukDQ59cJRFaYBw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uZaoPLZZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.177
-Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796647577;
+	b=NVHm4p8Ztmc9zZ8sC8Vg9ggf529AwJABIAPwaA1lnzz/4VuNpyFapMsK2qeThYuSYp5S
+	 c+6F488UDXgfddHm7D2yS09mmMutNWLK/jcm6+cwSYLhQoWd4TbIhu0dCo2IZ1h1cnwXa
+	 oZ8mvlWW0ozZOMmeJ+Wp8prF88QZ3P3hIlb8PJ920ctaiO98DUnal97efVzjNC3XElgE3
+	 FCGAPJ5ob8GD4cuN5VrcOal5OAufeSVhVIumv/gF7zLSDgkBxmKHYj5NGzyaD2mPOGCLn
+	 ZAagF1zr6ZwbInW/AHdO3aqTgNiWQ4+eKCA3fhcIQX8tbQwbcIQ6qspWMMn2hRX4l6w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647577;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Organization:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=/+Afm0ZtyFuVwKvvUTL7RKEqKuC26mME2WMc6BQ387E=;
+	b=jva154rhw32p272hmqrBTsku5tki0g+oKnOw+WTXX9uQO5DBtG4Uaim298SG6B85DiFt
+	 3aSu2q2JK+xvHbg5YKPPa96Bus6ov7b5ggcBLdSCbrCEXdCRL13KnGpzawpqqrwpA/agN
+	 EwL1frRkam+3BSnqgxlL/1J6Fe8Wt9+bxi0gN988AAV3C0CPfh83GxAX5Rxq+DVlzY+mc
+	 uOu/Z+4UPKgivyD7cgDNl7Od0SubikGIEpgHzTPsyHmcHCm3UcgAorMG/LOvr8Xd3cH74
+	 OfPGrTtvOG3CimptK1GsmHc9gy8s66zRKDxr2qfXdR/+Y8e1BG541KTf5S/B+ghl3bg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YqKOrpO6;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74420606A31D
-	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 12:31:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74420606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4399F606A31D
+	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 12:46:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4399F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uZaoPLZZ
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3aff2ab0808so26575491fa.0
-        for <linux-media@vger.kernel.org>; Mon, 07 Dec 2026 04:31:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796646718; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dEgMH2OwIV9Cw5Vzl2J/1vkbcwlFnv337FVAbqhDEK8UTCnGb+QQnBB3Lg+81F01bf
-         MBKvOpITXVECwx8jR1EcQKS+/1eziLm2mKTcS7Pg8ytGKMIzqjRjqQRyLjbm2ZPdHSnL
-         3WgJjFqFKCTTF5q4y92DakQ7vXgnQTEL9XZpMFOUtLC9roiNkgtDiHK5vrNE1fhKeYoq
-         6VWMA8/uBiLTewV2HbD3Vue4scOabaB6Unl8Vsg53KOfVofse0Ojx3W81CghOcyNNO2V
-         7rB4flzsoQppWG5H8F/oT1F9K1R1PqNNE8CyuIvpM3tjAJFitt2pMBslRneLJl1agMoU
-         6y0Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:references:in-reply-to
-         :dkim-signature;
-        bh=+a7TrmgVQmn1/6KmXVoGNQTwockn3n4ZeZCjTFYvWNw=;
-        fh=VlkohaSU0pLEeaHFpTuKBvKlWtlAEDfCLxdI9kFgits=;
-        b=PUEF5i0jEWNGQjBcc1YtagB3LGaIKfEvVWb7e3w+II/fKdZFfvqbArErmF2M6gSkOX
-         gO9oP7e2tyhu3zVyyg3LbKoRvOU7lNlfdYGrHKVwL7FZJ9QgDsDpXLakijERLF7KOh9+
-         xu+j531h10aMcyb/Vrc/H70Crt6GLCqdMbYG/W1JZZZoU0W0Iw6qmmTid5kgLaHP8oOf
-         XkuruFbcmSocxaaY19Vq4H/DfvRUzJvJHdIxFyeZIwrjv3peHBsph6Pu1se8U+9yprIL
-         T9wcrcSfX3lZjVCVDP8+1DVeIYvnDXZrDABwni+kKUKFJwjEL4vDxN3VxafwClr67ggn
-         fXRw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YqKOrpO6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796646718; x=1797251518; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+a7TrmgVQmn1/6KmXVoGNQTwockn3n4ZeZCjTFYvWNw=;
-        b=uZaoPLZZr14R7tjQfDzN9mWWBDkA5GTLZGy6q9RM6uL7tevcLhmt1FMTfbA6g0Brhl
-         YoI0+3ANv7rJDDUNorYhTT/aHce9gzNW6eWn5pJH5Gdt8OcCoSbcFuL6pJZMLItkV0KB
-         +dPZRcKydaPrDIFnUi1Uybabu9EuIlksfRih49D+We8upk2abrQ2nZ6lBSsvqTKD2aDL
-         Pgr03YV5huxLx1q7aSOPYvwuf0+4zwTCahwiC1h75uPINwHDTfJkwwk8vN7YtNec3VM7
-         sh800chRZ9B+JAKqtTN8sobNisLGDWo7OrGoL9obcSSOhxNpx/5mB5b9bstm9ttvacnf
-         PV0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796646718; x=1797251518;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=+a7TrmgVQmn1/6KmXVoGNQTwockn3n4ZeZCjTFYvWNw=;
-        b=2NB+OELrTXFHOEUh4cHbvKnW926wFSCtfFmbV+3Kl1pO7f/98LKrHr6QpmxZtkYtVh
-         9S0Jr92iMv4OFyzBtrykXDKlwWhzYLf2rT4/PhiUgh5q+4zEr3wHYoZA1UHJFBcGa9iE
-         BupF28lv+CczeJxoUsKQcXvvOgFHgTcDgSvYrWAWA0IX+InHao7zKG1EAnjkFvQzk/ks
-         zYfJdXcV9AbgvqB3oao36aZhuBzB5KWZLJhafS1TH1ZY4EnNbdZHpqFAEHxFn2XBN6pw
-         ZDHszXJDcByW28HIGReXcCw1ZKY4XIYTZ5UC1zcyzzbwSNbb0/mqkVENseBTzKv6YaAX
-         6Z+g==
-X-Forwarded-Encrypted: i=1; AL+hErEas+Klqn+SKdQ53FDhsHH+gI0+JdhQrie0uiKVls0DN+4WzGtGqlXnvSaOj1P+RlFe6PapL0x0pv9/PQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF02tzrxywr0GGSQVr60qyo2M6iHX5ZP4HBAy0NoPfbjqeAMGo3
-	r+es+NMgOs+GsZvQUFdjglM3ouDLxeL5oQ1ZTGmSl6/+uWHHXqUx1EBMk341IGvgjrvM5ZlVhUd
-	rUS9MtHJwveoMlBj+ZLrB3uYS9s9hHIM=
-X-Gm-Gg: AZFdTZffoCkygGl5gp6BnIcPOR7KimWNIp76A4rusIA1b8ZSxTYV+WjNZjmdoCsqYFe
-	agrSmhvtGB01h8IvU1pIDF4MB2RrCahIPHzrzSoaUx6V5yjcd7tY86jtSv51N4c3QzHBWbWD+qK
-	3B7cdmvJG97NwofpTPljoagH0+aQv9OlUMET2RKej9Q32mD2p9zFWxaB7K8cvA4dOvsuViDly5z
-	/ucuZseGvTj/IT3xkLKybeT4IQoiKV0HZd/PHIQeiEsCqoYQ3shFHDr4bAm6Wwd/o5MnsENZft0
-	a6qyzz3GOZ30wh4JrrZfXqF9rDajsV5Q5IjSHnETlHFMZ8Wq1LDSvegE3VqBTZUhnlkWtOexdOc
-	kjSIUM3AoatefLnARNzBrO3ebJ4GHUsUS4NkRJ/eyk4ZkRNrTHu8m16Bbq5P6KAU58jqBYfexU1
-	mxHMLfm8VmNVsUW6s9
-X-Received: by 2002:a2e:b88a:0:b0:3b0:277b:562f with SMTP id
- 38308e7fff4ca-3b0277b5f96mr7071351fa.24.1796646717467; Mon, 07 Dec 2026
- 04:31:57 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Mon, 7 Dec 2026 07:31:56 -0500
-In-Reply-To: <20261207081338.25332-1-lsa.uz@pm.me>
-References: <20261207-ov13858-min-gain-v1-1-92e5063f7846@gmail.com> <20261207081338.25332-1-lsa.uz@pm.me>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796647576; x=1828183576;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=/+Afm0ZtyFuVwKvvUTL7RKEqKuC26mME2WMc6BQ387E=;
+  b=YqKOrpO6BsOQIby8fOb5GCYF7pE8iST/uM22usQWEodmYC7rB/la8u89
+   fATpbCSIMK86wVDLJCS1XYHQ9ol3ZAjPVuDCfhgYLtD6Cyi4hAb5w1+fZ
+   u8qLeYtvjEWzXnjZnQFiX17VMw2rdlatdW0z0LsfnwKI4yON9tp2zEd6E
+   +qz6ILViaiHGSVP8QA4zryB8I8LsNruDfuPoDWV8YrIhliBp33pn0hnVo
+   TvUkI/1/azORMuwMIyurZX3rHVNDd5pYzzOPlUShrPwfaNhmg//IFJZ88
+   U8wpLx+LvNsUybky6qeRpocHAvkNxvh32ajz1mpqY9AszTlOVl32cRZk4
+   Q==;
+X-CSE-ConnectionGUID: snq0bHy/SxSUrdX+aq0a/w==
+X-CSE-MsgGUID: pAqpwJcIQOSuTq6bCPSWdA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5599533"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5599533"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:46:15 -0800
+X-CSE-ConnectionGUID: 8fT6HP0vQU2lC5C1qlzgJA==
+X-CSE-MsgGUID: Lvx1m0sJRaqzQaV0/dkPSw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14485540"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.228])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:46:09 -0800
+Received: from punajuuri.localdomain (unknown [192.168.240.130])
+	by kekkonen.fi.intel.com (Postfix) with ESMTP id 8A2B8121B40;
+	Mon, 07 Dec 2026 14:46:07 +0200 (EET)
+Received: from sailus by punajuuri.localdomain with local (Exim 4.98.2)
+	(envelope-from <sakari.ailus@linux.intel.com>)
+	id 1xaY6Z-00000001HI9-0Mzo;
+	Mon, 07 Dec 2026 14:46:07 +0200
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: Sakari Ailus <sakari.ailus@linux.intel.com>
+To: linux-media@vger.kernel.org
+Cc: hans@jjverkuil.nl,
+	laurent.pinchart@ideasonboard.com,
+	Prabhakar <prabhakar.csengg@gmail.com>,
+	Kate Hsuan <hpa@redhat.com>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Tommaso Merciai <tomm.merciai@gmail.com>,
+	Benjamin Mugnier <benjamin.mugnier@foss.st.com>,
+	Sylvain Petinot <sylvain.petinot@foss.st.com>,
+	Christophe JAILLET <christophe.jaillet@wanadoo.fr>,
+	Julien Massot <julien.massot@collabora.com>,
+	Naushir Patuck <naush@raspberrypi.com>,
+	"Yan, Dongcheng" <dongcheng.yan@intel.com>,
+	Stefan Klug <stefan.klug@ideasonboard.com>,
+	Mirela Rabulea <mirela.rabulea@nxp.com>,
+	=?UTF-8?q?Andr=C3=A9=20Apitzsch?= <git@apitzsch.eu>,
+	Heimir Thor Sverrisson <heimir.sverrisson@gmail.com>,
+	Kieran Bingham <kieran.bingham@ideasonboard.com>,
+	Mehdi Djait <mehdi.djait@linux.intel.com>,
+	Ricardo Ribalda Delgado <ribalda@kernel.org>,
+	Hans de Goede <hansg@kernel.org>,
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
+	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+	David Plowman <david.plowman@raspberrypi.com>,
+	"Yu, Ong Hock" <ong.hock.yu@intel.com>,
+	"Ng, Khai Wen" <khai.wen.ng@intel.com>,
+	Jai Luthra <jai.luthra@ideasonboard.com>,
+	Rishikesh Donadkar <r-donadkar@ti.com>,
+	Mattijs Korpershoek <mkorpershoek@kernel.org>,
+	Antti Laakso <antti.laakso@linux.intel.com>,
+	"Bajpai, Manik" <manik.bajpai@intel.com>,
+	Divyamani Tripathi <divyamani.tripathi@intel.com>
+Subject: [PATCH v14 51/67] media: ov2740: Add metadata layout control
+Date: Mon,  7 Dec 2026 14:45:50 +0200
+Message-ID: <20261207124606.304453-52-sakari.ailus@linux.intel.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261207124606.304453-1-sakari.ailus@linux.intel.com>
+References: <20261207124606.304453-1-sakari.ailus@linux.intel.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -108,26 +117,40 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Robert IJtsma <robertijtsma@gmail.com>
-Date: Mon, 7 Dec 2026 07:31:56 -0500
-X-Gm-Features: Aa3M54qcYb0T1ZE0INlh5Qjs3l4u0I7kjPynqARqCmuhH1uD8H9K4Tr8KnRsPZE
-Message-ID: <CAPcTEm9On1c29v_XtnJdDx_m84g9GFz-NO30tXTZm7etnHXj6w@mail.gmail.com>
-Subject: Re: [PATCH] media: i2c: ov13858: clamp minimum analogue and digital
- gain to 1x
-To: Sergey Lebedev <lsa.uz@pm.me>, Robert Ijtsma <robertijtsma@gmail.com>, 
-	Sakari Ailus <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Hans de Goede <hansg@kernel.org>, George Neacsu <geocausa@gmail.com>, linux-media@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 08:13:45AM +0000, Sergey Lebedev wrote:
-> The 15.5x cap is no longer in flight: it is in media.git next as
-> 0b19af378cd ("media: i2c: ov13858: cap analogue gain at 15.5x"), so
-> OV13858_ANA_GAIN_MAX there is 0x07c0 and the first hunk does not apply.
-> A rebase on media.git next should be all it needs.
+Add the V4L2_CID_METADATA_LAYOUT control to the sub-device's control
+handler, to convey the metadata layout for the sensor-generated embedded
+data.
 
-Thanks for the heads-up! I've rebased onto media-committers/next and sent
-v2.
+Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+---
+ drivers/media/i2c/ov2740.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Best regards,
-Robert
+diff --git a/drivers/media/i2c/ov2740.c b/drivers/media/i2c/ov2740.c
+index bb43ba63c8bb..f4269e355d5d 100644
+--- a/drivers/media/i2c/ov2740.c
++++ b/drivers/media/i2c/ov2740.c
+@@ -804,7 +804,7 @@ static int ov2740_init_controls(struct ov2740 *ov2740)
+ 	int ret;
+ 
+ 	ctrl_hdlr = &ov2740->ctrl_handler;
+-	ret = v4l2_ctrl_handler_init(ctrl_hdlr, 12);
++	ret = v4l2_ctrl_handler_init(ctrl_hdlr, 13);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -859,6 +859,9 @@ static int ov2740_init_controls(struct ov2740 *ov2740)
+ 			  V4L2_CID_CFA_PATTERN_FLIP,
+ 			  0, V4L2_CFA_PATTERN_FLIP_BOTH,
+ 			  0, V4L2_CFA_PATTERN_FLIP_BOTH);
++	v4l2_ctrl_new_std(ctrl_hdlr, NULL, V4L2_CID_METADATA_LAYOUT,
++			  0, V4L2_METADATA_LAYOUT_OV2740,
++			  1, V4L2_METADATA_LAYOUT_OV2740);
+ 
+ 	ret = v4l2_fwnode_device_parse(ov2740->dev, &props);
+ 	if (ret) {
+-- 
+2.47.3
+
