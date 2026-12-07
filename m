@@ -1,76 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796609254;
-	b=lg7faL30dVMHcHcyyHJG+e5cFhn/KgIlPQ54G0PvKFHgxKTotN5Q39AEsppxWoJapqN3
-	 BJe8T4Z15H2Pdy2xKiNNvGqU8PTTSx+xBdFQd1y0BXhKYGaTzXF9OfZijBbdFdNmV80Wr
-	 HTi35BJpMA1rfCj2/Cf9Jz82Y6a8wdGXkYqBPWON6wFJM3A/ydBqXSiinD/sk91Vuk8Cf
-	 uLJN1aBrCPzPE6OqtiHyN1S+w8eeRy5eQZvq1R8/pU3+NaoszbzZMZQnhiptsy9tdMd+Z
-	 miyWEGdQabJyNIcEVdW953lRMo+3F40NnEXAX3c2eUv7KUKJBJswvCCgPpYzMNY/6YA==
+	t=1796609380;
+	b=bZ7TSHcXepWo+XbvlAsp/gPDBaJdIGNKRJyaLHvjv+QTN5iHrq5hcmoWYXxTWPOahV9s
+	 IGOfH7NauHTUOhuKtfW5Xo0d//WqN19/+bx8WTsWdBYx8MMxPLxSPeOKcZ77AvvzTH0Sc
+	 4JCOYg2KaTKtJ6IvlIGiuyBuhQgyrTTXVgBplZ1lcbj3PFzGMHZQe0+YmVcOaNLxC4/jH
+	 PU6Tggp9vl6kpsILPo3quR/YTX7wnyvm3yYmilqPLgJFMsfqvHYUdSKZm9WR5ouVIdJDe
+	 p759HDGNxa0XAfhEBGhCm1pZ/ClGOSQvkPYWiGRhFs1UlGZwljksXTnroFomaBK+hiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796609254;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=nClis4EgcYTQjfvDdbfXdH7F1hFo+4yNCSDzBn8xOjM=;
-	b=fY3PysLHxfPJBlP8F73E/hyOofVxRvTRi0BJKexcd0B2ajl2hlALyvkrWldiQhOigAmO
-	 e5ZDUDtmuloEYuz/oREUI4FhlLRp4HlO7P2+Oq6pWFhifZhJm+hhCIlUEEiv3lalm0NZp
-	 Rkx3cg8aUEHvPOYFQ80alTmKiaLV1ISE++mtzi3UAvjBQmx+Q3HtVof30DSoY7wxFy0W7
-	 92mOmqU7KSyblpfT0DoOHHbLFbp25H6NaCW9Ep0LYrqmMbIQjhYCuWLa6akB9q7FdIOxd
-	 t7aiBZkCFUQK7cwmOXajHIWlPQ1KUtTRqA8JnfZTijReZHIPM3PGNUMs6DCpORg042g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796609380;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=wZesMm5kslCqfAinubjR1KEKgzaU2Fib70Mnz3HUA0c=;
+	b=bEzU9Ev5hZruFqVAv7+pyfaw+Z2czY0ZAzZ3fJihC/m66kE3SofwlR30LL1Oj4kBljDn
+	 n3qfXZu0AQ3pDf+xYArgdpf6pGt05VoHVwXxMSXbM/jnyc5LZvmZCTdhG5Ww7P2lry4Ct
+	 hJ/8YwM+WNBrCpiq1RMpOe4TFvM89nlTfQlgoNFsLgh8ByTR5GDUKXafPDBCSr+uwZHpt
+	 jw3uhywj9RrN2nYeDzllJjsZz8p8glMi7FGwXC4C8wZEJBP79vSLh0OPPVzskSEtFArYd
+	 NEI2CkCbr9jI+aFFmrMCcOMAZHHADFPrF2qezEtRHiwKOX23slQV36rozksamFnQzCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D+zgzO5I;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="pUwa/azD";
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45D5D606A31F
-	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 02:07:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45D5D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F38606A321
+	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 02:09:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91F38606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D+zgzO5I
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pUwa/azD
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-170135e43c7so7049253c88.0
+        for <linux-media@vger.kernel.org>; Sun, 06 Dec 2026 18:09:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796609254; x=1828145254;
-  h=date:from:to:cc:subject:message-id;
-  bh=nClis4EgcYTQjfvDdbfXdH7F1hFo+4yNCSDzBn8xOjM=;
-  b=D+zgzO5ICh6yPxwWHzpyCq+plSsUhfh5ETp19YJu9ZVCzQWObjpY8JXV
-   zyS+vDfQQkwxc11qP8JL/2QXWjvTMuOCLFgPYr37i2Gmy/3yVUX+2biI/
-   cJVT+YT83v/4LcydWr8PzGVbEhNsDfcRtCxDB46tZRp4AkPUtRMRBNbqp
-   s85cecUEQhIqQ7+19OxkV1jFZ3aDatFYBZyOmX1d5+06D3ifwWGTq3dhR
-   guc00vRr5eifkji4l83TU2sZOsVenE81sGC9Ay8MyQoD7+pEfFn5SwVJ+
-   MkhBlT3/VYhCY7TZzMBGJcW9OECX9NbQy+FPGjsSQa0tKZuwgXbUV1DHS
-   w==;
-X-CSE-ConnectionGUID: 2vAz5LsWTs67M6OiQuGONA==
-X-CSE-MsgGUID: YxvBe0j9T1C3AF862Qk12w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5585984"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5585984"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 18:07:34 -0800
-X-CSE-ConnectionGUID: DDXW5PjbTLuJXwcZPaCrUQ==
-X-CSE-MsgGUID: mm12bpFDRt2kHSfAF/NYpw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14612435"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa005.fm.intel.com with ESMTP; 06 Dec 2026 18:07:32 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xaO8X-00000001oij-36j3;
-	Mon, 07 Dec 2026 02:07:29 +0000
-Date: Mon, 07 Dec 2026 10:06:55 +0800
-From: kernel test robot <lkp@intel.com>
-To: "Bryan O'Donoghue" <bod@kernel.org>
-Cc: linux-media@vger.kernel.org
-Subject: [sailus-media-tree:next] BUILD SUCCESS
- c0aa6ecff92a8ec912bcc57c13982f8339def315
-Message-ID: <20261207100655.JHI50Efn-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=gmail.com; s=20260707; t=1796609379; x=1797214179; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wZesMm5kslCqfAinubjR1KEKgzaU2Fib70Mnz3HUA0c=;
+        b=pUwa/azDsLpZmzsYSoILzMEbGbkL4H9J66WZlhzHWPQHiSh9FFaWU6q6oVXja9xcJo
+         f8kXdP/Ri64tI2DTYDZwznjJXLFs6ZVmez2XTr2JO3QFowS9nbBgOao4cFkc4r1pqB2a
+         pOxGkmbIPF/gh2PbdxC0hXgGfHjECUHmmuTgcmPt+RrEtJfHZxad/AW0nGA+gUbD8a/B
+         XrM3cJvFnfykZSUz7/Aj+c8fLSiiakY2WLNL4q9fAMtZB1TABL9+VvI1KuU6a7VKesA8
+         T/0qjoU9p/p7pN0nh5h4ZtdRMj6SmRLdypOoXGbzj+8cZfPiuGWmp+wXGeGqTwW+HhQq
+         AwMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796609379; x=1797214179;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wZesMm5kslCqfAinubjR1KEKgzaU2Fib70Mnz3HUA0c=;
+        b=MxJQ53913Pqznu6mN+jELxlGiHUjyhVxuPbl+F8WWX6FjpdomFKwfnCAWWFjv0dFWj
+         oB5qhMKLWcevxRoJ86KWm+sGCPNYUArmq+ReyjgNAdlp1EwZS/S8sVRwEFSiFTVSVONQ
+         En7HaxqNdPsm12HMVmPtZgsqa2OohVJ/i65+RJvN9i8OZTY+3MWJpzBrBdWQIQiDTF8z
+         1lPjrsIcQIgmb24CxdmIyIApsFq+6GJdEogwuPL1EfDjduNE3QKFlm9CDKQjtWJfZjrm
+         Bfv9C6KlDGXt0NmSd81RX1viB11jsIougIsz2TbmWENez/uTB4YpPaRiaoXgGUCzef2k
+         fg/g==
+X-Gm-Message-State: APuU4Z9sw1wKuduWdpAjP+hCkZ+SEoecw7OFx9MPA+V1D9G/Spz7hW03
+	5pySGWfajIVNfwxW/a51vYufpQQ2JG15HZrjTvc5LR5iv/smMSnLmPI/
+X-Gm-Gg: AZFdTZeBWceMSpfE8wTmlciGm2s8IzjxyO5GHromMlfMM6d3VrAAfnwSEJFn4qZEt9c
+	YKax9EQMCp07LiIQ+x4UGqtUWwHPahNa32npLYPWBt7G/ZXaf0nYNohFubdg+ETr9XHbOAKBtca
+	t5Z9YHo/OqncE01g16l9NooS/9Uor//XQpw/mjMT5tURw1dNWvh9qB+kH9N+BHoEqhTzAV1UOk+
+	zwleFR+B8Y8Ihop2sG4KwKIP0Tt5nnPigud1euZNlD0PS/+9ShdZOMnjMj4x6t9BRPul7TtW0Uj
+	WNqqDYlgbGED/JJEDHtOT0LvIpEFU2+fwpIYHK6672YPm2vPUp79OfbXZPXfMjbt4DMTkIqsiTV
+	IdVFAmZ+VZOo8SPA87RRS6z/WuMCX02FJUWotBYOIFKYDIOZtW0UJmwxnRSkfZIUBVZb5Sfdeqx
+	Iq8mtoFt1uxwdbR4XtwsWJ7JZNFvA5i2haVvdHH4zT1PNdCbWoJZzA+SCZvtxIVZo8RCFXDCOsG
+	eswQxxCCHIKHg0G1q2E/hwdKHGvc71vYTP8zmjbzCXxCWlfqst52ZFXBVJ8CLJ1GLBfDlrh6AKl
+	pNNaVDRX9X5E83fIagSoaW/SA3/8oTVZLvFbJw8nXjzT4z3tdDU/HoBY0Tu1
+X-Received: by 2002:a05:7023:e62:10b0:1b5:d170:5d37 with SMTP id a92af1059eb24-1b5d70e0832mr9631958c88.14.1796609378600;
+        Sun, 06 Dec 2026 18:09:38 -0800 (PST)
+Received: from dell (133-32-177-1.west.xps.vectant.ne.jp. [133.32.177.1])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d04e7sm30699357c88.1.2026.12.06.18.09.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 18:09:38 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Jacopo Mondi <jacopo@jmondi.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] media: renesas: ceu: fix IRQ use-after-free in ceu_probe() and ceu_remove()
+Date: Mon,  7 Dec 2026 10:09:31 +0800
+Message-ID: <20261207020931.3094639-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -79,168 +93,92 @@ List-Subscribe: <mailto:linux-media+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-tree/branch: git://linuxtv.org/sailus/media_tree.git next
-branch HEAD: c0aa6ecff92a8ec912bcc57c13982f8339def315  media: venus: venc: avoid modulo by zero when computing B-frames
+ceu_probe() allocates struct ceu_device with kzalloc_obj() and registers
+ceu_irq() via devm_request_irq() with dev_id pointing to ceudev.
 
-elapsed time: 765m
+Because device-managed IRQ resources are released by devres_release_all()
+only after the driver probe() or remove() callback returns, freeing ceudev
+before returning leaves ceu_irq() registered with a dangling pointer:
 
-configs tested: 148
-configs skipped: 2
+1. On probe failure after devm_request_irq() (for example missing OF/pdata
+   endpoints or v4l2 registration failure), error_free_ceudev calls
+   kfree(ceudev) before ceu_probe() returns.
+2. In ceu_remove(), video_unregister_device(&ceudev->vdev) may drop the
+   last reference (when the video device was registered after async
+   notifier completion and no file handle is open) and synchronously
+   free ceudev in ceu_vdev_release() before ceu_remove() returns.
 
-The following configs have been built successfully.
-More configs may be tested in the coming days.
+Any interrupt arriving in that window triggers a use-after-free in
+ceu_irq():
 
-tested configs:
-alpha                              allnoconfig    gcc-16.2.0
-alpha                             allyesconfig    gcc-16.2.0
-alpha                                defconfig    gcc-16.2.0
-alpha                randconfig-r2100-20261206    gcc-8.5.0  cocci
-alpha                randconfig-r2105-20261206    gcc-8.5.0  cocci
-arc                               allmodconfig    clang-24
-arc                                allnoconfig    gcc-16.2.0
-arc                               allyesconfig    clang-24
-arc                                  defconfig    gcc-16.2.0
-arm                                allnoconfig    gcc-16.2.0
-arm                               allyesconfig    clang-24
-arm                                  defconfig    gcc-16.2.0
-arm                   randconfig-2000-20261206    gcc-8.5.0
-arm                   randconfig-2001-20261206    clang-17
-arm                   randconfig-2002-20261206    gcc-11.5.0
-arm64                             allmodconfig    clang-24
-arm64                              allnoconfig    gcc-16.2.0
-arm64                                defconfig    gcc-16.2.0
-arm64                 randconfig-1000-20261206    gcc-11.5.0
-arm64                 randconfig-1001-20261206    gcc-11.5.0
-arm64                 randconfig-1002-20261206    gcc-11.5.0
-arm64                 randconfig-1003-20261206    gcc-11.5.0
-arm64                 randconfig-2001-20261206    gcc-16.2.0
-csky                              allmodconfig    gcc-16.2.0
-csky                               allnoconfig    gcc-16.2.0
-csky                                 defconfig    gcc-16.2.0
-csky                  randconfig-1000-20261206    gcc-11.5.0
-csky                  randconfig-1001-20261206    gcc-11.5.0
-hexagon                           allmodconfig    gcc-16.2.0
-hexagon                            allnoconfig    gcc-16.2.0
-hexagon                              defconfig    gcc-16.2.0
-hexagon               randconfig-1000-20261206    gcc-10.5.0
-hexagon               randconfig-1001-20261206    gcc-10.5.0
-i386                              allmodconfig    clang-22
-i386                               allnoconfig    gcc-16.2.0
-i386                              allyesconfig    clang-22
-i386        buildonly-randconfig-1000-20261206    clang-22
-i386        buildonly-randconfig-1001-20261206    clang-22
-i386        buildonly-randconfig-1002-20261206    clang-22
-i386        buildonly-randconfig-1003-20261206    clang-22
-i386        buildonly-randconfig-1004-20261206    clang-22
-i386        buildonly-randconfig-1005-20261206    clang-22
-i386                                 defconfig    gcc-16.2.0
-i386                  randconfig-1000-20261207    gcc-14
-i386                  randconfig-1001-20261207    gcc-14
-i386                  randconfig-1002-20261207    gcc-14
-i386                  randconfig-1003-20261207    gcc-14
-i386                  randconfig-1004-20261207    gcc-14
-i386                  randconfig-1005-20261207    gcc-14
-i386                  randconfig-1006-20261207    gcc-14
-loongarch                         allmodconfig    clang-24
-loongarch                          allnoconfig    gcc-16.2.0
-loongarch                            defconfig    clang-24
-loongarch             randconfig-1000-20261206    gcc-10.5.0
-loongarch             randconfig-1001-20261206    gcc-10.5.0
-m68k                              allmodconfig    gcc-16.2.0
-m68k                               allnoconfig    gcc-16.2.0
-m68k                              allyesconfig    clang-24
-m68k                                 defconfig    clang-24
-microblaze                         allnoconfig    gcc-16.2.0
-microblaze                        allyesconfig    gcc-16.2.0
-microblaze                           defconfig    clang-24
-mips                              allmodconfig    gcc-16.2.0
-mips                               allnoconfig    gcc-16.2.0
-mips                              allyesconfig    gcc-16.2.0
-mips                       malta_kvm_defconfig    clang-17
-mips                       maltaaprp_defconfig    clang-17
-nios2                             allmodconfig    clang-20
-nios2                              allnoconfig    clang-24
-nios2                                defconfig    clang-24
-nios2                 randconfig-1000-20261206    gcc-10.5.0
-nios2                 randconfig-1001-20261206    gcc-10.5.0
-nios2                randconfig-r2101-20261206    gcc-10.5.0 cocci
-openrisc                          allmodconfig    clang-20
-openrisc                           allnoconfig    clang-24
-openrisc                             defconfig    gcc-16.2.0
-openrisc             randconfig-r2103-20261206    gcc-12.5.0 cocci
-parisc                            alldefconfig    clang-17
-parisc                            allmodconfig    gcc-16.2.0
-parisc                             allnoconfig    clang-24
-parisc                            allyesconfig    clang-17
-parisc                               defconfig    gcc-16.2.0
-parisc                 generic-32bit_defconfig    clang-17
-parisc64                             defconfig    clang-24
-powerpc                           allmodconfig    gcc-16.2.0
-powerpc                            allnoconfig    clang-24
-powerpc                         icon_defconfig    clang-17
-riscv                             allmodconfig    clang-24
-riscv                              allnoconfig    clang-24
-riscv                             allyesconfig    clang-24
-riscv                                defconfig    gcc-16.2.0
-riscv                 randconfig-1000-20261206    gcc-16.2.0
-riscv                 randconfig-1001-20261206    gcc-16.2.0
-s390                              allmodconfig    clang-17
-s390                               allnoconfig    clang-24
-s390                              allyesconfig    gcc-16.2.0
-s390                                 defconfig    clang-17
-s390                                 defconfig    gcc-16.2.0
-s390                  randconfig-1000-20261206    gcc-16.2.0
-s390                  randconfig-1001-20261206    gcc-16.2.0
-sh                                allmodconfig    gcc-16.2.0
-sh                                 allnoconfig    clang-24
-sh                                allyesconfig    clang-17
-sh                                   defconfig    gcc-14
-sh                           polaris_defconfig    clang-17
-sh                    randconfig-1000-20261206    gcc-16.2.0
-sh                    randconfig-1001-20261206    gcc-16.2.0
-sh                    randconfig-2200-20261206    gcc-15.3.0 smatch
-sh                            sh2007_defconfig    clang-17
-sparc                              allnoconfig    clang-24
-sparc                                defconfig    gcc-16.2.0
-sparc                 randconfig-1000-20261206    clang-17
-sparc                 randconfig-1001-20261206    clang-17
-sparc64                           allmodconfig    clang-20
-sparc64                              defconfig    gcc-14
-sparc64               randconfig-1000-20261206    clang-17
-sparc64               randconfig-1001-20261206    clang-17
-um                                allmodconfig    clang-17
-um                                 allnoconfig    clang-24
-um                                allyesconfig    gcc-16.2.0
-um                                   defconfig    gcc-14
-um                              i386_defconfig    gcc-14
-um                    randconfig-1000-20261206    clang-17
-um                    randconfig-1001-20261206    clang-17
-um                   randconfig-r2104-20261206    clang-17   cocci
-um                            x86_64_defconfig    gcc-14
-x86_64                            allmodconfig    clang-22
-x86_64                             allnoconfig    clang-24
-x86_64                            allyesconfig    clang-22
-x86_64      buildonly-randconfig-1000-20261206    gcc-12
-x86_64      buildonly-randconfig-1001-20261206    gcc-12
-x86_64      buildonly-randconfig-1002-20261206    gcc-12
-x86_64      buildonly-randconfig-1003-20261206    gcc-12
-x86_64      buildonly-randconfig-1004-20261206    gcc-12
-x86_64      buildonly-randconfig-1005-20261206    gcc-12
-x86_64                               defconfig    gcc-14
-x86_64                                   kexec    clang-22
-x86_64                                rhel-9.4    clang-22
-x86_64                            rhel-9.4-bpf    gcc-14
-x86_64                           rhel-9.4-func    clang-22
-x86_64                     rhel-9.4-kselftests    clang-22
-x86_64                          rhel-9.4-kunit    gcc-14
-x86_64                            rhel-9.4-ltp    gcc-14
-x86_64                           rhel-9.4-rust    clang-22
-xtensa                             allnoconfig    clang-24
-xtensa                            allyesconfig    clang-20
-xtensa                randconfig-1000-20261206    clang-17
-xtensa                randconfig-1001-20261206    clang-17
+  BUG: KASAN: slab-use-after-free in ceu_irq
+  Read of size 8
+  Call Trace:
+   ceu_irq
+   __handle_irq_event_percpu
+   handle_irq_event
+   handle_simple_irq
 
+Store the IRQ number in ceudev->irq, switch to request_irq(), and call
+free_irq(ceudev->irq, ceudev) before kfree(ceudev) in ceu_probe()'s error
+path and before video_unregister_device() in ceu_remove().
+
+Fixes: 32e5a70dc8f4 ("media: platform: Add Renesas CEU driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+Found by code review; not tested on CEU hardware.
+Compiled with W=1 on x86_64 (0 warnings) and verified on v7.4-rc5 with
+CONFIG_KASAN=y firing a simulated IRQ on ceu_probe() error return:
+pre-fix triggered slab-use-after-free in ceu_irq(); post-fix passed 10
+iterations with 0 errors or warnings.
+ drivers/media/platform/renesas/renesas-ceu.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/platform/renesas/renesas-ceu.c b/drivers/media/platform/renesas/renesas-ceu.c
+index 28c2e6a01..8a7aba792 100644
+--- a/drivers/media/platform/renesas/renesas-ceu.c
++++ b/drivers/media/platform/renesas/renesas-ceu.c
+@@ -178,6 +178,7 @@ struct ceu_device {
+ 	struct ceu_subdev	*sd;
+ 	unsigned int		sd_index;
+ 	unsigned int		num_sd;
++	unsigned int		irq;
+ 
+ 	/* platform specific mask with all IRQ sources flagged */
+ 	u32			irq_mask;
+@@ -1637,9 +1638,9 @@ static int ceu_probe(struct platform_device *pdev)
+ 	if (ret < 0)
+ 		goto error_free_ceudev;
+ 	irq = ret;
++	ceudev->irq = irq;
+ 
+-	ret = devm_request_irq(dev, irq, ceu_irq,
+-			       0, dev_name(dev), ceudev);
++	ret = request_irq(irq, ceu_irq, 0, dev_name(dev), ceudev);
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "Unable to request CEU interrupt.\n");
+ 		goto error_free_ceudev;
+@@ -1687,6 +1688,7 @@ static int ceu_probe(struct platform_device *pdev)
+ 	v4l2_device_unregister(&ceudev->v4l2_dev);
+ error_pm_disable:
+ 	pm_runtime_disable(dev);
++	free_irq(ceudev->irq, ceudev);
+ error_free_ceudev:
+ 	kfree(ceudev);
+ 
+@@ -1705,6 +1707,8 @@ static void ceu_remove(struct platform_device *pdev)
+ 
+ 	v4l2_device_unregister(&ceudev->v4l2_dev);
+ 
++	free_irq(ceudev->irq, ceudev);
++
+ 	video_unregister_device(&ceudev->vdev);
+ }
+ 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.53.0
+
