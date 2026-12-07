@@ -1,108 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672106;
-	b=f+/nCqKO3XZ3cbAX/4x1t489i/OkUYQizJfKEcw+izej6PCkIO7Z1D/ph5DfwLVjYX0W
-	 eYmy3ZZm9jsHuzlExXEUbEUOy3C8iHVo9RORc+M2CbFtRPOHObZc6MQqd9kByQ/GQilcm
-	 XxtCYovb8lXPxm97ZdPOU9+AaThU4vXDQo032d+EF087eRDjkIu0DExUrabqzOH2ibUg1
-	 Ub79S44WnvYTbM5z9IsvtUTTuvOid9VOkWZdLGtMM9Fk3zt9NSJtnvFEDK6oec5FQnTcY
-	 M5ZuWH1g3JqpN49nAmLXjQEoAKg5G2NJi938Tij7l91iQQrXF8pxC7J+wriXdZ2k4vg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672106;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Xns71tMCp0FvxrmxLPzy89o2YdbqVjW77f2suJUH44E=;
-	b=Wj3xyC62sj0Udfk8lcDHGwOcYWzkHDuOMRIS6DrDL/pGoHimNBOI0WBUhbfpZhy8IQEd
-	 mwGLPd90te5H9tlR/j7fvWFT0n07QEniqhroJOSWR5WXzlqibIFxZteRdnz1G96RG7wQp
-	 MkharAF6IFVpU+xUsdZ6r1clJnIReL5zamWNWjEVs4ZSjcJWsEv/EOcrkWe3bBnQf1hQt
-	 jzLJLw3efAjlCbauIeoMNm0nzWxiYahLzI5DyHYnafFmiW57ANcTn0C2czuOk3qtN332b
-	 UdwcHZ/aQKmwYSY8QAgzMPWG9hr2hOiDaB1EH8QmZBNRAyT14/rq87J8dk3mwY/0WZQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gEUWy5Cc;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KlBqdVEy;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796672608;
+	b=p1Y7UeRT21E8AaqNy0XT+K888RfFplEQptV3wzpaIn7YELPkbWb7/4QfIvtz1wUMBdDQ
+	 J8ST18LKvyFa6z8ScN7XeM18kajxkrK6yTGDGhr2Vy/2lE87BKXu5j+urt+GXiZoVmmB3
+	 22kOuzAZmaV25+8t8gOdwmTL8JctS7p8HyBZf89C6ioDVWhg7vQxHN7difJD55g7J8SaJ
+	 tp/eAhfoG7d+qEPmQGGkFF7zn/140wVJoC2i/lO5CwEBTpJ4nMs9j6Ocq1uth9ZxcEs04
+	 MWyf0VfI4gTEI3GPpOF0fTpbImME0d/Xrr4awbHWlujbL1cfp+CYtCIFPn+I2JAvb6Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796672608;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=UIlZEncQftVk7HjcxawhUGvq/aBA+3uxqheWkT3EumA=;
+	b=AbW7W95EBWuQ+up4MBndOY5j3+xYZT5aMYOxHWhRWp5q75rRoKvaJ3/5gtVkwsAaqx2t
+	 uuTAM7wKT81Rs/imBMTLT7/Z7mkBd5saZ067YeE8cq3q5FcqJuadccR2kigFQYjbKuAW9
+	 GZJt2212u07MH0iLOXEotZCR4pWWTCZ/2D9OQjnVaQ8x2Iu47P2+2hspotr+NnFnr97qy
+	 mzv3PnDQmxGPUbhWTsMZJkSBq854sckd1coi5FfKS1aKwN8CDdneCbXyujwkfEtEllgZ6
+	 h/RNtRSYoDOQTKzBsXbCkjN4+/mK9oWBz0mQU1gKmZwNjQNBmfxoZNuSmZvln7Cklgw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QouKA7/k";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CFA3606A31C
+	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 19:43:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QouKA7/k
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796672608;
+	b=3SlE8s8rBL5oeLJcEUSdpVHaJqFWQtNvyFG1Smler/Qu1x+OBsH6JDzqNcisFSeiF8uC
+	 ZH8XiplOh1yJMJAjmWmaY8JKA3OJk46CCf5w1+Jkf1ycnFbEvbOJDDpse99Uvxy02J602
+	 oRsgGRtJ+5+cJ+rwsLVLS5YSvFGxW2YXP1VCZIHIK4Jy9+XRLvNH1XbB2YJQtlXDpsltL
+	 LEy6yfHd2F46LZSsudxlJdudICPnY8FLLNZJ1XD6cm6vrypfAo/IlZFwLX/JD880Flkfz
+	 NsvwL/gk0y2j9onj6MZzPV/a/iJbW8Vy12Z8Qphl4G4ZWMCLpk6viDDfREIeMLEiCHQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796672608;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=UIlZEncQftVk7HjcxawhUGvq/aBA+3uxqheWkT3EumA=;
+	b=sj6OQpZyiO9RGeZ9SwYBseoJIyryXtDmxOC+SDUx2AgGPC6mDeix3xqWuKFMrVkABaZw
+	 cJ1Acs+FPzqnR9QmWvM6HOXzc5NcV1z5wGTi5gowQqPL+8+L7wyS1nDA1YdMxNmDfi8Wz
+	 VUe5vYt2L8B0GSVOECeuwM72hg201ezeU08WbK+cx8Jv21DizuKX29C/byMEJTATHGPSX
+	 G4n+UlDZgZREhmrm1VEqxftvk4+7/yxaHPv8KcULnm8fbKoy6/OVlQthZavTOtcD20lzS
+	 yKGXpZgvqAwGJPUUR5SrKUrEng8qFk5leL61Z60B6ycXAtWLD0laPZ3ut4gJgu5Ducw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8503A606A31C
-	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 19:35:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8503A606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gEUWy5Cc;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KlBqdVEy
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JVbbK1289784
-	for <linux-media@vger.kernel.org>; Mon, 7 Dec 2026 19:35:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Xns71tMCp0FvxrmxLPzy89o2YdbqVjW77f2suJUH44E=; b=gEUWy5Cca3arSJlA
-	mAsEOIRK3OOQ2m9SDhcxhpxcIxG5COZn/lVLreDdmM6zjLXqlTzO0yIoC1YrJVm1
-	EvTWU2iS1tZEZQZ8yX6yHEcSQzCqcvPKMBvulMK2Ji4r5QzFvddacJcDIrtNdJS6
-	6NU5/MJ53+cBx1Vgc34qdvvcqZcS4kB9eFtH1hcOE6xXB2wVpgT7bhItMJySbcQj
-	uhta/Ex126mRTkzFICEBUAhrXsEW9gK+iVDQJKCjNjMl9D34+yTEiHMVlhfT0L37
-	Ns9uwk5jo8P7aoY7UvU/B5SsvuScxwAWRN76ibahvYyqvnt82o83PiGBN6OIDOE3
-	o5YYCQ==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdst8jnnd-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Mon, 07 Dec 2026 19:35:04 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55c5cbc838aso86672011cf.3
-        for <linux-media@vger.kernel.org>; Mon, 07 Dec 2026 11:35:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796672104; x=1797276904; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Xns71tMCp0FvxrmxLPzy89o2YdbqVjW77f2suJUH44E=;
-        b=KlBqdVEyh0q9S/69pxU15tNfwjfzLDxc9oW2FyW9N/7CdAtO/RwQbNqUAzBU3Ka6ah
-         r4fTchwLNOWpveFErjaC/r+GwDV50yY7Nh6smBJWwhoQqTQgplcp9KDfvcA4jVZzWsHY
-         ObFU0u4wWEsM87k4Pjfe5BsEHwiJqDrjYADN2O6SWatXuy/zfR4dtiJsePRgtE5U1lAh
-         ps3HGVjymQqaIBDWa8q9i3bn4XF93Pv7itNxH3mQDVt6jTZiZDooWCfIunsVps/QQOcx
-         fECQSCGxGHOCnXC/vBxPLWd9a4d6AWgm4WncbCmkBHowMqbpCbS/Z25zPZNJKge4bFv9
-         NMcw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796672104; x=1797276904;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Xns71tMCp0FvxrmxLPzy89o2YdbqVjW77f2suJUH44E=;
-        b=H1MAyzOT425Eh6W36vsv4mnp3v8oxdtH1C+R6/rXXSWinzhjNZDUsE7tRjAhT089mC
-         vorEdldzqKcOTyFBNtFwnlcDiiHK922BMCRfKho00XkGMc+GCXMBou56d3e//EkQMFLC
-         MRktGKInv1/u49mYWQ2xt18EgPX1+5kDKssWBWFRRQGXOVcngR4dW9ZtQ7p6QInOfBCb
-         zTOeloEq0AilBK8zoDMb3BkGxv8G7RdSW2gx3FB4us0ugrSzacM/xL9GfHU/7ZPMbfDZ
-         fQAXKilpelBwHxHeYEoIqfNFPu+3d4vpr2VKU7TVxmi3HkByDPbXSVxPyPDVm3tGxB4Z
-         8ZZw==
-X-Gm-Message-State: APuU4Z9gp9jsLV8T66Zqz8a2rTcW62vfcZtTan2U4lL6UQE1KkdXSs36
-	JYQ38ZJXGnhmWkYJWJqXJA2uHu21ARzDXI4KoSWyy9G9EpqosLItYTt7/AlB/QxbnzFsOyJ5Wzr
-	MM6CS0pfD3v16aJ+GL+SrqG2tvPGRWO+iSK+e99yTm9GMqPVyCGlYsCubMFCsCCWVew==
-X-Gm-Gg: AZFdTZdduKSJRI0veKTYn63z3PzvtztP6TQeB+yaeVl9vfIysqHHzJcjKTlAWdV4l19
-	3nozxny9VqSiUcVua8UujxskzMNQrpHmclNn7DtgMbito8QqCez6xbwKNMAEOwriIHpQ+x9nhTH
-	92vABSZ3TKAmKfZH01FwqhTXuzC64IfBTMUYufT06rCSO/4Z7rLVBnKIzqNGFT23Ma+9gNbvphm
-	KaxUfDXi9rNA7zj6QjxziSDcXscDqmSZloJ4Vs4p+XzXR/taIA0bizDzlyTBuHSdfkjA1gAzJDB
-	l6w2DZW5/yKwQDU+6vNiarl1nFf1GmCn6LQvriD7PM2Y7zC5Z22aYywO11437P1RwMneu7QUGA9
-	TtRh+rAu5sT0jw7mOsMuWHqYqeJrFHjQv6TQ/SVoIcLIJ/pxNoPnd5XEr4GTAXg==
-X-Received: by 2002:ac8:6f19:0:b0:535:a5f8:a5c1 with SMTP id d75a77b69052e-55e38da65c7mr157433331cf.65.1796672103338;
-        Mon, 07 Dec 2026 11:35:03 -0800 (PST)
-X-Received: by 2002:ac8:6f19:0:b0:535:a5f8:a5c1 with SMTP id d75a77b69052e-55e38da65c7mr157432941cf.65.1796672102772;
-        Mon, 07 Dec 2026 11:35:02 -0800 (PST)
-Received: from [10.5.0.2] ([187.14.57.86])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05a491bsm96651806d6.35.2026.12.07.11.35.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 11:35:02 -0800 (PST)
-Message-ID: <d0ce55ae-88c9-4ab5-b250-b41649477b20@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 20:34:58 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id A28FE1F00A17;
+	Mon,  7 Dec 2026 19:43:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796672608;
+	bh=UIlZEncQftVk7HjcxawhUGvq/aBA+3uxqheWkT3EumA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=QouKA7/ksCEM2xIo0E2aIiCo7I5KVJVSD74OXl2iv2QOLs0KcKL1jQ7dsw7BIODsW
+	 5+kiIv43T9J1W5KOEweQZCOLnzd9JsS0Upof/djqRQo6a6wYPHDa+GP2WbTq6HjOLr
+	 QvHqzqBhg04kOtmsb7jBvOTH7BKIs4A7iF3cV6nM4TP35nhjfWLU6ZZGUIxenEf7w9
+	 BNXWtkn7YHd6hT2I2gh4Ms07dtcMfLLCV3nJ/u1ZsZjKB6262BlMzq6VQDfp5wduot
+	 KSosW1BFlusYLnUjErwM21sdNk4XzlC2rALJXAop88Wd8gNog2/W/FRFScBc5xbgUC
+	 /lXomgTsnyKFw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id F288A50EB2;
+	Mon,  7 Dec 2026 19:43:26 +0000 (UTC)
+From: Zack Eckersley Pallett via B4 Relay <devnull+zackary12389.yahoo.co.uk@kernel.org>
+Date: Mon, 07 Dec 2026 19:43:12 +0000
+Subject: [PATCH] media: mn88472: stop the firmware download spilling into
+ other registers
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -112,165 +83,128 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/4] media: i2c: ov5693: Keep driver-managed registers
- out of the global list
-To: Marco Ziliani <rylos78@gmail.com>,
-        Daniel Scally <dan.scally@ideasonboard.com>,
-        Sakari Ailus <sakari.ailus@linux.intel.com>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, Chris Simpson <chris@nilk.net>,
-        Tony Garcia <tony@loafecho.com>, Simon Kruse <simon0x+git@proton.me>,
-        "D. Manresa" <dmanresa@gmail.com>, linux-kernel@vger.kernel.org
-References: <20261128-ov5693-fixes-v3-0-bcdd169958b6@gmail.com>
- <20261128-ov5693-fixes-v3-1-bcdd169958b6@gmail.com>
-From: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Content-Language: en-US, nl
-In-Reply-To: <20261128-ov5693-fixes-v3-1-bcdd169958b6@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-mn88472-fwload-v1-1-3f95fc35d2b0@yahoo.co.uk>
+X-B4-Tracking: v=1; b=H4sIAE8MF2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwNz3dw8CwsTcyPdtPKc/MQUXQPLZCNjy0TjVBOLJCWgpoKi1LTMCrC
+ B0bG1tQAhSsD9YAAAAA==
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, Benjamin Larsson <banan@ludd.ltu.se>, 
+ Zack Eckersley Pallett <zackary12389@yahoo.co.uk>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796672606; l=4561;
+ i=zackary12389@yahoo.co.uk; s=20261206; h=from:subject:message-id;
+ bh=Lm1l6TQGEfeaIDjGesZzBylvfmePDPVSODSRUwcLI4U=;
+ b=VZHdtP7NuN312EyAgfTc+lQszuoFKaF9oOFDrjCVDya+zN56nUc6eVpGAcBCZEgYM3IAnaBwy
+ GnQwGjx/3zxDVILms/vAPlwZ7f62OqmqMU8cMOroV19u7sYBdfjIQ0h
+X-Developer-Key: i=zackary12389@yahoo.co.uk; a=ed25519;
+ pk=yRSeMhBHcIKS4OJ9N5oEFPFHnV/c552TaZ1tgN95lzw=
+X-Endpoint-Received: by B4 Relay for zackary12389@yahoo.co.uk/20261206 with
+ auth_id=1768
+X-Original-From: Zack Eckersley Pallett <zackary12389@yahoo.co.uk>
+Reply-To: zackary12389@yahoo.co.uk
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2NyBTYWx0ZWRfX/13bmMtDR++V
- NERoC81dcHiQgFxhuur63kC7n8rudW+77XC37i+vd0UsVVNqbUhBhCPkrjJ4FK40dVO4Gbdk3jk
- YZTyP3qlIZERTl3UgHzPn5Ja0rDsp4Y=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2NyBTYWx0ZWRfX0ozLZEd7GURW
- X9d46lcKB7sh1p7HHVg3eG4z4zaIRl1YPCpFEDn4W2RxjTHDqTo6cd9ZIQYduZJY8bLW4EFKkK2
- 4ofYxPhvZ4y+4vMtASjaiZ4ioEta+plDmPnlQdpUfBpSAeXn9DWBP8ubYkrqkjSfjveWsZEAV/K
- viPgUazqc84UMFuCj8XVTUEv+sdySxdYEmMBqI0w+oloEBsq9jR0M04Oi4I/BtklmZ1Pf+FqELS
- 4anvOPAnG1nxEIaGMQ/zVx4Jp9feXp/fsBdn8Nd7ka03OVX0VZfTb17ILZeLhw7KxXgce1ZFwcn
- kNoD8VSmKQdkDv0GVejErvk2tDlUa4Jr7kA6G4Y5T/r+C2wyxfc+dtIVLiBwnevpATm72q97eeB
- Y3qIx+3sO50bq56kIqZDZFqjSTLPmNHPSvf4Z+RKw0PEymxkpvDIhyo3YTDyyl4JI4kSVKEiA2I
- jdeXJDyos8bCDJG0B3w==
-X-Proofpoint-GUID: bPoCoABb-CFI3JsadmsInjArYYJSYYpt
-X-Authority-Analysis: v=2.4 cv=Mt/HeGae c=1 sm=1 tr=0 ts=6b170a68 cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=rbVJfw3IrUEB4xn1y9Yb+Q==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=QyXUC8HyAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=-PGbszhNYAaSyla9cHYA:9
- a=QEXdDO2ut3YA:10 a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-ORIG-GUID: bPoCoABb-CFI3JsadmsInjArYYJSYYpt
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 impostorscore=0 adultscore=0 suspectscore=0
- bulkscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070067
 
-Hi,
+From: Zack Eckersley Pallett <zackary12389@yahoo.co.uk>
 
-On 28-Nov-26 00:11, Marco Ziliani wrote:
-> ov5693_global_regs writes three registers that the driver also programs:
-> 0x350b, the low byte of the analogue gain set by the gain control, and
-> FORMAT1/FORMAT2 (0x3820/0x3821), whose binning and flip bits follow the
-> format and the flip controls. The values from the list are overwritten
-> anyway, so the overlap only hides which code owns those registers.
-> 
-> Drop the three entries. Program the FORMAT registers in full from
-> ov5693_mode_configure() instead, except for the flip bits, which stay
-> with the flip controls. That keeps the values the list used to write:
-> 0x00 for FORMAT1, and bits 4:3 of FORMAT2, which the vendor sequence
-> sets and whose purpose isn't documented.
-> 
-> Suggested-by: Sakari Ailus <sakari.ailus@linux.intel.com>
-> Signed-off-by: Marco Ziliani <rylos78@gmail.com>
+The firmware is written to the program port at bank 0 register 0xf6 in
+chunks of up to i2c_wr_max - 1 bytes. Unless bit 5 of register 0xf0 is
+set first, the chip auto-increments the register address within each
+write, as it does for any other register. The rest of every chunk then
+lands in 0xf7-0xff and wraps to 0x00-0x0a.
 
-Thanks, patch looks good to me:
+Two things go wrong as a result, and neither is visible to the driver.
+The parity flag (0xf8 bit 4) is clear, and the "already running" check
+(0xf5 bit 0) passes.
 
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+1. The firmware never starts. Under the current driver, on two Xbox One
+   Digital TV Tuners (DiB0700, i2c_wr_max = 22):
+   - 0xf1, which the firmware's main loop sets to its revision (0x22 for
+     dvb-demod-mn88472-02.fw), reads 0x00;
+   - 0xf9/0xfa, which read back its program counter, stay at 0x0000.
 
-Regards,
+2. The DVB-T acquisition settings at 0x02-0x0a are overwritten with
+   firmware bytes. They read 10 00 c0 07 d5 26 1f c0 07 instead of the
+   reset values 80 ba 91 40 e7 26 ff 1b 09, and nothing writes them
+   again.
 
-Hans
+Panasonic's own driver, as shipped in several set-top box SDKs, writes
+0xf0 = 0x20 before every download. With that write first and Linux's
+unchanged 21-byte chunks, nothing spills: 0xf7, 0xfd and 0x02-0x0a keep
+their values. The firmware also starts at once: 0xf1 reads 0x22 and the
+program counter runs. Without it, a download that does run needs one byte
+per write.
 
+This has been seen before. In 2014, single-byte writes were found to be
+needed and the parity check was found not to show it. In 2015, a smaller
+chunk size made the download work on an Astrometa stick. Both were
+treated as I2C limits. This patch keeps the chunked download and adds the
+missing setup write instead.
 
+Tested with this patch on v6.8, on a cold Xbox One Digital TV Tuner:
+- the driver's own download starts the firmware (0xf1 = 0x22, program
+  counter running);
+- 0xf7, 0xfd and 0x02-0x0a keep their reset values;
+- DVBv5 CNR reads 24.8 dB on a UK DVB-T2 mux (32K, 256-QAM).
 
+With the firmware running, its adaptive control works as the vendor
+intended: P1 search, interference canceller, LDPC iteration limits and
+DVB-T filter modes. On the author's UK DVB-T and DVB-T2 signals, a
+side-by-side comparison with a stick without the firmware showed no
+reception difference either way.
 
-> ---
->  drivers/media/i2c/ov5693.c | 27 ++++++++++++++++-----------
->  1 file changed, 16 insertions(+), 11 deletions(-)
-> 
-> diff --git a/drivers/media/i2c/ov5693.c b/drivers/media/i2c/ov5693.c
-> index 56599f9ca..d221f7951 100644
-> --- a/drivers/media/i2c/ov5693.c
-> +++ b/drivers/media/i2c/ov5693.c
-> @@ -94,11 +94,17 @@
->  #define OV5693_FORMAT1_FLIP_VERT_ISP_EN		BIT(6)
->  #define OV5693_FORMAT1_FLIP_VERT_SENSOR_EN	BIT(1)
->  #define OV5693_FORMAT1_VBIN_EN			BIT(0)
-> +#define OV5693_FORMAT1_FLIP_VERT_MASK		(OV5693_FORMAT1_FLIP_VERT_ISP_EN | \
-> +						 OV5693_FORMAT1_FLIP_VERT_SENSOR_EN)
->  #define OV5693_FORMAT2_REG			CCI_REG8(0x3821)
->  #define OV5693_FORMAT2_HDR_EN			BIT(7)
->  #define OV5693_FORMAT2_FLIP_HORZ_ISP_EN		BIT(2)
->  #define OV5693_FORMAT2_FLIP_HORZ_SENSOR_EN	BIT(1)
->  #define OV5693_FORMAT2_HBIN_EN			BIT(0)
-> +#define OV5693_FORMAT2_FLIP_HORZ_MASK		(OV5693_FORMAT2_FLIP_HORZ_ISP_EN | \
-> +						 OV5693_FORMAT2_FLIP_HORZ_SENSOR_EN)
-> +/* Set by the vendor initialisation sequence, purpose undocumented */
-> +#define OV5693_FORMAT2_VENDOR_BITS		GENMASK(4, 3)
->  
->  #define OV5693_ISP_CTRL2_REG			CCI_REG8(0x5002)
->  #define OV5693_ISP_SCALE_ENABLE			BIT(7)
-> @@ -203,7 +209,6 @@ static const struct cci_reg_sequence ov5693_global_regs[] = {
->  	{CCI_REG8(0x3106), 0x00},
->  	{CCI_REG8(0x3406), 0x01},
->  	{CCI_REG8(0x3503), 0x07},
-> -	{CCI_REG8(0x350b), 0x40},
->  	{CCI_REG8(0x3601), 0x0a},
->  	{CCI_REG8(0x3602), 0x38},
->  	{CCI_REG8(0x3612), 0x80},
-> @@ -322,8 +327,6 @@ static const struct cci_reg_sequence ov5693_global_regs[] = {
->  	{CCI_REG8(0x5848), 0x01},
->  	{CCI_REG8(0x5849), 0x0c},
->  	{CCI_REG8(0x5e10), 0x0c},
-> -	{CCI_REG8(0x3820), 0x00},
-> -	{CCI_REG8(0x3821), 0x1e},
->  	{CCI_REG8(0x5041), 0x14}
->  };
->  
-> @@ -364,8 +367,7 @@ static const u8 ov5693_test_pattern_bits[] = {
->  static int ov5693_flip_vert_configure(struct ov5693_device *ov5693,
->  				      bool enable)
->  {
-> -	u8 bits = OV5693_FORMAT1_FLIP_VERT_ISP_EN |
-> -		  OV5693_FORMAT1_FLIP_VERT_SENSOR_EN;
-> +	u8 bits = OV5693_FORMAT1_FLIP_VERT_MASK;
->  	int ret;
->  
->  	ret = cci_update_bits(ov5693->regmap, OV5693_FORMAT1_REG, bits,
-> @@ -379,8 +381,7 @@ static int ov5693_flip_vert_configure(struct ov5693_device *ov5693,
->  static int ov5693_flip_horz_configure(struct ov5693_device *ov5693,
->  				      bool enable)
->  {
-> -	u8 bits = OV5693_FORMAT2_FLIP_HORZ_ISP_EN |
-> -		  OV5693_FORMAT2_FLIP_HORZ_SENSOR_EN;
-> +	u8 bits = OV5693_FORMAT2_FLIP_HORZ_MASK;
->  	int ret;
->  
->  	ret = cci_update_bits(ov5693->regmap, OV5693_FORMAT2_REG, bits,
-> @@ -603,14 +604,18 @@ static int ov5693_mode_configure(struct ov5693_device *ov5693)
->  	cci_write(ov5693->regmap, OV5693_SUB_INC_Y_REG,
->  		  ((mode->inc_y_odd << 4) & 0xf0) | 0x01, &ret);
->  
-> -	/* Binning */
-> +	/*
-> +	 * Binning. Program all the bits of the FORMAT registers except the
-> +	 * flips, which follow the flip controls.
-> +	 */
->  	cci_update_bits(ov5693->regmap, OV5693_FORMAT1_REG,
-> -			OV5693_FORMAT1_VBIN_EN,
-> +			GENMASK(7, 0) & ~OV5693_FORMAT1_FLIP_VERT_MASK,
->  			mode->binning_y ? OV5693_FORMAT1_VBIN_EN : 0, &ret);
->  
->  	cci_update_bits(ov5693->regmap, OV5693_FORMAT2_REG,
-> -			OV5693_FORMAT2_HBIN_EN,
-> -			mode->binning_x ? OV5693_FORMAT2_HBIN_EN : 0, &ret);
-> +			GENMASK(7, 0) & ~OV5693_FORMAT2_FLIP_HORZ_MASK,
-> +			OV5693_FORMAT2_VENDOR_BITS |
-> +			(mode->binning_x ? OV5693_FORMAT2_HBIN_EN : 0), &ret);
->  
->  	return ret;
->  }
-> 
+The MN88473 driver uploads its firmware the same way and probably needs
+the same change. It is left alone here because no MN88473 hardware was
+available to test it.
+
+The register readings were captured from the I2C bus, and this patch
+was drafted with an AI coding assistant (Claude Code).
+
+Fixes: ca25cb54ace0 ("[media] mn88472: Panasonic MN88472 demod driver (DVB-C only)")
+Link: https://lore.kernel.org/linux-media/1417990203-758-2-git-send-email-benjamin@southpole.se/
+Link: https://lore.kernel.org/linux-media/1424337200-6446-1-git-send-email-a.seppala@gmail.com/
+Signed-off-by: Zack Eckersley Pallett <zackary12389@yahoo.co.uk>
+---
+This is independent of my pending series "media: mn88472: fix PER
+counting, add DVB-T BER" (2026-12-06) and applies on its own.
+
+In short: the MN88472 firmware has never run under Linux. The download
+leaves the program port auto-incrementing, so most of every chunk lands
+in other registers. One setup write before the download fixes it. The
+commit message has the evidence, the history and the hardware test.
+---
+ drivers/media/dvb-frontends/mn88472.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/drivers/media/dvb-frontends/mn88472.c b/drivers/media/dvb-frontends/mn88472.c
+index 42b78b9ab..3ef78b832 100644
+--- a/drivers/media/dvb-frontends/mn88472.c
++++ b/drivers/media/dvb-frontends/mn88472.c
+@@ -428,6 +428,17 @@ static int mn88472_init(struct dvb_frontend *fe)
+ 
+ 	dev_info(&client->dev, "downloading firmware from file '%s'\n", name);
+ 
++	/*
++	 * Keep the program port at 0xf6 from auto-incrementing the register
++	 * address within each write. Without this, all but the first byte
++	 * of every chunk spill into 0xf7-0xff and wrap to 0x00-0x0a, the
++	 * firmware never starts, and the DVB-T acquisition settings at
++	 * 0x02-0x0a are overwritten.
++	 */
++	ret = regmap_write(dev->regmap[0], 0xf0, 0x20);
++	if (ret)
++		goto err_release_firmware;
++
+ 	ret = regmap_write(dev->regmap[0], 0xf5, 0x03);
+ 	if (ret)
+ 		goto err_release_firmware;
+
+---
+base-commit: 55b53566aca7ffffa2b0447ffc02e6b1dabca634
+change-id: 20261207-mn88472-fwload-09c239a3e48b
+
+Best regards,
+-- 
+Zack Eckersley Pallett <zackary12389@yahoo.co.uk>
+
 
