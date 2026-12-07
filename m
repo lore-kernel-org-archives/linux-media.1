@@ -1,47 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669152;
-	b=ZqIaAoSEmHx1PW1bP3FHZVWPTsKqxQDmZidExiqZRwQvSEdSEPbvRL3mbLwILWUVwZgK
-	 ISrJWO6Jataiomhce7TSoJR+bUqvRO9Y9fzKpcAtFg5ntIi7SdPOa/dNo3Fw+Aqt9ysfw
-	 o4NzPzXkoAKY3bA+3YMVzLiZ7kndk1i2pPeoF3xdkbbFX+UuZTR8gMNJ0FwTFkZZZm+mx
-	 yN1PulzHcgiu1v9DpelaVV8ZfOoeoQK8rTAFDqGaLuj/BSayZTxVDRctC4hgg8mceMR1q
-	 1JlVYLMvseit/GK5zlV66XCN4O7tBfJYCBhjwN8Pv2PBFZoGq/RQTkt9jP9+KTSQR3w==
+	t=1796669233;
+	b=YeOd6q+9I5ka6DXfqe4ou4NuBa7E6C0JoZNU1Qawie9jB/iDOe4cLxfQ/INS4Rrs24Es
+	 dSEVXN5EzpDhktAYvu+Gc7ipfUdmsa/E3x5eu8Fi/77+FLKqoXXcQX0UN33HyCX1HAcoD
+	 EgvDQZ9SHZnrWCH3WoC/tEwyoB80Ri1x8wZVmtggYshjEq+ya6FrHnxMg1rFZC8p5pg2N
+	 +sQxN5VaAl1R1I4LHAwC+1B9InWANXuE5nIN8SkwQUhsHO+UNBW/iHizk5n4/kjbBXG10
+	 VUZ+FgaixRSf61lt8uRJ/kF69YK6dl2o9N9l+1tZnM0jxvBWNWoFqPFPw6SdG/JAVsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669152;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=AeeCe9PUTy90j+S2v8Wul/HhtTxdxJUyxZ6PCvSBMMY=;
-	b=3LpPffn3yj4jZRBQqbUjVFBTio0dxJkqFb1GDTPBRntcdxBcYW7puo5QW5l5bYJ+1zla
-	 mRiQwN00ptaT6F4J/8sLxKoOGqbSJYmhLs+7C4bYKy1xHm59TiDNAZrwJz8P6sdY255jO
-	 u528a/0DJfeFs7zfZoSorCnEnF4xLcg8J1ezUxZVVxGbk2MXIfvKVdQvDj3iJt4unugHX
-	 6wOi+n25C5W/iE875Q9tEvTeMK5isVLxYEeddNJLQ4BlpR5lJXQ+ZQioqlLyuv45jke8z
-	 uebqFYsK62es1w57wVboEOp6g4Qbbfmi/kk8GXGtzFG7prvnRczWgj4f690LXJO/gaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669233;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=UN45o0xyDy34gK10nFO2IwIbJWUF/dN4PxC49v48WD0=;
+	b=HM692c8P2yQXk9iz/FIiiUwdUuHG7Z+5f7OHNSSRv1rn7arOUGOVvzP5Sr2mLWVVU99J
+	 4uUQqJVhqiIUoL0aLGsXQBJ5IMj0xw7oI2OUuqs2upO07yxDjgwg0TDyCUX/TELSvuRq4
+	 UciSUx++uaMasdeRxjQ28Z2uC1mIxAwJsUgoUYO+8SfSV90K3JzjtNGG1EC/nepv/BH/l
+	 RAjTjtVW6P+toJm0oPRHvBoC08ulqBiyYvOj5XBKf7f5LhAEU3lAmpW02Xw3etAkL7UW/
+	 gkP9Sp6UUvbCyrfecanu0yph24D0SdhIjEN1XxnS3HniqPUH+ola5L3mBqq9O/Gplcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jAr9TVqN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eF24+KkX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC29606A33B
-	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 18:45:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48F05606A33E
+	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 18:47:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jAr9TVqN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D178F1F0093B;
-	Mon,  7 Dec 2026 18:45:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eF24+KkX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25E521F0093B
+	for <linux-media@vger.kernel.org>; Mon,  7 Dec 2026 18:47:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796669152;
-	bh=AeeCe9PUTy90j+S2v8Wul/HhtTxdxJUyxZ6PCvSBMMY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=jAr9TVqNL2Mk9XSkjE18i0lk34wGe1T9kK0cCeEA7g+chDNo3XG/c4XqIckExQsB2
-	 1o+tRVKiJ8S3XoWEgKKSaNp8p9u5xg8zuzcVPC15fGDLuQIt8ebR4IMCTff8kYCSkI
-	 6zSvXInpFnE7P7K8XcX07QfbDtVaPcJZNq7R62bJI+yXoXUKZVzqaS99iGztlXKj4M
-	 KkVsoslaia6u2IO/xUN7j7yk+cWBNtRSAjDAdEVETuYqbMTCZ+eHwKKUXc0gy/8AiW
-	 uB7v5XS41vi/oRvOU1Q3v2hHpjPSbIoD2CQfgfeypl/crkL7Si8mxMxtNIEp9y0+cX
-	 rWfFTJloJFrCQ==
-Message-ID: <0b3139b5-c4a5-4b3e-8009-86514cae7ab0@kernel.org>
-Date: Mon, 7 Dec 2026 19:45:49 +0100
+	s=k20260515; t=1796669233;
+	bh=UN45o0xyDy34gK10nFO2IwIbJWUF/dN4PxC49v48WD0=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=eF24+KkXY+mlab/uJcpvlZnBnlZaucbNFBt6DyCfsmJEenaSEC24n5uuLNgXwV6YZ
+	 sodQDYXGS0cJ5TGm3Xo1/NmXI0x9TYPwwBew8UgIVY8VJZ6EDbQjSiSJXDUZwHqmDQ
+	 e8oQEG2M4M28YZ3cZVqRtyKlEQfQ2i5C7bWn7+PUxgCwbdAC4ts1m5BOlGOf88iTOZ
+	 W2ahsrfSz2t5FfnhowGpNVAIv8ewBqBbjkpd4cK21IizrCKx1AdvcuXdNTQJFOq5Jv
+	 mHfgcBSBH7pvqWrnDEGMR5049jH3mBg0FntGWeH7Y7VmYs/4FC9bs7bb5TSWynaIIW
+	 56+2J4R5w86MQ==
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso2660073e87.0
+        for <linux-media@vger.kernel.org>; Mon, 07 Dec 2026 10:47:13 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGpeOdp/NUbnoVOPBgH6bQ2PkyZNBowrB6wd0KganWpsYxdg4KQQtNV1mrGMKy8u1CS/OzVOOLy9DlYQg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEAsz/3Otj6r4P9i3FKdmKDxMRlXapDQbhQ4iIGwu8ZQLBl79yt
+	d5XE34pkWfnl5bZ5HGoVkt8n28IVkRg1XkyCeeO02Lcfg6UI12Slg8z3v9HjJDdDZZmw69ffWJU
+	HcEzTos71ZispYBHewf2BM5xcVbgDii4=
+X-Received: by 2002:a05:6512:15a7:b0:5c1:ace3:1313 with SMTP id
+ 2adb3069b0e04-5c386178643mr3023903e87.29.1796669230819; Mon, 07 Dec 2026
+ 10:47:10 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -51,101 +59,88 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: ipu-bridge: Don't include
- <linux/mod_devicetable.h> in ipu-bridge.h
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- Sakari Ailus <sakari.ailus@linux.intel.com>,
- Dan Scally <dan.scally@ideasonboard.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org
-References: <20261207144830.711745-2-u.kleine-koenig@baylibre.com>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261207144830.711745-2-u.kleine-koenig@baylibre.com>
-Content-Type: text/plain; charset=UTF-8
+References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
+ <20261207-topic-clk_chore_nulldev-v1-1-c6e928b44ea4@oss.qualcomm.com>
+ <axbjbUXrdCii_0qs@ashevche-desk.local> <2df09fd4-179f-405c-b3fd-6471978ee0b9@oss.qualcomm.com>
+In-Reply-To: <2df09fd4-179f-405c-b3fd-6471978ee0b9@oss.qualcomm.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Mon, 7 Dec 2026 19:46:56 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0iuT49rHcgb_CqJD2tDJXQMFhJ62gkkWKfcBO-pz9af3Q@mail.gmail.com>
+X-Gm-Features: Aa3M54o4LMx7ZrJuf-ZsiKW5PvZHGJDSprci4vb_mOzfdRkc1TnXZ-Qwzfvw7Jc
+Message-ID: <CAJZ5v0iuT49rHcgb_CqJD2tDJXQMFhJ62gkkWKfcBO-pz9af3Q@mail.gmail.com>
+Subject: Re: [PATCH RFT 01/19] ACPI: LPSS: Pass struct device * in clock registration
+To: johannes.goede@oss.qualcomm.com, Konrad Dybcio <konradybcio@kernel.org>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
+	Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
+	Billy Tsai <billy_tsai@aspeedtech.com>, Tan Siewert <tan.siewert@9elements.com>, 
+	Manivannan Sadhasivam <mani@kernel.org>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, Taichi Sugaya <sugaya.taichi@socionext.com>, 
+	Takao Orito <orito.takao@socionext.com>, =?UTF-8?Q?Duje_Mihanovi=C4=87?= <duje@dujemihanovic.xyz>, 
+	Andrew Lunn <andrew@lunn.ch>, Gregory Clement <gregory.clement@bootlin.com>, 
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, 
+	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, Abel Vesa <abelvesa@kernel.org>, 
+	Peng Fan <peng.fan@nxp.com>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Santosh Shilimkar <ssantosh@kernel.org>, 
+	Martin Tuma <martin.tuma@digiteqautomotive.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>, 
+	Mengyuan Lou <mengyuanlou@net-swift.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Linus Walleij <linusw@kernel.org>, 
+	Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
+	Krzysztof Kozlowski <krzk@kernel.org>, Sylwester Nawrocki <s.nawrocki@samsung.com>, 
+	Chanwoo Choi <cw00.choi@samsung.com>, Peter Griffin <peter.griffin@linaro.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>, linux-acpi@vger.kernel.org, 
+	linux-clk@vger.kernel.org, linux-aspeed@lists.ozlabs.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
+	linux-media@vger.kernel.org, mfd@lists.linux.dev, netdev@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, linux-tegra@vger.kernel.org, 
+	linux-renesas-soc@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi,
+On Mon, Dec 7, 2026 at 7:44=E2=80=AFPM <johannes.goede@oss.qualcomm.com> wr=
+ote:
+>
+> Hi,
+>
+> On 7-Dec-26 17:48, Andy Shevchenko wrote:
+> > On Mon, Dec 07, 2026 at 05:40:38PM +0100, Konrad Dybcio wrote:
+> >>
+> >> Clock registration functions allow the clocks to be associated with
+> >> their provider, e.g. to track their runtime PM state. Pass the nearby
+> >> struct device ptr to enable that.
+> >
+> > ...
+> >
+> >> static int register_device_clock(struct acpi_device *adev,
+> >
+> >>      prv_base =3D pdata->mmio_base + dev_desc->prv_offset;
+> >>
+> >>      if (pdata->fixed_clk_rate) {
+> >> -            clk =3D clk_register_fixed_rate(NULL, devname, parent, 0,
+> >> +            clk =3D clk_register_fixed_rate(&adev->dev, devname, pare=
+nt, 0,
+> >>                                            pdata->fixed_clk_rate);
+> >>              goto out;
+> >
+> > I'm not sure about this. I think for pure ACPI device we must have a pl=
+atform
+> > device as physical representation. ACPI device per se nowadays has to b=
+e
+> > considered only as a virtual companion. Rafael will correct me, if I'm =
+wrong.
+>
+> I believe you are correct. acpi_device-s really are firmware nodes which =
+are
+> also a device for mostly historical reasons, but acpi_device-s should not
+> be used as parent-devices since they are really firmware nodes only.
 
-On 7-Dec-26 15:48, Uwe Kleine-K=C3=B6nig wrote:
-> The consumers of <media/ipu-bridge.h> don't need all the *_device_id
-> that are provided by <linux/mod_devicetable.h> but only a handful of
-> them:
->=20
-> 	$ grep -Eo "\<(acpi_device_id|amba_id|ap_device_id|apr_device_id|auxil=
-iary_device_id|bcma_device_id|ccw_device_id|cdx_device_id|coreboot_device=
-_id|css_device_id|dfl_device_id|dmi_(device|system)_id|eisa_device_id|fsl=
-_mc_device_id|hda_device_id|hid_device_id|hv_vmbus_device_id|i2c_device_i=
-d|i3c_device_id|ieee1394_device_id|input_device_id|ipack_device_id|isapnp=
-_device_id|ishtp_device_id|mcb_device_id|mdio_device_id|mei_cl_device_id|=
-mhi_device_id|mips_cdmm_device_id|of_device_id|parisc_device_id|pci_devic=
-e_id|pci_epf_device_id|pcmcia_device_id|platform_device_id|pnp_(card_)?de=
-vice_id|rio_device_id|rpmsg_device_id|sdio_device_id|sdw_device_id|serio_=
-device_id|slim_device_id|spi_device_id|spmi_device_id|ssam_device_id|ssb_=
-device_id|tb_service_id|tee_client_device_id|typec_device_id|ulpi_device_=
-id|usb_device_id|vchiq_device_id|vio_device_id|virtio_device_id|wmi_devic=
-e_id|x86_(cpu|device)_id|zorro_device_id|cpu_feature)\>" include/media/ip=
-u-bridge.h $(git grep -l ipu-bridge.h) | sort -u
-> 	drivers/media/i2c/cvs/core.c:acpi_device_id
-> 	drivers/media/i2c/cvs/core.c:pci_device_id
-> 	drivers/media/pci/intel/ipu3/ipu3-cio2.c:pci_device_id
-> 	drivers/media/pci/intel/ipu6/ipu6.c:pci_device_id
-> 	drivers/media/pci/intel/ipu6/ipu6-isys.c:auxiliary_device_id
-> 	drivers/media/pci/intel/ipu-bridge.c:acpi_device_id
-> 	drivers/media/pci/intel/ipu-bridge.c:dmi_system_id
-> 	drivers/media/pci/intel/ivsc/mei_csi.c:mei_cl_device_id
-> 	drivers/staging/media/atomisp/pci/atomisp_csi2_bridge.c:acpi_device_id=
-
-> 	drivers/staging/media/atomisp/pci/atomisp_csi2_bridge.c:dmi_system_id
-> 	drivers/staging/media/ipu7/ipu7.c:pci_device_id
-> 	drivers/staging/media/ipu7/ipu7-isys.c:auxiliary_device_id
->=20
-> All these get the structs they use via other headers:
->=20
-> 	drivers/media/i2c/cvs/core.c: <linux/pci.h>
-> 	drivers/media/pci/intel/ipu-bridge.c: <linux/dmi.h>
-> 	drivers/media/pci/intel/ipu3/ipu3-cio2.c: <linux/pci.h>
-> 	drivers/media/pci/intel/ipu6/ipu6-isys.c: <linux/auxiliary_bus.h>
-> 	drivers/media/pci/intel/ipu6/ipu6.c: linux/pci-ats.h
-> 	drivers/media/pci/intel/ivsc/mei_csi.c: <linux/mei_cl_bus.h>
-> 	drivers/staging/media/atomisp/pci/atomisp_csi2_bridge.c: <linux/dmi.h>=
- + <linux/acpi.h>
-> 	drivers/staging/media/ipu7/ipu7-isys.c: <linux/auxiliary_bus.h>
-> 	drivers/staging/media/ipu7/ipu7.c: <linux/pci.h> (via "ipu7.h")
->=20
-> So the include for <linux/mod_devicetable.h> can just be dropped. This
-> drops a bunch of build dependencies and gets us one step closer to
-> remove <linux/mod_devicetable.h>.
->=20
-> Signed-off-by: Uwe Kleine-K=C3=B6nig <u.kleine-koenig@baylibre.com>
-
-Thanks, patch looks good to me:
-
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-
-Regards,
-
-Hans
-
-
-
-> ---
->  include/media/ipu-bridge.h | 1 -
->  1 file changed, 1 deletion(-)
->=20
-> diff --git a/include/media/ipu-bridge.h b/include/media/ipu-bridge.h
-> index 3ef94c2b7678..c50e43bf8b07 100644
-> --- a/include/media/ipu-bridge.h
-> +++ b/include/media/ipu-bridge.h
-> @@ -3,7 +3,6 @@
->  #ifndef __IPU_BRIDGE_H
->  #define __IPU_BRIDGE_H
-> =20
-> -#include <linux/mod_devicetable.h>
->  #include <linux/property.h>
->  #include <linux/types.h>
->  #include <media/v4l2-fwnode.h>
->=20
-> base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
-
+Right, thanks!
