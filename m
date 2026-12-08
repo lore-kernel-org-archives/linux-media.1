@@ -1,59 +1,87 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764149;
-	b=rdXtcxZzzfZzf4r1vMLtMReWGdlwH/dLo0gEdPg/PI0t4N5Db6+0QBwsaPHrCfwHJnXX
-	 rQ5XujDZGMpTk2btJ+LytuZRE/PCiPQl2mtNjQbgwDMT5QdL/oKfRq+blDMlJPY419LNe
-	 mkrq7qbNVQR0Aj+V+154lKDjZy46XqGvdR9jQvRRvq4rpi1ZWV0Pw4MBfMSBPX2qdXewA
-	 sZkKjuzXr6XTH8/vOX8UVTTy1ORNzYt+ZyHIMGqHaX1OCHpY+ju1kD16VxEfazcMMzbuQ
-	 8HYVY+BC/cryXrqAarNKd8yvSfprRitDqDJ/HZd4g2LnCsjooRI8AL9ScTOCXERrozw==
+	t=1796764604;
+	b=wTaFCD0j7Xrpcr9KXet+ynGTtwrTlGUBIHigTpeqetNP/qlM0PGHmZ3m8HLq/u/aSoD2
+	 vA80jXclIfjeVSPGkT9EkfLhJC3Lah1pYDrOAPQhTZCIYtgQphe7sQMcvs2x5/Icc11Ho
+	 c3521/RIEy2VhOVHBEVaOHNxPlz71znJFLfUjU+IHiISftDtvzQTATK4rIeVeXnkj8M+J
+	 dtUGXrpprdDF/4HKhVwxBms/Z/Sn8rf5ShQGmgXQP+vIYZa6olhk48cKSMdvvC3XWi7gP
+	 hBQtVqgKDUKRmuD+nhyVQvo0KOVidP+qRVwauJcdsbQmIFkqe1f7im7q7JEUDNzpqXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764149;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=wTOzWR35tVB3xjXuZPP/9rpV+TwQwygdJhYyRbV0s2Q=;
-	b=SL9fueBFO2NlbyEhqSF14jZzGpnyM/JNIYp9mrbw/zCzQbrbRi9ewQ7EdDnTxLCBL6Wt
-	 ngJvjKq3Sfw2Tw/BsoDyU7c3BrelFBFYDu1qQ8KPlcFVZtUs/ikl5mbZMGuivFLA3/Zp1
-	 vxiXbxTdJzXTpjQ7qNbW1QqsN/nnyzMr73WlhcQju054rb61b2c3qBAVIowE2zFZcAAio
-	 8YxU479GaSaRtZY+WAYK2/ITowL/VvZYD4zVGlR9A2QQbiUyoD3MwClgo2FatPIzcn7jJ
-	 xKQsQbXy1X4VVnkYy8Zv8022WkBkICLE/dtytEY1iYElwFiiYpXWJ3nuUyOVzpVw0Uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764604;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Organization:Content-Type:
+	 User-Agent:MIME-Version;
+	bh=a86Agmos2yl6tQVQFGCjp/8TeL/74SBK6rSOJI7mh4E=;
+	b=mNJyXL9OxZf2rmeILWdXbTFJ4zGsOMXgetLc+Sv52B/eZYemwr5RpS1ChmjSMsab16ld
+	 CZrwwXCpFsmxPTAtGLia04/n2CgQpmlBeHaVhf1exAeh9alhZTGYRonJrPipang17NPan
+	 tT/QKdmH5LUHriJYRkTIW4mWg/1EH524HfyXmIitrLPWVgEbjtdhVYFkyz4RwmyYmhLvl
+	 WFNCg3CrwsFT6Ze0aiqoszcC7ilNBt1l4OJYWBvYw6Y9A9wBCTrYbTSxD3lD6K8MeoUk7
+	 6m+PA5WeQY+az/K7i9yXXHMnDHUyGNjKriQXJVCGbh2YTs0zHXtlASu74POHn5hXTKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=SYBI8alG;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=H4q2723a;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 571E0606A339;
-	Tue,  8 Dec 2026 21:09:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 571E0606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8198E606A32F;
+	Tue,  8 Dec 2026 21:16:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8198E606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=SYBI8alG
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=H4q2723a
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796764147;
-	bh=Q1DlVxRUp34+cJL/Yh2PlWbQcaY12W1PIwqM0o7Rp1Y=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=SYBI8alGdWnEnbep54CZDHvDnXbP3unZmHkIxZjYObBwckNCTW2kNB/nzEfG+KiTw
-	 yizfLpRwIj7aIVlqLCIHCvbAHobrAkvPPsZjB2C/G8uzVy0PztsFWQ/htYVMk7w4Cb
-	 9qQUkP4EsfJHASljjhgSvH55eDZO4yxoYEIvJ+MeYhpjIKn8vZJrE8rJBzpnvnfvZq
-	 QFmOQRj9q+0ZX7AAB+/gfslYD0PL2m+aeA8OfmNWTH1/8U6/oQfnDBIyJhJenRlJj2
-	 MmVpaYb3IQ+U8VsAxU/QVbGY8/q4Kzu5SZEijKstV3yZO6ht4DoiKMtn2YOou4H5EW
-	 DfjXViDBGYxnw==
-Received: from [192.168.0.15] (unknown [100.64.0.170])
+	s=mail; t=1796764601;
+	bh=a86Agmos2yl6tQVQFGCjp/8TeL/74SBK6rSOJI7mh4E=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
+	b=H4q2723aDwygt+E8MWO5DBv62mxKvkf0TS9Agfsi+oZoS41qJvPiw8Nwo0ZBTMsAC
+	 t4EWalN6nUE8MUnzvzSuT8te+kJO6veKAA69oZoL62WTNTqVgO6MqQICwXECKoDUDK
+	 /fSODEd5DCZ3x0BgpMIatMJpK+c7pXGRnnpqWrr4+AdUb2WDHdR6WJnn69XAzukT2B
+	 GczkjpncqVFJQO4NT9WaybNYieQdxR+9N44vNGRJTetETtK6ONIzYtOFvBBrOoGM5G
+	 Hu+x7rT+1NT+N7hGLaqC1AHJTfgb+bwbeKa4ElT3a9OCorLfGaEZ6QYZtUTHhjMHwk
+	 NBvUzzcIRYjzg==
+Received: from [100.64.0.214] (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	(Authenticated sender: detlev)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id D1AB017E12B9;
-	Tue, 08 Dec 2026 22:09:05 +0100 (CET)
-From: Detlev Casanova <detlev.casanova@collabora.com>
-Date: Tue, 08 Dec 2026 16:08:38 -0500
-Subject: [PATCH v5 6/8] media: Add stream on/off traces and run them in the
- ioctl
+	(Authenticated sender: nicolas)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id B689117E0035;
+	Tue, 08 Dec 2026 22:16:39 +0100 (CET)
+Message-ID: <5d341fa23b85b653efff853f2d241285cfa2f86d.camel@collabora.com>
+Subject: Re: [PATCH v1 1/4] media: verisilicon: g1: rework VP8 codec
+From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+To: Frank Li <Frank.li@oss.nxp.com>, Benjamin Gaignard
+	 <benjamin.gaignard@collabora.com>
+Cc: p.zabel@pengutronix.de, mchehab@kernel.org, Frank.Li@nxp.com, 
+	s.hauer@pengutronix.de, kernel@pengutronix.de, festevam@gmail.com, 
+	linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kernel@collaboar.com
+Date: Tue, 08 Dec 2026 16:16:37 -0500
+In-Reply-To: <axhjzQESlCqvTVr-@SMW015318>
+References: <20261208165810.58657-1-benjamin.gaignard@collabora.com>
+	 <20261208165810.58657-2-benjamin.gaignard@collabora.com>
+	 <axhjzQESlCqvTVr-@SMW015318>
+Autocrypt: addr=nicolas.dufresne@collabora.com; prefer-encrypt=mutual;
+ keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
+ /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
+ cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
+ CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
+ abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
+ nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
+ AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
+ smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
+ AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
+ iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
+ ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
+ bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
+Organization: Collabora Canada
+Content-Type: multipart/signed; micalg="pgp-sha512";
+	protocol="application/pgp-signature"; boundary="=-TQe7KWdvkX5fYb+4ztJt"
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -63,121 +91,64 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+
+--=-TQe7KWdvkX5fYb+4ztJt
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Le mardi 08 d=C3=A9cembre 2026 =C3=A0 14:08 -0600, Frank Li a =C3=A9crit=C2=
+=A0:
+> On Tue, Dec 08, 2026 at 05:58:07PM +0100, Benjamin Gaignard wrote:
+> > The codecs implemented for G1 hardware do not use the `hantro_reg`
+> > structure to describe registers bitflieds, unlike the codecs
+> > developed later for G2.
+>=20
+> And empty line between paragraph
+>=20
+> > This patch changes how hardware bitfields are described to unify
+> > the coding style across the Verisilicon driver.
+> > It also introduces a new way of programming the hardware: all values
+> > are first written to memory and then copied to the hardware in a
+> > single operation.
+>=20
+> Are you sure that tolerate difference write order to register?
+
+The ip only tolerate raster order for the register writing, this has been a
+common source of bug, similar to skipping a register, even if not useful
+for the specific codec used in the current operation.
+
+>=20
+> > This new approach will be used in the next generation of hardware
+> > to improve performance.
+>=20
+> why? I suppose should be similar if use writel_relaxed().
+
+I guess we don't know what we are doing, and the doc says use that only if
+you know what you are doing. But to be fair, for codec we really want to go
+the shadow buffer direction as it open up bunch of optimization, including
+programming the register in ram ahead of the completion IRQ.
+
+Nicolas
+
+>=20
+> Frank
+>=20
+> _______________________________________________
+> Linux-rockchip mailing list
+> Linux-rockchip@lists.infradead.org
+> http://lists.infradead.org/mailman/listinfo/linux-rockchip
+
+--=-TQe7KWdvkX5fYb+4ztJt
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-v4l2-add-ftrace-v5-6-4ae586a6635a@collabora.com>
-References: <20261208-v4l2-add-ftrace-v5-0-4ae586a6635a@collabora.com>
-In-Reply-To: <20261208-v4l2-add-ftrace-v5-0-4ae586a6635a@collabora.com>
-To: Daniel Almeida <daniel.almeida@collabora.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, Heiko Stuebner <heiko@sntech.de>
-Cc: Detlev Casanova <detlev.casanova@collabora.com>, kernel@collabora.com, 
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
- linux-trace-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org
-X-Mailer: b4 0.15.2
 
-Automatically trace stream on/off events for all v4l2 drivers.
+-----BEGIN PGP SIGNATURE-----
 
-The queue type is also logged so that userspace can identify the possible
-multiple stream on/off events per stream.
+iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaxhztQAKCRDZQZRRKWBy
+9Ce/AP47i7+4b6wY1KaBkkN7d6I06AZBUTP3Z0T7n5nKgcNajgEAwNatqhUyj2YX
++EVIgiugqQWeQ29SyFw8SrzpFK0Y4wE=
+=sReH
+-----END PGP SIGNATURE-----
 
-Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
----
- drivers/media/v4l2-core/v4l2-ioctl.c | 22 ++++++++++++++++++++--
- include/trace/events/v4l2.h          | 35 +++++++++++++++++++++++++++++++++++
- 2 files changed, 55 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/media/v4l2-core/v4l2-ioctl.c b/drivers/media/v4l2-core/v4l2-ioctl.c
-index 17ba1ae70735..371f252ee9ea 100644
---- a/drivers/media/v4l2-core/v4l2-ioctl.c
-+++ b/drivers/media/v4l2-core/v4l2-ioctl.c
-@@ -1964,13 +1964,31 @@ static int v4l_try_fmt(const struct v4l2_ioctl_ops *ops, struct file *file,
- static int v4l_streamon(const struct v4l2_ioctl_ops *ops, struct file *file,
- 			void *arg)
- {
--	return ops->vidioc_streamon(file, NULL, *(unsigned int *)arg);
-+	struct v4l2_fh *fh = file_to_v4l2_fh(file);
-+	unsigned int type = *(unsigned int *)arg;
-+	int err;
-+
-+	err = ops->vidioc_streamon(file, NULL, type);
-+
-+	if (!err)
-+		trace_v4l2_streamon(fh->client_id, type);
-+
-+	return err;
- }
- 
- static int v4l_streamoff(const struct v4l2_ioctl_ops *ops, struct file *file,
- 			 void *arg)
- {
--	return ops->vidioc_streamoff(file, NULL, *(unsigned int *)arg);
-+	struct v4l2_fh *fh = file_to_v4l2_fh(file);
-+	unsigned int type = *(unsigned int *)arg;
-+	int err;
-+
-+	err = ops->vidioc_streamoff(file, NULL, type);
-+
-+	if (!err)
-+		trace_v4l2_streamoff(fh->client_id, type);
-+
-+	return err;
- }
- 
- static int v4l_g_tuner(const struct v4l2_ioctl_ops *ops, struct file *file,
-diff --git a/include/trace/events/v4l2.h b/include/trace/events/v4l2.h
-index 248bc09bfc99..2c95cffc7a18 100644
---- a/include/trace/events/v4l2.h
-+++ b/include/trace/events/v4l2.h
-@@ -262,6 +262,41 @@ DEFINE_EVENT(vb2_v4l2_event_class, vb2_v4l2_qbuf,
- 	TP_ARGS(q, vb)
- );
- 
-+/* Events for stream on/off.
-+ *
-+ * These events will be fired every time userspace starts or stops a stream.
-+ * client_id is the unique identifier of the struct v4l2_fh of the video device.
-+ * type is the &enum v4l2_buf_type of the queue being started or stopped.
-+ *
-+ * Note that this event can be fired multiple times for a given client_id.
-+ * E.g.: mem2mem drivers expect stream on/off on both output and capture queues.
-+ */
-+DECLARE_EVENT_CLASS(v4l2_stream_class,
-+	TP_PROTO(u64 client_id, u32 type),
-+	TP_ARGS(client_id, type),
-+
-+	TP_STRUCT__entry(__field(u64, client_id)
-+			 __field(u32, type)
-+	),
-+
-+	TP_fast_assign(__entry->client_id = client_id;
-+		       __entry->type = type;
-+	),
-+
-+	TP_printk("client_id = %llu, type = %s",
-+		  __entry->client_id, show_type(__entry->type))
-+);
-+
-+DEFINE_EVENT(v4l2_stream_class, v4l2_streamon,
-+	TP_PROTO(u64 client_id, u32 type),
-+	TP_ARGS(client_id, type)
-+);
-+
-+DEFINE_EVENT(v4l2_stream_class, v4l2_streamoff,
-+	TP_PROTO(u64 client_id, u32 type),
-+	TP_ARGS(client_id, type)
-+);
-+
- #endif /* if !defined(_TRACE_V4L2_H) || defined(TRACE_HEADER_MULTI_READ) */
- 
- /* This part must be outside protection */
-
--- 
-2.56.1
-
+--=-TQe7KWdvkX5fYb+4ztJt--
