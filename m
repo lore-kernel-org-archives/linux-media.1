@@ -1,52 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.156.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739176;
-	b=UT2/iYd5ACEy9GIWRSZdJhJfUu+wFSyUVcaUWeIUMR76R00NCYuHLLudEj9yzzEwQcJG
-	 jiyF6UKu55DF72LvnDoMcrauXQ2pxPP1gBAY4wwjkT0HgpjBRySNKqGEuQMw370jHdSGH
-	 zPGH9UD4Xj5ATfcqE9yCJRtRyaE4awZ5o14gJ0dMMwgYtDUpHNQS20vZkhy81UQs5BFUZ
-	 kF5HxJk5oUdhCHT8ApQBd4BRKtxYvrpgu7cGqnli2IVlZrVH8F+A9Lm4h7DlAP5Nt5O1z
-	 nvMwgGBFFopfhq/3luEP3pDNrbhQ9gaSe5A+hLBJVB9wChKrZeRp6tGC64vwx6cn3Bw==
+	t=1796739899;
+	b=CoHeYFZ8zgY4PY0l9TFeJ6+IRINUD7eALoK1rpoUqeBxGDGiqR/ekBYRvzkbMR9V/LXV
+	 loV3qRW1NvB39s29DOkNuGkuPKc90US8ApkLHXtc9bG+KsI3Dn0ap68iUhsSXxDuxJtQ6
+	 +khsK92xsmsODzTXZG6sgLr4jmDROU95nkOyUVJztgVoNcEL1TRh8t/Pu4PL4r4myxvp3
+	 WR/NX5fwQr4UOs4MIvhHMARs6cICTf8/tAXWLB43mNxYEcRJ/dTUyo/W9G8tYmwvPYqUT
+	 ovKPcdjdu9+YuxZKQBKWB9wki8fjZfPLtFSVzVDAuSRCQxflsRwjneX3mvoboOFx+GQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739176;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=6bJ1d2v/gGDeIICvoQQuAmuiqVakixG+pMOoDOm2m8s=;
-	b=R+LDf6bF3tMXjMm24pGCKCUDQqQmVhM66tLEzdGdD7uYfEqqJ1lDl4FmJ0KZXhbbJRBG
-	 IZadRz8FANbSvpDDxZvgloxqfN1owPzA430uhd+jpH7R/t2MCdlDAzTOemDg8gYp5uZZE
-	 odYcRu23p/TfOlpVBNFJYbcCNSPo3Z8M7O3iGhZmHfAlsTpJlxrjWvbqwBTq9c+VACpA/
-	 YUsmmOmFfVzppdIYu1xTWRuaIemi4AgRFS0QTUvpPN/CfdxVROsoLbQ0iMOFDtb+E4D29
-	 9f27VqgFLZGSE8gnZ/qoN5Ce08Bui4755/JH9CHtRFqsrXACaduorhBiFob236wrm0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739899;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=desuDnxWfrR1f19XcLfdBfkvV5iUULb+rASJSpXhXtM=;
+	b=L4MZVwmmr+jmkBq5ogQjHfebXD4VLy/p8EeFCio8elqJouMGQnd6J3ve4TfZcbN+v/mh
+	 gHbbNaqUL/5cRbT3gP52s4jYpCmVpXqKWdZckKqHXKP2ylu3N3c4bnFhJ/DPod4lbhsSs
+	 K6T6Fh29GQXobA6dGkHCCpaFeecv3PcqGL+WER7IYwA5yjp7Ixtbsum4bBJQDfp/M/dSl
+	 iXgaikCesCT7YALz05NSy9a9JEmtofq3Q+VhgNEe6YzRV1zUY2gjBtnHLY51yPOG9X5sP
+	 BDIlcem7QId0AXWVm9WKUU13Xcq1axQUeeVbkMC1ZJSEp85ik1QJ1qFnM+6ZK3Bk0jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	spf=pass smtp.mailfrom=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Qe6bb3g2;
-	arc=none smtp.remote-ip=62.149.156.101
-Received: from smtpcmd10101.aruba.it (smtpcmd10101.aruba.it [62.149.156.101])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eBQbu2ue;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C0E606A687
-	for <linux-media@vger.kernel.org>; Tue,  8 Dec 2026 14:12:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2C0E606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=benettiengineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=benettiengineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD603606A31D;
+	Tue,  8 Dec 2026 14:24:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD603606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Qe6bb3g2
-Received: from [192.168.50.196] ([82.90.245.77])
-	by Aruba SMTP with ESMTPSA
-	id avvxxTz7rW41bavvxxF7r7; Tue, 08 Dec 2026 15:12:45 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1796739165; bh=/9AxuM3g2k17Ae6JHv3F97Il663JdguvxpDM2DzGUj8=;
-	h=Date:MIME-Version:Subject:From:To:Content-Type;
-	b=Qe6bb3g2/vKklpu7yvpVSRPxUL82EsLe5M/BJydcsmlV1HIAjeAioNjhIcMXSjXdN
-	 eK0OLskp0M5NxM7XfSG98aBbuiLl3jh2QIzdHvyX01wpIDlnxzU/atFL9V82eSRqt7
-	 MRSM0wTVgH4mbbljGqnpOga/D9RF0Hgk3pX1QSSQfgux5G5LXaVEkXnLQ1x6gNh3hv
-	 NxL3FYYP1L11jb0xixooqV1WnkNjoY657rxVCtPnZr4YQVFCsJ/BeVYZBHRcMdTd32
-	 wId1KC5T3PYUepgaKraDoq/PvDu/G4k+vPuPjUqBLCzQ5Ljy46bCnAj3AsyH5TGqmV
-	 0CymoELaiV64w==
-Message-ID: <b5c0aea9-6c55-44da-9c35-d39cd578d97e@benettiengineering.com>
-Date: Tue, 8 Dec 2026 15:12:45 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eBQbu2ue
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=de
+	suDnxWfrR1f19XcLfdBfkvV5iUULb+rASJSpXhXtM=; b=eBQbu2uen3W9DWQvsr
+	klkfs3hmc3qGUQQBSzsBa5bse1gzGjYhlSA4M9vZeTwKNbbOlfVY0h2yw7OrEpaQ
+	KQJB7PhzivCXXZVCi2rOVA5pcdcwZLw2pbKXDg1Cm5m/wYcwBjf8BOKOORIBncyV
+	1s7yc+QwyujTKwCHrgOR0U0FM=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgDnz4InExhrI8InJg--.60826S2;
+	Tue, 08 Dec 2026 22:24:40 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] media: cx23885: fix dangling port_priv on netup_ci_init() failure
+Date: Tue,  8 Dec 2026 22:24:38 +0800
+Message-ID: <20261208142438.2156424-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -56,74 +59,92 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH raw2rgbpnm v2] Fix sign-compare warnings on 32-bit
- platforms
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: =?UTF-8?Q?Niklas_S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
-Cc: linux-media@vger.kernel.org, Sakari Ailus <sakari.ailus@linux.intel.com>,
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Paul Elder <paul.elder@ideasonboard.com>
-References: <20261206154500.187343-1-giulio.benetti@benettiengineering.com>
- <20261206164303.1570127-1-giulio.benetti@benettiengineering.com>
- <20261206174822.GA1344126@ragnatech.se>
- <008cdb02-c41c-44d8-ae8a-4a6a6ec9b43b@benettiengineering.com>
-Content-Language: en-US
-In-Reply-To: <008cdb02-c41c-44d8-ae8a-4a6a6ec9b43b@benettiengineering.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfCTNsjKtibvzQD6gtI7CBenfpvDu69hkOUaMCZtGehEz/W+QNIAQtA+/1U9L76v8+tTUpjow0mP7SpPuvs/OyDttpxtKbwFgkO46w3XZQtmdktcwyzki
- W/lN/iFBKPkwd9zuRfRErEZnKislgOq0/SVqwBLBptAeodEAHx1Dpf8KFAJnN4qIgZce3gXwcmpfhAWKMw2MTEKhmSp9lajYzd8Gb72S1yLVF0+Jtve+tn1N
- 7tWSYiZNAvXceWrohgYiyn8lByRDnZ05JYRUn8FoSohKHkdGuAa/+OvFm9z10QZQMYhEWW0jyP5b1qhvyJzfN6Fd+7IXIVItbaIO+xtgywXWEqdgj9yyvZb0
- 3wGcGVP0P1l9z6FuOgz0yG8WIlv16eqnf3U2tqrq5QJtc9i+BfxBcHWm/sWfjg7CPB/NXLxC
+X-CM-TRANSID:PCgvCgDnz4InExhrI8InJg--.60826S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCw4UWrW3trWfXw1fAFy7KFg_yoW5Gw4kpF
+	ZxJ398uFW0g3yIywnrXr4Utas5Grn7XryxWry7Aayjy3ZIk3Wqkw129rWjvF48CrW8A3y3
+	Ar4FvFZxGw4qyw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j3xhLUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC+AivQ2sYEyiRIAAA3l
 
-On 12/8/26 3:02 PM, Giulio Benetti wrote:
-> Hi Niklas,
-> 
-> On 12/6/26 6:48 PM, Niklas Söderlund wrote:
->> Hi Giulio,
->>
->> On 2026-12-06 17:43:03 +0100, Giulio Benetti wrote:
->>> On 32-bit platforms long and unsigned int have the same size, so
->>> comparing the long file_size with an unsigned int value triggers
->>> -Wsign-compare, which breaks the build as werror is enabled by default:
->>>
->>> raw2rgbpnm.c:173:36: error: comparison of integer expressions of 
->>> different signedness: 'unsigned int' and 'long int' [-Werror=sign- 
->>> compare]
->>> raw2rgbpnm.c:185:23: error: comparison of integer expressions of 
->>> different signedness: 'long int' and 'unsigned int' [-Werror=sign- 
->>> compare]
->>>
->>> Check the value returned by ftell() against UINT_MAX right after
->>> getting it, and store it in an unsigned int variable, so that the later
->>> comparisons are between unsigned values and the casts can be dropped.
->>
->> This is reworked, and also addressed, in a series fixing NV formats [1].
-> 
-> I've completely missed it. Thanks a lot, going to use that one and send
-> a new iteration to Buildroot.
-NAK: The series drops one of the two original errors, but 
-get_file_size() still declares long file_size and keeps the > UINT_MAX 
-check, so the other one now lives in the helper. So I'm going to keep
-my patch as is and once you release a new version of raw2rgbpnm I will
-rebase.
+netup_ci_init() publishes state in port->port_priv before I2C and CA
+initialization completes. Its error path frees state without clearing the
+pointer, and the caller ignores the failure. Later GPIO interrupts or
+netup_ci_exit() can access freed or uninitialized state and free it again.
 
-Problem is that you still need:
-```
---- a/raw2rgbpnm.c
-+++ b/raw2rgbpnm.c
-@@ -78,7 +78,7 @@ static unsigned int get_file_size(FILE *f)
-  	if (fseek(f, 0, SEEK_SET))
-  		error("fseek");
+Publish port_priv only after initialization succeeds, clear it during
+teardown, and skip work scheduling when no state is installed.
 
--	if (file_size > UINT_MAX)
-+	if ((unsigned long)file_size > UINT_MAX)
-  		error("too large file");
+cx23885_finidev() disables device interrupts and frees the IRQ before
+cx23885_dvb_unregister() calls netup_ci_exit(), so teardown cannot race
+an active GPIO handler.
 
-  	return file_size;
-```
-so I suggest you to rework your actual patch and send a V2.
+LLM assistance was used for code review.
+Compile-tested on x86_64; runtime testing was not performed due to lack
+of the required hardware.
 
-Best regards
-Giulio
+Fixes: c184dcd28233 ("V4L/DVB (10798): Add CIMax(R) SP2 Common Interface code for NetUP Dual DVB-S2 CI card")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junlin Li <junlin_0118@163.com>
+---
+ drivers/media/pci/cx23885/cimax2.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/media/pci/cx23885/cimax2.c b/drivers/media/pci/cx23885/cimax2.c
+index 723509fa1..93d57f159 100644
+--- a/drivers/media/pci/cx23885/cimax2.c
++++ b/drivers/media/pci/cx23885/cimax2.c
+@@ -381,15 +381,19 @@ int netup_ci_slot_status(struct cx23885_dev *dev, u32 pci_status)
+ 	if (pci_status & PCI_MSK_GPIO0) {
+ 		port = &dev->ts1;
+ 		state = port->port_priv;
+-		schedule_work(&state->work);
+-		ci_dbg_print("%s: Wakeup CI0\n", __func__);
++		if (state) {
++			schedule_work(&state->work);
++			ci_dbg_print("%s: Wakeup CI0\n", __func__);
++		}
+ 	}
+ 
+ 	if (pci_status & PCI_MSK_GPIO1) {
+ 		port = &dev->ts2;
+ 		state = port->port_priv;
+-		schedule_work(&state->work);
+-		ci_dbg_print("%s: Wakeup CI1\n", __func__);
++		if (state) {
++			schedule_work(&state->work);
++			ci_dbg_print("%s: Wakeup CI1\n", __func__);
++		}
+ 	}
+ 
+ 	return 1;
+@@ -458,8 +462,6 @@ int netup_ci_init(struct cx23885_tsport *port)
+ 		goto err;
+ 	}
+ 
+-	port->port_priv = state;
+-
+ 	switch (port->nr) {
+ 	case 1:
+ 		state->ci_i2c_addr = 0x40;
+@@ -503,6 +505,7 @@ int netup_ci_init(struct cx23885_tsport *port)
+ 		goto err;
+ 
+ 	INIT_WORK(&state->work, netup_read_ci_status);
++	port->port_priv = state;
+ 	schedule_work(&state->work);
+ 
+ 	ci_dbg_print("%s: CI initialized!\n", __func__);
+@@ -528,6 +531,7 @@ void netup_ci_exit(struct cx23885_tsport *port)
+ 	if (NULL == state->ca.data)
+ 		return;
+ 
++	port->port_priv = NULL;
+ 	cancel_work_sync(&state->work);
+ 	dvb_ca_en50221_release(&state->ca);
+ 	kfree(state);
+
+base-commit: 601effc89f04e2fda7b5713f0d0b598a1f6abd03
+-- 
+2.43.0
+
