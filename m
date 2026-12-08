@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.156.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.156.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738591;
-	b=qNJp36zeW1zzgyibhVPPPDNXnKCMIpNZmgZwclSu6Qvud+AdseNY+37GuDV0NEYB5Gcv
-	 fclf4cI1+dnRB6kLC11EF57pVNZ6q8LDE7UHmZG0eU/OwegH7kezXOj6zxzyqrxAkjNFM
-	 hsiqAltQqw56c6dP91lpqaRH0/EbiccUKQkZiY4VVgQCxwvW9h0/ACvIiUzQzO+O0TYTa
-	 wIilVyw8hnH/gXTnpbRKzA6Exn4S2zR+86Pmg8enEIb+AucMZVH4CjPE5dM5j1MWrINH/
-	 5secTdQQwN52ANVlwD4sGOryjMkGOd4OurHpFxkCAiNkGCo1YzrIGPk+ImsUVIQldfg==
+	t=1796739176;
+	b=UT2/iYd5ACEy9GIWRSZdJhJfUu+wFSyUVcaUWeIUMR76R00NCYuHLLudEj9yzzEwQcJG
+	 jiyF6UKu55DF72LvnDoMcrauXQ2pxPP1gBAY4wwjkT0HgpjBRySNKqGEuQMw370jHdSGH
+	 zPGH9UD4Xj5ATfcqE9yCJRtRyaE4awZ5o14gJ0dMMwgYtDUpHNQS20vZkhy81UQs5BFUZ
+	 kF5HxJk5oUdhCHT8ApQBd4BRKtxYvrpgu7cGqnli2IVlZrVH8F+A9Lm4h7DlAP5Nt5O1z
+	 nvMwgGBFFopfhq/3luEP3pDNrbhQ9gaSe5A+hLBJVB9wChKrZeRp6tGC64vwx6cn3Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739176;
 	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=eM/KvNOwG1ArZA1Uiu39y6njtcLW7IF+X/ljeN6rOlI=;
-	b=C7ue3tG939LMXcjOSli2yDSnQONotOuXEdall5uQJeat+Q4D5+QC3y0gLKaUERS3pDtj
-	 zF1KH58v9Jn54RCM7sQHcEKzTuKZjTDlhnANut8lzoj+u6uH1ycpI1JTjYjcpHtmXpgk9
-	 N1h04n/klUX8Zhzt3gLN+ALNr6J3p1EXB92lOZNmRsHFJNCT4waQb5c4gvRi564yNK4NX
-	 eVvrMTZr+aTAzBPwjV9VLPeYkLFkeJuiYH2oJlgSGeZcqIdki4Y53lc3XscZk7AF3uQGZ
-	 Udpf5rSI/NrYHe9uvo2FVRR5Nak+cHOwzfM0rmq4bHgqAU31pKs4MYi0eMoiouJRy3Q==
+	bh=6bJ1d2v/gGDeIICvoQQuAmuiqVakixG+pMOoDOm2m8s=;
+	b=R+LDf6bF3tMXjMm24pGCKCUDQqQmVhM66tLEzdGdD7uYfEqqJ1lDl4FmJ0KZXhbbJRBG
+	 IZadRz8FANbSvpDDxZvgloxqfN1owPzA430uhd+jpH7R/t2MCdlDAzTOemDg8gYp5uZZE
+	 odYcRu23p/TfOlpVBNFJYbcCNSPo3Z8M7O3iGhZmHfAlsTpJlxrjWvbqwBTq9c+VACpA/
+	 YUsmmOmFfVzppdIYu1xTWRuaIemi4AgRFS0QTUvpPN/CfdxVROsoLbQ0iMOFDtb+E4D29
+	 9f27VqgFLZGSE8gnZ/qoN5Ce08Bui4755/JH9CHtRFqsrXACaduorhBiFob236wrm0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=benettiengineering.com;
 	spf=pass smtp.mailfrom=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=ZZDEOz8o;
-	arc=none smtp.remote-ip=62.149.156.102
-Received: from smtpcmd10102.aruba.it (smtpcmd10102.aruba.it [62.149.156.102])
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Qe6bb3g2;
+	arc=none smtp.remote-ip=62.149.156.101
+Received: from smtpcmd10101.aruba.it (smtpcmd10101.aruba.it [62.149.156.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3552B606A32D
-	for <linux-media@vger.kernel.org>; Tue,  8 Dec 2026 14:03:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3552B606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C0E606A687
+	for <linux-media@vger.kernel.org>; Tue,  8 Dec 2026 14:12:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2C0E606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=benettiengineering.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=benettiengineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=ZZDEOz8o
+	dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Qe6bb3g2
 Received: from [192.168.50.196] ([82.90.245.77])
 	by Aruba SMTP with ESMTPSA
-	id avmWxTsK2W41bavmWxF6cg; Tue, 08 Dec 2026 15:03:00 +0100
+	id avvxxTz7rW41bavvxxF7r7; Tue, 08 Dec 2026 15:12:45 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1796738580; bh=16B9jS1so/elV87G1+J7vRpEnxxJ7Jk8VgV5N5RwXoE=;
-	h=Date:MIME-Version:Subject:To:From:Content-Type;
-	b=ZZDEOz8oAygytLMeQHB2vHSEuuD9pYVpPw98kF/lj/ui5blkOvxiOCBB4hIorJDSf
-	 QHEU7ruSkiyh0pFZREmHpBGyZ4yDuR0rMWv4zNptomEk3wT/qW/g8mENY1EYs8jzGS
-	 4WEUZUVeumBLMq0Z6OJ1omhHkzeYG8x3BUDjSt3oeuPGjUtH71a2xugDQLi7Te2rf2
-	 qTunGHvt0jf7pvgfy/n2JxJ2x78aQYa/iqKK/S+x/4PVfE3qMOoc/+47jiTQr9PDlk
-	 c37xsxxE5Hd+TiGUtOW+ttOjVJ4S+/cHfSOi2fiUrPX4s315B/1QIjJIpGFb6GcZwV
-	 Jc9bYxDYui5ag==
-Message-ID: <008cdb02-c41c-44d8-ae8a-4a6a6ec9b43b@benettiengineering.com>
-Date: Tue, 8 Dec 2026 15:02:59 +0100
+	t=1796739165; bh=/9AxuM3g2k17Ae6JHv3F97Il663JdguvxpDM2DzGUj8=;
+	h=Date:MIME-Version:Subject:From:To:Content-Type;
+	b=Qe6bb3g2/vKklpu7yvpVSRPxUL82EsLe5M/BJydcsmlV1HIAjeAioNjhIcMXSjXdN
+	 eK0OLskp0M5NxM7XfSG98aBbuiLl3jh2QIzdHvyX01wpIDlnxzU/atFL9V82eSRqt7
+	 MRSM0wTVgH4mbbljGqnpOga/D9RF0Hgk3pX1QSSQfgux5G5LXaVEkXnLQ1x6gNh3hv
+	 NxL3FYYP1L11jb0xixooqV1WnkNjoY657rxVCtPnZr4YQVFCsJ/BeVYZBHRcMdTd32
+	 wId1KC5T3PYUepgaKraDoq/PvDu/G4k+vPuPjUqBLCzQ5Ljy46bCnAj3AsyH5TGqmV
+	 0CymoELaiV64w==
+Message-ID: <b5c0aea9-6c55-44da-9c35-d39cd578d97e@benettiengineering.com>
+Date: Tue, 8 Dec 2026 15:12:45 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -59,6 +59,7 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH raw2rgbpnm v2] Fix sign-compare warnings on 32-bit
  platforms
+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: =?UTF-8?Q?Niklas_S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
 Cc: linux-media@vger.kernel.org, Sakari Ailus <sakari.ailus@linux.intel.com>,
  Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
@@ -66,90 +67,63 @@ Cc: linux-media@vger.kernel.org, Sakari Ailus <sakari.ailus@linux.intel.com>,
 References: <20261206154500.187343-1-giulio.benetti@benettiengineering.com>
  <20261206164303.1570127-1-giulio.benetti@benettiengineering.com>
  <20261206174822.GA1344126@ragnatech.se>
+ <008cdb02-c41c-44d8-ae8a-4a6a6ec9b43b@benettiengineering.com>
 Content-Language: en-US
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-In-Reply-To: <20261206174822.GA1344126@ragnatech.se>
+In-Reply-To: <008cdb02-c41c-44d8-ae8a-4a6a6ec9b43b@benettiengineering.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfGO0IKKa92ElVt6L6LVGmPGX/L0rA+K0f/OM6V0xhB53kb1z3geoPqt5MYhLZ4TD9Q5K5pmXaL+ofkcLmTlOqyveScOoP8iGnYsjOHUfey2MHqEFo9XZ
- AkM432OjXZzlGU+cocUWw86BdzHOH1TydtgpHw8z+p/GzKAt6AEr9ygpYBNuZYSlUj+FH9UculQ6QZQqMXuGbkIHRqk2YxS0+1PtQofjDkuX7gQmbEijTmuI
- cs1hwI6ukmurN7bPCp9A59iVJhLOx4eFhZRLyrGYUHFCFjuJ0InvVWr3B0va0ElDukC1EUtEmiDDABcL59eev7G8/Ed6XfHrBBfDQQcbEKixLBcuaNa5Ozxt
- uCKFqdBY1rIgU+6qBcrFgd/bILcuY4VOi84yj9GyArpnYA1Hnay8/JKXqqadkgyx5vEZiENo
+X-CMAE-Envelope: MS4xfCTNsjKtibvzQD6gtI7CBenfpvDu69hkOUaMCZtGehEz/W+QNIAQtA+/1U9L76v8+tTUpjow0mP7SpPuvs/OyDttpxtKbwFgkO46w3XZQtmdktcwyzki
+ W/lN/iFBKPkwd9zuRfRErEZnKislgOq0/SVqwBLBptAeodEAHx1Dpf8KFAJnN4qIgZce3gXwcmpfhAWKMw2MTEKhmSp9lajYzd8Gb72S1yLVF0+Jtve+tn1N
+ 7tWSYiZNAvXceWrohgYiyn8lByRDnZ05JYRUn8FoSohKHkdGuAa/+OvFm9z10QZQMYhEWW0jyP5b1qhvyJzfN6Fd+7IXIVItbaIO+xtgywXWEqdgj9yyvZb0
+ 3wGcGVP0P1l9z6FuOgz0yG8WIlv16eqnf3U2tqrq5QJtc9i+BfxBcHWm/sWfjg7CPB/NXLxC
 
-Hi Niklas,
-
-On 12/6/26 6:48 PM, Niklas Söderlund wrote:
-> Hi Giulio,
+On 12/8/26 3:02 PM, Giulio Benetti wrote:
+> Hi Niklas,
 > 
-> On 2026-12-06 17:43:03 +0100, Giulio Benetti wrote:
->> On 32-bit platforms long and unsigned int have the same size, so
->> comparing the long file_size with an unsigned int value triggers
->> -Wsign-compare, which breaks the build as werror is enabled by default:
+> On 12/6/26 6:48 PM, Niklas Söderlund wrote:
+>> Hi Giulio,
 >>
->> raw2rgbpnm.c:173:36: error: comparison of integer expressions of different signedness: 'unsigned int' and 'long int' [-Werror=sign-compare]
->> raw2rgbpnm.c:185:23: error: comparison of integer expressions of different signedness: 'long int' and 'unsigned int' [-Werror=sign-compare]
+>> On 2026-12-06 17:43:03 +0100, Giulio Benetti wrote:
+>>> On 32-bit platforms long and unsigned int have the same size, so
+>>> comparing the long file_size with an unsigned int value triggers
+>>> -Wsign-compare, which breaks the build as werror is enabled by default:
+>>>
+>>> raw2rgbpnm.c:173:36: error: comparison of integer expressions of 
+>>> different signedness: 'unsigned int' and 'long int' [-Werror=sign- 
+>>> compare]
+>>> raw2rgbpnm.c:185:23: error: comparison of integer expressions of 
+>>> different signedness: 'long int' and 'unsigned int' [-Werror=sign- 
+>>> compare]
+>>>
+>>> Check the value returned by ftell() against UINT_MAX right after
+>>> getting it, and store it in an unsigned int variable, so that the later
+>>> comparisons are between unsigned values and the casts can be dropped.
 >>
->> Check the value returned by ftell() against UINT_MAX right after
->> getting it, and store it in an unsigned int variable, so that the later
->> comparisons are between unsigned values and the casts can be dropped.
+>> This is reworked, and also addressed, in a series fixing NV formats [1].
 > 
-> This is reworked, and also addressed, in a series fixing NV formats [1].
+> I've completely missed it. Thanks a lot, going to use that one and send
+> a new iteration to Buildroot.
+NAK: The series drops one of the two original errors, but 
+get_file_size() still declares long file_size and keeps the > UINT_MAX 
+check, so the other one now lives in the helper. So I'm going to keep
+my patch as is and once you release a new version of raw2rgbpnm I will
+rebase.
 
-I've completely missed it. Thanks a lot, going to use that one and send
-a new iteration to Buildroot.
+Problem is that you still need:
+```
+--- a/raw2rgbpnm.c
++++ b/raw2rgbpnm.c
+@@ -78,7 +78,7 @@ static unsigned int get_file_size(FILE *f)
+  	if (fseek(f, 0, SEEK_SET))
+  		error("fseek");
+
+-	if (file_size > UINT_MAX)
++	if ((unsigned long)file_size > UINT_MAX)
+  		error("too large file");
+
+  	return file_size;
+```
+so I suggest you to rework your actual patch and send a V2.
 
 Best regards
 Giulio
-
-> 1.  https://lore.kernel.org/all/20261021191551.2975000-4-niklas.soderlund%2Brenesas@ragnatech.se/
-> 
->>
->> Assisted-By: Claude Opus 5.5
->> Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
->> ---
->> Changes in v2:
->> - check file_size against UINT_MAX right after ftell() and store it in
->>    an unsigned int, dropping the casts, as suggested by Sakari and Laurent
->>    on Paul's earlier patch for the same warnings, which I missed:
->>    https://lore.kernel.org/linux-media/20261111012621.1701729-1-paul.elder@ideasonboard.com/
->>
->>   raw2rgbpnm.c | 13 +++++++------
->>   1 file changed, 7 insertions(+), 6 deletions(-)
->>
->> diff --git a/raw2rgbpnm.c b/raw2rgbpnm.c
->> index 0c71be3..fcff6a0 100644
->> --- a/raw2rgbpnm.c
->> +++ b/raw2rgbpnm.c
->> @@ -159,8 +159,11 @@ static unsigned char *read_raw_data(char *filename, unsigned int *width,
->>   	if (!f) error("fopen failed");
->>   	int r = fseek(f, 0, SEEK_END);
->>   	if (r!=0) error("fseek");
->> -	long file_size = ftell(f);
->> -	if (file_size==-1) error("ftell");
->> +	long size = ftell(f);
->> +	if (size==-1) error("ftell");
->> +	if ((unsigned long)size > UINT_MAX)
->> +		error("too large file");
->> +	unsigned int file_size = size;
->>   	r = fseek(f, 0, SEEK_SET);
->>   	if (r!=0) error("fseek");
->>   
->> @@ -182,11 +185,9 @@ static unsigned char *read_raw_data(char *filename, unsigned int *width,
->>   	if (!line_length || UINT_MAX / line_length < *height ||
->>   	    line_length < *width * bpp / 8)
->>   		error("stride %u is bad", line_length);
->> -	if (file_size > UINT_MAX)
->> -		error("too large file");
->> -	if ((unsigned int)file_size < line_length * *height)
->> +	if (file_size < line_length * *height)
->>   		error("out of input data");
->> -	if ((unsigned int)file_size > line_length * *height)
->> +	if (file_size > line_length * *height)
->>   		printf("warning: too large image file\n");
->>   	if (file_size % *height == 0) {
->>   		padding = file_size / *height - line_length;
->> -- 
->> 2.47.3
->>
-> 
-
