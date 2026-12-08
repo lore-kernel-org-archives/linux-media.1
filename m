@@ -1,55 +1,43 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739899;
-	b=CoHeYFZ8zgY4PY0l9TFeJ6+IRINUD7eALoK1rpoUqeBxGDGiqR/ekBYRvzkbMR9V/LXV
-	 loV3qRW1NvB39s29DOkNuGkuPKc90US8ApkLHXtc9bG+KsI3Dn0ap68iUhsSXxDuxJtQ6
-	 +khsK92xsmsODzTXZG6sgLr4jmDROU95nkOyUVJztgVoNcEL1TRh8t/Pu4PL4r4myxvp3
-	 WR/NX5fwQr4UOs4MIvhHMARs6cICTf8/tAXWLB43mNxYEcRJ/dTUyo/W9G8tYmwvPYqUT
-	 ovKPcdjdu9+YuxZKQBKWB9wki8fjZfPLtFSVzVDAuSRCQxflsRwjneX3mvoboOFx+GQ==
+	t=1796741095;
+	b=atYHBmNw3CR24eyx+1R8FvBuBO/779govJTTO21w//eQ1ISQMlmLCT0azsTY60BLL5QS
+	 lYNl3uIRZ6CdT62ZaMbhEWOBXjgVjtlGtv3934z6cX7Kk6Xjxf84YNYT3MifSOfkdc18h
+	 AJb6jCN+vhaWX+Xc4++ycUZOBVThZT0EXC8tdMkMw1taVv2C03yIfASprNmsgRgeZKuE/
+	 LHHzrT52a3QqzCuhzD8qsp/DA4gwqIXIlaqKVQEdOlcLa6b7q+7P/OQOLoq64ADSgPMW3
+	 rZi/ekWDAzFZe3Ua3XgpG425z7PjqgD3DnsnyAw02tbWhQ8hOgX2t2a3M/MZOnpFyEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739899;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=desuDnxWfrR1f19XcLfdBfkvV5iUULb+rASJSpXhXtM=;
-	b=L4MZVwmmr+jmkBq5ogQjHfebXD4VLy/p8EeFCio8elqJouMGQnd6J3ve4TfZcbN+v/mh
-	 gHbbNaqUL/5cRbT3gP52s4jYpCmVpXqKWdZckKqHXKP2ylu3N3c4bnFhJ/DPod4lbhsSs
-	 K6T6Fh29GQXobA6dGkHCCpaFeecv3PcqGL+WER7IYwA5yjp7Ixtbsum4bBJQDfp/M/dSl
-	 iXgaikCesCT7YALz05NSy9a9JEmtofq3Q+VhgNEe6YzRV1zUY2gjBtnHLY51yPOG9X5sP
-	 BDIlcem7QId0AXWVm9WKUU13Xcq1axQUeeVbkMC1ZJSEp85ik1QJ1qFnM+6ZK3Bk0jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741095;
+	h=DMARC-Filter:Received:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=Eoe+sxYih5D8EF8fTzMJy2Gj5LA8QwLbZRas+AMnolY=;
+	b=VNDwVLx/EpsdUsz8BHA3hbOhqpX+zzg6JpNpB0vAW04ptC1cLyMJyXDTiQyP3Ht9YPCc
+	 3Tf5hd0s+cOT4NWgwPdanZzY91Mk09xQ7njaRw3FLhYnRVLajzix6tHTKoRo14+Fv+Mr3
+	 J1H66JD9E6GJlaaUnaAiGRtTp4ntXD+C8MHYcy9hcDEmXDzWIMdQUWfgNhG/cCRxzODA2
+	 kTBCt/scBxg8egz2PzodZLaODhVk350rzKGrVUpwLJWqYXgB7pE8a81n1GadPT+NHZwHP
+	 sGL3OJMlDDpUTfffbstPr+DeNFGmvTwB/mllkIPDEFaNdJ/WBFmTQ0y3NWRlAKY8l6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eBQbu2ue;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=aNLcpPSk;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD603606A31D;
-	Tue,  8 Dec 2026 14:24:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD603606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92063606A31D;
+	Tue,  8 Dec 2026 14:44:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92063606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eBQbu2ue
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=de
-	suDnxWfrR1f19XcLfdBfkvV5iUULb+rASJSpXhXtM=; b=eBQbu2uen3W9DWQvsr
-	klkfs3hmc3qGUQQBSzsBa5bse1gzGjYhlSA4M9vZeTwKNbbOlfVY0h2yw7OrEpaQ
-	KQJB7PhzivCXXZVCi2rOVA5pcdcwZLw2pbKXDg1Cm5m/wYcwBjf8BOKOORIBncyV
-	1s7yc+QwyujTKwCHrgOR0U0FM=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgDnz4InExhrI8InJg--.60826S2;
-	Tue, 08 Dec 2026 22:24:40 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: cx23885: fix dangling port_priv on netup_ci_init() failure
-Date: Tue,  8 Dec 2026 22:24:38 +0800
-Message-ID: <20261208142438.2156424-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=aNLcpPSk
+Received: from smtpclient.apple (unknown [124.126.141.224])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 702cab822;
+	Tue, 8 Dec 2026 22:44:47 +0800 (GMT+08:00)
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,93 +46,156 @@ List-Subscribe: <mailto:linux-media+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgDnz4InExhrI8InJg--.60826S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCw4UWrW3trWfXw1fAFy7KFg_yoW5Gw4kpF
-	ZxJ398uFW0g3yIywnrXr4Utas5Grn7XryxWry7Aayjy3ZIk3Wqkw129rWjvF48CrW8A3y3
-	Ar4FvFZxGw4qyw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j3xhLUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC+AivQ2sYEyiRIAAA3l
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH v2] media: venus: vdec: set drvdata before
+ video_register_device()
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <919d351e-400b-49c3-8bc9-c429840ebec9@kernel.org>
+Date: Tue, 8 Dec 2026 22:44:36 +0800
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ linux-media@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <F6C9AFEB-4A21-425E-A809-B85FA636EE22@stu.pku.edu.cn>
+References: <YraVAWAyfTibuxduCNHcDez5cUyaW1cYFcRq5LYn3dT1CsO22Xy9w56hWha09J_z-jiyqlrqs9thxSUC2d2Rcg==@protonmail.internalid>
+ <DA098E51-D50F-460F-ADDE-C29278385775@stu.pku.edu.cn>
+ <919d351e-400b-49c3-8bc9-c429840ebec9@kernel.org>
+To: Bryan O'Donoghue <bod@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa2561d3f6703a1kunm5093bff74978
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHktNVhhDSRgeSUMaGUMeTVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSU9VSklNVUpPSlVJSU9ZV1kWGg8SFR0UWUFZT0tIVUJCSU
+	5LVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=aNLcpPSkkcPZ5sCuTT+y78757Sz9yUy7dk2neV4njnA1X/Yrx3PjquT47eFo3V/80xY+KckmLtGQTL7VqGLLE/Su9ilfXLltVb2th/taZjr1UxupfjMipCl7OExPBE3Q2yKVFld5r/KzoBk6EkEBHeWR2DqN4yY8wV0GxorfJLc=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=Eoe+sxYih5D8EF8fTzMJy2Gj5LA8QwLbZRas+AMnolY=;
+	h=date:mime-version:subject:message-id:from;
 
-netup_ci_init() publishes state in port->port_priv before I2C and CA
-initialization completes. Its error path frees state without clearing the
-pointer, and the caller ignores the failure. Later GPIO interrupts or
-netup_ci_exit() can access freed or uninitialized state and free it again.
+vdec_probe() registers the video device before it stores anything the
+open path needs: video_register_device() is at
+drivers/media/platform/qcom/venus/vdec.c:1812, while the core->vdev_dec
+/ core->dev_dec stores (:1816-1817) and video_set_drvdata() (:1819) come
+after it (master 292ac9b693fa).
 
-Publish port_priv only after initialization succeeds, clear it during
-teardown, and skip work scheduling when no state is installed.
+Once video_register_device() has returned, the new /dev/videoN node can
+be opened and vdec_open() runs with video_drvdata(file) still NULL
+(:1682).  It stores that NULL in inst->core (:1697), and the first
+dereference is in vdec_inst_init() (:1715): frame_width_min() reads
+core->codecs_count of the NULL pointer via get_cap()
+(drivers/media/platform/qcom/venus/hfi_parser.h:22) and
+venus_caps_by_codec() (drivers/media/platform/qcom/venus/core.h:582).
 
-cx23885_finidev() disables device interrupts and frees the IRQ before
-cx23885_dvb_unregister() calls netup_ci_exit(), so teardown cannot race
-an active GPIO handler.
+Trace from a v7.3 KASAN test kernel with an unmodified venus_dec module
+built from the same source.  The open() came from a second CPU while the
+probe thread was held for 3 s right after __video_register_device() by a
+kretprobe test module:
 
-LLM assistance was used for code review.
-Compile-tested on x86_64; runtime testing was not performed due to lack
-of the required hardware.
+ BUG: KASAN: user-memory-access in vdec_open+0x2e2/0x960 [venus_dec]
+ Read of size 4 at addr 0000000000007820 by task cat/88
+ CPU: 1 UID: 0 PID: 88 Comm: cat Tainted: G        W  O        7.3.0 #1 =
+PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  vdec_open+0x2e2/0x960 [venus_dec]
+  v4l2_open+0x11a/0x250
+  chrdev_open+0x159/0x370
+  do_dentry_open+0x253/0x850
+  vfs_open+0x5a/0x1b0
+  path_openat+0x96d/0xe40
+  do_file_open+0x17c/0x2a0
+  do_sys_openat2+0xbe/0x160
+  __x64_sys_openat+0xd0/0x140
+  </TASK>
+ BUG: unable to handle page fault for address: 0000000000007820
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 
-Fixes: c184dcd28233 ("V4L/DVB (10798): Add CIMax(R) SP2 Common Interface code for NetUP Dual DVB-S2 CI card")
+0x7820 is the offset of codecs_count in struct venus_core on this build;
+it lies below the user address limit, which is why KASAN labels the read
+a user-memory access.  The page fault and the Oops shown right after are
+what a kernel without KASAN prints for the same read; the opening task
+is killed either way.
+
+Move all three stores above video_register_device(): video_set_drvdata()
+so that an open() always finds the venus_core, and the core->vdev_dec /
+core->dev_dec stores because the same window reaches them as well =E2=80=94=
+
+vdec_open() passes core->vdev_dec to v4l2_fh_init() (:1739), whose read
+of vdev->ctrl_handler (drivers/media/v4l2-core/v4l2-fh.c:25) still
+faults if only the drvdata store is moved.  If the registration fails,
+the error path at drivers/media/platform/qcom/venus/vdec.c:1826 resets
+the two core fields before video_device_release(), so that a failed
+probe leaves no dangling pointers behind.
+
+Fixes: 7472c1c69138 ("[media] media: venus: vdec: add video decoder =
+files")
 Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/media/pci/cx23885/cimax2.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ drivers/media/platform/qcom/venus/vdec.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/media/pci/cx23885/cimax2.c b/drivers/media/pci/cx23885/cimax2.c
-index 723509fa1..93d57f159 100644
---- a/drivers/media/pci/cx23885/cimax2.c
-+++ b/drivers/media/pci/cx23885/cimax2.c
-@@ -381,15 +381,19 @@ int netup_ci_slot_status(struct cx23885_dev *dev, u32 pci_status)
- 	if (pci_status & PCI_MSK_GPIO0) {
- 		port = &dev->ts1;
- 		state = port->port_priv;
--		schedule_work(&state->work);
--		ci_dbg_print("%s: Wakeup CI0\n", __func__);
-+		if (state) {
-+			schedule_work(&state->work);
-+			ci_dbg_print("%s: Wakeup CI0\n", __func__);
-+		}
- 	}
- 
- 	if (pci_status & PCI_MSK_GPIO1) {
- 		port = &dev->ts2;
- 		state = port->port_priv;
--		schedule_work(&state->work);
--		ci_dbg_print("%s: Wakeup CI1\n", __func__);
-+		if (state) {
-+			schedule_work(&state->work);
-+			ci_dbg_print("%s: Wakeup CI1\n", __func__);
-+		}
- 	}
- 
- 	return 1;
-@@ -458,8 +462,6 @@ int netup_ci_init(struct cx23885_tsport *port)
- 		goto err;
- 	}
- 
--	port->port_priv = state;
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+venus_core and venus_dec modules built out of tree from an unmodified
+v7.3 source: an open() of /dev/video0 from a second CPU while the probe
+thread was held for 3 s right after __video_register_device() by a
+kretprobe test module produced the report above in 3/3 runs.  With this
+patch applied the same test gave no KASAN report or Oops in 1/1 run, the
+open() in the window returned and the probe resumed normally after the
+hold.  A minimal variant that moved only video_set_drvdata() was also
+tested and still crashed in v4l2_fh_init() in the same window.  The
+module builds with this patch and checkpatch --strict is clean.  The
+probe order is the same on master 292ac9b693fa, where the patch applies.
+
+A reproducer is available privately on request.
+---
+Changes in v2:
+- Add the Signed-off-by line that was missing in v1.  No functional
+  change.
+
+Link: =
+https://lore.kernel.org/r/DA098E51-D50F-460F-ADDE-C29278385775@stu.pku.edu=
+.cn
+
+diff --git a/drivers/media/platform/qcom/venus/vdec.c =
+b/drivers/media/platform/qcom/venus/vdec.c
+index 6a43ea191da1..75c4bd62cab7 100644
+--- a/drivers/media/platform/qcom/venus/vdec.c
++++ b/drivers/media/platform/qcom/venus/vdec.c
+@@ -1808,15 +1808,14 @@ static int vdec_probe(struct platform_device =
+*pdev)
+ 	vdev->vfl_dir =3D VFL_DIR_M2M;
+ 	vdev->v4l2_dev =3D &core->v4l2_dev;
+ 	vdev->device_caps =3D V4L2_CAP_VIDEO_M2M_MPLANE | =
+V4L2_CAP_STREAMING;
++	video_set_drvdata(vdev, core);
++	core->vdev_dec =3D vdev;
++	core->dev_dec =3D dev;
+=20
+ 	ret =3D video_register_device(vdev, VFL_TYPE_VIDEO, -1);
+ 	if (ret)
+ 		goto err_vdev_release;
+=20
+-	core->vdev_dec =3D vdev;
+-	core->dev_dec =3D dev;
 -
- 	switch (port->nr) {
- 	case 1:
- 		state->ci_i2c_addr = 0x40;
-@@ -503,6 +505,7 @@ int netup_ci_init(struct cx23885_tsport *port)
- 		goto err;
- 
- 	INIT_WORK(&state->work, netup_read_ci_status);
-+	port->port_priv = state;
- 	schedule_work(&state->work);
- 
- 	ci_dbg_print("%s: CI initialized!\n", __func__);
-@@ -528,6 +531,7 @@ void netup_ci_exit(struct cx23885_tsport *port)
- 	if (NULL == state->ca.data)
- 		return;
- 
-+	port->port_priv = NULL;
- 	cancel_work_sync(&state->work);
- 	dvb_ca_en50221_release(&state->ca);
- 	kfree(state);
-
-base-commit: 601effc89f04e2fda7b5713f0d0b598a1f6abd03
--- 
-2.43.0
+-	video_set_drvdata(vdev, core);
+ 	pm_runtime_set_autosuspend_delay(dev, 2000);
+ 	pm_runtime_use_autosuspend(dev);
+ 	pm_runtime_enable(dev);
+@@ -1824,6 +1823,8 @@ static int vdec_probe(struct platform_device =
+*pdev)
+ 	return 0;
+=20
+ err_vdev_release:
++	core->vdev_dec =3D NULL;
++	core->dev_dec =3D NULL;
+ 	video_device_release(vdev);
+ 	return ret;
+ }
 
