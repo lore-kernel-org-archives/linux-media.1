@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756851;
-	b=U8Xh93jHTLLBw2LoQ4wqEI/ssrQO0ask/ZQDi9xsahoJ1tM2gzQU7/jbpzPuX9mgET2/
-	 SlPNZd4PcgkSiUf7kelgb2/Q8iX0LjXO76Rvk7ncwumDvga6git9gxCPACyNIYOotS1si
-	 HI55AXOVg4CxpK+DeaEUXbwfXMDbodoRWPGaFcomChBMGtrG4g+A8rZT5XOPdkrtjMex6
-	 ceG2KGiyLZqeGJ85ZLtG1Pi+tFzygBjhcfhXNOkiU/A0lCBLT9tLvutVFfdyncWwJehS2
-	 WsDoL2akylB3pwgvfeLhnhQBlR7GFUKnPHF4pP9FzARRJNipTXAWv48FZWdTrDkwP0w==
+	t=1796756852;
+	b=M4/XKZWtvOfG8PkEjVs6XRuF8+Gph7UwTGoiLcBXBTOIXTQ/Z061wu8MJdgR9m7HzZWR
+	 dcTc7Yn/HV+ZXdjUE2BIlKEN3/SFKbJ9KARnKd/oE0q621K3LuMB08XZ9T9WB/SNDcdbq
+	 DJPCV/OReiicD0LAVX8/h3XHsYbPw0CIp+5r+oG4+x4NNnPZXNuG5rSlZgD4fYuMzIpDL
+	 VKbs/tK45C22PBgh5LKiXv7y0e0qnWEr1Y2CHpJ1tHNP2nT7fFpQ31wUzwlbkwi/EU+uq
+	 jYQ/p08e2vDj/dtnWENhX3AdhctbRK+NqGhaWMhXs5yF2CEML0TjfRjU28L8+rD27rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756851;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756852;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gihwffPJErCUX4ajd9RzBx6/4bejYewvzmwEfdCtzew=;
-	b=MdHnCIg0hlMQ+JMxhvJSR8JRWyGgT7K5wBGq8mF1FvLdqu1Zmb0XDf9ZMxfCoZHSlvdy
-	 pLd8/sjPLRs+98MDjj7Wz4tfSX0oyCzWW1moOJcIiaeP/MqAT294Zg4US8nv0rWwUAZwW
-	 7CSuAtY7mCQU9JMVjuLBgicqDPuJE/i2gkqO8ztR9jLTYds1TG+R6Ilnfl4B+YjcTxo8d
-	 GvWKCT88nBhCFwvyWFHtUVGXkjVlKWFvtl4xkB3HR1Khj8bQk6z/cFEMJjjg4EjUHxGr7
-	 54dtvhEEEY3zsDKg6VROL2OQ82OIXqed7nMEY/FrWeFmfR7PW0NyJvV5xMI+LzObNaw==
+	bh=TD0E6fUOZZ13OjMPNgtpOnqeVrYSrptZUPxVVkZzKFc=;
+	b=Msag/ClaEBFRtbso1eE7ws8W3JFahoqqqTFNJhlejN8J7VG4NmLB2CPvlQARPWxHSFg1
+	 cfn16mPauCJA6jeKgWgIWcxVWkiLzEaNyETZvAKiyFcunh3lVUCjOPANuO/twIHXWnLMN
+	 iJzXbymyFoHTxL02gnDV8XFESvaGh3dyxb4pwICg43dzGKfbrAmB5FP3LPuHnceCt5hbQ
+	 yBnVYEvpkA84hsVa3NHHBMm9EY7e3Z3LElEo+5BvpFSxnReU33IK7wdY7PW3RJOwqvR64
+	 xlcIQ/SVS2hf9v9fsUXGjH+7gaQGll2ny7wymHSZJ+wiMk2abyTq/MaYTYIkc2qYO+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WrJa7X2r;
-	arc=none smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="DZz/M8Ry";
+	arc=none smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A792F606B4D5
-	for <linux-media@vger.kernel.org>; Tue,  8 Dec 2026 19:07:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A792F606B4D5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C3AC606B4D9
+	for <linux-media@vger.kernel.org>; Tue,  8 Dec 2026 19:07:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C3AC606B4D9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WrJa7X2r
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b87a240de3so131209a12.1
-        for <linux-media@vger.kernel.org>; Tue, 08 Dec 2026 11:07:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DZz/M8Ry
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c5235be7be9so6780266b.2
+        for <linux-media@vger.kernel.org>; Tue, 08 Dec 2026 11:07:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796756849; x=1797361649; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796756850; x=1797361650; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gihwffPJErCUX4ajd9RzBx6/4bejYewvzmwEfdCtzew=;
-        b=WrJa7X2ru+9yE14ZPC59kHvkZM5yB6TYj6+lTpAU+KF3Ol1L7hRXjO4+V5hvG+OJBp
-         uBe4W7w5NAivs8GB6tCmrn+DDa04tCPO1qusxTQJBhBIsnNQ9W0eK4uzxQKLHUHLrRIm
-         SCjwaydwuJVjZzQVrBM06RXiZ+fMPlMWu27R7qwtu5TkhcWVk8nq+0mwEthbBFlNQKsQ
-         leleeZp4WTyluhbhnoZSbzosuWfOEk1vwimqkeJhRAA0KoJDzSaK/Nf/1pIpbjYzfaD5
-         I8cBXbrjy+TCsuGVdesLT5OH66fH9VC2geekNVJQ/iDoobV8AbNiARrmKARsnUgfyj0m
-         kv9Q==
+        bh=TD0E6fUOZZ13OjMPNgtpOnqeVrYSrptZUPxVVkZzKFc=;
+        b=DZz/M8RykY+6vVVm0A9kAsKsMRA2qBp74NGBE2M4Lir32wj7uU47DjUC8CMNd3Lbj3
+         +3Tr/FFfEDbaxFx18cGLVE8Fnz8xf+5zepP4gu6ELtuc9gzsx1aTKesX05hb0t958WvV
+         s4bcuhPM0hXKCBbXaJzVRpM3rgSdcQIm7m4Xh0MUOPyifMZI3+2lTKvygruRHwkyn7sj
+         R+81qVnbbsf5BrtnwKuFNsjd6BEv1ebqhLxqMyy83jY26KoypT/zgT1v/TXAvbCYe3LX
+         TnBIGqf0M7nHYUAvJTS28vImZ4kzjt/K5zrPYIeP89Riix/RI0DM+xbIaORmup/D+tii
+         Ob3A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796756849; x=1797361649;
+        d=1e100.net; s=20260707; t=1796756850; x=1797361650;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gihwffPJErCUX4ajd9RzBx6/4bejYewvzmwEfdCtzew=;
-        b=2IYNZrFSjOqCbksUkoAq4GqbNUk813IFH5WagXuqmrkKpV3F5SMBilIqFhP1FXlRG0
-         m3mYJnqAiso7OW5Mt7sXuSJnwbR0a3ysvQ3mJ5LhKcZ1dxJlYO+ml6MMvNm0HrEDAnPv
-         DbqE7i/HPF9YwjwjIywBcOod1RTyvECnPp2qhu46c6I0ZKMKQceywEO8ddWbRwES7wrR
-         UdvGCtTkcSuW7SxH8g66QjpUqZGHG9AvHE1dqwgXzkB3pcU9ul2gd3riG8ehMUI2OOhK
-         OiTdBIT8o3DoKjTteg8Le8dCQnv7WJxFka3CRn5paLSW9f7XAecCtvofwRNhGFqvPSNb
-         lchw==
-X-Forwarded-Encrypted: i=1; AL+hErH8tw4Qhhsf8ke4hwhiuH+utT5pMh6Cr6Nr/e8O52FPEEuRGlQ3exHqq47Z6UD/ZmeKu8FEOLZLcQvdaQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/iPnWtt0HGLO4YMMLw+FiPnSsrSBa3TjwQ5opTlPmw8ygscL7S
-	L3MhcuoTc76mAgFtd0oYi5FBrr+VxsA9PtVAcjF2LIOmHdpjq362xr4Lk4EbvA==
-X-Gm-Gg: AZFdTZcRQuEfGaMafeTaVGVmoWZh+LOhnU1qDmqe2kc+z0n0dc3ho1sOi/pSWLk/PqJ
-	u/DUf9lOTiw560JL1RSWqQ0BKeknoWlo9YJKNVpl1NMpclGvB/swXYoIdzLodHp90VaPB7cwcf6
-	riDRro6kHirk7PUyl2kYQzP7149LKFdeb2Ax6DijAg45dZLl5kuVFkf3vUkKjuSgROOlQnregK4
-	d69RvTyiNPUCuKdilqvnUsmk1fDPr91tRK3kHa4GeK0WTJJ4+rHB/oV+xiI/fkVx1s9frvhv+2p
-	g/6Kh8jnMxn5JWNAMdt6BAGWUnBJ0cOcjVxNGpbtRDhRPcIpfieKDyItRAEMaYMVbv6/kUJA06m
-	Bs6kYPc2cqsAzUG81H4Gaq7YZvVNUfVFfYapC0L2ScKmLMvm9uhVZVAF2jbBpIOxFKS1or5VAIt
-	XxQMd2FBS0lIFlBgGwXSLPpqjehLpQTLcwJ1X7R/dOdJxYyzDQ0Gbf9LdGTtZOztrq4GfTEPbAJ
-	jkMVXPJKdGRJXbPawIu2XL/6emN80oCaz58GBuPweZ+jGEgOjsZKS/KI0b8PW0ITMHbfBA0ywcs
-	EgImTxYKjo23wP0qecwXZ8nrO1v/vyai2yW6y9ib8QxzCmZA/8GlYvFc3EjKyqLvzPCwvqMa+YJ
-	Nu+ZUlh57sg==
-X-Received: by 2002:a17:907:e888:b0:c55:5775:26fa with SMTP id a640c23a62f3a-c5596236b9fmr37316666b.9.1796756849028;
-        Tue, 08 Dec 2026 11:07:29 -0800 (PST)
+        bh=TD0E6fUOZZ13OjMPNgtpOnqeVrYSrptZUPxVVkZzKFc=;
+        b=uboNUOePkBxOolOW38526ewOwdU/plAUgvZJRJWaj+o2KC09f/qWJI3tA/5iDonMzV
+         MK95kD+OaJs0Y7H/eC0VQual+3tiVQSDci0xnFoC+hW7Vgwu7kSQ6yWhSF6vxVnpvfL9
+         5w3eOlqoVyVHGK7Egxuw5OPt9QBY7GFjM2bW6LKODWaERnnrjXUv4HiQatS+cADU9dRZ
+         BmpsAIy25DZ9TURHydasP7XpkEPBOCpMlMdKomiTPGLYmx7EF7Z1HYltQyaiOAn+AqRz
+         QKavhYB7a8ArvCTOCGARlCt1by2EustBqkpGmgC6ZcoJp8p9S9LaOpTtNxWWLEIbETw1
+         HM6g==
+X-Forwarded-Encrypted: i=1; AL+hErEQCZGMVGYDQPVoftI2tZ/SgATudCsJEB7sQqMioY9qXEsIzeUj9Qa8IVlv6mFPTPNcck6ms+xhP8yKwQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+6zyBgGn9xFIHXSDr/vSjkdBrVl9oMy5zf6kCAnSqxPVjoMFYe
+	ip8aNgQi5nWsa2XBmCCHj/t1gzX9rk34NfK9IwrUMuvC/Aj0rXaQzqqf
+X-Gm-Gg: AZFdTZfyQnKqGJKnoUDoGBchloNEgC3Oou4+N/uRFBQ8A43M44WJInNVac+Ye3Wg1od
+	s2098L9qxjPJPkomgUJOqeIaWzhmem7PZxEfky27gvXCjfKjTYcrN4lEdkWYdxV1tBfs5CHzSn5
+	Up88bA0PPQH4HlDIbrcQby4I1k/83buWm9uQYfqBMI+M/AURilTxO9Eteti1Fowu1ys+HfVfkhn
+	F+PYh0X5B3faWUcleUnpU8EBm2dJJN/BaZTtOzd8rgU1Na+20jRP1Z4cxEujUC96RdGqNYNS8mi
+	XJJK4LnfDoDIvvNcAByheJC0UX5zTsvg7xNg9+bKA4oaE4kjhViyLh93o1aY2jVxlbfk5S1kn/9
+	W7wW7XpoyJVUVjhQ7VSakyZ6w1rUmpT5YduftqdbY+KLChYNMkFbGbJsTSmO+eOPgHbtar7Nf9A
+	SM4hAtjVBDkBzQFycZPJ8/rzUvrq2EOtemvAJqkta2EuYJ91/rzDfUpPDDb5ZVruXCFwlFgOf+p
+	6a7pwWLE3RnyLTnSYhWjiEi3FhjcARo/NSTW0kkaCrFUkX+GVDM/JXcsA6q7f/8ovIiCjkQdDIw
+	SNrJymJv+9Y4CKmrgETZKjx25U71fAegzhLZ+a+5C54JmC5HGx3DPJF1h2Z0PSKjQk0xoFgEJft
+	7owMsjUitwIq29NwgpTwv75u8APv4TcM=
+X-Received: by 2002:a17:907:3d44:b0:c44:9a32:b27 with SMTP id a640c23a62f3a-c55962ce017mr31621466b.25.1796756850418;
+        Tue, 08 Dec 2026 11:07:30 -0800 (PST)
 Received: from xeon ([188.163.112.54])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c9a4edsm3514266b.87.2026.12.08.11.07.27
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c9a4edsm3514266b.87.2026.12.08.11.07.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 11:07:28 -0800 (PST)
+        Tue, 08 Dec 2026 11:07:29 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Thierry Reding <thierry.reding@kernel.org>,
@@ -93,9 +93,9 @@ Cc: linux-kernel@vger.kernel.org,
 	linux-media@vger.kernel.org,
 	linux-tegra@vger.kernel.org,
 	linux-staging@lists.linux.dev
-Subject: [PATCH v3 15/16] media: tegra-video: csi: Add pad and media operations for own CSI channels
-Date: Tue,  8 Dec 2026 21:06:44 +0200
-Message-ID: <20261208190645.69219-16-clamor95@gmail.com>
+Subject: [PATCH v3 16/16] media: tegra-video: vip: Add pad and media operations for VIP
+Date: Tue,  8 Dec 2026 21:06:45 +0200
+Message-ID: <20261208190645.69219-17-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208190645.69219-1-clamor95@gmail.com>
 References: <20261208190645.69219-1-clamor95@gmail.com>
@@ -111,100 +111,75 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
 Implement pad format enumeration, format negotiation clamped to SoC
-limits via vi_fmt_align(), subdevice state initialization across sink and
-source pads, and v4l2_subdev_link_validate() for CSI bridge channels
-when TPG mode is disabled.
+limits via vi_fmt_align(), and v4l2_subdev_link_validate() for VIP bridge
+channels.
 
 Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
- .../media/platform/nvidia/tegra-video/csi.c   | 152 +++++++++++++++++-
- 1 file changed, 150 insertions(+), 2 deletions(-)
+ .../media/platform/nvidia/tegra-video/vip.c   | 105 +++++++++++++++++-
+ 1 file changed, 104 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/platform/nvidia/tegra-video/csi.c b/drivers/media/platform/nvidia/tegra-video/csi.c
-index f6cf1481fc9ba..3211d96cd1120 100644
---- a/drivers/media/platform/nvidia/tegra-video/csi.c
-+++ b/drivers/media/platform/nvidia/tegra-video/csi.c
-@@ -323,6 +323,136 @@ void tegra_csi_calc_settle_time(struct tegra_csi_channel *csi_chan,
- 				   / (2 * pix_clk_mhz) - 5000) / 1000;
+diff --git a/drivers/media/platform/nvidia/tegra-video/vip.c b/drivers/media/platform/nvidia/tegra-video/vip.c
+index 040776775aacc..27001a8e01ded 100644
+--- a/drivers/media/platform/nvidia/tegra-video/vip.c
++++ b/drivers/media/platform/nvidia/tegra-video/vip.c
+@@ -21,6 +21,14 @@
+ #include "vip.h"
+ #include "video.h"
+ 
++static const u32 tegra_vip_mbus_formats[] = {
++	/* YUV422 */
++	MEDIA_BUS_FMT_UYVY8_2X8,
++	MEDIA_BUS_FMT_VYUY8_2X8,
++	MEDIA_BUS_FMT_YUYV8_2X8,
++	MEDIA_BUS_FMT_YVYU8_2X8,
++};
++
+ static inline struct tegra_vip *host1x_client_to_vip(struct host1x_client *client)
+ {
+ 	return container_of(client, struct tegra_vip, client);
+@@ -36,6 +44,80 @@ static inline struct tegra_vip *vip_channel_to_vip(struct tegra_vip_channel *cha
+ 	return container_of(chan, struct tegra_vip, chan);
  }
  
-+/*
-+ * Proper CSI configuration
-+ */
-+
-+enum tegra_csi_bridge_pad {
-+	TEGRA_CSI_PAD_SINK = 0,
-+	TEGRA_CSI_PAD_SOURCE = 1,
-+	TEGRA_CSI_NUM_PADS,
-+};
-+
-+static const u32 tegra_csi_mbus_formats[] = {
-+	/* RAW 8 */
-+	MEDIA_BUS_FMT_SGBRG8_1X8,
-+	MEDIA_BUS_FMT_SBGGR8_1X8,
-+	MEDIA_BUS_FMT_SRGGB8_1X8,
-+	MEDIA_BUS_FMT_SGRBG8_1X8,
-+	/* RAW 10 */
-+	MEDIA_BUS_FMT_SGBRG10_1X10,
-+	MEDIA_BUS_FMT_SBGGR10_1X10,
-+	MEDIA_BUS_FMT_SRGGB10_1X10,
-+	MEDIA_BUS_FMT_SGRBG10_1X10,
-+	/* RAW 12 */
-+	MEDIA_BUS_FMT_SGBRG12_1X12,
-+	MEDIA_BUS_FMT_SBGGR12_1X12,
-+	MEDIA_BUS_FMT_SRGGB12_1X12,
-+	MEDIA_BUS_FMT_SGRBG12_1X12,
-+	/* RGB888 */
-+	MEDIA_BUS_FMT_RGB888_1X24,
-+	MEDIA_BUS_FMT_RGB888_1X32_PADHI,
-+	/* YUV422 */
-+	MEDIA_BUS_FMT_UYVY8_1X16,
-+	MEDIA_BUS_FMT_VYUY8_1X16,
-+	MEDIA_BUS_FMT_YUYV8_1X16,
-+	MEDIA_BUS_FMT_YVYU8_1X16,
-+};
-+
-+static u32 tegra_csi_get_format_code(u32 code)
++static u32 tegra_vip_get_format_code(u32 code)
 +{
 +	u32 i;
 +
-+	for (i = 0; i < ARRAY_SIZE(tegra_csi_mbus_formats); i++)
-+		if (tegra_csi_mbus_formats[i] == code)
++	for (i = 0; i < ARRAY_SIZE(tegra_vip_mbus_formats); i++)
++		if (tegra_vip_mbus_formats[i] == code)
 +			break;
 +
-+	if (i >= ARRAY_SIZE(tegra_csi_mbus_formats))
-+		return MEDIA_BUS_FMT_SRGGB10_1X10;
++	if (i >= ARRAY_SIZE(tegra_vip_mbus_formats))
++		i = 0;
 +
-+	return tegra_csi_mbus_formats[i];
++	return tegra_vip_mbus_formats[i];
 +}
 +
-+/*
-+ * V4L2 Subdevice Operations
-+ */
-+static int tegra_csi_enum_bus_code(struct v4l2_subdev *subdev,
++static int tegra_vip_enum_bus_code(struct v4l2_subdev *subdev,
 +				   struct v4l2_subdev_state *state,
 +				   struct v4l2_subdev_mbus_code_enum *code)
 +{
 +	const struct v4l2_mbus_framefmt *sink_fmt;
 +
-+	if (code->pad == TEGRA_CSI_PAD_SINK) {
-+		if (code->index >= ARRAY_SIZE(tegra_csi_mbus_formats))
++	if (code->pad == TEGRA_VIP_PAD_SINK) {
++		if (code->index >= ARRAY_SIZE(tegra_vip_mbus_formats))
 +			return -EINVAL;
 +
-+		code->code = tegra_csi_mbus_formats[code->index];
++		code->code = tegra_vip_mbus_formats[code->index];
 +	} else {
 +		if (code->index > 0)
 +			return -EINVAL;
 +
 +		sink_fmt = v4l2_subdev_state_get_format(state,
-+							TEGRA_CSI_PAD_SINK);
++							TEGRA_VIP_PAD_SINK);
 +		code->code = sink_fmt->code;
 +	}
 +
 +	return 0;
 +}
 +
-+static int tegra_csi_set_format(struct v4l2_subdev *subdev,
++static int tegra_vip_set_format(struct v4l2_subdev *subdev,
 +				const struct v4l2_subdev_client_info *ci,
 +				struct v4l2_subdev_state *state,
 +				struct v4l2_subdev_format *format)
@@ -218,15 +193,15 @@ index f6cf1481fc9ba..3211d96cd1120 100644
 +		return -EINVAL;
 +
 +	/* The format on the source pad always matches the sink pad */
-+	if (format->pad == TEGRA_CSI_PAD_SOURCE)
++	if (format->pad == TEGRA_VIP_PAD_SOURCE)
 +		return v4l2_subdev_get_fmt(subdev, state, format);
 +
-+	sink_fmt = v4l2_subdev_state_get_format(state, TEGRA_CSI_PAD_SINK);
-+	src_fmt = v4l2_subdev_state_get_format(state, TEGRA_CSI_PAD_SOURCE);
++	sink_fmt = v4l2_subdev_state_get_format(state, TEGRA_VIP_PAD_SINK);
++	src_fmt = v4l2_subdev_state_get_format(state, TEGRA_VIP_PAD_SOURCE);
 +	if (!sink_fmt || !src_fmt)
 +		return -EINVAL;
 +
-+	mbus_fmt->code = tegra_csi_get_format_code(mbus_fmt->code);
++	mbus_fmt->code = tegra_vip_get_format_code(mbus_fmt->code);
 +	mbus_fmt->field = V4L2_FIELD_NONE;
 +
 +	stepwise = chan->vi->soc->framesize;
@@ -241,89 +216,60 @@ index f6cf1481fc9ba..3211d96cd1120 100644
 +	return 0;
 +}
 +
-+static int tegra_csi_init_state(struct v4l2_subdev *subdev,
-+				struct v4l2_subdev_state *state)
-+{
-+	struct tegra_csi_channel *chan = to_csi_chan(subdev);
-+	struct v4l2_mbus_framefmt *fmt[TEGRA_CSI_NUM_PADS];
-+
-+	for (int i = 0; i < chan->numpads; i++) {
-+		fmt[i] = v4l2_subdev_state_get_format(state, i);
-+		if (!fmt[i])
-+			continue;
-+
-+		*fmt[i] = chan->format;
-+	}
-+
-+	return 0;
-+}
-+
- static int tegra_csi_enable_stream(struct v4l2_subdev *subdev)
+ /* Find the previous subdev in the pipeline (i.e. the one connected to our sink pad) */
+ static struct v4l2_subdev *tegra_vip_channel_get_prev_subdev(struct tegra_vip_channel *chan)
  {
- 	struct tegra_vi_channel *chan = v4l2_get_subdev_hostdata(subdev);
-@@ -485,6 +615,12 @@ static const struct v4l2_subdev_pad_ops tegra_csi_tpg_pad_ops = {
- 	.set_frame_interval = tegra_csi_tpg_set_frame_interval,
+@@ -104,8 +186,19 @@ static const struct v4l2_subdev_video_ops tegra_vip_video_ops = {
+ 	.s_stream = tegra_vip_s_stream,
  };
  
-+static const struct v4l2_subdev_pad_ops tegra_csi_pad_ops = {
-+	.enum_mbus_code = tegra_csi_enum_bus_code,
++static const struct v4l2_subdev_pad_ops tegra_vip_pad_ops = {
++	.enum_mbus_code = tegra_vip_enum_bus_code,
 +	.get_fmt = v4l2_subdev_get_fmt,
-+	.set_fmt = tegra_csi_set_format,
++	.set_fmt = tegra_vip_set_format,
 +};
 +
- static const struct v4l2_subdev_ops tegra_csi_tpg_ops = {
- 	.video = &tegra_csi_video_ops,
- 	.pad = &tegra_csi_tpg_pad_ops,
-@@ -492,12 +628,21 @@ static const struct v4l2_subdev_ops tegra_csi_tpg_ops = {
- 
- static const struct v4l2_subdev_ops tegra_csi_ops = {
- 	.video = &tegra_csi_video_ops,
-+	.pad = &tegra_csi_pad_ops,
- };
- 
- static const struct v4l2_subdev_internal_ops tegra_csi_tpg_internal_ops = {
- 	.init_state = tegra_csi_tpg_init_state,
- };
- 
-+static const struct v4l2_subdev_internal_ops tegra_csi_internal_ops = {
-+	.init_state = tegra_csi_init_state,
+ static const struct v4l2_subdev_ops tegra_vip_ops = {
+-	.video  = &tegra_vip_video_ops,
++	.video = &tegra_vip_video_ops,
++	.pad = &tegra_vip_pad_ops,
 +};
 +
-+static const struct media_entity_operations tegra_csi_media_ops = {
++static const struct media_entity_operations tegra_vip_media_ops = {
 +	.link_validate = v4l2_subdev_link_validate,
-+};
-+
- struct v4l2_subdev *tegra_channel_get_remote_csi_subdev(struct tegra_vi_channel *chan)
- {
- 	struct media_pad *pad;
-@@ -547,8 +692,8 @@ static int tegra_csi_channel_alloc(struct tegra_csi *csi,
- 	chan->of_node = of_node_get(node);
- 	chan->numpads = num_pads;
- 	if (num_pads & 0x2) {
--		chan->pads[0].flags = MEDIA_PAD_FL_SINK;
--		chan->pads[1].flags = MEDIA_PAD_FL_SOURCE;
-+		chan->pads[TEGRA_CSI_PAD_SINK].flags = MEDIA_PAD_FL_SINK;
-+		chan->pads[TEGRA_CSI_PAD_SOURCE].flags = MEDIA_PAD_FL_SOURCE;
- 	} else {
- 		chan->pads[0].flags = MEDIA_PAD_FL_SOURCE;
- 	}
-@@ -679,6 +824,8 @@ static int tegra_csi_channel_init(struct tegra_csi_channel *chan)
- 		snprintf(subdev->name, sizeof(subdev->name), "%s-%d", "tpg",
- 			 chan->csi_port_nums[0]);
- 	} else {
-+		v4l2_subdev_init(subdev, &tegra_csi_ops);
-+		subdev->internal_ops = &tegra_csi_internal_ops;
- 		snprintf(subdev->name, sizeof(subdev->name), "%s",
- 			 kbasename(chan->of_node->full_name));
- 	}
-@@ -687,6 +834,7 @@ static int tegra_csi_channel_init(struct tegra_csi_channel *chan)
- 	v4l2_set_subdevdata(subdev, chan);
- 	subdev->fwnode = of_fwnode_handle(chan->of_node);
+ };
+ 
+ static int tegra_vip_channel_of_parse(struct tegra_vip *vip)
+@@ -165,12 +258,21 @@ static int tegra_vip_channel_init(struct tegra_vip *vip)
+ 	v4l2_set_subdevdata(subdev, &vip->chan);
+ 	subdev->fwnode = of_fwnode_handle(vip->chan.of_node);
  	subdev->entity.function = MEDIA_ENT_F_VID_IF_BRIDGE;
-+	subdev->entity.ops = &tegra_csi_media_ops;
++	subdev->entity.ops = &tegra_vip_media_ops;
  	subdev->flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
  
- 	/* initialize media entity pads */
+ 	err = media_entity_pads_init(&subdev->entity, TEGRA_VIP_PADS_NUM, vip->chan.pads);
+ 	if (err)
+ 		return dev_err_probe(vip->dev, err, "failed to initialize media entity\n");
+ 
++	err = v4l2_subdev_init_finalize(subdev);
++	if (err < 0) {
++		subdev->dev = NULL;
++		media_entity_cleanup(&subdev->entity);
++		return dev_err_probe(vip->dev, err,
++				     "failed to initialize subdev state\n");
++	}
++
+ 	err = v4l2_async_register_subdev(subdev);
+ 	if (err) {
+ 		dev_err_probe(vip->dev, err, "failed to register subdev\n");
+@@ -210,6 +312,7 @@ static int tegra_vip_exit(struct host1x_client *client)
+ 	struct v4l2_subdev *subdev = &vip->chan.subdev;
+ 
+ 	v4l2_async_unregister_subdev(subdev);
++	v4l2_subdev_cleanup(subdev);
+ 	media_entity_cleanup(&subdev->entity);
+ 	of_node_put(vip->chan.of_node);
+ 
 -- 
 2.53.0
 
