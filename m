@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763350;
-	b=bj0Ed22IkQahVD+pq3GVUo5zmWe0fN/gOhFg6DfO0s4eJTJDx/fLC0NQCb1aeBa5Z3fB
-	 YIGifpbDNpfL2NVwW9AXpm3foGpUSKR4WmipaqN6K041d+zsmYJWk1rWQ4uGYaDPEzMZO
-	 LrzFeStjEGMhF3wRLH+tk9l+RKLtLOODW8xFVfu9gsP1fgUYnulI3u8Gp0mlMUI7WoRYv
-	 lERpwPEYBwnYZpPSFNVhCl2FA39dA2Sxo8ewA62Xtj3zOEqcnNePyVck/w05/PHQFBtko
-	 1uiY8deKvg80fi3KIcwcR0sYEDcpz9auOlWY7+4YHorcmJKQU8eU5nDg0vdS07j1lkQ==
+	t=1796763355;
+	b=WgWoPoJuZ2vOzzQ8SbMbm5jJ3Ws58CAhSpGqB5imJLVkjZ5VSLalclpSwEy3bDjAb71U
+	 4N7LAZ+HtZkD6b1mYUZ8b814WPJeUMxpTJlhQpzoTZQFPfT+k1L73MXYm5WLzkgdxTSoG
+	 WGxWuLlPDOFPJt0kGqQjPB4fOh7c2HsdY6NoqchYWsAr2e2MtmytiMW2bLbXWBGvHSJ32
+	 ryaAsXkmfGA4ZoKlQ6PCZR25lUdBlc2AtOFooINzueFyQX1hAd6Hya5J++qgkjg3FNRg5
+	 OCKEBRscMGUErCZ02rDpY3kFcsbfM8xqdhXnSJ8t89Je3/eXWvdDw9VSoABclHl9VCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763350;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer;
-	bh=T4xZyc7+veWFbjSCXRW5FGrqqUcsfxOMYKVlMKv3I1M=;
-	b=exkEsD79C2zV9YndV5QUvxvHsnyH/KHLgVYsm/MrfL5AGeNINnywV1iTSu+VVwfFglDG
-	 Cn7HVQZqyEGZeCpQikknz6kK/sSIs+i3KeQJSd7Z/kejSTpivBIAD2Syt1xigQXIjRxrT
-	 Xngy00a904Bc7f0cyOMwBluayPkz/bEsfUHacQbaKDzj8UtWU0tu39ARLn2k8E/EkcdH9
-	 lggcak8LnW/4y4XjuuZmZJHikWEdRFgsjg3wtKcLXWlz+sfVxhbY2LrYc2kT2X3W8yaMt
-	 PXhHHpyuswnKOett6hDRXuOc33QvKieGjGwHVRALnLyOstZ6CZ4qrHoC9MxKE1rwAEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796763355;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=xhsUZ8J3iDqD3l6VtpK6xmsnbP5tH+tF9bYbqUIhf9M=;
+	b=U6wjxB3cfp2aJVs1mnfCpEzMo/mZSj9eKM9vLosoE/X7gp+Z1AiI7mUS9l6VVwY2k9ag
+	 qpfXlbdAeMlkf7uiy8wKOwdLa6K3DTWN+L0ODfJiKEpEExZ+8ay/ma1B8rVxrV80R2c07
+	 R6tpcOYZtbGGu2feGyegbBAScDLaMctKPHBHIxoofHVvV+H2tZqmLnRSknP7xThktJZ95
+	 4VO7rc6Z0gAyWDZV/Wcdwzy0BGNuSy4OcaQnVoTa7gP75yxufkpmUKFB8EMsYhYKWlXG4
+	 rgHi6rhOO/bsqXG9ALKPiVhNIC3cbUzUNNNi7+Tz8dXdvbJlBdqJY1rsPlBi7DQr8gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=OeXjk0TT;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b="CFBF/Szt";
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C5CB606A330;
-	Tue,  8 Dec 2026 20:55:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C5CB606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E322860A260A;
+	Tue,  8 Dec 2026 20:55:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E322860A260A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=OeXjk0TT
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=CFBF/Szt
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796763347;
-	bh=TwcgDhdp9BbWYTY3jEK3Db7QnUrVtpUmeR8Ct3Uthoo=;
-	h=From:Subject:Date:To:Cc:From;
-	b=OeXjk0TT5ENzXjvYaXAgB8Xc4UPVDCksOsz7hn4f5sCk62a+JE+uBWtH86/mvMA2O
-	 qEuwkrH9E1kqFx4Xf0JNH9rb4qMiATQ1i6i0XfxcMIcRMBtAiwqmRc/HS+uM8BI0T2
-	 vpnb0ss47zTaUVtDElqO5WqxDXJ6tR4oULsEDZdGJFhiHSYbW6VJim5RgmuvBsfymM
-	 IotjYLd7V27LR3gaX6I9ykkVWskqtiUMmhoI1qUdhiWc3w5wacPm5QymzwR4KJRK9E
-	 qddWAwsRekN1mM7ptA4z9ZgdDSYGnwjcoVYeIO/oBOiJW/tXgl0XmLN1YJKDyL7+Yt
-	 wj8wKC+mUMlIQ==
+	s=mail; t=1796763353;
+	bh=G+49kM5XH3BHbndAtythrStLUmG1vXePfFMcCf9rOuE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=CFBF/Szt0ZMsVzZHxrkbWGKap0d3OM9gDzQ6+iq7y+J8niTDPYZEAfAIJGcSApQ2K
+	 yrDtue43gvIRIPVawZi+wks3nhSt6zMSOZJAHML+7XEbEplNDBZnR1Lvci24gaR9s3
+	 omzNCl3OXdHe5kVJdvKjSiqzYbOTSfwqPjpKiDo+SEGhXKAJAIEYgil+Pv6To7r0mY
+	 z5AlutAfD/AWgdaDU94yu69p1aIIs9lUHnp8zcUH3Rf5fQBwsT8bP8U4SZ9ix0y5Di
+	 Rgh2krcp4BCwXXAabWFA6ZyoFlEEcVIehY7D8Be5FEfVZTu4LKGEg/7lerzDaojx/m
+	 kJ8+AHJA11fZw==
 Received: from [192.168.0.15] (unknown [100.64.0.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: detlev)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 4AF6E17E0CF4;
-	Tue, 08 Dec 2026 21:55:46 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id F0B9E17E1286;
+	Tue, 08 Dec 2026 21:55:51 +0100 (CET)
 From: Detlev Casanova <detlev.casanova@collabora.com>
-Subject: [PATCH v6 0/6] media: Add fdinfo support for v4l2 drivers
-Date: Tue, 08 Dec 2026 15:55:29 -0500
-Message-Id: <20261208-v4l2-add-fdinfo-v6-0-f73e7cd756ba@collabora.com>
+Date: Tue, 08 Dec 2026 15:55:32 -0500
+Subject: [PATCH v6 3/6] media: v4l2-core: Add a unique client ID to v4l2_fh
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -65,12 +64,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23Qy07DMBAF0F+pvMbIHsevrvgPxMKPMTUKMUqKB
- ary79hFUESyvNLMuZq5kAXnjAs5Hi5kxpqXXKYW1N2BhJObnpHm2DIBBoopzmgdRqAuRppinlK
- hTluWAjovwJK29TZjyh9X8fHpOy/v/gXDuTN94pSXc5k/r5WV97kfHTZ65ZRRDQI4dz4YxR9CG
- Ufny+zuQ3klvaHCX0NvDWhGBGvQmoBMuT1D3AzN1NYQ3ZBSSWVCEgb3jOHX4Bzk1hiaATFokVy
- 0VsCeIW8GsJ1bZDOUkLH9OzKU/r+xrusXcQK609QBAAA=
-X-Change-ID: 20260610-v4l2-add-fdinfo-a790fceab329
+Message-Id: <20261208-v4l2-add-fdinfo-v6-3-f73e7cd756ba@collabora.com>
+References: <20261208-v4l2-add-fdinfo-v6-0-f73e7cd756ba@collabora.com>
+In-Reply-To: <20261208-v4l2-add-fdinfo-v6-0-f73e7cd756ba@collabora.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
  Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
  Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
@@ -80,152 +76,98 @@ To: Mauro Carvalho Chehab <mchehab@kernel.org>,
 Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-rockchip@lists.infradead.org, kernel@collabora.com, 
  Detlev Casanova <detlev.casanova@collabora.com>, 
- linux-arm-kernel@lists.infradead.org, 
- Christopher Healy <healych@amazon.com>
+ linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.15.2
 
-fdinfo is useful to poll information from the driver.
-Unlike the ftrace interface, it lets userspace tools get a snapshot of
-the state of the driver at their own pace, instead of getting events for
-each driver status change.
+The generic /proc/<pid>/fdinfo/<fd> header only reports the inode of the
+/dev/video<N> device node, which is shared by all opens of that device.
+Userspace tools scanning fdinfo therefore cannot tell whether two file
+descriptors (from dup(), fork() or SCM_RIGHTS) refer to the same V4L2
+context or to independent opens, leading to double-counting of
+cumulative per-context data.
 
-This works better to get information like HW usage time or clock
-frequencies, as well as memory usage.
-This patch set focuses on mem2mem drivers that are per-frame based and
-an implementation is proposed for the Verisilicon Hantro and Rockchip
-rkvdec drivers, limited to main clock frequency and HW usage time, as
-well as HW cycles counting in Hantro.
-
-Even though it is not used yet, per core fields are appended with 
-`-<core_id>` to support multi-core drivers.
-
-To ease support in drivers, a v4l2_metrics struct is added.
-It stores metrics information and provides helper functions to write
-the fdinfo file in a standard way.
-
-A client-id is introduced in v4l2-core, attached to each new v4l2_fh.
-This allows userspace to identify streams and avoid accounting metrics
-mutliple times after the streaming program forks or uses dup().
-It makes pid+fd not right to identify a stream, so this field will also
-be used in the ftrace and memory tracking patch sets.
-
-An example of usage of this from userspace is implemented in v4l2top:
-
-https://github.com/cazou/v4l2top (Check the upstream branch)
-
-checkpatch.pl warning: The 2 arguments in the show_fdinfo callback
-definition are kept unnamed to match with the rest of the struct
-definition.
+Add a client_id to struct v4l2_fh, allocated from a global 64-bit
+counter in v4l2_fh_init(), so that it is unique across all V4L2 devices
+and never reused. Expose it from the V4L2 core as the "v4l2-client-id"
+fdinfo key, similar to "drm-client-id" in DRM.
 
 Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
 ---
-Changes in v6:
-- Fix show_fdinfo kernel-doc: it is a procfs callback, not a syscall, and
-  document its locking constraints
-- Print "v4l2-driver" from the v4l2 core using the parent device driver
-  name, falling back to v4l2_dev->name
-- Hold videodev_lock while calling the driver show_fdinfo callback to
-  avoid racing with device removal
-- docs: Fix rendering of "\t" and "\n" in the ABI file
-- docs: Document the "<key>:\t<value>\n" line format, drop "strictly"
-  monotonic, mark usage-time and maxfreq keys optional in the ABI
-- v4l2-metrics: Use a fixed array of up to 32 cores instead of an
-  allocation, drop v4l2_metrics_exit()
-- v4l2-metrics: v4l2_metrics_set_core_count() returns -EINVAL above
-  V4L2_METRICS_MAX_CORES
-- v4l2-metrics: Drop has_hw_usage_cycles, show cycles once the counter is
-  non-zero (fixes a data race)
-- v4l2-metrics: Rename v4l2_metrics_show_max_cur_freq() to
-  v4l2_metrics_show_cur_max_freq()
-- v4l2-metrics: Add kernel-doc for exported functions, drop unused
-  includes
-- hantro: Only account time while the hardware is running
-- hantro: Report the encoder clock for encoder contexts on rk3066
-- Link to v5: https://patch.msgid.link/20261207-v4l2-add-fdinfo-v5-0-635dab3d0e5b@collabora.com
+ drivers/media/v4l2-core/v4l2-dev.c | 3 +++
+ drivers/media/v4l2-core/v4l2-fh.c  | 4 ++++
+ include/media/v4l2-fh.h            | 3 +++
+ 3 files changed, 10 insertions(+)
 
-Changes in v5:
-- Rebase on v7.4-rc5
-- Added a client-id to unikely identify streams
-- Store 64 bit metrics in atomic64_t to avoid tearing in 32 bits kernels
-- Introduce a v4l2_core_metrics struct to store per-core information
-- Check video device registration before accessing fields in shw_fdinfo
-- Replace v4l2_metrics_show_clock() by v4l2_metrics_show_max_cur_freq()
-- Let drivers set core count
-- Update metrics per core
-- Don't use ctx after free in drivers
-- rkvdec: manage possibly missing clock
-- Fix a few style issues
-- Link to v4: https://patch.msgid.link/20261125-v4l2-add-fdinfo-v4-0-2dc73fad9932@collabora.com
+diff --git a/drivers/media/v4l2-core/v4l2-dev.c b/drivers/media/v4l2-core/v4l2-dev.c
+index d19c080881a4..ae7fcc637081 100644
+--- a/drivers/media/v4l2-core/v4l2-dev.c
++++ b/drivers/media/v4l2-core/v4l2-dev.c
+@@ -30,6 +30,7 @@
+ #include <media/v4l2-device.h>
+ #include <media/v4l2-ioctl.h>
+ #include <media/v4l2-event.h>
++#include <media/v4l2-fh.h>
+ 
+ #define VIDEO_NUM_DEVICES	256
+ #define VIDEO_NAME              "video4linux"
+@@ -500,6 +501,8 @@ static void v4l2_show_fdinfo(struct seq_file *m, struct file *filp)
+ 	seq_printf(m, "v4l2-driver:\t%s\n",
+ 		   parent ? dev_driver_string(parent) : vdev->v4l2_dev->name);
+ 
++	seq_printf(m, "v4l2-client-id:\t%llu\n", file_to_v4l2_fh(filp)->client_id);
++
+ 	if (vdev->fops->show_fdinfo)
+ 		vdev->fops->show_fdinfo(m, filp);
+ unlock:
+diff --git a/drivers/media/v4l2-core/v4l2-fh.c b/drivers/media/v4l2-core/v4l2-fh.c
+index b184bed8aca9..803f45a6a150 100644
+--- a/drivers/media/v4l2-core/v4l2-fh.c
++++ b/drivers/media/v4l2-core/v4l2-fh.c
+@@ -9,6 +9,7 @@
+  * Contact: Sakari Ailus <sakari.ailus@iki.fi>
+  */
+ 
++#include <linux/atomic.h>
+ #include <linux/bitops.h>
+ #include <linux/slab.h>
+ #include <linux/export.h>
+@@ -18,11 +19,14 @@
+ #include <media/v4l2-ioctl.h>
+ #include <media/v4l2-mc.h>
+ 
++static atomic64_t v4l2_fh_client_id = ATOMIC64_INIT(0);
++
+ void v4l2_fh_init(struct v4l2_fh *fh, struct video_device *vdev)
+ {
+ 	fh->vdev = vdev;
+ 	/* Inherit from video_device. May be overridden by the driver. */
+ 	fh->ctrl_handler = vdev->ctrl_handler;
++	fh->client_id = atomic64_inc_return(&v4l2_fh_client_id);
+ 	INIT_LIST_HEAD(&fh->list);
+ 	set_bit(V4L2_FL_USES_V4L2_FH, &fh->vdev->flags);
+ 	/*
+diff --git a/include/media/v4l2-fh.h b/include/media/v4l2-fh.h
+index aad4b3689d7e..c4220582d620 100644
+--- a/include/media/v4l2-fh.h
++++ b/include/media/v4l2-fh.h
+@@ -27,6 +27,8 @@ struct v4l2_ctrl_handler;
+  * @list: list of file handlers
+  * @vdev: pointer to &struct video_device
+  * @ctrl_handler: pointer to &struct v4l2_ctrl_handler
++ * @client_id: globally unique identifier of this file handle, used to
++ *	       distinguish duplicated and shared file descriptors
+  * @prio: priority of the file handler, as defined by &enum v4l2_priority
+  *
+  * @wait: event' s wait queue
+@@ -43,6 +45,7 @@ struct v4l2_fh {
+ 	struct list_head	list;
+ 	struct video_device	*vdev;
+ 	struct v4l2_ctrl_handler *ctrl_handler;
++	u64			client_id;
+ 	enum v4l2_priority	prio;
+ 
+ 	/* Events */
 
-Changes in v4:
-- Rebase on master branch
-- Add missing documenation fields
-- Fix missing indentation spaces
-- Link to v3: https://patch.msgid.link/20260706-v4l2-add-fdinfo-v3-0-d556568cf38e@collabora.com
-
-Changes in v3:
-- Rename the fdinfo key prefix from "media-" to "v4l2-", and "stats" to
-  "metrics"
-- Restructure the documentation to have mandatory and optional keys
-- Add core ID to fields
-- Add HW cycles count support
-- Add ABI documentation
-- Link to v2: https://patch.msgid.link/20260617-v4l2-add-fdinfo-v2-0-d298e98ce06a@collabora.com
-
-Changes in v2:
-- Simplify key/value pairs by removing repeated <eng> suffix
-- Add media type support
-- Add v4l2_stats helpers
-- Add support in rkvdec too
-- Link to v1: https://patch.msgid.link/20260612-v4l2-add-fdinfo-v1-0-723211abc861@collabora.com
-
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: Benjamin Gaignard <benjamin.gaignard@collabora.com>
-To: Philipp Zabel <p.zabel@pengutronix.de>
-To: Detlev Casanova <detlev.casanova@collabora.com>
-To: Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>
-To: Heiko Stuebner <heiko@sntech.de>
-Cc: kernel@collabora.com
-Cc: linux-media@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-rockchip@lists.infradead.org
-Cc: linux-arm-kernel@lists.infradead.org
-
----
-Christopher Healy (2):
-      docs: media: add documentation for V4L2 driver usage metrics
-      media: hantro: Add per-context fdinfo usage metrics
-
-Detlev Casanova (4):
-      media: v4l2: Add callback for show_fdinfo
-      media: v4l2-core: Add a unique client ID to v4l2_fh
-      media: v4l2-core: Add v4l2-metrics interface
-      media: rkvdec: Add per-context fdinfo usage metrics
-
- Documentation/ABI/testing/procfs-fdinfo-v4l2       | 182 +++++++++++++++++++
- .../userspace-api/media/drivers/index.rst          |   1 +
- .../media/drivers/v4l2-usage-metrics.rst           | 195 +++++++++++++++++++++
- drivers/media/platform/rockchip/rkvdec/rkvdec.c    |  26 +++
- drivers/media/platform/rockchip/rkvdec/rkvdec.h    |   1 +
- drivers/media/platform/verisilicon/hantro.h        |   7 +
- drivers/media/platform/verisilicon/hantro_drv.c    |  43 ++++-
- drivers/media/platform/verisilicon/hantro_hw.h     |   2 +
- .../platform/verisilicon/rockchip_vpu981_regs.h    |   1 +
- .../media/platform/verisilicon/rockchip_vpu_hw.c   |   8 +-
- drivers/media/v4l2-core/Makefile                   |   2 +-
- drivers/media/v4l2-core/v4l2-dev.c                 |  29 +++
- drivers/media/v4l2-core/v4l2-fh.c                  |   6 +
- drivers/media/v4l2-core/v4l2-metrics.c             | 111 ++++++++++++
- include/media/v4l2-dev.h                           |   6 +
- include/media/v4l2-fh.h                            |   6 +
- include/media/v4l2-metrics.h                       | 125 +++++++++++++
- 17 files changed, 746 insertions(+), 5 deletions(-)
----
-base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
-change-id: 20260610-v4l2-add-fdinfo-a790fceab329
-
-Best regards,
---  
-Detlev Casanova <detlev.casanova@collabora.com>
+-- 
+2.56.1
 
