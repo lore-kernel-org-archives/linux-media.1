@@ -1,60 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745762;
-	b=sHBBLBHVjrrvxL22evcizqsjqeLPSE5YA334K3m7kwTG0+F/gdCskgEq/DR7SDuzUVqp
-	 No9tm50h0/gZq05KDpMwzUbEoZvYnptjMom+j7SEtJir2c/d7oAjdb6Mw9/lpM48M9/Ks
-	 IVAZtusiXNXbEEhmtzvkk4iKkhUz+Tiajx1egQuS/xgHUBtR0pRglHbA1GN3xHkTx7h8P
-	 Lhpj0PFanmNrpOC1C7mV1bsRSqY9Is/TcM6ke0mKkesM0hTBqhu2XJLd+Zy9APHoV7YFR
-	 59xGOx914MS/ZYEEdKYlGQjWPZRI27++4HqEh1NRArpdIUXrWDPkMWB0E7vEq9dYGRw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745762;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=S7SOFdiO/lJ10coU6YbNBYBFatym0QCiQG+JzMst6q8=;
-	b=I32qKZV88PiYnQUm/BRfnRegXQJTZLOr+MKDOWEcMYUlgaXEoC+BjZIKLEpr5PSH8D07
-	 9W3cqYAh6NI2uaMQmLxTqfghGNYOfxvX2A97J7ql9EdFJfY2ImmeChAN6NVChzd/6KTjB
-	 1cBtkTU43ZIeTJvooUqURRBvVcLJFrvp1qxVPOFmDPTxBwZTc7inOv7Z1sSuzXP9m1epP
-	 PcVEEOLTJ9yUwdDWiKVvHiJ4QW87EJ/wNjZe4FpaTlQcLZl0P8IUGDUQZKXd8lDSGvGSq
-	 xEsplVJG6562ypSnvno1I07chERQ/Pkf0rt0mywTsjKslWh9yBy8H1Fr51MzX67a6tg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZUzG6wA4;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796745772;
+	b=tzq84kWoipHO6FGtG5NxJ560C1Yix+2h5PgHsHgXjCex8It+QLTIKwH8yoCuXVqSdNg7
+	 YLFL//uF9+/20kHraU9AGb3e098EX7QWMJDuUoQJAqViOoFHqzTGxnU2elBaJhkIpV6VA
+	 rMO1aZ08JIckhAG/whQtmrpKrMzdhcnIiLsuxfq2uuwFLXh4Y+lnA5SAXgTHPr4Wmq5Y/
+	 rrn7cn2lcUikfMXrqfKxWY5JxtWMAsIGfKEozWPDkkEX7a2RyvAUmuxQ3dQtAiKZa7qS6
+	 MFZXu2zf0cSlycYiaO0ZZQ15SoC03Xjm0duLTSNdu87EID1F5U+bQOiQhH+p6s6YGfg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745772;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Cj4Qipwdvz6aGwNXi3ENxRsleqIsoSjkwSQrtsvUgvk=;
+	b=qXG8X0LbqBFm0CpEE5TW+TyxwA3+EW9qPym2DThKGxziHmtBOl6YGZuSFm1p8gO0r8/D
+	 xG5mXNbH799DawwyNurQYPd6ZCPuC1LB+2H8jS5yeylK0KneqojBfC+skB/WUQjWGFLzr
+	 mqiqU+6a107DoGrgWYj2v+273Xq6nz8gJ+yc4qvdP6Cr7+KdapuqYMlCLepTf8UkBUC1f
+	 dRYBNPQgRBXxzfjuJt3Wbg6nEpfOPim6TjKJcs1m2Ll88QgP2Vq6hPBcpLlyVLSIq7IG1
+	 h09HcGkzaG/Xjqcsxgg08qAC600eWK07wAC4LTMkRBk3ZB6YV9SmF/SYwTD+dwUB5pg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=YKeZv5vl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.14
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011014.outbound.protection.outlook.com [52.101.70.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94EBF60A5BCF;
-	Tue,  8 Dec 2026 16:02:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94EBF60A5BCF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A00606CFB8;
+	Tue,  8 Dec 2026 16:02:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37A00606CFB8
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZUzG6wA4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=S7
-	SOFdiO/lJ10coU6YbNBYBFatym0QCiQG+JzMst6q8=; b=ZUzG6wA4lfed6hV7xp
-	JINzSes8P2RFKuY1K49Vv8HBvaL77TdyqN80qg1faF/NJ0xudGdqFwoiquON6gPc
-	cZgMD8ixbsbiMmf9N/YDA8hv4gZB8QuGUlbKYu3OytHDvpPaOC8oCCo+IDMLXm7C
-	8ngbLuwX7xJ/GUud+Zobzv7jM=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgAHxZgWKhhreGXAKg--.51296S2;
-	Wed, 09 Dec 2026 00:02:30 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Hans Verkuil <hverkuil@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 1/2] media: go7007: pin HPI driver module while video device is open
-Date: Wed,  9 Dec 2026 00:02:12 +0800
-Message-ID: <20261208160213.2223176-2-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261208160213.2223176-1-zihengw03@163.com>
-References: <20261208160213.2223176-1-zihengw03@163.com>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=YKeZv5vl
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=epzeRAT2RHA86HbVJPqGw33AgAuxqzxncO4q5ygkOs/yadMtDGDxZ7GwkDz4FpK4Eokf4FwOM72cqKwsIrXzY4ujICGfbMINhmuIzXMPet8gZGUQu7cVfOtfchB2iCs9rVmasXKku+nDxYgyiPK5fZhBSP3ITX+IZ0r5t3auX9KUv20dZKhT1gvCO6CZVhcXKaTLvYDZUwDuAI0fGOPjsL8bHLORhW48S6NXacCJiEK2OVanoJs2kulrhtlZwaRHR4yzr8k98IhSs9cZbP8vWmZBR5vosGJmfF/eb22UCh4saj2U4vjeSRpBNNb2Y6xOBAvy0bpGzAjFJ1/NjOqakg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Cj4Qipwdvz6aGwNXi3ENxRsleqIsoSjkwSQrtsvUgvk=;
+ b=FuJujOpBxBA87+YkG8LOFHtW8HoBu1PUNVclszwdkF5BUkoyvVmiH3bordsXIRPFvJjSsI1TiQ43d27GJpSnAnfcJzkat4QkRuMe7utQ5lYRh724KQZ/J64A/xzkQ3X9tizCFNp0A/6tKjBlP1TOyLKeI3hIchXceKixQhiAm0+7nJ8EJMeFAQ4rTTDsdCKZ8vS5ojpPEVoeXUp32fewfu2dam0Ifcrbnp8vyM9ndL6c93oVmv8+Eu0pKYpfvqzsZXJ/wdu4f84kmfd8SqG4MrKsWQF5Q7KD8JLPT4kOIMRMVNQQ0vRumKi22vBygMoXOR7pBPA5yL9Vv3dCvsuNrw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Cj4Qipwdvz6aGwNXi3ENxRsleqIsoSjkwSQrtsvUgvk=;
+ b=YKeZv5vlS5p+9fE0hICu/eJQvVncVMwE0L7VTaEMUXcodSQWrCqmwzd3QRpyty+bUDiKrBQGEc1hWnPVWmMilYUbEuo+eHkLRY7Fi6YMmHB+0SSPG0o+1bfDShUijYZTFm2y7txFtUyoHlXtG/pHWcBWKXmc2Q5CZFgzHhrAvyhIrQ8pxnGrY8KMd8/+CSK510nBV9kr5+kW/CDq6CpQg3iwdipxDpSDEb3MUu2giXYlcOQOrlUa2zOCZ7KpZtdplHsVs7fXc7vn5+j85OhV66YPxpEFFlfP/CnpMDCPpajpazP6p+fwrArqtczYGNd4sQX0xpi8fyx1KGJTMxo6IA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by PAWPR04MB10008.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec
+ 2026 16:02:46 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 16:02:45 +0000
+Date: Tue, 8 Dec 2026 10:02:35 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Nas Chung <nas.chung@chipsnmedia.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>, linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	Fabio Estevam <festevam@gmail.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Ming Qian <ming.qian@oss.nxp.com>,
+	Marek Vasut <marek.vasut@mailbox.org>,
+	Jackson Lee <jackson.lee@chipsnmedia.com>,
+	lafley.kim@chipsnmedia.com
+Subject: Re: [PATCH v9 03/11] media: chips-media: wave6: Add Wave6 core driver
+Message-ID: <axgqGxHgdHtqtTYW@SMW015318>
+References: <cover.1796632836.git.nas.chung@chipsnmedia.com>
+ <444b6643ebb9e086be6a0d78ee3f22e614363aa5.1796632836.git.nas.chung@chipsnmedia.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <444b6643ebb9e086be6a0d78ee3f22e614363aa5.1796632836.git.nas.chung@chipsnmedia.com>
+X-ClientProxiedBy: CPBP307CA0010.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:1::9)
+ To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -64,99 +105,203 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgAHxZgWKhhreGXAKg--.51296S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGw48ZrWkGFy7Zr1xXr1fJFb_yoWrWw4fpa
-	yUAFyjyr45Jr4UWan7G3Wqka4fKwn3Aay3Ca4fZ398ur15t3y7uF4jqa4UGr13Gay7J34x
-	tr1jvr9rZa4UCr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jZL0nUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hdwwGsYKhcISwAA3E
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PAWPR04MB10008:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: a4b24521-d397-4f50-be2e-a8d9f9e77b4c
+request-id: a7ccfecd-7888-4dce-9f5f-08df5544b291
+X-MS-Office365-Filtering-Correlation-Id: a7ccfecd-7888-4dce-9f5f-08df5544b291
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|19092799006|376014|7416014|18002099003|22082099003|261028144727099003|56012099006|261021135927099003|261026140227099003|261022105027099003|10067099003|261009223027099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	z8i89WPKwRYYU2+HN2bcog3p/KE6oIqRerDLmDPyhP0e49cOykl5gGUWDO+IEJDmJsAkDawU2bQTJ+sDXMKBP8a1z5NAJb2OA4+xMvTqF1o3X3136SnoQoO8+6ok2dZFVlcii5IZJBf8SDrZ+fc67Lj8HSehvnLFVHbgPYBZO5WWagqvO/eqydBalM9s1vAGLDq+CmTFzNAwhiW6BQ8bjGp5JjMs1GjAJOZ+01fDBJKT62B/nbSKkhUrn99mVCB5YvVJXLiSOo4me/pmYI21kVIyiOSDSO52rugCkgUK/sRaqftDl6bGiEQqxn3rmlNDfBchHe2Oj63kB8V9Aw/UBhnAZrQqbdlWW7IMaRYG4jeESZ2jVDlcEhoxHCwv565NEJFotSUQZD+l1epmOXnDIO0xx+E94ILSqywBWJlQZGvgbb3gbXeSFd+fTuhVvJnVyQ2NFQ95VoMHR0XM3fQrP6fDzC42F8EVHx8QpL4CXfOid4EYR/Tp0pFuFcFPaiTJrsv0m/sCUOuc1VTULz9gg3Kd0rSnIAy5BW/+jgr6O8xW8Dpshype5x+0iRMAqngMhvjYujDaE7YSoKriaTOzKwahSeHMoKvlTxLhLPbR6F56D6X1WFwkuN1oYJVrPLEoH50gCfpbIPgRTYVBqYV/AbgqITZwngN6ZG2Yq+Vn78c=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(19092799006)(376014)(7416014)(18002099003)(22082099003)(261028144727099003)(56012099006)(261021135927099003)(261026140227099003)(261022105027099003)(10067099003)(261009223027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?fUYX5Uf53Wkv3tlM4mKITt7iBeBx82+9/CN1rwM5QoFivEcJdkNNlqOKcU/X?=
+ =?us-ascii?Q?k2EaMmMYsaNvpwD7Gx2Esm8izJE6R9tWZ/Lt9/RMPky5vlpxdn5vJhhQIlvn?=
+ =?us-ascii?Q?ce8PbivduEPkk4Oe4G8NxbEtK2XL0BQ/L6VzlmLCSG9FjCe94CSn3z4NOym+?=
+ =?us-ascii?Q?D9rJ4W176lalr38hbLDZgmO8JPkBcGXVSi03UuDST147by8Mxz4kcClODnH1?=
+ =?us-ascii?Q?NNFOykSE0I6YInDm8ioeljRJXJ53KmsT3IRgEdGTU+/qa+xSY5q+dVgR/VMB?=
+ =?us-ascii?Q?ZTgn73UsGWaui65LiLb43QFJvcczuY93eM4sbFyObbZOf2ZY01l2FV+wTubu?=
+ =?us-ascii?Q?VCRL9+KkYaqhPxJfvl48dBdLmUAossX1aLiSde/ylSRCnByE+eDRB1AhRnFY?=
+ =?us-ascii?Q?NJgNHUVTDFD6PmEzoodBiglm7LJ3bVCyM+gW+FtazHwrV7q6mnDkdJNtdx0M?=
+ =?us-ascii?Q?oIfFiiBvaDJyoHz4iMi5ecD94Jr74g32l2VmANgGF/M5Qnm8xmd3tC0whxyx?=
+ =?us-ascii?Q?dcrWF+gcIINbyqwfDyYPe3JnHviNAA3AShk39Lr6DBUh7ujDDw7hqmBVk99W?=
+ =?us-ascii?Q?fJ/KUNvai7T7TRR4T52Tfth9Le6ifj2FSmqvsweE0EQ109y0wRFaVyPSYdez?=
+ =?us-ascii?Q?JERKUoHmiC5pEcV39HrZ1mVaum0OXM2Kt0PPu7e4WmDWyhr6c8XFlFZOc+Z8?=
+ =?us-ascii?Q?JENIy3xrzvVdSHWMDXZuW08lcjfIt8RU0IxpHKOYQrH7jqWERUMyMxTjAukw?=
+ =?us-ascii?Q?VaqlCqqnejRMjJ+Y7Rb8VyeoHoniyw/BpSYgjSUlF920e2bj49+9YxD1of0p?=
+ =?us-ascii?Q?uQQT0BW/9fZhIjt8S2Fh9DLYPXXoaDtKI5iRVtB+WZIJAACH0DbXBTPspV2N?=
+ =?us-ascii?Q?EXdUji8D8qOBDp5gi4uhlKvcBo2XYELLSF7MGN1NFViUUx+TWXqdK0Gb2mTx?=
+ =?us-ascii?Q?LzaWoMtYyDN/xZLC4eqmiQQVhnLFTpRpi13fyf1TRLFRGfhLSmFO2bgojoTZ?=
+ =?us-ascii?Q?BvOiie0hQsdCbCtbn1BbCs86yBZYnyrgoJVomg0a6szYdAX1PryvT2JKAK4I?=
+ =?us-ascii?Q?PcoqvaFNWLHsvjEmuOczGddL8P7EMl2pv81PSSMfb+fyalB/gLtb2vLs8c8K?=
+ =?us-ascii?Q?/7SCElM9eEmwEql/nD+as4VgxDmobd2dVpV50WFXvRbVUR5+QHrkoWflgQnk?=
+ =?us-ascii?Q?pUYBXynOIlPTARzk9JKcll1RK65dwUg+2NCp0TM6aY9JLlzPgje/Lw+t/g/F?=
+ =?us-ascii?Q?3FAdJV+EqZSJyhggGwjQVbh9doKHnROe17ZcB7qnLX266rtRyA3EcvXuU0xc?=
+ =?us-ascii?Q?oM7V/4y/uwIOyZt8FT+JlY9oSd0HpCKyP9cARhfceM1ID2DFiiP11yX2Ymnz?=
+ =?us-ascii?Q?B3FgRgX+RdcGJ+Kyn4YQ2cNzf7E0ffoxg7LNFM5MXp23O/zKSm8P6x/+JaK3?=
+ =?us-ascii?Q?HIYX1rH+mWv60d13OgczX6DPR6ZpnJAJn9JTIISj+ClMhDoiD1Jzg2T3CH2C?=
+ =?us-ascii?Q?FNTV8qAZ/diiIh2f5dV0/UzFPR/P5Jbk+jsO0qm3OE+929rUAoV6wzlfk7Rq?=
+ =?us-ascii?Q?PyxbyTpLjm/s1FaDiCAEXqVAIknzfN5O1C0iXQkqCjm1x618ODSgXszZvlDa?=
+ =?us-ascii?Q?B06pIcP7zEbXyB9oTqa5eID4athoH/Vh4thEvCrDhIvp1New0kkqDAKR43yV?=
+ =?us-ascii?Q?cBeyq65eGYX0zjBmNMNOfkDIl4WthQ7/FEl5Vu1f9bSxogRe58BUT7Ar3TXL?=
+ =?us-ascii?Q?1dtISIzcnvYOno0n0rMJK1xOpKUaq+PPSWdFqDX25Et7wY4hATi6?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a7ccfecd-7888-4dce-9f5f-08df5544b291
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 16:02:45.4201
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 22LJpsQKNBM39ahHFse2a+8eTOo4DDNgd5iR9UTpLSUFhEwODapQnTm0pR+13TDrqJ9g+SdV9u9ctdA37kePQ3wNg30EI7KrRuEDlLhM/mebIWf/5tgPaoLilY/Z5CvL
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWPR04MB10008
 
-go7007_v4l2_init() registers the video device with video_register_device(),
-which sets vdev->cdev->owner to go7007_fops.owner (the go7007 core module)
-rather than the HPI bridge driver module (go7007-usb or saa7134-go7007).
-If the hardware is disconnected while a /dev/videoN fd remains open, the
-HPI driver module can be unloaded before the last fd closes; when
-go7007_remove() subsequently runs, it dereferences the unmapped
-go->hpi_ops structure and calls go->hpi_ops->release() in unmapped module
-text.
+On Tue, Dec 08, 2026 at 09:43:15AM +0900, Nas Chung wrote:
+> Add the core driver for the Chips&Media Wave6 video codec IP.
+>
+> The hardware contains one control register region and four interface
+> register regions for a shared video processing engine. The core driver
+> handles the interface register regions, each with its own MMIO range
+> and interrupt, while relying on the control driver for firmware loading
+> and shared resource management.
+>
+> It configures the V4L2 mem2mem devices and communicates with the Wave6
+> hardware to perform video processing tasks.
+>
+> Tested-by: Ming Qian <ming.qian@oss.nxp.com>
+> Tested-by: Marek Vasut <marek.vasut@mailbox.org>
+> Signed-off-by: Nas Chung <nas.chung@chipsnmedia.com>
+> ---
+...
+> +
+> +static int wave6_vpu_core_probe(struct platform_device *pdev)
+> +{
+> +	const struct wave6_vpu_resource *res;
+> +	struct vpu_core_device *core;
+> +	int ret;
+> +
+> +	res = dev_get_platdata(&pdev->dev);
+> +	if (!res)
+> +		return -ENODEV;
+> +
+> +	dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
+> +
+> +	core = devm_kzalloc(&pdev->dev, sizeof(*core), GFP_KERNEL);
+> +	if (!core)
+> +		return -ENOMEM;
+> +
+> +	ret = devm_mutex_init(&pdev->dev, &core->dev_lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = devm_mutex_init(&pdev->dev, &core->hw_lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	spin_lock_init(&core->inst_lock);
+> +	INIT_LIST_HEAD(&core->instances);
+> +	dev_set_drvdata(&pdev->dev, core);
+> +	core->dev = &pdev->dev;
+> +	core->res = res;
+> +
+> +	core->vpu = dev_get_drvdata(pdev->dev.parent);
 
-Add an owner field to struct go7007_hpi_ops, populate it with THIS_MODULE
-in go7007-usb and saa7134-go7007, and register the video device via
-__video_register_device() with that owner so open file descriptors keep the
-HPI driver module (and thus go7007 core) pinned until after v4l2_release()
-completes go7007_remove().
+It is not good to get direct get parent's drvdata. Can you put vpu info
+into wave6_vpu_resource, so only one interface wave6_vpu_resource() between
+parent and children devices.
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64.
+> +
+> +	core->reg_base = devm_platform_ioremap_resource(pdev, 0);
+> +	if (IS_ERR(core->reg_base))
+> +		return PTR_ERR(core->reg_base);
+> +
+> +	ret = kfifo_init(&core->irq_fifo, core->irq_buffer,
+> +			 sizeof(core->irq_buffer));
+> +	if (ret)
+> +		return ret;
+> +
+> +	core->irq = platform_get_irq(pdev, 0);
+> +	if (core->irq < 0)
+> +		return core->irq;
+> +
+> +	ret = devm_request_threaded_irq(&pdev->dev, core->irq,
+> +					wave6_vpu_core_irq,
+> +					wave6_vpu_core_irq_thread,
+> +					0, "vpu_irq", core);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = v4l2_device_register(&pdev->dev, &core->v4l2_dev);
+> +	if (ret) {
+> +		dev_err(&pdev->dev, "failed to register v4l2_dev: %d\n", ret);
+> +		return ret;
+> +	}
+> +
+> +	ret = devm_add_action_or_reset(&pdev->dev, wave6_vpu_core_unregister_v4l2_dev, core);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = wave6_vpu_init_m2m_dev(core);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = devm_add_action_or_reset(&pdev->dev, wave6_vpu_core_release_m2m_dev, core);
+> +	if (ret)
+> +		return ret;
+> +
+> +	core->temp_vbuf.size = ALIGN(W6_TEMPBUF_SIZE, 4096);
+> +	ret = wave6_vdi_alloc_dma(core->dev, &core->temp_vbuf);
+> +	if (ret) {
+> +		dev_err(&pdev->dev, "failed to allocate temp_vbuf: %d\n", ret);
+> +		return ret;
+> +	}
+> +
+> +	ret = devm_add_action_or_reset(&pdev->dev, wave6_vpu_core_free_temp_vbuf, core);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = devm_pm_runtime_enable(&pdev->dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return 0;
+> +}
+> +
+> +static int wave6_vpu_core_runtime_suspend(struct device *dev)
+> +{
+> +	struct vpu_core_device *core = dev_get_drvdata(dev);
+> +
+> +	if (WARN_ON(!core))
+> +		return -ENODEV;
+> +
+> +	if (core->vpu_held) {
 
-Fixes: d5d3a7cc127d ("[media] go7007: fix unregister/disconnect handling")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- drivers/media/pci/saa7134/saa7134-go7007.c | 1 +
- drivers/media/usb/go7007/go7007-priv.h     | 1 +
- drivers/media/usb/go7007/go7007-usb.c      | 2 ++
- drivers/media/usb/go7007/go7007-v4l2.c     | 3 ++-
- 4 files changed, 6 insertions(+), 1 deletion(-)
+why not check active_count? so needn't vpu_held
 
-diff --git a/drivers/media/pci/saa7134/saa7134-go7007.c b/drivers/media/pci/saa7134/saa7134-go7007.c
-index 1f4d77179..fd4c29109 100644
---- a/drivers/media/pci/saa7134/saa7134-go7007.c
-+++ b/drivers/media/pci/saa7134/saa7134-go7007.c
-@@ -366,6 +366,7 @@ static int saa7134_go7007_send_firmware(struct go7007 *go, u8 *data, int len)
- }
- 
- static const struct go7007_hpi_ops saa7134_go7007_hpi_ops = {
-+	.owner			= THIS_MODULE,
- 	.interface_reset	= saa7134_go7007_interface_reset,
- 	.write_interrupt	= saa7134_go7007_write_interrupt,
- 	.read_interrupt		= saa7134_go7007_read_interrupt,
-diff --git a/drivers/media/usb/go7007/go7007-priv.h b/drivers/media/usb/go7007/go7007-priv.h
-index 94ce06986..1323e5f68 100644
---- a/drivers/media/usb/go7007/go7007-priv.h
-+++ b/drivers/media/usb/go7007/go7007-priv.h
-@@ -113,6 +113,7 @@ struct go7007_board_info {
- };
- 
- struct go7007_hpi_ops {
-+	struct module *owner;
- 	int (*interface_reset)(struct go7007 *go);
- 	int (*write_interrupt)(struct go7007 *go, int addr, int data);
- 	int (*read_interrupt)(struct go7007 *go);
-diff --git a/drivers/media/usb/go7007/go7007-usb.c b/drivers/media/usb/go7007/go7007-usb.c
-index dc5b8750a..25a0df361 100644
---- a/drivers/media/usb/go7007/go7007-usb.c
-+++ b/drivers/media/usb/go7007/go7007-usb.c
-@@ -925,6 +925,7 @@ static void go7007_usb_release(struct go7007 *go)
- }
- 
- static const struct go7007_hpi_ops go7007_usb_ezusb_hpi_ops = {
-+	.owner			= THIS_MODULE,
- 	.interface_reset	= go7007_usb_interface_reset,
- 	.write_interrupt	= go7007_usb_ezusb_write_interrupt,
- 	.read_interrupt		= go7007_usb_read_interrupt,
-@@ -935,6 +936,7 @@ static const struct go7007_hpi_ops go7007_usb_ezusb_hpi_ops = {
- };
- 
- static const struct go7007_hpi_ops go7007_usb_onboard_hpi_ops = {
-+	.owner			= THIS_MODULE,
- 	.interface_reset	= go7007_usb_interface_reset,
- 	.write_interrupt	= go7007_usb_onboard_write_interrupt,
- 	.read_interrupt		= go7007_usb_read_interrupt,
-diff --git a/drivers/media/usb/go7007/go7007-v4l2.c b/drivers/media/usb/go7007/go7007-v4l2.c
-index 86b853e09..9699e242a 100644
---- a/drivers/media/usb/go7007/go7007-v4l2.c
-+++ b/drivers/media/usb/go7007/go7007-v4l2.c
-@@ -1132,7 +1132,8 @@ int go7007_v4l2_init(struct go7007 *go)
- 	go7007_s_input(go);
- 	if (go->board_info->sensor_flags & GO7007_SENSOR_TV)
- 		go7007_s_std(go);
--	rv = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
-+	rv = __video_register_device(vdev, VFL_TYPE_VIDEO, -1, 1,
-+				     go->hpi_ops->owner ? : vdev->fops->owner);
- 	if (rv < 0)
- 		return rv;
- 	dev_info(go->dev, "registered device %s [v4l2]\n",
--- 
-2.43.0
+> +		wave6_vpu_put(core->vpu, core->reg_base);
+> +		core->vpu_held = false;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+
+...
+> +	W_AVC_ENC	= 0x03,
+> +	STD_UNKNOWN	= 0xFF
+> +};
+> +
+> +#define FW_VERSION_MAJOR_MASK	0xFF000000
+> +#define FW_VERSION_MINOR_MASK	0x00FF0000
+> +#define FW_VERSION_REL_MASK	0x0000FFFF
+
+use GEN_MASK
+
+Frank
 
