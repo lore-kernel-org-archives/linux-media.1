@@ -1,59 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796759492;
-	b=n9y1K4ZHeRly/hH0Gyy/1KlKgRKyhnZDQqONDKG07uKkunxtCIzTcW/uqsNaJAPgaX+q
-	 KrlNV32J4Z3tvtfODO9RxUzF3n/41iA1lRYqjF96G2XoSx4yAlCNmKs8ub6iPzFX2Vatm
-	 nBFDUbNY+f4RAMm4fYqpJAKbh3YcTcrr1pz6sQFMo+rgZOZI3HuLJDOl1hDnSS9oEuaOr
-	 L6+MQLTsFpk6g4RSdBBCUUf15c09i9wOpaLuWI1kHGeclm1MqxUkKjXJj3Q2F1UKMCbPM
-	 RbpCC5GbQF6fvjg6v16uelUboJZFYi4EoajpG6lANdH2/VfCuupLdvcDahQ4jpBKc5Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759492;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uZyP5PMIoi2nYJT2rtHcC8+P5/beJvxXunlFxfL3uC0=;
-	b=OBlFer3oyOaaiqHia+uRiSpUwTbp7r94rKs2sMMwgQaArQulny/KMgyUkDw6BjQVj7dq
-	 7o6fy0OenDIx+jTSU+lsqyI6rm1QAO8cpXsbr8blFeYhE2KaG9r5PxtX2FJQA8+Bpoceq
-	 Ub9O85ZEmSWKjQXZPmQ3+9CpVWC4hCKJbXFDjZ6SmkN7SrKNLwHKDjt1iQh34bbELgDdk
-	 KYGUKcdLsjUDJgwcCBVekBA7mDanNC787ix+zFOU04mp7wQyw2G+qcco6+LiQgXaqvuWG
-	 yOlBEV2jQ/hRSQOfblWK0QfM4I9kujwVydanKv9KNxxGD8L2kXRPH/FqNKt+0AhI32Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KY6w3f4Q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.36
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796760540;
+	b=Ckx/6gNm3h1XRbn8+7dS8f7GLuMyDSKocaZm688B6GB5IjOWz8E5DdNio+uqcvBqOGdt
+	 17h1+nGTZF7C6i4KR7mHCNiq7FG9WFDpn5JLAvCrSI/CPElq40YjrMZI2OaFtp703ffqn
+	 kv0lGCxiEEknPiE4h/RqkebTd5UBQlRf3qhazWEw8PeLBAwjAQv9JzNsR4xiihGmGVJ3G
+	 cg2CI81DLF3EUIMX36g6zKGXXNfkM8B1Xjjv533M2twEU4vaHRi+XBWHV9GLpzmAcp+BG
+	 350H+rVF6UGkKp+pAIkp6PptcaEJ/OnECdfqFcwxe/SbVCmqNsODkXemwYjnC+22u9g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796760540;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=s7BvuOvCaFHAn2peHrWf8SIBJg8vQXOWX6seWQD5IJM=;
+	b=jqUIV6UmFicJUFuPPS4Qe3BL6bE1CAeHUPQx8+QsWY60A8JB+CR0JwjLpcYI9l1886tp
+	 G44H7NfaioSurb79buNOF50Xj+Tn3ope8QI3GY6AOoWRd3545cY9kohzqJPRzGjXtI8JS
+	 A4TLvOPv/7yZUcdnRLtMh4HF42u30teC5IUL59PYjlZTLvvqMeRK1nIikJ38n42Y2Zo61
+	 RasABkkqtzHMLqJ95kMkoOzY89avaIP0wW1wAug3+bpRavkLRP+AADSHsKnlusTaN3Kul
+	 /lO+Wpj/rUaO+InXNzjg6XBxRaJm8l9K1fx3QRN+1ywUBdwm9W6f2Ww3xo2f9Vgub1g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=C3YmCwxT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.36
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010036.outbound.protection.outlook.com [52.101.69.36])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA087606A31D;
-	Tue,  8 Dec 2026 19:51:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0251606A338;
+	Tue,  8 Dec 2026 20:08:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0251606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KY6w3f4Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B07D41F00936;
-	Tue,  8 Dec 2026 19:51:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796759491;
-	bh=uZyP5PMIoi2nYJT2rtHcC8+P5/beJvxXunlFxfL3uC0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=KY6w3f4QHrSN3NQM57JW8oN9omggr3EgUxVYyGD/Ih/7JOEZTx9iZ1BkRMscETjT8
-	 6MzdG46rdGObZsnEIhyrXiVdFQbH+eJcwjikR5f+sKRCH110TXYErNjGplEYhbhirr
-	 8DZIpAsRngJAgrP/ml60pa0KK57LavooOTasmfM2xa2hEXWcjHxgUEG/Ql8NkmIEJE
-	 Tr9tmxD1cVIB+HlB2X0VEFNGHuHvYTGDRqq3HB/zsE3AVaFUojSG38vFsyWLhoX7cZ
-	 AeyIDQtsXZT1iVEOtOuYIzqiGG4KF4Cdqr1M4vovxbcAsg/LXVCUGWkxpJb9SxcmOm
-	 Pe90ZyN9mi/hg==
-Date: Tue, 8 Dec 2026 19:51:26 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: <mhonap@nvidia.com>
-Cc: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <sumit.semwal@linaro.org>,
- <kvm@vger.kernel.org>, <virtualization@lists.linux.dev>,
- <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
- <linaro-mm-sig@lists.linaro.org>, <linux-cxl@vger.kernel.org>
-Subject: Re: [PATCH v2 7/9] vfio/pci: Take a list of excluded ranges in
- vfio_pci_core_do_io_rw()
-Message-ID: <20261208195126.53254ac8@jic23-hlaptop>
-In-Reply-To: <20261206123843.1727988-8-mhonap@nvidia.com>
-References: <20261206123843.1727988-1-mhonap@nvidia.com>
-	<20261206123843.1727988-8-mhonap@nvidia.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=C3YmCwxT
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=AIKchxVfSS0ETQbcPnW0U6j4lyMk0Hrum0v5feerUQh9tdK9njUwAE3+/NyknCLd+zmoG3tQnwyt/QkmPTS6fy2y9LWl/ezW0dmtWj1/LKp27DO5LasnIU9G9flttV0VS/1m5mNgglIX8dOu/ZmmRtkQBLJoEcaHILgM0ggNt3c6XdbCC73MINTwZxjuF5Rt4mV9wn1nJZS4tgmgxzDHlnDcOPO22IEffAZ6EntUQaehDjtBfg//b/jVEfGnaAHksj6rEEqK9IsCS3wZUNoqbgoOBbAe1xXBDAT4zmC4F9Ev6xuyPFjZ7F5pTYY8aMJe/ekZBWAN7Uj2UolxBK1cDQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=s7BvuOvCaFHAn2peHrWf8SIBJg8vQXOWX6seWQD5IJM=;
+ b=zIMRh2ykAB2au/xxMkYHyQyL53Be+1CD+8f8NTk5b1P7cyftzOCRgiAQcGtONNvUE/Vhh8aCTJkESBfQORxqOPiK5GGd1btI7SYiI9VBYtE7HzQiGb3NR6m2AESTYDoVaSCRNyxVRb6N23cdZ7WfKRR01uU71Cw1qC7r0WiyxsNcju8IVozNh1UJBdc9lsUB3PEKcecnLqkA1OATpCPRHltcYTGe6Q22HRsQQHAy5LU3pu7gqCbUqVcvg4q90AAnpgyA2HbPvqox5EgJ2mv4k5xJ7aZgexr12pwzFboCd/hQGdpgo0EpXYZtXMbDfevKmolDfgpn872sf2JYYcgQVw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=s7BvuOvCaFHAn2peHrWf8SIBJg8vQXOWX6seWQD5IJM=;
+ b=C3YmCwxTpXzM++0QrA7p/Z0jXIBuEgE+va1rO/nh2FBiTThQAkWmkaneSA0YObVsF+tOl1uFoRqNli7nhHMAJv6qRqM54NwCyZcVuz4SLEkX01FH0NL2/ze4F4HLu+dDlQREkGoKAmFMclqN4a+4Mo661iEqAFphtcOHD0zD0HZ3ZpE9ndeYOKPMh0B49G00rB9aRQVbfQk5F5eEhluZyWDjIFa/bbEgX43hIPSF6aR4K0iqPTK3EAVfrwU+qYNaFOgrIqbm17DUyfRGQ/COx1uLzmPdaXflMSSkgZ1xkes5g93v9jBZqD+dXHp81Hns7JxZVKhBWVa6GDA1aJxaMQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by DB9PR04MB9555.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
+ 20:08:56 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 20:08:56 +0000
+Date: Tue, 8 Dec 2026 14:08:45 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+Cc: nicolas.dufresne@collabora.com, p.zabel@pengutronix.de,
+	mchehab@kernel.org, Frank.Li@nxp.com, s.hauer@pengutronix.de,
+	kernel@pengutronix.de, festevam@gmail.com,
+	linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, kernel@collaboar.com
+Subject: Re: [PATCH v1 1/4] media: verisilicon: g1: rework VP8 codec
+Message-ID: <axhjzQESlCqvTVr-@SMW015318>
+References: <20261208165810.58657-1-benjamin.gaignard@collabora.com>
+ <20261208165810.58657-2-benjamin.gaignard@collabora.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208165810.58657-2-benjamin.gaignard@collabora.com>
+X-ClientProxiedBy: PH7P222CA0011.NAMP222.PROD.OUTLOOK.COM
+ (2603:10b6:510:33a::6) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -63,215 +98,81 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DB9PR04MB9555:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 5af54653-2c64-4893-a410-388cbe1f8748
+request-id: b3974416-d784-4b58-70a2-08df556716b8
+X-MS-Office365-Filtering-Correlation-Id: b3974416-d784-4b58-70a2-08df556716b8
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|1800799024|366016|23010399003|376014|7416014|11063799006|4143699003|22082099003|18002099003|10067099003|56012099006|261026121527099003|261028144727099003|261026140227099003|261102123227099003|261022075727099003|261021121427099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	QOpnohjvEtA04GN1N4KT5VMmtf1jnyKGuGIkLhfjbx7Wp81vNqbdIvGFpzk3+FPbT003IYjhShWVo8+EChCcQPXX0yzacupXy1mnJVAypUkddvYTVXqxOlr1oI/Hvlb7b/Uozl7+9ahWj/exvaHFBQyacs+b+1+zssppCfqZjs0bIZ98gmnku27LSkzrxOV/qec2H9/Uzuq6y6uGdRiyFnsuKziJ8+4gQPbcKZ4tDGfVbn9cNWetAFCfTfWYCUqtKjlaqja+BAvCWpasdzpphsN6+0G1nUhTbL7tKKNz4JivwZzmzFQtlXX6Q10WkEQu9EVgwDqqBIRIgCGe5aqdGqIDYJVWzk5IyUeG2KVkSasgDA8bMApygWRVh7mK9EzyNYsVnCJvkPMXjjoGG5VDdyvnFFJj0l12sOdct+6/1ibdZa+6m4oQx3pyVEvaVxAYsD5iBYKOhaLDudc1nspTl4lqBXrIHpqeOX647Frl7ZTD0jL/Zq0yZPSO5+n1ivlvi3UxmhA086llwhVBnGBWhk2E5t6j8e7OoVjn+NLir3AG7P4IqmHGqRLrKIc8Pgp9Ia6aO/dO9+JUEXxJSVH1ZJpRJUlALMx9GtoQkSw1qnAWX4Mkc3mQIHG5eBOiCGZbKc7/ifozWeytENeZIFe0VCK9sNLEQP1pv2YkJfAY9Ow=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(1800799024)(366016)(23010399003)(376014)(7416014)(11063799006)(4143699003)(22082099003)(18002099003)(10067099003)(56012099006)(261026121527099003)(261028144727099003)(261026140227099003)(261102123227099003)(261022075727099003)(261021121427099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?rk77R0A0bPyuUbs/Cw59GXaY9KgJ1gWDjNZYoC5tS1h1sopW7/HfRq5JhR9S?=
+ =?us-ascii?Q?qf0J2rQPbALZ7w9t4yGi3M4dEniN6Q5Uh7Vs90FDJ91s+vPi8sY7nb1WIN3A?=
+ =?us-ascii?Q?dbwbd5pmNUr/S4BCFf5b1sCw4G2kYIaHzEfq6k3D/CJRQMQY1W6MDY9qJTVB?=
+ =?us-ascii?Q?fsAV+PdIUNUB36Dit9AeZUgrbIYiFrte//8HHxEcUYZaYZ+abV41MnTqEOmc?=
+ =?us-ascii?Q?OysVmYX/UBtYb/Bc04sEtPpA0lob/cOuIGFMUZseDR7W+Ewz/TRKL5JlBqqS?=
+ =?us-ascii?Q?butEbwgQftNyzXPZp41MdKpG15ri7H0ULNXsqqY2wXvnehS6Y9zx1AkwhEvk?=
+ =?us-ascii?Q?7fi9DT5qZ1bn0ZO9QSbnBxxHqaY5fOmjp2iapLMWDiVQuggJRiRJH2LDu/lU?=
+ =?us-ascii?Q?0FuP3hcifefcxM0jYKz5ShUsGBfOkwqQ417LzluzLsVWcKuAR+xmNWftdemU?=
+ =?us-ascii?Q?/IOu9scrJiviIQoAZyoaTlUdxmEsif9ywMhvjn663cvPhhOHsSBcDEtJAaGc?=
+ =?us-ascii?Q?kvU0J4xwl5AJkUTvKoSMD9TGi/sOrb7W/g7BztZsYY3bI0Kw4KDhBfihUXQJ?=
+ =?us-ascii?Q?jOVz1KPH7beMRW2paCcZhiESK9U5G2D8hUV7Nu7tl3vSyatrtgPZMXLt3VBs?=
+ =?us-ascii?Q?wBPxqClqScAAYC8od3IoaELbVmrj7wZ64XrFtsxdtp79Y0xksULCgNtlFtIR?=
+ =?us-ascii?Q?f20rDo3W89FUXCA1iBWu8g4OeDh+9gD1urMeVj2q9SJjJzax9kYzWTmOusWv?=
+ =?us-ascii?Q?2ohVcKdlfsxp05T6/Z6PGWelHJzyLlgqg399eJbgCkJNBQHNTizdnyID6Oj9?=
+ =?us-ascii?Q?/F0RbfkNVPsLlNrC/Rel7Uo317ZHrD+AqaC6R2YOopHyJRtDIXK9UDKaBrdW?=
+ =?us-ascii?Q?agsFMBZMsmUaNGxVpLIlcYRE96mrbxY5o8UxTvYSvFifrffS4Z47tdBjvl3C?=
+ =?us-ascii?Q?0PQJcVsoK81ejhrhIdZAZ+T6Bshy3gQwbgbyAglI5lU3dIXkxp6IUhUkzcF5?=
+ =?us-ascii?Q?4CPtN+IlSAe9CQWj9Hwxm4AbBg2NqAwZHCawXCf7ieCRzyXtkwQKZxGZh46s?=
+ =?us-ascii?Q?lQbVymavLO8DHa9UnuTdrJuhwshiHxrkQ6GRWCauWUDcDgEjmji9e5GUBpEf?=
+ =?us-ascii?Q?571MDyqaeAl+tXZeskhXSsEqwpJd4wSWn2UAb1+fBRdG+EaXXmQ2yEGfhG0q?=
+ =?us-ascii?Q?0snRXX8sbzLEupha+Bp237Ir5oazrbcsaLTQAK1mr5CBahU2cpndookwxzmN?=
+ =?us-ascii?Q?dei8/LL39trytuBA51a8goCxqYSpPAVmqMTUoiB+2/+yPF4wQtJ6K9nlVBV4?=
+ =?us-ascii?Q?jhLjTtIYGzDy8++aVrV8OvoA/hkibw+oLgQoy/JFKXqSlmnoDV8+3Dd/qzbN?=
+ =?us-ascii?Q?gDIJiwf1QBC1EJwqdMzQ5Ycev8/vg1f9SqiyQD/GEjMC1Qx4bYfy6SWn3+es?=
+ =?us-ascii?Q?BqmA/JZsr49CuYAr20qb2PwXDS41GvY0bsswe+9Dpe3/yq47FupXiA8ODUNm?=
+ =?us-ascii?Q?j0HqGz+bJ2Wt5PxDJTa3xue66HWfHVTSzntK1woLQi6/0rFYKSuYL1lfuV8F?=
+ =?us-ascii?Q?VXmdEOu6y8uHGUsmabpTKWvGh4GDbFhEdpUe8J7UHrUcgn+TgFjtpW/tPzfe?=
+ =?us-ascii?Q?EWZQ0raSgyDiU4Qrz7NhycxKFvf5xXkt7jTWvg6rrQAnqeQl1ctUoTB3aNvS?=
+ =?us-ascii?Q?v6kOlDNZGFarO/NtOmobljJEQDxcDyWnNJ5GXlgqK+FMdgBwfGNO2VyaukjV?=
+ =?us-ascii?Q?+UGwGE98EztXdvmSRNe/cjfNdFTfz3yi8eOIc1UtzpKu3iJHGqas?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b3974416-d784-4b58-70a2-08df556716b8
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 20:08:56.1959
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: N/4IY0VFOPY7VquSWzYY1ylPx4YA9KiOYqy8adQiurgl53pfRyMCvW450vi+Fi51fGXdFXUAOziELKkH+N4nQcAnwJwfN66IcFpMQUWl4n6Un8o9HgvBKSF4+QtOCUxa
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB9555
 
-On Sun, 6 Dec 2026 18:08:41 +0530
-<mhonap@nvidia.com> wrote:
+On Tue, Dec 08, 2026 at 05:58:07PM +0100, Benjamin Gaignard wrote:
+> The codecs implemented for G1 hardware do not use the `hantro_reg`
+> structure to describe registers bitflieds, unlike the codecs
+> developed later for G2.
 
-> From: Manish Honap <mhonap@nvidia.com>
-> 
-> vfio-cxl will exclude the HDM decoder registers of a CXL device from
-> writes only, in a BAR that can also hold the MSI-X table.
-> 
-> Take a list of struct vfio_pci_excluded_range, sorted by start, in
-> place of the single range. Each entry says whether reads, writes or
-> both are excluded. vfio_pci_bar_rw() passes a one-entry list built on
-> the stack; VGA and nvgrace-gpu pass NULL.
-> 
-> No functional change.
-Same thing about blank lines.
+And empty line between paragraph
 
-> Signed-off-by: Manish Honap <mhonap@nvidia.com>
+> This patch changes how hardware bitfields are described to unify
+> the coding style across the Verisilicon driver.
+> It also introduces a new way of programming the hardware: all values
+> are first written to memory and then copied to the hardware in a
+> single operation.
 
-See below.  This needs series need restructuring. Look to avoid churn
-where at all possible. Currently you modify the same code 3 times.
+Are you sure that tolerate difference write order to register?
 
-> ---
->  drivers/vfio/pci/vfio_pci_rdwr.c | 71 +++++++++++++++++++++-----------
->  include/linux/vfio_pci_core.h    | 11 ++++-
->  2 files changed, 58 insertions(+), 24 deletions(-)
-> 
-> diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c b/drivers/vfio/pci/vfio_pci_rdwr.c
-> index b5d54b818b29..66616dfbe63e 100644
-> --- a/drivers/vfio/pci/vfio_pci_rdwr.c
-> +++ b/drivers/vfio/pci/vfio_pci_rdwr.c
-> @@ -172,40 +172,61 @@ static ssize_t __vfio_pci_do_io_rw(struct vfio_pci_core_device *vdev,
->  	return done;
->  }
->  
-> +static int vfio_pci_fill_reads(char __user *buf, size_t len)
-> +{
-> +	u8 val = 0xFF;
-> +	size_t i;
-> +
-> +	for (i = 0; i < len; i++)
+> This new approach will be used in the next generation of hardware
+> to improve performance.
 
-	for (size_t i = 0; i < len; i++)
+why? I suppose should be similar if use writel_relaxed().
 
-now acceptable in kernel and cleans this up a touch.
-
-> +		if (copy_to_user(buf + i, &val, 1))
-> +			return -EFAULT;
-> +
-> +	return 0;
-> +}
-> +
->  /*
->   * Read or write from an __iomem region (MMIO or I/O port) with an optional
-> - * excluded range which is inaccessible.  The excluded range drops writes and
-> - * fills reads with -1.  This is intended for handling MSI-X vector tables and
-> - * leftover space for ROM BARs.
-> + * list of excluded ranges, sorted by start and not overlapping.  A range
-> + * excluded from the access drops writes and fills reads with -1.  This is
-> + * intended for handling MSI-X vector tables and leftover space for ROM BARs.
->   */
->  ssize_t vfio_pci_core_do_io_rw(struct vfio_pci_core_device *vdev, bool test_mem,
->  			       void __iomem *io, char __user *buf,
->  			       loff_t off, size_t count,
-> -			       const struct range *excluded, bool iswrite,
-> +			       struct list_head *excluded, bool iswrite,
->  			       enum vfio_pci_io_width max_width)
->  {
-> +	u32 flag = iswrite ? VFIO_PCI_EXCLUDE_WRITE : VFIO_PCI_EXCLUDE_READ;
-> +	struct vfio_pci_excluded_range *x;
->  	u64 pos = off, end = off + count;
->  	ssize_t ret;
->  	size_t len;
->  
-> -	if (excluded && excluded->start < end && excluded->end >= pos) {
-> -		if (pos < excluded->start) {
-> -			len = excluded->start - pos;
-> -			ret = __vfio_pci_do_io_rw(vdev, test_mem, io, buf, pos,
-> -						  len, iswrite, max_width);
-> +	if (!excluded)
-> +		return __vfio_pci_do_io_rw(vdev, test_mem, io, buf, off, count,
-> +					   iswrite, max_width);
-Rethink the patch break up.  It is very hard to follow the way you have
-it here. I think too much effort has been made to break it into steps
-and it just results in churn.  Maybe a series that does:
-
-1) Introduce the range list, but assume for now only one element, pull that out
-for the inner code - fail if more than one.
-2) Jump directly to the end goal of list handling - so that's all the functional
-   changes currently spread over various patches.
-
-
-Why is this path needed?  If nothing in the list we still hit the final
-
-	if (pos < end) {
-		ret = __vfio_pci_do_io_rw(vdev, test_mem, io, buf + pos - off,
-					  pos, end - pos, iswrite, max_width);
-		if (ret < 0)
-			return ret;
-	}
-
-which does the same as this.
-
-
-
-
-> +
-> +	list_for_each_entry(x, excluded, entry) {
-> +		if (!(x->flags & flag) || x->range.end < pos)
-> +			continue;
-> +		if (x->range.start >= end)
-> +			break;
-> +
-> +		if (pos < x->range.start) {
-> +			len = x->range.start - pos;
-> +			ret = __vfio_pci_do_io_rw(vdev, test_mem, io,
-> +						  buf + pos - off, pos, len,
-> +						  iswrite, max_width);
->  			if (ret < 0)
->  				return ret;
->  			pos += len;
->  		}
->  
-> -		len = min(end, excluded->end + 1) - pos;
-> +		len = min(end, x->range.end + 1) - pos;
->  		if (!iswrite) {
-> -			u8 val = 0xFF;
-> -			size_t i;
-> -
-> -			for (i = 0; i < len; i++)
-> -				if (copy_to_user(buf + pos - off + i, &val, 1))
-> -					return -EFAULT;
-> +			ret = vfio_pci_fill_reads(buf + pos - off, len);
-> +			if (ret)
-> +				return ret;
->  		}
->  		pos += len;
->  	}
-> @@ -227,7 +248,10 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
->  	struct pci_dev *pdev = vdev->pdev;
->  	loff_t pos = *ppos & VFIO_PCI_OFFSET_MASK;
->  	int bar = VFIO_PCI_OFFSET_TO_INDEX(*ppos);
-> -	struct range x, *excluded = NULL;
-> +	struct vfio_pci_excluded_range x = {
-> +		.flags = VFIO_PCI_EXCLUDE_READ | VFIO_PCI_EXCLUDE_WRITE,
-> +	};
-> +	LIST_HEAD(excluded);
->  	resource_size_t end;
->  	void __iomem *io;
->  	struct resource *res = &vdev->pdev->resource[bar];
-> @@ -263,8 +287,8 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
->  		if (!io)
->  			return -ENOMEM;
->  		if (rom_start < end) {
-> -			x = DEFINE_RANGE(rom_start, end - 1);
-> -			excluded = &x;
-> +			x.range = DEFINE_RANGE(rom_start, end - 1);
-> +			list_add(&x.entry, &excluded);
->  		}
->  
->  		/*
-> @@ -285,13 +309,14 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
->  	}
->  
->  	if (bar == vdev->msix_bar) {
-> -		x = DEFINE_RANGE(vdev->msix_offset,
-> -				 vdev->msix_offset + vdev->msix_size - 1);
-> -		excluded = &x;
-> +		x.range = DEFINE_RANGE(vdev->msix_offset,
-> +				       vdev->msix_offset + vdev->msix_size - 1);
-> +		if (list_empty(&excluded))
-> +			list_add(&x.entry, &excluded);
->  	}
->  
->  	done = vfio_pci_core_do_io_rw(vdev, res->flags & IORESOURCE_MEM, io, buf, pos,
-> -				      count, excluded, iswrite, max_width);
-> +				      count, &excluded, iswrite, max_width);
->  
->  	if (done >= 0)
->  		*ppos += done;
-> diff --git a/include/linux/vfio_pci_core.h b/include/linux/vfio_pci_core.h
-> index d311534b185d..c13d3e5ef6b1 100644
-> --- a/include/linux/vfio_pci_core.h
-> +++ b/include/linux/vfio_pci_core.h
-> @@ -154,6 +154,15 @@ struct vfio_pci_core_device {
->  	struct list_head	dmabufs;
->  };
->  
-> +#define VFIO_PCI_EXCLUDE_READ	BIT(0)
-> +#define VFIO_PCI_EXCLUDE_WRITE	BIT(1)
-> +
-> +struct vfio_pci_excluded_range {
-> +	struct list_head	entry;
-> +	struct range		range;
-> +	u32			flags;
-> +};
-> +
->  enum vfio_pci_io_width {
->  	VFIO_PCI_IO_WIDTH_1 = 1,
->  	VFIO_PCI_IO_WIDTH_2 = 2,
-> @@ -198,7 +207,7 @@ void vfio_pci_core_finish_enable(struct vfio_pci_core_device *vdev);
->  ssize_t vfio_pci_core_do_io_rw(struct vfio_pci_core_device *vdev, bool test_mem,
->  			       void __iomem *io, char __user *buf,
->  			       loff_t off, size_t count,
-> -			       const struct range *excluded, bool iswrite,
-> +			       struct list_head *excluded, bool iswrite,
->  			       enum vfio_pci_io_width max_width);
->  bool __vfio_pci_memory_enabled(struct vfio_pci_core_device *vdev);
->  bool vfio_pci_core_range_intersect_range(loff_t buf_start, size_t buf_cnt,
-
+Frank
