@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749105;
-	b=s9w34Y1iopJadKx9M95SCVF0XQAuPTgDNp6SANK7ekmPXq3TUim/bOovxwzR9lRCiVJy
-	 i7QG9BSG6H3aSYUl44z4mOhbzW+oHSDiHSiQJSUihfWWv/lqJIDBXgnz2i9GSumLWfzP7
-	 QgIzppelgqRpw/ueBJydrh0rqmdr9wjn1eIg/tuSvkCltEyqX+/+tHWGnGeNyTIQlC+DY
-	 chSrWqHSEbNvVULmzAwgxtPYajPZ61dgDdAWV6o2LiaHxcLl9o5+xDuJdXooELZ7saiGQ
-	 dHOOxoJrqaRw/5tLxXjqoqaLk8sESeUWK8qN7yh8zGWMXEwZsLlgXPHQ7OyrgMAUbFw==
+	t=1796749103;
+	b=DzsLe0AhKXIplTSFD6++mgoTBlRAi6JEUMchay7AKe71Qlbaz3bTlWcVuk50lYVUNYfi
+	 +cpJsVl47m2g62eR5QG/Yi1TywgzhvNXuf74Kjgm2FQx63enVRNwycbSR3yeDJwzZ2+6I
+	 LYW/1KvW6yZpiQ8AGmOVSg6mK3+Du25bHNXwAoNgpIhvza1AzJSR6BqzkjRoTH06b+rp5
+	 k3WaNGnV0VwZ537IKyXnrvVERRfeWie9w6avyioYTIcfG4b9uHWfHsHrvR51kl+E6wStD
+	 owxKZrmu6UowuyuzP5Cuk5QywXBj7SIZu2xNNBiwyp+4Slty+LNCYh03jMmS6IuRX4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749103;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=NSV+t6QgZ0EGuxpNBU63yV6H9ZG3Jn1Z8zM00+cpuDI=;
-	b=HltCqzqHi3j6OoIk9At/w5rPLoZ/UMVdFpTb2fxjONToy6K1tbdeCJzoGXwaCB1jvj/W
-	 XexjWsLa4ch7hugjcNbjLPP/tGRT2Z51G4PBGRb9gPJjmu029DIbm0xPbc2HDtQd7owu1
-	 jV6rNEyw1IyCuQvgLlWtsQjhzM6egawlG63/ccBn9E+RHOWTmW8CZ6yUt7vX08/d1exq5
-	 n0pfJnVw6dteLpPDSMqcIyGfmsEgMMF+FIXYrKUKixrcZqidPaCnpUzeorOBdt1/DgIxq
-	 /aGL2ut4WaiM2N0zY3p7Ax/9PM0qTD7MUFIc0321op+1Vn6v7Y7Q3iwjq8SxLTaFUiQ==
+	bh=B2ukcYjY3j4XsrK8ea3zaqHJ55X6zN/XnCaBLAygacY=;
+	b=rPZcZSAyGG+yqBk74e0g+QKd6UZbcxOeqtKN2ESNNXNhNK+NEBbGSXLy3DE0dFeAb0b4
+	 pgNvNH6PYacTF0/o+O+W9ps2aNH6BTkIQ57+Wm5z3BHjzNoL/ycprnx7il62kas9McmmN
+	 cWjCmmAPxNj12hwgCs3SlW0hDWAJvdOipxIcq8Rc3lnbPtYB2Vtn1ULtT9R14bMkzneaL
+	 9vVGA0BrRG7dJ4wB5YJLsMwttxdwHrzwme4KABFRoNOfWYtQi1uFFhC/W5iUYON3q8tyu
+	 mOU8tKRvxPlPT1uacGZYkxpvytzwHyR+doWVCuXJMh08Veci5h9Y7+3UKsephICaEVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=X+1yeLTu;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=pK2DpOL6;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E10606A689;
-	Tue,  8 Dec 2026 16:58:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80E10606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD4CC606A330;
+	Tue,  8 Dec 2026 16:58:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD4CC606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=X+1yeLTu
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=pK2DpOL6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796749102;
-	bh=xcinzAdMd6Yaj0sfyXUUv+gwTmc9JyQt5MfUo0VjXCM=;
+	s=mail; t=1796749101;
+	bh=fLvBmxdO0RyKQCNfWJYls4LhXOdPTqH5JnKLvNQxdqU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=X+1yeLTu4LIqTE145XYc3r86iNlgQULu7ivdBw4cs/LhgMJf0XlZn22QuENxMHbME
-	 kB2nWgsg3WP0uC7/UEuFJwllH8rH5Q44H5oCCGB0LX3TCWxUGjGV1fQA1rdLHkO6SP
-	 vnHYlScA0ZfeuDMTBZAekz7qVg5TD/VMq941mywnIZNf6nFoZTms62RluDY2KOF1vO
-	 fkaHocQceY42bM1aOfbU5J2igigEUfJ0JZYAAlcNg9mCzjGpTQsgdYMS9LleIPzrOk
-	 UOVlhUFY6EvfoTH0lMwf7KVYZjpgkQwQGQ9KryDSQIwMQfSimrOXGwBRGts811brq0
-	 0YtjzACaf6ZaQ==
+	b=pK2DpOL6fu/XrRJVX8qetG2IgVRJI07o4kJGn9LY7BguBn1rE2hbkTiNWeShlkxWE
+	 7GjhMSEEl+u7k5oMuZR6t/gKRPcRY+MElyICj/oQlal6iYV9MJZY9d1bUR7K6NZlPD
+	 c6tAn3BX2F5YpYsVsPbCXZa2rO95M5z5z7q8Ob5q+t1NuLvSw9YwBX38JUmMyfm6yg
+	 1IkETi83IFu4MlcTHFtaeee9yy0SPsmoRdIEbsdDuWvwATGGdxtgiWt5b9Aum1Rpz3
+	 98DnV/X0XjxzfJTKaB13MiyPWVFHzOhbVbQ81uJLjnQsIWjjnGjq/3PayWaRTSkCkx
+	 sCCZMqlJeawxQ==
 Received: from benjamin-XPS-13-9310.home (unknown [100.64.1.43])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: benjamin.gaignard)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9044517E1315;
-	Tue, 08 Dec 2026 17:58:22 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 030B717E0E71;
+	Tue, 08 Dec 2026 17:58:20 +0100 (CET)
 From: Benjamin Gaignard <benjamin.gaignard@collabora.com>
 To: nicolas.dufresne@collabora.com,
 	p.zabel@pengutronix.de,
@@ -65,9 +65,9 @@ Cc: linux-media@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	kernel@collaboar.com,
 	Benjamin Gaignard <benjamin.gaignard@collabora.com>
-Subject: [PATCH v1 4/4] media: verisilicon: g1: rework post-processor
-Date: Tue,  8 Dec 2026 17:58:10 +0100
-Message-ID: <20261208165810.58657-5-benjamin.gaignard@collabora.com>
+Subject: [PATCH v1 1/4] media: verisilicon: g1: rework VP8 codec
+Date: Tue,  8 Dec 2026 17:58:07 +0100
+Message-ID: <20261208165810.58657-2-benjamin.gaignard@collabora.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208165810.58657-1-benjamin.gaignard@collabora.com>
 References: <20261208165810.58657-1-benjamin.gaignard@collabora.com>
@@ -82,593 +82,994 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The post-processor implemented for G1 hardware do not use the `hantro_reg`
-structure to describe registers bitfields.
+The codecs implemented for G1 hardware do not use the `hantro_reg`
+structure to describe registers bitflieds, unlike the codecs
+developed later for G2.
 This patch changes how hardware bitfields are described to unify
 the coding style across the Verisilicon driver.
-Move g1 post-processor code into hantro_g1.c file which is dedicated to
-g1 specific code.
-Remove all the defines which are no more used anywhere.
-Set late_postproc = 1 else the postprocessor configuration is zeroed when
-initialising the registers memory at the beginning of each frame.
+It also introduces a new way of programming the hardware: all values
+are first written to memory and then copied to the hardware in a
+single operation.
+This new approach will be used in the next generation of hardware
+to improve performance.
+
+Fluster score is 61/61.
 
 Signed-off-by: Benjamin Gaignard <benjamin.gaignard@collabora.com>
 ---
- .../media/platform/verisilicon/hantro_g1.c    |  62 +++-
- .../platform/verisilicon/hantro_g1_regs.h     | 338 +++---------------
- .../platform/verisilicon/hantro_postproc.c    |  96 -----
- .../media/platform/verisilicon/imx8m_vpu_hw.c |   1 +
- 4 files changed, 113 insertions(+), 384 deletions(-)
+ drivers/media/platform/verisilicon/hantro.h   |  38 ++
+ .../media/platform/verisilicon/hantro_drv.c   |   6 +
+ .../media/platform/verisilicon/hantro_g1.c    |  16 +
+ .../platform/verisilicon/hantro_g1_regs.h     | 223 +++++++++-
+ .../platform/verisilicon/hantro_g1_vp8_dec.c  | 406 ++++++++----------
+ 5 files changed, 452 insertions(+), 237 deletions(-)
 
+diff --git a/drivers/media/platform/verisilicon/hantro.h b/drivers/media/platform/verisilicon/hantro.h
+index 5109881dfe8e1..3293c1c90d8ad 100644
+--- a/drivers/media/platform/verisilicon/hantro.h
++++ b/drivers/media/platform/verisilicon/hantro.h
+@@ -31,6 +31,9 @@ struct hantro_ctx;
+ struct hantro_codec_ops;
+ struct hantro_postproc_ops;
+ 
++#define NUM_REGS	416
++#define REGS_MEM_SIZE	(sizeof(u32) * NUM_REGS)
++
+ #define MAX_MV_BUFFERS	MAX_POSTPROC_BUFFERS
+ #define MAX_RFC_BUFFERS	MAX_POSTPROC_BUFFERS
+ 
+@@ -234,6 +237,8 @@ struct hantro_dev {
+  * @need_postproc:	Set to true if the bitstream features require to
+  *			use the post-processor.
+  *
++ * @regs_mem:		Registers shadowing.
++ *
+  * @dec_mv:		motion vectors buffers for the context.
+  * @dec_rfc:		reference frame compression buffers for the context.
+  *
+@@ -271,6 +276,8 @@ struct hantro_ctx {
+ 	struct hantro_postproc_ctx postproc;
+ 	bool need_postproc;
+ 
++	void *regs_mem;
++
+ 	/* Specific for particular codec modes. */
+ 	union {
+ 		struct hantro_h264_dec_hw_ctx h264_dec;
+@@ -506,4 +513,35 @@ dma_addr_t hantro_mv_get_buf_addr(struct hantro_ctx *ctx, int index);
+ dma_addr_t hantro_rfc_get_luma_buf_addr(struct hantro_ctx *ctx, int index);
+ dma_addr_t hantro_rfc_get_chroma_buf_addr(struct hantro_ctx *ctx, int index);
+ 
++static __always_inline void vsi_write_addr(struct hantro_ctx *ctx,
++					   const struct hantro_reg *reg,
++					   dma_addr_t addr)
++{
++	u32 *v = ctx->regs_mem + reg->base;
++
++	/* write address msb */
++	*v++ = (addr >> 32);
++
++	/* write address lsb */
++	*v = (addr & 0xffffffff);
++}
++
++static __always_inline u32 vsi_read_reg(struct hantro_ctx *ctx,
++					const struct hantro_reg *reg)
++
++{
++	u32 *v = ctx->regs_mem + reg->base;
++
++	return (*v >> reg->shift) & reg->mask;
++}
++
++static __always_inline void vsi_write_reg(struct hantro_ctx *ctx,
++					  const struct hantro_reg *reg,
++					  u32 val)
++{
++	u32 *v = ctx->regs_mem + reg->base;
++	*v = *v & ~(reg->mask << reg->shift);
++	*v = *v | ((val & reg->mask) << reg->shift);
++}
++
+ #endif /* HANTRO_H_ */
+diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
+index d6097b7ddd353..62848b96ad1c0 100644
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@ -696,6 +696,11 @@ static int hantro_open(struct file *filp)
+ 	}
+ 	ctx->fh.ctrl_handler = &ctx->ctrl_handler;
+ 
++	ctx->regs_mem = kzalloc(REGS_MEM_SIZE, GFP_KERNEL);
++	if (!ctx->regs_mem) {
++		ret = PTR_ERR(ctx->regs_mem);
++		goto err_fh_free;
++	}
+ 	return 0;
+ 
+ err_fh_free:
+@@ -718,6 +723,7 @@ static int hantro_release(struct file *filp)
+ 	v4l2_fh_del(&ctx->fh, filp);
+ 	v4l2_fh_exit(&ctx->fh);
+ 	v4l2_ctrl_handler_free(&ctx->ctrl_handler);
++	kfree(ctx->regs_mem);
+ 	kfree(ctx);
+ 
+ 	return 0;
 diff --git a/drivers/media/platform/verisilicon/hantro_g1.c b/drivers/media/platform/verisilicon/hantro_g1.c
-index 06e9877ab1d33..5b8bbfa6f6ec0 100644
+index 0ab1cee622189..82d6c532cbb92 100644
 --- a/drivers/media/platform/verisilicon/hantro_g1.c
 +++ b/drivers/media/platform/verisilicon/hantro_g1.c
-@@ -47,9 +47,69 @@ int g1_dec_apply_config(struct hantro_ctx *ctx)
+@@ -37,3 +37,19 @@ void hantro_g1_reset(struct hantro_ctx *ctx)
+ 	vdpu_write(vpu, G1_REG_CONFIG_DEC_CLK_GATE_E, G1_REG_CONFIG);
+ 	vdpu_write(vpu, 1, G1_REG_SOFT_RESET);
+ }
++
++void g1_dec_prepare_config(struct hantro_ctx *ctx)
++{
++	memset(ctx->regs_mem, 0, REGS_MEM_SIZE);
++}
++
++int g1_dec_apply_config(struct hantro_ctx *ctx)
++{
++	struct hantro_dev *vpu = ctx->dev;
++
++	__iowrite32_copy(vpu->dec_base, ctx->regs_mem, 50);
++
++	vdpu_write(vpu, G1_REG_INTERRUPT_DEC_E, G1_REG_INTERRUPT);
++
++	return 0;
++}
+diff --git a/drivers/media/platform/verisilicon/hantro_g1_regs.h b/drivers/media/platform/verisilicon/hantro_g1_regs.h
+index 7874d76c68985..f2ab5f0528aae 100644
+--- a/drivers/media/platform/verisilicon/hantro_g1_regs.h
++++ b/drivers/media/platform/verisilicon/hantro_g1_regs.h
+@@ -9,21 +9,218 @@
+ #ifndef HANTRO_G1_REGS_H_
+ #define HANTRO_G1_REGS_H_
+ 
+-#define G1_SWREG(nr)                 ((nr) * 4)
++#include "hantro.h"
++
++void g1_dec_prepare_config(struct hantro_ctx *ctx);
++int g1_dec_apply_config(struct hantro_ctx *ctx);
++
++#define G1_DEC_MODE_VP8	10
++
++#define G1_SWREG(nr)	((nr) * 4)
++
++#define G1_DEC_REG(b, s, m) \
++	((const struct hantro_reg) { \
++		.base = G1_SWREG(b), \
++		.shift = s, \
++		.mask = m, \
++	})
++
+ 
+ /* Decoder registers. */
+-#define G1_REG_INTERRUPT				0x004
+-#define     G1_REG_INTERRUPT_DEC_PIC_INF		BIT(24)
+-#define     G1_REG_INTERRUPT_DEC_TIMEOUT		BIT(18)
+-#define     G1_REG_INTERRUPT_DEC_SLICE_INT		BIT(17)
+-#define     G1_REG_INTERRUPT_DEC_ERROR_INT		BIT(16)
+-#define     G1_REG_INTERRUPT_DEC_ASO_INT		BIT(15)
+-#define     G1_REG_INTERRUPT_DEC_BUFFER_INT		BIT(14)
+-#define     G1_REG_INTERRUPT_DEC_BUS_INT		BIT(13)
+-#define     G1_REG_INTERRUPT_DEC_RDY_INT		BIT(12)
+-#define     G1_REG_INTERRUPT_DEC_IRQ			BIT(8)
+-#define     G1_REG_INTERRUPT_DEC_IRQ_DIS		BIT(4)
+-#define     G1_REG_INTERRUPT_DEC_E			BIT(0)
++#define G1_REG_INTERRUPT			G1_SWREG(1)
++#define     G1_REG_INTERRUPT_DEC_PIC_INF	BIT(24)
++#define     G1_REG_INTERRUPT_DEC_TIMEOUT	BIT(18)
++#define     G1_REG_INTERRUPT_DEC_SLICE_INT	BIT(17)
++#define     G1_REG_INTERRUPT_DEC_ERROR_INT	BIT(16)
++#define     G1_REG_INTERRUPT_DEC_ASO_INT	BIT(15)
++#define     G1_REG_INTERRUPT_DEC_BUFFER_INT	BIT(14)
++#define     G1_REG_INTERRUPT_DEC_BUS_INT	BIT(13)
++#define     G1_REG_INTERRUPT_DEC_RDY_INT	BIT(12)
++#define     G1_REG_INTERRUPT_DEC_IRQ		BIT(8)
++#define     G1_REG_INTERRUPT_DEC_IRQ_DIS	BIT(4)
++#define     G1_REG_INTERRUPT_DEC_E		BIT(0)
++
++#define g1_axi_rd_id			G1_DEC_REG(2, 24, 0xff)
++#define g1_timeout_e			G1_DEC_REG(2, 23, 0x01)
++#define g1_strswap32_e			G1_DEC_REG(2, 22, 0x01)
++#define g1_strendian_e			G1_DEC_REG(2, 21, 0x01)
++#define g1_inswap32_e			G1_DEC_REG(2, 20, 0x01)
++#define g1_outswap32_e			G1_DEC_REG(2, 19, 0x01)
++#define g1_data_disc_e			G1_DEC_REG(2, 18, 0x01)
++#define g1_out_tiled_e			G1_DEC_REG(2, 17, 0x01)
++#define g1_latency			G1_DEC_REG(2, 11, 0x3f)
++#define g1_clk_gate_e			G1_DEC_REG(2, 10, 0x01)
++#define g1_in_endian			G1_DEC_REG(2,  9, 0x01)
++#define g1_out_endian			G1_DEC_REG(2,  8, 0x01)
++#define g1_tiled_mode_lsb		G1_DEC_REG(2,  7, 0x01)
++#define g1_adv_pre_dis			G1_DEC_REG(2,  6, 0x01)
++#define g1_scmd_dis			G1_DEC_REG(2,  5, 0x01)
++#define g1_max_burst			G1_DEC_REG(2,  0, 0x1f)
++
++#define g1_dec_mode			G1_DEC_REG(3, 28, 0x0f)
++#define g1_rlc_mode_e			G1_DEC_REG(3, 27, 0x01)
++#define g1_skip_mode			G1_DEC_REG(3, 26, 0x01)
++#define g1_pic_interlace_e		G1_DEC_REG(3, 23, 0x01)
++#define g1_pic_fieldmode_e		G1_DEC_REG(3, 22, 0x01)
++#define g1_pic_b_e			G1_DEC_REG(3, 21, 0x01)
++#define g1_pic_inter_e			G1_DEC_REG(3, 20, 0x01)
++#define g1_pic_topfield_e		G1_DEC_REG(3, 19, 0x01)
++#define g1_fwd_interlace_e		G1_DEC_REG(3, 18, 0x01)
++#define g1_ref_topfield_e		G1_DEC_REG(3, 16, 0x01)
++#define g1_dec_out_dis			G1_DEC_REG(3, 15, 0x01)
++#define g1_filtering_dis		G1_DEC_REG(3, 14, 0x01)
++#define g1_webp_e			G1_DEC_REG(3, 13, 0x01)
++#define g1_write_mvs_e			G1_DEC_REG(3, 12, 0x01)
++#define g1_reftopfirst_e		G1_DEC_REG(3, 11, 0x01)
++#define g1_seq_mbaff_e			G1_DEC_REG(3, 10, 0x01)
++#define g1_picord_count_e		G1_DEC_REG(3,  9, 0x01)
++#define g1_dec_ahb_hclock_e		G1_DEC_REG(3,  8, 0x01)
++#define g1_dec_axi_wr_id		G1_DEC_REG(3,  0, 0xff)
++
++#define vp8_pic_mb_width		G1_DEC_REG(4, 23, 0x1ff)
++#define vp8_pic_mb_height_p		G1_DEC_REG(4, 11, 0xff)
++#define vp8_pic_mb_w_ext		G1_DEC_REG(4,  3, 0x07)
++#define vp8_pic_mb_h_ext		G1_DEC_REG(4,  0, 0x07)
++
++#define vp8_strm_start_bit		G1_DEC_REG(5, 26, 0x3f)
++#define vp8_strm1_start_bit		G1_DEC_REG(5, 18, 0x3f)
++#define vp8_boolean_value		G1_DEC_REG(5,  8, 0xff)
++#define vp8_boolean_range		G1_DEC_REG(5,  0, 0xff)
++
++#define vp8_stream_len_ext		G1_DEC_REG(6, 24, 0xff)
++#define vp8_stream_len			G1_DEC_REG(6,  0, 0xffffff)
++
++#define vp8_dct1_start_bit		G1_DEC_REG(7, 26, 0x3f)
++#define vp8_dct2_start_bit		G1_DEC_REG(7, 20, 0x3f)
++#define vp8_ch_mv_res			G1_DEC_REG(7, 13, 0x01)
++#define vp8_bilin_mc_e			G1_DEC_REG(7, 12, 0x01)
++#define vp8_init_dc_match0		G1_DEC_REG(7,  9, 0x07)
++#define vp8_init_dc_match1		G1_DEC_REG(7,  6, 0x07)
++
++#define vp8_coeffs_part_am		G1_DEC_REG(9, 24, 0x0f)
++#define vp8_stream1_len			G1_DEC_REG(9,  0, 0xffffff)
++
++#define vp8_segment_base		G1_DEC_REG(10, 0, 0xffffffff)
++#define vp8_segment_upd_e		G1_DEC_REG(10, 1, 0x01)
++#define vp8_segment_e			G1_DEC_REG(10, 0, 0x01)
++
++#define vp8_dct3_start_bit		G1_DEC_REG(11, 24, 0x3f)
++#define vp8_dct4_start_bit		G1_DEC_REG(11, 18, 0x3f)
++#define vp8_dct5_start_bit		G1_DEC_REG(11, 12, 0x3f)
++#define vp8_dct6_start_bit		G1_DEC_REG(11,  6, 0x3f)
++#define vp8_dct7_start_bit		G1_DEC_REG(11,  0, 0x3f)
++
++#define vp8_strm_base			G1_DEC_REG(12, 0, 0xffffffff)
++
++#define g1_dec_out_base			G1_DEC_REG(13, 0, 0xffffffff)
++#define g1_dpb_ilace_mode		G1_DEC_REG(13, 1, 0x01)
++
++#define g1_refer0_base			G1_DEC_REG(14, 0, 0xffffffff)
++#define g1_refer1_base			G1_DEC_REG(15, 0, 0xffffffff)
++#define g1_refer2_base			G1_DEC_REG(16, 0, 0xffffffff)
++#define g1_refer3_base			G1_DEC_REG(17, 0, 0xffffffff)
++#define g1_refer4_base			G1_DEC_REG(18, 0, 0xffffffff)
++#define g1_refer5_base			G1_DEC_REG(19, 0, 0xffffffff)
++
++#define vp8_refer4_base			G1_DEC_REG(18, 0, 0xffffffff)
++#define vp8_gref_sign_bias		G1_DEC_REG(18, 0, 0x01)
++
++#define vp8_refer5_base			G1_DEC_REG(19, 0, 0xffffffff)
++#define vp8_aref_sign_bias		G1_DEC_REG(19, 0, 0x01)
++
++#define vp8_dct_strm1_base		G1_DEC_REG(22, 0, 0xffffffff)
++#define vp8_dct_strm2_base		G1_DEC_REG(23, 0, 0xffffffff)
++#define vp8_dct_strm3_base		G1_DEC_REG(24, 0, 0xffffffff)
++#define vp8_dct_strm4_base		G1_DEC_REG(25, 0, 0xffffffff)
++#define vp8_dct_strm5_base		G1_DEC_REG(26, 0, 0xffffffff)
++#define vp8_bitpl_ctrl_base		G1_DEC_REG(27, 0, 0xffffffff)
++#define vp8_dct_strm6_base		G1_DEC_REG(28, 0, 0xffffffff)
++#define vp8_dct_strm7_base		G1_DEC_REG(29, 0, 0xffffffff)
++
++#define vp8_filt_type			G1_DEC_REG(30, 31, 0x01)
++#define vp8_filt_sharpness		G1_DEC_REG(30, 28, 0x07)
++#define vp8_filt_mb_adj_0		G1_DEC_REG(30, 21, 0x7f)
++#define vp8_filt_mb_adj_1		G1_DEC_REG(30, 14, 0x7f)
++#define vp8_filt_mb_adj_2		G1_DEC_REG(30,  7, 0x7f)
++#define vp8_filt_mb_adj_3		G1_DEC_REG(30,  0, 0x7f)
++
++#define vp8_filt_ref_adj_0		G1_DEC_REG(31, 21, 0x7f)
++#define vp8_filt_ref_adj_1		G1_DEC_REG(31, 14, 0x7f)
++#define vp8_filt_ref_adj_2		G1_DEC_REG(31,  7, 0x7f)
++#define vp8_filt_ref_adj_3		G1_DEC_REG(31,  0, 0x7f)
++
++#define vp8_filt_level_0		G1_DEC_REG(32, 18, 0x3f)
++#define vp8_filt_level_1		G1_DEC_REG(32, 12, 0x3f)
++#define vp8_filt_level_2		G1_DEC_REG(32,  6, 0x3f)
++#define vp8_filt_level_3		G1_DEC_REG(32,  0, 0x3f)
++
++#define vp8_quant_delta_0		G1_DEC_REG(33, 27, 0x1f)
++#define vp8_quant_delta_1		G1_DEC_REG(33, 22, 0x1f)
++#define vp8_quant_0			G1_DEC_REG(33, 11, 0x7f)
++#define vp8_quant_1			G1_DEC_REG(33,  0, 0x7f)
++
++#define vp8_pred_bc_tap_0_3		G1_DEC_REG(34, 22, 0x3ff)
++#define vp8_pred_bc_tap_1_0		G1_DEC_REG(34, 12, 0x3ff)
++#define vp8_pred_bc_tap_1_1		G1_DEC_REG(34,  2, 0x3ff)
++
++#define vp8_pred_bc_tap_1_2		G1_DEC_REG(35, 22, 0x3ff)
++#define vp8_pred_bc_tap_1_3		G1_DEC_REG(35, 12, 0x3ff)
++#define vp8_pred_bc_tap_2_0		G1_DEC_REG(35,  2, 0x3ff)
++
++#define vp8_pred_bc_tap_2_1		G1_DEC_REG(36, 22, 0x3ff)
++#define vp8_pred_bc_tap_2_2		G1_DEC_REG(36, 12, 0x3ff)
++#define vp8_pred_bc_tap_2_3		G1_DEC_REG(36,  2, 0x3ff)
++
++#define vp8_pred_bc_tap_3_0		G1_DEC_REG(37, 22, 0x3ff)
++#define vp8_pred_bc_tap_3_1		G1_DEC_REG(37, 12, 0x3ff)
++#define vp8_pred_bc_tap_3_2		G1_DEC_REG(37,  2, 0x3ff)
++
++#define vp8_pred_bc_tap_3_3		G1_DEC_REG(38, 22, 0x3ff)
++#define vp8_pred_bc_tap_4_0		G1_DEC_REG(38, 12, 0x3ff)
++#define vp8_pred_bc_tap_4_1		G1_DEC_REG(38,  2, 0x3ff)
++
++#define vp8_pred_bc_tap_4_2		G1_DEC_REG(39, 22, 0x3ff)
++#define vp8_pred_bc_tap_4_3		G1_DEC_REG(39, 12, 0x3ff)
++#define vp8_pred_bc_tap_5_0		G1_DEC_REG(39,  2, 0x3ff)
++
++#define g1_qtable_base			G1_DEC_REG(40, 0, 0xffffffff)
++
++#define g1_dir_mv_base			G1_DEC_REG(41, 0, 0xffffffff)
++
++#define vp8_pred_bc_tap_5_1		G1_DEC_REG(42, 22, 0x3ff)
++#define vp8_pred_bc_tap_5_2		G1_DEC_REG(42, 12, 0x3ff)
++#define vp8_pred_bc_tap_5_3		G1_DEC_REG(42,  2, 0x3ff)
++
++#define vp8_pred_bc_tap_6_0		G1_DEC_REG(43, 22, 0x3ff)
++#define vp8_pred_bc_tap_6_1		G1_DEC_REG(43, 12, 0x3ff)
++#define vp8_pred_bc_tap_6_2		G1_DEC_REG(43,  2, 0x3ff)
++
++#define vp8_pred_bc_tap_6_3		G1_DEC_REG(44, 22, 0x3ff)
++#define vp8_pred_bc_tap_7_0		G1_DEC_REG(44, 12, 0x3ff)
++#define vp8_pred_bc_tap_7_1		G1_DEC_REG(44,  2, 0x3ff)
++
++#define vp8_pred_bc_tap_7_2		G1_DEC_REG(45, 22, 0x3ff)
++#define vp8_pred_bc_tap_7_3		G1_DEC_REG(45, 12, 0x3ff)
++#define vp8_pred_tap_2_m1		G1_DEC_REG(45, 10, 0x03)
++#define vp8_pred_tap_2_4		G1_DEC_REG(45,  8, 0x03)
++#define vp8_pred_tap_4_m1		G1_DEC_REG(45,  6, 0x03)
++#define vp8_pred_tap_4_4		G1_DEC_REG(45,  4, 0x03)
++#define vp8_pred_tap_6_m1		G1_DEC_REG(45,  2, 0x03)
++#define vp8_pred_tap_6_4		G1_DEC_REG(45,  0, 0x03)
++
++#define vp8_quant_delta_2		G1_DEC_REG(46, 27, 0x1f)
++#define vp8_quant_delta_3		G1_DEC_REG(46, 22, 0x1f)
++#define vp8_quant_2			G1_DEC_REG(46, 11, 0x7ff)
++#define vp8_quant_3			G1_DEC_REG(46,  0, 0x7ff)
++
++#define vp8_quant_delta_4		G1_DEC_REG(47, 27, 0x1f)
++#define vp8_quant_4			G1_DEC_REG(47, 11, 0x7ff)
++#define vp8_quant_5			G1_DEC_REG(47,  0, 0x7ff)
++
++#define vp8_pred_bc_tap_0_0		G1_DEC_REG(49, 22, 0x3ff)
++#define vp8_pred_bc_tap_0_1		G1_DEC_REG(49, 12, 0x3ff)
++#define vp8_pred_bc_tap_0_2		G1_DEC_REG(49,  2, 0x3ff)
++
+ #define G1_REG_CONFIG					0x008
+ #define     G1_REG_CONFIG_DEC_AXI_RD_ID(x)		(((x) & 0xff) << 24)
+ #define     G1_REG_CONFIG_DEC_TIMEOUT_E			BIT(23)
+diff --git a/drivers/media/platform/verisilicon/hantro_g1_vp8_dec.c b/drivers/media/platform/verisilicon/hantro_g1_vp8_dec.c
+index 2a33aafde2638..1dc3cc721a7a4 100644
+--- a/drivers/media/platform/verisilicon/hantro_g1_vp8_dec.c
++++ b/drivers/media/platform/verisilicon/hantro_g1_vp8_dec.c
+@@ -15,119 +15,6 @@
+ #include "hantro.h"
+ #include "hantro_g1_regs.h"
+ 
+-/* DCT partition base address regs */
+-static const struct hantro_reg vp8_dec_dct_base[8] = {
+-	{ G1_REG_ADDR_STR, 0, 0xffffffff },
+-	{ G1_REG_ADDR_REF(8), 0, 0xffffffff },
+-	{ G1_REG_ADDR_REF(9), 0, 0xffffffff },
+-	{ G1_REG_ADDR_REF(10), 0, 0xffffffff },
+-	{ G1_REG_ADDR_REF(11), 0, 0xffffffff },
+-	{ G1_REG_ADDR_REF(12), 0, 0xffffffff },
+-	{ G1_REG_ADDR_REF(14), 0, 0xffffffff },
+-	{ G1_REG_ADDR_REF(15), 0, 0xffffffff },
+-};
+-
+-/* Loop filter level regs */
+-static const struct hantro_reg vp8_dec_lf_level[4] = {
+-	{ G1_REG_REF_PIC(2), 18, 0x3f },
+-	{ G1_REG_REF_PIC(2), 12, 0x3f },
+-	{ G1_REG_REF_PIC(2), 6, 0x3f },
+-	{ G1_REG_REF_PIC(2), 0, 0x3f },
+-};
+-
+-/* Macroblock loop filter level adjustment regs */
+-static const struct hantro_reg vp8_dec_mb_adj[4] = {
+-	{ G1_REG_REF_PIC(0), 21, 0x7f },
+-	{ G1_REG_REF_PIC(0), 14, 0x7f },
+-	{ G1_REG_REF_PIC(0), 7, 0x7f },
+-	{ G1_REG_REF_PIC(0), 0, 0x7f },
+-};
+-
+-/* Reference frame adjustment regs */
+-static const struct hantro_reg vp8_dec_ref_adj[4] = {
+-	{ G1_REG_REF_PIC(1), 21, 0x7f },
+-	{ G1_REG_REF_PIC(1), 14, 0x7f },
+-	{ G1_REG_REF_PIC(1), 7, 0x7f },
+-	{ G1_REG_REF_PIC(1), 0, 0x7f },
+-};
+-
+-/* Quantizer */
+-static const struct hantro_reg vp8_dec_quant[4] = {
+-	{ G1_REG_REF_PIC(3), 11, 0x7ff },
+-	{ G1_REG_REF_PIC(3), 0, 0x7ff },
+-	{ G1_REG_BD_REF_PIC(4), 11, 0x7ff },
+-	{ G1_REG_BD_REF_PIC(4), 0, 0x7ff },
+-};
+-
+-/* Quantizer delta regs */
+-static const struct hantro_reg vp8_dec_quant_delta[5] = {
+-	{ G1_REG_REF_PIC(3), 27, 0x1f },
+-	{ G1_REG_REF_PIC(3), 22, 0x1f },
+-	{ G1_REG_BD_REF_PIC(4), 27, 0x1f },
+-	{ G1_REG_BD_REF_PIC(4), 22, 0x1f },
+-	{ G1_REG_BD_P_REF_PIC, 27, 0x1f },
+-};
+-
+-/* DCT partition start bits regs */
+-static const struct hantro_reg vp8_dec_dct_start_bits[8] = {
+-	{ G1_REG_DEC_CTRL2, 26, 0x3f }, { G1_REG_DEC_CTRL4, 26, 0x3f },
+-	{ G1_REG_DEC_CTRL4, 20, 0x3f }, { G1_REG_DEC_CTRL7, 24, 0x3f },
+-	{ G1_REG_DEC_CTRL7, 18, 0x3f }, { G1_REG_DEC_CTRL7, 12, 0x3f },
+-	{ G1_REG_DEC_CTRL7, 6, 0x3f },  { G1_REG_DEC_CTRL7, 0, 0x3f },
+-};
+-
+-/* Precision filter tap regs */
+-static const struct hantro_reg vp8_dec_pred_bc_tap[8][4] = {
+-	{
+-		{ G1_REG_PRED_FLT, 22, 0x3ff },
+-		{ G1_REG_PRED_FLT, 12, 0x3ff },
+-		{ G1_REG_PRED_FLT, 2, 0x3ff },
+-		{ G1_REG_REF_PIC(4), 22, 0x3ff },
+-	},
+-	{
+-		{ G1_REG_REF_PIC(4), 12, 0x3ff },
+-		{ G1_REG_REF_PIC(4), 2, 0x3ff },
+-		{ G1_REG_REF_PIC(5), 22, 0x3ff },
+-		{ G1_REG_REF_PIC(5), 12, 0x3ff },
+-	},
+-	{
+-		{ G1_REG_REF_PIC(5), 2, 0x3ff },
+-		{ G1_REG_REF_PIC(6), 22, 0x3ff },
+-		{ G1_REG_REF_PIC(6), 12, 0x3ff },
+-		{ G1_REG_REF_PIC(6), 2, 0x3ff },
+-	},
+-	{
+-		{ G1_REG_REF_PIC(7), 22, 0x3ff },
+-		{ G1_REG_REF_PIC(7), 12, 0x3ff },
+-		{ G1_REG_REF_PIC(7), 2, 0x3ff },
+-		{ G1_REG_LT_REF, 22, 0x3ff },
+-	},
+-	{
+-		{ G1_REG_LT_REF, 12, 0x3ff },
+-		{ G1_REG_LT_REF, 2, 0x3ff },
+-		{ G1_REG_VALID_REF, 22, 0x3ff },
+-		{ G1_REG_VALID_REF, 12, 0x3ff },
+-	},
+-	{
+-		{ G1_REG_VALID_REF, 2, 0x3ff },
+-		{ G1_REG_BD_REF_PIC(0), 22, 0x3ff },
+-		{ G1_REG_BD_REF_PIC(0), 12, 0x3ff },
+-		{ G1_REG_BD_REF_PIC(0), 2, 0x3ff },
+-	},
+-	{
+-		{ G1_REG_BD_REF_PIC(1), 22, 0x3ff },
+-		{ G1_REG_BD_REF_PIC(1), 12, 0x3ff },
+-		{ G1_REG_BD_REF_PIC(1), 2, 0x3ff },
+-		{ G1_REG_BD_REF_PIC(2), 22, 0x3ff },
+-	},
+-	{
+-		{ G1_REG_BD_REF_PIC(2), 12, 0x3ff },
+-		{ G1_REG_BD_REF_PIC(2), 2, 0x3ff },
+-		{ G1_REG_BD_REF_PIC(3), 22, 0x3ff },
+-		{ G1_REG_BD_REF_PIC(3), 12, 0x3ff },
+-	},
+-};
+-
+ /*
+  * Set loop filters
+  */
+@@ -136,36 +23,51 @@ static void cfg_lf(struct hantro_ctx *ctx,
  {
- 	struct hantro_dev *vpu = ctx->dev;
+ 	const struct v4l2_vp8_segment *seg = &hdr->segment;
+ 	const struct v4l2_vp8_loop_filter *lf = &hdr->lf;
+-	struct hantro_dev *vpu = ctx->dev;
+ 	unsigned int i;
+-	u32 reg;
++
++	static const struct hantro_reg vp8_dec_lf_level[] = {
++		vp8_filt_level_0,
++		vp8_filt_level_1,
++		vp8_filt_level_2,
++		vp8_filt_level_3,
++	};
++
++	static const struct hantro_reg vp8_dec_mb_adj[] = {
++		vp8_filt_mb_adj_0,
++		vp8_filt_mb_adj_1,
++		vp8_filt_mb_adj_2,
++		vp8_filt_mb_adj_3,
++	};
++
++	static const struct hantro_reg vp8_dec_ref_adj[] = {
++		vp8_filt_ref_adj_0,
++		vp8_filt_ref_adj_1,
++		vp8_filt_ref_adj_2,
++		vp8_filt_ref_adj_3
++	};
  
--	__iowrite32_copy(vpu->dec_base, ctx->regs_mem, 56);
-+	__iowrite32_copy(vpu->dec_base, ctx->regs_mem, 93);
+ 	if (!(seg->flags & V4L2_VP8_SEGMENT_FLAG_ENABLED)) {
+-		hantro_reg_write(vpu, &vp8_dec_lf_level[0], lf->level);
++		vsi_write_reg(ctx, &vp8_dec_lf_level[0], lf->level);
+ 	} else if (seg->flags & V4L2_VP8_SEGMENT_FLAG_DELTA_VALUE_MODE) {
+ 		for (i = 0; i < 4; i++) {
+ 			u32 lf_level = clamp(lf->level + seg->lf_update[i],
+ 					     0, 63);
  
- 	vdpu_write(vpu, G1_REG_INTERRUPT_DEC_E, G1_REG_INTERRUPT);
+-			hantro_reg_write(vpu, &vp8_dec_lf_level[i], lf_level);
++			vsi_write_reg(ctx, &vp8_dec_lf_level[i], lf_level);
+ 		}
+ 	} else {
+ 		for (i = 0; i < 4; i++)
+-			hantro_reg_write(vpu, &vp8_dec_lf_level[i],
+-					 seg->lf_update[i]);
++			vsi_write_reg(ctx, &vp8_dec_lf_level[i], seg->lf_update[i]);
+ 	}
+ 
+-	reg = G1_REG_REF_PIC_FILT_SHARPNESS(lf->sharpness_level);
++	vsi_write_reg(ctx, &vp8_filt_sharpness, lf->sharpness_level);
+ 	if (lf->flags & V4L2_VP8_LF_FILTER_TYPE_SIMPLE)
+-		reg |= G1_REG_REF_PIC_FILT_TYPE_E;
+-	vdpu_write_relaxed(vpu, reg, G1_REG_REF_PIC(0));
++		vsi_write_reg(ctx, &vp8_filt_type, 1);
+ 
+ 	if (lf->flags & V4L2_VP8_LF_ADJ_ENABLE) {
+ 		for (i = 0; i < 4; i++) {
+-			hantro_reg_write(vpu, &vp8_dec_mb_adj[i],
+-					 lf->mb_mode_delta[i]);
+-			hantro_reg_write(vpu, &vp8_dec_ref_adj[i],
+-					 lf->ref_frm_delta[i]);
++			vsi_write_reg(ctx, &vp8_dec_mb_adj[i], lf->mb_mode_delta[i]);
++			vsi_write_reg(ctx, &vp8_dec_ref_adj[i], lf->ref_frm_delta[i]);
+ 		}
+ 	}
+ }
+@@ -178,29 +80,42 @@ static void cfg_qp(struct hantro_ctx *ctx,
+ {
+ 	const struct v4l2_vp8_quantization *q = &hdr->quant;
+ 	const struct v4l2_vp8_segment *seg = &hdr->segment;
+-	struct hantro_dev *vpu = ctx->dev;
+ 	unsigned int i;
+ 
++	static const struct hantro_reg vp8_dec_quant[] = {
++		vp8_quant_0,
++		vp8_quant_1,
++		vp8_quant_2,
++		vp8_quant_3,
++	};
++
++	static const struct hantro_reg vp8_dec_quant_delta[] = {
++		vp8_quant_delta_0,
++		vp8_quant_delta_1,
++		vp8_quant_delta_2,
++		vp8_quant_delta_3,
++		vp8_quant_delta_4
++	};
++
+ 	if (!(seg->flags & V4L2_VP8_SEGMENT_FLAG_ENABLED)) {
+-		hantro_reg_write(vpu, &vp8_dec_quant[0], q->y_ac_qi);
++		vsi_write_reg(ctx, &vp8_dec_quant[0], q->y_ac_qi);
+ 	} else if (seg->flags & V4L2_VP8_SEGMENT_FLAG_DELTA_VALUE_MODE) {
+ 		for (i = 0; i < 4; i++) {
+ 			u32 quant = clamp(q->y_ac_qi + seg->quant_update[i],
+ 					  0, 127);
+ 
+-			hantro_reg_write(vpu, &vp8_dec_quant[i], quant);
++			vsi_write_reg(ctx, &vp8_dec_quant[i], quant);
+ 		}
+ 	} else {
+ 		for (i = 0; i < 4; i++)
+-			hantro_reg_write(vpu, &vp8_dec_quant[i],
+-					 seg->quant_update[i]);
++			vsi_write_reg(ctx, &vp8_dec_quant[i], seg->quant_update[i]);
+ 	}
+ 
+-	hantro_reg_write(vpu, &vp8_dec_quant_delta[0], q->y_dc_delta);
+-	hantro_reg_write(vpu, &vp8_dec_quant_delta[1], q->y2_dc_delta);
+-	hantro_reg_write(vpu, &vp8_dec_quant_delta[2], q->y2_ac_delta);
+-	hantro_reg_write(vpu, &vp8_dec_quant_delta[3], q->uv_dc_delta);
+-	hantro_reg_write(vpu, &vp8_dec_quant_delta[4], q->uv_ac_delta);
++	vsi_write_reg(ctx, &vp8_dec_quant_delta[0], q->y_dc_delta);
++	vsi_write_reg(ctx, &vp8_dec_quant_delta[1], q->y2_dc_delta);
++	vsi_write_reg(ctx, &vp8_dec_quant_delta[2], q->y2_ac_delta);
++	vsi_write_reg(ctx, &vp8_dec_quant_delta[3], q->uv_dc_delta);
++	vsi_write_reg(ctx, &vp8_dec_quant_delta[4], q->uv_ac_delta);
+ }
+ 
+ /*
+@@ -231,17 +146,37 @@ static void cfg_qp(struct hantro_ctx *ctx,
+ static void cfg_parts(struct hantro_ctx *ctx,
+ 		      const struct v4l2_ctrl_vp8_frame *hdr)
+ {
+-	struct hantro_dev *vpu = ctx->dev;
+ 	struct vb2_v4l2_buffer *vb2_src;
+ 	u32 first_part_offset = V4L2_VP8_FRAME_IS_KEY_FRAME(hdr) ? 10 : 3;
+ 	u32 mb_size, mb_offset_bytes, mb_offset_bits, mb_start_bits;
+ 	u32 dct_size_part_size, dct_part_offset;
+-	struct hantro_reg reg;
+ 	dma_addr_t src_dma;
+ 	u32 dct_part_total_len = 0;
+ 	u32 count = 0;
+ 	unsigned int i;
+ 
++	static const struct hantro_reg vp8_dec_dct_base[] = {
++		vp8_strm_base,
++		vp8_dct_strm1_base,
++		vp8_dct_strm2_base,
++		vp8_dct_strm3_base,
++		vp8_dct_strm4_base,
++		vp8_dct_strm5_base,
++		vp8_dct_strm6_base,
++		vp8_dct_strm7_base,
++	};
++
++	static const struct hantro_reg vp8_dec_dct_start_bits[] = {
++		vp8_strm_start_bit,
++		vp8_dct1_start_bit,
++		vp8_dct2_start_bit,
++		vp8_dct3_start_bit,
++		vp8_dct4_start_bit,
++		vp8_dct5_start_bit,
++		vp8_dct6_start_bit,
++		vp8_dct7_start_bit,
++	};
++
+ 	vb2_src = hantro_get_src_buf(ctx);
+ 	src_dma = vb2_dma_contig_plane_dma_addr(&vb2_src->vb2_buf, 0);
+ 
+@@ -266,20 +201,14 @@ static void cfg_parts(struct hantro_ctx *ctx,
+ 		  (mb_offset_bytes & DEC_8190_ALIGN_MASK);
+ 
+ 	/* Macroblock data aligned base addr */
+-	vdpu_write_relaxed(vpu, (mb_offset_bytes & (~DEC_8190_ALIGN_MASK))
+-				+ src_dma, G1_REG_ADDR_REF(13));
++	vsi_write_reg(ctx, &vp8_bitpl_ctrl_base,
++		      (mb_offset_bytes & (~DEC_8190_ALIGN_MASK)) + src_dma);
+ 
+ 	/* Macroblock data start bits */
+-	reg.base = G1_REG_DEC_CTRL2;
+-	reg.mask = 0x3f;
+-	reg.shift = 18;
+-	hantro_reg_write(vpu, &reg, mb_start_bits);
++	vsi_write_reg(ctx, &vp8_strm1_start_bit, mb_start_bits);
+ 
+ 	/* Macroblock aligned data length */
+-	reg.base = G1_REG_DEC_CTRL6;
+-	reg.mask = 0x3fffff;
+-	reg.shift = 0;
+-	hantro_reg_write(vpu, &reg, mb_size + 1);
++	vsi_write_reg(ctx, &vp8_stream1_len, mb_size + 1);
+ 
+ 	/*
+ 	 * Calculate DCT partition info
+@@ -297,26 +226,21 @@ static void cfg_parts(struct hantro_ctx *ctx,
+ 	dct_part_total_len += (dct_part_offset & DEC_8190_ALIGN_MASK);
+ 
+ 	/* Number of DCT partitions */
+-	reg.base = G1_REG_DEC_CTRL6;
+-	reg.mask = 0xf;
+-	reg.shift = 24;
+-	hantro_reg_write(vpu, &reg, hdr->num_dct_parts - 1);
++	vsi_write_reg(ctx, &vp8_coeffs_part_am, hdr->num_dct_parts - 1);
+ 
+ 	/* DCT partition length */
+-	vdpu_write_relaxed(vpu,
+-			   G1_REG_DEC_CTRL3_STREAM_LEN(dct_part_total_len),
+-			   G1_REG_DEC_CTRL3);
++	vsi_write_reg(ctx, &vp8_stream_len, dct_part_total_len);
+ 
+ 	/* DCT partitions base address */
+ 	for (i = 0; i < hdr->num_dct_parts; i++) {
+ 		u32 byte_offset = dct_part_offset + dct_size_part_size + count;
+-		u32 base_addr = byte_offset + src_dma;
++		dma_addr_t base_addr = byte_offset + src_dma;
+ 
+-		hantro_reg_write(vpu, &vp8_dec_dct_base[i],
+-				 base_addr & (~DEC_8190_ALIGN_MASK));
++		vsi_write_reg(ctx, &vp8_dec_dct_base[i],
++			      base_addr & (~DEC_8190_ALIGN_MASK));
+ 
+-		hantro_reg_write(vpu, &vp8_dec_dct_start_bits[i],
+-				 (byte_offset & DEC_8190_ALIGN_MASK) * 8);
++		vsi_write_reg(ctx, &vp8_dec_dct_start_bits[i],
++			      (byte_offset & DEC_8190_ALIGN_MASK) * 8);
+ 
+ 		count += hdr->dct_part_sizes[i];
+ 	}
+@@ -329,40 +253,85 @@ static void cfg_parts(struct hantro_ctx *ctx,
+ static void cfg_tap(struct hantro_ctx *ctx,
+ 		    const struct v4l2_ctrl_vp8_frame *hdr)
+ {
+-	struct hantro_dev *vpu = ctx->dev;
+-	struct hantro_reg reg;
+-	u32 val = 0;
+ 	int i, j;
+ 
+-	reg.base = G1_REG_BD_REF_PIC(3);
+-	reg.mask = 0xf;
++	/* Precision filter tap regs */
++	static const struct hantro_reg vp8_dec_pred_bc_tap[8][4] = {
++	{
++		vp8_pred_bc_tap_0_0,
++		vp8_pred_bc_tap_0_1,
++		vp8_pred_bc_tap_0_2,
++		vp8_pred_bc_tap_0_3,
++	},
++	{
++		vp8_pred_bc_tap_1_0,
++		vp8_pred_bc_tap_1_1,
++		vp8_pred_bc_tap_1_2,
++		vp8_pred_bc_tap_1_3,
++	},
++	{
++		vp8_pred_bc_tap_2_0,
++		vp8_pred_bc_tap_2_1,
++		vp8_pred_bc_tap_2_2,
++		vp8_pred_bc_tap_2_3,
++	},
++	{
++		vp8_pred_bc_tap_3_0,
++		vp8_pred_bc_tap_3_1,
++		vp8_pred_bc_tap_3_2,
++		vp8_pred_bc_tap_3_3,
++	},
++	{
++		vp8_pred_bc_tap_4_0,
++		vp8_pred_bc_tap_4_1,
++		vp8_pred_bc_tap_4_2,
++		vp8_pred_bc_tap_4_3,
++	},
++	{
++		vp8_pred_bc_tap_5_0,
++		vp8_pred_bc_tap_5_1,
++		vp8_pred_bc_tap_5_2,
++		vp8_pred_bc_tap_5_3,
++	},
++	{
++		vp8_pred_bc_tap_6_0,
++		vp8_pred_bc_tap_6_1,
++		vp8_pred_bc_tap_6_2,
++		vp8_pred_bc_tap_6_3,
++	},
++	{
++		vp8_pred_bc_tap_7_0,
++		vp8_pred_bc_tap_7_1,
++		vp8_pred_bc_tap_7_2,
++		vp8_pred_bc_tap_7_3,
++	},
++	};
++
+ 
+ 	if ((hdr->version & 0x03) != 0)
+ 		return; /* Tap filter not used. */
+ 
+ 	for (i = 0; i < 8; i++) {
+-		val = (hantro_vp8_dec_mc_filter[i][0] << 2) |
+-		       hantro_vp8_dec_mc_filter[i][5];
+-
+ 		for (j = 0; j < 4; j++)
+-			hantro_reg_write(vpu, &vp8_dec_pred_bc_tap[i][j],
+-					 hantro_vp8_dec_mc_filter[i][j + 1]);
++			vsi_write_reg(ctx, &vp8_dec_pred_bc_tap[i][j],
++				      hantro_vp8_dec_mc_filter[i][j + 1]);
+ 
+ 		switch (i) {
+ 		case 2:
+-			reg.shift = 8;
++			vsi_write_reg(ctx, &vp8_pred_tap_2_m1, hantro_vp8_dec_mc_filter[i][0]);
++			vsi_write_reg(ctx, &vp8_pred_tap_2_4, hantro_vp8_dec_mc_filter[i][5]);
+ 			break;
+ 		case 4:
+-			reg.shift = 4;
++			vsi_write_reg(ctx, &vp8_pred_tap_4_m1, hantro_vp8_dec_mc_filter[i][0]);
++			vsi_write_reg(ctx, &vp8_pred_tap_4_4, hantro_vp8_dec_mc_filter[i][5]);
+ 			break;
+ 		case 6:
+-			reg.shift = 0;
++			vsi_write_reg(ctx, &vp8_pred_tap_6_m1, hantro_vp8_dec_mc_filter[i][0]);
++			vsi_write_reg(ctx, &vp8_pred_tap_6_4, hantro_vp8_dec_mc_filter[i][5]);
+ 			break;
+ 		default:
+ 			continue;
+ 		}
+-
+-		hantro_reg_write(vpu, &reg, val);
+ 	}
+ }
+ 
+@@ -370,7 +339,6 @@ static void cfg_ref(struct hantro_ctx *ctx,
+ 		    const struct v4l2_ctrl_vp8_frame *hdr,
+ 		    struct vb2_v4l2_buffer *vb2_dst)
+ {
+-	struct hantro_dev *vpu = ctx->dev;
+ 	struct hantro_decoded_buffer *ref;
+ 	dma_addr_t addr;
+ 
+@@ -382,7 +350,7 @@ static void cfg_ref(struct hantro_ctx *ctx,
+ 	} else {
+ 		addr = ref->luma_addr;
+ 	}
+-	vdpu_write_relaxed(vpu, addr, G1_REG_ADDR_REF(0));
++	vsi_write_reg(ctx, &g1_refer0_base, addr);
+ 
+ 	ref = hantro_get_ref(ctx, hdr->golden_frame_ts);
+ 	if (!ref && hdr->golden_frame_ts)
+@@ -392,9 +360,10 @@ static void cfg_ref(struct hantro_ctx *ctx,
+ 		addr = vb2_dma_contig_plane_dma_addr(&vb2_dst->vb2_buf, 0);
+ 	else
+ 		addr = ref->luma_addr;
++	vsi_write_reg(ctx, &g1_refer4_base, addr);
++
+ 	if (hdr->flags & V4L2_VP8_FRAME_FLAG_SIGN_BIAS_GOLDEN)
+-		addr |= G1_REG_ADDR_REF_TOPC_E;
+-	vdpu_write_relaxed(vpu, addr, G1_REG_ADDR_REF(4));
++		vsi_write_reg(ctx, &vp8_gref_sign_bias, 1);
+ 
+ 	ref = hantro_get_ref(ctx, hdr->alt_frame_ts);
+ 	if (!ref && hdr->alt_frame_ts)
+@@ -404,10 +373,10 @@ static void cfg_ref(struct hantro_ctx *ctx,
+ 		addr = vb2_dma_contig_plane_dma_addr(&vb2_dst->vb2_buf, 0);
+ 	else
+ 		addr = ref->luma_addr;
++	vsi_write_reg(ctx, &g1_refer5_base, addr);
+ 
+ 	if (hdr->flags & V4L2_VP8_FRAME_FLAG_SIGN_BIAS_ALT)
+-		addr |= G1_REG_ADDR_REF_TOPC_E;
+-	vdpu_write_relaxed(vpu, addr, G1_REG_ADDR_REF(5));
++		vsi_write_reg(ctx, &vp8_aref_sign_bias, 1);
+ }
+ 
+ static void cfg_buffers(struct hantro_ctx *ctx,
+@@ -415,40 +384,36 @@ static void cfg_buffers(struct hantro_ctx *ctx,
+ 			struct vb2_v4l2_buffer *vb2_dst)
+ {
+ 	const struct v4l2_vp8_segment *seg = &hdr->segment;
+-	struct hantro_dev *vpu = ctx->dev;
+ 	struct hantro_decoded_buffer *ref;
+-	u32 reg;
+ 
+ 	/* Set probability table buffer address */
+-	vdpu_write_relaxed(vpu, ctx->vp8_dec.prob_tbl.dma,
+-			   G1_REG_ADDR_QTABLE);
++	vsi_write_reg(ctx, &g1_qtable_base, ctx->vp8_dec.prob_tbl.dma);
+ 
+ 	/* Set segment map address */
+-	reg = G1_REG_FWD_PIC1_SEGMENT_BASE(ctx->vp8_dec.segment_map.dma);
++	vsi_write_reg(ctx, &vp8_segment_base, ctx->vp8_dec.segment_map.dma);
+ 	if (seg->flags & V4L2_VP8_SEGMENT_FLAG_ENABLED) {
+-		reg |= G1_REG_FWD_PIC1_SEGMENT_E;
++		vsi_write_reg(ctx, &vp8_segment_e, 1);
+ 		if (seg->flags & V4L2_VP8_SEGMENT_FLAG_UPDATE_MAP)
+-			reg |= G1_REG_FWD_PIC1_SEGMENT_UPD_E;
++			vsi_write_reg(ctx, &vp8_segment_upd_e, 1);
+ 	}
+-	vdpu_write_relaxed(vpu, reg, G1_REG_FWD_PIC(0));
+ 
+ 	ref = vb2_to_hantro_decoded_buf(&vb2_dst->vb2_buf);
+ 	ref->luma_addr = hantro_get_dec_buf_addr(ctx, &vb2_dst->vb2_buf);
+-	vdpu_write_relaxed(vpu, ref->luma_addr, G1_REG_ADDR_DST);
++	vsi_write_reg(ctx, &g1_dec_out_base, ref->luma_addr);
+ }
+ 
+ int hantro_g1_vp8_dec_run(struct hantro_ctx *ctx)
+ {
+ 	const struct v4l2_ctrl_vp8_frame *hdr;
+-	struct hantro_dev *vpu = ctx->dev;
+ 	struct vb2_v4l2_buffer *vb2_dst;
+ 	size_t height = ctx->dst_fmt.height;
+ 	size_t width = ctx->dst_fmt.width;
+ 	u32 mb_width, mb_height;
+-	u32 reg;
+ 
+ 	hantro_start_prepare_run(ctx);
+ 
++	g1_dec_prepare_config(ctx);
++
+ 	hdr = hantro_get_ctrl(ctx, V4L2_CID_STATELESS_VP8_FRAME);
+ 	if (WARN_ON(!hdr)) {
+ 		hantro_abort_prepare_run(ctx);
+@@ -462,47 +427,40 @@ int hantro_g1_vp8_dec_run(struct hantro_ctx *ctx)
+ 
+ 	hantro_vp8_prob_update(ctx, hdr);
+ 
+-	reg = G1_REG_CONFIG_DEC_TIMEOUT_E |
+-	      G1_REG_CONFIG_DEC_STRENDIAN_E |
+-	      G1_REG_CONFIG_DEC_INSWAP32_E |
+-	      G1_REG_CONFIG_DEC_STRSWAP32_E |
+-	      G1_REG_CONFIG_DEC_OUTSWAP32_E |
+-	      G1_REG_CONFIG_DEC_CLK_GATE_E |
+-	      G1_REG_CONFIG_DEC_IN_ENDIAN |
+-	      G1_REG_CONFIG_DEC_OUT_ENDIAN |
+-	      G1_REG_CONFIG_DEC_MAX_BURST(16);
+-	vdpu_write_relaxed(vpu, reg, G1_REG_CONFIG);
+-
+-	reg = G1_REG_DEC_CTRL0_DEC_MODE(10) |
+-	      G1_REG_DEC_CTRL0_DEC_AXI_AUTO;
++	vsi_write_reg(ctx, &g1_timeout_e, 1);
++	vsi_write_reg(ctx, &g1_strendian_e, 1);
++	vsi_write_reg(ctx, &g1_inswap32_e, 1);
++	vsi_write_reg(ctx, &g1_strswap32_e, 1);
++	vsi_write_reg(ctx, &g1_outswap32_e, 1);
++	vsi_write_reg(ctx, &g1_clk_gate_e, 1);
++	vsi_write_reg(ctx, &g1_in_endian, 1);
++	vsi_write_reg(ctx, &g1_out_endian, 1);
++	vsi_write_reg(ctx, &g1_max_burst, 16);
++
++	vsi_write_reg(ctx, &g1_dec_mode, G1_DEC_MODE_VP8);
++	vsi_write_reg(ctx, &g1_dec_axi_wr_id, 0xff);
++
+ 	if (!V4L2_VP8_FRAME_IS_KEY_FRAME(hdr))
+-		reg |= G1_REG_DEC_CTRL0_PIC_INTER_E;
++		vsi_write_reg(ctx, &g1_pic_inter_e, 1);
+ 	if (!(hdr->flags & V4L2_VP8_FRAME_FLAG_MB_NO_SKIP_COEFF))
+-		reg |= G1_REG_DEC_CTRL0_SKIP_MODE;
++		vsi_write_reg(ctx, &g1_skip_mode, 1);
+ 	if (hdr->lf.level == 0)
+-		reg |= G1_REG_DEC_CTRL0_FILTERING_DIS;
+-	vdpu_write_relaxed(vpu, reg, G1_REG_DEC_CTRL0);
++		vsi_write_reg(ctx, &g1_filtering_dis, 1);
+ 
+ 	/* Frame dimensions */
+ 	mb_width = MB_WIDTH(width);
+ 	mb_height = MB_HEIGHT(height);
+-	reg = G1_REG_DEC_CTRL1_PIC_MB_WIDTH(mb_width) |
+-	      G1_REG_DEC_CTRL1_PIC_MB_HEIGHT_P(mb_height) |
+-	      G1_REG_DEC_CTRL1_PIC_MB_W_EXT(mb_width >> 9) |
+-	      G1_REG_DEC_CTRL1_PIC_MB_H_EXT(mb_height >> 8);
+-	vdpu_write_relaxed(vpu, reg, G1_REG_DEC_CTRL1);
++	vsi_write_reg(ctx, &vp8_pic_mb_width, mb_width);
++	vsi_write_reg(ctx, &vp8_pic_mb_height_p, mb_height);
++	vsi_write_reg(ctx, &vp8_pic_mb_w_ext, mb_width >> 9);
++	vsi_write_reg(ctx, &vp8_pic_mb_h_ext, mb_height >> 8);
+ 
+ 	/* Boolean decoder */
+-	reg = G1_REG_DEC_CTRL2_BOOLEAN_RANGE(hdr->coder_state.range)
+-		| G1_REG_DEC_CTRL2_BOOLEAN_VALUE(hdr->coder_state.value);
+-	vdpu_write_relaxed(vpu, reg, G1_REG_DEC_CTRL2);
++	vsi_write_reg(ctx, &vp8_boolean_range, hdr->coder_state.range);
++	vsi_write_reg(ctx, &vp8_boolean_value, hdr->coder_state.value);
+ 
+-	reg = 0;
+-	if (hdr->version != 3)
+-		reg |= G1_REG_DEC_CTRL4_VC1_HEIGHT_EXT;
+-	if (hdr->version & 0x3)
+-		reg |= G1_REG_DEC_CTRL4_BILIN_MC_E;
+-	vdpu_write_relaxed(vpu, reg, G1_REG_DEC_CTRL4);
++	vsi_write_reg(ctx, &vp8_ch_mv_res, !!(hdr->version != 3));
++	vsi_write_reg(ctx, &vp8_bilin_mc_e, !!(hdr->version & 0x3));
+ 
+ 	cfg_lf(ctx, hdr);
+ 	cfg_qp(ctx, hdr);
+@@ -515,7 +473,7 @@ int hantro_g1_vp8_dec_run(struct hantro_ctx *ctx)
+ 
+ 	hantro_end_prepare_run(ctx);
+ 
+-	vdpu_write(vpu, G1_REG_INTERRUPT_DEC_E, G1_REG_INTERRUPT);
++	g1_dec_apply_config(ctx);
  
  	return 0;
  }
-+
-+#define VPU_PP_IN_YUYV			0x0
-+#define VPU_PP_IN_NV12			0x1
-+#define VPU_PP_IN_YUV420		0x2
-+#define VPU_PP_IN_YUV240_TILED		0x5
-+#define VPU_PP_OUT_RGB			0x0
-+#define VPU_PP_OUT_YUYV			0x3
-+
-+static void hantro_postproc_g1_enable(struct hantro_ctx *ctx)
-+{
-+	struct vb2_v4l2_buffer *dst_buf;
-+	u32 src_pp_fmt, dst_pp_fmt;
-+	dma_addr_t dst_dma;
-+
-+	/* Turn on pipeline mode. Must be done first. */
-+	vsi_write_reg(ctx, &g1_pp_pipeline_e, 1);
-+
-+	src_pp_fmt = VPU_PP_IN_NV12;
-+
-+	switch (ctx->vpu_dst_fmt->fourcc) {
-+	case V4L2_PIX_FMT_YUYV:
-+		dst_pp_fmt = VPU_PP_OUT_YUYV;
-+		break;
-+	default:
-+		WARN(1, "output format %d not supported by the post-processor, this wasn't expected.",
-+		     ctx->vpu_dst_fmt->fourcc);
-+		dst_pp_fmt = 0;
-+		break;
-+	}
-+
-+	dst_buf = v4l2_m2m_next_dst_buf(ctx->fh.m2m_ctx);
-+	dst_dma = vb2_dma_contig_plane_dma_addr(&dst_buf->vb2_buf, 0);
-+
-+	vsi_write_reg(ctx, &g1_pp_clk_gate_e, 1);
-+	vsi_write_reg(ctx, &g1_pp_out_endian, 1);
-+	vsi_write_reg(ctx, &g1_pp_out_swap32_e, 1);
-+	vsi_write_reg(ctx, &g1_pp_max_burst, 16);
-+
-+	vsi_write_reg(ctx, &g1_pp_out_luma_base, dst_dma);
-+	vsi_write_reg(ctx, &g1_pp_in_width, MB_WIDTH(ctx->dst_fmt.width));
-+	vsi_write_reg(ctx, &g1_pp_in_height, MB_HEIGHT(ctx->dst_fmt.height));
-+	vsi_write_reg(ctx, &g1_pp_in_format, src_pp_fmt);
-+	vsi_write_reg(ctx, &g1_pp_out_format, dst_pp_fmt);
-+	vsi_write_reg(ctx, &g1_pp_out_width, ctx->dst_fmt.width);
-+	vsi_write_reg(ctx, &g1_pp_out_height, ctx->dst_fmt.height);
-+	vsi_write_reg(ctx, &g1_pp_ext_orig_width, MB_WIDTH(ctx->dst_fmt.width));
-+	vsi_write_reg(ctx, &g1_pp_display_width, ctx->dst_fmt.width);
-+	vsi_write_reg(ctx, &g1_pp_in_w_ext, MB_WIDTH(ctx->dst_fmt.width) >> 9);
-+	vsi_write_reg(ctx, &g1_pp_in_h_ext, MB_HEIGHT(ctx->dst_fmt.height) >> 8);
-+}
-+
-+static void hantro_postproc_g1_disable(struct hantro_ctx *ctx)
-+{
-+	vsi_write_reg(ctx, &g1_pp_pipeline_e, 0);
-+}
-+
-+const struct hantro_postproc_ops hantro_g1_postproc_ops = {
-+	.enable = hantro_postproc_g1_enable,
-+	.disable = hantro_postproc_g1_disable,
-+};
-diff --git a/drivers/media/platform/verisilicon/hantro_g1_regs.h b/drivers/media/platform/verisilicon/hantro_g1_regs.h
-index 50525458be300..e36f6fb0c1554 100644
---- a/drivers/media/platform/verisilicon/hantro_g1_regs.h
-+++ b/drivers/media/platform/verisilicon/hantro_g1_regs.h
-@@ -399,295 +399,59 @@ int g1_dec_apply_config(struct hantro_ctx *ctx);
- 
- #define mpeg2_apf_threshold		G1_DEC_REG(55,  0, 0x3fff)
- 
-+#define g1_pp_rdy_int			G1_DEC_REG(60, 12, 0x01)
-+#define g1_pp_irq			G1_DEC_REG(60,  8, 0x01)
-+#define g1_pp_irq_dis			G1_DEC_REG(60,  4, 0x01)
-+#define g1_pp_pipeline_e		G1_DEC_REG(60,  1, 0x01)
-+#define g1_pp_e				G1_DEC_REG(60,  0, 0x01)
-+
-+#define g1_pp_axi_rd_id			G1_DEC_REG(61, 24, 0xff)
-+#define g1_pp_axi_wr_id			G1_DEC_REG(61, 16, 0xff)
-+#define g1_pp_ahb_hlock_e		G1_DEC_REG(61, 15, 0x01)
-+#define g1_pp_scmd_dis			G1_DEC_REG(61, 14, 0x01)
-+#define g1_pp_in_a2_endsel		G1_DEC_REG(61, 13, 0x01)
-+#define g1_pp_in_a1_swap32		G1_DEC_REG(61, 12, 0x01)
-+#define g1_pp_in_a1_endian		G1_DEC_REG(61, 11, 0x01)
-+#define g1_pp_in_swap32_e		G1_DEC_REG(61, 10, 0x01)
-+#define g1_pp_data_disc_e		G1_DEC_REG(61,  9, 0x01)
-+#define g1_pp_clk_gate_e		G1_DEC_REG(61,  8, 0x01)
-+#define g1_pp_in_endian			G1_DEC_REG(61,  7, 0x01)
-+#define g1_pp_out_endian		G1_DEC_REG(61,  6, 0x01)
-+#define g1_pp_out_swap32_e		G1_DEC_REG(61,  5, 0x01)
-+#define g1_pp_max_burst			G1_DEC_REG(61,  0, 0x1f)
-+
-+#define g1_pp_out_luma_base		G1_DEC_REG(66,  0, 0xffffffff)
-+
-+#define g1_pp_crop_starty		G1_DEC_REG(72, 24, 0xff)
-+#define g1_pp_rangemap_coef_y		G1_DEC_REG(72, 18, 0x1f)
-+#define g1_pp_in_height			G1_DEC_REG(72,  9, 0xff)
-+#define g1_pp_in_width			G1_DEC_REG(72,  0, 0xff)
-+
-+#define g1_pp_in_format			G1_DEC_REG(85, 29, 0x07)
-+#define g1_pp_out_format		G1_DEC_REG(85, 26, 0x07)
-+#define g1_pp_out_height		G1_DEC_REG(85, 15, 0x7ff)
-+#define g1_pp_out_width			G1_DEC_REG(85,  4, 0x7ff)
-+#define g1_pp_out_tile_e		G1_DEC_REG(85,  3, 0x01)
-+#define g1_pp_out_swap16_e		G1_DEC_REG(85,  2, 0x01)
-+#define g1_pp_crop8_r_e			G1_DEC_REG(85,  1, 0x01)
-+#define g1_pp_crop8_d_e			G1_DEC_REG(85,  0, 0x01)
-+
-+#define g1_pp_ext_orig_width		G1_DEC_REG(88, 23, 0x1ff)
-+#define g1_pp_mask1_e			G1_DEC_REG(88, 22, 0x01)
-+#define g1_pp_mask1_endy		G1_DEC_REG(88, 11, 0x7ff)
-+#define g1_pp_mask1_endx		G1_DEC_REG(88,  0, 0x7ff)
-+
-+#define g1_pp_in_h_ext			G1_DEC_REG(92, 29, 0x07)
-+#define g1_pp_in_w_ext			G1_DEC_REG(92, 26, 0x07)
-+#define g1_pp_crop_starty_ext		G1_DEC_REG(92, 23, 0x07)
-+#define g1_pp_crop_startx_ext		G1_DEC_REG(92, 20, 0x07)
-+#define g1_pp_right_cross_ext		G1_DEC_REG(92, 18, 0x07)
-+#define g1_pp_left_cross_ext		G1_DEC_REG(92, 16, 0x07)
-+#define g1_pp_up_cross_ext		G1_DEC_REG(92, 14, 0x07)
-+#define g1_pp_display_width		G1_DEC_REG(92,  0, 0x1fff)
-+
- #define G1_REG_CONFIG					0x008
--#define     G1_REG_CONFIG_DEC_AXI_RD_ID(x)		(((x) & 0xff) << 24)
--#define     G1_REG_CONFIG_DEC_TIMEOUT_E			BIT(23)
--#define     G1_REG_CONFIG_DEC_STRSWAP32_E		BIT(22)
--#define     G1_REG_CONFIG_DEC_STRENDIAN_E		BIT(21)
--#define     G1_REG_CONFIG_DEC_INSWAP32_E		BIT(20)
--#define     G1_REG_CONFIG_DEC_OUTSWAP32_E		BIT(19)
--#define     G1_REG_CONFIG_DEC_DATA_DISC_E		BIT(18)
--#define     G1_REG_CONFIG_TILED_MODE_MSB		BIT(17)
--#define     G1_REG_CONFIG_DEC_OUT_TILED_E		BIT(17)
--#define     G1_REG_CONFIG_DEC_LATENCY(x)		(((x) & 0x3f) << 11)
- #define     G1_REG_CONFIG_DEC_CLK_GATE_E		BIT(10)
--#define     G1_REG_CONFIG_DEC_IN_ENDIAN			BIT(9)
--#define     G1_REG_CONFIG_DEC_OUT_ENDIAN		BIT(8)
--#define     G1_REG_CONFIG_PRIORITY_MODE(x)		(((x) & 0x7) << 5)
--#define     G1_REG_CONFIG_TILED_MODE_LSB		BIT(7)
--#define     G1_REG_CONFIG_DEC_ADV_PRE_DIS		BIT(6)
--#define     G1_REG_CONFIG_DEC_SCMD_DIS			BIT(5)
--#define     G1_REG_CONFIG_DEC_MAX_BURST(x)		(((x) & 0x1f) << 0)
--#define G1_REG_DEC_CTRL2				0x014
--#define     G1_REG_DEC_CTRL2_STRM_START_BIT(x)		(((x) & 0x3f) << 26)
--#define     G1_REG_DEC_CTRL2_SYNC_MARKER_E		BIT(25)
--#define     G1_REG_DEC_CTRL2_TYPE1_QUANT_E		BIT(24)
--#define     G1_REG_DEC_CTRL2_CH_QP_OFFSET(x)		(((x) & 0x1f) << 19)
--#define     G1_REG_DEC_CTRL2_CH_QP_OFFSET2(x)		(((x) & 0x1f) << 14)
--#define     G1_REG_DEC_CTRL2_FIELDPIC_FLAG_E		BIT(0)
--#define     G1_REG_DEC_CTRL2_INTRADC_VLC_THR(x)		(((x) & 0x7) << 16)
--#define     G1_REG_DEC_CTRL2_VOP_TIME_INCR(x)		(((x) & 0xffff) << 0)
--#define     G1_REG_DEC_CTRL2_DQ_PROFILE			BIT(24)
--#define     G1_REG_DEC_CTRL2_DQBI_LEVEL			BIT(23)
--#define     G1_REG_DEC_CTRL2_RANGE_RED_FRM_E		BIT(22)
--#define     G1_REG_DEC_CTRL2_FAST_UVMC_E		BIT(20)
--#define     G1_REG_DEC_CTRL2_TRANSDCTAB			BIT(17)
--#define     G1_REG_DEC_CTRL2_TRANSACFRM(x)		(((x) & 0x3) << 15)
--#define     G1_REG_DEC_CTRL2_TRANSACFRM2(x)		(((x) & 0x3) << 13)
--#define     G1_REG_DEC_CTRL2_MB_MODE_TAB(x)		(((x) & 0x7) << 10)
--#define     G1_REG_DEC_CTRL2_MVTAB(x)			(((x) & 0x7) << 7)
--#define     G1_REG_DEC_CTRL2_CBPTAB(x)			(((x) & 0x7) << 4)
--#define     G1_REG_DEC_CTRL2_2MV_BLK_PAT_TAB(x)		(((x) & 0x3) << 2)
--#define     G1_REG_DEC_CTRL2_4MV_BLK_PAT_TAB(x)		(((x) & 0x3) << 0)
--#define     G1_REG_DEC_CTRL2_QSCALE_TYPE		BIT(24)
--#define     G1_REG_DEC_CTRL2_CON_MV_E			BIT(4)
--#define     G1_REG_DEC_CTRL2_INTRA_DC_PREC(x)		(((x) & 0x3) << 2)
--#define     G1_REG_DEC_CTRL2_INTRA_VLC_TAB		BIT(1)
--#define     G1_REG_DEC_CTRL2_FRAME_PRED_DCT		BIT(0)
--#define     G1_REG_DEC_CTRL2_JPEG_QTABLES(x)		(((x) & 0x3) << 11)
--#define     G1_REG_DEC_CTRL2_JPEG_MODE(x)		(((x) & 0x7) << 8)
--#define     G1_REG_DEC_CTRL2_JPEG_FILRIGHT_E		BIT(7)
--#define     G1_REG_DEC_CTRL2_JPEG_STREAM_ALL		BIT(6)
--#define     G1_REG_DEC_CTRL2_CR_AC_VLCTABLE		BIT(5)
--#define     G1_REG_DEC_CTRL2_CB_AC_VLCTABLE		BIT(4)
--#define     G1_REG_DEC_CTRL2_CR_DC_VLCTABLE		BIT(3)
--#define     G1_REG_DEC_CTRL2_CB_DC_VLCTABLE		BIT(2)
--#define     G1_REG_DEC_CTRL2_CR_DC_VLCTABLE3		BIT(1)
--#define     G1_REG_DEC_CTRL2_CB_DC_VLCTABLE3		BIT(0)
--#define     G1_REG_DEC_CTRL2_STRM1_START_BIT(x)		(((x) & 0x3f) << 18)
--#define     G1_REG_DEC_CTRL2_HUFFMAN_E			BIT(17)
--#define     G1_REG_DEC_CTRL2_MULTISTREAM_E		BIT(16)
--#define     G1_REG_DEC_CTRL2_BOOLEAN_VALUE(x)		(((x) & 0xff) << 8)
--#define     G1_REG_DEC_CTRL2_BOOLEAN_RANGE(x)		(((x) & 0xff) << 0)
--#define     G1_REG_DEC_CTRL2_ALPHA_OFFSET(x)		(((x) & 0x1f) << 5)
--#define     G1_REG_DEC_CTRL2_BETA_OFFSET(x)		(((x) & 0x1f) << 0)
--#define G1_REG_DEC_CTRL3				0x018
--#define     G1_REG_DEC_CTRL3_START_CODE_E		BIT(31)
--#define     G1_REG_DEC_CTRL3_INIT_QP(x)			(((x) & 0x3f) << 25)
--#define     G1_REG_DEC_CTRL3_CH_8PIX_ILEAV_E		BIT(24)
--#define     G1_REG_DEC_CTRL3_STREAM_LEN_EXT(x)		(((x) & 0xff) << 24)
--#define     G1_REG_DEC_CTRL3_STREAM_LEN(x)		(((x) & 0xffffff) << 0)
--#define G1_REG_DEC_CTRL4				0x01c
--#define     G1_REG_DEC_CTRL4_CABAC_E			BIT(31)
--#define     G1_REG_DEC_CTRL4_BLACKWHITE_E		BIT(30)
--#define     G1_REG_DEC_CTRL4_DIR_8X8_INFER_E		BIT(29)
--#define     G1_REG_DEC_CTRL4_WEIGHT_PRED_E		BIT(28)
--#define     G1_REG_DEC_CTRL4_WEIGHT_BIPR_IDC(x)		(((x) & 0x3) << 26)
--#define     G1_REG_DEC_CTRL4_AVS_H264_H_EXT		BIT(25)
--#define     G1_REG_DEC_CTRL4_FRAMENUM_LEN(x)		(((x) & 0x1f) << 16)
--#define     G1_REG_DEC_CTRL4_FRAMENUM(x)		(((x) & 0xffff) << 0)
--#define     G1_REG_DEC_CTRL4_BITPLANE0_E		BIT(31)
--#define     G1_REG_DEC_CTRL4_BITPLANE1_E		BIT(30)
--#define     G1_REG_DEC_CTRL4_BITPLANE2_E		BIT(29)
--#define     G1_REG_DEC_CTRL4_ALT_PQUANT(x)		(((x) & 0x1f) << 24)
--#define     G1_REG_DEC_CTRL4_DQ_EDGES(x)		(((x) & 0xf) << 20)
--#define     G1_REG_DEC_CTRL4_TTMBF			BIT(19)
--#define     G1_REG_DEC_CTRL4_PQINDEX(x)			(((x) & 0x1f) << 14)
--#define     G1_REG_DEC_CTRL4_VC1_HEIGHT_EXT		BIT(13)
--#define     G1_REG_DEC_CTRL4_BILIN_MC_E			BIT(12)
--#define     G1_REG_DEC_CTRL4_UNIQP_E			BIT(11)
--#define     G1_REG_DEC_CTRL4_HALFQP_E			BIT(10)
--#define     G1_REG_DEC_CTRL4_TTFRM(x)			(((x) & 0x3) << 8)
--#define     G1_REG_DEC_CTRL4_2ND_BYTE_EMUL_E		BIT(7)
--#define     G1_REG_DEC_CTRL4_DQUANT_E			BIT(6)
--#define     G1_REG_DEC_CTRL4_VC1_ADV_E			BIT(5)
--#define     G1_REG_DEC_CTRL4_PJPEG_FILDOWN_E		BIT(26)
--#define     G1_REG_DEC_CTRL4_PJPEG_WDIV8		BIT(25)
--#define     G1_REG_DEC_CTRL4_PJPEG_HDIV8		BIT(24)
--#define     G1_REG_DEC_CTRL4_PJPEG_AH(x)		(((x) & 0xf) << 20)
--#define     G1_REG_DEC_CTRL4_PJPEG_AL(x)		(((x) & 0xf) << 16)
--#define     G1_REG_DEC_CTRL4_PJPEG_SS(x)		(((x) & 0xff) << 8)
--#define     G1_REG_DEC_CTRL4_PJPEG_SE(x)		(((x) & 0xff) << 0)
--#define     G1_REG_DEC_CTRL4_DCT1_START_BIT(x)		(((x) & 0x3f) << 26)
--#define     G1_REG_DEC_CTRL4_DCT2_START_BIT(x)		(((x) & 0x3f) << 20)
--#define     G1_REG_DEC_CTRL4_CH_MV_RES			BIT(13)
--#define     G1_REG_DEC_CTRL4_INIT_DC_MATCH0(x)		(((x) & 0x7) << 9)
--#define     G1_REG_DEC_CTRL4_INIT_DC_MATCH1(x)		(((x) & 0x7) << 6)
--#define     G1_REG_DEC_CTRL4_VP7_VERSION		BIT(5)
--#define G1_REG_DEC_CTRL5				0x020
--#define     G1_REG_DEC_CTRL5_CONST_INTRA_E		BIT(31)
--#define     G1_REG_DEC_CTRL5_FILT_CTRL_PRES		BIT(30)
--#define     G1_REG_DEC_CTRL5_RDPIC_CNT_PRES		BIT(29)
--#define     G1_REG_DEC_CTRL5_8X8TRANS_FLAG_E		BIT(28)
--#define     G1_REG_DEC_CTRL5_REFPIC_MK_LEN(x)		(((x) & 0x7ff) << 17)
--#define     G1_REG_DEC_CTRL5_IDR_PIC_E			BIT(16)
--#define     G1_REG_DEC_CTRL5_IDR_PIC_ID(x)		(((x) & 0xffff) << 0)
--#define     G1_REG_DEC_CTRL5_MV_SCALEFACTOR(x)		(((x) & 0xff) << 24)
--#define     G1_REG_DEC_CTRL5_REF_DIST_FWD(x)		(((x) & 0x1f) << 19)
--#define     G1_REG_DEC_CTRL5_REF_DIST_BWD(x)		(((x) & 0x1f) << 14)
--#define     G1_REG_DEC_CTRL5_LOOP_FILT_LIMIT(x)		(((x) & 0xf) << 14)
--#define     G1_REG_DEC_CTRL5_VARIANCE_TEST_E		BIT(13)
--#define     G1_REG_DEC_CTRL5_MV_THRESHOLD(x)		(((x) & 0x7) << 10)
--#define     G1_REG_DEC_CTRL5_VAR_THRESHOLD(x)		(((x) & 0x3ff) << 0)
--#define     G1_REG_DEC_CTRL5_DIVX_IDCT_E		BIT(8)
--#define     G1_REG_DEC_CTRL5_DIVX3_SLICE_SIZE(x)	(((x) & 0xff) << 0)
--#define     G1_REG_DEC_CTRL5_PJPEG_REST_FREQ(x)		(((x) & 0xffff) << 0)
--#define     G1_REG_DEC_CTRL5_RV_PROFILE(x)		(((x) & 0x3) << 30)
--#define     G1_REG_DEC_CTRL5_RV_OSV_QUANT(x)		(((x) & 0x3) << 28)
--#define     G1_REG_DEC_CTRL5_RV_FWD_SCALE(x)		(((x) & 0x3fff) << 14)
--#define     G1_REG_DEC_CTRL5_RV_BWD_SCALE(x)		(((x) & 0x3fff) << 0)
--#define     G1_REG_DEC_CTRL5_INIT_DC_COMP0(x)		(((x) & 0xffff) << 16)
--#define     G1_REG_DEC_CTRL5_INIT_DC_COMP1(x)		(((x) & 0xffff) << 0)
--#define G1_REG_DEC_CTRL6				0x024
--#define     G1_REG_DEC_CTRL6_PPS_ID(x)			(((x) & 0xff) << 24)
--#define     G1_REG_DEC_CTRL6_REFIDX1_ACTIVE(x)		(((x) & 0x1f) << 19)
--#define     G1_REG_DEC_CTRL6_REFIDX0_ACTIVE(x)		(((x) & 0x1f) << 14)
--#define     G1_REG_DEC_CTRL6_POC_LENGTH(x)		(((x) & 0xff) << 0)
--#define     G1_REG_DEC_CTRL6_ICOMP0_E			BIT(24)
--#define     G1_REG_DEC_CTRL6_ISCALE0(x)			(((x) & 0xff) << 16)
--#define     G1_REG_DEC_CTRL6_ISHIFT0(x)			(((x) & 0xffff) << 0)
--#define     G1_REG_DEC_CTRL6_STREAM1_LEN(x)		(((x) & 0xffffff) << 0)
--#define     G1_REG_DEC_CTRL6_PIC_SLICE_AM(x)		(((x) & 0x1fff) << 0)
--#define     G1_REG_DEC_CTRL6_COEFFS_PART_AM(x)		(((x) & 0xf) << 24)
--#define G1_REG_FWD_PIC(i)				(0x028 + ((i) * 0x4))
--#define     G1_REG_FWD_PIC_PINIT_RLIST_F5(x)		(((x) & 0x1f) << 25)
--#define     G1_REG_FWD_PIC_PINIT_RLIST_F4(x)		(((x) & 0x1f) << 20)
--#define     G1_REG_FWD_PIC_PINIT_RLIST_F3(x)		(((x) & 0x1f) << 15)
--#define     G1_REG_FWD_PIC_PINIT_RLIST_F2(x)		(((x) & 0x1f) << 10)
--#define     G1_REG_FWD_PIC_PINIT_RLIST_F1(x)		(((x) & 0x1f) << 5)
--#define     G1_REG_FWD_PIC_PINIT_RLIST_F0(x)		(((x) & 0x1f) << 0)
--#define     G1_REG_FWD_PIC1_ICOMP1_E			BIT(24)
--#define     G1_REG_FWD_PIC1_ISCALE1(x)			(((x) & 0xff) << 16)
--#define     G1_REG_FWD_PIC1_ISHIFT1(x)			(((x) & 0xffff) << 0)
--#define     G1_REG_FWD_PIC1_SEGMENT_BASE(x)		((x) << 0)
--#define     G1_REG_FWD_PIC1_SEGMENT_UPD_E		BIT(1)
--#define     G1_REG_FWD_PIC1_SEGMENT_E			BIT(0)
--#define G1_REG_DEC_CTRL7				0x02c
--#define     G1_REG_DEC_CTRL7_PINIT_RLIST_F15(x)		(((x) & 0x1f) << 25)
--#define     G1_REG_DEC_CTRL7_PINIT_RLIST_F14(x)		(((x) & 0x1f) << 20)
--#define     G1_REG_DEC_CTRL7_PINIT_RLIST_F13(x)		(((x) & 0x1f) << 15)
--#define     G1_REG_DEC_CTRL7_PINIT_RLIST_F12(x)		(((x) & 0x1f) << 10)
--#define     G1_REG_DEC_CTRL7_PINIT_RLIST_F11(x)		(((x) & 0x1f) << 5)
--#define     G1_REG_DEC_CTRL7_PINIT_RLIST_F10(x)		(((x) & 0x1f) << 0)
--#define     G1_REG_DEC_CTRL7_ICOMP2_E			BIT(24)
--#define     G1_REG_DEC_CTRL7_ISCALE2(x)			(((x) & 0xff) << 16)
--#define     G1_REG_DEC_CTRL7_ISHIFT2(x)			(((x) & 0xffff) << 0)
--#define     G1_REG_DEC_CTRL7_DCT3_START_BIT(x)		(((x) & 0x3f) << 24)
--#define     G1_REG_DEC_CTRL7_DCT4_START_BIT(x)		(((x) & 0x3f) << 18)
--#define     G1_REG_DEC_CTRL7_DCT5_START_BIT(x)		(((x) & 0x3f) << 12)
--#define     G1_REG_DEC_CTRL7_DCT6_START_BIT(x)		(((x) & 0x3f) << 6)
--#define     G1_REG_DEC_CTRL7_DCT7_START_BIT(x)		(((x) & 0x3f) << 0)
--#define G1_REG_ADDR_STR					0x030
--#define G1_REG_ADDR_DST					0x034
--#define G1_REG_ADDR_REF(i)				(0x038 + ((i) * 0x4))
--#define     G1_REG_ADDR_REF_FIELD_E			BIT(1)
--#define     G1_REG_ADDR_REF_TOPC_E			BIT(0)
--#define G1_REG_REF_PIC(i)				(0x078 + ((i) * 0x4))
--#define     G1_REG_REF_PIC_FILT_TYPE_E			BIT(31)
--#define     G1_REG_REF_PIC_FILT_SHARPNESS(x)		(((x) & 0x7) << 28)
--#define     G1_REG_REF_PIC_MB_ADJ_0(x)			(((x) & 0x7f) << 21)
--#define     G1_REG_REF_PIC_MB_ADJ_1(x)			(((x) & 0x7f) << 14)
--#define     G1_REG_REF_PIC_MB_ADJ_2(x)			(((x) & 0x7f) << 7)
--#define     G1_REG_REF_PIC_MB_ADJ_3(x)			(((x) & 0x7f) << 0)
--#define     G1_REG_REF_PIC_REFER1_NBR(x)		(((x) & 0xffff) << 16)
--#define     G1_REG_REF_PIC_REFER0_NBR(x)		(((x) & 0xffff) << 0)
--#define     G1_REG_REF_PIC_LF_LEVEL_0(x)		(((x) & 0x3f) << 18)
--#define     G1_REG_REF_PIC_LF_LEVEL_1(x)		(((x) & 0x3f) << 12)
--#define     G1_REG_REF_PIC_LF_LEVEL_2(x)		(((x) & 0x3f) << 6)
--#define     G1_REG_REF_PIC_LF_LEVEL_3(x)		(((x) & 0x3f) << 0)
--#define     G1_REG_REF_PIC_QUANT_DELTA_0(x)		(((x) & 0x1f) << 27)
--#define     G1_REG_REF_PIC_QUANT_DELTA_1(x)		(((x) & 0x1f) << 22)
--#define     G1_REG_REF_PIC_QUANT_0(x)			(((x) & 0x7ff) << 11)
--#define     G1_REG_REF_PIC_QUANT_1(x)			(((x) & 0x7ff) << 0)
--#define G1_REG_LT_REF					0x098
--#define G1_REG_VALID_REF				0x09c
--#define G1_REG_ADDR_QTABLE				0x0a0
--#define G1_REG_ADDR_DIR_MV				0x0a4
--#define G1_REG_BD_REF_PIC(i)				(0x0a8 + ((i) * 0x4))
--#define     G1_REG_BD_REF_PIC_BINIT_RLIST_B2(x)		(((x) & 0x1f) << 25)
--#define     G1_REG_BD_REF_PIC_BINIT_RLIST_F2(x)		(((x) & 0x1f) << 20)
--#define     G1_REG_BD_REF_PIC_BINIT_RLIST_B1(x)		(((x) & 0x1f) << 15)
--#define     G1_REG_BD_REF_PIC_BINIT_RLIST_F1(x)		(((x) & 0x1f) << 10)
--#define     G1_REG_BD_REF_PIC_BINIT_RLIST_B0(x)		(((x) & 0x1f) << 5)
--#define     G1_REG_BD_REF_PIC_BINIT_RLIST_F0(x)		(((x) & 0x1f) << 0)
--#define     G1_REG_BD_REF_PIC_PRED_TAP_2_M1(x)		(((x) & 0x3) << 10)
--#define     G1_REG_BD_REF_PIC_PRED_TAP_2_4(x)		(((x) & 0x3) << 8)
--#define     G1_REG_BD_REF_PIC_PRED_TAP_4_M1(x)		(((x) & 0x3) << 6)
--#define     G1_REG_BD_REF_PIC_PRED_TAP_4_4(x)		(((x) & 0x3) << 4)
--#define     G1_REG_BD_REF_PIC_PRED_TAP_6_M1(x)		(((x) & 0x3) << 2)
--#define     G1_REG_BD_REF_PIC_PRED_TAP_6_4(x)		(((x) & 0x3) << 0)
--#define     G1_REG_BD_REF_PIC_QUANT_DELTA_2(x)		(((x) & 0x1f) << 27)
--#define     G1_REG_BD_REF_PIC_QUANT_DELTA_3(x)		(((x) & 0x1f) << 22)
--#define     G1_REG_BD_REF_PIC_QUANT_2(x)		(((x) & 0x7ff) << 11)
--#define     G1_REG_BD_REF_PIC_QUANT_3(x)		(((x) & 0x7ff) << 0)
--#define G1_REG_BD_P_REF_PIC				0x0bc
--#define     G1_REG_BD_P_REF_PIC_QUANT_DELTA_4(x)	(((x) & 0x1f) << 27)
--#define     G1_REG_BD_P_REF_PIC_PINIT_RLIST_F3(x)	(((x) & 0x1f) << 25)
--#define     G1_REG_BD_P_REF_PIC_PINIT_RLIST_F2(x)	(((x) & 0x1f) << 20)
--#define     G1_REG_BD_P_REF_PIC_PINIT_RLIST_F1(x)	(((x) & 0x1f) << 15)
--#define     G1_REG_BD_P_REF_PIC_PINIT_RLIST_F0(x)	(((x) & 0x1f) << 10)
--#define     G1_REG_BD_P_REF_PIC_BINIT_RLIST_B15(x)	(((x) & 0x1f) << 5)
--#define     G1_REG_BD_P_REF_PIC_BINIT_RLIST_F15(x)	(((x) & 0x1f) << 0)
--#define G1_REG_ERR_CONC					0x0c0
--#define     G1_REG_ERR_CONC_STARTMB_X(x)		(((x) & 0x1ff) << 23)
--#define     G1_REG_ERR_CONC_STARTMB_Y(x)		(((x) & 0xff) << 15)
--#define G1_REG_PRED_FLT					0x0c4
--#define     G1_REG_PRED_FLT_PRED_BC_TAP_0_0(x)		(((x) & 0x3ff) << 22)
--#define     G1_REG_PRED_FLT_PRED_BC_TAP_0_1(x)		(((x) & 0x3ff) << 12)
--#define     G1_REG_PRED_FLT_PRED_BC_TAP_0_2(x)		(((x) & 0x3ff) << 2)
--#define G1_REG_REF_BUF_CTRL				0x0cc
--#define     G1_REG_REF_BUF_CTRL_REFBU_E			BIT(31)
--#define     G1_REG_REF_BUF_CTRL_REFBU_THR(x)		(((x) & 0xfff) << 19)
--#define     G1_REG_REF_BUF_CTRL_REFBU_PICID(x)		(((x) & 0x1f) << 14)
--#define     G1_REG_REF_BUF_CTRL_REFBU_EVAL_E		BIT(13)
--#define     G1_REG_REF_BUF_CTRL_REFBU_FPARMOD_E		BIT(12)
--#define     G1_REG_REF_BUF_CTRL_REFBU_Y_OFFSET(x)	(((x) & 0x1ff) << 0)
--#define G1_REG_REF_BUF_CTRL2				0x0dc
--#define     G1_REG_REF_BUF_CTRL2_REFBU2_BUF_E		BIT(31)
--#define     G1_REG_REF_BUF_CTRL2_REFBU2_THR(x)		(((x) & 0xfff) << 19)
--#define     G1_REG_REF_BUF_CTRL2_REFBU2_PICID(x)	(((x) & 0x1f) << 14)
--#define     G1_REG_REF_BUF_CTRL2_APF_THRESHOLD(x)	(((x) & 0x3fff) << 0)
- #define G1_REG_SOFT_RESET				0x194
- 
--/* Post-processor registers. */
--#define G1_REG_PP_INTERRUPT		G1_SWREG(60)
--#define    G1_REG_PP_READY_IRQ		BIT(12)
--#define    G1_REG_PP_IRQ		BIT(8)
--#define    G1_REG_PP_IRQ_DIS		BIT(4)
--#define    G1_REG_PP_PIPELINE_EN	BIT(1)
--#define    G1_REG_PP_EXTERNAL_TRIGGER	BIT(0)
--#define G1_REG_PP_DEV_CONFIG		G1_SWREG(61)
--#define     G1_REG_PP_AXI_RD_ID(v)	(((v) << 24) & GENMASK(31, 24))
--#define     G1_REG_PP_AXI_WR_ID(v)	(((v) << 16) & GENMASK(23, 16))
--#define     G1_REG_PP_INSWAP32_E(v)	((v) ? BIT(10) : 0)
--#define     G1_REG_PP_DATA_DISC_E(v)	((v) ? BIT(9) : 0)
--#define     G1_REG_PP_CLK_GATE_E(v)	((v) ? BIT(8) : 0)
--#define     G1_REG_PP_IN_ENDIAN(v)	((v) ? BIT(7) : 0)
--#define     G1_REG_PP_OUT_ENDIAN(v)	((v) ? BIT(6) : 0)
--#define     G1_REG_PP_OUTSWAP32_E(v)	((v) ? BIT(5) : 0)
--#define     G1_REG_PP_MAX_BURST(v)	(((v) << 0) & GENMASK(4, 0))
--#define G1_REG_PP_IN_LUMA_BASE		G1_SWREG(63)
--#define G1_REG_PP_IN_CB_BASE		G1_SWREG(64)
--#define G1_REG_PP_IN_CR_BASE		G1_SWREG(65)
--#define G1_REG_PP_OUT_LUMA_BASE		G1_SWREG(66)
--#define G1_REG_PP_OUT_CHROMA_BASE	G1_SWREG(67)
--#define G1_REG_PP_CONTRAST_ADJUST	G1_SWREG(68)
--#define G1_REG_PP_COLOR_CONVERSION	G1_SWREG(69)
--#define G1_REG_PP_COLOR_CONVERSION0	G1_SWREG(70)
--#define G1_REG_PP_COLOR_CONVERSION1	G1_SWREG(71)
--#define G1_REG_PP_INPUT_SIZE		G1_SWREG(72)
--#define    G1_REG_PP_INPUT_SIZE_HEIGHT(v) (((v) << 9) & GENMASK(16, 9))
--#define    G1_REG_PP_INPUT_SIZE_WIDTH(v)  (((v) << 0) & GENMASK(8, 0))
--#define G1_REG_PP_SCALING0		G1_SWREG(79)
--#define     G1_REG_PP_PADD_R(v)	(((v) << 23) & GENMASK(27, 23))
--#define     G1_REG_PP_PADD_G(v)	(((v) << 18) & GENMASK(22, 18))
--#define     G1_REG_PP_RANGEMAP_Y(v) ((v) ? BIT(31) : 0)
--#define     G1_REG_PP_RANGEMAP_C(v) ((v) ? BIT(30) : 0)
--#define     G1_REG_PP_YCBCR_RANGE(v) ((v) ? BIT(29) : 0)
--#define     G1_REG_PP_RGB_16(v) ((v) ? BIT(28) : 0)
--#define G1_REG_PP_SCALING1		G1_SWREG(80)
--#define     G1_REG_PP_PADD_B(v)	(((v) << 18) & GENMASK(22, 18))
--#define G1_REG_PP_MASK_R		G1_SWREG(82)
--#define G1_REG_PP_MASK_G		G1_SWREG(83)
--#define G1_REG_PP_MASK_B		G1_SWREG(84)
--#define G1_REG_PP_CONTROL		G1_SWREG(85)
--#define     G1_REG_PP_CONTROL_IN_FMT(v)	(((v) << 29) & GENMASK(31, 29))
--#define     G1_REG_PP_CONTROL_OUT_FMT(v) (((v) << 26) & GENMASK(28, 26))
--#define     G1_REG_PP_CONTROL_OUT_HEIGHT(v) (((v) << 15) & GENMASK(25, 15))
--#define     G1_REG_PP_CONTROL_OUT_WIDTH(v) (((v) << 4) & GENMASK(14, 4))
--#define G1_REG_PP_MASK1_ORIG_WIDTH	G1_SWREG(88)
--#define     G1_REG_PP_ORIG_WIDTH(v)	(((v) << 23) & GENMASK(31, 23))
--#define G1_REG_PP_DISPLAY_WIDTH_IN_EXT	G1_SWREG(92)
--#define G1_REG_PP_FUSE			G1_SWREG(99)
--
- #endif /* HANTRO_G1_REGS_H_ */
-diff --git a/drivers/media/platform/verisilicon/hantro_postproc.c b/drivers/media/platform/verisilicon/hantro_postproc.c
-index a5ecb46ab92aa..f4276078c4ccc 100644
---- a/drivers/media/platform/verisilicon/hantro_postproc.c
-+++ b/drivers/media/platform/verisilicon/hantro_postproc.c
-@@ -10,50 +10,9 @@
- 
- #include "hantro.h"
- #include "hantro_hw.h"
--#include "hantro_g1_regs.h"
- #include "hantro_g2_regs.h"
- #include "hantro_v4l2.h"
- 
--#define HANTRO_PP_REG_WRITE(vpu, reg_name, val) \
--{ \
--	hantro_reg_write(vpu, \
--			 &hantro_g1_postproc_regs.reg_name, \
--			 val); \
--}
--
--#define HANTRO_PP_REG_WRITE_RELAXED(vpu, reg_name, val) \
--{ \
--	hantro_reg_write_relaxed(vpu, \
--				 &hantro_g1_postproc_regs.reg_name, \
--				 val); \
--}
--
--#define VPU_PP_IN_YUYV			0x0
--#define VPU_PP_IN_NV12			0x1
--#define VPU_PP_IN_YUV420		0x2
--#define VPU_PP_IN_YUV240_TILED		0x5
--#define VPU_PP_OUT_RGB			0x0
--#define VPU_PP_OUT_YUYV			0x3
--
--static const struct hantro_postproc_regs hantro_g1_postproc_regs = {
--	.pipeline_en = {G1_REG_PP_INTERRUPT, 1, 0x1},
--	.max_burst = {G1_REG_PP_DEV_CONFIG, 0, 0x1f},
--	.clk_gate = {G1_REG_PP_DEV_CONFIG, 1, 0x1},
--	.out_swap32 = {G1_REG_PP_DEV_CONFIG, 5, 0x1},
--	.out_endian = {G1_REG_PP_DEV_CONFIG, 6, 0x1},
--	.out_luma_base = {G1_REG_PP_OUT_LUMA_BASE, 0, 0xffffffff},
--	.input_width = {G1_REG_PP_INPUT_SIZE, 0, 0x1ff},
--	.input_height = {G1_REG_PP_INPUT_SIZE, 9, 0x1ff},
--	.output_width = {G1_REG_PP_CONTROL, 4, 0x7ff},
--	.output_height = {G1_REG_PP_CONTROL, 15, 0x7ff},
--	.input_fmt = {G1_REG_PP_CONTROL, 29, 0x7},
--	.output_fmt = {G1_REG_PP_CONTROL, 26, 0x7},
--	.orig_width = {G1_REG_PP_MASK1_ORIG_WIDTH, 23, 0x1ff},
--	.display_width = {G1_REG_PP_DISPLAY_WIDTH_IN_EXT, 0, 0xfff},
--	.input_width_ext = {G1_REG_PP_DISPLAY_WIDTH_IN_EXT, 26, 0x7},
--	.input_height_ext = {G1_REG_PP_DISPLAY_WIDTH_IN_EXT, 29, 0x7},
--};
--
- bool hantro_needs_postproc(const struct hantro_ctx *ctx,
- 			   const struct hantro_fmt *fmt)
- {
-@@ -66,49 +25,6 @@ bool hantro_needs_postproc(const struct hantro_ctx *ctx,
- 	return fmt->postprocessed;
- }
- 
--static void hantro_postproc_g1_enable(struct hantro_ctx *ctx)
--{
--	struct hantro_dev *vpu = ctx->dev;
--	struct vb2_v4l2_buffer *dst_buf;
--	u32 src_pp_fmt, dst_pp_fmt;
--	dma_addr_t dst_dma;
--
--	/* Turn on pipeline mode. Must be done first. */
--	HANTRO_PP_REG_WRITE(vpu, pipeline_en, 0x1);
--
--	src_pp_fmt = VPU_PP_IN_NV12;
--
--	switch (ctx->vpu_dst_fmt->fourcc) {
--	case V4L2_PIX_FMT_YUYV:
--		dst_pp_fmt = VPU_PP_OUT_YUYV;
--		break;
--	default:
--		WARN(1, "output format %d not supported by the post-processor, this wasn't expected.",
--		     ctx->vpu_dst_fmt->fourcc);
--		dst_pp_fmt = 0;
--		break;
--	}
--
--	dst_buf = v4l2_m2m_next_dst_buf(ctx->fh.m2m_ctx);
--	dst_dma = vb2_dma_contig_plane_dma_addr(&dst_buf->vb2_buf, 0);
--
--	HANTRO_PP_REG_WRITE(vpu, clk_gate, 0x1);
--	HANTRO_PP_REG_WRITE(vpu, out_endian, 0x1);
--	HANTRO_PP_REG_WRITE(vpu, out_swap32, 0x1);
--	HANTRO_PP_REG_WRITE(vpu, max_burst, 16);
--	HANTRO_PP_REG_WRITE(vpu, out_luma_base, dst_dma);
--	HANTRO_PP_REG_WRITE(vpu, input_width, MB_WIDTH(ctx->dst_fmt.width));
--	HANTRO_PP_REG_WRITE(vpu, input_height, MB_HEIGHT(ctx->dst_fmt.height));
--	HANTRO_PP_REG_WRITE(vpu, input_fmt, src_pp_fmt);
--	HANTRO_PP_REG_WRITE(vpu, output_fmt, dst_pp_fmt);
--	HANTRO_PP_REG_WRITE(vpu, output_width, ctx->dst_fmt.width);
--	HANTRO_PP_REG_WRITE(vpu, output_height, ctx->dst_fmt.height);
--	HANTRO_PP_REG_WRITE(vpu, orig_width, MB_WIDTH(ctx->dst_fmt.width));
--	HANTRO_PP_REG_WRITE(vpu, display_width, ctx->dst_fmt.width);
--	HANTRO_PP_REG_WRITE(vpu, input_width_ext, MB_WIDTH(ctx->dst_fmt.width) >> 9);
--	HANTRO_PP_REG_WRITE(vpu, input_height_ext, MB_HEIGHT(ctx->dst_fmt.height) >> 8);
--}
--
- static int down_scale_factor(struct hantro_ctx *ctx)
- {
- 	if (ctx->src_fmt.width <= ctx->dst_fmt.width)
-@@ -251,13 +167,6 @@ hantro_postproc_get_dec_buf_addr(struct hantro_ctx *ctx, int index)
- 	return priv->dma;
- }
- 
--static void hantro_postproc_g1_disable(struct hantro_ctx *ctx)
--{
--	struct hantro_dev *vpu = ctx->dev;
--
--	HANTRO_PP_REG_WRITE(vpu, pipeline_en, 0x0);
--}
--
- static void hantro_postproc_g2_disable(struct hantro_ctx *ctx)
- {
- 	struct hantro_dev *vpu = ctx->dev;
-@@ -292,11 +201,6 @@ int hanto_postproc_enum_framesizes(struct hantro_ctx *ctx,
- 	return -EINVAL;
- }
- 
--const struct hantro_postproc_ops hantro_g1_postproc_ops = {
--	.enable = hantro_postproc_g1_enable,
--	.disable = hantro_postproc_g1_disable,
--};
--
- const struct hantro_postproc_ops hantro_g2_postproc_ops = {
- 	.enable = hantro_postproc_g2_enable,
- 	.disable = hantro_postproc_g2_disable,
-diff --git a/drivers/media/platform/verisilicon/imx8m_vpu_hw.c b/drivers/media/platform/verisilicon/imx8m_vpu_hw.c
-index 8b753c07697af..c063a6cca73af 100644
---- a/drivers/media/platform/verisilicon/imx8m_vpu_hw.c
-+++ b/drivers/media/platform/verisilicon/imx8m_vpu_hw.c
-@@ -300,6 +300,7 @@ const struct hantro_variant imx8mq_vpu_g1_variant = {
- 	.clk_names = imx8mq_g1_clk_names,
- 	.num_clocks = ARRAY_SIZE(imx8mq_g1_clk_names),
- 	.shared_devices = imx8mq_vpu_shared_resources,
-+	.late_postproc = 1,
- };
- 
- const struct hantro_variant imx8mq_vpu_g2_variant = {
 -- 
 2.53.0
 
