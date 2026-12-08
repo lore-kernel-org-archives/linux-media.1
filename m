@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796732324;
-	b=ASlh/ksolxCwfNQUKZ3XHezmQVl+x+2TKlh8ZUI9avs+gmI6uQE0kagCUQF8Bb3vkNAj
-	 fO/CQs6SeOHuc8gFOLgQm9QBfjQtjKOMfRlrGDOr23iCWR73djWYtPr5JsBZD+u3W+vpR
-	 NS4Vng5mEgvrlB0TY7lICGKX/LorUFC2bwPEPosV+x7/BmI2l1Ucfryy072BNFO5Jp4Bk
-	 QbHOAAuQb3CRFPerOaQP7MEIteXzdzECrUEy7w7IaxRVYxpwjbwjCWORwTjP5ksqYKRCB
-	 R13xkAU2hvez5xoSdSrna6v0EvpoiY1E5jMGh+Ogak7/Nra1gE3MUxX98BPZGk3GswQ==
+	t=1796732866;
+	b=pjaF+Dhsm0nQv2Zag9ddisP22j1saolw46Ivj3hIZmeJlJFS0nxVfUTP17VnrzAdwxUN
+	 bwATl01rt7sFJKDopxIeIQ0++/RtiV78klNPDHpEKM4IzyZ/Oh4MzHGmDPDNu21E8IgVV
+	 A6r/1mtBF5neQ5QglxtDQuDYhDctrhn7PgCyzU1Woj68hQ3JfK8wOK0u0Bd/gFQ70JL7V
+	 l7cJiw5SBR2A+HIvN6h6p08ZH6Xdi6VkdMts3XPwwRqJDThXVY7sFLicw66mRD9ISOFhw
+	 lKaHFKE0H8cH+d4YATERE53EWCGmApb5iExcNhwz4JnQLifXGfD+A0CZzT1YrPW9aUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732324;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732866;
 	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
 	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
 	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=XwQMvmhhGf3Hb7vI4nabz5O+X/Qtxxby6IPU77lTAGk=;
-	b=Dt/8R+QucMTutk/edubOaiJg2WZtJ6gHWTAGDBlCnnyw95waQIl04P/RTiaO3ywRw4tb
-	 LJ4hQ7dfpO0445u/4RStW9CZkggNn0p8tAJsgiD2CCozRZ2zitanqbAaNgIiIb21ABjnV
-	 P1aiAGA7oU9pvtnNZz4+jmq31JUkFmQwzA2n59i8NNjF6boQeOQ4rruEqgV834KOp4VbY
-	 TfmLwY+ml671BmnDX+f93K2M4fG9M5ULSoes3o6Bg9MR7hDsLJNQbhf91x/fKByzxbmRz
-	 l3mdpxx3/Bev09ScgcOvi8uCWDpCNRA0wST+287rwQ2nOZqRR8r7JF7gmF7TMOsYt/A==
+	bh=3p1wQHpSKMWICo6XCZe/JqYxTm/6r3m2XdrwNbmn4Vk=;
+	b=1G5iDvfNukWLZHpXIKmmEZorvWTdjIfT174KenpUN3lmLUe7Zk/ovlz92H8yoRAF142M
+	 CqWhDfvuFRTpgRE265mZKwbBi4ex3NqZGdO7lvCr1noM0xTlkbqE0q573iwKN1eNXnafg
+	 EQIpzvwjeZjJK9/Z0RBjlkKociT3JcKNYbjDov0HLYNuzAtXg8+IfeTt45qY2X+AtUf28
+	 zFbrnX7j/LIKkbf7BrSI42gL8KRFYdPs8fOBpz3N8/Ckt2zlFkHzYGQLxC0bHzndGfnuc
+	 ADutGNjYmWAjFJXzFHMeQqDqOZuDIGY/5C4Tzv9gXytg86eEMPnooiuswu80gHf9VRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=iAbuVzxG;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="Cr/2ouug";
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBF33606A31D;
-	Tue,  8 Dec 2026 12:18:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBF33606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B35606A31D;
+	Tue,  8 Dec 2026 12:27:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08B35606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=iAbuVzxG
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Cr/2ouug
 Received: from smtpclient.apple (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7029cf02e;
-	Tue, 8 Dec 2026 20:18:38 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7029ffd9d;
+	Tue, 8 Dec 2026 20:27:39 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Content-Type: text/plain;
 	charset=us-ascii
@@ -49,53 +49,49 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] media: m2m-deinterlace: set drvdata before
- video_register_device()
-Message-Id: <4A223F34-7C9C-4B50-A4C2-0725B7450B1C@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 20:18:28 +0800
-Cc: Frank Li <Frank.Li@nxp.com>,
- Nicolas Dufresne <nicolas.dufresne@collabora.com>,
- linux-kernel@vger.kernel.org,
+Subject: [PATCH] media: chips-media: wave5: set decoder drvdata before
+ registering
+Message-Id: <47149E28-4F3D-4F06-B8CE-32E78B63983B@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 20:27:29 +0800
+Cc: linux-kernel@vger.kernel.org,
  stable@vger.kernel.org
-To: Mauro Carvalho Chehab <mchehab@kernel.org>,
- Hans Verkuil <hverkuil+cisco@kernel.org>,
+To: Nas Chung <nas.chung@chipsnmedia.com>,
+ Jackson Lee <jackson.lee@chipsnmedia.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
  linux-media@vger.kernel.org
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa25597734d03a1kunmf6ae918e16435d
+X-HM-Tid: 0aa2559fb3e403a1kunm75e8e7f7164b2e
 X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTE8fVk0aTE0eSRgfHxhOGFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQkoaVkpOT0xNSEwYHUJLSlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
 DKIM-Signature: a=rsa-sha256;
-	b=iAbuVzxGNLjxx0yjRs9xr5V2ShNIll+OxSaQGBCZhF6wKSqBkXHxaXZVthko+TdUABquyfTiWN2ZwTfEoQjv9Ypvr/cRJF+3fGEGrWHWwSC1AcNdPc9STvhifga611VauNrmSFxKrDb6hMYSM/SQO6aXkIl6x5675rRJ4FJkcnk=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=XwQMvmhhGf3Hb7vI4nabz5O+X/Qtxxby6IPU77lTAGk=;
+	b=Cr/2ouugiJLCcTd9TgC7h0KqvWp9QFNbi+70IoaNN20puMqRPhNtQzTij/cF6P+zMRsJ7Z0IktbcP5JbYcDHiC59/5W0wV01CmC+d+4gKetomB/gyU0saHWhMeG1ArtsL+0ORqXxf5trmo///SVWKRwXbuU96UPJEkxxr7is0Yk=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
+	bh=3p1wQHpSKMWICo6XCZe/JqYxTm/6r3m2XdrwNbmn4Vk=;
 	h=date:mime-version:subject:message-id:from;
 
-deinterlace_probe() registers the video device before it stores the
-driver data and before it creates the m2m device:
-video_register_device() is at
-drivers/media/platform/m2m-deinterlace.c:946, video_set_drvdata() at
-:952 and the v4l2_m2m_init() call at :958 (master 292ac9b693fa).
+wave5_vpu_dec_register_device() registers the decoder video device
+before it stores the driver data: video_register_device() is at
+drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c:2053 and
+video_set_drvdata() at :2057 (master 292ac9b693fa).
 
-Once video_register_device() has returned, /dev/video0 can be opened and
-deinterlace_open() runs with video_drvdata(file) still NULL.  It stores
-that NULL in ctx->dev (:842) and then evaluates pcdev->m2m_dev for
-v4l2_m2m_ctx_init() (:844), a read through the NULL pointer.
+Once video_register_device() has returned, the decoder video device can
+be opened and wave5_vpu_open_dec() runs with video_drvdata(filp) still
+NULL (:1897).  It stores that NULL in inst->dev (:1906) and then reads
+inst->dev->v4l2_m2m_dec_dev (:1925), a read through the NULL pointer.
 
-Trace from a v7.3 KASAN test kernel with an unmodified m2m_deinterlace
-module.  The open() came from a second CPU while the probe thread was
-held for 3 s right after __video_register_device() by a kretprobe test
-module:
+Trace from a v7.3 KASAN test kernel with an unmodified wave5 module.
+The open() came from a second CPU while the probe thread was held for
+1.5 s right after __video_register_device() by a kretprobe test module:
 
- BUG: KASAN: null-ptr-deref in deinterlace_open+0x99/0x1c0 =
-[m2m_deinterlace]
- Read of size 8 at addr 0000000000000828 by task cat/85
- CPU: 1 UID: 0 PID: 85 Comm: cat Tainted: G           O        7.3.0 #1 =
+ BUG: KASAN: null-ptr-deref in wave5_vpu_open_dec+0x196/0x570 [wave5]
+ Read of size 8 at addr 00000000000000c0 by task cat/92
+ CPU: 1 UID: 0 PID: 92 Comm: cat Tainted: G           O        7.3.0 #1 =
 PREEMPT(lazy)
  Call Trace:
   <TASK>
-  deinterlace_open+0x99/0x1c0 [m2m_deinterlace]
+  wave5_vpu_open_dec+0x196/0x570 [wave5]
   v4l2_open+0x11a/0x250
   chrdev_open+0x159/0x370
   do_dentry_open+0x253/0x850
@@ -105,87 +101,59 @@ PREEMPT(lazy)
   do_sys_openat2+0xbe/0x160
   __x64_sys_openat+0xd0/0x140
   </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000828
- Oops: 0000 [#1] SMP KASAN NOPTI
+ BUG: kernel NULL pointer dereference, address: 00000000000000c0
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 
-0x828 is the offset of m2m_dev in struct deinterlace_dev.  On a kernel
-without KASAN the same read faults in deinterlace_open() and the opening
-task is killed by the Oops.
+0xc0 is the offset of v4l2_m2m_dec_dev in struct vpu_device.  On a
+kernel without KASAN the same read faults in wave5_vpu_open_dec() and
+the opening task is killed by the Oops.
 
-Store the driver data and create the m2m device before the video device
-is registered, so that an open() always finds a set up deinterlace_dev.
-The error paths follow the new order: a failure of
-video_register_device() releases the m2m device as well.
+Store the driver data before the video device is registered, so that an
+open() always finds it in place.  Everything else wave5_vpu_open_dec()
+dereferences is ready before video_register_device() runs: the m2m
+device is created at :2035, the locks in probe and the v4l2_device at
+drivers/media/platform/chips-media/wave5/wave5-vpu.c:290 and :369.  The
+failure path of video_register_device() is unchanged.
 
-Fixes: 8f0755c06b90 ("[media] media: Add mem2mem deinterlacing driver")
+Fixes: 9707a6254a8a ("media: chips-media: wave5: Add the v4l2 layer")
 Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/media/platform/m2m-deinterlace.c | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ drivers/media/platform/chips-m...5/wave5-vpu-dec.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-m2m_deinterlace module built from an unmodified v7.3 source: an open()
-of /dev/video0 from a second CPU while the probe thread was held for 3 s
-right after __video_register_device() by a kretprobe test module
-produced the report above in 4/4 runs.  With this patch applied the same
-test gave no KASAN report or Oops in 2/2 runs, and the device registered
-normally once the probe continued; the negative-control module was built
-from an earlier copy of this patch whose only difference is one
-explanatory comment.  The module builds without new warnings with this
-patch and checkpatch --strict is clean.  The probe order is the same on
-master 292ac9b693fa, where the patch applies.
+Tested in a QEMU guest on a v7.3 KASAN test kernel, with the wave5
+module built out of tree from an unmodified v7.3 source: opens of the
+decoder node /dev/video0 from a second CPU while the probe thread was
+held for 1.5 s right after __video_register_device() by a kretprobe test
+module produced the report above in 3/3 runs.  With this patch applied
+the same test gave no KASAN report or Oops in 1/1 run, and the probe
+went on to fail at the firmware load as it does unpatched (the guest has
+no Wave5 firmware).  checkpatch --strict is clean.  The
+wave5_vpu_dec_register_device() order is the same on master
+292ac9b693fa, where the patch applies.
 
 A reproducer is available privately on request.
 
-diff --git a/drivers/media/platform/m2m-deinterlace.c =
-b/drivers/media/platform/m2m-deinterlace.c
-index 878733a..5c22300 100644
---- a/drivers/media/platform/m2m-deinterlace.c
-+++ b/drivers/media/platform/m2m-deinterlace.c
-@@ -943,29 +943,29 @@ static int deinterlace_probe(struct =
-platform_device
- 	vfd->lock =3D &pcdev->dev_mutex;
- 	vfd->v4l2_dev =3D &pcdev->v4l2_dev;
+diff --git a/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c =
+b/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c
+index 6564cf3ec739..da90d9e786d8 100644
+--- a/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c
++++ b/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c
+@@ -2044,12 +2044,12 @@ int wave5_vpu_dec_register_device(struct =
+vpu_device
+ 	vdev_dec->device_caps =3D V4L2_CAP_VIDEO_M2M_MPLANE | =
+V4L2_CAP_STREAMING;
+ 	vdev_dec->lock =3D &dev->dev_lock;
 =20
--	ret =3D video_register_device(vfd, VFL_TYPE_VIDEO, 0);
--	if (ret) {
--		v4l2_err(&pcdev->v4l2_dev, "Failed to register video =
-device\n");
--		goto unreg_dev;
--	}
--
- 	video_set_drvdata(vfd, pcdev);
--	v4l2_info(&pcdev->v4l2_dev, MEM2MEM_TEST_MODULE_NAME
--			" Device registered as /dev/video%d\n", =
-vfd->num);
--
- 	platform_set_drvdata(pdev, pcdev);
-=20
- 	pcdev->m2m_dev =3D v4l2_m2m_init(&m2m_ops);
- 	if (IS_ERR(pcdev->m2m_dev)) {
- 		v4l2_err(&pcdev->v4l2_dev, "Failed to init mem2mem =
-device\n");
- 		ret =3D PTR_ERR(pcdev->m2m_dev);
-+		goto unreg_dev;
-+	}
++	video_set_drvdata(vdev_dec, dev);
 +
-+	ret =3D video_register_device(vfd, VFL_TYPE_VIDEO, 0);
-+	if (ret) {
-+		v4l2_err(&pcdev->v4l2_dev, "Failed to register video =
-device\n");
- 		goto err_m2m;
- 	}
+ 	ret =3D video_register_device(vdev_dec, VFL_TYPE_VIDEO, -1);
+ 	if (ret)
+ 		return ret;
 =20
-+	v4l2_info(&pcdev->v4l2_dev, MEM2MEM_TEST_MODULE_NAME
-+			" Device registered as /dev/video%d\n", =
-vfd->num);
-+
+-	video_set_drvdata(vdev_dec, dev);
+-
  	return 0;
-=20
- err_m2m:
--	video_unregister_device(&pcdev->vfd);
-+	v4l2_m2m_release(pcdev->m2m_dev);
- unreg_dev:
- 	v4l2_device_unregister(&pcdev->v4l2_dev);
- rel_dma:
-
+ }
+=20=
