@@ -1,93 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796706666;
-	b=HmpPwd1AtFvH3K4ctl8ek14dEmMO5nWYFpQFwGfHIHsHWX8yK0LdPqDY/ldStiTdmtw9
-	 kUG3DnfRXmohIGJndamncJ6sXeQ8P80WfWheVTMCFfAjrUn/432jYPc7tnMkORMxpRFVW
-	 WBOCpiyJ2muzOgNTzPE5kMt4MrIG+ZDT2C+8g5Ruzstkt1duugzT5j9INFkkSUjAvEc4O
-	 Uy8FRF7lVcCcirbMmIXA7+nyJwzYBtQl4FItDM/XEBwvBzQEHpIG6dOsdnmrH36c5VtR5
-	 ifoiKtf4Kg6/1r41qQ39MnZA40p3OlMV+83TzZ0tn/RBB9w1InP8Xgih/YtHE//Sn1w==
+	t=1796710181;
+	b=OtgmEY10Exr4zVb9d6K+TF8Rbjo41qyMh1irOxIbrjrqk1FARdv84g+xrOc5kGykpZc8
+	 uv/aKlRCfjnJ4gLm3v/q2hk/nQ8ntonRhLqnp/+FW2PaS5I+19Z+aCORxJM0vT76tK4ZW
+	 UrPu9bGErC219qNsQyaEXvK/FBSdqwdHu1N3n8cT4xxXWiDBzxrBBYajNXStbi7Vv1j9a
+	 WUU6CL824xiqav4uV21u/Szawqk4I0hdHQZWR1Fw6pf1LepMldyl5Q8i9phL44WlDwxBT
+	 SVpXNI7ILvNST+Iftaq1oX4gYNrLJyikp9jSpRFzXghlLKCaPoyfY042uTsRQ7HR6GQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796706666;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796710181;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=NHXQcwPGfOEYBuKErVz1QJNU/SrRgaIKZXfHNbEyozg=;
-	b=oilCuU73iMolDau795c+xZ5IaSgcYa2hALlk8fBTIl9JpFFjBIxMoGiH2ji9i4auFT/s
-	 AQ68EZc3CoJjC6ftZC6eK/Q59ZUTMcbFLNLc+jkYaOsxMYZgqAAvYC4qarFt1XA08cDhY
-	 o1YLyZ58+i+kAD6IzLiPHJVyeQBngL9NtiOf6M/5WelnA/DSpqhBoOZjSrB84Pf8NxSsk
-	 SJ3mU3qebaWwxBK8qe/wx6QbZ10MNZsOUSd9Y5uphg1Zhiyoj7BDrscn7RRKkLmS/5pzl
-	 GJBmOGjvnFkrhp5N0N4nmPE0Gwlb3uC54r+WmN/or+eueFvqUUxpbpPu/CcXk5fFf/Q==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=jsKBqq2K7mQ0Npl5IaLs1NhuJ5q/qbh2iLdPZM0OIwo=;
+	b=N0z2s8TFMeZDCeqCXlrxEGUKwoWaM+fwUu/M/QtAlySrn2I5m9C4CfPIqDzQCmWIUx7r
+	 eq4lsZ1qxbMCHWaWdC3Or9hqoKAS0gWofwpe/LJQjNhLCfM793UZ8beFMNCw6dlebyxRl
+	 yEKfSG+RDHV4lorFQnkzKh0BML0KrIID1dBt66E4ajmgQduqDataVXdh9F5puplJf/Iv5
+	 On8sOTPG9tlGGj1K7zXQ3rN1YmWoLC/MzckcQVVwLpa9YzYaWqukyk4X0w9PmYlWDT14Q
+	 IqMOC6H0p4blA94u5hVc4nqvKsYhNGwdmx+1vjaKcjrglEBWhxtWLX8CqQJogOOyh0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zn8wSQbA;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S4y3aLjH;
+	arc=none smtp.remote-ip=74.125.229.6
+Received: from mail-dy2-f6.google.com (mail-dy2-f6.google.com [74.125.229.6])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B39B606A31D
-	for <linux-media@vger.kernel.org>; Tue,  8 Dec 2026 05:11:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B39B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC79F606A31D
+	for <linux-media@vger.kernel.org>; Tue,  8 Dec 2026 06:09:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC79F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zn8wSQbA
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8b271e573adso1876359b3a.2
-        for <linux-media@vger.kernel.org>; Mon, 07 Dec 2026 21:11:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S4y3aLjH
+Received: by mail-dy2-f6.google.com with SMTP id 5a478bee46e88-35adc681e1aso5138077eec.0
+        for <linux-media@vger.kernel.org>; Mon, 07 Dec 2026 22:09:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796706665; x=1797311465; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796710180; x=1797314980; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NHXQcwPGfOEYBuKErVz1QJNU/SrRgaIKZXfHNbEyozg=;
-        b=Zn8wSQbAXt87w816A6fU+aqpvYpadW63Hhu7WrKqk6kfH5Xw9K9pHT943zv3gmhLMN
-         8FfJF2cbev9k/Iv/7kNXTvD8rrXAh387JEO6H0HwoHfVMZpM7MWvN9mZm2hELNFVbBrM
-         0UoddXaVtUHUl/fpG6PaRrqNxSuwb2HDz1TtrQT+86d7l5ZrKvCQrQITM8ksenibHspd
-         6l5JoO3clGGnNCFM+9SSTMPSaAlqSDEbq4G9v7FiFUab4GOx35k0eWXKNgcmzxL9BKQg
-         Slis/F3CXvrhYIlgBoUeog3xRy0tGg9kInVzELZak0dwI/khD2CPOYd8+iQcJD3VpYaR
-         V+RA==
+        bh=jsKBqq2K7mQ0Npl5IaLs1NhuJ5q/qbh2iLdPZM0OIwo=;
+        b=S4y3aLjH9fwbOaxfmPUHJby1x9XkTIbNXClxpoFFlS+LLeuHp4R0tv5PHfZB5z8z30
+         IWGWDzJLOtclMFCT6ntvBZF/YJn3XOX1Vk8v3Tn1iYxZdrz1tZEF6rvfyT+3ml1Ozf/u
+         vGKbcoHMvYmtoC4LQDmLe/Qf4kcm01jafxI+LU9B4JIqIC1hQ25F6ai9fpOma60rhzMu
+         LKu76tmda4VpOrFegiztIsH9VUl7fhb+Fc/vCBaved5aea98cTfJMxs7LmkYcaEFta/t
+         Uym8v7KS7nJGcnjq2Gtq9Q4OjxrerKzRhzrIv2a6HDP99k1TaYMpQZsYWCC5zkPjiw1y
+         Z/Zg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796706665; x=1797311465;
+        d=1e100.net; s=20260707; t=1796710180; x=1797314980;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NHXQcwPGfOEYBuKErVz1QJNU/SrRgaIKZXfHNbEyozg=;
-        b=johXcZfqLUyEcvhm0HrD5rpJ7YaBW92gpApDpSWawUWBZSjEWVZzWWjrpiagGI7iMz
-         SsrHOuE8pKHDCHSsyT+i3zd6153keoAq1HxgJ/Bni3fED70Ojp8V6yoxLsvVxfK33Oqu
-         fxS69sQ/YoyaXDHu4QKfiGYsnxGQbqAiMa4bA4Gw4foTM3Z51Q5nBdv7gWlunoOt4HsC
-         04KD76GQkKM8MT9332p7R3LevkT26dHPAWKDhWnJJtYT5qcLXnEXTv3htK/21y2mYYCB
-         +pH+VDJgcb/bOoS80Zz02zPC/VEvcQtO9KSbxLtRkPfOqnG7j8zrnGuHDVQFhapJ68OT
-         oE5w==
-X-Forwarded-Encrypted: i=1; AL+hErHllWkNaVN1GoAgygRhWrcVAZqsz2V4+1gIxiL1dFacq7uSepPJK00NEDOWGDOwRGQtIjiGL1Lm/5NlUw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8TwBmERKyZR1dQKfVRus6JZ0nSG5wCsffww1lQ0YfepW9xKiEw
-	uCF/nfoypwFmkNdDDvHNFqRX6bzbarJpsQ0+6q8zoKYNHmSuMxgVz/E=
-X-Gm-Gg: AZFdTZe0kU1q6mlwIDr9CckCbv2Mr+7zBYLDd0rq2ADexGn1pExB9m9FOPQ1a6rzIuS
-	+Y3PHNw90H4T95WSUAy46T3eNDumrglSnXDlw8XQ7E4SuVYgQp82aCjSxYZYRyQgjguT0EWWwmQ
-	dYspHYGC3zFF/IUHcOwaJgxPB+RFZXVBxSA5Qp5GP45YZcfYMcEuvMMMbAvPd0tjzIOypoHdMzK
-	Z/XXyIBlZQB2EVL71sBZsaFyyGDeLDJfddHqDhjJZtZLePUefddRQqgZspfWWnZlzq3ALwi0STA
-	WMPB1QHeneaYhrLblhaz/NytgNvRl+qyJPCrk01CDTQD+WlBRljsB/9Gbl20r3y8+h+t/4IllVn
-	xtjXfLs+7QLRqyKHy0lY+ipF19i1yGDNWzc5/sUxKNikj3gtSecB72dWbiCE1Ke1mCiBGAQGQug
-	h9UOFRV5pIgi1R8Givq6U1PVCb4z5QdP/HdU2Ti99BC3ycCSmR5S0jYDzE3BQ3GQ9cKAQk+ZiZ7
-	vp+seHf8dxlbCE9HiGzNr/4aKtAn4YTUYPCjIud8Xpy2uZHzp5q6JGkHjIUot+ud+e0rsjc0uEK
-	nNHNXxBdz731wLx/21WIo5k92KTWi7FXv1cwLfuCYP5zgDtHALNuR3MBZPkn/GXJYCXWAg==
-X-Received: by 2002:a05:6a00:4648:b0:8a0:1dab:fd50 with SMTP id d2e1a72fcca58-8de2d0329acmr10597496b3a.20.1796706665448;
-        Mon, 07 Dec 2026 21:11:05 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:b5bd:c7a6:ab1c:a204])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e0f450923dsm3391508b3a.51.2026.12.07.21.11.03
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 07 Dec 2026 21:11:05 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Yemike Abhilash Chandra <y-abhilashchandra@ti.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org,
-	Xuanzhe Yu <xuanzheyu6@gmail.com>,
-	Yige Jiang <yigejiang86@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] media: ti: vpe: fix runtime PM usage count leak in vip_probe()
-Date: Tue,  8 Dec 2026 13:10:59 +0800
-Message-ID: <20261208051059.18446-1-yigejiang86@gmail.com>
-X-Mailer: git-send-email 2.50.1
+        bh=jsKBqq2K7mQ0Npl5IaLs1NhuJ5q/qbh2iLdPZM0OIwo=;
+        b=rjQcI++/6XkovxMnpHqnHu1qaL42b1bAjD9gmikGq7Cy8rl8spRxzfbSxZUUgiH7NV
+         O8Z+DE2/xxkzLw9chLxf8ZA0tGuP5w6N1Ck1kVfIcD/T+S1dAxbyuDVcYFNGiidDO6og
+         WlGox1K5jWuPDzEp9lqwVI/KxGIUXazDMbhU4+XGIaRa1SZgpIzpFo+4bK2PveGabJJt
+         Rwkww7+mCTyKlxm1lkaDSgPV84OTZEkenpzSWZLyn53V9CWipV6bVXFiQvRh8vUoS9Uo
+         yc4VeeVEpeAFxdLYQEXsfel7CpL+UHxUtycAp+Zcuq9IYJCgaMywN7t5XIUsYDtv462Y
+         QUVQ==
+X-Gm-Message-State: APuU4Z9/Nh6WIM5zcRftVQKz28YqzkzBE0qXpaweGPdf5Hy4GZf36F7x
+	5kMesib/GHUTFlWhhkq2DiTnY8KtogzJbv6AYGQH1Hx9Tcwtssg7xAXQEiooxBX4
+X-Gm-Gg: AZFdTZf74yRWGnaMIFLYmvxh1W1HBZJuYEdTZOok+cpWozrmCpsdXg7KN+s/QjFVeBb
+	g/tBA+GwiSyhrecDJW8l9mx8Yzztzu510mZHTbeGIOde0NL6x47E/TU608em8oXSj72+ssNKFy5
+	fW7B9U4/GrjS89PKO4ggueBgEeZVIMrVWwsucbUbwzlZPZSqVFENEYESE+cJxEmUVvOfhNRhl5z
+	evcvOGVr73069sZzCeB8/fP3u1BnnoYyr1pmF3Ifeeq/sUyjxKPA4B0H+5liQWgu1Vl5b+J00qo
+	1CGcziG4V4S4M9W4HeNAxhGmIM4KluV4FesoKumSX6qQ7M9bgB3fcFnkCDFUElCp6mB2agoiCLJ
+	jHZtge9DRLR7bE1udrSbrAezFvHXk0I3mLDnkiXktZ46cs8F79BtZp6m6u/OwgMC0YbTuEWhCZ3
+	xoMsp9MVb15O/b+QzicupxQu+v9C1aoOvg08n4J+LtrDSgOVYBsCRg3XK60W97GhK6onOY211gp
+	BIuWmLXSyC/VhBgMRQVWtcggWAM+eZ9oKyIg6jgx2shEvfnrhTfuFTOJijpAKTVP2kNUHdYvqFU
+	X0YwjVMU6x7mM+ioOYO1bU7iHg5f436vzOPE/ultRu1qopJhAgKm5zTscuKCWE5Xc907xoulSnn
+	TylaskxoozOoRZBUwH8q5r4OFbUlgtj3KbywByy6H45pXuJozOUzB7wpMZJ+nPt3Rtm8sEjcyDl
+	VGxH9/HaNLGA2/sp2BfIk=
+X-Received: by 2002:a05:7022:b1d4:20b0:184:5f2e:aa52 with SMTP id a92af1059eb24-1b5d70fe4a7mr12675258c88.16.1796710179707;
+        Mon, 07 Dec 2026 22:09:39 -0800 (PST)
+Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c102esm50381763eec.13.2026.12.07.22.09.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 22:09:39 -0800 (PST)
+From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+To: linux-media@vger.kernel.org
+Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+	Eduardo Valentin <edubezval@gmail.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Subject: [PATCH v2] media: si4713: replace GPLv2 license headers with SPDX-License-Identifier
+Date: Mon,  7 Dec 2026 22:09:27 -0800
+Message-ID: <20261208060932.92890-1-enelsonmoore@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -99,50 +97,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-pm_runtime_get_sync() raises the device's usage count even when the
-resume fails. On that failure vip_probe() jumps to err_runtime_disable,
-which skips the pm_runtime_put_sync() under err_runtime_put, so the
-usage count stays raised after the failed probe and the device can no
-longer be runtime suspended if the driver is bound again later.
+Two si4713-related headers contain GPLv2 boilerplate text in their
+header comments. Replace this text with SPDX-License-Identifier
+comments. Also take the opportunity to remove the file paths from the
+headers, which are bad form.
 
-Use pm_runtime_resume_and_get(), which drops the usage count itself when
-the resume fails.
-
-This was found by an LLM-assisted static analysis tool under
-development. It was not reproduced, as no DRA7 hardware was available;
-the change was only compile-tested.
-
-Fixes: fc2873aa4a21 ("media: ti: vpe: Add the VIP driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 ---
+Changes from v1: also include platform-data header
 
-Notes:
-    How this was made: the bug was found by an LLM-assisted static analysis
-    tool under development; the patch and changelog were drafted with an AI
-    coding assistant, and I have reviewed them.
-    
-    Testing: compile-tested on arm64 against v7.4-rc6 (292ac9b693fa) with
-    W=1, no new warnings. Not run on hardware.
+ drivers/media/radio/si4713/si4713.h        | 8 +-------
+ include/linux/platform_data/media/si4713.h | 8 +-------
+ 2 files changed, 2 insertions(+), 14 deletions(-)
 
- drivers/media/platform/ti/vpe/vip.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/media/platform/ti/vpe/vip.c b/drivers/media/platform/ti/vpe/vip.c
-index 9f71cf0ffa6a..a5fa27ed8cb2 100644
---- a/drivers/media/platform/ti/vpe/vip.c
-+++ b/drivers/media/platform/ti/vpe/vip.c
-@@ -3587,7 +3587,7 @@ static int vip_probe(struct platform_device *pdev)
+diff --git a/drivers/media/radio/si4713/si4713.h b/drivers/media/radio/si4713/si4713.h
+index 29d0e1f104d2..e21de60e5afb 100644
+--- a/drivers/media/radio/si4713/si4713.h
++++ b/drivers/media/radio/si4713/si4713.h
+@@ -1,15 +1,9 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+- * drivers/media/radio/si4713-i2c.h
+- *
+  * Property and commands definitions for Si4713 radio transmitter chip.
+  *
+  * Copyright (c) 2008 Instituto Nokia de Tecnologia - INdT
+  * Contact: Eduardo Valentin <eduardo.valentin@nokia.com>
+- *
+- * This file is licensed under the terms of the GNU General Public License
+- * version 2. This program is licensed "as is" without any warranty of any
+- * kind, whether express or implied.
+- *
+  */
  
- 	pm_runtime_enable(&pdev->dev);
+ #ifndef SI4713_I2C_H
+diff --git a/include/linux/platform_data/media/si4713.h b/include/linux/platform_data/media/si4713.h
+index 13b3eb7a9059..20f2e0bafb25 100644
+--- a/include/linux/platform_data/media/si4713.h
++++ b/include/linux/platform_data/media/si4713.h
+@@ -1,15 +1,9 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+- * include/linux/platform_data/media/si4713.h
+- *
+  * Board related data definitions for Si4713 i2c device driver.
+  *
+  * Copyright (c) 2009 Nokia Corporation
+  * Contact: Eduardo Valentin <eduardo.valentin@nokia.com>
+- *
+- * This file is licensed under the terms of the GNU General Public License
+- * version 2. This program is licensed "as is" without any warranty of any
+- * kind, whether express or implied.
+- *
+  */
  
--	ret = pm_runtime_get_sync(&pdev->dev);
-+	ret = pm_runtime_resume_and_get(&pdev->dev);
- 	if (ret < 0)
- 		goto err_runtime_disable;
- 
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+ #ifndef SI4713_H
 -- 
-2.50.1 (Apple Git-155)
+2.43.0
 
