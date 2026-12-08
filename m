@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796723633;
-	b=GS1vpgcRZ+UfBZp/aMV3FJUb+mMQBHrdYCcKIThwheQziSCe7TUDgC+YsoZ3QRPloUmY
-	 Xk6AarndJ0Sdluj5mgiZo+4a+vxkHdsJ7I7fESR56nVuWN4Fgmc/5xAg4bgRZDY4onsjM
-	 qcmlwlv+DGKihoPvJUs7DtUHUYgSJb2XjQsPvYqq3MEeL0mmDbZLBUCfTwnFET0Owb0W2
-	 MqxXbjVINpqvSGu4IB2EadGQzmChGXDw2u+Dky4Iwnh5t/bJzMSh7uiUyRLqdP9jzKKHF
-	 AZWJfmIJwc186SNSYl6u7riSbnGSsiAJhWIZxqR1dcCty7Pao5lMYF39T3M5QnPskqw==
+	t=1796723637;
+	b=e6p7srRfsw6cK8bvTbFdCnNhy2rM2E56lwYnd1SDSRZTonrwdkdlBDygRGlO4eyvV57d
+	 GXtHxf+a0wWcgfuGFBRQ6dwl1vKd70i9tuE3a2RYIVjk8HgYnrYTfqHL2sshj1JUPfSDd
+	 2oOJYBgqRQsxgIv2O1jjwFMsHcLd0IHPGba1I/W190xbOu8lFwx/xLH5zMwixKtuViDJP
+	 YRcTrDCxSLmTVyRXLyGdimccTNmcdGc3Z4/ULfimvL1TwZY/lWENy6+21D421HYDfhwqk
+	 t6PpehX2fncewC9mRSWnK8Ntwr02xQolpv9vEcqQgsKWah7iorK9cLiY4d+SYGvyAww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796723633;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796723637;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=B3nG02c7d9eK7JolHT8JXm9/Cx1+G3w3FOaujWqkwqc=;
-	b=X17Vt1XL+riZ+cmrk9Q2lgegZZhrTm0qoyUPG1aSvu8MhdxaoMU2dETjuTW+tbgaVVHy
-	 uvIF1U2aek210xfsuj36eKkpFwtkzzCB97BTr2wRSA8jEWWxSQw3GMwWrasOXjNgspxNP
-	 xbK5OE59nN1/cfotOYXehxTKq80KNaq1vuRwmItXkGqwjdRpb5j9+ggiIRqI/JieeJbYV
-	 0xJxIOIKLZkrJiOA1cK9sGOvdIudEmPpM813XqyWrEgn7sLI2WBPEfvyZNB5V9RHP+4p7
-	 FUC7PC9FDZiXBXmoUnVtfV34qgD8FEJclBfklW7XJysLbBGm5JYIK8xWcKvZ19qLTUw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/yBxCNMu6Pbo42oIh8x4Aq2jvN2k9tAo33OU59KDEzc=;
+	b=aB9R5nyhIpQF/c27JxbJbxw7E62zniWjh8AbJaGvXLIgcj0A143jHiSXUEHF3UpuyV2E
+	 hOtiNDralrH12GNad0M8Ct9cCyFCee2LdUx4kvU5QRoj/eBtp7QbmUvrpvNvp81pUB9tJ
+	 IUIzAgIsyfHTeK7GRUD1d+IwFqdIM3BG92otIHdGYXP1z9Cw7qoYDyDQJjhmkfKlw/dZt
+	 QYoIa5+DihAplP/1v8KeqgphE/UDuI+qzqRxNxUjMp1jyyH5WivQJ9miDnxZ0GwKEPmdI
+	 sh3V8JIM1PnCdmAiKxjrHNNU8DS6dyJBOOCvG5jdBNFXfHkVFz3NQxOzoZpgfK//59A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qE6ZrUI6;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZVYyv3Xx;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EED2C606A32D
-	for <linux-media@vger.kernel.org>; Tue,  8 Dec 2026 09:53:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EED2C606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E2C9606A32D
+	for <linux-media@vger.kernel.org>; Tue,  8 Dec 2026 09:53:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E2C9606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qE6ZrUI6
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so7532715e9.1
-        for <linux-media@vger.kernel.org>; Tue, 08 Dec 2026 01:53:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZVYyv3Xx
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso3021394f8f.2
+        for <linux-media@vger.kernel.org>; Tue, 08 Dec 2026 01:53:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796723631; x=1797328431; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=B3nG02c7d9eK7JolHT8JXm9/Cx1+G3w3FOaujWqkwqc=;
-        b=qE6ZrUI6BFFWVZVuqbUcU9J4ehG3qHHSj/tcosTAs7n0F51Tb7Wr2Sov4rLL8364mh
-         vIe7TWb61XNL+cfshoGwNtf0IEAe9nskbA7r09dhmKiY41taAe7Ij40xJBsTon6LCxEm
-         gABZPko4aIlpkLhgxNTFtU6b9SZ1DXQgwrcEFnyoPt265hRUAUUKU2JGB2qS89YeP6vi
-         U29kVb625cdPdUDsxx6Q+HzD2N8+ZUpEFQT8tnY2Wc53PcyB9J8dfLipg8OJtOiIG9b7
-         TASIZwIU5mm/XHrt/G83Pu2G2nWM/gh/VloeEAmnGrijndLdowMbm9rt/BoQ2Jh/iDqZ
-         ePIg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796723631; x=1797328431;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796723635; x=1797328435; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=B3nG02c7d9eK7JolHT8JXm9/Cx1+G3w3FOaujWqkwqc=;
-        b=Le9NoT5uEDrizV/Q4Xd3uHIHhpjr2KDyS5pqno1InpFWdMb5jL4GqCyPlbKxybYFHj
-         E2dlJkFj9Lmxco9Wk+OoZ1HnHCzMRtSpaE9JwOeH6qri8Nc6rYr1orFTz2RLzXksPyzS
-         dHigurc7O2rZ+xupVBXFfV8wEjqWW806Ta8Qou5NDfHleK+IqW71PjCX/ekWBA1FvWD7
-         pkgVfV82ulhPzRdTl9icIxjjEfy21Fpp+IYmOECA3ed11Rv3zu85HdB60cxWUDv5DEbv
-         kYsYMteTxLEdW8NFqEwO7Oqd+UcZNu3/Pkz6Wax9GJReDWz5vJybU2OuyTz3IyaTPvGQ
-         Rm/g==
-X-Forwarded-Encrypted: i=1; AL+hErEgC67hXZx6o/GDehy66M1NYZ5/b2gv3+SJ2UWinF9ol5rC9FQ2AfDOfT1+4RV79NdbBKf2pLQmEtCebA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9o5oBBwM9xJh8+0zFRX2CdB+W53yKJgV9dh3GaAav0FyEjpvWC
-	36yFmStK3zguORdCCZ1lddUmtdxWPUSSeekRi6T/U7XaPZnHYXPcd7U=
-X-Gm-Gg: AZFdTZdPk4N06WulvqiVy7IRTXYmGtqoyK7kzfk5KCBrWdIiHVO9lG1nNUf+GVixQ55
-	unjKDZH32I4jiRhYjY2gYCQwlr4E/NC1nYciKQpPgMByusw5DCp3GWUeRMcpTReZ24/ltN1TEb9
-	2oIAq4D7j81jgz8LnrSVi6aAq6b9fBUH23xl7t7rhmrCiiyC2PqnVfIgOmTWSK6eardUyUOL3r1
-	Nc/FXL8WTT9cxvRwACuQ9DkQ+wh6kh9zxQGoVbNptv3YkqbrQ8v37y/fdHtVbgAMje5PE+lGwrv
-	26MJWl17HO7iUuE6FG3BMCWrC45AZbOJXFrOEzAOhlmS9b6kocjns45RFjeqn1zc8l1zpGB0dWl
-	CNV91g30y4EycupSCx41dZVZNSFkWyWFE2BtA/rNzcaWuYSQ1E/BORu8pwCBUN5IFS8AGcVLI98
-	6mqOh9cXmHuS1XSpjMOZKP9C/msfhXLwT4FummEUfg8ipuAW+c56OSFvEEMojlFR9RJFq5U8VuC
-	4TPCczRFKQhACHd5G8/gnw6su5YnAOw3vPl7X9dRQx38JdCH16eFEyxurmB3bcT6GA59QsOfY6l
-	MXshhw37I+FX8/gdL346odP9FcwR+pylmV8vAYPR208W2ZjNPM07TC1thrf3IJNGktEajOW14Km
-	sM9F55N2t2JbL62LE
-X-Received: by 2002:a05:600c:45c3:b0:4bb:ab2c:67f7 with SMTP id 5b1f17b1804b1-4bc06baf8c8mr42518465e9.8.1796723631162;
-        Tue, 08 Dec 2026 01:53:51 -0800 (PST)
+        bh=/yBxCNMu6Pbo42oIh8x4Aq2jvN2k9tAo33OU59KDEzc=;
+        b=ZVYyv3Xxd+CEIw23isyR/iTY+v/VJiAosN24yNjqCZaey1yfpSgcRPCiRfnAVo+cqp
+         GOkrLAsZhy/gC3FTohyVeE1flckU5gtCcnaY4WPq64QU3AccndNBLrwTjMq9TSn8j36G
+         0wF2qbplnPd+TyLzbQZ+YqJr7WG5+C9v6CqYG/T2g8SN+M/7WmHdpO9uMsDa9sQ3+sZu
+         5Q2VpX7MjP0QB8TzfOgQWnRRQqjHLaxm+lRIL4sg3+rvfZz1YmKmNH0t9GQqK+xlepkj
+         oiZwtTzGsP53XGhEzR+xiE0fX3o+3DBwzanX5oLHphPWD/1U+93Ql/LxDQYdHvwkoGPU
+         Hl6Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796723635; x=1797328435;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/yBxCNMu6Pbo42oIh8x4Aq2jvN2k9tAo33OU59KDEzc=;
+        b=ZNIEIpTLkfwibLWNbw0pThfxrJR69YhJSdA/Q+ljWgIGGnnNhZvxkjMygj0/ViT3Gv
+         Sa4LlaG8vyCqSFKHJnVWVPpNlkpzhHwzeKKthwFOnWXwWqXTx/zCp/pErmoGkYyEglwJ
+         dJ+9Q4i1RWoi+7PnD5bJfhXeMVhdOIZjmjmZFfXwOG3hORsTL/qOFOTTmV3V6JV9k5Gy
+         RDhY4jdtsSH3mb7M2Zg5f04JvDhjvICGrOExUczuM6/NXspOybvWO6comjYQzypexmWi
+         U78C2KhbwKkNGAlUn0e9V04KlJJSumUFSRdulUEZ2UKSLK726pMzd5jyCZmA3GC6ZO6Z
+         SsTg==
+X-Forwarded-Encrypted: i=1; AL+hErEdEgZ9GglPy9OHL+PpAfBODLpTKF4jQh4OGU0xFYMvB9x3GrmXw047kkRdiKyKKc/4TxBP/ZINgbfIjw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Qx8gZgP1sSQmTwFfhyvTVOwHplAVvzgW2KUzGSYyo2ljifQj+
+	RgX/3BZ/BgX9zEfYcFQEJDK7xcaaPxe6DUEPHEpVeih2u9J63+qpNaI=
+X-Gm-Gg: AZFdTZcOF65cVpdrFuy7TAt3EBhSS0pXXj3Q1S1IfpSksdWLKXqu15lsKINHeiONUVy
+	ThFe/uIFUQ5cSiwVNR88qXoq/B52A0Hc7lWcFSY8RYt3GuqCszrFNGzkWLV/TbWj3gXLVoYQfl2
+	aZZ237lWxQIfNv+urTrmeJTcRHg/Mr4/tmWQCcSKrlyFK5AP59mBlfGVSe2SUEnohIh1nFj8JI5
+	sgw+DZAJ2+oRhUbDCVQ3j1aavGyHQdGsAdh/rXDQI5XG5Io/wqm1PjJcgeZOn0xlz3vUmi0LLpr
+	iujEG/HWJ+9VUE6QK5xHoV36ixi8QXxmzpbmaG7nxADaEPfuQ+IIlnuQDDNkAqiAmDx6CDRJN/4
+	xHNmIYu4q1Fztp5qEzLhi0TWITU47xbUdMzwCvpkR4EtHtQVA2E+TcLh4V9oCYpyn7WD2fQLpLI
+	j4ibIV+zoCEBSZrCE0O9e1U+tEL1TUz09G4Kd8XD7sJAe1cMAWRRppyC9RqCOgROAcVSuHSvp/u
+	emxJ3iQa1mNp3MWwu3EzT/ndAIWhPUjltOKJ4lDdRrCNPDCN/3PNtkZ9fdR3G4noYvWQCi67sFs
+	5Q4HgcMiO4h30vG0evxPVJS6k50XjijYj4LtR0RwoAgahl7FplkpcSHswU3XQ5jHReH4nyf9P7Y
+	dvUzS8m1+NK/eSerT
+X-Received: by 2002:a05:600c:a49:b0:49f:e701:51c8 with SMTP id 5b1f17b1804b1-4bbeb8bd8b3mr269927195e9.9.1796723635311;
+        Tue, 08 Dec 2026 01:53:55 -0800 (PST)
 Received: from localhost.localdomain ([151.43.59.236])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06be8ae7sm57290255e9.9.2026.12.08.01.53.49
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06be8ae7sm57290255e9.9.2026.12.08.01.53.53
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 08 Dec 2026 01:53:50 -0800 (PST)
+        Tue, 08 Dec 2026 01:53:54 -0800 (PST)
 From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
 To: Jonas Karlman <jonas@kwiboo.se>,
 	Detlev Casanova <detlev.casanova@collabora.com>,
@@ -90,10 +91,12 @@ Cc: Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
 	linux-rockchip@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 0/3] media: rkvdec: fix the clk leaks on unbind
-Date: Tue,  8 Dec 2026 10:53:37 +0100
-Message-ID: <20261208095342.67877-1-pavone.lawyer@gmail.com>
+Subject: [PATCH v6 1/3] media: rkvdec: stop V4L2 jobs before the PM and IOMMU teardown
+Date: Tue,  8 Dec 2026 10:53:38 +0100
+Message-ID: <20261208095342.67877-2-pavone.lawyer@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208095342.67877-1-pavone.lawyer@gmail.com>
+References: <20261208095342.67877-1-pavone.lawyer@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -105,142 +108,143 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+rkvdec_remove() tears the whole V4L2 side down in one call, before
+runtime PM is disabled and the empty IOMMU domain is freed.
 
-This is v6 of the rkvdec unbind fixes. It answers the sashiko review
-of v5: remove() did not wait for a job already running, and patch 3
-then cut the clocks under that job.
+The next patch lets the runtime suspend callback run during remove().
+rkvdec_runtime_suspend() looks its state up with dev_get_drvdata(), and
+v4l2_device_unregister() clears it: struct rkvdec_dev has v4l2_device
+as its first member, so &rkvdec->v4l2_dev and rkvdec are the same
+address and the check in v4l2_device_disconnect() matches. The V4L2
+device therefore has to be released after the PM teardown.
 
-Patch 1 reorders the V4L2 teardown in remove() and now drains the m2m
-jobs before any PM or IOMMU step. Patch 2 is Jonas Karlman's fix for
-the clock reference leak on an ordinary unbind, with his authorship.
-It is his WIP commit "media: rkvdec: pm runtime dont use autosuspend
-before disable and cleanup", reduced to the reorder of the two PM
-calls. Patch 3 makes remove() suspend the device also when something
-holds a runtime PM usage count, as power/control set to "on" does.
+Moving all of rkvdec_v4l2_cleanup() there would leave /dev/videoN
+registered while the empty IOMMU domain is freed, and a job queued in
+that window would reach rkvdec_iommu_restore() with a freed domain.
 
-Changes since v5:
+Split the teardown instead. Unregister the media and video devices
+first, and release the m2m and V4L2 devices last. The PM calls stay as
+they are.
 
- - Patch 1 calls v4l2_m2m_suspend() after unregistering the devices,
-   which waits for the running job, then cancels the watchdog and
-   disables the IRQ. It keeps the IRQ number in struct rkvdec_dev for
-   that. The watchdog is cancelled after the wait, not before: a job
-   running at that point was never finished, because the IRQ handler
-   finishes a job only if it cancels a pending watchdog. New subject.
- - Patch 1 no longer says that unregistering stops new jobs. An open
-   request fd can still queue one, MEDIA_REQUEST_IOC_QUEUE does not
-   check that the media device is registered. The drain covers it.
- - Patch 2: the note said I moved pm_runtime_disable() below
-   iommu_domain_free(). That order is Jonas's own; the note now says
-   what I actually changed. The message also says that the leak hits
-   an ordinary unbind of an idle device.
- - Patch 3: v5 said the driver had not resumed the device in the
-   probe error path. That was wrong, adding the media devnode resumes
-   it. The message now describes the older bug there instead.
- - All three patches carry Fixes: cd33c830448b. In v5 patch 1 had
-   none, but the remove() of that commit already freed the m2m device
-   with no wait while requests and the watchdog existed.
+Unregistering stops new ioctls on the video and media nodes, but not
+on a request fd that is already open: MEDIA_REQUEST_IOC_QUEUE does not
+check that the media device is registered, so a request that already
+holds a buffer can still start a job. A job can also be running when
+remove() starts, and remove() then frees the m2m device under it, which
+has been the case since the driver was added.
+
+So, after unregistering, call v4l2_m2m_suspend(), which stops new jobs
+from running and waits for the current one. Nothing in the driver calls
+v4l2_m2m_resume(). Once the run op is called, the job ends: the run
+op either arms the watchdog, and then the IRQ or the watchdog finishes
+the job, or it returns an error, and rkvdec_device_run() finishes the
+job itself.
+
+Cancel the watchdog only after that. remove() has cancelled it first
+since commit 3228cec23b8b ("media: rkvdec: fix use after free bug in
+rkvdec_remove"), and a job still running then was never finished,
+because the IRQ handler finishes a job only if it cancels a pending
+watchdog.
+
+The finisher wakes the waiter before it returns, so also wait for the
+watchdog with cancel_delayed_work_sync() and for the IRQ thread with
+disable_irq(), which synchronizes with it. The IRQ number is now kept
+in struct rkvdec_dev for that. The IRQ stays disabled for the rest of
+remove(), so a late interrupt cannot run rkvdec_iommu_restore() on the
+freed empty domain or touch the registers after the PM teardown.
 
 v4l2_m2m_suspend() waits on the context of the running job without
-taking a reference to it, and v4l2_release() frees a context under
-req_queue_mutex when the driver supports requests. So remove() holds
-req_queue_mutex across the wait. No other driver in drivers/media
-takes that mutex in remove(), so please tell me if there is a better
-way. The wait is bounded by the watchdog: 2 s for the RK3399 codecs;
-on vdpu381 and vdpu383 twice the hardware timeout threshold at the
-AXI clock rate, or 2 s if that rate reads 0. An unbind can block that
-long. Jobs that are queued but not started are dropped.
+holding a reference to it, and closing that file frees the context.
+v4l2_release() calls the driver's release under req_queue_mutex, as
+rkvdec supports requests, so hold that mutex across these waits.
 
-What this series does not fix:
+This only covers remove() until it drops req_queue_mutex. A job_work
+item that the m2m core queues while finishing the last job can still
+be pending or running when the m2m device is freed. When the run op
+fails, rkvdec_device_run() finishes the job from job_work or from the
+caller of a buffer queue ioctl, and nothing waits for the rest of that
+call after the wake-up. A file that is closed or still open after
+remove() drops the mutex still uses freed memory.
 
- - A file closed or still open after remove() drops req_queue_mutex
-   uses freed memory. struct rkvdec_dev is devm-allocated and embeds
-   the video, media and V4L2 devices, and the video device release is
-   video_device_release_empty(). Every kernel with this driver has
-   that.
- - Finishing the last job queues m2m_dev->job_work. The work sees the
-   paused queue and returns, but it can still be pending or running
-   when v4l2_m2m_release() frees the m2m device, since that is a plain
-   kfree() with no cancel_work_sync(). A one-line cancel_work_sync()
-   in v4l2_m2m_release() would close it. Would you take that as a
-   separate v4l2-core patch, and should it come before this series or
-   after?
- - When the run op fails, rkvdec_device_run() finishes the job itself,
-   and nothing waits for the rest of that call after the wake-up.
- - The probe error path can run the suspend callback after the driver
-   data is cleared, if media_device_register() fails after adding the
-   devnode. Patch 3 describes it and leaves it alone; I cannot test it
-   without fault injection.
- - The watchdog writes the RK3399 interrupt register on all variants,
-   so on vdpu381 and vdpu383 a timed-out job is finished in software
-   but the block may not be stopped before the suspend.
-
-Patch 3 uses pm_runtime_force_suspend() in remove(), as sun8i-di and
-sun8i-rotate do, but its kernel-doc says it is meant for system-wide
-PM transitions. The hantro fix 8f9ab25ffef6 ("media: verisilicon:
-suspend the device before unregistering it on remove") calls the
-suspend callback and pm_runtime_set_suspended() by hand instead, under
-IS_ENABLED(CONFIG_PM). Which form do you prefer? I can switch to the
-hantro one.
-
-Test: ROCK 5B+ (RK3588), one decoder instance, fdc38000.video-codec,
-five clocks. The kernel was media-committers next at 04b69b3a8acc,
-the base of v5, a local rebuild of Igor Velkov's "Do not keep the
-clocks enabled from probe" from the list posting, and these three
-patches. Starting from 0, after one unbind while idle and six unbinds
-with power/control set to "on", each rebound, the enable count of all
-five clocks is back to 0. With the same sequence, next plus Velkov's
-patch alone read 7 in v5. I then ran an H.264 1080p decode through
-the GStreamer V4L2 stateless decoder on /dev/video0, which worked
-after the rebinds, and repeated the sequence: again 0 on all five
-clocks. Nothing was logged in dmesg during the test.
-
-I also tried one unbind while a decode was running, with and without
-the series. In both cases the unbind returned in about 0.1 s, and the
-decoder, which still had its video and request fds open, then oopsed
-twice: its next ioctl in v4l2_ioctl() and its exit in
-media_request_release(). That is the first item of the list above.
-The counts differ: with the series all five clocks read 0 after the
-unbind, without it they read one more than before the decode. I do
-not know whether a job was in flight at the unbind.
-
-Velkov's patch is not in next yet. The series applies with or without
-it, but the numbers above need it: without it the idle count does not
-start at 0.
-
-What I did not test:
-
- - An unbind with a job known to be in flight, so I cannot say that
-   the wait itself has run on hardware.
- - lockdep and KASAN. The new lock order is device_lock, then
-   req_queue_mutex; I found no reverse path by reading.
- - Other SoCs.
- - The series on plain media next without Velkov's patch. I only
-   built it there.
- - The error path of pm_runtime_force_suspend().
-
-The driver builds with W=1 and no warnings after each patch, with
-CONFIG_PM=y and with CONFIG_PM=n.
-
-v5: https://lore.kernel.org/all/20261204083123.30740-1-pavone.lawyer@gmail.com/
-
-I used Claude (Anthropic) to draft the commit messages, the code of
-patches 1 and 3, the measurement script and this letter. I reviewed
-every line, ran the tests on my board and checked the raw counts.
-
-Francesco Saverio Pavone (2):
-  media: rkvdec: stop V4L2 jobs before the PM and IOMMU teardown
-  media: rkvdec: suspend the device in remove when a usage count is held
-
-Jonas Karlman (1):
-  media: rkvdec: fix clk reference leak on unbind
-
- .../media/platform/rockchip/rkvdec/rkvdec.c   | 26 ++++++++++++++++---
+Fixes: cd33c830448b ("media: rkvdec: Add the rkvdec driver")
+Signed-off-by: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+---
+ .../media/platform/rockchip/rkvdec/rkvdec.c   | 24 +++++++++++++++++--
  .../media/platform/rockchip/rkvdec/rkvdec.h   |  1 +
- 2 files changed, 24 insertions(+), 3 deletions(-)
+ 2 files changed, 23 insertions(+), 2 deletions(-)
 
-
-base-commit: 04b69b3a8acc04460cebf03820e2ee1ec77b549b
+diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec.c b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
+index 6cd7445b18c45..cf5e34f7d7793 100644
+--- a/drivers/media/platform/rockchip/rkvdec/rkvdec.c
++++ b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
+@@ -1432,11 +1432,15 @@ static int rkvdec_v4l2_init(struct rkvdec_dev *rkvdec)
+ 	return ret;
+ }
+ 
+-static void rkvdec_v4l2_cleanup(struct rkvdec_dev *rkvdec)
++static void rkvdec_v4l2_unregister(struct rkvdec_dev *rkvdec)
+ {
+ 	media_device_unregister(&rkvdec->mdev);
+ 	v4l2_m2m_unregister_media_controller(rkvdec->m2m_dev);
+ 	video_unregister_device(&rkvdec->vdev);
++}
++
++static void rkvdec_v4l2_release(struct rkvdec_dev *rkvdec)
++{
+ 	media_device_cleanup(&rkvdec->mdev);
+ 	v4l2_m2m_release(rkvdec->m2m_dev);
+ 	v4l2_device_unregister(&rkvdec->v4l2_dev);
+@@ -1853,6 +1857,7 @@ static int rkvdec_probe(struct platform_device *pdev)
+ 	irq = platform_get_irq(pdev, 0);
+ 	if (irq < 0)
+ 		return irq;
++	rkvdec->irq = irq;
+ 
+ 	ret = devm_request_threaded_irq(&pdev->dev, irq, NULL,
+ 					rkvdec_irq_handler, IRQF_ONESHOT,
+@@ -1895,14 +1900,29 @@ static void rkvdec_remove(struct platform_device *pdev)
+ {
+ 	struct rkvdec_dev *rkvdec = platform_get_drvdata(pdev);
+ 
++	rkvdec_v4l2_unregister(rkvdec);
++
++	/*
++	 * An open request fd can still queue a job. Stop the m2m scheduler
++	 * and wait for the running job, which the IRQ or the watchdog ends.
++	 * v4l2_release() frees a context under req_queue_mutex, so holding
++	 * it keeps the context being waited for allocated. The finisher
++	 * wakes the waiter before it returns, so also wait for the watchdog
++	 * and the IRQ thread, and keep the IRQ off for the rest of remove().
++	 */
++	mutex_lock(&rkvdec->mdev.req_queue_mutex);
++	v4l2_m2m_suspend(rkvdec->m2m_dev);
+ 	cancel_delayed_work_sync(&rkvdec->watchdog_work);
++	disable_irq(rkvdec->irq);
++	mutex_unlock(&rkvdec->mdev.req_queue_mutex);
+ 
+-	rkvdec_v4l2_cleanup(rkvdec);
+ 	pm_runtime_disable(&pdev->dev);
+ 	pm_runtime_dont_use_autosuspend(&pdev->dev);
+ 
+ 	if (rkvdec->empty_domain)
+ 		iommu_domain_free(rkvdec->empty_domain);
++
++	rkvdec_v4l2_release(rkvdec);
+ }
+ 
+ static int rkvdec_runtime_resume(struct device *dev)
+diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec.h b/drivers/media/platform/rockchip/rkvdec/rkvdec.h
+index 42f33b12c2301..7797ff1037a10 100644
+--- a/drivers/media/platform/rockchip/rkvdec/rkvdec.h
++++ b/drivers/media/platform/rockchip/rkvdec/rkvdec.h
+@@ -141,6 +141,7 @@ struct rkvdec_dev {
+ 	void __iomem *cache;
+ 	struct mutex vdev_lock; /* serializes ioctls */
+ 	struct delayed_work watchdog_work;
++	int irq;
+ 	struct gen_pool *sram_pool;
+ 	struct iommu_domain *iommu_domain;
+ 	struct iommu_domain *empty_domain;
 -- 
 2.54.0
 
