@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752731;
-	b=jp6M1oqlWjM6/cZNhWynCMkPWWzcJI5ILwxbgNZjSwzBFly8o9qRJoYvruKXWCVibf8b
-	 SnIeAns6/4fScPlRbWq/aLqSSdEnFq6gpwffVQwN+nfXbkKh6OMmBj3ed4s8X/+lwQbfj
-	 pYp7FCX5s5r2rOwNV7EmaX8RDaTtvcTIYcgIE7E8gbPjButVlFt2H+0hE8YNhejw98FZF
-	 kgXTFMq5K8duIZgbKVaajEBqb7KgVJ4lg23yVearq/ToeQIEetfnxH9aJmrCWb1bCcz8F
-	 ey0xZ75CXlOuWWJ3cAOVZWt2NyQxtODAL5hDY9cY7jF3dEIIOUYSbmCv61jaHXrguPA==
+	t=1796752728;
+	b=iE0dKK8eRTpV77W3jX5QzDcXsS3O9BDnH6VKufRCai5j2H6PNlK32CDk1y2IJ4GTHeMy
+	 TWW9E0ctBvFFaIDkLF+1rcxHp41roipkn+EfhhiekYW5l6K8NWW0G2I5kbwyoS+ynH2K8
+	 Cuy2UekQc3VsH9d7mDBjB5yu78ja//AeuDRNtcGJxVKq5LY0Vuzqgsjkz/lBYIDpzcrgb
+	 Eb4ocYkLc8IGZHfq8xXypsYXyG6NBDj3jJRHJkWDMOKli/MIH1x2mKIzKk6gJh0e0qnmq
+	 hBX/QyTkUCWJfNRdwhwGjRg/XQrNgeYKpI65bvvFdukq5GYy26Gry/4ZTv47sr2zQqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752731;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752728;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=rWKxuNJx0RqzW0h6o6eddfGYuXWkvpaAzFjMi+Un/xQ=;
-	b=PW1mb7ItCObgiC9zLzSEXObOTclmJDoV3g5CHsse5cD7A0ySxI1VMThFMr/82hwwVDGJ
-	 McQpSRpTG+n+aNo45A7Youwmkl1XcU4W8jeGsXQnuaZDWfOLsybU8QkGD67Scg/Hduhx0
-	 IZxmKHjRYyh/bhUgxnyZ3D0+vlNZQBu5QMkuZcEudjjetMlWX/pSX/uQGAF5PdpGalR/w
-	 6/MPLaw848sJAEdLGra74R3hxmnl0HUhaBHiUNdSeoFJTncRzwwhh7wjbkG4ZRIbRAMor
-	 dzSeS/2lojPNU2Y1DO1vkcRnCCjd1eeMcGZ9FNsUTEZ2dFjbNbPXTLUb0B353NZ0rxw==
+	bh=Mlxmo6AiZ81h8oEcLZZmsNHDHlYPQ79g58Qi+TPyO4E=;
+	b=IL4XxNvXu8pKngy6N/lyHcA9h/1xrQwSIKwW76flmjjeuaUf0putAI0M7KTYgk2Vb+sb
+	 DkbzuCdglGdacD9bmCL091g2VSYPYmwodvIrY/vgo5G0nYz0U+eJvTnRHq46K2rhUChjt
+	 Ao8Ftr00PQyvUi50h1ntcuOz44YUGejHERAnkjnGK7mSGrS7KdAu8/dqeLYWwAiA9K1wt
+	 UluBiYGKl+YlUbBQC1R6rZfc3gr6ELVe3xIi57YZuYRIt71RvOA+JgTcCmYR4YvSgtfwO
+	 2Y/4+YNhkSrJaOJYXzBUwVNtdxjX4FZ6oWmfPVQrbCm6s5E06FEgB9pFOOn+0UVslyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=aCWaTiWo;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="l/G5Vpqq";
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1E756606A6B0;
-	Tue,  8 Dec 2026 17:58:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E756606A6B0
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 704C760A381B;
+	Tue,  8 Dec 2026 17:58:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 704C760A381B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=aCWaTiWo
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=l/G5Vpqq
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 919101476;
-	Tue,  8 Dec 2026 09:58:46 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 539CF1575;
+	Tue,  8 Dec 2026 09:58:44 -0800 (PST)
 Received: from e140322.cambridge.arm.com (e140322.arm.com [10.2.201.43])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 60AE63F86F;
-	Tue,  8 Dec 2026 09:58:47 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5B71F3F86F;
+	Tue,  8 Dec 2026 09:58:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796752729; bh=PhPf2qnId1aTyi8btfS9oHw/J2RjBxZi6cpr2or6XiM=;
+	t=1796752727; bh=bPraQBn2uLJGBRB+yKhCfH1f9XVUa5ui0YT8AusnjHc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=aCWaTiWol//gNM2Fex4MG5SJg/3ETVd5ZyCmmi2aANJMeK0fCll9J66kT0D+IRI4W
-	 mcFW+71Nh1nGXePCtUzasg7Y6Phos1MOuvGynLlz4BYtXQwSlOKJp5mzgW7623/2Rp
-	 EBVv0NphHsDStllBrVgXwb2xzLVfh8MWfI0xGd4U=
+	b=l/G5VpqqCuJYGWSC2rerL7K72eHmHhj0CpjJ5d5lHpG9nsVMgl9BX8Vwwzy18SM9m
+	 iFOojyWR6z1nJymY+/VSN7E7/YUMGGPhqW0tBVIYwPrcnIByszdSKqB7tUoNsyJg6w
+	 uj89jJ1jbbZkr/ADCtsaiPQeEYb4YJm/kbvFwq14=
 From: Charvi Mehta <charvi.mehta@arm.com>
 To: linux-media@vger.kernel.org,
 	devicetree@vger.kernel.org,
@@ -56,9 +56,9 @@ Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Vincenzo Frascino <vincenzo.frascino@arm.com>,
 	Rathinavel Sankaralingam <rath.sankaralingam@arm.com>,
 	Shobhit Pandey <shobhit.pandey@arm.com>
-Subject: [PATCH v2 20/27] media: mali-vpu: handle firmware buffer exchange
-Date: Tue,  8 Dec 2026 17:57:33 +0000
-Message-ID: <20261208175752.2626037-21-charvi.mehta@arm.com>
+Subject: [PATCH v2 19/27] media: mali-vpu: implement vb2 buffer queue handling
+Date: Tue,  8 Dec 2026 17:57:32 +0000
+Message-ID: <20261208175752.2626037-20-charvi.mehta@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208175752.2626037-1-charvi.mehta@arm.com>
 References: <20261208175752.2626037-1-charvi.mehta@arm.com>
@@ -75,891 +75,708 @@ Content-Transfer-Encoding: 8bit
 
 From: Rath Sankaralingam <rath.sankaralingam@arm.com>
 
-Send queued bitstream and frame buffers to firmware using the v3 buffer
-protocol. Populate the buffer descriptors with firmware-visible plane
-addresses, allocation and payload sizes, strides, frame dimensions,
-formats, flags and user data as appropriate for each buffer type.
+Implement the vb2 callbacks needed to initialise, queue and clean up
+Mali VPU buffers.
 
-Use non-zero buffer IDs to associate firmware responses with tracked
-in-flight buffers.
+Record each DMA-SG plane in an MMU pages object during buffer
+initialisation. When a buffer is queued, copy its timestamp, flags and
+per-plane payload information into the driver buffer, add it to the
+v4l2-m2m queue and prepare it for firmware submission.
 
-Pass returned metadata to V4L2 and complete the corresponding vb2
-buffer. Set LAST on explicit EOS.
+Map buffer planes within the firmware virtual address region and
+configure decoded frame layouts. Use vb2 DMA-SG for cache maintenance.
 
-Return -EPROTO for a missing buffer ring record and propagate
--EPROTO from deferred submission. Mark unrecognized codes as unknown.
+Defer buffers until their port requests streaming and the firmware is
+running. If a deferred buffer fails to queue, return it with
+VB2_BUF_STATE_ERROR and continue processing the remaining buffers.
+
+During vb2 cleanup, unmap all planes of the buffer and flush the active
+LSID once if any plane was mapped.
 
 Signed-off-by: Rath Sankaralingam <rath.sankaralingam@arm.com>
-Signed-off-by: Charvi Mehta <charvi.mehta@arm.com>
 ---
- .../platform/arm/mali-vpu/mali-vpu-buffer.c   | 100 ++++++
- .../platform/arm/mali-vpu/mali-vpu-buffer.h   |  16 +
- .../platform/arm/mali-vpu/mali-vpu-firmware.c | 306 ++++++++++++++++++
- .../platform/arm/mali-vpu/mali-vpu-firmware.h |  10 +
- .../arm/mali-vpu/mali-vpu-protocol-def-v3.h   | 133 ++++++++
- .../platform/arm/mali-vpu/mali-vpu-session.c  |  50 +++
- 6 files changed, 615 insertions(+)
+ .../platform/arm/mali-vpu/mali-vpu-buffer.c   | 256 ++++++++++++++++++
+ .../platform/arm/mali-vpu/mali-vpu-buffer.h   |  73 +++++
+ .../platform/arm/mali-vpu/mali-vpu-firmware.c |   4 +-
+ .../platform/arm/mali-vpu/mali-vpu-firmware.h |   7 +
+ .../platform/arm/mali-vpu/mali-vpu-session.c  | 132 +++++++++
+ .../platform/arm/mali-vpu/mali-vpu-session.h  |   6 +
+ .../platform/arm/mali-vpu/mali-vpu-vb2.c      |  27 ++
+ 7 files changed, 503 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.c
-index be5cb438e6713..15298e5a933b7 100644
+index 52491c0721d2c..be5cb438e6713 100644
 --- a/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.c
 +++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.c
-@@ -54,6 +54,8 @@ int mali_vpu_vb2_buffer_init(struct vb2_buffer *vb2_buf)
- 	vpu_buf->dev = sess->vpu_dev->dev;
- 	vpu_buf->mmu = &sess->mmu;
- 	vpu_buf->nplanes = vb2_buf->num_planes;
-+	vpu_buf->field = V4L2_FIELD_NONE;
-+	vpu_buf->fw_buffer_id = 0;
- 	vpu_buf->attr = MALI_VPU_BUF_ATTR_NONE;
+@@ -5,13 +5,44 @@
  
- 	for (i = 0; i < vb2_buf->num_planes; ++i) {
-@@ -76,6 +78,40 @@ bool mali_vpu_is_buffer_mapped(struct mali_vpu_buffer *vpu_buf)
- 	return (vpu_buf->planes[0].pages &&  vpu_buf->planes[0].pages->va);
- }
+ #include <linux/errno.h>
+ #include <linux/mutex.h>
++#include <media/videobuf2-dma-sg.h>
  
-+static int mali_vpu_buffer_clear_bytesused(struct mali_vpu_buffer *vpu_buf)
+ #include "mali-vpu-buffer.h"
+ #include "mali-vpu-session.h"
+ 
++static int mali_vpu_buffer_alloc_planes(struct mali_vpu_buffer *vpu_buf,
++					struct sg_table **sgt)
 +{
-+	struct vb2_buffer *vb2_buf = &vpu_buf->m2m_buf.vb.vb2_buf;
 +	u32 i;
-+
-+	for (i = 0; i < vb2_buf->num_planes; i++) {
-+		vb2_set_plane_payload(vb2_buf, i, 0);
-+		vb2_buf->planes[i].data_offset = 0;
-+	}
-+
-+	return 0;
-+}
-+
-+static int mali_vpu_buffer_update_bytesused_to_v4l2(struct mali_vpu_buffer *vpu_buf)
-+{
-+	struct vb2_buffer *vb2_buf = &vpu_buf->m2m_buf.vb.vb2_buf;
-+	u32 i;
-+
-+	if (vpu_buf->nplanes != vb2_buf->num_planes) {
-+		dev_dbg(vpu_buf->dev,
-+			"mali VPU buf and vb2 buf have different num_planes. vpu_buf=%u vb2_buf=%u.\n",
-+			vpu_buf->nplanes, vb2_buf->num_planes);
-+		return -EINVAL;
-+	}
-+
-+	for (i = 0; i < vpu_buf->nplanes; i++) {
-+		vb2_buf->planes[i].bytesused =
-+			vpu_buf->planes[i].payload_size + vpu_buf->planes[i].offset;
-+		vb2_buf->planes[i].data_offset = vpu_buf->planes[i].offset;
-+	}
-+
-+	return 0;
-+}
-+
- static void mali_vpu_buffer_update_flags_from_v4l2(struct vb2_buffer *vb2_buf)
- {
- 	struct vb2_v4l2_buffer *v4l2_buf = to_vb2_v4l2_buffer(vb2_buf);
-@@ -87,6 +123,25 @@ static void mali_vpu_buffer_update_flags_from_v4l2(struct vb2_buffer *vb2_buf)
- 		vpu_buf->flags |= MALI_VPU_BUFFER_EOS;
- }
- 
-+static void mali_vpu_buffer_update_flags_to_v4l2(struct mali_vpu_buffer *vpu_buf)
-+{
-+	struct vb2_v4l2_buffer *v4l2_buf = &vpu_buf->m2m_buf.vb;
-+
-+	v4l2_buf->flags &= ~(V4L2_BUF_FLAG_ERROR |
-+			     V4L2_BUF_FLAG_KEYFRAME |
-+			     V4L2_BUF_FLAG_LAST);
-+
-+	if (vpu_buf->flags & MALI_VPU_BUFFER_EOS)
-+		v4l2_buf->flags |= V4L2_BUF_FLAG_LAST;
-+
-+	if (vpu_buf->flags & MALI_VPU_BUFFER_CORRUPT)
-+		v4l2_buf->flags |= V4L2_BUF_FLAG_ERROR;
-+
-+	if (V4L2_TYPE_IS_CAPTURE(vpu_buf->type) &&
-+	    vpu_buf->flags & MALI_VPU_BUFFER_REJECTED)
-+		mali_vpu_buffer_clear_bytesused(vpu_buf);
-+}
-+
- int mali_vpu_buffer_update_info_from_v4l2(struct vb2_buffer *vb2_buf)
- {
- 	struct vb2_v4l2_buffer *v4l2_buf = to_vb2_v4l2_buffer(vb2_buf);
-@@ -114,6 +169,30 @@ int mali_vpu_buffer_update_info_from_v4l2(struct vb2_buffer *vb2_buf)
- 	return 0;
- }
- 
-+enum vb2_buffer_state mali_vpu_buffer_update_info_to_v4l2(struct mali_vpu_buffer *vpu_buf)
-+{
-+	struct vb2_v4l2_buffer *v4l2_buf = &vpu_buf->m2m_buf.vb;
-+	struct vb2_buffer *vb2_buf = &v4l2_buf->vb2_buf;
 +	int ret;
 +
-+	vb2_buf->timestamp = vpu_buf->user_data;
-+
-+	if (V4L2_TYPE_IS_CAPTURE(vpu_buf->type)) {
-+		ret = mali_vpu_buffer_update_bytesused_to_v4l2(vpu_buf);
-+		if (ret)
-+			goto error;
-+	}
-+
-+	mali_vpu_buffer_update_flags_to_v4l2(vpu_buf);
-+	if ((v4l2_buf->flags & V4L2_BUF_FLAG_ERROR) != 0)
-+		goto error;
-+
-+	return VB2_BUF_STATE_DONE;
-+
-+error:
-+	return VB2_BUF_STATE_ERROR;
-+}
-+
- int mali_vpu_vb2_buffer_prepare(struct vb2_buffer *vb2_buf)
- {
- 	struct mali_vpu_session *sess = vb2_get_drv_priv(vb2_buf->vb2_queue);
-@@ -144,6 +223,20 @@ int mali_vpu_vb2_buffer_out_validate(struct vb2_buffer *vb2_buf)
- 	return 0;
- }
- 
-+mali_vpu_mmu_va mali_vpu_buffer_plane_va(struct mali_vpu_buffer *vpu_buf, u32 plane)
-+{
-+	struct mali_vpu_buffer_plane *vpu_buf_plane;
-+
-+	if (plane >= vpu_buf->nplanes)
-+		return 0;
-+
-+	vpu_buf_plane = &vpu_buf->planes[plane];
-+	if (!vpu_buf_plane->pages)
-+		return 0;
-+
-+	return vpu_buf_plane->pages->va + vpu_buf_plane->pages->offset;
-+}
-+
- static int mali_vpu_buffer_plane_map(struct mali_vpu_buffer *vpu_buf, mali_vpu_mmu_va begin,
- 				     mali_vpu_mmu_va end, u32 plane)
- {
-@@ -255,6 +348,13 @@ int mali_vpu_buffer_set_frame_layout(struct mali_vpu_buffer *vpu_buf)
- 
- 	pix_mp = &port->curr_fmt.fmt.pix_mp;
- 
-+	vpu_buf->width = pix_mp->width;
-+	vpu_buf->height = pix_mp->height;
-+	vpu_buf->field = pix_mp->field;
-+	vpu_buf->format = mali_vpu_find_format(sess, pix_mp->pixelformat, vpu_buf->type);
-+	if (!vpu_buf->format)
-+		return -EINVAL;
-+
- 	if (vpu_buf->nplanes != pix_mp->num_planes)
- 		return -EINVAL;
- 
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.h
-index f44f8615245eb..e641f3a6817be 100644
---- a/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.h
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.h
-@@ -13,6 +13,8 @@
- #define MALI_VPU_BUFFER_MAX_PLANES 3
- 
- #define MALI_VPU_BUFFER_EOS                  0x00000001
-+#define MALI_VPU_BUFFER_CORRUPT              0x00000004
-+#define MALI_VPU_BUFFER_REJECTED             0x00000008
- 
- /**
-  * enum mali_vpu_buffer_attributes - Buffer submission state.
-@@ -44,6 +46,8 @@ struct mali_vpu_buffer_plane {
- 	u32 stride;
- };
- 
-+struct mali_vpu_format_desc;
-+
- /**
-  * struct mali_vpu_buffer - Buffer descriptor.
-  * @m2m_buf: Embedded v4l2-mem2mem buffer.
-@@ -53,6 +57,11 @@ struct mali_vpu_buffer_plane {
-  * @type: Type of the buffer (output/capture).
-  * @user_data: Userdata(timestamp) to be copied to capture buffer.
-  * @flags: Buffer Flags.
-+ * @width: Frame width in pixels.
-+ * @height: Frame height in pixels.
-+ * @field: Frame field layout and returned display order.
-+ * @fw_buffer_id: Non-zero identifier while registered for firmware submission.
-+ * @format: Buffer format.
-  * @planes: Array of planes.
-  * @attr: Firmware Queuing Status Attribute.
-  */
-@@ -64,6 +73,11 @@ struct mali_vpu_buffer {
- 	u32 type;
- 	u64 user_data;
- 	u32 flags;
-+	u32 width;
-+	u32 height;
-+	enum v4l2_field field;
-+	u32 fw_buffer_id;
-+	const struct mali_vpu_format_desc *format;
- 	struct mali_vpu_buffer_plane planes[MALI_VPU_BUFFER_MAX_PLANES];
- 	enum mali_vpu_buffer_attributes attr;
- };
-@@ -84,11 +98,13 @@ int mali_vpu_buffer_map(struct mali_vpu_buffer *vpu_buf, mali_vpu_mmu_va begin,
- 			mali_vpu_mmu_va end);
- void mali_vpu_buffer_unmap(struct mali_vpu_buffer *vpu_buf);
- bool mali_vpu_is_buffer_mapped(struct mali_vpu_buffer *vpu_buf);
-+mali_vpu_mmu_va mali_vpu_buffer_plane_va(struct mali_vpu_buffer *vpu_buf, u32 plane);
- 
- int mali_vpu_buffer_update_info_from_v4l2(struct vb2_buffer *vb2_buf);
- int mali_vpu_buffer_set_plane_payload(struct mali_vpu_buffer *vpu_buf, u32 plane,
- 				      u32 bytesused, u32 offset);
- int mali_vpu_buffer_set_frame_layout(struct mali_vpu_buffer *vpu_buf);
- size_t mali_vpu_buffer_plane_size(struct mali_vpu_buffer *vpu_buf, u32 plane);
-+enum vb2_buffer_state mali_vpu_buffer_update_info_to_v4l2(struct mali_vpu_buffer *vpu_buf);
- 
- #endif /* __MALI_VPU_BUFFER_H__ */
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c
-index 38f644054cb7f..ed7d0bf45ab37 100644
---- a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c
-@@ -13,6 +13,7 @@
- 
- #include "mali-vpu-firmware.h"
- #include "mali-vpu-firmware-cache.h"
-+#include "mali-vpu-formats.h"
- #include "mali-vpu-mmu.h"
- #include "mali-vpu-protocol-def-v3.h"
- 
-@@ -370,6 +371,8 @@ int mali_vpu_fw_construct(struct mali_vpu_fw *fw, const struct mali_vpu_fw_bin *
- 	fw->dev = dev;
- 	fw->mmu = mmu;
- 	fw->ncores = ncores;
-+	xa_init_flags(&fw->inflight_buffers, XA_FLAGS_ALLOC1);
-+	fw->next_buffer_id = 1;
- 	hash_init(fw->rpc_mem);
- 
- 	/* Initialise firmware core and protocol regions */
-@@ -401,6 +404,8 @@ void mali_vpu_fw_cleanup(struct mali_vpu_fw *fw)
- 	if (!fw)
- 		return;
- 
-+	xa_destroy(&fw->inflight_buffers);
-+
- 	mali_vpu_fw_unmap_protocol(fw);
- 	mali_vpu_fw_unmap_core_regions(fw);
- 
-@@ -673,6 +678,166 @@ int mali_vpu_fw_send_state_change(struct mali_vpu_fw *fw, enum mali_vpu_fw_state
- 	return ret;
- }
- 
-+static struct mali_vpu_buffer *
-+mali_vpu_fw_resolve_returned_buffer(struct mali_vpu_fw *fw,
-+				    u64 host_handle,
-+				    enum v4l2_buf_type expected_type)
-+{
-+	struct mali_vpu_buffer *vpu_buf;
-+	u32 id;
-+
-+	if (!host_handle || host_handle > UINT_MAX)
-+		return ERR_PTR(-EPROTO);
-+
-+	id = host_handle;
-+
-+	vpu_buf = xa_load(&fw->inflight_buffers, id);
-+	if (!vpu_buf)
-+		return ERR_PTR(-EPROTO);
-+
-+	if (vpu_buf->fw_buffer_id != id ||
-+	    vpu_buf->type != expected_type ||
-+	    vpu_buf->attr != MALI_VPU_BUF_ATTR_QUEUED)
-+		return ERR_PTR(-EPROTO);
-+
-+	if (xa_erase(&fw->inflight_buffers, id) != vpu_buf)
-+		return ERR_PTR(-EPROTO);
-+
-+	vpu_buf->fw_buffer_id = 0;
-+	vpu_buf->attr = MALI_VPU_BUF_ATTR_NONE;
-+
-+	return vpu_buf;
-+}
-+
-+static int
-+mali_vpu_convert_buffer_frame(struct mali_vpu_fw *fw,
-+			      struct mali_vpu_fw_msg *msg,
-+			      u32 buf_type,
-+			      struct mve_buffer_frame *mve_frame_buf)
-+{
-+	struct mali_vpu_buffer *vpu_buf;
-+	unsigned int i;
-+
-+	vpu_buf = mali_vpu_fw_resolve_returned_buffer(fw,
-+						      mve_frame_buf->host_handle,
-+						      buf_type);
-+	if (IS_ERR(vpu_buf))
-+		return PTR_ERR(vpu_buf);
-+
-+	msg->code = MALI_VPU_FW_CODE_BUFFER;
-+	msg->data.vpu_buf = vpu_buf;
-+
-+	if (buf_type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
-+		vpu_buf->width = mve_frame_buf->visible_frame_width;
-+		vpu_buf->height = mve_frame_buf->visible_frame_height;
-+		vpu_buf->field = V4L2_FIELD_NONE;
-+		if (mve_frame_buf->frame_flags & MVE_BUFFER_FRAME_FLAG_INTERLACE)
-+			vpu_buf->field =
-+				mve_frame_buf->frame_flags & MVE_BUFFER_FRAME_FLAG_BOT_FIRST ?
-+				V4L2_FIELD_INTERLACED_BT : V4L2_FIELD_INTERLACED_TB;
-+
-+		if (vpu_buf->width == 0 || vpu_buf->height == 0) {
-+			for (i = 0; i < vpu_buf->nplanes; i++)
-+				(void)mali_vpu_buffer_set_plane_payload(vpu_buf, i, 0, 0);
-+		}
-+	}
-+
-+	vpu_buf->user_data = mve_frame_buf->user_data_tag;
-+	vpu_buf->flags = 0;
-+
-+	if (mve_frame_buf->frame_flags & MVE_BUFFER_FRAME_FLAG_EOS)
-+		vpu_buf->flags |=  MALI_VPU_BUFFER_EOS;
-+
-+	if (mve_frame_buf->frame_flags & MVE_BUFFER_FRAME_FLAG_REJECTED)
-+		vpu_buf->flags |=  MALI_VPU_BUFFER_REJECTED;
-+
-+	if (mve_frame_buf->frame_flags & MVE_BUFFER_FRAME_FLAG_CORRUPT)
-+		vpu_buf->flags |=  MALI_VPU_BUFFER_CORRUPT;
-+
-+	return 0;
-+}
-+
-+static int
-+mali_vpu_convert_buffer_bitstream(struct mali_vpu_fw *fw,
-+				  struct mali_vpu_fw_msg *msg,
-+				  u32 buf_type,
-+				  struct mve_buffer_bitstream *mve_stream_buf)
-+{
-+	struct mali_vpu_buffer *vpu_buf =
-+		mali_vpu_fw_resolve_returned_buffer(fw,
-+						    mve_stream_buf->host_handle,
-+						    buf_type);
-+	if (IS_ERR(vpu_buf))
-+		return PTR_ERR(vpu_buf);
-+
-+	msg->code = MALI_VPU_FW_CODE_BUFFER;
-+	msg->data.vpu_buf = vpu_buf;
-+
-+	vpu_buf->user_data = mve_stream_buf->user_data_tag;
-+	vpu_buf->flags = 0;
-+
-+	if (mve_stream_buf->bitstream_flags & MVE_BUFFER_BITSTREAM_FLAG_EOS)
-+		vpu_buf->flags |= MALI_VPU_BUFFER_EOS;
-+
-+	return 0;
-+}
-+
-+static int mali_vpu_fw_get_buffer(struct mali_vpu_fw *fw,
-+				  struct mali_vpu_fw_proto_page *buf_host_page,
-+				  struct mali_vpu_fw_proto_page *buf_mve_page,
-+				  struct mali_vpu_fw_msg *msg, u32 buf_type)
-+{
-+	u16 code;
-+	union {
-+		struct mve_buffer_frame frame;
-+		struct mve_buffer_bitstream bitstream;
-+	} fw_msg;
-+	size_t size = sizeof(fw_msg);
-+	int ret;
-+
-+	ret = mali_vpu_fw_read_msg(fw, buf_host_page, buf_mve_page, &code,
-+				   &fw_msg, &size);
-+	if (ret < 0)
-+		return ret;
-+
-+	/*
-+	 * Firmware queues the buffer before sending an INPUT or OUTPUT
-+	 * response. The matching buffer ring must contain a record.
-+	 */
-+	if (!ret)
-+		return -EPROTO;
-+
-+	switch (code) {
-+	case MVE_BUFFER_CODE_FRAME:
-+		if (size != sizeof(fw_msg.frame) ||
-+		    (!fw_msg.frame.host_handle &&
-+		     !(fw_msg.frame.frame_flags & MVE_BUFFER_FRAME_FLAG_EOS)))
-+			return -EPROTO;
-+
-+		ret = mali_vpu_convert_buffer_frame(fw, msg, buf_type, &fw_msg.frame);
-+		if (ret)
-+			return ret;
-+		break;
-+	case MVE_BUFFER_CODE_BITSTREAM:
-+		if (size != sizeof(fw_msg.bitstream) ||
-+		    (!fw_msg.bitstream.host_handle &&
-+		     !(fw_msg.bitstream.bitstream_flags & MVE_BUFFER_BITSTREAM_FLAG_EOS)))
-+			return -EPROTO;
-+
-+		ret = mali_vpu_convert_buffer_bitstream(fw, msg, buf_type,
-+							&fw_msg.bitstream);
-+		if (ret)
-+			return ret;
-+		break;
-+	default:
-+		dev_dbg(fw->dev, "unknown buf code. code: %u.\n", code);
-+		msg->code = MALI_VPU_FW_CODE_UNKNOWN;
-+		break;
-+	}
-+
-+	return 1;
-+}
-+
- int mali_vpu_fw_parse_msg(struct mali_vpu_fw *fw, struct mali_vpu_fw_msg *msg)
- {
- 	u16 code;
-@@ -681,6 +846,8 @@ int mali_vpu_fw_parse_msg(struct mali_vpu_fw *fw, struct mali_vpu_fw_msg *msg)
- 		struct mve_response_error error;
- 	} fw_msg = {};
- 	size_t size = sizeof(fw_msg);
-+	struct mali_vpu_fw_proto_page *buf_host_page;
-+	struct mali_vpu_fw_proto_page *buf_mve_page;
- 	int ret;
- 
- 	if (!fw || !msg)
-@@ -732,6 +899,20 @@ int mali_vpu_fw_parse_msg(struct mali_vpu_fw *fw, struct mali_vpu_fw_msg *msg)
- 		fw->pending_response_count--;
- 		break;
- 	}
-+	case MVE_RESPONSE_CODE_INPUT:
-+		buf_host_page = &fw->buf_in_host;
-+		buf_mve_page = &fw->buf_in_mve;
-+
-+		ret = mali_vpu_fw_get_buffer(fw, buf_host_page, buf_mve_page, msg,
-+					     V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
-+		break;
-+	case MVE_RESPONSE_CODE_OUTPUT:
-+		buf_host_page = &fw->buf_out_host;
-+		buf_mve_page = &fw->buf_out_mve;
-+
-+		ret = mali_vpu_fw_get_buffer(fw, buf_host_page, buf_mve_page, msg,
-+					     V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
-+		break;
- 	case MVE_RESPONSE_CODE_ERROR: {
- 		size_t message_offset = offsetof(struct mve_response_error, message);
- 		size_t message_size;
-@@ -791,6 +972,131 @@ int mali_vpu_fw_parse_msg(struct mali_vpu_fw *fw, struct mali_vpu_fw_msg *msg)
- 	return ret;
- }
- 
-+static int mali_vpu_fw_track_buffer(struct mali_vpu_fw *fw,
-+				    struct mali_vpu_buffer *vpu_buf)
-+{
-+	u32 id;
-+	int ret;
-+
-+	if (vpu_buf->fw_buffer_id)
-+		return -EBUSY;
-+
-+	ret = xa_alloc_cyclic(&fw->inflight_buffers, &id, vpu_buf,
-+			      XA_LIMIT(1, UINT_MAX),
-+			      &fw->next_buffer_id, GFP_KERNEL);
-+	if (ret)
-+		return ret;
-+
-+	vpu_buf->fw_buffer_id = id;
-+
-+	return 0;
-+}
-+
-+static void mali_vpu_fw_untrack_buffer(struct mali_vpu_fw *fw,
-+				       struct mali_vpu_buffer *vpu_buf)
-+{
-+	void *entry;
-+
-+	if (!vpu_buf->fw_buffer_id)
-+		return;
-+
-+	entry = xa_erase(&fw->inflight_buffers, vpu_buf->fw_buffer_id);
-+	WARN_ON_ONCE(entry && entry != vpu_buf);
-+
-+	vpu_buf->fw_buffer_id = 0;
-+}
-+
-+static int mali_vpu_fw_put_buffer_frame(struct mali_vpu_fw *fw,
-+					struct mali_vpu_fw_msg *fw_msg,
-+					struct mali_vpu_fw_proto_page *host_page,
-+					struct mali_vpu_fw_proto_page *mve_page)
-+{
-+	struct mve_buffer_frame mve_frame_buf = { 0 };
-+	struct mali_vpu_buffer *vpu_buf = fw_msg->data.vpu_buf;
-+	struct mve_buffer_frame_planar *planar;
-+	u32 i;
-+
-+	mve_frame_buf.host_handle = vpu_buf->fw_buffer_id;
-+
-+	mve_frame_buf.format = vpu_buf->format->mve_frame_fmt;
-+	if (V4L2_FIELD_IS_INTERLACED(vpu_buf->field))
-+		mve_frame_buf.frame_flags |= MVE_BUFFER_FRAME_FLAG_INTERLACE;
-+	planar = &mve_frame_buf.data.planar;
-+
-+	for (i = 0; i < vpu_buf->nplanes; i++) {
++	for (i = 0; i < vpu_buf->nplanes; ++i) {
 +		struct mali_vpu_buffer_plane *plane = &vpu_buf->planes[i];
 +
-+		if (plane->stride > 0)
-+			planar->plane_top[i] = mali_vpu_buffer_plane_va(vpu_buf, i);
-+
-+		planar->stride[i] = plane->stride;
-+		if (V4L2_FIELD_IS_INTERLACED(vpu_buf->field)) {
-+			/* Interleave the fields, with one frame row between their bases. */
-+			planar->plane_bot[i] = planar->plane_top[i] + plane->stride;
-+			planar->stride[i] *= 2;
++		plane->pages = mali_vpu_mmu_alloc_pages_sg(vpu_buf->dev, sgt[i], 0);
++		if (IS_ERR(plane->pages)) {
++			ret = PTR_ERR(plane->pages);
++			goto free_pages;
 +		}
-+		planar->max_frame_width = vpu_buf->width;
-+		planar->max_frame_height = vpu_buf->height;
 +	}
 +
-+	return mali_vpu_fw_write_msg(fw, host_page, mve_page, MVE_BUFFER_CODE_FRAME,
-+				     &mve_frame_buf, sizeof(mve_frame_buf));
-+}
++	return 0;
 +
-+static int mali_vpu_fw_put_buffer_bitstream(struct mali_vpu_fw *fw,
-+					    struct mali_vpu_fw_msg *fw_msg,
-+					    struct mali_vpu_fw_proto_page *host_page,
-+					    struct mali_vpu_fw_proto_page *mve_page)
-+{
-+	struct mve_buffer_bitstream mve_stream_buf = { 0 };
-+	struct mali_vpu_buffer *vpu_buf = fw_msg->data.vpu_buf;
-+
-+	if (V4L2_TYPE_IS_OUTPUT(vpu_buf->type))
-+		mve_stream_buf.bitstream_filled_len = vpu_buf->planes[0].payload_size;
-+
-+	mve_stream_buf.host_handle = vpu_buf->fw_buffer_id;
-+	mve_stream_buf.user_data_tag = vpu_buf->user_data;
-+	mve_stream_buf.bitstream_alloc_bytes = mali_vpu_buffer_plane_size(vpu_buf, 0);
-+	mve_stream_buf.bitstream_offset = vpu_buf->planes[0].offset;
-+	mve_stream_buf.bitstream_buf_addr = mali_vpu_buffer_plane_va(vpu_buf, 0);
-+
-+	if (vpu_buf->flags & MALI_VPU_BUFFER_EOS)
-+		mve_stream_buf.bitstream_flags |= MVE_BUFFER_BITSTREAM_FLAG_EOS;
-+
-+	return mali_vpu_fw_write_msg(fw, host_page, mve_page, MVE_BUFFER_CODE_BITSTREAM,
-+				     &mve_stream_buf, sizeof(mve_stream_buf));
-+}
-+
-+int mali_vpu_fw_send_buffer(struct mali_vpu_fw *fw, struct mali_vpu_fw_msg *fw_msg)
-+{
-+	struct mali_vpu_buffer *vpu_buf = fw_msg->data.vpu_buf;
-+	struct mali_vpu_fw_proto_page *host;
-+	struct mali_vpu_fw_proto_page *mve;
-+	int ret;
-+
-+	if (V4L2_TYPE_IS_OUTPUT(fw_msg->data.vpu_buf->type)) {
-+		host = &fw->buf_in_host;
-+		mve = &fw->buf_in_mve;
-+	} else {
-+		host = &fw->buf_out_host;
-+		mve = &fw->buf_out_mve;
-+	}
-+
-+	ret = mali_vpu_fw_track_buffer(fw, vpu_buf);
-+	if (ret)
-+		return ret;
-+
-+	if (V4L2_TYPE_IS_OUTPUT(fw_msg->data.vpu_buf->type))
-+		ret = mali_vpu_fw_put_buffer_bitstream(fw, fw_msg, host, mve);
-+	else
-+		ret = mali_vpu_fw_put_buffer_frame(fw, fw_msg, host, mve);
-+
-+	if (ret)
-+		mali_vpu_fw_untrack_buffer(fw, vpu_buf);
++free_pages:
++	while (i--)
++		mali_vpu_mmu_free_pages(vpu_buf->planes[i].pages);
 +
 +	return ret;
 +}
 +
- static void mali_vpu_fw_dbg_rpc(struct mali_vpu_fw *fw, const char *direction,
- 				const struct mve_rpc_communication_area *rpc)
+ int mali_vpu_vb2_buffer_init(struct vb2_buffer *vb2_buf)
  {
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.h
-index 564399bdd7c1e..4f91ff26b9afc 100644
---- a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.h
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.h
-@@ -8,7 +8,9 @@
++	struct vb2_v4l2_buffer *v4l2_buf = to_vb2_v4l2_buffer(vb2_buf);
++	struct mali_vpu_buffer *vpu_buf = to_mali_vpu_buffer(v4l2_buf);
+ 	struct mali_vpu_session *sess = vb2_get_drv_priv(vb2_buf->vb2_queue);
++	struct sg_table *sgt[MALI_VPU_BUFFER_MAX_PLANES] = { 0 };
++	u32 i;
++	int ret;
  
- #include <linux/hashtable.h>
- #include <linux/types.h>
-+#include <linux/xarray.h>
- 
-+#include "mali-vpu-buffer.h"
- #include "mali-vpu-mmu.h"
- 
- #define MALI_VPU_FW_HTABLE_BITS 3
-@@ -18,6 +20,8 @@ struct device;
- struct mali_vpu_mmu;
- struct mali_vpu_fw_bin;
- struct mali_vpu_mmu_pages;
-+struct mve_buffer_frame;
-+struct mve_buffer_bitstream;
- 
- /**
-  * enum mali_vpu_fw_state - Firmware execution state.
-@@ -174,6 +178,9 @@ struct mali_vpu_fw_proto_page {
-  * @shared_bss_pages: Shared BSS pages mapped into every core instance.
-  * @ncores: Number of firmware core-instance regions constructed.
-  * @pending_response_count: Number of requests awaiting a firmware response.
-+ * @inflight_buffers: XArray mapping non-zero firmware-visible buffer IDs to
-+ *			buffers currently owned by firmware.
-+ * @next_buffer_id: Next candidate ID for cyclic buffer-ID allocation.
-  * @rpc_mem: Keeps track of RPC allocated memory. Maps MVE virtual address to
-  *		'struct mali_vpu_mmu_pages' object.
-  */
-@@ -194,6 +201,8 @@ struct mali_vpu_fw {
- 	struct mali_vpu_mmu_pages *shared_bss_pages;
- 	u32 ncores;
- 	u32 pending_response_count;
-+	struct xarray inflight_buffers;
-+	u32 next_buffer_id;
- 
- 	DECLARE_HASHTABLE(rpc_mem, MALI_VPU_FW_HTABLE_BITS);
- };
-@@ -202,6 +211,7 @@ int mali_vpu_fw_construct(struct mali_vpu_fw *fw, const struct mali_vpu_fw_bin *
- 			  struct device *dev, struct mali_vpu_mmu *mmu, u32 ncores);
- void mali_vpu_fw_cleanup(struct mali_vpu_fw *fw);
- int mali_vpu_fw_send_job(struct mali_vpu_fw *fw, u16 cores, u16 frames);
-+int mali_vpu_fw_send_buffer(struct mali_vpu_fw *fw, struct mali_vpu_fw_msg *fw_msg);
- int mali_vpu_fw_send_ping(struct mali_vpu_fw *fw);
- int mali_vpu_fw_send_state_change(struct mali_vpu_fw *fw, enum mali_vpu_fw_state state);
- int mali_vpu_fw_parse_msg(struct mali_vpu_fw *fw, struct mali_vpu_fw_msg *msg);
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-protocol-def-v3.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-protocol-def-v3.h
-index f99677d468a5b..8473d15f140a7 100644
---- a/drivers/media/platform/arm/mali-vpu/mali-vpu-protocol-def-v3.h
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-protocol-def-v3.h
-@@ -236,6 +236,10 @@ struct mve_msg_header {
- 		#define MVE_RESPONSE_CODE_SWITCHED_OUT        (2002)
- 		/* struct mve_response_job_dequeued */
- 		#define MVE_RESPONSE_CODE_JOB_DEQUEUED        (2004)
-+		/* no extra data, but buffer placed in buffer queue */
-+		#define MVE_RESPONSE_CODE_INPUT               (2005)
-+		/* no extra data, but buffer placed in buffer queue */
-+		#define MVE_RESPONSE_CODE_OUTPUT              (2006)
- 		#define MVE_RESPONSE_CODE_PONG                (2009)
- 		/* struct mve_response_error */
- 		#define MVE_RESPONSE_CODE_ERROR               (2010)
-@@ -243,6 +247,14 @@ struct mve_msg_header {
- 		#define MVE_RESPONSE_CODE_STATE_CHANGE        (2011)
- 		#define MVE_RESPONSE_CODE_IDLE                (2013)
- 
-+		/* BUFFERs are sent from host to firmware,
-+		 * and then return at some time:
-+		 */
-+		/* struct mve_buffer_frame */
-+		#define MVE_BUFFER_CODE_FRAME                 (3001)
-+		/* struct mve_buffer_bitstream */
-+		#define MVE_BUFFER_CODE_BITSTREAM             (3002)
-+
- 	u16 size; /* size in bytes of trailing data, 0 if none */
- };
- 
-@@ -342,4 +354,125 @@ struct mve_response_error {
- 				(2 << MVE_FORMAT_BF_N) | \
- 				(1 << MVE_FORMAT_BF_V))
- 
-+/*********************************************************************
-+ *
-+ *   BUFFERs are sent both ways, from host to firmware and back again
-+ *
-+ *   Each MVE_BUFFER_CODE_ code is followed by one of the structs
-+ *   below.
-+ *
-+ *********************************************************************/
-+
-+/* Flags in mve_buffer_frame::frame_flags:
-+ *                                     Set by whom?    Meaning:
-+ *                                     DECODE:
-+ * MVE_BUFFER_FRAME_FLAG_INTERLACE      host           Both top and bottom fields are allocated
-+ * MVE_BUFFER_FRAME_FLAG_BOT_FIRST      fw             Bottom field should be displayed first
-+ *
-+ * MVE_BUFFER_FRAME_FLAG_REJECTED       fw             Buffer was too small, host should re-allocate
-+ *
-+ * MVE_BUFFER_FRAME_FLAG_CORRUPT        fw             Frame contains visual corruption
-+ *
-+ * MVE_BUFFER_FRAME_FLAG_EOS            fw             This is the last frame in the stream.
-+ */
-+
-+/* mve_buffer_frame_planar stores uncompressed YUV pictures.
-+ *       ________________________________________
-+ *      |  ^                          |          |  ^
-+ *      |<-:--visible_frame_width---->|          |  :
-+ *      |  :                          |          |  :
-+ *      |  :                          |          |  :
-+ *      | visible_frame_height        |          | max_frame_height
-+ *      |  :                          |          |  :
-+ *      |  :                          |          |  :
-+ *      |__v__________________________|          |  :
-+ *      |                                        |  :
-+ *      |<-------------max_frame_width---------->|  :
-+ *      |________________________________________|  v
-+ *
-+ */
-+struct mve_buffer_frame_planar {
-+	/* Y,Cb,Cr top field */
-+	u32 plane_top[3];
-+
-+	/* Y,Cb,Cr bottom field (interlace only) */
-+	u32 plane_bot[3];
-+
-+	/* Stride between rows, in bytes */
-+	s32 stride[3];
-+
-+	/* Size of largest frame allowed to put in this buffer */
-+	u16 max_frame_width;
-+	u16 max_frame_height;
-+};
-+
-+/* mve_buffer_frame stores PLANAR buffer information. */
-+struct mve_buffer_frame {
-+	/* For identification of the buffer, this is not changed by
-+	 * the firmware.
-+	 */
-+	u64 host_handle;
-+
-+	/* For matching input buffer with output buffers, the firmware
-+	 * copies these values between frame buffers and bitstream buffers.
-+	 */
-+	u64 user_data_tag;
-+
-+	/* Frame buffer flags, see commentary above */
-+	u32 frame_flags;
-+		#define MVE_BUFFER_FRAME_FLAG_INTERLACE		(0x00000001)
-+		#define MVE_BUFFER_FRAME_FLAG_BOT_FIRST		(0x00000002)
-+		#define MVE_BUFFER_FRAME_FLAG_REJECTED		(0x00001000)
-+		#define MVE_BUFFER_FRAME_FLAG_CORRUPT		(0x00002000)
-+		#define MVE_BUFFER_FRAME_FLAG_EOS		(0x00010000)
-+	/* Height (in luma samples) of visible part of frame,
-+	 * may be smaller than allocated frame size.
-+	 */
-+	u16 visible_frame_height;
-+
-+	/* Width (in luma samples) of visible part of frame,
-+	 * may be smaller than allocated frame size.
-+	 */
-+	u16 visible_frame_width;
-+
-+	/* Color format of buffer */
-+	u16 format;
-+
-+	u16 reserved0; /* force 'data' to be 4-byte aligned */
-+
-+	union {
-+		struct mve_buffer_frame_planar planar;
-+	} data;
-+
-+	u32 reserved1; /* force size to be multiple of 8 bytes */
-+};
-+
-+/* The bitstream buffer stores a number of bitstream bytes */
-+struct mve_buffer_bitstream {
-+	/* For identification of the buffer, this is not changed by
-+	 * the firmware.
-+	 */
-+	u64 host_handle;
-+
-+	/* For matching input buffer with output buffers, the firmware
-+	 * copies these values between frame buffers and bitstream buffers.
-+	 */
-+	u64 user_data_tag;
-+
-+	/* BufferFlags */
-+	u32 bitstream_flags;
-+		#define MVE_BUFFER_BITSTREAM_FLAG_EOS              (0x00000001)
-+
-+	/* Length of allocated buffer */
-+	u32 bitstream_alloc_bytes;
-+	/* Byte offset from start to first byte */
-+	u32 bitstream_offset;
-+	/* Number of bytes in the buffer */
-+	u32 bitstream_filled_len;
-+	/* Pointer to buffer start */
-+	u32 bitstream_buf_addr;
-+	/* Pad to force 8-byte alignment */
-+	u32 reserved;
-+};
-+
- #endif /* __MALI_VPU_PROTOCOL_DEF_V3_H__ */
-diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
-index bfa2390c73ad4..b0516a5e37cba 100644
---- a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
-+++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
-@@ -167,6 +167,7 @@ static int mali_vpu_buffer_map_fw_region(struct mali_vpu_session *sess,
- static int mali_vpu_queue_buffer(struct mali_vpu_session *sess, struct mali_vpu_buffer *vpu_buf)
- {
- 	int ret;
-+	struct mali_vpu_fw_msg fw_msg;
- 
- 	/* Map MMU buffer pages if it is not already mapped */
- 	if (!mali_vpu_is_buffer_mapped(vpu_buf)) {
-@@ -181,6 +182,13 @@ static int mali_vpu_queue_buffer(struct mali_vpu_session *sess, struct mali_vpu_
- 			return ret;
+ 	if (vb2_buf->num_planes > MALI_VPU_BUFFER_MAX_PLANES) {
+ 		dev_err(sess->vpu_dev->dev,
+@@ -20,6 +51,66 @@ int mali_vpu_vb2_buffer_init(struct vb2_buffer *vb2_buf)
+ 		return -EINVAL;
  	}
  
-+	/* put buf to fw q */
-+	fw_msg.code = MALI_VPU_FW_CODE_BUFFER;
-+	fw_msg.data.vpu_buf = vpu_buf;
-+	ret = mali_vpu_fw_send_buffer(&sess->fw, &fw_msg);
-+	if (ret)
-+		return ret;
++	vpu_buf->dev = sess->vpu_dev->dev;
++	vpu_buf->mmu = &sess->mmu;
++	vpu_buf->nplanes = vb2_buf->num_planes;
++	vpu_buf->attr = MALI_VPU_BUF_ATTR_NONE;
++
++	for (i = 0; i < vb2_buf->num_planes; ++i) {
++		sgt[i] = vb2_dma_sg_plane_desc(vb2_buf, i);
++		if (!sgt[i]) {
++			dev_err(sess->vpu_dev->dev,
++				"cannot fetch SG descriptor. vb=%p, plane=%u",
++				vb2_buf, i);
++			return -ENOMEM;
++		}
++	}
++
++	ret = mali_vpu_buffer_alloc_planes(vpu_buf, sgt);
++
++	return ret;
++}
++
++bool mali_vpu_is_buffer_mapped(struct mali_vpu_buffer *vpu_buf)
++{
++	return (vpu_buf->planes[0].pages &&  vpu_buf->planes[0].pages->va);
++}
++
++static void mali_vpu_buffer_update_flags_from_v4l2(struct vb2_buffer *vb2_buf)
++{
++	struct vb2_v4l2_buffer *v4l2_buf = to_vb2_v4l2_buffer(vb2_buf);
++	struct mali_vpu_buffer *vpu_buf = to_mali_vpu_buffer(v4l2_buf);
++
++	vpu_buf->flags = 0;
++
++	if (v4l2_buf->flags & V4L2_BUF_FLAG_LAST)
++		vpu_buf->flags |= MALI_VPU_BUFFER_EOS;
++}
++
++int mali_vpu_buffer_update_info_from_v4l2(struct vb2_buffer *vb2_buf)
++{
++	struct vb2_v4l2_buffer *v4l2_buf = to_vb2_v4l2_buffer(vb2_buf);
++	struct mali_vpu_buffer *vpu_buf = to_mali_vpu_buffer(v4l2_buf);
++	u32 offset;
++	u32 i;
++	int ret;
++
++	vpu_buf->user_data = vb2_buf->timestamp;
++	vpu_buf->type = vb2_buf->type;
++
++	for (i = 0; i < vb2_buf->num_planes; i++) {
++		offset = vb2_buf->planes[i].data_offset;
++
++		/* set plane payload size and offset */
++		ret = mali_vpu_buffer_set_plane_payload(vpu_buf, i, vb2_buf->planes[i].bytesused,
++							offset);
++		if (ret)
++			return ret;
++	}
++
++	/* update flags */
++	mali_vpu_buffer_update_flags_from_v4l2(vb2_buf);
 +
  	return 0;
  }
  
-@@ -215,6 +223,10 @@ static int mali_vpu_submit_deferred_bufs_for_queue(struct mali_vpu_session *sess
- 			continue;
- 		}
+@@ -52,3 +143,168 @@ int mali_vpu_vb2_buffer_out_validate(struct vb2_buffer *vb2_buf)
  
-+		/* Propagate an invalid firmware ring index. */
-+		if (ret == -EPROTO)
+ 	return 0;
+ }
++
++static int mali_vpu_buffer_plane_map(struct mali_vpu_buffer *vpu_buf, mali_vpu_mmu_va begin,
++				     mali_vpu_mmu_va end, u32 plane)
++{
++	while (begin < end) {
++		struct mali_vpu_buffer_plane *p = &vpu_buf->planes[plane];
++		int ret;
++
++		if (p->pages->capacity > ((end - begin) / MALI_VPU_PAGE_SIZE))
++			break;
++
++		ret = mali_vpu_mmu_map_pages(vpu_buf->mmu, begin, p->pages,
++					     MALI_VPU_ATTR_SHARED_RW, MALI_VPU_ACCESS_READ_WRITE);
++		if (!ret) {
++			dev_dbg(vpu_buf->dev,
++				"memory map buffer. buf=%p, plane=%u, va=0x%x, size=%zu.",
++				vpu_buf, plane, p->pages->va,
++				mali_vpu_mmu_size_pages(p->pages));
++			return 0;
++		}
++
++		if (ret != -EAGAIN)
 +			return ret;
 +
- 		vpu_buf->attr = MALI_VPU_BUF_ATTR_NONE;
- 		v4l2_m2m_buf_remove_by_buf(q_ctx, &buffer->vb);
- 		v4l2_m2m_buf_done(&buffer->vb, VB2_BUF_STATE_ERROR);
-@@ -256,6 +268,28 @@ static int mali_vpu_session_sched_activate(struct mali_vpu_session *sess)
- 	return mali_vpu_sched_switch_in(&sess->sched_sess, &sess->vpu_dev->sched);
- }
- 
-+static void mali_vpu_session_buffer_done(struct mali_vpu_session *sess,
-+					 struct mali_vpu_buffer *vpu_buf,
-+					 enum vb2_buffer_state state)
-+{
-+	struct vb2_v4l2_buffer *vbuf = &vpu_buf->m2m_buf.vb;
-+	struct vb2_buffer *vb2_buf = &vbuf->vb2_buf;
-+
-+	if (vb2_buf->state != VB2_BUF_STATE_ACTIVE) {
-+		dev_dbg(sess->vpu_dev->dev,
-+			"ignore returned buffer. type=%u index=%u vb2_state=%u\n",
-+			vpu_buf->type, vb2_buf->index, vb2_buf->state);
-+		return;
++		begin += SZ_1M;
 +	}
 +
-+	if (V4L2_TYPE_IS_OUTPUT(vpu_buf->type))
-+		v4l2_m2m_src_buf_remove_by_buf(sess->m2m_ctx, vbuf);
-+	else
-+		v4l2_m2m_dst_buf_remove_by_buf(sess->m2m_ctx, vbuf);
-+
-+	v4l2_m2m_buf_done(vbuf, state);
++	return -ENOMEM;
 +}
 +
- static int mali_vpu_session_handle_fw_msg(struct mali_vpu_session *sess,
- 					  const struct mali_vpu_fw_msg *fw_msg)
++int mali_vpu_buffer_map(struct mali_vpu_buffer *vpu_buf, mali_vpu_mmu_va begin, mali_vpu_mmu_va end)
++{
++	u32 i;
++	int ret;
++
++	for (i = 0; i < vpu_buf->nplanes; i++) {
++		struct mali_vpu_buffer_plane *plane = &vpu_buf->planes[i];
++
++		if (plane->pages) {
++			ret = mali_vpu_buffer_plane_map(vpu_buf, begin, end, i);
++			if (ret) {
++				mali_vpu_buffer_unmap(vpu_buf);
++				return ret;
++			}
++		}
++	}
++	return 0;
++}
++
++void mali_vpu_buffer_unmap(struct mali_vpu_buffer *vpu_buf)
++{
++	u32 i;
++
++	for (i = 0; i < vpu_buf->nplanes; i++) {
++		struct mali_vpu_buffer_plane *plane = &vpu_buf->planes[i];
++
++		if (plane->pages && plane->pages->va != 0)
++			mali_vpu_mmu_unmap_pages(plane->pages);
++	}
++}
++
++size_t mali_vpu_buffer_plane_size(struct mali_vpu_buffer *vpu_buf, u32 plane)
++{
++	struct vb2_buffer *vb2_buf = &vpu_buf->m2m_buf.vb.vb2_buf;
++
++	if (plane >= vb2_buf->num_planes)
++		return 0;
++
++	return vb2_plane_size(vb2_buf, plane);
++}
++
++int mali_vpu_buffer_set_plane_payload(struct mali_vpu_buffer *vpu_buf, u32 plane,
++				      u32 bytesused, u32 offset)
++{
++	struct mali_vpu_buffer_plane *p;
++	size_t capacity;
++
++	if (plane >= vpu_buf->nplanes)
++		return -EINVAL;
++
++	capacity = mali_vpu_buffer_plane_size(vpu_buf, plane);
++
++	if (offset > capacity || bytesused > capacity || offset > bytesused) {
++		dev_err(vpu_buf->dev,
++			"invalid plane payload. Plane: %u, capacity: %zu, bytesused=%u, offset=%u.\n",
++			plane, capacity, bytesused, offset);
++		return -EINVAL;
++	}
++
++	p = &vpu_buf->planes[plane];
++
++	p->payload_size = bytesused - offset;
++	p->offset = offset;
++
++	return 0;
++}
++
++int mali_vpu_buffer_set_frame_layout(struct mali_vpu_buffer *vpu_buf)
++{
++	struct vb2_buffer *vb2_buf = &vpu_buf->m2m_buf.vb.vb2_buf;
++	struct mali_vpu_session *sess = vb2_get_drv_priv(vb2_buf->vb2_queue);
++	struct mali_vpu_port *port;
++	struct v4l2_pix_format_mplane *pix_mp;
++	int ret;
++	size_t size;
++	u32 i;
++
++	port = V4L2_TYPE_IS_OUTPUT(vb2_buf->vb2_queue->type) ? &sess->src_port :
++							       &sess->dst_port;
++
++	pix_mp = &port->curr_fmt.fmt.pix_mp;
++
++	if (vpu_buf->nplanes != pix_mp->num_planes)
++		return -EINVAL;
++
++	for (i = 0; i < vpu_buf->nplanes; i++) {
++		struct mali_vpu_buffer_plane *plane = &vpu_buf->planes[i];
++
++		size = pix_mp->plane_fmt[i].sizeimage;
++		plane->stride = pix_mp->plane_fmt[i].bytesperline;
++		plane->offset = 0;
++
++		if (!V4L2_TYPE_IS_OUTPUT(vpu_buf->type)) {
++			ret = mali_vpu_buffer_set_plane_payload(vpu_buf, i, size, 0);
++			if (ret)
++				return ret;
++		}
++
++		if (plane->payload_size != size) {
++			dev_err(vpu_buf->dev,
++				"payload size mismatch. Plane: %u, payload_size: %u, actual: %zu.\n",
++				i, plane->payload_size, size);
++			return -EINVAL;
++		}
++	}
++
++	return 0;
++}
++
++void mali_vpu_vb2_buffer_cleanup(struct vb2_buffer *vb2_buf)
++{
++	struct mali_vpu_session *sess = vb2_get_drv_priv(vb2_buf->vb2_queue);
++	struct vb2_v4l2_buffer *v4l2_buf = to_vb2_v4l2_buffer(vb2_buf);
++	struct mali_vpu_buffer *vpu_buf = to_mali_vpu_buffer(v4l2_buf);
++	bool flush_mmu = false;
++	u32 i;
++
++	guard(mutex)(&sess->lock);
++
++	for (i = 0; i < vpu_buf->nplanes; i++) {
++		struct mali_vpu_mmu_pages *pages = vpu_buf->planes[i].pages;
++
++		if (!pages)
++			continue;
++
++		if (pages->mmu)
++			flush_mmu = true;
++
++		mali_vpu_mmu_free_pages(pages);
++		vpu_buf->planes[i].pages = NULL;
++	}
++
++	if (flush_mmu)
++		mali_vpu_sched_flush_mmu(&sess->sched_sess, &sess->vpu_dev->sched);
++}
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.h
+index f5d67d48e5921..f44f8615245eb 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.h
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.h
+@@ -8,14 +8,87 @@
+ 
+ #include <media/v4l2-mem2mem.h>
+ 
++#include "mali-vpu-mmu.h"
++
+ #define MALI_VPU_BUFFER_MAX_PLANES 3
+ 
++#define MALI_VPU_BUFFER_EOS                  0x00000001
++
++/**
++ * enum mali_vpu_buffer_attributes - Buffer submission state.
++ * @MALI_VPU_BUF_ATTR_NONE: Buffer is neither deferred nor queued for firmware
++ *                          processing.
++ * @MALI_VPU_BUF_ATTR_DEFERRED: Buffer is held by driver for later submission
++ *                              to firmware.
++ * @MALI_VPU_BUF_ATTR_QUEUED: Buffer has been submitted to firmware and is
++ *                            awaiting its return.
++ */
++enum mali_vpu_buffer_attributes {
++	MALI_VPU_BUF_ATTR_NONE,
++	MALI_VPU_BUF_ATTR_DEFERRED,
++	MALI_VPU_BUF_ATTR_QUEUED
++};
++
++/**
++ * struct mali_vpu_buffer_plane - Plane information.
++ * @pages: MMU pages object.
++ * @payload_size: Number of bytes written to this plane. For a frame buffer this
++ *                value should always match the size of the plane.
++ * @offset: Byte offset from beginning of buffer to first bitstream data.
++ * @stride: Bytes per line for the plane.
++ */
++struct mali_vpu_buffer_plane {
++	struct mali_vpu_mmu_pages *pages;
++	u32 payload_size;
++	u32 offset;
++	u32 stride;
++};
++
++/**
++ * struct mali_vpu_buffer - Buffer descriptor.
++ * @m2m_buf: Embedded v4l2-mem2mem buffer.
++ * @dev: Pointer to device.
++ * @mmu: Pointer to MMU.
++ * @nplanes: Number of planes.
++ * @type: Type of the buffer (output/capture).
++ * @user_data: Userdata(timestamp) to be copied to capture buffer.
++ * @flags: Buffer Flags.
++ * @planes: Array of planes.
++ * @attr: Firmware Queuing Status Attribute.
++ */
+ struct mali_vpu_buffer {
+ 	struct v4l2_m2m_buffer m2m_buf;
++	struct device *dev;
++	struct mali_vpu_mmu *mmu;
++	u32 nplanes;
++	u32 type;
++	u64 user_data;
++	u32 flags;
++	struct mali_vpu_buffer_plane planes[MALI_VPU_BUFFER_MAX_PLANES];
++	enum mali_vpu_buffer_attributes attr;
+ };
+ 
++static inline struct mali_vpu_buffer *to_mali_vpu_buffer(struct vb2_v4l2_buffer *v4l2_buf)
++{
++	struct v4l2_m2m_buffer *m2m_buf = container_of(v4l2_buf, struct v4l2_m2m_buffer, vb);
++
++	return container_of(m2m_buf, struct mali_vpu_buffer, m2m_buf);
++}
++
+ int mali_vpu_vb2_buffer_init(struct vb2_buffer *vb2_buf);
+ int mali_vpu_vb2_buffer_prepare(struct vb2_buffer *vb2_buf);
+ int mali_vpu_vb2_buffer_out_validate(struct vb2_buffer *vb2_buf);
++void mali_vpu_vb2_buffer_cleanup(struct vb2_buffer *vb2_buf);
++
++int mali_vpu_buffer_map(struct mali_vpu_buffer *vpu_buf, mali_vpu_mmu_va begin,
++			mali_vpu_mmu_va end);
++void mali_vpu_buffer_unmap(struct mali_vpu_buffer *vpu_buf);
++bool mali_vpu_is_buffer_mapped(struct mali_vpu_buffer *vpu_buf);
++
++int mali_vpu_buffer_update_info_from_v4l2(struct vb2_buffer *vb2_buf);
++int mali_vpu_buffer_set_plane_payload(struct mali_vpu_buffer *vpu_buf, u32 plane,
++				      u32 bytesused, u32 offset);
++int mali_vpu_buffer_set_frame_layout(struct mali_vpu_buffer *vpu_buf);
++size_t mali_vpu_buffer_plane_size(struct mali_vpu_buffer *vpu_buf, u32 plane);
+ 
+ #endif /* __MALI_VPU_BUFFER_H__ */
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c
+index adc79a7cff87c..38f644054cb7f 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c
+@@ -19,8 +19,8 @@
+ #define MALI_VPU_FW_MAX_CORES 8
+ #define MALI_VPU_RPC_VA_GRANULE SZ_16M
+ 
+-static int mali_vpu_fw_get_region(enum mali_vpu_fw_region region,
+-				  mali_vpu_mmu_va *begin, mali_vpu_mmu_va *end)
++int mali_vpu_fw_get_region(enum mali_vpu_fw_region region,
++			   mali_vpu_mmu_va *begin, mali_vpu_mmu_va *end)
  {
-@@ -270,6 +304,22 @@ static int mali_vpu_session_handle_fw_msg(struct mali_vpu_session *sess,
- 		 * switch-out scheduling.
- 		 */
+ 	switch (region) {
+ 	case MALI_VPU_FW_REGION_MSG_HOST:
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.h
+index a69d4eb4a1419..564399bdd7c1e 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.h
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.h
+@@ -9,6 +9,8 @@
+ #include <linux/hashtable.h>
+ #include <linux/types.h>
+ 
++#include "mali-vpu-mmu.h"
++
+ #define MALI_VPU_FW_HTABLE_BITS 3
+ #define MALI_VPU_FW_TEXT_BASE_ADDR 0x1000u
+ 
+@@ -60,6 +62,7 @@ struct mali_vpu_fw_error {
+  * enum mali_vpu_fw_code - Driver representation of firmware messages.
+  * @MALI_VPU_FW_CODE_ERROR: Firmware reported fatal error.
+  * @MALI_VPU_FW_CODE_JOB: Firmware dequeued a job.
++ * @MALI_VPU_FW_CODE_BUFFER: Send and receive buffer.
+  * @MALI_VPU_FW_CODE_PING: Ping request sent to firmware.
+  * @MALI_VPU_FW_CODE_PONG: Firmware responded to a ping request.
+  * @MALI_VPU_FW_CODE_IDLE: Firmware informs the driver that it's idle.
+@@ -72,6 +75,7 @@ struct mali_vpu_fw_error {
+ enum mali_vpu_fw_code {
+ 	MALI_VPU_FW_CODE_ERROR,              /* Driver <- Firmware. */
+ 	MALI_VPU_FW_CODE_JOB,                /* Driver -> Firmware. */
++	MALI_VPU_FW_CODE_BUFFER,             /* Driver <-> Firmware. */
+ 	MALI_VPU_FW_CODE_PING,               /* Driver -> Firmware. */
+ 	MALI_VPU_FW_CODE_PONG,               /* Driver <- Firmware. */
+ 	MALI_VPU_FW_CODE_IDLE,               /* Driver <- Firmware. */
+@@ -93,6 +97,7 @@ struct mali_vpu_fw_msg {
+ 		enum mali_vpu_fw_state state;
+ 		struct mali_vpu_fw_job job;
+ 		struct mali_vpu_fw_error error;
++		struct mali_vpu_buffer *vpu_buf;
+ 	} data;
+ };
+ 
+@@ -200,6 +205,8 @@ int mali_vpu_fw_send_job(struct mali_vpu_fw *fw, u16 cores, u16 frames);
+ int mali_vpu_fw_send_ping(struct mali_vpu_fw *fw);
+ int mali_vpu_fw_send_state_change(struct mali_vpu_fw *fw, enum mali_vpu_fw_state state);
+ int mali_vpu_fw_parse_msg(struct mali_vpu_fw *fw, struct mali_vpu_fw_msg *msg);
++int mali_vpu_fw_get_region(enum mali_vpu_fw_region region, mali_vpu_mmu_va *begin,
++			   mali_vpu_mmu_va *end);
+ int mali_vpu_fw_handle_rpc(struct mali_vpu_fw *fw, bool *flush_mmu);
+ 
+ #endif /* __MALI_VPU_FIRMWARE_H__ */
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
+index 2289b777016da..bfa2390c73ad4 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
+@@ -142,6 +142,109 @@ static int mali_vpu_session_fw_send_state(struct mali_vpu_session *sess,
+ 	return 0;
+ }
+ 
++static int mali_vpu_buffer_map_fw_region(struct mali_vpu_session *sess,
++					 struct mali_vpu_buffer *vpu_buf)
++{
++	mali_vpu_mmu_va begin, end;
++	enum mali_vpu_fw_region region;
++	enum v4l2_buf_type type;
++	int ret;
++
++	type = vpu_buf->m2m_buf.vb.vb2_buf.type;
++
++	if (mali_vpu_is_coded_q(sess, type))
++		region = MALI_VPU_FW_REGION_PROTECTED;
++	else
++		region = MALI_VPU_FW_REGION_FRAMEBUF;
++
++	ret = mali_vpu_fw_get_region(region, &begin, &end);
++	if (ret)
++		return ret;
++
++	return mali_vpu_buffer_map(vpu_buf, begin, end);
++}
++
++static int mali_vpu_queue_buffer(struct mali_vpu_session *sess, struct mali_vpu_buffer *vpu_buf)
++{
++	int ret;
++
++	/* Map MMU buffer pages if it is not already mapped */
++	if (!mali_vpu_is_buffer_mapped(vpu_buf)) {
++		ret = mali_vpu_buffer_map_fw_region(sess, vpu_buf);
++		if (ret)
++			return ret;
++	}
++
++	if (!mali_vpu_is_coded_q(sess, vpu_buf->type) && sess->role == MALI_VPU_DECODER) {
++		ret = mali_vpu_buffer_set_frame_layout(vpu_buf);
++		if (ret)
++			return ret;
++	}
++
++	return 0;
++}
++
++static int mali_vpu_submit_deferred_bufs_for_queue(struct mali_vpu_session *sess,
++						   enum v4l2_buf_type type)
++{
++	struct v4l2_m2m_queue_ctx *q_ctx;
++	struct v4l2_m2m_buffer *buffer, *next;
++	int ret;
++
++	if (!mali_vpu_session_get_port(sess, type)->stream_requested ||
++	    !mali_vpu_session_can_stream(sess) ||
++	    sess->fw_state != MALI_VPU_FW_STATE_RUNNING)
++		return 0;
++
++	if (V4L2_TYPE_IS_OUTPUT(type))
++		q_ctx = &sess->m2m_ctx->out_q_ctx;
++	else if (V4L2_TYPE_IS_CAPTURE(type))
++		q_ctx = &sess->m2m_ctx->cap_q_ctx;
++	else
++		return -EINVAL;
++
++	list_for_each_entry_safe(buffer, next, &q_ctx->rdy_queue, list) {
++		struct mali_vpu_buffer *vpu_buf = to_mali_vpu_buffer(&buffer->vb);
++
++		if (vpu_buf->attr != MALI_VPU_BUF_ATTR_DEFERRED)
++			continue;
++
++		ret = mali_vpu_queue_buffer(sess, vpu_buf);
++		if (!ret) {
++			vpu_buf->attr = MALI_VPU_BUF_ATTR_QUEUED;
++			continue;
++		}
++
++		vpu_buf->attr = MALI_VPU_BUF_ATTR_NONE;
++		v4l2_m2m_buf_remove_by_buf(q_ctx, &buffer->vb);
++		v4l2_m2m_buf_done(&buffer->vb, VB2_BUF_STATE_ERROR);
++	}
++
++	return 0;
++}
++
++static int mali_vpu_submit_deferred_bufs(struct mali_vpu_session *sess)
++{
++	int ret;
++
++	ret = mali_vpu_submit_deferred_bufs_for_queue(sess, V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
++	if (ret)
++		goto err_submit;
++
++	ret = mali_vpu_submit_deferred_bufs_for_queue(sess,
++						      V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
++	if (ret)
++		goto err_submit;
++
++	mali_vpu_sched_send_irq(&sess->sched_sess, &sess->vpu_dev->sched);
++
++	return 0;
++
++err_submit:
++	dev_err(sess->vpu_dev->dev, "failed to queue deferred buffers\n");
++	return ret;
++}
++
+ static int mali_vpu_session_sched_activate(struct mali_vpu_session *sess)
+ {
+ 	lockdep_assert_held(&sess->lock);
+@@ -172,6 +275,9 @@ static int mali_vpu_session_handle_fw_msg(struct mali_vpu_session *sess,
  		return 0;
-+	case MALI_VPU_FW_CODE_BUFFER: {
-+		struct mali_vpu_buffer *vpu_buf = fw_msg->data.vpu_buf;
-+		enum vb2_buffer_state state;
+ 	case MALI_VPU_FW_CODE_STATE_CHANGE:
+ 		sess->fw_state = fw_msg->data.state;
 +
-+		dev_dbg(sess->vpu_dev->dev,
-+			"firmware rsp: Buffer. type=%u, len=[%u, %u, %u], flags=0x%08x, eos=%u",
-+			vpu_buf->type, vpu_buf->planes[0].payload_size,
-+			vpu_buf->planes[1].payload_size, vpu_buf->planes[2].payload_size,
-+			vpu_buf->flags, (vpu_buf->flags & MALI_VPU_BUFFER_EOS) != 0);
++		if (sess->fw_state == MALI_VPU_FW_STATE_RUNNING)
++			return mali_vpu_submit_deferred_bufs(sess);
+ 		return 0;
+ 	case MALI_VPU_FW_CODE_SWITCH_IN:
+ 		/* Single session policy: the scheduler already tracks the active LSID mapping. */
+@@ -369,6 +475,32 @@ static void mali_vpu_session_release_fw_bin(struct mali_vpu_session *sess)
+ 		sess->fw_bin_state = MALI_VPU_SESSION_FW_BIN_UNINITIALIZED;
+ }
+ 
++int mali_vpu_session_qbuf(struct mali_vpu_session *sess, struct vb2_buffer *vb2_buf)
++{
++	struct vb2_v4l2_buffer *v4l2_buf = to_vb2_v4l2_buffer(vb2_buf);
++	struct mali_vpu_buffer *vpu_buf = to_mali_vpu_buffer(v4l2_buf);
++	struct mali_vpu_port *port =
++			mali_vpu_session_get_port(sess, vb2_buf->type);
++	int ret;
 +
-+		state = mali_vpu_buffer_update_info_to_v4l2(vpu_buf);
-+
-+		mali_vpu_session_buffer_done(sess, vpu_buf, state);
-+
++	if (!port->stream_requested ||
++	    !mali_vpu_session_can_stream(sess) ||
++	    sess->fw_state != MALI_VPU_FW_STATE_RUNNING) {
++		vpu_buf->attr = MALI_VPU_BUF_ATTR_DEFERRED;
 +		return 0;
 +	}
- 	case MALI_VPU_FW_CODE_PONG:
- 		/* Receiving the responses completes the diagnostic ping. */
- 		return 0;
++
++	ret = mali_vpu_queue_buffer(sess, vpu_buf);
++	if (ret)
++		return ret;
++
++	vpu_buf->attr = MALI_VPU_BUF_ATTR_QUEUED;
++
++	mali_vpu_sched_send_irq(&sess->sched_sess, &sess->vpu_dev->sched);
++
++	return 0;
++}
++
+ int mali_vpu_session_cleanup(struct mali_vpu_session *sess)
+ {
+ 	struct mali_vpu_dev *vpu_dev = sess->vpu_dev;
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
+index 5455731ecf598..6788191ab0f23 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
+@@ -12,6 +12,7 @@
+ #include <media/v4l2-ctrls.h>
+ #include <media/v4l2-fh.h>
+ 
++#include "mali-vpu-buffer.h"
+ #include "mali-vpu-device.h"
+ #include "mali-vpu-firmware.h"
+ #include "mali-vpu-formats.h"
+@@ -52,6 +53,10 @@ struct mali_vpu_port {
+  * streaming: OUTPUT for a decoder, both ports for an encoder.
+  * Binary READY and firmware RUNNING are separate states.
+  *
++ * Buffers received before the firmware confirms RUNNING are deferred. The
++ * RUNNING response submits those buffers. Buffers received afterwards are
++ * submitted directly.
++ *
+  * Session cleanup waits for an in-flight callback before releasing the
+  * session-owned binary reference and callback event. On timeout, it cancels
+  * the pending cache waiter or waits for an already claimed callback.
+@@ -133,6 +138,7 @@ int mali_vpu_session_prepare_streaming(struct mali_vpu_session *sess,
+ 				       enum v4l2_buf_type type);
+ int mali_vpu_session_streamoff(struct mali_vpu_session *sess, enum v4l2_buf_type type);
+ void mali_vpu_session_irq(struct mali_vpu_session *sess);
++int mali_vpu_session_qbuf(struct mali_vpu_session *sess, struct vb2_buffer *vb2_buf);
+ 
+ static inline struct mali_vpu_session *mali_vpu_get_session(struct file *filp)
+ {
+diff --git a/drivers/media/platform/arm/mali-vpu/mali-vpu-vb2.c b/drivers/media/platform/arm/mali-vpu/mali-vpu-vb2.c
+index 252fb351aa4e7..610da79f4ff45 100644
+--- a/drivers/media/platform/arm/mali-vpu/mali-vpu-vb2.c
++++ b/drivers/media/platform/arm/mali-vpu/mali-vpu-vb2.c
+@@ -59,8 +59,34 @@ static void mali_vpu_vb2_buffer_queue(struct vb2_buffer *vb2_buf)
+ {
+ 	struct mali_vpu_session *sess = vb2_get_drv_priv(vb2_buf->vb2_queue);
+ 	struct vb2_v4l2_buffer *v4l2_buf = to_vb2_v4l2_buffer(vb2_buf);
++	int ret;
++
++	mutex_lock(&sess->lock);
++
++	/* Update vb2 metadata and payload info onto mali_vpu_buffer. */
++	ret = mali_vpu_buffer_update_info_from_v4l2(vb2_buf);
++	if (ret)
++		goto err_buf_done;
+ 
+ 	v4l2_m2m_buf_queue(sess->m2m_ctx, v4l2_buf);
++
++	ret = mali_vpu_session_qbuf(sess, vb2_buf);
++	if (ret)
++		goto err_m2m_buf_remove;
++
++	goto unlock;
++
++err_m2m_buf_remove:
++	if (V4L2_TYPE_IS_OUTPUT(vb2_buf->type))
++		v4l2_m2m_src_buf_remove_by_buf(sess->m2m_ctx, v4l2_buf);
++	else
++		v4l2_m2m_dst_buf_remove_by_buf(sess->m2m_ctx, v4l2_buf);
++
++err_buf_done:
++	v4l2_m2m_buf_done(v4l2_buf, VB2_BUF_STATE_ERROR);
++
++unlock:
++	mutex_unlock(&sess->lock);
+ }
+ 
+ static int mali_vpu_vb2_prepare_streaming(struct vb2_queue *q)
+@@ -134,6 +160,7 @@ static const struct vb2_ops mali_vpu_vb2_ops = {
+ 	.buf_init		= mali_vpu_vb2_buffer_init,
+ 	.buf_prepare		= mali_vpu_vb2_buffer_prepare,
+ 	.buf_queue		= mali_vpu_vb2_buffer_queue,
++	.buf_cleanup		= mali_vpu_vb2_buffer_cleanup,
+ 	.prepare_streaming	= mali_vpu_vb2_prepare_streaming,
+ 	.start_streaming	= mali_vpu_vb2_start_streaming,
+ 	.stop_streaming		= mali_vpu_vb2_stop_streaming,
 -- 
 2.43.0
 
