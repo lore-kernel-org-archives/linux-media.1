@@ -1,20 +1,20 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.156.95
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.42.142
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796690629;
-	b=TQdGT9sgZV6btb9HJVMc5/ABConjdQ486/w+k7esgNA/69mL+vh5E+LYgENhIlcLR/iN
-	 sZJtMAmTaDwCp/jxRqHQx/fUk9TCjsrwZ1ARZJFfhFE76wGAc4VHGSfzZ4ntm89IngfnN
-	 2vaOwTClW7vTPf7XtrSCNg2tw4wjFRjpAVQ9gGmTTu9/Nj1WOmdSkXs1PDzhCiLgDV8Ti
-	 F775Bw7PynD+iGzFYAifMOzlXWG4tkViCkDF46bw6vY4O1XRd33lVNN5klh2MfR3hP2zo
-	 nYDiATUa4fL53NaEDsKE4TYusNgss9qDgtwsfhZJysZIxcA5Zt8BwLisLOr9yM02RpQ==
+	t=1796690631;
+	b=VUE5y2WF3X65EUj2F9GgvJbnHsi/LqUM/Z3d77oSQJqBE2Rd9jtgHjiBh+xUP+kF9vUO
+	 6xpnwAiDwNAl1OvLfeuNaPL+7uyRKhgx/jwQIt8M5TpAEuScqzBvjibxFZdMNUpvY1uJz
+	 MZiNsQXlptEuBNYmyg1QNYnJgECfJ3foaKCVO2ZpElsDJGBnX1Aqe8gziCmPPIlyFPoez
+	 6yI1FZvYcNmRwPgeIVXM/dOGodmKFHBwqmbNBudeMnVogSD1/2fPlPa71WYxhFaHVNDzV
+	 2LiM2xDucOCjq2ve/VmIezqRFj5BivMwQpwAJyfAd04HurwV4t/cR7SzvjSxUUgvdpg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796690629;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796690631;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
@@ -24,54 +24,54 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=MkAn6jg5O0PcwwTFLdzbiuvkZ9w3GPgvwfvZJQB3x9g=;
-	b=TbUK72AT6a1bsiTkkkAEHGxVzaupHoLSG7r++p2Ee+UpPMJ8IeMzFYUJbP99SLMxx3Hv
-	 J2BLcWSjVMsjzzpNO0AyIzatxYBcLAn0lI5C7MsYLCh0kbZM3aAIpvkzBuirHRXZBWYL7
-	 /djr3HrgXx3OrvUl1I4i2re474sXl23nUB234mueYU/lEoDCiTnzqztPZICMVSn+IdF7w
-	 PmWCUUzZ4ankSnny0IT5PqXL26BHKBCzJi/VZW0wVYpyQFA9iklANfTFb+59edX1F2rrR
-	 LiMIPk7Jpt8iA2ryLh23RRiiIdl70dj+X7MJoux1pJBRBYjeaL2D6jPJ4J+6deNDLNA==
+	bh=JQHh1jzxqs8jRHuoaiqvlz0bj3GrZCgoLckBn0mxFKI=;
+	b=b5sQkR5WJYKwTWg2IMfS7HjgolAAFvXNElomsoYN+yt8xlbUUUgZrGJ33Txu1956+uHZ
+	 KoHhCTHktyfoG7mKc8LnqdlDIVhms0ebh+MXE1eB9o6kQlUCPJBMa3y27w7kIO87/W5Yb
+	 NFrHNBhgsByJR0Er/zZMAed5ojJukiW/QKM6g+bu07VogNDB9EykumL4dmS4rGawARL8f
+	 uWsnKao9pi8CBsA0kpDa6wrRua5PNlVhCisPmlC3TQwJeXQexlSVEAKY0sAdH+a/B2+mD
+	 NZ1EE1bwjekE5Rbnju9Y8fhWowQGKghsww2UNPldKvecdbcpjktQ+QTmAWgCLku5tGw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chipsnmedia.com;
 	spf=fail smtp.mailfrom=chipsnmedia.com;
-	dkim=pass header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=Xw7TZOll;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.156.95
-Received: from PUWP216CU001.outbound.protection.outlook.com (mail-koreasouthazon11020095.outbound.protection.outlook.com [52.101.156.95])
+	dkim=pass header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=EPW8esCk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.42.142
+Received: from SLXP216CU001.outbound.protection.outlook.com (mail-koreacentralazon11021142.outbound.protection.outlook.com [40.107.42.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5296606A32D;
-	Tue,  8 Dec 2026 00:43:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5296606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBD44606A33F;
+	Tue,  8 Dec 2026 00:43:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBD44606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chipsnmedia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=chipsnmedia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=Xw7TZOll
+	dkim=pass (2048-bit key, unprotected) header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=EPW8esCk
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=i5V/zpEGwV3u03EjqSD0Lj5+5ICtM8u/Hr67svoxl/bvWDcedZyQJjOWCmHyFrfG6xd0AL1VsCbXcsrBnOelgABjKs4ojkLzB0CBY9/hon+aaM4pp9IQVZSESAgg810I73ARpjnTSl9GNqW9UlafQMYhbSrmL6P4tE3k7Yv4wEmhxYTBPP3gTvl4Ljdr/Ky4L1JNRFMqSGx7JJ2dWTc9Ath4wniN8OvtpXga5pPKCmUhPqpD979F4/NTvyqmYxiyUMYd6VCEl8Io+RRhAIGzXwC9og6pI4TB0e/g1qGCXIcVwqI1a8C9kguIiD3nZHolqVIM6rQ+0KpX8v3ni2iXNw==
+ b=GDjKcWgvDmtCqgWlfBMKMxdUlDSgR2sxP5TXNCY5/IHRc9U2mff6kN6QdlnUX+kDsaM21C25LVxRXukrbDP3hQnnPUxR31aalKH6z9HGXHLUXhgnrCJnkfQBaoyfeWtCMuX7+/cqtMluUsN7YtL7kljsoQjYrqLSXLOn+F+kPnuk5u+ONl8K+mEbTF5vSc2jo6X9p/DRdZjla9CcdyIJV71gxsxYYu2zS1bjcy3LRe30F1jVq2j3nKYEC0Hp6nVlKExqeVkKGEJgYxMY/wJ1YWjkmD8VW5f2ctw7vowXEhu9ajTmmqgg4TQmg4MKEoPj8bfJO00YHxqXD3uCv1mk5w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MkAn6jg5O0PcwwTFLdzbiuvkZ9w3GPgvwfvZJQB3x9g=;
- b=Pmr19zKUo126UWgRIlgDfzjXTCf5wSE5/1LmXkmZC2+zOwIt0EnE0ONTLEz8IkKl7IuympE8elWW/vPqbQGlDz2rTnbCPJ2Gj8dFPnkEDhd9JVbzYvJ5e70mGF7eUy4VHk/NgwocgKHO8yG48xPyhgA4011fBzJAkk3u5KQ6RCn7IKAvhnwiM/RGbX2OM/cOcMXB68zeRQWbUqV9UL47zWpEo3VAWp60Jn4TeVE4nwyLKO+JBAwvf1mFhOfuOT6oinDdfPueubOKAPSqIR8mf4UAJme6nh4sqKj1YeXE2AwMJFzQmrIpZTODzxH6CPMK9+9g4p2zacJ/09/tEEg3qA==
+ bh=JQHh1jzxqs8jRHuoaiqvlz0bj3GrZCgoLckBn0mxFKI=;
+ b=YFNVsiBltXkKwUTQI9P6XWuHi4aPbHbRxjmY8sLWgJAhMOrzC7zoeAeJY53nttit28cwLHRucvW1o2EIlToOWx0OSkEgNrh3zo6P0k7B9zvwT1GHjE3ch+h5HBm8asgN4M2HDTXTNlpYJ4kqbP5aHtkkgIpbL1aTMenYrsAMmZSgceydgfNSmzOV23nj3/Qy7taW7BncSzOFObxtzUV/DvlnBKvnsZAS6ROorjXwTd5xW3jnyFPed/OBhC2E9ZlLBD7vBTs/feQzl7osKnW8grpz9Q2fheKQfVX4EFGj6KKlswHdKcY9LCbSyujL6s70IK/CDxIuC6ijcaWa10+s8A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=chipsnmedia.com; dmarc=pass action=none
  header.from=chipsnmedia.com; dkim=pass header.d=chipsnmedia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chipsnmedia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MkAn6jg5O0PcwwTFLdzbiuvkZ9w3GPgvwfvZJQB3x9g=;
- b=Xw7TZOllkUK3l09MgJKu2Mg3NAlNMGl3ZJQjCWySnAFyJI5dm4Z18kVBMH5NZCOPYFulTFj2bU8+qeF3Js/O8DaB2xaHn+5yT0ie2apOGUdWFiWR5CJmJ/A9aWZ3OznTnHgGNQ1KYAcmEkUbbEymFnWgWPI5my3ucVZ6LVVmAugB+mQISGATjc5Rro/4DRH8cQesxrzdmhR26uLYcEUOu2TSJ5oQr6YfEGfTDexiYQQxokycjjs16/RASi3hU62s2LWm/Gv+1BYze1NqfuW4ZzZvC7xNq35xKunxohrIyc6+/IgiRtjtk9f1zgholt01O5oIwUcbBalsVZxltMo3Bg==
+ bh=JQHh1jzxqs8jRHuoaiqvlz0bj3GrZCgoLckBn0mxFKI=;
+ b=EPW8esCkmAgvb42dpcF1vSrVUFkZd1S55GcNeSvu57TLnjCuuaWYkAj1pjsz09vVv5kxovhNcXq2ICG4NVXPXzH6AEWyR/coSDONaRMOKRcj+3eQ4KAxmTG/Nnkl+IeJUZxxIVCa8Vl4upUfN3T+ewn6uFfTQjRWG5fbcL5n+k9O9jIWlBoZsqcLQG5P/olAEamPZ7fwBH+XKFfmQVJoV8eWVb7zzSIGpACKqT0LxZblLAYVVh8xlqof0YlKe0f0o/o+BP8PYCfgRBPmXOt23R/qJ/xRpVUPbyH/d9LmAXsIU/HGzFis04jP1svBfCBsw/3fFCQvI/UMkNGKBszvGw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=chipsnmedia.com;
 Received: from SL2P216MB2441.KORP216.PROD.OUTLOOK.COM (2603:1096:101:1b9::8)
  by SE2P216MB2851.KORP216.PROD.OUTLOOK.COM (2603:1096:101:28e::8) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 00:43:44 +0000
+ 2026 00:43:43 +0000
 Received: from SL2P216MB2441.KORP216.PROD.OUTLOOK.COM
  ([fe80::f234:3bc6:9197:8232]) by SL2P216MB2441.KORP216.PROD.OUTLOOK.COM
  ([fe80::f234:3bc6:9197:8232%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 00:43:44 +0000
+ 00:43:43 +0000
 From: Nas Chung <nas.chung@chipsnmedia.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Hans Verkuil <hverkuil@kernel.org>,
@@ -92,14 +92,11 @@ Cc: linux-media@vger.kernel.org,
 	Marek Vasut <marek.vasut@mailbox.org>,
 	Jackson Lee <jackson.lee@chipsnmedia.com>,
 	lafley.kim@chipsnmedia.com,
-	Nas Chung <nas.chung@chipsnmedia.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH v9 01/11] dt-bindings: media: nxp: Add Wave6 video codec device
-Date: Tue,  8 Dec 2026 09:43:13 +0900
-Message-ID: <1ccea15272f1e5ea8dee41339dba205d5633b741.1796632836.git.nas.chung@chipsnmedia.com>
+	Nas Chung <nas.chung@chipsnmedia.com>
+Subject: [PATCH v9 00/11] Add support for Wave6 video codec driver
+Date: Tue,  8 Dec 2026 09:43:12 +0900
+Message-ID: <cover.1796632836.git.nas.chung@chipsnmedia.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1796632836.git.nas.chung@chipsnmedia.com>
-References: <cover.1796632836.git.nas.chung@chipsnmedia.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: SEWP216CA0139.KORP216.PROD.OUTLOOK.COM
@@ -116,267 +113,289 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SL2P216MB2441:EE_|SE2P216MB2851:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9cd46d36-aca4-46e0-80bc-08df54c44faf
+X-MS-Office365-Filtering-Correlation-Id: 9abb8725-71d5-4a99-bca6-08df54c44f6e
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|52116014|38350700014|10067099003|261102123227099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261022075727099003|261021121427099003|261009223027099003|22082099003|18002099003|6133799003|3023799007;
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|52116014|38350700014|10067099003|261102130727099003|261102123227099003|56012099006|261026121527099003|261022115727099003|261026140227099003|261028144727099003|261022105027099003|261022075727099003|261021121427099003|261009223027099003|18002099003|6133799003|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	3gq9PgWB7wLr2sp8mMRPSsf+HDghqD9hx00IqX7lwb6eBwExMPkj2zR+5Vy1wnfURN5wGSzeGeR+XS7BQuZJF/ukDvc+LGoRKoiMRhHQ8pxmPGtoSt2MdoM08YcHJ5jfOlgiO4e0emMdsrTD7uGZYi+/+vnrteuSE5E8A6buz3T4ozIQHELgbP7+BnlRa4ySlWm6twWkBrykFHCBksnNodE8swQxX/3nVTlxz+lPc+RVSm5OmZxGey41LAN1nqvMd0N54YhauXtwFRhcECxPL5xhIQcRCnzrMzA9OBgNtt7iK3VwBJgIHAdBMus6HXK8JJc4YlP4PGHAidzBShdIxS7ZeeFo5o63anRpYK12zfhozmVYe1rc/nXRvoKsJDRwLkV+Y4FmK0xeUxB3bIkqItrXqe9XXdJtCZM/sX4gwrrzL3rXUfkpxk/1yYtOSUvPBq7kdVQYrmIeGv5kkgrHSh6U+Rik/C62n+XS90KxjXfIxtv2qZTp/2qJftVlt8fv9jOc5TSfYZgINbBn8jf2CWK23b8yVD9ELsDoFOcwlM9t+gkS3DKunOGicRkTvagI3rAUKivM2SOsqoyNn4r78f/XUlMVZkzg94VjXmd2UB3Axl8geng3kVTjXEpAR97JCwV8eW7SE/Gd1MhXl9IYT1HXQqq0GI0L0yiJXMvU2aU=
+	4CKW1g9CTB6y08m156zGR28G8v8r16UEtO9MjYb7jZKwnNhYuLc+Cy9Aqm5zYe0Me8NOeE32tRvOQc9Nf8Lqal5uPWVqCush33Z6uvHihcMbjfo6sfsqYeP+U+9gt0KNak+j7bhtFuR9I662JFm6Ge3aBN1XcmUgnG6BJutdfP+qNZkx37d5cgMl9SZSydrLXPfR60yQwJGhGvot1yxIkEjFBhE1kcxRJjz0rJLdh2c7M979Timd8xtH6rpELcoMrEL34+k5zEbK7rhJKMdkJ6NhkV80sNkFa/Vb0nJrqKVQcpTi/AFQ0w4bn0hqUVp5TxAQRtKX6wPMXQwUO5h5/Juvcb2fDwZfbOvN/HJdlfDTlbyAg8aFjiS7Nd/B73PoX9xzLGqyRrsOVjhN8JDMmHhu3JIfSNCdmSZJbWMpnPMGUgxgTPvWWMkgi27lizIaJ45tChXjjDFt+Ntf8MtmxtHTu75CwTqMGLYUmIugglA2jNqVCNjJnxKc9ydHcCNS835YqEwQpCV13Rr3W5eFXUiyFb7wAPltKfzd+NnfJKP8BGVdkudbi09jT2zSHSAhfaFiFRkmjoLKVcwgUA2mRXh0AzwGjpHKX8W6EIOA5vKvUGxGhbVmYEnBUQW26wqmfHoWyl+LfzEx057pBa3XJ17u5QEJCJYdEhCHFFGrWfJHXzbe9gFo0wR9Dbk0+YYUZXmrGlW7ANdIZTmeQUxnCpuYpW/tMzDCithlJLIFzYM=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SL2P216MB2441.KORP216.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(52116014)(38350700014)(10067099003)(261102123227099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021121427099003)(261009223027099003)(22082099003)(18002099003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SL2P216MB2441.KORP216.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(52116014)(38350700014)(10067099003)(261102130727099003)(261102123227099003)(56012099006)(261026121527099003)(261022115727099003)(261026140227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021121427099003)(261009223027099003)(18002099003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?fYxw3j+5yRMS4XPMBzFNo/D0C+2+z/t1/rL3Lh2zrJ9zz4gIZYH4TRZ6Rn5B?=
- =?us-ascii?Q?3rDi7vDYi7Ma2rCV+T63Ejl/MwN8+k6UEO7KY4XSZD1zV/eEpSpXDb68pO5q?=
- =?us-ascii?Q?d+bVrZDUSv0sSTQyzD8fHoAiy53ajpyexhLbZdIbFvVsRMJJ8RSFgdLFqfI0?=
- =?us-ascii?Q?3KNhA5dhKWuWurMF2W+pY/cFLI66K9wNEwMRWs2AiK14mXC7K8dXW6vSjOYO?=
- =?us-ascii?Q?xKmR0K4CJC6xIioNm63Fds3TSWfORpzPXF/mF7JqvOG4qP/84IOHo3t96ne5?=
- =?us-ascii?Q?mK7jqe1G4a2GwYT0Yn7YORy07YehWD67cJedJhLUuz+IFQ/RNk+Wn2FdpW6l?=
- =?us-ascii?Q?AG8q6nX3AQTe9Xj1arO8Q6r4tpvtfHOhJhek5uIFgMtZnA0GQhKGKxMPZ66T?=
- =?us-ascii?Q?qJjPt+9sGXFHR0bW23Act+XbWlshrOA2oWPwufFfkS2hQT1GTeMh9eJcgJp3?=
- =?us-ascii?Q?/LTuhewEcHFbSYJKX1VikskmKBzb+I0KBDB8A3mPitNK/g8qayW9wIqDla40?=
- =?us-ascii?Q?cWEO+oGGvfnXEfXTZhI1TXlvQKXOVZGPJPgJQWM4JoCOEqj6rwrxGxXIGySx?=
- =?us-ascii?Q?QPo1ZtAjMapWCkG6nbjw4SAvGgOUh5YYaDnQSq2O753oeJ5jMXwWUgiLOSRj?=
- =?us-ascii?Q?hUGlghl0A1sDQ9+AdVsndWfgyg77MBe/A02cZv7XfkF4Gf5SsRubQmLwu5rF?=
- =?us-ascii?Q?sB9Bw30BQhpyODYZQ93b8UMdpDaC7c/FvExtUlYpkUgHxrs4KFQcSU5HZxs/?=
- =?us-ascii?Q?2FXDJhrnuSfPnjmPsXZOHDDyvmSGT6MKpafRPqkVftEjH/Qm7m8uA3ry1EUO?=
- =?us-ascii?Q?QJjqHV9VMRWK2qIyEJHJlij9kCYctWs3MM+UuiNAS0sBTO2SlGUxThfzSxP1?=
- =?us-ascii?Q?QTYt8tOV7huMkcjAtbP5q1t6FWvxEyagd4/CgYOxibeZ1rMgiOxQ+OgfZubv?=
- =?us-ascii?Q?A92Rskq+BxcO0vyp3h5haWy3GK+cjRT0i8Zc42dcZ3c6YZ02PQJMFKG/pGX2?=
- =?us-ascii?Q?Uc04ZGIVE7l1wMgmo7uDiSjmCvak/LuG27MoS7NO6wel371KMCWuFW4k7Stc?=
- =?us-ascii?Q?Ij/bAYMD4NS2gRSGKg2SnV7PJUgAQqzQx7PNA/x/cHzFoQT7wQywWf0D0z0j?=
- =?us-ascii?Q?E19MQcQLnyEF2pLOW1bC70nsk6oOIIwzfgqMoozeycm/em/5KN4qmc/YcMpM?=
- =?us-ascii?Q?AlMpd1L5rY+8J2BEuqV8731zuEz77QjRuQELpZ/wtnrx4Y1h1DUqiwz790tn?=
- =?us-ascii?Q?7ULu7UuEIRQEk46v4oLgtsryyMm/LufPnBf32+IMDY6WNgyJdLDdI844uSoq?=
- =?us-ascii?Q?oATYyWXTs6AFpa/JMP2gyvmv3MvGvil/EpqdwpGxtQP7yMGkQHEYVW33ZptV?=
- =?us-ascii?Q?vSq7lsc7bkI94f7OfSZFwnAebKr9chggC2JcRExcemA6N5/y3ljeaNtUthZu?=
- =?us-ascii?Q?upmLBHnlGcJRM9J6yYkirhUM82nYlgwN3G54MLpiIlwvsSUyWqJEc+ISQE0+?=
- =?us-ascii?Q?s3bxkxa5SJUFlPp5BTGyy9sNLcKUgTI3zPnnH9bQAg9H42JBmG5IxYc0l5os?=
- =?us-ascii?Q?M6CYvZ7QiREFw6t89BvBgnH2GWg1Tm27VH6Hpnq/smBWMw7KtnJwiit43zH8?=
- =?us-ascii?Q?i2H58OOL1sxC94SeWyYg7SXVEHaY0BPGBbKdVvu0ay/Fpr/h9sp97LOV2LSq?=
- =?us-ascii?Q?ijMFoVUZ4/JjsBXZx4SDBDCon6HQyqVB0MfWOvndi6FoxIG2mp9RO/RDlEjG?=
- =?us-ascii?Q?6k+Ub/lMD8eDgir16wmR2xhOUnK4O+E=3D?=
+	=?us-ascii?Q?Odc9mVTHthmtQuouR6MkNVwtMY0T2JJPtuFGya7/VUamUZWM9pzH+GQYIhTO?=
+ =?us-ascii?Q?4FnJdwm8LBuuawGJQMdLohagVDigQ5fO7OuiLelQ5V+fAh2rzGhx/+WccFLK?=
+ =?us-ascii?Q?iCbkktrBEXD25dPA3lKjQZ4+zqaYkhXk3RYMMqx0zHVXY6mFbmsbbFliidcl?=
+ =?us-ascii?Q?h6sVOUm48CQK+utzuMiNESxOpTRchALhUJy4OfFNrjt8rc3TbWwT/TTrjsTB?=
+ =?us-ascii?Q?2mdRVeXuany7sj8tBHzkU12HfVm2SElkj5zypzosxpiqPfhh4rN+1Lue6U2c?=
+ =?us-ascii?Q?raPNu4x7tcHbWcj2lPWC+b8v7geGJW3IVtxT6KZ6bNo4UtVDT5cYbnziGmW1?=
+ =?us-ascii?Q?kSW6ZDYQ4uN68S3WEiq/GavrOmhc8XCuf4f8Pic/2ngC6/1062VZouNVk7zT?=
+ =?us-ascii?Q?f1zmLZ3MCuvoK/vge4L7aedFHcTdYbz0JkFQpUr7Lvc1FMxDChDCYgmAUiMW?=
+ =?us-ascii?Q?/awKDL/GQnMX1PipId3qenR5DuBFmdjksqdzoxLkXpTb18E7DcOPTmiqKd2z?=
+ =?us-ascii?Q?t91oTTAHrgAq58SXxxcSSjMEUb96LFBqpVlt6oUxLF4vwsz6J4YLpNXaQAVh?=
+ =?us-ascii?Q?psGDinAbH85vAtjRKqb2W912YVloVtVTIUktAvP2WB1cKTIAPI1sTatF0Kgt?=
+ =?us-ascii?Q?cBnUAWZqMuMP2GNUxIcaf4KF8XXAyCIuL4jxQzdHuppiZ+CIVUeihsHDn7EP?=
+ =?us-ascii?Q?dOqtZO0zmyf532rql6FIv6oBOYKMnt/CXFvcdIRNN9hmvnJJYl0p+SFp6aXC?=
+ =?us-ascii?Q?CAmNHiybJWxs1saWqRA5OM9jy4ek2zilq2QtxGZHeleZmi3zbdXxgwe0Tgvm?=
+ =?us-ascii?Q?M7KklZ4ev3k7grVE5VuKzrXegElCh+TP0Pgmf+iy8XLHtXkuM4mvPmVqeHD6?=
+ =?us-ascii?Q?tCF/nIEd0n6Lm47Ri7yV/bl5TbetAWgpjIWYz5ykGSdn6tJQZCQLAsvBkrFo?=
+ =?us-ascii?Q?2858vUQ6yxpPBZtriekQAqd7xc/6u2AOdusHJ2jnTm1WClQGs0YZ3QUJTefz?=
+ =?us-ascii?Q?jdk4MRGHuorOIoJ6tRh2jqsSKG3VEWVxzW0TE+5PiofEQY9AetdTtsn/85Xn?=
+ =?us-ascii?Q?y4zjL7COcPPok2OiERNz8v0uUcrrLVID0UIcu93H1/5ktIMyfFnQP1Y0qpfT?=
+ =?us-ascii?Q?GJiSvQnyLWm2WKt7BR3gsT18TCiORtPWjy9MTEbnllaY4ZuELKl3QO9AdC2y?=
+ =?us-ascii?Q?2PfUFBNJFMQYqajBsL2PyAIpC32hhu96D0lWaAITBJ4w0WQ5oFBTB0qqS+v3?=
+ =?us-ascii?Q?HSzfJAxcoQVprK9+O6aPqgt25kCCfwt390MqYptKmIlG1S3AzTM6FdgOZ9zL?=
+ =?us-ascii?Q?inzSla75Rq4JWJhC8dVm+6VXkW4XHMgvk/MrYX7KIOHnXcZAvS5Fsqjqk1C8?=
+ =?us-ascii?Q?dRzujjx5hlPeONgVmtwvNbj7uHxPjSzsDS+fGcfXvfud4vnULKiPO1iEAnRt?=
+ =?us-ascii?Q?QzLQFSC0Hnb+n2UYX3QFjWONVJZhfhxAtpeGeIZIEGpDPJ7K/DOD6bK2WFDX?=
+ =?us-ascii?Q?KrrN8Ths447ckzuIFBYM8Ldzh0yl7wW8F9mjqjD3SWztwvQvWAIq6UTjzDQp?=
+ =?us-ascii?Q?yoc0ZV2Hx6t1kcC0rgHARp6EpUQ51krN2GFRfX+Esxrshe0lm8HYecIBn2KP?=
+ =?us-ascii?Q?JLOdQ51yHnt1LBVoY7iJ0aBAbjZX418cUH1suI5w5FoN/4ZiSRELT1fT/SGF?=
+ =?us-ascii?Q?q0d7XOivGWC4JXe+ZbGxd6DZvGGHzQjD3RWWvXyZW1wdLYYtrQLF6YWnQ5+m?=
+ =?us-ascii?Q?iZyaXHaKV6aq9fMKwfZRtiFzeXox5fo=3D?=
 X-OriginatorOrg: chipsnmedia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9cd46d36-aca4-46e0-80bc-08df54c44faf
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9abb8725-71d5-4a99-bca6-08df54c44f6e
 X-MS-Exchange-CrossTenant-AuthSource: SL2P216MB2441.KORP216.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 00:43:43.8712
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 00:43:43.4192
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 4d70c8e9-142b-4389-b7f2-fa8a3c68c467
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: e4ejRVzHhx60yu2Yo74KhJQpdsILd5jTLGN/JVmgpLJ9BcqLYDZ6VQ+KtSO/dUuoq238sG1bdlPlEQJOXP2EM2OCSbOrUv6SuT0DohNmLJE=
+X-MS-Exchange-CrossTenant-UserPrincipalName: W9Mig335M+wpDjw7OgEVZScBSOjK25oN0f/QRgsr2eokd+Rt2ZTCg7z3H/5qlAi+jtcjsnskygzX1yYR03PxMZqgX/z3wF1zM8AUgIMvleE=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SE2P216MB2851
 
-Add documentation for the Chips&Media Wave6 video codec on NXP i.MX SoCs.
+This patch series introduces support for the Chips&Media Wave6 video
+codec IP, a completely different hardware architecture compared to Wave5.
 
-The hardware contains one control register region and four interface
-register regions for a shared video processing engine. The control region
-manages shared resources such as firmware memory, while each interface
-region has its own MMIO range and interrupt.
+The wave6 driver is a M2M stateful encoder/decoder driver.
+It supports various video formats, including H.264 and H.265, for both
+encoding and decoding.
+While other versions of the Wave6 IP may support VP9 decoding and AV1
+decoding and encoding those formats are not implemented or validated in
+this driver at this time.
 
-The control region and each interface region are distinct DMA requesters
-and can be associated with separate IOMMU stream IDs. Represent the
-control region as the parent node and the interface register regions as
-child nodes to describe these resources.
+On NXP i.MX SoCs, the Wave6 hardware exposes one control register region
+and four interface register regions for one shared video processing
+engine.
+VPU Control region, Manages shared resources such as firmware memory.
+VPU Core region, Provides encoding and decoding capabilities.
+The control and interface regions are distinct DMA requesters and can be
+associated with separate IOMMU stream IDs, allowing DMA isolation between
+them.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Nas Chung <nas.chung@chipsnmedia.com>
----
- .../bindings/media/nxp,imx95-vpu.yaml         | 162 ++++++++++++++++++
- MAINTAINERS                                   |   8 +
- 2 files changed, 170 insertions(+)
+The interface regions are described as child nodes of the VPU node rather
+than folded into the parent with reg-names/interrupt-names, because each
+one is a separate DMA requester. This follows the same structure already
+accepted for the Qualcomm video codec bindings, and was mentioned on the v6
+thread.
+
+The firmware tested by this driver has been upstreamed in linux-firmware:
+- Path: cnm/wave633c_imx9_codec_fw.bin
+
+This driver has been tested with GStreamer on:
+- NXP i.MX95 board
+- pre-silicon FPGA environment
+
+Test results for decoder fluster with -j2 option:
+- JVT-AVC_V1, Ran 77/135 tests successfully              in 24.180 secs
+- JVT-FR-EXT, Ran 25/69 tests successfully               in 11.157 secs
+- JCT-VC-HEVC_V1, Ran 132/147 tests successfully         in 45.534 secs
+- All failures are due to unsupported hardware features:
+-- 10bit, Resolutions higher than 4K, FMO, MBAFF
+-- Extended profile, Field encoding and High422 streams.
+
+Test results for v4l2-compliance:
+v4l2-compliance 1.33.0-5535, 64 bits, 64-bit time_t
+v4l2-compliance SHA: 96d6eb4acc5c 2026-12-03 07:36:52
+
+Compliance test for wave6-dec device /dev/video0:
+                fail: v4l2-test-controls.cpp(1207): !have_source_change || !have_eos
+        test VIDIOC_(UN)SUBSCRIBE_EVENT/DQEVENT: FAIL
+Total for wave6-dec device /dev/video0: 48, Succeeded: 47, Failed: 1, Warnings: 0
+
+Compliance test for wave6-enc device /dev/video1:
+                fail: v4l2-test-controls.cpp(1196): node->codec_mask & STATEFUL_ENCODER
+        test VIDIOC_(UN)SUBSCRIBE_EVENT/DQEVENT: FAIL
+Total for wave6-enc device /dev/video1: 48, Succeeded: 47, Failed: 1, Warnings: 0
+
+Note: the failures are all related with the eos event.
+
+Changelog:
+
+v9:
+- Dropped the performance profiling patch, to be resent on top of the
+  V4L2 fdinfo support
+- Split the device tree patch into the SoC dtsi and the board dts
+- Let each core get its interrupt from its own interface node
+- Made VIDEO_WAVE6_VPU depend on PM and used devm actions in probe
+- Dropped the core clocks, as the interface nodes have no clocks
+- Reworked the encoder crop S_SELECTION to honour the GE/LE flags and
+  return -EBUSY while streaming
+- Sent firmware commands through one helper that logs the command and
+  the failure reason
+- Dropped the dma_set_mask_and_coherent() return check
+- Fixed the work buffer error path, the WAVE677 product code and the
+  DMA address type passed to gen_pool_dma_alloc()
+- Cleaned up the include and declaration order, unit suffixes, BIT()
+  macros, enum names and unused definitions
+
+v8:
+- Dropped "media: v4l2-common: Fix P010 format info", now applied upstream
+- Split the core, decoder and encoder support into smaller patches so
+  that every patch builds on its own
+- Moved the performance profiling code into its own patch
+- Built the control and core drivers into one wave6 module and replaced
+  the function pointers between them with direct calls
+- Reworked the decoder and encoder drain to follow the stateful codec
+  interface, using the v4l2-mem2mem helpers in the encoder
+- Replaced the instance STOP state with an ERROR state set on command
+  failures
+- Made the job timeout watchdog per instance
+- Fixed runtime PM, probe, teardown and cooling device issues
+- Range-checked the frame buffer registration counts
+- Set DEFAULT_NUM_TICKS_POC_DIFF to 1 to align with the codec specification
+- Added the imx list to MAINTAINERS and updated the copyright year
+- Cleaned up the code: helper macros, relaxed register accessors, devm
+  helpers, unused codes and includes, coding style
+
+v7:
+- Moved the sram property from imx95-19x19-evk.dts to imx95.dtsi
+- Simplified the sram binding property to maxItems: 1
+- Fixed the issues reported by the sashiko-bot review of v6:
+  - Bounded frame buffer and aux buffer counts before indexing
+  - Added vb2_is_busy() checks to the decoder S_FMT handlers
+  - Fixed video_device lifetime and driver teardown ordering
+  - Propagated hardware init, runtime PM and thermal failures upward
+  - Fixed tracepoint field widths and debugfs handling
+- Balanced the VPU reference on the core activation error path
+
+v6:
+- Fixed the existing P010 format_info entry
+- Moved all encoder parameter validation from the HW layer into the V4L2
+  layer
+- Removed redundant HW-abstraction wrappers from the VPU API layer
+- Computed frame stride and sizeimage in the V4L2 layer
+- Added explicit instance lifecycle helpers to the core driver
+- Enabled the VPU only on the tested imx95-19x19-evk board
+
+RFC v5:
+- Move all shared resources to the parent node
+- Drop child compatible and use data-only interface child nodes
+- Update the VPU driver to create child devices and load the core driver
+
+v4:
+- Fixed build issues reported by CI tools
+- Updated commit messages to use imperative mood
+- Avoided using the same name for both nodes and labels in devicetree
+- Removed unused labels from YAML examples
+- Added description for child(vpu-core) node
+- Added iommus property to both parent(vpu) and child(vpu-core) nodes
+- Updated probe() functions to use dev_err_probe() when returning
+  -EPROBE_DEFER
+- Added wave6_vpu prefix to trace functions
+- Updated HEVC decoder profile control to report MAIN_STILL profile
+- Fixed bug in multiple instance creation by pre-allocating work buffer
+- Fixed interrupt handling by checking INSTANCE_INFO register and instance
+  list
+
+v3:
+- Removed ambiguous SUPPORT_FOLLOWER feature
+- Used WARN_ON() for unexpected programming errors
+- Split thermal device code into wave6-vpu-thermal.c/h
+- Dropped wave6_cooling_disable module parameter
+- Replaced mutex_lock() with guard()
+- Added lockdep_assert_held() to clarify locking regions
+- Removed exported function due to dual-license and used function pointer
+- Added documentation and validation for state transitions
+- Added documentation for device structures
+- Added patch to enable VPU device in imx95 DTS
+- Updated DT bindings and driver to align with parent(vpu) and
+  child(vpu-core)
+- Replaced magic numbers with mask and offset macros when accessing
+  registers
+- Placed goto statements after an empty line
+- Printed HW info (e.g. product_code) via dev_dbg() for debugging
+- Replaced wave6_vpu_dec_give_command() with dedicated functions
+
+v2:
+- Refined DT bindings to better represent the hardware
+- Reworked driver to align with the parent(VPU) and child(CTRL, CORE)
+- Fixed build issues reported by CI tools (Smatch, Sparse, TRACE)
+- Improved commit messages with clearer descriptions
+- Added kernel-doc for exported functions
+- Removed redundant print statements and unused code
+- Reordered patches to prevent build failures
+
+Nas Chung (11):
+  dt-bindings: media: nxp: Add Wave6 video codec device
+  media: chips-media: wave6: Add Wave6 control driver
+  media: chips-media: wave6: Add Wave6 core driver
+  media: chips-media: wave6: Add Wave6 decoder firmware interface
+  media: chips-media: wave6: Add Wave6 m2m decoder
+  media: chips-media: wave6: Add Wave6 encoder firmware interface
+  media: chips-media: wave6: Add Wave6 m2m encoder
+  media: chips-media: wave6: Add trace and debugfs
+  media: chips-media: wave6: Add Wave6 thermal cooling device
+  arm64: dts: imx95: Add video codec node
+  arm64: dts: imx95-19x19-evk: Enable video codec
+
+ .../bindings/media/nxp,imx95-vpu.yaml         |  162 +
+ MAINTAINERS                                   |    9 +
+ .../boot/dts/freescale/imx95-19x19-evk.dts    |   10 +
+ arch/arm64/boot/dts/freescale/imx95.dtsi      |   37 +
+ drivers/media/platform/chips-media/Kconfig    |    1 +
+ drivers/media/platform/chips-media/Makefile   |    1 +
+ .../media/platform/chips-media/wave6/Kconfig  |   17 +
+ .../media/platform/chips-media/wave6/Makefile |   15 +
+ .../platform/chips-media/wave6/wave6-hw.c     | 1742 +++++++++++
+ .../platform/chips-media/wave6/wave6-hw.h     |   49 +
+ .../chips-media/wave6/wave6-regdefine.h       |  646 ++++
+ .../platform/chips-media/wave6/wave6-trace.h  |  284 ++
+ .../platform/chips-media/wave6/wave6-vdi.h    |  102 +
+ .../chips-media/wave6/wave6-vpu-core.c        |  423 +++
+ .../chips-media/wave6/wave6-vpu-core.h        |  120 +
+ .../chips-media/wave6/wave6-vpu-dbg.c         |  147 +
+ .../chips-media/wave6/wave6-vpu-dbg.h         |   14 +
+ .../chips-media/wave6/wave6-vpu-dec.c         | 1954 ++++++++++++
+ .../chips-media/wave6/wave6-vpu-enc.c         | 2786 +++++++++++++++++
+ .../chips-media/wave6/wave6-vpu-thermal.c     |  133 +
+ .../chips-media/wave6/wave6-vpu-thermal.h     |   24 +
+ .../chips-media/wave6/wave6-vpu-v4l2.c        |  409 +++
+ .../platform/chips-media/wave6/wave6-vpu.c    |  804 +++++
+ .../platform/chips-media/wave6/wave6-vpu.h    |  135 +
+ .../platform/chips-media/wave6/wave6-vpuapi.c |  333 ++
+ .../platform/chips-media/wave6/wave6-vpuapi.h |  980 ++++++
+ .../chips-media/wave6/wave6-vpuconfig.h       |   71 +
+ .../chips-media/wave6/wave6-vpuerror.h        |  252 ++
+ 28 files changed, 11660 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/media/nxp,imx95-vpu.yaml
+ create mode 100644 drivers/media/platform/chips-media/wave6/Kconfig
+ create mode 100644 drivers/media/platform/chips-media/wave6/Makefile
+ create mode 100644 drivers/media/platform/chips-media/wave6/wave6-hw.c
+ create mode 100644 drivers/media/platform/chips-media/wave6/wave6-hw.h
+ create mode 100644 drivers/media/platform/chips-media/wave6/wave6-regdefine.h
+ create mode 100644 drivers/media/platform/chips-media/wave6/wave6-trace.h
+ create mode 100644 drivers/media/platform/chips-media/wave6/wave6-vdi.h
+ create mode 100644 drivers/media/platform/chips-media/wave6/wave6-vpu-core.c
+ create mode 100644 drivers/media/platform/chips-media/wave6/wave6-vpu-core.h
+ create mode 100644 drivers/media/platform/chips-media/wave6/wave6-vpu-dbg.c
+ create mode 100644 drivers/media/platform/chips-media/wave6/wave6-vpu-dbg.h
+ create mode 100644 drivers/media/platform/chips-media/wave6/wave6-vpu-dec.c
+ create mode 100644 drivers/media/platform/chips-media/wave6/wave6-vpu-enc.c
+ create mode 100644 drivers/media/platform/chips-media/wave6/wave6-vpu-thermal.c
+ create mode 100644 drivers/media/platform/chips-media/wave6/wave6-vpu-thermal.h
+ create mode 100644 drivers/media/platform/chips-media/wave6/wave6-vpu-v4l2.c
+ create mode 100644 drivers/media/platform/chips-media/wave6/wave6-vpu.c
+ create mode 100644 drivers/media/platform/chips-media/wave6/wave6-vpu.h
+ create mode 100644 drivers/media/platform/chips-media/wave6/wave6-vpuapi.c
+ create mode 100644 drivers/media/platform/chips-media/wave6/wave6-vpuapi.h
+ create mode 100644 drivers/media/platform/chips-media/wave6/wave6-vpuconfig.h
+ create mode 100644 drivers/media/platform/chips-media/wave6/wave6-vpuerror.h
 
-diff --git a/Documentation/devicetree/bindings/media/nxp,imx95-vpu.yaml b/Documentation/devicetree/bindings/media/nxp,imx95-vpu.yaml
-new file mode 100644
-index 000000000000..aa7dd8838af0
---- /dev/null
-+++ b/Documentation/devicetree/bindings/media/nxp,imx95-vpu.yaml
-@@ -0,0 +1,162 @@
-+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/media/nxp,imx95-vpu.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Chips&Media Wave6 Series multi-standard codec IP on NXP i.MX SoCs
-+
-+maintainers:
-+  - Nas Chung <nas.chung@chipsnmedia.com>
-+  - Jackson Lee <jackson.lee@chipsnmedia.com>
-+
-+description:
-+  The Chips&Media Wave6 codec IP is a multi-standard video encoder/decoder.
-+  On NXP i.MX SoCs, the Wave6 codec IP exposes one control register region and
-+  four interface register regions for a shared video processing engine.
-+  The parent node describes the control region, which has its own MMIO range and
-+  manages shared resources such as firmware memory. The child nodes describe the
-+  interface register regions. Each interface region has its own MMIO range and
-+  interrupt.
-+  The control region and the interface regions are distinct DMA requesters.
-+  The control region and each interface region can be associated with separate
-+  IOMMU stream IDs, allowing DMA isolation between them.
-+
-+properties:
-+  compatible:
-+    enum:
-+      - nxp,imx95-vpu
-+
-+  reg:
-+    maxItems: 1
-+
-+  clocks:
-+    items:
-+      - description: VPU core clock
-+      - description: VPU associated block clock
-+
-+  clock-names:
-+    items:
-+      - const: core
-+      - const: vpublk
-+
-+  power-domains:
-+    items:
-+      - description: Main VPU power domain
-+      - description: Performance power domain
-+
-+  power-domain-names:
-+    items:
-+      - const: vpu
-+      - const: perf
-+
-+  memory-region:
-+    maxItems: 1
-+
-+  sram:
-+    maxItems: 1
-+    description:
-+      Used to store reference data, reducing DMA memory bandwidth.
-+
-+  iommus:
-+    maxItems: 1
-+
-+  "#cooling-cells":
-+    const: 2
-+
-+  "#address-cells":
-+    const: 2
-+
-+  "#size-cells":
-+    const: 2
-+
-+  ranges: true
-+
-+patternProperties:
-+  "^interface@[0-9a-f]+$":
-+    type: object
-+    description:
-+      An interface register region within the Chips&Media Wave6 codec IP.
-+      Each region has its own MMIO range and interrupt and can be associated
-+      with a separate IOMMU stream ID for DMA isolation.
-+    additionalProperties: false
-+
-+    properties:
-+      reg:
-+        maxItems: 1
-+
-+      interrupts:
-+        maxItems: 1
-+
-+      iommus:
-+        maxItems: 1
-+
-+    required:
-+      - reg
-+      - interrupts
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - clock-names
-+  - power-domains
-+  - power-domain-names
-+  - memory-region
-+  - "#address-cells"
-+  - "#size-cells"
-+  - ranges
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/clock/nxp,imx95-clock.h>
-+
-+    soc {
-+      #address-cells = <2>;
-+      #size-cells = <2>;
-+
-+      video-codec@4c4c0000 {
-+        compatible = "nxp,imx95-vpu";
-+        reg = <0x0 0x4c4c0000 0x0 0x10000>;
-+        clocks = <&scmi_clk 115>,
-+                 <&vpu_blk_ctrl IMX95_CLK_VPUBLK_WAVE>;
-+        clock-names = "core", "vpublk";
-+        power-domains = <&scmi_devpd 21>,
-+                        <&scmi_perf 10>;
-+        power-domain-names = "vpu", "perf";
-+        memory-region = <&vpu_boot>;
-+        sram = <&sram1>;
-+        iommus = <&smmu 0x32>;
-+        #cooling-cells = <2>;
-+        #address-cells = <2>;
-+        #size-cells = <2>;
-+        ranges;
-+
-+        interface@4c480000 {
-+          reg = <0x0 0x4c480000 0x0 0x10000>;
-+          interrupts = <GIC_SPI 299 IRQ_TYPE_LEVEL_HIGH>;
-+          iommus = <&smmu 0x33>;
-+        };
-+
-+        interface@4c490000 {
-+          reg = <0x0 0x4c490000 0x0 0x10000>;
-+          interrupts = <GIC_SPI 300 IRQ_TYPE_LEVEL_HIGH>;
-+          iommus = <&smmu 0x34>;
-+        };
-+
-+        interface@4c4a0000 {
-+          reg = <0x0 0x4c4a0000 0x0 0x10000>;
-+          interrupts = <GIC_SPI 301 IRQ_TYPE_LEVEL_HIGH>;
-+          iommus = <&smmu 0x35>;
-+        };
-+
-+        interface@4c4b0000 {
-+          reg = <0x0 0x4c4b0000 0x0 0x10000>;
-+          interrupts = <GIC_SPI 302 IRQ_TYPE_LEVEL_HIGH>;
-+          iommus = <&smmu 0x36>;
-+        };
-+      };
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index ba4249428e52..e68aa894c055 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -30140,6 +30140,14 @@ S:	Maintained
- F:	Documentation/devicetree/bindings/media/cnm,wave521c.yaml
- F:	drivers/media/platform/chips-media/wave5/
- 
-+WAVE6 VPU CODEC DRIVER
-+M:	Nas Chung <nas.chung@chipsnmedia.com>
-+M:	Jackson Lee <jackson.lee@chipsnmedia.com>
-+L:	linux-media@vger.kernel.org
-+L:	imx@lists.linux.dev
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/media/nxp,imx95-vpu.yaml
-+
- WHISKEYCOVE PMIC GPIO DRIVER
- M:	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
- L:	linux-gpio@vger.kernel.org
+
+base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
 -- 
 2.53.0
 
