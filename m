@@ -1,96 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752535;
-	b=J2N4GdjMLeq2CGlqwkR5qu3qoh8TO7snIpk6pPOtwUavHdjN7nS5+tyiON35wztzSRKo
-	 Xb2Wj1eGqOT9dZ4r3vjJg2UqxlKl0mhF3R8MJ9f61WA3UA8EEBvt004g68Txzx39NdMCi
-	 Hhuz8r/Cx3S1ivSbPb7MRJrSHn3MYNpXfaC3X5wR3yWeA0PZK7lOElgRfjBvS0I0a10IK
-	 lbZiSPBYwGqGM3Qp42u2e/dvr8dvjHqR0IGaeMWUg68cab+5yghVBqBKyzkOfHxbYx0XT
-	 5MRHZwIeq6zRP4XaJW1bOLJ7ALhRVZ4vWjkHdFOa4Tk4O9I5IhimCZ/tBc+cfpb5B1w==
+	t=1796752690;
+	b=nrwT9VnZD15JXfm0dxj9SBdufGD5aIq927Dm6vwNUoODKGR4Z8/G0VnwSJovDtkYqcI4
+	 iNwfsZiH7RMavX8C1q3mEBPq1rhU1w7+PJgXEK6F5JMHsdA5RGxXhjav13TuklsHlH3xb
+	 nKadPMWmT4XuSiQ4f4AL2r6Pde87LA8tnXq+ZczjADpZwKzpY/L5aKBuYryXk+b9UzZAA
+	 u0ufhDPvAYQp+E6Bf7ri+vwSS5EemFSQ7TVDSIPHrs2MFOLhOdA5W006VaJXfP3ztXKV7
+	 4tGG7td/PgjNF86hvVZPge8M3hWmyTLJQ5X4o3w7DSTP3UUi34vR7UsnFG1Rizjs+SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752535;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=AsdFudITR2/opGM2oacioGYTDgxRu+T/BVz36Dt4rok=;
-	b=nThw1EltvrKZqSa2hc0VQgVzoErM+YzgfrP+lv5vRLAHg2/4/2VWrkfZxMzj0Wo+7GEN
-	 8nvG2a83i179wQN0wI2grMowc205+eBKw3RgE9RZ8YFq+MH69/OVNjbeOitjL1V7o3zkW
-	 xszbdc657RQfq60qpMqVI8soVN9FVDRHPMNgiYt9sr/NT11B6M00K/Elo+wi4ynjptW6S
-	 /vURV7FA7ZY/ZMfaPkFR3yHRcpqmb9HGIiWiLgxtXG+dVdmYRqgVE2DgvhfMjPCD/77/E
-	 wLSCPVGwTmWnEPna+quSY8s8XIal+M8GQrLjkIy25v17KASiseqajtdFHLk6Xr8hXWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752690;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Wu/ZgQsM4b70cArvRGQNsV4nJV5LQmK/krZ/TYpt7gk=;
+	b=ZYsQ4vlEesyYf3Ty4+iaQhO0XZYix/iBUDK6/RMh8nvAnvZcE7dmCwNj+d92XHnDOpgE
+	 33W1kgsznsz0BT+U4h98nDYajmWJs1WpAcpLwB4VBwOh/1nlExia15Jz/JxLBfVdMnLHp
+	 Ss2gx5muCi6ERuaBJPjRqRyYM9mExI8sZdxa42jTV2Md/wuxBPLZaxmvV5N9kZD8SD8nr
+	 Lz8P/g8Tig/R774oiV3XHAdx15x5H5gyqAjcvWQuiucdUOQ/YHdEnqVWzzf35i3HQ8nNE
+	 mnGH0Mw0DW6tJJQIiM7DHFioxqcOin6zPWC0zMO+OTpN6YcCCe9liiKo+ZHwMZN0waw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=R4m9Ao78;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65971606A31D
-	for <linux-media@vger.kernel.org>; Tue,  8 Dec 2026 17:55:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65971606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="UaC/Nrw0";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A5B1D606A31D;
+	Tue,  8 Dec 2026 17:58:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5B1D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=R4m9Ao78
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso78725e9.0
-        for <linux-media@vger.kernel.org>; Tue, 08 Dec 2026 09:55:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796752533; x=1797357333; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AsdFudITR2/opGM2oacioGYTDgxRu+T/BVz36Dt4rok=;
-        b=R4m9Ao78/Njp5f8WR1ALhGj08L6dO1XZiPUQP+4nniKG44c53UHXceVr+uKOORvlKM
-         +50HGa/YO3OFWXiIyhOK+RcGplDceAZ8nOQofCWhFYR7me3G9cyDdVALnd8WvRVPwBAB
-         vzX5nN3QUGB536WVfj+OqaRx11RsmiYO6ei0aCNi86DZjrAVJM8Vsu20Fer/kOKYHuk7
-         Fd2mq8RE7aRv/xysiYnRd79N+DUxLSdISjxTNjk/uRaLiHyn71bHo0IFo83M2UP+4lDz
-         YYspjJibl6tSuu0AOdFs1eFYylCIQLmWGnMfcr9H40V0uxPuU77HiAqCW+p6TQX1ed60
-         EJXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796752533; x=1797357333;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AsdFudITR2/opGM2oacioGYTDgxRu+T/BVz36Dt4rok=;
-        b=xhD9cRBGqcEd1ZpSbDerhuNdhALz4TmS/qTDckOyGj0vgSUQjNJlEnqBulQ5MZl/7E
-         mdqsKkOf4JS+iTYGF6BMu4qGLd3VVCunZoH35acP1VMSTEuZy1M7sZauqo+C9R+GCGEt
-         zknrKpfbVGxAVqicbzlmHyYVDPZcnMqghttnkpbHDABRi6tXYEmsa+elmr9r8Ttm+Qlc
-         iTMIDJjtL83/c9F35duzFd8a5UMHUZAxTWmpV/aUeV0TCRSE9mM6X0Bt4MFwrMpLh3DD
-         h2DJc7taawWWlBSJQKX37av4/ozKXQGdu5QvLU7Wijv2ChtmYmEENe2NPTkNg1GSvLJQ
-         YHSQ==
-X-Forwarded-Encrypted: i=1; AL+hErE2BeD+a1RNdT8Sct2NRduRq296twbNagA0DTYbTtugw5AfiESM4s1wULQagnX29h2rrdMu7Ghn29jyDg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8pKesitRt3ru17hOApPC5eptlpCkqXp4ETbrSPC5B/I8OShWq1
-	DYWB20SrJNfp4B12K+WVwvrRBzRyxYUZjlvsjvj1uRL22zyYgsEGnYPSRe7YddBadEU=
-X-Gm-Gg: AZFdTZdAD+qqGXD/pkB/DYP+KY6GCn+HnEO6UIJ4LrLjKiO0j39zhZQ347UX+nr+yAW
-	H3jV8w1UhLfj8EmTus99rd6BnJGGXW676NxutxiRphjBBwyiw7iay5LqyHIQkZgHrmG+nspNMc5
-	b2SrjW2Y3TFOuBc1nT6jOUeeQv4tZqMz9wlvhF5qA2uldQzOlmGYzje0LR5eVr+L6Wvm4jda0s1
-	ampb0qE8MYaMr1tr0wprOJNMMYamr0pVR8gnFigP0jiII8EZBpqUJb56uJ0bP3isPKvZamiB+lc
-	B2wrENbvxqUn+uOOm3KzEjaqdCzm4gc4VjwuJsQb/pTWpFzUly9RwhkY6p7JpjSWYp4fwwKWOzq
-	GCpdrzdo6hL1wPFTXJazUkmqJOU2avalaYhZDW7X9dI9gM+lgNLFE8Db8bdyEPXMBXcUoWNIyei
-	S6eKdYow58uienEHRzwZjJSYUvlBgbYF2jYC7dz6inEHxaTFEjdFW+EaowCgLZ79/0qCM7vES7D
-	y0oJ+NRWOhGdM6VBjhtmVSYX1phk47UPejm1p8ik6gO5qdPI2GFT3Z+PeT/J4fM18VOWuYBDY0L
-	pcr8LF/pABX+dPHbCJ1lJ3fRdMs9YZJ/Z7M=
-X-Received: by 2002:a05:600c:4f0f:b0:4bc:dc5:2d53 with SMTP id 5b1f17b1804b1-4bc0ed3a567mr1892195e9.13.1796752532643;
-        Tue, 08 Dec 2026 09:55:32 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bc06c30220sm88271355e9.7.2026.12.08.09.55.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 09:55:31 -0800 (PST)
-Date: Tue, 8 Dec 2026 18:55:29 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Stefan Richter <stefanr@s5r6.in-berlin.de>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Linux Media CI <media-ci@linuxtv.org>, 
-	Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, linux-media@vger.kernel.org, 
-	linux1394-devel@lists.sourceforge.net
-Subject: Re: [v2] media: firewire: Drop <linux/mod_devicetable.h> from
- firedtv.h
-Message-ID: <axhDazVZDI4R9nWs@monoceros>
-References: <20261208140132.3429381-2-u.kleine-koenig@baylibre.com>
- <6b181ac3.0327e69c.1b429.a664@mx.google.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UaC/Nrw0
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B1A4C1476;
+	Tue,  8 Dec 2026 09:58:05 -0800 (PST)
+Received: from e140322.cambridge.arm.com (e140322.arm.com [10.2.201.43])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9B6F03F86F;
+	Tue,  8 Dec 2026 09:58:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796752688; bh=0ovohFto24b6gTzyJZ3kvT53N6rNBDmTV6b2RFRZVe8=;
+	h=From:To:Cc:Subject:Date:From;
+	b=UaC/Nrw0jyamREs9H8UHjHITOkmPbshgi2h2pd9TvhOhI0JV8yQNKe6GyZhmxWzZN
+	 D9q0TWtDGVP536Y4wmMWyTrP6mGoJLrbpc5nagefWbkoquCVaNURU1XXZo7sq0aRPB
+	 vgWoQbTgqKVDsBxmuDJKOQw9FiPk5tPuywPijDvg=
+From: Charvi Mehta <charvi.mehta@arm.com>
+To: linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Rathinavel Sankaralingam <rath.sankaralingam@arm.com>,
+	Shobhit Pandey <shobhit.pandey@arm.com>
+Subject: [PATCH v2 00/27] media: add arm Mali-V76 video decoder driver
+Date: Tue,  8 Dec 2026 17:57:13 +0000
+Message-ID: <20261208175752.2626037-1-charvi.mehta@arm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -100,75 +69,400 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="phqt7xsse3pcbvks"
-Content-Disposition: inline
-In-Reply-To: <6b181ac3.0327e69c.1b429.a664@mx.google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+This series introduces support for the Arm Mali-V76 Video Processing Unit
+(VPU), providing H.264 video stream decoding through the V4L2 stateful
+memory-to-memory interface.
 
---phqt7xsse3pcbvks
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [v2] media: firewire: Drop <linux/mod_devicetable.h> from
- firedtv.h
-MIME-Version: 1.0
+The Mali-V76 offloads video decoding from the application processor. The
+host driver loads and manages the codec firmware, communicating with it
+through asynchronous message queues, interrupts and RPC requests. It also
+manages the firmware address space using the V76 internal MMU and controls
+hardware resources through the LSID and job-queue interfaces.
 
-On Tue, Dec 08, 2026 at 06:57:07AM -0800, Patchwork Integration wrote:
-> Dear Uwe Kleine-K=F6nig:
->=20
-> Thanks for your patches! Unfortunately the Media CI robot detected some
-> issues:
->=20
-> # Test checkpatch:./0001-media-firewire-Drop-linux-mod_devicetable.h-from=
--fir.patch checkpatch
-> WARNING: Prefer a maximum 75 chars per line (possible unwrapped commit de=
-scription?)
-> #24:=20
-> $ git grep -oE "\<(acpi_device_id|amba_id|ap_device_id|apr_device_id|auxi=
-liary_device_id|bcma_device_id|ccw_device_id|cdx_device_id|coreboot_device_=
-id|css_device_id|dfl_device_id|dmi_(device|system)_id|eisa_device_id|fsl_mc=
-_device_id|hda_device_id|hid_device_id|hv_vmbus_device_id|i2c_device_id|i3c=
-_device_id|ieee1394_device_id|input_device_id|ipack_device_id|isapnp_device=
-_id|ishtp_device_id|mcb_device_id|mdio_device_id|mei_cl_device_id|mhi_devic=
-e_id|mips_cdmm_device_id|of_device_id|parisc_device_id|pci_device_id|pci_ep=
-f_device_id|pcmcia_device_id|platform_device_id|pnp_(card_)?device_id|rio_d=
-evice_id|rpmsg_device_id|sdio_device_id|sdw_device_id|serio_device_id|slim_=
-device_id|spi_device_id|spmi_device_id|ssam_device_id|ssb_device_id|tb_serv=
-ice_id|tee_client_device_id|typec_device_id|ulpi_device_id|usb_device_id|vc=
-hiq_device_id|vio_device_id|virtio_device_id|wmi_device_id|x86_(cpu|device)=
-_id|zorro_device_id|cpu_feature)\>" drivers/media/firewire/firedtv.h driver=
-s/media/firewire/firedtv-{avc,ci,dvb,fe,fw,rc}.c | sort -u
+The driver currently supports:
 
-Before sending a v3 for the issue below: For v1 I already assumed that
-for such a code block in the commit log having long lines is OK. Can you
-confirm this doesn't make you drop the patch without further
-consideration? And if it does, what do you suggest instead?
+- H.264 decoding through the V4L2 stateful memory-to-memory interface.
+- Multi-planar capture using V4L2_PIX_FMT_YUV420M, V4L2_PIX_FMT_NV12M
+  and V4L2_PIX_FMT_NV21M, with MMAP and DMA-BUF buffer support.
+- Variant-specific definitions of supported formats, frame sizes,
+  controls and hardware resources.
+- Explicit management of decoder and firmware states throughout
+  stream setup, decoding and teardown.
+- Asynchronous firmware loading and caching, with interrupt-driven
+  communication for commands, buffer completion and firmware events.
+- Separate control of OUTPUT and CAPTURE streaming, allowing CAPTURE
+  buffers to be reconfigured during dynamic resolution changes.
+- Decoder drain, end-of-stream and dynamic resolution change handling,
+  including source-change events and LAST buffer signalling.
+- Timestamp propagation and buffer metadata handling.
+- Firmware error and unsupported-stream reporting.
 
-> CHECK: From:/Signed-off-by: email comments mismatch: 'From: "Uwe Kleine-K=
-=F6nig" (The Capable Hub) <u.kleine-koenig@baylibre.com>' !=3D 'Signed-off-=
-by: Uwe Kleine-K=F6nig <u.kleine-koenig@baylibre.com>'
+The initial implementation supports a single active decoding session, with
+hardware resource management handled through the V76 LSID and job-queue
+interfaces. Support for additional codecs and concurrent sessions is
+outside the scope of this series.
 
-Ah, damn, in v1 I had the (The Capable Hub) part and intended to drop if
-=66rom both, From: and S-o-b. Will fix in v3 (unless you say you fixup
-when applying, if so, drop the comment from the Author, too, please).
+The series is based on media-committers/next.
 
-Best regards
-Uwe
+To simplify the testing a tree with the new patches on top has been made
+available at [1].
 
---phqt7xsse3pcbvks
-Content-Type: application/pgp-signature; name="signature.asc"
+[1] https://gitlab.arm.com/media/vpu/charvi/linux.git mali/v76/v2
 
------BEGIN PGP SIGNATURE-----
+The driver requires arm/mali-vpu/V76/h264dec.fwb. The firmware has been
+published on linux-firmware:
+https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/commit/?id=4cd12df0116763d9f852451202c7f4623c0937b9
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsYRIYACgkQj4D7WH0S
-/k7DGQgAr6QjW8rP8IROlSpvNR4OTy2gunQ61LcDxD+oSq/u38ZuADTwtmiGS8su
-S6cqAbClYKiV+kRmyqGgQ2QEIQMSgynYjOLHpE1fTNLmS3FzouzcxTlAcm0t2fDF
-QR1rb/feaeeElUoydlEuypSG0y/vGGcMhD+SwdejnjWgnGea+3ZqAVE9BSftXc5y
-oZU19uBg9gAHmrET1pfqRFEHlOJsjM84fGuvPr7jmMsU1tGoi3M5o9PrDdi7nQeS
-HlbsyaBwcGamKGTt7GJ4NLoeQ/Fa2LFTpKVzFpCcY7rzKMnkgFjyCoqnBF8wnDYf
-g5Hg+AOfZSXy9ILbhuS1fCbYuX2y8g==
-=I3Lm
------END PGP SIGNATURE-----
+The current validation targets are FPGA platforms and software simulation
+models. The hardware results below are from a pre-silicon Mali-V76
+implementation on proFPGA with an Arm Juno R2 host.
 
---phqt7xsse3pcbvks--
+SoC integration of a related IP variant is under evaluation. This series
+provides the common driver infrastructure intended for reuse by future
+SoC integrations, with variant-specific changes where needed.
+
+Changes
+=======
+v2:
+- Remove the private decoder controls, their UAPI header and firmware
+  option handling. Retain V4L2_CID_MIN_BUFFERS_FOR_CAPTURE.
+- Enable interlaced H.264 decoding on Mali-V76 and report the field order
+  on CAPTURE buffers.
+- Use firmware-parsed CAPTURE dimensions in TRY_FMT and S_FMT. Return
+  OUTPUT colorimetry on CAPTURE and reject OUTPUT S_FMT while CAPTURE
+  buffers are allocated.
+- Snapshot the CAPTURE format and minimum buffer count for REQBUFS, and
+  snapshot the format for CREATE_BUFS plane-size validation.
+- Keep the VB2 queue lock held across firmware-response waits while
+  releasing the session lock so the IRQ worker can process replies.
+- Preserve a pending drain across CAPTURE reconfiguration and suppress
+  EOS for the resolution-change LAST buffer during that drain.
+- Use vb2 DMA-SG cache maintenance, validate the full buffer mapping
+  against the firmware VA bounds and flush the active LSID after
+  unmapping buffers.
+- Correct L1 page-table permissions, handle absent L2 tables during
+  unmap and allocate MMU page metadata with kvzalloc().
+- Return failed deferred buffers with an error, reject missing firmware
+  buffer-ring records and destroy the in-flight XArray directly at
+  teardown without walking its buffer entries.
+- Fix the firmware-cache teardown race with asynchronous loads. Reject
+  new lookups during shutdown, wait for outstanding callbacks and
+  keep IRQ processing available until those callbacks finish.
+- Select firmware by hardware variant and load the V76 decoder firmware
+  from arm/mali-vpu/V76/h264dec.fwb.
+- Map only the 4 KiB VPU pages occupied by firmware text to avoid
+  overlapping BSS on kernels with 16 KiB or 64 KiB pages.
+- Validate firmware RPC payload sizes and allocation bounds, and
+  return the correct response size for each RPC.
+- Fix the ARM32 build warning by matching the firmware BSS bitmap
+  limit argument to its %zu format specifier.
+- Use device-based register helpers and direct bulk clock calls, rename
+  mali-vpu-vidioc to mali-vpu-v4l2 and clean up port and format naming.
+
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: Conor Dooley <conor+dt@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+Cc: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
+Signed-off-by: Charvi Mehta <charvi.mehta@arm.com>
+Signed-off-by: Vincenzo Frascino <vincenzo.frascino@arm.com>
+Signed-off-by: Rathinavel Sankaralingam <rath.sankaralingam@arm.com>
+Signed-off-by: Shobhit Pandey <shobhit.pandey@arm.com>
+
+Testing
+=======
+The driver has been tested on Mali-V76 pre-silicon FPGA.
+
+Static tools like checkpatch, smatch, dt_binding_check, sparse, checkstack
+and Coccinelle run successfully with this driver.
+
+The driver has been tested with v4l2-ctl[2] and Gstreamer[3],
+v4l2-compliance [4] and Fluster [5].
+
+[2] v4l2-ctl -d /dev/video0 --verbose \
+--set-fmt-video-out=width=1920,height=1080,pixelformat=H264 \
+--set-fmt-video=width=1920,height=1080,pixelformat=NM12 \
+--stream-mmap=4 --stream-out-mmap=1 \
+--stream-from /media/CrowdRun_1080p.264 --stream-to decoded.yuv
+
+[3] gst-launch-1.0 -v filesrc location=/media/CrowdRun_720p.264 ! h264parse \
+! v4l2h264dec ! filesink location=decoded.yuv sync=false
+
+[4] V4l2 compliance was tested using v4l2-compliance 1.33.0:
+
+v4l2-compliance -d /dev/video0 --stream-from /media/CrowdRun_1080p.264 -s 200
+
+v4l2-compliance 1.33.0, 64 bits, 64-bit time_t
+
+Compliance test for mali-vpu device /dev/video0:
+
+Driver Info:
+        Driver name      : mali-vpu
+        Card type        : mali-vpu-decoder
+        Bus info         : platform:6f030000.video-codec
+        Driver version   : 7.4.0
+        Capabilities     : 0x84204000
+                Video Memory-to-Memory Multiplanar
+                Streaming
+                Extended Pix Format
+                Device Capabilities
+        Device Caps      : 0x04204000
+                Video Memory-to-Memory Multiplanar
+                Streaming
+                Extended Pix Format
+        Detected Stateful Decoder
+
+Required ioctls:
+        test VIDIOC_QUERYCAP: OK
+        test invalid ioctls: OK
+
+Allow for multiple opens:
+        test second /dev/video0 open: OK
+        test VIDIOC_QUERYCAP: OK
+        test VIDIOC_G/S_PRIORITY: OK
+        test for unlimited opens: OK
+
+Debug ioctls:
+        test VIDIOC_DBG_G/S_REGISTER: OK (Not Supported)
+        test VIDIOC_LOG_STATUS: OK (Not Supported)
+
+Input ioctls:
+        test VIDIOC_G/S_TUNER/ENUM_FREQ_BANDS: OK (Not Supported)
+        test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
+        test VIDIOC_S_HW_FREQ_SEEK: OK (Not Supported)
+        test VIDIOC_ENUMAUDIO: OK (Not Supported)
+        test VIDIOC_G/S/ENUMINPUT: OK (Not Supported)
+        test VIDIOC_G/S_AUDIO: OK (Not Supported)
+        Inputs: 0 Audio Inputs: 0 Tuners: 0
+
+Output ioctls:
+        test VIDIOC_G/S_MODULATOR: OK (Not Supported)
+        test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
+        test VIDIOC_ENUMAUDOUT: OK (Not Supported)
+        test VIDIOC_G/S/ENUMOUTPUT: OK (Not Supported)
+        test VIDIOC_G/S_AUDOUT: OK (Not Supported)
+        Outputs: 0 Audio Outputs: 0 Modulators: 0
+
+Input/Output configuration ioctls:
+        test VIDIOC_ENUM/G/S/QUERY_STD: OK (Not Supported)
+        test VIDIOC_ENUM/G/S/QUERY_DV_TIMINGS: OK (Not Supported)
+        test VIDIOC_DV_TIMINGS_CAP: OK (Not Supported)
+        test VIDIOC_G/S_EDID: OK (Not Supported)
+
+Control ioctls:
+        test VIDIOC_QUERY_EXT_CTRL/QUERYMENU: OK
+        test VIDIOC_QUERYCTRL: OK
+        test VIDIOC_G/S_CTRL: OK
+        test VIDIOC_G/S/TRY_EXT_CTRLS: OK
+        test VIDIOC_(UN)SUBSCRIBE_EVENT/DQEVENT: OK
+        test VIDIOC_G/S_JPEGCOMP: OK (Not Supported)
+        Standard Controls: 2 Private Controls: 0
+
+Format ioctls:
+        test VIDIOC_ENUM_FMT/FRAMESIZES/FRAMEINTERVALS: OK
+        test VIDIOC_G/S_PARM: OK (Not Supported)
+        test VIDIOC_G_FBUF: OK (Not Supported)
+        test VIDIOC_G_FMT: OK
+        test VIDIOC_TRY_FMT: OK
+        test VIDIOC_S_FMT: OK
+        test VIDIOC_G_SLICED_VBI_CAP: OK (Not Supported)
+        test Cropping: OK (Not Supported)
+        test Composing: OK (Not Supported)
+        test Scaling: OK (Not Supported)
+
+Codec ioctls:
+        test VIDIOC_(TRY_)ENCODER_CMD: OK (Not Supported)
+        test VIDIOC_G_ENC_INDEX: OK (Not Supported)
+        test VIDIOC_(TRY_)DECODER_CMD: OK
+
+Buffer ioctls:
+        test VIDIOC_REQBUFS/CREATE_BUFS/QUERYBUF: OK
+        test CREATE_BUFS maximum buffers: OK
+        test VIDIOC_REMOVE_BUFS: OK
+        test VIDIOC_EXPBUF: OK
+        test Requests: OK (Not Supported)
+        test blocking wait: OK
+
+Test input 0:
+
+Streaming ioctls:
+        test read/write: OK (Not Supported)
+        Video Capture Multiplanar: Captured 826 buffers
+        test MMAP (select, REQBUFS): OK
+        Video Capture Multiplanar: Captured 826 buffers
+        test MMAP (epoll, REQBUFS): OK
+        Video Capture Multiplanar: Captured 826 buffers
+        test MMAP (select, CREATE_BUFS): OK
+        Video Capture Multiplanar: Captured 826 buffers
+        test MMAP (epoll, CREATE_BUFS): OK
+        test USERPTR (select): OK (Not Supported)
+                warn: v4l2-test-buffers.cpp(2227): Cannot test DMABUF, specify --expbuf-device
+        test DMABUF (select): OK (Not Supported)
+
+Total for mali-vpu device /dev/video0: 55, Succeeded: 55, Failed: 0, Warnings: 1
+
+[5] Fluster was run with
+
+GStreamer-H.264-V4L2 decoder:
+
+Running test suite JVT-AVC_V1 with decoder GStreamer-H.264-V4L2
+Ran 130/135 tests successfully.
+
+The failing tests:
+
+- 2 test vectors failed because FMO is unsupported.
+  Test vectors: FM1_BT_B FM1_FT_E
+- 2 test vectors failed because SP_SLICE type is unsupported.
+  Test vectors: SP1_BT_A sp2_bt_b
+- 1 additional test vector, CVFC1_Sony_C completes decoding but fails checksum
+  verification due to a stride-handling issue in GStreamer 1.28.9. GStreamer
+  replaces the driver-reported 150-byte planar chroma stride with 152 bytes,
+  causing the decoded chroma planes to be read incorrectly.
+
+Running test suite JVT-FR-EXT with decoder GStreamer-H.264-V4L2
+Ran 46/69 tests successfully.
+
+The failing tests:
+
+2 test vectors fail due to 10bit bitstream. 10 bit decoding support to be
+enabled in subequent patches.
+Test vectors: FREH10-1 FREH10-2
+
+21 test vectors failed because 4:2:2 is not supported in this driver.
+Test vectors:
+- FREXT1_TANDBERG_A
+- FREXT2_TANDBERG_A
+- FREXT3_TANDBERG_A
+- Hi422FR10_SONY_A
+- Hi422FR11_SONY_A
+- Hi422FR12_SONY_A
+- Hi422FR1_SONY_A
+- Hi422FR2_SONY_A
+- Hi422FR3_SONY_A
+- Hi422FR4_SONY_A
+- Hi422FR13_SONY_A
+- Hi422FR14_SONY_A
+- Hi422FR15_SONY_A
+- Hi422FR6_SONY_A
+- Hi422FR7_SONY_A
+- Hi422FR8_SONY_A
+- Hi422FR9_SONY_A
+- Hi422FREXT16_SONY_A
+- Hi422FREXT17_SONY_A
+- Hi422FREXT18_SONY_A
+- Hi422FREXT19_SONY_A
+
+Charvi Mehta (20):
+  dt-bindings: media: add Arm Mali-V76 VPU
+  media: mali-vpu: add Mali VPU platform driver
+  media: mali-vpu: register V4L2 decoder device and add querycap ioctl
+  media: mali-vpu: initialize decoder format state
+  media: mali-vpu: add V4L2 mem2mem and VB2 queue support
+  media: mali-vpu: implement format query ioctls
+  media: mali-vpu: implement TRY_FMT and S_FMT ioctls
+  media: mali-vpu: register decoder minimum-buffer control
+  media: mali-vpu: add firmware cache infrastructure
+  media: mali-vpu: load firmware for decoder sessions
+  media: mali-vpu: prepare firmware address space
+  media: mali-vpu: add firmware message transport
+  media: mali-vpu: handle firmware RPC requests
+  media: mali-vpu: add LSID hardware support
+  media: mali-vpu: add single session scheduler
+  media: mali-vpu: handle firmware interrupts
+  media: mali-vpu: start decoder firmware through LSID scheduling
+  media: mali-vpu: propagate buffer metadata
+  media: mali-vpu: handle firmware event responses
+  media: MAINTAINERS: add Arm Mali-V76 VPU driver
+
+Rath Sankaralingam (4):
+  media: mali-vpu: add MMU software page table manager
+  media: mali-vpu: implement vb2 buffer queue handling
+  media: mali-vpu: handle firmware buffer exchange
+  media: mali-vpu: handle fatal firmware error
+
+Shobhit Pandey (3):
+  media: mali-vpu: add decoder EOS and DRC handling
+  media: mali-vpu: handle firmware buffer parameters
+  media: mali-vpu: add stateful decoder state machine
+
+ .../bindings/media/arm,mali-v76.yaml          |   70 +
+ MAINTAINERS                                   |   10 +
+ drivers/media/platform/arm/Kconfig            |    1 +
+ drivers/media/platform/arm/Makefile           |    1 +
+ drivers/media/platform/arm/mali-vpu/Kconfig   |   17 +
+ drivers/media/platform/arm/mali-vpu/Makefile  |   18 +
+ .../platform/arm/mali-vpu/mali-vpu-buffer.c   |  428 +++++
+ .../platform/arm/mali-vpu/mali-vpu-buffer.h   |  110 ++
+ .../platform/arm/mali-vpu/mali-vpu-controls.c |   67 +
+ .../platform/arm/mali-vpu/mali-vpu-controls.h |   14 +
+ .../platform/arm/mali-vpu/mali-vpu-dec.c      |  219 +++
+ .../platform/arm/mali-vpu/mali-vpu-dec.h      |   26 +
+ .../platform/arm/mali-vpu/mali-vpu-device.h   |   72 +
+ .../arm/mali-vpu/mali-vpu-firmware-cache.c    |  563 ++++++
+ .../arm/mali-vpu/mali-vpu-firmware-cache.h    |  193 +++
+ .../platform/arm/mali-vpu/mali-vpu-firmware.c | 1532 +++++++++++++++++
+ .../platform/arm/mali-vpu/mali-vpu-firmware.h |  278 +++
+ .../platform/arm/mali-vpu/mali-vpu-formats.c  |   86 +
+ .../platform/arm/mali-vpu/mali-vpu-formats.h  |   39 +
+ .../platform/arm/mali-vpu/mali-vpu-lsid.c     |  275 +++
+ .../platform/arm/mali-vpu/mali-vpu-lsid.h     |   58 +
+ .../platform/arm/mali-vpu/mali-vpu-mmu.c      |  645 +++++++
+ .../platform/arm/mali-vpu/mali-vpu-mmu.h      |  152 ++
+ .../platform/arm/mali-vpu/mali-vpu-probe.c    |  376 ++++
+ .../arm/mali-vpu/mali-vpu-protocol-def-v3.h   |  648 +++++++
+ .../arm/mali-vpu/mali-vpu-registers.h         |   84 +
+ .../arm/mali-vpu/mali-vpu-scheduler.c         |  248 +++
+ .../arm/mali-vpu/mali-vpu-scheduler.h         |   58 +
+ .../platform/arm/mali-vpu/mali-vpu-session.c  | 1291 ++++++++++++++
+ .../platform/arm/mali-vpu/mali-vpu-session.h  |  182 ++
+ .../platform/arm/mali-vpu/mali-vpu-state.h    |  164 ++
+ .../platform/arm/mali-vpu/mali-vpu-v4l2.c     |  420 +++++
+ .../platform/arm/mali-vpu/mali-vpu-v4l2.h     |   17 +
+ .../arm/mali-vpu/mali-vpu-variant-v76.c       |   90 +
+ .../platform/arm/mali-vpu/mali-vpu-variant.h  |   63 +
+ .../platform/arm/mali-vpu/mali-vpu-vb2.c      |  202 +++
+ .../platform/arm/mali-vpu/mali-vpu-vb2.h      |   13 +
+ 37 files changed, 8730 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/media/arm,mali-v76.yaml
+ create mode 100644 drivers/media/platform/arm/mali-vpu/Kconfig
+ create mode 100644 drivers/media/platform/arm/mali-vpu/Makefile
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.c
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-buffer.h
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-controls.c
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-controls.h
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-dec.c
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-dec.h
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-device.h
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-firmware-cache.c
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-firmware-cache.h
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.c
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-firmware.h
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-formats.c
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-formats.h
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-lsid.c
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-lsid.h
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-mmu.c
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-mmu.h
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-probe.c
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-protocol-def-v3.h
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-registers.h
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-scheduler.c
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-scheduler.h
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-session.c
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-session.h
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-state.h
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.c
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-v4l2.h
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-variant-v76.c
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-variant.h
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-vb2.c
+ create mode 100644 drivers/media/platform/arm/mali-vpu/mali-vpu-vb2.h
+
+-- 
+2.43.0
+
