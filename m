@@ -1,47 +1,161 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796733952;
-	b=i17FSztMzCO2XbzoM5w/7bQYxeKKL3ic5iAapuWe699fsP1T7aPXmpazjNxiXNbBSTOj
-	 NkA0Hos2GD11q5wyGxTYwbQ7RmSwHM78sXUuO/if2kjSVbyQWp6qpDLd1w+BA0YWfPw/u
-	 bmoHwvZm51O5bjIcjbyU0EwFuv/fCTt25JI7aUCM4sq7TL8OoRPQRX51AdgmUh+7r4Vnw
-	 ekWC1D6in98234Ir49jvDnQUSq3TMzxdXS2oFVGLUEak48ZZAp688TsmCeR/YQ7NrgF/d
-	 zYVpSw/cg2unoT7D/bXfP8Sw31mThi1P1gMBKp+Gia8DQKJLE3kg+NJfZ+tEoDrasvw==
+	t=1796736467;
+	b=o76G4xjjxjf0plcyGhDiR3O2Mspi7xKzXEjfE9JPIrxlSs6M3U/iXfkKSb2XsWLoS/b+
+	 VYJkkCnXQPXGYrRiBpv5f2aiu44eBbLqiVrwHHhhh/FH7Zcd6d0y0O4gM/EIHjMr744u6
+	 5eG+hOh1eCvXj74ALBYwx7ycAI5fWKRhRzpWCVFjB6UHlQNvaFBrtOXp3CdslyWPdFZRc
+	 W6nek5zXeijjgsortxgpshT2mbUzWp3GkwjYn8Rkr5gX26DZBgOpH8Zs4pFvtpqWxR6zJ
+	 3ngeWZvazjwgeEGi4fKboyajvUAFKv/dG9a2v4uZaj8igJKgv+73E2ikk0MnUFyUVGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733952;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=7TE0tHpI6V0icqTKkhkMYTZ6aQiMMASXbU3S2QaE3og=;
-	b=rsyniVkrLpDnkN4U6lMKYUtiEErKbpWAl2RABBBbvqIoLdK0npfHnioaTxa6kaOB2ihk
-	 j0XhghxX2Bti+hg11ZnEvILi2d5LSdUPb6U3uD/DquWWyQsXNEtiVc8IBdVIruTkxLH/0
-	 ubvs5YAkOU92UNYFQ/rp2S0mfRP9iatxvXBsDxrcwpiISkm0FtWNphIspor2rzJD2fqL0
-	 4G4nURvBcE3wjtzRues2UUkKZBAcBPZGuy/QUq95GOq6NNY4Uuor881l1+gR0uXgVbY2k
-	 owNgLLJmnUJ0v9IdawRCS3K2AAzIKl+d1mTlN6PlrjJUrN2Z6Ety5+YcRSSiHuYd4fQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736467;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=Auwd+OfqGM8a/jlv5ZiuOlcGZQsAyZWHx2Vt5IxU/Mc=;
+	b=rFJ+qJgXMCKGHPKjaROhbAjLQaAJ4krbj+ro4NG0aMPZDgoMpDXqra9svOXkYW6eMvQu
+	 2cJS/eTDC3UEGk1NqWuK1dbegFecJp4oKa0YWvNgerPi+K4isg6z81M/+Il32ghLshLWM
+	 IMb9gHraQzYUKKtvKf4i5gmWKfhfM4d8j3UWiTb6Ok2Ueg3V0a6SDOvrpPPD5wdmHkhEP
+	 B8ry1oE69hZa45s90TZTwYNj32jhpK7Cf4ehST0O6kV+NkGlPUlqA7MVR7aYWLay5H9wc
+	 Qu/DC8GH5YPvjM/9PkM9HJUIWQ2syfi95+goQH/Nh7pVOywH47iWzhQwj401h0yj6YA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UqfJ+Rh5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ragnatech.se;
+	spf=pass smtp.mailfrom=ragnatech.se;
+	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=aaiOXbTh;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=db3ry5mU;
+	arc=none smtp.remote-ip=103.168.172.148
+Received: from fout-a5-smtp.messagingengine.com (fout-a5-smtp.messagingengine.com [103.168.172.148])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D2AD606A330;
-	Tue,  8 Dec 2026 12:45:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4713F606A31D
+	for <linux-media@vger.kernel.org>; Tue,  8 Dec 2026 13:27:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4713F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UqfJ+Rh5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D4671F0092B;
-	Tue,  8 Dec 2026 12:45:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796733952;
-	bh=7TE0tHpI6V0icqTKkhkMYTZ6aQiMMASXbU3S2QaE3og=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=UqfJ+Rh5X65cdGpjHySuZhZj5YzbvsZUONh07D5AAS2VcpMg7xX0uMIYJqwUh5om6
-	 /OtT2YpQdikYDBAvfz8msV8+F6aBfAJtTYpyDTuCEkIpltocG9e5qMM1qPa4cwcnhl
-	 9gcDXDFeHzZGNLc6/6Eg2/SQxrbVVDi7bScYb4YFlvst6lkj3aPSsIvLWtry4W8j/h
-	 4vIqnxUY//RzJndVWGyyP+/wlmf5eyU56YRuQxdNhXm03GsK86EECsdQx5A4hh7N+V
-	 Xuy1QXOa6PMm0uihMjTNuJidFQCIwteiKg9UpVO8iA7FgNfHTm7y7cMhmD52GrnmVw
-	 01h4odxLUBxsA==
-Message-ID: <919d351e-400b-49c3-8bc9-c429840ebec9@kernel.org>
-Date: Tue, 8 Dec 2026 12:45:49 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=aaiOXbTh;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=db3ry5mU
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.phl.internal (Postfix) with ESMTP id 5969BEC03D9
+	for <linux-media@vger.kernel.org>; Tue,  8 Dec 2026 08:27:45 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Tue, 08 Dec 2026 08:27:45 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796736465;
+	 x=1796822865; bh=Auwd+OfqGM8a/jlv5ZiuOlcGZQsAyZWHx2Vt5IxU/Mc=; b=
+	aaiOXbThCejeWcmkFBfXW4Wj/IPmmq0l09r2ra+OyR0BKctjxuruqSabqbnlg0Ci
+	VHQBHmjOj2D67MLZ8Yx4g09ysshGtsZHDtzk3kqMBUbtI8b32Ff8UF2NGc33JBLw
+	E20aDrTOcsvR8DlkON3IKVBfEAjUyHqKjHWtZjI/xVztxJHtaSsNNiXt441JqIa4
+	X8DCw1lfG2/RAfQH7UYlYauGmo4nNl9TrSwfx6hKO5LjS1gSmUzMXVhZZXHpuKeH
+	o0Wx+C42ASJWJDEJgjirl/8SQeXJ5g1shVUqtuEX5RY5zaiZEtYUw+1K2Xm5pJz5
+	oa8rMOj3FHox1e/EtVlPJQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796736465; x=
+	1796822865; bh=Auwd+OfqGM8a/jlv5ZiuOlcGZQsAyZWHx2Vt5IxU/Mc=; b=d
+	b3ry5mUn1qi5UVbJjvz4CiJHCWOkvptWar8DgTf0Uk4A1EbDX+hgCjkraryJc0oi
+	mwq+VvTxA/Czhv9IDo1ASpa9nOt8/nw/kaQLNIQPPYs/g7XCoTIXDLR7hAjT0EEd
+	yPwmy7EI05lXTlagRGI8DkOyNx+liNkEhtmbsWRkVlYLvt0rAM9CpoqzYMLs86At
+	fmixF7XX5P6UksoCJT6yW1wSyTsDSGd+4ypwZ9aVELPW6N1rvjQDA/lijxdlnaIO
+	ETZ1nQW2QGGuEaklvf5Ido93/7ISKaskuwi6tguuDO8dVomGZ7xgNUifxJeWz+k3
+	6HkGhbjJ2x0YCn10IDXhw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ragnatech.se a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796736465; d=ragnatech.se;
+	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
+	rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm3:rsa-sha256:aj21kgjKFp9On2ltdMGnRHDap9h1NPYrpRw+moHfdvY07aa
+	XYySMozekXyDokZYMNa54fkgfdDewY9xonynZSsse2RTu5KfI5mxRGYkqh9IxsXD
+	dYIu/LVvCuJ1E8928F2eoz/qc93lzxrh2Ums7kJsmrylQgHtLAO6UgByuTk7Nbr0
+	Yede0sj4mT9z6d+llbkYYv2ZKteo8PTPQfLv4P3sAWIk/iydEN5J7UHbqrKQnibr
+	4LXTXZ3zmHvFLkDSpmctup161IQJstcyDt5+5vHO09uO+DcTt0hTLeuhgBsW/BAz
+	8ClRFCWFWknDDQHyHF0kL3/Q3AfOqqs+kC7vVCg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:uy1iSjwYsBfVN/i/F8f5pqM4cUI9x0wjs6RpUR+Db7M=:x0VgCBf1mkcMAp7UbVPVNopLNaG+Db+TknYZXcODM+A=;
+X-ME-Sender: <xms:0AUYayxeSpWM343JSuk7EPgdIWaCpFWFrBs-rETsn0h0uV-G3uw3-Q>
+    <xme:0AUYa51KDWiGFcVhGVRIU5GrJENq4da2DbsVaKR1_6Y-jwB3xKxgKKwEK2ImKEwy-
+    iMWmJOAZDlznzuJN8sj1bPgYA_yfbzZbD4D11p9JPiV1OJZ3iBLRp-N>
+X-ME-Received: <xmr:0AUYa7kcPWII8dK_VNbpoKHc5KRRg1-9Zvmjbzm-J9xtbLmu9S6KKluO3djjrDpEa7kYtOIIDk9_sD7fduqogubEDMp5UcE>
+X-ME-Proxy-Cause: dmFkZTFJAL6nJMJw2fPlW695h/dwuVyrcIRhl9bQckfFn69iEnuEPRan0dNYOl5pZizvI9
+    nxSu38nvHWgg+4BpRAT5fESFZP85t/O0G32NslF3GEYBHxYTW2pk2hko713WxTc+vYA2W8
+    M9Q8o84jkjtuUU/kTQ8byP6A9GCHMR0jw4lunXi06lpeMpHg85x2fW/lBzqq+r8RFsEjND
+    N2yKvu2CwxP63gy93x9YmU3A8rIFCvlrRcKYkRpzoGAlDUbEYxg8QggubA46O8zBvrEfRM
+    /3cMeQyQD2wO6Z0ttUj9vKgHwHaXZhO5kI4aLDFDWot2BlDE3s+Q5AQw68k7WgNW+FqAp7
+    5rj7gXh0hs7Ewkf4OAyqIAVIVxDAVHy7rpl2K8qHu8k+0xESjD9UM9x43T+1pI0Y79tu5F
+    WRXfb1v6vpskSmclECTA26Dbq9K5iqjWG9pHM/giZ3BqVZadTNrBU8XjX5YFRC6cU7PkID
+    g8PnbWPazLV5y94d0/xKFWHWlMccud9tsyAGYOW/KkjrMI0uJc2LvaX6HMmJkLKHh+jhds
+    aZdGStbYz1KBEIPNUfmzVvtXojZ4HhVrYkQdvQtNokUPd8OJjLThlVKLy3J1DRasyeb7O5
+    EsN3VxYAoC3JXP4Th75QiPPWSSL1jIJao23A6cp0IJWHo/oetlT6WucDQ66g
+X-ME-Proxy: <xmx:0AUYaw60M_R9pU6xUJyvRlFMMcqsY0NeQXrwVJSQZ0OkIzZeBWtvYg>
+    <xmx:0AUYa_xDhQfDRcxtU4TofRG7QsKCaukN6XUU-1hw3ffF5UJUt7nPiQ>
+    <xmx:0AUYa4jO987zPTyfLtM7fp8GGR5DhHAXT2dmKNbjU-YW1144lYGeXg>
+    <xmx:0AUYa2Z9g7NOhk6tE2GMHcKQ-55juBI4HyAQhIlghfLT9DAupctLqw>
+    <xmx:0QUYa7yy2oBz64zYzZxaKrgaAhl7UmpvLf30CHuRDweaaEJM9ThNQmXw>
+Feedback-ID: i80c9496c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 8 Dec 2026 08:27:43 -0500 (EST)
+Date: Tue, 8 Dec 2026 14:27:41 +0100
+From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Hans Verkuil <hverkuil+cisco@kernel.org>, linux-media@vger.kernel.org,
+	laurent.pinchart@ideasonboard.com,
+	Prabhakar <prabhakar.csengg@gmail.com>, Kate Hsuan <hpa@redhat.com>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Tommaso Merciai <tomm.merciai@gmail.com>,
+	Benjamin Mugnier <benjamin.mugnier@foss.st.com>,
+	Sylvain Petinot <sylvain.petinot@foss.st.com>,
+	Christophe JAILLET <christophe.jaillet@wanadoo.fr>,
+	Julien Massot <julien.massot@collabora.com>,
+	Naushir Patuck <naush@raspberrypi.com>,
+	"Yan, Dongcheng" <dongcheng.yan@intel.com>,
+	Stefan Klug <stefan.klug@ideasonboard.com>,
+	Mirela Rabulea <mirela.rabulea@nxp.com>,
+	=?utf-8?B?QW5kcsOp?= Apitzsch <git@apitzsch.eu>,
+	Heimir Thor Sverrisson <heimir.sverrisson@gmail.com>,
+	Kieran Bingham <kieran.bingham@ideasonboard.com>,
+	Mehdi Djait <mehdi.djait@linux.intel.com>,
+	Ricardo Ribalda Delgado <ribalda@kernel.org>,
+	Hans de Goede <hansg@kernel.org>,
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
+	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+	David Plowman <david.plowman@raspberrypi.com>,
+	"Yu, Ong Hock" <ong.hock.yu@intel.com>,
+	"Ng, Khai Wen" <khai.wen.ng@intel.com>,
+	Jai Luthra <jai.luthra@ideasonboard.com>,
+	Rishikesh Donadkar <r-donadkar@ti.com>,
+	Mattijs Korpershoek <mkorpershoek@kernel.org>,
+	Antti Laakso <antti.laakso@linux.intel.com>,
+	Dumitru Ceclan <dumitru.ceclan@analog.com>,
+	Martin Hecht <Martin.Hecht@avnet.eu>,
+	Andrian Suciu <Adrian.Suciu@analog.com>,
+	Martin Hecht <mhecht73@gmail.com>,
+	Cosmin Tanislav <demonsingur@gmail.com>,
+	Vivekananda Dayananda <vivekana@amd.com>,
+	Quentin Freimanis <quentin@q-lab.dev>,
+	Cory Keitz <ckeitz@amazon.com>
+Subject: Re: [PATCH 2/2] media: maxim-serdes: Disable test pattern generator
+ for now
+Message-ID: <20261208132741.GD1344126@ragnatech.se>
+References: <20261007204135.782415-1-sakari.ailus@linux.intel.com>
+ <20261007204135.782415-3-sakari.ailus@linux.intel.com>
+ <a2d805e4-71bb-4e05-9bd2-53d5f439274e@kernel.org>
+ <asdLdp-Jiba_vc2r@kekkonen.localdomain>
+ <20261206174605.GA568930@ragnatech.se>
+ <axfd_1pTnlXzpc67@kekkonen.localdomain>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -51,72 +165,41 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: venus: vdec: set drvdata before
- video_register_device()
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
- Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org
-Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <YraVAWAyfTibuxduCNHcDez5cUyaW1cYFcRq5LYn3dT1CsO22Xy9w56hWha09J_z-jiyqlrqs9thxSUC2d2Rcg==@protonmail.internalid>
- <DA098E51-D50F-460F-ADDE-C29278385775@stu.pku.edu.cn>
-From: Bryan O'Donoghue <bod@kernel.org>
-Content-Language: en-GB
-Autocrypt: addr=bod@kernel.org; keydata=
- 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
-In-Reply-To: <DA098E51-D50F-460F-ADDE-C29278385775@stu.pku.edu.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <axfd_1pTnlXzpc67@kekkonen.localdomain>
 
-On 08/12/2026 12:29, Yuanfu Xie wrote:
-> Fixes: 7472c1c69138 ("[media] media: venus: vdec: add video decoder files")
-> Cc:stable@vger.kernel.org
-> ---
+Hi Sakari,
 
-Where's the SOB ?
+On 2026-12-08 12:37:51 +0200, Sakari Ailus wrote:
+> Hej, Niklas!
+> 
+> On Sun, Dec 06, 2026 at 06:46:05PM +0100, Niklas Söderlund wrote:
+> > > > That way it is actually recorded in the source why the tpg pad is currently
+> > > > not added and what to do to add it back.
+> > > 
+> > > I'm adding the reverts of the two patches to my metadata series. I can add
+> > > a comment here, too, if you wish.
+> > 
+> > Just checking what the status of the metadata series is, and where to 
+> > find it. The TPG was the only function the staging driver provided and 
+> > this driver replaced. I need the TPG for my CI! ;-)
+> 
+> I thought I had cc'd you but it turns I had not. I just posted v14, after
+> (hopefully) addressing Hans's comments
+> <URL:https://lore.kernel.org/linux-media/20261207124606.304453-1-sakari.ailus@linux.intel.com/T/#t>.
+> 
+> I'll also include reverts for these.
 
----
-bod
+Super, thanks for the pointer!
+
+> 
+> -- 
+> Regards,
+> 
+> Sakari Ailus
+
+-- 
+Kind Regards,
+Niklas Söderlund
