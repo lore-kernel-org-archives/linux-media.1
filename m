@@ -1,87 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752122;
-	b=thqES86mfLCIy1TzSbE0UOjiiyNzwnU/aJbZqkANepCrF/L05Q7UW0pudclIs1poIcJb
-	 2KYMdXEvFkGvfFGHdePVUd7LVl6UyNajHmjLyE1HDJQiwfud7BagwS7r8cmcqHP/qg0nv
-	 R3nynx0QHE/HFEYuNMqRlUJWjiz4ml9m5vqfB/SXaJTk5Vh8SyFf5UxgMH96xSfBi9OjM
-	 9Tfe6LNpMVbIKajWfa8tmnvdXr9eiVuWCKnWFIVG9LZH2uqtyaV60qp/r+9YlfFiNxbTk
-	 nZCTDr3pki4PSNnfCfMfRmcFQ/4KpKdmdDZiE1j9QhB7BkG/3BmGmV/Qt9oDEJ+Iw6Q==
+	t=1796752535;
+	b=J2N4GdjMLeq2CGlqwkR5qu3qoh8TO7snIpk6pPOtwUavHdjN7nS5+tyiON35wztzSRKo
+	 Xb2Wj1eGqOT9dZ4r3vjJg2UqxlKl0mhF3R8MJ9f61WA3UA8EEBvt004g68Txzx39NdMCi
+	 Hhuz8r/Cx3S1ivSbPb7MRJrSHn3MYNpXfaC3X5wR3yWeA0PZK7lOElgRfjBvS0I0a10IK
+	 lbZiSPBYwGqGM3Qp42u2e/dvr8dvjHqR0IGaeMWUg68cab+5yghVBqBKyzkOfHxbYx0XT
+	 5MRHZwIeq6zRP4XaJW1bOLJ7ALhRVZ4vWjkHdFOa4Tk4O9I5IhimCZ/tBc+cfpb5B1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752122;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
-	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=ksDeI/tvk5r/NxwYkON5S5JgoAF/TwB7eWxNt1bv2pg=;
-	b=5GxZHvuFQDW3ueb2G71ZGH5EDYbehznbiAIi7CfdLYita86tViozjXeXZeGeuvefbqN3
-	 iK5GrhDdRZkLJRT70bVJVzxt9YXI3SrgLlpMmg7rzDadeUZgNSAKpu6+yfV6imOuR5n4Z
-	 Gz369UpclkS84huo5P/Ge+WgrsDTEHAKZacVvOgx1wWdIfuu74hmwAnrrsxTUuGaxN144
-	 +92W3rDgV8E+R7NBwlUHkgtiSiHlfbgjgO9blVoDcSzSrrxhJdYD838TMOsIhwsksvy8n
-	 F7CfvYboaN8iOhibenAni7vfa+2DrukaWOa2Pwd6DgxoHtxT0hEu/VACYJT01on2KkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752535;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=AsdFudITR2/opGM2oacioGYTDgxRu+T/BVz36Dt4rok=;
+	b=nThw1EltvrKZqSa2hc0VQgVzoErM+YzgfrP+lv5vRLAHg2/4/2VWrkfZxMzj0Wo+7GEN
+	 8nvG2a83i179wQN0wI2grMowc205+eBKw3RgE9RZ8YFq+MH69/OVNjbeOitjL1V7o3zkW
+	 xszbdc657RQfq60qpMqVI8soVN9FVDRHPMNgiYt9sr/NT11B6M00K/Elo+wi4ynjptW6S
+	 /vURV7FA7ZY/ZMfaPkFR3yHRcpqmb9HGIiWiLgxtXG+dVdmYRqgVE2DgvhfMjPCD/77/E
+	 wLSCPVGwTmWnEPna+quSY8s8XIal+M8GQrLjkIy25v17KASiseqajtdFHLk6Xr8hXWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=edOjABeF;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=R4m9Ao78;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A3DD606A31D
-	for <linux-media@vger.kernel.org>; Tue,  8 Dec 2026 17:48:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A3DD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65971606A31D
+	for <linux-media@vger.kernel.org>; Tue,  8 Dec 2026 17:55:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65971606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=edOjABeF
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=R4m9Ao78
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso78725e9.0
+        for <linux-media@vger.kernel.org>; Tue, 08 Dec 2026 09:55:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796752121; x=1828288121;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=ksDeI/tvk5r/NxwYkON5S5JgoAF/TwB7eWxNt1bv2pg=;
-  b=edOjABeF/dJbJfig2SHYX9e2Ci8DeddoIprCDzRuWJ6G2AKb7YxyYZLq
-   ZKkdzkyjVdftq4oTnStopzkyfEaJ0r/L+GPSgtvfhgQKcZWQYv6ktIjC1
-   lVDBWwThqMfxN112L1YGvuAsk/qBnZmPGMLR2i+XbQ0xxiWSAz6u5QYyz
-   pKN2ShzDr/tQjW3XbNULUrTTIntfYdqtRUZVe3uIRRPU+30tGQ4/I0w3o
-   8mo+z6wZTBTEtqIPBaxsO1ifLX8dfA5xkC8nwdBJQocWfanPepXdN4sC2
-   X3CiW1OLaPB92StlzB+BCg7BXCmU5S0ZKt92zZL86ajX17zKntahwrGaF
-   g==;
-X-CSE-ConnectionGUID: nbvt2nZ3Q1G+kaPUD1+APQ==
-X-CSE-MsgGUID: Mba+4M3UQ/WT05HjCm3NBg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5813767"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5813767"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 09:48:28 -0800
-X-CSE-ConnectionGUID: nvNkDsLqQYqi418BSpAEZg==
-X-CSE-MsgGUID: 6AQopfbDRAe2c2Qr3l13EQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15247247"
-Received: from mkosciow-mobl1.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.244.245])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 09:48:27 -0800
-Received: from kekkonen.localdomain (localhost [IPv6:::1])
-	by kekkonen.fi.intel.com (Postfix) with ESMTP id E0E501229A3;
-	Tue, 08 Dec 2026 19:48:23 +0200 (EET)
-Date: Tue, 8 Dec 2026 19:48:23 +0200
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
-To: Niklas =?iso-8859-1?Q?S=F6derlund?= <niklas.soderlund+renesas@ragnatech.se>
-Cc: Giulio Benetti <giulio.benetti@benettiengineering.com>,
-	linux-media@vger.kernel.org,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Paul Elder <paul.elder@ideasonboard.com>
-Subject: Re: [PATCH raw2rgbpnm v2] Fix sign-compare warnings on 32-bit
- platforms
-Message-ID: <axhC54a3xey1SR7w@kekkonen.localdomain>
-References: <20261206154500.187343-1-giulio.benetti@benettiengineering.com>
- <20261206164303.1570127-1-giulio.benetti@benettiengineering.com>
- <20261206174822.GA1344126@ragnatech.se>
- <008cdb02-c41c-44d8-ae8a-4a6a6ec9b43b@benettiengineering.com>
- <b5c0aea9-6c55-44da-9c35-d39cd578d97e@benettiengineering.com>
- <20261208144946.GB2085107@ragnatech.se>
+        d=baylibre.com; s=google; t=1796752533; x=1797357333; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=AsdFudITR2/opGM2oacioGYTDgxRu+T/BVz36Dt4rok=;
+        b=R4m9Ao78/Njp5f8WR1ALhGj08L6dO1XZiPUQP+4nniKG44c53UHXceVr+uKOORvlKM
+         +50HGa/YO3OFWXiIyhOK+RcGplDceAZ8nOQofCWhFYR7me3G9cyDdVALnd8WvRVPwBAB
+         vzX5nN3QUGB536WVfj+OqaRx11RsmiYO6ei0aCNi86DZjrAVJM8Vsu20Fer/kOKYHuk7
+         Fd2mq8RE7aRv/xysiYnRd79N+DUxLSdISjxTNjk/uRaLiHyn71bHo0IFo83M2UP+4lDz
+         YYspjJibl6tSuu0AOdFs1eFYylCIQLmWGnMfcr9H40V0uxPuU77HiAqCW+p6TQX1ed60
+         EJXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796752533; x=1797357333;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AsdFudITR2/opGM2oacioGYTDgxRu+T/BVz36Dt4rok=;
+        b=xhD9cRBGqcEd1ZpSbDerhuNdhALz4TmS/qTDckOyGj0vgSUQjNJlEnqBulQ5MZl/7E
+         mdqsKkOf4JS+iTYGF6BMu4qGLd3VVCunZoH35acP1VMSTEuZy1M7sZauqo+C9R+GCGEt
+         zknrKpfbVGxAVqicbzlmHyYVDPZcnMqghttnkpbHDABRi6tXYEmsa+elmr9r8Ttm+Qlc
+         iTMIDJjtL83/c9F35duzFd8a5UMHUZAxTWmpV/aUeV0TCRSE9mM6X0Bt4MFwrMpLh3DD
+         h2DJc7taawWWlBSJQKX37av4/ozKXQGdu5QvLU7Wijv2ChtmYmEENe2NPTkNg1GSvLJQ
+         YHSQ==
+X-Forwarded-Encrypted: i=1; AL+hErE2BeD+a1RNdT8Sct2NRduRq296twbNagA0DTYbTtugw5AfiESM4s1wULQagnX29h2rrdMu7Ghn29jyDg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8pKesitRt3ru17hOApPC5eptlpCkqXp4ETbrSPC5B/I8OShWq1
+	DYWB20SrJNfp4B12K+WVwvrRBzRyxYUZjlvsjvj1uRL22zyYgsEGnYPSRe7YddBadEU=
+X-Gm-Gg: AZFdTZdAD+qqGXD/pkB/DYP+KY6GCn+HnEO6UIJ4LrLjKiO0j39zhZQ347UX+nr+yAW
+	H3jV8w1UhLfj8EmTus99rd6BnJGGXW676NxutxiRphjBBwyiw7iay5LqyHIQkZgHrmG+nspNMc5
+	b2SrjW2Y3TFOuBc1nT6jOUeeQv4tZqMz9wlvhF5qA2uldQzOlmGYzje0LR5eVr+L6Wvm4jda0s1
+	ampb0qE8MYaMr1tr0wprOJNMMYamr0pVR8gnFigP0jiII8EZBpqUJb56uJ0bP3isPKvZamiB+lc
+	B2wrENbvxqUn+uOOm3KzEjaqdCzm4gc4VjwuJsQb/pTWpFzUly9RwhkY6p7JpjSWYp4fwwKWOzq
+	GCpdrzdo6hL1wPFTXJazUkmqJOU2avalaYhZDW7X9dI9gM+lgNLFE8Db8bdyEPXMBXcUoWNIyei
+	S6eKdYow58uienEHRzwZjJSYUvlBgbYF2jYC7dz6inEHxaTFEjdFW+EaowCgLZ79/0qCM7vES7D
+	y0oJ+NRWOhGdM6VBjhtmVSYX1phk47UPejm1p8ik6gO5qdPI2GFT3Z+PeT/J4fM18VOWuYBDY0L
+	pcr8LF/pABX+dPHbCJ1lJ3fRdMs9YZJ/Z7M=
+X-Received: by 2002:a05:600c:4f0f:b0:4bc:dc5:2d53 with SMTP id 5b1f17b1804b1-4bc0ed3a567mr1892195e9.13.1796752532643;
+        Tue, 08 Dec 2026 09:55:32 -0800 (PST)
+Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bc06c30220sm88271355e9.7.2026.12.08.09.55.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 09:55:31 -0800 (PST)
+Date: Tue, 8 Dec 2026 18:55:29 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Stefan Richter <stefanr@s5r6.in-berlin.de>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Linux Media CI <media-ci@linuxtv.org>, 
+	Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, linux-media@vger.kernel.org, 
+	linux1394-devel@lists.sourceforge.net
+Subject: Re: [v2] media: firewire: Drop <linux/mod_devicetable.h> from
+ firedtv.h
+Message-ID: <axhDazVZDI4R9nWs@monoceros>
+References: <20261208140132.3429381-2-u.kleine-koenig@baylibre.com>
+ <6b181ac3.0327e69c.1b429.a664@mx.google.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -91,62 +100,75 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="phqt7xsse3pcbvks"
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261208144946.GB2085107@ragnatech.se>
+In-Reply-To: <6b181ac3.0327e69c.1b429.a664@mx.google.com>
 
-Hejssan,
 
-On Tue, Dec 08, 2026 at 03:49:46PM +0100, Niklas Söderlund wrote:
-> On 2026-12-08 15:12:45 +0100, Giulio Benetti wrote:
-> > On 12/8/26 3:02 PM, Giulio Benetti wrote:
-> > > Hi Niklas,
-> > > 
-> > > On 12/6/26 6:48 PM, Niklas Söderlund wrote:
-> > > > Hi Giulio,
-> > > > 
-> > > > On 2026-12-06 17:43:03 +0100, Giulio Benetti wrote:
-> > > > > On 32-bit platforms long and unsigned int have the same size, so
-> > > > > comparing the long file_size with an unsigned int value triggers
-> > > > > -Wsign-compare, which breaks the build as werror is enabled by default:
-> > > > > 
-> > > > > raw2rgbpnm.c:173:36: error: comparison of integer expressions of
-> > > > > different signedness: 'unsigned int' and 'long int'
-> > > > > [-Werror=sign- compare]
-> > > > > raw2rgbpnm.c:185:23: error: comparison of integer expressions of
-> > > > > different signedness: 'long int' and 'unsigned int'
-> > > > > [-Werror=sign- compare]
-> > > > > 
-> > > > > Check the value returned by ftell() against UINT_MAX right after
-> > > > > getting it, and store it in an unsigned int variable, so that the later
-> > > > > comparisons are between unsigned values and the casts can be dropped.
-> > > > 
-> > > > This is reworked, and also addressed, in a series fixing NV formats [1].
-> > > 
-> > > I've completely missed it. Thanks a lot, going to use that one and send
-> > > a new iteration to Buildroot.
-> > NAK: The series drops one of the two original errors, but get_file_size()
-> > still declares long file_size and keeps the > UINT_MAX check, so the other
-> > one now lives in the helper. So I'm going to keep
-> > my patch as is and once you release a new version of raw2rgbpnm I will
-> > rebase.
-> > 
-> > Problem is that you still need:
-> > ```
-> > --- a/raw2rgbpnm.c
-> > +++ b/raw2rgbpnm.c
-> > @@ -78,7 +78,7 @@ static unsigned int get_file_size(FILE *f)
-> >  	if (fseek(f, 0, SEEK_SET))
-> >  		error("fseek");
-> > 
-> > -	if (file_size > UINT_MAX)
-> > +	if ((unsigned long)file_size > UINT_MAX)
-> 
-> Ahh, cool thanks. I will update my patches.
+--phqt7xsse3pcbvks
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [v2] media: firewire: Drop <linux/mod_devicetable.h> from
+ firedtv.h
+MIME-Version: 1.0
 
-I'm afraid I just applied them as they seemed fine. :-) Please post patches
-on top!
+On Tue, Dec 08, 2026 at 06:57:07AM -0800, Patchwork Integration wrote:
+> Dear Uwe Kleine-K=F6nig:
+>=20
+> Thanks for your patches! Unfortunately the Media CI robot detected some
+> issues:
+>=20
+> # Test checkpatch:./0001-media-firewire-Drop-linux-mod_devicetable.h-from=
+-fir.patch checkpatch
+> WARNING: Prefer a maximum 75 chars per line (possible unwrapped commit de=
+scription?)
+> #24:=20
+> $ git grep -oE "\<(acpi_device_id|amba_id|ap_device_id|apr_device_id|auxi=
+liary_device_id|bcma_device_id|ccw_device_id|cdx_device_id|coreboot_device_=
+id|css_device_id|dfl_device_id|dmi_(device|system)_id|eisa_device_id|fsl_mc=
+_device_id|hda_device_id|hid_device_id|hv_vmbus_device_id|i2c_device_id|i3c=
+_device_id|ieee1394_device_id|input_device_id|ipack_device_id|isapnp_device=
+_id|ishtp_device_id|mcb_device_id|mdio_device_id|mei_cl_device_id|mhi_devic=
+e_id|mips_cdmm_device_id|of_device_id|parisc_device_id|pci_device_id|pci_ep=
+f_device_id|pcmcia_device_id|platform_device_id|pnp_(card_)?device_id|rio_d=
+evice_id|rpmsg_device_id|sdio_device_id|sdw_device_id|serio_device_id|slim_=
+device_id|spi_device_id|spmi_device_id|ssam_device_id|ssb_device_id|tb_serv=
+ice_id|tee_client_device_id|typec_device_id|ulpi_device_id|usb_device_id|vc=
+hiq_device_id|vio_device_id|virtio_device_id|wmi_device_id|x86_(cpu|device)=
+_id|zorro_device_id|cpu_feature)\>" drivers/media/firewire/firedtv.h driver=
+s/media/firewire/firedtv-{avc,ci,dvb,fe,fw,rc}.c | sort -u
 
--- 
-Sakari Ailus
+Before sending a v3 for the issue below: For v1 I already assumed that
+for such a code block in the commit log having long lines is OK. Can you
+confirm this doesn't make you drop the patch without further
+consideration? And if it does, what do you suggest instead?
+
+> CHECK: From:/Signed-off-by: email comments mismatch: 'From: "Uwe Kleine-K=
+=F6nig" (The Capable Hub) <u.kleine-koenig@baylibre.com>' !=3D 'Signed-off-=
+by: Uwe Kleine-K=F6nig <u.kleine-koenig@baylibre.com>'
+
+Ah, damn, in v1 I had the (The Capable Hub) part and intended to drop if
+=66rom both, From: and S-o-b. Will fix in v3 (unless you say you fixup
+when applying, if so, drop the comment from the Author, too, please).
+
+Best regards
+Uwe
+
+--phqt7xsse3pcbvks
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsYRIYACgkQj4D7WH0S
+/k7DGQgAr6QjW8rP8IROlSpvNR4OTy2gunQ61LcDxD+oSq/u38ZuADTwtmiGS8su
+S6cqAbClYKiV+kRmyqGgQ2QEIQMSgynYjOLHpE1fTNLmS3FzouzcxTlAcm0t2fDF
+QR1rb/feaeeElUoydlEuypSG0y/vGGcMhD+SwdejnjWgnGea+3ZqAVE9BSftXc5y
+oZU19uBg9gAHmrET1pfqRFEHlOJsjM84fGuvPr7jmMsU1tGoi3M5o9PrDdi7nQeS
+HlbsyaBwcGamKGTt7GJ4NLoeQ/Fa2LFTpKVzFpCcY7rzKMnkgFjyCoqnBF8wnDYf
+g5Hg+AOfZSXy9ILbhuS1fCbYuX2y8g==
+=I3Lm
+-----END PGP SIGNATURE-----
+
+--phqt7xsse3pcbvks--
