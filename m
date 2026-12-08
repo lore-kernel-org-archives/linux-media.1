@@ -1,49 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796728667;
-	b=dyYb60TfLMuqDihsjmTmCj8tE9EEBI352SIaD6vXPEUjYtPwZBrYYNT9Afbo18p9m3QN
-	 dp2m0VW13Rezssy8sZVKktU00jXyma6TPfLsP+Qd8kWcKhsjIxTxVcl0SO/C5eHd9H4Td
-	 gj3bLgpfBEvIgy7IuUNa6ogwufJcWLyO94WluSPGilkRGvIP1m1U5FO9fwDpZiQWSdE/y
-	 0EnB86UuHVZm612joe7VkOL73NqCTq+cHRSCnp0xhfJ8RWiAUly299e5hkfM/2Alg/ZqI
-	 asfd+OJX/yBeHj7RNMam/9+VqKWl1UUIK8HurWJBsePezlot0ujasununD/+5KC1W4w==
+	t=1796732324;
+	b=ASlh/ksolxCwfNQUKZ3XHezmQVl+x+2TKlh8ZUI9avs+gmI6uQE0kagCUQF8Bb3vkNAj
+	 fO/CQs6SeOHuc8gFOLgQm9QBfjQtjKOMfRlrGDOr23iCWR73djWYtPr5JsBZD+u3W+vpR
+	 NS4Vng5mEgvrlB0TY7lICGKX/LorUFC2bwPEPosV+x7/BmI2l1Ucfryy072BNFO5Jp4Bk
+	 QbHOAAuQb3CRFPerOaQP7MEIteXzdzECrUEy7w7IaxRVYxpwjbwjCWORwTjP5ksqYKRCB
+	 R13xkAU2hvez5xoSdSrna6v0EvpoiY1E5jMGh+Ogak7/Nra1gE3MUxX98BPZGk3GswQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796728667;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=18A9DEDYBuHfcaPYcPwuRQZ6BARH+rbJUZ4ilGVOyAE=;
-	b=3M90km07n3honrgJB4wS9egRSWDCOUyhoLv25svtU4EDuciZe4yWc3mqfDsGjDJYsIiO
-	 hPXG5GcMo4d8xT+V6ZxLLXzy85PKBurQSZKx2GBkr/rgdA0zBUIH+Ac434zmkCVaat+Ct
-	 zmV0zw0qttdaTFY47BvWCLy+cKtF0Ho6XMJTaWfnICaG5tlXzA5bCJMqGAqUV6v1iChMG
-	 JAL6vydgkWftlQ5jAL63o0r0pRmcQ2+XmZPqpJReyE0R4+vybqnwEge2SyvQwlZICzDbO
-	 +FES/toKvd6QLvnnoLntccHK9l3KYcCB7S6dPnzuXTdeXR8zB9ReB0XaSu5yqbq2fWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732324;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=XwQMvmhhGf3Hb7vI4nabz5O+X/Qtxxby6IPU77lTAGk=;
+	b=Dt/8R+QucMTutk/edubOaiJg2WZtJ6gHWTAGDBlCnnyw95waQIl04P/RTiaO3ywRw4tb
+	 LJ4hQ7dfpO0445u/4RStW9CZkggNn0p8tAJsgiD2CCozRZ2zitanqbAaNgIiIb21ABjnV
+	 P1aiAGA7oU9pvtnNZz4+jmq31JUkFmQwzA2n59i8NNjF6boQeOQ4rruEqgV834KOp4VbY
+	 TfmLwY+ml671BmnDX+f93K2M4fG9M5ULSoes3o6Bg9MR7hDsLJNQbhf91x/fKByzxbmRz
+	 l3mdpxx3/Bev09ScgcOvi8uCWDpCNRA0wST+287rwQ2nOZqRR8r7JF7gmF7TMOsYt/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=ZsWt1rY7;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=iAbuVzxG;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C40A606A33E
-	for <linux-media@vger.kernel.org>; Tue,  8 Dec 2026 11:17:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C40A606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBF33606A31D;
+	Tue,  8 Dec 2026 12:18:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBF33606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=ZsWt1rY7
-Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70286bd7e;
-	Tue, 8 Dec 2026 19:17:42 +0800 (GMT+08:00)
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: mchehab@kernel.org
-Cc: crope@iki.fi,
-	linux-media@vger.kernel.org
-Subject: [PATCH] media: af9035: Unregister the IT913x tuner if no driver binds
-Date: Tue,  8 Dec 2026 19:17:42 +0800
-Message-Id: <20261208111742.2421666-1-202300460064@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=iAbuVzxG
+Received: from smtpclient.apple (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7029cf02e;
+	Tue, 8 Dec 2026 20:18:38 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -52,50 +48,144 @@ List-Subscribe: <mailto:linux-media+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2555fab6a03a1kunm2bb9e784160e4d
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] media: m2m-deinterlace: set drvdata before
+ video_register_device()
+Message-Id: <4A223F34-7C9C-4B50-A4C2-0725B7450B1C@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 20:18:28 +0800
+Cc: Frank Li <Frank.Li@nxp.com>,
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Hans Verkuil <hverkuil+cisco@kernel.org>,
+ linux-media@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa25597734d03a1kunmf6ae918e16435d
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCH0xOVh1OQk8ZHR8ZS0NPTVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NDTFVKS0tVS1kG
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTE8fVk0aTE0eSRgfHxhOGFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=ZsWt1rY74q0WRgoEVEdKHiZQsez/iYFCBDtleVLVDyn1mJRS72gVtQVHkYGtM26Gw0+bBplX38UqiyTTDb4IlNqq63yhiddpliOSKwcylb0t3E9o0v+xkcXfPnxGto6MW8GWcXouCsajOql+zCjHgEDrykxPV9jxSkGa0aHStyQ=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=18A9DEDYBuHfcaPYcPwuRQZ6BARH+rbJUZ4ilGVOyAE=;
+	b=iAbuVzxGNLjxx0yjRs9xr5V2ShNIll+OxSaQGBCZhF6wKSqBkXHxaXZVthko+TdUABquyfTiWN2ZwTfEoQjv9Ypvr/cRJF+3fGEGrWHWwSC1AcNdPc9STvhifga611VauNrmSFxKrDb6hMYSM/SQO6aXkIl6x5675rRJ4FJkcnk=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
+	bh=XwQMvmhhGf3Hb7vI4nabz5O+X/Qtxxby6IPU77lTAGk=;
 	h=date:mime-version:subject:message-id:from;
 
-A successful platform_device_register_data() leaves a registered tuner
-even when no driver binds to it. In that case af9035_tuner_attach()
-returns before storing the device for af9035_tuner_detach().
+deinterlace_probe() registers the video device before it stores the
+driver data and before it creates the m2m device:
+video_register_device() is at
+drivers/media/platform/m2m-deinterlace.c:946, video_set_drvdata() at
+:952 and the v4l2_m2m_init() call at :958 (master 292ac9b693fa).
 
-Unregister the tuner as on failure to get the driver module reference.
+Once video_register_device() has returned, /dev/video0 can be opened and
+deinterlace_open() runs with video_drvdata(file) still NULL.  It stores
+that NULL in ctx->dev (:842) and then evaluates pcdev->m2m_dev for
+v4l2_m2m_ctx_init() (:844), a read through the NULL pointer.
 
-This issue was found by our static analysis tool under development.
+Trace from a v7.3 KASAN test kernel with an unmodified m2m_deinterlace
+module.  The open() came from a second CPU while the probe thread was
+held for 3 s right after __video_register_device() by a kretprobe test
+module:
 
-Fixes: 35ef193b2aa3 ("[media] af9035: register it9133 tuner using platform binding")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+ BUG: KASAN: null-ptr-deref in deinterlace_open+0x99/0x1c0 =
+[m2m_deinterlace]
+ Read of size 8 at addr 0000000000000828 by task cat/85
+ CPU: 1 UID: 0 PID: 85 Comm: cat Tainted: G           O        7.3.0 #1 =
+PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  deinterlace_open+0x99/0x1c0 [m2m_deinterlace]
+  v4l2_open+0x11a/0x250
+  chrdev_open+0x159/0x370
+  do_dentry_open+0x253/0x850
+  vfs_open+0x5a/0x1b0
+  path_openat+0x96d/0xe40
+  do_file_open+0x17c/0x2a0
+  do_sys_openat2+0xbe/0x160
+  __x64_sys_openat+0xd0/0x140
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000828
+ Oops: 0000 [#1] SMP KASAN NOPTI
+
+0x828 is the offset of m2m_dev in struct deinterlace_dev.  On a kernel
+without KASAN the same read faults in deinterlace_open() and the opening
+task is killed by the Oops.
+
+Store the driver data and create the m2m device before the video device
+is registered, so that an open() always finds a set up deinterlace_dev.
+The error paths follow the new order: a failure of
+video_register_device() releases the m2m device as well.
+
+Fixes: 8f0755c06b90 ("[media] media: Add mem2mem deinterlacing driver")
+Cc: stable@vger.kernel.org
 ---
- drivers/media/usb/dvb-usb-v2/af9035.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/media/platform/m2m-deinterlace.c | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/media/usb/dvb-usb-v2/af9035.c b/drivers/media/usb/dvb-usb-v2/af9035.c
-index 17062672ea06..fc8b7f5d3e37 100644
---- a/drivers/media/usb/dvb-usb-v2/af9035.c
-+++ b/drivers/media/usb/dvb-usb-v2/af9035.c
-@@ -1592,11 +1592,11 @@ static int af9035_tuner_attach(struct dvb_usb_adapter *adap)
- 						     PLATFORM_DEVID_AUTO,
- 						     &it913x_pdata,
- 						     sizeof(it913x_pdata));
--		if (IS_ERR(pdev) || !pdev->dev.driver) {
-+		if (IS_ERR(pdev)) {
- 			ret = -ENODEV;
- 			goto err;
- 		}
--		if (!try_module_get(pdev->dev.driver->owner)) {
-+		if (!pdev->dev.driver || !try_module_get(pdev->dev.driver->owner)) {
- 			platform_device_unregister(pdev);
- 			ret = -ENODEV;
- 			goto err;
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+m2m_deinterlace module built from an unmodified v7.3 source: an open()
+of /dev/video0 from a second CPU while the probe thread was held for 3 s
+right after __video_register_device() by a kretprobe test module
+produced the report above in 4/4 runs.  With this patch applied the same
+test gave no KASAN report or Oops in 2/2 runs, and the device registered
+normally once the probe continued; the negative-control module was built
+from an earlier copy of this patch whose only difference is one
+explanatory comment.  The module builds without new warnings with this
+patch and checkpatch --strict is clean.  The probe order is the same on
+master 292ac9b693fa, where the patch applies.
 
-base-commit: e7aa57247700733e52a8e2e4dee6a52c2a76de02
+A reproducer is available privately on request.
+
+diff --git a/drivers/media/platform/m2m-deinterlace.c =
+b/drivers/media/platform/m2m-deinterlace.c
+index 878733a..5c22300 100644
+--- a/drivers/media/platform/m2m-deinterlace.c
++++ b/drivers/media/platform/m2m-deinterlace.c
+@@ -943,29 +943,29 @@ static int deinterlace_probe(struct =
+platform_device
+ 	vfd->lock =3D &pcdev->dev_mutex;
+ 	vfd->v4l2_dev =3D &pcdev->v4l2_dev;
+=20
+-	ret =3D video_register_device(vfd, VFL_TYPE_VIDEO, 0);
+-	if (ret) {
+-		v4l2_err(&pcdev->v4l2_dev, "Failed to register video =
+device\n");
+-		goto unreg_dev;
+-	}
+-
+ 	video_set_drvdata(vfd, pcdev);
+-	v4l2_info(&pcdev->v4l2_dev, MEM2MEM_TEST_MODULE_NAME
+-			" Device registered as /dev/video%d\n", =
+vfd->num);
+-
+ 	platform_set_drvdata(pdev, pcdev);
+=20
+ 	pcdev->m2m_dev =3D v4l2_m2m_init(&m2m_ops);
+ 	if (IS_ERR(pcdev->m2m_dev)) {
+ 		v4l2_err(&pcdev->v4l2_dev, "Failed to init mem2mem =
+device\n");
+ 		ret =3D PTR_ERR(pcdev->m2m_dev);
++		goto unreg_dev;
++	}
++
++	ret =3D video_register_device(vfd, VFL_TYPE_VIDEO, 0);
++	if (ret) {
++		v4l2_err(&pcdev->v4l2_dev, "Failed to register video =
+device\n");
+ 		goto err_m2m;
+ 	}
+=20
++	v4l2_info(&pcdev->v4l2_dev, MEM2MEM_TEST_MODULE_NAME
++			" Device registered as /dev/video%d\n", =
+vfd->num);
++
+ 	return 0;
+=20
+ err_m2m:
+-	video_unregister_device(&pcdev->vfd);
++	v4l2_m2m_release(pcdev->m2m_dev);
+ unreg_dev:
+ 	v4l2_device_unregister(&pcdev->v4l2_dev);
+ rel_dma:
+
