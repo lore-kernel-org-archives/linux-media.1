@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796756838;
-	b=cvG5Fh6mM2Xhzzuu0lfboIsvWlwtuW6vzY4cJJwhg1Lk/HSyTLcMqWZnpC4N080p/nyi
-	 v5HXr3nx+DbXmyp3hJZezJRcRJWcCZjihCJI9aJZ+pBRcXrZakMhqqHST4WyLbnzTjxmF
-	 a3MmGL+zJ3BTpI1Em3Pa91JDFNrY6DMuGbOSgCIFdGmMEIbL/LCcg4HYo1O2kyWsRY/1e
-	 B1K1V8q6+XQXmEds0B0e0Radgp8hoUyU2STj4ex9fP/MIi00X4i4hkHSaNbNtO9nrFFDA
-	 ZjXHcVeD3HUBnc4iiPihLmvyj1bgIJ1vFB0sy8qiPzu32Jx/oUO7CTZYqaS8nWcdGGA==
+	b=c6hY2MK51fpv9LRhtzi7wh0i4/qrX8Ki9Qv5eoSgogFMigZxwwogfrhwumI8SdeqoiZx
+	 EwbS92MgTIOX9VXXPAH6tIYeOvu7/mfrIRke75al+GpFxP2Ye8ECofLZT1tSiFBj+kXRe
+	 fRYnX+ccASIo33yHCmskWFlElOg6YyaKk+BWRrq7lu342s1+6QWhZf9mTnXp6xIJrIZ88
+	 nBVssfhyL0C1nUpiFLFxJ9riEQgeZOnmSfEeMnzAf5ry0oyCp6xkRaIVFUwvrpwdDFS1y
+	 JSU+RwwVLN3HcdBURyfJMjTC2bXFsOl0s304VFwxJAEr4XHwUrPYMbuxQaCEqd1FDVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796756838;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=g5F7mgexSPHuC0I/XeRpjNuk0+r7nIrCEdi44RV6W5s=;
-	b=r81zDXiQymokSMV29QjNhP52O95zYUZ8A5oE0XRD/vd5KCjz68bNENdNsUZhShGee/er
-	 QatGtJ/LC6FzeZ5+t8JUYaksXYH/hoEvTSL4h6UM9R+NCXDRCyY+NhajqMe3KMlSTFqOV
-	 kwJLc2SBWIB5ZKjUG4ilrwjfiyf+h8dywG71gajGJ84ClZ1XBHi819q6W9ejLV0KTxBQs
-	 kIXPH0nqcM2QemtVPpgU5bnRkktHLZOiwkrW/tC/wa88yJVZgf3KwQAVSYSc8fUkE2Fvv
-	 wZ+mhSoBFUpZX+3COdqSeFF4e1CLyz12yjbhlBbsAFznwjB4W/nePSSfL7JlF5OiIqw==
+	bh=kcC8Z5SUfweIC5seOtj75PorG92DMxhwnK12IH8Pr5Q=;
+	b=pZ0QIPBIyHT1mlFnuWA8qTaq4GLsNG0dr/Lp2nvrhdIt/LG+9pjpeLWnrYs5AGp+M3OG
+	 +FIxpT19Cq2mssZydDjmNc7MmCC98FtGSfkHIH+9E2Vt2kq4317Xd47KMwpRL85FGDP2R
+	 8NnG1q1IG5e+9CxRy1km3fxmQfaWOIOW7YSISOjs5kxgzlIJzXmx5kU7rFDTlDK5nc+UD
+	 1W63ada+Y8B7WfJud3uD2kkjwAUgASKCVMS+JpMgO9tlpUSj5RG5WpYt0ldbDNkyNByAe
+	 N+QGBRNPqREqgvkdkHoeJWsRHXT8nufyvyt54/CBMOEu2FAxfUoJeS4vTse2ZxGCytg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OsxP95FE;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nXLDVbaT;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C3A7606B4DA
-	for <linux-media@vger.kernel.org>; Tue,  8 Dec 2026 19:07:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C3A7606B4DA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DE92606B4EB
+	for <linux-media@vger.kernel.org>; Tue,  8 Dec 2026 19:07:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DE92606B4EB
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OsxP95FE
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c52640e8b95so11215766b.1
-        for <linux-media@vger.kernel.org>; Tue, 08 Dec 2026 11:07:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nXLDVbaT
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c516a574bffso7561266b.3
+        for <linux-media@vger.kernel.org>; Tue, 08 Dec 2026 11:07:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796756836; x=1797361636; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796756837; x=1797361637; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=g5F7mgexSPHuC0I/XeRpjNuk0+r7nIrCEdi44RV6W5s=;
-        b=OsxP95FEZ+AtbPBEqIubdu0OSmNIe5ley09pnNONfLeXWM/IQ/xkrGlJsx6qc1VJhZ
-         Ake0/ALOQLSB1zA6stI3Sx0lTlcJt6p2vf56cp138Z+UC+BP/bXCeNnMqc147CUWZGet
-         RwJ32LT+bTYIEvwjZVEycexpP5rCcaBsS8cxrPauPjWf6DSBDy8jZwTaeZ7cz/WlEfo8
-         Emr9ber0QhShMYWYwImukh/EQaaBJOTQitdPWlvqbrjeJ1m11+PR3RJU061yu/tSKUGj
-         5Cbtu2aZlcS0a+FyIqsa49XmcBL6eMZD/PGhmOdEwZZnbC7RldoJn+atMRCOzEqBFBmO
-         H8Vw==
+        bh=kcC8Z5SUfweIC5seOtj75PorG92DMxhwnK12IH8Pr5Q=;
+        b=nXLDVbaT9/MzrUoypHJUnf4cqKNvc4dqh6iaaiB2a7d611/YnNZWe+ls58PUxAv6cM
+         LG/DpgdUL9clX/TJ3WqghEcfbomy/N/GLsnOHEuPSQwCEDhtJjHMIWDBQKaiRBwDe+SG
+         3Okt8SSqG9j6m639MjwUPsjhTu9UAqsszQoAZGTp3kS2akz37iJQLdGxs4wYoIMppw0g
+         WHZY1x1l4N9szXOhp5d+HDDqCSjUpZIc2OZTmUi/SK0dQjYpQOpeouMi+xCrdYrcmEJV
+         L6L4eGM+IGboCesRq68nraTd1MeSXuh9O1Mu/Kv7I+6xGa/kHETSCfaJ3xDb7F/p6Csv
+         ggZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796756836; x=1797361636;
+        d=1e100.net; s=20260707; t=1796756837; x=1797361637;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=g5F7mgexSPHuC0I/XeRpjNuk0+r7nIrCEdi44RV6W5s=;
-        b=okJlRwEEbKX7OD0nKHnmw7V+2rF+hyHtmTRk85+1HX7u0OnQphOwf9jvc9zj8tHGTk
-         naLjQfxM5Zn1rZoIGWm2Rw8jlVGCaR3acaw9yEVp/ih77o//idfMWJv88CEU1g6mFacv
-         pCnosfRRpH/ne0mgnZmUJV9Ul1QFIkj4d+yTTtxYta1+LPAAe7wDbvOJg0NZYgEYxR2X
-         GNw9tTtJTOA4rskWwenYsHz2te7oi2676zNvxFfpX3F6zOiJJ9DdZ07km1uMZ1yqP/Dm
-         CP8uscd6LzxN/PNxF1OQFzRlwEtWfZ8oRRTtXx8rDMQdid6t1kytKNJ/aWLRjGM9UVz4
-         P6gg==
-X-Forwarded-Encrypted: i=1; AL+hErE9BfaBxkv0tguVGEujITky2D+LPbW+JsRZ3edkAENZ0x2De8m8BgKPiwR5sfO5D/IyM+BrhIZlPj0q8Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+4iqppsQg6CJi1Qw5M7ra2IBOtIUnK5Wf6I3yB0GQvaKV/oqy7
-	XNPAK7K7DPx8MgKGi336aYEUynk5aFeX8/QiL4SixPvhNpl5kfK0Iyp5
-X-Gm-Gg: AZFdTZekCZFNFWzG9YlEQzr+xYG1oyDXasRtUEc34vPuqID1b5uYIUG64QNUT0C/Lmd
-	7zlZPhBdaosUmjgtdxeTgQxkDZcsNLgmOxxFxB0MQYMAfoRSh0Nm2dsZTRjxq5gRdYjUD0apTan
-	MBTqo0wilfupqShECrqrLagTyNpYd8Qt+zHtb2F6HYmANmBqMwk3swuZmGxuKbkAQ4RhK7dpfJG
-	BdL3vmocZ34hs8LAkupdsP90FzF+H4i/aQpql/DwJQlf3VHawt+RL4UdgI46YT6QZiDPVNxQBW3
-	/0k0wooh3noUnoQEdwWeCPuCSS8fHILcUFQioVSn9O+RAh2ekS5aFVNs/XTUHv9HcXoTW1Rii2v
-	WJls2uE5Oh3Fw0Cv3G0eCRUozs9lt8JFBJhQ0QmhS9c29ytSiMhjliyUn3pz5E8Y8F8t9S9KJ7R
-	9z94JdU0sGUvJ2rRpNnV5zRBvzGYIfzHDRh1xPLTu/6kvxjqeA9HbkbZZdb3OOGrkXH4Bi3cYfs
-	A9krG519rpa/xNqb0JukE5K4ZfMX2f0d7ztIy9Wshx9AzSpAVbLvok1fwl79pHCQqWd4/5tI+tW
-	w0yszFgvbYM8TWTAVrTPOkhKRN+Ax/qBCfVDuuZa5wU4hgMyWZbFnP+pL239LozbsiEDhDgzKox
-	8ik+oiU1HSw==
-X-Received: by 2002:a17:907:7b87:b0:c52:7640:3e69 with SMTP id a640c23a62f3a-c55961fde97mr43002566b.33.1796756835566;
-        Tue, 08 Dec 2026 11:07:15 -0800 (PST)
+        bh=kcC8Z5SUfweIC5seOtj75PorG92DMxhwnK12IH8Pr5Q=;
+        b=efztjDJMY9h0k7oC3VWhvuZZWQU7MEciKQkbHUDkQrwSeEHGBIPR532XJe9ne/Hhl2
+         pJAIPW4tlG7rixOdxhOCfFqmD/0jOh53r/3zaMOsaHGyEVx7FcpBTLJH1vkVpzjtetv2
+         Z/hlp6FXU/NXeVT4j9oz3sGwjuP4+bsPibME9LBW7PWoJxn0eTOAvg4EV72sxd0AT2To
+         NxV/wuNIg62C1tb7qTzYau6DhAGM3yh5srZvYM/709Hq9E1iyn2uR+5r2F6M/YvY/WdO
+         /K6tcsY/aVFQfjcpjxQc6F8JNrwXjmXXGNuxwCMJLDDqJ9WhWjtcNnv6rIsoymAEDj++
+         mbgw==
+X-Forwarded-Encrypted: i=1; AL+hErFoYs/fp24lrSqE2pUMYjRZxEOl3cR8vxqrNe4ZJFcvmO0PLxv6NQGaUZ3SPYNGbB4QtYAV+3m2yL90zg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+3t6kA/hAETrDn67WHZ0hib/JdtSAsSWDm5bme9ASPVflKx3yn
+	CLjWEIofxDaNaKtGYtR0qocR9+uuUguxQ0OHC/cvNZX4/oYYZ7qtjF8R
+X-Gm-Gg: AZFdTZePdujo+t4Hpgu9K2gJxaBlaV7eE82Pe//i7WVZ/6bv2U0dy68rVM/noqaptTb
+	5EKGiDxCNmu9HKQCARjEvqYC/j7C7uufShqugPHx7wle0aO0neMOzHQbc7mWfg0++G/GW1LOXSa
+	+LqmFeZ/vsgYsfSh8ndRhyg2FpH8Qs1nXwjYxmCubjjv0pktGnntDskRJgRQa39aRuwkLjLOxpg
+	/rocPXtCogjAVDzQ03/Jxlz80OutvNnnw1AeGokwrrzdcOo03p1lMOluUtl53R8SlfbhWL8IiQy
+	lY6vrT/hIs1vpyzKy86Gc7GW+1fcLKr5g9XczW5f38W2L4LKPRN/uU1J3pxpvIuiLAYcJlrTyJl
+	JwWRvwWED1TiuKFeWj+ojicl7jHCmj4dx8eb6Z8C9BHW+BDUd0qxwSZHbDZxOqelB/0u4cp1vJk
+	Me268AB3m1G61IFLqwSmcjzx1zPZfQeqn58YhhF/XohWXt5i5m3woY49wP2LEbLRQ6jzCLsFZs9
+	N8kRrBZoGmIpiK5OLdAtHk3EnTi7pXQ7QF4WHSu8BAJ8HBw28K+io1s5ej04wVNc0Gfa6l4N+Qp
+	A3a9kcvrwJ1olGK5O+epebTkMG2et/8V7KO9FauPlaoyK3NsD41cdbIv/4vOGW6eZ0+zZ+OLc+v
+	WfGBFjztRQA==
+X-Received: by 2002:a17:907:96a1:b0:c55:8c17:3784 with SMTP id a640c23a62f3a-c55961d3cb5mr37957166b.4.1796756836949;
+        Tue, 08 Dec 2026 11:07:16 -0800 (PST)
 Received: from xeon ([188.163.112.54])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c9a4edsm3514266b.87.2026.12.08.11.07.14
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c9a4edsm3514266b.87.2026.12.08.11.07.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 11:07:15 -0800 (PST)
+        Tue, 08 Dec 2026 11:07:16 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Thierry Reding <thierry.reding@kernel.org>,
@@ -93,9 +93,9 @@ Cc: linux-kernel@vger.kernel.org,
 	linux-media@vger.kernel.org,
 	linux-tegra@vger.kernel.org,
 	linux-staging@lists.linux.dev
-Subject: [PATCH v3 05/16] media: tegra-video: vi: Build bitmap of formats compatible with CSI/VIP instead of source
-Date: Tue,  8 Dec 2026 21:06:34 +0200
-Message-ID: <20261208190645.69219-6-clamor95@gmail.com>
+Subject: [PATCH v3 06/16] media: tegra-video: Expose SoC stepwise frame size limits
+Date: Tue,  8 Dec 2026 21:06:35 +0200
+Message-ID: <20261208190645.69219-7-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208190645.69219-1-clamor95@gmail.com>
 References: <20261208190645.69219-1-clamor95@gmail.com>
@@ -110,93 +110,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Tegra VI supports media bus formats that map to the same pixel format
-entry (mostly YUV formats). This is required for supporting both CSI and
-VIP. Since vidioc_enum_fmt_vid_cap() exposes pixel formats, it cannot
-expose the same format for multiple media bus codes. Enumerate pixel
-formats matching those supported by the attached CSI or VIP bridge.
-
-Remove tegra_channel_set_subdev_active_fmt() so channel format
-enumeration no longer depends on subdevice media bus enumeration during
-graph completion.
+Add a const struct v4l2_frmsize_stepwise *framesize field to
+struct tegra_vi_soc to define Tegra20 and Tegra210 frame size limits. This
+will be needed for CSI/VIP and VI frame-related operations.
 
 Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
- .../media/platform/nvidia/tegra-video/vi.c    | 40 ++-----------------
- 1 file changed, 3 insertions(+), 37 deletions(-)
+ drivers/media/platform/nvidia/tegra-video/tegra20.c  | 10 ++++++++++
+ drivers/media/platform/nvidia/tegra-video/tegra210.c | 10 ++++++++++
+ drivers/media/platform/nvidia/tegra-video/vi.h       |  2 ++
+ 3 files changed, 22 insertions(+)
 
-diff --git a/drivers/media/platform/nvidia/tegra-video/vi.c b/drivers/media/platform/nvidia/tegra-video/vi.c
-index af66002541f0c..1abb05518c536 100644
---- a/drivers/media/platform/nvidia/tegra-video/vi.c
-+++ b/drivers/media/platform/nvidia/tegra-video/vi.c
-@@ -504,39 +504,6 @@ static int tegra_channel_set_format(struct file *file, void *fh,
- 	return 0;
- }
+diff --git a/drivers/media/platform/nvidia/tegra-video/tegra20.c b/drivers/media/platform/nvidia/tegra-video/tegra20.c
+index cdadff98eae75..e2f808a0e51b2 100644
+--- a/drivers/media/platform/nvidia/tegra-video/tegra20.c
++++ b/drivers/media/platform/nvidia/tegra-video/tegra20.c
+@@ -809,6 +809,15 @@ static const struct tegra_vi_ops tegra20_vi_ops = {
+ 	.vi_stop_streaming = tegra20_vi_stop_streaming,
+ };
  
--static int tegra_channel_set_subdev_active_fmt(struct tegra_vi_channel *chan)
--{
--	int ret, index;
--	struct v4l2_subdev *subdev;
--	struct v4l2_subdev_format fmt = {
--		.which = V4L2_SUBDEV_FORMAT_ACTIVE,
--	};
--
--	/*
--	 * Initialize channel format to the sub-device active format if there
--	 * is corresponding match in the Tegra supported video formats.
--	 */
--	subdev = tegra_channel_get_remote_source_subdev(chan);
--	ret = v4l2_subdev_call(subdev, pad, get_fmt, NULL, &fmt);
--	if (ret)
--		return ret;
--
--	index = tegra_get_format_idx_by_code(chan->vi, fmt.format.code, 0);
--	if (index < 0)
--		return -EINVAL;
--
--	chan->fmtinfo = &chan->vi->soc->video_formats[index];
--	v4l2_fill_pix_format(&chan->format, &fmt.format);
--	chan->format.pixelformat = chan->fmtinfo->fourcc;
--	chan->format.bytesperline = chan->format.width * chan->fmtinfo->bpp;
--	chan->format.sizeimage = chan->format.bytesperline *
--				 chan->format.height;
--	chan->vi->ops->vi_fmt_align(&chan->format, chan->fmtinfo->bpp);
--	tegra_channel_update_gangports(chan);
--
--	return 0;
--}
--
- static int
- tegra_channel_subscribe_event(struct v4l2_fh *fh,
- 			      const struct v4l2_event_subscription *sub)
-@@ -752,7 +719,7 @@ static int vi_fmts_bitmap_init(struct tegra_vi_channel *chan)
- 	 * available media bus formats of sub-device and the pre-defined Tegra
- 	 * supported video formats.
- 	 */
--	subdev = tegra_channel_get_remote_source_subdev(chan);
-+	subdev = tegra_channel_get_remote_bridge_subdev(chan);
- 	while (1) {
- 		ret = v4l2_subdev_call(subdev, pad, enum_mbus_code,
- 				       NULL, &code);
-@@ -786,9 +753,6 @@ static int vi_fmts_bitmap_init(struct tegra_vi_channel *chan)
- 		bitmap_set(chan->fmts_bitmap, index, 1);
- 	}
- 
--	/* initialize channel format to the sub-device active format */
--	tegra_channel_set_subdev_active_fmt(chan);
--
- 	return 0;
- }
- 
-@@ -843,6 +807,8 @@ static int tegra_channel_init(struct tegra_vi_channel *chan)
- 	if (ret)
- 		return ret;
- 
-+	tegra_channel_update_gangports(chan);
++static const struct v4l2_frmsize_stepwise tegra20_video_framesize = {
++	.min_width = TEGRA20_MIN_WIDTH,
++	.max_width = TEGRA20_MAX_WIDTH,
++	.step_width = 2,
++	.min_height = TEGRA20_MIN_HEIGHT,
++	.max_height = TEGRA20_MAX_HEIGHT,
++	.step_height = 2,
++};
 +
- 	/* initialize the media entity */
- 	chan->pad.flags = MEDIA_PAD_FL_SINK;
- 	ret = media_entity_pads_init(&chan->video.entity, 1, &chan->pad);
+ #define TEGRA20_VIDEO_FMT(DATA_TYPE, BIT_WIDTH, MBUS_CODE, BPP, FOURCC)	\
+ {									\
+ 	.img_dt		= TEGRA_IMAGE_DT_##DATA_TYPE,			\
+@@ -850,6 +859,7 @@ const struct tegra_vi_soc tegra20_vi_soc = {
+ 	.nformats = ARRAY_SIZE(tegra20_video_formats),
+ 	.default_video_format = &tegra20_video_formats[0],
+ 	.ops = &tegra20_vi_ops,
++	.framesize = &tegra20_video_framesize,
+ 	.hw_revision = 1,
+ 	.vi_max_channels = 2, /* TEGRA_VI_OUT_1 and TEGRA_VI_OUT_2 */
+ 	.vi_max_clk_hz = 450000000,
+diff --git a/drivers/media/platform/nvidia/tegra-video/tegra210.c b/drivers/media/platform/nvidia/tegra-video/tegra210.c
+index 82d054c9c34c5..6501229bb74bc 100644
+--- a/drivers/media/platform/nvidia/tegra-video/tegra210.c
++++ b/drivers/media/platform/nvidia/tegra-video/tegra210.c
+@@ -705,6 +705,15 @@ static void tegra210_vi_stop_streaming(struct vb2_queue *vq)
+ 	video_device_pipeline_stop(&chan->video);
+ }
+ 
++static const struct v4l2_frmsize_stepwise tegra210_video_framesize = {
++	.min_width = TEGRA210_MIN_WIDTH,
++	.max_width = TEGRA210_MAX_WIDTH,
++	.step_width = 2,
++	.min_height = TEGRA210_MIN_HEIGHT,
++	.max_height = TEGRA210_MAX_HEIGHT,
++	.step_height = 2,
++};
++
+ /*
+  * Tegra210 VI Pixel memory format enum.
+  * These format enum value gets programmed into corresponding Tegra VI
+@@ -815,6 +824,7 @@ const struct tegra_vi_soc tegra210_vi_soc = {
+ 	.video_formats = tegra210_video_formats,
+ 	.nformats = ARRAY_SIZE(tegra210_video_formats),
+ 	.ops = &tegra210_vi_ops,
++	.framesize = &tegra210_video_framesize,
+ 	.hw_revision = 3,
+ 	.vi_max_channels = 6,
+ #if IS_ENABLED(CONFIG_VIDEO_TEGRA_TPG)
+diff --git a/drivers/media/platform/nvidia/tegra-video/vi.h b/drivers/media/platform/nvidia/tegra-video/vi.h
+index 46328e488aa38..8788a88b9528f 100644
+--- a/drivers/media/platform/nvidia/tegra-video/vi.h
++++ b/drivers/media/platform/nvidia/tegra-video/vi.h
+@@ -71,6 +71,7 @@ struct tegra_vi_ops {
+  * @nformats: total video formats
+  * @default_video_format: default video format (pointer to a @video_formats item)
+  * @ops: vi operations
++ * @framesize: frame size limitations
+  * @hw_revision: VI hw_revision
+  * @vi_max_channels: supported max streaming channels
+  * @vi_max_clk_hz: VI clock max frequency
+@@ -81,6 +82,7 @@ struct tegra_vi_soc {
+ 	const unsigned int nformats;
+ 	const struct tegra_video_format *default_video_format;
+ 	const struct tegra_vi_ops *ops;
++	const struct v4l2_frmsize_stepwise *framesize;
+ 	u32 hw_revision;
+ 	unsigned int vi_max_channels;
+ 	unsigned int vi_max_clk_hz;
 -- 
 2.53.0
 
