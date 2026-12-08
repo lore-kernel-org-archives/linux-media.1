@@ -1,87 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764604;
-	b=wTaFCD0j7Xrpcr9KXet+ynGTtwrTlGUBIHigTpeqetNP/qlM0PGHmZ3m8HLq/u/aSoD2
-	 vA80jXclIfjeVSPGkT9EkfLhJC3Lah1pYDrOAPQhTZCIYtgQphe7sQMcvs2x5/Icc11Ho
-	 c3521/RIEy2VhOVHBEVaOHNxPlz71znJFLfUjU+IHiISftDtvzQTATK4rIeVeXnkj8M+J
-	 dtUGXrpprdDF/4HKhVwxBms/Z/Sn8rf5ShQGmgXQP+vIYZa6olhk48cKSMdvvC3XWi7gP
-	 hBQtVqgKDUKRmuD+nhyVQvo0KOVidP+qRVwauJcdsbQmIFkqe1f7im7q7JEUDNzpqXg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764604;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Organization:Content-Type:
-	 User-Agent:MIME-Version;
-	bh=a86Agmos2yl6tQVQFGCjp/8TeL/74SBK6rSOJI7mh4E=;
-	b=mNJyXL9OxZf2rmeILWdXbTFJ4zGsOMXgetLc+Sv52B/eZYemwr5RpS1ChmjSMsab16ld
-	 CZrwwXCpFsmxPTAtGLia04/n2CgQpmlBeHaVhf1exAeh9alhZTGYRonJrPipang17NPan
-	 tT/QKdmH5LUHriJYRkTIW4mWg/1EH524HfyXmIitrLPWVgEbjtdhVYFkyz4RwmyYmhLvl
-	 WFNCg3CrwsFT6Ze0aiqoszcC7ilNBt1l4OJYWBvYw6Y9A9wBCTrYbTSxD3lD6K8MeoUk7
-	 6m+PA5WeQY+az/K7i9yXXHMnDHUyGNjKriQXJVCGbh2YTs0zHXtlASu74POHn5hXTKw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=H4q2723a;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796764776;
+	b=YpHMUg+Se8T3lqCrgc4760VWAOO6JvgyYknJyQCxjHxo/v7blgOo7W2D4HpjSiZpzkDZ
+	 dwCXHbc9LwjbRQqI/h1YsH63zQjMIaUIUxlA+kiNmlZNK7aSkz7nbXsyyU7/ssrMmAbnF
+	 C7VgcSKG/2GjCxm1e/8h2ThgqFRm4GpO+K+o/DiDKu4SGZjJArjh6Hgb5DCw7bRWrSpiH
+	 G4Bw00gaNY/gFZynvyM+GnGRdmTSk74drhCnpnLiU+fNLFSosyx6YTUXEgmdX5AL4+Izm
+	 FH7Zmd7Yqqk04Co+/RF3JDHiPh8BM8r3x56HdIk/x/bfP2/Gqama5yDbS9YBfXkIl6g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764776;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:From:In-Reply-To:References:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=cPft3V7apHBYjptAPdFoEZgLw09eadeeRP9FvE0RBT4=;
+	b=3pVThdTXRIBbORxB9v1UcIzLMkJeHVAauYnPJlrNr2VfN8jWyOC19p19j5FuVsw7WWRZ
+	 HdHtEfKRq3mg550DZ/+YPwgwx4aA6Erw3tsxYoQTww43T2Xwx2zk5Ij0bR8DQl88LNrHa
+	 Py2e4FRCkHpe0AU0GiKyfpkRxwI/4z3XBcCfvWks+BzypgMKoLfaUuPIldmbeeh1Hecu9
+	 mJb2Jkr60+dJMzxT6OBfsdcrCq2AWUoL5vmbhI3J1l3LkSAAtZYK8ywXJxfUN/vxiDaGl
+	 l0On+xZaF3Kx+H8io9Pvxw2mreuBGBvbY7mQJuUbhP0oD7X7W3oxEXVK4kLpp5mo6HA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IYEwIsYh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8198E606A32F;
-	Tue,  8 Dec 2026 21:16:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8198E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECA4A606A32D
+	for <linux-media@vger.kernel.org>; Tue,  8 Dec 2026 21:19:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECA4A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=H4q2723a
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796764601;
-	bh=a86Agmos2yl6tQVQFGCjp/8TeL/74SBK6rSOJI7mh4E=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=H4q2723aDwygt+E8MWO5DBv62mxKvkf0TS9Agfsi+oZoS41qJvPiw8Nwo0ZBTMsAC
-	 t4EWalN6nUE8MUnzvzSuT8te+kJO6veKAA69oZoL62WTNTqVgO6MqQICwXECKoDUDK
-	 /fSODEd5DCZ3x0BgpMIatMJpK+c7pXGRnnpqWrr4+AdUb2WDHdR6WJnn69XAzukT2B
-	 GczkjpncqVFJQO4NT9WaybNYieQdxR+9N44vNGRJTetETtK6ONIzYtOFvBBrOoGM5G
-	 Hu+x7rT+1NT+N7hGLaqC1AHJTfgb+bwbeKa4ElT3a9OCorLfGaEZ6QYZtUTHhjMHwk
-	 NBvUzzcIRYjzg==
-Received: from [100.64.0.214] (unknown [100.64.0.214])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id B689117E0035;
-	Tue, 08 Dec 2026 22:16:39 +0100 (CET)
-Message-ID: <5d341fa23b85b653efff853f2d241285cfa2f86d.camel@collabora.com>
-Subject: Re: [PATCH v1 1/4] media: verisilicon: g1: rework VP8 codec
-From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: Frank Li <Frank.li@oss.nxp.com>, Benjamin Gaignard
-	 <benjamin.gaignard@collabora.com>
-Cc: p.zabel@pengutronix.de, mchehab@kernel.org, Frank.Li@nxp.com, 
-	s.hauer@pengutronix.de, kernel@pengutronix.de, festevam@gmail.com, 
-	linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, kernel@collaboar.com
-Date: Tue, 08 Dec 2026 16:16:37 -0500
-In-Reply-To: <axhjzQESlCqvTVr-@SMW015318>
-References: <20261208165810.58657-1-benjamin.gaignard@collabora.com>
-	 <20261208165810.58657-2-benjamin.gaignard@collabora.com>
-	 <axhjzQESlCqvTVr-@SMW015318>
-Autocrypt: addr=nicolas.dufresne@collabora.com; prefer-encrypt=mutual;
- keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
- /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
- cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
- CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
- abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
- nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
- AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
- smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
- AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
- iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
- ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
- bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
-Organization: Collabora Canada
-Content-Type: multipart/signed; micalg="pgp-sha512";
-	protocol="application/pgp-signature"; boundary="=-TQe7KWdvkX5fYb+4ztJt"
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IYEwIsYh
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c55725f83eeso22889266b.0
+        for <linux-media@vger.kernel.org>; Tue, 08 Dec 2026 13:19:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796764774; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iyW2wxCAczaIAYPVjhf/k8iDy6/pswupRAcuyqAPxJX8k6I26dG/QtGFHC5JieiI6m
+         A8LPcz2P5QB2VV0qVGxYwNtDXDoWyAkY3MIA0GumS2gp0tuH12W+WwImgZcZy0pXpCMW
+         /w01qKqm5bUA+YvF38WQ4QbuLVeWrMehCWlm3agbjyLOSLTYNsxvqnF6phyx4gn2f1TZ
+         4lgpWppiOMGYG8/srI2qpzYuDCd8EKVfzGRGOErL/C0paXjW1GM3KJkdVSJIy2FG+NY7
+         n/DE/+JESvRykrMcynYAnVd9cyS2mAlf2kDEv3GGQHim90O7IqAhwGfNVY8XwvLE7T4t
+         aPRQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:references:in-reply-to:from
+         :mime-version:dkim-signature;
+        bh=cPft3V7apHBYjptAPdFoEZgLw09eadeeRP9FvE0RBT4=;
+        fh=s92sSmFwWoF4jQXopFKo/komoIRIWF0jbJUb7ks1yCw=;
+        b=YsSUcWPeNYnczW7mPr+9QJ28Fu5cIGGV+pMoEtf7rVJ1JXjPUiFrigCSVLCAzxObGu
+         1dicPnWH0Vgzjv9SVoNJNj4MKy5nszb+QafOVQf/ceQZT9netmRQ7k9GuOL23RmWB1ku
+         o4s14vJuY59bLEzQ0UtzPaH8ePsfQ4HgHFYoL4givs4XgoxfGKzpKRY7lwwGsdzezTln
+         RgCyA5Y07xycZcTjW2slnlmgux29TmZKVBnT0bT2icVOw+noDfyYjZN+QRFIqSQNYBAJ
+         sc/xVSP3Mgj/iv/6qx5v4hyfD29tcGuFEE/sq3dJkvPRXDEIeIJzs/q39LucXuhmmFRU
+         oCiw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796764774; x=1797369574; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cPft3V7apHBYjptAPdFoEZgLw09eadeeRP9FvE0RBT4=;
+        b=IYEwIsYhmrfx15+83O2q3/SFRDxLBccJwE+FSaaZ2m5EVoSgH5Yd+TM2JWESmbivC1
+         4+dJlmHGHTqxYsfWGNlRUFVvqo+n5SVNag8GEK52hpKjt5bKqUk4PuG9lWHNodbxuPpL
+         dn5PPkoWCa6T5VYcep5aOSNT2tg3d7irXhJC3+TE3kyVOPQK+yVy1LKAbJJ65iSmwxe4
+         4zAIDZVxx3jUrEqMwnwasd/rkGdLZ6if4TjksdYmy5O6o5Jmm/kdU8tzZ4JrTQPH3aM/
+         Z6Ynyf35A/zScc95A6RlV8yt7vTRqiDtaxpr3Tgjbz7T0bpuC0NbouOcusxEmeSmaWoo
+         BNhw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796764774; x=1797369574;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cPft3V7apHBYjptAPdFoEZgLw09eadeeRP9FvE0RBT4=;
+        b=rbJw9J8ZdxsIVjUNTeEbCIFG7ZlfrbhENTpY1lMk6EAcyZjnSGIwaw7daptbMmV1QO
+         exC1xRNsFOedidSIVxle0Akf9lN1hVp6x3X6vB1Dlx6SBA5JFqUfbW/bICNGqCUv05lk
+         QzzydRwqTbLgSeqwnejiF1CZP/h96FwCUECHEE0wR3sWt1rdkm4yHypAMC+TW7x/LNJe
+         1PcaCtAGiuB+ai5IiOKokINPVXKFdueLYIgfvx5oH8c2Wg136qiMLGSROUh8fGsXlqho
+         QamZr3XeU0uvX/xEyMmqc/Aqr4hDXyeRtSQdKyDE308ZysAIHpAWseqUK9s8VP4AIVEC
+         /Pcg==
+X-Forwarded-Encrypted: i=1; AL+hErFJgAXTsS+xFoWSDzCLyvNdHHLQhGlAFjZJlJRz2b3MY/dz0L8mFW1hLSbUBVGgOgx6woezi3KyIrZyJQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/yoW8YCiifhhMOyiuBIsPq650p+flXT5fmu9iIH08GNYw7aYAO
+	CrpfQfPALRsob/H4WitDqgwqvzKCsWgDJOyhPnAvWHI9taCKAssLRn3M1A2gVd12Wo/rgfgMFlm
+	WmHPtOZ169LA7pQiqFYvNGCnPtd2bdygKdEjO
+X-Gm-Gg: AZFdTZesU7VU3WxIBPTMvD28qr1M2a/XPmVWwZMidNt4mwLFx4WjHjr/zd0qDb99YuP
+	gfCl4C5tROjsOmpkPtA82U2uRb7boUeAajvq0VVQni+OQy72e3R5zRG9q4/Tcu2Jw5zF08z6SfI
+	UZRBeByV43K82os/K3irkgGFCeHUwBBhW9RjPv3RSAyEqjNF6YzEPxFbfN93uCkw5o9Mvo3hf0f
+	JyhY4xLJG0w9XCLH6u/N054r0ZHInDhk82nIejMg3iLWTXIQUQr9oZVM6VFBk0eyvC/95GOl6RJ
+	fpdu7EBnXy6MTuleUujBa/f8TX0c1/FWE+4i/KD+OJVOqCXF2zAaAqB1DBi8BJUQ2TPPR9bPuHu
+	S3qGrZRPNJ+y4eOUBPT5flJqomR8LzBk8PB4k
+X-Received: by 2002:a17:906:d288:b0:c40:9839:c892 with SMTP id
+ a640c23a62f3a-c55960b65a8mr42940966b.19.1796764774048; Tue, 08 Dec 2026
+ 13:19:34 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Tue, 8 Dec 2026 13:19:33 -0800
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -91,64 +105,64 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
---=-TQe7KWdvkX5fYb+4ztJt
+From: geocausa@gmail.com
+In-Reply-To: <37ecd4c5-e768-486f-a7b3-2e8a46e4d4df@fairphone.com>
+References: <CA+7Hbh+=SOYBqqQN_z6869s54hE9QpKSr-mZ0+2EtdNG=DMPbw@mail.gmail.com>
+ <37ecd4c5-e768-486f-a7b3-2e8a46e4d4df@fairphone.com>
+Date: Tue, 8 Dec 2026 13:19:33 -0800
+X-Gm-Features: Aa3M54qcK4Phkd4234IO-IJ_2RAYr8XsAnyoq19d8vodgKIuGRW_KDK_Hw2tTgg
+Message-ID: <CA+7Hbh+3h94JoEtSfdXxrgJeVrv06+WKQFpe0qhxfEUc39zNZQ@mail.gmail.com>
+Subject: Re: Surface Pro 11 OLED: tested optional vddio for DW9800K (re:
+ [PATCH v4 0/3])
+To: griffin.kroah@fairphone.com
+Cc: sakari.ailus@linux.intel.com, git@apitzsch.eu, linux-media@vger.kernel.org, 
+	devicetree@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Le mardi 08 d=C3=A9cembre 2026 =C3=A0 14:08 -0600, Frank Li a =C3=A9crit=C2=
-=A0:
-> On Tue, Dec 08, 2026 at 05:58:07PM +0100, Benjamin Gaignard wrote:
-> > The codecs implemented for G1 hardware do not use the `hantro_reg`
-> > structure to describe registers bitflieds, unlike the codecs
-> > developed later for G2.
->=20
-> And empty line between paragraph
->=20
-> > This patch changes how hardware bitfields are described to unify
-> > the coding style across the Verisilicon driver.
-> > It also introduces a new way of programming the hardware: all values
-> > are first written to memory and then copied to the hardware in a
-> > single operation.
->=20
-> Are you sure that tolerate difference write order to register?
+Hi Griffin, Sakari and all,
 
-The ip only tolerate raster order for the register writing, this has been a
-common source of bug, similar to skipping a register, even if not useful
-for the specific codec used in the current operation.
+I have a follow-up on the runtime focus ramps in dw9719, separate
+from the optional vddio work.
 
->=20
-> > This new approach will be used in the next generation of hardware
-> > to improve performance.
->=20
-> why? I suppose should be similar if use writel_relaxed().
+I applied a small endpoint fix on top of your complete v4 series.
+It makes the park ramp reach its final step and the resume ramp
+reach the requested focus position. The ARM64 driver object built
+cleanly with W=1.
 
-I guess we don't know what we are doing, and the doc says use that only if
-you know what you are doing. But to be fair, for codec we really want to go
-the shadow buffer direction as it open up bunch of optimization, including
-programming the register in ram ahead of the completion IRQ.
+Separately, on my Snapdragon Surface Pro 11 OLED, I instrumented our
+existing board driver and checked the DW9800K register directly.
+In six runtime suspend/resume cycles it parked at 512 and restored
+479, 513 or 549 exactly, twice per position. That run used our
+board driver, not the standalone patch on v4.
 
-Nicolas
+Would you prefer that I send the endpoint fix separately, preserving
+the current park position for each actuator, and leave any DW9800K
+midpoint parking change for separate review?
 
->=20
-> Frank
->=20
-> _______________________________________________
-> Linux-rockchip mailing list
-> Linux-rockchip@lists.infradead.org
-> http://lists.infradead.org/mailman/listinfo/linux-rockchip
+Thanks,
+George
 
---=-TQe7KWdvkX5fYb+4ztJt
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-Content-Transfer-Encoding: 7bit
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaxhztQAKCRDZQZRRKWBy
-9Ce/AP47i7+4b6wY1KaBkkN7d6I06AZBUTP3Z0T7n5nKgcNajgEAwNatqhUyj2YX
-+EVIgiugqQWeQ29SyFw8SrzpFK0Y4wE=
-=sReH
------END PGP SIGNATURE-----
-
---=-TQe7KWdvkX5fYb+4ztJt--
+On Thu, 26 Nov 2026 16:10:59 +0100, Griffin Kroah-Hartman
+<griffin.kroah@fairphone.com> wrote:
+> Hello George,
+>
+> Re-sending in plaintext...
+>
+> On 11/21/26 22:46, geoca wrote:
+> > Hi Griffin, Sakari and all,
+>
+> > Would you prefer the vddio support as a separate series after the v4
+> > binding settles, or incorporated into a subsequent v4 revision?
+>
+> I'll put out a new patchset version soon enough, a solution for this
+> could be you using a tool such as B4 to list my patch series as a
+> dependency, then you could just send it out as I churn out more
+> revisions until successfully mainlined.
+> Otherwise, I only work a day a week so waiting for me to finish might
+> take a while.
+>
+> > Thanks,
+> > George
+>
+> Thanks,
+> Griffin
