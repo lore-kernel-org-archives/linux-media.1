@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.156.95
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.42.142
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796690638;
-	b=bx9b3Qh86IszISIJHAkKva2sBZN3vIPqxTUUKf4fo9jXl1BCqehSVxI66AoRIXgm/Cz2
-	 zDF4xO03I9VhxpHVKvV0bC/aSMFK2qdkE765K1fKFJ8CWngcXG8AputFoYYwvCA8fx6AD
-	 5akuUBVcCi+vEVnZ3JVyzN3Onh02KBQ/26dQ4kZnnzoxgn4AuEJX5ickBQBbr0IXSunTH
-	 PsnFup6EGqLERZWrgdV2V8ton6O35YTbZ9lBrftKleeg+czMQ6WpORvKICSKeWXIj8/Ca
-	 NXs4nAMAqlNMVC40Yc09WnXVwSplunBp49a0ikUhsS9SQ46UkW9LiCRtv/4kJlCLRJA==
+	b=LlCvJ5g3WzyAo37Tqx29UKafu6eGqhqExNKFjeC/Zy/EChYTADzeGAQhmbXnp15nEZ4A
+	 1TNyJQYSi/KHSR/zQlxD173TxpgtZj4I9j5yvZaZBlu9jW+Y1wp6/BTTqhyDLqw2Sa5jD
+	 rFIV2lnAl86TUP72OwB2nBzQdvQetWtmwl3w3s6mumpn/PQnSFMTU5Omnb2CgJM6oYLkc
+	 nG6sEYF84XZyOp4UdjSd1TCy2N7B2L5Hg5Vdt63oq7Fm+QpQVy0rJEpJX7zupa+Vnd09T
+	 VhDlzFSYZwfeVLeWKPJUknnnnJSYDZN1Faz6DgH2ggR9IfTBdR381qW6j7OqJ7kSLLg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796690638;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
@@ -24,54 +24,54 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=eTOkhUzU8oJFoiQkX0kiGdJB2NfvHo2lv+M/9DNVfW8=;
-	b=cgAF4G+4CS9nm3GlHF1i9oBpy2456eZRhhQfNKxdFocA0DaHqFWCkp9/gfP2cyYAXabx
-	 6nG1P3i2O4Byj7Z0X7WNUcBsH+ZVsXBsV7mjrxxn3R9cMhuPjy4EHfkHezaHxAIU46JMO
-	 AFv59DFBTib1Im/MGH533/XkiZv1Cc4AIscMUU9dXM2VQ0JqG/KwTlyfzbah5RbNqzsLM
-	 W03Q/+d345R5CcdreoKvtKs57pnkyEcnXUKf5TRf/38cTSeBIO4TTSVVp/KeIoPZP/pEe
-	 +w/PB+DXL00Z1WHoVS+cIcnrg9bE0p6tF5+NVoQzjB/SguctEkjJTAHxnDYOohSehTg==
+	bh=qSjr+XbkAd7y9jC4COjBRF0bPo5OdPKN4tNgrUEUM9M=;
+	b=KobEHQHji5MtxddVXBzkM4h0bVTZY8mZhXKcY4ZeqX+Eda3bsC5LA+nocC1WVrzzhybk
+	 fZTUy1XD/ZPFlt4iOd1vJilZ9+UJfl0MHQf8pOj6RFzWKESAfpI4vzeaeYHpmw5ttmasB
+	 H3rifj/kgsH7BsW9p0N20Etmh7tjvU4KQVbWSyZnvsMyAy5gquxkzPSLB4AwVy8fdKzR8
+	 ppJJWXh73PwOiwEwd8/zOYjw4JhtHzhGVVI0ibgN5N4H4ASlh1bxrw4/zORrQyd9kd4Zs
+	 sNoyRedY61+60FKjtm8H1UdrPFtY0alMY070G2zxFO4Xx+BCY9ymddHD3v4WlTboQOQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chipsnmedia.com;
 	spf=fail smtp.mailfrom=chipsnmedia.com;
-	dkim=pass header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=qS3XQaCx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.156.95
-Received: from PUWP216CU001.outbound.protection.outlook.com (mail-koreasouthazon11020095.outbound.protection.outlook.com [52.101.156.95])
+	dkim=pass header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=i3rLEWxO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.42.142
+Received: from SLXP216CU001.outbound.protection.outlook.com (mail-koreacentralazon11021142.outbound.protection.outlook.com [40.107.42.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88733606A6A6;
-	Tue,  8 Dec 2026 00:43:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88733606A6A6
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2665606A6BB;
+	Tue,  8 Dec 2026 00:43:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2665606A6BB
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chipsnmedia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=chipsnmedia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=qS3XQaCx
+	dkim=pass (2048-bit key, unprotected) header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=i3rLEWxO
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jU34EKkjKXv2YIDcQgkQ3qbJJ/dOP3KyBpntJeeMh4jSJxLhyA80CvK2Np45oW0WghDrH/JRWymAzLKGMaHKiifBoFfJyneIBeELIU1P+l8MIjKe9c+wG4TICr/RRz3xYkpK0kE0VspJ95XvjZ3fYuffZLRJcWbqihhc2n3vjID/AnDgI8FAkH1ncXtPQQ/CSMGOive0yQL495ZM03T1EaeoB37rwhzYijkAmimtdCvZnjNi+y6SUCe4O8Q0WKYWK/d38gVcIA4GCE5w9gO4M+ZjQbLkotgpoZ0cg3Oo4ssHv95uPL+l5r5jJbMNRNLnLLa8bWOxXy5LXURG8mZ5GA==
+ b=p/iacAenCzkyjfWP84MzT2fRxIqzLQyMF4L7VCmCf0wZhHblnltFJXUymHNTc3v+A321bq9xNMYpaTvvtewYAU8kyWAiwx9XlAGbaxAk4wQf3CiRUC7UeHyODvgWdPbzhs3tv677AWv0gF8BoYNTL7UH+mX+1cG+5sA1iwUWEOS74lCm1fWqX3TuW6P6Si4bDRb9ZMJlH8Fi/MaMY5JAqDKLbxv+jtR9VNlndy6ncEbLcp0w3QJKzpLwyj1hJg/XzqRFmdRhaiwKFg7BA5G+UNU0Ne1NZWM47atflBz8SXJ9mZKV2BHiNSmgG+8ldkxcHNLGZhc25yA2eXAzJB8Wkg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=eTOkhUzU8oJFoiQkX0kiGdJB2NfvHo2lv+M/9DNVfW8=;
- b=SQyiZMCMOUvYaArOhFIEYuoro/r84EwoKayzblok7ZSWRZbw2/LzH1JtuMmSmyBiQbs4bf3pkvf3j2+JwRd3UmGM+aFREhjc+hsR9/hEWFg3Wh3+krqLhiWZdSyuSX3Ph4B0KfqGZWhsZDi/8xrKYOFx7wVXdjsZaQ/9uFmBvMtTR2pMwgmjieKzQHt10WxlS8Wc6GdqLrokxBuZhW89svi4pDHc0VC4hNynqGFDFQRyiQ5tXKIR7zVBuqWrgHzodztAGOh/iK8lUa2JBAGx3I/r62Ehr91/Sj2Zp7O7qhWOoucX4KfbQ0ykstuSOj5G56rq37lCZcUxDPMwM1TrPw==
+ bh=qSjr+XbkAd7y9jC4COjBRF0bPo5OdPKN4tNgrUEUM9M=;
+ b=CauUbx5KPVAcf0AXF1ZKY2XS1cilsB+cRMVfhUeNMTRS3N0PCXiSAGXseBd9WsqHfJhcmOUf8N94oYgwTXzUh9fK+VHxmrEcFB6RMo8Dn5FAkezjXF5ItoHkOgl7U/1rSfqiNDvGFD4Wc3Q3DMxWvGayaqizYSkforH4RxfODyrd5ip4FQlZIfv6ardRU8wI8ZgDTpoil+/mM37mzymRW2AyJiPJQESp1a4Ajk317LM0thLKIi0c9bYOqAhqC5/HlwbQS1/NAD0Q3Q/2YsYzuwbqyX7vcJwDqSPv/8QgqMwnR5U0bh1gRjUi5267VtGtBoWeURhObY8Xlp6BLOXMrg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=chipsnmedia.com; dmarc=pass action=none
  header.from=chipsnmedia.com; dkim=pass header.d=chipsnmedia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chipsnmedia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=eTOkhUzU8oJFoiQkX0kiGdJB2NfvHo2lv+M/9DNVfW8=;
- b=qS3XQaCx8W+IKIQQ2eKZIaqovRW/nVESFW2d9Mh8MQrp2Yw0EbpIBmFpryUrDZYJlzYqM8nMjDJKSz9JjB+OQHqqu1gqR/G9vDMY8/ebtlqg9bNmf9WkPsxtrG48isAD9Hbwmczjxii6Ue99vox2e6+J3ma2qkdeDqMS9UH4TaHei+Up/fkt3I3c3uJQMos46dxNBY/pM8B2Ftq8NTV/dJSjUKHs8CSDqywvKkReX3ak+Xziv66PDlaKxmD9NP/up4P7uDQw0rMA/7WZeLVTmLg7lIUa6bJhculIFBplyFHZFEAa9SxrZCfc8yk7h989cohvAP8JujVuiA49xiZ30g==
+ bh=qSjr+XbkAd7y9jC4COjBRF0bPo5OdPKN4tNgrUEUM9M=;
+ b=i3rLEWxOOGh4Zh/h2a9CtHsCGa/7HjZQFWBp/uNo4gRzRkDL0N1iOatuhxgKlfGXg7FSm9SwXtyHzJh/DbThB6TYn/b/n+ENE5tU3K8M4UKL6ZyJxYubc7Ded0Zt7q6RYHabLEU8c3gIIGqEZrONzLV3+KyOiV8Em62hsMYVrwFp7rqzvSTSEdEdPLS3K/yolwaauKVWNzGNmftduszjVckaST5YQpuPMA0lcK48LBgV9UpNRoD3IWFKP4iS/4j3Jz7LMDKokb8sdifkp6dtwpICYUxT0Lk+CH3ZhmpG8ociqJwHYJRo47nE9TQ5I3jeKt+RH6C/5LNDVXz/fC2jCw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=chipsnmedia.com;
 Received: from SL2P216MB2441.KORP216.PROD.OUTLOOK.COM (2603:1096:101:1b9::8)
  by SE2P216MB2851.KORP216.PROD.OUTLOOK.COM (2603:1096:101:28e::8) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 00:43:48 +0000
+ 2026 00:43:47 +0000
 Received: from SL2P216MB2441.KORP216.PROD.OUTLOOK.COM
  ([fe80::f234:3bc6:9197:8232]) by SL2P216MB2441.KORP216.PROD.OUTLOOK.COM
  ([fe80::f234:3bc6:9197:8232%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 00:43:48 +0000
+ 00:43:47 +0000
 From: Nas Chung <nas.chung@chipsnmedia.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Hans Verkuil <hverkuil@kernel.org>,
@@ -93,9 +93,9 @@ Cc: linux-media@vger.kernel.org,
 	Jackson Lee <jackson.lee@chipsnmedia.com>,
 	lafley.kim@chipsnmedia.com,
 	Nas Chung <nas.chung@chipsnmedia.com>
-Subject: [PATCH v9 11/11] arm64: dts: imx95-19x19-evk: Enable video codec
-Date: Tue,  8 Dec 2026 09:43:23 +0900
-Message-ID: <b9df11eee11a3794ba8b8dc5d968630c36733a8d.1796632836.git.nas.chung@chipsnmedia.com>
+Subject: [PATCH v9 09/11] media: chips-media: wave6: Add Wave6 thermal cooling device
+Date: Tue,  8 Dec 2026 09:43:21 +0900
+Message-ID: <f3ab8eea516504ab9e527ce22ef8ba812f2ecb8a.1796632836.git.nas.chung@chipsnmedia.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796632836.git.nas.chung@chipsnmedia.com>
 References: <cover.1796632836.git.nas.chung@chipsnmedia.com>
@@ -115,92 +115,328 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SL2P216MB2441:EE_|SE2P216MB2851:EE_
-X-MS-Office365-Filtering-Correlation-Id: 73fa2a66-1173-499a-a5f5-08df54c45277
+X-MS-Office365-Filtering-Correlation-Id: bba1ad3a-fef9-42ab-0f4d-08df54c451db
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|52116014|38350700014|10067099003|261102123227099003|56012099006|261021121427099003|261009223027099003|22082099003|18002099003;
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|52116014|38350700014|10067099003|261102123227099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261009223027099003|22082099003|18002099003;
 X-Microsoft-Antispam-Message-Info:
-	DiXfFmQM4e0YkjIbzn7zKlxD+C8++SSDvQsfedyH40FtjEIgfEhfl+KucsOHrpm0nswQXCr3r16CDhengBtE+y+5fftF9zENh5pWX1nuSOci9d+9K44CnqJgUnJfTAD7N9mTX2sF6tsjeaPW7lKZKKrwjD+bxwQxBX2JM69aPk6QO13WZJvauHhVnbZr6zkX/sPmT84uwqBMsYS8CBKUM244uesD44p5D2lclwWYTByr71EANQ03KOocFauRaefhk5quqHkwSP/N1zXSVHGWAoiiRCqL/HW7zFFVcI6r6dufrxFnaM8tOOEIrZkLtDCH52vxh/3d/JDZ1jBsrm6leXFBLuKdATdVft86Dvm5zeUXWDQIms9kUUUk5y3TAtJoTwxn1NrtDERdsoTRIOrn5cn6BumJvYC6PFVhcHJakE/5MizLF1lHZn0gzO7PLcvy2Wqv4VZknV483hLGe14j0k4zV2qME+irLmMfrNClKLXQj5fUbmMR6enNxEqpwKHDhy/aFF66l1jhqTUv2LIim6jUOCWCRd2JWsTC7IQE/4Y0+x7XoXtiugoVqczT4j4xdxJYh3ulIJ9QZnWZ25pyCBvxRdkh6uO8irAmWJOf4QmMW+BH3nf0+zjVC7gMrY5fBA0/P8y5PxIj+kQz1PcU/BkE/Yz5WdSMy6sJGIrS/fkLqsXO1bhm2pMHhbwyrqrYPsQ08aKOR72DThlwglt7H+3WGTelntBw/2R5odiBoeI=
+	lVg1gH+COVyUnmjhQBa/55oG+RgA+O0rWYZnteUW6kcfaGYBuTjSSt97YIG8ATuTaJLHpsh/z6LHIfsxUqczQT75eGFq2C7fHYO1M6BaEk2/vzEs/PvTnkJKDMVZ7iJqPUbUJMj6KDGlUvfybZK564Xff1EJwwqjsqCIm4EOd1GX0vM2nNVvpKUO9GDAK/SKMZTmQK6hdYhJ3zTwEclP8IpFkaeqz59pFgoQ1YdX39vCUZakGKa8F4QPJTds55ngli2d1hbfQGynb6FXN47UV2/MjuvtxIt9npEtSHbgqv1VR9q9UBmVeMd0d6nsZmsYXU7XqV5ks1yVvab2UWXiYKNMjBqFIN3JDIx89i+UCQJhSEQXPRPLFTP1ww5jnlB5qw1jr0633dFeRdGPv0J7mUIRkuzI3vOSgr3HRTWsFt0KQAi8BSrZ5O/9XBJXtH3XwOLNJYDFOgPeSwiervHxpIWcl3MZniG8gTNGioS8Fvp++rXHKp4579F9YwY6c/dlsnLiLowv4a41xWEO81hXNrL2pXaVGPAWOK+a4mDThaT67SO2vVTeHhprv4nBbiszmVuA8yjTbARRRB0D3IIpXWy2Cs7Kfjao+jd5CuYEgp/AMIP/HR4TkIFBTiL8Nn5RdKgnOPQj58Mfd0HYshuE2kM+g8aotBT/7iAEOk68zlddu64fhA20ZknA7ge9eSUdfWAFLlxkbXtBs2y3ehLOZC5HPjuad6Aj596HBVbBda4=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SL2P216MB2441.KORP216.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(52116014)(38350700014)(10067099003)(261102123227099003)(56012099006)(261021121427099003)(261009223027099003)(22082099003)(18002099003);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SL2P216MB2441.KORP216.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(52116014)(38350700014)(10067099003)(261102123227099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261009223027099003)(22082099003)(18002099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?tmxQV0gTBw4h/NsUioVts+s+OujBuiiSsv/U8+gadwIyvcQiWE62YJlcNxQq?=
- =?us-ascii?Q?9RC4Kaw/lrx9XEhwkDgHJVGfIw6MRP7JgzhrU5NX3ycB9yuN9timhQSCXNCf?=
- =?us-ascii?Q?/HYCuyYHTZXdls94RC0K7yKl7DUfCrYLk34lPWBgyuWBe5NMhnc9IxXN5Dc0?=
- =?us-ascii?Q?yI2Rg/lQbh23ZrvsX6GNxaRRUEL9YgpT2kCY4CbRVgzfFyOGE42MrCvobQgD?=
- =?us-ascii?Q?Ix2JJ7IsEAbef3HfjHcvJomUKk8tHb+wGeaO7Uy9KbqVBIvhldBPxhnEN2/N?=
- =?us-ascii?Q?RPYoxm218GNF4LTLv5aER6/tRv0nRFogJzFF/ID6OXLkuiWT5vDlgzwj07bb?=
- =?us-ascii?Q?MWjAm6T/6uKA7WiZ/J1HtWp3kD2zKAayB5Fe4NN0Mv6yyWXq11LIVLtTwrOn?=
- =?us-ascii?Q?XEr1taF6zeJN9A//cr+2FmxumosByQyFbqVmNnoigmwI1IAXdcw/IRxMh4Hf?=
- =?us-ascii?Q?C827g2z4Ir/xelZVmzssg9YB+/ePDwgvAkYmP5qoBq7RqXAMw50pXkcO0Ccf?=
- =?us-ascii?Q?ujCrhGAL+7FiVsL3fVtTlrBj5KMDS1uqok4P8mOVcbWvDpe1wgo+kgFsr58g?=
- =?us-ascii?Q?MIfBR8qFDmkzYivJR/COUEcQPZaC15iYg8Hxzs+EnNaLdbW2MHslmwSR50AK?=
- =?us-ascii?Q?bKmjbvS2DzKL23pSFiZF9QI/wjRkjOEUCqCZWAVITVZS55hBih3PcqtYj2pk?=
- =?us-ascii?Q?EZaFlvS8izvIQenIofqRMxQTTgHqW+2fVPNompWqmJrb0+ovWvJQP95IY+rz?=
- =?us-ascii?Q?2AN7F8c1nu4y79NmwOa0iGQ+we3FKajWlUdlfU8CUMb2aAl4wfdA/B7m6yBg?=
- =?us-ascii?Q?nmphmv8VUeB514GOODmnepfGr1mZKgMfMOM8c4SiQr6BykSXlz8Ap+p8KKBP?=
- =?us-ascii?Q?2rolmgpWKOZyAP1LkXhP1qcsQKMh+HJ/8ft9khrWKiQBl1wI7uWn5xb8I2uD?=
- =?us-ascii?Q?qVzBF5D4kbv/qcmPojIvBcfaV+9dhTH/6FIQkcQvwq46bmEs1moH3vEV38AU?=
- =?us-ascii?Q?PI/hxkdAmoOCtiIYcHBTjfva/eKi04eBDmxQqXB3BGk/+aOqIIVsD93A8+y/?=
- =?us-ascii?Q?2Phdfkjieu91t4aBw+UC6FQC0eux8tIiBUbIymRx/JCcEACYprIqFUb+4dmm?=
- =?us-ascii?Q?UG+U24xoSeWw4999vN3ll/C471X87m1mK9Es/rb06nywZo3LZbkNMNbd9y8c?=
- =?us-ascii?Q?G8hc+V4umr+pZ6vOJn4aBAWPZoVeDEXc0Y4VhsXmtHS26Eic3DGXET+P1Zf8?=
- =?us-ascii?Q?EJpxZ47ku1j90VqLhqSxDvwdXrFaw5/uhZVbENprjaFuqhhacva3wYMpB2/a?=
- =?us-ascii?Q?Nl+NY2EAL96Cw2IDvQtlZZfh91QIqayCwtzJF+dA3CnumkaQ1J80thkXWr2h?=
- =?us-ascii?Q?Dt3+pA61bm0gTYnOIucTYfUoAGxpmT/tVdQnj61dDnBC7c2n8T41s7cV6HiF?=
- =?us-ascii?Q?k0op1MZsxICgy0TxuSoJOHuGBF4jt3F6Dq9Jo9p6Xs2zNXuqDIWXZYif/icl?=
- =?us-ascii?Q?YWR9jp9TGeXhj5NxUOi5OPaI3XYx1GPA/I4MTxSiaQJ+j+FqdBD64lwdr+V+?=
- =?us-ascii?Q?YVzS5tJcpnmF5nBrXqU1Hk9OfjZqRkgDGtJZK3Rdw3yVw3+HS3rLRvW1s3BL?=
- =?us-ascii?Q?ZtM+k8W/QONaWBZ4yFidK12S/iros8yU9AmrQkzKCIWu5ItoySFO4mRKo1L5?=
- =?us-ascii?Q?SsiYU7o+WDPJDNR9mVsL6ArB2u+J4Hmv0mNJQ6MLDjgAgOhhG2kx8zkdqsT5?=
- =?us-ascii?Q?lGXPIMFUT9Pyc1B1UVc5kTaG8JbRLog=3D?=
+	=?us-ascii?Q?Tt7aInuqAaYAsnRnXyNWpU4Rd9tTI2pTJBwM9zeoUfP8JVao+WBKmuM7V9d4?=
+ =?us-ascii?Q?e8i3MndTuIfW8VeXhJQurHYqE6RMZguUHTY18XiFdnut1XIZCNwE52t7sugn?=
+ =?us-ascii?Q?7JEGhDgXq6QRwlsHPgIr847Yq9AZQwvNp5vNgy7zcXQxPQP625+vX0ndjiHq?=
+ =?us-ascii?Q?r+Fk6KUOp6MzsT0iuOLkojV/uw1Oi94+/ljb68QoIdbtEZW/WqWtWDFYkE5m?=
+ =?us-ascii?Q?g6MpyueS/bqHJADubH5hWdglYcYGsZ/lWCoGmFzoh7/d7u3XMnZSuY1HPc8m?=
+ =?us-ascii?Q?EvfoJGia5L+8t8Iu+LI9FZV0UE88H61u5P2Cc6sC+9rn6PuihCOE1MDNuZYE?=
+ =?us-ascii?Q?X6aovXaRxMMQgOPH1rP0MnQKBZ+8dnxnG3owH5j5EuBZ7oaNJ2W/Fra/oqA2?=
+ =?us-ascii?Q?ieLOlrNRwDqjBXa2s40RB5qe/C0Qt33i2d1kVK3nYDP6D+dBMgOXdLFubpyX?=
+ =?us-ascii?Q?fBHvcu4URVJAqrML3Iz4VaiWqu01CFjTQxM5aKPrFNcWaNJwAtAJNqBwhj2x?=
+ =?us-ascii?Q?KVCfFarPgy70QnrD7I/Zu/S5pO5QRl4Gd0vdNZun/PAHdkaUujR+r9eQ5Dbm?=
+ =?us-ascii?Q?L61oNmHWDjzuJkF8w7xTGfKDeBGK7dxiI9nydgTPoDXmdTFUEr8yzGBBQKmC?=
+ =?us-ascii?Q?ywx/Va+R69wTBkMZRyaEP1Tne9NrduEV0uc2Sy4CWFRXijz5DQiIR4wXsOer?=
+ =?us-ascii?Q?WcrOH+yDI4zMir9lV8e69aPbMASn+kAPiYORUnD3kgJNj+9VUxx5CBFYw41n?=
+ =?us-ascii?Q?Ok8XBOtKXkxFK9kUtBwJESa2/DVWLAZFUUFARCLToY/bwMVuN3w2Yh+VXY7H?=
+ =?us-ascii?Q?v/UezoWSLh+qwVoP77ON+DKFSLQarbPx8t+2ZZnEWUHjZkdplz5/cLr13HgV?=
+ =?us-ascii?Q?y/2LP3uyVNIrVKI/TvE0Oh0x+D8rH4ZN3B1WvU1FkOXhVIxr3IVxUFKUNgBi?=
+ =?us-ascii?Q?RgS/9SYo/FHg46WwMwmOGUA+OTdgmmt47mHIiaj/yqSv1eMTFt78Nu8iTkjd?=
+ =?us-ascii?Q?LdwgxhpU3bvLoAjkzmihm7JOAl4Q7qMAvlVsq5e9+XwsH5re3SnhLDvLkp04?=
+ =?us-ascii?Q?WvXDmui96Y5x9QTZ5vcEnlepLNp83xsr/9VdirTKENxoKBez64f0HsW7PGty?=
+ =?us-ascii?Q?iiypylTnIxHoPUJLhVflmIrqXnS5/xk+rPZlCcXG7VjtLtJN3d9SoRhOXVdO?=
+ =?us-ascii?Q?RUtCkvNZ3zMty3BCtZRYzoyuWnFLjIYy4bYb/PoERmUsb3m2x0YB5F01oT2n?=
+ =?us-ascii?Q?8mpXZV2atGaxlzh7Qv2+f1zkdMvTrqFziREAMZ826Hh9LK6qXWnygZDsLFdK?=
+ =?us-ascii?Q?74e8bxKVluJpXGnGBH2/wwxEOGHL0LgTi/9s5u2nZt2d4Pu2nqoAtQFglgpB?=
+ =?us-ascii?Q?BJ+NkJG6XX0wU46CftM8xXE9CQr3MP/oYJkTdBBopmQRjYIf1QkFNO+sQvwa?=
+ =?us-ascii?Q?4ISB8xzGvuf82DPQvvhfCdOT2r2mhSTof9inxvHfXCErKkowgiRaSssFeqBJ?=
+ =?us-ascii?Q?Fu9yC8zUWMLhU3FOpvJgPrtLlQJ9TeEWzkMMFN0YwMsLFIXbEDWFKMKAMENq?=
+ =?us-ascii?Q?5ZSrFyA6LFVq3/mknd0zLnkmylj39tyOsuQpgGb29F8oieh0FYdAMnyx2eGP?=
+ =?us-ascii?Q?wW7AwgBiVS+LpzoLG6TEZ/FfgO0h8mTNzbXJpg9DUon+tv/GcWAo4j3J+kL1?=
+ =?us-ascii?Q?bBKMbpx2y5KgV12wSkkohdDXu1asWlF4gy7ioNUgJCxuTuJVcoOJmSeS8e+Y?=
+ =?us-ascii?Q?Uy8EZo4QrLpZgwzc9sd7XayOlM0MafA=3D?=
 X-OriginatorOrg: chipsnmedia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 73fa2a66-1173-499a-a5f5-08df54c45277
+X-MS-Exchange-CrossTenant-Network-Message-Id: bba1ad3a-fef9-42ab-0f4d-08df54c451db
 X-MS-Exchange-CrossTenant-AuthSource: SL2P216MB2441.KORP216.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 00:43:48.5519
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 00:43:47.4771
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 4d70c8e9-142b-4389-b7f2-fa8a3c68c467
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: kO3KiM7twszi0sqaeUHyAqRXiqRZkEm75qmnmeuE5eT9SNlXP8vcsmrvzgW7BFIZodSLa+yCsqri+KCcfYPjiD+iXm99Gt1yP6E/RESNMes=
+X-MS-Exchange-CrossTenant-UserPrincipalName: yjhisxqly8r7//0D30kmWI2/C00dd2ZJIWY5ticnCqDmJBGHr+PMXetei7AwRB2189C8wod6zuXjdX9LyhIvZOFebjLl6O+oRVpyPSzhoSo=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SE2P216MB2851
 
-Reserve 1 MiB at 0xa0000000 for the Wave6 firmware code and enable the
-video codec.
+Add a thermal cooling device for the Wave6 VPU, so the thermal
+framework can lower the VPU performance state when the SoC gets hot.
 
+The control driver registers the cooling device on its device tree
+node. The cooling states are built from the OPP table of the "perf"
+power domain.
+
+Tested-by: Ming Qian <ming.qian@oss.nxp.com>
+Tested-by: Marek Vasut <marek.vasut@mailbox.org>
 Signed-off-by: Nas Chung <nas.chung@chipsnmedia.com>
 ---
- arch/arm64/boot/dts/freescale/imx95-19x19-evk.dts | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../media/platform/chips-media/wave6/Makefile |   1 +
+ .../chips-media/wave6/wave6-vpu-thermal.c     | 133 ++++++++++++++++++
+ .../chips-media/wave6/wave6-vpu-thermal.h     |  24 ++++
+ .../platform/chips-media/wave6/wave6-vpu.c    |  22 +++
+ .../platform/chips-media/wave6/wave6-vpu.h    |   3 +
+ 5 files changed, 183 insertions(+)
+ create mode 100644 drivers/media/platform/chips-media/wave6/wave6-vpu-thermal.c
+ create mode 100644 drivers/media/platform/chips-media/wave6/wave6-vpu-thermal.h
 
-diff --git a/arch/arm64/boot/dts/freescale/imx95-19x19-evk.dts b/arch/arm64/boot/dts/freescale/imx95-19x19-evk.dts
-index 47ed0ef67611..a15d5b471708 100644
---- a/arch/arm64/boot/dts/freescale/imx95-19x19-evk.dts
-+++ b/arch/arm64/boot/dts/freescale/imx95-19x19-evk.dts
-@@ -143,6 +143,11 @@ vdev0buffer: vdev0buffer@88020000 {
- 			reg = <0 0x88020000 0 0x100000>;
- 			no-map;
- 		};
-+
-+		vpu_boot: memory@a0000000 {
-+			reg = <0 0xa0000000 0 0x100000>;
-+			no-map;
-+		};
- 	};
+diff --git a/drivers/media/platform/chips-media/wave6/Makefile b/drivers/media/platform/chips-media/wave6/Makefile
+index 426af279af6f..4bdf51c58f46 100644
+--- a/drivers/media/platform/chips-media/wave6/Makefile
++++ b/drivers/media/platform/chips-media/wave6/Makefile
+@@ -4,6 +4,7 @@
+ CFLAGS_wave6-vpu-core.o := -I$(src)
  
- 	flexcan1_phy: can-phy0 {
-@@ -1225,3 +1230,8 @@ &tpm6 {
- 	pinctrl-0 = <&pinctrl_tpm6>;
- 	status = "okay";
- };
+ wave6-objs += wave6-vpu.o \
++	      wave6-vpu-thermal.o \
+ 	      wave6-vpu-core.o \
+ 	      wave6-vpu-v4l2.o \
+ 	      wave6-vpu-dbg.o \
+diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpu-thermal.c b/drivers/media/platform/chips-media/wave6/wave6-vpu-thermal.c
+new file mode 100644
+index 000000000000..a952fbfdfdf7
+--- /dev/null
++++ b/drivers/media/platform/chips-media/wave6/wave6-vpu-thermal.c
+@@ -0,0 +1,133 @@
++// SPDX-License-Identifier: (GPL-2.0 OR BSD-3-Clause)
++/*
++ * Wave6 series multi-standard codec IP - wave6 thermal cooling interface
++ *
++ * Copyright (C) 2026 CHIPS&MEDIA INC
++ *
++ */
 +
-+&vpu {
-+	memory-region = <&vpu_boot>;
-+	status = "okay";
++#include <linux/pm_domain.h>
++#include <linux/pm_opp.h>
++#include <linux/units.h>
++
++#include "wave6-vpu-thermal.h"
++
++static int wave6_vpu_thermal_cooling_update(struct vpu_thermal_cooling *thermal,
++					    int state)
++{
++	unsigned int level;
++	int ret;
++
++	level = thermal->level_table[state];
++	dev_dbg(thermal->dev, "receive cooling state: %d, new perf level %u\n",
++		state, level);
++
++	ret = dev_pm_genpd_set_performance_state(thermal->dev, level);
++	if (ret) {
++		dev_err(thermal->dev, "failed to set perf to %u, ret = %d\n",
++			level, ret);
++		return ret;
++	}
++
++	return 0;
++}
++
++static int wave6_vpu_cooling_get_max_state(struct thermal_cooling_device *cdev,
++					   unsigned long *state)
++{
++	struct vpu_thermal_cooling *thermal = cdev->devdata;
++
++	*state = thermal->thermal_max;
++
++	return 0;
++}
++
++static int wave6_vpu_cooling_get_cur_state(struct thermal_cooling_device *cdev,
++					   unsigned long *state)
++{
++	struct vpu_thermal_cooling *thermal = cdev->devdata;
++
++	*state = thermal->thermal_event;
++
++	return 0;
++}
++
++static int wave6_vpu_cooling_set_cur_state(struct thermal_cooling_device *cdev,
++					   unsigned long state)
++{
++	struct vpu_thermal_cooling *thermal = cdev->devdata;
++	int ret;
++
++	ret = wave6_vpu_thermal_cooling_update(thermal, state);
++	if (ret)
++		return ret;
++
++	thermal->thermal_event = state;
++
++	return 0;
++}
++
++static const struct thermal_cooling_device_ops wave6_cooling_ops = {
++	.get_max_state = wave6_vpu_cooling_get_max_state,
++	.get_cur_state = wave6_vpu_cooling_get_cur_state,
++	.set_cur_state = wave6_vpu_cooling_set_cur_state,
 +};
++
++int wave6_vpu_cooling_init(struct device *dev, struct vpu_thermal_cooling *thermal)
++{
++	unsigned long freq = ULONG_MAX;
++	int num_opps;
++
++	if (WARN_ON(!thermal || !thermal->dev))
++		return -EINVAL;
++
++	num_opps = dev_pm_opp_get_opp_count(thermal->dev);
++	if (num_opps < 0) {
++		dev_err(thermal->dev, "fail to get pm opp count, ret = %d\n", num_opps);
++		return num_opps;
++	}
++	if (num_opps == 0) {
++		dev_err(thermal->dev, "no OPP entries found\n");
++		return -ENODEV;
++	}
++
++	thermal->level_table = devm_kcalloc(dev, num_opps,
++					    sizeof(*thermal->level_table),
++					    GFP_KERNEL);
++	if (!thermal->level_table)
++		return -ENOMEM;
++
++	for (int i = 0; i < num_opps; i++, freq--) {
++		struct dev_pm_opp *opp;
++		unsigned int level;
++
++		opp = dev_pm_opp_find_freq_floor(thermal->dev, &freq);
++		if (IS_ERR(opp))
++			break;
++
++		level = dev_pm_opp_get_level(opp);
++		dev_pm_opp_put(opp);
++
++		dev_dbg(thermal->dev, "[%d] = %lu, level %u\n", i, freq, level);
++		if (freq < 100 * HZ_PER_MHZ)
++			break;
++
++		thermal->level_table[i] = level;
++		thermal->thermal_max = i;
++	}
++
++	if (!thermal->thermal_max)
++		return -EINVAL;
++
++	thermal->thermal_event = 0;
++	thermal->cooling = devm_thermal_of_child_cooling_device_register(dev,
++									 dev->of_node,
++									 dev_name(thermal->dev),
++									 thermal,
++									 &wave6_cooling_ops);
++	if (IS_ERR(thermal->cooling))
++		return dev_err_probe(dev, PTR_ERR(thermal->cooling),
++				     "register cooling device failed\n");
++
++	return 0;
++}
+diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpu-thermal.h b/drivers/media/platform/chips-media/wave6/wave6-vpu-thermal.h
+new file mode 100644
+index 000000000000..35377a104aca
+--- /dev/null
++++ b/drivers/media/platform/chips-media/wave6/wave6-vpu-thermal.h
+@@ -0,0 +1,24 @@
++/* SPDX-License-Identifier: (GPL-2.0 OR BSD-3-Clause) */
++/*
++ * Wave6 series multi-standard codec IP - wave6 thermal cooling interface
++ *
++ * Copyright (C) 2026 CHIPS&MEDIA INC
++ *
++ */
++
++#ifndef __WAVE6_VPU_THERMAL_H__
++#define __WAVE6_VPU_THERMAL_H__
++
++#include <linux/thermal.h>
++
++struct vpu_thermal_cooling {
++	struct device *dev;
++	int thermal_event;
++	int thermal_max;
++	struct thermal_cooling_device *cooling;
++	unsigned int *level_table;
++};
++
++int wave6_vpu_cooling_init(struct device *dev, struct vpu_thermal_cooling *thermal);
++
++#endif /* __WAVE6_VPU_THERMAL_H__ */
+diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpu.c b/drivers/media/platform/chips-media/wave6/wave6-vpu.c
+index 42b14772bcb4..7666e8dfa12d 100644
+--- a/drivers/media/platform/chips-media/wave6/wave6-vpu.c
++++ b/drivers/media/platform/chips-media/wave6/wave6-vpu.c
+@@ -605,6 +605,21 @@ static int wave6_vpu_attach_pm_domains(struct wave6_vpu_device *vpu)
+ 	return 0;
+ }
+ 
++static struct device *wave6_vpu_get_performance_dev(struct wave6_vpu_device *vpu)
++{
++	int index;
++
++	if (!vpu->num_pm_domains)
++		return vpu->dev;
++
++	index = of_property_match_string(vpu->dev->of_node,
++					 "power-domain-names", "perf");
++	if (index < 0 || index >= vpu->num_pm_domains)
++		return NULL;
++
++	return vpu->pd_list->pd_devs[index];
++}
++
+ static int wave6_vpu_probe(struct platform_device *pdev)
+ {
+ 	const struct wave6_vpu_resource *res;
+@@ -691,6 +706,13 @@ static int wave6_vpu_probe(struct platform_device *pdev)
+ 		}
+ 	}
+ 
++	vpu->thermal.dev = wave6_vpu_get_performance_dev(vpu);
++	if (vpu->thermal.dev) {
++		ret = wave6_vpu_cooling_init(vpu->dev, &vpu->thermal);
++		if (ret)
++			dev_err(&pdev->dev, "failed to initialize thermal cooling, %d\n", ret);
++	}
++
+ 	wave6_vpu_allocate_work_buffers(vpu);
+ 
+ 	init_completion(&vpu->fw_done);
+diff --git a/drivers/media/platform/chips-media/wave6/wave6-vpu.h b/drivers/media/platform/chips-media/wave6/wave6-vpu.h
+index 7dbfd9e103d9..0101639d59e0 100644
+--- a/drivers/media/platform/chips-media/wave6/wave6-vpu.h
++++ b/drivers/media/platform/chips-media/wave6/wave6-vpu.h
+@@ -12,6 +12,7 @@
+ #include <linux/device.h>
+ 
+ #include "wave6-vpuconfig.h"
++#include "wave6-vpu-thermal.h"
+ #include "wave6-vdi.h"
+ 
+ #define WAVE6_VPU_CORE_PLATFORM_DRIVER_NAME "wave6-vpu-core"
+@@ -86,6 +87,7 @@ struct wave6_vpu_resource {
+  * @work_buffers:	Array of work buffers
+  * @work_buffers_alloc:	Number of allocated work buffers
+  * @work_buffers_avail:	Number of available work buffers
++ * @thermal:		Thermal cooling device
+  * @core_count:		Number of VPU cores holding a wave6_vpu_get() reference
+  * @num_pm_domains:	Number of attached power domains
+  * @pd_list:		List of attached power domains
+@@ -114,6 +116,7 @@ struct wave6_vpu_device {
+ 	u32 work_buffers_alloc;
+ 	u32 work_buffers_avail;
+ 
++	struct vpu_thermal_cooling thermal;
+ 	atomic_t core_count;
+ 
+ 	int num_pm_domains;
 -- 
 2.53.0
 
