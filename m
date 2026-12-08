@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796733840;
-	b=nPM2ji+Wov5SrhsA1sayIDSZOFOWv+xfAIVEYRwv8SBkJ/UBfSzFenO752J26Ir3gqcw
-	 bZ+BaAA/+o+DwAeLKcfhajPcczlvdE7k0cPtdPnj4WyxP292VLnKjfAn/FpWpoCVo0r/y
-	 TM9m+2TwucP8VRcJfiJvIH9kYlrCB9sl2Jd0Fqm4gNYwSbGqrZJNV1xLa2cJwI2LP5dBN
-	 TURN2PjO1aMHUPsE0FC7D7eudyExA074C/zabkzY4ti04if+rnT9uuDh88BIXaz1UgrAM
-	 xlUg8rFRvZWu8Qq13hMb2s42986epPdZRDM5hBWgYEAiIlgDZZRIoooL8s9v+S53KOA==
+	b=iH33NLq4QU4oLNVviGU019gfrlPW222zq/JOyjJa/ZkGDCsQYspjcL8PGbuEZ/HjOV+l
+	 BqPqH6ngldhZ0dJwMkq5dtX6+hT1fsR7GcaltCIgCq3cdjw4XN657T/uExeClgKGqEhvG
+	 zFmjXj/Hd17ADW6ijysBy1ZC3++hlkN6v5N9f4616v+te292D+ERoQYEXtKXK9J4CH9Do
+	 gXC1CUCj3mpSzGRk5INLcv9Y8V/wii/VP0UlCpjjZFZ9ReStJg7I0X1vF1xLtkEXfxQgs
+	 AehG7ZAKewgdvu+EtP9/xImwNDrxOFLxUdaL9Pr383i9LIi9nJfF8c5gzZjL6VI0CSg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796733840;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WvOKgRfUyN4D8Iu2/365fFDJuTmqj0YF/zGhzIx3KEo=;
-	b=aSOoVBYF3CPh20+vljrwL9VRM8CQkZdupTERRJBlStDzFTj96QYO7ajGddKkZ/+dH81j
-	 8TFCgLaGRvS1NbTOkSduzHcLuEyzqDn+veY0Hv8JkPD3pSKJHFG86D2qvUcIoYq5+kjvf
-	 KrhgqLXRIYcUy4zeKy/QbziO6oBS2tKqvhQjM8d1a3WsDuc35MaGsCMEH9MJXZO62rsiL
-	 07pUV5Hk4RN+6aYYHfeFak+FMNbPmrrT5KlqVL+MdbkjXqS9hUi+uQ3lMjvD11uJYTTym
-	 jjBbgitcUewOxu0+jUTVr8jjezTnZkBhasn0mkqdNzsfK4d14wHWNN3tYIhlGmoaoKQ==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=7UJhSKb0FwJfivTSR3T+FHxDiCxbp/5PMIhk/fFdUMU=;
+	b=ESjG70Or3M+RGb9mjkarFE7Y79h8E4vV7Rce/2jeahBQhWD6Gy7CnRzKJWN7xEg0WjD9
+	 mQcNVpBndreM8adCQwjhVaUKz6U07huoxTr63ZbAV5iTSrQ8zRTDZvKLOkouTz0V17/hN
+	 Z9arjTeY750uy1UG40OuWasV0gYzX7flg68TsJOdesVEOUIOvawxTJTcyv5XCbHeLWdUw
+	 RWJHwNvngTAO9nzmiCyiuc173M3hgfPzJpeBkCsh14mUSgFP3CDiiZHZFPnkWPUGcjWzf
+	 r30wP70Bh3VSZB7evlwyHG05St/aL38KoPlxemNx466srJtpqUg0SxgdQpRhNBW+pfA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsm5y36j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Qfcd/kJk";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE6CE606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6108A606A339
 	for <linux-media@vger.kernel.org>; Tue,  8 Dec 2026 12:44:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsm5y36j
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qfcd/kJk
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796733840;
-	b=QSTaosIBJXLUXyP6nQ+0pAP4qdSxxw/b6sBEcOq5sZePMMFC77Rub9odcIXobO87Ijzb
-	 yQ2ERPX7ScZ823JD/YtlEWxPmcjzUDqw5TplEoPiTt8116G9a+ybGpppZ/10hcPgz4Icp
-	 CS9bJzf1v1obhG6uZsIn/K2qG8Yb6PxjYunUp9nCbNG6mT4SgNCI5yOzBQ4V/uWDpbw62
-	 WRh5nm5KR2ben5E98QcMt8eIeU20wtzcKyStCYZMGZdxBt0oms2W0FgYwxeOf7HBOBe1/
-	 CBLc7p6kjMB3K5VgZYh13GjegsKxF4MBybcHMAofRJusXUR8WKYNhnv0uoy6Z1uKo0Q==
+	b=IsGpm/xPqy9I3aagJV29kVvEs9cgAMR813FPmdLjk3xWknS5ys8jIkR4aPesUQKCieWy
+	 bo3LSaKVf1CqpArWUwywvonhb6mwACvLdxS8/oHcZpW8r9DpNKvVkLbSQVnbgztShPyPy
+	 ztTf0w5BPh0YoDpdgJ7wPXHjYArRb4oyhnZ7AQgu767Oul6+lCuHYGfBebUTp6XgN7n5Y
+	 9VU0xfCgQqbTB9pdXto41lWPh5Rbgn/eiVQXLg681DR7enPJ4LuowvzqXf5X47G3IS3kL
+	 07XQbzEynpvF1xW+NeVTfGRxLSIy+c/Agt3oumSe8H1GiDrqfchauOwCvPdHPVjp9vA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796733840;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WvOKgRfUyN4D8Iu2/365fFDJuTmqj0YF/zGhzIx3KEo=;
-	b=DuUvwjlykB0qR1CnvGlbLbcPjGfPDJREq3aMvlWzUVykF0d7mBDJcDrI2ul80OFFV+J1
-	 2HiJvOgxwDa/UmtBXoYAw9KG1P2hy9nfvnrWam7fD4YVlc4Mv+k5dSTHkKwApLis2WZV/
-	 fN7KxSMkwkhBySWzgb+kSqeQGQHuDUMjA/4MZP8CKNAXKH/ov2JPCPoAPLVcK+2OQpQ7N
-	 JXoE3F3Jvfn04N7D/dbydGLTUXn8M4TrLK9CFSxmxKaHcJGB5uUoDvkrbuKz3FQDH2mQZ
-	 Y37Tsba7lrF778utYz7Zc5BQItoCTtBaql/pOmVgszuZafYmXs8n3MykVdOHnYArXtg==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=7UJhSKb0FwJfivTSR3T+FHxDiCxbp/5PMIhk/fFdUMU=;
+	b=vU6DNxD3HRqRzo8HaNwMiYULhgRJysPjCltg74bliqxErXW770LbsHqT9OyMIheNIJ6l
+	 MQPXIkVAba1t0/WoIcdLHL95l7RBIP1omq0uA79Xa1n5nfS+h1Nkx04mYL8+LCgY40BqN
+	 9IIEZ8/H1b18aeI43RJn9X1/DR9kV0IMcZ3FRtTndTp78gxsMFYLyJoBEjFao2AeiKFYh
+	 Sy8dpKmL5haUL3ojZsYA48eYn6PrDWWbqNlayhpxViVxsOaj609Y70fB/JctEWLKOn2DG
+	 yKIGnoGcSrRYi8BzrbKQl9HMBhLVd3Ruia0kgpyfDo8ctjGsjJuLhpp9J1ZMzRqN9yQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EBC101F00A15;
+	by smtp.kernel.org (Postfix) with ESMTPS id 7E8251F0092B;
 	Tue,  8 Dec 2026 12:43:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796733840;
-	bh=WvOKgRfUyN4D8Iu2/365fFDJuTmqj0YF/zGhzIx3KEo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hsm5y36jgEJFLgYiCC6Q0+YfL7pjqkEFnv4xKvpm7/R1lMSaPUCETCqlc64OyEu4Z
-	 4Kmdc5jqn6Q6K94qy6Bpa93+aWckByP+QHlnsGiYU03GnDnSqUsSFUDXkthhIikd1a
-	 orqtd1sjF7JuzWoGCW8rQxXnfdJjF8zNGG79af4+cQLJO+97XcaV9K2MIFrLMtPlRi
-	 wPCDJ165azwkqqrIQ7+LNUVyrStSKaaAB7Ajnf9dXWX2n8boKcQ7OXBDjbBT7q/vmt
-	 vd54DQhRZjtvJCDDYEZFrpYWsBpraY4N2bfW2BchD6dBQdbv79FvAEhXxLqAnEGOTL
-	 Rk2qvdspVj1xQ==
+	bh=7UJhSKb0FwJfivTSR3T+FHxDiCxbp/5PMIhk/fFdUMU=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Qfcd/kJk21ndnNJtLk6W9oQmh5a+5Abhz6nYMmY7js45obWZzX+ZoDfRSOW73Dmtz
+	 EqpXgGT9Hxe6FGmcbYgeCFToaojhOgvjcnfFF1GG+sRDQBYs3kUE2BQBecQEBPask3
+	 XXuEbChH8JljeNWMkVvvkUkGCRB+Zt6A7iezaNM+RQLeWyKcHu6KxKSDIeM9Ka9740
+	 aaWJGBVLGOI4k8Ybq7MM/Gb2P4Vd22AX1NXEPnfwcw7JPgBg1xQLRGUT84LWqMm05f
+	 L4+caHnn2Dt1rKxskXdRtsrxsFFq7EVvcEgsfJNWCC9OQcL4/c781rcU4rjGcj3RRc
+	 sx30MHMZGF4Mw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 79B865134C;
-	Tue,  8 Dec 2026 12:43:59 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id F32BB51344;
+	Tue,  8 Dec 2026 12:43:58 +0000 (UTC)
 From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 20:44:00 +0800
-Subject: [PATCH 3/3] media: chips-media: wave5: Check the decoder frame
- buffer count
+Subject: [PATCH 0/3] media: chips-media: wave5: Check three values from the
+ firmware
+Date: Tue, 08 Dec 2026 20:43:57 +0800
+Message-Id: <20261208-wave5-fw-values-v1-0-95e26d68152b@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -84,9 +85,11 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-wave5-fw-values-v1-3-95e26d68152b@gmail.com>
-References: <20261208-wave5-fw-values-v1-0-95e26d68152b@gmail.com>
-In-Reply-To: <20261208-wave5-fw-values-v1-0-95e26d68152b@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAI37F2sC/12MywrCMBBFf6XM2oG2JEX9FXGRpDc2IlEybSqU/
+ ruJ7lye+zgbCVKA0LnZKCEHCc9YoDs05CYTb+AwFqa+7Yeub4+8mgzNfuVsHguERwxa6ROUd4r
+ K65Xgw/trvFx/LIu9w81VUxfWCNgmE91Uo39hrWnfPzC/FdKaAAAA
+X-Change-ID: 20261208-wave5-fw-values-de65459e4fc4
 To: Nas Chung <nas.chung@chipsnmedia.com>, 
  Jackson Lee <jackson.lee@chipsnmedia.com>
 Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
@@ -94,63 +97,47 @@ Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
  Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
  linux-media@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796733837; l=1900;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796733837; l=1296;
  i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
- bh=JIQmCTbZq/j06D4ds/3ho9KoMB+/EEfJgTTqXkpcEjU=;
- b=zmId7nVNWyJMkIbXiGJvyjNGJT37pR/bD5HCBfvJDfTF2IJnh32dj0inPttS/sfxirhaDG2Is
- hmqUfflpwjyBlsKrJ9c1hkTVBjIKtcsw6D1ZSezWwslV6TNEy1+UJho
+ bh=4hI+s6YswSDIBTQNP4OBHFJ8k6zuHXPP5W/dFBDiQ/0=;
+ b=o7W2cwGz4Jq0Nl5xsVaEcTV8IIIFa0RiSkvr2HDyAJB5YGfbO9Avq0axMH+NbiIAFh6c7pIEs
+ nwt07roHUjBBoGI0IibJe0gj/C34p42YIZkVAiHfiUFSEHGD9qla18C
 X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
  pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
 X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
  auth_id=1755
 X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
 Reply-To: maoyixie.tju@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Maoyi Xie <maoyixie.tju@gmail.com>
+The wave5 encoder uses the frame buffer count and the source index from
+the firmware without a range check. The decoder checks its frame buffer
+count only after wave5_prepare_fb() has filled the arrays. The patches
+are independent.
 
-wave5_prepare_fb() fills fbc_buf_count entries of inst->frame_buf and
-then one per ready capture buffer. It checks both counts against
-WAVE5_MAX_FBS only after that. fbc_buf_count is the firmware value
-W5_RET_DEC_NUM_REQUIRED_FB plus one. With a value of 32 and 32 capture
-buffers queued, the second loop writes frame_buf[64], one entry past
-the array. That entry overlaps frame_vbuf[0..2], whose buffers are
-later freed with wrong addresses.
+Patches 1 and 2 fix bugs found with a CodeQL-based static analysis tool
+that we are developing. I noticed the decoder bug during an LLM-assisted
+review of them. Sashiko had reported it in June. Each case was
+reproduced in a userspace harness under AddressSanitizer. Not tested on
+hardware. Compile-tested with W=1 on next-20261116.
 
-Check both counts before the loops.
+I used an LLM to help write the harnesses and these patches.
 
-Noticed during an LLM-assisted review. Reproduced in a userspace
-harness under AddressSanitizer. Not tested on hardware.
-
-Fixes: 9707a6254a8a ("media: chips-media: wave5: Add the v4l2 layer")
-Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/20260604021903.328321F00893@smtp.kernel.org/
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
 ---
-I used an LLM to help write the harness and this patch.
----
+Maoyi Xie (3):
+      media: chips-media: wave5: Check the encoder frame buffer count
+      media: chips-media: wave5: Check the encoder source index
+      media: chips-media: wave5: Check the decoder frame buffer count
+
  drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/media/platform/chips-media/wave5/wave5-vpu-enc.c | 6 ++++++
+ drivers/media/platform/chips-media/wave5/wave5-vpuapi.c  | 5 ++++-
+ 3 files changed, 13 insertions(+), 1 deletion(-)
+---
+base-commit: 8fd1cd28e9f96e85d2381a046ba2519dbd46c606
+change-id: 20261208-wave5-fw-values-de65459e4fc4
 
-diff --git a/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c b/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c
-index 86bc36ee17fd..c915277c3489 100644
---- a/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c
-+++ b/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c
-@@ -1027,6 +1027,9 @@ static int wave5_prepare_fb(struct vpu_instance *inst)
- 	linear_num = v4l2_m2m_num_dst_bufs_ready(m2m_ctx);
- 	non_linear_num = inst->fbc_buf_count;
- 
-+	if (non_linear_num >= WAVE5_MAX_FBS || linear_num >= WAVE5_MAX_FBS)
-+		return -EINVAL;
-+
- 	for (i = 0; i < non_linear_num; i++) {
- 		struct frame_buffer *frame = &inst->frame_buf[i];
- 		struct vpu_buf *vframe = &inst->frame_vbuf[i];
-
+Best regards,
 -- 
-2.34.1
+Maoyi Xie <maoyixie.tju@gmail.com>
 
 
