@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796774856;
-	b=dtimQ1RzM+R3UPq6F4jR/jFwYnFPMVhrDrCggNvK5r5NgB+JbP+rzzaByEP8HUqxEISy
-	 IQlQYUOOpfqLwrbyh9vj7YM1xXK0rQx1kyHfk7kgl++u5cRUcI9EiAb93p2ZZiEsnZP1u
-	 urNhkqnLzkp/EfzdRgwAdeEagEF6h3e1FjxKsx3XK3R9HN5ejlXEELhEoBE4AQ5+6ZfIi
-	 pKC5n8Ap9B7S+AqBoyGkJOZPbFWMsH3YIIsCM5WaZ5n5ZtF2DxH7xMLjkafPGCcMuS0Ic
-	 DLl3G/ZWJuJmEtOZBEXHrHPPzALCKnlM8q5A//A9JhA0toH1TxqaT0HmHs3Mw34i7Vg==
+	t=1796774862;
+	b=b1WYBOYjVqTBuStqW9OH4JQyuFsKuoPKpfdBFvrxD5Y5lN5RyuQ//PQ10JCs8B5E1oBY
+	 D9Mbn9y5to15P8hv6Zu7uwNPQ7jxqdN6G1HQK7wJ7ytDY9TFsoDB+K+UPtMhzfONYBlWE
+	 g3XpgKF1h20X7c4muVy+D8XtwQsChFAj4SNMm6bKKynsI6IEsJqIrtG17jqHTwEtPDgys
+	 x3bLfiUQL64vepK7Eu89VVm/PvXHwB0Yds88Oei9CSX05EakRGIvGQ1WcPHP/asdhret+
+	 AxI0QlSEpGEZ4KNwmGbQBcV3Pd4v6SGUXhXinKo+lwTePwGCBhuDx9KoZP/G5KYhs6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796774856;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer;
-	bh=gzWgpswmqgtyAGclMi89BjjASD3pAAw3tC2THc3DroU=;
-	b=MTHwDP/j4L/8C+h5WgS71CLFOUmvGU20F+QvER3HfOsj56+JHIgirld+aYIIWz8bWftb
-	 wHlQJ8UBiFqC79pO25bqCPWoqkRUMKj3xr/W+n4I6bVYSAbf7JGDiLsQQN8QpTjNNSNgF
-	 lh7MA4d3WoG22XiadLyYa/vOwDFGJoxgjUlTO5VmPNUYgnIu5tHEuzi3smNczmO8UcoNh
-	 FAgrK0igq3WdTMuAODJKTCTa9AoYUwQJswYAJxg3FT9hGBT+nzPVhm+atVcOaNjjMO6mV
-	 5nzEgNWgEQ39GfwnbiY7IltzjfX0XurhGWBVMis15vU8Jtw95cZHKfQVGkw33mLvx6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796774862;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer;
+	bh=upwvI04Katvz231LrTjc5kNo0rF+c4n9+s0l5t9f00I=;
+	b=koexL/8pknF/oDNEgr2h43CzhqY01FDGgSYcx8+L1b7LhLA+wncJYE+Z3ABTmJA5lZFN
+	 Vr1J7uxA1GUv0KwkwZezoFeJE02xhs4LO2RivrDZKZmb+HV+tDhysUkvTtDtXm0+w3oWL
+	 3jIivABu/cS/0L2PjZjPWcC5+b6kxUcCByKXLj3uO57Swid7CTI+7qYrHJlJyefAWNYNa
+	 1BHK+bRsqtfC2liwhH0NrHiIUfBIkdc+GBDI+Et70IBBD98Z76FZD6oer8/OYXl4k6Aqd
+	 VewipGjN+CaHWoRpPqSq086Njiox8fmT7bMPrgKcu6ZKknhc1u3qwpvM6ig4RNlIm0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3nPARi5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="V/dCxfgu";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58725606A31D;
-	Wed,  9 Dec 2026 00:07:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F223606A32F;
+	Wed,  9 Dec 2026 00:07:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3nPARi5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 798681F0092B;
-	Wed,  9 Dec 2026 00:07:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V/dCxfgu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C5C41F0092B;
+	Wed,  9 Dec 2026 00:07:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796774856;
-	bh=gzWgpswmqgtyAGclMi89BjjASD3pAAw3tC2THc3DroU=;
-	h=From:Subject:Date:To:Cc;
-	b=k3nPARi5gvOvrdZfiLgGxfHAZRGX89CDA/jTPaDisKAChvAXBYWzl4OWabHEtDfVn
-	 rg0dvs4o91Bo+6WzYZ9BNm6U9BqrXQvoMlpMtzqIEAVDXqyv0Zk13DOVzkutksP5dL
-	 tfwOw+gLvPZfPYeyz9TI/h4DNwUX2tMIKoqnwWwGAcTqjDCpSemA1scOMK7/gQoOih
-	 iSaYArHExCseLhD1gz/9DBfATMNHfYd3STd4fitwgYPGq16qoCErYkDn9SviJ30Rp/
-	 QRccAIM/tNfi8/x36ihgCX+zm3+1yMq+W1ILEe+NpUKJwWBv+g7XpOgUSHYfYkco29
-	 +uICDOcAtBYVg==
+	s=k20260515; t=1796774862;
+	bh=upwvI04Katvz231LrTjc5kNo0rF+c4n9+s0l5t9f00I=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=V/dCxfguW3JuKS/lK64N4WoOK0rpKG+eVtLEpMmREgqzGNmRBIvTiC9SQbc03I+zM
+	 6GkcBcwPKzb/nID70XTtRiISpPX4FQlEqiQPWjGYeFUOApyGQvXnRn6TQq2p5Ryl5f
+	 TnlAu1SBNm+jnnTVlOC6JrJ3u00ZK4aYWi77g+UsBsGI1I01encMPKYGOcLfSFplPm
+	 jZ043sqDRLhIr+ApdJKR7mEYnw+smzj7ye7LOf/5eLMUZDvtaq8FRzoO4N/OM9HMlZ
+	 LFFyYzbkK/8rg/JBI+LTWzQPGXZQcH3cBIrfriSsSvlJwkmfjI2KAnzL5K5PaUNiHY
+	 03KFqncvstp+g==
 From: Linus Walleij <linusw@kernel.org>
-Subject: [PATCH 0/2] Add CRU and CSI-2 nodes for Renesas RZ/V2H
-Date: Wed, 09 Dec 2026 01:07:28 +0100
-Message-Id: <20261209-b4-mali-c55-renesas-cru-v1-0-af710f42ded2@kernel.org>
+Date: Wed, 09 Dec 2026 01:07:30 +0100
+Subject: [PATCH 2/2] arm64: dts: renesas: r9a09g057: Add CRU and CSI-2
+ channels 0 and 1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -55,10 +55,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQrCQAwF0KuErBtogx1xriIuxvSrAR0lQRFK7
- y74DvBWToQjudLKgY+nPztXmgZiu7V+hfjClVhHLZOOBznv5NHuLjbPEujIlmLxFmtFdY+lQI0
- H4lfg4t//fDxt2w/w8LCEaQAAAA==
-X-Change-ID: 20261209-b4-mali-c55-renesas-cru-ca6227ed6e2c
+Message-Id: <20261209-b4-mali-c55-renesas-cru-v1-2-af710f42ded2@kernel.org>
+References: <20261209-b4-mali-c55-renesas-cru-v1-0-af710f42ded2@kernel.org>
+In-Reply-To: <20261209-b4-mali-c55-renesas-cru-v1-0-af710f42ded2@kernel.org>
 To: linux-renesas-soc@vger.kernel.org, linux-media@vger.kernel.org
 Cc: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
  Jacopo Mondi <jacopo.mondi@ideasonboard.com>, 
@@ -70,25 +69,160 @@ Cc: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
  Linus Walleij <linusw@kernel.org>
 X-Mailer: b4 0.16.0
 
-These nodes are needed to connect cameras to the RZ/V2H.
+Describe the first two CSI-2 receivers and Camera Receiving Units.
+Connect each CSI-2 receiver to its corresponding CRU and leave the
+nodes disabled for boards to enable when a camera is present.
 
-Tested with the Sony imx415 camera sensor on connector CN7.
+The resources are based on Lad Prabhakar's CRU and CSI channel patch
+from the linux-renesas-rzv2h-isp tree.
 
-Patches assisted by LLM.
-
+Signed-off-by: Linus Walleij <linusw@kernel.org>
 ---
-Linus Walleij (2):
-      media: dt-bindings: renesas,rzg2l-cru: Document RZ/V2H
-      arm64: dts: renesas: r9a09g057: Add CRU and CSI-2 channels 0 and 1
+ arch/arm64/boot/dts/renesas/r9a09g057.dtsi | 130 +++++++++++++++++++++++++++++
+ 1 file changed, 130 insertions(+)
 
- .../bindings/media/renesas,rzg2l-cru.yaml          |   3 +
- arch/arm64/boot/dts/renesas/r9a09g057.dtsi         | 130 +++++++++++++++++++++
- 2 files changed, 133 insertions(+)
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261209-b4-mali-c55-renesas-cru-ca6227ed6e2c
+diff --git a/arch/arm64/boot/dts/renesas/r9a09g057.dtsi b/arch/arm64/boot/dts/renesas/r9a09g057.dtsi
+index bbaab75681c2..9cf946a1f7ab 100644
+--- a/arch/arm64/boot/dts/renesas/r9a09g057.dtsi
++++ b/arch/arm64/boot/dts/renesas/r9a09g057.dtsi
+@@ -1849,6 +1849,136 @@ queue3 {
+ 			};
+ 		};
+ 
++		cru0: cru0@16000000 {
++			compatible = "renesas,r9a09g057-cru", "renesas,r9a09g047-cru";
++			reg = <0 0x16000000 0 0x400>;
++			clocks = <&cpg CPG_MOD 0xd3>,
++				 <&cpg CPG_MOD 0xd4>,
++				 <&cpg CPG_MOD 0xd2>;
++			clock-names = "video", "apb", "axi";
++			interrupts = <GIC_SPI 838 IRQ_TYPE_LEVEL_HIGH>,
++				     <GIC_SPI 839 IRQ_TYPE_LEVEL_HIGH>,
++				     <GIC_SPI 840 IRQ_TYPE_LEVEL_HIGH>,
++				     <GIC_SPI 841 IRQ_TYPE_LEVEL_HIGH>,
++				     <GIC_SPI 842 IRQ_TYPE_LEVEL_HIGH>;
++			interrupt-names = "image_conv", "axi_mst_err",
++					  "vd_addr_wend", "sd_addr_wend",
++					  "vsd_addr_wend";
++			resets = <&cpg 0xc5>,
++				 <&cpg 0xc6>;
++			reset-names = "presetn", "aresetn";
++			power-domains = <&cpg>;
++			status = "disabled";
++
++			ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@1 {
++					reg = <1>;
++
++					cru0_to_csi0: endpoint {
++						remote-endpoint = <&csi0_to_cru0>;
++					};
++				};
++			};
++		};
++
++		csi0: csi2@16000400 {
++			compatible = "renesas,r9a09g057-csi2";
++			reg = <0 0x16000400 0 0xc00>;
++			interrupts = <GIC_SPI 837 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cpg CPG_MOD 0xd3>,
++				 <&cpg CPG_MOD 0xd4>;
++			clock-names = "video", "apb";
++			resets = <&cpg 0xc5>, <&cpg 0xc7>;
++			reset-names = "presetn", "cmn-rstb";
++			power-domains = <&cpg>;
++			status = "disabled";
++
++			ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				csi0_in: port@0 {
++					reg = <0>;
++				};
++
++				port@1 {
++					reg = <1>;
++
++					csi0_to_cru0: endpoint {
++						remote-endpoint = <&cru0_to_csi0>;
++					};
++				};
++			};
++		};
++
++		cru1: cru1@16010000 {
++			compatible = "renesas,r9a09g057-cru", "renesas,r9a09g047-cru";
++			reg = <0 0x16010000 0 0x400>;
++			clocks = <&cpg CPG_MOD 0xd6>,
++				 <&cpg CPG_MOD 0xd7>,
++				 <&cpg CPG_MOD 0xd5>;
++			clock-names = "video", "apb", "axi";
++			interrupts = <GIC_SPI 844 IRQ_TYPE_LEVEL_HIGH>,
++				     <GIC_SPI 845 IRQ_TYPE_LEVEL_HIGH>,
++				     <GIC_SPI 846 IRQ_TYPE_LEVEL_HIGH>,
++				     <GIC_SPI 847 IRQ_TYPE_LEVEL_HIGH>,
++				     <GIC_SPI 848 IRQ_TYPE_LEVEL_HIGH>;
++			interrupt-names = "image_conv", "axi_mst_err",
++					  "vd_addr_wend", "sd_addr_wend",
++					  "vsd_addr_wend";
++			resets = <&cpg 0xc8>,
++				 <&cpg 0xc9>;
++			reset-names = "presetn", "aresetn";
++			power-domains = <&cpg>;
++			status = "disabled";
++
++			ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@1 {
++					reg = <1>;
++
++					cru1_to_csi1: endpoint {
++						remote-endpoint = <&csi1_to_cru1>;
++					};
++				};
++			};
++		};
++
++		csi1: csi2@16010400 {
++			compatible = "renesas,r9a09g057-csi2";
++			reg = <0 0x16010400 0 0xc00>;
++			interrupts = <GIC_SPI 843 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cpg CPG_MOD 0xd6>,
++				 <&cpg CPG_MOD 0xd7>;
++			clock-names = "video", "apb";
++			resets = <&cpg 0xc8>, <&cpg 0xca>;
++			reset-names = "presetn", "cmn-rstb";
++			power-domains = <&cpg>;
++			status = "disabled";
++
++			ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				csi1_in: port@0 {
++					reg = <0>;
++				};
++
++				port@1 {
++					reg = <1>;
++
++					csi1_to_cru1: endpoint {
++						remote-endpoint = <&cru1_to_csi1>;
++					};
++				};
++			};
++		};
++
+ 		dsi: dsi@16430000 {
+ 			compatible = "renesas,r9a09g057-mipi-dsi";
+ 			reg = <0 0x16430000 0 0x20000>;
 
-Best regards,
---  
-Linus Walleij <linusw@kernel.org>
+-- 
+2.56.1
 
