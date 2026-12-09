@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796846157;
-	b=lXVGQKgykDx2+zRg3I0tRmkbiRsOyWQT0q3fbfAKbrCX1/JfC73CdmxU/4ahA+hQGcgV
-	 z7pnrqzBIN8IFC5s65DcJ+CTs2n54Iq+oMAgQH7FEzc9j/6s5FoqmJOsGZibLDOR0D9s6
-	 +AduzxS19+MyyII4LJljVoDZXocJG2w/vTdXPmetDxUVamExa0uRgIqJQ3OXzLHSDTvF5
-	 uUV5Gxmjy+MutoXsDUmdb7fcSWGXO9CMaK16kG2l/rzgJkZhtPxaT9ZFfr7lXQ9sQikoC
-	 luZbHSyIWW7LDKibPaQ63wJZEmuL0mp3JoykFc4oAPo3khc3GojSOMcGYkheq0Lu8KQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846157;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796846417;
+	b=GYUyEZ0SSvxYz0quEAEGxrgsFwj9whViaNrrfRHvnJYA80QKvGCtagT5hAsml7qOGahV
+	 jnzmaMbjKxC4+sKNt7/AFheuM1H+UJLp9Yw2T5VOTaMKZhL8P/Fss33WwTrfd1WrKYSl2
+	 Y/wF+wytaXMo+j8eEOc7KZF8necQmouUSy9yoKGUELJklSzpE9VxPQoNRaS2CfTEMmZ3N
+	 ttlaFw1Vt2gqsXkZQ6GP3mK/Y2c4qbdHqg3A27IjmDpREJiSPGKkIOY85UDpkqetCVOOc
+	 JimG8D6N8R2Bqd+kgJ3jEh8nTOuudOTrn69297xuoqaYs6Qcc5ayv1I6DI1/nWrbJ/A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796846417;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Kb1LakyCRBy6YN2aVzzjW1Hc0F9L3Kl5E+ky8X2oIIY=;
-	b=RRYSljzZ5EsS41dg50yBWYOrqslV4xIvAKVHM3/qSVaefEsoblD6KCjrwlG2VgsknGA3
-	 26/zSBrzzx8O5FPhI96QPcd0U+COw++0qTBtiSys7WPojt5FDyASS8vrxe+Amrfntjn79
-	 v+p9pdSBhyCkOTEc3CxRqrh4GcK+GjybN5yT7TmAGVJ7MRrh64NdbsgVSAsRV9Hjr3qCq
-	 vdf1I+JouepPOhh1VAok2rFZ/oco8ckFs4u75TrCPAmp99T2wE9TYJ0lrUVxs3AcJTeJb
-	 E0NIEfREuwZCwwUo3tPHo2HKLGDZZT2bpdmoYUbGo8QmAd/5bzf1lHP4+aITXFr/mGg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G9R8ePO5;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=q6Jb0Ozp3kw+lC76uozxt69jAMhe1w8oqbQW1/v0kcM=;
+	b=4aM07sjq8rWctqspOvLZWFW18Rw446brGddhrZAXbsyc26hVsVtwcBMzZXH4P3qwQ02C
+	 /8qWlWpJ1JzJBS/oooQcaFtd8wg99xrgq9uHUqzAK1U/jDUHP288C5YLQFSlrA7YHpfoD
+	 YA4LX5HNcF8AiliOMNVb49Clh+bJsTdE0FeNKqJjZ34dNSngoT3Gf/OJKqF89fq1okZK/
+	 FRrPi8TjIaeGSmufmsCLPuJaHp1oUvKPhW7RXrqMkc1xTxrDroODuCqUe+2LICC3IjSfI
+	 oZYJhRsB39xHswhnIPNxLxbIoS0ylTk2c+rbSBhwidSWkh3j3arq1LWPpIfyuuwk+vA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=1a38.nl;
+	spf=pass smtp.mailfrom=1a38.nl;
+	dkim=pass header.d=1a38-nl.20260707.gappssmtp.com header.i=@1a38-nl.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="Z/KvJ9W1";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A34D606A323
-	for <linux-media@vger.kernel.org>; Wed,  9 Dec 2026 19:55:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A34D606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5087606A31D
+	for <linux-media@vger.kernel.org>; Wed,  9 Dec 2026 20:00:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5087606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=1a38.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1a38.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G9R8ePO5
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4c84abcb549so1144624f8f.1
-        for <linux-media@vger.kernel.org>; Wed, 09 Dec 2026 11:55:56 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=1a38-nl.20260707.gappssmtp.com header.i=@1a38-nl.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Z/KvJ9W1
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1a2af4c8d00so2498631c88.0
+        for <linux-media@vger.kernel.org>; Wed, 09 Dec 2026 12:00:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796846416; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Px6pjUyKni7NRYLzWG29N7eYX30s9wmG4oSUFNhjASKlZs8NChOBdiDnsQ8Qm7+AmK
+         aoGkpmI9u8sk0HhIKYBVtVv5MkYBGW2RzCc3i/S+flecSs+b3W1q2i0Qgl9DY5CRD05h
+         mP8NkmnbEP4pTzzZIdFAh8A1dzckcaTAGHPK2SdFv57jPi2SM6Ym2Q3WRLp4cHXZ3DpZ
+         99k0YJRV5GGDksiyxYyoUbrR+7XOVNaq8cDLCWpfe/c5F2mez4O30/qQJaXhRDddG6A3
+         uy30kB7lf1G49YdtL+PosNtqnkTuRhoBN9qgdoWletenfZFVZJzwLIFzzp3PuvmDaUzm
+         dV3g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=q6Jb0Ozp3kw+lC76uozxt69jAMhe1w8oqbQW1/v0kcM=;
+        fh=BHNlE2UqT2Kp8KvAs4hFKA9p36BzPItdULgB9uVIsyk=;
+        b=SE2irubYRE9ZMsFNNxm7VOT+b5WihUuCmOrnBehBCg+7ft6x9TgSdEduQdoLB/MUmm
+         YCQdowNmLaTV3Ihr8p/WVF5i+syJ2UeB53WSyBRJAEONZGZPlPwadMQNbVbrMDfjEu89
+         5rU8Y6bsRoCKOMKguX32hZskR5VNSqS9JbXa+F9MK5JtUbm1VwDheiOfh4WQRpgg6Csx
+         kmeGU94YAxQemKGABauoaLDAWFtdPmCaBNeh/nLFU6XssIAM1pOgvaer2NX/Jbs3Bmvx
+         U+L55u0Gie9NatyPSazyh4KpJgwXKI6bQzpZLaay08IT5ceHoXpmi0FTjiMF8kMV+m2e
+         NLRg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796846155; x=1797450955; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Kb1LakyCRBy6YN2aVzzjW1Hc0F9L3Kl5E+ky8X2oIIY=;
-        b=G9R8ePO5YVZUgGAhpOdAgm8rthmnUJINEKrjA4JvukUMZn76PyXHS0qpGzakfRgqX9
-         Ua4wD5fXZjAnNrfMRAxk1p/kWekt+zf4EJfQ8ll5YhSjmT+kEtBtJe+291RM+jeuFj+L
-         YaTSphYJWAVNAwuiISoifWpXffYKvFa19YH/wpaZpTxg8z9XBTSvcQPhQQBB/ALwb3xK
-         xfxUB9bkkiqL4LMosENBWM8+T697XWstvcAtaQpDnIVdzOmRRGt5ydv7wgR1lu1FP0J8
-         G8Cw9v2T9ZljFRxoSnAZJbfgxopGlI3p0bQMTZeL4uAgGpLbV+pnXcQuSNGaQLolafim
-         rhyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796846155; x=1797450955;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+        d=1a38-nl.20260707.gappssmtp.com; s=20260707; t=1796846416; x=1797451216; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Kb1LakyCRBy6YN2aVzzjW1Hc0F9L3Kl5E+ky8X2oIIY=;
-        b=xLxyw36jEZ1M5v6dICKfvsX/7qWOKjtmxxLGnI/icIZgSiWni+Ld0VGRb4Gj1q8/q/
-         FEeJuNBLOykwMARDMTERge4+XymWmAdq7s1dL0ShLpqzQZZTSVAXNdSz8yzGYGPO7BCH
-         AWFX4dBn+Z99L30XitBApDetv1WoIcIOU2DSM8ZfA8vWicgPbK2M5i7ZEfyAGPbj+JN1
-         JMqfIddP7iiocneuEbo1RQrJ/1zI0SBvRR884XiEWC8i/XtnSZ79+ejj4OJtv+a5I4/q
-         sldJbQn9U+m7HyPnMYd/lzhWQW96TPNsTooj0iJDKpnELjbqmL/laxHFbM3ixPtn/hMz
-         Cq7g==
-X-Forwarded-Encrypted: i=1; AL+hErHYQScACocoLi5OBda69gsMVhIPHoDdm6P6zDtAdRnCTE1YkEtJqTkoQPj26ldvFYIlF3+lzQvEq0ax0Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGdRs7EWPM9njiBl1/KmrVhZEKaG/fAnKXzR7fwGssYwg7oGc/n
-	8UWMQWD1ZsEnsCRJctxX6HSqQBdYrQ9WXyyvHRs8RkjAkRJHPcFhODC/
-X-Gm-Gg: AZFdTZfU1IOdTq+FRMNqHkl8fzAllxPM7DoLnsI02IL5pKb1GoAoJYQo6mhPRu+M2A4
-	oEuSzcZv6nPaWFbWNFw4o8Mc2qjoH3rzC5shN6y3FL92gyRXoRknybfJRf1LN0FzJZRoIJFXj+c
-	tFgB7WcMPj9A9XpvADeJyK9I6xp1fjPMBYiZIvjaPsqw+3LT/0xMI+syglbCmu+0wi4bNmYwxCt
-	UXbntPvJuhyUjFcfVlrYqMOleVxisA68Dmq314hM4l+N4QVOTKIe/XXWPRYLqpjZuWJRZlWtq+f
-	qTO1NSZR0MKeW0A011fsJPLlRp4iLpMLyrdEQg5R9cGAZyDDo6U/LgdUoW7oOnxdffjNPIBYkzu
-	x2A0ztzmsWCaYxNjdmBms/T6mWxAjrFW/ez7wMaCxvlayitr/mViZC5UDhi6eEDXcdj+vlwXMdB
-	G3FZ/0i9UvqBbzWfsXKpVT63mtIc0vy/7RpQjPbbMZ85Ha9HHGqBPhHRSFgFDwI9rcYpawDRFps
-	HpfdkpiQyVHsKHAjUrvZS8YVqx7sPfBqpifr+0ExUcMG/Q+QVLcpCVnW2DiG9Yjm4gtW7jQuMR8
-	AP/FoU6fB/5AvamHH+T3rNi66/eR2GXwboKV+BJ7JrN/
-X-Received: by 2002:a05:6000:4205:b0:4de:e73b:d356 with SMTP id ffacd0b85a97d-4e04b781e39mr6707913f8f.26.1796846155291;
-        Wed, 09 Dec 2026 11:55:55 -0800 (PST)
-Received: from Kyiv.home.arpa ([2a0e:1d47:4093:b600:7683:1bc:68d0:66e8])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0290061b6sm7913847f8f.34.2026.12.09.11.55.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 11:55:54 -0800 (PST)
-From: Volodymyr Chapman <volodymyrchapman@gmail.com>
-To: andriy.shevchenko@intel.com
-Cc: hansg@kernel.org,
-	mchehab@kernel.org,
-	sakari.ailus@linux.intel.com,
-	dave.stevenson@raspberrypi.com,
-	andy@kernel.org,
-	gregkh@linuxfoundation.org,
-	linux-media@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] media: atomisp: Don't enumerate frame sizes the preview pipe can't output
-Date: Wed,  9 Dec 2026 19:55:44 +0000
-Message-ID: <20261209195544.11574-1-volodymyrchapman@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <av11D183z21CosFd@ashevche-desk.local>
-References: <20261116175750.21905-1-volodymyrchapman@gmail.com> <20261116175750.21905-2-volodymyrchapman@gmail.com> <avwtA3b3XMkGXPfZ@ashevche-desk.local> <20261117175635.11790-1-volodymyrchapman@gmail.com> <av11D183z21CosFd@ashevche-desk.local>
+        bh=q6Jb0Ozp3kw+lC76uozxt69jAMhe1w8oqbQW1/v0kcM=;
+        b=Z/KvJ9W1f8rGBiNmhxFfzDEtf1civAwZaJSPyug6a19ujo7iVzuRAuhr6gBsgwgU/R
+         53WEu0mg630Z5cK35IV1Js9cgRNddV3YNh7Wocrf4nj8HwVr386aan5U49dkOzZhOgB8
+         5Shp6+mSQVSqZlfJwuqjJ8rtml7EVSqDdkKMIxyfMHg8u5kWaqOrFlgfvyW4SWVRd4EK
+         JrbwquHx49DwmcnaYVjjSZhdNICauBYCr8cpBfoMOuTKqI4eaQHHEapxUgHxB+s5UdUq
+         yX5u1d4CsuQrhUEX0nby5uIaXcdwAJcqTYfeghrPWbN43efqDvqpy4p23V5gzYRZL1Mc
+         ODow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796846416; x=1797451216;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=q6Jb0Ozp3kw+lC76uozxt69jAMhe1w8oqbQW1/v0kcM=;
+        b=FX7NmOaYLXVGCi4F68ZL+7eYI2Mxl8ySvVpgW+cUp+44qTV8zxsvYhKWyQCD3l963k
+         53ant5Xd5yfZXWUTYf5+sipX/RdgS3XGo+f5rlnEg/ayWOXqKFNXTMxMMg0Oj7hGzWY/
+         GjG04vPwyEsr8O5HQ4Sgz7YGwKLh+HR5+GzgwgsBpXPoYB7scThBZhuXFl/YaeUjcbQu
+         X/kyU617gkQ7ACNvMMm8rTFxirvDhR3hcsJH2nzE4hnulYC03hGOwQxM5OMq9wsWI2Px
+         5ZjhqCsyvA7hGJiQ37PhiK4YVKQWR2gjcATVhLJBbHeYrLnMW85DPHDsEqvOAJszgHTK
+         FIoA==
+X-Gm-Message-State: APuU4Z/UqmPuCEuc6EAZwBcsSB+StMG/FuTb7PsRMIMUPlml4kGwdIms
+	/iQN8NOQOwp5rjRUW5EjrEX9fFTLsUvUAQxNWgXBYmAn7oUTW1VLUR10RBtHMAap3xFOrts5rvq
+	6Gnwb0uVt19MYADYA1YSudnzkfMWMnWr9Uek9kbF4sBKw3ia3VzKWQ8exNw==
+X-Gm-Gg: AZFdTZfISwoSj8zaa79bg0J8udasNaSjicTvZp3NtXLKpMtXdIKMX2CsYYOmtqOM0/J
+	AEcbAMqPQYMHb8Mw9fz5y9sTWz9rXEi2lBCJfkbIlnHg6JzENrEpzr4hNni0buULKYHEEAiIQGL
+	Owwkna22apWeG34ZKvc9Q7IZHuZ8M0QMa3UXjpyPhIRB0XAkIIVdkZ2n2ciBkZIJLUGZuJXTywO
+	JedIq0ibi+xJYpM+5lKksXnFRlk42kDydQKRQHxrj34VOVqdhrGrKfeeJAvjeMZ5XoYey0jDBQU
+	Ubzjju+N6f7QUe8ze8ZEbeZ27o9Mt+2krRBKnCakUT78E0ebTDDR9PuD2ewDPqxylfNFNw5GVMF
+	ZqdbqhDwuleZIUdqrAeaTnl/zrmskzBg1ZjXD
+X-Received: by 2002:a05:7022:b053:10b0:168:3243:c911 with SMTP id
+ a92af1059eb24-1b5fe886811mr3468209c88.37.1796846415372; Wed, 09 Dec 2026
+ 12:00:15 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -104,51 +99,65 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Sam Burkels <sam@1a38.nl>
+Date: Wed, 9 Dec 2026 21:00:04 +0100
+X-Gm-Features: Aa3M54qDJNs3Y9NIA0ruwhhxGO1BhKquvGxhVKvFbGlovDvmGRvryRzqP943154
+Message-ID: <CAM738iDi-TAMbeckByvC1PfNG3p1FxjM7FTHqC36Sg5vyqW-RQ@mail.gmail.com>
+Subject: [BUG] intel-ipu6: no frames from ov02c10 behind IVSC on Dell Latitude
+ 7340 (stream stop time out)
+To: linux-media@vger.kernel.org
+Cc: sakari.ailus@linux.intel.com, bingbu.cao@intel.com
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Andy,
+Hi,
 
-On Wed, Nov 18, 2026 at 11:51:11AM +0200, Andy Shevchenko wrote:
-> On Tue, Nov 17, 2026 at 05:56:35PM +0000, Volodymyr Chapman wrote:
-> > atomisp only uses its crop path for sensors whose driver supports the
-> > NATIVE_SIZE, CROP_DEFAULT and CROP selection targets
-> > (atomisp_init_sensor()). The IMX175 driver does not yet: in his review of
-> > it, Dave Stevenson suggested that binning, and possibly cropping, should
-> > wait for the Common Raw Sensor Model. Once the sensor supports cropping,
-> > atomisp takes the atomisp_enum_framesizes_crop() path and this code
-> > is not used for it.
->
-> Personally to me the above sounds like "we don't accept more raw sensors until
-> CRSM will be implemented". Because I don't see the point in implementing this
-> hack just because something is pending. Perhaps we need to push people to tell
-> what the estimations are for that to appear?
+The internal RGB camera on my Dell Latitude 7340 never delivers a frame.
+Stream start is acknowledged and the camera LED turns on, but capture hangs.
 
-That's fair. Sakari, I see v14 of the Common Raw Sensor Model series
-went out on 7 December, including cropping and binning for the imx219.
-Is there an estimate for when it will be merged? And would you accept
-selection based cropping and binning in the IMX175 driver before then,
-the way ov2680 does it, or should the IMX175 driver wait for and use the
-new model?
+Hardware
+  Dell Latitude 7340, Raptor Lake IPU6EP (8086:a75d, hw version 5)
+  Sensor: OmniVision OV02C10 (OVTI02C1, \_SB_.PC00.LNK1), behind Intel IVSC
+          (mei_vsc, ivsc_csi, ivsc_ace)
+  IR sensor OVTI01AS (LNK2) is disabled
 
-If the ov2680 approach is acceptable, I would rather add NATIVE_SIZE,
-CROP_DEFAULT and CROP selection support to the IMX175 driver in v2 of
-that series and drop this patch: atomisp then uses its crop path for the
-IMX175, and this patch isn't needed.
+Software
+  Ubuntu 26.04.1, kernel 7.0.0-48-generic (distro kernel, not mainline)
+  libcamera 0.7.0, Secure Boot disabled
 
-> > Even with crop support, preview mode would list nothing larger than
-> > 1920x1440: that is the largest entry in the frame_sizes table of
-> > atomisp_enum_framesizes_crop_inner(). This patch applies the same limit
-> > to the non-crop path.
->
-> This confuses me. Would this code be still in use after CRSM be implemented?
+Reproduce
+  modprobe -r intel_ipu6_isys intel_ipu6; modprobe intel_ipu6
+  cam -c 1 --capture=10
 
-Sorry, I put that badly. Not for the IMX175: once the IMX175 supports
-cropping, atomisp uses atomisp_enum_framesizes_crop() for it, and this
-code is not used. Of the other in-tree sensors on the non-crop path, the
-staging ov2722 and gc2235 drivers have no mode wider than 1920 pixels,
-so this patch changes nothing for them. Today it only makes a difference
-for the IMX175, which is another reason to fix it in the sensor driver
-if that is acceptable.
+Result
+  No frames. Same with raw SGRBG10, libcamera's software ISP and Intel's
+  camera HAL. Same with intel-ipu6-dkms and with the distro's own modules.
+
+Dynamic debug shows:
+  STREAM_OPEN_DONE
+  STREAM_START_AND_CAPTURE_ACK
+  "stream on CSI2-1 with 2 lanes"
+  STREAM_CAPTURE_ACK
+  then no SOF, EOF or PIN_DATA_READY
+
+On stop:
+  intel_ipu6_isys.isys intel_ipu6.isys.40: stream stop time out
+  ivsc_csi intel_vsc-92335fcf-3203-4472-af93-7b4453ac29da: failed to
+switch CSI2 link: -4
+  intel_ipu6_isys.isys intel_ipu6.isys.40: stream close time out
+
+In some runs, but not all:
+  intel-ipu6 0000:00:05.0: too many consecutive IRQs
+
+I saw no CSI-2 receiver errors, but the journal reported lost messages, so
+some may be missing. Forcing sensor runtime PM to "on" made no difference.
+
+Possibly unrelated
+  At boot: Direct firmware load for intel/ipu/ipu6ep_fw.bin failed with
+  error -2. Reloading the modules later loads it fine.
+  The log also has "GPIO type 0x02 unknown".
+
+I have not tested a mainline kernel. I can provide full logs and the DSDT,
+and can test patches.
 
 Thanks,
-Volodymyr
+Sam Burkels
