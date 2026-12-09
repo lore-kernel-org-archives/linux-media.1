@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808092;
-	b=jk3PWCsrw0ze4nm+NkRbOHwWRzANOQx09MT2TR9KOmHify+d8tHfl/Arz+U2ue5pG7l9
-	 NV2oh7YzS4V+4DxIdphzhE8JvVANOcwmqKbVo3ppxjhPhf+YXhqlI1o3PxVsuiz3/MtOM
-	 FE+WTPzxy4swjimD9t+56mAgrB+Wp+0F1LRcqa5Jj7rvM2iFTcJcCY7tJkBySQLImZbOy
-	 +976U5ChLycSH5thxf7XGjrlWGGPAP72baBvuf8t2+rvpJVavvvqRi2kut0bAsaGjIx03
-	 XqYpdl43CQpP82uwzVHqyX/6+dlLZdosXLgYwPDVFA987JCjHwjBwIABKgVFMAiLKzw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808092;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Organization:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=FGwlqE5rQk/WYY/zYHPHb4jqggNtwrBYjA0dSSJPYRk=;
-	b=l//7p0Xv55CNdQwuK6tzbW7Ut6+HRlc43smjnrUmr1pj0l6sgfKx2Z0z6aH5jWSfs8yG
-	 V7xB+dEDMvlit3hgKoLsBQxRJmqlRvd+9szofEigAbji+St697t5aOhlBuhRlUChc2RmU
-	 sMjnwOlAHMoRqFtSHHvA/5hedsGLkPZu/RXQazbZ7cdGUCib0a32jIhTljNSC6Gn2ZlGZ
-	 i51Br9Rm2H4/AkiL1v+GSrQy+TT6+1ECAB8Uqr3oMhcgVFNrZjZdaz0Km0K4Tb9zkmwLh
-	 J2EYYifetigLTGG6S7fZKDXNi/6kbumK6GZqQzzo71ofsUddAgTawEw6RbArsDymrQA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SvDqa6WX;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=195.140.195.201
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796808248;
+	b=W5JU6xIdt+5oPKjFgIOscjTdP6O4AkPipSiQNznhMAQIQRYb3mLag07S6iu5kZiRASlz
+	 NVyMCFP+lvYAXWrWfW/pwZAFEsllkBUbvrJyx2eGgqW3S9rcJhTlKVMxTa+s8qGtT2qMq
+	 jxzAa3jy6YODi+xBxRuq0pkeDMPT1USGetPBcoblTguQre6t0Gwq79sWf5Jejtl531+nY
+	 p36wqv6dxXz7HBAeItH9hqF56IG6M9QRmkIZ5vxEWqvXWwmiZyd2Ni2SVwnP5EBlt4Xyx
+	 BovuA/+2ymHpt1vPaOVs6ico3rbioY+cE3+X/HIJb1l6PtkvDXQaFU/JFIwVnz/zO1Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808248;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=RalRjb9SMP9jXQBdDtHJmXzmEyPs6ZhMkSxYlh1MKLY=;
+	b=KsA7Rb5Eh4hf+8qwaJgMzp3WYyXOzE28QlGTCMN/rO0x8lGp7HDAxs0oTfIBLtZe/xcG
+	 O8zT6H5da/hlwnAEvzBsX8rFV8hw/Mf7magpnocJ+UQcQQoVXuWUq3SWZk2XzN5YgVFlt
+	 QV3/2zSDcsyIPZHaXKkNqIJH+xOZ/cbZno72Afn0rZm563asjv6FMy0kYfgOK7aNlGahn
+	 O37W1349iP1yhDUQZqXgeiQt7HPVb8EPKwak1duf3qqxOoVMPAB2OVDBy5n18abt0siTq
+	 iuGyDMrr8t3q0Fv8cCy6NF2fNmOkyvMYHfAUommAYcveSDIfNknKMQLrwUbwMVsyOQg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=iki.fi;
+	spf=pass smtp.mailfrom=iki.fi;
+	dkim=pass header.d=iki.fi header.i=@iki.fi header.a=rsa-sha256 header.s=meesny header.b="I6i/ii4I";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=195.140.195.201
+Received: from meesny.iki.fi (meesny.iki.fi [195.140.195.201])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35B05606A31D;
-	Wed,  9 Dec 2026 09:21:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35B05606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36C18606A33C
+	for <linux-media@vger.kernel.org>; Wed,  9 Dec 2026 09:24:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36C18606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=iki.fi
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iki.fi
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SvDqa6WX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796808092; x=1828344092;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=NLpOIgo0BWmPo8ubhPva76rcweEyZ13euirkv9sTsDU=;
-  b=SvDqa6WXq8G4KgJFdOXQR6fj5FS2L4u8aKwg8sORrw4vjYg9saq6emGw
-   RYqPx7G5D9NCTjJocEkomeJwWsJ190GJ0WXtWDch+eJf6KWrTSdnvEdpJ
-   sFsjG8epULbu5xORsN9zCqNPHSAj2ICTpjm4ckudAqiQm271tAg0GjIME
-   QTAV7Ruo9PRkPWuoXKTYd869W2903hRqYQtgFQLx+wcdFf+bO9/G2zqT9
-   W4Cs4G9Z6/rH0aNW/j2YDF7RuwNwubENchw/ZxWD6RyeoMu0TGRbyyjQr
-   rlic0Fjy3KgDLzcDb/Gys/QhqpRxI2oLzGCmlVaiDxuTdwRCjnovw6z+X
-   Q==;
-X-CSE-ConnectionGUID: wOUT1EiFQXuMUL3vu93OgQ==
-X-CSE-MsgGUID: IRHBZxxDT5K3LrY8M8sTAw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="77128"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="77128"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 01:21:31 -0800
-X-CSE-ConnectionGUID: 9p9a1z2dSS2Okzr98e3r+A==
-X-CSE-MsgGUID: 3OyCwRE4SQa603ZkWQa4Sg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15255676"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.33])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 01:21:28 -0800
-Received: from punajuuri.localdomain (unknown [192.168.240.130])
-	by kekkonen.fi.intel.com (Postfix) with ESMTP id 7667A11F718;
-	Wed, 09 Dec 2026 11:21:25 +0200 (EET)
-Received: from sailus by punajuuri.localdomain with local (Exim 4.98.2)
-	(envelope-from <sakari.ailus@linux.intel.com>)
-	id 1xbDjv-000000011NK-3yZr;
-	Wed, 09 Dec 2026 11:13:31 +0200
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
+	dkim=pass (1024-bit key, unprotected) header.d=iki.fi header.i=@iki.fi header.a=rsa-sha256 header.s=meesny header.b=I6i/ii4I
+Received: from hillosipuli.retiisi.eu (n18ws8cotq5gnfn8-1.v6.elisa-laajakaista.fi [IPv6:2001:99a:0:19f:4ce7:0:938c:d2f4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: sailus)
+	by meesny.iki.fi (Postfix) with ESMTPSA id 4jkr4Z522hzywZ;
+	Wed, 09 Dec 2026 11:23:58 +0200 (EET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=iki.fi; s=meesny;
+	t=1796808239;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
+	bh=RalRjb9SMP9jXQBdDtHJmXzmEyPs6ZhMkSxYlh1MKLY=;
+	b=I6i/ii4IxxSIeBNP04eOw8N46OdN5z+wqvQWHwesGQQavnVxYNv4JpCOsJDABfRHghBmEK
+	6T+wnC36qw+B3fP6ejkk1zpT7R8dP4WyTuFwnsFAZOQm/FojX2x7bRLmxKCsfiR0sYgHgq
+	KLrhTryUjSEnX+3cXNSpoY2kkg940NM=
+ARC-Seal: i=1; a=rsa-sha256; d=iki.fi; s=meesny; cv=none; t=1796808239;
+	b=CDTZVin/LhtZ9pIcWQRZC1vlN3fHFfInwWe+4IMTOknHPykJhpw5xJsCIFDUEp/BjVRUd0
+	r3xHKadhDGo9r9rRIUrNJQn9874rZ08emk6QfjIu3gfE/LmWTbideczCvCrVL0uFsC97DY
+	3dOtdFVnQ8xeXcauQn070tQ0qs3fv6c=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=iki.fi;
+	s=meesny; t=1796808239;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
+	bh=RalRjb9SMP9jXQBdDtHJmXzmEyPs6ZhMkSxYlh1MKLY=;
+	b=UT2gBXWh6qxJwPN6Qub0ByIHTMNIudflR8UtiZrWgu6IglJzwEKKcs/stQ7RKgbduvr+C1
+	dSABSRvL4CxeSUKVepa0ZourK8Et3vZYjyZBGHVMp/LUb37QknavzOSlDb4rGtJvpMxGcK
+	H2N/CYsqvUJCJZTc1AQfBFUnJr25tFM=
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=sailus smtp.mailfrom=sakari.ailus@iki.fi
+Received: from valkosipuli.retiisi.eu (valkosipuli.local [192.168.4.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by hillosipuli.retiisi.eu (Postfix) with ESMTPS id 0885E634C50;
+	Wed, 09 Dec 2026 11:23:58 +0200 (EET)
+Date: Wed, 9 Dec 2026 11:23:57 +0200
+From: Sakari Ailus <sakari.ailus@iki.fi>
 To: linux-media@vger.kernel.org
-Cc: Manik Bajpai <manik.bajpai@intel.com>,
-	Antti Laakso <antti.laakso@linux.intel.com>,
-	Sarang Sapre <sarang.sapre@intel.com>,
-	Divyamani Tripathi <divyamani.tripathi@intel.com>,
-	Bingbu Cao <bingbu.cao@intel.com>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	ribalda@google.com
-Subject: [PATCH v4 1/1] media: intel/ipu6: serialize vma_list accesses in the DMA ops
-Date: Wed,  9 Dec 2026 11:13:31 +0200
-Message-ID: <20261209091331.243607-1-sakari.ailus@linux.intel.com>
-X-Mailer: git-send-email 2.47.3
+Cc: hans@jjverkuil.nl, Manik Bajpai <manik.bajpai@intel.com>
+Subject: [GIT PULL FOR 7.4] IPU6 fix
+Message-ID: <axkeLWBcYtgGu9Vb@valkosipuli.retiisi.eu>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -92,153 +83,40 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-From: Manik Bajpai <manik.bajpai@intel.com>
+Hi Hans, Mauro,
 
-The ipu6 driver's vma_list data structure may be accessed from several
-processes simultaneously but there was no attempt made to serialise access
-to it. Do that now to avoid possible corruption.
+Please pull.
 
-Fixes: 9163d83573e4 ("media: intel/ipu6: add IPU6 DMA mapping API and MMU table")
-Cc: stable@vger.kernel.org
-Signed-off-by: Manik Bajpai <manik.bajpai@intel.com>
-Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
----
- drivers/media/pci/intel/ipu6/ipu6-dma.c | 44 +++++++++++++++----------
+
+The following changes since commit 601effc89f04e2fda7b5713f0d0b598a1f6abd03:
+
+  media: ipu6: Fix CSI-2 port count for IPU7.5 and IPU8 (2026-12-07 15:43:20 +0100)
+
+are available in the Git repository at:
+
+  git://linuxtv.org/sailus/media_tree.git tags/fixes-7.4-2.1-signed
+
+for you to fetch changes up to 747964b8ea771b5872c1d4eb9aaed458ec3d84d6:
+
+  media: intel/ipu6: serialize vma_list accesses in the DMA ops (2026-12-09 11:12:41 +0200)
+
+----------------------------------------------------------------
+IPU6 driver fix
+- Serialise access to vma_list in ipu6 driver
+
+----------------------------------------------------------------
+Manik Bajpai (1):
+      media: intel/ipu6: serialize vma_list accesses in the DMA ops
+
+ drivers/media/pci/intel/ipu6/ipu6-dma.c | 44 +++++++++++++++++++--------------
  drivers/media/pci/intel/ipu6/ipu6-mmu.c |  2 ++
  drivers/media/pci/intel/ipu6/ipu6-mmu.h |  2 ++
  3 files changed, 30 insertions(+), 18 deletions(-)
 
-diff --git a/drivers/media/pci/intel/ipu6/ipu6-dma.c b/drivers/media/pci/intel/ipu6/ipu6-dma.c
-index 90f530a93779..a10bced6a7e8 100644
---- a/drivers/media/pci/intel/ipu6/ipu6-dma.c
-+++ b/drivers/media/pci/intel/ipu6/ipu6-dma.c
-@@ -4,6 +4,7 @@
-  */
- 
- #include <linux/cacheflush.h>
-+#include <linux/cleanup.h>
- #include <linux/dma-mapping.h>
- #include <linux/iova.h>
- #include <linux/list.h>
-@@ -119,15 +120,18 @@ void ipu6_dma_sync_single(struct ipu6_bus_device *sys, dma_addr_t dma_handle,
- 	struct vm_info *info;
- 	struct ipu6_mmu *mmu = sys->mmu;
- 
--	info = get_vm_info(mmu, dma_handle);
--	if (WARN_ON(!info))
--		return;
-+	scoped_guard(mutex, &mmu->vma_lock) {
-+		info = get_vm_info(mmu, dma_handle);
-+		if (WARN_ON(!info))
-+			return;
- 
--	offset = dma_handle - info->ipu6_iova;
--	if (WARN_ON(size > (info->size - offset)))
--		return;
-+		offset = dma_handle - info->ipu6_iova;
-+		if (WARN_ON(size > (info->size - offset)))
-+			return;
-+
-+		vaddr = info->vaddr + offset;
-+	}
- 
--	vaddr = info->vaddr + offset;
- 	clflush_cache_range(vaddr, size);
- }
- EXPORT_SYMBOL_NS_GPL(ipu6_dma_sync_single, "INTEL_IPU6");
-@@ -215,7 +219,8 @@ void *ipu6_dma_alloc(struct ipu6_bus_device *sys, size_t size,
- 	info->pages = pages;
- 	info->ipu6_iova = *dma_handle;
- 	info->size = size;
--	list_add(&info->list, &mmu->vma_list);
-+	scoped_guard(mutex, &mmu->vma_lock)
-+		list_add(&info->list, &mmu->vma_list);
- 
- 	return info->vaddr;
- 
-@@ -255,22 +260,23 @@ void ipu6_dma_free(struct ipu6_bus_device *sys, size_t size, void *vaddr,
- 	if (WARN_ON(!iova))
- 		return;
- 
--	info = get_vm_info(mmu, dma_handle);
--	if (WARN_ON(!info))
--		return;
-+	scoped_guard(mutex, &mmu->vma_lock) {
-+		info = get_vm_info(mmu, dma_handle);
-+		if (WARN_ON(!info))
-+			return;
- 
--	if (WARN_ON(!info->vaddr))
--		return;
-+		if (WARN_ON(!info->vaddr))
-+			return;
- 
--	if (WARN_ON(!info->pages))
--		return;
-+		if (WARN_ON(!info->pages))
-+			return;
- 
--	list_del(&info->list);
-+		list_del(&info->list);
-+		pages = info->pages;
-+	}
- 
- 	size = PAGE_ALIGN(size);
- 
--	pages = info->pages;
--
- 	vunmap(vaddr);
- 
- 	for (i = 0; i < PHYS_PFN(size); i++) {
-@@ -304,6 +310,8 @@ int ipu6_dma_mmap(struct ipu6_bus_device *sys, struct vm_area_struct *vma,
- 	size_t i;
- 	int ret;
- 
-+	guard(mutex)(&mmu->vma_lock);
-+
- 	info = get_vm_info(mmu, iova);
- 	if (!info)
- 		return -EFAULT;
-diff --git a/drivers/media/pci/intel/ipu6/ipu6-mmu.c b/drivers/media/pci/intel/ipu6/ipu6-mmu.c
-index 1a564ceb7478..245e1dd99ba0 100644
---- a/drivers/media/pci/intel/ipu6/ipu6-mmu.c
-+++ b/drivers/media/pci/intel/ipu6/ipu6-mmu.c
-@@ -688,6 +688,7 @@ struct ipu6_mmu *ipu6_mmu_init(struct device *dev,
- 	mmu->mmid = mmid;
- 	mmu->ready = false;
- 	INIT_LIST_HEAD(&mmu->vma_list);
-+	mutex_init(&mmu->vma_lock);
- 	spin_lock_init(&mmu->ready_lock);
- 
- 	ret = mmu->ops->init_hw_data(mmu, dev, base);
-@@ -712,4 +713,5 @@ void ipu6_mmu_cleanup(struct ipu6_mmu *mmu)
- 	iova_cache_put();
- 	put_iova_domain(&dmap->iovad);
- 	kfree(dmap);
-+	mutex_destroy(&mmu->vma_lock);
- }
-diff --git a/drivers/media/pci/intel/ipu6/ipu6-mmu.h b/drivers/media/pci/intel/ipu6/ipu6-mmu.h
-index ff113384c126..1db67f131fba 100644
---- a/drivers/media/pci/intel/ipu6/ipu6-mmu.h
-+++ b/drivers/media/pci/intel/ipu6/ipu6-mmu.h
-@@ -5,6 +5,7 @@
- #define IPU6_MMU_H
- 
- #include <linux/list.h>
-+#include <linux/mutex.h>
- #include <linux/spinlock_types.h>
- #include <linux/types.h>
- 
-@@ -186,6 +187,7 @@ struct ipu6_mmu {
- 
- 	struct ipu6_dma_mapping *dmap;
- 	struct list_head vma_list;
-+	struct mutex vma_lock; /* Serialize vma_list add/del/lookup */
- 
- 	struct page *trash_page;
- 	dma_addr_t pci_trash_page; /* IOVA from PCI DMA services (parent) */
 -- 
-2.47.3
+Regards,
 
+Sakari Ailus
