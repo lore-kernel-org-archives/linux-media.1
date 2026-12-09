@@ -1,84 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821413;
-	b=3kzen3LFSz8KlZHNwrkx6/kxDc66yZy9Pfq3OghpfddeuXXDYEQs+T47tu7eXJssQW4r
-	 yBvZcT9WwMBu4y4TbWtNyFze5l0L8uVOTqTbyrtNCW4XmYm2LNcMWZ5mjhvDJPTlc1wlT
-	 yVgOoG/pfRiDwFiHyep7uTPrsdbKO1bDToApVUeWBvbfeXIWdD7C0t+01yRH3GVFvcNKU
-	 vnEWP63+RA+yKzwmvjLUDL9ZpTf9uf6tiHLK/Lt1Qj5c0CYk68EtNLvPJrSCvviQvXMuD
-	 YwfJt9fIAl9A/xOB/00BUs0c71iwawBToyESEbBOJNq2jm7VHvoUJGZw8/e7ASRsO9A==
+	t=1796822504;
+	b=12DkVz7tWpdmmC3Z0TyuAVix9ks9+8BDN5OvxK/t54NtX8VbeA3C6SlEUmiO5daPyydd
+	 HQheh+r4F91gFwJc8EQe9/HAgyDsedGTHFDBjZDdfhwjGUicIXeqUHqh2fzEXN/PywMNQ
+	 Yp20pLWIdX4K/43BfhCDbWLNDwHk2Iqx9w2L6FBTd0/vmE8zUTfgmg609vKEKU97W2NDt
+	 fFEY3P64szesle8STfvSN8UP2CDDHCWuMCTxEmmPEBdALBALU8TcnDPHrdA7NuxOPhs11
+	 rLq1Gup/w1XjRPefp+m2W35fc2eioxj3PqNyhR7E3Tv5cKqeIK/xb6NYVYku84eLdDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821413;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-MTK;
-	bh=Bka6Mc+KPiK/x+apb3gd7te0VlMRGC7uMdzBLbgn+KA=;
-	b=r3MgKsFgyrtJpyRN6dn8KxtGE0zhEyCkiEPkU4WHzs1JFybjkfsA/D0Mu7t/hot25F3U
-	 rstrJ3K1x0ZTaIuSaAaObzRex5wIBC35G3/6gWfSoUixbcf6oK+Qjct6oJlrVE41AJjki
-	 Dx/52BNFV8qvYZZJxSGmph3FLcE38SHkF7wDrVK/oGPueNBWoS3ZlXT11TkzuKeoR+7Ww
-	 cDOhtq79MzJRxXU0799PDNq/XjwIv+16H6s4GY1IZhHXUMHxRIIDrKtZVC+V2DS/buBX2
-	 HBFnRYtmwcap6gWEVL45fcEsTZJbl2Bws8pn1AwmGABmMWEgkyCdCQ/sb5KoNA9jslQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796822504;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=/pb7gCJxFQiCYoB4EF74FZ/aTxbFu3Wluz9Fn2iLTAs=;
+	b=HjKv4r1QgaIN9ewTof/ap/U7WUJnCCL3xaaxMeX3skZf0XvAzJDqyN1EKf2UeG2q5G4m
+	 uczg4slYvWx+ImM6CDaUDfiRqAyjAvbaSAPz/cCoX6Ywpuhq+yDOjkBX0EuZgRWHvSN8O
+	 lQbgECt9gUHNa7jPd4Fdag/ko5zON/1bxJqCrTFSgU1gf5vD2sQjp6arS/2fkEczQFZGg
+	 EkrZ1/9g45we7GGs68Pq8yY0DV1EspUcQsOZgiPjZsFkXPRKfNh5JEdqx2lyx7Hl+0+in
+	 tVLvBNKm2whtQndGKS+PTkEPoFT88ozf/QYuFYRoHaLGjx27BBylWvO6g2Xm8flwN/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=EgBk4cgK;
-	arc=none smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B4X8lJ/t";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2577606A338;
-	Wed,  9 Dec 2026 13:03:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2577606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD51606A31D;
+	Wed,  9 Dec 2026 13:21:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=EgBk4cgK
-X-UUID: eb3d098ef3d011f1a7aecdb2598be72c-20261209
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=Bka6Mc+KPiK/x+apb3gd7te0VlMRGC7uMdzBLbgn+KA=;
-	b=EgBk4cgKtLsv6O6mwS/tWeWpIW49LenWO4+GRzblgt8OFaNSQH8buM4L0LccBeWYPCJiRrgaL9O5UJcMaiZ5f8RgYDlOkEpi6KSvoXMIKpOKPOoJkSq4ZMxHWsoiufXHXoVtb7BrbMXySPzWmXr07gNglTHZijlNDLjgMxYdEJs=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:da3549cc-48b5-4662-88e6-b1484d396bf1,IP:0,U
-	RL:25,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
-	ON:release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:a2c395cc-f14d-4915-b97a-72e083d17f88,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|836|865|888|898,TC:-5,Content:0|15|5
-	0|99,EDM:-3,IP:nil,URL:11|97|99|83|106|1,File:130,RT:0,Bulk:nil,QS:nil,BEC
-	:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULN
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: eb3d098ef3d011f1a7aecdb2598be72c-20261209
-Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw02.mediatek.com
-	(envelope-from <justin.yeh@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1760917482; Wed, 09 Dec 2026 21:03:25 +0800
-Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
- mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 9 Dec 2026 21:03:20 +0800
-Received: from mtksitap99.mediatek.inc (10.233.130.16) by
- mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Wed, 9 Dec 2026 21:03:20 +0800
-From: Justin Yeh <justin.yeh@mediatek.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>
-CC: Fish Wu <fish.wu@mediatek.com>, Bo Kong <bo.kong@mediatek.com>,
-	<Project_Global_Chrome_Upstream_Group@mediatek.com>,
-	<linux-media@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
-	<linux-arm-kernel@lists.infradead.org>, <devicetree@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, Justin Yeh <justin.yeh@mediatek.com>
-Subject: [PATCH v7 1/5] dt-bindings: media: mediatek: Add MT8188 AIE
-Date: Wed, 9 Dec 2026 21:02:03 +0800
-Message-ID: <20261209130227.1089985-2-justin.yeh@mediatek.com>
-X-Mailer: git-send-email 2.45.2
-In-Reply-To: <20261209130227.1089985-1-justin.yeh@mediatek.com>
-References: <20261209130227.1089985-1-justin.yeh@mediatek.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4X8lJ/t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E29F11F0092B;
+	Wed,  9 Dec 2026 13:21:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796822504;
+	bh=/pb7gCJxFQiCYoB4EF74FZ/aTxbFu3Wluz9Fn2iLTAs=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=B4X8lJ/tjpagycjvn8W7w3QBFxLP5iTbuHD9RdBiHq84JnbbbQ7/VU6nktEro8zuE
+	 e/tY0upcgZuyonKimV64fdYgV/+FhKts5bLnVfNZNyXmCGgY+p0khmmbGlgeTA1ZbR
+	 1LMXjL2BcBH9WdXyBDcKaOzD3FoDqbHegmATvPhVoWb68enMMU/lcfMJ0MAV4VYebR
+	 21KG0IHoAcnsiMXQ5riPcHp2oyha2PiYlIxmnjZa4q9pj3tE0CedkBdoGEDS4vOiFX
+	 p+nnsm6vFK5T3JYjEIKi98AYyXMxsh8x9tnNmSSeFHDpBBg1j+OulW5jbtKDvK0873
+	 DAjIbLI12+nbg==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+To: Markus Probst <markus.probst@posteo.de>, Danilo Krummrich
+ <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, Vlastimil Babka
+ <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, Uladzislau
+ Rezki <urezki@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng
+ <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, =?utf-8?Q?Bj=C3=B6rn?=
+ Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+ Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein
+ <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, Onur
+ =?utf-8?Q?=C3=96zkan?= <work@onurozkan.dev>, Lyude Paul <lyude@redhat.com>,
+ Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>, Christian Brauner
+ <brauner@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, Dave Ertman
+ <david.m.ertman@intel.com>, Leon
+ Romanovsky <leon@kernel.org>, Paul Moore <paul@paul-moore.com>, Serge
+ Hallyn <sergeh@kernel.org>, David Airlie <airlied@gmail.com>, Simona
+ Vetter <simona@ffwll.ch>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan
+ Kara <jack@suse.cz>, Igor Korotin <igor.korotin@linux.dev>, Viresh Kumar
+ <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>, Stephen Boyd
+ <sboyd@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Krzysztof
+ =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Pavel Tikhomirov
+ <ptikhomirov@virtuozzo.com>, Michal Wilczynski <m.wilczynski@samsung.com>,
+ Ira Weiny <iweiny@kernel.org>, Matthew Brost <matthew.brost@intel.com>,
+ Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, Johan
+ Hovold
+ <johan@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>, Christian
+ =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>, Dave Jiang
+ <dave.jiang@intel.com>, Jason
+ Gunthorpe <jgg@ziepe.ca>, Saeed Mahameed <saeedm@nvidia.com>, Zhi Wang
+ <zhiw@nvidia.com>, Jonathan Cameron <jic23@kernel.org>
+Cc: Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ driver-core@lists.linux.dev, linux-block@vger.kernel.org,
+ linux-security-module@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-fsdevel@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-pci@vger.kernel.org, linux-pwm@vger.kernel.org,
+ linux-usb@vger.kernel.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org, linux-serial@vger.kernel.org, Oliver
+ Mangold <oliver.mangold@pm.me>, Viresh Kumar <viresh.kumar@linaro.org>, Uwe
+ =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Subject: Re: [PATCH v22 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
+In-Reply-To: <e4c77581b1c09f8e0c8be570283f653a2a7e2147.camel@posteo.de>
+References: <20261116-unique-ref-v22-0-12029383206d@kernel.org>
+ <20261116-unique-ref-v22-4-12029383206d@kernel.org>
+ <e4c77581b1c09f8e0c8be570283f653a2a7e2147.camel@posteo.de>
+Date: Wed, 09 Dec 2026 14:21:23 +0100
+Message-ID: <87tskm4mjw.fsf@t14s.mail-host-address-is-not-set>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -88,112 +96,69 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-MTK: N
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Add the device tree binding for the MediaTek AI Engine (AIE) found in the
-MT8188 SoC. The AIE is a hardware accelerator for face detection, facial
-landmark detection and face attribute analysis.
+Markus Probst <markus.probst@posteo.de> writes:
 
-Signed-off-by: Justin Yeh <justin.yeh@mediatek.com>
+> On Mon, 2026-11-16 at 15:21 +0100, Andreas Hindborg wrote:
+>> From: Oliver Mangold <oliver.mangold@pm.me>
+>>=20
+>> There are types where it may both be reference counted in some cases and
+>> owned in others. For such types, obtaining an `ARef<T>` from a `&T` may =
+be
+>> unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
+>>=20
+>> Therefore, we split `AlwaysRefCounted` into `RefCounted` (which `ARef<T>`
+>> would require) and a marker trait to indicate that the `&T` -> `ARef<T>`
+>> conversion is sound for the type. A type that implements `Ownable` may
+>> only implement the marker trait if it allows an `ARef<T>` to exist
+>> together with an `Owned<T>`.
+>>=20
+>> - Rename `AlwaysRefCounted` to `RefCounted`.
+>> - Add a new unsafe trait `AlwaysRefCounted`.
+>> - Implement the new trait `AlwaysRefCounted` for the newly renamed
+>>   `RefCounted` implementations. This leaves functionality of existing
+>>   implementers of `AlwaysRefCounted` intact.
+>>=20
+>> Suggested-by: Alice Ryhl <aliceryhl@google.com>
+>> Signed-off-by: Oliver Mangold <oliver.mangold@pm.me>
+>> [ Andreas: Updated commit message, rebased on v7.4-rc2, converted new
+>>   implementers, relaxed the `ForeignOwnable` bound for `ARef<T>`, updated
+>>   safety comments. ]
+>> Acked-by: Igor Korotin <igor.korotin.linux@gmail.com>
+>> Acked-by: Danilo Krummrich <dakr@kernel.org>
+>> Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+>> Co-developed-by: Andreas Hindborg <a.hindborg@kernel.org>
+>> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+>> Acked-by: Uwe Kleine-K=C3=B6nig <ukleinek@kernel.org> # for pwm.rs
+>
+> I haven't unterstood yet what use case this has, so I am trusting the
+> other ACKs here. Maybe a precise example would help?
 
----
- .../bindings/media/mediatek,mt8188-aie.yaml   | 85 +++++++++++++++++++
- 1 file changed, 85 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml
+There are types that may be both reference counted in some cases and
+owned in others. For such types, obtaining an `ARef<T>` from a `&T` may
+be unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
 
-diff --git a/Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml b/Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml
-new file mode 100644
-index 000000000000..ab888f05ae6d
---- /dev/null
-+++ b/Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml
-@@ -0,0 +1,85 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/media/mediatek,mt8188-aie.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: MediaTek AI Engine (AIE) for Face Detection
-+
-+maintainers:
-+  - Fish Wu <fish.wu@mediatek.com>
-+  - Bo Kong <bo.kong@mediatek.com>
-+
-+description: |
-+  The MediaTek AI Engine (AIE) provides hardware-accelerated face detection,
-+  facial landmark detection, and face attribute analysis. It is found in the
-+  IPE (Image Processing Engine) subsystem of MediaTek SoCs.
-+
-+properties:
-+  compatible:
-+    enum:
-+      - mediatek,mt8188-aie
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  clocks:
-+    items:
-+      - description: clock for imgsys main ipe
-+      - description: clock for ipe fdvt
-+      - description: clock for ipe smi larb12
-+      - description: clock for ipe top
-+
-+  clock-names:
-+    items:
-+      - const: img-ipe
-+      - const: ipe-fdvt
-+      - const: ipe-smi-larb12
-+      - const: ipe-top
-+
-+  power-domains:
-+    maxItems: 1
-+
-+  iommus:
-+    maxItems: 1
-+
-+  mediatek,larb:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description: phandle to the local arbiter (LARB) node
-+
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+  - clocks
-+  - clock-names
-+  - power-domains
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/clock/mediatek,mt8188-clk.h>
-+    #include <dt-bindings/power/mediatek,mt8188-power.h>
-+
-+    soc {
-+        #address-cells = <2>;
-+        #size-cells = <2>;
-+
-+        aie@15310000 {
-+            compatible = "mediatek,mt8188-aie";
-+            reg = <0 0x15310000 0 0x1000>;
-+            interrupts = <GIC_SPI 600 IRQ_TYPE_LEVEL_HIGH 0>;
-+            clocks = <&imgsys CLK_IMGSYS_MAIN_IPE>,
-+                     <&ipesys CLK_IPE_FDVT>,
-+                     <&ipesys CLK_IPE_SMI_LARB12>,
-+                     <&ipesys CLK_IPESYS_TOP>;
-+            clock-names = "img-ipe", "ipe-fdvt",
-+                          "ipe-smi-larb12", "ipe-top";
-+            power-domains = <&spm MT8188_POWER_DOMAIN_IPE>;
-+        };
-+    };
--- 
-2.45.2
+For instance, in block we want to have both `Owned<Request<_>>` and
+`ARef<Request<_>>`. The `Owned<_>` variant represents unique ownership
+in this case, so it should not co-exist with the `ARef<_>` kind.
+
+Before applying this patch, it is always possible to obtain an `ARef<T>`
+when holding `&T`. As `Owned<T>` derefs to `&T`, without this change it
+would be possible to obtain an `ARef<Request<_>>` while holding an
+`Owned<Request<_>>` via the deref on the latter.
+
+So we split up the trait to allow types that opt in on the `&Foo` ->
+`ARef<Foo>` conversion, and types that do not. To do this, we rename
+`AlwaysRefCounted` to `RefCounted` and add a new trait
+`AlwaysRefCounted`. We then keep `impl<T: AlwaysRefCounted> From<&T> for
+ARef<T>` for the new trait so that only types that implement both the
+traits get the conversion.
+
+Does that make sense?
+
+Best regards,
+Andreas Hindborg
+
 
