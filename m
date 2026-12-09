@@ -1,91 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796824885;
-	b=hZ8XKtQJ1rlD7cVEAlpLp9z1NGMRBXhGPCQCieQhbmz7zUprPXHLYAo1TCa3U1N6y5+f
-	 NkCKTplzhvfHbivahkInyCSHLnW1zzMLSUsU/SLlZ/wxl3wMRDjlJc3Q/RWFYnLAU834Z
-	 hoXRun4W3B0jeYFa64zjlple23SwUPTZL8Cq4GTJSYXKwX882iJcBJramX12BXwdocKXz
-	 WHEgyEuV6S8JlGu+hluU/q6XtnvahBFm5R+/u7myezf2XlR1AXPAsd8UxISVDiu411yBx
-	 B82QiKj+ANeVZkLlvt7F6/ZBWpzqIMGpx3ROO1jYKlARC/lfsMdAKtOWj6yS77VF/JQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824885;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=Rlroh8w6gQ3fEp1H6GWotr7Y0qYuVX3EGW5As/YLlq0=;
-	b=izR8XaR6NooNaHRUfwy/30XB1YI8sr1VWjEVw0gBPXS9LMykTCM6Wcqh/Ly9KqrusWLb
-	 pIpjsI+pF7NoV+M/QoqWTHd4rvAy0luF5zw/CfgEdWRoICe90kxi07pwlV3fHFzRT1oz0
-	 +nse2fdxM4jC5bvnPYfFpqKvjFPD61/ndqWzpj6AFueX1XGaB+hNoMX4LWSUgqc8Hg96B
-	 3tmOrsVaopJXlsIjQG4CSOXKiFThfuyR/FyjTgFRqKjWUwH4PCuNJQVu7FV4PSwfdqKST
-	 kSbtJzxKs7TRdzTF0f/2kiglfpj+pSUYc/cd/kHlfu3j43Qrn0yH9TGk9dDXaw3M7PQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=UUSMlbj7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796825849;
+	b=1q66PBTxpND82QyTL6PkCcPQRFhMlWneFOvWQyraNnk1RP2vbp14bDV834UxgNRNmzYg
+	 +rra/+XPH5aNNpjoJsmWK+OBVOIy+bZtLRRpxUCWAmo/r+9zcjwZFAT6oa9B+vkMqFkrl
+	 /8CgExRG8gjAVpQmlRgW6XXxA6DyC/RLp+ye7qqFsGWel8auj+JbWxPp77PLmutKZAejG
+	 Bu8YJhj57WqxjLD294sTTy2Ffi4AYxV5fbcFPzIMGVThjmMyB3NoPr0qUVWQcEXl3ptjG
+	 eaOA8bZfZ7c5VS8HE5KD4H0mjP4TjqKBXbTrKgeq+S2ZEpsBJqFsQ1+4lt7Jwpvyl8g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825849;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=FBR6b//1NxEIhlK3hgvHCRunLKGvGxCNle/262su4xA=;
+	b=DV/7zacs3r9ZUW5j+exg+kyOM7F2RWmc7eWE4Y4EkUvL+hYVmpgjNZrolTcJgW3HtH3n
+	 R7MpP5Sn19bs9xA75DgPnNQE+CejZ7HOheY7QOrRCSEy4390kJS0mhcecLwGoSmvGOuNf
+	 xJbWB7BSxZAYU+rAIHaQvQqI7/OnaVzlDd8cnvQEJG1WwX3LrxuUv2p+m4o1sYeBEVrY2
+	 y16Vhj6PkVgu36+PWnNd16sooSPhtQZmlIbtc2VVJ9uR8G/3BeAzelILVqyUiFEq6v52T
+	 ljWhQfY2/6Ip1u/v/getvKb3km8fG68OvqHf1bHJnEzs0/DhV+vSz0onCYix+Tsq3mw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=cogentembedded.com;
+	spf=pass smtp.mailfrom=cogentembedded.com;
+	dkim=pass header.d=cogentembedded-com.20260707.gappssmtp.com header.i=@cogentembedded-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OThJnsv+;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC26C606A31D;
-	Wed,  9 Dec 2026 14:01:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC26C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FA7E606A31D
+	for <linux-media@vger.kernel.org>; Wed,  9 Dec 2026 14:17:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FA7E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=cogentembedded.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cogentembedded.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=UUSMlbj7
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id ADD3C201ACE;
-	Wed, 09 Dec 2026 15:01:22 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796824882;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Rlroh8w6gQ3fEp1H6GWotr7Y0qYuVX3EGW5As/YLlq0=;
-	b=UUSMlbj7PV3XZHMSNrL43bUAR2/Y7SkJxb9DcP8SguwwOpVkVpzvgC3WBJnVAvYg+NXdXq
-	lt68JmIiJLFq40zrWAQd6qAFWPcvf0XBbWJIq9F2ZDq1Zr9S1QeIxXHtykqE2WFnX8S8fZ
-	RTtT34aBIzxiuqHWJjKbFhYxSQ0eM3eUGHzLKRC/1qGDirvEFsfCMuLsQRhP1msnqZxG7j
-	wV3oIJMeX/4SG3xn6e1w3cdEM7fa+UPES1ygYXIzuo9+vZU2PL+5UwsnoXaa4m6Pl/i2SB
-	keHt+rs9NBugkWiI/AQCRp7LinyFq6chmS0s163g4MfNoPdQOxI6Q6pDF0MQhg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796824882;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Rlroh8w6gQ3fEp1H6GWotr7Y0qYuVX3EGW5As/YLlq0=;
-	b=Pr5n18KqYcc842YR3WaieD3SpXRoBU6wUg5emHkL8N3UmojJNMZH7B9ArEOf1Z2f1f3qOn
-	FscjZE5CbLrFqbIlPuamon8JvMVTZXDGYd+ODltGxtUJuGdZIhoQ/SK33Q7+sOj4ej+yIn
-	NgUKUgbBCuhY7+jeu5u9CX6iIc/5UYVrAJLqOy19AEY/iyaWDJw0ySJ0EG5OZQpKmXyld8
-	6nlwz8AK61B+V0eiCz3+3w0AKZTqUk3AP2Wv1t1rGhILVOqgnUrgpWDy4Zvb/ke3IskSj2
-	WXTSyu0ym8lcp2pzMvorakMK4gPy4EWUOf1q4T1GNmfTqu/Kjp69Tz1lrRcNlA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796824882; a=rsa-sha256;
-	cv=none;
-	b=WAsAwmeMhZCIvfu5X63PtWQHNkoxTdOWr6pMZolFo4hHURdDbDhTZdcgdc8/7fbBOoYd5d
-	opd7BQApZi1Ugs07GeT6wzm5tDfeSdmIcp2FY9TgxrhndE5YfNiydnawCzcBKeq3UhtMrB
-	FaSERvoZ1bSX0jVQZe7M6A5Z1cXCuikvUcgVx3dGVYU+Zfy8mAXkQ0tGP8VMvSTP3+WnoB
-	nu3Z8/kDXkvMdcOiU7bCNSZOFk+oQ8kiGOhHvbLVGFRdq71pJocUBQH/TPwLBcOZ6ZGvT+
-	Iw9+vT2AjQLeRQeCx3g8JdqXE3yiOD+thjNgWw6zXL6BmmYnUqnUMWpxq8hLJw==
-Message-ID: <071038b2e177fce8957e71a76a65e6fcec8a55b2.camel@pengutronix.de>
-Subject: Re: [PATCH v2 4/4] media: v4l2-jpeg: reject APP14 segments that are
- too short
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: aiyengar1990@gmail.com, Mauro Carvalho Chehab <mchehab@kernel.org>, Hans
- Verkuil <hverkuil@kernel.org>, Mirela Rabulea <mirela.rabulea@nxp.com>,
- Ming Qian	 <ming.qian@nxp.com>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 15:01:22 +0100
-In-Reply-To: <20261205-v4l2-jpeg-dht-rewind-v2-4-45a4131c9c7a@gmail.com>
-References: <20261205-v4l2-jpeg-dht-rewind-v2-0-45a4131c9c7a@gmail.com>
-	 <20261205-v4l2-jpeg-dht-rewind-v2-4-45a4131c9c7a@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=cogentembedded-com.20260707.gappssmtp.com header.i=@cogentembedded-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OThJnsv+
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so5691925e9.3
+        for <linux-media@vger.kernel.org>; Wed, 09 Dec 2026 06:17:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cogentembedded-com.20260707.gappssmtp.com; s=20260707; t=1796825847; x=1797430647; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FBR6b//1NxEIhlK3hgvHCRunLKGvGxCNle/262su4xA=;
+        b=OThJnsv+XpQajp7GsIBhXOjbG4aAflERUScezbtQ7Shi8kA5tiTbbZZoknOrmcl56P
+         btrVdrkg2aH5JGEtAV7r8vMBn8anyUelkCWNgc42AT63+c345XvhHM61vGA/5isg/9wM
+         WVajGU0S+0ilbpRuTuFP+4lnuKRD5RQuulVA9DRbV2xmIC76m4+W3ucp7zvGyckyv4jh
+         jHP5H67skBk1IGD4uHrwjcM6RRtzEerP2/cFYM+X3DciDRBnx3nMLopmhXXHM8EWkz+f
+         MY5pPYdJxfVdENKJJKggk6jrgg0JcnzRFvgBWhhpgD2LjK+sETyiPNvNNG//8dqJDTUO
+         Hn9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796825847; x=1797430647;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FBR6b//1NxEIhlK3hgvHCRunLKGvGxCNle/262su4xA=;
+        b=EvcwsnISkhfeR8BfQDSISYNRbNqO8bmY2gWOBKKybHJIhVOkgUfi9zhl/ESl/hNmRv
+         bHx9x8vHwKE+NyNP8kv2v32rY3XsRE9etH9I/NoTsgZZCIUDN43o9riLBQ5rVgX6r3Er
+         EOUbzL+lJE83ZkdYD0IUlvNqfVvvHzt1Pt10RsrV8D647WCnHo9swDAPGYplzR+ocRh6
+         SakE9Ke8Id3guu0UNlCtgEzhG55+j0pPMhFEzaFtKm2nMkmhyZ7P2WQ9HjQQuJE8CPAC
+         Gdm+5n2Kz6FMZBHImDboVOqBjJYIDy1HB09E5/b4abyiPUd1GRQGnRwStJ/0IkHiztpP
+         p3+A==
+X-Forwarded-Encrypted: i=1; AL+hErEoJASp+ROfA9wFOaKpoHuy2MSM5UiEp4MK8/l71Os9Mm2Mn1Mf4OwfpelUQgWBi0dqs6Qq4YJGHye5uQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+GcrqU7G3PY5OLuY+yGLMiMWXz3tMyHVoCasxuxmJ0lnbU5og8
+	hL1JYNdcBsa04mope7BGt/J9lWD6TA+A8JiC4buNkRUDSvVMG/cyP6PbRvIIioblrMqZIbMoFE7
+	Sg32q
+X-Gm-Gg: AZFdTZcO4uul3frLhJvkC0KeV3QPiMKCmpijPCdCY/FwXx37kA0rZ5ZxBRy4dJyJNhf
+	w920SyarYoZWAirdPz2zP6HNC+LPaYPclT/8Wd0KvPqTWo4xKvUMkfhA9a/3366wjltdfVdwHZS
+	AO0KQPa84t1TdPH4c5c4+KRIdJTaoreeGFK4agsgG6VhhoVgOMErc7GYZoJgwNepYki5yrXgXzS
+	mCyCCWZPIPopE7ASbqOmufBOD50+Xz9/meJJxlEJwpC3ccB9lRQLUWCjtO+gy1Mru1DwUH0zDQE
+	veFnFgzWB6gFRvPeb4W7ew4/XRt2ogaFuLN0fLc0iShYpby+6p3bKWI26BO74GysZGpPXJQEEq0
+	NL3d5cKG+psIRu9qWDugq5oJq+OdkKiZXo4ZGRQVWhLLZxescMGjhwePMRTcX2pkRaL+7A2Ohxi
+	OtVT4oYPOpqMQUpDiGfHaj+W+JCTvJKOUMpSjieG0DMbZ0ba62mQq9CsofhYvlUYMW7+OanDhd5
+	15iIDQ8740ZmiPKJqiS5zh28X66JrSQm38t5Y0a8iCk/bZMA19sTEequXx87q4+XdBp4r/krXXv
+	04sUHMaHN502BSbjzQojNTy4NMQyAlbvY9keLLZT/RcebY8zOwvroDm0
+X-Received: by 2002:a05:600c:c4a7:b0:4bb:b0d8:333c with SMTP id 5b1f17b1804b1-4bc0ed3913bmr54760485e9.31.1796825847019;
+        Wed, 09 Dec 2026 06:17:27 -0800 (PST)
+Received: from ?IPV6:2a02:810a:130c:3600::608c? ([2a02:810a:130c:3600::608c])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be63ddsm5333199f8f.19.2026.12.09.06.17.26
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 06:17:26 -0800 (PST)
+Message-ID: <ed22c460-1c1d-4857-bd97-56074d41548c@cogentembedded.com>
+Date: Wed, 9 Dec 2026 15:17:26 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -95,58 +93,25 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] media: rcar_jpu: set drvdata before
+ video_register_device()
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
+ Magnus Damm <magnus.damm@gmail.com>, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <12C0CD25-A3FF-4640-B928-81B633EB607E@stu.pku.edu.cn>
+Content-Language: en-US, ru-RU
+From: Nikita Yushchenko <nikita.yoush@cogentembedded.com>
+In-Reply-To: <12C0CD25-A3FF-4640-B928-81B633EB607E@stu.pku.edu.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sa, 2026-12-05 at 09:24 +0000, Arun Iyengar via B4 Relay wrote:
-> From: Arun Iyengar <aiyengar1990@gmail.com>
->=20
-> A length below 2, or below 14 in an Adobe segment, makes the skip
-> count negative, and jpeg_skip() then moves the stream backwards.
-> Return -EINVAL for both.
->=20
-> Fixes: b8035f7988a8 ("media: Add parsing for APP14 data segment in jpeg h=
-elpers")
-> Fixes: 251c0ea6efd3 ("media: v4l2-jpeg: ignore the unknown APP14 marker")
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-> ---
->  drivers/media/v4l2-core/v4l2-jpeg.c | 5 +++++
->  1 file changed, 5 insertions(+)
->=20
-> diff --git a/drivers/media/v4l2-core/v4l2-jpeg.c b/drivers/media/v4l2-cor=
-e/v4l2-jpeg.c
-> index 3951e4b56a32f..e64e8674e0253 100644
-> --- a/drivers/media/v4l2-core/v4l2-jpeg.c
-> +++ b/drivers/media/v4l2-core/v4l2-jpeg.c
-> @@ -577,6 +577,8 @@ static int jpeg_parse_app14_data(struct jpeg_stream *=
-stream,
->  	lp =3D jpeg_get_word_be(stream);
->  	if (lp < 0)
->  		return lp;
-> +	if (lp < 2)
-> +		return -EINVAL;
-> =20
->  	/* Check for "Adobe\0" in Ap1..6 */
->  	if (stream->curr + 6 > stream->end ||
+> Store the driver data on each video device right before it is
+> registered, so that an open() always finds a set up jpu.  The rollback
+> paths already unregister the devices in the right order; they need no
+> other change.
 
-This fixes 251c0ea6efd3,
-
-> @@ -596,6 +598,9 @@ static int jpeg_parse_app14_data(struct jpeg_stream *=
-stream,
-> =20
->  	/* skip the rest of the segment, this ensures at least it is complete *=
-/
->  	skip =3D lp - 2 - 11 - 1;
-> +	if (skip < 0)
-> +		return -EINVAL;
-> +
->  	return jpeg_skip(stream, skip);
->  }
-
-and this fixes b8035f7988a8, although it won't apply cleanly due to the
-changed context in 41959c4f973b ("media: v4l2-jpeg: correct the skip
-count in jpeg_parse_app14_data").
-
-I suggest you split this up and set the Fixes: tags accordingly, and
-add a dependency on 41959c4f973b for the latter.
-
-regards
-Philipp
+Acked-By: Nikita Yushchenko <nikita.yoush@cogentembedded.com>
