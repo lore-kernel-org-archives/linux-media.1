@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844487;
-	b=K6fGXAv8RsT86os9JES5Q9KK5XZcN27HN0eyBPPTfUzd67Bpsf+/fPI9cC6Z0+QLp45g
-	 kaARrSDb8fgvHr/K2CAsNmhcMl07luhQKwP/FKJtIeOiv4PMa9aWL7H3KYM2tnh6K7k1Q
-	 /4baz6u5Lg18c/C0N/XsIkXPnXxN7VG9F2bDfAfpsfV8rAvkvakIa2oD/bCfLBPkXZpTj
-	 mcCyEAQNdV9Co58bOdd0SzTGOfJRThXyCJQhn0zyiFN6F8DZnXoXTT83PufH1uELao+bm
-	 9lmr1B2qkCpTCbReCUJNnTEu98eTuVYwMUMKAJwI3UTo208Csvz4irWnes5dRciUiDA==
+	t=1796844489;
+	b=0h6ScVSfvzzQ6g3jXYKkuVKD2s2JWk/chyuewX94rsSTA50nnSFcSUIhKTa5J57TsORH
+	 0VDWqnRbn7W+C6unErK8Mzr3ZlKilopZDXGGMa+/fH2FW2MJAEwWsdpVTfjdptDRraqA6
+	 SAqHIcfFtohizUUCScY2usoHLB1TZ7kLhM9t2l1MTfV/XyDXuJPmkiSQZ/JKVzMgDz9IL
+	 c1fzFZYb1170wdhr/94aotoUQY1SdZcOHTDvyO2vPlCWywFAQPlyNHploQBVjOlV1euiu
+	 y0PycyBNoh+HHg0b2BjbxOeDavi3K8pgTHdnoJLCGbFvFNAdD+fzlNNQ/x8aXJM8ACg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844487;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844489;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=6gTX4ZOifSLekW8QCHWBaBW1Ra2rVetQRqmwg8TpG04=;
-	b=yEWWX+YcV+Z8o9sRgJGT3s+hyndzuJct9D+EwTLhzknuE1C02HQaUOif6SiZVRIHqb9/
-	 9aFOOwmxWOYflgKk2b5PRdZapC6M0g7BaUYczWhdYqkiIWI4UZn4TU1VjH/DxDrvqoGJi
-	 UQfnDM8Jfd/11f5g65ncDAnfXWFVpokYxvqx6wGh3NBQXUhjlT9mmOBoZEoat5KucYKLp
-	 60a945oudRWzZn72kyta+NGm+p4r1lQFiLuD1WRcjmQVfybSm+V2FVZmpvd6mrTwJMLC8
-	 Dlmy/wvaBenVQTDvSJEkAAQxWVhqKSAhMuEm6m2YppH+qIOOczs2JVZiuZT2Husj4Pw==
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=zGR/+N00LlRcwEW78x3RqBPAMrwxigTrFyDfuTP3sHw=;
+	b=lo1hHF5wMTqBDTXrhpEirWzGIPTsLnx4h4d+OXTf6Xr9jJwsvdDFqtWuXXxrHOsK891e
+	 g/Yj4qo02DrVwsKhbVPjRYJ23/4Y2vENw3hUkpRjvUl9Hv8x2UnqatoNa9NcPw1f/CsjI
+	 K2vHpntSw7GjX/6b+0xtDMyTjtV3W0SIjjrC40ciTbcBRX7B33Om4JM45DsHniaeMFbBG
+	 3S+l3TNTDoEegbKP5xp3aGzSPM5e/E91DIQ69sbnDkpPgNCeWqZ3aZKc2hsi/7Jlh0zYh
+	 gVjWACqPx8dYFyvKRh+gYOqnKqfiO//M0A0/ZaKtw+ZulGig6pGzG8hqxBT0sRZjyFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail2.sysu.edu.cn;
 	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
-	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b="FsN/qS+1";
+	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=dEeMisUd;
 	arc=none smtp.remote-ip=101.71.155.101
 Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7A9D606A334;
-	Wed,  9 Dec 2026 19:28:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7A9D606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 015B360A2605;
+	Wed,  9 Dec 2026 19:28:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 015B360A2605
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=FsN/qS+1
+	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=dEeMisUd
 Received: from localhost.localdomain (unknown [121.15.210.154])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7057b71a7;
-	Thu, 10 Dec 2026 03:28:03 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7057b64a5;
+	Thu, 10 Dec 2026 03:28:04 +0800 (GMT+08:00)
 From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
-To: Tiffany Lin <tiffany.lin@mediatek.com>,
-	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
-	Yunfei Dong <yunfei.dong@mediatek.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 Cc: linux-media@vger.kernel.org,
 	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH 1/2] media: mediatek: vcodec: decoder: avoid dereferencing invalid vpu in IPI handler
-Date: Thu, 10 Dec 2026 03:28:01 +0800
-Message-ID: <20261209192802.65789-2-hujt25@mail2.sysu.edu.cn>
+Subject: [PATCH] media: mediatek: mdp3: validate VPU IPI message pointers and lengths
+Date: Thu, 10 Dec 2026 03:28:04 +0800
+Message-ID: <20261209192804.65806-1-hujt25@mail2.sysu.edu.cn>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261209192802.65789-1-hujt25@mail2.sysu.edu.cn>
-References: <20261209192802.65789-1-hujt25@mail2.sysu.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -61,72 +59,147 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25c46f23e03a1kunm065d1e185aa5a
+X-HM-Tid: 0aa25c46f8d503a1kunm103b14e75aa60
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQkxOVkwZSE5IGkpNQhhIS1YeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHhgfVkgeTB5CSR0ZSkJNQlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUpVSk5VSUpLVUpOT1lXWRYaDxIVHRRZQVlPS0hVSktJQk
 	NDTFVKS0tVS1kG
 DKIM-Signature: a=rsa-sha256;
-	b=FsN/qS+19ChNokzDvkXsUd5bTht22wrEBMT7SShmra55/xlAQeKfK5DnGuYGDtrgUUNzsK4DQAQmxH+eM/11sAFVLcVidmjXks4YK2U0fzxWjWyXD509+S0ntGKpacK0QR7Futk4xcaqCGyz0Wonwf8mgNrdn7LlibQRcoctEcg=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
-	bh=6gTX4ZOifSLekW8QCHWBaBW1Ra2rVetQRqmwg8TpG04=;
+	b=dEeMisUdAI/8Bo7ZZW9LXBhiieSdGjPNOZzPAMFlrTFAsz/i+sISRWpErlSQglGcQUyBEWNv/4tp9xBUrsDbnfi23uWGBOkPF4B8ychbWuIVCNkfFHUdsR/9omvufaGj+2Cuh9Q7Md7lz5U/nLP8DTkhfvx63JAHrik2r5PtFtE=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
+	bh=zGR/+N00LlRcwEW78x3RqBPAMrwxigTrFyDfuTP3sHw=;
 	h=date:mime-version:subject:message-id:from;
 
-vpu_dec_ipi_handler() validates the firmware-supplied ap_inst_addr pointer
-against dec_dev->ctx_list using vpu_dec_check_ap_inst(), but combines that
-check with the msg_id range check. When vpu_dec_check_ap_inst() fails, the
-error branch still dereferences the untrusted vpu pointer via
-mtk_v4l2_vdec_err(vpu->ctx, ...), writes vpu->failure = -EINVAL, and jumps
-to error: to write vpu->signaled = 1.
+mdp_vpu_register() passes NULL as private data to scp_ipi_register() for
+SCP_IPI_MDP_INIT, SCP_IPI_MDP_DEINIT, and SCP_IPI_MDP_FRAME. The three
+ACK handlers then cast firmware-supplied 64-bit addresses directly to
+kernel pointers without any validation:
 
-A malicious or corrupted SCP/VPU firmware returning an invalid
-ap_inst_addr therefore causes an immediate arbitrary-address dereference
-and kernel panic in interrupt/IPI context.
+- mdp_vpu_ipi_handle_init_ack() and mdp_vpu_ipi_handle_deinit_ack() cast
+  msg->drv_data to struct mdp_vpu_dev * and write msg->status into
+  vpu->status before calling complete(&vpu->ipi_acked).
+- mdp_vpu_ipi_handle_frame_ack() casts addr->va to
+  struct img_ipi_frameparam * and then casts param->drv_data to
+  struct mdp_vpu_dev *.
 
-Check the incoming IPI message length before reading msg->ap_inst_addr,
-and return immediately via mtk_v4l2_err(dec_dev->plat_dev, ...) without
-dereferencing vpu whenever vpu_dec_check_ap_inst() fails.
+A compromised or malfunctioning SCP firmware can supply an arbitrary
+64-bit drv_data address together with a controlled 32-bit status value,
+resulting in an arbitrary kernel write primitive and immediate kernel
+panic in IPI context.
 
-Fixes: 655b86e52eac ("media: mediatek: vcodec: Fix possible invalid memory access for decoder")
+Initialize mdp->vpu.ipi_acked before registering the IPI handlers, pass
+&mdp->vpu as the private data to scp_ipi_register(), validate incoming IPI
+lengths, and verify msg->drv_data (or addr->va against vpu->param) before
+accessing vpu or completing ipi_acked.
+
+Fixes: 61890ccaefaf ("media: platform: mtk-mdp3: add MediaTek MDP3 driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
 ---
- .../mediatek/vcodec/decoder/vdec_vpu_if.c       | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ .../platform/mediatek/mdp3/mtk-mdp3-vpu.c     | 55 ++++++++++++++-----
+ 1 file changed, 41 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec_vpu_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec_vpu_if.c
-index b35759a..3b1ad55 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/vdec_vpu_if.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec_vpu_if.c
-@@ -106,14 +106,25 @@ static void vpu_dec_ipi_handler(void *data, unsigned int len, void *priv)
- 	const struct vdec_vpu_ipi_ack *msg = data;
- 	struct vdec_vpu_inst *vpu;
+diff --git a/drivers/media/platform/mediatek/mdp3/mtk-mdp3-vpu.c b/drivers/media/platform/mediatek/mdp3/mtk-mdp3-vpu.c
+index 67f3001..4d66a89 100644
+--- a/drivers/media/platform/mediatek/mdp3/mtk-mdp3-vpu.c
++++ b/drivers/media/platform/mediatek/mdp3/mtk-mdp3-vpu.c
+@@ -81,8 +81,17 @@ static void mdp_vpu_ipi_handle_init_ack(void *data, unsigned int len,
+ 					void *priv)
+ {
+ 	struct mdp_ipi_init_msg *msg = (struct mdp_ipi_init_msg *)data;
+-	struct mdp_vpu_dev *vpu =
+-		(struct mdp_vpu_dev *)(unsigned long)msg->drv_data;
++	struct mdp_vpu_dev *vpu = priv;
++	struct mdp_dev *mdp;
++
++	if (!vpu || !msg || len < sizeof(*msg))
++		return;
++
++	mdp = vpu_to_mdp(vpu);
++	if (msg->drv_data != (unsigned long)vpu) {
++		dev_err(&mdp->pdev->dev, "invalid init ack drv_data\n");
++		return;
++	}
  
-+	if (!priv || !data || len < sizeof(*msg)) {
-+		pr_err(MTK_DBG_V4L2_STR "invalid decoder IPI message (len=%u)", len);
+ 	if (!vpu->work_size)
+ 		vpu->work_size = msg->work_size;
+@@ -95,8 +104,17 @@ static void mdp_vpu_ipi_handle_deinit_ack(void *data, unsigned int len,
+ 					  void *priv)
+ {
+ 	struct mdp_ipi_deinit_msg *msg = (struct mdp_ipi_deinit_msg *)data;
+-	struct mdp_vpu_dev *vpu =
+-		(struct mdp_vpu_dev *)(unsigned long)msg->drv_data;
++	struct mdp_vpu_dev *vpu = priv;
++	struct mdp_dev *mdp;
++
++	if (!vpu || !msg || len < sizeof(*msg))
++		return;
++
++	mdp = vpu_to_mdp(vpu);
++	if (msg->drv_data != (unsigned long)vpu) {
++		dev_err(&mdp->pdev->dev, "invalid deinit ack drv_data\n");
 +		return;
 +	}
-+
- 	dec_dev = (struct mtk_vcodec_dec_dev *)priv;
- 	vpu = (struct vdec_vpu_inst *)(unsigned long)msg->ap_inst_addr;
--	if (!priv || !vpu) {
--		pr_err(MTK_DBG_V4L2_STR "ap_inst_addr is NULL, did the SCP hang or crash?");
-+	if (!vpu) {
-+		mtk_v4l2_err(dec_dev->plat_dev,
-+			     "ap_inst_addr is NULL, did the SCP hang or crash?");
+ 
+ 	vpu->status = msg->status;
+ 	complete(&vpu->ipi_acked);
+@@ -106,16 +124,23 @@ static void mdp_vpu_ipi_handle_frame_ack(void *data, unsigned int len,
+ 					 void *priv)
+ {
+ 	struct img_sw_addr *addr = (struct img_sw_addr *)data;
+-	struct img_ipi_frameparam *param =
+-		(struct img_ipi_frameparam *)(unsigned long)addr->va;
+-	struct mdp_vpu_dev *vpu =
+-		(struct mdp_vpu_dev *)(unsigned long)param->drv_data;
++	struct mdp_vpu_dev *vpu = priv;
++	struct img_ipi_frameparam *param;
++	struct mdp_dev *mdp;
+ 
+-	if (param->state) {
+-		struct mdp_dev *mdp = vpu_to_mdp(vpu);
++	if (!vpu || !addr || len < sizeof(*addr))
 +		return;
-+	}
-+
-+	if (!vpu_dec_check_ap_inst(dec_dev, vpu)) {
-+		mtk_v4l2_err(dec_dev->plat_dev, "invalid ap_inst_addr %p", vpu);
- 		return;
+ 
+-		dev_err(&mdp->pdev->dev, "VPU MDP failure:%d\n", param->state);
++	mdp = vpu_to_mdp(vpu);
++	param = vpu->param;
++	if (!param || addr->va != (unsigned long)param) {
++		dev_err(&mdp->pdev->dev, "invalid frame ack addr\n");
++		return;
  	}
++
++	if (param->state)
++		dev_err(&mdp->pdev->dev, "VPU MDP failure:%d\n", param->state);
++
+ 	vpu->status = param->state;
+ 	complete(&vpu->ipi_acked);
+ }
+@@ -126,20 +151,22 @@ int mdp_vpu_register(struct mdp_dev *mdp)
+ 	struct mtk_scp *scp = mdp->scp;
+ 	struct device *dev = &mdp->pdev->dev;
  
--	if (!vpu_dec_check_ap_inst(dec_dev, vpu) || msg->msg_id < VPU_IPIMSG_DEC_INIT_ACK ||
-+	if (msg->msg_id < VPU_IPIMSG_DEC_INIT_ACK ||
- 	    msg->msg_id > VPU_IPIMSG_DEC_GET_PARAM_ACK) {
- 		mtk_v4l2_vdec_err(vpu->ctx, "vdec msg id not correctly => 0x%x", msg->msg_id);
- 		vpu->failure = -EINVAL;
++	init_completion(&mdp->vpu.ipi_acked);
++
+ 	err = scp_ipi_register(scp, SCP_IPI_MDP_INIT,
+-			       mdp_vpu_ipi_handle_init_ack, NULL);
++			       mdp_vpu_ipi_handle_init_ack, &mdp->vpu);
+ 	if (err) {
+ 		dev_err(dev, "scp_ipi_register failed %d\n", err);
+ 		goto err_ipi_init;
+ 	}
+ 	err = scp_ipi_register(scp, SCP_IPI_MDP_DEINIT,
+-			       mdp_vpu_ipi_handle_deinit_ack, NULL);
++			       mdp_vpu_ipi_handle_deinit_ack, &mdp->vpu);
+ 	if (err) {
+ 		dev_err(dev, "scp_ipi_register failed %d\n", err);
+ 		goto err_ipi_deinit;
+ 	}
+ 	err = scp_ipi_register(scp, SCP_IPI_MDP_FRAME,
+-			       mdp_vpu_ipi_handle_frame_ack, NULL);
++			       mdp_vpu_ipi_handle_frame_ack, &mdp->vpu);
+ 	if (err) {
+ 		dev_err(dev, "scp_ipi_register failed %d\n", err);
+ 		goto err_ipi_frame;
 -- 
 2.34.1
 
