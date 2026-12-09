@@ -1,88 +1,88 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796780910;
-	b=AFmkzrXIjpMy+/I2zIBC/EWbwnEgEnrAhnI/V18obYzOuLPwq5UeLmT/LfPjPlHzeDvx
-	 xgB+Rd/7al4f56B+bT7ELtaYYxFCafKhFPUi01CuQk6QSXwNWnkkKoSHbD2VZ2mSOqC+h
-	 4RQJm5W7EQ8hK7tNVvNjHnPoO+VkQmi47TpDOWht0cvH8HTUjifOn6RTrv03rWJywYzu2
-	 mWtrlWdwYesInfsiR1FI50ACg1vYo8oMhuxCHXC2XHpSkTn6y0ynzW0IyTTmw5GWtUnrc
-	 db+89PW8u5sqkSjoQDY0yLKlSXFtDnht+kIWuJZulGkNJR9xk58evH83S+z0cndpWTQ==
+	t=1796780918;
+	b=nrAXM9hnyPFopBrzzS/WzBPMlSvE6x20ua8CkuTfkyK2apCwqHoCYORis3t+W0rOQOAA
+	 gmh9ehu4E4olg4yajY0C+jKoTW/nzB/N7lFajn58PZo6xPgqR0BrHBGVo/lPCpqm7/eMP
+	 BTDd0vNjvEPKfLdPlvOy700CM2hV3UCLubL22vLbMv7A+uUSg47uq3TvB+j37O6eRVcrI
+	 UVeIYPStgXMJBvfY63vx4+Qb96oIijKq/jNcsLTUV9tvIZ+PfkVCevh3AEJ1NaKxsFbx1
+	 zpuZOag1ZgRKsKymFygmdInYPK0iTIGbJ/4ShygMtDyMi2FiG2Jh94k79SCOakkufxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796780910;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796780918;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=BKCpmkZcnhDtO+BlP4mQhHhhE2m0nmNun6MqF5e1gPc=;
-	b=Twh1AiBouSgQLvaU2W536OmE8TxL0318o3h5khYBbHbOfMo7tb6BYkWQY+m7Km1eAvKQ
-	 7k2tfvcvAWj6QfuYFKipXbsushUgs+Uax5wtzUnEIuJWLIEtDtx/IAaf4PZTQdiWayZ+n
-	 FmAZUMskhPiVRQw31yrJ9AO5croVD/x4GMtsUewsAszqGw0Wuj8O7h0aBEzz4zFvTtgV6
-	 mp5m0P3GFuIhuXF3Cbn84Tn7/y3WJsvlxHuO79Hr34iXSMGG4xW22hh3vBkeWiYn5xW4c
-	 Fh/ie5rYohHXkVStTNv8Dfn87y2kNpptBQYSqXoydzsu+B1Lm/XihL3gVwDVvs6tLUA==
+	bh=Kht/KH1D7XQZWQb6KoB18Sz/IgrAELz4FM9dTV9fPoI=;
+	b=mQGzL1r9+EhPLoIny+zEGRd7KGfn81ilePMxJ4cBCsesWpJBKJMOb60gdOD45Sq26v12
+	 z7s6vsvbyE5iCbP56Ydotc57lvQ6u3TJPe7Zp/FuX12aEd61Hs8P0P+j8R9rNDQjK1HKW
+	 QRV//uKMctL+YnP3Mb2erUsjvw/jGWSoY1kG+LwNQjMQxD7OWZUkCIUQDZR7EGo9j+i5+
+	 ksgcgx72DQDol/CoQnxrUBsng0ilYQ6TgdN40w4VHd/a/32hqjyEPizpyvWyOizd60hus
+	 ul/o1vE5onxJYhHl6ZgwHS8/8bUTdzLvyKZHId9gNwmG6zclx8kkHD0zVptvcO9MY9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oDKsrg7U;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kSHMeGhU;
 	arc=none smtp.remote-ip=74.125.229.8
 Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E286B606A31D
-	for <linux-media@vger.kernel.org>; Wed,  9 Dec 2026 01:48:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E286B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2CF6606A31D
+	for <linux-media@vger.kernel.org>; Wed,  9 Dec 2026 01:48:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2CF6606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oDKsrg7U
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-389b4de3b08so145878eec.1
-        for <linux-media@vger.kernel.org>; Tue, 08 Dec 2026 17:48:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kSHMeGhU
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-389b4de3b08so145914eec.1
+        for <linux-media@vger.kernel.org>; Tue, 08 Dec 2026 17:48:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796780909; x=1797385709; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796780917; x=1797385717; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BKCpmkZcnhDtO+BlP4mQhHhhE2m0nmNun6MqF5e1gPc=;
-        b=oDKsrg7UuA6YiOw0XenSA+nNFiNiBlGVSMHgOsWN7iD+zVDaExcL1/yIFuarcY5ANt
-         4qG4KI6Qo1/uF2dE6GZ9Ky9UK0G/71dkfLiSXK8z3Iyl+/o2X3v70VZUkzDnCinLjZ4m
-         0vjlfEPZMfZ3nKIQjTLOSwttz39TKpYaMdI+ERn0udzJ6Z05t5nLkc45HufcKFu3/gSY
-         WKHImBOOKeK28QgNbpTBg168fqIOeKKizGptqZeMDFQO23Ufi6b6exjn6eJl2DwKQ4Qb
-         Tau2xgL66mrgCGjRT7qLNEBUmBB1LymXMXhiT5oS7yGGaM0yOcOnzVBFhKxkc3c8Ol0K
-         Ia/Q==
+        bh=Kht/KH1D7XQZWQb6KoB18Sz/IgrAELz4FM9dTV9fPoI=;
+        b=kSHMeGhUa9mvRh6Tm3xvI/VcTM/FNtjil6hitNhOVZywko3ExcuwWES80LGNX8HOlW
+         azSbkELFRGA81LSBf7RlI7Y7XcLNG+PIfmR2l5aHT5QTcaJOfpbbGybkVQWTL5Xxw75X
+         PmVgpD3XW2kUzQezXZ7nwzDSxZdx71RyrNHda5kbPiL6sCSwMnhoD+Po7aBtUCdeNf6M
+         y75JUZB3uhMZNfUObP2R5WmkQwbRr6tkhlop5PCeE5+s/sOPgq5kxYkLx4xQz0j88LLy
+         dJfXvMf1us471dqqxu1nrR8UrkH4/d/Yn/xtfA60NW/1B+RvoUqrew8mfekaXF6T32ls
+         ZzeA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796780909; x=1797385709;
+        d=1e100.net; s=20260707; t=1796780917; x=1797385717;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BKCpmkZcnhDtO+BlP4mQhHhhE2m0nmNun6MqF5e1gPc=;
-        b=wEUIJqvaSzUMi8MZ39LmwnAeDXrfir6yK4mmZTsQwfQs0SVt4c1YeWM6vcoaRSHkYR
-         Q53F5Ixsq49f0RhVHarSrMy+S78JjFJ2oeAJqrcMSrZKfxOilwaUUvc8z39pyj/8WdcE
-         nqt2jqYRXvBfYNaoRva/6dlFqWwhsVZ6xd8v/NJPf+U+VkwlQ+vCmbTD6WPZW0lGc1QS
-         pgzvApb8B7J4D5/bzUKd+U2KP2HJvchUko3NQciZSeylEF4dfCyu9T7YqWcJplJuYiBG
-         PScKktDdHZ9Eda2jJuREPYS74miJ+rvZNvhcOdoUrMUvALwg1bg+L4vIYu2CCODJo9zK
-         Vd1w==
-X-Gm-Message-State: AB4q+uFoP4JrmkhX5bv12k4d6o6QKAVlu+TJOPiVYTdoW1bV4kBGRrDi
-	1CR+UaE0ykCFLN7FcAJ4PQyssO7rWMyiWDychhf3UO6O1ixolBuFqI5p
-X-Gm-Gg: AZFdTZf2BUqgvXmaWo197DbEL+4I+jT0xUgUXypxJ6aO8KTh8gS96dxRjW55ZCiDNR3
-	t0BzQQQaO2m3QE8xcZGKYX4yD0fXMgB6jCP02nFwGrJBNf/3UvFPZ6oXjc6OPZrmff+cMbBoE4X
-	XAB+fwICBNq8zeGcbx4lX7jnY0363Y9VjRKbNnJxcmGzbai78VJgnbGTjTNbZAG9uPnkzyNS7Jp
-	a0Dre8R8pQDEhNrLmlzEX2mHLv1k/9NfA5O9Qv66Yz5H68R3yIgUJFkgrSRKpcs608F+/cndUj1
-	2mMNj6pjfNjoW4yJsncCF3CfFE/ZjqHpsGjdWIW+BTqN+Jj9/qtUUObikEsfVmtNBt+gE8R/lv7
-	mA2wcI0yVYNLJyvNMnOQzD/n4o6MfAbWVNjaY9OVIGKqSES5Gf9Ugup9TSqn0qReeFQNmSgatXU
-	LGEPgUcQUsOp5R0AgXMUhIZOI7GYPKKOnJxvj+AmedmLEI7xKTpbGGkO3tT3JE0pUHBb3GDhz4z
-	/+7/U5hzvcAI3sHpfFNlfHk8k47CVn5XIGigP9OClZGq4Kq8tVkoRU4OgL9YIuxy7RWVpi1bHlQ
-	M2up2HL9T5/fpJBCPindmFR6g7PKIieWFqjpqUbvSQnxg6aXYgH3rtl3sImOKxZx9a63KkgNK/7
-	/WrFZr9Sh+4eo
-X-Received: by 2002:a05:693c:23ca:b0:385:5b47:8aad with SMTP id 5a478bee46e88-389bc5d3195mr1078625eec.19.1796780908822;
-        Tue, 08 Dec 2026 17:48:28 -0800 (PST)
+        bh=Kht/KH1D7XQZWQb6KoB18Sz/IgrAELz4FM9dTV9fPoI=;
+        b=k+RhiKAKXL4tBKLAJcatK9EZ/TYGVWxXCp0TjGtuIVbZOqc/hbHjOLZLBj+vjzPpbm
+         tfCN6HzlOkdy6qz+3I+7bzrgcMf5ki8jqpEGKoqjFZlMUOF0eGgQOvxiOR3h/haNdHG3
+         5Uh2iCd74H3J1nA90bM8YsCY+fH8VOaGvvUaOZl+XTKw/Jf4S/gTJ1YBEej4po+xl0y9
+         1wM/0C1kA2DzVTOEfNikHZEw0gLJOFIQe6cCcaBZ3iM0YjHHQvshG9BllinhcCDGYlc9
+         IldWH9R/uyw2X+o2k6Ct9yWw/PEjgkij9YgSLArFqV6zABqIJtKFIbIMlzieOedhjB/i
+         0YgQ==
+X-Gm-Message-State: AB4q+uES5uRTNSbYJeg91wr23ncTDBkMtGb9iyWePEyIoRWbvk3ANCs/
+	w0P3QYfEQ2M5vB+CvhgPWUu3+tMqBGwqgDRlMs688sa/rwmWvkUkfoxQ
+X-Gm-Gg: AZFdTZfSce0WT2kJg6fsq0qwcYxJ4B1G+uHmrwqbsehU8wksXFHmomhovX9OibfQvYQ
+	hXPzeM18L+lBwasxG/3t2k7BOv0ulcNNf6aR1GeA6z61IVDCj88032De+fK/aet5TMAxjbZmFJv
+	fRDYvW6rrUkY4tcp1qUqm8i+ADd4Hq8OidOYjSD29sG2e/z7Vd8gzWGUMKIMAZmLBc+j1WcGwhD
+	TyqXKVt1//ZyzWdfk9shD1wL24BkVJF7QmQKw0rpCcWAwXBj5DNgr2zdTZdKo9D2/1PMP9l2raw
+	fw/nj6cOdA0RpR1nb492bW/jZuRT3BOOz6KQWDCusmHoyGZnkMw57zx+RW5duJ0KiMyO78YtCvJ
+	y2mMVQCQctrQbtSraw2SGGn/U76Py+GN/8PWW6zhax4AJqzEGqhG58ozhkLtMu1Jh7QmYtkWHTw
+	4uLpG7JvtomEa+iQPam1bVgijTS+m9o1NWd2qOsYhe+vEQMvytp7ue5ZrmcdoGeCSMCjWZJRbZh
+	kRzH9w/Dkkptdm6W7GzHaiwL9KKgcI1oL2Q0biaADObQ0kG9wlYul1Hlpfx2fv6dicLa6d8gv5D
+	ik15JPHIZOdnuiB51cY5Wf5c92uY2cXCtmwtCLKFbUbjQMhOKnq4sKeuXj3lVX7PIl6O25WerVO
+	L1lvxxVil5xqS
+X-Received: by 2002:a05:7301:1602:b0:375:7be3:1bbd with SMTP id 5a478bee46e88-389bc5fcb22mr1214216eec.23.1796780916790;
+        Tue, 08 Dec 2026 17:48:36 -0800 (PST)
 Received: from Stonking ([2401:4900:ca93:75cb:d7fa:f02a:4c73:f9b])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befbcd8esm2236702eec.21.2026.12.08.17.48.25
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc33a0sm1999131eec.23.2026.12.08.17.48.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 17:48:28 -0800 (PST)
+        Tue, 08 Dec 2026 17:48:36 -0800 (PST)
 From: Rohinthan P <rokinthanp03@gmail.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>
 Cc: linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: dvb-ttusb-budget: fix reversed memcpy direction in ttusb_cmd()
-Date: Wed,  9 Dec 2026 07:18:19 +0530
-Message-ID: <20261209014820.14048-1-rokinthanp03@gmail.com>
+Subject: [PATCH] media: zd1301_demod: validate lower bounds of I2C message lengths
+Date: Wed,  9 Dec 2026 07:18:29 +0530
+Message-ID: <20261209014829.14068-1-rokinthanp03@gmail.com>
 X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
@@ -95,63 +95,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit allocating DMA-safe buffers on struct ttusb switched ttusb_cmd()
-to copy commands through ttusb->send_buf and replies through
-ttusb->last_result, but both memcpy() calls had reversed or wrong
-destination pointers:
+zd1301_demod_i2c_master_xfer() checks upper bounds on msg[].len before
+transferring data, but does not ensure that zero-length messages are
+rejected.
 
-  - memcpy(data, ttusb->send_buf, len) before usb_bulk_msg() sends
-    stale contents of ttusb->send_buf and overwrites the caller's
-    command buffer.
-  - memcpy(ttusb->send_buf, ttusb->last_result, len_result) copies the
-    device reply into ttusb->send_buf instead of the caller's data
-    buffer.
+A zero-length msg[0] in either the combined write-read path or the write
+path causes an out-of-bounds read at msg[0].buf[0] when writing the
+register byte, and additionally underflows (u8)(msg[0].len - 1) to 0xff
+in the write path. Similarly, reject msg[1].len == 0 in write-read.
 
-Fix both memcpy() directions, validate len and len_result against
-MAX_SEND and MAX_RCV before accessing the DMA buffers, and clamp the
-debug-print reply length to MAX_RCV.
+Validate lower bounds for msg[0].len and msg[1].len and return
+-EOPNOTSUPP when out of range.
 
 Signed-off-by: Rohinthan P <rokinthanp03@gmail.com>
 ---
- drivers/media/usb/ttusb-budget/dvb-ttusb-budget.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ drivers/media/dvb-frontends/zd1301_demod.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/media/usb/ttusb-budget/dvb-ttusb-budget.c b/drivers/media/usb/ttusb-budget/dvb-ttusb-budget.c
-index 7a4d28c..07910ed 100644
---- a/drivers/media/usb/ttusb-budget/dvb-ttusb-budget.c
-+++ b/drivers/media/usb/ttusb-budget/dvb-ttusb-budget.c
-@@ -146,10 +146,15 @@ static int ttusb_cmd(struct ttusb *ttusb, u8 *data, int len, int len_result)
- 	if (mutex_lock_interruptible(&ttusb->semusb) < 0)
- 		return -EAGAIN;
- 
-+	if (len < 0 || len > MAX_SEND || len_result < 0 || len_result > MAX_RCV) {
-+		err = -EINVAL;
-+		goto err;
-+	}
-+
- 	if (debug >= 3)
- 		dprintk("> %*ph\n", len, data);
- 
--	memcpy(data, ttusb->send_buf, len);
-+	memcpy(ttusb->send_buf, data, len);
- 
- 	err = usb_bulk_msg(ttusb->dev, ttusb->bulk_out_pipe,
- 			   ttusb->send_buf, len, &actual_len, 1000);
-@@ -173,12 +178,12 @@ static int ttusb_cmd(struct ttusb *ttusb, u8 *data, int len, int len_result)
- 	}
- 
- 	if (debug >= 3) {
--		actual_len = ttusb->last_result[3] + 4;
-+		actual_len = min_t(int, ttusb->last_result[3] + 4, MAX_RCV);
- 		dprintk("< %*ph\n", actual_len, ttusb->last_result);
- 	}
- 
- 	if (len_result)
--		memcpy(ttusb->send_buf, ttusb->last_result, len_result);
-+		memcpy(data, ttusb->last_result, len_result);
- 
- err:
- 	mutex_unlock(&ttusb->semusb);
+diff --git a/drivers/media/dvb-frontends/zd1301_demod.c b/drivers/media/dvb-frontends/zd1301_demod.c
+index 13936a3..71b16dd 100644
+--- a/drivers/media/dvb-frontends/zd1301_demod.c
++++ b/drivers/media/dvb-frontends/zd1301_demod.c
+@@ -325,7 +325,7 @@ static int zd1301_demod_i2c_master_xfer(struct i2c_adapter *adapter,
+ 	if (ZD1301_IS_I2C_XFER_WRITE_READ(msg, num)) {
+ 		dev_dbg(&pdev->dev, "write&read msg[0].len=%u msg[1].len=%u\n",
+ 			msg[0].len, msg[1].len);
+-		if (msg[0].len > 1 || msg[1].len > 8) {
++		if (msg[0].len != 1 || !msg[1].len || msg[1].len > 8) {
+ 			ret = -EOPNOTSUPP;
+ 			goto err;
+ 		}
+@@ -372,7 +372,7 @@ static int zd1301_demod_i2c_master_xfer(struct i2c_adapter *adapter,
+ 		}
+ 	} else if (ZD1301_IS_I2C_XFER_WRITE(msg, num)) {
+ 		dev_dbg(&pdev->dev, "write msg[0].len=%u\n", msg[0].len);
+-		if (msg[0].len > 1 + 8) {
++		if (!msg[0].len || msg[0].len > 1 + 8) {
+ 			ret = -EOPNOTSUPP;
+ 			goto err;
+ 		}
 -- 
 2.55.0
 
