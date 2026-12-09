@@ -1,63 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.19.78.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796803027;
-	b=NGqf+/PUv3QUpRdYSVDyzbVngQdD63MT6LVgrHhXuLOm1ZrHMJUrYMCF+otHlq97T3dG
-	 fUTam/QVhz6QH2FbPTuc9PVdp6z/8wPmpNdUsxHMYu2PA8XJtWybhTTfCIqxMqC0TgF5F
-	 CmvqemvfptLII3654NyfG4A73NfKy7HASvFojVulwFBb9A6k+A0rK44C0idn5OLmM3fyx
-	 guQ6MLE3FbfZI6WBp556MfOFNxGgu9fjkMWJ8tCXESYO17S5KUR/6DgKlOuYx8ITUVWlw
-	 mVk3vVFFYG7g9Z09+nAT6PrA1WlgDzobg1ug5NbWPFL+6Im/370B2K5dYgE7Y1hA5SQ==
+	t=1796803369;
+	b=JAnc8DAs6Ixc3/HdLOTp3GpG+K7eWWgjqVsYPkdwUYo6z0rDeyAUgNPegv8KFpH7mwNb
+	 Y5vMT0nCPPX0DQZ5PYbTgqtVP9KCbptMzWmKNRZC/WYCR90+87iC9AbVB07esv/CTT0BI
+	 z2zoccfnPrPsdPpGLYnsM1u7AmzdiAt2ex+q3BSnwinrS+ovHgzJN4nEBlqZjsm+iEgzb
+	 t7rCH3inf8xgYTAWWWhYfnfjUQjhgPWGmFe+2MprnvJaJWQ0iEo5hN+6BDMwNHG/rSV48
+	 owUOapH1sGyoju+JCpV7USam27WywE9KS1fIyK8Wn2VDtsvpzMcswTW8xryrJY0yACw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796803027;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spam;
-	bh=JJoU7s/Q6UlQwQtxq4PxTIxTjwqG4rqT5I4U23JXpDw=;
-	b=G42pMONrHIeL0E5fjOFudeCTCzGCNDneOP3u3JA2YHlNBGZfcJ4Gk3OyL8AzXXpW+4Fq
-	 0wD+gkD9sBBd11RKYAV1O9Keu+kT2rkhqHYs+6cXPv3CxsiHL7jBc6bAYqbQrqpdZSwX+
-	 /vL9LYkdK6KyvXrp1AgNN8Ws3bBCnc85jG/qypfhnZCQ+umXYgft56dR+orrHqZWU4Ws+
-	 g5eYPTtJISjY4F/08K0o9lwBNSx8mAoFDvgm1OJJBeBa2FRzXHlLST6u/garWKqrHXlUU
-	 B5FknwANYI2XTqiFUlDmLTOuOT3RowfDTHHnnJ692q8mccIVwv9FDJMVQ7XIV9e8mjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796803369;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=RwpoAN20e23WaPLRXY8OLb3NBoPU5nVKmD2Jr1zUfhk=;
+	b=3V2wC2pWF/NhjjERtu55InlTzYxTHvii9CNkANTolAL2ErXfc4twcElOXxZUWbbqgpfN
+	 yx47Lx3cA8CJ6ogPvRE7xZL+GCZeTNAoqa0yx7JgyyVIRqYcW8kTzdQicuyp+T8kMO+p+
+	 t8b1zByyX0nSs/0WXvOwn3XcxpUCQgnaVcffUEA2sZ+OPk40QmQhg5T5yFMoFOuUAO190
+	 YifOK9yHtIJ5+orxiKJ7D51wbx+P8B4LyzvGBKRRviTWQoSricDWwp5ZBIObR6/Wt+IkT
+	 JI8raMLqndicrI7fG4TivTFg72OT6Fw08uXQeOX4Ln12KVbsREKMghqgXQBpdGYHs1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rambler.ru;
-	spf=pass smtp.mailfrom=rambler.ru;
-	dkim=pass header.d=rambler.ru header.i=@rambler.ru header.a=rsa-sha256 header.s=mail header.b=XFPDZGXT;
-	arc=none smtp.remote-ip=81.19.78.108
-Received: from carlos2.mail.rambler.ru (carlos2.mail.rambler.ru [81.19.78.108])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2Hftdsv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7018606A31D;
-	Wed,  9 Dec 2026 07:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7018606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rambler.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rambler.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B7F606A334;
+	Wed,  9 Dec 2026 08:02:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rambler.ru header.i=@rambler.ru header.a=rsa-sha256 header.s=mail header.b=XFPDZGXT
-Received: from localhost (localhost [127.0.0.1])
-	(Authenticated sender: minimumlaw@rambler.ru)
-	by carlos2.mail.rambler.ru (Postfix) with ESMTPA id E97FA175429B;
-	Wed,  9 Dec 2026 10:57:04 +0300 (MSK)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rambler.ru; s=mail;
-	t=1796803025; bh=JJoU7s/Q6UlQwQtxq4PxTIxTjwqG4rqT5I4U23JXpDw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XFPDZGXT/fSjTg+P79IestJKeU3gkyx1m+m6XtOJOJsBRvIEkSGCW9MtxWnHwJREJ
-	 u9f3f4NMJ8j1d12lrYO7n6IWPBubLz0QJPjDa+AsYg5/dscZVsDzXGBa/7M1rsTqGB
-	 EFpl4uf8DAp2QaacQDpOiCD2dqToxxu7AGAyckik=
-From: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
-To: Mehdi Djait <mehdi.djait@linux.intel.com>,
-	Michael Riesch <michael.riesch@collabora.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	"Alex A. Mihaylov" <minimumlaw@rambler.ru>
-Subject: [PATCH 2/2] media: rockchip: rkcif: fix capture width for 16-bit RAW8 MIPI formats
-Date: Wed,  9 Dec 2026 10:52:10 +0300
-Message-ID: <20261209075211.77450-3-minimumlaw@rambler.ru>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261209075211.77450-1-minimumlaw@rambler.ru>
-References: <20261209075211.77450-1-minimumlaw@rambler.ru>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2Hftdsv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFE321F0092B;
+	Wed,  9 Dec 2026 08:02:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796803368;
+	bh=RwpoAN20e23WaPLRXY8OLb3NBoPU5nVKmD2Jr1zUfhk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=i2Hftdsv93nqEfwTlm7EoFityfM8CQnGxcJ7O1Pa59VhBQ8bfSqmsBHpY+SpKe14S
+	 uhhs0kuPfaJtCq7JfGU+uIxkGholUPOJt96XDCrLNwY80JQDkbfQuoiHhPsxyQUtRD
+	 dzCbB/x6AAUL0jBAAaLId2mDMt/uSygS1zmiBoNF3x/uOzMoyPDySNRXxlmp27k71E
+	 GZRio8V+wv4ovG2zvagXWg44OODN9H/EYjjmsiDR+e8p9ykH5wh8o/dq+5gssRdFRm
+	 fF8lbpUmIcybkSRkExVpdF73IT4RKGh5MXxbGqB4rUZRtu1eaONUdwgjFyc+3LoJWH
+	 2/j1Cv8JQNmkw==
+Date: Wed, 9 Dec 2026 09:02:45 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Arun Iyengar <aiyengar1990@gmail.com>
+Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>, Philipp Zabel <p.zabel@pengutronix.de>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Heiko Stuebner <heiko@sntech.de>, Nicolas Frattaroli <frattaroli.nicolas@gmail.com>, 
+	Andrzej Pietrasiewicz <andrzej.p@collabora.com>, Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
+	Hans Verkuil <hverkuil@kernel.org>, Boris Brezillon <boris.brezillon@collabora.com>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+	Ulf Hansson <ulfh@kernel.org>, linux-media@vger.kernel.org, iommu@lists.linux.dev, 
+	linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Sergei Khomenkov <shomenkow@gmail.com>, Tharit Tangkijwanichakul <tharitt97@gmail.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>
+Subject: Re: [PATCH v4 16/18] dt-bindings: media: rockchip-vpu: Add
+ reset-names
+Message-ID: <20261209-bulky-woodpecker-of-blizzard-e3bd66@quoll>
+References: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
+ <20261206-hantro-robust-v4-16-b99d33a5ec6d@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -67,35 +70,15 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam: yes
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261206-hantro-robust-v4-16-b99d33a5ec6d@gmail.com>
 
-Packed YUV422 formats on MIPI CSI-2 use RKCIF_MIPI_TYPE_RAW8 (WRDDR 0x0),
-where the VICAP hardware counts crop width in bytes rather than pixels.
-Scale the width by (depth / 8) for RAW8 formats so the full line is
-captured instead of being truncated in half.
+On Sun, Dec 06, 2026 at 05:57:51AM +0000, Arun Iyengar wrote:
+> The AV1 decoder driver resets only the AXI and APB lines of the core,
 
-Signed-off-by: Alex A. Mihaylov <minimumlaw@rambler.ru>
----
- drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Does it? Then how can it pick the resets onw, without this patchset?
 
-diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
-index 7619a0405d3..137d70689d2 100644
---- a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
-+++ b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
-@@ -741,7 +741,10 @@ static int rkcif_mipi_start_streaming(struct rkcif_stream *stream)
- 	if (match_data->mipi_ctrl0)
- 		ctrl0 = match_data->mipi_ctrl0(stream, active_out_fmt);
- 
--	ctrl1 = RKCIF_XY_COORD(width, height);
-+	if (active_out_fmt->mipi.type == RKCIF_MIPI_TYPE_RAW8)
-+		ctrl1 = RKCIF_XY_COORD(width * (active_out_fmt->depth / 8), height);
-+	else
-+		ctrl1 = RKCIF_XY_COORD(width, height);
- 
- 	int_mask |= RKCIF_MIPI_INT_FRAME0_END(stream->id);
- 	int_mask |= RKCIF_MIPI_INT_FRAME1_END(stream->id);
--- 
-2.56.1
+Best regards,
+Krzysztof
 
