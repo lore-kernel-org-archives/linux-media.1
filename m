@@ -1,100 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796783106;
-	b=i7SmafdWClz7/cK6XAhqgzto7iUKQiZeLUj4lmvEtUAQgWfg0rNPbFEmnPfEisG4gtEG
-	 +u3rUWJotSkViJ78nsW0FxwDWKImmqTAaQXavzWEEO+yqeU5E/ubc+6SgDWApsDM/OgWe
-	 iTqmAsvbPABajeID9psBZ++9BbDcatyC/wqhcYDi6T61mEu4s5MAUTkxVWXFS1ADAf+lN
-	 pnD9qD7KZmtO9djxqISYnrjctOiuha0fpCIs4TInZuKwLHmsMfJadbfIowD4KAfz0h25Q
-	 8av7uukboDdqtUF5CxOdBG7YF4nK3bynPGfvc03Vx0+MLulgaUqZv0X2xZ9lpQrHMlA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796783106;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=NJEc/yxoklrXO5rMLEeKpSgeBHEU7HormvICYGA25zE=;
-	b=WBQ8cy2RAhyXblAV+P1Cl9SLdYQN8CddFYhDABSNUbFjNYt8z/wacrRjv/QTU0IvuZg7
-	 aqdKV4cI0xxLKJZryCrfRjO7i9bfiXswwgyYzcc4B/8ZgWEsPIezbQOfK5/vSXrpm8bNW
-	 A3N5vc0aSi5k0memt0197z4JyWeFKvRppEiib357lc6c2L4EputsC6oTZ/kuC8iZ7FGQM
-	 vVu/NbYFXB0o5IWLXwiJmFUJgA4axDMc45GHXSkdTPuX8CQnE7P4D7Q4Vcjisua1Qcwnd
-	 KaqwxPTXS8Fh6fA3ndnZkjAjnV/jnydn8nw50IeXOLF5JgpF4cEPFQo677YibcGzmuQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DshjhumI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8978606A32F
-	for <linux-media@vger.kernel.org>; Wed,  9 Dec 2026 02:25:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8978606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DshjhumI
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c527383d51eso75225066b.0
-        for <linux-media@vger.kernel.org>; Tue, 08 Dec 2026 18:25:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796783104; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IaxyEgeBmPFR1SNgHGyZoRK8bhSNRu4oY25BuxzZr+cu75QbPBQSnshes4mIW+Waoa
-         7HHtpmJAGleEo96zda3ROlHRuhszUHoA542dDMwbfmwhg5e8bRQPjh2R4zAlXnnJVlsj
-         UDIaiAnFi3WQtT3S8fX5EgU9o9OK9kFqIq2NfNtAsmUCkd0a5nlcqSIYUkFUXHA8ixOF
-         gMRmdKnONhTW8EVsvDVz0cdD1Okk7y6P8b/TTsenxlmRmQTwhK0iumWKniawKzAFrFiY
-         6uOG3lAv9YatiKUiIokvBz2pTfS1J6deUU6tI5IcF7Cg0NT6H1yIVhAfLpVCDsPugtMM
-         3zmQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=NJEc/yxoklrXO5rMLEeKpSgeBHEU7HormvICYGA25zE=;
-        fh=v4tHkUk5dUDkj9Jeq8MXj5kpoTBslQGIdmPNEo8Tk60=;
-        b=grj1Hk/oHEOO+nICGJR+p990g4tykNn+BGBCmHJLToTN1a5FiRdn7owsCjYrxjwLc3
-         Un7KB/Xfd3YTBF2Nb7Vo2RCyUtcfGTv03nIq0kqHRBKglP+tSGlLipHJsabOpU2lyYT+
-         7kykOElYg0Iqc5aGFlSvquYPUQuEAQVPAViHUb5PLq6WOC2ZXjoCtEZd87/kpEp5/41p
-         sDGJQ3M3xtrN2wiPG37frCBWzyvbw07CWCxGuWwjf4IJJFa0vt1dT+X2lKOQwwG0oJlq
-         J3meT9ePdzmJaUV0UjR1HjHYoZ3atvonRmL0eZS/IB3OmSKyrRfK0vL5cb6sKr/8EAkM
-         v6Ug==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796784796;
+	b=Gc3/QSpkSorEy2PL1CGzIMKveZkhvNA6eJvLxvf6SGSp1E0TMx1fdh8036piWuaedXIK
+	 8CM9AAahWKSLA+alEPUgymp1NBXAlMe/mygloYgHab5uqvvQCaq07iwPe1MTpsaDMNP30
+	 c0FhEVW12BC//ex74YCO4P6bAcYG0R/g+FhWmwBh3iYKzDY6TL86i70Pp5uOXrLWAAq/h
+	 f63ycii9yWdBk/vdbFIJzt8Vcue85PvoEyoPHrVl6TKx2L/WTwrTNGc9LJGH/1pLCGbCt
+	 4zdnv9i4T/6IUIAe/sgELcZaB+1zy+XrRUABZ5b63CsNnWYE1uAgG5iD2KDk9H/wb6A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796784796;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=6K4OKntF0Wkz73G1allcv9Ss4f5LGojKCRTsUX/R/6U=;
+	b=xWY50WQKgaytrHG7HYFrwAY+lXpnQjYPrDYHn70WLDpGiO2iInuTqFO2KKF5Pv7xHBan
+	 HLA3RCEztjOYejY7mci0fb7zLPfvnZGsaxCE3dYd+81j36Vt4hjCeLyVXFNqC1UesOjt+
+	 9c7F/r3UhdiKJTnt/EZJf4/CPIdGoSGw8yo0nr37a3wkmMw7MKizDMN7K7NwiVUJdb4bR
+	 GFRJmrlQU3+VwVaPFXQ9cgUSlOZpC5DZlQC/CWZ26QqYX2boUm6CHaftkqj3OJQBlKwL2
+	 fmvvbyDR/HeiUFD51tVjdq8a6jKHADGQzQK42UMYThE2lGzazPKaGjMd7cjsZaFL7hw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5695F606A31D;
+	Wed,  9 Dec 2026 02:53:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5695F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796783104; x=1797387904; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NJEc/yxoklrXO5rMLEeKpSgeBHEU7HormvICYGA25zE=;
-        b=DshjhumIP+fIy7gomKsIgLgwB3Cwj3PNnxN3/doyRwBnDw7Cu6dXuCqc5v2YGdXUAX
-         aU7CfTOUe0L/l3YUuM3/PIp20ZBG2ZKJzfZwSEjnkSPahubC37j/MeRQBH4Q48Ch17vM
-         j4QuMq0fHh7q9dy1YH7FXfWTx1GUyl/46ouOXtiu1zbrLIuBFjomW1D4FdCfvgfZo/l/
-         kRbnWBbtdjMa9pxyXEHXJQYitBAJwq/BWG24IqHce7v0S+OwhFQ6QpVpEBjpFFd0cnoz
-         EebNQHEE+YYzkNXp7v3x6M/0K3OfGxVmCDa3+nc9GZtbtuk2HBhihlWgJj7llL2u7LW9
-         I11g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796783104; x=1797387904;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NJEc/yxoklrXO5rMLEeKpSgeBHEU7HormvICYGA25zE=;
-        b=JcYAHH9QoKC1O2aP3paKiG2rFIh38jYzygrDhcur43+lqUf8SF1wm/CvUFOk2lLxxr
-         qJxApkt/EgqRl5y8c4Bt2po3nLTTDFjkQQjwoLINbIZX6FEoFqW1myncqqirjHkDxOOS
-         AOYtxrMaT4MmC2UgRj+ikSw39Vw++NZXNpnvCWynAlyxQiL6dCFJwYD1KqDUf7MKHxBm
-         5Z0VTbuwBHnnYGBFMLXW1jErbJ4Lxl7L/F/SqisRRJJRA020DHYG+qxklxmMd45v/oaK
-         eRnd0k4jPE917nSwwWagyIxTczA90inqAdseJUJR9ToaDrqAF6bkLfCS7RNw8Bk6ckST
-         +ckA==
-X-Forwarded-Encrypted: i=1; AL+hErF4ZW4z7OceiJgUfzwjU3LJjeYFdSCUmnVTECJiYGM4hFpb7Gdq22HRnPYGygtsAEc6kQxPohdSMkNYRQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8g0gJt9vp5qIAjAugKTHENQuiewG/ccl4nYcYYSYplBITvt3Ke
-	ikfr7BDvGvVvGcBM2XGT+apgmUvC+EU0LiF7mkvKdgy1zfhs1upXns9hqBTuVVGbN2wZAhqQbaG
-	Iczla0EJYfApV1W92syPq96ZFY7BzdA==
-X-Gm-Gg: AZFdTZfVzcYu6AbgiGDyHZhFUGXbFMDFrB+c5b0KhGDwkfhLC8I6sq6KnIqFkYfYUro
-	lfV1xmkizKSBtKfsHv7r2/TUyPwAN03GgG36BTl3ieyk6afVOLBHlLFFdqOKuYmnMR7C8W2iLE1
-	0HmvF+yHzdUSQOhhx4/Gz5vLlN508uspoEcXO8TATGdcYfRELqYGj/N0TEvlAj/YVtjXHXe49jl
-	iqOt1GJjgZqWhow1u/QSlG9Bzk3cG+xwdRt5BWkfCw7wOPKQRtFmhsyFfpS4PizXqnQHXWhZbcq
-	cYbQ7NOgTc2VwrMn0YTTqc2jty1ymzIWaC2ApJSRc8Sui/jRZL0RmdsBSOhpQU4BgZuayQQ1z87
-	oZytepG3zSSz11FCK/CqoAiLBACWQx3E0MAo7gOaD49scQn5O3RAV5NIxUYbC8XlaUA==
-X-Received: by 2002:a17:906:52cc:b0:c50:8612:d441 with SMTP id
- a640c23a62f3a-c55961372fcmr74522066b.21.1796783103865; Tue, 08 Dec 2026
- 18:25:03 -0800 (PST)
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=6K4OKntF0W
+	kz73G1allcv9Ss4f5LGojKCRTsUX/R/6U=; b=ep5kXKTEQBFbnFqQ/TlBfFsoqb
+	woVv+K5Px9qRWthqVLovm1og6x1vw9+0NVX91vjQ8Z4UIgJ9Ok94taiZGL51uZ0M
+	ivqtZV8qaNNeaRtgzxPIJatdKbwIJAysIvR2KJ9hCGRh6ix+ctt+sGovdyP95QKs
+	6mlZ4PplvXldJ3MGU=
+Received: from q.localdomain (unknown [113.200.174.35])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAmSpBowhhrIPIQAA--.11799S2;
+	Wed, 09 Dec 2026 10:52:59 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: XinCheng Wang <26031212453@stu.xidian.edu.cn>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	Christoph Hellwig <hch@lst.de>
+Subject: [PATCH] media: saa7134: Clear the audio thread pointer when creation fails
+Date: Wed,  9 Dec 2026 10:52:19 +0800
+Message-Id: <20261209025223.3453-1-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -104,51 +59,59 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125194951.19072-1-matthew.laux@gmail.com>
- <20261125194951.19072-2-matthew.laux@gmail.com> <axgbqPIT46OmZJ6u@mdjait-mobl>
-In-Reply-To: <axgbqPIT46OmZJ6u@mdjait-mobl>
-From: Matthew Laux <matthew.laux@gmail.com>
-Date: Tue, 8 Dec 2026 20:24:52 -0600
-X-Gm-Features: Aa3M54qAfTV4htXxGtBj9JioQMvYOM0Ls4ox4lVYaGebA8-1yFIwq76X2NG85Lk
-Message-ID: <CANkyri_iifGdwPVex-xt9eBBugCe-3OeGz3wM1n7zE2aPHfMbw@mail.gmail.com>
-Subject: Re: [PATCH v8 01/12] media: tw9900: Disable regulator on runtime
- resume failure
-To: Mehdi Djait <mehdi.djait@linux.intel.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil <hverkuil@kernel.org>, 
-	Mehdi Djait <mehdi.djait@bootlin.com>, linux-kernel@vger.kernel.org, 
-	linux-media@vger.kernel.org, 
-	Paul Kocialkowski <paul.kocialkowski@bootlin.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkAmSpBowhhrIPIQAA--.11799S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7uw1kZr45Jr43Kry8Ww4fuFg_yoW8Wr1DpF
+	WUtrWSka9rJw4qka1xJayS9r15Kas5XFW7Wa43uw1ruwnFqa12yry5AayDuF98Ar4fua15
+	JF15Ar9rG3yvkw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvvb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26r4j6r4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x0
+	82IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGw
+	Av7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48J
+	MxkF7I0En4kS14v26r126r1DMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r
+	4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF
+	67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2I
+	x0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2
+	z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73Uj
+	IFyTuYvjxU2QzVUUUUU
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUCCWsYGH9VrAAAsi
 
-Hi Mehdi,
+kthread_run() returns an error pointer on failure, but tvaudio_init2()
+leaves it in dev->thread.thread after printing a warning. Both the scan
+and teardown paths only test this field for NULL before passing it to
+wake_up_process() or kthread_stop(), respectively. A failed thread
+creation can therefore cause an invalid task pointer dereference.
 
-On Tue, Dec 8, 2026 at 9:06=E2=80=AFAM Mehdi Djait <mehdi.djait@linux.intel=
-.com> wrote:
-> Hello Matthew,
-> <snip>
-> Could you please add a patch to convert this function and others to use
-> the guard(mutex)() from <linux/cleanup.h> (this driver has some rather
-> ugly locking patterns)
+Clear the saved pointer on failure so both paths treat the audio thread
+as absent, as they already do when no thread is needed.
 
-Yes, will do.
+Fixes: 3e0e38e6e4b6 ("V4L/DVB (5724): Saa7134-tvaudio: kthread conversion")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+---
+ drivers/media/pci/saa7134/saa7134-tvaudio.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> Could you please verify if this sleep is really needed.
->
-> I clearly remember needing this when upstreaming this driver but it
-> would be really nice if you confirm it (it may be specific to the hw I
-> was using at that time)
+diff --git a/drivers/media/pci/saa7134/saa7134-tvaudio.c b/drivers/media/pci/saa7134/saa7134-tvaudio.c
+index 9e0c442abc761e70feab56533be288f90538b399..f9aa0dea204aa10a737c2c7140cbef9f8fb66100 100644
+--- a/drivers/media/pci/saa7134/saa7134-tvaudio.c
++++ b/drivers/media/pci/saa7134/saa7134-tvaudio.c
+@@ -1020,7 +1020,7 @@ int saa7134_tvaudio_init2(struct saa7134_dev *dev)
+ 		if (IS_ERR(dev->thread.thread)) {
+ 			pr_warn("%s: kernel_thread() failed\n",
+ 			       dev->name);
+-			/* XXX: missing error handling here */
++			dev->thread.thread = NULL;
+ 		}
+ 	}
+ 
+-- 
+2.34.1
 
-In my initial testing while bringing up my bridge driver, I determined that
-some delay is needed, but it might not be the full 300 ms. I'll experiment =
-and
-see if we can reliably set it lower.
-
-I appreciate the review!
-
-> --
-> Kind Regards
-> Mehdi Djait
-
-Thanks,
-Matthew
