@@ -1,54 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.12
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796804353;
-	b=Ff0ov4mjoY7loNov4D6LcrzJ1bpsEMKZzPYZup8S8QCDd4xTnwqz9xwBYcIchCkZxy8P
-	 9xvtvQANERAjU0xb/NgnXoew2iYX5/fE5L/4gGgX3+F6es18/Nte2uXxNavcO7VrSf+Mh
-	 lBWdn2nyTYEU3/GgEDAN1RAKM6eow+Dej9+Jv3OX700b3IWnmpKQW7h14tIVZjgeuq1I9
-	 lPmbRhXaILUYJJfDi/OaeYdpJuShqhvhW9JfSr+4FVoELJf04Hh227k7rt0yWROHeCZly
-	 qIQkKe2cQlVVUuDU3lKONRFaL2elpoPDHBiue+nUe8K7AzSZ2DBkbx6Xr7TpPaIlIbw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804353;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=Kz+7sqjFjRy+OigeH+DgfQUs0llP63B/DgMuEzoLRJ8=;
-	b=teW1qIEcZt+CQuD41sm+7J+expB+g9XZvJPqo53sgAkwhydcpKf3d+msLSNKKfe2FGP/
-	 t4UATTECFJH/A2TMXIRtWL29DGLKc+zU8yCdHQYsyLlnbhOhOvj6Pft4si5rRPo/QosfU
-	 pwBBXfqKufKQnjv8C/0dglG7VxgbUzH6NZXerl4W+Sr8n+FsXPQoXbc8drjTk9QBK1sm+
-	 Kn7Pfcvle6G00vO0hFUfAZde6K4km5ZfUhzKV9s8zZs5N1Ew9ZTtc6QuW+EglCWPgATcs
-	 1kQUv/QXe9Tl0YYr3kctnN+z6tB9SvrS08fp89NPABllsnrsol66UnaYwRUZo63kXJw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=DOTJzX8T;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.12
-Received: from sender5-op-o12.zoho.com (sender5-op-o12.zoho.com [165.173.182.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796804388;
+	b=VvTHwexORqK+WaiySGsE3zO4189InygSGcZwhnZnntx5C9sJ/Fdh3kU17YtmGNBf7lHf
+	 YSOFBfE1JNUOi1+KS1FXojf5P/qZT6+2DayfXEeSqjBZ0AljtK22Lq/S6zMkLx9nmYRX5
+	 iAumYCkhgpa3qdZP1xTvsqE8STYduD17iG4QhN2iWzrPg/MVryp8Si4gVKMov7c6Vv1B5
+	 J1r+65SG7CiO9X34Gxmq97rd/uIIeN2D3BZyBJXhbfP4B1GC6NahHqKtITidFKiFKYCCA
+	 zSuJdDz3KeWOj9TP2zgjr0+9vjAQjI+jIeOtUQF4uBdOj2XU7BKgv+ONkzwntnOz6sQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796804388;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PKOaKW8978ktcm1CP65FrvH/Szal2moBEhhBzTRcc2s=;
+	b=ruonJfZKigY8iTMhZ1RsooSXxR7zbEX+fd2fDgVmz2AjClMjddI3UDNdAiZxclXS6a+t
+	 brelzrvzwBmZJzgjzqf5e/8nC02SsZlLBOvdPZiVUH+FVr1zZTtrGbPIbTF5avIDBVyDD
+	 1R+MknBSPbvPvOjITsfxDYUhX1uSPXsmp4pnrolMmxcPtEMmq9xKvQl6JQznYjrZ1nn2U
+	 glC1LCh61QQrXy5fkdtZ6EeMmD5pcffKvmMsSfjYTGjhniGv60xzQKCFM4btjapGXFTNi
+	 1suc5igO07aT/+ngZa4QgweKsHvlaa9FGaTbUMa7m/5DBYKLOqASBqiPRUa0pPhg+kg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X40EhYFQ;
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBB42606A31D
-	for <linux-media@vger.kernel.org>; Wed,  9 Dec 2026 08:19:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBB42606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0328606A31D
+	for <linux-media@vger.kernel.org>; Wed,  9 Dec 2026 08:19:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0328606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=DOTJzX8T
-ARC-Seal: i=1; a=rsa-sha256; t=1796804327; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=f1MbclI9MZ4fqPzIiBeaGz7qQ6+1T5pFPSCuvzypi6MshDEF1K4p9QQKW+WCFs7JrGF21fs8zUHruL/GqIO7e5dT3rh23Q//R8g+syM/6seolU0ARjgkph8XDsCPv3HT5Ig5ENxgGXktZ2SDKZud06A8BhtikEQLZu5J6BfgWfk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796804327; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Kz+7sqjFjRy+OigeH+DgfQUs0llP63B/DgMuEzoLRJ8=; 
-	b=azIaW/mBDKdKNzBV533VptdC+04F1+5fZ4SXOZNyQRzIAqk2So4GcWrcAQdM51K0mC9G9PloDw8906UKrIkkyDjzfHcmCaYOZj6L2l3t0rTzeYDzGjl6Fu2qtMvNv5mHuqp/aR7fFWUZBHDoYBWT+ofIwDHWaB5TTc20x7yyIwQ=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=michael.riesch@collabora.com;
-	dmarc=pass header.from=<michael.riesch@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=DOTJzX8TiJIh0EUin0OmgteRFW6s4Fys31ow3qsLJdO4I2wkLfeRTQTIlUaD48yjzHgZvrf8diQebkg4kmOJZl4+xGwY5hS0+ABLc36B1gC+RiMUzpIbQvWERlFpjViXWZZXDL0n2eg0g0FOaV72z8LoLTUgaBcaPWOYZgK3fTM=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=Kz+7sqjFjRy+OigeH+DgfQUs0llP63B/DgMuEzoLRJ8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796804321409994.0216887018328;
-	Wed, 9 Dec 2026 00:18:41 -0800 (PST)
-Message-ID: <b8bc11bb-7e59-4b0e-805d-750abef46e84@collabora.com>
-Date: Wed, 9 Dec 2026 09:18:37 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X40EhYFQ
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so299713a12.0
+        for <linux-media@vger.kernel.org>; Wed, 09 Dec 2026 00:19:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796804387; x=1797409187; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PKOaKW8978ktcm1CP65FrvH/Szal2moBEhhBzTRcc2s=;
+        b=X40EhYFQRtTQPGA4BSOFNblmsb5li5VIhT4llPdjAcdvQLjWQlJZW/cTACVDnd+HO3
+         qLYizF5+dPUgQVhsqM7dton9UK95dmYTvE9PVnoz2TrSSEviDtdJ+xAo+96VnI1e0RXO
+         zxUVcNgkE9TiKMOGn0geD/09PKBQ7eQIqvd5fc/CU4RQ2mOa7QG4fdFGYwMGUk0EbD28
+         G8SYs6fWiwNLfr9odk4bC+5CFPm4WVxRaaUsbkspYv/UPz71tLlhBOQk2cU/xJPk+HUC
+         ZLcP8mS46tQZCZtSjsOfMdNusPUAFAwDuPJ8dj9qlWZoLBlLZePe9gAjLK4jYiJCiDrB
+         Mjfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796804387; x=1797409187;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PKOaKW8978ktcm1CP65FrvH/Szal2moBEhhBzTRcc2s=;
+        b=ZLDK9gvt4SorKTZu6OADBXdAN2oJ94YN8IXcq+nGIHhghm1SyS2KBYmoLySLDI48cE
+         sKeSqy4baitsNx5wOk1iZGJIvHh+HOzYK8TgPY6auOWfepoZHvRt46HGP3AlZMLphGrg
+         Jzo6jq+O3uL5/zASHgpmFyuhiwKfElsSB8LA4cv7Bwt3Fx76qz7rUnylxkH6zaEAGr/j
+         ZAb89z1nJukz+nsvk5zzT/ET7vSEncHAW1FW+w/4g3Fqb1uRQAfi0bZhGKdnr+VWCyfZ
+         qr8UNEnt2sfxsZQJqJNyx8KkMSkZQ6XUZM6yMjMLT6WyVV+8DBJge+5KTlMr+3pbb/6F
+         g6Tg==
+X-Forwarded-Encrypted: i=1; AL+hErHfXhjPfr4DKV5EqB7dNnceRpQXOb91zU0Wy+Ly6T/oOff11Ix9kMrzM6hk+nAwPRUn/E/ynIewuOZE7A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9osa4WTTVSlgmuAA29mU1iesJUV6cCdlOCVUxE/vppUlnZnP57
+	i5Ka+78gITZTbBNs1Kvs0bnUTcJpe+3ssbujeop1aqU0yf0+Gj2OZzA=
+X-Gm-Gg: AZFdTZfvpck6Ddg9F6iCy/e0oxi3vFTSY4kgb0WoCtXbXF+Mshx1QSuqkSq1FRSsZAD
+	23Ia6yuSEjqzrO8V6lbcHFrEqjeFKNyBI2Fo2sTPS8t7nuSHPhUsFSnvUR4URZfBj9GXedXYrTU
+	9+QG+gq9Ckm7YpVOrRl7iqvKvTMizZ2nnY2gmfhoShVRwghrysv/AY+lR9gNM6SmEAw1t/Jvwn6
+	rG2Ugc0vGQWfKTrHeZ+7oi4bNOtg3rrHwXKTxksVhM9khmArnsJR8R7kQHHEwh4ZioJt+FQWNwl
+	jpAsd8BnGQq7Y5vePOpP/MVqTGyBo6ncB0ZsAVpq0msZZEroKUtpEmq3zUOmDDbF6w7XvP6A+lW
+	tjnvjnMAywlKoVmBnfqJYJUhzvHb5aU3w/4rolX4lLFOko3TjIZTbqg17bsSZhCO2x+SxgkyLrf
+	G5aL+tDAGey02iTGevg+EbCG1Znk5vzzotJoLwnwD24MWab4VbAAcv2zGGUo2g3SmMmQU1hAhTR
+	/ovkzN+tnHqP49sSk6RJGeg6vYxuCD9Wgi331qRFk6T2t7IXpjTgaKMF97xm6u9NI6Ebaj9/GI9
+	Q9QlxQHOFFFJ8h/uF/+8puHLDunQLslztbaCyv0Ag23tmluGf3MJ1SzPHNqT0UdSXcjK
+X-Received: by 2002:a05:6a21:1644:b0:3fa:8368:63a6 with SMTP id adf61e73a8af0-41c5bccc397mr2100743637.68.1796804387124;
+        Wed, 09 Dec 2026 00:19:47 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:b5bd:c7a6:ab1c:a204])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1746ea58bsm1045557a12.5.2026.12.09.00.19.45
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 09 Dec 2026 00:19:46 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] media: em28xx: Release the demodulator if the tuner attach fails
+Date: Wed,  9 Dec 2026 16:19:42 +0800
+Message-ID: <rc-900-20261201-vc-380-c8e1028f2119@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,197 +96,119 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] Documentation: media: Document API requirements for
- complex cameras
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- linux-media@vger.kernel.org
-Cc: Hans Verkuil <hans@jjverkuil.nl>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Sakari Ailus <sakari.ailus@iki.fi>,
- Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
- Jai Luthra <jai.luthra@ideasonboard.com>
-References: <20261123020052.2990492-1-laurent.pinchart@ideasonboard.com>
-Content-Language: en-US
-From: Michael Riesch <michael.riesch@collabora.com>
-In-Reply-To: <20261123020052.2990492-1-laurent.pinchart@ideasonboard.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ZohoMailClient: External
+Content-Transfer-Encoding: 8bit
 
-Hi Laurent,
+In em28xx_dvb_init(), eight board cases keep the demodulator returned
+by dvb_attach() only in dvb->fe[0] and, if the tuner attach then
+fails, jump to out_free, which frees dvb without calling
+dvb_frontend_detach(). em28xx_dvb_fini() then returns early because
+dev->dvb is NULL, so the demodulator's release callback never runs
+and, with CONFIG_MEDIA_ATTACH, the module reference taken by
+dvb_attach() is never dropped, so the demodulator module can no
+longer be unloaded. In five of these cases the USB device can take
+this path by failing the tuner's ID read; the other three need an
+allocation failure or a missing tuner module.
 
-Thanks for the patch!
+Call dvb_frontend_detach() before these jumps, as the KWorld A340,
+PCTV 290e, MaxMedia UB425-TC and PCTV 510e cases already do. For the
+PCTV HD Mini 80e, test the tda18271_attach() result instead of
+assigning it to dvb->fe[0], which lost the demodulator pointer; on
+success it returns the same frontend.
 
-On 11/23/26 03:00, Laurent Pinchart wrote:
-> Complex cameras use the Media Controller and V4L2 userspace APIs. While
-> those APIs are standardized, their broad scope provide lots of freedom
-> for drivers to expose features to applications. The lack of guidelines
-> for driver developers has led to confusion, with drivers exposing
-> identical features in different ways, increasing complexity for
-> userspace.
-> 
-> Add a document that explains what API elements drivers for complex
-> cameras shall or shall not expose to userspace, as well as requirements
-> for suitable test implementations in userspace.
-> 
-> This document is a starting point and is expected to be extended over
-> time to address architectural issues noticed during review. The
-> userspace requirements are inspired by the DRM userspace requirements
-> (Documentation/gpu/drm-uapi.rst).
-> 
-> Signed-off-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Fixes: d7de5d8ff74e ("V4L/DVB (11977): em28xx: Add Kworld 315 entry")
+Fixes: 285eb1a40242 ("V4L/DVB (12951): em28xx: add Reddo DVB-C USB TV Box")
+Fixes: fec528b77f9b ("[media] Add initial support for Terratec H5")
+Fixes: 82e7dbbd4a16 ("[media] em28xx: initial support for HAUPPAUGE HVR-930C again")
+Fixes: c8dce0088a64 ("[media] em28xx: Improve support for the Terratec Cinergy HTC Stick HD")
+Fixes: 890401364db1 ("[media] em28xx: Better support for the Terratec Cinergy HTC USB XS")
+Fixes: 6dbea9f0978f ("[media] Add support for KWorld UB435-Q V2")
+Fixes: 38b2df95c53b ("[media] drx-j: add a driver for Trident drx-j frontend")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+---
+Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y, CONFIG_VIDEO_EM28XX=m, CONFIG_VIDEO_EM28XX_DVB=m, CONFIG_MEDIA_ATTACH=y (object only, no new warnings).
+Not runtime-tested.
+Trigger: plugging a USB device with an HVR-930C, Cinergy HTC Stick/H6/EyeTV Hybrid 2008, Cinergy HTC USB XS, UB435-Q V2 or HD Mini 80e ID whose tuner fails its ID read (the three DRX-K boards set microcode_name, so drxk_attach() succeeds even if the DRX-K does not answer); the device controls it, and root can repeat it by reloading em28xx-dvb.
+Found with static refcount analysis and LLM-assisted code review; the patch was drafted with LLM assistance.
 
-LGTM!
+ drivers/media/usb/em28xx/em28xx-dvb.c | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-Reviewed-by: Michael Riesch <michael.riesch@collabora.com>
+diff --git a/drivers/media/usb/em28xx/em28xx-dvb.c b/drivers/media/usb/em28xx/em28xx-dvb.c
+index 451d31f29f46..755fe67183fc 100644
+--- a/drivers/media/usb/em28xx/em28xx-dvb.c
++++ b/drivers/media/usb/em28xx/em28xx-dvb.c
+@@ -1856,6 +1856,7 @@ static int em28xx_dvb_init(struct em28xx *dev)
+ 			if (!dvb_attach(simple_tuner_attach, dvb->fe[0],
+ 					&dev->i2c_adap[dev->def_i2c_bus],
+ 					0x61, TUNER_THOMSON_DTT761X)) {
++				dvb_frontend_detach(dvb->fe[0]);
+ 				result = -EINVAL;
+ 				goto out_free;
+ 			}
+@@ -1881,6 +1882,7 @@ static int em28xx_dvb_init(struct em28xx *dev)
+ 			if (!dvb_attach(simple_tuner_attach, dvb->fe[0],
+ 					&dev->i2c_adap[dev->def_i2c_bus],
+ 					0x60, TUNER_PHILIPS_CU1216L)) {
++				dvb_frontend_detach(dvb->fe[0]);
+ 				result = -EINVAL;
+ 				goto out_free;
+ 			}
+@@ -1957,6 +1959,7 @@ static int em28xx_dvb_init(struct em28xx *dev)
+ 			dvb->fe[0]->ops.i2c_gate_ctrl(dvb->fe[0], 1);
+ 		if (!dvb_attach(xc5000_attach, dvb->fe[0],
+ 				&dev->i2c_adap[dev->def_i2c_bus], &cfg)) {
++			dvb_frontend_detach(dvb->fe[0]);
+ 			result = -EINVAL;
+ 			goto out_free;
+ 		}
+@@ -1985,6 +1988,7 @@ static int em28xx_dvb_init(struct em28xx *dev)
+ 			dvb->fe[0]->ops.i2c_gate_ctrl(dvb->fe[0], 1);
+ 		if (!dvb_attach(tda18271c2dd_attach, dvb->fe[0],
+ 				&dev->i2c_adap[dev->def_i2c_bus], 0x60)) {
++			dvb_frontend_detach(dvb->fe[0]);
+ 			result = -EINVAL;
+ 			goto out_free;
+ 		}
+@@ -2062,6 +2066,7 @@ static int em28xx_dvb_init(struct em28xx *dev)
+ 		if (!dvb_attach(tda18271_attach, dvb->fe[0], 0x60,
+ 				&dev->i2c_adap[dev->def_i2c_bus],
+ 				&em28xx_cxd2820r_tda18271_config)) {
++			dvb_frontend_detach(dvb->fe[0]);
+ 			result = -EINVAL;
+ 			goto out_free;
+ 		}
+@@ -2081,6 +2086,7 @@ static int em28xx_dvb_init(struct em28xx *dev)
+ 		if (!dvb_attach(tda18271_attach, dvb->fe[0], 0x60,
+ 				&dev->i2c_adap[dev->def_i2c_bus],
+ 				&em28xx_cxd2820r_tda18271_config)) {
++			dvb_frontend_detach(dvb->fe[0]);
+ 			result = -EINVAL;
+ 			goto out_free;
+ 		}
+@@ -2098,6 +2104,7 @@ static int em28xx_dvb_init(struct em28xx *dev)
+ 		if (!dvb_attach(tda18271_attach, dvb->fe[0], 0x60,
+ 				&dev->i2c_adap[dev->def_i2c_bus],
+ 				&kworld_ub435q_v2_config)) {
++			dvb_frontend_detach(dvb->fe[0]);
+ 			result = -EINVAL;
+ 			goto out_free;
+ 		}
+@@ -2131,11 +2138,10 @@ static int em28xx_dvb_init(struct em28xx *dev)
+ 		dvb->fe[0] = dvb_attach(drx39xxj_attach,
+ 					&dev->i2c_adap[dev->def_i2c_bus]);
+ 		if (dvb->fe[0]) {
+-			dvb->fe[0] = dvb_attach(tda18271_attach, dvb->fe[0],
+-						0x60,
+-						&dev->i2c_adap[dev->def_i2c_bus],
+-						&pinnacle_80e_dvb_config);
+-			if (!dvb->fe[0]) {
++			if (!dvb_attach(tda18271_attach, dvb->fe[0], 0x60,
++					&dev->i2c_adap[dev->def_i2c_bus],
++					&pinnacle_80e_dvb_config)) {
++				dvb_frontend_detach(dvb->fe[0]);
+ 				result = -EINVAL;
+ 				goto out_free;
+ 			}
 
-
-Just one clarification: Do we require that the ISP parameter and
-statistics blocks are documented (e.g., in a uAPI header file)? Or does
-the open-source userspace implementation count?
-
-Best regards,
-Michael
-
-> ---
-> A recent discussion regarding the tegra-video driver ([1]) reminded me
-> that documentation about what APIs drivers for complex camera should
-> implement is still missing. This is an attempt to start such a document.
-> I have tried to keep it relatively short, and focus on the issues that
-> immediately came to my mind. As the scope is large, I believe extending
-> the documentation as issues arise is a good strategy.
-> 
-> Part of the userspace requirements is not specific to complex cameras.
-> The section could be generalized and moved to a different location, but
-> I wasn't sure what a suitable location could be. I would appreciate if
-> this patch could get merged without first refactoring large parts of the
-> V4L2 documentation :-)
-> 
-> [1] https://lore.kernel.org/linux-media/20261120213116.GB2472094@killaraus.ideasonboard.com
-> ---
->  .../driver-api/media/complex-camera.rst       | 82 +++++++++++++++++++
->  Documentation/driver-api/media/index.rst      |  1 +
->  Documentation/driver-api/media/v4l2-isp.rst   |  6 +-
->  3 files changed, 87 insertions(+), 2 deletions(-)
->  create mode 100644 Documentation/driver-api/media/complex-camera.rst
-> 
-> diff --git a/Documentation/driver-api/media/complex-camera.rst b/Documentation/driver-api/media/complex-camera.rst
-> new file mode 100644
-> index 000000000000..a6133b11575a
-> --- /dev/null
-> +++ b/Documentation/driver-api/media/complex-camera.rst
-> @@ -0,0 +1,82 @@
-> +.. SPDX-License-Identifier: GPL-2.0
-> +
-> +.. _media_writing_complex_camera_drivers:
-> +
-> +Writing drivers for complex cameras
-> +===================================
-> +
-> +Complex cameras are devices that combine camera sensors, transmitters,
-> +receivers, processing elements and DMA engines in ways that require control of
-> +those elements individually from userspace.
-> +
-> +Prime examples of such devices are "MIPI cameras" found in most phones and in
-> +many laptops, where a raw camera sensor is connected to an SoC over MIPI CSI-2,
-> +with the camera sensor, the CSI-2 receiver and the ISP controlled directly from
-> +userspace. Such system where all the components are controlled by a firmware
-> +that exposes a high-level, webcam-like API are not considered complex cameras.
-> +
-> +Complex cameras use the Media Controller and V4L2 userspace APIs. While those
-> +APIs are standardized, their broad scope provide lots of freedom for drivers to
-> +expose features to applications. This has historically led to drivers exposing
-> +identical features in very different ways, increasing complexity for userspace.
-> +This document defines what API elements drivers for complex cameras should
-> +expose to userspace.
-> +
-> +
-> +Architecture
-> +------------
-> +
-> +Complex cameras are made of at least one inline processing pipeline and zero or
-> +more offline processing pipelines. The inline pipelines contain at least one
-> +camera sensor, one receiver and one DMA engine, and may include other elements
-> +such as serializers, deserializers or inline ISPs. The offline pipelines
-> +typically contain processing elements such as memory-to-memory ISPs and their
-> +associated DMA engines.
-> +
-> +Each pipeline shall be exposed to userspace using the Media Controller API as
-> +one media graph. All media entities in the graph that require software control
-> +shall be exposed to userspace using the V4L2 video device API for DMA engines,
-> +and the V4L2 subdevice API for all other entities.
-> +
-> +Camera sensor drivers shall implement the API described in
-> +:ref:`media_using_camera_sensor_drivers`.
-> +
-> +ISP drivers, for both inline and memory-to-memory ISPs, shall expose parameters
-> +and statistics using the :ref:`v4l2_isp_parameters_statistics_api`. They shall
-> +not expose ISP parameters through V4L2 controls, and shall not implement ISP
-> +control algorithms such as auto-exposure or auto-white balance within the
-> +kernel.
-> +
-> +Video devices shall report the `V4L2_CAP_IO_MC` device capability (see
-> +:ref:`VIDIOC_QUERYCAP`). In accordance to the principles of MC-centric drivers,
-> +video devices shall not control other entities in the pipeline.
-> +
-> +
-> +Open-source userspace requirements
-> +----------------------------------
-> +
-> +Any addition to the Media Controller or V4L2 userspace API, regardless of its
-> +nature (new or extensions to IOCTLs, new controls or events, new ISP parameters
-> +or statistics formats, new media graph topologies, ...), requires a
-> +corresponding open-source userspace implementation in a suitable upstream
-> +project. That implementation must have been reviewed by the project and be
-> +ready for merging.
-> +
-> +Historically, proving the design of V4L2 userspace API extensions only required
-> +a test implementation in userspace, usually in the `media-ctl` or `v4l2-ctl`
-> +tools and in `v4l2-compliance`. Over the years, it became clear that test tools
-> +only guaranteed suitability of the APIs for test tools, not for real world use
-> +cases. This has led to APIs that were cumbersome to use in userspace, or too
-> +specific to a particular use case. Proper review and validation of APIs
-> +therefore requires a userspace implementation in a real project.
-> +
-> +Furthermore, maintaining kernel drivers requires an open-source userspace
-> +implementation to test changes and debug problems. As drivers need to be
-> +maintained in the long term, that implementation must provide quality and
-> +support guarantees that are not compatible with a one-off test project, or a
-> +vendor fork of a project. The userspace implementation must therefore be part
-> +of a suitable upstream project, and have been reviewed and ready for merging by
-> +project maintainers.
-> +
-> +For complex cameras, a suitable userspace project is
-> +`libcamera <https://libcamera.org>`_.
-> diff --git a/Documentation/driver-api/media/index.rst b/Documentation/driver-api/media/index.rst
-> index 08fc2cfc07a3..8fa6dac57994 100644
-> --- a/Documentation/driver-api/media/index.rst
-> +++ b/Documentation/driver-api/media/index.rst
-> @@ -35,6 +35,7 @@ Documentation/userspace-api/media/index.rst
->      cec-core
->      tx-rx
->      camera-sensor
-> +    complex-camera
->  
->      drivers/index
->  
-> diff --git a/Documentation/driver-api/media/v4l2-isp.rst b/Documentation/driver-api/media/v4l2-isp.rst
-> index 618ae614ff79..1736a1f139d8 100644
-> --- a/Documentation/driver-api/media/v4l2-isp.rst
-> +++ b/Documentation/driver-api/media/v4l2-isp.rst
-> @@ -1,7 +1,9 @@
->  .. SPDX-License-Identifier: GPL-2.0
->  
-> -V4L2 generic ISP parameters and statistics support
-> -^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-> +.. _v4l2_isp_parameters_statistics_api:
-> +
-> +V4L2 generic ISP parameters and statistics API
-> +^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
->  
->  Design rationale
->  ================
-> 
-> base-commit: b7ac871daee981f1963f632586ff9b9d898ce5dd
-
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
