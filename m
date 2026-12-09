@@ -1,92 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796801331;
-	b=Afx85hxh5IQFNh14hvHYa3MT2ILoeZdLBrsyi24dqqYy/+8sT1lzhkMeWtSBnkb9G0ne
-	 lDSx1kviZNwlEI0uAllf6teV1KiJN7LSMMJS0EaqB0zmd/8Sf39m7l7UTIWpuNBSJ+i6y
-	 uQKem1dHrq9RdXL6+iRXOecns5NPBYHLWrR4kmIme7/+eM01O/qGQdUussKeSvXBzdPyb
-	 zsf4ZKbtrLtEWiSf9BuXTwKRTwIqRF5IKmDTU8jPkoeWD7VOObd9G/GBNR0IRc/jO88hw
-	 Knh7AP3xDr0YtjXEboqaYfGnl5UTgO9hkMU92VvrrDjfigvdNi5fpUE5J60JjgIqTwg==
+	t=1796801946;
+	b=GwywSb3j6dlSJoG4BSUJkvK6DjdZnPvFNubxk/B55REybzly21JJIF5BNJfQSMpxKXrm
+	 LxfvXcv1rdzLtAAn+LwjfzHhdKY292w989zJBYcHoaZKy0lQaW7OZx9Q1GmRzQN6WfAQp
+	 r1ehRU3avtb+rdZlBzi0iInLpT6YsmPOWNU5/HV1Gz7SPYS0U6Gtjo4VYIdzwdZqhBJgU
+	 y7JHm1k/x5J+fPaVmf11KGDaNLs2/8VcRfz+8Rb3dIuGP4T+3u0qlD0tzvfXw+v47tCOt
+	 Hgvvt3IFgdV5th15Jn/Ut1Lh6YQ6M7HSfE77OPpGj2KNHu2scNrvWlysjAiwakjR2rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801331;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=sU9yXQVdf0SI0tXX0NCoe5vmUK3MPO621I1VUsyeLCA=;
-	b=Qulvln+u/c31A+lh4eWeNToGOgd1qdFgvwm+yjidcrEzbRQnlhumqqyQpEVYBdwrXfUj
-	 nk3AvIw5plT8K5O1sAdlk8Ntb3a9kLZD8og0XLJCqrz6m7SAg6FGWwAzcT4m2IqSzB3rb
-	 /JxRa3g41yj/Z/ZUSk4UuejlQI9hdeuWDCoe4JZUrDifbZuxd+F0e57hi0UgxPRHFpr0d
-	 lwd2usqQ2z0BeE8LYGA60DE+li7YdTeHh1a6NXYxenWfxsEtMUq4GbIjmfPsAol4dgqYx
-	 gHVGi0g6u35OXJfnEJDOLg/HkmUWlfxO2fCIA9jjkXUOzr0/2f3bVNXiG5wI+ui5FnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801946;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=25SxD+avPd/JHxOuK6ML/WD8sZkGDULbBRL0hLjRq14=;
+	b=xZNqteGRq58LecYX8Wh9oz+xlP2aMHv4aU9GYajeOJyknt1BiuZ0wOAKQ7xhFmOzGfLg
+	 nzPvjdLPZuZWe/2G0hga3Jtz9y6BR8saCI3A1h0F8RU4yf6heZEXjNTCR2QMnq43PNRFy
+	 87jr2eF3iKTNLZyTQQKteF0/ZCo5KEgzUWilIZzaVaxTnnXoviPape0bRrKzDXJz/gwG0
+	 lBqyVF9Y5KCqZgDW/IGkD8QU3ferX8txVNaLukXsTi1qqb/EU6lZULFO85fqpuXWwFsUn
+	 42qXJiis1mefBfMXjsT7wUkV1fAD/3vv9yRSKV9QdZybJZOc/rBtE7/KNbG/DgDHSHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kR+YI+UM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=XdUn+wvG;
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD3DC606A688;
-	Wed,  9 Dec 2026 07:28:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A131606A684
+	for <linux-media@vger.kernel.org>; Wed,  9 Dec 2026 07:39:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A131606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kR+YI+UM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9059F1F0092B;
-	Wed,  9 Dec 2026 07:28:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796801331;
-	bh=sU9yXQVdf0SI0tXX0NCoe5vmUK3MPO621I1VUsyeLCA=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=kR+YI+UMY0f7Fv+14MXrLvGSEX0Wi6vYyRd8yrkD3nyNzYDcgiE+1RfUxnse/oLbK
-	 ZJFWNhrxSZ2SPRURIHrjocF7mi64OcBPD8qZvbFJ1sjIze/9aTSDocXljzcmxERqXJ
-	 ushEbPp7XXqhHV6CqBNL7YOVCM0WuHUR7pYLb9XmpVlywGDKS4OxBDrUrBwNVZzRBg
-	 aSDcPM1eZ9glZMiflSWmBIdlUL0EegTjjySvykJqzTKJUsXgjyJ5GCH0u0Ug8D1+aw
-	 zqA/Mhjn7Yt6R3kfgk+uq11oOF9xZzVf1QUowNOuSKdOFtqgW5JlDztNn8jdB37C8w
-	 N4sKLJE+s08UQ==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Borislav Petkov <bp@alien8.de>
-Cc: linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
- decryption transitions
-In-Reply-To: <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <20261202095446.2029567-8-aneesh.kumar@kernel.org>
- <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
-Date: Wed, 09 Dec 2026 12:58:32 +0530
-Message-ID: <yq5a1p7qud3z.fsf@kernel.org>
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=XdUn+wvG
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261209073857euoutp019603908b8cc6cca4336cd154c02d8351~vhdeKY6XN2870228702euoutp01O
+	for <linux-media@vger.kernel.org>; Wed,  9 Dec 2026 07:38:57 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261209073857euoutp019603908b8cc6cca4336cd154c02d8351~vhdeKY6XN2870228702euoutp01O
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796801937;
+	bh=25SxD+avPd/JHxOuK6ML/WD8sZkGDULbBRL0hLjRq14=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=XdUn+wvGHwQyF92RDJPlS3ibDXOijmuNKKoSJsqLHdWf5FkDi/hbpXfle1rfu97jv
+	 4SiIU3KLvqkUr8Dnt6MPmCJzaiUqKp+/JKfgfiCVuUcyO8IfIfqOhyi3cRudojwtY6
+	 pEt1nc/GsPK6p00yUwMtXRT+a3Z03kaQcPS+dv7w=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261209073856eucas1p2805a070a4beef12648233f4fa50788d7~vhdeAguDd1999219992eucas1p2G;
+	Wed,  9 Dec 2026 07:38:56 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261209073856eusmtip2920a8a4a8132b7a23d53f5f41a119a84~vhddb__SQ2086420864eusmtip2V;
+	Wed,  9 Dec 2026 07:38:56 +0000 (GMT)
+Message-ID: <9cb71f10-d7bf-4a12-8258-07990273d3a4@samsung.com>
+Date: Wed, 9 Dec 2026 08:38:55 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -96,51 +64,124 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH] media: videobuf2-core: fix dma-buf leak on
+ __prepare_dmabuf() failure
+To: Yige Jiang <yigejiang86@gmail.com>, Tomasz Figa <tfiga@chromium.org>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org,
+	Xuanzhe Yu <xuanzheyu6@gmail.com>, stable@vger.kernel.org, Hans Verkuil
+	<hverkuil+cisco@kernel.org>
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <20261208051046.18219-1-yigejiang86@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-CMS-MailID: 20261209073856eucas1p2805a070a4beef12648233f4fa50788d7
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261208051059eucas1p12ed2027e89d98fe69bea42582a902ef3
+X-EPHeader: CA
+X-CMS-RootMailID: 20261208051059eucas1p12ed2027e89d98fe69bea42582a902ef3
+References: <CGME20261208051059eucas1p12ed2027e89d98fe69bea42582a902ef3@eucas1p1.samsung.com>
+	<20261208051046.18219-1-yigejiang86@gmail.com>
 
-Borislav Petkov <bp@alien8.de> writes:
-
-> On Wed, Dec 02, 2026 at 03:24:30PM +0530, Aneesh Kumar K.V (Arm) wrote:
->> Clear the final mapping after __set_memory_enc_dec() succeeds.
->> Conversion may change the contents, so zeroing must follow the
->> successful transition.
+On 08.12.2026 06:10, Yige Jiang wrote:
+> __prepare_dmabuf() takes a reference on the dma-buf of each plane with
+> dma_buf_get() and keeps it in the local planes[] array until the plane
+> is attached and stored in vb->planes[].
 >
-> Must? Why?
+> Commit 95af7c00f35b ("media: videobuf2-core: release all planes first in
+> __prepare_dmabuf()") made a failure of attach_dmabuf or map_dmabuf jump
+> to err_put_vb2_buf, which only releases the planes already stored in
+> vb->planes[]. The references still held in planes[] (for the plane whose
+> attach failed and the planes after it, or for the planes after the one
+> whose map failed) are never dropped, so those dma-bufs, and the memory
+> behind them, can no longer be freed.
 >
+> attach_dmabuf can fail for arguments under userspace control, so a
+> process with access to a video device can repeat this at will.
+>
+> Clear the local pointer once a plane's reference has been handed over to
+> vb->planes[] (including the dbuf_duplicated case, where only the
+> attachment is shared), and go through err_put_planes on these failures,
+> so that the remaining references are dropped before the acquired planes
+> are released.
+>
+> This was found by an LLM-assisted static analysis tool under
+> development. A reproducer using the vim2m test driver under QEMU, with
+> no kernel change, confirmed that each failed VIDIOC_QBUF left a dma-buf
+> alive after all file descriptors were closed, and that none is left with
+> this patch.
+>
+> Fixes: 95af7c00f35b ("media: videobuf2-core: release all planes first in __prepare_dmabuf()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
 
-The "must" refers to the zeroed-memory requirement this series adds to
-set_memory_decrypted().
-
-Currently, callers such as the ITS table allocator allocate memory with
-__GFP_ZERO, call set_memory_decrypted(), then clear it again because the
-transition may change its contents.
-
-The series introduces alloc_cc_shared() and makes zeroing part of
-set_memory_decrypted(). The allocator clears __GFP_ZERO from the
-allocation flags and relies on the architecture's set_memory_* helper to
-return zeroed memory, avoiding the redundant memset.
-
-The architecture determines where that clear belongs. Some architectures
-must clear private contents before sharing to avoid exposing them to the
-host. Where conversion can change the contents, clearing must happen
-afterwards to guarantee zeroed memory.
-
-For x86, clearing after __set_memory_enc_dec() succeeds ensures that the
-final shared mapping contains zeros.
-
--aneesh
+Reviewed-by: Marek Szyprowski <m.szyprowski@samsung.com>
 
 
+> ---
+>
+> Notes:
+>     How this was made: the bug was found by an LLM-assisted static analysis
+>     tool under development; the patch and changelog were drafted with an AI
+>     coding assistant, and I have reviewed and tested them.
+>     
+>     A reproducer is available and will be sent to the maintainers
+>     privately, per Documentation/process/security-bugs.rst; it is not
+>     posted here.
+>     
+>     Testing (arm64, QEMU virt, v7.4-rc6 292ac9b693fa, vim2m, 256 failing
+>     VIDIOC_QBUF calls from an unprivileged process):
+>       without this patch: 256 dma-bufs still alive after every fd is
+>         closed, VmallocUsed +153616 kB
+>       with this patch: no dma-buf left, VmallocUsed +16 kB
+>       control run (same buffers exported and freed, no failing QBUF): no
+>         dma-buf left on either kernel
+>     W=1 build of videobuf2-core.c: no new warnings.
+>
+>  drivers/media/common/videobuf2/videobuf2-core.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/media/common/videobuf2/videobuf2-core.c b/drivers/media/common/videobuf2/videobuf2-core.c
+> index 66d5cf1e1aea..40a23b70f090 100644
+> --- a/drivers/media/common/videobuf2/videobuf2-core.c
+> +++ b/drivers/media/common/videobuf2/videobuf2-core.c
+> @@ -1487,6 +1487,7 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
+>  					vb->planes[plane].dbuf_duplicated = true;
+>  					vb->planes[plane].dbuf = vb->planes[i].dbuf;
+>  					vb->planes[plane].mem_priv = vb->planes[i].mem_priv;
+> +					planes[plane].dbuf = NULL;
+>  					break;
+>  				}
+>  			}
+> @@ -1503,11 +1504,12 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
+>  			if (IS_ERR(mem_priv)) {
+>  				dprintk(q, 1, "failed to attach dmabuf\n");
+>  				ret = PTR_ERR(mem_priv);
+> -				goto err_put_vb2_buf;
+> +				goto err_put_planes;
+>  			}
+>  
+>  			vb->planes[plane].dbuf = planes[plane].dbuf;
+>  			vb->planes[plane].mem_priv = mem_priv;
+> +			planes[plane].dbuf = NULL;
+>  
+>  			/*
+>  			 * This pins the buffer(s) with dma_buf_map_attachment()). It's done
+> @@ -1518,7 +1520,7 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
+>  			if (ret) {
+>  				dprintk(q, 1, "failed to map dmabuf for plane %d\n",
+>  					plane);
+> -				goto err_put_vb2_buf;
+> +				goto err_put_planes;
+>  			}
+>  			vb->planes[plane].dbuf_mapped = 1;
+>  		}
+>
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 
-The series update the set_memory_encrypted interface to always return
-zerod memory. The reason being we currently does zeroing at multiple
-places. for example if we want to allocate a table like ITS which should
-be shared with the device/host, we allocate a GFP_ZERO memory then
-mark it depcrypted. Since decryption can scrub it, we do memset again.
-To avoid this the series introudce alloc_cc_shared, that make sure we
-clear GFP_ZERO during page allocation and do the memset later. Now based
-the architecture, the private to shared conversion can require that
-memset before sharing or after sharing to avoid leaking data to the
-unsecure host.
+Best regards
+-- 
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
--aneesh
