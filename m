@@ -1,88 +1,88 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796824446;
-	b=AQf244+daAn7vHTO37aeLT3TtQUgzRIsUxDwhpFb4PP/sJUW1NMmGOZ6Gon5gu7VT/xT
-	 iAdvepFTULM4pIqGiCP/5uH3fA76ZyByQiIDl3j00Vh8oyrgfSrCwq7PlqJgzFVRWlu91
-	 /DafdKBpBjs2E/K4iwpEYvRfxvkwHvMKWHB51pT9XhBgQHQIfiza7XazUoOQeOTJLBRdJ
-	 Cj1h0ReoSP5jdQ9AewodWfIb4kKY3ZQzoeqEmWVfmaQWO2Z5w4VA1aI59Jwt5F47sx+Z6
-	 I2EUOUAA5ZsvCpYfZYYlhuK9Jmt6aZMdPkTSTmW4MBeIjwMXTa3nmdOxLfEH78R5++w==
+	t=1796824465;
+	b=3YuEuHQOEyCW8QjNk0thNWND24DlGDZDjQIiFgxkjVfdZ8TVkqBMYwLHpnxqikNdCkmh
+	 mhBZ7HngSplS5LDR/WvFfG0RNUiUjUncq4tDVWGfRCq6+4haV2sfOQh4xIrziN+5Ulpqe
+	 Skny/4iHIJ1LEPAmu1W7BH+GOEfaSSuB9qAxr7gthSnFdbMaSVnb3J9ePVe1b54J+TXd5
+	 HCBLzmAxTkufTIVyGoGDySFuYu4+bXE9+zX7cQlIeGtxIXx9hsYFJoFjVciwnVbCv9vvP
+	 ONBz4O2jqZoklU/ABH5UF8ybV3t12mNugxaM6todI4BzQKANt8YosKExY6yVYddgXqg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796824465;
 	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 User-Agent:MIME-Version;
-	bh=/InEpMvHLeG9I9w20qXBPu+N+Rc5uZzlY1QRqP+QDbw=;
-	b=d586LWRHKCbULC8XSy4Of2ohwUS/UaqQnaj/UNwg1BNM+VzFoPz9sC+Avw0TcjsJM8T5
-	 DEabpbM7fCkh3jpB4jEETfWicWGvoq+1nJhK9CBHDxw8SmfXDod1wLx1CLksrL2SEjbkp
-	 PxQBprDvhW/X1Q9uDOWc83kV+sTtE/YU9InPrMf8vbI3J0SfG1hq3fi0+gyCvF+QVVDDf
-	 ApRZ5frtralsh3tHpy4MmBklWmwFUyCsIcTAURAaI1js7Akddxh5VE3WqxAzucSL2hoBL
-	 nZA/EiOBH5ZILmCseKdzyv9+okzioJ6AWXvqjyKET4DyNiN6Gl8WmVgSuXOYWqtZ1nw==
+	bh=rCby9iaqWvnu4FqRIpHgD65dFhnYb3BaYZMhyngXUnA=;
+	b=b6lllHBiDHrqvUKPOJkVbDoROPnTM5VUX8m5aZ9pgKnC9Yex9zFIoA+deaVBrqmi3Xcr
+	 kFaI2fpxBUGt61Nch1QV3kgAqnwfGAOkW7JAqNiRKRDtBuJgxgMiPeiF3JCdtopwAlOrc
+	 sCDiBnQ70ZpQod0XKnJDxNe+e+9aqELGRU+MaF4cEZbF1RcrNcRPWuCcEavT/jSgks+VM
+	 2Fhj6ltvEudnYlgTBsqg9BFRXzo3cko4pcp/fXvC8jp/yGsa+E9o77e2vwuEsH8YFoS12
+	 w3jggTHDwxrUK+0N0tIAFtd8X+whIfMXo20zRFrZ9fwTslIzCXn5J6MgQTBSFJ4O2ZA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=RGIL5KJd;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QzxAGvWf;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 944E3606A338;
-	Wed,  9 Dec 2026 13:54:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 944E3606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90CEE606A31D;
+	Wed,  9 Dec 2026 13:54:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90CEE606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=RGIL5KJd
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QzxAGvWf
 Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
 	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 3A4092001F6;
-	Wed, 09 Dec 2026 14:54:04 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id E45AD202155;
+	Wed, 09 Dec 2026 14:54:22 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796824444;
+	s=20260414; t=1796824462;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=/InEpMvHLeG9I9w20qXBPu+N+Rc5uZzlY1QRqP+QDbw=;
-	b=RGIL5KJdk8AzUPutSE9boe5nZnFXWFf1QJvnrg9RgvQUNCskBV2vI1M+R01ic8nI7r82tF
-	vClSwEdcznMnBKwBYiOUXM2Vws1MYh2Ly/tjVnYGC4NnarZxaax09HyjLRqkHRcy+7BZpn
-	/7Knc/aufGH5wX6JMc82hX/zQSgh7lR8kW5t78zXRkchpOKqhjyiPR4i/AxbFArEp/9y5n
-	ujx4ApZaCAiMXMSWM51ACGre7j7JuweDMU1+Y7F/vSlA/C7Py18YhLuMOy7cQFmNRWU/So
-	r4kgiDOMwKTyQn0uvcYY9WF0MZh+VnqjhZgSVQXmurGR9AFJHgTTrrzgN+v8lA==
+	bh=rCby9iaqWvnu4FqRIpHgD65dFhnYb3BaYZMhyngXUnA=;
+	b=QzxAGvWfsD9x0SzfL+aNuq7oW2xMx2fmBVjeo/+ZH86b/Guq2JBgov0tU7ev4sdf7945lc
+	oYCVWHiOUem6bTBrbXq2oFP5DxmDbP46ntOrZIOuXA76Z7nB/BrK3g4Xq6GFw+VQRDkYFy
+	nunIIpKPXrod/slJOjU0gSza08y6OkoHgYwyNvZs3nf8TYLdZYmmwWsfkzxo85pFG6elso
+	eudjhzwB/QMKrwuD2phTyTck4yBhl5wDp1qTaTi9oz2UydDqYFduidx/hezUWnLDUlL9gZ
+	9Bh70F8QgrnedZclZohJLnv+35cWsjat046dQvlfpr4qO3uuS4DXyMZqaPhHgg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796824444;
+	s=20260414; t=1796824462;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=/InEpMvHLeG9I9w20qXBPu+N+Rc5uZzlY1QRqP+QDbw=;
-	b=Bagg9qA0SMu6goJnRHirOqte100CbZjoD0Z+TiyQkSOvHCk/v5hX76qA/Q08CvSLq2Qwqo
-	6gPLuZDvP0YHF08xKupJkb7YlgGFg1TAsj8AqXMI4cvPnI/i5NmudnNm4gpx2p8s+q987G
-	23T4/qJT4SVuy4tPUde8ZalS8MC8+tczovMARu9pz6ji3FitNmqUQm/IbtxBwDsB3B3SYC
-	a9NND8N428D0KQnB4aw1z2sV7z/aEyGpSfxaRRVdij2pvu46h+xsU/QXuIOEGmrs0LiNUi
-	P3eDcUBKaIlRv8vASxZFtf3WCZHtDwLmTm2+R+QOZEwfPYl9cTKtckjh2s5Itg==
+	bh=rCby9iaqWvnu4FqRIpHgD65dFhnYb3BaYZMhyngXUnA=;
+	b=ECsy6RmYUG3BIpu/HTkKtDxb+x54BSJPxcUtPMB47+hv/twzlSlfDgbeKRzOrsKV+FH8cG
+	j5tn05bBqxFg3ip/rcT9FM/iNaBR08G1Ehgo4IcAzlHDPc8FM7ENDEOFvlD+59TIq6i7f4
+	X56OP9i5yl4wUlrslLVBisFIsDcYoqGJcDG0C+yqcnjW/HCni6bednLXAy7on2j/3R371w
+	ltzfpQRcgpNKmaQnjHss9f1AfT1Sz3SvgEvXOkMVIPPRlKyBPOvju8Qx/rxkSjHMO9PDnl
+	PJB2izE5MV666LAw02epUQMEKybiUGK15oaRmVehjbJL+ofvxwGbYtEA2U3VBQ==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796824444; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796824462; a=rsa-sha256;
 	cv=none;
-	b=JX0KQZXvBlpFtjoWQBgYA2S6J3gwJyAQ8v+U9w/CvIynHbEE1fotxi9AvOv05MtomuAS6V
-	PvhOf+s0tEiDk2XAh4c4//YQSc2YzKImJ/awggo/TXVmsEgkSUf3BRnjM68NikHRi5hiBV
-	stVDpc3quPXk90TkrgsJS2IAqPebUCmMdhwgIVWEQedwqohh2shP4Uw0hSVIKzkHfW8YFL
-	fG0CEaa+Syl6FKoLCc5qB6dJYERYorn6mlGsaRTDvAnkXxbD4eCFSeRB8Pm1TxdYTitTUk
-	wlDtsW6XhbC7+jYhCu/53HkKppE4w2XtQDPtbvT89w4evguvHB7MUmuTg4wLDg==
-Message-ID: <b2204188c77a96b33073f12561cfce1598d19815.camel@pengutronix.de>
-Subject: Re: [PATCH v2 2/4] media: v4l2-jpeg: check the segment length for
- 16-bit quantization tables
+	b=WYYk+poURvD4cDabhanmE7IvW2T9xITGKy+8FAHVVz+VA0SbhctWlGhoLEx9kIWSat3gnS
+	1ij6p2ud1fNAW3mp9iu9F1UqUn24i48UHdiefI5v5c2htViMeAr0JEomiq9IGSO9sTnKB7
+	h5/7XIcM50YThohrzNv+UdFnN8AkPyu137WgQFEB8CAhM151NvNCEczp6pMSeLaTUHkdkI
+	yfkPcwn2PyPVMoTUzrmKHCHdj59k6wpiL3TM9XchdkbbXbN5PLmKMgokE8ZhNfywG4kOBf
+	gUXpwWIYxOlSyJoZFprYUTZVdCiOJUNXHYBeeFl7q1Q9Fdz97heRxXjjH6sbXw==
+Message-ID: <759d0d0f173d5ef0a04284a26e63661178a00c37.camel@pengutronix.de>
+Subject: Re: [PATCH v2 3/4] media: v4l2-jpeg: skip the rest of a
+ quantization table segment
 From: Philipp Zabel <p.zabel@pengutronix.de>
 To: aiyengar1990@gmail.com, Mauro Carvalho Chehab <mchehab@kernel.org>, Hans
  Verkuil <hverkuil@kernel.org>, Mirela Rabulea <mirela.rabulea@nxp.com>,
  Ming Qian	 <ming.qian@nxp.com>
 Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 14:54:04 +0100
-In-Reply-To: <20261205-v4l2-jpeg-dht-rewind-v2-2-45a4131c9c7a@gmail.com>
+Date: Wed, 09 Dec 2026 14:54:22 +0100
+In-Reply-To: <20261205-v4l2-jpeg-dht-rewind-v2-3-45a4131c9c7a@gmail.com>
 References: <20261205-v4l2-jpeg-dht-rewind-v2-0-45a4131c9c7a@gmail.com>
-	 <20261205-v4l2-jpeg-dht-rewind-v2-2-45a4131c9c7a@gmail.com>
+	 <20261205-v4l2-jpeg-dht-rewind-v2-3-45a4131c9c7a@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.56.2-0+deb13u1 
@@ -99,32 +99,32 @@ MIME-Version: 1.0
 On Sa, 2026-12-05 at 09:24 +0000, Arun Iyengar via B4 Relay wrote:
 > From: Arun Iyengar <aiyengar1990@gmail.com>
 >=20
-> The table loop only makes sure that 65 bytes are left in the segment,
-> but a table with 16-bit elements takes 129. Such a table at the end of
-> a short segment is read past the end of the segment.
+> Bytes left in the segment after the last table are not skipped, so the
+> next marker search scans them. A segment that ends in FF C4, for
+> example, fails with -EINVAL.
 >=20
 > Fixes: 50733b5b9102 ("media: add v4l2 JPEG helpers")
+> Suggested-by: Philipp Zabel <p.zabel@pengutronix.de>
 > Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 > ---
->  drivers/media/v4l2-core/v4l2-jpeg.c | 3 +++
->  1 file changed, 3 insertions(+)
+>  drivers/media/v4l2-core/v4l2-jpeg.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 >=20
 > diff --git a/drivers/media/v4l2-core/v4l2-jpeg.c b/drivers/media/v4l2-cor=
 e/v4l2-jpeg.c
-> index ee2b4d91d6086..f900e29f9a84d 100644
+> index f900e29f9a84d..3951e4b56a32f 100644
 > --- a/drivers/media/v4l2-core/v4l2-jpeg.c
 > +++ b/drivers/media/v4l2-core/v4l2-jpeg.c
-> @@ -453,6 +453,9 @@ static int jpeg_parse_quantization_tables(struct jpeg=
+> @@ -470,7 +470,7 @@ static int jpeg_parse_quantization_tables(struct jpeg=
 _stream *stream,
->  		if (tq > 3)
->  			return -EINVAL;
+>  		len -=3D pq ? 129 : 65;
+>  	}
 > =20
-> +		if (len < (pq ? 129 : 65))
-> +			return -EINVAL;
-> +
-
-We already know that len >=3D 65. I expect the compiler does as well and
-will optimize accordingly.
+> -	return 0;
+> +	return jpeg_skip(stream, len);
+>  }
+> =20
+>  /* B.2.4.2 Huffman table-specification syntax */
 
 Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
 
