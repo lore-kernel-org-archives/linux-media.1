@@ -1,100 +1,43 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796805318;
-	b=LxNN8SP8ptgL85X9koENuQgLSqJGQ1BWLyktP/wkhQbyTK+n2YcBb0u4wKu0+6eQ6QiJ
-	 YjCAs2NtsqL+87ZRqGXq0iHdAhRMsXBJmTnOPSGP3PLZC4btP4IpoV8c1CqhlejNvYqnl
-	 01v5fEMBvC6mWSnj9+cEM0jIudIldE6jYBAnPQjdinxXYMaviNIHXncebD+hYOseGQRei
-	 S3Nstc5sWA/Les+t85d1TR4JTYPbJ+dxHZSjURTurpglweaS5EcrNyEfoVhtLM+PJknMN
-	 UN/VwcqxFdwoCjsU5u/vFW2/610o78c/dRKrvevzWtagP8ZnL4mnPh/yjfuIzlv1xaw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796805318;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:
-	 In-Reply-To:References:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=qTlp4Mf0pECTl7+aLGFqGlo6YeZFdM0/U6DJsnYKZ0k=;
-	b=mHrBSqZp3mWQEa3rMfabIaZvRsu3cdiI2SK5iENpoh98u6KceUWpY5ODEP2asZf8qUps
-	 Jx6xVMQ7cm2hKrkTQKJdj6Mjqg2NPotU+2BiY3mGqN+9xHaY8I/qYc91gG9yql+Rd9EuF
-	 HKSDR+jhE2s/WngllOCeqFCEKrK0O2c+JTj6W8CmRbPc3j9GL/fSIe+xuTbsl91y95BGs
-	 1NqhQ2J/CdNGgo5ULqPpAyvxinis7NxZuwZ3GFHx9HhXwlq8qeKwb/ETdZVZ8uscsCr7i
-	 ErXvF6TAHSDFU/OPbbCMqQSutmRZhV4nNywn849de0U3OhYwFmvRRs2sTHHsNokMYFQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MSyquHeO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796805364;
+	b=I4/naYHKkXdc4M+SqDjQhelYodL78A4JPm25Lr4K7SBGtabnifrfG3Oh5R6N6z/0GjSg
+	 lWXvYS0V5CPOd6Coac1Jja8Tjy/y5IaPxUBVOgwWZ7DuN0xEJBuj2JAjcrfwPhTNmS/U3
+	 KLZ8f+rdwzv9I9B0S8KbrVad+ic4qwJVsmC+f/FiHDZn9Bqz+8d6eOdLZ5xZZb8euT1Lj
+	 xeY8n5EF3xz7KZWGlmxTpV9N0dvo818Pdh4Qm/IyBJBqjz3AXj4FY/G99Z7uTiwVbI+ss
+	 QlM19UX7n165Ivd+ZpH72/wM+RpxG3VoirHJRsuf9YiNhyxEqlv6s0+BKkHuy0Ilrmg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796805364;
+	h=DMARC-Filter:Received:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=9qzZ9iNkAAoTnljxpUPTx6vizjlZNIUclOVj95/MIgw=;
+	b=kJ8SUWZOppG7pbe/9TC6MJgZoFD+p0hPEH95DEOwSCkjF4KLKaNx0VA/dJa24IZNjX9Y
+	 Z2Kk0b+Uq/UBxs8PJYFscs5rM0NIGIDeFDtzl0lwem5tkvYVO02RoefKJdDcGV7wosJm5
+	 +yvXFbv4qOlMU1cRlYvn0ktDo6TeZITv7T0SrUj4PxhufLJ/zgrOkzu3Vd2EQY61t/AEc
+	 jtCYDMOpORIJwq92VLMzZnv0TKmYL8ffp/rARHXAYG3cW6GBBa+gcKoUxKE9rIVe6Zxwk
+	 Gs8noaSBDAuVSw9ItQrX/Zc8F/FBHDon49xJ5E3f5tsy18lf4DZ+qCXsiLJXT74Sa1w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Nf6ZMmOP;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E8B8606A32D
-	for <linux-media@vger.kernel.org>; Wed,  9 Dec 2026 08:35:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E8B8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E4B606A32D;
+	Wed,  9 Dec 2026 08:36:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0E4B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MSyquHeO
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c55725f83eeso76252866b.0
-        for <linux-media@vger.kernel.org>; Wed, 09 Dec 2026 00:35:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796805317; cv=none;
-        d=google.com; s=arc-20260327;
-        b=m8gWGks3SIBdx8BJFXcBMqwYoGyxSoovv8OZxICbyZj9tE0ESN9MowYEKglx2TkYlG
-         JSm4DdebRIvEnZVjEy+MApPy+fjQq5aEE6NCOlG+tccGdL6id21ymdvF8TnIrIvEvAWV
-         He2flnmjmEAaD4mVDjpH/oe5bkltXb1i6FqbEvd79N6KgUVYu3MtsWazvD3A3r280M/x
-         1t3W3ZcCQpK6J1LFJRk5HArZNdn18qX4eHNnrHh7sQW4UVUR3r4wYBeZeJqEwlpqbiXi
-         C69AI6BsrZ67sMaovzIk8RY77kcGrh5gDHdT1FlX8YIiyAZwFQHiM1E5uGC+biX7ODF2
-         0+xg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:references:in-reply-to:from
-         :mime-version:dkim-signature;
-        bh=qTlp4Mf0pECTl7+aLGFqGlo6YeZFdM0/U6DJsnYKZ0k=;
-        fh=9YiOAQQmjfzh6EX/A0dBEOKrN1PTAiaiw2WVh4H0g1c=;
-        b=pNRn05WrKqCOWApeAZslc6jtdX9hQ9iZR2iEWpt6HI5RNd8Mho54jbG0aOM37pjvRp
-         kl/01V/d2qMarjOfyTID3tnaq6J9dfD60w0Olofe6TpdoiuOBaCcpIOG2Yp8yiEPryqu
-         qPkEJjJmXlZ/G0KieRpCMTamg/n0WBP9MgXFSlr6zHpmmNkHCpdVOCP0esMW0PXI/eAv
-         7JI3ZL7iipToEFHqYomNqSlOUV06lgMU+YV2ZzLbE8/VMkR5Fwbhq23wAxnEV3n011Zc
-         MuEhDcctIaAzlFGAzh6FQkT4eX0ct2aPY/NS+kdDDEidfggrEgUUZdglNYEcFqQvGr5p
-         gorA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796805317; x=1797410117; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qTlp4Mf0pECTl7+aLGFqGlo6YeZFdM0/U6DJsnYKZ0k=;
-        b=MSyquHeO5baROFy7vC5+GesrO5x6bfa7tlJjrTeHh3a5GQUY22LO+L/eO7mCiuiNlk
-         8dEP6hpqfMtZbEbf8xIEccs0t9d4CCaErZTMgm46eYlWLasn7DlV5BXHzI+NUFBKODla
-         3eR45OsEnI+bEVDWi8SHmwtrL2ne0xs9gLvEpnIAedq6vVfbUzQYFDf3i9UG0YTxvpFE
-         /zAaES32Fg0d+imMwhLjZN/LzORR7jszu8//c4LntJLBHEcnrkuVszWyUD2TsMoec88Q
-         eSUeeKTjqGC1o9mu8JCr5+TfrdL478IHQMMPoczu9Ib5174g2Wl+FNKts5I6v5HSgoM+
-         5HPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796805317; x=1797410117;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qTlp4Mf0pECTl7+aLGFqGlo6YeZFdM0/U6DJsnYKZ0k=;
-        b=f/zncDkAHjAkIOVCm217yUHt7qkCCyJvfj9YSV6wKhHNUnC2GQzWizxfqDLz+Kc+UQ
-         lqUSs4Wq1JfOlLrRvfSQEBcOupJuVAOtTq/8Z5srZ6co+Pe3BDq7v0AKIFzDwshNJWAs
-         CbeSf2sv7/9oFar3Mr23ogTtgPWu7zi1ZksfLdE4nXEhNslD4ihevQDVNGKpTBVCOosJ
-         lLO/8ptbbETyLw+g5VpvjLxiVuQoNg+3qKRuj9Gl1mKdpNGQD7h9zvYv8UTFJbCgXhKT
-         DPVD6D5sKNI/HSh64VHFja0YoPqTE/ko9wbsX2gJwark0HePswzBvOs9laE1cP8U8ps6
-         8aBQ==
-X-Gm-Message-State: APuU4Z8X2M9DLmtH6T9uYY0K3H81ihkEIC/bPBa9QLZkTCljc24WS3Km
-	cCFc5BJHwYCO/nTGQH2M9tEKlycR7frN8OEXW3rRP5NhKAUwXNBBerVm2XjXJSwOxC1VbQQ4d7O
-	n4qbvUr8jWE4S9W3y5+9+cQb6gg4Nt6fCkeyl
-X-Gm-Gg: AZFdTZcFddsibqPI/w7IvMCaomhxkijrARiXP0nwqQGdhYJ0+/Si0GVeZemfkxBg+cV
-	/0hxYABpI0nPUgSalUGphjyS9a2x57qyGy1+svD6xMBjaERD1OX0f/rOmBqOCOZgwlmUpGLmser
-	S6gePkqWwZ0hO7I2LwflFb3lCl6s0BGArO3oqt62GSZoTGcB9dH/LCLsasj8KWVIA74PFoD0da7
-	8WQhfDYDWGNwsERKvKUQQDrbkG6nGbE9DSVnxHBRPQUKdvZnq+ThPEuiEPk5LAV7ASbWUImVdHJ
-	qT3tp+xzBKeX4enCDbzoChfoR+RFX6NilUrAzpVVcjgg3UcLIxsJHOxv2zsCHgddn4UrOShPL3J
-	1Tst2D1EUoS4V8CXbQtyagAaCPqZTTXBidq5a
-X-Received: by 2002:a17:907:96a6:b0:c55:53d9:bd53 with SMTP id
- a640c23a62f3a-c55961a9125mr141897366b.31.1796805316544; Wed, 09 Dec 2026
- 00:35:16 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 9 Dec 2026 00:35:16 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Nf6ZMmOP
+Received: from smtpclient.apple (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7048d304d;
+	Wed, 9 Dec 2026 16:35:57 +0800 (GMT+08:00)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -103,98 +46,158 @@ List-Subscribe: <mailto:linux-media+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-From: geocausa@gmail.com
-In-Reply-To: <20261209082524.64968-1-lsa.uz@pm.me>
-References: <20261114095815.74012-1-lsa.uz@pm.me> <20261114095815.74012-3-lsa.uz@pm.me>
- <awAyiCEXYnf2TJpC@kekkonen.localdomain> <20261120152501.82411-1-lsa.uz@pm.me>
- <CA+7HbhLkUC4t6TEWRoXc8c5=Ljy_RGb4bvuFO1U+Rt3_m4oEHQ@mail.gmail.com> <20261209082524.64968-1-lsa.uz@pm.me>
-Date: Wed, 9 Dec 2026 00:35:16 -0800
-X-Gm-Features: Aa3M54pksVEUVJ7AtA5OQH2KEgavjnPhKFtcncZpoqDsQ4ySg37d4y3b12yJrGU
-Message-ID: <CA+7HbhKCM_G4MVzqDi=k7jV9JbEgTskm-EVH7zc3no5BhfcbtA@mail.gmail.com>
-Subject: Re: [PATCH] fixup! media: i2c: Add ST VD55G0 global shutter sensor driver
-To: lsa.uz@pm.me
-Cc: linux-media@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH v2] media: m2m-deinterlace: set drvdata before
+ video_register_device()
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <6b1805b5.7439f5ce.3cd9b9.2227@mx.google.com>
+Date: Wed, 9 Dec 2026 16:35:47 +0800
+Cc: Frank Li <Frank.Li@nxp.com>,
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <88194559-221A-488E-9D81-5DCA2FA0D9F2@stu.pku.edu.cn>
+References: <4A223F34-7C9C-4B50-A4C2-0725B7450B1C@stu.pku.edu.cn>
+ <6b1805b5.7439f5ce.3cd9b9.2227@mx.google.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Hans Verkuil <hverkuil+cisco@kernel.org>,
+ linux-media@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa259f1f09203a1kunmd864acaf39dda
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGR1IVhpIGkhPTElMT0pKH1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
+DKIM-Signature: a=rsa-sha256;
+	b=Nf6ZMmOPNhFptMPi+QLvoNP9HzjhJGG14jrMnm8VxdsJlu/8kr2HpCXLoK4AnKoBVQaGl0ZyT+D1kTFYzttIFJiolME6Zbdsx6ZquRpuXUfdu72kBvjifMvBiR42F15X0igw9z+gFrTawsi6tsotoeWJLvA+9O72lI4pPTrOks8=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=9qzZ9iNkAAoTnljxpUPTx6vizjlZNIUclOVj95/MIgw=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Sergey,
+deinterlace_probe() registers the video device before it stores the
+driver data and before it creates the m2m device:
+video_register_device() is at
+drivers/media/platform/m2m-deinterlace.c:946, video_set_drvdata() at
+:952 and the v4l2_m2m_init() call at :958 (master 292ac9b693fa).
 
-Thanks for confirming v5 plus the fixup is current. For comparison, my
-daily Snapdragon Surface Pro 11 uses a separate VD55G0 driver that
-sustains about 60 fps on my setup. It's based on ST's public
-standalone driver at a05627b0f6d8775aa54b6fa306e91f425f2cbf9e:
-https://github.com/STMicroelectronics/vd55g0-linux-driver/tree/a05627b0f6d8775aa54b6fa306e91f425f2cbf9e
+Once video_register_device() has returned, /dev/video0 can be opened and
+deinterlace_open() runs with video_drvdata(file) still NULL.  It stores
+that NULL in ctx->dev (:842) and then evaluates pcdev->m2m_dev for
+v4l2_m2m_ctx_init() (:844), a read through the NULL pointer.
 
-The diff below is the complete change to vd55g0.c in my daily kernel
-relative to that snapshot. I verified it reconstructs the exact file
-and that vd55g0_patches.h is unchanged. The diff holds power through
-registration and registers the device as a sensor subdevice.
+Trace from a v7.3 KASAN test kernel with an unmodified m2m_deinterlace
+module.  The open() came from a second CPU while the probe thread was
+held for 3 s right after __video_register_device() by a kretprobe test
+module:
 
-That daily setup advertises a 402 MHz link, while the v5 test used
-403.2 MHz and a different CAMSS setup. I'm sharing this as a working
-reference, not claiming that the diff fixes the stall. The useful
-comparison is still October v1 versus v5 plus the fixup with the same
-receiver and clock.
+ BUG: KASAN: null-ptr-deref in deinterlace_open+0x99/0x1c0 =
+[m2m_deinterlace]
+ Read of size 8 at addr 0000000000000828 by task cat/85
+ CPU: 1 UID: 0 PID: 85 Comm: cat Tainted: G           O        7.3.0 #1 =
+PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  deinterlace_open+0x99/0x1c0 [m2m_deinterlace]
+  v4l2_open+0x11a/0x250
+  chrdev_open+0x159/0x370
+  do_dentry_open+0x253/0x850
+  vfs_open+0x5a/0x1b0
+  path_openat+0x96d/0xe40
+  do_file_open+0x17c/0x2a0
+  do_sys_openat2+0xbe/0x160
+  __x64_sys_openat+0xd0/0x140
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000828
+ Oops: 0000 [#1] SMP KASAN NOPTI
 
-Thanks,
-George
+0x828 is the offset of m2m_dev in struct deinterlace_dev.  On a kernel
+without KASAN the same read faults in deinterlace_open() and the opening
+task is killed by the Oops.
 
---- a/vd55g0.c
-+++ b/vd55g0.c
-@@ -2028,12 +2028,12 @@
- 		goto error_handler_free;
+Store the driver data and create the m2m device before the video device
+is registered, so that an open() always finds a set up deinterlace_dev.
+The error paths follow the new order: a failure of
+video_register_device() releases the m2m device as well.
+
+Fixes: 8f0755c06b90 ("[media] media: Add mem2mem deinterlacing driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/media/platform/m2m-deinterlace.c | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+m2m_deinterlace module built from an unmodified v7.3 source: an open()
+of /dev/video0 from a second CPU while the probe thread was held for 3 s
+right after __video_register_device() by a kretprobe test module
+produced the report above in 4/4 runs.  With this patch applied the same
+test gave no KASAN report or Oops in 2/2 runs, and the device registered
+normally once the probe continued; the negative-control module was built
+from an earlier copy of this patch whose only difference is one
+explanatory comment.  The module builds without new warnings with this
+patch and checkpatch --strict is clean.  The probe order is the same on
+master 292ac9b693fa, where the patch applies.
+
+A reproducer is available privately on request.
+---
+Changes in v2:
+- Add the Signed-off-by line that was missing in v1.  No functional
+  change.
+
+Link: =
+https://lore.kernel.org/r/4A223F34-7C9C-4B50-A4C2-0725B7450B1C@stu.pku.edu=
+.cn
+
+diff --git a/drivers/media/platform/m2m-deinterlace.c =
+b/drivers/media/platform/m2m-deinterlace.c
+index 878733a..5c22300 100644
+--- a/drivers/media/platform/m2m-deinterlace.c
++++ b/drivers/media/platform/m2m-deinterlace.c
+@@ -943,29 +943,29 @@ static int deinterlace_probe(struct =
+platform_device
+ 	vfd->lock =3D &pcdev->dev_mutex;
+ 	vfd->v4l2_dev =3D &pcdev->v4l2_dev;
+=20
+-	ret =3D video_register_device(vfd, VFL_TYPE_VIDEO, 0);
+-	if (ret) {
+-		v4l2_err(&pcdev->v4l2_dev, "Failed to register video =
+device\n");
+-		goto unreg_dev;
+-	}
+-
+ 	video_set_drvdata(vfd, pcdev);
+-	v4l2_info(&pcdev->v4l2_dev, MEM2MEM_TEST_MODULE_NAME
+-			" Device registered as /dev/video%d\n", =
+vfd->num);
+-
+ 	platform_set_drvdata(pdev, pcdev);
+=20
+ 	pcdev->m2m_dev =3D v4l2_m2m_init(&m2m_ops);
+ 	if (IS_ERR(pcdev->m2m_dev)) {
+ 		v4l2_err(&pcdev->v4l2_dev, "Failed to init mem2mem =
+device\n");
+ 		ret =3D PTR_ERR(pcdev->m2m_dev);
++		goto unreg_dev;
++	}
++
++	ret =3D video_register_device(vfd, VFL_TYPE_VIDEO, 0);
++	if (ret) {
++		v4l2_err(&pcdev->v4l2_dev, "Failed to register video =
+device\n");
+ 		goto err_m2m;
  	}
+=20
++	v4l2_info(&pcdev->v4l2_dev, MEM2MEM_TEST_MODULE_NAME
++			" Device registered as /dev/video%d\n", =
+vfd->num);
++
+ 	return 0;
+=20
+ err_m2m:
+-	video_unregister_device(&pcdev->vfd);
++	v4l2_m2m_release(pcdev->m2m_dev);
+ unreg_dev:
+ 	v4l2_device_unregister(&pcdev->v4l2_dev);
+ rel_dma:
 
--	/* Enable runtime PM and turn off the device */
-+	/* Keep the device powered until registration has succeeded. */
- 	pm_runtime_set_active(dev);
-+	pm_runtime_get_noresume(dev);
- 	pm_runtime_enable(dev);
--	pm_runtime_idle(dev);
-
--	ret = v4l2_async_register_subdev(&sensor->sd);
-+	ret = v4l2_async_register_subdev_sensor(&sensor->sd);
- 	if (ret) {
- 		dev_err(&client->dev, "async subdev register failed %d", ret);
- 		goto error_pm_runtime;
-@@ -2041,6 +2041,7 @@
-
- 	pm_runtime_set_autosuspend_delay(&client->dev, 1000);
- 	pm_runtime_use_autosuspend(&client->dev);
-+	pm_runtime_put_autosuspend(dev);
-
- 	dev_dbg(&client->dev, "vd55g0 probe successfully");
-
-@@ -2048,6 +2049,7 @@
-
- error_pm_runtime:
- 	pm_runtime_disable(&client->dev);
-+	pm_runtime_put_noidle(dev);
- 	pm_runtime_set_suspended(&client->dev);
- 	media_entity_cleanup(&sensor->sd.entity);
- error_handler_free:
-
-
-On Wed, 09 Dec 2026 08:25:28 +0000, Sergey Lebedev <lsa.uz@pm.me> wrote:
-> Hi George,
->
-> On 08/12/2026 13:52, George Neacsu wrote:
-> > Have you seen this one-frame behaviour with v5, or is there a newer
-> > sensor revision you'd prefer me to test?
->
-> No, not on IPU7: v5 with this fixup captured 30/30 frames here at
-> 59.14 fps. And there is no newer revision; v5 plus this fixup is
-> current.
->
-> Your v1 build streamed 120/120 at 403.2 MHz on 20 October. The same
-> build on today's route and kernel would show whether the route or the
-> driver changed. The frame counter is FRAME_COUNTER (0x0050, UM2829
-> 19.1); SYSTEM_FSM (0x002c) reads 3 while streaming.
->
-> "sensor reset failed" comes before any stream setup: after power-on the
-> driver waits up to 500 ms for SYSTEM_FSM to read READY_TO_BOOT. With the
-> CCI timeout beside it, the sensor was not answering then, which points
-> at power-up on that boot (supplies, clock, reset) rather than the
-> stream.
->
-> Sergey
