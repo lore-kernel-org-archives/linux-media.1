@@ -1,50 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796853024;
-	b=tl2JqyNa/SiZmvWi0DDw3eFUUGbgDo4PaAI45kfsVSRpo4ptrUCDvGLaD0uSKXQDsLIx
-	 wgJLlQLfhEkF7cVWbnm4sUM6BkP9x4tyKiKuFNYrwmrMFkT1odG6v08Xfit16mCRcwhox
-	 mIT6VnIhZPZQRKk3+wlLYJF9pUuzwXucrb8/jYfUVLjT779kStkQKwAIxLPeowj0prOP/
-	 doPRYK0Mt+y/RhPyqy2L4YyKqiWHxYmzCpYXaU3DlJ/jyt1aVO5EdF1GpOOm9105EVRGD
-	 RJmA0QZVAS+Ci46V2IHSfJcoS/rht8cKH5gl3ZkChGNwMoUhalD0xoHNQRkhBQpYpTA==
+	t=1796853549;
+	b=r3DZjQ1ymjn8MQAwS1FfBzNlKX0RlxRwMt9ook+sivJ9RJxJsxODv6d8RN1yBAFrc9f9
+	 CLej3fjdI41SD7NPZaZ0ovVVqw51HeffCta264KJUGZeOFLRt6fFlRoN0I2Y4Oxf82auo
+	 /UZmSSkhR0BSD774W7vsTzshySisdqzj+pGAeUaZ8gHSwpiajfwO/6nBVVV+I9lmjFlEh
+	 VKc79kKOjYsg4PlH+JXPUMinWh+kMUCcGD6IJRkJ0hbIL8RmST9q3fpkasXniy5JlhuBF
+	 RSbgmSjf/1LlmYKb2Rd6JoeBl9conE7LRmtD1wXAis4OC+SEj0xAOHIgcWQ2GsT+rhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796853024;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=2qPodMeMmIfMZJU01LrbKq+ydlqRa0u8b1oTKOrWPgY=;
-	b=DNccSG4XNA5SxF/OXfkiUoAQOPhTMAeo2jOHrRv3sv8SoKl9sW4iRvlznZhfDoWeYr24
-	 hFOxcJWypaHp5AKB1f9UTzw7fs42YmwbAxRwOYPyBUWT8TNgN13wQjy2w6Eens3whDyLU
-	 w5RDpuUv8Bg4gc7u+/5JaLlfAxduPmXB2tQOc7aB9YFOZAkUObUEGVW9mzaA3aKkh/Bze
-	 m/QAqkGNnda/yTBFO7ll7l2BUIIBM+dx9kjUu4wLx9j1Ksqt82Syuj4GIhcJLcFIegVcX
-	 8CDH4xnnjRwj0lJj8YUOWwpxt/InWrElBhpFbbMbFN9JuocWXlOhFo3IcXSLwkFO6MA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796853549;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CbTZhORTDbVaKUHhMxjyiF0F7pOtBkAeZoHD6r8xkQE=;
+	b=zFnqa2LDhhbLwlE01CQvopZQ8VZBKcu+Yk6KPiLoQeFfdL7zY9Bh66dHxaEnHX9q4vD4
+	 1Z4cGf4+Rx5VDpU71yhdjP7ZgfSBgrf7cqvE8IbL2r1cqi0QDYATFsWqA6eKdYNhMknXa
+	 rvA0gDN2Zo0c1nXb9swvuH6BXqJlVonTAMkl1jdcXiDeuS8fltNal2m52D+MmM6GnSmPb
+	 3eMAU9+XdjgbuAe0S7meRSz+xmpLYd9Yotnn1YK2orvmGONbAULhKYm1QNUoZ919ouFvf
+	 e95YJS9w00VYaSUv6utA+dy2RlSZPD2eEVAinR5PhoAO5hIC3yc9mcbycUIBMh2lPaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TIpcvZW2;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EoKF4HnH;
+	arc=none smtp.remote-ip=209.85.208.181
+Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CA96606A31A;
-	Wed,  9 Dec 2026 21:50:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CA96606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88180606A327
+	for <linux-media@vger.kernel.org>; Wed,  9 Dec 2026 21:59:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88180606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TIpcvZW2
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7059927cb;
-	Thu, 10 Dec 2026 05:50:21 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Hans Verkuil <hverkuil@kernel.org>,
-	linux-media@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Subject: [PATCH] media: cobalt: Flush queued work before unmapping bar1
-Date: Thu, 10 Dec 2026 05:50:04 +0800
-Message-ID: <20261209215010.1108724-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EoKF4HnH
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3b0399a8e99so11913711fa.3
+        for <linux-media@vger.kernel.org>; Wed, 09 Dec 2026 13:59:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796853548; x=1797458348; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CbTZhORTDbVaKUHhMxjyiF0F7pOtBkAeZoHD6r8xkQE=;
+        b=EoKF4HnHm44uVqUE8Ov6MocBksjaY3MS9TAn3K1YBmu3vpvNLUP18ab+ru8j2lAiG2
+         gFdP6aLUyz0J05LSfkfH/u2cq62wR0fkTrvGbzzMlVX0BH52WegGXTNx07pJN2k/77eO
+         jjOlchF0Pwv+TcxLFCXM0hZeZtqzHHCQgGxekNbGPT3iV6qVMyUS5l82ve55mmkVQd/O
+         0UnHrRVGpPRZJW0Ck98G/gqdZ4nrePUo6CzVTIen+j/Y/g8hoyZ7e5SLIvyrdd1iXCi/
+         C5NL3ExtcIQjt8MsSOVUN1PjERxW9zltdklLuxcXmNY/o+ezZ28eR2C/tPlCmb6OxEci
+         XMsg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796853548; x=1797458348;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CbTZhORTDbVaKUHhMxjyiF0F7pOtBkAeZoHD6r8xkQE=;
+        b=1/Ki2BQOEsEueC83THNV6NxYv+cKmT7XQ24c++/UJSOD7WuV84s6iDkBM5MHPbXGEx
+         wuHJPBzHERlM6pxX4iSYU/XAB6sXidLzwB3fLfM+XwDqnsMq18YDwngjrHEuDhI/7PP8
+         Ohzbx/kwgWa2s4swQV96tmvGq8cDJj5U+6i/bgTMM7qmE+O5tRxW8ob2g3D/C+e0XLpj
+         lqONGOB467J3Ibgy9NoUbJjzhlaJZdPzb4C8qb54gU6m14DxMOdU/7fpr1zRPrNiPjx8
+         uzRnLXp76K4LaOHk890WuKFEgBVnRrAIcPd3lMBf9n1K8Akx3KmTK7cZtIA/zzmpRjEW
+         0BDg==
+X-Forwarded-Encrypted: i=1; AL+hErEVPTgdlUfP4uC9//1qGu/jZvJoiwoc+f2RkZUoX6H/jvLBkWPlgX8san76B3iRm3kjP2UhcKpZlOP5BA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1L9W9AI4Of5lPv61MR0ZbZC/GXTCqgqqMO7K/eZniyJEkaEXU
+	Nyd4WrzywrhQ1WXpaKL3TFCg8ocRtxZLIw9wEIBqJJqOqoyuf0gDiMkJ
+X-Gm-Gg: AZFdTZdHQu0Itqx/qTP2Yhu3PMU6TxozTioxIKmKU3mWw/YMMoJnHuWVWo5HfOQ7WMO
+	LB1u1YHaK87NFBYvi4pIq4AssSf8fE4eGCbcvNGojAyBXABmtBzXj6MLiTaWADnJ/bAmuoKyQC6
+	6yvqHFK8gLFe2rlvChur1GStkmu8a4V1vbAW8nsbzv2S9gFvEGq/IN9iZuO42wAn3xNE9QCwFeF
+	3aTLp0wz22dykUsSNv5pmwBSBwaRiQstqjRBdjzsLAxO/MpNkoTupBUbzO6REL/U4q2Nn2/R8OT
+	eWf2POEhQSL2Fmgbh43IyEr0xjElSoKZ+6zdB3XIrifJKfqD6KQR5Qh6s4zbCXtzohyVSiUysuj
+	xmQr0Ss3cCgSenA8kp/B+fZLPUkgUCKWXuCiOLwXNTafzreZZuj18mvqoTOd/2lyU6UwsYUTFbi
+	5UKnEKcQderO9UaYAhhQaJtC9yUvqun+CYYlnAKhQE8/rdYf3nPvznuNcDSktMhrRqAyQAa3ck0
+	d7j21UMe8UO3CqhM+btgpDyZXrI7qR22xwV1M0ao8HRj7+LS66Fibcs5WvM4JEK3CR8Uqs1dV/b
+	Ips+P7h+b22qJMmOU2sd6DAKCiuKknZIVFgoFZ//a0fxFjzneRfznjYy2brPa0f/BQp0BcDysgZ
+	rXwS8zesyxkd60Dnhq5YfZLrBmjHFo1eN0jTWAXm39zXagSU+v6FveG5DiDKfqE58UXFDW3HFfH
+	5e99ZbpDea2VwZOUb7BpH95fCua1V48zjw
+X-Received: by 2002:a05:651c:1b08:b0:3ac:dc93:c82f with SMTP id 38308e7fff4ca-3b0446cd6f5mr10006131fa.11.1796853547428;
+        Wed, 09 Dec 2026 13:59:07 -0800 (PST)
+Received: from kompukter-Systems ([193.25.177.41])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b04589a6f7sm6787721fa.38.2026.12.09.13.59.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 13:59:07 -0800 (PST)
+From: Andrey Derkach <gabin278@gmail.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: Srinivas Kandagatla <srini@kernel.org>,
+	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	Vamsi Krishna Gattupalli <quic_vgattupa@quicinc.com>,
+	Gray David <3059305632@qq.com>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	linaro-mm-sig@lists.linaro.org
+Subject: Re: [PATCH] misc: fastrpc: fix use-after-free of fastrpc_user in dma_buf release
+Date: Wed,  9 Dec 2026 23:58:55 +0200
+Message-ID: <20261209215855.4142856-1-gabin278@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261027-fastrpc-fix-v1-1-4610a10a2901@oss.qualcomm.com>
+References: <20261027-fastrpc-fix-v1-1-4610a10a2901@oss.qualcomm.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -55,130 +112,63 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25cc9392b03a1kunm4bf59db15f98f
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSEwZVkkfHxpJSkNMHkwfQ1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=TIpcvZW2aBgjzpeMTdmbYTziclBfF+pKvbxKdYsLa4VxAjQqQTtn8GPa0iuDHhTEwBBIfAFltPSxp9LxYK+qsr0dvWkt3VWLrr8mdoK8UsUIrtOB5Wv9RAnZMnsHTp5WoyCh+KcaB4HcOQ1OaAW1kQxqa4FwxENWyCevwlvtbEs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=2qPodMeMmIfMZJU01LrbKq+ydlqRa0u8b1oTKOrWPgY=;
-	h=date:mime-version:subject:message-id:from;
 
-In cobalt_remove() and in the err_pci unwind of cobalt_probe()
-(drivers/media/pci/cobalt/cobalt-driver.c), cobalt_free_msi() calls
-free_irq() on the IRQF_SHARED handler cobalt_irq_handler. With
-CONFIG_DEBUG_SHIRQ=y, free_irq() invokes the handler once; the handler
-queues cobalt->irq_work_queue with queue_work()
-(drivers/media/pci/cobalt/cobalt-irq.c:173). The unwind then runs
-cobalt_pci_iounmap(), which unmaps cobalt->bar1 and clears it
-(cobalt-driver.c:285-286), and destroys the workqueue only afterwards
-(cobalt-driver.c:746 and :781), so destroy_workqueue() flushes the
-already-queued work after bar1 is gone.
+On Tue, Oct 27, 2026 at 02:42:13PM +0100, Loic Poulain wrote:
+> However, any dma_buf exported via fastrpc_dmabuf_alloc() stores a raw
+> buf->fl pointer without holding a reference on fl. If the dma_buf
+> outlives the device fd (e.g. passed to another process, or simply
+> released later via delayed_fput), the dma_buf .release callback fires
+> after fl is already freed.
 
-When the flushed cobalt_irq_work_handler runs after the unmap, it reads
-COBALT_SYS_STAT_MASK through cobalt_read_bar1()
-(drivers/media/pci/cobalt/cobalt-irq.c:213), which is an ioread32() on
-the stale mapping, and the read faults. This is reached by unbinding the
-device, which runs cobalt_remove(), or by a probe failure reaching
-err_pci. The oops observed:
+I hit this on an SDM712 phone (Xiaomi Mi 9 SE), on 7.3.7 with Srini's
+"misc: fastrpc: fixes for v7.4" and Shawn's "misc: fastrpc: Keep
+compute-cb devices across channel removal" backported. Stopping the
+ADSP while a FastCV client waits in an invoke with exported dma-bufs:
 
-  BUG: unable to handle page fault for address: ffffc90000900508
-  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-  Workqueue: cobalt-0 cobalt_irq_work_handler [cobalt]
-  RIP: 0010:ioread32+0x32/0x70
-  Call Trace:
-   <TASK>
-   process_one_work+0x5a7/0xcf0
-   ? __pfx_cobalt_irq_work_handler+0x10/0x10 [cobalt]
-   worker_thread+0x30f/0x5b0
-   kthread+0x1dc/0x220
-   </TASK>
-  CR2: ffffc90000900508
+  Unable to handle kernel NULL pointer dereference at virtual address 0000000000000000
+  Internal error: Oops: 0000000096000004 [#1]  SMP
+  CPU: 2 UID: 0 PID: 6785 Comm: kworker/2:7 Tainted: G           O        7.3.7-sdm670-gb65b5a2fdccf #9 PREEMPT
+  Hardware name: Xiaomi Mi 9 SE (DT)
+  Workqueue: events delayed_fput
+  pc : fastrpc_release+0x30/0x6c [fastrpc]
+  lr : dma_buf_release+0x40/0x9c
+  Call trace:
+   fastrpc_release+0x30/0x6c [fastrpc] (P)
+   dma_buf_release+0x40/0x9c
+   dentry_kill+0x118/0x278
+   finish_dput+0x14/0xa8
+   dput+0x38/0x3c
+   __fput+0x18c/0x2dc
+   delayed_fput+0x44/0x58
+   process_scheduled_works+0x1a0/0x308
+   worker_thread+0x29c/0x3c8
+   kthread+0x10c/0x12c
+   ret_from_fork+0x10/0x20
 
-Drain the work before bar1 is invalidated: in cobalt_remove(),
-destroy_workqueue() now immediately follows cobalt_free_msi(), before
-cobalt_s_bit_sysctrl() and cobalt_pci_iounmap(); in the err_pci path,
-flush_workqueue() is added after cobalt_free_msi() and before
-cobalt_pci_iounmap(), leaving the existing destroy_workqueue() at err_wq
-for the earlier failure branches. The work queued by the free_irq()
-spurious call is then completed while bar1 is still mapped. There is no
-functional change on the success path.
+The faulting load is buf->fl->cctx->soc_data in the inlined
+fastrpc_buf_free(): by then both the fastrpc_user and the removed
+channel are gone. In this test the stock 7.3.7 driver leaks the
+in-flight context and the user with it, which hides the bug; it shows
+up once the v7.4 fixes free them.
 
-Fixes: 85756a069c55 ("[media] cobalt: add new driver")
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested on Linux 7.4-rc6 (292ac9b693fa), forensic kernel config with
-KASAN, lockdep and CONFIG_DEBUG_SHIRQ, run in QEMU. The cobalt driver
-does not correspond to a QEMU device, so probe and removal were driven
-against a stand-in PCI device (q35 machine, pcie-root-port, e1000e
-bound to cobalt via driver_override, module built out-of-tree from the
-unmodified sources with cobalt(ignore_err=1)), together with an
-environment stub module: it fakes register read values (kretprobes on
-ioread8/ioread32 for the stand-in BAR range) and widens the teardown
-window (when the second pci_iounmap return unmaps bar1 it requeues the
-work and busy-waits, so the teardown thread stays inside the
-iounmap-to-destroy_workqueue window; the stub only supplies the
-environment and does not modify the driver). With the unpatched module
-the oops below appeared in 3 out of 3 runs; the excerpt is from one of
-them. With the patched module built from the same sources, the same
-test runs to completion with no oops or warning and shuts down
-normally; probe and removal behave as before. The patched module
-builds against the same tree, and scripts/checkpatch.pl --strict
-reports 0 errors and 0 warnings.
+Your patch fixes the oops, but the reference cycle that sashiko-bot
+pointed out is real. hexagonrpcd loads the PD shell into a buffer from
+FASTRPC_IOCTL_ALLOC_DMA_BUFF and passes it as init.filefd, so
+fastrpc_init_create_process() keeps that dma-buf on fl->maps until the
+user is freed, and with the patch the dma-buf keeps the user. Every
+user PD leaks again, about 30 MB each here (MemAvailable -36, -68, -98
+and -128 MB after four CDSP runs; flat without your patch). Gray
+David's "misc: fastrpc: hold fastrpc_user reference for exported
+dma_buf" takes the same reference, so it should leak the same way.
 
-A reproducer is available privately on request.
+The direction sashiko-bot suggested works here. buf->fl is only used to
+reach the channel (fastrpc_buf_free(), fastrpc_dma_buf_attach() and
+fastrpc_mmap()), and with a fastrpc_buf that holds a channel reference
+from allocation to free instead, two ADSP restarts with invokes in
+flight pass without an oops and the leak test stays flat (0, +3, +1
+and +2 MB).
 
-[    3.718335] BUG: unable to handle page fault for address: ffffc90000900508
-	...
-[    3.719742] Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-	...
-[    3.721024] Workqueue: cobalt-0 cobalt_irq_work_handler [cobalt]
-[    3.721313] RIP: 0010:ioread32+0x32/0x70
-	...
-[    3.725378] Call Trace:
-[    3.725501]  <TASK>
-	...
-[    3.725812]  process_one_work+0x5a7/0xcf0
-	...
-[    3.726650]  ? __pfx_cobalt_irq_work_handler+0x10/0x10 [cobalt]
-[    3.726935]  worker_thread+0x30f/0x5b0
-	...
-[    3.727324]  kthread+0x1dc/0x220
-	...
-[    3.728795]  </TASK>
-	...
-[    3.729462] CR2: ffffc90000900508
----
- drivers/media/pci/cobalt/cobalt-driver.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Could you do a v2 along those lines? I'll test it.
 
-diff --git a/drivers/media/pci/cobalt/cobalt-driver.c b/drivers/media/pci/cobalt/cobalt-driver.c
-index ca96cbe4f194..a0c835598746 100644
---- a/drivers/media/pci/cobalt/cobalt-driver.c
-+++ b/drivers/media/pci/cobalt/cobalt-driver.c
-@@ -739,6 +739,7 @@ err_i2c:
- 	cobalt_s_bit_sysctrl(cobalt, COBALT_SYS_CTRL_HSMA_TX_ENABLE_BIT, 0);
- err_pci:
- 	cobalt_free_msi(cobalt, pci_dev);
-+	flush_workqueue(cobalt->irq_work_queues);
- 	cobalt_pci_iounmap(cobalt, pci_dev);
- 	pci_release_regions(cobalt->pci_dev);
- 	pci_disable_device(cobalt->pci_dev);
-@@ -774,11 +775,11 @@ static void cobalt_remove(struct pci_dev *pci_dev)
- 	}
- 	cobalt_i2c_exit(cobalt);
- 	cobalt_free_msi(cobalt, pci_dev);
-+	destroy_workqueue(cobalt->irq_work_queues);
- 	cobalt_s_bit_sysctrl(cobalt, COBALT_SYS_CTRL_HSMA_TX_ENABLE_BIT, 0);
- 	cobalt_pci_iounmap(cobalt, pci_dev);
- 	pci_release_regions(cobalt->pci_dev);
- 	pci_disable_device(cobalt->pci_dev);
--	destroy_workqueue(cobalt->irq_work_queues);
- 
- 	cobalt_info("removed cobalt card\n");
- 
--- 
-2.43.0
-
+Thanks,
+Andrey
