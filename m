@@ -1,91 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796824465;
-	b=3YuEuHQOEyCW8QjNk0thNWND24DlGDZDjQIiFgxkjVfdZ8TVkqBMYwLHpnxqikNdCkmh
-	 mhBZ7HngSplS5LDR/WvFfG0RNUiUjUncq4tDVWGfRCq6+4haV2sfOQh4xIrziN+5Ulpqe
-	 Skny/4iHIJ1LEPAmu1W7BH+GOEfaSSuB9qAxr7gthSnFdbMaSVnb3J9ePVe1b54J+TXd5
-	 HCBLzmAxTkufTIVyGoGDySFuYu4+bXE9+zX7cQlIeGtxIXx9hsYFJoFjVciwnVbCv9vvP
-	 ONBz4O2jqZoklU/ABH5UF8ybV3t12mNugxaM6todI4BzQKANt8YosKExY6yVYddgXqg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824465;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=rCby9iaqWvnu4FqRIpHgD65dFhnYb3BaYZMhyngXUnA=;
-	b=b6lllHBiDHrqvUKPOJkVbDoROPnTM5VUX8m5aZ9pgKnC9Yex9zFIoA+deaVBrqmi3Xcr
-	 kFaI2fpxBUGt61Nch1QV3kgAqnwfGAOkW7JAqNiRKRDtBuJgxgMiPeiF3JCdtopwAlOrc
-	 sCDiBnQ70ZpQod0XKnJDxNe+e+9aqELGRU+MaF4cEZbF1RcrNcRPWuCcEavT/jSgks+VM
-	 2Fhj6ltvEudnYlgTBsqg9BFRXzo3cko4pcp/fXvC8jp/yGsa+E9o77e2vwuEsH8YFoS12
-	 w3jggTHDwxrUK+0N0tIAFtd8X+whIfMXo20zRFrZ9fwTslIzCXn5J6MgQTBSFJ4O2ZA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QzxAGvWf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796824505;
+	b=FMJEcXXLgf4/Q8C9FCNfxylW/YboRBVeXLYTICJcF45Ki57R2Kgep1XAvXWoJKerk75e
+	 cqsA4hbidDcHGGx8akoQhkOC5y/W3dFCEt0oQx1FuH89lDZ3hwbW9HJEJ5ufXee90gzOU
+	 /6YthSw88+fuWX5p9GwPsdrqnKFBWbvnGpr/TpapE3N1CFD7QXONUwbpXTQBv0XJvx6H7
+	 UJcN9Ztk3ia/dFfu3yImdNObYfPWfEtuk4QfNoRRhRrVXz5I5taoh+PCGr0RXHb9AkxFq
+	 PmuDkPjjlKgbGyCQg+/3qqStOHy4UR4bkAkUeE/fed4HZjb8YRy/+lSJfct/YXH4oCQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796824505;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Date;
+	bh=KhB3yFA4gN5/Ko9Kv+mRMX1rdKnNBfrDT1GeYz3b6AA=;
+	b=nQfNuCva5u4kzg8/XvA2Y2Vqlzwz/DCJiGp2YK3BhpA+K9iJWx6kIpJmHwtghXdXQxCO
+	 Y6j/oHRgxDKrHFCCKoahlaNpxkegQQiFdOtNLnD1iNti6M3QvcFvn8hmlDV31js/1p/WM
+	 OiU0zYHOQFjhUd/BjkizXBWzMU6RO9KBoRRuu0kxXUCpdOcOW4mHT/e/205JGK4wlSm2D
+	 om2k6JbmKBsyQ9bL5dLWkLONdeZu03aMmJPad9oLQqeXg7ijVQQQbn0SZYbBC6n1CW2Ie
+	 9g1J1CFq3SZuwM2gLLoNCULDTcSzQhozg5PFAyW9zyu/rTC7Xzv3ykPL2jZXRSKZxWw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQBC1Vlc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90CEE606A31D;
-	Wed,  9 Dec 2026 13:54:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90CEE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DB71E606A330;
+	Wed,  9 Dec 2026 13:55:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QzxAGvWf
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id E45AD202155;
-	Wed, 09 Dec 2026 14:54:22 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796824462;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rCby9iaqWvnu4FqRIpHgD65dFhnYb3BaYZMhyngXUnA=;
-	b=QzxAGvWfsD9x0SzfL+aNuq7oW2xMx2fmBVjeo/+ZH86b/Guq2JBgov0tU7ev4sdf7945lc
-	oYCVWHiOUem6bTBrbXq2oFP5DxmDbP46ntOrZIOuXA76Z7nB/BrK3g4Xq6GFw+VQRDkYFy
-	nunIIpKPXrod/slJOjU0gSza08y6OkoHgYwyNvZs3nf8TYLdZYmmwWsfkzxo85pFG6elso
-	eudjhzwB/QMKrwuD2phTyTck4yBhl5wDp1qTaTi9oz2UydDqYFduidx/hezUWnLDUlL9gZ
-	9Bh70F8QgrnedZclZohJLnv+35cWsjat046dQvlfpr4qO3uuS4DXyMZqaPhHgg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796824462;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rCby9iaqWvnu4FqRIpHgD65dFhnYb3BaYZMhyngXUnA=;
-	b=ECsy6RmYUG3BIpu/HTkKtDxb+x54BSJPxcUtPMB47+hv/twzlSlfDgbeKRzOrsKV+FH8cG
-	j5tn05bBqxFg3ip/rcT9FM/iNaBR08G1Ehgo4IcAzlHDPc8FM7ENDEOFvlD+59TIq6i7f4
-	X56OP9i5yl4wUlrslLVBisFIsDcYoqGJcDG0C+yqcnjW/HCni6bednLXAy7on2j/3R371w
-	ltzfpQRcgpNKmaQnjHss9f1AfT1Sz3SvgEvXOkMVIPPRlKyBPOvju8Qx/rxkSjHMO9PDnl
-	PJB2izE5MV666LAw02epUQMEKybiUGK15oaRmVehjbJL+ofvxwGbYtEA2U3VBQ==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796824462; a=rsa-sha256;
-	cv=none;
-	b=WYYk+poURvD4cDabhanmE7IvW2T9xITGKy+8FAHVVz+VA0SbhctWlGhoLEx9kIWSat3gnS
-	1ij6p2ud1fNAW3mp9iu9F1UqUn24i48UHdiefI5v5c2htViMeAr0JEomiq9IGSO9sTnKB7
-	h5/7XIcM50YThohrzNv+UdFnN8AkPyu137WgQFEB8CAhM151NvNCEczp6pMSeLaTUHkdkI
-	yfkPcwn2PyPVMoTUzrmKHCHdj59k6wpiL3TM9XchdkbbXbN5PLmKMgokE8ZhNfywG4kOBf
-	gUXpwWIYxOlSyJoZFprYUTZVdCiOJUNXHYBeeFl7q1Q9Fdz97heRxXjjH6sbXw==
-Message-ID: <759d0d0f173d5ef0a04284a26e63661178a00c37.camel@pengutronix.de>
-Subject: Re: [PATCH v2 3/4] media: v4l2-jpeg: skip the rest of a
- quantization table segment
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: aiyengar1990@gmail.com, Mauro Carvalho Chehab <mchehab@kernel.org>, Hans
- Verkuil <hverkuil@kernel.org>, Mirela Rabulea <mirela.rabulea@nxp.com>,
- Ming Qian	 <ming.qian@nxp.com>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 14:54:22 +0100
-In-Reply-To: <20261205-v4l2-jpeg-dht-rewind-v2-3-45a4131c9c7a@gmail.com>
-References: <20261205-v4l2-jpeg-dht-rewind-v2-0-45a4131c9c7a@gmail.com>
-	 <20261205-v4l2-jpeg-dht-rewind-v2-3-45a4131c9c7a@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQBC1Vlc
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 44C5E1F0092B;
+	Wed,  9 Dec 2026 13:55:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796824505;
+	bh=KhB3yFA4gN5/Ko9Kv+mRMX1rdKnNBfrDT1GeYz3b6AA=;
+	h=From:To:Cc:Subject:Date;
+	b=WQBC1Vlckgh+PEOxk4TkrbnJ55CVLBIhpZeSNiDNqCLMRN8x5A8xAu6VufVJTp5sT
+	 CVbhIGAUDrPXmijrzy0Lj9VAszd9sc2T3XmeVFwE6uqqzn78eDBHSCqbezmoWasTe5
+	 ReGvyiVuL8GelZCb3beemAvRF8iOXJdGR5ALefF2XiE8KANLGXJViT2E0ZA3W5bv4H
+	 fjFdygVolkc0jGu12rSszLyLUvaxv2xiqxk4HZo5mkpx1hsXYpskYn2DiodZMTJlOy
+	 HonpLHgKmFPD6FdQa791DOfHpD3zFUyOKfEJoKtWK2Gx6zPPeIn871b8/3fWy3pdoN
+	 ttYQIq5xhE/9A==
+From: "syzbot" <syzbot@kernel.org>
+To: syzkaller-bugs@googlegroups.com, Bart Chronowski <immersa.bartosz.chronowski@gmail.com>, <linux-media@vger.kernel.org>, "Mauro Carvalho Chehab" <mchehab@kernel.org>, "Igor M. Liplianin" <liplianin@me.by>
+Cc: linux-kernel@vger.kernel.org, syzbot@lists.linux.dev
+Subject: [PATCH] media: dvb-usb: reject short SU3000 control messages
+Message-ID: <7bb4083a-73d4-444f-a15b-25b936126de0@mail.kernel.org>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -95,38 +53,89 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Date: Wed,  9 Dec 2026 13:55:05 +0000 (UTC)
 
-On Sa, 2026-12-05 at 09:24 +0000, Arun Iyengar via B4 Relay wrote:
-> From: Arun Iyengar <aiyengar1990@gmail.com>
->=20
-> Bytes left in the segment after the last table are not skipped, so the
-> next marker search scans them. A segment that ends in FF C4, for
-> example, fails with -EINVAL.
->=20
-> Fixes: 50733b5b9102 ("media: add v4l2 JPEG helpers")
-> Suggested-by: Philipp Zabel <p.zabel@pengutronix.de>
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-> ---
->  drivers/media/v4l2-core/v4l2-jpeg.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/drivers/media/v4l2-core/v4l2-jpeg.c b/drivers/media/v4l2-cor=
-e/v4l2-jpeg.c
-> index f900e29f9a84d..3951e4b56a32f 100644
-> --- a/drivers/media/v4l2-core/v4l2-jpeg.c
-> +++ b/drivers/media/v4l2-core/v4l2-jpeg.c
-> @@ -470,7 +470,7 @@ static int jpeg_parse_quantization_tables(struct jpeg=
-_stream *stream,
->  		len -=3D pq ? 129 : 65;
->  	}
-> =20
-> -	return 0;
-> +	return jpeg_skip(stream, len);
->  }
-> =20
->  /* B.2.4.2 Huffman table-specification syntax */
+From: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
 
-Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
+When user space issues an I2C_RDWR ioctl on an exposed I2C device
+(/dev/i2c-X) with a zero-length message (msg.len == 0), i2cdev_ioctl_rdwr()
+allocates the message buffer using memdup_user(), which returns
+ZERO_SIZE_PTR (0x10) for a length of 0. When su3000_i2c_transfer()
+subsequently processes the request, it accesses the buffer without checking
+its length, unconditionally dereferencing msg[j].buf[0] for
+SU3000_STREAM_CTRL commands. Dereferencing ZERO_SIZE_PTR leads to a general
+protection fault and KASAN null-ptr-deref report.
 
-regards
-Philipp
+Oops: general protection fault, probably for non-canonical address
+0xdffffc0000000002: 0000 [#1] SMP KASAN NOPTI
+KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
+RIP: 0010:su3000_i2c_transfer+0x1aa/0xfc0
+drivers/media/usb/dvb-usb/dw2102.c:740
+Call Trace:
+ <TASK>
+ __i2c_transfer+0x7bf/0x1fe0 drivers/i2c/i2c-core-base.c:-1
+ i2c_transfer+0x1cb/0x2d0 drivers/i2c/i2c-core-base.c:2350
+ i2cdev_ioctl_rdwr+0x460/0x740 drivers/i2c/i2c-dev.c:306
+ i2cdev_ioctl+0x6a5/0x880 drivers/i2c/i2c-dev.c:467
+ vfs_ioctl fs/ioctl.c:51 [inline]
+ __do_sys_ioctl fs/ioctl.c:597 [inline]
+ __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:583
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x155/0x510 arch/x86/entry/syscall_64.c:84
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+ </TASK>
+
+Commit d2ffc447cabb ("[media] dw2102: add support for Geniatech SU3000 USB
+DVB-S2 card") introduced the unvalidated buffer access in
+su3000_i2c_transfer(). Specifically, SU3000_STREAM_CTRL requires msg[j].len
+>= 1 to read msg[j].buf[0], and DW2102_RC_QUERY requires msg[j].len >= 2 to
+store the 2-byte query response into msg[j].buf.
+
+Fix this by validating msg[j].len against each command's minimum required
+size in su3000_i2c_transfer() before accessing msg[j].buf, returning
+-EOPNOTSUPP on failure.
+
+Fixes: d2ffc447cabb ("[media] dw2102: add support for Geniatech SU3000 USB DVB-S2 card")
+Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
+Reported-by: syzbot+d99f3a288cc7d8ef60fb@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=d99f3a288cc7d8ef60fb
+Link: https://syzkaller.appspot.com/ai_job?id=e7d2daf4-198f-475d-8981-f927ca9f5a56
+Signed-off-by: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
+
+---
+diff --git a/drivers/media/usb/dvb-usb/dw2102.c b/drivers/media/usb/dvb-usb/dw2102.c
+index 4fecf2f96..ad9c0374b 100644
+--- a/drivers/media/usb/dvb-usb/dw2102.c
++++ b/drivers/media/usb/dvb-usb/dw2102.c
+@@ -737,6 +737,10 @@ static int su3000_i2c_transfer(struct i2c_adapter *adap, struct i2c_msg msg[],
+ 	while (j < num) {
+ 		switch (msg[j].addr) {
+ 		case SU3000_STREAM_CTRL:
++			if (msg[j].len < 1) {
++				num = -EOPNOTSUPP;
++				break;
++			}
+ 			state->data[0] = msg[j].buf[0] + 0x36;
+ 			state->data[1] = 3;
+ 			state->data[2] = 0;
+@@ -745,6 +749,10 @@ static int su3000_i2c_transfer(struct i2c_adapter *adap, struct i2c_msg msg[],
+ 				err("i2c transfer failed.");
+ 			break;
+ 		case DW2102_RC_QUERY:
++			if (msg[j].len < 2) {
++				num = -EOPNOTSUPP;
++				break;
++			}
+ 			state->data[0] = 0x10;
+ 			if (dvb_usb_generic_rw(d, state->data, 1,
+ 					       state->data, 2, 0) < 0)
+
+
+base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
+-- 
+See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
+The person who has signed off on the patch is responsible for
+addressing comments.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
