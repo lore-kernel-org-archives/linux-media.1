@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.1
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796800383;
-	b=Kp0cRrTRMDZ2M1ZQ+j2D2mTUHIMWmynQ2Ipz4iXkZUv6FwAa09HBt3p1C9HdYwzpuaRl
-	 n+fTvxOp7n7Kua771lbpJrDag8ntAn6I3Ep1HaL+ge2DcJvzssyY8ry2DT+gRJeRQsHu7
-	 DoenxKJGY7aGEM29PUOwXVvXI1wSmZmmcjynbh/6DavcRthhNrwJWh0g3AmPtOlU51p+X
-	 NVmN2RFJqdEHecjeAOpuxvFcxH7/0WC3MiAxN83GphCuYerSDqDcQFCs8lWt1ZjaK8TO5
-	 hPFsX8xNy7qGqVGDyhVzGlf3o8B5OozaTcCErDd640XA5mZDL7HDFchIOp3bSofO5eA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800383;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ElLjBWgqXzv7Xr3nttpH5poZ/MUaxXJK+K7CJyAlFq4=;
-	b=nrD3UnA9+06Z+117ZBFjPmgRhens7limVM6kYcoS+d0FxCob9OJDzxmYdwclZCq/BvE+
-	 TgVnsZOKxS4tjK4E+rQ4CObJvyOLMLDIF1lT7S3KLaudcF5Y3zHyTWVXrucw8URhJ229d
-	 Wv4hkT+aVCTI0dYuGxEGi/k5K/PDWJwBH3OGxWN0x/aOKKtYPOUFIZqR2z1wVKjZu3lUU
-	 4ljTFhxgFkzSIDVw5DZDHERZZzWwpoYbHoSh/KPIgDYMSqnV9vYYBwcY4GutURV+JHt/C
-	 CRZsjNzQG2yijrh2xKF4KmGcGFTAVCCFYjLT7yBTJ1Dfn+Xr9Za671HcjfdIG8DTLiA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="afgnG/8H";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.1
-Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010001.outbound.protection.outlook.com [40.93.198.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796801328;
+	b=XrmbPjp+XASTthTA0WKItQ7KTFRwujXt7bSF6kpaGnlZJS6fhD3mHiUo9g2WreB8mF1h
+	 TqD5+Ouhszrg1jKJr3DB+ywXfstMYq21oH57ZZIGs8rFdGKX+7hTNoyCShwDBmPYfsfOB
+	 2l+LgiApOeRgffNaX7q6Ogq6VF1AFnCA2lFuGOTmjJl037XUMZLrAztXKJoITxqg+f1hm
+	 jz2zud8zxXJ1T84x+7o+8EWTDJCs9Yu4bZu7Ytlde8Col1L0712lzma2wHUDK25fT54YP
+	 WVb6JAkEPSLtQTLY6xepUmv4FOn5AFLlqZPMDFgbz/CFsRCvU09pAMGB5fMy8fB+mww==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801328;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=6hmSMc/zAozjfZqubU6xEGRYAVdOwnacRoqyHnRVnlo=;
+	b=ikA0gVP8agNjbXd6M76xGZh3go4wJ5EJANbJzxiyUWIe2kjKbet4z5S1SaKiGiN7vBJF
+	 YZRbyHeZbFh0rvXtCV79otBqrXJ5oTbI0MfcGlvEEC5DhuzEQ1fzA1ayeNFsx1DyOjmY8
+	 ZOlF4ZgxuACTZzgsISs75c6ElRdeVnhleaGe3+cFnum2j9wuVLR6O87vL7B+W4PuULlAH
+	 1+kzowe9hMZlP6hvqv6xRtp+7Z4+RRiShYCo52xumasOMJ7kPf9u8E6+fJiyyDImVixn1
+	 kKnwrqHUWnYPrtsmMDcsPToaJGZ1V6hiBpPMMJ9lHAWt3yR2JXgDzQmwCGIYwbA1ArA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="IVkvKhi/";
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29400606A31D;
-	Wed,  9 Dec 2026 07:13:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29400606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4592F606A687
+	for <linux-media@vger.kernel.org>; Wed,  9 Dec 2026 07:28:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4592F606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=afgnG/8H
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SEpL8W0kV3d1NBe5ETyaBHSLAbY4mN8l9w66SkARpVnLp59StVhRJnlWSGAKe4p43Rsmm1gt7sKX6A8oxuZrRQye30jYhxnuTfhCX2wJGBNDX/srM90PskbaTcYXcE/jPm/YzphEQbzXFmnMHHJWkHcaAdoy/o0sgSY0DsnX5oJmZWUR6nF+n2vcjjImhkvZvMt0ptbJYbq60/ko+rxiR5CiZFKTUuWtQV/YqcEan0it6p19QIrJ9YPko2R6UEtkRMC/nXNbszP3gM6EP4F60lvg3AbUVJah6TkcKs9iOshFfQJoT01GvIzvk9vhfDPC1VPVhkOHJsynJp8LGVWehQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ElLjBWgqXzv7Xr3nttpH5poZ/MUaxXJK+K7CJyAlFq4=;
- b=W59zuAfhODdrXhJbPhLPnCG6G7cpNh1mO/jlgYWkEKbMwAz15RDxiVgATmPSVznnty4GpdqKY5kSPv4mQh0ehfPiIfeFtIN953cqageKg/xYBDDYcFdxznLBQ85zGdgdPUWghyPzqePzj9/nhO+gGluI8Ys4vWErR01xzufffYgxlyxtc7QwnrTdf/i91Vs86pvAHUofgk61Mg24ZejuXrBkZw5TaWvj0uJB0mYOwNDkkK1th2OmfUmrCXqOZnbrMu/vrCzh/hd/Qjj02wSIDNRBRyvcK7OWC380zwp8X9+vFFsTK8jHXNOIR2Ye5VAzr9P5A+hyvL1mQ7F+lPJV7Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ElLjBWgqXzv7Xr3nttpH5poZ/MUaxXJK+K7CJyAlFq4=;
- b=afgnG/8HXw4AoscnLvjYQatSFYQmSJ9LJSiVjqqB4+kUxM7He8feLj+uH30CAesSP5udYh7mYYavq5lQLSyfuFULovuALsfELAFxfN7kglGufVLENsslJul1KuwWxiASCdCQyFmv05tqLV/Tq5IEJkqCCHCOnqxQdtCxv3zg3GOby9UqdR2PMpphOz0HWpr0Fi3ZPtvwQs0eeqpaT9a7oRrrg4cbi60YI0UkV5iLk2KMavWuY5ypZGDriGA4Cf3GF7cusQZWxuj1F2z1zBYOA+wcAg5bml6w48X6GMrm5bpU7KwRmCkZus1K1iXchhuXvQzA63xoPXDjG5pCfere8Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV2PR12MB903269.namprd12.prod.outlook.com
- (2603:10b6:408:40f::22) by BL3PR12MB6595.namprd12.prod.outlook.com
- (2603:10b6:208:38e::12) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 07:13:00 +0000
-Received: from LV2PR12MB903269.namprd12.prod.outlook.com
- ([fe80::29c8:652e:e2b0:4dd1]) by LV2PR12MB903269.namprd12.prod.outlook.com
- ([fe80::29c8:652e:e2b0:4dd1%4]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 07:13:00 +0000
-Date: Wed, 9 Dec 2026 15:12:53 +0800
-From: Richard Cheng <icheng@nvidia.com>
-To: mhonap@nvidia.com
-Cc: jgg@ziepe.ca, yishaih@nvidia.com, sumit.semwal@linaro.org, 
-	kvm@vger.kernel.org, virtualization@lists.linux.dev, linux-media@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org, linux-cxl@vger.kernel.org
-Subject: Re: [PATCH v2 4/9] vfio/pci: Refuse ioeventfds at an unaligned BAR
- offset
-Message-ID: <axj-8ISeZ4AIReMA@MWDK4CY14F>
-References: <20261206123843.1727988-1-mhonap@nvidia.com>
- <20261206123843.1727988-5-mhonap@nvidia.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206123843.1727988-5-mhonap@nvidia.com>
-X-ClientProxiedBy: SG2PR06CA0246.apcprd06.prod.outlook.com
- (2603:1096:4:c8::25) To LV2PR12MB903269.namprd12.prod.outlook.com
- (2603:10b6:408:40f::22)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IVkvKhi/
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so324561b3a.2
+        for <linux-media@vger.kernel.org>; Tue, 08 Dec 2026 23:28:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796801328; x=1797406128; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6hmSMc/zAozjfZqubU6xEGRYAVdOwnacRoqyHnRVnlo=;
+        b=IVkvKhi/g0+TMQlA8kX0EUHNpOOWGuAvfqZFa4WIEQp5FXQcGuY3vauqEfJvwb3yB2
+         qA5b1j2QKipywV3iJlirXXp7bDpMrbnEhl92Cb1uQFwhv313GvO49t5tkwnrFYMmZnck
+         IlmzcISxwRT8btD6eFuPnT9+hj338ILggp/ma4Q0mgsMsMm33/6xx9UmVi1lFN4Bb9A8
+         4iWwZPW8W+1Hr42I0yyvAV8GHstgWw3ITxnRnEGPxQkn0kQxir/EXuhtvuw6yr4ZAwgM
+         Py6N5IDzu7CEcfFLVZwzriqpe8w1/q6pXF4mYW36+6ulXjVwqgbfhrP7fTBwdLSYaOsZ
+         5/eQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796801328; x=1797406128;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6hmSMc/zAozjfZqubU6xEGRYAVdOwnacRoqyHnRVnlo=;
+        b=VQXKxx5J52ZuQTnhElWDfe5iMZp8vdMGSfa00KQWvlwuXy8fh9ObyXtIFLVFFOFvQb
+         AG2pu8uFF1Q3+dq+YjUvJROBCOMVFZ7fFHm+YCDk+KM4TMYi/WHqhg6Q80UnRLaD0sut
+         C11VlzhBooPZ+0ZNsl/W3dzeSWEtb+8kCQrW9rtLMlD4ogS3SzyPD0Z7fe0UN37hpWNk
+         NKdq1P4CpoA4c/4JtMYWHJMsSioEYI0tlGMErh16lo62AUPXXqLSE7Ar3i4GruTlXwfz
+         ptdNvkcRGwz/pgLbhhcDB4M+dCsRk/r3MBe4B1grPUsf+uZDXaa0FCji4lJKl5hAO58N
+         sDHA==
+X-Forwarded-Encrypted: i=1; AL+hErEmWzLTBmGXGcwW/IJ7hfw3/IJF5rBW+OZ73LlMwgkZsC5yRx+Hw5F5O6zqr+5ORlBhaDmp4cEhsu/XJw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHRXZbK0hKtuLObELpNkZ+M4qCBWWeh+bTj3pdtxZmaYlITT4L2
+	hHCpe1SD05204yB+ugO2I9RRLySq/UrLuUxc2G7gNmLK2pYgOXetw9Y=
+X-Gm-Gg: AZFdTZdmUKC/Qr8eko9zPE2WO8Gs9GZ8J5oCdQHSA/TV0wHYjkDVQ+DqtE0sjJJqcU6
+	E5AFen8fK9eDambdhSm/vZpHx42wcjQlOmM9Iq36qbVI5VWBDIL7HB/vN3y1Ppxwb6TMx4doNlb
+	9aNSvyAXfLFy6pGjdH+D3oqxVdnmKwueYawW+OtlVMwF/rhMaN78iyah+rb2aH+GXgp0PZ/q9RH
+	nQugpF7OdLYdoqE8Uh7RvD18Ti0DwJ/U6f8tQ9vBU/HEfX4q985SQRJUs7uVKTJhOwRPrEWwimu
+	iCKbAbO4WySUtTLWlYSI+TsGXDiyjz6WjCL9ZM4hd7FufU3oE6EsMz0Q9VaSyLtIOx+8iaxov/t
+	b9ef/YCFoC7uM6XMBp++JrJlk9taiDScsfCihQFDsgXiQ/nh38DPueIDS4bDh5Plk6ZBs3Zd4Q5
+	bHOYogxNCLwJFmQZmLlPFSpMHf5zkb3pw3hGa/yNrWFhUpiqnbMLp5j+lgvbbty3YPI9EmgaPQh
+	+UD0clgSRS+WhicrNOZf4XKYjT5X+MaBXhDwSFvbDhjz+G4MAOanwzCyVBQtlGfsp9PZNPZSzht
+	JB687zb4xtAVh7OPbM62dIqxO8mY/nBUDiUz+PTPdH7EStLHLyoJsBDmE5l00myWU55BSTDea+U
+	9LsG92yydhEwLjA==
+X-Received: by 2002:a05:6a00:2885:b0:8e1:8f12:314d with SMTP id d2e1a72fcca58-8e4fb2cc83emr1874534b3a.20.1796801327456;
+        Tue, 08 Dec 2026 23:28:47 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:b5bd:c7a6:ab1c:a204])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4f88fcef6sm1150168b3a.1.2026.12.08.23.28.45
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 08 Dec 2026 23:28:47 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	Ralph Metzler <rjkm@metzlerbros.de>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] media: ngene: delete I2C adapters and free IRQ on buffer config failure
+Date: Wed,  9 Dec 2026 15:28:42 +0800
+Message-ID: <rc-900-20261201-vc-459-d0712707e067@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -98,100 +98,65 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV2PR12MB903269:EE_|BL3PR12MB6595:EE_
-X-MS-Office365-Filtering-Correlation-Id: e983a5df-ed53-4a70-63ca-08df55c3db57
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|376014|366016|260925021311599003|260925021911599003|56012099006|260925022911599003|261009223027099003|261102123227099003|261021121427099003|261028144727099003|261026140227099003|261022105027099003|261026121527099003|22082099003|18002099003|11063799006|4143699003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	QdQ+BJnE5rw7LTDLk1OmbM+2BvuA8NZu/mpdsYg1eVJWgihX58P0XQ9naiNXRCgd49PnL4KYuz6E+WuSDQzl0qS4pjDBpIgcTH7uaNgXMk0gFYzwIY7o3Ul3qHWDofO7rkzsUJqTip/HyyCZs7JpfDS8XwsPxXNZ3Bh3xeJw/n+F+nuhwjb4vbRxjMwxk1SDA9DeRNf8vrDBTqbS+BeM21nkJlKV18BKEPv0H1CAGN74br2LdQE7+HqEjOFsmeqSY5KUVMWXZEWIUXSWWj3mqnbhyBvhfQzRUMNucpVsQat+V0dN7aJKRuGDgy0ifDuOGo0j9d9GJ0VPybtUV8xi0DzYGOD13HlphPPPvZEc859I48J8ae/8lmfd9UkSN7jfrTtAaVFTbW36ZxbzItgdwbzIfyR0N6uN0sXqusNgqAMxeQWz0WlucxvcZ4PlfhySV380BU9ictoPVmIwc9jsGjyy38/c+8EghKABfhmGM0gQEMeKR2a91L7HL0p9fZedMwRd26LDyd1eFbNaOIsC7khGr+t4mXJi5JuGGSDlsSoR2SiPYHYWgYyU0+Bvs55NNXv/G6id1N9anK7zh4iMAHjio4R/JrVqVOVpSpMcQvfFVc0wRjudgjVzf8w032ADGPkv1eLBUUfwyM+CVLFKhCOtFykfd5klQ1b2n8GiJHc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR12MB903269.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(260925021311599003)(260925021911599003)(56012099006)(260925022911599003)(261009223027099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026140227099003)(261022105027099003)(261026121527099003)(22082099003)(18002099003)(11063799006)(4143699003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?xZarESO9doaxkmRrWYh2Hw5kgn56ShVsuivKX2IkhehOmlJ02ompQOEFHYGe?=
- =?us-ascii?Q?7AKBK4Wv0uMPw2C7TpACYglz6Vg+TOyfnDVAkIp8nfTE7GZXZ7azRbrLUa3s?=
- =?us-ascii?Q?FwA/E2hLlMfzOiX+fh9WDSvG5vb72fxFKuyFduz0md65xi8qiqxTcWJLCNxC?=
- =?us-ascii?Q?/WTYq6nfrquUkYCO0vL6x0kCYH/g5thmV3VPPfTsSezYF78gTMP38OBrj5e5?=
- =?us-ascii?Q?qTaNd9ntCdwos0vZxqwTjqvtH7icS6ri97puRXwOdhysEZ02vpzwBmP+2XA6?=
- =?us-ascii?Q?dO9cMm478Xq4V+41M5O24g0f+/G9WgxIG0oVkCd6lF0USM26WbrxojcE9WAB?=
- =?us-ascii?Q?RmeL/d6GpeyXd6aOJABJEN1IqzI9NPZUq7K6KwqEiT6M6zTvtV2tbtVGWX9R?=
- =?us-ascii?Q?PIQ80wRFwrCOe+3OnQIdtUW5Sscq+7sUA6fjVfC+sRW4yqnll+1CR5Mjoger?=
- =?us-ascii?Q?ShoJBW9k5uvAHwqUjKO4/5kpGhJ/48cHay4KmopLx7RMtlGnwVfMgKkfyW+l?=
- =?us-ascii?Q?nDCnq5s3bkLD169/r5NQl8YcSWcBEC21v7V/LiIJS2Z8LHj7DQEVPB5J9Rn1?=
- =?us-ascii?Q?NpPGZMwSSw9hz4DvUBgFgxTtidfY7WRCcd3At7bVb4ujlt9S+LS1uSndvy7R?=
- =?us-ascii?Q?YKnTdQfp7wUHv/qxH+UQoqSY9kaLiOgiWc1kEUfCJZoVtmvyR94i9el1SS++?=
- =?us-ascii?Q?vDQehWczqh1m+jumRMgsIQTlwbBge2KMDZ0epyvxR4h0tPxXa04GJj+6VSDn?=
- =?us-ascii?Q?40oI+xpt57NofW90YQrChZkoU5huMN1jn0nmHcAzc5T1Tkvwq+khBJ6YZAjw?=
- =?us-ascii?Q?b7PG7cKzScfCHAb2vskjhrIH+luG+LT8Me3igA9rlkIcC/xkjwr8lx+FGHRh?=
- =?us-ascii?Q?BboboguY7QX/FbmS0V2PeFPdZ4pQmJ+pYsvxIhcm2x8m3aVIWJud1NJhjQXO?=
- =?us-ascii?Q?Qc9tg84ozkvEQ6KszcsKzBQSrwBALBPQFrrvY0hRsYJ/+O+EQf9MYhffHFOF?=
- =?us-ascii?Q?Fv0m4aGIKYMctYsO9sE6ZIvXUalFIHrIefyijas+4z2wKw7RPpLL7+rAIdaW?=
- =?us-ascii?Q?pU+ckBzxdOFyj1883QBaSvmnTjRZXvHlXvseiZgxoECXqZai7BRRsyryu1ZD?=
- =?us-ascii?Q?UFsNWRGo8ohXMTSIBHbH78k0lmV0lxq1/8xS+9FZvqLISJ/Hj21xJqxGrEZv?=
- =?us-ascii?Q?JiG3eDZ1FW0wKvle4JdE75F4q4VCfCnQT5KPoma8Y4SeF7Yy8Ng8YuwJjUcr?=
- =?us-ascii?Q?hFNjfF3zjiJDy2qtJr5ZZJCFPcN81kR1sobX/RpostgzZU4Z/eubAsVPfZgd?=
- =?us-ascii?Q?wfWmSRC/yZZlge+Ho+fs7EH29MWSioBCuVDzGST11dDQl46IVF7XgaVKWjc1?=
- =?us-ascii?Q?fLqoQ8tG3uV41+2zSiCzboM2m2k6nb6CKdAJO68Zc8yYJkLVuRkArg2m2wWP?=
- =?us-ascii?Q?t5qOwHPkl5mgwTq86yC3ulwvISGOigIrvf8QSRPBSlXA+imQipJzX8yEj2oD?=
- =?us-ascii?Q?hJd1Uli3VlSm47z04yCbfojKiCwVrPxBNVfCJdlPjOLS+qNbvD1w6YNM6MJd?=
- =?us-ascii?Q?xpdzQFkKgiQrNiZmsbIgO9sFMS8eiphTaYhfYYuYLo7BO7gpIsCpP8ashZ7O?=
- =?us-ascii?Q?ZKYUBmwzbVYndbgRdnesEDd1NyRFwXJ5O+D0Z9medmkM+0FBLGhvNFSjDBxf?=
- =?us-ascii?Q?68ZXYQ9K8CrUQ+hc6OLZ93281SXJEy9jEgNhtRisfPY5loESBJ564groIl2L?=
- =?us-ascii?Q?mTqRAxIPUg=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e983a5df-ed53-4a70-63ca-08df55c3db57
-X-MS-Exchange-CrossTenant-AuthSource: LV2PR12MB903269.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 07:12:59.9685
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: T9UYl+BBc96/uLpgqVvbSF4aUJccXucw8ieJdKtPX9XXUbiWltbZ33YSpJQEjKYedqg8Awr6F5w0C3eazSFO3g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR12MB6595
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 06, 2026 at 06:08:38PM +0800, mhonap@nvidia.com wrote:
-> From: Manish Honap <mhonap@nvidia.com>
-> 
-> vfio_pci_ioeventfd() does not check that the offset is aligned to the
-> write size, so an ioeventfd can make an unaligned BAR access, which
-> vfio_pci_core_do_io_rw() never does. On arm64 an unaligned access to
-> Device memory raises an alignment fault.
-> 
-> Refuse an unaligned offset with -EINVAL.
-> 
-> Fixes: 30656177c408 ("vfio/pci: Add ioeventfd support")
-> Signed-off-by: Manish Honap <mhonap@nvidia.com>
-> ---
->  drivers/vfio/pci/vfio_pci_rdwr.c | 3 +++
->  1 file changed, 3 insertions(+)
-> 
-> diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c b/drivers/vfio/pci/vfio_pci_rdwr.c
-> index df8848087681..5cd033b78093 100644
-> --- a/drivers/vfio/pci/vfio_pci_rdwr.c
-> +++ b/drivers/vfio/pci/vfio_pci_rdwr.c
-> @@ -414,6 +414,9 @@ int vfio_pci_ioeventfd(struct vfio_pci_core_device *vdev, loff_t offset,
->  	if (bar > VFIO_PCI_BAR5_REGION_INDEX)
->  		return -EINVAL;
->  
-> +	if (!IS_ALIGNED(pos, count))
-> +		return -EINVAL;
-> +
->  	if (pos + count > pci_resource_len(pdev, bar))
->  		return -EINVAL;
->  
-> -- 
-> 2.53.0
-> 
->
+When ngene_buffer_config() fails in ngene_probe(), the code jumps to
+fail1, where ngene_release_buffers() vfree()s the struct ngene, without
+calling ngene_stop(). Both I2C adapters added by
+ngene_start() stay registered with their struct device embedded in the
+freed memory, the interrupt handler stays installed with the freed
+struct as its cookie, and the CXD2099AR client and module reference
+taken by cxd_attach() are never released. Later accesses to the
+adapters, such as reading their sysfs name attribute or registering
+any I2C driver, then use freed memory. The path is taken when the card
+loads its firmware but does not answer the buffer configuration
+command in time.
 
-So we can make sure arm64 alignment issue is good here, but I think this
-applies to all architecture and to I/O port BARs too.
-Where in the spec or any architecture says that unaligned ioeventfd
-that was accepted before should now gets -EINVAL ?
+Add a fail3 label for this failure that releases the CXD2099AR client
+with dvb_module_release() and then falls through to ngene_stop().
+cxd_detach() cannot be used here because dvb_ca_en50221_init() has not
+run yet. The client is released before ngene_stop() because
+i2c_del_adapter() would otherwise unregister it first.
 
-Best regards,
-Richard Cheng.
+Fixes: dae52d009fc9 ("V4L/DVB: ngene: Initial check-in")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+---
+Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y, CONFIG_DVB_NGENE=m (object only, no new warnings).
+Not runtime-tested.
+Trigger: the nGene card accepts its firmware but does not answer CMD_CONFIGURE_BUFFER/CMD_CONFIGURE_FREE_BUFFER within 2 s; the device controls this, and any local user can then read the stale adapters' sysfs name.
+Found with static refcount analysis and LLM-assisted code review; the patch was drafted with LLM assistance.
+
+Guangshuo Li's November 16 patch, "media: ngene: Fix potential stale
+I2C adapter on initialization failure", handles a failure inside
+ngene_start(). This patch handles buffer configuration failure in
+ngene_probe() after ngene_start() has succeeded.
+https://lore.kernel.org/r/20261116-c29ba55625-media-ngene@mail.sdu.edu.cn
+
+ drivers/media/pci/ngene/ngene-core.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/media/pci/ngene/ngene-core.c b/drivers/media/pci/ngene/ngene-core.c
+index db6796240bce..2bd261db5ee1 100644
+--- a/drivers/media/pci/ngene/ngene-core.c
++++ b/drivers/media/pci/ngene/ngene-core.c
+@@ -1691,7 +1691,7 @@ int ngene_probe(struct pci_dev *pci_dev, const struct pci_device_id *id)
+ 
+ 	stat = ngene_buffer_config(dev);
+ 	if (stat < 0)
+-		goto fail1;
++		goto fail3;
+ 
+ 
+ 	dev->i2c_current_bus = -1;
+@@ -1703,6 +1703,8 @@ int ngene_probe(struct pci_dev *pci_dev, const struct pci_device_id *id)
+ 
+ 	return 0;
+ 
++fail3:
++	dvb_module_release(dev->channel[0].i2c_client[0]);
+ fail2:
+ 	ngene_stop(dev);
+ fail1:
+
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
