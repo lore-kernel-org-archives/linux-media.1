@@ -1,95 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796846417;
-	b=GYUyEZ0SSvxYz0quEAEGxrgsFwj9whViaNrrfRHvnJYA80QKvGCtagT5hAsml7qOGahV
-	 jnzmaMbjKxC4+sKNt7/AFheuM1H+UJLp9Yw2T5VOTaMKZhL8P/Fss33WwTrfd1WrKYSl2
-	 Y/wF+wytaXMo+j8eEOc7KZF8necQmouUSy9yoKGUELJklSzpE9VxPQoNRaS2CfTEMmZ3N
-	 ttlaFw1Vt2gqsXkZQ6GP3mK/Y2c4qbdHqg3A27IjmDpREJiSPGKkIOY85UDpkqetCVOOc
-	 JimG8D6N8R2Bqd+kgJ3jEh8nTOuudOTrn69297xuoqaYs6Qcc5ayv1I6DI1/nWrbJ/A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846417;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=q6Jb0Ozp3kw+lC76uozxt69jAMhe1w8oqbQW1/v0kcM=;
-	b=4aM07sjq8rWctqspOvLZWFW18Rw446brGddhrZAXbsyc26hVsVtwcBMzZXH4P3qwQ02C
-	 /8qWlWpJ1JzJBS/oooQcaFtd8wg99xrgq9uHUqzAK1U/jDUHP288C5YLQFSlrA7YHpfoD
-	 YA4LX5HNcF8AiliOMNVb49Clh+bJsTdE0FeNKqJjZ34dNSngoT3Gf/OJKqF89fq1okZK/
-	 FRrPi8TjIaeGSmufmsCLPuJaHp1oUvKPhW7RXrqMkc1xTxrDroODuCqUe+2LICC3IjSfI
-	 oZYJhRsB39xHswhnIPNxLxbIoS0ylTk2c+rbSBhwidSWkh3j3arq1LWPpIfyuuwk+vA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=1a38.nl;
-	spf=pass smtp.mailfrom=1a38.nl;
-	dkim=pass header.d=1a38-nl.20260707.gappssmtp.com header.i=@1a38-nl.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="Z/KvJ9W1";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796848983;
+	b=Wx4+4UwDksPAllp3kDHrvLnG5iKBXapP7MpNZULSNcI9xtOLFlFMP8cdeXnFjCB/oRWM
+	 eQt0PBdTuKPlm09RUCNloESxN9wyknjUlNTOsEjry9M7pDyelMhAU3+A2I6d8x0mVRieA
+	 t9gRD3dw5+x1i4bfEJbZ5mZSLEcIv+eTQcFCC0go1eIc+/etfcuQRIvm+3y7RE2SE5b+f
+	 NdiPBSsTvcRSL7jF2dDcph0IPsauS0eWgsFDpbtPeXvKhVws4eHmBfhqWWgXjrabdsrxy
+	 qTq0k4K6vpFShuIW0jUY0tOSXxnMUxa9JnipRqRApLJFFaCcz1+t/hLjcyZRQ/n6jBQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796848983;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=FbKEvqlE30w9zqaRtPypWaxkjlAf+IssaZnmChGssFA=;
+	b=BXysrTWZrCSljity0qiGkftzeTm43PCKy324L4T0toqpwZJV/ezg9WJIVwIz9tQs+GYk
+	 hPmWBzoQ8rUqfATyfIVdiHDBX9SMFC/H19XWQbCCOTPDtbs+d8h04dhksLlqXYAZyXjbS
+	 Z8SWGMgTXfvXRzEW3O6Q95KQH4G8YccOmdXDUZO3y+2eEd7J+8HBLHijnEmhO8pSr1k3b
+	 kMfC/UMssbOMI03cbF8XgZsa7+qWO50QBRvge/aPNaVls8QcX0IGjJeoJ/BpSelzRwQuM
+	 yXmuZ2qmw8C0QBY7DewyZPAJdH1MmlgLGqqt5la18EDKV6cUAyG2C0Owq/6NlWDKSmg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=I2dXLhuL;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=daYxm4lX;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5087606A31D
-	for <linux-media@vger.kernel.org>; Wed,  9 Dec 2026 20:00:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5087606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=1a38.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1a38.nl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77B1F606A32F
+	for <linux-media@vger.kernel.org>; Wed,  9 Dec 2026 20:43:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77B1F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=1a38-nl.20260707.gappssmtp.com header.i=@1a38-nl.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Z/KvJ9W1
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1a2af4c8d00so2498631c88.0
-        for <linux-media@vger.kernel.org>; Wed, 09 Dec 2026 12:00:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796846416; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Px6pjUyKni7NRYLzWG29N7eYX30s9wmG4oSUFNhjASKlZs8NChOBdiDnsQ8Qm7+AmK
-         aoGkpmI9u8sk0HhIKYBVtVv5MkYBGW2RzCc3i/S+flecSs+b3W1q2i0Qgl9DY5CRD05h
-         mP8NkmnbEP4pTzzZIdFAh8A1dzckcaTAGHPK2SdFv57jPi2SM6Ym2Q3WRLp4cHXZ3DpZ
-         99k0YJRV5GGDksiyxYyoUbrR+7XOVNaq8cDLCWpfe/c5F2mez4O30/qQJaXhRDddG6A3
-         uy30kB7lf1G49YdtL+PosNtqnkTuRhoBN9qgdoWletenfZFVZJzwLIFzzp3PuvmDaUzm
-         dV3g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=q6Jb0Ozp3kw+lC76uozxt69jAMhe1w8oqbQW1/v0kcM=;
-        fh=BHNlE2UqT2Kp8KvAs4hFKA9p36BzPItdULgB9uVIsyk=;
-        b=SE2irubYRE9ZMsFNNxm7VOT+b5WihUuCmOrnBehBCg+7ft6x9TgSdEduQdoLB/MUmm
-         YCQdowNmLaTV3Ihr8p/WVF5i+syJ2UeB53WSyBRJAEONZGZPlPwadMQNbVbrMDfjEu89
-         5rU8Y6bsRoCKOMKguX32hZskR5VNSqS9JbXa+F9MK5JtUbm1VwDheiOfh4WQRpgg6Csx
-         kmeGU94YAxQemKGABauoaLDAWFtdPmCaBNeh/nLFU6XssIAM1pOgvaer2NX/Jbs3Bmvx
-         U+L55u0Gie9NatyPSazyh4KpJgwXKI6bQzpZLaay08IT5ceHoXpmi0FTjiMF8kMV+m2e
-         NLRg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=I2dXLhuL;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=daYxm4lX
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9JXYwX1658558
+	for <linux-media@vger.kernel.org>; Wed, 9 Dec 2026 20:43:01 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=FbKEvqlE30w9zqaRtPypWaxkjlAf+IssaZn
+	mChGssFA=; b=I2dXLhuLVynUzG3JR197oDMqcUAxLvjlx4D9xYRAn6sVs2Yrr4L
+	9edNx16mhSnPj9fmrx3EZXvNArDHC0YFCA3V6b4yCtXLIvKZhadKpL8uTDzaDzyo
+	g39JUtawJuD9KA/bn0aX856t/hx+WJQbb3QNa9aCxhTN2LW6U6gnoZOX+FX9wxqy
+	bODnMS/KsfpZHnAf+35POr74ltNUdQ/rrSIGkFgF+jUEE2Jy3EKfbnrY1IjUgOUG
+	HBqwxticG5q+zS+r11GmTc5BEef4GHozYPX0DIeQ2jZNnukgMbfsrWXZOJVlaTWj
+	Ry/9P+pWs1pBmSabxN0f1cr1SZRrQCCjUWg==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf8xv9sft-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-media@vger.kernel.org>; Wed, 09 Dec 2026 20:43:01 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b45655b428so1522149a91.0
+        for <linux-media@vger.kernel.org>; Wed, 09 Dec 2026 12:43:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1a38-nl.20260707.gappssmtp.com; s=20260707; t=1796846416; x=1797451216; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=q6Jb0Ozp3kw+lC76uozxt69jAMhe1w8oqbQW1/v0kcM=;
-        b=Z/KvJ9W1f8rGBiNmhxFfzDEtf1civAwZaJSPyug6a19ujo7iVzuRAuhr6gBsgwgU/R
-         53WEu0mg630Z5cK35IV1Js9cgRNddV3YNh7Wocrf4nj8HwVr386aan5U49dkOzZhOgB8
-         5Shp6+mSQVSqZlfJwuqjJ8rtml7EVSqDdkKMIxyfMHg8u5kWaqOrFlgfvyW4SWVRd4EK
-         JrbwquHx49DwmcnaYVjjSZhdNICauBYCr8cpBfoMOuTKqI4eaQHHEapxUgHxB+s5UdUq
-         yX5u1d4CsuQrhUEX0nby5uIaXcdwAJcqTYfeghrPWbN43efqDvqpy4p23V5gzYRZL1Mc
-         ODow==
+        d=oss.qualcomm.com; s=google; t=1796848980; x=1797453780; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FbKEvqlE30w9zqaRtPypWaxkjlAf+IssaZnmChGssFA=;
+        b=daYxm4lX0nP7JxIly4gL1vu9inq6LnuAHsAvslFTp+VzAd0ZijMHzcik3S/Zyb6aG1
+         oJFcofkS1psy9z92t0nLpE1bngRipWPfbGV92lqt4P3MGWDMufhatoziXmgi5K92Q89G
+         Wlc9anYtkws3GD9wSgH0dmm+FG9HxDVATkXzAsMKr2ma4kUf78JfeVkd4tADgDbOlwVp
+         00IPxrQerkSJNAlsyNgdbIMb8mKdMF6Br5PkMjYszvMDoaDbnX1yZ1hT/zzj1VbMog1v
+         CRU2cYX4UjEbO5XrFq7v0qVjL8BBasCeGdC91RUto14Mh3DpKZfW0X4lLXEnxZr/r+2N
+         WI0g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796846416; x=1797451216;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=q6Jb0Ozp3kw+lC76uozxt69jAMhe1w8oqbQW1/v0kcM=;
-        b=FX7NmOaYLXVGCi4F68ZL+7eYI2Mxl8ySvVpgW+cUp+44qTV8zxsvYhKWyQCD3l963k
-         53ant5Xd5yfZXWUTYf5+sipX/RdgS3XGo+f5rlnEg/ayWOXqKFNXTMxMMg0Oj7hGzWY/
-         GjG04vPwyEsr8O5HQ4Sgz7YGwKLh+HR5+GzgwgsBpXPoYB7scThBZhuXFl/YaeUjcbQu
-         X/kyU617gkQ7ACNvMMm8rTFxirvDhR3hcsJH2nzE4hnulYC03hGOwQxM5OMq9wsWI2Px
-         5ZjhqCsyvA7hGJiQ37PhiK4YVKQWR2gjcATVhLJBbHeYrLnMW85DPHDsEqvOAJszgHTK
-         FIoA==
-X-Gm-Message-State: APuU4Z/UqmPuCEuc6EAZwBcsSB+StMG/FuTb7PsRMIMUPlml4kGwdIms
-	/iQN8NOQOwp5rjRUW5EjrEX9fFTLsUvUAQxNWgXBYmAn7oUTW1VLUR10RBtHMAap3xFOrts5rvq
-	6Gnwb0uVt19MYADYA1YSudnzkfMWMnWr9Uek9kbF4sBKw3ia3VzKWQ8exNw==
-X-Gm-Gg: AZFdTZfISwoSj8zaa79bg0J8udasNaSjicTvZp3NtXLKpMtXdIKMX2CsYYOmtqOM0/J
-	AEcbAMqPQYMHb8Mw9fz5y9sTWz9rXEi2lBCJfkbIlnHg6JzENrEpzr4hNni0buULKYHEEAiIQGL
-	Owwkna22apWeG34ZKvc9Q7IZHuZ8M0QMa3UXjpyPhIRB0XAkIIVdkZ2n2ciBkZIJLUGZuJXTywO
-	JedIq0ibi+xJYpM+5lKksXnFRlk42kDydQKRQHxrj34VOVqdhrGrKfeeJAvjeMZ5XoYey0jDBQU
-	Ubzjju+N6f7QUe8ze8ZEbeZ27o9Mt+2krRBKnCakUT78E0ebTDDR9PuD2ewDPqxylfNFNw5GVMF
-	ZqdbqhDwuleZIUdqrAeaTnl/zrmskzBg1ZjXD
-X-Received: by 2002:a05:7022:b053:10b0:168:3243:c911 with SMTP id
- a92af1059eb24-1b5fe886811mr3468209c88.37.1796846415372; Wed, 09 Dec 2026
- 12:00:15 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796848980; x=1797453780;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FbKEvqlE30w9zqaRtPypWaxkjlAf+IssaZnmChGssFA=;
+        b=DgWTWBhEOl4Af3EJp0H7P2UZLCt7xF/vbBlb3N88tXqwtk4AeHGF5s29w8leIacAT+
+         kzOXiiZtbGLjnDXbnliLYbQcDyUMBiFAAf6R823wS/F7AZn2AEnWZmgXbzXKC5L6ph9R
+         BdmoLyjQ7jb5fEXODrKIlxHk7IxD8TecM47VsscAopj5QxGkCLm0zIjR9nK/cNOpYQ3F
+         ppqqC15sHY78xLhl2htjCvuw/zw59ZDzkbT/eHl+uY8gvZLk2rGU6n7OxOfZvpYHhDrE
+         Wnc6ZCc0Mjcyp4Dq78OBK4Hx0kLMTG6RnXTK+r3Y70d/HYCHvRwzjDpA/Qkbwd3Ovt6D
+         IKgw==
+X-Forwarded-Encrypted: i=1; AL+hErETnlKuL9RZkflGbK52snn2w0xYn5cZYGIPlmTyAHtida+ofErqft+Pj8wApquPaviq6+gOMi42a41nqQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH7B0zYmUodP3t2eBAQK911bwlA0Dxke+/A1KGIo9PnThtk6rlN
+	e5XNv2gCAUq9NR0+zWffD2TUsRoAtiAMq4czsYTVdxhL5GZz57q7RUNPFx7E/mlUto6rIKM8YVw
+	UlL6y7NJnd85jna35u1PSw0hEuQEtpTxca3hiJW8TwDIQA6GDyRRc0ltFYaC5PuhN+IcnFU7EsA
+	==
+X-Gm-Gg: AZFdTZfW2hlnzGJvaOO+W7egDPSdyw+eHANKllWcC3gjH8Ot1OXBAe9Ud5PNBwJ5yRk
+	JtrjDPAo3LV6xmdmYskC+6+xKENouIY9ZL8PXEt6W2jXls4VMeyjGd24m+Kax5ZcYj27jGTvWr/
+	ZzrChYSX1UPP1mYsi1+gZ6elpqvRqGGNwz7eUi7yaZWDPm+WOMJeqB45O2GWyLoLCFJ7ThXlgYS
+	8vrlGBfnLHuOaJ0FasXRf2WQhtZjCrRpNT1V0hwwv6w+Xp1usgZs5uISs0GUwkrBj2tgLHUR6E8
+	QBf8aW2ltFEZi5yYWOeDjNFUXw26D0ZjEyovwCOIJnJea1uDhlB0X+CgT3opNisXorbEhhvqQRa
+	PJjk6G8sD1Y2b+c7Ek7oxW/Td0jGFr6wKnjASaELDZLE9ZtwoqpaA1zs50zbs/kL8kv0EfA3pMX
+	jFTQSvG+qQRhizNfD4K68PycfRK9W5LvbhRsA13XQAu7hXsv2rVofU++r550a2Dw==
+X-Received: by 2002:a17:90b:180b:b0:3b3:ec88:72a6 with SMTP id 98e67ed59e1d1-3b86f101fb7mr4534645a91.3.1796848980196;
+        Wed, 09 Dec 2026 12:43:00 -0800 (PST)
+X-Received: by 2002:a17:90b:180b:b0:3b3:ec88:72a6 with SMTP id 98e67ed59e1d1-3b86f101fb7mr4534624a91.3.1796848979726;
+        Wed, 09 Dec 2026 12:42:59 -0800 (PST)
+Received: from localhost (c-67-168-198-145.hsd1.or.comcast.net. [67.168.198.145])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8a05273b4sm115577a91.6.2026.12.09.12.42.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 12:42:59 -0800 (PST)
+From: Rob Clark <robin.clark@oss.qualcomm.com>
+To: dri-devel@lists.freedesktop.org
+Cc: freedreno@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
+        =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+        Simona Vetter <simona@ffwll.ch>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        David Airlie <airlied@gmail.com>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        Sumit Semwal <sumit.semwal@linaro.org>,
+        Philipp Stanner <phasta@kernel.org>,
+        linux-kernel@vger.kernel.org (open list),
+        linux-media@vger.kernel.org (open list:DMA BUFFER SHARING FRAMEWORK:Keyword:\bdma_(?:buf|fence|resv)\b),
+        linaro-mm-sig@lists.linaro.org (moderated list:DMA BUFFER SHARING FRAMEWORK:Keyword:\bdma_(?:buf|fence|resv)\b)
+Subject: [PATCH RFC] drm/msm: Add MSM_INFO_SET_CACHED_COHERENT
+Date: Wed,  9 Dec 2026 12:42:53 -0800
+Message-ID: <20261209204253.1158898-1-robin.clark@oss.qualcomm.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -99,65 +135,113 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Sam Burkels <sam@1a38.nl>
-Date: Wed, 9 Dec 2026 21:00:04 +0100
-X-Gm-Features: Aa3M54qDJNs3Y9NIA0ruwhhxGO1BhKquvGxhVKvFbGlovDvmGRvryRzqP943154
-Message-ID: <CAM738iDi-TAMbeckByvC1PfNG3p1FxjM7FTHqC36Sg5vyqW-RQ@mail.gmail.com>
-Subject: [BUG] intel-ipu6: no frames from ov02c10 behind IVSC on Dell Latitude
- 7340 (stream stop time out)
-To: linux-media@vger.kernel.org
-Cc: sakari.ailus@linux.intel.com, bingbu.cao@intel.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA3OCBTYWx0ZWRfX4I7PSanipKMw
+ mHXCfP3be+AIuOwaxDbwALtHSfEakGNwMIzTEwpF/v+EMR6pn2QOb3bcSXBmmgKkwnizSsk9PQz
+ oQ80JMddWDSJiEa/mC4V7hTeHX+VwFU=
+X-Proofpoint-ORIG-GUID: q6NQku8n1bG0W0kepILSO3zd4RsS7LTp
+X-Authority-Analysis: v=2.4 cv=Is6L47/g c=1 sm=1 tr=0 ts=6b19bd55 cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=6Rn/7xRx7Ub4NEhlm8k1cw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
+ a=0cSSGQJJhcA_ldMObm8A:9 a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-GUID: q6NQku8n1bG0W0kepILSO3zd4RsS7LTp
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA3OCBTYWx0ZWRfXxvUmGnbBB/MW
+ M3mlAHhzJGWGKyGaeyWvOjJyvwS8EwoYrMbZpJ0bz9f5jKewnJwp79/hx8n78S/60JxvUDu2GF8
+ soJxcbNCIreQnJsYnXBXbCEDW/QhwsgZdRtEEkzTw3YoAD7XZpeqKZa+X/Try1JpDUFB4gBLiv8
+ xULkOhJBSBnjBN9HlZIsm3GvzLds1/Xr58Qd0biMef7AzAtHRLQ3JVScXMt3d4GVwJeUurrADJb
+ bFV81d1iiP7RXveT5+zva5LNS1xcHGp83Bv2k6IOC8eI8TXXNcUszQLTonI4esbcOmjL6TwUju3
+ c9PIdLmPuqdftVkfH5tHJaRPjY2Bn1qgQ85ZgYDBw1HXET2cEuDrjBopznITcptQEz28wnykqPR
+ qiPSPm89NRoaQbUzauFZL2YFNWqXKk8e02sjCvnuGmifH2dYNUz5MEe8p0MZutiJBfZiv/efAES
+ RnleZSq2xKsCHGpZEzw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 priorityscore=1501 malwarescore=0 clxscore=1015 impostorscore=0
+ lowpriorityscore=0 spamscore=0 suspectscore=0 phishscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090078
 
-Hi,
+Allows for mapping imported dma-bufs to the GPU as cached coherent.
+Restrictions:
 
-The internal RGB camera on my Dell Latitude 7340 never delivers a frame.
-Stream start is acknowledged and the camera LED turns on, but capture hangs.
+1) Only allowed on imported objs.  Otherwise, set the cache policy
+   when the object is allocated.
+2) Only allowed if the obj is not yet mapped to the GPU.  Otherwise
+   it is too late.
 
-Hardware
-  Dell Latitude 7340, Raptor Lake IPU6EP (8086:a75d, hw version 5)
-  Sensor: OmniVision OV02C10 (OVTI02C1, \_SB_.PC00.LNK1), behind Intel IVSC
-          (mei_vsc, ivsc_csi, ivsc_ace)
-  IR sensor OVTI01AS (LNK2) is disabled
+Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
+---
+I don't exactly love this, but I'm also not seeing any better way.
 
-Software
-  Ubuntu 26.04.1, kernel 7.0.0-48-generic (distro kernel, not mainline)
-  libcamera 0.7.0, Secure Boot disabled
+This is to provide a way to implement cl_qcom_ext_host_ptr_iocoherent
+in rusticl.  The scenario is a user/app allocates from the system
+dma-heap (mmap's to CPU are cached), and wants to import it into the
+GPU as coherent.  When the fd is imported into the cl driver, the
+app sets CL_MEM_HOST_IOCOHERENT_QCOM for the host_cache_policy.
 
-Reproduce
-  modprobe -r intel_ipu6_isys intel_ipu6; modprobe intel_ipu6
-  cam -c 1 --capture=10
+Ideally I'd like to know about an imported dma-buf, if it were to be
+mmap'd, is it a cached mapping?  As-is, I don't see any good way to
+determine this.  Ie. if it is a cached CPU mmap, use cached-coherent
+gpu mapping.
 
-Result
-  No frames. Same with raw SGRBG10, libcamera's software ISP and Intel's
-  camera HAL. Same with intel-ipu6-dkms and with the distro's own modules.
+Alternatively we could add something in dma_buf or dma_buf_ops.
 
-Dynamic debug shows:
-  STREAM_OPEN_DONE
-  STREAM_START_AND_CAPTURE_ACK
-  "stream on CSI2-1 with 2 lanes"
-  STREAM_CAPTURE_ACK
-  then no SOF, EOF or PIN_DATA_READY
+Suggestions welcome.
 
-On stop:
-  intel_ipu6_isys.isys intel_ipu6.isys.40: stream stop time out
-  ivsc_csi intel_vsc-92335fcf-3203-4472-af93-7b4453ac29da: failed to
-switch CSI2 link: -4
-  intel_ipu6_isys.isys intel_ipu6.isys.40: stream close time out
+ drivers/gpu/drm/msm/msm_drv.c | 18 ++++++++++++++++++
+ include/uapi/drm/msm_drm.h    |  1 +
+ 2 files changed, 19 insertions(+)
 
-In some runs, but not all:
-  intel-ipu6 0000:00:05.0: too many consecutive IRQs
+diff --git a/drivers/gpu/drm/msm/msm_drv.c b/drivers/gpu/drm/msm/msm_drv.c
+index f7a0d43cd06b..e9c533b7bf16 100644
+--- a/drivers/gpu/drm/msm/msm_drv.c
++++ b/drivers/gpu/drm/msm/msm_drv.c
+@@ -662,6 +662,7 @@ static int msm_ioctl_gem_info(struct drm_device *dev, void *data,
+ 	case MSM_INFO_GET_IOVA:
+ 	case MSM_INFO_SET_IOVA:
+ 	case MSM_INFO_GET_FLAGS:
++	case MSM_INFO_SET_CACHED_COHERENT:
+ 		/* value returned as immediate, not pointer, so len==0: */
+ 		if (args->len)
+ 			return -EINVAL;
+@@ -742,6 +743,23 @@ static int msm_ioctl_gem_info(struct drm_device *dev, void *data,
+ 		ret = msm_ioctl_gem_info_get_metadata(
+ 			obj, u64_to_user_ptr(args->value), &args->len);
+ 		break;
++	case MSM_INFO_SET_CACHED_COHERENT:
++		if (!drm_gem_is_imported(obj)) {
++			ret = UERR(EINVAL, dev, "only allowed on imported buffers");
++			break;
++		}
++		// TODO scoped_cond_guard().. but kinda need cleanup for drm_gem_object_get/put()
++		// for that to work
++		scoped_guard (gem_lock, obj) {
++			if (!list_empty(&obj->gpuva.list)) {
++				ret = UERR(EBUSY, dev, "not allowed on mapped objects");
++				break;
++			}
++			struct msm_gem_object *msm_obj = to_msm_bo(obj);
++			msm_obj->flags = (msm_obj->flags & ~MSM_BO_CACHE_MASK) |
++					 MSM_BO_CACHED_COHERENT;
++		}
++		break;
+ 	}
+ 
+ 	drm_gem_object_put(obj);
+diff --git a/include/uapi/drm/msm_drm.h b/include/uapi/drm/msm_drm.h
+index 3d363f12f66a..9de5561d051b 100644
+--- a/include/uapi/drm/msm_drm.h
++++ b/include/uapi/drm/msm_drm.h
+@@ -187,6 +187,7 @@ struct drm_msm_gem_new {
+ #define MSM_INFO_GET_FLAGS	0x05   /* get the MSM_BO_x flags */
+ #define MSM_INFO_SET_METADATA	0x06   /* set userspace metadata */
+ #define MSM_INFO_GET_METADATA	0x07   /* get userspace metadata */
++#define MSM_INFO_SET_CACHED_COHERENT 0x08  /* see commit msg */
+ 
+ struct drm_msm_gem_info {
+ 	__u32 handle;         /* in */
+-- 
+2.56.1
 
-I saw no CSI-2 receiver errors, but the journal reported lost messages, so
-some may be missing. Forcing sensor runtime PM to "on" made no difference.
-
-Possibly unrelated
-  At boot: Direct firmware load for intel/ipu/ipu6ep_fw.bin failed with
-  error -2. Reloading the modules later loads it fine.
-  The log also has "GPIO type 0x02 unknown".
-
-I have not tested a mainline kernel. I can provide full logs and the DSDT,
-and can test patches.
-
-Thanks,
-Sam Burkels
