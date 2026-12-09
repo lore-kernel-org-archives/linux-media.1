@@ -1,47 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.19.78.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.19.78.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796802749;
-	b=WMDshPTqTCsR+Q1qZImH84U8da2esizZhpDz08krKJQ5NMu8KxgVm84QN+puoEs0X7Wt
-	 393uOJtBrGJGVV2lfsUCbS+FC5gIDll0xhXeImM1ZYkMN2TF3PpZ2UaqtSgPcGdzJmP6v
-	 dycu/ympy8O+CcChsIaFEM+9kxGb4XbsclzmQfP2CaWJG3kNiiUMQU8ephU9UOB+wT1mr
-	 kkhRlLmQGaYyydPpBzSuak5aK+U5AoFECe55D/bovynO7eS0k3AiBhhC9sLRosl6YosKd
-	 WsqvVRtggI+ASWBGhkVWsv+F96AuTj9frv1oVBuilrKE7D+h5TjMyEOfgLLnPyLtvIg==
+	t=1796802904;
+	b=vGXUtZfhVaJsodN20RbnxoQGV3kgJWwdjqaF9dRQYvc5ynIWCgg+ALfIe0htFRNRMoRT
+	 2dCakFKkKZ38OgG2njMkAmblfMqZu48fplPaGhpO87PUM+F35NKSkB4lm+4bdMEy0qGI1
+	 xAtlpokHbByuxVIOqGeeYfvuOg0GWAEZuQ+5qakOElNmmWBg48tk94QIehof+1uMOh7D1
+	 uzWa4IiujoCWAfS3Lc9mTG8APMmotgrzc9j56twj8QfO0BJ9/v0GWrfkwVOQlzTP55Z5Z
+	 WYOY4379nOQ1dqH7eykFxFKOgnV6lHVCHJhrgVK8mAfvr11us8mQLwf1HJxo+3yHZ5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796802749;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802904;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Spam;
-	bh=+cP6oT0+RfTYX1i0cn9yeKqReZmNEoJxk4gsMJSJSQk=;
-	b=tjxm74SVbuwSEfdSSxsKv4IZ3FKfXk5macD0w3WkG6EjqPHQfTS6f0heVHTEmq8g8j+4
-	 y3lAgUiurbfBpwF0gmwKhZd9uQ6Sa9osLRcaFzzmgqWXk9pjAIgKhVHnZoFadnqr2Psl1
-	 yiLDcT1Z7Em0zz5inU+1MnwdvJ4L+q51D+MjLMy4fWONyZo0Fp0WuHandLFOTz82uxe24
-	 14iTgVwEUaPgTJyfQno/49WU6W5RTKVIY29hKjkvN4sAYf6CrZX4wIKoHGmsz6ypPJsDM
-	 rSZuay7ixVk25bwssAXpMxAqdKqKB8IgWPk1utSoJOtljm+5cX1p7z4x1aLXyVGXWmg==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Spam;
+	bh=SPz4+RyhjYDHWUJLkopMRjqM35+InuySks0cFY0brvM=;
+	b=JnLK9ZVxorIw9wyQmfHSbT0u5K2BP4P10e7jRcPz1dqGt3C/4K+Z3jRpVzpbZy72r5Y0
+	 YtvgSoTjk6vinjjiIn7gjJTIoaRgxNJjGh2Eg8mVENUn0aUZnS0lkjg7Zv+Grs5MvNauh
+	 i59q9cx8LqsxqhyUnFcxmW/RXx3mM45aNCKcHpcEoNt2sWhWFggEJKHxQlbRuaVgEGAXq
+	 H3htrCxycpbdi2NyoG3HjbfZ6CDtXdg0BJz/R8eauwTCQXJfY6ud6tk6TXHVucr0alu1x
+	 EJ/jwKdJegZkXptIb5KzeElvSTr4oGWxVEAHzAJEYb4Xs0No0QLxNTMqYqWzNIdiKOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rambler.ru;
 	spf=pass smtp.mailfrom=rambler.ru;
-	dkim=pass header.d=rambler.ru header.i=@rambler.ru header.a=rsa-sha256 header.s=mail header.b=FkJ19YC5;
-	arc=none smtp.remote-ip=81.19.78.119
-Received: from carlos8.mail.rambler.ru (carlos8.mail.rambler.ru [81.19.78.119])
+	dkim=pass header.d=rambler.ru header.i=@rambler.ru header.a=rsa-sha256 header.s=mail header.b=oaBbW8zn;
+	arc=none smtp.remote-ip=81.19.78.108
+Received: from carlos2.mail.rambler.ru (carlos2.mail.rambler.ru [81.19.78.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A04FF606A31D;
-	Wed,  9 Dec 2026 07:52:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A04FF606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8F60606A32F;
+	Wed,  9 Dec 2026 07:55:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8F60606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rambler.ru
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rambler.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rambler.ru header.i=@rambler.ru header.a=rsa-sha256 header.s=mail header.b=FkJ19YC5
+	dkim=pass (1024-bit key) header.d=rambler.ru header.i=@rambler.ru header.a=rsa-sha256 header.s=mail header.b=oaBbW8zn
 Received: from localhost (localhost [127.0.0.1])
 	(Authenticated sender: minimumlaw@rambler.ru)
-	by carlos8.mail.rambler.ru (Postfix) with ESMTPA id A90C331C9966;
-	Wed,  9 Dec 2026 10:52:20 +0300 (MSK)
+	by carlos2.mail.rambler.ru (Postfix) with ESMTPA id 293EE1754298;
+	Wed,  9 Dec 2026 10:54:56 +0300 (MSK)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rambler.ru; s=mail;
-	t=1796802740; bh=+cP6oT0+RfTYX1i0cn9yeKqReZmNEoJxk4gsMJSJSQk=;
-	h=From:To:Cc:Subject:Date;
-	b=FkJ19YC5wpVEky3WqRPz1nS/8hpOAgbYhp4yZzjErZlA41ePEJ5ltWyU5ExODvBHs
-	 KTDNcJB3Bp7CUT7FYVRoLdYrZswMQneMeKLc5ie7MsIty951pZUKR8YtYJtqS3KCxz
-	 OHj3k3L/1gLJ2NTMpaFAElM47eI1VQv0RQzQVM3Q=
+	t=1796802896; bh=SPz4+RyhjYDHWUJLkopMRjqM35+InuySks0cFY0brvM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=oaBbW8zn46yz8H/dhs1HXr9rhDCKAcx9EiZaoY/xeYFoZYGqg15aIEuBttahPlJaa
+	 geIl3sylj+U2l+8HqOPx1gQTelBzmAkxvJV5i25bbdb6TyfhMbB8P1gG7ivP/4WIgB
+	 z9/myz93j2j2tPoU0WBHLQa9WCJ7VvzHKGnBWn4c=
 From: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
 To: Mehdi Djait <mehdi.djait@linux.intel.com>,
 	Michael Riesch <michael.riesch@collabora.com>,
@@ -51,10 +52,12 @@ Cc: Heiko Stuebner <heiko@sntech.de>,
 	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	"Alex A. Mihaylov" <minimumlaw@rambler.ru>
-Subject: [PATCH 0/2] media: rockchip: rkcif: fix MIPI stream stop deadlock and RAW8 16-bit width
-Date: Wed,  9 Dec 2026 10:52:08 +0300
-Message-ID: <20261209075211.77450-1-minimumlaw@rambler.ru>
+Subject: [PATCH 1/2] media: rockchip: rkcif: remove unused subdev state lock in rkcif_mipi_stop_streaming()
+Date: Wed,  9 Dec 2026 10:52:09 +0300
+Message-ID: <20261209075211.77450-2-minimumlaw@rambler.ru>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261209075211.77450-1-minimumlaw@rambler.ru>
+References: <20261209075211.77450-1-minimumlaw@rambler.ru>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -67,29 +70,40 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Spam: yes
 
-This short series fixes two issues found when capturing packed YUV422
-(UYVY) video over MIPI CSI-2 on RK3568 (using dw-mipi-csi2rx and an
-ADV7280-M decoder):
+rkcif_mipi_stop_streaming() is called directly from the hard IRQ handler rkcif_mipi_isr().
+Calling v4l2_subdev_lock_and_get_active_state() inside it acquires a mutex in interrupt
+context, causing a deadlock on stream stop. Remove the unused state lock.
 
-1. Remove an unused v4l2_subdev_lock_and_get_active_state() call in
-   rkcif_mipi_stop_streaming(). Since rkcif_mipi_stop_streaming() is
-   invoked directly from the hard IRQ handler rkcif_mipi_isr(), taking
-   a mutex there causes a deadlock on stream stop.
+Signed-off-by: Alex A. Mihaylov <minimumlaw@rambler.ru>
+---
+ drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c | 5 -----
+ 1 file changed, 5 deletions(-)
 
-2. Scale the capture crop width in RKCIF_MIPI_CTRL1 by (depth / 8) for
-   RKCIF_MIPI_TYPE_RAW8 formats. Packed YUV422 formats use RAW8 mode
-   where VICAP counts line width in bytes rather than pixels, which
-   previously truncated the right half of every captured line.
-
-Tested on an RK3568 board at 720x576p50 (UYVY).
-
-Alex A. Mihaylov (2):
-  media: rockchip: rkcif: remove unused subdev state lock in
-    rkcif_mipi_stop_streaming()
-  media: rockchip: rkcif: fix capture width for 16-bit RAW8 MIPI formats
-
- .../media/platform/rockchip/rkcif/rkcif-capture-mipi.c | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
-
---
+diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
+index bc9518f8db5..7619a0405d3 100644
+--- a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
++++ b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
+@@ -779,11 +779,8 @@ static int rkcif_mipi_start_streaming(struct rkcif_stream *stream)
+ static void rkcif_mipi_stop_streaming(struct rkcif_stream *stream)
+ {
+ 	struct rkcif_interface *interface = stream->interface;
+-	struct v4l2_subdev_state *state;
+ 	u32 int_temp = 0, int_mask = 0;
+ 
+-	state = v4l2_subdev_lock_and_get_active_state(&interface->sd);
+-
+ 	rkcif_mipi_stream_write(stream, RKCIF_MIPI_CTRL0, 0);
+ 
+ 	int_mask |= RKCIF_MIPI_INT_FRAME0_END(stream->id);
+@@ -798,8 +795,6 @@ static void rkcif_mipi_stop_streaming(struct rkcif_stream *stream)
+ 	rkcif_mipi_write(interface, RKCIF_MIPI_INTSTAT, int_temp);
+ 
+ 	stream->stopping = false;
+-
+-	v4l2_subdev_unlock_state(state);
+ }
+ 
+ static void rkcif_mipi_set_crop(struct rkcif_stream *stream, u16 left, u16 top)
+-- 
 2.56.1
+
