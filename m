@@ -1,100 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796849325;
-	b=jY54jf8U09A+BStX0kcTim6S8Wl+cdKC+ASXrBLtUVYGSXnAO6tWyAQ0E2KqnGg0wIRK
-	 jCOMcXRswjDNuYkVIld5Fmht5H1G7GIRX+fi5OUIDi6MuryyV6GdFMsFkr2gVpMqGTSJC
-	 s3E6bikSenTJ+489SF9ek21jolgKnzmRau6NvkWLJAJhrm2mn5cYL4YSMoijJGSDkwJUh
-	 /DfFKRvLoRHCDO4zCP6p4gNioMZEeyisn5v3LVNWNVFdBa+vXgMDQ2UP1+mlF7CTkqZLI
-	 r6uqrc51ra8OBWnQQRRxvZE5I+6jsUL9O3+p4/sey0HqZpfeu9UEYQ0bezo8HYxgINQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849325;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Jg6eDpF2oXFCa0HS7C6HuhUVDp0PHsyFde+rSq+SC1g=;
-	b=AINvYkmZ4nsJlbzT7b0z9o07bC3kIKKZ8LcoSKVFi58Ko3jwcaNq9ve4CCTLofM/QqKW
-	 u08CyTu8y3L8YvarPrm02z6r00K2QmHjFo5dVF6SL5CWmWN6nxTdMSTq00SSs6UZpov3e
-	 a2hdNQJaWkXoyb1IXFQVJkJmjVOJ7Y/xUp4xQudqgqByc980vXH3pxHR/Po7KZrO1hpl4
-	 TeA01Jch+D6PR7SS7f4oS/FmD05AHAYha1lDFroQ4xHwj3cbPXuU2VQF6Qw4gnyRIHc62
-	 lvAf5RiJ99oq5b5m++m5WkmQwOxHV/ahVnikrToOP6VwY7EIma/dSwkwNahG7T/nz9A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BBvM9cBg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796853024;
+	b=tl2JqyNa/SiZmvWi0DDw3eFUUGbgDo4PaAI45kfsVSRpo4ptrUCDvGLaD0uSKXQDsLIx
+	 wgJLlQLfhEkF7cVWbnm4sUM6BkP9x4tyKiKuFNYrwmrMFkT1odG6v08Xfit16mCRcwhox
+	 mIT6VnIhZPZQRKk3+wlLYJF9pUuzwXucrb8/jYfUVLjT779kStkQKwAIxLPeowj0prOP/
+	 doPRYK0Mt+y/RhPyqy2L4YyKqiWHxYmzCpYXaU3DlJ/jyt1aVO5EdF1GpOOm9105EVRGD
+	 RJmA0QZVAS+Ci46V2IHSfJcoS/rht8cKH5gl3ZkChGNwMoUhalD0xoHNQRkhBQpYpTA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796853024;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=2qPodMeMmIfMZJU01LrbKq+ydlqRa0u8b1oTKOrWPgY=;
+	b=DNccSG4XNA5SxF/OXfkiUoAQOPhTMAeo2jOHrRv3sv8SoKl9sW4iRvlznZhfDoWeYr24
+	 hFOxcJWypaHp5AKB1f9UTzw7fs42YmwbAxRwOYPyBUWT8TNgN13wQjy2w6Eens3whDyLU
+	 w5RDpuUv8Bg4gc7u+/5JaLlfAxduPmXB2tQOc7aB9YFOZAkUObUEGVW9mzaA3aKkh/Bze
+	 m/QAqkGNnda/yTBFO7ll7l2BUIIBM+dx9kjUu4wLx9j1Ksqt82Syuj4GIhcJLcFIegVcX
+	 8CDH4xnnjRwj0lJj8YUOWwpxt/InWrElBhpFbbMbFN9JuocWXlOhFo3IcXSLwkFO6MA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TIpcvZW2;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 192E1606A32E
-	for <linux-media@vger.kernel.org>; Wed,  9 Dec 2026 20:48:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 192E1606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CA96606A31A;
+	Wed,  9 Dec 2026 21:50:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CA96606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BBvM9cBg
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5254be2db9so13526766b.3
-        for <linux-media@vger.kernel.org>; Wed, 09 Dec 2026 12:48:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796849322; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Xg16GhEe75NX3CY6CMseM6LBHlQXkDhu2RZiqUD0bao+0XdwIcal7nIlRzj9t1GaHF
-         c7VLtv11vW11wxMpLEPdhdukKrTtdy4PksASpwsh85kkKNFgNLgk+PfGSXihBwLA6f0G
-         pZTNGhwKKfhuRYrGu0sQYOm/6u8YyOIeJfOgGNpMZ9lJafG8jzfsUZzQaoT4o/eJNr/p
-         2mIvwYEEVQxFP7uvWrHDmyL/qHBqrJgSvr0hvjYgdZ+dDQj+SdyGZy5YeSgUPFpLywpI
-         YlUynb+IwIZSGXvM1rccldv1gl31VqNeVrDoT0FYCGwfYAhPAKHGxrpG29L+ux2B5Bis
-         NoeQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Jg6eDpF2oXFCa0HS7C6HuhUVDp0PHsyFde+rSq+SC1g=;
-        fh=BQRWLczHe+FbgaMvhVYXMuFIaMCCgkyFKtrrlLi6Ejc=;
-        b=FAPO1nZ8REqve4FdoJw3rt6wyfAgPNneSbGfdOzhJqZQi5UPX28BiTSI5vqhy6wLyK
-         eMx2HtO23xG8T9VGsXEYioOKRi8n57zY/BwT2bf7yXj4isvQGdrSpusw7fxW7tbVdP/N
-         jKTNVSfCrJhF/RTJ8YEWAUH6chDYE8d0TrjiC7CI8BmFhgP985GimB6mF+aOk2ZM/P6D
-         bYPn1VNwO2FH0YcIfCn6EdSvdX/ZL4/pjaWBN0tuHO5i3JeLKbKxHpDqejVpjreSR3Iw
-         t38rf/OhnigoQrOAu0/XCh0M4axRJUvA6qklvy3+6mN7U1f9X/vClz/Bg8dBx3ps4zbC
-         R/5A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796849322; x=1797454122; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Jg6eDpF2oXFCa0HS7C6HuhUVDp0PHsyFde+rSq+SC1g=;
-        b=BBvM9cBguhJUlpQXoLBJyJ6xK6i/HGs6eUfVsNmkiB98jVlF/3KFcecWfA+WF+wiv0
-         uBnlpjeQZYL7vTA3Qo2R9++WmgeNL3Ikc8gj5TmryI1Wusbq+cWPrD7XElDHU3GgARMa
-         kS2zBNeVpp7+iI7QktO2Gxmv++s7GyjQOIuDv88/RO2rk5VfTLbO4DVUzQshFXIqL+bv
-         /SErKxuAjuEmmo3pqCppTFYaZkQRSwIvOf/QHpqSCS6ZEA5ZgTpBm/Sq7OukTXhw1f47
-         /zxIuduRm83tW8njUdT5uJPqw5uk5BNQqtNmH6gV7uhQnFpQ+xtVsNY51lfTBcYBvpFj
-         TtqQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796849322; x=1797454122;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Jg6eDpF2oXFCa0HS7C6HuhUVDp0PHsyFde+rSq+SC1g=;
-        b=gmg1nLNCD46XNmoTEhvcQAioUm6Nox4JFzNdRNzcJbYRzSQllxIax1oAp7VoJgy9Uw
-         14gYPZdMjxkk30oM15cx+bm2gRXjigqHo5zVs+RJezg9nYiBjgl4A0sskVtrwktePlob
-         RxYzuUGUB7049BiRb9NfTOmelx9C55uT5uYk6JCYWo0FzoPr5EZcXOll6Jm/EjZ8EKJV
-         zrljMXsEkKE2fNK3OfISYYE4gc7EW5lA1noAU2zi206fJnitO9T4ZZMcu4tF6d/O9FdI
-         X4PvpIqnpWZcsBgGFmFLl8x9nGvTvhkWyB3SIn1zmIfup7SWkJaIVIq3W8Kfpd39EPAj
-         OlYw==
-X-Forwarded-Encrypted: i=1; AL+hErH/uVwSmjtyAM3hgpKhyrENvW/SLNZvaTyjFYhbR4AHQg21PqXlSJ+vazgajbZIOX5xz7oETJUVMRIiLQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8pzibAAPO5D9TSYUs4pAHQ2jpdEEOheQqp5D1NT0Vytf5FniSO
-	IhPCfVM66Mp2Vn+Tve6KG5ljW/ayZ6qs4vVQT4fC5l3VjE5aPlBHWfvGuaBJVbXFRswSBNQ03N3
-	sgWHUatyVpYVIGNa2J5g8dic6T3vFiI3B6Oho
-X-Gm-Gg: AZFdTZeM8PZayQhjZc+UwWgX3htTHaaNHEtIezKUDvLJXRceRyFBS3CifxEvuhWinc1
-	Aa5YF0+3vz4PvYpejpE5+6SeCruiI9l2wKT+jvjZD3qBNNp3/s52qkCrgZhaoJcZgLC4e3Ppqt0
-	FAfGkFKblhZ14nxRmGU2Z44GkqMzRW1GLaei6xyOCBWHWFJpPCBityhuz8r4VtfvVel6PNO0xpl
-	v1j8bPyOmt732rGJT9bnWQizWmw3N7CcPSbyidDGQqQG27ye2X7llXvl6QGFidodmhNHXALGsgk
-	WtBUMtXy/JSaO9H1rubuMQma1E7Z73qhWLpiB0UZ4Q+0ltj4BB5ADpfscSVMMyjGdSG1Xk5vwXt
-	VFY6BO8cf2eJ9tFNG8+XZ8gs+Iyyp5sctjsLzlWnkVINdkPo7npuNaq84flZvAx2N61edh8o=
-X-Received: by 2002:a17:906:fa97:b0:c51:8bf:9f22 with SMTP id
- a640c23a62f3a-c559ed4e598mr186187666b.2.1796849322175; Wed, 09 Dec 2026
- 12:48:42 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TIpcvZW2
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7059927cb;
+	Thu, 10 Dec 2026 05:50:21 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Hans Verkuil <hverkuil@kernel.org>,
+	linux-media@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Subject: [PATCH] media: cobalt: Flush queued work before unmapping bar1
+Date: Thu, 10 Dec 2026 05:50:04 +0800
+Message-ID: <20261209215010.1108724-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -104,47 +54,131 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261109-ti-tvp514x-v1-1-151cc74f67bd@gmail.com> <179449196091.359704.1222472038664247368.robh@kernel.org>
-In-Reply-To: <179449196091.359704.1222472038664247368.robh@kernel.org>
-From: Bhargav Joshi <j.bhargav.u@gmail.com>
-Date: Thu, 10 Dec 2026 02:18:23 +0530
-X-Gm-Features: Aa3M54r8850i4SqA_LHY5-1Rkd9booCu0V0Ws2_KyF6iSQxlxtMc6YpTA-07bgY
-Message-ID: <CAOWyW_7J246Oa2HEhRs8b0cNsOGSyo0U=n4y3hFF9GAzhUqmKQ@mail.gmail.com>
-Subject: Re: [PATCH] dt-bindings: media: i2c: ti,tvp514x: Convert to DT schema
-To: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, devicetree@vger.kernel.org, 
-	linux-media@vger.kernel.org, Vaibhav Hiremath <hvaibhav@ti.com>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa25cc9392b03a1kunm4bf59db15f98f
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSEwZVkkfHxpJSkNMHkwfQ1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=TIpcvZW2aBgjzpeMTdmbYTziclBfF+pKvbxKdYsLa4VxAjQqQTtn8GPa0iuDHhTEwBBIfAFltPSxp9LxYK+qsr0dvWkt3VWLrr8mdoK8UsUIrtOB5Wv9RAnZMnsHTp5WoyCh+KcaB4HcOQ1OaAW1kQxqa4FwxENWyCevwlvtbEs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=2qPodMeMmIfMZJU01LrbKq+ydlqRa0u8b1oTKOrWPgY=;
+	h=date:mime-version:subject:message-id:from;
 
-HI,
+In cobalt_remove() and in the err_pci unwind of cobalt_probe()
+(drivers/media/pci/cobalt/cobalt-driver.c), cobalt_free_msi() calls
+free_irq() on the IRQF_SHARED handler cobalt_irq_handler. With
+CONFIG_DEBUG_SHIRQ=y, free_irq() invokes the handler once; the handler
+queues cobalt->irq_work_queue with queue_work()
+(drivers/media/pci/cobalt/cobalt-irq.c:173). The unwind then runs
+cobalt_pci_iounmap(), which unmaps cobalt->bar1 and clears it
+(cobalt-driver.c:285-286), and destroys the workqueue only afterwards
+(cobalt-driver.c:746 and :781), so destroy_workqueue() flushes the
+already-queued work after bar1 is gone.
 
-On Thu, Nov 12, 2026 at 7:29=E2=80=AFPM Rob Herring (Arm) <robh@kernel.org>=
- wrote:
->
->
-> On Mon, 09 Nov 2026 01:10:06 +0530, Bhargav Joshi wrote:
-> > Convert Texas Instruments TVP514x video decoder from text to DT schema.
-> > The legacy text binding marked the port endpoint as required, but
-> > in-tree DTS files omit it. Make the endpoint optional.
-> >
-> > Signed-off-by: Bhargav Joshi <j.bhargav.u@gmail.com>
-> > ---
-> >  .../devicetree/bindings/media/i2c/ti,tvp514x.txt   | 44 -------------
-> >  .../devicetree/bindings/media/i2c/ti,tvp514x.yaml  | 72 ++++++++++++++=
-++++++++
-> >  2 files changed, 72 insertions(+), 44 deletions(-)
-> >
->
-> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+When the flushed cobalt_irq_work_handler runs after the unmap, it reads
+COBALT_SYS_STAT_MASK through cobalt_read_bar1()
+(drivers/media/pci/cobalt/cobalt-irq.c:213), which is an ioread32() on
+the stale mapping, and the read faults. This is reached by unbinding the
+device, which runs cobalt_remove(), or by a probe failure reaching
+err_pci. The oops observed:
 
-Gentle ping on this patch, it has received Reviewed-by from Rob, please let=
- me
-know if this is good to merge or do i need to resend rebasing onto the late=
-st
-tree.
+  BUG: unable to handle page fault for address: ffffc90000900508
+  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+  Workqueue: cobalt-0 cobalt_irq_work_handler [cobalt]
+  RIP: 0010:ioread32+0x32/0x70
+  Call Trace:
+   <TASK>
+   process_one_work+0x5a7/0xcf0
+   ? __pfx_cobalt_irq_work_handler+0x10/0x10 [cobalt]
+   worker_thread+0x30f/0x5b0
+   kthread+0x1dc/0x220
+   </TASK>
+  CR2: ffffc90000900508
 
-Thanks,
-bhargav
->
+Drain the work before bar1 is invalidated: in cobalt_remove(),
+destroy_workqueue() now immediately follows cobalt_free_msi(), before
+cobalt_s_bit_sysctrl() and cobalt_pci_iounmap(); in the err_pci path,
+flush_workqueue() is added after cobalt_free_msi() and before
+cobalt_pci_iounmap(), leaving the existing destroy_workqueue() at err_wq
+for the earlier failure branches. The work queued by the free_irq()
+spurious call is then completed while bar1 is still mapped. There is no
+functional change on the success path.
+
+Fixes: 85756a069c55 ("[media] cobalt: add new driver")
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Tested on Linux 7.4-rc6 (292ac9b693fa), forensic kernel config with
+KASAN, lockdep and CONFIG_DEBUG_SHIRQ, run in QEMU. The cobalt driver
+does not correspond to a QEMU device, so probe and removal were driven
+against a stand-in PCI device (q35 machine, pcie-root-port, e1000e
+bound to cobalt via driver_override, module built out-of-tree from the
+unmodified sources with cobalt(ignore_err=1)), together with an
+environment stub module: it fakes register read values (kretprobes on
+ioread8/ioread32 for the stand-in BAR range) and widens the teardown
+window (when the second pci_iounmap return unmaps bar1 it requeues the
+work and busy-waits, so the teardown thread stays inside the
+iounmap-to-destroy_workqueue window; the stub only supplies the
+environment and does not modify the driver). With the unpatched module
+the oops below appeared in 3 out of 3 runs; the excerpt is from one of
+them. With the patched module built from the same sources, the same
+test runs to completion with no oops or warning and shuts down
+normally; probe and removal behave as before. The patched module
+builds against the same tree, and scripts/checkpatch.pl --strict
+reports 0 errors and 0 warnings.
+
+A reproducer is available privately on request.
+
+[    3.718335] BUG: unable to handle page fault for address: ffffc90000900508
+	...
+[    3.719742] Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+	...
+[    3.721024] Workqueue: cobalt-0 cobalt_irq_work_handler [cobalt]
+[    3.721313] RIP: 0010:ioread32+0x32/0x70
+	...
+[    3.725378] Call Trace:
+[    3.725501]  <TASK>
+	...
+[    3.725812]  process_one_work+0x5a7/0xcf0
+	...
+[    3.726650]  ? __pfx_cobalt_irq_work_handler+0x10/0x10 [cobalt]
+[    3.726935]  worker_thread+0x30f/0x5b0
+	...
+[    3.727324]  kthread+0x1dc/0x220
+	...
+[    3.728795]  </TASK>
+	...
+[    3.729462] CR2: ffffc90000900508
+---
+ drivers/media/pci/cobalt/cobalt-driver.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/media/pci/cobalt/cobalt-driver.c b/drivers/media/pci/cobalt/cobalt-driver.c
+index ca96cbe4f194..a0c835598746 100644
+--- a/drivers/media/pci/cobalt/cobalt-driver.c
++++ b/drivers/media/pci/cobalt/cobalt-driver.c
+@@ -739,6 +739,7 @@ err_i2c:
+ 	cobalt_s_bit_sysctrl(cobalt, COBALT_SYS_CTRL_HSMA_TX_ENABLE_BIT, 0);
+ err_pci:
+ 	cobalt_free_msi(cobalt, pci_dev);
++	flush_workqueue(cobalt->irq_work_queues);
+ 	cobalt_pci_iounmap(cobalt, pci_dev);
+ 	pci_release_regions(cobalt->pci_dev);
+ 	pci_disable_device(cobalt->pci_dev);
+@@ -774,11 +775,11 @@ static void cobalt_remove(struct pci_dev *pci_dev)
+ 	}
+ 	cobalt_i2c_exit(cobalt);
+ 	cobalt_free_msi(cobalt, pci_dev);
++	destroy_workqueue(cobalt->irq_work_queues);
+ 	cobalt_s_bit_sysctrl(cobalt, COBALT_SYS_CTRL_HSMA_TX_ENABLE_BIT, 0);
+ 	cobalt_pci_iounmap(cobalt, pci_dev);
+ 	pci_release_regions(cobalt->pci_dev);
+ 	pci_disable_device(cobalt->pci_dev);
+-	destroy_workqueue(cobalt->irq_work_queues);
+ 
+ 	cobalt_info("removed cobalt card\n");
+ 
+-- 
+2.43.0
+
