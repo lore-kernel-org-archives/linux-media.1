@@ -1,92 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796904784;
-	b=EvVSc8DCloOw9FOcxaRXwluhE5UDDDjIq8Xh8frYqEFA2AlVcueeTAsCwrDBv07W2Jb5
-	 ky/tdlKzLRj569pr3zMcBzayTfppmkDIziH+3KjuTcsenMjza7vAVwkMhZrrPIv2Z1T/w
-	 ciZo4eVC4MvbOnHw1Cbxyx7tFKnHH7ijrrTq8/iIJck0rIdO97wXhauNPAB0/vNrkp/ng
-	 GQZazsI4Xp3ETjUQHHqSTnwFwO3IlNHtHtGogbGzHcOnK9NKKjGKGxsKqpk/0pcd5W4Eo
-	 o8QEUpvYiJaN4TxwQufNg1BY0khf+7ylStyU6MBFyQX9Arl+aA72JaFROK5nuQIJcNg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796904784;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=bPxKfiB5mFQ6C+5H6Ee0KgS6NDauA/ZsQWLyeMKsy1k=;
-	b=etdnaNNKaKauNGmTv5UPMJX2cPLaSkhbUC0p26RlzNOsLbsMX/NPJ2vlgYV4Dc49zoz1
-	 ApRuodNoS9ewLQeZh5rfX0olPrJJxrON0FrKQHiGb6Sn6AtoRV6LrMvgBfedyfzX9vR3i
-	 wGErEUJVoW4Z7JAr7mKJcv5RZgAPJClf+3aWcF1KoHGEdDRjtpK6gXQmxlZ0CzZAQH2LC
-	 WRSsoMD30bqjaWzbtjQxW3lPwYLJ9DgsPpNjnOyiCrb+UQqymNeq0QDfmjWvg7/nIffFr
-	 +Zm6ftXmESooEmTybubmsVaTl7jQweBtnunmgeoodFc9HGLlgwcBq3KCZ+kTaU7vNSw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mt.com;
-	spf=fail smtp.mailfrom=mt.com;
-	dkim=pass header.d=mt.com header.i=@mt.com header.a=rsa-sha256 header.s=selector2 header.b=OZweMWIJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.46
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011046.outbound.protection.outlook.com [52.101.70.46])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796905339;
+	b=bJngtGHi/tC1rM4OtNSqVUEzmw47gCj26z8BWXX3zpRYp7B1ihuqO6ZBflQpRrHUzMzX
+	 zvh9X0ar5oRjuIqW12xn1FKzKhnULWQq41Kr/cCe+1/imxQrsHiDYhIeYWfcRYoQq+7IO
+	 q24g97gdrGlWfwY0+qqNaEL9ITiTFoZL/gYVvzmSyTt7PhCuT4FkRT8U1ZrWkbJiH8GR8
+	 5l/WSPqO8Wpmu1mSNEN1KfJwhUxvoMPtab3NvA5Zz8FQzN9Y9lfgxPIzdWs9goXdfkY5q
+	 xLRtQBTGFuWg5j/+qpm9yEJMynXUaMD3gmVYQjbNfPxnr801E/G7V+b2Bl+hoIsLcxQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905339;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=fXrtoLHbDCM389NIYjfjT2sZMtGMG96iCJxYcfL7pxc=;
+	b=bUVweARyg7fTHJnGn+2Bj9v9Ag11+8nVWtHiY89hXO9MhUIOWDW+UaNQN5V/qodrcRew
+	 6TJs2n6pIN8ST9Ro53RVlDxPkOFr0W+ZcvXnJB7d1DWf06yI/JGL9f5tEcL8m+hhd6o9m
+	 k3OTOGGn8yxwuA4PjfASRvxkaFWjtSz4kxeaBSAL1CuYr/Nfjn+YVbtBTM4Fuavkz8/wE
+	 OyIGJTHys9vYzSAdyrBYxMyfhWx6k2y7plYVgwjwkcWJNtZNHSjqBfQmfec5fzOCVmtNW
+	 1lNPz/owrLfZyg//FMzL2ZirKhvGM1pdtHYUlKFqo4QOzhAkpN7AlnWhK4c0dwj2mtg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XRJX1yw+;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CQPFavfd;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D5D2606A31A;
-	Thu, 10 Dec 2026 12:13:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D5D2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mt.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=mt.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42FDA606A325
+	for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 12:22:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42FDA606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mt.com header.i=@mt.com header.a=rsa-sha256 header.s=selector2 header.b=OZweMWIJ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=i4G86CuxBc4/OSrDRpPopba11l8Jbw+0t9Ky7n7cfRZ+ZbZvOJfgNjqZK8+FgXOaosN8oojdGQZtAQ8U7jpfzHAmirWIXrP2CmKyd0TcekGBuEZNCL5yFOXZlWc4OfnRpWlQSW/kmnoHYYRnlQa657Qbx6kOpCXtn7+ZlcOBsXf2UQVnD2FAs2cpyuqy6kRE6wWDOAOQQ1XOyVcFX5fu6ssxGC44mW+2kygN6phhahEgZvyGsUWtwspy6zOoXmHmVkm9SslbuH3FOKKmKjH8VIidkB7xrSS9LcHp/sUQJP3i95t3qLORW55lzzwtcvQDZS19rF5e47mZI/cG5YsG6w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=bPxKfiB5mFQ6C+5H6Ee0KgS6NDauA/ZsQWLyeMKsy1k=;
- b=VMJKbRiCBFXFvofwVwcDGQ5As6eYpHuUhB2fJxJ9xzRsHhw8vqeRwlVstkhGoztnYkbwMyr5JlDCVaEs9O/ID6gWNLkm5rZqPKj7h/q6zwQm7t8Cag1US3JBORoKShSBftPvWA2a5ayEqeOUnWzov+hVcJgWNCwhOsr0EtkrN8lWGWh9UctYOKL9FG0L+REyS3TBO6UF9M43CaLpc6QJQ9+hPbcvw2BJd3XAbWfh21XfoTXWywnS2iYulK1Ks/aszP/3AuQAUxGx+iSZfnifX5xuk/zm+PKiaUQbKsYEY4XtEQX2T9atoiu4QL7VEeNK2fcYAtD3UtkqA26jgRBK6g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=mt.com; dmarc=pass action=none header.from=mt.com; dkim=pass
- header.d=mt.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mt.com; s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=bPxKfiB5mFQ6C+5H6Ee0KgS6NDauA/ZsQWLyeMKsy1k=;
- b=OZweMWIJGSEp21REn4QxGinb+3qN9mOP+FMyhjNyzXJ2SvNFtFzgS3jolZvgGk3i11u6ylfJZp3RG7mddMsHDECf+GOMsPnR5AaEKL8CpyBuoD80DMa2/z18wwPoe+dDSfuyjg/qJaKBimV/K+Zf8FJrqKFB3Go687ZGPAb/35V07WuYq5ZpnnFbBGX+B0IlE3JDsXkQxvlgwU3PM3gpVK2vM6ZOLnuQqoRm5aLpmu/20xy3k/CfFd0p1wiM7ByJkyZ5ElPw6nkZlnmpkubl3ZTmhzX1BJ0kOD9AWY/Jbj+eshR/tbH9NMZ2PyWyCXMsVa3vfnF1srxNTy2rFfmrnA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=mt.com;
-Received: from MMZPR03MB835777.eurprd03.prod.outlook.com (2603:10a6:190:32::7)
- by DU0PR03MB9730.eurprd03.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
- 2026 12:12:55 +0000
-Received: from MMZPR03MB835777.eurprd03.prod.outlook.com
- ([fe80::cd34:342e:3a1c:c570]) by MMZPR03MB835777.eurprd03.prod.outlook.com
- ([fe80::cd34:342e:3a1c:c570%6]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 12:12:55 +0000
-From: Manuel Traut <manuel.traut@mt.com>
-To: linux-kernel@vger.kernel.org
-Cc: Manuel Traut <manuel.traut@mt.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Kamil Debski <k.debski@samsung.com>,
-	linux-media@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: coda: remove debugfs entry on coda_open() failure
-Date: Thu, 10 Dec 2026 13:12:49 +0100
-Message-ID: <20261210121252.1434599-1-manuel.traut@mt.com>
-X-Mailer: git-send-email 2.47.3
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: FR5P281CA0055.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:f0::17) To MMZPR03MB835777.eurprd03.prod.outlook.com
- (2603:10a6:190:32::7)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XRJX1yw+;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CQPFavfd
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAAJIa12667649
+	for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 12:22:17 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	fXrtoLHbDCM389NIYjfjT2sZMtGMG96iCJxYcfL7pxc=; b=XRJX1yw+aJIvW/Im
+	u0OUL6yjofs2RZwZ9txpzwBDs5C3GXgDCmpbxzmA3CFiISig7u6at18/1L6fO0AD
+	FWPIJnPrVji+i8sQu9/bM32jnd6XOXkH9FFLAh7jBtqntg1HFB+6MqI1rXV3CNaX
+	/F1EYY5wf025o1qM0faDrebCPJAolzyG4GOe4rGRwoO65unIkmeQ17YjNJquieJt
+	nAkqUiJ5mbkSjbSBkqL+Cxy5PukVRVZvr2QNwOaqk/dPTdxK/j6Bh1BpI8E8g+/T
+	GGzno65H3YozoqyeVimEyeu0qozPTk+l6aaqvLt+QS4Xp8YHT6lGF63pcFd2MFQX
+	RxbULg==
+Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com [209.85.217.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jft7s0ddb-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 12:22:10 +0000 (GMT)
+Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7db2b6d1803so1627244137.1
+        for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 04:22:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796905330; x=1797510130; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fXrtoLHbDCM389NIYjfjT2sZMtGMG96iCJxYcfL7pxc=;
+        b=CQPFavfddeayLgqf1ZnaZlL64BBXuM8DRNittGEpJk+eJq3XTLEprKtS9VsjdD0v0a
+         esHrSifujOQ/A4dsqLUktkNlw7hK15yFEcQPbHbTplfrr5vmZ0EWRjaW45CUutTHPVId
+         b8YVDmhBWEFsJh10zOP/yD7hSBYZmjEQHnYY/i6hLX8VKuo6qCWkZA35aAx99FplPxZx
+         8HTnFMaFq27GRR6bwU/A4FNxhtn+CYp6oftCITsSpajQjCRUl8m8Lab4hYEPpm6r7YYG
+         3EisUeN32Dbw6A1b61R2TV0zN52OW2Yf3fLQWAV6XoYhhNPisyQtk6m8BsYJea7EcjEw
+         jfbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796905330; x=1797510130;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fXrtoLHbDCM389NIYjfjT2sZMtGMG96iCJxYcfL7pxc=;
+        b=kGKo7iBAo5GocWDOVC9GBL0g+D6SDUB8oZ3QsW17zX5iSxBbSLMKfJXu+FNTXo4O85
+         /EJWrd/UzPg8CHCcSE79xnlNICuI2cvD+hoHjtue/oDJK9E1eBcXr+fRcsqZ8+1L6BMM
+         ZNhlWMK9cTZJJg9zDogE1JsbEG4/mD6yiF6YaGWSGKl+8hzz1i/FGOqWqkKvJoQriIbS
+         jtYY4aKwUe8uNCwcbtPYvfOdN4x8GD9toLdLMFavHrvqlDs7K+VPMjhOzaIGfiFzNWz6
+         ZRboCGFRRcZxsYojvvAp1C2+5VUavbpoxoqxJL3/IULcDqQXj20PuONnOotVXMjT/yn4
+         6RAw==
+X-Forwarded-Encrypted: i=1; AL+hErHbxwHtI+mr3fB1l/LVld8V/hCFpn9sWcnT/rTth52pAZ5wkXqvJZvvLLrGCS5Obu8Rcq/QIBIWyEXm0Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGSwcITs2p6gQkB9PfWgxS2csDqJ/DCMDB5WpkSLODCWwvQF1Rw
+	EGVfIwdnlffm5nGZMaCxKprGBvVrho4HRuJJt4DifOjTTpGtWbgeFNymLsjCRtPzi/eIk+9lwqQ
+	dUZkCNeGio0IGWgygxYRG5SxZyzO365gOhp3PN/SgUn+XmtyfROxP9SDDmT7PRXdcpw==
+X-Gm-Gg: AZFdTZeAR1oOrg+d6V1nKCLfq32Dgktr42joZQJA85rYw0b88SAUd8BfZcjMsfu3/dO
+	rVg+mCTav3hVQ6DrlKz5y2hO2fQz+3ws2bnTZ7dqkCTrU+p4EmRAZFRttfGxVY69ifGj/wNScLf
+	m3iUHxRJUsAS+xd5Kf0pWpZixuQ78q7263NhbrtzuSxxwYXbv0YoQwcq20K/o03x7XS6VW3RYxs
+	9UF93x8Xsl6zT1aMmPFzIT6ehW6hUozDFraSVW05lQOk/LTmiEuvEOx1Ve8Dx0WEkjHjiL9/eei
+	08Ov6vKo9X4L4zDVh0sCkDZHSXCuR8ujPRxUbtghtVH5V6TZrxNcFZsopvemqbbF1LZKQudtJZK
+	xzD4/EOYg/IZ551+rcpcW4BFpbFMh7Qn3qoDCePyK+b/iGOnh8XLyCXcUoIzJMA9x4T9xIXWD+Z
+	A540t5
+X-Received: by 2002:a05:6102:6d0:b0:7bc:1de3:39b0 with SMTP id ada2fe7eead31-7db4901a781mr3473167137.32.1796905329790;
+        Thu, 10 Dec 2026 04:22:09 -0800 (PST)
+X-Received: by 2002:a05:6102:6d0:b0:7bc:1de3:39b0 with SMTP id ada2fe7eead31-7db4901a781mr3473135137.32.1796905329277;
+        Thu, 10 Dec 2026 04:22:09 -0800 (PST)
+Received: from [192.168.1.73] ([92.247.57.178])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be58f7sm13112477f8f.12.2026.12.10.04.22.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 04:22:08 -0800 (PST)
+Message-ID: <b6b71791-42ec-4aa7-9e44-d7869f6c1045@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 14:22:06 +0200
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -96,97 +116,201 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MMZPR03MB835777:EE_|DU0PR03MB9730:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: fea4d137-01e8-4fd0-8b45-c93bfc69194e
-request-id: 9292c387-1d2b-4d09-47f6-08df56b6ec11
-X-MS-Office365-Filtering-Correlation-Id: 9292c387-1d2b-4d09-47f6-08df56b6ec11
-X-MS-Exchange-AtpMessageProperties: SA
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|19092799006|55112099003|18002099003|10067099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261102130727099003|261028144727099003|261026121527099003|261026140227099003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	NzY3OG6e6mz1nZvLSdTTlWebGhAA816gdJr09XRNEx55Biyv9/wkbSTEo4qqz8YadYdqvSR2Y6QeQRMUkgc6xTm9TAlyk21zEaHKKIA9qjUKZAyMYo8Gry8vzNs2dMYEehTMftvnAb804RhYLSkDjui/9n6ydp0e3KPallpgMLie4gzJ0HKoIzi1/9iFqUGRE/ATY5TSWDHDTGHVUkDFauHXa210omHoHi2+vnj6Pfm+z+AzaCwlilTiSER+jK+NDjgX9YhZohclCFbfw3gD3eM1nHOVdOlpvWrhpIN22/hp/tLCmMUAcBKR91l/fHau5wB2sHGHM1Zn3/B6EVzYnbiNKp5unGSQ85eIPakfTgCKL+nXwBsTxg77FcE3F5+IYWtoTBad9USJI1tRGnUGUIliARX2UJwQnfRMFnn4RjfQHIvwCL6U0xDQCKqdnFn1V8DVVE4nqwQQ08eXhHJzUteCorRC0x8M6CsRWoIazd5Q5cvS+OSiY0JNJ01sSRFPDKFXZweNZYaSGkwhFFmecMWzHCbZY5EBIaFnVcWsxbRBinAghIdRhaJMDMc0Y2YiEYBXmS8pU/rcuODXQPXiMMz9Fn8y+BNc+TrR5YiW0Y4UnQ7w1Tze/cpqn8oc6b/oizS/nxPyzRydyqP2cEBc/+k5Qsb4TmHb17WX9puSFZc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(19092799006)(55112099003)(18002099003)(10067099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261102130727099003)(261028144727099003)(261026121527099003)(261026140227099003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?ZgYvfbJIlYEAvBK90VEuwtqe1wOXn9lGLOt0ZIU27X4GF16FzAeNBkqyz79e?=
- =?us-ascii?Q?fzSvOpl49PTlauNDN54riiQdY//mOZ7L8PXXcDIED/IfUqCPnzYreZscdqVh?=
- =?us-ascii?Q?uiC61ruE6SYVC8YXc02AS6CeV9mHQwawA588U7Q1IJSdV/IsQ4dnb5kLUFM+?=
- =?us-ascii?Q?V3V8oWIAIdkiWxY5ZRG5pkKR3yte2p7knE5uPW6pKtQ/KYcaS6PsaqNiSnm/?=
- =?us-ascii?Q?x2z6mX9pJSGyfPWR3/qtny0SOvtv1y/15STKMKrLLgTOOv7OQ74N/dx7kpPr?=
- =?us-ascii?Q?P78ZoYSXgFK1px0hGg3P36zBsIXak5Vf8It+HGWyhiocAamJ5ScfjnVm86gK?=
- =?us-ascii?Q?oEl5BIhJEYTXtICMaSL9sFONeeJQx/HdzOFP9S8a3UnHS+8kzUTI85IlS7jc?=
- =?us-ascii?Q?vlhW1JoYNnI31S43nFMHi/FTJLlqXEX11JG47PJSyf7BajcysHt4gfPGwOwK?=
- =?us-ascii?Q?myJGvQGnx8ZiuhhpdFn5G1GsUBXRwyq4oaiE2jyWWlu5sEJrg9OTAU/VywcJ?=
- =?us-ascii?Q?FCOXgMjF2CKp1oeV718wLa7GVX87RWnZ0Zw4ou7P20MlkXl09/8A269emvRs?=
- =?us-ascii?Q?5KlfeAogRb4biRIlVC28cxd4cgBOmhf+HsiZpF3bFRNZ2gctiwAP8hi8nThH?=
- =?us-ascii?Q?tOWWddD1SJxP3ZCV1FQPASeYgy9HolHYrmKkiQtaDRwG9jUS3YLJLzDq9VRb?=
- =?us-ascii?Q?EZCTiGd1chlHSOTT4uBeCpdKeBfvsYOoiZYES8e2sI0Q302zeUGJ72lrsu+a?=
- =?us-ascii?Q?twC8LJxzMwOob+a2D+UZB18jtyEtoaZi7+AddFnkmg9M4E/TKnhPeBZV2ICa?=
- =?us-ascii?Q?mf7c3oAdrAAv8r8ARR+Ele92Wg3IvZspn3Yo3mNJiOnj+DfF8md5266SJw58?=
- =?us-ascii?Q?kZMNeSgaXGS8Ap+JyzA2QSeSthECjYvron1BDsyw9nkS8+3QpZrHfZe5Xrno?=
- =?us-ascii?Q?H6UjRjg0eeKlr3zqXjNd2cXnsat/s33UVZIg11VL5K/krXFkP1RhQtgd9mhA?=
- =?us-ascii?Q?hRs+fgxCsqS+xWxBTfPQ0P1cbTmbu3zEkUCjIQLGoDpR8RiCHv63VOVyACTr?=
- =?us-ascii?Q?r/zR0TRIg4PGEH5ezU0OWR7gOTIneLOCYi0T4aYc84Udj/xwqj1urz8Uik03?=
- =?us-ascii?Q?GuWJIEsqYzUuzxAxJpFxaMzq4jakfk41xXr8m5AmNKKlB7aNRzlL8KWvphIB?=
- =?us-ascii?Q?dKIwzQQwS1iBTuNBTI6SIHqmunS+LGloEoCfwZ4/eR45Y3YNdJhOgNO/jkoQ?=
- =?us-ascii?Q?0mdpMxld9pnR6JAQLBXRbmNeDjJf32CyG/bnVGL2NDuFI51jVZc4J8Taw7ny?=
- =?us-ascii?Q?ef513p6o/mZSMsQCB0VoUFW6GbFo2UjipXrsLRWoj9/PARyllrCY4ShI3et4?=
- =?us-ascii?Q?JK0hfZt3Zx/7NXMcxUCTCeAE1dEX12RpeoFwEla8B9Ybz0BdKhQhYt59UIC3?=
- =?us-ascii?Q?IYN6QK+Q5owCmKrF24l0HBZPuMmB9s3dQ6X7MOOBV8F/5tqbLE5GRfd0eNDq?=
- =?us-ascii?Q?MHRQfy0WynDDu9NpT0tGtlDEYPzrWmi7p8VGH21lWjzhH1QxnbC5PbmIjk6c?=
- =?us-ascii?Q?M8aeoWG7qkRG/qFI3+1ArJRkP2CWyYjo9b68YJbxj3nkSVBuaKhT2CutkNoO?=
- =?us-ascii?Q?Rxqy6OKROl9WRxMwHxDGD8L4cnX7ELth9tvNahU6HQy8jps3aT+QO/uE2avg?=
- =?us-ascii?Q?jRhRATlT5kt4yh7b37eH/MRXiUz9Ugn7J9nChP7V/zurR+O+xmwcTAtbEVYs?=
- =?us-ascii?Q?bBgnsS3XKw=3D=3D?=
-X-OriginatorOrg: mt.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9292c387-1d2b-4d09-47f6-08df56b6ec11
-X-MS-Exchange-CrossTenant-AuthSource: MMZPR03MB835777.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 12:12:55.5335
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: fb4c0aee-6cd2-482f-a1a5-717e7c02496b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: mBRQeaqUyOBGF0fD+F6TW/TeWKeSV+6Uqon6T0HmuSVTzpl5R9sKfvaI6ECIn7fgEhDITGMNXqEH40G1atmE6A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR03MB9730
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 02/10] dt-bindings: interconnect: add the Qualcomm
+ SC7280 Titan camera NoC
+To: Bryan O'Donoghue <bod@kernel.org>, djakov@kernel.org,
+        linux-pm@vger.kernel.org, linux-media@vger.kernel.org
+Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
+        abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+        conor+dt@kernel.org, loic.poulain@oss.qualcomm.com,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Prashant Shrotriya <pshrotri@qti.qualcomm.com>,
+        Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
+        Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
+References: <20261204075339.4077387-1-atanas.filipov@oss.qualcomm.com>
+ <b7ved7pbnolHS7_UAHgGQcxq55VpJoHtXggpdqOy4733rJhQfYz5I_O7yNVYuzkpD0lb_IN3T1JXAkaOIOfxgw==@protonmail.internalid>
+ <20261204075339.4077387-3-atanas.filipov@oss.qualcomm.com>
+ <6e65c6bb-7e9d-45a6-925c-50924bf1e9c2@kernel.org>
+Content-Language: en-US
+From: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+In-Reply-To: <6e65c6bb-7e9d-45a6-925c-50924bf1e9c2@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0OSBTYWx0ZWRfX0t8MUYu8fBfo
+ Yu051aWHUsfZakh5CMU9InlaTFm26HRkU2CW/fVZWbSoL3FgTH1x4kPp82UcaDNUyzrogEO2fhQ
+ JnICpmXkdrzR6KZw5QMxsDrTkXEvQXcRkPb3GBVym06sEOPaLEjw0qCmtvyLtHRQbs333STSAWP
+ S2LttfP62wZhFEetdH6WeHxULHnbRpYUwvViYqNOCqSDwcEXI9s2omHZnLJ9VU5rek/PeUGmeDO
+ CBGeeYUAC8LcN8NejjoMHZSSXR1HmqKNMqyD6Q59jEgMjYCqv7nfD2aO44KdIpr3HOgYA5XhIl0
+ 6/Hn7zvUARAS1ShT2v0QJpTfnBI4bSXE085+5Idle/VkPPbx7nUw3mShhOCXnvJI9SmQMLQ91BA
+ kozLT5YBakA1wKqNFckeF1O1nhIjVoSEUEIsjE9Td9fwveFFw6ceFXT50AfYdFHXkwd8aXq7Z/w
+ gFViKP8wlCqftiFIHZA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0OSBTYWx0ZWRfX2fOiGkr/q0+9
+ vD7WUK6nJkBcNjD6Xm89Z+gss6OCYiOX6LPhrazhEBRJCR4y7WXky1kbnSLUV9J5tzwisCo8/a/
+ nFNvWJfiGzbWadhB3GUeVO2SnsRMKFU=
+X-Proofpoint-ORIG-GUID: mBAXqYLYgVZQ06o_5KjqbcXj6GGT1szj
+X-Authority-Analysis: v=2.4 cv=FuaQbGrq c=1 sm=1 tr=0 ts=6b1a9972 cx=c_pps
+ a=P2rfLEam3zuxRRdjJWA2cw==:117 a=ybD9qRDIDfZaXNPQ7Ca20A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=gEfo2CItAAAA:8 a=EUspDBNiAAAA:8 a=w4iBseYOevZNgTq6XocA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=ODZdjJIeia2B_SHc_B0f:22 a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-GUID: mBAXqYLYgVZQ06o_5KjqbcXj6GGT1szj
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 bulkscore=0 adultscore=0 lowpriorityscore=0
+ priorityscore=1501 malwarescore=0 clxscore=1015 phishscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100049
 
-coda_open() creates a per-context debugfs directory right after
-allocating the context index, but the error paths that jump to
-err_pm_get only free the context and never remove that directory.
-coda_release() does remove it, but release is only reached when open
-succeeds, so every failed open leaks the dentry, its inode, and the
-debugfs mount reference taken by debugfs_create_dir().
+On 12/4/2026 1:10 PM, Bryan O'Donoghue wrote:
+> On 04/12/2026 07:53, Atanas Filipov wrote:
+>> Add the Titan camera NoC of SC7280. It is an interconnect provider for
+>> the camera clients, with one node per camera NoC port and one node for
+>> the camera AHB path. Compared to SM8250, it has no GCC camera AHB clock
+>> and no camera core AHB clock, and the camera NoC registers are at a
+>> different address.
+>>
+>> Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+>> ---
+>>   .../interconnect/qcom,sc7280-cam-icc.yaml     | 156 ++++++++++++++++++
+>>   .../interconnect/qcom,sc7280-cam-icc.h        |  21 +++
+>>   2 files changed, 177 insertions(+)
+>>   create mode 100644 Documentation/devicetree/bindings/interconnect/ 
+>> qcom,sc7280-cam-icc.yaml
+>>   create mode 100644 include/dt-bindings/interconnect/qcom,sc7280-cam- 
+>> icc.h
+>>
+>> diff --git a/Documentation/devicetree/bindings/interconnect/ 
+>> qcom,sc7280-cam-icc.yaml b/Documentation/devicetree/bindings/ 
+>> interconnect/qcom,sc7280-cam-icc.yaml
+>> new file mode 100644
+>> index 000000000000..2d8bc60dd3be
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/interconnect/qcom,sc7280-cam- 
+>> icc.yaml
+>> @@ -0,0 +1,156 @@
+>> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+>> +%YAML 1.2
+>> +---
+>> +$id: http://devicetree.org/schemas/interconnect/qcom,sc7280-cam- 
+>> icc.yaml#
+>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>> +
+>> +title: Qualcomm SC7280 Titan camera NoC
+>> +
+>> +maintainers:
+>> +  - Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+>> +
+>> +description:
+>> +  The camera NoC connects the camera blocks to the multimedia NoC and
+>> +  DDR. It has one node for each camera NoC port and one node for the
+>> +  camera AHB (config) path. Clients request bandwidth on paths that
+>> +  start at these nodes.
+>> +
+>> +properties:
+>> +  compatible:
+>> +    enum:
+>> +      - qcom,sc7280-cam-icc
+>> +
+>> +  reg:
+>> +    maxItems: 1
+>> +
+>> +  interrupts:
+>> +    maxItems: 1
+>> +
+>> +  clocks:
+>> +    items:
+>> +      - description: GCC camera HF AXI clock
+>> +      - description: GCC camera SF AXI clock
+>> +      - description: CPAS AHB clock
+>> +      - description: camera NoC AXI clock
+>> +
+>> +  clock-names:
+>> +    items:
+>> +      - const: gcc_axi_hf
+>> +      - const: gcc_axi_sf
+>> +      - const: cpas_ahb
+>> +      - const: camnoc_axi
+> 
+> The last two should probably just be "ahb" and "axi"
+>
 
-The leaked directory also keeps the "contextN" name occupied. Since the
-index is returned to the ida, a later open can be assigned the same
-index, and debugfs_create_dir() then fails with -EEXIST. That context
-ends up without a debugfs directory for its whole lifetime, so its
-auxiliary buffers are no longer exported.
+Agreed, this will be done in v3.
 
-Remove the directory in the error path, in reverse order of creation.
+>> +
+>> +  power-domains:
+>> +    items:
+>> +      - description: Titan top GDSC
+>> +      - description: CX power domain, for the camera NoC clock rate
+>> +
+>> +  power-domain-names:
+>> +    items:
+>> +      - const: top
+>> +      - const: cx
+>> +
+>> +  operating-points-v2: true
+>> +
+>> +  opp-table:
+>> +    type: object
+>> +
+>> +  interconnects:
+>> +    items:
+>> +      - description: config path from the CPU to the camera config space
+>> +      - description: camera NoC HF port to DDR
+>> +      - description: camera NoC SF port to DDR
+>> +
+>> +  interconnect-names:
+>> +    items:
+>> +      - const: cfg
+>> +      - const: hf
+>> +      - const: sf
+>> +
+>> +  '#interconnect-cells':
+>> +    const: 2
+>> +
+>> +required:
+>> +  - compatible
+>> +  - reg
+>> +  - interrupts
+>> +  - clocks
+>> +  - clock-names
+>> +  - power-domains
+>> +  - power-domain-names
+>> +  - operating-points-v2
+>> +  - interconnects
+>> +  - interconnect-names
+>> +  - '#interconnect-cells'
+>> +
+>> +additionalProperties: false
+>> +
+>> +examples:
+>> +  - |
+>> +    #include <dt-bindings/clock/qcom,camcc-sc7280.h>
+>> +    #include <dt-bindings/clock/qcom,gcc-sc7280.h>
+>> +    #include <dt-bindings/interconnect/qcom,icc.h>
+>> +    #include <dt-bindings/interconnect/qcom,sc7280.h>
+>> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+>> +    #include <dt-bindings/power/qcom,rpmhpd.h>
+>> +
+>> +    interconnect@ac9f000 {
+>> +        compatible = "qcom,sc7280-cam-icc";
+> 
+> We have "camcc" so IMO this should just be "camicc" minus the hyphenation.
+>
 
-Fixes: f61c0b148cb4 ("[media] coda: export auxiliary buffers via debugfs")
-Signed-off-by: Manuel Traut <manuel.traut@mt.com>
----
- drivers/media/platform/chips-media/coda/coda-common.c | 1 +
- 1 file changed, 1 insertion(+)
+Agreed. v3 will use "qcom,sc7280-camicc", and the same for sm8250 and
+sa8775p.
 
-diff --git a/drivers/media/platform/chips-media/coda/coda-common.c b/drivers/media/platform/chips-media/coda/coda-common.c
-index 3fe33c4dc6ea7..7edd717112812 100644
---- a/drivers/media/platform/chips-media/coda/coda-common.c
-+++ b/drivers/media/platform/chips-media/coda/coda-common.c
-@@ -2723,6 +2723,7 @@ static int coda_open(struct file *file)
- err_pm_get:
- 	v4l2_fh_del(&ctx->fh, file);
- 	v4l2_fh_exit(&ctx->fh);
-+	debugfs_remove_recursive(ctx->debugfs_entry);
- err_coda_name_init:
- 	ida_free(&dev->ida, ctx->idx);
- err_coda_max:
--- 
-2.47.3
+Thanks,
+Atanas
+
+> Otherwise this looks pretty good to me.
+> 
+> ---
+> bod
 
