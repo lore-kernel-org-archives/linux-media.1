@@ -1,85 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796940204;
-	b=fCWe0exxgtXr+meMiq0LKBT4Ms4AOHGHsfwQ6nlLEZgfvSO1tJwbzNSWqOUw/yrodjVK
-	 ooRUG+bNJqfWc0UAWniDAOHeaTzhT8BEWs4TZeTp7wgLvPPMXi/hJekdbu1DUv2i1mzK8
-	 z1kxZMOuL8MuQi/R4SEb8/SG4JGMHEAecDLbl+/7Lu1PAwQE011gurOCtg6KclD4r5+QG
-	 0Sbbt/Smem/lhNUjGogLE2ovhInfyuK9znlxh5LkMAnnuKf+WXuyp6ufJfDMPlkwqD/Hq
-	 2PrtV20jly+/9Xxg5Js92INlYtpeSA+aG8lerRDnUR81fUAB5WOiZ7PVA4N1vuxUvZA==
+	t=1796941075;
+	b=NOQBwM8CnsEnnZc6W9ecA0QLVLdspT9Wl+EkmdiQGQMtrDR4XHmSlHhK/Rg7HQ0KaheR
+	 foRCRfxLtMrN4ngkkCy1+m9woBsZDyiK4cfOC8gq7XDNV9K1Iro6hRtmbPVBzz0MdCHID
+	 Jh1k4Mqr3C8xcQtko7n1L/A9KSAvC9D99SurZWgJli31Kw7oLn7vswjq7it5BOz12sNvL
+	 6/BoP9tL+Z68pACJDT8nq7wACeil5ISzoxSCd447l/vmdC9FIbGARtVhMIT4jlUjEyzle
+	 Jge8mLgzCDAg8M2WhrV0OlEw/U60spJu1TRFaVKphnVXK9AnTUR0VHzVL1rzhZTzA8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796940204;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=spFDBQPS64f6TH8sg1D+heOmmSPjaDqEd7fXZnE++mY=;
-	b=5cHass1FuJwjAlk4DQt2/p//6GiKHYzcTEEk0S4X2IHqht39/XVgJVe1U1AiFDNkR/LC
-	 n3zzTemj9sdSzmYmknGhU0fqC7nJhxPcYTTjo/+hg5htKuq9zyA7heX6xrGqxOh71P/eS
-	 czx3QcP1JVckFGE7PN2OdijkkoeEG0+d5jp2cNMgnvqhtivtnPRRSXxOWwDktjR9I5Q1N
-	 EZTNo5r4tyLKK+qY+LDc/+aiFqxHsoWDsYh0USSxFbAzpQj9Wgc05+CDZAgDwnDnVYLSF
-	 0FZVdrCivecUWKwszMaEJeSD3i5aU2zmg/zyXjLYzbd8TqadHTAZxG3XobNWCIkFL3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941075;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=QpGuenvCDg7FdNO1U32QpFuWKohaSMWdKmlg4+OhF5c=;
+	b=R7pEGu/SMci20Zde+yWndjFoq+wZPg356woNBSve+6qyK8MokuM+Gu3wSL7W0Mb2z4Uf
+	 Zn1KjsxS1qxbYNlfofwEmKw7LEWy5tzXqdSTXQ+Y4iL1mXCXkMeOvQFrWKfLX1Pu3Z0bq
+	 RHY4snVdDKtO9wMp0LMwtAzDh4mC5YqcGjiB5OYtW5gvPA2xW2SQGor6ybMM+LAakU2uA
+	 m4T0l9q++JLiecWBhIijRAsD6fP1tMdxcjgj9BKlNt74jxifL5BCTmTgmmUvF862dfRf4
+	 /YBxGz7jGxPrxr1lX8kcr5qJ2vS6rReA4SS/WHBjZS6IdbHAEg7ww96/uX3f326k5eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KpfRHxOK;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Kme9HLo1;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E4A606A325
-	for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 22:03:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8E4A606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7E9A606A31D
+	for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 22:17:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7E9A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KpfRHxOK
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc28257948so1905205e9.3
-        for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 14:03:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796940202; x=1797545002; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=spFDBQPS64f6TH8sg1D+heOmmSPjaDqEd7fXZnE++mY=;
-        b=KpfRHxOKHpX/SYoAv4f9nEX4CclN1ecfL28oGGseSSw2dUGC6zXvCJuZR4/Ov2Vun2
-         CMQj/ZslRA7KasjPEiJ2pk0DiUWITtUqAlYs7lCD5xsW2Mk6wOQKBidjOXPBFzwESFgX
-         H/eJuX4qui0s3AKg66Fkd2a/SXUTtZ2LW7dTgBmoWM8q/Jj3yFnLkBPf7TJ6u5H/eepI
-         TIdk94Tt7A2eczSTkk/C82bMbALGykwxKWQ2zMWXU4jXH3C2VafWa/l1z/AbwFvEvupt
-         YD2t8Nive4L8qwWERKSBUemqxXCeax7gBEPXTNCNuAr2oS32iTmPTEdozYEhG12ZFNFf
-         +Dbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796940202; x=1797545002;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=spFDBQPS64f6TH8sg1D+heOmmSPjaDqEd7fXZnE++mY=;
-        b=KrOmdWrQBdqN+czKeBmM8OicUUJavVmtb45plj0cg1ECIrPeihtH8hO62CS7SBl1lQ
-         NGinl2dBkxH2nu84LlzNSebLas5z551H7Oy+P3RYxdmtx4WpXB2JiCItKFBQW9z4vGGk
-         jG81qqMajmd/21TcjSwrrcqya5ZyqJn5THxpRxjSuYnV40ryD+HufJ5gouU5qxuecvC3
-         X0r3kVrK6uciY+tq7DDbtSVRLqrKf2h1ncl8Ns6nNaJIHdV4KZt7n9T/5XfGEnSRhNVG
-         kItw38//PFbzdrcBSPfLBsL0bZCIVpWChuIl9HI9qpxakEhSbAW1zLdHh9/MLj7T5p0l
-         t/rQ==
-X-Gm-Message-State: APuU4Z+jfmHuKZMJ9sLYxPl8OiU1NwQHQ+oX1SjEXidGSaA1m/oP3WU3
-	LuK9df7Q2uGKQogHvQTbRTz1jhyAqjBSr2Uq+mUSbRg1k0dWPHIEEixjP3xmwLjyJ94=
-X-Gm-Gg: AZFdTZf2F3ciWCn0TUg50uOIsYa8yAjVF0E1mjk0D2x1fYC1L5ssMUwAqUSr+EmKA0P
-	St5DN46vLh0trkxIdMAZWosU4/k9nRq/GPtENUaJf8PHbdjULSOQMHqUY/dsayHgLYLF0H/LZop
-	+6Qb08GF0k3IQslh+9APSD/HaV8OesREqmQRq0EKLuLMf+Ommk0wkmgwQfgl36VyYzH0bhvm6L8
-	JxSFPrt7ydltSSBG5vAAgTp4OX2nRa7SkQXti18IoYM+72G0pQgNzpxpv9f70ux88JIrOX4losc
-	fT4CKNRor7POMwTwvtGRi8NwJwdIKW0tiWouqRw0eq1A1ipwzFjnVwd/c1gSBAF+uu29Q3IQd1C
-	7RAaoeBfEzucxsCaTl1+ewrUgJjMqFYjDaPGtxoo/K9BCOi8jBs6aqlilsjKSSYHckDtikKbwX+
-	lFAEB1g2C8Ory1AdEwCnK4BZnL08Udf4TywxHHOLP5KVMBEZFR/BAcGGP5AGGQRCONAg5247xWC
-	1iE0oVIMUfjnR13fVxuHLXrM2IryI5n0KB8V1yXU9A7fXxjdMPIN2Dmu5gQnjghIXT1U9xf9fn4
-	6WVi0WDwk7i4i16Bxu62MIS/5gTaRd6+kSqsnN74
-X-Received: by 2002:a05:600d:112:b0:4bb:d24b:91da with SMTP id 5b1f17b1804b1-4bc27a40fb3mr7227565e9.33.1796940201823;
-        Thu, 10 Dec 2026 14:03:21 -0800 (PST)
-Received: from [192.168.0.167] ([51.37.173.20])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b1d99sm967876f8f.11.2026.12.10.14.03.20
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 14:03:21 -0800 (PST)
-Message-ID: <517c9739-832f-4fdd-95d6-b3255a5c33f5@linaro.org>
-Date: Thu, 10 Dec 2026 22:03:20 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Kme9HLo1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=QpGu
+	envCDg7FdNO1U32QpFuWKohaSMWdKmlg4+OhF5c=; b=Kme9HLo1mr5LC2Nnl54e
+	b0VpIFZlOnkZRr5IU72HSNahWv9RlAua8Tp6U/XrJzUZcuIYvZlVW4NjtSFIFILc
+	kjBVWRUzor0Nl5Vh8ZinZWiyaG3gkjXAB69jOxLR/z7PmD3cZA9NYJkMSSYb5v8c
+	CBfF4ifJfURuwT6olZYzn0Jtbn9DGE7mPOdDED/mUuwBlgKuxXImopZbZ+Wiea2W
+	yezbZ7AXjPo1Z8CUei3PC5WMuXSlPepRZ0As/9DQ5h4KGBBx+XcCCI3lizFdQSam
+	nZk3TYGwUInlhh+JZrgoYX8aYRmpnqyQhg4QnTFDywWcfdgY8FHoiQUk9tXZW8Ec
+	Vg==
+Received: (qmail 933803 invoked from network); 10 Dec 2026 23:17:49 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 10 Dec 2026 23:17:49 +0100
+X-UD-Smtp-Session: l3s3148p1@Ufkb8k5i7scujnuq
+Date: Thu, 10 Dec 2026 23:17:49 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Herve Codina <herve.codina@bootlin.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Rob Herring <robh@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>,
+	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Peter Rosin <peda@lysator.liu.se>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	Allan Nielsen <allan.nielsen@microchip.com>,
+	Horatiu Vultur <horatiu.vultur@microchip.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	Steen Hegelund <steen.hegelund@microchip.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH v10 2/6] i2c: core: Introduce i2c_get_adapter_physdev()
+Message-ID: <axslCCxj-DavQg63@shikoro>
+References: <20261118133927.366482-1-herve.codina@bootlin.com>
+ <20261118133927.366482-3-herve.codina@bootlin.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -89,30 +76,58 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 01/14] media: qcom: camss: Add csid pad to port helper
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-msm@vger.kernel.org,
- Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
-References: <20261203-camss-hw-ts-v4-0-c271022b4b0d@oss.qualcomm.com>
- <20261203-camss-hw-ts-v4-1-c271022b4b0d@oss.qualcomm.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <20261203-camss-hw-ts-v4-1-c271022b4b0d@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="vU9lgV61ehdPPCOD"
+Content-Disposition: inline
+In-Reply-To: <20261118133927.366482-3-herve.codina@bootlin.com>
 
-On 03/12/2026 16:53, Loic Poulain wrote:
-> From: Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
-> 
-> The function to convert a source pad number to its port
-> index, and use it in csid_get_sof_seq instead of the inline
-> subtraction.
-> 
-> Signed-off-by: Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
-> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
-> ---
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+--vU9lgV61ehdPPCOD
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+On Wed, Nov 18, 2026 at 02:39:11PM +0100, Herve Codina wrote:
+> The physical device providing an I2C adapter is the device that calls
+> i2c_add_adapter() or variants and i2c_del_adapter().
+>=20
+> Most of the time this physical device is the parent of the adapter
+> device.
+>=20
+> Exceptions exist with i2c muxes. Indeed, in case of i2c muxes, the
+> parent of the mux adapter device points to the adapter device the mux is
+> connected to instead of the physical of this mux adapter.
+>=20
+> Introduce i2c_get_adapter_physdev() and a new physdev field in the
+> adapter structure in order to ease the adapter physical device
+> retrieval.
+>=20
+> Signed-off-by: Herve Codina <herve.codina@bootlin.com>
+> Reviewed-by: Andi Shyti <andi.shyti@kernel.org>
+
+Sorry for being late to the game but why can't we use
+'i2c_parent_is_i2c_adapter()' in a loop until it returns NULL? It could
+be implemented as a helper function. That would save us from managing
+the field in the struct adapter.
+
+
+--vU9lgV61ehdPPCOD
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsbJQgACgkQFA3kzBSg
+KbaRFhAAoXOzyfnjtT7rKvv1HoJbMYDYKbw7Tgrdps3Rf3TtFM5jqMo46zVNJYxJ
+ETfoauNj5ZT4T+9TIXMBMYXosUDgPV7YwG4pzVnW3uNFl7AsV0reogWSiTd4lRWr
+bFPjqZ6frnK7OfV8vAnpHz6+whmX1M5Dl7ybtQRvLhiVKkco3EdVPm65NEr4UYGe
+vE85+oYnfweOUDUjUAsgApVkWHrYGNjILA6iI3G68MsTReK0PucukNKYtLuvbK/a
+tbRblzCmdwB1zXCyI2g2CA3NfaOVTFYXM4p0U/n9arA+vlzk0pm97dJISkBm3uMD
+VfydxU6ezfiIjTkHE/aENhiGoJk2espq9K7IoiNYBwIDzih6HIWc2oF3AmPMk1hk
+t8tI9op06BEFNppkIE8SOEea96DUvQSGIyRa90oYjL+3GdG7zMY9T1ZbzHI/P9Te
+o7unO6M84I6Onj5hCI2rg0YAu6h2yGzAGzSjl8QanBtsPlRoo/k+Tsyob/oZnsXa
+YD4wRskNeWGIaulYZ7bavUKXVx2XUAnOu/IfooLEdjr0XzOpBREs/oS8VFapORar
+hIAT8asurYVHxLZUy9Lad8ZNw3R0cGoRSofJRTGYHTwjTb0yKFy1GFB4gl1e9lvv
+sNZ0rWeVBIUyQJLbo8v5IW5GlD/bKbNSNdgtFNr7CBXU9nJyJrM=
+=QCWv
+-----END PGP SIGNATURE-----
+
+--vU9lgV61ehdPPCOD--
