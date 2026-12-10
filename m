@@ -1,58 +1,96 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892966;
-	b=F8IN9SJOntIIcRdyGfqZ+y1Jdum3emshFmCZP3brHJu2SVn9afOK22VCiEbBIPCGfTAa
-	 C+zY8pqvXrc4p5jG7F/sVN7FHeIxxBRuxIbANpf6qZx7AYvLALR7CQQEs+tPjW54YTWbQ
-	 jHaYn2bMVj8X3iS0c39f7GEiqWGQ5dPznFoCuF0dgtxQ4YFbq7BNaXChbS4deNnRjgM0D
-	 ggLRkMrWi6n05wi8Fu+5LpxMOSJYeWwJUjxlLZ7MKxLfKA8iyQbSnmKUSgovyJ/jaCxXQ
-	 EDGOp7rg0LIFuzvXPjoRQmy0W5Aa82QIMYM+nBdQzFN5pIjVM7/pcpAnfx+zAgxjiMw==
+	t=1796894415;
+	b=eESdpwUiqu7Y3vuLn3lY+MvwXRSUu4to5I0yg4HX0BL4j7bkEk/KO/PFB1NZsSHyroQg
+	 dyTX9hvnrOwUtGaJOXSZNaGhsHWR6Hefv6LbOZjojKuujQbsnKGJnArWIcUmPl86a3OwM
+	 UTqZuaA+fNyCGrVlcJwUd2cs8zUquKwQQTv/L5/MkVWJovMH8CL3Ld21KMuPJO5jYnRDW
+	 BfB8StCVxfVCTR1JB9ne7GzSnKOZhRlgQR2XmcvQEilUxjLZkyU8h4r3ombB1LABX/9gw
+	 91jN4HswsYc9pqIqPVK9OAaiNkKOWZq7PGehmfuRxjBn2j0TdW4//FjNnCnMaH1B73g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892966;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894415;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=efjrLOOUfkF+fqgfHgaQCpxlzVXiNWeza4ZUIuO7cqo=;
-	b=gdQhdx0V+DVfWidrT9qxdvgzQ1+0cFYZVUhbelhjH+7GNCmlSWn3AlVX2/yLNNImiq1O
-	 lthbNSdi2R9q6BjuCXlJgewCtQ61oTm1tXKrVteEB5Y+aoCbsa/yZUtcBaNu4UDKp/yn6
-	 fc10ajADaeOcp7CpBVdqeXbFIMfWzBSmkgU/rF5TlgPIaCQ127W0EgWlLEb7ljAP4kTYo
-	 syuQt+uUalmTzF1r6zhyvMcaIEvJdbJc9ueKhlpIzCAJATrGIFQk7KYlg7HzGdnOcsYTw
-	 n1n2vbcyRp3uf2Fyh4udjyxHsjkUffLYxhi6rl3B8Bo2UJuHoRVlke0klkdlHaGsOGg==
+	bh=f/62hoKqzP2jl01REr4dPwS0vqxMOfJW8yvMw0upUIA=;
+	b=mf+7bx1IQPzNY0RUv2BEueMqrqR6EfVC5t+g5Vt5RSr4xksaei0ocGLP3EhnHfqTTofi
+	 RPwPxgjLmRjNx3j2NDqEV07jzFyGvtpD0Jprjex7vee88P11ndLxQU0qznVVJ26iz/rgv
+	 L+Wa9L3hSPQovVkyMgaC3mvxF+u/USSF1ugbD+LQtbFzdwDGI6ogSIzn56wq9CuMRC0NZ
+	 tBFQL/3U28mVI+nG8kmUhL0F29JRcHCFtx8/YTf9ug1UXbWJ6DIY9lm3fWM/H2hZD9v/X
+	 AxCeMqbvtCGr6cpgVGVctWDq+TtPk/Qygiy7HqZNTTtqF9doVFkDlIGoqSUK6HRq1ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBtZEQLv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGnhq2Nw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5CF2606A31D;
-	Thu, 10 Dec 2026 08:56:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81B01606A323;
+	Thu, 10 Dec 2026 09:20:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBtZEQLv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E46661F0092B;
-	Thu, 10 Dec 2026 08:56:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGnhq2Nw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99A0D1F0092B;
+	Thu, 10 Dec 2026 09:20:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892966;
-	bh=efjrLOOUfkF+fqgfHgaQCpxlzVXiNWeza4ZUIuO7cqo=;
+	s=k20260515; t=1796894415;
+	bh=f/62hoKqzP2jl01REr4dPwS0vqxMOfJW8yvMw0upUIA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cBtZEQLvX21WPtYzHnnP/dwvzv8m0fw+CzSHeo6BKxEiDqaJbGPIa5H9wyNSQPcsz
-	 PrNiz/Tc5j2JNUM0wr+zw/9sc82Mo8B4fqxkkDdImtayBlJXhPREmsOqZTjL7ReOiS
-	 zdl7lR84q3UxKoD/T/7YaDhv3XJoHeMzKTs2aVHJ4mWII/ZyMY7nlgA8CQedM1I/Q4
-	 YWu8jgh6t4+gg5ZaUH9nNNSEQRCypb/XSMn6WvmDXB1J10FM1vycAAQ87VlrrodeYn
-	 VFcEh9OXMyUhP1fmp+rUPsTJh4h76Df3i9XluzTWkIUWE7neNh40Lb1/k62zWaDFH+
-	 BOE//FT5FNiOg==
-Date: Thu, 10 Dec 2026 09:56:03 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Charvi Mehta <charvi.mehta@arm.com>
-Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>, Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Rathinavel Sankaralingam <rath.sankaralingam@arm.com>, 
-	Shobhit Pandey <shobhit.pandey@arm.com>
-Subject: Re: [PATCH v2 02/27] media: mali-vpu: add Mali VPU platform driver
-Message-ID: <20261210-nippy-indigo-bandicoot-3a7b30@quoll>
-References: <20261208175752.2626037-1-charvi.mehta@arm.com>
- <20261208175752.2626037-3-charvi.mehta@arm.com>
+	b=FGnhq2NwDOJayd0twTf8dIsjR4T8uVVd2Qu7KAhsXWuAJKxDhQDu4fqrnT0lp84Rf
+	 00inP6m7bYFyY+2V0D1Uedhg4EaleNya9x1pbySVkqWopqk/0ZGyLUHJJ73FtaOYrJ
+	 cHW3kk3bl32Nw8DrUCicl4XVYJaU76UaUY4b11Wn5/xwXoB+IrDgmuydv6/fQOkLeZ
+	 nZ7tixn71leUzCaJwBuainoHJVLWtCBpDEtYZv+mhG62brNPoJffmj6rXf7Lpw5Sxx
+	 Yh2NChTvLfh3Nbzo9sB4VGzUpXflhirwstK4My6CIyTl2NddXttYeFJD2FebwnTfFm
+	 z3aSvU2xdNGgg==
+Date: Thu, 10 Dec 2026 09:20:01 +0000
+From: Lee Jones <lee@kernel.org>
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: Sumit Semwal <sumit.semwal@linaro.org>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>, linux-media@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org,
+	linux-kernel@vger.kernel.org,
+	=?iso-8859-1?Q?Cl=E9ment?= Le Goffic <clement.legoffic@foss.st.com>,
+	Niklas =?iso-8859-1?Q?S=F6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
+	Akash Asthana <akashast@codeaurora.org>,
+	Alain Volmat <alain.volmat@foss.st.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Antti Laakso <antti.laakso@linux.intel.com>,
+	Asmaa Mnebhi <asmaa@nvidia.com>,
+	Bakulchandra Shah <Nehal-bakulchandra.shah@amd.com>,
+	Carlos Munoz <carlos@kenati.com>, Carlos Song <carlos.song@nxp.com>,
+	Cedric Madianga <cedric.madianga@gmail.com>,
+	Dong Aisheng <aisheng.dong@nxp.com>,
+	Elie Morisse <syniurge@gmail.com>,
+	Enrico Zanda <e.zanda1@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>,
+	Gao Pan <pandy.gao@nxp.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Hans de Goede <hansg@kernel.org>, imx@lists.linux.dev,
+	Israel Cepeda <israel.a.cepeda.lopez@intel.com>,
+	Johan Hovold <johan@kernel.org>,
+	Khalil Blaiech <kblaiech@nvidia.com>,
+	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+	linux-i2c@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
+	Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
+	Piyush Malgujar <pmalgujar@marvell.com>,
+	Robert Richter <rric@kernel.org>,
+	Roja Rani Yarubandi <rojay@codeaurora.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shyam Sundar S K <shyam-sundar.s-k@amd.com>,
+	Siemens Networks <michael.lawnick.ext@nsn.com>,
+	Suneel Garapati <sgarapati@marvell.com>,
+	Vadim Pasternak <vadimp@mellanox.com>,
+	Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>
+Subject: Re: [PATCH v2 0/9] i2c: Fix 9 critical and high bugs across I2C bus
+ drivers
+Message-ID: <20261210092001.GY12361@kernel.org>
+References: <20261208163248.1658285-1-lee@kernel.org>
+ <axniCDnkOnPp2RCj@zenone.zhora.eu>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -62,108 +100,25 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208175752.2626037-3-charvi.mehta@arm.com>
+In-Reply-To: <axniCDnkOnPp2RCj@zenone.zhora.eu>
 
-On Tue, Dec 08, 2026 at 05:57:15PM +0000, Charvi Mehta wrote:
-> +static void mali_vpu_assert_reset(struct mali_vpu_dev *vpu_dev)
-> +{
-> +	if (!vpu_dev->rst_count)
-> +		return;
-> +
-> +	reset_control_bulk_assert(vpu_dev->rst_count, vpu_dev->rst_list);
-> +}
-> +
-> +static int mali_vpu_deassert_reset(struct mali_vpu_dev *vpu_dev)
-> +{
-> +	if (!vpu_dev->rst_count)
-> +		return 0;
+On Thu, 10 Dec 2026, Andi Shyti wrote:
 
-I don't get why this is needed. Above and entire wrapper. You requested
-optional resets, right?
+> Hi Lee,
+> 
+> meanwhile...
+> 
+> > Lee Jones (9):
+> >   i2c: imx-lpi2c: Clear rx_cmd_buf pointer after freeing in
+> >     lpi2c_imx_dma_xfer()
+> >   i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
+> 
+> ... I pushed these first two patches to i2c/i2c-fixes while we
+> sort out the reviews elsewhere.
 
-> +
-> +	return reset_control_bulk_deassert(vpu_dev->rst_count, vpu_dev->rst_list);
+Thank you Andi.
 
-Open above function and look what it is doing - what happens if
-num_rstcs is 0?
-
-> +}
-> +
-> +static int mali_vpu_get_resources(struct mali_vpu_dev *vpu_dev)
-> +{
-> +	int ret;
-> +
-> +	ret = mali_vpu_get_clocks(vpu_dev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return mali_vpu_get_resets(vpu_dev);
-> +}
-> +
-> +static int mali_vpu_probe(struct platform_device *pdev)
-> +{
-> +	struct mali_vpu_dev *vpu_dev;
-> +	u32 pid, rev, patch;
-> +	int ret;
-> +
-> +	vpu_dev = devm_kzalloc(&pdev->dev, sizeof(*vpu_dev), GFP_KERNEL);
-> +	if (!vpu_dev)
-> +		return -ENOMEM;
-> +	vpu_dev->dev = &pdev->dev;
-> +
-> +	vpu_dev->variant = of_device_get_match_data(&pdev->dev);
-
-You do not have variants, how is this possible?
-
-> +	if (!vpu_dev->variant)
-> +		return -ENODEV;
-> +
-> +	vpu_dev->regs_base = devm_platform_ioremap_resource(pdev, 0);
-> +	if (IS_ERR(vpu_dev->regs_base))
-> +		return PTR_ERR(vpu_dev->regs_base);
-> +
-> +	ret = platform_get_irq(pdev, 0);
-> +	if (ret < 0)
-> +		return ret;
-> +	vpu_dev->irq = ret;
-> +
-> +	ret = mali_vpu_get_resources(vpu_dev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = clk_bulk_prepare_enable(vpu_dev->clk_count, vpu_dev->clk_list);
-> +	if (ret) {
-> +		dev_err(vpu_dev->dev, "failed to enable core clock\n");
-> +		return ret;
-
-Ddon't upstream 5 year old code. The syntax since long time is return
-dev_err_probe.
-
-> +	}
-> +
-> +	ret = mali_vpu_deassert_reset(vpu_dev);
-> +	if (ret) {
-> +		dev_err(vpu_dev->dev, "failed to deassert reset\n");
-> +		goto err_clk;
-> +	}
-> +
-> +	mali_vpu_read_version(vpu_dev, &pid, &rev, &patch);
-> +	dev_info(&pdev->dev, "Mali VPU device product ID: %#x, revision: %#x, patch: %#x\n",
-> +		 pid, rev, patch);
-
-Drivers should be silent on success. Above also does not look even as
-useful debug, because this is basically static data - deducible from the
-compatible, no?
-
-> +
-> +	if (pid != vpu_dev->variant->expected_hw_pid) {
-> +		dev_err(vpu_dev->dev, "unexpected hardware product ID: %#x (expected %#x)\n",
-> +			pid, vpu_dev->variant->expected_hw_pid);
-
-Hm? How can you probe on unexpected hardware? How is it possible? Drop.
-
-Best regards,
-Krzysztof
-
+-- 
+Lee Jones
