@@ -1,98 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941175;
-	b=yZCNKfPXYOdVzoESCtHeVvUiGn8bX+P/SAU4Aej3dQip2LOEiKJC1bhVe++tbIN/oJc1
-	 c4GpmIqm4Wha/MtvbeUaz75FYgJoxuniHEIVSk+AkG041mppwkVx18B1l7x7+n+f7FowN
-	 5RESXvRhBlDpOkY+xAdyRwIFC/3VJ2PXn30P1NaDglHxef4IvyMfnNFwruw3Md4XpqSQt
-	 ZyZTz3hpJVtpM3J01jDH41y9RQhJEtxdYZFO3GeZwbIZxWxSctfrGDJS7puMs7SgVg++H
-	 qy+qpLNPlBMt5WHhKCyX8HIbtDlz1Hh36n732HSvQQ2yKMlOB8MslctR8T/rNh5o2/Q==
+	t=1796941327;
+	b=lokPHHqagrbdUkaXwgG1NTY0eyA6IVINFa8npGCM2P8HrjSAhRrIQh8yFjNIYjctp6Ac
+	 l3mtpv9v+vkLixqhYbLJhcODHSqpOFE1VZV1NKkYlNtZVqVZF7vXW70yNPCtFYP8dhsJx
+	 rL0g26jnlyrHDVP8hXKcClwzwOuKtqQc5nxu2npTXxxdWnW8Es1pxX2bHk9DGF7zZMh/g
+	 D3vlWA88gzZBMvLvHA4TSoEmn4aIlWeCx/K4Q9WJDw6jOjHfOaGkWErVTBFXqp9aK3qPm
+	 t7sfmZpQQlEySc9zhsEFukW4f8nIGTqX6kpiFvEC7XmaPMp+YgsrQ1pSw98lQS0NkZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941327;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=yYAzbyxUm3uji0WsdZooVdyj7Yz6FzLLDJ/8fUCfotU=;
-	b=a4KJ2OJEOPeTNxDxczHKEwk4zlp7/CQVJ//tcTPdVqhiqb4UEzag+O4i1eZtdP/TzA3/
-	 Gnrg+jT3TyXhyCa16nsmHwl0EXNe+EMToYlwsH1GjvU0tDwdsQ9lXtSAQs+dexcn7Q084
-	 izI6xBIj2OR+H6MS8lhUsmOdLP+VLhE4yjSMesHvgJZyT6xg/tMyCeWFuXreSoOwH5XD2
-	 qxvctssvPPdyuLSMk9qWhOy3oBVbIwo8n3yQ8z58Fl+tyKBM+G3LXlD5tJUKoNkBFI/Ae
-	 /Cc5GAxVxOcFJkxx9F1SgKHPJ1U04kPO+ezqMAIy7E6ph6HnRYlGPHtYeLcCzST1pCA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=L7phEwZnNuF6+VsKf0wyfuQB7Vx6Dj7Wl/wTsdcwXco=;
+	b=EZryMuviRWeKiDmbmZDcSGnQGks6ZriuodUtVJ1+dwX+iThzB4XLZOw/i8dbxi32ZXYL
+	 M1Gz9sb3UnOq1l/PDHlJdodiEm1UVwbruqVDbTerljzqVOYuW9Yb1IOAO1JvUX5gqrFLq
+	 afDTWalJvnRXlZXlrRASjTmHB6mBkNRx394sL0UJpW10vjd0pCHrBZA1NhhxjInXMrB+C
+	 Hkju53yEgi85fFP2dVu6O2doIKAG55eHcfrWwUGxxokTVB8LTnfp46mXqUwvntnaItEgH
+	 /tihPXV/zukfW4Ix8ok69SHq6EdglaHGeE4tzOzq2K5ayjUUeJcbcToIjHGkYf6A1Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OfkvFU4c;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=gTa2KNv2;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF55F606A31D
-	for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 22:19:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF55F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42610606A325
+	for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 22:22:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42610606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OfkvFU4c
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-3875618ad88so16907eec.3
-        for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 14:19:34 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=gTa2KNv2
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so1744415e9.1
+        for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 14:22:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796941174; x=1797545974; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yYAzbyxUm3uji0WsdZooVdyj7Yz6FzLLDJ/8fUCfotU=;
-        b=OfkvFU4cKVOWge8kfq08eJ9gHeT9TVCVhtjY7HzSu6YMmNlmgcC6wHQD58Wg0oKD5R
-         zpiEdZtSJsG43rZe6XCj7purCvjyB4GVcCHU2540anND43QC9o3H21cVJ7HW0ZnXvDYx
-         7alOJx7+AUvBNgj5YFImovlnTcKAHa+8UQDgAzstoRNICUrWFdJN7YTxg8S0W0cHmlCl
-         fZMsRVWaDbQ5NDm+ATnykbW540yAK7PD1Op3ToaEmc1Olb/fImSXiTxxNd/Fbw5gb5vG
-         1j9alTxpvAo+uTPUaaaC8u1TlwGn5VWW9wE+we2ACab4WWcf5nTutezJAQs+r2aCwAwv
-         4zlA==
+        d=linaro.org; s=google; t=1796941326; x=1797546126; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=L7phEwZnNuF6+VsKf0wyfuQB7Vx6Dj7Wl/wTsdcwXco=;
+        b=gTa2KNv2i7nIfJbbK6wUU3spmo5Dwkq76YAwvToIqeI0v1JdIjnluw1DfuGbbOISa3
+         ORCbTeYaygLNOW+dWDb3BESb2aKH2AeOo97jaz306l9wzC1sKHtezum7+jyTnFP1WCSr
+         l1oqN8qKKGXCHnXaP0Z13wrBjYkb5Pk/G4slQDOeBXpJNffyiZC8vUNv3sU5Vv7IM3nY
+         j6WxA1tqGy5V97MmyhJDTCW9IK94Dui3VZAjjinE1PVvK3EfadnCyBbV11E2o0ntSHxb
+         JMErjJxJXYjyMnk35NtQaCc3sGYf9IYf+uEM0e8UQKr2E+uslpEeAiX4O1DiB+e0KcnV
+         qqZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796941174; x=1797545974;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yYAzbyxUm3uji0WsdZooVdyj7Yz6FzLLDJ/8fUCfotU=;
-        b=IyLh2tIoSb+T+vs4VOWxurDDXCKFSltrQ0jLbrU93AKSnQ+PP8LWOAPXM/M/jsYwmb
-         FtFsb+iWpzp/Z+3+KQ988cid6qnZje+m40aHunHuVm9fBK904NUhjr6nPGjU/IQrAkiR
-         IIHpKgE/UCxAha0ZiOWl5CkDzmqBBUFyCdSVKhWy/3eEM6NH0ODYF+/wE4o+PxPCwU3t
-         EH/IONS4kYwQozDhi6wYUdivjmNOBoKcjF2pwP6dEeaXy8suSXPOg3Rm8ILb4m/pC6TP
-         cuhgwKoAxW21ihI3uCjU9RMp1hGDxw+26qNWNtXB/DfspIFDn7lQT2x4pgBO2Au/wcNy
-         plpA==
-X-Forwarded-Encrypted: i=1; AL+hErGzNXNrDsmCbqBY0vKY0Z80l9jG4SU7sOZZvohpZVdI+QS/+n/n7cw+H3FRLO8FE7U1ZybaJ+tC+ihe5Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGV58PRxkHkeP37ZDGh2D5nG2CaH2X3Zv+AbpGvxHAfvsjg2JQY
-	O9FJii4CQhOF2IZkBPvmTWcuITImvekyXnMFJ2QEri83u0YofkWzTx0f
-X-Gm-Gg: AZFdTZdj4o0+wyz9OvIgtNrnjtgIwFUUOotfVGMYogm72pp0qjadWmjkpO3fZ5a8rcu
-	c+G8VLG2cfteOn+ZtvGZ9kOgWZOUEVGQY/FwyUPHBhiZwBGjcNuJ36EdaF6R7fQ1TDCYPA6OXel
-	eqY2xdhERo56FeHeKDidbJ7KYODV++JozfHdqVo+wDwYzqiqRqEVSrog16wH8375pXdxMBNcaJA
-	SsfvvBGav6SpBAOvjBsoroDe5chRXZN0XylVBiqHGTGNPSkZADibXs3qOJS9GNe6jBfybf7GUID
-	7WWhS+v+abGOyV5ZIyqMtLNxEx+GA2uPSjtAaQF4PVuTMu2bAhASkfPR7iOLtaTJbytO3Zl2nBF
-	7mUudv1og+CRTuR/26KHpHEwOtebX9lBD7Q9/xL8zblcjBtaIxHFcUaMlGgulOZZgF+4BZbuhKQ
-	fSAST4iVJ5sJO79yKnSzkLTs+AgXRNzE+n6U8LVmpeM6TCzb9jgL0ZyaQW2aHiADCh1q/y58HbN
-	a+oiAhDEkq7rXZks2MmJGUXBWrZ7YVRq6zDEt26I4pKotkT/Jp0qzUXKS0A+emJjJ9j9bbx8KL9
-	T87KxcP+lx+C3tpvZjHn6ctNbCToJJ6Vl7nTeGesZGZaR37M9yCO3gRZe09xWI05l793E9mBuVk
-	zfQfY/594SL5O/HnLqDknAMMz+wq9WjdQf0I=
-X-Received: by 2002:a05:7301:6195:20b0:386:a8e0:ac22 with SMTP id 5a478bee46e88-389e33650a5mr742891eec.0.1796941173652;
-        Thu, 10 Dec 2026 14:19:33 -0800 (PST)
-Received: from localhost.localdomain ([114.205.61.184])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e463ec3fsm828077eec.6.2026.12.10.14.19.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 14:19:33 -0800 (PST)
-From: Sanghyun Park <z2ad0nam@gmail.com>
-To: Sumit Semwal <sumit.semwal@linaro.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>
-Cc: dri-devel@lists.freedesktop.org,
-	linux-media@vger.kernel.org,
-	linaro-mm-sig@lists.linaro.org
-Subject: [PATCH v6] dma-buf/sync_file: don't truncate the size of the fence info array
-Date: Fri, 11 Dec 2026 06:55:18 +0900
-Message-ID: <20261210221918.58930-1-z2ad0nam@gmail.com>
-X-Mailer: git-send-email 2.52.0.windows.1
-In-Reply-To: <20261210140551.48711-1-z2ad0nam@gmail.com>
-References: <20261210140551.48711-1-z2ad0nam@gmail.com>
+        d=1e100.net; s=20260707; t=1796941326; x=1797546126;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=L7phEwZnNuF6+VsKf0wyfuQB7Vx6Dj7Wl/wTsdcwXco=;
+        b=z+UoYLl+LLyduXMBu1v1vmkxFUIa4aW/Zb4ozOszRieZPhSwmlkB3/LlOLtwPcWykb
+         /9yBDQVObAk+yWkV8OM4VmslcTYfeKmCTxXJdIo7Ftq5Pe7aoA558cvuBJOUWiVv3DJO
+         K9+yAxxr3sHCVEvsr78jnNSF0lkhMBEJ/DJgX2NFOtKNINcKBBqxsCe/qTA9PB7sT02Y
+         4ESxMrHIcPhLrWjdU9e6b/uzvKuxMTuWNHl2g3z15aJItOs95IBgz8oi2AneQnt+rWfB
+         71CXhzKuh4ICKffo0vUk28P1OmYCV3HbVOxwC9LyeNqU7zlzlXWLojJPVpQppIpM+OO+
+         o24g==
+X-Gm-Message-State: APuU4Z94k/yN+owqWKM5cdZMN+PhVYfN4+1qxdm8GOa19bc1AswOzB3p
+	HpAcJ+0Z0SX/L4KApxti8eBVVJQRYX33aNs+3gjMZ/ICmPGDDoQsj1cysXnIdhI2e68=
+X-Gm-Gg: AZFdTZfMJdAdMQ7KmovuC2U8MJhe02hRAJ3mb4/li1WlIXuuNlIHk2oRt4B79BoVLdL
+	eG8Q+NoazUK70yO4ayho2sl7dcJaFvOHrPO+Kh9F0taKplZ3I6M8qvlg5+15TObZ5yLhxEc6Qat
+	UpMC1E2MShNRbm4O2/v65IW1mBYuYowN1NOeZ9sZgx4LdlLxSIz0/Jg8yeKnabrXEDsx2HpJ1f7
+	XZOgOfeXjQboR8Ut5/Ligqz3v8LYCosv2agOK7wDG66/h+Kag2GFmOt7IRV0b8BC/6P1Z43dPq/
+	E76UVNvAHNzR30c+QjswL3iCeJlLdu4C7IIIQZ+yC428POJC9a62eX7zgnl3Zk9T9JtrETCKNqG
+	TYherADdIoOw4+AU40kgAyEnHh7mghConK5ANM7Hp1bSNkFigm1TPmxkmjMIcE2UjaBR486YTVu
+	EjFcDVb15ojiHYYvcHHgLAkqsKaQuc50Yb3aLUtOhvnfT018m0HQzaKZgO0noGI6DmPLN0dcHzN
+	i3YNtZs1la1kEemNYFjM0aJXs2KcgD4+Sz6Lo7rZnsKNw4vjt6hpqr71bhDDzKinRouv9Ci40e6
+	KZ5ClxcNp97VtZJORk9UMiUSb9/0XzcaYM0RvnSA
+X-Received: by 2002:a05:600d:6506:20b0:4bb:6c71:b268 with SMTP id 5b1f17b1804b1-4bc279f91cfmr8897385e9.6.1796941325462;
+        Thu, 10 Dec 2026 14:22:05 -0800 (PST)
+Received: from [192.168.0.167] ([51.37.173.20])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a774ab3sm677575e9.4.2026.12.10.14.22.04
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 14:22:04 -0800 (PST)
+Message-ID: <f52fd5c0-1a76-4147-8ba0-e51331c321a3@linaro.org>
+Date: Thu, 10 Dec 2026 22:22:03 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -102,120 +89,344 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 02/14] media: qcom: camss: csid: Add an operation to
+ read the SOF timestamp
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org
+References: <20261203-camss-hw-ts-v4-0-c271022b4b0d@oss.qualcomm.com>
+ <20261203-camss-hw-ts-v4-2-c271022b4b0d@oss.qualcomm.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <20261203-camss-hw-ts-v4-2-c271022b4b0d@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-sync_file_ioctl_fence_info() counts the fences with
-dma_fence_unwrap_for_each() and stores num_fences * sizeof(*fence_info)
-in a __u32. The iterator returns the entries of a dma_fence_array again
-for every dma_fence_chain link that contains it, so the count is not
-limited by the number of fences that exist, and a user with access to a
-render node can make it large enough for the multiplication to wrap.
-kzalloc() then returns a buffer much smaller than num_fences entries,
-and the second loop writes fence info past its end, an out-of-bounds
-write on the kernel heap:
+On 03/12/2026 16:53, Loic Poulain wrote:
+> Modern CSID revisions latch the global timestamp counter at SOF. That
+> counter is the ARM architected counter, so correlating it with
+> CLOCK_MONOTONIC through ktime_get_snapshot_id() turns the latched value
+> into the time the frame actually started, rather than the time the
+> interrupt handler ran.
+> 
+> Add a hardware operation returning that counter value and do the
+> correlation in one place, leaving a CSID revision with nothing to do but
+> read its own registers. Keep the result for the frame being captured so
+> a consumer can pick it up the same way it already picks up the SOF
+> sequence number. Revisions not implementing the operation keep reporting
+> the time the SOF interrupt was handled.
 
-  BUG: KASAN: slab-out-of-bounds in sync_file_ioctl+0x9eb/0xaf0
-  Write of size 4 at addr ffff888013a84c40 by task python3/115
-  [...]
-  The buggy address is located 0 bytes to the right of
-   allocated 64-byte region [ffff888013a84c00, ffff888013a84c40)
+Its not amazingly clear to me from the commit log or the code if the 
+resultant .ts is consumed in this patch.
 
-Keep the count in a u64, which does not wrap around in practice, also
-on 32-bit. A count too large for kmalloc() whose size did not wrap
-already failed with -ENOMEM, but only after a warning in the allocator,
-and the num_fences = 0 size query reported such a count although it
-could not be retrieved, wrapped to 32 bits once it passed U32_MAX.
-Check the count against KMALLOC_MAX_SIZE right after counting, so both
-fail with -ENOMEM without the warning, and allocate the array with
-kcalloc() instead of computing its size by hand.
+> Suggested-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+> ---
+>   drivers/media/platform/qcom/camss/camss-csid.c    | 119 ++++++++++++++++++++--
+>   drivers/media/platform/qcom/camss/camss-csid.h    |  27 ++++-
+>   drivers/media/platform/qcom/camss/camss-vfe-17x.c |   4 +-
+>   drivers/media/platform/qcom/camss/camss-vfe.c     |   6 +-
+>   drivers/media/platform/qcom/camss/camss-vfe.h     |   2 +-
+>   5 files changed, 142 insertions(+), 16 deletions(-)
+> 
+> diff --git a/drivers/media/platform/qcom/camss/camss-csid.c b/drivers/media/platform/qcom/camss/camss-csid.c
+> index 0f819c34e760e2df1aebf2215b8717521f11bb86..fd53e854454a6fc9d7cbe0c946a852a6f009cab3 100644
+> --- a/drivers/media/platform/qcom/camss/camss-csid.c
+> +++ b/drivers/media/platform/qcom/camss/camss-csid.c
+> @@ -8,14 +8,17 @@
+>    * Copyright (C) 2015-2018 Linaro Ltd.
+>    */
+>   #include <linux/clk.h>
+> +#include <linux/clocksource_ids.h>
+>   #include <linux/completion.h>
+>   #include <linux/interrupt.h>
+>   #include <linux/io.h>
+>   #include <linux/kernel.h>
+> +#include <linux/math64.h>
+>   #include <linux/of.h>
+>   #include <linux/platform_device.h>
+>   #include <linux/pm_runtime.h>
+>   #include <linux/regulator/consumer.h>
+> +#include <linux/timekeeping.h>
+>   #include <media/media-entity.h>
+>   #include <media/mipi-csi2.h>
+>   #include <media/v4l2-device.h>
+> @@ -37,6 +40,20 @@
+>   
+>   #define LANE_CFG_BITWIDTH 4
+>   
+> +/*
+> + * The CSID latches the global timestamp counter on SOF. That counter is
+> + * the ARM architected counter, 56 bit wide and ticking at 19.2 MHz.
+> + *
+> + * Every CSID revision implementing this latches that same counter, so the
+> + * width and the rate are kept here. A revision latching something else
+> + * would have to describe it from its own implementation instead.
+> + */
+> +#define CSID_TIMESTAMP_WIDTH	56
+> +#define CSID_TIMESTAMP_MASK	GENMASK_ULL(CSID_TIMESTAMP_WIDTH - 1, 0)
+> +#define CSID_TIMESTAMP_NS_MUL	10000	/* NSEC_PER_SEC / 19.2 MHz, reduced */
+> +#define CSID_TIMESTAMP_NS_DIV	192
+> +#define CSID_TIMESTAMP_MAX_AGE_NS	(2 * NSEC_PER_MSEC)
+> +
+>   #define MSM_CSID_NAME "msm_csid"
+>   
+>   const char * const csid_testgen_modes[] = {
+> @@ -779,9 +796,11 @@ static int csid_set_stream(struct v4l2_subdev *sd, int enable)
+>   	}
+>   
+>   	if (csid->phy.need_vc_update) {
+> -		/* Set to -1 as we want to do atomic_inc_return to read */
+> -		for (i = 0; i < MSM_CSID_MAX_SRC_STREAMS; i++)
+> -			atomic_set(&csid->sof_seq[i], -1);
+> +		for (i = 0; i < MSM_CSID_MAX_SRC_STREAMS; i++) {
+> +			/* Set to -1 as we want to do atomic_inc_return to read */
+> +			atomic_set(&csid->sof[i].seq, -1);
+> +			atomic64_set(&csid->sof[i].ts, 0);
+> +		}
+>   
+>   		csid->res->hw_ops->configure_stream(csid, enable);
+>   		csid->phy.need_vc_update = false;
+> @@ -1367,7 +1386,7 @@ static inline unsigned int csid_pad_to_port(u32 pad)
+>   	return pad - MSM_CSID_PAD_FIRST_SRC;
+>   }
+>   
+> -atomic_t *csid_get_sof_seq(struct media_pad *pad)
+> +struct csid_sof *csid_get_sof(struct media_pad *pad)
+>   {
+>   	struct csid_device *csid;
+>   
+> @@ -1378,17 +1397,105 @@ atomic_t *csid_get_sof_seq(struct media_pad *pad)
+>   	if (!csid->res->frame_sync_en)
+>   		return NULL;
+>   
+> -	return &csid->sof_seq[csid_pad_to_port(pad->index)];
+> +	return &csid->sof[csid_pad_to_port(pad->index)];
+> +}
+> +
+> +static u64 csid_timestamp_to_ns(u64 ticks)
+> +{
+> +	return mul_u64_u32_div(ticks, CSID_TIMESTAMP_NS_MUL, CSID_TIMESTAMP_NS_DIV);
+> +}
+> +
+> +/*
+> + * csid_timestamp_to_monotonic - Turn a latched counter value into a timestamp
+> + * @csid: CSID device
+> + * @ticks: Counter value the hardware latched
+> + *
+> + * Return @ticks expressed on CLOCK_MONOTONIC, or simply the CLOCK_MONOTONIC
+> + * time of this call if the architected counter isn't what drives timekeeping,
+> + * as there is then nothing to correlate the latched value against.
+> + */
+> +static u64 csid_timestamp_to_monotonic(struct csid_device *csid, u64 ticks)
+> +{
+> +	struct system_time_snapshot snap;
+> +	u64 delta, delta_ns, now;
+> +
+> +	ktime_get_snapshot_id(CLOCK_MONOTONIC, &snap);
+> +
+> +	if (!snap.valid) {
+> +		dev_warn_once(csid->camss->dev,
+> +			      "CSID%u: Can't use hardware timestamp, no clock snapshot\n",
+> +			      csid->id);
+> +		return ktime_get_ns();
+> +	}
 
-The copy to userspace also used the size from the first loop. Signaled
-chain links can be garbage collected before the second loop, which
-then fills fewer entries, so copy only the entries that were filled.
+This type of discovery should happen in a probe() path and be a flag not 
+IMO on every timestamp latch.
 
-The problem was found, and this change and its tests were prepared,
-with the help of an AI coding assistant (Claude).
+> +
+> +	now = ktime_to_ns(snap.systime);
+> +
+> +	/*
+> +	 * Translating requires reading the counter the CSID latched from.
+> +	 * If timekeeping is driven by something else there is nothing to
+> +	 * correlate against, so report the time this event was handled.
+> +	 * Below CSID means clock-source ID.
+> +	 */
+> +	if (snap.cs_id != CSID_ARM_ARCH_COUNTER) {
+> +		dev_warn_once(csid->camss->dev,
+> +			      "CSID%u: Can't use hardware timestamp, invalid clock source (%d)\n",
+> +			      csid->id, snap.cs_id);
+> +		return now;
+> +	}
+> +
+> +	/* How long ago, in counter ticks, the timestamp was latched */
+> +	delta = (snap.cycles - ticks) & CSID_TIMESTAMP_MASK;
+> +	delta_ns = csid_timestamp_to_ns(delta);
+> +
+> +	/* Fall back rather than reporting a nonsensical timestamp */
+> +	if (delta_ns > now) {
+> +		dev_warn_once(csid->camss->dev,
+> +			      "CSID%u: SOF timestamp predates CLOCK_MONOTONIC, ignoring\n",
+> +			      csid->id);
+> +		return now;
+> +	}
+> +
+> +	if (delta_ns > CSID_TIMESTAMP_MAX_AGE_NS)
+> +		dev_warn_ratelimited(csid->camss->dev,
+> +				     "CSID%u: Too slow! SOF timestamp is %llu us old\n",
+> +				     csid->id, delta_ns / NSEC_PER_USEC);
+> +
+> +	return now - delta_ns;
+> +}
+> +
+> +static u64 csid_hw_sof_ts(struct csid_device *csid, unsigned int id)
+> +{
+> +	const struct csid_hw_ops *hw_ops = csid->res->hw_ops;
+> +	u64 ticks;
+> +
+> +	if (!hw_ops->sof_ts)
+> +		return ktime_get_ns();
+> +
+> +	ticks = hw_ops->sof_ts(csid, id);
+> +
+> +	/*
+> +	 * For double-buffered CSID registers, the CSID configuration is
+> +	 * only latched on the first SOF, so no timestamp is captured for
+> +	 * that first SOF.
+> +	 */
+> +	if (!ticks && atomic_read(&csid->sof[id].seq) == -1)
+> +		return ktime_get_ns();
+> +
+> +	return csid_timestamp_to_monotonic(csid, ticks);
+>   }
+>   
+>   void csid_sof_event(struct csid_device *csid, unsigned int id)
+>   {
+> +	/* Read before the sequence number below, which arms the first SOF */
+> +	u64 ts = csid_hw_sof_ts(csid, id);
+>   	struct v4l2_event event = {
+>   		.type = V4L2_EVENT_FRAME_SYNC,
+>   		.u.frame_sync.frame_sequence =
+> -			atomic_inc_return(&csid->sof_seq[id]),
+> +			atomic_inc_return(&csid->sof[id].seq),
+>   	};
+>   
+> +	atomic64_set(&csid->sof[id].ts, ts);
+> +
+>   	if (atomic_read(&csid->frame_sync_users))
+>   		v4l2_event_queue(csid->subdev.devnode, &event);
+>   }
+> diff --git a/drivers/media/platform/qcom/camss/camss-csid.h b/drivers/media/platform/qcom/camss/camss-csid.h
+> index ccafdbf3a9fe0c282da68ccdd04661b3fab81ff5..4925ea714aa74081a2b602f08696734b1087babb 100644
+> --- a/drivers/media/platform/qcom/camss/camss-csid.h
+> +++ b/drivers/media/platform/qcom/camss/camss-csid.h
+> @@ -111,6 +111,15 @@ struct csid_hw_ops {
+>   	 */
+>   	int (*reset)(struct csid_device *csid);
+>   
+> +	/*
+> +	 * sof_ts - Read the counter value the hardware latched at SOF
+> +	 * @csid: CSID device
+> +	 * @id: CSID src-stream ID
+> +	 *
+> +	 * Return the raw counter value of the most recent SOF
+> +	 */
+> +	u64 (*sof_ts)(struct csid_device *csid, unsigned int id);
+> +
+>   	/*
+>   	 * src_pad_code - Pick an output/src format based on the input/sink format
+>   	 * @csid: CSID device
+> @@ -155,6 +164,16 @@ struct csid_subdev_resources {
+>   	const struct csid_formats *formats;
+>   };
+>   
+> +/*
+> + * struct csid_sof - What the CSID tracks at start of frame, per src stream
+> + * @seq: Frame sequence number, -1 until the first SOF of the stream
+> + * @ts: CLOCK_MONOTONIC time of the frame start, 0 until the first SOF
+> + */
+> +struct csid_sof {
+> +	atomic_t seq;
+> +	atomic64_t ts;
+> +};
+> +
+>   struct csid_device {
+>   	struct camss *camss;
+>   	u8 id;
+> @@ -178,7 +197,7 @@ struct csid_device {
+>   	struct v4l2_ctrl *testgen_mode;
+>   	const struct csid_subdev_resources *res;
+>   	atomic_t frame_sync_users;
+> -	atomic_t sof_seq[MSM_CSID_MAX_SRC_STREAMS];
+> +	struct csid_sof sof[MSM_CSID_MAX_SRC_STREAMS];
+>   };
+>   
+>   struct camss_subdev_resources;
+> @@ -271,12 +290,12 @@ u32 csid_src_pad_code(struct csid_device *csid, u32 sink_code,
+>   void csid_sof_event(struct csid_device *csid, unsigned int id);
+>   
+>   /*
+> - * csid_get_sof_seq - Get a pointer to the SOF frame sequence variable.
+> + * csid_get_sof - Get a pointer to the SOF state of a CSID source stream
+>    * @pad: Remote pad of a consumer's sink pad
+>    *
+> - * Return the counter or NULL if @pad isn't a CSID or the CSID doesn't support
+> + * Return the state or NULL if @pad isn't a CSID or the CSID doesn't support
+>    * SOF tracking.
+>    */
+> -atomic_t *csid_get_sof_seq(struct media_pad *pad);
+> +struct csid_sof *csid_get_sof(struct media_pad *pad);
+>   
+>   #endif /* QC_MSM_CAMSS_CSID_H */
+> diff --git a/drivers/media/platform/qcom/camss/camss-vfe-17x.c b/drivers/media/platform/qcom/camss/camss-vfe-17x.c
+> index 4972d3ab65078387735ef2e853bf1c9c3d82baee..75f83601da8ef671d8a9f63e8df264729bf256f2 100644
+> --- a/drivers/media/platform/qcom/camss/camss-vfe-17x.c
+> +++ b/drivers/media/platform/qcom/camss/camss-vfe-17x.c
+> @@ -491,8 +491,8 @@ static void vfe_isr_wm_done(struct vfe_device *vfe, u8 wm)
+>   	}
+>   
+>   	ready_buf->vb.vb2_buf.timestamp = ts;
 
-Fixes: 519f490db07e ("dma-buf/sync-file: fix warning about fence containers")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sanghyun Park <z2ad0nam@gmail.com>
----
-Changes in v6:
-- Drop the comment above the counting loop, as requested by Christian
-  König in his review of v5.
+So as I read this code the vb2_buf timestamp remains as is ?
 
-Changes in v5:
-- Count in a u64 again, incremented with ++, instead of a size_t with
-  size_add(), as suggested by Christian König in his review of v3.
+> -	if (line->sof_seq)
+> -		ready_buf->vb.sequence = atomic_read(line->sof_seq);
+> +	if (line->sof)
+> +		ready_buf->vb.sequence = atomic_read(&line->sof->seq);
+>   	else
+>   		ready_buf->vb.sequence = output->sequence++;
+>   
+> diff --git a/drivers/media/platform/qcom/camss/camss-vfe.c b/drivers/media/platform/qcom/camss/camss-vfe.c
+> index f9bd2367671f6e50c6948a6405f78b8c2b03e5f7..73320bffcd48936372a2b2c4f79b09d3575bdcec 100644
+> --- a/drivers/media/platform/qcom/camss/camss-vfe.c
+> +++ b/drivers/media/platform/qcom/camss/camss-vfe.c
+> @@ -475,8 +475,8 @@ void vfe_buf_done(struct vfe_device *vfe, int wm)
+>   	}
+>   
+>   	ready_buf->vb.vb2_buf.timestamp = ts;
+> -	if (line->sof_seq)
+> -		ready_buf->vb.sequence = atomic_read(line->sof_seq);
+> +	if (line->sof)
+> +		ready_buf->vb.sequence = atomic_read(&line->sof->seq);
+>   	else
+>   		ready_buf->vb.sequence = output->sequence++;
+>   
+> @@ -531,7 +531,7 @@ int vfe_enable_output_v2(struct vfe_line *line)
+>   	}
+>   
+>   	csid_pad = media_pad_remote_pad_first(&line->pads[MSM_VFE_PAD_SINK]);
+> -	line->sof_seq = csid_get_sof_seq(csid_pad);
+> +	line->sof = csid_get_sof(csid_pad);
+>   
+>   	spin_lock_irqsave(&vfe->output_lock, flags);
+>   
+> diff --git a/drivers/media/platform/qcom/camss/camss-vfe.h b/drivers/media/platform/qcom/camss/camss-vfe.h
+> index c37526caf9a6fc052c3f4ab4215e635167f6da95..b0921e348f2c73a5533c196400c70da187be2cee 100644
+> --- a/drivers/media/platform/qcom/camss/camss-vfe.h
+> +++ b/drivers/media/platform/qcom/camss/camss-vfe.h
+> @@ -94,7 +94,7 @@ struct vfe_line {
+>   	struct vfe_output output;
+>   	const struct camss_format_info *formats;
+>   	unsigned int nformats;
+> -	atomic_t *sof_seq;
+> +	struct csid_sof *sof;
+>   };
+>   
+>   struct vfe_device;
+> 
 
-Changes in v4:
-- Check the count against KMALLOC_MAX_SIZE before the num_fences = 0
-  size query, so the query no longer returns a truncated count (pointed
-  out by the Sashiko review of v3).
-
-Changes in v3 (v1 and v2 were not posted to a list):
-- Don't use __GFP_NOWARN. kcalloc() still warns on 64-bit for a size
-  above KMALLOC_MAX_SIZE, so check the count against that first.
-- Drop the u64 count and the U32_MAX check. Count in a size_t and
-  leave the multiplication to kcalloc(). size_add() keeps the count
-  from wrapping on 32-bit.
-
-v5: https://lore.kernel.org/dri-devel/20261210140551.48711-1-z2ad0nam@gmail.com/
-v4: https://lore.kernel.org/dri-devel/20261210041432.5286-1-z2ad0nam@gmail.com/
-v3: https://lore.kernel.org/dri-devel/20261210002201.1967-1-z2ad0nam@gmail.com/
-
-Runtime tested on v4 with QEMU/KVM, x86_64 and KASAN. v5 and v6 only
-change the counter type and drop a comment, and were compile tested on
-x86_64 and i386 with W=1, with no new warnings.
-
- drivers/dma-buf/sync_file.c | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/dma-buf/sync_file.c b/drivers/dma-buf/sync_file.c
-index 2166bbdf7..5c451782e 100644
---- a/drivers/dma-buf/sync_file.c
-+++ b/drivers/dma-buf/sync_file.c
-@@ -298,10 +298,9 @@ static long sync_file_ioctl_fence_info(struct sync_file *sync_file,
- 	struct sync_fence_info *fence_info = NULL;
- 	struct dma_fence_unwrap iter;
- 	struct sync_file_info info;
--	unsigned int num_fences;
- 	struct dma_fence *fence;
-+	u64 num_fences;
- 	int ret;
--	__u32 size;
- 
- 	if (copy_from_user(&info, (void __user *)arg, sizeof(info)))
- 		return -EFAULT;
-@@ -313,6 +312,9 @@ static long sync_file_ioctl_fence_info(struct sync_file *sync_file,
- 	dma_fence_unwrap_for_each(fence, &iter, sync_file->fence)
- 		++num_fences;
- 
-+	if (num_fences > KMALLOC_MAX_SIZE / sizeof(*fence_info))
-+		return -ENOMEM;
-+
- 	/*
- 	 * Passing num_fences = 0 means that userspace doesn't want to
- 	 * retrieve any sync_fence_info. If num_fences = 0 we skip filling
-@@ -329,8 +331,7 @@ static long sync_file_ioctl_fence_info(struct sync_file *sync_file,
- 	if (info.num_fences < num_fences)
- 		return -EINVAL;
- 
--	size = num_fences * sizeof(*fence_info);
--	fence_info = kzalloc(size, GFP_KERNEL);
-+	fence_info = kcalloc(num_fences, sizeof(*fence_info), GFP_KERNEL);
- 	if (!fence_info)
- 		return -ENOMEM;
- 
-@@ -342,8 +343,9 @@ static long sync_file_ioctl_fence_info(struct sync_file *sync_file,
- 		info.status = info.status <= 0 ? info.status : status;
- 	}
- 
-+	/* Signaled chain links can be garbage collected between the loops. */
- 	if (copy_to_user(u64_to_user_ptr(info.sync_fence_info), fence_info,
--			 size)) {
-+			 num_fences * sizeof(*fence_info))) {
- 		ret = -EFAULT;
- 		goto out;
- 	}
