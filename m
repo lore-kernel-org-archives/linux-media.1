@@ -1,89 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796923828;
-	b=kffJabr+tc+tUUVkt7M6cjGfkLBXeoTgMAHo+gXokrmFwP9lO0Lm/bN8NfKCYObhAExj
-	 ZJzHvDF2xejh332i9y5ksWHTyQYNydGY6Tw7j/DJ4t7UszzSom5b+632klWabFFe6eFUP
-	 2duiY7nLeQcXSYVYOecN0i5FUGrkwvoC92u0e18JDzrkbev/usHrtBl6tnd2w02ZJPeVy
-	 hXYr4Vr/6kKdrzh8Q9lxErlc/B1ZL6z60kXXBJJg/lk6iNS5FhZ1GgSPoZTgYwPOVmJPV
-	 2IW8q8jIgJ/Io2bi6r7OuZvSk5hQoow+JDWgRzZBhLaD+7wOFivgSBUvRu2et2tiu0w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796923828;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Z8NNUEDOQXP/o6GIARFTO2ADfWkIChTYiIkxJRryCtQ=;
-	b=hIR4qFJ68A+DNNvF0ahNkiEKjdLvz7h8jMKIlO0LevGXP9Tgod1SXZnWDiLY3wSY7RLd
-	 YnDksVRPaCBPLJyV0QCrVqp1Ox5ijCRb5IUdimZdP1TyNQmzCcfY+r/9x/LibSbCpIR3/
-	 w/XqibmUX8k68JqxP79VFIPo8E+37uAV27iEkvvBIuYdBzJlwsrsdt58kTWQyd8FOWC6S
-	 cUsLnWBTypsoxYzldNm8gMuaIDFaByNBWc40kSEozKaAxqZ0T6/nyZXcLFe5elxJ/LlmM
-	 PhU0qxHYzW2QLMv0xyaXtf5OothcPLV6+MUHwT6kR9941cxdk3/fl7R08MviZkx7QMA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=AOmRrWsA;
-	arc=none smtp.remote-ip=203.205.221.173
-Received: from out203-205-221-173.mail.qq.com (out203-205-221-173.mail.qq.com [203.205.221.173])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.4
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796925803;
+	b=dFd14wUR0XFRfn4r/lbF3L/qEPlP0vKruomWKpiD6ehPmccwBQ5sqFYJo505BAcRNffu
+	 QFNPqb8a/jaeyYrmjA1D5i7VUIv5HvDyBeGKIbvHqf3qpxrszsYd8C3kfd0+tygPGNwx7
+	 BIpvywhYmLl2Ft5jIEdUAm/ajgy60ANcir7Tg0kR7ujzI3ozUx43FgdtUl8W7+nV8mXML
+	 qUacJGkioc2KfuLkqKchlzFesYTTthAFZH6gzaJqerVu4stSFdURW1boF8jxegjAdzm2/
+	 yj9iIjGmBm82bg2SyKkl12vAgBCtxEEp0nlkOhsa3jIhxaBV2mHeUShZhnIYNYCQ5UQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925803;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=+BVaXqDier7OqRpXvCTs9KIh7rVO0iReHI0y0ldrgCc=;
+	b=QkESqu7i15WIcawicWKE7t/SLr2ZIHaQYxXoBH5vpfE8MkdDWVuUmCBpYtDq9va99+9D
+	 Lji2gMdG5woprekVvbmbEJ2LVlD4XDd0KhXG5sIKkcgBIsSUA6nJP+iT+U8WSiHRLxpJf
+	 xN09P/4xKYp4ECUZZ/5JBJJCZKMuzu1fNikYYOtv6zEOBbiP9ywPP5+IUvG/BX/3oBLne
+	 dbFgQdvANKZxuEoCymPVCm2F4OoFxVPOzq8oQUhB4gtPhgHzhJ7H3aFnnm0BnSlo13Wtg
+	 xRD14xHTiiM3pLoF4dJ4tBijkix/CAAP+MeMjTEqLGyOTTDtIj9/lCY+w4TBajlcwKQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=xpLy1Jub;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.4
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013004.outbound.protection.outlook.com [40.107.201.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2A6A606A31A;
-	Thu, 10 Dec 2026 17:30:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2A6A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A348C606A31A;
+	Thu, 10 Dec 2026 18:03:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A348C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=AOmRrWsA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796923823; bh=Z8NNUEDOQXP/o6GIARFTO2ADfWkIChTYiIkxJRryCtQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AOmRrWsAmj0UV68SDMqFRPZxwsCyIGoBwspVxHN2zHIOpvb5TIFXEjgoJ/AeKom2t
-	 hlq4IkduDc4A0E08ke6mIfz1+tV0xGbVmTypB0qWzWZrAbfQwKocTzROWKRQYTDjqo
-	 FTqGX37rY2ZEcVtPJb1UwjRoaQKvG5BHSFHyO3EQ=
-Received: from aosc-gaokun3.lan ([113.200.136.234])
-	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
-	id 793A5EB8; Fri, 11 Dec 2026 01:30:19 +0800
-X-QQ-mid: xmsmtpt1796923819tysrj8k8m
-Message-ID: <tencent_F403E8FA6FCEA84925E3B6BC4B8ABF10C309@qq.com>
-X-QQ-XMAILINFO: MRMtjO3A6C9X4fnIIPYZ1r1c5ZS8Gur/EV8Yutlw8865SVuUphlK06PhzbHHbP
-	 /iz1j1kjpC95mWVLKn3Tv094BLdeiddQwdw+DW1IHM6NtNzjTgqjpqLDhhD2W0M+X36nZxkc3QxS
-	 1P7LnjAZpfbo3rDmG2TacKiQMTNHyhcqEXSgPClg/wj7X/vt1qhJdpKRtc3vrx74zUy3vbkcyicF
-	 8wGAsS7NvyZAEKUczF7Xo5bxCNnbcaxRLSFaR594XW79+YGWbSCPLFY6KWBhiIb+sWlSarnruU/h
-	 0FKxE89QpHg63ZYUcRH2sLaUJIEEWUDrbSnRD+ffR42z/qJkbRaSpPWbjPMOwF4NSbgfxKRitCBO
-	 U/DZOD1X2KmsT/6oEkH/l949o7gxdQMIJiWbebxjH3AYkIHkJlbIt/WXuMdRBz4bsj5mDA9m8rem
-	 Ho8PjJd6/xUa6mFYRl/CaboYyFUmJd8NVSrJXyhht5onQ0XlTbijpgR2OSBW/pbWRlTbsQqmGsIJ
-	 WhLfVyl3GFrIphUThGnil9e5V3pVkaDnLah0PEc7JO+6Tssql25QqyIF36Ccq6G4dzTd09M4OxxR
-	 L36LfsOd8ucE5B3iUINJQR3PTHdN4ME/ToKw9b+UXOt1kDRueCdslCNMW7Ekjf5BNTIf+ZgP2z3E
-	 4v/7Ft5QxyksxqMHQP/12ru20AC+nimtSuqFE4WdYzCFRsCB+Z6U6Bp074R+kRDhoJa/+MwtE3/D
-	 w0flWzbdsSE5uWIRsZMLNa+I317j2NARrqApUx1cRQUEgXi36MNn6rscDaVdWyPU/zbAwXVkYF3m
-	 Yx1x2cNB7aM16JVqIfw9Q4kFgMTS3NXRoZEcazJVvnqEUhaBQiC1lkognt36eC35RvwpGvaLPmpl
-	 l/AALurAKZMKJFbFspEhFvvGjAg733SWIYmW7JLYKYPJWMhXbx1mIfrCfxmqiQp7Da7I+6PCImaC
-	 G5NbZKJN0DYrGcqpsFvY5qtiDtZ4iXxALxNVFSz4JpsC79PFoJ3FWyVdVZrbcf2QrhbWNgLCtBh5
-	 s3lAB3xsAhITZPwn0C0WVC19DE3oTugMpuiWRq5tpNorD4otJWn3mR6AKXEB3QHRLHZ8pBhUoyuj
-	 ulYchGt2mvgRLcHYRu9iiLqCb9NFEIBUVnQG/4
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-From: Gray David <3059305632@qq.com>
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Andrey Derkach <gabin278@gmail.com>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	Vamsi Krishna Gattupalli <quic_vgattupa@quicinc.com>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	linaro-mm-sig@lists.linaro.org
-Subject: Re: [PATCH] misc: fastrpc: fix use-after-free of fastrpc_user in dma_buf release
-Date: Fri, 11 Dec 2026 01:30:20 +0800
-X-OQ-MSGID: <20261210173020.7402-1-3059305632@qq.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <axrAwK9TbMRbkbQb@QCOM-aGQu4IUr3Y>
-References: <20261027-fastrpc-fix-v1-1-4610a10a2901@oss.qualcomm.com> <20261209215855.4142856-1-gabin278@gmail.com> <axrAwK9TbMRbkbQb@QCOM-aGQu4IUr3Y>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=xpLy1Jub
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=fMtHDstPa5lqmR6qdguiXk5ji0KeUZEdWZP+T56Gq5qQGVKgzVrgtJ8nyKpd0XQRsyOww4QWisD6D4OgZUQAmiCR0aDZ1OheOaWEQr9Jo7moao1MTR2k/LAdKCLBMFXSj3WciQHGvVdoyiNjRMUmrwOMamwvYjDg/tf4wvLEaRR+ro3JEKiomNP0g3RW+6I3GVvUJsoyz9lKrSptNNGE0jbOCVPA7rgQ7QjkCSfIl9puld6EUAPg4nCVTApq4NSIoX+hKM3UvbUycRzfCAAqJPoWUp/d/wiPWUlOR9b7+NLzcKWjJ4M3RWPJvNl7UcVsYB8vw+2mm30rUrSvZKwZ2g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=+BVaXqDier7OqRpXvCTs9KIh7rVO0iReHI0y0ldrgCc=;
+ b=vtC4sgYY6W//FPukjhGWoCh6mXRFP6DbNSM2hHH9oyIb8OcuUR4sEN5Xn5oXA/zvl7O0qtodHE64CLUeIZjNQtnEUSBuAHfOCQ29TtOG0FJ98E9AB/CMwuYNsCSSRlq1XViYDDa9n9lh9zFg5ItLTQcQEMKyujplZi73U9arz43megeVFa+FEOGGGOdN0opW6ang/CE4f72fGFMygKMqH4KbA64bBIqpVNBw8mN8/1zmfoPctqQPIJ99Fuz3TcXPLCQsOQftgdSgqr9J7QyRyg4h3UuiLcgyoUn0Uf6SJ0NCFkcnJrJH6prN+r6FatXLSSCiTTJO6xHrLxgPUHFLxA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=+BVaXqDier7OqRpXvCTs9KIh7rVO0iReHI0y0ldrgCc=;
+ b=xpLy1JubLcSm+yAMR4+3ziXcQQskLC9WqFnlFc4YZBXJthEbRDVwaLadSHiDTif1kTBaOHDil/JjonExIFQzEyiZeZ8R3E/c66EjKU7IzhdJ8RbrmcZMdW5ixl4/23Evual7jE89BEF+ueBgeaaMYapW/XkRwAOKJf7lSP4/pY0=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SJ0PR12MB5673.namprd12.prod.outlook.com (2603:10b6:a03:42b::13)
+ by CC6PR12MB386350.namprd12.prod.outlook.com (2603:10b6:170:207::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Thu, 10 Dec
+ 2026 18:03:19 +0000
+Received: from SJ0PR12MB5673.namprd12.prod.outlook.com
+ ([fe80::c3e5:48f8:beb6:ea68]) by SJ0PR12MB5673.namprd12.prod.outlook.com
+ ([fe80::c3e5:48f8:beb6:ea68%4]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
+ 18:03:19 +0000
+Message-ID: <44254916-fd89-45bd-b6ee-a98cdd025de7@amd.com>
+Date: Thu, 10 Dec 2026 19:03:13 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] MAINTAINERS: Update Sumit Semwal's email address and
+ cleanup
+To: Sumit Semwal <sumit.semwal@linaro.org>
+Cc: phasta@kernel.org, akpm@linux-foundation.org, kuba@kernel.org,
+ sumits@kernel.org, linux-media@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20261210165228.111290-1-sumit.semwal@linaro.org>
+ <20261210165228.111290-3-sumit.semwal@linaro.org>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261210165228.111290-3-sumit.semwal@linaro.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: FR4P281CA0006.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:c8::17) To SJ0PR12MB5673.namprd12.prod.outlook.com
+ (2603:10b6:a03:42b::13)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -93,34 +99,123 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ0PR12MB5673:EE_|CC6PR12MB386350:EE_
+X-MS-Office365-Filtering-Correlation-Id: 17301f55-f1c0-4e8d-04fb-08df56e7deea
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|23010399003|366016|56012099006|11063799006|18002099003|4143699003|13003099007|22082099003|261026140227099003|261028144727099003|261021123027099003|261026121527099003|10067099003|261021121427099003|261102123227099003|261022105027099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	OColuEhxlI/iiSMNvTQ3988QcItlulptoMBHwnIFfdFDFQju4m5dPCd/5W9jvLCsD7z9fiiy7CFHB1/GGsfJAJBCxSHcl3mOcJs0Sy/N9axT69YMOWgeRk67l+xWWByRuisO5Q3z7gXBMYR0i/GICtEtRz0gt/JfYuzLSUqoJp9xYLLSjO4eAcJMzAoHS/yeWZve3uO3Q0IrSZ9+tMZ0oHNmBUH4qOoDvtVeqggnUHcRJalh0CmSHRmxjWSaGQMNhdqgKZFiixwcCmB3UYfgWrnMknD1xP+mMCJ5cOPwqgK07OrNiC6IcT+BUV0NmPf8I3GzhMUpvjyfVtVz0/8k6LyFiSls36cootq5AR0T/0yGDHozTWxlZrMd85DsAl6NWHH1yj2SOidfgy+P9RCuwa7h3R2eijQMYHGzusrAGrsLw7qpHPbfpoWZn3InJAnnRrPehp/AMUwPWMG2Uw8/XHHaTE+Y5eB8bvjatnnGu0k8gWId7WMCmoaSOdjpBSHbCYMksg6Vug1JAFN+7LfY3CC3ZVvGetFuOHXyGF4xhT2X2AoYCWnezu5a6YuOVO0aDrENk5gJylR8Ye1w5bqWeYhaMQM1cykA0S8bH4FjzJOg/A3f738J1q1lTgSEiJs3
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR12MB5673.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(56012099006)(11063799006)(18002099003)(4143699003)(13003099007)(22082099003)(261026140227099003)(261028144727099003)(261021123027099003)(261026121527099003)(10067099003)(261021121427099003)(261102123227099003)(261022105027099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?STRUanE2bFVOYWJiZzFWR3RWOFg3NW1yejBaMlFSWXZsSEtnVzA0ZU9rOWth?=
+ =?utf-8?B?ajNHUnpQeTBvNUlPRUpWTnRqVW9xakNoOGxMSjQ5Tzh4R2hmMkZPUkJackp6?=
+ =?utf-8?B?QkhtRmVzSVdBcTliU2xRaUpSZnM3VkR2SEYxc1FjaDdIdWFicTVCRHJtMEpR?=
+ =?utf-8?B?dG9TeXJBMnhha2NEeFlKbHVLa0p4V1cxREt6NkQva1l5Qmt5UXJ1SjZTeHRn?=
+ =?utf-8?B?alBiSHZpNkFNQ21CaytQVnJnbWEySTVWMm5MMTFzWUhsVzZVb2p1YmdjZ29v?=
+ =?utf-8?B?YVJXc3AvOG93Y1oya1JsZ2I1b2VzamxsWmh1L0c5VUUzbDNHU1lKU3hlLzNB?=
+ =?utf-8?B?L1NnbmNkRmo1akI4WUZDTENxMkFhemlkWlZDRkFhYldUMEY1a0diVGpOZWNV?=
+ =?utf-8?B?MTd4a0FOQkJxVGJVSEQ5LzloUWh5blZFOGhSZ1FCYmV6STJnYjRrRm9wbTFQ?=
+ =?utf-8?B?L093ZGpQL2Y4UDRTMkxQa3d0RGpXSFNjYzYyTC9SMlFpMFB2M1lnQUZXd004?=
+ =?utf-8?B?bWd3bU5sWHdtY3lPcHUzcTRoMjJMUncybXQxdVVwaDdPU2ZEQ0VGbUNDRUE3?=
+ =?utf-8?B?WWJ0Q2RPckdudUtvZ1NNNk1DVlhNU3VCT2dDMDNUNjlHb2h2eWtHcXZlMmMr?=
+ =?utf-8?B?bS9OZ0o0YTZCNWY1VGlEeTVFeGJnMDNXVGRYYUlqZ1U0d3pxY2t5a3NBSENm?=
+ =?utf-8?B?bFI0QVdUalBEbDlJbjNpMzJQU3M4STJBaGVaeHlUcjFWdWMrWFJJRk4vdmpT?=
+ =?utf-8?B?K2NPWkwwdlNPL2IzVVFRdWpiR3pMbGN2NXpMaGQyM0w5SVFCbURHZk9rZERB?=
+ =?utf-8?B?QVFEY2xKU3dYUERUTlU3cnljam0yazdBVTBGbTZSVGNXWlhjdk5JdGZlYVU4?=
+ =?utf-8?B?MmVtK3BnV1RPL1pQMjZrTy94UVRybnFXaXc3NGRtMXd0T2lVSFRGaWlmRnNk?=
+ =?utf-8?B?dlFKYy96cHE1azlvL01HOXY0akZYdHZHMzl1WTVSVlk4eWhUSEpmSGdVK3Bl?=
+ =?utf-8?B?blAwS29iTWdFbUJoejJ4K2JaMWZ3WFdVNERoUkVMd2pxRTRwbElBMTlBaTRG?=
+ =?utf-8?B?eE41RUdSdTg0WVN4cmh5T2FmeWVwbEQ3UkczbVNaS0ZnMGp2MFpVR2d5aFor?=
+ =?utf-8?B?NkJ1L0JFNUcyL0JLVWpUREhoN3dtWTFDekFORjRtZTRyazZkOGp4QktpaC9C?=
+ =?utf-8?B?Zi94VzQ5M1JIKy9BdjV5NkRlR1MxTVhkbndZOHNpNFlGQ1N0aDh6c0ZlTFVh?=
+ =?utf-8?B?SmwyR3VESG50NU5UYzN6cU1GK2J4S1BtTkxvQzJoWEF1ZlhLcVZCTmo3a0JF?=
+ =?utf-8?B?RjZBb0ovZVZpcE1jSzl1V0MzRXVPMk42MW5TMW5GVDdpMGk2Q01YNkZEdjBi?=
+ =?utf-8?B?cFRpMFNsbDNZQldYNWlCME1HY3pNZDNRNHAyYXZYTXViSjNBZklqTG83Q3l5?=
+ =?utf-8?B?MmcxblNxSGNOQkpjOFEzUVl0c08vWEhZYXZLNnduZERscUdweTZidGdjWC9U?=
+ =?utf-8?B?ek1jQ2xNRG9rM2pYK1FyS2IzQWtmR0wreTNPMHNidEd1SmJ6aFV6TmFUWmlM?=
+ =?utf-8?B?SURJcDhBZEhOSVdLWUlwR3pVaTRqdnpTK0JIT29DaU9jOTYzTUNlTjhOYnVB?=
+ =?utf-8?B?TkY2THphWGV0eGhaQVZjb1U2YU1KYzZVU2tMcFk5YTc2YzlMenJKOGRNNytk?=
+ =?utf-8?B?U3dwS0l0S0p2UUNlTGZxM0JkT3h3aG14elFsZW9la1pFOGp0b0xveFk2d05y?=
+ =?utf-8?B?enNFWUdCQXdBUW5wQjE1NG9mRnh4QjhkOGpvRkVYSVlVVGpOV2JJWjU2aHRV?=
+ =?utf-8?B?R21YZ014OW1CN3VNTUpkd0RKcDBUMi9DTnlOQm56V0gyUG44bHRFMk1nZmtw?=
+ =?utf-8?B?bU5iWU1jaDJuT05nU1l4OE5lYlZpTmsrOVpsaVM4bWVYbXYvQXVOT0JMcHFX?=
+ =?utf-8?B?L0Q4SGpxdWFnM21rSWdXRU12YWhRMWpzTVg1Y1RvU3B2QWhoMUkyVXRtU3JZ?=
+ =?utf-8?B?YXRXTFd0WHhFc2dWdEthKzNCVkxsYmN6QUZsak9xODdzVHoxOTRnd2ROSWV6?=
+ =?utf-8?B?QWIvc3BDZkRIUHdJVU03Wm4yMkZOUHhZWVk2ZEgwS1RtekVYbVNCWmtTTFFR?=
+ =?utf-8?B?YkdpeFoybzQ1dkZOTWpzd0xtWDhOT1ZrR3Y1K1ZMVzZPQzlxV3ZVOVB5dmU5?=
+ =?utf-8?B?d3M0eTJ1UGJxdmpQUTgrY1F2MXVtRmxERTNTUnZucE41Y2k4aFlvb00zbGhZ?=
+ =?utf-8?B?MVQ5SGJXcDh3RXI3K2J4RTdySE9WR244VXJGSEc2LzlzQVpMbHZlZjBaam55?=
+ =?utf-8?Q?YVBwonh6+QkZOxLEgY?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 17301f55-f1c0-4e8d-04fb-08df56e7deea
+X-MS-Exchange-CrossTenant-AuthSource: SJ0PR12MB5673.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 18:03:18.9683
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: NZrvzj8AZWusi6AoG6ctYNEFOaR08TD1yjOM8AoB0lXSo/W+0kpeRaA+tIq2VUS+
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CC6PR12MB386350
 
-Hi Shawn, Andrey, Loic,
+On 12/10/26 17:52, Sumit Semwal wrote:
+> I'm moving into a new role outside Linaro, so update the email
+> address to sumits@kernel.org
+> 
+> While at it, remove myself from panel drivers where I don't
+> contribute anymore.
+> 
+> Signed-off-by: Sumit Semwal <sumit.semwal@linaro.org>
 
-On Thu, Dec 10, 2026 at 11:09:52PM +0800, Shawn Guo wrote:
-> I hit the same crash on Nord when stopping the ADSP, and posted a fix [1]
-> that goes one step further and needs no reference at all. The channel is
-> only needed for soc_data->sid_pos, to strip the SID bits off
-> buf->dma_addr. My patch keeps the handle returned by dma_alloc_coherent()
-> in the buffer and passes it to the DMA API directly, so the dma-buf ops
-> touch neither the fastrpc_user nor the channel.
+Acked-by: Christian König <christian.koenig@amd.com>
 
-Thanks for the catch on the fl->maps reference cycle! Saving the raw
-dma_handle in struct fastrpc_buf is indeed much cleaner than holding a
-fastrpc_user reference from the exported dma-buf.
-
-Please drop my patch ("misc: fastrpc: hold fastrpc_user reference for
-exported dma_buf") in favor of Shawn's version [1].
-
-I tested Shawn's patch [1] on SC8280XP (Huawei MateBook E Go) with both a
-10x deterministic dma-buf outliving-fd UAF reproducer (0 oops) and 5x
-consecutive CDSP runs (MemAvailable stayed flat at ~11930 MB, no per-PD
-leak):
-
-Tested-by: Gray David <3059305632@qq.com>
-
-[1] https://lore.kernel.org/all/20261130045227.4150363-1-shengchao.guo@oss.qualcomm.com/
-
-Thanks,
-Gray
+> ---
+>  MAINTAINERS | 8 +++-----
+>  1 file changed, 3 insertions(+), 5 deletions(-)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 2f49dfb82fa2..d8bc03dcbb67 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -7865,7 +7865,7 @@ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/teigland/linux-dlm.git
+>  F:	fs/dlm/
+>  
+>  DMA BUFFER SHARING FRAMEWORK
+> -M:	Sumit Semwal <sumit.semwal@linaro.org>
+> +M:	Sumit Semwal <sumits@kernel.org>
+>  M:	Christian König <christian.koenig@amd.com>
+>  M:	Philipp Stanner <phasta@kernel.org>
+>  L:	linux-media@vger.kernel.org
+> @@ -7938,7 +7938,7 @@ F:	rust/kernel/scatterlist.rs
+>  F:	samples/rust/rust_dma.rs
+>  
+>  DMA-BUF HEAPS FRAMEWORK
+> -M:	Sumit Semwal <sumit.semwal@linaro.org>
+> +M:	Sumit Semwal <sumits@kernel.org>
+>  R:	Benjamin Gaignard <benjamin.gaignard@collabora.com>
+>  R:	Brian Starkey <Brian.Starkey@arm.com>
+>  R:	John Stultz <jstultz@google.com>
+> @@ -8409,7 +8409,6 @@ F:	Documentation/devicetree/bindings/display/panel/jadard,jd9365da-h3.yaml
+>  F:	drivers/gpu/drm/panel/panel-jadard-jd9365da-h3.c
+>  
+>  DRM DRIVER FOR LG SW43408 PANELS
+> -M:	Sumit Semwal <sumit.semwal@linaro.org>
+>  M:	Casey Connolly <casey.connolly@linaro.org>
+>  S:	Maintained
+>  T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
+> @@ -8542,8 +8541,7 @@ F:	Documentation/devicetree/bindings/display/panel/novatek,nt36532.yaml
+>  F:	drivers/gpu/drm/panel/panel-novatek-nt36532.c
+>  
+>  DRM DRIVER FOR NOVATEK NT36672A PANELS
+> -M:	Sumit Semwal <sumit.semwal@linaro.org>
+> -S:	Maintained
+> +S:	Orphan
+>  T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
+>  F:	Documentation/devicetree/bindings/display/panel/novatek,nt36672a.yaml
+>  F:	drivers/gpu/drm/panel/panel-novatek-nt36672a.c
 
