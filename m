@@ -1,96 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894415;
-	b=eESdpwUiqu7Y3vuLn3lY+MvwXRSUu4to5I0yg4HX0BL4j7bkEk/KO/PFB1NZsSHyroQg
-	 dyTX9hvnrOwUtGaJOXSZNaGhsHWR6Hefv6LbOZjojKuujQbsnKGJnArWIcUmPl86a3OwM
-	 UTqZuaA+fNyCGrVlcJwUd2cs8zUquKwQQTv/L5/MkVWJovMH8CL3Ld21KMuPJO5jYnRDW
-	 BfB8StCVxfVCTR1JB9ne7GzSnKOZhRlgQR2XmcvQEilUxjLZkyU8h4r3ombB1LABX/9gw
-	 91jN4HswsYc9pqIqPVK9OAaiNkKOWZq7PGehmfuRxjBn2j0TdW4//FjNnCnMaH1B73g==
+	t=1796897207;
+	b=gQey4BGg50rCYHL7LopDwjS7b74FPVixxgKp1fb2byqpVeHyM+c+vt/Wqin4gib6ICtq
+	 EQjl/nMC+1oKGwVZGfLzcZ3uTCgKmFsKZiNENbDhl2FH/pwHzYVRTQc7qx6eURWOO/2pp
+	 jeE4xOT4PCzrDvnj6m0EjQ3C3S2P56dRgAzQDLo8wtEVO78lMgw4jO7NMHD51855437vf
+	 D/oxqs+DDPzQnSe8nIQJ7rg0oo1bJ+hMZma32iokjFaxPSbp7VKILhiY1yoQMZP2YzqKG
+	 hHXdwRydEI7vV4TSDyC0BlL3P9+FTWCN7u+ZQQMj1PHVHQSA1D3P/NxyNWRrG/Ylv/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894415;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=f/62hoKqzP2jl01REr4dPwS0vqxMOfJW8yvMw0upUIA=;
-	b=mf+7bx1IQPzNY0RUv2BEueMqrqR6EfVC5t+g5Vt5RSr4xksaei0ocGLP3EhnHfqTTofi
-	 RPwPxgjLmRjNx3j2NDqEV07jzFyGvtpD0Jprjex7vee88P11ndLxQU0qznVVJ26iz/rgv
-	 L+Wa9L3hSPQovVkyMgaC3mvxF+u/USSF1ugbD+LQtbFzdwDGI6ogSIzn56wq9CuMRC0NZ
-	 tBFQL/3U28mVI+nG8kmUhL0F29JRcHCFtx8/YTf9ug1UXbWJ6DIY9lm3fWM/H2hZD9v/X
-	 AxCeMqbvtCGr6cpgVGVctWDq+TtPk/Qygiy7HqZNTTtqF9doVFkDlIGoqSUK6HRq1ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897207;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=XaY5gPtDB/X9jaqhykQLfI/d/GPS7TIPqmzRxZeuZ/Q=;
+	b=1Ea8VnLwwZpMRqPmUEcobrPYt4s7hLTMd9kEr1WZE/tmPchr7ScVZ8sr+Ge6QvKvEnZO
+	 2C1SkuYjMSlX4DNV4Pjc9qEndjMoMDueu5VPv8lFNh/b95FmSaNHjxhcnazqNsMxs+lp4
+	 n4rcBljSyeGm5IxF6ZIg1gAfnapeiCiSxzccp0bHt/BLkjqhcVet/cQnGrrdbK/B4YCNx
+	 kwRvZHz24rmGjIFcOzBYXEPRs/bIu+pERZzc1iSDX8PblLyP1p80d+BZIVWcZS41qxIZF
+	 0xfurcTas95e++uqXwXpldK4DY5EUDwyKbfiQXG/xLQJxDIxmzACvE9ZNLSrvDEkLSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGnhq2Nw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=FtkQyTHW;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81B01606A323;
-	Thu, 10 Dec 2026 09:20:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09695606A68F;
+	Thu, 10 Dec 2026 10:06:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09695606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGnhq2Nw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99A0D1F0092B;
-	Thu, 10 Dec 2026 09:20:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796894415;
-	bh=f/62hoKqzP2jl01REr4dPwS0vqxMOfJW8yvMw0upUIA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FGnhq2NwDOJayd0twTf8dIsjR4T8uVVd2Qu7KAhsXWuAJKxDhQDu4fqrnT0lp84Rf
-	 00inP6m7bYFyY+2V0D1Uedhg4EaleNya9x1pbySVkqWopqk/0ZGyLUHJJ73FtaOYrJ
-	 cHW3kk3bl32Nw8DrUCicl4XVYJaU76UaUY4b11Wn5/xwXoB+IrDgmuydv6/fQOkLeZ
-	 nZ7tixn71leUzCaJwBuainoHJVLWtCBpDEtYZv+mhG62brNPoJffmj6rXf7Lpw5Sxx
-	 Yh2NChTvLfh3Nbzo9sB4VGzUpXflhirwstK4My6CIyTl2NddXttYeFJD2FebwnTfFm
-	 z3aSvU2xdNGgg==
-Date: Thu, 10 Dec 2026 09:20:01 +0000
-From: Lee Jones <lee@kernel.org>
-To: Andi Shyti <andi.shyti@kernel.org>
-Cc: Sumit Semwal <sumit.semwal@linaro.org>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>, linux-media@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org,
-	linux-kernel@vger.kernel.org,
-	=?iso-8859-1?Q?Cl=E9ment?= Le Goffic <clement.legoffic@foss.st.com>,
-	Niklas =?iso-8859-1?Q?S=F6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
-	Akash Asthana <akashast@codeaurora.org>,
-	Alain Volmat <alain.volmat@foss.st.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Antti Laakso <antti.laakso@linux.intel.com>,
-	Asmaa Mnebhi <asmaa@nvidia.com>,
-	Bakulchandra Shah <Nehal-bakulchandra.shah@amd.com>,
-	Carlos Munoz <carlos@kenati.com>, Carlos Song <carlos.song@nxp.com>,
-	Cedric Madianga <cedric.madianga@gmail.com>,
-	Dong Aisheng <aisheng.dong@nxp.com>,
-	Elie Morisse <syniurge@gmail.com>,
-	Enrico Zanda <e.zanda1@gmail.com>,
-	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>,
-	Gao Pan <pandy.gao@nxp.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Hans de Goede <hansg@kernel.org>, imx@lists.linux.dev,
-	Israel Cepeda <israel.a.cepeda.lopez@intel.com>,
-	Johan Hovold <johan@kernel.org>,
-	Khalil Blaiech <kblaiech@nvidia.com>,
-	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-	linux-i2c@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
-	Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
-	Piyush Malgujar <pmalgujar@marvell.com>,
-	Robert Richter <rric@kernel.org>,
-	Roja Rani Yarubandi <rojay@codeaurora.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Shyam Sundar S K <shyam-sundar.s-k@amd.com>,
-	Siemens Networks <michael.lawnick.ext@nsn.com>,
-	Suneel Garapati <sgarapati@marvell.com>,
-	Vadim Pasternak <vadimp@mellanox.com>,
-	Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>
-Subject: Re: [PATCH v2 0/9] i2c: Fix 9 critical and high bugs across I2C bus
- drivers
-Message-ID: <20261210092001.GY12361@kernel.org>
-References: <20261208163248.1658285-1-lee@kernel.org>
- <axniCDnkOnPp2RCj@zenone.zhora.eu>
+	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=FtkQyTHW
+Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 7D4CB270;
+	Thu, 10 Dec 2026 11:03:57 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796897038;
+	bh=jPKP2lTZ8VFhxG8QinvZAT86FpVHRZIM7myPbMb0xHU=;
+	h=From:Date:Subject:To:Cc:From;
+	b=FtkQyTHW8O4hdqucwS8Xagvt224a7d5fu8+7naAdcxbdLCWnp5LTwVkcrq7FidIsv
+	 VCmdjIBvXD4Hkabe2p+qLKRhogdhJqxnvzMpxJe0lfT/a3wpXuuirzBrUjqaVd1wYr
+	 sYsJTeDDYHUvhsBUvARxwrZ70LzFoXpDn7Bm2Pcg=
+From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Date: Thu, 10 Dec 2026 12:06:18 +0200
+Subject: [PATCH] media: raspberrypi: cfe: Fix the compression control
+ register value
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -100,25 +56,81 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axniCDnkOnPp2RCj@zenone.zhora.eu>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-rpi-cfe-fix-comp-v1-1-38f499d0ab68@ideasonboard.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw5AMBCF4VeRWZukrcvCq4hFjcFI0LSIRLy7Y
+ vnl5PwXBPbCAarkAs+HBFmXCJ0mQKNdBkbposEoU2qjFXonSD1jLyfSOjss2ObKdllpKIN4c57
+ j9iXr5nfY24lpeztw3w/z8E/XdAAAAA==
+X-Change-ID: 20261210-rpi-cfe-fix-comp-5ea40ad362c3
+To: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ Naushir Patuck <naush@raspberrypi.com>, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>, 
+ Alen Karnil <alen.karnil@ideasonboard.com>, linux-media@vger.kernel.org, 
+ linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ stable@vger.kernel.org, Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1657;
+ i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
+ bh=jPKP2lTZ8VFhxG8QinvZAT86FpVHRZIM7myPbMb0xHU=;
+ b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrGnmuYrOzgt4mYcziLO4NgSXSBkCaf/4Oglvd3
+ v0OWxrnh2WJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCaxp5rgAKCRD6PaqMvJYe
+ 9UCOD/oD5B3yD/cDWxFmvnkrFAfXEORr5x7x53Pxgr4jEtsMd02Djd2geR4qVAw85woK8P49gZn
+ Al4278GJ99OPMaTZ7gUTQv4vUyH9zZLzO2fwF7otmL278giU+yakSJZzctSw5pFPZA4JwaOBdND
+ //y5uEe59fifCGuxjU9XIRAlqwRRFYeJn8hQ90EKyOB/Y5ZGKekctxwnHvTBISmaKJTpDBItsBb
+ 08fkm1mIP9zKmKbB7qGXGmYLRSdi4srKefZKbnHSN5xF8KoVdMYCbB7fTinQ4LuASkkPIthkS9w
+ FETe19z9MrwiYd1VodNoMWuJKu7K2m8ZjLnQHAZny8bfAXztI0maU3NH8t3VpPCe17/ENXZ6hgF
+ Qr7+PkF1AXbcQwgtDi+krwydwUOlBX93aAVlGSme9oezk7XddjjWYh/ohivF1sfMuHWjbQk6DEr
+ xiPuQt+gu6V9fHj/yIKC1bLOqW6Uak7N3nNauBe9S8SJRszl2DDz98Ct5oXSvfgUbIbbXu/2tr0
+ zjWARqZaYvOH1rVuL3cTWquMKMHibz0B8CUsLdBXeC7k4dUxlahFO5UZhSTJTCoCi56mtC7Rt9B
+ znOseXlRJRMSOvR0s7AqZWXxZ5cx1Ds+H5d5ak4Q9Y+ibXePaDzb7wIusV5HbZVG9QAv2+lJEeZ
+ x2ay0miihvLU3fA==
+X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
+ fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
 
-On Thu, 10 Dec 2026, Andi Shyti wrote:
+Capturing compressed frames from the CSI nodes (i.e. not via FE) does
+not work, and the frames are received uncompressed.
 
-> Hi Lee,
-> 
-> meanwhile...
-> 
-> > Lee Jones (9):
-> >   i2c: imx-lpi2c: Clear rx_cmd_buf pointer after freeing in
-> >     lpi2c_imx_dma_xfer()
-> >   i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
-> 
-> ... I pushed these first two patches to i2c/i2c-fixes while we
-> sort out the reviews elsewhere.
+The issue is in csi2_set_compression(), where the driver writes to the
+register with the aid of set_field(), but has the value and mask
+parameters swapped.
 
-Thank you Andi.
+Pass the arguments in the right order.
 
--- 
-Lee Jones
+Fixes: 6edb685abb2a ("media: raspberrypi: Add support for RP1-CFE")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+---
+ drivers/media/platform/raspberrypi/rp1-cfe/csi2.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/media/platform/raspberrypi/rp1-cfe/csi2.c b/drivers/media/platform/raspberrypi/rp1-cfe/csi2.c
+index 66d0dde6d840..9138a5769fb9 100644
+--- a/drivers/media/platform/raspberrypi/rp1-cfe/csi2.c
++++ b/drivers/media/platform/raspberrypi/rp1-cfe/csi2.c
+@@ -304,9 +304,9 @@ void csi2_set_compression(struct csi2_device *csi2, unsigned int channel,
+ {
+ 	u32 compression = 0;
+ 
+-	set_field(&compression, CSI2_CH_COMP_CTRL_OFFSET_MASK, offset);
+-	set_field(&compression, CSI2_CH_COMP_CTRL_SHIFT_MASK, shift);
+-	set_field(&compression, CSI2_CH_COMP_CTRL_MODE_MASK, mode);
++	set_field(&compression, offset, CSI2_CH_COMP_CTRL_OFFSET_MASK);
++	set_field(&compression, shift, CSI2_CH_COMP_CTRL_SHIFT_MASK);
++	set_field(&compression, mode, CSI2_CH_COMP_CTRL_MODE_MASK);
+ 	csi2_reg_write(csi2, CSI2_CH_COMP_CTRL(channel), compression);
+ }
+ 
+
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261210-rpi-cfe-fix-comp-5ea40ad362c3
+
+Best regards,
+--  
+Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+
