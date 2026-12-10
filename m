@@ -1,75 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942401;
-	b=VhSgjY7GdiG1aGqZgPr+ragAxxQFHtekKPLkWc5A+HlzOg0ddmbOV8vIYbWuN9xEHIlc
-	 MHI4/76VpT/R8WbN86H3JU2yNxnWJiyLuewLAHwYntCXUBbnvcNZYI8zpdWmdcZeCC2Md
-	 x+7EnQvvnGRv0fK9/ePRLL55j0k7yCxIxNHsuU0E33o6ZtFfRR0QOzavpLIS2zUTOgKpL
-	 SAxB0sY77mxierEWkvAn98d2l2nAQBJs9Z2ltmxh0MHsoW2UxlVwly0puBURofw8ytcIi
-	 5W5ZqdnGld0dGGqN3bkO7SC1i5yOD/oVMy0GECaUkwoN32aX6fQ1gdJtgZ8GwQaCuzA==
+	t=1796946040;
+	b=SSl/CmFVY1br3xvwH1r5XEXz9Cg7TR9Cb/Ohv0cIke8WCHFC0H6Ault2RBOoUdz/mtT0
+	 cSstdQdcT7HDAkPcBmvOQggCwwpr3LUr43XK0WBBm+16UZjKiOtwEhM48O1U8iWkXhW2y
+	 17FoAuu0k51g67hSy3D6uY1A0WtWP9A6s0npf1rSum5/S3pkM51j0eVh7kWNqa/IQWi9G
+	 lsIqGxxUeOviEkL76ltHgOVqG52FqDAwYa0FCsF4DioB8TItbSAYufo64ssCm8K6w3Nb2
+	 shrIzM2bDP8N72fhLy1lIrZGPmnfyuCVhCxAeZlV3MN0DJ/V48/CjYZjGCh4M33mvQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942401;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=yDHOgJS77zdw3YxkRvTBTF0lRGHzcRN1MsKkbXUV2Ro=;
-	b=j/bOl0GjoQDQF+5f4Vrwoxlqekqa2K4ipb1kjeaBOsNjSlAQJnmF/g2h396lipXSGmBw
-	 g/D+Ik062sd5a9MadOBoXLPQCBrN7SNo0NP9QVJDPDlmbSqgz7mQNxMW1JusR9VMpREaY
-	 MegFvAVJbwwa17V0KpV4jIWSulE1BlX7g8xqEy0SKXZpLkZlLR1LrGHfO9ldBdAEFGPcI
-	 0L/8yGlqGFTfxqUf6dTxfiLU9ejGr8IPnngqi96tqy90hJQTTCk0JVi5CSwfKuCPjokfP
-	 11I+1fTaSaDprd5hm3waaMiqrVADMQQD+wF6YGiODsbsPKkxoCN5Agfb3gylhRrrPGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946040;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=djL3Ju65a3YHLlFxBFVO1KQFX3f56jXpLNssgPDNFnI=;
+	b=kKC6OZ0PDRiM3qRGp2+DV4NpGrwXPDujDkBBAvgs19uWOoesyhO/E6T+3hSCYZbk7iKv
+	 gUUZK3C0g0CRCWiR+5ENOVBNRk3Rm+Lf1L5/qxa+0ssYFP/sqB0B/E1sDeCJORcWgYpVo
+	 hMXekA8GpYS9wuuSC6bGvbP5Xo+RF7+cyFu8Hptx837yKUrTNwYzBa1xSoxjC1U9pMXdQ
+	 yoVLC/uvT6C+F1jAfkyqeijq5uD/oApBHKRWCHQ/A8A4zbG//mpdzEzBzWmtQqpR5eSGd
+	 upmNuYkrmSpXnS9rt9o3E3QpfzNB7ncoduaibegoXFuknY8WJ4f7fsJaTj3axhp6zzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Bbw53RM6;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YjV79q+3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 818C5606A32E
-	for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 22:39:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 818C5606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A47606A31A;
+	Thu, 10 Dec 2026 23:40:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Bbw53RM6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=yDHO
-	gJS77zdw3YxkRvTBTF0lRGHzcRN1MsKkbXUV2Ro=; b=Bbw53RM6a+2/ITHGLFsx
-	fdgyMkXCCuhUPP1xd9NO7pXi+oH5b8Cdi9T57zkxAmi88FNnZoUtRlGSSqshKOOd
-	HKgito6h5FOATRE7xK22pyOrCuj90CrwwfT7fcMIfhJ2Qb+bBDmJYGH1nW9xxZuT
-	q9b+gHYNfIMDQ5a6dOHV1SJV86fSbj6afGmRkWj7cP8l5WAASf2sSqAJeY+wBT3+
-	utN1zqR0S4pGuaYw7l5ZvennBC//GUaU8Yu7Qi+79SXbmuIqSVx/2YWatqw8l4tM
-	O2cz0lyQ7OnMKLaF8IXVc1mI+9ajmAN4hzEC2w9ZNfZEMdx4vP5ue33sMijAWRnT
-	Ig==
-Received: (qmail 940739 invoked from network); 10 Dec 2026 23:39:57 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 10 Dec 2026 23:39:57 +0100
-X-UD-Smtp-Session: l3s3148p1@OnY8QU9igIQujnuq
-Date: Thu, 10 Dec 2026 23:39:56 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Frank.Li@oss.nxp.com
-Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Andi Shyti <andi.shyti@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	"open list:FREESCALE IMX I2C DRIVER" <linux-i2c@vger.kernel.org>,
-	"open list:ARM/FREESCALE IMX / MXC / LAYERSCAPE ARM ARCHIT..." <imx@lists.linux.dev>,
-	"moderated list:ARM/FREESCALE IMX / MXC / LAYERSCAPE ARM ARCHIT..." <linux-arm-kernel@lists.infradead.org>,
-	"open list:RENESAS R-CAR I2C DRIVERS" <linux-renesas-soc@vger.kernel.org>,
-	"open list:DMA BUFFER SHARING FRAMEWORK:Keyword:bdma_(?:buf|fence|resv)b" <linux-media@vger.kernel.org>,
-	"open list:DMA BUFFER SHARING FRAMEWORK:Keyword:bdma_(?:buf|fence|resv)b" <dri-devel@lists.freedesktop.org>,
-	"moderated list:DMA BUFFER SHARING FRAMEWORK:Keyword:bdma_(?:buf|fence|resv)b" <linaro-mm-sig@lists.linaro.org>
-Subject: Re: [PATCH v2 1/1] i2c: use dmaengine_get_dma_device() instead of
- chan->device->dev
-Message-ID: <axsqPDbGlw7tpjQE@shikoro>
-References: <20261210033236.569603-1-Frank.Li@oss.nxp.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YjV79q+3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D82101F0092B;
+	Thu, 10 Dec 2026 23:40:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796946040;
+	bh=djL3Ju65a3YHLlFxBFVO1KQFX3f56jXpLNssgPDNFnI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YjV79q+3yMiNuANXaim8xEj+Fapslb0eNtm9Rl0TxBOkHjK45/50CLigSOS5AT1Wq
+	 5XLCUTV1+CgxCzfQjqJJcKSa2jL8CekG8v7DENU9Ite/qxPu+REXjkNarZXXDpnJeL
+	 tRCjGXzIqlXtWhc8apWGQxiDYydD+yfowDyuRQ3Rur5V2QfGDZf0MdpmQLE16tBV9g
+	 XJY92UaEPcEo8ESbL8+JxxHBHKV4EFgTdNGA2jycmYIb1kOITXT9orxncvtr8Ni8F+
+	 zskPpOc8Lka6I10Ruu2XJ/LIoehzGNzho6bmHJbhm9zacV94DHNMX0tK2Hp08g/rLE
+	 uKvHBahc1CFzw==
+Date: Fri, 11 Dec 2026 00:40:37 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Herve Codina <herve.codina@bootlin.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Rob Herring <robh@kernel.org>, 
+	Saravana Kannan <saravanak@kernel.org>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+	Peter Rosin <peda@lysator.liu.se>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Hans Verkuil <hverkuil@kernel.org>, linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-media@vger.kernel.org, Allan Nielsen <allan.nielsen@microchip.com>, 
+	Horatiu Vultur <horatiu.vultur@microchip.com>, Daniel Machon <daniel.machon@microchip.com>, 
+	Steen Hegelund <steen.hegelund@microchip.com>, Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH v10 1/6] media: rtl2832: Use I2C client device as mux
+ device
+Message-ID: <axs4UpaVyiBv7Eeg@zenone.zhora.eu>
+References: <20261118133927.366482-1-herve.codina@bootlin.com>
+ <20261118133927.366482-2-herve.codina@bootlin.com>
+ <20261210124304.645af953@bootlin.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -81,32 +67,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210033236.569603-1-Frank.Li@oss.nxp.com>
+In-Reply-To: <20261210124304.645af953@bootlin.com>
 
-On Wed, Dec 09, 2026 at 10:32:34PM -0500, Frank.Li@oss.nxp.com wrote:
-> From: Frank Li <Frank.Li@nxp.com>
+Hi Herve,
+
+> +To: Hans Verkuil <hverkuil@kernel.org>.
 > 
-> Replace direct dma_chan::device::dev access with the proper
-> dmaengine_get_dma_device() for consumer API.
+> I didn't receive any feedback on this patch and is blocking the whole series.
+> Andy is ready to apply the series.
 > 
-> chan->device->dev is not always the device used for DMA mapping.  Some DMA
-> engines support per-channel IOMMU mappings, so different channels may use
-> different DMA devices.  dmaengine_get_dma_device() returns the correct
-> device for each channel.
+> Mauro, can you have a look in order to unlock the situation?
 > 
-> This also prepares for making the DMA engine provider data structures
-> private.  DMA consumers should not access DMA engine internals directly.
+> Even if he is not mentioned as a maintainer of rtl2832 driver (orphan driver),
+> Hans already applied some commits touching to this driver. I've just added in
+> To of this mail. Hans, can you help ?
 > 
-> Signed-off-by: Frank Li <Frank.Li@nxp.com>
-> ---
-> change in v2
-> - update i2c-imx
+> Andy, what's the plan if no feedback are received?
 
-This is not helpful information. But the code looks okay.
+I'd take it through i2c.
 
-> - use dma_dev var for i2c-rcar.c (Wolfram) and i2c-sh_mobile.c
-
-But this is and the new code looks much better.
-
-Applied to my for-andi branch, thanks!
-
+Andi
