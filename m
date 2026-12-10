@@ -1,85 +1,101 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941809;
-	b=p2k5YNWqn8hvG+xMwb5LeFUUkjOYV7s0QoecGtBoHJDfAZ8Wv0Ubxo5iu8pSQXEjLD5F
-	 AMk8DecvOX8hfEB15vENe8bstMlAaaLoBYswyXNpLBUEFIsQLEfRFiME13AhMdE1bJTdF
-	 AFLQTXJWbLFTlAzGSRRtW5HvrYUw4j7RKopFLtYpnXP2+V9zQCRa5W4sDwJQdHje/guwG
-	 KrZoWlmjTq0lYneWQw1FTg54aIk7BfdIVl5QiXH96whpW8BOzWx7bfzxbc+kkEuXErUuF
-	 cquq+Qh4FrVLxVgb0rXYM6G7537000yIWlB/2dx0ed4dx03H9HEQ1U1JaU3CSne9ITw==
+	t=1796942012;
+	b=xFGVYQJH8qTGsHD+wvH7GRRylzS2q4NXxYrZd1n+NMIYezs3zEAMl///JhGMy8LOWM8O
+	 YhKb7HeBCeEFUQTAtBkAnVX6YwIGuT0q+RvoyiVUnHLJP+GNxGXhwteevU1YCMJy4uzcp
+	 KXOx0bh8hKEvK/NfHk0nnSaQuE+5s7bucOnCdjYXyvqWGo1PSXH7Y5DDz3O/IW2YoBIaV
+	 xODUlfbdISZs93tV1rlNeYVAjNe69RdbsAMIpp6DiGxxOOcws/O8PW55Y14Pmj7a29Dem
+	 9he3CWh9hcvgXmbHeLTcTgdNMo9v2DaM15OrdT+f+3NHxabO7DGCs9PBSV1XV+woYnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942012;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=F+3qB4hPNyaPWeWEY1Yffm7nXmYaUenFDBoN2oY1lJA=;
-	b=g+DDP1clmyg+OolzGUusog4lFISPvNX/faoMES9iTD2Auioh3n40TNPhINRo/OEFaCdT
-	 XTh4xhwo0+yXZkDbpIFYNx5z8I0+ZOq/HVAgqzdj7Y1h0ijCTPa6ZHUk6yvjIpHTxeljj
-	 kMAUI1QHPAeE8M2KI0/bEjM/dUT6WcsVbackSDlV1dh7QyoU3zBExKBQq2Dw/FLQ8cAt0
-	 DdMlyhpQOhXDgi7HB/6VZEB9zODXW4GXqeOVHsn/EcRnsTQ7W31l0FUykJ7G/DUYL15wJ
-	 P7WA8/zVyRrwsbvzpm+z9jTiHo5H2oEytEb1LPp3b5pczF/M7LvzRzSdSyS+L2ulv0g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ZkYGxlxZw2+1cIKrR0pTXKOUO9fl0zz3ZAU5fHAoO9w=;
+	b=bqqqmv1EIHKntCTAgDSvG4jxBIpJvslXNwgfc5mHM+nluoej/5UUAgoLMRYjq3CslL5a
+	 4gEnFUZXKCJJx3F47llFl93V15umqwSQ/JEV3KG3wbFgji47KsmmpTDM++9Byp0p5845L
+	 p86yfFnPrFz0zoXcta2ryMSzc5JAvs69hsiUshwKTMNW3oYORx6TRpbknJ4iauzlqPSzf
+	 FUuUXM+DUQhirrCAfCmUhhyRzM9tEO1EwtvDSCtqQT3feEzMtGEyFR5s2Qqc5K1KUcjxi
+	 +iHps6/GCi88kTVy5D0tyKEQ4GCmFIIBeHLtantVrL1ExtQOB0531O9Y+9xHZiA/cIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ceEZbMv0;
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Ws9lbLT;
 	arc=none smtp.remote-ip=209.85.128.46
 Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB496606A329
-	for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 22:30:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB496606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 749AD606A31A
+	for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 22:33:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 749AD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ceEZbMv0
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so2626815e9.2
-        for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 14:30:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Ws9lbLT
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc1ec9e134so1990345e9.3
+        for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 14:33:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796941807; x=1797546607; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=F+3qB4hPNyaPWeWEY1Yffm7nXmYaUenFDBoN2oY1lJA=;
-        b=ceEZbMv0/pnHS0tWqE9rryLC3gJqTZZdcR6UgHMESPFiDKMAM4cmDUfq5iV6ipuiWz
-         2mJeBxuuPupczMboTh1H0KOYNOPu3I6CsdHJazuosf/0/HSIA9husaoSB2XM0TFUrlSV
-         84JVgbFDzvmYqGLOybiIxhFFhL13gMHTI/2YSgXAsw8ea5pcd3lISFf/gMwS5LpNTZgm
-         y1ZzK80LxsBg+pqUG2WsEESVxLty7lL/2yGf1/PqX+ygA0imeX40o9tJod9FFvqFEw2R
-         gzryaorI0JOH+2FxhW7j7e0wm4/wutBABoBPUzQr1zo2bG0IbDpbqRSERz74xvXIGW8m
-         i9Qg==
+        d=gmail.com; s=20260707; t=1796942011; x=1797546811; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZkYGxlxZw2+1cIKrR0pTXKOUO9fl0zz3ZAU5fHAoO9w=;
+        b=0Ws9lbLTzhjM4u9o694jKjv+ln9a00d1EVzc06w433eqmla1Xs4myHoP+t6IjD739e
+         lk+WcOJhkQg/PeNsK+xRsq6/oNL6LjSPbHtweSuBZ+lKMQ0NJgs3p4njUdOL+13T0I65
+         rTvaiwcAchr7GcHhWuvsq96CAHeHA8m4rYOdhTLR2pSsw0ATYzbHAu1fiS1Gm5NQI1OW
+         c/Sk0HuD4tLGCUzKnzyFc2jrgtE1dJr9lAFuJVW3gsyG5azsG7WxW3KI7/MnEBhwoNwO
+         5Yk3l+Ydb7fX3NdqHkbMZ6o+nkgvYXPXRz4yVyQDI7oot/HAEZj03yGVoMpBTZLa5j9f
+         F5lg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796941807; x=1797546607;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=F+3qB4hPNyaPWeWEY1Yffm7nXmYaUenFDBoN2oY1lJA=;
-        b=ETs0v2OmE9zv7Z62T1e/8njrRjl6R9it/8IjCTYiQcE9m6JWY8BmImoujDfCApppQj
-         9DYtM0j5yazOvswVGK4LRKENePdr/gBoB7unZ8j12JtPNVqabBJZ/Kf0bLW/5YbIhIqT
-         fzd4p2TfwBamPadDEwc0GzSPUnbKXRa8brxqtW8IldHV6OwKHw9SN/dA8XS5IA3v/f91
-         Y/UBQ5pMAeZYtlpE5g9eOgAwvCIzCL7+nQCf0MqTgX8Dvy21roTd9wFX6Yz2UNcPqX1x
-         en1P0HubCtxoxeWyt9QV5NU0kepBZ+bmQgDvaj3mI8A+YSPiNVCGG4tx5J3MPsMafhXT
-         4Z/g==
-X-Gm-Message-State: APuU4Z/KC/SGluQUXtX7Pico2jzzf+YAjP9KZJT4F/ojyocoOb77mMWX
-	/loy1mBHZW2getRB8Ey2rt/xTiIGrWrQcK/KdfFKX0VPpa+B7K1Ahpg7coz9UPx/SxM=
-X-Gm-Gg: AZFdTZeTqkcMC5dmKfhxn05Jok17Fnaxi4dabHyx0eq/K2sOe3zvGGFey32HDqrTz/9
-	NsVqG2bNINbLoCUrtEamqcqWkuCI2OPdd9o41I2kJfnshM9sJnPwdKX2zS/7f49bWLcSy/MLyDw
-	CL2INCJEgoGXm3bcyDvkEas33Z0qYwFU1SjaNITYFGgDojGgGgfZWAgBb1GHxVzttBB+8VJ46iR
-	BpWOjhBu8/y+NjYGDnS6uVUBiAu5zJVN8MsBNdXeJldv37fL/OhY9jNn/PTYbPGWWy8cjAy/U2M
-	H9da8JLuPJDQaab9M8Gi62Lkrmk9LPOILf57KL8Lv7Vus3i1rR3WI6crTCl+p8t9yp02Hxjea2d
-	wPGDFtc/T82mPRaEV5FCsOGrj5HCiioO8SraYmRwSmI5jN2gD5C2yYtiJ2ccys2FiOeeTXFHNnN
-	VkElg++SyXyDcKGYAXINA3su0UtgNA5n6mHlHcQguQZqPYesyamV3c42Q4Rr9Ll3sxxiONHzUeM
-	YxYSfw6KkB+ZEpaDXIRDcvq24V68hzLGlTPfzN6X6IqC0msyahwuN/gSkWIlwpNRz2MQp79kqEt
-	qT1/uMrn6atqV1svVaVMGUXx/QkZBbR2PvdKkdYB
-X-Received: by 2002:a05:600c:3ba4:b0:49f:e772:6ddf with SMTP id 5b1f17b1804b1-4bc27a4ef4bmr13476825e9.32.1796941807313;
-        Thu, 10 Dec 2026 14:30:07 -0800 (PST)
-Received: from [192.168.0.167] ([51.37.173.20])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28b118dasm5663695e9.2.2026.12.10.14.30.06
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 14:30:06 -0800 (PST)
-Message-ID: <426be33d-c6b4-4293-99fa-7958c3ae2fba@linaro.org>
-Date: Thu, 10 Dec 2026 22:30:06 +0000
+        d=1e100.net; s=20260707; t=1796942011; x=1797546811;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZkYGxlxZw2+1cIKrR0pTXKOUO9fl0zz3ZAU5fHAoO9w=;
+        b=zPEtNSpqkNRBPh/8re8BrGcbosql5d/DdzdeeyU5huHkhwGKT8+NunNYMztyDHJjNk
+         DbmdkNBNWJyhDBPHY9FNzqGMVYF2xgZoKZVrRhqUlIm1A6anYOFUzrkdkeJT0MALL4f7
+         01QGv3jHxBdGhDAHIsdDRNG3mybpVo2R8/SD2vzcWq05c4hxsBaO65fEnw9Z64gOk0lQ
+         oa0Wd9gXkGitdXaZpLtCikhUyrhAO9ulq2WMXwGD0tc38avbCwgCj73NonqkXoEwmCmV
+         RgeJV3LKVqFMuCngiSluq86b5V5zog+MWldSE5NZ/FLUSUKMVumrLJLpngMo8EFgCl+r
+         vPqw==
+X-Forwarded-Encrypted: i=1; AL+hErF8ZarOYPiKAJnjiipjYg3ySiLI8aoIrjTHGkahvYWzLFelOc0tgAPFfJYCXSa/z9ujdJ/3RFqsYhWVtQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/3PK233Ve/SpSxW8Y8iDckzmu3IXFck4QsD/Bo0DH6naRkugim
+	g9dOtSpeRWhDp0y5XIyI15O2c9FXTx34cXBccaMRqHxg8NVhrqS4sLXI
+X-Gm-Gg: AZFdTZclTu+5G0//+NcYCod4mL9BYMMV5irWJUhTrCuH2XtwLeSfg+KJFrkSULCW9s5
+	2ATgzJ+3tZ3FXtCgiufTn2vm7nvtjVD2QVR4ND5Xr/E88xcW6+V7MDDWamKH7Ia62d2i43dTC/s
+	a22mdKKsatMRWfOM+/MOHHRVLcb0Coz+mflP9gL+688WMrqBf5tvWVTYsAfXAErer862F1fUuLv
+	kc3noFIP171jyy7dRM4z6weqmff4+Fi7ADLT+S2YvfFhufdHKO8jpf1urVw7GvaX+OGncWesPev
+	kuaZOGZYowvhcuGLVTSbd8Roo1pqTh11ad91YhIqEKVTihXslYO4UVUjtu/dPnbcLdtXGL8iYQl
+	McAdvIC9aJ9r96e3z2xeBfdknb24kNfknY1+iGotuLysdM/x5341Km1/32gOc1p6gMlxTbKRN1h
+	iK8mCjintVK9fQG0BlWXdwFjJcxptEEvIX42CP2yiN9vxEOZKIXnCMyvPb7EJWabYlF8ZxsMfla
+	8vKQM5Z9fIeX4fKbgVSH+K7kjvegCiH+gWymIV6BK/vn21zNDfksRaobOUulnDNAI/a3SKIUg4g
+	5PCly6Xe70SD8lIzQxlc35qXKAfjl71gIo3z87i0iD3UCdAviV4fTDZFDOoU8+X2Pdn3qdZpK7q
+	nrj8vKp/EbZqHKUmWPcGT2RixsZJzW4Oy47ME
+X-Received: by 2002:a05:600c:4eca:b0:4bc:1d27:691d with SMTP id 5b1f17b1804b1-4bc27b8de2emr11787725e9.18.1796942010642;
+        Thu, 10 Dec 2026 14:33:30 -0800 (PST)
+Received: from figssurface ([2a01:14:8023:4f00:4df:f921:6504:a63a])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7824d4sm912495e9.7.2026.12.10.14.33.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 14:33:30 -0800 (PST)
+From: Afonso Figuinha <afonso.figuinha@gmail.com>
+To: Tin Posavec <tin.posavec04@gmail.com>
+Cc: GuyliandeJong <guyliandejong@proton.me>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Bingbu Cao <bingbu.cao@amd.com>,
+	Dan Scally <dan.scally@ideasonboard.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/3] media: i2c: ov9734: Add power on/off sequencing support
+Date: Thu, 10 Dec 2026 22:33:28 +0000
+Message-ID: <20261210223328.181071-1-afonso.figuinha@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261130095020.3717-1-guyliandejong@proton.me>
+References: <20261109-ov9734-ipu6-v2-0-0481b512c4c0@gmail.com> <20261109-ov9734-ipu6-v2-2-0481b512c4c0@gmail.com> <20261130095020.3717-1-guyliandejong@proton.me>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -89,44 +105,65 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 10/14] media: qcom: camss: csid: Let a consumer hook
- into the frame start
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-msm@vger.kernel.org
-References: <20261203-camss-hw-ts-v4-0-c271022b4b0d@oss.qualcomm.com>
- <20261203-camss-hw-ts-v4-10-c271022b4b0d@oss.qualcomm.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <20261203-camss-hw-ts-v4-10-c271022b4b0d@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 03/12/2026 16:53, Loic Poulain wrote:
-> The CSID publishes what it knows about a frame start and leaves a
-> consumer to read it whenever it next needs it. That is too late. By the
-> time the VFE handles a buffer done, the published state may already
-> describe a later frame, so neither the timestamp nor the sequence number
-> can be attributed to the buffer the VFE is completing. With two frames
-> in flight,
-> 
->    SOF_0 BUF_DONE_0 SOF_1 SOF_2 BUF_DONE_1 BUF_DONE_2
-> 
-> BUF_DONE_1 reads back what SOF_2 published, and the two buffers end up
-> carrying the same timestamp and the same sequence number.
-> 
-> Add an optional callback, invoked from the CSID interrupt handler once
-> the SOF state describes the frame that just started, so a consumer can
-> act while that frame is still the one being captured. Nobody registers
-> one yet.
-> 
-> Signed-off-by: Loic Poulain<loic.poulain@oss.qualcomm.com>
+Hi Tin, Guylian,
 
-Not so sure about this one myself, feels like putting the cart before 
-the horse wrt stats/params and syncing but.. hmm, will get back to this.
+I see the same on the Surface Laptop 1 (OV9734 behind the IPU3 CIO2, an
+INT3472 discrete device provides the clock enable and the reset GPIO, no
+regulators). I applied patches 1 and 2 of v2 to the ov9734 driver of
+v6.19 and built it for 6.19.8-surface-3. For testing only, I added a
+module parameter for the delay after releasing reset, and reloaded the
+module repeatedly, about 1.6 s apart. The counts include the reloads
+done for the streaming tests below:
 
----
-bod
+  delay after reset    chip ID read
+  427 us (v2)          3/9
+  600 us               0/3
+  800 us               1/3
+  1 ms                 5/6
+  1.5, 2, 5 ms         3/3 each
+
+Failures are the same -121 as on the Laptop 2:
+
+  ov9734 i2c-OVTI9734:00: failed to find sensor: -121
+
+As v2 already keeps the clock running for 2 ms before releasing reset,
+the extra time is needed after the release itself. I did not vary the
+order or spacing of the loads. At 427 and 800 us the first load of each
+group passed and the following ones failed, so the time the sensor
+spends powered off may play a part.
+
+In one run where the v2 probe succeeded, the first stream failed: the
+first register write after runtime resume returned -121, and the stream
+timed out with no frames:
+
+  ov9734 i2c-OVTI9734:00: write reg 0x3030 return err = -121
+  ov9734 i2c-OVTI9734:00: failed to set plls
+  ov9734 i2c-OVTI9734:00: failed to stop stream
+
+So the delay matters on every power-on, not only in probe.
+
+With 1 ms, libcamera (IPU3 pipeline) streamed 1280x704, 150 frames in
+5.2-5.3 s including pipeline start, in both runs where the probe passed.
+The sensor was runtime active while streaming and suspended afterwards.
+One of the six 1 ms loads still failed, so 1 ms looks too close to the
+limit here.
+
+The out-of-tree driver I have been using on this laptop waits 6 ms after
+releasing reset. It has probed on all 14 boots since early November, as
+Guylian's 5 ms version has on the Laptop 2. Something in the 5 ms range
+would leave a margin on both machines.
+
+One more thing for v3: the ipu-bridge entry from patch 3 is already in
+media-committers next, as commit c410e8f9 ("media: ipu-bridge: Add
+OV9734 to the supported sensors list"), so patch 3 can be dropped.
+
+I'm happy to test v3 on the Laptop 1.
+
+I ran these tests with the help of an AI coding assistant (Claude Code),
+which also drafted this report. I checked the results and the text.
+
+Thanks,
+Afonso
