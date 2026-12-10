@@ -1,93 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898689;
-	b=cdJWMynA+pVdM+D1AoSNA9DaviSnatBXI6wI79dFIVIzxnncnC5EG4dUNacVwizRH4my
-	 cM94ifMQ60PdHyAex+28T6m7VIFMPCCyVG9ky2K6EY0Rjxs12FAVE2Jlc4lUXsEQtpwmN
-	 4KmeAl7rszIWc3HNLypwldayJjrKPKLgIao/0yzC8k3HcVT8ggyNekyqMuSIl1RFHagUg
-	 XHX2U0YN6sqxwgXbojE5rPlFtyWKIyVjguNmOzKCEZ1Pw2NZyUgp/LAxoUr4q6xTtUQaZ
-	 Rfh70U4IzUi7/w9YWTQSmk09I+EXtQkTYBe9GtV4+qI1YvP8pFyZSG8Rkdv9UgNjP8A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898689;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=YDjLFkt5l4hDMbNwxLaedU3WO4Y+WKfYwDZnwk45xYY=;
-	b=WibjVgkWCyHLGSKu9ZAZWJHqTkgUspVPuudR3KXzge5tH7mPgM6eK+ZVF+1IiPJ23aj8
-	 S/+frfd7oa8b+4JoDbgVmaH3Q6ycxLjsBFS/OaozUjKj/i/0yc+vFVzx5GnFwOwSFBeTD
-	 2FcSSIC+OakTIlSTk4uBePkyzEcxSfg3hcAbPzz4juK50fhimPxaBo7wa1TIWIVOMtoTQ
-	 upb3JsaUCXyuTpkAJIhM39XzMHlOMUn4G4n7NIkHi7KZLLAdjtzDlz1PogOhklkHvJkos
-	 Svx4Lnq/zT2eI1X/xeNaP0RlyrW7m4/F740hh2eB/o8Q8swrH7nEJgerdN61byjkXfg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K+Sne0Qs;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796900235;
+	b=NfgPNGz+oW6ueqLOiJYtzmwsVm/BEqyoi8ksFcfJ0JHYxAoNDm4WbcFc2XbWGGapGity
+	 BKVU1cTmX0k3tuY2s3sxN8zvIkU3lP9W/6diXSG9rkIdjJDOKj+ltlrctSFM59Aq9ZJvG
+	 RxdReekCtYXhz08vzoWLNoq0gPdbUvxIIpF2pil9vQSx0Q41CAnnlsbUrS0b9nbctNKlP
+	 JcgbB2P/Gy+6zk2ClOa4KaTaAWPcX892WNt1YEbglpkjxpHJybMDUZTw9//MYvYkcv7E7
+	 ib4ooP0wbhGtJ6067v13OcgdDB62d4s7674CrYatKu6cpmNIvbLYPyw27BxHaJHCaPg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900235;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=0eSkwu2jZR/g/lTQhMf3gC2Zn+iVEtlmRR1Ud81sp+U=;
+	b=bqQq6Rjb7Qe9Vp57UGu/AQqPSeF1qpMRVB9s29T45t8fGiNrYk+MLkPP/bjhxoAe9vwh
+	 /uutNMj3K5Gwq8BKzKuuyLs0QW67H5vg6LRo+/n9dpr3pxwWBb2hCNZfBLzLEabmGXeHv
+	 uHYqQ/eWnKi0NyLZhFRVtYcrJQnDdZisFebXMA6X30OQ3/NbOiaoTiX95HHZyZ/cCF5cF
+	 HgYxcMEmiW0C4GKfbk0DRormuRT4uorFdSEPtn63JNDMkMx9Vnuf0apr415qYl6e8vipg
+	 R+9wvHKAM/sc7daA5d4x+bi5fvTmPbbcA5ZU6Og/oaaZtv0nk1Gd1+C7VHcDR9CKRrg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="R2JRw1/z";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24B7D606A327
-	for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 10:31:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24B7D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67202606A31A;
+	Thu, 10 Dec 2026 10:57:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67202606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K+Sne0Qs
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so7178265e9.1
-        for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 02:31:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796898687; x=1797503487; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YDjLFkt5l4hDMbNwxLaedU3WO4Y+WKfYwDZnwk45xYY=;
-        b=K+Sne0Qsrbw3la6Ly3A5LYiES5qjiT9LQW8sMA3oZyfU8avW9DJoMfdc0vbzluKlik
-         Cot5WPTamzaRqbs+Iui3LEtcXSE+ANi1Ih3Y0Cxz7LqXM4I0CO0G1GKOK/eQ4aQFtbDf
-         rNz/2Qd3Gv+ih7GIxN+RHf86FokkGvv6K5J5kSJnt92whvID6hWdo/5kVv9djPWyGZZm
-         /Ot3QCdqsKbg1M2TaL8ks6kVhuUO+tNRROzji32IWN6no4VhCABehzjSnLMlev7HA7jQ
-         ECv2211etg4EWxvF4mFtmKbjWYoLYdU7dINZnT8nEfLA/w/x/cjgK+Mp/bUjXXeHC4aT
-         DKQg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796898687; x=1797503487;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YDjLFkt5l4hDMbNwxLaedU3WO4Y+WKfYwDZnwk45xYY=;
-        b=LiDGxUE+ne2Uo5GfOhti7J3wO6Ifp4gXYkIlFJwFzFEMZzxHyf/XXtcUSPe/OXdwn/
-         VWyot+RFiMCt/3s7tXQSCm5bFMLdFd0cjD1zA7WjCw7WQi4+sWihvfdhcRp92Y3RoYLx
-         VOMVKj/6g0L8e2H1ZYH8BDYuhUJarA7VvqItYit0GH8DuMm772rIWSMhDmas7l0hCdmO
-         jeoemmuCaC83IOGbB1MrA6WYBd9mO4ObxunEwH+9y/Nv9xB3R4tZcvEm2m0UWCWKdtTE
-         5FNUDGANifHNp/6Ni7dfSzbc4xGq/IwSGFJ/UJOMD4A8zWsFDKZ5m4hmaUWqZAKfLa9s
-         YGbg==
-X-Gm-Message-State: APuU4Z97t0Rwur63bqvOr9M+PcT2hN0N5DZgjhYdSFvJec8kPXwautbS
-	6N5JNIQGNlJOrSKYLit7aaIgg4+c8jJTwePWPZlWKRWgbBSSVHPNJ5WJ4OXef/SN
-X-Gm-Gg: AZFdTZdt/XkItFU8Wtw4YjAw9awbSkmzcJP8YHlGVCUnqFw8uXNH6cJooKWPIYY3yCV
-	Zi5L23NDgRYZrBHJBeEbZy0XBilZTnZGHYMSFL0O0VQ3B7eMIN9eDTnfkaxYlJAechtjSBgh5Fx
-	mhnpGkzQ98GTbuFSODlqC86TQp/JVxcKoRbUjoLSKk1c+atHuc8X9vh5f10uyWg9HiZnUk4O2CH
-	cUGnrW9e4hp46CATH8aJisXZ5fKXnFUYILqOkS0wyOVeiRKpwbJttezo0iIX35uqlvdx1tpe6ES
-	ZtXIkGAg+NPDjjeSmPuL3KMXe3T7KsO3qMn59fMFcAnzOAFZqEWuJA6Uh+kHR3YTsh4QCNQ9kfy
-	aqTz4wde335Qd2LV8IWj7F7+SnpodOS9aFmCmjuZpZ80OAG8NHDO5rJZAaKaYXbE7WMvKcVHoUo
-	+ADEkXm6mYcVHjLlolsFbG0FX//UM5NzxoNSdpBfwdKS99Yj0aT2JbiArEOlwVd2vY3+Af4FsQM
-	crs1rmuBalbYsNYIhVQObng2dVILVNrB2nZLIjhTuBo6fwJE2GyWKTtUVIYfOp0J6c9FUP5D1Fj
-	TM+ZhuBdo+mRjVEWHf9V9QiOQOu+r2WFNvZWyIPt9UW6lTPDmHapd42zQlpCMAB+FDkP6+Dqr7L
-	UHPJgMqs6ktGQyu03iBezhM0KF4h8TRUUEChIXTO4+IGrJsLBGkGXn0ZXjwZ9V+BRNm1Ba51VMC
-	LzQoX7qG4qh3LT1pvvw6VKQwFh6ETxh6n9ANUw1pkNmSOxqUJCtg8URdcDwKM=
-X-Received: by 2002:a05:600c:37ca:b0:4bb:68cc:7b94 with SMTP id 5b1f17b1804b1-4bc19dbb217mr45779725e9.18.1796898687198;
-        Thu, 10 Dec 2026 02:31:27 -0800 (PST)
-Received: from Ziliani-arch.liftingitalia.local (mail.liftingitalia.com. [151.10.27.4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e167be0598sm6302811f8f.3.2026.12.10.02.31.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:31:26 -0800 (PST)
-From: Marco Ziliani <rylos78@gmail.com>
-To: linux-media@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 4/4] media: i2c: ov5693: Use autosuspend when stopping the stream
-Date: Thu, 10 Dec 2026 11:31:26 +0100
-Message-ID: <20261210103126.807522-1-rylos78@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <a829a340-303e-4a19-9b9c-a84c3e18b48e@oss.qualcomm.com>
-References: <a829a340-303e-4a19-9b9c-a84c3e18b48e@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=R2JRw1/z
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 12EC8200F45;
+	Thu, 10 Dec 2026 11:57:12 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796900232;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0eSkwu2jZR/g/lTQhMf3gC2Zn+iVEtlmRR1Ud81sp+U=;
+	b=R2JRw1/z2170J3OTto/tkOEdD14Sv0CNILvWvUO4ddLrc1ZM4a2rUispMoyFIb8syP1EM7
+	cjOoPWguxnfLTmBLRCHoxrYDeAUIldpsQWshg856mu6UgzYeAFIJyCioDlZReIFDJvzAtF
+	EmxZFtVgqcncvFE3g++TT1vEP7+q2FAAk1Hc5/l2vVvc49PD2YO3NQ/V8eaO6x//fxVODL
+	goSNPT8yH/wGbocZZpZKlTS9QwegF9CL3F0Jbmnr3dB7aCIOEl9B6qa4a2nSdxa4hvIKFS
+	KcuzVFv7a1X9qnsp2xSa5vH47awT0yp1s14eVo/JHjeqX23PG4zKtph/7An6MQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796900232;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0eSkwu2jZR/g/lTQhMf3gC2Zn+iVEtlmRR1Ud81sp+U=;
+	b=HpM+Qv0zkxcaKdRYQ7yRPZfWjrI2+RdJyRjfWYZJpekraGTYkDfd43lBuP8ohl5f9bZIEw
+	FULIH0HWQxCkRfw48avCdxnls/dgNATpj0yhmGFpsXdghh2Sr5+ulJeAXO3/aWnXn86h1Q
+	DlkQMkMY5VRQ8x63sJ/5yq25cFRCxP3xJ0eTqwdsYJUrTy5hWxGgmBf3INhWJZVAedR6pH
+	TcQmb5YnPTx+hMBdBK3hkTHcqXM3QBimLO8i6oT7gUg/RaoUVtJaLZEP/BDGiPAQgMnvTS
+	Z1y5CbslubyYWAePOcwl5TMfNcHCSjxw/8x+Fo082ZimuPWki6wuEj8r1ldJjQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796900232; a=rsa-sha256;
+	cv=none;
+	b=CSEP9iflvA4gX0ADcU3HlyVTzO+LgnGUl7OfwqNUJ7rdSP6JZc/ERH9D18te+hdoGnAtjr
+	noCEDNNKsnWlreARMz1ZZ8+8bdkZVQE0mqD9XB5itr2IZIpMdFH+b37ftMK4nUZK4vHKd7
+	QRkN6HsgcB13KDGcuKUAz8Qn+QG7xtq3HQHaAKQkfeNhTmHRzXofV8fM46aO0oFndC4naQ
+	2JFy5pNSQMw06kefK7HZngvnH1D4GHKmQiGRq+joAE+TWopM07pyvGemEe9zKJ56OtUYaY
+	kQ23yE1qDRwuE1lCzr0yJiGBaN7xTRoinm0EJvnasrR+71dZrxt4ulCs5f/MYQ==
+Message-ID: <0526650f7b02f0a0a3c81792eae48e4a900f4725.camel@pengutronix.de>
+Subject: Re: [PATCH] media: rcar-fcp: Request the shared reset control
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: Prabhakar <prabhakar.csengg@gmail.com>, Laurent Pinchart	
+ <laurent.pinchart@ideasonboard.com>, Mauro Carvalho Chehab
+ <mchehab@kernel.org>,  Geert Uytterhoeven <geert+renesas@glider.be>, Magnus
+ Damm <magnus.damm@gmail.com>, Paul Elder	
+ <paul.elder+renesas@ideasonboard.com>, Hans Verkuil
+ <hverkuil+cisco@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ Prabhakar	 <prabhakar.csengg+renesas@gmail.com>, Biju Das
+ <biju.das.jz@bp.renesas.com>,  Fabrizio Castro
+ <fabrizio.castro.jz@renesas.com>, Lad Prabhakar
+ <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Date: Thu, 10 Dec 2026 11:57:11 +0100
+In-Reply-To: <20261206151210.64756-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+References: <20261206151210.64756-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -97,20 +100,58 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hi Hans,
+On So, 2026-12-06 at 15:12 +0000, Prabhakar wrote:
+> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+>=20
+> Several RZ SoCs have an FCP and VSP that share a reset line. FCP
+> requests it exclusively, while VSP requests it shared. On RZ/V2N,
+> this causes VSP probe to fail with -EBUSY:
+>=20
+>   vsp1 16480000.vsp: error -EBUSY: failed to get reset control
+>=20
+> Request the FCP reset as shared so both drivers can acquire it and
+> the reset remains deasserted while either consumer needs it.
+>=20
+> Fixes: b6b2f3d5779f ("media: rcar-fcp: Handle resets")
+> Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+> ---
+>  drivers/media/platform/renesas/rcar-fcp.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/media/platform/renesas/rcar-fcp.c b/drivers/media/pl=
+atform/renesas/rcar-fcp.c
+> index 157d4d697571..ab5d792372ad 100644
+> --- a/drivers/media/platform/renesas/rcar-fcp.c
+> +++ b/drivers/media/platform/renesas/rcar-fcp.c
+> @@ -172,7 +172,7 @@ static int rcar_fcp_probe(struct platform_device *pde=
+v)
+> =20
+>  	dma_set_max_seg_size(fcp->dev, UINT_MAX);
+> =20
+> -	fcp->rstc =3D devm_reset_control_get_optional_exclusive(&pdev->dev, NUL=
+L);
+> +	fcp->rstc =3D devm_reset_control_get_optional_shared(&pdev->dev, NULL);
+>  	if (IS_ERR(fcp->rstc))
+>  		return dev_err_probe(&pdev->dev, PTR_ERR(fcp->rstc),
+>  				     "failed to get reset control\n");
 
-On Mon, 7 Dec 2026 at 21:05, Hans de Goede wrote:
-> I'm not sure this last paragraph of the commit message has much
-> added value, IMHO this can be dropped.
+I think this may let us run into the shared reset bug reported in [1]
+(and fixed in [2] for GPIO resets only): shared resets are not properly
+locked against simultaneous deassertion if the reset controller driver
+doesn't set can_sleep, such that the later deassert may see the
+refcount already incremented and return early, while the earlier one
+still spins around in __rzv2[lh]_cpg_assert().
 
-I'll drop it in v4. With 2/4 reworked as you suggested, the sentence
-about format changes being written to a powered sensor doesn't apply
-any more either, so I'll reword it to say that the mode is programmed
-at every stream start.
+[1] https://lore.kernel.org/all/20261010084058.2365291-1-shengjiu.wang@oss.=
+nxp.com/
+[2] https://lore.kernel.org/all/20261019055301.3234571-1-shengjiu.wang@oss.=
+nxp.com/
 
-Thanks for the review.
+Setting can_sleep in the reset controller driver would enable mutex
+locking around shared reset control refcounting and ops, but that
+requires that no consumer operates on shared reset controls in atomic
+context.
 
-Regards,
-Marco
+regards
+Philipp
