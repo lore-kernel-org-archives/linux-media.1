@@ -1,100 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921570;
-	b=yBXnP2aT7n2AJcD/n3ZWojnpTunbXWF6KJYsL0katmuqjeAJVXk5LMHb/ZmTlJW06PY5
-	 w6qVzgmennhPo76m+q6GDMRq4RjA42VonegKhmlY0iHpMZQJBBlMDMZbk5PTK5OFEyRBU
-	 mn//1fCga87UX3Ri3DV2EO33KM2RW2SYTkHZeaAr6mVNwjtgr+b7zjT+Ch5i2ZM21PKHF
-	 0wxJKKLrdQoAUA1aoY3oBt3CuGBSROr2Ff3N9SArIbH9SLdaJXe+eKASxJdlgqrStTND+
-	 TOVC/a1O2CiYxAXglekqrEP3pQWb+w/qCbza4jjuMEwh8aE+fme5ddYS/Y8m4AXbXvg==
+	t=1796923828;
+	b=kffJabr+tc+tUUVkt7M6cjGfkLBXeoTgMAHo+gXokrmFwP9lO0Lm/bN8NfKCYObhAExj
+	 ZJzHvDF2xejh332i9y5ksWHTyQYNydGY6Tw7j/DJ4t7UszzSom5b+632klWabFFe6eFUP
+	 2duiY7nLeQcXSYVYOecN0i5FUGrkwvoC92u0e18JDzrkbev/usHrtBl6tnd2w02ZJPeVy
+	 hXYr4Vr/6kKdrzh8Q9lxErlc/B1ZL6z60kXXBJJg/lk6iNS5FhZ1GgSPoZTgYwPOVmJPV
+	 2IW8q8jIgJ/Io2bi6r7OuZvSk5hQoow+JDWgRzZBhLaD+7wOFivgSBUvRu2et2tiu0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921570;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=kzoeU5BiGAYWfKv4ijwFLaWj88SF8QmtsAqu22PnyyI=;
-	b=cZr5NBx0AXTV0BPnMYYCvrqJEN2vMHjk5YAO99SMBcJiR0vnj144z2H7D+YLO1zmuKeI
-	 3MMjj9G3M4ISfFd045aGcTI3SwF3wqBUvKXTPfqYU5+q49lGRPrHuCKN4NW1HVHBogwwu
-	 7Y0+Eyo3U8yQYfCJxj0ArBnaAB309xEIe2WtLDZaL2m2+5PCrEjbVWBS3t3Pm3IjsRrpo
-	 +3VwIYu2uJymt29YFo91l3e4GFTeKxa9nlm7tRcRSDeF3resBchElXiuFa1oJi6i6EVHC
-	 pGPJhKztflxwFI5w80BdK5cDQCp/ueEUxbt+ci43u6Doj7FXGSc6sO1gf86XIzxa9Gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796923828;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Z8NNUEDOQXP/o6GIARFTO2ADfWkIChTYiIkxJRryCtQ=;
+	b=hIR4qFJ68A+DNNvF0ahNkiEKjdLvz7h8jMKIlO0LevGXP9Tgod1SXZnWDiLY3wSY7RLd
+	 YnDksVRPaCBPLJyV0QCrVqp1Ox5ijCRb5IUdimZdP1TyNQmzCcfY+r/9x/LibSbCpIR3/
+	 w/XqibmUX8k68JqxP79VFIPo8E+37uAV27iEkvvBIuYdBzJlwsrsdt58kTWQyd8FOWC6S
+	 cUsLnWBTypsoxYzldNm8gMuaIDFaByNBWc40kSEozKaAxqZ0T6/nyZXcLFe5elxJ/LlmM
+	 PhU0qxHYzW2QLMv0xyaXtf5OothcPLV6+MUHwT6kR9941cxdk3/fl7R08MviZkx7QMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZE8PaQuX;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=AOmRrWsA;
+	arc=none smtp.remote-ip=203.205.221.173
+Received: from out203-205-221-173.mail.qq.com (out203-205-221-173.mail.qq.com [203.205.221.173])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12923606A697
-	for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 16:52:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12923606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2A6A606A31A;
+	Thu, 10 Dec 2026 17:30:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2A6A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZE8PaQuX
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38190551625so3685177eec.1
-        for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 08:52:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796921568; x=1797526368; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kzoeU5BiGAYWfKv4ijwFLaWj88SF8QmtsAqu22PnyyI=;
-        b=ZE8PaQuXfzUgt0Zs41aAQE+APNw4gfdEc8W6eJBLcydBX7DAmq2gZDHhCseYE/405t
-         pf60rsnKzOeeG9RYLcpTRewDIi3crCQfu4ERU/iiFVMhreT1cXVbfScWzI8uUNCwSIno
-         7zwoJW0VHaiU6K4BLn3VOdgs0y6jNp42OykMjHI+LfiT+DwJTkWiA8mEH+XHkOE7g113
-         WXHyb6+Ge5Ai9qWVAgpgHCPC0hqVZ9KpS+/HA/usH0z1nzfJaDtbDgfRq679etRCHeKl
-         CuL+WhkeEoOmjoy0O+P4GI9slZJ9xJfGP/pVnMR60Oh6yvRWmSr39wbAtsbnZQJOmZQi
-         7BsA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796921568; x=1797526368;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kzoeU5BiGAYWfKv4ijwFLaWj88SF8QmtsAqu22PnyyI=;
-        b=Lm5qijXiv2ueusMkVDm6LYMOze4DE5r75PzqlcF51/YqQZlG3medeXB4WTkowfiGhl
-         BTsgwS+OcMXsb9O6G9u7CtlvN6PmQq41F355NFA9ieuaTWY0HTbA+Dg5dki3bv7JZY2f
-         R3e94ZfSEzsrk21sUScBNG2HwHJVSv3Nacs/EBssMIgDB7BBk1VoLuJK2Zi5u8T5j0ox
-         WqTn64g5JuP3h0ZbEGGPMbtFHFq7z0infORq/hn2g8dcd7D6OAhlwqKBWcV2DFnhD1DS
-         aEiEKM7IDtTpVrSXmOJkubUmv7u3NxK41vBZ0lsgzvAvXjKjnHzYh5sAHjI1WFITv2WT
-         g2tg==
-X-Forwarded-Encrypted: i=1; AL+hErHk7kRuiJnh7jYYDObrI9dvOmHLaJHHfmRNmJrUUOohUvzZSOOEpeeWlX4IBcXNIA5TmOQdHI87GjUGPw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvaW1z68K4mx7rt8zwnTQfRd7Mxt76qi2ZiHsmpel1X/3ib+eX
-	tvnwx64r25+tafEocdUfJFnHdhULXlaynlzLmjhQP3EBgwfA8u/LA6doGMftWvpvLcQ=
-X-Gm-Gg: AZFdTZeI+I5oy7JBSTK++lGvEeIUwtbOUXDkIE6nO1JPUqv53InY3DdOFKraQDeVMTT
-	uNYOAxbzcn5dXoGG5I7eTqVhB0Eje+KOHAXZDDdKE14psMb/qvAX2gpn5Ca93HbIQ9mJB39YZjd
-	oTTGG4VG/2L+deVoPaIoJflAB9CztzKL/s40Qg01g0exUNX9GT9PwObUaWTKRn63qTPw0qPqFkI
-	KbMYMhKRGPjTL45jccftwSDaY5rB6tD2+RwMYEWE3IvVrs/fO9zVEQNrSTj6VkblByEs1SP9dPN
-	DRUFnI9EqIpMT+2iebYk2D/YSaYk0N3p2uQ1C00PzhnhyhNwAxEkuDbzPxi40WOAx4eTe8i+2nk
-	ER3EPF8xUG5Vc3XkV4d2igKxd2u89OBLvbWYuBghJsvazeGJvF4I3GX3/Scux4GBWo8wgLwtGYI
-	BJWeA3VY0v+8sfnASmMrcJPfPsekhJB6JsSQLixUdhYOMDuJGXl2V60vJM6U++cuWlS82CSLch1
-	7jMvLgqYwiGaoPpvtjqHXfo4WYs3fmQZBrB5L+NkK80E1/VhQbEsBWoVX+dz4zPnlgHQuUNPihU
-	RadnVwSv72GD4npFHY6BfDte4IZv1174OKHMe1m+Dy7KFJ3pTKuU
-X-Received: by 2002:a05:7300:c8c7:b0:36f:551:2bd5 with SMTP id 5a478bee46e88-389bc5da249mr5211318eec.32.1796921567848;
-        Thu, 10 Dec 2026 08:52:47 -0800 (PST)
-Received: from nagraj.tail8a2ac.ts.net ([2401:4900:894c:e10f:3b44:3f7a:4fad:eddf])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b614b11af1sm627888c88.1.2026.12.10.08.52.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:52:47 -0800 (PST)
-From: Sumit Semwal <sumit.semwal@linaro.org>
-To: christian.koenig@amd.com
-Cc: phasta@kernel.org,
-	akpm@linux-foundation.org,
-	kuba@kernel.org,
-	sumits@kernel.org,
-	linux-media@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=AOmRrWsA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796923823; bh=Z8NNUEDOQXP/o6GIARFTO2ADfWkIChTYiIkxJRryCtQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=AOmRrWsAmj0UV68SDMqFRPZxwsCyIGoBwspVxHN2zHIOpvb5TIFXEjgoJ/AeKom2t
+	 hlq4IkduDc4A0E08ke6mIfz1+tV0xGbVmTypB0qWzWZrAbfQwKocTzROWKRQYTDjqo
+	 FTqGX37rY2ZEcVtPJb1UwjRoaQKvG5BHSFHyO3EQ=
+Received: from aosc-gaokun3.lan ([113.200.136.234])
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id 793A5EB8; Fri, 11 Dec 2026 01:30:19 +0800
+X-QQ-mid: xmsmtpt1796923819tysrj8k8m
+Message-ID: <tencent_F403E8FA6FCEA84925E3B6BC4B8ABF10C309@qq.com>
+X-QQ-XMAILINFO: MRMtjO3A6C9X4fnIIPYZ1r1c5ZS8Gur/EV8Yutlw8865SVuUphlK06PhzbHHbP
+	 /iz1j1kjpC95mWVLKn3Tv094BLdeiddQwdw+DW1IHM6NtNzjTgqjpqLDhhD2W0M+X36nZxkc3QxS
+	 1P7LnjAZpfbo3rDmG2TacKiQMTNHyhcqEXSgPClg/wj7X/vt1qhJdpKRtc3vrx74zUy3vbkcyicF
+	 8wGAsS7NvyZAEKUczF7Xo5bxCNnbcaxRLSFaR594XW79+YGWbSCPLFY6KWBhiIb+sWlSarnruU/h
+	 0FKxE89QpHg63ZYUcRH2sLaUJIEEWUDrbSnRD+ffR42z/qJkbRaSpPWbjPMOwF4NSbgfxKRitCBO
+	 U/DZOD1X2KmsT/6oEkH/l949o7gxdQMIJiWbebxjH3AYkIHkJlbIt/WXuMdRBz4bsj5mDA9m8rem
+	 Ho8PjJd6/xUa6mFYRl/CaboYyFUmJd8NVSrJXyhht5onQ0XlTbijpgR2OSBW/pbWRlTbsQqmGsIJ
+	 WhLfVyl3GFrIphUThGnil9e5V3pVkaDnLah0PEc7JO+6Tssql25QqyIF36Ccq6G4dzTd09M4OxxR
+	 L36LfsOd8ucE5B3iUINJQR3PTHdN4ME/ToKw9b+UXOt1kDRueCdslCNMW7Ekjf5BNTIf+ZgP2z3E
+	 4v/7Ft5QxyksxqMHQP/12ru20AC+nimtSuqFE4WdYzCFRsCB+Z6U6Bp074R+kRDhoJa/+MwtE3/D
+	 w0flWzbdsSE5uWIRsZMLNa+I317j2NARrqApUx1cRQUEgXi36MNn6rscDaVdWyPU/zbAwXVkYF3m
+	 Yx1x2cNB7aM16JVqIfw9Q4kFgMTS3NXRoZEcazJVvnqEUhaBQiC1lkognt36eC35RvwpGvaLPmpl
+	 l/AALurAKZMKJFbFspEhFvvGjAg733SWIYmW7JLYKYPJWMhXbx1mIfrCfxmqiQp7Da7I+6PCImaC
+	 G5NbZKJN0DYrGcqpsFvY5qtiDtZ4iXxALxNVFSz4JpsC79PFoJ3FWyVdVZrbcf2QrhbWNgLCtBh5
+	 s3lAB3xsAhITZPwn0C0WVC19DE3oTugMpuiWRq5tpNorD4otJWn3mR6AKXEB3QHRLHZ8pBhUoyuj
+	 ulYchGt2mvgRLcHYRu9iiLqCb9NFEIBUVnQG/4
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: Gray David <3059305632@qq.com>
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Cc: Andrey Derkach <gabin278@gmail.com>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	Vamsi Krishna Gattupalli <quic_vgattupa@quicinc.com>,
+	linux-arm-msm@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
-	Sumit Semwal <sumit.semwal@linaro.org>
-Subject: [PATCH 2/2] MAINTAINERS: Update Sumit Semwal's email address and cleanup
-Date: Thu, 10 Dec 2026 22:22:27 +0530
-Message-ID: <20261210165228.111290-3-sumit.semwal@linaro.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210165228.111290-1-sumit.semwal@linaro.org>
-References: <20261210165228.111290-1-sumit.semwal@linaro.org>
+	linux-media@vger.kernel.org,
+	linaro-mm-sig@lists.linaro.org
+Subject: Re: [PATCH] misc: fastrpc: fix use-after-free of fastrpc_user in dma_buf release
+Date: Fri, 11 Dec 2026 01:30:20 +0800
+X-OQ-MSGID: <20261210173020.7402-1-3059305632@qq.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <axrAwK9TbMRbkbQb@QCOM-aGQu4IUr3Y>
+References: <20261027-fastrpc-fix-v1-1-4610a10a2901@oss.qualcomm.com> <20261209215855.4142856-1-gabin278@gmail.com> <axrAwK9TbMRbkbQb@QCOM-aGQu4IUr3Y>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -104,60 +93,34 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm moving into a new role outside Linaro, so update the email
-address to sumits@kernel.org
+Hi Shawn, Andrey, Loic,
 
-While at it, remove myself from panel drivers where I don't
-contribute anymore.
+On Thu, Dec 10, 2026 at 11:09:52PM +0800, Shawn Guo wrote:
+> I hit the same crash on Nord when stopping the ADSP, and posted a fix [1]
+> that goes one step further and needs no reference at all. The channel is
+> only needed for soc_data->sid_pos, to strip the SID bits off
+> buf->dma_addr. My patch keeps the handle returned by dma_alloc_coherent()
+> in the buffer and passes it to the DMA API directly, so the dma-buf ops
+> touch neither the fastrpc_user nor the channel.
 
-Signed-off-by: Sumit Semwal <sumit.semwal@linaro.org>
----
- MAINTAINERS | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+Thanks for the catch on the fl->maps reference cycle! Saving the raw
+dma_handle in struct fastrpc_buf is indeed much cleaner than holding a
+fastrpc_user reference from the exported dma-buf.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 2f49dfb82fa2..d8bc03dcbb67 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -7865,7 +7865,7 @@ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/teigland/linux-dlm.git
- F:	fs/dlm/
- 
- DMA BUFFER SHARING FRAMEWORK
--M:	Sumit Semwal <sumit.semwal@linaro.org>
-+M:	Sumit Semwal <sumits@kernel.org>
- M:	Christian König <christian.koenig@amd.com>
- M:	Philipp Stanner <phasta@kernel.org>
- L:	linux-media@vger.kernel.org
-@@ -7938,7 +7938,7 @@ F:	rust/kernel/scatterlist.rs
- F:	samples/rust/rust_dma.rs
- 
- DMA-BUF HEAPS FRAMEWORK
--M:	Sumit Semwal <sumit.semwal@linaro.org>
-+M:	Sumit Semwal <sumits@kernel.org>
- R:	Benjamin Gaignard <benjamin.gaignard@collabora.com>
- R:	Brian Starkey <Brian.Starkey@arm.com>
- R:	John Stultz <jstultz@google.com>
-@@ -8409,7 +8409,6 @@ F:	Documentation/devicetree/bindings/display/panel/jadard,jd9365da-h3.yaml
- F:	drivers/gpu/drm/panel/panel-jadard-jd9365da-h3.c
- 
- DRM DRIVER FOR LG SW43408 PANELS
--M:	Sumit Semwal <sumit.semwal@linaro.org>
- M:	Casey Connolly <casey.connolly@linaro.org>
- S:	Maintained
- T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
-@@ -8542,8 +8541,7 @@ F:	Documentation/devicetree/bindings/display/panel/novatek,nt36532.yaml
- F:	drivers/gpu/drm/panel/panel-novatek-nt36532.c
- 
- DRM DRIVER FOR NOVATEK NT36672A PANELS
--M:	Sumit Semwal <sumit.semwal@linaro.org>
--S:	Maintained
-+S:	Orphan
- T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
- F:	Documentation/devicetree/bindings/display/panel/novatek,nt36672a.yaml
- F:	drivers/gpu/drm/panel/panel-novatek-nt36672a.c
--- 
-2.53.0
+Please drop my patch ("misc: fastrpc: hold fastrpc_user reference for
+exported dma_buf") in favor of Shawn's version [1].
+
+I tested Shawn's patch [1] on SC8280XP (Huawei MateBook E Go) with both a
+10x deterministic dma-buf outliving-fd UAF reproducer (0 oops) and 5x
+consecutive CDSP runs (MemAvailable stayed flat at ~11930 MB, no per-PD
+leak):
+
+Tested-by: Gray David <3059305632@qq.com>
+
+[1] https://lore.kernel.org/all/20261130045227.4150363-1-shengchao.guo@oss.qualcomm.com/
+
+Thanks,
+Gray
 
