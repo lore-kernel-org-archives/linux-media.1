@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796901818;
-	b=z6Dsko6dSfymSz7r4J47EMQXUpmxvvIvuBvMK0mFP53n6cmj+JwsKaG+qRjvHJf1WUrP
-	 H/NIw2os5euFap6XUlQcSLrOOD98eABwnZhZkRjbqg7kSfs8whs91hw6cT+uN3zq45i1p
-	 IjEGd43QBfxChV4+j337CrmfZtb4VF1hvz877cySnybLktHcdka9WPAFfKSobVZiIdkKZ
-	 Z3xO1hF0Aytme6jOd7RRQ7L3yl74BrHMsrKqEDNfoJN7Eg0Ey5XFd+1dD4BmPXuEr/xvq
-	 95qQQ6hu2YOUikFMjXpd0+P0vkWwZX3IQGzhrVop6Qn45Cwzibzxe9qGTOME1UWhe8Q==
+	b=HmBkp8UKSqKo07LzWs0+k3vafR9RQn70EOmW6Sg6WDx+/wcDUkmZM9HTY27CHM5LCG5C
+	 qc6EJGfOxHYoZxkF2l5YcW7I7vhOMzws6Fcv/1HV7k+SUKFr0egxvNuuTvimHPq7KJnZC
+	 kOScWQ0oneiWs9kdIvhRfxIKwerwoNCk62i5B2XKQEdEsF3IIEHDSkaIjZhVQaXqf5hsP
+	 wP6xVN80wpe7mW1DbnlFio9RFr+r1TEH42bIjYj/bXiiZrCjV+zXwSWVuFXMorPC3SoeA
+	 +cwUWST4QW3jObjvmq34llhcSd8buOUm3WHrf/0DGTxe37dAOo012IBDi0jZj1HEOag==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796901818;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=8zGR4+9mTVGGa1ruMKBy6/Sn36Y6h3YHSiQvE9m5zuQ=;
-	b=eABFMhVVak90Pxegud+7BYkZ3FI/3PexRPpr9aGjKMpEi8jWky9TQF6Fz6fvfTP3MCVz
-	 YJpEiV29vSAlvh6HxtF5r8MCxM9OhEV2vRoy7F9pU4ro/liQJkF1+7yeHTBfp44PaYmjM
-	 tExk4l7L105Qkpp4q7vDvicg6R2IlfaYu0YVxl/SaX3It28FPsNjecMun+Jab+V2H+wQO
-	 CcLQjejES94bTYpy/GUpmdyyKaT13BiN4fzRHBQebtmAlWFkfTQAyeZUnXtP5pMl40SVh
-	 hy23B1s6f6y25quFU/Sycb3Bbh+D0rpVo9Laj3y6aYb+Pp+05PO6qek8JJBIj/O/enQ==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=dA2QVadRTKC1j5r3fIL5Bng3cjzl5oyoSrJHBCQQ57Y=;
+	b=oKKyyqDmuPsh7U276MinsCndf8HXhq6QPeF/7eO4IE3bUwB0bmPaLYS76CKuO00gMGH9
+	 IpQYQC5B7F7nbgFf6+Tlmg+mWAj4WMUE5rueVgGf0JfoLvZdIq/SB/b1seqTaMV++MCVg
+	 2vhszVqwynLKLBYzWKej0qdPzSGgVf5gGDyyfcVYMJzKk3//q4PUy74YzAGvTUZ7Z2+7Z
+	 ZA6xHsNx0J7SDyeGa/jqWYlcMHxuTrtCC8Tzas2Bw33BnBXqHoN5d7WprTQKGxl0FvdIh
+	 Ne2gGBMQOgAuRel9ebafAo4x2zQN7Ul0VbzADFcUi5IAllg7bFyECPFmGdm7YYUOIkA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSIidwCL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R3IC613z;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5752606A325;
-	Thu, 10 Dec 2026 11:23:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95C00606A33B;
+	Thu, 10 Dec 2026 11:23:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSIidwCL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R3IC613z
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796901817;
-	b=uKWk6ucPGSI+YvU2OsUCqiVyiToOQQtEL+a40wGakRU2cfSUmnpoCimzoquo+yb9ALQN
-	 eUFDMmRHNZ3G32hKizUWRJ3PE7g3I9hsgIW+n+J2jPcD/ZldrTrRijID5CDXe9I12iVoA
-	 0QO1y9w5tFHi8XI/VUhbvcx4FFKQAzp67QXQ1Z6ggj3ejA6ihZhhabwJO8hV3CLWmlmPN
-	 NDHMDCAoHoA1hjV93YZrRWP43Gt9+pC4np879/bMrqBrtuzTu2Kk+5sz6VzYa8b8rT89P
-	 W7L5AxOveCjLy6eGNRlYTZRqOIy/LpvBU8Pft5No2t6QwL4tyHuqsOgu3pN5IW6zGiQ==
+	t=1796901818;
+	b=lX42JSmT6Ewt52nIlTmwQYmFyCP9Spak0GGyHEkftStcFs8brfrACVXp/LVgDyhymjTi
+	 gSp1n+pXeZxL2f8ZS/DCXimCGxWJvpgCm2XAWcSX/jU2aER6HdTA0cv/ZPuLaHAy7hLKZ
+	 TIymVQUZEW6vBS+zYdw5+ckD4UIU+wTQR86Dw9SwqiwwxLuZK8B5JCxuicl85prQHpJeE
+	 zxR0W5qp9sJ8ffKsNhsEeS9a8MTlG20OSxS2nVlZzYDeE9Vc7ofO82XMHSkpbXdPR7hOO
+	 m6TKFOBbX2fImT6p3cUrEJbim939GPHYyn4JRcR9v7WWtiRB986el6BrM9sO6uLxZgQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796901817;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=8zGR4+9mTVGGa1ruMKBy6/Sn36Y6h3YHSiQvE9m5zuQ=;
-	b=z31yXtI6iXk5TI7aW6gbZJ2HzfhKmmogEYtDtxTXWkDtZHbvDYK8ss27hfekwhXit7B3
-	 iAJ9++08ylcwL3Rlw/tJD37gpK0XBnnmnGK/h6JfsLeBfLFgBGsvoPH6+lD+zx/5WBlZ7
-	 /HFNIqmS42Aicrdghv6Kk/QWdqtVWI5kznFPlsBkEZgxayHF/S9t1iDIs1lRgyI9G4TJ1
-	 JD2JS3JpTL0P6HrxLMP0C/nxjWbV/FS3PDAXxxh+j5mnhCAMEQtBKhA3spAbXo1BEiByC
-	 5otahviNIQoKf+5ZX/iraiCo65EogSCz9IvDcumOYJJy+oQ4D8wkLNNA0Pz5WfrdvdQ==
+	c=relaxed/relaxed; t=1796901818;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=dA2QVadRTKC1j5r3fIL5Bng3cjzl5oyoSrJHBCQQ57Y=;
+	b=z3gGv4aPUvUFIOI45X8mvtWG443vXwKBkRf3/UcMGpD6gZWdWvFCMOSS+gpxjVapaBp1
+	 yj6ybjB5BCiiUwL2wTpw4U/yYbByhYjgus/TIopnSR39p+EATDmlYlugOKWY8w6AP0baq
+	 ZbHlCH/4RsfIi+CqCVjRM76j8BIjOJUNtEdrzwk07FM8ZeginvwpICoVt3UW3UG+9tBOY
+	 dpcXjWUJ8s0W6ESELcDI8kGC6vgqgS7KwfPstkNFSIQ16i06KkNrdc3nDv4bn/SPIPM57
+	 OF0I65plcBoV2cl3R/LR2jikBx9GFkGrLUaI/BJfWwN2TIWmPsVSEcBB2eJ5atJxSyw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C93411F00A04;
-	Thu, 10 Dec 2026 11:23:36 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7B38E1F00A11;
+	Thu, 10 Dec 2026 11:23:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796901817;
-	bh=8zGR4+9mTVGGa1ruMKBy6/Sn36Y6h3YHSiQvE9m5zuQ=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=GSIidwCLDICoTHFKyV+PQnAutoiRwVSu12u0+Obq6UPTxEnUzivupuRzwgcpKv5wG
-	 F5ZSNbA6TxYrV3sC/EeubgFcc+Y5woWUt4zqJZCDXziwYEcvcQoRHHG7wWrdRAi0gs
-	 J6YD5jn9W5WEgVh4kTkG9DBkLa6aToWhpsj0g2sbTFpPJD2aCb9G6DTfxGG+BR6Sr5
-	 ajhLifjIYPDKDOqUHccpgeeAONPFZMmixctHeM/pjcid8407Phxa71diaDDdltmqjp
-	 RDAtn6o2Sw/71zLQkvu8rNUVZTuhUzSwLClNVowXmVhF+z5+p8suUgeEbA1w5bAhFb
-	 /IZflB+Kq1Usg==
+	s=k20260515; t=1796901818;
+	bh=dA2QVadRTKC1j5r3fIL5Bng3cjzl5oyoSrJHBCQQ57Y=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=R3IC613zPF3kqiaJor9FiEg4oiT+bLzQsDDaFJV/D8pwa514BDBYRGvjc9T70M0vH
+	 t3YFc05/zcFImAlCUMZRndnpcYY7yGkZB4Cuxeek0mIyPINGse5a5JDcorm9FN6mrg
+	 UfLt59Jk3fsj1bGrJ+kqrJl7E4KGHalKoFEc5tK28R8blHPYrEDTXtw34eXkUQitXo
+	 moMDoSf/+cz/X9J2817/Yu5ed9zfQluObGECVBV/6oDXxCZHpofpzSU8sUwKo8dJwN
+	 3A43cCUwod9bcUscbWnQLdIRHYfhcYBq3vSDH+CkiaHPx3DhsOrkpSowVR0J4qPRp2
+	 VdICk+Ste1dAA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 43BCC51F5D;
-	Thu, 10 Dec 2026 11:23:36 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 035D751F69;
+	Thu, 10 Dec 2026 11:23:37 +0000 (UTC)
 From: Daniel Scheller via B4 Relay <devnull+d.scheller.gmx.net@kernel.org>
-Subject: [PATCH 0/6] media: dvb-frontends: mxl5xx: Improvements and vendor
- driver align
-Date: Thu, 10 Dec 2026 12:23:21 +0100
-Message-Id: <20261210-mxl5xx-improvements-v1-0-c4443f31b5ef@gmx.net>
+Date: Thu, 10 Dec 2026 12:23:25 +0100
+Subject: [PATCH 4/6] media: dvb-frontends: mxl5xx: Improve SNR and signal
+ strength reporting
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -85,103 +84,67 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/z2NQW7DIBQFr2KxLpGBGoNXvUeVBf58UtoAKRALK
- crdQ5yqy5Hem7mRgtljIctwIxk3X3yKHdjbQODLxBNSbzsTPnLJ+KhpaOepNerDJacNA8ZaqBY
- WwNpRzEaT/rxkdL7t1s/ji8t1/UaoT9XfIuPvtefqa0YClmL23DLsMcb/Y11GIyQ4J/ihG6OMI
- pvfpRPaMaE/TqEdItandzUFKaQQfF2GdTagZmYNolbMMS2Fk4JPSjqnV22VVoCTteR4vz8A92F
- ZxwkBAAA=
-X-Change-ID: 20261209-mxl5xx-improvements-93dccdd037a9
+Message-Id: <20261210-mxl5xx-improvements-v1-4-c4443f31b5ef@gmx.net>
+References: <20261210-mxl5xx-improvements-v1-0-c4443f31b5ef@gmx.net>
+In-Reply-To: <20261210-mxl5xx-improvements-v1-0-c4443f31b5ef@gmx.net>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>
 Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Daniel Scheller <d.scheller@gmx.net>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796901815; l=3530;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796901815; l=1470;
  i=d.scheller@gmx.net; s=20261129; h=from:subject:message-id;
- bh=IJyHNjE07W/0OdZVhdzkJttnJ3EVKa0lgxLCGpCgG00=;
- b=sWvQUkMCPPIHJ5B7JHkWLGogkYW5zhcEW6Za5thWajQT7QWVoz8ATfT4xTC0eYHNdcT+s/Di2
- U5i+vY8gKxnDWRE8DsUf/vz7oCV9q2QhsVyvtIDFeJ+5yc00Sstav58
+ bh=UZkBQzZCjlXc4PArHLAP6GjYejqW8NclbRkES4VhLdw=;
+ b=oXESfsHcWmTCgJY916XveIENFfqg7MdzX6l6pLybisFPw2G2WgKkLINYQA75aTRFt3TjPfBrV
+ RRRzyjfMGPCCTUFH7gQ2boXgt6vPwmYBrfUidAT9SroZlQD5cJMlJ18
 X-Developer-Key: i=d.scheller@gmx.net; a=ed25519;
  pk=2LcH+xQ4VWOYJQT3ZdSU/QHVsQ0fbgmqrzjNQvHryDw=
 X-Endpoint-Received: by B4 Relay for d.scheller@gmx.net/20261129 with
  auth_id=1685
 X-Original-From: Daniel Scheller <d.scheller@gmx.net>
 Reply-To: d.scheller@gmx.net
+Content-Transfer-Encoding: 7bit
 
-Hi Mauro,
-Hi linux-media,
+From: Daniel Scheller <d.scheller@gmx.net>
 
-this series brings the mxl5xx tuner-demodulator driver more closely in
-line with the card vendor's out-of-tree driver maintained at [1], from
-which the in-tree driver was initially sourced.
+The retrieved register values may contain bits outside the valid 16-bit
+range. Mask off those bits before interpreting the values as signed 16-bit
+integers.
 
-Changes in this series:
+Cast the resulting values to s64 before scaling them by 10 to match the
+type of the DVB frontend statistics values.
 
-- The major change: The original register field definitions are restored,
-  though only the ones that are actually used throughout the driver, to
-  avoid introducing unused defines. More of the remaining definitions can
-  be added later if needed. The accompanying macros (GET_/SET_REG_FIELD)
-  are restored as well.
+This aligns the reporting with the out-of-tree driver.
 
-  The original definitions were initially stripped and replaced with their
-  resulting values. However, at least one of these replacements was
-  reported to be incorrect ([2]) and subsequently fixed by [3].
-
-  To avoid such mistakes in the future, to make the driver more readable
-  and also make it easier to sync with the original code, this replacement
-  is "reverted" in the first two patches, split into separate patches for
-  read and write operations. Since there are only a handful of reads,
-  handling them separately first makes the changes easier to review before
-  addressing the larger number of writes.
-
-- The statistics reporting in read_ber() is incorrect. This is fixed and
-  brought in line with the out-of-tree implementation.
-
-- In the out-of-tree driver, read_snr() and read_signal_strength() 
-  additionally clamp the register values to 16 bits. This behavior is
-  adopted as well.
-
-- Two additional patches address log verbosity and a typo.
-
-This series (specifically the register field definition _write_ patch)
-depends on the patch at [3]. That patch is still awaiting review and merge.
-Without it, the write patch will conflict in the config_ts() function.
-
-Note that checkpatch.pl reports multiple instances of "Macros with complex
-values should be enclosed in parentheses" for the restored register field
-definitions. This is intentional, as the comma-separated values are
-expanded into individual function arguments by SET_REG_FIELD_DATA(). This
-is explained in the corresponding commit messages as well.
-
-Best regards,
-Daniel Scheller
-
-[1] https://github.com/DigitalDevices/dddvb/tree/master/frontends
-[2] https://lore.kernel.org/linux-media/8b020d3b140ec3ac5036ee85ebf45f9796275d1e.camel@gmx.de/
-[3] https://lore.kernel.org/linux-media/20261129-mxl5xx-fix-ncoclock-v1-1-e1746f39f139@gmx.net/
-
+Fixes: 3c4e04153f9a ("media: dvb-frontends: MaxLinear MxL5xx DVB-S/S2 tuner-demodulator driver")
 Signed-off-by: Daniel Scheller <d.scheller@gmx.net>
 ---
-Daniel Scheller (6):
-      media: dvb-frontends: mxl5xx: Restore register field definitions for reads
-      media: dvb-frontends: mxl5xx: Restore register field definitions for writes
-      media: dvb-frontends: mxl5xx: Fix BER reporting
-      media: dvb-frontends: mxl5xx: Improve SNR and signal strength reporting
-      media: dvb-frontends: mxl5xx: Report FW state only on FW failure
-      media: dvb-frontends: mxl5xx: Fix so_cid typo in validate_sku()
+ drivers/media/dvb-frontends/mxl5xx.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
- drivers/media/dvb-frontends/mxl5xx.c      | 561 ++++++++++++------------------
- drivers/media/dvb-frontends/mxl5xx_defs.h |   3 +
- drivers/media/dvb-frontends/mxl5xx_regs.h | 171 ++++++++-
- 3 files changed, 391 insertions(+), 344 deletions(-)
----
-base-commit: b7ac871daee981f1963f632586ff9b9d898ce5dd
-change-id: 20261209-mxl5xx-improvements-93dccdd037a9
-prerequisite-message-id: 20261129-mxl5xx-fix-ncoclock-v1-1-e1746f39f139@gmx.net
-prerequisite-patch-id: 719df6eac40e02a8b8b0cb4bcdc8ad6069045d9b
+diff --git a/drivers/media/dvb-frontends/mxl5xx.c b/drivers/media/dvb-frontends/mxl5xx.c
+index 9ec57cc3329f..6d7e611a56fa 100644
+--- a/drivers/media/dvb-frontends/mxl5xx.c
++++ b/drivers/media/dvb-frontends/mxl5xx.c
+@@ -525,7 +525,7 @@ static int read_snr(struct dvb_frontend *fe)
+ 	mutex_unlock(&state->base->status_lock);
+ 
+ 	p->cnr.stat[0].scale = FE_SCALE_DECIBEL;
+-	p->cnr.stat[0].svalue = (s16)reg_data * 10;
++	p->cnr.stat[0].svalue = (s64)(s16)(reg_data & 0xffff) * 10;
+ 
+ 	return stat;
+ }
+@@ -583,7 +583,7 @@ static int read_signal_strength(struct dvb_frontend *fe)
+ 	mutex_unlock(&state->base->status_lock);
+ 
+ 	p->strength.stat[0].scale = FE_SCALE_DECIBEL;
+-	p->strength.stat[0].svalue = (s16) reg_data * 10; /* fix scale */
++	p->strength.stat[0].svalue = (s64)(s16)(reg_data & 0xffff) * 10; /* fix scale */
+ 
+ 	return stat;
+ }
 
-Best regards,
---  
-Daniel Scheller <d.scheller@gmx.net>
+-- 
+2.56.1
 
 
