@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941643;
-	b=OfSaBEDYmZ42ZwLPoUZm+QIhOYTlsPhhpbEoaIesZ2w9aamtmsakgnu3g0AEIIo7vVkk
-	 gW5w8LMi/Hlvk4dBE0ZNsPD/nVnI0KeoHS1Y2RgjnDWShX9bToDujIx7kuiLb7TmfhDj1
-	 kIiHSjL5mPR4D1S+JK759y4V5zohg3V8MTNJuokkrvrEpCCsE9El5S1EiRlKxaLERhkbK
-	 cSVzb7EsGmal3Ap/Q1MB2EHjnjv98UlYJVxHg6xDjbv85AIXDbUYQT6ldGNk0cHs8H5Y3
-	 bcsmZr57wcs3gixQL2VWGvxOMzTFibPKTcA/c9izQaZERGnHuKuNGn1gitnZqlMOepA==
+	t=1796941809;
+	b=p2k5YNWqn8hvG+xMwb5LeFUUkjOYV7s0QoecGtBoHJDfAZ8Wv0Ubxo5iu8pSQXEjLD5F
+	 AMk8DecvOX8hfEB15vENe8bstMlAaaLoBYswyXNpLBUEFIsQLEfRFiME13AhMdE1bJTdF
+	 AFLQTXJWbLFTlAzGSRRtW5HvrYUw4j7RKopFLtYpnXP2+V9zQCRa5W4sDwJQdHje/guwG
+	 KrZoWlmjTq0lYneWQw1FTg54aIk7BfdIVl5QiXH96whpW8BOzWx7bfzxbc+kkEuXErUuF
+	 cquq+Qh4FrVLxVgb0rXYM6G7537000yIWlB/2dx0ed4dx03H9HEQ1U1JaU3CSne9ITw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941643;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941809;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=hATiFZIj+C8M0qgpU8VUCh4n5o64b7Vrh6hRYLLTzN8=;
-	b=PV8Ggvp+KeorPq53Y99TfHiwU5RkrvztUmkXVW88+t+JVZo3iR+K2qd1plBrNpXcqvIk
-	 5Hco2e2P3/IMYWB/fJyyts5U+zjEIUBFCz70ixnseN6gVoT0Lp96YRWNqIp1G38BHPa7Y
-	 hHYXB4wUA4SpH9a2YC40aKnEIeFZMjk1r+DKD5f7KMqJltkQt0+sjA5490X8mWcZUDr9W
-	 MMtHAFBYDp/3CQsYX0Y46jbqhIswVU/c/aHWIpMXYDJowTjhnK+ZCMzbbvdWT5yh7/Ufs
-	 LXRd3k5oEQuM+QIamjJtDENvMpuMpLAvmCcxju7sEUaZE1wD0hi8e/iYNBlfK4Q/mpA==
+	bh=F+3qB4hPNyaPWeWEY1Yffm7nXmYaUenFDBoN2oY1lJA=;
+	b=g+DDP1clmyg+OolzGUusog4lFISPvNX/faoMES9iTD2Auioh3n40TNPhINRo/OEFaCdT
+	 XTh4xhwo0+yXZkDbpIFYNx5z8I0+ZOq/HVAgqzdj7Y1h0ijCTPa6ZHUk6yvjIpHTxeljj
+	 kMAUI1QHPAeE8M2KI0/bEjM/dUT6WcsVbackSDlV1dh7QyoU3zBExKBQq2Dw/FLQ8cAt0
+	 DdMlyhpQOhXDgi7HB/6VZEB9zODXW4GXqeOVHsn/EcRnsTQ7W31l0FUykJ7G/DUYL15wJ
+	 P7WA8/zVyRrwsbvzpm+z9jTiHo5H2oEytEb1LPp3b5pczF/M7LvzRzSdSyS+L2ulv0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=eXT5hbOw;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ceEZbMv0;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C888606A31A
-	for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 22:27:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C888606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB496606A329
+	for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 22:30:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB496606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=eXT5hbOw
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so170076f8f.0
-        for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 14:27:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ceEZbMv0
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so2626815e9.2
+        for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 14:30:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796941642; x=1797546442; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796941807; x=1797546607; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:content-language
          :from:references:cc:to:subject:user-agent:mime-version:date
          :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hATiFZIj+C8M0qgpU8VUCh4n5o64b7Vrh6hRYLLTzN8=;
-        b=eXT5hbOwRRd2N/bQpuBCsLYtMQs1kejpyrk+QqSlh1k82b4wCTDPNuHVzKbW8HsHuD
-         RpIJq+V4vN7+OHyzmvI79cseUSmvRXDF1S08gmcG91SfpZFG8+d1ZS58KWxdjhYGWKCr
-         FdsRJ5B+ULEa3m/0/mhB83JYCYdmAMeat8tZYIMawa7VNyBfyufexR4UvB0swrUgpnpz
-         BtD6srjpCBL16fRhXPWdblisnfQn9d3m2l6W6+bb1+JGVRas71EQLAbpV5XJTZyaeYd8
-         qEiTa+XkjLlS/wIEaxeV5WviH9WRs4e3hlWQFieqvaIKkVwUlWOOQ7RhFqppCK9s4R84
-         ZluQ==
+        bh=F+3qB4hPNyaPWeWEY1Yffm7nXmYaUenFDBoN2oY1lJA=;
+        b=ceEZbMv0/pnHS0tWqE9rryLC3gJqTZZdcR6UgHMESPFiDKMAM4cmDUfq5iV6ipuiWz
+         2mJeBxuuPupczMboTh1H0KOYNOPu3I6CsdHJazuosf/0/HSIA9husaoSB2XM0TFUrlSV
+         84JVgbFDzvmYqGLOybiIxhFFhL13gMHTI/2YSgXAsw8ea5pcd3lISFf/gMwS5LpNTZgm
+         y1ZzK80LxsBg+pqUG2WsEESVxLty7lL/2yGf1/PqX+ygA0imeX40o9tJod9FFvqFEw2R
+         gzryaorI0JOH+2FxhW7j7e0wm4/wutBABoBPUzQr1zo2bG0IbDpbqRSERz74xvXIGW8m
+         i9Qg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796941642; x=1797546442;
+        d=1e100.net; s=20260707; t=1796941807; x=1797546607;
         h=content-transfer-encoding:content-type:in-reply-to:content-language
          :from:references:cc:to:subject:user-agent:mime-version:date
          :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hATiFZIj+C8M0qgpU8VUCh4n5o64b7Vrh6hRYLLTzN8=;
-        b=2PJwKMTu0Lo7p28Z/3Hn0xn7JIUZME43jaP4yvFud90Y6TaIuFueZO2oUtKiP5nKfv
-         TjKvJF7UzGf8tGHwYS35R9A4RcZ1Rtn9LiJUnJDEzpQVyvFSyBOk1CrPqYiOXreH6Yq7
-         ol2G5/0v42MklC38UE16Q4wBscDHQj+8CpfjQxT0Lny+dAyfajiswDeH2YcSGNPQfnra
-         RphkNMW/GZS5TOTynbwmEfBEx36JcrA1cm6LlHe9iLY95Pm0bUGtwEtBmKqbZXSTLs5G
-         u+9xFveEJ0oRkfJRztTrSjdvbNP5jhb3kIUBoWDDi/H+pQl9wfscWgZ6StEmCOqSeZuU
-         XRtg==
-X-Gm-Message-State: AB4q+uGNPx7fjBDotoWqiuJZfquwzRXpI4ItYLRBDuymyLitOjWz5FLi
-	zDryNmfslyT4MfDTFOW/3WB3WiDkoLhs4EymHQFwbEgrg7ZvvcAVD8kpGcEkhydfN4s=
-X-Gm-Gg: AZFdTZfip50l35UD9PeVwRq0BZi+OfcDC44fz4fwAJon8xrj6xoJS6weS2pOvLRQKxK
-	ywa0T3WlAfeYhiwvDRmBwIMzmzWLv4RJIESwGoF7vuYk0UyFSxDScGMQqh1jcVnsAMNBp3Lnz72
-	XVjmB4SnUMFoJSs5jxikpLL0tnSdnj0sNv5nIyd+G/Mu0onhyfpOAxedGtACeLrCjDob2irTRib
-	arNAuxMhz3+wS187l5eMMMhJXH1UzTJb2ehVbnjsjHfXSrzj/RoGltEnUq/pXPfw1+ttVSaqhQM
-	9Zfu0WWsTIOO8rxA4wGlWzIP1ZgD4cihVs6Uc9v864Bzy8sMsP6s41996oMvregvGOptqhSsm7v
-	ojNSwZypvobxDZzC6J4YjHzRUb+5U358FdwHzFxpFWTybmJhp+ICpDbGAGUup2sT4b+WOGFS3U3
-	9paoZ1hYAF2tB1sBDxN61/QN/jkawQXfPSloI/aHRmWeLfAGOny2o7kR33Q2dfjH2QwxQg58xIB
-	9fb2160OwKgbX1R53/zncVjuB+R+QVMzUix+NdxlYrYh4bMLF7DV2nXTvw5VSR+ZeVsz+pTp9gr
-	pSZEBzMny8TIRwCv3VZKvPPB2tVxrtIlIVuQs1wthpq8/hHDwAS4IUs/vpVwKkI=
-X-Received: by 2002:adf:e002:0:10b0:4a7:ed95:7c9f with SMTP id ffacd0b85a97d-4e33f8db6damr687031f8f.22.1796941641800;
-        Thu, 10 Dec 2026 14:27:21 -0800 (PST)
+        bh=F+3qB4hPNyaPWeWEY1Yffm7nXmYaUenFDBoN2oY1lJA=;
+        b=ETs0v2OmE9zv7Z62T1e/8njrRjl6R9it/8IjCTYiQcE9m6JWY8BmImoujDfCApppQj
+         9DYtM0j5yazOvswVGK4LRKENePdr/gBoB7unZ8j12JtPNVqabBJZ/Kf0bLW/5YbIhIqT
+         fzd4p2TfwBamPadDEwc0GzSPUnbKXRa8brxqtW8IldHV6OwKHw9SN/dA8XS5IA3v/f91
+         Y/UBQ5pMAeZYtlpE5g9eOgAwvCIzCL7+nQCf0MqTgX8Dvy21roTd9wFX6Yz2UNcPqX1x
+         en1P0HubCtxoxeWyt9QV5NU0kepBZ+bmQgDvaj3mI8A+YSPiNVCGG4tx5J3MPsMafhXT
+         4Z/g==
+X-Gm-Message-State: APuU4Z/KC/SGluQUXtX7Pico2jzzf+YAjP9KZJT4F/ojyocoOb77mMWX
+	/loy1mBHZW2getRB8Ey2rt/xTiIGrWrQcK/KdfFKX0VPpa+B7K1Ahpg7coz9UPx/SxM=
+X-Gm-Gg: AZFdTZeTqkcMC5dmKfhxn05Jok17Fnaxi4dabHyx0eq/K2sOe3zvGGFey32HDqrTz/9
+	NsVqG2bNINbLoCUrtEamqcqWkuCI2OPdd9o41I2kJfnshM9sJnPwdKX2zS/7f49bWLcSy/MLyDw
+	CL2INCJEgoGXm3bcyDvkEas33Z0qYwFU1SjaNITYFGgDojGgGgfZWAgBb1GHxVzttBB+8VJ46iR
+	BpWOjhBu8/y+NjYGDnS6uVUBiAu5zJVN8MsBNdXeJldv37fL/OhY9jNn/PTYbPGWWy8cjAy/U2M
+	H9da8JLuPJDQaab9M8Gi62Lkrmk9LPOILf57KL8Lv7Vus3i1rR3WI6crTCl+p8t9yp02Hxjea2d
+	wPGDFtc/T82mPRaEV5FCsOGrj5HCiioO8SraYmRwSmI5jN2gD5C2yYtiJ2ccys2FiOeeTXFHNnN
+	VkElg++SyXyDcKGYAXINA3su0UtgNA5n6mHlHcQguQZqPYesyamV3c42Q4Rr9Ll3sxxiONHzUeM
+	YxYSfw6KkB+ZEpaDXIRDcvq24V68hzLGlTPfzN6X6IqC0msyahwuN/gSkWIlwpNRz2MQp79kqEt
+	qT1/uMrn6atqV1svVaVMGUXx/QkZBbR2PvdKkdYB
+X-Received: by 2002:a05:600c:3ba4:b0:49f:e772:6ddf with SMTP id 5b1f17b1804b1-4bc27a4ef4bmr13476825e9.32.1796941807313;
+        Thu, 10 Dec 2026 14:30:07 -0800 (PST)
 Received: from [192.168.0.167] ([51.37.173.20])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34243cae4sm1410275f8f.36.2026.12.10.14.27.21
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28b118dasm5663695e9.2.2026.12.10.14.30.06
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 14:27:21 -0800 (PST)
-Message-ID: <244e5656-b761-45f1-9fc2-8f595f59ba0e@linaro.org>
-Date: Thu, 10 Dec 2026 22:27:20 +0000
+        Thu, 10 Dec 2026 14:30:06 -0800 (PST)
+Message-ID: <426be33d-c6b4-4293-99fa-7958c3ae2fba@linaro.org>
+Date: Thu, 10 Dec 2026 22:30:06 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -90,30 +90,43 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 09/14] media: qcom: camss: Tell userspace we're using
- start-of-frame timestamps
+Subject: Re: [PATCH v4 10/14] media: qcom: camss: csid: Let a consumer hook
+ into the frame start
 To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
  Mauro Carvalho Chehab <mchehab@kernel.org>,
  Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
 Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-msm@vger.kernel.org
 References: <20261203-camss-hw-ts-v4-0-c271022b4b0d@oss.qualcomm.com>
- <20261203-camss-hw-ts-v4-9-c271022b4b0d@oss.qualcomm.com>
+ <20261203-camss-hw-ts-v4-10-c271022b4b0d@oss.qualcomm.com>
 From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
 Content-Language: en-GB
-In-Reply-To: <20261203-camss-hw-ts-v4-9-c271022b4b0d@oss.qualcomm.com>
+In-Reply-To: <20261203-camss-hw-ts-v4-10-c271022b4b0d@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 03/12/2026 16:53, Loic Poulain wrote:
-> On the SoCs whose CSID can track the start of frame, the buffer
-> timestamp is taken when the reception of the frame begins, not once it
-> has been written out to memory. Show this to userspace with the
-> V4L2_BUF_FLAG_TSTAMP_SRC_SOE buffer flag, the closest the API has to
-> offer, it is defined as the start of the exposure, which on a rolling
-> shutter sensor precedes the start of the readout by the exposure time
-> of the first row.
+> The CSID publishes what it knows about a frame start and leaves a
+> consumer to read it whenever it next needs it. That is too late. By the
+> time the VFE handles a buffer done, the published state may already
+> describe a later frame, so neither the timestamp nor the sequence number
+> can be attributed to the buffer the VFE is completing. With two frames
+> in flight,
 > 
-> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
-> ---
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+>    SOF_0 BUF_DONE_0 SOF_1 SOF_2 BUF_DONE_1 BUF_DONE_2
+> 
+> BUF_DONE_1 reads back what SOF_2 published, and the two buffers end up
+> carrying the same timestamp and the same sequence number.
+> 
+> Add an optional callback, invoked from the CSID interrupt handler once
+> the SOF state describes the frame that just started, so a consumer can
+> act while that frame is still the one being captured. Nobody registers
+> one yet.
+> 
+> Signed-off-by: Loic Poulain<loic.poulain@oss.qualcomm.com>
+
+Not so sure about this one myself, feels like putting the cart before 
+the horse wrt stats/params and syncing but.. hmm, will get back to this.
+
+---
+bod
