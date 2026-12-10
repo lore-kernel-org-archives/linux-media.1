@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796909704;
-	b=3qUlK3W+uX22ub3xofackVZYk/BzkhNyGjzhubIPsTsGRbz11FvdSvDeVSNRR5Ofmhq9
-	 Qo390CARgAFJhnVD+M45NEpqU56YLug9yF6JFlZ4IpuOq5TkxLDwPl/NjyE2rlsQTxhCs
-	 bdyj63P/OmqFA/cxUC4t6tbE4yY7MkpganfpRAJjKbUUjirGFaFxuQV5mp5S/nRym10+5
-	 UDyKo1Hfzon0Rj5KqN1ue9HxsBLG1YWp6tirYbigSqFSKU/KRGrUqn/WLNQTz8ptxtkTk
-	 XKbr7PbFcNFUB/xohwC9GpYhn3gmgP5ONm+Goa4Uv/Jv+4i/t2x4rAnY/Ul1+eRk87g==
+	t=1796910205;
+	b=vuwmJA/TZKI51VpZNEALq0uatKrN+De1tQ2EEOQNIcGJY7cQM9DKODI2RE3iOaFnX6XO
+	 3c2GWsgrdhYl+jvG2BZSm7zCQ8uEDoiopUWmhl8Wns/x78FTZikwWwIJ2gLD0liho2D4H
+	 zWAklw4P9sm026xSnv3JvDHSf24rA7kg9+FiHjeuRdFKVZdn9xe6vnBY/5jPXaU1G5tgx
+	 mXCAKxratvs9m6ecRSlp/eab7FauV+iDxboMNugG9fh+Wx+Wmu1XsHJ3tQP6Nxq2to8Aq
+	 wd+brvxZdkBoWXjH911/1rm7K04ZRvnC/11FdIV0XgoZb2hG7yTJ6F6k8ZYI739t+5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796909704;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=DDiBazYa+fLZP2p+QHWVUpaxkjj1FF9trtuhCgcPjCQ=;
-	b=iRPdLp7++h4bocHmS9JHDxXuyRaMK43VzPhBG3QbZpA6LHnupnv06j5HlvowPyeY9DtR
-	 f1W8KaGKj6HyEoHBjS3hAx3bdGV+jIRHwU3/3G8+B6Bs1XK/sQwaqqwGAXL9Ir8ZuYxBS
-	 p3traJvhoiQyq3ZIpt3e36NNuzmB7dlipQ3Nu7HCg+RsCXZPh6NEtbVTDl8YG9lDpcqWI
-	 7YTgOMFfMqADq9C83qni35cfImudQaJiL0GPr4xM5YV1tz6vzlXo5GLFxnuVYtrVXAPSU
-	 gd+5cxXFUSYGNnmLq99b1lfxClgEMz1YMyteHAJNQz5gpev08L5cCyWWXOSLx9XziPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910205;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=mY3rRlKB2hALv3yLXrPpRiypwSCCNeekePIEo/5UgLM=;
+	b=no0EI37XMG5TikidGWTf0lkU3Qjmg40BsZX/DliUBbgRhg6vy9125lDjR8//4QaQgtsb
+	 e3/kOAMXFZHn8W9tb05DFOmu6MrNU+6dHnIq6kRsSa1WmGzB5VPdzq7zh46cSdFtzOcg5
+	 IPXxcDXKv/xz8d/tGgVPdPLYB996DM+kOAiLA20asgVxkSZnMnM9x9DL0jUrXKU+6g+2q
+	 cZ0e1MGx7pPhf5G1U8/5nKOgv8ndA822IAIw7TSeMYnZkgRe7EIGQGZ+Cfqh6tT8fiNRi
+	 WcxKSbBoOkjN+evqgvsWANxdzXW/Ddk+2msbAi4XJ0/wWCPZHq7qXGK8TcZ+ZiTTshw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=km9zllCh;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDgCpuk4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44699606A698;
-	Thu, 10 Dec 2026 13:35:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44699606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7747B606A31A;
+	Thu, 10 Dec 2026 13:43:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=km9zllCh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796909704; x=1828445704;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=lCEAuCop3YwVCiOR6CHrUfy9MTEIsI9rTxOn5KEIwjM=;
-  b=km9zllChh36ycazXQjJS74Uvt3sxRzqUnZbPaXKj6dsrTMrNvqe0ILaN
-   Zfce3zf0ZOYoxmlFOnyXfqbHMbHfr2h/GSHTD5+QX+TdShuuqbAMHPAnd
-   VLJsHr1MzpSN2QaG9CRUzc/SbuNqmLPOGK3KjJkSDQh9HqEWPSLbRdO0J
-   JchSVFJ7zNAadLRHLW6AsHzbKs2Pz8M6OWBK1MRRI7Cy+SjOWg4jASgrs
-   8LR6ZkCzbxs8KRaJIfXDLBZuYzQr+/m23e6V5PKzrbe4XU9in4enK3rPE
-   M958GzZ9cPyADyYrYU2agHPTx0OI5bi03itiLcEvvzZQGD/Qqv3F6t0oz
-   w==;
-X-CSE-ConnectionGUID: hU6RbSSSQe+q3aIbQHFghA==
-X-CSE-MsgGUID: WOcj5BYzRtGu0RpnqnsoGA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="373257"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="373257"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:35:03 -0800
-X-CSE-ConnectionGUID: wZQFUB3UToWg2wk4m9Du4g==
-X-CSE-MsgGUID: /u0U28SYRxusUCKJKbczCg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15777494"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:25:13 -0800
-Date: Thu, 10 Dec 2026 15:25:10 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: andy@kernel.org, hansg@kernel.org, mchehab@kernel.org,
-	sakari.ailus@linux.intel.com, gregkh@linuxfoundation.org,
-	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
-	linux-staging@lists.linux.dev
-Subject: Re: [PATCH] media: atomisp: Fix potential firmware leak after
- partial loading
-Message-ID: <axqoNoS5tBcITPCM@ashevche-desk.local>
-References: <20261120173523.3923967-1-liguangshuo@mail.sdu.edu.cn>
- <awP20Wbc1Fh2dWpN@ashevche-desk.local>
- <20261210124508.151073-1-liguangshuo@mail.sdu.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDgCpuk4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C276B1F00A06;
+	Thu, 10 Dec 2026 13:43:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796910205;
+	bh=mY3rRlKB2hALv3yLXrPpRiypwSCCNeekePIEo/5UgLM=;
+	h=From:To:Cc:Subject:Date;
+	b=kDgCpuk4/6K3wKHB06bqPZ2S1hNW12Ma3gKag4/82XxVSChyt5Fe/tl23InlT6B0q
+	 q4RnAzGGxz4F84MGXkYgvxcx11U08CCbaV3Ag4nG+NhElpaJZrYANVSeVwgNRWFYjV
+	 IzmmUvfG0E9dyXpYlWbx/Wrml6MtEeazwed9fV2XQU4MQvhI+3/8g/zcnW0SeLW5rs
+	 hcK82LXFrBDY6/saVZxMXqHIkzI3ZiAeXPB9fm5MojsF8khNYOt2h4CT7S29IOOqU+
+	 7/Gc3wsWKGqx+w5sbIUwwcnJ3j5Ot0qyMHfRhZlvnHPFJ3UDabjOdAxmk9M30VDhfa
+	 AVJhp9kIgSxpw==
+From: Mattijs Korpershoek <mkorpershoek@kernel.org>
+To: Hans Verkuil <hverkuil+cisco@kernel.org>, Michael Riesch
+ <michael.riesch@collabora.com>, Laurent Pinchart
+ <laurent.pinchart@ideasonboard.com>, Kieran Bingham
+ <kieran.bingham@ideasonboard.com>, Sakari Ailus
+ <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>, Hans de Goede
+ <hansg@kernel.org>, Dave Stevenson <dave.stevenson@raspberrypi.com>,
+ Maxime Ripard <mripard@kernel.org>, linux-media@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: [RFC v3] media: Fault-Tolerant V4L2
+Date: Thu, 10 Dec 2026 14:43:22 +0100
+Message-ID: <xhkdbpkv9ntdx.fsf@mkorpers-koolstof.csb>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,23 +61,226 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210124508.151073-1-liguangshuo@mail.sdu.edu.cn>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain
 
-On Thu, Dec 10, 2026 at 08:45:07PM +0800, Guangshuo Li wrote:
-> 
-> > Please, test on a real HW.
-> 
-> Sorry, I don't have access to a machine with AtomISP, so I haven't
-> been able to test this on hardware.
+Hi everyone,
 
-This kind of patch should be tested.
+Here is the RFC for Fault-Tolerant V4l2
 
--- 
-With Best Regards,
-Andy Shevchenko
+# The problem
+
+On media-centric camera pipelines, every entity is known at boot time
+and described statically (for example via device-tree).
+
+The V4L2 framework assumes that every entity of the camera
+pipeline is always present. This is a reasonable assumption for
+integrated cameras in laptops or phones. However, in automotive systems,
+cameras (e.g. rear-view or surround-view) can be damaged or disconnected.
+When the framework assumes all sensors are present, a single missing
+camera can prevent the entire pipeline from operating.
+
+This is a known problem and has been discussed at various conferences:
+* https://www.linuxtv.org/downloads/presentations/media_summit_2026/Michael%20-%20The%20Butterfly%20Effect.pdf
+* https://www.linuxtv.org/news.php?entry=2022-11-14-0.hverkuil
+* https://lore.kernel.org/linux-media/20261021224119.GA383235@killaraus.ideasonboard.com/T/#u
+
+For example, in the following pipeline:
+"""
+  imx219  9-0010 -> ds90ub953 7-0044 -> ds90ub960 pad0 -+
+                                                        |-- pad4 -> cdns_csi2rx -> ticsi2rx
+  imx219 10-0010 -> ds90ub953 7-0045 -> ds90ub960 pad1 -+
+"""
+
+If imx219 9-0010 fails to probe, media-ctl -p will show:
+"""
+                    ds90ub953 7-0044 -> ds90ub960 pad0 -+
+                                                        |-- pad4 -> cdns_csi2rx    ticsi2rx
+  imx219 10-0010 -> ds90ub953 7-0045 -> ds90ub960 pad1 -+
+"""
+
+But we would expect to see:
+"""
+                    ds90ub953 7-0044 -> ds90ub960 pad0 -+
+                                                        |-- pad4 -> cdns_csi2rx -> ticsi2rx
+  imx219 10-0010 -> ds90ub953 7-0045 -> ds90ub960 pad1 -+
+"""
+Notice the missing link between cdns_csi2rx and ticsi2rx.
+This happens because v4l2-async has not called all notifiers.
+
+Now, if ds90ub953 7-0044 fails to probe(), media-ctl -p will only show the
+following topology:
+"""
+                                                                    cdns_csi2rx -> ticsi2rx
+"""
+Whereas we would expect the following:
+"""
+
+                                                        +-- pad4 -> cdns_csi2rx -> ticsi2rx
+  imx219 10-0010 -> ds90ub953 7-0045 -> ds90ub960 pad1 -+
+"""
+
+## The scope
+
+There are related challenges. For example, by loading/unloading a kernel
+module, or by binding/unbinding a device, media entities could
+appear/disappear any time, resulting in a completely dynamic graph. Same
+holds in principle for any hotpluggable hardware, if any. This is beyond
+the scope of this RFC.
+
+In this RFC, let us consider hardware that is static and well-known
+(based on information from e.g., device tree) but may or may not be
+available/functional/ready-to-use. There is no limitation w.r.t.
+hardware type. Any camera sensor, camera flash chip, lens driver, video
+converter hardware, ... driver can support fault-tolerant operation.
+
+## Related work
+
+An (only remotely) related issue is currently discussed in the scope of
+the shared media graph RFC
+(https://lore.kernel.org/all/20260619052637.1110672-1-paul.elder@ideasonboard.com/#r).
+For a long time, the assumption has been that there is exactly one
+top-level device in every media pipeline.
+This assumption does not hold anymore in modern camera/video capture
+hardware.
+
+There are at least two ways to solve this:
+
+1. One could imagine a single media device for the complete system.
+   This would require a completely dynamic graph.
+
+2. Alternatively, there could be one media device that covers all hardware
+   that is connected together with hardware paths. This is what the shared
+   media graph RFC covers. If there is a decision to follow the latter
+   concept, the approach described in the RFC at hand can be considered to
+   be completely orthogonal and can be readily implemented.
 
 
+# The envisaged solution
+
+To solve this, let us go for a simple solution inspired by DRM
+connectors. We envisage an ioctl for media entities to report their
+current status (connected, available, ready to use, ...).
+
+This allows applications to discover an entity state when discovering
+the graph (using media-ctl -p, for example). The entity status is then cached.
+
+When applications start streaming, the status is polled on a regular
+basis and reported as a media event every time it changes.
+This mandates that the driver can probe even when the device is not
+connected. And that the driver reports the initial status to the media
+core.
+
+With the many use cases that recent hardware offers, only userspace can
+know which hardware is relevant. It is the responsibility of the
+userspace application or library to decide this and keep track of the
+status of the relevant hardware. To that end, userspace can query the
+status of any media entity, and is notified about any changes. The
+userspace then decides what the reasonable reaction to any status change
+is.
+
+The job of the kernel is only to monitor the hardware and report its
+status to the userspace. The media controller framework provides the
+generic means to communicate this information and a component that polls
+the hardware. The individual driver provide the hardware specific means
+to derive the entity status from any hardware information (e.g., I2C
+timeout, hardware interrupt, ...).
+
+## Examples
+
+Here are a couple of examples:
+
+1. When a driver probes and the device does not come up, the probe()
+   function will mark the entity as disconnected. It's up to each driver to
+   decide how to check for a missing device. For example, we could try to
+   read over I2C. The media core reports the status (disconnected) to
+   userspace.
+
+2. If a device breaks after bring up, the entity status can be updated via
+   multiple paths:
+   - Userspace queries explicitely for entity status: driver calls
+     .detect() and reports new status
+   - Userspace starts streaming: media core will call .detect() to report
+     new status and will refuse streaming if that entity is disconnected
+     and is part of the video pipeline.
+
+3. If a device breaks while streaming is ongoing, the media core will
+   detect this. On the start of streaming, the core starts a poll worker
+   which calls .detect() on each entity that has registered itself as part
+   of the streaming pipeline.
+   If an entity transitions state (connected -> disconnected), userspace
+   is notified and can act upon the change (e.g., by interrupting the stream).
+
+## What does the userspace API (uAPI) look like?
+
+### Entity status
+
+- media_v2_entity gets a "status" field which can be set to CONNECTED (default) or DISCONNECTED
+- status is populated by driver at probe time
+- status is updated when userspace calls MEDIA_IOC_G_ENTITY_STATUS
+- status is updated when userspace starts streaming. If streaming fails, -ENOLINK is returned.
+
+### Media Controller notifications
+
+- userspace can subscribe to events at media device level (similarly to v4l2 events but via /dev/media*)
+- userspace can retrieve events via MEDIA_IOC_DQEVENT
+- uerspace gets MEDIA_EVENT_ENTITY_STATUS_CHANGE with (unique) entity ID when an entity's status change
+
+We believe that this UAPI was the consensus of a discussion we had at
+Linux Plumbers in Prague (See:
+https://lore.kernel.org/linux-media/20261021224119.GA383235@killaraus.ideasonboard.com/T/#u)
+
+
+## Compatibility considerations
+
+As of today, applications expects that hardware is fully operational
+once the device node is available in the user space (See:
+https://lore.kernel.org/all/5bb26065-d876-4ed9-bb80-a9567a369b5c@kernel.org/).
+This promise does not hold anymore, but any attempt start a pipeline
+that contains disconnected entities will return an error code.
+Applications should be prepared for that eventuality, and nothing bad
+should happen in the case of old user space using new kernel space.
+
+We acknowledge that the behavior may not be desired in all cases, and
+thus users can opt-in via a module parameter for the media controller
+called mc.fault_tolerance.
+
+mc.fault_tolerance defaults to false and can only be enabled at module
+load time. It cannot be changed at run-time because that would lead to
+additional (complex) questions such as:
+- When mc.fault_tolerance=true, drivers can probe without a device. What
+  happens to the driver when a user sets fault_tolerance to false later?
+  And what happens to the media graph? Do we need to update/rebuild it?
+
+- When mc.fault_tolerant=false and userspace enables it, we need to look
+  for a list of drivers that fail to probe and retry probing.
+
+Additionally, we considered it is possible to disable the fault tolerant
+behavior with a kernel config option, which could also be implemented at
+a later stage.
+
+We picked a MC module level parameter because we believe that the
+top-level bridge is a concept that does not hold with modern hardware
+(see:
+https://lore.kernel.org/all/3c7168d4-db76-4b51-867a-3ffff99be5e0@collabora.com/)
+
+
+# The rationale
+
+This approach has the following benefits:
+- being fairly simple to implement, understand and support in drivers.
+  It is not too invasive, and provides a solution for the exact problem
+  (considering the scope above).
+- Keeping the media graph links static makes it simple. Entities will
+  always be there (and thus reflect the hardware description from DT).
+  This keeps the code much simpler than doing dynamic graph updates.
+- No policy decisions in the kernel. Userspace can decide how to handle
+  missing entities
+
+Please let us know what you think.
+
+Mattijs
+Michael
+
+Note: As requested, this is an RFC without any code. For the curious, v2
+RFC has some code here:
+https://lore.kernel.org/all/20261118-v4l2-sensor-detect-v2-0-1bb1a445b556@kernel.org/
