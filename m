@@ -1,74 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796919384;
-	b=STJW3tl0copkJnk5aGkrwAoIQpHsGDwFJdVKHc+Bttce5li6sq7o+w+Tq1OvLXFRyUXg
-	 cAFPAFQHjOxs08QOD9yokCXz9RwFEPDNEyS7U8M6rwjZTV7hHOcRPAj+UMj6hr4mfFYqp
-	 yQ7kxhXgcSgLoAvay+XK4puheSFa6Oqbf3MZ/xe6uM2Xg1xDUvunsqZX+Sh8PYab0ZPdX
-	 Q+p7Z0P/LCtL3ogmouHWMw/2nbgTnhg91skeIK/mjfQfgsa/geiUXW4OArarGIU+An2lU
-	 L/fj8vSgD11OEkDWH39qeKFUBWo2F8x6oq2ZL2q/G8KA5tN1F8GJTHEJKtCW1ZzCgsQ==
+	t=1796920159;
+	b=CE0i+TRO/AuAhXHev2WKl2MH+WgmjgJN/3mL54tVEN0LabmIhF6tPrtrDYAeKbYOA3Q9
+	 98hkspfWyfzqorfSljEfVpm9L73JkiDtB8ayilhrJMfq44Z25nKjmfu85m0GAk9e1ykZe
+	 8h0ElN+bNbJMccI1DqgYbFTug6WTFMhYJLudEJLbRZev3xZ1mo4jMZveoUwoMWNfTVhsL
+	 ZGQeMwDlWhCI2LnyoyILuyAkFRDhtjt3B/97R05hqNnUM6BoqoH1RVs1Ms9lmISD8wY4g
+	 6JMf9SOnvCfKkkyNdLmXpo7lnK9m/2mohrFBsE+Q9TVnUY2Ac1vhBy3Ciwa2KTEd56g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919384;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920159;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received;
-	bh=+ySjwzxpafc6ogsqLo2nFptnfqemVJZDMsashcpUlSA=;
-	b=sv0bxv2CCJUM0sppcBBHMIZYbxWRh8g8kd5gj00eFzabCg1JDIwSaDdk+B7MDOWPUjlU
-	 RUa3FUpS2frqNOSq2QSfhnnaXdLl5/b2Jrynxjiuq+7tEzjp/SxyO0dWjSEmQqVYDQkJJ
-	 c09IvV4ARROtmx652ecj/ZHDzLsC+1shtNne33yyJL2PF5UwguomJ11b2enzr8JnbpU0a
-	 G4N/4jUEw8NPaUHA0U7xcQ7UR5gU7ZLVNwLjtfvg53dxx7SxWRa8psv6/roDSM/ERrYdy
-	 Fb2f9DHGpg8NepbiE69RuAGIh4i9WfYdp2u1wC/1w+7AZ7iwZTRUppjt5bI9WFgi1Rw==
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=w268BOT8KtkjLFyaTrjpl7NuKlT7aa9i01NtLjNHxPY=;
+	b=xr3Q0wqSHUY5cR3io9G529e6EzxgTYkWzlcA/Brm88ucpilASEYE9HeecgdULjMzwayT
+	 i5KTPgeUbmy9Wm+8O+ZjVDrJXC7/TkAwTMSgmLJz6mRT3Jb8hE0U35q2M08QFVROn6tCH
+	 VCnXuRxJLHzW1mtJra5LXv3coqFGYer180E7FA5OzQXFwnR8r8BkBMt4VgTyTkJwlg99S
+	 pbfIkGKVR8MoQnNkSZxIpuUyjsoaqYuTwr2a5BaO1f7XsRQpgkd/3xNoMqQAMEoxT9EXA
+	 QGLWfwxxHAyZdwSeAZ18jRwxjQufKiKg2TRZWBslfOYS+Wj/bmz/qejAMKExUQPBbRQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=QWmFRkAC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Wq/qQN07";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A385606A33B;
-	Thu, 10 Dec 2026 16:16:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EB6E606A325
+	for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 16:29:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=QWmFRkAC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wq/qQN07
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796919384;
-	b=fdWkaR7nRrabLXj4Rojk8giNStUmWDbHDPZbVHEfLcK4s8FRBg0OQvxqauvPbbhhFZts
-	 r3cHHUIASyKIl1BYgOCz2COGiN33zOd20EaGjYP0CDpgmWd7NiC8TwRgHPFJFwKyjCfyK
-	 5ToUnQSOfBJCai4dPvrnU84MsXZNzgZ7C2Rk/UenH5vxqyj/2dXoP8M8zabV3Bdl2IwmZ
-	 U2uF3xbQXkHB30mIZtMIZyseJ8+9dCtg+QC7NHd8ut0QLghuXvYvb3N1QeVMiC7Zd2U/2
-	 apaaFDXGGK+QIegJ4gtBl3yfoZszqPd7rN1lskFIGGTyxOT6x8G8icPFlV0ri4v4n9g==
+	t=1796920159;
+	b=eJR0hY5XEpkX3MfeLbawfzgogtr1BydXjoNZEmQU33KGWj3biixj5rylV7cCAnaJ94cu
+	 tOSM4cX8KOyxz90yirO+0DSDwCDFmiXiPjdh0pcUypsifcBnU/8NcufoaeUirjPxp7k47
+	 SVX5fRbJj4cd9Roks5GlcomVBfQjORA4QnlkwtCbDE1eDiMYcGpuLKvAag8t4kKOJJ35z
+	 NoATbki02AHr38/8PlwcTG2ZwBpJB/u3vpk6rJYciHR+AfsxCdLYG79tKcxh8uhpP/Uuv
+	 LtnpdnkwMjFpzoB05OgaM6/aCpsRk8qkmjnoZF2S0b8+lrHyY7rsw44gtjW3s5qzyjQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796919384;
+	c=relaxed/relaxed; t=1796920159;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
-	bh=+ySjwzxpafc6ogsqLo2nFptnfqemVJZDMsashcpUlSA=;
-	b=tdzES1gxb2Ciy9ZrMNi5YrmN8k5Sm5jDMK4Og0AQw0VwTg1MMRopbVMVoW0tl3uX4/U6
-	 BNwHJhJdbPNVFHSoTsFOaEh1PFCqvU8vTmNX8YSvORrP6uMyGtH2BCEk5KQHVLhDhOcLP
-	 KDZ5Zf+FZEpo+sl4z2oMgXMuDv5p3uTsyvfypDcyTg0UGBOEMQVk8AmuP/XiQrBfuMWeP
-	 +KK1ysCAjTpYZmfwlZTU09CUe0z5VhQlQe48SZP0FwarCuMlE1P8gnC4SJlqAi3ktDTj9
-	 +Bk4A5EuLtMo2ZDo1svcApeT6ykuspBSaUDJFg/YSrNin09B7hZrCKplZUtAQ53VF6g==
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=w268BOT8KtkjLFyaTrjpl7NuKlT7aa9i01NtLjNHxPY=;
+	b=MH8i6kaagniwabgeIpNNPvL5R9tVc3Z/BovpG/+UDrmocEBwFd7iY02Z02TvRiHfjAte
+	 XArcKuDW9jkwB7zAy6NUcsZrieynfFnEuBOz3RQeuMG1l1na6CX3+/Wqn6KMt3+7T8l1B
+	 J+wvp4iGaZgvpbgYHFc7xECMstMeXSt1fbU4ZnfBVImIFVvYRfHca5vHjolpOu4Rrt/o4
+	 gFIhGXqzY/Xrfgg879D9CjA5S7fcgPvYEh38Tx9/rbXb97q0J7rshzpQeSPTIqxHVO/xS
+	 UewLg6ruzqLZxfGwgVTiXvabKidUbdDK0inQWjxRdAAFrclCKdZp+uDO+CWi6HMnxlg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 744C11F00A13;
-	Thu, 10 Dec 2026 16:16:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
-	t=1796919384; bh=+ySjwzxpafc6ogsqLo2nFptnfqemVJZDMsashcpUlSA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=QWmFRkACqr7W42Lhr6Hawe9eHJYAOo6uUxypVIgBkUwnsKRZQMOs+UwNmRU7rP40t
-	 GvY2gEw1TPFADpGgBXM88U4w5QeZ4kPvWFXaSaLXpR4U0kq2EVpBCA7YDSguyUnbCS
-	 iLQPdVx+Wp5vLZdDDKS7AaNrjSrho8EDpa3QBGA0=
+	by smtp.kernel.org (Postfix) with ESMTPS id B77DD1F0092B;
+	Thu, 10 Dec 2026 16:29:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796920159;
+	bh=w268BOT8KtkjLFyaTrjpl7NuKlT7aa9i01NtLjNHxPY=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Wq/qQN07oZ2NoeUtDrN3xwXMkSTE56qKl5Yq0H7cdlYO1YU3fZJ+JiKurBU4io82F
+	 rfE1L5lJ9rktXe98YStJ3GWRMHcDhlAYDwqktDwJMN/1TRpk8Ci9P1b6PcZkrglvCW
+	 DcOljcYvrVOqVW51xIZMH2vwtB5GTMuhwD4k1oG/omsxYAVdfiYG/i4mbtbtJuNB5r
+	 YC01IECDX2rhJWmd0X8l9TBoMWJjhmcoSjKB+YEDclaQE2U7/w/ZsGXe/JD/3mCPUh
+	 8P33g9dMP4tnICua213R8jRjZw9Ji/Qig2BqJjS4FXyG+wncDJueNc6exPLBR8WbU6
+	 mWM86JEiLoaEQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F41E152197;
-	Thu, 10 Dec 2026 16:16:21 +0000 (UTC)
-From: Richard Leitner <richard.leitner@linux.dev>
-Date: Thu, 10 Dec 2026 17:15:57 +0100
-Subject: [PATCH v2 3/3] media: i2c: vc-mipi: add Vision Components MIPI
- Module Controller
+	by lkml.kernel.org (Postfix) with ESMTP id 3696052159;
+	Thu, 10 Dec 2026 16:29:18 +0000 (UTC)
+From: Santiago Dogil via B4 Relay <devnull+santiago.dogil.gmail.com@kernel.org>
+Date: Thu, 10 Dec 2026 13:29:13 -0300
+Subject: [PATCH] media: ipu-bridge: Add upside-down sensor DMI quirk for
+ Samsung 940XFG
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -79,561 +84,83 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-ipu-bridge-940xfg-v1-1-ba1d13853bf7@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSwqAIBSF4a3EHSeoRa+tRIPUa90GFZoRhHvPa
+ vhxOP8NHh2hhy67weFJnrY1QeQZ6HlcJ2RkkkFyWQkpOKM9MOXIpKUt+WUn1oyGo7KywLaG9Ns
+ dWrq+Zj/89kEtqI83BDE+85ribnUAAAA=
+X-Change-ID: 20261210-ipu-bridge-940xfg-8ad0ebf23e97
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Dan Scally <dan.scally@ideasonboard.com>, Hans de Goede <hansg@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, Santiago Dogil <santiago.dogil@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796920157; l=1943;
+ i=santiago.dogil@gmail.com; s=20261210; h=from:subject:message-id;
+ bh=6QNwUbVBmy1q4NmMxjWqAh9jRVOXoPPgBXCevph86bc=;
+ b=Ua6zK5/qM9CJHDQF4PJmmwnWMkqX9lJhRi3gyQd5u5rAHjrEc+xctkKCkupLjiLOA5Aua2mDW
+ VQIYn47g4yVCpbNNqLEc56tFmlexjYckp4nWRz1HLlvBrGCHxr7SbY9
+X-Developer-Key: i=santiago.dogil@gmail.com; a=ed25519;
+ pk=NnpZ5oCWG1eyZRgV3QkUqQH9sHE/lCdAwoQGBXb7xcc=
+X-Endpoint-Received: by B4 Relay for santiago.dogil@gmail.com/20261210 with
+ auth_id=1827
+X-Original-From: Santiago Dogil <santiago.dogil@gmail.com>
+Reply-To: santiago.dogil@gmail.com
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-vc-mipi-ctrl-v2-3-3c9b6ee2c497@linux.dev>
-References: <20261210-vc-mipi-ctrl-v2-0-3c9b6ee2c497@linux.dev>
-In-Reply-To: <20261210-vc-mipi-ctrl-v2-0-3c9b6ee2c497@linux.dev>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: Richard Leitner <richard.leitner@linux.dev>, 
- Alexander Stein <alexander.stein@ew.tq-group.com>, 
- Gyula Kelemen <gyula.kelemen@advasolutions.com>, 
- Sakari Ailus <sakari.ailus@linux.intel.com>, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796919380; l=16044;
- i=richard.leitner@linux.dev; s=20250225; h=from:subject:message-id;
- bh=ImzITdXzcW6sT27y8i7DNcnlPnbltdMyQUPKRAdyCIU=;
- b=eDGXcWwse9GlNYYCT4Aea1jiagVIhkcnXNXcbgUxsBA+draLrpU4OYhUohtGhpzujEpCRGem+
- gRGB0yqnDLtB/4vcHw3AfluQmHerrGRwNjywbctHLe4o288IcEsT2iC
-X-Developer-Key: i=richard.leitner@linux.dev; a=ed25519;
- pk=8hZNyyyQFqZ5ruVJsSGBSPIrmJpfDm5HwHU4QVOP1Pk=
-X-Endpoint-Received: by B4 Relay for richard.leitner@linux.dev/20250225
- with auth_id=350
 
-Add support for the Vision Components MIPI camera module controller.
-This is basically an FPGA sitting on most of the Vision Components MIPI
-camera modules. It provides three main functions for the attached image
-sensor:
+From: Santiago Dogil <santiago.dogil@gmail.com>
 
-  - power sequencing and control of the module supply
-  - a fixed clock output used as the sensor input clock
-  - tunneling of I2C traffic between the host and the sensor
+The Samsung Galaxy Book3 Pro 14 (DMI product name 940XFG) has its OV02C10
+sensor mounted upside-down, like the 16" Galaxy Book3 Pro (960XFG) and the
+Galaxy Book3 Ultra (960XFH) which are already listed. Its SSDB reports a
+rotation of 0 (degree 0), so add the model to
+upside_down_sensor_dmi_ids[].
 
-The driver registers a regulator for the sensor supply, exposes the
-module clock as a clock provider, and creates a I2C adapter so that the
-downstream sensor can be accessed as a normal I2C device. This is
-modeled after the hardware design, where the FPGA is connected to two
-separate I2C busses. One towards the host, one towards the sensor.
+Tested on a 940XFG with v7.3.7 and ipu-bridge built with this entry: the
+sensor reports V4L2_CID_CAMERA_SENSOR_ROTATION = 180 instead of 0 and
+libcamera shows the image upright.
 
-There are known firmware quirks affecting I2C ROM reading with
-auto-increment, as well as multi-byte reads from the sensor. Both are
-handled in this driver.
+On this model the sensor is fed a 26 MHz clock, which the mainline ov02c10
+driver does not accept yet, so the test used an out-of-tree ov02c10. That
+support is under review in "[PATCH v4 0/5] media: ov02c10: get_selection
+and 26 MHz clock support"; this entry does not depend on it.
 
-The initial version of this driver was written by Laurent Pinchart
-<laurent.pinchart@ideasonboard.com>.
+The patch and this changelog were prepared with the help of an AI
+assistant (Claude Code), which also ran the test above on my machine. I
+have reviewed both.
 
-Signed-off-by: Richard Leitner <richard.leitner@linux.dev>
+Signed-off-by: Santiago Dogil <santiago.dogil@gmail.com>
 ---
- MAINTAINERS                 |   1 +
- drivers/media/i2c/Kconfig   |  14 ++
- drivers/media/i2c/Makefile  |   1 +
- drivers/media/i2c/vc-mipi.c | 444 ++++++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 460 insertions(+)
+Single patch; see the commit message.
+---
+ drivers/media/pci/intel/ipu-bridge.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 47a3890687744..92defdd117b54 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -29892,6 +29892,7 @@ M:	Richard Leitner <richard.leitner@linux.dev>
- L:	linux-media@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/media/i2c/vision-components,mipi-module-controller.yaml
-+F:	drivers/media/i2c/vc-mipi.c
- 
- VISL VIRTUAL STATELESS DECODER DRIVER
- M:	Daniel Almeida <daniel.almeida@collabora.com>
-diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
-index 11c30252540e9..a2798931f387a 100644
---- a/drivers/media/i2c/Kconfig
-+++ b/drivers/media/i2c/Kconfig
-@@ -891,6 +891,20 @@ config VIDEO_T4KA3
- 	  To compile this driver as a module, choose M here: the
- 	  module will be called t4ka3.
- 
-+config VIDEO_VC_MIPI
-+	tristate "Vision Components MIPI Module support"
-+	select REGMAP_I2C
-+	depends on OF && I2C && REGULATOR && COMMON_CLK
-+	help
-+	  This is a driver for the camera module controller found in the Vision
-+	  Components MIPI modules.
-+
-+	  The controller manages the power supply, clock and I2C communication
-+	  to the actual camera sensor.
-+
-+	  To compile this driver as a module, choose M here: the
-+	  module will be called vc-mipi.
-+
- config VIDEO_VD55G1
- 	tristate "ST VD55G1 sensor support"
- 	select V4L2_CCI_I2C
-diff --git a/drivers/media/i2c/Makefile b/drivers/media/i2c/Makefile
-index 59e31af457cd3..57fa560c01a97 100644
---- a/drivers/media/i2c/Makefile
-+++ b/drivers/media/i2c/Makefile
-@@ -171,6 +171,7 @@ obj-$(CONFIG_VIDEO_TW9910) += tw9910.o
- obj-$(CONFIG_VIDEO_UDA1342) += uda1342.o
- obj-$(CONFIG_VIDEO_UPD64031A) += upd64031a.o
- obj-$(CONFIG_VIDEO_UPD64083) += upd64083.o
-+obj-$(CONFIG_VIDEO_VC_MIPI) += vc-mipi.o
- obj-$(CONFIG_VIDEO_VD55G1) += vd55g1.o
- obj-$(CONFIG_VIDEO_VD56G3) += vd56g3.o
- obj-$(CONFIG_VIDEO_VGXY61) += vgxy61.o
-diff --git a/drivers/media/i2c/vc-mipi.c b/drivers/media/i2c/vc-mipi.c
-new file mode 100644
-index 0000000000000..4e4456564abbd
---- /dev/null
-+++ b/drivers/media/i2c/vc-mipi.c
-@@ -0,0 +1,444 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Vision Components MIPI Module Controller
-+ *
-+ * Copyright 2021 Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-+ */
-+
-+#include <linux/clk-provider.h>
-+#include <linux/delay.h>
-+#include <linux/err.h>
-+#include <linux/i2c.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/regmap.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/regulator/driver.h>
-+#include <linux/regulator/machine.h>
-+
-+#define VC_MIPI_REG_RESET			0x0100
-+#define VC_MIPI_REG_RESET_POWER_DOWN		BIT(1)
-+#define VC_MIPI_REG_RESET_RESET			BIT(0)
-+
-+#define VC_MIPI_REG_STATUS			0x0101
-+#define VC_MIPI_REG_STATUS_OFF			0x00
-+#define VC_MIPI_REG_STATUS_ERROR		0x01
-+#define VC_MIPI_REG_STATUS_ON			0x80
-+
-+#define VC_MIPI_REG_MODE			0x0102
-+#define VC_MIPI_REG_MODE_STREAM_10BIT		0x00
-+#define VC_MIPI_REG_MODE_STREAM_8BIT		0x01
-+#define VC_MIPI_REG_MODE_EXTTRIG_10BIT		0x02
-+#define VC_MIPI_REG_MODE_EXTTRIG_8BIT		0x03
-+#define VC_MIPI_REG_MODE_TESTIMG_10BIT		0xF0
-+#define VC_MIPI_REG_MODE_TESTIMG_8BIT		0xF1
-+
-+#define VC_MIPI_REG_IO				0x0103
-+#define VC_MIPI_REG_IO_XTRIG_ACTIVE_LOW		BIT(6)
-+#define VC_MIPI_REG_IO_FS_ACTIVE_LOW		BIT(5)
-+#define VC_MIPI_REG_IO_FLASH_ACTIVE_LOW		BIT(4)
-+#define VC_MIPI_REG_IO_XTRIG_ENABLE		BIT(3)
-+#define VC_MIPI_REG_IO_EXCHANGE_FLASH_TRIGGER	BIT(2)
-+#define VC_MIPI_REG_IO_FS_ON_TRIGGER_ENABLE	BIT(1)
-+#define VC_MIPI_REG_IO_FLASH_ENABLE		BIT(0)
-+#define VC_MIPI_REG_IO_DEFAULT			VC_MIPI_REG_IO_XTRIG_ENABLE
-+
-+#define VC_MIPI_REG_MODULE_ADDR			0x0104
-+#define VC_MIPI_REG_MODULE_ADDR_DEFAULT		0x10
-+
-+#define VC_MIPI_REG_SENSOR_ADDR			0x0105
-+#define VC_MIPI_REG_SENSOR_ADDR_DEFAULT		0x60
-+
-+#define VC_MIPI_REG_OUTPUT_OVERRIDE		0x0106
-+#define VC_MIPI_REG_OUTPUT_OVERRIDE_TRIGGER_OVR	BIT(5)
-+#define VC_MIPI_REG_OUTPUT_OVERRIDE_FLASH_OVR	BIT(4)
-+#define VC_MIPI_REG_OUTPUT_OVERRIDE_TRIGGER_VAL	BIT(1)
-+#define VC_MIPI_REG_OUTPUT_OVERRIDE_FLASH_VAL	BIT(0)
-+
-+#define VC_MIPI_REG_INPUT			0x0107
-+#define VC_MIPI_REG_INPUT_TRIGGER		BIT(1)
-+#define VC_MIPI_REG_INPUT_FLASH			BIT(0)
-+
-+#define VC_MIPI_REG_EXTTRIG			0x0108
-+#define VC_MIPI_REG_EXTTRIG_DISABLE		0x00
-+#define VC_MIPI_REG_EXTTRIG_ENABLE		BIT(0)
-+
-+#define VC_MIPI_REG_ROM				0x1000
-+
-+struct vc_mipi_ctrl {
-+	struct device *dev;
-+	struct regmap *regmap;
-+	struct regulator *supply;
-+	struct clk_hw *clk_hw;
-+	struct i2c_adapter i2c_tunnel;
-+	bool enabled;
-+};
-+
-+/* -----------------------------------------------------------------------------
-+ * Regulator
-+ */
-+
-+static int vc_mipi_regulator_enable(struct regulator_dev *rdev)
-+{
-+	struct device *dev = &rdev->dev;
-+	struct vc_mipi_ctrl *ctrl = rdev_get_drvdata(rdev);
-+	unsigned int val;
-+	int ret;
-+
-+	/* Get the FPGA out of its reset and give it some time to get up */
-+	ret = regmap_write(ctrl->regmap, VC_MIPI_REG_RESET, 0);
-+	if (ret < 0)
-+		return ret;
-+	msleep(500);
-+
-+	ret = regmap_read(ctrl->regmap, VC_MIPI_REG_STATUS, &val);
-+	if (ret < 0)
-+		return ret;
-+
-+	if (val != VC_MIPI_REG_STATUS_ON) {
-+		dev_err(dev, "Sensor failed to initialize (0x%02x)\n", val);
-+		return -EIO;
-+	}
-+
-+	ret = regmap_write(ctrl->regmap, VC_MIPI_REG_IO,
-+			   (VC_MIPI_REG_IO_DEFAULT | VC_MIPI_REG_IO_FLASH_ENABLE));
-+	if (ret < 0) {
-+		dev_err(dev, "Failed to enable flash: %d\n", ret);
-+		return ret;
-+	}
-+
-+	ret = regmap_write(ctrl->regmap, VC_MIPI_REG_EXTTRIG,
-+			   VC_MIPI_REG_EXTTRIG_DISABLE);
-+	if (ret < 0) {
-+		dev_err(dev, "Failed to disable external trigger: %d\n",
-+			ret);
-+		return ret;
-+	}
-+
-+	ctrl->enabled = true;
-+
-+	return 0;
-+}
-+
-+static int vc_mipi_regulator_disable(struct regulator_dev *rdev)
-+{
-+	struct device *dev = &rdev->dev;
-+	struct vc_mipi_ctrl *ctrl = rdev_get_drvdata(rdev);
-+	int ret;
-+
-+	ret = regmap_write(ctrl->regmap, VC_MIPI_REG_IO,
-+			   VC_MIPI_REG_IO_DEFAULT);
-+	if (ret < 0) {
-+		dev_err(dev, "Failed to disable flash: %d\n", ret);
-+		goto out;
-+	}
-+
-+	ret = regmap_write(ctrl->regmap, VC_MIPI_REG_RESET,
-+			   VC_MIPI_REG_RESET_POWER_DOWN |
-+			   VC_MIPI_REG_RESET_RESET);
-+
-+out:
-+	ctrl->enabled = false;
-+
-+	return ret;
-+}
-+
-+static int vc_mipi_regulator_is_enabled(struct regulator_dev *rdev)
-+{
-+	struct vc_mipi_ctrl *ctrl = rdev_get_drvdata(rdev);
-+
-+	return ctrl->enabled;
-+}
-+
-+static const struct regulator_ops vc_mipi_regulator_ops = {
-+	.enable = vc_mipi_regulator_enable,
-+	.disable = vc_mipi_regulator_disable,
-+	.is_enabled = vc_mipi_regulator_is_enabled,
-+};
-+
-+static const struct regulator_desc vc_mipi_regulator = {
-+	.name = "vc-mipi",
-+	.supply_name = "vcc",
-+	.ops = &vc_mipi_regulator_ops,
-+	.type = REGULATOR_VOLTAGE,
-+	.owner = THIS_MODULE,
-+};
-+
-+static const struct regulator_init_data vc_mipi_regulator_init_data = {
-+	.constraints = {
-+		.valid_ops_mask = REGULATOR_CHANGE_STATUS,
+diff --git a/drivers/media/pci/intel/ipu-bridge.c b/drivers/media/pci/intel/ipu-bridge.c
+index 3739c4a2a..76cc048cd 100644
+--- a/drivers/media/pci/intel/ipu-bridge.c
++++ b/drivers/media/pci/intel/ipu-bridge.c
+@@ -254,6 +254,14 @@ static const struct dmi_system_id upside_down_sensor_dmi_ids[] = {
+ 		},
+ 		.driver_data = "OVTI02C1",
+ 	},
++	{
++		/* Samsung Galaxy Book3 Pro 14 */
++		.matches = {
++			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "SAMSUNG ELECTRONICS CO., LTD."),
++			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "940XFG"),
++		},
++		.driver_data = "OVTI02C1",
 +	},
-+};
-+
-+static int vc_mipi_regulator_init(struct vc_mipi_ctrl *ctrl)
-+{
-+	struct regulator_config config = { };
-+	struct regulator_dev *rdev;
-+
-+	config.dev = ctrl->dev;
-+	config.init_data = &vc_mipi_regulator_init_data;
-+	config.driver_data = ctrl;
-+	config.of_node = ctrl->dev->of_node;
-+	config.regmap = ctrl->regmap;
-+
-+	rdev = devm_regulator_register(ctrl->dev, &vc_mipi_regulator, &config);
-+	if (IS_ERR(rdev))
-+		return PTR_ERR(rdev);
-+
-+	return 0;
-+}
-+
-+/* -----------------------------------------------------------------------------
-+ * Clock
-+ */
-+
-+static int vc_mipi_clk_init(struct vc_mipi_ctrl *ctrl)
-+{
-+	const char *name;
-+	u32 freq;
-+	int ret;
-+
-+	ret = of_property_read_u32(ctrl->dev->of_node, "clock-frequency",
-+				   &freq);
-+	if (ret < 0) {
-+		dev_err(ctrl->dev, "Failed to retrieve clock frequency: %d\n",
-+			ret);
-+		return ret;
-+	}
-+
-+	name = devm_kasprintf(ctrl->dev, GFP_KERNEL, "vc-mipi-%s-clk",
-+			      dev_name(ctrl->dev));
-+	if (!name)
-+		return -ENOMEM;
-+
-+	ctrl->clk_hw = devm_clk_hw_register_fixed_rate(ctrl->dev, name, NULL,
-+						       0, freq);
-+	if (IS_ERR(ctrl->clk_hw))
-+		return PTR_ERR(ctrl->clk_hw);
-+
-+	return devm_of_clk_add_hw_provider(ctrl->dev, of_clk_hw_simple_get,
-+					   ctrl->clk_hw);
-+}
-+
-+/* -----------------------------------------------------------------------------
-+ * I2C Proxy
-+ */
-+
-+static int vc_mipi_i2c_tunnel_xfer(struct i2c_adapter *i2c_adapter, struct i2c_msg *msgs, int num)
-+{
-+	struct i2c_client *i2c = i2c_get_adapdata(i2c_adapter);
-+	struct i2c_adapter *parent = i2c->adapter;
-+	int ret;
-+
-+	i2c_lock_bus(parent, I2C_LOCK_SEGMENT);
-+	ret = __i2c_transfer(i2c->adapter, msgs, num);
-+	i2c_unlock_bus(parent, I2C_LOCK_SEGMENT);
-+
-+	if (ret < 0)
-+		return ret;
-+	if (ret != num)
-+		return -EIO;
-+	return ret;
-+}
-+
-+static u32 vc_mipi_i2c_tunnel_functionality(struct i2c_adapter *i2c_adapter)
-+{
-+	return I2C_FUNC_I2C;
-+}
-+
-+static const struct i2c_algorithm vc_mipi_i2c_tunnel_algorithm = {
-+	.xfer          = vc_mipi_i2c_tunnel_xfer,
-+	.functionality = vc_mipi_i2c_tunnel_functionality,
-+};
-+
-+/*
-+ * Controller firmware had a bug which prevented reading more than one byte
-+ * via I2C from the sensor. This was (according to the vendor) fixed somewhere
-+ * in 2026. Nonetheless we must support also modules running old Firmware.
-+ * Therefore set up the i2c quirks accordingly.
-+ *
-+ * NOTE: This is different from the "I2C reads with address increment return
-+ *       the first byte twice" bug, which affects the controller, not the
-+ *       sensor.
-+ */
-+static const struct i2c_adapter_quirks vc_mipi_i2c_tunnel_quirks = {
-+	.max_read_len = 1,
-+};
-+
-+static int vc_mipi_i2c_tunnel_add(struct i2c_client *i2c)
-+{
-+	struct vc_mipi_ctrl *ctrl = i2c_get_clientdata(i2c);
-+	struct device *dev = ctrl->dev;
-+	struct i2c_adapter *i2c_adapter = &ctrl->i2c_tunnel;
-+	struct device_node *n;
-+	int ret;
-+
-+	n = of_get_child_by_name(dev->of_node, "i2c-tunnel");
-+	if (!n)
-+		return -EINVAL;
-+
-+	strscpy(i2c_adapter->name, "vc-mipi-i2c",
-+		sizeof(i2c_adapter->name));
-+	i2c_adapter->owner       = THIS_MODULE;
-+	i2c_adapter->algo        = &vc_mipi_i2c_tunnel_algorithm;
-+	i2c_adapter->quirks      = &vc_mipi_i2c_tunnel_quirks;
-+	i2c_adapter->dev.parent  = dev;
-+	i2c_adapter->dev.of_node = n;
-+
-+	i2c_set_adapdata(i2c_adapter, i2c);
-+	ret = i2c_add_adapter(&ctrl->i2c_tunnel);
-+	if (ret < 0)
-+		of_node_put(n);
-+
-+	return ret;
-+}
-+
-+static void vc_mipi_i2c_tunnel_del(struct i2c_client *i2c)
-+{
-+	struct vc_mipi_ctrl *ctrl = i2c_get_clientdata(i2c);
-+	struct i2c_adapter *i2c_adapter = &ctrl->i2c_tunnel;
-+	struct device_node *n = i2c_adapter->dev.of_node;
-+
-+	i2c_del_adapter(i2c_adapter);
-+
-+	of_node_put(n);
-+}
-+
-+/* -----------------------------------------------------------------------------
-+ * Probe & Remove
-+ */
-+
-+/*
-+ * Due to a bug in the firmware, I2C reads with address increment return the
-+ * first byte twice. The dummy byte at the beginning of the ROM descriptor
-+ * works around the issue, at the cost of requiring unaligned accesses.
-+ */
-+struct vc_mipi_descriptor_rom {
-+	u8 dummy;
-+	u8 magic[12];
-+	u8 manufacturer[32];
-+	__le16 mipi_mid;
-+	u8 sensor_manufacturer[8];
-+	u8 sensor_model[16];
-+	__le16 module_id;
-+	__le16 module_rev;
-+} __packed;
-+
-+static int vc_mipi_identify(struct vc_mipi_ctrl *ctrl)
-+{
-+	struct vc_mipi_descriptor_rom rom;
-+	unsigned int addr;
-+	int ret;
-+
-+	ret = regmap_raw_read(ctrl->regmap, VC_MIPI_REG_ROM, &rom, sizeof(rom));
-+	if (ret < 0) {
-+		dev_err(ctrl->dev, "Failed to read ROM: %d\n", ret);
-+		return ret;
-+	}
-+
-+	if (memcmp(&rom.magic, "mipi-module", sizeof(rom.magic))) {
-+		dev_err(ctrl->dev, "Invalid ROM magic value\n");
-+		print_hex_dump(KERN_DEBUG, "rom: ", DUMP_PREFIX_OFFSET, 16, 1,
-+			       &rom, sizeof(rom), true);
-+		return -EINVAL;
-+	}
-+
-+	ret = regmap_read(ctrl->regmap, VC_MIPI_REG_SENSOR_ADDR, &addr);
-+	if (ret < 0) {
-+		dev_err(ctrl->dev, "Failed to read sensor address: %d\n", ret);
-+		return ret;
-+	}
-+
-+	dev_info(ctrl->dev, "%.8s %.16s (%04x:%04x @0x%02x)\n",
-+		 rom.sensor_manufacturer, rom.sensor_model,
-+		 le16_to_cpu(rom.module_id), le16_to_cpu(rom.module_rev), addr);
-+
-+	return 0;
-+}
-+
-+static const struct regmap_config vc_mipi_regmap_config = {
-+	.reg_bits = 16,
-+	.val_bits = 8,
-+	.cache_type = REGCACHE_NONE,
-+};
-+
-+static int vc_mipi_i2c_probe(struct i2c_client *i2c)
-+{
-+	struct device *dev = &i2c->dev;
-+	struct vc_mipi_ctrl *ctrl;
-+	int ret;
-+
-+	ctrl = devm_kzalloc(&i2c->dev, sizeof(*ctrl), GFP_KERNEL);
-+	if (!ctrl)
-+		return -ENOMEM;
-+
-+	ctrl->dev = dev;
-+
-+	i2c_set_clientdata(i2c, ctrl);
-+
-+	ctrl->supply = devm_regulator_get(ctrl->dev, "vcc");
-+	if (IS_ERR(ctrl->supply)) {
-+		ret = PTR_ERR(ctrl->supply);
-+		return dev_err_probe(dev, ret, "Failed to get vcc supply\n");
-+	}
-+
-+	ctrl->regmap = devm_regmap_init_i2c(i2c, &vc_mipi_regmap_config);
-+	if (IS_ERR(ctrl->regmap)) {
-+		ret = PTR_ERR(ctrl->regmap);
-+		return dev_err_probe(dev, ret, "Failed to init regmap\n");
-+	}
-+
-+	/*
-+	 * Power the module only to identify it. Afterwards the regulator core
-+	 * sequences vcc through the exported regulator.
-+	 */
-+	ret = regulator_enable(ctrl->supply);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "Failed to enable vcc supply\n");
-+
-+	ret = vc_mipi_identify(ctrl);
-+	regulator_disable(ctrl->supply);
-+	if (ret < 0)
-+		return ret;
-+
-+	ret = vc_mipi_regulator_init(ctrl);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "Failed to register regulator\n");
-+
-+	ret = vc_mipi_clk_init(ctrl);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "Failed to register clock\n");
-+
-+	/* As a last step create the proxied downstream I2C adapter */
-+	ret = vc_mipi_i2c_tunnel_add(i2c);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "Failed to register i2c tunnel\n");
-+
-+	return 0;
-+}
-+
-+static void vc_mipi_i2c_remove(struct i2c_client *i2c)
-+{
-+	vc_mipi_i2c_tunnel_del(i2c);
-+}
-+
-+static const struct of_device_id vc_mipi_dt_ids[] = {
-+	{ .compatible = "vision-components,mipi-module-controller" },
-+	{},
-+};
-+MODULE_DEVICE_TABLE(of, vc_mipi_dt_ids);
-+
-+static struct i2c_driver vc_mipi_driver = {
-+	.driver = {
-+		.name = "vc-mipi",
-+		.of_match_table = vc_mipi_dt_ids,
-+	},
-+	.probe = vc_mipi_i2c_probe,
-+	.remove = vc_mipi_i2c_remove,
-+};
-+
-+module_i2c_driver(vc_mipi_driver);
-+
-+MODULE_AUTHOR("Laurent Pinchart <laurent.pinchart@ideasonboard.com>");
-+MODULE_DESCRIPTION("Driver for the Vision Components MIPI Module Controller");
-+MODULE_LICENSE("GPL");
+ 	{
+ 		/* Samsung Galaxy Book3 Pro */
+ 		.matches = {
 
--- 
-2.53.0
+---
+base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
+change-id: 20261210-ipu-bridge-940xfg-8ad0ebf23e97
+
+Best regards,
+--  
+Santiago Dogil <santiago.dogil@gmail.com>
 
 
