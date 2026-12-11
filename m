@@ -1,91 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979592;
-	b=fYIiV6hDHJtF6jnN6WOcX2Z9iOuh3EElmhUl/iasmjrgUCfVD0rJueoE7/JUwvxpxznV
-	 cT+zkTzLlTIZinx4GDhom5ZTC6L5qwb1ufZ8RFUZhx3mKU+A3AnUwgcMRVJBDecRbPePC
-	 +w2JNrvGgtIGFpowAqVyUtLhU5FSzsaU/abqqgO+6EHepgG/f/nPRhsFWP4ZKIuepWDrg
-	 sXmHEpVm1jJ5a/7FqE/BVQ0KhGcE6B+WcGsCZrADUITVeeVT5llKUyou8ifR9aF0rHiWt
-	 VQpfaI3hod0ggZJxTIO1v22uHneIndhBOPp9oUkOYLr9OZ3ZnF/X18lWTYk/H50sJcQ==
+	t=1796979644;
+	b=PxiQP1nrUqXTrtDBjBz+PGS3WfuIKwvq4VLVlzVLFrIMH0JGF2Kl5tzr0e1+jVCFgZ0t
+	 1xnP5e+ChQhbVrM7vTb4X2PLVYAmEVLCcSgTYiO4eu7i7Ifclpt7OgeYicKEy9TK0YRnR
+	 yZXaNyxIl+tN/Jqh2ON0DaMrfvWoYXdVUlI3HKUvvvg2H70YPEE0CftCiLBBAq8jBCuZN
+	 7ln5OoLryInBeSFnEb0H1udTNBCUr3QzsUMzUSvIxffISKF+JvNHtAXdE4kM7vmfDjZwb
+	 tB+PfkCNWaycPoPrMuEL7dBC8qBTeK4rYGwsglWgbuwSmvqGdF9LFREh4HuMhPKLkCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979592;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979644;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=gnAEeJYteM6QuK5TQPV8fUwfM/1LSulkiitSfEiefWU=;
-	b=mc7qKQyfQUt85Q2FbS7D6KjCZDvwKQpNe5wAXUhccXW6dDMydtK1iEsFlFKSqVQ5oSqL
-	 dc0jUW/DVu29R4Dj2GP3ZZ28V8Aj84kg56ywoG+lsSn4lJB8ib6TmLcJ43UI3mdc5e7n3
-	 oz/0OXl9GH7Vnm31HSO1eP8e8697pc7lE+xrRnscpCppLCdywYHLjDHeiuasEMBdn3T0b
-	 WO3a5Nk2smC0v3qkjWq53U+J030FK/p6xpI/WMP8DDWM9Yjt0DnWi6Qajr1UeYejD9oh6
-	 wWkG8oArhN0NRQ2FDn/MBvO8xJNCz9jbs/dv4S9iaaZaaPCbw95QZyTMxoLxHkCWRqQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding;
+	bh=YpbHE8T8508eN1uOBCUP6v/B49JxgLWLPpQLvyM2bTI=;
+	b=W7gzF53LVlLNI68AUZjjo5EVWlpLv4ZTuh8R0/F9K+152go5DygLmyjJMM/87ZK7qbOH
+	 m4KFonpA+9Tn/Jv5hXMPTc6DPZ43w/Vyk5GZbikqN2aJOK2RgNdiOxg5AT8g0oNhaDJfj
+	 czTKsvENfjcTrJMXbYGr5gJIZ+mtvAmIPlyiEWlofl9EHrennKgnp7mLu84Umhl97Iz7l
+	 FoFjvwD7hZ0T58xylv6iSYfpV5ogdAEfp9XPby2eQCT8mCceruXUZkknQhZjmy3NT2ova
+	 dt7vz6c00p7wUvxjpXkDu8jstfIcuPQ4TJhxcTC4CqQvpi72J2j3/k1uFAkrm8aqmCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="kQR6/4iC";
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d8VC8Ech;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C65606A681
-	for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 08:59:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9C65606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B088C606A33E
+	for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 09:00:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B088C606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kQR6/4iC
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce1897021easo597855a12.1
-        for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 00:59:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d8VC8Ech
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so640503a91.1
+        for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 01:00:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796979589; x=1797584389; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gnAEeJYteM6QuK5TQPV8fUwfM/1LSulkiitSfEiefWU=;
-        b=kQR6/4iCKysmP7cUq7hd3UUymwvlPDwLrtXXvAFnYkxyIdTgKLhGTLaTIx/5WTsEb4
-         OysDUNmhpEEBRNAWASVMNnpsnpKbNXN6tisBlPPjrp290z8ncVYCCtCKxGDqlZK3Djg0
-         QOOjPXHizYCBoJu0hKNVDzXgIckO1xYDArLwpX0guilCV5GZX5CTblfFwoDwS2CZB9VO
-         o6q+D0IUSkXLBGycnmIKjozyN4EGMPW0D9Cy05ZwmEPDgHod/QAR25r7Q+ZpTwZiAngJ
-         izWXnl6ojv5V0rZr8/KTFdrm85vT6L81xLWBYI5TDtUd09yuGTxpU3v69nUk2TURBWLF
-         Y5wg==
+        d=gmail.com; s=20260707; t=1796979643; x=1797584443; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YpbHE8T8508eN1uOBCUP6v/B49JxgLWLPpQLvyM2bTI=;
+        b=d8VC8Ech26ua4h2kSc3f4UOqgHOvesezMpQFchEA5PDERkpx/WyxTs1kOtMK6FtkW1
+         f/2kaVlUX6TQagIEV1tblTfgkq6+siBE6LaM3EQD9gKbYRjK5x46+hgwWFcY/i4kA0Rj
+         nAu16CC5YV9x1ZBrKMAk4FubmQKQmOlnzVQ7vOTT+u39/6olvGv+vUsfsTXCpc8v2v22
+         RgMG8qQWwyGYNq1rNzmb23aFbZI77HYDuHDObFa82vF8bMrkmIScfb4oBbsk1vg4EuUS
+         X8JxTUhWzoSOL9VbUBLQL+F6LlkPW20bTaGyx3yql0vXzlNFrAf+/wWcJrds/gmuAISZ
+         8wWg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796979589; x=1797584389;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gnAEeJYteM6QuK5TQPV8fUwfM/1LSulkiitSfEiefWU=;
-        b=mCPZZPnKW+y43/wQqL6J2wLSYIW64ZNboU3nd4bBBHRMAAwRQ8xoT5mxYRJTnzggk8
-         9pkTvma7Q3fbHv0dzMPKYD7G+RZ2REge10hCPggwrzzkYbrj5oFmOO17sStEZ71kulVL
-         CpsaxpyvUMVIey2y56AcHsQHRykUTQcu6Mle+W2CyuKXIvci2RuAdXn3EK4I4Tdj1jvF
-         +l6ilREWVabPZucrY970qhvvhjwd1IlP+F6aoWdfW1ef1NcTOXsWceJ4gZPxFqxktAvj
-         vSoTgsdUcBoQLaFsbmpxX6fcOwGelcsniIN4hWNNcttTJEK13X5qzflIXk8qasSDyRpz
-         cpCg==
-X-Gm-Message-State: APuU4Z/elBGWBVxMlQXlwi0juUbcmW65ZjG2cgMlAuHUu9que3HY2tgs
-	ERMdPNZkxWfM8lYiUC+39HAUl8gtPROsuG4okJPCp/qhHavgjKteFE8w
-X-Gm-Gg: AZFdTZegueyR5ahCpZMEV+rFQWF6YCkWmOB9H/QcyuqQClwktthFOzZ9zjklH9eMME3
-	34cm1xU5IMY0CLN6DFDtefN1py7yiPNh0Stc9CGlOrjUV2XGzyo5atAiM/67tk6AnUzmYv7Gjl8
-	bSdGGX1w6WgmI3oaIXBgfIqw2nArJEiLPc5xM5T8raM7njsV21ye0PiB/MA88gy8LWPd0zLITGA
-	CODVKrgOCuPxEtWkuxj5MUS6yET6ybcl9mQhdXJwl0ANOuawIjVateig2Hzvd9FmCkMKMPx2a2V
-	dHex921HzirP3rYQtE70iALY664ZSB1vd2S1cXRo/8BuZFrguxzO9Go1PtqX7G35qsR+92i9zIb
-	hcWEpKT+uocq+Usb7Sddgp1M0Jiy1hQkAa7mrXvc9CDUBx/yqetuqZWIAoMpgP3Sx1O6tH8Wrxl
-	M3N4uGDEiWqhql0LLPU/XiBTBDRshy4Dzvm7XOf22i523/zhrVGnGX1C8fxAvUTazjjn1FO0u0C
-	af4ScArZLqQUBNp6F7CNM1yteF/+8O0N1AVrEv0hQtFYu/v5G0QvDJv90MKlaW+woDXts60KqyJ
-	8ylbziYE1n3qGawIIvpqOOo=
-X-Received: by 2002:a05:6a21:e112:b0:3fb:2d3e:e60c with SMTP id adf61e73a8af0-41f334b7385mr2274388637.58.1796979589008;
-        Fri, 11 Dec 2026 00:59:49 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796979643; x=1797584443;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YpbHE8T8508eN1uOBCUP6v/B49JxgLWLPpQLvyM2bTI=;
+        b=C5dXqlREHkBaIMKp9osHyJ3L4htZF/kD7pnIXTQy1vcu6WNtI9J/AwjM913yt7adyY
+         5CZre/BF4eRjN1LcYbxpWS6IhBlfZh/ju5KDyoQ5DOaH65f2xGFfGUB9RRLLgc7MBW91
+         tAV782T71KxzlDtZckYHzZm+DlcP2CzHHwKZeX1LVZFe3/xnJu1AHhePPUIR2WJJG7H8
+         MRBxKx+IR3xYYjU4S+uELAq9qk+gcPUUi69JqbboHBueDXxg9Xeb2EISPixwD/oA5xWb
+         X9PJA5kdaoDRBrfRh5vMxfrJmPGVaDYJtI6vGcrAWaCZXddy3FgoL+p75+i0tqgVhFXG
+         vbjQ==
+X-Forwarded-Encrypted: i=1; AL+hErE+wlxsLciyZc3mH7YCvpl4ibBVW2ddjikK9AIRKrenneb1r4ykVex8L3l7BzHsaTV72HeLOrYPcWT+5w==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH28+bc0s9B8EL41ovpUBXkFauljsSj5bYPIbDlwZS69WaLgD5k
+	N09edyC2u+1esKExnW5jWGXKqpv4ioYXbNOptsKh1huJAfufnxppDh51
+X-Gm-Gg: AZFdTZeWw2woGIaE1P5k6TkhAchBj35/O1OJ3NdoR7lSJY43H/3oRNsPxl5+WZwg68z
+	9MbDhb8xPLR4VMFzDygVRe/8Tc1OqUp5FrjbFTAgeTl1Phq+Yp3FoExB48EGaiTOPR+FQjasZ5S
+	fO0ZDypD1DsBw1QR3XlXRny4yw2j9f/c8pKujkEyx+MgSyRz/MS2XKRt0HbBEREhv/3pM5N3pNq
+	/MxiYL6xO8AiRdDbVKS7nZVZSFfMwW6psJuAJjLcSxWMC4fBZqsCA/5ENA4QLCmpwYSxtxxcM9c
+	kNj8RL801o1Edze48aDMun5SqG6WmnF9MFbAjJFocY/tdf0urRlRAwYscAh8igs7DRrCBHQxPRN
+	X39JlfKJJVr8Ma7ccBvooXttdNOh5epX30EGFKCl08g5zCSv+eQhV3j0p/yiF9p/JiRojwwH4h3
+	ZDFrZDfWkaB8HhiRluj+dwIuXJIWeAdmaALAbwcjb4XIT4MeSHg5P1sK6IuI09pt0yvbRGP5EI8
+	gLn3Fd7nfRmvMSbtqX8EtGOAqKCWN+zOzo1dqQE4PvtP1M7T9oAT1bkMsAl932LeHudHamXS+87
+	puu00n4sn9D27iYgtgo9dQQ=
+X-Received: by 2002:a17:90b:224b:b0:3b0:9310:b255 with SMTP id 98e67ed59e1d1-3b8c3009819mr642555a91.36.1796979642926;
+        Fri, 11 Dec 2026 01:00:42 -0800 (PST)
 Received: from surface-pro-9 ([1.232.94.44])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195c89801sm1080195a12.20.2026.12.11.00.59.46
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bea50206sm2588669a91.0.2026.12.11.01.00.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 00:59:48 -0800 (PST)
+        Fri, 11 Dec 2026 01:00:42 -0800 (PST)
 From: Joonhoe Kim <26rote@gmail.com>
-To: dan.scally@ideasonboard.com,
-	sakari.ailus@linux.intel.com,
-	mchehab@kernel.org
-Cc: linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	hansg@kernel.org
-Subject: [PATCH] media: i2c: ov5693: Limit the analogue gain to 1x-62x
-Date: Fri, 11 Dec 2026 17:59:39 +0900
-Message-ID: <20261211085939.12161-1-26rote@gmail.com>
+To: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	=?utf-8?q?C=C3=A9dric?= Bellegarde <cedric.bellegarde@adishatz.org>,
+	Kieran Bingham <kieran.bingham@ideasonboard.com>,
+	Naushir Patuck <naush@raspberrypi.com>,
+	linux-media@vger.kernel.org
+Subject: Re: [PATCH 1/5] media: v4l2-subdev: Turn on privacy LED _before_ stream on
+Date: Fri, 11 Dec 2026 17:59:49 +0900
+Message-ID: <20261211090034.12259-1-26rote@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208193448.28807-2-johannes.goede@oss.qualcomm.com>
+References: <20261208193448.28807-1-johannes.goede@oss.qualcomm.com> <20261208193448.28807-2-johannes.goede@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -97,53 +105,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The analogue gain control covers the whole 11-bit register, 1 to 2047 in
-sixteenths, but the sensor does not follow all of it. Going by the mean
-of raw frames on a Surface Pro 9, the gain is roughly proportional to
-the value from 16 (nominally 1x) to 992 (62x). From 993 to 1023 it drops
-to what 512 (32x) gives, and 1024 to 2047 repeat lower gains. Values
-below 16 give the same gain as 16.
+Hi Hans,
 
-An auto exposure loop that raises the gain past 62x in dim light gets a
-darker image back and raises it further.
+Thanks for this series. I tried it on a Surface Pro 9 (IPU6; ov5693,
+ov13858 with a DW9800W VCM, and vd55g0 from Sergey's v5) on top of
+next-20261210. next does not instantiate this VCM, so I added a local
+ipu-bridge change that binds dw9719 to it as a dw9800k. The VCM and
+ov13858 are runtime suspended when idle and while only the VCM node is
+open, active while streaming, and suspended again afterwards.
 
-Limit the control to 16 to 992.
+The privacy LED stays on after streaming with vd55g0, though, which uses
+enable_streams / disable_streams. The sensor is runtime suspended and the
+LED is still lit. With ov5693 and ov13858, which use s_stream, it goes
+off.
 
-Fixes: 1b630dc0e6c6 ("media: i2c: Expand gain values for ov5693")
-Signed-off-by: Joonhoe Kim <26rote@gmail.com>
----
-Tested on a Surface Pro 9 with next-20261210: the control is limited to
-16-992, and frames captured over that range still follow the gain.
+> +		if (!v4l2_subdev_is_streaming(sd))
+> +			v4l2_subdev_post_stream_off(sd);
 
-The upper limit has been too high since the driver was added, when the
-control went from 1x to 127x in steps of 1x. The Fixes: tag names the
-commit that set the current range, as the patch only applies on top of
-it.
+In v4l2_subdev_disable_streams() this runs before
+v4l2_subdev_set_streams_enabled(..., false), so v4l2_subdev_is_streaming()
+still returns true and post_stream_off() is not called when the last
+stream stops. From reading the code, 2/5 and 3/5 would then also leak the
+runtime PM references they take in pre_stream_on(). Moving the check
+after set_streams_enabled() should fix it, but I have not tried that.
 
-Claude Code helped find the problem and write the patch
-and the changelog.
+One more from reading 3/5: the loop in v4l2_async_unregister_subdev()
+uses media_entity_to_v4l2_subdev() on every entity of the media device.
+Some of them are video nodes, so it probably needs an
+is_media_entity_v4l2_subdev() check.
 
- drivers/media/i2c/ov5693.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+I'll be happy to test a v2.
 
-diff --git a/drivers/media/i2c/ov5693.c b/drivers/media/i2c/ov5693.c
-index ca352d70a..0c9006175 100644
---- a/drivers/media/i2c/ov5693.c
-+++ b/drivers/media/i2c/ov5693.c
-@@ -54,8 +54,9 @@
- /* Analogue Gain */
- #define OV5693_GAIN_CTRL_REG			CCI_REG16(0x350a)
- #define OV5693_GAIN_CTRL_MASK			GENMASK(10, 0)
--#define OV5693_GAIN_MIN				1
--#define OV5693_GAIN_MAX				2047
-+/* In sixteenths. Above 62x the gain no longer follows the register. */
-+#define OV5693_GAIN_MIN				16
-+#define OV5693_GAIN_MAX				992
- #define OV5693_GAIN_DEF				16
- #define OV5693_GAIN_STEP			1
- 
+Claude Code found both problems, ran the tests and
+helped write this mail.
 
-base-commit: 0caf783ff13f7742f816097f9beab830026a5983
--- 
-2.56.1
-
+Thanks,
+Joonhoe
