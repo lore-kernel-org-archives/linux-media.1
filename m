@@ -1,85 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796949418;
-	b=oSwTSJ17XirUCzbU3H9DJ+nCmti1EjK8UI7dr+yb2PR6gGrhpUUUOqAfvTYavHalzpnN
-	 dqjV91GiF3zsgaBag31fauYZrFy8oZMrexBGcn1RbKRekqmknVB69vLulTledPMZhT1uX
-	 WTz4nh7nQ+COziPcLmQmZ5Z7kBw/1ZAH3BD8aWyeuTLGEJGnwo9/IV9uvrWuu/s+UPMYr
-	 lPMffolEftVikHNt98UlaMXCw8WeIlv3g68ifms9BBMYl3/5s/TSohh9j0veoPUi8eclR
-	 KG56/Livh+OSZPf/2mgrOdEAUbbuoLZfs+7JvW4BARTiJZaaEUP+mc+bfCs6iKIyHtg==
+	t=1796949994;
+	b=WhnbAzF0jwtt2xvLpUz97ZoErh1cmMnBgANMn0OMM8ONuHFMs3iSeymPH7fekfsEPzUD
+	 SrQJ27R0hs+M2Bh89TUgNEf9SPlYvSVbRUtSaDsMTRqiL/uw+YlqGdxtj4NfYCQjbNRCY
+	 zNdvNvZf9L/uQEec7i6+gC32hh5xzFO1KOuFeN305fF+flBsH1Dqxch/nTkdSPRkVgNoS
+	 wi0G0IbqP8Q8gOGl/AwN7KdStMZW1bgtsIG97yei2lKP+/zDkY1THkfausqa8kcEffwEQ
+	 bwB7J34CZ0CAfHT01kf1h0hnIsbicpMLodFyinnO4mI1qNNF3rEbP9IWvGBba8c1UpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796949418;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=PSbk/bKSsNBb/08ieEvpecbtqnIOBvWfPrF82c3Qi+o=;
-	b=1ZY6jplFfgQrtkkiOH0+kt0fmizJvZrvbT4LXbJZNs/MmJCsVtflBiNBrVA9aY7wMuBZ
-	 +g+LWf9bhWqfvGlVb08twi7kNMBD/ol+sK6WIlm9vZACNw3elS8WYgIJ4w7esrEEasLzA
-	 PH4Fpq1mNKMUJKCph01DEtXiJyIeqe1HuhQhx8VWka6m8f6SwEaH+qWQ3wV0QhYTGt2Fh
-	 aT1unBGkb5FyoRgzZGayFMPdOOquZWu9wemtvS5CBDDuzgc1iRGDW9B5yMkVuOZoi5uiv
-	 oHKiHT5LK3xAC1ZwoJpWExESAM1jrpjXUu4SBLyy11T0jP0L49O8XNrCmTd9TjznO8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796949994;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=KXrIakbwtbSbLn6aiwdyxRByAXpGbQadf9bX7oL/3Ak=;
+	b=CF2w0S+76DnPvepNaRVUO7H+S8z/z90RZ4gZPLFKFWMG5hGen5B73XL5G0/BL4SoVHSu
+	 Q/z1fZc+USkxwYb9u+4MWCm9K4bCr9NMdgFgzUU3mo3/dBQLaFbaLncTa+QCWmDVE+rSJ
+	 EZb+lsI9FDVPVMAgqDyvvLRBfYs/IwxnmKyIs8KYbFvOdQ+hWMekSiUWZWBljFQ+s2ICs
+	 M97roXnmacaT8ID4izZ2sIkDw3zy0HYAEtFOEnCgQ93/zt3hFf3UfNlkZW2swwtoWcEhE
+	 lg12N/1ae66D6Qy0v1Nrc3PJCE6q/WxCKgy300iPM1CtXGTonCnxKggO3TlGvxCjQHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="R1Mi/fiG";
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTQLT5Ke;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6028606A31D
-	for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 00:36:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6028606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF48606A31A;
+	Fri, 11 Dec 2026 00:46:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=R1Mi/fiG
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so3533275e9.3
-        for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 16:36:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796949416; x=1797554216; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PSbk/bKSsNBb/08ieEvpecbtqnIOBvWfPrF82c3Qi+o=;
-        b=R1Mi/fiG3h0JM9JpxFaUApXwxHkj+r1nGsccXr0QbH7tp4jNJfIeb9B2Qku5tDHrsa
-         xI/QSp7//g26TTImQlElZorXBLX08o5qJKsAg0bG6BRfzadRumH6ab+uCAjQ0uEZYsXp
-         t/7BV+/nPCJKRyBNVSiZiAgT6c+8Kl/z5I/bhARxp7z5ySW0ApT0vU+Ij4Eo8HX8POyd
-         zS5eGA5FhrLENPsMO/aWeidMgP2D7wt5mN8wR2cdB1s6T1eqXlWdT9rvadFsp9UX8ur0
-         YL8ONzZjLwOLNzcWtNJyZ1Es7obKTJyAJSs1e/xw5Jt1T2wJcuyrSyJrb3VpOyARH15m
-         q9lQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796949416; x=1797554216;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PSbk/bKSsNBb/08ieEvpecbtqnIOBvWfPrF82c3Qi+o=;
-        b=1DjKMKboa711XkUBPtAf2CIE/Rg2tQdD2XlCYXKI6xFHg+HvtmQC939wvF05mUlC32
-         2PXBFyHoVlvbHU59ZndhqoREVCS9cjvelVbJskOoqZyFF9MHade2y03AvnDpFkbjPjnY
-         k144Exb0XeKY9/+VYtoyeEYoBOszfKgoMSJ9PnDmISGRN4lKMblhLsNSJI6Gam5Y6Es9
-         P76f853zTLjJ9TBjws6o43//SrE5fq7l0Y/oHyp9oMWjGjOHkdElhxMhvOV72fYVA+fN
-         zxJpmcDSRs/fjygRyJKHiQTFIFs+gLlz7NhjKOkoAi58uWvj9Hz6g0vb/hT3l2xJL4cc
-         rCLg==
-X-Gm-Message-State: APuU4Z9e2yDCxrU18bzksO60fttodGd6ZU0qeLCpvqUedPpt9kpyZUwh
-	yjsVYlodG1w4VcJ3cnG86l5trQxrfrDUBj37tIBAYbGmS8K52RXM49NHT+4VG5K1q5M=
-X-Gm-Gg: AZFdTZfHAPV8GH2petrE3wPzNqIo8/mk0Do9OmUogST11Eo3u+zX3FKCXjQ9QDeulGq
-	jR7ZL8zcW+s88PDwfTHoYW6gCSx9EeWZGQKDpuvlbHqfr+zK07Fj0wEAhG9wH6gjeNAUc0bS+Uu
-	CpsiK+66JbXm4KtxM2bPQbHNvEr4AOX63Gfanp7tVurC7Fmvzy756xm0Mp/avBvyfSAnUqdgHIe
-	pR7LXHF9VOmGKjTHhtZbt2A1En90+3sxUpkELE4/10Fk4TwwxWZOvIzoN/d/8VQW+Ua668curzB
-	vcmp+FpURqJoW+SLLWXXJMJa6vCIgqhAIdmNVQlUJ+h6rW9g0V2XfCRV/9rXyYPo4BD5BsObSfv
-	D0ZZP+QhE+OzMGDqCt9Lgp1DLr9dUNcJ+djX7nEmd+Ygv6yrIKkZCG2YW/3cUCewFEhggHHzF4c
-	gsWtFgqZa4q4a0/3A3IaSC7uWFHof/8MNrOw77J8HAYFuPLPMVHat+c90AZ4VSCRG7P4OPRzh23
-	R7MLcaunlLGkCGfzl+mW8T+D1B7383AZpmoEANp1CHi0W6+Gu2KWAmo3SEsho0af9XVYlo8XZIk
-	6MtgYjIXihr6ViRbH8Syiniwb7hdplpTOVwbY+aj
-X-Received: by 2002:a05:600c:3ba4:b0:49f:e772:6ddf with SMTP id 5b1f17b1804b1-4bc27a4ef4bmr17761225e9.32.1796949416022;
-        Thu, 10 Dec 2026 16:36:56 -0800 (PST)
-Received: from [192.168.0.167] ([51.37.173.20])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b33eesm1712011f8f.9.2026.12.10.16.36.54
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 16:36:55 -0800 (PST)
-Message-ID: <9e14dab0-cb4e-45c4-a763-6a7652c8e62f@linaro.org>
-Date: Fri, 11 Dec 2026 00:36:54 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTQLT5Ke
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F48A1F0092B;
+	Fri, 11 Dec 2026 00:46:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796949994;
+	bh=KXrIakbwtbSbLn6aiwdyxRByAXpGbQadf9bX7oL/3Ak=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=iTQLT5Kevk27Sfgi/tbVn1Iw6glmsEriT+3gsBsRWYY8DQrpczYrGcXGhNc2PaWia
+	 IQeDB39MDt2YjoxC1pJmh+PDHnHF9mq5ZzKqZbD+BoplwpC6qFTezS26l7e+3uPJbm
+	 85UJ7vMsOIxGbA2UiuQawuwBYVli2h/rm7rrIv3zh+ZG7sWyqi0PIws3B8FWv08MLd
+	 cOHft850KGaC4d3pafKlkSk5196LhZAkLNRDvr8qD2yDkn0t5D9uo0Hk1koAwXjtf/
+	 HQMyohIHciJxg0ZnABsr2sDDDmCtm2d4Z7xmadf6SHDHGOAq8Y50wYh4pldayB//3t
+	 IwdL5NVN1eY3Q==
+Message-ID: <2f88ec31-093c-4094-bc87-df9ee3fdf7f7@kernel.org>
+Date: Fri, 11 Dec 2026 00:46:30 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -90,33 +52,111 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/4] media: iris: Drop duplicate defines
-To: Gourav Kumar <gourav.kumar@oss.qualcomm.com>,
+Subject: Re: [PATCH 1/4] media: iris: Tear the core down when the firmware
+ does not become ready
+To: Bryan O'Donoghue <bod@kernel.org>,
+ Gourav Kumar <gourav.kumar@oss.qualcomm.com>,
  Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
  Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
  Mauro Carvalho Chehab <mchehab@kernel.org>,
  Stefan Schmidt <stefan.schmidt@linaro.org>,
  Hans Verkuil <hverkuil@kernel.org>, Vedang Nagar <quic_vnagar@quicinc.com>,
  Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
 References: <20261203-iris-core-open-error-fixes-v1-0-c932ddcee73a@oss.qualcomm.com>
- <20261203-iris-core-open-error-fixes-v1-4-c932ddcee73a@oss.qualcomm.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+ <20261203-iris-core-open-error-fixes-v1-1-c932ddcee73a@oss.qualcomm.com>
+ <gSh1kbsZwIGr2fp7eyoTNMaJ_1x_E7goIopFXymQ2mudgDmmA5EVxars6GLNhnDvXFXTMbXZw1z9zUOuk8eRVw==@protonmail.internalid>
+ <496fadab-9751-4134-bfcc-d5ca1fcff655@linaro.org>
+ <3d6e5cfd-fb7f-4ed5-9f1e-9475e44c65f8@kernel.org>
+From: Bryan O'Donoghue <bod@kernel.org>
 Content-Language: en-GB
-In-Reply-To: <20261203-iris-core-open-error-fixes-v1-4-c932ddcee73a@oss.qualcomm.com>
+Autocrypt: addr=bod@kernel.org; keydata=
+ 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
+In-Reply-To: <3d6e5cfd-fb7f-4ed5-9f1e-9475e44c65f8@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 03/12/2026 10:22, Gourav Kumar wrote:
-> Several defines are defined twice with the same value, either within
-> iris_vpu_buffer.h or again in iris_buffer.c, which already includes that
-> header.
+On 11/12/2026 00:18, Bryan O'Donoghue wrote:
+> struct iris_core {
+>          enum iris_core_state                    state;
+> <snip>
+>          struct mutex                            lock; /* lock for core 
+> related operations */
+> };
 > 
-> Remove the second definitions. No functional change.
+> So... is core->state, the literal state variable for the whole core 
+> protected by this mutex or not ?
 > 
-> Signed-off-by: Gourav Kumar<gourav.kumar@oss.qualcomm.com>
+> This code looks pretty racy to me right now.
 
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+struct iris_core{} is an absolute leviathan of a thing its as clear as 
+mud what the core mutex actually protects - the whole iris_core struct 
+would be the obvious thing but - I'd guess if we audited the code we'd 
+find some pretty flaithiúlach [1] use of mutexs in this respect.
+
+Actually I'm suggesting exactly that. A sober, incisive look at what 
+exactly struct mutex is supposed to protect "lock for core related 
+operations" ?
+
+Means almost nothing - operations is what a CPU does constantly. Which 
+operations ?
+
+I'm picking on iris_core->state but it seems to me that a variable that 
+lives in iris_core is therefore protected by iris_core->lock. Clearly 
+that is not strictly enforced so to me the locking strategy here looks 
+.. random.
+
+The lock should spell out explicitly in as excruciating detail as 
+possible what it in fact does and does not protect "core related 
+operations" ain't it - I have no idea as a reviewer what that pertains 
+to - not the state variable of iris_core ? There can't be a more 
+important representation than the current state of the core.
+
+[1] https://www.teanglann.ie/en/fgb/flaithi%C3%BAlach
+
+---
+bod
