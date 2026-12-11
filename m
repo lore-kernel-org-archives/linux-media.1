@@ -1,57 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980483;
-	b=Ogv5EcwQjUPV6Af9dck5lf9ih7OhKXLL01k/sH4rtmKaLIH51SGZq/akIteQbIoZErKM
-	 lY4s8aX68EQuyw6VZsgPt5TE9aN69J28VWzl8dyRpCZ2jnukjQIfYSolSjC2eB9CMscFp
-	 cX7Y9rWzUT2HOWxPZZxnc9MN1KpqwzEAK/XSJ0AabG+B/uonigQOZvcCaNoKMIhlMdEHn
-	 tcl4A65sD7eCS6s/LX4An8Xew2epApItMaIn7GtY7ga9QHMufsztGrbckrGEIyi5SLCc3
-	 7g4adViLi2TfJbnN1Bd6aPp68Qmsr7XvONc/aqf51AiYU6XdYP1OWmguURV1PBPZSbA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980483;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=hc6zu/WjSlJP1tjpSxE5d4s2eZlTwRuEIphTZuCMRnE=;
-	b=5HHTQMarick7nPLKDlETdwFoH8+sbkBCJ0aCnZkxL3biq1bAFrfq5KqIDPeuKLpimPj4
-	 qoQ4wEuuviZ4Ml2jxBxTRMv+bSTFFCELf38gQSkxXrNfxgSfx3OiX2bkPwg1xnxY0oaTV
-	 FqKM0sMtC0es3+wlz2ghaDZHLjyNXhPFwQ6FvH5XkzEaSyeZa2LLaQgdoClc4SBF5S1YG
-	 iAOh171b0oqfdrg0fnUE8yE5ni27vJi35G4CIpoFguOqUEb4VLUWCEn+tkbyUbw5BYpMz
-	 mnTf+5atD4eNiy4wAs1lL2tXjd+UMLL7uMcKPQ0Xd+YKqz0dZwoARn5+op30b2vpRMg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=VX+wTKvk;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=195.140.195.201
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796980592;
+	b=IbnFmoIMVj2NfUrkW5LKBukOxpiklwftBCqfP30lN7rWDG9tK/KnQ9WKDUnnE0uT3iP+
+	 NwWg231JkauIi1y7b7ZWnQtQitPDJL0maWqxwET9ca/oDLxKiIpxXiBFtaRtLq6wp9Ue4
+	 erPDhTOJdh8tsdaKt5hFt3CBL0ckjIsZ6WJ8RNhBjIw4jYSjja/JYZbMFCQ7WfZZV66ec
+	 lYaFq7eKyJXxx7cM+ZhHQg7CuXB+cepWcYWZzNqZo0jAWNLQi4EaRCu/dYlgUf3tbSP85
+	 8Yh0rYkdTV26fzQETFxk2T3ZOhqBmDMbOKB5H2LFhAF0UNZybxc7wYssofgnqQi9t6w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980592;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=78r5LrPZKWZ9eSy+tpTi0hrLdOqNt6oiC7MYJ4aZdMA=;
+	b=h5vl0WZ/mipg7ssNI20h/OH00l+UfiLtvhNRY/hRX/g4/WoJuw3Qc2YrbpCivzn/8+1m
+	 tRa6SLG+2EkUk1n//ybMaMOwJ9IrPOrEIEKqsMPO8/exCIt7tc9kpgZobX7qFODt5Z4Qi
+	 sMfJxhip7Qiix9H4tCWiloBIHh7AThjRWQvqQqynkVzzVyRFw4Z8kEtapOvMCH+qIaCeC
+	 Zdub2VClqmabYHtkcUvbSAk87yXX+WlHS4g+DFVr1y7a1JaqJN/Wbi+ezpZq8q4dsLRbW
+	 aTXm8KCBAguV3jqIYqDSnWpq1zaVdrBLXIJfWXCVUhc86k+JLgeRPtJ4vZQx0roRkCg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=iki.fi;
+	spf=pass smtp.mailfrom=iki.fi;
+	dkim=pass header.d=iki.fi header.i=@iki.fi header.a=rsa-sha256 header.s=meesny header.b=VfY4jHuF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=195.140.195.201
+Received: from meesny.iki.fi (meesny.iki.fi [195.140.195.201])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 375B5606A31A;
-	Fri, 11 Dec 2026 09:14:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 375B5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB44606A31A
+	for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 09:16:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DB44606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=iki.fi
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iki.fi
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=VX+wTKvk
-Received: from PKU.. (unknown [61.148.245.227])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70961a2fb;
-	Fri, 11 Dec 2026 17:14:36 +0800 (GMT+08:00)
-From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
-	Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Hao Jiang <haojiang@stu.pku.edu.cn>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	linux-media@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: pisp-be: free the IRQ only after the queue is torn down
-Date: Fri, 11 Dec 2026 17:14:34 +0800
-Message-Id: <20261211091434.2078348-1-haojiang@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key, unprotected) header.d=iki.fi header.i=@iki.fi header.a=rsa-sha256 header.s=meesny header.b=VfY4jHuF
+Received: from hillosipuli.retiisi.eu (n18ws8cotq5gnfn8-1.v6.elisa-laajakaista.fi [IPv6:2001:99a:0:19f:4ce7:0:938c:d2f4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: sailus)
+	by meesny.iki.fi (Postfix) with ESMTPSA id 4jm3pv2mHRzyXt;
+	Fri, 11 Dec 2026 11:16:22 +0200 (EET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=iki.fi; s=meesny;
+	t=1796980583;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=78r5LrPZKWZ9eSy+tpTi0hrLdOqNt6oiC7MYJ4aZdMA=;
+	b=VfY4jHuFXTGCCCNpExE3j000Ibh+B0d412gtlTSCKieCy0pQj97LGuReUIj6ANcWOFM5+8
+	WnayKSrKdVsBA3fOlLFlM9yF57CiPh9qiEeL8C7/nV1pIkLpytZZyHqh66LyIlRt6HCXPj
+	dl+KRAlCTbo4h/lWZ0H8Pi0wWIwiiiU=
+ARC-Seal: i=1; a=rsa-sha256; d=iki.fi; s=meesny; cv=none; t=1796980583;
+	b=BPsYzK6rvj3tuqCbfGyxvEUTPQATdjw+IAC/6SOOJ/CYcDx3Mw4t96IR11GTOmfDf6Vw5Y
+	xLWW5AKJbYxfaZEAVirFNsbMOZruLrFTx9zG+R87llr0wkmpnXmfie9qu8IY7EhA2WatoZ
+	LToiMNLUvjYXzbKUU37xYnQf+Bj3uAY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=iki.fi;
+	s=meesny; t=1796980583;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=78r5LrPZKWZ9eSy+tpTi0hrLdOqNt6oiC7MYJ4aZdMA=;
+	b=Dxe+OG9sh4HCNChqkXlXoMSwajsnaa/Bzzqu304JOESu0UHqVCGDFICnZ2KflkEzVR06ho
+	a3/ukO/L1xhjvsKVS8VKzSl/ULUbsmE25TZ6pX3/e+Yb4e5JfJhva39bcWv5TnzSoKWQ8V
+	rGJo3jlCVGFxIdToKGKxeRRniA4Rrig=
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=sailus smtp.mailfrom=sakari.ailus@iki.fi
+Received: from valkosipuli.retiisi.eu (valkosipuli.local [192.168.4.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by hillosipuli.retiisi.eu (Postfix) with ESMTPS id 21BFB634C53;
+	Fri, 11 Dec 2026 11:16:22 +0200 (EET)
+Date: Fri, 11 Dec 2026 11:16:22 +0200
+From: Sakari Ailus <sakari.ailus@iki.fi>
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: Paul Elder <paul.elder@ideasonboard.com>, linux-media@vger.kernel.org,
+	niklas.soderlund@ragnatech.se,
+	giulio.benetti@benettiengineering.com
+Subject: Re: [raw2rgbpnm] [PATCH v2] Fix sign compare error when checking
+ file size
+Message-ID: <axu_Zvise2Z5z527@valkosipuli.retiisi.eu>
+References: <20261211020134.1164453-1-paul.elder@ideasonboard.com>
+ <20261211063123.GA2180460@killaraus.ideasonboard.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -61,107 +91,55 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26462091a03a1kunm6ae9767acf463
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaS09NVk1JGExNS05ITUMYSVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
-	9ITFVKS0tVSkJLS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=VX+wTKvkOHLqKPrDCLuC5K+8upA9kzgshh0ONXTVnSl5+r/v0gVMOBGm7JkQ5usA9vmKiju8DGOFK+mfMPzRwJyTrZVjN1QoE1dJ+H70aOXKZKQFCJCmObN5DrfUaz9uz7gTny5UfVA/CweaHQJpYif/r+rqoGpz67cnIjB49hg=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=hc6zu/WjSlJP1tjpSxE5d4s2eZlTwRuEIphTZuCMRnE=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211063123.GA2180460@killaraus.ideasonboard.com>
 
-pispbe_remove() calls pispbe_destroy_devices(), which frees pispbe->config
-with dma_free_coherent() as its first action.  The interrupt handler
-installed by pispbe_probe() with devm_request_irq(..., pispbe_isr, ...) is
-still registered at that point: it is only removed by devres_release_all(),
-which runs after pispbe_remove() returns.  An interrupt delivered in that
-window enters pispbe_isr(), which calls pispbe_schedule(); that takes the
-next job from the job queue, and pispbe_queue_job() reads job->config,
-memory that dma_free_coherent() has already returned to the page allocator.
-The window is short in normal operation, which is why it has not been seen
-without widening it in the test environment.
+Hi Laurent, Paul,
 
-On 7.4-rc6 (292ac9b693fa) and on current mainline (07aa4b02beee) with the
-unmodified pisp-be module, unbinding the driver while a queued job and an
-in-flight job exist gives the KASAN use-after-free below; an excerpt is
-included after the --- line.
+On Fri, Dec 11, 2026 at 03:31:23PM +0900, Laurent Pinchart wrote:
+> On Fri, Dec 11, 2026 at 11:01:08AM +0900, Paul Elder wrote:
+> > Fix the sign compare error when checking file size by casting the file
+> > size returned by ftell to unsigned int, as it is a signed long being
+> > compared against UINT_MAX.
+> > 
+> > This fixes the following compiler error:
+> > 
+> > FAILED: [code=1] raw2rgbpnm.p/raw2rgbpnm.c.o
+> > /home/autobuild/autobuild/instance-5/output-1/host/bin/arm-buildroot-linux-gnueabi-gcc -Iraw2rgbpnm.p -I. -I.. -I../include -fdiagnostics-color=always -Wall -Winvalid-pch -Wextra -Werror -O3 -Wno-missing-field-initializers -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -Os -g0 -D_FORTIFY_SOURCE=1 -MD -MQ raw2rgbpnm.p/raw2rgbpnm.c.o -MF raw2rgbpnm.p/raw2rgbpnm.c.o.d -o raw2rgbpnm.p/raw2rgbpnm.c.o -c ../raw2rgbpnm.c
+> > ../raw2rgbpnm.c: In function 'get_file_size':
+> > ../raw2rgbpnm.c:78:23: error: comparison of integer expressions of different signedness: 'long int' and 'unsigned int' [-Werror=sign-compare]
+> >   185 |         if (file_size > UINT_MAX)
+> >       |                       ^
+> > 
+> > Signed-off-by: Paul Elder <paul.elder@ideasonboard.com>
+> > 
+> > ---
+> > v2 is rebased on Niklas's series that got merged recently.
+> > ---
+> >  raw2rgbpnm.c | 2 +-
+> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> > 
+> > diff --git a/raw2rgbpnm.c b/raw2rgbpnm.c
+> > index d90d4b5ccc91..e1d31711f41e 100644
+> > --- a/raw2rgbpnm.c
+> > +++ b/raw2rgbpnm.c
+> > @@ -78,7 +78,7 @@ static unsigned int get_file_size(FILE *f)
+> >  	if (fseek(f, 0, SEEK_SET))
+> >  		error("fseek");
+> >  
+> > -	if (file_size > UINT_MAX)
+> > +	if ((unsigned long)file_size > UINT_MAX)
+> 
+> Looks fine. One day all of this should be rewritten. For now,
+> 
+> Reviewed-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
 
-The interrupt handler cannot be removed before the teardown instead: while
-the video nodes are being destroyed, pispbe_node_stop_streaming() calls
-vb2_wait_for_all_buffers(), and the buffers still in flight are only
-completed by pispbe_isr().  Unregistering the IRQ first would leave that
-wait with nobody to complete the buffers, and remove() would never return.
-So keep the handler registered while the video nodes are torn down, and
-unregister it right before the config buffers are freed: the node loop in
-pispbe_destroy_devices() runs first, then devm_free_irq(), then
-dma_free_coherent().  free_irq() waits for a running handler to finish, so
-pispbe_isr() can neither run nor be delivered after devm_free_irq() returns;
-it also releases the devres entry, so the later devres_release_all() does
-not free the IRQ a second time.  Both callers of pispbe_destroy_devices(),
-pispbe_remove() and the probe error path, are covered by the same call, and
-no lock order or data structure is changed.
+Thanks!
 
-Fixes: 12187bd5d4f8 ("media: raspberrypi: Add support for PiSP BE")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
----
-Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y) with the
-unmodified pisp-be module and a stub platform device that supplies MMIO, a
-fake virq and a fake clock; only the test environment was modified.  The
-remove() window was widened with a kretprobe in the test environment only;
-the driver source and the module under test were not changed.  Unbinding
-the driver produces the report below in 3 of 3 boots without this patch.
-With the patch applied the same unbind produces no KASAN report and
-remove() completes in 2 of 2 boots, while the window was still widened and
-the fake interrupt was still injected.  A reproducer is available privately
-on request.
+Applied with s/int/long/ in the commit message.
 
-[    9.014927] BUG: KASAN: use-after-free in pispbe_schedule+0x249/0x390 [pisp_be]
-[    9.014951] Read of size 4 at addr ffff88800c5041c8 by task pispbe_env_kick/79
-[    9.015153]  pispbe_schedule+0x249/0x390 [pisp_be]
-[    9.015177]  pispbe_isr+0x1bf/0x2b0 [pisp_be]
-
- .../media/platform/raspberrypi/pisp_be/pisp_be.c   | 24 ++++++++++++++--------
- 1 file changed, 16 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/media/platform/raspberrypi/pisp_be/pisp_be.c b/drivers/media/platform/raspberrypi/pisp_be/pisp_be.c
-index 8fb723029..fbb8bbae7 100644
---- a/drivers/media/platform/raspberrypi/pisp_be/pisp_be.c
-+++ b/drivers/media/platform/raspberrypi/pisp_be/pisp_be.c
-@@ -1590,14 +1590,6 @@ static int pispbe_init_devices(struct pispbe_dev *pispbe)
- 
- static void pispbe_destroy_devices(struct pispbe_dev *pispbe)
- {
--	if (pispbe->config) {
--		dma_free_coherent(pispbe->dev,
--				  sizeof(struct pisp_be_tiles_config) *
--					PISP_BE_NUM_CONFIG_BUFFERS,
--				  pispbe->config,
--				  pispbe->config_dma_addr);
--	}
--
- 	dev_dbg(pispbe->dev, "Unregister from media controller\n");
- 
- 	v4l2_device_unregister_subdev(&pispbe->sd);
-@@ -1611,6 +1603,16 @@ static void pispbe_destroy_devices(struct pispbe_dev *pispbe)
- 		mutex_destroy(&pispbe->node[i].queue_lock);
- 	}
- 
-+	devm_free_irq(pispbe->dev, pispbe->irq, pispbe);
-+
-+	if (pispbe->config) {
-+		dma_free_coherent(pispbe->dev,
-+				  sizeof(struct pisp_be_tiles_config) *
-+					PISP_BE_NUM_CONFIG_BUFFERS,
-+				  pispbe->config,
-+				  pispbe->config_dma_addr);
-+	}
-+
- 	media_device_cleanup(&pispbe->mdev);
- 	v4l2_device_unregister(&pispbe->v4l2_dev);
- }
 -- 
-2.34.1
+Regards,
+
+Sakari Ailus
