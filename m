@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796998417;
-	b=N3Fsz9ryW/65uTSHL4qa1o5pPnS7Fm+ZqaRoStlKyVEKSLN15OyX1ewocfnh81dgaTGp
-	 hnNe19okywo/0wapRCSEWcjZfIoTef8U1S4GvfnuTdyjTICM447HtBevd1rEsIIHn9CzL
-	 Z1IZx4H/buF0UpxMNXDyxVbCKOAbrQlSvfRvdF3hR7luUnVPHNrRroMLY4nj3y+IuioAq
-	 2rIaevbN23dqBA8dVXtd7OeZZYi1XzCk9PqnpXX98Q9FoOrk/HE70q5rjHBgyH+BiWFbC
-	 EAelpH3bgPhj4UFO8fjgwJBsdCBUq5Kvajkql5U2y3eCEyMyBasaMztvNhwJBsDiQQw==
+	t=1796998418;
+	b=SlFmmL+oU9MvR+KpvSCTH7o004BoMY0ye+bmKibi0a7C5ksY77Hqd/Od3vVx9RlwnBet
+	 i+2Ja+sg25AiSZEQI6qTWHvXo+aMQ4OQfYdUhdOo36XuxIOeNqfAqDvNyj4n8p0KQnxLb
+	 TrOIiyILHtDSoT+RnxFPm4MNkTvHNOu1VytwWcztdh8fsl9BOqUToNTLDnh0FVowUuKre
+	 RO2PiJNaICVISOzjusRhSe6KqKmYMMDk1uj4BkCw4dH+tVex6n0+j/ewazDfqe1iqM5gt
+	 9Izq7ayfBQPVxu80ZUwNhx0a2C/Q/GXVtUIH8yCC0kxdSsxLah9tdE/QgP2I+mGIwLg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998418;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=5SXoaAqW405z8rP2J/6wGopbXUJjULvHCCUebvtU3eU=;
-	b=X2c+G1iXV76AEj31E8abZpk5z0+sLy+KcEmyWfhYu/PYWfClNT68Ik6X7LIHpW3GRQRB
-	 56prNeIhmNfL8xZsguEod3QDe4ydpHV6cV7TMDwDa6zWOFMfM72eZbKt3FguQVCzefChd
-	 mYqx6GuzPgM7eawpSi9TNoyvSL54zUS4JqZ7MdD//z7MZHIIfRL2FlvLeZmwnfcanIvuR
-	 wKgWchuwMNYplb39EHQCEHC0y0ooeGaVZNkcZ8I2e5ZrMgUXb5oHQswshHHE+GESTDSi6
-	 XAV8nLGATofpTvbiyG4ZRf0ymGIMEWd8gOZoW1LnbouWr8XPMktJfKO8Sjq5I1996Hg==
+	bh=pabp+UC6TByiQh0HRp8xcRg2HTxSEZd1bTjwks9SDns=;
+	b=E6Vsq3k/oNgRC+MPOo7N/4DCfXjmiN4iAS1C49iyIpYpm+MmODGBdKaTvVZyP4u9olKv
+	 a5upWXSxFnfXI3RPOx6uHodwxR2NuEFdBOwcf0g+hJSEGmOyQBygbnrDUrWPL+8fUtmzZ
+	 Pb0shREBU5SZ6C7voyiUjA08QoBlRFT0m4aZt/9SLekmM3yNZL9sutp8U/He6GT3T3lH8
+	 8vDOdt2O3kak01oHeX6VKNaub0ULoQNWAkzPFhjhvLvOL3Vgissl53SEwY+9+D/OfZ6GD
+	 oUg5BD2s9x0VqEdFdqw21/M3hLhL95GwgNsPFTgWyqzqDX4UPM+Ie7MJDvtTGpYPcuA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8kn3Eo0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gAoSS//U";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF3B3606A330;
-	Fri, 11 Dec 2026 14:13:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3317C606A684;
+	Fri, 11 Dec 2026 14:13:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8kn3Eo0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gAoSS//U
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796998417;
-	b=iSOK498CfiAvWbbdBcK9XY2GcESuy7/jLcHLRn7+iJ3GljsGREL5PjzR7dFtD0TuQIs7
-	 BCszIG3H3pfWzVcbwY11uGIVC3khLyltJybo3XpdhVeJKBqxFvZ5gOrTK6ZZZN3V47dXX
-	 bK0XnWuCRkE5+/kBxq2CRpc6+HYrWqsJEp2vkNkBW4pCSDVNu3DTxv3T0nTi4/V9GEK8B
-	 Wu5I77B3vkOy4pCsi/rSaVbWU67n2nZT+2gWRMjGvi2a0/xxh3OZjxWuh5IkOqKR0BpM2
-	 843vmonsu19yJG9YDm8Cl5s37AMKGPYqtXSKJ4k2YDOWOUV0TmVG0aWHak7bEw8Qi+g==
+	b=1FzLAL5QtbwnPasxky7yTVJmXwxEDr7+DQDahBR1+3lBForIQVBFYx8LSVcBOfCcRm64
+	 NqU+q9X15UiI5/tWhMbYJOY0/HLYtHhLCmzUQBRsJUbMV4L5gb7YChKbZ5GvjZrr/ruAQ
+	 L7pr298j39kCHLD9vQHUf6sI2pHeSRP9vt+aBw+VB2Qg/BmhqZu3HsyNkY5PAKFdzp27I
+	 LK6GiPD/tPiD/xuvWYA2ZxjtwcUbD+Mj/CHElBBVMvdWzmkh8Bw0ZqcR1L7heuQYUcQaq
+	 AUcZpnU7hJTg5EGPdfM6q4sxuIf1q2INYc/yoxDnhd1bUapIF6N9V5j6A+xPbdBPM3A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796998417;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=5SXoaAqW405z8rP2J/6wGopbXUJjULvHCCUebvtU3eU=;
-	b=1dzQSbe7zGZlVdKjQpNHK3CqZMCGCizGoXRP9FE+xxXhScvFYnbFMpI93pTwfQqwm0ve
-	 YsMroxfxCydMfSIx/KkT9/JrST429YYssuTXfbVpH0dwyyBZYMPqTJfJK6nRdKtjQEylw
-	 MeiEuTpX9nTVlDF0voe33vT/j0712c5zhrJA8uCJ0DfjLirqzzzXaRHXjpmGJbuvWw9Do
-	 K0BvlCQBuE5dj/Zxl9B1PoNr4pAxvuYSCV73FpHhjDrn0qIIT169xrI0HsVhKDZxt7QTd
-	 bAgHbQ2zAtnXwUlqULbtoQ5XyDVnIidUfdoZRu8mnwJEXFGLFsEapttRzOchEtS8A7g==
+	bh=pabp+UC6TByiQh0HRp8xcRg2HTxSEZd1bTjwks9SDns=;
+	b=qlWLey116O3oIGYVcrTyD4oMP+Ofme1E4kvLFI5tTMK6QZPXTs5il5/IishqK0qCtnPG
+	 ulIZ1N3SqziRQ3lMWcUm48Xwc5gtCm9g0ndJPfMzDxiuXh4KpyA1pv0scvI7J9xqpAAFI
+	 JLYh43S7hs8gn8NjfOMC+9chESol56wpIGl7O90RfYt4Sb3Vjldecq4fZfy1nrUTjxqcg
+	 8KVRUiM2EM2Ew+/e8BX5WOgTsfCu/Qp92eRBOZO8SVt4MFUBhGzhtIhd9jUjAu1+g4/FQ
+	 xplvkKqcEUxqrTDN+k+k/S8iGURI/A9g1uKRXRzIp7Pg2Rvn7XbTz+ISOvFcx1iDI5A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F338E1F00A07;
-	Fri, 11 Dec 2026 14:13:36 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2BBBA1F0092B;
+	Fri, 11 Dec 2026 14:13:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796998417;
-	bh=5SXoaAqW405z8rP2J/6wGopbXUJjULvHCCUebvtU3eU=;
+	bh=pabp+UC6TByiQh0HRp8xcRg2HTxSEZd1bTjwks9SDns=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Z8kn3Eo0HiNcARzpo3j1iVQZqLdEOm/Pp/6QVjJg5eAygvmaZY0eT/LfdFNrO4wrJ
-	 7hrpIvclFHOitJIRZ12hIwevx5YLQb20XFtsHt4DRrXwy+4TUpS1bg+ALjQmiv/iXf
-	 XuZXS8mAVWQenvPOr84i0/VkLfDg48GZu7yGsmlWVnw4fF1I2icEvLUFUmfRBDUGYp
-	 FBsl9XZJwc975dyW+Kg9gAyFP8hp+V66WHFkXqfNMRj8g8kqK4BK2u1yiGHefteC3i
-	 /m3mG22xLrMRlJFhWmBqeXV8TSySE0zI2ydebH4PHA03GKvAmt4EiYSenwq0SUeTG1
-	 fTPizHREJ/Plg==
+	b=gAoSS//Uk3EQ6MBHNCpeLSOPwxfL6o1H7xQgWcweS8jk1CuRNuCWohbsh8QauIAQq
+	 Ocpr0KnMbZt0D+LmJpUvE73b7cKKaHJxyhH3CVcxkUcymPK/Sn4xjTXai/cjCwwoNI
+	 8xjYnRD22YkYyw+vsatm0SGhPvXByjd5phBmHUaywExgubASQkZN0FOGEOXc9cG6H2
+	 Xfq3e16XDakyLAGJz1MfM+F9LVhiJJWgiOXmc2uArzAGeNnLW2d2Rw5H1aq34hVP0t
+	 bUyHHzWo3WFZ/7uufHx88DOq+xq2Zd9w1rT+bwuWerzLjymcjL/YdHBcUTwaG9AgrM
+	 0x8BTQobBwdmw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8064852870;
+	by lkml.kernel.org (Postfix) with ESMTP id AF67E52874;
 	Fri, 11 Dec 2026 14:13:36 +0000 (UTC)
 From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 14:13:36 +0000
-Subject: [PATCH 3/5] media: lgdt330x: Unregister the I2C client if attach
+Date: Fri, 11 Dec 2026 14:13:37 +0000
+Subject: [PATCH 4/5] media: ts2020: Unregister the I2C client if attach
  fails
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
@@ -85,17 +85,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-dvb-attach-v1-3-56d466a96351@gmail.com>
+Message-Id: <20261211-dvb-attach-v1-4-56d466a96351@gmail.com>
 References: <20261211-dvb-attach-v1-0-56d466a96351@gmail.com>
 In-Reply-To: <20261211-dvb-attach-v1-0-56d466a96351@gmail.com>
 To: mchehab@kernel.org, hverkuil+cisco@kernel.org
 Cc: crope@iki.fi, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796998414; l=1727;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796998414; l=1686;
  i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=ttrfda2vmmKF1PG8dxtKijrfBaDxFt9MH9XeY0bgnxE=;
- b=ACFZ8ltC+7BWdXbw4NXZRX/Q5YgCb6im+jQbKrFu2ZGkm5S6HkQ4Z3FLUDl2p8OiumNAYOY9g
- VP0GOn4PhlqBecVn4lF0/H+JlZXPUTEIUVvBYR0RT47Ej1uOGvGWPR4
+ bh=y48+8PTIWW3b5rj4HwMY0Bsn5msx6xFlbinT6TNuXww=;
+ b=L5Luvv/kTSyeDssMzk+fPLeqbNhk9lnaIjKWsANtJOM7vG4ckii/gyGaUDFeSp8qththJvxHZ
+ HlyF7O7p3kmDyTryfFfsSONDwCmeM2MWREiymnuiQLCn4EJQr6MwY7k
 X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
  pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
 X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
@@ -105,14 +105,14 @@ Reply-To: shyckless@gmail.com
 
 From: Suyuan Wang <stevewong@hust.edu.cn>
 
-lgdt330x_attach() creates an I2C client with i2c_new_client_device() and
-expects lgdt330x_probe() to bind to it. If the probe fails, for example
-because the demod does not answer the first register read,
+ts2020_attach() creates an I2C client with i2c_new_client_device() and
+expects ts2020_probe() to bind to it. If the probe fails, for example
+because the tuner does not answer the register reads,
 i2c_client_has_driver() is false and the function returns NULL. The
 client device remains registered after attach fails, but the normal
-release path is not reached, because lgdt330x_release() is only called
-through a frontend that was never returned. The client stays until the
-I2C adapter is removed.
+release path is not reached, because ts2020_release() is only installed
+as the tuner release callback when the probe succeeds. The client stays
+until the I2C adapter is removed.
 
 Unregister the client before returning NULL. i2c_unregister_device()
 handles an error pointer, so this also covers a failed
@@ -120,21 +120,21 @@ i2c_new_client_device().
 
 Found with a static analysis tool and checked by hand.
 
-Fixes: 23ba635d45f5 ("media: lgdt330x: convert it to the new I2C binding way")
+Fixes: e6ad9ce3e96b ("[media] ts2020: register I2C driver from legacy media attach")
 Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
 Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
 Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 ---
- drivers/media/dvb-frontends/lgdt330x.c | 4 +++-
+ drivers/media/dvb-frontends/ts2020.c | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/dvb-frontends/lgdt330x.c b/drivers/media/dvb-frontends/lgdt330x.c
-index d90f642e9237..15a0719c0f70 100644
---- a/drivers/media/dvb-frontends/lgdt330x.c
-+++ b/drivers/media/dvb-frontends/lgdt330x.c
-@@ -922,8 +922,10 @@ struct dvb_frontend *lgdt330x_attach(const struct lgdt330x_config *_config,
- 	board_info.addr = demod_address;
- 	board_info.platform_data = &config;
+diff --git a/drivers/media/dvb-frontends/ts2020.c b/drivers/media/dvb-frontends/ts2020.c
+index 8775083f4dd6..4ca36cb3e9ec 100644
+--- a/drivers/media/dvb-frontends/ts2020.c
++++ b/drivers/media/dvb-frontends/ts2020.c
+@@ -520,8 +520,10 @@ struct dvb_frontend *ts2020_attach(struct dvb_frontend *fe,
+ 	board_info.addr = config->tuner_address;
+ 	board_info.platform_data = &pdata;
  	client = i2c_new_client_device(i2c, &board_info);
 -	if (!i2c_client_has_driver(client))
 +	if (!i2c_client_has_driver(client)) {
@@ -142,7 +142,7 @@ index d90f642e9237..15a0719c0f70 100644
  		return NULL;
 +	}
  
- 	return lgdt330x_get_dvb_frontend(client);
+ 	return fe;
  }
 
 -- 
