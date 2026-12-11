@@ -1,56 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797030029;
-	b=cwlm9X1oSgfs0ygLpOC+hY+kI5Mb4gkL6n2lPGsOnAHHZUI3eBy7MRrREpa8ID8i+T5+
-	 NtIdv/BREI4Aw0iJRgbdki18/VDIcrYunF9sUqTxfk/2lEIccrrM7hEOs3sT6YJataKmy
-	 gMi32QlQXncg5uK4DlmsJRQN5f+ZxSggvV03/mnB7wYLBTXUdf28Da/rUVRHOEk/ZxQa6
-	 hfx9RqPIcLjyhbFTzIPZrDlve7x5uWM/lYyp2gO7GtvTL+HxZa+BUHdI+UNe/KyFuNLI/
-	 xvGZO20bhs5xfV7g1/xRmQZLdia9kQgRJquM36mx0agyPqMTQd+t/KF/C6ckuWuUy2Q==
+	t=1797033198;
+	b=BA+Mr565z4HVYG67NrziL5LcDypddIcyPZqqh902cIPUPQuWV39knwR+183UOu5QUdSc
+	 qonKWkKAGNZUcgIvgw5mhkozcW8JaWvET3iSGJnWZG8LH4QBeE+LZlu9To7Fx84QE3O+d
+	 rpzt7zVofujcxy1hwdbMHvxZF+g7nVwlkzKYqNkMxGtJG2vWemNpXku7SBHJfMTTExuO6
+	 VFpPgbmOTd0aQshEsCMTbf9+lrmLeEUFJdbGYoQyO09J3cQ8IXAjxvd9JodzkSd6tz3qa
+	 GNdNUrzd2Fatxrx+on00jCsEbFnRdNufiTXOlX6xArfxE5OtOi1l3QrXc1T82Ov0+aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797030029;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jGT9yrY6ewZSswFdhTBqewUuqD7iccrnmgrpnc10l8Q=;
-	b=dIEtZ5Gcpa9ol18kF5oQA84nW4Q9JtWTONGrYu8pBXrtXUwUkGxNZNe6OAMUds4tTIkt
-	 Mdz3742frVjpi0zNwlHAoiFR+/MSIWilPp44e9rFvStomT+7YgBRQrMUPpwZOve1DgeNK
-	 oGU14Av+2xkGaXg83BLQbTfKlgGLUxKgsVxLWcID9/TsvXYEFYie6cWpHi9u52WdFMGY5
-	 MtbVk20BTVQoH+dcc0YS/sWQcSBP8tJ7ThVR8xCjhEwtbpRL76h+uR19eIoo5QDjxTbY5
-	 BhYAFmRvgJv/BXGmHha5s7QcBNQ0xOVyVzAGxOke6bOEttnUYFcxoIryrnXLlgThCuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797033198;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=PhApvbzqGgB8UdNyiKfZbiNsZOnZYcSeYzlS7SnMb6w=;
+	b=iM9CtLMvhWw+D7ganKlB8bLeJueUawv5oq1qnO9l/JGu0SU1R6Fhv5ykK3m+47J6AmXg
+	 jzuQjRN11H1Exue5We+XosAQHzOY/h7UkZ7vNysl9bKNUmzesz6MPsI2m3pFr2//BsAPn
+	 dIdjnXgcQzlQw2MSlllpW2qDyWKG4DbFpyIK1TT4wvmFVYcxHzwLaoYfLCCp/EHNjrnvp
+	 TRDSCPNLeoeLCeYZkAIUZebyU2cys8vXp3WO8AiLMnJL9exi69/XKEkqMLoCk54n4KQvl
+	 VqygU56wyBmjEYIWm7/z0zExoFyS6K+xkY4KW7ngytbEJERaPUlH8uIiVY3MMf2tdDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kIqMb3YD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b="KX/PPL5/";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pXweVhgG;
+	arc=none smtp.remote-ip=202.12.124.159
+Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EC66606A31A;
-	Fri, 11 Dec 2026 23:00:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47CFD606A325
+	for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 23:53:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47CFD606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kIqMb3YD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A031D1F01562;
-	Fri, 11 Dec 2026 23:00:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797030029;
-	bh=jGT9yrY6ewZSswFdhTBqewUuqD7iccrnmgrpnc10l8Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kIqMb3YDhNBmVg1pecqJspEHN7aqkzBjf8HbWVgvABpsDvggHCJWTHf2ylckBHjWx
-	 pthsB++qj/4wcWxtBh71JAqqVxq5HhT8vJxlek4ojBUj6MydhGCg3z3a9i948WvQeW
-	 0rq7ekzq6BnNZ5Ycj4edhlkUjW2u+JFYroE71f4I3Xwx28XaKbJfoZL51Zh/TfHIDO
-	 m2bwcV6ouWTg55i46ga46em5SbctPOhZvFMBTatIP9pT8JqFMCq0vx+n2ORPZzPaCD
-	 0WhJHWsO0D+Pqo+n5UCc6vc6jH8dAlfSTglG5AbtVO6cjpJuUO6AwXAEqFMp13ju50
-	 ykYcxgohJXCvA==
-Date: Sat, 12 Dec 2026 00:00:26 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Antoni Pokusinski <apokusinski01@gmail.com>
-Cc: vigneshr@ti.com, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, aaro.koskinen@iki.fi, andreas@kemnade.info, khilman@baylibre.com, 
-	rogerq@kernel.org, tony@atomide.com, jmkrzyszt@gmail.com, sumit.semwal@linaro.org, 
-	christian.koenig@amd.com, phasta@kernel.org, linux-omap@vger.kernel.org, 
-	linux-i2c@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org
-Subject: Re: [PATCH v4 0/3] i2c: omap: add support for DMA
-Message-ID: <axyAd8qmIWdjGEGZ@zenone.zhora.eu>
-References: <20261125184750.57866-1-apokusinski01@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=KX/PPL5/;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pXweVhgG
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 97AEB7A0339
+	for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 18:53:16 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Fri, 11 Dec 2026 18:53:16 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797033195;
+	 x=1797119595; bh=PhApvbzqGgB8UdNyiKfZbiNsZOnZYcSeYzlS7SnMb6w=; b=
+	KX/PPL5/vpPP+PKAu8kSfzD1q8YZYhJxmCtwVTCqNGHv9d0UdjWprmBQhKSn1vLc
+	bd/NF+H3lGhuG/732YFaBvVPJTZpU1IlGIDkoy7Gnpc0jMSrtdnrbQ5OelrrgIip
+	t1o7QrDJKfTAqFsokdsPE0uCAdnkNjHH8/pN2tXW97iwA+cyVddNhl9SOkLaINAZ
+	z4tH/50xrGkmNsOFG3Zc0v4tQn+JVJLw6qHnDNO2IFr+iFs//r/RgZkmQFck0kWw
+	Fsu+SruexNGA7fKvLAYxi6YBIfq11H3EbtGaX3869fMIBCu1nNW7OYS5nyKKZpMJ
+	PGrxvMv1F2vsQ8MRRzTrjA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797033195; x=
+	1797119595; bh=PhApvbzqGgB8UdNyiKfZbiNsZOnZYcSeYzlS7SnMb6w=; b=p
+	XweVhgGfxfXV/izqf5jGygV4UbgME8AYLPgJR64Vn3Ilw1FVYes/in3FZsUVDXnm
+	po6HjV+WLBry5g0kIfX/wxG2lpDwcRqsGvnymA4bAHd+WHC3g/DvzvhnEMAxhAl1
+	5y5Fm8+fA4HUvx+sWBce9qsxfnxctXCHlt5GAaUnI8oQuE+UxW2k4NBSc30vOgj2
+	ikY02AN+Zy36Pk85gmj6EqdVrzs93ZU4vGRQJkcPdPQyiH1l5/d9TUP7hVddxZ5A
+	fcyEQiiFOZ4HNFbWWI5ww6AB3nSF4JK3H8zgsZZW0tmwP+vLTrIXAL9jNRFLwrJ9
+	sTocJ8scwGTqoFWAjg4GQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797033195; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+;
+	rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm3:rsa-sha256:LeB5iVTdA0zUiewMaiJH7ICx5O34JatB3NdsSFKTwWMObvE
+	lid+OqlrA00mPGnyevvy5wldDWjHlCmTPHBVLzCgiQ4JBkc7OPzatbnnHZFOucq3
+	wH7A++m4KIAmZTN811oJ692qDkbN3eyyzhPJ1W49wfiwBodvkEvDIvLluGBzDQBh
+	bclq7Cp3fS2NvhsCuT1QJj5d6aAlDHfNKfiGJXHIINOCcmtQIaMTwCuT4KVSA/mS
+	YEuVJfqTaZcQcN3edPmdPwOrUheAAowZkHVGMCNtnWtW3U9fvE1E7+wNMvqFo48M
+	yzPADWYhAcuOXN1JY++jhX1Kuh/mnXDmh/+ps5w==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:iiooIFkzJwUctPpxUIPwOUvAlzdEAWBT+X8pDlk/46Y=:9KQ5oELOYvo4e7C3soOjLuZgKv/emQNvRep0udxUH10=;
+X-ME-Sender: <xms:64wcayDkSbKWNDSqut4hHhGJ4YDxpLTln6WOQ9-SLabAQLYYun2YXw>
+    <xme:64wca5MtlWcbu6Q5K-j6NBLppkh6TzKpI8y23bpUb79nwI-Ac1vRtfbW1ItI-jcVF
+    tXEO5oqUMLKP2BSPj9DUlfpS4jKSQXMHeqXBD4QvLo7tH70LMcMHwY>
+X-ME-Received: <xmr:64wca5dc6Bi93Fo1xdmuZ4XgvE7UaFUipMwZYs74nWmKbBQpggEd9eEW-8Ow9g>
+X-ME-Proxy-Cause: dmFkZTEuvs2j148iwqhgxE4Mdh4Qv03bwvc6n/ENq2UNEwkg9EnJSDXfWWfiwfUNYNIQLs
+    gf0HzmRpG67CrvheY1+QHJXl5D7PSSRFZdh9u7aM074LKFrPQbnxYRkGmzgUoW9bHrSs12
+    qCvmIk7N69a1QckO2QB3JxXna/Te/PwyzAdTH/EMrv2KffbwUGL6rWIyTwxsIbe1EVk2Cb
+    PjggiEdISH0wWOhW+oljcIRIxWOUiCkGKMUh/xt39axNmEJzNEpIsKBvyRLzJ2D1kHL7q6
+    05A0hHggmlAUWMx5nVNVEVQ/g96Fcp9K6EbmFG/wrH8IM8uloMQdk10vVO4+9m3UcZMyh1
+    yUIx2UyczR0fbsfmKe6X1q3udGGIId2i+M8X9L/gVLgSfTDbISrkE1NBRS8tnc0X3W8728
+    0rLRRJyYVI9xIb2Ozx9cpLW6inlade2BMwkjG3ewsM0zWm0/VawJzHtPbyDWOu7wT7E0pf
+    jenkLgzuQIuahsAaAykJ40/092NlgHsh83jpmgleRm2+yu61r3+5ZLS8PNJMteA2amOG+B
+    2R2eVjvIwAkEnmoQAhJTcgiIHoNfrEcN0kBOgWsQqYNjeNN+G70ZsHM05sORiTJpRzgX6d
+    Y1yv8pCI2eQI0VPg5oOmMxOsDjCbyqVFhpUpYep6uw56ZdqzKDeDufzqdJ9w
+X-ME-Proxy: <xmx:64wca64JGUlcah6QX2HD8wpbzFL19O-KkF-4gKR4dkvUvJi9yy1lNg>
+    <xmx:64wca7LAOjZBVelWGzZCkOXpqZomqKWE19Zsyb8mUXUPNt3AWVwutA>
+    <xmx:64wca0U_vBA5x-AMRfNvi5lXWPbtlDNMw_nOGIhwg7TxgoUiyg_3BA>
+    <xmx:64wca3F2BYqM0XTvD5jX2Pjpxf3YPgKk5J-M6ECGSGB7wVAcZVcf6Q>
+    <xmx:64wca1VulT9dpR6myBDm3oa4nvajWuxrFsDaO3h54y8Cau8q4XnZb5hO>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 11 Dec 2026 18:53:13 -0500 (EST)
+Date: Fri, 11 Dec 2026 16:53:12 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: Manish Honap <mhonap@nvidia.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, "jgg@ziepe.ca" <jgg@ziepe.ca>,
+ Yishai Hadas <yishaih@nvidia.com>, "sumit.semwal@linaro.org"
+ <sumit.semwal@linaro.org>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+ "virtualization@lists.linux.dev" <virtualization@lists.linux.dev>,
+ "linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+ "linaro-mm-sig@lists.linaro.org" <linaro-mm-sig@lists.linaro.org>,
+ "linux-cxl@vger.kernel.org" <linux-cxl@vger.kernel.org>, alex@shazbot.org
+Subject: Re: [PATCH v2 5/9] vfio/pci: Pass the excluded range of
+ vfio_pci_core_do_io_rw() as a range
+Message-ID: <20261211165312.4db7b52b@shazbot.org>
+In-Reply-To: <IA1PR12MB903059236E93BA971E5BE45FBD532@IA1PR12MB9030.namprd12.prod.outlook.com>
+References: <20261206123843.1727988-1-mhonap@nvidia.com>
+	<20261206123843.1727988-6-mhonap@nvidia.com>
+	<20261208194117.421d5440@jic23-hlaptop>
+	<IA1PR12MB903059236E93BA971E5BE45FBD532@IA1PR12MB9030.namprd12.prod.outlook.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -60,18 +135,38 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125184750.57866-1-apokusinski01@gmail.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Antoni,
+On Fri, 11 Dec 2026 09:30:46 +0000
+Manish Honap <mhonap@nvidia.com> wrote:
+> > From: Jonathan Cameron <jic23@kernel.org>
+> > > From: Manish Honap <mhonap@nvidia.com>
+> > >
+> > > A BAR of a CXL device can hold the HDM decoder registers as well as
+> > > the MSI-X table, so vfio_pci_core_do_io_rw() will need more than one
+> > > excluded range. Replace x_start and x_end with a struct range, or NULL
+> > > for none.  
+> > Unless I'm missing something, without also parsing some indication of there
+> > being potentially more than one range this gets us no where.
+> > 
+> > I'd combine this with patch 7 that passes a list. Otherwise it creates churn for
+> > very little advantage.  
+> 
+> I added this sequence of patch split as Alex suggested on v1:
+> https://lore.kernel.org/all/20261202161929.77d44151@shazbot.org/
+> 
+> Each of 5 to 7 is a non-functional change, and the code
+> after patch 8 is the same with either split.
+> 
+> Alex, do you want to keep these steps, or fold 5 into 7 as Jonathan
+> suggests?
 
-> Antoni Pokusinski (3):
->   dt-bindings: i2c: ti,omap4-i2c: Add DMA properties
->   ARM: dts: am33xx-l4: Add missing DMAs for I2C controllers
->   i2c: omap: add DMA support
+My suggestion was to try to break down the changes into more
+review-able, incremental chunks, and I think we've done that here.  We
+move from start+end, to range, to list of ranges.  This separates the
+looping over ranges from the conversion to a range.  Yes, it gets
+incorporated into the list at the end, but it's the simpler steps
+that are the win, imo.  Thanks,
 
-pushed to i2c/i2c-2.
-
-Thanks,
-Andi
+Alex
