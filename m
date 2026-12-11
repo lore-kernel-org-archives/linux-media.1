@@ -1,107 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005271;
-	b=WCwKH5kUvsFNOwWdQKl7jp7VT9pRRmmJRdU+n9KSGlNzGsCY/ubGUqDhQJG8354aGSsH
-	 7sIL3Uwl14XRkj3ZuQF8nVjlHEe/y8dgqDsjMEsK/3PnRuqo4IYPA/KJmDo7cLwVf62Cs
-	 nggzVsg084ExU1NcwR5dv8Xs6/N2BnduchkBQRhSOHtbhapEnPSUusjA83rpYorfPzIoW
-	 ncWn9COrmLM4vXDs8OBuIPFY6CghI94uCvOyQwYfV/6yGt/tQOYLwB/BDgfwkspLhOB/F
-	 cAFQF/3YZennk3o/ewvlU2wo5OIKmRUqcLnzs2+tMJ/zMIpXJmtrJdh7DF8ZWi4+MSg==
+	t=1797006495;
+	b=LsRyEoGyv9YrPrxbe+5NOS5fe2YhYgb+fwbNhT62Zlu8Tf96YSYSwXNA5ZcNwpD4JGo4
+	 7o9Yru7XCtpUAl0w+fz6Q7hODFDO8pjukEScbWQ1KVwzL0tQU5dJo/+rFu0NzWvthEjdS
+	 CRMphhLTLkz/1u7++7IMGF/YGZcXV8Bg/ie18Xap9oHYpwk6AcjIgzUrhpwF0i6zSn5eS
+	 DeVuT4HvR/K+OONz6LS/kUx+CGRx8C/1tjwL2UaHnt7aXQLnAOxnCbxIXiekIxm0UHi03
+	 p8H8vjNTOJG7NLwloNEajMp43bqwRcUL7dKToBvrMSEJUSxipEojCbNDIErWy6Zw56Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005271;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006495;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=0VIvy4XocoFufGkC77z7FzvvIG14yPd5qG7D8rP2K0U=;
-	b=rEi6A6iiRnaIar5749kaE4TsayRelUdP7wtbIKbHvW4HZZP6UuxPrdaa0LHsLmr7aeAu
-	 MfmoU00bwmPkPkpNm9nhRJnw5x0CWOZPCBEb+BrFo3IQ3OWJID15sELoKs8bUn+CGPFzQ
-	 ckVjmzrB3WwA7xyRJtKyAYf0IbUiUNATu5PbtLG0bp47GTFX+nxUcwSry5i8KHamsbJeK
-	 U2TZxxHvFsx2Y2gptuuDCoga18pAOoHfVR3V3PI67+jBcyff8W07YOzRW1DCJVpChLDuO
-	 WD3LTRx5b6oWHyg4T8mnSeh/tKBTFlu04I9EfDA6xh0EeLwnyAOec3qqSO5jFNNQ/EA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=IEv9FdQSlPWFPC7Y0LJClVZtaZvryfJ7nnUiOKpQqnk=;
+	b=gH0m7vAJR9F2/T0Iy+XIq0bifjsal7H4XDPzgVUIVMYyeL6HwxKdcjQ3F1xHc7tCjB2m
+	 +wr+P27FNPoZTzbO30hlqYQSY8ssp2fVSObBj22rVNS9HfsdVvIEN8swzUKTwXR3zO32P
+	 PwiTgtNP/XuHzzzZaHArImFaM03jDO9HvjVsVgfO1xhfWL19Qcr/Lquu1LYGaRk3zmizK
+	 p4+Tz1o0U3bBLc5wE0vnk63QqvqU6ObypWwPoT/eksO9JG+D3rzlv9YRegglPBoS7+jdb
+	 o0hJ61iCEC2JHCeNib1Z82NOOsQ2aXpG4Yeu0EZlxLL6rEOexwKUEmfWS1KTxK82JKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=nkkZKXTd;
-	arc=none smtp.remote-ip=209.85.160.178
-Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a+T3P395;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0BD5606A68A
-	for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 16:07:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0BD5606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5D4E606A6AD
+	for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 16:28:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5D4E606A6AD
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=nkkZKXTd
-Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-5366ae57896so9473821cf.3
-        for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 08:07:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a+T3P395
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so7350645e9.3
+        for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 08:28:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1797005270; x=1797610070; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797006493; x=1797611293; darn=vger.kernel.org;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=0VIvy4XocoFufGkC77z7FzvvIG14yPd5qG7D8rP2K0U=;
-        b=nkkZKXTdXnP4ge7ApvYINNzQPksI09UaUM7QFiS6Zgu3IZ3xbOjHiXzeR6uyzaLqss
-         OBtMmXhJuXLNJkrklfqk1c4zCs26Yf2m/e5c3tFSFuRSfBSGCDhFBjFFMC+eV5DSqslU
-         /QPKpajF5x7shM7cV/P7FiL3SfdjuDY8xXqxGAQIxCREeUCk0BolupMVX/KA7oHmTuYu
-         GGC8/HJGNDRVMY6GbzD2YipNMhXW4CFZxaLdwphkQrfvTGcVvFL6X/sjQ8MoIdpvdOhs
-         Q/5abA2wddMDyum40t1wNkrbgvI1r65SGWGrhvyf7GN79S2dqr41Sr8MlYl72yUO2PlO
-         1iBQ==
+        bh=IEv9FdQSlPWFPC7Y0LJClVZtaZvryfJ7nnUiOKpQqnk=;
+        b=a+T3P395lGm4XaxVwUOCIlWMGwaBqo8/rEVfKcJKrMzLL9WgbjLZRpFxir+i8qBEbm
+         +SmexYdd9VmEEkFVHzcGRvFWhUihxNQgJ9Gje9l/NCy+hjokyOiyeXwspy1kCrRjqct1
+         URt/zPnstZoGhrDi8qvabGieTLjny/Do/ubC+6rANijXNHiAHcibBVccTrFVQHN6n+OO
+         3LBUqIxfUTyu9vqmySDnSowGYRwegK8gYTho8HG5BnyNGfgrOAN7RA57wI/TlsReCA2R
+         QjpWfpEzL8NAjkzm2Kl1xM9m5ASjq0Ng761rao/2z9HDZz7ctj1pJ8K5URBEVi5BwbVh
+         gc9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797005270; x=1797610070;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797006493; x=1797611293;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0VIvy4XocoFufGkC77z7FzvvIG14yPd5qG7D8rP2K0U=;
-        b=zD8jjyKdOZQLR9EpUI8rVNTzbHNpUFL/XGN2KfjNusnV1otY/6t2WiHG+laH0aEQIm
-         5oHZug4EbS6j+hT49dF2HHpZu2cYZrCkN74y4LEb9wj5n6Jbt/vicTgHd84VbB/ONvx4
-         N6UTLADMZcaf46PELodJwzleI2rA42l/W7N+/pbhgCgaV1CD6nQTLhwe3XV79PPPMqHV
-         MokOz5HxgshIWJCYdHgKhnKvf+yi6c2sPhZ5O1eA6NFbkSYp6UDworyN2WqB9OZOAomF
-         udoSQ/6opVdC0Et3sxvmN01Mhl9NR0urlMWN21isbe+dX4Ivn1tIRIuk+1a5Ep2pdh18
-         8EXQ==
-X-Forwarded-Encrypted: i=1; AL+hErF8PTOxUmQf1j3VqIa4Vfnzlo7AFPPa4ZnRBHQhKdTQAOW8W5fAVoDvXRaXhbM2jT5Bvx6wpPtQ5gaq5Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9LQbJYdVuqZ6aNtZuTEjyc3v8uHGMP/Kv3pCfhB2lMQ25L3jMV
-	EmyAuEHCzft/vk+wiIK8yLgetBlsTW9P5LdtoRyxAdCu3poRJekB3X5jR8M41C7oYMk=
-X-Gm-Gg: AZFdTZdjLowK/t7jjui025ZaOEWBb7P8VyVLcFBSdVQmqvYTjzw6uFNqrD5IKJ+xUWj
-	ibbV9tKOkdoUGMXPWfcIwBMDk2Ee/lClUXWuVOG3AgODqI2KwMxoWZzcQbK/ss5mHcJAkXn3Ub3
-	WTTKF0RiHNl7dG2Vzp0x0NcS2ccOpapr3cKcoWFdYGgiW3Adop2TX5NUoTN7UkyU46XDq4dR9Xv
-	TVPjv89QIAKpimNJoqs9WWP0KlGwbmME1chobuH67PJzL3o6YsGknt6XNAvd5rPeO9BzD4SI7b1
-	Vz+oWGKnUpKcmMLAVMmABb3u9XzGxZODp24vfHtayUPkFr0rgz3GGGbhlgdNgSFXF3P7mMXqAG4
-	jeMaPxmjSBZj8IKWsGuYTx5rYWIbRbkicgbKrO7UajH4SQMzFLNjgN/cAEkF9RHHKB5bSe0XxQu
-	zdXQAtaJZP+aViYj6tLRn7BoiTZWYRucYSRGTOS9cua8CEjTIIkGwnLgKdfNZ26gxALDnN/mTTC
-	jZynyQRBu3mDKgvSlA35C/1s68ZOWK0WY5+utxFPFn+oNnaVKpVemx7EiBbVdXWk9pfscgklJU6
-	pY1mO669QyScB6gC/LtHqGJL4gwmMkGim/oJ+TJyf5ki5BDsyexmSD32G1T0v75Ptc/0YPYXWPi
-	hmTxq0T31Bcou3FqxuxH4DdqJlLDFnZ0=
-X-Received: by 2002:a05:622a:1391:b0:55d:80af:ecbe with SMTP id d75a77b69052e-55e990ffcc8mr55099771cf.67.1797005269955;
-        Fri, 11 Dec 2026 08:07:49 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3f144c4sm24299506d6.40.2026.12.11.08.07.49
+        bh=IEv9FdQSlPWFPC7Y0LJClVZtaZvryfJ7nnUiOKpQqnk=;
+        b=SI4e/zhPjcrAXPdz/Tit35io+sCSxHHclEjuxVc4vyiWDO/9FtZW4xJ7O7zUVWjhlG
+         SC3AIlRltWhIK99ZlGsl6ShyFgF9HsT8Xsbi9B0YtSmTNSYdup2dh1uCOAn8W1iEmBlg
+         55auILFBZb0UvU2nvX0gNGlD/z5GS6T1+XXZ5utISwfNe0gVS21gLc840EqFB0dhQwUR
+         sKubRxVuVzttxEQH2GT5yq2GhRXlqPGe0RD128PlFj5uN0wEnjP1go2Q3Kh++btfHlbk
+         UezKWaSKIfDZnHcuQ1Y4qOobjlA76bjRKgao3fyUP7201LmBmlaSHuPLeTWKGuFEkjZq
+         ss2w==
+X-Gm-Message-State: APuU4Z8YjiO7uwAzf9Ly0goHa03v8P8X+HBLJuRh98NajuLrfYlRPtBX
+	SaV+4WRI7G9itExoSWMf4CldLJoB2WYBiPwRUBULt3PbH4ob/e4lF7sQGGqliaCmRNs=
+X-Gm-Gg: AZFdTZdq6OW8Ob6oYqgvW4w/5xGB5kNF8luaWZNij+LCjeSR/EyKPQw/pN6FuLHxBKe
+	cS7OevCPkYft9quBB6rlJVkuOc31hsIotJ720EJdtAkO1epzPeOnaxFL/ncnIg1QAIIjpv/Q7H1
+	M8r0QcZTLnafecmDmIfJGnmynnAe3YESdI6tVEa7AZN/S/8GRNFsmBlijXRLrE4PRMYQ0yd7cgj
+	IgjlubpoNvIYkpM4PDiK+MQxvVa00mOI6EAMVIfh4dafLsOkPUgw5n+Jt5LxzquViqKk7YCGAx+
+	g+/n5JBLfLBhmxjjqckl9cPhk0/i4/OoE17E8pgwLFFveNrUmDzlM/Jq7YmRWlvt+/ohT0Azie3
+	cfn0BZm6cOLI4TiKpdEtzJFufXj4+25Lv9bwVsZ+q/TceRTYpRWVDZTbx1sbhtSamYTreoPhAbt
+	ZG4hOTRk+te0c2MqPlKJCcT7p+iDE+NrvR6R7ayCUC6cVFleagnvZbv91Ood7u8QNqo1ZCsIIzB
+	9/bMn7tCOY1MsjYQckZOmlXYMtFuSDycd9j8u8vgy/KcbeB+OZ77Y0a4ZS0qdk9G7olBKEwo8cg
+	KLiGPZ1icB+nvzmCOfigA/92omUOd9Uv3/gAA/8m7DRqIxzBSU8GUeK+3QAIl3r18Tb8jhaN69m
+	B9dRSusHUlcRHwMcnxsKbxt+nHsi2CcPwucBXK6WzMSj4z+cS25ZVeA3S3uZ+tj0r/EnoxS4JQz
+	NA63U3bHPjq48Z7qgpKNHXd7J5QtTcrd//1WrldPpIbd/7LiYALVdfb8QVZtxiF9pcZO+oCl+oE
+	qp9eXXz49r6sKQZB/3hwaXnMNRq63S1nY4hzurRCj2IVFhaTw8YPghMBfAPs4a9AaQ=
+X-Received: by 2002:a05:600c:c087:b0:4a3:5aee:2c25 with SMTP id 5b1f17b1804b1-4bc27a34044mr52678315e9.31.1797006492902;
+        Fri, 11 Dec 2026 08:28:12 -0800 (PST)
+Received: from jernej-laptop.localnet (213-161-4-90.dynamic.telemach.net. [213.161.4.90])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc29f65e3bsm59064245e9.0.2026.12.11.08.28.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:07:49 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xc39w-0000000D48z-2sSb;
-	Fri, 11 Dec 2026 12:07:48 -0400
-Date: Fri, 11 Dec 2026 12:07:48 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Detlev Casanova <detlev.casanova@collabora.com>
+        Fri, 11 Dec 2026 08:28:12 -0800 (PST)
+From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
+To: linux-media@vger.kernel.org, linux-sunxi@lists.linux.dev,
+ Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Sven =?utf-8?Q?P=C3=BCschel?= <s.pueschel@pengutronix.de>,
-	kernel@collabora.com, linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v3 3/6] media: rkvdec: Use the DMA API to map SRAM RCB
- buffers
-Message-ID: <20261211160748.GF2497031@ziepe.ca>
-References: <20261211-rkvdec-multicore-v3-0-4046795546a1@collabora.com>
- <20261211-rkvdec-multicore-v3-3-4046795546a1@collabora.com>
+ Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject:
+ Re: [PATCH] media: sun8i-di: init m2m device before video_register_device
+Date: Fri, 11 Dec 2026 17:28:11 +0100
+Message-ID: <ZzWL7WF8R2iWpJ2Wo_r_Aw@gmail.com>
+In-Reply-To: <20261211093503.607056-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261211093503.607056-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -111,25 +103,118 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-rkvdec-multicore-v3-3-4046795546a1@collabora.com>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-On Fri, Dec 11, 2026 at 09:26:08AM -0500, Detlev Casanova wrote:
-> When an IOMMU is present, the SRAM RCB buffers are mapped with
-> iommu_map() directly in the device's default DMA domain, using the CPU
-> virtual address returned by the gen_pool as IOVA. That IOVA is not
-> reserved in the DMA API IOVA allocator managing the domain, so it can
-> clash with other DMA mappings of the device.
-> 
-> Use dma_map_resource()/dma_unmap_resource() instead, so that the IOVA
-> is properly allocated when an IOMMU is used, and the correct bus address
-> is used for the device when it is not.
+Dne petek, 11. december 2026 ob 10:34:58 Srednjeevropski standardni =C4=8Da=
+s je Yuanfu Xie napisal(a):
+> deinterlace_probe() registers the video device with
+> video_register_device() before calling v4l2_m2m_init().  The character
+> device is created inside video_register_device(), so /dev/videoN is
+> openable while dev->m2m_dev is still NULL.
+>=20
+> deinterlace_open() stores that NULL pointer in the m2m context, and the
+> matching close() goes through v4l2_m2m_ctx_release() into
+> v4l2_m2m_cancel_job(), which takes m2m_dev->job_spinlock without a NULL
+> check.  A plain open() and close() issued while the probe is between
+> the two calls therefore dereferences the NULL m2m device.
+>=20
+> Move v4l2_m2m_init() ahead of video_register_device() and release the
+> m2m device if the video device registration fails.
+>=20
+> The crash seen when the device is opened and closed during the window:
+>=20
+>  Oops: general protection fault, probably for non-canonical address
+>  0xdffffc0000000046: 0000 [#1] SMP KASAN NOPTI
+>  KASAN: null-ptr-deref in range [0x0000000000000230-0x0000000000000237]
+>  RIP: 0010:kasan_byte_accessible+0x15/0x30
+>  Call Trace:
+>   <TASK>
+>   v4l2_m2m_cancel_job+0x9c/0x320 [v4l2_mem2mem]
+>   v4l2_m2m_ctx_release+0x12/0x30 [v4l2_mem2mem]
+>   deinterlace_release+0x78/0xa0 [sun8i_di]
+>   v4l2_release+0x130/0x1b0
+>   __fput+0x1f6/0x4b0
+>   __x64_sys_close+0x55/0x90
+>   </TASK>
+>=20
+> Fixes: a4260ea49547 ("media: sun4i: Add H3 deinterlace driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-dma_map_resource picks specific IOPTE attributes assuming it is a kind
-of MMIO, this driver is OK with it?
+Acked-by: Jernej Skrabec <jernej.skrabec@gmail.com>
 
-Certainly map_resource is a better choice that iommu_map..
+Best regards,
+Jernej
 
-Thanks,
-Jason
+> ---
+>  .../media/platform/sunxi/sun8i-di/sun8i-di.c  | 21 +++++++++----------
+>  1 file changed, 10 insertions(+), 11 deletions(-)
+>=20
+> Tested on the 7.4.0-rc6 kernel 292ac9b693fa (KASAN, lockdep) with QEMU and
+> the unmodified driver built from the same tree.  A kprobe widened the
+> return of __video_register_device() by one second, and a plain open()
+> and close() of the appearing /dev/video0 was issued from the other CPU.
+> Before the patch, 3/3 runs hit a general protection fault / KASAN
+> null-ptr-deref in v4l2_m2m_cancel_job, reached from
+> deinterlace_release(); with the patch, the same open() and close()
+> succeeded and no splat was reported (1/1).  The patch applies to
+> v7.4-rc6 (292ac9b693fa) and checkpatch --strict is clean; W=3D1 and
+> default builds add no new warnings.
+>=20
+> diff --git a/drivers/media/platform/sunxi/sun8i-di/sun8i-di.c b/drivers/m=
+edia/platform/sunxi/sun8i-di/sun8i-di.c
+> index e00be61ba324..b4e09f1d71a8 100644
+> --- a/drivers/media/platform/sunxi/sun8i-di/sun8i-di.c
+> +++ b/drivers/media/platform/sunxi/sun8i-di/sun8i-di.c
+> @@ -868,9 +868,19 @@ static int deinterlace_probe(struct platform_device =
+*pdev)
+>  		 deinterlace_video_device.name);
+>  	video_set_drvdata(vfd, dev);
+> =20
+> +	dev->m2m_dev =3D v4l2_m2m_init(&deinterlace_m2m_ops);
+> +	if (IS_ERR(dev->m2m_dev)) {
+> +		v4l2_err(&dev->v4l2_dev,
+> +			 "Failed to initialize V4L2 M2M device\n");
+> +		ret =3D PTR_ERR(dev->m2m_dev);
+> +
+> +		goto err_v4l2;
+> +	}
+> +
+>  	ret =3D video_register_device(vfd, VFL_TYPE_VIDEO, 0);
+>  	if (ret) {
+>  		v4l2_err(&dev->v4l2_dev, "Failed to register video device\n");
+> +		v4l2_m2m_release(dev->m2m_dev);
+> =20
+>  		goto err_v4l2;
+>  	}
+> @@ -878,23 +888,12 @@ static int deinterlace_probe(struct platform_device=
+ *pdev)
+>  	v4l2_info(&dev->v4l2_dev,
+>  		  "Device registered as /dev/video%d\n", vfd->num);
+> =20
+> -	dev->m2m_dev =3D v4l2_m2m_init(&deinterlace_m2m_ops);
+> -	if (IS_ERR(dev->m2m_dev)) {
+> -		v4l2_err(&dev->v4l2_dev,
+> -			 "Failed to initialize V4L2 M2M device\n");
+> -		ret =3D PTR_ERR(dev->m2m_dev);
+> -
+> -		goto err_video;
+> -	}
+> -
+>  	platform_set_drvdata(pdev, dev);
+> =20
+>  	pm_runtime_enable(dev->dev);
+> =20
+>  	return 0;
+> =20
+> -err_video:
+> -	video_unregister_device(&dev->vfd);
+>  err_v4l2:
+>  	v4l2_device_unregister(&dev->v4l2_dev);
+> =20
+>=20
+
+
+
+
