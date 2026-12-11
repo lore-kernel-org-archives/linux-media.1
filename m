@@ -1,89 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984531;
-	b=4/g2b3bZAg6pujzcBuhsI7gyAXS35cfuwYXuQBLnRnss6rn5ESUo8fO0IztEPDRLXX/8
-	 B3ArGjorS3LHNVbnllqjKT4SFKrPwL8WsPa5VZnE6qKV23nBPXuiSpEEuUMRrvX/PaA5p
-	 B/Ci5Khgf82d7vYkEKkj0LjjhM9BRBcLuwM5tlsgCpXUwVSb32PpX4Da/emf5m27efVRA
-	 TG+TUcybAjQUT+3fwGJfCZbZ91wMmPWcRn0ruVkgtvnQbhO4vzfNSZAAK8yUOhWCsqWMF
-	 9rn74L0SvXnMoBHpjTXkQ7u95PDXwL5bgbzRQXjUD6T4sOoPiD2zl/P7ewA1T0D2IiA==
+	t=1796985435;
+	b=0+qrcmSB/F8MHVZ/JpuivOXcORFwBPwNcKyTecnt5X8hAvH5YC7CGCuYlXeS32r5eDiG
+	 Okk9Y2luupuX7oyiraVCEWQSiBHNDl9aWLmHxXuN4GUZs898s36Z55L2Y7FQNzYWKv4kF
+	 BV5PV6yydPNpaRSbqsd0F+9oGy2b7uzz9YZQCD+H81sdCx1eYuWhsok4SuwXdfz+UpzwP
+	 B4aHUmmZEDHFCFOokUkQedMo3vILj0xkxm8i+/I2Wis0NN4SMPI1DUsIZLah7RTwOJIPR
+	 2cN/IQYal5zmYg9cw1rOvx5B+CVgtu33P7qrVYUuostlUU1V+F2YiHCbbzwc+Npgtgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984531;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=3rX1NCeWdLEtpaXs0SiOvzCTu2DybkSfc9DfJcytthY=;
-	b=QtlNxkyEXEaPETFfRKKjJrloBGr0abS1+5cT61rqVfPvthmxjzbIB2WQz+p2p7VawXR0
-	 iunKSwRHRm9UEgsA852mavaD9FBvgXA4l3PJSw4254aBSaLPUgEaB7OHywvLUqMSoZ4wV
-	 kU0KXPuXSgWs7agwNf9I4xKuRH5jLgccWgZo4CPrqdMkU38YUSOJNmLSdHr2CdBROJNln
-	 i42WeNxB8xJIM62yE+63kMGr5uYSa4O410LwH+QhzG7pC+Ss771iAHTHMUkDUxKg9SGY5
-	 8JLyNmvkqtEeHB2T3ggfz1mSFF91GkA9oEdA+XO1mBJ08KcFh2EASp4d/MkyBHEhfQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985435;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=D3yMC63OB8/ZbOQMC9omuTpAACPDJzr/G/X0OiQZy0k=;
+	b=LDn824addGnT5ALSsaw8qFHP8EZ9fA4/2J7lPgmR25zatlTkgdlOHNIXvblnDNwTPxbf
+	 ZeBddMQ5eaW/uNNKJg1NXfU3XcDk2AGWN45x3YI6hbDOW5e5g2gBUyOhBRTE58vutXdgP
+	 PpPTeq7xiHmKOb0d41Z/NWAcL7ykiICX6pYN1dJPDU8eGdbn109nc3+QVu9KW34fYRI7q
+	 Muxww3K0jAnOkGvtvG1Qmz/eYP2wN/0WLK1nvtkR42pooFZ1DtXH1R7Fky5vW7YYklS13
+	 KLSpE2WKKCxWGjKYgilraiXPHl7DT9YsJ5oU/W2SyTO4A7j6c+siCXQfe4kl4G72PKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cr91Ui75;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YGhfPA1u;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Qz89XgBl;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2655606A327;
-	Fri, 11 Dec 2026 10:22:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2655606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AA47606A31D
+	for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 10:37:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AA47606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cr91Ui75
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YGhfPA1u;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Qz89XgBl
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8qEHN3115273
+	for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 10:37:13 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	D3yMC63OB8/ZbOQMC9omuTpAACPDJzr/G/X0OiQZy0k=; b=YGhfPA1uEJIEBDfv
+	kzGe8HnnRAgOxZvEJWqO3xTyCihEoAsH6c30P0LrMwD201gqhO+JfUR74vcSz7eu
+	Pn/q6gorkmnI4ZikAe5xf49WSiuUSHxkEtq+jPTbu1OJJ8NXoGhYq96gH0y//rY+
+	i/x+7XVvZ1OsP48gYFbXk3UxIbKJB6bhQp14ZasoGRHZtI/cIEbIE4hWMVyBzauz
+	6T/BEgymznWVr8S4IsSnmQuWRjgafCJYa6+CUHeCGy2qO7awxWHMTIkrNuwvu4Cu
+	Y2UrlBrUcgTF1JROsATj1ZlR90icYHSYKTFCPihkti2se6mdOCB3zt91JMpXeHW5
+	vj2IZA==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg3htjmn3-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 10:37:13 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-53630cded29so2611251cf.2
+        for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 02:37:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796984531; x=1828520531;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=3rX1NCeWdLEtpaXs0SiOvzCTu2DybkSfc9DfJcytthY=;
-  b=cr91Ui75qe6+XudnVOUeDLjSIbhszEeawsEmq+ku3GUaa2TfVFoaw9XJ
-   TBW4vPWaruvB7e4jPrdnp9J7K2bCFxESGL4WOYToY3lqQGHs5brQ6HL4J
-   qnyMlI7C4o2Vn19gPJouUZBBFSJBLYfpa/Lx8Uq6oOdzvpqIr1w/HSnbl
-   G5eZb4gxI0wfoDTQXUetZPkgFIIgChF4BGXUbT3rDkVT0usx5YVUYKSxg
-   8o2DKq/6CsxdDZKOdWhUS+Y13kPHuBfwGmA4bNkbT1yoi5XvCFlZkiom0
-   BXYKRRvpRfrTT/xJzQcloE9RWYV3BNDKe2ksVkk9mvp/wuUhUysPL1bi8
-   w==;
-X-CSE-ConnectionGUID: 6JfmvglXSV6SYoNQkYbbaA==
-X-CSE-MsgGUID: LBVd02vmQ9Wmu0sZil6PRg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5892272"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5892272"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 02:22:08 -0800
-X-CSE-ConnectionGUID: gqOZ0UtjQaS9oKaoqrTAug==
-X-CSE-MsgGUID: gvaKb7FsS/GfxBuKTPO5BQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15839938"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa002.jf.intel.com with ESMTP; 11 Dec 2026 02:22:03 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbxlI-0000000090Z-3Y9S;
-	Fri, 11 Dec 2026 10:22:00 +0000
-Date: Fri, 11 Dec 2026 18:21:30 +0800
-From: kernel test robot <lkp@intel.com>
-To: Justin Yeh <justin.yeh@mediatek.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-media@vger.kernel.org,
-	Fish Wu <fish.wu@mediatek.com>, Bo Kong <bo.kong@mediatek.com>,
-	Project_Global_Chrome_Upstream_Group@mediatek.com,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Justin Yeh <justin.yeh@mediatek.com>
-Subject: Re: [PATCH v7 4/5] media: platform: mediatek: Add MT8188 AIE facial
- landmark support
-Message-ID: <20261211180548.flcRjBK0-lkp@intel.com>
-References: <20261209130227.1089985-5-justin.yeh@mediatek.com>
+        d=oss.qualcomm.com; s=google; t=1796985433; x=1797590233; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=D3yMC63OB8/ZbOQMC9omuTpAACPDJzr/G/X0OiQZy0k=;
+        b=Qz89XgBlAFmWXGF76ySDOjm+KzBEkID+xXiTVjWIdUWRK8H7w5tNQhJiAWtA2c22bD
+         nt/TQIpSedg9xo8Z/EyhwqTcjFTqL/hLAK6VgZbPTS2QVRbY6ELmF7dhzTltMHx4q6xh
+         kGloeUjywUEZool6pRlfZ3bGQPgtkhZH4oyQj1vZNcoI1OKf7JYF3JQN/6iIb3RLkIaN
+         fvcIhccEjDdOjf919FJNhhuJB/uzQmzCN4sn5GIHDPXyw9PqUJYeH2gjeuDPzdQOrio5
+         AuaGhFBuh9Mkr9KjQ+yoWy/3mhhoJwdCPdhUWQSYo+hmEFNjCCQBwOCd1/cwRZ6F/hO6
+         UNfA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796985433; x=1797590233;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=D3yMC63OB8/ZbOQMC9omuTpAACPDJzr/G/X0OiQZy0k=;
+        b=2E3CUzF0m/o4fC3/F0HCaVPTxYhKF4SoaYukkYwMLTKACH8fYq/AL6jNxXYKza3FjR
+         6HCVTx0NZHxnWvzxB8EHR9kA9RPoo25kMzUjwPiZgH5zohEPfMU267hiOh3DVpE+x5Ib
+         9DpWBjYiilBJ3qH+5hTfgIqrfSPdHVG3mgyFt64IDlHPbfhOkCGAmtgEjfT4/RhP4pzh
+         YBGU6lGXUNxG1GdsF7s/MJYgnXowbIJ/ApkHwxsQ605JiONss/sAEyxP2/sV1qV5VXTb
+         7XsQrs6brOJkLPQCXKQDxd6swon0gTk7GRwh7hHyGPpPblvuWJpBx9Xc7+CWmZYatYaL
+         DnRg==
+X-Gm-Message-State: APuU4Z/kM0FafjG9RQDsMve1K6GkHsx19hYOfdFZbgINZ1p6SfleDWDY
+	oF2qm0Q65DMkfvTs76JD0Mh6Ycg+MpRO4NyVhlRSkjkkVOZHeOKUF3iCB8mjLJmoYB13FhPLCL+
+	gXfE6JRuQB6MvVnaF4qXBndZuIYTc9/v+6VBpFbq4jfGJUJ+rvIFIw4tuWKR4V0xcZqbYH+miWA
+	==
+X-Gm-Gg: AZFdTZd7PIg7MQn8Vm/pvMBe2iAEGOP+0he+Q3dxvHDlTomfJ3Qmt6/tNhtPni7XmW2
+	7T2hKdqDedLy8lBDRvRU0yaOy0eKOS6QIZl1fMPSNxMhuWlb4ccLIAGYK9ySZgwxAJiGvlZbGfp
+	GB65/FFD9pKJzH9+mARZR9o5PbbicFY3XQtubJOi5ntELU8TdUiV7npZnLxL1PwSj5CSCNYSs2d
+	2PTQRbYI9vRMTz16azPtkOs/VS0quWvt4Kib/cuAo70NYErijTSLCZ0Sln/0TlqzSe2kO2fGdn9
+	GBbrJ1uD8KaqsoGK27YZDhYCHxfXNeXOLQ0HK0GAMc7nGSktf+MAN/kklzoxaaqYaBsBmf6LyXX
+	Salgt2MVwUh7ygWZpy1FZkDwqhEWANA0M565epITgYJgQsYG/QLq8hBzt6SuTdwPf0JTU84c=
+X-Received: by 2002:a05:620a:a7d0:10b0:94a:cde9:b9a9 with SMTP id af79cd13be357-94aef35cb05mr84531985a.4.1796985432673;
+        Fri, 11 Dec 2026 02:37:12 -0800 (PST)
+X-Received: by 2002:a05:620a:a7d0:10b0:94a:cde9:b9a9 with SMTP id af79cd13be357-94aef35cb05mr84530085a.4.1796985432302;
+        Fri, 11 Dec 2026 02:37:12 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c15deb5ed2sm545135a12.3.2026.12.11.02.37.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 02:37:10 -0800 (PST)
+Message-ID: <6e139a77-e003-4c69-a892-81af7700e513@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 11:37:07 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -93,75 +114,63 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209130227.1089985-5-justin.yeh@mediatek.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] arm64: dts: qcom: sm8650-valve-deckard: enable iris
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org
+References: <20261202-topic-sm8650-el2-iris-v1-0-18a504583922@linaro.org>
+ <20261202-topic-sm8650-el2-iris-v1-2-18a504583922@linaro.org>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261202-topic-sm8650-el2-iris-v1-2-18a504583922@linaro.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MiBTYWx0ZWRfX2kQT0yMnJ76F
+ Z3zDLu1PMHzUkJBqrLSdiL/8j3fB4gluZmwbM1gfHUbK+ffaVb4hyuF+0iDabFKlM4v8cXZag2D
+ Vsg0p07Tpw/1au0vtfu1DQ2efn5Xj0DMTY2R+TaZpi6FPuw5TDdVSRl8aSNNhUTw7upakcOR7Ln
+ Eud4ZD9WT/QEh8dDJLHDnisd9T+2jnCis6rEVEMazBpwlll7jZbxJT5dgVs1Q3812wOIj9VKQ1s
+ SbsivT3NEFEJVQvvZeNTYUlQwTghTPUlAQcJ0Fq2XuzvP20Lugo4oMsvWVsH2Uw4fZjUq81uY9r
+ aH+yh5mzZm4YTC4xE5mMa2Om+GpulVXUSQk5OQQJc16IJwL93qYYZ1PvK/wsR69pv7c0DIw94u+
+ r+MJ1aRl3UZMvBtXekGtkWq6tZzJJWQP8Rw06iMz3JnBG6m3G9/lyOJA4z45s0X+U68zK9ABBCm
+ +LgwOuCECLDqdl3z4vQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MiBTYWx0ZWRfXwzq2YQmkvnE1
+ S0Npvx41YOF8n8BhMJjQpFL8PB0jMqdW/0lxBnsOZvAZghJ/5CMp5aqPDwHbg1UFFhVZkZIxDL+
+ 2TxnAk3zuibjPFR39RXRaJewDf8vw28=
+X-Proofpoint-ORIG-GUID: yF1S51EckO2_MLFaeGJYklzbgjgN-NY8
+X-Proofpoint-GUID: yF1S51EckO2_MLFaeGJYklzbgjgN-NY8
+X-Authority-Analysis: v=2.4 cv=F+HC5ahN c=1 sm=1 tr=0 ts=6b1bd259 cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=KKAkSRfTAAAA:8 a=EUspDBNiAAAA:8 a=EIjyho8iyb3hdBnsbI0A:9 a=QEXdDO2ut3YA:10
+ a=3Q3lADbaBCgA:10 a=kacYvNCVWA4VmyqE58fU:22 a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 clxscore=1015 priorityscore=1501 spamscore=0 impostorscore=0
+ phishscore=0 adultscore=0 bulkscore=0 lowpriorityscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110042
 
-Hi Justin,
+On 12/2/26 10:52 AM, Neil Armstrong wrote:
+> Enable iris with the video firmware iommu to allow starting the
+> firmware from EL2.
+> 
+> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+> ---
 
-kernel test robot noticed the following build warnings:
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-[auto build test WARNING on 9506959bd8b31926e29de94eb4edadf4ff2b1653]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Justin-Yeh/dt-bindings-media-mediatek-Add-MT8188-AIE/20261209-210203
-base:   9506959bd8b31926e29de94eb4edadf4ff2b1653
-patch link:    https://lore.kernel.org/r/20261209130227.1089985-5-justin.yeh%40mediatek.com
-patch subject: [PATCH v7 4/5] media: platform: mediatek: Add MT8188 AIE facial landmark support
-config: sh-allyesconfig (https://download.01.org/0day-ci/archive/20261211/20261211180548.flcRjBK0-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211180548.flcRjBK0-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261211180548.flcRjBK0-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
-   drivers/media/platform/mediatek/aie/mtk_aie_drv.c: In function 'aie_get_fld_result':
->> drivers/media/platform/mediatek/aie/mtk_aie_drv.c:3581:1: warning: the frame size of 1692 bytes is larger than 1280 bytes [-Wframe-larger-than=]
-    3581 | }
-         | ^
-
-
-vim +3581 drivers/media/platform/mediatek/aie/mtk_aie_drv.c
-
-  3547	
-  3548	void aie_get_fld_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg,
-  3549				struct v4l2_mtk_aie_result *res)
-  3550	{
-  3551		int i = 0, j = 0;
-  3552		u16 *out_parsing = NULL;
-  3553		u8 fld_rlt[FLD_MAX_FRAME][FLD_OUTPUT_SIZE];
-  3554	
-  3555		memcpy(fld_rlt, fd->fld_para->fld_output_va, sizeof(fld_rlt));
-  3556	
-  3557		for (j = 0; j < aie_cfg->fld_face_num; j++) {
-  3558			out_parsing = (unsigned short *)&fld_rlt[j][0];
-  3559			for (i = 0; i < FLD_CUR_LANDMARK; i++) {
-  3560				res->fld[j].landmark[i].x = *out_parsing;
-  3561				res->fld[j].landmark[i].y =
-  3562					*(out_parsing + 1);
-  3563	
-  3564				if (i % 2)
-  3565					out_parsing = out_parsing + 6;
-  3566				else
-  3567					out_parsing = out_parsing + 2;
-  3568			}
-  3569			out_parsing = (unsigned short *)&fld_rlt[j][0];
-  3570			if (FLD_CUR_LANDMARK % 2)
-  3571				out_parsing =
-  3572					out_parsing + ((FLD_CUR_LANDMARK + 1) / 2) * 8;
-  3573			else
-  3574				out_parsing = out_parsing + (FLD_CUR_LANDMARK / 2) * 8;
-  3575	
-  3576			res->fld[j].rop = *out_parsing;
-  3577			res->fld[j].rip = *(out_parsing + 1);
-  3578			res->fld[j].confidence = *(out_parsing + 2);
-  3579			res->fld[j].blink_score = *(out_parsing + 3);
-  3580		}
-> 3581	}
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Konrad
