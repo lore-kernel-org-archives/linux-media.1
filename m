@@ -1,92 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796995821;
-	b=Jy4K3Qk4fsWPjQGu6KT+AgculsV4eE6m4B9gIgtdJ69EqCZXDY/1Rshsr5t1ghl4xE1T
-	 dzhgGgtSRtS5/XblkwkMKf8txnC/yxQoVGlxM/Xv/CxHsjlasky5JZ/3zQsRL03PXxBy3
-	 cEmqaDhvalFEzVzrGmJCOb1ebG1cAL3UWRNPAvhv1D75A5K/B0MPSdcX90Z3T5+GtAKaV
-	 GYBT6t1H0HlgMRA4ngwhtM635AruE/IEGDS66u48mKnjQwh+jOhT38hX2S6iHifHBKSYq
-	 CoRCUH/3j01UrQhd5xnY8l4sfzIcDydZ+OsNeUprrsTpmf2qgJqgDRrO5z+BvaWdGIw==
+	t=1796996380;
+	b=sUdsPs8E8tC1jtLOh/Q87zeXUp2NWSmSAkPrL58hfDNQDfWVPFeCQQapY0GiWs5eUsKO
+	 ZbMpp6jnEDqWmAGj1Nsz+egfnHun8i1WhwArbmGztdrNopX32BlceOpESxhwuH5b0fU+0
+	 RjkVUtXC/TrZJ/i8tYUIMatWTVyIquzT0/e5b3zfWowSGNWA8g9ZiNDAxFksM2fp5sPap
+	 6tJFc6i+xVdMLbBO5yNHLeL5Bq1L0v6cAPFBRRm0Qp7oVngBHQEu54rFjMImC7w67ozC4
+	 JRgubXxWqYvEzmtrRqeGiOJ05fe8F3WMEOQlOqdLDsS9UZkPfFwgfqTmMa8KIhRRFAg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995821;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=95sWzoe9RqMnST0kpUhxnmehdtTzA1TKw+xjv01irOo=;
-	b=ms09tZV0d6Kf2JfKtYF2/eMlVk+xoFS+ghIiULPN3yw/h/iPqsUZgKbeOPIRL6F9qM+i
-	 r0RyQfFTQzGXqMLisccoJwCFF+Ff7bwZuom3fswc908SansCGI1xtqgxJViFFGJw4bHHG
-	 KG2hG6F04j38xy2BW8gJI5d2lDQyiB7WWUsdjsTm7dYUArc264oRrOdUVkYDtJWh4Ko4O
-	 o8eUdiG/GnV8YgOc4XHpolobHPiumLoinNzHXX89oi7qyuQMx88ohaYBkN5Ze8ksTGxZy
-	 bHecHSGusXNG10qaGszDJdfzoJ6cQLl1Rzz/r2yWQYrkGfSDYhdWre/kFpqN5QIgNbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996380;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=afeBs5dn+/bBfwMtnDUiFTRwpFKTZGDndUhUFWFw0ZE=;
+	b=1oblWyJFhlthSY34shhSIf3gOpLXJyVSA6oiYtguz3JQNmWq7FCrzKQrN+vENtfNFNOp
+	 somtFM78uVty786+ooalEI+UyIIk9rhyevsV6vwhz9ELx0C7UEmSXbY5QUUcZomyrXVFi
+	 E0ZiJbOMFH+5fZnWXCbEenOT9KoYA3s4SWPQG3UwJit745ni8bsTUesbqyspW4ui3zMLM
+	 JjmBRHFF6vLGKi1X8IujIQmTgFMxw+FgFwWA54BCtBjb2w4wIl2dugn9At/HRXNYR/oLL
+	 luEjQlxpReigeHi3/20z8jBCa9WGOpQ4o3WIk84hT3BaQ7yeW1SL0WHhweUYVjBlrIg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dqH7DW6h;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0DHX4xRA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39135606A32D;
-	Fri, 11 Dec 2026 13:30:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39135606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D810B606A68A
+	for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 13:39:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D810B606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dqH7DW6h
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 286FC2021D5;
-	Fri, 11 Dec 2026 14:30:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796995818;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=95sWzoe9RqMnST0kpUhxnmehdtTzA1TKw+xjv01irOo=;
-	b=dqH7DW6h0SHmYV2Fckjj8HXImgg/xZLm2ihpZdx38S1Z2pjN1u7fhqWKRIJhK8GdcqASM0
-	ikVtIhRMETe0j197Z6DfQzoiEUJc5A2DWeZJ2WCe9FC1mXR2UKKbuObGVvcZxOx/4v/FYk
-	iQ981QvHVRmH1ZLmvjb4y/X9lqAZp2XmFw/EjKEMZ3btTwA9uT5YNQp6iXNn4IwRlRHbc2
-	6Ybbf99f1RxbC7le31HL7+9u2ynNeRgf6JGUtTmpTcDY0jT3R2NKVWSBm4hPVNs0zlrIPx
-	p4LLo4GNv6pUvnNV4nDGi54OEEJg62LHTIMoPHhK5yQCX1LqrH+gzjK8bprb5A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796995818;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=95sWzoe9RqMnST0kpUhxnmehdtTzA1TKw+xjv01irOo=;
-	b=cdF4dcAukj5e/KivF3iNtT++0PYFo1ASP7OZKfOrgOZ+4vMXQcPEN1pp+I534djQMba4wZ
-	a2ok076eaNfAc6lo84JVGZesYmnnBbeZY/UQzu71T2HPHGaN98e+gPVGgvpiTj0mjQ1LLX
-	7aQSGOI/g7ptavE0ibbJvKchy5KpRUllh8s1PKsnMpRgOXUsHnn/D8CLNgWfT/JoWS7Ojo
-	z/A2Wl0/osnXoWmcVoZAxp6MJtPNfsCxN4kxH5ot+h74z4C8L9pNg37N342cO+OjLUYI4c
-	w6mU2amX+VDc5jkpovoUWtQcDZN/j+QDjS6fRaUaoiRt50h0328o/j7ZZxifnA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796995818; a=rsa-sha256;
-	cv=none;
-	b=IIY42gdwhdFSNAcrAxP1HJAyKwU/+PqsdpBM9sRoLqXbMIxyUUzjsheLADcwlebzDr5tsa
-	rnZddj92wAX5UDwipY7iTFcjJUHNErkVD53g6UzeeESfWF0/GmYt0gumZAGQKJ5jem1VwL
-	DOZ0zKs5SeclrgyfpKX8VeLSNNH3y0NWw4gD16A3+9358vkfwTJcCHcfiHwBvxLDfM7Oqy
-	NgDUKstD4OFgCTGS7CuxQfXCurBMrhZI/JhDbTIrvEtWbtiMOKToSt/pc/1OJz9A69tWJ0
-	lwTFTjpslp93SNRYr1MF2I2QBoy8MnuzwbrKiNnSvKTpVqjAjRphTf8dvwT9yg==
-Message-ID: <667fe7ade76b609f2c32d9ae7c60094fc528bb90.camel@pengutronix.de>
-Subject: Re: [PATCH] media: imx-pxp: free the IRQ before releasing m2m_dev
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>, Mauro Carvalho Chehab	
- <mchehab@kernel.org>, Frank Li <Frank.Li@nxp.com>, Sascha Hauer	
- <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-media@vger.kernel.org, 
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Date: Fri, 11 Dec 2026 14:30:18 +0100
-In-Reply-To: <20261211090902.2074639-1-haojiang@stu.pku.edu.cn>
-References: <20261211090902.2074639-1-haojiang@stu.pku.edu.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0DHX4xRA
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-490d59c3edaso457231f8f.1
+        for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 05:39:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796996378; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Q6MFGR7mbKQJaAcHWjPtMumDDkiWHD/24ljt1tftAI7mFWUQXPBFkzugU24eMTkI5Z
+         4GV9ygnMt6gqaPKxb03VnzWFFVbAw2zfvpR+Vl1T4xUdJAMMr2kiyEahWhdHpRwGC/RS
+         tTUWfWaqFkLKWWtQdPi+Za+Nwxy6WzlTv2zERk6PqndpHmI1n3x9NY9OvsMRAU8+Xyfn
+         C7lVbDGkWcSFgWQfaxIUKdvhBJjQjsfd8loPypTRj4qN8SXn1Ridh6MWck6WaGfqqs6z
+         XFIomFmET+p7oi3bMuD4OKdaQa8E0vddVBxu+5ty8/B4uXuV21bxkElIB6W51q88eoOa
+         Hmbw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=afeBs5dn+/bBfwMtnDUiFTRwpFKTZGDndUhUFWFw0ZE=;
+        fh=5HrEX74CMNp98TBT8COgBp8QtaaQTa/et2l8m0qQOSs=;
+        b=j15dPvXP+5w+wTqJ+Rs4mGVRw6zrpK6u5X22ygnVz1Z+o46Cx3gl196P9Nfesjxvop
+         jD3WTerKoCmkMi3E8/HQ+ac1ULrhMb/7iG5TUmDkTZR1ciz9YL9JQg4MWPExoLwRnD5+
+         jDo+mLhbjv2Jx2iw/7Se7XvJh3vM6Lb44yxXm1VqJVJKBFG3ZrBGQZaiLgeiXMWO81Ni
+         lEOm+COo5tpmmKL9vvQkac/53azstTrnRV/s7MAgMbvTFFe6RvRb7axPqY+9WE1jXnRh
+         ccwBSk160IkfHgQoaYNNjyRpPd4RbinrxyC7NFZYINxoXgZC5rL3m51rqesDWttEZmVl
+         rc+g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796996378; x=1797601178; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=afeBs5dn+/bBfwMtnDUiFTRwpFKTZGDndUhUFWFw0ZE=;
+        b=0DHX4xRAh+4ZUgy7BnTSIltz5QdADSyqxm6+6NzqBzjYPYONo2hv4AdkWhilI7D4Ji
+         pc9qKc/2/Jf7lZ/lJP3KIXD2xbaIh3PvIWBnQa/L7+bSQO89o3Wpa0kiy8f/tm8JoXJD
+         ZnpDVSTFuR9ASDqQ7hgZ8z15PhPPjFGDPN9n0UpPF3dxNE+bz1+CM2UEeK6Bor32wbKf
+         HlRy9mlwCJGq+Xv4sjdAlePGj/0vC7a6dqlQH9fzqC1nglT3q2H5WeFoGB2PavlTayhW
+         OydDiivFqAtMzNZcPsnlxPqf7/87/qQpCrtSDSer9IxSePOTj/v6DvR1n7yUV4sCu7xG
+         xg4w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796996378; x=1797601178;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=afeBs5dn+/bBfwMtnDUiFTRwpFKTZGDndUhUFWFw0ZE=;
+        b=F1Lot56iM4AMyfpTqjLp8n2T+80ak1txI3D/Z3ut4Qy+T2ZL/I3jMB10Gxe87wOWwr
+         6Rpcvr1tmtGkb4WcaAaAQ8XdiWG4PXcKL5tBwMiiExeMJXUvkBnT5TWmSBpdqmjCCeGE
+         jnppcZps7Rs1iqRUNrS7E0gNACdOfy8q3mb/Vcei5ZprD4LA02kqOljvJbuexOQdzOan
+         egdZWpSvG8I2l3loPt0enP09jvM8a9ZC5/HOXpiRwVPerUuorLMhiwr8DKQmvq3HPlIP
+         4OChSK4yxkBFnYYHNI9ulwGn1ixwDBO1Ox2GnLLez60gbuv9NwHW/6jrM3GnUQ9tQV9X
+         tZNw==
+X-Forwarded-Encrypted: i=1; AL+hErEa3MoJ/MIkQrqczQpD4A8SsKe8f1avxZG0M5zT5oSausaNEgYRWLR0ITrUR/PbPBdIYUhvFtSHmj9EhA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3J1FRQxmbL4SIowLv08Ov9HIODPui7k5736camx4DLASUNOwj
+	w/Rs9lcZCqBgGKSEqW1Q1/rgqoAa4YZtMR9Fa2+DwXmjZhMuSE0vnfmTDdVqLWbgHCkjSjw3jC0
+	W4KXSOgCHbP4e861t1Kz9x4JtLwWXc6A=
+X-Gm-Gg: AZFdTZdp4cUIPdMV/DP+v7jjBnzYlWGAnCj6ywoyKBC4uLEe5plMIUTTSB3ZPJBMz17
+	Dst6h8XeIpo5mFRyDU9InbjNu3P9jqxMPDW6b+xXv1saJgN+lF4rS836x2KYKEsDO0wgrgmd7En
+	2Y7Lbt5o+SHjLqCzX7atjUUDS0HYOVYFINDX6EcMG6CrcjDej9Svajdx9sTeTw+sj1W+OmXYVgv
+	LUY4QCGKKf+ity8VBh7LXwO62UGkGv5oUo1tZgOHgnlQwY3MzX8pYaZt27ZZyMTtoVXcEs6nIf7
+	hLMiR8oyECgC3m667OAb/5TNvNzqLA0Yr5gt7qrKIDpAiyqvau/ZL5I9ogge9y6I/9J2GWhxFa3
+	or5xJOu2iGRWyZ5Fe+J9lZbEkzZk//ZuvDHIbFSDYGbS0QetTW57vu8TiTA85A5SLVIRqXiOmrD
+	yeH37iq8KXL1an9mSQGzlfzbaNUxZ+3XIxYWFpd68QaVl9oS0W9vI7aAMUe6rrELGgmm1KDsrHU
+	+8EVI9MTA==
+X-Received: by 2002:a05:6000:2004:b0:4e2:b53c:87b9 with SMTP id
+ ffacd0b85a97d-4e393813044mr3569928f8f.25.1796996378025; Fri, 11 Dec 2026
+ 05:39:38 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -96,113 +106,50 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261209-b4-mali-c55-renesas-cru-v1-0-af710f42ded2@kernel.org>
+ <20261209-b4-mali-c55-renesas-cru-v1-1-af710f42ded2@kernel.org>
+ <CA+V-a8tu-YJ8qSvzQ5p0ScS6KnZcLVzNAAoY-YXd5CW_UG0XwQ@mail.gmail.com> <CAD++jL=hkSainFRFNKXgkMPr5QssaR2wNaFRDexHyUTjpZz+hA@mail.gmail.com>
+In-Reply-To: <CAD++jL=hkSainFRFNKXgkMPr5QssaR2wNaFRDexHyUTjpZz+hA@mail.gmail.com>
+From: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
+Date: Fri, 11 Dec 2026 13:39:11 +0000
+X-Gm-Features: Aa3M54oVaTdmHd5RLq7NiEaLRO-mqPvDZ3QrDLQOc824xm4GYeirIcKixXlvHlY
+Message-ID: <CA+V-a8uo+iFLexA7b+DCTSdP9QhpT0B=_6qk9PN7W+k_jyhxng@mail.gmail.com>
+Subject: Re: [PATCH 1/2] media: dt-bindings: renesas,rzg2l-cru: Document RZ/V2H
+To: Linus Walleij <linusw@kernel.org>
+Cc: linux-renesas-soc@vger.kernel.org, linux-media@vger.kernel.org, 
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
+	devicetree@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fr, 2026-12-11 at 17:09 +0800, Hao Jiang wrote:
-> pxp_remove() frees dev->m2m_dev with v4l2_m2m_release() while the
-> interrupt handler registered by pxp_probe() is still installed.  Probe
-> requests the IRQ with devm_request_irq() before the clock and the m2m
-> device are set up, so the action is only removed by devres_release_all()
-> after pxp_remove() returns; the remove path never calls devm_free_irq().
-> An interrupt delivered in that window enters pxp_irq_handler(), which
-> calls pxp_job_finish() and then v4l2_m2m_get_curr_priv(); the latter take=
-s
-> job_spinlock in the m2m_dev that v4l2_m2m_release() has already freed.
-> The window is short in normal operation, which is why it has not been
-> seen without widening it in the test environment.
+On Fri, Dec 11, 2026 at 1:21=E2=80=AFPM Linus Walleij <linusw@kernel.org> w=
+rote:
+>
+> On Wed, Dec 9, 2026 at 9:57=E2=80=AFAM Lad, Prabhakar
+> <prabhakar.csengg@gmail.com> wrote:
+> > On Wed, Dec 9, 2026 at 12:07=E2=80=AFAM Linus Walleij <linusw@kernel.or=
+g> wrote:
+> > >
+> > > The RZ/V2H(P) CRU uses the RZ/G3E register layout and resource
+> > > interface. Describe it with a SoC-specific compatible followed by the
+> > > RZ/G3E fallback.
+> > >
+> > On the V2H(P) SoC the CRU IP is not identical to the IP found on
+> > RZ/G3E. There are  fourCRU channels on V2H(P) SoC where CRU0 can be an
+> > input to CRU1 (and CRU2 can be an input to CRU3); this configuration
+> > is not possible on the RZ/G3E SoC. The driver for this needs to be
+> > redesigned. This work is in the queue and should be posted soon. If
+> > you have bandwidth for this work please let me know.
+>
+> This sounds like I should rewrite the patch such that RZ/G3E
+> is not a fallback, simply?
+>
+The media pipeline for V2H(P) will also change. Since CRUx can be an
+input to another CRUy all the CRUs need to be in a single media
+pipeline. So this would mean we also need to update the driver.
 
-Also the PXP is put into reset and the clock disabled at this point, so
-this would have to be delayed processing of a previous interrupt. I
-can't imagine how that could actually happen on a single core system.
-
-> On 7.4-rc6 (292ac9b693fa) and on current mainline (07aa4b02beee) with the
-> unmodified imx-pxp module, unbinding the driver while an interrupt is
-> pending gives the KASAN report below: slab-use-after-free in
-> _raw_spin_lock_irqsave(), reading the lockdep map inside job_spinlock of
-> the m2m_dev that v4l2_m2m_init() allocated in pxp_probe() and
-> v4l2_m2m_release() freed in pxp_remove().  An excerpt is included below
-> the --- line.
->=20
-> Free the interrupt before the object it uses: call devm_free_irq() in
-> pxp_remove() before clk_disable_unprepare() and v4l2_m2m_release(), and
-> add the same call to the probe error path at err_clk.  devm_free_irq()
-> matches the same device, irq and dev_id that devm_request_irq() installed=
-,
-> and free_irq() waits for a running handler to finish, so pxp_irq_handler(=
-)
-> cannot run or be delivered after it returns.  It also drops the devres
-> entry, so the later devres_release_all() does not free the IRQ a second
-> time.  The change is one call in each path and takes no lock that the
-> driver holds at this point.
->=20
-> Fixes: 51abcf7fdb70 ("media: imx-pxp: add i.MX Pixel Pipeline driver")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
-> ---
-> Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=3Dy, CONFIG_DEBUG_SHIRQ=3Dy) wi=
-th the
-> unmodified imx-pxp module and a stub platform device that supplies MMIO, =
-a
-> fake virq, a fake OF node and a fake clock; only the test environment was
-> modified.  The remove() window was widened with a kretprobe in the test
-> environment only; the driver source and the module under test were not
-> changed.  Unbinding the driver produces the report below in 3 of 3 boots
-> without this patch.  With the patch applied the same unbind gives no KASA=
-N
-> report and no warning in 2 of 2 boots, while the window was still widened
-> and the fake interrupt was still injected.  A reproducer is available
-> privately on request.
->=20
-> [   10.885267] kprobe_widen: [1] widening window after v4l2_m2m_release()=
- by 2000 ms on CPU 0
-> [   10.885363] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+=
-0x3b/0x60
-> [   10.885385] Read of size 1 at addr ffff88800c2ae230 by task sh/93
-> [   10.885450]  <IRQ>
-> [   10.885697]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
-> [   10.885742]  pxp_irq_handler+0xdc/0x2f0 [imx_pxp]
-> [   10.885959]  </IRQ>
-> [   10.886694] Allocated by task 81:
-> [   10.886748]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
-> [   10.886790]  pxp_probe+0x55e/0x7d0 [imx_pxp]
-> [   10.886989] Freed by task 93:
-> [   10.887040]  kfree+0x31f/0x500
-> [   10.887051]  pxp_remove+0xda/0xf0 [imx_pxp]
-> [   10.887163]  which belongs to the cache kmalloc-1k of size 1024
-> [   10.887172]  freed 1024-byte region [ffff88800c2ae000, ffff88800c2ae40=
-0)
->=20
->  drivers/media/platform/nxp/imx-pxp.c | 2 ++
->  1 file changed, 2 insertions(+)
->=20
-> diff --git a/drivers/media/platform/nxp/imx-pxp.c b/drivers/media/platfor=
-m/nxp/imx-pxp.c
-> index abad39d74..9d03311f1 100644
-> --- a/drivers/media/platform/nxp/imx-pxp.c
-> +++ b/drivers/media/platform/nxp/imx-pxp.c
-> @@ -1891,6 +1891,7 @@ static int pxp_probe(struct platform_device *pdev)
->  err_v4l2:
->  	v4l2_device_unregister(&dev->v4l2_dev);
->  err_clk:
-> +	devm_free_irq(&pdev->dev, platform_get_irq(pdev, 0), dev);
-
-This defeats the purpose of using devm_request_irq() in the first
-place.
-
->  	clk_disable_unprepare(dev->clk);
-> =20
->  	return ret;
-> @@ -1903,6 +1904,7 @@ static void pxp_remove(struct platform_device *pdev=
-)
->  	pxp_write(dev, HW_PXP_CTRL_SET, BM_PXP_CTRL_CLKGATE);
->  	pxp_write(dev, HW_PXP_CTRL_SET, BM_PXP_CTRL_SFTRST);
-> =20
-> +	devm_free_irq(&pdev->dev, platform_get_irq(pdev, 0), dev);
-
-I think it would be better to either call v4l2_m2m_init() before
-devm_reqest_irq() and register a call to v4l2_m2m_release() via
-devm_add_action_or_reset(), or clear the dev->m2m_dev pointer when
-m2m_dev is freed, with a NULL pointer check added to the interrupt
-handler.
-
-regards
-Philipp
+Cheers,
+Prabhakar
