@@ -1,60 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.105
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796948808;
-	b=HqI2lAJmRLhxdsWQlfnO8aUJgMpzeq0iXKZDpLomDv916a0MlKfaK9U1j1C4OLl+B0Dz
-	 +napgk9ZxvnDk/mgXqPkAC0PBon1s/PkHN7LzBkJG4BbmkoB8xMxJ5V8pN9BQuFsd0csf
-	 Wa5rLnHwhZv2ReVH8rT5PtVhkoIMLKn4vFi1y6YvYpPUffE+AX+iQ20xi/s672lLd8Jza
-	 heUu7wLZOP9N7yIn+davrWFOpQkjVSdqgn3rrWmQdNGuT4n5Zzhmd+ycG4auZgAZv8e0m
-	 Ae19pEdDGhm1EfBK/BuyqEnfXLwX2Scihd2W0SpdYpMg07dER7iqgR0aMVwZR2Z//6Q==
+	t=1796949051;
+	b=H2NucCv2l4zt0AWbPnIXUvWsyv7rE0HGbIRVwuNBsUJA7HTI38LNaPVJ1MePWhecF8qU
+	 jsxGtUaHWhE39Ys0yfAneaKIjPVRkM+V7Po1hA8CO+RS0SM8fwZUZdrotvZmgu3J6X8q1
+	 VrMina1WAGB+RXLW4PhGlpSL6oV3qDB2vVsn717JC5z6IzL1gezP+AHV+/JDOWJpTPz2F
+	 mhByr9wfdS5WPmo63eCZzK5GSl14/7TTJwX8bFNBsdTxUdDl+E154OnioyDq6cKm/yOCm
+	 TBmvbWbCSDgTx/xu3/rtiFDBXxe5uJVJ5sviRLCcBbrk8i42iLm2gz/u9gTr81alXYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796948808;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=mwP/tdIkTZeCzw8a+fp+w92YpsCw0BB9YrmGZpiPe2k=;
-	b=kGgRs1nlX7N8l0bQU7Ey4/vxV2uGe945bde6aW/+Fxp7+6bpkhzzff2Z9Li4vHzeL+TM
-	 0zqm/I21u/I1x3DaFpV4rGnVqmwMhA+7ADBPJUCcOJ7XU4E62Y9F2Wm+JwNdZP7nnvVJ/
-	 TGFvaBR0ddSraS9xWvK9WQX9/SFBj7jUzhbxsB6Cr9yx+Tq1DUQ00dEqwJyEIxDnEB9Qx
-	 p2YwZTQIaneLYliLk502E5fyLlwEKj12CYWoP0pd/GzcotJUZFC/PtyGkIYySPDJzOmNA
-	 1nIyX7EG5+fBfCuNrYVCYgQqH5uRUyUcq98Z3hV9gRQhY+cvBn03KJ5bkjZHTexXO2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796949051;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=weM/914c6nGU+GkH7/zj0Yxs4Or3pvWd3Li2BD2TWp8=;
+	b=wPNFZJNhxunpVCmjuo/1ZugHBh4MdJCld4qDQlmI4//XEHzhk+on4hqL0Zq5jNK6ECdJ
+	 wxAzllotko67C2vl8dSqW9Eu9myXY0BatgX3Kva0wJk6x3qTQOsPCYntcPAa8Ia+5mfLV
+	 UQhGmUkyyz6YOFM+aaOm9BdD6MD459yFvYVO13N6JPfjUGOaa5ZxDxXdVW6mPEuPQoT4Q
+	 lyv/Ef8D4sRiQk54ijPVDwUM22cIF0QnRYh0Tkul5+LuCF35jQ7mJ2/8FOkBiAbXKvE/k
+	 Dh0UUI06JcctQXlhWrZJTHwJPPAG6STL4rTd4rOqvJbv9EomBWCcYecjOIaKPBJ78jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxsw.ie;
-	spf=pass smtp.mailfrom=nxsw.ie;
-	dkim=pass header.d=nxsw.ie header.i=@nxsw.ie header.a=rsa-sha256 header.s=protonmail2 header.b=rUxHTPE8;
-	arc=none smtp.remote-ip=79.135.106.105
-Received: from mail-106105.protonmail.ch (mail-106105.protonmail.ch [79.135.106.105])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=djYtzq+P;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE772606A32F;
-	Fri, 11 Dec 2026 00:26:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE772606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nxsw.ie
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxsw.ie
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB3D606A325
+	for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 00:30:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBB3D606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxsw.ie header.i=@nxsw.ie header.a=rsa-sha256 header.s=protonmail2 header.b=rUxHTPE8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxsw.ie;
-	s=protonmail2; t=1796948804; x=1797208004;
-	bh=mwP/tdIkTZeCzw8a+fp+w92YpsCw0BB9YrmGZpiPe2k=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=rUxHTPE8lKdTrfEZgIiTdIkr2bbGhL90XC2GKdzaCes63WxdG49Xc56mLWZPe60Fa
-	 fZS06Dw74csseFjF38qrIsEuxrQojOsGBfoN0YACLqgxAFgoUMtrFiWNFvELZNGC9R
-	 4SrP7ncku9RwVfhSKFiK3Z29fSzeV6mYM465DzO/49KceLSXJwOQ20WKoqCUGoHxTX
-	 MuPjvG9WLAsgkD7e/VI5N39LaV4GkyLk390IWj+H1Xx5MtAN8I+KsX5qihTW8xbwTP
-	 mkkcjKDtdTAgGpynjC7V1GXldVcfYVM1cwvxjxEKinS7TS4Fa0tLCSt+sJ8kbIQY9I
-	 RYgQk37f16XNQ==
-Date: Fri, 11 Dec 2026 00:26:36 +0000
-To: Bryan O'Donoghue <bod@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Gourav Kumar <gourav.kumar@oss.qualcomm.com>, Vikash Garodia <vikash.garodia@oss.qualcomm.com>, Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, Abhinav Kumar <abhinav.kumar@linux.dev>, Mauro Carvalho Chehab <mchehab@kernel.org>, Stefan Schmidt <stefan.schmidt@linaro.org>, Hans Verkuil <hverkuil@kernel.org>, Vedang Nagar <quic_vnagar@quicinc.com>, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-From: Bryan O'Donoghue <bod@nxsw.ie>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 1/4] media: iris: Tear the core down when the firmware does not become ready
-Message-ID: <cbb2db67-457d-4c38-b200-b45c810d79f0@nxsw.ie>
-In-Reply-To: <496fadab-9751-4134-bfcc-d5ca1fcff655@linaro.org>
-References: <20261203-iris-core-open-error-fixes-v1-0-c932ddcee73a@oss.qualcomm.com> <20261203-iris-core-open-error-fixes-v1-1-c932ddcee73a@oss.qualcomm.com> <496fadab-9751-4134-bfcc-d5ca1fcff655@linaro.org>
-Feedback-ID: 54899767:user:proton
-X-Pm-Message-ID: ae9505a9cc386cfbd72cac29347b0d1dfe9f884e
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=djYtzq+P
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so3169725e9.2
+        for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 16:30:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796949049; x=1797553849; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=weM/914c6nGU+GkH7/zj0Yxs4Or3pvWd3Li2BD2TWp8=;
+        b=djYtzq+PMg1E8sb2FF4MoGzg2GVqu+ZxM7FMRTr7sBnOVMzFuCNdaRnQNGsv02/Y47
+         4yVuXnxWgR84x0DxAJkceq/jY74nDC0lz5nOr3+L444GC/RV/cWYpZHgJ6FP0WwH4H8J
+         08zyXfaXxuD4aN87ZJEJ6Ml55B0EAb9PcvkLXLSSJ2qxPjnFcSstZq4D3HZpFZt3UVb3
+         9j7NqSG3mv2fbp3PX6maeS4UTHhz3qBXXRLUfBqUOQBS2ym9raR88BsvUhRWhnoGhM2T
+         8cHD/Mw3J9Qr7JcAqCDmBFm8jQ5aDk3IwuMkdW3pGwXFodf+WkKnadi7gfhUCtPo7CuL
+         LFMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796949049; x=1797553849;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=weM/914c6nGU+GkH7/zj0Yxs4Or3pvWd3Li2BD2TWp8=;
+        b=FiNahsc2y5YGeJPt2EDtsSufN5pdWEwzP8tqkQQqi/aFjDSj16IUuPdnNap13+5Wyy
+         7QNbfjGpuHqJa/oC9KlgvbegMucafwBL17aRThzngxKRZs4JJq0zjvEROrkmMx/EM5lD
+         sRrGr41AAnbr3wFrbDAps1R88tQpGp0lW7TwraffG96tO5iRv/IVQ+YlV/QBIXZe8PTC
+         ySdZM/3B8vcMEnleYKUpuDmcIreq21LAsbxZec84S4Z0kqbO3z0G74XDUV29+rMWlptq
+         TH7FUS9r8+8Il7u4zWaVxjxZV0aVZ7J55QSb2C3th7kPc0kuEAWX0P/lEqQsUdY2egRA
+         fs7g==
+X-Gm-Message-State: APuU4Z8lORQfjwXnJzudcwA4mR8PKyo79sxsT9Vp5mKhN1kzOsWReY65
+	V/dDpmdqZLYPJlZS6NPLqpNMyK1tENqlxnrHeVxui75tQ0IaeElbvmnosfxIppe3z2k=
+X-Gm-Gg: AZFdTZeh7m53D50vty/TdZ6+CEo34QNgsAw/vJylqlVI3jyPdlbwA+IM3PLHL4X6+Wt
+	w58Xq4QgvIQn9nsGhwtgT4SWp7WW/fryJFFx8JucQPGj7hK9AmG741AuNgrJFf2NfsQtcgiNWAr
+	sp4vL2e/+wcTseXDe758MU0S+i+P9jD4bkQgVP0tr0Yqzc6/Vdc/BEE9NI43bYhvINr6fHr337K
+	64vD7UogbrCmtmBuCyssq2jI6uF+orBvWs48hnC6Y+kFxdZELyfPSv+/Y/VjqKXKW1bGJ6NwwK2
+	HYBzU56pxBygyJ3Wc9FdNhE9Al9VREdM5SSB0rBnLTLcGlkjD+gpSx1EbAz1hLcvfMbKV0o1Gar
+	1wREMXw3DQn1dWsrFbbM5mS6w+kMpV0CJQe4ZT9g2ynvXUFBnoacq3RMZMQcRqnH7ulNveY9nB7
+	sdxV2il5qrXFhdZkqxPZP4uRtcqismowlnGmZzEJFb8Uo5jnhDl9sA4gYItQJzTqi4AfcsslDKi
+	hShiOqlnCSGMpmiaxvpvjcNfrSyDo3YY5jETvLo2IWWIvvH8qR6IUrbdYJ1HDp5GUrJc9URz1t/
+	H6mmqPIIHaRpR08b4dnB1m1Xt3sAYQjia4NbCq48/11kMny3QNUuTM3tz0wiOg==
+X-Received: by 2002:a05:600c:5486:b0:4bb:81b2:c801 with SMTP id 5b1f17b1804b1-4bc27a34021mr17016715e9.20.1796949049315;
+        Thu, 10 Dec 2026 16:30:49 -0800 (PST)
+Received: from [192.168.0.167] ([51.37.173.20])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b366csm1808097f8f.16.2026.12.10.16.30.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 16:30:48 -0800 (PST)
+Message-ID: <b0b65929-7c1e-44c6-ad13-80ac64719c55@linaro.org>
+Date: Fri, 11 Dec 2026 00:30:47 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -64,105 +89,38 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/4] media: iris: Fix NULL dereference and leaks in the
+ iris_open error handling
+To: Gourav Kumar <gourav.kumar@oss.qualcomm.com>,
+ Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Stefan Schmidt <stefan.schmidt@linaro.org>,
+ Hans Verkuil <hverkuil@kernel.org>, Vedang Nagar <quic_vnagar@quicinc.com>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261203-iris-core-open-error-fixes-v1-0-c932ddcee73a@oss.qualcomm.com>
+ <20261203-iris-core-open-error-fixes-v1-2-c932ddcee73a@oss.qualcomm.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <20261203-iris-core-open-error-fixes-v1-2-c932ddcee73a@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 11/12/2026 00:18, Bryan O'Donoghue wrote:
-> On 11/12/2026 00:13, Bryan O'Donoghue wrote:
->> BTW it looks extremely dodgy to unlock the mutex resume and get lock the
->> mutex and then deinit.
->=20
-> Ah I mean this has to be wrong
->=20
-> {
->  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 int ret;
->=20
->  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ret =3D pm_runtime_resume_and=
-_get(core->dev);
->=20
->  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 mutex_lock(&core->lock);
->  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (core->state !=3D IRIS_COR=
-E_DEINIT) {
->  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 iris_fw_unload(core);
->=20
->  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 if (!ret)
->  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 iris_=
-vpu_power_off(core);
->=20
->  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 iris_hfi_queues_deinit(core);
->  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 core->state =3D IRIS_CORE_DEINIT;
->  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
->  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 mutex_unlock(&core->lock);
->=20
->  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (!ret)
->  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 pm_runtime_put_sync(core->dev);
-> }
->=20
-> static int iris_wait_for_system_response(struct iris_core *core)
-> {
->  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 int ret;
->=20
->  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (core->state =3D=3D IRIS_C=
-ORE_ERROR)
->  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 return -EIO;
->=20
->  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ret =3D wait_for_completion_t=
-imeout(&core->core_init_done,
->=20
-> msecs_to_jiffies(HW_RESPONSE_TIMEOUT_VALUE));
->  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (!ret) {
->  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 core->state =3D IRIS_CORE_ERROR;
->  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 return -ETIMEDOUT;
->  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
->=20
->  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return 0;
-> }
->=20
-> struct iris_core {
->  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 enum iris_core_state=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 state;
-> <snip>
->  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct mutex=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 lock; /* lock for core=20
-> related operations */
-> };
->=20
-> So... is core->state, the literal state variable for the whole core=20
-> protected by this mutex or not ?
->=20
-> This code looks pretty racy to me right now.
->=20
-> ---
-> bod
+On 03/12/2026 10:22, Gourav Kumar wrote:
+> The decoder instance init uses the format structures right after
+> allocating them, without checking for NULL, so a failed allocation
+> crashes when a decoder node is opened. The open error paths also leak
+> memory. If the instance init fails after the formats were allocated,
+> they are not freed. If adding the session fails, the control handler is
+> not freed.
 
-There should be _one_ state transition function whose job it is in life=20
-is to own the state transition and it should _require_ holding the lock.
-
-I realising I'm ranting but nonetheless we have
-
-- mutex_unlock(&core->mutex);
-- wait_for_system_response()
-   modifies the state for the system, no locking
-- deinit();
-   Takes the lock again, modifies the state
-
-?
-
-I realise its not specifically the bug you're fixing but it highlights=20
-some pretty broken locking here, your patch highlights it.
+Break up your NULL pointer checks and your error path fixes. Also nice 
+catch on the free() of NULL can't believe that code slipped in.
 
 ---
 bod
-
