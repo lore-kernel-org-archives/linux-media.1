@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796949051;
-	b=H2NucCv2l4zt0AWbPnIXUvWsyv7rE0HGbIRVwuNBsUJA7HTI38LNaPVJ1MePWhecF8qU
-	 jsxGtUaHWhE39Ys0yfAneaKIjPVRkM+V7Po1hA8CO+RS0SM8fwZUZdrotvZmgu3J6X8q1
-	 VrMina1WAGB+RXLW4PhGlpSL6oV3qDB2vVsn717JC5z6IzL1gezP+AHV+/JDOWJpTPz2F
-	 mhByr9wfdS5WPmo63eCZzK5GSl14/7TTJwX8bFNBsdTxUdDl+E154OnioyDq6cKm/yOCm
-	 TBmvbWbCSDgTx/xu3/rtiFDBXxe5uJVJ5sviRLCcBbrk8i42iLm2gz/u9gTr81alXYA==
+	t=1796949162;
+	b=pk8L3hjHIvdDHczwkPHo6r1qxPg00NVuMWKBzeVKOOiKSMSo0ZxFgmTtKOqWTKfF/1gi
+	 ydEEUp7oOHWRbs8mjeeKZVcXTMIhxTzeBKpVfVs6JRJwfMyx4v/hxWf+tfL5bAmPsBzme
+	 7d3+xQMQZHQvOMyxX8wE05i7Z1lLu9p2KLv3k809wDG97e3uEtkZmd5ZwRgnFSKuedDFc
+	 Lohnq7Tjp0ruo3R8Xz9JTrKAMmHD3+ZVhxnN+IFVf478MUmqCk3/ARXpQM08I8h3INc88
+	 8f8UJAU7BEEdhmKeI6hSRM+jm/dpPi5VjdewxPH0+jpxAdnD4P2Wm+Q6Vrm8xpEUi4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796949051;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796949162;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=weM/914c6nGU+GkH7/zj0Yxs4Or3pvWd3Li2BD2TWp8=;
-	b=wPNFZJNhxunpVCmjuo/1ZugHBh4MdJCld4qDQlmI4//XEHzhk+on4hqL0Zq5jNK6ECdJ
-	 wxAzllotko67C2vl8dSqW9Eu9myXY0BatgX3Kva0wJk6x3qTQOsPCYntcPAa8Ia+5mfLV
-	 UQhGmUkyyz6YOFM+aaOm9BdD6MD459yFvYVO13N6JPfjUGOaa5ZxDxXdVW6mPEuPQoT4Q
-	 lyv/Ef8D4sRiQk54ijPVDwUM22cIF0QnRYh0Tkul5+LuCF35jQ7mJ2/8FOkBiAbXKvE/k
-	 Dh0UUI06JcctQXlhWrZJTHwJPPAG6STL4rTd4rOqvJbv9EomBWCcYecjOIaKPBJ78jA==
+	bh=KwH/tpvDViKMG8FgMo8Z9Q/n0xcZVdVyTpOP57vAfsA=;
+	b=imhpXc6qcD8xJGNrjzpGsnRqBs8+gujzFXFi/eTQeXXO9Dqsb23Pw8XJOCYNVMRzX6hm
+	 Ras8SQgNkHlBM5RokA06pNs/zrbXuEuWd51JKBfM1d/MDbRgxJss4P6I0V3YCzw5wKxbi
+	 XLPZ1drEc4MDI5n3dcAjYRanPpPj9CUPVeTsib9fYeDrhZgcRhkG17jK3IUavTM/iZaSP
+	 RPdFS2fEGMLLfGUX+IfRs53ulrdRt5IZfw/PLFMPrpTqK8Rfxh3MP2Nu2+GaE2E44Vo16
+	 soTmifiIR/8ONGATfT7VgIpvKvqV03YbLHDDpflgKmdak7j1T1nSzMqDpFrb7y43y6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=djYtzq+P;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PpD9FoGx;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB3D606A325
-	for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 00:30:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBB3D606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83108606A325
+	for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 00:32:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83108606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=djYtzq+P
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so3169725e9.2
-        for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 16:30:50 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PpD9FoGx
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc2948c65dso1241125e9.3
+        for <linux-media@vger.kernel.org>; Thu, 10 Dec 2026 16:32:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796949049; x=1797553849; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796949161; x=1797553961; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:content-language
          :from:references:cc:to:subject:user-agent:mime-version:date
          :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=weM/914c6nGU+GkH7/zj0Yxs4Or3pvWd3Li2BD2TWp8=;
-        b=djYtzq+PMg1E8sb2FF4MoGzg2GVqu+ZxM7FMRTr7sBnOVMzFuCNdaRnQNGsv02/Y47
-         4yVuXnxWgR84x0DxAJkceq/jY74nDC0lz5nOr3+L444GC/RV/cWYpZHgJ6FP0WwH4H8J
-         08zyXfaXxuD4aN87ZJEJ6Ml55B0EAb9PcvkLXLSSJ2qxPjnFcSstZq4D3HZpFZt3UVb3
-         9j7NqSG3mv2fbp3PX6maeS4UTHhz3qBXXRLUfBqUOQBS2ym9raR88BsvUhRWhnoGhM2T
-         8cHD/Mw3J9Qr7JcAqCDmBFm8jQ5aDk3IwuMkdW3pGwXFodf+WkKnadi7gfhUCtPo7CuL
-         LFMw==
+        bh=KwH/tpvDViKMG8FgMo8Z9Q/n0xcZVdVyTpOP57vAfsA=;
+        b=PpD9FoGxKCHZq4z29BL40a6UBBwQCEfl6iZZA3reGN1qUe0IV8OUq+eAOOV9qZpkq4
+         fWapW2f8zcaxXapWi3wP2797iQKyYMQ4NoLFvZMTLZmfGgDH7oWCjS3ABldZQbs4TdVh
+         jLb/NQGmaHGLrFEnpWmRC2zK9YHoXv5d2sgZwFVU0Us8iQ20qay5Um8OIG9yHX/nyNXD
+         sgsJW9i7PC3nAN8alG1nckzrbKoj46t3wUB/eSrKcfzeXzw5/pegwR+APzJ+h3qXUe44
+         /mR7mOzBm13V/Rw2inmAwsdU1BjQ/TlEF8nk+DCPgBKdydcNUPL0DIFRahowTNHJcaTL
+         Ki3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796949049; x=1797553849;
+        d=1e100.net; s=20260707; t=1796949161; x=1797553961;
         h=content-transfer-encoding:content-type:in-reply-to:content-language
          :from:references:cc:to:subject:user-agent:mime-version:date
          :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=weM/914c6nGU+GkH7/zj0Yxs4Or3pvWd3Li2BD2TWp8=;
-        b=FiNahsc2y5YGeJPt2EDtsSufN5pdWEwzP8tqkQQqi/aFjDSj16IUuPdnNap13+5Wyy
-         7QNbfjGpuHqJa/oC9KlgvbegMucafwBL17aRThzngxKRZs4JJq0zjvEROrkmMx/EM5lD
-         sRrGr41AAnbr3wFrbDAps1R88tQpGp0lW7TwraffG96tO5iRv/IVQ+YlV/QBIXZe8PTC
-         ySdZM/3B8vcMEnleYKUpuDmcIreq21LAsbxZec84S4Z0kqbO3z0G74XDUV29+rMWlptq
-         TH7FUS9r8+8Il7u4zWaVxjxZV0aVZ7J55QSb2C3th7kPc0kuEAWX0P/lEqQsUdY2egRA
-         fs7g==
-X-Gm-Message-State: APuU4Z8lORQfjwXnJzudcwA4mR8PKyo79sxsT9Vp5mKhN1kzOsWReY65
-	V/dDpmdqZLYPJlZS6NPLqpNMyK1tENqlxnrHeVxui75tQ0IaeElbvmnosfxIppe3z2k=
-X-Gm-Gg: AZFdTZeh7m53D50vty/TdZ6+CEo34QNgsAw/vJylqlVI3jyPdlbwA+IM3PLHL4X6+Wt
-	w58Xq4QgvIQn9nsGhwtgT4SWp7WW/fryJFFx8JucQPGj7hK9AmG741AuNgrJFf2NfsQtcgiNWAr
-	sp4vL2e/+wcTseXDe758MU0S+i+P9jD4bkQgVP0tr0Yqzc6/Vdc/BEE9NI43bYhvINr6fHr337K
-	64vD7UogbrCmtmBuCyssq2jI6uF+orBvWs48hnC6Y+kFxdZELyfPSv+/Y/VjqKXKW1bGJ6NwwK2
-	HYBzU56pxBygyJ3Wc9FdNhE9Al9VREdM5SSB0rBnLTLcGlkjD+gpSx1EbAz1hLcvfMbKV0o1Gar
-	1wREMXw3DQn1dWsrFbbM5mS6w+kMpV0CJQe4ZT9g2ynvXUFBnoacq3RMZMQcRqnH7ulNveY9nB7
-	sdxV2il5qrXFhdZkqxPZP4uRtcqismowlnGmZzEJFb8Uo5jnhDl9sA4gYItQJzTqi4AfcsslDKi
-	hShiOqlnCSGMpmiaxvpvjcNfrSyDo3YY5jETvLo2IWWIvvH8qR6IUrbdYJ1HDp5GUrJc9URz1t/
-	H6mmqPIIHaRpR08b4dnB1m1Xt3sAYQjia4NbCq48/11kMny3QNUuTM3tz0wiOg==
-X-Received: by 2002:a05:600c:5486:b0:4bb:81b2:c801 with SMTP id 5b1f17b1804b1-4bc27a34021mr17016715e9.20.1796949049315;
-        Thu, 10 Dec 2026 16:30:49 -0800 (PST)
+        bh=KwH/tpvDViKMG8FgMo8Z9Q/n0xcZVdVyTpOP57vAfsA=;
+        b=UGipVl4IZLCpdKs6g62EIT+QV0Q+yVdoXBxkZ2uFrbiOpHC4WqgH+B8RVdl9pHYAtg
+         mZBSQ0avUKHuRI8khhAO1xOPIzckbOOKRQolAiTTZAlPlu6YAc/GypfgNILS7acO5n3O
+         JZ9NH6AMQ7wD73bGTT2nuVmKM6etYvueRX7+8sjVByTrpSH8odTanJy1yDnQXeMGlX0F
+         1yoJ8WBWAo6C70h+uzQMtJ3J1tY8DwIA4uhDeORUnurN4Efl2hOHwVuhbLtSiSQDgEHf
+         yh94k6DGd4H1/qzhZUMrr2npk3seLY0bUFm0wkgE1jN7qkrMD+wmmtTrl6g2t2UKefCp
+         xRFA==
+X-Gm-Message-State: APuU4Z81RrJ4jizFUt/S4Xh634b0nRBnTXE0CjlAG3usRihTHOyHOiEV
+	ifHlamlmlcNMVa6gfaPQoFlXCm1aUfM+hT3bqQjPp9LRqhEJqABAuAqoCHzqMUmfZSU=
+X-Gm-Gg: AZFdTZd6vNukNdDjV77xlgAZ0+hKiwXU547oojSHLmxCTvaKLrFThjzaep1S71IESmN
+	6lydpQdyOca9Ukz9eDPnYfZ4evKoqsVhQ4U/fVFlgJh4KVJEBUuS0BepqqFx3ukJHGeLPrCNYoW
+	YyCu5nJ+oFcdzxQwHKqsIUuc5KL86Lz12WFpNBiYWZU1aUoyqunG1J5wrTpChlmWIZ4rOSRYZYU
+	QyZQ1Z/FwHfCV0Ny/V/0r7tIqLbjsAbI3xs9AuPfI+rOttEPN6I/wm6v38Qvus70Hvveu4IWvnP
+	C95AhdI0hjZPNNm9xfOz0zInEnGUZ08NKx44zQSiCdz7QsgvMiglMttHEi/eGdpkooOX+rugp2+
+	/62P6wZdD40rVR+yZ9oBQ86V6c1/J9iOYR9I1OuF6eEByqgTufROco/STWEfuU5kqJWKjDqAASU
+	jTSqujw32tbw9M2HXg3v36wI9a9t3WIEMIUCg4BuLcHkZCYXrS69TpwqdPXsGRbZ+QlqzajazZQ
+	+QWGqI0Wlj2Z3S0/yIDdQvCNFdfeX2RroNWMTvjhUykJ+knNKLkcieIn0yDUmEXtln+ZH6eM1Iv
+	IENxzAx0Clc6YOqO8pnCH3DW7mv/i40rAWzI+DMJ
+X-Received: by 2002:a05:600d:11a:b0:4bc:2528:e971 with SMTP id 5b1f17b1804b1-4bc279fd684mr12080785e9.11.1796949160838;
+        Thu, 10 Dec 2026 16:32:40 -0800 (PST)
 Received: from [192.168.0.167] ([51.37.173.20])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b366csm1808097f8f.16.2026.12.10.16.30.47
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a0e290sm13771185e9.0.2026.12.10.16.32.39
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 16:30:48 -0800 (PST)
-Message-ID: <b0b65929-7c1e-44c6-ad13-80ac64719c55@linaro.org>
-Date: Fri, 11 Dec 2026 00:30:47 +0000
+        Thu, 10 Dec 2026 16:32:40 -0800 (PST)
+Message-ID: <3f01185e-90d2-4dc7-8cd3-4db849a12a89@linaro.org>
+Date: Fri, 11 Dec 2026 00:32:38 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -90,8 +90,8 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/4] media: iris: Fix NULL dereference and leaks in the
- iris_open error handling
+Subject: Re: [PATCH 3/4] media: iris: Return the real error when the m2m setup
+ in iris_open fails
 To: Gourav Kumar <gourav.kumar@oss.qualcomm.com>,
  Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
  Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
@@ -104,23 +104,24 @@ To: Gourav Kumar <gourav.kumar@oss.qualcomm.com>,
 Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
 References: <20261203-iris-core-open-error-fixes-v1-0-c932ddcee73a@oss.qualcomm.com>
- <20261203-iris-core-open-error-fixes-v1-2-c932ddcee73a@oss.qualcomm.com>
+ <20261203-iris-core-open-error-fixes-v1-3-c932ddcee73a@oss.qualcomm.com>
 From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
 Content-Language: en-GB
-In-Reply-To: <20261203-iris-core-open-error-fixes-v1-2-c932ddcee73a@oss.qualcomm.com>
+In-Reply-To: <20261203-iris-core-open-error-fixes-v1-3-c932ddcee73a@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 03/12/2026 10:22, Gourav Kumar wrote:
-> The decoder instance init uses the format structures right after
-> allocating them, without checking for NULL, so a failed allocation
-> crashes when a decoder node is opened. The open error paths also leak
-> memory. If the instance init fails after the formats were allocated,
-> they are not freed. If adding the session fails, the control handler is
-> not freed.
-
-Break up your NULL pointer checks and your error path fixes. Also nice 
-catch on the free() of NULL can't believe that code slipped in.
-
----
-bod
+> Creating the m2m device and context returns an ERR_PTR() carrying the
+> reason for the failure, but open replaces it with -EINVAL. User space
+> therefore cannot tell an out-of-memory condition from an invalid
+> request, and may treat a transient failure as a programming error.
+> 
+> Neither function returns NULL, so use IS_ERR() instead of
+> IS_ERR_OR_NULL() and return the error from the pointer.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: fa186c97e3d2 ("media: iris: implement iris v4l2 file ops")
+> Signed-off-by: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
+> ---
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
