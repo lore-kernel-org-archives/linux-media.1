@@ -1,91 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996460;
-	b=aokdYxTqNTNVIanhnNWZTJX2hL8AvWk61bCoWYzOhN84oBXdGU5Jo0dWWy6Dj+6/HqCU
-	 ikAqJiZMxM+wJbYdHaeWNBLckzDoJFRGdJisz/zgUKpUThKCN8oHPlNWywl4ReXsrZsmZ
-	 AOL48WQ5QwHMR1RfLWL0kFr+v3nRT7/Sj6d4QnujEbKT2NPrSiVGjut5dUdJOgUo6XpQw
-	 rkr7tuNvsllRrakOPOj2eVDZ87LUFmK+BL61GI3WsHwqd0xBGODP+BDGof/OsWR1ZImsc
-	 Vdr1Rv0dJIYXdcHcMquD7fzmm7vin2cBLoiDWWHW+TnzG0oVjSywjT+LeqKdfuuTNTA==
+	t=1796997152;
+	b=ECXgHnrp6NVQN/H6bdD48SEJ5QUGs8uuBJnPkEtCYUdmFT9wHWUrLRzjvnhb/fVgb1at
+	 hFvvxgGvuOuLFLUGqio1QcJ14EHnOHJ8Z4ny1oHW9icQzyIGPt8uzSZYP6+siFLjTqE+A
+	 wFVC9bqBi7wZXkYo6e1/70uwoTTN0CLP94Grjmj6bhDAjhMdsF3Vmv7B2CtbAcDV2MyMN
+	 AXaLZb2aGnBVF+DHMa4ZH3lN2EszBZ8Gi2yzmQDxsXzq91BjKVse5psCGhhspVVyzugyQ
+	 jLi5Mg/6piK/eGlkRoOSqu23/ggIPtDk2Qdy52Wr19n9/Aie5bhXLowSb70sZXBNDUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996460;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=wFDS8IHvTjvrQur5Gw6DLU3xwLaJDxffSY0UtpBe/ts=;
-	b=AQigrG3rVJp7/Qiq1GRkwQw69Pirj4LRgD4d7cpCTh1S5ySbLrgeK26m9yunDA1DzUzS
-	 ty9fq28tYo/3vhZkS7UrgRiRH9e6SFPLk8QO3pJ8rVB99vABh/1SXxsz0jlY7YD7KmLet
-	 /WXpjvwiXJYQ8oGZCiQkBFak/lEHYDAoa/LUKl5nkn81Qgj7tR2wgA/3LealAXRDudXl7
-	 oGG1F7lPhhVdSVU+kGGHz1fpAaLKHvJfUhDfZXdWgTUrGMIxbzuHtHBkkj5ZXgdO14JFt
-	 uz4om0O33XMJRO9vNljQ99636tN4zWSbDl0M8Ln7Cbjzk+W8yIY1GDtu2+rjDQDmSeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997152;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=j6F1HBz0LRrFFKkhBfspk4J4X4HW63vQ4sFTBdXLKL8=;
+	b=SqX02IdNvy2Nk47sK9MCIcTAL3DxqtC3EGVP/7Z+sShSNRRxEEwALuf2Yx8vNQXA4RMb
+	 AertvnFoZLtJqS1r7q0QRUEsfydkuRWgsgD1pydial4T503RcuFlX2OMGeIYTGkVNIvL/
+	 iwixQF6XqpPf0mMDsYFOtDHRrr1RuFRFLj5d6xasW+T/yYjfJ4eDK8+7hXN3DnhF8HY0n
+	 u3WBPFvztn0G/EyIh+VkTU20AdQYtb8pTX+N+JvJg5HqjCRp+SqGnFsvfrs7vCTNQXS9z
+	 CTf5iF5RYxg2FTVjr+dMwwb5k0VVzukN4AEk+MeAbn7c4vI1UbsfDgXA1lPSWKJ7Jcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="A8lzFX/k";
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=aDT8ECBL;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66924606A339
-	for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 13:41:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66924606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCFBA606A327;
+	Fri, 11 Dec 2026 13:52:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCFBA606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A8lzFX/k
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c559cc3d4a9so148983866b.3
-        for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 05:41:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796996459; x=1797601259; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wFDS8IHvTjvrQur5Gw6DLU3xwLaJDxffSY0UtpBe/ts=;
-        b=A8lzFX/k+vcZ+b7y/UBL6qJcXS2fWyd5rDX6c/mbkrjMWyFWn3ZDvX1TJOSxIsoqse
-         h+Je09qRmwSWFikRRhXnkCmMX+RqJKgkrq1MhxF4zf1SOTyRctYscrtLiK4Q4Cz8q8uq
-         bmkJ4ssentmaUm/hcdZNX1iKu6jBgzEMPbdCIbyZUC3RHT3AJikJpeh/s62g/uA7eGK1
-         MXa7k8b5amlPh5ypWSQYetxB3gf4Hc6vGnNBBxJZJrvYWENFkMmalX93CnxCBqdBbklT
-         uCI3QPt39w9h7qDL6mL2c+MtZLVZ8qjP3k4rvMZxlPNynx68k7ECyYllTQDHhJhOEy4j
-         psJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796996459; x=1797601259;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wFDS8IHvTjvrQur5Gw6DLU3xwLaJDxffSY0UtpBe/ts=;
-        b=rYgJg0V8UCocpQvuDOPsoDCsJjeGpqrfB0aBAzPpxiZdIb/Izvb0h5x1XTJCeI0scQ
-         3IEOf8zfOlW/fUIzPe7eOv0fP94pjxrl45nAAy2PPMPpJRkBAIYIeGW/QhWzZvUDfD29
-         nWZ4PzYEKv/UXyNZZzVDybxaLew7fSo77tvEDTpNSNv82yJlrk3h26YfWPKqIPh5Hsgj
-         aF12YFWNNiFLWoQc1VPFOypgIoh6mAYzCTApa8UGlEqtjGJBip4OgoZKOMDr+nCV3RMG
-         +MmFkgXnt9YVRX2jlHksyveHfUzl9In0Dos97iLnHssbBnkkpN8a1S+Ttc5MHTp7PaYA
-         X7ow==
-X-Gm-Message-State: AB4q+uEtr5IBVZQKU53pQNrQAFznNIB7Lu41xJSXIbPwt2DV3eIuWYY8
-	VaIsO2DEECaNHiEsuvovK0D3piFeuTueugGOhuNcOLmMotmZw4S0u2HL
-X-Gm-Gg: AZFdTZcbn+kN1OKiDZDAmIdNdfIH2ZoSxlKiGhfHjuu5GGoH/YN22lv1CrvOgJm4B7+
-	e2umnO2qQM8Ijl8ekhYaYpXOcJ7luBpHDlFwd9Pa59r3kq/3aHst6BJaMfKnoynxlI7w1p0NojO
-	v9TdAhqP4LgN/Cwo1PlT/GkAhLPOfvXKgBc9fKYcm1cGwITvKnBnJ5vC63G9wRUa8Pv/YDLWklk
-	4ih0rLCu9OCnZ4y6/2uolx9Qn6zjyZ3j+tI/xNc6tQwWoWtA8Tew7Co/VfwZDd7IWQr3V1riizO
-	Nq3TI78Jbwkb4AC79v5xWj51m/Ia0cUY1wct/koL1IEEg5dTE8KEYBFpwlcQbrbA8nd3I+rZHn1
-	qDSvF6o+i67HOa88ux1k7ynRmFqeV6+3BpeSVjLXv6ZufGzZDTx8mfZ/4/eeW6gFJbDrUBo6XGp
-	Bc5svppel5wXYpDpSQRjbNB88ksRBWwJpXIKe/6WcbUYTNTCeWJtn+xaHz/siniwfGFZEkRZ25k
-	PPTItCRaJTwdbHNv7tHxq+uJdnpHT7KRQf6PIvMUrJ3hRwzUNYEwrXuRrfgk3jjQURtSAFKo378
-	uUhJCjKx8tKxg7RBDqzitEWfcP4LhfcIG4kR4qmOjH6nvBkdazm3H5f4dHQq+MdfVWrI44kYiND
-	FKFrMyEvyeA==
-X-Received: by 2002:a17:907:3e8a:b0:c55:8c17:377f with SMTP id a640c23a62f3a-c55d11b28a0mr196453166b.26.1796996458494;
-        Fri, 11 Dec 2026 05:40:58 -0800 (PST)
-Received: from xeon ([188.163.112.48])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d06564c1sm84201566b.3.2026.12.11.05.40.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 05:40:57 -0800 (PST)
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Daniel Scally <dan.scally@ideasonboard.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v1 RESEND] media: i2c: ov5693: Implement PLL configuration
-Date: Fri, 11 Dec 2026 15:40:49 +0200
-Message-ID: <20261211134049.164951-1-clamor95@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=aDT8ECBL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796997149;
+	bh=G+xfVRE1nRUFQklEC91ULVNvTNwTTzrix/Kk4EUloUk=;
+	h=From:Subject:Date:To:Cc:From;
+	b=aDT8ECBLB/1DZXv7jmMhhKzVucfRm262dTPfb77rfCDwt359BWn2ZWxUmHGnGEZfl
+	 QORdEZU/8fqGZt6MyBHkYsGsmH2cFyqeC8LGzHqy6InP06l8DldD8eyjm6K0SA/xIO
+	 iZC23B8ftCszVxzWgB1j5pFnQN7yvym7sLKWqgXTcLxenrrkrVFzgKluIP1ZzjlVra
+	 E1J38eeIBZZieWWlYi2nVMDYsJz5Tm1OiXx8GniFFjfEI1UsldqpQkCnrwVjG9QhTy
+	 qprjQNPHEfbfAF+7bMpuxCoPya92/dBOF2Ud854LBXI7PV89nU46U5g0Ket4WJKCSv
+	 dqe9FdIiOm3+Q==
+Received: from [192.168.0.15] (unknown [100.64.0.170])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: detlev)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id A002617E0564;
+	Fri, 11 Dec 2026 14:52:27 +0100 (CET)
+From: Detlev Casanova <detlev.casanova@collabora.com>
+Subject: [PATCH v6 0/8] v4l2: Add tracing for stateless codecs
+Date: Fri, 11 Dec 2026 08:52:20 -0500
+Message-Id: <20261211-v4l2-add-ftrace-v6-0-6204ba8e0db8@collabora.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -95,412 +63,201 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23RwU7DMAwG4FepciYocdKk7Yn3QBycxGFBWwtpF
+ 4GmvTvphhhiPVqyP1u/T2ymnGhmQ3NimUqa0zTWwjw0zO9wfCWeQq0ZCDDCiI4XvQeOIfC4ZPT
+ EkbwhG41A41mdes8U0+dFfH651vPRvZFfVmbt2KV5mfLXZWWBte9Hl+JOL8AF721rKEQL6OWTn
+ /Z7dFPGRz8d2LqhqF9DSmjvDVUNGWRwulMWKGwZ+q9h7w1dDdBSddr2QkDcMtqbARtJlbYaGqn
+ tDBqjWvxvnK9xZfo41j8s1wxvbxiajZhCGuPEsR4VPaFT0A/FrCk7nIlX9pCWoRHCWgDXgZTRO
+ qVjiCCdJIO9V6B7a5QihL7ecP4G9ItGshMCAAA=
+X-Change-ID: 20260608-v4l2-add-ftrace-aec6e7f60a6c
+To: Daniel Almeida <daniel.almeida@collabora.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Heiko Stuebner <heiko@sntech.de>, 
+ Tomasz Figa <tfiga@chromium.org>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: Detlev Casanova <detlev.casanova@collabora.com>, kernel@collabora.com, 
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+ linux-trace-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org
+X-Mailer: b4 0.15.2
 
-Currently, the ov5693 driver hardcodes PLL register values in the global
-register sequence and assumes a fixed 19.2 MHz XVCLK input, resulting in
-hardcoded link frequency (419.2 MHz) and pixel rate (167.68 MHz) values.
+Hi !
 
-Add dynamic PLL configuration support for multiple XVCLK frequencies
-(6 MHz, 13.5 MHz, 19.2 MHz, 24 MHz, and 27 MHz) by:
-- Introducing a PLL configuration table and ov5693_pll_configure() to
-  program PLL1 and PLL2 dividers and multipliers during sensor init.
-- Dynamically deriving the default link frequency and pixel rate from
-  the selected PLL1 clock rate rather than relying on static defines.
-- Updating VTS, frame interval, and V4L2 control initialization to use
-  the calculated pixel rate and link frequency.
-- Fetching XVCLK earlier in probe via devm_v4l2_sensor_clk_get() with a
-  NULL connection ID to support standard DT clock lookups before checking
-  the hardware configuration.
+This patchset aims to improve codec event tracing in v4l2.
 
-The new 19.2 MHz XVCLK link frequency and pixel rate calculations match
-the original hardcoded values.
+The traces added in visl by Daniel Almeida are moved to the global trace
+events.
+They are adapted to trace each field separately and not just the
+whole struct so that userspace can filter on different fields and
+libraries like libtracefs and libtraceevent can be used to list the
+fields instead of parsing the trace printk's.
 
-Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+The trace event templates are also reworked to avoid long lines, but
+quoted string splits are kept as they don't cut words.
+
+A client_id field is also added to each trace event, helping userspace
+track different decoding sessions (contexts). It matches the
+v4l2-client-id value exposed in the fdinfo of the corresponding file
+descriptor.
+
+This series is based on the v4l2 fdinfo series [2], which provides the
+client_id.
+
+Also for better tracking, stream on and stream off events are added as
+well as HW run and HW done events to track decoder core usage.
+
+The main focus is to be able to generate perfetto traces to show VPU usage,
+a perfetto producer using this can be found at [1].
+Other controls can be traced later as well, this patch set only focuses on
+mem2mem type drivers.
+
+checkpatch.pl --strict reports alignment issues in the trace headers,
+they are intentional. No other warnings should be reported.
+
+[1]:
+https://gitlab.collabora.com/detlev/v4l2-perfetto.git
+[2]:
+https://lore.kernel.org/all/20261208-v4l2-add-fdinfo-v6-0-f73e7cd756ba@collabora.com/
+
+Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
 ---
-Tested on Nvidia Tegra Note 7 and ASUS Transformer TF701T, Tegra 4 devices
-where this sensor is used in the rear position.
----
- drivers/media/i2c/ov5693.c | 194 ++++++++++++++++++++++++++++---------
- 1 file changed, 150 insertions(+), 44 deletions(-)
+Changes in v6:
+- Move TRACE_SYSTEM outside of the include guard in v4l2_controls.h
+- Fix the HEVC SPS flags in visl.rst
+- Keep the v4l2_controls print formats parsable by libtraceevent:
+- Add the HEVC ext SPS short/long term RPS pointers to union v4l2_ctrl_ptr
+- Trace all elements of the HEVC slice params and AV1 tile group entry
+  dynamic array controls
+- Trace controls before copying them back to userspace, so that a
+  new_to_user() failure doesn't skip tracing applied values
+- visl: Drop the control lookups only used by the removed traces
+- Emit stream on/off events from vb2 when queues actually start or stop
+  streaming, instead of in the STREAMON/STREAMOFF ioctls, to cover file
+  close and read()/write() and avoid duplicate or unpaired events
+- Link to v5: https://patch.msgid.link/20261208-v4l2-add-ftrace-v5-0-4ae586a6635a@collabora.com
 
-diff --git a/drivers/media/i2c/ov5693.c b/drivers/media/i2c/ov5693.c
-index 56599f9ca74ba..1a5647c7b764c 100644
---- a/drivers/media/i2c/ov5693.c
-+++ b/drivers/media/i2c/ov5693.c
-@@ -17,6 +17,7 @@
- #include <linux/delay.h>
- #include <linux/device.h>
- #include <linux/i2c.h>
-+#include <linux/math64.h>
- #include <linux/module.h>
- #include <linux/pm_runtime.h>
- #include <linux/regulator/consumer.h>
-@@ -44,6 +45,21 @@
- /* Yes, this is right. The datasheet for the OV5693 gives its ID as 0x5690 */
- #define OV5693_CHIP_ID				0x5690
- 
-+#define OV5693_PLL2_PRE_DIV_REG			CCI_REG8(0x3098)
-+#define OV5693_PLL2_MULT_REG			CCI_REG8(0x3099)
-+#define OV5693_PLL2_SYS_DIV_REG			CCI_REG8(0x309a)
-+#define OV5693_PLL2_SYS_DIV_DEFAULT		2
-+#define OV5693_PLL2_DIV_REG			CCI_REG8(0x309b)
-+#define OV5693_PLL2_DIV_DEFAULT			1
-+
-+#define OV5693_PLL1_MULT_REG			CCI_REG8(0x30b3)
-+#define OV5693_PLL1_PRE_DIV_REG			CCI_REG8(0x30b4)
-+#define OV5693_PLL1_PIX_DIV_REG			CCI_REG8(0x30b5)
-+#define OV5693_PLL1_PIX_DIV_8			4
-+#define OV5693_PLL1_PIX_DIV_10			5
-+#define OV5693_PLL1_SYS_DIV_REG			CCI_REG8(0x30b6)
-+#define OV5693_PLL1_SYS_DIV_DEFAULT		1
-+
- /* Exposure */
- #define OV5693_EXPOSURE_CTRL_REG		CCI_REG24(0x3500)
- #define OV5693_EXPOSURE_CTRL_MASK		GENMASK(19, 4)
-@@ -114,6 +130,7 @@
- #define OV5693_ACTIVE_START_TOP			6
- #define OV5693_MIN_CROP_WIDTH			2
- #define OV5693_MIN_CROP_HEIGHT			2
-+#define OV5693_DATA_DEPTH_RAW10			10
- 
- /* Test Pattern */
- #define OV5693_TEST_PATTERN_REG			CCI_REG8(0x5e00)
-@@ -122,11 +139,6 @@
- #define OV5693_TEST_PATTERN_RANDOM		0x01
- #define OV5693_TEST_PATTERN_BARS		0x00
- 
--/* System Frequencies */
--#define OV5693_XVCLK_FREQ			19200000
--#define OV5693_LINK_FREQ_419_2MHZ		419200000
--#define OV5693_PIXEL_RATE			167680000
--
- #define to_ov5693_sensor(x) container_of(x, struct ov5693_device, sd)
- 
- static const char * const ov5693_supply_names[] = {
-@@ -137,6 +149,14 @@ static const char * const ov5693_supply_names[] = {
- 
- #define OV5693_NUM_SUPPLIES	ARRAY_SIZE(ov5693_supply_names)
- 
-+struct ov5693_pll {
-+	u64 xvclk_rate;
-+	u8 pll1_pre_div;
-+	u8 pll1_mult;
-+	u8 pll2_pre_div;
-+	u8 pll2_mult;
-+};
-+
- struct ov5693_device {
- 	struct device *dev;
- 	struct regmap *regmap;
-@@ -147,7 +167,11 @@ struct ov5693_device {
- 	struct gpio_desc *reset;
- 	struct gpio_desc *powerdown;
- 	struct regulator_bulk_data supplies[OV5693_NUM_SUPPLIES];
-+
- 	struct clk *xvclk;
-+	const struct ov5693_pll *pll;
-+	u64 pixel_rate;
-+	s64 default_link_freq;
- 
- 	/* Gate the MIPI clock lane when idle (CSI-2 non-continuous clock) */
- 	bool clock_ncont;
-@@ -180,24 +204,40 @@ struct ov5693_device {
- 	} ctrls;
- };
- 
-+static const struct ov5693_pll ov5693_pll[] = {
-+	{
-+		.xvclk_rate = 6000000,
-+		.pll1_pre_div = 1, .pll1_mult = 134,
-+		.pll2_pre_div = 1, .pll2_mult = 20,
-+	}, {
-+		.xvclk_rate = 13500000,
-+		.pll1_pre_div = 2, .pll1_mult = 121,
-+		.pll2_pre_div = 3, .pll2_mult = 18,
-+	}, {
-+		.xvclk_rate = 19200000,
-+		.pll1_pre_div = 3, .pll1_mult = 131,
-+		.pll2_pre_div = 2, .pll2_mult = 25,
-+	}, {
-+		.xvclk_rate = 24000000,
-+		.pll1_pre_div = 3, .pll1_mult = 100,
-+		.pll2_pre_div = 3, .pll2_mult = 30,
-+	}, {
-+		.xvclk_rate = 27000000,
-+		.pll1_pre_div = 3, .pll1_mult = 89,
-+		.pll2_pre_div = 3, .pll2_mult = 27,
-+	},
-+};
-+
- static const struct cci_reg_sequence ov5693_global_regs[] = {
- 	{CCI_REG8(0x3016), 0xf0},
- 	{CCI_REG8(0x3017), 0xf0},
- 	{CCI_REG8(0x3018), 0xf0},
- 	{CCI_REG8(0x3022), 0x01},
- 	{CCI_REG8(0x3028), 0x44},
--	{CCI_REG8(0x3098), 0x02},
--	{CCI_REG8(0x3099), 0x19},
--	{CCI_REG8(0x309a), 0x02},
--	{CCI_REG8(0x309b), 0x01},
- 	{CCI_REG8(0x309c), 0x00},
- 	{CCI_REG8(0x30a0), 0xd2},
- 	{CCI_REG8(0x30a2), 0x01},
- 	{CCI_REG8(0x30b2), 0x00},
--	{CCI_REG8(0x30b3), 0x83},
--	{CCI_REG8(0x30b4), 0x03},
--	{CCI_REG8(0x30b5), 0x04},
--	{CCI_REG8(0x30b6), 0x01},
- 	{CCI_REG8(0x3080), 0x01},
- 	{CCI_REG8(0x3104), 0x21},
- 	{CCI_REG8(0x3106), 0x00},
-@@ -340,10 +380,6 @@ static const struct v4l2_mbus_framefmt ov5693_default_fmt = {
- 	.code = MEDIA_BUS_FMT_SBGGR10_1X10,
- };
- 
--static const s64 link_freq_menu_items[] = {
--	OV5693_LINK_FREQ_419_2MHZ
--};
--
- static const char * const ov5693_test_pattern_menu[] = {
- 	"Disabled",
- 	"Random Data",
-@@ -557,6 +593,32 @@ static const struct v4l2_ctrl_ops ov5693_ctrl_ops = {
- 
- /* System Control Functions */
- 
-+static int ov5693_pll_configure(struct ov5693_device *ov5693)
-+{
-+	const struct ov5693_pll *pll = ov5693->pll;
-+	int ret = 0;
-+
-+	/* PLL2 */
-+	cci_write(ov5693->regmap, OV5693_PLL2_PRE_DIV_REG, pll->pll2_pre_div,
-+		  &ret);
-+	cci_write(ov5693->regmap, OV5693_PLL2_MULT_REG, pll->pll2_mult, &ret);
-+	cci_write(ov5693->regmap, OV5693_PLL2_SYS_DIV_REG,
-+		  OV5693_PLL2_SYS_DIV_DEFAULT, &ret);
-+	cci_write(ov5693->regmap, OV5693_PLL2_DIV_REG, OV5693_PLL2_DIV_DEFAULT,
-+		  &ret);
-+
-+	/* PLL1 */
-+	cci_write(ov5693->regmap, OV5693_PLL1_MULT_REG, pll->pll1_mult, &ret);
-+	cci_write(ov5693->regmap, OV5693_PLL1_PRE_DIV_REG, pll->pll1_pre_div,
-+		  &ret);
-+	cci_write(ov5693->regmap, OV5693_PLL1_PIX_DIV_REG,
-+		  OV5693_PLL1_PIX_DIV_8, &ret);
-+	cci_write(ov5693->regmap, OV5693_PLL1_SYS_DIV_REG,
-+		  OV5693_PLL1_SYS_DIV_DEFAULT, &ret);
-+
-+	return ret;
-+}
-+
- static int ov5693_mode_configure(struct ov5693_device *ov5693)
- {
- 	const struct ov5693_mode *mode = &ov5693->mode;
-@@ -657,6 +719,11 @@ static int ov5693_sensor_init(struct ov5693_device *ov5693)
- 		return dev_err_probe(ov5693->dev, ret,
- 				     "software reset error\n");
- 
-+	ret = ov5693_pll_configure(ov5693);
-+	if (ret)
-+		return dev_err_probe(ov5693->dev, ret,
-+				     "PLL configure error\n");
-+
- 	ret = cci_multi_reg_write(ov5693->regmap, ov5693_global_regs,
- 				  ARRAY_SIZE(ov5693_global_regs), NULL);
- 	if (ret)
-@@ -771,7 +838,7 @@ static int ov5693_detect(struct ov5693_device *ov5693)
- 
- /* V4L2 Framework callbacks */
- 
--static unsigned int __ov5693_calc_vts(u32 height)
-+static unsigned int __ov5693_calc_vts(struct ov5693_device *ov5693, u32 height)
- {
- 	/*
- 	 * We need to set a sensible default VTS for whatever format height we
-@@ -780,10 +847,17 @@ static unsigned int __ov5693_calc_vts(u32 height)
- 	 */
- 
- 	unsigned int tgt_fps;
-+	u64 temp_fps, vts;
-+
-+	temp_fps = div_u64(ov5693->pixel_rate, (u64)OV5693_FIXED_PPL * height);
-+	tgt_fps = rounddown((u32)temp_fps, 30);
- 
--	tgt_fps = rounddown(OV5693_PIXEL_RATE / OV5693_FIXED_PPL / height, 30);
-+	if (tgt_fps == 0)
-+		tgt_fps = 30;
- 
--	return ALIGN_DOWN(OV5693_PIXEL_RATE / OV5693_FIXED_PPL / tgt_fps, 2);
-+	vts = div_u64(ov5693->pixel_rate, (u64)OV5693_FIXED_PPL * tgt_fps);
-+
-+	return ALIGN_DOWN(vts, 2);
- }
- 
- static struct v4l2_mbus_framefmt *
-@@ -879,7 +953,7 @@ static int ov5693_set_fmt(struct v4l2_subdev *sd,
- 	ov5693->mode.binning_y = vratio > 1;
- 	ov5693->mode.inc_y_odd = vratio > 1 ? 3 : 1;
- 
--	ov5693->mode.vts = __ov5693_calc_vts(fmt->height);
-+	ov5693->mode.vts = __ov5693_calc_vts(ov5693, fmt->height);
- 
- 	__v4l2_ctrl_modify_range(ov5693->ctrls.vblank,
- 				 OV5693_TIMING_MIN_VTS,
-@@ -1032,7 +1106,7 @@ static int ov5693_get_frame_interval(struct v4l2_subdev *sd,
- 	struct ov5693_device *ov5693 = to_ov5693_sensor(sd);
- 	unsigned int framesize = OV5693_FIXED_PPL * (ov5693->mode.format.height +
- 				 ov5693->ctrls.vblank->val);
--	unsigned int fps = DIV_ROUND_CLOSEST(OV5693_PIXEL_RATE, framesize);
-+	unsigned int fps = DIV_U64_ROUND_CLOSEST(ov5693->pixel_rate, framesize);
- 
- 	/*
- 	 * FIXME: Implement support for V4L2_SUBDEV_FORMAT_TRY, using the V4L2
-@@ -1119,15 +1193,15 @@ static int ov5693_init_controls(struct ov5693_device *ov5693)
- 	/* link freq */
- 	ctrls->link_freq = v4l2_ctrl_new_int_menu(&ctrls->handler,
- 						  NULL, V4L2_CID_LINK_FREQ,
--						  0, 0, link_freq_menu_items);
-+						  0, 0, &ov5693->default_link_freq);
- 	if (ctrls->link_freq)
- 		ctrls->link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
- 
- 	/* pixel rate */
- 	ctrls->pixel_rate = v4l2_ctrl_new_std(&ctrls->handler, NULL,
- 					      V4L2_CID_PIXEL_RATE, 0,
--					      OV5693_PIXEL_RATE, 1,
--					      OV5693_PIXEL_RATE);
-+					      ov5693->pixel_rate, 1,
-+					      ov5693->pixel_rate);
- 
- 	/* Exposure */
- 	exposure_max = ov5693->mode.vts - OV5693_INTEGRATION_TIME_MARGIN;
-@@ -1243,6 +1317,8 @@ static int ov5693_check_hwcfg(struct ov5693_device *ov5693)
- 		.bus_type = V4L2_MBUS_CSI2_DPHY,
- 	};
- 	struct fwnode_handle *endpoint;
-+	u64 xvclk_rate, pll1_clk;
-+	u32 ndata_lanes;
- 	unsigned int i;
- 	int ret;
- 
-@@ -1260,7 +1336,8 @@ static int ov5693_check_hwcfg(struct ov5693_device *ov5693)
- 	if (ret)
- 		return ret;
- 
--	if (bus_cfg.bus.mipi_csi2.num_data_lanes != 2) {
-+	ndata_lanes = bus_cfg.bus.mipi_csi2.num_data_lanes;
-+	if (ndata_lanes != 2) {
- 		dev_err(ov5693->dev, "only a 2-lane CSI2 config is supported");
- 		ret = -EINVAL;
- 		goto out_free_bus_cfg;
-@@ -1272,17 +1349,51 @@ static int ov5693_check_hwcfg(struct ov5693_device *ov5693)
- 		goto out_free_bus_cfg;
- 	}
- 
--	for (i = 0; i < bus_cfg.nr_of_link_frequencies; i++)
--		if (bus_cfg.link_frequencies[i] == OV5693_LINK_FREQ_419_2MHZ)
-+	xvclk_rate = clk_get_rate(ov5693->xvclk);
-+	if (!xvclk_rate) {
-+		dev_err(ov5693->dev, "XVCLK rate unknown\n");
-+		ret = -EINVAL;
-+		goto out_free_bus_cfg;
-+	}
-+
-+	for (i = 0; i < ARRAY_SIZE(ov5693_pll); i++) {
-+		if (xvclk_rate == ov5693_pll[i].xvclk_rate) {
-+			ov5693->pll = &ov5693_pll[i];
- 			break;
-+		}
-+	}
-+	if (!ov5693->pll) {
-+		dev_err(ov5693->dev, "Unsupported XVCLK rate %llu\n",
-+			xvclk_rate);
-+		ret = -EINVAL;
-+		goto out_free_bus_cfg;
-+	}
-+
-+	pll1_clk = div_u64(xvclk_rate * ov5693->pll->pll1_mult,
-+			   ov5693->pll->pll1_pre_div);
- 
--	if (i == bus_cfg.nr_of_link_frequencies) {
--		dev_err(ov5693->dev, "supported link freq %ull not found\n",
--			OV5693_LINK_FREQ_419_2MHZ);
-+	/*
-+	 * The default link frequency is derived from PLL1 divided by the
-+	 * number of data lanes.
-+	 */
-+	ov5693->default_link_freq = div_u64(pll1_clk, ndata_lanes);
-+
-+	if (bus_cfg.nr_of_link_frequencies != 1 ||
-+	    bus_cfg.link_frequencies[0] != ov5693->default_link_freq) {
-+		dev_err(ov5693->dev, "Invalid link-frequency, expected %llu\n",
-+			ov5693->default_link_freq);
- 		ret = -EINVAL;
- 		goto out_free_bus_cfg;
- 	}
- 
-+	/*
-+	 * The pixel rate is calculated from PLL1 by multiplying by the number
-+	 * of data lanes and dividing by the word length of the CSI-2 interface
-+	 * (e.g., 10 for RAW10, which is the OV5693 default).
-+	 */
-+	ov5693->pixel_rate = div_u64(pll1_clk * ndata_lanes,
-+				     OV5693_DATA_DEPTH_RAW10);
-+
- 	ov5693->clock_ncont = bus_cfg.bus.mipi_csi2.flags &
- 			      V4L2_MBUS_CSI2_NONCONTINUOUS_CLOCK;
- 
-@@ -1295,7 +1406,6 @@ static int ov5693_check_hwcfg(struct ov5693_device *ov5693)
- static int ov5693_probe(struct i2c_client *client)
- {
- 	struct ov5693_device *ov5693;
--	u32 xvclk_rate;
- 	int ret = 0;
- 
- 	ov5693 = devm_kzalloc(&client->dev, sizeof(*ov5693), GFP_KERNEL);
-@@ -1308,6 +1418,12 @@ static int ov5693_probe(struct i2c_client *client)
- 	if (IS_ERR(ov5693->regmap))
- 		return PTR_ERR(ov5693->regmap);
- 
-+	ov5693->xvclk = devm_v4l2_sensor_clk_get(&client->dev, NULL);
-+	if (IS_ERR(ov5693->xvclk))
-+		return dev_err_probe(&client->dev, PTR_ERR(ov5693->xvclk),
-+				     "failed to get xvclk: %pe\n",
-+				     ov5693->xvclk);
-+
- 	ret = ov5693_check_hwcfg(ov5693);
- 	if (ret)
- 		return ret;
-@@ -1316,17 +1432,6 @@ static int ov5693_probe(struct i2c_client *client)
- 
- 	v4l2_i2c_subdev_init(&ov5693->sd, client, &ov5693_ops);
- 
--	ov5693->xvclk = devm_v4l2_sensor_clk_get(&client->dev, "xvclk");
--	if (IS_ERR(ov5693->xvclk))
--		return dev_err_probe(&client->dev, PTR_ERR(ov5693->xvclk),
--				     "failed to get xvclk: %pe\n",
--				     ov5693->xvclk);
--
--	xvclk_rate = clk_get_rate(ov5693->xvclk);
--	if (xvclk_rate != OV5693_XVCLK_FREQ)
--		dev_warn(&client->dev, "Found clk freq %u, expected %u\n",
--			 xvclk_rate, OV5693_XVCLK_FREQ);
--
- 	ret = ov5693_configure_gpios(ov5693);
- 	if (ret)
- 		return ret;
-@@ -1342,7 +1447,8 @@ static int ov5693_probe(struct i2c_client *client)
- 
- 	ov5693->mode.crop = ov5693_default_crop;
- 	ov5693->mode.format = ov5693_default_fmt;
--	ov5693->mode.vts = __ov5693_calc_vts(ov5693->mode.format.height);
-+	ov5693->mode.vts = __ov5693_calc_vts(ov5693,
-+					     ov5693->mode.format.height);
- 
- 	ret = ov5693_init_controls(ov5693);
- 	if (ret)
--- 
-2.53.0
+Changes in v5:
+- Base the series on the v4l2 fdinfo series [2]
+- Drop "media: Add tgid and fd fields in v4l2_fh struct"
+- Replace tgid/fd with the v4l2_fh client_id in all trace events, matching
+  v4l2-client-id in fdinfo
+- Rename the v4l2_fh_class event class to v4l2_client_class
+- Trace all controls of a cluster, not only the master
+- Only trace active H.264 reference list entries (by slice type), valid
+  H.264 DPB entries and active HEVC DPB entries
+- Add the entry index to the HEVC DPB entry trace
+- Add missing AV1 frame fields (frame_type, interpolation_filter, tx_mode,
+  global_motion, segmentation feature_data)
+- Add missing HEVC decode params num_delta_pocs_of_ref_rps_idx field
+- Fix missing flags, field types and print formats in control traces
+- hantro: Use the cycle count from the fdinfo metrics series instead of
+  reading it in the driver
+- hantro: Trace hw_done on VP9 prepare errors to keep run/done paired
+- Document that hw_cycles is 0 when the driver cannot provide it
+- Document client_id in visl.rst
+- Reword commit messages and fix typos
+- Link to v4: https://patch.msgid.link/20261127-v4l2-add-ftrace-v4-0-24138479002f@collabora.com
+
+Changes in v4:
+- Update visl doc with new trace names
+- hantro: Move hw_cycles in vpu to avoid ctx race in irq with watchdog
+- hantro: trace run before starting watchdog and done after canceling watchdog
+- Trace controls from p_new instead of p_cur
+- Trace controls if there was no errors
+- Add missing EXT_SPS_LT and EXT_SPS_ST tracing
+- Allow fd to be 0
+- Also report queue type in run trace
+- Move v4l2_ctrl_vp9_frame tracepoint symbol to the VP9 code block
+- Use s32 instead of u32 for file descriptors
+- Fix a HEVC flag print in trace
+- Link to v3: https://patch.msgid.link/20261125-v4l2-add-ftrace-v3-0-1d1db48372ed@collabora.com
+
+Changes in v3:
+- Rebased on master
+- Fixed sps_st field size in traces
+- Fixed checkpatch issues (except parenthesis alignment in trace headers)
+- Link to v2: https://patch.msgid.link/20260610-v4l2-add-ftrace-v2-0-9756edf72ac1@collabora.com
+
+Changes in v2:
+- Don't modify the printk format
+- Trace all fields of the structs instead of the whole struct as a buffer
+- Remove fdinfo patches (they will come in another patch set)
+- Fix long lines
+- Rename v4l2_requests.h trace header to v4l2_controls.h
+- Add basic documentation
+
+To: Daniel Almeida <daniel.almeida@collabora.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>
+To: Masami Hiramatsu <mhiramat@kernel.org>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+To: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+To: Philipp Zabel <p.zabel@pengutronix.de>
+To: Heiko Stuebner <heiko@sntech.de>
+To: Tomasz Figa <tfiga@chromium.org>
+To: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: kernel@collabora.com
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-media@vger.kernel.org
+Cc: linux-trace-kernel@vger.kernel.org
+Cc: linux-rockchip@lists.infradead.org
+Cc: linux-arm-kernel@lists.infradead.org
+
+---
+Detlev Casanova (8):
+      media: Move visl traces to v4l2-core
+      media: Map each struct field to its own trace field
+      media: Add client id to the v4l2_controls trace fields
+      media: Add missing types to v4l2_ctrl_ptr
+      media: v4l2-ctrls: Trace stateless controls when they are set
+      media: Trace stream on/off when vb2 queues start and stop streaming
+      media: Add HW run/done trace events
+      media: hantro: Add v4l2_hw run/done traces
+
+ Documentation/admin-guide/media/visl.rst           |   30 +-
+ drivers/media/common/videobuf2/videobuf2-core.c    |    4 +
+ drivers/media/common/videobuf2/videobuf2-v4l2.c    |   24 +
+ drivers/media/platform/verisilicon/hantro_drv.c    |    8 +
+ .../media/platform/verisilicon/hantro_g2_vp9_dec.c |    4 +
+ drivers/media/test-drivers/visl/Makefile           |    2 +-
+ drivers/media/test-drivers/visl/visl-dec.c         |   96 -
+ drivers/media/test-drivers/visl/visl-dec.h         |   17 -
+ drivers/media/test-drivers/visl/visl-trace-av1.h   |  314 ---
+ drivers/media/test-drivers/visl/visl-trace-fwht.h  |   66 -
+ drivers/media/test-drivers/visl/visl-trace-h264.h  |  349 ---
+ drivers/media/test-drivers/visl/visl-trace-hevc.h  |  464 ----
+ drivers/media/test-drivers/visl/visl-trace-mpeg2.h |   99 -
+ .../media/test-drivers/visl/visl-trace-points.c    |   11 -
+ drivers/media/test-drivers/visl/visl-trace-vp8.h   |  156 --
+ drivers/media/test-drivers/visl/visl-trace-vp9.h   |  292 ---
+ drivers/media/v4l2-core/v4l2-ctrls-api.c           |   15 +
+ drivers/media/v4l2-core/v4l2-ctrls-core.c          |  151 ++
+ drivers/media/v4l2-core/v4l2-trace.c               |   53 +
+ include/media/v4l2-ctrls.h                         |   23 +
+ include/media/videobuf2-core.h                     |    7 +
+ include/trace/events/v4l2.h                        |   86 +
+ include/trace/events/v4l2_controls.h               | 2691 ++++++++++++++++++++
+ 23 files changed, 3086 insertions(+), 1876 deletions(-)
+---
+base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+change-id: 20260608-v4l2-add-ftrace-aec6e7f60a6c
+prerequisite-change-id: 20260610-v4l2-add-fdinfo-a790fceab329:v6
+prerequisite-patch-id: 67cc947b66df690df25d2d46632f221c26c5cbc7
+prerequisite-patch-id: 936e19d965caf476d82f90b230f9a7be5a7056bf
+prerequisite-patch-id: 087431e5b4edafc657446a5104c99eccc2641e94
+prerequisite-patch-id: 15fe104c6da3e977496e8c160d033f92bc44a8f1
+prerequisite-patch-id: 4e26c408287d32dff9a88d3d1a8ad77143949c9a
+prerequisite-patch-id: b04912566b050f39e0e08ca643726a502839ca9d
+
+Best regards,
+--  
+Detlev Casanova <detlev.casanova@collabora.com>
 
