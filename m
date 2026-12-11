@@ -1,95 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.68
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797000701;
-	b=Z6UN1ca0IblVs6sufUT7Zb4BH3QoWKBUVnTTMMx5uQTHej05T6dXHHlwEvn2fHGn5uDu
-	 L9ht2wRai+B0n8II670xZmhfUSnBzavjKCKiU58d+26ffW7XfQvjvBorgyDgjvwsz586E
-	 NF6TGLM7OwFu3iNjauYyWM9neIOzvDlrxwNw/Cmu32JSXAMIAncrDVabkxxEUHka2IdU/
-	 exDxV/BR3BiBM3D6S7TfZWCLNHVNzhluWuCJeQ7MwfLlE55GdmaAuC5lxcto9Wa3M9tCh
-	 WmWSfAhSbqx3M8UHxG+mi4lehEJlqIbVWGjtvvehbzZ2HFG4Q87ou9tmJK1yBzPrrZg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000701;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=dR3gS4LzQ9G4O0hViVW0qhznaUdvG5cCgDtIDSf8neY=;
-	b=oIrI0bavY1SNtN1xk0tx1UgIfzdXSjt2594awyOpB049a03AHN9Z1buaF+hqSypyppq7
-	 b0SeVLzwem8lwh2RZH+nAcZQhmGCpMZWQ/fTzRsnbbfnZqRiW+39E3jxN9DPgkXR2/eXe
-	 5Xzp7//K0kkvBfMVvCU5qk5WLGWTiolkB9/XvgaPIwJwg+PRjI9kQLoPWTGrfmhTfZPEy
-	 5X/P6EtXV9sG6/m+IE4JqRNW68ju2JTSik95hy1Zzfl61W85lkMDNz2o/Ad9x7heXL9kq
-	 DV69fknVCsiyk2J6tbXkEmqG0a3oaKL1Lt+qGHT5a7oHtG2/lYHC+GN7fJi2qhXOSFA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=aDAVZOeZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.68
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010068.outbound.protection.outlook.com [52.101.84.68])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 657CB606A31D;
-	Fri, 11 Dec 2026 14:51:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 657CB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797001060;
+	b=dOhGc+OAvMKytw1cGEguBx7AZKgH8J8CfFmTJelR7B7wKaUcK3Vz+SX3/YJ/ApEg8w6g
+	 37l3Ahvl7LWThnssYtYKvn2RNo3ptrH2A8nIbcSxFIW/RxzgOZhg3AKXwv2aQGlgkacFH
+	 hHShE3EbsyDIOGQy+zWwNQ/9f7wmgjiyKVUkW2v73oFDl6ee+cu7IaR6ZCikm95TUcBoe
+	 C6lq7rQct14+Cocd71TE/JjAF1dWXvqD5GVbL3GUmNvVEs8t7Ms4no/vre3yrZ2ucke3/
+	 dOm9+5h79M6tPtzA5AUg5jN8BwwZYExEQVeei/Pr8iIZWxEgotzzCEA08YYMRBh71rA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001060;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=hpbR6lJiDebmr2z/X1nj6h2dZSRJDJqm1NQLnPdWVXw=;
+	b=A1QNo31PTEJxe2fR5dc8uUq4KTFgHkBcsvUBsUn7te+GOnFe47dKiXzeXlOk6264Fn+W
+	 pMFDxVarLEPhmusVMTAX2IbcYZ+5l0kp3AFpVhtOW627Rq9j3n+MlpBSKKDeoK0ESYEnE
+	 0wTDaGHGiP6KVer5OqOzpedSfYe7qlPJbws/ewRizLxCoz4n0stfXyQVYGY9RlUrDwUro
+	 VAsNzD/OF36VlRDNeImxD4BUWjKVWoUUmGcLbnGwk8L0yC1HGJAiHp52tdesiqxEBWLbL
+	 D4yrexnizEw+DO9t7QjJ+OulOuHCanCOZ4stYp9k5mFUcex3MEIqRjTw0zUpxuFEpCg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BuvKxqRb;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1ADDE606A325;
+	Fri, 11 Dec 2026 14:57:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1ADDE606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=aDAVZOeZ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=f50T8hLEXdGA4Qk/9C2JFAtNrLSa1ZE3V7NkvpBnOJ8VJDnvye+N11UkoLDeQqbHGGC5XJXeMelPAp3SMFbstZokiSZ2BjOZBSN3bJ9AXy5Zaq1Dj37fJx8fB6LnCNBpcIOUifLtci8WjKEHOwacdDyfVcv7WUw2t9MtpK0izDTjkD0Jqk31ITyCk1dUpHitUjazyhJ7zae/nqrThVA52IjDRyPA/0Csz0zDdDXYfoW/7HNJgPPmTbExvpSvDsrHa+A0vG0oRFCXFDz0ABKMnnpeT23voWAeL7MWHeD3AG/97F+EKlGTcU9VVP1oNx1UU7uLN4Lo2Zey0TtmQk6W9A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=dR3gS4LzQ9G4O0hViVW0qhznaUdvG5cCgDtIDSf8neY=;
- b=jj6T9CBj++wufWLcR8uQUEl+yGGEVfARU6+fR3Kyl/pBV0qEKTI7ydongf4S/5zLreBJ3skb0NPKz5rYHCP6dQVCyLhyTvAqjKH6k+awM3npFqbF943b8/vgPdZIQFXa2N3QlmglMhNaiGjRBuqcZ4s1UlXBFadg3vXMFY1xLgZncrKnOa4JXRyvLvQ0H0rOb2WTNM+/16+2nF8ACoLS+nmUksStLjqlK0h4AshXVpL6WxiXstEE9cDVbrw6ZMd5hOMwV62BT10vUv6tKj3mE3K92EFW76JqKnpW9NgDg6AaYrMFRt9jJ/kN8iFVSdAGO/m9KATHlRhXTHN9W+25vA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=dR3gS4LzQ9G4O0hViVW0qhznaUdvG5cCgDtIDSf8neY=;
- b=aDAVZOeZkNTZUO4YTLNNG/G8SXLyA/iIykJMJd9YvChJ5F2xBrMT99rS3lmd8/DwZWchBtdl+VVxgeOHjU+Vs8qNPgM1QR6JO6FrtF3irDsmpeCSGlvx1B+zYSybNiFsyK0JpKuD74g0a/t8Hy48NSkA4vl76EysJcxFerNwUPSLR565IxT/2l1NFVZNdJv8c6HnFHrsw9d4bp8WNNW2pZ1497K/PlDp08i7SB9ae1StoRse0OIa69OxZMiHG5m0YPKyuys95GBHJ9oRdyzfbDCgqWlzzdwc8zPuAj77teFZg7X87gschMSTqBF7/5Oe4kRdfVaekwWwCZ1YcxIh5g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by DBBPR04MB7740.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 14:51:37 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 14:51:37 +0000
-Date: Fri, 11 Dec 2026 08:51:26 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Mirela Rabulea <mirela.rabulea@nxp.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, imx@lists.linux.dev,
-	linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] media: imx-jpeg: free the IRQ before releasing m2m_dev
-Message-ID: <axwN7lMS5LpxJk0d@SMW015318>
-References: <20261211090753.2073660-1-haojiang@stu.pku.edu.cn>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211090753.2073660-1-haojiang@stu.pku.edu.cn>
-X-ClientProxiedBy: PH0PR13CA0002.namprd13.prod.outlook.com
- (2603:10b6:510:343::25) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BuvKxqRb
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 75D931476;
+	Fri, 11 Dec 2026 06:57:35 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 82FD23F632;
+	Fri, 11 Dec 2026 06:57:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797001058; bh=d+rYLpEMUrWKty2ee1Gfh9EVB/QeWA/+R64pDAsQheU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=BuvKxqRb+Urvhr+JXiddK6ak5HmeD1wi6DxAyjxZSW/5LZJ1/tGHoTRYB7s7hksgO
+	 cyaaCoPhfR7CMWJZfGcXENooo1EDsNR6dqcsmWASSFwHLiRA27NeBFbd1LbWV1clcS
+	 dtgwGZ+BsRB1QcnVxWz2EU+yftB9hdgHtiPuzs6s=
+Message-ID: <b83bafe1-0ed8-48c5-b498-e1710fda766d@arm.com>
+Date: Fri, 11 Dec 2026 14:57:30 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -99,147 +53,569 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DBBPR04MB7740:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 29c9ffa7-3e32-442f-9b4b-5eda8864d8ea
-request-id: 5b7fb395-b108-4b08-ad6c-08df579641a5
-X-MS-Office365-Filtering-Correlation-Id: 5b7fb395-b108-4b08-ad6c-08df579641a5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|19092799006|366016|1800799024|376014|7416014|11063799006|56012099006|18002099003|261021123027099003|10067099003|261022075727099003|261026140227099003|261028144727099003|261009223027099003|261021121427099003|261102123227099003|261026121527099003|261022105027099003|22082099003;
-X-Microsoft-Antispam-Message-Info:
-	+B9KZWYFyWMhYIH8iXtlviF474pTaefsYsU7hKUduJpUKANtVaOux/Ylf8x2OxOwk8wncoYhwauk5WrpZ6yX8oPtiZwkO5aFaPKt6kFuR/uiYCdDU6HV9Au4eD4UlHdYZxtQNW0L8pKpdOIijHyQrSGpdVJ4WfqP2YwK/eT1YKp8wEP2pRtHlVr09paEyD5egZIaWcVNm1Kax0OeMJyD8viEQGFKt1BxkGa2XQLSwz2O2IGG2h3el1aASfZaAEjvT6KC2u3/h5auzP//VHnR80MBYsSHSmi7jvHSq9f+YKsYfsGDvLwsjtpdAVtWhCLGZ6zX+aKmDitMkG02IqXnR63us23VfrxaCzu8+qJD3RKkLT6yhtbkRcUd8TeciF5GdUKXdpdVsTIxjTsOyfLCr03IXlv9pQmxsEQ0HDKDBXGFau6E9s+ADbrcvozd2K9Md5VOrab88ndkWLK0DXxV2VpCpJDjddzDcECt3tnap2DdahXcPG5gWmyFPvr2LS8ogY9OYycGkMSoDQTK6SzGwrigQwlpO8ym6x7PVcmdD3ydFwFSESyxNtq2sZTetkh565SVmVA7ghVd0Ahy5yc2f+ly+FVDZK3axlxx4X66cWuMTqbhA8ZwMm6uRdQF7nDzcy/Bp5WcwgKarxf38EIwp7P6Q18l5wPFa7ukcxv3Op8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(366016)(1800799024)(376014)(7416014)(11063799006)(56012099006)(18002099003)(261021123027099003)(10067099003)(261022075727099003)(261026140227099003)(261028144727099003)(261009223027099003)(261021121427099003)(261102123227099003)(261026121527099003)(261022105027099003)(22082099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?czvdyBXgl2CELKtsrDLS+5r02VhS0BDLalu3BJqVdFFwKymxve5+RSSe03yC?=
- =?us-ascii?Q?USo0/b8lzhsaLe8xiIKGhJf6WKG0M2Hf6i3E7MH8Iiv0j+Sq2jYrj8LBCV2+?=
- =?us-ascii?Q?fXaALIyVPSlvTZSnYYYt+nVIkbDlYF5jsMy2JFVATb6Lp45GGNEzcnW9+q1+?=
- =?us-ascii?Q?SWi9+8sxwUrSrIueot7N2td3bOWROI51Cv/V/nWCLhS4NJ95JUMJ6qWRZjD9?=
- =?us-ascii?Q?/MywFn4bQHaKsnBN7ZC/LUZrBZu3jzGFBp1Wpjv7CvEw4AoTVxv/17oDZULX?=
- =?us-ascii?Q?Iu7DbKDk9gKqWKFfnf0PIT3Jdt8f0bxuJ64CoPH2mHxp6bFIPPrjlEVToqgY?=
- =?us-ascii?Q?0LHk0i1ViceJPKspdqtp+eYQwCgxWZbjag2hQXfUdAYr/my9KoCOKNOok7kG?=
- =?us-ascii?Q?wf6eA0FOISCncGJVi48rPHLfX4wIRSzKb59mQ6MmyFAljUIb3az8SW2upIAl?=
- =?us-ascii?Q?cZTZxmxzNNyYT9BLFUnua/vqxDkqXliebhqamjGLpc0MmkHLt6YLVGyfTYyI?=
- =?us-ascii?Q?UqmKLmcYYFl3489RNpRmBobIZaOQ2oYHLHh4W/vKNO+JcT49nc3weCyksyu1?=
- =?us-ascii?Q?XIPm1qCUFwPECZ4Eiv55em7P7WEpQAFaeJytO4WYY27aoTvppyKhRP3mknfA?=
- =?us-ascii?Q?opDplJhUAxvWDRES30rz8vtKIqnTTbARHZbNWgbNzvTdDqCbI5ZiyblNssnM?=
- =?us-ascii?Q?5vKjeTG1K720JXbVVgTWRJGojRy1SWiMIcE2HoIJemY4htWW2bN0qP5FdOje?=
- =?us-ascii?Q?u+wSN2uxPcbPPZyzd2dqxvacAnfxrq4ThdOF0ANVmBqwja8Ek3Biv21HDz7B?=
- =?us-ascii?Q?y0kVibQ3Dk1OMnbPYfHKABHRrQEmuA/Jte2XnyuJljLML/x/cjukpH/Chrca?=
- =?us-ascii?Q?DjxpzmikiONSi9URxttCLVOC8K4FQ1K8IAKFkzmb0l7jR+gVDZI7DLOxRCqM?=
- =?us-ascii?Q?cmi069T4BoxxENdgjuFZIj4lm5KGzEE3UB776xOXbgksnxlVF0vctFzPYErH?=
- =?us-ascii?Q?XwYm4kOa6R/ufhyoNcEbYuMDpE4wIeY5FRfXnwi5KosMLRtVJ4q1/DqPF4gH?=
- =?us-ascii?Q?TsMJiGkjpyTAsQG6d33zgQ+eQuhGOwuxG7bedKcdn5ppT1q3zkq3n9dKXSak?=
- =?us-ascii?Q?85RofvBDeo1SFi2cZkfAh0bcZ4sLtkk/qPNuCkWl7j5uLyM8BMvx5DuEGIKs?=
- =?us-ascii?Q?csvLHP/AQXVE+u/006YOO/QlRIV+2esvqqQkF2aW3qUQsjbkICNU/kM1g7Cu?=
- =?us-ascii?Q?GVyKTd+3oB46+eOq349jzILTo1/xTrhf15V1pRZC4tO8UnK9xXwEUx6HW9ow?=
- =?us-ascii?Q?9xeOUde3P7W3IRiakHGniuoI0RkgOQzoTP05eIZ1DZKVTOyGKi7NgCGp7jA/?=
- =?us-ascii?Q?S4KgBFYRIRO8G6zK3ykqYEPO4Tue8HZCDZfFrxYVSmcakSNFIJo7SkMhwQ2D?=
- =?us-ascii?Q?pjauB5kOXGPb0+fuNJmVxWdyD89fM77+dBLi3jDUivfn+N6DJnWBbMyVk9SY?=
- =?us-ascii?Q?ZT1+en22knkPHLe0AUm2qBNaDzmczXjA7oa6JrylPW+xNbQJJcAY3sgWb6Q4?=
- =?us-ascii?Q?neYLCKQq5Ubgf6JadgafmInJ70IT2JPoLMRbvzsBofF2xUqY93egMPNwIGMA?=
- =?us-ascii?Q?MJEGFeqaj/26PZCGgGuV5v6Dzj7qd2Yzz+Z46pkMb1yAhPRlNmpGbEjPpJZu?=
- =?us-ascii?Q?iiSyTWS1Op+J/POl3i/G959bpMLT9wIIwAZhvAnnLbv1x5H0S96IRGqef/UO?=
- =?us-ascii?Q?4FZ0tB6aogeZmJaZdf6BXx/z4LOAsBAAsdxA7tcCFHY3IdmnuPbN?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5b7fb395-b108-4b08-ad6c-08df579641a5
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 14:51:37.0222
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: RBsDH6Mjxxiza4mUod+pkn91EPp42nZwpKp/OxRPtfBEu1lNJ07+IbdCBOrUb+m7c1ozB+qQTccHPxWYn/GAcQa+t6i+KujGUyajZr3at3hYLG/PZrbJNpsPUh/cyAI3
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBBPR04MB7740
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 03/17] dma-shared-buf: Add struct dma_shared_buf
+To: Alistair Popple <apopple@nvidia.com>,
+ Karol Wachowski <karol.wachowski@linux.intel.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
+ Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ Alex Williamson <alex@shazbot.org>, Kevin Tian <kevin.tian@intel.com>,
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org, intel-xe@lists.freedesktop.org,
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-hardening@vger.kernel.org, kvm@vger.kernel.org, iommu@lists.linux.dev,
+ Alexey Kardashevskiy <aik@amd.com>, Mina Almasry <almasrymina@google.com>,
+ Baolu Lu <baolu.lu@linux.intel.com>, chaitanyak@nvidia.com,
+ Dongwon Kim <dongwon.kim@intel.com>, Felix Kuehling
+ <felix.kuehling@amd.com>, jhubbard@nvidia.com,
+ Karl Mehltretter <kmehltretter@gmail.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Xu Yilun <yilun.xu@linux.intel.com>, zhipingz@meta.com,
+ Danilo Krummrich <dakr@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+ Frank Li <Frank.Li@kernel.org>, dmaengine@vger.kernel.org
+References: <20261211-dmabuf_shared_buf-v1-0-7bb2331c1de5@nvidia.com>
+ <20261211-dmabuf_shared_buf-v1-3-7bb2331c1de5@nvidia.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261211-dmabuf_shared_buf-v1-3-7bb2331c1de5@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 05:07:53PM +0800, Hao Jiang wrote:
-> [You don't often get email from haojiang@stu.pku.edu.cn. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
->
-> mxc_jpeg_remove() frees jpeg->m2m_dev with v4l2_m2m_release() while the
-> interrupt handler registered by mxc_jpeg_probe() is still installed.
-> Probe requests the IRQ with devm_request_irq(), so the action is only
-> removed by devres_release_all() after mxc_jpeg_remove() returns; the
-> remove path never calls devm_free_irq().  An interrupt delivered in that
-> window enters mxc_jpeg_dec_irq(), which calls v4l2_m2m_get_curr_priv() and
-> takes job_spinlock in the m2m_dev that v4l2_m2m_release() has already
-> freed.  The window is short in normal operation, which is why it has not
-> been seen without widening it in the test environment.
->
-> On 7.4-rc6 (292ac9b693fa) and on current mainline (07aa4b02beee) with the
-> unmodified mxc-jpeg module, unbinding the driver while an interrupt is
-> pending gives the KASAN report below: slab-use-after-free in
-> _raw_spin_lock_irqsave(), reading job_spinlock of the m2m_dev that
-> v4l2_m2m_init() allocated in mxc_jpeg_probe() and v4l2_m2m_release() freed
-> in mxc_jpeg_remove().  An excerpt is included below the --- line.
->
-> Free the interrupt before the object it uses: call devm_free_irq() after
-> video_unregister_device(), before v4l2_m2m_release().  devm_free_irq()
-> matches the same device, irq and dev_id that devm_request_irq() installed,
-> and free_irq() waits for a running handler to finish, so mxc_jpeg_dec_irq()
-> cannot run or be delivered after it returns.  It also drops the devres
-> entry, so the later devres_release_all() does not free the IRQ a second
-> time.  The change is one call in the remove path and takes no lock that
-> the driver holds at this point.
->
-> Fixes: 2db16c6ed72c ("media: imx-jpeg: Add V4L2 driver for i.MX8 JPEG Encoder/Decoder")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+On 11/12/2026 8:31 am, Alistair Popple wrote:
+> Currently the sg_table is used by dma-buf exporters to describe the
+> range of physical addresses to map to the DMA API. This is then passed
+> directly back to importers.
+> 
+> This is problematic for a number of reasons. It exposes exporter side
+> information to importers and doesn't have the capability to describe
+> memory that isn't backed by struct page which is what MMIO such as PCI
+> BAR needs.
+> 
+> Add dma-shared-buf as a library of mapping helpers for exporters to
+> call. An exporter passes the physical ranges of its memory to the helper
+> for the type of mapping the importer wants. The helper maps the ranges
+> and returns a struct dma_shared_buf holding the result, which is opaque
+> to both exporters and importers. The exporter returns that for the
+> importer and frees it with dma_shared_buf_unmap() once the importer is
+> done. The mapping types are separate bits so that an importer can pass a
+> mask of the ones it accepts.
+> 
+> System memory and MMIO are separate types so that an importer can
+> explicitly opt in to supporting MMIO. The first two types are lists of
+> DMA addresses for the importing device. dma_shared_buf_map_dma_list()
+> maps system memory and dma_shared_buf_map_p2p_dma_list() maps PCI MMIO
+> using the PCI peer-to-peer core, and the importer reads either as a
+> struct dma_addr_list with dma_shared_buf_dma_list().
+> 
+> This allows dma-buf exporters to use common logic to create mappings
+> instead of open-coding them which is hard to get right, especially for
+> P2P cases with complex routing and IOMMU requirements.
+
+Do we also need corresponding sync abstractions for 
+{begin,end}_cpu_access? Other than that, and the minor question of 
+whether it might be worth having another dedicated struct to encapsulate 
+a phys_vec list and any common attributes of the backing memory, for 
+ease of passing those around, the general shape of this looks pretty 
+resaonable to me.
+
+Cheers,
+Robin.
+
+> The exporter remains the one doing the mapping and owns the result, so
+> it decides what types it supports for each importer. However the
+> definition of the shared dma-shared-buf object is private to prevent
+> exporters accessing private importer context and vice-versa.
+> 
+> Signed-off-by: Alistair Popple <apopple@nvidia.com>
+> 
 > ---
-> Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y) with the
-> unmodified mxc-jpeg module and a stub platform device that supplies MMIO, a
-> fake virq and a fake OF node; only the test environment was modified.  The
-> remove() window was widened with a kretprobe in the test environment only;
-> the driver source and the module under test were not changed.  Unbinding the
-> driver produces the report below in 3 of 3 boots without this patch.  With
-> the patch applied the same unbind gives no KASAN report and no warning in
-> 1 of 1 boot, while the window was still widened and 4 interrupts were still
-> injected.  A reproducer is available privately on request.
->
-> [   11.191454] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-> [   11.191474] Read of size 1 at addr ffff88800bd7f230 by task mxc_poc_kick/83
-> [   11.191497] CPU: 1 UID: 0 PID: 83 Comm: mxc_poc_kick Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
-> [   11.191530] Call Trace:
-> [   11.191536]  <IRQ>
-> [   11.191713]  _raw_spin_lock_irqsave+0x3b/0x60
-> [   11.191770]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
-> [   11.191815]  mxc_jpeg_dec_irq+0x6e/0x5f0 [mxc_jpeg_encdec]
-> [   11.192024]  </IRQ>
-> [   11.192444] Allocated by task 82:
-> [   11.192498]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
-> [   11.192540]  mxc_jpeg_probe+0x57c/0xb40 [mxc_jpeg_encdec]
-> [   11.192801] Freed by task 95:
-> [   11.192852]  kfree+0x31f/0x500
-> [   11.192863]  mxc_jpeg_remove+0x53/0x70 [mxc_jpeg_encdec]
-> [   11.192975]  which belongs to the cache kmalloc-1k of size 1024
-> [   11.192985]  freed 1024-byte region [ffff88800bd7f000, ffff88800bd7f400)
->
->  drivers/media/platform/nxp/imx-jpeg/mxc-jpeg.c | 1 +
->  1 file changed, 1 insertion(+)
->
-> diff --git a/drivers/media/platform/nxp/imx-jpeg/mxc-jpeg.c b/drivers/media/platform/nxp/imx-jpeg/mxc-jpeg.c
-> --- a/drivers/media/platform/nxp/imx-jpeg/mxc-jpeg.c
-> +++ b/drivers/media/platform/nxp/imx-jpeg/mxc-jpeg.c
-> @@ -3145,6 +3145,7 @@
->         mxc_jpeg_free_slot_data(jpeg);
->
->         video_unregister_device(jpeg->dec_vdev);
-> +       devm_free_irq(&pdev->dev, platform_get_irq(pdev, 0), jpeg);
+> 
+> This is supposed to be used as a library for dma-buf exporters/importers
+> so could be moved. I don't love the name so happy for suggestions or
+> alternatives.
+> ---
+>   MAINTAINERS                      |  11 ++
+>   drivers/dma-buf/Makefile         |   3 +-
+>   drivers/dma-buf/dma-shared-buf.c | 338 +++++++++++++++++++++++++++++++++++++++
+>   include/linux/dma-shared-buf.h   |  85 ++++++++++
+>   4 files changed, 436 insertions(+), 1 deletion(-)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 84cb98ef4c49..51f98d9a2992 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -7954,6 +7954,17 @@ F:	include/linux/dma-heap.h
+>   F:	include/uapi/linux/dma-heap.h
+>   F:	tools/testing/selftests/dmabuf-heaps/
+>   
+> +DMA-BUF SHARED BUFFER HELPERS
+> +M:	Alistair Popple <apopple@nvidia.com>
+> +L:	dri-devel@lists.freedesktop.org
+> +L:	linux-media@vger.kernel.org
+> +L:	linaro-mm-sig@lists.linaro.org (moderated for non-subscribers)
+> +S:	Maintained
+> +T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
+> +F:	drivers/dma-buf/dma-shared-buf-priv.h
+> +F:	drivers/dma-buf/dma-shared-buf.c
+> +F:	include/linux/dma-shared-buf.h
+> +
+>   DMC FREQUENCY DRIVER FOR SAMSUNG EXYNOS5422
+>   M:	Lukasz Luba <lukasz.luba@arm.com>
+>   L:	linux-pm@vger.kernel.org
+> diff --git a/drivers/dma-buf/Makefile b/drivers/dma-buf/Makefile
+> index 523731b0f83e..ea24bd1bd75c 100644
+> --- a/drivers/dma-buf/Makefile
+> +++ b/drivers/dma-buf/Makefile
+> @@ -1,6 +1,7 @@
+>   # SPDX-License-Identifier: GPL-2.0-only
+>   obj-y := dma-buf.o dma-fence.o dma-fence-array.o dma-fence-chain.o \
+> -	 dma-fence-unwrap.o dma-resv.o dma-buf-mapping.o dma-buf-io.o
+> +	 dma-fence-unwrap.o dma-resv.o dma-buf-mapping.o dma-buf-io.o \
+> +	 dma-shared-buf.o
+>   obj-$(CONFIG_DMABUF_HEAPS)	+= dma-heap.o
+>   obj-$(CONFIG_DMABUF_HEAPS)	+= heaps/
+>   obj-$(CONFIG_SYNC_FILE)		+= sync_file.o
+> diff --git a/drivers/dma-buf/dma-shared-buf.c b/drivers/dma-buf/dma-shared-buf.c
+> new file mode 100644
+> index 000000000000..e89c724753eb
+> --- /dev/null
+> +++ b/drivers/dma-buf/dma-shared-buf.c
+> @@ -0,0 +1,338 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Helpers for exporters to map a buffer described as a list of physical
+> + * ranges, and for importers to access the result.
+> + */
+> +#include <linux/dma-shared-buf.h>
+> +#include <linux/export.h>
+> +#include <linux/overflow.h>
+> +#include <linux/pci-p2pdma.h>
+> +#include <linux/slab.h>
+> +
+> +/**
+> + * struct dma_shared_buf - A buffer mapped for an importer
+> + * @type: What type the buffer was mapped as
+> + * @dev: The importing device
+> + * @dir: Direction of the DMA transfer
+> + * @addrs: The DMA addresses the memory was mapped to, used by the DMA list
+> + *         types
+> + *
+> + * Represents a mapping for use with the dma-shared-buf API. Allocated by an
+> + * exporter when a mapping is created for a specific @type and freed by the
+> + * exporter when the mapping is destroyed. Generally allocated from the map()
+> + * callback and returned to the importer to obtain the mapping results using
+> + * the @type helper.
+> + *
+> + * Defined here to keep its contents private to the dma-shared-buf API.
+> + */
+> +struct dma_shared_buf {
+> +	enum dma_shared_buf_type type;
+> +	struct device *dev;
+> +	enum dma_data_direction dir;
+> +	struct dma_addr_list *addrs;
+> +};
+> +
+> +/**
+> + * dma_shared_buf_type - The type a mapping was mapped as
+> + * @shared_buf: The mapping
+> + *
+> + * Used by importers to determine what type the exporter mapped and therefore
+> + * which helper to access the result with.
+> + *
+> + * Returns: the type.
+> + */
+> +enum dma_shared_buf_type
+> +dma_shared_buf_type(const struct dma_shared_buf *shared_buf)
+> +{
+> +	return shared_buf->type;
+> +}
+> +EXPORT_SYMBOL_NS_GPL(dma_shared_buf_type, "DMA_BUF");
+> +
+> +/*
+> + * Used to allocate and initialise a shared buffer with importing device
+> + * fields.
+> + */
+> +static struct dma_shared_buf *
+> +dma_shared_buf_alloc(enum dma_shared_buf_type type, struct device *dev,
+> +		     enum dma_data_direction dir)
+> +{
+> +	struct dma_shared_buf *shared_buf;
+> +
+> +	shared_buf = kzalloc_obj(*shared_buf);
+> +	if (!shared_buf)
+> +		return ERR_PTR(-ENOMEM);
+> +
+> +	shared_buf->type = type;
+> +	shared_buf->dev = dev;
+> +	shared_buf->dir = dir;
+> +	return shared_buf;
+> +}
+> +
+> +/* The total length of @ranges */
+> +static int phys_vec_size(const struct phys_vec *ranges, size_t nr_ranges,
+> +			 size_t *size)
+> +{
+> +	size_t i;
+> +
+> +	*size = 0;
+> +	for (i = 0; i < nr_ranges; i++)
+> +		if (check_add_overflow(*size, ranges[i].len, size))
+> +			return -EOVERFLOW;
+> +	return 0;
+> +}
+> +
+> +/*
+> + * Map ranges for the importing device. Ranges with a p2pdma @provider go where
+> + * the P2P core directs them. Mapped through the host bridge like system memory
+> + * with DMA_ATTR_MMIO except for bus addresses which don't need mapping. Ranges
+> + * are linked into a single IOVA when the device has one or mapped one by one
+> + * otherwise.
+> + */
+> +static int dma_shared_buf_map_addrs(struct dma_shared_buf *shared_buf,
+> +				    struct p2pdma_provider *provider,
+> +				    const struct phys_vec *ranges,
+> +				    size_t nr_ranges, unsigned long attrs)
+> +{
+> +	enum dma_data_direction dir = shared_buf->dir;
+> +	struct device *dev = shared_buf->dev;
+> +	struct dma_addr_list *addrs;
+> +	size_t mapped = 0;
+> +	size_t size;
+> +	size_t i;
+> +	int ret;
+> +
+> +	if (WARN_ON(!nr_ranges || nr_ranges > UINT_MAX))
+> +		return -EINVAL;
+> +
+> +	ret = phys_vec_size(ranges, nr_ranges, &size);
+> +	if (ret)
+> +		return ret;
+> +
+> +	addrs = kvzalloc(struct_size(addrs, ranges, nr_ranges), GFP_KERNEL);
+> +	if (!addrs)
+> +		return -ENOMEM;
+> +	addrs->size = size;
+> +	addrs->nr_ranges = nr_ranges;
+> +	addrs->attrs = attrs;
+> +
+> +	if (provider) {
+> +		switch (pci_p2pdma_map_type(provider, dev)) {
+> +		case PCI_P2PDMA_MAP_BUS_ADDR:
+> +			for (i = 0; i < nr_ranges; i++) {
+> +				addrs->ranges[i].addr =
+> +					pci_p2pdma_bus_addr_map(provider,
+> +								ranges[i].paddr);
+> +				addrs->ranges[i].len = ranges[i].len;
+> +			}
+> +			addrs->bus_addr = true;
+> +			goto out;
+> +		case PCI_P2PDMA_MAP_THRU_HOST_BRIDGE:
+> +			addrs->attrs |= DMA_ATTR_MMIO;
+> +			break;
+> +		default:
+> +			ret = -EINVAL;
+> +			goto err_free;
+> +		}
+> +	}
+> +
+> +	if (dma_iova_try_alloc(dev, &addrs->state, 0, size)) {
+> +		for (i = 0; i < nr_ranges; i++) {
+> +			ret = dma_iova_link(dev, &addrs->state,
+> +					    ranges[i].paddr, mapped,
+> +					    ranges[i].len, dir, addrs->attrs);
+> +			if (ret)
+> +				goto err_iova;
+> +			mapped += ranges[i].len;
+> +		}
+> +		ret = dma_iova_sync(dev, &addrs->state, 0, mapped);
+> +		if (ret)
+> +			goto err_iova;
+> +		addrs->ranges[0].addr = addrs->state.addr;
+> +		addrs->ranges[0].len = mapped;
+> +		addrs->nr_ranges = 1;
+> +		goto out;
+> +	}
+> +
+> +	for (i = 0; i < nr_ranges; i++) {
+> +		dma_addr_t addr = dma_map_phys(dev, ranges[i].paddr,
+> +					       ranges[i].len, dir,
+> +					       addrs->attrs);
+> +
+> +		ret = dma_mapping_error(dev, addr);
+> +		if (ret)
+> +			goto err_unmap;
+> +		addrs->ranges[i].addr = addr;
+> +		addrs->ranges[i].len = ranges[i].len;
+> +	}
+> +out:
+> +	shared_buf->addrs = addrs;
+> +	return 0;
+> +
+> +err_unmap:
+> +	while (i--)
+> +		dma_unmap_phys(dev, addrs->ranges[i].addr, addrs->ranges[i].len,
+> +			       dir, addrs->attrs);
+> +	goto err_free;
+> +err_iova:
+> +	dma_iova_destroy(dev, &addrs->state, mapped, dir, addrs->attrs);
+> +err_free:
+> +	kvfree(addrs);
+> +	return ret;
+> +}
+> +
+> +static void dma_shared_buf_unmap_addrs(struct dma_shared_buf *shared_buf,
+> +				       bool skip_cpu_sync)
+> +{
+> +	enum dma_data_direction dir = shared_buf->dir;
+> +	struct dma_addr_list *addrs = shared_buf->addrs;
+> +	struct device *dev = shared_buf->dev;
+> +	unsigned long attrs = addrs->attrs;
+> +	unsigned int i;
+> +
+> +	if (skip_cpu_sync)
+> +		attrs |= DMA_ATTR_SKIP_CPU_SYNC;
+> +	else
+> +		attrs &= ~DMA_ATTR_SKIP_CPU_SYNC;
+> +
+> +	if (addrs->bus_addr) {
+> +		; /* Bus addresses don't need unmapping */
+> +	} else if (dma_use_iova(&addrs->state)) {
+> +		dma_iova_destroy(dev, &addrs->state, addrs->size, dir, attrs);
+> +	} else {
+> +		for (i = 0; i < addrs->nr_ranges; i++)
+> +			dma_unmap_phys(dev, addrs->ranges[i].addr,
+> +				       addrs->ranges[i].len, dir, attrs);
+> +	}
+> +	kvfree(addrs);
+> +	shared_buf->addrs = NULL;
+> +}
+> +
+> +/* Allocate a mapping of @type holding the DMA addresses of @ranges */
+> +static struct dma_shared_buf *
+> +dma_shared_buf_map_list(enum dma_shared_buf_type type, struct device *dev,
+> +			enum dma_data_direction dir,
+> +			struct p2pdma_provider *provider,
+> +			const struct phys_vec *ranges, size_t nr_ranges,
+> +			unsigned long attrs)
+> +{
+> +	struct dma_shared_buf *shared_buf;
+> +	int ret;
+> +
+> +	shared_buf = dma_shared_buf_alloc(type, dev, dir);
+> +	if (IS_ERR(shared_buf))
+> +		return shared_buf;
+> +
+> +	ret = dma_shared_buf_map_addrs(shared_buf, provider, ranges, nr_ranges,
+> +				       attrs);
+> +	if (ret) {
+> +		kfree(shared_buf);
+> +		return ERR_PTR(ret);
+> +	}
+> +	return shared_buf;
+> +}
+> +
+> +/**
+> + * dma_shared_buf_map_dma_list - Map system memory to a list of DMA addresses
+> + * @dev: The importing device
+> + * @dir: Direction of the DMA transfer
+> + * @ranges: The physical ranges of the memory, in order
+> + * @nr_ranges: Number of entries in @ranges
+> + * @attrs: DMA attributes to map with, eg. DMA_ATTR_SKIP_CPU_SYNC when the
+> + *         exporter looks after CPU cache synchronisation itself
+> + *
+> + * Called by an exporter to allocate and map the dma-shared-buf to the provided
+> + * ranges when the importer accepts a DMA_SHARED_BUF_DMA_LIST. Freed by the
+> + * exporter with dma_shared_buf_unmap(). The importer reads the DMA addresses
+> + * to program into hardware from the mapping with dma_shared_buf_dma_list().
+> + *
+> + * Only for system memory. Buffers exported as PCI MMIO use one of the P2P
+> + * types instead if the importer accepts one.
+> + *
+> + * Returns: the mapping to return to an importer or an ERR_PTR on error.
+> + */
+> +struct dma_shared_buf *
+> +dma_shared_buf_map_dma_list(struct device *dev, enum dma_data_direction dir,
+> +			    const struct phys_vec *ranges, size_t nr_ranges,
+> +			    unsigned long attrs)
+> +{
+> +	return dma_shared_buf_map_list(DMA_SHARED_BUF_DMA_LIST, dev, dir, NULL,
+> +				       ranges, nr_ranges, attrs);
+> +}
+> +EXPORT_SYMBOL_NS_GPL(dma_shared_buf_map_dma_list, "DMA_BUF");
+> +
+> +/**
+> + * dma_shared_buf_map_p2p_dma_list - Map PCI MMIO to a list of DMA addresses
+> + * @dev: The importing device
+> + * @dir: Direction of the DMA transfer
+> + * @provider: The p2pdma provider of all of @ranges
+> + * @ranges: The physical ranges of the MMIO, in order
+> + * @nr_ranges: Number of entries in @ranges
+> + *
+> + * The P2P version of a DMA_SHARED_BUF_DMA_LIST. Exporters call this when the
+> + * importer can accept a DMA_SHARED_BUF_P2P_DMA_LIST type for peer to peer DMA.
+> + * The PCI P2P core decides based on @provider and importing @dev whether to
+> + * route via host bridge or directly.
+> + *
+> + * Only for MMIO. An exporter buffer in system memory must map via one of the
+> + * system memory types.
+> + *
+> + * Returns: the mapping to return to an importer or an ERR_PTR on error.
+> + */
+> +struct dma_shared_buf *
+> +dma_shared_buf_map_p2p_dma_list(struct device *dev, enum dma_data_direction dir,
+> +				struct p2pdma_provider *provider,
+> +				const struct phys_vec *ranges, size_t nr_ranges)
+> +{
+> +	if (WARN_ON(!provider))
+> +		return ERR_PTR(-EINVAL);
+> +
+> +	return dma_shared_buf_map_list(DMA_SHARED_BUF_P2P_DMA_LIST, dev, dir,
+> +				       provider, ranges, nr_ranges, 0);
+> +}
+> +EXPORT_SYMBOL_NS_GPL(dma_shared_buf_map_p2p_dma_list, "DMA_BUF");
+> +
+> +/**
+> + * dma_shared_buf_unmap - Unmap and free a mapping
+> + * @shared_buf: The mapping to unmap
+> + * @skip_cpu_sync: True to unmap with DMA_ATTR_SKIP_CPU_SYNC, false to have the
+> + *                 DMA API synchronise the CPU caches or bounce buffers
+> + *
+> + * Called by an exporter from its unmap() callback to unmap and free a mapping
+> + * returned by one of the dma_shared_buf_map helpers. Only affects the DMA list
+> + * and sg_table types. Exporters which map with DMA_ATTR_SKIP_CPU_SYNC and
+> + * synchronise with begin_cpu_access() and end_cpu_access() instead should pass
+> + * true.
+> + */
+> +void dma_shared_buf_unmap(struct dma_shared_buf *shared_buf, bool skip_cpu_sync)
+> +{
+> +	switch (shared_buf->type) {
+> +	case DMA_SHARED_BUF_DMA_LIST:
+> +	case DMA_SHARED_BUF_P2P_DMA_LIST:
+> +		dma_shared_buf_unmap_addrs(shared_buf, skip_cpu_sync);
+> +		break;
+> +	}
+> +	kfree(shared_buf);
+> +}
+> +EXPORT_SYMBOL_NS_GPL(dma_shared_buf_unmap, "DMA_BUF");
+> +
+> +/**
+> + * dma_shared_buf_dma_list - Get the DMA address list of a mapping
+> + * @shared_buf: A DMA_SHARED_BUF_DMA_LIST or DMA_SHARED_BUF_P2P_DMA_LIST
+> + *              mapping returned by dma_buf_map_shared_buf()
+> + *
+> + * Used by importers to obtain the DMA addresses to program into hardware. The
+> + * addresses are in the DMA address space of the importing device and are
+> + * valid until @shared_buf is unmapped.
+> + *
+> + * Returns: the list of DMA addresses.
+> + */
+> +const struct dma_addr_list *
+> +dma_shared_buf_dma_list(const struct dma_shared_buf *shared_buf)
+> +{
+> +	if (WARN_ON(shared_buf->type != DMA_SHARED_BUF_DMA_LIST &&
+> +		    shared_buf->type != DMA_SHARED_BUF_P2P_DMA_LIST))
+> +		return NULL;
+> +
+> +	return shared_buf->addrs;
+> +}
+> +EXPORT_SYMBOL_NS_GPL(dma_shared_buf_dma_list, "DMA_BUF");
+> diff --git a/include/linux/dma-shared-buf.h b/include/linux/dma-shared-buf.h
+> new file mode 100644
+> index 000000000000..69ed6d09ee4e
+> --- /dev/null
+> +++ b/include/linux/dma-shared-buf.h
+> @@ -0,0 +1,85 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+> +/*
+> + * Helpers for exporters to map a buffer described as a list of physical
+> + * ranges, and for importers to access the result.
+> + */
+> +#ifndef _LINUX_DMA_SHARED_BUF_H
+> +#define _LINUX_DMA_SHARED_BUF_H
+> +
+> +#include <linux/bits.h>
+> +#include <linux/dma-mapping.h>
+> +#include <linux/types.h>
+> +
+> +struct device;
+> +struct dma_shared_buf;
+> +struct p2pdma_provider;
+> +
+> +/**
+> + * struct dma_addr_list - A list of DMA address ranges for a device
+> + * @size: Sum of the range lengths
+> + * @nr_ranges: Number of entries in @ranges
+> + * @bus_addr: True when @ranges are PCI bus addresses
+> + * @state: IOVA state, used when the ranges were linked into a single IOVA
+> + * @attrs: The DMA attributes the list was mapped with
+> + * @ranges: The DMA addresses of the buffer, in order
+> + *
+> + * Represents a buffer mapped for an importing device. Created by
+> + * dma_shared_buf_map_dma_list() and dma_shared_buf_map_p2p_dma_list() and
+> + * obtained by importers with dma_shared_buf_dma_list(). Importers only use
+> + * @size, @nr_ranges and @ranges. The other fields are private to the
+> + * dma-shared-buf API.
+> + */
+> +struct dma_addr_list {
+> +	size_t size;
+> +	unsigned int nr_ranges;
+> +	bool bus_addr;
+> +	struct dma_iova_state state;
+> +	unsigned long attrs;
+> +	struct dma_vec ranges[] __counted_by(nr_ranges);
+> +};
+> +
+> +/**
+> + * enum dma_shared_buf_type - The types a buffer can be mapped as
+> + * @DMA_SHARED_BUF_DMA_LIST: System memory mapped as a struct dma_addr_list
+> + *                            for the importing device. Mapped by exporters
+> + *                            with dma_shared_buf_map_dma_list() and accessed
+> + *                            by importers with dma_shared_buf_dma_list().
+> + * @DMA_SHARED_BUF_P2P_DMA_LIST: The P2P version of DMA_SHARED_BUF_DMA_LIST
+> + *                                for PCI MMIO. Mapped by exporters with
+> + *                                dma_shared_buf_map_p2p_dma_list() and
+> + *                                accessed by importers with
+> + *                                dma_shared_buf_dma_list().
+> + *
+> + * Each type is a separate bit so importers can pass a mask of the types they
+> + * accept to dma_buf_map_shared_buf(). The exporter maps one of the accepted
+> + * types in its map() callback, or fails if it can't map any of them, and the
+> + * importer determines which type was mapped with dma_shared_buf_type().
+> + *
+> + * A buffer is either system memory or PCI MMIO when it is mapped, so an
+> + * importer able to handle both must accept both a system memory type and its
+> + * P2P version.
+> + */
+> +enum dma_shared_buf_type {
+> +	DMA_SHARED_BUF_DMA_LIST		= BIT(0),
+> +	DMA_SHARED_BUF_P2P_DMA_LIST	= BIT(2),
+> +};
+> +
+> +/* Helpers for exporters to map a buffer from their map() callback */
+> +struct dma_shared_buf *
+> +dma_shared_buf_map_dma_list(struct device *dev, enum dma_data_direction dir,
+> +			    const struct phys_vec *ranges, size_t nr_ranges,
+> +			    unsigned long attrs);
+> +struct dma_shared_buf *
+> +dma_shared_buf_map_p2p_dma_list(struct device *dev, enum dma_data_direction dir,
+> +				struct p2pdma_provider *provider,
+> +				const struct phys_vec *ranges, size_t nr_ranges);
+> +void dma_shared_buf_unmap(struct dma_shared_buf *shared_buf,
+> +			  bool skip_cpu_sync);
+> +
+> +/* Helpers for importers to access what dma_buf_map_shared_buf() returned */
+> +enum dma_shared_buf_type
+> +dma_shared_buf_type(const struct dma_shared_buf *shared_buf);
+> +const struct dma_addr_list *
+> +dma_shared_buf_dma_list(const struct dma_shared_buf *shared_buf);
+> +
+> +#endif /* _LINUX_DMA_SHARED_BUF_H */
+> 
 
-This should not happen at real hardware. So disable imx-jpeg irq and sync
-irq before mxc_jpeg_free_slot_data().
-
-Ideally should provide devm version video_unregister_device() and  other
-function to simple tear down.
-
-Frank
-
->         v4l2_m2m_release(jpeg->m2m_dev);
->         v4l2_device_unregister(&jpeg->v4l2_dev);
->         mxc_jpeg_detach_pm_domains(jpeg);
-> --
-> 2.34.1
->
