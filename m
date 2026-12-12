@@ -1,131 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797033198;
-	b=BA+Mr565z4HVYG67NrziL5LcDypddIcyPZqqh902cIPUPQuWV39knwR+183UOu5QUdSc
-	 qonKWkKAGNZUcgIvgw5mhkozcW8JaWvET3iSGJnWZG8LH4QBeE+LZlu9To7Fx84QE3O+d
-	 rpzt7zVofujcxy1hwdbMHvxZF+g7nVwlkzKYqNkMxGtJG2vWemNpXku7SBHJfMTTExuO6
-	 VFpPgbmOTd0aQshEsCMTbf9+lrmLeEUFJdbGYoQyO09J3cQ8IXAjxvd9JodzkSd6tz3qa
-	 GNdNUrzd2Fatxrx+on00jCsEbFnRdNufiTXOlX6xArfxE5OtOi1l3QrXc1T82Ov0+aA==
+	t=1797034761;
+	b=j/DxCjOaea7P18DAaqTP6zwMFKlEYviG+P8e4Gb3J9WTWTAFMAqSvKvSl3JlTXmENMyn
+	 7qYbym6HYLwzjDsQD4u52MF5kjgioyPxOiqjt6DvAkT1VbvgmOaxjQoHBjPS9X11vPGDe
+	 OCO2ntuJOvQ2oJfyzcearBXen4AS9v47GAxGGM1El3LqoZH2I+/PG9PrJz1vcjreg+umZ
+	 ASyzpuieSDfVhb16ww9iQQ9ZeMe+3DLE+pszQjYp9WbdtqP4YDBN2pN7pU/LzQlv2S5yf
+	 PBNiiNHoqR/jPhPEG1r2IqybO+IesEFgscqV3EUoeWr15UqS19lD6gAIFWs9Yseo6dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797033198;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797034761;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=PhApvbzqGgB8UdNyiKfZbiNsZOnZYcSeYzlS7SnMb6w=;
-	b=iM9CtLMvhWw+D7ganKlB8bLeJueUawv5oq1qnO9l/JGu0SU1R6Fhv5ykK3m+47J6AmXg
-	 jzuQjRN11H1Exue5We+XosAQHzOY/h7UkZ7vNysl9bKNUmzesz6MPsI2m3pFr2//BsAPn
-	 dIdjnXgcQzlQw2MSlllpW2qDyWKG4DbFpyIK1TT4wvmFVYcxHzwLaoYfLCCp/EHNjrnvp
-	 TRDSCPNLeoeLCeYZkAIUZebyU2cys8vXp3WO8AiLMnJL9exi69/XKEkqMLoCk54n4KQvl
-	 VqygU56wyBmjEYIWm7/z0zExoFyS6K+xkY4KW7ngytbEJERaPUlH8uIiVY3MMf2tdDQ==
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=k9y4bsqFOTcN+KDCbgN5C67Ov8/970Sim6J0cLNdkf0=;
+	b=0DzLRJtMqShwB4UWq35S4f2EqhFE/xEASmp96aZ99Bl9mug//weXI1e7/iMvuBow0MwG
+	 U8nV3a8GnF16zlKkl3D+daM/LttZBmeZKszxqMvLvnKmk7JgLtducLqubwQaOJAeCDxn2
+	 l4W+hRazbRVVMZ4EcpiGOkNLuJl7B2rsA8kiTLztZcXE8MhniVPvAxJEofGlQABOpA6io
+	 rY/GVQjg2ZVMJISdRUr3zODabsZk0eSAp58aoNAIZ8HorwLGrJzQeOQ8eQ4OMOhx3j5RL
+	 sTOabHByz0p/aME4OUXt5E1V9njSClMeeZ+SYkErKWk8GfXRTJX27CM4ilOr3pMv5Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b="KX/PPL5/";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pXweVhgG;
-	arc=none smtp.remote-ip=202.12.124.159
-Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
+	dmarc=pass header.from=ryangregg.com;
+	spf=pass smtp.mailfrom=ryangregg.com;
+	dkim=pass header.d=ryangregg.com header.i=@ryangregg.com header.a=rsa-sha256 header.s=fm1 header.b=PMoFwNJl;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Z8HQhr9X;
+	arc=none smtp.remote-ip=103.168.172.147
+Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47CFD606A325
-	for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 23:53:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47CFD606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4D2C606A31A
+	for <linux-media@vger.kernel.org>; Sat, 12 Dec 2026 00:19:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4D2C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ryangregg.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ryangregg.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=KX/PPL5/;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pXweVhgG
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 97AEB7A0339
-	for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 18:53:16 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Fri, 11 Dec 2026 18:53:16 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797033195;
-	 x=1797119595; bh=PhApvbzqGgB8UdNyiKfZbiNsZOnZYcSeYzlS7SnMb6w=; b=
-	KX/PPL5/vpPP+PKAu8kSfzD1q8YZYhJxmCtwVTCqNGHv9d0UdjWprmBQhKSn1vLc
-	bd/NF+H3lGhuG/732YFaBvVPJTZpU1IlGIDkoy7Gnpc0jMSrtdnrbQ5OelrrgIip
-	t1o7QrDJKfTAqFsokdsPE0uCAdnkNjHH8/pN2tXW97iwA+cyVddNhl9SOkLaINAZ
-	z4tH/50xrGkmNsOFG3Zc0v4tQn+JVJLw6qHnDNO2IFr+iFs//r/RgZkmQFck0kWw
-	Fsu+SruexNGA7fKvLAYxi6YBIfq11H3EbtGaX3869fMIBCu1nNW7OYS5nyKKZpMJ
-	PGrxvMv1F2vsQ8MRRzTrjA==
+	dkim=pass (2048-bit key, unprotected) header.d=ryangregg.com header.i=@ryangregg.com header.a=rsa-sha256 header.s=fm1 header.b=PMoFwNJl;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Z8HQhr9X
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.phl.internal (Postfix) with ESMTP id 10AA2EC02E2
+	for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 19:19:20 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Fri, 11 Dec 2026 19:19:20 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ryangregg.com;
+	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
+	:from:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1797034760; x=
+	1797121160; bh=k9y4bsqFOTcN+KDCbgN5C67Ov8/970Sim6J0cLNdkf0=; b=P
+	MoFwNJlmMfMhfHStqDh8sZ3aGw4jcX88CeFNMKHJSVOP1WxHZRf5/7pZ6YfQKcG6
+	sVf0JvScJWfHd2HeLxpUaUe0eToH+Bj0DAFjeWOenIB4mLK81BlLmJQoiZgTDOyk
+	DDYU5pgiskRwpV//LThv9NvpsILVwmeh8CYy7tM1eNe7TrJ18LYuMrzRPFaQTHRG
+	sRtdvlXA8YLtGkiK557v9ZtOWY1M36Lu4WJQI3yTlaKTtG6tcMg7Xgl/vznyGuPL
+	tGAUntL85SUJyIysMA82nhRD84oOGT49qffg9EeKYDvJkHPb6U9o4h9vJv0XZ2rP
+	bdh0mhvp+MAbtnGyOSxNg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797033195; x=
-	1797119595; bh=PhApvbzqGgB8UdNyiKfZbiNsZOnZYcSeYzlS7SnMb6w=; b=p
-	XweVhgGfxfXV/izqf5jGygV4UbgME8AYLPgJR64Vn3Ilw1FVYes/in3FZsUVDXnm
-	po6HjV+WLBry5g0kIfX/wxG2lpDwcRqsGvnymA4bAHd+WHC3g/DvzvhnEMAxhAl1
-	5y5Fm8+fA4HUvx+sWBce9qsxfnxctXCHlt5GAaUnI8oQuE+UxW2k4NBSc30vOgj2
-	ikY02AN+Zy36Pk85gmj6EqdVrzs93ZU4vGRQJkcPdPQyiH1l5/d9TUP7hVddxZ5A
-	fcyEQiiFOZ4HNFbWWI5ww6AB3nSF4JK3H8zgsZZW0tmwP+vLTrIXAL9jNRFLwrJ9
-	sTocJ8scwGTqoFWAjg4GQ==
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1797034760; x=1797121160; bh=k
+	9y4bsqFOTcN+KDCbgN5C67Ov8/970Sim6J0cLNdkf0=; b=Z8HQhr9XSgIr67ODu
+	xcIQ3kx6a/kvTcxRDs1zXsvKM0g55npc3WoCD5EK7b16zsrICRA+4rptiha0LsCC
+	JN+dagbp+u0Cvup+9BjdP4yIUfj2r6kFDSSQS1RgIxriYJ14J2quVcB2dZeEY4el
+	IOznzzIkWh9LWiS1NJ7Bg/icSfhCvMRe1NaXXD5zsnQaMppvzpY08ychgdkf4WIr
+	VUVdaTuY+/wRml7DHqS96+lNyVhIUes5HsgMcWD6e/+tM/skL4U9NZsXJal/+3cV
+	ueCGHLnVA5j70rUC2aW+JS/ctSLGtv7UIa68KG9G+J7KhIZkYGHrbfViAThbmOFB
+	tJ8gQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797033195; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+;
+	action=sign d=ryangregg.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797034760; d=ryangregg.com;
+	mf=PGRldkByeWFuZ3JlZ2cuY29tPg==;
 	rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm3:rsa-sha256:LeB5iVTdA0zUiewMaiJH7ICx5O34JatB3NdsSFKTwWMObvE
-	lid+OqlrA00mPGnyevvy5wldDWjHlCmTPHBVLzCgiQ4JBkc7OPzatbnnHZFOucq3
-	wH7A++m4KIAmZTN811oJ692qDkbN3eyyzhPJ1W49wfiwBodvkEvDIvLluGBzDQBh
-	bclq7Cp3fS2NvhsCuT1QJj5d6aAlDHfNKfiGJXHIINOCcmtQIaMTwCuT4KVSA/mS
-	YEuVJfqTaZcQcN3edPmdPwOrUheAAowZkHVGMCNtnWtW3U9fvE1E7+wNMvqFo48M
-	yzPADWYhAcuOXN1JY++jhX1Kuh/mnXDmh/+ps5w==;
+	s=fm1:rsa-sha256:Xb/yGJNc1BgRbUCvjcwvw4OVsey5MRj3wuI83mVAaTeelCI
+	+1gUNa2J+ABXYQEcV6h8KOLBWvcUsDgISTW0Mwo0PF+K/MVybEhvkBjCjFvVaE+E
+	ysXEqi25cZsoSzu/bw8pjPhW6rF6uQYLb+cUnX7UQjUnQOjg5aCWLKgrKwV2gjTt
+	PFfvOKk51efUzKw00sMQmCeNQCmuNdaqjYgIPzqstGsvLXwaplU7mT3JJl55TgfZ
+	BoyZys7wEjhw1roWhnEKnFfoOUR3bAZdSaM+NaPZo6XCIcYS7IXFt98zcDO4Qqw4
+	RKpLnt1hmIq0UVjIaZs5AdIsQrJOjF+AMYnKAxw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:iiooIFkzJwUctPpxUIPwOUvAlzdEAWBT+X8pDlk/46Y=:9KQ5oELOYvo4e7C3soOjLuZgKv/emQNvRep0udxUH10=;
-X-ME-Sender: <xms:64wcayDkSbKWNDSqut4hHhGJ4YDxpLTln6WOQ9-SLabAQLYYun2YXw>
-    <xme:64wca5MtlWcbu6Q5K-j6NBLppkh6TzKpI8y23bpUb79nwI-Ac1vRtfbW1ItI-jcVF
-    tXEO5oqUMLKP2BSPj9DUlfpS4jKSQXMHeqXBD4QvLo7tH70LMcMHwY>
-X-ME-Received: <xmr:64wca5dc6Bi93Fo1xdmuZ4XgvE7UaFUipMwZYs74nWmKbBQpggEd9eEW-8Ow9g>
-X-ME-Proxy-Cause: dmFkZTEuvs2j148iwqhgxE4Mdh4Qv03bwvc6n/ENq2UNEwkg9EnJSDXfWWfiwfUNYNIQLs
-    gf0HzmRpG67CrvheY1+QHJXl5D7PSSRFZdh9u7aM074LKFrPQbnxYRkGmzgUoW9bHrSs12
-    qCvmIk7N69a1QckO2QB3JxXna/Te/PwyzAdTH/EMrv2KffbwUGL6rWIyTwxsIbe1EVk2Cb
-    PjggiEdISH0wWOhW+oljcIRIxWOUiCkGKMUh/xt39axNmEJzNEpIsKBvyRLzJ2D1kHL7q6
-    05A0hHggmlAUWMx5nVNVEVQ/g96Fcp9K6EbmFG/wrH8IM8uloMQdk10vVO4+9m3UcZMyh1
-    yUIx2UyczR0fbsfmKe6X1q3udGGIId2i+M8X9L/gVLgSfTDbISrkE1NBRS8tnc0X3W8728
-    0rLRRJyYVI9xIb2Ozx9cpLW6inlade2BMwkjG3ewsM0zWm0/VawJzHtPbyDWOu7wT7E0pf
-    jenkLgzuQIuahsAaAykJ40/092NlgHsh83jpmgleRm2+yu61r3+5ZLS8PNJMteA2amOG+B
-    2R2eVjvIwAkEnmoQAhJTcgiIHoNfrEcN0kBOgWsQqYNjeNN+G70ZsHM05sORiTJpRzgX6d
-    Y1yv8pCI2eQI0VPg5oOmMxOsDjCbyqVFhpUpYep6uw56ZdqzKDeDufzqdJ9w
-X-ME-Proxy: <xmx:64wca64JGUlcah6QX2HD8wpbzFL19O-KkF-4gKR4dkvUvJi9yy1lNg>
-    <xmx:64wca7LAOjZBVelWGzZCkOXpqZomqKWE19Zsyb8mUXUPNt3AWVwutA>
-    <xmx:64wca0U_vBA5x-AMRfNvi5lXWPbtlDNMw_nOGIhwg7TxgoUiyg_3BA>
-    <xmx:64wca3F2BYqM0XTvD5jX2Pjpxf3YPgKk5J-M6ECGSGB7wVAcZVcf6Q>
-    <xmx:64wca1VulT9dpR6myBDm3oa4nvajWuxrFsDaO3h54y8Cau8q4XnZb5hO>
-Feedback-ID: i03f14258:Fastmail
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:tljr4vj/MvFPhybdMthviF4OwyjQ3ay8IPWBGgw6JfE=:CZdbVIK2OJ0aSbGz34SSOLI+D3+sHFlKLZoLCYoAOXQ=;
+X-ME-Sender: <xms:B5Mca_rHlo3zhLOseWxx-ISF6WMh0TOB0IAbIQ37hhg2nUaGz6dlEQ>
+    <xme:B5Mca0XHAsZoYKqNCSLR9JJL7YS3d8ygA8aWa1wvUHQZRyynHDboycTWQ54X2al-3
+    _LfmYehkEgq3aLMEREQ1n7Wv46iDj9zbMAG0ZRWnheqB1CvdJVAGwzi>
+X-ME-Received: <xmr:B5Mca06gVAUI1eDXB2Ltmua56eM1I9C-qx3ElKnL4XJVItVZx1cEVnFHZtyKp9-fN5ZzNEd21ejVOq2puFFBx_x2acvAvzg>
+X-ME-Proxy-Cause: dmFkZTEElGL+Xzg+09+bZKQKX8ECtOot3CMlYMPSC1+JObOFonShWf3AfKvFpxzCeH4T1p
+    QxTwi5+6Cpu1pzkDuOjbsTIJmnuZoUdf72lVqEgJhLy7c7p7+xwBVgmprtyjiAie2N/6ui
+    quljekBIso/nwJXCtAjoCwd1hiqxOOM3uNG2sjPPoLA4/tlK2rvnBtDm74EVfU2q/fiIjj
+    D9j+5KIMjH7nDkQ9aAoCwGc3Vnh2a7j/0+KBXZuUG1pwa41r9fcVPCEncok0oU7Uy6yixP
+    n549njyq7Iydm2V8XQXDzl2F6ZblAS2uq8k+N6+eTSmAe6ybc4X2uYvEtWNAtggMXvNFOM
+    lGP3lBgpuCNrzv4i7dxxJWXOZiJ0xuAdOErj0DO37Rv7fh4RshVqkyC+nP33jVAhtcN30b
+    ZRw5YrhohHKOlHlBi53nSCsq82n1DqquVGMoZ9ZPbM/9wj8C6BD+pVLY/2iCxBriI9okJV
+    OT21o4erJeFNBZp7yGMTKL8r0RgoYkeKmj51DiMhkThsHhwM3q2p0RFzt+GSEfJsMoevFm
+    mSPJTZ1hZOpgbBe7vyGpXiQ0yyfTXlNFwIRReMkHHDTUoBe7c4a/UpiQFtm4A1MRdBzWtd
+    nwYdpguzdOUFP6mjVW+drXrE1Hv/IGaliPyCjS1/Z8AyXSz0tqtUuL+KI5DQ
+X-ME-Proxy: <xmx:B5Mca6D363JnaXYc45cknMl_MaPasjWmGBkqlocmK26Zy4VIrQAjug>
+    <xmx:B5Mcawfutj9yH8XJzbYnyp17C-qslYZ7wXVWFUzTOkxk2NMRFgAfVA>
+    <xmx:B5Mcazs_E76jiivtDF07IrAiFFIN_1Dc5el6RtqldX8XUXBZdmKTfA>
+    <xmx:B5Mca_LGCtCS45YHZVBQxiF6WS2aAqKwfv_rwrzpH2YHVX_jkWYZgA>
+    <xmx:CJMca6ihfKaX2LGVao1kPFvSJHUoRvimvC3rkaC9o7YrpHE2xHDev3kO>
+Feedback-ID: ie67e4b3d:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 11 Dec 2026 18:53:13 -0500 (EST)
-Date: Fri, 11 Dec 2026 16:53:12 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: Manish Honap <mhonap@nvidia.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, "jgg@ziepe.ca" <jgg@ziepe.ca>,
- Yishai Hadas <yishaih@nvidia.com>, "sumit.semwal@linaro.org"
- <sumit.semwal@linaro.org>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
- "virtualization@lists.linux.dev" <virtualization@lists.linux.dev>,
- "linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
- "linaro-mm-sig@lists.linaro.org" <linaro-mm-sig@lists.linaro.org>,
- "linux-cxl@vger.kernel.org" <linux-cxl@vger.kernel.org>, alex@shazbot.org
-Subject: Re: [PATCH v2 5/9] vfio/pci: Pass the excluded range of
- vfio_pci_core_do_io_rw() as a range
-Message-ID: <20261211165312.4db7b52b@shazbot.org>
-In-Reply-To: <IA1PR12MB903059236E93BA971E5BE45FBD532@IA1PR12MB9030.namprd12.prod.outlook.com>
-References: <20261206123843.1727988-1-mhonap@nvidia.com>
-	<20261206123843.1727988-6-mhonap@nvidia.com>
-	<20261208194117.421d5440@jic23-hlaptop>
-	<IA1PR12MB903059236E93BA971E5BE45FBD532@IA1PR12MB9030.namprd12.prod.outlook.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+ 11 Dec 2026 19:19:17 -0500 (EST)
+From: Ryan Gregg <dev@ryangregg.com>
+To: Ruslan Bay <ruslanbey@proton.me>
+Cc: linux-media@vger.kernel.org,
+	Antti Laakso <antti.laakso@linux.intel.com>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Ricardo Ribalda <ribalda@chromium.org>,
+	Andreas Helbech Kleist <andreaskleist@gmail.com>,
+	ilpo.jarvinen@linux.intel.com,
+	tfiga@chromium.org,
+	senozhatsky@chromium.org,
+	claus.stovgaard@gmail.com,
+	andriy.shevchenko@linux.intel.com,
+	tomi.valkeinen@ideasonboard.com,
+	kieran.bingham@ideasonboard.com,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	johannes.goede@oss.qualcomm.com,
+	Ryan Gregg <dev@ryangregg.com>
+Subject: Re: [RFC PATCH v2 00/12] media: ipu6: Add support for IPU4P hardware
+Date: Fri, 11 Dec 2026 16:19:14 -0800
+Message-ID: <20261212001916.12054-1-dev@ryangregg.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <2MQDQgaaKZ4HAu3U6zhMj_Muf_H8tsVGLh_CSXM_kxcTL51pE14U9-brGqLYwPPJfDXHog_jWWWOTgToPYLMVZN-KW80t9sDIlEw1uwg-FA=@proton.me>
+References: <2MQDQgaaKZ4HAu3U6zhMj_Muf_H8tsVGLh_CSXM_kxcTL51pE14U9-brGqLYwPPJfDXHog_jWWWOTgToPYLMVZN-KW80t9sDIlEw1uwg-FA=@proton.me>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -135,38 +138,56 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Fri, 11 Dec 2026 09:30:46 +0000
-Manish Honap <mhonap@nvidia.com> wrote:
-> > From: Jonathan Cameron <jic23@kernel.org>
-> > > From: Manish Honap <mhonap@nvidia.com>
-> > >
-> > > A BAR of a CXL device can hold the HDM decoder registers as well as
-> > > the MSI-X table, so vfio_pci_core_do_io_rw() will need more than one
-> > > excluded range. Replace x_start and x_end with a struct range, or NULL
-> > > for none.  
-> > Unless I'm missing something, without also parsing some indication of there
-> > being potentially more than one range this gets us no where.
-> > 
-> > I'd combine this with patch 7 that passes a list. Otherwise it creates churn for
-> > very little advantage.  
-> 
-> I added this sequence of patch split as Alex suggested on v1:
-> https://lore.kernel.org/all/20261202161929.77d44151@shazbot.org/
-> 
-> Each of 5 to 7 is a non-functional change, and the code
-> after patch 8 is the same with either split.
-> 
-> Alex, do you want to keep these steps, or fold 5 into 7 as Jonathan
-> suggests?
+Hi Ruslan,
 
-My suggestion was to try to break down the changes into more
-review-able, incremental chunks, and I think we've done that here.  We
-move from start+end, to range, to list of ranges.  This separates the
-looping over ranges from the conversion to a range.  Yes, it gets
-incorporated into the list at the end, but it's the simpler steps
-that are the win, imo.  Thanks,
+I tested v2 on a Surface Book 3 (IPU4P 8086:8a19; rear OV8865 on CSI-2
+port 0; front OV5693 on port 2, 2 lanes), applied on media-committers
+next at 27285b099fbc. Two follow-up patches are in reply to this mail.
 
-Alex
+Rear camera worked as posted. Sequence numbers are contiguous and every
+PIN_DATA_READY timestamp matched a recorded SOF.
+
+Front camera (11/12): the timing quirk only matches "Surface Pro 7" and
+thus weren't enabled initially. Without a match, the front camera fails
+with "DPHY non-recoverable synchronization error", "Frame sync error"
+and FW error 8/1, and delivers no usable frames. Patch 1/2 adds a
+"Surface Book 3" DMI entry.
+
+With it I get 0 CSI-2 errors, contiguous sequence numbers, 34.9 ms
+frame spacing and correct images. The OV5693 driver exposes a 419.2 MHz
+link frequency, so the formula in the comment gives
+1360 - 32000/419 = 1284, not 1269 (350 MHz). On the SB3, 1284, 1269,
+1200, 1340 and even 661 all work equally well, so the exact value is
+not critical here. What matters seems to be that the quirk path programs
+registers 0x3c/0x44 (the data-settle registers in this port's narrow
+layout) and skips the generic termen/settle writes, which put 0 there.
+
+Two suggestions:
+ - match on port and lane count (or IPU4P in general) instead of
+   per-model DMI, or at least share one entry between SP7 and SB3;
+ - if a per-frequency value is wanted, derive it from the sensor's link
+   frequency at stream start.
+
+I can test either.
+
+Buffer timestamps (03/12): ipu6_buttress_init() takes the TSC reference
+clock for IPU4P from the BTRS_CTRL REF_CLK_IND field. On the SB3 that
+gives 24 MHz, but the TSC runs at 38.4 MHz: the firmware SOF timestamps
+of the rear stream advance by about 2,560,900 ticks per 66.69 ms frame.
+
+Frame spacing is still right, but every buffer timestamp is pushed 1.6
+times the SOF-to-completion latency into the past. The rear camera's
+buffers complete 66.6 ms after SOF but are stamped 106.6 ms before
+completion; on the front camera, 32.5 ms becomes 52.5 ms. Patch 2/2
+uses 38.4 MHz on IPU4P instead of reading BTRS_CTRL. With this patch
+applied, buffers are stamped 66.6 ms (rear) and 32.8 ms (front) before
+completion, i.e. one frame readout, as expected.
+
+Feel free to fold both patches into 03/12 and 11/12.
+
+Tested-by: Ryan Gregg <dev@ryangregg.com> # Surface Book 3
+
+Thanks,
+Ryan
