@@ -1,52 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797050344;
-	b=JVQ5yN0YC6LCIpzFu+ttLwjd3sdTIGy15sWCLo0KoHZkqB969KXa3YEeBq3FdFS1Ql4y
-	 QurJAsA3RAgp3Bgnay7C5f/fHpqnACmxFAk9avtEtEwhq4hAH5kxqOn1NefY81nGnDU94
-	 NXNpW+ER59YbUIaITR9xFiTsK6zICcK9NYNDMyW13fCP1/qmtoEmA7pMJy6+YOE10jW3K
-	 0UVyBX/9cgttU/dKXRBl5xoUybT+VQDK44fcrwLF4/gaXFejHn64yobgSNekO4dyUQo+H
-	 UjQG+BzF3BvKhHgyNH9p45yDhJn+B8c7D/81vDyaFaT3LQhJBIL9QWZyfQ2PzeQuXvQ==
+	t=1797050471;
+	b=eSszfCPYN2ZxPCMqbsewTCefBMP/h+LtZtpzO64EPmof/m6viizpyjFgCc56cIgTcHTP
+	 WfVgY654vabkLc1ORI8VdvzLuJZNNnGv52heUpBgyBSEWjNnMNT+kQyPuUA4l4P3PZ/BG
+	 regOhcvJJGbz3TXwz1An9Wx4ycqXuIbA2ReFfx1vW2QvX0W/6+GK3PmAs2a1BQfWWc+WY
+	 T5LHyV9hk7E3rfoJvi/XXY1v6HF7S6LgdidX5WW+PrrLn+nXXnqF4KxdSYWgH2G5CrCs/
+	 nZtadKdXpe6G6faGcvqVOzr+xcGPhMjenB01SuDudMTdRtIYVkj8NMuQrnFVoqdmzEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797050344;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797050471;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=pKgwwRoyhjk1FVud9AiUFItJqi8HcbiKXO3XL881TFg=;
-	b=T8kXIs+bMr8MuPCWqRfLXxz5OR+OE6ScmAzdhOQ4481x7Yg9TeEjljX3CVP8qfPNKKYd
-	 FcRTdOKOWDJ5uOHkoV3NtV4h3/6Q1FQ+StxTbsgSSXf1c0maxYa0Wy+jsew3wAKIBtmUb
-	 DP3+YMigv7/pI0WP87ftCEQJcd/YGUeyRK5Uar96TYUt2rSdKB1nr5XXgkAk2UtyZfpnd
-	 DolU9QRxKW30lhcYZ6SDe00WZzZYhq/UDZxXg/RZmXHlJoHev05TdmqkhyKZo6oc7WpMi
-	 wRqM5VL8ZkAtOEe+yA6roomjgtiPAXblGp5Xzpy19cf7zPzrvj73JrLV+KfsOlkQ/wQ==
+	bh=zl1AnboZxNzBrUUd/AT65cNk83H1k0lp18BIJF37e24=;
+	b=tbhlsFECYpmHx62INFFIOuu4h81IYtq7G8ncdp5IpVfdMf2jJjHSea2D0QYBSG7DTOMM
+	 kDjdYkj6iiek2oakKvxfSXkd7KiIBE+oqNfyp4Nl/nDPQhHQnRGONRLRc/GK19vO+9TUo
+	 rS03tP4NyWOSrIAVDTDRMh/7OE2rg1Ta9pEJcCF1d+BxGQPS8HZkkv8fPEdwmMMQNQ9nj
+	 Ika4yBsNKuDbYGIqwzNgdCHMRjlmeqQoSMQK+9vq2SVaGkObsRPKusrrMMp6I+QtEGUNn
+	 xAOHfJ01meUQoqVrM4N/7g4lTzBDab6WgdZYKtkkitC2KNr0uhr0YnTIwWNNoPzuRZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=brilbldN;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=AEJVDj0B;
 	arc=none smtp.remote-ip=101.71.155.101
 Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB908606A31A;
-	Sat, 12 Dec 2026 04:39:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB908606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F4CC606A31A;
+	Sat, 12 Dec 2026 04:41:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F4CC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=brilbldN
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=AEJVDj0B
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70aa18f8b;
-	Sat, 12 Dec 2026 12:38:59 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70aa1e336;
+	Sat, 12 Dec 2026 12:41:06 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: niklas.soderlund@ragnatech.se
-Cc: mchehab@kernel.org,
-	geert+renesas@glider.be,
-	magnus.damm@gmail.com,
-	linux-media@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
+To: Minghsiu Tsai <minghsiu.tsai@mediatek.com>,
+	Houlong Wei <houlong.wei@mediatek.com>,
+	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
+	linux-media@vger.kernel.org
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
 	stable@vger.kernel.org
-Subject: [PATCH] media: rcar-vin: set drvdata before registering the video device
-Date: Sat, 12 Dec 2026 12:38:57 +0800
-Message-ID: <20261212043857.2933026-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] media: mtk-mdp: set drvdata before registering video device
+Date: Sat, 12 Dec 2026 12:41:04 +0800
+Message-ID: <20261212044104.2934732-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
@@ -58,99 +63,162 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2688c0f9603a1kunmbfa000571032ac
+X-HM-Tid: 0aa2688dff1c03a1kunm301678b410346d
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQ0pOVk9DT00fHUlKTkhOHlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHUhKVktLHxkZSh9NT0hNSVYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=brilbldNofpKMLZUFdmK9BRWPvxLY5yA1JmfWeD7NQIehsdmM52LcqlDm9aTOcrKHLSuj2SXSqQ2bsDHcbhoY31C9urLFf//rphC7IQbX1b3vU+Fmg+pRECmTWzHn8DiNbb6hkr1OPr+cUsmTYqwKGA5ZIrJaLKbyBHa7gx62xo=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=pKgwwRoyhjk1FVud9AiUFItJqi8HcbiKXO3XL881TFg=;
+	b=AEJVDj0BD+l1nNCCnE4ODYMCq8rcYwTRkr5QG+BXyIvYKFf+H7Z26tbGQ3L/I0n7D74C0l/bmhv5ToAVdoeyn5xWw4yS/exODHJiAt7SquyWDkUyGl9178xSbN0mETEpQx0lBwBucxXgdC1n9kq4Mr07DqaiQn4uMFpLzYI41yA=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=zl1AnboZxNzBrUUd/AT65cNk83H1k0lp18BIJF37e24=;
 	h=date:mime-version:subject:message-id:from;
 
-rvin_v4l2_register() exposes the video device to userspace by calling
-video_register_device() before storing the driver data with
-video_set_drvdata().  video_register_device() sets V4L2_FL_REGISTERED
-and creates the /dev/videoN node before it returns, so an open() of the
-node during registration passes the video_is_registered() check in
-v4l2_open() and reaches rvin_open(), where video_drvdata() still returns
-NULL.  rvin_open() then dereferences vin->dev, which is a NULL pointer
-dereference.
+mtk_mdp_probe() publishes /dev/videoN by calling
+mtk_mdp_register_m2m_device() before the VPU side is set up:
+mdp->vpu_dev is not assigned yet and platform_set_drvdata(pdev, mdp)
+has not run.
 
-Trace from a v7.3 KASAN test kernel with an unmodified rcar_vin module
-compiled on x86_64, where a stub module registers a minimal
-device-tree platform device and a fake V4L2 subdev so that probe runs
-through the async notifier complete() to rvin_v4l2_register().  A test
-module holds __video_register_device() for 1.5 s while another CPU
-opens the new /dev/video node:
+v4l2_device_register(), called just before the m2m registration, has
+already set the platform device drvdata to &mdp->v4l2_dev (it only sets
+it when it is empty, drivers/media/v4l2-core/v4l2-device.c).  An open()
+landing in this window therefore reaches mtk_mdp_vpu_register(), which
+takes platform_get_drvdata(pdev) and uses it as a struct mtk_mdp_dev *
+-- but it is a struct v4l2_device *.  Reading ->vpu_dev at that wrong
+pointer loads from beyond the end of struct mtk_mdp_dev, into the
+zeroed tail of the surrounding devres allocation, and yields NULL,
+which vpu_ipi_register() dereferences:
 
- BUG: KASAN: null-ptr-deref in rvin_open+0x37/0x130 [rcar_vin]
- Read of size 8 at addr 0000000000000000 by task sh/80
- CPU: 1 UID: 0 PID: 80 Comm: sh Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  rvin_open+0x37/0x130 [rcar_vin]
-  v4l2_open+0x11a/0x250
-  chrdev_open+0x159/0x370
-  do_dentry_open+0x253/0x850
-  vfs_open+0x5a/0x1b0
-  path_openat+0x96d/0xe40
-  do_sys_openat2+0xbe/0x160
+  BUG: KASAN: null-ptr-deref in vpu_ipi_register+0x32/0xc0 [mtk_vpu]
+  Call Trace:
+   <TASK>
+   vpu_ipi_register+0x32/0xc0 [mtk_vpu]
+   mtk_mdp_vpu_register+0x51/0xa0 [mtk_mdp]
+   mtk_mdp_m2m_open+0x77d/0x8d0 [mtk_mdp]
+   v4l2_open+0x11a/0x250
+   chrdev_open+0x159/0x370
+  </TASK>
 
-Move video_set_drvdata() before video_register_device().  The assignment
-does not depend on the registration, and on the failure path
-rvin_v4l2_unregister() only unregisters devices that report
-video_is_registered(), so the earlier assignment has no other effect.
+Move vpu_get_plat_device(), vpu_wdt_reg_handler() and
+platform_set_drvdata() before v4l2_device_register(), so the video
+device is only published with the VPU data in place;
+v4l2_device_register() then finds drvdata already set and leaves it
+alone.
 
-Fixes: f00add9655e1 ("[media] rcar-vin: add Renesas R-Car VIN driver")
+The failure labels move with the code so that each error path undoes
+exactly what the completed steps took: vpu_get_plat_device() holds a
+reference to the VPU device (it looks the VPU up with
+of_find_device_by_node()), so a failure of vpu_wdt_reg_handler() or
+v4l2_device_register() now falls into a label that releases it with
+platform_device_put() before the workqueues are destroyed, and a
+failed mtk_mdp_register_m2m_device() undoes v4l2_device_register()
+first -- it must not call mtk_mdp_unregister_m2m_device() because the
+former frees its own state on failure.
+
+Fixes: c8eb2d7e8202 ("[media] media: Add Mediatek MDP Driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
+ .../media/platform/mediatek/mdp/mtk_mdp_core.c | 39 +++++++++++-----------
+ 1 file changed, 20 insertions(+), 19 deletions(-)
 
-Tested in a QEMU x86_64 guest on a v7.3 kernel with KASAN and lockdep,
-with the rcar_vin module built from an unmodified v7.3 source
-(CONFIG_VIDEO_RCAR_VIN with COMPILE_TEST).  Stub modules register a
-minimal device-tree platform device and a fake V4L2 subdev so that
-probe runs through the async notifier complete() to
-rvin_v4l2_register(), and a kretprobe module holds
-__video_register_device() for 1.5 s while another CPU opens the new
-/dev/video node: the report above appeared in 3/3 runs.  Three earlier
-runs with an older build of the stub showed the same crash signature
-(they carry an unrelated media_create_pad_link warning from that stub
-build).  With this patch applied, the same test showed no report in
-2/2 runs - the first open of the node lands inside the held window and
-the device registers normally after it.  checkpatch --strict is clean
-on the patch once the sign-off is added; the code is unchanged by it.
-The register/set_drvdata order is the same on master b83b037f934ea2bc,
-where the patch applies.
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+mtk-mdp module built from an unmodified v7.3 source.  x86 has no MT8173
+device tree, so three test-only modules provide the environment: one
+registers the "mtk-mdp" platform device with a minimal device node, one
+fakes the VPU platform device, and one holds the probe for 1.5 s with a
+kretprobe right after vpu_wdt_reg_handler() returns, which is still
+before platform_set_drvdata().  The natural window is the two statements
+between video_register_device() and platform_set_drvdata(); it was not
+tested by itself -- all runs used the window widened to 1.5 s.  A
+userspace loop opened the published /dev/video2 in that window and
+produced the report above in 3/3 runs.  With the fix applied the same
+test gave no report in 1/1 run, and none of the 525 opens produced the
+driver's "vpu_load_firmware failed" or "mdp_vpu register failed"
+messages.  The patched run used a module built from this exact patch
+(default and W=1 builds, no warnings); the failure-path rollback was
+rechecked against the resources each completed step acquires.
+checkpatch --strict is clean.  The publish/set_drvdata order is
+unchanged on master 07aa4b02beee4a45, where the patch applies; the
+master file differs from the tested v7.3 file only in two
+devm_kzalloc_obj() lines (:113, :152), outside the patched hunks.
 
 A reproducer is available privately on request.
 
- drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c b/drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c
-index 4961d28f42c7..ae562c3a2861 100644
---- a/drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c
-+++ b/drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c
-@@ -762,14 +762,14 @@ int rvin_v4l2_register(struct rvin_dev *vin)
+
+diff --git a/drivers/media/platform/mediatek/mdp/mtk_mdp_core.c b/drivers/media/platform/mediatek/mdp/mtk_mdp_core.c
+index c065cdede7b0..2ae82f2c897f 100644
+--- a/drivers/media/platform/mediatek/mdp/mtk_mdp_core.c
++++ b/drivers/media/platform/mediatek/mdp/mtk_mdp_core.c
+@@ -180,19 +180,6 @@ static int mtk_mdp_probe(struct platform_device *pdev)
+ 	}
+ 	INIT_WORK(&mdp->wdt_work, mtk_mdp_wdt_worker);
  
- 	rvin_format_align(vin, &vin->format);
+-	ret = v4l2_device_register(dev, &mdp->v4l2_dev);
+-	if (ret) {
+-		dev_err(&pdev->dev, "Failed to register v4l2 device\n");
+-		ret = -EINVAL;
+-		goto err_dev_register;
+-	}
+-
+-	ret = mtk_mdp_register_m2m_device(mdp);
+-	if (ret) {
+-		v4l2_err(&mdp->v4l2_dev, "Failed to init mem2mem device\n");
+-		goto err_m2m_register;
+-	}
+-
+ 	mdp->vpu_dev = vpu_get_plat_device(pdev);
+ 	if (!mdp->vpu_dev) {
+ 		dev_err(&pdev->dev, "Failed to get vpu device\n");
+@@ -209,10 +196,23 @@ static int mtk_mdp_probe(struct platform_device *pdev)
  
-+	video_set_drvdata(&vin->vdev, vin);
+ 	platform_set_drvdata(pdev, mdp);
+ 
++	ret = v4l2_device_register(dev, &mdp->v4l2_dev);
++	if (ret) {
++		dev_err(&pdev->dev, "Failed to register v4l2 device\n");
++		ret = -EINVAL;
++		goto err_dev_register;
++	}
 +
- 	ret = video_register_device(&vin->vdev, VFL_TYPE_VIDEO, -1);
++	ret = mtk_mdp_register_m2m_device(mdp);
++	if (ret) {
++		v4l2_err(&mdp->v4l2_dev, "Failed to init mem2mem device\n");
++		goto err_v4l2_register;
++	}
++
+ 	ret = vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
  	if (ret) {
- 		vin_err(vin, "Failed to register video device\n");
- 		return ret;
+ 		dev_err(&pdev->dev, "Failed to set vb2 dma mag seg size\n");
+-		goto err_reg_handler;
++		goto err_m2m_registered;
  	}
  
--	video_set_drvdata(&vin->vdev, vin);
--
- 	v4l2_info(&vin->v4l2_dev, "Device registered as %s\n",
- 		  video_device_node_name(&vin->vdev));
+ 	pm_runtime_enable(dev);
+@@ -220,16 +220,17 @@ static int mtk_mdp_probe(struct platform_device *pdev)
  
+ 	return 0;
+ 
+-err_reg_handler:
+-	platform_device_put(mdp->vpu_dev);
+-
+-err_vpu_get_dev:
++err_m2m_registered:
+ 	mtk_mdp_unregister_m2m_device(mdp);
+ 
+-err_m2m_register:
++err_v4l2_register:
+ 	v4l2_device_unregister(&mdp->v4l2_dev);
+ 
+ err_dev_register:
++err_reg_handler:
++	platform_device_put(mdp->vpu_dev);
++
++err_vpu_get_dev:
+ 	destroy_workqueue(mdp->wdt_wq);
+ 
+ err_alloc_wdt_wq:
 -- 
 2.43.0
 
