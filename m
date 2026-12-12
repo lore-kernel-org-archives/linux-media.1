@@ -1,111 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797034764;
-	b=hEQHelqC4mmI5reRi3nlTruvQlMIrO9ixeaQn5oJ2yo17wAeM/YvCe/UZjer8zFv56I7
-	 7LqPrymR0eVQ071OyHuPzCmE4eaFfoI0hzWLKBgAX7RPra0rGt20uFzKIqw/kwvjmaHcB
-	 /8TG4q58ZzvfFF+xOyHlNM64yisk++5x50ZbjZkvk1YDfqq27uA9OF/8WrDdT6yGKhGIY
-	 ZeMeTcSL6gU7Eh1sEN7OGChk770mQJao3E4FQuuRTvsOnVzGmpfbV+QXjRsAQn8uSqHEr
-	 G73xC0hL/XosConqxP2oXWG0WqmgqaFB1UVy323cyaDexKhT6guqOPVinCkk4FEtO6g==
+	t=1797034765;
+	b=iHzVz1XcA14klMm1mUXA10oiwZpHYEAXEDdCVG9KIhI8IFRTIyHMlQGTkGjy1hPw0UrZ
+	 NZb8b7OCkyJM8kpWgYT7Dam1ABtEPBqoIJXd6lpo08WgX0BkoJdWorHumZKKAKmZF0CZ3
+	 lSwVovRxByDSSrfGQ/QEfUbx/m5K+O3dg/iQpOKpmcL79B2yvFCSXERYDiQXuau2Rxc6z
+	 5JOE/dPIRK1mAdSPeS7Pa8+LTj/Hy1Tl088ivsiFONwiSD3CU49sFisAjK54YuoubevXB
+	 2OsSqbbVi3RymRUsMlBmQ8xpe1jXV4ykv5d2H7cxAxlEHXzYek3wVA6MOQiNGuXNmXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797034764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797034765;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=0UN2evz4oz3cDUnPVCvrAzrbmpTVNVnPW4beoEd/DU0=;
-	b=mRY7UuNzIycHSBxOY/JPiyPENkMFowOzFmrp2pgdBpvxSgLgnfDEwz1TvLq+939HY0oZ
-	 50DrZEHQHaniHb+tmLfpkmqLEYnIpgP1dYGGWO5uV/KZ/hHuL/3gMzVHLv8bcSzWbbZYP
-	 0bGJha8wVg2g+bIHIpVRKwbsi5rjcZJGvViqlbBNuq7eXyIZIq7mYIbf4Or9qz0THrtny
-	 7pEBCfJgH0UNyxKoPe5T18xpxpKvF/4QUtjEtz1sTweflBjmCNZfYIbQwdzYbMMtr0mSG
-	 mO1znVYK2nKIAko8ZWEkI0JSi4g098nv/F2tqMYUM81Vg5UNanUEzYpP8E+E+3f35Wg==
+	bh=875xSrP4GDwdMFsUIF0LFhG1EaulRAAjT0P1GQ04xoI=;
+	b=KBlYz1ORmeeUZAGUPxfTOkFyIt1PFGSBSFX9c0aovcniAp/B8NRMxxRvbSS5vctZ2WUD
+	 qvlMMiaKLAXzH7D3S66t8tp8Kci3WEGPznvhzekFMVOyfISg9lyJFsbL/sM8Y2NbRNL9E
+	 gG5TJhVaD90B5Q1USTsjvZHRvBL6e7GrSHhOAvbw7vF2Bqv4fnugnxJ/OsXgoPfrrKrgz
+	 N+fkGv0SX/hOYWWZtC4X90G16zGt6RD5VnsRyf6cRgjimL6CkcwMkFax8npb5vpujVXb7
+	 k0qajww3EdSoFNSCJypPlQf8NXPzXZoaU23nfrD6Ou8BKeuvXBGFPaRP5i7Pud8TkxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ryangregg.com;
 	spf=pass smtp.mailfrom=ryangregg.com;
-	dkim=pass header.d=ryangregg.com header.i=@ryangregg.com header.a=rsa-sha256 header.s=fm1 header.b=UhPpqcX5;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ITkxz0SV;
+	dkim=pass header.d=ryangregg.com header.i=@ryangregg.com header.a=rsa-sha256 header.s=fm1 header.b=qB2n2wSj;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VoktWxze;
 	arc=none smtp.remote-ip=103.168.172.154
 Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B678606A334
-	for <linux-media@vger.kernel.org>; Sat, 12 Dec 2026 00:19:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B678606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DAB4606A31D
+	for <linux-media@vger.kernel.org>; Sat, 12 Dec 2026 00:19:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DAB4606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ryangregg.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ryangregg.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ryangregg.com header.i=@ryangregg.com header.a=rsa-sha256 header.s=fm1 header.b=UhPpqcX5;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ITkxz0SV
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 9CD5E1400133
-	for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 19:19:22 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=ryangregg.com header.i=@ryangregg.com header.a=rsa-sha256 header.s=fm1 header.b=qB2n2wSj;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VoktWxze
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id A2B781400133
+	for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 19:19:24 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-06.internal (MEProxy); Fri, 11 Dec 2026 19:19:22 -0500
+  by phl-compute-02.internal (MEProxy); Fri, 11 Dec 2026 19:19:24 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ryangregg.com;
 	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
 	:from:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1797034762; x=
-	1797121162; bh=0UN2evz4oz3cDUnPVCvrAzrbmpTVNVnPW4beoEd/DU0=; b=U
-	hPpqcX5fT45H/4rC+LUoWatNkIERyAyvOZeFBM97vRalv0fktHlOaJTv/kcKcuIn
-	NA++ZLewWKhjI2kvAsf55kEq0XqAnJtQbTOTJRqniRHHBX/hFNXXQomYLUqL/yXX
-	PxeVwoaJHzwYzzFuGAp0k8/9v7fP0vo+/Goz9kAlW4sonR85y271WGMYBc6NbXrm
-	/ZM7ZCZLzUfDC0x2t3KMo6RD/zrHEb2vJhwPXvpO0mVBVbF3hVfjLLB6coImnvTv
-	nhllczRkWpNrLmRu8GVE5LXNNqmyK7UnPMc3R7SO6VXzEYb7MHVV7AMXSw4k+uRn
-	Rn1WSGB7DlDlTvK+yIpFA==
+	:reply-to:subject:subject:to:to; s=fm1; t=1797034764; x=
+	1797121164; bh=875xSrP4GDwdMFsUIF0LFhG1EaulRAAjT0P1GQ04xoI=; b=q
+	B2n2wSjAje00tYoyzKaOxReFd7ZFShehhyrAqq7qy+hWDLfwf91wM6qxoA1dOjDO
+	FAa2nTBKP6O3nCREcR+JnvutOnwvND++a2RLKCHPsOxXhX9uSGUy4jffH7FxTK6H
+	LBe5zmSahF+21GkSQko/seB8zPXJKkjP80U55qOubi6n51wLF5ChoUCeoZRjX63i
+	EvE4If8KP2HCgv0RRGIUD8KBD4VQ+jWf9wqM8ebZMzzVKtOuDhNH7wonWkuHa98B
+	VUzOSwVmy44t8Pdin0ziAwp4ScBcndGY+EFeqQHBpGdO3Z4A3Ymmxfey81n7TWaI
+	r9mg1n6sG8OoCjkcDMaJg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797034762; x=1797121162; bh=0
-	UN2evz4oz3cDUnPVCvrAzrbmpTVNVnPW4beoEd/DU0=; b=ITkxz0SVhCnD1nLUI
-	kOm7mTIK1tR/bNy+pz4DBUAyt0Wvnc3VNUbFxKVOD/w7fMgWqUmM9+R8R67CjSOY
-	dGC58X9i99nTVq/utvMz6zDnQBMTQqNQoDW6mmGBH6gdUG7RVrcp3CqfegY4cDC/
-	yT7BzgNX+pl4FYj8OFzvVT9W+5oGNqtBV6JKEAU85BgZDOgHXMuTmxGQGM8zt6uh
-	hkWy5xjNkAOnd0ddRQt2sh3pNtRiXjYAd4VGoapFwL3L+szoxMyaqE3Z2JXAzqWo
-	IcDj7euExVJGmkY/wbBNyO0RxIZp06Q0G8lPJlg/K3wjrg1Bv9OPsofS9V1LMEzI
-	dP3Hg==
+	:x-me-sender:x-sasl-enc; s=fm1; t=1797034764; x=1797121164; bh=8
+	75xSrP4GDwdMFsUIF0LFhG1EaulRAAjT0P1GQ04xoI=; b=VoktWxzeAKsuQIocn
+	4hDyR+H4uHaHKcrnAaYlkFVhue3PhfQtiI6FF6OV5gwN49KKPqNO3OpZOfn2mZ0J
+	oG1OwTcIhK2ISp5GUH23YfyLQ1O41zLJ3UsAGSkhkuUswJmT/53uLg1MTUlXTgut
+	Yy86NtUmGUAAYnvxSJAzar/zb7MP8oPX0zCCM7hKfjH6D7gjyhCaUkYFFTDRJ42v
+	kLKTsYb5p7uIgJfSMZ53qu1xOuWH7+3npIO5Vf90E1C8j2OOUYL79R6+h//BIOyc
+	LQd0HpmZL5vfpoYp1Gp3DYfeTuo7xtq5c1qdMF71Ws6r9gNdsu+qyHQZ7THGDtVD
+	kMRfA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=ryangregg.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797034762; d=ryangregg.com;
+DKIM2-Signature: i=1; m=1; t=1797034764; d=ryangregg.com;
 	mf=PGRldkByeWFuZ3JlZ2cuY29tPg==;
 	rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:dvMwdYrxjN0bB4zVS1YO0EYPczIwA3LsmKehj89tHqEc9F3
-	zOUxNl8zQl4/4KV4enicKyYcF0c9ryOGeu8uETMokiw8KdMYexigZarUFDSf4Rx2
-	NW6+k3kjhbH59E4v960fxhlJxmkUOBNT8rdSeBmHaJk+XRxPCVgDUvL3nixGezZ+
-	zsPCIDxBZnljH1kswx3v6rZqw3AL1G+HgV/nTo11MgFKmeaSVpIbPrIq/HWVmejI
-	300e1nXg9aFmup+7gvpRH6in0FkkC/eax3q5DEsZoN4tKdJlcyDVddOwnKOondjp
-	ixDEQnBj0Q4+4wDeA1RiOhhwYAvEci683Y0HAmA==;
+	s=fm1:rsa-sha256:YODDHh0mIcsoQUAi7sncopRMFySZfnXNeJayPVU+nV0VamE
+	aWkPnDLPtaYqdwNv3Tb40F0tl2PnKPzmvnS/l18tpWtPl5UA+U2E4QuxwvgptvNO
+	YrPfB8PVJTUsRVRekAQ6TBzLCK4ZSDjHBc3dNVXiLKAf5e88yPhlTcqjnzrMAbcT
+	rPKGlbeQlATSQT82VRJuFpDXz2MAsLNRd0hbjUN6O4GA47zf35Ag2lcSvGx+x2/U
+	WYjAgGfNzcUmHPN2ZUJJS+EyWI/88DcGhBbYZffa9EH0t3D5BLOTzIbVP0q7wkLh
+	00W4kvNaPcizwD/ag5qSmXdAojrXNwcC2Zv8pdQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:nKuU0hgGlbao9r3//OHsWbiVuuRv7kb9JkA4CAvaAgU=:CmiJihoK3GaY2ld1pMHFPATiVFY7/xdTsSTr2QIuDQk=;
-X-ME-Sender: <xms:CpMca9zjC-yumVDOHfzXo7L84vwJHrxwoH0o8rPWlQ3y0aiM6_XdMg>
-    <xme:CpMca-Mq0EIAV4jG9hd7mKxDuTz5AkWJ-ju9P3uzJdhSVeVhELmhnV4Sk1_Dm5zHF
-    x9ESNOJcWmJXR1p99nfzcMqGL90v-3e9FGspDMWIho1ta-Tk5KZO3U>
-X-ME-Received: <xmr:CpMca3o6G7urSE7bL6IENz6WqwDnph75GVLDTVLkCJhZMOA0KfsndEg4U4Z-hmujOveOSoa2WfHhtzTPbgoLqUoEePkggWc>
-X-ME-Proxy-Cause: dmFkZTEuT9hEZtV7h9V7hHzpA/G2jUO7avizGSoWvibQREkloyuAocyS6t1jXVC47mTtPm
-    tZ/oWiesA//IN3zOi6PD3NTwy8PzXWd8ILO/XMtnDht453QHsyt8AlhWpy71L8/2kZI2Zv
-    44omTWPh8NBRpFuDbEXl/sCtjj7Z8YNI92ZO6DmwWqQoD7jrNsmjOlUtIH3/0gk65jXuYt
-    dj9jkCAArK5wL9EZKo27T8GJLZaI5v1wZjYmC/GFUfwl1nlVsaz0i2RK5HP/l+tw1qsinT
-    9Q78KX5lS9ZAylqp1eamF1KVYJmkEOVQPAzTKT/wT2kFIO29ctSEDlDN5E1Ojji2CHZVri
-    1EhGlvpCWHFD6NJTWfYefoxX5KDRVXddQZpdaLLm+0aZnKTv1Pu8wIscVjLlmQrboTxd/H
-    R3DDS1KJgjhWrFOTjt4fL/JalIrEFjqnZxUCi9aYnYfOUJub1udRgDF5RUKF3+sEqVfijE
-    S8SlsSrZtMX4n/i+4uICZiTuRgh40WsiWy/jUIzFNwJlCBH/Ta5CxScQxVmSjC4vtCiQ+L
-    lZ7ooVFR55feff36unQZEWJQMqQwErvsykqVaJpuhyeTNfTz1iD2FAdc0W+Ec6B0NAISzh
-    OVewb8WBAgN51p30CbsqSzZY/lkk/gQftTnAmp+LrZM+i7nSIh2/IFaPyRKQ
-X-ME-Proxy: <xmx:CpMca99LG4NoXy8inil0-_5KsfDnJO8qXrIJyOAEq_9ac6Pfb0MU3Q>
-    <xmx:CpMca11KU2ZzPTtJlqWGHkaGW3A-NythrEvF4BODwJo3BEKecG8NMg>
-    <xmx:CpMca4D2RuN-i4SwtoYhaoejj3S207AgVorjhlBr6Kvf0-QuZkZmkw>
-    <xmx:CpMca8CQj4f2OOlfTzVujgHIdu_pa6H4nJKH9TjwXP4DMBCn5ot5ag>
-    <xmx:CpMca_HnJKuZ7u1KADRHEkFZvfi4ill8Q5bbut8zcQELpDpTSbXSA8nk>
+Message-Instance: m=1; h=sha256:pTS5AYIi5EfMG89i6qNt/k0WhWcbimhjMS0HbfndxQY=:qqA7WOA7XNHm6vuADiDtzSTjvetY9xV/JQjpVk6q/Q4=;
+X-ME-Sender: <xms:DJMca9aO7qkFrOk7o3sPrDODqGtJaurOYSXWMYDe0h_c3GJq6a8_WA>
+    <xme:DJMca1WTZyyfPeAxP4uJCTwzbryQake0lCzlGioOw6KRb1oACwP88OSN1_pPL8m_-
+    T2PNAkT_Ak7yqgLYUHq-okeVfOyfKyCVKrb0NUlHrD5gQxmpYuQQZtF>
+X-ME-Received: <xmr:DJMcawQfgV3W7KAx8r0kqTzeAIQ2vduDQnujV1FBW8QQiyYdn8Nb92kOa611mXEvDu3xe1MBoxPLyk-0aYaDGYpqsjsafhg>
+X-ME-Proxy-Cause: dmFkZTEjAUVNGUh100eu6wafIobnrOnPzUqUKOQ8Olg0OkBFeKOsh75iLbdzqS8151nGP4
+    60EGHVxKZgFpNuX3jlqo6V9iRw6sg00roJX0aDzzv1pHtAdStDmyReWDFi4EAerQByZC+0
+    udEpc+D6WJTRIH3+GMd6rOH77K0DCDpcfsYzYwUy/yoRzkjUD2c9Cy5ltQu3Oq43QB22Bq
+    S6FqyidVflVutueDmerMfHWaVVxyHK7t9EPuIOFBzS9bTt9RswQzAu57ai7GIiIhwYXUaC
+    eMoJjjDHZtunoESFHMs8Ne0McLadmjmvl/R1nR00OkYEpwQXYQQRxTxxIELggXBETw+aYi
+    gFt9NH5tKmaAd4yNkEfhFxiCIWWe/xcmyOF6vJ6jfZpJXHpy7+1KOinNyFVJYTUsofRZrH
+    QOM3U4rYq/nqBzZuuWHI3R/6wLlJlxAtrwvykFoEKQZozbxlnIIM8LWRuywy6uHtvPWDAF
+    8Hy5BRRqm8LfYVEKQd1nyCJRnRNlCUpmd+Mb+jvQDw5Pl8K7NJhVByu0kHcX1Lh8ty4jrG
+    VykdJoahGRbJL2lfRWuwvLNAF+4mmMAC7cJyXwxWFJHbNQnGRhgicLOPmxLdJ7iEFok5Ov
+    C8YwZ8GtWxjm8MH3BtSrucMywgmVp06X21nuXNXrWWLsqOHVItQcac/2cu8A
+X-ME-Proxy: <xmx:DJMca6GWCY97i-8vMWRlbEqFfykdlcOOMWNrTWVZZzzqW2v763XOug>
+    <xmx:DJMca_dqy7gWlaU3I7l33Lwww3WCBFV1yjVfwIXuZ_qSdpnOCEHNVg>
+    <xmx:DJMcaxI0r4eAwaQZrisYb464DhFjpsX5lMq-g9C4kNGqoHjobz1ETA>
+    <xmx:DJMca-rz2o3bPiqUbXM_ciIcpO-x56qGRTEmcFllq3YGwIN_PFWHpA>
+    <xmx:DJMcazs7y1rUOlMuMIV0p4RRME92_1rv3a3tJRwoL2KjB6lJ0J5BsUiL>
 Feedback-ID: ie67e4b3d:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 11 Dec 2026 19:19:20 -0500 (EST)
+ 11 Dec 2026 19:19:22 -0500 (EST)
 From: Ryan Gregg <dev@ryangregg.com>
 To: Ruslan Bay <ruslanbey@proton.me>
 Cc: linux-media@vger.kernel.org,
@@ -123,9 +123,9 @@ Cc: linux-media@vger.kernel.org,
 	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
 	johannes.goede@oss.qualcomm.com,
 	Ryan Gregg <dev@ryangregg.com>
-Subject: [PATCH 1/2] media: ipu6: Apply IPU4P front-camera CSI-2 timing on Surface Book 3
-Date: Fri, 11 Dec 2026 16:19:15 -0800
-Message-ID: <20261212001916.12054-2-dev@ryangregg.com>
+Subject: [PATCH 2/2] media: ipu6: Use 38.4 MHz TSC reference clock on IPU4P
+Date: Fri, 11 Dec 2026 16:19:16 -0800
+Message-ID: <20261212001916.12054-3-dev@ryangregg.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212001916.12054-1-dev@ryangregg.com>
 References: <2MQDQgaaKZ4HAu3U6zhMj_Muf_H8tsVGLh_CSXM_kxcTL51pE14U9-brGqLYwPPJfDXHog_jWWWOTgToPYLMVZN-KW80t9sDIlEw1uwg-FA=@proton.me>
@@ -141,70 +141,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Surface Book 3 front camera is an OV5693 on IPU4P CSI-2 port 2
-with 2 data lanes, like the Surface Pro 7. Without the shifted data
-timing, streaming from it fails with DPHY non-recoverable
-synchronization and frame sync errors.
+ipu6_buttress_init() takes the TSC reference clock from the
+REF_CLK_IND field of BTRS_CTRL. On IPU4P that field does not
+describe the TSC: on a Surface Book 3 the driver ends up with 24 MHz,
+while the firmware SOF timestamps of the rear OV8865 advance by about
+2,560,900 ticks per 66.69 ms frame, i.e. 38.4 MHz.
 
-The OV5693 driver uses a 419.2 MHz link frequency, so the formula
-used for the Surface Pro 7 (data_ticks = 1360 - 32000 / F_MHz) gives
-1284 ticks. Add a Surface Book 3 DMI entry with that value and include
-the matched system and tick count in the debug message.
+ipu6_isys_buf_calc_sequence_time() sets the buffer timestamp to
+"now - ticks_to_ns(tsc_now - tsc_sof)", so with the wrong rate every
+buffer timestamp is pushed 1.6 times the SOF-to-completion latency into
+the past. The rear camera's buffers complete 66.6 ms after SOF but
+were stamped 106.6 ms before completion; the front OV5693's 32.5 ms
+became 52.5 ms. Frame spacing is not affected, only the offset to the
+real start of frame.
+
+Use a 38.4 MHz reference clock on IPU4P instead of reading BTRS_CTRL.
 
 Assisted-by: Claude Opus 5.5
 Signed-off-by: Ryan Gregg <dev@ryangregg.com>
 ---
- .../media/pci/intel/ipu6/ipu4p-isys-csi-phy.c | 23 +++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ drivers/media/pci/intel/ipu6/ipu6-buttress.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/media/pci/intel/ipu6/ipu4p-isys-csi-phy.c b/drivers/media/pci/intel/ipu6/ipu4p-isys-csi-phy.c
-index 43cd11cac..739d8857d 100644
---- a/drivers/media/pci/intel/ipu6/ipu4p-isys-csi-phy.c
-+++ b/drivers/media/pci/intel/ipu6/ipu4p-isys-csi-phy.c
-@@ -44,6 +44,17 @@ static const struct ipu4p_csi2_timing_quirk ipu4p_surface_pro7_timing = {
- 	.data_ticks = 1269,
- };
- 
-+/*
-+ * The Surface Book 3 front camera is also an OV5693 on port 2 with 2 lanes,
-+ * but its link frequency is 419.2 MHz, so the same formula gives
-+ * 1360 - 32000 / 419 = 1284.
-+ */
-+static const struct ipu4p_csi2_timing_quirk ipu4p_surface_book3_timing = {
-+	.port = 2,
-+	.nlanes = 2,
-+	.data_ticks = 1284,
-+};
+diff --git a/drivers/media/pci/intel/ipu6/ipu6-buttress.c b/drivers/media/pci/intel/ipu6/ipu6-buttress.c
+index b1d2f762d..83f0dba3d 100644
+--- a/drivers/media/pci/intel/ipu6/ipu6-buttress.c
++++ b/drivers/media/pci/intel/ipu6/ipu6-buttress.c
+@@ -1197,11 +1197,19 @@ int ipu6_buttress_init(struct ipu6_device *isp)
+ 	if (IS_IPU7(isp) || IS_IPU8(isp)) {
+ 		ipu7_buttress_setup(isp);
+ 		b->ref_clk = 384;
++	} else if (IS_IPU4P(isp)) {
++		writel(b->regs->irq_all, isp->base + b->regs->irq_clear);
++		writel(b->regs->irq_all, isp->base + b->regs->irq_enable);
 +
- static const struct dmi_system_id ipu4p_csi2_timing_quirks[] = {
- 	{
- 		.ident = "Microsoft Surface Pro 7",
-@@ -53,6 +64,14 @@ static const struct dmi_system_id ipu4p_csi2_timing_quirks[] = {
- 		},
- 		.driver_data = (void *)&ipu4p_surface_pro7_timing,
- 	},
-+	{
-+		.ident = "Microsoft Surface Book 3",
-+		.matches = {
-+			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Microsoft Corporation"),
-+			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "Surface Book 3"),
-+		},
-+		.driver_data = (void *)&ipu4p_surface_book3_timing,
-+	},
- 	{}
- };
- 
-@@ -192,8 +211,8 @@ int ipu4p_isys_phy_set_power(struct ipu6_isys *isys,
- 			       IPU4P_CSI2_RX_DLY_CNT_SHIFTED_DATA_TICKS(lane));
- 
- 		dev_dbg(&isys->adev->auxdev.dev,
--			"using Surface Pro 7 shifted timing for CSI-2 port %u, %u lanes\n",
--			cfg->port, cfg->nlanes);
-+			"using %s shifted timing (%u ticks) for CSI-2 port %u, %u lanes\n",
-+			dmi_id->ident, quirk->data_ticks, cfg->port, cfg->nlanes);
++		/*
++		 * The BTRS_CTRL ref clock indication does not match the TSC
++		 * rate on IPU4P. The TSC runs at 38.4 MHz.
++		 */
++		b->ref_clk = 384;
  	} else {
- 		writel(timing->ctermen,
- 		       base + IPU4P_CSI2_RX_DLY_CNT_TERMEN_CLANE);
+-		if (!IS_IPU4P(isp))
+-			dev_dbg(&isp->pdev->dev, "IPU6 touch 0x%x mask 0x%x\n",
+-				readl(isp->base + BUTTRESS_REG_SECURITY_TOUCH),
+-				readl(isp->base + BUTTRESS_REG_CAMERA_MASK));
++		dev_dbg(&isp->pdev->dev, "IPU6 touch 0x%x mask 0x%x\n",
++			readl(isp->base + BUTTRESS_REG_SECURITY_TOUCH),
++			readl(isp->base + BUTTRESS_REG_CAMERA_MASK));
+ 
+ 		writel(b->regs->irq_all, isp->base + b->regs->irq_clear);
+ 		writel(b->regs->irq_all, isp->base + b->regs->irq_enable);
 -- 
 2.43.0
 
