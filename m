@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797086930;
-	b=pWAuH/6imYRWsaqhqCSQs2ppqFtyIlJk1gS5AsAgOYWtfQcNIIArDVouvo8Gjub/ri4n
-	 Hcgxw/TEzFbJdGr4YKybZJV2s/w3xtUyDZGXWPdCXjMNeFCxFQaepLbjh5enaTsCv2VBK
-	 olsQk41imGWyMhCL7iC2fLqHIkI+8cECKLk/DDJ8ld3sXJE0CbAfzz63eO5PFsQs063FJ
-	 WZ8t3G7LdQKQESlJb92hGVbvCLsvszId8J5s+nsU7JyrI0hIDHIJOjNOhYQiT6Ndl3Uey
-	 FLiALDOg6f2S8oBPFUVCS+t2Jvf3j490du690RrUDKSB2hLKaEjAu/LXpvypKEfXDDA==
+	t=1797088262;
+	b=uIb5cWLppT1wyptW+2VJ/enW+L5kZjXdvB+bpp+AenM146/Pay1gGNoExk53QLqlMCem
+	 Fjc/w+GHLoa4V0/GZ4yt2poFIpU4YA7TAueLuy8YAZ3xm1/CZr/Rbb8YSSzs3KqXwRFmS
+	 TfNG/tfqx2JCYtebnKb9ol26jWn7OOmokgrFVGSm2Ni00Nf00p8034bsgmzgmfdn0CVXN
+	 zaBiq7/sdUKV8acucOY62bbuqLD7w2+tHPHH3qJfF+uZCkx7rA2dldVB1GnGCjCk7mz1t
+	 /jvo8yAAh5XXcNKl3SQ8XpIOtrMNKo1stkemlLO/qUvxBhFpCf6eGKMppDR/zFREJbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797086930;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=9G9+fyiyVXVElGo7+YFIXFJTnl1IXUJmNnSyj+GztVA=;
-	b=Gs7Og0LzUSf/Tm3AKifLirLoKslQiZ2jjLQbg8rGmh6NooYcIpt/NJrpFvg1MSrnd7An
-	 a+mYk/pAsdmzrBAZFA0Gz57gHDb9IaZCei1ZTdFnvwLqqBrW7ejTyXVaVw3wGKyKaLDk+
-	 /SkDA7d7O34icwkXovSNN0AceWuPmvH5Sj7Ho9FiGJn/mmk2CpKDEsTORfz/JIwto2LVA
-	 wI5HZ9kRljZjHAf/vRoe1S9GlHQ3r/infLYowEgk7gxWotSMtUO+SQKD8gXnMUSe/bThB
-	 pC5YaNrYHuQbicBajGZUjVIasckLQfwRNG725z2owse85Pl+eeId/+ZXewm2OSPZ0Ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797088262;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=cY1VzCrdiSuDFF51WkY6WkwFJ0CAlwsCmAYgiiTCfoY=;
+	b=CxtYAEcpCneyqX4Vtvo8wOZH62k4qWU7daHht9/2/dbHRuzN47Qlmi027xVM76/hiaLN
+	 3plG7u3ogLvddwnAWNYAuf9O73UxEw6J3p63Mu4o8jElZgstJ4eeX1KB5TId9T/25w+e+
+	 fo3I3FZkTfZh20FOkewr7NoqCRhYnSNaUiqz457aNY3RFeo+tPP/x6+R1K4dlMbRn3ksE
+	 YzHgwgQRHRfVin6Vdqndwzxo2MRZ3jcKeIfMZ1oVcsR2oZuEEf7mpaQELKA/ZXpX9Tv8d
+	 aHnzuTnWYGEnvB15our2NU2N25sErOturX7QeumcfmlhDgVymwovA4NGRqwI/IMueHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=KZWH+5pf;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=ewXIEaYC;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0FBD606A31A;
-	Sat, 12 Dec 2026 14:48:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0FBD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45D2C606A31A;
+	Sat, 12 Dec 2026 15:11:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45D2C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=KZWH+5pf
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b04ee6b;
-	Sat, 12 Dec 2026 22:48:44 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Daniel Scally <dan.scally@ideasonboard.com>,
-	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
-	linux-media@vger.kernel.org
+	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=ewXIEaYC
+Received: from killaraus.ideasonboard.com (p7838222-ipoefx.ipoe.ocn.ne.jp [123.225.39.221])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 2FEB1C64;
+	Sat, 12 Dec 2026 16:08:05 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797088087;
+	bh=v/V9HJYTkQmtft0rqWYVxcRkVTz77WPdGyOJUiJvQzc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=ewXIEaYC63C2psYBNJf0oxyxAYr6t3w0MYSEQHKRkSYdG0HuYR4MCxEi8yWc7zvlc
+	 MsZwEBT89ihA5rdEtJSVW5JS/m31ZcM5sjCxM5W8BJUrpNtaLtVL0mbPdvqemidVFS
+	 ogSB4ojArg9egNahUWu7+27IkQOHq0DwIEIV5Nug=
+Date: Sun, 13 Dec 2026 00:10:46 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Xinyu Wang <xywang2018@pku.edu.cn>
 Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] media: mali-c55: set params->mali_c55 before video registration
-Date: Sat, 12 Dec 2026 22:48:40 +0800
-Message-ID: <20261212144843.3796806-2-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212144843.3796806-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212144843.3796806-1-yuanfuxie@stu.pku.edu.cn>
+	Michal Simek <michal.simek@amd.com>, linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	yuanfuxie@stu.pku.edu.cn
+Subject: Re: [PATCH] media: xilinx-csi2rxss: free the IRQ before disabling
+ the clocks
+Message-ID: <20261212151046.GD2111496@killaraus.ideasonboard.com>
+References: <34f7f447.412c7.1a26a6b61e3.Coremail.xywang2018@pku.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,78 +63,68 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26aba4f0203a1kunm5859d69d120597
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTR0aVk8eHx8aSk0dTBlLS1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=KZWH+5pfff7kzvcEGeeySWU520ePvdIDCTRVkuTHdbuXqp1NM+X2y0yQL8KxOoUn+CbebEyPI61fhyh40JrPHtGwDsawMOLvcqWAbDvBZiw9Hrx0v4tEcWJL8kZCrBNGzmjMYpqXiON/IKAa6rXeiiyXQVWcEVDBzNRT9CFFyLw=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=9G9+fyiyVXVElGo7+YFIXFJTnl1IXUJmNnSyj+GztVA=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <34f7f447.412c7.1a26a6b61e3.Coremail.xywang2018@pku.edu.cn>
 
-mali_c55_register_params() registers the parameters video node and
-stores the mali_c55 pointer afterwards. video_register_device() creates
-the character device and the sysfs entry, so the node is openable
-before the pointer is assigned.
+On Sat, Dec 12, 2026 at 09:22:32PM +0800, Xinyu Wang wrote:
+> xcsi2rxss_remove() disables the clocks while the threaded interrupt requested
+> by devm_request_threaded_irq() in xcsi2rxss_probe() is still installed.  The
+> devres action runs only after remove() returns; an interrupt in that window
+> runs xcsi2rxss_irq_handler() with the register window gated.  The handler also
+> runs after mutex_destroy() on the same path.
+> 
+> On a real SoC the gated block aborts the access.  In the test environment the
+> clock gate is modelled by making the driver's ioremap()ed register window
+> non-present while the clock is disabled; the access then faults in the driver:
+> 
+>   BUG: unable to handle page fault for address: ffffc9000018d024
+>   #PF: supervisor read access in kernel mode
+>   #PF: error_code(0x0000) - not-present page
+>   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+>   RIP: 0010:ioread32+0x32/0x60
+>   Call Trace:
+>    <TASK>
+>    xcsi2rxss_irq_handler+0x74/0x520 [xilinx_csi2rxss]
+>    ? __pfx_xcsi2rxss_irq_handler+0x10/0x10 [xilinx_csi2rxss]
+>    irq_thread_fn+0x86/0x150
+>    irq_thread+0x2da/0x580
+>    ? __pfx_irq_thread_fn+0x10/0x10
+>    ? __pfx_irq_thread+0x10/0x10
+> 
+> Free the interrupt before the clock is disabled, so the handler cannot run once
+> the register window is gated.
+> 
+> Fixes: 993bfd14d200 ("media: xilinx-csi2rxss: Convert to platform remove callback")
+> Cc: stable@vger.kernel.org
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Xinyu Wang <xywang2018@pku.edu.cn>
+> ---
+>  
+> Tested on v7.4-rc6 with CONFIG_KASAN=y and CONFIG_DEBUG_OBJECTS=y in QEMU.
 
-A VIDIOC_QBUF on the open node reaches mali_c55_params_buf_prepare(),
-which reads params->mali_c55 and passes mali_c55->dev to the buffer
-validation. The pointer is still NULL and the load faults at address 0.
+No. Test on real hardware.
 
-Set the pointer before video_register_device(), matching what the
-capture devices do. None of the error paths after the registration read
-it.
+> The test module models the clock gate by marking the driver's ioremap()ed
+> register window non-present when the clock is disabled and restoring it after
+> a widened window.  Without this patch the page fault above appears in 3 of 3
+> runs; with it applied the same trigger produces no fault (1 run).  The driver
+> is unmodified.  The test module and reproducer can be provided privately.
+> 
+> diff --git a/drivers/media/platform/xilinx/xilinx-csi2rxss.c b/drivers/media/platform/xilinx/xilinx-csi2rxss.c
+> --- a/drivers/media/platform/xilinx/xilinx-csi2rxss.c
+> +++ b/drivers/media/platform/xilinx/xilinx-csi2rxss.c
+> @@ -1010,6 +1010,8 @@
+>  	struct v4l2_subdev *subdev = &xcsi2rxss->subdev;
+>  	int num_clks = ARRAY_SIZE(xcsi2rxss_clks);
+>  
+> +	devm_free_irq(&pdev->dev, platform_get_irq(pdev, 0), xcsi2rxss);
+> +
+>  	v4l2_async_unregister_subdev(subdev);
+>  	media_entity_cleanup(&subdev->entity);
+>  	mutex_destroy(&xcsi2rxss->lock);
 
-BUG: KASAN: null-ptr-deref in mali_c55_params_buf_prepare+0x46/0xc0 [mali_c55]
-Read of size 8 at addr 0000000000000000 by task repro/84
-Call Trace:
- mali_c55_params_buf_prepare+0x46/0xc0 [mali_c55]
- __buf_prepare+0x1c7/0x320 [videobuf2_common]
- vb2_core_qbuf+0x532/0x930 [videobuf2_common]
- vb2_qbuf+0x165/0x220 [videobuf2_v4l2]
- __video_do_ioctl+0x317/0x650
-
-Fixes: 01535ea086746ebc9ba3b0d817285ae89ec5ae0d ("media: platform: Add mali-c55 parameters video node")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/media/platform/arm/mali-c55/mali-c55-params.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-Tested on Linux 7.3 (c03c1a14507d, KASAN + LOCKDEP debug kernel) with
-the unmodified mali-c55 module: REQBUFS plus QBUF on the parameters
-node while video_register_device() was returning produced the KASAN
-report above 3/3 times; with this patch applied the same trigger
-queues the buffer until the parameters are validated (QBUF returns
--EINVAL for an empty parameter block) and produces no report 1/1.
-Builds with W=1 and the default options add no new warnings. On master
-this patch was only applied and checked with checkpatch --strict.
-
-diff --git a/drivers/media/platform/arm/mali-c55/mali-c55-params.c b/drivers/media/platform/arm/mali-c55/mali-c55-params.c
-index 16e895e3488e..103083aea2d0 100644
---- a/drivers/media/platform/arm/mali-c55/mali-c55-params.c
-+++ b/drivers/media/platform/arm/mali-c55/mali-c55-params.c
-@@ -1049,6 +1049,8 @@ int mali_c55_register_params(struct mali_c55 *mali_c55)
- 	vdev->vfl_dir = VFL_DIR_TX;
- 	video_set_drvdata(vdev, params);
- 
-+	params->mali_c55 = mali_c55;
-+
- 	ret = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
- 	if (ret) {
- 		dev_err(mali_c55->dev,
-@@ -1056,8 +1058,6 @@ int mali_c55_register_params(struct mali_c55 *mali_c55)
- 		goto err_release_vb2q;
- 	}
- 
--	params->mali_c55 = mali_c55;
--
- 	return 0;
- 
- err_release_vb2q:
 -- 
-2.43.0
+Regards,
 
+Laurent Pinchart
