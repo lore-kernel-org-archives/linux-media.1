@@ -1,61 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797037148;
-	b=iXuswG4RrNujG3uXy71436IgjZ7YBIKq3EQXDrGE3vVWoRdiDS2f+vZj02YCwt9cO4aV
-	 P1k9+UZvvQmuo2XuingjdXFVXXjlyO5IhVkyohJwmTf4Z0wKlVWGJJxT6mAWH9vPyWwJd
-	 6fEOr9a5Mt1zIvGdn+0VAGF4QUfd+5Z76xgj900qSu3y/IMuT1sh8H7bJijup6H/2kWsl
-	 H+6OlvK/zbk4lCzr21lrJwiU1oLkhSVw8uoBpVKFNnTVQtiii2ACrVN3NFj1SOSyw6Q6j
-	 qeSzquIstvAcdvOCbViwE6G1yC7M2Ud0evscsETnHFDeVqp4PhXv3W0Nijk6YXivG/w==
+	t=1797037163;
+	b=4kXOec++BK2zqAYdmAwAp/Lm/v49PmBmWXIFHDr0HIGp+k4bN7yl1HcSxc0scvBnllTO
+	 0OyAvIvRI63bf7QVwne2IWichtjwYew+Sb60XcQjb4/3vz6nIR3yvTHmcHd/SYeanoT+y
+	 7C4JiU8R0lG8WkqFD0X2H3DEYSzsy1PpTEhFfzA3vlCOFjBDuTZ3+GhrDCb27jxD7nIzh
+	 tfj3KBhAJ9gO0CoCR4ABUi55HWJ+QaygNA9YSR41uHrFJG4EzCw99YjXhn/wnMESMlT2v
+	 NiBrSWke4nqb65Mjss27/U4yR4Kpt9mii6SXv6Bb6KiIWRLYEktWst5SHRwOcKwLOeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797037148;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797037163;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=A41owjw7agkJvlloIhNox3f35zJKGfLlJ+D4CgfY+os=;
-	b=Nli9Ea6aQUlbm/Xs4ADcyPpYoZO9pvWSYH2Il1WWNn2QUUrlOS2ug48XcdlGMHg8Y3Yp
-	 7ZdDsfNxTx4lVXe3biPzGLbSlbd6wosnI9gXO8LL8zupqdfEhn1wcdYQqxGLhdEcUOeNr
-	 KV06jaCi+DTt3G+m0cmwiQsP/JnP/eQYNV1xS6r6kIwqA2wfQdCiiLj3sMPCkHy2TXpkX
-	 80sG3zdqYGZBTVG5EJkJDvhyRm3i+pwHwf72xwqF1s7bk9W8Qt5yNBZAEsc5a6+L2Yxrq
-	 6rJd9R6YMv5qd8bXuXSKzHh+hloRhjM851sWaiNZmEa+rQk4v5vhDCjtbFF+Ql9ODyw==
+	bh=u4AQnd6PX80VzO+A1KZ9VhEm3cENBgXpQtBwSXNKyk8=;
+	b=2RrQycqlONl6e/PkuTiM40OWPqT4UCkK0PBNZKvKpD99lsGDNr4uPhAG1J7r/xol0Q3Q
+	 BzIRqnPa26wKqySrhJ8eESlfSxxkqbkH0mHHyQZiNtauxaTFAytVX0Z/rE+Dm6cxQ08Ry
+	 xw9s5OmKTw4yFHNAUojQJUGuyLAXumC2dzmHLXaSD+/KlkcT0CvzvuO5D0pzJwqwBpvpY
+	 TfSBnDd1s54Rx5cNCUaZXSdD5XT2VoOROn44bM6BV7osAbXbeynyBJGE1iAJopNvBz5iT
+	 PI4ZH/uQ1pub8P9dAJYif2rgAxnNSgt9Z9PvYGfgZpHzfKGOo86rQedRwi6w0y0UwhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aev7Jkfv;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DLQbkLC4;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DCA4606A31A
-	for <linux-media@vger.kernel.org>; Sat, 12 Dec 2026 00:59:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DCA4606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C6F606A31D
+	for <linux-media@vger.kernel.org>; Sat, 12 Dec 2026 00:59:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0C6F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aev7Jkfv
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DLQbkLC4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=A41owjw7agkJvlloIhNox3f35zJKGfLlJ+D4CgfY+os=;
-	b=aev7JkfvEzHevexbb54S9OSCG9RHsrEMYvSesNiy14P8p4pw2pKtk/cCpRCIGD
-	S31wG3V2SASVIpx1a7jnN684gZRJEYANDAH0Q516CzWeb9GOP2RhaI+SNEhmcIUd
-	8VzX5uPMmt6R7SaF+RQgyTYzibgd834xwcqUZd3/g5ckw=
+	Content-Type; bh=u4AQnd6PX80VzO+A1KZ9VhEm3cENBgXpQtBwSXNKyk8=;
+	b=DLQbkLC4IflkYvvYaQU85jB9BqlMS7KY9h9te9z73VJiG/Osg6Y66sWCEAzhZk
+	O3tS8FJoZjBaobECQZXxa8YgJLRSLDYJHlRzOJRjrZPWs2al1Rgp5HZ2V/iEtjWP
+	ynaC0qfpxwuj/QJPU3BvbmNTxccR+LEcCq8rq/O8inqgg=
 Received: from Ubuntu26.04LTS (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3nyhDnBxrcmOkOA--.49153S2;
-	Sat, 12 Dec 2026 08:58:44 +0800 (CST)
+	by gzsmtp4 (Coremail) with SMTP id PygvCgDHK4xCnBxrAUdiLQ--.62434S2;
+	Sat, 12 Dec 2026 08:58:43 +0800 (CST)
 From: Jiaqi Shi <shijiaqi_develop@163.com>
-To: Vladimir Zapolskiy <vz@kernel.org>
+To: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
 Cc: Jiaqi Shi <shijiaqi_develop@163.com>,
 	linux-media@vger.kernel.org,
 	imx@lists.linux.dev,
 	linux-staging@lists.linux.dev,
-	Frank Li <Frank.li@oss.nxp.com>
+	slongerbeam@gmail.com,
+	p.zabel@pengutronix.de,
+	mchehab@kernel.org,
+	gregkh@linuxfoundation.org,
+	Frank.Li@nxp.com,
+	kernel@pengutronix.de,
+	festevam@gmail.com
 Subject: Re: [PATCH v9 0/3] media: imx: staging cleanup
-Date: Sat, 12 Dec 2026 08:58:43 +0800
-Message-ID: <20261212005843.979632-1-shijiaqi_develop@163.com>
+Date: Sat, 12 Dec 2026 08:58:41 +0800
+Message-ID: <20261212005841.979610-1-shijiaqi_develop@163.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <46bf7d8b-04fa-4438-8eb7-0ccc340f4e90@kernel.org>
-References: <20261202171827.867089-1-shijiaqi_develop@163.com> <axB4IN9AfrGH2ivr@SMW015318> <46bf7d8b-04fa-4438-8eb7-0ccc340f4e90@kernel.org>
+In-Reply-To: <20261204103009.481083-1-peng.fan@oss.nxp.com>
+References: <20261202171827.867089-1-shijiaqi_develop@163.com> <20261204103009.481083-1-peng.fan@oss.nxp.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -67,19 +73,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3nyhDnBxrcmOkOA--.49153S2
+X-CM-TRANSID:PygvCgDHK4xCnBxrAUdiLQ--.62434S2
 X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjfUnD7VDUUUU
-X-CM-SenderInfo: xvklyxpdtlsvxhyhz0rs6rljoofrz/xtbC7wQabWscnESpOwAA3h
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjfUblkVUUUUU
+X-CM-SenderInfo: xvklyxpdtlsvxhyhz0rs6rljoofrz/xtbCzgMZbGscnEMMvQAA3h
 
-Hi Vladimir,
+Hi Peng,
 
-Just a gentle follow-up on the hardware test -- no rush at all. Whenever
-you get a chance, could you let me know whether you managed to run the
-series on the SabreLite, and whether anything looked off? I'm happy to
-help narrow down if it hangs, fails to stream, or produces wrong
-field/frame output.
+Agreed, this is not a small change and a build test alone is not enough.
 
-Thanks,
+Vladimir offered to test the series on his i.MX6 SabreLite + OV5640
+hardware and I'm waiting on his results. I don't have a board with
+IPUv3/CSI (the i.MX6ULL I have lacks it), so I'll rely on his run and fix
+whatever it turns up before asking for anything further.
+
+Thanks for the honest feedback.
+
 Jiaqi
 
