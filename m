@@ -1,58 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797050471;
-	b=eSszfCPYN2ZxPCMqbsewTCefBMP/h+LtZtpzO64EPmof/m6viizpyjFgCc56cIgTcHTP
-	 WfVgY654vabkLc1ORI8VdvzLuJZNNnGv52heUpBgyBSEWjNnMNT+kQyPuUA4l4P3PZ/BG
-	 regOhcvJJGbz3TXwz1An9Wx4ycqXuIbA2ReFfx1vW2QvX0W/6+GK3PmAs2a1BQfWWc+WY
-	 T5LHyV9hk7E3rfoJvi/XXY1v6HF7S6LgdidX5WW+PrrLn+nXXnqF4KxdSYWgH2G5CrCs/
-	 nZtadKdXpe6G6faGcvqVOzr+xcGPhMjenB01SuDudMTdRtIYVkj8NMuQrnFVoqdmzEA==
+	t=1797050540;
+	b=tvHEBvLzD4g9oVb71XObpgv7UD/2QHFnt5F99KpOK9xqD5rIcq4woZmmKM+6zbbbsS8m
+	 zr5y9+418rqsDu82ZvjTIvMezzVSwbwAEq8bXo7XnIbNaIIPkJs5VwjnJ5AMFJKY2k1RN
+	 VAOEpz9aetHT7OTXmpLKAahMMfgVS8FfbmByLGJZzGBAMef3vv9jCzQlVZlNUrbTInjbX
+	 IuXVKN8AJihoIwnjeewNh38xi22uJuUsK2P/R+J6vYI2Y2Sakn34yBKSj9BKFvhl/Y/rP
+	 0GdDtRwc57yXG5sTKvvAQMgPqOjlY3vwft0FGc5niojOCQV4SWJMMtc48O9divw2yzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797050471;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=zl1AnboZxNzBrUUd/AT65cNk83H1k0lp18BIJF37e24=;
-	b=tbhlsFECYpmHx62INFFIOuu4h81IYtq7G8ncdp5IpVfdMf2jJjHSea2D0QYBSG7DTOMM
-	 kDjdYkj6iiek2oakKvxfSXkd7KiIBE+oqNfyp4Nl/nDPQhHQnRGONRLRc/GK19vO+9TUo
-	 rS03tP4NyWOSrIAVDTDRMh/7OE2rg1Ta9pEJcCF1d+BxGQPS8HZkkv8fPEdwmMMQNQ9nj
-	 Ika4yBsNKuDbYGIqwzNgdCHMRjlmeqQoSMQK+9vq2SVaGkObsRPKusrrMMp6I+QtEGUNn
-	 xAOHfJ01meUQoqVrM4N/7g4lTzBDab6WgdZYKtkkitC2KNr0uhr0YnTIwWNNoPzuRZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797050540;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=N9D3BwTfSqPHDCpS60RtGlpeQ+N60GUL1QMh691OdBM=;
+	b=sk3wTQlsyo9gqEwoe8QbwzjhbtdalV7xjz5yOVGHITcKsPFed0nXP16uNxNxQytl4OMR
+	 aiuBlxFcdyh8/DU7sn44jCQWvh/Ktx5HDLs0U6zFa1hCo1otNhrq1xk2ll319zjBVpG3N
+	 E9Ok3uyEodNlk39UCoZj0xh0Cv5JWR4mjl48MlMFIHHUq7ieBVJtqB6OqO6A/ouz39332
+	 AiIf+EE59Kez29co109+SyuFH/VwqO/9ZMQw+21CrnlmWHzRLhXzCXgk6jCrzKAM/veoK
+	 n8DXuEMib3tIP62Liu6PznWIq92jXfVMTLkTJ+RtSJ3jgGWRu9lR3wjzBKjf8i6jAdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=AEJVDj0B;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zgT34iL4;
+	arc=none smtp.remote-ip=209.85.210.45
+Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F4CC606A31A;
-	Sat, 12 Dec 2026 04:41:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F4CC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3BE2606A31D
+	for <linux-media@vger.kernel.org>; Sat, 12 Dec 2026 04:42:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3BE2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=AEJVDj0B
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70aa1e336;
-	Sat, 12 Dec 2026 12:41:06 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Minghsiu Tsai <minghsiu.tsai@mediatek.com>,
-	Houlong Wei <houlong.wei@mediatek.com>,
-	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
-	linux-media@vger.kernel.org
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zgT34iL4
+Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-8479f46ecd8so783478a34.0
+        for <linux-media@vger.kernel.org>; Fri, 11 Dec 2026 20:42:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797050539; x=1797655339; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=N9D3BwTfSqPHDCpS60RtGlpeQ+N60GUL1QMh691OdBM=;
+        b=zgT34iL4OKKPR/DgbQo4sW4lstMhk2D1u1ZMiJCFv2XD5uY99xWN9J5HJfggul49MT
+         6lSj+ofLAM07EgGVSP3D97lh0mHjf+oT4mIb327U9ALAQDLafbjWDtMEBrvKyPs4B/01
+         VBLe0zROUyQa1PXTgN6aFyJfMXu/3nPSGZXtiYX/D8zqxAfqoVyrqIBw8ODoGs4weWw2
+         V8Ciq9jWS9u7hCsa7iAhUlKsO0fAdnBdRil/YZAoXGk5rAiA9f++XhRcQhiV3Bpr4wfK
+         8EBh4nEJmpd4kwBRPlT5McqiGkBLWhcEmlE4DbQT3mW2u6FdHHdRRjG2G+u70j4LowdM
+         hiVQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797050539; x=1797655339;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=N9D3BwTfSqPHDCpS60RtGlpeQ+N60GUL1QMh691OdBM=;
+        b=xsRPV6krK6xiqYCfdZ1Io8oZZYM3otHm1dDa0WVIX/y+2CwFvYWheWFkZsDzpC6d1G
+         rz5Qt6XapMdkA1MKBsEM7QTFTA2thIsNoO3pO53xapS+0k+ZA6yaLOCUWSA6sxDzBaD/
+         pHMqL1H5txHTv9Nz9T2uzi0hgkT1Swl+jUL2qNJXv7CcDLAUgrSzCl8qAxmJQ1FrYnUh
+         JfgNMpUwyCUjVRB7S5wQfwjgfACwySQNrVVIoeenZTBxxQjIFGW+G0tT2tMya8OI3b6D
+         GuYl96mWQrcPLkR6PX4GhUOMRMPcIeWikvYu11xsrYZ/V/Dj5hEu1JU2xRl1DgUUy5sK
+         BSww==
+X-Forwarded-Encrypted: i=1; AL+hErE8DEJMGgsg2Ltuk49RgI8wOk7NZoaFVRW44z7Jk1ECnAzE516qB3pagqPiLpZBU6gUZT2gO97NIeV+Hg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+eRdd5QlY/Re5D8UAhilAdNT705yW0b/sRQjmbh4sMGlLaCRgW
+	yDPNHgGkZhFQIYFvKlpvcgl54L+MjDJWhyF3GdObvEBYh8216t89psJH
+X-Gm-Gg: AZFdTZfy+S0G6frseK2TfDNG0xDTJVdgmktPlhKIyhBuDCgPXF/4JFPWQXd/9Z9LnHw
+	1mQ0e79ZMuIct8vfCZ/stmfsLnotYKkRAY8ADvFZQ4VSSzxUAhGlwwKmv7PKkbuYo6LkbZ+maTM
+	iARVCR3VPHCjGb/EAokgQTHmxRUfnaa2TK/LN7W5XU5vZRVRxJezKyl71Nb79mifuI4L0/k6xVV
+	/OsL9FGwAYC918NbvzmHMLOOUayYYm3Mhbuj//w0eiCVWVDdCyY8Dfvge9yKZ8cNAyGeA29Tqy7
+	K/2GD21xZKa8BoOk1QdX5pNUOl4uenGgp3ed58LQshkYJAnxDpGaBtoaOGODgwyBxXlhWQ+bPWt
+	gPdygIYk7uOTMIJ2EKAYVSbYKsCYW0RISGJk6ZTrcimwEuFawDbZI4dIvaN1r/4q1rlW1FgB9o4
+	P7YYjnmvatb8MSINRop7fzw22LyKqGxClLRjDCC1EzN2x2UbKbrAJYRHmgyXtSseMqGVfsRIFAp
+	uxviKEDoT2PuGhA9EZMShEtpZm8VFB9qevKycr/Xw7tHNdkolpd0BfDhKIYhq/cI2lDCioBKsoU
+	GzDzkoH6qeeRlsoOT05qFDo4kLXtqng8y+XwShUG97OJADnRqBIIJnBNIsxs7EVZJmFKUxvo8DI
+	5014tFAQBai5QlQWfT+A=
+X-Received: by 2002:a05:6830:2b13:b0:862:b2c2:9abb with SMTP id 46e09a7af769-8645bf4266dmr4983828a34.15.1797050538643;
+        Fri, 11 Dec 2026 20:42:18 -0800 (PST)
+Received: from brand8arry55-ThinkPad-X1-Tablet-3rd ([2806:2f0:74e1:feb4:64ea:c9c1:5b92:5b70])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646fd3cc2dsm546311a34.13.2026.12.11.20.42.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 20:42:18 -0800 (PST)
+From: Brandon C Roque <fiestasymaswilly@gmail.com>
+To: platform-driver-x86@vger.kernel.org,
+	hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com
+Cc: dan.scally@ideasonboard.com,
+	sakari.ailus@linux.intel.com,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: mtk-mdp: set drvdata before registering video device
-Date: Sat, 12 Dec 2026 12:41:04 +0800
-Message-ID: <20261212044104.2934732-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	Brandon C Roque <fiestasymaswilly@gmail.com>
+Subject: [PATCH] platform/x86: int3472: Add board data for ThinkPad X1 Tablet Gen 3
+Date: Fri, 11 Dec 2026 22:41:51 -0600
+Message-ID: <20261212044151.20540-1-fiestasymaswilly@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -63,162 +101,151 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2688dff1c03a1kunm301678b410346d
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHUhKVktLHxkZSh9NT0hNSVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=AEJVDj0BD+l1nNCCnE4ODYMCq8rcYwTRkr5QG+BXyIvYKFf+H7Z26tbGQ3L/I0n7D74C0l/bmhv5ToAVdoeyn5xWw4yS/exODHJiAt7SquyWDkUyGl9178xSbN0mETEpQx0lBwBucxXgdC1n9kq4Mr07DqaiQn4uMFpLzYI41yA=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=zl1AnboZxNzBrUUd/AT65cNk83H1k0lp18BIJF37e24=;
-	h=date:mime-version:subject:message-id:from;
 
-mtk_mdp_probe() publishes /dev/videoN by calling
-mtk_mdp_register_m2m_device() before the VPU side is set up:
-mdp->vpu_dev is not assigned yet and platform_set_drvdata(pdev, mdp)
-has not run.
+The Lenovo ThinkPad X1 Tablet Gen 3 (20KKS0S901) has an OV8858 rear
+camera (ACPI HID INT3477) with a DW9714 VCM, powered by a TPS68470 PMIC
+(INT3472:05) whose CLDB is of the "Windows" control_logic_type. Without
+board data the PMIC driver fails with -ENODEV ("No board-data found for
+this model") and the rear camera never probes.
 
-v4l2_device_register(), called just before the m2m registration, has
-already set the platform device drvdata to &mdp->v4l2_dev (it only sets
-it when it is empty, drivers/media/v4l2-core/v4l2-device.c).  An open()
-landing in this window therefore reaches mtk_mdp_vpu_register(), which
-takes platform_get_drvdata(pdev) and uses it as a struct mtk_mdp_dev *
--- but it is a struct v4l2_device *.  Reading ->vpu_dev at that wrong
-pointer loads from beyond the end of struct mtk_mdp_dev, into the
-zeroed tail of the surrounding devres allocation, and yields NULL,
-which vpu_ipi_register() dereferences:
+The wiring is the same as the one already used for the Dell Latitude
+5285: CORE feeds dvdd, ANA feeds avdd, VSIO feeds dovdd, GPIO9 is the
+sensor reset and GPIO7 the powerdown line, both active low. In addition,
+the VCM regulator supplies the "vcc" input of the DW9714 focus
+actuator, which is needed to avoid I2C errors when the lens driver
+probes.
 
-  BUG: KASAN: null-ptr-deref in vpu_ipi_register+0x32/0xc0 [mtk_vpu]
-  Call Trace:
-   <TASK>
-   vpu_ipi_register+0x32/0xc0 [mtk_vpu]
-   mtk_mdp_vpu_register+0x51/0xa0 [mtk_mdp]
-   mtk_mdp_m2m_open+0x77d/0x8d0 [mtk_mdp]
-   v4l2_open+0x11a/0x250
-   chrdev_open+0x159/0x370
-  </TASK>
+No static clock consumers are added: _DEP on the sensor works on this
+model, so the sensor clock is provided through the regular path.
 
-Move vpu_get_plat_device(), vpu_wdt_reg_handler() and
-platform_set_drvdata() before v4l2_device_register(), so the video
-device is only published with the VPU data in place;
-v4l2_device_register() then finds drvdata already set and leaves it
-alone.
+The OV8858 sensor and INT3477 are already handled by ov8858 and
+ipu-bridge, so only the board data is missing.
 
-The failure labels move with the code so that each error path undoes
-exactly what the completed steps took: vpu_get_plat_device() holds a
-reference to the VPU device (it looks the VPU up with
-of_find_device_by_node()), so a failure of vpu_wdt_reg_handler() or
-v4l2_device_register() now falls into a label that releases it with
-platform_device_put() before the workqueues are destroyed, and a
-failed mtk_mdp_register_m2m_device() undoes v4l2_device_register()
-first -- it must not call mtk_mdp_unregister_m2m_device() because the
-former frees its own state on failure.
+Tested on real hardware with kernel 7.3: ipu3-cio2 finds the sensor,
+ov8858 detects revision 0xb2, the dw9714 probes without errors, and
+libcamera captures frames from the "Internal back camera".
 
-Fixes: c8eb2d7e8202 ("[media] media: Add Mediatek MDP Driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Brandon C Roque <fiestasymaswilly@gmail.com>
 ---
- .../media/platform/mediatek/mdp/mtk_mdp_core.c | 39 +++++++++++-----------
- 1 file changed, 20 insertions(+), 19 deletions(-)
+ .../x86/intel/int3472/tps68470_board_data.c   | 98 +++++++++++++++++++
+ 1 file changed, 98 insertions(+)
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-mtk-mdp module built from an unmodified v7.3 source.  x86 has no MT8173
-device tree, so three test-only modules provide the environment: one
-registers the "mtk-mdp" platform device with a minimal device node, one
-fakes the VPU platform device, and one holds the probe for 1.5 s with a
-kretprobe right after vpu_wdt_reg_handler() returns, which is still
-before platform_set_drvdata().  The natural window is the two statements
-between video_register_device() and platform_set_drvdata(); it was not
-tested by itself -- all runs used the window widened to 1.5 s.  A
-userspace loop opened the published /dev/video2 in that window and
-produced the report above in 3/3 runs.  With the fix applied the same
-test gave no report in 1/1 run, and none of the 525 opens produced the
-driver's "vpu_load_firmware failed" or "mdp_vpu register failed"
-messages.  The patched run used a module built from this exact patch
-(default and W=1 builds, no warnings); the failure-path rollback was
-rechecked against the resources each completed step acquires.
-checkpatch --strict is clean.  The publish/set_drvdata order is
-unchanged on master 07aa4b02beee4a45, where the patch applies; the
-master file differs from the tested v7.3 file only in two
-devm_kzalloc_obj() lines (:113, :152), outside the patched hunks.
-
-A reproducer is available privately on request.
-
-
-
-diff --git a/drivers/media/platform/mediatek/mdp/mtk_mdp_core.c b/drivers/media/platform/mediatek/mdp/mtk_mdp_core.c
-index c065cdede7b0..2ae82f2c897f 100644
---- a/drivers/media/platform/mediatek/mdp/mtk_mdp_core.c
-+++ b/drivers/media/platform/mediatek/mdp/mtk_mdp_core.c
-@@ -180,19 +180,6 @@ static int mtk_mdp_probe(struct platform_device *pdev)
- 	}
- 	INIT_WORK(&mdp->wdt_work, mtk_mdp_wdt_worker);
+diff --git a/drivers/platform/x86/intel/int3472/tps68470_board_data.c b/drivers/platform/x86/intel/int3472/tps68470_board_data.c
+index 90094732e..7ee5227a1 100644
+--- a/drivers/platform/x86/intel/int3472/tps68470_board_data.c
++++ b/drivers/platform/x86/intel/int3472/tps68470_board_data.c
+@@ -617,6 +617,97 @@ static const struct int3472_tps68470_board_data dell_5285_tps68470_board_data =
+ 	},
+ };
  
--	ret = v4l2_device_register(dev, &mdp->v4l2_dev);
--	if (ret) {
--		dev_err(&pdev->dev, "Failed to register v4l2 device\n");
--		ret = -EINVAL;
--		goto err_dev_register;
--	}
--
--	ret = mtk_mdp_register_m2m_device(mdp);
--	if (ret) {
--		v4l2_err(&mdp->v4l2_dev, "Failed to init mem2mem device\n");
--		goto err_m2m_register;
--	}
--
- 	mdp->vpu_dev = vpu_get_plat_device(pdev);
- 	if (!mdp->vpu_dev) {
- 		dev_err(&pdev->dev, "Failed to get vpu device\n");
-@@ -209,10 +196,23 @@ static int mtk_mdp_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, mdp);
- 
-+	ret = v4l2_device_register(dev, &mdp->v4l2_dev);
-+	if (ret) {
-+		dev_err(&pdev->dev, "Failed to register v4l2 device\n");
-+		ret = -EINVAL;
-+		goto err_dev_register;
++/* Settings for Lenovo ThinkPad X1 Tablet Gen 3 */
++
++static struct regulator_consumer_supply lenovo_x1_tablet3_ana_consumer_supplies[] = {
++	REGULATOR_SUPPLY("avdd", "i2c-INT3477:00"),
++};
++
++static struct regulator_consumer_supply lenovo_x1_tablet3_core_consumer_supplies[] = {
++	REGULATOR_SUPPLY("dvdd", "i2c-INT3477:00"),
++};
++
++static struct regulator_consumer_supply lenovo_x1_tablet3_vcm_consumer_supplies[] = {
++	REGULATOR_SUPPLY("vcc", "i2c-INT3477:00-VCM"),
++};
++
++static struct regulator_consumer_supply lenovo_x1_tablet3_vsio_consumer_supplies[] = {
++	REGULATOR_SUPPLY("dovdd", "i2c-INT3477:00"),
++};
++
++static const struct regulator_init_data lenovo_x1_tablet3_tps68470_core_reg_init_data = {
++	.constraints = {
++		.min_uV = 1200000,
++		.max_uV = 1200000,
++		.apply_uV = 1,
++		.valid_ops_mask = REGULATOR_CHANGE_STATUS,
++	},
++	.num_consumer_supplies = ARRAY_SIZE(lenovo_x1_tablet3_core_consumer_supplies),
++	.consumer_supplies = lenovo_x1_tablet3_core_consumer_supplies,
++};
++
++static const struct regulator_init_data lenovo_x1_tablet3_tps68470_ana_reg_init_data = {
++	.constraints = {
++		.min_uV = 2815200,
++		.max_uV = 2815200,
++		.apply_uV = 1,
++		.valid_ops_mask = REGULATOR_CHANGE_STATUS,
++	},
++	.num_consumer_supplies = ARRAY_SIZE(lenovo_x1_tablet3_ana_consumer_supplies),
++	.consumer_supplies = lenovo_x1_tablet3_ana_consumer_supplies,
++};
++
++static const struct regulator_init_data lenovo_x1_tablet3_tps68470_vcm_reg_init_data = {
++	.constraints = {
++		.min_uV = 2815200,
++		.max_uV = 2815200,
++		.apply_uV = 1,
++		.valid_ops_mask = REGULATOR_CHANGE_STATUS,
++	},
++	.num_consumer_supplies = ARRAY_SIZE(lenovo_x1_tablet3_vcm_consumer_supplies),
++	.consumer_supplies = lenovo_x1_tablet3_vcm_consumer_supplies,
++};
++
++static const struct regulator_init_data lenovo_x1_tablet3_tps68470_vsio_reg_init_data = {
++	.constraints = {
++		.min_uV = 1800600,
++		.max_uV = 1800600,
++		.apply_uV = 1,
++		.valid_ops_mask = REGULATOR_CHANGE_STATUS,
++	},
++	.num_consumer_supplies = ARRAY_SIZE(lenovo_x1_tablet3_vsio_consumer_supplies),
++	.consumer_supplies = lenovo_x1_tablet3_vsio_consumer_supplies,
++};
++
++static const struct tps68470_regulator_platform_data lenovo_x1_tablet3_tps68470_pdata = {
++	.reg_init_data = {
++		[TPS68470_CORE] = &lenovo_x1_tablet3_tps68470_core_reg_init_data,
++		[TPS68470_ANA] = &lenovo_x1_tablet3_tps68470_ana_reg_init_data,
++		[TPS68470_VCM] = &lenovo_x1_tablet3_tps68470_vcm_reg_init_data,
++		[TPS68470_VIO] = &common_tps68470_vio_reg_init_data,
++		[TPS68470_VSIO] = &lenovo_x1_tablet3_tps68470_vsio_reg_init_data,
++	},
++};
++
++static struct gpiod_lookup_table lenovo_x1_tablet3_int3477_gpios = {
++	.dev_id = "i2c-INT3477:00",
++	.table = {
++		/* Same secondary-camera GPIOs as the Dell Latitude 5285 */
++		GPIO_LOOKUP("tps68470-gpio", 9, "reset", GPIO_ACTIVE_LOW),
++		GPIO_LOOKUP("tps68470-gpio", 7, "powerdown", GPIO_ACTIVE_LOW),
++		{ }
 +	}
++};
 +
-+	ret = mtk_mdp_register_m2m_device(mdp);
-+	if (ret) {
-+		v4l2_err(&mdp->v4l2_dev, "Failed to init mem2mem device\n");
-+		goto err_v4l2_register;
-+	}
++static const struct int3472_tps68470_board_data lenovo_x1_tablet3_tps68470_board_data = {
++	.dev_name = "i2c-INT3472:05",
++	.tps68470_regulator_pdata = &lenovo_x1_tablet3_tps68470_pdata,
++	.n_gpiod_lookups = 1,
++	.tps68470_gpio_lookup_tables = {
++		&lenovo_x1_tablet3_int3477_gpios,
++	},
++};
 +
- 	ret = vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
- 	if (ret) {
- 		dev_err(&pdev->dev, "Failed to set vb2 dma mag seg size\n");
--		goto err_reg_handler;
-+		goto err_m2m_registered;
- 	}
+ static const struct dmi_system_id int3472_tps68470_board_data_table[] = {
+ 	{
+ 		.matches = {
+@@ -684,6 +775,13 @@ static const struct dmi_system_id int3472_tps68470_board_data_table[] = {
+ 		},
+ 		.driver_data = (void *)&dell_5285_tps68470_board_data,
+ 	},
++	{
++		.matches = {
++			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "LENOVO"),
++			DMI_EXACT_MATCH(DMI_PRODUCT_VERSION, "ThinkPad X1 Tablet 3rd"),
++		},
++		.driver_data = (void *)&lenovo_x1_tablet3_tps68470_board_data,
++	},
+ 	{ }
+ };
  
- 	pm_runtime_enable(dev);
-@@ -220,16 +220,17 @@ static int mtk_mdp_probe(struct platform_device *pdev)
- 
- 	return 0;
- 
--err_reg_handler:
--	platform_device_put(mdp->vpu_dev);
--
--err_vpu_get_dev:
-+err_m2m_registered:
- 	mtk_mdp_unregister_m2m_device(mdp);
- 
--err_m2m_register:
-+err_v4l2_register:
- 	v4l2_device_unregister(&mdp->v4l2_dev);
- 
- err_dev_register:
-+err_reg_handler:
-+	platform_device_put(mdp->vpu_dev);
-+
-+err_vpu_get_dev:
- 	destroy_workqueue(mdp->wdt_wq);
- 
- err_alloc_wdt_wq:
 -- 
-2.43.0
+2.55.0
 
