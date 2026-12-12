@@ -1,60 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065491;
-	b=wNcT59XE7UDtfaVTSaQmUNLs1e6w/f+lLoovhwGXdl1LH0b5+459zcwL1o565Pd+Fe0I
-	 f2tn/XXdkRrI2IREnnX0iWpEeK+oAJhvqKqSDLnsUCRI54lc/Hb1hB9tKdqGqXjP5be/m
-	 ZnIcLPSjWdcDLYJTHPI22HgWzd7WCWjSYbL//GeOdui3RSnPMsasUosvQUD2Wnr8IvZ69
-	 Q+c1YCwsaqWtvtmEdlF+SMiFflIhePN8Tp+XA5ZBePEYlDuEN6p0bcPBKnW2Cqfbfu9aM
-	 i682C35uvKTu65cgLs1xSoV5zbXjWThqX+l3XkFjO0Atsc5Y/8iLkkOc1nqGPFVUs3g==
+	t=1797067533;
+	b=TLDXkqDPjXOUD6SkF7vMAgGNzqPpuh51LYqcqeN9ddDcFiZYsQQYXpJR0M5WAQOVT5nP
+	 lCI1hqtXOQ34+GtGueMy2sNvWniFqfcDX+v/ON9ILlaVoEJQecm8hUXROeMUK1in+0ajm
+	 S1YSJUzA20T7dy/QCBxgElzlVDgQqeS1cyk9LD0De8He5//UAJEXxrsNfHLF9XRqlpGAS
+	 0ATULdJdDU/9lVPfkuOEYWFJYKIVXykxw+jn4+5pbYtSvM8npUJJ3tt1VCAW2kOYK08UI
+	 mLvPQ5DxbSYrPJRHihIe464QJbtPqfDtjb2JlGLb2/6EcBy285hceVLdY71jFKDowcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065491;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067533;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=/Rxcea55LEnp9NF37wuOLdVuMz2SSSkzHAz1f9ntY/w=;
-	b=MJVGiWXAGkeVbd2PtY929kohBW6+UogGeqg2HMSRz9yGfoOi1TOVUr02/5U+kjaE/fVd
-	 YVAKAUNT0Bz5eVGMcAiX8MiyVz49rygJJihUlmpJjcNg1wEzQ8yKFXd+P2+DtVPjuKsiL
-	 455DrqaRcW3tafRS/arSRnAp5iakQJ0bFsSzV+fzng0UwPlTqXfOtgIhs0WWC15gXVQFk
-	 lwWDj4rwixZg21w3x8NStQRw6vjIe4c0+e6NARmHo3qojuHbjyh6/Jfy8lmRwPk7vwUh9
-	 fnec5ArIV1b2kZ+LcO82Oi+XJwMa/Yxg0TcRBIz18ZwaoYrnizk3pbTF6XBMk+CAk1Q==
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=/v1ciEdX1cri/Et31E4Vkhu3ls5HeDp4DnhbfeC/xUI=;
+	b=GxtWd9wfLT/Cv+Mk1LBbulPNQeTWUDoR876UNjcfjs4xthCb2NJOJu8zIOvhs8iXPmt6
+	 nB3yTNkm1iR5lykgs9d14r9QzyXM/R0AtBU2BoPXmw/qwD4S8Xd7z5WCpDoP+rks8ayvf
+	 DnPtdb2OFzXb1wj5AlLq1Ikr8cDJpSvThr7drgdr2iLpptInYlqRBkZnRPR7UJN/3FZNs
+	 EiWBnwXTaZli4Uf3bHR5tLRqxs/jnRl+UvfkOagSUiqSqWVjEwtvRirtEGZlsRnp5pfsX
+	 MT2JGY8G3M3818ZEwJQCx9zcOqDSvRJIo1IK1XauGSNBdIpaotRzs08AYNFNhKWRBEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YQ4vcVSi;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eGTcNXvU;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A4A6606A31A;
-	Sat, 12 Dec 2026 08:51:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A4A6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 494EA606A327;
+	Sat, 12 Dec 2026 09:25:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 494EA606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YQ4vcVSi
-Received: from PKU.. (unknown [223.104.3.225])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad23ebc;
-	Sat, 12 Dec 2026 16:51:20 +0800 (GMT+08:00)
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eGTcNXvU
+Received: from PKU.. (unknown [61.148.245.227])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad85973;
+	Sat, 12 Dec 2026 17:25:26 +0800 (GMT+08:00)
 From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Philipp Zabel <p.zabel@pengutronix.de>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>
-Cc: Hao Jiang <haojiang@stu.pku.edu.cn>,
+To: Daniel Scally <dan.scally@ideasonboard.com>,
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Hao Jiang <haojiang@stu.pku.edu.cn>,
 	linux-media@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Subject: [PATCH v2] media: imx-pxp: manage the m2m device lifetime with devres
-Date: Sat, 12 Dec 2026 16:49:59 +0800
-Message-Id: <20261212084959.2721190-1-haojiang@stu.pku.edu.cn>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] media: rzv2h-ivc: free the IRQ in remove()
+Date: Sat, 12 Dec 2026 17:25:23 +0800
+Message-Id: <20261212092523.2751465-1-haojiang@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <667fe7ade76b609f2c32d9ae7c60094fc528bb90.camel@pengutronix.de>
-References: <667fe7ade76b609f2c32d9ae7c60094fc528bb90.camel@pengutronix.de>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -65,156 +58,208 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa269731add03a1kunm02de282010f3ef
+X-HM-Tid: 0aa26992512d03a1kunm4e0c96bd110e4b
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGhgeVktPHUIdSEpJGk0fSVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSktPVUhVSUlOWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
-	VKS0tVSkJLQlkG
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGRlDVhpJGk8ZH04ZHh5ISVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktJQk
+	NDTFVKS0tVS1kG
 DKIM-Signature: a=rsa-sha256;
-	b=YQ4vcVSi/NEUamLDpp32fA0uWywSu88TtRlUhN6kSN+0LLqdoFPVy5NooQchc7kfDWWIn4EA55FjNyRqZ2FMaiiT/W0RtK6MOs4gtfnl23IU2c8XfVy4MwclCl3QUOJTz0sO9CyB6Xv5wAHJWU5p1e6Hw93hCJwFQ3e6q8hszMY=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=/Rxcea55LEnp9NF37wuOLdVuMz2SSSkzHAz1f9ntY/w=;
+	b=eGTcNXvUCLMF1Cr377df7feB1JhJR8ttLnpRb5CxbilqbiV/ToxHusWjUMmOpeuG+x/o5V6QiyxKKsrVfNaYgUZPDD1YvX9v1Q0P8Qz/QVnkbUttEKzU0CR0IihTJRJwV+vgPc2uB7e50+51g/roxdX5G8RkE32o9q+m6iJIktc=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=/v1ciEdX1cri/Et31E4Vkhu3ls5HeDp4DnhbfeC/xUI=;
 	h=date:mime-version:subject:message-id:from;
 
-pxp_remove() releases dev->m2m_dev with v4l2_m2m_release() while the
-interrupt handler registered by pxp_probe() is still installed.  Probe
-requests the IRQ with devm_request_irq() before the clock and the m2m
-device are set up, so the action is only removed by devres_release_all()
-after pxp_remove() returns; the remove path never calls devm_free_irq().
-An interrupt delivered in that window enters pxp_irq_handler(), which
-calls pxp_job_finish() and then v4l2_m2m_get_curr_priv(); the latter takes
-job_spinlock in the m2m_dev that v4l2_m2m_release() has already freed.
+rzv2h_ivc_remove() tears the device down without freeing the interrupt
+requested by rzv2h_ivc_runtime_resume().  The handler is normally
+released by rzv2h_ivc_runtime_suspend(), which runs from an autosuspend
+or from the runtime PM cleanup registered with devm_pm_runtime_enable().
+That cleanup is pm_runtime_disable_action(): it first calls
+pm_runtime_dont_use_autosuspend(), which goes through update_autosuspend()
+-> rpm_idle() -> rpm_suspend() and can therefore power the device down
+synchronously, and only then calls pm_runtime_disable().  Since
+pm_runtime_autosuspend_expiration() returns 0 once use_autosuspend has
+been cleared, that path enters rzv2h_ivc_runtime_suspend() and releases
+the IRQ after remove() has returned.  It does so only while the device
+has no runtime PM usage references left, however.
 
-Manage the m2m device lifetime with devres instead of adding an explicit
-free_irq(): call v4l2_m2m_init() before devm_request_irq() and register
-v4l2_m2m_release() with devm_add_action_or_reset().  devres actions run in
-reverse order, so the IRQ action registered afterwards is released first
-and the m2m device is released only after the interrupt handler has been
-removed.  The explicit v4l2_m2m_release() calls in pxp_remove() and in the
-probe rollback path are dropped; devm_add_action_or_reset() also releases
-the m2m device if probe fails after it has been created.
+When the device is still in use at unbind time, for example while a V4L2
+streaming call holds a pm_runtime_resume_and_get() reference, the usage
+counter is non-zero and the devres rpm_idle() does not suspend.  remove()
+then returns with the handler still registered, and the devres cleanup
+that follows unmaps the MMIO region, frees the rzv2h_ivc structure and
+clears the device drvdata, leaving the IRQ action pointing at a detached
+device.
 
-Fixes: 51abcf7fdb70 ("media: imx-pxp: add i.MX Pixel Pipeline driver")
+An interrupt delivered in that window enters rzv2h_ivc_isr() with the
+device pointer as context.  dev_get_drvdata() then returns NULL and the
+first statement of the handler, guard(spinlock)(&ivc->spinlock),
+dereferences a NULL-plus-offset address.
+
+The fault below was reproduced on Linux 7.4-rc6 (292ac9b693fa) and on
+current mainline (07aa4b02beee) with the unmodified rzv2h-ivc module.
+
+Release the IRQ in rzv2h_ivc_remove() before the video device and the
+subdevice are destroyed, exactly once, and serialize the release
+against the runtime PM callbacks: they can run concurrently with
+remove() and both paths call free_irq().
+
+Track with ivc->irq_requested whether the handler is currently
+registered, and protect that state with a dedicated mutex.  It is set
+after request_irq() succeeds in rzv2h_ivc_runtime_resume() and cleared
+after every free_irq().  remove() and rzv2h_ivc_runtime_suspend()
+release the handler through the same helper under that mutex, so
+whichever path runs first frees it and the other one leaves it alone.
+remove() sets ivc->removing under the mutex before it drops the
+handler, and rzv2h_ivc_runtime_resume() returns early instead of
+requesting the IRQ again once removing is set.  The runtime PM cleanup
+can still power the device down afterwards, and free_irq() also waits
+for a running handler.
+
+Fixes: f0b3984d821b ("media: platform: Add Renesas Input Video Control block driver")
 Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 ---
-Changes in v2:
-- Manage the m2m device lifetime with devres as suggested: v4l2_m2m_init()
-  is called before devm_request_irq() and v4l2_m2m_release() is registered
-  with devm_add_action_or_reset(), instead of calling devm_free_irq() from
-  pxp_remove() and the probe error paths.
-- Drop the explicit v4l2_m2m_release() calls; devres releases the m2m
-  device after the IRQ action.
+Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y,
+CONFIG_DEBUG_SHIRQ=y and CONFIG_PROVE_LOCKING=y.  Without the patch the
+fault reproduces in 3/3 runs.  With the patch it does not appear in 2/2
+runs of the original unbind-while-in-use reproduction, in 2/2 runs of a
+variant that runtime-suspends the device before unbinding, in 1/1 run of
+a variant that pins the device suspended with runtime PM disabled, nor
+in 10/10 cycles of a bind/unbind stress test that races a concurrent
+runtime_suspend() against remove().  No attempt to release the IRQ twice
+is logged, and the driver's line is gone from /proc/interrupts after
+unbind.  The change applies unchanged to current mainline
+(07aa4b02beee), where the driver is identical.  A reproducer is
+available privately on request.
 
-On the single-core question: this is not about the device raising a new
-interrupt after the reset.  The IRQ stays enabled while pxp_remove() runs
-and is not masked before v4l2_m2m_release(); a previously latched
-interrupt can be delivered in process context at any instruction
-boundary, including between v4l2_m2m_release() and the
-devres_release_all() call that removes the action.  The test injects an
-interrupt into exactly that window to make the ordering deterministic; on
-real hardware it would be a late delivery of an already-pending
-interrupt rather than a new one.
+[   10.964660] Oops: general protection fault, probably for non-canonical address 0xdffffc00000001ac: 0000 [#1] SMP KASAN NOPTI
+[   10.969754] KASAN: null-ptr-deref in range [0x0000000000000d60-0x0000000000000d67]
+[   10.988864] Call Trace:
+[   10.989536]  __kasan_check_byte+0x14/0x50
+[   10.990129]  lock_acquire+0x106/0x2f0
+[   10.990622]  _raw_spin_lock+0x2c/0x40
+[   10.991513]  rzv2h_ivc_isr+0x26/0x70 [rzv2h_ivc]
+[   10.992548]  __handle_irq_event_percpu+0x110/0x430
+[   10.993521]  handle_irq_event+0x54/0xc0
+[   10.993915]  handle_simple_irq+0xda/0x100
+[   10.994711]  generic_handle_irq_safe+0x47/0x60
 
-Test notes:
-- QEMU, Linux 7.4.0-rc6, CONFIG_KASAN=y and CONFIG_DEBUG_SHIRQ=y; the
-  imx-pxp driver is unmodified, a stub platform device supplies MMIO, a
-  fake virq, a fake OF node and a fake clock.
-- The removal window is widened with a kretprobe in the test environment
-  only, and a fake interrupt is injected after v4l2_m2m_release() returns
-  and before devres_release_all().
-- Without the patch the same unbind gives the report below in 3 of 3
-  boots.  With this version the window is still widened and the interrupt
-  is still injected in 1 of 1 run, but no KASAN report and no warning
-  appears; probe and unbind complete normally.
-- A reproducer is available privately on request.
-
-[   10.885363] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-[   10.885385] Read of size 1 at addr ffff88800c2ae230 by task sh/93
-[   10.885450]  <IRQ>
-[   10.885697]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
-[   10.885742]  pxp_irq_handler+0xdc/0x2f0 [imx_pxp]
-[   10.885959]  </IRQ>
-[   10.886694] Allocated by task 81:
-[   10.886748]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
-[   10.886790]  pxp_probe+0x55e/0x7d0 [imx_pxp]
-[   10.886989] Freed by task 93:
-[   10.887040]  kfree+0x31f/0x500
-[   10.887051]  pxp_remove+0xda/0xf0 [imx_pxp]
-[   10.887163]  which belongs to the cache kmalloc-1k of size 1024
-[   10.887172]  freed 1024-byte region [ffff88800c2ae000, ffff88800c2ae400)
-
- drivers/media/platform/nxp/imx-pxp.c |   27 +++++++++++++++------------
- 1 file changed, 16 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/media/platform/nxp/imx-pxp.c b/drivers/media/platform/nxp/imx-pxp.c
-index abad39d74..ffa8a8db9 100644
---- a/drivers/media/platform/nxp/imx-pxp.c
-+++ b/drivers/media/platform/nxp/imx-pxp.c
-@@ -1768,6 +1768,11 @@ static int pxp_soft_reset(struct pxp_dev *dev)
- 	return 0;
+ drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c | 38 ++++++++++++++++++++++--
+ drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc.h     |  3 ++
+ 2 files changed, 39 insertions(+), 2 deletions(-)
+diff --git a/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c b/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c
+index e2a14ebeb..80c3edf18 100644
+--- a/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c
++++ b/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c
+@@ -124,15 +124,31 @@ static irqreturn_t rzv2h_ivc_isr(int irq, void *context)
+ 	return IRQ_HANDLED;
  }
  
-+static void pxp_m2m_release_action(void *data)
++static void rzv2h_ivc_free_irq(struct rzv2h_ivc *ivc)
 +{
-+	v4l2_m2m_release(data);
++	if (!ivc->irq_requested)
++		return;
++
++	free_irq(ivc->irqnum, ivc->dev);
++	ivc->irq_requested = false;
 +}
 +
- static int pxp_probe(struct platform_device *pdev)
+ static int rzv2h_ivc_runtime_resume(struct device *dev)
  {
- 	struct pxp_dev *dev;
-@@ -1805,6 +1810,16 @@ static int pxp_probe(struct platform_device *pdev)
+ 	struct rzv2h_ivc *ivc = dev_get_drvdata(dev);
+ 	int ret;
  
- 	spin_lock_init(&dev->irqlock);
- 
-+	dev->m2m_dev = v4l2_m2m_init(&m2m_ops);
-+	if (IS_ERR(dev->m2m_dev))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(dev->m2m_dev),
-+				     "Failed to init mem2mem device\n");
++	mutex_lock(&ivc->irq_lock);
 +
-+	ret = devm_add_action_or_reset(&pdev->dev, pxp_m2m_release_action,
-+				       dev->m2m_dev);
++	if (ivc->removing) {
++		mutex_unlock(&ivc->irq_lock);
++		return -ENODEV;
++	}
++
+ 	ret = clk_bulk_prepare_enable(ARRAY_SIZE(ivc->clks), ivc->clks);
+ 	if (ret) {
+ 		dev_err(ivc->dev, "failed to enable clocks\n");
+-		return ret;
++		goto err_unlock;
+ 	}
+ 
+ 	ret = reset_control_bulk_deassert(ARRAY_SIZE(ivc->resets), ivc->resets);
+@@ -150,12 +166,17 @@ static int rzv2h_ivc_runtime_resume(struct device *dev)
+ 		goto err_assert_resets;
+ 	}
+ 
++	ivc->irq_requested = true;
++	mutex_unlock(&ivc->irq_lock);
++
+ 	return 0;
+ 
+ err_assert_resets:
+ 	reset_control_bulk_assert(ARRAY_SIZE(ivc->resets), ivc->resets);
+ err_disable_clks:
+ 	clk_bulk_disable_unprepare(ARRAY_SIZE(ivc->clks), ivc->clks);
++err_unlock:
++	mutex_unlock(&ivc->irq_lock);
+ 
+ 	return ret;
+ }
+@@ -164,9 +185,13 @@ static int rzv2h_ivc_runtime_suspend(struct device *dev)
+ {
+ 	struct rzv2h_ivc *ivc = dev_get_drvdata(dev);
+ 
++	mutex_lock(&ivc->irq_lock);
++
+ 	reset_control_bulk_assert(ARRAY_SIZE(ivc->resets), ivc->resets);
+ 	clk_bulk_disable_unprepare(ARRAY_SIZE(ivc->clks), ivc->clks);
+-	free_irq(ivc->irqnum, dev);
++	rzv2h_ivc_free_irq(ivc);
++
++	mutex_unlock(&ivc->irq_lock);
+ 
+ 	return 0;
+ }
+@@ -194,6 +219,10 @@ static int rzv2h_ivc_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
+ 
++	ret = devm_mutex_init(dev, &ivc->irq_lock);
 +	if (ret)
 +		return ret;
 +
- 	ret = devm_request_irq(&pdev->dev, irq, pxp_irq_handler, 0,
- 			       dev_name(&pdev->dev), dev);
- 	if (ret < 0) {
-@@ -1845,17 +1860,10 @@ static int pxp_probe(struct platform_device *pdev)
+ 	spin_lock_init(&ivc->spinlock);
  
- 	platform_set_drvdata(pdev, dev);
+ 	ret = rzv2h_ivc_get_hardware_resources(ivc, pdev);
+@@ -221,6 +250,11 @@ static void rzv2h_ivc_remove(struct platform_device *pdev)
+ {
+ 	struct rzv2h_ivc *ivc = platform_get_drvdata(pdev);
  
--	dev->m2m_dev = v4l2_m2m_init(&m2m_ops);
--	if (IS_ERR(dev->m2m_dev)) {
--		v4l2_err(&dev->v4l2_dev, "Failed to init mem2mem device\n");
--		ret = PTR_ERR(dev->m2m_dev);
--		goto err_v4l2;
--	}
--
- 	ret = video_register_device(vfd, VFL_TYPE_VIDEO, 0);
- 	if (ret) {
- 		v4l2_err(&dev->v4l2_dev, "Failed to register video device\n");
--		goto err_m2m;
-+		goto err_v4l2;
- 	}
- 
- #ifdef CONFIG_MEDIA_CONTROLLER
-@@ -1886,8 +1894,6 @@ static int pxp_probe(struct platform_device *pdev)
- err_vfd:
- 	video_unregister_device(vfd);
- #endif
--err_m2m:
--	v4l2_m2m_release(dev->m2m_dev);
- err_v4l2:
- 	v4l2_device_unregister(&dev->v4l2_dev);
- err_clk:
-@@ -1912,7 +1918,6 @@ static void pxp_remove(struct platform_device *pdev)
- 	v4l2_m2m_unregister_media_controller(dev->m2m_dev);
- #endif
- 	video_unregister_device(&dev->vfd);
--	v4l2_m2m_release(dev->m2m_dev);
- 	v4l2_device_unregister(&dev->v4l2_dev);
++	mutex_lock(&ivc->irq_lock);
++	ivc->removing = true;
++	rzv2h_ivc_free_irq(ivc);
++	mutex_unlock(&ivc->irq_lock);
++
+ 	rzv2h_deinit_video_dev_and_queue(ivc);
+ 	rzv2h_ivc_deinit_subdevice(ivc);
  }
+diff --git a/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc.h b/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc.h
+index 6f644ba79..2a9338ce2 100644
+--- a/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc.h
++++ b/drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc.h
+@@ -88,6 +88,8 @@ struct rzv2h_ivc {
+ 	struct clk_bulk_data clks[RZV2H_IVC_NUM_HW_RESOURCES];
+ 	struct reset_control_bulk_data resets[RZV2H_IVC_NUM_HW_RESOURCES];
+ 	int irqnum;
++	bool irq_requested;
++	bool removing;
+ 	u8 vvalid_ifp;
  
+ 	struct {
+@@ -116,6 +118,7 @@ struct rzv2h_ivc {
+ 
+ 	/* Mutex to provide to vb2 */
+ 	struct mutex lock;
++	struct mutex irq_lock;
+ 	/* Lock to protect the interrupt counter */
+ 	spinlock_t spinlock;
+ };
 -- 
-2.34.1
+2.43.0
