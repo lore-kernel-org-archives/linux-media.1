@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797086710;
-	b=vnPaC92fYomLFISsbQMm4XPK5eifUwwAq8fjyNTlou1LD1HMIONtajDeGrGdsuMLJPJC
-	 bWCcPoD5W8/wRw9EP5c1TOHH6gpJv7solZIJk9ghtSGIYHyZI9Qj7rA9/5eUcpN5fJPs5
-	 lz09LNxGwRF1jdPFHlp4894rwFhOnSzUAmN5QqJJtUpANPDaYvR/8xPaI7jZ+zmEuiQ8V
-	 ajdcxsKly1v5ZAUemnhcGCPWj2b2GfhhMdCVBG+hFiQ5qDwUT41oaK6HQRE3Dqz2x2Oys
-	 v/rwAVfd++OFYelGK8DcNofXf9PjPv2iX+3mCHNNZAfQALsT+ACd2AazHa27By2//jg==
+	t=1797086930;
+	b=4MJRfNVNMBttLdIi53xxzCkEg2EclnYdF0pBId6sbyks39FeNlYcP+pZBLFJxyzUVcGl
+	 P2APDbxpi+aGrN9So85TqApt8+Esr3IPulASFDLXv4V2/jP+NDlkSzIbze34JMM67OV67
+	 Sfn93gwMb5jciEyBSKnXeok7oQJ8Jgh/vyVrn3NLjHe1SGrVxz+vukRaLdCMi3b7bRAxr
+	 nMtFtSZ4ZR9GVlkRI0BAwVveFU5SM0nVIQ6/7w43TbosbgUxrOhzPND9jnK5UCL0xZXqU
+	 GfYmTtdJIbNyYq/3QJXxi2FiOtCTC4ySY3B3327ghNqvv7/EI1CrqOQ9yJiO45TmZPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797086710;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797086930;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=sFkoLbln8jnh741wqlXSN0SQL9DbGCFPrEdXDpzTgEM=;
-	b=Ay9+uJI4veWhJ09HAHUtgeGElgav6PHds7HJIi8atfUBxnW4KiANIMlESvBBNptpnQxH
-	 uhWZkYV6fdJxqXvqvlCnyQq2hTIu1kMyX3S6B4XZKKXiz67V9HZlbcYb15zOKPSe7/1Tq
-	 pdJCdF2GO9KWEeL+l+VtSfuIrth2PxDnHYFR3cMEN5SmtS7htbw7YhdLD2FfUkj3Z9oRK
-	 Rkr9x8NdjRNmL/zBuBZljHyVeqrSMCI6uMOnhPxmHc0pQ16DXYDuJj4fAcyDaX/K/R4L2
-	 rmFjy3WjMdAsJmI/57Ql+77e+vLmT7dXEZvrMZaR1T+lOef5A5cIrX/bsdeK9oBckJw==
+	bh=gIl9uQb2vasWT9MTf+uB8zAs2QmqLxUwSF59pVHoC4I=;
+	b=P6zvwqZ1N0zNGJ1ejwIk+ZMzErnNeyWFTUxHO70c1nprJ3c5WOzm+CuZ6rIwsnxO/4Bs
+	 VW3dvR1H99AihU1L5xDTq7Sb3q8Qa6bo5iCtJJiJn4gBSJWs2YN92Xp4euMx0E84xHo3x
+	 FP81w0T0zyTNx0mIirWwhiyGvGnc3CRcMHBp3vSFYfl+Ms0NEQLHp1D74K2GespKIwpJF
+	 4YEtX+LxnoKHlM79KWQA6PXqha47ZS6An+rFXFTmgLLptGKuMSfxl/pG4KrzQBAg+MUck
+	 xl3EWMM3zXJ07wOUCxZEHWPjBWtlgZk7p+pJ+Sk33sbLdqDjiyJucmORc1hMDX0MnMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=CDvXSbRb;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="FrU/woIw";
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 612FF606A31A;
-	Sat, 12 Dec 2026 14:45:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 612FF606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C01E2606A31D;
+	Sat, 12 Dec 2026 14:48:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C01E2606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=CDvXSbRb
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=FrU/woIw
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b0487ec;
-	Sat, 12 Dec 2026 22:45:05 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b04f0ef;
+	Sat, 12 Dec 2026 22:48:43 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Hans Verkuil <hverkuil@kernel.org>,
+To: Daniel Scally <dan.scally@ideasonboard.com>,
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
 	linux-media@vger.kernel.org
 Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] media: radio-shark2: initialize usbdev before registering the LEDs
-Date: Sat, 12 Dec 2026 22:45:02 +0800
-Message-ID: <20261212144503.3791533-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH 0/2] media: mali-c55: assign the back-pointer before publishing the video nodes
+Date: Sat, 12 Dec 2026 22:48:39 +0800
+Message-ID: <20261212144843.3796806-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
@@ -56,75 +57,33 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26ab6f56103a1kunmc92a1edb120300
+X-HM-Tid: 0aa26aba4c2403a1kunm5859d69d120593
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTE5IVh4aHx4dGEtKTUofTlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSk5OVh5PQkpDQ0kZHk1LGVYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=CDvXSbRbZu2THLTORrsXFt7tkYoXi03/qUbyVqXriPV7vEVLFcK5lz3LqID9wXLcCWWXUauVwSgZpLgooglMIsWWukBtwfGWE7G/G7RubonzFfgpgJBuc0/FDH+FUKoDg5VZygybQv+Pe/z/B6wQBL2vpdyCXk8GAu5GKu5BXWs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=sFkoLbln8jnh741wqlXSN0SQL9DbGCFPrEdXDpzTgEM=;
+	b=FrU/woIw/06Og3v36qpHJHef3J4tKlzEdT2l+qDWc2m4NyC4DgiOepwu/q/AIVuLhJJJBxo8lK/SyCGVOn//S234aZRt2QhLIInzQ3pJ7rsATlfEV4BiDBpiw0sPDsAyMkumY2zT2G1OFJbrqZdPw3erDSnd1XXEV0MqfUdVoE4=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=gIl9uQb2vasWT9MTf+uB8zAs2QmqLxUwSF59pVHoC4I=;
 	h=date:mime-version:subject:message-id:from;
 
-shark_register_leds() is called before shark->usbdev is assigned. It
-registers the blue and red LED class devices and INIT_WORK()s
-shark->led_work; the LED sysfs attributes become writable as soon as
-led_classdev_register() returns for the first LED.
+mali_c55_register_params() and mali_c55_register_stats() both publish a
+video node with video_register_device() before storing the back-pointer
+to struct mali_c55 in the node's private structure.  The character
+device and its sysfs node become visible inside video_register_device(),
+so a user that opens the new node in that window reaches buffer-prepare
+or stream-on code paths that dereference the still-NULL pointer.
 
-A brightness write in that window schedules shark_led_work(), which
-passes shark->usbdev to usb_sndintpipe(). The pointer is still NULL, so
-__create_pipe() reads dev->devnum at address 0.
+The two fixes are independent one-liners that move the assignment ahead
+of the registration; they are sent together because they touch the same
+probe path and share the maintainers.
 
-Assign shark->usbdev before the LEDs are registered. The assignment
-only depends on intf, and none of the error paths use the pointer.
+Both were reproduced with KASAN+LOCKDEP debug kernels and
+kprobe-widened windows: patch 1 on the shared v7.3 evidence kernel
+(clk/reset stubs), patch 2 on a v7.4-rc6 debug kernel because the v7.3
+tree lacks CONFIG_COMMON_CLK.  Reproducers are available on request.
 
-BUG: KASAN: null-ptr-deref in shark_led_work+0x142/0x1e0 [shark2]
-Read of size 4 at addr 0000000000000000 by task kworker/1:2/31
-Workqueue: events shark_led_work
-Call Trace:
- shark_led_work+0x142/0x1e0 [shark2]
- process_one_work+0x59e/0xd00
- worker_thread+0x2d0/0x6c0
- kthread+0x1a8/0x1f0
- ret_from_fork+0x3f/0x70
-
-Fixes: 4faba767c6243b43ad975406fe027be7394e4591 ("[media] shark2: New driver for the Griffin radioSHARK v2 USB radio receiver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/media/radio/radio-shark2.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-Tested on Linux 7.3 (c03c1a14507d, KASAN + LOCKDEP debug kernel) with
-the unmodified shark2 module: writing the blue LED brightness attribute
-while led_classdev_register() was returning produced the KASAN report
-above 3/3 times; with this patch applied the same trigger produced no
-report 1/1. Builds with W=1 and the default options add no new
-warnings. On master this patch was only applied and checked with
-checkpatch --strict.
-
-diff --git a/drivers/media/radio/radio-shark2.c b/drivers/media/radio/radio-shark2.c
-index 7cc173e21074..5bd6f3ab470e 100644
---- a/drivers/media/radio/radio-shark2.c
-+++ b/drivers/media/radio/radio-shark2.c
-@@ -303,6 +303,8 @@ static int usb_shark_probe(struct usb_interface *intf,
- 
- 	v4l2_device_set_name(&shark->v4l2_dev, DRV_NAME, &shark_instance);
- 
-+	shark->usbdev = interface_to_usbdev(intf);
-+
- 	retval = shark_register_leds(shark, &intf->dev);
- 	if (retval)
- 		goto err_reg_leds;
-@@ -314,7 +316,6 @@ static int usb_shark_probe(struct usb_interface *intf,
- 		goto err_reg_dev;
- 	}
- 
--	shark->usbdev = interface_to_usbdev(intf);
- 	shark->tea.v4l2_dev = &shark->v4l2_dev;
- 	shark->tea.private_data = shark;
- 	shark->tea.ops = &shark_tea_ops;
--- 
-2.43.0
-
+Thanks,
+Yuanfu Xie
+yuanfuxie@stu.pku.edu.cn
