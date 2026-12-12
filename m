@@ -1,118 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797088611;
-	b=OVshtrfcxOux/eZpZavnv6qW2tFCnRMHJCsnfX0jHOCnt1FyrcAm5Mk3JEwyLh7m5Wof
-	 KXF5o99bkTwEf1NpwQZ1MbrUdxGMLPY83GTvfy9SEheJmxwlZRJ5dkrPRDgplZv5BNww3
-	 qDoyr633/sqpAqUdUjqp3+ogKoPrVW6cNk5xXSagbb2LAfxYcj+0FywzezZ3cvrqaKCOW
-	 i9YoJ7mwtriJukrDoJ9rlyCX1TdOSGz1dqmRvDWZWI6wreHpQLmPSocqRKpxaUFDvZyCW
-	 7VfwEfCCZlewYUdHNJvRy9jMk6T0Z6nLk5S0Na756sE/s3POSd+mL/ECnFTgswW3c5Q==
+	t=1797089108;
+	b=zvzK/PhWaEk3i5KRlhtcfK2MvLg6q9bYMSAC4qMXOQN/8uT1ThnHPFTUFiKFpciN28AJ
+	 5M5bpdrMSxRQZ4ZDfsM3in52TPqNI4yLI2QPKbnz9phIz8h8Y6QSYK+og2c+Jzv7aGcfD
+	 70bgPg+gt0VuvmQHYfXMDl3Bk1ClqB0oKLkZEe9J7u6QtFDsVWlZg4Y8E0qRjsn2wL9/G
+	 1tZ/JnAFbfZiDR7OnPTredQAdtCPaI+cQ6qbNMBAmO3SjgLQPU1R7QgYXjMoSuaW5ei7o
+	 oeWMhmo9J76ZdNm0VLXMDfj6vtlfRvW51rs6nLXkw28f3x2r/MrGD75f4P3o43TP0dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797088611;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=LlX7pa12u0A1nIHSufey1rcjR2O4dHXjpiFNh7FXOhs=;
-	b=H2Zy2dq816mN6N2iX1gajcpEIT/JKgigQkaDY+2/g4u+KMkrfeegYcS6ivdGdQO+tRPL
-	 l/YVBUgaiORu2+wvBZyyURnnvGV3BQ5p6XCbBaXZcebJjM+TDunCchKWpjnF4pkSLkBsQ
-	 TkR9uFPse+r9ra04NjZq3fg+5iZq7TPd5Ed2nfgW3096hQNZg8bAHuIMpTfmjUlO9WaT4
-	 +YaW/Bib8ZduXAPCRUkmIciqItPK+TPPC9I6tyrW7X4m+A7rFRoChZxuz1+teDS39uG1Q
-	 ulgQ7rwn12GLxR0cUc0SkJ3H1ZB8fif9etKJBDj/M33rNb3S5RQQ2N0kL8Qeza/4s/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797089108;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=vadijxX+G76yJrNnggIgL6jIC5Up0RAjT+D2i3RjwYc=;
+	b=cc1+WKE3a8mKnRXfFGdWnOSJ9PmjipkEb6GptxGeFi+0V8cGqBcU1US6Xo1+ZhiGDszf
+	 5K/+146tWnp/y5Kg8W3Mx2/5x+Vj4THaXALwYeFVWrQ7wR8F1qAwTYvku4Y49F2FnFN4k
+	 NfINuZicwUlXxsflSXFLhiJJbVYz7kLm/Ptc81+7cKUQpGuvCbOuJ2lO0LESJO8+NSKM9
+	 mia7erAk3Gq0T1qL6zGWMPRWOYeYHnNXrQYNYFsb1Wxd3M/bY2YphabY+/jWHeU2E71WH
+	 Dqm0YPgG3IGuSL8yBQE7EI+TmZ3Nl8jAzNNnpb8SjPomdtlsJsNHvskoQDz9AfaeL3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cuaFmUVI;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=GIwHAuDX;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4DF5606A31A
-	for <linux-media@vger.kernel.org>; Sat, 12 Dec 2026 15:16:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4DF5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 463B9606A330
+	for <linux-media@vger.kernel.org>; Sat, 12 Dec 2026 15:25:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 463B9606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cuaFmUVI
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38747f42472so2934285eec.0
-        for <linux-media@vger.kernel.org>; Sat, 12 Dec 2026 07:16:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797088610; x=1797693410; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LlX7pa12u0A1nIHSufey1rcjR2O4dHXjpiFNh7FXOhs=;
-        b=cuaFmUVItR6aTLQA5BvTYCvn1dZyzr/fASlxxOaTHxEgtOIQbEFHzjo39/gxH9n6OR
-         vnJuhBz/ltqsePZ4/Rkf9BXVqakO+3mRhMbAr42iffsL0X+rkWF4X5U8xlDti7vFoSRP
-         PXZ6Y6Hl+7uzl144Mfg+GzSk3ggezi2qaIytuI780Lc9W4b7BE8iNHKy0cJhqZZKVIAD
-         RkwYlDbZy638JxVoLVirB5pSfVXlnMSQf1zNet7VH2/5XTtc64zYgHFG6fRp3l/75neN
-         qCLl4LGPUS03yDuZCg8paibl+p3eb9+LNXjzHOlqqgJX48tkwdh0G+cyN02amPmonqoR
-         4uSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797088610; x=1797693410;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LlX7pa12u0A1nIHSufey1rcjR2O4dHXjpiFNh7FXOhs=;
-        b=Jlqa7UJ6lyuoouXV+eHJWUmQUBBox0U55LKBM2MMqzTuRqohVTmoDvqtqEXGgvennw
-         aplIMmBEe2SEXOZ5UD0ljWuPuAZ2bQjuG1owOwXbdzFNpo1a98XX2BPp4KAo57AkQtwy
-         PY2TSr7/vShZzJnZMgMSl8tA0nf3eArzU6n6tI2I1O/T4wH7VPJFwfm/+VlaYfY6lmMn
-         MvTAdVRR0wtwO48CyrMnylfHTwbFbylQMsjFXEk4ziARVtxtnDWIIiQ2gTENBqtOFkcB
-         aF3ioNmRM7nJdjWGZp5gtbP8sGyvGbe9LBJOQTk9GR1Z1S8XcFiZp9HPdajtBNHix903
-         P6Yg==
-X-Forwarded-Encrypted: i=1; AL+hErGJPe6NR4OZtA+Qnv+gr41PD8S1fL+w/QRVGAe5N3l0zntX4ytJvtuZG8Sb0KI8xEGWMFW970SsxHtacg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uELeIhFn4drBLkbeqRqAfwZ8YEnwR24K4NWH6biaPFk3U7wo23f
-	myD3Jw47E1PmAlYAnA6DmcZex0NFhQr9UVElcdZUtgQ4xE4oAlz/Pxjo
-X-Gm-Gg: AZFdTZc5GmcObRV9QNJvIBGQt/EMGxC7yJis5PoNNluPUicvH2rCGsNBXO3YMKn8TRY
-	Cgxpm9jD9AXwU1sF0+49vV3Ivl7wwbCSwAxRYC5QkvE7nKyyxp4corN+NO5wO5ozAcrjpDxEpRl
-	PphJ6k+6Ak1VYgp3GEXKZmlG7lh8lqXO6v2vbXVj7mGJ0OteMqLSh6Nqsz5NhT5TYRrJenOe15T
-	dMX0GoWY5H2t60WFzQypvPGZTxdICHZvFzB86P2Ia3ginz7snLorSVv9kg5Zopr77oKA2ubKuP0
-	yHE4HtinrxWWOTnlQXtM8lFA25ndlTZiSNdcCLrwxjRAWKptrwS/Vc4KbTQz9YaFcbuITgr2DBn
-	wTrgm0URxdtvvDPYKKs4M0XVJZiJejnanXnUCyoJqD5LXNsGEmC9Z5u2jtqvkEj+u/TR1LJrLBJ
-	KXOw20IRhngpjYZ2vCxJ+0k0n4AmsHXbGt0c5zkgIacVoGhx8fLorleNDJM2OuiSTj6qh4mthOI
-	VaHHr6FjIE7lXprCae8dS6YqanvB0cYpSTIGOAaHyzHzoo4QJOHu/AAgQCJk4lBPJyj5BsRvRd9
-	lBZzehAxZDuupdYIKT99W91jSgScGoSltlDsZOL2d27L+OMvUuLspGX6iA03RtIUQbUfv9+Eg+c
-	=
-X-Received: by 2002:a05:7301:9c81:b0:386:c3c2:a37b with SMTP id 5a478bee46e88-389fc804e6fmr1289646eec.4.1797088609766;
-        Sat, 12 Dec 2026 07:16:49 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622170382sm6651953c88.15.2026.12.12.07.16.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 07:16:49 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Arun Iyengar <aiyengar1990@gmail.com>
-Cc: Weihong Guan <weihong.guan@gmail.com>,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Nicolas Frattaroli <frattaroli.nicolas@gmail.com>,
-	Andrzej Pietrasiewicz <andrzej.p@collabora.com>,
-	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Boris Brezillon <boris.brezillon@collabora.com>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Sergei Khomenkov <shomenkow@gmail.com>,
-	Tharit Tangkijwanichakul <tharitt97@gmail.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	linux-media@vger.kernel.org,
-	iommu@lists.linux.dev,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 00/18] media: verisilicon: Recover the Rockchip VPUs from faults and timeouts
-Date: Sat, 12 Dec 2026 15:16:23 +0000
-Message-ID: <20261212151628.1787029-1-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
-References: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=GIwHAuDX
+Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 9958753401FE;
+	Sat, 12 Dec 2026 16:25:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1797089104;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=vadijxX+G76yJrNnggIgL6jIC5Up0RAjT+D2i3RjwYc=;
+	b=GIwHAuDXZI59ETlutqCCI0x+pP8Lr2g8ebZ6gUm6nCRLwX46usTNLRrY/E1uhIap0Ed54w
+	l/Bn9sJTO2fjCmgN9yrLxK8+S/TbiN+cd1z7X9z4IFPKk3FCaS8EEHrrAXWmCwd2KSC709
+	Yn3zytWabRNU0HYS3yOYLzRunJTLz8U=
+Message-ID: <53de0ea9-1c91-4cb0-afaf-d4149cbc3f8c@ixit.cz>
+Date: Sat, 12 Dec 2026 16:25:04 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -122,272 +60,197 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/5] media: v4l2-subdev: Add core runtime-pm support for
+ sensors and VCM
+To: Hans de Goede <johannes.goede@oss.qualcomm.com>,
+ Sakari Ailus <sakari.ailus@linux.intel.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ =?UTF-8?Q?C=C3=A9dric_Bellegarde?= <cedric.bellegarde@adishatz.org>,
+ Kieran Bingham <kieran.bingham@ideasonboard.com>,
+ Naushir Patuck <naush@raspberrypi.com>
+Cc: linux-media@vger.kernel.org
+References: <20261208193448.28807-1-johannes.goede@oss.qualcomm.com>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261208193448.28807-1-johannes.goede@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Hi Arun,
+On 08/12/2026 20:34, Hans de Goede wrote:
+> Hi All,
+> 
+> This series tries to solve the VCM power-management problem by moving
+> the runtime-pm get() and sync() calls for VCMs into the v4l2-core, as
+> discussed here:
+> 
+> https://lore.kernel.org/linux-media/22ff0499-1427-4d2e-8326-4d30262773d4@oss.qualcomm.com/
+> 
+> For consistency this also adds runtime-pm management for sensors to
+> the v4l2-core. This is not strictly necessary but this makes the whole
+> runtime-pm story/experience a lot more consistent. This allows removing
+> a bunch of boiler-plate code from the sensor drivers and makes
+> the stream-start error-handling in sensor drivers more straight forward
+> since they no longer need to undo the runtime_pm_get() on stream start
+> errors.
+> 
+> This has been tested on a Acer Iconia W4-820 tablet with an ov5693 sensor
+> and an ad5823 VCM. I've included the conversion of another sensor + VCM
+> driver as examples in this set because converting the ov5693 driver is
+> non-trivial and the ad5823 VCM driver is not upstream yet.
+> 
+> Note it is not necessary for the sensor driver to be converted for this
+> to work, just converting the VCM driver is enough. On x86 the runtime-pm
+> link from VCM to sensor will then automatically turn on the sensor before
+> the VCM just before the sensor's s_stream() op is called. On non x86
+> the VCM will get turned on first (for unconverted sensor drivers) unless
+> such a runtime-pm link is added there too.
+> 
+> We could also move the adding of the runtime-pm link from VCM to sensor
+> currently done on x86 to the v4l2-core to have this done automatically
+> everywhere.
+> 
+> Regards,
+> 
+> Hans
+> 
+> 
+> Hans de Goede (5):
+>    media: v4l2-subdev: Turn on privacy LED _before_ stream on
+>    media: v4l2-subdev: Add V4L2_SUBDEV_FL_PM_RUNTIME flag
+>    media: v4l2-subdev: Extend V4L2_SUBDEV_FL_PM_RUNTIME flag to cover
+>      VCMs
+>    media: ov02c10: Switch to V4L2_SUBDEV_FL_PM_RUNTIME power-management
+>    media: dw9719: Switch to V4L2_SUBDEV_FL_PM_RUNTIME power-management
+> 
+>   drivers/media/i2c/dw9719.c            | 21 +------
+>   drivers/media/i2c/ov02c10.c           | 22 ++-----
+>   drivers/media/v4l2-core/v4l2-async.c  | 20 +++++++
+>   drivers/media/v4l2-core/v4l2-subdev.c | 85 +++++++++++++++++++--------
+>   include/media/v4l2-subdev.h           |  8 +++
+>   5 files changed, 97 insertions(+), 59 deletions(-)
+> 
+> 
+> base-commit: 8fd1cd28e9f96e85d2381a046ba2519dbd46c606
 
-I ran the series for AV1 decoding on an RK3588 laptop (YourLand
-CodeBook). It recovers from the error interrupts I could provoke, and
-an earlier hard hang no longer shows up in my runs, but a crash
-remains, reproducible with one aom vector run a few times in a row.
-No Tested-by yet because of that.
+Thank you for working on this.
 
-Base: v7.4-rc6 (292ac9b693fa) plus the board's DT, with
-drivers/media/platform/verisilicon/ taken whole from media next
-(fe39b5f05004), the two AV1 defines of 7ced84a1887b ("media:
-v4l2-ctrls: validate AV1 reference frame index"; header only, without
-its validation), then all 18 patches, which apply. iommu/ and
-pmdomain/ as in v7.4-rc6. CONFIG_VSI_IOMMU=m, so the AV1 core is
-behind its IOMMU. Userspace: FFmpeg with the v4l2request hwaccel of
-PR #20847 [1] (e429847), GStreamer 1.28.9 (v4l2slav1dec), fluster
-8a66047, one vector per call:
-  fluster.py run -j1 -d FFmpeg-AV1-V4L2REQUEST \
-          -ts AV1-TEST-VECTORS -tv <vector>
+I did tested this series on Pixel 3 (lc898219) and OnePlus 6 (lc898217), same 
+driver lc89821x (soon-to-be-upstreamed) [1].
 
-- Without the series, IOMMU on: a hard hang on 00000527.ivf
-  (CHROMIUM-8bit-AV1-TEST-VECTORS) with FFmpeg, with v7.4-rc6's
-  driver on its first decode, with next's driver alone on its third
-  in a row. The screen goes dark, the network is gone, nothing in the
-  kernel log. With the series that vector ran six times with FFmpeg
-  (and as often with GStreamer), failing each time without a hang. I
-  can't say which patches make the difference.
-- With the series, two full runs of AV1-TEST-VECTORS (242) and the two
-  CHROMIUM AV1 suites, FFmpeg and GStreamer, finish, identical vector
-  by vector, with no kernel message. AV1-TEST-VECTORS: 198/242 with
-  FFmpeg, 204/242 with GStreamer. A dev_info() I added in
-  hantro_irq_reset() counted 36 error resets in one pass (22 with
-  FFmpeg, 14 with GStreamer), all in the aom suite. As a data point,
-  stock v7.4-rc6 without the IOMMU (CONFIG_VSI_IOMMU unset) gave 205
-  with GStreamer; the one difference is
-  av1-1-b8-16-intra_only-intrabc-extreme-dv, which passed there.
-- The remaining crash: av1-1-b8-16-intra_only-intrabc-extreme-dv
-  (1080p, two frames) with FFmpeg, a few times in a row. Each decode
-  ends with an error reset or a watchdog timeout (Fail, an MD5
-  mismatch) until one brings the machine down as it starts: the
-  second in a row each of the three times after I had reloaded
-  hantro_vpu (rmmod/insmod, to add the dev_info() below), the fourth
-  in a row once on the module loaded at boot, without a reload. A
-  single run, or a different vector after it (as in the full runs),
-  hasn't crashed. Stock v7.4-rc6 without the IOMMU gave two watchdog
-  timeouts on that vector and no crash; I haven't run the series
-  without the IOMMU.
+In general it worked, but Gemini found some issues (cannot verify, below the 
+line for anyone interested).
 
-On a serial console, one of the crashes after a reload is memory
-corruption at the error interrupt of the second decode: the
-dev_info() there (mine, in hantro_irq_reset(), printed only when the
-reset is queued) has already lost its device prefix, before the reset
-work runs. Trimmed, no timestamps:
+One issue is likely caused by our downstream imx363 driver, but I'm keeping it 
+here for your consideration.
 
-  HUNT: start FFmpeg ... intrabc-extreme-dv
-  hantro_watchdog:170: frame processing timed out!
-  hantro-vpu fdc70000.video-codec: TEST: error interrupt, core reset queued
-  HUNT: end FFmpeg ... intrabc-extreme-dv Fail
-  HUNT: start FFmpeg ... intrabc-extreme-dv
-   TEST: error interrupt, core reset queued
-                         @q  <garbage>
-  get_swap_device: Bad swap file entry bfffe0000000
-  Unable to handle kernel paging request at virtual address 0000000047868c38
-  Unable to handle kernel NULL pointer dereference at virtual address 0000000000000000
-  Internal error: Oops: 0000000096000004 [#1]  SMP
-  Modules linked in: ... vsi_iommu ... [last unloaded: hantro_vpu]
-  CPU: 4 UID: 0 PID: 121 Comm: sugov:4 Not tainted 7.4.0-rc6-cb-av1+ #1 PREEMPT(full)
-  pc : _set_opp_bw.part.0+0x30/0xd0
-  Internal error: Oops: 0000000096000004 [#2]  SMP
-  Unable to handle kernel paging request at virtual address ffffbf605fe7fea0
-    ESR = 0x96000047: level 3 translation fault, WnR = 1
-    swapper pgtable: [ffffbf605fe7fea0] pgd=0, p4d=100000002ad3a003,
-      pud=100000002ad3b003, pmd=100000002ad3f003, pte=0000000000000000
-  CPU: 6 UID: 0 PID: 0 Comm: swapper/6 Tainted: G      D             7.4.0-rc6-cb-av1+ #1 PREEMPT(full)
-  pc : _find_first_bit+0x1c/0x44
-   wake_up_process+0x18/0x24
-   process_timeout+0x14/0x20
-   call_timer_fn.isra.0+0x24/0x80
-   ...
-  Kernel panic - not syncing: Oops: Fatal exception in interrupt
-  SMP: failed to stop secondary CPUs 4-5,7
-  Kernel Offset: 0x3f5fde7b0000 from 0xffff800080000000
+David
 
-The crash without a reload printed nothing on the console after the
-decode started. An earlier crash, in a run of the failing aom vectors
-one by one (after a reload too), logged the second error interrupt
-0.4 ms after the first reset was queued, just before it.
+P.S. feel free to Cc me, if there will be followup series :)
 
-My guess, and it's only that: after a reset the core's DMA isn't
-always translated (the IOMMU shares the core's resets; the unpark
-doesn't restore it?), so a later decode writes IOVAs as physical
-addresses. The faults fit: corrupted pointers in OPP and timer data,
-a zeroed kernel PTE, a bad swap entry. The full log is below; I can
-run a debug patch or a v5 on this board.
+[1] 
+https://gitlab.com/gnumdk/linux/-/commit/a9604c56787749ec40df58f050b072f9b53eb365
 
-The cover letter says 218/242 for AV1 fluster: was that GStreamer or
-FFmpeg?
+--- review skills report ---
+   1. 756c3ee2fde9a (media: v4l2-subdev: Turn on privacy LED _before_ stream on) 
++ 73b7b8e00607c / 4f79c3706f621
+   (V4L2_SUBDEV_FL_PM_RUNTIME) — Pixel 3 pm_runtime leak (+1 per imx363 stream, 
+rear_cam_avdd stuck ON forever):
+       • Before 756c3ee2fde9a, v4l2_subdev_disable_streams() called 
+v4l2_subdev_set_streams_enabled(..., false) before checking if
+       (!v4l2_subdev_is_streaming(sd)).
+       • 756c3ee2fde9a moved the if (!v4l2_subdev_is_streaming(sd)) 
+v4l2_subdev_post_stream_off(sd); check above
+       v4l2_subdev_set_streams_enabled(..., false) 
+(drivers/media/v4l2-core/v4l2-subdev.c:2572-2589), so v4l2_subdev_post_stream_off()
+       is never called in v4l2_subdev_disable_streams().
+       • When 73b7b8e00607c and 4f79c3706f621 added refcounted 
+pm_runtime_resume_and_get() / pm_runtime_put_autosuspend() to
+       pre_stream_on/post_stream_off, any sensor using 
+.enable_streams/.disable_streams (including imx363 on Pixel 3 via
+       v4l2_subdev_s_stream_helper, and ov02c10 in patch 4 d284885488920) 
+immediately leaks usage_count on every stream:
+           • Via s_stream_helper (Pixel 3 imx363): pre_stream_on runs twice 
+(call_s_stream + v4l2_subdev_enable_streams),
+           post_stream_off runs once → leaks +1 every stream.
+           • Via direct v4l2_subdev_enable_streams/disable_streams: 
+pre_stream_on runs once, post_stream_off runs zero times → also
+           leaks +1 every stream.
 
-Tested: module reloads of hantro_vpu (rmmod/insmod) with the series,
-no oops. Not tested: the VEPU121 encoder parts, suspend,
-unbind/rebind through sysfs.
+   2. 4f79c3706f621 (media: v4l2-subdev: Extend V4L2_SUBDEV_FL_PM_RUNTIME flag 
+to cover VCMs) — v4l2_async_unregister_subdev() OOB cast
+   & sensor/VCM ordering:
+       • Directly added the media_device_for_each_entity() loop in 
+drivers/media/v4l2-core/v4l2-async.c:895-908 that casts non-subdev
+       entities (video_device nodes) with media_entity_to_v4l2_subdev() without 
+checking is_media_entity_v4l2_subdev(entity) and
+       without locking mdev->graph_mutex.
+       • Also directly relies on sensors adopting V4L2_SUBDEV_FL_PM_RUNTIME for 
+the sensor-before-VCM power-on order
+       (drivers/media/v4l2-core/v4l2-subdev.c:178-202); unconverted sensors 
+(imx519, imx376, imx363) currently power on after the VCM.
+   3. 6b50aafa9380a (media: lc89821x: Switch to V4L2_SUBDEV_FL_PM_RUNTIME 
+power-management) — all three lc89821x regressions:
+       • Boot/rebind unbalanced disables WARNING & false RPM_ACTIVE (-ENXIO): 
+Directly introduced by adding pm_runtime_set_active() +
+       pm_runtime_get_noresume() + pm_runtime_put_autosuspend() in 
+drivers/media/i2c/lc89821x.c:315-338 when lc89821x_power_on() is
+       skipped under CONFIG_PM=y.
+       • Dropped focus writes during 1000ms autosuspend grace window + fast 
+restart: Directly introduced by switching
+       lc89821x_set_ctrl() to pm_runtime_get_if_in_use() 
+(drivers/media/i2c/lc89821x.c:208-221) (note:
+       drivers/media/i2c/dw9719.c:241-253 has the same pattern, which becomes 
+much easier to hit now that dw9719 suspends on stream-off
+       instead of close()).
+       • RPM_RESUMING stale-focus race (12/12 on OnePlus 6): Directly introduced 
+by replacing v4l2_ctrl_handler_setup() in
+       lc89821x_runtime_resume() with an unlocked read of 
+lc89821x->ctrls.focus->val before lc89821x_power_on()
+       (drivers/media/i2c/lc89821x.c:183-199) (same pattern as 
+drivers/media/i2c/dw9719.c:281-300).
 
-[1] https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/20847
 
-Thanks,
-Weihong
-
----
-Full console log of the crash above (brcmf Wi-Fi noise removed):
-
-[ 2285.188234] HUNT: console repro starts
-[ 2285.277540] HUNT: start FFmpeg-AV1-V4L2REQUEST av1-1-b8-16-intra_only-intrabc-extreme-dv
-[ 2288.649593] hantro_watchdog:170: frame processing timed out!
-[ 2288.650525] hantro-vpu fdc70000.video-codec: TEST: error interrupt, core reset queued
-[ 2288.880002] HUNT: end FFmpeg-AV1-V4L2REQUEST av1-1-b8-16-intra_only-intrabc-extreme-dv Fail
-[ 2288.968269] HUNT: start FFmpeg-AV1-V4L2REQUEST av1-1-b8-16-intra_only-intrabc-extreme-dv
-[ 2290.023195]  TEST: error interrupt, core reset queued
-[ 2290.023195]                        @q  �� 
-[ 2290.024797] get_swap_device: Bad swap file entry bfffe0000000
-[ 2290.029495] Unable to handle kernel paging request at virtual address 0000000047868c38
-[ 2290.029499] Mem abort info:
-[ 2290.029500]   ESR = 0x0000000096000004
-[ 2290.029501]   EC = 0x25: DABT (current EL), IL = 32 bits
-[ 2290.029504]   SET = 0, FnV = 0
-[ 2290.029506]   EA = 0, S1PTW = 0
-[ 2290.029507]   FSC = 0x04: level 0 translation fault
-[ 2290.029508] Data abort info:
-[ 2290.029508] Unable to handle kernel NULL pointer dereference at virtual address 0000000000000000
-[ 2290.029509]   ISV = 0, ISS = 0x00000004, ISS2 = 0x00000000
-[ 2290.029511] Mem abort info:
-[ 2290.029512]   CM = 0, WnR = 0, TnD = 0, TagAccess = 0
-[ 2290.029512]   ESR = 0x0000000096000004
-[ 2290.029514]   EC = 0x25: DABT (current EL), IL = 32 bits
-[ 2290.029514]   GCS = 0, Overlay = 0, DirtyBit = 0
-[ 2290.029516]   SET = 0, FnV = 0
-[ 2290.029517]   EA = 0, S1PTW = 0
-[ 2290.029516] user pgtable: 4k pages, 48-bit VAs, pgdp=000000010d9f4000
-[ 2290.029518]   FSC = 0x04: level 0 translation fault
-[ 2290.029520] Data abort info:
-[ 2290.029520] [0000000047868c38] pgd=0000000000000000
-[ 2290.029520]   ISV = 0, ISS = 0x00000004, ISS2 = 0x00000000
-[ 2290.029522]   CM = 0, WnR = 0, TnD = 0, TagAccess = 0
-[ 2290.029522] , p4d=0000000000000000
-[ 2290.029523]   GCS = 0, Overlay = 0, DirtyBit = 0
-[ 2290.029524] 
-[ 2290.029525] user pgtable: 4k pages, 48-bit VAs, pgdp=000000010d9f4000
-[ 2290.029527] Internal error: Oops: 0000000096000004 [#1]  SMP
-[ 2290.029527] [0000000000000000] pgd=0000000000000000, p4d=0000000000000000
-[ 2290.029530] Modules linked in:
-[ 2290.029530] 
-[ 2290.029607] CPU: 4 UID: 0 PID: 121 Comm: sugov:4 Not tainted 7.4.0-rc6-cb-av1+ #1 PREEMPT(full) 
-[ 2290.029612] Hardware name: yourland YourLand CodeBook/YourLand CodeBook, BIOS 2027.01-rc4-gfc1679cee0e5 01/01/2027
-[ 2290.029614] pstate: 60400009 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
-[ 2290.029618] pc : _set_opp_bw.part.0+0x30/0xd0
-[ 2290.029625] lr : _set_opp+0x1a0/0x5c0
-[ 2290.029629] sp : ffff80008137bc70
-[ 2290.029630] x29: ffff80008137bc70 x28: 0000000000000000 x27: 0000000000000000
-[ 2290.029634] x26: 0000000000000000 x25: ffff0001021f37a8 x24: 00e800010995af0b
-[ 2290.029637] x23: 00e8000109959f0b x22: 00e8000109959f0b x21: 0000000047868c00
-[ 2290.029641] x20: ffff0004fdecbf90 x19: 0000000000000000 x18: 000002151ef86b4a
-[ 2290.029644] x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000215
-[ 2290.029648] x14: 000000000000003a x13: 0000000000000000 x12: 000000000000001d
-[ 2290.029651] x11: 0000000000000028 x10: 000000001afa09c3 x9 : 00ffffffffffffff
-[ 2290.029654] x8 : 0000000000000015 x7 : ffffbf605ff3b590 x6 : ffffbf605ffcac08
-[ 2290.029657] x5 : 0000000000000001 x4 : ffff0001027b0000 x3 : 0000000000000000
-[ 2290.029661] x2 : 00e8000109959f0b x1 : 0000000047868c00 x0 : ffff0004fdecbf90
-[ 2290.029664] Call trace:
-[ 2290.029666]  _set_opp_bw.part.0+0x30/0xd0 (P)
-[ 2290.029671]  _set_opp+0x1a0/0x5c0
-[ 2290.029674]  dev_pm_opp_set_rate+0x134/0x2c4
-[ 2290.029678]  set_target+0x30/0x40
-[ 2290.029682]  __cpufreq_driver_target+0x220/0x318
-[ 2290.029688]  sugov_work+0x4c/0x70
-[ 2290.029694]  kthread_worker_fn+0x180/0x194
-[ 2290.029699]  kthread+0x110/0x138
-[ 2290.029703]  ret_from_fork+0x10/0x20
-[ 2290.029709] Code: a9025bf5 aa0203f6 aa0103f5 1400000e (f9401ea0) 
-[ 2290.029712] ---[ end trace 0000000000000000 ]---
-[ 2290.029714] Internal error: Oops: 0000000096000004 [#2]  SMP
-[ 2290.029723] Unable to handle kernel paging request at virtual address ffffbf605fe7fea0
-[ 2290.029724]  panel_edp
-[ 2290.029725]  reset_gpio snd_soc_audio_graph_card
-[ 2290.029726] Mem abort info:
-[ 2290.029727]  snd_soc_simple_card_utils
-[ 2290.029727]   ESR = 0x0000000096000047
-[ 2290.029728]  phy_rockchip_usbdp phy_rockchip_samsung_hdptx
-[ 2290.029729]   EC = 0x25: DABT (current EL), IL = 32 bits
-[ 2290.029730]  aux_bridge phy_rockchip_naneng_combphy
-[ 2290.029731]   SET = 0, FnV = 0
-[ 2290.029732]  snd_soc_rockchip_i2s_tdm snd_soc_es8326
-[ 2290.029733]   EA = 0, S1PTW = 0
-[ 2290.029734]  snd_soc_core fusb302 snd_pcm_dmaengine
-[ 2290.029735]   FSC = 0x07: level 3 translation fault
-[ 2290.029736]  aux_hpd_bridge
-[ 2290.029737] Data abort info:
-[ 2290.029737]  snd_pcm tcpm
-[ 2290.029738]   ISV = 0, ISS = 0x00000047, ISS2 = 0x00000000
-[ 2290.029739]  snd_timer bq257xx
-[ 2290.029740]   CM = 0, WnR = 1, TnD = 0, TagAccess = 0
-[ 2290.029741]  typec snd rockchipdrm
-[ 2290.029742]   GCS = 0, Overlay = 0, DirtyBit = 0
-[ 2290.029744]  soundcore rockchip_dfi
-[ 2290.029744] swapper pgtable: 4k pages, 48-bit VAs, pgdp=000000002a8d4000
-[ 2290.029746]  uvcvideo drm_dma_helper rockchip_vdec drm_client_lib
-[ 2290.029748] [ffffbf605fe7fea0] pgd=0000000000000000
-[ 2290.029749]  rockchip_rga v4l2_jpeg dw_hdmi_qp
-[ 2290.029750] , p4d=100000002ad3a003
-[ 2290.029751]  v4l2_vp9 vsi_iommu v4l2_h264
-[ 2290.029752] , pud=100000002ad3b003
-[ 2290.029753]  videobuf2_vmalloc videobuf2_dma_sg
-[ 2290.029754] , pmd=100000002ad3f003
-[ 2290.029755]  inno_hdmi
-[ 2290.029755] , pte=0000000000000000
-[ 2290.029756]  videobuf2_dma_contig
-[ 2290.029757] 
-[ 2290.029757]  uvc v4l2_mem2mem dw_hdmi videobuf2_memops dw_dp videobuf2_v4l2 dw_mipi_dsi analogix_dp videodev drm_display_helper videobuf2_common cec panthor drm_dp_aux_bus mc drm_panel drm_gpuvm onboard_usb_dev drm_kms_helper drm_exec gpu_sched pwm_bl gpio_charger backlight pci_endpoint_test cfg80211 rfkill fuse drm [last unloaded: hantro_vpu]
-[ 2290.029777] CPU: 6 UID: 0 PID: 0 Comm: swapper/6 Tainted: G      D             7.4.0-rc6-cb-av1+ #1 PREEMPT(full) 
-[ 2290.029781] Tainted: [D]=DIE
-[ 2290.029782] Hardware name: yourland YourLand CodeBook/YourLand CodeBook, BIOS 2027.01-rc4-gfc1679cee0e5 01/01/2027
-[ 2290.029783] pstate: 804000c9 (Nzcv daIF +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
-[ 2290.029786] pc : _find_first_bit+0x1c/0x44
-[ 2290.029791] lr : try_to_wake_up+0x23c/0x500
-[ 2290.029794] sp : ffff800080033d60
-[ 2290.029795] x29: ffff800080033da0 x28: ffff800080033e50 x27: ffffbf605ff36000
-[ 2290.029798] x26: ffff0004fdef89f0 x25: 0000000000000008 x24: 0000000000000000
-[ 2290.029800] x23: ffffbf605ffc4d0c x22: dead000000000122 x21: 0000000000000000
-[ 2290.029802] x20: 0000000000000003 x19: ffffbf605ffc4500 x18: 0000000000000000
-[ 2290.029805] x17: ffff40a49e083000 x16: ffff800080030000 x15: 0000000000000000
-[ 2290.029807] x14: 0000000000000003 x13: ffff0004fdefafb8 x12: ffff0004fdefaff8
-[ 2290.029809] x11: 0000000000000028 x10: 000000001afa09c3 x9 : ffff40a49e083000
-[ 2290.029812] x8 : 0000000000000001 x7 : ffff800080033e58 x6 : 0000000000000000
-[ 2290.029814] x5 : 0002000000000000 x4 : ffff0004fdef89f0 x3 : 0000000000000000
-[ 2290.029817] x2 : 0000000000000000 x1 : 0000000000000008 x0 : 0000000000000000
-[ 2290.029819] Call trace:
-[ 2290.029820]  _find_first_bit+0x1c/0x44 (P)
-[ 2290.029824]  wake_up_process+0x18/0x24
-[ 2290.029826]  process_timeout+0x14/0x20
-[ 2290.029829]  call_timer_fn.isra.0+0x24/0x80
-[ 2290.029833]  __run_timers+0x21c/0x260
-[ 2290.029837]  run_timer_softirq+0x8c/0x100
-[ 2290.029841]  handle_softirqs+0x11c/0x2a4
-[ 2290.029846]  __do_softirq+0x14/0x20
-[ 2290.029848]  ____do_softirq+0x10/0x20
-[ 2290.029851]  call_on_irq_stack+0x30/0x48
-[ 2290.029853]  do_softirq_own_stack+0x1c/0x40
-[ 2290.029855]  __irq_exit_rcu+0xec/0x120
-[ 2290.029859]  irq_exit_rcu+0x10/0x20
-[ 2290.029862]  el1_interrupt+0x3c/0x58
-[ 2290.029866]  el1h_64_irq_handler+0x18/0x24
-[ 2290.029868]  el1h_64_irq+0x78/0x7c
-[ 2290.029870]  cpuidle_enter_state+0xac/0x320 (P)
-[ 2290.029874]  cpuidle_enter+0x34/0x48
-[ 2290.029877]  do_idle+0x144/0x300
-[ 2290.029881]  cpu_startup_entry+0x34/0x40
-[ 2290.029883]  secondary_start_kernel+0x138/0x158
-[ 2290.029886]  __secondary_switched+0xc0/0xc4
-[ 2290.029891] Code: 91010042 91002000 eb01005f 54000122 (f9400003) 
-[ 2290.029893] ---[ end trace 0000000000000000 ]---
-[ 2290.029895] Kernel panic - not syncing: Oops: Fatal exception in interrupt
-[ 2290.029896] SMP: stopping secondary CPUs
-[ 2291.196565] SMP: failed to stop secondary CPUs 4-5,7
-[ 2291.196568] Kernel Offset: 0x3f5fde7b0000 from 0xffff800080000000
-[ 2291.196569] PHYS_OFFSET: 0xfff1000000000000
-[ 2291.196570] CPU features: 0x1,c0000000,02e00054,02300a42,0800e20b
-[ 2291.196572] Memory Limit: none
-[ 2291.268223] ---[ end Kernel panic - not syncing: Oops: Fatal exception in interrupt ]---
