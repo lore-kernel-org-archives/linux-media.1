@@ -1,77 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.236
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797083014;
-	b=okKLV8hx0qGjV+G8N71+7a8WdrggT6ucpkfZgSq9wcOvQa8XHsMA2XFp0leP62/5iQpF
-	 5R3pK6ian9uX5Sn/yMPL5TksATUmulVI3oIQo14ywuHMpi10k5IA76Yd+AigwGhxl4VEv
-	 8uSdVsAksHxK1m12OtU83cjHArdbNRvoDca+MA2xUewArL50TSIJo9qN3QkzLd2bCzBTC
-	 WZCEdMRfTtLapBnjwevp7pZwWwmL6cvvTGefRjcF1wwYst9oleVz9vmIfALJnNF0rO1q3
-	 wCyzMwRYNyohMMXh7Zy1xPRLNAmWmJW2o4HzGn7CAUScCVzXg0PgKozSDVztWxV5+Pw==
+	t=1797086083;
+	b=tB8/xmuuvzjDvXQjE6bKbN/pNrJvY0rfNyBKm3grJjVczlmTXLjVLQwG71GkC+eByUMk
+	 B5ONQmXDeElaULEYf5EBVhrmwszebdp0WlbPZhss8sNQkwMA5vYpsnNi18HQ+KOuJJiMy
+	 yNmE8Z0B/LvrnqnWEUaPTmTGpA6ZXgPXRKANUXsuEEjqlSfPMjVGYg0YTGUoHdoHSD4zA
+	 HNcgz4r6NBtj0J+9IivU8Xd1gdhd58RpM3z3FQXdPsYTrmGzRQtkCgb93C/tcxCwb+ohg
+	 aUODZLmYQFFukzplqIL7QTMSllFjOIlNTMknV6MPhB3q1TTR9r1cGVVbYgR2ND33VBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797083014;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=j64HVh5ecC3nV/M8gdBy3ObiICkMKRSLlPYrHV2kRgg=;
-	b=LKNKI5g4ezvu5qdJZMR5ADsViGA6UbvvUEQE1EoqQFTNnPJOqbE7l2HkGN2n/IRJu1kN
-	 Hkdja3YM49ksIcv6zEZp6cBPP/qJZLmbsCGD1FHxUOZQe6my9S06wMugcyIm6QuANQwn9
-	 wdPzr51TAT74Uzb/6J7P4L/BIVPZ6cLVvX4ZwPElfpStnpbNOMkbKZeWjHYFPewmoFBJf
-	 Fowh4Jd7nMyiirIkrO/7bIydPeeyDKTrNZuRTzN1ft9K4e4SyMY0ZiNUfcgvWP6dRTN35
-	 njaWH+ZXpJc1TaAMZY3pDL6mEy8kqUJtgaI7fb+hhL+Ckn6oI78TRj+lSG1Nkg1rBlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797086083;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=YgYQkCOQsl0EnrZbpjKik8/6tc2wtYkVH6dNOqYzF9s=;
+	b=DEszbSUbHvcLpfGaRdS+XxRmcE4sIojQQ7wi+y0YvHEOutnKDwHLDPqUT6SIC86Vtbmv
+	 cCIFI1GhCBF+Gcv4IZeEWW8++cAf/EFDJA6UNNiLD/MCCbOvEgyrQrAty6Cwr67Y7YJbx
+	 WOj3ylorbjwZ88kD5Kxy8qre/atb3TkRGRZE2fvrvJk8wY1Fgl2Z2uldA4N+roQDBO7Ww
+	 YCGf14sJ04D8YdYuUYvieM5M8NdetsO9O5WBXCdlv6aquxHchyQW2L8Y4Ned97ybpfGn4
+	 1i/WmdK84Z5jNkyLRh4UkH24TDCsN657aFHm5HHYOw/7bzbxSHN1ZmTcwLLVtP2MHlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=h1rZUhw8;
-	arc=none smtp.remote-ip=203.205.221.236
-Received: from out203-205-221-236.mail.qq.com (out203-205-221-236.mail.qq.com [203.205.221.236])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78D6A606A31A
-	for <linux-media@vger.kernel.org>; Sat, 12 Dec 2026 13:43:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78D6A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=h1rZUhw8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797083009;
-	bh=j64HVh5ecC3nV/M8gdBy3ObiICkMKRSLlPYrHV2kRgg=;
-	h=From:To:Cc:Subject:Date;
-	b=h1rZUhw8oDJwrPdATpaeJN0ccpvRggjFDz+pfz6jX0Ym3YB6XUy5qGpGpIPLs91kt
-	 6O2jie2YDamvA5qxf+xn+BfhFtandXYB28743uMvALqruNuU5jlMzInHi15Qat1JA+
-	 R7KwPBDVHMYJeScbYO0I08Pzfr6jHLrdQa9ziY7Q=
-Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id ADB2109C; Sat, 12 Dec 2026 21:43:27 +0800
-X-QQ-mid: xmsmtpt1797083007tri1aqaj0
-Message-ID: <tencent_5D1A641798904EA0280E76118F6DDCC80F06@qq.com>
-X-QQ-XMAILINFO: M1rD3f8svNznvNBR+SmDQDLkQ4Ckw+p9a7ibmCIWgPlnQzQxeFCtLFbA1+YT/9
-	 G7V6uuewQcuLUZKSBXZIgsCSBTwsxsMQLL93rB+m1va+hw7xevxkqorLNbL5C2Y5vmLWB9SuUGYN
-	 AT5pw7daML2Gkm9h68CXgli02kHaLr8Vl/FnYSICN1myRnlIuJIueSD/SVjiAzZ1VDAk1+0OIjld
-	 xFkjtZ79E8d1+W0MgRT1LMAQSouvcjww/6BQtmxGsghjD/cRLyHG60QdkidppCu6nGPwKbipPnWI
-	 iCUTcIqSRABrPvXl9onXPFCC3IpciQfniW+kNkQ/f6Bc3BIby3Gj/Dla5cx8yvSYos+RC/aUREHz
-	 p8HOY6DfUwPkA7ZHT7y8en98n0H/cs2KBSha/qj3Ig8gS/F2TgWIzXTK/k0V3iK8nQiFOTmCWZi5
-	 LuCnTAE+OT19bqBghENCIsklVarN7bl1i5bMuDGNCBPW2yDJ4aSwEjzXuGTIWufwtrBCjlesj1vs
-	 cm9IAMgUK+vI8LC7Immv7H37yhkvXGoJWcABFpNGObOTVpC8nUeL8MgroEMexkF8rTirSJ2eHgfO
-	 S1H/lJOqAZNMgOtGWxUA/5ERpymBKWtv1CeeZV9lFXfxdYJ0u2IBVd/WLk9iXspdQTdZtGcGrUPf
-	 O4aHJZpwiXeSl/KgNWbQfhjT3KC8F7diAJRwkgFfZIjZWscX2y8Tvd6cnRmWiqxdTgta1spK35SO
-	 DkLzSlH5gJ7qzZmMheRHPWPXWPinoPR1077OV6OM9DoB1Z9km/oWE0f0zTkQ5JL9X2QMa89SId3p
-	 sl1eFIPmvMZj5DarNiW75tqIFKALlVH77rpIek69lfYFlYrC2Rqq1DKSOex0IOsYaxMd7nBJ7lIC
-	 MyXkslNXk4LpiMaAd0uE4P7PR1SYh7nCsa8OV5Mpt+A7oMcWXohltUwY0xgViARN8EYc377vxd5K
-	 qZcepTYth3HeANXjCDyhJRXjxFChmzhKMEy+FCawFKpsleqkF1H4AkxHr6pKUSGm56PbFzeRnRny
-	 O0hCeCipUep5HQ1TSYTj9x5RtIoUuTwidfXH8E2tO45E5ABRsGndQG91GWjlCduLyUF76lTXo8Zb
-	 c/iM6Lcrezp0f45NNa2kpdfxbneg==
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Maxime Ripard <mripard@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Yemike Abhilash Chandra <y-abhilashchandra@ti.com>,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Lingfei Cheng <chenglingfei@foxmail.com>,
-	linux-media@vger.kernel.org
-Subject: [PATCH] media: cadence: csi2rx: Free IRQ before releasing private state
-Date: Sat, 12 Dec 2026 13:43:25 +0000
-X-OQ-MSGID: <20261212134325.2515299-1-chenglingfei@foxmail.com>
-X-Mailer: git-send-email 2.43.0
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C7EFB606A31A;
+	Sat, 12 Dec 2026 14:34:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7EFB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=YgYQkCOQsl
+	0EnrZbpjKik8/6tc2wtYkVH6dNOqYzF9s=; b=QUJsHT5Ye93EXuafSw6xG5tbGF
+	BEk1ZfSUzM8tCc/SE5YfdiiSLy6kj8vQ1yyRm5WKKI9URLKHCq1R0bZU3PTlkwhC
+	hpcdr3UW7qGW/gsn77FhA17i06IuS6PTa6gUsshlBVWCym90Jsz7VTRDE8JA2xBX
+	V3qeufP9tro9fV+x0=
+Received: from q.localdomain (unknown [113.200.174.35])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAmS5FyWx1r6AAqAA--.30062S2;
+	Sat, 12 Dec 2026 22:34:34 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Cc: Michael Krufky <mkrufky@linuxtv.org>,
+	linux-media@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH] media: tuner-simple: Bound per-instance RF input overrides
+Date: Sat, 12 Dec 2026 22:34:25 +0800
+Message-Id: <20261212143425.216324-1-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -82,94 +60,81 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkAmS5FyWx1r6AAqAA--.30062S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Cr4rCr1fAF1rAr13Kr4fGrg_yoW5JFykpF
+	W3u34YyFWqyryUta1qyw47Zr1rJ3y8Ga98Gr98Kw4Fvr1avrna9r9Ykw13WrnxC3s8AF4a
+	kas0yF15Wa15AaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6ry5MxAIw28IcxkI7VAKI48JMxC20s
+	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
+	JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
+	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
+	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
+	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8q-e5UUUUU==
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUFCWscDt9ktAABs8
 
-csi2rx_probe() registers csi2rx_irq_handler with csi2rx as dev_id, but
-csi2rx is allocated with kzalloc_obj() and freed by csi2rx_remove()
-before the device core runs devres_release_all() to drop that IRQ. An
-interrupt arriving in that window makes the handler read csi2rx->base
-from freed memory. The probe failure paths reached after the IRQ has
-been requested have the same ordering.
+simple_tuner_attach() assigns each new tuner an instance number from
+simple_devcount, which keeps increasing after tuners are released. The
+atv_input and dtv_input parameter arrays, however, only have 64 entries.
+An instance number outside that range causes out-of-bounds reads when
+attaching the tuner or selecting its RF input. A KASAN global-out-of-bounds
+read was observed in simple_tuner_attach().
 
-An IRQ injected after kfree(csi2rx) in csi2rx_remove() produced this
-KASAN report:
+Check the instance number before consulting either parameter array,
+including the input-selection diagnostics in simple_tuner_attach(). Keep
+automatic RF input selection for tuners without a parameter slot, while
+preserving the existing overrides for instances within the arrays.
 
-  BUG: KASAN: slab-use-after-free in csi2rx_irq_handler+0x36/0x180 [cdns_csi2rx]
-  Read of size 8
-  Call Trace:
-    csi2rx_irq_handler+0x36/0x180 [cdns_csi2rx]
-    __handle_irq_event_percpu+0x1a7/0x6c0
-    handle_irq_event+0x65/0x100
-    handle_simple_irq+0x166/0x1c0
-    generic_handle_irq+0x2b/0x40
-
-  Allocated by task 94:
-    __kmalloc_cache_noprof+0x2f5/0x740
-    csi2rx_probe+0xbc/0x69a [cdns_csi2rx]
-
-  Freed by task 95:
-    kfree+0x165/0x700
-    csi2rx_remove+0x76/0xc0 [cdns_csi2rx]
-
-Call devm_free_irq() before freeing csi2rx on both remove and probe
-failure. This ensures that any in-flight handler has completed before
-the private data is freed.
-
-Track whether the IRQ was successfully requested so that the probe
-error path only frees it when necessary.
-
-Fixes: 9f2d0da9b8c3 ("media: cadence: csi2rx: Enable csi2rx_err_irq interrupt and add support for VIDIOC_LOG_STATUS")
+Fixes: 65511611dd0a ("V4L/DVB (7407): tuner-simple: add module options to specify rf input")
 Cc: stable@vger.kernel.org
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
 ---
-Tested on Linux 7.4-rc6 (292ac9b693fa) in QEMU with a synthetic
-platform device. With the unmodified driver, injecting the IRQ right
-after kfree(csi2rx) in csi2rx_remove() produced the report above in
-three runs. The same probe, remove and injection with the fix applied
-completed without a KASAN report or oops. Real Cadence hardware and
-natural interrupt timing were not tested.
+ drivers/media/tuners/tuner-simple.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-A reproducer is available privately on request.
-
- drivers/media/platform/cadence/cdns-csi2rx.c |    6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/drivers/media/platform/cadence/cdns-csi2rx.c b/drivers/media/platform/cadence/cdns-csi2rx.c
-index de7cce76397a..da128fbbf8a3 100644
---- a/drivers/media/platform/cadence/cdns-csi2rx.c
-+++ b/drivers/media/platform/cadence/cdns-csi2rx.c
-@@ -939,6 +939,7 @@ static int csi2rx_probe(struct platform_device *pdev)
- 	struct csi2rx_priv *csi2rx;
- 	unsigned int i;
- 	int ret;
-+	bool irq_requested = false;
- 
- 	csi2rx = kzalloc_obj(*csi2rx);
- 	if (!csi2rx)
-@@ -989,6 +990,7 @@ static int csi2rx_probe(struct platform_device *pdev)
- 				"Unable to request interrupt: %d\n", ret);
- 			goto err_cleanup;
- 		}
-+		irq_requested = true;
+diff --git a/drivers/media/tuners/tuner-simple.c b/drivers/media/tuners/tuner-simple.c
+index b52cd8bd07dd07cc02d71ec659bdb84f5f2bdfb3..d091641ec0da9a9d0ef07bf6d96539ee18030d3b 100644
+--- a/drivers/media/tuners/tuner-simple.c
++++ b/drivers/media/tuners/tuner-simple.c
+@@ -413,7 +413,7 @@ static int simple_std_setup(struct dvb_frontend *fe,
+ 		break;
  	}
+ 	}
+-	if (atv_input[priv->nr])
++	if (priv->nr < TUNER_SIMPLE_MAX && atv_input[priv->nr])
+ 		simple_set_rf_input(fe, config, cb, atv_input[priv->nr]);
  
- 	ret = v4l2_subdev_init_finalize(&csi2rx->subdev);
-@@ -1015,6 +1017,8 @@ static int csi2rx_probe(struct platform_device *pdev)
- 	v4l2_async_nf_unregister(&csi2rx->notifier);
- 	v4l2_async_nf_cleanup(&csi2rx->notifier);
- 	media_entity_cleanup(&csi2rx->subdev.entity);
-+	if (irq_requested)
-+		devm_free_irq(csi2rx->dev, csi2rx->error_irq, csi2rx);
- err_free_priv:
- 	kfree(csi2rx);
- 	return ret;
-@@ -1030,6 +1034,8 @@ static void csi2rx_remove(struct platform_device *pdev)
- 	v4l2_subdev_cleanup(&csi2rx->subdev);
- 	media_entity_cleanup(&csi2rx->subdev.entity);
- 	pm_runtime_disable(csi2rx->dev);
-+	if (csi2rx->error_irq >= 0)
-+		devm_free_irq(csi2rx->dev, csi2rx->error_irq, csi2rx);
- 	kfree(csi2rx);
- }
+ 	return 0;
+@@ -821,7 +821,7 @@ static void simple_set_dvb(struct dvb_frontend *fe, u8 *buf,
+ 	{
+ 		unsigned int new_rf;
  
+-		if (dtv_input[priv->nr])
++		if (priv->nr < TUNER_SIMPLE_MAX && dtv_input[priv->nr])
+ 			new_rf = dtv_input[priv->nr];
+ 		else
+ 			switch (delsys) {
+@@ -1116,8 +1116,8 @@ struct dvb_frontend *simple_tuner_attach(struct dvb_frontend *fe,
+ 		tuner_info("type set to %d (%s)\n",
+ 			   priv->type, priv->tun->name);
+ 
+-	if ((debug) || ((atv_input[priv->nr] > 0) ||
+-			(dtv_input[priv->nr] > 0))) {
++	if (priv->nr < TUNER_SIMPLE_MAX &&
++	    (debug || atv_input[priv->nr] || dtv_input[priv->nr])) {
+ 		if (0 == atv_input[priv->nr])
+ 			tuner_info("tuner %d atv rf input will be autoselected\n",
+ 				   priv->nr);
+-- 
+2.34.1
 
