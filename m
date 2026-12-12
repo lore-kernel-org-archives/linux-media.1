@@ -1,56 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797044428;
-	b=0jTQ4NLVhZBV4r3CGES6pYLs0LLhQHNkvOjdbHRvOERGS/IXxR/wW52qCEF6okkVtrYw
-	 NIKHlJjjX8gs0hN4rLVM+4m/6Ibd7lnXkow1M91Rw9jIyOCYSKE8/GCZtrSgRwmz90oZh
-	 8BveAwZ4G94SHzTOMvi9tcdiM9WkIUiTSzsXo5tc0wwHfagEM6NHrxMpGsVh8T6EMsh6s
-	 6xJ4DL52EkNGY95gZytLSFyhv8XSkmAK/RmA+koXeKZcc/MFpSxGr00khnepRhWndEzB6
-	 rcKMFpeI1K7N5Uf43ZrNzShEMyGwwNcyU41dp/K5/xu1JxyD94tccO1cThQU7RbAfOw==
+	t=1797047437;
+	b=AnlNjjXULlrN7uzimfkvJYwDJ8Krlk2q8vh5zTv7MhMOdlIDFdXb2VjCOc5DJzllQ9eM
+	 3sQfIXNBZIkUHvH/+VOh1i9fWITOeC5wGRKbOD1THecSjxq6AMUV3SUzdWpPrXg/DA4va
+	 iYj9qFPnQL2znAgrCDCKh+WIAfyMeQip7k2P2jWoKM88KO42TaBBl2FWl5iTgS22inqf2
+	 Qjnz9kLI0EFdR7/64dNh76W0RcgazsGLKROrXi5kCIuUIFAvjXB9JhdcFIA/xXEH+SprF
+	 yfr1AkqXcf56FQX8m3sg85zh6vbdH6arqnnsIUnaVIn3IHcQXJheQ75obnPa0gONdOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797044428;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ATjeD7LrPmR0JlxYHySIg2SieD4XvNMbywX9e0O5FU8=;
-	b=xB1wGQhBxgQ9SGNBFDmQ2zx16ecYSnK0HvG+JX7miyr8dkkiEfYdhUzsYRgC3XfxQaBE
-	 DZIObmS7ULb7BQmXKPKZpYbKHOQj2ec+wDPZwhE5XSCtsuMF+p66dup8YDHqqSHyUxlvb
-	 0JPZmdTMkgXMcOqSSQDxkedifdErBV5giMeX0CsXZGfkIB1/cs/JkKgKv0FwKUktbLawr
-	 nlxWQVCT7K1QWle6x1ZmBea3iMEuHDRl3HOikl8srB6T+zeEyxbKUsr/HaK6wgLWIF95r
-	 rEdAmTuh+9I2hbKags5er5uRZNYXNWq2n/1lJPTmJDIOKCLAS1ppMbyML0Ip26PM1EQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797047437;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=FZF6Pl5AZednAWHj8UiQrwFHeWShbMIrWh/BeLxn64w=;
+	b=awgi5fbcEoLx+3a9ZCct9Nk1BdZU9tlyPwSHhNR7JI5p7E0szYHPpyRvtkRfu1YeO9cW
+	 zxb8S+uVwbG0Sgg/2pt5vrC66bOwzyBkvXk9qE3M6IUrVYqBiZRBVqhZhZ9aUXJ9YvUT1
+	 82B1L7SU0xDkzW1/yZL6mxbi1E0hmlal1iKG/7ZAlKXFBexZnOv3ad8FLMRg0NXcbkHdm
+	 P2S31QsE+h1m9VV0mNct8lE9h2HdDwSStUab1evHyR1NoRjW2x7m7ucBaw2Q2Sdp2zVaa
+	 h4SvW4pRrCSNHthakhJjP+OkLBJgyuqZe7Z6cDK8U2Dx4F/QsCT30iJgLWdI9xEjiKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=hfi3J3dw;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YvyBvmNA;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00A13606A31A;
-	Sat, 12 Dec 2026 03:00:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00A13606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE52B606A327;
+	Sat, 12 Dec 2026 03:50:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE52B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=hfi3J3dw
-Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 2FB545340648;
-	Sat, 12 Dec 2026 04:00:25 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1797044425;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=ATjeD7LrPmR0JlxYHySIg2SieD4XvNMbywX9e0O5FU8=;
-	b=hfi3J3dwRd9VNf7r6QIuQrCwL00rj+RU7eKHp5zz6cuF112zI3ILMnWVxGGlAlZrsdONNt
-	EdEViM2KOYnrIyDO9fmNWF1skca9bdYYJEzTpH8LktnNuLfS7zod017jctPnLPhBg4xr0x
-	sRasYL9vabUAyFU2X/APBYf6EykaOYc=
-Message-ID: <8333c3fb-9586-415a-a3c4-f1a5f091dc50@ixit.cz>
-Date: Sat, 12 Dec 2026 04:00:24 +0100
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YvyBvmNA
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a97c61b;
+	Sat, 12 Dec 2026 11:50:32 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Yemike Abhilash Chandra <y-abhilashchandra@ti.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] media: ti: vpe: request IRQ after the slice is initialized
+Date: Sat, 12 Dec 2026 11:50:29 +0800
+Message-ID: <20261212035030.2885262-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -60,119 +55,124 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] media: dt-bindings: mipi-ccs: Support IMX371 and
- IMX376K
-To: Rob Herring <robh@kernel.org>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Hans Verkuil <hverkuil@kernel.org>, linux-media@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
-References: <20261123-op6-upstream-cameras-v1-0-234fb3b7bb18@ixit.cz>
- <20261123-op6-upstream-cameras-v1-2-234fb3b7bb18@ixit.cz>
- <20261207144249.GA4024754-robh@kernel.org>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <20261207144249.GA4024754-robh@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2685fb43b03a1kunmb9bf8207100ace
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCT0JLVh5PQxgdSB8YHR8aH1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=YvyBvmNAQ7Di8kmykeVpyqfywPm1qwuWzx1f8rcyqYZQLA+hcmpxcRiLgeGNi2Cy6CbMPHoI3FQsBrQl1MFVLw13X/qlbRc1UDZg8oQSXnVye4+LHA9kAYHmFr8xlP8OmBISbIJgPYFNcmrfDgXSTxGIXBHvKsalwWc2/i3uVyg=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=FZF6Pl5AZednAWHj8UiQrwFHeWShbMIrWh/BeLxn64w=;
+	h=date:mime-version:subject:message-id:from;
 
-On 07/12/2026 15:42, Rob Herring wrote:
-> On Mon, Nov 23, 2026 at 02:21:47AM +0100, David Heidelberg wrote:
->> Extend compatible list with these now supported sensors.
->>
->> Signed-off-by: David Heidelberg <david@ixit.cz>
->> ---
->>   Documentation/devicetree/bindings/media/i2c/mipi-ccs.yaml | 6 ++++++
->>   1 file changed, 6 insertions(+)
->>
->> diff --git a/Documentation/devicetree/bindings/media/i2c/mipi-ccs.yaml b/Documentation/devicetree/bindings/media/i2c/mipi-ccs.yaml
->> index 44faa2f613f37..049eaee31175a 100644
->> --- a/Documentation/devicetree/bindings/media/i2c/mipi-ccs.yaml
->> +++ b/Documentation/devicetree/bindings/media/i2c/mipi-ccs.yaml
->> @@ -31,16 +31,22 @@ properties:
->>       oneOf:
->>         - items:
->>             - const: mipi-ccs-1.1
->>             - const: mipi-ccs
->>         - items:
->>             - const: mipi-ccs-1.0
->>             - const: mipi-ccs
->>         - const: nokia,smia
->> +      - items:
->> +          - const: sony,imx371
->> +          - const: mipi-ccs
->> +      - items:
->> +          - const: sony,imx376k
->> +          - const: mipi-ccs
-> 
-> These 2 can be 1 'items' list. Though ccs-1.x strings could be too.
+vip_probe_slice() registers vip_irq() with devm_request_irq() before it
+fills in the slice data that the handler reads:
 
-Sure, I'll update patch for next revision.
+	ret = devm_request_irq(&pdev->dev, dev->irq, vip_irq, 0, ...)  :3502
+	...
+	dev->shared = shared;                                          :3515
+	vip_top_reset(dev);                                            :3518
+	dev->parser = parser;                                          :3530
 
-> 
-> However, are these devices not 1.0 or 1.1 compliant? As these are the
+The IRQ is requested without IRQF_NO_AUTOEN, so __setup_irq() starts it
+and the handler can run on another CPU as soon as devm_request_irq()
+returns.  vip_irq() only checks dev->shared (:1189), which is set at
+:3515, so between :3515 and :3530 the handler passes that check while
+dev->parser is still NULL.  If the slice status register has the parser
+interrupt bit set, vip_irq() calls handle_parser_irqs() (:1203), which
+does reg_read(parser, VIP_PARSER_FIQ_STATUS) at :1090 and dereferences
+the NULL dev->parser:
 
-Well, I don't know. Sony is very open-source-focused, though I don't have any 
-datasheets, and the only person I've been able to ask for advice was, "Use the 
-exact same hardcoded sequence the Android driver uses," which, of course, isn't 
-good advice.
+ BUG: KASAN: null-ptr-deref in vip_irq+0x239/0xe80 [ti_vip]
+ Read of size 8 at addr 0000000000000000 by task vip_irq_fire/80
 
-Even with a datasheet, I assume Sony doesn't claim MIPI support officially, but 
-I would be happy if someone chimed in and convince me otherwise.
+ Call Trace:
+  <TASK>
+  vip_irq+0x239/0xe80 [ti_vip]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  </TASK>
 
-David
+Nothing in vip_probe_slice() disables the slice interrupt source or
+clears its status word, so the handler sees whatever the reset default or
+the bootloader left enabled and pending.  A parser interrupt that is both
+pending and enabled when devm_request_irq() returns is delivered to the
+handler inside the window above.
 
-> 1st device specific compatibles you should say why. TBC, I'm not sure
-> why we even originally accepted the existing strings as device specific
-> ones are generally strongly preferred.
-> 
-> Rob
+Request the IRQ at the end of vip_probe_slice(), after the parser,
+scaler and CSC blocks of the slice have been allocated and published, so
+that the handler cannot run before those are set and the 200-250 us wait
+in vip_top_reset() no longer overlaps a live handler.  dev->ports[] is
+filled later, from vip_probe_complete() through alloc_port(), and is not
+covered by this change.  Earlier allocation failures now happen before
+the IRQ exists, so probe has nothing extra to unwind; a failing
+devm_request_irq() returns the error and the driver core releases the
+devres allocations as before.
+
+Line numbers above are v7.3 line numbers; the same statements sit at the
+same line numbers on master b3b75d4f18c4.
+
+Fixes: fc2873aa4a21 ("media: ti: vpe: Add the VIP driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
+ti-vip.ko built out of tree from the unmodified v7.3 sources.  The device
+is synthetic: a reserved MMIO page (memmap=64K$0x10000000) holding the
+VIP PID and a latched parser status bit, two virtual IRQs from
+irq_alloc_descs(), and a CPU1 kthread raising the slice-0 IRQ through
+generic_handle_irq().  The stub never writes VIP_INT0_ENABLE0, so the
+line stands for a source that is both pending and enabled.  The
+unmodified module produced the report above in 4/4 runs.
+
+Those runs also loaded a 2000 ms kretprobe (max_hits=2) on
+usleep_range_state().  Hit #1 is the return of its call in
+vip_top_vpdma_reset() (vip.c:524), before any slice is probed; hit #2 is
+the return of its call in vip_top_reset() (vip.c:502) inside the window.
+In all four runs the report came after hit #1 resumed and before hit #2
+fired, i.e. from the natural 200-250 us wait with no stall active; no run
+without kprobe_widen.ko was made.
+
+With this patch applied, the same test ran the full IRQ storm with no
+report in 1/1 run, and hit #2 did fire and stall the rest of the window.
+Both builds are warning-free with W=1.  On master b3b75d4f18c4 the patch
+applies cleanly and checkpatch --strict reports nothing for the diff.
+
+A reproducer is available privately on request.
+
+ drivers/media/platform/ti/vpe/vip.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/media/platform/ti/vpe/vip.c b/drivers/media/platform/ti/vpe/vip.c
+index 9f71cf0ffa6a..2ebc5f7af522 100644
+--- a/drivers/media/platform/ti/vpe/vip.c
++++ b/drivers/media/platform/ti/vpe/vip.c
+@@ -3499,11 +3499,6 @@ static int vip_probe_slice(struct platform_device *pdev, int slice)
+ 	if (dev->irq < 0)
+ 		return dev->irq;
+ 
+-	ret = devm_request_irq(&pdev->dev, dev->irq, vip_irq,
+-			       0, VIP_MODULE_NAME, dev);
+-	if (ret < 0)
+-		return ret;
+-
+ 	spin_lock_init(&dev->slock);
+ 	mutex_init(&dev->mutex);
+ 
+@@ -3553,6 +3548,11 @@ static int vip_probe_slice(struct platform_device *pdev, int slice)
+ 	csc->pdev = pdev;
+ 	dev->csc = csc;
+ 
++	ret = devm_request_irq(&pdev->dev, dev->irq, vip_irq,
++			       0, VIP_MODULE_NAME, dev);
++	if (ret < 0)
++		return ret;
++
+ 	return 0;
+ }
+ 
+-- 
+2.43.0
 
