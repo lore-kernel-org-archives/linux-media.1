@@ -1,55 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797048146;
-	b=1/sGMUZZAR1o+o3H5vutRW+cUvZz91QNY2nSJZGRxq1CIS3zFlEe1W3UEQ2zojKDnc6B
-	 qn28CsUCFSYCjOgtg7GeTKdPAzImSWB2sUK+1dd3N3Bueke77MmCcQtc57PPfTOj3VhOi
-	 F0GGP33xCRVuxY9oElcJlzMOvQ6zcwhygjuwmn0wqi7OiE7KLiEnU4IxYdvxHmWTQcED/
-	 NUT5PEsJ77KB3xa85HRhaDK765BoM9Uk/+Z0KE7ae+0cob9gjjC6aUH8fDM89f5Qiql1b
-	 1KnKbuRzKlVPCIDzYuRPkIuIe35n0vEWqtD+VryJvaF4a02H53zpesbFGGyTE9OaF3g==
+	t=1797050276;
+	b=D8YV/Wvr7z8FSdY0Pz2zrFjKFoiL9N6tQh+wRgw6nn1UCd1Vdv4R9KKuefOETWZNDLY/
+	 gT/+u787LLwLVgm2AI/fFJoIse6IcFrIHvzeCMAMdfalkTAJ8uwJG8/F8Ms+Ves6Kvhph
+	 R+wYPBKL58c2j+f9Q4fjP6FZdYJNrq1nw22fBWDLVejZYKUOF+bH9DlruVSq3thD3t6nB
+	 PZM4RhDvurmBGDIL4FsobG7gNnLchskoH1biaGHT8wPmd5DE9nSI0tvTaLtm+oysAL8z/
+	 U3S0GvPi/M/ROgp91XFAP8Sp0eZSYFB7YntqAv/6iqyVXKuEyk4icXLM293jGsRWblA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797048146;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Fc3Nl3QrAs8gYxLYSYnnpqU0nX/dr8atFiWyOEaicEg=;
-	b=ZOrmhYCb+pD0GKV6EU47gKndEoIWUF6FxCfIZoxCak1fYdr0YtwdFHUvGVKB/dNuEgIK
-	 Qx1bKI1MlWcKCJ9QQQ89VkdkTNxVD6zd0fVSGrrAJoUAIhCraZ74fS5ZBOAjyZ6wZpgQh
-	 DImAUvDWqo8z0BKM2Runz00kXfZ6M/rI3tF1OoMT4e1ittmb5+s2yR1OWl8DcQfosopB+
-	 DNL1NrM2ddfYs+/We26kXGNyaiuiPy3r47KfMAEn5edLfCyiILWmZhyI3mNxYj3zEGDFz
-	 wsp7SfFo7phkbnG2P6am1RH9QnvP9QzEyCzgonwZe2Prp+6gps23gk5MIgc4B0kHscQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797050276;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=xXwluXmvQzwYB50dmVrlw1deDp4xwl0ym4ki7+G+QpU=;
+	b=2YcR2G0wpjZ+NSztgDka0mVNvOOl8JxIqdT227d3GOXk7QuttwtOM9xm3NvlVJsIPFbR
+	 h+x7wf0LxefSdn3dPJd/+PLONt0hNBhdUnDLy3sAo0x1at235mX4G/Z0QIND61YJpjSZN
+	 AjwHoInZufggS3zk78fZVz7yji9/ned8jzTb6B3I2/0ABnvAyxpD/DFSJGBQXZVZ7UO1O
+	 m/jqXlZghdvwvMWnEhM+qjyjd4sA50UupFOXlEsA6DDqRwfY4V1QDs+yXOsrd8oxm9EV/
+	 SdZz9WeNVHCuh1gijQE0EefgZmgNZOnSp5opSjwszj7BliA4yda2DXqLRZzGGSECrEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=n1zS7ocs;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=iYDiFv1J;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD42606A31A;
-	Sat, 12 Dec 2026 04:02:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CD42606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2C73606A31A;
+	Sat, 12 Dec 2026 04:37:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2C73606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=n1zS7ocs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Fc
-	3Nl3QrAs8gYxLYSYnnpqU0nX/dr8atFiWyOEaicEg=; b=n1zS7ocs5DsUbhEEKG
-	cjuTqmEbtvTBStZngMTV7gwtbSbNeLNmlNREOmwAcRWom9DVdU7pHqIoSrZHOpqp
-	zgIrx10v6OdtDKqcwh0RbKOvPSBPPqJNXW/A88mYNouptlZALCyBqT5AALgq+34O
-	rUlwAoJYE3hJsRJcpv9Hhxf9Q=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wBHJhJDxxxrP0yHOA--.55146S2;
-	Sat, 12 Dec 2026 12:02:11 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=iYDiFv1J
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70aa14e46;
+	Sat, 12 Dec 2026 12:37:49 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: vikash.garodia@oss.qualcomm.com,
+	dikshita.agarwal@oss.qualcomm.com,
+	abhinav.kumar@linux.dev,
+	mchehab@kernel.org
 Cc: linux-media@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] media: vim2m: allocate platform_device dynamically to fix module-unload panic
-Date: Sat, 12 Dec 2026 12:02:10 +0800
-Message-ID: <20261212040210.44352-1-zihengw03@163.com>
+Subject: [PATCH] media: iris: set drvdata before registering the video device
+Date: Sat, 12 Dec 2026 12:37:47 +0800
+Message-ID: <20261212043748.2932141-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
@@ -61,87 +59,92 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wBHJhJDxxxrP0yHOA--.55146S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxuryrWr13CFWfZF4fZrWUurg_yoW5WrWxpF
-	W0yFWY9rW8GF4UGws7Aw4DZFy5CwnxK34S9F4UAwna9a45Ar98JFWvyFyYy3WDJ3yxXa18
-	tw15Jr4xZF4DZ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jGrWwUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gPjNGscx0PFKAAA3k
+X-HM-Tid: 0aa2688b001403a1kunm467655851031ec
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGB1JVkhNSxhLTENMS0gZS1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=iYDiFv1JfFwZj7vDpbk3p5Oze+N4Nz8B0YrY0wVhpAmyVTgyRaiwlYxhv0cSAbbIPRENJqjHH/VbhbkhKdUVeDPvjepmID6FlSf11k068L9XvKiO/RUHzBDqus/KHPHfU2jxmAHfuLgVNPK5wJBFm6Vw4jQbySJ1U/cHpjNrK4A=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=xXwluXmvQzwYB50dmVrlw1deDp4xwl0ym4ki7+G+QpU=;
+	h=date:mime-version:subject:message-id:from;
 
-vim2m statically defines struct platform_device vim2m_pdev in the module's
-data section with .dev.release pointing to vim2m_dev_release() in the
-module's text section.
+iris_register_video_device() calls video_register_device() before
+video_set_drvdata().  video_register_device() fully exposes the device
+before it returns: the char device is added with cdev_add(), the device
+is registered with device_register() (which emits KOBJ_ADD and creates
+the /dev/videoN node), and V4L2_FL_REGISTERED is set, so a process with
+access to the node can open it at that point.  The driver private data,
+however, is only attached two statements later.
 
-When CONFIG_DEBUG_KOBJECT_RELEASE is enabled (as in Media CI virtme runs),
-platform_device_unregister(&vim2m_pdev) during rmmod schedules
-kobject_delayed_cleanup() on the embedded delayed_work timer inside
-vim2m_pdev after vim2m_exit() returns and the module is unmapped.  Once
-the timer fires, __run_timers() faults on the unmapped vim2m_pdev memory
-or device_release() jumps into unmapped module text at
-vim2m_dev_release(), causing a kernel panic.
+An open() arriving inside this window reaches iris_open(), which
+immediately does video_drvdata(filp); the returned pointer is NULL
+because video_device_alloc() zero-initializes the video_device and
+nothing else writes driver_data.  iris_open() has no check for this and
+passes core->dev to pm_runtime_resume_and_get(), dereferencing NULL.
+Opening the node inside that window gives:
 
-Allocate vim2m_pdev dynamically with platform_device_register_simple() so
-the device object and its built-in platform_device_release() callback
-outlive module unload cleanly.
+ BUG: KASAN: null-ptr-deref in iris_open+0x80/0x780 [qcom_iris]
+ Read of size 8 at addr 0000000000000000 by task cat/90
 
-Verified in QEMU x86_64 with CONFIG_DEBUG_KOBJECT_RELEASE=y and
-CONFIG_KASAN=y: unpatched vim2m panics on the first rmmod, while patched
-vim2m passes 20 consecutive insmod/rmmod cycles cleanly.
+ Call Trace:
+  <TASK>
+  kasan_report+0x96/0xd0
+  ? iris_open+0x80/0x780 [qcom_iris]
+  iris_open+0x80/0x780 [qcom_iris]
+  v4l2_open+0x11a/0x250
+  chrdev_open+0x159/0x370
+  do_dentry_open+0x253/0x850
+  vfs_open+0x5a/0x1b0
+  path_openat+0x96d/0xe40
+  do_file_open+0x17c/0x2a0
+  </TASK>
 
-Fixes: 96d8eab5d0a1 ("V4L/DVB: [v5,2/2] v4l: Add a mem-to-mem videobuf framework test device")
+Move video_set_drvdata() before video_register_device().  The statement
+only depends on the local vdev and core, both already valid at that
+point.  If video_register_device() fails, the device is released through
+err_vdev_release without ever being usable, so the earlier drvdata
+assignment cannot be observed on that path.
+
+Fixes: 38506cb7e8d2 ("media: iris: add platform driver for iris video device")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/media/test-drivers/vim2m.c | 18 ++++++------------
- 1 file changed, 6 insertions(+), 12 deletions(-)
+Tested on a 7.3-based x86_64 debug kernel (KASAN + LOCKDEP) with the
+unmodified driver built out-of-tree.  The race window was widened to
+3 seconds by holding probe right after video_register_device() returns
+(kprobe), and the platform device was created by a helper module since
+the test kernel has no device tree; the driver code itself is untouched.
+An open("/dev/video0") inside the widened window hits "BUG: KASAN:
+null-ptr-deref in iris_open+0x80/0x780 [qcom_iris]" (3/3 runs); with
+only this patch applied, the same run produces no BUG, Oops or WARNING
+(1/1 run).  Applied to torvalds/master b83b037f934e and checkpatch.pl
+--strict is clean; no runtime test was done on master.  A reproducer is
+available privately on request.
 
-diff --git a/drivers/media/test-drivers/vim2m.c b/drivers/media/test-drivers/vim2m.c
-index 459fd4aed..421f86106 100644
---- a/drivers/media/test-drivers/vim2m.c
-+++ b/drivers/media/test-drivers/vim2m.c
-@@ -78,13 +78,7 @@ MODULE_PARM_DESC(multiplanar, "1 (default) creates a single planar device, 2 cre
- #define dprintk(dev, lvl, fmt, arg...) \
- 	v4l2_dbg(lvl, debug, &(dev)->v4l2_dev, "%s: " fmt, __func__, ## arg)
+ drivers/media/platform/qcom/iris/iris_probe.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/platform/qcom/iris/iris_probe.c b/drivers/media/platform/qcom/iris/iris_probe.c
+index 343e44c6b9c4..da26bf5ea2c3 100644
+--- a/drivers/media/platform/qcom/iris/iris_probe.c
++++ b/drivers/media/platform/qcom/iris/iris_probe.c
+@@ -229,12 +229,12 @@ static int iris_register_video_device(
+ 		goto err_vdev_release;
+ 	}
  
--static void vim2m_dev_release(struct device *dev)
--{}
--
--static struct platform_device vim2m_pdev = {
--	.name		= MEM2MEM_NAME,
--	.dev.release	= vim2m_dev_release,
--};
-+static struct platform_device *vim2m_pdev;
- 
- struct vim2m_fmt {
- 	u32	fourcc;
-@@ -1616,20 +1610,20 @@ static struct platform_driver vim2m_pdrv = {
- static void __exit vim2m_exit(void)
- {
- 	platform_driver_unregister(&vim2m_pdrv);
--	platform_device_unregister(&vim2m_pdev);
-+	platform_device_unregister(vim2m_pdev);
- }
- 
- static int __init vim2m_init(void)
- {
- 	int ret;
- 
--	ret = platform_device_register(&vim2m_pdev);
--	if (ret)
--		return ret;
-+	vim2m_pdev = platform_device_register_simple(MEM2MEM_NAME, 0, NULL, 0);
-+	if (IS_ERR(vim2m_pdev))
-+		return PTR_ERR(vim2m_pdev);
- 
- 	ret = platform_driver_register(&vim2m_pdrv);
++	video_set_drvdata(vdev, core);
++
+ 	ret = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
  	if (ret)
--		platform_device_unregister(&vim2m_pdev);
-+		platform_device_unregister(vim2m_pdev);
+ 		goto err_vdev_release;
  
- 	return ret;
- }
-
-base-commit: 37760be5a04b538bbd25099000e37d3208c27efe
+-	video_set_drvdata(vdev, core);
+-
+ 	return 0;
+ 
+ err_vdev_release:
 -- 
 2.43.0
 
