@@ -1,70 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.105.129.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797081841;
-	b=gb7fSR9Ccv93xL3XOwEczxpPdDTeDklb7ClWymFgdZtyYFlz1YjKKcUW/ijXo9HrO6eV
-	 iLMH0FE6sCyN+p/A4epc9hojIEuQhJRK5WHPBn7364ZUwL3qswyvC12dWa+UKiZUwBtLH
-	 w6byHOvDJOScgEL0jPdHqvnNaCP/hlI8Ygv5MZudE5AcZs468sGK7XOh/boC6Ju/WgCTB
-	 0UWzyJ3PKpSoGd1uaO545kIt5T/Oujej+ix7GEi1UusSsZFhCZHnTh/sHziz1NWoKUide
-	 d0INFZo4iw4cG29b6PCdxQ3Sd4j6JWkN8VexFu97LVgdzwCWxZWqCK32LlCm3pxoLrQ==
+	t=1797083014;
+	b=okKLV8hx0qGjV+G8N71+7a8WdrggT6ucpkfZgSq9wcOvQa8XHsMA2XFp0leP62/5iQpF
+	 5R3pK6ian9uX5Sn/yMPL5TksATUmulVI3oIQo14ywuHMpi10k5IA76Yd+AigwGhxl4VEv
+	 8uSdVsAksHxK1m12OtU83cjHArdbNRvoDca+MA2xUewArL50TSIJo9qN3QkzLd2bCzBTC
+	 WZCEdMRfTtLapBnjwevp7pZwWwmL6cvvTGefRjcF1wwYst9oleVz9vmIfALJnNF0rO1q3
+	 wCyzMwRYNyohMMXh7Zy1xPRLNAmWmJW2o4HzGn7CAUScCVzXg0PgKozSDVztWxV5+Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797081841;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Originating-IP:Date:
-	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:
-	 X-CM-CTRLMSGS:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-CM-DELIVERINFO:X-Coremail-Antispam;
-	bh=l2Q/r4PaAzcAyjwxtANwPmz9lGH4UbFv1iVsOPqfCp4=;
-	b=QGf27va3qgCcXzwrpBsVfE7B6J1+mKOvHxNcATy7y8JaDmrT1ACX+kCtZndZqJB4J3uQ
-	 UBItF1jn3k+1k+tjhKKKaIHVn8oa4S7ndiD9QtanytM7GoHGN/iNKUvDytu9GAaDNtpt6
-	 2zXepQvYlBbjbFIfLbLvE9TjCHplTA1BBpE3vsb1hqv2YJg1uNNHWD3d+O0ajmPCdNti6
-	 uy/VxK36HBd/Vdvs6Nu5y+RP1/eaCsbAqr3VfnGASSKrIH8RmraQnyDydvYTHcMo2OZ12
-	 WkS3SqSPhhebZGK8v+PXTkYaKVNdNnuyehm9zLNOzORZQGXxoooH4eOs+2+msVXZDiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797083014;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=j64HVh5ecC3nV/M8gdBy3ObiICkMKRSLlPYrHV2kRgg=;
+	b=LKNKI5g4ezvu5qdJZMR5ADsViGA6UbvvUEQE1EoqQFTNnPJOqbE7l2HkGN2n/IRJu1kN
+	 Hkdja3YM49ksIcv6zEZp6cBPP/qJZLmbsCGD1FHxUOZQe6my9S06wMugcyIm6QuANQwn9
+	 wdPzr51TAT74Uzb/6J7P4L/BIVPZ6cLVvX4ZwPElfpStnpbNOMkbKZeWjHYFPewmoFBJf
+	 Fowh4Jd7nMyiirIkrO/7bIydPeeyDKTrNZuRTzN1ft9K4e4SyMY0ZiNUfcgvWP6dRTN35
+	 njaWH+ZXpJc1TaAMZY3pDL6mEy8kqUJtgaI7fb+hhL+Ckn6oI78TRj+lSG1Nkg1rBlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pku.edu.cn;
-	spf=pass smtp.mailfrom=pku.edu.cn;
-	dkim=pass header.d=pku.edu.cn header.i=@pku.edu.cn header.a=rsa-sha256 header.s=dkim header.b=k1zIvoMR;
-	arc=none smtp.remote-ip=162.105.129.180
-Received: from pku.edu.cn (mx17.pku.edu.cn [162.105.129.180])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=h1rZUhw8;
+	arc=none smtp.remote-ip=203.205.221.236
+Received: from out203-205-221-236.mail.qq.com (out203-205-221-236.mail.qq.com [203.205.221.236])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 880EF606A31A;
-	Sat, 12 Dec 2026 13:23:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 880EF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78D6A606A31A
+	for <linux-media@vger.kernel.org>; Sat, 12 Dec 2026 13:43:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78D6A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=pku.edu.cn header.i=@pku.edu.cn header.a=rsa-sha256 header.s=dkim header.b=k1zIvoMR
-Received: from pku.edu.cn (unknown [120.244.216.120])
-	by mtasvr (Coremail) with SMTP id _____7DwwzbiSh1rJNoCAA--.7956S3;
-	Sat, 12 Dec 2026 21:23:47 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=pku.edu.cn; s=dkim; h=Received:Date:From:To:Cc:Subject:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID;
-	bh=l2Q/r4PaAzcAyjwxtANwPmz9lGH4UbFv1iVsOPqfCp4=; b=k1zIvoMRxfI5x
-	GNjTNyLlKYsfD4jZ5aeaz3o4CA7SJxpJkQwiX5Xl1pD5klCZxhCD32qKw5tlHg8Y
-	eYTjQo8BA1OcX10jKmnFfXPlyMZ3CP0vvpbcba80gYkpxxtv4ZpRXnpHYxzYc3Vl
-	ShyJIGnrtfcIn51jEs20T2byrG5y+c=
-Received: from xywang2018$pku.edu.cn ( [120.244.216.120] ) by
- ajax-webmail-front01 (Coremail) ; Sat, 12 Dec 2026 21:22:32 +0800
- (GMT+08:00)
-Date: Sat, 12 Dec 2026 21:22:32 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: "Xinyu Wang" <xywang2018@pku.edu.cn>
-To: "Laurent Pinchart" <laurent.pinchart@ideasonboard.com>,
-	"Mauro Carvalho Chehab" <mchehab@kernel.org>,
-	"Michal Simek" <michal.simek@amd.com>, linux-media@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	yuanfuxie@stu.pku.edu.cn
-Subject: [PATCH] media: xilinx-csi2rxss: free the IRQ before disabling the
- clocks
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2026.1-cmXT5 build
- 20260918(16c4a0c3) Copyright (c) 2002-2026 www.mailtech.cn
- mispb-1ea67e80-64e4-49d5-bd9f-3beeae24b9f2-pku.edu.cn
-X-CM-CTRLMSGS: =?B?b94MnTiH6nJ5xwDR7hwMki1N8jM=
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=h1rZUhw8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797083009;
+	bh=j64HVh5ecC3nV/M8gdBy3ObiICkMKRSLlPYrHV2kRgg=;
+	h=From:To:Cc:Subject:Date;
+	b=h1rZUhw8oDJwrPdATpaeJN0ccpvRggjFDz+pfz6jX0Ym3YB6XUy5qGpGpIPLs91kt
+	 6O2jie2YDamvA5qxf+xn+BfhFtandXYB28743uMvALqruNuU5jlMzInHi15Qat1JA+
+	 R7KwPBDVHMYJeScbYO0I08Pzfr6jHLrdQa9ziY7Q=
+Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id ADB2109C; Sat, 12 Dec 2026 21:43:27 +0800
+X-QQ-mid: xmsmtpt1797083007tri1aqaj0
+Message-ID: <tencent_5D1A641798904EA0280E76118F6DDCC80F06@qq.com>
+X-QQ-XMAILINFO: M1rD3f8svNznvNBR+SmDQDLkQ4Ckw+p9a7ibmCIWgPlnQzQxeFCtLFbA1+YT/9
+	 G7V6uuewQcuLUZKSBXZIgsCSBTwsxsMQLL93rB+m1va+hw7xevxkqorLNbL5C2Y5vmLWB9SuUGYN
+	 AT5pw7daML2Gkm9h68CXgli02kHaLr8Vl/FnYSICN1myRnlIuJIueSD/SVjiAzZ1VDAk1+0OIjld
+	 xFkjtZ79E8d1+W0MgRT1LMAQSouvcjww/6BQtmxGsghjD/cRLyHG60QdkidppCu6nGPwKbipPnWI
+	 iCUTcIqSRABrPvXl9onXPFCC3IpciQfniW+kNkQ/f6Bc3BIby3Gj/Dla5cx8yvSYos+RC/aUREHz
+	 p8HOY6DfUwPkA7ZHT7y8en98n0H/cs2KBSha/qj3Ig8gS/F2TgWIzXTK/k0V3iK8nQiFOTmCWZi5
+	 LuCnTAE+OT19bqBghENCIsklVarN7bl1i5bMuDGNCBPW2yDJ4aSwEjzXuGTIWufwtrBCjlesj1vs
+	 cm9IAMgUK+vI8LC7Immv7H37yhkvXGoJWcABFpNGObOTVpC8nUeL8MgroEMexkF8rTirSJ2eHgfO
+	 S1H/lJOqAZNMgOtGWxUA/5ERpymBKWtv1CeeZV9lFXfxdYJ0u2IBVd/WLk9iXspdQTdZtGcGrUPf
+	 O4aHJZpwiXeSl/KgNWbQfhjT3KC8F7diAJRwkgFfZIjZWscX2y8Tvd6cnRmWiqxdTgta1spK35SO
+	 DkLzSlH5gJ7qzZmMheRHPWPXWPinoPR1077OV6OM9DoB1Z9km/oWE0f0zTkQ5JL9X2QMa89SId3p
+	 sl1eFIPmvMZj5DarNiW75tqIFKALlVH77rpIek69lfYFlYrC2Rqq1DKSOex0IOsYaxMd7nBJ7lIC
+	 MyXkslNXk4LpiMaAd0uE4P7PR1SYh7nCsa8OV5Mpt+A7oMcWXohltUwY0xgViARN8EYc377vxd5K
+	 qZcepTYth3HeANXjCDyhJRXjxFChmzhKMEy+FCawFKpsleqkF1H4AkxHr6pKUSGm56PbFzeRnRny
+	 O0hCeCipUep5HQ1TSYTj9x5RtIoUuTwidfXH8E2tO45E5ABRsGndQG91GWjlCduLyUF76lTXo8Zb
+	 c/iM6Lcrezp0f45NNa2kpdfxbneg==
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: Lingfei Cheng <chenglingfei@foxmail.com>
+To: Maxime Ripard <mripard@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Yemike Abhilash Chandra <y-abhilashchandra@ti.com>,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Lingfei Cheng <chenglingfei@foxmail.com>,
+	linux-media@vger.kernel.org
+Subject: [PATCH] media: cadence: csi2rx: Free IRQ before releasing private state
+Date: Sat, 12 Dec 2026 13:43:25 +0000
+X-OQ-MSGID: <20261212134325.2515299-1-chenglingfei@foxmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -74,72 +81,95 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <34f7f447.412c7.1a26a6b61e3.Coremail.xywang2018@pku.edu.cn>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:5oFpogDHCzGYSh1rGH5wAQ--.19083W
-X-CM-SenderInfo: ystqiiirqxkio6sn3hxhgxhubq/1tbiAgETEmsdBioBigABsS
-X-CM-DELIVERINFO: =?B?bZWJCKaAH6dYjNjDbLdWX9VB7tuq1FdBLAfzgqlswLboOekkiQzWkXxQs/ykEse+A/
-	76NGDB1V+/qPNYJIXrEi074szVc033urnVgbmqzJCp6nSvqvXKQoGbkfjOJc6MaNjrWdOG
-	JQUmopxlvgyEn9KmyXP8WMHUgdJ1+3flNh2sdgByNbKt/XZzeZOgArlAVuvbaw==
-X-Coremail-Antispam: 1Uk129KBj93XoW7Kw4DAFW5ZFWrtw4DuFWrCrX_yoW5JFyxpF
-	W7Wa4qyrWUGF40gF4xAw12kF98AayftF47Jr9rWF98Zws8Kr45tryrua4kAF9rX34ru3Wj
-	yF15trW5AFWUuFcCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3gc02F40EFcxC0VAKzVAqx4xG6I80ewCY02Avz4vE14v_Xr7v73VFW2AG
-	mfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUOT7kC6x804xWl14x267AKxVW8JVW5JwAFc2x0x2
-	IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC6xCI17AI4xWl
-	84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7
-	IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vE
-	x4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij2
-	8IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2Wl
-	Yx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbV
-	WUJVW8JwACjcxG0xvY0x0EwIxGrwACY4xI67k04243AVAYr7xKoxWlFcxC0VAYjxAxZF0E
-	w4CEw7xC0wACY4xI67k04243AVC20s07MxkIecxEwVAFwVW5GwCF04k20xvY0x0EwIxGrw
-	CFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE
-	14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxAIcVC0I7IYx2IY67AKxVWUCVW8Jw
-	CI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1x
-	MIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UMVCEFc
-	xC0VAYjxAxZFUvcSsGvfC2KfnxnUUI43ZEXa7IU8tUU5UUUUU==
+Content-Transfer-Encoding: 8bit
 
-eGNzaTJyeHNzX3JlbW92ZSgpIGRpc2FibGVzIHRoZSBjbG9ja3Mgd2hpbGUgdGhlIHRocmVhZGVk
-IGludGVycnVwdCByZXF1ZXN0ZWQKYnkgZGV2bV9yZXF1ZXN0X3RocmVhZGVkX2lycSgpIGluIHhj
-c2kycnhzc19wcm9iZSgpIGlzIHN0aWxsIGluc3RhbGxlZC4gIFRoZQpkZXZyZXMgYWN0aW9uIHJ1
-bnMgb25seSBhZnRlciByZW1vdmUoKSByZXR1cm5zOyBhbiBpbnRlcnJ1cHQgaW4gdGhhdCB3aW5k
-b3cKcnVucyB4Y3NpMnJ4c3NfaXJxX2hhbmRsZXIoKSB3aXRoIHRoZSByZWdpc3RlciB3aW5kb3cg
-Z2F0ZWQuICBUaGUgaGFuZGxlciBhbHNvCnJ1bnMgYWZ0ZXIgbXV0ZXhfZGVzdHJveSgpIG9uIHRo
-ZSBzYW1lIHBhdGguCgpPbiBhIHJlYWwgU29DIHRoZSBnYXRlZCBibG9jayBhYm9ydHMgdGhlIGFj
-Y2Vzcy4gIEluIHRoZSB0ZXN0IGVudmlyb25tZW50IHRoZQpjbG9jayBnYXRlIGlzIG1vZGVsbGVk
-IGJ5IG1ha2luZyB0aGUgZHJpdmVyJ3MgaW9yZW1hcCgpZWQgcmVnaXN0ZXIgd2luZG93Cm5vbi1w
-cmVzZW50IHdoaWxlIHRoZSBjbG9jayBpcyBkaXNhYmxlZDsgdGhlIGFjY2VzcyB0aGVuIGZhdWx0
-cyBpbiB0aGUgZHJpdmVyOgoKICBCVUc6IHVuYWJsZSB0byBoYW5kbGUgcGFnZSBmYXVsdCBmb3Ig
-YWRkcmVzczogZmZmZmM5MDAwMDE4ZDAyNAogICNQRjogc3VwZXJ2aXNvciByZWFkIGFjY2VzcyBp
-biBrZXJuZWwgbW9kZQogICNQRjogZXJyb3JfY29kZSgweDAwMDApIC0gbm90LXByZXNlbnQgcGFn
-ZQogIE9vcHM6IE9vcHM6IDAwMDAgWyMxXSBTTVAgS0FTQU4gTk9QVEkKICBSSVA6IDAwMTA6aW9y
-ZWFkMzIrMHgzMi8weDYwCiAgQ2FsbCBUcmFjZToKICAgPFRBU0s+CiAgIHhjc2kycnhzc19pcnFf
-aGFuZGxlcisweDc0LzB4NTIwIFt4aWxpbnhfY3NpMnJ4c3NdCiAgID8gX19wZnhfeGNzaTJyeHNz
-X2lycV9oYW5kbGVyKzB4MTAvMHgxMCBbeGlsaW54X2NzaTJyeHNzXQogICBpcnFfdGhyZWFkX2Zu
-KzB4ODYvMHgxNTAKICAgaXJxX3RocmVhZCsweDJkYS8weDU4MAogICA/IF9fcGZ4X2lycV90aHJl
-YWRfZm4rMHgxMC8weDEwCiAgID8gX19wZnhfaXJxX3RocmVhZCsweDEwLzB4MTAKCkZyZWUgdGhl
-IGludGVycnVwdCBiZWZvcmUgdGhlIGNsb2NrIGlzIGRpc2FibGVkLCBzbyB0aGUgaGFuZGxlciBj
-YW5ub3QgcnVuIG9uY2UKdGhlIHJlZ2lzdGVyIHdpbmRvdyBpcyBnYXRlZC4KCkZpeGVzOiA5OTNi
-ZmQxNGQyMDAgKCJtZWRpYTogeGlsaW54LWNzaTJyeHNzOiBDb252ZXJ0IHRvIHBsYXRmb3JtIHJl
-bW92ZSBjYWxsYmFjayIpCkNjOiBzdGFibGVAdmdlci5rZXJuZWwub3JnClJlcG9ydGVkLWJ5OiBZ
-dWFuZnUgWGllIDx5dWFuZnV4aWVAc3R1LnBrdS5lZHUuY24+ClNpZ25lZC1vZmYtYnk6IFhpbnl1
-IFdhbmcgPHh5d2FuZzIwMThAcGt1LmVkdS5jbj4KLS0tCiAKVGVzdGVkIG9uIHY3LjQtcmM2IHdp
-dGggQ09ORklHX0tBU0FOPXkgYW5kIENPTkZJR19ERUJVR19PQkpFQ1RTPXkgaW4gUUVNVS4KVGhl
-IHRlc3QgbW9kdWxlIG1vZGVscyB0aGUgY2xvY2sgZ2F0ZSBieSBtYXJraW5nIHRoZSBkcml2ZXIn
-cyBpb3JlbWFwKCllZApyZWdpc3RlciB3aW5kb3cgbm9uLXByZXNlbnQgd2hlbiB0aGUgY2xvY2sg
-aXMgZGlzYWJsZWQgYW5kIHJlc3RvcmluZyBpdCBhZnRlcgphIHdpZGVuZWQgd2luZG93LiAgV2l0
-aG91dCB0aGlzIHBhdGNoIHRoZSBwYWdlIGZhdWx0IGFib3ZlIGFwcGVhcnMgaW4gMyBvZiAzCnJ1
-bnM7IHdpdGggaXQgYXBwbGllZCB0aGUgc2FtZSB0cmlnZ2VyIHByb2R1Y2VzIG5vIGZhdWx0ICgx
-IHJ1bikuICBUaGUgZHJpdmVyCmlzIHVubW9kaWZpZWQuICBUaGUgdGVzdCBtb2R1bGUgYW5kIHJl
-cHJvZHVjZXIgY2FuIGJlIHByb3ZpZGVkIHByaXZhdGVseS4KCmRpZmYgLS1naXQgYS9kcml2ZXJz
-L21lZGlhL3BsYXRmb3JtL3hpbGlueC94aWxpbngtY3NpMnJ4c3MuYyBiL2RyaXZlcnMvbWVkaWEv
-cGxhdGZvcm0veGlsaW54L3hpbGlueC1jc2kycnhzcy5jCi0tLSBhL2RyaXZlcnMvbWVkaWEvcGxh
-dGZvcm0veGlsaW54L3hpbGlueC1jc2kycnhzcy5jCisrKyBiL2RyaXZlcnMvbWVkaWEvcGxhdGZv
-cm0veGlsaW54L3hpbGlueC1jc2kycnhzcy5jCkBAIC0xMDEwLDYgKzEwMTAsOCBAQAogCXN0cnVj
-dCB2NGwyX3N1YmRldiAqc3ViZGV2ID0gJnhjc2kycnhzcy0+c3ViZGV2OwogCWludCBudW1fY2xr
-cyA9IEFSUkFZX1NJWkUoeGNzaTJyeHNzX2Nsa3MpOwogCisJZGV2bV9mcmVlX2lycSgmcGRldi0+
-ZGV2LCBwbGF0Zm9ybV9nZXRfaXJxKHBkZXYsIDApLCB4Y3NpMnJ4c3MpOworCiAJdjRsMl9hc3lu
-Y191bnJlZ2lzdGVyX3N1YmRldihzdWJkZXYpOwogCW1lZGlhX2VudGl0eV9jbGVhbnVwKCZzdWJk
-ZXYtPmVudGl0eSk7CiAJbXV0ZXhfZGVzdHJveSgmeGNzaTJyeHNzLT5sb2NrKTsKCgo=
+csi2rx_probe() registers csi2rx_irq_handler with csi2rx as dev_id, but
+csi2rx is allocated with kzalloc_obj() and freed by csi2rx_remove()
+before the device core runs devres_release_all() to drop that IRQ. An
+interrupt arriving in that window makes the handler read csi2rx->base
+from freed memory. The probe failure paths reached after the IRQ has
+been requested have the same ordering.
+
+An IRQ injected after kfree(csi2rx) in csi2rx_remove() produced this
+KASAN report:
+
+  BUG: KASAN: slab-use-after-free in csi2rx_irq_handler+0x36/0x180 [cdns_csi2rx]
+  Read of size 8
+  Call Trace:
+    csi2rx_irq_handler+0x36/0x180 [cdns_csi2rx]
+    __handle_irq_event_percpu+0x1a7/0x6c0
+    handle_irq_event+0x65/0x100
+    handle_simple_irq+0x166/0x1c0
+    generic_handle_irq+0x2b/0x40
+
+  Allocated by task 94:
+    __kmalloc_cache_noprof+0x2f5/0x740
+    csi2rx_probe+0xbc/0x69a [cdns_csi2rx]
+
+  Freed by task 95:
+    kfree+0x165/0x700
+    csi2rx_remove+0x76/0xc0 [cdns_csi2rx]
+
+Call devm_free_irq() before freeing csi2rx on both remove and probe
+failure. This ensures that any in-flight handler has completed before
+the private data is freed.
+
+Track whether the IRQ was successfully requested so that the probe
+error path only frees it when necessary.
+
+Fixes: 9f2d0da9b8c3 ("media: cadence: csi2rx: Enable csi2rx_err_irq interrupt and add support for VIDIOC_LOG_STATUS")
+Cc: stable@vger.kernel.org
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+---
+Tested on Linux 7.4-rc6 (292ac9b693fa) in QEMU with a synthetic
+platform device. With the unmodified driver, injecting the IRQ right
+after kfree(csi2rx) in csi2rx_remove() produced the report above in
+three runs. The same probe, remove and injection with the fix applied
+completed without a KASAN report or oops. Real Cadence hardware and
+natural interrupt timing were not tested.
+
+A reproducer is available privately on request.
+
+ drivers/media/platform/cadence/cdns-csi2rx.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/media/platform/cadence/cdns-csi2rx.c b/drivers/media/platform/cadence/cdns-csi2rx.c
+index de7cce76397a..da128fbbf8a3 100644
+--- a/drivers/media/platform/cadence/cdns-csi2rx.c
++++ b/drivers/media/platform/cadence/cdns-csi2rx.c
+@@ -939,6 +939,7 @@ static int csi2rx_probe(struct platform_device *pdev)
+ 	struct csi2rx_priv *csi2rx;
+ 	unsigned int i;
+ 	int ret;
++	bool irq_requested = false;
+ 
+ 	csi2rx = kzalloc_obj(*csi2rx);
+ 	if (!csi2rx)
+@@ -989,6 +990,7 @@ static int csi2rx_probe(struct platform_device *pdev)
+ 				"Unable to request interrupt: %d\n", ret);
+ 			goto err_cleanup;
+ 		}
++		irq_requested = true;
+ 	}
+ 
+ 	ret = v4l2_subdev_init_finalize(&csi2rx->subdev);
+@@ -1015,6 +1017,8 @@ static int csi2rx_probe(struct platform_device *pdev)
+ 	v4l2_async_nf_unregister(&csi2rx->notifier);
+ 	v4l2_async_nf_cleanup(&csi2rx->notifier);
+ 	media_entity_cleanup(&csi2rx->subdev.entity);
++	if (irq_requested)
++		devm_free_irq(csi2rx->dev, csi2rx->error_irq, csi2rx);
+ err_free_priv:
+ 	kfree(csi2rx);
+ 	return ret;
+@@ -1030,6 +1034,8 @@ static void csi2rx_remove(struct platform_device *pdev)
+ 	v4l2_subdev_cleanup(&csi2rx->subdev);
+ 	media_entity_cleanup(&csi2rx->subdev.entity);
+ 	pm_runtime_disable(csi2rx->dev);
++	if (csi2rx->error_irq >= 0)
++		devm_free_irq(csi2rx->dev, csi2rx->error_irq, csi2rx);
+ 	kfree(csi2rx);
+ }
+ 
 
