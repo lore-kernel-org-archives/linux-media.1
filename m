@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797043130;
-	b=KFnUGBQRSVG8yc8Su2B/3wjwCBykvQe580TkMXMoCVJsifmHUxRviAvFLvN8zWmbLDJV
-	 zSfgq7993vdHdR/TJc2eIImdmF+isvylmrzesmy6/Cbkw53znoshXGOd6SDxAUsTvq0PT
-	 9Jdd+LiE/zVF8JD2CL0gaEIbt7oSk1grVD2TxK1wS/OOkunqHvqjL8E9GrNlJmw4wwNUN
-	 Arc47Vqo2Lj+6e1q/nyRMi7OUPPOCPgQ9UQkP+2BHvP7z7FdKlihBgPcKxp27ONQRF/tQ
-	 NlcspRlHkbaMIFMXnvoSdAEBCGMhC6RGMO4lbJ76H/7ri7nC8seq0H3+A8/d+yCWaCA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797043130;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=70VZ0/5DHJHNLvUQ+WTeiSA5ePdPWNVYDdSumdqIHjM=;
-	b=JtMhEK3kwTa0QA34IqJ6RZXrm0gkW+MsqMzMdGdbrRwwt90ZC4FMSTaf9RQ9+j9oWqxs
-	 sCDq79oHb+Ej8qtAorgcLqVh1HCORYVYaLrmaOV96Yn6cPO98T07L+FGUx3gXGTlqGyiy
-	 jjePNBlBKEQ0c/U7Vpcy2DsdIpOSqdzgBKGX+PBL1Dv53D6YMm22VhF14nr0x0LhtyKNF
-	 DZoFAd0WKRllxVmS643wNUh1IEktWSrEFeDmayabvmz3ei4E20U0zU+FwsgC6jqOuPi/1
-	 CP+EOZ8xulScxW/4qvMQ6ZYLwh/iuy/WIg2HW0S5x08nkhDkdeCrDmBPvTpdHFAtptQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Df5pnRoU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D1A4606A31A;
-	Sat, 12 Dec 2026 02:38:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Df5pnRoU
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797043129;
-	b=DOBdosYPWGlsuzJxHR9G+brchr3Mt8qPiZT8SjVJ53st9Ie+kmCrBJGelxVfRM69Tf2V
-	 ljW0/DiYhZ82DA+vjzh2Asjhoaaa5wn1le2ynYD9ItxzYFmaJJkvpOCiCkS7mGXyuN7kt
-	 0rJHcikpPjfp78fTy2fUpN3s83yqhad00z2BL6tRY51c0eBIwIiHvU1KpNL9rj0mipfGT
-	 nkZByeBqkTdYCXsSIL2CxB/9+Ai3Ate5ENRlBjBL6S78m82ChHL4pdeqC4tLpVyZmFMlK
-	 v5IEmZ5opebxHOiTsSZD60lM5AaMckpFymsMhE8PIW8bozpezJd9sxjtMjrTI1omD+A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797043129;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=70VZ0/5DHJHNLvUQ+WTeiSA5ePdPWNVYDdSumdqIHjM=;
-	b=sh3LdfIerCpfn31r+5JEF6ONyqDEwnoV2YGnzRlpy3SWgQuC3oan+sQr8bU0s0zbFs8/
-	 +Ip89PL//u9EOtl3HLa85WYVELfok399TrtrRSWkXuOlGLl9Qn4HDXj5/7zhr87qFKcMh
-	 IpbCmz5VC4wtNU8LQyAvTwRF3q5qxSzKr9NZvPSvh88f5al4vmXn0X5JvjVvsCByARKa+
-	 zMG7QZZmw/he4NfFZCCkqyBOUZh3Zi30dMT7mtGM5poauwm6Pfg+N1Oam3ZfdqUiLnrpI
-	 zag3B7yCwQa7CRnNvZUrFlMctQaMJVtOtueLCOy7ftYMkNaOV6rgJQ8U+TBPBF9ZHOA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797044428;
+	b=0jTQ4NLVhZBV4r3CGES6pYLs0LLhQHNkvOjdbHRvOERGS/IXxR/wW52qCEF6okkVtrYw
+	 NIKHlJjjX8gs0hN4rLVM+4m/6Ibd7lnXkow1M91Rw9jIyOCYSKE8/GCZtrSgRwmz90oZh
+	 8BveAwZ4G94SHzTOMvi9tcdiM9WkIUiTSzsXo5tc0wwHfagEM6NHrxMpGsVh8T6EMsh6s
+	 6xJ4DL52EkNGY95gZytLSFyhv8XSkmAK/RmA+koXeKZcc/MFpSxGr00khnepRhWndEzB6
+	 rcKMFpeI1K7N5Uf43ZrNzShEMyGwwNcyU41dp/K5/xu1JxyD94tccO1cThQU7RbAfOw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797044428;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ATjeD7LrPmR0JlxYHySIg2SieD4XvNMbywX9e0O5FU8=;
+	b=xB1wGQhBxgQ9SGNBFDmQ2zx16ecYSnK0HvG+JX7miyr8dkkiEfYdhUzsYRgC3XfxQaBE
+	 DZIObmS7ULb7BQmXKPKZpYbKHOQj2ec+wDPZwhE5XSCtsuMF+p66dup8YDHqqSHyUxlvb
+	 0JPZmdTMkgXMcOqSSQDxkedifdErBV5giMeX0CsXZGfkIB1/cs/JkKgKv0FwKUktbLawr
+	 nlxWQVCT7K1QWle6x1ZmBea3iMEuHDRl3HOikl8srB6T+zeEyxbKUsr/HaK6wgLWIF95r
+	 rEdAmTuh+9I2hbKags5er5uRZNYXNWq2n/1lJPTmJDIOKCLAS1ppMbyML0Ip26PM1EQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=hfi3J3dw;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 048871F00936;
-	Sat, 12 Dec 2026 02:38:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797043129;
-	bh=70VZ0/5DHJHNLvUQ+WTeiSA5ePdPWNVYDdSumdqIHjM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Df5pnRoUpKOCMUmSxnSq3KL34pxBfkOG8EdKYBMhOBjc9nD5EnamDnQ8L6URAGvdp
-	 xS1xqTqhQHl+aN+nv14enY/mLaqQkXVocF4m3k0Uh8wbdbeW3xdGImWKfhMTBx8dKJ
-	 wyA+jzofwY0mZMkjyiR/HDRSpScUB+sO7j5jh192hTlO8NjvwrD+xL1BNRCJBwnWlk
-	 K8TnZuEScFGUDV8LK4VOvyCrzjcKlKLQHQVKiSSg78F7EJdi+ClcZw6ZWrr/ufeGZS
-	 p6P99CtmWm7MhZkgB0Ddejx3GxJx9nvDIHmSjkGp6pnJMf442UScDCBdhsgNEIfDXc
-	 K15TWc1R5CXlA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5755952BE7;
-	Sat, 12 Dec 2026 02:38:48 +0000 (UTC)
-From: Shigeaki Asai via B4 Relay <devnull+y-asai.0816.docomonet.jp@kernel.org>
-Date: Sat, 12 Dec 2026 11:38:45 +0900
-Subject: [PATCH] media: venus: vdec: clear the last buffer flag on START
- after a seek
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00A13606A31A;
+	Sat, 12 Dec 2026 03:00:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00A13606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=hfi3J3dw
+Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 2FB545340648;
+	Sat, 12 Dec 2026 04:00:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1797044425;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=ATjeD7LrPmR0JlxYHySIg2SieD4XvNMbywX9e0O5FU8=;
+	b=hfi3J3dwRd9VNf7r6QIuQrCwL00rj+RU7eKHp5zz6cuF112zI3ILMnWVxGGlAlZrsdONNt
+	EdEViM2KOYnrIyDO9fmNWF1skca9bdYYJEzTpH8LktnNuLfS7zod017jctPnLPhBg4xr0x
+	sRasYL9vabUAyFU2X/APBYf6EykaOYc=
+Message-ID: <8333c3fb-9586-415a-a3c4-f1a5f091dc50@ixit.cz>
+Date: Sat, 12 Dec 2026 04:00:24 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,119 +60,119 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-venus-start-after-seek-v1-1-c41166fb89a5@docomonet.jp>
-X-B4-Tracking: v=1; b=H4sIALSzHGsC/yXMQQrCQAxG4auUrA04kanoVcTF2P7VKIySTEuh9
- O6Odvkt3lvIYQqnc7OQYVLXd64Iu4a6R8p3sPbVJHtpgwThCXl09pKscBoKjB14cYzhGPt4Okg
- rVOOPYdD5P75cN/t4e6Irvxut6xc+YVfMegAAAA==
-X-Change-ID: 20261212-venus-start-after-seek-55175d593262
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
- Bryan O'Donoghue <bod@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Stanimir Varbanov <stanimir.k.varbanov@gmail.com>, 
- Hans Verkuil <hverkuil@kernel.org>, 
- =?utf-8?q?Micha=C5=82_Krawczyk?= <mk@semihalf.com>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Shigeaki Asai <y-asai.0816@docomonet.jp>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797043127; l=3782;
- i=y-asai.0816@docomonet.jp; s=20261004; h=from:subject:message-id;
- bh=btHspP6bSdPrrcufqOnS+RRzVprmaGWinxWX8FA+k8k=;
- b=KpMCD1l6sq2JOd2UcKD3y9FxmHKQiaWTEDhNjA+0C68rnzpqBNod//wQmk1YbJ+y8Z2H5m4sG
- b5FKP6rdBfaA9STyzd29fMS2fFxamMh/Aa1kaBrpJ/lk704lSNXF3cF
-X-Developer-Key: i=y-asai.0816@docomonet.jp; a=ed25519;
- pk=jkd95ViSn8i/X3oPMHYG1A8mae8IOwOKGE64kzLqC5c=
-X-Endpoint-Received: by B4 Relay for y-asai.0816@docomonet.jp/20261004 with
- auth_id=1110
-X-Original-From: Shigeaki Asai <y-asai.0816@docomonet.jp>
-Reply-To: y-asai.0816@docomonet.jp
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] media: dt-bindings: mipi-ccs: Support IMX371 and
+ IMX376K
+To: Rob Herring <robh@kernel.org>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Hans Verkuil <hverkuil@kernel.org>, linux-media@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
+References: <20261123-op6-upstream-cameras-v1-0-234fb3b7bb18@ixit.cz>
+ <20261123-op6-upstream-cameras-v1-2-234fb3b7bb18@ixit.cz>
+ <20261207144249.GA4024754-robh@kernel.org>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261207144249.GA4024754-robh@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Shigeaki Asai <y-asai.0816@docomonet.jp>
+On 07/12/2026 15:42, Rob Herring wrote:
+> On Mon, Nov 23, 2026 at 02:21:47AM +0100, David Heidelberg wrote:
+>> Extend compatible list with these now supported sensors.
+>>
+>> Signed-off-by: David Heidelberg <david@ixit.cz>
+>> ---
+>>   Documentation/devicetree/bindings/media/i2c/mipi-ccs.yaml | 6 ++++++
+>>   1 file changed, 6 insertions(+)
+>>
+>> diff --git a/Documentation/devicetree/bindings/media/i2c/mipi-ccs.yaml b/Documentation/devicetree/bindings/media/i2c/mipi-ccs.yaml
+>> index 44faa2f613f37..049eaee31175a 100644
+>> --- a/Documentation/devicetree/bindings/media/i2c/mipi-ccs.yaml
+>> +++ b/Documentation/devicetree/bindings/media/i2c/mipi-ccs.yaml
+>> @@ -31,16 +31,22 @@ properties:
+>>       oneOf:
+>>         - items:
+>>             - const: mipi-ccs-1.1
+>>             - const: mipi-ccs
+>>         - items:
+>>             - const: mipi-ccs-1.0
+>>             - const: mipi-ccs
+>>         - const: nokia,smia
+>> +      - items:
+>> +          - const: sony,imx371
+>> +          - const: mipi-ccs
+>> +      - items:
+>> +          - const: sony,imx376k
+>> +          - const: mipi-ccs
+> 
+> These 2 can be 1 'items' list. Though ccs-1.x strings could be too.
 
-If you perform a full drain (receiving the "LAST" buffer) via a STOP
-command, followed by a STREAMOFF/STREAMON cycle on the input (OUTPUT)
-side, and then issue a START command, the CAPTURE queue's DQBUF operation
-will continuously return -EPIPE, resulting in no video frames being
-output.
+Sure, I'll update patch for next revision.
 
-When the "LAST" buffer is received, a last_buffer_dequeued flag is set.
-While it is the responsibility of the START command to clear this flag,
-the driver only accepts a START command when its state is STOPPED. Since
-the STREAMOFF/STREAMON sequence on the OUTPUT side causes the state to
-transition from STOPPED to SEEK and then to DECODING, the START command
-is ignored, leaving the flag set.
+> 
+> However, are these devices not 1.0 or 1.1 compliant? As these are the
 
-Ensure that the flag is cleared by the START command, provided the system
-is not currently in the middle of a drain (DRAIN state). The state
-transition logic remains unchanged - it only occurs when the system is in
-the STOPPED state.
+Well, I don't know. Sony is very open-source-focused, though I don't have any 
+datasheets, and the only person I've been able to ask for advice was, "Use the 
+exact same hardcoded sequence the Android driver uses," which, of course, isn't 
+good advice.
 
-Affected software is Kodi (which performs a full drain upon seeking,
-restarts only the OUTPUT side, and then resumes via a START command).
-This issue is not expected to occur with standalone FFmpeg or mpv, as
-they do not perform a full drain; GStreamer should follow a different
-path, as it stops both queues.
+Even with a datasheet, I assume Sony doesn't claim MIPI support officially, but 
+I would be happy if someone chimed in and convince me otherwise.
 
-Tested on a Radxa Dragon Q6A (QCS6490) with Kodi on a 7.4-rc6 kernel
-with David Heidelberg's following two commits (LibreELEC), playing H.264
-and HEVC Main10 content, including seeking and playback to the end.
-  commit 0cafce97b45d ("media: venus: vdec: signal EOS with a real buffer")
-  commit 0fe422727266 ("media: venus: vdec: Start capture after a seek that streams CAPTURE first")
+David
 
-The problem was investigated and this patch was prepared with the help
-of Claude (AI).
-
-Fixes: 50248ad9f190 ("media: venus: dec: Fix handling of the start cmd")
-Signed-off-by: Shigeaki Asai <y-asai.0816@docomonet.jp>
----
-This fix addresses a different issue than the two patches from David
-Heidelberg (0cafce97b45d and 0fe422727266) that were merged into
-media/next.
-While it involves the same function as 0cafce97b45d
-(vdec_decoder_cmd()), it modifies a different part of it; as for
-0fe422727266, it affects a completely different function.
-This fix applies cleanly on top of the media/next branch that
-already includes both of those patches.
----
- drivers/media/platform/qcom/venus/vdec.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/media/platform/qcom/venus/vdec.c b/drivers/media/platform/qcom/venus/vdec.c
-index 4b8bd5cda2db..b645e51de5a3 100644
---- a/drivers/media/platform/qcom/venus/vdec.c
-+++ b/drivers/media/platform/qcom/venus/vdec.c
-@@ -608,12 +608,20 @@ vdec_decoder_cmd(struct file *file, void *fh, struct v4l2_decoder_cmd *cmd)
- 			inst->drain_active = true;
- 		}
- 	} else if (cmd->cmd == V4L2_DEC_CMD_START &&
--		   inst->codec_state == VENUS_DEC_STATE_STOPPED) {
-+		   inst->codec_state != VENUS_DEC_STATE_DRAIN) {
-+		/*
-+		 * A completed drain leaves last_buffer_dequeued set on the
-+		 * CAPTURE queue. If OUTPUT was streamed off and on in the
-+		 * meantime (a seek), the state is no longer STOPPED, but the
-+		 * flag still has to be cleared, or every later DQBUF on
-+		 * CAPTURE fails with -EPIPE and no frame is ever returned.
-+		 */
- 		dst_vq = v4l2_m2m_get_vq(inst->fh.m2m_ctx,
- 					 V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
- 		vb2_clear_last_buffer_dequeued(dst_vq);
- 
--		inst->codec_state = VENUS_DEC_STATE_DECODING;
-+		if (inst->codec_state == VENUS_DEC_STATE_STOPPED)
-+			inst->codec_state = VENUS_DEC_STATE_DECODING;
- 	}
- 
- unlock:
-
----
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
-change-id: 20261212-venus-start-after-seek-55175d593262
-
-Best regards,
---  
-Shigeaki Asai <y-asai.0816@docomonet.jp>
-
+> 1st device specific compatibles you should say why. TBC, I'm not sure
+> why we even originally accepted the existing strings as device specific
+> ones are generally strongly preferred.
+> 
+> Rob
 
