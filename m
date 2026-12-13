@@ -1,57 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.12.242.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797156127;
-	b=b82Nlei8zTNU9VcFo7ka47XdvMcAx1kti6ep72zdcNePxu6DBfjscWp05ulcmsPbOIz/
-	 I4lFhUsFFx9RHV76O6XqK0AyWiX5HsmJs+ZHzwMPoAliGXT0iUetvp8bkn/eyhEWYV+WI
-	 sGzFdPKbv/9DuuB10eW8bSST+a0tzMtr/QTEaFUyZi58QVWwvBdBpWDHuFV4rqDwHXrJg
-	 n8nqchYEOmAL/9WpXEcxdJ7o49plNVkYgOJ+2YqoyVykbiZAnB1HyRpjhJvAWhLTcZi6c
-	 oAvxKWBA0zAp/ofB+ED/qxc/SzF0N8SHBl/FyfrDWmFaIofXRdPhFuDr9ohc4k96iHA==
+	t=1797156263;
+	b=c0GQMNvE77NUXPBMM7UjeIeL7aNHMM8O4cSwqWTWUO/X3AM7IS0ecKpRIRUWvgund9B+
+	 nXCzGIHaDELnxj8FhZt/No6DQSXFoeO83IvMPAte2Pv0bHkzLPbvvtBKot445Z9ma3+cM
+	 /U1XmYhUmlw6NuLPq58cJN7nmp2SYoWZnGE7Hiwv9HJQAdd/+7BR4P4wNSz/1xtGv27Gl
+	 zwWwgDvJvjf+tICrZtcu70rOXZRIGM/8dnz7ASuLqAdufCkfUkqsxq2i9rB6Qc7JZ1my+
+	 uzdFPhneOF9lD57arKYaSHKnpZDtnccct+TrhWxyGofkirlLu8OA16LfTVmynEQdHYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797156127;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=myakfz6C8NuZlu4iBEvQmlUaDLEY8LKhAe3TNs5j+eo=;
-	b=t/WcR95aO+5WkGeGn1aUOKBcYkvJGd68/9wqnKj1XMUuc9lgbSj3PasPDiy1Tr5E+inx
-	 dEIeGHWWk7FYO9l3RrxsV8WdY6SRQqIOX7IUyTty3Ghi27idlMsbCfWQKgIeDe20MortW
-	 +dJdTjbSTSyd8PKSuuE2I9eXen7J+S1l+gSInXiNh9IclsOr5k3RkCHZqmOTdu1/xPJze
-	 K0sHlvfQjnZeP/+CWTZT6+pk99nRN5OeqBc15mPQR+ohOsG2r8dx+i9GcPNV09XCHXixy
-	 DjXYmWts25pujXdSuWFJbcNrPnscpR/7CFJpWLzA1DLoxQ14I11z6xPE/Z98Ntktz3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797156263;
+	h=DMARC-Filter:Received:DKIM-Signature:X-ME-Helo:X-ME-Auth:X-ME-Date:
+	 X-ME-IP:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=TwbE6PuAnLp/GJVaEK0s3gtAAC6HqPCysKDFP3TPfeY=;
+	b=xyGuE0enwvi5ciQzugGekMGEyr2OSlhMOUmRA1oGr8uSpIRa8j1E9+mk7j5o5zldBN5N
+	 tbANezTWES9BX+qLtjaYwbtb7PtSCOviWoC4R0yJq1slUSFEbaQLMO2zqu3Oxc06DW4Q+
+	 Gc9/lV3D3vwASBDeYI0dz6zgVCGSY0Pnd9MfgVEA5GWmFsbdMRA/NFOV8kfdbUFUwQYAI
+	 M5TavQe73qC5F3jnX3k4s7U3Pr0Uv9x1++7kXSv5ImBizpn6UaJpouwuHyUe9mnkU7IaP
+	 8oL2Ye5j7BFIEbi2JffxwuCzUSsU0S2ZD6WXieeRB3y+6k6AryQCtpNz9HzCOjXkjkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eoaWFoSB;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=wanadoo.fr;
+	spf=pass smtp.mailfrom=wanadoo.fr;
+	dkim=pass header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=NFZLvT3o;
+	arc=none smtp.remote-ip=80.12.242.72
+Received: from smtp.smtpout.orange.fr (smtp-72.smtpout.orange.fr [80.12.242.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF854606A31D;
-	Sun, 13 Dec 2026 10:02:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF854606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D187D606A327;
+	Sun, 13 Dec 2026 10:04:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D187D606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wanadoo.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wanadoo.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eoaWFoSB
-Received: from PKU.. (unknown [61.148.245.227])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b921a38;
-	Sun, 13 Dec 2026 18:01:59 +0800 (GMT+08:00)
-From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Patrice Chotard <patrice.chotard@foss.st.com>,
-	Sean Young <sean@mess.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=NFZLvT3o
+Received: from device-42.home ([IPv6:2a01:cb10:785:b00:9f13:a1ff:dc18:901b])
+	by smtp.orange.fr with ESMTPSA
+	id cgRBxxSzyx3ghcgRBx0U35; Sun, 13 Dec 2026 11:04:13 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wanadoo.fr;
+	s=t20230301; t=1797156253;
+	bh=TwbE6PuAnLp/GJVaEK0s3gtAAC6HqPCysKDFP3TPfeY=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=NFZLvT3oOWLKwljid1WrIf3CdKkWzDaxKxTlRzKSQpzRJXXWL87GEI78b34b075E7
+	 /0+H1heD6wkUZ0ombfcAnH/9RYve1dXCUvP3GjLb6xau1neFlKymDNUoUPHR0D7S/q
+	 1Cc0073fTxPbs5nfoPXFCbK83vTBqOSwzaLqzuMqiIQXVpEbVPKryHtUaHKgXpHifd
+	 hAcCGBORS4iV0jhc3oUdtGiSwg2N8/E4RL2ygRCU2/Zp7v0+5pM9XSM1tgWhqi+rJ8
+	 AvqUp16RCsinEz4SqS7jucWqBuJ/sI2pn49aTUd1T/q1gPJMcZOVRalE2nBknpD7rD
+	 ixNzle7EHTIWA==
+X-ME-Helo: device-42.home
+X-ME-Auth: Y2hyaXN0b3BoZS5qYWlsbGV0QHdhbmFkb28uZnI=
+X-ME-Date: Sun, 13 Dec 2026 11:04:13 +0100
+X-ME-IP: 2a01:cb10:785:b00:9f13:a1ff:dc18:901b
+From: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
+To: Ming Qian <ming.qian@nxp.com>,
+	Zhou Peng <eagle.zhou@nxp.com>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Hao Jiang <haojiang@stu.pku.edu.cn>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] media: st-rc: disable the IRQ before removing the device
-Date: Sun, 13 Dec 2026 18:01:56 +0800
-Message-Id: <20261213100156.3345355-1-haojiang@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261212092811.2752848-1-haojiang@stu.pku.edu.cn>
-References: <20261212092811.2752848-1-haojiang@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org,
+	kernel-janitors@vger.kernel.org,
+	Christophe JAILLET <christophe.jaillet@wanadoo.fr>,
+	linux-media@vger.kernel.org
+Subject: [PATCH v2] media: amphion: Constify struct vpu_inst_ops
+Date: Sun, 13 Dec 2026 11:03:59 +0100
+Message-ID: <afb720c9218bc79ddd8d964e6197c9909f24ea87.1797097197.git.christophe.jaillet@wanadoo.fr>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -62,105 +72,79 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26eda240203a1kunm391d196c15010b
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGU0eVkMeTkpKH0sfTkIaTFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
-	9ITFVKS0tVSkJLS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=eoaWFoSBLG5XyOL9JgtT9sqpkKHw9jYcqTqtUy+FJfr7r04REmNqfqmFY0HTBJ8s7lTOqZWG6Lka1g7NKTdqaicXrJWUmBzDoWBl6jzmYaQ/d8yKhb9soDT+qbjzkX03myaf17uedG4oFRiMkxHX66CNzJTVIPwBOWbkBZ4iogo=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=myakfz6C8NuZlu4iBEvQmlUaDLEY8LKhAe3TNs5j+eo=;
-	h=date:mime-version:subject:message-id:from;
 
-st_rc_remove() unregisters and frees the rc device, but the interrupt
-handler requested by devm_request_irq() in st_rc_probe() is still
-installed at that point.  The devres entry that releases the IRQ is
-only handled by devres_release_all(), which runs after st_rc_remove()
-returns, so an interrupt delivered in between runs st_rc_rx_interrupt()
-against a freed struct rc_dev: ir_raw_event_handle() reads dev->raw
-from the freed object.
+'struct vpu_inst_ops' is not modified in these drivers.
 
-The window is only a few instructions wide and the driver has nothing
-that serializes the handler against the teardown, so hitting it needs
-an interrupt arriving on another CPU at exactly that moment.
+Constifying these structures moves some data to a read-only section, so
+increases overall security, especially when the structure holds some
+function pointers.
 
-A KASAN report in ir_raw_event_handle() is included below.  It was
-reproduced on 7.4-rc6 with CONFIG_KASAN=y when the platform device is
-unbound; the freed object is the struct rc_dev allocated by
-rc_allocate_device() in st_rc_probe(), and the stale field read is
-struct rc_dev.raw at offset 0x608.
+On a x86_64, with allmodconfig:
+Before:
+======
+   text	   data	    bss	    dec	    hex	filename
+  96168	  19184	     64	 115416	  1c2d8	.../media/platform/amphion/vdec.o
+  57253	  10056	    128	  67437	  1076d	.../media/platform/amphion/venc.o
 
-Stop the interrupt before the rc device is released: disable the IRQ at
-the beginning of st_rc_remove(), before dev_pm_clear_wake_irq() and
-before rc_unregister_device()/rc_free_device().  The IRQ remains
-devres-managed by devm_request_irq(), so devres_release_all() still
-releases it after remove() returns.  disable_irq() keeps
-st_rc_rx_interrupt() from being invoked and also waits for a handler
-that is already running, so the handler can no longer touch the freed
-struct rc_dev or the device registers.  No explicit free_irq() is
-needed.
+After:
+=====
+   text	   data	    bss	    dec	    hex	filename
+  96392	  18960	     64	 115416	  1c2d8	.../media/platform/amphion/vdec.o
+  57477	   9832	    128	  67437	  1076d	.../media/platform/amphion/venc.o
 
-Fixes: a2d1e1ed18db ("[media] media: st-rc: remove misuse of IRQF_NO_SUSPEND flag")
-Cc: stable@vger.kernel.org
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+Signed-off-by: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
 ---
+Compile tested only.
+
 Changes in v2:
-- Add the "[media] " prefix to the Fixes: commit title.
-- Add Cc: stable@vger.kernel.org as flagged by Media CI.
-- No functional change.
+  - Shorten paths in the 'size' output to please checkpatch and patchwork
 
-Tested in QEMU on Linux 7.4-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
-CONFIG_LOCKDEP=y): without the patch the KASAN report below appears on
-3/3 runs; with the patch applied to the same kernel and the same steps
-the interrupt is still delivered into the teardown window and no KASAN
-report appears in 1/1 run.  The remove() window was widened with a
-kretprobe in the test environment only; the driver source and the module
-under test were not changed.
-The same report reproduces on current mainline (07aa4b02beee).
-A reproducer is available privately on request.
+v1: https://lore.kernel.org/lkml/61bc20c9258bca9ddd8d964e6197c9939f21ea87.1797097197.git.christophe.jaillet@wanadoo.fr/
+---
+ drivers/media/platform/amphion/vdec.c | 2 +-
+ drivers/media/platform/amphion/venc.c | 2 +-
+ drivers/media/platform/amphion/vpu.h  | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-[    9.066364] BUG: KASAN: slab-use-after-free in ir_raw_event_handle+0x14/0x40
-[    9.066370] Read of size 8 at addr ffff88800be5d608 by task reproducer/80
-[    9.066385] Call Trace:
-[    9.066386]  <TASK>
-[    9.066426]  ir_raw_event_handle+0x14/0x40
-[    9.066430]  st_rc_rx_interrupt+0x22c/0x310 [st_rc]
-[    9.066449]  __handle_irq_event_percpu+0x110/0x430
-[    9.066466]  handle_irq_event+0x54/0xc0
-[    9.066470]  handle_simple_irq+0xda/0x100
-[    9.066474]  handle_irq_desc+0x5b/0x70
-[    9.066527] Allocated by task 82:
-[    9.066543]  rc_allocate_device+0x2c/0x200
-[    9.066546]  st_rc_probe+0xaf/0x4f0 [st_rc]
-[    9.066604] Freed by task 94:
-[    9.066618]  kfree+0x31f/0x500
-[    9.066622]  device_release+0x70/0x100
-[    9.066626]  kobject_put+0xad/0x120
-[    9.066630]  rc_free_device+0x68/0x80
-[    9.066632]  device_release_driver_internal+0x21b/0x2e0
-[    9.066636]  unbind_store+0xac/0xb0
-[    9.066660] The buggy address belongs to the object at ffff88800be5d000
-[    9.066660]  which belongs to the cache kmalloc-2k of size 2048
-[    9.066662] The buggy address is located 1544 bytes inside of
-[    9.066662]  freed 2048-byte region [ffff88800be5d000, ffff88800be5d800)
-
- drivers/media/rc/st_rc.c |    3 +++
- 1 file changed, 3 insertions(+)
-diff --git a/drivers/media/rc/st_rc.c b/drivers/media/rc/st_rc.c
-index 211e06e74..ffefcc0c6 100644
---- a/drivers/media/rc/st_rc.c
-+++ b/drivers/media/rc/st_rc.c
-@@ -199,6 +199,9 @@ static void st_rc_remove(struct platform_device *pdev)
- {
- 	struct st_rc_device *rc_dev = platform_get_drvdata(pdev);
+diff --git a/drivers/media/platform/amphion/vdec.c b/drivers/media/platform/amphion/vdec.c
+index 75808482d090..1d8c2da58c5d 100644
+--- a/drivers/media/platform/amphion/vdec.c
++++ b/drivers/media/platform/amphion/vdec.c
+@@ -1878,7 +1878,7 @@ static int vdec_get_debug_info(struct vpu_inst *inst, char *str, u32 size, u32 i
+ 	return num;
+ }
  
-+	if (rc_dev->irq > 0)
-+		disable_irq(rc_dev->irq);
-+
- 	dev_pm_clear_wake_irq(&pdev->dev);
- 	device_init_wakeup(&pdev->dev, false);
- 	clk_disable_unprepare(rc_dev->sys_clock);
+-static struct vpu_inst_ops vdec_inst_ops = {
++static const struct vpu_inst_ops vdec_inst_ops = {
+ 	.ctrl_init = vdec_ctrl_init,
+ 	.check_ready = vdec_check_ready,
+ 	.buf_done = vdec_buf_done,
+diff --git a/drivers/media/platform/amphion/venc.c b/drivers/media/platform/amphion/venc.c
+index 2ba4ae20f829..8b89d1ff76e4 100644
+--- a/drivers/media/platform/amphion/venc.c
++++ b/drivers/media/platform/amphion/venc.c
+@@ -1242,7 +1242,7 @@ static int venc_get_debug_info(struct vpu_inst *inst, char *str, u32 size, u32 i
+ 	return num;
+ }
+ 
+-static struct vpu_inst_ops venc_inst_ops = {
++static const struct vpu_inst_ops venc_inst_ops = {
+ 	.ctrl_init = venc_ctrl_init,
+ 	.check_ready = venc_check_ready,
+ 	.input_done = venc_input_done,
+diff --git a/drivers/media/platform/amphion/vpu.h b/drivers/media/platform/amphion/vpu.h
+index bfd171a3ded4..780fe9251599 100644
+--- a/drivers/media/platform/amphion/vpu.h
++++ b/drivers/media/platform/amphion/vpu.h
+@@ -256,7 +256,7 @@ struct vpu_inst {
+ 	unsigned long cmd_seq;
+ 	atomic_long_t last_response_cmd;
+ 
+-	struct vpu_inst_ops *ops;
++	const struct vpu_inst_ops *ops;
+ 	const struct vpu_format *formats;
+ 	struct vpu_format out_format;
+ 	struct vpu_format cap_format;
 -- 
-2.34.1
+2.56.1
+
