@@ -1,109 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797144117;
-	b=EZdOWDZs6JMJpCEqY+hnVbPzxPhxl7W8q1wwW1UvQ8yQ010W9rvMUAb/zbciTJSHZT12
-	 UAFng1VptZZs+BcVzIcon9Jlt/i0TciE2P2CKz7hVgGX0UCozbJ8fDkF4ew32i5JM9vCZ
-	 ujnwshT2fuhwiqfrHKHcxBBOkS6gZRnq1sjRTcXN50mG40qHI5pdjnnyDRXUFL6+OokAp
-	 fuNZag6yXivYXHD+WR5ng6qMUIjLjRDIxec8fhZnw+crH1pDY3+SpngAT53hvmD9r2cAR
-	 PCMVOBMLof5UHnGbgtB4gb/Vsn+4n2qlNOZUDDsTDEEuz6FHtRII053z7Vqi4KsHikQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797144117;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=wQe0p+ZZnbFstJcxRz+A45n6/J29+3Zj8tmhIlPY7js=;
-	b=lHEJ1jwoAij5fr9iW/0JqTXg3FoD0xBm951S8GOhlxRleDWH7+23NPbW6Bs+OLXxLtTu
-	 eNqqiNqBntYzSKYC50sIBeap+zOW58CQrbLdix4p3ihfxnP8VNQ5zrwT3g8XnxJghxQAq
-	 kc9VZk2JcXhy4QUa2Sl6Ypam2dj9DmTeDc3atMPjX6/1Qz3DcB4umrsYnx7NM9vYWS2cw
-	 rHhszeFLkVtgnHvqITDu2sHhsByTi2JC+NKoDJlu/iCGcvYlwO6Tp5UXuFPLJsQaBQnvs
-	 stVNRAJqN4SrrawzcjgL52lxP5OLnKbOJ1ody4UFFt60QLNDrNuocNhUZdYtI1tPg7Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b="R/7oKF8c";
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797144335;
+	b=Kg+S3JbR3WDhjR8AHvw6t3zYVHNHG1h5dgNa8hjqxSXifvNiro0RCngeFcnNJbJIRXs0
+	 AVeQzjdp5o8tU4e2UPWTf8jGahVnTb/66zz30S9XHqDdH1O3khZNnPS6CYUFgMFneIcBG
+	 JOIJ/RyjNmfH0JNXNdsDBPXp0RGkGzNcvQRgcWUWbOImljKQLx1TnHo07C6b1cw/cYODW
+	 Dl6M8kjDe4jQoAMLNaD/j+Id64NuZrHhtjvE2xEG5G3bb2BM6YFGJZay88aAOHQbjkfic
+	 ttIP2XNFIhmnCTBMivoNgoNcJaLdcSA1gPzePNs3HFlREEX8r/eUnNyVCnuYUPcj6lQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797144335;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=5oKv53pDu0B40xrI1JmWXcflB2bWdJyC5R4q2ZZ41Zs=;
+	b=d0Zdljtj1WqQju0ujAGp/PaHcL8LFdtAMek/ypeLLFkuvl9ZzgiiQaIVFfIK2LCr5UFV
+	 UNSnQe0r3FIHtbp6iu/rihDlZUykHt9vRrcqH0EHw9781g7xtWG0+dkYJRhX8SZgreHoS
+	 C+pS0RSlOoLXB1yjsAajT6PPGpLTv3x7h7mC6HHtvjqh7WZfadyUQ1FwA/Z/T7m3DpWON
+	 9R2xI82RZRhd5g7I+VSlF8m1ZmQNl5/2lDv7GHFVFcP8AskLzqTtH+WLzq4BY7lUiIzSv
+	 KFhMD8oRxqOSZVgDUTfU6WFvOJMuzx6bvV4mAYcZn7LYQbpyYp/os8zjt0X6G27Xmvw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EmM8JDf3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45245606A31D;
+	Sun, 13 Dec 2026 06:45:35 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EmM8JDf3
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797144334;
+	b=wssv36q5B1bpK1OT30eYSThE0sFGgAeZKRydIPZFXRdTcVqz9Z8GbsH7AqyKh9nmj20M
+	 FSn/i3IAcHG848iz6fn+E+NvSfhBKWo6/UF5828CrZKCGwHh7XwgCK05UECCIVnLtddmx
+	 55bhspVKcnEm6H926AT0d7924Thy7+7kTZ8Y+EqfvNPfvu0p2HGFqDVtrinPsmlRSY8qY
+	 hH9XSl8r/+6t6EZqoLxVbl5Ki+re03ATIzHEKsuhhE3uTs2k0zU3OPVkQiGwEtpfxR1bD
+	 pfHIomnVJnfI6f2P3dAuxlJY3M74WLjKpWPP/48P+DWNPXqRzVahVa78Bv4KWLKOtwQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797144334;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=5oKv53pDu0B40xrI1JmWXcflB2bWdJyC5R4q2ZZ41Zs=;
+	b=k9h4lWNL7c7Lv5XGSKXCTko93w7LBTSu/zYpmhHGKhAuzQ/pSGazUrhnJ789phHlSSHi
+	 MCM2HLfvUARcjWyK3KHbd4u3Edl2jN8MqB6t83Yu2Zeeq9izWfqafMdcQE+WuAnIoe+IZ
+	 icYCgW3YWCTrKjU5KRPMZu8qpp1YDdrmNUIWndTPfhfinzzZ3mFXyjOhIzmJvszkcvkYv
+	 pOEFGuI3uxm5eTu7na5kL+rT8qe4xRtTRLAX6SVxTjbY5GyS7IwTdOkxsbF5sGdXNcbu3
+	 9/OF5yDpDDVFWJPc71ut2Lo8rIS51LxtL2QSaQE9I4KCXVYO8jgHx9x+dg62UuKNn+Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8292606A327
-	for <linux-media@vger.kernel.org>; Sun, 13 Dec 2026 06:41:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8292606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=R/7oKF8c
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 8801640E00DC;
-	Sun, 13 Dec 2026 06:41:48 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id EXJFmNiEDy-u; Sun, 13 Dec 2026 06:41:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797144105; bh=wQe0p+ZZnbFstJcxRz+A45n6/J29+3Zj8tmhIlPY7js=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=R/7oKF8cS1RtfsSucgLu4JvzuxPEkP1OrVly/N+d0UteagGWsaoe8mW6zSLJFZO0F
-	 pIV6R152QxAoDod3Ao6Zf3knZJOZW2oeGRBjJ8KQP6u6gkTwWJk5risIM7OlgLaq+8
-	 nsla4Vi35aIRMgAMZYiquyvp3Z5N13qh6NR/QKtVw45tEgPBEqsPIA32NIKLOMSoc8
-	 92KIMX/IMszYOYD9nAyJcqZUDWSxn+Dxg+h0cHhquUmLO50Lq7gE3hEobOkxFFnJVV
-	 lDtagrV1OfHF9w6pz1VulJAdF43MFxc3b1nKqVokqdkIM/j4ZvQKdZczkxuwTAD1m0
-	 qqfENw+50dvZ/bPTR2nnqebnv5mWz5sN78kFx9eheVSGKx/I8KpvKxmwu0RGRa/qUC
-	 /bFeIaglP4n/RpB/ASV4am0SJo3rHEHQD8z1qI/MxBoDgEOKWhL06LKMTphXxXjX1h
-	 VXljA/uw3PZ44kF1AZBMmFZyqIfx9dMxeS5l1lciWtD4rFuxRJCMV8bFuvj30d4au2
-	 B1gXGQwoxR1CcqBRBwbsz03wsQFImLAVJKhajE6vNeXH73srYaZs74hlUI71iFcSc2
-	 OJzqmGvEGw6Dv5IcweQ7SFLHOLuqXHYJrx7Pqkl6lAlNjHNqqUCv3Aix5J6b+zLIDS
-	 abdQehNnL2VtfX8qrXXpjpIc=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 618AB40E00B8;
-	Sun, 13 Dec 2026 06:41:02 +0000 (UTC)
-Date: Sat, 12 Dec 2026 22:40:59 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
- decryption transitions
-Message-ID: <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <20261202095446.2029567-8-aneesh.kumar@kernel.org>
- <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
- <yq5a1p7qud3z.fsf@kernel.org>
- <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
- <yq5acxr5ra33.fsf@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id 64D471F00936;
+	Sun, 13 Dec 2026 06:45:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797144334;
+	bh=5oKv53pDu0B40xrI1JmWXcflB2bWdJyC5R4q2ZZ41Zs=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=EmM8JDf351H3I2p36doIRhcaWgtFrkDgBNn3PvM1uMdeWyjLUf38hfF6WCfuxWdU9
+	 MTAVFXIkG1aWpdYrWBbi98+SSxU74V9zt0YO9ukXEbJuWVAIZS7vc3e3q44vN7nz3g
+	 hzVqhKyIi4COCugEKywbVGN8Vu9YhmLXX+h+1wnSoXS0lIyCZWY/HYh4cQJfKpgw9V
+	 2SFIitEcszdaeg/t/epvZEHKQ0McyqCFcb5xT9Ex682IbTIV8TbMITFQIbIENJzIsT
+	 QildLxilMcFqQ0AJtMHf9eKw1pqrxPgBGVsdiPjoa771PKMufg+E4uMWFRXqv931su
+	 j2A87AbQZXhpw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BD69A5323D;
+	Sun, 13 Dec 2026 06:45:33 +0000 (UTC)
+From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
+Subject: [PATCH 0/3] media: venus: fix three out-of-bounds accesses
+Date: Sun, 13 Dec 2026 14:45:32 +0800
+Message-Id: <20261213-venus-bounds-v1-0-3e2c1921ffad@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -113,29 +83,61 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <yq5acxr5ra33.fsf@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAw/HmsC/1WMywrCMBBFf6XM2oFmoEX8FXGRpLc2LqaSMUUo/
+ XcTXbk893F2MuQEo0u3U8aWLK1awZ06iovXOzhNlUl6GZ044Q1ajMNadDLGuccgMoyz81Qvz4w
+ 5vb+66+3HVsID8dUcbRG8gUP2GpcW/dlaR8fxAV/Z7JCUAAAA
+X-Change-ID: 20261212-venus-bounds-e80e52256f1a
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Bryan O'Donoghue <bod@kernel.org>
+Cc: Maoyi Xie <maoyixie.tju@gmail.com>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Stanimir Varbanov <stanimir.k.varbanov@gmail.com>, 
+ Praveen Kakkolangara <praveen.kakkolangara@aumovio.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ linux-media@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797144332; l=1175;
+ i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
+ bh=V4PhEH/ht63f0ag3rtCUIRFZIxcofaPvL4KCYwWstQU=;
+ b=MP2jxlCHY34iZSR5D/rueLfQf1egdAuU/3TXFG/a3LKb2uWOcYQqzUztuHYfGtBh/KXz7o8VU
+ fRLrYGBwaMMD0bRH0EyN6uXQcydKOyorwpFbOhF0qdymoasDBWmXbk+
+X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
+ pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
+X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
+ auth_id=1755
+X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
+Reply-To: maoyixie.tju@gmail.com
 
-On Sun, Dec 13, 2026 at 11:33:28AM +0530, Aneesh Kumar K.V wrote:
-> The followup discussion suggsted always zeroing in the backend as the
-> simpler approach, with a separate API for content-preserving sharing if
-> needed.
+These patches fix three out-of-bounds accesses that data from the
+firmware can cause. Patches 1 and 2 close gaps in checks the driver
+already has. Patch 3 is hardening against a count that no firmware is
+known to send. The patches are independent.
 
-What about those who do not have to or do not need to or want to pay the perf
-cost of zeroing memory?
+Found with a CodeQL-based static analysis tool that we are developing.
+Each case was reproduced in a userspace harness under sanitizers. Not
+tested on hardware. Compile-tested with W=1 on next-20261211.
 
-We don't shove mandatory and unnecessary perf overhead down the throat of
-callers no matter how much you talk procedurals here.
+I used an LLM to help write the harnesses and these patches.
 
-Yes, it should be a very simple explanation why you absolutely must clear
-decrypted memory unconditionally. However, all I have received are some
-handwavy pointers to some threads...
+---
+Maoyi Xie (3):
+      media: venus: hfi: cap the SFR message to the data area
+      media: venus: hfi_parser: check counts against the remaining bytes
+      media: venus: pm_helpers: bound the payload loop by the array size
 
-So NAK.
+ drivers/media/platform/qcom/venus/hfi_parser.c | 36 ++++++++++++++++++++------
+ drivers/media/platform/qcom/venus/hfi_venus.c  |  4 +--
+ drivers/media/platform/qcom/venus/pm_helpers.c |  3 ++-
+ 3 files changed, 32 insertions(+), 11 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261212-venus-bounds-e80e52256f1a
 
+Best regards,
 -- 
-Regards/Gruss,
-    Boris.
+Maoyi Xie <maoyixie.tju@gmail.com>
 
-https://people.kernel.org/tglx/notes-about-netiquette
+
