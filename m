@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797150097;
-	b=HdqKInCQjQBln4E+1H5EFHuUubmsnVDf/bgtSSWkUKajNbweZw+FusIXL+Rbwd823/+J
-	 31du4SGzUeZ8I3OAe6x1cIe6ztnS0Og9V7dCQJRvMDed+E8acXvx8qvWSNjOMkk8MJTHf
-	 O9xMlswCFH1vKl2PHQJtIqYo2Lh6Kjtr2XMtP6AbL2prd79B7/jUIFtZqWWiti9dTTNwm
-	 KbWoy4S3LrmGYuG81PEFfVlUPiCyvsLlFg56kOb/JJNEk30tSn8A7jeII48EplIkqGdim
-	 cp7Ho/RL3wXEQyxhqlsXYVKR7hl3/AqGjz2uTTxvPJm8qqi6KanjcuHU599E5s0XC7g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150097;
-	h=DMARC-Filter:Received:From:To:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=r+/LDVC5lx4IPP7vN1JAIMIGO6nhZsO48icSmPja3fY=;
-	b=jMeFEEPBCmRrWHvWf2v+DJ0ocDADd21D+ntQjYgDNIaj6iZxWRLQQl3gSDywtGP0Lvjp
-	 QDHPV5wDZ34GpeomfEXcLz6zg3ab1yTHxAPX6Vk5xegpV3Pxly6G/Y/v0irO30uNZbUXH
-	 vWujs6lSsixLIV4Q2BqNXBTtSCdrWdsefdM83/Hem5TVv3Sd4jkvoiU1PAL5R/WNmgT3R
-	 QUvTPzVR+yNY5y0HyD+pCstWCeSU6b7X09wuY1EKY1zNAoM8dg2FxW0chL7WusoPLMtyY
-	 9F7Rl2A5uF+d53lY0Heqb/Iv//OXQ248F4KT1Xh5moM42CfdSu2u+hIY4MiIiytUMMg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=I6Gt4cps;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797150788;
+	b=mtdJbhzwXlAookTxrk3Oba+PuMc7EPbEqOieN4oVNEWsrjlDwFr+xFyffVASth+5y+ZS
+	 NvcVQmwSNyCGUhldNNlkYNJylSaPrkkT2xa1gKuwnCf92Egs5JFti9cLlga8Vr8Bs2MZp
+	 1zylYsZE/fbNdOrjCTfGUiJe/oMQD3PfS9TEAU5VZkUGGU3PD32Rd9Ckp8HltiL3Kr8QK
+	 rgmbImd707PVYgCCdihamLRUu8ic5tM5+fMR2rbbxezmV/3/7IxPrLiajMdRHNChvKZHg
+	 IZvE7hTIreDGQEmse0vaFpl50wBUNf5L8ZGxN9fVD/W0cJt7cP/G9ghGUob0T+mfizw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150788;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SjmedTCE1l9hjZxTuoFJhmJAXxB7KEcLvuf951H+kKc=;
+	b=PTdW9mBeKktQBLd4XeXpxcRRC08CDA5/WqxIjr+krWFOzJyBVDQkA8NaB3C9uEOcXZPR
+	 Kmt2u5t4iEGGbnzb8IrNjAK0WJpdejwiVKSEU+3FlcO6d7ijBEm6W8yrKVkFU5eUw8YDZ
+	 hw/6wiIgHHeyQhJIr2gYpXVgNofh5LpnJ7YyHTm/btcdwYkzIw45gCrno83D2CmKHt/Qy
+	 f2mOS9XTjlPC6Gcc85JC+8OpIqkR2Dgybtcn06FE1NR4ykCYArNL9sUulsolE2IQD4uqR
+	 KyIAAmwTKuUNH/kFpqcuXD5LRS9TLIvHnaLlDiTrh7RwnlpZs7javFJHXzqb0OEqqog==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b4FZuPEv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B700D60A3806;
+	Sun, 13 Dec 2026 08:33:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b4FZuPEv
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797150788;
+	b=LILPrK0btATcvOIAsA1dd5m6Syg8YQBKgIcSV1Xs19pzyX2OF5KrOMvv9HSY3fknAixW
+	 6LZ/RDBVqtYWmjWIXU/Yv93r72N9cjTFVtJH+5CmlnsWA0zx2unSFvNbLu10tezrAyYIX
+	 nF81pKUYz0kBKbC4sED9YP+RSiidm7izXWBE5IH7yddwikQQSu9RF4ELzsqF/QcZqx46m
+	 P2Izkh5OCDtqD7oMj+KW102brvEd7nmzGT1xfAGvFnxVbPbJtL1ZoysZ55HWevRf2NEkp
+	 mRWTPlIVmzAMQqRFIDVVVx4sDEv3jaiCvjv21OTmqPWEOs8HqjLW+Tn7O/PAwKau8lg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797150788;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SjmedTCE1l9hjZxTuoFJhmJAXxB7KEcLvuf951H+kKc=;
+	b=kHP1CMwV0rFrLx9+F0POy3Gz2NZQ7eOicdEAnJB9nuhMoztRm0o3BOSsl5FSbkAGzzwF
+	 4gQvwyUREz4NHZVgah4uO0WzgIie8GLntwdCPlGhO9LF9o7NQbcedNIOEkTV0PtUB4nqr
+	 kMRyxMtsMRkSgPDupiwnzjWO9VWwr5i7IxHTGV0JQ/nPW8TjfQ256tUhQPF+J2s7LXh3U
+	 M53KB2X6Y6HkZtCfLoht3g4rBHr5pIJXm01Tl3Z6ee37yO5uXbiHVRlXgEgyWbeRo2Q/C
+	 SRba65Xi+8AxckEAlkBQkX441s5awTr3d2Uf91OPzBIjISiA0QjskaXQnNnLm5PNPHg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55B51606A685;
-	Sun, 13 Dec 2026 08:21:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55B51606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=I6Gt4cps
-Received: from LSSP.. (unknown [IPV6:2001:da8:7001:22:fccc:93e3:ece6:15e4])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b8445aa;
-	Sun, 13 Dec 2026 16:21:32 +0800 (GMT+08:00)
-From: Guanxin Li <202635561@mail.sdu.edu.cn>
-To: Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Guanxin Li <202635561@mail.sdu.edu.cn>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-staging@lists.linux.dev
-Subject: [PATCH] media: atomisp: Fix scaler descriptor leaks on setup failure
-Date: Sun, 13 Dec 2026 16:21:29 +0800
-Message-ID: <20261213082129.1503588-1-202635561@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id BF6FD1F01574;
+	Sun, 13 Dec 2026 08:33:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797150788;
+	bh=SjmedTCE1l9hjZxTuoFJhmJAXxB7KEcLvuf951H+kKc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=b4FZuPEvi3TF/7/+Vb8ZaL8Z+8Gsgxwsx+hBHOcrSR6eyDhrdaJNcL9gIhkQuEIxW
+	 +v7hDT+/ivD3JSOBtG2j8V/XIMff3ZrDQcn89emZv327wAyM19T0ONwCX8xSL8mgww
+	 3AayEdLKuFsbtMIJE7F2g0u1lkLGiyEj8S0c3FZJ2P5MeC84W74B2P41vOba6U8kXb
+	 /mSFIH4pGVz9zpyl+3TBtAZpXrTYg329yIVPvAqfggurWX0K2/YaM9QPD0suc6X8jV
+	 oYTWt87ATPRD6Y7pQL4GAbLOXF6PE8YHSU9YsRdofxb4W9kRoUqFZxby0jqwps7wEm
+	 Ih4WSppwUOsEQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4BFF45329C;
+	Sun, 13 Dec 2026 08:33:07 +0000 (UTC)
+From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
+Date: Sun, 13 Dec 2026 14:03:06 +0530
+Subject: [PATCH 1/2] media: i2c: hi846: Don't write controls when runtime
+ PM fails
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -59,98 +83,64 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26e7e2bb203a1kunm200eae8714b000
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGU1PVhgaSE8fTk5LHxkeSlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJS0tKQR8aQ0FMS0tKQUlJQR0YGBhBQkgeSEEeGB5NQUpOHk
-	9ZV1kWGg8SFR0UWUFZT0tIVUpLSUhOQ0NVSktLVUtZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=I6Gt4cps3e0qZXwgxZC4xRwz3iXTEGPMWUc/YOxRjsbO0MZjidCXWLzLQVPBkg6zKVh/KXSSU2Z+6Xaw6n4NziAc7qPz8HYCF8Xx96JkojkKtroJgd+C1Qk8pLz14v1RtNfruZWKn42gP6fgOR21iT4QtgI2yfOQnBtcjQbsjHA=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=r+/LDVC5lx4IPP7vN1JAIMIGO6nhZsO48icSmPja3fY=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-aries-hi846-v1-1-77c9ee8d1cca@yahoo.com>
+References: <20261213-aries-hi846-v1-0-77c9ee8d1cca@yahoo.com>
+In-Reply-To: <20261213-aries-hi846-v1-0-77c9ee8d1cca@yahoo.com>
+To: Martin Kepplinger-Novakovic <martink@posteo.de>, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Hans Verkuil <hverkuil@kernel.org>, 
+ Martin Kepplinger <martin.kepplinger@puri.sm>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150785; l=980;
+ i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
+ bh=aGG8yqW1OYCqsuWBxBBeh7jzprgWxJ+xTr32bYJ3YoI=;
+ b=y30KVxzyswsCeTvSsEfHSYSq0ULhBTKdbsq82oqr3Jf9/XuOieB1viwT59Gh32olvy9U3SA4G
+ zHatl1LNqI6BgyY6R2PQHn9oQ2+ACsoHtTqmPULknrn3XBG4TNUsPho
+X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
+ pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
+X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
+ with auth_id=1303
+X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Reply-To: venkat.yadlapati@yahoo.com
+Content-Transfer-Encoding: 7bit
 
-The single-output scaler descriptor owns five arrays. If an allocation
-fails, the constructor leaks the arrays it has already allocated. After
-successful construction, load_video_binaries() and load_primary_binaries()
-also leak the descriptor's arrays if a scaler allocation or binary lookup
-fails.
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Destroy the partial descriptor on construction failure and the complete
-descriptor on the affected error paths in both callers. Clear
-num_yuv_scaler when the capture scaler binary array allocation fails so
-that unload_capture_binaries() does not index a NULL array.
+When pm_runtime_get_if_in_use() returns an error other than -EAGAIN,
+such as -EINVAL when runtime PM is disabled, the control is still
+written to the sensor and the usage count is then dropped without having
+been taken.
 
-Fixes: ad85094b293e ("Revert "media: staging: atomisp: Remove driver"")
-Signed-off-by: Guanxin Li <202635561@mail.sdu.edu.cn>
+Return the error instead.
+
+Fixes: 04fc06f6dc15 ("media: hi846: fix usage of pm_runtime_get_if_in_use()")
+Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/staging/media/atomisp/pci/sh_css.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/media/i2c/hi846.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/staging/media/atomisp/pci/sh_css.c b/drivers/staging/media/atomisp/pci/sh_css.c
-index 4a182dc384ca..164070532146 100644
---- a/drivers/staging/media/atomisp/pci/sh_css.c
-+++ b/drivers/staging/media/atomisp/pci/sh_css.c
-@@ -4535,12 +4535,14 @@ static int load_video_binaries(struct ia_css_pipe *pipe)
- 		if (!mycs->yuv_scaler_binary) {
- 			mycs->num_yuv_scaler = 0;
- 			err = -ENOMEM;
-+			ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
- 			return err;
- 		}
- 		mycs->is_output_stage = kzalloc_objs(bool,
- 						     cas_scaler_descr.num_stage);
- 		if (!mycs->is_output_stage) {
- 			err = -ENOMEM;
-+			ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
- 			return err;
- 		}
- 		for (i = 0; i < cas_scaler_descr.num_stage; i++) {
-@@ -4557,6 +4559,7 @@ static int load_video_binaries(struct ia_css_pipe *pipe)
- 			if (err) {
- 				kfree(mycs->is_output_stage);
- 				mycs->is_output_stage = NULL;
-+				ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
- 				return err;
- 			}
- 		}
-@@ -5111,7 +5114,9 @@ static int load_primary_binaries(
- 		mycs->yuv_scaler_binary = kzalloc_objs(struct ia_css_binary,
- 						       cas_scaler_descr.num_stage);
- 		if (!mycs->yuv_scaler_binary) {
-+			mycs->num_yuv_scaler = 0;
- 			err = -ENOMEM;
-+			ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
- 			IA_CSS_LEAVE_ERR_PRIVATE(err);
- 			return err;
- 		}
-@@ -5119,6 +5124,7 @@ static int load_primary_binaries(
- 						     cas_scaler_descr.num_stage);
- 		if (!mycs->is_output_stage) {
- 			err = -ENOMEM;
-+			ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
- 			IA_CSS_LEAVE_ERR_PRIVATE(err);
- 			return err;
- 		}
-@@ -5134,6 +5140,7 @@ static int load_primary_binaries(
- 			err = ia_css_binary_find(&yuv_scaler_descr,
- 						 &mycs->yuv_scaler_binary[i]);
- 			if (err) {
-+				ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
- 				IA_CSS_LEAVE_ERR_PRIVATE(err);
- 				return err;
- 			}
-@@ -5898,6 +5905,9 @@ static int ia_css_pipe_create_cas_scaler_desc_single_output(
- 		tmp_in_info = descr->internal_out_info[i];
+diff --git a/drivers/media/i2c/hi846.c b/drivers/media/i2c/hi846.c
+index 7ca899c80bfc..e11891ba3e98 100644
+--- a/drivers/media/i2c/hi846.c
++++ b/drivers/media/i2c/hi846.c
+@@ -1354,8 +1354,9 @@ static int hi846_set_ctrl(struct v4l2_ctrl *ctrl)
  	}
- ERR:
-+	if (err)
-+		ia_css_pipe_destroy_cas_scaler_desc(descr);
-+
- 	ia_css_debug_dtrace(IA_CSS_DEBUG_TRACE_PRIVATE,
- 			    "ia_css_pipe_create_cas_scaler_desc() leave, err=%d\n",
- 			    err);
+ 
+ 	ret = pm_runtime_get_if_in_use(&client->dev);
+-	if (!ret || ret == -EAGAIN)
+-		return 0;
++	if (ret <= 0)
++		return ret == -EAGAIN ? 0 : ret;
++	ret = 0;
+ 
+ 	switch (ctrl->id) {
+ 	case V4L2_CID_ANALOGUE_GAIN:
+
 -- 
-2.43.0
+2.56.1
+
 
