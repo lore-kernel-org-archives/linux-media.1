@@ -1,63 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797143337;
-	b=ZFdzsNtf0Kgk5sbpOs/xUgpOpVH9zDsMQxK4TnIdvElIpA1rWnlrQXegLXvP819l5xAE
-	 s8OoB682Oeh2iJB0HxEyvlRyO9MVbuWq1le2QdzXL+mygVC7zo3OsV5MuzbljPXoi9bEV
-	 0IezvBvmW4uNDkPRQl2zX9cIukN3tae2UcQw5HKE8ib5M/Ti3wcZsCnIJ4FFNutlcCJ7a
-	 TDgw8K+1hT8cA9/fBnLlyrrI/3NAhsVDwsvOoa//x0mCIbwGXZyZdV0AI2vjRi1d0bE0D
-	 dWUg9T4v6FpEw4xnRWDjbwbm/He1Ar5sbTKI9AM9s2+BNox50jTQKLUd3xGMvgE6fxQ==
+	t=1797144117;
+	b=EZdOWDZs6JMJpCEqY+hnVbPzxPhxl7W8q1wwW1UvQ8yQ010W9rvMUAb/zbciTJSHZT12
+	 UAFng1VptZZs+BcVzIcon9Jlt/i0TciE2P2CKz7hVgGX0UCozbJ8fDkF4ew32i5JM9vCZ
+	 ujnwshT2fuhwiqfrHKHcxBBOkS6gZRnq1sjRTcXN50mG40qHI5pdjnnyDRXUFL6+OokAp
+	 fuNZag6yXivYXHD+WR5ng6qMUIjLjRDIxec8fhZnw+crH1pDY3+SpngAT53hvmD9r2cAR
+	 PCMVOBMLof5UHnGbgtB4gb/Vsn+4n2qlNOZUDDsTDEEuz6FHtRII053z7Vqi4KsHikQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797143337;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:From:To:Cc:Subject:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version;
-	bh=M7vYJMpOnYe2sq7mCZFI9oR6KSLV/24SSwfpvhmKtKM=;
-	b=sF6/VNVt1a+KPkcur7NbSDVA/9JNaQqbclX9708WlqVFNOpCL3XOzkmco5tEVCJ3kq8O
-	 FQV2eo6iQxPlKtnnJcEw4iuGeBtyrui+NjBsWZZeRVmnUHkluqPjaH0QzZUDbSk92l8Z+
-	 TjLQH5fP67tbguudyiibE4iUDf/Xog2T3wZxBIw7XCMUWnf5VCadkG8EfwV/8k+fAlR9W
-	 TZeKYXUo8DdSKMvDbO5LRryGDaT7gMrd6YwqePgFNcJM3ZLCeXg+VL3e1hatOdwH9Z/Bu
-	 ZQ3RDggSr6oxGdmUf2BGwmBR86DPqKzijH3qaLcswJmmK9iNdm1c+Ugcb10IrjIKTfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797144117;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=wQe0p+ZZnbFstJcxRz+A45n6/J29+3Zj8tmhIlPY7js=;
+	b=lHEJ1jwoAij5fr9iW/0JqTXg3FoD0xBm951S8GOhlxRleDWH7+23NPbW6Bs+OLXxLtTu
+	 eNqqiNqBntYzSKYC50sIBeap+zOW58CQrbLdix4p3ihfxnP8VNQ5zrwT3g8XnxJghxQAq
+	 kc9VZk2JcXhy4QUa2Sl6Ypam2dj9DmTeDc3atMPjX6/1Qz3DcB4umrsYnx7NM9vYWS2cw
+	 rHhszeFLkVtgnHvqITDu2sHhsByTi2JC+NKoDJlu/iCGcvYlwO6Tp5UXuFPLJsQaBQnvs
+	 stVNRAJqN4SrrawzcjgL52lxP5OLnKbOJ1ody4UFFt60QLNDrNuocNhUZdYtI1tPg7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=jmmLQnwJ;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b="R/7oKF8c";
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0AE3606A327;
-	Sun, 13 Dec 2026 06:28:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0AE3606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8292606A327
+	for <linux-media@vger.kernel.org>; Sun, 13 Dec 2026 06:41:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8292606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=jmmLQnwJ
-Received: from killaraus.ideasonboard.com (p7838222-ipoefx.ipoe.ocn.ne.jp [123.225.39.221])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id C1D64229;
-	Sun, 13 Dec 2026 07:26:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797143168;
-	bh=s6oYDxNzj6/UesCLNeMN/t1rfwmeMVnPr7yGqXu5sRI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=jmmLQnwJdQD0rWpVO8GuQQhZ1UjOkqdjtDfmxmsppodUxjR5YZEjTKBgQmqYdFfhJ
-	 KOgQok1NEBLltyFa+m5CWHW/3mR737IySex5QNkV/0DTxn8H9yhBlUtgBS37I55VYk
-	 ODmuqmTK5uO+UwMrKCdDDlnunTmITWJWULeoXIoY=
-Message-ID: <372d764f6230a77af63d42a2d378b808@killaraus.ideasonboard.com>
-From: laurent.pinchart@ideasonboard.com
-To: Lingfei Cheng <chenglingfei@foxmail.com>
-Cc: Daniel Scally <dan.scally@ideasonboard.com>,
- Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
- Lingfei Cheng <chenglingfei@foxmail.com>, linux-media@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH] media: mali-c55: Free the IRQ before media teardown
-Date: Sun, 13 Dec 2026 15:28:49 +0900
-In-Reply-To: <tencent_578CC72F2EF9C70DF2100C58875AD407BB05@qq.com>
-References:  <tencent_578CC72F2EF9C70DF2100C58875AD407BB05@qq.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=R/7oKF8c
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 8801640E00DC;
+	Sun, 13 Dec 2026 06:41:48 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id EXJFmNiEDy-u; Sun, 13 Dec 2026 06:41:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797144105; bh=wQe0p+ZZnbFstJcxRz+A45n6/J29+3Zj8tmhIlPY7js=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=R/7oKF8cS1RtfsSucgLu4JvzuxPEkP1OrVly/N+d0UteagGWsaoe8mW6zSLJFZO0F
+	 pIV6R152QxAoDod3Ao6Zf3knZJOZW2oeGRBjJ8KQP6u6gkTwWJk5risIM7OlgLaq+8
+	 nsla4Vi35aIRMgAMZYiquyvp3Z5N13qh6NR/QKtVw45tEgPBEqsPIA32NIKLOMSoc8
+	 92KIMX/IMszYOYD9nAyJcqZUDWSxn+Dxg+h0cHhquUmLO50Lq7gE3hEobOkxFFnJVV
+	 lDtagrV1OfHF9w6pz1VulJAdF43MFxc3b1nKqVokqdkIM/j4ZvQKdZczkxuwTAD1m0
+	 qqfENw+50dvZ/bPTR2nnqebnv5mWz5sN78kFx9eheVSGKx/I8KpvKxmwu0RGRa/qUC
+	 /bFeIaglP4n/RpB/ASV4am0SJo3rHEHQD8z1qI/MxBoDgEOKWhL06LKMTphXxXjX1h
+	 VXljA/uw3PZ44kF1AZBMmFZyqIfx9dMxeS5l1lciWtD4rFuxRJCMV8bFuvj30d4au2
+	 B1gXGQwoxR1CcqBRBwbsz03wsQFImLAVJKhajE6vNeXH73srYaZs74hlUI71iFcSc2
+	 OJzqmGvEGw6Dv5IcweQ7SFLHOLuqXHYJrx7Pqkl6lAlNjHNqqUCv3Aix5J6b+zLIDS
+	 abdQehNnL2VtfX8qrXXpjpIc=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 618AB40E00B8;
+	Sun, 13 Dec 2026 06:41:02 +0000 (UTC)
+Date: Sat, 12 Dec 2026 22:40:59 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-8-aneesh.kumar@kernel.org>
+ <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+ <yq5a1p7qud3z.fsf@kernel.org>
+ <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+ <yq5acxr5ra33.fsf@kernel.org>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -67,100 +113,29 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <yq5acxr5ra33.fsf@kernel.org>
 
-Hello,
+On Sun, Dec 13, 2026 at 11:33:28AM +0530, Aneesh Kumar K.V wrote:
+> The followup discussion suggsted always zeroing in the backend as the
+> simpler approach, with a separate API for content-preserving sharing if
+> needed.
 
-This is an automated reply.
+What about those who do not have to or do not need to or want to pay the perf
+cost of zeroing memory?
 
-You have sent a patch or bug report that appears to have been generated
-by an LLM. The commit message, code and/or problem description show
-little to no real understanding of the issue and changes being proposed,
-and lacks adequate testing on real hardware.
+We don't shove mandatory and unnecessary perf overhead down the throat of
+callers no matter how much you talk procedurals here.
 
-Such patches or reports require a large amount of work to handle. They
-rely on maintainers to propose - and often even implement - a proper
-design. The probability that the author will learn from the experience
-to improve their future contributions is close to zero.
+Yes, it should be a very simple explanation why you absolutely must clear
+decrypted memory unconditionally. However, all I have received are some
+handwavy pointers to some threads...
 
-As a result, to make good use of maintainer time and keep the kernel
-development process sustainable, your contribution has been rejected.
+So NAK.
 
-If you believe the change you proposed is important, take time to study
-the problem, learn, and develop a solution without AI assistance.
-Answering this e-mail or generating a new version of a patch by feeding
-this reply to an LLM will only result in your e-mails being ignored.
+-- 
+Regards/Gruss,
+    Boris.
 
-Please note that if your patch attempted to address an important
-problem, maintainers or other contributors can submit and merge a
-similar or entirely different fix without crediting you.
-
-Your contributions to the Linux kernel will be welcome if you genuinely
-desire to invest your time and learn. If you however persist wasting
-maintainer and reviewer time, your e-mail address will be added to my
-block list.
-
-Thank you,
-
-Laurent's mail bot
-
-On Sun, 13 Dec 2026 03:07:21 +0000, Lingfei Cheng <chenglingfei@foxmail.com> =
-wrote:
-> mali_c55_remove() does not free the IRQ requested by runtime resume. The
-> stale irqaction can still invoke mali_c55_isr() after devres_release_all()
-> has released the managed mali_c55 object; drvdata is cleared only
-> afterwards, so the ISR reads mali_c55->base from freed memory.
->=20
-> This can result in the following KASAN report.
->=20
->   BUG: KASAN: use-after-free in mali_c55_isr+0x47/0x440 [mali_c55]
->   Read of size 8 at addr ffff888012c30040 by task irq/26-mali-c55/186
->   Call Trace:
->    <TASK>
->    [...]
->    kasan_report+0x117/0x180
->    __asan_load8+0x94/0x100
->    mali_c55_isr+0x47/0x440 [mali_c55]
->    osnoise_arch_unregister+0x240/0x240
->    irq_thread+0x165/0x3c0
->    kthread+0x297/0x300
->    ret_from_fork+0x4da/0x800
->    ret_from_fork_asm+0x22/0x80
->    </TASK>
->=20
-> Free the IRQ before media teardown and devres release. Guard the call with
-> irq_has_action() because runtime suspend may already have freed it.
->=20
-> Fixes: d5f281f3dd29 ("media: mali-c55: Add Mali-C55 ISP driver")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
-> ---
->  drivers/media/platform/arm/mali-c55/mali-c55-core.c | 3 +++
->  1 file changed, 3 insertions(+)
->=20
-> Tested on v7.4-rc6 (292ac9b693fa) in QEMU with a synthetic Mali-C55
-> platform device and an injected IRQ during driver removal.
->=20
-> KASAN reported a use-after-free in mali_c55_isr() in four unpatched
-> runs.  The issue was absent in the patched runs.
->=20
-> A reproducer and logs are available privately on request.
->=20
-> diff --git a/drivers/media/platform/arm/mali-c55/mali-c55-core.c b/drivers/=
-media/platform/arm/mali-c55/mali-c55-core.c
-> --- a/drivers/media/platform/arm/mali-c55/mali-c55-core.c
-> +++ b/drivers/media/platform/arm/mali-c55/mali-c55-core.c
-> @@ -863,6 +863,9 @@ static void mali_c55_remove(struct platform_device *pde=
-v)
->  {
->  	struct mali_c55 *mali_c55 =3D platform_get_drvdata(pdev);
-> =20
-> +	if (irq_has_action(mali_c55->irqnum))
-> +		free_irq(mali_c55->irqnum, &pdev->dev);
-> +
->  	mali_c55_media_frameworks_deinit(mali_c55);
->  	if (!pm_runtime_suspended(&pdev->dev)) {
->  		__mali_c55_power_off(mali_c55);
->=20
->=20
->=20
+https://people.kernel.org/tglx/notes-about-netiquette
