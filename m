@@ -1,64 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797153882;
-	b=Dl8MjO3KPrCXlVI21btNIEtQfTORgEBRALGcZmYV4/C3D1llSskjoiZhqT4rqSGpDZUw
-	 wT33v2kAlZnlDf+oyyvX7IG33+DZ86nz1Q6LmoPrX/sKHZbBA6hyVvpZmqutzZESNBro2
-	 W/RHHD1sQvejbqxiJhdE7H9LmS7eE4qsLTng6AQ1A7u+cDhkdEOjqD1ftb2wYCy09nN9N
-	 dwbedJEwEP3tAd1dhqyC7PWfGmmRj9jZxbSzpSAZPqaxG1Mlpea+x6/OKsmILYgVRYo3I
-	 vFoEAjUk5P2HlxU0zqBCdbvjHri6jqLmAhJawQIuhy2XOFxjgbwiPPSauSfDeDWcbkg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797153882;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=jLYsGwTKfgMPGrbZ+HjQvzy0VPqfzwsPPDFIht6NkQM=;
-	b=TEfalPIPvhgg8hX8xdd4nBWnhAhwpPo0Om3znnl4wVPQPbRDZ2iQUE5uknqdgjIsqSxg
-	 m+pYEzgwBVSG0ZyJWFUm1CC6gASpKDPg7bUw4Jp1gYwCrv1aVd7FQmuCU61pNqPQGoQL2
-	 bBVEKcGi+7KrJ4qnoVi6puRiVN2MtDBl6Is6dsSG7oeAObzj9FJzrnM/VlG79TFDhOQbC
-	 txWv0EOBGFbvwM64vXCcSCLusBUk0vmuqqO7EMwdVLPtNIM4INIgcUaHyO3QPnItzUwXU
-	 KH4jUIVf8cXANRGjTelN1rmbQbLguG34rGKjIsi1L+D/gUCsHGi5uac8WslpEVkcniw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=PVN00wmL;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797154240;
+	b=gzEz4B4qOBr4PVRewKJx9T91w15lQ+TPyn2wlmsReadYI2ZhMtPg6kKvKSgyz8I77OPS
+	 W0B8411W33QM/V6avMBXFFsSdRhPuMU4I+f2lLFq1a1s7zKEVIp8JZo3i4+3I0AOczzvY
+	 g+egcYY3UjXDXx1rIpBd/fSPxlDIuV3w1Me0KpGT649tav0RLqW1XNKu5eWaJ6Adf0X+B
+	 6QDZ/3kbXhVTld4qSP32/ZCLoKcdXpJfqK8vFlR7SHyxAo3/0w68zWBMvjkTmxB6owZpE
+	 j2iaDmmO717vCUA3+CgH0JTekyqOFPrDpPT41KDerF+Lpk3waQlQdrQBAfEgcX1cpLg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797154240;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=9/3jV59SJhqoXySuc+BN1naV3AXRP+SWg04H2DLxWIY=;
+	b=SpCpbhsQlp4cmvJA8I9RNgSpaj5nRmmL2kp6BiBRa/hkRt2AguyxQorlPyA9CrWAPMYs
+	 9fz3iZOf0A45Xw4rOMAxfw567CURVzgG0S1hOKl4FzaMkHfVGaVwEDyX8f1pUH/TON0/l
+	 ATD0qivitYVxSNN6eXc2chPJB5UmuLnRH0Ue3mVNDc3Y0S9O7Oe++fyAr9+O3DCpDBHsn
+	 2+h78L4erlT60F4O0S9e7R/IwxM1odqNgIAto+3Hjp2aRLs9FCddZqAfIGxEaGyv7QqU2
+	 JeN/TfcLUWk0jcqNQG6nPd27eVajRIazLhJn5ZZI9fT88bKnGVI3hYG3xEz+2nuHQhQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CtB4FEUl;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=krdXZZAb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22012606A31D;
-	Sun, 13 Dec 2026 09:24:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22012606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BF05606A327
+	for <linux-media@vger.kernel.org>; Sun, 13 Dec 2026 09:30:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BF05606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=PVN00wmL
-Received: from killaraus.ideasonboard.com (p7838222-ipoefx.ipoe.ocn.ne.jp [123.225.39.221])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 88E51229;
-	Sun, 13 Dec 2026 10:21:51 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797153712;
-	bh=A+cABdL5aPalx10OPzxBxBxKo4waWTjUSufb9YMnlO4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=PVN00wmLwjjDfCkyJHjEVXmARc8v3unYgrfZsbMkvdVGj/P3ZkMLO16pzpEepnRhX
-	 iRuIK7CyzXKCWBPAuoUsuCBYpoeYSwYvwoXITLo0DXiJOeDfclLLF4eXj2fktHD02w
-	 U06g/PUb3YMPg5bt51ttgQkyFve7SZYlYhokyQIE=
-Date: Sun, 13 Dec 2026 18:24:34 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: bod@kernel.org, Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Allan Siriani <allan@fatecpompeia.edu.br>,
-	linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	David Heidelberg <david@ixit.cz>, Frank Li <Frank.Li@kernel.org>
-Subject: Re: [PATCH] media: qcom: camss: Revert to using sg buffers when
- IOMMU is available
-Message-ID: <20261213092434.GF2111496@killaraus.ideasonboard.com>
-References: <20261213-contig-buf-fix-v1-1-e9897aa25bad@kernel.org>
- <CAFEp6-27aHtC7JGcx7tp3tOGCuYTTs6DwCRxiQgrRS=gKcfEMA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CtB4FEUl;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=krdXZZAb
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCIabZb2773774
+	for <linux-media@vger.kernel.org>; Sun, 13 Dec 2026 09:30:39 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	9/3jV59SJhqoXySuc+BN1naV3AXRP+SWg04H2DLxWIY=; b=CtB4FEUlAN0EAtes
+	Ig3iDoqL9qag/9/lzQ1WuZgd4Kd15UQk2yEcpWt01QmPqDI4RwUY3Hcc5FTaNyy5
+	gfSp4NscqslrGmNbIpi2jRuODaDsR5+suTsu+bcXWQX+azGLJs3dEXie1+aTSKWO
+	vYu+mT16KtUwQeOhUWmx83LQXkUkAkXMogmv3dxylLB1WCad+TQP9Iq6+QTWYWUl
+	qX6TS+ix+58ttByc6MlJZTYHVek3FLvN0dzCLPB8UxLXV2VIJG2c1irJ8TEXZCrV
+	9nPgtUr/+iiFwb1GBS3/7AdiwM1iRXGq2sX/JTjpozzWXDpK322y6PWB3gh8iEsA
+	+2nTIQ==
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyfqtcvn-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-media@vger.kernel.org>; Sun, 13 Dec 2026 09:30:39 +0000 (GMT)
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4dab94dc3e7so3184645b6e.0
+        for <linux-media@vger.kernel.org>; Sun, 13 Dec 2026 01:30:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797154239; cv=none;
+        d=google.com; s=arc-20260327;
+        b=IV/sFrVWTVyCK2K0SAvq97QcJVFnZkJRQe9ltYuvQxV249JSyrlJGHj7h8nWwcwI7O
+         KpTi5QunmJxrnmFiuBK0pBRnlV/hcbce3fdBoeceiAe7ZFl5t6fxBBnjc4FBMrFzIIlE
+         i2T4Vtr23+Q4agCIqbP+fk73Jn/LACe4dNiG9DMXAHMhQ6OZOyhJWuwmGxAtskaxUKnT
+         ocJk7u9dltd1Pcq9vwcFdrlz8H04CCLh+3di6cCbL9A41a9pbHaDJIriSIYuSfyX4Ni/
+         BjDyGetS7oW7ZF0FXzVoxeNQ86cj5GJGsSluXxLZ3Je5cU7reiMln78Ei3L2suAREGZC
+         7bZA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=9/3jV59SJhqoXySuc+BN1naV3AXRP+SWg04H2DLxWIY=;
+        fh=6apV/sC2O7UyeWEuNvrBJBvKTTAnFc3IekM8WHhWQGA=;
+        b=b4esbnjIbflc9HP05fHHC8LmoiiFQIfY3Bb0ECZ15z0jNAYAWISMgkh0sX8aeDlsbh
+         pZlJj12x5tDTpqhZAJ/FB8hcmxkTsuymLo2xhmlRVen0ixpgwE7rtcVuL9AzT7Z3h7xP
+         dQGYrbN9FaM289ffjnpi7vIXnDJvLoQJYxKRNRRfkD/Je7Kl4ADhUDBQL4zfz0q4Vuaf
+         M10k4mrZIFr+WJC8tN1IrLC4PLFA5VPvV1R57f0/E1HZ6+Ztw4QTu6hGqeoZJjZ3rZlf
+         +pAsQ9JdARZE6pkeM4fGE1ZKX/tBS0Jj/NzGj7pVgE+r7Ko4MnJFQbikqKCh83nW6zic
+         Cq4Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797154239; x=1797759039; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9/3jV59SJhqoXySuc+BN1naV3AXRP+SWg04H2DLxWIY=;
+        b=krdXZZAbPwbVv9zuB5A1IQCL9bL0WdysAPBbHoDRfBtQZaULtbbNcVyeOpRxggqRua
+         7uaUDaVoDZKOlTTyJvkEv6nRrg7L1Lomm0f7kSBoED8NSnoRFCBU529FMsfoP2C2Hqhi
+         6S6T3LyD15VijbleOqWZSC18dBDlwD9B3Uvp2z1psOE+n57vYyfUvz5SfkM6UuCDT9RW
+         w1Kofr8akwwgY499UaJSKmGfrWNjlgZaQq08EAiVWKe7K/OFsKBht0N810hvE2gpu+jX
+         qc5qFGw6VyrkzgpWwgtMYvXsfvSDIaumarkR331GPQzo/lcrsC5mfGfHf/CLyL8Kpume
+         fAhQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797154239; x=1797759039;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9/3jV59SJhqoXySuc+BN1naV3AXRP+SWg04H2DLxWIY=;
+        b=kUyQWzQME32Nrj1qSa03213gHc3s9lk4RZxfFb6+5+dcQ5rntlAgudXHHBFm/d7+tC
+         6jNDDX+w0LkKdbFMaqWViJ+VzZHrJpDtavDhm3jJx+0c0Wyw7/2e0JLTlzEqNwLFlsSd
+         a5ZzYXnKHsWV/btnq/lRGdtevY7SiqQWjmFC6QSDxO/BxuNORWd6KeutZ0speFNfODhi
+         kKzfioA1eTQOF59eGJ7qRSU4UK54XF4Wi69GjPkvI39BfVsyVQYxe8n2rvPp/XiUD8du
+         xXNFDieHc05tDpggdl8kJTlMrexMhzfOs890oAlgKJkACBBGvs9GIXXdsQasLeQeU0xg
+         G/1w==
+X-Forwarded-Encrypted: i=1; AL+hErGY0PDNbWcXjqXqkcABEExuMWV3/gZ4jM1gFbI7bErG2szlwLgbvx62bl8ycmJEcaU3uuGQ5DzLH/g2wA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8cb0uroCjpX3smOjqEylh9k+/iVmik/UQcv1IeC89Rd5S9YE7q
+	RuvYRCjEuGvsoPwnApQIdVHi5kl8pss9l54Q5mfyfIWlux/KwLwFwcsPRkjOsVqcjgg2Rzxskg2
+	o1XCBidPOk/OU+dmeL//8MCAn2uLSueY1qFFG+XGmKsh4P1tmlvUJIhdGElfkn4EsUcH2g9h/Q0
+	GAKcDxwJs3aRpNHSNC1x3AQT7NC63xi277a9J5wqgK
+X-Gm-Gg: AZFdTZc2ojTY2sxcqh9vsUVTHh1IUXgXDjqVd/Q4CFPJaYo7K8lhkNazBQnE7nup96j
+	tHce/JocHkNtUGEBwTBSqsGr3LjOTPaw8QkclctYYVpSrOj7fTMy+EvKLcmm2cRoyp6Q1vlyhBx
+	FF2aGvpumN3NUT3saBxnd7C4w2wpq48jqWRKG7CWwzHboGZzVn2zXPeUSElvQLigkx3aSOtCVJp
+	zSBSm2bpkmn2TnXyjdFKHQtjFOAt3Nq8sb3DpPjJgGq8ebwD7v6AtyVNmBWV6R+GQ6pDB17kWh3
+	z68OqCrWSK6QrJod0ac12tvuXpy6iiVKot/j3AI=
+X-Received: by 2002:a05:6808:c1b9:b0:576:1161:cfeb with SMTP id 5614622812f47-57fedd1e135mr4161536b6e.66.1797154238718;
+        Sun, 13 Dec 2026 01:30:38 -0800 (PST)
+X-Received: by 2002:a05:6808:c1b9:b0:576:1161:cfeb with SMTP id
+ 5614622812f47-57fedd1e135mr4161527b6e.66.1797154238404; Sun, 13 Dec 2026
+ 01:30:38 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -68,188 +129,86 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAFEp6-27aHtC7JGcx7tp3tOGCuYTTs6DwCRxiQgrRS=gKcfEMA@mail.gmail.com>
+References: <20261105-camss-fix-dma-v1-1-74e9ec56e518@oss.qualcomm.com>
+ <03d17da3-a7b3-4945-b5b6-fe7f65f6187c@ixit.cz> <2827be3a-e506-4b86-83f1-41a0369db5c6@linaro.org>
+In-Reply-To: <2827be3a-e506-4b86-83f1-41a0369db5c6@linaro.org>
+From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Date: Sun, 13 Dec 2026 10:30:26 +0100
+X-Gm-Features: Aa3M54p14iLGLXklkgv0xuNpdKSb6_Wt6tvPpffz-Pzl8Wlyk3BhpxNo3QNGoyA
+Message-ID: <CAFEp6-3++EhtcvF2w-7tbjCiiURaU1HVDLf_ZQq7S-xW_gisWA@mail.gmail.com>
+Subject: Re: [PATCH] media: qcom: camss: Use contiguous DMA buffers
+To: "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>
+Cc: David Heidelberg <david@ixit.cz>,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Todor Tomov <todor.too@gmail.com>, Hans Verkuil <hverkuil@kernel.org>,
+        linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Allan Siriani <allan@fatecpompeia.edu.br>,
+        phone-devel <phone-devel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-GUID: bM2j67CA8BPrLB1BXsaCFD4IdM2eDo6X
+X-Proofpoint-ORIG-GUID: bM2j67CA8BPrLB1BXsaCFD4IdM2eDo6X
+X-Authority-Analysis: v=2.4 cv=Yuya1IYX c=1 sm=1 tr=0 ts=6b1e65bf cx=c_pps
+ a=yymyAM/LQ7lj/HqAiIiKTw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=KKAkSRfTAAAA:8
+ a=EUspDBNiAAAA:8 a=R-VElGCreOk-GbRkLUYA:9 a=QEXdDO2ut3YA:10
+ a=efpaJB4zofY2dbm2aIRb:22 a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDAzNyBTYWx0ZWRfX72xzjoSU6WCy
+ XhKeTac/ccKusMB8Q52VpSeNZ7Dnj+7nsvk8UOjBOmZAbI9UpziFCIneso0JpHlnh8HDiXQE9u1
+ dp8YB9N7HvC57EntrhWEg+FQRfBLE74=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDAzNyBTYWx0ZWRfX5QZnMCtcaZGi
+ dBc7ZWIThLerVPXaqH7E14k6iBkq3YSlEKMtP/ZDYqnS3TKh8zkYm8P4Z/0hq6j1S03Zb9nX4ge
+ 7Ldecc3iQlk4kepbYxxvcll/HvLyEKM5eLeyrRJZCwxx3x1WpyJXAO1CMqP/0EIkf/OdhIXI8JD
+ 39VKXOSRqZ4OWZgpg9Xh+tyUw0Z7euHqucdYHdIT9WzaS2Xvg/sSij4f7tadcTFlxVAFmxOMtqR
+ uUSh1/2rU55RijAZa35WDcTwFPY9mFiD6KhzDDs5O94y1EzZ69K7CTmbUAXzBLoCh4Nue5AWs2G
+ rhMLduJFzCyimioX0eFC/TbwSBhr+37qnup/ppm58DmMjCdm5ikgDtANgpR+XS0iWRCpbyIb5l0
+ GYKz0EXY3DsF4+Ydn/lmlnaztqGwgrNz+56KqdWipxY6U8W5xPKT7AHb8eQSCG7rWkd68x7PbfU
+ gAkFszKzGlUZ1dhPzcg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 suspectscore=0 bulkscore=0 malwarescore=0 adultscore=0
+ clxscore=1015 lowpriorityscore=0 phishscore=0 spamscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130037
 
-Hello,
+Hi,
 
-On Sun, Dec 13, 2026 at 09:56:30AM +0100, Loic Poulain wrote:
-> HI Bryan,
-> 
-> Adding a few more people from the libcamera/framework teams, as I
-> think their input and guidance would be valuable.
-> 
-> On Sun, Dec 13, 2026 at 2:35 AM <bod@kernel.org> wrote:
+On Sun, Dec 13, 2026 at 2:16=E2=80=AFAM Bryan O'Donoghue
+<bryan.odonoghue@linaro.org> wrote:
+>
+> On 12/12/2026 16:41, David Heidelberg wrote:
+> >> Fixes: 0ac2586c410f ("media: camss: Add files which handle the video
+> >> device nodes")
+> >> Reported-by: Allan Siriani <allan@fatecpompeia.edu.br>
+> >> Link: https://lore.kernel.org/all/20261104202313.72494-2-
+> >> allan@fatecpompeia.edu.br/
+> >> ---
+> >> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+> > Hi Loic,
 > >
-> > From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+> > I'm afraid this commit made a slideshow from imx519 and imx363
+> > (downstream code, thou still, not shiny ccs driver yet =F0=9F=99=82 ).
 > >
-> > A previous commit moved all of CAMSS buffers to use contiguous buffers.
-> > This was done because on systems without IOMMU we need to guarantee that
-> > addresses supplied to the upstream writing bus-master are physically
-> > contiguous.
-> >
-> > The problem is contiguous buffers derived from vb2_dma_contig will also be
-> > uncached. This causes a massive performance collapse on some older
-> > platforms which wasn't immediately apparent on newer systems.
-> >
-> > Revert to the previous method where IOMMU is available. We want to retain
-> > the fix for non-IOMMU systems as the over-run is definitely a bug, but for
-> > systems with an IOMMU which is literally every system since aarch64 we want
-> > to keep the existing cached buffers since the IOMMU handles physically
-> > discontiguous buffers.
-> 
-> That's not quite accurate. vb2_dma_contig_memops does not imply
-> physically contiguous memory, it implies DMA-contiguous memory,
-> physically contiguous without an IOMMU, IOVA-contiguous with one.
-> 
-> vb2_dma_sg_memops, on the other hand, gives *no* contiguity guarantee
-> at all, it is up to the device to handle the individual segments.
-> Our hardware can't, which is also why this patch only programs
-> sg_dma_address(sgt->sgl) and hopes the rest follows.
-> 
-> For MMAP buffers iommu_dma_map_sg() happens to produce a
-> single IOVA range, but nothing enforces it, and for imported DMABUF
-> there is no contiguity check at all... So a write engine may write in
-> unassigned memory past the first segment, which I agree is not fatal
-> for the host in IOMMU case (still a bug from sw perspective).
-> 
-> So there is a subject here,  rather than switching allocators, we should
-> keep dma-contig as expected by our hardware, and allow caching.
+> > --- LLM measurement and reasoning below ---
+>
+> Too much LLMing already not enough animal humps problem. Simple
+> reversion is the wrong thing to do.
+>
+> "Sorry, Mr. Kim. You may be the Captain someday, but not today,"
+>
+> - Check the DT for the presence of iommu
+> - Set flag if missing
+> - Use contig ops if missing
+> - Else use previous method
 
-I agree. Reading the code change before this text I wondered if the
-hardware supported SG at all. This makes it clear it doesn't, so
-dma-contig is the only correct option.
+I found this nice/long thread, I think this matches what we want to
+achieve: https://lore.kernel.org/all/20250102-b4-rkisp-noncoherent-v1-1-bba=
+164f7132c@gmail.com/
 
-> My understanding is that we should set q->allow_cache_hints = 1.
-> This lets userspace request non-coherent (cached) memory at
-> buf create time with V4L2_MEMORY_FLAG_NON_COHERENT, and
-> then let it handle the cache maintenance operations.
-> 
-> From a userspace perspective this makes sense, it's up to e.g.
-> libcamera to know when cache maintenance is needed. For instance,
-> if the CPU never touches the frame (passed straight to an offline
-> engine or to the display), there is no point invalidating or
-> cleaning the cache.
-> 
-> So I think the proper fix is not entirely Qualcomm specific, the driver
-> should enable allow_cache_hints, and userspace (libcamera) should
-> request non-coherent memory when it actually accesses frames with
-> the CPU, e.g for softisp. The same issue applies to any vb2-dma-contig
-> driver on a non-coherent platform.
-> 
-> That said, given we lived with the previous approach (incorrect
-> use of the SG list, but nicely cached buffers) for a long time, I
-> don't want to block this fix. It would be good though to mention
-> this limitation in the commit message, and to add an inline comment
-> saying we rely on the SG table being a single DMA segment, or/and
-> even enforce a single segment test from the code?
-
-I'd really like to avoid that, and try to implement the right solution
-instead.
-
-> > Fixes: b54a4c8ebf61 ("media: qcom: camss: Use contiguous DMA buffers")
-> > Cc: stable@vger.kernel.org
-> > Reported-by: David Heidelberg <david@ixit.cz>
-> > Closes: https://lore.kernel.org/r/03d17da3-a7b3-4945-b5b6-fe7f65f6187c@ixit.cz
-> > Signed-off-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-> > ---
-> >  drivers/media/platform/qcom/camss/Kconfig       |  1 +
-> >  drivers/media/platform/qcom/camss/camss-video.c | 20 +++++++++++++++++---
-> >  drivers/media/platform/qcom/camss/camss.c       |  1 +
-> >  drivers/media/platform/qcom/camss/camss.h       |  1 +
-> >  4 files changed, 20 insertions(+), 3 deletions(-)
-> >
-> > diff --git a/drivers/media/platform/qcom/camss/Kconfig b/drivers/media/platform/qcom/camss/Kconfig
-> > index 0ba39ec7fac76..1a879c65ca70a 100644
-> > --- a/drivers/media/platform/qcom/camss/Kconfig
-> > +++ b/drivers/media/platform/qcom/camss/Kconfig
-> > @@ -6,6 +6,7 @@ config VIDEO_QCOM_CAMSS
-> >         select MEDIA_CONTROLLER
-> >         select VIDEO_V4L2_SUBDEV_API
-> >         select VIDEOBUF2_DMA_CONTIG
-> > +       select VIDEOBUF2_DMA_SG
-> >         select V4L2_FWNODE
-> >         select GENERIC_PHY_MIPI_DPHY
-> >         imply PHY_QCOM_MIPI_CSI2
-> > diff --git a/drivers/media/platform/qcom/camss/camss-video.c b/drivers/media/platform/qcom/camss/camss-video.c
-> > index 678d1cae8daec..8b0c20e4f8f82 100644
-> > --- a/drivers/media/platform/qcom/camss/camss-video.c
-> > +++ b/drivers/media/platform/qcom/camss/camss-video.c
-> > @@ -14,6 +14,7 @@
-> >  #include <media/v4l2-ioctl.h>
-> >  #include <media/v4l2-mc.h>
-> >  #include <media/videobuf2-dma-contig.h>
-> > +#include <media/videobuf2-dma-sg.h>
-> >
-> >  #include "camss-video.h"
-> >  #include "camss.h"
-> > @@ -154,10 +155,20 @@ static int video_buf_init(struct vb2_buffer *vb)
-> >                                                    vb);
-> >         const struct v4l2_pix_format_mplane *format =
-> >                                                 &video->active_fmt.fmt.pix_mp;
-> > +       struct sg_table *sgt;
-> >         unsigned int i;
-> >
-> > -       for (i = 0; i < format->num_planes; i++)
-> > -               buffer->addr[i] = vb2_dma_contig_plane_dma_addr(vb, i);
-> > +       for (i = 0; i < format->num_planes; i++) {
-> > +               if (video->camss->has_iommu) {
-> > +                       sgt = vb2_dma_sg_plane_desc(vb, i);
-> > +                       if (!sgt)
-> > +                               return -EFAULT;
-> > +
-> > +                       buffer->addr[i] = sg_dma_address(sgt->sgl);
-> > +               } else {
-> > +                       buffer->addr[i] = vb2_dma_contig_plane_dma_addr(vb, i);
-> > +               }
-> > +       }
-> >
-> >         if (format->pixelformat == V4L2_PIX_FMT_NV12 ||
-> >                         format->pixelformat == V4L2_PIX_FMT_NV21 ||
-> > @@ -712,7 +723,10 @@ int msm_video_register(struct camss_video *video, struct v4l2_device *v4l2_dev,
-> >
-> >         q = &video->vb2_q;
-> >         q->drv_priv = video;
-> > -       q->mem_ops = &vb2_dma_contig_memops;
-> > +       if (video->camss->has_iommu)
-> > +               q->mem_ops = &vb2_dma_sg_memops;
-> > +       else
-> > +               q->mem_ops = &vb2_dma_contig_memops;
-> >         q->ops = &msm_video_vb2_q_ops;
-> >         q->type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
-> >         q->io_modes = VB2_DMABUF | VB2_MMAP | VB2_READ;
-> > diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
-> > index ddf85e1b8ceac..3c47136da246e 100644
-> > --- a/drivers/media/platform/qcom/camss/camss.c
-> > +++ b/drivers/media/platform/qcom/camss/camss.c
-> > @@ -6026,6 +6026,7 @@ static int camss_probe(struct platform_device *pdev)
-> >
-> >         atomic_set(&camss->ref_count, 0);
-> >         camss->dev = dev;
-> > +       camss->has_iommu = of_property_present(dev->of_node, "iommus");
-> >         platform_set_drvdata(pdev, camss);
-> >
-> >         camss->csiphy = devm_kcalloc(dev, camss->res->csiphy_num,
-> > diff --git a/drivers/media/platform/qcom/camss/camss.h b/drivers/media/platform/qcom/camss/camss.h
-> > index 734023839abe9..bf823b2bbd8a8 100644
-> > --- a/drivers/media/platform/qcom/camss/camss.h
-> > +++ b/drivers/media/platform/qcom/camss/camss.h
-> > @@ -145,6 +145,7 @@ struct camss {
-> >         const struct camss_resources *res;
-> >         bool legacy_phy;
-> >         struct pm_qos_request cpu_latency;
-> > +       bool has_iommu;
-> >  };
-> >
-> >  struct camss_camera_interface {
-> >
-> > ---
-> > base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
-> > change-id: 20261213-contig-buf-fix-cced00135b79
-
--- 
 Regards,
-
-Laurent Pinchart
+Loic
