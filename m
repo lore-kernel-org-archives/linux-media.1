@@ -1,110 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.12
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797188238;
-	b=1LN7mg9+5sCxsCGfrrqZ6tw9Nc8YsfzHcJNPf4EfkPCvvOl21JrlFdwA70jqWjDArq20
-	 QHv8RFZTAy8QhgpyayKtrXWUVq7mYv98fDkKyMYNy9UiR4R8j5a7yWuQ3ilvp490Zjq58
-	 c9o6SwWqxge0E8NH9Cs88ENDhFWQLiEVZzv6wsTMqbw/2N5NK2sKwfQKlBrmmUKT9zUQE
-	 0XTJ9mJbY+LpnglgPRZ5aLeM3aVK6hdu7N3duk796U/lg7789GYJ0MDDkGqcu89URraGV
-	 Gar9W7ia+rmtTI/oxzYNH8XwUaCNtIFjMAeN9tQm0HYzA/RjcDEPCy7e2VUjwUwZxcA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797188238;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=cP4lDQX9Q4WmR4Vp+PUFcrTK2umRwIPk5fpcWSOAe8c=;
-	b=T58afMxEgnqAQaLbSneTHoW/oYA//FD1MbDtpioDWy9MZPfvRGyUXiTU6pXsqRk2ca1m
-	 R11tc+EX1FjDCOK9AJJJ7acIzHKFzau8q5gCyjy9aa1kHeqTqQNHo2WcSz7Jj4tjPJNnC
-	 f5y4J1uDJKUqs9ZtrI74M/DiYUulaNULQTxEjMR6X5RlMmjsQaSh3YeCngGlkmT5/ObdG
-	 vk7lI0vX3XX8/Nqc8PRTAyPlnm6ut6sYGt2YP54oXsbHGln99nRFZ9TtM3rZRhyp8FOM9
-	 c8ZJw2F2Bad0oA666v9IsFP61kIdwRiuHBcaEX0IbYvOkEHfj20Pm7bqdQd64ZqUrgA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=NIDQc6bX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.12
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010012.outbound.protection.outlook.com [52.101.56.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797193598;
+	b=Vk8P9w95AK/9Pg6sEXe9ZwObwKnIcTmL2vjg86Ip38DXlmLyMDw9/8XXCZXmlAiwii5C
+	 h+n9CoffGB9833iVSTA48VpNY4uIxaK5VPGmK2sJ7pOpRKIicofXbLHg5IIfReosipphW
+	 RnQxFRQ4CA7ZrUJTGICbjARzhTu/yHlPKIov/DNqUs1t9Go4jw6rrvpft2GvBCehc4tVV
+	 xIekC+VCuOz6jKfyws9fTYfFXRX88Rw2RG6nniwqgbwQ7cI2ZVwRC2OED7SjfJJi5gD7y
+	 AyDJRIMbHBxQbJErGZyeqyqfyFKgNCwEfmtOAgF/dyatLFL/1hzEBehxTsfPVKvO+vw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797193598;
+	h=DMARC-Filter:X-Envelope-To:X-Envelope-To:Received:X-Mizu-Trace-ID:
+	 X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=BsEafbLBJgmgR3KyL9ciwHxQmKLmd0m/LlTxlj9qD+8=;
+	b=I5MlcwIHPO16HlqiWJAC732G2rx/HtrWZm/fFT8Vy7bXvbfp3P8RlSpYRSg5uTgpQjiQ
+	 l3urRIwLUxX9SP8xMR/JhjfZOlguov0iTUm+rKwp5WYdxM1N/1VmnR/KAnFsdUAJHo1m7
+	 E38vdUuc5AoCLQLV1gJJfsV++5xjG8jNQ9nu4epICNebonlpi50llnitdvs0C+W9ELyl6
+	 Zo3pZTgxQlmyMEFY8av2wBI9QCnofliYQ02wx1+xX5DPBtmwDOVHGqbimbduopTCZY7KL
+	 J/ITQWJzCdCakxuwCEVGo/4X9iUnWTnz264E5nZS9MhviHkFTEvw/ixplrP/rD6hNxQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=farias.me;
+	spf=pass smtp.mailfrom=farias.me;
+	arc=none smtp.remote-ip=91.218.175.1
+Received: from mta0.migadu.com (out-1.mta0.migadu.com [91.218.175.1])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50FFE606A338;
-	Sun, 13 Dec 2026 18:57:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50FFE606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=NIDQc6bX
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Yw+nrSNee38e9RQq/ro+4QZKPfRk7qLDmQN+w42dS2M/0swTfvl10jgUr2ujt0AV6Jzc14ShNelAm9LUJy4+P+u8bwMusQiNo9W8TJI8BPGwqXLUy6/K3zxSpY6TUdeEVtfDyu79/lfGUh2ExR4Sw/O6QdZfGPgvbO+1vEatQvOqo1zP26l/gPcEYkGnS4O2dUB1sJ1qg0dGGC3pbcnpzoFL8BbAnB6VwDjkgsM2RYddqkTQfNDFqRkZBmRvCqwDhVF5z/IgllEdgNFXoeRK12XkOrNU8jwrdtqi0+4ftHVL18ErWzH30oNZm/Yl6V0peZNR92nEfTBjmaOJ27HTBA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cP4lDQX9Q4WmR4Vp+PUFcrTK2umRwIPk5fpcWSOAe8c=;
- b=Ri9BtiU20VWthGgyn1tB7tS8eJlfNmxfoYhlqbVRAc+gU18ffvq/FDbWgPb+yMtUl6fYxWOyoWIADfAIed+Jy+uraNtk0ULaVjLBKkVCRbZ9Z1E9G5iTvojXKy46mYl8aQaM+Gaw2c77FRvrKi5y/2VbxMMAsgZ2QX+syTEfAv+BOJ7kFnHFPHpJG37zRU9tAEYO7mtx+GDQmg1Q9gR7efeMycoRmdCY+13WQ0Z9cTq5w/vf1FrnDIU0TC0d8KnL1ecw7LW4QQqKx2R35X4IaAPkZA1bxAY569kM/7F88MbEi0niJLG6tmOdxVDZZqc9uNt3lDrNvf1mmLsrqektAA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=ziepe.ca smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=cP4lDQX9Q4WmR4Vp+PUFcrTK2umRwIPk5fpcWSOAe8c=;
- b=NIDQc6bXw6Spj/5iLqna3EQzhrD31VcB2o5wP67YCoI39/dRQ63wDJ5fOS6kGBbYxwISwZD2nmfJ2HiSU0ZnWr9ZhAFi/eyGjHMAAXIhaOKEa8UeeEkPOGiEfMat4uWM3vARpj972B59u1zKO8z9S+AMsvFlCtrZAw9n4zwHjCFc403iGsyh9EYkLFf7qyjudpbu1dXoV/82ka3eRDx2iFh3HCpZJFQuVf2YiWX1WYbQP2k7fccTngSb7XYsyMFgytH9E+zCt7Fx9P1v/8WqFxLep7ZG8DQgblSs02n7OyIa3gfpMhVANVvYR9HxVgYWcxVC+MkNQYLeYENwt6ubIQ==
-Received: from CH0PR03CA0283.namprd03.prod.outlook.com (2603:10b6:610:e6::18)
- by CH3PR12MB7594.namprd12.prod.outlook.com (2603:10b6:610:140::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Sun, 13 Dec
- 2026 18:57:11 +0000
-Received: from BN7PEPF000000A5.namprd05.prod.outlook.com
- (2603:10b6:610:e6:cafe::3b) by CH0PR03CA0283.outlook.office365.com
- (2603:10b6:610:e6::18) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Sun,
- 13 Dec 2026 18:57:11 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- BN7PEPF000000A5.mail.protection.outlook.com (10.167.245.229) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Sun, 13 Dec 2026 18:57:11 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 13 Dec
- 2026 10:56:56 -0800
-Received: from nvidia-4028GR-scsim.nvidia.com (10.126.230.37) by
- rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 13 Dec 2026 10:56:52 -0800
-From: <mhonap@nvidia.com>
-To: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <piotr.piorkowski@intel.com>,
-	<sumit.semwal@linaro.org>
-CC: <kvm@vger.kernel.org>, <virtualization@lists.linux.dev>,
-	<linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<linaro-mm-sig@lists.linaro.org>, <linux-cxl@vger.kernel.org>, Manish Honap
-	<mhonap@nvidia.com>, Alex Williamson <alex@shazbot.org>
-Subject: [PATCH v3 9/9] vfio/pci: Refuse ioeventfds over write-excluded ranges
-Date: Mon, 14 Dec 2026 00:25:57 +0530
-Message-ID: <20261213185557.4160807-10-mhonap@nvidia.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261213185557.4160807-1-mhonap@nvidia.com>
-References: <20261213185557.4160807-1-mhonap@nvidia.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3CE4606A329
+	for <linux-media@vger.kernel.org>; Sun, 13 Dec 2026 20:26:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3CE4606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=farias.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=farias.me
+X-Envelope-To: linux-media@vger.kernel.org
+X-Envelope-To: linux-media@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 4a759c1075b2b2c9;
+	Sun, 13 Dec 2026 20:26:35 +0000
+X-Mizu-Trace-ID: 4a759c1075b2b2c9
+X-Migadu-Flow: FLOW_OUT
+From: dev@farias.me
+To: linux-media@vger.kernel.org
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Bryan O'Donoghue <bod@kernel.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	linux-arm-msm@vger.kernel.org
+Subject: iris: H.264 encode on SM8450-class Iris2 (VPU2, HFI gen2) cold-resets the SoC on the first frame
+Date: Sun, 13 Dec 2026 14:26:19 -0600
+Message-ID: <20261213202621.158194-1-dev@farias.me>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -115,116 +58,68 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN7PEPF000000A5:EE_|CH3PR12MB7594:EE_
-X-MS-Office365-Filtering-Correlation-Id: c114b6a1-9064-4537-e81a-08df594ae516
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|376014|7416014|36860700016|1800799024|56012099006|11063799006|22082099003|18002099003|261102123227099003|261026121527099003|261021123027099003|261021121427099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	L+CYzISaHX1l6fCMzM9ttgexhHccmmRGF+q6r86OQi9b/8EGs0gnacKXwKg0/Q2PZ++6LhDC9QDcgoXvSWrMceNmkUpfJyo4AzBMspPirVjMFi5TZethQi1fr6VKzMBNy29RxOwcdaMtCDkzi6uX0J/7BGJkh0qnByeuJ3EelXxAViGRjUieGOoBQ+1WO9wkrhyw/T/35YmvuIQbFpuiNLIISGN8JJL/S+9Vn3T8gSzFXda5OEzJ1MkHygwWKmKe5DBS8AZR8HoElauaJV/RQb1YiV6rHSivWy38MJhkimauuQDMPjFpshpGd5mEd4ABGFmDTRCX7w8gI6E2zr57wO6c+QPbUX0Gg1c5H+NkUt7iIGtpo/kNjgF3QuL5+OlS2o2+lJiRorNowRaIIH5N3XZUR103PlTtUBvLxsnCSRLa+an3lMc+pNf1M7LMMsuvdC9lZXvaXIW7eW5xiNKJlkEj+CeojziRvLCvfwB9bIQ/JqEN800c06Qbqw974SLRztYfKuyDbV4++2/rpN+1b/UC7WC4DwtJJPjySXYz6hnhtNrbXlzJICiWOzrDAy5uW2240aURxsjWlctiA9zqG6+ulYExuP2aTLkSluKbMMgjsASuMJeo9szhmVaGQ+f1A9eYwbu8z749Ned1kPUMSHaApixNM/Thu0wXQXb022fsVTLaR2H5ThARmglOKmhSe+Fl2BMCbqcr8qZi82bXNA==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(376014)(7416014)(36860700016)(1800799024)(56012099006)(11063799006)(22082099003)(18002099003)(261102123227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	uGKekrx3wBp2Ui5/T6NGnJxwI8/b/dZCuWn0zOofzYfkZ7iDJjILXD67yQHI6LnQBQztuzu8vyvUw0oHJjhBZsVVG8PtB6C5BKAl+0UMSL5tWTfk8xmJrGw/G1J/29HxiBkMRb85LXTl+BmnMqUtRa2aPfgJO5gquJrEX11VgC2nf+uLFezc7mtGQuqLI+TomhVXw8cN7rztzKX/aYa3IMldMkrVI1WZn0lFL5wp842k15enA3VOVDDWxAjA2OPMH0jw4FKIM8sAdDpVq15lnfx0zX6rSqF5PGsj7q7ckXQkAWzJb5BkhMGnhJQNLPjvU7JDlVJvZ/w7VMC7iDgaSsmTWs7hyTvVeUlRFP/48oFR7DIo+D8RgUJzY5O1KtHiCK4Or/783RlAw0NwjeiBKu1n7vWnlUEQwDQRYDbBYpzc3Emsu47NEwV7fYkx/sp7
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 18:57:11.3592
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: c114b6a1-9064-4537-e81a-08df594ae516
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BN7PEPF000000A5.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB7594
 
-From: Manish Honap <mhonap@nvidia.com>
+Hello,
 
-An ioeventfd writes the BAR directly when it fires, and it does not
-check the excluded ranges that vfio_pci_bar_rw() checks. Refuse one
-that overlaps a range excluded from write with -EINVAL. This replaces
-the open-coded MSI-X test. Remove the msix_offset and msix_size as
-those are not read anymore.
+I am bringing up the iris driver on an SM8475 phone (ASUS Zenfone 9). It
+has the same video core as SM8450 ("waipio"): Iris2, VPU2, HFI gen2
+firmware vpu20_4v.mbn (video-firmware.2.4, the ASUS-signed build; other
+builds are rejected by TZ with -22). The platform data is based on milos
+(vpu2 ops + gen2) with a new "qcom,sm8450-iris" compatible. Decode works
+well: H.264/HEVC/VP9 are bit-exact against software, and ffmpeg
+h264_v4l2m2m runs at 1080p.
 
-Suggested-by: Alex Williamson <alex@shazbot.org>
-Signed-off-by: Manish Honap <mhonap@nvidia.com>
----
- drivers/vfio/pci/vfio_pci_core.c |  2 --
- drivers/vfio/pci/vfio_pci_rdwr.c | 20 ++++++++++++++++----
- include/linux/vfio_pci_core.h    |  2 --
- 3 files changed, 16 insertions(+), 8 deletions(-)
+Encode does not. With gst v4l2h264enc (NV12 or QC08C input, 640x368 or
+1280x720) the session opens, all properties are accepted, and the internal
+buffers (ARP, BIN, COMV, NON_COMV, LINE, DPB, VPSS) are queued. START is
+acknowledged by the firmware on both ports. As soon as the first raw
+buffer and the first bitstream buffer are both queued, the whole SoC
+resets. With raw buffers alone queued, nothing happens.
 
-diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
-index 79def4c7b253..065973fd99f7 100644
---- a/drivers/vfio/pci/vfio_pci_core.c
-+++ b/drivers/vfio/pci/vfio_pci_core.c
-@@ -2248,8 +2248,6 @@ static int vfio_pci_exclude_msix_table(struct vfio_pci_core_device *vdev)
- 	offset = table & PCI_MSIX_TABLE_OFFSET;
- 	size = ((flags & PCI_MSIX_FLAGS_QSIZE) + 1) * 16;
- 	vdev->msix_bar = bir;
--	vdev->msix_offset = offset;
--	vdev->msix_size = size;
- 
- 	if (bir >= PCI_STD_NUM_BARS ||
- 	    offset >= pci_resource_len(pdev, bir)) {
-diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c b/drivers/vfio/pci/vfio_pci_rdwr.c
-index 1cd91cd00daf..6ff4789ecf46 100644
---- a/drivers/vfio/pci/vfio_pci_rdwr.c
-+++ b/drivers/vfio/pci/vfio_pci_rdwr.c
-@@ -449,6 +449,20 @@ static void vfio_pci_ioeventfd_thread(void *opaque, void *unused)
- 	vfio_pci_ioeventfd_do_write(ioeventfd, ioeventfd->test_mem);
- }
- 
-+static bool vfio_pci_bar_range_excluded(struct vfio_pci_core_device *vdev,
-+					int bar, u64 start, u64 len, u32 flags)
-+{
-+	struct range r = DEFINE_RANGE(start, start + len - 1);
-+	struct vfio_pci_excluded_range *x;
-+
-+	list_for_each_entry(x, &vdev->excluded_ranges[bar], entry) {
-+		if ((x->flags & flags) && range_overlaps(&x->range, &r))
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- int vfio_pci_ioeventfd(struct vfio_pci_core_device *vdev, loff_t offset,
- 		       uint64_t data, int count, int fd)
- {
-@@ -468,10 +482,8 @@ int vfio_pci_ioeventfd(struct vfio_pci_core_device *vdev, loff_t offset,
- 	if (pos + count > pci_resource_len(pdev, bar))
- 		return -EINVAL;
- 
--	/* Disallow ioeventfds working around MSI-X table writes */
--	if (bar == vdev->msix_bar &&
--	    !(pos + count <= vdev->msix_offset ||
--	      pos >= vdev->msix_offset + vdev->msix_size))
-+	if (vfio_pci_bar_range_excluded(vdev, bar, pos, count,
-+					VFIO_PCI_EXCLUDE_WRITE))
- 		return -EINVAL;
- 
- 	io = vfio_pci_core_get_iomap(vdev, bar);
-diff --git a/include/linux/vfio_pci_core.h b/include/linux/vfio_pci_core.h
-index d8e6dd6c6a2c..bbefe3c6af1a 100644
---- a/include/linux/vfio_pci_core.h
-+++ b/include/linux/vfio_pci_core.h
-@@ -118,8 +118,6 @@ struct vfio_pci_core_device {
- 	struct vfio_pci_region	*region;
- 	u8			msi_qmax;
- 	u8			msix_bar;
--	u16			msix_size;
--	u32			msix_offset;
- 	u32			rbar[7];
- 	/* Flags only modified on setup/release - bitfield ok */
- 	bool			has_dyn_msix:1;
--- 
-2.53.0
+The reset looks like it comes from outside Linux:
+- no kernel message: netconsole's last line is the bitstream queue
+  command; no SMMU context fault (a fault handler on the iris domain is
+  never called) and no watchdog bark;
+- RAM is not kept (the console ramoops stays empty), and the screen goes
+  black instantly, then straight to the bootloader logo;
+- the PMK8350 PON reason registers are the same before and after it, so
+  they cannot say what kind of reset it was.
 
+Things that I already tried, none changed anything:
+- Iris2 internal buffer sizes from downstream msm_vidc (mainline's were
+  already equal or larger), and all buffers allocated 2x larger;
+- clock: forced to the lowest OPP, and also 444 MHz with the maximum
+  bandwidth vote;
+- HFI_PROP_PIPE (4) and HFI_PROP_QUALITY_MODE as downstream sends them;
+- LLCC vidsc0 slice activated and HFI_BUFFER_SUBCACHE sent;
+- not setting HFI_BUF_HOST_FLAGS_CB_NON_SECURE (0x200), which the waipio
+  firmware headers do not define;
+- waiting for the START acks on both ports before queueing any frame;
+- a non-zero timestamp on the first raw buffer;
+- encoding on a fresh boot, with no decode session before;
+- low battery while charging at 2 A, and 41 % on a 500 mA port.
+
+All IOVAs are in 0xde000000-0xdfc00000 (dma_mask 0xdfffffff). SIDs are
+0x2180/0x2187 with mask 0x400, as downstream. CP memprot is 0/0x25800000
+plus 0x01000000/0x24800000 for non-pixel. The power-on sequence matches
+downstream __power_on_iris2, including the MVS0 GDSC hand-over to HW
+control.
+
+A few questions:
+1. Has encode been validated with the upstream driver on any VPU2 + HFI
+   gen2 target (milos?)? Does the waipio-generation firmware need
+   something from the host for encode that newer firmware does not?
+2. Could the firmware's first encode touch something that ends in a
+   hypervisor or TZ fault instead of a reported SMMU fault on SM8450-class
+   SoCs? For example the non-pixel/pixel stream split discussed in "media:
+   iris: Migrate iommus to iris sub nodes", or an access through a SID
+   that Linux does not map (downstream also lists 0x2184, 0x2181 and
+   0x2183 as secure context banks).
+3. Is there anything that downstream programs only for encode (registers,
+   NoC/QoS, a resource command) that the mainline driver does not do?
+
+The work-in-progress branch and the full HFI traces (properties, commands
+and buffer packets up to the reset) are available if useful.
+
+Thanks,
+Martin Farias / dev@farias.me
