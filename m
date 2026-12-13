@@ -1,45 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797150075;
-	b=qekqK+593lWjcTen4IPNvLDEanyCFXjW/QWWDsb1rYDOJJERQn4NnD7MiQfGwyWvLmtI
-	 hgLsszVKtTPzCUjVjjD0cxrbruPTSsTsBHrJY9jF6umYw+IWy3LX8zaKw777yBzJErJoT
-	 3XQtmQ8v/JdmfDEVxqcHJgF68tmAciH86M1eBqFbEIzlP9jey8x9c1vRHopCJY3jFO2/H
-	 j3WfkBW7iK+tY+bYiapEibaqxaa+u6Z5YS8BH8MxDtFqEeA64fmVByOmnEjMbaqfwexz0
-	 TmZ3Tm5aMiJ5TfWgQTFkKrCAeR97bGTlPidafa8+JsQHO9wjPRWqRO/L0H9UqttMeAA==
+	t=1797150097;
+	b=HdqKInCQjQBln4E+1H5EFHuUubmsnVDf/bgtSSWkUKajNbweZw+FusIXL+Rbwd823/+J
+	 31du4SGzUeZ8I3OAe6x1cIe6ztnS0Og9V7dCQJRvMDed+E8acXvx8qvWSNjOMkk8MJTHf
+	 O9xMlswCFH1vKl2PHQJtIqYo2Lh6Kjtr2XMtP6AbL2prd79B7/jUIFtZqWWiti9dTTNwm
+	 KbWoy4S3LrmGYuG81PEFfVlUPiCyvsLlFg56kOb/JJNEk30tSn8A7jeII48EplIkqGdim
+	 cp7Ho/RL3wXEQyxhqlsXYVKR7hl3/AqGjz2uTTxvPJm8qqi6KanjcuHU599E5s0XC7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150075;
-	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=jDHskTxYMpBX+ym6z/I1KdPm4qV82VAOunzXnd0+IaY=;
-	b=c6nX1X+0VaJHHU75aR+F5jLGlDF78GlG3Yf3wrydq+QCOSjiHHojFw1IaNjtpYst0H1A
-	 JXIkBq6KO/aBqR3BC8wb2u59jG87rKoQmtKJDOPzUUx5p+H5HhQA3umLNSTYMJ53cizzP
-	 RrALPU+7iXh0lqkTK7VSDJKh5STT7oZVF1a4Za4K/bcP6UitXXeLQ8/DNaw4cMzf3DM/9
-	 p8zAg8SmVOV1PgsbGXoG/2PrXwxkfRjYJ8Y6vQzWIhb9NPfSGJMCNleDFS4OABtYIyl8b
-	 UYNACG4/YPFZ4WmxFJc2V3TYZ4PY0///ErlwDNwLH8f4limL+8BfEHTQhH1kZo8MzMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150097;
+	h=DMARC-Filter:Received:From:To:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=r+/LDVC5lx4IPP7vN1JAIMIGO6nhZsO48icSmPja3fY=;
+	b=jMeFEEPBCmRrWHvWf2v+DJ0ocDADd21D+ntQjYgDNIaj6iZxWRLQQl3gSDywtGP0Lvjp
+	 QDHPV5wDZ34GpeomfEXcLz6zg3ab1yTHxAPX6Vk5xegpV3Pxly6G/Y/v0irO30uNZbUXH
+	 vWujs6lSsixLIV4Q2BqNXBTtSCdrWdsefdM83/Hem5TVv3Sd4jkvoiU1PAL5R/WNmgT3R
+	 QUvTPzVR+yNY5y0HyD+pCstWCeSU6b7X09wuY1EKY1zNAoM8dg2FxW0chL7WusoPLMtyY
+	 9F7Rl2A5uF+d53lY0Heqb/Iv//OXQ248F4KT1Xh5moM42CfdSu2u+hIY4MiIiytUMMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YHQX3rAU;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=I6Gt4cps;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 813D2606A31D;
-	Sun, 13 Dec 2026 08:21:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 813D2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55B51606A685;
+	Sun, 13 Dec 2026 08:21:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55B51606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YHQX3rAU
-Received: from [127.0.1.1] (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b842088;
-	Sun, 13 Dec 2026 16:21:07 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Date: Sun, 13 Dec 2026 16:21:08 +0800
-Subject: [PATCH v2] media: qcom: camss: set vdev drvdata before
- video_register_device()
+	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=I6Gt4cps
+Received: from LSSP.. (unknown [IPV6:2001:da8:7001:22:fccc:93e3:ece6:15e4])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b8445aa;
+	Sun, 13 Dec 2026 16:21:32 +0800 (GMT+08:00)
+From: Guanxin Li <202635561@mail.sdu.edu.cn>
+To: Hans de Goede <hansg@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Guanxin Li <202635561@mail.sdu.edu.cn>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-staging@lists.linux.dev
+Subject: [PATCH] media: atomisp: Fix scaler descriptor leaks on setup failure
+Date: Sun, 13 Dec 2026 16:21:29 +0800
+Message-ID: <20261213082129.1503588-1-202635561@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -49,71 +59,98 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-b103-v2-v2-1-e7f26aee4d2a@stu.pku.edu.cn>
-X-B4-Tracking: v=1; b=H4sIAHNVHmsC/zXMQQqDMBCF4atI1k2YmbTFdOU9igtrJjUUoiRGF
- PHuTYUu/8fj20Xi6DmJR7WLyItPfgwl6FKJfujCm6W3pQUB3ZGQ5AtBy4WkdgjOGuuMqUV5T5G
- dX0/p2ZYefJrHuJ3wgr/1bwDS7aprhQAGSEuUW+6Cy6vnJs1ZTZ+s2GbVB9Eex/EFeEjlcaMAA
- AA=
-To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org
-Cc: stable@vger.kernel.org
-X-Mailer: b4 0.13.0
-X-HM-Tid: 0aa26e7dcadf03a1kunm3e1303e314af9f
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26e7e2bb203a1kunm200eae8714b000
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHx5IVk5NTx1PH0hITE9NSFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGU1PVhgaSE8fTk5LHxkeSlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJS0tKQR8aQ0FMS0tKQUlJQR0YGBhBQkgeSEEeGB5NQUpOHk
+	9ZV1kWGg8SFR0UWUFZT0tIVUpLSUhOQ0NVSktLVUtZBg++
 DKIM-Signature: a=rsa-sha256;
-	b=YHQX3rAUo0bZd7IZ3VTjnlVqq9ilL/SiyqUnb71BIJ9TTm2XrrjjkTypkLwEfsIPFczRJDwqSea7a1b4FOs1OALU3Nd3yaOoIWiNB+oEyiYEjqtAOmxNrxOkssbf1a4Zkkua1v7badpi13wDxq17tejq0nnsgqKsiw0ADgSUt+o=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=jDHskTxYMpBX+ym6z/I1KdPm4qV82VAOunzXnd0+IaY=;
+	b=I6Gt4cps3e0qZXwgxZC4xRwz3iXTEGPMWUc/YOxRjsbO0MZjidCXWLzLQVPBkg6zKVh/KXSSU2Z+6Xaw6n4NziAc7qPz8HYCF8Xx96JkojkKtroJgd+C1Qk8pLz14v1RtNfruZWKn42gP6fgOR21iT4QtgI2yfOQnBtcjQbsjHA=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=r+/LDVC5lx4IPP7vN1JAIMIGO6nhZsO48icSmPja3fY=;
 	h=date:mime-version:subject:message-id:from;
 
-video_register_device() makes the video node usable before
-video_set_drvdata() runs.  A user with access to the video device can
-trigger this during probe, causing a NULL video_drvdata() dereference.
-Set the driver data before registering the device.
+The single-output scaler descriptor owns five arrays. If an allocation
+fails, the constructor leaks the arrays it has already allocated. After
+successful construction, load_video_binaries() and load_primary_binaries()
+also leak the descriptor's arrays if a scaler allocation or binary lookup
+fails.
 
-Fixes: 0ac2586c410f ("media: camss: Add files which handle the video device nodes")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Fix the probe ordering so video_set_drvdata() runs before the video node is registered.
----
- drivers/media/platform/qcom/camss/camss-video.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Destroy the partial descriptor on construction failure and the complete
+descriptor on the affected error paths in both callers. Clear
+num_yuv_scaler when the capture scaler binary array allocation fails so
+that unload_capture_binaries() does not index a NULL array.
 
-diff --git a/drivers/media/platform/qcom/camss/camss-video.c b/drivers/media/platform/qcom/camss/camss-video.c
-index 0852eb6f1315..22c03be7849c 100644
---- a/drivers/media/platform/qcom/camss/camss-video.c
-+++ b/drivers/media/platform/qcom/camss/camss-video.c
-@@ -739,6 +739,7 @@ int msm_video_register(struct camss_video *video, struct v4l2_device *v4l2_dev,
- 	vdev->queue = &video->vb2_q;
- 	vdev->lock = &video->lock;
- 	strscpy(vdev->name, name, sizeof(vdev->name));
-+	video_set_drvdata(vdev, video);
- 
- 	ret = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
- 	if (ret < 0) {
-@@ -747,7 +748,6 @@ int msm_video_register(struct camss_video *video, struct v4l2_device *v4l2_dev,
- 		goto error_video_register;
+Fixes: ad85094b293e ("Revert "media: staging: atomisp: Remove driver"")
+Signed-off-by: Guanxin Li <202635561@mail.sdu.edu.cn>
+---
+ drivers/staging/media/atomisp/pci/sh_css.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/drivers/staging/media/atomisp/pci/sh_css.c b/drivers/staging/media/atomisp/pci/sh_css.c
+index 4a182dc384ca..164070532146 100644
+--- a/drivers/staging/media/atomisp/pci/sh_css.c
++++ b/drivers/staging/media/atomisp/pci/sh_css.c
+@@ -4535,12 +4535,14 @@ static int load_video_binaries(struct ia_css_pipe *pipe)
+ 		if (!mycs->yuv_scaler_binary) {
+ 			mycs->num_yuv_scaler = 0;
+ 			err = -ENOMEM;
++			ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
+ 			return err;
+ 		}
+ 		mycs->is_output_stage = kzalloc_objs(bool,
+ 						     cas_scaler_descr.num_stage);
+ 		if (!mycs->is_output_stage) {
+ 			err = -ENOMEM;
++			ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
+ 			return err;
+ 		}
+ 		for (i = 0; i < cas_scaler_descr.num_stage; i++) {
+@@ -4557,6 +4559,7 @@ static int load_video_binaries(struct ia_css_pipe *pipe)
+ 			if (err) {
+ 				kfree(mycs->is_output_stage);
+ 				mycs->is_output_stage = NULL;
++				ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
+ 				return err;
+ 			}
+ 		}
+@@ -5111,7 +5114,9 @@ static int load_primary_binaries(
+ 		mycs->yuv_scaler_binary = kzalloc_objs(struct ia_css_binary,
+ 						       cas_scaler_descr.num_stage);
+ 		if (!mycs->yuv_scaler_binary) {
++			mycs->num_yuv_scaler = 0;
+ 			err = -ENOMEM;
++			ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
+ 			IA_CSS_LEAVE_ERR_PRIVATE(err);
+ 			return err;
+ 		}
+@@ -5119,6 +5124,7 @@ static int load_primary_binaries(
+ 						     cas_scaler_descr.num_stage);
+ 		if (!mycs->is_output_stage) {
+ 			err = -ENOMEM;
++			ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
+ 			IA_CSS_LEAVE_ERR_PRIVATE(err);
+ 			return err;
+ 		}
+@@ -5134,6 +5140,7 @@ static int load_primary_binaries(
+ 			err = ia_css_binary_find(&yuv_scaler_descr,
+ 						 &mycs->yuv_scaler_binary[i]);
+ 			if (err) {
++				ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
+ 				IA_CSS_LEAVE_ERR_PRIVATE(err);
+ 				return err;
+ 			}
+@@ -5898,6 +5905,9 @@ static int ia_css_pipe_create_cas_scaler_desc_single_output(
+ 		tmp_in_info = descr->internal_out_info[i];
  	}
- 
--	video_set_drvdata(vdev, video);
- 	atomic_inc(&video->camss->ref_count);
- 
- 	return 0;
-
----
-base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
-change-id: 20261212-b103-v2-3f10fd9df998
-
-Best regards,
+ ERR:
++	if (err)
++		ia_css_pipe_destroy_cas_scaler_desc(descr);
++
+ 	ia_css_debug_dtrace(IA_CSS_DEBUG_TRACE_PRIVATE,
+ 			    "ia_css_pipe_create_cas_scaler_desc() leave, err=%d\n",
+ 			    err);
 -- 
-Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+2.43.0
 
