@@ -1,61 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.82.102.206
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797135437;
-	b=askLn2w+i9epCSAaAEbeKI/iU3OccNTP2C/ykOdQZrDgqnJYEdiQ5Jk0a4OzrE7Zp1M4
-	 ODcEV/0F20hHS2AnHwVyZFaLqHdHxy30ps/f0J0/wvdZAkpNcLb1Hepa+kbMcF27JObJ0
-	 Na5bI+X5zojxBSLFhwhSeCuhCvEhJofDmzH0lcO/3d/uzGnz2eyK4trH8R5Y4+cqAR9rS
-	 5eHnic6RwQteI1xALZsPts32XNnnCEV5J4K1UHmkS5LlhW1ovJErRDLIip/MQWVKRvItC
-	 Xwpx7Nd2auqxHklZ1I+WlYSDRGO4x8o/clQknNuvoYv8KWYaGBb6blzmxMuUNsoedZA==
+	t=1797141154;
+	b=QJQPuOLwWmXp22fNg07JBoHGKgeGt03m+qSBBkfzdiKrAeY2V/ueMOgKd2YQ7xVY+OnQ
+	 v3SK2+KgmPobG4c4a/4bIOiy2z8+vuMk8ayetbFxCC1GHekWPZ9FLJESnnpYWnJmKyLgh
+	 24Cysx79bLo3iUJk31qjf2sXsSPHvdnc/xP2cdqjFSotgUWas+q+WT+gN797Xuzm3RuaC
+	 bT6DM4l04K7hb2fHWc9ZVC62pctW4b5ac7xZkOBGRBOwq49YSJiU2vWe8BHRiG/CAJ4LB
+	 4NtJa3R+H7HLQwb5mkXllqcC/3+QVsxSI+hGw1K1VKVlslBe2s30aOGtFDoudFjSW8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797135437;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=wHMhk6sKP8UDMnsuORDwspKYSL4MKcpK6igjZACMCok=;
-	b=dy00yfWTUzeimFzQNunkhpl/64q/qF/sq30VFDYDP0O5qDz8Yd5uIIhN1qAk55UDszti
-	 7GKQBNq/F0zRMjnyAW2d50jDQkX8NlVdOZsvSQN3xLY8UBB+/rsuk7N9zg0DnkrekiPtz
-	 LID8QVHmd9CPPvRaeV7Mz9Bj39wIcJngxhTbD5MCMAp2fcWjXWox2mGGehW8hiQpPWlbi
-	 RCz4klmnr93g+bvHvaI4BpwH4pf0KWsBr1EpGdNjZCmSIGZmKav80Yigj2+HhdHwU3ftu
-	 LKZd1SGwUO2wbT31lgzQ/8ft2BRu+gERuMQddeAgBVWKagQct7WCdy3uG4EgoegYJ8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797141154;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=qbKV/owhR49oDI3092+p5exjLdHl0fVaGPi64F9M32Y=;
+	b=m1GDiArkExiL4fcZCE+3z8ZnOONXZnxCscpDW31X49hCBTPOZtVDCIUdUq2kZlIHKn/b
+	 LiB2y8tJN5r80sKVm0V6LwfgymgXNZvXJskaqNDhqokQkrnttcvUWaxwVcHFREncrR2uJ
+	 eZfMbz17McSXKFxdNwonMYkc+N/KuWIBvUPqotqN7IfK3zQUDoqilf6XJ0iDvP0RSj8RI
+	 ow2RJFx0asORxZW5Drq/ZQ2IEi3tLIsiWZH53hQVbPqKup5zLXe2vLBdQfSpnbhzgz+bE
+	 imG/uE5oyA9ZiGIeDwV5Z8uWieuIi2mVNnhictPFTUDb05n0Znh/6sdc2ynEZSoSYfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=parsaj.dev;
-	spf=pass smtp.mailfrom=parsaj.dev;
-	dkim=pass header.d=parsaj.dev header.i=@parsaj.dev header.a=rsa-sha256 header.s=default header.b="Qznd8v3/";
-	arc=none smtp.remote-ip=35.82.102.206
-Received: from hognose1.porkbun.com (hognose1.porkbun.com [35.82.102.206])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jODjqXBz;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5AB4606A31D;
-	Sun, 13 Dec 2026 04:17:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5AB4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=parsaj.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=parsaj.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59403606A31D
+	for <linux-media@vger.kernel.org>; Sun, 13 Dec 2026 05:52:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59403606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=parsaj.dev header.i=@parsaj.dev header.a=rsa-sha256 header.s=default header.b=Qznd8v3/
-Received: from parsaj.dev (unknown [169.150.196.31])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(Client did not present a certificate)
-	(Authenticated sender: hi@parsaj.dev)
-	by hognose1.porkbun.com (Postfix) with ESMTPSA id AAC8B47D38B;
-	Sun, 13 Dec 2026 04:17:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=parsaj.dev;
-	s=default; t=1797135436;
-	bh=wHMhk6sKP8UDMnsuORDwspKYSL4MKcpK6igjZACMCok=;
-	h=From:To:Cc:Subject:Date;
-	b=Qznd8v3/pTSkXez+h/flmvrOb7g0cHJURQfzuPia2SlgpmcjX883vlRv9lNDI06D5
-	 ie5In3VvymRf8OVSxiFqo3WXqxihEeEnhjggLLiNMwv1CFXW9/1Ag+cLXFj4vlnOMF
-	 x5PnszwNFqFoSbTB1EqYdCxiNQLvV76HqudJA6z8=
-From: Parsa Jafari <hi@parsaj.dev>
-To: sakari.ailus@linux.intel.com,
-	mchehab@kernel.org
-Cc: linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	quentin.schulz@cherry.de
-Subject: [PATCH] media: i2c: ov5675: Report the native size in get_selection
-Date: Sat, 12 Dec 2026 22:17:03 -0600
-Message-ID: <20261213041703.1861084-1-hi@parsaj.dev>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jODjqXBz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=qb
+	KV/owhR49oDI3092+p5exjLdHl0fVaGPi64F9M32Y=; b=jODjqXBzmTgZ2Yurdv
+	KbwBN56PMCLgqZAtafY1fx95xlpxNE9nc+tKG46FOfYXLEe7JBu807MQ/HSyfx4k
+	LnyfW8QQYvIKFOMAklWSGR0YPy56aItGtRCtFf+jlzQX5QrrRB7uavihFap3my1O
+	rSvbHebwa47RKzUartmrvkxKU=
+Received: from asif-Lenovo-Legion-Y7000-1060.taile08325.ts.net (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3dxVIMh5r25emOQ--.5642S2;
+	Sun, 13 Dec 2026 13:51:06 +0800 (CST)
+From: Wanhui Fu <fuwh1120@163.com>
+To: laurent.pinchart@ideasonboard.com,
+	Frank.Li@nxp.com,
+	martink@posteo.de,
+	rmfrfs@gmail.com,
+	kernel@puri.sm,
+	bod@kernel.org,
+	mchehab@kernel.org,
+	s.hauer@pengutronix.de,
+	kernel@pengutronix.de,
+	festevam@gmail.com
+Cc: imx@lists.linux.dev,
+	linux-media@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Wanhui Fu <fuwh1120@163.com>
+Subject: [PATCH] media: imx7-media-csi: Fix video device leak on registration failure
+Date: Sun, 13 Dec 2026 13:51:04 +0800
+Message-Id: <20261213055104.940957-1-fuwh1120@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -66,56 +71,40 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3dxVIMh5r25emOQ--.5642S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7XF4DCrWfuFyDWrWDAFW5KFg_yoWkurgEkr
+	4F9F17Xr18Grsakr1jyr4fZrySyFyDurW7JFsIqFn3C348uFZrXw4DZr12grsIg3429Fyq
+	gry5KF43Gr9IkjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUU8pntUUUUU==
+X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7goBoGseMkqdwAAA3V
 
-ov5675_get_selection() handles the CROP_BOUNDS, CROP_DEFAULT and CROP
-targets but returns -EINVAL for V4L2_SEL_TGT_NATIVE_SIZE:
+If video_register_device() fails, the release callback is not called
+and the video device allocated in imx7_csi_video_init() is leaked.
 
-  $ v4l2-ctl -d /dev/v4l-subdev17 --get-subdev-selection \
-        pad=0,target=native_size
-  VIDIOC_SUBDEV_G_SELECTION: failed: Invalid argument
+Call video_device_release() only if video_register_device() fails.
+If media_create_pad_link() fails, imx7_csi_video_register() already
+calls video_unregister_device().
 
-Report the full 2624x2000 pixel array for it, so that userspace can
-query the sensor geometry. As described in commit 221827ee2da4 ("media:
-i2c: ov5675: add .get_selection support"), the array has 2592x1944
-active pixels, a border of 16 dummy pixels and 24 black rows below it.
-This is the rectangle the driver already returns for the crop bounds.
+Found it by a self-developed static analysis tool and compile-test passed.
 
-With this change:
-
-  Selection: native_size, Left 0, Top 0, Width 2624, Height 2000, Flags:
-
-Tested on the OV5675 of a Xiaomi Redmi Note 10 Pro (SM7150) with a
-downstream v7.1-rc3 based kernel and device tree, in which
-ov5675_get_selection() differs only by the client_info argument.
-v4l2-compliance -u on the sub-device gives the same result without and
-with the change: 46 tests, 45 pass, and VIDIOC_(UN)SUBSCRIBE_EVENT/DQEVENT
-fails as the driver has no event support. On this tree the change is
-compile-tested only, as mainline has no device tree for this phone. I
-have not seen an application fail because of the missing target.
-
-An AI coding assistant (Claude) was used for this patch: it noticed the
-missing target while the camera was being brought up on this phone,
-drafted the change and this message, and ran the tests on my device.
-
-Signed-off-by: Parsa Jafari <hi@parsaj.dev>
+Fixes: 05f634040c0d ("media: staging/imx7: add imx7 CSI subdev driver")
+Signed-off-by: Wanhui Fu <fuwh1120@163.com>
 ---
- drivers/media/i2c/ov5675.c | 1 +
+ drivers/media/platform/nxp/imx7-media-csi.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/media/i2c/ov5675.c b/drivers/media/i2c/ov5675.c
-index 47837d13c1f..4937e9bb22f 100644
---- a/drivers/media/i2c/ov5675.c
-+++ b/drivers/media/i2c/ov5675.c
-@@ -1083,6 +1083,7 @@ static int ov5675_get_selection(struct v4l2_subdev *sd,
- 		return -EINVAL;
+diff --git a/drivers/media/platform/nxp/imx7-media-csi.c b/drivers/media/platform/nxp/imx7-media-csi.c
+index c6eb4cd5b0b5..3e084f2ffff3 100644
+--- a/drivers/media/platform/nxp/imx7-media-csi.c
++++ b/drivers/media/platform/nxp/imx7-media-csi.c
+@@ -1615,6 +1615,7 @@ static int imx7_csi_video_register(struct imx7_csi *csi)
+ 	ret = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
+ 	if (ret) {
+ 		dev_err(csi->dev, "Failed to register video device\n");
++		video_device_release(vdev);
+ 		return ret;
+ 	}
  
- 	switch (sel->target) {
-+	case V4L2_SEL_TGT_NATIVE_SIZE:
- 	case V4L2_SEL_TGT_CROP_BOUNDS:
- 		sel->r.top = 0;
- 		sel->r.left = 0;
-
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
 -- 
-2.56.1
+2.25.1
 
