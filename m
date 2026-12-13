@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150908;
-	b=VGLs8fJfvPhI7PNgb2/HLGBu8jhNxnhV1hqVwsPcKPwen9IuJ4HWl+w0OnumvWy7bU4U
-	 z/OenD347CZCT81up6W/P9zFHBzG/BNeECgP81Jng4RtsjzLqZ3oJuO6bq1pNJFPjxT/H
-	 t9NX1mOOXa47aABHu+iUmvOli0QsFj+f+jHDB4wttx+cv479gQZYbxfTshoZILPzLkzVJ
-	 wE/g8e0xsuZbj8OwmaJyUZIPEHtf/P7/a0qA7Pg9Yh/m7G1NhNmqFD0m+XQ5AoQGwTQZH
-	 kwp19V6giA1JgJ8BqyqBT9aEXZciqvFjTyv6h2hhiydiC+tRznTrKcCTiaGvzPPj/lQ==
+	t=1797150914;
+	b=i4WcOZXFsSok0obbPqqrslMu/NQzuHCLaTlSEWSwfOzgkjmoew8F+pbgV22mv3ydaJ+x
+	 sEPlAnnci60mB3lk62TSVsx2ABWAZKxwGeFfVPgVfnFuWSawX6L5/6ylelWSTVPuY4pBm
+	 W1DB8O9825v3XwlB4bDw99Fux43W9/E01fCK6PVSKt+G2RY40q1eAXKPFab/L4JpC86rd
+	 ZXVg3wqS/zFjaA583k75eo6uOpbIlkdQOid6fS6/foSR1AYAXjKtq12W2pItpOMalWF7b
+	 ajE+XDFAmR/QsoiSBilyRo2JRQiu81gSm+yKwCOFDKzoH3ftEPLinArGqn0K7Hp5nsA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150914;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=IiSv7HK1j07+VBQI42yMelY9QW5HDAyP3zc/VsrTNZ8=;
-	b=uG998M2XtSazx/Mzo6XwAc04089PPf4i9+Pohg/a1akzoBWX4ZVBOoWNDKReElP8Ll73
-	 +ftbRV+A17Teosjo/H2S2p+c+tXhpyv1nW/KWP4gOYjSJCas0CuHz1C2mnOW8q9ObD684
-	 jBNUoOToZHp9hfak5yIcxIMWYR5Eq67bzKUuRb5nTrWaJqkuB60e9yCEVEiHKJUJLSU9W
-	 53Dfh8DNeT1ywJwo05kUSUw0YLI37YV8sqexT2W95Trc9azbHDq4A+RjTnc2ty7wtdaeG
-	 /8Bq/WVrKG63k1qcj0Cxe4E4v0fS2uXLLZNXwQRjCR7ep+T8MqJJBh18Hj4TtgtHxsg==
+	bh=I0OvlOKDKTef+afK8RiCzRf497rAg5hbxDOxQJ9jM2M=;
+	b=xm3zj9+R0uqbM5Yz7v1zZiUZ9VvwrLhmtc1MTASmbHWV/oCS7s5760qkVUbMgiti7xuX
+	 dF6NFxNwB6EPUXw1oepzqMqMj2IQaDXh2XihSU28edChH1wmHtASZ1iRqN/2LBDWyubVx
+	 gASQ96U0bCQkb9p8SeTYMIiRPLzNrb8/T0JfKAMtszwUTGKzbtF1kmKuYx7aER9vUjA22
+	 aMEqASHOEukwRgqubPstK7HJYp0U54b7y9OQ37w3gSZWRnyU7vVpqqE5JtK6DXnmav2tI
+	 R3JTZrQ2+a/zeH03W5hAJ+kcO8wmjvI6TckJBXYj8icOkJ7A0nY8Vy49BdfirrJoIwQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XWk/Hufj";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hJ4r9Sop;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A5B0606FB24;
-	Sun, 13 Dec 2026 08:35:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E96F60819C1;
+	Sun, 13 Dec 2026 08:35:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XWk/Hufj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hJ4r9Sop
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150908;
-	b=qKYDhCjJl/uubi+9n2u/ZSSddBfbqLr5nXzC01ebch7eUSJWA/tPlgQb7a5x7AUvlyXg
-	 PaDjPXEy7vpSuzYQJPmZ27gpyUDO3PUg8ykUCxVoMzA7p2gYZvMq1W5/LNanzVJ3VZV80
-	 Dh2qrLtiX6fQsdUqk6qLhf/+fbbOogd5c4YuEeRgWnsnI2qbuWsHl+Wx+hmlHnLnVTriv
-	 VTck0AWcxLU5P+YbUU7ODggKs27KF19retfp91FmTq1yVgWUn7jiydhseTTLdF2jeDm0K
-	 iuJU5SIzo5qj7UeKPEPXHc00TneVwnWhtkVNberwAhN8zVGVs42mXkE2i6nijvAMcUg==
+	t=1797150914;
+	b=yKJnq+wAvu3KSHUQ8nsysNgovQ6lIqfOopnoLN5sn0vSi2pLfIm5Z+qT1GaKL86pJLxz
+	 qIh6J1vQNrpPphZNviO7nmBu9yeBdR2O/EQ+kUrkDUWM1XFpiL9CfGGupHCNUB7uEkTDn
+	 9iPezh5Na7S7lqmplf7p41EHfaSSGiMZyI2XSZvQQ+f0qrON6Xy7yhMlPm6WPqhvvvAJw
+	 YR8zvw02UT+Cr18CTeW06gP6hvRCBR5Hf/ThoKdfGAXgwSXPt+czFCcXYRa2O+8AK8fX+
+	 TyoNeFmtsdAmhT17Qt5wqIbdpRlFMvdYZxrmaujmM02DAMJLGTCU3pESUhE0b8VR/dg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150908;
+	c=relaxed/relaxed; t=1797150914;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=IiSv7HK1j07+VBQI42yMelY9QW5HDAyP3zc/VsrTNZ8=;
-	b=F28feQ1ThDE6DgTnBZy+41Lms/rTZZWwgEEq1Srxs0ii/OJQQiSOxIT6infIkq/P6bT2
-	 NkaohiA6wz2YWTSuUeqX5oWNgOCBXlszocyqKVzmXrODk2U/N0sH+Y+rCo/bczguMsraD
-	 LZypNSl1DD5P+bZg+WFgtiBMZ1bXZdH4jyPNBOI5K1eSr5VBk9AWVrYtJHUOxLb+FZBK7
-	 HWIiK1rar6nkkmVpPbJMH2NRWGWikCQxGxRNCZo+sRY9d5+XkzuyRqDx4bYZHP1D+Kr9Z
-	 5ImQQwyP+9us3fZYwO7WWGZoYfDGGdXn5/QUwSweWjrLU3hAtB+tlSaOMyWqoGdcjqg==
+	bh=I0OvlOKDKTef+afK8RiCzRf497rAg5hbxDOxQJ9jM2M=;
+	b=zjxc68D3/d+W3eL8wbaEHLQ65PygNfCWXqO24lRdaiviUhv99cDekEiKZPMFDiW3Xa9Z
+	 KoNxD2KMAI9NBSkG4NAxVaxAh2WWgYAe2G97izm6/GSPzceG6Ci82zf/jRW7jNqfXcNW8
+	 SIyrVi7N4qR8eeOtAzNcOJHqGVJuTqfV2SGFQH+AVVkcfq6vIS0yYp/E9qFIcZBlLfKha
+	 lzU53aq48WQJfFAqNk+NULkNcSqL/fV1XCnGNg3Bh1iXQa4RP4dt5T/gCM4SoXHco11iO
+	 DFvgrk8O6vL/TjQRBeqQz6K94dk/vwObTcfdE9fa0CG8wr2kCnxuzeEobrMwYBx2/WA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 860A81F01566;
-	Sun, 13 Dec 2026 08:35:02 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 984481F01566;
+	Sun, 13 Dec 2026 08:35:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150908;
-	bh=IiSv7HK1j07+VBQI42yMelY9QW5HDAyP3zc/VsrTNZ8=;
+	s=k20260515; t=1797150914;
+	bh=I0OvlOKDKTef+afK8RiCzRf497rAg5hbxDOxQJ9jM2M=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=XWk/Hufj/iFxtGdZKmLGG0Znlv5UD1txbrnwPXzIuo+p0dc3u0gBiXhRiNQzeXDEE
-	 SvPUlO3b+0H0wNb4coGAKSyOYV45su7+uBO5Qh1fnJgqIlklQMAE1nTeA6EV4G3FC1
-	 iuW8BFjY5vtMDBCaa0TU6hcjvlr5QUG3VCNvsFEL3u2e14MG7nslhsSG5M2x/2+dPS
-	 mhu7HHR7rGrjOalzz0qsVvmnUjMPEJ9/8HLjtxXGGePV5w/0cKgb6zSrd/52PcGd+B
-	 zu4fCHTlY9ygewzYT3dGWEfTzY8q5fx9vbP7Z+7ckAqWChf7Q0Kiuh2peEifcEgMQe
-	 xviljWXZV2nFw==
+	b=hJ4r9SopPtXGcqnHk5R/VOc38jWL2SzWV0sOQ206BG3XP0t3dGVFkwlGPQRVBqn/F
+	 qRWf8v6qKOm80VVDcosmHK7qevLUBuv1vFnNmgCAfeIL6ttDyUisCPZxxoO4UlVmNn
+	 /icPADqkVQKvX1ULBCWPhx+2T76PSUp9wY/KwAhbTk9Qp0wZMGDPFRHqpspjy5dtwV
+	 eqOoPLooSxTgQY+wq/bv8Bf+LAXkov60m0JKUGtCJFq950D/PAQiL3Hs9WnKAlQFZW
+	 xAiIpoyLgvaMY3H76F5p0LZsvHYEQ7pKbFiydBYOP3OW+uHHl6d4dIfUZrZ40FgPH4
+	 BEPuyXxVi34og==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 06D3D533E3;
-	Sun, 13 Dec 2026 08:35:02 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 29378533EB;
+	Sun, 13 Dec 2026 08:35:08 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:05:03 +0530
-Subject: [PATCH 5/6] dt-bindings: media: Add the MediaTek MT6983 SENINF and
- CAMSV
+Date: Sun, 13 Dec 2026 14:05:07 +0530
+Subject: [PATCH 2/7] dt-bindings: media: Add the MediaTek MT6983 video
+ decoder engines
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -84,27 +84,30 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-camera-v1-5-88d84cb310dc@yahoo.com>
-References: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
-In-Reply-To: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
-To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+Message-Id: <20261213-aries-vcp-v1-2-29d691be3039@yahoo.com>
+References: <20261213-aries-vcp-v1-0-29d691be3039@yahoo.com>
+In-Reply-To: <20261213-aries-vcp-v1-0-29d691be3039@yahoo.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Sakari Ailus <sakari.ailus@linux.intel.com>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Sumit Semwal <sumits@kernel.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, Tiffany Lin <tiffany.lin@mediatek.com>, 
+ Andrew-CT Chen <andrew-ct.chen@mediatek.com>, 
+ Yunfei Dong <yunfei.dong@mediatek.com>
+Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, dri-devel@lists.freedesktop.org, 
+ linaro-mm-sig@lists.linaro.org, phone-devel@vger.kernel.org, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150899; l=4502;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150905; l=2946;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=UVXGDxnE4IAtGSOcNQNj2eK9IKiHequCqBNZPTuEQdk=;
- b=AvCnQfI8EmGX1KxkUmshTMsUuPEYr3x+rLrU0K0BVmcTnAFgJ3/ro+2sJnL7iabCx+B9e4UL2
- Cl7zMeUzHrfAL1d9nU8zblxjAyKkQxFo5QBZHfRStvYHpevvvvwdEdZ
+ bh=/0R3K5Qf7ywVJzO9bVHC4TU3RPGk0KR5exdsMJ4ZPXg=;
+ b=0LVjGVwr+Dk0dmB6J1veA8HQ4e9loNwRAjVFHAblMvl5Oyc3aLLOzhrqnyWT7xLPOA42ON4KE
+ tmOXDGUAf/yC2eKJSlQrDnIRJe5ywBymY4t02uXk739VZ8W4p9mde6o
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -115,179 +118,120 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The camera subsystem of the MT6983 (Dimensity 9000) has a sensor
-interface (SENINF) with the CSI-2 receivers, and CAMSV DMA engines that
-write what a receiver gets to memory without processing it.
+The video decoder of the MT6983 (Dimensity 9000) has a latency engine
+and a core, programmed by the VCP firmware.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- .../bindings/media/mediatek,mt6983-camsv.yaml      | 68 +++++++++++++++++
- .../bindings/media/mediatek,mt6983-seninf.yaml     | 85 ++++++++++++++++++++++
- 2 files changed, 153 insertions(+)
+ .../bindings/media/mediatek,mt6983-vdec.yaml       | 102 +++++++++++++++++++++
+ 1 file changed, 102 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/media/mediatek,mt6983-camsv.yaml b/Documentation/devicetree/bindings/media/mediatek,mt6983-camsv.yaml
+diff --git a/Documentation/devicetree/bindings/media/mediatek,mt6983-vdec.yaml b/Documentation/devicetree/bindings/media/mediatek,mt6983-vdec.yaml
 new file mode 100644
-index 000000000000..4b196c9ebfd8
+index 000000000000..b421a24b65fd
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/media/mediatek,mt6983-camsv.yaml
-@@ -0,0 +1,68 @@
++++ b/Documentation/devicetree/bindings/media/mediatek,mt6983-vdec.yaml
+@@ -0,0 +1,102 @@
 +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 +%YAML 1.2
 +---
-+$id: http://devicetree.org/schemas/media/mediatek,mt6983-camsv.yaml#
++$id: http://devicetree.org/schemas/media/mediatek,mt6983-vdec.yaml#
 +$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+title: MediaTek MT6983 CAMSV camera DMA engine
++title: MediaTek MT6983 video decoder engines
 +
 +maintainers:
 +  - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 +
++description:
++  The video decoder splits decoding between a latency engine and a core.
++  The Video Control Processor firmware programs the engines and the host
++  handles their completion interrupts.
++
 +properties:
 +  compatible:
-+    const: mediatek,mt6983-camsv
++    enum:
++      - mediatek,mt6983-vdec-core
++      - mediatek,mt6983-vdec-lat
 +
 +  reg:
++    minItems: 1
 +    items:
-+      - description: CAMSV configuration registers
-+      - description: CAMSV active register bank
++      - description: Decoder engine miscellaneous registers
++      - description: Latency-to-core racing controller registers
 +
 +  reg-names:
++    minItems: 1
 +    items:
-+      - const: camsv
-+      - const: inner
++      - const: misc
++      - const: racing
 +
 +  interrupts:
++    maxItems: 1
++
++  clocks:
++    minItems: 3
++    maxItems: 3
++
++  assigned-clocks:
++    maxItems: 1
++
++  assigned-clock-parents:
++    maxItems: 1
++
++  power-domains:
 +    maxItems: 1
 +
 +  iommus:
-+    maxItems: 1
-+
-+  clocks:
-+    minItems: 11
++    minItems: 9
 +    maxItems: 11
 +
-+  clock-names:
-+    items:
-+      - const: cam2mm0
-+      - const: cam2mm1
-+      - const: cam2sys
-+      - const: cam
-+      - const: tg
-+      - const: larb
-+      - const: engine
-+      - const: top
-+      - const: cq-a
-+      - const: cq-c
-+      - const: adl
-+
-+  power-domains:
-+    maxItems: 1
-+
-+  port:
-+    $ref: /schemas/graph.yaml#/properties/port
-+    description: Parallel pixel input from the sensor interface
++  mediatek,larb:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: SMI local arbiter that supplies the decoder core.
 +
 +required:
 +  - compatible
 +  - reg
 +  - reg-names
 +  - interrupts
++  - clocks
++  - power-domains
 +  - iommus
-+  - clocks
-+  - clock-names
-+  - power-domains
-+  - port
 +
-+additionalProperties: false
-diff --git a/Documentation/devicetree/bindings/media/mediatek,mt6983-seninf.yaml b/Documentation/devicetree/bindings/media/mediatek,mt6983-seninf.yaml
-new file mode 100644
-index 000000000000..5749028d0f4a
---- /dev/null
-+++ b/Documentation/devicetree/bindings/media/mediatek,mt6983-seninf.yaml
-@@ -0,0 +1,85 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/media/mediatek,mt6983-seninf.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: MediaTek MT6983 camera sensor interface
-+
-+maintainers:
-+  - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-+
-+properties:
-+  compatible:
-+    const: mediatek,mt6983-seninf
-+
-+  reg:
-+    items:
-+      - description: SENINF digital registers
-+      - description: CSI receiver analog registers
-+
-+  reg-names:
-+    items:
-+      - const: seninf
-+      - const: rx
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  clocks:
-+    minItems: 8
-+    maxItems: 8
-+
-+  clock-names:
-+    items:
-+      - const: seninf
-+      - const: csi0
-+      - const: csi1
-+      - const: csi2
-+      - const: csi3
-+      - const: csi4
-+      - const: csi5
-+      - const: camtm
-+
-+  power-domains:
-+    maxItems: 1
-+
-+  ports:
-+    $ref: /schemas/graph.yaml#/properties/ports
-+    patternProperties:
-+      '^port@[0-5]$':
-+        $ref: /schemas/graph.yaml#/$defs/port-base
-+        description: CSI-2 receiver input with the port number matching the physical port
-+        unevaluatedProperties: false
-+        properties:
-+          endpoint:
-+            $ref: /schemas/media/video-interfaces.yaml#
-+            unevaluatedProperties: false
-+            properties:
-+              data-lanes:
-+                items:
-+                  - const: 1
-+                  - const: 2
-+                  - const: 3
-+                  - const: 4
-+            required:
-+              - data-lanes
-+    properties:
-+      port@6:
-+        $ref: /schemas/graph.yaml#/properties/port
-+        description: Parallel pixel output to the camera capture engine
-+    required:
-+      - port@6
-+    unevaluatedProperties: false
-+
-+required:
-+  - compatible
-+  - reg
-+  - reg-names
-+  - interrupts
-+  - clocks
-+  - clock-names
-+  - power-domains
-+  - ports
++allOf:
++  - if:
++      properties:
++        compatible:
++          const: mediatek,mt6983-vdec-core
++    then:
++      required:
++        - mediatek,larb
++      properties:
++        reg:
++          maxItems: 1
++        reg-names:
++          maxItems: 1
++        clocks:
++          items:
++            - description: Decoder clock
++            - description: Active decoder clock
++            - description: Core engine clock
++        iommus:
++          minItems: 11
++    else:
++      properties:
++        reg:
++          minItems: 2
++        reg-names:
++          minItems: 2
++        clocks:
++          items:
++            - description: Decoder clock
++            - description: Latency subsystem clock
++            - description: Latency engine clock
++        iommus:
++          maxItems: 9
 +
 +additionalProperties: false
 
