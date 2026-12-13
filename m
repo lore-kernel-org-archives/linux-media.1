@@ -1,80 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797202767;
-	b=5DfpBHYLE+vsZvVJhRwXZCeFEkY8A3X/HpNK7VMX6B7CD0sTEbFLq+gg6+LdwfubbBJe
-	 mKEzCv2D4mQtAEbjGHINTs1HPkIT+T3RxVfVew5BrO18Yleu1PCLsoFRBCjEZh07ojsp3
-	 YBqnnChBs5FeAtfXE91C13Aue8zySgTH9w7j2Mutc7d1Ras7CL4LM3UVUVIib/ixz01hb
-	 sLa294ysnBA5aqr4ge6+v2xMOxosgTLW8DbIWJda3DRhANs33TdZUcmpyJkootD0XvJUr
-	 tJjVSlK8G/G+8IRxuIYRFvRZv0jK9sLz8vrFUSl7ggoXDMFb7Svi2AHtZL6VCiZiPoQ==
+	t=1797202765;
+	b=zL3dwXHRN3eg3cjkzUsFMO96WZ8Bj0V6Nz8n9p25C/oeVPeB3bximceqxt43iDC81DNL
+	 Be6t+d4jpZWAIRsE9fbNQupdrda9jnspPMYdxhDR9AZiiM31EB37mud5RXqIham+HMgw4
+	 9bX5R56Vw4y+LfD+6z1JDH7xGBryyNczByPRB7hTeOS4IFJwLAgJ3z6hXajy5cCk57iC4
+	 xTihWLF36MYj4SxTGMu7A4hw9svob48ORzIPKcyH5r76fMwx0RwQtM8K5rikdid8PuFlT
+	 MfnNGppr5d1eMkD7iG0Tq1uog+YQ/iFkA8UJ6CKHpcIQihc+0YFGOJTxNR6tSljnpTg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797202767;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=1/yE1+pb5C1v9iRbSoZmcv0O1wsL/+JK7ov3f/1Ia30=;
-	b=LLQrhZmMdG+LgcfGGXt/fzFapKXnpopYiETG8TAwHyDD5SVylOsZLbdUMmRtmDcyaazN
-	 szRslv0rhEE3+QABm6FoCSJyINzKgPb9Rgv7D/ZF5Lp5qD0MEmCoUlyiUgwVJSNVIKoNL
-	 3hODL05tDdtF9lTQDHZT+399BPqpeUkYcUq3ZOTy61n+/H1zGR1fTQt+Zg5dIJsPnyb2q
-	 m1WWZ73rNyEmRsZLkV1em/yQL6aL8Fnv0rycKMAmygbmi4PNkUoGi1JdzOyoM6FC25QIk
-	 fiRWmXR5guWFLu4TLAD2LinGIZ0xR3Rfei2WxpaaM1wMC9IJbqLz8YmIrWbzdxp/1DA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797202765;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=cfQ+VZxQEIJ8NXa74D8EPEx/M3N8iob0MxihP6ntDJc=;
+	b=kbSsofR1cumXyzuaPMHtVMllAK2TIvDrlZDOGJEwmUJXg1nQeB431bvA79zWqYEWmo9z
+	 f3jzOIZ5dEfzjycRAtUDLbkHjTALriShOGJEgSH0CGzFJREed9sl8ouAOpHs+UBYvn2wZ
+	 2ITpCY/fmjZWDt6K/4gaCIIhWIWw7WfbHwJQYFwamRIfuPDHWnZVHlv1caFNGx6O3YxiB
+	 3Ld2Ahk6Kq9B4RzGtZahD1qDV49lkxu6q2RJmLA7sJCgPE+D8oZyPRIWGNqAj7tXYfpop
+	 mKdKVmeRGzGy3Jict0EirwmxtAmvJCqXWXrVrIZ3mqYiyBeVYQ8QUA62WMqDEskTPnQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mEpBRYSY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k9uuVu+6;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3C53606A338;
-	Sun, 13 Dec 2026 22:59:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0654C606A31D;
+	Sun, 13 Dec 2026 22:59:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mEpBRYSY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k9uuVu+6
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797202767;
-	b=D5Pe86gYL/F0hj3wdDDOuAtuLgTCeTMoKjBieYSUP5EeTu4okwxxhi/gm6bk4lC6Gou1
-	 wuo78c5OUH12l39mw+ZZlKNqQ1Tigr466C5af3PpZ5Xk9riTCvEEpMeIdU9zxU9casjuf
-	 6pY8tkELw3HxlwomOPi/chpx609adHOEtX3Xw954Bcd3HNMmcTLb7VJPasW7qjT3IqGeo
-	 j8DwVJFAXVCvbAqC1R6eyctOjn5jpAOP9GpTuBuo7hRXW1LuTFdWSk9lKjMjcwzzaFQEh
-	 c8QzjBqscDoFXmyaIGDq5iOt/d0twDbN9+Sg2Jgkgk0qLd10fiQowv6OOmrC0c5vDWQ==
+	t=1797202764;
+	b=xQtut4huPm5rZguedOMj4SVp1XbrD2zI+TZOgY6wDx/6XA4PCYdkA77hW+yhuvdri4oy
+	 JJ8o25+4o6hJycCPGHqW/FP81SxJEADaUhwSNOoRYEoON3CJQIwhw8o4vbxuAeIfL4gRe
+	 mj/A2eGrkf1v+pdWP2RG1Cf1RNzaeYPDyz3hoQRggigh2q5Y5lXLM9u3FcTK6zHlLB3cd
+	 QRnSHKA5OV1khGevjGrHxtlE/RHjPfkMb2cIqGAtf4SHZQf5HrJT+bjfHvVtf0/Gq/f+N
+	 jOAKNpEs6YBn3WtfRaEOhDatpy+xFSuCpFecnArAktIhycZ2ltuDV4KjMSirKG3WsoQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797202767;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=1/yE1+pb5C1v9iRbSoZmcv0O1wsL/+JK7ov3f/1Ia30=;
-	b=jBBp5jDsh00uNWzHTtybqrLRsPc22gYzDbUjY5HlstQdBeaYvngBXwmVBjR5MBrNq9ju
-	 CEmEJeBIlkuEg/8roav1LpoXWfXLkvyhsncTEQWGT0EnMim91n/b64ZMVNDQOj1HGrFj7
-	 SS+U4k0GovBenTB0stGWxIcpq6OffTUPlHt3XQiXNYZvxfQppfrLN8Mht2+lxm8p50WP1
-	 Q/Rd1i1HdOfFjcbfBES+0XoEkGT7RqaQJR/2W0sQL4SwkdeVL89Xy6lmAiyJyqBk/+c1x
-	 Oy4eCsOBHDIDFer2U6dSBIOQJcaQ82ns1nihOGvXgrGM7kN3kccrjgVGxSFxARRk52w==
+	c=relaxed/relaxed; t=1797202764;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=cfQ+VZxQEIJ8NXa74D8EPEx/M3N8iob0MxihP6ntDJc=;
+	b=aIwbX2rtsil8GB5E3OX8BZX7/Gr0+Tq7cyMcE+VDgwuB26Fii3Kd6VbuaunY3J9w96qz
+	 mNa6rO2Ee34g2EM+AVtT/dPmT5n6zlSOztXeDgK5KXkEOEvd/jhuEGlWP8o/1zQexszuI
+	 c7po4KZKHxEUTIV/O0CG0+PjnJDqwQ/QfcDstbq3aKsW0ufVBwa75a9LEGyskwUKvKItR
+	 et9raSc1q4iOVIbkYrZiWm7FJSmfP7G/VY8FfxtbWgCEPiJc8tp/vMfOot/kGW6aX2cIz
+	 JlZFKc5kvZWO0YwZ9Bzs2MDdB78t5HIRkrdc6f9MMZtazk4QYeLSPK28LPSiUxv64Cg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C3C511F01566;
-	Sun, 13 Dec 2026 22:59:26 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1163E1F01562;
+	Sun, 13 Dec 2026 22:59:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797202767;
-	bh=1/yE1+pb5C1v9iRbSoZmcv0O1wsL/+JK7ov3f/1Ia30=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=mEpBRYSYXmjxM27cBexw5U473JonTwtPIL79yf1/+XuFhc1sHlJFAM8tEJTioeYxf
-	 i2v5suc1x4zrLBA91xMW8NSLvmhvphKSatV1bscnXxw0/03DKvY4U19/UgU4vYaJ0u
-	 CfNT4URv3v7UHtLDgKGoPbd9lkqg8a6VPcEl949NRMqHY+Tqu1wKNpU6bbySBmhzCd
-	 Ubh12JvySMem4d3IvyMXXmVUlylfgF8NpKqRt7dUHhTgIfMAgM9JFLmfUXaphlRBtf
-	 8f5ZuvivDk8huZjSgHYqIs8f0mOsZ0LCqAWTSTMhwoPtdAk4H9ROdViNortva0z/AL
-	 bQc/RqHzopsRQ==
+	s=k20260515; t=1797202764;
+	bh=cfQ+VZxQEIJ8NXa74D8EPEx/M3N8iob0MxihP6ntDJc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=k9uuVu+6AqaymuEjjD4U9XQDRZyMfjLwQZmKY4euNHnD1y9AvRv7vL9Aom2obkxmD
+	 R03r6/XHay/LBr8QlwhKCkaFsHLtJtXgQkty3905BkqJSDTWv5VoA6jD4i4PnlWEq6
+	 tu6asdTq5hTvc9rrsA1EipYvbhe7UMZTfWYOVRR1WbJxT36akbwgDztYD6lxZjbgMm
+	 8+CVXzuNn/VzKca8kifL+yRmMpN/Bj9q5+t8nJa0lUueBFx2fbY6liGe9vEh0xbQh7
+	 +siRHg/tuVjMKMq3F6Y3pJWfLSmiSbTzFJXUyT4naQhGD5PFALwBoZA+Onw5GSUkPC
+	 dT1X2RrrH2U6g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 51D2453748;
-	Sun, 13 Dec 2026 22:59:26 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 953AD53741;
+	Sun, 13 Dec 2026 22:59:23 +0000 (UTC)
 From: Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>
-Subject: [PATCH 0/4] media: qcom: iris: Fix PM, IRQ power-off deadlock, and
- DCI-P3 mapping
-Date: Sun, 13 Dec 2026 23:59:25 +0100
-Message-Id: <20261213-iris-pm-irq-fixes-v1-0-f056af12509f@gmail.com>
+Date: Sun, 13 Dec 2026 23:59:23 +0100
+Subject: [PATCH] media: qcom: camss: Manage shared PM clocks with clk_bulk
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -85,68 +83,215 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAE0jH2sC/yWMQQqDQBAEvyJzzsDuqkvIV0IOalqdQIzumCCIf
- 3eip6ZoqlZSJIHSLVsp4Scqn8HAXzJq+mrowPI0puBC9MHnLEmUx7ftxK0sUC5dUaCFu8boybw
- x4ThMuz9O1m/9QjP/Q7RtO/D1ugZ1AAAA
-X-Change-ID: 20261213-iris-pm-irq-fixes-5044efe08661
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
+Message-Id: <20261213-camss-clk-bulk-pm-v1-1-97b87738f212@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAEojH2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0Nj3eTE3OJi3eScbN2kUiBRkKtrYGpmmGKUmpaSZpmqBNRXUJSallk
+ BNjM6FsIvLk3KSk0uARmkVFsLAIgvHhx1AAAA
+X-Change-ID: 20261213-camss-clk-bulk-pm-0561d2efdf9e
+To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>, 
  Mauro Carvalho Chehab <mchehab@kernel.org>
 Cc: Konrad Dybcio <konradybcio@kernel.org>, 
- Dmitry Baryshkov <lumag@kernel.org>, Hungyu Lin <dennylin0707@gmail.com>, 
- linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- Lorenzo Golluscio <gollusciolorenzo@gmail.com>, stable@vger.kernel.org
+ Bjorn Andersson <andersson@kernel.org>, linux-media@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797202765; l=1828;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797202763; l=6073;
  i=gollusciolorenzo@gmail.com; s=default; h=from:subject:message-id;
- bh=+GaHOUZ+E1pe1bHcrnNrXqUdptx02aDMCNl+mLw3dYg=;
- b=g0duvStJZtIQCvhyAfwx8cr2desr8hyRoWmZcmqOuNKXML3gLGCc3p+XsaLo/fqFR/ITU5cip
- Hhr3lsWzzOLBMp+tqofSf4fUd4pDDA30VRXozsR1LUOQejKib8F4Yu6
+ bh=2heCpj4/C1okxxeuWXtQeNVhXjKvUjzKFSLMsOllX+o=;
+ b=i0XzrJPlqWnJZmiVspGnbH+fVazdfbtth97R506PkOnxwZ9H1pel1haFy0i5FpNalWNfh0fJf
+ je8fl7grTbYAoC3vAS/y2vtSOGJxJGRqOlEtGHGlt7Ok0iA3gkTCdHx
 X-Developer-Key: i=gollusciolorenzo@gmail.com; a=ed25519;
  pk=vjvEHm9EM/iCs/65F4jmg3XrFaZZvYGvZQRkjy5izFE=
 X-Endpoint-Received: by B4 Relay for gollusciolorenzo@gmail.com/default
  with auth_id=1767
 X-Original-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 Reply-To: gollusciolorenzo@gmail.com
+Content-Transfer-Encoding: 7bit
 
-This four-patch series fixes four self-contained bugs in the Qualcomm Iris
-video driver:
+From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 
-1. Avoid a second runtime PM put when pm_runtime_resume_and_get() fails in
-   iris_hfi_queue_cmd_write().
-2. Drop PD_FLAG_DEV_LINK_ON when attaching OPP power domains so MMCX/MX
-   rails are not held active from probe while Iris starts RPM_SUSPENDED.
-3. Resolve the ABBA deadlock introduced by calling disable_irq() under
-   core->lock in iris_vpu_power_off(), while preventing threaded IRQ
-   register access after power-off, mid-response autosuspend, and
-   teardown races in iris_remove().
-4. Fix the swapped case/return values for DCI-P3 in
-   iris_hfi_get_v4l2_color_primaries().
+Commit e4a73365ec8c ("media: qcom: camss: Add PM clock support and
+integrate with runtime PM") registered shared CAMSS clocks via pm_clk.
+Because pm_clk_add() prepares branch clocks at probe time and
+pm_clk_suspend() only calls clk_disable(), the shared camera AHB clocks
+stay prepared while CAMSS is idle or suspended.
 
-Tooling note: AI assistance was used during audit and patch drafting; all
-changes, build checks, and runtime testing on OnePlus Pad 3 (SM8750) were
-reviewed and verified by me.
+On Qualcomm RPMh platforms (such as Kaanapali and SM8750), keeping these
+clocks prepared pins parent RPMh oscillator clocks (bi_tcxo) requested
+across s2idle and blocks XO shutdown and deep sleep states.
 
+Replace pm_clk with clk_bulk_prepare_enable() and
+clk_bulk_disable_unprepare() in camss_runtime_resume() and
+camss_runtime_suspend(), with a devm cleanup action and a
+devm_clk_bulk_get_enable() fallback when CONFIG_PM is disabled. Also roll
+back previously configured interconnect paths and disable the shared
+clocks if icc_set_bw() fails in camss_runtime_resume().
+
+Fixes: e4a73365ec8c ("media: qcom: camss: Add PM clock support and integrate with runtime PM")
+Cc: stable@vger.kernel.org
 Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 ---
-Lorenzo Golluscio (4):
-      media: qcom: iris: Fix runtime PM refcount underflow on cmd write failure
-      media: qcom: iris: Drop PD_FLAG_DEV_LINK_ON from OPP power domains
-      media: qcom: iris: Fix IRQ deadlock and race with VPU power-off
-      media: qcom: iris: Fix DCI-P3 color primaries mapping
+Tooling note: AI assistance was used during audit and patch drafting; all
+changes, build checks, and runtime s2idle verification on OnePlus Pad 3
+(SM8750) were reviewed and verified by me.
+---
+ drivers/media/platform/qcom/camss/camss.c | 69 ++++++++++++++++++-------------
+ drivers/media/platform/qcom/camss/camss.h |  5 +++
+ 2 files changed, 45 insertions(+), 29 deletions(-)
 
- drivers/media/platform/qcom/iris/iris_core.h       |  4 ++++
- drivers/media/platform/qcom/iris/iris_hfi_common.c | 24 +++++++++++++++++++---
- drivers/media/platform/qcom/iris/iris_hfi_queue.c  |  2 +-
- drivers/media/platform/qcom/iris/iris_probe.c      |  7 ++++++-
- drivers/media/platform/qcom/iris/iris_vpu_common.c | 11 +++++++---
- 5 files changed, 40 insertions(+), 8 deletions(-)
+diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
+index 189f4bada..18c8fa66d 100644
+--- a/drivers/media/platform/qcom/camss/camss.c
++++ b/drivers/media/platform/qcom/camss/camss.c
+@@ -18,7 +18,6 @@
+ #include <linux/of_graph.h>
+ #include <linux/pm_runtime.h>
+ #include <linux/pm_domain.h>
+-#include <linux/pm_clock.h>
+ #include <linux/slab.h>
+ #include <linux/videodev2.h>
+ 
+@@ -5970,38 +5969,51 @@ static void camss_genpd_cleanup(struct camss *camss)
+ 	dev_pm_domain_detach(camss->genpd, true);
+ }
+ 
++static void camss_disable_pm_clks(void *data)
++{
++	struct camss *camss = data;
++
++	if (!camss->pm_clks_on)
++		return;
++
++	clk_bulk_disable_unprepare(camss->num_pm_clks, camss->pm_clks);
++	camss->pm_clks_on = false;
++}
++
+ /*
+- * camss_init_pm_clks - set up shared CAMSS clocks
+- *
+- * Clocks listed in res->pm_clks are shared across all CAMSS sub-devices
+- * (e.g. top_ahb, axi).
++ * pm_clk_add() prepares branch clocks at probe time, which keeps parent RPMh
++ * oscillator clocks (such as bi_tcxo) requested even while CAMSS is idle.
++ * Manage the shared clocks with clk_bulk so prepare/unprepare tracks runtime PM.
+  */
+ static int camss_init_pm_clks(struct camss *camss)
+ {
+ 	struct device *dev = camss->dev;
+-	unsigned int i;
++	const char * const *names = camss->res->pm_clks;
++	unsigned int i, count = 0;
+ 	int ret;
+ 
+-	if (!camss->res->pm_clks[0])
++	while (count < CAMSS_RES_MAX && names[count])
++		count++;
++	if (!count)
+ 		return 0;
+ 
+-	if (IS_ENABLED(CONFIG_PM_CLK)) {
+-		ret = devm_pm_clk_create(dev);
+-		if (ret)
+-			return ret;
+-	}
++	camss->pm_clks = devm_kzalloc_objs(dev, *camss->pm_clks, count);
++	if (!camss->pm_clks)
++		return -ENOMEM;
+ 
+-	for (i = 0; i < CAMSS_RES_MAX && camss->res->pm_clks[i]; i++) {
+-		if (IS_ENABLED(CONFIG_PM_CLK))
+-			ret = pm_clk_add(dev, camss->res->pm_clks[i]);
+-		else
+-			ret = PTR_ERR_OR_ZERO(devm_clk_get_enabled(dev, camss->res->pm_clks[i]));
+-		if (ret)
+-			return dev_err_probe(dev, ret, "failed to set up pm clock %s\n",
+-					     camss->res->pm_clks[i]);
+-	}
++	for (i = 0; i < count; i++)
++		camss->pm_clks[i].id = names[i];
+ 
+-	return 0;
++	if (!IS_ENABLED(CONFIG_PM))
++		return devm_clk_bulk_get_enable(dev, count, camss->pm_clks);
++
++	ret = devm_clk_bulk_get(dev, count, camss->pm_clks);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to get shared clocks\n");
++
++	camss->num_pm_clks = count;
++
++	return devm_add_action_or_reset(dev, camss_disable_pm_clks, camss);
+ }
+ 
+ /*
+@@ -6500,12 +6512,9 @@ static int __maybe_unused camss_runtime_suspend(struct device *dev)
+ 	}
+ 
+ 	cpu_latency_qos_remove_request(&camss->cpu_latency);
++	camss_disable_pm_clks(camss);
+ 
+-#if IS_ENABLED(CONFIG_PM_CLK)
+-	return pm_clk_suspend(dev);
+-#else
+ 	return 0;
+-#endif
+ }
+ 
+ static int __maybe_unused camss_runtime_resume(struct device *dev)
+@@ -6515,11 +6524,10 @@ static int __maybe_unused camss_runtime_resume(struct device *dev)
+ 	int i;
+ 	int ret;
+ 
+-#if IS_ENABLED(CONFIG_PM_CLK)
+-	ret = pm_clk_resume(dev);
++	ret = clk_bulk_prepare_enable(camss->num_pm_clks, camss->pm_clks);
+ 	if (ret)
+ 		return ret;
+-#endif
++	camss->pm_clks_on = camss->num_pm_clks != 0;
+ 
+ 	cpu_latency_qos_add_request(&camss->cpu_latency,
+ 				    CAMSS_CPU_LATENCY_US);
+@@ -6529,7 +6537,10 @@ static int __maybe_unused camss_runtime_resume(struct device *dev)
+ 				 icc_res[i].icc_bw_tbl.avg,
+ 				 icc_res[i].icc_bw_tbl.peak);
+ 		if (ret) {
++			while (i > 0)
++				icc_set_bw(camss->icc_path[--i], 0, 0);
+ 			cpu_latency_qos_remove_request(&camss->cpu_latency);
++			camss_disable_pm_clks(camss);
+ 			return ret;
+ 		}
+ 	}
+diff --git a/drivers/media/platform/qcom/camss/camss.h b/drivers/media/platform/qcom/camss/camss.h
+index 734023839..a3a4ccff2 100644
+--- a/drivers/media/platform/qcom/camss/camss.h
++++ b/drivers/media/platform/qcom/camss/camss.h
+@@ -26,6 +26,8 @@
+ #include "camss-vfe.h"
+ #include "camss-format.h"
+ 
++struct clk_bulk_data;
++
+ #define to_camss(ptr_module)	\
+ 	container_of(ptr_module, struct camss, ptr_module)
+ 
+@@ -126,6 +128,9 @@ struct camss_resources {
+ };
+ 
+ struct camss {
++	struct clk_bulk_data *pm_clks;
++	unsigned int num_pm_clks;
++	bool pm_clks_on;
+ 	struct v4l2_device v4l2_dev;
+ 	struct v4l2_async_notifier notifier;
+ 	struct media_device media_dev;
+
 ---
 base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-change-id: 20261213-iris-pm-irq-fixes-5044efe08661
+change-id: 20261213-camss-clk-bulk-pm-0561d2efdf9e
 
 Best regards,
 --  
