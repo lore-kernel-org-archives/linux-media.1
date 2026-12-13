@@ -1,80 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797170211;
-	b=e/3OAPBOWUgtTzmOJDzItjT/z91hgQS26VlGTOlkfUQVaNWqjjserXLJznIYmTznpRX8
-	 7GFzFvRSRMaYpbWOWsHspsMuJbJPNExWWLz11W3txW4GnUmk0aYFrAuGXElXFmhhOX/Qe
-	 P8NWsiqs5msEDXueFHUtKGuAsZOTIZQslf98ptSDMU+EgoJ4sWEv1Tf+RF9sdI6HoI26A
-	 ew+o4ThwUI8usfzxGZFN04adm2vofa9+AFNGUqIKmdQw6Yz0J/sqMIhmbzJywksiLb9Mt
-	 sMngSXym9oZiSfFtCM7c7P7WpEUSAbofmQ2Yp8TcHtCeYsRgvJxsJyhQJjwmflHsrzQ==
+	t=1797178514;
+	b=46WvTApuhkOYB5TPWbuX5o9tJH2tbMiV2iViad4WZAIYRTDsBa2JoYnwugbVb2VsCacn
+	 wEy27PfEn7HdvIZgNvEPXjzlE6Z6MV+1Xq84DpUo1GGqdl1NX0Ov3mFAAxty6UYhjnNAD
+	 SwFY+2rrfwMVPmRDfEy0EMJWrdRXsyUveflJWNOyeTGt9pdEBlxLq2CGbR0S7eM2dgvu4
+	 /bKYA71V0InaiSmD0fGr+wIroRk1g6xk1d0duJuvrXPNEM42z+ohXFz/KtexBNYtJaatD
+	 TlD6+RMssw0mdBADC6nT93YmQnEyVd83pxHPa3RkZzsmBypzfLPOzapdP4duOf5ddYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797170211;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=wm9tMLkCH6ovy7W+TLfcJ9jQ+ku1aG/z98dfBsC5liw=;
-	b=Wy0gng++gucTVMr3B3LsgMfGIwY6HG73rL/uvLhL3byKqXGV7Dy7FwFPKTZNC96P9g7N
-	 EvJJV/U9g2EgGHxZjhzAGD4Yjm2c+4f4mWqpmGYIMA3cW1esTbhJoUMYOKsR368x5aTCN
-	 WZeW+hyeNIllr2GhhDSkVLZVjwp+fc0jWP/8wJp1V5PXgO1q+JzrpU4xXMf5cET2NUDLO
-	 pK7vNkZmTfT95KY+U/abLr06IlfhavOZgVC3vh+ThquIgvTxNlGFb/gciriJoZzNwsQr3
-	 TYcoVlXFDVTpDBZwvl42A606SGWSZaUAJWkHTLkCFwZQj3qSY6EAL4iaa4+2pjAVuyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178514;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=jwgfOoSZZxCv9ttbXRXaATxXXlqDr3ubywD9w7cSp8g=;
+	b=wg9ffD30rG7HjDVsV7OjQmYJXbg45JVG0DklGhCQjJOyt7tcRhjrhjqjoz+0/BVmB7QT
+	 RhGyNXIItUScZs3dtPprwuyVnH4ebx0UPrrnr/3TCbvS48nYy/c41thO98FzHWDtSaZY4
+	 pykLb8WJhJQtG4aDKDUkJVSvvZrPziA3isDGca9OMLok7omBU6ZfwLCSZ/lnDqHhG60Vq
+	 nQYynB7tp8OfnzHDA/RX9L3auM0kNYWE4KK98qKlGBinrzHR/hNBNrQr0/wb0UZX4YszT
+	 iU6ek+s/yo70X2ObJJi6qW9NpHU3KvkOLkGLSHeMRbX5HH2k8hFJgSaGUhIbFBVNrCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dceOTM8c;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fd35ZZH5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4B2D606A327;
-	Sun, 13 Dec 2026 13:56:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4B2D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 761FB606A33F;
+	Sun, 13 Dec 2026 16:15:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dceOTM8c
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797170211; x=1828706211;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=wm9tMLkCH6ovy7W+TLfcJ9jQ+ku1aG/z98dfBsC5liw=;
-  b=dceOTM8cLZHJE8yljctyfMRhzdtntbaylBSwjnj1xmLj5unIN49Hso4E
-   SF8gIO47mNrdMXSnd7G/mb30EIDa+B51YClgGmxUiyWEHCixlGWZun9lK
-   fs/+HtBdtMn4krPWblGJ4/pLKY5COHfOZOC4usSZEm5S0rC7FRCtv75il
-   qFeJfXRrisISgahpXjKMihJpMqkffHZifthtxRgdxKZnkOkBGScWgd5cu
-   pDj3laFQqfCkedFtPG55qW1EQ2lVkE1QmHz00dhTvnqs4VrHumhJGorOr
-   eLu3WvwfywVEiGafq3koWlY1DRfXjzix2DHmCgD99XNr3w7vzgRUKcbLl
-   A==;
-X-CSE-ConnectionGUID: 1x6dlkNDQkuSGuV4TQF5vw==
-X-CSE-MsgGUID: cxRKtyRKQOOzGc5jF8mxPw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6319419"
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="6319419"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:56:50 -0800
-X-CSE-ConnectionGUID: kGqzHLqdRe+1q0bFcxMHMQ==
-X-CSE-MsgGUID: aLv6Sk81TGeO1ffiE9b0+g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="18354869"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:56:47 -0800
-Date: Sun, 13 Dec 2026 15:56:45 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Guanxin Li <202635561@mail.sdu.edu.cn>
-Cc: Hans de Goede <hansg@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fd35ZZH5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FB491F01809;
+	Sun, 13 Dec 2026 16:15:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797178514;
+	bh=jwgfOoSZZxCv9ttbXRXaATxXXlqDr3ubywD9w7cSp8g=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Fd35ZZH5nI2iBjj8qgbYRuHGqsASLvsZaOtb3BmXA5escjuf3co7lwiVjDTstl2Qj
+	 ckiMLRmwAbZq1GnoMrcsN+1orB4pUF4aG9RjxU2ANcOKlRrHpY3VOBAzBsRMxw2X0d
+	 nfWKYrV56B1HSbSsLMdRle6vLLajFoh719H71VRannxXons1SdaK4IkibWxRnTUtJN
+	 4yGmQ+D5ZHrtJRmN2n9Xcph+rdn2QuWxqFJer67BNjw0YDB6n6I0kwJu5RFKX/1cRS
+	 o3BmOwK6GhtvUnEdFCh+xWVTMSNIeYkjGxoo5cOnY18cBYnR58Jl5lnsHrpirzOTR/
+	 4UioHHgwRvD/Q==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Sumit Garg <sumit.garg@oss.qualcomm.com>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+	Bryan O'Donoghue <bod@kernel.org>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-staging@lists.linux.dev
-Subject: Re: [PATCH] media: atomisp: Fix scaler descriptor leaks on setup
- failure
-Message-ID: <ax6kHUr8x8tZf4Be@ashevche-desk.local>
-References: <20261213082129.1503588-1-202635561@mail.sdu.edu.cn>
+	Alex Elder <elder@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Jeff Johnson <jjohnson@kernel.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Sean Paul <sean@poorly.run>,
+	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-media@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org,
+	ath12k@lists.infradead.org,
+	linux-remoteproc@vger.kernel.org
+Subject: Re: (subset) [PATCH v4 0/9] Migrate PAS clients to qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset()
+Date: Sun, 13 Dec 2026 10:14:45 -0600
+Message-ID: <179717849287.1234987.9934051881040464121.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
+References: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -84,41 +89,26 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213082129.1503588-1-202635561@mail.sdu.edu.cn>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026 at 04:21:29PM +0800, Guanxin Li wrote:
-> The single-output scaler descriptor owns five arrays. If an allocation
-> fails, the constructor leaks the arrays it has already allocated. After
-> successful construction, load_video_binaries() and load_primary_binaries()
-> also leak the descriptor's arrays if a scaler allocation or binary lookup
-> fails.
 
-How did you found this?
+On Thu, 10 Dec 2026 00:54:42 +0530, Mukesh Ojha wrote:
+> In preparation to remove qcom_mdt_load() and qcom_pas_auth_and_reset()
+> public function, migrate every user to the new PAS context-aware API
+> qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset().
+> 
+> This series migrates every remaining caller of the deprecated APIs
+> (qcom_wcnss, adreno zap shader, iris, venus, IPA, ath12k) and then
+> removes qcom_mdt_load() and qcom_pas_auth_and_reset() entirely.
+> 
+> [...]
 
-> Destroy the partial descriptor on construction failure and the complete
-> descriptor on the affected error paths in both callers. Clear
-> num_yuv_scaler when the capture scaler binary array allocation fails so
-> that unload_capture_binaries() does not index a NULL array.
+Applied, thanks!
 
-...
+[1/9] firmware: qcom: pas: add qcom_pas_context_init() for pre-allocated context
+      commit: ca0bc77b0b8a8d9714a42c1fb2596ab90392ee76
 
-> Fixes: ad85094b293e ("Revert "media: staging: atomisp: Remove driver"")
-
-Have you read the title of it? Doesn't sound right?
-
-...
-
->  ERR:
-
-Can you fix the rest of the cases using a common goto label (say ERR for the
-consistency) and add free-kind calls there?
-
+Best regards,
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
+Bjorn Andersson <andersson@kernel.org>
