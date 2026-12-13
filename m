@@ -1,77 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.82.102.206
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797131250;
-	b=m8Hya0PP5TJNKKyMIr8D1Scpl85uPRlRcyFuiSnGP5GkPFzWYajbQTcEdbpECzBBy6t9
-	 miTGx206qmMVS3VbIB90eu7T/ej3nQnaJWaD+QvY98WcXTXaamXktsqU3xWHmUndpPrOO
-	 qyY87h93umUMEC3ALJXBwryLJVCZbR8DOtT/Pg2w3HDztC6cDc25F2N2VJsn45JnpMUTg
-	 68om7eMgjGaICpBYWMZ13tJg+tYtGD3GuHbvdBO5EpoHRX/EtKNNX2t0BVcvFPfm3crXb
-	 0BRpnc+Aa0MAonU6qnKLOO/5e0uzXDh3sVYWtQlXw2LpguMGdiYpjo9bdyZhe70GWHQ==
+	t=1797135437;
+	b=askLn2w+i9epCSAaAEbeKI/iU3OccNTP2C/ykOdQZrDgqnJYEdiQ5Jk0a4OzrE7Zp1M4
+	 ODcEV/0F20hHS2AnHwVyZFaLqHdHxy30ps/f0J0/wvdZAkpNcLb1Hepa+kbMcF27JObJ0
+	 Na5bI+X5zojxBSLFhwhSeCuhCvEhJofDmzH0lcO/3d/uzGnz2eyK4trH8R5Y4+cqAR9rS
+	 5eHnic6RwQteI1xALZsPts32XNnnCEV5J4K1UHmkS5LlhW1ovJErRDLIip/MQWVKRvItC
+	 Xwpx7Nd2auqxHklZ1I+WlYSDRGO4x8o/clQknNuvoYv8KWYaGBb6blzmxMuUNsoedZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797131250;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=CehDYtRkbSfLZP3iKPowKcRQqUdRUvDTMYwMILH+S2Q=;
-	b=OwGY9sjsEEny6ZWNebzUG3VMntUuzamOYGv6OxGOvKYM/ot7h74+mcOeQRuAQ6KdH9f8
-	 VeWb1fNcvvk1IhADzfCP8fK6KQIUHFj8vhjRITrnimrgW6sqdFH55YV+bLXenhUOQhPq5
-	 NLCQT/m0//FpDo8ASUA7NpT6NHYwVXN4ioSGNp/mzAzDADLlgp2Q0j1XNqK4m0sOKiuNS
-	 U6K5izMBdNAjXrP7Z2vRVlYPx6wSEzw01JY0Hn02Jf48hcKJirFdBO9LUzEeBIpxO9CAw
-	 CDD9BD1dKb4jdUvB1lWThkW9VH0sX39aoLIvb0n/VLefyBrPGwxDZxMmJ0YaAmL/kXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797135437;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=wHMhk6sKP8UDMnsuORDwspKYSL4MKcpK6igjZACMCok=;
+	b=dy00yfWTUzeimFzQNunkhpl/64q/qF/sq30VFDYDP0O5qDz8Yd5uIIhN1qAk55UDszti
+	 7GKQBNq/F0zRMjnyAW2d50jDQkX8NlVdOZsvSQN3xLY8UBB+/rsuk7N9zg0DnkrekiPtz
+	 LID8QVHmd9CPPvRaeV7Mz9Bj39wIcJngxhTbD5MCMAp2fcWjXWox2mGGehW8hiQpPWlbi
+	 RCz4klmnr93g+bvHvaI4BpwH4pf0KWsBr1EpGdNjZCmSIGZmKav80Yigj2+HhdHwU3ftu
+	 LKZd1SGwUO2wbT31lgzQ/8ft2BRu+gERuMQddeAgBVWKagQct7WCdy3uG4EgoegYJ8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=Zei7KLaD;
-	arc=none smtp.remote-ip=203.205.221.210
-Received: from out203-205-221-210.mail.qq.com (out203-205-221-210.mail.qq.com [203.205.221.210])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=parsaj.dev;
+	spf=pass smtp.mailfrom=parsaj.dev;
+	dkim=pass header.d=parsaj.dev header.i=@parsaj.dev header.a=rsa-sha256 header.s=default header.b="Qznd8v3/";
+	arc=none smtp.remote-ip=35.82.102.206
+Received: from hognose1.porkbun.com (hognose1.porkbun.com [35.82.102.206])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7754606A31D;
-	Sun, 13 Dec 2026 03:07:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7754606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5AB4606A31D;
+	Sun, 13 Dec 2026 04:17:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5AB4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=parsaj.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=parsaj.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=Zei7KLaD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797131245;
-	bh=CehDYtRkbSfLZP3iKPowKcRQqUdRUvDTMYwMILH+S2Q=;
+	dkim=pass (1024-bit key, unprotected) header.d=parsaj.dev header.i=@parsaj.dev header.a=rsa-sha256 header.s=default header.b=Qznd8v3/
+Received: from parsaj.dev (unknown [169.150.196.31])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(Client did not present a certificate)
+	(Authenticated sender: hi@parsaj.dev)
+	by hognose1.porkbun.com (Postfix) with ESMTPSA id AAC8B47D38B;
+	Sun, 13 Dec 2026 04:17:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=parsaj.dev;
+	s=default; t=1797135436;
+	bh=wHMhk6sKP8UDMnsuORDwspKYSL4MKcpK6igjZACMCok=;
 	h=From:To:Cc:Subject:Date;
-	b=Zei7KLaDJzE9Cvh/xpYtZMTKl3def/JbeJngzVQL9MlTD1Ju16/I+4HALs/0+5KH6
-	 riH3pefHNLV6+ffjJl5B4v9RCPhO7rLuaAn0bVlMmpIo4OkL5sW3zksfJuf/xDYMux
-	 eUoKcuWzJce68kWZvuchUkzUayR48TN1EJC7OPtw=
-Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 1D6ACA4A; Sun, 13 Dec 2026 11:07:22 +0800
-X-QQ-mid: xmsmtpt1797131242tqudwc639
-Message-ID: <tencent_578CC72F2EF9C70DF2100C58875AD407BB05@qq.com>
-X-QQ-XMAILINFO: M0vdiI0AC4YkH0o2MithT8ygv95SYG9lRz8HZAOO8bNQlx04dkJqSwsjSjb5XK
-	 Pt6ZR7VL4942r5/OsWJ2QwirkFNxCs40L51zunTdEdUbNanyKsIKItYV56OCZ+1vLdKo4RICHGJi
-	 XqcJ1x5gzg3bKZyb64JaFQ3xyWPAd8kN6fqiWhiR+tAEJYCNom2USkVBnPGyB8y2v5yrMJf9jvkc
-	 ZYvboJ1ODfpgYzIW9McnLrYj/GsgqRbYlIzswfjpPvBpSlMkwSPazzRph+nRa6iAV9H9GKnP1S7p
-	 SuRSanE+pEBluCjV0KuX3VuZXrYP5toy41b5TqsLxBIBrnxpCehveXdpXKzxOfOwEbK8kTCz9khT
-	 otf0g+RQLR84TZZOhHNif76DHgWN1fS6/yxodl5fm2cJka0PcvOaw8TjYFc+TC4IfgYzOKErWrBY
-	 DgVqUJTCB6en2fA8i8kmeoOoaaZuqCrBjWSK2GDCWPIr9NEnQdVUMmveXMMp+k7FIY8iLylZDiH1
-	 GX3HJs5LODLcUTlRSM0xkBaVxktIUC+Ai5VWX9PUxz1ty1uDcOFaCStFz5ZaU4PlEV04XblvQUKX
-	 5B93BxVzYwUz/jvr238QtJzMJdCpWtvZ1BhWmO8LrzK7mNe81jTZYMSRZdjHvOyxKc113FWC7egU
-	 yray32RkvuRSp4o/2tfDylfclm1OPITb1vFoYC2ioPiZmwy6+2D71X/njGsWRqpd/tdkLVgi52wB
-	 +zD0+987xFS6VffVjiLjl2erFTetTvGt2SClKrCRo4vuhbEjP1OCcAs09RdFTheRv2kEgXE66/0E
-	 9oKl5A+05PayRf0y+SoIDALb/Jxj6xUlSnQb4AuQgxLCPjMGk/0/TE4i4I0IF9qv/62FbjK9ed/1
-	 mAnd/03ppNlhPqO6yQITfCyb2+HFBZnKz5mwYeZvaBw7RYtKEHeRLmkI46ZAJuNuyFeJqCvt43UC
-	 V9k5VzaqOyFZvxe0sqbmrQqH+VKsWpmD1dp8iLDgZWBURZwR15f1u+pInfTzQ1J5myM7WHAw3CAk
-	 CfqEA1LBU/zDseTgD5AwqOb7fVSJCtqsgG9SZuXG0W8R9CJVIgj/adNbb2Bq8i8h9cn+Mo2g==
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Daniel Scally <dan.scally@ideasonboard.com>,
-	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Lingfei Cheng <chenglingfei@foxmail.com>,
-	linux-media@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: mali-c55: Free the IRQ before media teardown
-Date: Sun, 13 Dec 2026 03:07:21 +0000
-X-OQ-MSGID: <20261213030721.3747833-1-chenglingfei@foxmail.com>
-X-Mailer: git-send-email 2.43.0
+	b=Qznd8v3/pTSkXez+h/flmvrOb7g0cHJURQfzuPia2SlgpmcjX883vlRv9lNDI06D5
+	 ie5In3VvymRf8OVSxiFqo3WXqxihEeEnhjggLLiNMwv1CFXW9/1Ag+cLXFj4vlnOMF
+	 x5PnszwNFqFoSbTB1EqYdCxiNQLvV76HqudJA6z8=
+From: Parsa Jafari <hi@parsaj.dev>
+To: sakari.ailus@linux.intel.com,
+	mchehab@kernel.org
+Cc: linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	quentin.schulz@cherry.de
+Subject: [PATCH] media: i2c: ov5675: Report the native size in get_selection
+Date: Sat, 12 Dec 2026 22:17:03 -0600
+Message-ID: <20261213041703.1861084-1-hi@parsaj.dev>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,58 +67,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mali_c55_remove() does not free the IRQ requested by runtime resume. The
-stale irqaction can still invoke mali_c55_isr() after devres_release_all()
-has released the managed mali_c55 object; drvdata is cleared only
-afterwards, so the ISR reads mali_c55->base from freed memory.
+ov5675_get_selection() handles the CROP_BOUNDS, CROP_DEFAULT and CROP
+targets but returns -EINVAL for V4L2_SEL_TGT_NATIVE_SIZE:
 
-This can result in the following KASAN report.
+  $ v4l2-ctl -d /dev/v4l-subdev17 --get-subdev-selection \
+        pad=0,target=native_size
+  VIDIOC_SUBDEV_G_SELECTION: failed: Invalid argument
 
-  BUG: KASAN: use-after-free in mali_c55_isr+0x47/0x440 [mali_c55]
-  Read of size 8 at addr ffff888012c30040 by task irq/26-mali-c55/186
-  Call Trace:
-   <TASK>
-   [...]
-   kasan_report+0x117/0x180
-   __asan_load8+0x94/0x100
-   mali_c55_isr+0x47/0x440 [mali_c55]
-   osnoise_arch_unregister+0x240/0x240
-   irq_thread+0x165/0x3c0
-   kthread+0x297/0x300
-   ret_from_fork+0x4da/0x800
-   ret_from_fork_asm+0x22/0x80
-   </TASK>
+Report the full 2624x2000 pixel array for it, so that userspace can
+query the sensor geometry. As described in commit 221827ee2da4 ("media:
+i2c: ov5675: add .get_selection support"), the array has 2592x1944
+active pixels, a border of 16 dummy pixels and 24 black rows below it.
+This is the rectangle the driver already returns for the crop bounds.
 
-Free the IRQ before media teardown and devres release. Guard the call with
-irq_has_action() because runtime suspend may already have freed it.
+With this change:
 
-Fixes: d5f281f3dd29 ("media: mali-c55: Add Mali-C55 ISP driver")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org
-Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+  Selection: native_size, Left 0, Top 0, Width 2624, Height 2000, Flags:
+
+Tested on the OV5675 of a Xiaomi Redmi Note 10 Pro (SM7150) with a
+downstream v7.1-rc3 based kernel and device tree, in which
+ov5675_get_selection() differs only by the client_info argument.
+v4l2-compliance -u on the sub-device gives the same result without and
+with the change: 46 tests, 45 pass, and VIDIOC_(UN)SUBSCRIBE_EVENT/DQEVENT
+fails as the driver has no event support. On this tree the change is
+compile-tested only, as mainline has no device tree for this phone. I
+have not seen an application fail because of the missing target.
+
+An AI coding assistant (Claude) was used for this patch: it noticed the
+missing target while the camera was being brought up on this phone,
+drafted the change and this message, and ran the tests on my device.
+
+Signed-off-by: Parsa Jafari <hi@parsaj.dev>
 ---
- drivers/media/platform/arm/mali-c55/mali-c55-core.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/media/i2c/ov5675.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Tested on v7.4-rc6 (292ac9b693fa) in QEMU with a synthetic Mali-C55
-platform device and an injected IRQ during driver removal.
-
-KASAN reported a use-after-free in mali_c55_isr() in four unpatched
-runs.  The issue was absent in the patched runs.
-
-A reproducer and logs are available privately on request.
-
-diff --git a/drivers/media/platform/arm/mali-c55/mali-c55-core.c b/drivers/media/platform/arm/mali-c55/mali-c55-core.c
---- a/drivers/media/platform/arm/mali-c55/mali-c55-core.c
-+++ b/drivers/media/platform/arm/mali-c55/mali-c55-core.c
-@@ -863,6 +863,9 @@ static void mali_c55_remove(struct platform_device *pdev)
- {
- 	struct mali_c55 *mali_c55 = platform_get_drvdata(pdev);
+diff --git a/drivers/media/i2c/ov5675.c b/drivers/media/i2c/ov5675.c
+index 47837d13c1f..4937e9bb22f 100644
+--- a/drivers/media/i2c/ov5675.c
++++ b/drivers/media/i2c/ov5675.c
+@@ -1083,6 +1083,7 @@ static int ov5675_get_selection(struct v4l2_subdev *sd,
+ 		return -EINVAL;
  
-+	if (irq_has_action(mali_c55->irqnum))
-+		free_irq(mali_c55->irqnum, &pdev->dev);
-+
- 	mali_c55_media_frameworks_deinit(mali_c55);
- 	if (!pm_runtime_suspended(&pdev->dev)) {
- 		__mali_c55_power_off(mali_c55);
+ 	switch (sel->target) {
++	case V4L2_SEL_TGT_NATIVE_SIZE:
+ 	case V4L2_SEL_TGT_CROP_BOUNDS:
+ 		sel->r.top = 0;
+ 		sel->r.left = 0;
+
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+-- 
+2.56.1
 
