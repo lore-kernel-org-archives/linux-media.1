@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150918;
-	b=mLlejzp0vvTeNap0MZbQyRJvmjV2IUlrKIjb3XsRSabvggCQvV+1qOEN+7STSbXcrIOr
-	 bpm6EEE+Oec2yXmjLwmbPaW4YyuDaZ8IGUQws+WPAJuGQqvwfVZJf+NVuoPi4lT177X42
-	 aJtTp0IOsO+ip5Jx3qKYFRssbG8Tn3veJPT9BizEzXNf4EAtUZDY7pAHT/S8W9kX9Fkt5
-	 TPDverWiaxM0DNMScx5QtQyuRP2or479GQCUvlyosxWvKK98fotWO5/pVGYPS8ywiS9OT
-	 DZ9SR5Zy9h2PXuw6Y2LOkRLocSsD5h3o//sgkUuQYnE2R4xDt/7bIXW6zSM6fA0AlTw==
+	t=1797150919;
+	b=PD/5lN4p0vEuT59kGAX3YIgqOyhQ40YT1BgXcLNsDs2zYdyLCbcIFQ2L2q6o9uFqllCw
+	 Vq8lZS7sXRHOsG76JI74mfNs60PLdcPjwLnTMWi6P8ku0BVfvi6Achvn3N7t490eZEBp2
+	 AFSVZ3mgLTu5lBdcTJS//xzq1JSqT6XqgGqvlFeGrCnGRMODH/GZiJBE6NeqOEislrGWj
+	 tU4OK3lj/L29Q5adv9tLw6Xnsf8Xt4izBiRwqp1GA2NU9P2hz4Ac38coXLvX2r0Y5RMNw
+	 NbMqHiRnT+XcAwz2DFqPUpetI8c+UFYy5YVyUUtDNABBS4cvPd20txePbDJ/Z0KjVxQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150918;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150919;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yKjuL9rBn6+fiS4N5uzQdrcSt/PuEHdKRB0ceOyctfI=;
-	b=k1f45slUhcFYr5cW8muZ2K5/Aw1CxEk8Zvmump2iW8jRPhKHfQeA9XidoWK4+0my/TIo
-	 6DWcfSSikgsfpl0v3SYjIj+uYWe8tEPABFk28vNKD2cfHMZbPEFJT3qfW6/NnBVtB+re9
-	 m2XDumSL3WIGrX+K3jmOp6Y0Zxd45/veuL8i8kfP7ZKh9VsOqcB+ezWozmbHnTXQ1Ax7A
-	 TctYJXaI5e37bs3kNR1TbZthDct37T8NJGdCdNCOBw5z+IKCL65IobPCuTT0mn+OK2QkK
-	 qR9peYc7KwCy95mTZNdZMZmXi8bgIfXkdssuK1WAFnh4p7WTGyV9YesaATtQfKDtDpQ==
+	bh=Ypih0Oi242vah8l8c+YipnFF6VxnGVT4bDngPDVbRqY=;
+	b=nP0e878dPuVA+dP+rsoBbWzsCaJc7h06M+4fNuLMj472ZbPtxtpiIrPn9UEecNVPjGfV
+	 SETBRnopyrJrNYD7/nmqfzzR4ALrKKIjmLmEu0GmtFW2xzYi67sD7Ii3sWNJ4zvmt7Ck2
+	 bf3gnYhzDTnytVfNHZV4d/BkqWGVYUC43x30xbLrkouX6emrFludLniyocsT8VNmhf8yX
+	 wEvVW+IN2xSixWhaWVWKs3Fpm/O8l+I+8mzE/e6s27OkdlL5Qg0a2opfg6ZO8ZTqvsg/X
+	 pCXX1AeTV+fdR06LfLMBq77SxH/VwekskN6Tlf9glxgVPWvzUtb2Pj/cNKORk+/n24A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhHwbUhJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKmnWV82;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73725608290F;
-	Sun, 13 Dec 2026 08:35:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF4A66082925;
+	Sun, 13 Dec 2026 08:35:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhHwbUhJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKmnWV82
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150918;
-	b=z/mmccBBelF6OT9WiGXUa/Xh+mCQkNH6HidX1AIz5hyoceOsLGyHhpjkutsVcvWQ3su7
-	 ++vWzaNpxKgkwl/WLdzOrNB3zTtH5hhK0z/CjnmczeGpDZrT8RNQ3y1ploNQCplaU5j0x
-	 RZpMiI/nD0iwZeh6Xn90o/BFEQUoZ18YAzj/zDTcx63BDswcRDkuLdqPkbNxglMRgkOlm
-	 KryH1B98WFdWqRyxIGOigdrTePiDm+SGI6HG7BZGGt9vbFdhdJVy8q5Y/5iS59+FPZypr
-	 666Lv/5wR6+fAWtb36+zcuNNmaJYz1hkZnHJDsFuEfiTckhaRM/BHzsWvL+z19f+auQ==
+	t=1797150919;
+	b=nryYYvs62iw2sCuceKxr1nPIQyz8rP5UhlEn3pQZMhp2UxGNfRajSqPNW4WLQh8JKjLw
+	 VYOw5eeKPRRR6Ud5udJa25Y5DRq9QCe6fdDC2ngzsdyv4Byx6npqOaSBeNdex4UeSKDg/
+	 qO6rdXvhH/FC5Z4be8LV65RY2LKnWx9LMKc9wco97XmBTGLYrEIzlHattsSPM+s88vmXP
+	 g4F17cp9a2JqKEwgexb6WuZzXcfV8aX2RDW3uxi6dAszGcE1Dc135fh8as6J9YW3KOzzE
+	 8Ai5o8MYP4Ja7eVGMSL2hyY/B1cSEzkmwLBJfXSyKpFCK+7fm98WzVOJvhd2H3Ng6ZQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150918;
+	c=relaxed/relaxed; t=1797150919;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yKjuL9rBn6+fiS4N5uzQdrcSt/PuEHdKRB0ceOyctfI=;
-	b=PWEsS8gOPMdfxcxYMrSBuf0VhiyHg3Ks0cvvyvYokQhMBxnD7Qkw1OLsyI2bAxskI7lI
-	 HN/7n2Pyd0JutkSvZhkYPpzNn4VIVpqCFANP/DQOdHlyQnVN3p9eeN45CLt9ldyvFevzl
-	 RzjJ2WUdXJ63RS3k+zUgwziTLNn+O2ZVSLrDkl5wXcFnr2fq0XDy/gkxspKNlxvFhkDJ4
-	 jkeAKskvSAdwPE+Hff/LEheEPr537oJy4HJbXsyOLVfgJMtf/IGGwGclzdJRsEllT69FB
-	 s7dIyxAr7WLE930m2gh81eWJGRXUMiKrULPukUSZGO3eq/xKlIjkx5QPBymj9RHCrjQ==
+	bh=Ypih0Oi242vah8l8c+YipnFF6VxnGVT4bDngPDVbRqY=;
+	b=SU26n/fYLtZcCAlWEgu2WYmY9N6s75PXoI3WBzfPzCfR6whmhIEt3FcdJ7ZEOkOaXYng
+	 hjjiZRqvyBpuXUKetmb9ziOhep529NJSFUKkdUOPyluBEC0zxmJv7puwGTO/gfEdcBGwU
+	 tPKQOMQXNza9OVdbICLDsVky+yFDc76LmItmBtj/N1LOgUl5G7yfZqe5riSBKGwQDI1ko
+	 Y932wk7ckvovUbkqyjAhkspwHfjY4/ku8rpbOUYsvIbEvWtforvWNPerUX2tGfXIATVSB
+	 wR5IabqNkw1JE8qQQuGXmzdGxcFEEOzgzvBWEwQhL5xGUkn300MHeajLZLqO+JeCQ9g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B2D421F0180B;
-	Sun, 13 Dec 2026 08:35:02 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3ABD51F0156B;
+	Sun, 13 Dec 2026 08:35:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150918;
-	bh=yKjuL9rBn6+fiS4N5uzQdrcSt/PuEHdKRB0ceOyctfI=;
+	s=k20260515; t=1797150919;
+	bh=Ypih0Oi242vah8l8c+YipnFF6VxnGVT4bDngPDVbRqY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=XhHwbUhJuW7b1YF+pxjLjj9ewqeEebYJ5lnUfSYvdPdpsgvUoEzCuBbk3YKBmBGyD
-	 cNbzHrq0PrV13ZgnUdaFyY5ZWbZtfY4Uw/0F3AYiGpzEtLUgPXCZuPRKRsFgSq1bA+
-	 5bjydgeSWHq2Z3zI66l0t0xHxbCAvDFpy4SP9gF+xZFG5EyRJYGwQJMIzs3cbRx7ka
-	 eHZJ6pzmT/Jp8mZBztENAapR78UblBDI6yZZwWbkucJFAjCMC27pOiuBwa7DMmciOb
-	 vtURT/Z9KIFIH4ZOGZ7z3ijNS4gBxJNw27IS4ON3s5gNxNkr1glnghM0Nf0GmxDZ53
-	 AGF9CzCUnHZ2A==
+	b=OKmnWV82dR/fN+ctnCRLN9AlaY3axI8qQsIa1kSU3Z23QOFB2E0dYhRbO/qIB8o2y
+	 Va0l+Sbb+ZI1b0gKAR78dqRyNIroeItGwKX3W1lJ8N1gcR2j25+HZrdB293AbddFre
+	 RpuFSVGDuIpDzstJkHzRKMzMvtm/ErTEWeZJfkoCAFdE6lRVV16e8IQ8kBui8d3/O8
+	 MWiKkxvupAkbxyAF7V5g1tGKa+3VbR4b4Q68K/sEGOGzrLHY2Lutwu+IOVvGMkvueX
+	 kYvg/Q6Cyzp9BrzyAKMAcmy4vqWbIV83QgBptbTCSwUeMUwmp2v6a65bqXLbmId3kt
+	 1yLcNbW/hTM1A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 43385533E7;
-	Sun, 13 Dec 2026 08:35:02 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id BD30D533F9;
+	Sun, 13 Dec 2026 08:35:08 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:05:04 +0530
-Subject: [PATCH 6/6] media: mediatek: Add MT6983 raw camera capture
+Date: Sun, 13 Dec 2026 14:05:10 +0530
+Subject: [PATCH 5/7] soc: mediatek: Add the MT6983 VCP driver
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,27 +83,30 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-camera-v1-6-88d84cb310dc@yahoo.com>
-References: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
-In-Reply-To: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
-To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+Message-Id: <20261213-aries-vcp-v1-5-29d691be3039@yahoo.com>
+References: <20261213-aries-vcp-v1-0-29d691be3039@yahoo.com>
+In-Reply-To: <20261213-aries-vcp-v1-0-29d691be3039@yahoo.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Sakari Ailus <sakari.ailus@linux.intel.com>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Sumit Semwal <sumits@kernel.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, Tiffany Lin <tiffany.lin@mediatek.com>, 
+ Andrew-CT Chen <andrew-ct.chen@mediatek.com>, 
+ Yunfei Dong <yunfei.dong@mediatek.com>
+Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, dri-devel@lists.freedesktop.org, 
+ linaro-mm-sig@lists.linaro.org, phone-devel@vger.kernel.org, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150899; l=51904;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150905; l=91976;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=Rhk0kcGciKO8oT2h6jPWCxYe39saqofv/P6tv80tvlo=;
- b=IEIwzdPFEt5m+rqstBtrvm6+UqxoXJZaPVrNeUZg1OkONB74H0V25CGDVGoeN+JxOz47lpBxd
- V6eRxfbq11rCj9S75rOvPNvYwFodVqoeI/EzVTWR7yssVj5HtW3IREM
+ bh=4SnwUA9DN/1a3XKafm+GztmfaUz7WSZeHbjO/MY3zUU=;
+ b=Cvp/7U9PSWtQ6Ii1tEQFvXoTaJwGXFikYrOUerkjAOLk3Cd3Ts7z/vquOUojeBA4cotLRerUm
+ W+3ERxU+QlXDDjMBvJRGNb3iFnaEyJPiQ+VH9Mhla4j4/s1fPAqy9aK
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -114,1562 +117,3079 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add a driver for raw capture on the MT6983 (Dimensity 9000): a SENINF
-CSI-2 receiver feeds a CAMSV DMA engine, which writes the Bayer frames
-of the sensor to memory. The image signal processor isn't used.
+Add a driver for the Video Companion Processor of the MT6983 (Dimensity
+9000). The firmware is started through the secure monitor, and the
+driver provides its video decoder and encoder IPI services, over the VCP
+mailboxes and shared memory, to the V4L2 drivers. It also powers the
+decoder and encoder engines, and handles their interrupts for the
+firmware.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- MAINTAINERS                                        |    8 +
- drivers/media/platform/mediatek/Kconfig            |    1 +
- drivers/media/platform/mediatek/Makefile           |    1 +
- drivers/media/platform/mediatek/isp7/Kconfig       |   14 +
- drivers/media/platform/mediatek/isp7/Makefile      |    3 +
- .../media/platform/mediatek/isp7/mtk-isp7-camsv.c  | 1036 ++++++++++++++++++++
- .../media/platform/mediatek/isp7/mtk-isp7-seninf.c |  395 ++++++++
- drivers/media/platform/mediatek/isp7/mtk-isp7.h    |   21 +
- 8 files changed, 1479 insertions(+)
+ MAINTAINERS                              |    8 +
+ drivers/soc/mediatek/Kconfig             |   10 +
+ drivers/soc/mediatek/Makefile            |    1 +
+ drivers/soc/mediatek/mtk-vcp.c           | 2862 ++++++++++++++++++++++++++++++
+ include/linux/soc/mediatek/mtk-vcp.h     |  120 ++
+ include/linux/soc/mediatek/mtk_sip_svc.h |    4 +
+ 6 files changed, 3005 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 5e6e796b2cf0..ba4dd9ce383b 100644
+index a6474e59d1e5..30676a088266 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -17408,6 +17408,14 @@ F:	include/dt-bindings/reset/mediatek,mt6735-mfgcfg.h
+@@ -17394,6 +17394,14 @@ F:	include/dt-bindings/reset/mediatek,mt6735-mfgcfg.h
  F:	include/dt-bindings/reset/mediatek,mt6735-pericfg.h
  F:	include/dt-bindings/reset/mediatek,mt6735-vdecsys.h
  
-+MEDIATEK MT6983 CAMERA CAPTURE DRIVER
++MEDIATEK MT6983 VCP DRIVER
 +M:	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-+L:	linux-media@vger.kernel.org
++L:	linux-mediatek@lists.infradead.org (moderated for non-subscribers)
 +S:	Maintained
-+F:	Documentation/devicetree/bindings/media/mediatek,mt6983-camsv.yaml
-+F:	Documentation/devicetree/bindings/media/mediatek,mt6983-seninf.yaml
-+F:	drivers/media/platform/mediatek/isp7/
++F:	Documentation/devicetree/bindings/soc/mediatek/mediatek,mt6983-vcp.yaml
++F:	drivers/soc/mediatek/mtk-vcp.c
++F:	include/linux/soc/mediatek/mtk-vcp.h
 +
  MEDIATEK MT76 WIRELESS LAN DRIVER
  M:	Felix Fietkau <nbd@nbd.name>
  M:	Lorenzo Bianconi <lorenzo@kernel.org>
-diff --git a/drivers/media/platform/mediatek/Kconfig b/drivers/media/platform/mediatek/Kconfig
-index 84104e2cd024..4ecc42f1ab46 100644
---- a/drivers/media/platform/mediatek/Kconfig
-+++ b/drivers/media/platform/mediatek/Kconfig
-@@ -2,6 +2,7 @@
+diff --git a/drivers/soc/mediatek/Kconfig b/drivers/soc/mediatek/Kconfig
+index d7293977f06e..e19a9e4c08aa 100644
+--- a/drivers/soc/mediatek/Kconfig
++++ b/drivers/soc/mediatek/Kconfig
+@@ -17,6 +17,16 @@ config MTK_CMDQ
+ 	  time limitation, such as updating display configuration during the
+ 	  vblank.
  
- comment "Mediatek media platform drivers"
- 
-+source "drivers/media/platform/mediatek/isp7/Kconfig"
- source "drivers/media/platform/mediatek/jpeg/Kconfig"
- source "drivers/media/platform/mediatek/mdp/Kconfig"
- source "drivers/media/platform/mediatek/vcodec/Kconfig"
-diff --git a/drivers/media/platform/mediatek/Makefile b/drivers/media/platform/mediatek/Makefile
-index 38e6ba917fe5..54e4306a466b 100644
---- a/drivers/media/platform/mediatek/Makefile
-+++ b/drivers/media/platform/mediatek/Makefile
-@@ -1,4 +1,5 @@
- # SPDX-License-Identifier: GPL-2.0-only
-+obj-y += isp7/
- obj-y += jpeg/
- obj-y += mdp/
- obj-y += vcodec/
-diff --git a/drivers/media/platform/mediatek/isp7/Kconfig b/drivers/media/platform/mediatek/isp7/Kconfig
-new file mode 100644
-index 000000000000..f8c8670ae415
---- /dev/null
-+++ b/drivers/media/platform/mediatek/isp7/Kconfig
-@@ -0,0 +1,14 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+config VIDEO_MEDIATEK_ISP7
-+	tristate "MediaTek ISP7 camera capture"
-+	depends on VIDEO_DEV && MEDIA_CONTROLLER && OF && PM
-+	depends on ARCH_MEDIATEK || COMPILE_TEST
-+	select V4L2_FWNODE
-+	select VIDEOBUF2_DMA_CONTIG
-+	select VIDEOBUF2_V4L2
++config MTK_VCP
++	tristate "MediaTek Video Control Processor"
++	depends on ARM64 && PM && MTK_VCP_MBOX
++	select DMA_SHARED_BUFFER
 +	help
-+	  This driver supports raw camera capture through the MediaTek MT6983
-+	  SENINF CSI-2 receiver and the CAMSV DMA capture engine, which write
-+	  the raw Bayer frames of a sensor to memory without processing them.
++	  Enable the MediaTek MT6983 Video Control Processor. The firmware
++	  controls the hardware video codecs and is loaded by the boot chain.
++	  This driver provides the shared DMA window, releases the core from
++	  reset, and handles the firmware's startup notification.
 +
-+	  To compile this driver as a module, choose M here.
-diff --git a/drivers/media/platform/mediatek/isp7/Makefile b/drivers/media/platform/mediatek/isp7/Makefile
+ config MTK_DEVAPC
+ 	tristate "Mediatek Device APC Support"
+ 	help
+diff --git a/drivers/soc/mediatek/Makefile b/drivers/soc/mediatek/Makefile
+index 0665573e3c4b..f53adc482e8d 100644
+--- a/drivers/soc/mediatek/Makefile
++++ b/drivers/soc/mediatek/Makefile
+@@ -9,3 +9,4 @@ obj-$(CONFIG_MTK_MMSYS) += mtk-mmsys.o
+ obj-$(CONFIG_MTK_MMSYS) += mtk-mutex.o
+ obj-$(CONFIG_MTK_SVS) += mtk-svs.o
+ obj-$(CONFIG_MTK_SOCINFO) += mtk-socinfo.o
++obj-$(CONFIG_MTK_VCP) += mtk-vcp.o
+diff --git a/drivers/soc/mediatek/mtk-vcp.c b/drivers/soc/mediatek/mtk-vcp.c
 new file mode 100644
-index 000000000000..13371a5a0cff
+index 000000000000..ab5a50e573a9
 --- /dev/null
-+++ b/drivers/media/platform/mediatek/isp7/Makefile
-@@ -0,0 +1,3 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+obj-$(CONFIG_VIDEO_MEDIATEK_ISP7) += mtk-isp7.o
-+mtk-isp7-y := mtk-isp7-camsv.o mtk-isp7-seninf.o
-diff --git a/drivers/media/platform/mediatek/isp7/mtk-isp7-camsv.c b/drivers/media/platform/mediatek/isp7/mtk-isp7-camsv.c
-new file mode 100644
-index 000000000000..41c258c5ecfe
---- /dev/null
-+++ b/drivers/media/platform/mediatek/isp7/mtk-isp7-camsv.c
-@@ -0,0 +1,1036 @@
++++ b/drivers/soc/mediatek/mtk-vcp.c
+@@ -0,0 +1,2862 @@
 +// SPDX-License-Identifier: GPL-2.0-only
-+/* MT6983 ISP7.1 CAMSV capture, based on MediaTek's CAMSV register definitions. */
 +
-+#include <linux/bitfield.h>
++#include <linux/arm-smccc.h>
++#include <linux/bitops.h>
 +#include <linux/clk.h>
-+#include <linux/delay.h>
++#include <linux/completion.h>
++#include <linux/dma-buf.h>
 +#include <linux/dma-mapping.h>
++#include <linux/firmware.h>
 +#include <linux/interrupt.h>
 +#include <linux/io.h>
++#include <linux/iommu.h>
 +#include <linux/iopoll.h>
++#include <linux/kfifo.h>
++#include <linux/mailbox/mtk-vcp-mailbox.h>
++#include <linux/mailbox_client.h>
 +#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/of_platform.h>
++#include <linux/of_reserved_mem.h>
 +#include <linux/platform_device.h>
++#include <linux/pm.h>
 +#include <linux/pm_runtime.h>
-+#include <media/media-device.h>
-+#include <media/v4l2-async.h>
-+#include <media/v4l2-common.h>
-+#include <media/v4l2-device.h>
-+#include <media/v4l2-fh.h>
-+#include <media/v4l2-fwnode.h>
-+#include <media/v4l2-ioctl.h>
-+#include <media/videobuf2-dma-contig.h>
-+#include <media/videobuf2-v4l2.h>
++#include <linux/sizes.h>
++#include <linux/soc/mediatek/mtk_sip_svc.h>
++#include <linux/soc/mediatek/mtk-vcp.h>
++#include <linux/string_choices.h>
++#include <linux/unaligned.h>
++#include <linux/videodev2.h>
 +
-+#include "mtk-isp7.h"
++#define VCP_TO_SPM_CLR		0x94
++#define VCP_GIPC_SET		0x98
++#define VCP_GIPC_HALT		BIT(17)
++#define VCP_CORE_RESET		0x0
++#define VCP_CORE_DRAM_ADDR	0x44
++#define VCP_CORE_DRAM_SIZE	0x48
++#define VCP_CORE_STATUS		0x70
++#define VCP_CORE_HALTED		GENMASK(2, 0)
++#define VCP_CORE_HART0_PC	0x80
++#define VCP_CORE_HART0_LR	0x84
++#define VCP_CORE_HART1_PC	0x160
 +
-+#define CAMSV_FBC_ENQUEUE		0x0014
-+#define CAMSV_FBC_INCREMENT		BIT(0)
-+#define CAMSV_MODULE_EN			0x0040
-+#define CAMSV_TG_ENABLE			BIT(0)
-+#define CAMSV_PACK_ENABLE		BIT(2)
-+#define CAMSV_IMGO_ENABLE		BIT(4)
-+#define CAMSV_DB_LOAD_SRC		GENMASK(29, 28)
-+#define CAMSV_DB_LOAD_SUB_SOF		2
-+#define CAMSV_DB_ENABLE			BIT(30)
-+#define CAMSV_FORMAT			0x0044
-+#define CAMSV_FORMAT_RAW10		1
-+#define CAMSV_INT_ENABLE		0x0048
-+#define CAMSV_INT_STATUS		0x004c
-+#define CAMSV_INT_TG_ERROR		(BIT(4) | BIT(5))
-+#define CAMSV_INT_DMA_ERROR		(BIT(16) | BIT(17))
-+#define CAMSV_INT_IMGO_DONE		BIT(20)
-+#define CAMSV_INT_MASK			(CAMSV_INT_TG_ERROR | CAMSV_INT_DMA_ERROR | \
-+					 CAMSV_INT_IMGO_DONE)
-+#define CAMSV_SW_CTL			0x0050
-+#define CAMSV_SW_RESET			BIT(0)
-+#define CAMSV_RESET_ACK			BIT(1)
-+#define CAMSV_HW_RESET			BIT(2)
-+#define CAMSV_CLK_ENABLE		0x0060
-+#define CAMSV_PIPE_CLOCKS		(BIT(0) | BIT(1) | BIT(2) | BIT(15))
-+#define CAMSV_DCIF_SET			0x0074
-+#define CAMSV_PACK			0x007c
-+#define CAMSV_PACK_RAW10_CSI2		143
-+#define CAMSV_PACK_PIX_MODE		GENMASK(9, 8)
-+#define CAMSV_TG_SEN_MODE		0x0100
-+#define CAMSV_TG_CMOS_ENABLE		BIT(0)
-+#define CAMSV_TG_PIX_MODE		GENMASK(5, 4)
-+#define CAMSV_TG_TIMESTAMP		BIT(16)
-+#define CAMSV_TG_VF_CON			0x0104
-+#define CAMSV_TG_VFDATA_ENABLE		BIT(0)
-+#define CAMSV_TG_GRAB_WIDTH		0x0108
-+#define CAMSV_TG_GRAB_HEIGHT		0x010c
-+#define CAMSV_TG_PATH_CFG		0x0110
-+#define CAMSV_TG_DB_LOAD_DISABLE	BIT(8)
-+#define CAMSV_TG_FRAME_SIZE		0x0138
-+#define CAMSV_TG_STATUS			0x013c
-+#define CAMSV_TG_STATE			GENMASK(13, 8)
-+#define CAMSV_TG_IDLE			BIT(8)
-+#define CAMSV_PACK_CON			0x01c0
-+#define CAMSV_PACK_INPUT_BITS		GENMASK(20, 16)
-+#define CAMSV_IMGO_FBC_CTL		0x0240
-+#define CAMSV_IMGO_FBC_ENABLE		BIT(15)
-+#define CAMSV_IMGO_FBC_STATUS		0x0244
-+#define CAMSV_DMA_FUNCTION		0x0600
-+#define CAMSV_DMA_DCM			BIT(26)
-+#define CAMSV_IMGO_ADDR			0x0700
-+#define CAMSV_IMGO_ADDR_HIGH		0x0704
-+#define CAMSV_IMGO_OFFSET		0x0708
-+#define CAMSV_IMGO_OFFSET_HIGH		0x070c
-+#define CAMSV_IMGO_WIDTH		0x0710
-+#define CAMSV_IMGO_HEIGHT		0x0714
-+#define CAMSV_IMGO_STRIDE		0x0718
-+#define CAMSV_IMGO_CON0			0x0720
-+#define CAMSV_IMGO_CON1			0x0724
-+#define CAMSV_IMGO_CON2			0x0728
-+#define CAMSV_IMGO_CON3			0x072c
-+#define CAMSV_IMGO_CON4			0x0730
-+#define CAMSV_IMGO_ERR			0x0734
-+#define CAMSV_IMGO_CROP			0x074c
-+#define CAMSV_FRAME_SEQ			0x075c
++#define VCP_RESET_ASSERT	2
++#define VCP_RESET_RELEASE	3
++#define VCP_READY_TIMEOUT_MS	4000
++#define VCP_DRAM_WINDOW_SIZE	SZ_4M
++#define VCP_DRAM_APERTURE_BASE	0x150000000ULL
++#define VCP_DRAM_APERTURE_END	(VCP_DRAM_APERTURE_BASE + SZ_256M)
++#define VCP_BOOT_APERTURE_BASE	0x106000000ULL
++#define VCP_BOOT_APERTURE_END	(VCP_BOOT_APERTURE_BASE + SZ_32M)
++#define VCP_BOOT_LOADER		0x4
++#define VCP_BOOT_CODE		0xc
++#define VCP_BOOT_DRAM		0x14
 +
-+#define CAMSV_A_MUX			3
-+#define CAMSV_PIXEL_MODE		1 /* Two pixels per clock cycle */
-+#define CAMSV_STRIDE_ALIGN		4
-+#define CAMSV_MAX_STRIDE		round_down(U16_MAX, CAMSV_STRIDE_ALIGN)
++/* IPI 19 on VCP mailbox 3 reports READY from the codec firmware hart. */
++#define VCP_READY_BIT		BIT(15)
++#define VCP_READY_OFFSET	0x78
 +
-+struct camsv_input {
-+	struct v4l2_subdev *sensor;
-+	struct media_link *link;
-+	unsigned int port;
-+	unsigned int pad;
++/* Firmware decoder messages occupy 18 words of mailbox 0 per direction. */
++#define VCP_VDEC_REPLY_BIT	BIT(9)
++#define VCP_VDEC_REPLY_OFFSET	0x48
++#define VCP_VDEC_CHANNEL	1
++#define VCP_VDEC_RESOURCE_CHANNEL	2
++#define VCP_VDEC_INIT		0xa000
++#define VCP_VDEC_START		0xa001
++#define VCP_VDEC_DEINIT		0xa003
++#define VCP_VDEC_RESET		0xa004
++#define VCP_VDEC_SET_PARAM	0xa005
++#define VCP_VDEC_FRAME_BUFFER	0xa007
++#define VCP_VDEC_INIT_ACK	0xb000
++#define VCP_VDEC_START_ACK	0xb001
++#define VCP_VDEC_FRAME_BUFFER_ACK	0xb002
++#define VCP_VDEC_DEINIT_ACK	0xb003
++#define VCP_VDEC_RESET_ACK	0xb004
++#define VCP_VDEC_SET_PARAM_ACK	0xb005
++#define VCP_VDEC_PUT_FRAME	0xc000
++#define VCP_VDEC_LOCK_CORE	0xc001
++#define VCP_VDEC_UNLOCK_CORE	0xc002
++#define VCP_VDEC_LOCK_LAT	0xc003
++#define VCP_VDEC_UNLOCK_LAT	0xc004
++#define VCP_VDEC_ALLOC		0xc005
++#define VCP_VDEC_FREE		0xc006
++#define VCP_VDEC_WAIT_IRQ	0xc007
++#define VCP_VDEC_CHECK_CODEC	0xc009
++#define VCP_VDEC_ALLOC_ACK	0xd005
++#define VCP_VDEC_FREE_ACK	0xd006
++#define VCP_VDEC_CHECK_CODEC_ACK	0xd008
++#define VCP_VDEC_CODEC_H264	1
++#define VCP_VDEC_CODEC_VP9	5
++#define VCP_VDEC_MEM_SOFTWARE	0
++#define VCP_VDEC_MEM_HARDWARE	1
++#define VCP_VDEC_MEM_UBE	2
++#define VCP_VDEC_MEM_SHARED	6
++#define VCP_VDEC_SHM_SIZE	0x78000
++#define VCP_VDEC_WORK_BUFFER_LIMIT	(SZ_128M + SZ_64M)
++#define VCP_VDEC_PROP_OFFSET	0x200000
++#define VCP_VDEC_LOG_OFFSET	0x200400
++#define VCP_VDEC_FORMAT_COUNT	128
++#define VCP_VDEC_RING_ENTRIES	64
++#define VCP_VDEC_HW_CORE		0
++#define VCP_VDEC_HW_LAT		1
++#define VCP_VDEC_HW_COUNT	2
++#define VCP_VDEC_IRQ_CFG	0xa4
++#define VCP_VDEC_IRQ_SET	0x11
++#define VCP_VDEC_IRQ_CLEAR	BIT(4)
++#define VCP_VDEC_IRQ_SUCCESS	BIT(16)
++#define VCP_VDEC_RACING_INFO	0x100
++#define VCP_VDEC_RACING_WORDS	68
++#define VCP_VDEC_CONTEXT_TOKEN	1
++#define VCP_VDEC_SET_FRAME_SIZE	1
++#define VCP_VDEC_SET_BUFFER_COUNT	10
++#define VCP_VDEC_CODEC_CONFIG	BIT(21)
++#define VCP_VDEC_INPUT_PUT_FRAME	2
++#define VCP_VDEC_DRAIN		1
++#define VCP_VDEC_UNSUPPORTED	BIT(2)
++
++/* Encoder service on mailbox 2. The first 8 bytes are the transport header. */
++#define VCP_VENC_REPLY_BIT	BIT(11)
++#define VCP_VENC_REPLY_OFFSET	0x58
++#define VCP_VENC_CHANNEL	3
++#define VCP_VENC_SHM_OFFSET	0x78000
++#define VCP_VENC_SHM_SIZE	SZ_32K
++#define VCP_VENC_HEADER_OFFSET	(VCP_DRAM_WINDOW_SIZE - SZ_256K)
++#define VCP_VENC_HEADER_SIZE	SZ_4K
++#define VCP_VENC_PROP_OFFSET	0x200400
++#define VCP_VENC_LOG_OFFSET	0x200c00
++#define VCP_VENC_INIT		0x1000
++#define VCP_VENC_SET_PARAM	0x1001
++#define VCP_VENC_ENCODE		0x1002
++#define VCP_VENC_DEINIT		0x1003
++#define VCP_VENC_INIT_ACK	0x2000
++#define VCP_VENC_SET_PARAM_ACK	0x2001
++#define VCP_VENC_ENCODE_ACK	0x2002
++#define VCP_VENC_DEINIT_ACK	0x2003
++#define VCP_VENC_TRACE		0x2005
++#define VCP_VENC_POWER_ON	0x3000
++#define VCP_VENC_POWER_OFF	0x3001
++#define VCP_VENC_PUT_BUFFER	0x3002
++#define VCP_VENC_ALLOC		0x3003
++#define VCP_VENC_FREE		0x3004
++#define VCP_VENC_WAIT_IRQ	0x3005
++#define VCP_VENC_POWER_ON_ACK	0x4000
++#define VCP_VENC_PUT_BUFFER_ACK	0x4002
++#define VCP_VENC_ALLOC_ACK	0x4003
++#define VCP_VENC_FREE_ACK	0x4004
++#define VCP_VENC_CHECK_CODEC	0x3006
++#define VCP_VENC_CHECK_CODEC_ACK 0x4006
++#define VCP_VENC_CODEC_H264	13
++#define VCP_VENC_RING_ENTRIES	64
++#define VCP_VENC_ENGINES	2
++#define VCP_VENC_IRQ_STATUS	0x5c
++#define VCP_VENC_IRQ_ACK	0x60
++#define VCP_VENC_IRQ_MASK	GENMASK(5, 0)
++#define VCP_VENC_MODE_HEADER	2
++#define VCP_VENC_MODE_FRAME	3
++
++struct mtk_vcp_vdec_packet {
++	u32 channel;
++	u32 length;
++	u32 payload[16];
 +};
 +
-+struct camsv_connection {
-+	struct v4l2_async_connection asc;
-+	unsigned int index;
++struct mtk_vcp_vdec_command {
++	u32 command;
++	u32 context;
++	u32 address;
++	u32 parameter;
 +};
 +
-+struct camsv_buffer {
-+	struct vb2_v4l2_buffer vb;
-+	struct list_head queue;
++struct mtk_vcp_vdec_start {
++	u32 command;
++	u32 context;
++	u32 address;
++	u32 stream_size;
++	u32 buffer_size;
++	u32 flags;
++	u32 reserved;
 +};
 +
-+struct mtk_camsv {
++struct mtk_vcp_vdec_param {
++	struct mtk_vcp_vdec_command header;
++	u32 data[12];
++};
++
++struct mtk_vcp_vdec_set_frame {
++	struct mtk_vcp_vdec_command header;
++	u64 token;
++	u64 luma_dma;
++	u64 chroma_dma;
++	u64 metadata_dma;
++	u32 metadata_size;
++	u32 index;
++	u32 reserved[2];
++};
++
++struct mtk_vcp_vdec_init {
++	u32 command;
++	u32 context;
++	u32 reserved;
++	u32 padding;
++	u64 context_token;
++};
++
++struct mtk_vcp_vdec_ack {
++	u32 command;
++	u32 context;
++	s32 status;
++	u32 padding;
++	u64 context_token;
++	u32 address;
++	u32 reserved;
++};
++
++struct mtk_vcp_vdec_mem {
++	u32 command;
++	u32 context;
++	s32 status;
++	u32 padding;
++	u64 context_token;
++	u32 type;
++	u32 size;
++	u64 iova;
++	u64 pa;
++	u64 token;
++	u32 property_addr;
++	u32 log_addr;
++};
++
++struct mtk_vcp_vdec_format {
++	u32 fourcc;
++	u32 type;
++	u32 planes;
++};
++
++/* MT6983 factory firmware's shared video interface. */
++struct mtk_vcp_vdec_frame_entry {
++	u64 token;
++	u64 timestamp;
++	u32 flags;
++};
++
++struct mtk_vcp_vdec_frame_ring {
++	struct mtk_vcp_vdec_frame_entry entries[VCP_VDEC_RING_ENTRIES];
++	u32 read;
++	u32 write;
++	u32 count;
++	u32 reserved;
++};
++
++struct mtk_vcp_vdec_vsi {
++	struct {
++		u64 tokens[VCP_VDEC_RING_ENTRIES];
++		u32 read;
++		u32 write;
++		u32 count;
++		u32 reserved;
++	} free_bitstreams;
++	struct mtk_vcp_vdec_frame_ring free_frames;
++	struct mtk_vcp_vdec_frame_ring display;
++	struct {
++		u32 dpb_size;
++		u32 changed;
++		u64 bitstream_dma;
++		u64 bitstream_fd;
++		u64 frame_dma[VIDEO_MAX_PLANES];
++		u64 frame_fd[VIDEO_MAX_PLANES];
++		u64 bitstream_token;
++		u64 frame_token;
++		u32 planes;
++		u32 index;
++		u32 wait_key_frame;
++		u32 error_map;
++		u64 timestamp;
++		u32 queued_frames;
++	} dec;
++	struct {
++		u32 width;
++		u32 height;
++		u32 stride;
++		u32 buffer_height;
++		u32 plane_size[VIDEO_MAX_PLANES];
++		u32 bitdepth;
++		u32 layout;
++		u32 fourcc;
++	} pic;
++	struct {
++		u32 primaries;
++		u32 transfer;
++		u32 matrix;
++		u32 display_x[3];
++		u32 display_y[3];
++		u32 white_x;
++		u32 white_y;
++		u32 max_luminance;
++		u32 min_luminance;
++		u32 max_content_light;
++		u32 max_picture_light;
++		u32 hdr;
++		u32 full_range;
++	} color_desc;
++	struct v4l2_rect crop;
++	struct mtk_vcp_vdec_format formats[VCP_VDEC_FORMAT_COUNT];
++	struct {
++		u32 fourcc;
++		u32 profile;
++		u32 level;
++		struct v4l2_frmsize_stepwise stepwise;
++	} frame_sizes[VCP_VDEC_FORMAT_COUNT];
++	u32 aspect_ratio;
++	u32 fix_buffers;
++	u32 fix_buffers_svp;
++	u32 interlacing;
++	u32 codec_type;
++	u8 crc_path[256];
++	u8 golden_path[256];
++	u8 input_driven;
++	u8 ipi_blocked;
++	s32 metadata_fd;
++	u64 metadata_dma;
++	u32 metadata_size;
++};
++
++struct mtk_vcp_vdec_engine {
 +	struct device *dev;
-+	void __iomem *base;
-+	struct mtk_seninf *seninf;
-+	struct clk_bulk_data *clks;
-+	unsigned int num_clks;
++	struct clk_bulk_data *clocks;
++	void __iomem *regs;
++	void __iomem *racing;
++	struct completion finished;
++	atomic_t irq_armed;
++	int clock_count;
 +	int irq;
-+
-+	struct media_device mdev;
-+	struct media_pad pad;
-+	struct v4l2_device v4l2_dev;
-+	struct video_device vdev;
-+	struct v4l2_async_notifier notifier;
-+	struct vb2_queue queue;
-+	struct mutex lock; /* ioctls, queue ownership and sensor binding */
-+	struct camsv_input inputs[SENINF_NUM_PORTS];
-+	unsigned int num_inputs;
-+	unsigned int input;
-+	struct v4l2_pix_format format;
-+	bool switching_input; /* protected by mdev.graph_mutex */
-+
-+	/* Serialize FBC buffer submission and completion with the ISP IRQ. */
-+	spinlock_t dma_lock;
-+	struct list_head pending;
-+	struct camsv_buffer *active;
-+	u32 sequence;
-+	bool running;
-+	bool frame_error;
++	unsigned int completed;
++	u32 irq_status;
 +};
 +
-+static u32 camsv_fourcc(u32 mbus_code)
++struct mtk_vcp_vdec_buffer {
++	struct list_head entry;
++	struct device *dev;
++	dma_addr_t dma;
++	void *data;
++	size_t size;
++	u32 type;
++};
++
++struct mtk_vcp_vdec_session {
++	struct mtk_vcp *vcp;
++	struct mtk_vcp_vdec_vsi *vsi;
++	const struct mtk_vcp_vdec_ops *ops;
++	void *ops_data;
++	struct mbox_client client;
++	struct mbox_chan *channel;
++	struct completion received;
++	struct mtk_vcp_vdec_engine *engines[VCP_VDEC_HW_COUNT];
++	struct dma_buf *streams[MTK_VCP_VDEC_MAX_BUFFERS];
++	struct dma_buf *frames[MTK_VCP_VDEC_MAX_BUFFERS];
++	struct list_head buffers;
++	size_t buffer_bytes;
++	dma_addr_t dma;
++	u64 context_token;
++	u32 address;
++	u32 codec;
++	u32 latency_jobs;
++	bool overflow;
++	bool instance_active;
++	bool larb_powered;
++	DECLARE_KFIFO(replies, struct mtk_vcp_vdec_packet, 8);
++};
++
++static_assert(sizeof(struct mtk_vcp_vdec_packet) == 72);
++static_assert(sizeof(struct mtk_vcp_vdec_start) == 28);
++static_assert(sizeof(struct mtk_vcp_vdec_param) == 64);
++static_assert(sizeof(struct mtk_vcp_vdec_set_frame) == 64);
++static_assert(sizeof(struct mtk_vcp_vdec_init) == 24);
++static_assert(sizeof(struct mtk_vcp_vdec_ack) == 32);
++static_assert(sizeof(struct mtk_vcp_vdec_mem) == 64);
++static_assert(offsetof(struct mtk_vcp_vdec_vsi, dec) == 0xe30);
++static_assert(offsetof(struct mtk_vcp_vdec_vsi, pic) == 0xef8);
++static_assert(offsetof(struct mtk_vcp_vdec_vsi, input_driven) == 0x299c);
++static_assert(offsetof(struct mtk_vcp_vdec_vsi, metadata_fd) == 0x29a0);
++
++enum mtk_vcp_clk_id {
++	VCP_CLK_MMUP,
++	VCP_CLK_PLL,
++	VCP_CLK_REF,
++	VCP_NUM_CLOCKS,
++};
++
++struct mtk_vcp {
++	struct device *dev;
++	struct device *core_larb;
++	struct clk_bulk_data clocks[VCP_NUM_CLOCKS];
++	struct mbox_client ready_client;
++	struct mbox_chan *ready_chan;
++	struct completion ready;
++	void __iomem *cfg;
++	void __iomem *core;
++	void __iomem *tcm;
++	void *boot_tcm;
++	void *dma_base;
++	dma_addr_t dma;
++	struct iommu_domain *boot_domain;
++	struct mtk_vcp_vdec_session *quarantined;
++	struct mtk_vcp_venc_session *quarantined_venc;
++	atomic_t codec_active;
++	u32 generation;
++	dma_addr_t boot_iova;
++	size_t boot_size;
++	u32 tcm_size;
++	bool dma_unsafe;
++	bool clocks_enabled;
++	bool awaiting_ready;
++};
++
++static int mtk_vcp_halt_and_reset(struct mtk_vcp *vcp);
++static int mtk_vcp_restart(struct mtk_vcp *vcp);
++
++static u32 mtk_vcp_pack_iova(dma_addr_t addr)
 +{
-+	switch (mbus_code) {
-+	case MEDIA_BUS_FMT_SBGGR10_1X10:
-+		return V4L2_PIX_FMT_SBGGR10P;
-+	case MEDIA_BUS_FMT_SGBRG10_1X10:
-+		return V4L2_PIX_FMT_SGBRG10P;
-+	case MEDIA_BUS_FMT_SGRBG10_1X10:
-+		return V4L2_PIX_FMT_SGRBG10P;
-+	case MEDIA_BUS_FMT_SRGGB10_1X10:
-+		return V4L2_PIX_FMT_SRGGB10P;
-+	default:
-+		return 0;
-+	}
++	return lower_32_bits(addr) | upper_32_bits(addr);
 +}
 +
-+static unsigned int camsv_raw10_line_bytes(unsigned int width)
++static irqreturn_t mtk_vcp_vdec_irq(int irq, void *data)
 +{
-+	return ALIGN(width * 5 / 4, CAMSV_STRIDE_ALIGN);
-+}
++	struct mtk_vcp_vdec_engine *engine = data;
++	void __iomem *irq_reg = engine->regs + VCP_VDEC_IRQ_CFG;
++	u32 status = readl(irq_reg);
 +
-+static int camsv_fill_pix(struct v4l2_pix_format *pix,
-+			  const struct v4l2_mbus_framefmt *mbus, unsigned int stride)
-+{
-+	u32 fourcc = camsv_fourcc(mbus->code);
-+	unsigned int min_stride;
++	/* VCP owns the decoder's interrupt latch in firmware mode. */
++	if (atomic_xchg(&engine->irq_armed, 0))
++		disable_irq_nosync(irq);
++	WRITE_ONCE(engine->irq_status, status);
++	if (status & VCP_VDEC_IRQ_SUCCESS)
++		engine->completed++;
++	complete(&engine->finished);
 +
-+	if (!fourcc || mbus->width > 8192 || mbus->height > 8192 ||
-+	    !mbus->width || !mbus->height || mbus->width % 4)
-+		return -EINVAL;
-+
-+	min_stride = camsv_raw10_line_bytes(mbus->width);
-+	stride = clamp_t(unsigned int, stride, min_stride, CAMSV_MAX_STRIDE);
-+	*pix = (struct v4l2_pix_format) {
-+		.width = mbus->width,
-+		.height = mbus->height,
-+		.pixelformat = fourcc,
-+		.field = V4L2_FIELD_NONE,
-+		.bytesperline = ALIGN(stride, CAMSV_STRIDE_ALIGN),
-+		.colorspace = V4L2_COLORSPACE_RAW,
-+		.xfer_func = V4L2_XFER_FUNC_NONE,
-+		.quantization = V4L2_QUANTIZATION_FULL_RANGE,
-+	};
-+	pix->sizeimage = pix->bytesperline * pix->height;
-+	return 0;
-+}
-+
-+static int camsv_sensor_format(const struct camsv_input *input,
-+			       struct v4l2_pix_format *pix)
-+{
-+	struct v4l2_subdev_format fmt = {
-+		.which = V4L2_SUBDEV_FORMAT_ACTIVE,
-+		.pad = input->pad,
-+	};
-+	int ret;
-+
-+	if (!input->sensor)
-+		return -ENOLINK;
-+	ret = v4l2_subdev_call_state_active(input->sensor, pad, get_fmt, &fmt);
-+	return ret ? ret : camsv_fill_pix(pix, &fmt.format, 0);
-+}
-+
-+static int camsv_reset(struct mtk_camsv *cam)
-+{
-+	void __iomem *base = cam->base;
-+	u32 val;
-+	int ret;
-+
-+	writel(0, base + CAMSV_SW_CTL);
-+	writel(CAMSV_SW_RESET, base + CAMSV_SW_CTL);
-+	ret = readl_poll_timeout(base + CAMSV_SW_CTL, val,
-+				 val & CAMSV_RESET_ACK, 10, 100000);
-+	writel(CAMSV_HW_RESET, base + CAMSV_SW_CTL);
-+	writel(0, base + CAMSV_SW_CTL);
-+	return ret;
-+}
-+
-+static int camsv_config(struct mtk_camsv *cam)
-+{
-+	void __iomem *base = cam->base;
-+	const struct v4l2_pix_format *pix = &cam->format;
-+	u32 sen_mode = CAMSV_TG_TIMESTAMP | FIELD_PREP(CAMSV_TG_PIX_MODE, CAMSV_PIXEL_MODE);
-+	u32 modules = CAMSV_TG_ENABLE | CAMSV_PACK_ENABLE | CAMSV_IMGO_ENABLE |
-+		      FIELD_PREP(CAMSV_DB_LOAD_SRC, CAMSV_DB_LOAD_SUB_SOF);
-+	int ret;
-+
-+	writel(CAMSV_PIPE_CLOCKS, base + CAMSV_CLK_ENABLE);
-+	ret = camsv_reset(cam);
-+	if (ret)
-+		return ret;
-+
-+	writel(0, base + CAMSV_INT_ENABLE);
-+	readl(base + CAMSV_INT_STATUS);
-+	writel(CAMSV_PIPE_CLOCKS, base + CAMSV_CLK_ENABLE);
-+	writel(modules, base + CAMSV_MODULE_EN);
-+	writel(CAMSV_FORMAT_RAW10, base + CAMSV_FORMAT);
-+	writel(0, base + CAMSV_DCIF_SET);
-+	writel(CAMSV_PACK_RAW10_CSI2 |
-+	       FIELD_PREP(CAMSV_PACK_PIX_MODE, CAMSV_PIXEL_MODE), base + CAMSV_PACK);
-+	writel(FIELD_PREP(CAMSV_PACK_INPUT_BITS, 14), base + CAMSV_PACK_CON);
-+	writel(sen_mode, base + CAMSV_TG_SEN_MODE);
-+	writel(pix->width << 16, base + CAMSV_TG_GRAB_WIDTH);
-+	writel(pix->height << 16, base + CAMSV_TG_GRAB_HEIGHT);
-+	writel(CAMSV_TG_DB_LOAD_DISABLE, base + CAMSV_TG_PATH_CFG);
-+	writel(CAMSV_DMA_DCM, base + CAMSV_DMA_FUNCTION);
-+	writel(0, base + CAMSV_IMGO_CROP);
-+	writel(0, base + CAMSV_IMGO_OFFSET);
-+	writel(0, base + CAMSV_IMGO_OFFSET_HIGH);
-+	writel(camsv_raw10_line_bytes(pix->width) - 1, base + CAMSV_IMGO_WIDTH);
-+	writel(pix->height - 1, base + CAMSV_IMGO_HEIGHT);
-+	writel(pix->bytesperline, base + CAMSV_IMGO_STRIDE);
-+
-+	/* FIFO size and thresholds for the large CAMSV A DMA channel. */
-+	writel(0x10000300, base + CAMSV_IMGO_CON0);
-+	writel(0x00c00060, base + CAMSV_IMGO_CON1);
-+	writel(0x01800120, base + CAMSV_IMGO_CON2);
-+	writel(0x820001a0, base + CAMSV_IMGO_CON3);
-+	writel(0x812000c0, base + CAMSV_IMGO_CON4);
-+
-+	writel(CAMSV_IMGO_FBC_ENABLE, base + CAMSV_IMGO_FBC_CTL);
-+	writel(modules | CAMSV_DB_ENABLE, base + CAMSV_MODULE_EN);
-+	writel(sen_mode | CAMSV_TG_CMOS_ENABLE, base + CAMSV_TG_SEN_MODE);
-+	return 0;
-+}
-+
-+static void camsv_disable(struct mtk_camsv *cam)
-+{
-+	void __iomem *base = cam->base;
-+	u32 status;
-+	int ret;
-+
-+	writel(0, base + CAMSV_TG_VF_CON);
-+	ret = readl_poll_timeout(base + CAMSV_TG_STATUS, status,
-+				 (status & CAMSV_TG_STATE) == CAMSV_TG_IDLE,
-+				 10, 100000);
-+	if (ret)
-+		dev_warn(cam->dev, "timing generator did not go idle: %#x\n", status);
-+	dev_dbg(cam->dev, "stream stopped: IRQ %08x, TG %08x, frame %08x, FBC %08x, DMA %08x\n",
-+		readl(base + CAMSV_INT_STATUS), status, readl(base + CAMSV_TG_FRAME_SIZE),
-+		readl(base + CAMSV_IMGO_FBC_STATUS), readl(base + CAMSV_IMGO_ERR));
-+	ret = camsv_reset(cam);
-+	if (ret)
-+		dev_warn(cam->dev, "DMA reset timed out\n");
-+	writel(0, base + CAMSV_MODULE_EN);
-+	writel(0, base + CAMSV_IMGO_FBC_CTL);
-+	writel(0, base + CAMSV_TG_SEN_MODE);
-+	writel(0, base + CAMSV_CLK_ENABLE);
-+}
-+
-+static void camsv_submit_locked(struct mtk_camsv *cam)
-+{
-+	void __iomem *base = cam->base;
-+	struct camsv_buffer *buf;
-+	dma_addr_t addr;
-+
-+	if (!cam->running || cam->active || list_empty(&cam->pending))
-+		return;
-+	buf = list_first_entry(&cam->pending, struct camsv_buffer, queue);
-+	list_del(&buf->queue);
-+	cam->active = buf;
-+	cam->frame_error = false;
-+	addr = vb2_dma_contig_plane_dma_addr(&buf->vb.vb2_buf, 0);
-+	writel(cam->sequence + 1, base + CAMSV_FRAME_SEQ);
-+	writel(lower_32_bits(addr), base + CAMSV_IMGO_ADDR);
-+	writel(upper_32_bits(addr), base + CAMSV_IMGO_ADDR_HIGH);
-+	writel(CAMSV_FBC_INCREMENT, base + CAMSV_FBC_ENQUEUE);
-+}
-+
-+static irqreturn_t camsv_irq(int irq, void *data)
-+{
-+	struct mtk_camsv *cam = data;
-+	struct camsv_buffer *done = NULL;
-+	enum vb2_buffer_state result = VB2_BUF_STATE_DONE;
-+	u32 status = readl(cam->base + CAMSV_INT_STATUS);
-+
-+	if (!status)
-+		return IRQ_NONE;
-+
-+	spin_lock(&cam->dma_lock);
-+	if (status & (CAMSV_INT_DMA_ERROR | CAMSV_INT_TG_ERROR)) {
-+		cam->frame_error = true;
-+		dev_dbg_ratelimited(cam->dev, "status %08x, frame %08x, FBC %08x, DMA %08x\n",
-+				    status, readl(cam->base + CAMSV_TG_FRAME_SIZE),
-+				    readl(cam->base + CAMSV_IMGO_FBC_STATUS),
-+				    readl(cam->base + CAMSV_IMGO_ERR));
-+	}
-+	if (cam->running && cam->active && status & CAMSV_INT_IMGO_DONE) {
-+		done = cam->active;
-+		cam->active = NULL;
-+		done->vb.sequence = cam->sequence++;
-+		done->vb.field = V4L2_FIELD_NONE;
-+		done->vb.vb2_buf.timestamp = ktime_get_ns();
-+		if (cam->frame_error)
-+			result = VB2_BUF_STATE_ERROR;
-+		camsv_submit_locked(cam);
-+	}
-+	spin_unlock(&cam->dma_lock);
-+
-+	if (done)
-+		vb2_buffer_done(&done->vb.vb2_buf, result);
 +	return IRQ_HANDLED;
 +}
 +
-+static int camsv_queue_setup(struct vb2_queue *q, unsigned int *buffers,
-+			     unsigned int *planes, unsigned int sizes[],
-+			     struct device *alloc_devs[])
++static void mtk_vcp_vdec_clear_irq(struct mtk_vcp_vdec_engine *engine)
 +{
-+	struct mtk_camsv *cam = vb2_get_drv_priv(q);
-+	unsigned int size = cam->format.sizeimage;
++	void __iomem *reg = engine->regs + VCP_VDEC_IRQ_CFG;
++	u32 status = readl(reg);
 +
-+	if (!size)
-+		return -ENOLINK;
-+	if (*planes)
-+		return *planes == 1 && sizes[0] >= size ? 0 : -EINVAL;
-+	*planes = 1;
-+	sizes[0] = size;
-+	return 0;
-+}
-+
-+static int camsv_buffer_prepare(struct vb2_buffer *vb)
-+{
-+	struct mtk_camsv *cam = vb2_get_drv_priv(vb->vb2_queue);
-+	unsigned int size = cam->format.sizeimage;
-+
-+	if (vb2_plane_size(vb, 0) < size)
-+		return -EINVAL;
-+	vb2_set_plane_payload(vb, 0, size);
-+	return 0;
-+}
-+
-+static void camsv_buffer_queue(struct vb2_buffer *vb)
-+{
-+	struct mtk_camsv *cam = vb2_get_drv_priv(vb->vb2_queue);
-+	struct camsv_buffer *buf = container_of(to_vb2_v4l2_buffer(vb),
-+					      struct camsv_buffer, vb);
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&cam->dma_lock, flags);
-+	list_add_tail(&buf->queue, &cam->pending);
-+	camsv_submit_locked(cam);
-+	spin_unlock_irqrestore(&cam->dma_lock, flags);
-+}
-+
-+static void camsv_return_buffers(struct mtk_camsv *cam, enum vb2_buffer_state state)
-+{
-+	struct camsv_buffer *buf, *next;
-+	unsigned long flags;
-+	LIST_HEAD(pending);
-+
-+	spin_lock_irqsave(&cam->dma_lock, flags);
-+	cam->running = false;
-+	if (cam->active) {
-+		list_add(&cam->active->queue, &cam->pending);
-+		cam->active = NULL;
-+	}
-+	list_splice_init(&cam->pending, &pending);
-+	spin_unlock_irqrestore(&cam->dma_lock, flags);
-+
-+	list_for_each_entry_safe(buf, next, &pending, queue) {
-+		list_del(&buf->queue);
-+		vb2_buffer_done(&buf->vb.vb2_buf, state);
++	if (status & VCP_VDEC_IRQ_SUCCESS) {
++		writel(status | VCP_VDEC_IRQ_SET, reg);
++		writel(readl(reg) & ~VCP_VDEC_IRQ_CLEAR, reg);
 +	}
 +}
 +
-+static int camsv_start_streaming(struct vb2_queue *q, unsigned int count)
-+{
-+	struct mtk_camsv *cam = vb2_get_drv_priv(q);
-+	struct camsv_input *input = &cam->inputs[cam->input];
-+	struct v4l2_subdev *sensor = input->sensor;
-+	unsigned long flags;
-+	s64 freq;
-+	int ret;
-+
-+	if (!sensor || !(input->link->flags & MEDIA_LNK_FL_ENABLED)) {
-+		ret = -ENOLINK;
-+		goto return_buffers;
-+	}
-+	freq = v4l2_get_link_freq(&sensor->entity.pads[input->pad], 10, 8);
-+	if (freq <= 0) {
-+		ret = freq ? freq : -EINVAL;
-+		dev_err(cam->dev, "%s link frequency unavailable: %d\n", sensor->name, ret);
-+		goto return_buffers;
-+	}
-+
-+	ret = pm_runtime_resume_and_get(cam->dev);
-+	if (ret < 0)
-+		goto return_buffers;
-+	ret = clk_bulk_prepare_enable(cam->num_clks, cam->clks);
-+	if (ret)
-+		goto suspend;
-+	ret = camsv_config(cam);
-+	if (ret)
-+		goto disable_clocks;
-+	ret = mtk_seninf_start(cam->seninf, input->port, cam->format.width,
-+			       cam->format.height, CAMSV_PIXEL_MODE, CAMSV_A_MUX, freq);
-+	if (ret)
-+		goto disable_camsv;
-+
-+	spin_lock_irqsave(&cam->dma_lock, flags);
-+	cam->sequence = 0;
-+	cam->running = true;
-+	camsv_submit_locked(cam);
-+	spin_unlock_irqrestore(&cam->dma_lock, flags);
-+	writel(CAMSV_INT_MASK, cam->base + CAMSV_INT_ENABLE);
-+	enable_irq(cam->irq);
-+	writel(CAMSV_TG_VFDATA_ENABLE, cam->base + CAMSV_TG_VF_CON);
-+	writel(0, cam->base + CAMSV_TG_PATH_CFG);
-+	ret = v4l2_subdev_enable_streams(sensor, input->pad, BIT_ULL(0));
-+	if (!ret)
-+		return 0;
-+	dev_err(cam->dev, "%s stream start failed: %d\n", sensor->name, ret);
-+
-+	disable_irq(cam->irq);
-+	writel(0, cam->base + CAMSV_INT_ENABLE);
-+	spin_lock_irqsave(&cam->dma_lock, flags);
-+	cam->running = false;
-+	spin_unlock_irqrestore(&cam->dma_lock, flags);
-+	camsv_disable(cam);
-+	mtk_seninf_stop(cam->seninf, input->port, CAMSV_A_MUX);
-+	goto disable_clocks;
-+
-+disable_camsv:
-+	camsv_disable(cam);
-+disable_clocks:
-+	clk_bulk_disable_unprepare(cam->num_clks, cam->clks);
-+suspend:
-+	pm_runtime_put(cam->dev);
-+return_buffers:
-+	camsv_return_buffers(cam, VB2_BUF_STATE_QUEUED);
-+	return ret;
-+}
-+
-+static void camsv_stop_streaming(struct vb2_queue *q)
-+{
-+	struct mtk_camsv *cam = vb2_get_drv_priv(q);
-+	struct camsv_input *input = &cam->inputs[cam->input];
-+	unsigned long flags;
-+
-+	disable_irq(cam->irq);
-+	writel(0, cam->base + CAMSV_INT_ENABLE);
-+	spin_lock_irqsave(&cam->dma_lock, flags);
-+	cam->running = false;
-+	spin_unlock_irqrestore(&cam->dma_lock, flags);
-+	camsv_disable(cam);
-+	v4l2_subdev_disable_streams(input->sensor, input->pad, BIT_ULL(0));
-+	mtk_seninf_stop(cam->seninf, input->port, CAMSV_A_MUX);
-+	clk_bulk_disable_unprepare(cam->num_clks, cam->clks);
-+	pm_runtime_put(cam->dev);
-+	camsv_return_buffers(cam, VB2_BUF_STATE_ERROR);
-+}
-+
-+static const struct vb2_ops camsv_queue_ops = {
-+	.queue_setup = camsv_queue_setup,
-+	.buf_prepare = camsv_buffer_prepare,
-+	.buf_queue = camsv_buffer_queue,
-+	.start_streaming = camsv_start_streaming,
-+	.stop_streaming = camsv_stop_streaming,
-+};
-+
-+static int camsv_querycap(struct file *file, void *priv, struct v4l2_capability *cap)
-+{
-+	strscpy(cap->driver, "mtk-isp7", sizeof(cap->driver));
-+	strscpy(cap->card, "MT6983 CAMSV", sizeof(cap->card));
-+	return 0;
-+}
-+
-+static int camsv_enum_input(struct file *file, void *priv, struct v4l2_input *info)
-+{
-+	struct mtk_camsv *cam = video_drvdata(file);
-+	const struct camsv_input *input;
-+
-+	if (info->index >= cam->num_inputs)
-+		return -EINVAL;
-+	input = &cam->inputs[info->index];
-+	info->type = V4L2_INPUT_TYPE_CAMERA;
-+	if (input->sensor) {
-+		strscpy(info->name, input->sensor->name, sizeof(info->name));
-+	} else {
-+		snprintf(info->name, sizeof(info->name), "CSI-%u", input->port);
-+		info->status = V4L2_IN_ST_NO_SIGNAL;
-+	}
-+	return 0;
-+}
-+
-+static int camsv_g_input(struct file *file, void *priv, unsigned int *index)
-+{
-+	struct mtk_camsv *cam = video_drvdata(file);
-+
-+	*index = cam->input;
-+	return 0;
-+}
-+
-+static int camsv_s_input(struct file *file, void *priv, unsigned int index)
-+{
-+	struct mtk_camsv *cam = video_drvdata(file);
-+	struct media_link *previous = cam->inputs[cam->input].link;
-+	struct media_link *next;
-+	int ret;
-+
-+	if (index >= cam->num_inputs)
-+		return -EINVAL;
-+	next = cam->inputs[index].link;
-+	if (!next)
-+		return -ENOLINK;
-+	if (next->flags & MEDIA_LNK_FL_ENABLED)
-+		return 0;
-+	if (vb2_is_busy(&cam->queue))
-+		return -EBUSY;
-+
-+	mutex_lock(&cam->mdev.graph_mutex);
-+	cam->switching_input = true;
-+	if (previous && previous->flags & MEDIA_LNK_FL_ENABLED) {
-+		ret = __media_entity_setup_link(previous, previous->flags & ~MEDIA_LNK_FL_ENABLED);
-+		if (ret)
-+			goto unlock;
-+	} else {
-+		previous = NULL;
-+	}
-+
-+	ret = __media_entity_setup_link(next, next->flags | MEDIA_LNK_FL_ENABLED);
-+	if (ret && previous)
-+		__media_entity_setup_link(previous, previous->flags | MEDIA_LNK_FL_ENABLED);
-+
-+unlock:
-+	cam->switching_input = false;
-+	mutex_unlock(&cam->mdev.graph_mutex);
-+	return ret;
-+}
-+
-+static int camsv_enum_fmt(struct file *file, void *priv, struct v4l2_fmtdesc *fmt)
-+{
-+	struct mtk_camsv *cam = video_drvdata(file);
-+
-+	if (fmt->index || !cam->format.pixelformat)
-+		return -EINVAL;
-+	fmt->pixelformat = cam->format.pixelformat;
-+	return 0;
-+}
-+
-+static int camsv_g_fmt(struct file *file, void *priv, struct v4l2_format *fmt)
-+{
-+	struct mtk_camsv *cam = video_drvdata(file);
-+
-+	if (!cam->format.sizeimage)
-+		return -ENOLINK;
-+	fmt->fmt.pix = cam->format;
-+	return 0;
-+}
-+
-+static int camsv_set_fmt(struct mtk_camsv *cam, struct v4l2_pix_format *pix, bool active)
-+{
-+	struct camsv_input *input = &cam->inputs[cam->input];
-+	static struct lock_class_key key;
-+	struct v4l2_subdev_state *state;
-+	struct v4l2_subdev_format fmt = {
-+		.which = V4L2_SUBDEV_FORMAT_ACTIVE,
-+		.pad = input->pad,
-+	};
-+	int ret;
-+
-+	if (!input->sensor)
-+		return -ENOLINK;
-+	ret = v4l2_subdev_call_state_active(input->sensor, pad, get_fmt, &fmt);
-+	if (ret)
-+		return ret;
-+	fmt.which = active ? V4L2_SUBDEV_FORMAT_ACTIVE : V4L2_SUBDEV_FORMAT_TRY;
-+	fmt.format.width = pix->width;
-+	fmt.format.height = pix->height;
-+	if (active) {
-+		state = v4l2_subdev_get_unlocked_active_state(input->sensor);
-+	} else {
-+		state = __v4l2_subdev_state_alloc(input->sensor, "mtk-camsv:try", &key);
-+		if (IS_ERR(state))
-+			return PTR_ERR(state);
-+	}
-+	if (state)
-+		v4l2_subdev_lock_state(state);
-+	ret = v4l2_subdev_call(input->sensor, pad, set_fmt, NULL, state, &fmt);
-+	if (state)
-+		v4l2_subdev_unlock_state(state);
-+	if (!active)
-+		__v4l2_subdev_state_free(state);
-+	return ret ? ret : camsv_fill_pix(pix, &fmt.format, pix->bytesperline);
-+}
-+
-+static int camsv_try_fmt(struct file *file, void *priv, struct v4l2_format *fmt)
-+{
-+	return camsv_set_fmt(video_drvdata(file), &fmt->fmt.pix, false);
-+}
-+
-+static int camsv_s_fmt(struct file *file, void *priv, struct v4l2_format *fmt)
-+{
-+	struct mtk_camsv *cam = video_drvdata(file);
-+	int ret;
-+
-+	if (vb2_is_busy(&cam->queue))
-+		return -EBUSY;
-+	ret = camsv_set_fmt(cam, &fmt->fmt.pix, true);
-+	if (!ret)
-+		cam->format = fmt->fmt.pix;
-+	return ret;
-+}
-+
-+static int camsv_enum_framesizes(struct file *file, void *priv,
-+				 struct v4l2_frmsizeenum *fsize)
-+{
-+	struct mtk_camsv *cam = video_drvdata(file);
-+	struct camsv_input *input = &cam->inputs[cam->input];
-+	struct v4l2_subdev_format fmt = { .which = V4L2_SUBDEV_FORMAT_ACTIVE };
-+	struct v4l2_subdev_frame_size_enum size = {
-+		.index = fsize->index,
-+		.pad = input->pad,
-+		.which = V4L2_SUBDEV_FORMAT_ACTIVE,
-+	};
-+	int ret;
-+
-+	if (!input->sensor || fsize->pixel_format != cam->format.pixelformat)
-+		return -EINVAL;
-+	fmt.pad = input->pad;
-+	ret = v4l2_subdev_call_state_active(input->sensor, pad, get_fmt, &fmt);
-+	if (ret)
-+		return ret;
-+	size.code = fmt.format.code;
-+	ret = v4l2_subdev_call_state_active(input->sensor, pad, enum_frame_size, &size);
-+	if (ret)
-+		return ret;
-+	fsize->type = V4L2_FRMSIZE_TYPE_DISCRETE;
-+	fsize->discrete.width = size.max_width;
-+	fsize->discrete.height = size.max_height;
-+	return 0;
-+}
-+
-+static const struct v4l2_ioctl_ops camsv_ioctl_ops = {
-+	.vidioc_querycap = camsv_querycap,
-+	.vidioc_enum_input = camsv_enum_input,
-+	.vidioc_g_input = camsv_g_input,
-+	.vidioc_s_input = camsv_s_input,
-+	.vidioc_enum_fmt_vid_cap = camsv_enum_fmt,
-+	.vidioc_g_fmt_vid_cap = camsv_g_fmt,
-+	.vidioc_s_fmt_vid_cap = camsv_s_fmt,
-+	.vidioc_try_fmt_vid_cap = camsv_try_fmt,
-+	.vidioc_enum_framesizes = camsv_enum_framesizes,
-+	.vidioc_reqbufs = vb2_ioctl_reqbufs,
-+	.vidioc_create_bufs = vb2_ioctl_create_bufs,
-+	.vidioc_prepare_buf = vb2_ioctl_prepare_buf,
-+	.vidioc_querybuf = vb2_ioctl_querybuf,
-+	.vidioc_qbuf = vb2_ioctl_qbuf,
-+	.vidioc_dqbuf = vb2_ioctl_dqbuf,
-+	.vidioc_expbuf = vb2_ioctl_expbuf,
-+	.vidioc_streamon = vb2_ioctl_streamon,
-+	.vidioc_streamoff = vb2_ioctl_streamoff,
-+};
-+
-+static const struct v4l2_file_operations camsv_fops = {
-+	.owner = THIS_MODULE,
-+	.open = v4l2_fh_open,
-+	.release = vb2_fop_release,
-+	.poll = vb2_fop_poll,
-+	.mmap = vb2_fop_mmap,
-+	.unlocked_ioctl = video_ioctl2,
-+};
-+
-+static int camsv_link_notify(struct media_link *link, u32 flags, unsigned int notification)
-+{
-+	struct mtk_camsv *cam = container_of(link->graph_obj.mdev, struct mtk_camsv, mdev);
-+
-+	/* VIDIOC_S_INPUT already holds the video lock. */
-+	if (cam->switching_input)
-+		return 0;
-+
-+	/*
-+	 * V4L2 ioctls can take the graph mutex under the video lock.
-+	 * An MC link change holds the graph mutex first.
-+	 */
-+	if (notification == MEDIA_DEV_NOTIFY_PRE_LINK_CH)
-+		return mutex_trylock(&cam->lock) ? 0 : -EBUSY;
-+
-+	mutex_unlock(&cam->lock);
-+	return 0;
-+}
-+
-+static const struct media_device_ops camsv_media_ops = {
-+	.link_notify = camsv_link_notify,
-+};
-+
-+static int camsv_link_setup(struct media_entity *entity, const struct media_pad *local,
-+			    const struct media_pad *remote, u32 flags)
-+{
-+	struct mtk_camsv *cam = video_get_drvdata(media_entity_to_video_device(entity));
-+	unsigned int i;
-+	int ret;
-+
-+	lockdep_assert_held(&cam->lock);
-+	lockdep_assert_held(&cam->mdev.graph_mutex);
-+
-+	if (vb2_is_busy(&cam->queue))
-+		return -EBUSY;
-+	if (!(flags & MEDIA_LNK_FL_ENABLED))
-+		return 0;
-+	if (media_pad_remote_pad_first(local))
-+		return -EBUSY;
-+
-+	for (i = 0; i < cam->num_inputs; i++) {
-+		struct camsv_input *input = &cam->inputs[i];
-+
-+		if (!input->sensor || remote != &input->sensor->entity.pads[input->pad])
-+			continue;
-+		ret = camsv_sensor_format(input, &cam->format);
-+		if (!ret)
-+			cam->input = i;
-+		return ret;
-+	}
-+
-+	return -ENOLINK;
-+}
-+
-+static const struct media_entity_operations camsv_entity_ops = {
-+	.link_setup = camsv_link_setup,
-+};
-+
-+static int camsv_bound(struct v4l2_async_notifier *notifier,
-+		       struct v4l2_subdev *sd, struct v4l2_async_connection *asc)
-+{
-+	struct mtk_camsv *cam = container_of(notifier, struct mtk_camsv, notifier);
-+	struct camsv_connection *conn = container_of(asc, struct camsv_connection, asc);
-+	struct camsv_input *input = &cam->inputs[conn->index];
-+	u32 flags = 0;
-+	int pad, ret = 0;
-+
-+	pad = media_entity_get_fwnode_pad(&sd->entity, asc->match.fwnode, MEDIA_PAD_FL_SOURCE);
-+	if (pad < 0)
-+		return pad;
-+	mutex_lock(&cam->lock);
-+	mutex_lock(&cam->mdev.graph_mutex);
-+	input->sensor = sd;
-+	input->pad = pad;
-+	if (conn->index == cam->input && !vb2_is_busy(&cam->queue)) {
-+		ret = camsv_sensor_format(input, &cam->format);
-+		flags = MEDIA_LNK_FL_ENABLED;
-+	}
-+	if (!ret)
-+		ret = media_create_pad_link(&sd->entity, pad, &cam->vdev.entity, 0, flags);
-+	if (ret)
-+		input->sensor = NULL;
-+	else
-+		input->link = media_entity_find_link(&sd->entity.pads[pad], &cam->pad);
-+	mutex_unlock(&cam->mdev.graph_mutex);
-+	mutex_unlock(&cam->lock);
-+	return ret;
-+}
-+
-+static void camsv_unbind(struct v4l2_async_notifier *notifier,
-+			 struct v4l2_subdev *sd, struct v4l2_async_connection *asc)
-+{
-+	struct mtk_camsv *cam = container_of(notifier, struct mtk_camsv, notifier);
-+	struct camsv_connection *conn = container_of(asc, struct camsv_connection, asc);
-+	struct camsv_input *input = &cam->inputs[conn->index];
-+
-+	mutex_lock(&cam->lock);
-+	if (conn->index == cam->input && vb2_is_streaming(&cam->queue))
-+		vb2_streamoff(&cam->queue, cam->queue.type);
-+	input->sensor = NULL;
-+	input->link = NULL;
-+	mutex_unlock(&cam->lock);
-+}
-+
-+static int camsv_complete(struct v4l2_async_notifier *notifier)
-+{
-+	struct mtk_camsv *cam = container_of(notifier, struct mtk_camsv, notifier);
-+	int ret;
-+
-+	ret = v4l2_device_register_subdev_nodes(&cam->v4l2_dev);
-+	if (ret || cam->mdev.devnode)
-+		return ret;
-+
-+	return media_device_register(&cam->mdev);
-+}
-+
-+static const struct v4l2_async_notifier_operations camsv_notify_ops = {
-+	.bound = camsv_bound,
-+	.unbind = camsv_unbind,
-+	.complete = camsv_complete,
-+};
-+
-+static int camsv_add_sensors(struct mtk_camsv *cam)
-+{
-+	struct device *seninf = mtk_seninf_dev(cam->seninf);
-+	struct fwnode_handle *endpoint;
-+	unsigned int port;
-+
-+	/* Enumerate CSI inputs in port order regardless of DT source order. */
-+	for (port = 0; port < SENINF_NUM_PORTS; port++) {
-+		struct v4l2_fwnode_endpoint local = { .bus_type = V4L2_MBUS_CSI2_DPHY };
-+		struct camsv_connection *conn;
-+		int ret;
-+
-+		endpoint = fwnode_graph_get_endpoint_by_id(dev_fwnode(seninf), port, 0, 0);
-+		if (!endpoint)
-+			continue;
-+		ret = v4l2_fwnode_endpoint_parse(endpoint, &local);
-+		if (ret || local.bus.mipi_csi2.num_data_lanes != 4) {
-+			fwnode_handle_put(endpoint);
-+			return ret ? ret : -EINVAL;
-+		}
-+		conn = v4l2_async_nf_add_fwnode_remote(&cam->notifier, endpoint,
-+						       struct camsv_connection);
-+		fwnode_handle_put(endpoint);
-+		if (IS_ERR(conn))
-+			return PTR_ERR(conn);
-+		conn->index = cam->num_inputs;
-+		cam->inputs[cam->num_inputs++].port = port;
-+	}
-+	return cam->num_inputs ? 0 : -ENODEV;
-+}
-+
-+static void camsv_release(struct v4l2_device *v4l2_dev)
-+{
-+	struct mtk_camsv *cam = container_of(v4l2_dev, struct mtk_camsv, v4l2_dev);
-+
-+	media_entity_cleanup(&cam->vdev.entity);
-+	media_device_cleanup(&cam->mdev);
-+	mutex_destroy(&cam->lock);
-+	kfree(cam);
-+}
-+
-+static int camsv_register(struct mtk_camsv *cam)
-+{
-+	int ret;
-+
-+	v4l2_async_nf_init(&cam->notifier, &cam->v4l2_dev);
-+	cam->notifier.ops = &camsv_notify_ops;
-+	ret = camsv_add_sensors(cam);
-+	if (ret)
-+		goto cleanup_notifier;
-+	cam->queue = (struct vb2_queue) {
-+		.type = V4L2_BUF_TYPE_VIDEO_CAPTURE,
-+		.io_modes = VB2_MMAP | VB2_DMABUF,
-+		.drv_priv = cam,
-+		.buf_struct_size = sizeof(struct camsv_buffer),
-+		.ops = &camsv_queue_ops,
-+		.mem_ops = &vb2_dma_contig_memops,
-+		.timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_MONOTONIC,
-+		.lock = &cam->lock,
-+		.min_queued_buffers = 1,
-+		.dev = cam->dev,
-+	};
-+	ret = vb2_queue_init(&cam->queue);
-+	if (ret)
-+		goto cleanup_notifier;
-+	cam->vdev = (struct video_device) {
-+		.name = "mtk-camsv",
-+		.v4l2_dev = &cam->v4l2_dev,
-+		.fops = &camsv_fops,
-+		.ioctl_ops = &camsv_ioctl_ops,
-+		.release = video_device_release_empty,
-+		.lock = &cam->lock,
-+		.queue = &cam->queue,
-+		.device_caps = V4L2_CAP_VIDEO_CAPTURE | V4L2_CAP_STREAMING,
-+	};
-+	cam->vdev.entity.ops = &camsv_entity_ops;
-+	cam->pad.flags = MEDIA_PAD_FL_SINK | MEDIA_PAD_FL_MUST_CONNECT;
-+	ret = media_entity_pads_init(&cam->vdev.entity, 1, &cam->pad);
-+	if (ret)
-+		goto release_queue;
-+
-+	video_set_drvdata(&cam->vdev, cam);
-+	ret = video_register_device(&cam->vdev, VFL_TYPE_VIDEO, -1);
-+	if (ret)
-+		goto release_queue;
-+
-+	ret = v4l2_async_nf_register(&cam->notifier);
-+	if (!ret)
-+		return 0;
-+
-+	vb2_video_unregister_device(&cam->vdev);
-+	goto cleanup_notifier;
-+release_queue:
-+	vb2_queue_release(&cam->queue);
-+cleanup_notifier:
-+	v4l2_async_nf_cleanup(&cam->notifier);
-+	return ret;
-+}
-+
-+static int camsv_probe(struct platform_device *pdev)
++static int mtk_vcp_vdec_engine_probe(struct platform_device *pdev)
 +{
 +	struct device *dev = &pdev->dev;
-+	struct mtk_camsv *cam;
++	struct mtk_vcp_vdec_engine *engine;
 +	int ret;
 +
-+	cam = kzalloc_obj(*cam);
-+	if (!cam)
++	engine = devm_kzalloc_obj(dev, *engine);
++	if (!engine)
 +		return -ENOMEM;
-+	cam->dev = dev;
-+	cam->v4l2_dev.release = camsv_release;
-+	cam->v4l2_dev.mdev = &cam->mdev;
-+	cam->mdev.dev = dev;
-+	cam->mdev.ops = &camsv_media_ops;
-+	strscpy(cam->mdev.driver_name, "mtk-isp7", sizeof(cam->mdev.driver_name));
-+	strscpy(cam->mdev.model, "MT6983 CAMSV", sizeof(cam->mdev.model));
-+	media_device_init(&cam->mdev);
-+	mutex_init(&cam->lock);
-+	spin_lock_init(&cam->dma_lock);
-+	INIT_LIST_HEAD(&cam->pending);
-+	cam->seninf = mtk_seninf_get(dev);
-+	if (IS_ERR(cam->seninf)) {
-+		ret = PTR_ERR(cam->seninf);
-+		goto free_cam;
-+	}
-+	cam->base = devm_platform_ioremap_resource_byname(pdev, "camsv");
-+	if (IS_ERR(cam->base)) {
-+		ret = PTR_ERR(cam->base);
-+		goto free_cam;
-+	}
-+	ret = devm_clk_bulk_get_all(dev, &cam->clks);
-+	if (ret < 0)
-+		goto free_cam;
-+	cam->num_clks = ret;
-+	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(34));
++
++	if (!device_iommu_mapped(dev))
++		return -EPROBE_DEFER;
++
++	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(32));
 +	if (ret)
-+		goto free_cam;
-+	cam->irq = platform_get_irq(pdev, 0);
-+	if (cam->irq < 0) {
-+		ret = cam->irq;
-+		goto free_cam;
++		return ret;
++
++	engine->dev = dev;
++	engine->regs = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(engine->regs))
++		return PTR_ERR(engine->regs);
++
++	if (of_device_is_compatible(dev->of_node, "mediatek,mt6983-vdec-lat")) {
++		engine->racing = devm_platform_ioremap_resource_byname(pdev, "racing");
++		if (IS_ERR(engine->racing))
++			return PTR_ERR(engine->racing);
 +	}
-+	ret = devm_request_irq(dev, cam->irq, camsv_irq, IRQF_NO_AUTOEN, dev_name(dev), cam);
++
++	engine->clock_count = devm_clk_bulk_get_all(dev, &engine->clocks);
++	if (engine->clock_count < 0)
++		return engine->clock_count;
++
++	engine->irq = platform_get_irq(pdev, 0);
++	if (engine->irq < 0)
++		return engine->irq;
++
++	init_completion(&engine->finished);
++	ret = devm_request_irq(dev, engine->irq, mtk_vcp_vdec_irq,
++			       IRQF_NO_AUTOEN, dev_name(dev), engine);
 +	if (ret)
-+		goto free_cam;
++		return ret;
++
 +	ret = devm_pm_runtime_enable(dev);
 +	if (ret)
-+		goto free_cam;
-+	ret = v4l2_device_register(dev, &cam->v4l2_dev);
-+	if (ret)
-+		goto free_cam;
-+	ret = camsv_register(cam);
-+	if (ret) {
-+		v4l2_device_unregister(&cam->v4l2_dev);
-+		v4l2_device_put(&cam->v4l2_dev);
-+		return dev_err_probe(dev, ret, "failed to register CAMSV\n");
-+	}
-+	platform_set_drvdata(pdev, cam);
++		return ret;
++
++	platform_set_drvdata(pdev, engine);
 +	return 0;
-+
-+free_cam:
-+	camsv_release(&cam->v4l2_dev);
-+	return dev_err_probe(dev, ret, "failed to register CAMSV\n");
 +}
 +
-+static void camsv_remove(struct platform_device *pdev)
++static int mtk_vcp_vdec_engine_on(struct mtk_vcp_vdec_engine *engine)
 +{
-+	struct mtk_camsv *cam = platform_get_drvdata(pdev);
-+
-+	vb2_video_unregister_device(&cam->vdev);
-+	v4l2_async_nf_unregister(&cam->notifier);
-+	v4l2_async_nf_cleanup(&cam->notifier);
-+	media_device_unregister(&cam->mdev);
-+	v4l2_device_unregister(&cam->v4l2_dev);
-+	v4l2_device_put(&cam->v4l2_dev);
-+}
-+
-+static const struct of_device_id camsv_of_match[] = {
-+	{ .compatible = "mediatek,mt6983-camsv" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, camsv_of_match);
-+
-+static struct platform_driver mtk_camsv_driver = {
-+	.probe = camsv_probe,
-+	.remove = camsv_remove,
-+	.driver = {
-+		.name = "mtk-isp7-camsv",
-+		.of_match_table = camsv_of_match,
-+	},
-+};
-+
-+static struct platform_driver * const mtk_isp7_drivers[] = {
-+	&mtk_seninf_driver,
-+	&mtk_camsv_driver,
-+};
-+
-+static int __init mtk_isp7_init(void)
-+{
-+	return platform_register_drivers(mtk_isp7_drivers, ARRAY_SIZE(mtk_isp7_drivers));
-+}
-+module_init(mtk_isp7_init);
-+
-+static void __exit mtk_isp7_exit(void)
-+{
-+	platform_unregister_drivers(mtk_isp7_drivers, ARRAY_SIZE(mtk_isp7_drivers));
-+}
-+module_exit(mtk_isp7_exit);
-+
-+MODULE_DESCRIPTION("MediaTek MT6983 SENINF and CAMSV camera capture");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/media/platform/mediatek/isp7/mtk-isp7-seninf.c b/drivers/media/platform/mediatek/isp7/mtk-isp7-seninf.c
-new file mode 100644
-index 000000000000..d007cc37b586
---- /dev/null
-+++ b/drivers/media/platform/mediatek/isp7/mtk-isp7-seninf.c
-@@ -0,0 +1,395 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/* MT6983 SENINF 3.0 receiver, based on MediaTek's ISP7.1 SENINF driver. */
-+
-+#include <linux/bitfield.h>
-+#include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/device.h>
-+#include <linux/io.h>
-+#include <linux/math64.h>
-+#include <linux/of.h>
-+#include <linux/of_graph.h>
-+#include <linux/of_platform.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm_runtime.h>
-+#include <media/mipi-csi2.h>
-+
-+#include "mtk-isp7.h"
-+
-+#define SENINF_TOP_MUX			0x0010
-+#define SENINF_TOP_MUX_INPUT		GENMASK(4, 0)
-+#define SENINF_TOP_PHY(p)		(0x0040 + (p) * 4)
-+#define SENINF_TOP_DPHY_EN		BIT(0)
-+#define SENINF_TOP_CPHY_EN		BIT(1)
-+#define SENINF_TOP_SPLIT_MODE		GENMASK(9, 8)
-+#define SENINF_CTRL(i)			(0x0200 + (i) * 0x1000)
-+#define SENINF_EN			BIT(0)
-+#define SENINF_CSI2_CTRL(i)		(0x0210 + (i) * 0x1000)
-+#define SENINF_CSI2_ENABLE		BIT(0)
-+#define SENINF_CSI2_RESET		BIT(4)
-+
-+#define SENINF_CSI2(i)			(0x0a00 + (i) * 0x1000)
-+#define CSI2_EN				0x0000
-+#define CSI2_OPT			0x0004
-+#define CSI2_OPT_ECC_ENABLE		BIT(1)
-+#define CSI2_OPT_BYTE_TO_PIXEL		BIT(2)
-+#define CSI2_OPT_IMAGE_ENABLE		BIT(4)
-+#define CSI2_OPT_FIFO_PUSH_ENABLE	GENMASK(21, 16)
-+#define CSI2_HDR			0x0008
-+#define CSI2_RESYNC			0x0010
-+#define CSI2_RESYNC_DMY_CNT		GENMASK(31, 28)
-+#define CSI2_RESYNC_DMY_CYCLE		GENMASK(27, 16)
-+#define CSI2_RESYNC_DMY_EN		GENMASK(15, 12)
-+#define CSI2_DI0			0x0020
-+#define CSI2_DI_DT			GENMASK(21, 16)
-+#define CSI2_DI_DT_INTERLEAVE		BIT(4)
-+#define CSI2_DI_VC_INTERLEAVE		BIT(0)
-+#define CSI2_CH0			0x0060
-+#define CSI2_DI0_ENABLE			BIT(8)
-+#define CSI2_IRQ_STATUS			0x00c8
-+#define CSI2_LINE_FRAME			0x00d0
-+#define CSI2_LAST_PACKET		0x00d4
-+#define CSI2_PACKET_COUNT		0x00dc
-+#define CSI2_DEBUG			0x00e0
-+#define CSI2_DEBUG_PACKET_COUNT		BIT(17)
-+
-+#define SENINF_MUX1_CTRL		0x0d00
-+#define SENINF_MUX1_ENABLE		BIT(0)
-+#define SENINF_MUX1_RESET		GENMASK(2, 1)
-+#define SENINF_MUX1_SOURCE		0x0d04
-+#define SENINF_MUX_PIX_MODE		GENMASK(9, 8)
-+#define SENINF_MUX_FIFO_ENABLE		GENMASK(20, 16)
-+#define SENINF_MUX_CHAN0		8
-+#define SENINF_MUX1_IRQ_STATUS		0x0d18
-+#define SENINF_CAMMUX(i)		(0x0400 + (i) * 0x20)
-+#define CAMMUX_CTRL			0x00
-+#define CAMMUX_PIX_MODE			GENMASK(9, 8)
-+#define CAMMUX_ENABLE			BIT(7)
-+#define CAMMUX_CHECK			BIT(15)
-+#define CAMMUX_OPT			0x04
-+#define CAMMUX_DT			GENMASK(13, 8)
-+#define CAMMUX_DT_ENABLE		BIT(15)
-+#define CAMMUX_VC_ENABLE		BIT(7)
-+#define CAMMUX_IRQ_STATUS		0x0c
-+#define CAMMUX_EXPECTED			0x14
-+#define CAMMUX_MEASURED			0x18
-+
-+#define RX_ANA0				0x0000
-+#define RX_BG_CORE_EN			BIT(0)
-+#define RX_BG_LPF_EN			BIT(1)
-+#define RX_HS_MODE			GENMASK(7, 6)
-+#define RX_CLOCK_SEL			GENMASK(10, 8)
-+#define RX_CLOCK_MODE			GENMASK(14, 12)
-+#define RX_CPHY_EN			BIT(20)
-+#define RX_THRESHOLD			0x0004
-+#define RX_THRESHOLD_MASK		0x00070f77
-+#define RX_THRESHOLD_DEFAULT		0x00020844
-+#define RX_TERM_MASK			0x00001f1f
-+#define RX_TERM_50_OHM			0x00001010
-+#define RX_TERM0			0x0008
-+#define RX_TERM0_ALP_MASK		0x77000000
-+#define RX_TERM0_ALP_DEFAULT		0x44000000
-+#define RX_TERM1			0x000c
-+#define RX_TERM2			0x0010
-+#define RX_EQUALIZER			0x0014
-+#define RX_EQ_MASK			GENMASK(10, 0)
-+#define RX_EQ_LOW_RATE			(BIT(6) | BIT(2))
-+#define RX_CALIBRATION			0x0020
-+#define RX_EQ_OFFSET_CAL_EN		GENMASK(21, 16)
-+#define RX_ASYNC_FIFO			0x00f4
-+#define RX_DUMMY_ENABLE			BIT(2)
-+#define RX_ASYNC_MODE			GENMASK(7, 4)
-+#define RX_DUMMY_PREPARE		GENMASK(19, 16)
-+#define RX_DUMMY_COUNT			GENMASK(23, 20)
-+
-+#define DPHY_LANE_ENABLE		0x0000
-+#define DPHY_CLOCK0_ENABLE		BIT(0)
-+#define DPHY_DATA_ENABLE		GENMASK(11, 8)
-+#define DPHY_LANE_ROUTE			0x0004
-+#define DPHY_ROUTE_MUX_ENABLE		BIT(31)
-+#define DPHY_ROUTE_CLK0			GENMASK(2, 0)
-+#define DPHY_ROUTE_D0			GENMASK(10, 8)
-+#define DPHY_ROUTE_D1			GENMASK(14, 12)
-+#define DPHY_ROUTE_D2			GENMASK(18, 16)
-+#define DPHY_ROUTE_D3			GENMASK(22, 20)
-+#define DPHY_CLOCK0_HS			0x0010
-+#define DPHY_CLOCK1_HS			0x0014
-+#define DPHY_DATA_HS(lane)		(0x0020 + (lane) * 4)
-+#define DPHY_SETTLE			GENMASK(23, 16)
-+#define DPHY_TRAIL			GENMASK(15, 8)
-+#define DPHY_TRAIL_EN			BIT(29)
-+#define DPHY_RX_SPARE			0x00f0
-+
-+struct mtk_seninf {
-+	struct device *dev;
-+	void __iomem *base;
-+	void __iomem *rx;
-+	struct clk *core;
-+	struct clk *timing;
-+	struct clk_bulk_data port_clks[SENINF_NUM_PORTS];
-+};
-+
-+static const unsigned int rx_offsets[SENINF_NUM_PORTS] = {
-+	0, 0x10000, 0x4000, 0x14000, 0x8000, 0xc000,
-+};
-+
-+static void seninf_update(void __iomem *reg, u32 mask, u32 value)
-+{
-+	writel((readl(reg) & ~mask) | value, reg);
-+}
-+
-+static void seninf_rx_power(void __iomem *rx, bool on)
-+{
-+	seninf_update(rx + RX_CALIBRATION, RX_EQ_OFFSET_CAL_EN, 0);
-+	seninf_update(rx + RX_ANA0, RX_BG_LPF_EN | RX_BG_CORE_EN, 0);
-+	fsleep(200);
-+	if (!on)
-+		return;
-+
-+	seninf_update(rx + RX_ANA0, RX_BG_CORE_EN, RX_BG_CORE_EN);
-+	fsleep(30);
-+	seninf_update(rx + RX_ANA0, RX_BG_LPF_EN, RX_BG_LPF_EN);
-+	udelay(1);
-+	seninf_update(rx + RX_CALIBRATION, RX_EQ_OFFSET_CAL_EN, RX_EQ_OFFSET_CAL_EN);
-+}
-+
-+static void seninf_rx_config(void __iomem *rx, bool clock_lane)
-+{
-+	u32 conf = RX_CLOCK_SEL | RX_HS_MODE;
-+
-+	if (clock_lane)
-+		conf |= BIT(14);
-+	seninf_update(rx + RX_ANA0, RX_CPHY_EN | RX_CLOCK_SEL | RX_CLOCK_MODE |
-+		      RX_HS_MODE, conf);
-+	seninf_update(rx + RX_THRESHOLD, RX_THRESHOLD_MASK, RX_THRESHOLD_DEFAULT);
-+	seninf_update(rx + RX_TERM0, RX_TERM_MASK | RX_TERM0_ALP_MASK,
-+		      RX_TERM_50_OHM | RX_TERM0_ALP_DEFAULT);
-+	seninf_update(rx + RX_TERM1, RX_TERM_MASK, RX_TERM_50_OHM);
-+	seninf_update(rx + RX_TERM2, RX_TERM_MASK, RX_TERM_50_OHM);
-+	seninf_update(rx + RX_EQUALIZER, RX_EQ_MASK, RX_EQ_LOW_RATE);
-+}
-+
-+static void seninf_dphy_config(void __iomem *rx, unsigned long clock, u64 rate)
-+{
-+	void __iomem *dphy = rx + 0x2000;
-+	unsigned int settle, trail, lane;
-+	u64 max_trail_ns = div64_u64(224ULL * NSEC_PER_SEC, rate);
-+	u32 hs;
-+
-+	/* Use a 100 ns settle time and the stock sensors' ~75 ns TX trail. */
-+	settle = DIV_ROUND_UP_ULL((u64)clock * 100, NSEC_PER_SEC);
-+	hs = FIELD_PREP(DPHY_SETTLE, settle);
-+	if (max_trail_ns > 75) {
-+		trail = DIV_ROUND_UP_ULL(clock * (max_trail_ns - 75), NSEC_PER_SEC);
-+		hs |= FIELD_PREP(DPHY_TRAIL, min(trail, 255U)) | DPHY_TRAIL_EN;
-+	}
-+
-+	for (lane = 0; lane < 4; lane++)
-+		writel(hs, dphy + DPHY_DATA_HS(lane));
-+	writel(0, dphy + DPHY_CLOCK0_HS);
-+	writel(0, dphy + DPHY_CLOCK1_HS);
-+	writel(DPHY_ROUTE_MUX_ENABLE | FIELD_PREP(DPHY_ROUTE_CLK0, 2) |
-+	       FIELD_PREP(DPHY_ROUTE_D0, 1) | FIELD_PREP(DPHY_ROUTE_D1, 3) |
-+	       FIELD_PREP(DPHY_ROUTE_D2, 0) | FIELD_PREP(DPHY_ROUTE_D3, 4),
-+	       dphy + DPHY_LANE_ROUTE);
-+	writel(DPHY_CLOCK0_ENABLE | DPHY_DATA_ENABLE, dphy + DPHY_LANE_ENABLE);
-+	writel(0xf1, dphy + DPHY_RX_SPARE);
-+
-+	seninf_rx_config(rx, true);
-+	seninf_rx_config(rx + 0x1000, false);
-+	writel(RX_DUMMY_ENABLE | FIELD_PREP(RX_ASYNC_MODE, 5) |
-+	       FIELD_PREP(RX_DUMMY_PREPARE, 4) | FIELD_PREP(RX_DUMMY_COUNT, 1),
-+	       rx + RX_ASYNC_FIFO);
-+	seninf_rx_power(rx, true);
-+	seninf_rx_power(rx + 0x1000, true);
-+}
-+
-+int mtk_seninf_start(struct mtk_seninf *seninf, unsigned int port,
-+		     unsigned int width, unsigned int height,
-+		     unsigned int pixel_mode, unsigned int cammux, u64 link_freq)
-+{
-+	void __iomem *base = seninf->base;
-+	void __iomem *mux = base + SENINF_CAMMUX(cammux);
-+	unsigned int input = port * 2;
-+	void __iomem *csi = base + SENINF_CSI2(input);
-+	u64 rate = link_freq * 2;
-+	unsigned long clock;
-+	u32 cycles;
 +	int ret;
 +
-+	if (port >= SENINF_NUM_PORTS || !link_freq || rate >= 2500000000ULL)
-+		return -EINVAL;
-+
-+	ret = pm_runtime_resume_and_get(seninf->dev);
-+	if (ret < 0)
++	ret = pm_runtime_resume_and_get(engine->dev);
++	if (ret)
 +		return ret;
-+	ret = clk_prepare_enable(seninf->core);
-+	if (ret)
-+		goto suspend;
-+	ret = clk_prepare_enable(seninf->timing);
-+	if (ret)
-+		goto disable_core;
-+	ret = clk_prepare_enable(seninf->port_clks[port].clk);
-+	if (ret)
-+		goto disable_timing;
 +
-+	clock = clk_get_rate(seninf->port_clks[port].clk);
-+	cycles = div64_u64(64ULL * clock, rate) + 1;
-+	seninf_update(base + SENINF_CSI2_CTRL(input), SENINF_CSI2_RESET,
-+		      SENINF_CSI2_RESET);
-+	udelay(1);
-+	seninf_update(base + SENINF_CSI2_CTRL(input), SENINF_CSI2_RESET, 0);
-+	writel(0, csi + CSI2_EN);
-+	writel(CSI2_OPT_ECC_ENABLE | CSI2_OPT_BYTE_TO_PIXEL |
-+	       CSI2_OPT_IMAGE_ENABLE | CSI2_OPT_FIFO_PUSH_ENABLE, csi + CSI2_OPT);
-+	writel(0, csi + CSI2_HDR);
-+	writel(FIELD_PREP(CSI2_RESYNC_DMY_CNT, 3) |
-+	       FIELD_PREP(CSI2_RESYNC_DMY_CYCLE, cycles) |
-+	       FIELD_PREP(CSI2_RESYNC_DMY_EN, 15) | 0x106, csi + CSI2_RESYNC);
-+	writel(FIELD_PREP(CSI2_DI_DT, MIPI_CSI2_DT_RAW10) |
-+	       CSI2_DI_DT_INTERLEAVE | CSI2_DI_VC_INTERLEAVE, csi + CSI2_DI0);
-+	writel(CSI2_DI0_ENABLE, csi + CSI2_CH0);
-+	writel(CSI2_DEBUG_PACKET_COUNT, csi + CSI2_DEBUG);
-+	writel(U32_MAX, csi + CSI2_IRQ_STATUS);
-+	seninf_update(base + SENINF_TOP_PHY(port),
-+		      SENINF_TOP_DPHY_EN | SENINF_TOP_CPHY_EN | SENINF_TOP_SPLIT_MODE,
-+		      SENINF_TOP_DPHY_EN);
-+	seninf_dphy_config(seninf->rx + rx_offsets[port], clock, rate);
-+	writel(0xf, csi + CSI2_EN);
-+	seninf_update(base + SENINF_CSI2_CTRL(input), SENINF_CSI2_ENABLE,
-+		      SENINF_CSI2_ENABLE);
-+	writel(SENINF_EN, base + SENINF_CTRL(input));
++	ret = clk_bulk_prepare_enable(engine->clock_count, engine->clocks);
++	if (ret) {
++		pm_runtime_put_sync_suspend(engine->dev);
++		return ret;
++	}
 +
-+	writel(SENINF_MUX1_ENABLE, base + SENINF_MUX1_CTRL);
-+	writel(SENINF_MUX_FIFO_ENABLE | FIELD_PREP(SENINF_MUX_PIX_MODE, pixel_mode) |
-+	       SENINF_MUX_CHAN0, base + SENINF_MUX1_SOURCE);
-+	writel(SENINF_MUX1_ENABLE | SENINF_MUX1_RESET, base + SENINF_MUX1_CTRL);
-+	udelay(1);
-+	writel(SENINF_MUX1_ENABLE, base + SENINF_MUX1_CTRL);
-+	seninf_update(base + SENINF_TOP_MUX, SENINF_TOP_MUX_INPUT,
-+		      FIELD_PREP(SENINF_TOP_MUX_INPUT, input));
-+	writel(FIELD_PREP(CAMMUX_DT, MIPI_CSI2_DT_RAW10) |
-+	       CAMMUX_DT_ENABLE | CAMMUX_VC_ENABLE, mux + CAMMUX_OPT);
-+	writel(height << 16 | width, mux + CAMMUX_EXPECTED);
-+	writel(CAMMUX_CHECK | CAMMUX_ENABLE |
-+	       FIELD_PREP(CAMMUX_PIX_MODE, pixel_mode), mux + CAMMUX_CTRL);
++	reinit_completion(&engine->finished);
++	WRITE_ONCE(engine->irq_status, 0);
++	atomic_set(&engine->irq_armed, 1);
++	enable_irq(engine->irq);
 +	return 0;
-+
-+disable_timing:
-+	clk_disable_unprepare(seninf->timing);
-+disable_core:
-+	clk_disable_unprepare(seninf->core);
-+suspend:
-+	pm_runtime_put(seninf->dev);
-+	return ret;
 +}
 +
-+void mtk_seninf_stop(struct mtk_seninf *seninf, unsigned int port,
-+		     unsigned int cammux)
++static void mtk_vcp_vdec_engine_off(struct mtk_vcp_vdec_engine *engine)
 +{
-+	void __iomem *base = seninf->base;
-+	void __iomem *rx = seninf->rx + rx_offsets[port];
-+	void __iomem *csi = base + SENINF_CSI2(port * 2);
-+	void __iomem *mux = base + SENINF_CAMMUX(cammux);
-+
-+	dev_dbg(seninf->dev,
-+		"CSI%u packets %08x status %08x opt %08x last %08x line/frame %08x, cammux %08x size %08x\n",
-+		port, readl(csi + CSI2_PACKET_COUNT), readl(csi + CSI2_IRQ_STATUS),
-+		readl(csi + CSI2_OPT), readl(csi + CSI2_LAST_PACKET),
-+		readl(csi + CSI2_LINE_FRAME),
-+		readl(mux + CAMMUX_IRQ_STATUS), readl(mux + CAMMUX_MEASURED));
-+	dev_dbg(seninf->dev, "mux top %08x, control %08x, source %08x, status %08x, cammux control %08x option %08x\n",
-+		readl(base + SENINF_TOP_MUX), readl(base + SENINF_MUX1_CTRL),
-+		readl(base + SENINF_MUX1_SOURCE), readl(base + SENINF_MUX1_IRQ_STATUS),
-+		readl(mux + CAMMUX_CTRL), readl(mux + CAMMUX_OPT));
-+	writel(0, mux + CAMMUX_CTRL);
-+	writel(0, base + SENINF_MUX1_CTRL);
-+	writel(0, base + SENINF_CTRL(port * 2));
-+	seninf_update(base + SENINF_CSI2_CTRL(port * 2), SENINF_CSI2_ENABLE, 0);
-+	writel(0, csi + CSI2_EN);
-+	writel(0, rx + 0x2000 + DPHY_LANE_ENABLE);
-+	seninf_rx_power(rx, false);
-+	seninf_rx_power(rx + 0x1000, false);
-+	clk_disable_unprepare(seninf->port_clks[port].clk);
-+	clk_disable_unprepare(seninf->timing);
-+	clk_disable_unprepare(seninf->core);
-+	pm_runtime_put(seninf->dev);
++	if (atomic_xchg(&engine->irq_armed, 0))
++		disable_irq(engine->irq);
++	else
++		synchronize_irq(engine->irq);
++	clk_bulk_disable_unprepare(engine->clock_count, engine->clocks);
++	pm_runtime_put_sync_suspend(engine->dev);
 +}
 +
-+struct mtk_seninf *mtk_seninf_get(struct device *consumer)
++static int mtk_vcp_larb_get(struct mtk_vcp *vcp)
 +{
-+	struct device_node *of_node;
++	if (!vcp->core_larb)
++		return 0;
++	return pm_runtime_resume_and_get(vcp->core_larb);
++}
++
++static void mtk_vcp_larb_put(struct mtk_vcp *vcp)
++{
++	if (vcp->core_larb)
++		pm_runtime_put_sync_suspend(vcp->core_larb);
++}
++
++static void mtk_vcp_vdec_engines_off(struct mtk_vcp_vdec_session *probe)
++{
++	int i;
++
++	for (i = VCP_VDEC_HW_CORE; i < VCP_VDEC_HW_COUNT; i++) {
++		struct mtk_vcp_vdec_engine *engine = probe->engines[i];
++
++		if (!engine)
++			continue;
++		mtk_vcp_vdec_engine_off(engine);
++		put_device(engine->dev);
++	}
++	if (probe->larb_powered)
++		mtk_vcp_larb_put(probe->vcp);
++}
++
++static struct platform_device *mtk_vcp_vdec_find_engine(struct device *dev, unsigned int index)
++{
++	struct device_node *node;
 +	struct platform_device *pdev;
-+	struct mtk_seninf *seninf;
 +
-+	of_node = of_graph_get_remote_node(consumer->of_node, 0, 0);
-+	if (!of_node)
++	node = of_parse_phandle(dev->of_node, "mediatek,vdec-hw", index);
++	if (!node || !of_device_is_available(node)) {
++		of_node_put(node);
 +		return ERR_PTR(-ENODEV);
-+	pdev = of_find_device_by_node(of_node);
-+	of_node_put(of_node);
++	}
++	pdev = of_find_device_by_node(node);
++	of_node_put(node);
 +	if (!pdev)
 +		return ERR_PTR(-EPROBE_DEFER);
-+
-+	seninf = platform_get_drvdata(pdev);
-+	if (!seninf || !device_link_add(consumer, &pdev->dev, DL_FLAG_AUTOREMOVE_CONSUMER))
-+		seninf = ERR_PTR(-EPROBE_DEFER);
-+	put_device(&pdev->dev);
-+	return seninf;
++	if (!platform_get_drvdata(pdev)) {
++		platform_device_put(pdev);
++		return ERR_PTR(-EPROBE_DEFER);
++	}
++	return pdev;
 +}
 +
-+struct device *mtk_seninf_dev(struct mtk_seninf *seninf)
++static int mtk_vcp_vdec_engines_on(struct mtk_vcp *vcp, struct mtk_vcp_vdec_session *probe)
 +{
-+	return seninf->dev;
-+}
++	struct mtk_vcp_vdec_engine *core, *lat;
++	int i, ret;
 +
-+static int mtk_seninf_probe(struct platform_device *pdev)
-+{
-+	static const char * const port_names[SENINF_NUM_PORTS] = {
-+		"csi0", "csi1", "csi2", "csi3", "csi4", "csi5",
-+	};
-+	struct device *dev = &pdev->dev;
-+	struct mtk_seninf *seninf;
-+	unsigned int i;
-+	int ret;
-+
-+	seninf = devm_kzalloc(dev, sizeof(*seninf), GFP_KERNEL);
-+	if (!seninf)
-+		return -ENOMEM;
-+	seninf->dev = dev;
-+	seninf->base = devm_platform_ioremap_resource_byname(pdev, "seninf");
-+	if (IS_ERR(seninf->base))
-+		return PTR_ERR(seninf->base);
-+	seninf->rx = devm_platform_ioremap_resource_byname(pdev, "rx");
-+	if (IS_ERR(seninf->rx))
-+		return PTR_ERR(seninf->rx);
-+	seninf->core = devm_clk_get(dev, "seninf");
-+	if (IS_ERR(seninf->core))
-+		return dev_err_probe(dev, PTR_ERR(seninf->core), "failed to get core clock\n");
-+	seninf->timing = devm_clk_get(dev, "camtm");
-+	if (IS_ERR(seninf->timing))
-+		return dev_err_probe(dev, PTR_ERR(seninf->timing), "failed to get timing clock\n");
-+	for (i = 0; i < SENINF_NUM_PORTS; i++)
-+		seninf->port_clks[i].id = port_names[i];
-+	ret = devm_clk_bulk_get(dev, SENINF_NUM_PORTS, seninf->port_clks);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to get CSI clocks\n");
-+	ret = devm_pm_runtime_enable(dev);
++	/* Program the core SMI route before powering either decoder engine. */
++	ret = mtk_vcp_larb_get(vcp);
 +	if (ret)
 +		return ret;
-+	platform_set_drvdata(pdev, seninf);
++	probe->larb_powered = true;
++
++	for (i = VCP_VDEC_HW_LAT; i >= VCP_VDEC_HW_CORE; i--) {
++		struct mtk_vcp_vdec_engine *engine;
++		struct platform_device *pdev;
++
++		pdev = mtk_vcp_vdec_find_engine(vcp->dev, i);
++		if (IS_ERR(pdev))
++			return PTR_ERR(pdev);
++		engine = platform_get_drvdata(pdev);
++		ret = mtk_vcp_vdec_engine_on(engine);
++		if (ret) {
++			platform_device_put(pdev);
++			return ret;
++		}
++		probe->engines[i] = engine;
++	}
++
++	core = probe->engines[VCP_VDEC_HW_CORE];
++	lat = probe->engines[VCP_VDEC_HW_LAT];
++	if (iommu_get_domain_for_dev(lat->dev) != iommu_get_domain_for_dev(core->dev))
++		return -EINVAL;
++
++	/* The first job starts with an empty latency-to-core queue. */
++	for (i = 0; i < VCP_VDEC_RACING_WORDS; i++)
++		writel(0, lat->racing + VCP_VDEC_RACING_INFO + i * sizeof(u32));
++
++	dev_dbg(vcp->dev, "VDEC core and latency engine share a DMA domain, clocks %lu/%lu Hz\n",
++		clk_get_rate(core->clocks[0].clk), clk_get_rate(lat->clocks[0].clk));
 +	return 0;
 +}
 +
-+static const struct of_device_id mtk_seninf_of_match[] = {
-+	{ .compatible = "mediatek,mt6983-seninf" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, mtk_seninf_of_match);
++static void mtk_vcp_vdec_rx(struct mbox_client *client, void *msg)
++{
++	struct mtk_vcp_vdec_session *probe =
++		container_of(client, struct mtk_vcp_vdec_session, client);
++	struct mtk_vcp_vdec_packet packet;
++	const struct mtk_ipi_info *info = msg;
 +
-+struct platform_driver mtk_seninf_driver = {
-+	.probe = mtk_seninf_probe,
++	if (!(info->irq_status & VCP_VDEC_REPLY_BIT))
++		return;
++
++	memcpy(&packet, info->msg + VCP_VDEC_REPLY_OFFSET, sizeof(packet));
++	if (packet.length < sizeof(u32) || packet.length > sizeof(packet.payload))
++		return;
++	if (kfifo_put(&probe->replies, packet))
++		complete(&probe->received);
++	else
++		WRITE_ONCE(probe->overflow, true);
++	if (probe->ops)
++		probe->ops->wake(probe->ops_data);
++}
++
++static int mtk_vcp_vdec_send(struct mtk_vcp_vdec_session *probe, u32 channel,
++			     const void *data, size_t length)
++{
++	struct mtk_vcp_vdec_packet packet = { .channel = channel, .length = length };
++	struct mtk_ipi_info info = {
++		.msg = &packet,
++		.len = DIV_ROUND_UP(offsetof(struct mtk_vcp_vdec_packet, payload) +
++				   length, sizeof(u32)),
++	};
++	int ret;
++
++	if (length > sizeof(packet.payload))
++		return -EMSGSIZE;
++
++	memcpy(packet.payload, data, length);
++	ret = mbox_send_message(probe->channel, &info);
++	return min(ret, 0);
++}
++
++static void *mtk_vcp_vdec_map_shared(struct mtk_vcp *vcp, dma_addr_t dma,
++				     u32 address, size_t size, size_t alignment)
++{
++	u32 base = dma & GENMASK(27, 0);
++	u32 offset = address & GENMASK(27, 0);
++
++	if (!IS_ALIGNED(offset, alignment) || offset < base ||
++	    size > VCP_VDEC_SHM_SIZE || offset - base > VCP_VDEC_SHM_SIZE - size)
++		return NULL;
++
++	dma_rmb();
++	return vcp->dma_base + (offset - base);
++}
++
++static struct mtk_vcp_vdec_buffer *
++mtk_vcp_vdec_alloc_buffer(struct mtk_vcp_vdec_session *probe, struct device *dev, size_t size)
++{
++	struct mtk_vcp_vdec_buffer *buffer;
++
++	if (!size || PAGE_ALIGN(size) > VCP_VDEC_WORK_BUFFER_LIMIT - probe->buffer_bytes)
++		return NULL;
++
++	buffer = kzalloc_obj(*buffer);
++	if (!buffer)
++		return NULL;
++
++	buffer->dev = dev;
++	buffer->type = U32_MAX;
++	buffer->size = PAGE_ALIGN(size);
++	buffer->data = dma_alloc_coherent(buffer->dev, buffer->size, &buffer->dma, GFP_KERNEL);
++	if (!buffer->data) {
++		kfree(buffer);
++		return NULL;
++	}
++	probe->buffer_bytes += buffer->size;
++	list_add_tail(&buffer->entry, &probe->buffers);
++	return buffer;
++}
++
++static void mtk_vcp_vdec_free_buffer(struct mtk_vcp_vdec_session *session,
++				     struct mtk_vcp_vdec_buffer *buffer)
++{
++	session->buffer_bytes -= buffer->size;
++	dma_free_coherent(buffer->dev, buffer->size, buffer->data, buffer->dma);
++	list_del(&buffer->entry);
++	kfree(buffer);
++}
++
++static void mtk_vcp_vdec_free_buffers(struct mtk_vcp_vdec_session *probe)
++{
++	struct mtk_vcp_vdec_buffer *buffer, *next;
++
++	list_for_each_entry_safe(buffer, next, &probe->buffers, entry)
++		mtk_vcp_vdec_free_buffer(probe, buffer);
++}
++
++static int mtk_vcp_vdec_pin_buffer(struct mtk_vcp_vdec_session *session, bool capture, u32 index)
++{
++	struct dma_buf **buffers = capture ? session->frames : session->streams;
++	struct dma_buf *buffer;
++
++	if (index >= MTK_VCP_VDEC_MAX_BUFFERS)
++		return -EINVAL;
++	if (buffers[index])
++		return 0;
++
++	buffer = session->ops->pin_buffer(session->ops_data, capture, index);
++	if (IS_ERR_OR_NULL(buffer))
++		return buffer ? PTR_ERR(buffer) : -ENOMEM;
++
++	buffers[index] = buffer;
++	return 0;
++}
++
++static void mtk_vcp_vdec_unpin_buffers(struct mtk_vcp_vdec_session *session)
++{
++	unsigned int i;
++
++	for (i = 0; i < MTK_VCP_VDEC_MAX_BUFFERS; i++) {
++		if (session->streams[i]) {
++			dma_buf_put(session->streams[i]);
++			session->streams[i] = NULL;
++		}
++		if (session->frames[i]) {
++			dma_buf_put(session->frames[i]);
++			session->frames[i] = NULL;
++		}
++	}
++}
++
++static void mtk_vcp_vdec_free_session(struct mtk_vcp_vdec_session *session)
++{
++	mtk_vcp_vdec_free_buffers(session);
++	mtk_vcp_vdec_unpin_buffers(session);
++	kfree(session);
++}
++
++static int mtk_vcp_vdec_memory(struct mtk_vcp *vcp, struct mtk_vcp_vdec_session *probe,
++			       dma_addr_t dma, struct mtk_vcp_vdec_mem *mem)
++{
++	struct mtk_vcp_vdec_buffer *buffer;
++	struct device *target;
++	unsigned int hw;
++
++	dev_dbg(vcp->dev, "VDEC memory request %#x type %u size %#x\n",
++		mem->command, mem->type, mem->size);
++	if (mem->command == VCP_VDEC_FREE) {
++		mem->command = VCP_VDEC_FREE_ACK;
++		list_for_each_entry(buffer, &probe->buffers, entry) {
++			if (buffer->type == mem->type &&
++			    buffer->dma == mem->iova &&
++			    buffer->size == PAGE_ALIGN((size_t)mem->size)) {
++				mtk_vcp_vdec_free_buffer(probe, buffer);
++				return 0;
++			}
++		}
++		return -EINVAL;
++	}
++
++	mem->command = VCP_VDEC_ALLOC_ACK;
++	mem->iova = 0;
++	mem->pa = 0;
++	mem->token = 0;
++	if (mem->type == VCP_VDEC_MEM_SHARED) {
++		mem->size = VCP_VDEC_SHM_SIZE;
++		mem->iova = dma;
++		mem->property_addr = mtk_vcp_pack_iova(dma + VCP_VDEC_PROP_OFFSET);
++		mem->log_addr = mtk_vcp_pack_iova(dma + VCP_VDEC_LOG_OFFSET);
++		if (probe->ops) {
++			/* Use the uncompressed layout for capture buffers shared with Linux. */
++			strscpy(vcp->dma_base + VCP_VDEC_PROP_OFFSET,
++				" vendor.mtk.vdec.frame.layout.mode 0", SZ_1K);
++		}
++	} else {
++		switch (mem->type) {
++		case VCP_VDEC_MEM_SOFTWARE:
++			target = vcp->dev;
++			break;
++		case VCP_VDEC_MEM_HARDWARE:
++		case VCP_VDEC_MEM_UBE:
++			hw = mem->type == VCP_VDEC_MEM_HARDWARE ? VCP_VDEC_HW_CORE :
++								  VCP_VDEC_HW_LAT;
++			if (!probe->engines[hw])
++				return -ENODEV;
++			target = probe->engines[hw]->dev;
++			break;
++		default:
++			return -EINVAL;
++		}
++		buffer = mtk_vcp_vdec_alloc_buffer(probe, target, mem->size);
++		if (!buffer)
++			return -ENOMEM;
++		buffer->type = mem->type;
++		mem->iova = buffer->dma;
++	}
++	mem->pa = mem->iova;
++	mem->token = mem->iova;
++	dma_wmb();
++	return 0;
++}
++
++static int mtk_vcp_vdec_report_frames(struct mtk_vcp_vdec_session *session,
++				      struct mtk_vcp_vdec_frame_ring *ring,
++				      enum mtk_vcp_vdec_event_type type)
++{
++	u32 count = READ_ONCE(ring->count);
++	u32 index = READ_ONCE(ring->read);
++	unsigned int i;
++
++	if (count > VCP_VDEC_RING_ENTRIES || index >= VCP_VDEC_RING_ENTRIES)
++		return -EPROTO;
++	dma_rmb();
++	for (i = 0; i < count; i++) {
++		const struct mtk_vcp_vdec_frame_entry *entry = &ring->entries[index];
++
++		session->ops->buffer(session->ops_data, type, entry->token,
++				     entry->timestamp, entry->flags);
++		index = (index + 1) % VCP_VDEC_RING_ENTRIES;
++	}
++	if (count) {
++		WRITE_ONCE(ring->read, index);
++		WRITE_ONCE(ring->count, 0);
++		dma_wmb();
++	}
++	return 0;
++}
++
++/* Firmware waits for PUT_FRAME's reply before reusing its frame rings. */
++static int mtk_vcp_vdec_report_frame_buffers(struct mtk_vcp_vdec_session *session)
++{
++	struct mtk_vcp_vdec_vsi *vsi = session->vsi;
++	int ret;
++
++	if (!session->ops || !vsi)
++		return 0;
++
++	ret = mtk_vcp_vdec_report_frames(session, &vsi->display, MTK_VCP_VDEC_FRAME_DISPLAY);
++	if (ret)
++		return ret;
++	return mtk_vcp_vdec_report_frames(session, &vsi->free_frames, MTK_VCP_VDEC_FRAME_FREE);
++}
++
++/* START and RESET replies hand ownership of the free bitstream ring to the AP. */
++static int mtk_vcp_vdec_report_stream_buffers(struct mtk_vcp_vdec_session *session)
++{
++	struct mtk_vcp_vdec_vsi *vsi = session->vsi;
++	u32 count, index;
++
++	if (!session->ops || !vsi)
++		return 0;
++
++	count = READ_ONCE(vsi->free_bitstreams.count);
++	index = READ_ONCE(vsi->free_bitstreams.read);
++	if (count > VCP_VDEC_RING_ENTRIES || index >= VCP_VDEC_RING_ENTRIES)
++		return -EPROTO;
++	dma_rmb();
++	if (count) {
++		unsigned int i;
++
++		for (i = 0; i < count; i++) {
++			session->ops->buffer(session->ops_data, MTK_VCP_VDEC_STREAM_FREE,
++					     vsi->free_bitstreams.tokens[index], 0, 0);
++			index = (index + 1) % VCP_VDEC_RING_ENTRIES;
++		}
++		WRITE_ONCE(vsi->free_bitstreams.read, index);
++		WRITE_ONCE(vsi->free_bitstreams.count, 0);
++		dma_wmb();
++	}
++	return 0;
++}
++
++static int mtk_vcp_vdec_callback(struct mtk_vcp *vcp, struct mtk_vcp_vdec_session *probe,
++				 dma_addr_t dma, const struct mtk_vcp_vdec_packet *packet)
++{
++	struct mtk_vcp_vdec_engine *engine;
++	struct mtk_vcp_vdec_mem mem;
++	struct mtk_vcp_vdec_ack ack;
++	u32 command = packet->payload[0];
++	unsigned int hw;
++	int ret;
++
++	if (command == VCP_VDEC_ALLOC || command == VCP_VDEC_FREE) {
++		if (packet->length != sizeof(mem))
++			return -EPROTO;
++		memcpy(&mem, packet->payload, sizeof(mem));
++		/* The service requests shared memory before an instance exists. */
++		if (mem.type != VCP_VDEC_MEM_SHARED && mem.context_token != probe->context_token)
++			return -EPROTO;
++		mem.status = mtk_vcp_vdec_memory(vcp, probe, dma, &mem);
++		if (mem.status)
++			dev_warn(vcp->dev,
++				 "VDEC memory reply %#x type %u size %#x with %#zx bytes allocated failed: %d\n",
++				 mem.command, mem.type, mem.size, probe->buffer_bytes, mem.status);
++		return mtk_vcp_vdec_send(probe, packet->channel, &mem, sizeof(mem));
++	}
++
++	if (packet->length != sizeof(ack))
++		return -EPROTO;
++	memcpy(&ack, packet->payload, sizeof(ack));
++	if (ack.context_token != probe->context_token)
++		return -EPROTO;
++
++	switch (command) {
++	case VCP_VDEC_CHECK_CODEC:
++		ack.command = VCP_VDEC_CHECK_CODEC_ACK;
++		ack.status = ack.address == probe->codec && !ack.status ? 0 : -1;
++		break;
++	case VCP_VDEC_LOCK_CORE:
++	case VCP_VDEC_UNLOCK_CORE:
++	case VCP_VDEC_LOCK_LAT:
++	case VCP_VDEC_UNLOCK_LAT:
++		/* Both engines are powered while the firmware instance is open. */
++		hw = command >= VCP_VDEC_LOCK_LAT ? VCP_VDEC_HW_LAT : VCP_VDEC_HW_CORE;
++		ack.command += 0x1000;
++		ack.status = probe->engines[hw] ? 0 : -1;
++		if (!ack.status && command == VCP_VDEC_LOCK_LAT)
++			probe->latency_jobs++;
++		if (probe->ops && command == VCP_VDEC_UNLOCK_CORE)
++			probe->ops->picture_done(probe->ops_data);
++		break;
++	case VCP_VDEC_WAIT_IRQ:
++		engine = (unsigned int)ack.status < VCP_VDEC_HW_COUNT ?
++			 probe->engines[ack.status] : NULL;
++		ack.command += 0x1000;
++		ack.status = -1;
++		if (engine && wait_for_completion_timeout(&engine->finished,
++							  msecs_to_jiffies(500)) &&
++		    (READ_ONCE(engine->irq_status) & VCP_VDEC_IRQ_SUCCESS)) {
++			mtk_vcp_vdec_clear_irq(engine);
++			ack.status = 0;
++		}
++		dev_dbg(vcp->dev, "VDEC interrupt wait for engine %d returned %d\n",
++			(s32)packet->payload[2], ack.status);
++		break;
++	case VCP_VDEC_PUT_FRAME:
++		if (!ack.reserved) {
++			ret = mtk_vcp_vdec_report_frame_buffers(probe);
++			if (ret)
++				return ret;
++		}
++		ack.command += 0x1000;
++		ack.status = 0;
++		break;
++	default:
++		return -EPROTO;
++	}
++
++	return mtk_vcp_vdec_send(probe, packet->channel, &ack, sizeof(ack));
++}
++
++static int mtk_vcp_vdec_receive(struct mtk_vcp *vcp, struct mtk_vcp_vdec_session *probe,
++				dma_addr_t dma, u32 expected, void *response,
++				size_t response_size)
++{
++	struct mtk_vcp_vdec_packet packet;
++	unsigned long deadline = jiffies + msecs_to_jiffies(4000);
++	int ret;
++
++	while (time_before(jiffies, deadline)) {
++		long remaining = deadline - jiffies;
++
++		if (READ_ONCE(probe->overflow))
++			return -EOVERFLOW;
++		if (remaining <= 0 ||
++		    !wait_for_completion_timeout(&probe->received, remaining) ||
++		    !kfifo_get(&probe->replies, &packet))
++			return -ETIMEDOUT;
++		dev_dbg(vcp->dev, "VDEC firmware message %#x (%u bytes)\n",
++			packet.payload[0], packet.length);
++		if (packet.payload[0] == expected && packet.length >= response_size) {
++			memcpy(response, packet.payload, response_size);
++			dma_rmb();
++			return 0;
++		}
++		ret = mtk_vcp_vdec_callback(vcp, probe, dma, &packet);
++		if (ret)
++			return ret;
++	}
++	return -ETIMEDOUT;
++}
++
++static int mtk_vcp_vdec_exchange(struct mtk_vcp *vcp, struct mtk_vcp_vdec_session *probe,
++				 dma_addr_t dma, u32 channel, const void *message,
++				 size_t size, u32 expected, struct mtk_vcp_vdec_ack *ack)
++{
++	int ret;
++
++	dma_wmb();
++	ret = mtk_vcp_vdec_send(probe, channel, message, size);
++	if (ret)
++		return ret;
++
++	ret = mtk_vcp_vdec_receive(vcp, probe, dma, expected, ack, sizeof(*ack));
++	if (ret) {
++		dev_warn(vcp->dev, "VDEC exchange for reply %#x failed: %d\n", expected, ret);
++		return ret;
++	}
++	if (ack->context_token != probe->context_token)
++		return -EPROTO;
++	if (ack->status) {
++		dev_err(vcp->dev, "VDEC reply %#x returned firmware status %d\n",
++			expected, ack->status);
++		return -EIO;
++	}
++	return 0;
++}
++
++struct mtk_vcp_venc_reply {
++	u32 command;
++	s32 status;
++	u64 context;
++};
++
++struct mtk_vcp_venc_config {
++	u32 input_format;
++	u32 bitrate;
++	u32 pic_width;
++	u32 pic_height;
++	u32 buf_width;
++	u32 buf_height;
++	u32 gop_size;
++	u32 intra_period;
++	u32 framerate;
++	u32 profile;
++	u32 level;
++	u32 wfd;
++	u32 operation_rate;
++	u32 scenario;
++	u32 prepend_header;
++	u32 bitrate_mode;
++	u32 roi_qp;
++	u32 roi_enabled;
++	u32 heif_grid;
++	u32 color[17];
++	u32 resolution_change;
++	u32 max_width;
++	u32 max_height;
++	u32 b_frames;
++	u32 slbc_ready;
++	u32 i_qp;
++	u32 p_qp;
++	u32 b_qp;
++	u32 secure_mode;
++	u32 secure_handle;
++	u32 temporal_layers;
++	u32 max_qp;
++	u32 min_qp;
++	s32 ip_qp_delta;
++	u32 qp_control_mode;
++	u32 frame_qp;
++	u32 high_quality;
++	u32 dummy_nal;
++	u32 slbc_address;
++	s32 cb_qp_offset;
++	s32 cr_qp_offset;
++};
++
++struct mtk_vcp_venc_ring {
++	u64 bitstream[VCP_VENC_RING_ENTRIES];
++	u64 frame[VCP_VENC_RING_ENTRIES];
++	u32 size[VCP_VENC_RING_ENTRIES];
++	u32 keyframe[VCP_VENC_RING_ENTRIES];
++	u32 read;
++	u32 write;
++	u32 count;
++	u32 reserved;
++};
++
++struct mtk_vcp_venc_vsi {
++	struct mtk_vcp_venc_config config;
++	u32 sizeimage[8];
++	struct mtk_vcp_venc_ring free;
++	struct {
++		u64 bs_dma;
++		u64 bs_fd;
++		u64 fb_dma[8];
++		u64 fb_fd[8];
++		u64 bs_token;
++		u64 fb_token;
++		u32 planes;
++		u32 index;
++		u64 timestamp;
++		u32 qpmap;
++	} io;
++	u32 sync_mode;
++};
++
++struct mtk_vcp_venc_param {
++	u32 command;
++	u32 session;
++	u32 param;
++	u32 count;
++	u32 data[8];
++};
++
++struct mtk_vcp_venc_encode {
++	u32 command;
++	u32 session;
++	u32 input[3];
++	u32 input_size[3];
++	u32 output;
++	u32 output_size;
++	u32 data_offset[3];
++	u8 planes;
++	u8 mode;
++	u16 reserved;
++	u32 meta_size;
++	u32 secure_handle;
++};
++
++struct mtk_vcp_venc_engine {
++	struct device *dev;
++	void __iomem *base;
++	struct clk_bulk_data clocks[3];
++	struct completion done;
++	atomic_t status;
++	int irq;
++	bool powered;
++};
++
++static_assert(sizeof(struct mtk_vcp_venc_encode) == 64);
++static_assert(offsetof(struct mtk_vcp_venc_vsi, free) == 0x108);
++static_assert(offsetof(struct mtk_vcp_venc_vsi, io) == 0x718);
++static_assert(offsetof(struct mtk_vcp_venc_vsi, sync_mode) == 0x7d0);
++
++static irqreturn_t mtk_vcp_venc_irq(int irq, void *data)
++{
++	struct mtk_vcp_venc_engine *engine = data;
++	u32 status = readl(engine->base + VCP_VENC_IRQ_STATUS) & VCP_VENC_IRQ_MASK;
++
++	if (!status)
++		return IRQ_NONE;
++	writel(status, engine->base + VCP_VENC_IRQ_ACK);
++	atomic_or(status, &engine->status);
++	complete(&engine->done);
++	return IRQ_HANDLED;
++}
++
++static int mtk_vcp_venc_engine_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct mtk_vcp_venc_engine *engine;
++	int ret;
++
++	engine = devm_kzalloc_obj(dev, *engine);
++	if (!engine)
++		return -ENOMEM;
++	engine->dev = dev;
++	engine->base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(engine->base))
++		return PTR_ERR(engine->base);
++	engine->irq = platform_get_irq(pdev, 0);
++	if (engine->irq < 0)
++		return engine->irq;
++	engine->clocks[0].id = "venc";
++	engine->clocks[1].id = "gals";
++	engine->clocks[2].id = "gals-sram";
++	ret = devm_clk_bulk_get(dev, ARRAY_SIZE(engine->clocks), engine->clocks);
++	if (ret)
++		return ret;
++	if (!device_iommu_mapped(dev))
++		return -ENODEV;
++	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(32));
++	if (ret)
++		return ret;
++	dma_set_max_seg_size(dev, UINT_MAX);
++	init_completion(&engine->done);
++	ret = devm_request_irq(dev, engine->irq, mtk_vcp_venc_irq, IRQF_NO_AUTOEN,
++			       dev_name(dev), engine);
++	if (ret)
++		return ret;
++	platform_set_drvdata(pdev, engine);
++	return devm_pm_runtime_enable(dev);
++}
++
++static int mtk_vcp_venc_engine_on(struct mtk_vcp_venc_engine *engine)
++{
++	int ret;
++
++	if (engine->powered)
++		return 0;
++	ret = pm_runtime_resume_and_get(engine->dev);
++	if (ret)
++		return ret;
++	ret = clk_bulk_prepare_enable(ARRAY_SIZE(engine->clocks), engine->clocks);
++	if (ret) {
++		pm_runtime_put_sync_suspend(engine->dev);
++		return ret;
++	}
++	writel(VCP_VENC_IRQ_MASK, engine->base + VCP_VENC_IRQ_ACK);
++	reinit_completion(&engine->done);
++	atomic_set(&engine->status, 0);
++	engine->powered = true;
++	return 0;
++}
++
++static void mtk_vcp_venc_engine_off(struct mtk_vcp_venc_engine *engine)
++{
++	if (!engine || !engine->powered)
++		return;
++	clk_bulk_disable_unprepare(ARRAY_SIZE(engine->clocks), engine->clocks);
++	pm_runtime_put_sync_suspend(engine->dev);
++	engine->powered = false;
++}
++
++static struct device *mtk_vcp_venc_engine_dev(struct device *dev, unsigned int index)
++{
++	struct platform_device *pdev;
++	struct device_node *node;
++
++	node = of_parse_phandle(dev->of_node, "mediatek,venc-hw", index);
++	if (!of_device_is_available(node)) {
++		of_node_put(node);
++		return ERR_PTR(-ENODEV);
++	}
++	pdev = of_find_device_by_node(node);
++	of_node_put(node);
++	if (!pdev)
++		return ERR_PTR(-EPROBE_DEFER);
++	if (!device_is_bound(&pdev->dev)) {
++		platform_device_put(pdev);
++		return ERR_PTR(-EPROBE_DEFER);
++	}
++	return &pdev->dev;
++}
++
++struct mtk_vcp_venc_mem {
++	struct mtk_vcp_venc_reply header;
++	u32 type;
++	u32 len;
++	u64 iova;
++	u64 pa;
++	u64 token;
++	u32 property;
++	u32 log;
++};
++
++struct mtk_vcp_venc_buffer {
++	struct list_head list;
++	struct device *dev;
++	void *cpu;
++	dma_addr_t dma;
++	size_t size;
++	u64 token;
++};
++
++struct mtk_vcp_venc_session {
++	struct mtk_vcp *vcp;
++	struct mbox_client client;
++	struct mbox_chan *channel;
++	wait_queue_head_t wait;
++	struct list_head buffers;
++	struct device *hw_dev;
++	struct mtk_vcp_venc_engine *engines[VCP_VENC_ENGINES];
++	struct mtk_vcp_venc_vsi *vsi;
++	size_t allocated;
++	u64 next_token;
++	u32 address;
++	u32 generation;
++	DECLARE_KFIFO(replies, struct mtk_vcp_vdec_packet, 8);
++	bool overflow;
++	bool larb_powered;
++};
++
++static void mtk_vcp_venc_rx(struct mbox_client *client, void *msg)
++{
++	struct mtk_vcp_venc_session *probe =
++		container_of(client, struct mtk_vcp_venc_session, client);
++	const struct mtk_ipi_info *info = msg;
++	struct mtk_vcp_vdec_packet packet;
++
++	if (!(info->irq_status & VCP_VENC_REPLY_BIT))
++		return;
++
++	memcpy(&packet, info->msg + VCP_VENC_REPLY_OFFSET, sizeof(packet));
++	if (packet.channel != VCP_VENC_CHANNEL ||
++	    packet.length < sizeof(struct mtk_vcp_venc_reply) ||
++	    packet.length > sizeof(packet.payload))
++		return;
++	if (!kfifo_put(&probe->replies, packet))
++		WRITE_ONCE(probe->overflow, true);
++	wake_up(&probe->wait);
++}
++
++static int mtk_vcp_venc_send(struct mtk_vcp_venc_session *probe, const void *msg, size_t len)
++{
++	struct mtk_vcp_vdec_packet packet = { .channel = VCP_VENC_CHANNEL, .length = len };
++	struct mtk_ipi_info info = {
++		.msg = &packet,
++		.len = DIV_ROUND_UP(offsetof(struct mtk_vcp_vdec_packet, payload) +
++				   len, sizeof(u32)),
++		.id = 9,
++	};
++
++	if (len > sizeof(packet.payload))
++		return -EMSGSIZE;
++
++	memcpy(packet.payload, msg, len);
++	dma_wmb();
++	return min(mbox_send_message(probe->channel, &info), 0);
++}
++
++static void mtk_vcp_venc_free_buffer(struct mtk_vcp_venc_session *probe,
++				     struct mtk_vcp_venc_buffer *buf)
++{
++	probe->allocated -= buf->size;
++	list_del(&buf->list);
++	dma_free_coherent(buf->dev, buf->size, buf->cpu, buf->dma);
++	kfree(buf);
++}
++
++static void mtk_vcp_venc_free_buffers(struct mtk_vcp_venc_session *probe)
++{
++	struct mtk_vcp_venc_buffer *buf, *next;
++
++	list_for_each_entry_safe(buf, next, &probe->buffers, list)
++		mtk_vcp_venc_free_buffer(probe, buf);
++}
++
++static int mtk_vcp_venc_alloc(struct mtk_vcp *vcp, struct mtk_vcp_venc_session *probe,
++			      struct mtk_vcp_venc_mem *mem)
++{
++	struct mtk_vcp_venc_buffer *buf;
++	struct device *dev;
++	size_t size;
++
++	mem->iova = 0;
++	mem->pa = 0;
++	mem->token = 0;
++	if (mem->type == VCP_VDEC_MEM_SHARED) {
++		mem->len = VCP_VENC_SHM_SIZE;
++		mem->iova = vcp->dma + VCP_VENC_SHM_OFFSET;
++		mem->pa = mem->iova;
++		mem->token = 1;
++		mem->property = mtk_vcp_pack_iova(vcp->dma + VCP_VENC_PROP_OFFSET);
++		mem->log = mtk_vcp_pack_iova(vcp->dma + VCP_VENC_LOG_OFFSET);
++		return 0;
++	}
++
++	if (mem->type == VCP_VDEC_MEM_SOFTWARE)
++		dev = vcp->dev;
++	else if (mem->type == VCP_VDEC_MEM_HARDWARE && probe->hw_dev)
++		dev = probe->hw_dev;
++	else
++		return -EOPNOTSUPP;
++	if (!mem->len || mem->len > SZ_128M)
++		return -EINVAL;
++	size = mem->len;
++	if (mem->type == VCP_VDEC_MEM_SOFTWARE)
++		size = ALIGN(size, 128) + 128;
++	size = PAGE_ALIGN(size);
++	if (size > VCP_VDEC_WORK_BUFFER_LIMIT - probe->allocated)
++		return -ENOMEM;
++	buf = kzalloc_obj(*buf);
++	if (!buf)
++		return -ENOMEM;
++	buf->dev = dev;
++	buf->size = size;
++	buf->cpu = dma_alloc_coherent(dev, size, &buf->dma, GFP_KERNEL);
++	if (!buf->cpu) {
++		kfree(buf);
++		return -ENOMEM;
++	}
++	buf->token = ++probe->next_token;
++	list_add_tail(&buf->list, &probe->buffers);
++	probe->allocated += size;
++	mem->iova = buf->dma;
++	mem->pa = buf->dma;
++	mem->token = buf->token;
++	return 0;
++}
++
++static int mtk_vcp_venc_free(struct mtk_vcp_venc_session *probe, struct mtk_vcp_venc_mem *mem)
++{
++	struct mtk_vcp_venc_buffer *buf;
++
++	list_for_each_entry(buf, &probe->buffers, list) {
++		if (buf->token != mem->token || buf->dma != mem->iova)
++			continue;
++		mtk_vcp_venc_free_buffer(probe, buf);
++		return 0;
++	}
++
++	return -ENOENT;
++}
++
++static int mtk_vcp_venc_hw_reply(struct mtk_vcp_venc_session *probe,
++				 struct mtk_vcp_vdec_packet *packet)
++{
++	struct mtk_vcp_venc_engine *engine;
++	u32 core = packet->payload[1];
++	u32 command = packet->payload[0];
++	int status = 0;
++
++	if (packet->length != 6 * sizeof(u32))
++		return -EPROTO;
++	if (command == VCP_VENC_PUT_BUFFER) {
++		packet->payload[0] = VCP_VENC_PUT_BUFFER_ACK;
++		return mtk_vcp_venc_send(probe, packet->payload, packet->length);
++	}
++	if (core >= VCP_VENC_ENGINES || !probe->engines[core])
++		return -EPROTO;
++	engine = probe->engines[core];
++	switch (command) {
++	case VCP_VENC_POWER_ON:
++		status = mtk_vcp_venc_engine_on(engine);
++		if (status)
++			dev_err(engine->dev, "VENC engine power-on failed: %d\n", status);
++		break;
++	case VCP_VENC_POWER_OFF:
++		mtk_vcp_venc_engine_off(engine);
++		break;
++	case VCP_VENC_WAIT_IRQ:
++		if (engine->powered) {
++			/* VCP owns the IRQ unless it asks Linux to wait for it. */
++			enable_irq(engine->irq);
++			wait_for_completion_timeout(&engine->done, msecs_to_jiffies(500));
++			disable_irq(engine->irq);
++		}
++		packet->payload[4] = atomic_xchg(&engine->status, 0);
++		packet->payload[5] = !packet->payload[4];
++		dev_dbg(engine->dev, "VENC IRQ status %#x\n", packet->payload[4]);
++		break;
++	}
++	if (status)
++		return status;
++	packet->payload[0] = command + (VCP_VENC_POWER_ON_ACK - VCP_VENC_POWER_ON);
++	return mtk_vcp_venc_send(probe, packet->payload, packet->length);
++}
++
++static int mtk_vcp_venc_receive(struct mtk_vcp *vcp, struct mtk_vcp_venc_session *probe,
++				u32 command, struct mtk_vcp_vdec_packet *packet)
++{
++	unsigned long deadline = jiffies + msecs_to_jiffies(4000);
++	int ret;
++
++	while (time_before(jiffies, deadline)) {
++		struct mtk_vcp_venc_reply header;
++		struct mtk_vcp_venc_mem mem;
++
++		if (!wait_event_timeout(probe->wait, READ_ONCE(probe->overflow) ||
++					!kfifo_is_empty(&probe->replies),
++					max_t(long, 1, deadline - jiffies)))
++			break;
++		if (READ_ONCE(probe->overflow))
++			return -EOVERFLOW;
++		if (!kfifo_get(&probe->replies, packet))
++			continue;
++		memcpy(&header, packet->payload, sizeof(header));
++		dev_dbg(vcp->dev, "VENC IPI %#x status %d token %#llx (%u bytes)\n",
++			header.command, header.status, header.context, packet->length);
++		if (header.command == command && command != VCP_VENC_PUT_BUFFER)
++			return header.context != 1 ? -EPROTO : header.status ? -EIO : 0;
++		if (header.context == 1 && header.command == VCP_VENC_TRACE)
++			continue;
++		if (header.context == 1 && (header.command == VCP_VENC_POWER_ON ||
++					    header.command == VCP_VENC_POWER_OFF ||
++					    header.command == VCP_VENC_WAIT_IRQ ||
++					    header.command == VCP_VENC_PUT_BUFFER)) {
++			ret = mtk_vcp_venc_hw_reply(probe, packet);
++			if (ret)
++				return ret;
++			if (command == VCP_VENC_PUT_BUFFER && probe->vsi &&
++			    READ_ONCE(probe->vsi->free.count))
++				return 0;
++			continue;
++		}
++		if (header.command == VCP_VENC_CHECK_CODEC && header.context == 1 &&
++		    packet->length == 6 * sizeof(u32)) {
++			packet->payload[0] = VCP_VENC_CHECK_CODEC_ACK;
++			packet->payload[1] = packet->payload[4] == VCP_VENC_CODEC_H264 ? 0 : -1;
++			ret = mtk_vcp_venc_send(probe, packet->payload, packet->length);
++			if (ret)
++				return ret;
++			continue;
++		}
++		if ((header.command != VCP_VENC_ALLOC && header.command != VCP_VENC_FREE) ||
++		    packet->length < sizeof(mem))
++			return -EPROTO;
++
++		memcpy(&mem, packet->payload, sizeof(mem));
++		if (header.command == VCP_VENC_ALLOC) {
++			if (mem.type != VCP_VDEC_MEM_SHARED && header.context != 1)
++				return -EPROTO;
++			mem.header.command = VCP_VENC_ALLOC_ACK;
++			mem.header.status = mtk_vcp_venc_alloc(vcp, probe, &mem);
++		} else {
++			if (header.context != 1)
++				return -EPROTO;
++			mem.header.command = VCP_VENC_FREE_ACK;
++			mem.header.status = mtk_vcp_venc_free(probe, &mem);
++		}
++		dev_dbg(vcp->dev, "VENC memory type %u len %#x DMA %#llx status %d\n",
++			mem.type, mem.len, mem.iova, mem.header.status);
++		ret = mtk_vcp_venc_send(probe, &mem, sizeof(mem));
++		if (ret)
++			return ret;
++	}
++
++	return -ETIMEDOUT;
++}
++
++static int mtk_vcp_venc_exchange(struct mtk_vcp *vcp, struct mtk_vcp_venc_session *probe,
++				 const void *request, size_t size, u32 command,
++				 struct mtk_vcp_vdec_packet *packet)
++{
++	int ret;
++
++	ret = mtk_vcp_venc_send(probe, request, size);
++	if (ret)
++		return ret;
++
++	return mtk_vcp_venc_receive(vcp, probe, command, packet);
++}
++
++static void *mtk_vcp_venc_map(struct mtk_vcp *vcp, u32 address, size_t size)
++{
++	u32 base = (vcp->dma + VCP_VENC_SHM_OFFSET) & GENMASK(27, 0);
++	u32 offset = (address & GENMASK(27, 0)) - base;
++
++	if (!IS_ALIGNED(offset, sizeof(u32)) || size > VCP_VENC_SHM_SIZE ||
++	    offset > VCP_VENC_SHM_SIZE - size)
++		return NULL;
++
++	dma_rmb();
++	return vcp->dma_base + VCP_VENC_SHM_OFFSET + offset;
++}
++
++static int mtk_vcp_venc_configure(struct mtk_vcp *vcp, struct mtk_vcp_venc_session *probe,
++				  const struct mtk_vcp_venc_config *config)
++{
++	struct mtk_vcp_venc_param request = {
++		.command = VCP_VENC_SET_PARAM,
++		.session = probe->address,
++	};
++	struct mtk_vcp_vdec_packet reply;
++
++	memcpy(&probe->vsi->config, config, sizeof(*config));
++	return mtk_vcp_venc_exchange(vcp, probe, &request, sizeof(request), VCP_VENC_SET_PARAM_ACK,
++				     &reply);
++}
++
++static int mtk_vcp_venc_run(struct mtk_vcp *vcp, struct mtk_vcp_venc_session *probe,
++			    const dma_addr_t *input, const u32 *sizes, unsigned int planes,
++			    dma_addr_t output, u32 capacity, u32 *bytes, bool *keyframe)
++{
++	struct mtk_vcp_venc_encode request = {
++		.command = VCP_VENC_ENCODE,
++		.session = probe->address,
++		.planes = planes,
++		.mode = planes ? VCP_VENC_MODE_FRAME : VCP_VENC_MODE_HEADER,
++		.output = lower_32_bits(output),
++		.output_size = capacity,
++	};
++	struct mtk_vcp_venc_vsi *vsi = probe->vsi;
++	struct mtk_vcp_venc_ring *ring = &vsi->free;
++	struct mtk_vcp_vdec_packet reply;
++	u32 read, count;
++	unsigned int i;
++	int ret;
++
++	if (planes > ARRAY_SIZE(request.input) || (planes && upper_32_bits(output)))
++		return -EINVAL;
++	for (i = 0; i < planes; i++) {
++		if (upper_32_bits(input[i]))
++			return -ERANGE;
++		request.input[i] = lower_32_bits(input[i]);
++		request.input_size[i] = sizes[i];
++		vsi->io.fb_dma[i] = input[i];
++	}
++	vsi->io.planes = planes;
++	vsi->io.bs_dma = output;
++	vsi->io.bs_token = 2;
++	vsi->io.fb_token = planes ? 3 : 0;
++
++	ret = mtk_vcp_venc_exchange(vcp, probe, &request, sizeof(request), VCP_VENC_ENCODE_ACK,
++				    &reply);
++	if (ret)
++		return ret;
++	if (reply.length < 7 * sizeof(u32))
++		return -EPROTO;
++	dma_rmb();
++	if (!READ_ONCE(vsi->sync_mode) && !READ_ONCE(ring->count)) {
++		struct mtk_vcp_vdec_packet done;
++
++		ret = mtk_vcp_venc_receive(vcp, probe, VCP_VENC_PUT_BUFFER, &done);
++		if (ret)
++			return ret;
++		dma_rmb();
++	}
++	count = READ_ONCE(ring->count);
++	read = READ_ONCE(ring->read);
++	dev_dbg(vcp->dev, "VENC result %u bytes, ring %u/%u (%u), sync %u\n",
++		reply.payload[6], read, READ_ONCE(ring->write), count,
++		READ_ONCE(vsi->sync_mode));
++	if (count) {
++		if (count > VCP_VENC_RING_ENTRIES || read >= VCP_VENC_RING_ENTRIES ||
++		    READ_ONCE(ring->bitstream[read]) != 2 ||
++		    READ_ONCE(ring->frame[read]) != (planes ? 3 : 0))
++			return -EPROTO;
++		*bytes = READ_ONCE(ring->size[read]);
++		*keyframe = READ_ONCE(ring->keyframe[read]);
++		WRITE_ONCE(ring->read, (read + 1) % VCP_VENC_RING_ENTRIES);
++		WRITE_ONCE(ring->count, count - 1);
++	} else {
++		*bytes = reply.payload[6];
++		*keyframe = reply.payload[5];
++	}
++	if (*bytes > capacity)
++		return -EOVERFLOW;
++	return 0;
++}
++
++struct device *mtk_vcp_venc_get_dma_dev(struct device *dev)
++{
++	return mtk_vcp_venc_engine_dev(dev, 0);
++}
++EXPORT_SYMBOL_GPL(mtk_vcp_venc_get_dma_dev);
++
++static void mtk_vcp_venc_free_session(struct mtk_vcp_venc_session *session)
++{
++	unsigned int i;
++
++	mtk_vcp_venc_free_buffers(session);
++	for (i = 0; i < ARRAY_SIZE(session->engines); i++)
++		if (session->engines[i])
++			put_device(session->engines[i]->dev);
++	kfree(session);
++}
++
++static bool mtk_vcp_venc_live(struct mtk_vcp_venc_session *session)
++{
++	struct mtk_vcp *vcp = session->vcp;
++
++	return READ_ONCE(vcp->tcm_size) == SZ_256K &&
++	       READ_ONCE(vcp->generation) == session->generation;
++}
++
++struct mtk_vcp_venc_session *mtk_vcp_venc_open(struct device *dev)
++{
++	const struct {
++		u32 command;
++		u32 reserved;
++		u64 context;
++	} init = { VCP_VENC_INIT, 0, 1 };
++	struct mtk_vcp *vcp = dev_get_drvdata(dev);
++	struct mtk_vcp_venc_session *session;
++	struct mtk_vcp_vdec_packet reply;
++	unsigned int i;
++	int ret;
++
++	if (!vcp)
++		return ERR_PTR(-ENODEV);
++	if (atomic_cmpxchg(&vcp->codec_active, 0, 1))
++		return ERR_PTR(-EBUSY);
++	session = kzalloc_obj(*session);
++	if (!session) {
++		atomic_set_release(&vcp->codec_active, 0);
++		return ERR_PTR(-ENOMEM);
++	}
++	session->vcp = vcp;
++	session->client.dev = dev;
++	session->client.tx_block = true;
++	session->client.tx_tout = 300;
++	session->client.rx_callback = mtk_vcp_venc_rx;
++	INIT_KFIFO(session->replies);
++	INIT_LIST_HEAD(&session->buffers);
++	init_waitqueue_head(&session->wait);
++	session->next_token = 1;
++
++	for (i = 0; i < ARRAY_SIZE(session->engines); i++) {
++		struct device *engine_dev = mtk_vcp_venc_engine_dev(dev, i);
++
++		if (IS_ERR(engine_dev)) {
++			ret = PTR_ERR(engine_dev);
++			goto err_close;
++		}
++		session->engines[i] = dev_get_drvdata(engine_dev);
++	}
++	session->hw_dev = session->engines[0]->dev;
++	if (iommu_get_domain_for_dev(session->hw_dev) !=
++	    iommu_get_domain_for_dev(session->engines[1]->dev)) {
++		ret = -EINVAL;
++		goto err_close;
++	}
++	ret = mtk_vcp_larb_get(vcp);
++	if (ret)
++		goto err_close;
++	session->larb_powered = true;
++	session->channel = mbox_request_channel_byname(&session->client, "venc");
++	if (IS_ERR(session->channel)) {
++		ret = PTR_ERR(session->channel);
++		session->channel = NULL;
++		goto err_close;
++	}
++	if (READ_ONCE(vcp->tcm_size) != SZ_256K) {
++		ret = mtk_vcp_restart(vcp);
++		if (ret)
++			goto err_close;
++	}
++	session->generation = vcp->generation;
++	ret = mtk_vcp_venc_exchange(vcp, session, &init, sizeof(init), VCP_VENC_INIT_ACK, &reply);
++	if (ret)
++		goto err_close;
++	if (reply.length < sizeof(init) + sizeof(u32)) {
++		ret = -EPROTO;
++		goto err_close;
++	}
++	session->address = reply.payload[sizeof(init) / sizeof(u32)];
++	session->vsi = mtk_vcp_venc_map(vcp, session->address, sizeof(*session->vsi));
++	if (!session->vsi) {
++		ret = -ERANGE;
++		goto err_close;
++	}
++
++	return session;
++
++err_close:
++	mtk_vcp_venc_close(session);
++	return ERR_PTR(ret);
++}
++EXPORT_SYMBOL_GPL(mtk_vcp_venc_open);
++
++void mtk_vcp_venc_close(struct mtk_vcp_venc_session *session)
++{
++	struct mtk_vcp *vcp = session->vcp;
++	const u32 deinit[] = { VCP_VENC_DEINIT, session->address };
++	struct mtk_vcp_vdec_packet reply;
++	unsigned int i;
++	int ret = 0;
++
++	if (session->address && mtk_vcp_venc_live(session))
++		mtk_vcp_venc_exchange(vcp, session, deinit, sizeof(deinit),
++				      VCP_VENC_DEINIT_ACK, &reply);
++	if (session->larb_powered && vcp->dma_unsafe)
++		ret = mtk_vcp_halt_and_reset(vcp);
++	if (session->channel)
++		mbox_free_channel(session->channel);
++	for (i = 0; i < ARRAY_SIZE(session->engines); i++)
++		mtk_vcp_venc_engine_off(session->engines[i]);
++	if (session->larb_powered)
++		mtk_vcp_larb_put(vcp);
++	if (ret)
++		vcp->quarantined_venc = session;
++	else
++		mtk_vcp_venc_free_session(session);
++	atomic_set_release(&vcp->codec_active, 0);
++}
++EXPORT_SYMBOL_GPL(mtk_vcp_venc_close);
++
++int mtk_vcp_venc_setup(struct mtk_vcp_venc_session *session,
++		       const struct mtk_vcp_venc_settings *settings)
++{
++	struct mtk_vcp_venc_config config = {
++		.input_format = settings->format,
++		.bitrate = settings->bitrate,
++		.pic_width = settings->width,
++		.pic_height = settings->height,
++		.buf_width = settings->buffer_width,
++		.buf_height = settings->buffer_height,
++		.framerate = settings->framerate,
++		.operation_rate = settings->framerate,
++		.gop_size = settings->gop_size,
++		.intra_period = settings->intra_period,
++		.profile = settings->profile,
++		.level = settings->level,
++		.max_width = settings->width,
++		.max_height = settings->height,
++		.max_qp = 51,
++	};
++
++	if (!mtk_vcp_venc_live(session))
++		return -EIO;
++
++	return mtk_vcp_venc_configure(session->vcp, session, &config);
++}
++EXPORT_SYMBOL_GPL(mtk_vcp_venc_setup);
++
++int mtk_vcp_venc_update(struct mtk_vcp_venc_session *session, u32 id, u32 value,
++			bool has_value)
++{
++	const struct mtk_vcp_venc_param request = {
++		.command = VCP_VENC_SET_PARAM,
++		.session = session->address,
++		.param = id,
++		.count = has_value,
++		.data = { value },
++	};
++	struct mtk_vcp_vdec_packet reply;
++
++	if (!id || id > 7)
++		return -EINVAL;
++	if (!mtk_vcp_venc_live(session))
++		return -EIO;
++
++	return mtk_vcp_venc_exchange(session->vcp, session, &request, sizeof(request),
++				     VCP_VENC_SET_PARAM_ACK, &reply);
++}
++EXPORT_SYMBOL_GPL(mtk_vcp_venc_update);
++
++static int mtk_vcp_venc_submit(struct mtk_vcp_venc_session *session, const dma_addr_t *input,
++			       const u32 *sizes, unsigned int planes, dma_addr_t output,
++			       u32 capacity, u32 *bytes, bool *keyframe)
++{
++	struct mtk_vcp *vcp = session->vcp;
++	unsigned int i;
++	int ret;
++
++	if (!mtk_vcp_venc_live(session))
++		return -EIO;
++	ret = mtk_vcp_venc_run(vcp, session, input, sizes, planes, output, capacity,
++			       bytes, keyframe);
++	if (!ret)
++		return 0;
++
++	mtk_vcp_halt_and_reset(vcp);
++	for (i = 0; i < ARRAY_SIZE(session->engines); i++)
++		mtk_vcp_venc_engine_off(session->engines[i]);
++
++	return ret;
++}
++
++int mtk_vcp_venc_encode_header(struct mtk_vcp_venc_session *session, const void **header,
++			       u32 *bytes)
++{
++	struct mtk_vcp *vcp = session->vcp;
++	bool keyframe;
++	int ret;
++
++	/* RV55 writes SPS/PPS itself using the VCP DMA aperture. */
++	ret = mtk_vcp_venc_submit(session, NULL, NULL, 0, vcp->dma + VCP_VENC_HEADER_OFFSET,
++				  VCP_VENC_HEADER_SIZE, bytes, &keyframe);
++	if (ret)
++		return ret;
++	if (!*bytes)
++		return -EPROTO;
++
++	*header = vcp->dma_base + VCP_VENC_HEADER_OFFSET;
++	return 0;
++}
++EXPORT_SYMBOL_GPL(mtk_vcp_venc_encode_header);
++
++int mtk_vcp_venc_encode(struct mtk_vcp_venc_session *session, const dma_addr_t *input,
++			const u32 *sizes, unsigned int planes, dma_addr_t output,
++			u32 capacity, u32 *bytes, bool *keyframe)
++{
++	if (!planes)
++		return -EINVAL;
++
++	return mtk_vcp_venc_submit(session, input, sizes, planes, output, capacity, bytes,
++				   keyframe);
++}
++EXPORT_SYMBOL_GPL(mtk_vcp_venc_encode);
++
++static int mtk_vcp_vdec_set_param(struct mtk_vcp_vdec_session *session, u32 id, u32 a, u32 b)
++{
++	struct mtk_vcp_vdec_param param = {
++		.header = { VCP_VDEC_SET_PARAM, 0, session->address, id },
++		.data = { a, b },
++	};
++	struct mtk_vcp_vdec_ack ack;
++
++	return mtk_vcp_vdec_exchange(session->vcp, session, session->dma, VCP_VDEC_CHANNEL,
++				     &param, sizeof(param), VCP_VDEC_SET_PARAM_ACK, &ack);
++}
++
++struct mtk_vcp_vdec_session *
++mtk_vcp_vdec_open(struct device *dev, u32 fourcc,
++		  const struct mtk_vcp_vdec_ops *ops, void *data)
++{
++	static atomic64_t next_token = ATOMIC64_INIT(VCP_VDEC_CONTEXT_TOKEN);
++	struct mtk_vcp *vcp = dev_get_drvdata(dev);
++	struct mtk_vcp_vdec_session *session;
++	struct mtk_vcp_vdec_init init = { .command = VCP_VDEC_INIT };
++	struct mtk_vcp_vdec_ack ack;
++	u32 codec;
++	int ret;
++
++	switch (fourcc) {
++	case V4L2_PIX_FMT_H264:
++		codec = VCP_VDEC_CODEC_H264;
++		break;
++	case V4L2_PIX_FMT_VP9:
++		codec = VCP_VDEC_CODEC_VP9;
++		break;
++	default:
++		return ERR_PTR(-EINVAL);
++	}
++
++	if (!vcp)
++		return ERR_PTR(-ENODEV);
++	session = kzalloc_obj(*session);
++	if (!session)
++		return ERR_PTR(-ENOMEM);
++	if (atomic_cmpxchg(&vcp->codec_active, 0, 1)) {
++		kfree(session);
++		return ERR_PTR(-EBUSY);
++	}
++	session->vcp = vcp;
++	session->dma = vcp->dma;
++	session->codec = codec;
++	session->ops = ops;
++	session->ops_data = data;
++	session->context_token = atomic64_inc_return(&next_token);
++	session->client.dev = dev;
++	session->client.tx_block = true;
++	session->client.tx_tout = 300;
++	session->client.rx_callback = mtk_vcp_vdec_rx;
++	init_completion(&session->received);
++	INIT_KFIFO(session->replies);
++	INIT_LIST_HEAD(&session->buffers);
++	session->channel = mbox_request_channel_byname(&session->client, "vdec");
++	if (IS_ERR(session->channel)) {
++		ret = PTR_ERR(session->channel);
++		atomic_set_release(&vcp->codec_active, 0);
++		kfree(session);
++		return ERR_PTR(ret);
++	}
++
++	ret = mtk_vcp_vdec_engines_on(vcp, session);
++	if (ret)
++		goto err_close;
++	if (READ_ONCE(vcp->tcm_size) != SZ_256K) {
++		ret = mtk_vcp_restart(vcp);
++		if (ret)
++			goto err_close;
++	}
++
++	init.context_token = session->context_token;
++	session->instance_active = true;
++	ret = mtk_vcp_vdec_exchange(vcp, session, session->dma, VCP_VDEC_CHANNEL,
++				    &init, sizeof(init), VCP_VDEC_INIT_ACK, &ack);
++	if (ret)
++		goto err_close;
++	session->address = ack.address;
++	session->vsi = mtk_vcp_vdec_map_shared(vcp, session->dma, ack.address,
++					       sizeof(*session->vsi), __alignof__(*session->vsi));
++	if (!session->vsi) {
++		ret = -ERANGE;
++		goto err_close;
++	}
++	session->vsi->ipi_blocked = 0;
++	session->vsi->metadata_fd = -1;
++	return session;
++
++err_close:
++	mtk_vcp_vdec_close(session);
++	return ERR_PTR(ret);
++}
++EXPORT_SYMBOL_GPL(mtk_vcp_vdec_open);
++
++void mtk_vcp_vdec_close(struct mtk_vcp_vdec_session *session)
++{
++	struct mtk_vcp *vcp = session->vcp;
++	struct mtk_vcp_vdec_command deinit = { VCP_VDEC_DEINIT, 0, session->address };
++	struct mtk_vcp_vdec_ack ack;
++
++	if (session->instance_active && session->address &&
++	    !mtk_vcp_vdec_exchange(vcp, session, session->dma, VCP_VDEC_CHANNEL,
++				   &deinit, sizeof(deinit), VCP_VDEC_DEINIT_ACK, &ack)) {
++		session->instance_active = false;
++		dev_dbg(vcp->dev, "VDEC closed firmware context %llu\n", session->context_token);
++	}
++	/* The core SMI route must stay powered from firmware boot to halt. */
++	if (session->instance_active || (session->larb_powered && vcp->dma_unsafe)) {
++		if (!mtk_vcp_halt_and_reset(vcp))
++			session->instance_active = false;
++		else
++			dev_err(vcp->dev, "VDEC DMA buffers retained after VCP reset failed\n");
++	}
++	mbox_free_channel(session->channel);
++	mtk_vcp_vdec_engines_off(session);
++	if (session->instance_active) {
++		/* Failed reset leaves the addresses owned by firmware. */
++		session->ops = NULL;
++		session->ops_data = NULL;
++		vcp->quarantined = session;
++	} else {
++		mtk_vcp_vdec_free_session(session);
++	}
++	atomic_set_release(&vcp->codec_active, 0);
++}
++EXPORT_SYMBOL_GPL(mtk_vcp_vdec_close);
++
++int mtk_vcp_vdec_process(struct mtk_vcp_vdec_session *session)
++{
++	struct mtk_vcp_vdec_packet packet;
++	int ret;
++
++	if (READ_ONCE(session->overflow))
++		return -EOVERFLOW;
++	while (try_wait_for_completion(&session->received)) {
++		if (!kfifo_get(&session->replies, &packet))
++			return -EPROTO;
++		ret = mtk_vcp_vdec_callback(session->vcp, session, session->dma, &packet);
++		if (ret)
++			return ret;
++	}
++	return 0;
++}
++EXPORT_SYMBOL_GPL(mtk_vcp_vdec_process);
++
++int mtk_vcp_vdec_configure(struct mtk_vcp_vdec_session *session, u32 width, u32 height)
++{
++	return mtk_vcp_vdec_set_param(session, VCP_VDEC_SET_FRAME_SIZE, width, height);
++}
++EXPORT_SYMBOL_GPL(mtk_vcp_vdec_configure);
++
++int mtk_vcp_vdec_frame_count(struct mtk_vcp_vdec_session *session, u32 count)
++{
++	return mtk_vcp_vdec_set_param(session, VCP_VDEC_SET_BUFFER_COUNT, count, 0);
++}
++EXPORT_SYMBOL_GPL(mtk_vcp_vdec_frame_count);
++
++int mtk_vcp_vdec_push_stream(struct mtk_vcp_vdec_session *session,
++			     const struct mtk_vcp_vdec_packet_info *packet,
++			     struct mtk_vcp_vdec_result *result)
++{
++	struct mtk_vcp_vdec_start start = {
++		.command = VCP_VDEC_START,
++		.address = session->address,
++		.stream_size = packet->length,
++		.buffer_size = packet->capacity,
++		.flags = packet->header ? VCP_VDEC_CODEC_CONFIG : packet->flags,
++	};
++	struct mtk_vcp_vdec_vsi *vsi = session->vsi;
++	struct mtk_vcp_vdec_ack ack;
++	u32 latency_jobs = session->latency_jobs;
++	int ret;
++
++	if (!packet->length || packet->length > packet->capacity ||
++	    packet->capacity > VCP_DRAM_APERTURE_END - VCP_DRAM_APERTURE_BASE ||
++	    packet->dma < VCP_DRAM_APERTURE_BASE ||
++	    packet->dma > VCP_DRAM_APERTURE_END - packet->capacity)
++		return -ERANGE;
++
++	ret = mtk_vcp_vdec_pin_buffer(session, false, packet->index);
++	if (ret)
++		return ret;
++
++	vsi->dec.bitstream_dma = packet->dma;
++	vsi->dec.bitstream_token = packet->token;
++	vsi->dec.bitstream_fd = 0;
++	vsi->dec.index = 0xff;
++	vsi->dec.planes = 1;
++	vsi->dec.timestamp = packet->timestamp;
++	vsi->dec.queued_frames = packet->queued_frames;
++	ret = mtk_vcp_vdec_exchange(session->vcp, session, session->dma, VCP_VDEC_CHANNEL,
++				    &start, sizeof(start), VCP_VDEC_START_ACK, &ack);
++	result->changes = READ_ONCE(vsi->dec.changed);
++	result->error_map = READ_ONCE(vsi->dec.error_map);
++	result->latency_started = session->latency_jobs != latency_jobs;
++	if (ret) {
++		if (ret == -ETIMEDOUT)
++			dev_warn(session->vcp->dev,
++				 "VDEC START timeout: token %llu timestamp %llu bytes %u changed %#x, rings display %u frame %u stream %u, PCs %#x/%#x\n",
++				 packet->token, packet->timestamp, packet->length, result->changes,
++				 vsi->display.count, vsi->free_frames.count,
++				 vsi->free_bitstreams.count,
++				 readl(session->vcp->core + VCP_CORE_HART0_PC),
++				 readl(session->vcp->core + VCP_CORE_HART1_PC));
++		return ret;
++	}
++	if (result->changes & VCP_VDEC_UNSUPPORTED)
++		return -EOPNOTSUPP;
++	return mtk_vcp_vdec_report_stream_buffers(session);
++}
++EXPORT_SYMBOL_GPL(mtk_vcp_vdec_push_stream);
++
++/* The firmware and H.264 VUI use H.273 colour description code points. */
++void mtk_vcp_vdec_color(struct mtk_vcp_vdec_picture *picture, u32 primaries,
++			u32 transfer, u32 matrix, bool full_range)
++{
++	picture->colorspace = V4L2_COLORSPACE_DEFAULT;
++	picture->ycbcr_enc = V4L2_YCBCR_ENC_DEFAULT;
++	picture->xfer_func = V4L2_XFER_FUNC_DEFAULT;
++	picture->quantization = V4L2_QUANTIZATION_DEFAULT;
++
++	switch (primaries) {
++	case 1:
++		picture->colorspace = V4L2_COLORSPACE_REC709;
++		break;
++	case 4:
++		picture->colorspace = V4L2_COLORSPACE_470_SYSTEM_M;
++		break;
++	case 5:
++		picture->colorspace = V4L2_COLORSPACE_470_SYSTEM_BG;
++		break;
++	case 6:
++		picture->colorspace = V4L2_COLORSPACE_SMPTE170M;
++		break;
++	case 7:
++		picture->colorspace = V4L2_COLORSPACE_SMPTE240M;
++		break;
++	case 9:
++		picture->colorspace = V4L2_COLORSPACE_BT2020;
++		break;
++	case 11:
++		picture->colorspace = V4L2_COLORSPACE_DCI_P3;
++		break;
++	}
++
++	switch (matrix) {
++	case 1:
++		picture->ycbcr_enc = V4L2_YCBCR_ENC_709;
++		break;
++	case 5:
++	case 6:
++		picture->ycbcr_enc = V4L2_YCBCR_ENC_601;
++		break;
++	case 7:
++		picture->ycbcr_enc = V4L2_YCBCR_ENC_SMPTE240M;
++		break;
++	case 9:
++		picture->ycbcr_enc = V4L2_YCBCR_ENC_BT2020;
++		break;
++	case 10:
++		picture->ycbcr_enc = V4L2_YCBCR_ENC_BT2020_CONST_LUM;
++		break;
++	}
++
++	switch (transfer) {
++	case 1:
++	case 6:
++	case 14:
++	case 15:
++		picture->xfer_func = V4L2_XFER_FUNC_709;
++		break;
++	case 7:
++		picture->xfer_func = V4L2_XFER_FUNC_SMPTE240M;
++		break;
++	case 8:
++		picture->xfer_func = V4L2_XFER_FUNC_NONE;
++		break;
++	case 13:
++		picture->xfer_func = V4L2_XFER_FUNC_SRGB;
++		break;
++	case 16:
++		picture->xfer_func = V4L2_XFER_FUNC_SMPTE2084;
++		break;
++	case 17:
++		picture->xfer_func = V4L2_XFER_FUNC_DCI_P3;
++		break;
++	}
++
++	if (full_range)
++		picture->quantization = V4L2_QUANTIZATION_FULL_RANGE;
++	else if (primaries || matrix || transfer)
++		picture->quantization = V4L2_QUANTIZATION_LIM_RANGE;
++}
++EXPORT_SYMBOL_GPL(mtk_vcp_vdec_color);
++
++int mtk_vcp_vdec_picture(struct mtk_vcp_vdec_session *session, struct mtk_vcp_vdec_picture *picture)
++{
++	struct mtk_vcp_vdec_vsi *vsi = session->vsi;
++
++	if (!vsi->pic.width || !vsi->pic.height)
++		return -EAGAIN;
++	if (vsi->input_driven != VCP_VDEC_INPUT_PUT_FRAME ||
++	    vsi->pic.fourcc != V4L2_PIX_FMT_MT21S || vsi->pic.bitdepth != 8 ||
++	    !vsi->pic.plane_size[0] || vsi->pic.plane_size[1]) {
++		dev_err(session->vcp->dev, "unsupported VDEC capture format %p4cc, depth %u, input mode %u, planes %#x/%#x\n",
++			&vsi->pic.fourcc, vsi->pic.bitdepth, vsi->input_driven,
++			vsi->pic.plane_size[0], vsi->pic.plane_size[1]);
++		return -EOPNOTSUPP;
++	}
++	*picture = (struct mtk_vcp_vdec_picture) {
++		.width = vsi->pic.width,
++		.height = vsi->pic.height,
++		.stride = vsi->pic.stride,
++		.buffer_height = vsi->pic.buffer_height,
++		.size = vsi->pic.plane_size[0],
++		.min_buffers = vsi->dec.dpb_size,
++		.crop = vsi->crop,
++	};
++	mtk_vcp_vdec_color(picture, vsi->color_desc.primaries, vsi->color_desc.transfer,
++			   vsi->color_desc.matrix, vsi->color_desc.full_range);
++	return 0;
++}
++EXPORT_SYMBOL_GPL(mtk_vcp_vdec_picture);
++
++int mtk_vcp_vdec_push_frame(struct mtk_vcp_vdec_session *session, dma_addr_t dma,
++			    u64 token, u32 index)
++{
++	struct mtk_vcp_vdec_set_frame frame = {
++		.header = { .command = VCP_VDEC_FRAME_BUFFER, .address = session->address },
++		.token = token,
++		.luma_dma = dma,
++		.metadata_dma = token ? U64_MAX : 0,
++		.index = index,
++	};
++	struct mtk_vcp_vdec_ack ack;
++	int ret;
++
++	if (token) {
++		ret = mtk_vcp_vdec_pin_buffer(session, true, index);
++		if (ret)
++			return ret;
++	}
++
++	return mtk_vcp_vdec_exchange(session->vcp, session, session->dma, VCP_VDEC_RESOURCE_CHANNEL,
++				     &frame, sizeof(frame), VCP_VDEC_FRAME_BUFFER_ACK, &ack);
++}
++EXPORT_SYMBOL_GPL(mtk_vcp_vdec_push_frame);
++
++int mtk_vcp_vdec_flush(struct mtk_vcp_vdec_session *session, bool drain)
++{
++	struct mtk_vcp_vdec_command cmd = { VCP_VDEC_RESET, 0, session->address,
++					   drain ? VCP_VDEC_DRAIN : 0 };
++	struct mtk_vcp_vdec_ack ack;
++	int ret;
++
++	ret = mtk_vcp_vdec_exchange(session->vcp, session, session->dma, VCP_VDEC_CHANNEL,
++				    &cmd, sizeof(cmd), VCP_VDEC_RESET_ACK, &ack);
++	if (ret)
++		return ret;
++	if (!drain)
++		mtk_vcp_vdec_unpin_buffers(session);
++	ret = mtk_vcp_vdec_report_frame_buffers(session);
++	if (ret)
++		return ret;
++	return mtk_vcp_vdec_report_stream_buffers(session);
++}
++EXPORT_SYMBOL_GPL(mtk_vcp_vdec_flush);
++
++struct device *mtk_vcp_vdec_get_core(struct device *dev)
++{
++	struct platform_device *pdev = mtk_vcp_vdec_find_engine(dev, VCP_VDEC_HW_CORE);
++
++	if (IS_ERR(pdev))
++		return ERR_CAST(pdev);
++	return &pdev->dev;
++}
++EXPORT_SYMBOL_GPL(mtk_vcp_vdec_get_core);
++
++static int mtk_vcp_smc(struct mtk_vcp *vcp, unsigned long service,
++		       unsigned long command, unsigned long argument)
++{
++	struct arm_smccc_res res;
++
++	arm_smccc_smc(service, command, argument, 0, 0, 0, 0, 0, &res);
++	if (!res.a0)
++		return 0;
++
++	dev_err(vcp->dev, "VCP firmware call %#lx/%lu failed: %#lx\n",
++		service, command, res.a0);
++
++	return -EIO;
++}
++
++static void mtk_vcp_power_off(void *data)
++{
++	struct mtk_vcp *vcp = data;
++	int ret;
++
++	if (vcp->clocks_enabled)
++		clk_bulk_disable_unprepare(VCP_NUM_CLOCKS, vcp->clocks);
++	ret = pm_runtime_put_sync_suspend(vcp->dev);
++	if (ret < 0)
++		dev_err(vcp->dev, "failed to suspend VCP: %d\n", ret);
++}
++
++static int mtk_vcp_halt_and_reset(struct mtk_vcp *vcp)
++{
++	u32 status;
++	int ret;
++
++	if (vcp->tcm_size == SZ_256K) {
++		writel(VCP_GIPC_HALT, vcp->cfg + VCP_GIPC_SET);
++		if (readl_poll_timeout(vcp->core + VCP_CORE_STATUS, status,
++				       (status & VCP_CORE_HALTED) == VCP_CORE_HALTED,
++				       1000, 500000))
++			dev_warn(vcp->dev, "VCP halt timed out, status %#x\n", status);
++	}
++
++	ret = mtk_vcp_smc(vcp, MTK_SIP_TINYSYS_VCP_CONTROL, VCP_RESET_ASSERT, 1);
++	WRITE_ONCE(vcp->tcm_size, 0);
++	vcp->dma_unsafe = ret != 0;
++	if (!ret) {
++		vcp->generation++;
++		if (vcp->quarantined_venc) {
++			mtk_vcp_venc_free_session(vcp->quarantined_venc);
++			vcp->quarantined_venc = NULL;
++		}
++	}
++	if (!ret && vcp->quarantined) {
++		mtk_vcp_vdec_free_session(vcp->quarantined);
++		vcp->quarantined = NULL;
++	}
++	return ret;
++}
++
++static void mtk_vcp_stop(void *data)
++{
++	struct mtk_vcp *vcp = data;
++
++	if (vcp->clocks_enabled && vcp->dma_unsafe)
++		mtk_vcp_halt_and_reset(vcp);
++}
++
++static void mtk_vcp_free_dma(void *data)
++{
++	struct mtk_vcp *vcp = data;
++
++	if (!vcp->dma_unsafe)
++		dma_free_coherent(vcp->dev, VCP_DRAM_WINDOW_SIZE, vcp->dma_base, vcp->dma);
++}
++
++static void mtk_vcp_disable_dapc(void *data)
++{
++	struct mtk_vcp *vcp = data;
++
++	mtk_vcp_smc(vcp, MTK_SIP_KERNEL_DAPC_MMUP_CONTROL, 0, 0);
++}
++
++static void mtk_vcp_ready_rx(struct mbox_client *client, void *msg)
++{
++	struct mtk_vcp *vcp = container_of(client, struct mtk_vcp, ready_client);
++	const struct mtk_ipi_info *info = msg;
++
++	if ((info->irq_status & VCP_READY_BIT) && READ_ONCE(vcp->awaiting_ready)) {
++		WRITE_ONCE(vcp->tcm_size, get_unaligned_le32(info->msg + VCP_READY_OFFSET));
++		complete(&vcp->ready);
++	}
++}
++
++static void mtk_vcp_release_ready(void *data)
++{
++	struct mtk_vcp *vcp = data;
++
++	mbox_free_channel(vcp->ready_chan);
++}
++
++static dma_addr_t mtk_vcp_unpack_iova(u32 address)
++{
++	return (address & GENMASK(31, 4)) | ((u64)(address & 0xf) << 32);
++}
++
++static void mtk_vcp_unmap_boot_memory(void *data)
++{
++	struct mtk_vcp *vcp = data;
++
++	iommu_unmap(vcp->boot_domain, vcp->boot_iova, vcp->boot_size);
++}
++
++static bool mtk_vcp_boot_range_valid(dma_addr_t base, size_t size,
++				     dma_addr_t address, u32 length)
++{
++	return length && address >= base && length <= size &&
++	       address - base <= size - length;
++}
++
++static int mtk_vcp_map_boot_memory(struct mtk_vcp *vcp)
++{
++	struct device *dev = vcp->dev;
++	struct iommu_domain *domain = iommu_get_domain_for_dev(dev);
++	dma_addr_t loader = mtk_vcp_unpack_iova(readl(vcp->tcm + VCP_BOOT_LOADER));
++	dma_addr_t code = mtk_vcp_unpack_iova(readl(vcp->tcm + VCP_BOOT_CODE));
++	dma_addr_t dram = mtk_vcp_unpack_iova(readl(vcp->tcm + VCP_BOOT_DRAM));
++	struct device_node *node;
++	struct reserved_mem *memory;
++	u32 loader_len = readl(vcp->tcm + VCP_BOOT_LOADER + sizeof(u32));
++	u32 code_len = readl(vcp->tcm + VCP_BOOT_CODE + sizeof(u32));
++	u32 dram_len = readl(vcp->tcm + VCP_BOOT_DRAM + sizeof(u32));
++	int ret;
++
++	if (!domain)
++		return dev_err_probe(dev, -ENODEV, "no VCP boot IOMMU domain\n");
++
++	node = of_parse_phandle(dev->of_node, "memory-region", 0);
++	if (!node)
++		node = of_find_compatible_node(NULL, NULL, "mediatek,me_vcp_reserved");
++	if (!node)
++		node = of_find_node_by_path("/reserved-memory/mblock-33-me_vcp_reserved");
++	if (!node)
++		return dev_err_probe(dev, -ENODEV, "missing VCP boot memory reservation\n");
++	memory = of_reserved_mem_lookup(node);
++	of_node_put(node);
++	if (!memory || !IS_ALIGNED(memory->base, PAGE_SIZE) ||
++	    !IS_ALIGNED(memory->size, PAGE_SIZE) || memory->size > SZ_32M ||
++	    !IS_ALIGNED(loader, PAGE_SIZE) || loader < VCP_BOOT_APERTURE_BASE ||
++	    loader > VCP_BOOT_APERTURE_END - memory->size ||
++	    !mtk_vcp_boot_range_valid(loader, memory->size, loader, loader_len) ||
++	    !mtk_vcp_boot_range_valid(loader, memory->size, code, code_len) ||
++	    !mtk_vcp_boot_range_valid(loader, memory->size, dram, dram_len))
++		return dev_err_probe(dev, -EINVAL, "invalid VCP boot memory layout\n");
++
++	/*
++	 * LK supplies the remote addresses in TCM and reserves their physical
++	 * backing together. The boot reservation is accessed by the VCP through
++	 * the IOMMU and stays outside the host CPU address space.
++	 */
++	if (iommu_iova_to_phys(domain, loader) == memory->base &&
++	    iommu_iova_to_phys(domain, code) == memory->base + code - loader &&
++	    iommu_iova_to_phys(domain, dram) == memory->base + dram - loader)
++		return 0;
++
++	ret = iommu_map(domain, loader, memory->base, memory->size,
++			IOMMU_READ | IOMMU_WRITE, GFP_KERNEL);
++	if (ret)
++		return dev_err_probe(dev, ret, "mapping VCP boot memory for the firmware\n");
++
++	vcp->boot_domain = domain;
++	vcp->boot_iova = loader;
++	vcp->boot_size = memory->size;
++	dev_dbg(dev, "VCP boot IOVA %pad maps %pa for %#zx bytes\n",
++		&loader, &memory->base, vcp->boot_size);
++
++	return devm_add_action_or_reset(dev, mtk_vcp_unmap_boot_memory, vcp);
++}
++
++static int mtk_vcp_boot(struct mtk_vcp *vcp)
++{
++	struct device *dev = vcp->dev;
++	struct clk *mmup = vcp->clocks[VCP_CLK_MMUP].clk;
++	dma_addr_t address = vcp->dma;
++	unsigned long ready;
++	int ret;
++
++	/* The aligned IOVA's top bits occupy the low bits of the register. */
++	writel(mtk_vcp_pack_iova(address), vcp->core + VCP_CORE_DRAM_ADDR);
++	writel(VCP_DRAM_WINDOW_SIZE, vcp->core + VCP_CORE_DRAM_SIZE);
++
++	ret = clk_set_parent(mmup, vcp->clocks[VCP_CLK_REF].clk);
++	if (ret)
++		return dev_err_probe(dev, ret, "selecting VCP reference clock\n");
++
++	ret = clk_set_parent(mmup, vcp->clocks[VCP_CLK_PLL].clk);
++	if (ret)
++		return dev_err_probe(dev, ret, "selecting VCP PLL clock\n");
++
++	WRITE_ONCE(vcp->tcm_size, 0);
++	reinit_completion(&vcp->ready);
++	WRITE_ONCE(vcp->awaiting_ready, true);
++	vcp->dma_unsafe = true;
++	/* Publish the initialized DMA window before starting the remote core. */
++	dma_wmb();
++	ret = mtk_vcp_smc(vcp, MTK_SIP_TINYSYS_VCP_CONTROL, VCP_RESET_RELEASE, 1);
++	if (ret) {
++		WRITE_ONCE(vcp->awaiting_ready, false);
++		return ret;
++	}
++
++	ready = wait_for_completion_timeout(&vcp->ready, msecs_to_jiffies(VCP_READY_TIMEOUT_MS));
++	WRITE_ONCE(vcp->awaiting_ready, false);
++	if (!ready) {
++		return dev_err_probe(dev, -ETIMEDOUT,
++				     "VCP READY timed out, status %#x reset %#x PCs %#x/%#x LR %#x\n",
++				     readl(vcp->core + VCP_CORE_STATUS),
++				     readl(vcp->core + VCP_CORE_RESET),
++				     readl(vcp->core + VCP_CORE_HART0_PC),
++				     readl(vcp->core + VCP_CORE_HART1_PC),
++				     readl(vcp->core + VCP_CORE_HART0_LR));
++	}
++
++	writel(0xff, vcp->cfg + VCP_TO_SPM_CLR);
++	if (vcp->tcm_size != SZ_256K)
++		return dev_err_probe(dev, -EIO, "unexpected VCP TCM size %#x\n",
++				     vcp->tcm_size);
++
++	return 0;
++}
++
++static int mtk_vcp_restart(struct mtk_vcp *vcp)
++{
++	int ret;
++
++	if (!vcp->clocks_enabled || !vcp->boot_tcm)
++		return -EIO;
++
++	ret = mtk_vcp_smc(vcp, MTK_SIP_KERNEL_DAPC_MMUP_CONTROL, 1, 0);
++	if (ret)
++		return ret;
++	if (vcp->dma_unsafe) {
++		ret = mtk_vcp_halt_and_reset(vcp);
++		if (ret)
++			return ret;
++	}
++
++	/* The bootloader's SRAM image can be lost when the domain powers down. */
++	memcpy_toio(vcp->tcm, vcp->boot_tcm, SZ_256K);
++	memset(vcp->dma_base, 0, VCP_DRAM_WINDOW_SIZE);
++	/* Complete the SRAM and DMA writes before releasing reset. */
++	wmb();
++	ret = mtk_vcp_boot(vcp);
++	if (ret)
++		mtk_vcp_halt_and_reset(vcp);
++	return ret;
++}
++
++static int mtk_vcp_start(struct mtk_vcp *vcp)
++{
++	struct device *dev = vcp->dev;
++	int ret;
++
++	ret = mtk_vcp_smc(vcp, MTK_SIP_KERNEL_DAPC_MMUP_CONTROL, 1, 0);
++	if (ret)
++		return ret;
++
++	ret = devm_add_action_or_reset(dev, mtk_vcp_disable_dapc, vcp);
++	if (ret)
++		return ret;
++
++	ret = mtk_vcp_map_boot_memory(vcp);
++	if (ret)
++		return ret;
++	vcp->boot_tcm = devm_kmalloc(dev, SZ_256K, GFP_KERNEL);
++	if (!vcp->boot_tcm)
++		return -ENOMEM;
++	memcpy_fromio(vcp->boot_tcm, vcp->tcm, SZ_256K);
++
++	vcp->ready_chan = mbox_request_channel_byname(&vcp->ready_client, "ready");
++	if (IS_ERR(vcp->ready_chan))
++		return dev_err_probe(dev, PTR_ERR(vcp->ready_chan), "READY mailbox\n");
++
++	ret = devm_add_action_or_reset(dev, mtk_vcp_release_ready, vcp);
++	if (ret)
++		return ret;
++	ret = devm_add_action_or_reset(dev, mtk_vcp_stop, vcp);
++	if (ret)
++		return ret;
++
++	ret = mtk_vcp_boot(vcp);
++	if (ret)
++		return ret;
++	return 0;
++}
++
++static void mtk_vcp_unregister_vdec(void *data)
++{
++	platform_device_unregister(data);
++}
++
++static bool mtk_vcp_has_vdec(struct device *dev)
++{
++	unsigned int i;
++
++	for (i = 0; i < VCP_VDEC_HW_COUNT; i++) {
++		struct device_node *node;
++		bool available;
++
++		node = of_parse_phandle(dev->of_node, "mediatek,vdec-hw", i);
++		available = of_device_is_available(node);
++		of_node_put(node);
++		if (!available)
++			return false;
++	}
++	return true;
++}
++
++static int mtk_vcp_link_larb(struct mtk_vcp *vcp, struct device *core)
++{
++	struct device_node *node;
++	struct platform_device *pdev;
++	struct device_link *link;
++	int ret = 0;
++
++	node = of_parse_phandle(core->of_node, "mediatek,larb", 0);
++	if (!node)
++		return -EINVAL;
++	pdev = of_find_device_by_node(node);
++	of_node_put(node);
++	if (!pdev)
++		return -EPROBE_DEFER;
++
++	link = device_link_add(vcp->dev, &pdev->dev, DL_FLAG_AUTOREMOVE_CONSUMER);
++	if (!link)
++		ret = -EINVAL;
++	else if (!device_is_bound(&pdev->dev))
++		ret = -EPROBE_DEFER;
++	else
++		vcp->core_larb = &pdev->dev;
++	platform_device_put(pdev);
++	return ret;
++}
++
++static int mtk_vcp_link_vdec_engines(struct mtk_vcp *vcp)
++{
++	struct device *dev = vcp->dev;
++	unsigned int i;
++
++	if (!IS_ENABLED(CONFIG_VIDEO_MEDIATEK_VCP) || !mtk_vcp_has_vdec(dev))
++		return 0;
++
++	for (i = 0; i < VCP_VDEC_HW_COUNT; i++) {
++		struct platform_device *pdev = mtk_vcp_vdec_find_engine(dev, i);
++		struct device_link *link;
++		int ret = 0;
++
++		if (IS_ERR(pdev))
++			return PTR_ERR(pdev);
++		link = device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_CONSUMER);
++		if (!link)
++			ret = -EINVAL;
++		else if (!device_is_bound(&pdev->dev))
++			ret = -EPROBE_DEFER;
++		else if (i == VCP_VDEC_HW_CORE)
++			ret = mtk_vcp_link_larb(vcp, &pdev->dev);
++		platform_device_put(pdev);
++		if (ret)
++			return ret;
++	}
++	return 0;
++}
++
++static int mtk_vcp_register_vdec(struct mtk_vcp *vcp)
++{
++	struct platform_device *child;
++
++	if (!IS_ENABLED(CONFIG_VIDEO_MEDIATEK_VCP) || !mtk_vcp_has_vdec(vcp->dev))
++		return 0;
++
++	child = platform_device_register_data(vcp->dev, MTK_VCP_VDEC_DEVICE_NAME,
++					      PLATFORM_DEVID_AUTO, NULL, 0);
++	if (IS_ERR(child))
++		return dev_err_probe(vcp->dev, PTR_ERR(child), "registering VDEC device\n");
++	return devm_add_action_or_reset(vcp->dev, mtk_vcp_unregister_vdec, child);
++}
++
++static int mtk_vcp_register_venc(struct mtk_vcp *vcp)
++{
++	struct device *dev = vcp->dev;
++	struct platform_device *child;
++	struct device_node *node;
++	bool available;
++
++	if (!IS_ENABLED(CONFIG_VIDEO_MEDIATEK_VCODEC))
++		return 0;
++	node = of_parse_phandle(dev->of_node, "mediatek,venc-hw", 0);
++	available = of_device_is_available(node);
++	of_node_put(node);
++	if (!available)
++		return 0;
++	child = platform_device_register_data(dev, MTK_VCP_VENC_DEVICE_NAME,
++					      PLATFORM_DEVID_AUTO, NULL, 0);
++	if (IS_ERR(child))
++		return PTR_ERR(child);
++	return devm_add_action_or_reset(dev, mtk_vcp_unregister_vdec, child);
++}
++
++static int mtk_vcp_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct mtk_vcp *vcp;
++	struct resource *tcm;
++	dma_addr_t address;
++	int ret;
++
++	vcp = devm_kzalloc_obj(dev, *vcp);
++	if (!vcp)
++		return -ENOMEM;
++
++	vcp->dev = dev;
++	vcp->ready_client.dev = dev;
++	vcp->ready_client.tx_block = true;
++	vcp->ready_client.tx_tout = 300;
++	vcp->ready_client.rx_callback = mtk_vcp_ready_rx;
++	init_completion(&vcp->ready);
++
++	ret = mtk_vcp_link_vdec_engines(vcp);
++	if (ret)
++		return dev_err_probe(dev, ret, "linking VDEC engines\n");
++
++	vcp->cfg = devm_platform_ioremap_resource_byname(pdev, "cfg");
++	if (IS_ERR(vcp->cfg))
++		return PTR_ERR(vcp->cfg);
++	vcp->core = devm_platform_ioremap_resource_byname(pdev, "core");
++	if (IS_ERR(vcp->core))
++		return PTR_ERR(vcp->core);
++	tcm = platform_get_resource_byname(pdev, IORESOURCE_MEM, "tcm");
++	if (!tcm || resource_size(tcm) < SZ_256K)
++		return dev_err_probe(dev, -EINVAL, "invalid VCP TCM resource\n");
++	vcp->tcm = devm_ioremap_resource(dev, tcm);
++	if (IS_ERR(vcp->tcm))
++		return PTR_ERR(vcp->tcm);
++
++	vcp->clocks[VCP_CLK_MMUP].id = "mmup";
++	vcp->clocks[VCP_CLK_PLL].id = "pll";
++	vcp->clocks[VCP_CLK_REF].id = "ref";
++	ret = devm_clk_bulk_get(dev, VCP_NUM_CLOCKS, vcp->clocks);
++	if (ret)
++		return dev_err_probe(dev, ret, "getting VCP clocks\n");
++
++	if (!device_iommu_mapped(dev))
++		return dev_err_probe(dev, -ENODEV, "VCP needs an IOMMU DMA window\n");
++
++	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(34));
++	if (ret)
++		return dev_err_probe(dev, ret, "setting VCP DMA mask\n");
++
++	vcp->dma_base = dma_alloc_coherent(dev, VCP_DRAM_WINDOW_SIZE, &address, GFP_KERNEL);
++	if (!vcp->dma_base)
++		return dev_err_probe(dev, -ENOMEM, "allocating VCP DMA window\n");
++	vcp->dma = address;
++	ret = devm_add_action_or_reset(dev, mtk_vcp_free_dma, vcp);
++	if (ret)
++		return ret;
++	if (!IS_ALIGNED(address, 16) || address < VCP_DRAM_APERTURE_BASE ||
++	    address > VCP_DRAM_APERTURE_END - VCP_DRAM_WINDOW_SIZE)
++		return dev_err_probe(dev, -EIO, "invalid VCP DMA address %pad\n", &address);
++
++	ret = devm_pm_runtime_enable(dev);
++	if (ret)
++		return ret;
++
++	ret = pm_runtime_resume_and_get(dev);
++	if (ret)
++		return dev_err_probe(dev, ret, "powering VCP\n");
++
++	ret = clk_bulk_prepare_enable(VCP_NUM_CLOCKS, vcp->clocks);
++	if (ret) {
++		pm_runtime_put_sync_suspend(dev);
++		return dev_err_probe(dev, ret, "enabling VCP clocks\n");
++	}
++	vcp->clocks_enabled = true;
++
++	ret = devm_add_action_or_reset(dev, mtk_vcp_power_off, vcp);
++	if (ret)
++		return ret;
++
++	platform_set_drvdata(pdev, vcp);
++	ret = mtk_vcp_larb_get(vcp);
++	if (ret)
++		return dev_err_probe(dev, ret == -EAGAIN ? -EPROBE_DEFER : ret,
++				     "powering the VDEC SMI route\n");
++	ret = mtk_vcp_start(vcp);
++	if (vcp->core_larb && vcp->dma_unsafe) {
++		int reset_ret = mtk_vcp_halt_and_reset(vcp);
++
++		ret = ret ?: reset_ret;
++	}
++	mtk_vcp_larb_put(vcp);
++	if (ret)
++		return ret;
++	ret = mtk_vcp_register_vdec(vcp);
++	if (ret)
++		return ret;
++	return mtk_vcp_register_venc(vcp);
++}
++
++static int mtk_vcp_suspend(struct device *dev)
++{
++	struct mtk_vcp *vcp = dev_get_drvdata(dev);
++	int ret;
++
++	if (!vcp->clocks_enabled)
++		return 0;
++	if (vcp->dma_unsafe) {
++		ret = mtk_vcp_halt_and_reset(vcp);
++		if (ret)
++			return ret;
++	}
++
++	clk_bulk_disable_unprepare(VCP_NUM_CLOCKS, vcp->clocks);
++	vcp->clocks_enabled = false;
++	return 0;
++}
++
++static int mtk_vcp_resume(struct device *dev)
++{
++	struct mtk_vcp *vcp = dev_get_drvdata(dev);
++	int ret;
++
++	if (vcp->clocks_enabled)
++		return 0;
++	ret = clk_bulk_prepare_enable(VCP_NUM_CLOCKS, vcp->clocks);
++	if (ret)
++		return ret;
++	vcp->clocks_enabled = true;
++
++	/* Reboot the firmware when the first decoder session is opened. */
++	return 0;
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(mtk_vcp_pm_ops, mtk_vcp_suspend, mtk_vcp_resume);
++
++static const struct of_device_id mtk_vcp_of_match[] = {
++	{ .compatible = "mediatek,mt6983-vcp" },
++	{}
++};
++MODULE_DEVICE_TABLE(of, mtk_vcp_of_match);
++
++static struct platform_driver mtk_vcp_driver = {
++	.probe = mtk_vcp_probe,
 +	.driver = {
-+		.name = "mtk-isp7-seninf",
-+		.of_match_table = mtk_seninf_of_match,
++		.name = "mtk-vcp",
++		.of_match_table = mtk_vcp_of_match,
++		.pm = pm_sleep_ptr(&mtk_vcp_pm_ops),
 +	},
 +};
-diff --git a/drivers/media/platform/mediatek/isp7/mtk-isp7.h b/drivers/media/platform/mediatek/isp7/mtk-isp7.h
++
++static const struct of_device_id mtk_vcp_vdec_engine_of_match[] = {
++	{ .compatible = "mediatek,mt6983-vdec-core" },
++	{ .compatible = "mediatek,mt6983-vdec-lat" },
++	{}
++};
++MODULE_DEVICE_TABLE(of, mtk_vcp_vdec_engine_of_match);
++
++static struct platform_driver mtk_vcp_vdec_engine_driver = {
++	.probe = mtk_vcp_vdec_engine_probe,
++	.driver = {
++		.name = "mtk-vcp-vdec-engine",
++		.of_match_table = mtk_vcp_vdec_engine_of_match,
++	},
++};
++
++static const struct of_device_id mtk_vcp_venc_engine_of_match[] = {
++	{ .compatible = "mediatek,mt6983-venc-engine" },
++	{}
++};
++MODULE_DEVICE_TABLE(of, mtk_vcp_venc_engine_of_match);
++
++static struct platform_driver mtk_vcp_venc_engine_driver = {
++	.probe = mtk_vcp_venc_engine_probe,
++	.driver = {
++		.name = "mtk-vcp-venc-engine",
++		.of_match_table = mtk_vcp_venc_engine_of_match,
++	},
++};
++
++static struct platform_driver * const mtk_vcp_drivers[] = {
++	&mtk_vcp_vdec_engine_driver,
++	&mtk_vcp_venc_engine_driver,
++	&mtk_vcp_driver,
++};
++
++static int __init mtk_vcp_init(void)
++{
++	return platform_register_drivers(mtk_vcp_drivers, ARRAY_SIZE(mtk_vcp_drivers));
++}
++module_init(mtk_vcp_init);
++
++static void __exit mtk_vcp_exit(void)
++{
++	platform_unregister_drivers(mtk_vcp_drivers, ARRAY_SIZE(mtk_vcp_drivers));
++}
++module_exit(mtk_vcp_exit);
++
++MODULE_DESCRIPTION("MediaTek MT6983 Video Control Processor");
++MODULE_LICENSE("GPL");
++MODULE_IMPORT_NS("DMA_BUF");
+diff --git a/include/linux/soc/mediatek/mtk-vcp.h b/include/linux/soc/mediatek/mtk-vcp.h
 new file mode 100644
-index 000000000000..9f4c36581b84
+index 000000000000..5ec58be968f5
 --- /dev/null
-+++ b/drivers/media/platform/mediatek/isp7/mtk-isp7.h
-@@ -0,0 +1,21 @@
++++ b/include/linux/soc/mediatek/mtk-vcp.h
+@@ -0,0 +1,120 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
-+#ifndef __MTK_ISP7_H__
-+#define __MTK_ISP7_H__
++#ifndef __LINUX_SOC_MEDIATEK_MTK_VCP_H
++#define __LINUX_SOC_MEDIATEK_MTK_VCP_H
++
++#include <linux/bits.h>
++#include <linux/types.h>
++#include <linux/videodev2.h>
 +
 +struct device;
-+struct mtk_seninf;
-+struct platform_driver;
++struct dma_buf;
++struct mtk_vcp_vdec_session;
++struct mtk_vcp_venc_session;
 +
-+#define SENINF_NUM_PORTS 6
++#define MTK_VCP_VDEC_DEVICE_NAME	"mtk-vcp-vdec"
++#define MTK_VCP_VENC_DEVICE_NAME	"mtk-vcp-venc"
++#define MTK_VCP_VDEC_MAX_BUFFERS	32
 +
-+extern struct platform_driver mtk_seninf_driver;
++#define MTK_VCP_VDEC_RES_CHANGE		BIT(0)
++#define MTK_VCP_VDEC_NEED_HEADER	BIT(3)
++#define MTK_VCP_VDEC_NEED_BUFFER	BIT(4)
++#define MTK_VCP_VDEC_CROP_CHANGE	BIT(5)
++#define MTK_VCP_VDEC_NO_OUTPUT		BIT(6)
 +
-+struct mtk_seninf *mtk_seninf_get(struct device *consumer);
-+struct device *mtk_seninf_dev(struct mtk_seninf *seninf);
-+int mtk_seninf_start(struct mtk_seninf *seninf, unsigned int port,
-+		     unsigned int width, unsigned int height,
-+		     unsigned int pixel_mode, unsigned int cammux, u64 link_freq);
-+void mtk_seninf_stop(struct mtk_seninf *seninf, unsigned int port,
-+		     unsigned int cammux);
++struct mtk_vcp_vdec_picture {
++	u32 width;
++	u32 height;
++	u32 stride;
++	u32 buffer_height;
++	u32 size;
++	u32 min_buffers;
++	struct v4l2_rect crop;
++	u32 colorspace;
++	u32 ycbcr_enc;
++	u32 xfer_func;
++	u32 quantization;
++};
++
++struct mtk_vcp_vdec_packet_info {
++	dma_addr_t dma;
++	u32 length;
++	u32 capacity;
++	u32 flags;
++	u32 queued_frames;
++	u32 index;
++	u64 token;
++	u64 timestamp;
++	bool header;
++};
++
++struct mtk_vcp_vdec_result {
++	u32 changes;
++	u32 error_map;
++	bool latency_started;
++};
++
++enum mtk_vcp_vdec_event_type {
++	MTK_VCP_VDEC_STREAM_FREE,
++	MTK_VCP_VDEC_FRAME_DISPLAY,
++	MTK_VCP_VDEC_FRAME_FREE,
++};
++
++struct mtk_vcp_vdec_ops {
++	void (*wake)(void *data);
++	void (*picture_done)(void *data);
++	struct dma_buf *(*pin_buffer)(void *data, bool capture, u32 index);
++	void (*buffer)(void *data, enum mtk_vcp_vdec_event_type type,
++		       u64 token, u64 timestamp, u32 flags);
++};
++
++/* The caller serializes all session operations. The wake callback runs in IRQ context. */
++struct mtk_vcp_vdec_session *
++mtk_vcp_vdec_open(struct device *dev, u32 fourcc,
++		  const struct mtk_vcp_vdec_ops *ops, void *data);
++void mtk_vcp_vdec_close(struct mtk_vcp_vdec_session *session);
++int mtk_vcp_vdec_process(struct mtk_vcp_vdec_session *session);
++int mtk_vcp_vdec_configure(struct mtk_vcp_vdec_session *session, u32 width, u32 height);
++int mtk_vcp_vdec_frame_count(struct mtk_vcp_vdec_session *session, u32 count);
++int mtk_vcp_vdec_push_stream(struct mtk_vcp_vdec_session *session,
++			     const struct mtk_vcp_vdec_packet_info *packet,
++			     struct mtk_vcp_vdec_result *result);
++int mtk_vcp_vdec_picture(struct mtk_vcp_vdec_session *session,
++			 struct mtk_vcp_vdec_picture *picture);
++void mtk_vcp_vdec_color(struct mtk_vcp_vdec_picture *picture, u32 primaries,
++			u32 transfer, u32 matrix, bool full_range);
++int mtk_vcp_vdec_push_frame(struct mtk_vcp_vdec_session *session,
++			    dma_addr_t dma, u64 token, u32 index);
++int mtk_vcp_vdec_flush(struct mtk_vcp_vdec_session *session, bool drain);
++struct device *mtk_vcp_vdec_get_core(struct device *dev);
++
++struct mtk_vcp_venc_settings {
++	u32 format;
++	u32 width;
++	u32 height;
++	u32 buffer_width;
++	u32 buffer_height;
++	u32 bitrate;
++	u32 framerate;
++	u32 gop_size;
++	u32 intra_period;
++	u32 profile;
++	u32 level;
++};
++
++struct device *mtk_vcp_venc_get_dma_dev(struct device *dev);
++struct mtk_vcp_venc_session *mtk_vcp_venc_open(struct device *dev);
++void mtk_vcp_venc_close(struct mtk_vcp_venc_session *session);
++int mtk_vcp_venc_setup(struct mtk_vcp_venc_session *session,
++		       const struct mtk_vcp_venc_settings *settings);
++int mtk_vcp_venc_update(struct mtk_vcp_venc_session *session, u32 id, u32 value,
++			bool has_value);
++int mtk_vcp_venc_encode(struct mtk_vcp_venc_session *session, const dma_addr_t *input,
++			const u32 *sizes, unsigned int planes, dma_addr_t output,
++			u32 capacity, u32 *bytes, bool *keyframe);
++/* The caller serializes session operations. The header is valid until the
++ * next header command, session reset or close.
++ */
++int mtk_vcp_venc_encode_header(struct mtk_vcp_venc_session *session, const void **header,
++			       u32 *bytes);
 +
 +#endif
+diff --git a/include/linux/soc/mediatek/mtk_sip_svc.h b/include/linux/soc/mediatek/mtk_sip_svc.h
+index 6c95a29b79fa..73f071b1a028 100644
+--- a/include/linux/soc/mediatek/mtk_sip_svc.h
++++ b/include/linux/soc/mediatek/mtk_sip_svc.h
+@@ -31,4 +31,8 @@
+ /* IOMMU related SMC call */
+ #define MTK_SIP_KERNEL_IOMMU_CONTROL	MTK_SIP_SMC_CMD(0x514)
+ 
++/* Video Control Processor */
++#define MTK_SIP_TINYSYS_VCP_CONTROL	MTK_SIP_SMC_CMD(0x52c)
++#define MTK_SIP_KERNEL_DAPC_MMUP_CONTROL	MTK_SIP_SMC_CMD(0x52e)
++
+ #endif
 
 -- 
 2.56.1
