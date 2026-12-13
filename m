@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181872;
-	b=uftfMjTEu8sWbG9lm+a4o9FvoaFkeXFg3CMc9GntI4RR+0Sx6NmUSVtm+pWYDRx0YI5a
-	 zimagkup7hdjRnQvefipaGevR0m5OmVfBbNog1Ywy4bJ+YdrkzRWw5s0Tit+W5bDuVjnq
-	 TveDJcGn9CbmgOCIVoHKgyfNFkeDUIOsHEPK+sJIXTr7YOOSwxIB2+0owGssYAVYcaOvQ
-	 XPIvS78I9BaUmlbR++MjVwBLgH8cfWkchWuM42kZEAWZ6NwMRkOE0u2I+dJCCafWGNHDA
-	 7MOarqKfoyx4f/2n6kiD7S/zc77C/r/2Yghcldq06OCmVAF0EjAb90G44sJNrtiFEyQ==
+	t=1797186664;
+	b=3W4MrbxVtMsnVauM07IHmkeHqFsZyLkgzBVobNabygunkgdyMOPCCxR6uoAHr8W7h3WE
+	 tvaIY3hyl/yF64eipD8r0wDYrIDYZe080Dl5S09PAS0iLnDzXbdeHX8Cgop/15OnXNgot
+	 UgEoXP/dKq1BdPFGLE9X0D5+v1Zy8n5iAotxiJNVT/z2kaqIW7+0InaIBdq0wR4tA27x2
+	 TRRWaseQlFC0N8g7uwTzzLMIQTb+8Us4g/xlAPSbGnYmPEyUqzqOGYkqQRgov+7umI3Ks
+	 mTxo8sROvByH+JWHUItdzwpowiA0VekdIPV3JAu79U99mvmRGvUcPs+mpFV/sdnP4GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181872;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=17gYcUe7sRETeFdQgG71AVaD8eV21lV8XzcVKR74z7E=;
-	b=2C7S0V/AjcPBTZWJZlE8ZnJMkL3Dqq/tagQWgbq6xSz8bJxFEdb0FvBmnVPKcAqzNoK6
-	 q78evt5bSqmiZKNtU/xO0efsizAOC1mtfWgOJ/eD5uxi689mZlz5gbKbZ9X96S/R+Oo48
-	 ingkXYsTv2fz/C1qHfMRKYk3XvUDzchVcegyN+nxQ017HR1Y91TWh3JpjHC8hxrYBs2Vv
-	 HaQs4had3GmTRvAAiBajXiV9+aSuPifQ+PIuEZHGh5+f/Oz3usfPr3/7400W6Ar5CpW8x
-	 bTgxGlcoJ6y96wpb4g4jEHo4AEM/GbK35MkOERh0Du3tycYq6IlgLq/XBSctux02MrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797186664;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=8HycYvpLtrLW3Om0pWghaIBpGwhihmBpG2j4aoNIuiI=;
+	b=TngVTrW9rVc+kS4OKcdMrvIF59IQ5gVDDlJOlPBBJfrBWGx20hR6/3GcMd8BtJI+/bzC
+	 kbFCLK0piTV7y7CWGE+V4YBtLwO3/+/OzilnX5kWIZxWKG0QxC4Qtc9fIYcyTUw2ExnFW
+	 ascd1soDv5PLOSm1dOlzcNU6UTI9a8M4S04iK3ISnUydiH0+POuXOOTahYudQkZP412I/
+	 prGqZY2jeeHDgX6tBkmTz8v2cbJgyj3QxXVWDb1iP2vlop9tf6EIIziIlgzKZxFLlHZH7
+	 s/T36V/rOchGwtT547GrkN5IQtiw6TRXSYdozFF/tV7Yw/hfKC7PnuIjOVjA+LF4R8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PdEz1Anr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 011C2606A31D;
-	Sun, 13 Dec 2026 17:11:12 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XBqT4J41;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9292E606A327
+	for <linux-media@vger.kernel.org>; Sun, 13 Dec 2026 18:31:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9292E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PdEz1Anr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E363F1F00936;
-	Sun, 13 Dec 2026 17:11:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797181871;
-	bh=17gYcUe7sRETeFdQgG71AVaD8eV21lV8XzcVKR74z7E=;
-	h=From:Date:Subject:To:Cc;
-	b=PdEz1Anrs3ibIApZyCr8U4awXyShyx+iwENkFiq4Ebg4Kkh2bt1NePVjpDQyUdNvy
-	 tC0i2pN317G+leeNHAnkTIApFD6kQgbDNSWOBGtCYFEQyrvUi6fryv1uCwLEh0R1ls
-	 WynsAa+S6ZhyJ0XrtN9JVNlNKKWb+7etCWewGg0RGytYKNxah9hcCf+EL4SnlpbNFV
-	 gJGMLvlaOGKhsfWrfZ1iwDtWRIMqo4MhQlx8PQo2Z9aSDr5kYUjmp8QeRbsx49HlJQ
-	 iRNN/L+EYU3GPc2yiU8DU/45c2D4FZOaIhaB4P6ylg9qo55HM7fxluLAt3hBfCXg6B
-	 LoJUi65x+vy1g==
-From: bod@kernel.org
-Date: Sun, 13 Dec 2026 17:11:04 +0000
-Subject: [PATCH v2] media: qcom: camss: Revert to using sg buffers when
- IOMMU is available
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XBqT4J41
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CAEFB143D;
+	Sun, 13 Dec 2026 10:30:59 -0800 (PST)
+Received: from [192.168.1.148] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2C9FE3F628;
+	Sun, 13 Dec 2026 10:30:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797186662; bh=FgvK1MARFJHuwAhrAwGIbEh4kUui7t48Su+xQYFfX+4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=XBqT4J41o3A9N9s9w+eUk5T1UEWr68MrFHv7e7AvcZQwn3y8hojX1sJm8xyGJA551
+	 Y+ANcJnbGgSwQ2iDGckVrBuIeJv2uwaaalDIcNupQeN53B10Drfpyduf1Kq6L7b/cz
+	 3Xu2epSJ/xYHm8u22WVr9A5xbwBjD3UIKSHElEm0=
+Message-ID: <80a46aba-0883-4115-8feb-d31280416653@arm.com>
+Date: Sun, 13 Dec 2026 18:30:53 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -53,178 +53,87 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+Content-Language: en-GB
+To: Borislav Petkov <bp@alien8.de>, "Aneesh Kumar K.V"
+ <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+ patches@lists.linux.dev
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-8-aneesh.kumar@kernel.org>
+ <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+ <yq5a1p7qud3z.fsf@kernel.org>
+ <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+ <yq5acxr5ra33.fsf@kernel.org>
+ <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-contig-buf-fix-v2-1-cf293a717e6e@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNzQ6CMBCEX4Xs2TW0BBFPvofh0J8FVk1rWiAa0
- ne34NnjN5n5ZoVIgSnCpVgh0MKRvcsgDwWYUbmBkG1mkKU8CSkqNN5NPKCee+z5jcaQLUtR1bp
- pIY9egXK8C2/dj+Os72SmzbI1Ro6TD5/9cRFb7698ESiQ2nPbKCVrrez1QcHR8+jDAF1K6QtmW
- kNXvwAAAA==
-X-Change-ID: 20261213-contig-buf-fix-cced00135b79
-To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Allan Siriani <allan@fatecpompeia.edu.br>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
- Bryan O'Donoghue <bod@kernel.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5607; i=bod@kernel.org;
- h=from:subject:message-id; bh=vrzfGbAzoLlGFL9n1WeDC4hWHuzwZafs4Gudvs0HI1Q=;
- b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrHtGphwnJgWnoTP+Wp/uI1CHVCrh0N2FxY2thY
- juP3inXV/6JAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCax7RqQAKCRAicTuzoY3I
- OsAID/9g5VbhkLRd57zHSisrLK3ifk1Yv24BIHVrf+JE3mkLoBDt0B37JFP4HxQUifLOQLdrGIj
- R1LobO6BsuUKWU0xpkVGM+79y/6RUG6zVlw074TFi+pIfqzx2v26wq3xILWb90L10alAxJF9em7
- UJ19CZP5auixLSyf18RyCAUqJoUe0cHxKFNzLHpyUO1EkmhYMTx0WVMnaM0+XPPZE2ge3Zpsqkz
- O50iD2uS911F/QgeHaQ28ydRkHweXlqfDee7w/zHzqeHA8fOch+BvPh/WgOBwxaYad+xpO87VyV
- OwsyGtDEedXU0u10RUYGtmJQ7rQrO3IC+5TLLHbVLsxTNLDtM8EnzdwweZ2Co+zWXZ0jirryJbL
- xvd1+892YyKHMpaiTtLPNPvPdrIROIs63SmwYsLsjFwNSaL+yr9GaMujXXk1TYan+GAc4OoeyTV
- qAuJQ6ZvdzfEF4NiEzEBQzCPLIXvasFGojUTxQfFqXu1mdRgci91A0oehz+pOvrgIKe2V1Qkufm
- g63LgJKJy+mdcGd90yFicKbtAxwJWJ0V+chXPAWztEEY/xIqG9TUrwHS/owKvB/fTWd1rUzmyBZ
- q6uXpFmhQPcoU4yqU1gy8Ttn1/avCOHcJWbDyhh/8ak3BXM8ZiIgPR2m5+F36UGXcLb4D17SJbJ
- DYHJbgDXgNWXUiA==
-X-Developer-Key: i=bod@kernel.org; a=openpgp;
- fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
 
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Hi Borislav,
 
-A previous commit moved all of CAMSS buffers to use contiguous buffers.
-This was done because on systems without IOMMU we need to guarantee that
-addresses supplied to the upstream writing bus-master are physically
-contiguous.
+On 13/12/2026 06:40, Borislav Petkov wrote:
+> On Sun, Dec 13, 2026 at 11:33:28AM +0530, Aneesh Kumar K.V wrote:
+>> The followup discussion suggsted always zeroing in the backend as the
+>> simpler approach, with a separate API for content-preserving sharing if
+>> needed.
+> 
+> What about those who do not have to or do not need to or want to pay the perf
+> cost of zeroing memory?
+> 
+> We don't shove mandatory and unnecessary perf overhead down the throat of
+> callers no matter how much you talk procedurals here.
 
-The problem is contiguous buffers derived from vb2_dma_contig will also be
-uncached. This causes a massive performance collapse on some older
-platforms which wasn't immediately apparent on newer systems.
+Agreed, unnecessarily penalising valid users is not good.
 
-Revert to the previous method where IOMMU is available. We want to retain
-the fix for non-IOMMU systems as the over-run is definitely a bug, but for
-systems with an IOMMU which is literally every system since aarch64 we want
-to keep the existing cached buffers since the IOMMU handles physically
-discontiguous buffers.
+> 
+> Yes, it should be a very simple explanation why you absolutely must clear
+> decrypted memory unconditionally. However, all I have received are some
+> handwavy pointers to some threads...
 
-Fixes: b54a4c8ebf61 ("media: qcom: camss: Use contiguous DMA buffers")
-Reported-by: David Heidelberg <david@ixit.cz>
-Closes: https://lore.kernel.org/r/03d17da3-a7b3-4945-b5b6-fe7f65f6187c@ixit.cz
-Signed-off-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Signed-off-by: Bryan O'Donoghue <bod@kernel.org>
----
-Changes in v2:
-- Adds note in revert about relying on IOVA contig.
-- Drops Cc: stable as the relevant patch is only in -next CI complains
-- Next kernel cycle will add a check for sgt IOVA contig but this
-  is not for this cycle.
-- Further work down the line for cache_hints may allow for userspace to
-  request IOVA contiguous cached buffers with the kernel automatically
-  handling cache flushing but that is not for this nearterm fix.
-- Link to v1: https://patch.msgid.link/20261213-contig-buf-fix-v1-1-e9897aa25bad@kernel.org
+But doesn't he summarise the discussions in those threads as
 
-To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-To: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-To: Allan Siriani <allan@fatecpompeia.edu.br>
-Cc: linux-media@vger.kernel.org
-Cc: linux-arm-msm@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
----
- drivers/media/platform/qcom/camss/Kconfig       |  1 +
- drivers/media/platform/qcom/camss/camss-video.c | 21 ++++++++++++++++++---
- drivers/media/platform/qcom/camss/camss.c       |  1 +
- drivers/media/platform/qcom/camss/camss.h       |  1 +
- 4 files changed, 21 insertions(+), 3 deletions(-)
+"The followup discussion suggsted always zeroing in the backend as the
+simpler approach, with a separate API for content-preserving sharing if
+needed. No in-tree caller requiring preservation was identified in that
+discussion [2][3]. We can add a separate API to cover that requirement
+when a caller needs it [4].
+"
 
-diff --git a/drivers/media/platform/qcom/camss/Kconfig b/drivers/media/platform/qcom/camss/Kconfig
-index 0ba39ec7fac76..1a879c65ca70a 100644
---- a/drivers/media/platform/qcom/camss/Kconfig
-+++ b/drivers/media/platform/qcom/camss/Kconfig
-@@ -6,6 +6,7 @@ config VIDEO_QCOM_CAMSS
- 	select MEDIA_CONTROLLER
- 	select VIDEO_V4L2_SUBDEV_API
- 	select VIDEOBUF2_DMA_CONTIG
-+	select VIDEOBUF2_DMA_SG
- 	select V4L2_FWNODE
- 	select GENERIC_PHY_MIPI_DPHY
- 	imply PHY_QCOM_MIPI_CSI2
-diff --git a/drivers/media/platform/qcom/camss/camss-video.c b/drivers/media/platform/qcom/camss/camss-video.c
-index 678d1cae8daec..a5bf4b21af3c4 100644
---- a/drivers/media/platform/qcom/camss/camss-video.c
-+++ b/drivers/media/platform/qcom/camss/camss-video.c
-@@ -14,6 +14,7 @@
- #include <media/v4l2-ioctl.h>
- #include <media/v4l2-mc.h>
- #include <media/videobuf2-dma-contig.h>
-+#include <media/videobuf2-dma-sg.h>
- 
- #include "camss-video.h"
- #include "camss.h"
-@@ -154,10 +155,21 @@ static int video_buf_init(struct vb2_buffer *vb)
- 						   vb);
- 	const struct v4l2_pix_format_mplane *format =
- 						&video->active_fmt.fmt.pix_mp;
-+	struct sg_table *sgt;
- 	unsigned int i;
- 
--	for (i = 0; i < format->num_planes; i++)
--		buffer->addr[i] = vb2_dma_contig_plane_dma_addr(vb, i);
-+	for (i = 0; i < format->num_planes; i++) {
-+		if (video->camss->has_iommu) {
-+			/* Relies on mapping being IOVA contig */
-+			sgt = vb2_dma_sg_plane_desc(vb, i);
-+			if (!sgt)
-+				return -EFAULT;
-+
-+			buffer->addr[i] = sg_dma_address(sgt->sgl);
-+		} else {
-+			buffer->addr[i] = vb2_dma_contig_plane_dma_addr(vb, i);
-+		}
-+	}
- 
- 	if (format->pixelformat == V4L2_PIX_FMT_NV12 ||
- 			format->pixelformat == V4L2_PIX_FMT_NV21 ||
-@@ -712,7 +724,10 @@ int msm_video_register(struct camss_video *video, struct v4l2_device *v4l2_dev,
- 
- 	q = &video->vb2_q;
- 	q->drv_priv = video;
--	q->mem_ops = &vb2_dma_contig_memops;
-+	if (video->camss->has_iommu)
-+		q->mem_ops = &vb2_dma_sg_memops;
-+	else
-+		q->mem_ops = &vb2_dma_contig_memops;
- 	q->ops = &msm_video_vb2_q_ops;
- 	q->type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
- 	q->io_modes = VB2_DMABUF | VB2_MMAP | VB2_READ;
-diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
-index ddf85e1b8ceac..3c47136da246e 100644
---- a/drivers/media/platform/qcom/camss/camss.c
-+++ b/drivers/media/platform/qcom/camss/camss.c
-@@ -6026,6 +6026,7 @@ static int camss_probe(struct platform_device *pdev)
- 
- 	atomic_set(&camss->ref_count, 0);
- 	camss->dev = dev;
-+	camss->has_iommu = of_property_present(dev->of_node, "iommus");
- 	platform_set_drvdata(pdev, camss);
- 
- 	camss->csiphy = devm_kcalloc(dev, camss->res->csiphy_num,
-diff --git a/drivers/media/platform/qcom/camss/camss.h b/drivers/media/platform/qcom/camss/camss.h
-index 734023839abe9..bf823b2bbd8a8 100644
---- a/drivers/media/platform/qcom/camss/camss.h
-+++ b/drivers/media/platform/qcom/camss/camss.h
-@@ -145,6 +145,7 @@ struct camss {
- 	const struct camss_resources *res;
- 	bool legacy_phy;
- 	struct pm_qos_request cpu_latency;
-+	bool has_iommu;
- };
- 
- struct camss_camera_interface {
+And the threads are for your reference, right ? Do you have a user of
+the API that requires it to be preserved ? If so, please could you point 
+? For reference, pKVM may have a similar requirement, but was decided 
+that it may be added later. So, it is not that it will not be added,
+but it will be added as the user comes along.
 
----
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
-change-id: 20261213-contig-buf-fix-cced00135b79
+Suzuki
 
-Best regards,
---  
-Bryan O'Donoghue <bod@kernel.org>
+> So NAK.
+
+> 
 
