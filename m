@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797143287;
-	b=syPgzOXOpGYmi2i2CGik+6s27qX8R0A0A4ZB2Rg0wufaQMk0b6uoJTnUfE5ifgfyZE81
-	 ncxiQkXC1t7YM7tFyT7p7TAM+LxF/BdCiqqnmTVb/JvnEoGPFDyEpwE5PcyX2TJ7S4oic
-	 MGykbBeDrF5ph3qwFToUQnpoaAmwWqupaYv3IYVUP7N0hAtIrGPstGrtETcvFMxR0UiTX
-	 fPecz6PQPCmkBxQgK11oXfHY6i+U9OTepPCH7q5npoqiRyxZwWpf9HNspLlW8iAAuC47W
-	 yTkRxlLZCjj729roi60f8eJHJGFLbKQd2kWqsCOhN0SUn0ZuJd16kGxNtG+kzkIW4vg==
+	t=1797143337;
+	b=ZFdzsNtf0Kgk5sbpOs/xUgpOpVH9zDsMQxK4TnIdvElIpA1rWnlrQXegLXvP819l5xAE
+	 s8OoB682Oeh2iJB0HxEyvlRyO9MVbuWq1le2QdzXL+mygVC7zo3OsV5MuzbljPXoi9bEV
+	 0IezvBvmW4uNDkPRQl2zX9cIukN3tae2UcQw5HKE8ib5M/Ti3wcZsCnIJ4FFNutlcCJ7a
+	 TDgw8K+1hT8cA9/fBnLlyrrI/3NAhsVDwsvOoa//x0mCIbwGXZyZdV0AI2vjRi1d0bE0D
+	 dWUg9T4v6FpEw4xnRWDjbwbm/He1Ar5sbTKI9AM9s2+BNox50jTQKLUd3xGMvgE6fxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797143287;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797143337;
 	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:From:To:Cc:Subject:
 	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version;
-	bh=KYFK4gcgIooUrPTvD2j+AhoGY+zDBFGe5Yrqnkrmfx4=;
-	b=Jdq9BlHRzNdsuv7S3IgudUdZrQhR4oapJoY9OOctuPXxFPKNLY3f0HTGFB5HGTtrzYHY
-	 p8HzkFwR9bAIw80gR1n5DJkBP6ZvuIXBRZuXcSFW8wJZv/1xFg3CylQ+7EzvA6OFzQjvT
-	 AxskAJr2famKy4anOeMMlrMQdhaHjbppMxcqElUgd95s53es+06+qt8gCiplhXADU+dEp
-	 MrwsfhyLj6OjTU9rDstAoMQPn6G+HfkndkQs//GAD6PPjPMGtcy3U9TAaPjrEdyg2EPaX
-	 8h2qHHvixz3JU+eORTqv2/KWLE9QgudOO2vdsSLv0xndlN/z+8Wo7Mk8GGlhXVGePyQ==
+	bh=M7vYJMpOnYe2sq7mCZFI9oR6KSLV/24SSwfpvhmKtKM=;
+	b=sF6/VNVt1a+KPkcur7NbSDVA/9JNaQqbclX9708WlqVFNOpCL3XOzkmco5tEVCJ3kq8O
+	 FQV2eo6iQxPlKtnnJcEw4iuGeBtyrui+NjBsWZZeRVmnUHkluqPjaH0QzZUDbSk92l8Z+
+	 TjLQH5fP67tbguudyiibE4iUDf/Xog2T3wZxBIw7XCMUWnf5VCadkG8EfwV/8k+fAlR9W
+	 TZeKYXUo8DdSKMvDbO5LRryGDaT7gMrd6YwqePgFNcJM3ZLCeXg+VL3e1hatOdwH9Z/Bu
+	 ZQ3RDggSr6oxGdmUf2BGwmBR86DPqKzijH3qaLcswJmmK9iNdm1c+Ugcb10IrjIKTfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ideasonboard.com;
 	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=mk2C8zxu;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=jmmLQnwJ;
 	arc=none smtp.remote-ip=213.167.242.64
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CBAD606A31D
-	for <linux-media@vger.kernel.org>; Sun, 13 Dec 2026 06:28:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CBAD606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0AE3606A327;
+	Sun, 13 Dec 2026 06:28:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0AE3606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=mk2C8zxu
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=jmmLQnwJ
 Received: from killaraus.ideasonboard.com (p7838222-ipoefx.ipoe.ocn.ne.jp [123.225.39.221])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id E1EA0229;
-	Sun, 13 Dec 2026 07:25:17 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id C1D64229;
+	Sun, 13 Dec 2026 07:26:07 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797143118;
-	bh=Z64Eu4CU0GKj+fFrC8iXauZxrfJg2+QejKRY5FmhLbw=;
+	s=mail; t=1797143168;
+	bh=s6oYDxNzj6/UesCLNeMN/t1rfwmeMVnPr7yGqXu5sRI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=mk2C8zxuaZqrIluFJwEjqGg3/QwpA50gen5S3z8PRybainBoqWwwIV1w6eRNMf9pi
-	 nzxTBhu6lbtnUtu5DjNWLqhRqEgak8RO/TS76gmkwX6OyaFsikB/gnLtOReezTVIJE
-	 Shzwb+qzaV1xYqVUMVUMtJIPKwqIV5PqwD/6EkLI=
-Message-ID: <750ec25f3882ac13cad7fd7129851abc@killaraus.ideasonboard.com>
+	b=jmmLQnwJdQD0rWpVO8GuQQhZ1UjOkqdjtDfmxmsppodUxjR5YZEjTKBgQmqYdFfhJ
+	 KOgQok1NEBLltyFa+m5CWHW/3mR737IySex5QNkV/0DTxn8H9yhBlUtgBS37I55VYk
+	 ODmuqmTK5uO+UwMrKCdDDlnunTmITWJWULeoXIoY=
+Message-ID: <372d764f6230a77af63d42a2d378b808@killaraus.ideasonboard.com>
 From: laurent.pinchart@ideasonboard.com
-To: Wanhui Fu <fuwh1120@163.com>
-Cc: Frank.Li@nxp.com, martink@posteo.de, rmfrfs@gmail.com, kernel@puri.sm,
- bod@kernel.org, mchehab@kernel.org, s.hauer@pengutronix.de,
- kernel@pengutronix.de, festevam@gmail.com, imx@lists.linux.dev,
- linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Wanhui Fu <fuwh1120@163.com>
-Subject: Re: [PATCH] media: imx7-media-csi: Fix video device leak on
- registration failure
-Date: Sun, 13 Dec 2026 15:27:56 +0900
-In-Reply-To: <20261213055104.940957-1-fuwh1120@163.com>
-References:  <20261213055104.940957-1-fuwh1120@163.com>
+To: Lingfei Cheng <chenglingfei@foxmail.com>
+Cc: Daniel Scally <dan.scally@ideasonboard.com>,
+ Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+ Lingfei Cheng <chenglingfei@foxmail.com>, linux-media@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH] media: mali-c55: Free the IRQ before media teardown
+Date: Sun, 13 Dec 2026 15:28:49 +0900
+In-Reply-To: <tencent_578CC72F2EF9C70DF2100C58875AD407BB05@qq.com>
+References:  <tencent_578CC72F2EF9C70DF2100C58875AD407BB05@qq.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-media@vger.kernel.org
@@ -103,33 +103,64 @@ Thank you,
 
 Laurent's mail bot
 
-On Sun, 13 Dec 2026 13:51:04 +0800, Wanhui Fu <fuwh1120@163.com> wrote:
-> If video_register_device() fails, the release callback is not called
-> and the video device allocated in imx7_csi_video_init() is leaked.
+On Sun, 13 Dec 2026 03:07:21 +0000, Lingfei Cheng <chenglingfei@foxmail.com> =
+wrote:
+> mali_c55_remove() does not free the IRQ requested by runtime resume. The
+> stale irqaction can still invoke mali_c55_isr() after devres_release_all()
+> has released the managed mali_c55 object; drvdata is cleared only
+> afterwards, so the ISR reads mali_c55->base from freed memory.
 >=20
-> Call video_device_release() only if video_register_device() fails.
-> If media_create_pad_link() fails, imx7_csi_video_register() already
-> calls video_unregister_device().
+> This can result in the following KASAN report.
 >=20
-> Found it by a self-developed static analysis tool and compile-test passed.
+>   BUG: KASAN: use-after-free in mali_c55_isr+0x47/0x440 [mali_c55]
+>   Read of size 8 at addr ffff888012c30040 by task irq/26-mali-c55/186
+>   Call Trace:
+>    <TASK>
+>    [...]
+>    kasan_report+0x117/0x180
+>    __asan_load8+0x94/0x100
+>    mali_c55_isr+0x47/0x440 [mali_c55]
+>    osnoise_arch_unregister+0x240/0x240
+>    irq_thread+0x165/0x3c0
+>    kthread+0x297/0x300
+>    ret_from_fork+0x4da/0x800
+>    ret_from_fork_asm+0x22/0x80
+>    </TASK>
 >=20
-> Fixes: 05f634040c0d ("media: staging/imx7: add imx7 CSI subdev driver")
-> Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+> Free the IRQ before media teardown and devres release. Guard the call with
+> irq_has_action() because runtime suspend may already have freed it.
+>=20
+> Fixes: d5f281f3dd29 ("media: mali-c55: Add Mali-C55 ISP driver")
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
 > ---
->  drivers/media/platform/nxp/imx7-media-csi.c | 1 +
->  1 file changed, 1 insertion(+)
+>  drivers/media/platform/arm/mali-c55/mali-c55-core.c | 3 +++
+>  1 file changed, 3 insertions(+)
 >=20
-> diff --git a/drivers/media/platform/nxp/imx7-media-csi.c b/drivers/media/pl=
-atform/nxp/imx7-media-csi.c
-> index c6eb4cd5b0b5..3e084f2ffff3 100644
-> --- a/drivers/media/platform/nxp/imx7-media-csi.c
-> +++ b/drivers/media/platform/nxp/imx7-media-csi.c
-> @@ -1615,6 +1615,7 @@ static int imx7_csi_video_register(struct imx7_csi *c=
-si)
->  	ret =3D video_register_device(vdev, VFL_TYPE_VIDEO, -1);
->  	if (ret) {
->  		dev_err(csi->dev, "Failed to register video device\n");
-> +		video_device_release(vdev);
->  		return ret;
->  	}
+> Tested on v7.4-rc6 (292ac9b693fa) in QEMU with a synthetic Mali-C55
+> platform device and an injected IRQ during driver removal.
+>=20
+> KASAN reported a use-after-free in mali_c55_isr() in four unpatched
+> runs.  The issue was absent in the patched runs.
+>=20
+> A reproducer and logs are available privately on request.
+>=20
+> diff --git a/drivers/media/platform/arm/mali-c55/mali-c55-core.c b/drivers/=
+media/platform/arm/mali-c55/mali-c55-core.c
+> --- a/drivers/media/platform/arm/mali-c55/mali-c55-core.c
+> +++ b/drivers/media/platform/arm/mali-c55/mali-c55-core.c
+> @@ -863,6 +863,9 @@ static void mali_c55_remove(struct platform_device *pde=
+v)
+>  {
+>  	struct mali_c55 *mali_c55 =3D platform_get_drvdata(pdev);
 > =20
+> +	if (irq_has_action(mali_c55->irqnum))
+> +		free_irq(mali_c55->irqnum, &pdev->dev);
+> +
+>  	mali_c55_media_frameworks_deinit(mali_c55);
+>  	if (!pm_runtime_suspended(&pdev->dev)) {
+>  		__mali_c55_power_off(mali_c55);
+>=20
+>=20
+>=20
