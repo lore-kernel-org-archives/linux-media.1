@@ -1,125 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797154240;
-	b=gzEz4B4qOBr4PVRewKJx9T91w15lQ+TPyn2wlmsReadYI2ZhMtPg6kKvKSgyz8I77OPS
-	 W0B8411W33QM/V6avMBXFFsSdRhPuMU4I+f2lLFq1a1s7zKEVIp8JZo3i4+3I0AOczzvY
-	 g+egcYY3UjXDXx1rIpBd/fSPxlDIuV3w1Me0KpGT649tav0RLqW1XNKu5eWaJ6Adf0X+B
-	 6QDZ/3kbXhVTld4qSP32/ZCLoKcdXpJfqK8vFlR7SHyxAo3/0w68zWBMvjkTmxB6owZpE
-	 j2iaDmmO717vCUA3+CgH0JTekyqOFPrDpPT41KDerF+Lpk3waQlQdrQBAfEgcX1cpLg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797154240;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=9/3jV59SJhqoXySuc+BN1naV3AXRP+SWg04H2DLxWIY=;
-	b=SpCpbhsQlp4cmvJA8I9RNgSpaj5nRmmL2kp6BiBRa/hkRt2AguyxQorlPyA9CrWAPMYs
-	 9fz3iZOf0A45Xw4rOMAxfw567CURVzgG0S1hOKl4FzaMkHfVGaVwEDyX8f1pUH/TON0/l
-	 ATD0qivitYVxSNN6eXc2chPJB5UmuLnRH0Ue3mVNDc3Y0S9O7Oe++fyAr9+O3DCpDBHsn
-	 2+h78L4erlT60F4O0S9e7R/IwxM1odqNgIAto+3Hjp2aRLs9FCddZqAfIGxEaGyv7QqU2
-	 JeN/TfcLUWk0jcqNQG6nPd27eVajRIazLhJn5ZZI9fT88bKnGVI3hYG3xEz+2nuHQhQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CtB4FEUl;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=krdXZZAb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797156127;
+	b=b82Nlei8zTNU9VcFo7ka47XdvMcAx1kti6ep72zdcNePxu6DBfjscWp05ulcmsPbOIz/
+	 I4lFhUsFFx9RHV76O6XqK0AyWiX5HsmJs+ZHzwMPoAliGXT0iUetvp8bkn/eyhEWYV+WI
+	 sGzFdPKbv/9DuuB10eW8bSST+a0tzMtr/QTEaFUyZi58QVWwvBdBpWDHuFV4rqDwHXrJg
+	 n8nqchYEOmAL/9WpXEcxdJ7o49plNVkYgOJ+2YqoyVykbiZAnB1HyRpjhJvAWhLTcZi6c
+	 oAvxKWBA0zAp/ofB+ED/qxc/SzF0N8SHBl/FyfrDWmFaIofXRdPhFuDr9ohc4k96iHA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797156127;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=myakfz6C8NuZlu4iBEvQmlUaDLEY8LKhAe3TNs5j+eo=;
+	b=t/WcR95aO+5WkGeGn1aUOKBcYkvJGd68/9wqnKj1XMUuc9lgbSj3PasPDiy1Tr5E+inx
+	 dEIeGHWWk7FYO9l3RrxsV8WdY6SRQqIOX7IUyTty3Ghi27idlMsbCfWQKgIeDe20MortW
+	 +dJdTjbSTSyd8PKSuuE2I9eXen7J+S1l+gSInXiNh9IclsOr5k3RkCHZqmOTdu1/xPJze
+	 K0sHlvfQjnZeP/+CWTZT6+pk99nRN5OeqBc15mPQR+ohOsG2r8dx+i9GcPNV09XCHXixy
+	 DjXYmWts25pujXdSuWFJbcNrPnscpR/7CFJpWLzA1DLoxQ14I11z6xPE/Z98Ntktz3Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eoaWFoSB;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BF05606A327
-	for <linux-media@vger.kernel.org>; Sun, 13 Dec 2026 09:30:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BF05606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF854606A31D;
+	Sun, 13 Dec 2026 10:02:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF854606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CtB4FEUl;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=krdXZZAb
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCIabZb2773774
-	for <linux-media@vger.kernel.org>; Sun, 13 Dec 2026 09:30:39 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	9/3jV59SJhqoXySuc+BN1naV3AXRP+SWg04H2DLxWIY=; b=CtB4FEUlAN0EAtes
-	Ig3iDoqL9qag/9/lzQ1WuZgd4Kd15UQk2yEcpWt01QmPqDI4RwUY3Hcc5FTaNyy5
-	gfSp4NscqslrGmNbIpi2jRuODaDsR5+suTsu+bcXWQX+azGLJs3dEXie1+aTSKWO
-	vYu+mT16KtUwQeOhUWmx83LQXkUkAkXMogmv3dxylLB1WCad+TQP9Iq6+QTWYWUl
-	qX6TS+ix+58ttByc6MlJZTYHVek3FLvN0dzCLPB8UxLXV2VIJG2c1irJ8TEXZCrV
-	9nPgtUr/+iiFwb1GBS3/7AdiwM1iRXGq2sX/JTjpozzWXDpK322y6PWB3gh8iEsA
-	+2nTIQ==
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyfqtcvn-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Sun, 13 Dec 2026 09:30:39 +0000 (GMT)
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4dab94dc3e7so3184645b6e.0
-        for <linux-media@vger.kernel.org>; Sun, 13 Dec 2026 01:30:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797154239; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IV/sFrVWTVyCK2K0SAvq97QcJVFnZkJRQe9ltYuvQxV249JSyrlJGHj7h8nWwcwI7O
-         KpTi5QunmJxrnmFiuBK0pBRnlV/hcbce3fdBoeceiAe7ZFl5t6fxBBnjc4FBMrFzIIlE
-         i2T4Vtr23+Q4agCIqbP+fk73Jn/LACe4dNiG9DMXAHMhQ6OZOyhJWuwmGxAtskaxUKnT
-         ocJk7u9dltd1Pcq9vwcFdrlz8H04CCLh+3di6cCbL9A41a9pbHaDJIriSIYuSfyX4Ni/
-         BjDyGetS7oW7ZF0FXzVoxeNQ86cj5GJGsSluXxLZ3Je5cU7reiMln78Ei3L2suAREGZC
-         7bZA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9/3jV59SJhqoXySuc+BN1naV3AXRP+SWg04H2DLxWIY=;
-        fh=6apV/sC2O7UyeWEuNvrBJBvKTTAnFc3IekM8WHhWQGA=;
-        b=b4esbnjIbflc9HP05fHHC8LmoiiFQIfY3Bb0ECZ15z0jNAYAWISMgkh0sX8aeDlsbh
-         pZlJj12x5tDTpqhZAJ/FB8hcmxkTsuymLo2xhmlRVen0ixpgwE7rtcVuL9AzT7Z3h7xP
-         dQGYrbN9FaM289ffjnpi7vIXnDJvLoQJYxKRNRRfkD/Je7Kl4ADhUDBQL4zfz0q4Vuaf
-         M10k4mrZIFr+WJC8tN1IrLC4PLFA5VPvV1R57f0/E1HZ6+Ztw4QTu6hGqeoZJjZ3rZlf
-         +pAsQ9JdARZE6pkeM4fGE1ZKX/tBS0Jj/NzGj7pVgE+r7Ko4MnJFQbikqKCh83nW6zic
-         Cq4Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797154239; x=1797759039; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9/3jV59SJhqoXySuc+BN1naV3AXRP+SWg04H2DLxWIY=;
-        b=krdXZZAbPwbVv9zuB5A1IQCL9bL0WdysAPBbHoDRfBtQZaULtbbNcVyeOpRxggqRua
-         7uaUDaVoDZKOlTTyJvkEv6nRrg7L1Lomm0f7kSBoED8NSnoRFCBU529FMsfoP2C2Hqhi
-         6S6T3LyD15VijbleOqWZSC18dBDlwD9B3Uvp2z1psOE+n57vYyfUvz5SfkM6UuCDT9RW
-         w1Kofr8akwwgY499UaJSKmGfrWNjlgZaQq08EAiVWKe7K/OFsKBht0N810hvE2gpu+jX
-         qc5qFGw6VyrkzgpWwgtMYvXsfvSDIaumarkR331GPQzo/lcrsC5mfGfHf/CLyL8Kpume
-         fAhQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797154239; x=1797759039;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9/3jV59SJhqoXySuc+BN1naV3AXRP+SWg04H2DLxWIY=;
-        b=kUyQWzQME32Nrj1qSa03213gHc3s9lk4RZxfFb6+5+dcQ5rntlAgudXHHBFm/d7+tC
-         6jNDDX+w0LkKdbFMaqWViJ+VzZHrJpDtavDhm3jJx+0c0Wyw7/2e0JLTlzEqNwLFlsSd
-         a5ZzYXnKHsWV/btnq/lRGdtevY7SiqQWjmFC6QSDxO/BxuNORWd6KeutZ0speFNfODhi
-         kKzfioA1eTQOF59eGJ7qRSU4UK54XF4Wi69GjPkvI39BfVsyVQYxe8n2rvPp/XiUD8du
-         xXNFDieHc05tDpggdl8kJTlMrexMhzfOs890oAlgKJkACBBGvs9GIXXdsQasLeQeU0xg
-         G/1w==
-X-Forwarded-Encrypted: i=1; AL+hErGY0PDNbWcXjqXqkcABEExuMWV3/gZ4jM1gFbI7bErG2szlwLgbvx62bl8ycmJEcaU3uuGQ5DzLH/g2wA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8cb0uroCjpX3smOjqEylh9k+/iVmik/UQcv1IeC89Rd5S9YE7q
-	RuvYRCjEuGvsoPwnApQIdVHi5kl8pss9l54Q5mfyfIWlux/KwLwFwcsPRkjOsVqcjgg2Rzxskg2
-	o1XCBidPOk/OU+dmeL//8MCAn2uLSueY1qFFG+XGmKsh4P1tmlvUJIhdGElfkn4EsUcH2g9h/Q0
-	GAKcDxwJs3aRpNHSNC1x3AQT7NC63xi277a9J5wqgK
-X-Gm-Gg: AZFdTZc2ojTY2sxcqh9vsUVTHh1IUXgXDjqVd/Q4CFPJaYo7K8lhkNazBQnE7nup96j
-	tHce/JocHkNtUGEBwTBSqsGr3LjOTPaw8QkclctYYVpSrOj7fTMy+EvKLcmm2cRoyp6Q1vlyhBx
-	FF2aGvpumN3NUT3saBxnd7C4w2wpq48jqWRKG7CWwzHboGZzVn2zXPeUSElvQLigkx3aSOtCVJp
-	zSBSm2bpkmn2TnXyjdFKHQtjFOAt3Nq8sb3DpPjJgGq8ebwD7v6AtyVNmBWV6R+GQ6pDB17kWh3
-	z68OqCrWSK6QrJod0ac12tvuXpy6iiVKot/j3AI=
-X-Received: by 2002:a05:6808:c1b9:b0:576:1161:cfeb with SMTP id 5614622812f47-57fedd1e135mr4161536b6e.66.1797154238718;
-        Sun, 13 Dec 2026 01:30:38 -0800 (PST)
-X-Received: by 2002:a05:6808:c1b9:b0:576:1161:cfeb with SMTP id
- 5614622812f47-57fedd1e135mr4161527b6e.66.1797154238404; Sun, 13 Dec 2026
- 01:30:38 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eoaWFoSB
+Received: from PKU.. (unknown [61.148.245.227])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b921a38;
+	Sun, 13 Dec 2026 18:01:59 +0800 (GMT+08:00)
+From: Hao Jiang <haojiang@stu.pku.edu.cn>
+To: Patrice Chotard <patrice.chotard@foss.st.com>,
+	Sean Young <sean@mess.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Hao Jiang <haojiang@stu.pku.edu.cn>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] media: st-rc: disable the IRQ before removing the device
+Date: Sun, 13 Dec 2026 18:01:56 +0800
+Message-Id: <20261213100156.3345355-1-haojiang@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261212092811.2752848-1-haojiang@stu.pku.edu.cn>
+References: <20261212092811.2752848-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -129,86 +61,106 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261105-camss-fix-dma-v1-1-74e9ec56e518@oss.qualcomm.com>
- <03d17da3-a7b3-4945-b5b6-fe7f65f6187c@ixit.cz> <2827be3a-e506-4b86-83f1-41a0369db5c6@linaro.org>
-In-Reply-To: <2827be3a-e506-4b86-83f1-41a0369db5c6@linaro.org>
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Sun, 13 Dec 2026 10:30:26 +0100
-X-Gm-Features: Aa3M54p14iLGLXklkgv0xuNpdKSb6_Wt6tvPpffz-Pzl8Wlyk3BhpxNo3QNGoyA
-Message-ID: <CAFEp6-3++EhtcvF2w-7tbjCiiURaU1HVDLf_ZQq7S-xW_gisWA@mail.gmail.com>
-Subject: Re: [PATCH] media: qcom: camss: Use contiguous DMA buffers
-To: "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>
-Cc: David Heidelberg <david@ixit.cz>,
-        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Todor Tomov <todor.too@gmail.com>, Hans Verkuil <hverkuil@kernel.org>,
-        linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Allan Siriani <allan@fatecpompeia.edu.br>,
-        phone-devel <phone-devel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-GUID: bM2j67CA8BPrLB1BXsaCFD4IdM2eDo6X
-X-Proofpoint-ORIG-GUID: bM2j67CA8BPrLB1BXsaCFD4IdM2eDo6X
-X-Authority-Analysis: v=2.4 cv=Yuya1IYX c=1 sm=1 tr=0 ts=6b1e65bf cx=c_pps
- a=yymyAM/LQ7lj/HqAiIiKTw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=KKAkSRfTAAAA:8
- a=EUspDBNiAAAA:8 a=R-VElGCreOk-GbRkLUYA:9 a=QEXdDO2ut3YA:10
- a=efpaJB4zofY2dbm2aIRb:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDAzNyBTYWx0ZWRfX72xzjoSU6WCy
- XhKeTac/ccKusMB8Q52VpSeNZ7Dnj+7nsvk8UOjBOmZAbI9UpziFCIneso0JpHlnh8HDiXQE9u1
- dp8YB9N7HvC57EntrhWEg+FQRfBLE74=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDAzNyBTYWx0ZWRfX5QZnMCtcaZGi
- dBc7ZWIThLerVPXaqH7E14k6iBkq3YSlEKMtP/ZDYqnS3TKh8zkYm8P4Z/0hq6j1S03Zb9nX4ge
- 7Ldecc3iQlk4kepbYxxvcll/HvLyEKM5eLeyrRJZCwxx3x1WpyJXAO1CMqP/0EIkf/OdhIXI8JD
- 39VKXOSRqZ4OWZgpg9Xh+tyUw0Z7euHqucdYHdIT9WzaS2Xvg/sSij4f7tadcTFlxVAFmxOMtqR
- uUSh1/2rU55RijAZa35WDcTwFPY9mFiD6KhzDDs5O94y1EzZ69K7CTmbUAXzBLoCh4Nue5AWs2G
- rhMLduJFzCyimioX0eFC/TbwSBhr+37qnup/ppm58DmMjCdm5ikgDtANgpR+XS0iWRCpbyIb5l0
- GYKz0EXY3DsF4+Ydn/lmlnaztqGwgrNz+56KqdWipxY6U8W5xPKT7AHb8eQSCG7rWkd68x7PbfU
- gAkFszKzGlUZ1dhPzcg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 suspectscore=0 bulkscore=0 malwarescore=0 adultscore=0
- clxscore=1015 lowpriorityscore=0 phishscore=0 spamscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130037
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26eda240203a1kunm391d196c15010b
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGU0eVkMeTkpKH0sfTkIaTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
+	9ITFVKS0tVSkJLS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=eoaWFoSBLG5XyOL9JgtT9sqpkKHw9jYcqTqtUy+FJfr7r04REmNqfqmFY0HTBJ8s7lTOqZWG6Lka1g7NKTdqaicXrJWUmBzDoWBl6jzmYaQ/d8yKhb9soDT+qbjzkX03myaf17uedG4oFRiMkxHX66CNzJTVIPwBOWbkBZ4iogo=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=myakfz6C8NuZlu4iBEvQmlUaDLEY8LKhAe3TNs5j+eo=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi,
+st_rc_remove() unregisters and frees the rc device, but the interrupt
+handler requested by devm_request_irq() in st_rc_probe() is still
+installed at that point.  The devres entry that releases the IRQ is
+only handled by devres_release_all(), which runs after st_rc_remove()
+returns, so an interrupt delivered in between runs st_rc_rx_interrupt()
+against a freed struct rc_dev: ir_raw_event_handle() reads dev->raw
+from the freed object.
 
-On Sun, Dec 13, 2026 at 2:16=E2=80=AFAM Bryan O'Donoghue
-<bryan.odonoghue@linaro.org> wrote:
->
-> On 12/12/2026 16:41, David Heidelberg wrote:
-> >> Fixes: 0ac2586c410f ("media: camss: Add files which handle the video
-> >> device nodes")
-> >> Reported-by: Allan Siriani <allan@fatecpompeia.edu.br>
-> >> Link: https://lore.kernel.org/all/20261104202313.72494-2-
-> >> allan@fatecpompeia.edu.br/
-> >> ---
-> >> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
-> > Hi Loic,
-> >
-> > I'm afraid this commit made a slideshow from imx519 and imx363
-> > (downstream code, thou still, not shiny ccs driver yet =F0=9F=99=82 ).
-> >
-> > --- LLM measurement and reasoning below ---
->
-> Too much LLMing already not enough animal humps problem. Simple
-> reversion is the wrong thing to do.
->
-> "Sorry, Mr. Kim. You may be the Captain someday, but not today,"
->
-> - Check the DT for the presence of iommu
-> - Set flag if missing
-> - Use contig ops if missing
-> - Else use previous method
+The window is only a few instructions wide and the driver has nothing
+that serializes the handler against the teardown, so hitting it needs
+an interrupt arriving on another CPU at exactly that moment.
 
-I found this nice/long thread, I think this matches what we want to
-achieve: https://lore.kernel.org/all/20250102-b4-rkisp-noncoherent-v1-1-bba=
-164f7132c@gmail.com/
+A KASAN report in ir_raw_event_handle() is included below.  It was
+reproduced on 7.4-rc6 with CONFIG_KASAN=y when the platform device is
+unbound; the freed object is the struct rc_dev allocated by
+rc_allocate_device() in st_rc_probe(), and the stale field read is
+struct rc_dev.raw at offset 0x608.
 
-Regards,
-Loic
+Stop the interrupt before the rc device is released: disable the IRQ at
+the beginning of st_rc_remove(), before dev_pm_clear_wake_irq() and
+before rc_unregister_device()/rc_free_device().  The IRQ remains
+devres-managed by devm_request_irq(), so devres_release_all() still
+releases it after remove() returns.  disable_irq() keeps
+st_rc_rx_interrupt() from being invoked and also waits for a handler
+that is already running, so the handler can no longer touch the freed
+struct rc_dev or the device registers.  No explicit free_irq() is
+needed.
+
+Fixes: a2d1e1ed18db ("[media] media: st-rc: remove misuse of IRQF_NO_SUSPEND flag")
+Cc: stable@vger.kernel.org
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+---
+Changes in v2:
+- Add the "[media] " prefix to the Fixes: commit title.
+- Add Cc: stable@vger.kernel.org as flagged by Media CI.
+- No functional change.
+
+Tested in QEMU on Linux 7.4-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
+CONFIG_LOCKDEP=y): without the patch the KASAN report below appears on
+3/3 runs; with the patch applied to the same kernel and the same steps
+the interrupt is still delivered into the teardown window and no KASAN
+report appears in 1/1 run.  The remove() window was widened with a
+kretprobe in the test environment only; the driver source and the module
+under test were not changed.
+The same report reproduces on current mainline (07aa4b02beee).
+A reproducer is available privately on request.
+
+[    9.066364] BUG: KASAN: slab-use-after-free in ir_raw_event_handle+0x14/0x40
+[    9.066370] Read of size 8 at addr ffff88800be5d608 by task reproducer/80
+[    9.066385] Call Trace:
+[    9.066386]  <TASK>
+[    9.066426]  ir_raw_event_handle+0x14/0x40
+[    9.066430]  st_rc_rx_interrupt+0x22c/0x310 [st_rc]
+[    9.066449]  __handle_irq_event_percpu+0x110/0x430
+[    9.066466]  handle_irq_event+0x54/0xc0
+[    9.066470]  handle_simple_irq+0xda/0x100
+[    9.066474]  handle_irq_desc+0x5b/0x70
+[    9.066527] Allocated by task 82:
+[    9.066543]  rc_allocate_device+0x2c/0x200
+[    9.066546]  st_rc_probe+0xaf/0x4f0 [st_rc]
+[    9.066604] Freed by task 94:
+[    9.066618]  kfree+0x31f/0x500
+[    9.066622]  device_release+0x70/0x100
+[    9.066626]  kobject_put+0xad/0x120
+[    9.066630]  rc_free_device+0x68/0x80
+[    9.066632]  device_release_driver_internal+0x21b/0x2e0
+[    9.066636]  unbind_store+0xac/0xb0
+[    9.066660] The buggy address belongs to the object at ffff88800be5d000
+[    9.066660]  which belongs to the cache kmalloc-2k of size 2048
+[    9.066662] The buggy address is located 1544 bytes inside of
+[    9.066662]  freed 2048-byte region [ffff88800be5d000, ffff88800be5d800)
+
+ drivers/media/rc/st_rc.c |    3 +++
+ 1 file changed, 3 insertions(+)
+diff --git a/drivers/media/rc/st_rc.c b/drivers/media/rc/st_rc.c
+index 211e06e74..ffefcc0c6 100644
+--- a/drivers/media/rc/st_rc.c
++++ b/drivers/media/rc/st_rc.c
+@@ -199,6 +199,9 @@ static void st_rc_remove(struct platform_device *pdev)
+ {
+ 	struct st_rc_device *rc_dev = platform_get_drvdata(pdev);
+ 
++	if (rc_dev->irq > 0)
++		disable_irq(rc_dev->irq);
++
+ 	dev_pm_clear_wake_irq(&pdev->dev);
+ 	device_init_wakeup(&pdev->dev, false);
+ 	clk_disable_unprepare(rc_dev->sys_clock);
+-- 
+2.34.1
