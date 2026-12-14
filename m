@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239282;
-	b=UDj0I8XKBldEBhTfUPvcbbaaHCko0dr6AC6i2LetBCefxHIru0veWdQ+UmY5ZzD7Ev31
-	 Oj0AE9yfghJfLHkJZL3nMrCPGEP399GV8tPMEEEO873+nzWIsvaJTSQ4Ss4we8pZRtbAx
-	 7ESgbxyll0AKJkGLd2KhSnfzqL4sJkIqqSUctQy3Ih1U2W1RoR/Qq5+/tyzlNNgnUL9QD
-	 h6ruCuIno2Q8hBPGuLn+8e3NdOTsCuwG4SmN2XCaP6SOiekUQXBrialChS2K6grqoiGeU
-	 ZGGqVcmUDfgqckfr+XHwqpV2LlyRAl+ULENeA9OpNIRipEEhk9FQXUuqTD2tD8dxKTg==
+	b=0cswB/bUnguAbzwE3Hy8tZO4DrcHGRKqe0aHcFchEh+PNqAfRCAVIIScPpIxvixXKxIE
+	 Vw6+dtcouwvyy/UNB6DiP4vg0w+gxIatqJr5oodl/yBL7a0CKJCpvOGwV1lnkAMIAmvRP
+	 dXg0YAPWq9vus298Myfuur0xDmpLI4/tLb/lyTM+v6fV303G39Ky61g4rcb7ifpYAUHLo
+	 e4GSrAyN2WNZUe1gJwJ8AWBPSRqaeXos9/nVQXqfMNz8powgSUyHHlbwF+SoU+jgosgWt
+	 lR5/5aBAnRtkEW3yZxpF9gAD1PJ6bYLMmB7T/PNblbW08cT35GIm+sbzccrMw0hsLeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=H7NvCY5/pxNpTJSWlHpU/Rb23pDxL4By5dKCuOuvVLU=;
-	b=yufdWmWoaTdf4dctsXRcjVEyVfWqNGqcnk1f0k+VnlZUvqPHuZ4AruweLH0BVXQ2p1c0
-	 Nqvc13cmaoGbAyKByu18gNGeaGptj8h+eDPRBgyC/jmPOrG3OgFSRulw2VjFi4RNaXxoa
-	 g6IBZsGQnEh2tOYK0FdpnDJVRKQHlUznK/gINh9DjIB/gcxJZq1NWlRjU88zsL1QNulJu
-	 p6G93AChC+pPt8U/06aHoqWbxKEu7WnjAnQeTxBinIVglmZBVOEWLtqAw0tr7qBH2o+qZ
-	 hK/kBYxFA1CMAXx91VV4y+hmZrNd7Ym2M07puP5BI0Py9tN5Th7IM7KAX7xiefP894A==
+	bh=/ppaFpofdQ4sltB+thk0Gt8o/J778UuByWlv1tPYugQ=;
+	b=hp/RK29wviHlF8bUOGTVEUOd8uMabUQACi+Nk4rbS2jKEx0cSdiMY7a7pJG5QfpZKDmq
+	 dolGqLA+5WLFHMGNR25b4J96R879GAKQJ1/fBKFssVVP6D6pRGxu3jEOBBRxEiEC4lYqe
+	 w6nLqMA08SJ5HuCH8Xh6sxUK1Z13C2Hmdd0k+po1HkpgPQ0eraxWcN7sVUATNwBWYvleV
+	 3h7ce/X1NTB8dsdSue8uNpbYLVS2kJJ4tKlPpyLMZMmFmYsyG1yswL5DAZa/NT1rECu3O
+	 I0UWuW5iRD+mBq//Lhlg5xC7cACDw8y9uJeiW24AeoEL8GABCnibRHsL3DAP0rjFeWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=of2GmEJm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ul0bKsXW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D546072382;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0481607238C;
 	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=of2GmEJm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E29121F02831;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ul0bKsXW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 030921F01823;
 	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239282;
-	bh=H7NvCY5/pxNpTJSWlHpU/Rb23pDxL4By5dKCuOuvVLU=;
+	bh=/ppaFpofdQ4sltB+thk0Gt8o/J778UuByWlv1tPYugQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=of2GmEJmquUf23zE//9HI/SHSmhtRxN25vZgbKYLOosXjdYCgxJue6C8WLfQC0gbF
-	 ZW1TIjJpHFaeLBelUudMgFNIVmYQsmdJUo4rpeSrpPoHVCIX8J4Og0Z0FHwH74vLNP
-	 zLLY+jeUSwvTG/nAn6pnirBMFM+a7KyRllJElC6rZN6sR+TD+pwxJkxqkXOFBKO8Al
-	 saubw5HXv/HydQ4cNy0fVAxNwylZ1w4+WpKGVwmfv/HywcpE+fwqHdKvFGRKBJQ9aA
-	 Dw1QkbD7miKoLjNLBrNamuw/yPgd8kNYc4ER3FaoLETN1Tjgsooz7SQ4DVqJ0/YRGt
-	 drFa4ClPnRXtg==
+	b=Ul0bKsXWAkT6jn83wtZqAbM3Liqiio8fsHLR4M6Q4UgTq1cSQLNB325BtEEZWkh+C
+	 jDQtQ8acEPtv7VhDudNMUtpKr352GpZq13xScDF0K3Yx1+VtNtiXKoEJJdUsoUp7Nk
+	 /Vx6pIpogKz08BjcOAYliKbYdh8Frxs/LS47IhXXpQ/DxhrIGUmSG41dyn71Fv/Tlt
+	 0ljog1olk725O4FWqc849pvFOojgv2VeQLkjax8dZQ+4wovouMbt5XW1GWMG0CX5kS
+	 pcl7vc6c6mDkWCiEMZJcL8fVQ2mTZ/7o7ZeTuD5W0yijMTbVGnHqvKZjBl4sceLwaQ
+	 hIW6opayPNQOg==
 Date: Mon, 14 Dec 2026 10:07:59 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: linux-media@vger.kernel.org, 
-	Jacopo Mondi <jacopo.mondi@ideasonboard.com>, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, linux-kernel@vger.kernel.org, 
-	Daniel Scally <dan.scally@ideasonboard.com>
-Subject: Re: [PATCH] media: rzv2h-ivc: free the IRQ in remove()
-Message-ID: <20261214-optimal-manatee-of-will-db2ecb@quoll>
-References: <20261212092523.2751465-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: kernel@collabora.com, linux-media@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mchehab@kernel.org, dmitry.osipenko@collabora.com, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH] media: synopsys: hdmirx: register CEC before the video
+ device
+Message-ID: <20261214-groovy-wandering-buzzard-d93f84@quoll>
+References: <20261212074132.3139145-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -60,88 +60,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212092523.2751465-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212074132.3139145-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:25:23 +0800, Hao Jiang wrote:
-> rzv2h_ivc_remove() tears the device down without freeing the interrupt
-> requested by rzv2h_ivc_runtime_resume().  The handler is normally
-> released by rzv2h_ivc_runtime_suspend(), which runs from an autosuspend
-> or from the runtime PM cleanup registered with devm_pm_runtime_enable().
-> That cleanup is pm_runtime_disable_action(): it first calls
-> pm_runtime_dont_use_autosuspend(), which goes through update_autosuspend()
-> -> rpm_idle() -> rpm_suspend() and can therefore power the device down
-> synchronously, and only then calls pm_runtime_disable().  Since
-> pm_runtime_autosuspend_expiration() returns 0 once use_autosuspend has
-> been cleared, that path enters rzv2h_ivc_runtime_suspend() and releases
-> the IRQ after remove() has returned.  It does so only while the device
-> has no runtime PM usage references left, however.
+On Sat, 12 Dec 2026 15:41:31 +0800, Yuanfu Xie wrote:
+> hdmirx_probe() publishes the video device with video_register_device()
+> and only then calls hdmirx_register_cec(), which is the sole writer of
+> hdmirx_dev->cec. In the window between the two, the device node is
+> already openable and VIDIOC_S_EDID reaches hdmirx_set_edid(), which
+> dereferences hdmirx_dev->cec->adap without a NULL check in both the
+> blocks == 0 branch (cec_phys_addr_invalidate()) and the blocks > 0
+> branch via hdmirx_write_edid_data() (cec_s_phys_addr_from_edid()).
+> hdmirx_dev is zero-initialized devm memory and ->cec stays NULL until
+> hdmirx_register_cec() assigns it, so the ioctl dereferences NULL and
+> oopses.
 > 
-> When the device is still in use at unbind time, for example while a V4L2
-> streaming call holds a pm_runtime_resume_and_get() reference, the usage
-> counter is non-zero and the devres rpm_idle() does not suspend.  remove()
-> then returns with the handler still registered, and the devres cleanup
-> that follows unmaps the MMIO region, frees the rzv2h_ivc structure and
-> clears the device drvdata, leaving the IRQ action pointing at a detached
-> device.
+>   BUG: KASAN: null-ptr-deref in hdmirx_set_edid+0x14f/0x280 [synopsys_hdmirx]
+>   Read of size 8 at addr 0000000000000020 by task s_edid/95
+>   Call Trace:
+>    hdmirx_set_edid+0x14f/0x280 [synopsys_hdmirx]
+>    __video_do_ioctl+0x317/0x650
+>    video_usercopy+0x3a2/0xa00
+>    v4l2_ioctl+0xd6/0xf0
 > 
-> An interrupt delivered in that window enters rzv2h_ivc_isr() with the
-> device pointer as context.  dev_get_drvdata() then returns NULL and the
-> first statement of the handler, guard(spinlock)(&ivc->spinlock),
-> dereferences a NULL-plus-offset address.
+> Move hdmirx_register_cec() before hdmirx_register_stream_vdev() so the
+> CEC adapter exists before the device node becomes visible, and rename
+> the error label so the CEC adapter is unregistered on the failure path.
 > 
-> The fault below was reproduced on Linux 7.4-rc6 (292ac9b693fa) and on
-> current mainline (07aa4b02beee) with the unmodified rzv2h-ivc module.
-> 
-> Release the IRQ in rzv2h_ivc_remove() before the video device and the
-> subdevice are destroyed, exactly once, and serialize the release
-> against the runtime PM callbacks: they can run concurrently with
-> remove() and both paths call free_irq().
-> 
-> Track with ivc->irq_requested whether the handler is currently
-> registered, and protect that state with a dedicated mutex.  It is set
-> after request_irq() succeeds in rzv2h_ivc_runtime_resume() and cleared
-> after every free_irq().  remove() and rzv2h_ivc_runtime_suspend()
-> release the handler through the same helper under that mutex, so
-> whichever path runs first frees it and the other one leaves it alone.
-> remove() sets ivc->removing under the mutex before it drops the
-> handler, and rzv2h_ivc_runtime_resume() returns early instead of
-> requesting the IRQ again once removing is set.  The runtime PM cleanup
-> can still power the device down afterwards, and free_irq() also waits
-> for a running handler.
-> 
-> Fixes: f0b3984d821b ("media: platform: Add Renesas Input Video Control block driver")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> Fixes: 7b59b132ad43 ("media: platform: synopsys: Add support for HDMI input driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y,
-> CONFIG_DEBUG_SHIRQ=y and CONFIG_PROVE_LOCKING=y.  Without the patch the
-> fault reproduces in 3/3 runs.  With the patch it does not appear in 2/2
-> runs of the original unbind-while-in-use reproduction, in 2/2 runs of a
-> variant that runtime-suspends the device before unbinding, in 1/1 run of
-> a variant that pins the device suspended with runtime PM disabled, nor
-> in 10/10 cycles of a bind/unbind stress test that races a concurrent
-> runtime_suspend() against remove().  No attempt to release the IRQ twice
-> is logged, and the driver's line is gone from /proc/interrupts after
-> unbind.  The change applies unchanged to current mainline
-> (07aa4b02beee), where the driver is identical.  A reproducer is
-> available privately on request.
 > 
-> [   10.964660] Oops: general protection fault, probably for non-canonical address 0xdffffc00000001ac: 0000 [#1] SMP KASAN NOPTI
-> [   10.969754] KASAN: null-ptr-deref in range [0x0000000000000d60-0x0000000000000d67]
-> [   10.988864] Call Trace:
-> [   10.989536]  __kasan_check_byte+0x14/0x50
-> [   10.990129]  lock_acquire+0x106/0x2f0
-> [   10.990622]  _raw_spin_lock+0x2c/0x40
-> [   10.991513]  rzv2h_ivc_isr+0x26/0x70 [rzv2h_ivc]
-> [   10.992548]  __handle_irq_event_percpu+0x110/0x430
-> [   10.993521]  handle_irq_event+0x54/0xc0
-> [   10.993915]  handle_simple_irq+0xda/0x100
-> [   10.994711]  generic_handle_irq_safe+0x47/0x60
+> Tested on Linux 7.4-rc6 in an x86_64 QEMU stub environment (DT plus fake
+> clock/reset/gpio/irq plumbing) that reaches the probe registration path;
+> the race window was widened by delaying the return of
+> __video_register_device() with a kretprobe for 3 s. The unwidened
+> race is untested. Unpatched, a VIDIOC_S_EDID ioctl inside the window
+> null-derefs in hdmirx_set_edid() 4/4 (one of the four logs ends
+> early after the oops); with this patch the same ioctl returns 0 1/1.
+> On torvalds/master b83b037f934ea2bc the patch was only applied and
+> checkpatch-checked, not run. A reproducer is available privately on
+> request.
+>  .../media/platform/synopsys/hdmirx/snps_hdmirx.c   | 14 +++++++-------
+>  1 file changed, 7 insertions(+), 7 deletions(-)
 > 
->  drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c | 38 ++++++++++++++++++++++--
->  drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc.h     |  3 ++
->  2 files changed, 39 insertions(+), 2 deletions(-)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
