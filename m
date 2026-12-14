@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239282;
-	b=0cswB/bUnguAbzwE3Hy8tZO4DrcHGRKqe0aHcFchEh+PNqAfRCAVIIScPpIxvixXKxIE
-	 Vw6+dtcouwvyy/UNB6DiP4vg0w+gxIatqJr5oodl/yBL7a0CKJCpvOGwV1lnkAMIAmvRP
-	 dXg0YAPWq9vus298Myfuur0xDmpLI4/tLb/lyTM+v6fV303G39Ky61g4rcb7ifpYAUHLo
-	 e4GSrAyN2WNZUe1gJwJ8AWBPSRqaeXos9/nVQXqfMNz8powgSUyHHlbwF+SoU+jgosgWt
-	 lR5/5aBAnRtkEW3yZxpF9gAD1PJ6bYLMmB7T/PNblbW08cT35GIm+sbzccrMw0hsLeA==
+	t=1797239283;
+	b=ad52zEbZ+3kpKbZudzC57T6sSo0rjTcbP9+5ppq4nbSM3RSKnGkhledPj1YEeRqBgfPR
+	 AyZEhnVjEb/P8G0YjOI6W01Wehn9OUjs7coTCrTm0NL5KN6kPmrnuJaq7ILXbWIl4ck6m
+	 UGVjgurp/G+OUZx5bhTn42s/vtssknN6KbAZAaGcMBzPjlpUah6EBbv2Cy/BhQVSQi/tn
+	 dhv3Tp9AvT+R8+feV3f1OnVfgGBhQRrrKha1btPLuiGVAZbMt3m6OrqFWCYacJnrT/iHF
+	 oo0e1tFE/KFxhZFQBw3uEOjTujdIIQzUYJq7nn6gu8U6WILcqm/oI9xkau7vs2AOPLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239283;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/ppaFpofdQ4sltB+thk0Gt8o/J778UuByWlv1tPYugQ=;
-	b=hp/RK29wviHlF8bUOGTVEUOd8uMabUQACi+Nk4rbS2jKEx0cSdiMY7a7pJG5QfpZKDmq
-	 dolGqLA+5WLFHMGNR25b4J96R879GAKQJ1/fBKFssVVP6D6pRGxu3jEOBBRxEiEC4lYqe
-	 w6nLqMA08SJ5HuCH8Xh6sxUK1Z13C2Hmdd0k+po1HkpgPQ0eraxWcN7sVUATNwBWYvleV
-	 3h7ce/X1NTB8dsdSue8uNpbYLVS2kJJ4tKlPpyLMZMmFmYsyG1yswL5DAZa/NT1rECu3O
-	 I0UWuW5iRD+mBq//Lhlg5xC7cACDw8y9uJeiW24AeoEL8GABCnibRHsL3DAP0rjFeWA==
+	bh=3r/MGNAlHJ2rNjiFautQwz8qDoA6elT2xoRwr7HsG+M=;
+	b=lumGi44jpWSNTl6ltGFQpPU93nH3V3Ef/VkKxGFw0c3aAA0Z9ZYhEaxWY+3TOoKjFwPc
+	 k1Sk94GEqpLeYOKAeyiJ40guEqY3+Lcef1ztE4tNdHSZexPZ/B9XIEC8mvmP03jfnr7Mo
+	 edVFSV+78oaU+0weXKE/f5JQ3NlNvbHLyKT3qfUusSEuzgeoWOJJGkMq9hb57SvX1czWJ
+	 4b0eitHaoc0b9/c7/4ODUq/EdyNCZfUwNTvBcaP4cRLlsyZB4HMjmbFLJY7Ke/YYIulL7
+	 am3+rS1OH2IWccL0y/0bpb0E0TK2wqRzQDJVSmahjDBOxUonU/PYuHaW79HenTggz6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ul0bKsXW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iOl7xHiK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0481607238C;
-	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD0E460A2630;
+	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ul0bKsXW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 030921F01823;
-	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iOl7xHiK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0962B1F01D62;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239282;
-	bh=/ppaFpofdQ4sltB+thk0Gt8o/J778UuByWlv1tPYugQ=;
+	s=k20260515; t=1797239283;
+	bh=3r/MGNAlHJ2rNjiFautQwz8qDoA6elT2xoRwr7HsG+M=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ul0bKsXWAkT6jn83wtZqAbM3Liqiio8fsHLR4M6Q4UgTq1cSQLNB325BtEEZWkh+C
-	 jDQtQ8acEPtv7VhDudNMUtpKr352GpZq13xScDF0K3Yx1+VtNtiXKoEJJdUsoUp7Nk
-	 /Vx6pIpogKz08BjcOAYliKbYdh8Frxs/LS47IhXXpQ/DxhrIGUmSG41dyn71Fv/Tlt
-	 0ljog1olk725O4FWqc849pvFOojgv2VeQLkjax8dZQ+4wovouMbt5XW1GWMG0CX5kS
-	 pcl7vc6c6mDkWCiEMZJcL8fVQ2mTZ/7o7ZeTuD5W0yijMTbVGnHqvKZjBl4sceLwaQ
-	 hIW6opayPNQOg==
-Date: Mon, 14 Dec 2026 10:07:59 +0100
+	b=iOl7xHiK8pv7F2g22EjDDDwr23yqlbpt5n1FaS05Et0yss/ci0v2rdbOVUg6Itt0A
+	 elfMMeAZLqNmkp2x0Sb+luObr2joT6TBJz98yNbYbBDLOxS+/8NIOyfx8abEQrxHYb
+	 RCHvZzQ0bCrT7Ey0qlGl4aTT/T86bPHbr90IBVJiP7b0w3LAni7/XWCrYkBsYMMEoC
+	 O3SqI0Lq18UPDYKea/+be0Zwid0kVeAyDyn88okP4Z43WQdmFj+OJKWBQCKcmcvL/y
+	 MbBXheEpg5VqxlvCCz/Yu56JGd5VOPEplKnIO7n91hbrk9Z3b9Ay7Hr9AS8WbwjJgt
+	 mZAKdofmnPKBw==
+Date: Mon, 14 Dec 2026 10:08:01 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: kernel@collabora.com, linux-media@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, mchehab@kernel.org, dmitry.osipenko@collabora.com, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH] media: synopsys: hdmirx: register CEC before the video
- device
-Message-ID: <20261214-groovy-wandering-buzzard-d93f84@quoll>
-References: <20261212074132.3139145-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Magnus Damm <magnus.damm@gmail.com>, 
+	Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	linux-media@vger.kernel.org, Geert Uytterhoeven <geert+renesas@glider.be>, 
+	Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>, stable@vger.kernel.org, linux-renesas-soc@vger.kernel.org
+Subject: Re: [PATCH] media: rcar-isp: set driver data before video device
+ registration
+Message-ID: <20261214-stylish-hoatzin-of-penetration-f8e4b1@quoll>
+References: <20261212043833.2932630-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -60,50 +62,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212074132.3139145-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212043833.2932630-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 15:41:31 +0800, Yuanfu Xie wrote:
-> hdmirx_probe() publishes the video device with video_register_device()
-> and only then calls hdmirx_register_cec(), which is the sole writer of
-> hdmirx_dev->cec. In the window between the two, the device node is
-> already openable and VIDIOC_S_EDID reaches hdmirx_set_edid(), which
-> dereferences hdmirx_dev->cec->adap without a NULL check in both the
-> blocks == 0 branch (cec_phys_addr_invalidate()) and the blocks > 0
-> branch via hdmirx_write_edid_data() (cec_s_phys_addr_from_edid()).
-> hdmirx_dev is zero-initialized devm memory and ->cec stays NULL until
-> hdmirx_register_cec() assigns it, so the ioctl dereferences NULL and
-> oopses.
+On Sat, 12 Dec 2026 12:38:32 +0800, Yuanfu Xie wrote:
+> risp_core_io_create() calls video_set_drvdata() only after
+> video_register_device() has returned. The device node becomes usable
+> for open() inside __video_register_device(), as soon as the
+> V4L2_FL_REGISTERED flag is set and videodev_lock is dropped, which
+> happens before control returns to the caller. An open() arriving in
+> that window makes risp_io_open() obtain a NULL driver data from
+> video_drvdata() and pass it to mutex_lock_interruptible(&io->lock),
+> causing a NULL pointer dereference.
 > 
->   BUG: KASAN: null-ptr-deref in hdmirx_set_edid+0x14f/0x280 [synopsys_hdmirx]
->   Read of size 8 at addr 0000000000000020 by task s_edid/95
->   Call Trace:
->    hdmirx_set_edid+0x14f/0x280 [synopsys_hdmirx]
->    __video_do_ioctl+0x317/0x650
->    video_usercopy+0x3a2/0xa00
->    v4l2_ioctl+0xd6/0xf0
+> Trace from a v7.3 KASAN kernel with the unmodified module; the
+> registration-to-drvdata window was held open by a test module so an
+> open() could land in it:
 > 
-> Move hdmirx_register_cec() before hdmirx_register_stream_vdev() so the
-> CEC adapter exists before the device node becomes visible, and rename
-> the error label so the CEC adapter is unregistered on the failure path.
+>  BUG: KASAN: null-ptr-deref in __mutex_lock+0x109/0x1500
+>  Read of size 8 at addr 0000000000000060 by task cat/87
+>  CPU: 1 UID: 0 PID: 87 Comm: cat Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>  Call Trace:
+>   <TASK>
+>   __mutex_lock+0x109/0x1500
+>   risp_io_open+0x3c/0xb0 [rcar_isp]
+>   v4l2_open+0x11a/0x250
+>   chrdev_open+0x159/0x370
+>   do_dentry_open+0x253/0x850
+>   vfs_open+0x5a/0x1b0
+>   do_file_open+0x17c/0x2a0
+>   </TASK>
+>  BUG: kernel NULL pointer dereference, address: 0000000000000060
+>  Oops: 0000 [#1] SMP KASAN NOPTI
 > 
-> Fixes: 7b59b132ad43 ("media: platform: synopsys: Add support for HDMI input driver")
+> 0x60 is the mutex magic word of &NULL->lock: io is NULL and lock sits at
+> offset 8 of struct rcar_isp_core_io.  On a kernel without KASAN the same
+> read faults and the opening task is killed by the Oops.
+> 
+> Move video_set_drvdata() before video_register_device(). The value only
+> depends on the io argument and fields initialised earlier in the
+> function, so it is ready at that point. If video_register_device()
+> fails, the stale driver data is not consumed: risp_core_io_destroy()
+> returns early for devices that were never registered.
+> 
+> Fixes: 2151350f60d1 ("media: rcar-isp: Add support for ISPCORE")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
+> Tested on a v7.3 QEMU guest with KASAN and lockdep, running the module
+> built from the unmodified driver source: an open() landing in the
+> registration-to-drvdata window (held open by a test module, as described
+> above) reported the trace above in 4/4 runs; with this patch applied the
+> same trigger produced no report in the negative-control run.  Builds
+> with W=1 and with default options before and after the patch with no new
+> warnings.  The patch applies to torvalds/master b83b037f934ea2bc
+> (git am) and checkpatch.pl reports no issues there beyond the missing
+> Signed-off-by, which the sender adds before sending.
 > 
-> Tested on Linux 7.4-rc6 in an x86_64 QEMU stub environment (DT plus fake
-> clock/reset/gpio/irq plumbing) that reaches the probe registration path;
-> the race window was widened by delaying the return of
-> __video_register_device() with a kretprobe for 3 s. The unwidened
-> race is untested. Unpatched, a VIDIOC_S_EDID ioctl inside the window
-> null-derefs in hdmirx_set_edid() 4/4 (one of the four logs ends
-> early after the oops); with this patch the same ioctl returns 0 1/1.
-> On torvalds/master b83b037f934ea2bc the patch was only applied and
-> checkpatch-checked, not run. A reproducer is available privately on
-> request.
->  .../media/platform/synopsys/hdmirx/snps_hdmirx.c   | 14 +++++++-------
->  1 file changed, 7 insertions(+), 7 deletions(-)
+> A reproducer is available privately on request.
+>  drivers/media/platform/renesas/rcar-isp/core-io.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
