@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239284;
-	b=xuMWBxtrzqLMYz3zm5pRJgZfeGz8J0YJwy5oDlxV19HUNP4N4Wew2LBk0NyveY/F4bhX
-	 gHM38rbHOWRj8AFk45NHHu+p8RJ01TpBx9B+gYpzWafwW3D/yuzwDUApMsf9Im0p+aBr0
-	 VM4eJZOR/oXaKGUgk1pU+38af/8eGBMQEMsZJVf7/qovE85FI9MXoLdrl2T6uPOkZQs4U
-	 piBGZwyaEZoy8RZ8bSCe8rJTZxFjwdzF82GVu4fcgVy6m6dw01UpTrf7CCv5iMjkgA5P/
-	 d8++Tx1NLV9Rl4H+Z2+xiy7YsdGmnvAmUfi6WBGZ3SH6PigdKc/3LzsvvczHp+1wk5g==
+	t=1797239286;
+	b=W7Bx5ivAK1jS70eP3JxuAeB+XcztPVHGIsjJHIFkUrDA3UAFNMi59iCp3cppv4shxB/C
+	 C+H0rlrHrXBIs1d3Zk6jy9XgWWX1LvfPn0ffmZcBxGkjMZgkh0DOcuajODtIk2pAuoz65
+	 yTZU1tHl9EkRHjjGH7dfrOeCiOAhrrtaYVo2+A9kpgS5HVGUrEdJc4aAPO7iUElDDRGyw
+	 ZgHjvrZGf7mirpT9MK5pgdRVw1dc7A9AtzXCCq3js/1kWqS7NCRhtsNrVwxFNmJo/lfnN
+	 gqxR1r/rhihz+XaF/cb1tBgHP0i2TVotLvWC9qxPYx5TIBKGsKJCjQnyF45qOErUt/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239286;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MnMebi42bLzzUgDZbI6jsVgjA/4go0uc0nvUjyZoFHs=;
-	b=ZBpVQdkFBvVJoI4l7ApipZBPOdOXKgPzTcyWZsOIQ76YeD612Upw7uifSOTSG0H9c/gd
-	 xGTbTEKVeR9bznq8t6q/5DdQKoLJbDIkDP9jZETeeqksxAMkdHrdtvz0FBr+Y2/AnzWKU
-	 7kso+MCRuMWgcfZ1a5Q4BmTl+FJzmCclfsa6V/75ZJO7ItDOV0sBsMHmNto2f6zVlpR3M
-	 DJu/g3qb3FkBXWuFI3/mksyxjYXDfn/SX+eZJW/2mFASSen+tIDwf+V7F/fiYGo3AQ4x1
-	 M4DqQZhAxzB7PwdKo5WcaRV4WRC6NHtschSpwKLznBYNyDQT9zoXuINa2SldcwfYm1g==
+	bh=mCBhiyjy33YYTREn0w29yw9v39+4tHC5kzVNpVTHxDA=;
+	b=0a4UzN3C19JenA1w+9Gc4H3xJTP7yFRmwUMMzECRgU1otuB/WMCs0Nkbo/TqHmk2ovpr
+	 UB6yRCMVkHiHdcMijxwEyOWJgccp31auenAXi6P5xIVnAwpzswU5Dg4CW1UyyUDhj4V6x
+	 ZOFxu4vB++rLFN99+a4pqBm5tc5VzQzWbG7fg3m7qTq+XIKFllzkQDyUsKrKZlVwtMWYi
+	 ihupXwszW+w5wzYpOna8BZ0epAYshYSz/aqsX+uInaJLiRDpkK6ZZwZqoeX0X/Z5BqcLT
+	 uX5idkVW6024d1Dz9scRQFWzqj6zqIgLmCz9Azj995eb1c9pa0jiKTJ4YzBwcjNJlkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I89Xrtx0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=If9u01DJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD526073948;
-	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E40A560A3821;
+	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I89Xrtx0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6991C1F0283E;
-	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=If9u01DJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 250281F02813;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239284;
-	bh=MnMebi42bLzzUgDZbI6jsVgjA/4go0uc0nvUjyZoFHs=;
+	s=k20260515; t=1797239285;
+	bh=mCBhiyjy33YYTREn0w29yw9v39+4tHC5kzVNpVTHxDA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=I89Xrtx091ZdmxP6zXIiBeJGJEX/CZdIos4FtXY9aZOYr9/HNwL3PNTPHESfoUhBO
-	 6xrkzzxYyefh6MlMSomMR4RHvGq8ilcbCeDki2FbrAOrVqCREmgDJ2eQcwJQ0WQlEr
-	 8ySt81sElkHcHaXOk1dxVgyhxlrX5dTAXUHf3NlwPcbY42v+Je2O0c47U7CtHk5BAe
-	 azzx7z6yTLfIBbDmy02jLVGs0e0ydRG6h/iYr0mMowDiFNfWTfN5CcZgRF4Ch6IV6T
-	 TE09h0/b5NBz1ipAk6TIEj1coPvF/SUuAsvhNVuV3YhaNd0voK4mrXh1TjuN7DX6AJ
-	 qrbgOInYDUJ4g==
-Date: Mon, 14 Dec 2026 10:08:01 +0100
+	b=If9u01DJOycXgGz5a62ZU1QbQr2pLvO3ba3M3P4gnx0jPlZ0yNyiP3/M+X0P4zNnV
+	 WxC1fOo3gYxy1UszT2I8wOHgSZpOwMmhX694dcvxvtpTPECFiAqbtLSCo5/TWrvtWM
+	 OqjpGbvAHHdDaWnE7PuaOUQFF+lfqKoCHrzJk5Le4OjggyENHagdtffDy1SbuGoELv
+	 ddOMxrSrjOUgRJBjDGVd+n7FG0J/VbearEGN15aa7xO4H/zEfd6RiPBTI/In1WkSjY
+	 lrADBQPzYk8Dw9pYThlrK3IgtVLBHR1UAlhe9OZdU1PJjXlh1CLTjJbRDKX/sJ7FXD
+	 UNtIlr7TwPmbg==
+Date: Mon, 14 Dec 2026 10:08:03 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Yemike Abhilash Chandra <y-abhilashchandra@ti.com>, 
-	linux-media@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] media: ti: vpe: request IRQ after the slice is
- initialized
-Message-ID: <20261214-zippy-powerful-bull-4e3abf@quoll>
-References: <20261212035030.2885262-1-yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org, linux-tegra@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, Dmitry Osipenko <digetx@gmail.com>, 
+	Jonathan Hunter <jonathanh@nvidia.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Thierry Reding <thierry.reding@kernel.org>
+Subject: Re: [PATCH] media: tegra-vde: init m2m before registering the video
+ device
+Message-ID: <20261214-kind-bonobo-from-ganymede-9ec170@quoll>
+References: <20261211152409.1718101-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -60,87 +61,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212035030.2885262-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211152409.1718101-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 11:50:29 +0800, Yuanfu Xie wrote:
-> vip_probe_slice() registers vip_irq() with devm_request_irq() before it
-> fills in the slice data that the handler reads:
+On Fri, 11 Dec 2026 23:24:08 +0800, Yuanfu Xie wrote:
+> tegra_vde_v4l2_init() publishes /dev/videoN with video_register_device()
+> before vde->m2m is initialized by v4l2_m2m_init().  A user can open the
+> new device node in that window.
 > 
-> 	ret = devm_request_irq(&pdev->dev, dev->irq, vip_irq, 0, ...)  :3502
-> 	...
-> 	dev->shared = shared;                                          :3515
-> 	vip_top_reset(dev);                                            :3518
-> 	dev->parser = parser;                                          :3530
+> tegra_open() calls v4l2_m2m_ctx_init(ctx->vde->m2m, ...) with m2m_dev ==
+> NULL; v4l2_m2m_ctx_init() only stores the pointer and does not dereference
+> it, so the open succeeds.  When the file is released, tegra_release() ->
+> v4l2_m2m_ctx_release() -> v4l2_m2m_cancel_job() takes
+> m2m_ctx->m2m_dev->job_spinlock, dereferencing the NULL pointer.
 > 
-> The IRQ is requested without IRQF_NO_AUTOEN, so __setup_irq() starts it
-> and the handler can run on another CPU as soon as devm_request_irq()
-> returns.  vip_irq() only checks dev->shared (:1189), which is set at
-> :3515, so between :3515 and :3530 the handler passes that check while
-> dev->parser is still NULL.  If the slice status register has the parser
-> interrupt bit set, vip_irq() calls handle_parser_irqs() (:1203), which
-> does reg_read(parser, VIP_PARSER_FIQ_STATUS) at :1090 and dereferences
-> the NULL dev->parser:
+> Move v4l2_m2m_init() before the media/v4l2/video device registration and
+> release the m2m device on the error paths that now sit after it.
 > 
->  BUG: KASAN: null-ptr-deref in vip_irq+0x239/0xe80 [ti_vip]
->  Read of size 8 at addr 0000000000000000 by task vip_irq_fire/80
+> Trace (v7.3, opening and closing /dev/video0 during the window):
 > 
+>  BUG: KASAN: null-ptr-deref in range [0x230-0x237]
+>  Oops: general protection fault, probably for non-canonical address
+>  RIP: 0010:kasan_byte_accessible+0x15/0x30
 >  Call Trace:
 >   <TASK>
->   vip_irq+0x239/0xe80 [ti_vip]
->   __handle_irq_event_percpu+0x115/0x430
->   handle_irq_event+0x59/0xc0
+>   __kasan_check_byte
+>   lock_acquire
+>   _raw_spin_lock_irqsave
+>   v4l2_m2m_cancel_job
+>   v4l2_m2m_ctx_release
+>   tegra_release
+>   v4l2_release
+>   __fput
+>   __x64_sys_close
 >   </TASK>
 > 
-> Nothing in vip_probe_slice() disables the slice interrupt source or
-> clears its status word, so the handler sees whatever the reset default or
-> the bootloader left enabled and pending.  A parser interrupt that is both
-> pending and enabled when devm_request_irq() returns is delivered to the
-> handler inside the window above.
-> 
-> Request the IRQ at the end of vip_probe_slice(), after the parser,
-> scaler and CSC blocks of the slice have been allocated and published, so
-> that the handler cannot run before those are set and the 200-250 us wait
-> in vip_top_reset() no longer overlaps a live handler.  dev->ports[] is
-> filled later, from vip_probe_complete() through alloc_port(), and is not
-> covered by this change.  Earlier allocation failures now happen before
-> the IRQ exists, so probe has nothing extra to unwind; a failing
-> devm_request_irq() returns the error and the driver core releases the
-> devres allocations as before.
-> 
-> Line numbers above are v7.3 line numbers; the same statements sit at the
-> same line numbers on master b3b75d4f18c4.
-> 
-> Fixes: fc2873aa4a21 ("media: ti: vpe: Add the VIP driver")
+> Fixes: 24d5d2bafb46 ("media: staging: tegra-vde: Support V4L stateless video decoder API")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
-> ti-vip.ko built out of tree from the unmodified v7.3 sources.  The device
-> is synthetic: a reserved MMIO page (memmap=64K$0x10000000) holding the
-> VIP PID and a latched parser status bit, two virtual IRQs from
-> irq_alloc_descs(), and a CPU1 kthread raising the slice-0 IRQ through
-> generic_handle_irq().  The stub never writes VIP_INT0_ENABLE0, so the
-> line stands for a source that is both pending and enabled.  The
-> unmodified module produced the report above in 4/4 runs.
+>  drivers/media/platform/nvidia/tegra-vde/v4l2.c | 18 ++++++++++--------
+>  1 file changed, 10 insertions(+), 8 deletions(-)
+> Tested on Linux v7.3 (KASAN+LOCKDEP debug build) with a kick module that
+> calls the unmodified tegra_vde_v4l2_init() and opens/closes /dev/video0 while
+> video_register_device() has returned but v4l2_m2m_init() has not run yet:
+> before this change the close crashes in v4l2_m2m_cancel_job() (KASAN
+> null-ptr-deref), after it the same sequence completes with no report (3/3).
+> Builds with zero new warnings (default and W=1); checkpatch --strict is clean.
 > 
-> Those runs also loaded a 2000 ms kretprobe (max_hits=2) on
-> usleep_range_state().  Hit #1 is the return of its call in
-> vip_top_vpdma_reset() (vip.c:524), before any slice is probed; hit #2 is
-> the return of its call in vip_top_reset() (vip.c:502) inside the window.
-> In all four runs the report came after hit #1 resumed and before hit #2
-> fired, i.e. from the natural 200-250 us wait with no stall active; no run
-> without kprobe_widen.ko was made.
-> 
-> With this patch applied, the same test ran the full IRQ storm with no
-> report in 1/1 run, and hit #2 did fire and stall the rest of the window.
-> Both builds are warning-free with W=1.  On master b3b75d4f18c4 the patch
-> applies cleanly and checkpatch --strict reports nothing for the diff.
-> 
-> A reproducer is available privately on request.
-> 
->  drivers/media/platform/ti/vpe/vip.c | 10 +++++-----
->  1 file changed, 5 insertions(+), 5 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
