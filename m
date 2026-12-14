@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239282;
-	b=nubBWmAaHKH+3ca/SRHhkD4dhI42x90VFXr6HCA8Oxavdov7SiJpJ9hJ9Fk+folrdj+K
-	 bFU5X1xCUCTb0edJ3oYne88ZG/yHCWSe88vkI8n+6iJ6sFFA0jqfXmOaacVFV3E3GZn0M
-	 4DfAksvSk0FxlwMzXD70jInpr20XeoG1QG1X1uN0mdj6TmU9meaI8MetuaT5d+R38MWtX
-	 k0dl7xFzOup+gDahcygvg6U8YsTAHgtZd2mAK84uibKg4/mces0R80/QaC23aWfAAJF8v
-	 U8Vw1B1JV9CGH6ggNBO9549FdiQMKfcYZfSb/uPlf5cHAoH4RygIGECnERbGMfJXaRw==
+	b=l4VrpzYf1xbndd5hu+hEnNkqOtNylvRlkpJQv0nMfjqPZGGA5YohcaH6JmoofT1V+PNY
+	 LkdmhJ9l4VrP7PEascdAdW0G6wNvRAy0NBaRGTGF+I6nbFJaVL2+J7/TgmrGCn/zmjLw6
+	 30F8ocTz0mZIQZp2wodo1sVGW20AExXru3G/TX5BaPFQa/MQvmINFSEGzRKbpJgEGGVtx
+	 GJjdjpka6IkY7MkZr+Luww2vOfhMOdYtOrO2z3B0CN0+yagHoPV8r3WHFLSwYCA0847Ik
+	 h+IhTSBVSZUxPC/wO+tUZ871h9OWP4a2l5+DN7DIQZzkwQ7Sv9BYQq0AYPI106mTNgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=aBjV6dxs/+P0GaXdVJH71UvKpIFeNUE96Ykt5xj2ZeQ=;
-	b=cTN1fcchBF+0HGomPQn0+ALQXlA6agm3YZmoZ+HqUPNzHCJROrd5++H76c3TM4J3cuCe
-	 cPh/I1XjWZvQpez3cDedroQWRsXV19wryaej8Uewe3vAFJBzK6n8iOtTONfWJJT9eucrV
-	 NWKENkwEPpk68QizFFz+1eroQvFi4MJdq+TZ4ztqP42hiLF2djWJhZs/TIg4wo/Smm5l3
-	 flFBT6HGee/OgpSc0AbdvyNdsYoSt9QEY+BC0beK2py9eTOoA/lMINhT+gSJn0GnT7CBm
-	 0pbBD6lgxrpVwHVu+b8u2LdMWx6kDWPG/Qui3l+3t9p+d2T8xxFiH5flisxgjfRhxTw==
+	bh=rhSKP8bGNxRwIZjuX1L3hAq5sK2xMTpzxQemi/6klBg=;
+	b=D9SmZ7f8lLcnnKTQBE6LUUJa8SBTAPkME+bqq0F5UnP75jqurlLxwXQF63MqCKBnwWoq
+	 qwfkwd56UH8IaqcGX7vdrtRJgHTzp1f24aECoQ2M8X9rMvtKjy4y2bcMN5GIIYU2KWMZ5
+	 5aNMjhU4ZLhq3Tt4sLcv3ziK5ta+0neHSyPWh43MFusdESJjGuGLhd68yK71STfMIveYO
+	 rUw4ijB88udbUkjMJrQ2eEFzf1FBpvnf24jmeC3cn1RE43avHmRSBaannCOJbuCXkegmi
+	 0Cu4Q4vBFNMbTcN7KfoBnQClRBj7giiTIgJSB+20+QadCd4M53jpLmCrPNvZ4MnfhyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDMmhwRa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dc4AidbO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B780607188B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D36D607188E;
 	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDMmhwRa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A0901F0282B;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dc4AidbO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71C941F02812;
 	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239281;
-	bh=aBjV6dxs/+P0GaXdVJH71UvKpIFeNUE96Ykt5xj2ZeQ=;
+	s=k20260515; t=1797239282;
+	bh=rhSKP8bGNxRwIZjuX1L3hAq5sK2xMTpzxQemi/6klBg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UDMmhwRa2l+tquJThjKBuE0rvR73/Wth/9mO+zXzf7pL3HnUm/M25lg3VGnDvCu1b
-	 +SWBODsOpoIboswx7t3MS1ThIBxiPp2Mo+4rt+XflOZHqVnn8fvIevYy6maMyS4xtD
-	 t3A+YgCW7zUqJkYhCEgauSe7OVMJuBhSGIgqR6W+qw8k50LsA0ttgzNig1dAQptFfU
-	 LDzyWBsOkvz898YwZcBLYCi7rOyaWZXZpJIMUTvrbzDft0z0+eGeRrgjataB1ZguPl
-	 jEL/XN/6ClWG6ZtpMsJe6LCCtCLAaBaA/gU+yhwBbt0I13Wtd4prbxMlvlQDXqFCYV
-	 n3/iq/bYMuVoA==
+	b=Dc4AidbOuqwyRHyvOHbUuUWA9hTbcau6+jzwOYO4g4TtKe5nJtKXmE22Q16N6TMJr
+	 fFXvSrj17bo1aSPZO85x5wIqDHWjzCXEyCD6u77hS648cg+v1kXaoqQCdQDKX7rLP2
+	 8iIWdlm+y04N2voDBzjAzZoSpct39iUsBPBBT5JqY5ILQjJvPPG+D70LFyThvHJFcq
+	 sEXES3Yl4labKxjJurug1+aswUgtlYTzAhXRCqEjq6feDXFv4yxau9iJCg6E8x/xD1
+	 ZXWKJ4RRvy0zX2hARN/i+o4h1x5RFkk+2F5EQE551EFhr79i7qGURreO+ENDiwy63S
+	 UKQJqgRJCt8hQ==
 Date: Mon, 14 Dec 2026 10:07:59 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, 
-	Yemike Abhilash Chandra <y-abhilashchandra@ti.com>, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org
-Subject: Re: [PATCH] media: ti-cal: disable the IRQ before destroying the
- context
-Message-ID: <20261214-brawny-precise-locust-0beef7@quoll>
-References: <20261212092801.2752760-1-haojiang@stu.pku.edu.cn>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-stm32@st-md-mailman.stormreply.com, 
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, linux-arm-kernel@lists.infradead.org, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Subject: Re: [PATCH] media: stm32-dma2d: manage the m2m device lifetime with
+ devres
+Message-ID: <20261214-dramatic-ancient-bug-cac0d7@quoll>
+References: <20261212092733.2752538-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -60,78 +62,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212092801.2752760-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212092733.2752538-1-haojiang@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:28:01 +0800, Hao Jiang wrote:
-> cal_remove() frees the per-context structures with cal_ctx_destroy(),
-> which kfree()s each struct cal_ctx, while the interrupt handler
-> registered by devm_request_irq() in cal_probe() is still installed.
-> The handler's devres entry is only released by devres_release_all()
-> after cal_remove() returns, and cal_remove() itself never disables or
-> frees the IRQ.  If an interrupt arrives after the contexts have been
-> freed, cal_irq() walks cal->ctx[] and cal_irq_handle_wdma() dereferences
-> the freed context, so the kernel reads a freed slab object.
+On Sat, 12 Dec 2026 17:27:33 +0800, Hao Jiang wrote:
+> dma2d_remove() releases the mem2mem device before the video device is
+> unregistered and before the interrupt is freed. v4l2_m2m_release() frees
+> struct v4l2_m2m_dev, but /dev/videoN remains registered until the
+> following video_unregister_device() call, and the IRQ stays requested
+> until devres_release_all() runs after remove() returns.
 > 
-> A KASAN report in cal_irq() is included below.  It was reproduced on
-> 7.4-rc6 with CONFIG_KASAN=y when the platform device is unbound; the
-> freed field is ctx->v_fmt.fmt.pix.height, and the free stack points at
-> the cal_ctx_destroy() call in cal_remove().
+> A userspace open() that races with the removal still succeeds, and
+> dma2d_open() stores the freed m2m_dev pointer in the new context; the
+> matching close() then calls v4l2_m2m_cancel_job(), which takes
+> spin_lock_irqsave(&m2m_dev->job_spinlock) on freed memory. An interrupt
+> arriving in the same window makes dma2d_isr() call v4l2_m2m_job_finish()
+> on the freed m2m_dev as well.
 > 
-> Store the interrupt number in cal->irq in cal_probe() (the struct field
-> exists but was never assigned), then disable that IRQ in cal_remove() after
-> cal_media_unregister() and before the contexts are destroyed.  The driver
-> keeps using devm_request_irq(), so the action is still released by
-> devres_release_all() after cal_remove() returns.  disable_irq() keeps
-> cal_irq() from being invoked in the meantime and, when it actually disables
-> the line, waits for a handler that is already running (it calls
-> synchronize_irq() internally), so no separate synchronize_irq() call is
-> needed.  No cal_irq() call can then reach the contexts after they are freed,
-> and no explicit free_irq() is needed.  The error path in cal_probe()
-> destroys the contexts the same way and is reachable only after the IRQ has
-> been requested, so disable the IRQ there as well, before cal_ctx_destroy().
+> Fix this by tying the m2m device lifetime to the device lifetime instead
+> of releasing it by hand in the middle of teardown.  Create the m2m device
+> before requesting the interrupt and register v4l2_m2m_release() as a
+> devres action with devm_add_action_or_reset().  Devres actions are
+> released in reverse order of registration, so the interrupt is freed
+> before the m2m device, while video_unregister_device() in dma2d_remove()
+> runs even earlier and removes the video node before either is released;
+> v4l2_open() therefore rejects new opens with -ENODEV and no context can
+> reference the freed m2m_dev.  Delete the manual v4l2_m2m_release() from
+> dma2d_remove() and from the probe error paths.  An interrupt delivered
+> while the video device is being unregistered still sees a valid m2m_dev,
+> so no new race window is introduced.
 > 
-> Fixes: 9e67f24e4d90 ("media: ti-vpe: cal: fix ctx uninitialization")
+> Fixes: 002e8f0d5927 ("media: stm32-dma2d: STM32 DMA2D driver")
 > Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on 7.4-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
-> CONFIG_DEBUG_LOCK_ALLOC=y, CONFIG_LOCKDEP=y) with a stub platform
-> device that provides the MMIO windows, the clock, the interrupt and the
-> OF graph, and raises interrupts from another CPU while the driver is
-> unbound.  Without this patch 4 of 4 runs report a slab-use-after-free
-> in cal_irq() with the handler still being invoked after the contexts
-> were freed; with this version applied 55 interrupts are delivered into
-> the same teardown window in 1 run and none of them reports a
-> use-after-free.
-> 
-> The same report reproduces on current mainline (07aa4b02beee).
-> 
+> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y,
+> CONFIG_DEBUG_SHIRQ=y and CONFIG_DEBUG_OBJECTS=y: without the patch the
+> KASAN report below appears on 3/3 runs; with this patch applied to the
+> same kernel and the same workload the same unbind still reaches the
+> widened removal window, the racing open() is rejected because the video
+> device is already unregistered, and no report appears (1/1).  The
+> unpatched module was re-run with the same harness to confirm the trigger
+> still reproduces.  The driver and its v4l2-mem2mem dependency were built
+> from that tree.
 > A reproducer is available privately on request.
 > 
-> [   13.891082] BUG: KASAN: slab-use-after-free in cal_irq+0x2a1/0xc20 [ti_cal]
-> [   13.891116] Read of size 4 at addr ffff88800c2a897c by task reproducer/82
-> [   13.891141] CPU: 1 UID: 0 PID: 82 Comm: reproducer Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
-> [   13.891173] Call Trace:
-> [   13.891180]  <IRQ>
-> [   13.891342]  cal_irq+0x2a1/0xc20 [ti_cal]
-> [   13.891438]  __handle_irq_event_percpu+0x110/0x430
-> [   13.891458]  handle_irq_event+0x54/0xc0
-> [   13.891473]  handle_simple_irq+0xda/0x100
-> [   13.891502]  irq_work_single+0x94/0x110
-> [   13.892165] Allocated by task 81:
-> [   13.892221]  cal_ctx_create+0x2b/0xb0 [ti_cal]
-> [   13.892246]  cal_probe+0x600/0xa50 [ti_cal]
-> [   13.892510] Freed by task 91:
-> [   13.892563]  kfree+0x31f/0x500
-> [   13.892574]  cal_remove+0x172/0x2a0 [ti_cal]
-> [   13.892705] The buggy address belongs to the object at ffff88800c2a8000
-> [   13.892705]  which belongs to the cache kmalloc-4k of size 4096
-> [   13.892715] The buggy address is located 2428 bytes inside of
->              freed 4096-byte region [ffff88800c2a8000, ffff88800c2a9000)
+> [   11.947734] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+> [   11.947750] Read of size 1 at addr ffff88800c5f4a30 by task sh/73
+> [   11.947768] CPU: 1 UID: 0 PID: 73 Comm: sh Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
+> [   11.947785] Call Trace:
+> [   11.947796]  <TASK>
+> [   11.947976]  v4l2_m2m_cancel_job+0x97/0x320 [v4l2_mem2mem]
+> [   11.948080]  v4l2_m2m_ctx_release+0xd/0x30 [v4l2_mem2mem]
+> [   11.948119]  dma2d_release+0x5f/0xa0 [stm32_dma2d]
+> [   11.948133]  v4l2_release+0x12b/0x1a0
+> [   11.948147]  __fput+0x1f1/0x4b0
+> [   11.948190]  __x64_sys_close+0x50/0x90
+> [   11.948288] Allocated by task 83:
+> [   11.948327]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
+> [   11.948355]  dma2d_probe+0x349/0x4a0 [stm32_dma2d]
+> [   11.948491] Freed by task 91:
+> [   11.948526]  kfree+0x31f/0x500
+> [   11.948534]  dma2d_remove+0x4b/0xa0 [stm32_dma2d]
+> [   11.948609] The buggy address is located 560 bytes inside of
+> [   11.948609]  freed 1024-byte region [ffff88800c5f4800, ffff88800c5f4c00)
 > 
->  drivers/media/platform/ti/cal/cal.c |    7 +++++++
->  1 file changed, 7 insertions(+)
+>  drivers/media/platform/st/stm32/dma2d/dma2d.c | 28 +++++++++++++++++----------
+>  1 file changed, 18 insertions(+), 10 deletions(-)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
