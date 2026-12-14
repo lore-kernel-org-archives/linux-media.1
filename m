@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239282;
-	b=ZsQK362Gd2E3ZGqd7e2YSDl+neUneAiD66+XbbENeHuBlhee74zC1tmEtW65vAaSrrXd
-	 vAuarlCiOdrF8ST5KPXKIDi5m5Vp97PMdMb7OcG+/Gswr4ZQ/r11G/nQmSXq8zKnlgxqP
-	 A9klj/uz52O4+dgEs6bF7fYqxn4WxQN4ojdMpu1Cnhvn5Ll45JEf9T7VUKgAkBiwzlnIH
-	 QrOpZLFBw9anww1bMD5HycGr5yLzMnJl0/OLW5EwIdDlbgVQ7Gs3GhLGVuz4XhSbIuaTC
-	 rjm8suquWrb0jAw9zvEYUjCt0ZQOfc2On8hl4Hj2qV2DKtLC+K3eqKFN/IRnN6qmdbg==
+	b=UDj0I8XKBldEBhTfUPvcbbaaHCko0dr6AC6i2LetBCefxHIru0veWdQ+UmY5ZzD7Ev31
+	 Oj0AE9yfghJfLHkJZL3nMrCPGEP399GV8tPMEEEO873+nzWIsvaJTSQ4Ss4we8pZRtbAx
+	 7ESgbxyll0AKJkGLd2KhSnfzqL4sJkIqqSUctQy3Ih1U2W1RoR/Qq5+/tyzlNNgnUL9QD
+	 h6ruCuIno2Q8hBPGuLn+8e3NdOTsCuwG4SmN2XCaP6SOiekUQXBrialChS2K6grqoiGeU
+	 ZGGqVcmUDfgqckfr+XHwqpV2LlyRAl+ULENeA9OpNIRipEEhk9FQXUuqTD2tD8dxKTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=b32SDCNyTYxlPvdPmN0PdA7/d+jyRiUYpapj4cBvrWU=;
-	b=j1hGoKL0moKNRgAUHeYLXpKmOr3aOLOYzgNUmdX8hH6Am/IcBBIoJDAHYfi/mMD0LFuc
-	 1JaRLNMWeFcENzZpLxGEd7rqZColqGr3kheJCH2RGIGqDzG7njwTyTb97UA06Xko56Hha
-	 l2O9YHtY840a+eutXGtIamfxu8kzXA2OJuEv9dTrQaLjahJEIMyvTpLuFxTxOgNloN3gx
-	 PDmbxXLAPnX8EoCh01uG9SQs0xlLkDzPDI7qLkyg5oTVm5NDOu+pLBInzj5pRReeACEBa
-	 9Kr7dlpZllEEmqea27CNsL6ntud7UYPEBhoFYM4LEc0YTYkstcDmhlxH4fjY35uYk7g==
+	bh=H7NvCY5/pxNpTJSWlHpU/Rb23pDxL4By5dKCuOuvVLU=;
+	b=yufdWmWoaTdf4dctsXRcjVEyVfWqNGqcnk1f0k+VnlZUvqPHuZ4AruweLH0BVXQ2p1c0
+	 Nqvc13cmaoGbAyKByu18gNGeaGptj8h+eDPRBgyC/jmPOrG3OgFSRulw2VjFi4RNaXxoa
+	 g6IBZsGQnEh2tOYK0FdpnDJVRKQHlUznK/gINh9DjIB/gcxJZq1NWlRjU88zsL1QNulJu
+	 p6G93AChC+pPt8U/06aHoqWbxKEu7WnjAnQeTxBinIVglmZBVOEWLtqAw0tr7qBH2o+qZ
+	 hK/kBYxFA1CMAXx91VV4y+hmZrNd7Ym2M07puP5BI0Py9tN5Th7IM7KAX7xiefP894A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lmX5dCwj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=of2GmEJm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2DF860A2639;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D546072382;
 	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lmX5dCwj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27EB71F02821;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=of2GmEJm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E29121F02831;
 	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239282;
-	bh=b32SDCNyTYxlPvdPmN0PdA7/d+jyRiUYpapj4cBvrWU=;
+	bh=H7NvCY5/pxNpTJSWlHpU/Rb23pDxL4By5dKCuOuvVLU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lmX5dCwj/k9yk8//5mQWgXZCKpElTaN47D5C1tovPDFI4ahABLRHhadBX9TCs4buY
-	 6dcaXWbKmZRJNAu5kYyHNUcVnHNhmg25JrfxtkYyQkh6IbR/LskGIR2vv255ExmCQC
-	 bvRkxmIv/ca47qncANBsszuB48OptyakxZqic80HVwwn7PBQaJiJf5Z3fwW1Zn/07j
-	 6HIq5VdONcgwJHD6nTPtP9AKc/CL3cRq3Lr4vD6jLneWYOTT2R6BYEB3mRDe2ujiWP
-	 kgLYOIVi7jl/nf0KpVluj1rLWKrF2/hYWX9fRk6EK5PnNpSbuGIc3N/CsZfZ/zlgod
-	 TWcVhC4wpLdgw==
-Date: Mon, 14 Dec 2026 10:08:00 +0100
+	b=of2GmEJmquUf23zE//9HI/SHSmhtRxN25vZgbKYLOosXjdYCgxJue6C8WLfQC0gbF
+	 ZW1TIjJpHFaeLBelUudMgFNIVmYQsmdJUo4rpeSrpPoHVCIX8J4Og0Z0FHwH74vLNP
+	 zLLY+jeUSwvTG/nAn6pnirBMFM+a7KyRllJElC6rZN6sR+TD+pwxJkxqkXOFBKO8Al
+	 saubw5HXv/HydQ4cNy0fVAxNwylZ1w4+WpKGVwmfv/HywcpE+fwqHdKvFGRKBJQ9aA
+	 Dw1QkbD7miKoLjNLBrNamuw/yPgd8kNYc4ER3FaoLETN1Tjgsooz7SQ4DVqJ0/YRGt
+	 drFa4ClPnRXtg==
+Date: Mon, 14 Dec 2026 10:07:59 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Daniel Almeida <daniel.almeida@collabora.com>, 
-	linux-media@vger.kernel.org, stable@vger.kernel.org, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Subject: Re: [PATCH] media: visl: init bitstream state before
- video_register_device
-Message-ID: <20261214-whimsical-macaque-of-mastery-93bb5f@quoll>
-References: <20261212073901.3135279-1-yuanfuxie@stu.pku.edu.cn>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: linux-media@vger.kernel.org, 
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, linux-kernel@vger.kernel.org, 
+	Daniel Scally <dan.scally@ideasonboard.com>
+Subject: Re: [PATCH] media: rzv2h-ivc: free the IRQ in remove()
+Message-ID: <20261214-optimal-manatee-of-will-db2ecb@quoll>
+References: <20261212092523.2751465-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -60,92 +60,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212073901.3135279-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212092523.2751465-1-haojiang@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 15:39:00 +0800, Yuanfu Xie wrote:
-> visl_probe() publishes /dev/videoN with video_register_device()
-> (drivers/media/test-drivers/visl/visl-core.c:479) before the bitstream
-> tracing state is initialized.  INIT_LIST_HEAD(&dev->bitstream_blobs)
-> and mutex_init(&dev->bitstream_lock) only run later in
-> visl_debugfs_init() (visl-core.c:501, drivers/media/test-drivers/visl/
-> visl-debugfs.c:20-22), which visl_probe() calls after the device node
-> is already openable by userspace: __video_register_device() sets
-> V4L2_FL_REGISTERED (drivers/media/v4l2-core/v4l2-dev.c:1111) before it
-> returns, so a concurrent open() can reach visl_open() in that window.
+On Sat, 12 Dec 2026 17:25:23 +0800, Hao Jiang wrote:
+> rzv2h_ivc_remove() tears the device down without freeing the interrupt
+> requested by rzv2h_ivc_runtime_resume().  The handler is normally
+> released by rzv2h_ivc_runtime_suspend(), which runs from an autosuspend
+> or from the runtime PM cleanup registered with devm_pm_runtime_enable().
+> That cleanup is pm_runtime_disable_action(): it first calls
+> pm_runtime_dont_use_autosuspend(), which goes through update_autosuspend()
+> -> rpm_idle() -> rpm_suspend() and can therefore power the device down
+> synchronously, and only then calls pm_runtime_disable().  Since
+> pm_runtime_autosuspend_expiration() returns 0 once use_autosuspend has
+> been cleared, that path enters rzv2h_ivc_runtime_suspend() and releases
+> the IRQ after remove() has returned.  It does so only while the device
+> has no runtime PM usage references left, however.
 > 
-> With CONFIG_VISL_DEBUGFS=y, the module parameter
-> bitstream_trace_frame_start set to a value >= 0 and
-> bitstream_trace_nframes >= 1 (both default off: -1 and 0), debugfs
-> mounted, and a decode job started in that window so that
-> run.dst->sequence falls into [frame_start, frame_start + nframes)
-> (visl-dec.c:641-644), visl_trace_bitstream() locks the still-zero
-> bitstream_lock and lists onto the still-zero bitstream_blobs head:
+> When the device is still in use at unbind time, for example while a V4L2
+> streaming call holds a pm_runtime_resume_and_get() reference, the usage
+> counter is non-zero and the devres rpm_idle() does not suspend.  remove()
+> then returns with the handler still registered, and the devres cleanup
+> that follows unmaps the MMIO region, frees the rzv2h_ivc structure and
+> clears the device drvdata, leaving the IRQ action pointing at a detached
+> device.
 > 
->   mutex_lock(&ctx->dev->bitstream_lock);        (visl-debugfs.c:68)
->   list_add_tail(&blob->list, ...);              (visl-debugfs.c:69)
+> An interrupt delivered in that window enters rzv2h_ivc_isr() with the
+> device pointer as context.  dev_get_drvdata() then returns NULL and the
+> first statement of the handler, guard(spinlock)(&ivc->spinlock),
+> dereferences a NULL-plus-offset address.
 > 
-> Trace from a v7.3 KASAN + lockdep test kernel with the unmodified visl
-> module (QEMU x86_64; the window between video_register_device() and
-> visl_debugfs_init() was held open by a test module to make the race
-> deterministic):
+> The fault below was reproduced on Linux 7.4-rc6 (292ac9b693fa) and on
+> current mainline (07aa4b02beee) with the unmodified rzv2h-ivc module.
 > 
->   DEBUG_LOCKS_WARN_ON(lock->magic != lock)
->   WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xa42/0x1500, CPU#1: visl-run/87
->   Call Trace:
->    <TASK>
->    visl_trace_bitstream+0x1e5/0x2f0 [visl]
->    visl_device_run+0x8da/0x2760 [visl]
->    v4l2_m2m_ioctl_streamon+0x9d/0xb0 [v4l2_mem2mem]
->    __video_do_ioctl+0x317/0x650
->    </TASK>
->   list_add corruption. prev is NULL.
->   kernel BUG at lib/list_debug.c:25!
+> Release the IRQ in rzv2h_ivc_remove() before the video device and the
+> subdevice are destroyed, exactly once, and serialize the release
+> against the runtime PM callbacks: they can run concurrently with
+> remove() and both paths call free_irq().
 > 
-> With CONFIG_DEBUG_MUTEXES, CONFIG_DEBUG_LIST and
-> CONFIG_BUG_ON_DATA_CORRUPTION this is DEBUG_LOCKS_WARN_ON(lock->magic
-> != lock) followed by "list_add corruption. prev is NULL." (kernel BUG
-> at lib/list_debug.c).  With CONFIG_DEBUG_LIST but without
-> CONFIG_BUG_ON_DATA_CORRUPTION it is only a WARN and the list operation
-> is skipped; without CONFIG_DEBUG_LIST, __list_add() writes through the
-> NULL head pointer.
+> Track with ivc->irq_requested whether the handler is currently
+> registered, and protect that state with a dedicated mutex.  It is set
+> after request_irq() succeeds in rzv2h_ivc_runtime_resume() and cleared
+> after every free_irq().  remove() and rzv2h_ivc_runtime_suspend()
+> release the handler through the same helper under that mutex, so
+> whichever path runs first frees it and the other one leaves it alone.
+> remove() sets ivc->removing under the mutex before it drops the
+> handler, and rzv2h_ivc_runtime_resume() returns early instead of
+> requesting the IRQ again once removing is set.  The runtime PM cleanup
+> can still power the device down afterwards, and free_irq() also waits
+> for a running handler.
 > 
-> The same uninitialized state is also reachable without the race:
-> visl_probe() error paths after video_register_device() succeeds call
-> visl_debugfs_deinit() via visl_device_release(), which walks
-> bitstream_blobs with list_empty()/list_for_each_entry_safe().
-> 
-> Split the two initializations into a new visl_bitstream_init() and call
-> it from visl_probe() before video_register_device().  The helper is a
-> no-op static inline when CONFIG_VISL_DEBUGFS is disabled, since the two
-> fields only exist inside that #ifdef in struct visl_dev.
-> visl_debugfs_init() keeps creating the debugfs directories, otherwise
-> unchanged.
-> 
-> Fixes: 0c078e310b6d ("media: visl: add virtual stateless decoder driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Fixes: f0b3984d821b ("media: platform: Add Renesas Input Video Control block driver")
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
-> 
-> Tested on a v7.3 KASAN + lockdep test kernel (c03c1a14507d, QEMU x86_64,
-> no hardware: visl registers its own platform device), with
-> CONFIG_DEBUG_MUTEXES, CONFIG_DEBUG_LIST and CONFIG_BUG_ON_DATA_CORRUPTION
-> all enabled. With the unmodified visl module and
-> bitstream_trace_frame_start=0, bitstream_trace_nframes=1, an M2M decode
-> started in the window between video_register_device() and
-> visl_debugfs_init() hits DEBUG_LOCKS_WARN_ON(lock->magic != lock)
-> followed by kernel BUG at lib/list_debug.c:25 in visl_trace_bitstream()
-> (4/4 runs). With only this change applied to the same setup, the same
-> test completes cleanly with no warnings (1/1 run with this patch; 1/1
-> with an earlier equivalent revision of it), and CONFIG_VISL_DEBUGFS=n
-> builds with the patch. Tested on master b83b037f934ea2bca only by
-> git am and checkpatch --strict (no full build there). A reproducer is
+> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y,
+> CONFIG_DEBUG_SHIRQ=y and CONFIG_PROVE_LOCKING=y.  Without the patch the
+> fault reproduces in 3/3 runs.  With the patch it does not appear in 2/2
+> runs of the original unbind-while-in-use reproduction, in 2/2 runs of a
+> variant that runtime-suspends the device before unbinding, in 1/1 run of
+> a variant that pins the device suspended with runtime PM disabled, nor
+> in 10/10 cycles of a bind/unbind stress test that races a concurrent
+> runtime_suspend() against remove().  No attempt to release the IRQ twice
+> is logged, and the driver's line is gone from /proc/interrupts after
+> unbind.  The change applies unchanged to current mainline
+> (07aa4b02beee), where the driver is identical.  A reproducer is
 > available privately on request.
->  drivers/media/test-drivers/visl/visl-core.c    | 2 ++
->  drivers/media/test-drivers/visl/visl-debugfs.c | 8 ++++++--
->  drivers/media/test-drivers/visl/visl-debugfs.h | 2 ++
->  3 files changed, 10 insertions(+), 2 deletions(-)
 > 
+> [   10.964660] Oops: general protection fault, probably for non-canonical address 0xdffffc00000001ac: 0000 [#1] SMP KASAN NOPTI
+> [   10.969754] KASAN: null-ptr-deref in range [0x0000000000000d60-0x0000000000000d67]
+> [   10.988864] Call Trace:
+> [   10.989536]  __kasan_check_byte+0x14/0x50
+> [   10.990129]  lock_acquire+0x106/0x2f0
+> [   10.990622]  _raw_spin_lock+0x2c/0x40
+> [   10.991513]  rzv2h_ivc_isr+0x26/0x70 [rzv2h_ivc]
+> [   10.992548]  __handle_irq_event_percpu+0x110/0x430
+> [   10.993521]  handle_irq_event+0x54/0xc0
+> [   10.993915]  handle_simple_irq+0xda/0x100
+> [   10.994711]  generic_handle_irq_safe+0x47/0x60
+> 
+>  drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc-dev.c | 38 ++++++++++++++++++++++--
+>  drivers/media/platform/renesas/rzv2h-ivc/rzv2h-ivc.h     |  3 ++
+>  2 files changed, 39 insertions(+), 2 deletions(-)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
