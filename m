@@ -1,126 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797279368;
-	b=owwT/MuWP8wgG1sBNQ/Box1QDtK0OQYN+fqec2m9gwh3101f7CPhvEelV8ZF/8SxMkH8
-	 9UKWJiMIcJy4beKq6NHqOWK8Q7xkQPaV5PbNhQzZKUpZSWF/zRDY2n3YQqkhgVXGnfl/z
-	 3Lw2DoZ1yB8WGaQkTl02C+Tc4OWkKjQdmjocfH8ezaHrNqARtYALdmEQJs3/i3sqCd5mP
-	 3ymcBNWnGpTjZQ+G/0KjRwWT45BmKa0oUoxWKQr7B221ZCPQbqo9jICI51eGQrJxeQUFh
-	 b1Ds01g7hFn7g4zEcOiM59Jx6DOUG9VLB87RqBZRALBJyDc5CEtVcShC+hO3NLqj6Qw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797279368;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=ZI3SSpL2ztNUvWhgb4rAZEgOlBoOsLewkCeJHqG8Sus=;
-	b=vQXTNkpTWqTwsgNU35qrhLGvvV/SXP9Qg4X+O21CqpQs5aEbY1faIxUY/XArIsIK7SMO
-	 /bBbKxingq5b5YeKStcIKxA928DAcbqGChyDvA+TBSHE5s9f4dQuXPYr0D7QRdB4KC0aY
-	 q6FykBU/d3uNesOd92h2F5RxeuC+tOraLIJ/b5pnhjmBOXJ5LdE3nEg2Y2R7bnFuN//Ci
-	 Fe9Myv1yyKsjjBPWMVRRudinxqC6EzgfWLxmIksXP2eveq8yfQWph83rDKFXmdxW/3Oqy
-	 Db3PbJAp9zi50ST/WiRDrMWMkie9Ie6sGxe9scau1XLv49uH9eKpAY1wL8FxH3WECHA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UbaNG3jN;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Q9Wr0ujg;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797282166;
+	b=wToGqEl5ZapFmsq53J0IrF7/KdizRyF2DV8GBWrEK3qOPDO5wjUbWAPDmnWrBoStujvT
+	 fkA601/xj08KuM9C+pTvXkbbvecvKXHPrtu1rqBvoqzpAzQtbWxiz+h3+11v4NU1/7p9S
+	 H89Ni0MQ1tTt7F1FFvlz39hHeyrD4IBUodQHUh/4RlsD1y5q4h8qLa+Eiwrcxyrd7ZFuw
+	 tu/o3p2BPZ+wqOZpmQShTsSIgEFplh/pXGZk/5CW/NutftJRY4dfVHoMn+fib6Lm1koSe
+	 L0oM+rUE/bWJex/c64hiKVak7mciKy162TJOc6N67oicqMV+LWmcJcK5WKUDgtcnRmw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797282166;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0HjA7QuIMzngMc3OyHM3N+5TU8es7wojG3mSq/Hf1QE=;
+	b=ofpGmvMxk+MllCm8MnPrAUZ5PaYNSk1WnOwmmHd5DmID/1Km1ij8fvjp9PnNqdrJt3cr
+	 /rr5nEtUR2vOjAsIocMBZnCVaAV6UNdiwKBXGUbHUhBLBaPKo5YVwDwtRq5h5RWPRT7Dk
+	 35e6dp/MeNbjye/tMshjkFmKeyYMEs1NtbXz2kftZQK4UD+aFWJbnzy1dDAUesxdmwJ0h
+	 cEddmhnSLhZ2VKE/49KcAj+MmwFcaQlnay0QR0zcKV+3sAsYtUQ0ivrht3NRCULpo094A
+	 sokVRID+PpCw3mU7FISSZMu9fu+OcpOftBKi68HAunHK9uJnn5aREafAtDlBV2aI79Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtqedDcq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA4E606A31F;
+	Mon, 14 Dec 2026 21:02:46 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtqedDcq
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797282166;
+	b=WZ4cgICtYCFQXrr/SgFT1cckzxBrPdw9TX5TMkv6Koj9rKRzBAGutXfId6GXZpKevVMu
+	 Oyp7mHbYlVu0cLPGl4d6bMexMNlm5C+k1hWlCZuikEoKax/STCAAUP/9PBe54hQTFECzx
+	 pNodAMPPkhAarOfI1bbCr6ojZ5hSPWWu7u0NhzogYHzsL05xnX8Ezv9aqyo3Dr/ZKDLBb
+	 RmjMM2l/2Y8HY/bf+ncukTkURrHT8uWrocZHi0dSDSWtTbsMBXnvBUFsFDpJTxVjFeS+X
+	 Errf6m+MhciBOi/RpJPRXz0spGB1/w6G/QLqCflol6Hx3qqQReKDmEhEbin88IFj03A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797282166;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0HjA7QuIMzngMc3OyHM3N+5TU8es7wojG3mSq/Hf1QE=;
+	b=fwogY9JwCiwDZaQZcH+JjjhwARQnhCILftaZ+8/TWYotQ2tnLEV8gBmp4sCAj5PvnyBH
+	 mfpTuTAYsTJsZEuFwLzk3UZ6nujz5QuItPgGR6o26woA+rAVmbbHMuSmBAPVxCsMFYEJS
+	 8MirkGfehIlo1GZg0BDGGCALgHDfQnfaQk5PJbvZGKUmeNSDpZ+GuEVt3YxffHNKYroHQ
+	 YZRrIugH1RoJvffE4YeOOGBpVFZ8Ztl0FuBjnIYIyHEarcGoNE43rK1ZBS2JmlRjZEjIu
+	 HiBRW0EkF20BnzFkqzGNWzCrMUPhxHCQMGFCI91BMU0NEMBP5VK3U6U6BGTKAFTeccg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93457606A698
-	for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 20:16:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93457606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UbaNG3jN;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Q9Wr0ujg
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEK9JEx3988101
-	for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 20:16:06 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=ZI3SSpL2ztN
-	UvWhgb4rAZEgOlBoOsLewkCeJHqG8Sus=; b=UbaNG3jNYf73JwSRMZu6PGxkAic
-	+03isvMAOPLg/KNHctzAWDmRheUWQwNtHyRyNLHZttKy8ErXAudDttQen23EE1Ny
-	tua/+zlKOhcfNCYpotTJI7atrF811SM4qUEL6OhNT1Tor0Il30ZyViJVu3O5aAoG
-	EJttYEPl0oJof3mDxaSuO8GV3IDf2zqk3lEKucJM9iBT4QPh5TiFnLTLd4SIeSeZ
-	eQdXALQcKpWzTXAxiOY++NpPunRIrXSmt5AyAIpjQPk+73v6eyy38DTmx/qQXMKy
-	NZFQ/2m4KW+PFRUwEIQFTM7Jo6n3Jr+WPS7BT+XcRmQVCoKRoPJt7qMz0VQ==
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjgtfhxdy-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 20:16:06 +0000 (GMT)
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cd0cf3b1c70so2326321a12.3
-        for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 12:16:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797279365; x=1797884165; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZI3SSpL2ztNUvWhgb4rAZEgOlBoOsLewkCeJHqG8Sus=;
-        b=Q9Wr0ujgIIOh+fppnWimm2djXP8jVaQhDeESHeigJ2ET089SjfnkuxJOVucSMymrdl
-         8haKX2sWoaiHlT3Y98Agqu08ra4wMYMHl6ZmQvmMI+LCGETznhtgOUbAkR3tF37yYgYm
-         2VrDYfmQcdux0x0i80mv4gB8QDhtoDt27Yh/MM/v+r4aHKT6xlqv0qvnHdKPWkrDaN5p
-         IaCXkqDS0kBbuFPcLbef0T0RHHmDpOpeM5rkIsU/xByfEkneCgXZNc28ScS38T4Kl1k6
-         11Xrugi7atFoFIyI0i/9QT5XfUVOjwPWtgalWPga0IwuLTP00KCLMCoiwm8zW2XCGlxr
-         FJbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797279365; x=1797884165;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZI3SSpL2ztNUvWhgb4rAZEgOlBoOsLewkCeJHqG8Sus=;
-        b=uEhCSKExZibGHlCbV1yhv7rzylGTJdSxzOR0ILrMcQ7cjwFLcNinIGZmjK0dQiITTe
-         Vn33rjY4lTKDSHd8ej3E03vU9A0t6hVgCWygKpcXynkVn6OneEup49rcRc4YN5KebPzy
-         pbdYSXLfHMAnucKJMapFzp0OlHol9g/Fyns94pBiq/hvy600tQ6KMESmbHFRmxrrFQS+
-         NXwvMySR/tMmvseKdmLnrSXDXoxUjY0uSRCpNxVgcsJF7Od5/TWZ4FhRg7Uu/UsTDCaf
-         /QDFHxa8/GPKUC1kq+WJbjyWaIHEGIhyunGTD0GZBlZiCxEhTLTvzxJ74TokZnL/QTMK
-         HlFQ==
-X-Forwarded-Encrypted: i=1; AL+hErH1/6uwCZaYdGOz2pBXHYs3DF8ABBNOR4qf27bSbGhG44eAgc5MQdz3BDaFATFeE8MfcP8y/9Wu6nMlvg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z84ZE8JWaVnH4lW3TVKKrjwx9AOkeIt3AkjSwHUVFsTDPPyUZLw
-	sNc0LUP6S9KqhAuHsY7/2ybmohgOveOTZsgSbT1myCpLACn142ARBtgrsW1WcbF630pMLTRJZvx
-	S4Dq8rURWnhnQzf5vZZk6r1PEfRze2h76+LlQiQAdSfc+TLG5REmmf3hP9K31YcERnw==
-X-Gm-Gg: AZFdTZf21WTHyWxf2H9PIMN2vsMt11FJ76DH6gyulA51L9oD3fVUqrI/VZep9LOZc0+
-	jMjQbm06Ig99Oj/qiYelYEKQfc8Y9mvTBS5IJtc/uCZ3IJXjjbc/MatFRbGtOiS02sSJoOab3eJ
-	TA5vMtqWQVeR4M8hcNGaB8ICDOwZFGEQLKM10qS108OIYCnABVv/aZiO89oYnuJOc31EL4+p7pD
-	2hTWTKxWoO5Oz+Xkc2qN/byGFkXsAFq0CLUj6BFO0uVkfc/Du9RHnVZRoftkqV3pnBIo477VmHq
-	HGRcB1q46muGUt8qR2JkWiGj7PzSOeg1T+OF8U+cLfeBaVmFnHC5/IzlXm6dtEI+VwzHzSgXdPU
-	QCLeBoQ/o1/uGA5fcI3o3vc9RlqbEA87Q5BzZXrP+6tlPB/1+VusZWdfspH3hJkQvEbYhHQ8RIh
-	p+XP9nSgOAvm4gOB/XBqaP+nVvK/e2aRuAggSwR2eQ2PCTh/EuzVw9H/dYc5LFTg==
-X-Received: by 2002:a05:6a20:94c8:b0:423:25d:dc3e with SMTP id adf61e73a8af0-423428fbdd8mr6340152637.71.1797279365308;
-        Mon, 14 Dec 2026 12:16:05 -0800 (PST)
-X-Received: by 2002:a05:6a20:94c8:b0:423:25d:dc3e with SMTP id adf61e73a8af0-423428fbdd8mr6340122637.71.1797279364639;
-        Mon, 14 Dec 2026 12:16:04 -0800 (PST)
-Received: from localhost (c-67-168-198-145.hsd1.or.comcast.net. [67.168.198.145])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbcda97sm4519604a12.10.2026.12.14.12.16.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 12:16:04 -0800 (PST)
-From: Rob Clark <robin.clark@oss.qualcomm.com>
-To: dri-devel@lists.freedesktop.org
-Cc: freedreno@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Sumit Semwal <sumit.semwal@linaro.org>,
-        =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-        Philipp Stanner <phasta@kernel.org>,
-        linux-kernel@vger.kernel.org (open list),
-        linux-media@vger.kernel.org (open list:DMA BUFFER SHARING FRAMEWORK:Keyword:\bdma_(?:buf|fence|resv)\b),
-        linaro-mm-sig@lists.linaro.org (moderated list:DMA BUFFER SHARING FRAMEWORK:Keyword:\bdma_(?:buf|fence|resv)\b)
-Subject: [PATCH v4 7/7] drm/prime: drm_gem_prime_fd_to_handle() cleanup
-Date: Mon, 14 Dec 2026 12:15:42 -0800
-Message-ID: <20261214201546.1569466-8-robin.clark@oss.qualcomm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214201546.1569466-1-robin.clark@oss.qualcomm.com>
-References: <20261214201546.1569466-1-robin.clark@oss.qualcomm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id DE0071F00936;
+	Mon, 14 Dec 2026 21:02:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797282166;
+	bh=0HjA7QuIMzngMc3OyHM3N+5TU8es7wojG3mSq/Hf1QE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=XtqedDcqt/Y8ONihocK57eZfBPQy5GrHsLHv8wyjV7AG2W/G8tE/C1PlAZtG9ccEQ
+	 Pz3MFuyu3hCfn4uPGeT4jZxdAdZDySerhLtWWgE7/V8QR/jwPZVLAy45shOjHgSs+L
+	 3c6DIjyBKy7+o4VMb1Ad8Pco+2zlOljHjGPkLG7/98fNcRaxphWTYaFJPuUxQSvW3B
+	 nE/IzHPGSS84yKEDA2wQn9r4g0DtutxSbMWG/N4BYYJlqONsr8e8rmsdIn57buTCKL
+	 ZAYrVlNnGKesC7uzOTCbASbh4/gfg9RXS8WsNR3Nbs4ej7Ukg48aSJt76CFV9RT7Jx
+	 0fVo5/xO75aLw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3E5D553D1D;
+	Mon, 14 Dec 2026 21:02:45 +0000 (UTC)
+From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
+Date: Mon, 14 Dec 2026 15:02:45 -0600
+Subject: [PATCH] media: meson-ge2d: Limit bytesperline to avoid sizeimage
+ overflow
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -130,167 +83,126 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: Cubq_KYhygm53zONE39KNjKeAC9zAMLA
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA4MCBTYWx0ZWRfX9e+dABCCyCfO
- qhRCdA1ZICmaneRX0gK4hsGxbi9hzlzi6xEQ0bE+Tid/MwkMFVStIotT6wdsZ8AOeFabxltCbPq
- JxReUhGWvOwmYrblCPX5YmwYRt+8UTfja1wWZdKDSYie9BVVFjNcsM1ezOa1/ITLmMjLki0RoDf
- L6kqeQRVNsv9RUf3lnPWq2q8ePSl8xPvmrhICD9gV+FJh7Jh8g/pTytf96Nl7Kip+Eib74YbwMe
- tXf7IhnNdfptWJPPHplbQ9ce+ZrsHglT4YfUbhAcoqAbzaFpydmjzpiFQN5N/It2K7QupxepL5v
- DxREQkHjlWTT2x2MOwGWM4ML+xS+EyWackzpyc24xo+8d9xfy/JRaSjdbnp9fsxBa2ndSeP7ZNQ
- E1zw+n1FO9/QdTnFmyKItCdEbs+zPsRlouz6ehvlPzWIs7YHkxWBvjYCIR8IZPFMaF0H06z9xvA
- AjPeAv9YxioSmfv44hw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA4MCBTYWx0ZWRfX+T0Yni1bEDsr
- yLnVfDZwdUjzIndF46b617ff13OjfURYdqP+t0Qs6OITYGc4JqwTpD1vsFdcuB6Px9FH8hmn8gB
- sVLLTnPMuRfTOQP40Ny9x9ckeeBlu/Y=
-X-Authority-Analysis: v=2.4 cv=e+GT2qp/ c=1 sm=1 tr=0 ts=6b204e86 cx=c_pps
- a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=6Rn/7xRx7Ub4NEhlm8k1cw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
- a=KtM-uv2R25YzZJn933kA:9 a=3WC7DwWrALyhR5TkjVHa:22
-X-Proofpoint-ORIG-GUID: Cubq_KYhygm53zONE39KNjKeAC9zAMLA
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_05,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 suspectscore=0 priorityscore=1501 phishscore=0 malwarescore=0
- bulkscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140080
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-kbug-l2265-v1-1-0f12a5c627a2@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAHRZIGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0MT3eyk0nTdHCMjM1PdlNRkQ2NzQwtLI6NEJaCGgqLUtMwKsGHRsRB
+ +cWlSVmpyCcgEpdpaAAtwpaxuAAAA
+X-Change-ID: 20261214-kbug-l2265-dec13718922a
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Hans Verkuil <hverkuil@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
+ Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ linux-media@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Zijie Zhao <zzjas98@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797282165; l=3518;
+ i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
+ bh=B1IqG7sCcuZZA7IueEe7054uNJEqlK+3R1+cR5pi90k=;
+ b=r3WN+iUuXCT/QVmtpxSU7QBVCpzgCesFBrgeypia9vQeqhFdvUNnYOTpcsE/LXpFVn4u3DBqJ
+ E/lu0LBYoDNB2V7OkXzu05DZ6ykEd5tvX2fjfgx2qQPA7g3BAm0HOxP
+X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
+ pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
+X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
+ auth_id=1816
+X-Original-From: Zijie Zhao <zzjas98@gmail.com>
+Reply-To: zzjas98@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Re-work drm_gem_prime_fd_to_handle() to utilize cleanup helpers.  Part
-of the function is split out into a helper called under scoped_guard of
-the prime.lock to keep things tidy.
+From: Zijie Zhao <zzjas98@gmail.com>
 
-Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
+TRY_FMT/S_FMT accept any bytesperline from user space and compute
+sizeimage as height * bytesperline in 32 bits. With a large stride the
+product wraps, so the vb2 plane is allocated much smaller than the area
+described by the stride and height programmed into the GE2D, which then
+reads or writes past the end of the buffer.
+
+Limit bytesperline on both queues to what the stride register can hold
+and to the largest value whose product with the height fits sizeimage,
+and round it up to the 8 byte unit the stride is programmed in.
+
+Found by a static analysis tool.
+
+Fixes: 59a635327ca7 ("media: meson: Add M2M driver for the Amlogic GE2D Accelerator Unit")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
 ---
- drivers/gpu/drm/drm_prime.c | 95 +++++++++++++++++--------------------
- 1 file changed, 44 insertions(+), 51 deletions(-)
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
-diff --git a/drivers/gpu/drm/drm_prime.c b/drivers/gpu/drm/drm_prime.c
-index aee587c78ce2..2ef041129337 100644
---- a/drivers/gpu/drm/drm_prime.c
-+++ b/drivers/gpu/drm/drm_prime.c
-@@ -275,6 +275,34 @@ void drm_gem_dmabuf_release(struct dma_buf *dma_buf)
- }
- EXPORT_SYMBOL(drm_gem_dmabuf_release);
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/media/platform/amlogic/meson-ge2d/ge2d.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/media/platform/amlogic/meson-ge2d/ge2d.c | 24 ++++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/media/platform/amlogic/meson-ge2d/ge2d.c b/drivers/media/platform/amlogic/meson-ge2d/ge2d.c
+index c5dc03905ce0..efbfbf3d00f9 100644
+--- a/drivers/media/platform/amlogic/meson-ge2d/ge2d.c
++++ b/drivers/media/platform/amlogic/meson-ge2d/ge2d.c
+@@ -35,6 +35,7 @@
  
-+static int dmabuf_to_handle_locked(struct drm_device *dev, struct drm_file *file_priv,
-+				   struct dma_buf *dma_buf, uint32_t *handle)
-+{
-+	struct drm_gem_object *obj __free(drm_gem_put) = NULL;
-+
-+	WARN_ON(!mutex_is_locked(&file_priv->prime.lock));
-+
-+	mutex_lock(&dev->object_name_lock);
-+	if (dev->driver->gem_prime_import)
-+		obj = dev->driver->gem_prime_import(dev, dma_buf);
-+	else
-+		obj = drm_gem_prime_import(dev, dma_buf);
-+	if (IS_ERR(obj)) {
-+		mutex_unlock(&dev->object_name_lock);
-+		return PTR_ERR(obj);
-+	}
-+
-+	if (obj->dma_buf) {
-+		WARN_ON(obj->dma_buf != dma_buf);
-+	} else {
-+		obj->dma_buf = dma_buf;
-+		get_dma_buf(dma_buf);
-+	}
-+
-+	/* _handle_create_tail unconditionally unlocks dev->object_name_lock. */
-+	return drm_gem_handle_create_tail(file_priv, obj, handle);
-+}
-+
- /**
-  * drm_gem_prime_fd_to_handle - PRIME import function for GEM drivers
-  * @dev: drm_device to import into
-@@ -293,68 +321,33 @@ int drm_gem_prime_fd_to_handle(struct drm_device *dev,
- 			       struct drm_file *file_priv, int prime_fd,
- 			       uint32_t *handle)
- {
--	struct dma_buf *dma_buf;
--	struct drm_gem_object *obj;
- 	int ret;
+ #define MAX_WIDTH	8191
+ #define MAX_HEIGHT	8191
++#define MAX_STRIDE	(FIELD_MAX(GE2D_STRIDE_SIZE) * 8)
  
--	dma_buf = dma_buf_get(prime_fd);
-+	struct dma_buf *dma_buf __free(dma_buf) = dma_buf_get(prime_fd);
- 	if (IS_ERR(dma_buf))
- 		return PTR_ERR(dma_buf);
- 
--	mutex_lock(&file_priv->prime.lock);
-+	scoped_guard(mutex, &file_priv->prime.lock) {
-+		ret = drm_prime_lookup_buf_handle(&file_priv->prime,
-+						  dma_buf, handle);
-+		if (ret == 0)
-+			return ret;
- 
--	ret = drm_prime_lookup_buf_handle(&file_priv->prime,
--			dma_buf, handle);
--	if (ret == 0)
--		goto out_put;
-+		/* never seen this one, need to import */
-+		ret = dmabuf_to_handle_locked(dev, file_priv, dma_buf, handle);
-+		if (ret)
-+			return ret;
- 
--	/* never seen this one, need to import */
--	mutex_lock(&dev->object_name_lock);
--	if (dev->driver->gem_prime_import)
--		obj = dev->driver->gem_prime_import(dev, dma_buf);
--	else
--		obj = drm_gem_prime_import(dev, dma_buf);
--	if (IS_ERR(obj)) {
--		ret = PTR_ERR(obj);
--		goto out_unlock;
-+		ret = drm_prime_add_buf_handle(&file_priv->prime, dma_buf, *handle);
- 	}
- 
--	if (obj->dma_buf) {
--		WARN_ON(obj->dma_buf != dma_buf);
--	} else {
--		obj->dma_buf = dma_buf;
--		get_dma_buf(dma_buf);
-+	if (ret) {
-+		/* hmm, if driver attached, we are relying on the free-object path
-+		 * to detach.. which seems ok..
-+		 */
-+		drm_gem_handle_delete(file_priv, *handle);
- 	}
- 
--	/* _handle_create_tail unconditionally unlocks dev->object_name_lock. */
--	ret = drm_gem_handle_create_tail(file_priv, obj, handle);
--	drm_gem_object_put(obj);
--	if (ret)
--		goto out_put;
--
--	ret = drm_prime_add_buf_handle(&file_priv->prime,
--			dma_buf, *handle);
--	mutex_unlock(&file_priv->prime.lock);
--	if (ret)
--		goto fail;
--
--	dma_buf_put(dma_buf);
--
--	return 0;
--
--fail:
--	/* hmm, if driver attached, we are relying on the free-object path
--	 * to detach.. which seems ok..
--	 */
--	drm_gem_handle_delete(file_priv, *handle);
--	dma_buf_put(dma_buf);
--	return ret;
--
--out_unlock:
--	mutex_unlock(&dev->object_name_lock);
--out_put:
--	mutex_unlock(&file_priv->prime.lock);
--	dma_buf_put(dma_buf);
+ /*
+  * Missing features:
+@@ -560,6 +561,20 @@ static int vidioc_s_selection(struct file *file, void *priv,
  	return ret;
  }
- EXPORT_SYMBOL(drm_gem_prime_fd_to_handle);
--- 
-2.56.1
+ 
++/*
++ * The stride is programmed in units of 8 bytes and sizeimage must be able to
++ * hold height lines of it.
++ */
++static u32 ge2d_stride(u32 stride, const struct ge2d_fmt *fmt, u32 width,
++		       u32 height)
++{
++	u32 min_stride = ALIGN((width * fmt->depth) >> 3, 8);
++	u32 max_stride = round_down(min(MAX_STRIDE, U32_MAX / max(height, 1U)),
++				    8);
++
++	return ALIGN(clamp(stride, min_stride, max_stride), 8);
++}
++
+ static void vidioc_setup_cap_fmt(struct ge2d_ctx *ctx, struct v4l2_pix_format *f)
+ {
+ 	struct ge2d_frame *frm_out = get_frame(ctx, V4L2_BUF_TYPE_VIDEO_OUTPUT);
+@@ -582,8 +597,8 @@ static int vidioc_try_fmt_cap(struct file *file, void *priv, struct v4l2_format
+ 
+ 	fmt_cap.pixelformat = fmt->fourcc;
+ 
+-	fmt_cap.bytesperline = max(f->fmt.pix.bytesperline,
+-				   ALIGN((fmt_cap.width * fmt->depth) >> 3, 8));
++	fmt_cap.bytesperline = ge2d_stride(f->fmt.pix.bytesperline, fmt,
++					   fmt_cap.width, fmt_cap.height);
+ 
+ 	fmt_cap.sizeimage = max(f->fmt.pix.sizeimage,
+ 				fmt_cap.height * fmt_cap.bytesperline);
+@@ -654,8 +669,9 @@ static int vidioc_try_fmt_out(struct file *file, void *priv, struct v4l2_format
+ 	if (f->fmt.pix.height > MAX_HEIGHT)
+ 		f->fmt.pix.height = MAX_HEIGHT;
+ 
+-	f->fmt.pix.bytesperline = max(f->fmt.pix.bytesperline,
+-				      ALIGN((f->fmt.pix.width * fmt->depth) >> 3, 8));
++	f->fmt.pix.bytesperline = ge2d_stride(f->fmt.pix.bytesperline, fmt,
++					      f->fmt.pix.width,
++					      f->fmt.pix.height);
+ 
+ 	f->fmt.pix.sizeimage = max(f->fmt.pix.sizeimage,
+ 				   f->fmt.pix.height * f->fmt.pix.bytesperline);
+
+---
+base-commit: 8fd1cd28e9f96e85d2381a046ba2519dbd46c606
+change-id: 20261214-kbug-l2265-dec13718922a
+
+Best regards,
+--  
+Zijie Zhao <zzjas98@gmail.com>
+
 
