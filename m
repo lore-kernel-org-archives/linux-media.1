@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239281;
-	b=4YZCF7NG0bFY442iv6g8ZaNRHZEHtSOenQQrCvmeVDG6V7kh2Q92rlsPTqdl+HolgX6r
-	 9N4Fm6BRpotK5SDaWAdA5E4uMNp9/zF91f5g0CISBvBmIlUnSO786FA64rtFleLykm2tG
-	 s5KIZ/rWPVio6kzGWE61FZznHN7FkSrSQE0C+WQ8/7wYE/og1jVd6jKo5w1az3Yw1O2Te
-	 G+LsJ13YA8n3TIunCukFm9Q6V6QxfJ4ZRPD+x/RZmchSjl1KSMIHpms/pJcH/7RbIAKVx
-	 PWr4RTjALNGIiaZBlXRc3SqwI9cIkf2OQkad/IBQHlhDcvLmmSVSdMqgI99tiUSSDrg==
+	t=1797239277;
+	b=mQX84IavD/8EwhD0BBUXjML38cEjZHfzAb/CHkAT2KVJ6uFb6s3SQ4r4vHXkmjeL8Xyb
+	 qdDjzDjADs4B0LplruaIkK21HrXmhOI0e4WCWi5Kr7Zq2lCqJh9eCVp6m+8+cv1UDVK4G
+	 Nqo5Efxz4oxR8Sm1fJDgfX+DYZ4UC1D1EM/w33VDCLJsHPbB6oNBN3g8YZ+MoyPma54w+
+	 t9sQmZVx/fet6n+K1Y23LjoslD4FGRFE9fNYq1A4ASaaT42Rm6fRwhQn1cFUqSR56Q+xc
+	 hbgVTQqzux1laPQbzpONEVxbid+tAugTjHMyrFdOCEjgqgC9fOHKCDdogxFstrMOBJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=48c0p92cXEOzIQtOzLiCCfsaFBL+dMMH4rBvUEBlbmU=;
-	b=RI9Hdjl+7OddEyHRo6wfDM+8mNZ2DVf5URgJ08XTPd1WhedGlJcZBCyRHyTKhWq1o6hE
-	 0+l7QLDDcFmFEL1Y8WJsXwRf9puW5HBe0JM2bJMQR6enztcIprcmliZJkwcZQSQ+VM05N
-	 P8Mr8WtCnJVZ+W+1vU2Ni1iGO97YT+wLexqOkGr+u4AMEt6C+0NYviAXJk5P1UTuaS2fE
-	 cp4vt+5z2D+/SrX5g1Kiu5rJwhImTBvAZYk9L7z9HcGClY3P68brRj9AEcBWpWg6KCV/j
-	 ShegbGpT9mLI5Ajik73QhMGkLhJEh3UXfhNZYkMk61RtI4Hm5F/q6nzosCB5hLpYpMQ==
+	bh=bhz+q47RvPA/WYf+xwWvpm4D5D85Z+X/6MQH8/eGLd4=;
+	b=lnan80m585LwfGoezWY4AJEYp612DPpEvjaEQzCwGWrtvQK34K5MNxRIFsn6UdiRgtWu
+	 54thZK1xmZXtjB3qNNwzk+ohRcliGIEDbB2b5Jetm0cJp0QFa9eBNMxq3/awPCdG9EMH3
+	 d1o1+PEdRzmE+qQ2ZytikNprIc1miU7rROmyHhBFtnoLEDTpoWEWwr1QOSlUHRn56zloE
+	 A02RptSvCYdEVzas67mrk1hCpyOyV1enKM+7hy7DRRM/zVRgdItyJQ9PPpmSw3k70BtJq
+	 46eSOKk3xgOVovlPyQJvFU3TUxnnNk9EO+NjJByYxD0BWeE7ZQ0T9oNyu9DYqFH/G5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrtSVYbK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ss4i7tbW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C73A66070DA6;
-	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F25D7606BF70;
+	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrtSVYbK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02F7E1F02828;
-	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ss4i7tbW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 257081F01812;
+	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239281;
-	bh=48c0p92cXEOzIQtOzLiCCfsaFBL+dMMH4rBvUEBlbmU=;
+	s=k20260515; t=1797239276;
+	bh=bhz+q47RvPA/WYf+xwWvpm4D5D85Z+X/6MQH8/eGLd4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GrtSVYbKg/5qKTMPWRpPfHgaGxA7mwCcKz6wY8DHZD1AC/QTSDMQ/sOaIn5hrY99x
-	 y16OVeSoQfuTI1dYn/TsJSlkSKwvlTp07xmw9dcwrqzqwRSJmfzUnY4QB6x9bz0ab3
-	 yIWoWa60teEiFaz0lSdu1hJEPBxit83EDGmc5cgBGLhDWjIw6v7eFc+KLx4aW5qqWT
-	 0GotSfmJQFSSZhvl47YFnW43OGPMpS/4ItjZnSKWCqpRtKvgefEbxD6FTzuS3BlIk9
-	 sGPpbB5y1Wc+73Ztev6VKsv+nbetv+EAalPlz8IS3yXBRHRCuuzshkwWhVs2N6LXzk
-	 o8AaXTl5pb7zA==
-Date: Mon, 14 Dec 2026 10:07:59 +0100
+	b=Ss4i7tbW1DXolZSzJ9jZoGO3SmFdJMKhp8TfWs2oDy9x32UszBxdWR43G7QtVl8yJ
+	 gxdPmhpNyZI45sd7dlLDQwPaqilBpr8cHXWT83XIhEPTWJXnz2g4nDBViPUtdohFCx
+	 D5363PUnC/NPdtjhSSftms4TDumK4LJO8GcKiXqdlRFcCZtTLdX2MLdCcMCyUqmX99
+	 zqg0kMusK41yoFyp48UFWhS78NkkN39b1xvtgbzIJYeTcU9ljvchOXnrP+3b6kalTk
+	 8HGi8nCuzojzHF9k/lMHQGAGVawjVb9pyXWy+B/PhMBtSgU0Y3zvr0QC4MVwQ/o9rl
+	 j9hVABvpQyeow==
+Date: Mon, 14 Dec 2026 10:07:54 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-media@vger.kernel.org, Sean Young <sean@mess.org>, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] media: ir-hix5hd2: disable the IRQ before removing the
- device
-Message-ID: <20261214-stylish-fantastic-dog-cccdc8@quoll>
-References: <20261212092806.2752778-1-haojiang@stu.pku.edu.cn>
+Cc: Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-rockchip@lists.infradead.org, 
+	Heiko Stuebner <heiko@sntech.de>, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Detlev Casanova <detlev.casanova@collabora.com>
+Subject: Re: [PATCH] media: rkvdec: disable the IRQ before releasing m2m_dev
+Message-ID: <20261214-kickass-independent-earthworm-d5eae9@quoll>
+References: <20261212092614.2751849-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -60,71 +61,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212092806.2752778-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212092614.2751849-1-haojiang@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:28:06 +0800, Hao Jiang wrote:
-> hix5hd2_ir_remove() tears the device down while its interrupt handler can
-> still run.  hix5hd2_ir_probe() registers hix5hd2_ir_rx_interrupt() with
-> devm_request_irq(), so the action is only dropped by devres_release_all(),
-> which the driver core calls after remove() returns.  remove() itself calls
-> rc_free_device(), which drops the last reference to struct rc_dev and frees
-> it.  Until devres_release_all() runs, the handler can still be invoked and
-> ends in ir_raw_event_handle(priv->rdev) (ir-hix5hd2.c:239), which
-> dereferences rc_dev->raw and so reads freed memory.
+On Sat, 12 Dec 2026 17:26:14 +0800, Hao Jiang wrote:
+> rkvdec_remove() releases the m2m device while the interrupt handler that
+> rkvdec_probe() registered is still installed.  rkvdec_v4l2_cleanup() calls
+> v4l2_m2m_release(), which kfree()s rkvdec->m2m_dev, but the IRQ requested
+> by probe with devm_request_threaded_irq() is only released by
+> devres_release_all() after rkvdec_remove() returns.  rkvdec_irq_handler()
+> calls v4l2_m2m_get_curr_priv(rkvdec->m2m_dev) unconditionally on entry, so
+> an interrupt delivered in that window locks the job_spinlock of an already
+> freed struct v4l2_m2m_dev.  With KASAN enabled this is reported as a
+> slab-use-after-free; without it the access can go unnoticed.
 > 
-> A KASAN report in ir_raw_event_handle is included below.  It was reproduced
-> on 7.4.0-rc6 with the unmodified driver bound to a fake platform device that
-> provides the MMIO window, the IRQ and the clock, then unbound while a real
-> hardirq was delivered in the removal window.  The read is at rc_dev + 0x608,
-> which is struct rc_dev.raw, and the driver frame is
-> hix5hd2_ir_rx_interrupt+0x19d, the call to ir_raw_event_handle() at the end
-> of the ISR.
+> A KASAN report of the use-after-free is included below.  The allocation
+> comes from v4l2_m2m_init() in rkvdec_probe(), the free from
+> rkvdec_v4l2_cleanup() in rkvdec_remove(), and the access from the threaded
+> interrupt handler.  The same report reproduces on Linux 7.4-rc6
+> (292ac9b693fa) and on current mainline (07aa4b02beee) with the unmodified
+> rockchip-vdec module.
 > 
-> Fix this by stopping the interrupt first.  At the top of remove(), before
-> the clock is disabled and before rc_free_device(), disable the IRQ that
-> probe requested with devm_request_irq(), using the IRQ number probe stored
-> in priv->irq.  The driver keeps using devm_request_irq(), so the action is
-> still released by devres_release_all() after remove() returns.
-> disable_irq() keeps hix5hd2_ir_rx_interrupt() from being invoked in the
-> meantime and, when it actually disables the line, waits for a handler that
-> is already running (it calls synchronize_irq() internally), so no handler
-> can reach ir_raw_event_handle() after rc_free_device() frees struct rc_dev.
-> No separate synchronize_irq() or free_irq() call is needed, and the change
-> adds no new locking.
+> Stop the handler before the m2m device it uses is released: disable the
+> IRQ at the beginning of rkvdec_remove(), before cancel_delayed_work_sync()
+> and rkvdec_v4l2_cleanup().  The driver keeps using
+> devm_request_threaded_irq(), so the action is still released by
+> devres_release_all() when the device is detached.  disable_irq() keeps
+> rkvdec_irq_handler() from being invoked in the meantime, and when it
+> actually disables the line it synchronizes with a hardirq and threaded
+> handler that are already running (synchronize_irq() is built in), so no
+> separate synchronize_irq() call is needed.  v4l2_m2m_release() can then
+> no longer race with the handler, and no explicit free_irq() is needed.
 > 
-> Fixes: dccc0c3ddf8f ("media: rc: fix race between unregister and urb/irq callbacks")
+> Fixes: cd33c830448b ("media: rkvdec: Add the rkvdec driver")
 > Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on 7.4.0-rc6 (x86_64, CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y)
-> with a fake platform device standing in for the HiSilicon IR block.  The
-> unmodified module was bound, then unbound while a real hardirq was delivered
-> in the removal window: 4 out of 4 runs report the KASAN splat below.  With
-> this version applied, the same sequence reports no KASAN report in 1 out of
-> 1 run and the log completes cleanly; the removal window was still widened
-> with a kretprobe and a fake interrupt was still injected into it, but the
-> IRQ is disabled so the handler does not run.  A reproducer is available
-> privately on request.
+> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
+> (07aa4b02beee), with CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
+> CONFIG_DEBUG_SPINLOCK=y and CONFIG_PROVE_LOCKING=y.  Without the patch the
+> KASAN report reproduces in 3/3 runs on 7.4-rc6 and in 2/2 runs on mainline;
+> with this version applied the same unbind produces no KASAN report in 1/1
+> run, while the removal window was still widened with a kretprobe and a fake
+> interrupt was still injected into it; the IRQ is disabled, so the handler
+> does not run.  A reproducer is available privately on request.
 > 
-> [    8.828755] BUG: KASAN: slab-use-after-free in ir_raw_event_handle+0x14/0x40
-> [    8.828775] Read of size 8 at addr ffff88800bbfe608 by task repro/86
-> [    8.828842]  <IRQ>
-> [    8.828990]  hix5hd2_ir_rx_interrupt+0x19d/0x290 [ir_hix5hd2]
-> [    8.829046]  __handle_irq_event_percpu+0x110/0x430
-> [    8.829067]  handle_irq_event+0x54/0xc0
-> [    8.829081]  handle_simple_irq+0xda/0x100
-> [    8.829617] Allocated by task 87:
-> [    8.829671]  rc_allocate_device+0x2c/0x200
-> [    8.829681]  hix5hd2_ir_probe+0xed/0x440 [ir_hix5hd2]
-> [    8.829874] Freed by task 98:
-> [    8.829925]  kfree+0x31f/0x500
-> [    8.829961]  rc_free_device+0x68/0x80
-> [    8.829970]  device_release_driver_internal+0x21b/0x2e0
-> [    8.829983]  unbind_store+0xac/0xb0
+> [   10.907527] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+> [   10.907549] Read of size 1 at addr ffff88800bdf6a30 by task irq/26-rkvdec/85
+> [   10.907575] CPU: 1 UID: 0 PID: 85 Comm: irq/26-rkvdec Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
+> [   10.907609] Call Trace:
+> [   10.907615]  <TASK>
+> [   10.907787]  _raw_spin_lock_irqsave+0x3b/0x60
+> [   10.907853]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
+> [   10.907934]  rkvdec_irq_handler+0x21/0x60 [rockchip_vdec]
+> [   10.907972]  irq_thread_fn+0x40/0xb0
+> [   10.908000]  irq_thread+0x28a/0x4b0
+> [   10.908086]  kthread+0x1d7/0x220
+> [   10.908219]  </TASK>
+> [   10.908227] Allocated by task 83:
+> [   10.908282]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
+> [   10.908323]  rkvdec_probe+0x47b/0x960 [rockchip_vdec]
+> [   10.908608] Freed by task 97:
+> [   10.908659]  kfree+0x31f/0x500
+> [   10.908670]  rkvdec_remove+0x82/0xd0 [rockchip_vdec]
+> [   10.908793] The buggy address belongs to the object at ffff88800bdf6800
+> [   10.908793]  which belongs to the cache kmalloc-1k of size 1024
+> [   10.908803] The buggy address is located 560 bytes inside of
+> [   10.908803]  freed 1024-byte region [ffff88800bdf6800, ffff88800bdf6c00)
 > 
->  drivers/media/rc/ir-hix5hd2.c |    3 +++
->  1 file changed, 3 insertions(+)
+>  drivers/media/platform/rockchip/rkvdec/rkvdec.c |    5 +++++
+>  1 file changed, 5 insertions(+)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
