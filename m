@@ -1,49 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797268283;
-	b=RRgBil0T0aODdG1a/cXifEa5bvkSLPw5OHne6FVo02J7YBsltGSF9nHC6iiBz9itmgCN
-	 Gt9SKyKaZ5ohCM/dJxVaoPFXm587TzQecq9kFC2c/hJNKRMhDeDYP7+RCc5lLCW0vA4TK
-	 3UhHtpZVdd2Z2qyAuJAmU2/AImXn5zGM3/QQ/R9xrQr7fxQOln7Qxmit5gxhMVE8Ljj36
-	 QsJjvEQn0iOaLGsqPITCWW6cUrBeyR7imBrC42J3MfNBlcZzTQ2ZBfhKXXTyhx0Zcpn9m
-	 tZA+LoLJOWWj6nQiNhTmm73maIQz6bmQca2jAQBCFPUZ87GMQTYab8qpynpKQkn9/qQ==
+	t=1797268720;
+	b=kSkm8CIbja4UMcqsSwsKmmDJ1P0Daz1ntR7t1X2HVyl3Xtq1W2mXnVH5vBI7Qo78sYce
+	 pvenw6aWOUWh2nxBYcDplRWLYlO8Ul/Ojw1Hjwq2i4tiMOx8NLByCaBdz37LfjR1ZW/Wx
+	 OpF2TIx8ojWwV5pReeHsBV9x6qorAr7yN/DFiLIoHbsBQGPef5b2GBkRMBiZyYpLnmWu4
+	 OVmMHdYHVVi1KqYNQq6cEh9bZnooY3e8GoAL0hFyFgOZtdt/Ntnh+Qh2IPLa6lt/EzLWv
+	 b3ntpv6P086VzunOkaQXovPK4eisLchO7Wp5asELykcsLMAU6xxIGOpYJYAKL/tsWJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268283;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=HD3JUYhrKsmL1EtCidktSf1jDjlcVYlk+IyFEQsdSLk=;
-	b=hqxGWg5y4NDcgbL4rUy3rbAYKnW6FuG/Jldj2XHG7+2oKksxu6TRUmZH6pJ5Wb3jcZCF
-	 ZR1wGbrYDu/uJ9ur1vtYZPaBZS+eABid8uPpoPf1tmQBGB4Exq8zD+79ChAxNVEo8D0ok
-	 HpWHSlQmme8xZmmYZJOAabrzOI90MupsHw+XEfy4wwY8EOQ01XRmkKRTinzLO7ZTzun2M
-	 zuzR9thVkEWfM2xJDgfjWcqEe7M2grrU4o5+Pi6oGK0CxzPfmnYcL0q5WkAwNaVPEnuBd
-	 utJ1fAsMfBHj1Hhv8RZDERbDhhSODnSmHwmJwKgHOdRUGbYE8Qc82QkJUej61ai2e/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268720;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=AR5/Lp5eCVO6aHYUWkBD3932vxwZEQaa51EkEgQa95o=;
+	b=klObLZ/c5xd9y85doXgyZak3Lh/A+wN4I+VKgdYwzGlaeWsJrIc6ITWjc6YxtFj7T2aF
+	 wIOYBS+u2uTglI63UQId/JQwj9LOJeXXPHrVWB2wLAbsYFbwJUnpyY4aJoPdmigek4Pkk
+	 hWoqPrpxH5dqxHHGbV82VQE9FUCDNAbGZyfnQAoaKEW2DlHpGJXO1fpTN8oGaGQG+OE4S
+	 ZvszDljJIdr9hVWKCbp945UhT48Apco8JZE0xL/n6uuMj25xJB3yURtliSx4qLXVxMS9e
+	 H90u+xE+kwMkLVt07DIFjQ5UCnajZ38jrvtKRVT6I/uFkyG0A8LVqFPa2r7CGIhZAZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eDKS1iy2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0b3nraz/";
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 226EE606A31D;
-	Mon, 14 Dec 2026 17:11:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C255606A682
+	for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 17:18:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C255606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eDKS1iy2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF2B41F01564;
-	Mon, 14 Dec 2026 17:11:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797268282;
-	bh=HD3JUYhrKsmL1EtCidktSf1jDjlcVYlk+IyFEQsdSLk=;
-	h=From:Date:Subject:To:Cc;
-	b=eDKS1iy23wAY03cWS8wGHffszmwtRQrFBfPbn3uaqJn6GupS7PPuBNh2pCayOy0Wl
-	 RaHFXdTxrp0YkzMwtY+LoRa5nqyq8bX8IkQlSJndx9N9zhQhJgCKwTIqTkgHXW24A1
-	 Hr4KWwmO00jSzUw6aFFa5xYi0VjBDMD+9zI8pQV0k3CCJ2S45GcmkO7qpSBhy0Py4e
-	 MD5ZDfh7UtxARlpvpGtvi5j+DRa2YyrS2XKJBUUkPofv+qm+bThShbnqeG5Rs3mj2z
-	 Lhod7ckPgDFWNhT4GHg53uXctb6+jitZ/svJb5zAoIc7OFs9eGjkdxG0A0qmnY1wXh
-	 LNahAjRsDL/dA==
-From: bod@kernel.org
-Date: Mon, 14 Dec 2026 17:11:06 +0000
-Subject: [PATCH v3] media: qcom: camss: Revert to using sg buffers when
- IOMMU is available
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0b3nraz/
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so2693887b3a.0
+        for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 09:18:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797268719; x=1797873519; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AR5/Lp5eCVO6aHYUWkBD3932vxwZEQaa51EkEgQa95o=;
+        b=0b3nraz/AJ1A6I8g2hlDaGWlcqhD4rIeo+AKThGeHXVGsW2KzjYgSDdXpUxIFSOKDr
+         9NaD6naUPj34a2w2VBoAZACA4gTrpVXXpNiWNLr+if/gZd7z4XTZtR8zcRT1/drAQam6
+         h/zxAdQyusjNAT+H7eAEDrQ6RBuK4D9h9Drt78sqGKZq4nvFqO9U9SLAD+B46GNlVRW0
+         L68vw4Auzjx7xCbrybHUaKxUiMWcUCY70FHEqkGzOIBndmV3EO5opRYZ+ZMB+Z9BmMiP
+         xd9UsRlCnkQh2Jpail1JydyLp88sTF1ZrgY+vLY5NgPKeKKhR1HSiGHa8tMKVo16rlKH
+         ThyQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797268719; x=1797873519;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AR5/Lp5eCVO6aHYUWkBD3932vxwZEQaa51EkEgQa95o=;
+        b=PJOBhlHc6xfSOcDTZnk/wRRubp+zavMtwIt1KeGcXayZW0hCLV2IfRlmxOtJQ3c2SU
+         nmH/MsH66V2nrT+jLLShtlm9N0BqwOqbUeVSpE+Y411a7Ng2rzUKNsDpNjy4f7HIv55t
+         271+UXotUAzFeWPZRfaq/xEdyS3uhpTJNviABxcGqxl9TS+M3kafrp5S2oDjqfQ3tAQy
+         Nzc5ycWS5+/rn1xLZ4Q9Su+zkghxkZNlaf4lit6Si/+E9zKiPqCGvGfMR2gbxUDhy61v
+         Zh5s75ryzW8frAlAe6fJsgocbiNs2Qum6LMf+90WEZqF60D3pV9dk9uoZVtC5xu+xkre
+         vjkA==
+X-Forwarded-Encrypted: i=1; AL+hErHc1GPnU5RWeFi1wj1YtevCVAKDoPaeVr9cljk2YYTn7Vkm+Y2EFWQiktnMsmaV6yln9Zv848OU3m4wgQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEbAZJHNlQCX0CEdrFnXZhbhqsLx5jd3t7+tKmrlYyk9D4E3pbc
+	aimHOb+ikzHvAOSmjtQCn3GCYZpUDvWvlr+4e38Y8YbdedNt1CXnmc7m
+X-Gm-Gg: AZFdTZevonp/gY1nJz0HArG4jPk1WVzRT1VZ2zkFIl+VlKBdPF8+udkJXMGh9OIHtin
+	hiXxRRf+wUHcnMxLzzbBQRp7hzlgyCE61xX3W8gcBHuIvn3YpVaEWI9eNgbReR3JFLh5VeY9ou5
+	nye3BdHos5sBzQFNafMkYUkUy0aUFMxOaNfI9PtTUHgAh9a6pOh/BbYQ5IPMlftzoQeUquLtNks
+	FZVIuzrMU+UfIrHQDeR3QqgkzJ0JSGxq/dvaaAh1cKNW8zR4HQgcnhMnknPM8JU2Grg2km7kzio
+	YVpUcaPB6J9hJhDH+9nyIQFeaHKmUUq/nxrFZeNeIwIB/judMoOYkgz43V1nIrP5EsFcj1t6Tm4
+	JctghkXe+arwumiYCCaVBx+ftcmmqjJrOIfNBg4J1vkhCydBUl5Qknelq6je+hsaLFw768+OE16
+	4aSBmJkpD5w/vzQ+f04t+Q4do5yuDWfn4ddp6r5sh8RJ4ez1c+JBIUg6ydGjcczmvwfW90aYjLI
+	4uJuYtyFtx2uSHruegL5bsfjmeZJD3N4Zaoa4F+E+j0HOERVUso7yScRgO6BDbqOKU4WiMknKrn
+	uYNT69DDeyx7kOwq
+X-Received: by 2002:a05:6a00:2993:b0:8a0:70ff:ab2c with SMTP id d2e1a72fcca58-8e9eb095543mr4702763b3a.57.1797268719426;
+        Mon, 14 Dec 2026 09:18:39 -0800 (PST)
+Received: from dell ([185.220.238.209])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea448ad753sm4013877b3a.9.2026.12.14.09.18.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 09:18:39 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ray Jui <rjui@broadcom.com>,
+	Scott Branden <sbranden@broadcom.com>
+Cc: Dawei Feng <dawei.feng@seu.edu.cn>,
+	bcm-kernel-feedback-list@broadcom.com,
+	linux-media@vger.kernel.org,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] media: bcm2835-unicam: Fix refcount underflow and double DMA free
+Date: Tue, 15 Dec 2026 01:18:34 +0800
+Message-ID: <20261214171834.68328-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -53,199 +103,87 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-contig-buf-fix-v3-1-3a6a297ca6ca@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ7CIBBFr9KwFtOBtIgr72FcAJ22qAEDLdE0v
- btQVy50+Sb/vVlIxGAxkmO1kIDJRutdBr6riBmVG5DaLjNhNWuBAafGu8kOVM897e2TGoNdXQN
- vtJAkS4+A+bwFz5cPx1lf0UylUhajjZMPr+1jgrL7GU9AgaI8SKEUa7TqTjcMDu97HwZS6on99
- 1n2Tc8kVwIEtvjlr+v6Bsfud7L/AAAA
-X-Change-ID: 20261213-contig-buf-fix-cced00135b79
-To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Allan Siriani <allan@fatecpompeia.edu.br>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
- Bryan O'Donoghue <bod@kernel.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6326; i=bod@kernel.org;
- h=from:subject:message-id; bh=NVafH5Byfg01pGG8t7A2aKCUoHXev27ITpG6WSmHCyg=;
- b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrICMxqXrzcVcB9viurpCwbe65iu236pd5irjcE
- ogOQLWL7xSJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCayAjMQAKCRAicTuzoY3I
- OnrPEACmirke2GaXh4nyHjY2/qeV2jwVCsl31nbBH5/AYOZhl6rcy1LixOwsz3IHnbcE5QKNLsV
- efo6FOjwuUmGGW28xM1KaYnUWF3CH7vflBCr0BVRZEpcxpL5vsC6qsyehR/Nykdkz6QWvKTxXHr
- HyH9gJnGqR3ghzru31RlwXHERsFAcyhvbo40y/BP3IRJyb06ERq8yIMO2ujtRJyBp27XjsHNRb2
- Zj8rupQSfBX/dwhb2HcMxz3EaOUEBuNblWZO74Yrkl35fY3LmEn16TQpgX+NZuxhrqdefv8COOd
- hlVIDe0dXSqggS41mtl6rViY+TEN2t0Ud2KVw/9kNt16g5g1ssfi8QmUXRv5HzFOuOGubvE5ezU
- f97zcjV+KGpy3ysD3Kb4BRg/nz8d/bge5KRlsO7TJblVYlwgs72ZVfoq7rclp3RfuwCDosQG7yS
- CwnVI/TEok5C0dqUne1ZtUiTrCZmH21AGX/vrX8QSUp1NhQ1DoylbU6XkxvlJ2Z6bs1IcIZ44qo
- T1sDAcjmJA9SR0nadhLIliX4vOb+xQivcKed1TR04E+90lBwO7MbPoUZJdXRJhyTZPYS7BKCy1A
- Tp+KvhCnNL3dpuVQN0VvC0XhIBa7SQh1BRbpLm5xhMDZNsVZmM+/WYqnce8dapqTVKr7FnyXxw5
- 2crDgtDomlDhiBg==
-X-Developer-Key: i=bod@kernel.org; a=openpgp;
- fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
+Content-Transfer-Encoding: 8bit
 
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+unicam_async_complete() does not take a reference on struct unicam_device,
+yet its unregister error path calls unicam_put(unicam) after
+unicam_unregister_nodes(). Dropping the baseline reference acquired in
+unicam_probe() frees unicam prematurely while the async notifier and
+platform device remain active, causing immediate use-after-free accesses
+in async unbind and unicam_remove():
 
-A previous commit moved all of CAMSS buffers to use contiguous buffers.
-This was done because on systems without IOMMU we need to guarantee that
-addresses supplied to the upstream writing bus-master are physically
-contiguous.
+  BUG: KASAN: slab-use-after-free in __v4l2_async_register_subdev
+  Read of size 8
+  Call Trace:
+   __v4l2_async_register_subdev
+   v4l2_async_nf_try_complete
 
-The problem is contiguous buffers derived from vb2_dma_contig will also be
-uncached. This causes a massive performance collapse on some older
-platforms which wasn't immediately apparent on newer systems.
+In addition, both unicam_register_node() on video registration failure and
+unicam_unregister_nodes() call dma_free_coherent() on
+node->dummy_buf_cpu_addr without clearing it to NULL, leading to a second
+free when unicam_unregister_nodes() or unicam_remove() runs:
 
-Revert to the previous method where IOMMU is available. We want to retain
-the fix for non-IOMMU systems as the over-run is definitely a bug, but for
-systems with an IOMMU which is literally every system since aarch64 we want
-to keep the existing cached buffers since the IOMMU handles physically
-discontiguous buffers.
+  DMA-API: device driver tries to free DMA memory it has not allocated
+  Call Trace:
+   check_unmap
+   debug_dma_free_coherent
+   unicam_unregister_nodes
+   unicam_async_complete
 
-Fixes: b54a4c8ebf61 ("media: qcom: camss: Use contiguous DMA buffers")
-Reported-by: David Heidelberg <david@ixit.cz>
-Closes: https://lore.kernel.org/r/03d17da3-a7b3-4945-b5b6-fe7f65f6187c@ixit.cz
-Signed-off-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Signed-off-by: Bryan O'Donoghue <bod@kernel.org>
+Remove the unbalanced unicam_put(unicam) from unicam_async_complete() and
+reset node->dummy_buf_cpu_addr to NULL whenever it is freed.
+
+An earlier unmerged patch addressed only the dummy buffer double-free;
+this patch retains that fix and also removes the extra unicam_put() on
+the unicam_async_complete() error path.
+
+Fixes: 392cd78d495f ("media: bcm2835-unicam: Add support for CCP2/CSI2 camera interface")
+Link: https://lore.kernel.org/all/20260515152529.1007540-1-dawei.feng@seu.edu.cn/
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
-Changes in v3:
-- Takes Vijay's suggestion to use iommu_is_dma_domain() to determine IOMMU
-  presence not the DT entry existing.
-- Link to v2: https://patch.msgid.link/20261213-contig-buf-fix-v2-1-cf293a717e6e@kernel.org
+Notes:
+  Compile-tested with `make W=1 drivers/media/platform/broadcom/bcm2835-unicam.o`
+  (0 warnings). Reproduced the DMA-API double free and KASAN UAF in
+  QEMU/KASAN using a DT overlay and kprobe failure on unicam-embedded,
+  and verified 10/10 iterations pass cleanly with this fix.
+ drivers/media/platform/broadcom/bcm2835-unicam.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Changes in v2:
-- Adds note in revert about relying on IOVA contig.
-- Drops Cc: stable as the relevant patch is only in -next CI complains
-- Next kernel cycle will add a check for sgt IOVA contig but this
-  is not for this cycle.
-- Further work down the line for cache_hints may allow for userspace to
-  request IOVA contiguous cached buffers with the kernel automatically
-  handling cache flushing but that is not for this nearterm fix.
-- Link to v1: https://patch.msgid.link/20261213-contig-buf-fix-v1-1-e9897aa25bad@kernel.org
-
-To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-To: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-To: Allan Siriani <allan@fatecpompeia.edu.br>
-Cc: linux-media@vger.kernel.org
-Cc: linux-arm-msm@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
----
- drivers/media/platform/qcom/camss/Kconfig       |  1 +
- drivers/media/platform/qcom/camss/camss-video.c | 21 ++++++++++++++++++---
- drivers/media/platform/qcom/camss/camss.c       |  3 +++
- drivers/media/platform/qcom/camss/camss.h       |  1 +
- 4 files changed, 23 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/media/platform/qcom/camss/Kconfig b/drivers/media/platform/qcom/camss/Kconfig
-index 0ba39ec7fac76..1a879c65ca70a 100644
---- a/drivers/media/platform/qcom/camss/Kconfig
-+++ b/drivers/media/platform/qcom/camss/Kconfig
-@@ -6,6 +6,7 @@ config VIDEO_QCOM_CAMSS
- 	select MEDIA_CONTROLLER
- 	select VIDEO_V4L2_SUBDEV_API
- 	select VIDEOBUF2_DMA_CONTIG
-+	select VIDEOBUF2_DMA_SG
- 	select V4L2_FWNODE
- 	select GENERIC_PHY_MIPI_DPHY
- 	imply PHY_QCOM_MIPI_CSI2
-diff --git a/drivers/media/platform/qcom/camss/camss-video.c b/drivers/media/platform/qcom/camss/camss-video.c
-index 678d1cae8daec..a5bf4b21af3c4 100644
---- a/drivers/media/platform/qcom/camss/camss-video.c
-+++ b/drivers/media/platform/qcom/camss/camss-video.c
-@@ -14,6 +14,7 @@
- #include <media/v4l2-ioctl.h>
- #include <media/v4l2-mc.h>
- #include <media/videobuf2-dma-contig.h>
-+#include <media/videobuf2-dma-sg.h>
+diff --git a/drivers/media/platform/broadcom/bcm2835-unicam.c b/drivers/media/platform/broadcom/bcm2835-unicam.c
+index e7c708cdd7f..2832fce0ff5 100644
+--- a/drivers/media/platform/broadcom/bcm2835-unicam.c
++++ b/drivers/media/platform/broadcom/bcm2835-unicam.c
+@@ -2362,6 +2362,7 @@ static int unicam_register_node(struct unicam_device *unicam,
+ 	dma_free_coherent(unicam->dev, node->dummy_buf.size,
+ 			  node->dummy_buf_cpu_addr,
+ 			  node->dummy_buf.dma_addr);
++	node->dummy_buf_cpu_addr = NULL;
+ err_entity_cleanup:
+ 	media_entity_cleanup(&vdev->entity);
+ err_unicam_put:
+@@ -2381,10 +2382,12 @@ static void unicam_unregister_nodes(struct unicam_device *unicam)
+ 			node->registered = false;
+ 		}
  
- #include "camss-video.h"
- #include "camss.h"
-@@ -154,10 +155,21 @@ static int video_buf_init(struct vb2_buffer *vb)
- 						   vb);
- 	const struct v4l2_pix_format_mplane *format =
- 						&video->active_fmt.fmt.pix_mp;
-+	struct sg_table *sgt;
- 	unsigned int i;
- 
--	for (i = 0; i < format->num_planes; i++)
--		buffer->addr[i] = vb2_dma_contig_plane_dma_addr(vb, i);
-+	for (i = 0; i < format->num_planes; i++) {
-+		if (video->camss->has_iommu) {
-+			/* Relies on mapping being IOVA contig */
-+			sgt = vb2_dma_sg_plane_desc(vb, i);
-+			if (!sgt)
-+				return -EFAULT;
-+
-+			buffer->addr[i] = sg_dma_address(sgt->sgl);
-+		} else {
-+			buffer->addr[i] = vb2_dma_contig_plane_dma_addr(vb, i);
+-		if (node->dummy_buf_cpu_addr)
++		if (node->dummy_buf_cpu_addr) {
+ 			dma_free_coherent(unicam->dev, node->dummy_buf.size,
+ 					  node->dummy_buf_cpu_addr,
+ 					  node->dummy_buf.dma_addr);
++			node->dummy_buf_cpu_addr = NULL;
 +		}
-+	}
+ 	}
+ }
  
- 	if (format->pixelformat == V4L2_PIX_FMT_NV12 ||
- 			format->pixelformat == V4L2_PIX_FMT_NV21 ||
-@@ -712,7 +724,10 @@ int msm_video_register(struct camss_video *video, struct v4l2_device *v4l2_dev,
+@@ -2510,7 +2513,6 @@ static int unicam_async_complete(struct v4l2_async_notifier *notifier)
  
- 	q = &video->vb2_q;
- 	q->drv_priv = video;
--	q->mem_ops = &vb2_dma_contig_memops;
-+	if (video->camss->has_iommu)
-+		q->mem_ops = &vb2_dma_sg_memops;
-+	else
-+		q->mem_ops = &vb2_dma_contig_memops;
- 	q->ops = &msm_video_vb2_q_ops;
- 	q->type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
- 	q->io_modes = VB2_DMABUF | VB2_MMAP | VB2_READ;
-diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
-index ddf85e1b8ceac..dca94808c4e01 100644
---- a/drivers/media/platform/qcom/camss/camss.c
-+++ b/drivers/media/platform/qcom/camss/camss.c
-@@ -8,6 +8,7 @@
-  * Copyright (C) 2015-2018 Linaro Ltd.
-  */
- #include <linux/clk.h>
-+#include <linux/iommu.h>
- #include <linux/interconnect.h>
- #include <linux/media-bus-format.h>
- #include <linux/media.h>
-@@ -6014,6 +6015,7 @@ static int camss_init_pm_clks(struct camss *camss)
-  */
- static int camss_probe(struct platform_device *pdev)
- {
-+	struct iommu_domain *domain = iommu_get_domain_for_dev(&pdev->dev);
- 	struct device *dev = &pdev->dev;
- 	struct camss *camss;
- 	int ret;
-@@ -6026,6 +6028,7 @@ static int camss_probe(struct platform_device *pdev)
+ unregister:
+ 	unicam_unregister_nodes(unicam);
+-	unicam_put(unicam);
  
- 	atomic_set(&camss->ref_count, 0);
- 	camss->dev = dev;
-+	camss->has_iommu = domain && iommu_is_dma_domain(domain);
- 	platform_set_drvdata(pdev, camss);
- 
- 	camss->csiphy = devm_kcalloc(dev, camss->res->csiphy_num,
-diff --git a/drivers/media/platform/qcom/camss/camss.h b/drivers/media/platform/qcom/camss/camss.h
-index 734023839abe9..bf823b2bbd8a8 100644
---- a/drivers/media/platform/qcom/camss/camss.h
-+++ b/drivers/media/platform/qcom/camss/camss.h
-@@ -145,6 +145,7 @@ struct camss {
- 	const struct camss_resources *res;
- 	bool legacy_phy;
- 	struct pm_qos_request cpu_latency;
-+	bool has_iommu;
- };
- 
- struct camss_camera_interface {
-
----
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
-change-id: 20261213-contig-buf-fix-cced00135b79
-
-Best regards,
---  
-Bryan O'Donoghue <bod@kernel.org>
+ 	return ret;
+ }
+-- 
+2.53.0
 
