@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239287;
-	b=0ytmoy2rJneHs7ITWNN5G6V2rqmASd9rDMM/b7evW/OIJbxS+BIBNY6JqetTfKG/OjJg
-	 vykL5kMTvopMK5qAPSavjsEirImgX1Lh95z/mpjOoKhmmaCqlXvCMwygbcTHuX1Aw06Ol
-	 WgHOMI5nt+m1GDJgdv6Gc0Kb7EOMNkT2yKJykscKWWsIQI8Tuu4zC0vAgAdmCqufSzK39
-	 jzkrpHLHx1alhhJl4+KDC6P1Y/XMngjB1kRgIGnMU4qFtxf5CMwShSGRVcKyDGHBid3rN
-	 aWZHz5aDHRUtK/YKbXa2hxeClWla9ndoSRzJZ83jDWwgp4GQnpWNz566KVXjqx0+KFg==
+	b=RIArOQEOlfM+3l2CZLP1bm64Z0fd+KQOVBnYQyRG3bEjgiyzAQ39GbqL4TCF4gwL2s9C
+	 pIbWb6feLlFlKPTWvtuuiMAdne0wuCi6u3oWQgCTPr4qoxIUcZgI+QFVJA9tgWm/rxjQx
+	 upX3gdz2+IsIqyyzs0ixcP1HcwcOb+wXW31VQAPrB0diXuAA8BIvcDptMB0vF1TTrWAdM
+	 ndw13YgELbA0h4e+qiyL0mkLnYDb5NnflDE/xN0iyxH0bS46q3CmyB24OPGTeZsQNKcRF
+	 8JavQNdsnKgsSgYN+PvbRcqX1IBIj9hQ6lD5PusdoHWQmyj0LuHIPDzm5JYkT5wn9VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239287;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yUr0BUQGx3QmtGXdrj5LnVg8xWub2bQnC4HFXhUvN2g=;
-	b=IRe0Dibkll13W/ppxRGdCjQCjmIK58VlqX35eiCcxuES4R4jMZxvuslheCh+wG7Oa9yg
-	 WGDcfWRErwH/CWPWP2nerVeqFeZb4Blv7HzhsChO2JAXi+S7D8z7QUFhg3xFlZURPcB0n
-	 I9/ZE0M5jSxiillkh0VlSP/RCq1yVKgK5ZsQxR4oTtwPbykab+4MV2V1SnRczqg8MM4cD
-	 BY61aYvPcCVIbcwUsR1XHU9gEsAdIPJT7fwklRoSaS1Qc8EV+H693qEcQoC5tKRg4esUB
-	 WpR5lWNO5yyq0zr39uTGabuOide6Jg71XYgezbthMv4TJWaX3xT/hvZR/t+9+2hpKpQ==
+	bh=+v77oQZ0EySIRv77dZzq0RJsNMQxlATwu0roaqi6il4=;
+	b=LZ/3hQy/5myw1Eee7JELNmBPUVG1x+YBVpRnT6LSDDLiy2MVyEpUSWt8+Mm7wF/oxy8Z
+	 LK/RDHr1tryn4OyNhfBiFpITJL6c/rnR9/32c/E1g6cdsJr9WYv91qzRQnawpiV8TrKou
+	 wOW71iZ4+cphgDPigkCD4VXKEAp688nX7zv8ozsNrFF/XGCn0lTfGdysGG0sD3pHThvAP
+	 Nm+4SPshJZQhUAtCoGvocYd4QhGWpLgfxLc8SZAIIBIvOMi1YlSizoA/pS3oZNGJ+y/Of
+	 0WFXUaR3/dzN+TlXZDkTdXbiIh7ulEXT7ibVhYe3HMYEQ+PHAemDJvpU0xui0gnrQpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FpY7TTJq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBf71Jyz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1591F60753D8;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E4466075CD8;
 	Mon, 14 Dec 2026 09:08:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FpY7TTJq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49F5B1F02809;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBf71Jyz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B30911F02803;
 	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239287;
-	bh=yUr0BUQGx3QmtGXdrj5LnVg8xWub2bQnC4HFXhUvN2g=;
+	bh=+v77oQZ0EySIRv77dZzq0RJsNMQxlATwu0roaqi6il4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FpY7TTJqQdZ8AQLD0GnL99xC4YVSdI7WprPGTl1WcIamnE4XrDpIYQiOLXCZgXhW0
-	 syCNEVuce3DWrzOsOsPfa4N/ZZcdrKM6RfVJPkij3kRzFERdLfGAY2uXL5eEfzJEiK
-	 BDs88sKU18qJ9K+SammMcLQ+JEhKrBfE28HogDD8j7xgInfGGfAupr6n/Vi/4x21gR
-	 Zrp4CAHUPXtCSiTrxeVGiRznikjL6r0Iqtqt3+f/9xLtWc1f+44kCLHO6IuDYVZgZt
-	 0HdE8ByOC79D+RwD9EQiuKMibRHgJAHmkFIIdsaf7uKUaUQxyrh4NVVBVgWgWZ+aQL
-	 odhbNm/J+/ouQ==
+	b=YBf71Jyz5LSPklt1GKy+vxcyDvVRnBN7F4prVJcPpn90T5jL8H3O4WgIcP0JXjtrK
+	 biF5127PCITUMg8ozlNiT0HkR7P2CrvMJV3AgVJ2taQxWNDOeLWjlKsFd+BWq5GWau
+	 4Yk0wAs5wnG6qAWTgjE5klLD3oQLPevDzAnDrDCMPZANbWDRB+7cMoIlnr2eUbb8Oi
+	 t938pf26hRW4lvm1xAM8P+cGdB15JvQmGuO8cLxQ0Xd92wNqsRmfevJgVlJw4o9ymZ
+	 9fIBhnV5HZTQtlml4m8RIGQME1VhV9VQQRpHtTICAntWuO7LFqpDGbyrsY+lxThyPx
+	 1gGuU3BstGiDw==
 Date: Mon, 14 Dec 2026 10:08:04 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, Hans Verkuil <hverkuil@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
-Subject: Re: [PATCH] media: vpif_display: free channel objects after the IRQ
- is freed
-Message-ID: <20261214-greedy-busy-echidna-a3beeb@quoll>
-References: <20261210080045.4187745-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Hans Verkuil <hverkuil@kernel.org>, linux-kernel@vger.kernel.org, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org
+Subject: Re: [PATCH] media: cobalt: Flush queued work before unmapping bar1
+Message-ID: <20261214-fluffy-roadrunner-of-felicity-8d6ee4@quoll>
+References: <20261209215010.1108724-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -60,90 +58,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261210080045.4187745-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261209215010.1108724-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Thu, 10 Dec 2026 16:00:43 +0800, Yuanfu Xie wrote:
-> vpif_probe() registers vpif_channel_isr() with devm_request_irq(),
-> passing &vpif_obj.dev[res_idx]->channel_id as the dev_id cookie.
-> That pointer points into a struct channel_obj allocated with
-> kzalloc_obj() by initialize_vpif() and freed by free_vpif_objs(),
-> which kfree()s every vpif_obj.dev[i].
+On Thu, 10 Dec 2026 05:50:04 +0800, Yuanfu Xie wrote:
+> In cobalt_remove() and in the err_pci unwind of cobalt_probe()
+> (drivers/media/pci/cobalt/cobalt-driver.c), cobalt_free_msi() calls
+> free_irq() on the IRQF_SHARED handler cobalt_irq_handler. With
+> CONFIG_DEBUG_SHIRQ=y, free_irq() invokes the handler once; the handler
+> queues cobalt->irq_work_queue with queue_work()
+> (drivers/media/pci/cobalt/cobalt-irq.c:173). The unwind then runs
+> cobalt_pci_iounmap(), which unmaps cobalt->bar1 and clears it
+> (cobalt-driver.c:285-286), and destroys the workqueue only afterwards
+> (cobalt-driver.c:746 and :781), so destroy_workqueue() flushes the
+> already-queued work after bar1 is gone.
 > 
-> vpif_remove() calls free_vpif_objs() before returning, and the probe
-> error path does the same at the vpif_free label.  The devm-allocated
-> IRQ action is only released afterwards, when the driver core runs
-> devres_release_all() -> free_irq().  With CONFIG_DEBUG_SHIRQ enabled,
-> free_irq() invokes the handler once with the dev_id cookie, so
-> vpif_channel_isr() reads *(int *)dev_id from memory that
-> free_vpif_objs() has already freed.  Every driver unbind takes this
-> path; with KASAN it reports a slab-use-after-free:
+> When the flushed cobalt_irq_work_handler runs after the unmap, it reads
+> COBALT_SYS_STAT_MASK through cobalt_read_bar1()
+> (drivers/media/pci/cobalt/cobalt-irq.c:213), which is an ioread32() on
+> the stale mapping, and the read faults. This is reached by unbinding the
+> device, which runs cobalt_remove(), or by a probe failure reaching
+> err_pci. The oops observed:
 > 
->   BUG: KASAN: slab-use-after-free in vpif_channel_isr [vpif_display]
->   Read of size 4 at addr ffff8880090206b8 by task rmmod/86
+>   BUG: unable to handle page fault for address: ffffc90000900508
+>   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+>   Workqueue: cobalt-0 cobalt_irq_work_handler [cobalt]
+>   RIP: 0010:ioread32+0x32/0x70
 >   Call Trace:
->     vpif_channel_isr [vpif_display]
->     free_irq
->     release_nodes
->     devres_release_all
->     device_unbind_cleanup
->     device_release_driver_internal
->     driver_detach
->     bus_remove_driver
->   Freed by task 86:
->     kfree
->     vpif_remove [vpif_display]
+>    <TASK>
+>    process_one_work+0x5a7/0xcf0
+>    ? __pfx_cobalt_irq_work_handler+0x10/0x10 [cobalt]
+>    worker_thread+0x30f/0x5b0
+>    kthread+0x1dc/0x220
+>    </TASK>
+>   CR2: ffffc90000900508
 > 
-> Fix this by allocating the channel objects with
-> devm_kzalloc_obj() in initialize_vpif() instead of kzalloc_obj(),
-> so they are released from the same devres list as the IRQ, and by
-> dropping free_vpif_objs() and the vpif_free label.  Device-managed
-> resources are released in reverse order of registration, so
-> free_irq() -- including its DEBUG_SHIRQ synthetic callback -- now
-> runs before the channel objects are freed.  The success path is
-> unchanged.
+> Drain the work before bar1 is invalidated: in cobalt_remove(),
+> destroy_workqueue() now immediately follows cobalt_free_msi(), before
+> cobalt_s_bit_sysctrl() and cobalt_pci_iounmap(); in the err_pci path,
+> flush_workqueue() is added after cobalt_free_msi() and before
+> cobalt_pci_iounmap(), leaving the existing destroy_workqueue() at err_wq
+> for the earlier failure branches. The work queued by the free_irq()
+> spurious call is then completed while bar1 is still mapped. There is no
+> functional change on the success path.
 > 
-> Fixes: 9c63e01e2b67 ("[media] media: davinci: vpif_display: Convert to devm_* api")
+> Fixes: 85756a069c55 ("[media] cobalt: add new driver")
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested on Linux 7.4-rc6 (292ac9b693fa) in QEMU on a debug kernel
-> config with CONFIG_KASAN, CONFIG_DEBUG_SHIRQ=y, CONFIG_PROVE_LOCKING,
-> CONFIG_DEBUG_OBJECTS_TIMERS and CONFIG_DEBUG_OBJECTS_WORK enabled.
-> vpif.ko and vpif_display.ko were built unmodified out of tree against
-> that tree; a stub module registers a vpif_display platform device with
-> platform_data (subdev_count=0) and an IRQ resource so that probe
-> succeeds, and another stub module plus a reserved memory page
-> (memmap=4K$0x10000000) provides the vpif.ko register window.  The
-> free_irq() DEBUG_SHIRQ synthetic callback is synchronous in the rmmod
-> thread.  Before the patch, rmmod hit the KASAN slab-use-after-free
-> below in 3 out of 3 runs.  With the patched module and an identical
-> test setup, probe and rmmod complete and no KASAN or other warning
-> appears in 1 out of 1 runs.
-> scripts/checkpatch.pl --strict reports no errors or warnings for this
-> patch, and the patched module builds and loads.
+> Tested on Linux 7.4-rc6 (292ac9b693fa), forensic kernel config with
+> KASAN, lockdep and CONFIG_DEBUG_SHIRQ, run in QEMU. The cobalt driver
+> does not correspond to a QEMU device, so probe and removal were driven
+> against a stand-in PCI device (q35 machine, pcie-root-port, e1000e
+> bound to cobalt via driver_override, module built out-of-tree from the
+> unmodified sources with cobalt(ignore_err=1)), together with an
+> environment stub module: it fakes register read values (kretprobes on
+> ioread8/ioread32 for the stand-in BAR range) and widens the teardown
+> window (when the second pci_iounmap return unmaps bar1 it requeues the
+> work and busy-waits, so the teardown thread stays inside the
+> iounmap-to-destroy_workqueue window; the stub only supplies the
+> environment and does not modify the driver). With the unpatched module
+> the oops below appeared in 3 out of 3 runs; the excerpt is from one of
+> them. With the patched module built from the same sources, the same
+> test runs to completion with no oops or warning and shuts down
+> normally; probe and removal behave as before. The patched module
+> builds against the same tree, and scripts/checkpatch.pl --strict
+> reports 0 errors and 0 warnings.
 > 
 > A reproducer is available privately on request.
 > 
-> [    6.677860] BUG: KASAN: slab-use-after-free in vpif_channel_isr+0x1e/0x330 [vpif_display]
-> [    6.677866] Read of size 4 at addr ffff8880090206b8 by task rmmod/86
+> [    3.718335] BUG: unable to handle page fault for address: ffffc90000900508
 > 	...
-> [    6.677877] Call Trace:
-> [    6.677916]  vpif_channel_isr+0x1e/0x330 [vpif_display]
-> [    6.677920]  free_irq+0x350/0x4c0
-> [    6.677926]  release_nodes+0x5a/0x90
-> [    6.677930]  devres_release_all+0xec/0x140
-> [    6.677942]  device_unbind_cleanup+0x4d/0x120
-> [    6.677945]  device_release_driver_internal+0x25a/0x2f0
-> [    6.677949]  driver_detach+0x80/0xf0
-> [    6.677953]  bus_remove_driver+0xa8/0x110
-> [    6.677956]  __do_sys_delete_module+0x25e/0x3b0
+> [    3.719742] Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 > 	...
-> [    6.678075] Freed by task 86:
-> [    6.678084]  kfree+0x324/0x510
-> [    6.678086]  vpif_remove+0x45/0x60 [vpif_display]
+> [    3.721024] Workqueue: cobalt-0 cobalt_irq_work_handler [cobalt]
+> [    3.721313] RIP: 0010:ioread32+0x32/0x70
+> 	...
+> [    3.725378] Call Trace:
+> [    3.725501]  <TASK>
+> 	...
+> [    3.725812]  process_one_work+0x5a7/0xcf0
+> 	...
+> [    3.726650]  ? __pfx_cobalt_irq_work_handler+0x10/0x10 [cobalt]
+> [    3.726935]  worker_thread+0x30f/0x5b0
+> 	...
+> [    3.727324]  kthread+0x1dc/0x220
+> 	...
+> [    3.728795]  </TASK>
+> 	...
+> [    3.729462] CR2: ffffc90000900508
 > ---
->  .../media/platform/ti/davinci/vpif_display.c  | 34 ++++---------------
->  1 file changed, 7 insertions(+), 27 deletions(-)
+>  drivers/media/pci/cobalt/cobalt-driver.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
 > 
 
 You sent multiple independent patches, to multiple independent
