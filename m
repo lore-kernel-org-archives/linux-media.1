@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239282;
-	b=l4VrpzYf1xbndd5hu+hEnNkqOtNylvRlkpJQv0nMfjqPZGGA5YohcaH6JmoofT1V+PNY
-	 LkdmhJ9l4VrP7PEascdAdW0G6wNvRAy0NBaRGTGF+I6nbFJaVL2+J7/TgmrGCn/zmjLw6
-	 30F8ocTz0mZIQZp2wodo1sVGW20AExXru3G/TX5BaPFQa/MQvmINFSEGzRKbpJgEGGVtx
-	 GJjdjpka6IkY7MkZr+Luww2vOfhMOdYtOrO2z3B0CN0+yagHoPV8r3WHFLSwYCA0847Ik
-	 h+IhTSBVSZUxPC/wO+tUZ871h9OWP4a2l5+DN7DIQZzkwQ7Sv9BYQq0AYPI106mTNgg==
+	b=ZEoY2agRwyVnnRwEpUNN32YlTl3Yf2sci0XTTgZ01RZau5m5zYcobmWDQL3IEThysCHs
+	 NvsXCTkAfftJ4A2TYbVmPZ9nzjAiZKhU4M3+X0CoUBqVcEwcZ7F5qaKYO4dFZualz8JsA
+	 NC7pnQk8qxZRw/8v4fjxbjWBNEHLxHw0WjDLmIlZZycsul5Ycfb908KDF8hboUzpyHZF4
+	 J198gxTEJfP7VGJxW9MH+quv1tw0WY8tmB7OgDklAW9UyCtuToFH+XrnYGX3koyKRyYk+
+	 SzrkpB88ek7ldDpX/5sgIN5/eD1zSHp0yrDbpkE0Wr2l7S5WBNVkXbq9rWt0JAqZGcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rhSKP8bGNxRwIZjuX1L3hAq5sK2xMTpzxQemi/6klBg=;
-	b=D9SmZ7f8lLcnnKTQBE6LUUJa8SBTAPkME+bqq0F5UnP75jqurlLxwXQF63MqCKBnwWoq
-	 qwfkwd56UH8IaqcGX7vdrtRJgHTzp1f24aECoQ2M8X9rMvtKjy4y2bcMN5GIIYU2KWMZ5
-	 5aNMjhU4ZLhq3Tt4sLcv3ziK5ta+0neHSyPWh43MFusdESJjGuGLhd68yK71STfMIveYO
-	 rUw4ijB88udbUkjMJrQ2eEFzf1FBpvnf24jmeC3cn1RE43avHmRSBaannCOJbuCXkegmi
-	 0Cu4Q4vBFNMbTcN7KfoBnQClRBj7giiTIgJSB+20+QadCd4M53jpLmCrPNvZ4MnfhyQ==
+	bh=DIg472nG3wynBKP4ERMHPmFt/tBlsr8birYxWosKRqA=;
+	b=OlIhQjr880iHdnnUkGM4N8mBZf+MYCopEa4us0f051fwlCLpUrhGxElbpFtZKZ3PHFQx
+	 PZR3PmSYVyJhVIHKuhk4+B0FLf24r5ZNSnhxDLvhD1rmaPuFhmv3uHOIxFu43HmnHzsMt
+	 yqz4MVTrcbSRiZkxT0Rx7UmwnITVo40p6nttkJn4QzjUa8Jc4lGieTMCs4mk0egCyG0od
+	 xep0+B+kgLQ/qkjHB37xkn1Xvg/E5m1rjrlJA9LlquLc+8i656+Inbj8/hmjDXpPjUCt7
+	 Ipqotq+6V9W6qobmftdLxZvgClOnYtE6OU9jU7CIpEBkxaG6UJx5g6uhEXbMA7oaogQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dc4AidbO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIjLC7iy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D36D607188E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46A046070420;
 	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dc4AidbO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71C941F02812;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIjLC7iy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F0D01F01D63;
 	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239282;
-	bh=rhSKP8bGNxRwIZjuX1L3hAq5sK2xMTpzxQemi/6klBg=;
+	bh=DIg472nG3wynBKP4ERMHPmFt/tBlsr8birYxWosKRqA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Dc4AidbOuqwyRHyvOHbUuUWA9hTbcau6+jzwOYO4g4TtKe5nJtKXmE22Q16N6TMJr
-	 fFXvSrj17bo1aSPZO85x5wIqDHWjzCXEyCD6u77hS648cg+v1kXaoqQCdQDKX7rLP2
-	 8iIWdlm+y04N2voDBzjAzZoSpct39iUsBPBBT5JqY5ILQjJvPPG+D70LFyThvHJFcq
-	 sEXES3Yl4labKxjJurug1+aswUgtlYTzAhXRCqEjq6feDXFv4yxau9iJCg6E8x/xD1
-	 ZXWKJ4RRvy0zX2hARN/i+o4h1x5RFkk+2F5EQE551EFhr79i7qGURreO+ENDiwy63S
-	 UKQJqgRJCt8hQ==
+	b=RIjLC7iyPGeehAC7MnMAPj58JQ11IybU8/f2/7ghxT8s77PFiLkWTmhQapD4q3m4o
+	 Htarns5dGSiu7DunqEiuqNlcmvdQ6+MqcMj6XSoP+SapJ59YRNyiJ8dceCMSb4Q3oY
+	 rrHUfZ9Lt3xmnTM74fCUVMDyRmncQ6521Ifi8xQOf3T7KYIxlugDUZa965z8+trdHG
+	 vL6UWOg4IHlJepgHPl5gDsvwsMEajaL+c5N8nhFPXwtTsF0EMJii4WXJ2O0BbL43s8
+	 k4h0HEvkAkEBSsz8LOB51funLKJx4+sld56y3WmIiXvZTg6h23Rft4NB5WKS3mD2WW
+	 VXN5XjAwMjr6w==
 Date: Mon, 14 Dec 2026 10:07:59 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-stm32@st-md-mailman.stormreply.com, 
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, linux-arm-kernel@lists.infradead.org, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>
-Subject: Re: [PATCH] media: stm32-dma2d: manage the m2m device lifetime with
+Cc: Samuel Holland <samuel@sholland.org>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
+	linux-media@vger.kernel.org, linux-sunxi@lists.linux.dev, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>
+Subject: Re: [PATCH] media: sun8i-di: manage the m2m device lifetime with
  devres
-Message-ID: <20261214-dramatic-ancient-bug-cac0d7@quoll>
-References: <20261212092733.2752538-1-haojiang@stu.pku.edu.cn>
+Message-ID: <20261214-rough-sapphire-kingfisher-228b69@quoll>
+References: <20261212092742.2752613-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -62,73 +62,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212092733.2752538-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212092742.2752613-1-haojiang@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:27:33 +0800, Hao Jiang wrote:
-> dma2d_remove() releases the mem2mem device before the video device is
-> unregistered and before the interrupt is freed. v4l2_m2m_release() frees
-> struct v4l2_m2m_dev, but /dev/videoN remains registered until the
-> following video_unregister_device() call, and the IRQ stays requested
-> until devres_release_all() runs after remove() returns.
+On Sat, 12 Dec 2026 17:27:42 +0800, Hao Jiang wrote:
+> deinterlace_remove() frees the m2m device before the interrupt handler is
+> unregistered:
 > 
-> A userspace open() that races with the removal still succeeds, and
-> dma2d_open() stores the freed m2m_dev pointer in the new context; the
-> matching close() then calls v4l2_m2m_cancel_job(), which takes
-> spin_lock_irqsave(&m2m_dev->job_spinlock) on freed memory. An interrupt
-> arriving in the same window makes dma2d_isr() call v4l2_m2m_job_finish()
-> on the freed m2m_dev as well.
+> 	v4l2_m2m_release(dev->m2m_dev);
+> 	video_unregister_device(&dev->vfd);
+> 	v4l2_device_unregister(&dev->v4l2_dev);
 > 
-> Fix this by tying the m2m device lifetime to the device lifetime instead
-> of releasing it by hand in the middle of teardown.  Create the m2m device
-> before requesting the interrupt and register v4l2_m2m_release() as a
-> devres action with devm_add_action_or_reset().  Devres actions are
-> released in reverse order of registration, so the interrupt is freed
-> before the m2m device, while video_unregister_device() in dma2d_remove()
-> runs even earlier and removes the video node before either is released;
-> v4l2_open() therefore rejects new opens with -ENODEV and no context can
-> reference the freed m2m_dev.  Delete the manual v4l2_m2m_release() from
-> dma2d_remove() and from the probe error paths.  An interrupt delivered
-> while the video device is being unregistered still sees a valid m2m_dev,
-> so no new race window is introduced.
+> v4l2_m2m_release() is a plain kfree() of struct v4l2_m2m_dev. The handler
+> installed by devm_request_irq() in deinterlace_probe() stays requested
+> until deinterlace_remove() returns and the driver core runs
+> devres_release_all(). An interrupt delivered in that window reaches
+> deinterlace_irq(), whose first statement is
 > 
-> Fixes: 002e8f0d5927 ("media: stm32-dma2d: STM32 DMA2D driver")
+> 	ctx = v4l2_m2m_get_curr_priv(dev->m2m_dev);
+> 
+> and v4l2_m2m_get_curr_priv() takes
+> spin_lock_irqsave(&m2m_dev->job_spinlock) on the freed object. The window
+> does not depend on userspace using the device: the m2m device is
+> dereferenced before the if (!ctx) check, so one interrupt during removal
+> is enough.
+> 
+> The KASAN report below was captured on 7.4-rc6 in QEMU, and the same
+> report reproduces on current mainline (07aa4b02beee). Without the patch
+> it reproduces in 3/3 runs on 7.4-rc6; with the patch applied the same
+> test produces no report in 1/1 run. The faulting address is 0x230 bytes
+> into the freed kmalloc-1k object, i.e. the lockdep map of job_spinlock
+> (job_spinlock is at m2m_dev+0x218), and the allocation and free stacks
+> point at v4l2_m2m_init() from deinterlace_probe() and kfree() from
+> deinterlace_remove().
+> 
+> Create the m2m device before the interrupt is requested, and release it
+> through devres instead of explicitly in remove(): call v4l2_m2m_init()
+> before devm_request_irq() and hand v4l2_m2m_release() to
+> devm_add_action_or_reset(). Devres actions run in reverse order of
+> registration, so the IRQ action installed afterwards is released first
+> and v4l2_m2m_release() runs only after the interrupt handler has been
+> removed. The explicit v4l2_m2m_release() in deinterlace_remove() is gone,
+> and so is the err_video rollback path that only existed for a
+> v4l2_m2m_init() failure: devm_add_action_or_reset() also releases the m2m
+> device when probe fails after it has been created. No explicit
+> free_irq()/devm_free_irq() is needed, so the IRQ stays owned by devres.
+> 
+> Fixes: a4260ea49547 ("media: sun4i: Add H3 deinterlace driver")
 > Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y,
-> CONFIG_DEBUG_SHIRQ=y and CONFIG_DEBUG_OBJECTS=y: without the patch the
-> KASAN report below appears on 3/3 runs; with this patch applied to the
-> same kernel and the same workload the same unbind still reaches the
-> widened removal window, the racing open() is rejected because the video
-> device is already unregistered, and no report appears (1/1).  The
-> unpatched module was re-run with the same harness to confirm the trigger
-> still reproduces.  The driver and its v4l2-mem2mem dependency were built
-> from that tree.
-> A reproducer is available privately on request.
+> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
+> (07aa4b02beee), with CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
+> CONFIG_LOCKDEP=y and CONFIG_DEBUG_SPINLOCK=y. The sun8i-di module under
+> test was unmodified; only the test environment was added (a stub
+> platform device supplying MMIO, IRQ, clock and reset resources). In the
+> test environment only, the removal window was widened with a kretprobe.
+> Without the patch the KASAN report appears in 3/3 runs on 7.4-rc6 and in
+> 1/1 run on mainline. With this patch applied the same test still opens
+> the window and still injects the fake interrupt after
+> v4l2_m2m_release(), but no KASAN report and no warning appears and the
+> unbind completes normally (1/1 run on 7.4-rc6). A run without widening
+> also hit the same report once. A reproducer is available privately on
+> request.
 > 
-> [   11.947734] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-> [   11.947750] Read of size 1 at addr ffff88800c5f4a30 by task sh/73
-> [   11.947768] CPU: 1 UID: 0 PID: 73 Comm: sh Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
-> [   11.947785] Call Trace:
-> [   11.947796]  <TASK>
-> [   11.947976]  v4l2_m2m_cancel_job+0x97/0x320 [v4l2_mem2mem]
-> [   11.948080]  v4l2_m2m_ctx_release+0xd/0x30 [v4l2_mem2mem]
-> [   11.948119]  dma2d_release+0x5f/0xa0 [stm32_dma2d]
-> [   11.948133]  v4l2_release+0x12b/0x1a0
-> [   11.948147]  __fput+0x1f1/0x4b0
-> [   11.948190]  __x64_sys_close+0x50/0x90
-> [   11.948288] Allocated by task 83:
-> [   11.948327]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
-> [   11.948355]  dma2d_probe+0x349/0x4a0 [stm32_dma2d]
-> [   11.948491] Freed by task 91:
-> [   11.948526]  kfree+0x31f/0x500
-> [   11.948534]  dma2d_remove+0x4b/0xa0 [stm32_dma2d]
-> [   11.948609] The buggy address is located 560 bytes inside of
-> [   11.948609]  freed 1024-byte region [ffff88800c5f4800, ffff88800c5f4c00)
+> [    9.144889] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+> [    9.144907] Read of size 1 at addr ffff88800bacea30 by task repro/81
+> [    9.144964] Call Trace:
+> [    9.144971]  <IRQ>
+> ...
+> [    9.145157]  _raw_spin_lock_irqsave+0x3b/0x60
+> [    9.145234]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
+> [    9.145296]  deinterlace_irq+0x27/0x210 [sun8i_di]
+> ...
+> Allocated by task 82:
+> [    9.145942]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
+> [    9.145983]  deinterlace_probe+0x41d/0x5e0 [sun8i_di]
+> ...
+> Freed by task 92:
+> [    9.146238]  kfree+0x31f/0x500
+> [    9.146249]  deinterlace_remove+0x3a/0x60 [sun8i_di]
+> [    9.146278]  unbind_store+0xac/0xb0
+> ...
+> [    9.146352] The buggy address belongs to the object at ffff88800bace800
+> [    9.146352]  which belongs to the cache kmalloc-1k of size 1024
+> [    9.146361] The buggy address is located 560 bytes inside of
+> [    9.146361]  freed 1024-byte region [ffff88800bace800, ffff88800bacec00)
 > 
->  drivers/media/platform/st/stm32/dma2d/dma2d.c | 28 +++++++++++++++++----------
->  1 file changed, 18 insertions(+), 10 deletions(-)
+>  drivers/media/platform/sunxi/sun8i-di/sun8i-di.c |   27 ++++++++++++----------
+>  1 file changed, 15 insertions(+), 12 deletions(-)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
