@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239287;
-	b=RIArOQEOlfM+3l2CZLP1bm64Z0fd+KQOVBnYQyRG3bEjgiyzAQ39GbqL4TCF4gwL2s9C
-	 pIbWb6feLlFlKPTWvtuuiMAdne0wuCi6u3oWQgCTPr4qoxIUcZgI+QFVJA9tgWm/rxjQx
-	 upX3gdz2+IsIqyyzs0ixcP1HcwcOb+wXW31VQAPrB0diXuAA8BIvcDptMB0vF1TTrWAdM
-	 ndw13YgELbA0h4e+qiyL0mkLnYDb5NnflDE/xN0iyxH0bS46q3CmyB24OPGTeZsQNKcRF
-	 8JavQNdsnKgsSgYN+PvbRcqX1IBIj9hQ6lD5PusdoHWQmyj0LuHIPDzm5JYkT5wn9VQ==
+	t=1797239282;
+	b=ugeQ5YqXQlGX/IRf4sLd63tiG05fIEjPihUs9U5mggV/OeSi1bi4a/TX2q+B8DJvfZHk
+	 Am39eq4unmLhckogS7hOdVEIpJPJd2IeMMC44Jjat7owh7YKhfcUiL4fWk03S7no49j8A
+	 QmVV71M8mrD42kDUDLavST7Q5j3T0rU2NjHZ3D1u1ofLSJ3sb97tt8Z0QRH9/cXdnqZM7
+	 +5rnzraN1VasXTrAUWKKaysZsJWyPS3FR8z6L++fQJEgnrzaZq+tZcK2yO4rr/vibOYhA
+	 GwBlZSLkjQvf2hvKkMevPd1DxN5JF+h0m0Wyn0b+K6yCEdbVhsb5ggQCgEAujIe2g+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239287;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+v77oQZ0EySIRv77dZzq0RJsNMQxlATwu0roaqi6il4=;
-	b=LZ/3hQy/5myw1Eee7JELNmBPUVG1x+YBVpRnT6LSDDLiy2MVyEpUSWt8+Mm7wF/oxy8Z
-	 LK/RDHr1tryn4OyNhfBiFpITJL6c/rnR9/32c/E1g6cdsJr9WYv91qzRQnawpiV8TrKou
-	 wOW71iZ4+cphgDPigkCD4VXKEAp688nX7zv8ozsNrFF/XGCn0lTfGdysGG0sD3pHThvAP
-	 Nm+4SPshJZQhUAtCoGvocYd4QhGWpLgfxLc8SZAIIBIvOMi1YlSizoA/pS3oZNGJ+y/Of
-	 0WFXUaR3/dzN+TlXZDkTdXbiIh7ulEXT7ibVhYe3HMYEQ+PHAemDJvpU0xui0gnrQpQ==
+	bh=88wN70Iljdk11qgMYmtN6u9bw9HEyFmAa2V0Nti6VOE=;
+	b=i22GHpKip98AeXLE6/AyF1uxTRddmqwSR6GT3DECmEQMEsuz4+JxJPJyzm8+AU1HAbmM
+	 1YSK+JRRrl8T/GAeJ4tbUqxc0bDtAtq44+ImaPQHzBS6Sh+dXS/gt7mkGU71l31GrjxoH
+	 lgvtrLPTDp22wfDG/QmL5XiL8yCTxoxTcp1g3K5hXH8yLIZZojB7+5bwvMgDMNVQh/3mA
+	 wb6WGcL4sXHi3x5gCQCHQJOPQFmBlRxeQBLbConS+teuBvQRDxFvTVGNEBQgyOrF1kpau
+	 IMPM50AVDnqxhCu9Ra4uAVraH10qSpBBDpLjbC0BOFA9ltnWeZl+VDQgwq07dZcTpcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBf71Jyz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjHpC2oo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E4466075CD8;
-	Mon, 14 Dec 2026 09:08:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA46560718BA;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBf71Jyz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B30911F02803;
-	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjHpC2oo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFB0C1F02830;
+	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239287;
-	bh=+v77oQZ0EySIRv77dZzq0RJsNMQxlATwu0roaqi6il4=;
+	s=k20260515; t=1797239282;
+	bh=88wN70Iljdk11qgMYmtN6u9bw9HEyFmAa2V0Nti6VOE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YBf71Jyz5LSPklt1GKy+vxcyDvVRnBN7F4prVJcPpn90T5jL8H3O4WgIcP0JXjtrK
-	 biF5127PCITUMg8ozlNiT0HkR7P2CrvMJV3AgVJ2taQxWNDOeLWjlKsFd+BWq5GWau
-	 4Yk0wAs5wnG6qAWTgjE5klLD3oQLPevDzAnDrDCMPZANbWDRB+7cMoIlnr2eUbb8Oi
-	 t938pf26hRW4lvm1xAM8P+cGdB15JvQmGuO8cLxQ0Xd92wNqsRmfevJgVlJw4o9ymZ
-	 9fIBhnV5HZTQtlml4m8RIGQME1VhV9VQQRpHtTICAntWuO7LFqpDGbyrsY+lxThyPx
-	 1gGuU3BstGiDw==
-Date: Mon, 14 Dec 2026 10:08:04 +0100
+	b=JjHpC2ooCxf+6CuxClQuD/NXDMXYU2z/leRzdU08cYWkQblmJ78wCrPvwaXaDViJ/
+	 VIpBoN2AtcYp+iJj57FxAZ1htzLSo8aLxTKH1orsyQmXaLJy2/s31KzyJVcWS5DKWe
+	 FmgJqkXtie2IJGEThEtYX+7mz7Wkwshl72xQJTk/Z8JvbAQk6lEhDY9FM/Pk1Kk9d+
+	 WNdwoDalBKNKN4ItfRMfr1AVR7WAfZKWaEpZ0rbv2aEGEGPFnP45/FsWO5Ca3skG3y
+	 dlnG4Hjz1bTHXIxwtFfcpn4+twae72iA79f+9t1eNkm6285QZ4pL6rOY7f6NUIAlzJ
+	 3RDgO3nHYOtHw==
+Date: Mon, 14 Dec 2026 10:07:59 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Hans Verkuil <hverkuil@kernel.org>, linux-kernel@vger.kernel.org, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org
-Subject: Re: [PATCH] media: cobalt: Flush queued work before unmapping bar1
-Message-ID: <20261214-fluffy-roadrunner-of-felicity-8d6ee4@quoll>
-References: <20261209215010.1108724-1-yuanfuxie@stu.pku.edu.cn>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: linux-media@vger.kernel.org, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Peter Griffin <peter.griffin@linaro.org>, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-samsung-soc@vger.kernel.org
+Subject: Re: [PATCH] media: exynos-gsc: disable the IRQ before releasing
+ m2m_dev
+Message-ID: <20261214-polite-festive-turaco-c3147a@quoll>
+References: <20261212092627.2751926-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,98 +62,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261209215010.1108724-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212092627.2751926-1-haojiang@stu.pku.edu.cn>
 
 
-On Thu, 10 Dec 2026 05:50:04 +0800, Yuanfu Xie wrote:
-> In cobalt_remove() and in the err_pci unwind of cobalt_probe()
-> (drivers/media/pci/cobalt/cobalt-driver.c), cobalt_free_msi() calls
-> free_irq() on the IRQF_SHARED handler cobalt_irq_handler. With
-> CONFIG_DEBUG_SHIRQ=y, free_irq() invokes the handler once; the handler
-> queues cobalt->irq_work_queue with queue_work()
-> (drivers/media/pci/cobalt/cobalt-irq.c:173). The unwind then runs
-> cobalt_pci_iounmap(), which unmaps cobalt->bar1 and clears it
-> (cobalt-driver.c:285-286), and destroys the workqueue only afterwards
-> (cobalt-driver.c:746 and :781), so destroy_workqueue() flushes the
-> already-queued work after bar1 is gone.
+On Sat, 12 Dec 2026 17:26:27 +0800, Hao Jiang wrote:
+> gsc_remove() releases the m2m device before the IRQ handler is gone.  Its
+> first statement is gsc_unregister_m2m_device(), which ends in
+> v4l2_m2m_release() freeing the struct v4l2_m2m_dev allocated by
+> v4l2_m2m_init() in gsc_probe().  The handler registered there with
+> devm_request_irq() is only released after gsc_remove() returns, when the
+> driver core runs devres_release_all().  An interrupt arriving in that window
+> runs gsc_irq_handler(); with ST_M2M_PEND set by gsc_m2m_device_run() it calls
+> v4l2_m2m_get_curr_priv(), which takes m2m_dev->job_spinlock on the freed
+> object.  The window is reachable while a stream is running and the device is
+> unbound or the module is removed.
 > 
-> When the flushed cobalt_irq_work_handler runs after the unmap, it reads
-> COBALT_SYS_STAT_MASK through cobalt_read_bar1()
-> (drivers/media/pci/cobalt/cobalt-irq.c:213), which is an ioread32() on
-> the stale mapping, and the read faults. This is reached by unbinding the
-> device, which runs cobalt_remove(), or by a probe failure reaching
-> err_pci. The oops observed:
+> A KASAN report for this path is included below; the freed object is the
+> v4l2_m2m_dev and the freeing stack is gsc_unregister_m2m_device() <-
+> gsc_remove().
 > 
->   BUG: unable to handle page fault for address: ffffc90000900508
->   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
->   Workqueue: cobalt-0 cobalt_irq_work_handler [cobalt]
->   RIP: 0010:ioread32+0x32/0x70
->   Call Trace:
->    <TASK>
->    process_one_work+0x5a7/0xcf0
->    ? __pfx_cobalt_irq_work_handler+0x10/0x10 [cobalt]
->    worker_thread+0x30f/0x5b0
->    kthread+0x1dc/0x220
->    </TASK>
->   CR2: ffffc90000900508
+> Stop the handler at the top of gsc_remove(): disable the IRQ before
+> gsc_unregister_m2m_device().  The driver keeps using devm_request_irq(), so
+> the action is still released by devres_release_all() after gsc_remove()
+> returns.  disable_irq() keeps gsc_irq_handler() from being invoked in the
+> meantime and, when it actually disables the line, waits for a handler that
+> is already running (it calls synchronize_irq() internally), so no separate
+> synchronize_irq() call is needed.  The m2m device can then no longer be used
+> by the handler after v4l2_m2m_release() frees it, and no explicit free_irq()
+> is needed.  The rest of the teardown order is unchanged.
 > 
-> Drain the work before bar1 is invalidated: in cobalt_remove(),
-> destroy_workqueue() now immediately follows cobalt_free_msi(), before
-> cobalt_s_bit_sysctrl() and cobalt_pci_iounmap(); in the err_pci path,
-> flush_workqueue() is added after cobalt_free_msi() and before
-> cobalt_pci_iounmap(), leaving the existing destroy_workqueue() at err_wq
-> for the earlier failure branches. The work queued by the free_irq()
-> spurious call is then completed while bar1 is still mapped. There is no
-> functional change on the success path.
-> 
-> Fixes: 85756a069c55 ("[media] cobalt: add new driver")
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Fixes: 5d71833804a1 ("[media] gscaler: Add m2m functionality for the G-Scaler driver")
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
-> Tested on Linux 7.4-rc6 (292ac9b693fa), forensic kernel config with
-> KASAN, lockdep and CONFIG_DEBUG_SHIRQ, run in QEMU. The cobalt driver
-> does not correspond to a QEMU device, so probe and removal were driven
-> against a stand-in PCI device (q35 machine, pcie-root-port, e1000e
-> bound to cobalt via driver_override, module built out-of-tree from the
-> unmodified sources with cobalt(ignore_err=1)), together with an
-> environment stub module: it fakes register read values (kretprobes on
-> ioread8/ioread32 for the stand-in BAR range) and widens the teardown
-> window (when the second pci_iounmap return unmaps bar1 it requeues the
-> work and busy-waits, so the teardown thread stays inside the
-> iounmap-to-destroy_workqueue window; the stub only supplies the
-> environment and does not modify the driver). With the unpatched module
-> the oops below appeared in 3 out of 3 runs; the excerpt is from one of
-> them. With the patched module built from the same sources, the same
-> test runs to completion with no oops or warning and shuts down
-> normally; probe and removal behave as before. The patched module
-> builds against the same tree, and scripts/checkpatch.pl --strict
-> reports 0 errors and 0 warnings.
+> Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
+> CONFIG_DEBUG_LOCK_ALLOC=y).  The unpatched kernel reports the use-after-free
+> on every run (3/3); with this version applied the same test produces no
+> report (1/1), while the removal window was still widened with a kretprobe
+> and a fake interrupt was still injected into it; the IRQ is disabled, so
+> gsc_irq_handler() does not run.
 > 
 > A reproducer is available privately on request.
 > 
-> [    3.718335] BUG: unable to handle page fault for address: ffffc90000900508
-> 	...
-> [    3.719742] Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-> 	...
-> [    3.721024] Workqueue: cobalt-0 cobalt_irq_work_handler [cobalt]
-> [    3.721313] RIP: 0010:ioread32+0x32/0x70
-> 	...
-> [    3.725378] Call Trace:
-> [    3.725501]  <TASK>
-> 	...
-> [    3.725812]  process_one_work+0x5a7/0xcf0
-> 	...
-> [    3.726650]  ? __pfx_cobalt_irq_work_handler+0x10/0x10 [cobalt]
-> [    3.726935]  worker_thread+0x30f/0x5b0
-> 	...
-> [    3.727324]  kthread+0x1dc/0x220
-> 	...
-> [    3.728795]  </TASK>
-> 	...
-> [    3.729462] CR2: ffffc90000900508
-> ---
->  drivers/media/pci/cobalt/cobalt-driver.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
+> [   11.298277] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+> [   11.298298] Read of size 1 at addr ffff88800bf04a30 by task sh/106
+> [   11.298322] CPU: 0 UID: 0 PID: 106 Comm: sh Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
+> [   11.298354] Call Trace:
+> [   11.298360]  <IRQ>
+> [   11.298587]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
+> [   11.298630]  gsc_irq_handler+0x108/0x1d0 [exynos_gsc]
+> [   11.298656]  ? __pfx_gsc_irq_handler+0x10/0x10 [exynos_gsc]
+> [   11.298681]  __handle_irq_event_percpu+0x110/0x430
+> [   11.298702]  handle_irq_event+0x54/0xc0
+> [   11.299619] Allocated by task 83:
+> [   11.299670]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
+> [   11.299708]  gsc_register_m2m_device+0x149/0x220 [exynos_gsc]
+> [   11.299734]  gsc_probe+0x45d/0x500 [exynos_gsc]
+> [   11.299996] Freed by task 106:
+> [   11.300044]  kfree+0x31f/0x500
+> [   11.300054]  gsc_unregister_m2m_device+0x25/0x40 [exynos_gsc]
+> [   11.300079]  gsc_remove+0x30/0xd0 [exynos_gsc]
+> [   11.300189] The buggy address is located 560 bytes inside of
+> [   11.300189]  freed 1024-byte region [ffff88800bf04800, ffff88800bf04c00)
 > 
+>  .../media/platform/samsung/exynos-gsc/gsc-core.c   |    5 +++++
+>  1 file changed, 5 insertions(+)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
