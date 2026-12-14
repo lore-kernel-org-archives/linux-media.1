@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239279;
-	b=QK3YbgvCOaPvG7lx45cT5cntbOSAue2ijvpm+ogHfoTJq0V9zWg0MOlzt/Eg3v28SHI6
-	 h02Q1UkWEjGPw359I26VVaZZp3xqAdpiJ3L+NV9gozXx5tLRHxpAcCtclWtbbIt/U6Sc4
-	 uBTPRntc1iJAxRu5tdQ+Fw6DkhMN/TtyeXWyFLugUT69h0wVCHb/ij07Xask93Z+Subu/
-	 ACyxWf8D7Oo3+gyyLLrmGkXcE3MALmEvQf4f/NPj8prX6lwTSc/0HvpkSSd9hqCD8sgTr
-	 sKu5Ar8fNhMhDruWUimZIsQrH4DFyoed+Sdz2p50X38A1IKfGWScA8zUDhOlJoMnRxA==
+	b=ngbb0f3VVS2bBIz+xVOsTaffLU+evbyrAdVctI5vVVCnVeSYlWFiWASHxt9Bv5Yaxe3r
+	 Iauo0Lv9i9xHX7b2C1GlnVF77Jr/upeK18KsGiEq5oGEWKcQSj3eYpnKh/EeX0c6ZSvOZ
+	 N1bo3jDCkOQF6WcT7GFNKbjJ+17t20xadQ5nhK7lR1aGH8qaRjc+tp+6RVnuMGm6HqTjc
+	 8RkgNQi8YMcyBVCI+081ECKmxg+wuzRhgDxQYOUl7z+hSzjr3AUMHaXFNXIx3IY1/gCwf
+	 91S3dlrwjB2JfV18RzKfzbWCi0jMsCRmAfSo8LHGDRZxWwmDwnUJSev6NOoEyHgWT0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239279;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=YB9FdANBX9T4k9geC7jZsVYCfkbA8Csx9rL63In84DQ=;
-	b=QKLLi/Ii/F+BiKV0MBIBukrrSfRp9vhCbCI/23WPQ/vlgTEfEtS1XvD08+ZavQEJbHHC
-	 h7DCfyRHoCNI0+CihSxaqu0gmkNqUGE1+VoqcXUpy1MyeH7oihnctktQWyGphcJ393RS5
-	 gD6NcTFz8X6BH8L0KXUsTkctp/zAvlqRMaJaOFKGreO4AZ2ASE3AcKvp3U8l5ZpQdP5tp
-	 /DZyEQn3K+CbFCgm0tC0J8mHW0A+NyJF/DHjot+xtASCyhAiSrdgF0TjDAiv452e8Pg/Z
-	 yfUXgE5FuzOW3SONgvHhcRtgSR7JimEjKDCwT5wKQy5HwzavEGbDB3UqvjBmz6aIn9A==
+	bh=W/1Uw0TP1iDo5BYDBGH+gk9hDiFtK2tq7qSrNMM1HPc=;
+	b=Z1HyYETR9aLuAGGGscsVKdSOteOjq5jnwTHCWI5XMhIPxZi6+Za1drYqlADJt0xvg+AI
+	 fPqdXZoUJBv2v3wXkDVLq6IO17yAujSSezXOK/rXj14FyZsUSyasJ9jHaOcVrvEuwii4X
+	 O5lD3qZVEAJQ7IBja08f+K0ZMdgmVl5bOUdYEuicNXHD7J/+gi+rdadfN+MbSmACWSguJ
+	 +I3kH59oP0gvcffKGCVyrUcy7XKUuBhYmhbIWphT0nAw/zjGP/NxX7Rp0cV0EOmegcOrY
+	 slLlAv70zcu10iqote1JFOkdtT4R9oY5bMXHRGr6c33vENeC/qq7dYuFV37ZtXghloA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3SG8Mz2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hU2yiU3V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16808606DDAD;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34899606DDB8;
 	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3SG8Mz2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ABC71F01823;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hU2yiU3V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DE981F0280B;
 	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239278;
-	bh=YB9FdANBX9T4k9geC7jZsVYCfkbA8Csx9rL63In84DQ=;
+	s=k20260515; t=1797239279;
+	bh=W/1Uw0TP1iDo5BYDBGH+gk9hDiFtK2tq7qSrNMM1HPc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=P3SG8Mz2JRyl7HC0+KnzsyeOeUH60ufgkTT5KQlJgqUD4Fri3l4JnkpdXO5lNy1tX
-	 Y5PB7GqO0LKAE3mN60RfYmaoxg/vOJzGr53QuRQzAbULxRVHDzyeJ7f7UkOKQ0d2Gr
-	 liGVfhYrsgvkeITFVVRlyl+UN2QArHHTmedE1nBGFcFT+HyXVGMTxpn1E5+R+h+L5L
-	 d/opV/Enx2b8zEQcm2kWk0OrxC6Xy0v4cd8vOihEsorLIxIp1Z47U3nUGcqHF5UIQa
-	 s0I+xsFTP1dhPe0k+u13DMDEBFMzSNhvV/dmSVDwPK6aX01M5+z1qmgE4OxVpi1GM/
-	 hRhqOBFHp+PwQ==
+	b=hU2yiU3VApDuo88cobCzwRew3ETdEKwoXk1Y7a70wdVyWP31+dwfU1Woe12Wiczan
+	 k5Q3yIolKiZeig68tR8k8qPwL6poE/TmC79/dxztbSryV//f5wKPNM14wPPq3pFhtS
+	 y4XfImspIY+T7ODmByjRkNVBqXAO2o6mRvJ4hTNnSN2UET3VcxkFqxdCdGE77hrx+C
+	 894d9y+S2LsMtuPPVD+LKhKWMtKmjaEaR0GTLaBwSd0A1wAnMb/ckmDGKv7se3mrDV
+	 ia9pYNGKJxEFFjE+zxXcjysxIvhnbTeENxLe5aG8eJdGm9DKB/T6bJ1nuyAOZbFWxY
+	 3c961eJanZFGw==
 Date: Mon, 14 Dec 2026 10:07:56 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, 
-	Daniel Scally <dan.scally@ideasonboard.com>, Jacopo Mondi <jacopo.mondi@ideasonboard.com>, 
-	linux-media@vger.kernel.org, stable@vger.kernel.org, 
+Cc: Hans Verkuil <hverkuil@kernel.org>, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org, linux-media@vger.kernel.org, 
 	Mauro Carvalho Chehab <mchehab@kernel.org>
-Subject: Re: [PATCH 0/2] media: mali-c55: assign the back-pointer before
- publishing the video nodes
-Message-ID: <20261214-enigmatic-swinging-turtle-6de1ac@quoll>
-References: <20261212144843.3796806-1-yuanfuxie@stu.pku.edu.cn>
+Subject: Re: [PATCH] media: radio-shark: initialize usbdev before registering
+ the LEDs
+Message-ID: <20261214-quixotic-penguin-of-finesse-f9626d@quoll>
+References: <20261212144435.3790592-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -61,30 +60,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212144843.3796806-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212144435.3790592-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 22:48:39 +0800, Yuanfu Xie wrote:
-> mali_c55_register_params() and mali_c55_register_stats() both publish a
-> video node with video_register_device() before storing the back-pointer
-> to struct mali_c55 in the node's private structure.  The character
-> device and its sysfs node become visible inside video_register_device(),
-> so a user that opens the new node in that window reaches buffer-prepare
-> or stream-on code paths that dereference the still-NULL pointer.
+On Sat, 12 Dec 2026 22:44:34 +0800, Yuanfu Xie wrote:
+> shark_register_leds() is called before shark->usbdev is assigned. It
+> registers three LED class devices and INIT_WORK()s shark->led_work; the
+> LED sysfs attributes become writable as soon as
+> led_classdev_register() returns for the first LED.
 > 
-> The two fixes are independent one-liners that move the assignment ahead
-> of the registration; they are sent together because they touch the same
-> probe path and share the maintainers.
+> A brightness write in that window schedules shark_led_work(), which
+> passes shark->usbdev to usb_sndintpipe(). The pointer is still NULL, so
+> __create_pipe() reads dev->devnum at address 0.
 > 
-> Both were reproduced with KASAN+LOCKDEP debug kernels and
-> kprobe-widened windows: patch 1 on the shared v7.3 evidence kernel
-> (clk/reset stubs), patch 2 on a v7.4-rc6 debug kernel because the v7.3
-> tree lacks CONFIG_COMMON_CLK.  Reproducers are available on request.
+> Assign shark->usbdev before the LEDs are registered. The assignment
+> only depends on intf, and none of the error paths use the pointer.
 > 
-> Thanks,
-> Yuanfu Xie
-> yuanfuxie@stu.pku.edu.cn
+> BUG: KASAN: null-ptr-deref in shark_led_work+0x14e/0x280 [radio_shark]
+> Read of size 4 at addr 0000000000000000 by task kworker/1:0/24
+> Workqueue: events shark_led_work
+> Call Trace:
+>  shark_led_work+0x14e/0x280 [radio_shark]
+>  process_one_work+0x59e/0xd00
+>  worker_thread+0x2d0/0x6c0
+>  kthread+0x1a8/0x1f0
+>  ret_from_fork+0x3f/0x70
 > 
+> Fixes: 8e2ce73e932b629c3e12546e5fffac7ee54d0093 ("[media] radio-shark: New driver for the Griffin radioSHARK USB radio receiver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+>  drivers/media/radio/radio-shark.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> Tested on Linux 7.3 (c03c1a14507d, KASAN + LOCKDEP debug kernel) with
+> the unmodified radio-shark module: writing the blue LED brightness
+> attribute while led_classdev_register() was returning produced the
+> KASAN report above 3/3 times; with this patch applied the same trigger
+> produced no report 1/1. Builds with W=1 and the default options add no
+> new warnings. On master this patch was only applied and checked with
+> checkpatch --strict.
 > 
 
 You sent multiple independent patches, to multiple independent
