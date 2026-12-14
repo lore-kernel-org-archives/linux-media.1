@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239280;
-	b=MmBeUbdf+3a1uwB+lk0DWsNJ56cxlKHLno3ic/evnJgBbXg1o9zgGBqUZ0PlZL/HicpA
-	 8rB2tTWo6OEzMmTlF/iHHPHfnoFbC16o5uOHVKb7DKVfE15Grg5BtHyHLPYZSIad8ZfBO
-	 uj/Fc2VTPYpTXJ15478UlMmW/9VGwFKAbpxRif4TV8wIhzdsUDIETwAzIUh9HjcySNxky
-	 DXBP6NuJOAgZIMiFYSbdOR59oZz3Z5ftRwZzEuv5USd4N0YGk07rpHF+LK8pt+gk0Mc4Z
-	 DFfrz8ryoB7CqZQLQLQAfsUrwgwdba//nBvkRQP0kcDT8Ahh5nc/xuReiUBFgDgCQLg==
+	t=1797239285;
+	b=bAxVguzs/iODJdCR47g95OIf0WcKU/TiniSMfFswSyPFI/7MHDjnD4GYR7LD8UhikGXK
+	 emN0agIy/s7m0HZtSriFFI10UKMAd2cdpcdR72cwKsgAUWzjr+GvetFVT0mYGnmy9UtBl
+	 clode2ieDc8niN97u7Wmd6FiDU10ewHVx/GIGh2wA0ShZRrZmUx/a005V4zuECD8N6gri
+	 E7zBo+X5II6OYLmKpX9h+ANq+Wi0otO9ZR0cYVT5TymOqh2+S0HS+fNO0sRoQDdlD3joK
+	 zHEFg6PW9m+DPFhj5mii/iqS46v3hyMdQj0bfRh0G6YTZt4S2l/QEApV6I+tNsqoUyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/nl/hA3rkPerA4lr//M9UgFD/zseKHmlkmmu0Z6XCQY=;
-	b=bSwoLtbHwkdnaP3w6rAJxt5DLk3JOdnkxosg7vlZwDStjM8QCnJw8R7EHMqApTlcVEIn
-	 45TBEPz6FN+5BdL04NAmX/9Ps+xjUQ9Ohvvuiy3xAVIvNECLYpxgLYDbi5FC/hVuwabFt
-	 eMDoVeE2+s8B7KGfnzL8l0y0/9lS1RObfxf8518NbmSFKfwrhQhL0O56N6psaLlJM82du
-	 f7MfmaXonenzxpCWdr5w+tUGIxnPwztaDp8Lii4A+qguQm3JmY/VwfaahVXraqDSDzO2S
-	 iJdRVxOgPXEMttq1loEzOiYkvPnEBw4NnBTISBLBm43Xmvm1oF3C2304ApjZMQqBYxA==
+	bh=HoJdHnYD+voRfVZ41mN6tlhtibp36Legz23mi37vSM0=;
+	b=3yxGuJ8Wt+Vso6NfLI4yL45M//EYSq1rZm444Zk1E6V+dsWnU+0pBe6Mww32lOxIjeza
+	 G6yCN5c4PQOk2rBlNeNjY4uln6Gwv9yFmTBiIxPLdUQ3rlIUbJrHe0PzQp0bRa8Dj3/zo
+	 CytyihNZd3NrNZvKm+mA6MtiJ4e+7Od75hup4Qfd3v8T4siTKDFWQ4tYBoKiG4I4nUNTb
+	 73EFs/j33Tc5TeSOp+Fc0/1pV+MoJt75p+l/RxTlq+UG2ACSKWRXtR6tqyDwhMWPT8da4
+	 eKYvFNCTlDcMQt8p8WXUyvttZ6/PMm5CXc1tny/UvLnpHe9RZgvYv0wbLMKsVRvfefA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yc+XoevE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dDXwhuan;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AE5E606F0F6;
-	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 247976074058;
+	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yc+XoevE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82E831F0281F;
-	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dDXwhuan
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C9DF1F01824;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239280;
-	bh=/nl/hA3rkPerA4lr//M9UgFD/zseKHmlkmmu0Z6XCQY=;
+	s=k20260515; t=1797239285;
+	bh=HoJdHnYD+voRfVZ41mN6tlhtibp36Legz23mi37vSM0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Yc+XoevEoovIzL8DTl+UrqwzJJ1ymQQMqRSjo7z7qZrw0Q9x+0qW7lk10yisaTi0N
-	 iZz+kMhXMkwHXh4TE6+sYi6fvFJfe3JlJYOuAFCVCDopcJ0kcZPH0URb01C+HXMmZ0
-	 PrlH6WRuiTdXlL23V22g/if7NJH5nFZiC5NHZ1JdjWCZ9vKbtsPhhi+LEH0q/gfN/h
-	 XIY0C+HaLq0m1RRttL0FHa/g3ga/rhv5U2//J+s9SSAUIc4bcfw5XNHLaZLUXzlzdK
-	 mRfWYKTmc1717PDsqnXR0EkCpr2+pznoR7+eXgPKwQh0/tXImWot56l1GH1tElSs7y
-	 uSd1O9ynuTiOQ==
-Date: Mon, 14 Dec 2026 10:07:57 +0100
+	b=dDXwhuan1kNcDChzbJMIaJ3TCin8cC1VBsB2AOnxs1s8jYwpdRiCYS5tSgu0i4Gb/
+	 97PDAdQ1BKzvgSlVU7M0GxcGKlJxw7sJSqC42Wl3keEfoR0CpkvTzLD6mEcPWC9Jws
+	 alGotfmNg7pvTzatFTGhnv+5qdEDUeaYRdzXlyt67DozW/dczNVWUGt8AxS6bszmIN
+	 HWqewnTxSfMAnO5H6478VBidVH1r5uZXcC6OBYDGRgumSX3OtBqT4i7wCbFXRo3HGN
+	 wB/0bTI5My+OYK/PDqIcWb/duIFOiBJUHmopgXIL33GJnfBIjE2CB6T0nn8ri4T0d3
+	 a9lZixAnxaCuQ==
+Date: Mon, 14 Dec 2026 10:08:02 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: linux-renesas-soc@vger.kernel.org, Magnus Damm <magnus.damm@gmail.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Geert Uytterhoeven <geert+renesas@glider.be>, 
-	linux-kernel@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
-	linux-media@vger.kernel.org, Nikita Yushchenko <nikita.yoush@cogentembedded.com>
-Subject: Re: [PATCH] media: rcar-jpu: free the IRQ before releasing m2m_dev
-Message-ID: <20261214-awesome-space-raptor-52feb1@quoll>
-References: <20261211135143.2257865-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Dmitry Osipenko <digetx@gmail.com>, stable@vger.kernel.org, 
+	linux-tegra@vger.kernel.org, Thierry Reding <thierry.reding@kernel.org>, 
+	linux-media@vger.kernel.org, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Jonathan Hunter <jonathanh@nvidia.com>
+Subject: Re: [PATCH] media: tegra-vde: init completion before requesting IRQ
+Message-ID: <20261214-lavender-beagle-of-fury-c8f2cc@quoll>
+References: <20261211192648.2249975-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -60,75 +60,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211135143.2257865-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261211192648.2249975-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Fri, 11 Dec 2026 21:51:43 +0800, Hao Jiang wrote:
-> jpu_remove() releases the mem2mem device while the interrupt handler is
-> still registered.  jpu_probe() requests jpu_irq_handler() with
-> devm_request_irq(), so the handler is only released by
-> devres_release_all() after jpu_remove() returns, while jpu_remove()
-> calls v4l2_m2m_release(jpu->m2m_dev) first; that function just kfree()s
-> the struct v4l2_m2m_dev.  The interrupt is not disabled in between and
-> the removal path takes no lock shared with the hardirq handler.
+On Sat, 12 Dec 2026 03:26:47 +0800, Yuanfu Xie wrote:
+> tegra_vde_probe() calls devm_request_irq() for the sync-token interrupt
+> at drivers/media/platform/nvidia/tegra-vde/vde.c:307 and only calls
+> init_completion(&vde->decode_completion) at :337, with the OPP table and
+> the IRAM pool allocation in between.  vde comes from devm_kzalloc_obj(),
+> so until :337 decode_completion is all zero: done is 0, and wait.lock
+> and wait.task_list are uninitialized.
 > 
-> An interrupt delivered in that window runs jpu_irq_handler() ->
-> v4l2_m2m_get_curr_priv(), which locks m2m_dev->job_spinlock and reads
-> m2m_dev->curr_ctx.  Both accesses hit the freed allocation; the handler
-> then returns after reading a NULL curr_ctx.
+> devm_request_irq() passes flags 0, so __setup_irq() auto-enables the
+> line before returning, and tegra_vde_isr() can run on another CPU in
+> that window.  The handler's only guard is completion_done(); it returns
+> false while done is 0, so the handler proceeds to complete(), which
+> takes the zeroed wait.lock and calls swake_up_locked().  On a zeroed
+> swait_queue_head list_empty() is false and list_first_entry() yields
+> NULL - offsetof(struct swait_queue, task_list), so the handler reads and
+> dereferences a near-NULL address.  The offset is 8 on the x86_64 test
+> guest and 4 on the 32-bit Tegra SoCs:
 > 
-> A KASAN report from Linux 7.4-rc6 (292ac9b693fa) is included below, and
-> the same report reproduces on current mainline (07aa4b02beee) with the
-> unmodified rcar_jpu module.
+>  INFO: trying to register non-static key.
+>  BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
+>  Read of size 8 at addr fffffffffffffff8 by task kworker/1:0/27
+>  Call Trace:
+>   <TASK>
+>   complete+0x5f/0xe0
+>   tegra_vde_isr+0x77/0x90 [tegra_vde]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>   handle_simple_irq+0xdf/0x100
+>   </TASK>
 > 
-> Free the IRQ before v4l2_m2m_release().  devm_free_irq() removes the
-> action registered by probe() and waits for any in-flight handler, so
-> once it returns the handler can no longer reach m2m_dev.  It also drops
-> the devres entry, so devres_release_all() will not free the IRQ a
-> second time.  The arguments mirror probe()'s registration
-> (&pdev->dev, platform_get_irq(pdev, 0), jpu), and a successful probe
-> guarantees that the IRQ was requested.
+> Move init_completion() to just before the interrupt is requested.  It
+> only touches vde, which is already allocated, and the statements in
+> between do not touch decode_completion, so the completion is fully
+> initialized whenever the handler can run.  It acquires no resource, so
+> no failure path needs to undo it.
 > 
-> Fixes: 2c42cdbaec56 ("[media] V4L2: platform: Add Renesas R-Car JPEG codec driver")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> Fixes: cd6c56feb591 ("media: staging: media: Introduce NVIDIA Tegra video decoder driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
-> (07aa4b02beee), with CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y and
-> CONFIG_PROVE_LOCKING=y, using a stub platform device that supplies MMIO,
-> IRQ and clock resources; only the test environment was modified and the
-> rcar_jpu module under test was unmodified.  In the test environment only,
-> the remove() window was widened with a kretprobe.  Without the patch the
-> report reproduces in 3/3 runs on 7.4-rc6 and in 1/1 run on mainline; with
-> the patch applied it does not appear in 2/2 runs, although the fake
-> interrupt is still delivered inside the same removal window in every run.
+>  drivers/media/platform/nvidia/tegra-vde/vde.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> Tested in a QEMU guest on a 7.4-rc6 kernel with KASAN and lockdep, with
+> the tegra-vde module built out of tree from the unmodified 7.4-rc6
+> sources.  A kprobe test module held probe() for 1.5 s right after
+> request_threaded_irq(), and a second module raised the sync-token
+> interrupt from another CPU inside that window.  With the unmodified
+> module the run reported the trace above in 3/3 runs; with this patch
+> applied the same test produced no report in 1/1 run.  The natural width
+> of the OPP/IRAM interval was not measured.  The module builds at W=1
+> with no new warnings, and checkpatch --strict reports nothing except
+> the missing signature.  The order and the surrounding code are the same
+> on master b3b75d4f18c4, where this patch applies.
+> 
 > A reproducer is available privately on request.
-> 
-> [    8.911100] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-> [    8.911120] Read of size 1 at addr ffff88800bbb0230 by task rcarjpu_env_kic/80
-> [    8.911146] CPU: 1 UID: 0 PID: 80 Comm: rcarjpu_env_kic Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
-> [    8.911179] Call Trace:
-> [    8.911186]  <IRQ>
-> [    8.911364]  _raw_spin_lock_irqsave+0x3b/0x60
-> [    8.911432]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
-> [    8.911477]  jpu_irq_handler+0xc1/0x470 [rcar_jpu]
-> [    8.911568]  handle_simple_irq+0xda/0x100
-> ...
-> [    8.912262] Allocated by task 81:
-> [    8.912329]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
-> [    8.912373]  jpu_probe+0x197/0x810 [rcar_jpu]
-> ...
-> [    8.912592] Freed by task 91:
-> [    8.912644]  kfree+0x31f/0x500
-> [    8.912655]  jpu_remove+0x4b/0x60 [rcar_jpu]
-> ...
-> [    8.912759] The buggy address belongs to the object at ffff88800bbb0000
-> [    8.912759]  which belongs to the cache kmalloc-1k of size 1024
-> [    8.912769] The buggy address is located 560 bytes inside of
-> [    8.912769]  freed 1024-byte region [ffff88800bbb0000, ffff88800bbb0400)
-> 
->  drivers/media/platform/renesas/rcar_jpu.c | 1 +
->  1 file changed, 1 insertion(+)
 > 
 
 You sent multiple independent patches, to multiple independent
