@@ -1,110 +1,109 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797288043;
-	b=ucUPRCywTgOdaUOv3Yb4xHyhaILGEo17s1QuRpYnkR9pSmKF5YuNWB6P2zfihRGDRw/5
-	 hzIUxSA8R6d0EVr5RPQokQan6yDudTBKQasBXkjWQhBvFH/vdGVs0A9FNeeYllCUt7f2T
-	 AaRw+b8XFanJHT3IKjEWWvmYfiT1KlyJbEHATpIjhdSevKrAbkbZyk4d5EAdySD0I4Efe
-	 MQeWXeBLcP+sLQ9carJq51YNt0rPvDpzlgmhSBaZ4P1IvwrH73ZSqZAUHiZXojOPeeyxp
-	 jYMspHN/h3lM5dNa1JnBR8DwlMhwU1aT1vUapeVuKr1jNGr5lwZE7nf7lDIJP7FVdJA==
+	t=1797288046;
+	b=iM4dJnBfWzefh8EpxEMj9IliuDllQ69FDmLAo79bYd2cGiTA+qWNMXGLnaKy+oDX1wTp
+	 fls+ZQqAQ40to2wlUMDRblvKs84U+f+rh1Byc88L+r34r6Yf4Uc+wZIjvfds1x9h2TZpY
+	 s4j5t2ZTiUou0D546F2U0RDZ/RW9IQ2CLvV9qHC3sGhp9eice/lqn6J/9PqyDn+26slF3
+	 DqltOJ8x8qVjdQXM0cTd1hgEdYZ5zjpLYtZ8OuZ9Qfktyl97ffmi394dhglrs7Bbge/jf
+	 mFuESk6V1DTxnmwbLriA4eCMn162U3vDoW0meVgOwUVXtyTm+Hlw2Yeow8QCHamJiVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797288043;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797288046;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=qcOPX79ztRfXSEKTqjLTLXJxff54qTOe5npmwx/qgU4=;
-	b=nZSuDY9XV41RmLX0vkqW7HPUL/ub4VntyIIWJtH3EcK5TDGK0/troTfbUKrVuhzWSZlk
-	 5UPl5AGlqruKHEqHMXEs+7B9mS27vQw0Gczl7ox4J207+DBg6hUvyj1YCxZc7ssnmispD
-	 z0thZtD7njvfwGOm6j8bvfZfLgvPHm+p4FOUbS8Xv8uFczOUNebiC+D5ENcOMkaYVappd
-	 e1X43JOdUGuwSldfjDh7kyRIz2kcMYn1ibj8Au4aVfRvRHYl1NuoFFEQRxlHGI+vAro7v
-	 jzGs+uz5rOPDMKpUY/0Q26S0LuV19V9tATdt787qk0/H87hGTWT4r1UVk7gIVsWKSHw==
+	bh=G5EcRFnlh37fjHb1jFohvsY6mxtc6oE0kt1e4Sfbx/U=;
+	b=v7sisQ5SEU1YebJh9SintFpmGub/vrEFsg2PIoMzdsOo2DUdQPFR/duLX1Xr5wNV9vWX
+	 tlSXWDsK36GxtOifZrpIqAE2kJYH38X3p2RqzUueeYLU3oCegjN7NOGMoRi42f3LInk7A
+	 E7aUAUZ/PXIYp8pHfeWnU9iuQdAaTN1t5pWexo65mNb/5ST81xtouwvxARGCffD4X6FdX
+	 0jEPad7XBUq50wf0bBOD6CQZKJLt7hpVIwIBTkmAmrprLAFsoho1Yby4Jvmm4tpBrvWFp
+	 rPobPt1llB0bir+M37VbNgrGB1i+Aye8KLfZ0g8rPcVYpLdqnrZ5OCWPMBdtOY4sVKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="bBxdG0m/";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NJqPawqi;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gQ4ul9pa;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=C4YBOr0z;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21608606A31D
-	for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 22:40:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21608606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 012FE606A31D
+	for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 22:40:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 012FE606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bBxdG0m/;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NJqPawqi
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEK9SMO933295
-	for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 22:40:42 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gQ4ul9pa;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=C4YBOr0z
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEK9Ig23194075
+	for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 22:40:45 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	qcOPX79ztRfXSEKTqjLTLXJxff54qTOe5npmwx/qgU4=; b=bBxdG0m/qJOO6tuA
-	P2YTiivs2Sdl5xiyvZSKU3SQkyKfH/4WP3TyXN8WRBaoU2hQ6WUbOb21ckeEZjcy
-	lwGsUAKx6khLBJV0n4hrwRnNUAmrPoQvYC/LAFvtVIOlmx3f29BaK3EOgKWtXu25
-	0gkj8G8vsg+Qm7TY2Do/we3Jry5c/8lkynvDx1mxJUE/sYvpJFYZufxzT3/iiJzR
-	lTPn/xNNUOs466ryq/VVnJbrlX4GIs+VtCLGR7Cyim4NzSdULa/YW3j0AoOmYTkq
-	AsVGZl4IBeeFZn8lbsiBufWEYCaNEe5UE22xNqsgGw3+ieEvgD83+9wP0wnWTw7d
-	iwyO/w==
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjegcjtwx-1
+	G5EcRFnlh37fjHb1jFohvsY6mxtc6oE0kt1e4Sfbx/U=; b=gQ4ul9paQL8T2BRN
+	+pvsKQBjU3/6xMm+sTgFcmY86yuYQOhd41juZ6QVL07XROpho3S6z7PwRAZEOeRo
+	18XzaiBt65SXFRMzNY2mLcHc3oEPBS5eR9CTK6g2pJRwUBnpVssTQipp+CBX7sAu
+	OlYyWxDrFVEi+h5cb/IE+vKsrV0V6JerLMHLgOWTwqL0ZBFwjv+zBzL5aRi0WM+O
+	PnBovMGhybDR/2sG9sO22Yf1a6zcGGrdmmj3w4wJgA3d9LeVmTdNcsgranDIvrew
+	tCXSPgL5eToEEpFCAgKYYzGls0WlDXDQaTwmU8c4W120rRV2Rpaax7GJpdU6YNXO
+	i4f4WQ==
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjcqw3dd5-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 22:40:42 +0000 (GMT)
-Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-921286add9fso607496d6.3
-        for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 14:40:41 -0800 (PST)
+	for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 22:40:45 +0000 (GMT)
+Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-92109408212so873786d6.1
+        for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 14:40:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797288041; x=1797892841; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797288044; x=1797892844; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=qcOPX79ztRfXSEKTqjLTLXJxff54qTOe5npmwx/qgU4=;
-        b=NJqPawqiLZzKXvizAuGifABd02OD46Zxu0QwWEk8FWb6Nq+LxY4PgOuSkDu3DDg3iM
-         xUKww1tYEGRUAnWbz+DhyGBPM0FIBfePdOkFZk9n68DZPuDXIUo8Iwwre5M+oLBX1Q8g
-         QJ59lyHspT+yBKzEneRL9ImMw9D4fu1eLcxHel1iXhBc6YgOrGTB//+ZQHVzfowxff5J
-         zEnRcuxquARSDymvdHAJ8Yu/cvIw7vAJ8GQv9YaFPKIddBUhZrz50Bb8wxPzk3Js6FhW
-         YovP8Nt2a4rkOfScPs2eVsVhI4YQeJ7BJckwxW8wNx7F31FK7IUGMgEXmVnwGGo6CR2o
-         k5Lw==
+        bh=G5EcRFnlh37fjHb1jFohvsY6mxtc6oE0kt1e4Sfbx/U=;
+        b=C4YBOr0zxWSZOUFL88Oclh2dFS51yA0EmT/mqMR2/cIkSwr2OfPtp5lMLE/i9HdBUv
+         NVyqjpz8d4VRFGmlUrdaEd8x1M0bbQUNTbk0u7XbcOELOd1paCYrZeUafj41Jcuey4Ql
+         Qvgyp4per8aDLE/8lzm7kCp/+Vw4rdgbyT02ZhXZX7vFS3p2ZBoHr4dFubR6cYkH1rfN
+         KbUqz56SyvceZO4YXYQfXTF4VjNMbsCbETgsLKpSZUTUlc9/5AQewaX+UFkEyddoEpt0
+         ehUHnTQvJrMoiU1ldbSRWiLnRP1R3CHhRV0ITkfMUdlHxkju1GerChzaaYw0gw1E2r/Q
+         NxrQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797288041; x=1797892841;
+        d=1e100.net; s=20260707; t=1797288044; x=1797892844;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qcOPX79ztRfXSEKTqjLTLXJxff54qTOe5npmwx/qgU4=;
-        b=oDO8s2Hj/Yn33TQ7Bs7+4/Z1ZZH61oGujz1CNE/FdSStRCpD9+VL667guAcsTJ9Yjt
-         Zqej1ttesaep3PMufVJ8nV8a9/4RRAUa1xBZnLdxUBsq8pMLmr7bhAT4KWVHVRqNmSDG
-         pD2Nfx8NlbkxWY4CEOaDeh7lYpByrPms8WSvIJ5Jjq78vWZ/NM5gJ5dXMV17+Bcx0uzo
-         K2BxjhrTtJ372e1qE165476FxcJ6smfB4JD8QYK5hgIcZxxYAthGx9Oct9M228yiHs8k
-         2zU5c8KvP5kbdOma+gPnYf7hgrN3pm+/DP+WHt6LcbmnOlN6bTjpZCMY9gti50VQdUpx
-         96PQ==
-X-Forwarded-Encrypted: i=1; AL+hErFCDEHfUL9Fta8X+EET36gfP1K9fbzlt9pQUGc08IarEviJ2nqQcBbaUwencNw5iW0w5bAIQlOYlikhFw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+4mIDbetuqpn8QFjzr7IYCn62MYlVOESfB+tDsRe8Em29FGh1c
-	M5UAgjt5bjf4En02G7ynO+TFa9h15lT5P73qafgzmcW8T7Eqm53TK+TextbSidk8KqQ4r0nBf3O
-	U85QvRKDZaCwHavwNP+/o3Ae95SAGZRYcK8l8FvQyO6b4RU2kuSvxrzD0WdGtBDiqiFxwjGB9nH
-	Zk
-X-Gm-Gg: AZFdTZfo+LdoTzEYEIuHeAhqFjPg04FjHo5ohLN8a3tSgt410zkQnElM+yCIhh2SCEK
-	ZZLDU06o6JAP6ptQBaeq9axHGLdxmgmhJcT2cODQjf/fojGTdv3lB1pap2PoDCRwZ1gOlw42jPK
-	mbfqDRPFBwvsxBXjVyK5fuISKYTOBJE9IAnH6iskUdaB/53aLWo8E6oTED1Ghkiy6oT2TnaC/a7
-	MPJYUxsSM5Vt39UoUi0ryHAcozA/Kfg7uedjz6F5zr6/Gn2tyxThav7wlBb4M52Xr0fTDcmsxSs
-	mHTrD+D4wWO4a8psmmX8EaSsxmgnz90TbvGxP5YglNMUzVgP3ROLeXnq6FJMvrQLqKbeYvRgmJP
-	2b3jhemlXzKMNfkkBMchPse21xGJgfmGzum/og64q79F2xjqklx2TQGSFILVECo5gHyD0kV8ks8
-	BwkFRQJxgA6zrnKOzNPylqzi2g11ZkLk3SjLKPjw+1Vg8C16WcBz1bunLSiT7GkCLnIkw3d1EmR
-	g2UsoBLsIORXWq4mN56qOY=
-X-Received: by 2002:a05:622a:190f:b0:536:6ff4:652d with SMTP id d75a77b69052e-55eab5cfe16mr140070011cf.45.1797288040979;
-        Mon, 14 Dec 2026 14:40:40 -0800 (PST)
-X-Received: by 2002:a05:622a:190f:b0:536:6ff4:652d with SMTP id d75a77b69052e-55eab5cfe16mr140069571cf.45.1797288040450;
-        Mon, 14 Dec 2026 14:40:40 -0800 (PST)
+        bh=G5EcRFnlh37fjHb1jFohvsY6mxtc6oE0kt1e4Sfbx/U=;
+        b=n1kVrMpW0HMw9tNK/IYnoBXC2y1vNBN+nsXh6ykOfqAZZvNKlhyTc/c2Y/FCFJ483y
+         u1TSea+IYRws2ggMoPvLE/oiogJAnSHR+tiZt2CZz1Z5c4UT9PYrYikM66DDhZU/jtmK
+         krOwe7XAgznWVIRYbA+XHPigRdbTcU/44pgsxY8F/01uivcjZgArFXYjFT5nq1a8/43n
+         3ClvryEuR1EYwparY7HBdcz6WjOeVv5JIK4NqgGfMsgDzlkM3ko/VvoMXpLFJ7wTBe7u
+         zhue1I0hmlUXwVbB6S7OzeTMUcZgfs9ltbHyIxPKUydrgWrHpsxqssnxzsLRtYwM2kxt
+         tPgQ==
+X-Forwarded-Encrypted: i=1; AL+hErEvMf4cqP5MeMe2heGy6Gaz/R5IiXBtUYXJOOKivn2emhwmoL7PlNhZenODizEuEeXF5zmY4rxgt9dgbw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/pWCZ3MN/7aLKc7J/gWnkwLsqETGdYMuEsjZcQyZ7Sza/gjP7r
+	nB1D5rr8IYPDGYcSVn1fAyMPdmNMfygPsREWdFBCKJp5m8cSZzks3zIJs6poAEatA2cocYlcb/G
+	qqYK5WyBHQm5MaoRru4x+UBjaymD8iwUH8FmpJvW1kFRfs1V9+Bl6c8pj4zs3BGGCkQ==
+X-Gm-Gg: AZFdTZe4YeJ79TjEkfwMD7ZjjPeTflPfdaCUZaNASs5j5ew7SgPSnFFYBlbTdPxBFUk
+	iTFrR+W796ijMilYkj2/Zj37O9c/OG2Fn6od/1ctkZosM/6Gp/Gw134rzuUcoubIqCiF7+hWOOP
+	B5+QWPRciflq9JWxSfCfIZsyAIdJOrUOyGBOV/OsXM4GaOckBRu5X4D/ItrFKfDgV2KS2z2OMLp
+	jFpFwf9HgX649/KmoQY4EvwEeVnoeyfzAv/wilMBPFl48tvxKdlBI/18LDytvfsXx4KTOB+DAXx
+	XqJAhfI7jIUotva+xxd59vBt1zsx/OJ7q6mDdoSDAscKuMRePgDIUupHU1gUpZjrv8rBZzZG4mj
+	13QOXZrBNDOYdcvCuw5WHlYmD4d/rYZ5hEzVVcNGlqBoJPzmSBqwOoa97ekugp5yJyD2ZDFyr38
+	Qxy/Q0I3pGdqUZQqD4BvX0Si1YoLVFit0fNrzH8A33q6a1jcvmqhohaX5jjHRAQb+ex6YLYOWgr
+	Wi0Y806bqGrqqD58kOxOgo=
+X-Received: by 2002:a05:622a:4f13:b0:55e:af7e:8ea1 with SMTP id d75a77b69052e-5602fe120e2mr8001011cf.69.1797288044152;
+        Mon, 14 Dec 2026 14:40:44 -0800 (PST)
+X-Received: by 2002:a05:622a:4f13:b0:55e:af7e:8ea1 with SMTP id d75a77b69052e-5602fe120e2mr8000741cf.69.1797288043584;
+        Mon, 14 Dec 2026 14:40:43 -0800 (PST)
 Received: from t14s.dynamic.ziggo.nl (2001-1c00-0c1f-2c00-dbc5-963c-ebfc-3eb2.cable.dynamic.v6.ziggo.nl. [2001:1c00:c1f:2c00:dbc5:963c:ebfc:3eb2])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56510917a6sm533266b.46.2026.12.14.14.40.37
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56510917a6sm533266b.46.2026.12.14.14.40.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 14:40:38 -0800 (PST)
+        Mon, 14 Dec 2026 14:40:42 -0800 (PST)
 From: Hans de Goede <johannes.goede@oss.qualcomm.com>
 To: Sakari Ailus <sakari.ailus@linux.intel.com>,
         Mauro Carvalho Chehab <mchehab@kernel.org>,
@@ -114,9 +113,9 @@ To: Sakari Ailus <sakari.ailus@linux.intel.com>,
 Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>,
         Joonhoe Kim <26rote@gmail.com>, David Heidelberg <david@ixit.cz>,
         linux-media@vger.kernel.org
-Subject: [PATCH v2 2/6] media: v4l2-subdev: Turn on privacy LED _before_ stream on
-Date: Mon, 14 Dec 2026 23:40:26 +0100
-Message-ID: <20261214224030.5039-3-johannes.goede@oss.qualcomm.com>
+Subject: [PATCH v2 3/6] media: v4l2-subdev: Add V4L2_SUBDEV_FL_PM_RUNTIME flag
+Date: Mon, 14 Dec 2026 23:40:27 +0100
+Message-ID: <20261214224030.5039-4-johannes.goede@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214224030.5039-1-johannes.goede@oss.qualcomm.com>
 References: <20261214224030.5039-1-johannes.goede@oss.qualcomm.com>
@@ -131,181 +130,112 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: asTZs-4TtDyiQqktKOgSw6bFaSI5Yan8
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA5MCBTYWx0ZWRfX8nvK79fiKvCH
- /5Rlbc/NqSIKBZ1g0h3cJFaXo394JoQQT4Sc0o+K0KXa9/kj8GEWM+Ng1Z8Cb8JjDzMEjxU/iEc
- vcR3YwCgPybCzD0XNV3WWVei5PTfdi+RfW9/4ARpa+hPBkFsW9RqRK+XNPqmNxL6YQh9JayiNZb
- zmQGk+aFpw9tqNMiwVe9t8jJZuxCU2iZmEAn7ttEtIBaRH4iu/IPKZta+IMidqTuLsBPAmdfqWo
- lxb4hAByI7tZh4ebiH6mTMkgZ8PeJRCc/B5IiRxOPKf8vb+5vBEUzMJ1wqV71UXjim1PdCFVAYM
- dql51BoO7A5kN2Qhhcpe43fAPvioLRHxMMWhi4h3nbxd6NIFTGzyqMCVo+JYL+HMEN9/IQnU1me
- enuJpqN7bAWfd7/QkJMJJrQNFpKrDISDX7kti8jandO9ZRILPaeWmTYO+3Q5JZgcku5vGfgwCE6
- muTc7IYURwXaRIPS2Hg==
-X-Authority-Analysis: v=2.4 cv=cssOAF4i c=1 sm=1 tr=0 ts=6b20706a cx=c_pps
- a=7E5Bxpl4vBhpaufnMqZlrw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-GUID: n9NDLLTpzKS1yDC-UNV6wcJYP5msLV8T
+X-Authority-Analysis: v=2.4 cv=LvoHWXdc c=1 sm=1 tr=0 ts=6b20706d cx=c_pps
+ a=UgVkIMxJMSkC9lv97toC5g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=LCWlJkpBAAAA:8
- a=P1BnusSwAAAA:8 a=EUspDBNiAAAA:8 a=MUAb0f1M0x64s4QRpqAA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=pJ04lnu7RYOZP9TFuWaZ:22 a=z1lahxahPt366DkPXCx7:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=LCWlJkpBAAAA:8
+ a=P1BnusSwAAAA:8 a=EUspDBNiAAAA:8 a=IjY3aW6mamrkEVxGKbsA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=1HOtulTD9v-eNWfpl4qZ:22 a=z1lahxahPt366DkPXCx7:22
  a=D0XLA9XvdZm18NrgonBM:22
-X-Proofpoint-ORIG-GUID: asTZs-4TtDyiQqktKOgSw6bFaSI5Yan8
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA5MCBTYWx0ZWRfX4Jdo9KHI4mhP
- +n/tTSkuHOhJA3tgJUoAsrTqoeBcDk25ikJwSE3Fwg9j6K4Bl6cxUdaNqtfcZMGOV3+TBETuGFk
- 5RzPN8KgwL18Wfy3buBt+02c3qrP7eM=
+X-Proofpoint-ORIG-GUID: n9NDLLTpzKS1yDC-UNV6wcJYP5msLV8T
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA5MCBTYWx0ZWRfXybWOzrO6P3mC
+ ES/jbs9UoWphgtuyfPUVuXqZ2GwH5nRCsf+4tbWmHziDLiYTfL3LHca2ch8s+9bodEPbrt+RL+F
+ otKVqQlcftfiVeVH8WchXH+ho3+iIZtQWleUXyYBkHT1yOHc+z5+I7g2gX95mUZZwuIo0JBhE1x
+ 9EnIbexkfwOW7r32iijl41vfnqpfmZc6WOzmczvV/Q548D5Utnv/jR3qwhxl08TBCORaSZjYEV4
+ pohVWpyYLOn3+qCH1BppZ2Y17ia95mtVoA2wbaQoEuNCGDnmJHRVMI/A4Q6NpqgBcvlZeeI3BWu
+ 5LsN6jqWHPrMH0hq9arGcng+uRGO6vim0WPRTjyHdt2fcp5WsiXzQ8KGc8+J15YI/EkazxaLHir
+ NK2eX3QFU8jJZ2SVDR7j7CJDXCCv+fFutkGilTfNXr8CzFerYMSYBU5+/D8RuYbutY0PWjXoAms
+ mhBOWgb705afACKhinQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA5MCBTYWx0ZWRfX5QwYikP0EPVs
+ VfOD2hsOJ+iOk0L90yn5NHxFwVjNxvOO70NLPcE37VlMPTgIMkdS3hiETo/8avem5dJtdKSoz9P
+ 5my229Ysdbv2PGMJ8EHzMcOAuNaqpBE=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_05,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 adultscore=0 clxscore=1015 malwarescore=0
- priorityscore=1501 impostorscore=0 lowpriorityscore=0 bulkscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612140090
+ suspectscore=0 clxscore=1015 phishscore=0 spamscore=0 lowpriorityscore=0
+ impostorscore=0 priorityscore=1501 malwarescore=0 bulkscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140090
 
-At the moment the v4l2-subdev code only turns on the privacy LED after
-a successful stream on. Technically this is a bit too late.
+Most sensor drivers duplicate code to call pm_runtime_resume_and_get() as
+the first thing in their enable_streams() v4l2-subdev op and call
+pm_runtime_put[_autosuspend]() as the last thing in their disable_streams()
+v4l2-subdev op.
 
-This was done for easier error handling, but as this change shows
-turning on the LED before stream on can be done cleanly and this is
-the correct thing to do.
+Add a new V4L2_SUBDEV_FL_PM_RUNTIME flag to make the v4l2-core handle this.
 
-While touching/moving all the callers this also renames the functions from
-[dis|en]able_privacy_led() to pre_stream_on() / post_stream_off() and makes
-pre_stream_on() return an error.
+This avoids the need to duplicate this in all the sensor drivers and helps
+simplifying the error handling in sensor drivers' enable_streams()
+v4l2-subdev op.
 
-This is preparation for further changes to make the v4l2 core do more
-before / after calling the subdev's enable_streams / disable_streams ops.
+This also is a preparation patch for adding support for VCM runtime-pm
+management to the v4l2-core.
 
 Cc: "Cédric Bellegarde" <cedric.bellegarde@adishatz.org>
 Cc: kieran bingham <kieran.bingham@ideasonboard.com>
 Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
 ---
-Changes in v2:
-- Fix pre_stream_on() / post_stream_off() getting called twice when
-  sd->ops->video->s_stream == v4l2_subdev_s_stream_helper
-- Fix post_stream_off() not getting called from v4l2_subdev_disable_streams()
-  because of calling v4l2_subdev_is_streaming() before
-  v4l2_subdev_set_streams_enabled(..., false)
----
- drivers/media/v4l2-core/v4l2-subdev.c | 51 ++++++++++++++++-----------
- 1 file changed, 31 insertions(+), 20 deletions(-)
+ drivers/media/v4l2-core/v4l2-subdev.c | 12 ++++++++++++
+ include/media/v4l2-subdev.h           |  7 +++++++
+ 2 files changed, 19 insertions(+)
 
 diff --git a/drivers/media/v4l2-core/v4l2-subdev.c b/drivers/media/v4l2-core/v4l2-subdev.c
-index cf1119169a72..adb1d2046dc3 100644
+index adb1d2046dc3..9e911174e2ef 100644
 --- a/drivers/media/v4l2-core/v4l2-subdev.c
 +++ b/drivers/media/v4l2-core/v4l2-subdev.c
-@@ -170,16 +170,18 @@ static int subdev_close(struct file *file)
- }
- #endif /* CONFIG_VIDEO_V4L2_SUBDEV_API */
+@@ -14,6 +14,7 @@
+ #include <linux/mm.h>
+ #include <linux/module.h>
+ #include <linux/overflow.h>
++#include <linux/pm_runtime.h>
+ #include <linux/slab.h>
+ #include <linux/string.h>
+ #include <linux/types.h>
+@@ -172,6 +173,14 @@ static int subdev_close(struct file *file)
  
--static void v4l2_subdev_enable_privacy_led(struct v4l2_subdev *sd)
-+static int v4l2_subdev_pre_stream_on(struct v4l2_subdev *sd)
+ static int v4l2_subdev_pre_stream_on(struct v4l2_subdev *sd)
  {
- #if IS_REACHABLE(CONFIG_LEDS_CLASS)
- 	if (!IS_ERR_OR_NULL(sd->privacy_led))
- 		led_set_brightness(sd->privacy_led,
- 				   sd->privacy_led->max_brightness);
- #endif
++	int ret;
 +
-+	return 0;
- }
- 
--static void v4l2_subdev_disable_privacy_led(struct v4l2_subdev *sd)
-+static void v4l2_subdev_post_stream_off(struct v4l2_subdev *sd)
- {
- #if IS_REACHABLE(CONFIG_LEDS_CLASS)
- 	if (!IS_ERR_OR_NULL(sd->privacy_led))
-@@ -503,6 +505,7 @@ static int call_get_mbus_config(struct v4l2_subdev *sd, unsigned int pad,
- 
- static int call_s_stream(struct v4l2_subdev *sd, int enable)
- {
-+	bool call_pre_post;
- 	int ret;
- 
- 	if (!sd->ops->video->s_stream)
-@@ -516,22 +519,31 @@ static int call_s_stream(struct v4l2_subdev *sd, int enable)
- 	if (WARN_ON(sd->s_stream_enabled == !!enable))
- 		return 0;
- 
-+	/*
-+	 * pre/post stream on/off are called by v4l2_subdev_[en|dis]able_streams
-+	 * when using the v4l2_subdev_s_stream_helper.
-+	 */
-+	call_pre_post = sd->ops->video->s_stream != v4l2_subdev_s_stream_helper;
-+
-+	if (call_pre_post && enable) {
-+		ret = v4l2_subdev_pre_stream_on(sd);
++	if (sd->flags & V4L2_SUBDEV_FL_PM_RUNTIME) {
++		ret = pm_runtime_resume_and_get(sd->dev);
 +		if (ret)
 +			return ret;
 +	}
 +
- 	ret = sd->ops->video->s_stream(sd, enable);
- 
-+	if (call_pre_post && (!enable || ret < 0))
-+		v4l2_subdev_post_stream_off(sd);
+ #if IS_REACHABLE(CONFIG_LEDS_CLASS)
+ 	if (!IS_ERR_OR_NULL(sd->privacy_led))
+ 		led_set_brightness(sd->privacy_led,
+@@ -187,6 +196,9 @@ static void v4l2_subdev_post_stream_off(struct v4l2_subdev *sd)
+ 	if (!IS_ERR_OR_NULL(sd->privacy_led))
+ 		led_set_brightness(sd->privacy_led, 0);
+ #endif
 +
- 	if (!enable && ret < 0) {
- 		dev_warn(sd->dev, "disabling streaming failed (%d)\n", ret);
- 		ret = 0;
- 	}
- 
--	if (!ret) {
-+	if (!ret)
- 		sd->s_stream_enabled = enable;
- 
--		if (enable)
--			v4l2_subdev_enable_privacy_led(sd);
--		else
--			v4l2_subdev_disable_privacy_led(sd);
--	}
--
- 	return ret;
++	if (sd->flags & V4L2_SUBDEV_FL_PM_RUNTIME)
++		pm_runtime_put_autosuspend(sd->dev);
  }
  
-@@ -2429,9 +2441,18 @@ int v4l2_subdev_enable_streams(struct v4l2_subdev *sd, u32 pad,
- 	already_streaming = v4l2_subdev_is_streaming(sd);
+ static inline int check_which(u32 which)
+diff --git a/include/media/v4l2-subdev.h b/include/media/v4l2-subdev.h
+index 5796e52678b9..75fcddecf503 100644
+--- a/include/media/v4l2-subdev.h
++++ b/include/media/v4l2-subdev.h
+@@ -994,6 +994,13 @@ struct v4l2_subdev_internal_ops {
+  * - Multiple streams per pad are supported
+  */
+ #define V4L2_SUBDEV_FL_STREAMS			(1U << 4)
++/*
++ * Set this flag to make the v4l2-core automatically call
++ * pm_runtime_resume_and_get() on v4l2_subdev.dev before the first stream is
++ * enabled through the enable_streams() op and call pm_runtime_put_autosuspend()
++ * after the last stream is disabled.
++ */
++#define V4L2_SUBDEV_FL_PM_RUNTIME		(1U << 5)
  
- 	if (!use_s_stream) {
-+		if (!already_streaming) {
-+			ret = v4l2_subdev_pre_stream_on(sd);
-+			if (ret)
-+				goto done;
-+		}
-+
- 		/* Call the .enable_streams() operation. */
- 		ret = v4l2_subdev_call(sd, pad, enable_streams, state, pad,
- 				       streams_mask);
-+
-+		if (ret && !already_streaming)
-+			v4l2_subdev_post_stream_off(sd);
- 	} else {
- 		/* Start streaming when the first pad is enabled. */
- 		if (!already_streaming)
-@@ -2449,16 +2470,6 @@ int v4l2_subdev_enable_streams(struct v4l2_subdev *sd, u32 pad,
- 	/* Mark the streams as enabled. */
- 	v4l2_subdev_set_streams_enabled(sd, state, pad, streams_mask, true);
+ struct regulator_bulk_data;
  
--	/*
--	 * TODO: When all the drivers have been changed to use
--	 * v4l2_subdev_enable_streams() and v4l2_subdev_disable_streams(),
--	 * instead of calling .s_stream() operation directly, we can remove
--	 * the privacy LED handling from call_s_stream() and do it here
--	 * for all cases.
--	 */
--	if (!use_s_stream && !already_streaming)
--		v4l2_subdev_enable_privacy_led(sd);
--
- done:
- 	if (!use_s_stream)
- 		v4l2_subdev_unlock_state(state);
-@@ -2551,7 +2562,7 @@ int v4l2_subdev_disable_streams(struct v4l2_subdev *sd, u32 pad,
- done:
- 	if (!use_s_stream) {
- 		if (!v4l2_subdev_is_streaming(sd))
--			v4l2_subdev_disable_privacy_led(sd);
-+			v4l2_subdev_post_stream_off(sd);
- 
- 		v4l2_subdev_unlock_state(state);
- 	}
 -- 
 2.56.1
 
