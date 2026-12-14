@@ -1,112 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797284255;
-	b=npzaCPLhRRrICZeezJXjv+FSCLGpBLqUPbt86hKdgJtDjgMoTRENOBHCNsSfpt51neb5
-	 DYrvIYGj0u0tD+lxRv+EC2PnQdAEL0TrfKeQEdlcgCU/h84Xv+hUjwumr3dTAfjKLpATu
-	 OJAbVRRIla1YqHHc2CyG7yORzScFlWJEAePd8zxxTxKmL7I1zvfgHWZN9HMbuPGolqr/J
-	 kr8bLfzisDA5NTIjodttG5cvXWPSh0YTBWNCGUzjbo47FkTzn5sV//uH2eNUsH90OwGNQ
-	 V3yozYmduhRNVmjFyojsGR6a3kqFZ0QAMdrtNBOjMUSWePzSoZ1L57W9hGadhyxQPsQ==
+	t=1797285278;
+	b=4i4InwTcFaGQr2Zq2mLqPCmmEGGBqQ2ovCiXaNHa2py8HHZaQ0z8plHktXiKluhe4vuY
+	 OX8eZcGrX4d4Hr1nP6f/3OhwU3Pv6DwuA0e7rQoLTNz9bfqeiv5ohYVWsURdIrDF8Fy4l
+	 Du8Q7q7HFDOiEWLjGsEzMO2eEYBF2ivh2WTR3TBVdSJZy6GbS5gxLqDuPqFo6RV6yFjTb
+	 gjTrYSMmYXtsTmG7CQT6OucLqIycLgbsA8SxCaV+pKcfTuu0R4WJ5HomzHXI76tZNg2MJ
+	 DsdFabAlxTZXPjDYP21EGELHAo9OImUEkrzKyqpu3y3rdUAk7PK3fzamKe3Ay2yTLFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797284255;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=RfnEj5LGPYUmWDCdFIZp+6R9wem1rRlTk8W2zFExw7M=;
-	b=GJ937kQrXPXvsGbs+t0bYp5zVgZgRrLau1v4ps2bT9kBh3xLzIMmuUIoxUMAihzvYpmU
-	 D83bF3r8VHRzkgAymLmX7M2gQU8/z/8MQtvXLh7jrP3/PYmjFshTxeDLTYDBk0gS3Fgkj
-	 B4QY2Et8nFD0FK+c+G/CKL2TRTTYQ5YrpgCJRFGzAY6V/RWzEjiNGpCK6k0Awk84yTnX5
-	 GVVYuxFpkJ94neap1dVz9dZFihzASQ/w5e4AfojRPBdEUtB7YMmdwiUeZaiy4XEPbZxCc
-	 2WRQomT1XE/6YPhN+qWs9M+aqkkcwYLjezqxZhbULMN1rTi7iaan6Mh+ZR9/iZ39VCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797285278;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=rzT+4KmKkSxYu01pZ99f7mPnfYhERRY7UNPU4knFG5g=;
+	b=b/R8psG8vZBJvkw8VlGl2CCYnkM3D+x/dm+Pj6roo67Df+8/pvFM8/rH7Nq9v0TUztYy
+	 YAZyFYkR+/4NcpskjHBP3YceqABuDKqWowLYdT/uSbrt3dYDGcn1iKaKZYwfwTB/n2W7C
+	 fcN0YUKHkCh7/WLPioFqEfWfV8AzTTJfMwGa76ACyLUlAm10TzoJd/Rk2txIyQV5wSj96
+	 bj3DfpImMUSviP/D7abABVLU9tHUWr0/N54m24nsk6jLUFuyCULjFus5BBVcgBu/grRT1
+	 Z5Jxzv4iVciinUp4+/AdxxfeOJae50p6m9f0iZr7ypZcnZHBhvPHCCTFu6gN1VFKz+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KBAg4LcG;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jEywgIDH;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DaBeJcmm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5859C606A684
-	for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 21:37:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5859C606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42841606A31D;
+	Mon, 14 Dec 2026 21:54:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KBAg4LcG;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jEywgIDH
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEK92nT349135
-	for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 21:37:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	RfnEj5LGPYUmWDCdFIZp+6R9wem1rRlTk8W2zFExw7M=; b=KBAg4LcGR/P4LEma
-	T0CeZvAbFo+P7O1VfWHyC1rVyx6HyQPgmIjOviulTPTPOW8O8eofqlMHwwIKm6RG
-	eebMDU4zQY+LuqJnrihczKgjynYVRTR1Q2Udi/xtiwvsYmWRzdK8H5DqV31LC7Vf
-	+SOoaNPvOnpV8VKJfd6ton8/qM53QffDXvNQsGd3oXiMMGJimy9TKovCwp9oeYVi
-	yrOtdwmV5PWsOtQf0IyoGvQwEtZvwY3aErnmRV7mNfvp0pYJJC5s7mGVRsG7Ncgb
-	BXIwkGUwaoGbHbboaoY4dAcHBp2qmji9vLByF2hAyHECfFdhVk5j3o1I8+swd6dy
-	dNG66w==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf1kthtm-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 21:37:34 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-387504e12dbso283520eec.3
-        for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 13:37:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797284253; x=1797889053; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RfnEj5LGPYUmWDCdFIZp+6R9wem1rRlTk8W2zFExw7M=;
-        b=jEywgIDH44oU1BEg6jXr8m4paoE59Zq+koX9oRVc35VjTJIz5fEcsYcvqEJSIV4owk
-         lUJMxispjeU998b7UG2DzxpvzTub8G/KrTB8c5pADRRyp9u1UGdopsx1+n00wMgQ+OKP
-         G6D4uF0lHteSJAKjDr/ai0oeS92oDHn7hQcqEzAafi1ESLKXjLQF8zhC5wkvDsRESREn
-         pxNvtgAHaKvcX3OWTvHGyLNG8uKM9Ks8WTylsSeTbl5WdKx+tHrZbY/tJ7EW4dBiXGG7
-         lzuVXFFOMi7gv4ttNPKy2uge+THyxBlgCkmLvYxwGvLyGs4lwueKZYlzqzsfOGCS+Yjn
-         Oqhw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797284253; x=1797889053;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RfnEj5LGPYUmWDCdFIZp+6R9wem1rRlTk8W2zFExw7M=;
-        b=IBgFoeyYVLVxiGXa7tg9GBUEliHRJGXQSCwxIY30GDLmi09BRHZtNxDqosrdCTGh4O
-         +efxETOaB/KX3+Ke6DMWChTzouw/cBi7EJ8eKLJneycUeYrQvMU8GYgpZiggrOindE3u
-         p1KYjzSHIRI127uc1ZI+h5P07d/gu/pJFDo/yBGlTB/0ZGBdU2yrDSKwouG4++b3FP1N
-         +nz3eqbwSKd5dvPZf488Y3RSOYZUZjP/mQTgiN809RY66reiJZavnZiStb8V0RUICJPC
-         antPG5vhjH7Pz7WUSFcIE4YNmdnysgBzdt+MdZ6gXjb98DGzK8rztW96GfYoIuUXrjej
-         zyUw==
-X-Forwarded-Encrypted: i=1; AL+hErGTq+RThTS68etHfspqfquG73+feqqCCHSjOROb/U53ae3h2ojBUA7yBL4tB/2Absm1zAdOvun/3FhvLg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ox/tytmTK2UAOgER+P0yY5DKPX5l8a+EuhM8knj8hIHNFh3K0
-	h4LujtE36sXTzM6sROpMcrGfXqbonlAbGbctfsd+DgmRMeNOxKvHa9TUgquHwRAHtLmS7vPdykg
-	pZI8TSQsyXzhLb7I/YaiWMSonN6qo8fr6yentJS5YCYDL4slw2hTTVvUC0xpyjHb15A==
-X-Gm-Gg: AZFdTZcqM7HB5yc/XnbQc8IGrpfMp4oZdxy0aoL35yL9MzxovO1V8dOtMAcbQQP/8RC
-	YSriqWiIC7qKpOGCTmrUeAv7dTkmGYPhzQ3Gd5fG6K2vc306OsKbkzNvak75euVrkpxbzLhRsWZ
-	jBDPRxKz2yX2a+kl84q7m8Lj0Gs0GtvyFUF+2vamCx2RAWYVHmAJEsbf1Vkd40qoSC7JRv9tqxJ
-	ySBfag7vrWK1SDW2ry4QhAx2jXtYvgrSc0kjM6h1fxDMWbqaryOttitZ0Erp6etpF1Oq8n0UwqB
-	7ztIZci2ZhFH3mgEYZJxEk4ZrSdpVUO6FInTztoMg4qly1Ph8sBagtYjg4pAIVQ2J5cf5B5Ao29
-	BqcZvvP4z+OAO2WWWap3e0rU8KWM2czJfxAUmSmInk/PAWb/sIyVPFk6B2EbKJJ7SZ5FxAWiSNQ
-	6YE0/2cAOsYelkXPlTJMZm/9AnyzfLY8aOXA==
-X-Received: by 2002:a05:7022:b146:20b0:1b7:7f2d:b84a with SMTP id a92af1059eb24-1b77f2dbe3fmr1794062c88.2.1797284252862;
-        Mon, 14 Dec 2026 13:37:32 -0800 (PST)
-X-Received: by 2002:a05:7022:b146:20b0:1b7:7f2d:b84a with SMTP id a92af1059eb24-1b77f2dbe3fmr1794035c88.2.1797284252202;
-        Mon, 14 Dec 2026 13:37:32 -0800 (PST)
-Received: from [10.110.6.254] (i-global254.qualcomm.com. [199.106.103.254])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622146e01sm24598215c88.9.2026.12.14.13.37.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 13:37:31 -0800 (PST)
-Message-ID: <ea328673-60dc-4eda-9ea7-78a151b6cfc4@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 13:37:31 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DaBeJcmm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDA061F00936;
+	Mon, 14 Dec 2026 21:54:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797285278;
+	bh=rzT+4KmKkSxYu01pZ99f7mPnfYhERRY7UNPU4knFG5g=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=DaBeJcmmVYDTzDmvQkzv4osgFbgSePY3nZVFukjoY/y1d5GQNXDj6BCNKvnnuMggD
+	 J9eR161v0c2W8u/XLMj3SmGAugUa/p+i228Wa6Qi+WlzzIIzYDvnraW9moonpjlEcC
+	 /Xkqh3XVUh1eJJuXfec+EysEtRPGGUwsLSiz5J9YarCMWFiCeZnTt0efnYsxVBCmZs
+	 eg4IGIWzfiKxyyZfRdKH8vbfNbygLkA/00DixioRsogruGEeBt31BvyV6DoF4119sF
+	 qFuITnj5OGBhYHnxdyy4wwI6XChRej8zRP4eBcXMznTANNEv2CREAm06hYFdCnqN/A
+	 UQorsAyq14EfQ==
+Message-ID: <5992ea98-c733-4b0f-86dc-9e5adaf60866@kernel.org>
+Date: Mon, 14 Dec 2026 22:54:28 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -117,269 +52,304 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/3] media: iris: Add support for mahua platform
-To: Marco Ribeiro <marrbr@gmail.com>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, linux-media@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org
-References: <20261130-mahua_iris_enable-v3-0-311fdb15a11e@oss.qualcomm.com>
- <20261204000237.20645-1-marrbr@gmail.com>
- <275ec71e-7449-4e56-b1c1-a6b8e86ebccc@oss.qualcomm.com>
- <CABv75mLP1n9jQEQS0XUNXLcmEXyvrV48oP1egdP5aV+SYDEupQ@mail.gmail.com>
- <2225b49c-6c4b-468e-9872-8b0becb846a0@oss.qualcomm.com>
- <CABv75mK8_vDwhkB_+_X9Ek5XRX6aNdUCiZmUwYFGYP-aAkM2aA@mail.gmail.com>
+Subject: Re: [PATCH] mm/gup: check write access in memfd_pin_folios()
+To: Ding Feng <dingf3ng@gmail.com>, Andrew Morton
+ <akpm@linux-foundation.org>, Jason Gunthorpe <jgg@nvidia.com>
+Cc: Yiming Qian <yimingqian591@gmail.com>,
+ Keenan Dong <keenanat2000@gmail.com>, John Hubbard <jhubbard@nvidia.com>,
+ Peter Xu <peterx@redhat.com>, "Liam R . Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, Kevin Tian <kevin.tian@intel.com>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, linux-mm@kvack.org,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ linux-kernel@vger.kernel.org
+References: <20261213005548.9685-1-dingf3ng@gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
-From: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
-In-Reply-To: <CABv75mK8_vDwhkB_+_X9Ek5XRX6aNdUCiZmUwYFGYP-aAkM2aA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA4NiBTYWx0ZWRfX24C7F15ejrL5
- hruAi03SIPTwzBFN1pgdhqVFp9Tu3QRehNYyegAR32olEZtzPQasRWNcRUYg9ZqtXGPvyokg3ke
- fzV/7I+dYFHgTEfAlLLEnIG6+O2GxoMpbVtEh3q/tYT/k3XU72mqLfDA2m5ZtU1vFvmkVL28cHE
- XfYelw1XIuqBpPm4+srIEkdl8vo8EHpeFC9RipP4sUDBei9lDG7RkzMg8ahcIogaGL86Wi+dGU/
- 6keBufk+DypeiXj4HxQg/wa/iMuFbbIGB4DXI+TfIqfuZmd0bjLE67Gphk+4heZIFdZMS1HDse5
- eMZ1oNa5+f6QQx2fL9Qt0TvCtznwcjDsCP43HA5Ah7jbp5vrOk5/IvRDM1TPDxAvQO7277tNezB
- Cwg2mCcz9q17ZW3JkYOyRmhzGZ6ekTP1xd7dQzUzp/KRN3kvAmcLxYPY9aDCxXkd7jOE4MCArNX
- 7IlThzlm9KKWfyQqDDg==
-X-Authority-Analysis: v=2.4 cv=VpS2kO2n c=1 sm=1 tr=0 ts=6b20619e cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=yMhMjlubAAAA:8 a=EUspDBNiAAAA:8 a=RhQssm-hi6u2koDlglEA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-GUID: AYmbjVLFuOzdP0k7p64AUqK2bViPbtdN
-X-Proofpoint-ORIG-GUID: AYmbjVLFuOzdP0k7p64AUqK2bViPbtdN
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA4NiBTYWx0ZWRfX9dhRfHwCOVWI
- Dvgb+geROHyxPvx0LcWCS/8GHsgDyJNkNd143rm2JFsomdlvFtQ+Pd8QrpeU3bqjb1MhgxObQJg
- G4dc9UKwS5ydbpg47/Rr6+FGbBqd488=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_05,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 impostorscore=0 malwarescore=0 bulkscore=0
- phishscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140086
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261213005548.9685-1-dingf3ng@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+Hi,
+
+On 12/13/26 01:55, Ding Feng wrote:
+> memfd_pin_folios() pins the folios of a shmem or hugetlbfs file, but does not
+> know whether its caller is going to write to them. udmabuf does, and so does
+> iommufd for a writable IOMMU_IOAS_MAP_FILE. Neither of them checks that the
+> file is open for writing, and iommufd does not check the write seals.
+
+Do both of these interfaces allow for passing in a read-only file?
+
+> 
+> Add a flag, MEMFD_PIN_WRITE, for callers that write. With it, the rules of a
+> new shared writable mapping apply: the call fails with EACCES if the file is
+> not open for writing, and with EPERM if it is sealed against writing.
+
+I don't quite like the WRITE indication, because it gives users the opportunity
+to mess up :)
+
+Ideally we'd just not support read-only pinning ...
+
+> 
+> Raising i_mmap_writable during the call keeps F_SEAL_WRITE from being added
+> before the folios are pinned. After that, memfd_add_seals() sees the pins.
+> 
+> Both users now refuse a file that is open read-only. iommufd still accepts
+> one for a mapping that is only readable.
+> 
+> Yiming Qian and Keenan Dong reported this for iommufd and sent a fix there.
+> In that thread Jason Gunthorpe asked for the check to be in
+> memfd_pin_folios(), and David Hildenbrand suggested a flag for it.
+
+Yes, that makes sense. But ideally read-only pinning just wouldn't exist. A man
+may dream ... :)
+
+> 
+> The udmabuf part was found with the AI coding assistant Claude. Claude was
+> also used to write the patch and this text.
+> 
+> Fixes: fbb0de795078 ("Add udmabuf misc device")
+> Fixes: f4986a72d6e4 ("iommufd: Add IOMMU_IOAS_MAP_FILE")
+> Reported-by: Yiming Qian <yimingqian591@gmail.com>
+> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
+> Reported-by: Keenan Dong <keenanat2000@gmail.com>
+> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
+> Suggested-by: Jason Gunthorpe <jgg@nvidia.com>
+> Suggested-by: David Hildenbrand <david@kernel.org>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+> ---
+> Yiming, Keenan, are you still working on this? I did not find a v2. If you
+> have one, please ignore this patch.
+> 
+> Based on next-20261211. Tested in QEMU with the udmabuf and iommufd
+> selftests. The results are the same with and without the patch: udmabuf
+> passes tests 1 to 5 and then stops in the hugetlb test, and iommufd passes
+> 236 tests, including all that map a file, and fails 5 (area_auto_iova in
+> four variants and reserved_overflow).
+> 
+> I also have a test case for each of the two, which check that a read-only
+> file is refused with EACCES. Both pass with the patch. I can send them to the
+> maintainers privately. The check for write seals in iommufd is not tested.
+> 
+> The check runs when the folios are pinned. From reading the code, an
+> IOMMU_IOAS_MAP_FILE on an IOAS without a domain still succeeds for a
+> read-only file, and the error comes when a domain is attached. If you prefer
+> the error in the ioctl, iommufd needs a check of its own as well.
+> 
+> Kernels before v6.11 have no memfd_pin_folios(), so udmabuf needs a
+> different patch there.
+> 
+>  drivers/dma-buf/udmabuf.c     |  3 ++-
+>  drivers/iommu/iommufd/pages.c |  6 +++++-
+
+I assume memfd_luo_preserve_folios() doesn't need care (read-only)? Worth
+spelling that out.
 
 
-On 12/10/2026 8:42 AM, Marco Ribeiro wrote:
-> On 12/9/2026 5:50 PM, Deepa Guthyappa Madivalara wrote:
-> >> 1. What does WRAPPER_EFUSE_MONITOR (0xb0008) read on your board? On
-> >>    this laptop it reads 0x88000800, and the aeb98f00 firmware logged
-> >>    "Configured core ... is not supported, Monitor=88000800" in my
-> >>    first mail.
-> >
-> > Its reading 0x08000000 on mine.
->
-> Thanks. So bits 31 and 11 are set only on this laptop; bit 27 is set on
-> both. That means the guess in my first mail, (monitor >> 27) & 3, gives
-> 1 on both parts and can't be the whole story. The firmware's core check
-> may look at bit 31 or bit 11 instead.
->
-> > Where can I find this fw image (video-firmware.3.6-aeb98f00) ?
->
-> It is qcvss8480.mbn in Microsoft's Surface Laptop 8 driver and firmware
-> package:
->
->    https://www.microsoft.com/en-us/download/details.aspx?id=103325
->
-> Inside the MSI it is SurfaceUpdate\qcdx8480\qcvss8480.mbn:
->
-It would really help if you could give exact product link. The shared 
-link just dowloads a pdf.
-I tried a couple that don't have the one you are pointing to.
-> QC_IMAGE_VERSION_STRING=video-firmware.3.6-aeb98f00ce9fd019d4902f480bfe2f73a56f7c4d
->   sha256 322617c9a755d0d9a37edc303e9aff66c9e03c3ba80ee58af552ea5010016f20
->
-> The ASUS Zenbook A14/A16, HP OmniBook Ultra 14 and Surface Pro 12
-> driver packs carry the same build. Since the hash is a Qualcomm build
-> ID, it may also be easier to find internally.
->
-> If it decodes on your board, that would point at the fuse value. I'm
-> happy to run anything on this machine: a different firmware build,
-> driver changes, or register reads.
->
-> Thanks,
-> Marco
->
-> (Investigated with help from Claude; the measurements are from my
-> machine.)
->
-> Em qua., 9 de dez. de 2026 às 22:50, Deepa Guthyappa Madivalara 
-> <deepa.madivalara@oss.qualcomm.com> escreveu:
->
->
->     On 12/9/2026 8:45 AM, Marco Ribeiro wrote:
->     > On 12/7/2026 4:10 PM, Deepa Guthyappa Madivalara wrote:
->     > > Which version of Glymur patch was used here?
->     > > Any reason to choose an older version?
->     >
->     > v12 of the Glymur series (20261125-glymur-v12), with v7 of the
->     context
->     > bank series and v3 of the unbind fixes, as backported into the
->     > distribution kernel I run (Omarchy, linux-omarchy 7.3.6). So the
->     base
->     > is newer than v9.
->     >
->     > Today I repeated the test with no local driver changes: that kernel
->     > now carries your v3 patch 2/3 as posted (the v4 2/3 code is the
->     same).
->     > Only the device tree changed, to enable the qcom,mahua-iris node
->     (your
->     > 3/3 node, plus a video-firmware child with SID 0x19e2 for EL2). With
->     > Microsoft's production firmware the result is unchanged:
->     >
->     >   qcom-iris aa00000.video-codec: firmware version:
->     > 14:video-firmware.3.6-aeb98f00ce9fd019d4902f480bfe2f73a56f7c4d PROD
->     >   qcom-iris aa00000.video-codec: session error received 0x4000003:
->     > fatal error
->     >
->     > for H.264, HEVC and VP9 alike.
->     >
->     > > I have used the vpu36_p4_s7.mbn available upstream.
->     >
->     > I think that is the difference. vpu36_p4_s7.mbn (vfw-3.6:rel0049) is
->     > a different build from the production image the laptop vendors ship
->     > (video-firmware.3.6-aeb98f00), and a retail laptop only accepts the
->     > production-signed one, so I can't load vpu36_p4_s7.mbn here (-22
->     from
->     > PAS init).
->     >
->     > Two questions that would settle it:
->     > 1. What does WRAPPER_EFUSE_MONITOR (0xb0008) read on your board? On
->     >    this laptop it reads 0x88000800, and the aeb98f00 firmware logged
->     >    "Configured core ... is not supported, Monitor=88000800" in my
->     >    first mail.
->
->     Its reading 0x08000000 on mine.
->
->     > 2. Could you try the aeb98f00 image on a Mahua part? If it
->     rejects the
->     >    core there too, Mahua laptops will need an updated signed image
->     >    from the OEMs, and it would help to know whether one is planned.
->     >
->     Where can I find this fw image (video-firmware.3.6-aeb98f00) ?
->
->     > I can test anything on this machine.
->     >
->     > Thanks,
->     > Marco
->     >
->     > (Investigated with help from Claude; the
->     > measurements and log lines are from my machine.)
->     >
->     > Em seg., 7 de dez. de 2026 às 21:10, Deepa Guthyappa Madivalara
->     > <deepa.madivalara@oss.qualcomm.com> escreveu:
->     >
->     >
->     >     On 12/3/2026 4:02 PM, Marco Ribeiro wrote:
->     >     > Hi Deepa,
->     >     >
->     >     > I tried this series on a retail Mahua laptop, a Microsoft
->     >     Surface Laptop
->     >     > 8 13.8" (Linux at EL2). The single-core power-up works,
->     but decoding
->     >     > fails with the production firmware the OEMs ship, so I
->     wanted to
->     >     report
->     >     > it before the series lands.
->     >     >
->     >     > Setup: patches 2/3 and 3/3 backported onto 7.3.6 with the
->     Glymur
->     >     Iris
->     >     > series. The node is qcom,mahua-iris with your clocks,
->     resets, power
->     >     > domains and OPPs, plus a video-firmware child (SID 0x19e2)
->     for EL2.
->     >
->     >     Which version of Glymur patch was used here?
->     >     Any reason to choose an older version?
->     >
->     >     > Firmware: Microsoft's signed qcvss8480.mbn from the
->     Surface Laptop 8
->     >     > driver pack:
->     >     >
->     >
->      QC_IMAGE_VERSION_STRING=video-firmware.3.6-aeb98f00ce9fd019d4902f480bfe2f73a56f7c4d
->     >     > The ASUS Zenbook A14/A16, HP OmniBook Ultra 14 and Surface Pro
->     >     12 packs
->     >     > carry the same build. It is the only production-signed
->     build I could
->     >     > find.
->     >     >
->     >     > Result: the firmware boots and lists formats, but every decode
->     >     session
->     >     > (H.264, HEVC, VP9) fails at stream-on:
->     >     >
->     >     >    qcom-iris aa00000.video-codec: session error received
->     >     0x4000003: fatal error
->     >     >
->     >     > In an earlier run with the same firmware, a host forced to
->     one core
->     >     > (vcodec0 only, HFI_PROP_CORE_ID = 1, as this series does), and
->     >     > HFI_PROP_DEBUG_LOG_LEVEL set, the firmware logged:
->     >     >
->     >     >    vDec_SetProperty_c2(2421): Configured core 1 is not
->     >     supported, Monitor=88000800.
->     >     >    vDec_Start(2951): Configured core 0 is not supported,
->     >     Monitor=88000800.
->     >     >
->     >     > WRAPPER_EFUSE_MONITOR (0xb0008) reads 0x88000800 on this
->     part, and
->     >     > WRAPPER_CORE_POWER_STATUS (0xb0080) reads 0x2 with only mvs0
->     >     powered.
->     >     > With HFI_PROP_CORE_ID = 2 the firmware accepts one ETB/FTB
->     and then
->     >     > stops responding. Microsoft's Windows driver ships a
->     separate Mahua
->     >     > description (qcdxkmbase8480_ma.bin) with HwCoreId = 1 only. My
->     >     > unverified reading is that the Codec2 path compares
->     (monitor >>
->     >     27) & 3
->     >     > against the core mask with the two bits swapped. The DirectX
->     >     path Windows
->     >     > uses doesn't run that check, which would explain why
->     Windows decodes
->     >     > fine.
->     >     >
->     >     > The vpu36_p4_s7.mbn in linux-firmware (vfw-3.6:rel0049) is
->     >     test-signed,
->     >     > so this laptop refuses it (-22 from PAS init) and I can't
->     >     compare it.
->     >     >
->     >     > Questions:
->     >     > 1. Which firmware build and EFUSE_MONITOR value did you
->     test with?
->     >
->     >     I have used the vpu36_p4_s7.mbn available upstream. As
->     EFUSE_MONITOR,
->     >     is read only, I have not modified anything from driver side
->     for this.
->     >
->     >     > 2. Is the core check fixed in a newer production build, and is
->     >     one going
->     >     >     to OEMs?
->     >
->     >     Patch 2 of the series already includes the fix for choosing the
->     >     right core.
->     >     The session error is resolved with it.
->     >     I have verified the build on Mahua platform with a yocto build.
->     >     I had Glymur V9 as my base for first post and above for
->     latest ones.
->     >
->     >     > I can test a firmware build or driver changes on this machine.
->     >
->     >     Can you move to v9 or later for glymur patchset?
->     >
->     >     > Thanks,
->     >     > Marco
->     >     > (Investigated with help from Claude, an AI coding
->     assistant; the
->     >     > measurements and log lines are from my machine.)
->     >
->
+>  include/linux/mm.h            |  6 +++++-
+>  mm/gup.c                      | 34 ++++++++++++++++++++++++++++++----
+>  4 files changed, 42 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
+> index 0189374..b77ad3c 100644
+> --- a/drivers/dma-buf/udmabuf.c
+> +++ b/drivers/dma-buf/udmabuf.c
+> @@ -320,7 +320,8 @@ static long udmabuf_pin_folios(struct udmabuf *ubuf, struct file *memfd,
+>  
+>  	pgcnt = size >> PAGE_SHIFT;
+>  	end = start + (pgcnt << PAGE_SHIFT) - 1;
+> -	nr_folios = memfd_pin_folios(memfd, start, end, folios, pgcnt, &pgoff);
+> +	nr_folios = memfd_pin_folios(memfd, start, end, folios, pgcnt, &pgoff,
+> +				     MEMFD_PIN_WRITE);
+>  	if (nr_folios <= 0)
+>  		return nr_folios ? nr_folios : -EINVAL;
+>  
+> diff --git a/drivers/iommu/iommufd/pages.c b/drivers/iommu/iommufd/pages.c
+> index 7187a3f..096fc54 100644
+> --- a/drivers/iommu/iommufd/pages.c
+> +++ b/drivers/iommu/iommufd/pages.c
+> @@ -836,6 +836,10 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
+>  	struct page **upages = user->upages;
+>  	unsigned long end = start + (npages << PAGE_SHIFT) - 1;
+>  	long nfolios = user->ufolios_len / sizeof(*user->ufolios);
+> +	unsigned int pin_flags = 0;
+> +
+> +	if (user->gup_flags & FOLL_WRITE)
+> +		pin_flags |= MEMFD_PIN_WRITE;
+>  
+>  	/*
+>  	 * todo: memfd_pin_folios should return the last pinned offset so
+> @@ -843,7 +847,7 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
+>  	 * if upages == NULL.
+>  	 */
+>  	nfolios = memfd_pin_folios(user->file, start, end, user->ufolios,
+> -				   nfolios, &offset);
+> +				   nfolios, &offset, pin_flags);
+>  	if (nfolios <= 0)
+>  		return nfolios;
+>  
+> diff --git a/include/linux/mm.h b/include/linux/mm.h
+> index f5c9519..b4323c8 100644
+> --- a/include/linux/mm.h
+> +++ b/include/linux/mm.h
+> @@ -3637,9 +3637,13 @@ long get_user_pages_unlocked(unsigned long start, unsigned long nr_pages,
+>  		    struct page **pages, unsigned int gup_flags);
+>  long pin_user_pages_unlocked(unsigned long start, unsigned long nr_pages,
+>  		    struct page **pages, unsigned int gup_flags);
+> +
+> +/* memfd_pin_folios(): the folios will be written to through the pins */
+
+s/will/may/ ?
+
+But also, why do we have to specify that only this flag is for memfd_pin_folios?
+
+> +#define MEMFD_PIN_WRITE		0x1
+
+We should probably have a dedicated __bitwise type for that. See fop_flags_t as
+an example.
+
+
+> +
+>  long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+>  		      struct folio **folios, unsigned int max_folios,
+> -		      pgoff_t *offset);
+> +		      pgoff_t *offset, unsigned int pin_flags);
+>  bool file_is_memfd_compatible(struct file *file);
+>  int folio_add_pins(struct folio *folio, unsigned int pins);
+>  
+> diff --git a/mm/gup.c b/mm/gup.c
+> index ace9e68..2b73e8e 100644
+> --- a/mm/gup.c
+> +++ b/mm/gup.c
+> @@ -3606,6 +3606,7 @@ EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
+>   * @folios:     array that receives pointers to the folios pinned
+>   * @max_folios: maximum number of entries in @folios
+>   * @offset:     the offset into the first folio
+> + * @pin_flags:  MEMFD_PIN_WRITE if the folios will be written to, or 0
+>   *
+>   * Attempt to pin folios associated with a memfd in the contiguous range
+>   * [start, end]. Given that a memfd is either backed by shmem or hugetlb,
+> @@ -3620,13 +3621,17 @@ EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
+>   * would be controlled by the userspace. This behavior is effectively the
+>   * same as using FOLL_LONGTERM with other GUP APIs.
+>   *
+> + * With MEMFD_PIN_WRITE, the rules of a new shared writable mapping apply:
+> + * @memfd must be open for writing (-EACCES) and must not be sealed against
+> + * writing (-EPERM).
+> + *
+>   * Returns number of folios pinned, which could be less than @max_folios
+>   * as it depends on the folio sizes that cover the range [start, end].
+>   * If no folios were pinned, it returns -errno.
+>   */
+>  long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+>  		      struct folio **folios, unsigned int max_folios,
+> -		      pgoff_t *offset)
+> +		      pgoff_t *offset, unsigned int pin_flags)
+>  {
+>  	unsigned int flags, nr_folios, nr_found;
+>  	unsigned int i, pgshift = PAGE_SHIFT;
+> @@ -3648,6 +3653,23 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+>  	if (end >= i_size_read(file_inode(memfd)))
+>  		return -EINVAL;
+>  
+> +	if (pin_flags & MEMFD_PIN_WRITE) {
+> +		int seals = memfd_get_seals(memfd);
+> +
+> +		if (!(memfd->f_mode & FMODE_WRITE))
+> +			return -EACCES;
+> +		if (seals > 0 && (seals & F_SEAL_FUTURE_WRITE))
+> +			return -EPERM;
+> +		/*
+> +		 * Fails if F_SEAL_WRITE is set, and keeps it from being added
+> +		 * until the folios are pinned. From then on memfd_add_seals()
+> +		 * sees the pins.
+> +		 */
+> +		ret = mapping_map_writable(memfd->f_mapping);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+
+This function is getting ever longer and uglier :(
+
+Any chance we can move that into a helper?
+
+>  	if (is_file_hugepages(memfd)) {
+>  		h = hstate_file(memfd);
+>  		pgshift = huge_page_shift(h);
+> @@ -3745,11 +3767,15 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+>  		ret = check_and_migrate_movable_folios(nr_folios, folios);
+>  	} while (ret == -EAGAIN);
+>  
+> -	memalloc_pin_restore(flags);
+> -	return ret ? ret : nr_folios;
+> +	if (!ret)
+> +		ret = nr_folios;
+> +	goto out;
+>  err:
+> -	memalloc_pin_restore(flags);
+>  	unpin_folios(folios, nr_folios);
+> +out:
+> +	memalloc_pin_restore(flags);
+> +	if (pin_flags & MEMFD_PIN_WRITE)
+> +		mapping_unmap_writable(memfd->f_mapping);
+>  
+>  	return ret;
+>  }
+
+
+-- 
+Cheers,
+
+David
