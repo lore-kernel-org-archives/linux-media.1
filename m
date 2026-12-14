@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239283;
-	b=ad52zEbZ+3kpKbZudzC57T6sSo0rjTcbP9+5ppq4nbSM3RSKnGkhledPj1YEeRqBgfPR
-	 AyZEhnVjEb/P8G0YjOI6W01Wehn9OUjs7coTCrTm0NL5KN6kPmrnuJaq7ILXbWIl4ck6m
-	 UGVjgurp/G+OUZx5bhTn42s/vtssknN6KbAZAaGcMBzPjlpUah6EBbv2Cy/BhQVSQi/tn
-	 dhv3Tp9AvT+R8+feV3f1OnVfgGBhQRrrKha1btPLuiGVAZbMt3m6OrqFWCYacJnrT/iHF
-	 oo0e1tFE/KFxhZFQBw3uEOjTujdIIQzUYJq7nn6gu8U6WILcqm/oI9xkau7vs2AOPLA==
+	t=1797239284;
+	b=SqlVfQRGgIqU7kSZgCfB/LFhffzLuuuHy+749OaKMzLMs+CoPZ13H29uhrJypIQ8ARl5
+	 v2+Gkt8psf5BlmcoFiWcLSCgx0Zs7wcwI7tvj3a9gHT+83pOWLvp6/iVTnNUo4zAcMAkb
+	 aBJMFrublRHr6fQATbCpB53eWs5OuFJOvzl8/3Xn7Ln6uQvyfEcQPWkCEwwRI8Oz4gGxX
+	 A9YAGwAqDVMisSAwF9jdzOZBR3uhpI8vBsse2kGw2k4AjU2GgaLVWYSWQ5q0DpENfMOCx
+	 eLIk7A+8tHWM4cxvsVxxPOk/JRdhzXbD7XvAyqii97kytaszyNbl4MU3RvgbgSgHu8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239284;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3r/MGNAlHJ2rNjiFautQwz8qDoA6elT2xoRwr7HsG+M=;
-	b=lumGi44jpWSNTl6ltGFQpPU93nH3V3Ef/VkKxGFw0c3aAA0Z9ZYhEaxWY+3TOoKjFwPc
-	 k1Sk94GEqpLeYOKAeyiJ40guEqY3+Lcef1ztE4tNdHSZexPZ/B9XIEC8mvmP03jfnr7Mo
-	 edVFSV+78oaU+0weXKE/f5JQ3NlNvbHLyKT3qfUusSEuzgeoWOJJGkMq9hb57SvX1czWJ
-	 4b0eitHaoc0b9/c7/4ODUq/EdyNCZfUwNTvBcaP4cRLlsyZB4HMjmbFLJY7Ke/YYIulL7
-	 am3+rS1OH2IWccL0y/0bpb0E0TK2wqRzQDJVSmahjDBOxUonU/PYuHaW79HenTggz6g==
+	bh=8StKfBIfQ3omUWwSOnA+OrGFsEV+dDLTs/uLpz/ypLg=;
+	b=4XJpB2PmtyfFtP1R3UTMaTdI90T9T533zJnFZjOLXl2rvfs2mtjxl7QWJblqGosp/E+q
+	 5il+B+/AySoHDu2QbvQ1u1BeP6RPWTsoVyl8Qzg1uSeszzJ0lOTwlDKBQ55Po/nLg2Rn1
+	 B2wuAOOwOIhc3EsuVHc3oX5xQ9xZC2pcqLTTpfSh3whEMM5r9ff8RGYgJ6IIQOanYKkAk
+	 ga0korFCiwHBQbiEBamjZLhOdd+VAoY/l+zgQPqK5qnfiJ0qpztyaW137D4UywY4Rb0t/
+	 M3YGdtIAfaJVvMO1BHusKKWv1SYpH+uxtGA9qKXfNIs3Dr7ulVygrw9IxvoeMiAvpCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iOl7xHiK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoEVF5TG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD0E460A2630;
-	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F5C96073958;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iOl7xHiK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0962B1F01D62;
-	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoEVF5TG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DB021F01824;
+	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239283;
-	bh=3r/MGNAlHJ2rNjiFautQwz8qDoA6elT2xoRwr7HsG+M=;
+	bh=8StKfBIfQ3omUWwSOnA+OrGFsEV+dDLTs/uLpz/ypLg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iOl7xHiK8pv7F2g22EjDDDwr23yqlbpt5n1FaS05Et0yss/ci0v2rdbOVUg6Itt0A
-	 elfMMeAZLqNmkp2x0Sb+luObr2joT6TBJz98yNbYbBDLOxS+/8NIOyfx8abEQrxHYb
-	 RCHvZzQ0bCrT7Ey0qlGl4aTT/T86bPHbr90IBVJiP7b0w3LAni7/XWCrYkBsYMMEoC
-	 O3SqI0Lq18UPDYKea/+be0Zwid0kVeAyDyn88okP4Z43WQdmFj+OJKWBQCKcmcvL/y
-	 MbBXheEpg5VqxlvCCz/Yu56JGd5VOPEplKnIO7n91hbrk9Z3b9Ay7Hr9AS8WbwjJgt
-	 mZAKdofmnPKBw==
+	b=RoEVF5TGmftQi9C/sJClArOVMzD972dl5GyAnHinSjByc9er+qQ7JlCqeF0IBKN4d
+	 W/v+IA0yz1ZSx76HcT59pTSeloBxinngG78niyqHd9lf/wCrkl+jgwR5JL1X8fxJtB
+	 KpCysCo0CBBZWi3vrS7n1njWoyS3dBYEZuY+tcPYhPPsIJpnyy6ymI/18w8CIKd4Hp
+	 p/KZIxWRG1YgDm+sl+W7cb5kRPXPVI0T+O2SS3T7bcvwTJgT9ldlYR1tiVPitvWNkN
+	 6pV0fbEvJGfYDX17+PGBxZyr5IpjGJLyvDv19oQbQ8p7iemt4MzRxPhgHzhYH8T0zF
+	 UoFfERVqqIUrg==
 Date: Mon, 14 Dec 2026 10:08:01 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Magnus Damm <magnus.damm@gmail.com>, 
-	Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	linux-media@vger.kernel.org, Geert Uytterhoeven <geert+renesas@glider.be>, 
-	Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>, stable@vger.kernel.org, linux-renesas-soc@vger.kernel.org
-Subject: Re: [PATCH] media: rcar-isp: set driver data before video device
- registration
-Message-ID: <20261214-stylish-hoatzin-of-penetration-f8e4b1@quoll>
-References: <20261212043833.2932630-1-yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org, abhinav.kumar@linux.dev, 
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, mchehab@kernel.org, 
+	dikshita.agarwal@oss.qualcomm.com, linux-media@vger.kernel.org, vikash.garodia@oss.qualcomm.com
+Subject: Re: [PATCH] media: iris: set drvdata before registering the video
+ device
+Message-ID: <20261214-crab-of-splendid-honeydew-6e0ae0@quoll>
+References: <20261212043748.2932141-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -62,65 +60,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212043833.2932630-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212043748.2932141-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 12:38:32 +0800, Yuanfu Xie wrote:
-> risp_core_io_create() calls video_set_drvdata() only after
-> video_register_device() has returned. The device node becomes usable
-> for open() inside __video_register_device(), as soon as the
-> V4L2_FL_REGISTERED flag is set and videodev_lock is dropped, which
-> happens before control returns to the caller. An open() arriving in
-> that window makes risp_io_open() obtain a NULL driver data from
-> video_drvdata() and pass it to mutex_lock_interruptible(&io->lock),
-> causing a NULL pointer dereference.
+On Sat, 12 Dec 2026 12:37:47 +0800, Yuanfu Xie wrote:
+> iris_register_video_device() calls video_register_device() before
+> video_set_drvdata().  video_register_device() fully exposes the device
+> before it returns: the char device is added with cdev_add(), the device
+> is registered with device_register() (which emits KOBJ_ADD and creates
+> the /dev/videoN node), and V4L2_FL_REGISTERED is set, so a process with
+> access to the node can open it at that point.  The driver private data,
+> however, is only attached two statements later.
 > 
-> Trace from a v7.3 KASAN kernel with the unmodified module; the
-> registration-to-drvdata window was held open by a test module so an
-> open() could land in it:
+> An open() arriving inside this window reaches iris_open(), which
+> immediately does video_drvdata(filp); the returned pointer is NULL
+> because video_device_alloc() zero-initializes the video_device and
+> nothing else writes driver_data.  iris_open() has no check for this and
+> passes core->dev to pm_runtime_resume_and_get(), dereferencing NULL.
+> Opening the node inside that window gives:
 > 
->  BUG: KASAN: null-ptr-deref in __mutex_lock+0x109/0x1500
->  Read of size 8 at addr 0000000000000060 by task cat/87
->  CPU: 1 UID: 0 PID: 87 Comm: cat Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>  BUG: KASAN: null-ptr-deref in iris_open+0x80/0x780 [qcom_iris]
+>  Read of size 8 at addr 0000000000000000 by task cat/90
+> 
 >  Call Trace:
 >   <TASK>
->   __mutex_lock+0x109/0x1500
->   risp_io_open+0x3c/0xb0 [rcar_isp]
+>   kasan_report+0x96/0xd0
+>   ? iris_open+0x80/0x780 [qcom_iris]
+>   iris_open+0x80/0x780 [qcom_iris]
 >   v4l2_open+0x11a/0x250
 >   chrdev_open+0x159/0x370
 >   do_dentry_open+0x253/0x850
 >   vfs_open+0x5a/0x1b0
+>   path_openat+0x96d/0xe40
 >   do_file_open+0x17c/0x2a0
 >   </TASK>
->  BUG: kernel NULL pointer dereference, address: 0000000000000060
->  Oops: 0000 [#1] SMP KASAN NOPTI
 > 
-> 0x60 is the mutex magic word of &NULL->lock: io is NULL and lock sits at
-> offset 8 of struct rcar_isp_core_io.  On a kernel without KASAN the same
-> read faults and the opening task is killed by the Oops.
+> Move video_set_drvdata() before video_register_device().  The statement
+> only depends on the local vdev and core, both already valid at that
+> point.  If video_register_device() fails, the device is released through
+> err_vdev_release without ever being usable, so the earlier drvdata
+> assignment cannot be observed on that path.
 > 
-> Move video_set_drvdata() before video_register_device(). The value only
-> depends on the io argument and fields initialised earlier in the
-> function, so it is ready at that point. If video_register_device()
-> fails, the stale driver data is not consumed: risp_core_io_destroy()
-> returns early for devices that were never registered.
-> 
-> Fixes: 2151350f60d1 ("media: rcar-isp: Add support for ISPCORE")
+> Fixes: 38506cb7e8d2 ("media: iris: add platform driver for iris video device")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested on a v7.3 QEMU guest with KASAN and lockdep, running the module
-> built from the unmodified driver source: an open() landing in the
-> registration-to-drvdata window (held open by a test module, as described
-> above) reported the trace above in 4/4 runs; with this patch applied the
-> same trigger produced no report in the negative-control run.  Builds
-> with W=1 and with default options before and after the patch with no new
-> warnings.  The patch applies to torvalds/master b83b037f934ea2bc
-> (git am) and checkpatch.pl reports no issues there beyond the missing
-> Signed-off-by, which the sender adds before sending.
+> Tested on a 7.3-based x86_64 debug kernel (KASAN + LOCKDEP) with the
+> unmodified driver built out-of-tree.  The race window was widened to
+> 3 seconds by holding probe right after video_register_device() returns
+> (kprobe), and the platform device was created by a helper module since
+> the test kernel has no device tree; the driver code itself is untouched.
+> An open("/dev/video0") inside the widened window hits "BUG: KASAN:
+> null-ptr-deref in iris_open+0x80/0x780 [qcom_iris]" (3/3 runs); with
+> only this patch applied, the same run produces no BUG, Oops or WARNING
+> (1/1 run).  Applied to torvalds/master b83b037f934e and checkpatch.pl
+> --strict is clean; no runtime test was done on master.  A reproducer is
+> available privately on request.
 > 
-> A reproducer is available privately on request.
->  drivers/media/platform/renesas/rcar-isp/core-io.c | 4 ++--
+>  drivers/media/platform/qcom/iris/iris_probe.c | 4 ++--
 >  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
 
