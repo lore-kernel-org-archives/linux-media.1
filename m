@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797220612;
-	b=4A0DJXg99p34qItHR/O7S1o9u0hOeR2BigZsDSoz48t9Plnaqc551c21AMHi5eK3QV7F
-	 ey1K8ALPoIrFRaq7zol3wg2UVkAHXbFFwcwJdH0Vymj5T0QJBO0G/4OGL0SA8VskRnBeZ
-	 qQvuNe6aznj0DGGrXFlIjm43rPhaGv/OORlj6BjxEINlDd0E3wD9+ggAnyoJdsOvx2zQL
-	 fLEeuhLLUo6DEVULEXdwSixLEX+0HgmxCN6gtFaYMAUbBhSigybIPGcTYacVuWAq8+R2v
-	 e4Gb3tJSGPqCcpDYisoAJfTERZVOHFIr3foX8HywmShuaZNu3Mffy5VKFdhFRh0ENqQ==
+	b=2f+neGTpZBIojMstyb1c+swlCU53M2wdYJBkjaTVYDppBDwg2QnPp9dR7rzNOlJHq5pK
+	 9c4y87dJN9ZfJpvvjXhfPDMtNL/goPDAVhm/H0Ij9GaUj+Xk/pQrF5k6NNG1eqVvpwhqa
+	 bvv6/5UVtDcMxcjv2m5CYY822PtHRFjQtumeNgbxtA6aXTXKihJ7dU8c3JLPutLBBOekK
+	 punp4XyPD5qVu1z7n7s8+DOtUXCyrZUvFPfL4cc2QaHcc5l6Mobo61ocZ22lYg72sziy8
+	 QEVkYFneSeJtZ/8vxJNc36ixFVSXYYifARfvvYiqH+Gf5oVieBVyLwJNZF2gUYnyhLA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797220612;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YxSVq2oCdwnQuaPrgsdel/VDGqD9C/GmL2Q86I05LFY=;
-	b=uRi7ijja4EHeN9eMUERgXvvLBUMOOdczXH4vXbowOzZHzKLilKJQdSnBG0waad1jDzXQ
-	 4ckf9dXMCBowYXaYVZg36iLQ7a6uD1+e1PmKSBj+eD7uXZxYWvXMwmTM+MrsovYdQpVIZ
-	 6NG/8+oz9s33mdQWmFtIxMD0BiO1nlQhgLJHCE3FaiwE/f1o88qSbAl9E+uoxbOE43DOT
-	 +QPJ7Unb/KvrxpvwtW381mdGaFscJlOWMK8JGpyGwEc32DASRLg6+kh0pw4TAGbz+yDdT
-	 x0Sxr0zu1yOQ5vdTtd1y4urTmQ/IV+MBpg1+x2dS4rdsV6khNJfopQ/Z2d8P2B8LNCw==
+	bh=lJRI/UAS8uFFs6eeTrONghbJUbo/vXNhSchrOK+9xCk=;
+	b=FdKtopLZf1dihgnjqCLSYPr3cPnFu3NVlFvVicqMFIizjQ3dftznJRNmTyuslb+8as+0
+	 4vtKWmrO6+lvkkv/kfVeIGSb/GVTgFdTcqKm6zhMyORDowZN8MqTTpnmzE/6P/h7m+Qqn
+	 Fij+kOqB4SW8k/v2DBaNl3fiMuAdSaCmUv8hDSXjpwaji0lCElq8KC63qYXnGIeCNeILA
+	 5kvjw2d24BvB5G1jSFTsJVlgaRs07zeOZlxlDWKU10vn78fG/LucdIk5I2XnvpseQXKAa
+	 pBQAlx+Lzg83IFBsmk6lKZSnwKItfzhmDyHk+btRWM30jXlH5lAV/pct1Ik+e5Fcxvw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qm9WMbOy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhkAIobI;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65A54606A339;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFC67606A68C;
 	Mon, 14 Dec 2026 03:56:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qm9WMbOy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhkAIobI
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797220612;
-	b=Q3JK8GxsUqIxuA7bmQ6dTsXzejXGhbILqbJvJqXKVNa71TU1y66zl9RY0JBHjmNsR4XO
-	 yr53evuXGvN1N8jpy4Hu7AxApRPo801y0yvUh3Ayf6sLTGtvH8tyCICgwPUsck6T01UNe
-	 UWBWxT8q7dJAT/T5/EuojhtSWWlkdmnq0WKpprUTcPoshrEfVDvG6rc8bQndXenvKrGIH
-	 9a9tbRoTqfa6AS0Z9SJUWkFnq7Qv3KNhM/mJEe0HGi3FBOnfddjyjIR+1zsxoqwj7EPds
-	 N1f3ZdKxxk3wXQFL2kwyTp/TDttntC/xlu2WILvOBJoEsikjcffGjGRbzcPlGtiXaLA==
+	b=1vsFeZ0nt1ItgeKSGFSBUmiK8agsjlE2/IGC5FY3DSlP3p0sM94ihDyRuSrli2P8JpKQ
+	 1XHsj2oDV5N/Ffv6YhJHfjla4KwNiK6mKV8vjNY7OK8bKVVS7Nstsp/zBiIzvYUivrooe
+	 SSpT7Sdqa01jv5gOKgEcPHzBB9to/HKVEoLVR0QIBpuasAa9IeMN1TPgQslCg1Nyysj2f
+	 P32vTEzGUe4HVbc09N0D/Ks7XzJJvsIj50uGQiNQeiF72gqX1yoc2Pngdt9gAaQI7dG2K
+	 KT9K+en4pzlYh+FTFJtRiI6WcMGkXc7pobwd1kUs2b86MkjCQ9lTMGmlLEPVh3A43uw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797220612;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YxSVq2oCdwnQuaPrgsdel/VDGqD9C/GmL2Q86I05LFY=;
-	b=yarodF+M394spT+Vee2Om4SpS74/tT1OjrH8NhaIBSuqrhVbqbgXrNN4xcpTlormo0ez
-	 P6BGSy1TBzXOt2yhJoaL/pavjuDOWqtPDo605RXjyyOjfxKIcNtLpmVwMYM0qRza9AuA6
-	 RW/EVmg3k5rUe5QxQvjcnehGF0aGgrJdr59iV29iL1Cfvf59tvI46XjazbUIcPLAkijFY
-	 1btVMIHeHVxcApxC8xKJ5tjb/iK6buL0snCbnl0TxuiGfaP5l0++Rg8VE+juZbhLwHvry
-	 ENPAKipsfkyE9SQHS7QAU1Y5TMMvhrMOSxWAvhi21F+1Tsp66iRTiQys8wPAu0t7t2g==
+	bh=lJRI/UAS8uFFs6eeTrONghbJUbo/vXNhSchrOK+9xCk=;
+	b=iT7hD8OsB0lQ8WrJtO4ll2xzQ0ex6aQQFiM3u0vXJETJE7g6UuIYquqr/KlbD78G7kvv
+	 +fh3GmH0tB7D3Cu04dSf2vJbBy14/D2/OU/njkt5nwc1N69Kp+fq/TbRHAdAxi5ZUn3Uy
+	 /bqKEa5tCcZvg8rh1coA5GlzoYdTrYJwBJZOAEDSQHbuKYhCycTSob5A6wvC6CMY1xQ79
+	 7pFU1GndVFWUnQy2w1jRsXNyN9p+Ete7OkEdbVIjQ6I54JNsZzaPEvZ+zDjjMzFsj6JlN
+	 LNRtvoc6KDWpt8o4BNbvTgdu+mtEoUKQpt/4PmdgT85m+S4M8x//i2lDo5olJE46jwA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6D4CE1F01564;
-	Mon, 14 Dec 2026 03:56:51 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0BC541F01569;
+	Mon, 14 Dec 2026 03:56:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797220612;
-	bh=YxSVq2oCdwnQuaPrgsdel/VDGqD9C/GmL2Q86I05LFY=;
+	bh=lJRI/UAS8uFFs6eeTrONghbJUbo/vXNhSchrOK+9xCk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Qm9WMbOyu1ev9nDpXhyeFuqcHCfOyq9eimix9oszqU2HCoDRQrhnSZRkqepEsO0Z3
-	 mgDgquHXGhNsxLnBWziBHOisQ4JfChMmgIhxoJuX7uKmJFswyFAKK21yS48w0o2V2S
-	 FUo4UIw5TrNu2DunBNzYmypaPlV3CThNf0iSRp9hlTi/QuY5AgCGosdbYDlTYDLtlh
-	 Vo+WV4GpBoTDielgq4gn68sJHqkNetxv+Lhl3uju783WaXzlSeN71UvaRptyllJ5HR
-	 y2V/1ImPkH3dzmAZDASPL8SSo1i/xwYh5UZNvT4BHx5bvKoCEzm3x0jMs3Zt0tv3nf
-	 Snl2KKv+M0WPQ==
+	b=XhkAIobIkBQyoM8IKqq+ZKXwfHByK+RbeELMTg/Qc+iU5mub/SqKNrtA+cFGX6GWT
+	 TUeSJXrWpRM6fL+L3Ke0Ly468hiCMrS+EnlCJD7v3Jm9iOM0QQQUDjW67TFaJPShy5
+	 lmiF2ELv3JTwSInLY6VwphYXL85bQqpHCA6OG/bqsU6B5e/UIB9+RTryF06x1S+8gp
+	 8HdqmL47C8Eh0gWpwzcfxQXPQieiBH+id1nqZ+oYcJosOt/6lQqo60MeMzZgJWPh2y
+	 qAAWkv+78fwMjCUvxtxpKxAKm2XgoAWZRxH5I6jD+nJget+Z3IgJUX8PbU7IUz/qB2
+	 S2QN+QYKltOMw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EDCB453916;
-	Mon, 14 Dec 2026 03:56:50 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 8A5B853921;
+	Mon, 14 Dec 2026 03:56:51 +0000 (UTC)
 From: Hermes Wu via B4 Relay <devnull+Hermes.wu.ite.com.tw@kernel.org>
-Date: Mon, 14 Dec 2026 11:56:46 +0800
-Subject: [PATCH v2 2/6] media: i2c: it6625: add a pixel rate control
+Date: Mon, 14 Dec 2026 11:56:49 +0800
+Subject: [PATCH v2 5/6] media: i2c: it6625: don't deliver a CEC message
+ that failed to read
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-upstream-it6625-link-freq-fix-v2-2-0054c464554d@ite.com.tw>
+Message-Id: <20261214-upstream-it6625-link-freq-fix-v2-5-0054c464554d@ite.com.tw>
 References: <20261214-upstream-it6625-link-freq-fix-v2-0-0054c464554d@ite.com.tw>
 In-Reply-To: <20261214-upstream-it6625-link-freq-fix-v2-0-0054c464554d@ite.com.tw>
 To: Hermes Wu <Hermes.Wu@ite.com.tw>, 
@@ -92,11 +93,11 @@ To: Hermes Wu <Hermes.Wu@ite.com.tw>,
 Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Hermes Wu <Hermes.wu@ite.com.tw>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797220609; l=3425;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797220609; l=1881;
  i=Hermes.wu@ite.com.tw; s=20241230; h=from:subject:message-id;
- bh=PPYeXzzV0boV2/ce0a2US/bYUMRgGRZ0frrawDnSXfo=;
- b=EWA5Z/c15PWSAAgb9xCsu+a2aA5PtIyFDi5Yx40xNRpDnHOzDKNegwWO11+zBBXmpON9Jy1bM
- DiixjOcmvCsDejFbYO/gqgzLa/GPhudbWQtchO2OPZBjmFcWZQWB3JN
+ bh=VyLckgcnJKGoJ/Fz0+4uxeTDomjb2qWSPXDPMAhF2g8=;
+ b=RcSKIRku8dtKvTZYVqJg7RTn0v94k1B/k+j+u2u/OkJFEGVIgj0hU9x1GkO0+lYNHxtN8W5yp
+ OL4xiSAMjrNB1w7C14iKOpRXxhAWQsG7M9bDAXkEJvmsPPd/waKiuB8
 X-Developer-Key: i=Hermes.wu@ite.com.tw; a=ed25519;
  pk=qho5Dawp2WWj9CGyjtJ6/Y10xH8odjRdS6SXDaDAerU=
 X-Endpoint-Received: by B4 Relay for Hermes.wu@ite.com.tw/20241230 with
@@ -107,103 +108,53 @@ Content-Transfer-Encoding: 7bit
 
 From: Hermes Wu <Hermes.wu@ite.com.tw>
 
-Some CSI-2 receivers, such as rkisp1, sun6i-mipi-csi2 and qcom-camss,
-read V4L2_CID_PIXEL_RATE from the transmitter directly instead of using
-v4l2_get_link_freq(). The driver has no such control, so it can't be
-used with them.
+it6625_cec_handler() ignores the result of the CEC receive buffer read.
+If that I2C read fails, the message is still passed to the CEC core
+with the length read before and a zeroed or partial buffer, and the
+core reports it as a successfully received message.
 
-Add a read-only V4L2_CID_PIXEL_RATE control that follows the pixel clock
-the firmware reports for the HDMI input. In split mode each output port
-carries half of the image, so the control reports half of that rate.
-Input-change updates clear the control when no stable input is
-observed.
+Drop the message when the read fails. The failure is already logged by
+it6625_read_bytes().
 
+Fixes: 142e5f00bd57 ("media: i2c: add driver for ITE IT6625/IT6626")
 Signed-off-by: Hermes Wu <Hermes.wu@ite.com.tw>
 ---
- drivers/media/i2c/it6625.c | 35 +++++++++++++++++++++++++++++++++--
- 1 file changed, 33 insertions(+), 2 deletions(-)
+ drivers/media/i2c/it6625.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/media/i2c/it6625.c b/drivers/media/i2c/it6625.c
-index 62bb8bd91077cf032f8c00ab4459c35329c3866d..34d3c44d1b30e39f9870e9da63658e2c4666a35e 100644
+index 782502856b676edb72cdb942f6f581201ba88905..e16629c9299a091771843be6c55c4e8eab4f81ce 100644
 --- a/drivers/media/i2c/it6625.c
 +++ b/drivers/media/i2c/it6625.c
-@@ -336,6 +336,7 @@ struct it6625 {
- 	struct v4l2_ctrl *ctrl_audio_sampling_rate;
- 	struct v4l2_ctrl *ctrl_audio_present;
- 	struct v4l2_ctrl *ctrl_audio_type;
-+	struct v4l2_ctrl *ctrl_pixel_rate;
- 
- 	struct delayed_work hpd_delayed_work;
- 
-@@ -1169,6 +1170,25 @@ static int it6625_audio_event(struct it6625 *it6625)
- 	return ret;
- }
- 
-+/*
-+ * Pixel rate on each output port: the pixel clock the firmware measures
-+ * on the HDMI input, halved in split mode where each port carries half
-+ * of the image; 0 without a stable input.
-+ */
-+static int it6625_s_ctrl_pixel_rate(struct v4l2_subdev *sd)
-+{
-+	struct it6625 *it6625 = sd_to_6625(sd);
-+	u64 pclk = 0;
-+
-+	if (!no_signal(it6625)) {
-+		scoped_guard(mutex, &it6625->it6625_lock)
-+			pclk = it6625_get_pclk(it6625);
-+	}
-+
-+	return v4l2_ctrl_s_ctrl_int64(it6625->ctrl_pixel_rate,
-+				      div_u64(pclk, it6625->port_num));
-+}
-+
- static int it6625_v4l2_sd_ctrl_update(struct v4l2_subdev *sd)
+@@ -1386,6 +1386,7 @@ static void it6625_cec_handler(struct it6625 *it6625, u8 intstatus)
  {
- 	int ret;
-@@ -1177,7 +1197,11 @@ static int it6625_v4l2_sd_ctrl_update(struct v4l2_subdev *sd)
- 	if (ret)
- 		return ret;
+ 	struct cec_msg rxmsg = {};
+ 	int val = 0;
++	int err = 0;
  
--	return it6625_audio_event(sd_to_6625(sd));
-+	ret = it6625_audio_event(sd_to_6625(sd));
-+	if (ret)
-+		return ret;
-+
-+	return it6625_s_ctrl_pixel_rate(sd);
+ 	if (intstatus & B_CEC_TX_UPDATE) {
+ 		val = it6625_read_byte(it6625, REG_CEC_STATUS);
+@@ -1408,15 +1409,16 @@ static void it6625_cec_handler(struct it6625 *it6625, u8 intstatus)
+ 		scoped_guard(mutex, &it6625->it6625_lock) {
+ 			val = it6625_read_byte(it6625, REG_CEC_RX_DATA_LEN);
+ 			if (val > 0 && val <= CEC_MAX_MSG_SIZE)
+-				it6625_read_bytes(it6625, REG_CEC_RX_DATA, &rxmsg.msg[0], val);
++				err = it6625_read_bytes(it6625, REG_CEC_RX_DATA,
++							&rxmsg.msg[0], val);
+ 			it6625_write_byte(it6625, REG_CEC_RX_DATA_LEN, 0);
+ 		}
+ 
+-		if (val > 0 && val <= CEC_MAX_MSG_SIZE) {
++		if (val <= 0 || val > CEC_MAX_MSG_SIZE) {
++			dev_err(it6625->dev, "invalid CEC RX length %d", val);
++		} else if (!err) {
+ 			rxmsg.len = val;
+ 			cec_received_msg(it6625->cec_adap, &rxmsg);
+-		} else {
+-			dev_err(it6625->dev, "invalid CEC RX length %d", val);
+ 		}
+ 	}
  }
- 
- static int it6625_enable_stream_locked(struct it6625 *it6625, bool enable)
-@@ -1410,6 +1434,10 @@ static void it6625_irq_format_change(struct it6625 *it6625)
- 	};
- 	int ret;
- 
-+	ret = it6625_s_ctrl_pixel_rate(sd);
-+	if (ret)
-+		v4l2_dbg(1, debug, sd, "Failed to update the pixel rate");
-+
- 	/* the audio rate is only valid while the video is stable */
- 	it6625_audio_event(it6625);
- 
-@@ -2169,7 +2197,7 @@ static int it6625_v4l2_init_controls(struct v4l2_subdev *sd)
- 	struct it6625 *it6625 = sd_to_6625(sd);
- 	struct v4l2_ctrl_handler *hdl = &it6625->hdl;
- 
--	v4l2_ctrl_handler_init(hdl, 4);
-+	v4l2_ctrl_handler_init(hdl, 5);
- 
- 	it6625->ctrl_5v_detect =
- 		v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_DV_RX_POWER_PRESENT,
-@@ -2185,6 +2213,9 @@ static int it6625_v4l2_init_controls(struct v4l2_subdev *sd)
- 		v4l2_ctrl_new_std_menu(hdl, NULL, V4L2_CID_DV_RX_AUDIO_TYPE,
- 				       V4L2_DV_RX_AUDIO_TYPE_ONE_BIT, 0,
- 				       V4L2_DV_RX_AUDIO_TYPE_LPCM);
-+	it6625->ctrl_pixel_rate =
-+		v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_PIXEL_RATE, 0, INT_MAX, 1,
-+				  0);
- 	if (hdl->error) {
- 		v4l2_err(sd, "Failed to initialize controls");
- 		v4l2_ctrl_handler_free(hdl);
 
 -- 
 2.34.1
