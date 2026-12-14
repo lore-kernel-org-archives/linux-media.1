@@ -1,72 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272023;
-	b=PCZp8cstacHUU54IBeHz+7/SSkLiSWc1xtCsBsdSxcmekHGrmX/w395k2Q9z3liXNdY8
-	 MYd35tTEdoKlInnmFhR+tPiDMeV5K7hJolqrRM3ZBDJsZVzlXgPGvZTm6JW1+97WPAulc
-	 eisqSBPYLit1t9i4+bCRsXxhEtipnRUPzvALw1/OS1DD+KxyU7ZqhHt3ivI2PiARkxm7g
-	 rSRMfY1AlhdGmxi0DHZo6kGF5gJpOrHExCZm0mmzSis3jpjrGGUlREhe4oyKLFgHtlSQw
-	 N8DexJi5e0KO1fsDqGU6POdgGIGuiRPATZl/4NMLrn0GXXQG2s2ATYzqTwLQQLrONKA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272023;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797274769;
+	b=MYy4OW2DUc0I4FYjhSDPotSJSzT3+lvvWnO46UldU6v5Pe9d61A+02Ahp1ILv0hS2wLN
+	 CdoMrTaYEVmE7iEtxvaXyUlgY1RwZB1Fp7pCHDJZCGDHbiXI/kmdGLY9j1bEEiEJRvYxe
+	 h7JpkKc4b0GdWNbFWq4VPLa/CHpQoYaLOiy52fONzK21Gr2NUlRlSHfJp2IsWfxEaEbPI
+	 F+Vho1vIO/xhIapQMpgWCPfRV5PCIBOaTicax7c8aH/gVoGLJSWx8+G0IpdbATS755H9H
+	 3NV+RTQBLUP7fMDsrE8d/j3Y+4kk/i4kTjlZrWIRJgDh2eP2VghXaac5PiMkqBjSSig==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274769;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5ZwGUN35+xtKuj/rnTkFLO1ZvrzcYroiN1G6HRkJVak=;
-	b=moxN0/6aDws0kF+y8tl+nGph9GSzf08O7RNGONNU4C+bstbRJH9H3jak+mGjmWeGal5T
-	 rDLIJcz1CN8qTk3bxhORV0Pa4Z7SctmqTxh9SMDaYMCh8eWn7vo3CRgKMHKrM/klVCQ7b
-	 QVEWVxPV0TKz6375vLGKa//fd4J7Joj4Hi7r8lB1XiKAA0qYBB7vlNiBSZ71uNqHJfJVU
-	 hJN2g4PC3Bb7JByswp67tiKC1hJdv9PzmbrkOho9vSOiSfnSn3M0YRpF6IEn68IESeIIr
-	 26VKg+HBjDEx936lokC3lbdiPqVPpTjr15hJwHz2iRvHM+ICA74p8lG9uRSwQJQis/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KLtMC0Gx;
-	arc=none smtp.remote-ip=209.85.210.71
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=NDaqPO4XheHmMvrFdaVJsyYnM6OsBTWPQumANiw1VBw=;
+	b=SGGAw3XimszSQzd9RPRdXvJjyrERB73GuJJNula/aYfcb9D3QAAmWO4wKVUlMLL7yRyf
+	 3qwgxFiOtI2ZLAHrnkGYFp4FoqCOUUKlZ0nXgnBtVnYoL5iNEP4N/ks9nYhGcdMoLh8uj
+	 EBBpiNGxa3sgjkmNNdJYKbmsDGqEgWBH6iqiRrgWGqOVbH2vUlap/wpXbXIZk43y3m5tz
+	 S8/Ib3q2191bpR1CrCvUYWCnptLWNszEXDg/o9XePzqfpqUxg3IBuJYc6ih6k5TiET2UY
+	 5Ww2D2VhHvAnECsZK5lYhivweNj4+kgM/uqpviUXb+h+JTdrqxF9unemyUFxJUhKIhg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kvz3pFrY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DD8C606A32E
-	for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 18:13:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DD8C606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA009606A321
+	for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 18:59:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA009606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KLtMC0Gx
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-864316c3591so4359515a34.1
-        for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 10:13:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kvz3pFrY
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-94961ed97bcso414399485a.1
+        for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 10:59:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797274768; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ZH64GPZcBIZzDsEtu8bYjcj/RuCuGA2sMDJ+bILCNO6u0/j2YzWsKPuugXic2+lM0a
+         mJeb83gFO5SOwJMkszOMi2lOyRXoVBCKdIFo+YxHQ1Yv6LBR9Pik45udWKclXglHpjor
+         edZT4FPFLwbOUOmx4uPRCuSPWCZkDWBc1a9BMFxHoE/XzCPC6h60DAFzuRHEB/r0zFLU
+         09TBSuAC1NKZLR+POx/sedYTxgFPuP3BZ10ZgofOK5BfKXoBxAG3BGJTcIlDuyg5CmNU
+         ATw+vFoESy2Pv6pdQmKH+ALlHLTAA4EfbFwJAlE04VZeEnLw7GUN2RFuOqRXRVg0+MRh
+         M6AA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=NDaqPO4XheHmMvrFdaVJsyYnM6OsBTWPQumANiw1VBw=;
+        fh=cqiEaypJWQil96OyPpwjynKf3jR5Q9fyrjIYPA4G/0E=;
+        b=rq8bi2RsQw3rlnvF4oe3PQevS+h7tZwFIvSfZaobQ6bz3pXZhvQDW8pJW5VBnKgSrb
+         PzFB64Sb+x10MfAeAxggq5Toqa5mbav2ULNKkph2HDvEZpahjutG5xoHVaYn35umcEkI
+         osaPA/Y7ortIF2551bW/3/lktRTn4/Ts3M0gNUycS7LMA2xQ+Gf+QfHMrwz8p8NVbPSS
+         veQuOLlIejXHuJ8hy/YyG+nqfGQqkFKmkt8dhMYF5KhvZt9kkkjcXU6GHjmXNzOpRTvF
+         51sZqgkda9N0vjIjywMLdYOk0IW7/RkMf0ZJIbV/7kMbT69wmVQLALeqkahd6Re7RbB3
+         B9gg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797272022; x=1797876822; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=5ZwGUN35+xtKuj/rnTkFLO1ZvrzcYroiN1G6HRkJVak=;
-        b=KLtMC0GxcNeMUlkDNHbG+MONn+BrVgmGTKePeWk10KldfdBcURCv3LbBgvdcOiuAPi
-         PBpClqt25o+DGR8qFR82NjgJtF0JwD03Up+78SyeSEXS6yGc2+HnZ1vgaWtUwx+0ePWW
-         4ilWkDaPGyKUA5KW0lkaiCadudVD+KH5ZbAb1BUsaFkm5BlEJRWdLfTdOQezDwSMEc8S
-         cbVHnunfQHL8RSovKx2LhltqwPTUMwE4m8CBqKLxAmJrP7F8XB7Sqa5LVXJqcpKng9Yr
-         gl38eL4L7oumpBUyJa1ApL6nU1wh2AZsYr/70j/0jdlI9t7u1RT3TlEi8ZfY5ANnk3rV
-         P6wA==
+        d=gmail.com; s=20260707; t=1797274768; x=1797879568; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NDaqPO4XheHmMvrFdaVJsyYnM6OsBTWPQumANiw1VBw=;
+        b=Kvz3pFrYCRTzgmZK4l2ziqov09TwVhseWQOrmVA/qzjmck2V3i+yrjBB9LhG1141QH
+         WqJLQ3dwiIAoMzFkMhip/S/eWcyT55/lKf21FP1ExEsErl0L5JzO8AZcWyZq5Xkz4a+k
+         NbNwszXL/5o2/8fH9Me67kdJ5bJ6MdlsLLSzVABmZK0t1hhAVCv2sBf+ijN2/Iziy8Dw
+         4m7e76m9MvEpnl8NjYltvEFThcOqZby4SQSoHv4Nm9NoaVmoaDkEFaMcrwkV/KLtRVYI
+         /FY1Cpi1HgY+MqGiFTXV0LDA1UngJKczeSzHoDAFqYMMgjdRG2ac370xC2s89JKlgvNa
+         m0mg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272022; x=1797876822;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5ZwGUN35+xtKuj/rnTkFLO1ZvrzcYroiN1G6HRkJVak=;
-        b=nwKhcr/TdoUcNNjD9KxHjGZJEosF9O6yqxcrwAwGG1RXyImNRpnLpov5LgfARX6Ahp
-         OW/iET1bIE2vLonY5uT+rPN+eJF3HEImwcdOmZyG25qcWUM4Me2+ItnJgCs+JU9F3Bk2
-         rvjpxDcyZzL6v6EmizA96MZZ/rNSPlim2y10E/yhqox6BaoUYeFlYtKUCLt59lOpnZzs
-         4YIoVw6UvyPLNlkh1TaE3An64/2oeg/KJf0/ITqjNjgpS3DaTSAoZo6YqVBqC4VRZWdP
-         Dq/b+iKRi13V+bxq3sk3wf5qQtHOUDw/4fjGJQADA4mjdq2RBSy3n9BuzIuW837opeqf
-         xrHw==
-X-Gm-Message-State: APuU4Z+FZGxfQjZs6E8gEojgUz/6zTN/wCtzRmZgpdwyZq1hx5Hs9Vfe
-	jNgqdpYqC/RIqMphqwu4ec8Bdv4EO2NtC9H7UbJ8zqRp6O08D5qc3aK1e4379P5rwR/6srVBaeP
-	IIQxTBAb38Q==
-X-Received: from oasw1-n2.prod.google.com ([2002:a05:6871:c781:20b0:493:7af2:196e])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:f006:b0:6fd:4277:16e7
- with SMTP id 006d021491bc7-71c5fb99957mr6276815eaf.23.1797272021921; Mon, 14
- Dec 2026 10:13:41 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:13:39 -0800
+        d=1e100.net; s=20260707; t=1797274768; x=1797879568;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=NDaqPO4XheHmMvrFdaVJsyYnM6OsBTWPQumANiw1VBw=;
+        b=Hv2N8m2wKTob8OdCJhAqRIEJFv7dLwFtR5hl+gOTlCJtlXNB5NQ9U1o3zpeN6sj8um
+         f76hqf2SX0UruksdJlG2mxUUG1//1SELbs3ntq8yF/qAs9WYS/ApBwK0PBEiljg9fLMx
+         os5zDgK5+ZtoN4+4XLIYKp7S3vRaOSMjNND6ON+3xW/exUluqbEsbbVKwkETHJtLhHoW
+         vMRGICG89jmijRfz7k2PvOh8cP6tUbV7aKw3tFJ7jMRpkf05ft0cmh/FmOF+cLDhy41V
+         3cOveiLgplMyBrL2xQeOodq/kmYHfr6KdDY/ex5xyTh9sSYOdiXn/wvwzKSBuOtZozqf
+         EQIw==
+X-Forwarded-Encrypted: i=1; AL+hErHpinXANlQvxZ8r9AkFbHwh8sjcM6Lxt2Xs9YmW9T5utl6GjcFRvMJDOrIjRt+s5ju1QRamjXr6q63Hlg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z89k9b7Eov+YSxAOGCGoC1dw8VslkjBdIU5RvyuWcS01fQZ5gZO
+	VAP2Z8qFSQntpSF9D7x8zp0lf6W80UX1Fs2V5fg9vtbch2tHYcM9aRr/cZOto7+thidouKmHhww
+	F++GtvcXrI3UKzAVB3B28sSL27Jq1Rgw=
+X-Gm-Gg: AZFdTZf2yEngQadaKcwNkv6BFWP1W5itdycUezMQsdtnqxaaGxPiPksgNulj5vKPdpq
+	U2lw6h2RQ48UlhwWDFmUR//tNp62yCTkyAFqu/o9iPuBqwovWquvpBoKuRXeUPbwSZa/98rOq2b
+	aXVm+LZjNSlyy77YlL3jLZhYVQ9gtog4fFWyZzrrDxfttRwvJl0khtDUAxS/diCgZ8XYqn2KIIZ
+	R/9mZDk42xvNcCyW9jftOUVOfmAUgKDFsiCz+s0mMlPQJw9f1UTGdsyH+KETewVqcHrcYMC29PZ
+	ZjK03ojuibDKMqxCvdBVVkkdRpNqzE3hhX7tt/dhT2rfsrIgfgQXCY7js9KiB+2ilQWRzApXtlF
+	s46INT/3jCO4U4qoWD3cKHm4kX+E/tmbHVp5cPhNnY/x35XjNSiId5punTo2knJYMz017fEKKPw
+	==
+X-Received: by 2002:a05:620a:4bc5:b0:94b:e58c:ddfc with SMTP id
+ af79cd13be357-94be58cf0bamr730951685a.14.1797274767950; Mon, 14 Dec 2026
+ 10:59:27 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -75,66 +103,33 @@ List-Subscribe: <mailto:linux-media+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214181339.532706-1-irogers@google.com>
-Subject: [PATCH] media: zl10039: Copy tuner_ops before setting tuner name
-From: Ian Rogers <irogers@google.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Ian Rogers <irogers@google.com>, stable@vger.kernel.org
+MIME-Version: 1.0
+References: <20261213-camss-clk-bulk-pm-v1-1-97b87738f212@gmail.com> <ce86d792-23df-4294-888f-d27fd92467fc@linaro.org>
+In-Reply-To: <ce86d792-23df-4294-888f-d27fd92467fc@linaro.org>
+From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Date: Mon, 14 Dec 2026 19:59:17 +0100
+X-Gm-Features: Aa3M54pAASRsyRnmBwvuZIiuQAAJJblxgWfcpV6ErmBrDh5hrWUquELf-JTe1AI
+Message-ID: <CALemegGAJP=ac149fa5YF6DcWo1YOb1ykBfpQQ4aAWEPOfvO7w@mail.gmail.com>
+Subject: Re: [PATCH] media: qcom: camss: Manage shared PM clocks with clk_bulk
+To: "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>
+Cc: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
+	Loic Poulain <loic.poulain@oss.qualcomm.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-In zl10039_attach(), `fe->ops.tuner_ops.info.name` is populated with
-strscpy(), and immediately afterwards
-`memcpy(&fe->ops.tuner_ops, &zl10039_ops, sizeof(struct dvb_tuner_ops))`
-overwrites the entire `tuner_ops` structure =E2=80=94 including `info.name`=
- =E2=80=94
-with zeroes because `zl10039_ops.info.name` is not initialized.
+Hi Bryan, Loic,
 
-Copy `zl10039_ops` into `fe->ops.tuner_ops` before calling strscpy() so
-the tuner name is preserved.
+Ok, so I will drop the clk_bulk conversion.
 
-Fixes: 2ccf5a990656 ("V4L/DVB (12461): Add ce5039(zl10039) tuner support.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ian Rogers <irogers@google.com>
----
-Found by code inspection while auditing a GCC 15.2 -Wstringop-overread
-warning in zl10039.c; Gemini helped audit the file and draft the patch.
+I tested Loic's pm_clk v2 series on a OnePlus Pad 3 (SM8750) with my
+CAMSS patch reverted. The shared CAMSS clocks were unprepared after
+each runtime suspend. I'll post the full results on Loic's thread.
 
-Verified in QEMU (x86_64 + KASAN/UBSAN) via a temporary KUnit test
-calling zl10039_attach() with a mock I2C adapter returning ID_ZL10039:
-before the patch, fe->ops.tuner_ops.info.name was overwritten to "";
-after the patch, it is preserved as "Zarlink ZL10039 DVB-S tuner".
+I'll follow up separately on the two icc_set_bw() error-path
+fixes, one to undo the earlier bandwidth votes and another to
+suspend the PM clocks.
 
- drivers/media/dvb-frontends/zl10039.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/drivers/media/dvb-frontends/zl10039.c b/drivers/media/dvb-fron=
-tends/zl10039.c
-index 696831d7544b..da7fbb2e4d82 100644
---- a/drivers/media/dvb-frontends/zl10039.c
-+++ b/drivers/media/dvb-frontends/zl10039.c
-@@ -278,6 +278,7 @@ struct dvb_frontend *zl10039_attach(struct dvb_frontend=
- *fe,
- 	state->id =3D state->id & 0x0f;
- 	switch (state->id) {
- 	case ID_ZL10039:
-+		memcpy(&fe->ops.tuner_ops, &zl10039_ops, sizeof(zl10039_ops));
- 		strscpy(fe->ops.tuner_ops.info.name,
- 			"Zarlink ZL10039 DVB-S tuner",
- 			sizeof(fe->ops.tuner_ops.info.name));
-@@ -286,8 +287,6 @@ struct dvb_frontend *zl10039_attach(struct dvb_frontend=
- *fe,
- 		dprintk("Chip ID=3D%x does not match a known type\n", state->id);
- 		goto error;
- 	}
--
--	memcpy(&fe->ops.tuner_ops, &zl10039_ops, sizeof(struct dvb_tuner_ops));
- 	fe->tuner_priv =3D state;
- 	dprintk("Tuner attached @ i2c address 0x%02x\n", i2c_addr);
- 	return fe;
---=20
-2.56.1.987.g2ec0ab4260-goog
-
+Thanks,
+Lorenzo
