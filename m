@@ -1,64 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797248040;
-	b=u5RrEUI2fV5KxAWvDGulbnkCMEHeZU9F3OVKp28VXQVfG16gYFySCFaoZKMhJtmBj/rX
-	 ZVbmpGB4psDa8kbkmA254SUVu4Yh1aFgd0kWYADTzfPLQhrt9Ni9TKxEsQ3/NoLjNxoR9
-	 WBXABzqjF2F/DyFUOrHntG3UcT9iitKQCcadnWWCShfoKoHsIeVuYPFIylP//K8RiON2S
-	 Ys6C+W4x3zTCDeE6Lpo+sjNh+1cqJOxwxlz+o3B0s6saN3s31gb/4YjYs2LPNYEKDVZXt
-	 VlOo6fyr1/n6+/n6LUyufEKb0n81F3qzjHJI8QiRBAhiB7wblJSOO8uJwvifKCsIE5A==
+	t=1797250425;
+	b=DXqUqzmoYJQ6s9VETKxG2aiFVvYpx9+KejegUxpot+MyhVwJ/NaMIn4BA7KWaKtfSrfx
+	 ueD1Fza51WYoK3mk4flFDM6UkY2R0Kp5/Y0sOgmg/rlDvjbA12LLax5PTHstFabrsdNsO
+	 xEWHcUA2T2WIjPEULCM0wPlsWF4N3L8tnAEoAPbBMgUB0y/byfN2Oz97iFxK5U1qT8GbB
+	 YMpOPpMbXF/yQ1gQ8TLpU1R+U0qYAQ5v+eIgHNsWE+qpgah0wCr8aSMQALW7u1N0VzP72
+	 Wc6JtgaKeDmMp2z3ZE3Yaj7i6XswH+YhebulE2GyURXk+9VunVU+M81B2fdu4F30DmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248040;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=bPev6O9hjnVH2PkpmSTjARphcAcOFY1OXiHPqlATsaQ=;
-	b=E/r6c1sXHHFHb79k4FCtD4gnGRi3Efa3rv2TR74zqsIG64RhiLJbWyWaRAL2rZpwA1dt
-	 Dt9Fwh3VB/piDYMdMqLTCOS22dfZ9YWB6PjEQIrlOXEzpUJpBmPVJld900Ea4/EMRCPoW
-	 swQRi/cfUiMDfQJk0bbNaGe1+r9QBVtEEh19lMb74jcpnWl4q9tSPIYP0GpVU0VAbv2N/
-	 hQwT608EcJvjWVOiML+eyVsUzVXiz/cuD4NFq8bhVXpeU4xDUQqhcQXVD9xJE7w3MHJsv
-	 MhyuZLmCfCjlMjNnYg6OADacDOV4Ov18wNKFitREn4IM5ZlRA0eKXPjGnQoJz3uCUDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797250425;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=LV8b7TmwRLYpFcicG7C8EaXZv4y2GALIAcZB4EuSkqc=;
+	b=y4I1r0KCdxoYv72KFa+N/EiISXuRE0zacQLLyHHomwlkCPTzu7KNRV708Antuc9D+Gdo
+	 xdOnZNuEz7+MvA0xECHRySHXdnWlod9H1SSiVbtDzUF4v7BV0Od2yEiJYzFzM0iyGh/mU
+	 XS/MqtOtRlNswapY2XY3ddEpemIijrYISDQvyO/pkaS+dvtUAP4oRm5npJ4LG3MoD30Ku
+	 6OtAdu+vtr642Cncxf18B9E2ggq1AX7DQrPfBMG/jR63DjQI0dkdzvvnW0WdN63HsLakq
+	 N+foLJwKlSvjIlq3FL3YIGk0OThEybhkNwBB0aFJfSU/pmyn/EqG4TH1dNjVZpk+nWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=uHah80xp;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Qd3p27zb;
+	arc=none smtp.remote-ip=91.218.175.72
+Received: from mta0.migadu.com (out-72.mta0.migadu.com [91.218.175.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 240F0606A33C;
-	Mon, 14 Dec 2026 11:33:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 240F0606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB076606A32F
+	for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 12:13:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB076606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=uHah80xp
-Received: from ideasonboard.com (93-46-82-201.ip106.fastwebnet.it [93.46.82.201])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 0496AC59;
-	Mon, 14 Dec 2026 12:31:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797247863;
-	bh=M8idmkZVmJvJBPTRovISoJQ16W7H4Z0CXErK+LrTctI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=uHah80xphSFvQbFMrzd3Ied3OMLgNunaT+RPrwIwT1FQSIvEBdvl+jHEqdylWzCZl
-	 kEMZTTl25eug9Y5auY1ETlgSmq3iXgz1cCMZp6dw8L/K6adYFb8aELgi1SGL/bYPI6
-	 SsXkG9GIDIOx7I+IYUEqcazWDathOvLHiYGAG3jU=
-Date: Mon, 14 Dec 2026 12:33:47 +0100
-From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-To: John Cox <jc@kynesim.co.uk>
-Cc: Jacopo Mondi <jacopo.mondi@ideasonboard.com>, 
-	Sakari Ailus <sakari.ailus@linux.intel.com>, Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
-	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, Kieran Bingham <kieran.bingham@ideasonboard.com>, 
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Tomasz Figa <tfiga@chromium.org>, Marek Szyprowski <m.szyprowski@samsung.com>, 
-	Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, Florian Fainelli <florian.fainelli@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Hans Verkuil <hverkuil@kernel.org>, linux-kernel@vger.kernel.org, 
-	linux-media@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
-Subject: Re: [PATCH v2 00/27] media: Add support for multi-context operations
-Message-ID: <ax_RoSzvz-DqdZlK@zed>
-References: <20250724-multicontext-mainline-2025-v2-0-c9b316773486@ideasonboard.com>
- <CAFyCYyMC-j+9CxyJ+POOC55eHsv7cB9jKogpLF5KVv6TZouFcg@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Qd3p27zb
+X-Envelope-To: linux-media@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=sRuXlWLAwqHhIsoNenihrxtZ9h8jwTmxZmTepI0Xi2A=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797250422; v=1; x=1797855222;
+ b=Qd3p27zbF2j9vGpkZG9FoFBTPpnTXS5ixvoRFe/Ao/RZotp0CSX2BiqyXouXi1ot/Us5RDrR
+ vPb+shd8fNXYDeYWwSxs7dKFk69lsV890xiWW/Frmk2VD6uzAFpKnIIQjYT5Lm3BhpJDZlUkr4u
+ DeRV8kvygQGijkIdAm3brE6s=
+X-Envelope-To: linux-media@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2da849a54065c7cb;
+	Mon, 14 Dec 2026 12:13:41 +0000
+X-Mizu-Trace-ID: 2da849a54065c7cb
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 14 Dec 2026 13:13:35 +0100
+From: Richard Leitner <richard.leitner@linux.dev>
+To: Alexander Stein <alexander.stein@ew.tq-group.com>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+	Gyula Kelemen <gyula.kelemen@advasolutions.com>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-media@vger.kernel.org
+Subject: Re: [PATCH v2 3/3] media: i2c: vc-mipi: add Vision Components MIPI
+ Module Controller
+Message-ID: <ax_cW1RaQ7wi-6xs@bombadil>
+References: <20261210-vc-mipi-ctrl-v2-0-3c9b6ee2c497@linux.dev>
+ <20261210-vc-mipi-ctrl-v2-3-3c9b6ee2c497@linux.dev>
+ <15035962.uLZWGnKmhe@steina-w>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -70,258 +72,199 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <CAFyCYyMC-j+9CxyJ+POOC55eHsv7cB9jKogpLF5KVv6TZouFcg@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <15035962.uLZWGnKmhe@steina-w>
 
-Hi John,
+Hi Alexander,
 
-On Thu, Aug 20, 2026 at 05:09:41PM +0100, John Cox wrote:
-> >
-> > Modern ISPs are designed to handle multiple "streams" of data, not necessarily
-> > related to the same image or video stream.
-> >
-> > The hardware resources are generally time-multiplexed between different
-> > execution contexts at the hardware or firmware level and in order to operate the
-> > ISP with multiple video sources it is necessary for drivers to keep track of
-> > per-context data and resources.
-> >
-> > In V4L2 the M2M framework supports multiple contexts through multiple opens of
-> > the same video device. This doesn't however support drivers exposing multiple
-> > video devices and sub-devices. Several out-of-tree drivers implement
-> > multi-context support by registering multiple 'logical' instances of the same
-> > media graph, one for each context. This effectively multiplies the number of
-> > video device nodes and subdevice nodes. Userspace applications open one media
-> > graph instance and operate on the corresponding video devices, under the
-> > impression of dealing with a dedicated instance of the sole underlying hardware
-> > resource.
-> >
-> > This solution is however a short term hack, it doesn't scale well when the
-> > number of contexts grow. ISPs such as the Mali C55 have been designed to process
-> > 8 cameras concurrently, and other ISPs may do more.
-> >
-> > For this reason, a solution to expose and manage multiple execution contexts
-> > without duplicating the number of media, video and sub-devices registered to
-> > userspace is needed to improve support for multi-context devices in V4L2.
-> >
-> > The series enables userspace to multiplex the usage of a media device and of
-> > video devices without duplicating the number of devnodes in userspace, by
-> > introducing the following concept in the framework:
-> >
-> > - Media Device Context: a context created at media-device open time and stored
-> >   in the media-fh file handle. To a media device context is associated a list
-> >   of media entity contexts which are 'bound' to it.
-> >
-> > - Video Device Context: represents an isolated execution context of a
-> >   video device. By storing the data and the configuration of a video
-> >   device userspace is allowed to effectively multiplex the usage of a
-> >   device node.
-> >
-> > - Video Subdevice Context: represents an isolated execution context of
-> >   v4l2 subdevice. It stores that subdev state which is now available in
-> >   three locations:
-> >   - in the file handle: for TRY formats
-> >   - in the subdevice: for ACTIVE formats to support operations of subdevices
-> >     drivers that do not implement context support
-> >   - in the subdevice default context: for ACTIVE formats to support
-> >     operations of subdevice drivers that implement context support and
-> >     are operated by non-context-aware userspace
-> >   - in the subdevice file-handle context: for ACTIVE formats to support
-> >     operations of subdevices drivers that implement context support and
-> >     are  bound to a media device context
-> >
-> >   Both the Video Device Context and the V4L2 Subdevice
-> >   Context extend the Media Entity Context base type so that the MC and
-> >   V4L2 layers are kept independent one from each other.
-> >
-> > - A Video Device Context is created by a new ioctl VIDIOC_BIND_CONTEXT and is
-> >   stored in the v4l2-fh file handle.
-> >
-> > - A V4L2 Subdevice context is created by a new ioctl
-> >   VIDIOC_SUBDEV_BIND_CONTEXT and is stored in the v4l2_subdev_fh file
-> >   handle.
-> >
-> >   The VIDIOC_BIND_CONTEXT and VIDIOC_SUBDEV_BIND_CONTEXT ioctls associates a
-> >   Video/Subdevice Context to a Media Device Context. By binding a set of video
-> >   devices and subdevices to a media device context userspace can create several
-> >   isolated 'execution contexts' which can be operated independently one from
-> >   each other.
-> >
-> > - A V4L2 Video Device and V4L2 Subdevice default context is made
-> >   created to allow drivers that implement multi-context support but are
-> >   operated by userspace that is not context aware (IOW doesn't call
-> >   VIDIOC_BIND_CONTEXT).
-> >
-> > The first 20 patches implement the above described changes in the
-> > framework:
-> >
-> >   media: v4l2-subdev: Validate media links with context
-> >   media: mc-entity: Add link_validate_context
-> >   media: media-entity: Support context in pipeline_start
-> >   media: v4l2-subdev: Get state from context
-> >   media: v4l2-subdev: Add subdev state accessor helpers
-> >   media: v4l2_subdev: Introduce default context
-> >   media: Documentation: Add VIDIOC_SUBDEV_BIND_CONTEXT
-> >   media: v4l2-subdv: Introduce VIDIOC_SUBDEV_BIND_CONTEXT
-> >   media: v4l2-subdev: Introduce v4l2 subdev context
-> >   media: videobuf2-v4l2: Support vb2_queue embedded in a context
-> >   media: v4l2-dev: Add video_device_context_from_queue()
-> >   media: v4l2-dev: Add video_device_context_from_file()
-> >   media: Introduce default contexts
-> >   media: v4l2-dev: Documentation: Add VIDIOC_BIND_CONTEXT
-> >   media: v4l2-ioctl: Introduce VIDIOC_BIND_CONTEXT
-> >   media: v4l2-dev: Introduce video device context
-> >   media: media-device: Introduce media device context
-> >   media: media-entity: Introduce media_entity_context
-> >   media: mc: Maintain a list of open file handles in a media device
-> >   media: mc: Add per-file-handle data support
-> >
-> > For testing the implementation I used a Raspberry Pi5, implementing
-> > support for multiple contexts in the ISP driver. The PiSP BE driver
-> > however only implements video devices, as the single ISP subdev is not
-> > exposed to userspace and doesn't require any configuration. To test the
-> > V4L2 subdev context operations I had to first expose the ISP subdev to
-> > userspace and implement link validation and pipeline allocation for it.
-> > This is implemented in the following 6 patches NOT FOR INCLUSION in
-> > mainline but just here for reference
-> >
-> >  [DNI] media: pisp_be: Register devnode to userspace
-> >  [DNI] media: pisp_be: Implement link validation
-> >  [DNI] media: pisp_be: Implement set/get_pad_fmt
-> >  [DNI] media: pisp_be: Add support for subdev state
-> >  [DNI] media: pisp_be: Start and stop the media pipeline
-> >
-> > Finally, the last patch (again NOT FOR INCLUSION) ports the ISP driver
-> > to support multi-context operations and provides a reference for the
-> > multi-context API usage by drivers:
-> >
-> >  [DNI] media: pisp_be: Add support for multi-context
-> >
-> > The multi-context support has been tested with a version of libcamera
-> > that binds all video devices and the ISP subdevice in an execution
-> > context and allows to stream two cameras at the same time using the same
-> > media graph.
-> >
-> > In order to validate the fact that introducing context support in
-> > drivers doesn't break existing userspace which is not context-aware,
-> > capturing from a single camera with [mainline libcamera + ISP subdev
-> > configuration] has been tested as well.
-> >
-> > CI pipeline:
-> > - https://gitlab.freedesktop.org/linux-media/users/jmondi/-/pipelines/1472617
-> > - checkpatch errors are due to "DNI" prefix in last patches
-> > - static check errors seems unrelated to this set of patches but to
-> >   existing code
-> > - checkpatch error are due to the usage of "Generic" which checkpatch
-> >   doesn't like
-> >
-> > Branch for testing:
-> > - kernel patches:
-> >   https://gitlab.freedesktop.org/linux-media/users/jmondi/-/commits/multicontext/mainline/2025
-> > - libcamera multi-context:
-> >   https://git.libcamera.org/libcamera/jmondi/libcamera.git/log/?h=multicontext/rpi/mc
-> > - libcamera single context:
-> >   https://git.libcamera.org/libcamera/jmondi/libcamera.git/log/?h=multicontext/rpi/subdev-no-multi-context
-> >
-> > Signed-off-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+thanks for the test and feedback!
+
+On Fri, Dec 11, 2026 at 04:29:46PM +0100, Alexander Stein wrote:
+> Hi Richard,
+> 
+> thanks for the patch.
+> 
+> Am Donnerstag, 10. Dezember 2026, 17:15:57 Mitteleuropäische Normalzeit schrieb Richard Leitner:
+> > Add support for the Vision Components MIPI camera module controller.
+> > This is basically an FPGA sitting on most of the Vision Components MIPI
+> > camera modules. It provides three main functions for the attached image
+> > sensor:
+> > 
+> >   - power sequencing and control of the module supply
+> >   - a fixed clock output used as the sensor input clock
+> >   - tunneling of I2C traffic between the host and the sensor
+> > 
+> > The driver registers a regulator for the sensor supply, exposes the
+> > module clock as a clock provider, and creates a I2C adapter so that the
+> > downstream sensor can be accessed as a normal I2C device. This is
+> > modeled after the hardware design, where the FPGA is connected to two
+> > separate I2C busses. One towards the host, one towards the sensor.
+> > 
+> > There are known firmware quirks affecting I2C ROM reading with
+> > auto-increment, as well as multi-byte reads from the sensor. Both are
+> > handled in this driver.
+> > 
+> > The initial version of this driver was written by Laurent Pinchart
+> > <laurent.pinchart@ideasonboard.com>.
+> > 
+> > Signed-off-by: Richard Leitner <richard.leitner@linux.dev>
+> 
+> I'm not sure if this is intended or there is just nothing we can do, but my sensors
+> pops up on the "original" i2c bus as unused in i2cdetect:
+> root@tqma8mpxl-mba8mpxl:~# i2cdetect -y 3
+>      0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+> 00:                         -- -- -- -- -- -- -- -- 
+> 10: UU -- -- -- -- -- -- -- -- -- 1a -- -- -- -- -- 
+> 20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+> 30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+> 40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+> 50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+> 60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+> 70: -- -- -- -- -- -- -- --
+> 
+> Which itself is okay, because the sensor is
+> - entity 34: imx327 6-001a (1 pad, 1 link, 0 routes)
+>              type V4L2 subdev subtype Sensor flags 0
+>              device node name /dev/v4l-subdev3
+>         pad0: SOURCE
+>                 [stream:0 fmt:SRGGB10_1X10/1920x1080 field:none colorspace:raw xfer:none ycbcr:601 quantization:full-range
+>                  crop.bounds:(0,0)/1945x1097
+>                  crop:(12,8)/1920x1080]
+>                 -> "csis-32e40000.csi":0 [ENABLED]
+> 
+> on i2c-6. Is there anything we can do? You can't probe on i2c-6:
+> 
+> root@tqma8mpxl-mba8mpxl:~# i2cdetect -y 6
+> Error: Bus doesn't support detection commands
+
+This seems to be a symptom of the problem sashiko also reported:
+"Returning I2C_FUNC_I2C without consulting the parent adapter". I have
+already prepared and tested a fix for this, which I will include in v3.
+
+> 
+> So this looks like the sensor is unclaimed.
+
+Nice catch. Thanks. I will take a look at it, but I'm pretty confident
+we could fix this so the sensors shows up claimed on the parent bus.
+Would be great if you could re-test with the v3 series then.
+
+> 
 > > ---
-> > Changes in v2:
-> > - Add "media: uapi: Add 'flags' to media_device_info"
-> > - Fix robots complaints by protecting users of symbols only defined if
-> >   CONFIG_MEDIA_CONTROLLER with pre-processor guards
-> > - Link to v1: https://lore.kernel.org/r/20250717-multicontext-mainline-2025-v1-0-81ac18979c03@ideasonboard.com
-> >
-> > rfc->v1 Compared to the RFC version sent in September 2024:
-> >   - Implement support for V4L2 Subdevice context
-> >   - Implement context-aware pipeline start and link validation
-> >   - Break out from Sakari's media lifetime series the only 2 required
-> >     patches that introduce media_device_fh
-> >   - Test the BE ISP subdevice by implementing support for the ISP
-> >     subdevice in the BE driver
-> >
-> > ---
-> > Jacopo Mondi (25):
-> >       media: media-entity: Introduce media_entity_context
-> >       media: media-device: Introduce media device context
-> >       media: v4l2-dev: Introduce video device context
-> >       media: v4l2-ioctl: Introduce VIDIOC_BIND_CONTEXT
-> >       media: Documentation: Add VIDIOC_BIND_CONTEXT
-> >       media: v4l2-dev: Introduce default contexts
-> >       media: v4l2-dev: Add video_device_context_from_file()
-> >       media: v4l2-dev: Add video_device_context_from_queue()
-> >       media: videobuf2-v4l2: Support vb2_queue embedded in a context
-> >       media: v4l2-subdev: Introduce v4l2 subdev context
-> >       media: v4l2-subdev: Introduce VIDIOC_SUBDEV_BIND_CONTEXT
-> >       media: Documentation: Add VIDIOC_SUBDEV_BIND_CONTEXT
-> >       media: v4l2_subdev: Introduce default context
-> >       media: v4l2-subdev: Add subdev state accessor helpers
-> >       media: v4l2-subdev: Get state from context
-> >       media: media-entity: Support context in pipeline_start
-> >       media: mc-entity: Add link_validate_context
-> >       media: v4l2-subdev: Validate media links with context
-> >       media: uapi: Add 'flags' to media_device_info
-> >       [DNI] media: pisp_be: Start and stop the media pipeline
-> >       [DNI] media: pisp_be: Add support for subdev state
-> >       [DNI] media: pisp_be: Implement set/get_pad_fmt
-> >       [DNI] media: pisp_be: Implement link validation
-> >       [DNI] media: pisp_be: Register devnode to userspace
-> >       [DNI] media: pisp_be: Add support for multi-context
-> >
-> > Laurent Pinchart (1):
-> >       media: mc: Add per-file-handle data support
-> >
-> > Sakari Ailus (1):
-> >       media: mc: Maintain a list of open file handles in a media device
-> >
-> >  .../media/mediactl/media-ioc-device-info.rst       |   6 +-
-> >  .../userspace-api/media/mediactl/media-types.rst   |  13 +
-> >  .../userspace-api/media/v4l/user-func.rst          |   2 +
-> >  .../media/v4l/vidioc-bind-context.rst              |  80 +++
-> >  .../media/v4l/vidioc-subdev-bind-context.rst       |  81 +++
-> >  drivers/media/common/videobuf2/videobuf2-v4l2.c    | 139 ++--
-> >  drivers/media/mc/mc-device.c                       | 213 +++++-
-> >  drivers/media/mc/mc-devnode.c                      |  20 +-
-> >  drivers/media/mc/mc-entity.c                       | 220 +++++-
-> >  .../media/platform/raspberrypi/pisp_be/pisp_be.c   | 775 ++++++++++++++++-----
-> >  drivers/media/v4l2-core/v4l2-dev.c                 | 158 ++++-
-> >  drivers/media/v4l2-core/v4l2-device.c              |  11 +-
-> >  drivers/media/v4l2-core/v4l2-fh.c                  |   1 +
-> >  drivers/media/v4l2-core/v4l2-ioctl.c               |  72 ++
-> >  drivers/media/v4l2-core/v4l2-subdev.c              | 414 ++++++++++-
-> >  include/media/media-device.h                       | 230 ++++++
-> >  include/media/media-devnode.h                      |  21 +-
-> >  include/media/media-entity.h                       | 163 ++++-
-> >  include/media/media-fh.h                           |  37 +
-> >  include/media/v4l2-dev.h                           | 252 +++++++
-> >  include/media/v4l2-fh.h                            |   3 +
-> >  include/media/v4l2-ioctl.h                         |   7 +
-> >  include/media/v4l2-subdev.h                        | 293 ++++++--
-> >  include/uapi/linux/media.h                         |   6 +-
-> >  include/uapi/linux/v4l2-subdev.h                   |  11 +
-> >  include/uapi/linux/videodev2.h                     |  11 +
-> >  26 files changed, 2890 insertions(+), 349 deletions(-)
-> > ---
-> > base-commit: d968e50b5c26642754492dea23cbd3592bde62d8
-> > change-id: 20250716-multicontext-mainline-2025-3479c7c24b7a
-> >
-> > Best regards,
-> > --
-> > Jacopo Mondi <jacopo.mondi@ideasonboard.com>
->
-> Thanks for this patchset - I've been writing a driver (not ready for upstreaming
-> for several reasons), and it works well to enable processing several streams
-> at once. I would be interested in seeing it finished. I have however spotted
-> a number of issues which I will address against the relevant patches.
+> >  MAINTAINERS                 |   1 +
+> >  drivers/media/i2c/Kconfig   |  14 ++
+> >  drivers/media/i2c/Makefile  |   1 +
+> >  drivers/media/i2c/vc-mipi.c | 444 ++++++++++++++++++++++++++++++++++++++++++++
+> >  4 files changed, 460 insertions(+)
+> > 
+> > diff --git a/MAINTAINERS b/MAINTAINERS
+> > index 47a3890687744..92defdd117b54 100644
+> > --- a/MAINTAINERS
+> > +++ b/MAINTAINERS
+> > @@ -29892,6 +29892,7 @@ M:	Richard Leitner <richard.leitner@linux.dev>
+> >  L:	linux-media@vger.kernel.org
+> >  S:	Maintained
+> >  F:	Documentation/devicetree/bindings/media/i2c/vision-components,mipi-module-controller.yaml
+> > +F:	drivers/media/i2c/vc-mipi.c
+> >  
+> >  VISL VIRTUAL STATELESS DECODER DRIVER
+> >  M:	Daniel Almeida <daniel.almeida@collabora.com>
+> > diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
+> > index 11c30252540e9..a2798931f387a 100644
+> > --- a/drivers/media/i2c/Kconfig
+> > +++ b/drivers/media/i2c/Kconfig
+> > @@ -891,6 +891,20 @@ config VIDEO_T4KA3
+> >  	  To compile this driver as a module, choose M here: the
+> >  	  module will be called t4ka3.
+> >  
+> > +config VIDEO_VC_MIPI
+> > +	tristate "Vision Components MIPI Module support"
+> > +	select REGMAP_I2C
+> > +	depends on OF && I2C && REGULATOR && COMMON_CLK
+> > +	help
+> > +	  This is a driver for the camera module controller found in the Vision
+> > +	  Components MIPI modules.
+> > +
+> > +	  The controller manages the power supply, clock and I2C communication
+> > +	  to the actual camera sensor.
+> > +
+> > +	  To compile this driver as a module, choose M here: the
+> > +	  module will be called vc-mipi.
+> > +
+> >  config VIDEO_VD55G1
+> >  	tristate "ST VD55G1 sensor support"
+> >  	select V4L2_CCI_I2C
+> > diff --git a/drivers/media/i2c/Makefile b/drivers/media/i2c/Makefile
+> > index 59e31af457cd3..57fa560c01a97 100644
+> > --- a/drivers/media/i2c/Makefile
+> > +++ b/drivers/media/i2c/Makefile
+> > @@ -171,6 +171,7 @@ obj-$(CONFIG_VIDEO_TW9910) += tw9910.o
+> >  obj-$(CONFIG_VIDEO_UDA1342) += uda1342.o
+> >  obj-$(CONFIG_VIDEO_UPD64031A) += upd64031a.o
+> >  obj-$(CONFIG_VIDEO_UPD64083) += upd64083.o
+> > +obj-$(CONFIG_VIDEO_VC_MIPI) += vc-mipi.o
+> >  obj-$(CONFIG_VIDEO_VD55G1) += vd55g1.o
+> >  obj-$(CONFIG_VIDEO_VD56G3) += vd56g3.o
+> >  obj-$(CONFIG_VIDEO_VGXY61) += vgxy61.o
+> > diff --git a/drivers/media/i2c/vc-mipi.c b/drivers/media/i2c/vc-mipi.c
+> > new file mode 100644
+> > index 0000000000000..4e4456564abbd
+> > --- /dev/null
+> > +++ b/drivers/media/i2c/vc-mipi.c
+> > @@ -0,0 +1,444 @@
+> > +// SPDX-License-Identifier: GPL-2.0
+> > +/*
+> > + * Vision Components MIPI Module Controller
+> > + *
+> > + * Copyright 2021 Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+> 
+> You might want to update the year?
 
-I've finally completed the work on the next version and I've taken all
-your suggestions in, I even stumbled on one oooops due to an issue you
-had reported, so thanks a lot for your inputs and testing!
+Yes. Will adapt it.
 
-v3 will come shortly with a few additions and pi4 support along with
-pi5. I'll make sure to cc you on that.
+> 
+> [...]
+> > +static int vc_mipi_i2c_probe(struct i2c_client *i2c)
+> > +{
+> > +	struct device *dev = &i2c->dev;
+> > +	struct vc_mipi_ctrl *ctrl;
+> > +	int ret;
+> > +
+> > +	ctrl = devm_kzalloc(&i2c->dev, sizeof(*ctrl), GFP_KERNEL);
+> > +	if (!ctrl)
+> > +		return -ENOMEM;
+> > +
+> > +	ctrl->dev = dev;
+> > +
+> > +	i2c_set_clientdata(i2c, ctrl);
+> > +
+> > +	ctrl->supply = devm_regulator_get(ctrl->dev, "vcc");
+> > +	if (IS_ERR(ctrl->supply)) {
+> > +		ret = PTR_ERR(ctrl->supply);
+> > +		return dev_err_probe(dev, ret, "Failed to get vcc supply\n");
+> 
+> You could merge this into a single line, not sure if it's worth though.
 
-Thanks
-  j
+True. Will do. Thanks.
 
->
-> Regards
->
-> John Cox
+> 
+> > +	}
+> > +
+> > +	ctrl->regmap = devm_regmap_init_i2c(i2c, &vc_mipi_regmap_config);
+> > +	if (IS_ERR(ctrl->regmap)) {
+> > +		ret = PTR_ERR(ctrl->regmap);
+> > +		return dev_err_probe(dev, ret, "Failed to init regmap\n");
+> 
+> Same here.
+
+True. Will do. Thanks.
+
+> 
+> But it works on TQMa8MPxL/MBa8MPxL with a IMX327.
+
+Thanks again for your test and feeback! Highly appreciated!
+
+regards;rl
+
+> 
+> Thanks and best regards,
+> Alexander
