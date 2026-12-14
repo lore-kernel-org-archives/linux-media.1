@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239282;
-	b=MJYMBX80tfKFi4B9Fr8nw6zWjviPnxSFg0HXf9dtk2d+iklN3pdnbzRui0naxR/ivpn9
-	 foS9Ys9gxM/1YZL+kFIo8JjHs75lDoNk1HEQV+2JZF+troyf9SPpJ3colpfo1iIwETJUa
-	 KyYfqAQHs+jM3DVIJ/MEWTIPNVfQTOX4zkSYJJR9hsoPIM7DhsOvJqcz9lRwEu4P5y+yJ
-	 LhRQzI2vLY0eziYpBK8iUKIT3Gp0tY02FcNdKnUeWZkIoklN9zWPmEILsBVyzHDQxJ5FM
-	 oWKYamd9X47gQQmo/kGE/iJF9pHdG1y3H4O/IP6S2jHQa/i88+i23HtWiPs2szIgovg==
+	b=nubBWmAaHKH+3ca/SRHhkD4dhI42x90VFXr6HCA8Oxavdov7SiJpJ9hJ9Fk+folrdj+K
+	 bFU5X1xCUCTb0edJ3oYne88ZG/yHCWSe88vkI8n+6iJ6sFFA0jqfXmOaacVFV3E3GZn0M
+	 4DfAksvSk0FxlwMzXD70jInpr20XeoG1QG1X1uN0mdj6TmU9meaI8MetuaT5d+R38MWtX
+	 k0dl7xFzOup+gDahcygvg6U8YsTAHgtZd2mAK84uibKg4/mces0R80/QaC23aWfAAJF8v
+	 U8Vw1B1JV9CGH6ggNBO9549FdiQMKfcYZfSb/uPlf5cHAoH4RygIGECnERbGMfJXaRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7kiVqeNxfnosXpy7sr5BkQHtNTc6HY84T8llMwydg9g=;
-	b=4qSkTj2aXkHyc/fWqzerIp1prIXtx1kXCDEVk6u/lfsGPjYPMB9II9H2IgHb86evQo6D
-	 Fd00KBQo2yzp97Lx5IMvDlIpJIvFinPstjzPXStTbvzW/VlkqR2I+n3dhIyP0DuUrPX7J
-	 ZuqH3uobAHFqNL0D1WOdpRQTGnNCiyRCNYNHswy0XDxZgAnXD18gAvValK2hiegnKfrS2
-	 4lwFT4Jts48adGJdZ+S9ovqSS+v9PYxwXl5saxYthyBh6qSEUYpJkY3UQHNG+h8KFT8XA
-	 Qj0/0ZoK3q0+kf2TeYr9HUj1F+Ro2uHVoHGI3mF5xD+7JLDqnxwW3GGi4g4uLBFTgBQ==
+	bh=aBjV6dxs/+P0GaXdVJH71UvKpIFeNUE96Ykt5xj2ZeQ=;
+	b=cTN1fcchBF+0HGomPQn0+ALQXlA6agm3YZmoZ+HqUPNzHCJROrd5++H76c3TM4J3cuCe
+	 cPh/I1XjWZvQpez3cDedroQWRsXV19wryaej8Uewe3vAFJBzK6n8iOtTONfWJJT9eucrV
+	 NWKENkwEPpk68QizFFz+1eroQvFi4MJdq+TZ4ztqP42hiLF2djWJhZs/TIg4wo/Smm5l3
+	 flFBT6HGee/OgpSc0AbdvyNdsYoSt9QEY+BC0beK2py9eTOoA/lMINhT+gSJn0GnT7CBm
+	 0pbBD6lgxrpVwHVu+b8u2LdMWx6kDWPG/Qui3l+3t9p+d2T8xxFiH5flisxgjfRhxTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l/ALTBec";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDMmhwRa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A286070DBF;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B780607188B;
 	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l/ALTBec
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4174B1F02822;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDMmhwRa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A0901F0282B;
 	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239281;
-	bh=7kiVqeNxfnosXpy7sr5BkQHtNTc6HY84T8llMwydg9g=;
+	bh=aBjV6dxs/+P0GaXdVJH71UvKpIFeNUE96Ykt5xj2ZeQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=l/ALTBecyZLc+Szq0EBbfp3Rl/INH/H0t2fEtVyb5pXQu/Vx8DPF5oybWHU2NyvbD
-	 o35Qc1RO9CIWLOTE1WDQzE+AFVI3TICt8NXRWf8M6g5udBjf715b208nGzrgoTBYxy
-	 pJykiqKAxU3S5TZy3eRvYvNEiTzMD/cmXuT3VvR5VYuGVqX2/8CvhzKfT64Sn37tue
-	 DR8y57tCatpmDtSrJbcMxqjHTHfSJhjQZbGXvbag8en/KUUAEi29SXD31AXJBRpAhj
-	 vvpGFj4ZtfvfeoKBfrmSO+mvmbnQSJ7qllepbjLQM3wYtJSFvyA1eeFn44pSz0XLBj
-	 C5QTIrFXacsKg==
+	b=UDMmhwRa2l+tquJThjKBuE0rvR73/Wth/9mO+zXzf7pL3HnUm/M25lg3VGnDvCu1b
+	 +SWBODsOpoIboswx7t3MS1ThIBxiPp2Mo+4rt+XflOZHqVnn8fvIevYy6maMyS4xtD
+	 t3A+YgCW7zUqJkYhCEgauSe7OVMJuBhSGIgqR6W+qw8k50LsA0ttgzNig1dAQptFfU
+	 LDzyWBsOkvz898YwZcBLYCi7rOyaWZXZpJIMUTvrbzDft0z0+eGeRrgjataB1ZguPl
+	 jEL/XN/6ClWG6ZtpMsJe6LCCtCLAaBaA/gU+yhwBbt0I13Wtd4prbxMlvlQDXqFCYV
+	 n3/iq/bYMuVoA==
 Date: Mon, 14 Dec 2026 10:07:59 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-media@vger.kernel.org, linux-sunxi@lists.linux.dev, 
-	Samuel Holland <samuel@sholland.org>, Chen-Yu Tsai <wens@kernel.org>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>
-Subject: Re: [PATCH] media: sun8i-rotate: manage the m2m device lifetime with
- devres
-Message-ID: <20261214-thoughtful-axolotl-of-realization-dbbe1b@quoll>
-References: <20261212092749.2752630-1-haojiang@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, 
+	Yemike Abhilash Chandra <y-abhilashchandra@ti.com>, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org
+Subject: Re: [PATCH] media: ti-cal: disable the IRQ before destroying the
+ context
+Message-ID: <20261214-brawny-precise-locust-0beef7@quoll>
+References: <20261212092801.2752760-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -61,76 +60,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212092749.2752630-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212092801.2752760-1-haojiang@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:27:49 +0800, Hao Jiang wrote:
-> rotate_remove() frees dev->m2m_dev with v4l2_m2m_release() while the
-> interrupt handler is still installed.  v4l2_m2m_release() is only a
-> kfree() of the struct v4l2_m2m_dev, but the rotate_irq handler registered
-> by devm_request_irq() in rotate_probe() stays in the genirq action chain
-> until devres_release_all() runs after rotate_remove() returns.  If an
-> interrupt arrives in that window, rotate_irq() calls
-> v4l2_m2m_get_curr_priv(dev->m2m_dev) and takes m2m_dev->job_spinlock, so
-> it reads the freed m2m device structure.  The video device is
-> unregistered after the same free as well.
+On Sat, 12 Dec 2026 17:28:01 +0800, Hao Jiang wrote:
+> cal_remove() frees the per-context structures with cal_ctx_destroy(),
+> which kfree()s each struct cal_ctx, while the interrupt handler
+> registered by devm_request_irq() in cal_probe() is still installed.
+> The handler's devres entry is only released by devres_release_all()
+> after cal_remove() returns, and cal_remove() itself never disables or
+> frees the IRQ.  If an interrupt arrives after the contexts have been
+> freed, cal_irq() walks cal->ctx[] and cal_irq_handle_wdma() dereferences
+> the freed context, so the kernel reads a freed slab object.
 > 
-> KASAN reports a slab-use-after-free in rotate_irq() when the driver is
-> unbound; an excerpt is included below the --- line.  It was reproduced on
-> 7.4-rc6 with CONFIG_KASAN=y and CONFIG_DEBUG_SHIRQ=y, using a stub
-> platform device that supplies the clocks, reset controller, MMIO page and
-> interrupt, and raises one interrupt during the teardown window.  The
-> unbind produces the report 3 of 3 times without this patch; with the
-> patch applied the same interrupt does not reach rotate_irq() and no
-> report appears (1 of 1 boot).
+> A KASAN report in cal_irq() is included below.  It was reproduced on
+> 7.4-rc6 with CONFIG_KASAN=y when the platform device is unbound; the
+> freed field is ctx->v_fmt.fmt.pix.height, and the free stack points at
+> the cal_ctx_destroy() call in cal_remove().
 > 
-> Create the m2m device before the interrupt is requested, and release it
-> through devres instead of explicitly in remove(): call v4l2_m2m_init()
-> before devm_request_irq() and hand v4l2_m2m_release() to
-> devm_add_action_or_reset().  Devres actions run in reverse order of
-> registration, so the IRQ action installed afterwards is released first
-> and v4l2_m2m_release() runs only after the interrupt handler has been
-> removed.  The explicit v4l2_m2m_release() in rotate_remove() is gone, and
-> so is the err_video rollback path that only existed for a
-> v4l2_m2m_init() failure: devm_add_action_or_reset() also releases the m2m
-> device when probe fails after it has been created.  No explicit
-> free_irq()/devm_free_irq() is needed, so the IRQ stays owned by devres.
+> Store the interrupt number in cal->irq in cal_probe() (the struct field
+> exists but was never assigned), then disable that IRQ in cal_remove() after
+> cal_media_unregister() and before the contexts are destroyed.  The driver
+> keeps using devm_request_irq(), so the action is still released by
+> devres_release_all() after cal_remove() returns.  disable_irq() keeps
+> cal_irq() from being invoked in the meantime and, when it actually disables
+> the line, waits for a handler that is already running (it calls
+> synchronize_irq() internally), so no separate synchronize_irq() call is
+> needed.  No cal_irq() call can then reach the contexts after they are freed,
+> and no explicit free_irq() is needed.  The error path in cal_probe()
+> destroys the contexts the same way and is reachable only after the IRQ has
+> been requested, so disable the IRQ there as well, before cal_ctx_destroy().
 > 
-> Fixes: d77182ada3d4 ("media: sun8i: Add Allwinner A83T Rotate driver")
+> Fixes: 9e67f24e4d90 ("media: ti-vpe: cal: fix ctx uninitialization")
 > Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
 > Tested in QEMU on 7.4-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
-> CONFIG_DEBUG_LOCK_ALLOC=y, CONFIG_LOCKDEP=y) with sun8i-rotate built
-> from the 7.4-rc6 source and a stub platform device that provides the
-> OF node, clocks, reset controller, MMIO page and interrupt.  Unbinding
-> the driver gives the report below 3 of 3 times without this patch.
-> With this patch applied the same test still reaches the injection point
-> after v4l2_m2m_release() and still injects the fake interrupt, but the
-> handler never runs and no report appears in 1 of 1 boot.
+> CONFIG_DEBUG_LOCK_ALLOC=y, CONFIG_LOCKDEP=y) with a stub platform
+> device that provides the MMIO windows, the clock, the interrupt and the
+> OF graph, and raises interrupts from another CPU while the driver is
+> unbound.  Without this patch 4 of 4 runs report a slab-use-after-free
+> in cal_irq() with the handler still being invoked after the contexts
+> were freed; with this version applied 55 interrupts are delivered into
+> the same teardown window in 1 run and none of them reports a
+> use-after-free.
+> 
+> The same report reproduces on current mainline (07aa4b02beee).
 > 
 > A reproducer is available privately on request.
 > 
-> [   10.813951] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-> [   10.813961] Read of size 1 at addr ffff88800c07d230 by task swapper/1/0
-> [   10.813970] CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
-> [   10.813982] Call Trace:
-> [   10.813984]  <IRQ>
-> [   10.814066]  _raw_spin_lock_irqsave+0x3b/0x60
-> [   10.814070]  ? v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
-> [   10.814092]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
-> [   10.814112]  rotate_irq+0x25/0x140 [sun8i_rotate]
-> [   10.814289] Allocated by task 80:
-> [   10.814306]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
-> [   10.814320]  rotate_probe+0x3d8/0x570 [sun8i_rotate]
-> [   10.814411] Freed by task 89:
-> [   10.814428]  kfree+0x31f/0x500
-> [   10.814432]  rotate_remove+0x3a/0x60 [sun8i_rotate]
-> [   10.814442]  unbind_store+0xac/0xb0
-> [   10.814535] sun8i-rotate sun8i-rotate: Instance released before the end of transaction
+> [   13.891082] BUG: KASAN: slab-use-after-free in cal_irq+0x2a1/0xc20 [ti_cal]
+> [   13.891116] Read of size 4 at addr ffff88800c2a897c by task reproducer/82
+> [   13.891141] CPU: 1 UID: 0 PID: 82 Comm: reproducer Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
+> [   13.891173] Call Trace:
+> [   13.891180]  <IRQ>
+> [   13.891342]  cal_irq+0x2a1/0xc20 [ti_cal]
+> [   13.891438]  __handle_irq_event_percpu+0x110/0x430
+> [   13.891458]  handle_irq_event+0x54/0xc0
+> [   13.891473]  handle_simple_irq+0xda/0x100
+> [   13.891502]  irq_work_single+0x94/0x110
+> [   13.892165] Allocated by task 81:
+> [   13.892221]  cal_ctx_create+0x2b/0xb0 [ti_cal]
+> [   13.892246]  cal_probe+0x600/0xa50 [ti_cal]
+> [   13.892510] Freed by task 91:
+> [   13.892563]  kfree+0x31f/0x500
+> [   13.892574]  cal_remove+0x172/0x2a0 [ti_cal]
+> [   13.892705] The buggy address belongs to the object at ffff88800c2a8000
+> [   13.892705]  which belongs to the cache kmalloc-4k of size 4096
+> [   13.892715] The buggy address is located 2428 bytes inside of
+>              freed 4096-byte region [ffff88800c2a8000, ffff88800c2a9000)
 > 
->  .../platform/sunxi/sun8i-rotate/sun8i_rotate.c     |   27 +++++++++++---------
->  1 file changed, 15 insertions(+), 12 deletions(-)
+>  drivers/media/platform/ti/cal/cal.c |    7 +++++++
+>  1 file changed, 7 insertions(+)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
