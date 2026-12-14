@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239282;
-	b=Lpefncotb/Bucq3lJII/K5HVsX91m5FP82RemCXhrHuE0nckbJ/P6i48tiYiSIpnVGvd
-	 LAH3FPr2JWWktZy7Lhjuev3UdWcJowtQK+PWBASxSHdIeSEBWjg0mNNFbn+YIlvgE07I2
-	 DFS6C07WNrmmI6eNo3BzCn6y6bkrg9s13pPKPlkGZGDMqaYQqpI6t0AeO3q0yvoj9CFuV
-	 hAtaIgwYDcK8FIcN0IijbELLiahKWrqUYJVlEoLo4FKGPKeo+6i0vdDePAwHke4GRSn5G
-	 jS2ExewMHh3PN0dWlnqDcp5Iqxxw9KYNMlPFFiuQHszZdmCdDnJ0NyKJLzhTmw9g85Q==
+	b=o2zaz6pH2kijD49O+ioS2CvvVDWU7LDRmR41VgfLbMnond2vMft4Af7XGDvJkyNnPB9c
+	 cp3jfMpAPYm0pvFQ256pWnR7knIiG9aZj073GjYCty1L1jOT3J4UQ2oSzRHYSa/h+Rcjj
+	 OjV4IS9AabDL6Se+5HFE12yfPGYcIp/4QHYhSv0w4Sn58XzHOJj2YNU1bSgJf0nibIBUA
+	 5h0jjit2jWr/+Qzj9JSeM2gKdcwN2H0bvH+qM13rtynklL/tXGM4xeZ0CaGchJotfxDWl
+	 lj4ypFwDU82mjRNRVA6jBRyUNg0G3aTgky9QlpKDSN28osWV5oj2XclkJubXXq1w7Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hx6bybF/W1F1fYMA+5GZ72qAgXUEknUfGDzJ+gHya5g=;
-	b=IZduB4TtwvTZe2PzyJbV5/ChtI4oRaxs/l1PHFQdfo/uNzzqNaBWlc6/+5Gd7ZBehZiG
-	 XhWR0Pvh94J4SYCUf9qJVdTD9NQqwfw0UJxpYW6jWYZ/Q3/SHMYjlNktJs92O+ykShnQm
-	 q6O/dDKBChhQiH6vCwW8ZAmBf+Vwb71ObgsdtfOzA9pnKE29Pr8irodrCanLXWgyEmjv7
-	 0ftAAQP7d0UiJ8lPrcVkdtoEv/iu0PkmhDztp/6MUoZ5U6GUT1j83LbUplXV3nisUn/Ii
-	 C+Nezb4yeJiZk8I5J8CwJMkmjnoNFCYfJoZuWMrmiNhH11ttphJrXYfPSrfSg2jg2gg==
+	bh=suSpurSVVvs+sI80Fl8P3vpNEooX0td2s+rFjRM0ze8=;
+	b=sCAb/s6sPK+mD1nkrNHqqwnokDAPFNthLceJB6cQZH3AcA+JpSOoJxlxWJHW1thNSw2C
+	 vKONxXHkLOaOXKBgn5BqTNZfUOoA/oeexQx7ALZQW8csUa/aIKWYjI5UQ+cy28MhSrmd4
+	 CZjTA1xVMmy8vdY16vGyHVD2nuP5ooFNnt/A2NWmXk8rsU4KU1kY2/WBW3FqAsTqFpfcr
+	 hKhbq6LPMJx/2jW5S3rl0EQ6ACobF5G6BeQ/IkBiGpZL5chwiacQvKGlBGnKn/ca/WzvC
+	 OVL1cG16Yl1U5+/bDazmpXR22mVDiDPZ1oF31SpCjKNWUYWrDoMmIrT7XuPcHEafhSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbqDmJjE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Asm/73MI";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D5EC607189A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 776A360718A4;
 	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbqDmJjE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 904FE1F0180E;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Asm/73MI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A99FA1F02824;
 	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239282;
-	bh=hx6bybF/W1F1fYMA+5GZ72qAgXUEknUfGDzJ+gHya5g=;
+	bh=suSpurSVVvs+sI80Fl8P3vpNEooX0td2s+rFjRM0ze8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RbqDmJjEK0cNSRxhCzuujvRsH4hShxh0NnFh8tPHUWdzvSXIckiP5wfAeFrX+4CdN
-	 OzF4gOAtT7ZLG824fXygs0qQIHwzY1uIhGGJ9Y/lnsS0jfu12eSU2rtZa5SymTrA//
-	 jgLQC4+QCu5AkaDICnfHwJyzKt0SOfnDDnLLYzVaCoIZnQNyLFED6mul6kdsc5s2Da
-	 2ymlQV93YKYdUqj2brz3aQ7++8H2+2nKxKc91Uu4UNV6goN0kf2muwzEw6EdG5odm2
-	 Hyg48YZ6EfnL+GE/yQUR6VT12BNGGZeivcC48xac9EsQ9ega5D0UP5s86er5xJObsN
-	 wMhFedtbZIUWQ==
+	b=Asm/73MIfaXeyqrv7T7QDNeQOmUGGZ5zD+yUlH9GZrb4CD+trrE9BH5X+SziGzQqd
+	 kUL5HULMXzqzgvg+Bb4+flx+os+BcF4Y66EU31plRM/nlAAKmkx3p30ZQte97rxV0a
+	 UbuSLUL7SH6tJmhwxwKfUT3M2LsdWZzxJYHLRwwFapUJoA2sUfCaCHs5ixaln/VJne
+	 KhdZq4bRPv1WRkkSDh1+kH05b0f9WQ3+BWf/9/oB7aFYhw8pZXaHnWSlhUTbYfGIMl
+	 IaH6hEc2LkkIy8QJUdeS38uZgZx7HB8SNnMTzii11h84JZ/4xEZkZdkZpkl0HrgpNX
+	 u+LxUFN4DqjqA==
 Date: Mon, 14 Dec 2026 10:07:59 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-media@vger.kernel.org, 
-	Fabien Dessenne <fabien.dessenne@foss.st.com>, linux-kernel@vger.kernel.org, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Subject: Re: [PATCH] media: bdisp: disable IRQ and cancel timeout work
-Message-ID: <20261214-energetic-boisterous-cobra-0e42ab@quoll>
-References: <20261212092648.2752158-1-haojiang@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-media@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Sylwester Nawrocki <s.nawrocki@samsung.com>, 
+	Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>, Jacek Anaszewski <jacek.anaszewski@gmail.com>
+Subject: Re: [PATCH] media: s5p-jpeg: manage the m2m device lifetime with
+ devres
+Message-ID: <20261214-miraculous-grinning-junglefowl-daa4d1@quoll>
+References: <20261212092640.2752140-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -59,82 +61,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212092648.2752158-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212092640.2752140-1-haojiang@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:26:48 +0800, Hao Jiang wrote:
-> bdisp_remove() calls bdisp_unregister_device(), which frees the struct
-> v4l2_m2m_dev that bdisp_probe() allocated through v4l2_m2m_release().
-> The threaded IRQ that bdisp_probe() requested with
-> devm_request_threaded_irq() is released only by devres_release_all()
-> after bdisp_remove() returns, so the threaded handler stays installed
-> during the removal window.  bdisp_irq_thread() calls
-> v4l2_m2m_get_curr_priv() and takes m2m_dev->job_spinlock on the object
-> that v4l2_m2m_release() has just freed.  The same window has a second
-> consumer: bdisp_device_run() arms the 100 ms delayed work timeout_work,
-> and only bdisp_irq_thread() cancels it.  When the handler does not run
-> in the window, because the IRQ is torn down first or no interrupt is
-> delivered, timeout_work expires after the free and bdisp_irq_timeout()
-> takes the same freed m2m_dev->job_spinlock from a kworker.
+On Sat, 12 Dec 2026 17:26:40 +0800, Hao Jiang wrote:
+> s5p_jpeg_remove() releases the mem2mem device with v4l2_m2m_release()
+> while the interrupt handler registered by devm_request_irq() in
+> s5p_jpeg_probe() is still installed.  The devres action that removes the
+> handler runs only after ->remove() returns, so an interrupt delivered
+> between the kfree() in v4l2_m2m_release() and the end of
+> s5p_jpeg_remove() executes exynos3250_jpeg_irq() ->
+> v4l2_m2m_get_curr_priv() -> spin_lock_irqsave(&m2m_dev->job_spinlock)
+> on freed memory.  The window is only a few microseconds wide, which is
+> why the race is not observed in normal operation.
 > 
-> The report was reproduced on a QEMU guest running 7.4.0-rc6 built with
-> CONFIG_KASAN=y and CONFIG_DEBUG_SHIRQ=y; the bdisp module under test was
-> unmodified.  Unbinding the device while a memory-to-memory job was
-> queued triggers the KASAN report below from bdisp_irq_thread().  With an
-> earlier variant that only tore down the IRQ, the same object and the
-> same free site are reported from bdisp_irq_timeout() on a kworker.  The
-> report also reproduces on current mainline (07aa4b02beee).
+> The handler stays registered for the whole of ->remove(), so any
+> interrupt that is taken on the device during that time will run it.  A
+> KASAN report obtained on Linux 7.4-rc6 is included below.
 > 
-> Stop both consumers in bdisp_remove() before bdisp_unregister_device(),
-> so that both are gone before v4l2_m2m_release() frees struct v4l2_m2m_dev:
-> disable the IRQ, then synchronously cancel timeout_work.  The driver keeps
-> using devm_request_threaded_irq(), so the action is still released by
-> devres_release_all() after bdisp_remove() returns.  disable_irq() keeps
-> bdisp_irq_thread() from being invoked in the meantime and, when it actually
-> disables the line, waits for a hardirq and threaded handler that are already
-> running (it calls synchronize_irq() internally), so no separate
-> synchronize_irq() call is needed.  cancel_delayed_work_sync() likewise waits
-> for a work item that is already running.  bdisp->work_queue is destroyed
-> later in bdisp_remove(), so both calls happen while the workqueue is still
-> alive, and no explicit free_irq() is needed.
+> Fix this by putting the mem2mem device lifetime under devres: initialise it
+> with v4l2_m2m_init() before devm_request_irq() and register
+> v4l2_m2m_release() with devm_add_action_or_reset().  Devres actions are run
+> in reverse order of registration, so the interrupt handler installed
+> afterwards is removed first and v4l2_m2m_release() runs only after it.  The
+> manual v4l2_m2m_release() calls in s5p_jpeg_remove() and in the probe error
+> paths are dropped, and the m2m_init_rollback label is no longer needed;
+> devm_add_action_or_reset() also releases the mem2mem device if probe fails
+> after it has been created.
 > 
-> Fixes: 28ffeebbb7bd ("[media] bdisp: 2D blitter driver using v4l2 mem2mem framework")
+> Fixes: c781e4a565a6 ("[media] media/platform: convert drivers to use the new vb2_queue dev field")
 > Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
-> (07aa4b02beee), with CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y and
-> CONFIG_PROVE_LOCKING=y.  The bdisp module under test was unmodified;
-> only the test environment was added (a stub platform device supplying
-> MMIO, IRQ and clock resources).  In the test environment only, the
-> removal window was widened with a kretprobe.  Without the patch the
-> KASAN report appears in 3/3 runs on 7.4-rc6 and in 2/2 runs on mainline;
-> with this version applied it does not appear in 1/1 run, although the same
-> unbind still reaches the widened window and a fake interrupt is still
-> injected into it; the IRQ is disabled, so the handler does not run.  A
-> reproducer is available privately on request.
+> Tested in QEMU on Linux 7.4-rc6 (x86-64, CONFIG_KASAN=y,
+> CONFIG_DEBUG_SHIRQ=y, CONFIG_PROVE_LOCKING=y) with this patch applied to
+> the unmodified s5p-jpeg driver; only the test environment was modified.  The
+> removal window is held open by a kretprobe in the test environment only, so
+> that the race is deterministic.  Without the patch the KASAN report below
+> appears in 4/4 runs; with this patch the window is still widened after
+> v4l2_m2m_release() and 9 fake interrupts are still injected inside it, but
+> no KASAN report and no warning appears.  Probe and unbind complete normally.
+> A reproducer is available privately on request.
 > 
-> [    9.002159] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-> [    9.002175] Read of size 1 at addr ffff88800bfdf230 by task irq/26-bdisp/84
-> [    9.002240]  <TASK>
-> [    9.002414]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
-> [    9.002465]  bdisp_irq_thread+0xa5/0x1e0 [bdisp]
-> [    9.002503]  irq_thread_fn+0x40/0xb0
-> [    9.002523]  irq_thread+0x28a/0x4b0
-> [    9.002584]  kthread+0x1d7/0x220
-> [    9.002615]  ret_from_fork+0x3c5/0x530
-> [    9.002696] Allocated by task 82:
-> [    9.002735]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
-> [    9.002764]  bdisp_probe+0x48f/0x750 [bdisp]
-> [    9.002956] Freed by task 92:
-> [    9.002993]  kfree+0x31f/0x500
-> [    9.003001]  bdisp_remove+0x3e/0xd0 [bdisp]
-> [    9.003080]  which belongs to the cache kmalloc-1k of size 1024
-> [    9.003087] The buggy address is located 560 bytes inside of
-> [    9.003087]  freed 1024-byte region [ffff88800bfdf000, ffff88800bfdf400)
+> [    9.186351] ==================================================================
+> [    9.186358] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+> [    9.186377] Read of size 1 at addr ffff88800c08da30 by task s5p_jpeg_env_ki/79
+> [    9.186433] Call Trace:
+> [    9.186439]  <IRQ>
+> [    9.186565]  __kasan_check_byte+0x3a/0x50
+> [    9.186580]  lock_acquire+0x106/0x2f0
+> [    9.186617]  _raw_spin_lock_irqsave+0x3b/0x60
+> [    9.186675]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
+> [    9.186720]  exynos3250_jpeg_irq+0xe3/0x390 [s5p_jpeg]
+> [    9.186833]  handle_simple_irq+0xda/0x100
+> [    9.186861]  irq_work_single+0x94/0x110
+> [    9.186920]  sysvec_irq_work+0x6b/0x80
+> [    9.186933]  </IRQ>
+> ...
+> [    9.187361] Allocated by task 80:
+> [    9.187415]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
+> [    9.187457]  s5p_jpeg_probe+0x206/0x8b0 [s5p_jpeg]
+> ...
+> [    9.187669] Freed by task 90:
+> [    9.187720]  kfree+0x31f/0x500
+> [    9.187731]  s5p_jpeg_remove+0x83/0x120 [s5p_jpeg]
+> [    9.187778]  unbind_store+0xac/0xb0
+> ...
+> [    9.187851] The buggy address belongs to the object at ffff88800c08d800
+> [    9.187851]  which belongs to the cache kmalloc-1k of size 1024
+> [    9.187861] The buggy address is located 560 bytes inside of
+> [    9.187861]  freed 1024-byte region [ffff88800c08d800, ffff88800c08dc00)
 > 
->  drivers/media/platform/st/sti/bdisp/bdisp-v4l2.c |    6 ++++++
->  1 file changed, 6 insertions(+)
+>  drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c | 32 ++++++++++++++++++--------------
+>  1 file changed, 18 insertions(+), 14 deletions(-)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
