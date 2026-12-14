@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239282;
-	b=o2zaz6pH2kijD49O+ioS2CvvVDWU7LDRmR41VgfLbMnond2vMft4Af7XGDvJkyNnPB9c
-	 cp3jfMpAPYm0pvFQ256pWnR7knIiG9aZj073GjYCty1L1jOT3J4UQ2oSzRHYSa/h+Rcjj
-	 OjV4IS9AabDL6Se+5HFE12yfPGYcIp/4QHYhSv0w4Sn58XzHOJj2YNU1bSgJf0nibIBUA
-	 5h0jjit2jWr/+Qzj9JSeM2gKdcwN2H0bvH+qM13rtynklL/tXGM4xeZ0CaGchJotfxDWl
-	 lj4ypFwDU82mjRNRVA6jBRyUNg0G3aTgky9QlpKDSN28osWV5oj2XclkJubXXq1w7Fw==
+	b=ZsQK362Gd2E3ZGqd7e2YSDl+neUneAiD66+XbbENeHuBlhee74zC1tmEtW65vAaSrrXd
+	 vAuarlCiOdrF8ST5KPXKIDi5m5Vp97PMdMb7OcG+/Gswr4ZQ/r11G/nQmSXq8zKnlgxqP
+	 A9klj/uz52O4+dgEs6bF7fYqxn4WxQN4ojdMpu1Cnhvn5Ll45JEf9T7VUKgAkBiwzlnIH
+	 QrOpZLFBw9anww1bMD5HycGr5yLzMnJl0/OLW5EwIdDlbgVQ7Gs3GhLGVuz4XhSbIuaTC
+	 rjm8suquWrb0jAw9zvEYUjCt0ZQOfc2On8hl4Hj2qV2DKtLC+K3eqKFN/IRnN6qmdbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=suSpurSVVvs+sI80Fl8P3vpNEooX0td2s+rFjRM0ze8=;
-	b=sCAb/s6sPK+mD1nkrNHqqwnokDAPFNthLceJB6cQZH3AcA+JpSOoJxlxWJHW1thNSw2C
-	 vKONxXHkLOaOXKBgn5BqTNZfUOoA/oeexQx7ALZQW8csUa/aIKWYjI5UQ+cy28MhSrmd4
-	 CZjTA1xVMmy8vdY16vGyHVD2nuP5ooFNnt/A2NWmXk8rsU4KU1kY2/WBW3FqAsTqFpfcr
-	 hKhbq6LPMJx/2jW5S3rl0EQ6ACobF5G6BeQ/IkBiGpZL5chwiacQvKGlBGnKn/ca/WzvC
-	 OVL1cG16Yl1U5+/bDazmpXR22mVDiDPZ1oF31SpCjKNWUYWrDoMmIrT7XuPcHEafhSA==
+	bh=b32SDCNyTYxlPvdPmN0PdA7/d+jyRiUYpapj4cBvrWU=;
+	b=j1hGoKL0moKNRgAUHeYLXpKmOr3aOLOYzgNUmdX8hH6Am/IcBBIoJDAHYfi/mMD0LFuc
+	 1JaRLNMWeFcENzZpLxGEd7rqZColqGr3kheJCH2RGIGqDzG7njwTyTb97UA06Xko56Hha
+	 l2O9YHtY840a+eutXGtIamfxu8kzXA2OJuEv9dTrQaLjahJEIMyvTpLuFxTxOgNloN3gx
+	 PDmbxXLAPnX8EoCh01uG9SQs0xlLkDzPDI7qLkyg5oTVm5NDOu+pLBInzj5pRReeACEBa
+	 9Kr7dlpZllEEmqea27CNsL6ntud7UYPEBhoFYM4LEc0YTYkstcDmhlxH4fjY35uYk7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Asm/73MI";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lmX5dCwj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 776A360718A4;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2DF860A2639;
 	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Asm/73MI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A99FA1F02824;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lmX5dCwj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27EB71F02821;
 	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239282;
-	bh=suSpurSVVvs+sI80Fl8P3vpNEooX0td2s+rFjRM0ze8=;
+	bh=b32SDCNyTYxlPvdPmN0PdA7/d+jyRiUYpapj4cBvrWU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Asm/73MIfaXeyqrv7T7QDNeQOmUGGZ5zD+yUlH9GZrb4CD+trrE9BH5X+SziGzQqd
-	 kUL5HULMXzqzgvg+Bb4+flx+os+BcF4Y66EU31plRM/nlAAKmkx3p30ZQte97rxV0a
-	 UbuSLUL7SH6tJmhwxwKfUT3M2LsdWZzxJYHLRwwFapUJoA2sUfCaCHs5ixaln/VJne
-	 KhdZq4bRPv1WRkkSDh1+kH05b0f9WQ3+BWf/9/oB7aFYhw8pZXaHnWSlhUTbYfGIMl
-	 IaH6hEc2LkkIy8QJUdeS38uZgZx7HB8SNnMTzii11h84JZ/4xEZkZdkZpkl0HrgpNX
-	 u+LxUFN4DqjqA==
-Date: Mon, 14 Dec 2026 10:07:59 +0100
+	b=lmX5dCwj/k9yk8//5mQWgXZCKpElTaN47D5C1tovPDFI4ahABLRHhadBX9TCs4buY
+	 6dcaXWbKmZRJNAu5kYyHNUcVnHNhmg25JrfxtkYyQkh6IbR/LskGIR2vv255ExmCQC
+	 bvRkxmIv/ca47qncANBsszuB48OptyakxZqic80HVwwn7PBQaJiJf5Z3fwW1Zn/07j
+	 6HIq5VdONcgwJHD6nTPtP9AKc/CL3cRq3Lr4vD6jLneWYOTT2R6BYEB3mRDe2ujiWP
+	 kgLYOIVi7jl/nf0KpVluj1rLWKrF2/hYWX9fRk6EK5PnNpSbuGIc3N/CsZfZ/zlgod
+	 TWcVhC4wpLdgw==
+Date: Mon, 14 Dec 2026 10:08:00 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-media@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Sylwester Nawrocki <s.nawrocki@samsung.com>, 
-	Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>, Jacek Anaszewski <jacek.anaszewski@gmail.com>
-Subject: Re: [PATCH] media: s5p-jpeg: manage the m2m device lifetime with
- devres
-Message-ID: <20261214-miraculous-grinning-junglefowl-daa4d1@quoll>
-References: <20261212092640.2752140-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Daniel Almeida <daniel.almeida@collabora.com>, 
+	linux-media@vger.kernel.org, stable@vger.kernel.org, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Subject: Re: [PATCH] media: visl: init bitstream state before
+ video_register_device
+Message-ID: <20261214-whimsical-macaque-of-mastery-93bb5f@quoll>
+References: <20261212073901.3135279-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -61,79 +60,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212092640.2752140-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212073901.3135279-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:26:40 +0800, Hao Jiang wrote:
-> s5p_jpeg_remove() releases the mem2mem device with v4l2_m2m_release()
-> while the interrupt handler registered by devm_request_irq() in
-> s5p_jpeg_probe() is still installed.  The devres action that removes the
-> handler runs only after ->remove() returns, so an interrupt delivered
-> between the kfree() in v4l2_m2m_release() and the end of
-> s5p_jpeg_remove() executes exynos3250_jpeg_irq() ->
-> v4l2_m2m_get_curr_priv() -> spin_lock_irqsave(&m2m_dev->job_spinlock)
-> on freed memory.  The window is only a few microseconds wide, which is
-> why the race is not observed in normal operation.
+On Sat, 12 Dec 2026 15:39:00 +0800, Yuanfu Xie wrote:
+> visl_probe() publishes /dev/videoN with video_register_device()
+> (drivers/media/test-drivers/visl/visl-core.c:479) before the bitstream
+> tracing state is initialized.  INIT_LIST_HEAD(&dev->bitstream_blobs)
+> and mutex_init(&dev->bitstream_lock) only run later in
+> visl_debugfs_init() (visl-core.c:501, drivers/media/test-drivers/visl/
+> visl-debugfs.c:20-22), which visl_probe() calls after the device node
+> is already openable by userspace: __video_register_device() sets
+> V4L2_FL_REGISTERED (drivers/media/v4l2-core/v4l2-dev.c:1111) before it
+> returns, so a concurrent open() can reach visl_open() in that window.
 > 
-> The handler stays registered for the whole of ->remove(), so any
-> interrupt that is taken on the device during that time will run it.  A
-> KASAN report obtained on Linux 7.4-rc6 is included below.
+> With CONFIG_VISL_DEBUGFS=y, the module parameter
+> bitstream_trace_frame_start set to a value >= 0 and
+> bitstream_trace_nframes >= 1 (both default off: -1 and 0), debugfs
+> mounted, and a decode job started in that window so that
+> run.dst->sequence falls into [frame_start, frame_start + nframes)
+> (visl-dec.c:641-644), visl_trace_bitstream() locks the still-zero
+> bitstream_lock and lists onto the still-zero bitstream_blobs head:
 > 
-> Fix this by putting the mem2mem device lifetime under devres: initialise it
-> with v4l2_m2m_init() before devm_request_irq() and register
-> v4l2_m2m_release() with devm_add_action_or_reset().  Devres actions are run
-> in reverse order of registration, so the interrupt handler installed
-> afterwards is removed first and v4l2_m2m_release() runs only after it.  The
-> manual v4l2_m2m_release() calls in s5p_jpeg_remove() and in the probe error
-> paths are dropped, and the m2m_init_rollback label is no longer needed;
-> devm_add_action_or_reset() also releases the mem2mem device if probe fails
-> after it has been created.
+>   mutex_lock(&ctx->dev->bitstream_lock);        (visl-debugfs.c:68)
+>   list_add_tail(&blob->list, ...);              (visl-debugfs.c:69)
 > 
-> Fixes: c781e4a565a6 ("[media] media/platform: convert drivers to use the new vb2_queue dev field")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> Trace from a v7.3 KASAN + lockdep test kernel with the unmodified visl
+> module (QEMU x86_64; the window between video_register_device() and
+> visl_debugfs_init() was held open by a test module to make the race
+> deterministic):
+> 
+>   DEBUG_LOCKS_WARN_ON(lock->magic != lock)
+>   WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xa42/0x1500, CPU#1: visl-run/87
+>   Call Trace:
+>    <TASK>
+>    visl_trace_bitstream+0x1e5/0x2f0 [visl]
+>    visl_device_run+0x8da/0x2760 [visl]
+>    v4l2_m2m_ioctl_streamon+0x9d/0xb0 [v4l2_mem2mem]
+>    __video_do_ioctl+0x317/0x650
+>    </TASK>
+>   list_add corruption. prev is NULL.
+>   kernel BUG at lib/list_debug.c:25!
+> 
+> With CONFIG_DEBUG_MUTEXES, CONFIG_DEBUG_LIST and
+> CONFIG_BUG_ON_DATA_CORRUPTION this is DEBUG_LOCKS_WARN_ON(lock->magic
+> != lock) followed by "list_add corruption. prev is NULL." (kernel BUG
+> at lib/list_debug.c).  With CONFIG_DEBUG_LIST but without
+> CONFIG_BUG_ON_DATA_CORRUPTION it is only a WARN and the list operation
+> is skipped; without CONFIG_DEBUG_LIST, __list_add() writes through the
+> NULL head pointer.
+> 
+> The same uninitialized state is also reachable without the race:
+> visl_probe() error paths after video_register_device() succeeds call
+> visl_debugfs_deinit() via visl_device_release(), which walks
+> bitstream_blobs with list_empty()/list_for_each_entry_safe().
+> 
+> Split the two initializations into a new visl_bitstream_init() and call
+> it from visl_probe() before video_register_device().  The helper is a
+> no-op static inline when CONFIG_VISL_DEBUGFS is disabled, since the two
+> fields only exist inside that #ifdef in struct visl_dev.
+> visl_debugfs_init() keeps creating the debugfs directories, otherwise
+> unchanged.
+> 
+> Fixes: 0c078e310b6d ("media: visl: add virtual stateless decoder driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on Linux 7.4-rc6 (x86-64, CONFIG_KASAN=y,
-> CONFIG_DEBUG_SHIRQ=y, CONFIG_PROVE_LOCKING=y) with this patch applied to
-> the unmodified s5p-jpeg driver; only the test environment was modified.  The
-> removal window is held open by a kretprobe in the test environment only, so
-> that the race is deterministic.  Without the patch the KASAN report below
-> appears in 4/4 runs; with this patch the window is still widened after
-> v4l2_m2m_release() and 9 fake interrupts are still injected inside it, but
-> no KASAN report and no warning appears.  Probe and unbind complete normally.
-> A reproducer is available privately on request.
 > 
-> [    9.186351] ==================================================================
-> [    9.186358] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-> [    9.186377] Read of size 1 at addr ffff88800c08da30 by task s5p_jpeg_env_ki/79
-> [    9.186433] Call Trace:
-> [    9.186439]  <IRQ>
-> [    9.186565]  __kasan_check_byte+0x3a/0x50
-> [    9.186580]  lock_acquire+0x106/0x2f0
-> [    9.186617]  _raw_spin_lock_irqsave+0x3b/0x60
-> [    9.186675]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
-> [    9.186720]  exynos3250_jpeg_irq+0xe3/0x390 [s5p_jpeg]
-> [    9.186833]  handle_simple_irq+0xda/0x100
-> [    9.186861]  irq_work_single+0x94/0x110
-> [    9.186920]  sysvec_irq_work+0x6b/0x80
-> [    9.186933]  </IRQ>
-> ...
-> [    9.187361] Allocated by task 80:
-> [    9.187415]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
-> [    9.187457]  s5p_jpeg_probe+0x206/0x8b0 [s5p_jpeg]
-> ...
-> [    9.187669] Freed by task 90:
-> [    9.187720]  kfree+0x31f/0x500
-> [    9.187731]  s5p_jpeg_remove+0x83/0x120 [s5p_jpeg]
-> [    9.187778]  unbind_store+0xac/0xb0
-> ...
-> [    9.187851] The buggy address belongs to the object at ffff88800c08d800
-> [    9.187851]  which belongs to the cache kmalloc-1k of size 1024
-> [    9.187861] The buggy address is located 560 bytes inside of
-> [    9.187861]  freed 1024-byte region [ffff88800c08d800, ffff88800c08dc00)
+> Tested on a v7.3 KASAN + lockdep test kernel (c03c1a14507d, QEMU x86_64,
+> no hardware: visl registers its own platform device), with
+> CONFIG_DEBUG_MUTEXES, CONFIG_DEBUG_LIST and CONFIG_BUG_ON_DATA_CORRUPTION
+> all enabled. With the unmodified visl module and
+> bitstream_trace_frame_start=0, bitstream_trace_nframes=1, an M2M decode
+> started in the window between video_register_device() and
+> visl_debugfs_init() hits DEBUG_LOCKS_WARN_ON(lock->magic != lock)
+> followed by kernel BUG at lib/list_debug.c:25 in visl_trace_bitstream()
+> (4/4 runs). With only this change applied to the same setup, the same
+> test completes cleanly with no warnings (1/1 run with this patch; 1/1
+> with an earlier equivalent revision of it), and CONFIG_VISL_DEBUGFS=n
+> builds with the patch. Tested on master b83b037f934ea2bca only by
+> git am and checkpatch --strict (no full build there). A reproducer is
+> available privately on request.
+>  drivers/media/test-drivers/visl/visl-core.c    | 2 ++
+>  drivers/media/test-drivers/visl/visl-debugfs.c | 8 ++++++--
+>  drivers/media/test-drivers/visl/visl-debugfs.h | 2 ++
+>  3 files changed, 10 insertions(+), 2 deletions(-)
 > 
->  drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c | 32 ++++++++++++++++++--------------
->  1 file changed, 18 insertions(+), 14 deletions(-)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
