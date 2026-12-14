@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239275;
-	b=XaFI9CGJJwnkydhbxdtdRmJslvnumROxNymH+YoRSQuLUQW2PhxSeuRn3Ono8DKc1WNW
-	 8/OKeNVjc1mLe83gBLvBEJNPTwO7+IO7up6fuKifNWrabv+sEGa84luj05t27FdN9ASqr
-	 Bhj0Y2g3z5HYVDov/UwjQJukNal8WJSkKpAmAteAqXEBBZzIM9zzqBl6w0V1ob981dRZ0
-	 9bvZ+jYjSKUULEPZ8OBU11rcfhMxvaUUujy/rJPY4Q8gcypPFKH2PUXrpW0wH4QN/WhgV
-	 YI7oifs9cpV3adJkscHt45vMutHsK6hYvFRepCXbBUAjznKTmRCa5o68vnL+bvNKIZQ==
+	t=1797239286;
+	b=pHwoV4KHOrJRXKza4o5iczfVOllqe+iJJ5cI7metotysw7Ic6okDXvA3J0IfzaK7UD0D
+	 KlkI0B7QnkMYkStq3jlfBfxNMZF+6y5+D3tjdY9r0HGFWR84N1CV7p35XoHqZE6iUXuyC
+	 SBJHM0b0ayd8x0LxhP2HyiH7i3saDKYGr+scMUcLd/jr52ZoFBJ5kOM55RAIhJq/lWyxa
+	 Nsu2Cjs5Yi8lXaN9L5ReaufgLQqUcaYj83iEiEb7ODD8NV0KqAUID8E8pxbqXqYQj7QZi
+	 CJ8UnpBlGf7RwsXq81HIWjMn5OjfPluvIH5nQLx2fX//sEvvc0RhlBOLKNQzuH3s9yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239286;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fT+ik6os6vshrYwRypElw6sh/+s/Mv/7++5Zwm7INKQ=;
-	b=eyQJZcpSM4AuwDPJYyukLCFEV/J8sA5r9ISsSLucUX1gGRpflgClsv3JAefD4ljcrl4W
-	 6gdyz1m0jHGGDI1UXii9r3ZhadUq6SVr5+4/ZzhSnEpvfPthSLcoL9YqTGzSwB9NXLtLv
-	 m6EHpwJK6nINAFxkxFERiSmUwRTYyqGEXeY1T5uCFykHUkX+VuZROjWdfXePSQts9oSQz
-	 YmaPuGOYK/3KCYM1Iqrqlc2/iGfkXYStMYpgoJd9avs2VuYhjwAJn2W6ikkKuhGReWHma
-	 LzuwxT0g0u2uTEky1mxWi6PljnctLcCjdLTWhEBYR0MyXAfIP4CbcXnZRclgWJ8m7fA==
+	bh=nspKETLi6y9izS2/hdQGwJtX7cqb2b3+jPduXLI0jZ4=;
+	b=WT2MSFab8nUWuNMWKZNBzOYbIGEvJIrmSaR9Bzmqk0aPB0eTcrl759xQvfR8LDj5v1uS
+	 Ig9MR56m6WX9Yc8PO/cFtmyfdWHiILi7dhHbiwH8EZF4+N2LdSO3ghHdNtn7q6WLr1r4a
+	 hDgB5MEQ8V+dZlj0um6Pm6TAdvTzP/GoFcG2IW2UhoskTa6YstKElJQHwnGQixSvkOBi7
+	 n0IYpI/liEosENnK64M2Oj4LdFza5Dpc7Jvh7/DsFBZTkeXOhq37/sGjB4XZdBvUJH78Z
+	 LQDrxuJnwGN52AyGq2I/1hKELkQPd/D3PLz/pjiKw0yxLDjm0fmbzyJtUeQc5JzqBww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3Xqae+U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jStONzOb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDEF8606B58E;
-	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B9506074AA8
+	for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3Xqae+U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B2E01F01D63;
-	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jStONzOb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BD811F01571;
+	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239275;
-	bh=fT+ik6os6vshrYwRypElw6sh/+s/Mv/7++5Zwm7INKQ=;
+	s=k20260515; t=1797239286;
+	bh=nspKETLi6y9izS2/hdQGwJtX7cqb2b3+jPduXLI0jZ4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=M3Xqae+UhTs6gUahVi0E/QYb8FUaPlN2FC+9F+7Rt6DpvFX5dbHS0u/UFJfr3Qxo0
-	 Aead05CkzDRXgQj/Ag3R1VcT8Wj3MidqVABEYwQgElOgTGC9PscMO4jiyRu39QDBJT
-	 3I2nqmDxugtBVAeLQCn5rogY5f6nRJD4sVV7l1HQnLKy7MIJJDHq6z1pWrJhA2h4SG
-	 Yl+sX3OKXjfTvBLTUY3m74A8upRSqWYpnLLzfneTjXT8saTe2Ol8UNEe5JBXTNGK6f
-	 rOnWoaroRDNC0wfo4bc88OydqV/8BlwYMf8Tx1dx6xxVovJ8hkxTnFFvnxDSqEKfZG
-	 Yq5wvurCZKIoQ==
-Date: Mon, 14 Dec 2026 10:07:53 +0100
+	b=jStONzOb+qYsgYPmWYgSYAVuqUA0SioigUncOeeKnNYecuM8Qfdl32TYS4BGOI7aQ
+	 +KjtoJG1f3JDiTjk648RkSsD9zWB3WGwzIIlRJz14sYb1zBzwplA7tiLDdbdOIR/ri
+	 e8vpgiDvRqbaXNiFPpUC22gnXeuzSYZl8HEZ94bZdJZ7rvSaD1tueggdzUDKmu4EBu
+	 10V/z9OePQUyVVSIp7ltnDfpgIloWPda/gQLiNuButl656eUKYyDhu3eg2GdUnhK7J
+	 C3apHW1L2Xkg89l01z97J9zEIeKZGhf+VEr0UJbJZLo4kaqLsGDgtZ7SsORxRcdsk6
+	 vlmrOp7Rn/QNw==
+Date: Mon, 14 Dec 2026 10:08:03 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
-	Magnus Damm <magnus.damm@gmail.com>, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
-	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
-	Geert Uytterhoeven <geert+renesas@glider.be>, Mauro Carvalho Chehab <mchehab@kernel.org>
-Subject: Re: [PATCH v2] media: rcar-isp: manage the RPP lifetime with devres
-Message-ID: <20261214-inquisitive-independent-manticore-f64712@quoll>
-References: <20261211173654.GD2981378@ragnatech.se>
- <20261212100757.2779447-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: mchehab@kernel.org, mkaricheri@gmail.com, linux-media@vger.kernel.org, 
+	hvaibhav@ti.com, hverkuil@kernel.org
+Subject: Re: [PATCH] media: omap_vout: set drvdata before registering the
+ video device
+Message-ID: <20261214-influential-nuthatch-of-progress-e6d4b8@quoll>
+References: <20261211152120.1712166-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -61,95 +59,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212100757.2779447-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261211152120.1712166-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 18:07:57 +0800, Hao Jiang wrote:
-> risp_remove() destroys the ISP core while its interrupt handler is still
-> registered.  risp_core_probe_resources() requests risp_core_irq() for the
-> "core" interrupt with devm_request_irq() and IRQF_SHARED, so the action
-> stays live until devres_release_all() runs after risp_remove() returns.
-> risp_remove() first calls risp_core_remove(), which frees struct rppx1
-> through rppx1_destroy(), while risp_core_irq() passes core->rpp to
-> rppx1_interrupt() without checking it.  An interrupt delivered in that
-> window, from another device sharing the IRQ line or from the
-> CONFIG_DEBUG_SHIRQ call in free_irq(), runs rppx1_interrupt() on the
-> freed object.
+On Fri, 11 Dec 2026 23:21:19 +0800, Yuanfu Xie wrote:
+> omap_vout_create_video_devices() calls video_set_drvdata(vfd, vout)
+> only after video_register_device() has returned.  video_register_device()
+> publishes /dev/videoN to userspace before it returns: it adds the
+> character device and registers the device, and by the time it releases
+> videodev_lock the node is fully usable.  A userspace task that opens the
+> new node and issues VIDIOC_QUERYCAP in that window reaches
+> vidioc_querycap(), which does video_drvdata(file) and dereferences the
+> result without a check.  Because the drvdata is not yet set,
+> video_drvdata() returns NULL and the driver dereferences vout->vfd,
+> crashing the kernel with a NULL pointer dereference.
 > 
-> Manage the RPP lifetime with devres instead of freeing the devm IRQ by
-> hand: create core->rpp before requesting the IRQ, register rppx1_destroy()
-> and put_device() with devm_add_action_or_reset(), then request the IRQ
-> last.  Devres actions run in reverse order, so free_irq() runs before
-> rppx1_destroy() and the handler cannot reach the freed RPP.  The manual
-> rppx1_destroy()/put_device() calls in risp_core_remove() and in the probe
-> error paths are dropped; devm_add_action_or_reset() also releases them if
-> probe fails after they have been set up.  The -ENODEV paths for devices
-> without an ISP core return before any devres action or IRQ is registered.
+> Move video_set_drvdata(vfd, vout) in front of video_register_device().
+> The assignment only depends on vout and vfd, both of which are already
+> available at that point, and on the error path the video device is
+> released with video_device_release(), so no stale drvdata is left
+> behind.
 > 
-> Fixes: af1ffd628adf ("media: rcar-isp: Add Renesas R-Car Image Signal Processor driver")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> Seen on Linux 7.3.0 with KASAN on the unmodified driver, while a test
+> held probe inside video_register_device() and another task opened the
+> freshly published node and issued VIDIOC_QUERYCAP:
+> 
+>  BUG: KASAN: null-ptr-deref in vidioc_querycap+0x46/0xa0 [omap_vout]
+>  Read of size 8 at addr 0000000000000028 by task vidcap/85
+> 
+>  Call Trace:
+>   <TASK>
+>   kasan_report+0x96/0xd0
+>   ? vidioc_querycap+0x46/0xa0 [omap_vout]
+>   vidioc_querycap+0x46/0xa0 [omap_vout]
+>   v4l_querycap+0xf2/0x230
+>   __video_do_ioctl+0x317/0x650
+>   video_usercopy+0x3a2/0xa00
+>   v4l2_ioctl+0xd6/0xf0
+>   __x64_sys_ioctl+0xc6/0x110
+>   </TASK>
+> 
+> Fixes: 5c7ab6348e7b ("V4L/DVB: V4L2: Add support for OMAP2/3 V4L2 display driver on top of DSS2")
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Changes in v2:
-> - Keep devm_request_irq() and manage the RPP lifetime with devres instead
->   of calling devm_free_irq() manually: rppx1_create() now runs before the
->   IRQ is requested and rppx1_destroy()/put_device() are registered with
->   devm_add_action_or_reset(), so the IRQ action is released before the RPP.
-> - Drop the manual rppx1_destroy()/put_device() calls from
->   risp_core_remove() and the probe error paths.
 > 
-> On the review questions:
-> - No interrupt was injected: the report is triggered on a plain rmmod by
->   CONFIG_DEBUG_SHIRQ invoking the shared handler during free_irq().
->   Because the IRQ is registered with IRQF_SHARED, masking the ISP hardware
->   interrupt cannot stop another device on the shared line (or DEBUG_SHIRQ)
->   from invoking risp_core_irq(), and disable_irq() would mask the line for
->   other devices as well.
-> - The goal is not to remove devm_ for interrupts; the issue was mixing a
->   devm-managed IRQ with manual teardown of core->rpp.  v2 keeps
->   devm_request_irq() and moves the RPP cleanup into devres so the lifetime
->   order is handled automatically.
+>  drivers/media/platform/ti/omap/omap_vout.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> Test notes:
-> - QEMU, Linux 7.4.0-rc6, CONFIG_KASAN=y and CONFIG_DEBUG_SHIRQ=y, with a
->   fake R-Car ISP platform device and the unmodified rcar-isp driver.
-> - The report is reproduced by a plain rmmod: when free_irq() releases the
->   IRQF_SHARED action, the IRQ core invokes the handler once more, after
->   risp_core_remove() has freed core->rpp.  No interrupt is injected.
-> - Without the patch the report appears in 3 of 3 runs.  With this version
->   no KASAN report and no warning appears in 2 of 2 runs; unbind completes
->   and the module unloads normally.
-> - The probe error paths and the -ENODEV path for devices without an ISP
->   core have been reviewed; those return before any devres action or IRQ is
->   registered.
-> 
-> [   10.940934] BUG: KASAN: slab-use-after-free in rppx1_interrupt+0x1e/0xf0 [dct_rpp_x1]
-> [   10.940952] Read of size 8 at addr ffff88800c52a008 by task rmmod/91
-> [   10.940961] CPU: 0 UID: 0 PID: 91 Comm: rmmod Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
-> [   10.940974] Call Trace:
-> [   10.940977]  <TASK>
-> [   10.941048]  rppx1_interrupt+0x1e/0xf0 [dct_rpp_x1]
-> [   10.941060]  risp_core_irq+0xf4/0x260 [rcar_isp]
-> [   10.941102]  free_irq+0x34b/0x4c0
-> [   10.941109]  release_nodes+0x55/0x90
-> [   10.941116]  devres_release_all+0xe7/0x130
-> [   10.941141]  device_release_driver_internal+0x255/0x2e0
-> 
-> [   10.941240] Allocated by task 82:
-> [   10.941253]  __kmalloc_cache_noprof+0x235/0x5e0
-> [   10.941258]  rppx1_create+0x31/0x690 [dct_rpp_x1]
-> [   10.941269]  risp_core_probe+0x2d8/0x590 [rcar_isp]
-> [   10.941276]  risp_probe+0x4c4/0x590 [rcar_isp]
-> 
-> [   10.941362] Freed by task 91:
-> [   10.941378]  kfree+0x31f/0x500
-> [   10.941381]  risp_core_remove+0x93/0xc0 [rcar_isp]
-> [   10.941388]  risp_remove+0x32/0x70 [rcar_isp]
-> [   10.941418]  which belongs to the cache kmalloc-2k of size 2048
-> [   10.941421]  freed 2048-byte region [ffff88800c52a000, ffff88800c52a800)
-> 
->  drivers/media/platform/renesas/rcar-isp/core.c |   54 ++++++++++++++++--------
->  1 file changed, 35 insertions(+), 19 deletions(-)
+> Tested on the shared forensic kernel (Linux 7.3, KASAN + LOCKDEP) with
+> the driver built as an out-of-tree x86_64 module.  Probe was driven by
+> a stub module registering a fake omap_vout platform device; further
+> stub modules supplied the missing OMAP DSS symbols, and a kretprobe on
+> __video_register_device() held the probe thread for 3000 ms to widen
+> the window; the natural window was not tried.  With the unpatched
+> module, a second task opening /dev/video0 and issuing VIDIOC_QUERYCAP
+> inside the window hit "BUG: KASAN: null-ptr-deref in
+> vidioc_querycap+0x46/0xa0 [omap_vout]" on 3 of 3 runs; with the patched
+> module the same trigger completed inside the window with no report
+> (one negative-control run).  Applied to the local master snapshot
+> b83b037f934ea2bc (2026-12-08) with git am; checkpatch --strict reports
+> no issues apart from the missing Signed-off-by.
 > 
 
 You sent multiple independent patches, to multiple independent
