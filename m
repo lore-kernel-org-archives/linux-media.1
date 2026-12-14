@@ -1,59 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797224309;
-	b=bfzHYmE86BQenY/4Uuq7CYBuTNu7Qt5H4ByBbqvbF8ofbyxe9Bs+VuQ/ECFrmYPwZ6gP
-	 mBYtQQqcC13CQEH398GwblK3yBKg+9VqQtoh1gRixBP4D1PBdrl/yZTyYqSqvDrhHMH5e
-	 V5eyTCFiRtI23Zj9N1ol0cbeIwGUVYLKxRyAsb274ZNQPEWn4lxwLaI5Nybz/1egsshOU
-	 QupeIq3JrzanY6WTZNHhakMEW0HVrgY/OUw/xsaMKZ5fgGgoL86u2yT3nZ4GkbXbbp3j0
-	 K6btTYOaMmrIcTLDIG3Vww0/CnOadLX0F0S0rlQCipPx8AyALUfLpmneckbedn32xfA==
+	t=1797228771;
+	b=bFc23yNHE/NY97UXyVUnZ7HOBpbbEAn1Y52BI32uw7+9ot8bVVKy1VH848ecNiICxNTS
+	 M2RKk1PmnAYZKgkFp1bRLZGORd5yF+FZXm3MwhEG+3krIPSeXU5KOk0DWnCN2RjJ21KWf
+	 LWZNXWt9A9v5okgfYIP6Tbu1BtXuvKoKj7KZrbT03e1CInAQCTiLga25uZxXF5Uve6Yaj
+	 URTb+FcmlwISW1do5SqHNVoc1PVCPHKPt2Gu+XM+xoDkGyc5CHqQpOlhaizULIkIt8TIR
+	 voXMhx63glbXqpfTkCXQMsJfQkTjRJqX2aVjyeHXPhUhwEc6h7xfwYfraZtYA5plIiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797224309;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=PB9uJNoJJwsQFBUK+eyoxftdVMybQznw9ZTXwqmkAw4=;
-	b=NqPh8j8TaMJg6Dul953314I8ALwdIFBKYnCe4coCaYmFtTMM5mUFt5UTxS8RnrpwAKGN
-	 4yOIZhWD+XgzqPxGS6ISEy9gYOiaC+q4mTipX1iPBIu47g7Wx45nIuSwSVCiRmUUAwXZh
-	 wGrRgtYtRkMY2OYeL91kfvSIK0veDM/gnPjmhuN7duuS63o7WjCYSzsG3IJJhJbbPOeOP
-	 SoPViPV/abbPDFHQRliLktXnPK2z5Udzo8kcQbp/kr8YpQYxFyQL+V+cn5Gr+8lF3jbJu
-	 ivtuTXkOFlDRXOlULvClfDaWO020huydsR1Vk+E7xksWk+SM+7Mzf+kPkk9PCg54YAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797228771;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=nKpMP4JXghbdIxjggf1d7sT8wYgZDHGvs+e4axT7cd4=;
+	b=mcNA6ReHjlZI6CKKdPzUEdS/5ijdzlhoTsoIGnYEV8bdlccLEjtjAGz8rAzd4bk/9MJs
+	 7xwmuTX1GYcuOT24gRrpTgBRH+688QlrIoGr+5/TEDJ5gG8mOm1QCRSJLwZfvDIVQV9bC
+	 wLmabGMBL30NWz5MJDYGiwV0kislJ8s2Az0e1UXiGJcDuYQ5PcYeaOOk8e2APmCvD0I0e
+	 hvrNLO19wtTI76qxp1Igwdguyi8nyufeE+MbGs59QOUqY6sbceMIwU15ereOJxDWxpjtq
+	 Xvu/l3BB/Y2dlwx58fsCQRpcJSXg+BO5Clm3hWy0ugTCKqV2f13Pm+wLoY/anWs9L7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FSv9bXrE;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=Vizi50TM;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49E48606A31D
-	for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 04:58:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49E48606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEEF0606A327
+	for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 06:12:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEEF0606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FSv9bXrE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=PB9uJNoJJwsQFBUK+eyoxftdVMybQznw9ZTXwqmkAw4=;
-	b=FSv9bXrE/paH/nNTtmqKMVBPIucdD7alqhbdQZlDHrBSngU3MdCKUEqAJhiM9p
-	T6jSBjLF2UZj7iUE3Z0T7PMW6nYcor6Toozz22PV/toDaSuxWYPYsCt3PnCjM6DA
-	+a0MFfqgSeacfqfvW8yYwWcdEtpRTYQ7ofcDJRNoSbP64=
-From: Yi Lu <cod2643377464@163.com>
-To: Patchwork Integration <patchwork@media-ci.org>,
- Linux Media CI <media-ci@linuxtv.org>
-Cc: Daniel Scally <dan.scally@ideasonboard.com>,
- Sakari Ailus <sakari.ailus@linux.intel.com>, linux-media@vger.kernel.org,
- Yi Lu <amatri@whu.edu.cn>, Jing Chen <chenjing@whu.edu.cn>,
- Cong Wu <cnacwu@whu.edu.cn>, Ruichao Liang <ruichao.liang@ntu.edu.sg>
-Subject: Re: media: i2c: dw9719: Disable regulator when power-up fails
-Date: Mon, 14 Dec 2026 12:57:43 +0800
-Message-ID: <179722426326.29896.13204682152007141911@163.com>
-In-Reply-To: <6b1ea036.def8e1cc.1c8ba1.dc26@mx.google.com>
-References: <20261213074710.437-1-cod2643377464@163.com>
- <6b1ea036.def8e1cc.1c8ba1.dc26@mx.google.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=Vizi50TM
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id C0ECB40E015B;
+	Mon, 14 Dec 2026 06:12:47 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id 3DQRhQz-ZyYi; Mon, 14 Dec 2026 06:12:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797228764; bh=nKpMP4JXghbdIxjggf1d7sT8wYgZDHGvs+e4axT7cd4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Vizi50TMgvAZzQr3SWR/C6fFBC5oG/M3lykby7VhfItOErKmPVpEc0hBuGkddT2DM
+	 JKiTCa+5NRw6BQXqFO5JXjaWm6WGfyz2kFhztiPDXfL6TSB0hdlm3CSjJ7JhHx9skg
+	 Wm5JJyz/o90EhDpekWDYedG5oe5e4dMa+W8lQxZeE9IrD4x+r2F8vuvAjwpYG7lron
+	 XQJPmAHJ+r8PznV1wFcAU/f9OHDyeUxx0XJmpMs7kxTwD7PkM2irl3LQd80O71iDsb
+	 afIgaof0pmCbFG0O2aUjbmcmkSIs+ywmSSC1j8DOOUxxAm4N+Q2ff3Tul9EYIcAdR/
+	 YH7XvE0rJDX2jUX5qTi7wjKSwvcVyqjpiuq/dhWsRIMA0yxL2H59t3e67bBEdeCrmd
+	 uCkNpQ8YSWuML6cQiuuYIeR/qmurWsKV3K7dly7U5isf7FNiy4g/Vco0II+DKpEJOM
+	 I4FHhk//6Asz00xUmVf7EmkvytMQaL/ftqFoLbYhKR6BF/tsqEoRiSq6y1OZjyTKWb
+	 qedZTxiR62yja8XQ9r2PzvOXdsOHmfIEHPuC0voCNQVdT/BBh694BwW4o3ZjKhhY37
+	 Yv3+nh3ILU6NsUf7vi0dUJDUuBpXjJ0aaeU+AZmdMJbIvVm0JSGAtUYwxpr8sFPKRM
+	 NsNevc6xnqZnwvf8Oaqo70KQ=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 2134F40E00B8;
+	Mon, 14 Dec 2026 06:12:01 +0000 (UTC)
+Date: Sun, 13 Dec 2026 22:11:58 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <20261214061158.GAax-IripWzjPJIycu@fat_crate.local>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-8-aneesh.kumar@kernel.org>
+ <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+ <yq5a1p7qud3z.fsf@kernel.org>
+ <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+ <yq5acxr5ra33.fsf@kernel.org>
+ <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
+ <yq5azeu9e7jt.fsf@kernel.org>
+ <20261213221307.GKax8YczYovPlxZEIw@fat_crate.local>
+ <yq5ase00344m.fsf@kernel.org>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -63,42 +117,44 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:QCgvCgC3_7NHdx9rm6WxLg--.27991S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Kw45Kr18JFy7Kw47CF4fAFb_yoW8Gr43pF
-	Wqqrn8JFWqyFZ7urZ8X34agF4YyFWDWF12qrWvqryxZ3W8KFn5Jr9YgrsxZa9xZr9Y9a42
-	yFsFkFy2y3WDZ37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UB89_UUUUU=
-X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC0QmSgGsfd0kBfAAA39
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <yq5ase00344m.fsf@kernel.org>
 
-On Sun, Dec 13, 2026 at 05:40:06AM -0800, Patchwork Integration wrote:
-> # Test checkpatch:./0001-media-i2c-dw9719-Disable-regulator-when-power-up-fai.patch checkpatch
-> WARNING: Reported-by: should be immediately followed by Closes: or Link: with a URL to the report
-> #27:
-> Reported-by: Jing Chen <chenjing@whu.edu.cn>
-> Reported-by: Cong Wu <cnacwu@whu.edu.cn>
->
-> WARNING: Reported-by: should be immediately followed by Closes: or Link: with a URL to the report
-> #28:
-> Reported-by: Cong Wu <cnacwu@whu.edu.cn>
-> Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
->
-> WARNING: Reported-by: should be immediately followed by Closes: or Link: with a URL to the report
-> #29:
-> Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
-> Signed-off-by: Yi Lu <amatri@whu.edu.cn>
+On Mon, Dec 14, 2026 at 09:28:17AM +0530, Aneesh Kumar K.V wrote:
+> I took another look at the arch/x86 callers and identified additional
+> users that do not need zeroing. I am updating the series to preserve
+> their existing behavior by switching them to the x86-only
+> set_memory_decrypted_nozero() helper.
 
-Hi Media CI team,
+I think your whole API design is backwards.
 
-This bug was found during an internal static code audit within our
-research group and was not reported on a public bug tracker, so there
-is no public URL available for a Closes: or Link: tag (per the
-exception in Documentation/process/submitting-patches.rst: "The tag
-should be followed by a Closes: tag pointing to the report, unless the
-report is not available on the web").
+The function is called set_memory_decrypted() and not
+set_memory_decrypted_and_clear_memory().
 
-All other CI build, smatch, sparse, coccinelle, ABI, and media style
-checks passed, so no v2 code change is needed.
+If you want to have a function which does both, then you should call it
+something like:
 
-Best regards,
-Yi Lu
+cc_decrypt_memory()
 
+or so, which does
+
+	set_memory_decrypted()
+	memset()
+
+and not redefine existing interfaces, like I've been trying to explain for
+a while now.
+
+Then you can switch users who absolutely want to clear decrypted memory to it
+and leave the rest untouched.
+
+But I'll take a look at the whole set applied to get a better idea of what
+you're trying to do.
+
+Thx.
+
+-- 
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
