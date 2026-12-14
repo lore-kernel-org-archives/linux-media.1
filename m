@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239276;
-	b=FNu/eKzIiFZQhfMkEDEhyAIVgWNymx4CYjBXjPTwLO1BDOGXgLvXacBiqDf1joTl+Lrg
-	 vDp4wf/0U+k5+js4762llWXknV83VvpRfUCDYXvTgn1Ja0QlI/8c8SishX6RHpDl3sEZ5
-	 KpH9oDlwv94f94VXOJtQsWlpcZNeOXCoOqrt7Z16DlSPtJsSaeUjjfDzPX+7btT9h0cXE
-	 bfUw/o1/ZZdIFnrlfppp4ZzdDVpb7+gVRrkMmwrzpBub1BGlJ6vlZUHuOh2nMQ9lQBQ3n
-	 TnL3TQrh5T6OTrsZoxF3d45aRgkyuFxxliAjcFdhkGLXV5C3JdbxiJ73IXjFfYPjTgQ==
+	t=1797239279;
+	b=QK3YbgvCOaPvG7lx45cT5cntbOSAue2ijvpm+ogHfoTJq0V9zWg0MOlzt/Eg3v28SHI6
+	 h02Q1UkWEjGPw359I26VVaZZp3xqAdpiJ3L+NV9gozXx5tLRHxpAcCtclWtbbIt/U6Sc4
+	 uBTPRntc1iJAxRu5tdQ+Fw6DkhMN/TtyeXWyFLugUT69h0wVCHb/ij07Xask93Z+Subu/
+	 ACyxWf8D7Oo3+gyyLLrmGkXcE3MALmEvQf4f/NPj8prX6lwTSc/0HvpkSSd9hqCD8sgTr
+	 sKu5Ar8fNhMhDruWUimZIsQrH4DFyoed+Sdz2p50X38A1IKfGWScA8zUDhOlJoMnRxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239276;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239279;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=RyQIrOxEpRh++zRaGtENMsh0gbv4QQrnpUNO9JVun7Q=;
-	b=JXgpzXI0kddofHIcCOID3jQw+n9L4CFS1BNAOqzAb9+2kmNUezLDWKL/F3zr1GyEGz0s
-	 QBjMDbpU5UXkk4RKLt4uiRRAMdx/UChemFGZapTpp1Xtin+B+GcAY5Pm0rqazh6TeQKHK
-	 Q6nVgq9dew7seAJQVx2z4bR53F6IPfGYqcPUQDP/tS7KtkVCOLAuMfOCLdFEKBDm5ULmi
-	 J1aJpVJiiA4peHMPxCvNFYP5Q+F9/sSvM+/5z2ftCHGDTg4hZ+8KxFdXGNQeeIefKQlMV
-	 oa1L1D431FCJUfxgLSBoFaOrNwqxaVbA8CeC5Ce06xlyO83mmujIzTSD3NTeK/0S7Fw==
+	bh=YB9FdANBX9T4k9geC7jZsVYCfkbA8Csx9rL63In84DQ=;
+	b=QKLLi/Ii/F+BiKV0MBIBukrrSfRp9vhCbCI/23WPQ/vlgTEfEtS1XvD08+ZavQEJbHHC
+	 h7DCfyRHoCNI0+CihSxaqu0gmkNqUGE1+VoqcXUpy1MyeH7oihnctktQWyGphcJ393RS5
+	 gD6NcTFz8X6BH8L0KXUsTkctp/zAvlqRMaJaOFKGreO4AZ2ASE3AcKvp3U8l5ZpQdP5tp
+	 /DZyEQn3K+CbFCgm0tC0J8mHW0A+NyJF/DHjot+xtASCyhAiSrdgF0TjDAiv452e8Pg/Z
+	 yfUXgE5FuzOW3SONgvHhcRtgSR7JimEjKDCwT5wKQy5HwzavEGbDB3UqvjBmz6aIn9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SHtyImuc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3SG8Mz2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 543B6606B596;
-	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16808606DDAD;
+	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SHtyImuc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 908791F01D5F;
-	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3SG8Mz2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ABC71F01823;
+	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239276;
-	bh=RyQIrOxEpRh++zRaGtENMsh0gbv4QQrnpUNO9JVun7Q=;
+	s=k20260515; t=1797239278;
+	bh=YB9FdANBX9T4k9geC7jZsVYCfkbA8Csx9rL63In84DQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SHtyImuc1q2GfBhAzhwIC364EuiObi6837+JJAJXU9w4iWRI0vPNuoNY804NvMCHA
-	 wOZcU/qhU1qFYNqVCx3ErzL0d8EcN5PJBfpMIfvVXsVHJzKBIg+LskxqxqxAzGiSF3
-	 kOy45TaYX/dT1AN/VEWkzwwfoiU6mriVEz12NXYE433dXwD0WXri8TeS7i/U6wymBa
-	 gWGH9zb5m0Hr3/dIMgAzXzt8zMBpd09uT5xsmdgpxJJ9+d5q15SDyKXZrFNaKR8Thf
-	 4KKPR5zW1ujfjKL97PVFVl6+n8SLLCHwzFksr5+nxNsTsIfm2n76qOeIA0lgo5uHdI
-	 VaSXR3xHAYtnw==
-Date: Mon, 14 Dec 2026 10:07:53 +0100
+	b=P3SG8Mz2JRyl7HC0+KnzsyeOeUH60ufgkTT5KQlJgqUD4Fri3l4JnkpdXO5lNy1tX
+	 Y5PB7GqO0LKAE3mN60RfYmaoxg/vOJzGr53QuRQzAbULxRVHDzyeJ7f7UkOKQ0d2Gr
+	 liGVfhYrsgvkeITFVVRlyl+UN2QArHHTmedE1nBGFcFT+HyXVGMTxpn1E5+R+h+L5L
+	 d/opV/Enx2b8zEQcm2kWk0OrxC6Xy0v4cd8vOihEsorLIxIp1Z47U3nUGcqHF5UIQa
+	 s0I+xsFTP1dhPe0k+u13DMDEBFMzSNhvV/dmSVDwPK6aX01M5+z1qmgE4OxVpi1GM/
+	 hRhqOBFHp+PwQ==
+Date: Mon, 14 Dec 2026 10:07:56 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
-	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, stable@vger.kernel.org, 
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH v2] media: qcom: camss: set vdev drvdata before
- video_register_device()
-Message-ID: <20261214-psychedelic-daffy-pigeon-b1f3cf@quoll>
-References: <20261213-b103-v2-v2-1-e7f26aee4d2a@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, 
+	Daniel Scally <dan.scally@ideasonboard.com>, Jacopo Mondi <jacopo.mondi@ideasonboard.com>, 
+	linux-media@vger.kernel.org, stable@vger.kernel.org, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Subject: Re: [PATCH 0/2] media: mali-c55: assign the back-pointer before
+ publishing the video nodes
+Message-ID: <20261214-enigmatic-swinging-turtle-6de1ac@quoll>
+References: <20261212144843.3796806-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -61,23 +61,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261213-b103-v2-v2-1-e7f26aee4d2a@stu.pku.edu.cn>
+In-Reply-To: <20261212144843.3796806-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sun, 13 Dec 2026 16:21:08 +0800, Yuanfu Xie wrote:
-> video_register_device() makes the video node usable before
-> video_set_drvdata() runs.  A user with access to the video device can
-> trigger this during probe, causing a NULL video_drvdata() dereference.
-> Set the driver data before registering the device.
+On Sat, 12 Dec 2026 22:48:39 +0800, Yuanfu Xie wrote:
+> mali_c55_register_params() and mali_c55_register_stats() both publish a
+> video node with video_register_device() before storing the back-pointer
+> to struct mali_c55 in the node's private structure.  The character
+> device and its sysfs node become visible inside video_register_device(),
+> so a user that opens the new node in that window reaches buffer-prepare
+> or stream-on code paths that dereference the still-NULL pointer.
 > 
-> Fixes: 0ac2586c410f ("media: camss: Add files which handle the video device nodes")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> Fix the probe ordering so video_set_drvdata() runs before the video node is registered.
-> ---
->  drivers/media/platform/qcom/camss/camss-video.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> The two fixes are independent one-liners that move the assignment ahead
+> of the registration; they are sent together because they touch the same
+> probe path and share the maintainers.
+> 
+> Both were reproduced with KASAN+LOCKDEP debug kernels and
+> kprobe-widened windows: patch 1 on the shared v7.3 evidence kernel
+> (clk/reset stubs), patch 2 on a v7.4-rc6 debug kernel because the v7.3
+> tree lacks CONFIG_COMMON_CLK.  Reproducers are available on request.
+> 
+> Thanks,
+> Yuanfu Xie
+> yuanfuxie@stu.pku.edu.cn
+> 
 > 
 
 You sent multiple independent patches, to multiple independent
