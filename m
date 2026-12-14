@@ -1,55 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797231710;
-	b=zuOShSy83QnjNU6rPsdtN4snDzzPmL34jFZXHc+5Jmi5jziL/B6tyx2ijrqgFecGOt68
-	 shefmy8TkSf0ArUy6Q9H0Ma45ieAZBOES690BfH95Ie4dmSgPMFhPLD/WBydnRlyMHGik
-	 naeym6o0nu0CALawNqjLxo7U/Wfg1B3kvDP0bdd2QkEy2QdOdrir3kStP2A2dSwehzwMl
-	 BdV2LjEjkIHxIZMgH1qV8v8yknB1oWZuxgKHftR9g2fXRmIcyzqF1+w85yeOSPZq9vmDn
-	 6sUozm67F7A/qwSlrkU8M4CTFxYoIkdJxmYUfWc3JD3kZxnK0ORiza0WytOVW68790Q==
+	t=1797235065;
+	b=T0hBpBftgGN/pxhgX7kcYtsXfX0QR6xDGsQG0t2EEMneUTnqK3GRAwqftRXCXAjPZq/F
+	 4rVIFonevMR6Q+yj44JV1Kzvgrd7j3g2u/THDKzjT6oZZVIA7RmrXhizDOrrm10St+7aK
+	 PiKzf/iUEHSMgpm8vr/Miy703m0RvG+e6bc4oE/bn0knr1lo0OBAsDsX2L23uadXtz68v
+	 onMWJAL/PN4Gb2cR66BtoXu6lqP6/v0aztRI9lymFiw+59t+IdoEhxuwcue1M+c1A+Hs3
+	 kelfFiXKopP88+pTpXl3Ga9Hwww8kLswI+X+aimQdaBfg+OiWTWlGLisfcEMrERPsJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797231710;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Ruvt835GXZFebhWunEMcIs6w4+qkOBujkXBK+B2x1NI=;
-	b=O3lxz6UECWG/qhVHWOaWaWkhzdGGNRi1dylb9OHx2IZCmdFxuzaNPSGSyyesLxzBcbZm
-	 jaLVadb82hdp4tWN7sS8uLazZyK45OgDkpAXpma9fCHubtn7+m54hcwVCAZQLthVIpT/Z
-	 8cqXfi+voX5mzjOvEcDhvE7RD9fWl7bsrrrquMevyqO+tFF3jszgG0ZEeWR2TLRTl3Ti2
-	 SJlpwLKqGJURHbwz9lt4oCj6BHtw9i2zXw5zVZqRtxBuwUoeepQSVtWqezz+oUKgmj9bJ
-	 0jvcx9pXEQgHI5af1eJZjNSgV7VrU4dQNreDlBlzrKEmIU3M/oSmGiqiO+SXpL3KtHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797235065;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=RYu+/XV/4j4WMA/oRIlVIO5xKtslhtwadHKyozFmZN8=;
+	b=UDvwpXF1YKym23FXWWo+tGBtiJ7ICoX3MQnGkbvbx+RSt8g57V591dgjkce4nHSFlheS
+	 0GlaJe3OjeEFu/q7b3/VfoK9J1ylcHuMVv7ICH/jvDHTFECcOalXdMGlyRg8eqO64Enqv
+	 N6KwIp8+BJNT0HmfdosPreJvsjCXQ15YC2NxGRrOQ81KifvY7eb3FWjQ6fxfzfVLDdU9x
+	 zs2LTqWsFKSWcXmt9ac3d9BYB5YWoI+4cgHuRVIQBlGz9kkZr9qMnErPmx2pU9XiA7KQf
+	 mJuVMVM6EsSbeBweeX0856GPxWsIjQYNO8IzMv/1zFiB6sQNcEwzpBulEByo6jrjDsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EBFC9606A327;
-	Mon, 14 Dec 2026 07:01:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBFC9606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hsBKAtQz;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A5AF606A32C
+	for <linux-media@vger.kernel.org>; Mon, 14 Dec 2026 07:57:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A5AF606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hsBKAtQz
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=Ruvt835GXZ
-	FebhWunEMcIs6w4+qkOBujkXBK+B2x1NI=; b=YpvcS/MKW6Ne/uiO5uafl+vh4g
-	7KcFjeHRlF4DO+2svHnRmUewgrIGUV5N7Pwq3drDFDSToWPsDnyj0SLEgYqqEQef
-	IhIxRYZSxTEc+Qm7W+xgdfWEtpC81rYnV4e992+13QNk6tZX6qwxUMJSXGeHu+Xa
-	fdVKGJZF5A3qYGzzY=
-Received: from q.localdomain (unknown [113.200.174.117])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkDmCZBDlB9rrUA+AA--.47837S2;
-	Mon, 14 Dec 2026 15:01:38 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Manu Abraham <abraham.manu@gmail.com>,
-	linux-media@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH] media: mantis: Keep and detach the Hopper frontend correctly
-Date: Mon, 14 Dec 2026 15:01:18 +0800
-Message-Id: <20261214070122.51492-1-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797235062; x=1828771062;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=RYu+/XV/4j4WMA/oRIlVIO5xKtslhtwadHKyozFmZN8=;
+  b=hsBKAtQzzS5BZwu/SQG/t0GvKoGQQfves3cR7e/FI1wKGRV/PhE7RpeU
+   1vJwY0OtqzE3m6xTsJ9NSopqjUkr70t2NBM81e5BZBynY6qDbb4iNieKS
+   8CweEA0bXNrCzJJdHmu9MQXcRAP0SHJeQHAbZ7opOYJjg61x/h1ZL92j3
+   N1C0lpZDXWDjv5fUANdmI1w30FDRGhnv3yxrAAvpkTL7ShpuHxPQzNb1E
+   Us6hnEOfGiSXIzHW5X72JwkXvPKdVvExfl1vfFUZQ9+VyWl1aEx6LylBl
+   1GfK/JPSu91nWZ+0qMNxJPWW//D3bGFLVaK6d3uW+w4PdqnnRKyw39ppH
+   w==;
+X-CSE-ConnectionGUID: f6Rlh4TxRLufV3dh91ccsA==
+X-CSE-MsgGUID: DkR0c4xcTIGX9kjE0d5D0g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6241167"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6241167"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 23:57:41 -0800
+X-CSE-ConnectionGUID: iKp/XvPOSaaYm8KqLGV2tg==
+X-CSE-MsgGUID: LjMm+bLTTmStDjuFzcTIgw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="16719699"
+Received: from wgawrons-mobl1.ger.corp.intel.com (HELO alaakso-desk) ([10.245.246.146])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 23:57:41 -0800
+Date: Mon, 14 Dec 2026 09:57:36 +0200
+From: Antti Laakso <antti.laakso@linux.intel.com>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: linux-media@vger.kernel.org, Miguel Vadillo <miguel.vadillo@intel.com>
+Subject: Re: [PATCH 1/1] media: cvs: Drop IPU7 PCI ID table
+Message-ID: <ax-hcN2TeCkt2llj@alaakso-desk>
+References: <20261211104710.427284-1-sakari.ailus@linux.intel.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -59,74 +77,60 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkDmCZBDlB9rrUA+AA--.47837S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7uF4kCry8JFyDAFyxAr4UCFg_yoW8tw1DpF
-	Z8uryayay8tw4DWw4DAw4xWFn0y3Z3WF90k3WxC398Zrn5Jay7ur1Yqw1jq34DKFW8Za4S
-	vas8try3A3yqyF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9C14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
-	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
-	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr
-	0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8v
-	x2IErcIFxwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_GF4l42xK82IYc2Ij64vIr4
-	1l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK
-	67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI
-	8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAv
-	wI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14
-	v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x0JUD9NsUUUUU=
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUFCWsdXoAAiAACsq
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211104710.427284-1-sakari.ailus@linux.intel.com>
 
-vp3028_frontend_init() only stores the attached frontend in a local
-argument. mantis_dvb_init() then sees a NULL pointer, returns -ENOMEM
-and loses the allocation.
+Hi Sakari,
+On Fri, Dec 11, 2026 at 12:47:10PM +0200, Sakari Ailus wrote:
+> The IPU7 PCI IDs are now included in ipu6_pci_tbl so the local IPU7 PCI
+> IDs and the related table can be now removed. Remove the IPU7 PCI ID table
+> and the related code.
+> 
+> Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+> ---
 
-Save the pointer in mantis->fe. If frontend registration fails, let
-dvb_frontend_detach() release the frontend and any DVB core state
-instead of calling the demodulator's release method directly. Clear
-the pointer so that the common error path skips unregistration.
+Reviewed-by: Antti Laakso <antti.laakso@linux.intel.com>
 
-Fixes: b3b961448f70 ("V4L/DVB (13795): [Mantis/Hopper] Code overhaul, add Hopper devices into the PCI ID list")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
----
- drivers/media/pci/mantis/hopper_vp3028.c | 1 +
- drivers/media/pci/mantis/mantis_dvb.c    | 4 +---
- 2 files changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/media/pci/mantis/hopper_vp3028.c b/drivers/media/pci/mantis/hopper_vp3028.c
-index ce1e8737b14b523472e305881db8a1c1681ce9ae..d24d3cf9543154c5f507a08fd5ce4b2d1ee51599 100644
---- a/drivers/media/pci/mantis/hopper_vp3028.c
-+++ b/drivers/media/pci/mantis/hopper_vp3028.c
-@@ -46,6 +46,7 @@ static int vp3028_frontend_init(struct mantis_pci *mantis, struct dvb_frontend *
- 		msleep(250);
- 		dprintk(MANTIS_ERROR, 1, "Probing for 10353 (DVB-T)");
- 		fe = dvb_attach(zl10353_attach, &hopper_vp3028_config, adapter);
-+		mantis->fe = fe;
- 
- 		if (!fe)
- 			return -1;
-diff --git a/drivers/media/pci/mantis/mantis_dvb.c b/drivers/media/pci/mantis/mantis_dvb.c
-index 398e32f4469204e24517264d8274196d3add13ed..599f7837abdc6faf825995599a30f5435ab28d9c 100644
---- a/drivers/media/pci/mantis/mantis_dvb.c
-+++ b/drivers/media/pci/mantis/mantis_dvb.c
-@@ -222,9 +222,7 @@ int mantis_dvb_init(struct mantis_pci *mantis)
- 			if (result) {
- 				dprintk(MANTIS_ERROR, 1, "ERROR: Frontend registration failed");
- 
--				if (mantis->fe->ops.release)
--					mantis->fe->ops.release(mantis->fe);
--
-+				dvb_frontend_detach(mantis->fe);
- 				mantis->fe = NULL;
- 				goto err5;
- 			}
--- 
-2.34.1
-
+>  drivers/media/i2c/cvs/core.c | 18 ------------------
+>  1 file changed, 18 deletions(-)
+> 
+> diff --git a/drivers/media/i2c/cvs/core.c b/drivers/media/i2c/cvs/core.c
+> index dedd79d2dbd7..a7dda4352541 100644
+> --- a/drivers/media/i2c/cvs/core.c
+> +++ b/drivers/media/i2c/cvs/core.c
+> @@ -41,21 +41,6 @@
+>  #define ICVS_NVM_MIN_SIZE	SZ_4K
+>  #define ICVS_NVM_MAX_SIZE	SZ_4M
+>  
+> -#define PCI_DEVICE_ID_INTEL_IPU7		0x645d	/* MTL / LNL */
+> -#define PCI_DEVICE_ID_INTEL_IPU7P5		0xb05d	/* ARL / PTL */
+> -#define PCI_DEVICE_ID_INTEL_IPU8		0xd719	/* NVL */
+> -
+> -/*
+> - * IPU7 PCI device IDs not covered by ipu6_pci_tbl in ipu6-pci-table.h.
+> - * Once the IPU6 driver gains support for IPU7, this table can be dropped.
+> - */
+> -static const struct pci_device_id icvs_ipu7_tbl[] = {
+> -	{ PCI_VDEVICE(INTEL, PCI_DEVICE_ID_INTEL_IPU7) },
+> -	{ PCI_VDEVICE(INTEL, PCI_DEVICE_ID_INTEL_IPU7P5) },
+> -	{ PCI_VDEVICE(INTEL, PCI_DEVICE_ID_INTEL_IPU8) },
+> -	{ }
+> -};
+> -
+>  static const struct acpi_gpio_params gpio_wake = { 0, 0, false };
+>  static const struct acpi_gpio_params gpio_rst  = { 1, 0, false };
+>  static const struct acpi_gpio_params gpio_req  = { 2, 0, false };
+> @@ -1117,9 +1102,6 @@ static int cvs_core_probe(struct device *dev, struct i2c_client *i2c)
+>  
+>  	/* Locate IPU device */
+>  	ipu = ipu_bridge_get_ipu6();
+> -	for (unsigned int i = 0; !ipu && icvs_ipu7_tbl[i].vendor; i++)
+> -		ipu = pci_get_device(icvs_ipu7_tbl[i].vendor,
+> -				     icvs_ipu7_tbl[i].device, NULL);
+>  	if (!ipu)
+>  		return -ENODEV;
+>  
+> -- 
+> 2.47.3
+> 
