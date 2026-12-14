@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239284;
-	b=SqlVfQRGgIqU7kSZgCfB/LFhffzLuuuHy+749OaKMzLMs+CoPZ13H29uhrJypIQ8ARl5
-	 v2+Gkt8psf5BlmcoFiWcLSCgx0Zs7wcwI7tvj3a9gHT+83pOWLvp6/iVTnNUo4zAcMAkb
-	 aBJMFrublRHr6fQATbCpB53eWs5OuFJOvzl8/3Xn7Ln6uQvyfEcQPWkCEwwRI8Oz4gGxX
-	 A9YAGwAqDVMisSAwF9jdzOZBR3uhpI8vBsse2kGw2k4AjU2GgaLVWYSWQ5q0DpENfMOCx
-	 eLIk7A+8tHWM4cxvsVxxPOk/JRdhzXbD7XvAyqii97kytaszyNbl4MU3RvgbgSgHu8w==
+	t=1797239280;
+	b=MmBeUbdf+3a1uwB+lk0DWsNJ56cxlKHLno3ic/evnJgBbXg1o9zgGBqUZ0PlZL/HicpA
+	 8rB2tTWo6OEzMmTlF/iHHPHfnoFbC16o5uOHVKb7DKVfE15Grg5BtHyHLPYZSIad8ZfBO
+	 uj/Fc2VTPYpTXJ15478UlMmW/9VGwFKAbpxRif4TV8wIhzdsUDIETwAzIUh9HjcySNxky
+	 DXBP6NuJOAgZIMiFYSbdOR59oZz3Z5ftRwZzEuv5USd4N0YGk07rpHF+LK8pt+gk0Mc4Z
+	 DFfrz8ryoB7CqZQLQLQAfsUrwgwdba//nBvkRQP0kcDT8Ahh5nc/xuReiUBFgDgCQLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239280;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8StKfBIfQ3omUWwSOnA+OrGFsEV+dDLTs/uLpz/ypLg=;
-	b=4XJpB2PmtyfFtP1R3UTMaTdI90T9T533zJnFZjOLXl2rvfs2mtjxl7QWJblqGosp/E+q
-	 5il+B+/AySoHDu2QbvQ1u1BeP6RPWTsoVyl8Qzg1uSeszzJ0lOTwlDKBQ55Po/nLg2Rn1
-	 B2wuAOOwOIhc3EsuVHc3oX5xQ9xZC2pcqLTTpfSh3whEMM5r9ff8RGYgJ6IIQOanYKkAk
-	 ga0korFCiwHBQbiEBamjZLhOdd+VAoY/l+zgQPqK5qnfiJ0qpztyaW137D4UywY4Rb0t/
-	 M3YGdtIAfaJVvMO1BHusKKWv1SYpH+uxtGA9qKXfNIs3Dr7ulVygrw9IxvoeMiAvpCA==
+	bh=/nl/hA3rkPerA4lr//M9UgFD/zseKHmlkmmu0Z6XCQY=;
+	b=bSwoLtbHwkdnaP3w6rAJxt5DLk3JOdnkxosg7vlZwDStjM8QCnJw8R7EHMqApTlcVEIn
+	 45TBEPz6FN+5BdL04NAmX/9Ps+xjUQ9Ohvvuiy3xAVIvNECLYpxgLYDbi5FC/hVuwabFt
+	 eMDoVeE2+s8B7KGfnzL8l0y0/9lS1RObfxf8518NbmSFKfwrhQhL0O56N6psaLlJM82du
+	 f7MfmaXonenzxpCWdr5w+tUGIxnPwztaDp8Lii4A+qguQm3JmY/VwfaahVXraqDSDzO2S
+	 iJdRVxOgPXEMttq1loEzOiYkvPnEBw4NnBTISBLBm43Xmvm1oF3C2304ApjZMQqBYxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoEVF5TG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yc+XoevE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F5C96073958;
-	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AE5E606F0F6;
+	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoEVF5TG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DB021F01824;
-	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yc+XoevE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82E831F0281F;
+	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239283;
-	bh=8StKfBIfQ3omUWwSOnA+OrGFsEV+dDLTs/uLpz/ypLg=;
+	s=k20260515; t=1797239280;
+	bh=/nl/hA3rkPerA4lr//M9UgFD/zseKHmlkmmu0Z6XCQY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RoEVF5TGmftQi9C/sJClArOVMzD972dl5GyAnHinSjByc9er+qQ7JlCqeF0IBKN4d
-	 W/v+IA0yz1ZSx76HcT59pTSeloBxinngG78niyqHd9lf/wCrkl+jgwR5JL1X8fxJtB
-	 KpCysCo0CBBZWi3vrS7n1njWoyS3dBYEZuY+tcPYhPPsIJpnyy6ymI/18w8CIKd4Hp
-	 p/KZIxWRG1YgDm+sl+W7cb5kRPXPVI0T+O2SS3T7bcvwTJgT9ldlYR1tiVPitvWNkN
-	 6pV0fbEvJGfYDX17+PGBxZyr5IpjGJLyvDv19oQbQ8p7iemt4MzRxPhgHzhYH8T0zF
-	 UoFfERVqqIUrg==
-Date: Mon, 14 Dec 2026 10:08:01 +0100
+	b=Yc+XoevEoovIzL8DTl+UrqwzJJ1ymQQMqRSjo7z7qZrw0Q9x+0qW7lk10yisaTi0N
+	 iZz+kMhXMkwHXh4TE6+sYi6fvFJfe3JlJYOuAFCVCDopcJ0kcZPH0URb01C+HXMmZ0
+	 PrlH6WRuiTdXlL23V22g/if7NJH5nFZiC5NHZ1JdjWCZ9vKbtsPhhi+LEH0q/gfN/h
+	 XIY0C+HaLq0m1RRttL0FHa/g3ga/rhv5U2//J+s9SSAUIc4bcfw5XNHLaZLUXzlzdK
+	 mRfWYKTmc1717PDsqnXR0EkCpr2+pznoR7+eXgPKwQh0/tXImWot56l1GH1tElSs7y
+	 uSd1O9ynuTiOQ==
+Date: Mon, 14 Dec 2026 10:07:57 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org, abhinav.kumar@linux.dev, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, mchehab@kernel.org, 
-	dikshita.agarwal@oss.qualcomm.com, linux-media@vger.kernel.org, vikash.garodia@oss.qualcomm.com
-Subject: Re: [PATCH] media: iris: set drvdata before registering the video
- device
-Message-ID: <20261214-crab-of-splendid-honeydew-6e0ae0@quoll>
-References: <20261212043748.2932141-1-yuanfuxie@stu.pku.edu.cn>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: linux-renesas-soc@vger.kernel.org, Magnus Damm <magnus.damm@gmail.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Geert Uytterhoeven <geert+renesas@glider.be>, 
+	linux-kernel@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
+	linux-media@vger.kernel.org, Nikita Yushchenko <nikita.yoush@cogentembedded.com>
+Subject: Re: [PATCH] media: rcar-jpu: free the IRQ before releasing m2m_dev
+Message-ID: <20261214-awesome-space-raptor-52feb1@quoll>
+References: <20261211135143.2257865-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -60,65 +60,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212043748.2932141-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211135143.2257865-1-haojiang@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 12:37:47 +0800, Yuanfu Xie wrote:
-> iris_register_video_device() calls video_register_device() before
-> video_set_drvdata().  video_register_device() fully exposes the device
-> before it returns: the char device is added with cdev_add(), the device
-> is registered with device_register() (which emits KOBJ_ADD and creates
-> the /dev/videoN node), and V4L2_FL_REGISTERED is set, so a process with
-> access to the node can open it at that point.  The driver private data,
-> however, is only attached two statements later.
+On Fri, 11 Dec 2026 21:51:43 +0800, Hao Jiang wrote:
+> jpu_remove() releases the mem2mem device while the interrupt handler is
+> still registered.  jpu_probe() requests jpu_irq_handler() with
+> devm_request_irq(), so the handler is only released by
+> devres_release_all() after jpu_remove() returns, while jpu_remove()
+> calls v4l2_m2m_release(jpu->m2m_dev) first; that function just kfree()s
+> the struct v4l2_m2m_dev.  The interrupt is not disabled in between and
+> the removal path takes no lock shared with the hardirq handler.
 > 
-> An open() arriving inside this window reaches iris_open(), which
-> immediately does video_drvdata(filp); the returned pointer is NULL
-> because video_device_alloc() zero-initializes the video_device and
-> nothing else writes driver_data.  iris_open() has no check for this and
-> passes core->dev to pm_runtime_resume_and_get(), dereferencing NULL.
-> Opening the node inside that window gives:
+> An interrupt delivered in that window runs jpu_irq_handler() ->
+> v4l2_m2m_get_curr_priv(), which locks m2m_dev->job_spinlock and reads
+> m2m_dev->curr_ctx.  Both accesses hit the freed allocation; the handler
+> then returns after reading a NULL curr_ctx.
 > 
->  BUG: KASAN: null-ptr-deref in iris_open+0x80/0x780 [qcom_iris]
->  Read of size 8 at addr 0000000000000000 by task cat/90
+> A KASAN report from Linux 7.4-rc6 (292ac9b693fa) is included below, and
+> the same report reproduces on current mainline (07aa4b02beee) with the
+> unmodified rcar_jpu module.
 > 
->  Call Trace:
->   <TASK>
->   kasan_report+0x96/0xd0
->   ? iris_open+0x80/0x780 [qcom_iris]
->   iris_open+0x80/0x780 [qcom_iris]
->   v4l2_open+0x11a/0x250
->   chrdev_open+0x159/0x370
->   do_dentry_open+0x253/0x850
->   vfs_open+0x5a/0x1b0
->   path_openat+0x96d/0xe40
->   do_file_open+0x17c/0x2a0
->   </TASK>
+> Free the IRQ before v4l2_m2m_release().  devm_free_irq() removes the
+> action registered by probe() and waits for any in-flight handler, so
+> once it returns the handler can no longer reach m2m_dev.  It also drops
+> the devres entry, so devres_release_all() will not free the IRQ a
+> second time.  The arguments mirror probe()'s registration
+> (&pdev->dev, platform_get_irq(pdev, 0), jpu), and a successful probe
+> guarantees that the IRQ was requested.
 > 
-> Move video_set_drvdata() before video_register_device().  The statement
-> only depends on the local vdev and core, both already valid at that
-> point.  If video_register_device() fails, the device is released through
-> err_vdev_release without ever being usable, so the earlier drvdata
-> assignment cannot be observed on that path.
-> 
-> Fixes: 38506cb7e8d2 ("media: iris: add platform driver for iris video device")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Fixes: 2c42cdbaec56 ("[media] V4L2: platform: Add Renesas R-Car JPEG codec driver")
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
-> Tested on a 7.3-based x86_64 debug kernel (KASAN + LOCKDEP) with the
-> unmodified driver built out-of-tree.  The race window was widened to
-> 3 seconds by holding probe right after video_register_device() returns
-> (kprobe), and the platform device was created by a helper module since
-> the test kernel has no device tree; the driver code itself is untouched.
-> An open("/dev/video0") inside the widened window hits "BUG: KASAN:
-> null-ptr-deref in iris_open+0x80/0x780 [qcom_iris]" (3/3 runs); with
-> only this patch applied, the same run produces no BUG, Oops or WARNING
-> (1/1 run).  Applied to torvalds/master b83b037f934e and checkpatch.pl
-> --strict is clean; no runtime test was done on master.  A reproducer is
-> available privately on request.
+> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
+> (07aa4b02beee), with CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y and
+> CONFIG_PROVE_LOCKING=y, using a stub platform device that supplies MMIO,
+> IRQ and clock resources; only the test environment was modified and the
+> rcar_jpu module under test was unmodified.  In the test environment only,
+> the remove() window was widened with a kretprobe.  Without the patch the
+> report reproduces in 3/3 runs on 7.4-rc6 and in 1/1 run on mainline; with
+> the patch applied it does not appear in 2/2 runs, although the fake
+> interrupt is still delivered inside the same removal window in every run.
+> A reproducer is available privately on request.
 > 
->  drivers/media/platform/qcom/iris/iris_probe.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+> [    8.911100] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+> [    8.911120] Read of size 1 at addr ffff88800bbb0230 by task rcarjpu_env_kic/80
+> [    8.911146] CPU: 1 UID: 0 PID: 80 Comm: rcarjpu_env_kic Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
+> [    8.911179] Call Trace:
+> [    8.911186]  <IRQ>
+> [    8.911364]  _raw_spin_lock_irqsave+0x3b/0x60
+> [    8.911432]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
+> [    8.911477]  jpu_irq_handler+0xc1/0x470 [rcar_jpu]
+> [    8.911568]  handle_simple_irq+0xda/0x100
+> ...
+> [    8.912262] Allocated by task 81:
+> [    8.912329]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
+> [    8.912373]  jpu_probe+0x197/0x810 [rcar_jpu]
+> ...
+> [    8.912592] Freed by task 91:
+> [    8.912644]  kfree+0x31f/0x500
+> [    8.912655]  jpu_remove+0x4b/0x60 [rcar_jpu]
+> ...
+> [    8.912759] The buggy address belongs to the object at ffff88800bbb0000
+> [    8.912759]  which belongs to the cache kmalloc-1k of size 1024
+> [    8.912769] The buggy address is located 560 bytes inside of
+> [    8.912769]  freed 1024-byte region [ffff88800bbb0000, ffff88800bbb0400)
+> 
+>  drivers/media/platform/renesas/rcar_jpu.c | 1 +
+>  1 file changed, 1 insertion(+)
 > 
 
 You sent multiple independent patches, to multiple independent
