@@ -1,100 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797229682;
-	b=nI4D6c+YpUmvOqk3CTSEaV15Mg/W4at0zKw9RO+pzxsdTmeiG2cIlVdBy3oFXRwMxR7z
-	 f3EvQeOtsna2QDr7wS1VBpw1iSXZZAqBc38T2Z8O42PcNWkk4nR+rlVISxCYypmx7lz3R
-	 5RdLLiFX7c21L3upE0NfuDYYRvAWzNW2PnWh/NrYIx6gh5xWcjQzMMzoTmoj1FdTuTYrp
-	 tzVP+TRZ2EVWyD0dOq/slz1wb10z02caYoy799VSCeTcmDU3c7HhIBrgO1gwOA7UE4Lfn
-	 wka7xTwdobHHyNrm5VXH1uEEW8cnAi+F1/W9D43KTokxVOb+f4Lzk/1shTNNJslSTHQ==
+	t=1797231710;
+	b=zuOShSy83QnjNU6rPsdtN4snDzzPmL34jFZXHc+5Jmi5jziL/B6tyx2ijrqgFecGOt68
+	 shefmy8TkSf0ArUy6Q9H0Ma45ieAZBOES690BfH95Ie4dmSgPMFhPLD/WBydnRlyMHGik
+	 naeym6o0nu0CALawNqjLxo7U/Wfg1B3kvDP0bdd2QkEy2QdOdrir3kStP2A2dSwehzwMl
+	 BdV2LjEjkIHxIZMgH1qV8v8yknB1oWZuxgKHftR9g2fXRmIcyzqF1+w85yeOSPZq9vmDn
+	 6sUozm67F7A/qwSlrkU8M4CTFxYoIkdJxmYUfWc3JD3kZxnK0ORiza0WytOVW68790Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797229682;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=msuuqmLzU5CSMRSOKWrT5GK+e7zQeLrmNupKgH6rDmE=;
-	b=b75ERx4wd7eKfudYLKGHr5fGqQswVrnfuKhK/vvuOIp6bt0iyPI9IY65IR07OkP0o/oj
-	 5JNvFIt32FHpTUqL4rnIX588O2vubZMcaKmHhtWSD9tYcDZRiFAW2pUdfAtp1FZUmRktV
-	 3jUQ+9iauziKJiHWIN8WrtGaXaHYpR9b6hHKnC7EgBoAPC1ExIHOpmnZujhi0+2b5FP0N
-	 EZL9lQwOGzrCSoCbs3C3HlUqj8K6qBbbLGUvTRpoWMXntKLEQaOHZmPTD2De0ZxLHreeZ
-	 wfe7qKNKPK8n3DGiQHfR0LlkeYTxJ0L9OzDBcyYFcj6vkfJByxUYkoxps0xvqFvAoBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797231710;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Ruvt835GXZFebhWunEMcIs6w4+qkOBujkXBK+B2x1NI=;
+	b=O3lxz6UECWG/qhVHWOaWaWkhzdGGNRi1dylb9OHx2IZCmdFxuzaNPSGSyyesLxzBcbZm
+	 jaLVadb82hdp4tWN7sS8uLazZyK45OgDkpAXpma9fCHubtn7+m54hcwVCAZQLthVIpT/Z
+	 8cqXfi+voX5mzjOvEcDhvE7RD9fWl7bsrrrquMevyqO+tFF3jszgG0ZEeWR2TLRTl3Ti2
+	 SJlpwLKqGJURHbwz9lt4oCj6BHtw9i2zXw5zVZqRtxBuwUoeepQSVtWqezz+oUKgmj9bJ
+	 0jvcx9pXEQgHI5af1eJZjNSgV7VrU4dQNreDlBlzrKEmIU3M/oSmGiqiO+SXpL3KtHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TzNdyNKl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0C25606A329;
-	Mon, 14 Dec 2026 06:28:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TzNdyNKl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E94C1F01563;
-	Mon, 14 Dec 2026 06:27:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797229682;
-	bh=msuuqmLzU5CSMRSOKWrT5GK+e7zQeLrmNupKgH6rDmE=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=TzNdyNKluGJlgg228N8iy3BlQLBSl5WLqw0BMuSctaO8eXqDn0nAFQOFcROqdht1v
-	 SL6gJHvDYJLOiIuSPEh7/6MlK2MeZO6P+sgGAEyH//FvsiASA0+cqa1P02Jcj/n0TW
-	 OCkHqVwjKIoV2YeqDZW39BPX2QA49xu83Qn9Hvrfq7Tw0RmdEy1+T+UpiArGa70BxE
-	 XW5/HCn3j6ra+XfPXTWdU4Y4ZkJK4Gw6XE+R7qA8owBESuivyyCIgrulnZbSciNB45
-	 qJc5eIaETgunJ4LFQ13oNnT1jyzdQ/C2rX10HMspP4g4y9tDElQDYYvuLk38K+gq3J
-	 oNJOYr1pPRYKg==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Borislav Petkov <bp@alien8.de>
-Cc: linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
- decryption transitions
-In-Reply-To: <20261214061158.GAax-IripWzjPJIycu@fat_crate.local>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <20261202095446.2029567-8-aneesh.kumar@kernel.org>
- <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
- <yq5a1p7qud3z.fsf@kernel.org>
- <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
- <yq5acxr5ra33.fsf@kernel.org>
- <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
- <yq5azeu9e7jt.fsf@kernel.org>
- <20261213221307.GKax8YczYovPlxZEIw@fat_crate.local>
- <yq5ase00344m.fsf@kernel.org>
- <20261214061158.GAax-IripWzjPJIycu@fat_crate.local>
-Date: Mon, 14 Dec 2026 11:57:45 +0530
-Message-ID: <yq5ald5s2x7i.fsf@kernel.org>
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EBFC9606A327;
+	Mon, 14 Dec 2026 07:01:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBFC9606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=Ruvt835GXZ
+	FebhWunEMcIs6w4+qkOBujkXBK+B2x1NI=; b=YpvcS/MKW6Ne/uiO5uafl+vh4g
+	7KcFjeHRlF4DO+2svHnRmUewgrIGUV5N7Pwq3drDFDSToWPsDnyj0SLEgYqqEQef
+	IhIxRYZSxTEc+Qm7W+xgdfWEtpC81rYnV4e992+13QNk6tZX6qwxUMJSXGeHu+Xa
+	fdVKGJZF5A3qYGzzY=
+Received: from q.localdomain (unknown [113.200.174.117])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkDmCZBDlB9rrUA+AA--.47837S2;
+	Mon, 14 Dec 2026 15:01:38 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Manu Abraham <abraham.manu@gmail.com>,
+	linux-media@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH] media: mantis: Keep and detach the Hopper frontend correctly
+Date: Mon, 14 Dec 2026 15:01:18 +0800
+Message-Id: <20261214070122.51492-1-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -104,39 +59,74 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkDmCZBDlB9rrUA+AA--.47837S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7uF4kCry8JFyDAFyxAr4UCFg_yoW8tw1DpF
+	Z8uryayay8tw4DWw4DAw4xWFn0y3Z3WF90k3WxC398Zrn5Jay7ur1Yqw1jq34DKFW8Za4S
+	vas8try3A3yqyF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9C14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
+	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
+	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr
+	0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8v
+	x2IErcIFxwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_GF4l42xK82IYc2Ij64vIr4
+	1l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK
+	67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI
+	8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAv
+	wI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14
+	v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x0JUD9NsUUUUU=
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUFCWsdXoAAiAACsq
 
-Borislav Petkov <bp@alien8.de> writes:
+vp3028_frontend_init() only stores the attached frontend in a local
+argument. mantis_dvb_init() then sees a NULL pointer, returns -ENOMEM
+and loses the allocation.
 
-> On Mon, Dec 14, 2026 at 09:28:17AM +0530, Aneesh Kumar K.V wrote:
->> I took another look at the arch/x86 callers and identified additional
->> users that do not need zeroing. I am updating the series to preserve
->> their existing behavior by switching them to the x86-only
->> set_memory_decrypted_nozero() helper.
->
-> I think your whole API design is backwards.
->
-> The function is called set_memory_decrypted() and not
-> set_memory_decrypted_and_clear_memory().
->
-> If you want to have a function which does both, then you should call it
-> something like:
->
-> cc_decrypt_memory()
->
-> or so, which does
->
-> 	set_memory_decrypted()
-> 	memset()
->
-> and not redefine existing interfaces, like I've been trying to explain for
-> a while now.
->
+Save the pointer in mantis->fe. If frontend registration fails, let
+dvb_frontend_detach() release the frontend and any DVB core state
+instead of calling the demodulator's release method directly. Clear
+the pointer so that the common error path skips unregistration.
 
-The reason I avoided that approach is that we would need to add the new
-helper to all supported architectures, and there would be no users of
-set_memory_decrypted() outside x86 afterward. If you feel strongly about
-this, I can use arch_make_cc_shared() as the architecture helper and
-update the series accordingly.
+Fixes: b3b961448f70 ("V4L/DVB (13795): [Mantis/Hopper] Code overhaul, add Hopper devices into the PCI ID list")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+---
+ drivers/media/pci/mantis/hopper_vp3028.c | 1 +
+ drivers/media/pci/mantis/mantis_dvb.c    | 4 +---
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
--aneesh
+diff --git a/drivers/media/pci/mantis/hopper_vp3028.c b/drivers/media/pci/mantis/hopper_vp3028.c
+index ce1e8737b14b523472e305881db8a1c1681ce9ae..d24d3cf9543154c5f507a08fd5ce4b2d1ee51599 100644
+--- a/drivers/media/pci/mantis/hopper_vp3028.c
++++ b/drivers/media/pci/mantis/hopper_vp3028.c
+@@ -46,6 +46,7 @@ static int vp3028_frontend_init(struct mantis_pci *mantis, struct dvb_frontend *
+ 		msleep(250);
+ 		dprintk(MANTIS_ERROR, 1, "Probing for 10353 (DVB-T)");
+ 		fe = dvb_attach(zl10353_attach, &hopper_vp3028_config, adapter);
++		mantis->fe = fe;
+ 
+ 		if (!fe)
+ 			return -1;
+diff --git a/drivers/media/pci/mantis/mantis_dvb.c b/drivers/media/pci/mantis/mantis_dvb.c
+index 398e32f4469204e24517264d8274196d3add13ed..599f7837abdc6faf825995599a30f5435ab28d9c 100644
+--- a/drivers/media/pci/mantis/mantis_dvb.c
++++ b/drivers/media/pci/mantis/mantis_dvb.c
+@@ -222,9 +222,7 @@ int mantis_dvb_init(struct mantis_pci *mantis)
+ 			if (result) {
+ 				dprintk(MANTIS_ERROR, 1, "ERROR: Frontend registration failed");
+ 
+-				if (mantis->fe->ops.release)
+-					mantis->fe->ops.release(mantis->fe);
+-
++				dvb_frontend_detach(mantis->fe);
+ 				mantis->fe = NULL;
+ 				goto err5;
+ 			}
+-- 
+2.34.1
+
