@@ -1,47 +1,87 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797250857;
-	b=YEcULgFkO+IktERP388NYtmAYdCmqcE5UB124qhfzxrbPLHYKwLgv8Rmdp2fZMe/NETD
-	 p9xiT5kk8cLCoT3wizLAwuVUmRn6mQSYrcQNLSbPXJoZsAsg+mQgNTTlJeD3fjdqkJF55
-	 vhKb0B/pLErp9njnYBUza+7Fml4RlxlDJvU5Gr0nTUTwHJNpmx/cnLAbNXsX4woMt4Oy/
-	 KeAfZOLTHkBY1G2TpoI8ly4W3qutOmJfEgz07QApAKNQf3lsz6dVrHr+YsNr5L+hIzjZq
-	 Ec2BW+N8IH+HGeKZ0pkmfymsdC25XZfrvZ+SaRciqyuXNlJEBg6m1fGW1dqV/M6lgxA==
+	t=1797250892;
+	b=OdXZrdxEeI2ARx6F2FXepi8SgitaY/LTUngjwZnWmMOP6alPK9vkuIsJAkhM0+ssQNTP
+	 BHCcbmvMdkzNOVl51IkW9NH7XyPLt/VOVUrC8FVLMe1l5n58JYpaxooEl1LLyMek8QAGG
+	 Bqp7qju9G5dV2BOM8rQpFFkkVRwSvgfS50Rt3RnkCS7Ci1y7623ELY1Yq0EUWUQSx8742
+	 Kr/fmKlRTjgCnQ7d1vvS2AERWJBr92MgUc7tu9wIPRW4Y1QVoqsDpwQSJZgyBkSsKILDF
+	 4tR8HK387am0AhB5Lb/rpxylr6fPyj+kJkSXRuUCSAFoAEl9ALms9eJrq9n6TP6MRxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797250857;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=TjHVQwcorahUvFs9aXEzDVrk+RGkD6k5RxVYXw6CVYI=;
-	b=H8wtDv+aNEdAx5UXLfeKHIbQuxOKeVDPXxxcYJL8Z2JPj43mcV/gisIale24rCbjyuq9
-	 13WIYyUcsRvv904FEN/Mp1nWMtmgjpeq6m54OYzfx0hu97vk3T4jCxGatTt13zX09YbXH
-	 8C5Y8w4hyQQ7laM8aRomH4vNNY+d9RVYhu7XroQbTaQX0IB4gjpRj2hQUVGeuvmn1nqjC
-	 0sWKnLWd+mPm/4b+rTW1+2Z7WnRfDW4Z7YIjf+dfc6ABR/2laNti/7Vi0IzouC6XnEgRP
-	 Z4Z8DZ3rZ9u54fMNopazOVA9YtVbAfen5+SQMIZcNmGT3sKzkg7omQpLVeSUaR079BQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797250892;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=ZsjUor/faHgI2fGKlxDSc3cV8vFKjqnJcqNzXt3HTnM=;
+	b=CgbSt320L0Pc0aNAWKlZiLOHAhWfWTPqbHKT73B6pEJN1DO9P+x+hy+dVcPWxICCinPF
+	 nQHoCbY8ksN8Ad64VReiMgXfOHgJtmxtX8XCoIcV/wnc2chZuQk5ibD2QeCP6M7hFo8fV
+	 1fDJD+DfQSth6UJu/m/9YKcu17bsclHcQhCDKhhTmImabKrJIbITGYv8LB7hyd4lUeEnv
+	 eS4kKvdgzGbWAHpm6l8HJwd/9CsWobrEbUhFt5+1L09Vy6SuM4tuRjVNKDDPVCTRQfp2n
+	 fChUKXtTRPR18ZdvQVmE3Xo5zAK6tgX2nvV0+vbOoqsi0o7H5N5hZgpliQ9j6QOUojw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YbxBdt1I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aBWb4kSJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81458606A31D;
-	Mon, 14 Dec 2026 12:20:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A862F606A31D;
+	Mon, 14 Dec 2026 12:21:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YbxBdt1I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A547C1F00936;
-	Mon, 14 Dec 2026 12:20:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aBWb4kSJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49C391F00936;
+	Mon, 14 Dec 2026 12:21:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797250857;
-	bh=TjHVQwcorahUvFs9aXEzDVrk+RGkD6k5RxVYXw6CVYI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=YbxBdt1IqNNqqtssSq3qfD+kZw0ZtMsPraE/B+r9fmDjVEXDwdyxSsP1lKdPd4f+g
-	 gPfv2B/antoTwmjWIAYp0AWVJ9Sxbs0JNE347Jdgsed7wQWplEyEiaUzMc/WezazKl
-	 PeKmskpbLw7B0iOq2/jQ78uL0COkZDImL9kqsRm9agBuKGMcscaPOQKm6BUbtXBHaU
-	 CkUE1SMC4apxKoVwudTBJUJSf1LMj8lzH6imScHwxP37y9PYZqsC2SYmk5KEAEVGHs
-	 Cp0+owT2bcqkRdiWLuLKH9sjx7e/xXsEC4sKxxPQvHDZiV7G9oua/suv63HtI3qJsj
-	 uOZDRoOAt62TQ==
-Message-ID: <065c3088-50ed-4b3d-89d2-08ca83faa625@kernel.org>
-Date: Mon, 14 Dec 2026 13:20:53 +0100
+	s=k20260515; t=1797250892;
+	bh=ZsjUor/faHgI2fGKlxDSc3cV8vFKjqnJcqNzXt3HTnM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=aBWb4kSJuuHtIEIsfkQxSk3ES5KmQ5p+kNvNn9B9MidMI19pV2DhShMMHpNQdqPEU
+	 KjoxB2ED0Jh2aK3ys4aJw27ds44BHG0hS0mjV0a10YSRs8Cry7+3cG3dn83ouA7Z3O
+	 J31Yb5hjTZaJRy5fKEt1ADm4Pryv5B/Ry/ecuNPsTq6P9ZBO8DvdQDkb61voVOFFwC
+	 A2ElbE64CMZlQxLKM4OF29SPUzjd9Ru9Um8+CheTsY+cov2KLOO7rJcRZ8xdNUX0Be
+	 r1V8PmQSpdT/coc7+ovR6aofDcB/eMulOU5Zc5/4sTUFKIytlLLGxZDhcSrrl2DLW0
+	 w6HwZs8g0iCkA==
+From: Christian Brauner <brauner@kernel.org>
+To: Christoph Hellwig <hch@lst.de>,
+	Nitesh Shetty <nj.shetty@samsung.com>,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Jan Kara <jack@suse.cz>,
+	Dan Williams <djbw@kernel.org>,
+	Matthew Wilcox <willy@infradead.org>,
+	Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Carlos Maiolino <cem@kernel.org>,
+	Pavel Begunkov <asml.silence@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+	gost.dev@samsung.com,
+	nitheshshetty@gmail.com,
+	linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linaro-mm-sig@lists.linaro.org,
+	nvdimm@lists.linux.dev,
+	linux-ext4@vger.kernel.org,
+	io-uring@vger.kernel.org
+Subject: Re: [RFC PATCH v3 00/13] fs: dma-buf direct I/O for XFS and ext4
+Date: Mon, 14 Dec 2026 13:21:16 +0100
+Message-ID: <20261214-nannte-abhielt-tierreich-cb6f632111a3@brauner>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261201155938.3028275-1-nj.shetty@samsung.com>
+References: <CGME20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1@epcas5p2.samsung.com> <20261201155938.3028275-1-nj.shetty@samsung.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -51,195 +91,47 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/2] media: uvcvideo: Fix race condition for meta
- buffer list
-To: Ricardo Ribalda <ribalda@chromium.org>,
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Guennadi Liakhovetski <guennadi.liakhovetski@intel.com>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
- Georg Neis <neis@google.com>, stable@vger.kernel.org
-References: <20261124-uvc-racemeta-v3-0-f82822cbadb3@chromium.org>
- <20261124-uvc-racemeta-v3-1-f82822cbadb3@chromium.org>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261124-uvc-racemeta-v3-1-f82822cbadb3@chromium.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1777; i=brauner@kernel.org; h=from:subject:message-id; bh=JFq/46Yu3rYZUjpMVqSJjY/UJJVdnhyTwnyMP6b7uxo=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrH9891YE6wcFnURSdmcYAEieS+D/4lGy3Rbrp5 0oLgUPeLg+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCax/fPQAKCRCOsFbVPuyx LfcKD/9VJlPKbBANiWVETvK3ijhBFTQfWmG65wQ3RFCRpxooZioPhC9QSsH5PWUm4Bn5fo0Vac3 ZhH1BW/n4nqXof462plaoaY8lmFb1qR/FPiUZ3rmz+QoI6Lkzmn72Uv337eO7KIWN5N4sOdfJsZ 2j2k6dzOwSpDhtNtt9AOnJmspKjaG+L5ch+CYzbqXtkWV6dG52Q6n+td6oq2ycNOtf0mXqZg3X/ Bk5g4TyTpi8LurjrvheeYvZGRlXMqbJvmIEkyD9MlUXHe39oNIExMo+D/NOUvFEej3Yex049/ak 0IFQyQtF3fk65++mMzh3bXAR7nqSHsIo/bcaqCAub+F3k1snzaxzoWDmLPHf3mYZ8jVbHxehABn vGJ08btXmPNGABpMfVg9Rs91bF6cx74R4fnKtUrruS1pDVL5KzdO89QXw8gb+uBqbtitTOhD8hv HW+mj+5DUhtoF7z7I1epJQrxI6+DWoAIGJvChfR9tNNmgae7cmK18k8RZZvjhqcwCUuu/pdtYgh /+aZUnyxCpLuThgx7ZW0ShU6KrQzmVx5aNUPPECdHCzYdOARIcWlFecTGqlsAhWNQKZWLgnSa3E yQQmCN98J3cniNHK803teYd57MLZNsUWGZwCbwkNaRrfi6cwoKWpjm8c8KG5R4oK2fEp6Rc12KQ xELScRlum+
+ vCcMA==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Transfer-Encoding: 8bit
 
-Hi,
+On Tue, Dec 01, 2026 at 09:29:20PM +0530, Nitesh Shetty wrote:
+> A new dma_buf_io_tag() file operation returns a tag for the device a
+> file does I/O to, or 0 if it can't do dma-buf I/O.
+> One registration serves all files with the same tag.
 
-On 24-Nov-26 13:06, Ricardo Ribalda wrote:
-> queue->irqqueue contains a list of the buffers owned by the driver. The
-> list is protected by queue->irqlock. uvc_queue_get_current_buffer()
-> returns a pointer to the current buffer in that list, but does not
-> remove the buffer from it. This can lead to race conditions.
-> 
-> Inspecting the code, it seems that the candidate for such race is
-> uvc_queue_return_buffers(). For the capture queue, that function is
-> called with the device streamoff, so no race can occur. On the other
-> hand, the metadata queue could trigger a race condition, because
-> stop_streaming can be called with the device in any streaming state.
-> 
-> We can solve this issue by introducing two flags, stream->meta.streaming
-> and stream->meta.in_flight, protected by a spinlock. in_flight tells us
-> if the buffer is in use by the irq handler and streaming lets the irq
-> handler know if the metadata queue is streaming.
-> 
-> Reported-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-> Closes: https://lore.kernel.org/linux-media/20250630141707.GG20333@pendragon.ideasonboard.com/
-> Reported-by: Georg Neis <neis@google.com>
-> Cc: stable@vger.kernel.org
-> Fixes: 088ead255245 ("media: uvcvideo: Add a metadata device node")
-> Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
+No, please stop piling on ever more file operations just for dmabuf. I
+granted one which seemingly also got merged last cycle without an
+explicit ack from any VFS people. This is annoying enough already and
+next time I'll revert this.
 
-Thanks, patch looks good to me:
+Now you keep piling on. First taking a rare FMODE_* bit and that got
+dropped thankfully. Now a second file operation. What's up for next
+cycle? Three more file operations and a couple more FMODE_* bits?
 
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+You already have ->init_dma_buf_io_ctx(). The tag only exists to answer
+whether the file's data is still on the device the buffer was registered
+for.
 
-Regards,
+But that can be answered where the bio is built? iomap knows the device
+for each extent and the block layer can simply refuse a dma-buf bio for
+a disk the buffer wasn't registered on.
 
-Hans
+That was even part of the first XFS RFC. Then a registration can be
+used with any file whose I/O ends up on that disk and you don't need a
+tag at all. Why is that not a design that's acceptable?
 
+And whether a file can do dma-buf I/O at all is answered by it
+implementing ->init_dma_buf_io_ctx().
 
+So ->init_dma_buf_io_ctx() stays the one and only method. No second
+method, no FMODE bit and nothing in struct file unless there are
+convincing arguments why this doesn't work.
 
-> ---
->  drivers/media/usb/uvc/uvc_queue.c | 30 +++++++++++++++++++++++++++---
->  drivers/media/usb/uvc/uvc_video.c | 30 +++++++++++++++++++++++++++++-
->  drivers/media/usb/uvc/uvcvideo.h  |  3 +++
->  3 files changed, 59 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/media/usb/uvc/uvc_queue.c b/drivers/media/usb/uvc/uvc_queue.c
-> index 3c002c8f442f..844e9baa8066 100644
-> --- a/drivers/media/usb/uvc/uvc_queue.c
-> +++ b/drivers/media/usb/uvc/uvc_queue.c
-> @@ -206,12 +206,36 @@ static void uvc_stop_streaming_video(struct vb2_queue *vq)
->  	uvc_queue_return_buffers(queue, UVC_BUF_STATE_ERROR);
->  }
->  
-> +static int uvc_start_streaming_meta(struct vb2_queue *vq, unsigned int count)
-> +{
-> +	struct uvc_video_queue *queue = vb2_get_drv_priv(vq);
-> +	struct uvc_streaming *stream = queue->stream;
-> +
-> +	lockdep_assert_irqs_enabled();
-> +
-> +	guard(spinlock_irq)(&stream->meta.irqlock);
-> +
-> +	stream->meta.streaming = true;
-> +
-> +	return 0;
-> +}
-> +
->  static void uvc_stop_streaming_meta(struct vb2_queue *vq)
->  {
->  	struct uvc_video_queue *queue = vb2_get_drv_priv(vq);
-> +	struct uvc_streaming *stream = queue->stream;
->  
->  	lockdep_assert_irqs_enabled();
->  
-> +	spin_lock_irq(&stream->meta.irqlock);
-> +	stream->meta.streaming = false;
-> +	while (stream->meta.in_flight) {
-> +		spin_unlock_irq(&stream->meta.irqlock);
-> +		schedule();
-> +		spin_lock_irq(&stream->meta.irqlock);
-> +	}
-> +	spin_unlock_irq(&stream->meta.irqlock);
-> +
->  	uvc_queue_return_buffers(queue, UVC_BUF_STATE_ERROR);
->  }
->  
-> @@ -229,10 +253,10 @@ static const struct vb2_ops uvc_meta_queue_qops = {
->  	.buf_prepare = uvc_buffer_prepare,
->  	.buf_queue = uvc_buffer_queue,
->  	/*
-> -	 * .start_streaming is not provided here. Metadata relies on video
-> -	 * streaming being active. If video isn't streaming, then no metadata
-> -	 * will arrive either.
-> +	 * Metadata relies on video streaming being active. If video isn't
-> +	 * streaming, then no metadata will arrive either.
->  	 */
-> +	.start_streaming = uvc_start_streaming_meta,
->  	.stop_streaming = uvc_stop_streaming_meta,
->  };
->  
-> diff --git a/drivers/media/usb/uvc/uvc_video.c b/drivers/media/usb/uvc/uvc_video.c
-> index a92a986ab714..5de7f215ee28 100644
-> --- a/drivers/media/usb/uvc/uvc_video.c
-> +++ b/drivers/media/usb/uvc/uvc_video.c
-> @@ -1732,6 +1732,26 @@ static void uvc_video_encode_bulk(struct uvc_urb *uvc_urb,
->  	urb->transfer_buffer_length = stream->urb_size - len;
->  }
->  
-> +static struct uvc_buffer *
-> +uvc_video_get_current_meta_buffer(struct uvc_streaming *stream)
-> +{
-> +	struct uvc_video_queue *queue = &stream->meta.queue;
-> +	struct uvc_buffer *buf;
-> +
-> +	guard(spinlock_irqsave)(&stream->meta.irqlock);
-> +
-> +	if (!stream->meta.streaming)
-> +		return NULL;
-> +
-> +	buf = uvc_queue_get_current_buffer(queue);
-> +	if (!buf)
-> +		return NULL;
-> +
-> +	stream->meta.in_flight = true;
-> +
-> +	return buf;
-> +}
-> +
->  static void uvc_video_complete(struct urb *urb)
->  {
->  	struct uvc_urb *uvc_urb = urb->context;
-> @@ -1767,7 +1787,7 @@ static void uvc_video_complete(struct urb *urb)
->  	buf = uvc_queue_get_current_buffer(queue);
->  
->  	if (vb2_qmeta)
-> -		buf_meta = uvc_queue_get_current_buffer(qmeta);
-> +		buf_meta = uvc_video_get_current_meta_buffer(stream);
->  
->  	/* Re-initialise the URB async work. */
->  	uvc_urb->async_operations = 0;
-> @@ -1778,6 +1798,12 @@ static void uvc_video_complete(struct urb *urb)
->  	 */
->  	stream->decode(uvc_urb, buf, buf_meta);
->  
-> +	if (buf_meta) {
-> +		scoped_guard(spinlock_irqsave, &stream->meta.irqlock) {
-> +			stream->meta.in_flight = false;
-> +		}
-> +	}
-> +
->  	/* If no async work is needed, resubmit the URB immediately. */
->  	if (!uvc_urb->async_operations) {
->  		ret = usb_submit_urb(uvc_urb->urb, GFP_ATOMIC);
-> @@ -2328,6 +2354,8 @@ int uvc_video_init(struct uvc_streaming *stream)
->  	for_each_uvc_urb(uvc_urb, stream)
->  		INIT_WORK(&uvc_urb->work, uvc_video_copy_data_work);
->  
-> +	spin_lock_init(&stream->meta.irqlock);
-> +
->  	return 0;
->  }
->  
-> diff --git a/drivers/media/usb/uvc/uvcvideo.h b/drivers/media/usb/uvc/uvcvideo.h
-> index af8cef94ffff..26d4461f2774 100644
-> --- a/drivers/media/usb/uvc/uvcvideo.h
-> +++ b/drivers/media/usb/uvc/uvcvideo.h
-> @@ -483,6 +483,9 @@ struct uvc_streaming {
->  		struct uvc_video_queue queue;
->  		u32 format;
->  		u32 buffersize;
-> +		bool in_flight;
-> +		bool streaming;
-> +		spinlock_t irqlock; /* Protects in_flight and streaming. */
->  	} meta;
->  
->  	/* Context data used by the bulk completion handler. */
-> 
+And even then, at least have the decency to do something like:
 
+int (*dma_buf_io)(struct file *file, struct dma_buf_io_ctx *ctx,
+                  enum dma_flags_t);  /* DMA_BUF_IO_INIT, DMA_BUF_IO_CHECK */
+
+and stop bloating file operations.
