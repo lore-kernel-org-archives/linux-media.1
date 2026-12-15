@@ -1,60 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345928;
-	b=iiOOuql26Tg7qoHCy6ls5n2reaGbVS01UpPMUVsPskny0itUrwtfUBEgpx22idlzhlZe
-	 NjP0qqp0c/3sAdPiP17vOhC81qBufp2h+G26CXR2CyVk3ncxfy8Poej+t96NejmNO70JT
-	 OQAsSwvulAEnO+4aBeMfNpjqcW3vrkmceMOOEdoDrRk3uvmQcItcI0AzRe7qMjbcoerJ0
-	 L/EVCCJYlIbVpGGPYU2y9bGW2JvOzz13cf1Q+P7j9tcmwIR5TjGhhFtYV2ob/Yp96ASxZ
-	 jSfS1L6iSOxN7tlQT4z3bCMBqqHHUF42rir3c7cyyuF5Vn1xMUAzKYcd9zxWHvbBemA==
+	t=1797346033;
+	b=1QjAcM2JejoP48pYu/VslODVL+NOYvKgtFMHqqOYgZuC25FPYYXXl8LRdG+6/jY1t7ur
+	 ZOBdmAzdJX81DVV3YG1cIgo3a25wnYSx+XUFkSexi63r44T0bgfS3lNy02XvZyoBfs3Ol
+	 Af1dCsv5C4h2UNQbHxDRF7058R5HWoETMQqtK9LYM1Z9oHMFKlXakMIyhXxElTbD+k0NJ
+	 701b7MT4EkDywn3HtRIMmmXTYflfHt8BrZ4BtwQzSS50pVCP1I/O9YDADRH/3VEtNEii5
+	 EvYAvJECeiOC9hDPVbVwD8W42GkYcHavrM5FnFP05T3/B9GX+ZY4rfrsqya7xtXGQ1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345928;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=xRQcIrJ9/qrN+ubHSPqfEG6nlKRS4j4iaGC0hd+GnsU=;
-	b=dWqw5JMrip1BKG7Bkz8YpOfx/Ql8y/JkOm5BGAi+ZkbnzzPaHxPlTkjczfxlHUF5zNjq
-	 s7AyX0Xdah9FumVW/2ILUtvT/2/FR8ATA80TaEXEHM7WLPiOzlTykt+mOaRBLMJ+EnLT/
-	 P5RUknWp+Q5LdIQiOTNT2l7EZHkILmuXzXlijuTaMgi6531Zo7OWBKUj2MkoJuUK3bnvc
-	 LST+l3fy+43MfmMDJjcP+E5YE7keq37HcjIa7shDXzksRliXUJh6f+L3r1g4DeBgCjPpu
-	 9TuU5EmHOq/aGbHD1sYpRO83trql0RgJsOrUHGlguBuK79lPDsRti17oMsluIR4X4QA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346033;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=IQ8L+Worpat08qV8TryiK4WzjGiDxg3b+jtb0Zsg/+0=;
+	b=r3hEuGNTjOpGLl5nWEP7Ll4EkYz75xYWxHaql13vOP1ka+V0Z8aZG7E1G/5dgPNBJEW+
+	 L5LRVcqVQkcG8xwAuVrEm6EkfHemGYzZZ7Whz/AwBl2tiDeeSyMaZcPI+8+tVPvAcGyLA
+	 oVvXjPtlgmNKYuQg1w/G3yBS9ZLPRCTd80AdEo2ldGG7UmdmpOLsr2qL3AsTeCaiVeAjN
+	 TMsNXc2mYOv3n0M5UxCJ8CJifVoe8a/1vZxsYcmGc2VQh2KaR4QD4Bh6jozRXaO1sTHQU
+	 78EpZTrnqv2K9YjIS9v11yYI4YudrpQ6D5a17Xzde2WqX5RhB9YEccKedjXbcukvNSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxsw.ie;
-	spf=pass smtp.mailfrom=nxsw.ie;
-	dkim=pass header.d=nxsw.ie header.i=@nxsw.ie header.a=rsa-sha256 header.s=protonmail2 header.b="TjODeWL/";
-	arc=none smtp.remote-ip=185.70.43.97
-Received: from mail-4397.protonmail.ch (mail-4397.protonmail.ch [185.70.43.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D531D606A31D;
-	Tue, 15 Dec 2026 14:45:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D531D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nxsw.ie
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxsw.ie
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=L6+kavHR;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 675A3606A31D;
+	Tue, 15 Dec 2026 14:47:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 675A3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxsw.ie header.i=@nxsw.ie header.a=rsa-sha256 header.s=protonmail2 header.b=TjODeWL/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxsw.ie;
-	s=protonmail2; t=1797345912; x=1797605112;
-	bh=xRQcIrJ9/qrN+ubHSPqfEG6nlKRS4j4iaGC0hd+GnsU=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=TjODeWL/E61kZQHL7/QB0fcnIFQS8Ak/jPLVo9gcdnKc8/ZUJiR2RHuwuLbgDZZqa
-	 z5XUm2JRXZA8A5kd37KKyU6TEWJw6uHTjw+sE7tRZPDrPF95M3GdQyaxYZrYnOmwS+
-	 V0+3SJfs9S2QWgTZdynQIPqBsh9wLCWZ1gJ1hvQam6kBMNnf9ZX8iCaotYSN+DcP2Z
-	 XCTjJPWeNQwS8tZsdulj7f8LL6oT/j6LXaPpLkTqlBeGroI/ivK+YDmH8gGLzgKGCE
-	 rqze4UzwvsJXaL+uWMppppugWgn7a2GL4PZ0qzrKhn6UvEAaeus6yf8wjY6mQlFRoL
-	 v27HPDZk1+AAg==
-Date: Tue, 15 Dec 2026 14:45:03 +0000
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Sakari Ailus <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Todor Tomov <todor.too@gmail.com>, Jacopo Mondi <jacopo@jmondi.org>, Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-From: Bryan O'Donoghue <bod.linux@nxsw.ie>
-Cc: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>, linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH 3/3] arm64: dts: qcom: sdm845-db845c-navigation-mezzanine: add the OV7251 camera
-Message-ID: <e800fea5-1353-44c0-a48b-22d8a5ce70ae@nxsw.ie>
-In-Reply-To: <20261215-ov7251-fixes-v1-3-b7811cf701f2@oss.qualcomm.com>
-References: <20261215-ov7251-fixes-v1-0-b7811cf701f2@oss.qualcomm.com> <20261215-ov7251-fixes-v1-3-b7811cf701f2@oss.qualcomm.com>
-Feedback-ID: 136405006:user:proton
-X-Pm-Message-ID: 124ac88a18f247c41ae69df94d72358212d1aa35
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=L6+kavHR
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 22E84143D;
+	Tue, 15 Dec 2026 06:47:09 -0800 (PST)
+Received: from [10.33.48.33] (GM14V85S.arm.com [10.33.48.33])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 644583F628;
+	Tue, 15 Dec 2026 06:47:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797346031; bh=7ndnnSdHcAsE9jBK5jqUhBwfeqVIoyW9/BAYde/sYJQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=L6+kavHR8V388zsswTIxHEPH2ALYJksvnFw9XAm2LnlBTfkK97zClqX1g+BH+uV/C
+	 xZ9Hkf8dakUyzbv+oF0vSWqdyD+jajSIW+vYqdU5Sun46nPbk+BzYmftLmDeCJss1g
+	 9d/53paiWO1dlMsTjgNACBiFMt/MDdUQW4TTMMh4=
+Message-ID: <2a4410e2-6530-427f-a7d3-1957e1a19a94@arm.com>
+Date: Tue, 15 Dec 2026 14:47:06 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -64,85 +53,59 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 01/23] media: uapi: Add 24-bit Bayer media bus formats
+To: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Vincenzo Frascino <vincenzo.frascino@arm.com>,
+ Nayden Kanchev <nayden.kanchev@arm.com>,
+ Konstantin Babin <konstantin.babin@arm.com>,
+ Linus Walleij <linusw@kernel.org>, kieran.bingham@ideasonboard.com,
+ laurent.pinchart@ideasonboard.com, dan.scally@ideasonboard.com,
+ Sakari Ailus <sakari.ailus@linux.intel.com>, Rob Herring <robh@kernel.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Hans Verkuil <hverkuil@kernel.org>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ niklas soderlund <niklas.soderlund@ragnatech.se>
+References: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
+ <20261215-b4-initial-upstream-candidate-v2-1-b8bde344bd84@arm.com>
+ <ayFJvaXll5Kt2D2r@zed>
+Content-Language: en-GB
+From: Anthony McGivern <anthony.mcgivern@arm.com>
+In-Reply-To: <ayFJvaXll5Kt2D2r@zed>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 15/12/2026 14:01, Dmitry Baryshkov wrote:
-> The navigation mezzanine on Qualcomm RB3 has an OV7251 tracking camera,
-> connected to CCI I2C bus 1 and to CSIPHY3 with a single data lane.
-> Commit 80b47f14d543 ("arm64: dts: qcom:
-> sdm845-db845c-navigation-mezzanine: remove disabled ov7251 camera") has
-> dropped the description for the camera because it wasn't complete (it
-> lacked CSIPHY connection).
->=20
-> Describe the camera and its link to CSIPHY3.
->=20
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
->   .../qcom/sdm845-db845c-navigation-mezzanine.dtso   | 40 +++++++++++++++=
-+++++++
->   1 file changed, 40 insertions(+)
->=20
-> diff --git a/arch/arm64/boot/dts/qcom/sdm845-db845c-navigation-mezzanine.=
-dtso b/arch/arm64/boot/dts/qcom/sdm845-db845c-navigation-mezzanine.dtso
-> index 678a17c805f7..76d8d1ced3ec 100644
-> --- a/arch/arm64/boot/dts/qcom/sdm845-db845c-navigation-mezzanine.dtso
-> +++ b/arch/arm64/boot/dts/qcom/sdm845-db845c-navigation-mezzanine.dtso
-> @@ -27,6 +27,15 @@ csiphy0_ep: endpoint {
->   =09=09=09=09remote-endpoint =3D <&ov8856_ep>;
->   =09=09=09};
->   =09=09};
-> +
-> +=09=09port@3 {
-> +=09=09=09reg =3D <3>;
-> +
-> +=09=09=09csiphy3_ep: endpoint {
-> +=09=09=09=09data-lanes =3D <0>;
-> +=09=09=09=09remote-endpoint =3D <&ov7251_ep>;
-> +=09=09=09};
-> +=09=09};
->   =09};
->   };
->=20
-> @@ -74,3 +83,34 @@ ov8856_ep: endpoint {
->   =09=09};
->   =09};
->   };
-> +
-> +&cci_i2c1 {
-> +=09#address-cells =3D <1>;
-> +=09#size-cells =3D <0>;
-> +
-> +=09camera@60 {
-> +=09=09compatible =3D "ovti,ov7251";
-> +=09=09reg =3D <0x60>;
-> +
-> +=09=09/* CAM3_RST_N */
-> +=09=09enable-gpios =3D <&tlmm 21 GPIO_ACTIVE_HIGH>;
-> +=09=09pinctrl-names =3D "default";
-> +=09=09pinctrl-0 =3D <&cam3_default>;
-> +
-> +=09=09clocks =3D <&clock_camcc CAM_CC_MCLK3_CLK>;
-> +=09=09clock-names =3D "xclk";
-> +=09=09assigned-clocks =3D <&clock_camcc CAM_CC_MCLK3_CLK>;
-> +=09=09assigned-clock-rates =3D <24000000>;
-> +
-> +=09=09vdddo-supply =3D <&vreg_lvs1a_1p8>;
-> +=09=09vdda-supply =3D <&cam3_avdd_2v8>;
-> +
-> +=09=09port {
-> +=09=09=09ov7251_ep: endpoint {
-> +=09=09=09=09data-lanes =3D <1>;
-> +=09=09=09=09link-frequencies =3D /bits/ 64 <240000000>;
-> +=09=09=09=09remote-endpoint =3D <&csiphy3_ep>;
-> +=09=09=09};
-> +=09=09};
-> +=09};
-> +};
->=20
-> --
-> 2.47.3
+Hi Jacopo
 
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+On 15/12/2026 14:09, Jacopo Mondi wrote:
+> Hi Anthony
+> 
+> On Tue, Dec 15, 2026 at 01:26:09PM +0000, Anthony McGivern wrote:
+>> From: Anthony McGivern <Anthony.McGivern@arm.com>
+>>
+>> The Mali-C720 ISP processes Bayer data on a 24-bit internal bus. Add
+>> media bus format codes for all four Bayer orders and document their
+>> data layout.
+>>
+>> Signed-off-by: Anthony McGivern <Anthony.McGivern@arm.com>
+> 
+> Could you check if these patches already posted from Niklas might help
+> you ?
 
+I took a look at these. It looks like our 24-bit Bayer media bus format
+definitions are identical, so I'd be happy to drop this patch from our
+series and add a dependency on Nicklas' series instead.
+
+One interesting difference is that we also have some 20/24-bit Bayer
+pixel formats internally for RAW capture and memory input.
+However, our hardware packs these into 24-bit containers, whereas
+Nicklas' series defines them using 32-bit containers.
+
+This isn't particularly relevant to the current series, but we will
+eventually need to define equivalent formats using 24-bit containers.
+
+Thanks,
+Anthony
 
