@@ -1,58 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350406;
-	b=H4jE/UgrSJKjhgjXJyD5Ed1noaXdFglahhN2kNHunXIoV0pSSYJbZdrAc0QtDgk3OWKc
-	 rVKqtLlOvPXO8pcAulWo5z5PpruntzpkZnIfAfgHooQh9Mxp9hzW4YJSR8tez6naQaX2I
-	 yOfzEJOP+996dnA6dna+Pg4VOlgPoHwHaeOkW8tImGQFwD1VJsdOtxGW0i5oY6dn/YaIg
-	 erBTCpHrm7WJm26Vy49Glpnn3Zl9y3YOn0Hqej5XT/69/W/fC54B4/aN3Y1isHU6vcKk3
-	 eyXIlRz0cjPXksF2YnwWX6umaYthbBIc9OIAPInT8LYgiM5H5nJkT58Eko3hkyLiWZA==
+	t=1797350410;
+	b=E8M8ag6/Wdp/wfba2VKUsXp0pn7bLIel13UTVY7MXkhOCo6kR9SwSvhHcR9U0hTfm4oz
+	 qGyX2VuhRfK2q2Pg79hyxCYtc1C45SyImQGeCeh9ud87vfu4kIDElePK3FKyZgNMraHMm
+	 axGlqFzku6gpbc5eDqTWaC3j6AMzEb6BzsiLHgekbLPy1y0oQ5ZrxeMfF0OgAxQvbtTHS
+	 vOCkg+Ejak5fRg5dkQSV57XaNe4EeXjMVj6TH4y8WRN7vO7XxBO6debtCMWhJ95w27HTn
+	 Mg57x9zb7pUzLzMt8rE5IyVGEOOYdaLBFvkSyVPix17bUbudlIv5wvSowAVrGlKwz5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350410;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=pyJb0AkZvS+7+PGagfsGocwBfONiU6rGC4dKpAtQiuo=;
-	b=kB8W4YcBEZtUiSZvGh9ivEPeV7SGPUTzYVWXH2RBA3cmGoYD6AzQCOBN5WOXM84P92XY
-	 t9JI+ImQ6GT6ySEpPyaPgc9EIUjfSnnQzi5qaEQgT+XnrkDcPicI5Fpl/jUIh8gcmBSj6
-	 8O4gppj+KPDsxxBS97cMlOpf1Ub5VA49mdkXak1i/pBLBdUnCs7KP/6GHW8cDcm+BQlcm
-	 TZ5Plt4XAlnbGLsmX45iftAc2trG4FHSQC4/qyPcno4dosYTX0lDGLCujVocJo0SGJvkf
-	 bI0uAXZbcc9w+ULGvQflTgf7WcpyfP/AnOapjRUpZZLAMyX+MByaifIP+6MA5TQp+Zg==
+	bh=mZH2Y7MfOON0ACA8YGj3sTf/8FK7A8nkmhkPPB/hlvw=;
+	b=y7fw6QzDLfOszhQgFX+uKciaMZoE9RKqwwguRtl/v1xUjEJReU6klvFH3l9p0cWhDv61
+	 TUuI5aPjzyCIBveRFeJfCTsiMjiKYosHAfIdA6cPEEgM4L1MkjyNfjfnsSr7kZrGAFDwG
+	 d8H3oM6dwUSDx1+vH602k6vVsa59jUsxHPKOIPUyIr24p7HY5Bu8A60JU5c88xoFWjm4X
+	 0oKKiHhcsHGWX4P+bNEUH4vn6rnT6Uyc0idxDmg8DXfTfw2ZKiKYQjQMmhyi3Upn2eW3M
+	 jJclkq+fZUhfXXftLVl6523Gb62lwEO7qqPYhjYlyrY0/g8gfXQt6fFwyHxO5wWHc8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail2.sysu.edu.cn;
 	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
-	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=eex1Ta2e;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=erUmkxh6;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C28A606A327;
-	Tue, 15 Dec 2026 16:00:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C28A606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 872C160A2617;
+	Tue, 15 Dec 2026 16:00:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 872C160A2617
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=eex1Ta2e
+	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=erUmkxh6
 Received: from localhost.localdomain (unknown [58.250.109.66])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71076ef6d;
-	Tue, 15 Dec 2026 23:59:55 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71076e8d9;
+	Tue, 15 Dec 2026 23:59:58 +0800 (GMT+08:00)
 From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
-To: Minghsiu Tsai <minghsiu.tsai@mediatek.com>,
-	Houlong Wei <houlong.wei@mediatek.com>,
-	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
-	Tiffany Lin <tiffany.lin@mediatek.com>,
-	Yunfei Dong <yunfei.dong@mediatek.com>,
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Bryan O'Donoghue <bod@kernel.org>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-media@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
+Cc: linux-media@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH] media: mediatek: vpu: validate IPI id and length in vpu_ipi_handler()
-Date: Tue, 15 Dec 2026 23:59:55 +0800
-Message-ID: <20261215155955.95845-1-hujt25@mail2.sysu.edu.cn>
+Subject: [PATCH] media: iris: check remaining buffer bounds before reading HFI packet size
+Date: Tue, 15 Dec 2026 23:59:58 +0800
+Message-ID: <20261215155958.95895-1-hujt25@mail2.sysu.edu.cn>
 X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
@@ -64,69 +60,68 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa27a6e8d8603a1kunmb34798781f28f3
+X-HM-Tid: 0aa27a6e99af03a1kunm0f7556331f28fb
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDT0xJVkNJT0IYGEodHUJCT1YeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTkJMVhkfGkNMSx5LGk9OSlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJTktVSktCVU1NWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=eex1Ta2eJYbg/FlKXhk6jzIjd22QkI+eQYHHgmAU98ZLWpqoX0lhHL7BJ/diixOajzYC3mo72Gt/2bpvRM17pa0ri+6rTLGGGQrMoP5povtjn4vYJb5of+23sN1dOeSPbR+AxMeCGZUAA+rtpu7HLqj7fdBlCjVDdD3ApI14GIo=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
-	bh=pyJb0AkZvS+7+PGagfsGocwBfONiU6rGC4dKpAtQiuo=;
+	b=erUmkxh6K0qC8y0lvLq4+ZJrx2SnAjBUHJRhXGxCTfR3OWURXJStCMJHogzsyi4SiUNex8VzAjafga0M6snJ3hxLE4vkRMWMPXhMscvxaBlZHOppJyCi3WCLkFvrKaHMugWKKcZR/SKtP8TxY+qpjQXSrHGdikR2EU7W+/s9ZWs=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
+	bh=mZH2Y7MfOON0ACA8YGj3sTf/8FK7A8nkmhkPPB/hlvw=;
 	h=date:mime-version:subject:message-id:from;
 
-In vpu_ipi_handler(), rcv_obj->id is read from VPU DTCM into a signed
-s32 variable and checked only against the upper bound (id < IPI_VPU_MAX).
-If the VPU firmware writes a value with bit 31 set (negative as s32),
-the check passes and ipi_desc[id].handler is indexed out of bounds
-before the start of the array, causing an out-of-bounds read and
-potentially an indirect function call through out-of-bounds memory.
+In iris_hfi_gen2_validate_packet(), *(u32 *)response_pkt is read before
+checking whether response_pkt is within core_resp_pkt +
+IFACEQ_CORE_PKT_SIZE. When iris_hfi_gen2_validate_hdr_packet() loops
+over hdr->num_packets and a prior packet advances pkt to or near
+response_limit, the next iteration reads 4 bytes past the end of
+core->response_packet.
 
-Additionally, readl(&rcv_obj->len) is passed directly to the registered
-IPI handler without verifying that it fits within the local
-SHARE_BUF_SIZE buffer.
+In addition, comparing response_pkt + response_pkt_size > response_limit
+is susceptible to pointer addition wrap-around when response_pkt_size is
+near U32_MAX.
 
-Use u32 for id and reject messages whose length exceeds sizeof(data).
+Validate response_pkt against [core_resp_pkt, response_limit) and check
+remaining >= sizeof(struct iris_hfi_packet) before dereferencing
+response_pkt, then compare response_pkt_size against remaining.
 
-Fixes: 3003a180ef6b ("[media] VPU: mediatek: support Mediatek VPU")
+Fixes: fb583a214337 ("media: iris: introduce host firmware interface with necessary hooks")
 Cc: stable@vger.kernel.org
 Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
 ---
- drivers/media/platform/mediatek/vpu/mtk_vpu.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ .../platform/qcom/iris/iris_hfi_gen2_response.c      | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/media/platform/mediatek/vpu/mtk_vpu.c b/drivers/media/platform/mediatek/vpu/mtk_vpu.c
-index 5db903c28..447236b30 100644
---- a/drivers/media/platform/mediatek/vpu/mtk_vpu.c
-+++ b/drivers/media/platform/mediatek/vpu/mtk_vpu.c
-@@ -745,18 +745,23 @@ static void vpu_ipi_handler(struct mtk_vpu *vpu)
- 	struct share_obj __iomem *rcv_obj = vpu->recv_buf;
- 	struct vpu_ipi_desc *ipi_desc = vpu->ipi_desc;
- 	unsigned char data[SHARE_BUF_SIZE];
--	s32 id = readl(&rcv_obj->id);
-+	u32 id = readl(&rcv_obj->id);
-+	u32 len = readl(&rcv_obj->len);
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c b/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
+index f0782c4b1..6b112bdf7 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
++++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
+@@ -155,15 +155,21 @@ static bool iris_hfi_gen2_validate_packet_payload(struct iris_hfi_packet *pkt)
+ static int iris_hfi_gen2_validate_packet(u8 *response_pkt, u8 *core_resp_pkt)
+ {
+ 	u8 *response_limit = core_resp_pkt + IFACEQ_CORE_PKT_SIZE;
+-	u32 response_pkt_size = *(u32 *)response_pkt;
++	u32 response_pkt_size;
++	size_t remaining;
+ 
+-	if (!response_pkt_size)
++	if (response_pkt < core_resp_pkt || response_pkt >= response_limit)
+ 		return -EINVAL;
+ 
++	remaining = response_limit - response_pkt;
++	if (remaining < sizeof(struct iris_hfi_packet))
++		return -EINVAL;
 +
-+	if (len > sizeof(data)) {
-+		dev_err(vpu->dev, "ipi message too long: %u\n", len);
-+		return;
-+	}
++	response_pkt_size = *(u32 *)response_pkt;
+ 	if (response_pkt_size < sizeof(struct iris_hfi_packet))
+ 		return -EINVAL;
  
- 	memcpy_fromio(data, rcv_obj->share_buf, sizeof(data));
- 	if (id < IPI_VPU_MAX && ipi_desc[id].handler) {
--		ipi_desc[id].handler(data, readl(&rcv_obj->len),
--				     ipi_desc[id].priv);
-+		ipi_desc[id].handler(data, len, ipi_desc[id].priv);
- 		if (id > IPI_VPU_INIT) {
- 			vpu->ipi_id_ack[id] = true;
- 			wake_up(&vpu->ack_wq);
- 		}
- 	} else {
--		dev_err(vpu->dev, "No such ipi id = %d\n", id);
-+		dev_err(vpu->dev, "No such ipi id = %u\n", id);
- 	}
- }
+-	if (response_pkt + response_pkt_size > response_limit)
++	if (response_pkt_size > remaining)
+ 		return -EINVAL;
  
+ 	return 0;
 -- 
 2.34.1
 
