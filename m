@@ -1,66 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354691;
-	b=QhmaU2dDOJ36KajccJpTkyRDEn2CAp+xlYTjATocspYyIjuYgAlHldGiryeDRWoXuAz7
-	 thvnnBmUN8qy4DjfRtV92J1m5mQz7CWFEEBj3RGNKVuBJIC/A+VxPj3o3+6sHekY7SOBM
-	 05TkammKWIB8Ztr8Q6QvJyurnFM1AgxTwkrfpgQwkrhSjowIV1IrIGejkCywcbykgQQ8o
-	 hZ4AkM3AqDic4RSi5vvZVgmPgyEN2MmXtrtSV5auKXOJWE8EBuUm8ZbFtdh7w3L0DMFDz
-	 AXDk0hBPrYkasz1Ob5aXEXsbnPUE0c8JbH7ZISD6cRLYRw8bQlkXWBVtbb7XsP3BJkw==
+	t=1797355058;
+	b=PKQFwQVplIC+U9Pecinh8Z+CjryMbJDf3v63dorKqopZ3s36Q8WUwLvD1QE4na8FI8Si
+	 cA5iknhdBT2DWysORurkuIONVfUpLUSSIArqzv9kPhK18aiz6ZU7nLhRJUlvBOIrOBqg6
+	 kXVE8wBLLoINdLrtcUwSs5LGp8VVhWNRSQqi0nd2eTDKDCsxzjHNIuCBppRE7eHrk4yVv
+	 iVhYn5ceQOhN9fdX3cHBSzDQaqkcDQNETM0MauiczibMqjfo8s3pg0HC/mXKmyg1IxNqv
+	 mcNLtXnkHnhIdJ5xF4RA1GNO2NUUOodyDsfIY0oBxfGnz7IuFmy8oe5ZOfIX8MUXBxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354691;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=IG6QgPE8I4DRHsrMEdRPZUCgEvvhZ1+S+2ufnVTSySQ=;
-	b=uoe59nk8Cfy+5gxWrhoiTWOTZsutA7IHi30KIeMy3uyXQZao3c2uksI4ANAB2p4vodP3
-	 ByEIJZi3oHxglVEx/Ym9l/p3e1yPtspknuND5Y9uTYJy/hCXO262yjUl55RHIIXeYtFbc
-	 AaJ7N7fjQZ1lUhxX9XUO/7lUTOiBpt73Md9gB+U9AEZIJAraha+XHAkzE6ey/LLf5E0Y/
-	 YUX7VClCtEZI4s41PeE/t7oI/7FAhDwkSSDKVs2IuYO2ZkFPt5zX6uOwg5rMnkwPs5hXX
-	 BsFPiFAmjubZpei2+U5V3MeVxnd/gx6T4S9NkrjII9qG7bAQgrFDm9eA3hjQC2TiUsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355058;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=900d9xerVmzLf3iUHHMHvaARp8hz8pTWnD5LFYrCD4M=;
+	b=eSMwwEW/CvvkTm9TZ8dr+ssiVlF8zhVcJZXYZoMzNpNrnzMqYVlbddWdchjzauRpaAVk
+	 5uOyWX+Dg9fEifuL1cli9l2W2t5L5XWEPyJTyBIE4OOA7dnmr86/jE17ScA+2HFsKo5i6
+	 Y4UY9dbhmrz4iV9mPqFSqIzfIsUNY8/koB5se1JhKdV5/e1f9LDCVTjd2rjmGq+Mqr1MF
+	 9lAewBmxo6ALVmIeA46MMt6CYnj0dfPxB/DA8glLEpsrJ0Sh+OcGTrre37qaR6DfeKjJI
+	 RqEqTatBJu1hKqU6TUnrwk24HugJmE4T3QbyrMbeeodSLgF4a41GrMEpHvm0rvN5VlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=ZyHJM3VC;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="CVB/X1dd";
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4038E606A31D;
-	Tue, 15 Dec 2026 17:11:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4038E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B304606A324
+	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 17:17:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B304606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=ZyHJM3VC
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=IG6QgPE8I4DRHsrMEdRPZUCgEvvhZ1+S+2ufnVTSySQ=; b=ZyHJM3VC5qHFAJP0KvE5zP8vKF
-	6hLKIwuvYeVCLpVT1X4ZJOoR/LoLndV3WmBQWVN6pYEP8wUmwqWB/nf1m8vLN/RMzjfMpuEiDbpgw
-	BuoFIhd5VMt5LeaFrrtntnG11YDJkec1Ojx9MTpAvfRVbkNJl6nbaVIyGZEHSIX487vWtA126bkG+
-	axEbZwUc5J2z5g+YJApN9uaZlfCbD0/LjIKlwKfyhrpY0Qvj5H2rdF5GzhsO8qCyKDhzG6DvE0Rbi
-	VisaS8wXxYtJJMvqm9pjYIX2RfF5XDyUTigzdfjj3J/jdJQmG3yHIlEOICZRAIMChORYBsrpE2V75
-	L/HfHFTw==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Ricardo Pardini <ricardo@pardini.net>,
- Igor Paunovic <royalnet026@gmail.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Dmitry Osipenko <dmitry.osipenko@collabora.com>
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, linux-media@vger.kernel.org,
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- kernel@collabora.com, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 3/4] arm64: dts: rockchip: add HDMI RX audio on RK3588
-Date: Tue, 15 Dec 2026 18:11:17 +0100
-Message-ID: <CS85QZpsSnSzhI_U2uHIiQ@sntech.de>
-In-Reply-To: <798cef54-e6c0-4e79-bfb4-9101fde716af@collabora.com>
-References:
- <20260721064115.64809-1-royalnet026@gmail.com>
- <2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net>
- <798cef54-e6c0-4e79-bfb4-9101fde716af@collabora.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CVB/X1dd
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb8ecdcbb8so883555e9.2
+        for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 09:17:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797355057; x=1797959857; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=900d9xerVmzLf3iUHHMHvaARp8hz8pTWnD5LFYrCD4M=;
+        b=CVB/X1dd2fjmRrIQKBAPVwNB4+ejs8gke9dFhP+vHyZQcPHBsnawFtNR/f7i/h9RIP
+         rKamL5ycHLe9pKwAOWprdVB8ID7YqAAa4cxXiAk3OqgripnrEkn1vIJIUoiOsXTg04Lm
+         8jrGYDwVk1Z0WW8sKm7D+BK+ta1CMelswThHSg57JcYD5hQJTaFoGRfGuNZ5X7Oewtk4
+         g92kTcwB+2WcmQgQwNIE1nUpUppqrzs7ix0JjOeA/vcKcHnHtVwsVY0yShyYLeN/PZoj
+         5evbZVfWpExJxXQxSR4bvILZid+1vmcup53UU54xEQnaTq3rSFu3EcG+crcih3vA+JPv
+         C60w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797355057; x=1797959857;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=900d9xerVmzLf3iUHHMHvaARp8hz8pTWnD5LFYrCD4M=;
+        b=CLKTZS/R/UmoIlqNVdjnCq6h4pFJeHOk4YOQNZdc/iAhEpSO1fQk+d4UUb+uR9ZGvx
+         Sk50YFvzk/kxa5yNSMvqY9wCjr1Msz5phzcwdycvbAdegKa450coPf7vRV7X9oExgDfl
+         mjoop5vZH7rboy9YoY7Fo+FXJZa/Xy30PJam9Bj416+ITL2nv8z63dBz7zwHSfaqUdTP
+         M1yAIl4HDryUQ02GEXPtDToWaqDxKFvmhlB1LC7KZQdO+yNmTxcZLTz3aG9SHRGd2npT
+         NAAUKFSFisdtn+zcxGgJTXsJCji09OJODdnLFBxEQYUDXRU7uYRPnZM01qMwroV05R04
+         N5vQ==
+X-Gm-Message-State: AB4q+uE6zhHdbhLBbkIHzfxMPeHaBHkDO2xzDpsv0NcAsM8INylmJCJE
+	AMl8/2k/koPvWdB/55cb6XvjtjaJ5Jui61if/fZfwMjlpg9V0swq9pKqkwBzvXxuQIY=
+X-Gm-Gg: AZFdTZdNvzL5SQXRRF27Wj2rpUeDGiHY62tsbSUl2Eo46+V4X38QRrQAN6W9zH3In1Z
+	4Hj1UwHYm5Nveaa9owdUHLZv1f/v2ynf4wxdW/HzNQq8CfeJ5L1TBoifQJBTIHytnMeQz8N/Hnp
+	upGQxebJ+3SgaOwYVhZzxyeHS0nVziMydLd7rGMudFhnvlazmWMCYV/cnlk+ep6+wdkt/ALU1oQ
+	iACxWECg622iqsT2jurM3LbJgGzCLs92U3EzDW9MguJh6J3fQG9zaf/oO8sMXxFD4aikQqqykBJ
+	O2m0/rzSMZ24gHUMvItRKe3/5TnjIux9SA/HQZ8Kp38luC29M0VeRypIxLt/KQ8bfxmsxnN3F25
+	JplsDxLXhSwiF19rvyT8+NNxtM6n7yidfMwLd5KfJ1oUVce2Reukad8NK29LTcKffUP8ln+TG72
+	VKds0bIe/iktCI5/227XXSffQkw2C1GaZO2oFPLSjehFFZMZuGrYif1O9ksx4BhFDN4OJ2AyQXc
+	m+jrd6F92XT6DL0lyK903lKiYRD041jnylqlPIEszRQBmObA+PbMaGtwGrt8XG8OAvDum3B3X0p
+	MgYbCjGhUUHY2mtmXXq4U1zi0Nma5H9exyQxnGB2PmblnLMEjndvyx6vPt12WIOuZtoAlrWZzkp
+	GOomx
+X-Received: by 2002:a05:6000:22c1:b0:492:3672:eea5 with SMTP id ffacd0b85a97d-4e3e101f005mr24272894f8f.2.1797355055547;
+        Tue, 15 Dec 2026 09:17:35 -0800 (PST)
+Received: from localhost.localdomain ([2a02:e0:5b02:1800:389a:990e:90c6:ae0e])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95f295577sm4528564f8f.51.2026.12.15.09.17.34
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 15 Dec 2026 09:17:35 -0800 (PST)
+From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
+To: linux-media@vger.kernel.org
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] media: dvb-usb-v2: fix double free of URBs on allocation failure
+Date: Tue, 15 Dec 2026 20:17:31 +0300
+Message-ID: <20261215171731.87694-1-ahmetbilalyazicioglu@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -70,50 +98,66 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Am Dienstag, 15. Dezember 2026, 15:03:50 Mitteleurop=C3=A4ische Normalzeit =
-schrieb Dmitry Osipenko:
-> On 12/15/26 15:36, Ricardo Pardini wrote:
-> > On 21/07/2026 08:41, Igor Paunovic wrote:
-> >> Add a shared simple-audio-card routing the receiver I2S DAI to
-> >> i2s7_8ch, the receive-only I2S interface dedicated to HDMI RX, with
-> >> the receiver as bitclock and frame master.
-> >=20
-> > Tested on a Mekotronics R58X-Pro (RK3588), on 7.4-rc6 with this patch
-> > and a board DT that enables &hdmi_receiver_sound and &i2s7_8ch. The
-> > board's HDMI0 output is looped back into its HDMI input (3840x2160@30,
-> > default EDID). A 440 Hz / 1 kHz L/R tone played on HDMI0 comes back
-> > on the "RK3588 HDMI-IN" card with the right frequencies and level, at
-> > 48 kHz and 44.1 kHz; 60s at 48 kHz without xruns or dropouts.
-> >=20
-> > Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro=
- (RK3588)
-> >=20
-> > About the cold-start issue from your v3 testing note (EIO until a
-> > video stream has been started once): the driver sets AUDIO_ENABLE but
-> > never resets the audio domain, while the vendor driver writes
-> > AUDIO_SWRESETREQ right after it. Doing the same in
-> > hdmirx_audio_setup() fixes it here: capture works right after boot
-> > and after each replug, without any video stream. I'm sending that as
-> > a separate fix to linux-media eventually.
-> >=20
-> > Heiko: the binding (ee6a964dca65) and the driver (d667a3c4d003) are
-> > in mainline since v7.4-rc1, so 3/4 and 4/4 left behind, do you need
-> > anything else for those? Sorry for pestering, let me know.
->=20
-> Thanks for the testing. Feel free to send fixes.
->=20
-> Heiko, could you please apply the device-tree patches?
+If usb_alloc_urb() fails in usb_urb_alloc_bulk_urbs() or
+usb_urb_alloc_isoc_urbs(), the previously allocated URBs are freed
+without updating urb_list[] or urbs_initialized. The probe error
+path then calls usb_urb_free_urbs() through usb_urb_exitv2(),
+freeing the same URBs again.
 
-I assume the media parts got merged, right?
-Because there (as always) was no public mention of that.
+Remove the cleanup loops and let usb_urb_free_urbs() handle the
+cleanup, since urbs_initialized already tracks the number of
+successfully allocated URBs.
 
-Anyway, we're past -rc7 now, so I haven't yet made up my mind if I'll
-wait till after the merge-window or do a temporary branch meanwhile.
+I found this issue using failslab and KASAN, with help from
+Claude Code in scripting the tests. I reproduced the issue and
+tested the fix on an RTL2832U stick.
 
+With the second usb_alloc_urb() call failing, KASAN reports a
+slab-use-after-free in usb_free_urb() before the fix and no errors
+afterwards. Streaming and rebinding work as before. The isoc path
+was only compile-tested.
 
-Heiko
+Fixes: c79b339f9292 ("[media] dvb_usb_v2: copy current dvb_usb as a starting point")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
+---
+ drivers/media/usb/dvb-usb-v2/usb_urb.c | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
+diff --git a/drivers/media/usb/dvb-usb-v2/usb_urb.c b/drivers/media/usb/dvb-usb-v2/usb_urb.c
+index 2ad2ddeaff51..469d3682da2c 100644
+--- a/drivers/media/usb/dvb-usb-v2/usb_urb.c
++++ b/drivers/media/usb/dvb-usb-v2/usb_urb.c
+@@ -135,7 +135,7 @@ static int usb_urb_free_urbs(struct usb_data_stream *stream)
+ 
+ static int usb_urb_alloc_bulk_urbs(struct usb_data_stream *stream)
+ {
+-	int i, j;
++	int i;
+ 
+ 	/* allocate the URBs */
+ 	for (i = 0; i < stream->props.count; i++) {
+@@ -143,8 +143,6 @@ static int usb_urb_alloc_bulk_urbs(struct usb_data_stream *stream)
+ 		stream->urb_list[i] = usb_alloc_urb(0, GFP_ATOMIC);
+ 		if (!stream->urb_list[i]) {
+ 			dev_dbg(&stream->udev->dev, "%s: failed\n", __func__);
+-			for (j = 0; j < i; j++)
+-				usb_free_urb(stream->urb_list[j]);
+ 			return -ENOMEM;
+ 		}
+ 		usb_fill_bulk_urb(stream->urb_list[i],
+@@ -173,8 +171,6 @@ static int usb_urb_alloc_isoc_urbs(struct usb_data_stream *stream)
+ 				stream->props.u.isoc.framesperurb, GFP_ATOMIC);
+ 		if (!stream->urb_list[i]) {
+ 			dev_dbg(&stream->udev->dev, "%s: failed\n", __func__);
+-			for (j = 0; j < i; j++)
+-				usb_free_urb(stream->urb_list[j]);
+ 			return -ENOMEM;
+ 		}
+ 
+-- 
+2.56.0
 
