@@ -1,95 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797336531;
-	b=bGbfZijkRpBqem3SDWrtmXnet7bDyhehO1OD0rCVNLwDR/UCbu2rHjc9AMPxQwcOkMDK
-	 HJAs1dHVCT3eDaNtQDuxUqQAXA4ro+oO8G+lI9LM14gb6UZ+13ATgD4y6ayOsQ+519ZYE
-	 WBpSHIMpns0mhW1GbxGGYcuyoQUHcwbGkYUoRbrgFhZO3UkFsWBevRTSnYRMPgH99GjCq
-	 xbTcEkaqugHF0PbDLOkRqON+9bWFCDvBZq27KuSaxkbUgK5YcKok0MGQQpxuSm6zYYOyT
-	 SYvvZlqnTrYN278mnhmmeINvIWQVtQtAaNeWekETYKan/jJIP92mikbTtSZ4njVBfHg==
+	t=1797338038;
+	b=tvQ1nGqtiOuAJEkhmxF2EditifAU6axcSGH1oeYb27MbHzaBBdyco1RgPIV2+RhO6A0r
+	 FiiiBmYNjrdmjKvFg486rRt83fY49EG2qBfYhyEwvjEi6cstUbzPdwZDxKV6DKl7+LH0R
+	 baEGWlUIADAArbI8AtF+O/vWowm60AXD+ivJJVEGf3oFnMQIF4JQuo6xCvm+Twp99ZTTD
+	 XAA6MQemjGHm2MLLHws+WhwlKtlS2qvOp3gfUzlAUUZBd+3ExfwY8J+2s7yK0pB/gzt3s
+	 XncHskR/9Wzp/ZBIoQ9/gW8SpKSMuxNMgJXhEBak8MSm4paM9mom3QLMqvOTgKtNIEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797336531;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=J6ded8Nq2GMWxbG4fHd7WiWYmh6oPW9Lh0Z6EHMv0Fg=;
-	b=uz+7ny6jMSIj4ZLG1x3ghuTc6sYtluzJ34c8D/mg3sUR5R94s3KqH9Ge2knxTWFUASpy
-	 0nGse/JoQkQunvwtolYcqHljh5EZi/8FytAuu0QMTyRvYaEa5V5YiRi6flE23CZB7mDAD
-	 YbxK7eE8VvcXGqr82AdD7DC7/nptKdhOzastYvAREHun4qF1pXoXXck03YkJ9OimuF2y6
-	 q93PU7PVekryG/ftLdNuLv7qkfmBj0X1bsGhinlXuivtuvCthKEQAAcx4TecJkWFjZRVx
-	 WiFmm1KwZP0hdHOMtz2IGClGO/DwQGiXh2RKChFUvSEthODGbjWzuf/cto26z1laWmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338038;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=8ok9eG1aJMgadjwEYZiJMgQ+534+7ipoEqErElGuyOI=;
+	b=dvpc9NMPcj2ksLhmWDRfLDIE1dpaD+HeroJtZUNXcGRnIug6U7ON4uJ/6YiaBFKhkte4
+	 REKfqr+/D6e4GzYuycjNARtyIvLM+PmPg354ohOm2Iv2Pg6pzAQ+H+HYxuTaC+Jf+eHE0
+	 tPhP29xe61jb64HYbRiZNI4mfSsEaAq7wQ688cxjhsm85ajMXNftLdPv4I9w2MqrqHr8G
+	 xR89+7OF8UeD76FPD5uv9PmVy7t+pcmQYmiYDumCYhzHfHVLu2HyKteE/OXmMI/ldzqI6
+	 EnNJaoywMqKsE5lQd5tPrQ4LUyU5hC2VxnXYrlDZHYj2/mYCEN8YAdoy8dFntgAozYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YI2RiDa3;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8981C606A31F
-	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 12:08:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8981C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ucLKixDs;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B7859606A31D
+	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 12:33:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7859606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YI2RiDa3
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4e8d74d9b51so54078f8f.3
-        for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 04:08:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797336530; x=1797941330; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J6ded8Nq2GMWxbG4fHd7WiWYmh6oPW9Lh0Z6EHMv0Fg=;
-        b=YI2RiDa3WnsISrLpsQGx/fpOt/VaE+id4zKtSI3fPfCihQ9noV7rUDAtB+QrKvDyiU
-         fzKe5lCWThTNbUcmUoeZAovsDXdsAJIQXJJ/ExKAb1CDIW6iygD23Ln3H1vogv+sAYJF
-         GGTXh44VXYQcJrYnlBybhUyuhoEOwlqy8JOqUgRAXhT1xHHeFo9ZlYh/wFi+rnQuVdER
-         666VBymcSkiBazQruh68jjepdhz36MmkcrPlw9Ip71VWwIUMjNwNzEJ4eVaWu7mYhd+p
-         WR9RakCGw/3cVJnOv4u8TEK3giH/vb8e9Jkn/5r4iLec2AsbVerOYsmimwXiRRuxQEwa
-         sfFA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797336530; x=1797941330;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=J6ded8Nq2GMWxbG4fHd7WiWYmh6oPW9Lh0Z6EHMv0Fg=;
-        b=13cZJCyNgWYw6OrIT2ZXQb72bSp2cMI49QosFa2Q4ejUx2wt90wIFSJ90ejaosqqcE
-         jP2YDf+wk0RqKYtpqCInjlK+EkO5z85Zg1J34E9tPm0G1lZdZpWgDSUhhjBK4sjOZ5Lu
-         1+rKZYCuzyHankY8Dni1drYd3/0DLmtND1yXFyriGaXDw1sx02TY4/VvUHLgMAbXJD5q
-         ASW8Z+aZaoW9Q/yAAvkAfHbTdAz3BfRy1+7fKk6QesNpsDRr2hwITHwreQ7Ujz6BCLlK
-         VfuqXHCgwvYILn1zBXWYKymOv4jxrnYFiY7YXS4oov/6FmfwlDAobmPlKJgoeJnGeS4U
-         FTTQ==
-X-Forwarded-Encrypted: i=1; AL+hErHY6zU7My7ZcHYC3N3swRP3QU6WqrjhVCvaGddmhtQvVbWJ8XcHmFcvI6NS27ssezYrPHy62CO3tRqvIw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE/0tWIDnLWC+XVwnwrB8ZYJk8cAuQxuR8oUTwG3sMJ29GU0z+Z
-	OvsHVG6BYRHUAp54+EEut4hFSKZni/CQiMNheo7iZUJQ5mOVXQTI+63rY00q8zfG/Mg=
-X-Gm-Gg: AZFdTZeHVLyN2icOJua25QUqmi4k7Im3Cwn34gXn2V3fnbSOwY7B1xC4/L9od9KLqb+
-	LTwNeIhaJESubhp5emWHRvc/bk/DHygF/vCvfcRjnnoBbl0JB+XkVm4P6fPJbqvdda651lCc6Sk
-	lX0LL7AnF08WuBU3kBIhmWcflK9dMuT+Sa7qiuZZ9pmsP4Gfv1S5L9X8TMlMopvPcw49zQinFRQ
-	rEbh73s4KSTHG81pPrBunfTRBhx5k4OVI5dptP6TKvfWUp+HMjZiYGB2aTP95hQQZFBE7932b0/
-	r+jAh5rhG2uBmnKkvM+UYcyXZcLMygA4SRDOW08tJ3ot4LYmQuDUeCtQE/zG+NBfH5kSxiV9uxf
-	JbhYP/kU4TY4FP3p4gcIVYDVa/Oa6v/QxPz+tZSlFk1cZD4Jlti/k9wVu5Wixwk4GlFaDY2PxEl
-	62CAJNO1hIlJgM1+6mxQNoawkZ5Fz4AiwEJmQmJXuzhQdy7cymajoT1UqZ2WrlLjU/501q8heRr
-	pbLv9//TDuPwx9WySxPxikoEjMah/Gs1lKM9Qr43SFqhoBCmhp7QXHKozcCTppBtPgNtjR7ahqK
-	k5ywu3p89VL4wO9WaCpOK89JNYcx8T9iBpXGZph8Rho1iEN/4fUJEqqMy51d1tLCH6B5walWy/K
-	m9pM=
-X-Received: by 2002:a05:600c:3f14:b0:4bc:3acc:123e with SMTP id 5b1f17b1804b1-4bc3acc12c4mr155671235e9.2.1797336529761;
-        Tue, 15 Dec 2026 04:08:49 -0800 (PST)
-Received: from localhost.localdomain ([2a02:e0:5b02:1800:389a:990e:90c6:ae0e])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd88439372sm59243655e9.1.2026.12.15.04.08.48
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 04:08:49 -0800 (PST)
-From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
-To: Sean Young <sean@mess.org>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] media: lirc: drop the lirc_dev reference in lirc_unregister()
-Date: Tue, 15 Dec 2026 15:08:45 +0300
-Message-ID: <20261215120845.56327-1-ahmetbilalyazicioglu@gmail.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ucLKixDs
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3FD74143D;
+	Tue, 15 Dec 2026 04:33:54 -0800 (PST)
+Received: from e126453.arm.com (e126453.arm.com [10.33.8.63])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2E7C53F86F;
+	Tue, 15 Dec 2026 04:33:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797338036; bh=3ooVGq5fb4ZEL7oS+3Ou1DBSRZLnAzBD2XWHzbAuho4=;
+	h=From:Date:Subject:To:Cc:From;
+	b=ucLKixDsS76VoywZ0cmIjLjGVYWGs25//vJdf707OilBYxbVxxUFGqNUDhw+yUD87
+	 KYH2FY6HzEcqVf/eHmOfqCgEcJszvPGoO5WwJJW6nf5ePdl9A+mYMI+EkCS0fqy/SO
+	 jO86DzdZrYvnlLL0o1UJpXAo0VOYD7y8pLGeeyAc=
+From: Anthony McGivern <anthony.mcgivern@arm.com>
+Date: Tue, 15 Dec 2026 12:33:40 +0000
+Subject: [PATCH v2] media: mc: Reject disconnected pads on an active
+ pipeline
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -99,57 +56,91 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-mali-c720-media-controller-fix-v2-1-6df14e2f91e2@arm.com>
+X-B4-Tracking: v=1; b=H4sIAKMzIWsC/42OQQqDMBBFryJZd1oTJWJXvUdxEZOxDpikTERax
+ Ls35gTdDLzhz/uzi4RMmMS92gXjRoliyKAulbCzCS8EcpmFqpWWUrXgzUJgO1WDR0cGbAwrx2V
+ Bhok+0OA06tb11mknsuTNmNel4DlkHk1CGNkEO5/a4riVeaZnSmvkb/lmk+fN38WbBAm9lg77p
+ tayqx+G/dVGL4bjOH6aTcFe6AAAAA==
+X-Change-ID: 20261124-mali-c720-media-controller-fix-3efb64d9cd6d
+To: linux-media@vger.kernel.org
+Cc: Anthony McGivern <anthony.mcgivern@arm.com>, 
+ Vincenzo Frascino <vincenzo.frascino@arm.com>, 
+ Nayden Kanchev <nayden.kanchev@arm.com>, 
+ Konstantin Babin <konstantin.babin@arm.com>, 
+ Linus Walleij <linusw@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Hans Verkuil <hverkuil@kernel.org>, laurent.pinchart@ideasonboard.com, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Anthony McGivern <Anthony.McGivern@arm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797338034; l=2357;
+ i=Anthony.McGivern@arm.com; s=20261124; h=from:subject:message-id;
+ bh=7ZoWjvuYuSriMhc3lfOZ6SY6VzIkSiIimXScTNzSMTo=;
+ b=/2YQ9vK5FcnrSOHVR3H7IjsAOtkXXvIiMijSiaQA3kuT68lX6lcyBdk+VtUXBHrvEdX6AsQ4b
+ yYFimX+8aihD2vM8gnCNiowdy+yIKl69JExHQFAEPNBAY9EAXQUQqW6
+X-Developer-Key: i=Anthony.McGivern@arm.com; a=ed25519;
+ pk=cvw1HHVRuWpdkn55JpnRyCO2oGBkBWaBXcc2S3CmHTU=
 
-lirc_register() initializes dev->lirc_dev and takes a reference on
-dev->dev, which is dropped by lirc_release_device(). However,
-lirc_unregister() calls cdev_device_del() without dropping the
-reference from device_initialize().
+From: Anthony McGivern <Anthony.McGivern@arm.com>
 
-This prevents both lirc_release_device() and rc_dev_release() from
-being called, leaking the rc_dev structure, raw event state, device
-names and the raw event thread's task_struct.
+When a pipeline is already active, __media_pipeline_start() skips
+graph validation and increments the start count. It assumes that the
+initial graph walk included the origin pad of every subsequent start.
 
-Restore the put_device() after cdev_device_del(), which was removed by
-commit 7e45d660e4d4. Open files keep the lirc device alive through the
-cdev, and lirc_open() holds a separate reference on dev->dev, so the
-device is not released prematurely.
+For example, rkisp1 shares a pipeline between its mainpath and selfpath
+capture nodes. If the link from the ISP to the selfpath resizer is
+disabled when mainpath starts, the graph walk skips selfpath. Starting
+selfpath then succeeds and rkisp1 can program the capture hardware
+without validating the formats on either side of the resizer.
 
-I found the leak with kmemleak during repeated unbind/bind cycles of an
-RTL2832U USB stick (dvb_usb_rtl28xxu), using tests scripted with the
-help of Claude Code.
+The selfpath capture pad still has no pipeline assigned to it. Stopping
+selfpath therefore triggers WARN_ON(!pipe) in __media_pipeline_stop()
+and leaves the start count elevated, preventing the last stop from
+releasing the pipeline.
 
-Tested on media-next with KASAN, kmemleak and kprobes. Before the
-fix, five unbind/bind cycles resulted in five calls to
-lirc_unregister() and rc_free_device(), but no calls to
-lirc_release_device(), rc_dev_release() or ir_raw_event_free().
-With the fix, all three release functions were called five times.
+Return -ENOLINK for a disconnected origin pad before incrementing the
+start count.
 
-Also tested unbinding with /dev/lirc0 held open and ir-ctl blocked
-in read(). The reader was woken with ENODEV, subsequent read() and
-ioctl() calls on the stale fd returned ENODEV, and the release
-occurred on close. No KASAN reports were observed.
-
-Fixes: 7e45d660e4d4 ("media: lirc: allow lirc device to be opened more than once")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
+Signed-off-by: Anthony McGivern <Anthony.McGivern@arm.com>
 ---
- drivers/media/rc/lirc_dev.c | 1 +
- 1 file changed, 1 insertion(+)
+Changes in v2:
+- Return -ENOLINK instead of -EINVAL when starting an active pipeline from a
+  disconnected pad.
+- Expand the commit description with an rkisp1 example and explain the
+  resulting WARN_ON in __media_pipeline_stop().
+- Link to v1: https://lore.kernel.org/r/20261124-mali-c720-media-controller-fix-v1-1-961de9306170@arm.com
+---
+ drivers/media/mc/mc-entity.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/media/rc/lirc_dev.c b/drivers/media/rc/lirc_dev.c
-index f7b8f1f66d9b..34f0dfec2ae1 100644
---- a/drivers/media/rc/lirc_dev.c
-+++ b/drivers/media/rc/lirc_dev.c
-@@ -790,6 +790,7 @@ void lirc_unregister(struct rc_dev *dev)
+diff --git a/drivers/media/mc/mc-entity.c b/drivers/media/mc/mc-entity.c
+index 7938f785e2e3c76372a585426faa0482d78083ef..4f1fac83af40771bc5e3ece90d7463e9c5cb4021 100644
+--- a/drivers/media/mc/mc-entity.c
++++ b/drivers/media/mc/mc-entity.c
+@@ -791,10 +791,13 @@ __must_check int __media_pipeline_start(struct media_pad *origin,
+ 		return -EINVAL;
  
- 	cdev_device_del(&dev->lirc_cdev, &dev->lirc_dev);
- 	ida_free(&lirc_ida, MINOR(dev->lirc_dev.devt));
-+	put_device(&dev->lirc_dev);
- }
- 
- int __init lirc_dev_init(void)
+ 	/*
+-	 * If the pipeline has already been started, it is guaranteed to be
+-	 * valid, so just increase the start count.
++	 * If the pipeline has already been started, ensure the pad is a part of the pipeline.
++	 * If so, it is guaranteed to be valid, so just increase the start count.
+ 	 */
+ 	if (pipe->start_count) {
++		if (!origin->pipe)
++			return -ENOLINK;
++
+ 		pipe->start_count++;
+ 		return 0;
+ 	}
+
+---
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+change-id: 20261124-mali-c720-media-controller-fix-3efb64d9cd6d
+
+Best regards,
 -- 
-2.56.0
+Anthony McGivern <Anthony.McGivern@arm.com>
 
