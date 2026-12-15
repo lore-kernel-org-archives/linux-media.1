@@ -1,85 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797372458;
-	b=hpmVXmveCbmMEHw2XsSQhfts0BYzbWpL5CHDdo2jfrZ2pRWmSS9N23ooZ3PnTtjjRUR7
-	 Aeevd2rUM5TRMhqcZYg6vAa3mnSQUf/l9nj7b+Sc2aQXc6VGSNsVqabcfrsD6e1bv+ENn
-	 3EgqZaIFo3iObpGn9S3vWLguN4l5124eY2M1ObkJ8CfQiJwvQrwhdGb0q6xTTRjmKW3M6
-	 MxvI34Xj8SHvteSU/9GISb0jaW/bKQQwdqG7PUtTij+mTLzUpBK2L0m7KOmPlYyKydKts
-	 o4ZnmTVKbmsWa+Ew1nWfNJRUDLpL1mDBQaqWRUzZSKpiBqLcXrlCXe2PGvfXs0ShEfw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797372458;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
-	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=Bx2d4SO+X2/3sZoeNTwk15COb6+ES1yRjc0J/Wgrwmc=;
-	b=4pwzOPf5Ba6oDlYHBv0ZpO6ATnJfOWPywsdi5urHht/nSE3mM7indW4XaNWOZHAZJhOP
-	 XbuMxpK8DzjNe4Tnaq1o/EP0A6UlDyw13LeZ0zDHtW1XYjtk2WnR/gpTbQad71A0Srol5
-	 6S/sH0IDoI6d1UGOUp6F6mA368WhkYxcR1hp2gzxUWCNdX+xVaRI69CswSFOLU9DJHIug
-	 fhBQvE1J7xrSbMGqI9ICIpDyb+9EobCwzJ3cOgRJRPYNIGWcHoVXDJMG+OGti9lp1pAen
-	 nfltV2qDKcpvwz3O2jBpSdikDxKCuZAm9G4eVQvwrm5z9kgQvbPSkZ+QBXgZ16AZZfg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SMURUCyx;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797372691;
+	b=4NLN4MqpzBgHAEzHEnZRLy/a617l3bZRDOswQzBctFTqkW3Mek+zdib0CO3cKK7kvdV4
+	 +tYjVqmo1VGoPm16lK4+Esx93OV71l007h33aC0h/pjCCxcHWltxWOxJyfp+9IGrIuwTH
+	 YSqTWZITKwwG19gareuz5QNPa7VN0SOSDOHb3YaAl/0FeRZfwwsXmTn2yu3bXWH8mjuOS
+	 UWS3B+xM7Rwra2dqAHFQXPpC3nye8IupSAdJcG1wHyHk31H1Deu+EVQhngijYNxTz8/ZU
+	 PiDwAmyGcn/tUco2H6YyGfEwc0HMez89nvcuDQOWJvqcfXNlBMk/K1idtpBkcB0DMqg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797372691;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=M++qBRP5JQsouYt+7VmeE10tNjUFsXhjbOzbEwxxebc=;
+	b=sPvhjYqpFxI5pa1BMlvSkoxTxfd0KKqCd2XUiSIDWnxrQ5vyorMown2Zw66INduaDdQb
+	 3FEV+CzhpSXV6gcCcfd+APyH2trIxm3o2M0s+juHAOtbcxCz2kd3vdBuov5Pj99Zr8lqH
+	 LF1rGTREEwn3QRln4D99POSQwNWePhRn+iAfkejUcR8okGS4a9EjMwpT+gaj/OXZuA9H3
+	 7due5sX3CL7OLtT5hP+tZoeaoOaIqvrJXk5fUSgP16e19XeEgdntx1+O75Hdf/Sx26kRN
+	 55HnjXAm+wRTe1bQBo2ysQa4MGfjnyTdkuwjNXBGvRZ+YK6ACyn0VHZrZaeXRlkwNIg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UwFmsfRX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77523606A32D
-	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 22:07:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77523606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9108606A31D;
+	Tue, 15 Dec 2026 22:11:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SMURUCyx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797372458; x=1828908458;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=Bx2d4SO+X2/3sZoeNTwk15COb6+ES1yRjc0J/Wgrwmc=;
-  b=SMURUCyxQW/TPsZGGJLdMpwACRhINXQVDNsTuJGVqRS2gPnYph9576vc
-   osc2MS67kqHpak5HLXw4TF4PVzR8htb+mKyuZbG8qHLwvPEenf1ZN80ty
-   iM2IPOakYyknxUXHb3kVtDkLAV75kwjx3Rl5EBAaxGK8ys7sqtEBDbX0V
-   yEbVenf3jVspmcCugrDXgy1zX8zk8aUlybSn9bPdrf//B+N/JSAlMHPkf
-   KxKAbCEyKtAuvN9uGlmXBJS67mbTdNOPx8c88YqXbebkNi4p6CByIBmfK
-   u9/WscmERNAC5ZjggoCKyFcFxa9pcgzyZhsvk0vR0qYMmDcA2za+2QD7M
-   A==;
-X-CSE-ConnectionGUID: kCdHM04STVGsyKkYQhDiwg==
-X-CSE-MsgGUID: Y26treXbQkWZzEzZ5c1HuA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6351285"
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6351285"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 14:07:36 -0800
-X-CSE-ConnectionGUID: lS7sZh7OTSetNCqlItc/vg==
-X-CSE-MsgGUID: xvCO84ZmTiaYjDFwEWeiSg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="16940239"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.244.185])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 14:07:33 -0800
-Received: from kekkonen.localdomain (localhost [IPv6:::1])
-	by kekkonen.fi.intel.com (Postfix) with ESMTP id F03D4120EC9;
-	Wed, 16 Dec 2026 00:07:29 +0200 (EET)
-Date: Wed, 16 Dec 2026 00:07:29 +0200
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
-To: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	=?iso-8859-1?Q?C=E9dric?= Bellegarde <cedric.bellegarde@adishatz.org>,
-	Kieran Bingham <kieran.bingham@ideasonboard.com>,
-	Naushir Patuck <naush@raspberrypi.com>,
-	Joonhoe Kim <26rote@gmail.com>, David Heidelberg <david@ixit.cz>,
-	linux-media@vger.kernel.org
-Subject: Re: [PATCH v2 4/6] media: v4l2-subdev: Extend
- V4L2_SUBDEV_FL_PM_RUNTIME flag to cover VCMs
-Message-ID: <ayG6IQBWg4LG8oBd@kekkonen.localdomain>
-References: <20261214224030.5039-1-johannes.goede@oss.qualcomm.com>
- <20261214224030.5039-5-johannes.goede@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UwFmsfRX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797372690;
+	b=Dqky1vc8KT++0yQvQdwGUF4jjzR2HxeZUacWgFhSdPr8R4FOKVcSZyG+uCHZqWkux7ja
+	 mhlnGcoZEJ2czMVu86tf2DnOiffWXo+a5VEUB3STpCMfSdM/qXH4WDMdL3mVxvGR1uXhU
+	 K3EtR6CwavmuAtCy1PBt1o6py0CC5xF+JESWY4SjDBmuQEgV8L7W1bltbxx8Ht6XdIJrS
+	 Rcc5lxB/X5Qh/DjOolHFc8wnu4B3bdX8qvfgYZlOppSifWa44mSneT0CiTCFmMW+eBtf6
+	 AY9XTg4O3kCBXfoMiGYfkc/Ut3p5GwNXNVyM2zndxp4HbILR3lLr/N6sEI/L8spr3LQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797372690;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=M++qBRP5JQsouYt+7VmeE10tNjUFsXhjbOzbEwxxebc=;
+	b=Sn3Q7a86+DWm5heDUl82GKa8SrEID5jevrn1tt6tPVeMyE9jTuEeh9KXuKlHSvLxam+i
+	 mybABeqoXq42x/YmFUebs+8PsIf5/rjLhquSMnOonmynPQYa4LQbJsEoPnp21814dlbhE
+	 yGoQBy8PiI/57IYh0xnwYCrVG6lbPDC5NFMslmWH3yegzN1bYn4ufd5K6KFXKRKYhUsPv
+	 UE+KrT6wjl8R0yyvrtNtZtI5uSLzG1lU2BYAVjtoHTkFkr4ANoc47gTLnsIgLP010OoiA
+	 uYUdbJZBcNs3fTT3FmVsHVKfhd3anY4rZGIn//ixnWD4EerzCnr14ikOXKOKixEErZg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E472B1F00936;
+	Tue, 15 Dec 2026 22:11:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797372690;
+	bh=M++qBRP5JQsouYt+7VmeE10tNjUFsXhjbOzbEwxxebc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=UwFmsfRXvbVdBNGVvyz3aRc02x5RnYbwZi+CsnDmXg0zszghfGm/4QsUpFYjb4Gs7
+	 8UtjBc1672WG6OSEkkcfkJVhUA2Ut6gmEhQKHCmBnimia0JlsZH69O4HxDF/M9FJze
+	 tpdNHx3gJPNg6bBvyuPeqJ4naCcYMwB+mE4psQ97NZ28brSYv90EMJjdEw7mDYAnA/
+	 Jw/7fJZJF5tZgzbb7LXdJTQkQbyJEXa2kLn4M8DA39NdmjkjgEgYQ12OqlgjC4Qulr
+	 5os/TnLI1pz22f6qnyAiHU5cixB6SvqNXIH3libCdIMgn37lQUTSl0C3BbrRu91OlA
+	 RLhg4KhTv69Qw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 61B1C5438F;
+	Tue, 15 Dec 2026 22:11:29 +0000 (UTC)
+From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 16:11:30 -0600
+Subject: [PATCH] media: i2c: ov2659: Fix runtime PM leak when setting test
+ pattern
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -89,196 +83,94 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261214224030.5039-5-johannes.goede@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-kbug-l3379-v1-1-70fabd3f0a53@gmail.com>
+X-B4-Tracking: v=1; b=H4sIABG7IWsC/yXMQQ5AMBBA0avIrDUxlRKuIhZag0GQVkUi7q5Yv
+ sX/FziyTA7K6AJLBztelwCMIzBDs/QkuA0GmcgMJSoxad+LOU3zQmRGSZVjgYnWEILNUsfnN6v
+ q387rkcz+HuC+H7Lpx+VuAAAA
+X-Change-ID: 20261215-kbug-l3379-6c52571910bb
+To: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Benoit Parrot <bparrot@ti.com>, linux-media@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Zijie Zhao <zzjas98@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797372689; l=2078;
+ i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
+ bh=zGSOkyJUKDvDf8+DF/upE52KhW0cNGYEpIY8C75sh7Q=;
+ b=60dqpOVdKy5LsldJw++7nbo5QtwP7LtUM7PNQOk4NGSiFFq0bVanLqXQgr46DPbtyetNC+DRS
+ bkZtmD7Of5yBp+6KVWyNzXnjM0PhrrDT1zoR39RZ+AJSTnXJtb6lBit
+X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
+ pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
+X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
+ auth_id=1816
+X-Original-From: Zijie Zhao <zzjas98@gmail.com>
+Reply-To: zzjas98@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Hans,
+From: Zijie Zhao <zzjas98@gmail.com>
 
-Thanks for the set.
+ov2659_s_ctrl() takes a runtime PM reference with
+pm_runtime_get_if_in_use(), but the V4L2_CID_TEST_PATTERN case returns
+directly and skips the pm_runtime_put(). Each test pattern change while
+streaming leaks a usage count, so the sensor is never runtime suspended
+after streaming stops. Release the reference on all paths, and only
+when it was acquired.
 
-On Mon, Dec 14, 2026 at 11:40:28PM +0100, Hans de Goede wrote:
-> Currently VCM drivers power-up the VCM as soon as the VCM's /dev node
-> is opened and through the runtime-pm device-link to the sensor on x86_64
-> this also powers up the sensor.
-> 
-> Powering both up at the same time often is necessary because in practice
-> the two are tightly coupled, sharing the same I2C bus, regulators, power-
-> down GPIO, etc. Not powering up both together can lead to issues because of
-> e.g. the unpowered one pulling the I2C lanes low.
-> 
-> Powering up the VCM and sensor when the /dev node is opened is undesirable,
-> without a VCM sensors delay powering up until streaming is started. This
-> allows querying / negotiating capabilities without powering things up.
-> 
-> Sometimes a long running daemon like pipewire may keep the /dev node open
-> all the time. The kernel should still be able to powerdown the VCM + sensor
-> in this scenario.
-> 
-> This commit extends the V4L2_SUBDEV_FL_PM_RUNTIME flag to cover VCMs,
-> allowing VCM drivers who opt-in to this to instead have the VCM powered-up
-> at the same time as the sensor when streaming on the sensor the VCM is
-> associated with starts. This is much better than keeping the VCM on all
-> the time when its /dev node is open.
-> 
-> The new sd.vcm and sd.sensor links are managed by the v4l2-async code and
-> are protected against races by the v4l2-async list_lock.
-> 
-> Note that there is no protection against the theoretical case of a subdev
-> being unregistered while streaming. This is a generic pre-existing / known
-> problem with the media-controller / async framework.
+Found by a static analysis tool.
 
-Right now we cannot safely remove entities from the media graph nor
-unregister sub-devices, but work on this will continue once the Media
-device refcounting series is merged. So I think we should avoid add any
-roadblocks that make fixing this harder.
+Fixes: 2b4a07a0dd33 ("media: i2c: ov2659: Add powerdown/reset gpio handling")
+Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+---
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
-What I think is problematic here is having references both ways. That means
-you cannot meaningfully remove either device (sensor nor VCM) as something
-would be always holding that a reference whatever would be about to be
-removed.
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/media/i2c/ov2659.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/media/i2c/ov2659.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-It should be also documented under which conditions the vcm and sensor
-sub-device fields can be accessed.
+diff --git a/drivers/media/i2c/ov2659.c b/drivers/media/i2c/ov2659.c
+index 5bc30e7b8325..275dd5d76683 100644
+--- a/drivers/media/i2c/ov2659.c
++++ b/drivers/media/i2c/ov2659.c
+@@ -1231,18 +1231,22 @@ static int ov2659_s_ctrl(struct v4l2_ctrl *ctrl)
+ 	struct ov2659 *ov2659 =
+ 			container_of(ctrl->handler, struct ov2659, ctrls);
+ 	struct i2c_client *client = ov2659->client;
++	int pm_ret, ret = 0;
+ 
+ 	/* V4L2 controls values will be applied only when power is already up */
+-	if (!pm_runtime_get_if_in_use(&client->dev))
++	pm_ret = pm_runtime_get_if_in_use(&client->dev);
++	if (!pm_ret)
+ 		return 0;
+ 
+ 	switch (ctrl->id) {
+ 	case V4L2_CID_TEST_PATTERN:
+-		return ov2659_set_test_pattern(ov2659, ctrl->val);
++		ret = ov2659_set_test_pattern(ov2659, ctrl->val);
++		break;
+ 	}
+ 
+-	pm_runtime_put(&client->dev);
+-	return 0;
++	if (pm_ret > 0)
++		pm_runtime_put(&client->dev);
++	return ret;
+ }
+ 
+ static const struct v4l2_ctrl_ops ov2659_ctrl_ops = {
 
-> 
-> Cc: "Cédric Bellegarde" <cedric.bellegarde@adishatz.org>
-> Cc: kieran bingham <kieran.bingham@ideasonboard.com>
-> Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-> ---
-> Changes in v2:
-> - Change clearing of sd.vcm pointer on unregister to use a back-pointer
->   to the sensor to avoid needing to call media_device_for_each_entity()
->   which causes a bunch of locking problems
-> - Clear sd.vcm (and the new sd.sensor) on media_create_ancillary_link()
->   errors
-> ---
->  drivers/media/v4l2-core/v4l2-async.c  | 26 ++++++++++++++++++++++----
->  drivers/media/v4l2-core/v4l2-subdev.c | 22 ++++++++++++++++++++++
->  include/media/v4l2-subdev.h           |  4 ++++
->  3 files changed, 48 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/media/v4l2-core/v4l2-async.c b/drivers/media/v4l2-core/v4l2-async.c
-> index d58e8203f49f..e9655c7f3a60 100644
-> --- a/drivers/media/v4l2-core/v4l2-async.c
-> +++ b/drivers/media/v4l2-core/v4l2-async.c
-> @@ -316,6 +316,8 @@ v4l2_async_nf_try_all_subdevs(struct v4l2_async_notifier *notifier);
->  static int v4l2_async_create_ancillary_links(struct v4l2_async_notifier *n,
->  					     struct v4l2_subdev *sd)
->  {
-> +	lockdep_assert_held(&list_lock);
-> +
->  #if IS_ENABLED(CONFIG_MEDIA_CONTROLLER)
->  	struct media_link *link;
->  
-> @@ -330,16 +332,32 @@ static int v4l2_async_create_ancillary_links(struct v4l2_async_notifier *n,
->  		return 0;
->  	}
->  
-> -	link = media_create_ancillary_link(&n->sd->entity, &sd->entity);
-> +	if (sd->entity.function == MEDIA_ENT_F_LENS) {
-> +		dev_dbg(n->sd->dev, "Using %s VCM\n", dev_name(sd->dev));
-> +		n->sd->vcm = sd;
-> +		sd->sensor = n->sd;
-> +	}
->  
-> -	return IS_ERR(link) ? PTR_ERR(link) : 0;
-> -#else
-> -	return 0;
-> +	link = media_create_ancillary_link(&n->sd->entity, &sd->entity);
-> +	if (IS_ERR(link)) {
-> +		sd->sensor = NULL;
-> +		n->sd->vcm = NULL;
-> +		return PTR_ERR(link);
-> +	}
->  #endif
-> +	return 0;
->  }
->  
->  static void v4l2_async_device_unregister_subdev(struct v4l2_subdev *sd)
->  {
-> +	lockdep_assert_held(&list_lock);
-> +
-> +	if (sd->sensor)
-> +		sd->sensor->vcm = NULL;
-> +
-> +	if (sd->vcm)
-> +		sd->vcm->sensor = NULL;
-> +
->  	v4l2_subdev_put_privacy_led(sd);
->  	v4l2_device_unregister_subdev(sd);
->  }
-> diff --git a/drivers/media/v4l2-core/v4l2-subdev.c b/drivers/media/v4l2-core/v4l2-subdev.c
-> index 9e911174e2ef..c5bfd025b318 100644
-> --- a/drivers/media/v4l2-core/v4l2-subdev.c
-> +++ b/drivers/media/v4l2-core/v4l2-subdev.c
-> @@ -175,12 +175,32 @@ static int v4l2_subdev_pre_stream_on(struct v4l2_subdev *sd)
->  {
->  	int ret;
->  
-> +	/*
-> +	 * Power on the sensor first. This assumes that any I2C transfers for
-> +	 * the sensor are done from its enable_streams() op while for the VCM
-> +	 * the power-on will also involve I2C transfers for initialization and
-> +	 * restoring the last written focus control value.
-> +	 *
-> +	 * The sensor and VCM are often thightly coupled, sharing the I2C bus,
-> +	 * regulators, power-down GPIO, etc. and I2C transfers to the VCM might
-> +	 * fail because of the sensor pulling the I2C lanes down when off.
-> +	 */
->  	if (sd->flags & V4L2_SUBDEV_FL_PM_RUNTIME) {
->  		ret = pm_runtime_resume_and_get(sd->dev);
->  		if (ret)
->  			return ret;
->  	}
->  
-> +	if (sd->vcm && (sd->vcm->flags & V4L2_SUBDEV_FL_PM_RUNTIME)) {
-> +		ret = pm_runtime_resume_and_get(sd->vcm->dev);
-> +		if (ret) {
-> +			if (sd->flags & V4L2_SUBDEV_FL_PM_RUNTIME)
-> +				pm_runtime_put(sd->dev);
-> +
-> +			return ret;
-> +		}
-> +	}
-> +
->  #if IS_REACHABLE(CONFIG_LEDS_CLASS)
->  	if (!IS_ERR_OR_NULL(sd->privacy_led))
->  		led_set_brightness(sd->privacy_led,
-> @@ -196,6 +216,8 @@ static void v4l2_subdev_post_stream_off(struct v4l2_subdev *sd)
->  	if (!IS_ERR_OR_NULL(sd->privacy_led))
->  		led_set_brightness(sd->privacy_led, 0);
->  #endif
-> +	if (sd->vcm && (sd->vcm->flags & V4L2_SUBDEV_FL_PM_RUNTIME))
-> +		pm_runtime_put_autosuspend(sd->vcm->dev);
->  
->  	if (sd->flags & V4L2_SUBDEV_FL_PM_RUNTIME)
->  		pm_runtime_put_autosuspend(sd->dev);
-> diff --git a/include/media/v4l2-subdev.h b/include/media/v4l2-subdev.h
-> index 75fcddecf503..bbdc4f170424 100644
-> --- a/include/media/v4l2-subdev.h
-> +++ b/include/media/v4l2-subdev.h
-> @@ -1061,6 +1061,8 @@ struct v4l2_subdev_platform_data {
->   *		driver. This is	optional. If NULL, each state instance will get
->   *		a lock of its own.
->   * @privacy_led: Optional pointer to a LED classdev for the privacy LED for sensors.
-> + * @vcm: Optional pointer to vcm associated with a sensor subdev.
-> + * @sensor: Optional pointer to sensor associated with a vcm subdev.
->   * @active_state: Active state for the subdev (NULL for subdevs tracking the
->   *		  state internally). Initialized by calling
->   *		  v4l2_subdev_init_finalize().
-> @@ -1108,6 +1110,8 @@ struct v4l2_subdev {
->  	 */
->  
->  	struct led_classdev *privacy_led;
-> +	struct v4l2_subdev *vcm;
-> +	struct v4l2_subdev *sensor;
->  
->  	/*
->  	 * TODO: active_state should most likely be changed from a pointer to an
+---
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+change-id: 20261215-kbug-l3379-6c52571910bb
 
--- 
-Kind regards,
+Best regards,
+--  
+Zijie Zhao <zzjas98@gmail.com>
 
-Sakari Ailus
+
