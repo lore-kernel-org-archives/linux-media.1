@@ -1,54 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797370994;
-	b=KCOi/HqN/m7dXj/x42PrIz9K15k9vXsx4EBh/E6hVLJ1dYpZQpLhKzmQJpVBR9rtnLMz
-	 HretizG8HCzWr7ITPflms4J1KtqV81Zhc4214nrzpwuuYtAUBPZYN5Xf51LuKS7sjkeEy
-	 +HJHrLDCDeLQbfAEN2Q+6txnredeGAA0a/dC69ki9+FrOX9FfM9jzxVCKQXsIZpz8TWlb
-	 AnjD2vhW8PoGae0drIRMvoqo5F6PLKAfyHZLHRwZa3rUq9uME9FcawV0dW4jet2f4f2AI
-	 /D6mEWI4TKQVQEfIC2dLaoA0gzjtqPqlLTpTLNy/Z764449O3xHXaL0+J51o6aPeLug==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797370994;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=4+in3mqGVu/K/FWLPUw36jvTAvnmQBMIgVnxbZfsPQQ=;
-	b=Vo8DaF4QAEyTMbUw3i+WRtXZrN1srrQXNX/+XvDzdScGA1auycHAw95VWgfbakiO/xEV
-	 2hO9UDqEcyEzsqigw8TCFi3KmQLC1SwGHKqHefNMAaSTIDwtEFr8+m63rebmIX9JXpiIJ
-	 aQGk/AA7TMMM46RjiSR+GRRKRj1c7+ifXsNK/4VfmDcR69EM36rYjLA/PagnON892USd8
-	 wIe27S0V425fPxnIKR7Yvl5iZiSWFOZU1Ao1VS3+36Td2CzDzL1qywF4K9a4SjqceyQKu
-	 5tsfuW+xfRykvrfnCiu/3n1rJEojMoSIt6Ikv0i1YCvt+45hcGB7sANeHoOJ2sHD2Ug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=H5507HHp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797371033;
+	b=iQPd011NZbFQJUSujSJnYL41iXLIfZZ6xBbmAcrBODvmY5iiHYTqpww/nB9ieKCj0zAC
+	 hcs1UIKszngpQl3EOU/TX7rkGtSKxXCzEFCTsZF6khBHdcigLAS83/PhS/GMGiFndW9f9
+	 8lhxLDtcB4MFwpA+Ruo4MeWMw8khmRk6Whgw05rtn8nKv0xHC3g95HkpYqIvrlkuZ2Sod
+	 X7ldR18PD2RHrZyvXAIJn647duZHrQv3nCxYs5lgYzM6YJ2gL1u6gB9Dr0iTc+ed7OEdb
+	 DqjChgfXHeic3rls9BDP2YTaRx7ZxLlIu/XoVz8msSSWLU0+7sIfzWNyricqW1HPUjQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797371033;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=G2YIxl464PIDDYPjDMor1fzJYcELCQzOx0IYuMHdSYA=;
+	b=nCQ/TMlLJgvQTF1eKBgyDqAFA7CKRw/hogS08IFbdGy8igoKKc+hPmU0M+rSzqPJshy7
+	 k5BpIYMzcnDvuNJCbJoRfCTZe5xrX1zjhjs3icTSJwJ4H4ONuf1v0dYh/XRbzLrf9ZwYg
+	 v0Jdt1SUt88seHomcwSPW/GSkCp+lSC3JbvAz3WmaKzVrJ2N0XMOrMJBAjSglE3rtTeA/
+	 6U7dDG3+bQOK4zMO9EEIhBtayLeuePrQmQXhOmHFdKybh/IDsCFUIj8qQAE9fp/MD3Jua
+	 2htYXbd3yuJctGhPl/NWXDyvjlFlZHNZBBfHokrkqMuMFCCzw21xjbs6upWBJsnhbSQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=fifTbgEq;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D45B2606A31D;
-	Tue, 15 Dec 2026 21:43:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D45B2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA2B606A31F
+	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 21:43:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBA2B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=H5507HHp
-ARC-Seal: i=1; a=rsa-sha256; t=1797370963; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=kCFxxtZNXO6dHCq7LRlELG7MgJqLysLGUOnwCGm4XMaVARVs2agw+xrei8WC37Iri2ruimB4D9+qRjpgQvjpFA38fmJT/6VDbUblASnBZ730gF21lRI7kKyI0beoJySNkzJpA8zwjUwtw2YHDjZ1vEZhbIa1RIUEbwMNAyNwxOo=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797370963; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=4+in3mqGVu/K/FWLPUw36jvTAvnmQBMIgVnxbZfsPQQ=; 
-	b=PEX8tBWCGaoteYDrewu7Q4pSvPdz3Xzk++j0Ceezu7dp2eIr2B0L3k7FwBLgTMANnFREzJlvsuxmHJ09CRJI6oqilkWq1gEJFdS7CzmYmEQDj99NJT3jFPKydbUxiuU3KWFVIjGjF53gGwOFgUSW8Az0Lq5vve81jp0adOrCgo0=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=dmitry.osipenko@collabora.com;
-	dmarc=pass header.from=<dmitry.osipenko@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=H5507HHp88TdSBR6u5cOpyiwgdUMJ71mso+pHBnk3zgUWQt4IQpYrQd47F4L8ZpZrW6os669LWGi+AMhtF8R18NkC8wmu/VobEbCoEkICrVPNjASXbCsL4vJLf/PcdVc3aPVKMJe6sCaV/00B7+ClnJAEzTNl1YUoHJBW7FWB8E=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=4+in3mqGVu/K/FWLPUw36jvTAvnmQBMIgVnxbZfsPQQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797370962270286.3021505352307;
-	Tue, 15 Dec 2026 13:42:42 -0800 (PST)
-Message-ID: <897c85e3-c7e2-4173-b2d3-e11a8a3e245d@collabora.com>
-Date: Wed, 16 Dec 2026 00:42:36 +0300
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=fifTbgEq
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id EB7AE40E021D;
+	Tue, 15 Dec 2026 21:43:49 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id bPr_Qg5zY02i; Tue, 15 Dec 2026 21:43:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797371026; bh=G2YIxl464PIDDYPjDMor1fzJYcELCQzOx0IYuMHdSYA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=fifTbgEqaeAVyOyfFpOPMC5YVsbi82SIYvPb0TGy0104Ngq64ON87BkvzB+guNF89
+	 mA9u4Ntdf+UIvlOPMihk4bInCmeEK8R/vevB1txBWKx/TRLul4pfJISkGdRnvBsKRM
+	 IP5aviZ5R03J58NpiCTdRD/qQEUK0z54xg4QHg+Cna/w86ukuX1XHWYIrG/xKQuAxx
+	 oEkjQi7JfKNUcmbYALQv/f8OB/qRdHmUYX0Y+X4+i7DSLSk4+apVDaMTECAc9xYYmq
+	 HKJ83jaCu3W3+noOQuvwszag/PargdL8LrYMNfbvlEtivS9wasVsswDEHzcFo/4u7Y
+	 RuseWl/lpaYNO+A5lK5/09YlHdb6kP5r9pXjRO00gkvehEone3jhye9BAKoqHgpOu1
+	 mSC3HMasj1NzTp5MXiyTYB+GYKAFmwGdP7RxLLc6CLB+iwMev37xPh66soSlNdXBlU
+	 xrdV+15AN7SdMMBJ+hpMYHesDvIHRE5zeegcglNf7B4j5LStfqAa04Ay7cGy+f3ado
+	 Ws2tGCPE725aNPkVzVW5UONa5EEpR60JLseMRbwVOTXHei3xQablvyyJjNaZm+dYku
+	 x1/uCFfTSljG46fMEbZ02gOOn++GXnk+xJgnEMYhD17gEieOdbd7oh5O0y66U5iJQ9
+	 kmvMywsKMZABCMCZvFsx5fx8=
+Received: by mail.alien8.de (SuperMail on ZX Spectrum 128k, from userid 1005)
+	id 55E3440E023A; Tue, 15 Dec 2026 21:43:46 +0000 (UTC)
+Date: Tue, 15 Dec 2026 21:43:46 +0000
+From: Borislav Petkov <bp@alien8.de>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <20261215214346.GCayG0koH39qO5YH67@fat_crate.local>
+References: <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+ <yq5a1p7qud3z.fsf@kernel.org>
+ <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+ <yq5acxr5ra33.fsf@kernel.org>
+ <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
+ <yq5azeu9e7jt.fsf@kernel.org>
+ <20261213221307.GKax8YczYovPlxZEIw@fat_crate.local>
+ <yq5ase00344m.fsf@kernel.org>
+ <20261214061158.GAax-IripWzjPJIycu@fat_crate.local>
+ <yq5ald5s2x7i.fsf@kernel.org>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,70 +113,27 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/4] arm64: dts: rockchip: add HDMI RX audio on RK3588
-To: =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
- Ricardo Pardini <ricardo@pardini.net>, Igor Paunovic
- <royalnet026@gmail.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, linux-media@vger.kernel.org,
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- kernel@collabora.com, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20260721064115.64809-1-royalnet026@gmail.com>
- <2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net>
- <798cef54-e6c0-4e79-bfb4-9101fde716af@collabora.com>
- <CS85QZpsSnSzhI_U2uHIiQ@sntech.de>
-Content-Language: en-US
-From: Dmitry Osipenko <dmitry.osipenko@collabora.com>
-In-Reply-To: <CS85QZpsSnSzhI_U2uHIiQ@sntech.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <yq5ald5s2x7i.fsf@kernel.org>
 
-On 12/15/26 20:11, Heiko Stübner wrote:
-> Am Dienstag, 15. Dezember 2026, 15:03:50 Mitteleuropäische Normalzeit schrieb Dmitry Osipenko:
->> On 12/15/26 15:36, Ricardo Pardini wrote:
->>> On 21/07/2026 08:41, Igor Paunovic wrote:
->>>> Add a shared simple-audio-card routing the receiver I2S DAI to
->>>> i2s7_8ch, the receive-only I2S interface dedicated to HDMI RX, with
->>>> the receiver as bitclock and frame master.
->>>
->>> Tested on a Mekotronics R58X-Pro (RK3588), on 7.4-rc6 with this patch
->>> and a board DT that enables &hdmi_receiver_sound and &i2s7_8ch. The
->>> board's HDMI0 output is looped back into its HDMI input (3840x2160@30,
->>> default EDID). A 440 Hz / 1 kHz L/R tone played on HDMI0 comes back
->>> on the "RK3588 HDMI-IN" card with the right frequencies and level, at
->>> 48 kHz and 44.1 kHz; 60s at 48 kHz without xruns or dropouts.
->>>
->>> Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
->>>
->>> About the cold-start issue from your v3 testing note (EIO until a
->>> video stream has been started once): the driver sets AUDIO_ENABLE but
->>> never resets the audio domain, while the vendor driver writes
->>> AUDIO_SWRESETREQ right after it. Doing the same in
->>> hdmirx_audio_setup() fixes it here: capture works right after boot
->>> and after each replug, without any video stream. I'm sending that as
->>> a separate fix to linux-media eventually.
->>>
->>> Heiko: the binding (ee6a964dca65) and the driver (d667a3c4d003) are
->>> in mainline since v7.4-rc1, so 3/4 and 4/4 left behind, do you need
->>> anything else for those? Sorry for pestering, let me know.
->>
->> Thanks for the testing. Feel free to send fixes.
->>
->> Heiko, could you please apply the device-tree patches?
-> 
-> I assume the media parts got merged, right?
-> Because there (as always) was no public mention of that.
+On Mon, Dec 14, 2026 at 11:49:03AM +0530, Aneesh Kumar K.V wrote:
+> I have v12 ready to post. It splits the changes more finely and includes
+> some of the x86-specific changes I discussed in my previous email. Would
+> you prefer to review that version, or should I wait for your feedback on
+> this series before posting it?
 
-Media patches were merged
+I can look at v12, that's fine.
 
-> Anyway, we're past -rc7 now, so I haven't yet made up my mind if I'll
-> wait till after the merge-window or do a temporary branch meanwhile.
-Ack, thanks
+On Mon, Dec 14, 2026 at 11:57:45AM +0530, Aneesh Kumar K.V wrote:
+> The reason I avoided that approach is that we would need to add the new
+> helper to all supported architectures, and there would be no users of
+> set_memory_decrypted() outside x86 afterward. If you feel strongly about
+> this, I can use arch_make_cc_shared() as the architecture helper and
+> update the series accordingly.
 
--- 
-Best regards,
-Dmitry
+If set_memory_decrypted() becomes x86-only, that's fine if the code has been
+converted properly and you can't deal with x86 cases because you don't have
+the hw, you can't test, ... that's fine, we will fix things up eventually.
+
+Thx.
