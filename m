@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354671;
-	b=jzoJSGSLM0ObpvnndWC6BAhNuMGCZnChT7yv913JC0TUPlJDPolpnvJQRXB/HXgaArOd
-	 wp0K5K6vVt9ghMA+s/KgYbEMOAHhdeWzhIB0VR/5QIc4gMD57/RXAST2HaIz2tBHe8MJY
-	 MmY5UiK9jhWJCsMISksTUZUbfDk0R13a7QtfZPK0GivK5tZMwkN+dkrDSOQ6XRX0a25x+
-	 0iXmF+aPHyMbqX5HVkZbHYeYPD5i7Omyw27y9idxBHaigS6yxQKF+8vTqP78onYsVRFeS
-	 YYQndqHafX1WHZ3j/e0ykvv6awTZIlwBP7f5+PF/XoKSGr0ePdq4knYboGkdAD5+B+w==
+	t=1797354673;
+	b=jYQxfq+sZE4F9KQJZABkhpgacKoRCwJ7x1t5Rf5buGkjFOv64K/EYDPToPLdqkf5LtBi
+	 iDms20AFeW1ZdM7zne03XzhjE3XYcTINSnXtUOXJb2/4Lw0CjPkrIyF60jrZE+X2pM5SD
+	 S0uhLU3iJ4DzC+tw3kZru8L2JFH+iPn6ZMlGiLdldcpeDU/gtfIntqhVW+XSezjPOYopB
+	 omEm3MIRiBYPiEOLdNbF1HlswWwDu+ggwSdClQFOf435505r65Z1eX/piiCkTd6K6K2Pi
+	 3E0fU7wC8h6KVB+E181jP806YJoSp3t9uRw9wRPiNw5avMmHYvYGTe66QHKnWAhc+vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354671;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354673;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MLRZQ4+83JKiA97vkC3Ijmdu0laD2lPVR4erFYschqk=;
-	b=ak5RpTUmJ6zn43pHVoujrtp8mFtdV6Wsp/WZKIm9uqzR/ey6iMNNjU0GiywKvnE35nxv
-	 BlIWZmOPd8RrQxSfm3Ukwd9i/B0XiL3Nnt+Nm07Cg5p3lYUzheymcBitSho2fA2k+369f
-	 gyNVB8SbyGo26dFm147cagHNfrd4bpJPNdRUwb6IFw/P5kZ4JEXi0u15CP5uWQfzlCDvR
-	 M4pPT/AgZJ1lIjq/2W8AkiAESBuFAR3uBiwCCLJ8cOatpLrlREKENm4ZOw83xKnPZLrhZ
-	 gynEDIW6V1KyRvF736AM/dit14IYwxcSeBtdYgWBknsYW8/hTWdR22MoLvIe+mHSQ4Q==
+	bh=OU5MIfOdWe3VdLtpF1tKM5FVg7Wxb7AL0hNrcJ4gIb4=;
+	b=SKautrDIygtZybekTJpUCqUgMGVl4wMqsheg20QD6ZjZM/h5m4sVnJEx1ks14Et4i7s/
+	 FWEWVPp3ssBTCYcKbxW1IvUWv7BQkb+ou6a/2Pq0w2MW6FtpUCeY7iXyZqSqSRlTJx1K9
+	 6RwrMadaL3GzSDLOvfhKxkZTrSGeQ9bMexoYNpTokwvT60tDFL8AMndFJFyLqd4MQOQ2z
+	 /ZsHSphSgmfk89C+0yoKfYevFNIQ8AYTr7/dnf2Nt3KQd8NBDWJf82wt8lgagJ70R1JbE
+	 6VhacRxrDlLNKMU35Tx+Y3Dn9zRb++KqdDEShw6Zzsji0SoDC5oCQyWh8pbqZSJmifQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MIonQ8h4;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jiHBqrRR;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEC7A606A32E
-	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 17:11:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEC7A606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E93C606A32D
+	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 17:11:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E93C606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MIonQ8h4
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso1344292c88.1
-        for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 09:11:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jiHBqrRR
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-389abda70cbso1610720eec.0
+        for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 09:11:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797354670; x=1797959470; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797354672; x=1797959472; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MLRZQ4+83JKiA97vkC3Ijmdu0laD2lPVR4erFYschqk=;
-        b=MIonQ8h45DYe+cRqCrSmwiF50ee8LHrqShFlHbN3HhX1/uMaLqae3wsNg62MudqZQY
-         vsrleFXEVx/DiZ5w6KR9iRF0zTr2g/jwXrNGSzKFGCWWY0ur5UW3+K3qD9kSiFm5Qvvp
-         81vveNfm+/BsqwaHadD17+XwoSGVSg8FvEwsK2v3/cbz/sqD1COMLqW0+5XTTmjmEtry
-         IAB+GU0kH7J7u3h/NbdN64dB1mYiC1P82BcOPEvnmotbNMepUdhPbOis34mg2f7jGjYc
-         c0N+X3sQpG7jZN7SlszmIUtr5hsGx6o+0neIrEpvUIcP6nSSpNBWOVafrTBCCkXPuis4
-         UNBw==
+        bh=OU5MIfOdWe3VdLtpF1tKM5FVg7Wxb7AL0hNrcJ4gIb4=;
+        b=jiHBqrRRtVnrmxti13juMV9B1ZYGguYv5p7Rf7th/bGBB10we+gX/jljSLwxtXTNF5
+         toHxMbNOhSbbAmQgxXzvEUSdhSEyzsfyANsUMiytLeqU/TDMSmbvc8Fh1mHculx5wttA
+         7xgtIMaqL88KwB/4UZEnlXBaxVjXmc7obQv2ejVCihW8iJEkYUYBKJuM7492XNPg6pZK
+         J+61iRXjVm66hyY8NfIRGruiTh2ReNrpDdF6FH9TQg04GGt38ePg+U7/kIKV5SvMvIEB
+         c+80uuoMIDwKoJ4gL9qIzSIOVZEGtoqiSJxaaKTBxtO29vqKRazc6e/ZG22nXiC0xjYv
+         XWqA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797354670; x=1797959470;
+        d=1e100.net; s=20260707; t=1797354672; x=1797959472;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MLRZQ4+83JKiA97vkC3Ijmdu0laD2lPVR4erFYschqk=;
-        b=ku9o1oJvsnzLvyc8hZXD1oKkb1IexEzgU5lFhwYkFv8d5WUL33+2/ir+V7Y/n0fQxk
-         SraZzezjl9yz3jwfufsRBTWCP7eQBH4jSW0HY+taUpTTaj4Vo3egF6hrM0aRbwFPJZ5V
-         wXDFixIIipLh0lO4+fUrOL2uTlYCBxpux9cSjYemGyu7xlavX2taaEqnplcslodiFUJd
-         3Zm36nwTAfKHZcjG87b/BZAOtJYfOsldG4fR6V5Z7TXbgbT2FpOWKRbujQZ7K9BVxBVs
-         6Qj1NDSeaNM4aDE3tfrvHP3J5Oj2+SrdJ8LjFDskW4SLcAML2HMhtwtMOwv9OicPi9p9
-         6eyQ==
-X-Forwarded-Encrypted: i=1; AL+hErEfbi4NjC+xBFwgqPl9ihBZz2DB7ZSHIUABy2v2NyNWaTGSU62iMHqSKGnuZw8UTGulP2fdPlLmOFS4qw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1R/BGfYH5Kz1yEb6xv+iWio7DAF3XxrdDozjew/U3JhZ0ZX4k
-	zml+i48BWwWQneiOJ9/cmmuf6r+RXdmAuWodEZFOdB7QYKMBn+OPd9ic
-X-Gm-Gg: AZFdTZdlWp65K8blFusewWiHWygfiEE24KS0E03PoF7KuYuv/NfVkAbOfb8/M6oBk3X
-	6eQC/tg3pzRYKv9OFYBoq2E//jjDXvt5lvADNAsi4fwrZnxhbiHj9xUljHSaDejXItleaFovSUx
-	OCVCCDhiGqV7QGRJQvYn2aaypb0WlcQr64eeEu9LeY3vv3HwmIf12EuN2y6v+ak3CMuPPARM+4t
-	xn8O9aCfSqJJvjyInnUHdXskS7wDnjfLJN6dsLOJoViLNAxCHKkzyX1PM+oQqbDDTN5HSfpeLDH
-	3F1lzvcLs8z/5tDbxavALVgk/W28bOrBgiE1JYPUwctp1octYhpABQCoRen02FiBzkm/ZdEBCM8
-	fCUXvUJQXnnqRufaDpAt+Uk7gFCHivOQknwhic9zBsas/Hhm4WUKwUOeAi57bg5Mp7XejIjUSBo
-	bPkKKhjzrm9mW1WayftBcT/oI04I1sZYmXq87A3lILQf1KBW1Q9+5EjEgxrKkNzZyLcY9s96g2E
-	5FzgfNHQSu9C2iLqRT9UF1Sc+aAEwSOVmD5pINOmr2KmIrXaHpHSzBjORnFsimePUa4A+gfaUhI
-	VBwgZTiERMxGg/d9pZ/X8AqQDXK+73Q8q+/KEyXdGeHFx5kQXx+VAMSsHETTV+2YbfvGvZWzPQs
+        bh=OU5MIfOdWe3VdLtpF1tKM5FVg7Wxb7AL0hNrcJ4gIb4=;
+        b=afryhwWzXtF6g1hGPlUejqJ7cfL5ousHPX47QbsrTLhOx2iSmQKWglrFqtbTM3+BUV
+         m7FrYOU6sGOrYC+svk04IvIvHk4S6N7nQtGVDYJdMgR7TMY5KIDalti9rypod5v8mz0T
+         riLIecfIYZCUT9aqvVyD3o5aXLl6XXCExSIqAIzQxUZcnGgNGXY72zJ9ocak3OcyAr2q
+         YcfKkw0AwB4oNrNWrn87a/cc1bRpmcxw4yVSWzG0GZUxDv8U2tezFrM1ZvndU8CytfT3
+         w+/g2caIEE7e0cQit1nYIqb8I0RbXSPeqT49LcszgCZqT71Axf26ZcoycIsxjZI679p4
+         vx7w==
+X-Forwarded-Encrypted: i=1; AL+hErEmHsutrxsgvSrkT9VV74dT2fdjTBwHZ2++0ktukmtlpCXEbvX/Ltn4aAfC3zvb/eZLTtB7/6Cr/SCJRg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEtjJxlPQ06Xs05OzZlpQGqtYwEzSNIuSWSA+ZFjA5kLtBoOAKV
+	T/f9LHPYzeoyhj3ZNLzpu/wyVVq9h5E3wrZ5Abv1nkcghifQjQcwi0PC
+X-Gm-Gg: AZFdTZfcVeVHhTfGojvmjHYnVtXYVbcMiUtHJTgWeAFyGTvrfXSr4enaZhEvxG2Bz8W
+	M7rmqev5PsmkORIndRgNcXG7+jM1etC8xel3dhQVhjn6ylSxJMzxW29HmGAqZy3c9aHRd484Abf
+	eKIT+SsijzToa2asbG9aNWIFiJHmb1hkof4VgggVOHKr+W9gr/V0Sqm3jNuEdL0KgCwXtQ0cnax
+	YeswTC2HVftTBb4poEw9mwCitiG8huYLWFkgRxnLlPIpkJcYL2yLkhbdGEzcOVEmjv49h8pGBy7
+	+X3jB6C6vRrRBVIT+H70IOPQ6qSvfw4fZimlma/03b/mNa5OKj9SFgCQtStNoLhkMbjArQxN3+p
+	Nmht3s0/85Yw2JxHpIewaa+r0BiXdu5Yt9HfbMXhTve0FBnWm6trQ8IgJx7z9ikovZVVaTIQzP/
+	mRDDxsn8XlcbRRk2l7wsnFN0cdncP84/xYhC8wRb2Jm53yOCvEgDLd0IyeAkIEZsLVhR4eVLwx4
+	BYZ5FtIeNNC1As5922A2K0Wg6wM7hrSlc97lJ9UAAAwFIL8fiQ4aQEE45kTXoaA+GXJpVQun3Hs
+	lyeZZIywozJg7GRsm0FALAN+3QLCPRrFoW9QX37W+m3Otab2yAsIr+qdSllteSWLzxs3j8tKXfo
 	=
-X-Received: by 2002:a05:7301:686:b0:387:4ea2:b362 with SMTP id 5a478bee46e88-38a40b4f8camr3811036eec.30.1797354669597;
-        Tue, 15 Dec 2026 09:11:09 -0800 (PST)
+X-Received: by 2002:a05:7300:72c3:b0:386:9b9c:ef1b with SMTP id 5a478bee46e88-38a40782aefmr3860065eec.3.1797354672088;
+        Tue, 15 Dec 2026 09:11:12 -0800 (PST)
 Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419ffe03sm6316175eec.13.2026.12.15.09.11.06
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419ffe03sm6316175eec.13.2026.12.15.09.11.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 09:11:06 -0800 (PST)
+        Tue, 15 Dec 2026 09:11:10 -0800 (PST)
 From: Weihong Guan <weihong.guan@gmail.com>
 To: Arun Iyengar <aiyengar1990@gmail.com>
 Cc: Weihong Guan <weihong.guan@gmail.com>,
@@ -96,12 +96,12 @@ Cc: Weihong Guan <weihong.guan@gmail.com>,
 	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v3 4/5] media: verisilicon: Restore the encoder raw format when its reset fails
-Date: Tue, 15 Dec 2026 17:10:46 +0000
-Message-ID: <20261215171051.2074901-3-weihong.guan@gmail.com>
+Subject: Re: [PATCH v3 5/5] media: verisilicon: rockchip: Limit the JPEG encoder to 8176x8176
+Date: Tue, 15 Dec 2026 17:10:47 +0000
+Message-ID: <20261215171051.2074901-4-weihong.guan@gmail.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261126-hantro-jpeg-enc-fixes-v3-4-07357d84a64b@gmail.com>
-References: <20261126-hantro-jpeg-enc-fixes-v3-0-07357d84a64b@gmail.com> <20261126-hantro-jpeg-enc-fixes-v3-4-07357d84a64b@gmail.com>
+In-Reply-To: <20261126-hantro-jpeg-enc-fixes-v3-5-07357d84a64b@gmail.com>
+References: <20261126-hantro-jpeg-enc-fixes-v3-0-07357d84a64b@gmail.com> <20261126-hantro-jpeg-enc-fixes-v3-5-07357d84a64b@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -113,22 +113,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Thu, Nov 26, 2026 at 05:00:56PM +0000, Arun Iyengar wrote:
-> hantro_reset_raw_fmt() sets ctx->vpu_src_fmt to the default raw format
-> before hantro_set_fmt_out(), which fails while OUTPUT buffers exist. A
-> CAPTURE S_FMT then leaves NM12 in ctx->src_fmt and YM12 in
-> ctx->vpu_src_fmt, and the next job reads the third plane from IOVA 0
-> (v4l2-ctl --stream-mmap).
+On Thu, Nov 26, 2026 at 05:00:57PM +0000, Arun Iyengar wrote:
+> Limit both dimensions to 511 macroblocks.
 
 Hi Arun,
 
-This is what I hit on the RK3588's VEPU121 with stock v7.4-rc6: NM12 and
-YUYV input faulted in the IOMMU near IOVA 0 on every job and timed out,
-with the same v4l2-ctl --stream-mmap. With the series (v7.4-rc6 plus the
-laptop's own patches, Sergei Khomenkov's stream-limit v3, then this
-series), 1280x720 NM12 and YUYV encode good JPEGs: single frames and
-10-frame runs of each, and a 50-frame NM12 run, with no IOMMU fault and
-no timeout.
+On the RK3588's VEPU121 (v7.4-rc6 plus the laptop's own patches, Sergei
+Khomenkov's stream-limit v3, then this series): 8192x8192 on either
+queue comes back as 8176x8176, and ENUM_FRAMESIZES gives 96x32 -
+8176x8176, step 16. No frame that large was encoded.
 
 Tested-by: Weihong Guan <weihong.guan@gmail.com> # RK3588 VEPU121
 
