@@ -1,96 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338931;
-	b=4cZ8iwb6S6a8kBTLaTZfv0TNx1DwaOgs7I9PZomqFe/kY2zQu5V7G5+LBMG8A+TtppWn
-	 1Y7Oy07YrInfqQce8ndKkGIpSXsBwOkxKoncWPO/2zRq/lghdA7qksEe6PSfA/lMTUiD0
-	 KIL8+Xe6tABbM1ZvEMU8/2ffxcOla9+KYJFWx6pFs5nZaMZltpM/IDxJDOzoXsvAmAGwc
-	 Z2uyI2INFV9Sh6VefCao9gsAP4lIPVu84odSm2yKaybw4LeB8Vy9/0WI6RG5eLuhImpNw
-	 wi9zqmU6KaLvazM6AQ/acDZn+yOHvZ2QiYkmYkI7MHrEbqAGNCrKtEVkOWWdiP3FiCQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338931;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KNOm/qR86K/FA+ipy6HnaDJdJgtDS4qx6AD3f6d9byE=;
-	b=QRMaX0igyv6BrExvy5GGnSRx1hzZMxxtbHsCcWdc9RuEscXcWplQ4/NVw+9w/RonEknp
-	 R5rDADTkKtENOrHDdu1dDA7TJvBg9VkWQQD/ax3xPNFZmjxpNAAFa1ZEJ77ZUFDdZDUIr
-	 yHe8CKh/Rlw78sLsLDC96wtyCDpQGNBIGh4Ur2dARXz8d+nwtOhkR5Kpi04b+fAWoR/kS
-	 pLwHowPCH2onSc+wiUrc+Wa8eTZUnT4ImocG3gRLKN56fIyNB+nwYYXkb/knyubKm6ojN
-	 LkBh4Zevavn3o9ha0TKFiZ51tTgtbnTHaaXKyyZGc313DpSOrR15p1L7dZ9gbTVDUXg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iHnqh1Xq;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797340333;
+	b=KUG+daQueSg2F8zOHPnW93pyLXZRDr0TX/OvifARDyItIS1pSI1C7Adq/gEGGROgKke2
+	 W2Fe4VnsqAi7ogMkld+dm6xxADfK7LHkS+nwSRvXiVFqH7BbxCtthGapuihg5DWDozBq+
+	 lO24/jj5dT/1NePFgqTYEAAue/AxJuFM/611tHHYZOlstQw+ia8EuzA1iTKPq6jaYrqTL
+	 oP77MCGZsX5A650UC5D0ll6Q7ZT63Q+PPzbl5LCKvjPjf6jMDnBhZEOzGievr6O7rcsBq
+	 HhUB7yXGL8VGcLlFpS2SoEUzW3e+L1Hy/kSbRYaxEjYtfHF8rlraXqn6BsBEDbauCfA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340333;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=V/zdD9m6hrWm06VmGop9mFwzSGJhqOQGDWzTxJFl618=;
+	b=uc4FZa/zGGbrDcqMaDJdA478xVW4TmpPBaZOFwDTiP8X68XpusVu+rL9hBKg7axQAvJQ
+	 SlvunmZ9gmFBFtRwCwyzMdjiB/+olb0nIohF1fz11DBANvi9jAX7TL0MOez6bz8rPevfV
+	 Ue/UWsVQrlIBQw9J9XR2QPni84C+4nYT1WZILTb3Z0+CJy99LK1PQ8DxnsT0P6mkkl3v9
+	 lAunourZ3QdThgmYt3Js2JdNuPlIXxFDzPnipd8eK7MtmBtl/YL2Tk04tfvJS3hszDA6X
+	 N/q4s01qIjbPy5OnDln+ZCn+AVjZQOOnokIkCwW07t9mUmtEFf3TCFyI8thIhK1tzLg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ptngw9hr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAD92606A338;
+	Tue, 15 Dec 2026 13:12:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ptngw9hr
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797340333;
+	b=NTapxlZCMiMPQAIkbDnM++Xlet9UdyY5+4dDlWjRekcZhvR3nd5z3N/KfF59S/hG/tf2
+	 tM5lmvnUyZhsgts3DH7wpnS9zaZ7eKX+iEfRUiRQziwMrd6QwpZKBKXVYfVsu1fUU/zAe
+	 B8310gZAgLxibXXI9A7BPgvSct853MWsSJGH8aB85RJ6HaZkNvkfdNHIRAmlN6eAV11M0
+	 GPC1GNzYX5JRG54eM2T/xLdQDsrZERKNm89no4vzyLOa5rUkMmkP0mcA+T8xbbPsTgaT9
+	 B1iD9prKMgrASjwUtE6e1AN+8+y8wpqLqMlWnz5Zc1bkaZ7zPib0Bz85+cG6DSeKZ6Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797340333;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=V/zdD9m6hrWm06VmGop9mFwzSGJhqOQGDWzTxJFl618=;
+	b=dIxkB4UTMoGx/xnfzMSk6chai7xhpjMxyRXVA3nS6xdp9PXZiH+xLv6uDf8D1/bcOHFY
+	 D+dJZGvBVo57ox6EfqSOD9ZFJMaSCjpAmG2ro1oV6qc906e//qTiMa9CQp8z2Kpf+1+a9
+	 HyGPDxBpJJ5NYCsPS8d6H219CLhMeTPTheBmqOJ2neYEEqwboSHl8CHRm5x/xqqE6gau3
+	 mrtpqOZmVYmrHzbobmOfDr77zm86rB/GWZ396A0IHIf+xfdSNFDmaDn6YVxWVVMUNsh7n
+	 T148z/V+1o0SkzMlHPXh7axkJnVHzBKmGeZUdDWSwadjGdy9YLHFgOvsj+tA9oBdYtg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16734606A32C
-	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 12:48:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16734606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iHnqh1Xq
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b5e015ce05so434484a91.0
-        for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 04:48:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797338930; x=1797943730; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KNOm/qR86K/FA+ipy6HnaDJdJgtDS4qx6AD3f6d9byE=;
-        b=iHnqh1Xq7fues8v4UWkmOyJYsAWUbNzc8kF0cTkT7TjE0Nl9cYy8E00bZZSoI8JLGm
-         tlgwJI7INoITr6cqYO5a153eIckI08cfCk5qsSUW+AEjTgl7IVlqUbc+KIsbVaONneIq
-         UKxGjSIVfqyXtWSv344bmp07aVHyVEVWUFc0e5wPgJHfMnHeuhP86e7gh6FTa9VuGrG+
-         wL2VKKrQefzz0QT61GoV2Kz8+KveL5SSrOQWbpnFozNNDKX78AE5joeIzEr0C8fjFAZG
-         +fIlWIjct6faXt6TyaXfTi7tIkoeizI81ICbaY01rvQYeBmsqnGUVOK7lABmueqmXshZ
-         IRFA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797338930; x=1797943730;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KNOm/qR86K/FA+ipy6HnaDJdJgtDS4qx6AD3f6d9byE=;
-        b=hf+2ZmS3qKTAzixF4v3HhrPZbBdE0oCGjNGdG/UNslHfPvO8QFQ0SLKHbm5VPHRud1
-         Rhmb2taBYexwiFQ0DKsBEElSobCI+ftKcQoIwKC3TbkLsPo3jX8okNe9IpLnTAf1MpCQ
-         I94lWvC679nKwqNYbjL+4FDubq2OdMg1FLlBDoP9JsN4smb0xdqc72o6QCmAWSAmJKzA
-         vq47IAI1mWtlL5xP3TLYyMW5jTssKTNyhz/9lRL/bXJ326dg/fKc/aGasPZPUbneibw/
-         huVrD3pszE/0Tc1pGPr7VCmFgzO0DSwJGFmvx/x9cwpsnvciEy77UkaRhC5pYF5qEnG1
-         VEYA==
-X-Forwarded-Encrypted: i=1; AL+hErF/Lv3axF96b1F51ANAYv95wpiOK9RRpZW+dnjKG6rQQNhMXM4FgNK6OsJCcU65iuLw5ei164FoAuDMWw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRSrvvyhElBFUue1u9IkTcruWIaZtWiD0JRVe5xi1rq6gS2twt
-	69pHCNs0FtS335z/l7GVsYkUViCar8nWocd9awxpPkifpBHq1M+CE9H0
-X-Gm-Gg: AZFdTZeySTm0OJW/SueFQK/Zl0/PtSY00CWiwHZ4cql/RC9i5CZ8pZAVajnzgSi5e7O
-	YYdPFct3VjK1wbDbEzwtvPiSc0hw4SaCvBrTe6KVAZmuwniyZNglYd5JoEOgxhEQpHhp9MowBvb
-	kRUhY4PBm+LDWfrB+W/Zze+YJiFnFkiVX/KWUtJiEEUnfx66WEQQ6WX7urHvohoJXVGS+2K3Qyc
-	Y7uWKVeC/T1dfEecFnbd82Y9AaQkvSG7s3qrCW0O0TweZGbWdtJ2oatzXesHTXR/Fg9bB8VQj2Q
-	6gHxaeqSLBQN3Y+8iicEHpZwNC1F/2fMbgzxaXroYQRfYNh26n2+Eor3dgcTLblPcsLhDxmFAaq
-	R8g5s0AvNpJ3t28x5QNXoGSjdTib0c8AOevQCm2YF4xnZsqJ3+Cli9qzSHY/nwpaITOPRXTKGHX
-	67oNg2j3pVcu8ZOVO1y3IXljw41uvzTxkPtWbnA8b4TOFcKMHqCVR+OiLaxTXk2QRjZIwFBjHdO
-	t0YNtrU3JyEUk31EMU/+P0tODGXuR5UjieWIyU/DUaFHmf4Bh2ZdPZRqkgvfbdEwyHu5sZ4z7o9
-	4ZIh4C8u0C8Q+5oaLOW3x2JyH3J5Jx0=
-X-Received: by 2002:a17:90b:5583:b0:3ac:6fcf:91d2 with SMTP id 98e67ed59e1d1-3b8e9fdd183mr7665746a91.19.1797338930359;
-        Tue, 15 Dec 2026 04:48:50 -0800 (PST)
-Received: from operator.. ([59.152.121.5])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90e89a9sm13917395a91.0.2026.12.15.04.48.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 04:48:49 -0800 (PST)
-From: Ashutosh Yadav <yadavxashutosh@gmail.com>
-To: Andy Shevchenko <andy@kernel.org>,
-	Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Matt Wardle <matt@mattwardle.net>
-Cc: linux-kernel@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	linux-staging@lists.linux.dev
-Subject: [PATCH] staging: media: atomisp: put trailing statements on next line
-Date: Tue, 15 Dec 2026 18:16:37 +0530
-Message-ID: <20261215124644.41395-1-yadavxashutosh@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id E58CF1F01565;
+	Tue, 15 Dec 2026 13:12:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797340333;
+	bh=V/zdD9m6hrWm06VmGop9mFwzSGJhqOQGDWzTxJFl618=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Ptngw9hrlJQlrVJS1fQjMm/kiavu5Kj2YpPNVSBANn11rBjohPRd62oEVT9eCw3IG
+	 HpbxElAX2SNd+JmBPeel019qX9ZPhnfb+sAUZmcdFOljxwOls2StxC+eD6Lyw1SnZD
+	 T25qzPSTWYEaSkLXpfHcT1+WV57jUWC4RDnPPpVMUmDP8E9BlNyCSmr2ITNX6IIAbO
+	 d4kAJOdt8LnVvsH3/wD92A5Wkr6rhTLXZG1/jpRcjFFzNkbGLMpbvN8aa8m3QKmflt
+	 a9p+LZHG5pRQxN/V5NWHTM6lrgH0RlldI5Y9WQYaDSjuTlYDN3gnkJLJAeXpkSaVcY
+	 2kg4Z5tUak4Cg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6DAAA54160;
+	Tue, 15 Dec 2026 13:12:12 +0000 (UTC)
+From: Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 14:12:13 +0100
+Subject: [PATCH 2/2] media: qcom: camss: Suspend PM clocks on runtime
+ resume failure
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -100,30 +83,64 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-camss-runtime-resume-cleanup-v1-2-5a262995f188@gmail.com>
+References: <20261215-camss-runtime-resume-cleanup-v1-0-5a262995f188@gmail.com>
+In-Reply-To: <20261215-camss-runtime-resume-cleanup-v1-0-5a262995f188@gmail.com>
+To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797340331; l=1086;
+ i=gollusciolorenzo@gmail.com; s=default; h=from:subject:message-id;
+ bh=bh+VsQ3qm0VgSCYL4fCjWtSMA4F+5UWlIExtEUdzxNw=;
+ b=BFjPW2KzCz/MiJ1vkyM/7VlQow7Rs/6zJbdAcD3/eGeCm2brMjGacQUBtDH7hfSncBv1kGh+m
+ 9/O3iSAbuFLD1C8wC8pApI62Tu7J971kPxKTbdyC36o4xx+38MUE3B5
+X-Developer-Key: i=gollusciolorenzo@gmail.com; a=ed25519;
+ pk=vjvEHm9EM/iCs/65F4jmg3XrFaZZvYGvZQRkjy5izFE=
+X-Endpoint-Received: by B4 Relay for gollusciolorenzo@gmail.com/default
+ with auth_id=1767
+X-Original-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Reply-To: gollusciolorenzo@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Move trailing return statements after if conditions onto their own
-indented lines to comply with kernel coding style.
+From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 
-Signed-off-by: Ashutosh Yadav <yadavxashutosh@gmail.com>
+camss_runtime_resume() enables the shared PM clocks with pm_clk_resume()
+before voting on interconnect bandwidth. When icc_set_bw() fails, it
+returns without calling pm_clk_suspend(), leaving those clocks enabled
+on a runtime-suspended device.
+
+Call pm_clk_suspend() on the error path under CONFIG_PM_CLK.
+
+Fixes: e4a73365ec8c ("media: qcom: camss: Add PM clock support and integrate with runtime PM")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 ---
- .../media/atomisp/pci/hive_isp_css_common/host/input_system.c  | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/media/platform/qcom/camss/camss.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_system.c b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_system.c
-index 68b0ad27615d..a9b493fb8ced 100644
---- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_system.c
-+++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_system.c
-@@ -421,7 +421,8 @@ static input_system_err_t input_system_configure_channel(
- 			return INPUT_SYSTEM_ERR_PARAMETER_NOT_SUPPORTED;
- 		}
+diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
+index f0125792e..09949434a 100644
+--- a/drivers/media/platform/qcom/camss/camss.c
++++ b/drivers/media/platform/qcom/camss/camss.c
+@@ -6540,6 +6540,10 @@ static int __maybe_unused camss_runtime_resume(struct device *dev)
  
--		if (error != INPUT_SYSTEM_ERR_NO_ERROR) return error;
-+		if (error != INPUT_SYSTEM_ERR_NO_ERROR)
-+			return error;
- 		// Input switch channel configurations must be combined in united config.
- 		config.input_switch_cfg.hsync_data_reg[channel.source_cfg.csi_cfg.csi_port * 2]
- 		    =
+ 	cpu_latency_qos_remove_request(&camss->cpu_latency);
+ 
++#if IS_ENABLED(CONFIG_PM_CLK)
++	pm_clk_suspend(dev);
++#endif
++
+ 	return ret;
+ }
+ 
+
 -- 
-2.43.0
+2.56.1
+
 
