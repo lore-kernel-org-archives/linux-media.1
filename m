@@ -1,74 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343739;
-	b=hKd69NOGLq2WJ/bZ2vavMV7YHuj1pyQJHNqbdTvqUl35wHCIotIbF+so1FCiodGRYjwB
-	 KSzbUyGdH6Dql1ce/FgoSPm+xY6Fhy8PEzRFhihZCTroWGQXb5sb58BSsNeSibhVoiYaK
-	 wLUR3rRO77CSlUknal6UHPPOvzXHq5xeCl6Ci0gLoRH+/xmh7zHw9gqLF0cqqNt43xv5Z
-	 qr3AlM6kkZbMYd8am7qxKntmT0PBCJlkUu/vFhOXm2F+e+opiSGCQCq0yt25qm/mhz2kN
-	 NsU/qLhiXlDRA40Q2RkS/8woz3EIf88CubgH3DOcDWtu2U4m7pjGoLy883i6PRdyNpQ==
+	t=1797343756;
+	b=5WglgwMn+5LwsQLJ9pzN0JKg9eGjbVXnT53diGCL4lFNrOJuIpXUQ8lZUKfWfomQNqvv
+	 VLLNkHvSQnW1zlPDl95QtG/sJVqpit+Q1xzGM9qPc1aMmaeHDOqYt0njOEMb45NEe+onl
+	 Tiac3Vqzr2sNM4AXM+zYshlBQMaYOBeguDJ6QerJz7ERpX3P4zZYLGHZytb6WpAuK1tRZ
+	 GjdpWdBJNKOxJkgQ8DbtNuyAPuI9+e9FqGKvR10H1kztcVWYbfqAATTQFGOJ3yL4+/gII
+	 frOWZkIxgksHsD+eETMSgEQTy9afCWM5vKl9ifzcQtkVjrMFlTkpjqzx4cGp3z0XbiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343739;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:
-	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:In-Reply-To:
-	 References:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=MJkjIVwnx0ZP93KnNko4A765xVjTKx0ArL7N5sAMNgY=;
-	b=bsThvHXzsHxubU4dOReHzhS6N5mBuIvgxHhoPOD+kde6oE75yRb1LuKk1QD5dOoO8XfX
-	 ihz7oUSzHVUVAUycsk8G3mr+vUh0RpHE5xVYOg5lHYY0AJd0ifdm3pyst7IBS9QRp6tue
-	 uTZtPKrM6mRty34m5SPe+m+YYz8sVmN5bI6icHmmy/xPcmHGLYAM+fyhrRfpJk19rZSXI
-	 Akh8PITOetoOvvKXpPi2XvPmn2O7lT4BgdqeAbLA+V8CGm1MvnMDTD/SKRfcQakBzZduP
-	 843TTnvTyXKoE/9zo1VCzOdJZR6S3zlkIliurfoYHEQ6IY6B57ZyQZZUUGVqU+H6CIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343756;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=Aqn383lgYs8y/wpS6gTVb7wkl/r5q1fgNFkKFCPHJ1g=;
+	b=zK/ymAS29tjWBf0qie7MDyispVesEjfo7dH0l/fXvHaYVXKWCCwIXaaQz/hcVxvkKxI0
+	 htE8HEjX3487lLjOqcMFIwghyrVNj5rOKEjrMldsR5KsN1wiqXTqOfGwqq0W+Djd7ISU/
+	 uNBEnp25LqAMCDiWuMyksANt5v96tqxUdh1TNZFIBsnRK4UvCpEKixhY46kZ+j5LLeNXQ
+	 GkEzDznIiiBYDl7Z09pawU/lGA14CyZwBUBjVbB+jMrstfmPprDCGS93LMNyU2iETc59O
+	 ubDiTHavvP3IYLfZhg1LL8lATsb0SaP2e6CmAfhLDeUVH0oo9zVknBWoVa1DFUdU/qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=fail reason="signature verification failed" header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LkXC5U17;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 305A8606A31D;
-	Tue, 15 Dec 2026 14:08:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 305A8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b="FLzEN/ef";
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0743B606A31D;
+	Tue, 15 Dec 2026 14:09:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0743B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LkXC5U17
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:Date:From:To:Cc:Subject:
-	In-Reply-To:References:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Message-ID; bh=rPjZqobVgEXF2H5E4KRlCTJelEGPyxN433sv
-	+3ZjYVY=; b=LkXC5U17iTOwdV0Dxva06Vesy70ZmA3le4H682kSpxLnGFT4P0da
-	0tzTUzdyc/comaxi9BqnlGa+d0hsSwOTQMDYev8eetKDNN+Z1SWYg4W9qdFnKXiq
-	+lftm1d8T9mgiQV1z8p4jhNwHgeM5P+yjry1yBs+2To4hhxmlCmkuTk=
-Received: from xiaqinghuan$mail.ustc.edu.cn ( [114.214.190.185] ) by
- ajax-webmail-mailweb2024 (Coremail) ; Tue, 15 Dec 2026 22:08:50 +0800
- (GMT+08:00)
-Date: Tue, 15 Dec 2026 22:08:50 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
-To: 
-	"Gjorgji Rosikopulos (Consultant)" <gjorgji.rosikopulos@oss.qualcomm.com>
-Cc: "Vijay Kumar Tumati" <vijay.tumati@oss.qualcomm.com>,
-	"Bryan O'Donoghue" <bryan.odonoghue@linaro.org>,
-	linux-media@vger.kernel.org,
-	"Loic Poulain" <loic.poulain@oss.qualcomm.com>,
-	"Vladimir Zapolskiy" <vladimir.zapolskiy@linaro.org>,
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] media: camss: video: factor pipeline stream
- on/off into a helper
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2024.3-cmXT6 build
- 20250609(354f7833) Copyright (c) 2002-2026 www.mailtech.cn ustccn
-In-Reply-To: <6162175d-97c9-4655-b404-0467daae7fdf@oss.qualcomm.com>
-References: <20261029123107.28705-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261031041154.308030-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261031041154.308030-3-xiaqinghuan@mail.ustc.edu.cn>
- <2390bf61-4e0a-4316-b147-18beac2b87b3@oss.qualcomm.com>
- <179730876205.3750818.10757791282486815026@mail.ustc.edu.cn>
- <16b8daf4-577d-48bc-97fc-80d46a31422a@oss.qualcomm.com>
- <179732818987.2283109.9290228283533765433@mail.ustc.edu.cn>
- <6162175d-97c9-4655-b404-0467daae7fdf@oss.qualcomm.com>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=FLzEN/ef
+Received: from ideasonboard.com (unknown [93.65.100.155])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 38E145E;
+	Tue, 15 Dec 2026 15:06:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797343578;
+	bh=BRvinvLuV1899JaVAR7f9fA1OF0tOzRBQ5rSZuPhsEQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=FLzEN/efihwKhViwij+a1lj42jBmz9HDdPXjPGOm8nUx59EjyyjhnqZSqHQ7nrEnB
+	 nJ3FMvP4TXDVl/8kad2V6ZOZA3zXaIsI8S7tpXnxWrT8K++l3FqLX4QUM+xwag3kB1
+	 omdXwRctpaV9s+MBKuOFcHI4Wff0HQDOk+/HxGsQ=
+Date: Tue, 15 Dec 2026 15:09:03 +0100
+From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+To: Anthony McGivern <anthony.mcgivern@arm.com>
+Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Nayden Kanchev <nayden.kanchev@arm.com>, 
+	Konstantin Babin <konstantin.babin@arm.com>, Linus Walleij <linusw@kernel.org>, jacopo.mondi@ideasonboard.com, 
+	kieran.bingham@ideasonboard.com, laurent.pinchart@ideasonboard.com, dan.scally@ideasonboard.com, 
+	Sakari Ailus <sakari.ailus@linux.intel.com>, Rob Herring <robh@kernel.org>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil <hverkuil@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	niklas soderlund <niklas.soderlund@ragnatech.se>
+Subject: Re: [PATCH v2 01/23] media: uapi: Add 24-bit Bayer media bus formats
+Message-ID: <ayFJvaXll5Kt2D2r@zed>
+References: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
+ <20261215-b4-initial-upstream-candidate-v2-1-b8bde344bd84@arm.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -78,98 +68,654 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <2a2dec11.a038a.1a27a08dc00.Coremail.xiaqinghuan@mail.ustc.edu.cn>
-X-Coremail-Locale: zh_TW
-X-CM-TRANSID:3ZYKCgCXVJnySSFr6uwYAA--.2647W
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARECB2sgfCVYPQ
-	A2sU
-X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWxJw
-	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
-	daVFxhVjvjDU=
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261215-b4-initial-upstream-candidate-v2-1-b8bde344bd84@arm.com>
 
-Cj4gVGhlIHY0bDJfc3ViZGV2X2VuYWJsZV9zdHJlYW1zX2FwaSBpcyB1c2VkIG9ubHkgdG8gZW5h
-YmxlIHVzZXJzcGFjZSB0byBiZSBhYmxlCj4gdG8gc2V0IHRoZSBzdHJlYW0gcm91dGluZy4KPiBU
-aGUgZHJpdmVyIGl0c2VsZiBjYW4gb3BlcmF0ZSB3aXRoIG5ldyBzdHJlYW0gYXBpIHdpdGhvdXQg
-dGhpcyBmbGFnIHNldC4KCk15IHF1ZXN0aW9uIHdhcyB3cm9uZzogdGhlIGZsYWcgb25seSBnYXRl
-cyB0aGUgdXNlcnNwYWNlIHJvdXRpbmcgaW9jdGxzCihTX1JPVVRJTkcvR19ST1VUSU5HIGFuZCB0
-aGUgU1RSRUFNUyBjYXAgaW4gUVVFUllDQVApOyB2NGwyX3N1YmRldl9lbmFibGVfc3RyZWFtcygp
-Cml0c2VsZiBkb2VzIG5vdCBjaGVjayBpdC4gSSBoYXZlIGNvcnJlY3RlZCBteSBub3Rlcy4KCkkg
-Y2hlY2tlZCB0aGUgY3VycmVudCBzZXJpZXMgb24gYSBwcmlzdGluZSB2Ny40LXJjNiB0cmVlOgot
-IHY0bDJfc3ViZGV2X2VuYWJsZV9zdHJlYW1zX2FwaSBpcyBzdGlsbCBhIHN0YXRpYyBib29sIGlu
-aXRpYWxpemVkIHRvIGZhbHNlLAogIHdpdGggbm8gbW9kdWxlX3BhcmFtICh2NGwyLXN1YmRldi5j
-OjU5LzcxNy8xMDczLzEwOTcvMTE5MCkuIFNvIHR1cm5pbmcgdGhlCiAgc3RyZWFtcyBwYXRoIG9u
-IGluIGNhbXNzIHN0aWxsIGxlYXZlcyB1c2Vyc3BhY2Ugcm91dGluZyBnYXRlZC4gRG9lcyB2MyBj
-YXJyeQogIGEgdjRsMiBjb3JlIGNoYW5nZSB0byBlbmFibGUgb3IgcmVtb3ZlIHRoYXQgZmxhZz8K
-LSBBcHBseWluZyBSRVNFTkQgdjIgb24gdjcuNC1yYzY6IDAxLzEyIGFwcGxpZXM7IDAyLzEyIGZh
-aWxzIGJlY2F1c2UKICBjc2lkX2dldF9zb2Zfc2VxKCksIGNzaWRfZnJhbWVfc3luY19vcHMgYW5k
-IGZyYW1lX3N5bmNfZW4gYXJlIG5vdCBpbgogIHY3LjQtcmM2OyAwNS8xMiBjb25mbGljdHMgaW4g
-Y2Ftc3MtY3NpZC1nZW4yLmMsIGNhbXNzLWNzaWQtZ2VuMy5jLAogIGNhbXNzLWNzaWQtNjgwLmMs
-IGNhbXNzLWNzaWQuYyBhbmQgY2Ftc3MtY3NpZC5oICh0aGUKICBfX2NzaWRfY29uZmlndXJlX3Jk
-aV9pcnEgY29udGV4dCBpbiB5b3VyIGJhc2UgaXMgbm90IGluIHY3LjQtcmM2KS4gV2hhdCBpcwog
-IHYzJ3MgYmFzZSBhbmQgZGVwZW5kZW5jeSBzdGF0dXM7IGlzIGl0IHJlYmFzZWQgb24gY3VycmVu
-dCBtYWlubGluZT8KClR3byBjb2RlIHF1ZXN0aW9ucyAoSSBhbSBsZWF2aW5nIGxlZ2FjeSBvdXQg
-c2luY2UgeW91IHBsYW4gdG8gcmVtb3ZlIGl0KToKLSBUUEc6IHRwZ19pbml0X3N0YXRlKCkgc2V0
-cyBib3RoIHNpbmtfcGFkIGFuZCBzb3VyY2VfcGFkIHRvIE1TTV9UUEdfUEFEX1NSQwogIChwYWQg
-MCksIHdoaWNoIGlzIHJlZ2lzdGVyZWQgd2l0aCBNRURJQV9QQURfRkxfU09VUkNFIG9ubHkgKGNh
-bXNzLXRwZy5jOjQ5MCwKICA0OTMpLiB2NGwyX3N1YmRldl9yb3V0aW5nX3ZhbGlkYXRlKCkgcmVx
-dWlyZXMgdGhlIHNpbmsgcGFkIHRvIGhhdmUKICBNRURJQV9QQURfRkxfU0lOSyAodjRsMi1zdWJk
-ZXYuYzoyMTg5LTIxOTApLCBhbmQgdGhlIFNfUk9VVElORyBpb2N0bCBkb2VzIHRoZQogIHNhbWUg
-Y2hlY2sgKDExMjItMTEzNCkuIFRoZSBkZWZhdWx0IGluaXRfc3RhdGUgcGF0aCBieXBhc3NlcyB2
-YWxpZGF0aW9uLCBzbwogIGl0IGN1cnJlbnRseSB3b3JrcywgYnV0IGlmIHRoZSByb3V0aW5nIHRh
-YmxlIGlzIGV2ZXIgdmFsaWRhdGVkIG9yIHNldCBmcm9tCiAgdXNlcnNwYWNlIHRoZSByb3V0ZSB3
-b3VsZCBiZSByZWplY3RlZCB3aXRoIC1FSU5WQUwuIERvZXMgdjMga2VlcCB0aGlzIHJvdXRlCiAg
-c2hhcGUsIG9yIG1vZGVsIFRQRyB3aXRoIGEgc2luayBwYWQgLyBkaWZmZXJlbnQgc3RyZWFtIHN0
-YXRlPwotIFZGRTogVkZFIGxpbmVzIGltcGxlbWVudCBlbmFibGUvZGlzYWJsZV9zdHJlYW1zIGJ1
-dCBkbyBub3Qgc2V0CiAgVjRMMl9TVUJERVZfRkxfU1RSRUFNUyBhbmQga2VlcCB2ZmVfdjRsMl9p
-bnRlcm5hbF9vcHMgd2l0aCAub3BlbiBvbmx5LCBubwogIGluaXRfc3RhdGUgKGNhbXNzLXZmZS5j
-OjE5ODktMTk5MTsgMDcvMTIgYWRkcyBpbml0X3N0YXRlIGZvciBUUEcsIDA0LzEyIGFuZAogIDA2
-LzEyIGFkZCBpdCBmb3IgQ1NJUEhZL0NTSUQpLiBJbiB2Ny40LXJjNiB0aGUgY29yZSB0cmVhdHMg
-YSBub24tRkxfU1RSRUFNUwogIHN1YmRldiBhcyBpbXBsaWNpdCBzdHJlYW0gMCAodjRsMi1zdWJk
-ZXYuYzoyMzExLTIzMTksIDIzNDYtMjM1MSksIHNvCiAgZW5hYmxlX3N0cmVhbXMgd29ya3MuIElz
-IHJlbHlpbmcgb24gdGhhdCBpbXBsaWNpdCBzdHJlYW0gMCBwYXRoIGludGVuZGVkLAogIGFuZCBk
-b2VzIHYzIGtlZXAgVkZFIGFzIGEgbm9uLUZMX1NUUkVBTVMgc3ViZGV2PwoKT24gbXkgc2lkZSB2
-MyBpcyBqdXN0IHRoZSBjc2lkX3NldF9wb3dlcigpIGxlYWsgZml4OyAwMDAyIHN0aWxsIGhlbGQu
-Ci0tLQpQcmVwYXJlZCB3aXRoIEFJIGFzc2lzdGFuY2UgKHBpIGNvZGluZyBhZ2VudCk7IHJldmll
-d2VkIGFuZCBlZGl0ZWQgYnkgbWUuCgoKPiAtLS0tLeWOn+Wni+mDteS7ti0tLS0tCj4g55m85Lu2
-5Lq6OiAiR2pvcmdqaSBSb3Npa29wdWxvcyAoQ29uc3VsdGFudCkiIDxnam9yZ2ppLnJvc2lrb3B1
-bG9zQG9zcy5xdWFsY29tbS5jb20+Cj4g55m86YCB5pmC6ZaTOjIwMjYtMTItMTUgMTk6MzA6MTkg
-KOaYn+acn+S6jCkKPiDmlLbku7bkuro6ICJRaWFuaHVpIFh1IiA8eGlhcWluZ2h1YW5AbWFpbC51
-c3RjLmVkdS5jbj4sICJWaWpheSBLdW1hciBUdW1hdGkiIDx2aWpheS50dW1hdGlAb3NzLnF1YWxj
-b21tLmNvbT4sICJCcnlhbiBPJ0Rvbm9naHVlIiA8YnJ5YW4ub2Rvbm9naHVlQGxpbmFyby5vcmc+
-LCBsaW51eC1tZWRpYUB2Z2VyLmtlcm5lbC5vcmcKPiDmioTpgIE6ICJMb2ljIFBvdWxhaW4iIDxs
-b2ljLnBvdWxhaW5Ab3NzLnF1YWxjb21tLmNvbT4sICJWbGFkaW1pciBaYXBvbHNraXkiIDx2bGFk
-aW1pci56YXBvbHNraXlAbGluYXJvLm9yZz4sIGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3Jn
-LCBsaW51eC1rZXJuZWxAdmdlci5rZXJuZWwub3JnCj4g5Li76aGMOiBSZTogW1BBVENIIHYyIDIv
-Ml0gbWVkaWE6IGNhbXNzOiB2aWRlbzogZmFjdG9yIHBpcGVsaW5lIHN0cmVhbSBvbi9vZmYgaW50
-byBhIGhlbHBlcgo+IAo+IAo+IAo+IE9uIDEyLzE1LzIwMjYgMTE6NDkgQU0sIFFpYW5odWkgWHUg
-d3JvdGU6Cj4gPj4gU3RyZWFtIHN0cmVhbSBhcGkgc3VwcG9ydCBhZGRyZXNzIHRoaXMgaXNzdWUu
-IEFuZCBpIHRoaW5rIGlzIHByb3BlciB3YXkgdG8KPiA+PiBtb3ZlIGZvcndhcmQuIEkgcGxhbiB0
-byByZW1vdmUgbGVnYWN5IHN1cHBvcnQgYW5kIGVuYWJsZSBzdHJlYW0gYXBpIGluCj4gPj4gYWxs
-IHRoZSB0YXJnZXRzLgo+ID4gCj4gPiBUaGUgMDYvMTIgQ1NJRCBhY2NvdW50aW5nIGNvdmVycyBi
-b3RoIGhhbHZlczogd2l0aCBSREkwIHJ1bm5pbmcsIFJESTEKPiA+IHByb3BhZ2F0ZXMgbm90aGlu
-ZyB1cHN0cmVhbTsgYSBzdG9wIHJlYWNoZXMgQ1NJUEhZIG9ubHkgd2hlbiBubyBzb3VyY2UKPiA+
-IHBhZCBzdGlsbCB1c2VzIHRoZSBzaW5rIHN0cmVhbS4gIDA4LzEyIGFuZCAwNC8xMiB1bmRvIG9u
-IG5leHQtaG9wIGZhaWx1cmUuCj4gPiAKPiA+PiBQbGVhc2UgY2hlY2sgbXkgcGF0Y2hzZXJpZXMs
-IHRoZSB2MyB3aWxsIGJlIHBvc3RlZCBzb29uOgo+ID4+IGh0dHBzOi8vbG9yZS5rZXJuZWwub3Jn
-L2FsbC8yMDI2MTEyNTE4MjMyNi4yNzY3NzcxLTEtZ2pvcmdqaS5yb3Npa29wdWxvc0Bvc3MucXVh
-bGNvbW0uY29tLwo+ID4gCj4gPiBUaGF0IGxpbmsgaXMgW1BBVENIIFJFU0VORCB2MiAwMC8xMl0g
-ZnJvbSAyMDI2LTExLTI1OyBubyB2MyBvbiBsb3JlIGFzIG9mCj4gPiB0b2RheSwgYW5kIHYyIG9u
-bHkgdHVybnMgdGhlIHN0cmVhbXMgcGF0aCBvbiBmb3IgU004MjUwLCBTQTg3NzVQLCBTQzcyODAu
-Cj4gPiAKPiA+PiBDb25jdXJyZW50IHN0cmVhbWluZyBhbmQgcm91dGluZyBvbiBvbmUgQ1NJRCB3
-aXRoIG11bHRpcGxlIFZDIHdhcyB0ZXN0ZWQgYW5kIHZlcmlmaWVkLgo+ID4gCj4gPiBIb3cgZGlk
-IHlvdXIgdGVzdCBwYXNzIHY0bDJfc3ViZGV2X2VuYWJsZV9zdHJlYW1zX2FwaT8gIEl0IGlzIHN0
-aWxsIGEKPiA+IHN0YXRpYyBib29sLCBmYWxzZSwgaW4gdjcuNC1yYzYgKHY0bDItc3ViZGV2LmM6
-NTkpOiBTX1JPVVRJTkcgcmV0dXJucwo+ID4gLUVOT0lPQ1RMQ01EICgxMDczLCAxMDk3KSwgUVVF
-UllDQVAgZHJvcHMgU1RSRUFNUyAoNzE3KS4gIERvZXMgdjMgc2V0IGl0Pwo+IAo+IEkgYW0gcmVh
-bGx5IG5vdCBjb21mb3J0YWJsZSBkaXNjdXNzaW5nIHdpdGggTExNUy4gU28gcGxlYXNlIGNoZWNr
-IHlvdXIgc3RhdGVtZW50cy4KPiBUaGUgdjRsMl9zdWJkZXZfZW5hYmxlX3N0cmVhbXNfYXBpIGlz
-IHVzZWQgb25seSB0byBlbmFibGUgdXNlcnNwYWNlIHRvIGJlIGFibGUgCj4gdG8gc2V0IHRoZSBz
-dHJlYW0gcm91dGluZy4gCj4gVGhlIGRyaXZlciBpdHNlbGYgY2FuIG9wZXJhdGUgd2l0aCBuZXcg
-c3RyZWFtIGFwaSB3aXRob3V0IHRoaXMgZmxhZyBzZXQuCj4gCj4gfkdqb3JnamkKPiAKPiA+IAo+
-ID4gWW91ciAwOS8xMiByZXdyaXRlcyB0aGUgc2FtZSB0d28gY2Ftc3MtdmlkZW8uYyBmdW5jdGlv
-bnMsIG9uIHRoZSBzYW1lCj4gPiBwcmUtaW1hZ2UgKDA4NTJlYjZmMTMxNSksIGFzIG15IHBlbmRp
-bmcgdjMgMi8yLiAgSSB3aWxsIGhvbGQgdGhhdCBwYXRjaDsKPiA+IG15IHYzIGJlY29tZXMgdGhl
-IGNzaWRfc2V0X3Bvd2VyKCkgbGVhayBhbG9uZSAocGFyZW50X2Rldl9vcHMtPmdldCgpIG5vdAo+
-ID4gZHJvcHBlZCB3aGVuIHBtX3J1bnRpbWVfcmVzdW1lX2FuZF9nZXQoKSBmYWlscywgdjcuNC1y
-YzYgY2Ftc3MtY3NpZC5jOjY5NykuCj4gPiAtLS0KPiA+IFByZXBhcmVkIHdpdGggQUkgYXNzaXN0
-YW5jZSAocGkgY29kaW5nIGFnZW50KTsgcmV2aWV3ZWQgYW5kIGVkaXRlZCBieSBtZS4K
+Hi Anthony
+
+On Tue, Dec 15, 2026 at 01:26:09PM +0000, Anthony McGivern wrote:
+> From: Anthony McGivern <Anthony.McGivern@arm.com>
+>
+> The Mali-C720 ISP processes Bayer data on a 24-bit internal bus. Add
+> media bus format codes for all four Bayer orders and document their
+> data layout.
+>
+> Signed-off-by: Anthony McGivern <Anthony.McGivern@arm.com>
+
+Could you check if these patches already posted from Niklas might help
+you ?
+
+https://patchwork.linuxtv.org/user/todo/linux-media/?series=30088
+
+These are the corresponding pixel formats
+https://patchwork.linuxtv.org/project/linux-media/list/?series=35737
+
+Cc Niklas
+
+> ---
+>  .../userspace-api/media/v4l/subdev-formats.rst     | 289 ++++++++++++++++++++-
+>  include/uapi/linux/media-bus-format.h              |   6 +-
+>  2 files changed, 291 insertions(+), 4 deletions(-)
+>
+> diff --git a/Documentation/userspace-api/media/v4l/subdev-formats.rst b/Documentation/userspace-api/media/v4l/subdev-formats.rst
+> index c9999b929773b244290b16280b180a9d4f0ff609..6190a1381a4807a7d81d7a9900ea2831606aef30 100644
+> --- a/Documentation/userspace-api/media/v4l/subdev-formats.rst
+> +++ b/Documentation/userspace-api/media/v4l/subdev-formats.rst
+> @@ -2821,11 +2821,11 @@ organization is given as an example for the first pixel only.
+>      \tiny
+>      \setlength{\tabcolsep}{2pt}
+>
+> -.. tabularcolumns:: |p{6.0cm}|p{0.7cm}|p{0.3cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|
+> +.. tabularcolumns:: |p{6.0cm}|p{0.7cm}|p{0.3cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|p{0.22cm}|
+>
+>  .. _v4l2-mbus-pixelcode-bayer:
+>
+> -.. cssclass: longtable
+> +.. cssclass:: longtable
+>
+>  .. flat-table:: Bayer Formats
+>      :header-rows:  2
+> @@ -2834,10 +2834,14 @@ organization is given as an example for the first pixel only.
+>      * - Identifier
+>        - Code
+>        -
+> -      - :cspan:`19` Data organization
+> +      - :cspan:`23` Data organization
+>      * -
+>        -
+>        - Bit
+> +      - 23
+> +      - 22
+> +      - 21
+> +      - 20
+>        - 19
+>        - 18
+>        - 17
+> @@ -2875,6 +2879,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - b\ :sub:`7`
+>        - b\ :sub:`6`
+>        - b\ :sub:`5`
+> @@ -2900,6 +2908,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - g\ :sub:`7`
+>        - g\ :sub:`6`
+>        - g\ :sub:`5`
+> @@ -2925,6 +2937,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - g\ :sub:`7`
+>        - g\ :sub:`6`
+>        - g\ :sub:`5`
+> @@ -2950,6 +2966,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - r\ :sub:`7`
+>        - r\ :sub:`6`
+>        - r\ :sub:`5`
+> @@ -2975,6 +2995,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - b\ :sub:`7`
+>        - b\ :sub:`6`
+>        - b\ :sub:`5`
+> @@ -3000,6 +3024,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - g\ :sub:`7`
+>        - g\ :sub:`6`
+>        - g\ :sub:`5`
+> @@ -3025,6 +3053,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - g\ :sub:`7`
+>        - g\ :sub:`6`
+>        - g\ :sub:`5`
+> @@ -3050,6 +3082,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - r\ :sub:`7`
+>        - r\ :sub:`6`
+>        - r\ :sub:`5`
+> @@ -3075,6 +3111,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - b\ :sub:`7`
+>        - b\ :sub:`6`
+>        - b\ :sub:`5`
+> @@ -3100,6 +3140,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - g\ :sub:`7`
+>        - g\ :sub:`6`
+>        - g\ :sub:`5`
+> @@ -3125,6 +3169,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - g\ :sub:`7`
+>        - g\ :sub:`6`
+>        - g\ :sub:`5`
+> @@ -3150,6 +3198,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - r\ :sub:`7`
+>        - r\ :sub:`6`
+>        - r\ :sub:`5`
+> @@ -3175,6 +3227,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - 0
+>        - 0
+>        - 0
+> @@ -3198,6 +3254,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - b\ :sub:`7`
+>        - b\ :sub:`6`
+>        - b\ :sub:`5`
+> @@ -3223,6 +3283,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - b\ :sub:`7`
+>        - b\ :sub:`6`
+>        - b\ :sub:`5`
+> @@ -3246,6 +3310,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - 0
+>        - 0
+>        - 0
+> @@ -3271,6 +3339,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - b\ :sub:`9`
+>        - b\ :sub:`8`
+>        - b\ :sub:`7`
+> @@ -3294,6 +3366,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - b\ :sub:`1`
+>        - b\ :sub:`0`
+>        - 0
+> @@ -3319,6 +3395,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - b\ :sub:`1`
+>        - b\ :sub:`0`
+>        - 0
+> @@ -3342,6 +3422,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - b\ :sub:`9`
+>        - b\ :sub:`8`
+>        - b\ :sub:`7`
+> @@ -3365,6 +3449,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - b\ :sub:`9`
+>        - b\ :sub:`8`
+>        - b\ :sub:`7`
+> @@ -3390,6 +3478,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - g\ :sub:`9`
+>        - g\ :sub:`8`
+>        - g\ :sub:`7`
+> @@ -3415,6 +3507,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - g\ :sub:`9`
+>        - g\ :sub:`8`
+>        - g\ :sub:`7`
+> @@ -3440,6 +3536,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - r\ :sub:`9`
+>        - r\ :sub:`8`
+>        - r\ :sub:`7`
+> @@ -3463,6 +3563,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - b\ :sub:`11`
+>        - b\ :sub:`10`
+>        - b\ :sub:`9`
+> @@ -3488,6 +3592,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - g\ :sub:`11`
+>        - g\ :sub:`10`
+>        - g\ :sub:`9`
+> @@ -3513,6 +3621,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - g\ :sub:`11`
+>        - g\ :sub:`10`
+>        - g\ :sub:`9`
+> @@ -3538,6 +3650,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - r\ :sub:`11`
+>        - r\ :sub:`10`
+>        - r\ :sub:`9`
+> @@ -3561,6 +3677,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - b\ :sub:`13`
+>        - b\ :sub:`12`
+>        - b\ :sub:`11`
+> @@ -3586,6 +3706,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - g\ :sub:`13`
+>        - g\ :sub:`12`
+>        - g\ :sub:`11`
+> @@ -3611,6 +3735,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - g\ :sub:`13`
+>        - g\ :sub:`12`
+>        - g\ :sub:`11`
+> @@ -3636,6 +3764,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - r\ :sub:`13`
+>        - r\ :sub:`12`
+>        - r\ :sub:`11`
+> @@ -3659,6 +3791,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - b\ :sub:`15`
+>        - b\ :sub:`14`
+>        - b\ :sub:`13`
+> @@ -3684,6 +3820,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - g\ :sub:`15`
+>        - g\ :sub:`14`
+>        - g\ :sub:`13`
+> @@ -3709,6 +3849,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - g\ :sub:`15`
+>        - g\ :sub:`14`
+>        - g\ :sub:`13`
+> @@ -3734,6 +3878,10 @@ organization is given as an example for the first pixel only.
+>        -
+>        -
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - r\ :sub:`15`
+>        - r\ :sub:`14`
+>        - r\ :sub:`13`
+> @@ -3755,6 +3903,10 @@ organization is given as an example for the first pixel only.
+>        - MEDIA_BUS_FMT_SBGGR20_1X20
+>        - 0x3021
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - b\ :sub:`19`
+>        - b\ :sub:`18`
+>        - b\ :sub:`17`
+> @@ -3780,6 +3932,10 @@ organization is given as an example for the first pixel only.
+>        - MEDIA_BUS_FMT_SGBRG20_1X20
+>        - 0x3022
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - g\ :sub:`19`
+>        - g\ :sub:`18`
+>        - g\ :sub:`17`
+> @@ -3805,6 +3961,10 @@ organization is given as an example for the first pixel only.
+>        - MEDIA_BUS_FMT_SGRBG20_1X20
+>        - 0x3023
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+>        - g\ :sub:`19`
+>        - g\ :sub:`18`
+>        - g\ :sub:`17`
+> @@ -3830,6 +3990,129 @@ organization is given as an example for the first pixel only.
+>        - MEDIA_BUS_FMT_SRGGB20_1X20
+>        - 0x3024
+>        -
+> +      -
+> +      -
+> +      -
+> +      -
+> +      - r\ :sub:`19`
+> +      - r\ :sub:`18`
+> +      - r\ :sub:`17`
+> +      - r\ :sub:`16`
+> +      - r\ :sub:`15`
+> +      - r\ :sub:`14`
+> +      - r\ :sub:`13`
+> +      - r\ :sub:`12`
+> +      - r\ :sub:`11`
+> +      - r\ :sub:`10`
+> +      - r\ :sub:`9`
+> +      - r\ :sub:`8`
+> +      - r\ :sub:`7`
+> +      - r\ :sub:`6`
+> +      - r\ :sub:`5`
+> +      - r\ :sub:`4`
+> +      - r\ :sub:`3`
+> +      - r\ :sub:`2`
+> +      - r\ :sub:`1`
+> +      - r\ :sub:`0`
+> +    * .. _MEDIA-BUS-FMT-SBGGR24-1X24:
+> +
+> +      - MEDIA_BUS_FMT_SBGGR24_1X24
+> +      - 0x3025
+> +      -
+> +      - b\ :sub:`23`
+> +      - b\ :sub:`22`
+> +      - b\ :sub:`21`
+> +      - b\ :sub:`20`
+> +      - b\ :sub:`19`
+> +      - b\ :sub:`18`
+> +      - b\ :sub:`17`
+> +      - b\ :sub:`16`
+> +      - b\ :sub:`15`
+> +      - b\ :sub:`14`
+> +      - b\ :sub:`13`
+> +      - b\ :sub:`12`
+> +      - b\ :sub:`11`
+> +      - b\ :sub:`10`
+> +      - b\ :sub:`9`
+> +      - b\ :sub:`8`
+> +      - b\ :sub:`7`
+> +      - b\ :sub:`6`
+> +      - b\ :sub:`5`
+> +      - b\ :sub:`4`
+> +      - b\ :sub:`3`
+> +      - b\ :sub:`2`
+> +      - b\ :sub:`1`
+> +      - b\ :sub:`0`
+> +
+> +    * .. _MEDIA-BUS-FMT-SGBRG24-1X24:
+> +
+> +      - MEDIA_BUS_FMT_SGBRG24_1X24
+> +      - 0x3026
+> +      -
+> +      - g\ :sub:`23`
+> +      - g\ :sub:`22`
+> +      - g\ :sub:`21`
+> +      - g\ :sub:`20`
+> +      - g\ :sub:`19`
+> +      - g\ :sub:`18`
+> +      - g\ :sub:`17`
+> +      - g\ :sub:`16`
+> +      - g\ :sub:`15`
+> +      - g\ :sub:`14`
+> +      - g\ :sub:`13`
+> +      - g\ :sub:`12`
+> +      - g\ :sub:`11`
+> +      - g\ :sub:`10`
+> +      - g\ :sub:`9`
+> +      - g\ :sub:`8`
+> +      - g\ :sub:`7`
+> +      - g\ :sub:`6`
+> +      - g\ :sub:`5`
+> +      - g\ :sub:`4`
+> +      - g\ :sub:`3`
+> +      - g\ :sub:`2`
+> +      - g\ :sub:`1`
+> +      - g\ :sub:`0`
+> +
+> +    * .. _MEDIA-BUS-FMT-SGRBG24-1X24:
+> +
+> +      - MEDIA_BUS_FMT_SGRBG24_1X24
+> +      - 0x3027
+> +      -
+> +      - g\ :sub:`23`
+> +      - g\ :sub:`22`
+> +      - g\ :sub:`21`
+> +      - g\ :sub:`20`
+> +      - g\ :sub:`19`
+> +      - g\ :sub:`18`
+> +      - g\ :sub:`17`
+> +      - g\ :sub:`16`
+> +      - g\ :sub:`15`
+> +      - g\ :sub:`14`
+> +      - g\ :sub:`13`
+> +      - g\ :sub:`12`
+> +      - g\ :sub:`11`
+> +      - g\ :sub:`10`
+> +      - g\ :sub:`9`
+> +      - g\ :sub:`8`
+> +      - g\ :sub:`7`
+> +      - g\ :sub:`6`
+> +      - g\ :sub:`5`
+> +      - g\ :sub:`4`
+> +      - g\ :sub:`3`
+> +      - g\ :sub:`2`
+> +      - g\ :sub:`1`
+> +      - g\ :sub:`0`
+> +
+> +    * .. _MEDIA-BUS-FMT-SRGGB24-1X24:
+> +
+> +      - MEDIA_BUS_FMT_SRGGB24_1X24
+> +      - 0x3028
+> +      -
+> +      - r\ :sub:`23`
+> +      - r\ :sub:`22`
+> +      - r\ :sub:`21`
+> +      - r\ :sub:`20`
+>        - r\ :sub:`19`
+>        - r\ :sub:`18`
+>        - r\ :sub:`17`
+> diff --git a/include/uapi/linux/media-bus-format.h b/include/uapi/linux/media-bus-format.h
+> index 6005f033e62c04bdd3dff7ac905f5b921341cd47..892b8c0a945e416c242d97962b99c5673eaa3a50 100644
+> --- a/include/uapi/linux/media-bus-format.h
+> +++ b/include/uapi/linux/media-bus-format.h
+> @@ -124,7 +124,7 @@
+>  #define MEDIA_BUS_FMT_YUV16_1X48		0x202a
+>  #define MEDIA_BUS_FMT_UYYVYY16_0_5X48		0x202b
+>
+> -/* Bayer - next is	0x3025 */
+> +/* Bayer - next is	0x3029 */
+>  #define MEDIA_BUS_FMT_SBGGR8_1X8		0x3001
+>  #define MEDIA_BUS_FMT_SGBRG8_1X8		0x3013
+>  #define MEDIA_BUS_FMT_SGRBG8_1X8		0x3002
+> @@ -161,6 +161,10 @@
+>  #define MEDIA_BUS_FMT_SGBRG20_1X20		0x3022
+>  #define MEDIA_BUS_FMT_SGRBG20_1X20		0x3023
+>  #define MEDIA_BUS_FMT_SRGGB20_1X20		0x3024
+> +#define MEDIA_BUS_FMT_SBGGR24_1X24		0x3025
+> +#define MEDIA_BUS_FMT_SGBRG24_1X24		0x3026
+> +#define MEDIA_BUS_FMT_SGRBG24_1X24		0x3027
+> +#define MEDIA_BUS_FMT_SRGGB24_1X24		0x3028
+>
+>  /* JPEG compressed formats - next is	0x4002 */
+>  #define MEDIA_BUS_FMT_JPEG_1X8			0x4001
+>
+> --
+> 2.55.0
+>
