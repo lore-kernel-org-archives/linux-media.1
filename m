@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.6
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.63
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797356323;
-	b=pHpSfvQYGzcoI0ov3gGIh42VQawVVLb2hHp8CNJSf4VIzgc4Y8z0qxo0n72vV/SwdJT+
-	 nLSfLojPyh11KtOV9P8L11GLjjWQ3muNEBzLlqLuQxa6pSjVUtTVYH0XbJJdTrzChHGyn
-	 YL7W9MAj9vJquGnmK5BMarmg0SXlvUE3ev+nlbGt/aOrOEu8iZPwCnS9heI3MvkHpaFpO
-	 mdpGpiTp2xJ+jdQwnYyzd6q0Pc7zLjZ/ae6pB5vfW9MAYF0SYBSMy1Jgg2CO7z10CRJ8c
-	 xe4NoIay1PRXOCExr4Jm2lR8o1xq28NbSTbQMYFiLldGo4b41ByFO5+1K8dWyhECZAg==
+	t=1797356327;
+	b=DYVtnuDthCAKygcz/Q4DOUIXtCq4NuqdOVpbArUyAR+J6LQWl5gpysrNXqlmCCuatsgk
+	 9WWPfcaBIKzlxxk+mEgRRuHaD6S1hFDfnFMfdTqjdYXPMBaUIYQpmv8jsvtdfsKMsttc+
+	 Mhha0DVhatBPmAQOLrs40NyaCag1qudv8jjiujVAWU9UTJcUaSSWcis7n0A30p84YOEdT
+	 U3dh15CYItN37G4NRug4Vk9HFfe4V406Ma5R4pBexnkFtBh0819VQ+rZYPe5oA7cf7EBb
+	 0vfAn5UyGVNCmTKT71T3ZFXETMdo6AaJmupqX0POxo8DJH7ajn8cBtomWXBV2eK+kAg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356323;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356327;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
@@ -26,75 +26,76 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=GcO7WNpAbZP5MzmZIiP8n7c7zH4sHHWvg7vbby+tfSo=;
-	b=1Cnvq7ZAFwyrV7AZdpP6Zmx/059r6QJIq3C5PB9v3uWmz5Uk2nMtFocbBzT7o0ZCxBgD
-	 ewVZbHnQyquSHyTNJbrwjN5RKiOACQvUhkvpEGclGRqYWW9Hqase8W6VN0kyAOWli14hb
-	 GrC/T5ATuC1MNcqXjq958ru1AqlGnHRZsjGUJjFiSnDU/iDznUU2DuBOWgfHm5xjM0RiS
-	 mzI679MY8MTk+cEeCnopKB2qerwchmU5/BD7f0AfQ1aDfN6MqtkCm12fBzyJy/eDdt0VG
-	 Y/PY02HWKw3npQD9scbtrxu4LVeX/n1Gn4nhuD/vLhYjPr+nCKnhb00Oe6mQ7GUI3Wg==
+	bh=vLws65/ndl9+6k1mfAuRNzfWE7GflvozoUZMXmyrqHI=;
+	b=qiwD9xiGh28kEqg6PhlS932MlADnggmZnTMEI5bD/O0NJjxNRzHQBgw5mqPdglYqM9/T
+	 80ZWDUtI8TkuX/DFJSoT/z87/sv19P9wzMOIdT/b+o+Z2vbo2WTBvmzt7nQFLO2LN7Oie
+	 hcXmwu5n6mOpCV6d+t4L1yGc7UKsuS+YWrJ4rCbjUpSWfG8jDxpSYnTdanUvRb+IZeYsd
+	 EX5uSMssgmI6QZWO71yV0HutcTALMx3tEsUnJSXPm9sFbCW7/JE9QdAeNzu46xqAtKpzM
+	 pi8lKJtpmL9zSBphWri5Q3rKNDdF5vFQ2t+F8EKoc0Yp7gMARMQJMHSOQEY8JIajJoQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=foss.st.com;
 	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=UxrPcxlx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.6
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010006.outbound.protection.outlook.com [52.101.84.6])
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=dKPBOPth;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.63
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011063.outbound.protection.outlook.com [40.107.130.63])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDA37606A69E;
-	Tue, 15 Dec 2026 17:38:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDA37606A69E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1F20606A6BC;
+	Tue, 15 Dec 2026 17:38:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1F20606A6BC
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=UxrPcxlx
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=dKPBOPth
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=R6922ThZTdaRKSh4ibyzcaxpLv44Lke0D2wLGDSYhx18viJ4qwcM+LX2Vs46tSukEGq6zSK75kVzsfL/be4pcYUGHIkZ5f7xGh9ONRzJYnYTDEWqoa2Rxyo6otHIqR/YMpa9CA5N3sq/quk04KNwvJbT2LN1Iht0aRyODf4mPiu8UQyvBWhlQtvfK6b4imspNcwNcDJzwY09pPHY8IGARpQTgZR9Q4MeB1DZWSLFDbik44FSq8IvXKF2ZjPi+EjNqvcKv/qyzvcdVFckVFfwnVbDzjqHPu2B1vp5n2ujDIU1FgAClZB/gbiUZG64iFDoQrqMBSl8NpG2b82JTT1wGw==
+ b=sOCkkoDtqfd57zhd/A9ypfSG8srugrGbRfvjxvTEOlHFC+dqeGXVe+kdCU5QM1GjRU4Kb+2rxrr3LM4LQcTDb8qdOJyQ8/AfZOtDUXn6ks3LpB5vi1Fim1cDxaVJ1RUqhUHTcFboTSBk6QLn442GjXoz1lfIa5NJqca8OY161ZbsImPjVZDck/fAOEDuM+aI7GUH2/ndPoi5GIKfh3qqQ89zoGb5BsQNkEWxwUbizv9yTSMu1qAlSkD5QN8h01vJ8OFTDEfjiDqxZ9mcEo1wEhGaGqVLphKb1tZwMQQjlGFaC+a23tczi1EZkSLA+NjuDdmk8HNVTPkeVoAS6rSQJA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=GcO7WNpAbZP5MzmZIiP8n7c7zH4sHHWvg7vbby+tfSo=;
- b=OdZemFkfiNWy91yJelxMbNrbWCo2A5XEB7xvkEaBhRKcLuPiWv0FqK5qAzHNNk+h22WZY0bmRgU5sxMxpm2W2Okh/h2GNua2SQK9j6v5P0GyRuflrwN8EH2OdotxhGUQHUsziXY3CNWlROs3S9xmFwi3d7LlmEpv4oqYOKeO7C3hR3OodjSnmtzjNQtHC2Ba34iFS7ap8CyfjehLLyTej8ni4hapaszJoIEVnk5Ncx2himZ0N85HcyllbVkUiQYJMBzNV2PqoA9SDN7Gg6qCcioxyEtUQoZOQkskDfzZJwiZRnd/xttHOuQeJraA0fikMQrIygCEQKZqOK0gA04Ctw==
+ bh=vLws65/ndl9+6k1mfAuRNzfWE7GflvozoUZMXmyrqHI=;
+ b=VVeSjQE90Wo6L9oEGUrh60SIUt9MA0iD/OQvuOV+xK/SSZYAIFVrABS/NTBxPVZiiOIUOEYjhzezHk9QvLWpDQtMConbsE5EA3T7xMvyMqil1TBdYCLciVq7vyMBShGrlmnyjD9/p1yGsXyeZ5unrSTRwpMZUXxSHmZFa4qVZG8jky2okhj+vjyTFERBqyheBEH/8V8J0q4N9Dk7VgSDD8PlBNqRN0UG3qXhFmzztdbigrSOI0LvUbRTqsf3nQY0OoFZBUrK/QAGGiBVkaqq7wjZ3z/Wy36hNKxjJRsHlBb/K8CfFI8nIFPYsryXEove6CPNYGGw5GVedCEIrDUCwg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
  dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=GcO7WNpAbZP5MzmZIiP8n7c7zH4sHHWvg7vbby+tfSo=;
- b=UxrPcxlxGXb2dfPsYhcK+owG+8SRAMwNViAqiGAccrf6Cb9AAXGuL0rgo65CYNR/BSY8Nwuaw55OUTCX1qYLbfBTPioRw592hCvVpnJuBjru+MZHi1osTHI7sOcfaqpMyWqxcwCKrDCTWJ6FQegXJxK9DF1R07IOZTkvudBD0xZSyNbrD+fsMRm7FbsksosvtlKb8XDqRz2nofTyn4ntbGhAtdfE9iZ1C5wNZUVaSmvBjq6cnkurDfeUFYh5OLNngZnd7LpahfgV6P+47EP1XcuNDJVOtlKIv2xNHB1RIJvuAcczzrfp7ZO80fLAZDekjcL5NK3bD4o98LZjI2EQDA==
-Received: from PR1P264CA0087.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:345::9)
- by BESPR10MB992201.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:b10:147::21) with
+ bh=vLws65/ndl9+6k1mfAuRNzfWE7GflvozoUZMXmyrqHI=;
+ b=dKPBOPth9f4qxns8eWOeLuk/oSD5pDhVwijYhUH+A9kV4wmqdUofJRI6pB03eVOjvWSNjKS0TIBXC/zU+UAXJePHj3UEIkVjp1WKJEn8TZ6c+t9uI0/V740bAH8CS0A1kKMxdW0HY3jg6YJpQbSDR0d3HS0Od9wfOqgmRnMOq6FT88vrAY9izV2azDRt4xwjss/E/xWzuqliLUbGPNGYZVOC/UdPNfTwT0rn1zrPQMKAAaXWlfohaJt8arv1vFWl8fAuzl8jWNiblwvFW26vg7KQT61Qou5tnqmpK/rTv2iTL5XfZUBoVyzmJvFBm4u5eptcUnnMOeBXlfZkdV6nEA==
+Received: from DU2PR04CA0224.eurprd04.prod.outlook.com (2603:10a6:10:2b1::19)
+ by GVXPR10MB5863.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:7::9) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.6; Tue, 15 Dec
- 2026 17:38:38 +0000
-Received: from MAD0EPF000008AF.eurprd04.prod.outlook.com
- (2603:10a6:102:345:cafe::68) by PR1P264CA0087.outlook.office365.com
- (2603:10a6:102:345::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.5; Tue, 15 Dec
+ 2026 17:38:36 +0000
+Received: from DU2PEPF00028CFF.eurprd03.prod.outlook.com
+ (2603:10a6:10:2b1:cafe::61) by DU2PR04CA0224.outlook.office365.com
+ (2603:10a6:10:2b1::19) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
- 15 Dec 2026 17:38:38 +0000
+ 15 Dec 2026 17:38:35 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
  header.d=none;dmarc=fail action=none header.from=foss.st.com;
 Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- MAD0EPF000008AF.mail.protection.outlook.com (10.167.241.184) with Microsoft
+ designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.60; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.60) by
+ DU2PEPF00028CFF.mail.protection.outlook.com (10.167.242.183) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 17:38:38 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.709.6 via Frontend Transport; Tue, 15 Dec 2026 17:38:35 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
+ (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
- 2026 18:40:00 +0100
+ 2026 18:40:08 +0100
 Received: from localhost (10.252.17.104) by STKDAG1NODE2.st.com
  (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
- 2026 18:38:37 +0100
+ 2026 18:38:34 +0100
 From: Olivier Moysan <olivier.moysan@foss.st.com>
-Date: Tue, 15 Dec 2026 18:38:17 +0100
-Subject: [PATCH v3 12/12] MAINTAINERS: add STM32 MDF driver entry
+Date: Tue, 15 Dec 2026 18:38:14 +0100
+Subject: [PATCH v3 09/12] iio: adc: stm32-mdf: add external timer trigger
+ support
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -106,7 +107,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261215-upstream_mdf_v2-v3-12-62589170d6fd@foss.st.com>
+Message-ID: <20261215-upstream_mdf_v2-v3-9-62589170d6fd@foss.st.com>
 References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
 In-Reply-To: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
 To: Olivier Moysan <olivier.moysan@foss.st.com>, Jonathan Cameron
@@ -132,59 +133,279 @@ X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
  (10.75.128.133)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MAD0EPF000008AF:EE_|BESPR10MB992201:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9568fd2d-d400-49ff-4073-08df5ad240d2
+X-MS-TrafficTypeDiagnostic: DU2PEPF00028CFF:EE_|GVXPR10MB5863:EE_
+X-MS-Office365-Filtering-Correlation-Id: f525790e-6918-47b7-067b-08df5ad23efc
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|376014|7416014|36860700016|1800799024|11063799006|261009221227099003|261009223027099003|921020|18002099003|22082099003|56012099006|261028144727099003|261021121427099003|261102123227099003|261026140227099003|261026121527099003|10067099003|261022105027099003;
+	BCL:0;ARA:13230040|23010399003|82310400026|376014|7416014|36860700016|1800799024|11063799006|6133799003|261009223027099003|921020|22082099003|18002099003|56012099006|261028144727099003|261022105027099003|261021123027099003|261102123227099003|261021121427099003|261026140227099003|261022075727099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	CKQn2QrlS3xlH1GiJjOyfB3adIcQAxH/MgMUdhGhWNYdACPiaGf9fI5KEdUqbcgaiymgL+j3BdhNHovIIA5rsY+QZJUZvQyyG0nZiC9MgeOWFn5utl5iIR4DndSJ0oYFG8AnanFo1RsJCKewAhVFa8UCSkv+YMlfEpx6iAiMxjFEWtw6foNC3gwatpRCK6mpWNJYu8PJB8MRSSBjoqz3EMVXF7ZJW29ytJFmXFwT6gFm6T6HNiZxAdSvrnJrAzUoXF1AxzgEJqyDNPapL6ur7+XQ0IlY/vhmr9DyDNT89m0atSGOpcOL0AM+/HiZjigKIfKIffKyHo+Fm+8gqZGeYuKyKKd8mk9Ewe+ykJ+1M+3Ok0epLxth6Nl3FXLXUJRJ1i8lYHrvDr3rw3s4xZ1EOCuWZnuOuq+uJKhjR3MLsFskELI7IATfv+LqPp2zv2zqYezJgg47h+W265B/1vh3Jsc7SRBB7H4TVYN898GhY5NKiIkirQcu7EJ5Q2QSnlShOn0123UhnEZvq+7G5y3SPhyRvNOM90Rky0gquJs3KgWk2stj7KYycAcejhTAZf7n+AntYUG+EefQMjw9CbG4W/Qa77/TIFDe58pe0qjgchxcCiLNL6lASPNb23Zz4ICEZrtZuEc10KecDkxoyOKhXYcWPFvGyCLgFHIu9/dAq6UN/+zOWDciD4G/FLPLgQAQkIOZ1cQw/Ct05ed9Nren0i6+RLEk6kGiJ0T101yXXQqnmGTDBESnt+pXqQWZFwq7
+	TIdg303pT4WScwxXFeq2haXzv1TH9yk+U+p+no6wPP/D9SrcNBmWCHG1/WFDK27Wov+hwyRJPVb0+ncgZ5Sv4szIJPQbir64UJjWuMIgN8tZ7Gm4AcQv6rTPFdV3WSso1OPoVL0jFV1+x/wUQazX7yqyb1JxNrTsr27x2Dzne8czQh7qPGmmzwVJx+xAIQ+xPCq410RSqRPwiLViVNsBunZjq0eHjMrwct33Js4Ag3RnWGlvwzL5nw4e8MwW1TqGhdfiXvtS52VNyluF2diyOGCmM52cG2IXSoKI8OhkCIFHFghgJTdp+N7RfQRw6OasJ/i8WrTauBCr2vQETNMypzHEJtO3XWhe5R0ytg8wk/vwKeBuNF8Htv+npt0j8ELmQmUOH2Cg6hVc52m0jtgOX3hD5dm1ZobTVoGcogP5kl8tiSEi6onpHArPkLXm7/d7uRJPC6JUiJ7txtt/gypP8Mm732sBJnQfj+EcYggwlr7kxbkvbwBgMtdZXbWGfDivyjPsyk9QEs3VBgyfDLHp8z/awf7jmwp8FfIMSz+CUkUDEJVXOMWYFJaEf2lJ2iT1sqsPSwhR+JbI5eVcyVBb3G7YdmqqdaQFzjAbqSqEkV1TjyMlxQNMyYxBygN8IUbEkM0iUuJQmn5oTecVrAkZzL2wi6SAkJMBNbQBjM/C3rxtYG5rUKhpoEkUbDw94q/KlrEsCUvK79sJaSV4FNL93M9K5nJHZ9//uT+r0cRYcaMqvULx8N4YP49d1XsayPzI
 X-Forefront-Antispam-Report:
-	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(376014)(7416014)(36860700016)(1800799024)(11063799006)(261009221227099003)(261009223027099003)(921020)(18002099003)(22082099003)(56012099006)(261028144727099003)(261021121427099003)(261102123227099003)(261026140227099003)(261026121527099003)(10067099003)(261022105027099003);DIR:OUT;SFP:1101;
+	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(376014)(7416014)(36860700016)(1800799024)(11063799006)(6133799003)(261009223027099003)(921020)(22082099003)(18002099003)(56012099006)(261028144727099003)(261022105027099003)(261021123027099003)(261102123227099003)(261021121427099003)(261026140227099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	gK91oAh3y4OLfZ+Fd0diVVp2puyT9mR/pBPutTUYLjZTaIAk/SISEY4CwwIIYZ5IUUfW9OzMO3w9Lob8fcIPgPHXLD0432VuqU7bpPy7ewKByuyoZagjTEfgdxpySNq2CwNOrQld3Y5b6eDWfuJlp9MFFJm66z3NbWW9bBO5/x6RPS6WQcoPtWzWuuF15M4rKUC0ClmPJbQ7L2+qDdUqgouaKAyt+c5YKzaRfFe37vN8OWTzsfZWvquVcvdJi+sAllt802b+vUtaafeywT8oKK5FYgK3HOih/eBA9/FwzmCYGsJqMHFPqK7HBM5F8BsIygAUhSdnL6Sknte3i7jWXtMsg5CwPGylCM7eCsZ7wCyI7pyQJAyPJvYqTzNkIoHQbNcN6AwkfbjOgs/O5vL7CaINTcymJNK6TF2uM73gopzRH227hNuYG/l/1+u87O0b
+	WsmAXNzFtCXDJZFvhry1ales9favRaniqiJ9f9EQWFlYUAMR5DcQBF6SCWBi31W3ybAIyZ5wd/yZmcIHpgGUh5vw+Qwr1No4Ld2wRzXvzXJqhUNeZNRtjFRp5lu+OuqIowqPmqpBgBEcZRONaON7PJNIKuNZh7/5G7J89HPsjy3oO3EEN2weaHJSXdaDipicwQywjQj4KXSdhZJ9ou7smRpXxFEhN0PIOu71pg4dWa3mtns2e020j0iBMkX+2GtrGslMHxJy5JUf45IIvGaGt/tkHK8pbucr+7t6GfQDST9Wo/0YRHkD7D9RaSm0jVhdjBzb4SqXB+bOrmkIRTAOEc6hQYHKFQMJyFvKgOqXOBd5re/B8OT8HIB81KW/1+Fd0p9zJHfdW7HRrmS189tapPnTVNN8FhyQL8wCylmOsXc12Vww4G9l0SsW/hRITNPX
 X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 17:38:38.6293
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 17:38:35.5242
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9568fd2d-d400-49ff-4073-08df5ad240d2
+X-MS-Exchange-CrossTenant-Network-Message-Id: f525790e-6918-47b7-067b-08df5ad23efc
 X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	MAD0EPF000008AF.eurprd04.prod.outlook.com
+	DU2PEPF00028CFF.eurprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BESPR10MB992201
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR10MB5863
 
-Add the STM32 MDF maintainer entry.
+Introduce the STM32 timer and low-power timer trigger source definitions
+and lookup table. Add the IIO trigger validation hook and filter trigger
+source and polarity programming.
 
 Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
 ---
- MAINTAINERS | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/iio/adc/stm32-mdf-adc.c | 142 +++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 134 insertions(+), 8 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 996dfba9f58e..2039f1fc5daf 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -27048,6 +27048,16 @@ F:	Documentation/arch/arm/stm32/stm32-dma-mdma-chaining.rst
- F:	Documentation/devicetree/bindings/dma/stm32/
- F:	drivers/dma/stm32/
+diff --git a/drivers/iio/adc/stm32-mdf-adc.c b/drivers/iio/adc/stm32-mdf-adc.c
+index ef672e0d797b..5add4ae8edf2 100644
+--- a/drivers/iio/adc/stm32-mdf-adc.c
++++ b/drivers/iio/adc/stm32-mdf-adc.c
+@@ -20,6 +20,9 @@
+ #include <linux/iio/iio.h>
+ #include <linux/iio/kfifo_buf.h>
+ #include <linux/iio/sysfs.h>
++#include <linux/iio/timer/stm32-lptim-trigger.h>
++#include <linux/iio/timer/stm32-timer-trigger.h>
++#include <linux/iio/trigger.h>
+ #include <linux/int_log.h>
+ #include <linux/interrupt.h>
+ #include <linux/jiffies.h>
+@@ -181,6 +184,43 @@ enum stm32_trig_type {
+ 	STM32_MDF_TRGSRC_NB,
+ };
  
-+STM32 MULTIFUNCTION DIGITAL FILTER DRIVER
-+M:	Olivier Moysan <olivier.moysan@foss.st.com>
-+L:	linux-iio@vger.kernel.org
-+L:	linux-stm32@st-md-mailman.stormreply.com (moderated for non-subscribers)
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/iio/adc/st,stm32mp25-mdf.yaml
-+F:	drivers/iio/adc/stm32-mdf*
-+F:	include/linux/iio/adc/stm32-mdf-adc.h
-+F:	sound/soc/stm/stm32_amdf.c
++enum stm32_trig_sens {
++	STM32_MDF_TRGSENS_RISING_EDGE,
++	STM32_MDF_TRGSENS_FALLING_EDGE,
++};
 +
- STM32 TIMER/LPTIMER DRIVERS
- M:	Fabrice Gasnier <fabrice.gasnier@foss.st.com>
- S:	Maintained
++enum stm32_trig_src {
++	STM32_MDF_TRGSRC_TIM1_TRGO2 = 0x2,
++	STM32_MDF_TRGSRC_TIM8_TRGO2,
++	STM32_MDF_TRGSRC_TIM20_TRGO2,
++	STM32_MDF_TRGSRC_TIM16_OC1,
++	STM32_MDF_TRGSRC_TIM6_TRGO,
++	STM32_MDF_TRGSRC_TIM7_TRGO,
++	STM32_MDF_TRGSRC_EXTI11,
++	STM32_MDF_TRGSRC_EXTI15,
++	STM32_MDF_TRGSRC_LPTIM1_CH1,
++	STM32_MDF_TRGSRC_LPTIM2_CH1,
++	STM32_MDF_TRGSRC_LPTIM3_CH1,
++};
++
++struct stm32_mdf_ext_trig_src {
++	const char *name;
++	unsigned int trgsrc;
++};
++
++static const struct stm32_mdf_ext_trig_src stm32_mdf_trigs[] = {
++	{ TIM1_TRGO2, STM32_MDF_TRGSRC_TIM1_TRGO2 },
++	{ TIM8_TRGO2, STM32_MDF_TRGSRC_TIM8_TRGO2 },
++	{ TIM20_TRGO2, STM32_MDF_TRGSRC_TIM20_TRGO2 },
++	{ TIM16_OC1, STM32_MDF_TRGSRC_TIM16_OC1 },
++	{ TIM6_TRGO, STM32_MDF_TRGSRC_TIM6_TRGO },
++	{ TIM7_TRGO, STM32_MDF_TRGSRC_TIM7_TRGO },
++	{ LPTIM1_CH1, STM32_MDF_TRGSRC_LPTIM1_CH1 },
++	{ LPTIM2_CH1, STM32_MDF_TRGSRC_LPTIM2_CH1 },
++	{ LPTIM3_CH1, STM32_MDF_TRGSRC_LPTIM3_CH1 },
++	{},
++};
++
+ static const unsigned int stm32_mdf_hpf_cutoff_ratio[] = {
+ 	625, 1250, 2500, 9500
+ };
+@@ -408,9 +448,84 @@ static void stm32_mdf_adc_stop_filter(struct stm32_mdf_adc *adc)
+ 			stm32_mdf_adc_stop_filter(adc_inter);
+ }
+ 
++static int stm32_mdf_adc_get_trig(struct iio_dev *indio_dev, struct iio_trigger *trig)
++{
++	int i;
++
++	/* lookup triggers registered by stm32 timer trigger driver */
++	for (i = 0; stm32_mdf_trigs[i].name; i++) {
++		/**
++		 * Checking both stm32 timer trigger type and trig name should be safe against
++		 * arbitrary trigger names.
++		 */
++		if ((is_stm32_timer_trigger(trig) || is_stm32_lptim_trigger(trig)) &&
++		    !strcmp(stm32_mdf_trigs[i].name, trig->name)) {
++			dev_dbg(&indio_dev->dev, "Trigger [%d] found\n", i);
++			return stm32_mdf_trigs[i].trgsrc;
++		}
++	}
++
++	return -EINVAL;
++}
++
++static int stm32_mdf_adc_validate_trigger(struct iio_dev *indio_dev, struct iio_trigger *trig)
++{
++	int ret;
++
++	ret = stm32_mdf_adc_get_trig(indio_dev, trig);
++	return ret < 0 ? ret : 0;
++}
++
++static int stm32_mdf_adc_filter_write_trig(struct stm32_mdf_adc *adc, u32 val)
++{
++	return regmap_update_bits(adc->regmap, MDF_DFLTCR_REG,
++				  MDF_DFLTCR_TRGSRC_MASK | MDF_DFLTCR_TRGSENS, val);
++}
++
++static int stm32_mdf_adc_filter_set_trig(struct iio_dev *indio_dev)
++{
++	struct stm32_mdf_adc *adc = iio_priv(indio_dev), *adc_inter;
++	struct iio_trigger *trig = indio_dev->trig;
++	u32 trgsrc = STM32_MDF_TRGSRC_TRGO;
++	u32 val;
++	int ret;
++
++	if (trig) {
++		ret = stm32_mdf_adc_get_trig(indio_dev, trig);
++		if (ret < 0)
++			return ret;
++		trgsrc = ret;
++	}
++
++	dev_dbg(adc->dev, "Set trigger source [%d] on filter [%d]\n", trgsrc, adc->fl_id);
++	val = FIELD_PREP(MDF_DFLTCR_TRGSRC_MASK, trgsrc) |
++	      FIELD_PREP(MDF_DFLTCR_TRGSENS, STM32_MDF_TRGSENS_RISING_EDGE);
++
++	if (MDF_IS_FILTER0(adc))
++		list_for_each_entry(adc_inter, &adc->mdf->filter_list, entry) {
++			ret = stm32_mdf_adc_filter_write_trig(adc_inter, val);
++			if (ret)
++				return ret;
++		}
++
++	return stm32_mdf_adc_filter_write_trig(adc, val);
++}
++
++static void stm32_mdf_adc_filter_clear_trig(struct iio_dev *indio_dev)
++{
++	struct stm32_mdf_adc *adc = iio_priv(indio_dev), *adc_inter;
++
++	stm32_mdf_adc_filter_write_trig(adc, 0);
++	if (MDF_IS_FILTER0(adc))
++		list_for_each_entry(adc_inter, &adc->mdf->filter_list, entry)
++			stm32_mdf_adc_filter_write_trig(adc_inter, 0);
++}
++
+ static int stm32_mdf_adc_filter_set_mode(struct stm32_mdf_adc *adc, bool cont)
+ {
+ 	struct stm32_mdf_adc *adc_inter;
++	struct iio_dev *indio_dev = dev_get_drvdata(adc->dev);
++	struct iio_trigger *trig = indio_dev->trig;
+ 	u32 mode;
+ 	int ret;
+ 
+@@ -422,7 +537,7 @@ static int stm32_mdf_adc_filter_set_mode(struct stm32_mdf_adc *adc, bool cont)
+ 		}
+ 	}
+ 
+-	if (adc->synced || MDF_IS_INTERLEAVED_FILT(adc)) {
++	if (adc->synced || MDF_IS_INTERLEAVED_FILT(adc) || trig) {
+ 		if (cont)
+ 			mode = STM32_MDF_ACQ_MODE_SYNC_CONT;
+ 		else
+@@ -787,7 +902,7 @@ static void stm32_mdf_adc_stop_mdf(struct iio_dev *indio_dev)
+ 	clk_disable_unprepare(adc->sitf->sck);
+ }
+ 
+-static int stm32_mdf_adc_start_conv(struct iio_dev *indio_dev)
++static int stm32_mdf_adc_start_conv(struct iio_dev *indio_dev, bool external_trigger)
+ {
+ 	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
+ 	int ret;
+@@ -800,7 +915,7 @@ static int stm32_mdf_adc_start_conv(struct iio_dev *indio_dev)
+ 	if (ret < 0)
+ 		goto stop_filter;
+ 
+-	if (adc->trgo && !adc->resume_trgo) {
++	if (!external_trigger && adc->trgo && !adc->resume_trgo) {
+ 		ret = stm32_mdf_core_trigger(adc->mdf);
+ 		if (ret < 0)
+ 			goto stop_filter;
+@@ -982,15 +1097,20 @@ static int stm32_mdf_adc_postenable(struct iio_dev *indio_dev)
+ 		goto err_irq;
+ 	}
+ 
+-	ret = stm32_mdf_adc_start_conv(indio_dev);
++	ret = stm32_mdf_adc_filter_set_trig(indio_dev);
++	if (ret < 0)
++		goto err_trig;
++
++	ret = stm32_mdf_adc_start_conv(indio_dev, !!indio_dev->trig);
+ 	if (ret) {
+ 		dev_err(&indio_dev->dev, "Can't start conversion\n");
+-		goto err_conv;
++		goto err_trig;
+ 	}
+ 
+ 	return 0;
+ 
+-err_conv:
++err_trig:
++	stm32_mdf_adc_filter_clear_trig(indio_dev);
+ 	stm32_mdf_adc_dma_stop(indio_dev);
+ err_irq:
+ 	regmap_clear_bits(adc->regmap, MDF_DFLTIER_REG,
+@@ -1014,6 +1134,8 @@ static int stm32_mdf_adc_predisable(struct iio_dev *indio_dev)
+ 
+ 	stm32_mdf_adc_stop_conv(indio_dev);
+ 
++	stm32_mdf_adc_filter_clear_trig(indio_dev);
++
+ 	stm32_mdf_adc_dma_stop(indio_dev);
+ 
+ 	regmap_clear_bits(adc->regmap, MDF_DFLTIER_REG,
+@@ -1225,7 +1347,7 @@ static int stm32_mdf_adc_single_conv(struct iio_dev *indio_dev,
+ 	/* Force trgo as a workaround for STM32_MDF_ACQ_MODE_ASYNC_SINGLE_SHOT mode */
+ 	adc->trgo = true;
+ 
+-	ret = stm32_mdf_adc_start_conv(indio_dev);
++	ret = stm32_mdf_adc_start_conv(indio_dev, false);
+ 	if (ret < 0) {
+ 		regmap_update_bits(adc->regmap, MDF_DFLTIER_REG, MDF_DFLTIER_FTHIE_MASK, 0);
+ 		goto err_conv;
+@@ -1399,6 +1521,7 @@ static const struct iio_info stm32_mdf_info_adc = {
+ 	.write_raw = stm32_mdf_adc_write_raw,
+ 	.read_raw = stm32_mdf_adc_read_raw,
+ 	.read_label = stm32_mdf_adc_read_label,
++	.validate_trigger = stm32_mdf_adc_validate_trigger,
+ };
+ 
+ static irqreturn_t stm32_mdf_irq(int irq, void *arg)
+@@ -1532,6 +1655,9 @@ static int stm32_mdf_adc_init(struct device *dev, struct iio_dev *indio_dev)
+ 		return dev_err_probe(dev, ret, "Buffer setup failed\n");
+ 	}
+ 
++	/* lptimer/timer hardware triggers */
++	indio_dev->modes |= INDIO_HARDWARE_TRIGGERED;
++
+ 	return 0;
+ }
+ 
+@@ -1849,7 +1975,7 @@ static void stm32_mdf_adc_complete(struct device *dev)
+ 		return;
+ 
+ 	adc->resume_trgo = false;
+-	if (adc->trgo && stm32_mdf_core_trigger(adc->mdf))
++	if (adc->trgo && !indio_dev->trig && stm32_mdf_core_trigger(adc->mdf))
+ 		dev_err(dev, "Failed to trigger resumed acquisition\n");
+ }
+ 
 
 -- 
 2.43.0
