@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341302;
-	b=K4fQY0o4iAzr6Vncssnjffwej5eIEJEUh323GBgauCJ0WP+7NznVCxpN/wuLbOy26HQ2
-	 byEfFmYUEED00+6ALCkRAgzYXfaeGzWxh0XQwOn7pjtZKMsoA5BglXgE3WxkaohflXcXS
-	 /yCgjXYBlYdgeuzaGYjWwg8THV1Uthb4/XYXGSbnl3LD07D56a/EoMWv+XnSAVhoPCObc
-	 ONSoWwiyiW+k1mAZsN3Eo21AIWJYAzQlqVcS0xWVS7YDujZ1WDFbO6NKnLbOS1TAINZ6V
-	 0WlZ9fEK/s1XhDbDvUAIzVlboW37gpPl1X9gsUq1Qbwh4E1SXzzxR4wMM9xJ6J6TAmQ==
+	t=1797341308;
+	b=0kU7VW29PwCH3DlJsWhs4GzihLm2kEuksiPWIKEH8ytTZl2qXA5gQuCYrhozyeOtboA+
+	 9KpBTyY5lXoECOumzrxv90ANO++LyHGZ7tMJCbtJ094DIWmIOMIjg4KgMTL2MfiXorZS3
+	 Qf93UM+CBxABBaSIhzG9VWS8fbhAKiQyLNvqvWoQwQ51FUaAUpMC+/AdFYsDVoy1FYTlG
+	 0FksjdT06sKKxx6AklRVnKwQqFZs6rFlSLJQyYdOhQ3uDS24PC+TjY180bb5j3xBnaYps
+	 tQ12fqBoUSXbbQ9zXt90M0B85b9Y4XWmI94vCtNnR09WzSPJ0KxFSixmu1ft6pfpG2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341308;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=W0A0J3wGqLdwgNUbUXHtwlElP4M04wa7Acda93yGE+A=;
-	b=u+z+XK60Wor6GGOExztJ0INm6yUahLJKuYxtLGgfvexc01sWDEiFU0zWwnE1FRwcDqiy
-	 GN3OnMSN6FXnNa+WgUZz8tHtm4a95tazQ9ebG45LSyBcv4FDcu82NdtFZUOgd1/jf37Bz
-	 VqV0EJhUUTsMQDe93iLuJ4VpKpZMh6+e2B4OBk482Jl08RpOT/vst1zhz/bJuOYlaI2Aa
-	 EG/wcf/v4Pb3GOLjB5il1BEx5zayVXJ9LXoyLzWQ42BGXJak4qzmB0vvDasncASH3lgSM
-	 PSWODw16XxmCJFFeGKlkWMQg3rG574ElRIGHaFqWSZZcr28Xo1lTrnYreSLv/rueeGQ==
+	bh=JUuIgEyluuKtX/55+hYCRkoFtlYYNZsjwrJSqG6Gt9A=;
+	b=Hgrz4mDPy+4uGYqDc2FRl1WCnWVGzJYXgriMbYYTUAZ8xcdeZPgwb5joAiKfZ9SJyo9W
+	 NeqqPqiCJzj3YoTzqphqQLoCYanfCOsfGhztDY2SdDHwK8ztSzQ4xQizvamMu+Wzx6kUK
+	 gaBMQeNuldIyjmg8MU3VFSz87TVpDuc3MsHC3BluURrFzNwRNIys831zEvUPFg6jGnPUa
+	 8cCRmKxHiwyaymicfYgMohExDAuIdcSg6E9F4AkkQBhHSRPhDC0MoDzlP/MvoX0PtB8ZW
+	 w6ZfeQwbDqkf/OAAfwgXo+A1M9uZRLBIWCJblBtq2jHjqLEGtIXXpUmgFBHUTQh4JDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XjXEnM9D;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dn1g43FM;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3FA48606A6BC;
-	Tue, 15 Dec 2026 13:28:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FA48606A6BC
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6CA6A606A6B7;
+	Tue, 15 Dec 2026 13:28:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CA6A606A6B7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XjXEnM9D
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dn1g43FM
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EA72D165C;
-	Tue, 15 Dec 2026 05:28:18 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4B76916F2;
+	Tue, 15 Dec 2026 05:28:24 -0800 (PST)
 Received: from e126453.arm.com (e126453.arm.com [10.33.8.63])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4287E3F632;
-	Tue, 15 Dec 2026 05:28:19 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 953723F632;
+	Tue, 15 Dec 2026 05:28:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797341301; bh=IZCtWqG/9B4CTQKmUn731oz5271cTIX+q8GVwqMnaZA=;
+	t=1797341307; bh=Gju0O/lxe15bdJK2+8P9qjh0EGK4OI0dMzx9SXwB/Wc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=XjXEnM9DGE5X5RmKNynO1ZdoRFOtmVHS1pzmdpTdunzoOEAYL/1loZdlQPTkGwT6f
-	 D4t4F8kxJK6XiwbieCl0yLzMmMg5mr9fBrNPMKXPGGBTekAPN4tII8iyk54XpFgz+Q
-	 +IgMZV+7n1zDq7FNkD3tqep/48hFAvPD9iFfIeG4=
+	b=dn1g43FMx+nZIVVV7Z5f7OKFjqmwl/pt6XI4qMLOdwmJ40IVuLIUrdjYm/lBl19Nk
+	 ed/vYT6Qz+T2KBcnniVKN4zRA4JuG3eCiSyAtFlIh4Qq00K8kmGTXqPk9krHfVXpj2
+	 EmZPuGMPJpNFhyrk/cefSLZkuF+CPrGAtQAqD6QA=
 From: Anthony McGivern <anthony.mcgivern@arm.com>
-Date: Tue, 15 Dec 2026 13:26:24 +0000
-Subject: [PATCH v2 16/23] media: uapi: Add statistics structs to
- mali-c720-config.h
+Date: Tue, 15 Dec 2026 13:26:26 +0000
+Subject: [PATCH v2 18/23] media: Documentation: Document Mali-C720
+ statistics capture
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-b4-initial-upstream-candidate-v2-16-b8bde344bd84@arm.com>
+Message-Id: <20261215-b4-initial-upstream-candidate-v2-18-b8bde344bd84@arm.com>
 References: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
 In-Reply-To: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
 To: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
@@ -76,215 +76,269 @@ Cc: Anthony McGivern <anthony.mcgivern@arm.com>,
  Conor Dooley <conor+dt@kernel.org>, 
  Anthony McGivern <Anthony.McGivern@arm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797341254; l=7434;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797341254; l=12876;
  i=Anthony.McGivern@arm.com; s=20261124; h=from:subject:message-id;
- bh=s4gsudQS1Lt0lY16pbtRrw6n9cgf63VATtG8uf5UkUg=;
- b=tcP386eXOcG2xeo3QgqDVzWbeDuMqU//ClKAvT9Y0oJ6b3+gFOtihBW25hMs7sNQOegJovot3
- QeWE8juNcWVDWxpTW97X7V7q2LZ9E2rmGdjfNBzbkMujkcRt2hFLw2g
+ bh=rLqM6i0TnIChlon/pIRXXeSYQwihOzII2y02+PtZv5k=;
+ b=48cBfoWT6Xkk2OJhVe9flLe0bsXp4tfW1uVxZhWRpwGa9kkRmf4zdlFJN64sKhtjoi/FKOjNT
+ Y5vM3RUjoLLDgSD0hWkPU8hBEC85E/pgEWnLYIyyWumIcr+lP15cmIo
 X-Developer-Key: i=Anthony.McGivern@arm.com; a=ed25519;
  pk=cvw1HHVRuWpdkn55JpnRyCO2oGBkBWaBXcc2S3CmHTU=
 
 From: Anthony McGivern <Anthony.McGivern@arm.com>
 
-Describe the format of the 3A statistics buffers in the userspace API
-for the Mali-C720 ISP.
+Document statistics capture and querying available statistics blocks
+through the capability control. Include a capture example and explain
+how frame sequence numbers associate statistics with image buffers.
+
+Describe the statistics metadata format, its use of the generic V4L2
+ISP buffer layout and the Mali-C720 UAPI structures.
 
 Signed-off-by: Anthony McGivern <Anthony.McGivern@arm.com>
 ---
- include/uapi/linux/media/arm/mali-c720-config.h | 185 ++++++++++++++++++++++++
- 1 file changed, 185 insertions(+)
+ .../admin-guide/media/mali-c720-graph.dot          |  4 +-
+ Documentation/admin-guide/media/mali-c720.rst      | 55 ++++++++++++++++++----
+ .../userspace-api/media/drivers/index.rst          |  1 +
+ .../userspace-api/media/drivers/mali-c720.rst      | 41 ++++++++++++++++
+ .../userspace-api/media/v4l/meta-formats.rst       |  1 +
+ .../media/v4l/metafmt-arm-mali-c720.rst            | 40 ++++++++++++++++
+ 6 files changed, 132 insertions(+), 10 deletions(-)
 
-diff --git a/include/uapi/linux/media/arm/mali-c720-config.h b/include/uapi/linux/media/arm/mali-c720-config.h
+diff --git a/Documentation/admin-guide/media/mali-c720-graph.dot b/Documentation/admin-guide/media/mali-c720-graph.dot
+index f1d481b98aebd6ab5424fb78331337f2d7479c1f..c3594c525370734cca4acfb6e1bf03834b611029 100644
+--- a/Documentation/admin-guide/media/mali-c720-graph.dot
++++ b/Documentation/admin-guide/media/mali-c720-graph.dot
+@@ -6,8 +6,9 @@ digraph board {
+         n00000003:port0 -> n00000009:port1 [style=dashed]
+         n00000009 [label="{{<port1> 1} | mali-c720 input\n/dev/v4l-subdev2 | {<port0> 0}}", shape=Mrecord, style=filled, fillcolor=green]
+         n00000009:port0 -> n0000000c:port0
+-        n0000000c [label="{{<port0> 0} | mali-c720 isp\n/dev/v4l-subdev3 | {<port1> 1}}", shape=Mrecord, style=filled, fillcolor=green]
++        n0000000c [label="{{<port0> 0} | mali-c720 isp\n/dev/v4l-subdev3 | {<port1> 1 | <port2> 2}}", shape=Mrecord, style=filled, fillcolor=green]
+         n0000000c:port1 -> n00000014:port0
++        n0000000c:port2 -> n0000006c [style=dashed]
+         n00000014 [label="{{<port0> 0} | mali-c720 hv pipe\n/dev/v4l-subdev4 | {<port1> 1}}", shape=Mrecord, style=filled, fillcolor=green]
+         n00000014:port1 -> n0000001c:port0
+         n0000001c [label="{{<port0> 0} | mali-c720 fr 0 pipe\n/dev/v4l-subdev5 | {<port1> 1 | <port2> 2}}", shape=Mrecord, style=filled, fillcolor=green]
+@@ -15,6 +16,7 @@ digraph board {
+         n0000001c:port2 -> n0000003c [style=dashed]
+         n00000038 [label="mali-c720 fr0-rgb\n/dev/video0", shape=box, style=filled, fillcolor=yellow]
+         n0000003c [label="mali-c720 fr0-yuv\n/dev/video1", shape=box, style=filled, fillcolor=yellow]
++        n0000006c [label="mali-c720 3a stats\n/dev/video2", shape=box, style=filled, fillcolor=yellow]
+         n00000074 [label="{{<port0> 0} | csi2-rx\n/dev/v4l-subdev6 | {<port1> 1}}", shape=Mrecord, style=filled, fillcolor=green]
+         n00000074:port1 -> n00000009:port1
+         n00000079 [label="{{} | imx415 1-001a\n/dev/v4l-subdev7 | {<port0> 0}}", shape=Mrecord, style=filled, fillcolor=green]
+diff --git a/Documentation/admin-guide/media/mali-c720.rst b/Documentation/admin-guide/media/mali-c720.rst
+index e8c89e88fe2807618ef7075a0a2344c89fdd5e2a..952c136afba5255e5fda8e97ab588db440dfbb85 100644
+--- a/Documentation/admin-guide/media/mali-c720.rst
++++ b/Documentation/admin-guide/media/mali-c720.rst
+@@ -129,9 +129,10 @@ The driver has up to six V4L2 subdevices:
+ - ``mali-c720 hv pipe``: Human vision pipeline.
+ - ``mali-c720 fr 0 pipe``: Full-resolution crop/scale pipeline.
+ 
+-The driver has two V4L2 video devices:
++The driver has three V4L2 video devices:
+ 
+ - ``mali-c720 fr0-rgb`` and ``mali-c720 fr0-yuv``: FR capture devices.
++- ``mali-c720 3a stats``: 3A statistics capture device.
+ 
+ Input formats
+ -------------
+@@ -317,6 +318,39 @@ then configure a capture format like NV12:
+     media-ctl -l "'mali-c720 fr 0 pipe':2->'mali-c720 fr0-yuv':0[1]"
+     yavta -f NV12 -s 1920x1080 -c10 /dev/video1
+ 
++.. _mali-c720-3a-stats:
++
++Capturing ISP Statistics
++========================
++
++The ISP is capable of producing statistics for consumption by image processing
++algorithms running in userspace. These statistics can be captured by queueing
++buffers to the `mali-c720 3a stats` V4L2 device whilst the ISP is streaming.
++
++Each successfully captured statistics buffer carries the processed frame's
++sequence number in its :c:type:`v4l2_buffer` ``sequence`` field. This matches
++the sequence number of image buffers produced from the same frame.
++
++Only the :ref:`V4L2_META_FMT_MALI_C720_STATS <v4l2-meta-fmt-mali-c720-stats>`
++format is supported, so no format-setting need be done:
++
++.. code-block:: none
++
++    # We assume the media graph has been configured to support RGB24 capture
++    # from the mali-c720 fr0-rgb V4L2 Device, which is at /dev/video0. The
++    # statistics V4L2 device is at /dev/video2. Run the capture processes
++    # concurrently so that both video devices start streaming:
++
++    media-ctl -l "'mali-c720 isp':2->'mali-c720 3a stats':0[1]"
++    yavta -f RGB24 -s 1920x1080 -c10 /dev/video0
++    yavta -c10 -F /dev/video2
++
++As our hardware is configurable, the modules present can vary depending upon
++its configuration. This means that certain statistics may only be present if
++their respective pipelines are present. We expose a V4L2 control
++:ref:`V4L2_CID_MALI_C720_STATS_CAPABILITIES <mali-c720-controls>` which allows
++the userspace to query the statistics produced by the ISP.
++
+ .. _mali-c720-frame-scheduling:
+ 
+ Frame scheduling and Media Requests
+@@ -328,12 +362,13 @@ direct buffer queuing or Media Requests. Use of Media Requests is optional.
+ Direct mode
+ -----------
+ 
+-When all streaming image capture queues use direct buffer queuing through
+-:ref:`VIDIOC_QBUF`, the driver schedules frames in free-running mode.
+-Scheduling starts only when at least one image output buffer is ready.
+-Once started, it continues scheduling frames using the available buffers.
+-Empty image capture queues disable their respective capture for the
+-scheduled frame.
++When all streaming statistics and image capture queues use direct buffer
++queuing through :ref:`VIDIOC_QBUF`, the driver schedules frames in
++free-running mode. Scheduling starts only when at least one image or
++statistics output buffer is ready. Once started, it continues scheduling
++frames using the available buffers.
++Empty statistics or image capture queues disable their respective capture
++for the scheduled frame.
+ 
+ Request mode
+ ------------
+@@ -344,7 +379,7 @@ request.
+ 
+ Applications allocate a request using :ref:`MEDIA_IOC_REQUEST_ALLOC` on the
+ media device.
+-Image buffers are associated with it through
++Statistics and image buffers are associated with it through
+ :ref:`VIDIOC_QBUF`, setting ``V4L2_BUF_FLAG_REQUEST_FD`` and ``request_fd``.
+ The request is then submitted using :ref:`MEDIA_REQUEST_IOC_QUEUE` on the
+ request file descriptor.
+@@ -357,7 +392,9 @@ Queues without a buffer will be disabled for the scheduled frame.
+ 
+ All buffers associated with the request are usually applied on the same
+ frame, but a request could span multiple frames if multiple buffers are
+-queued for the same buffer queue. Completed buffers are returned to userspace through
++queued for the same buffer queue.
++The statistics and image buffers are filled with the results from that
++frame. Completed buffers are returned to userspace through
+ :ref:`VIDIOC_DQBUF <VIDIOC_QBUF>`.
+ 
+ It is permitted to queue buffers directly in other VB2 queues alongside
+diff --git a/Documentation/userspace-api/media/drivers/index.rst b/Documentation/userspace-api/media/drivers/index.rst
+index 8d2c489b8453e11b8e15ef9d9c1c0312f3da06af..ff93248d203d8b7109ff08d61a8e5121ce80c2a8 100644
+--- a/Documentation/userspace-api/media/drivers/index.rst
++++ b/Documentation/userspace-api/media/drivers/index.rst
+@@ -34,6 +34,7 @@ For more details see the file COPYING in the source distribution of Linux.
+ 	dw100
+ 	imx-uapi
+ 	mali-c55
++	mali-c720
+ 	max2175
+ 	npcm-video
+ 	omap3isp-uapi
+diff --git a/Documentation/userspace-api/media/drivers/mali-c720.rst b/Documentation/userspace-api/media/drivers/mali-c720.rst
 new file mode 100644
-index 0000000000000000000000000000000000000000..e66fcb1127ee5f2e432617b798b424328dede0cd
+index 0000000000000000000000000000000000000000..306112582cd62b5c7131d8e7d8bab7ecae9f2eee
 --- /dev/null
-+++ b/include/uapi/linux/media/arm/mali-c720-config.h
-@@ -0,0 +1,185 @@
-+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
-+/*
-+ * ARM Mali-C720 ISP Driver - Image signal processor
-+ *
-+ * Copyright (C) 2026 Arm Ltd
-+ */
++++ b/Documentation/userspace-api/media/drivers/mali-c720.rst
+@@ -0,0 +1,41 @@
++.. SPDX-License-Identifier: GPL-2.0-only
 +
-+#ifndef __UAPI_MALI_C720_CONFIG_H
-+#define __UAPI_MALI_C720_CONFIG_H
++.. _mali-c720-controls:
 +
-+#include <linux/types.h>
-+#include <linux/v4l2-controls.h>
-+#include <linux/media/v4l2-isp.h>
++Arm Mali-C720 ISP driver
++========================
 +
-+#define MALI_C720_MAX_ZONES 1024
++The Arm Mali-C720 ISP driver implements the following driver-specific control:
 +
-+/**
-+ * struct mali_c720_awb_stats_nodes_used - Color statistics zone dimensions
-+ * @reserved1: Undefined buffer space
-+ * @nodes_used_horiz: Number of horizontal zones used for this frame
-+ * @nodes_used_vert: Number of vertical zones used for this frame
-+ * @reserved2: Undefined buffer space
-+ *
-+ * The product of the dimensions gives the number of valid zone records in
-+ * &struct mali_c720_awb_statistics, up to MALI_C720_MAX_ZONES.
-+ */
-+struct mali_c720_awb_stats_nodes_used {
-+	__u8 reserved1[8];
-+	__u8 nodes_used_horiz;
-+	__u8 nodes_used_vert;
-+	__u8 reserved2[6];
-+} __attribute__((aligned(16)));
++``V4L2_CID_MALI_C720_STATS_CAPABILITIES (__u16 array)``
++    Lists the statistics block types supported by the ISP. Each element is a
++    value from :c:type:`mali_c720_stats_type`.
 +
-+/**
-+ * struct mali_c720_awb_statistics_tail - Global color statistics
-+ * @global_rg: Global R/G or G/R ratio, in Q4.8 format
-+ * @global_bg: Global B/G or G/B ratio, in Q4.8 format
-+ * @global_num_pixels: Number of accepted pixels after zone weighting
-+ * @frame_count: Frame counter
-+ * @crc16: Statistics CRC
-+ * @reserved: Undefined buffer space
-+ *
-+ * This structure contains the global color ratios and pixel count. It follows
-+ * the active zone records and can be located using mali_c720_awb_stats_tail().
-+ * The ratio mode is selected by awb_stats_mode in
-+ * &struct mali_c720_params_color_stats. See &enum mali_c720_awb_stats_mode.
-+ */
-+struct mali_c720_awb_statistics_tail {
-+	__le16 global_rg;
-+	__le16 global_bg;
-+	__le32 global_num_pixels;
-+	__le32 frame_count;
-+	__le16 crc16;
-+	__u8 reserved[2];
-+};
++The Mali-C720 ISP can be configured to include or exclude statistics blocks.
++This control allows the driver to communicate to userspace which statistics
++block types are supported by the driver and present in the hardware.
 +
-+/**
-+ * struct mali_c720_awb_statistics - Per-zone and global color statistics
-+ * @zones: Zone records in row-major order, starting at the top left
-+ * @zones.avg_rg: R/G or G/R ratio, in Q4.8 format
-+ * @zones.avg_bg: B/G or G/B ratio, in Q4.8 format
-+ * @zones.num_pixels: Number of accepted pixels in the zone before weighting
-+ * @tail_reserved: Undefined buffer space
-+ * @nodes_used: Zone dimensions used for this frame
-+ *
-+ * The ISP collects average color ratios and pixel counts for each zone. The
-+ * global statistics follow the last active zone and can be located using
-+ * mali_c720_awb_stats_tail(). The ratio mode is selected by awb_stats_mode in
-+ * &struct mali_c720_params_color_stats. See &enum mali_c720_awb_stats_mode.
-+ */
-+struct mali_c720_awb_statistics {
-+	struct {
-+		__le16 avg_rg;
-+		__le16 avg_bg;
-+		__le32 num_pixels;
-+	} zones[MALI_C720_MAX_ZONES];
++Format enumeration
++------------------
 +
-+	__u8 tail_reserved[sizeof(struct mali_c720_awb_statistics_tail)];
-+	struct mali_c720_awb_stats_nodes_used nodes_used;
-+} __attribute__((aligned(16)));
++The available image formats depend on the output pipeline. For example, the
++``mali-c720 fr0-rgb`` capture device supports RGB formats, while the
++``mali-c720 fr0-yuv`` capture device supports YUV formats. Future hardware
++versions may also expose different supported formats. Applications must select
++an image format compatible with the media bus format configured on the connected
++subdevice's source pad. Applications should enumerate the formats supported by
++each video device using :ref:`VIDIOC_ENUM_FMT <VIDIOC_ENUM_FMT>`.
 +
-+static inline struct mali_c720_awb_statistics_tail *
-+mali_c720_awb_stats_tail(struct mali_c720_awb_statistics *stats)
-+{
-+	return (struct mali_c720_awb_statistics_tail *)
-+		(stats->zones + stats->nodes_used.nodes_used_horiz *
-+		 stats->nodes_used.nodes_used_vert);
-+}
++Buffer alignment
++----------------
 +
-+/**
-+ * struct mali_c720_ae_1024bin_hist - Histogram statistics
-+ * @bins: 1024 compressed, weighted pixel counts
-+ * @total_pixels: Number of sampled pixels before weighting
-+ * @counted_pixels: Sum of weights accumulated in all histogram banks
-+ * @plane_total: Sampled pixel counts for each bank before weighting
-+ * @plane_counted: Sum of weights accumulated in each bank
-+ * @frame_count: Frame counter
-+ * @crc16: Statistics CRC
-+ * @reserved: Undefined buffer space
-+ *
-+ * The histogram collects a zone-weighted distribution of pixel intensities.
-+ * The configured plane mode selects one 1024-bin histogram, four 256-bin
-+ * histograms or two 512-bin histograms, stored consecutively in @bins. The
-+ * bank counters follow the same order.
-+ *
-+ * Each bin contains a four-bit exponent followed by a twelve-bit mantissa.
-+ * An approximate weighted pixel count can be decoded as::
-+ *
-+ *     e = bin >> 12;
-+ *     m = bin & 0xfff;
-+ *     count = (e ? (m + 4096) << (e - 1) : m) * 4;
-+ */
-+struct mali_c720_ae_1024bin_hist {
-+	__le16 bins[1024];
-+	__le32 total_pixels;
-+	__le32 counted_pixels;
-+	__le32 plane_total[4];
-+	__le32 plane_counted[4];
-+	__le32 frame_count;
-+	__le16 crc16;
-+	__u8 reserved[2];
-+} __attribute__((aligned(16)));
++Image capture buffers require DMA base addresses aligned to 32 bytes.
++Statistics capture buffers require DMA base addresses aligned to 16 bytes.
 +
-+/**
-+ * enum mali_c720_stats_type - Mali-C720 statistics block targets
-+ * @MALI_C720_STATS_NOOP: No data; skip the block using its size.
-+ * @MALI_C720_STATS_HISTOGRAM_INP: Input histogram statistics.
-+ * @MALI_C720_STATS_HISTOGRAM_HV: HV histogram statistics (pre-Iridix).
-+ * @MALI_C720_STATS_HISTOGRAM_HV_IRIDIX: HV histogram statistics (post-Iridix).
-+ * @MALI_C720_STATS_COLOR_HV: HV color statistics.
-+ * @MALI_C720_STATS_MAX: Number of statistics block types.
-+ */
-+enum mali_c720_stats_type {
-+	MALI_C720_STATS_NOOP,
-+	MALI_C720_STATS_HISTOGRAM_INP,
-+	MALI_C720_STATS_HISTOGRAM_HV,
-+	MALI_C720_STATS_HISTOGRAM_HV_IRIDIX,
-+	MALI_C720_STATS_COLOR_HV,
-+	MALI_C720_STATS_MAX,
-+};
++Buffers allocated by the driver using MMAP satisfy these requirements
++automatically. Imported DMA-BUFs must provide suitable alignment.
++The driver rejects buffers whose DMA base addresses do not meet these
++requirements.
 +
-+/**
-+ * struct mali_c720_stats_color - Color statistics block
-+ * @header: Generic V4L2 ISP block header; type identifies the color statistics
-+ *          target from &enum mali_c720_stats_type
-+ * @reserved: Undefined buffer space
-+ * @data: Color statistics payload
-+ */
-+struct mali_c720_stats_color {
-+	struct v4l2_isp_block_header header;
-+	__u8 reserved[8];
-+	struct mali_c720_awb_statistics data;
-+};
++Image strides must also be aligned to 32 bytes. Format negotiation adjusts
++``bytesperline`` accordingly, and applications must use the returned value.
+diff --git a/Documentation/userspace-api/media/v4l/meta-formats.rst b/Documentation/userspace-api/media/v4l/meta-formats.rst
+index b5455229837e707c24e134438d5e2fd12cb3bf37..6d4423155fd90a9557cd744e2fc010d3e283be0c 100644
+--- a/Documentation/userspace-api/media/v4l/meta-formats.rst
++++ b/Documentation/userspace-api/media/v4l/meta-formats.rst
+@@ -14,6 +14,7 @@ These formats are used for the :ref:`metadata` interface only.
+     :maxdepth: 1
+ 
+     metafmt-arm-mali-c55
++    metafmt-arm-mali-c720
+     metafmt-c3-isp
+     metafmt-d4xx
+     metafmt-generic
+diff --git a/Documentation/userspace-api/media/v4l/metafmt-arm-mali-c720.rst b/Documentation/userspace-api/media/v4l/metafmt-arm-mali-c720.rst
+new file mode 100644
+index 0000000000000000000000000000000000000000..1d19183cc07a81dfc95682c701a5bfc5f953a93a
+--- /dev/null
++++ b/Documentation/userspace-api/media/v4l/metafmt-arm-mali-c720.rst
+@@ -0,0 +1,40 @@
++.. SPDX-License-Identifier: GPL-2.0
 +
-+/**
-+ * struct mali_c720_stats_histogram - Histogram statistics block
-+ * @header: Generic V4L2 ISP block header; type identifies the histogram target
-+ *          from &enum mali_c720_stats_type
-+ * @reserved: Undefined buffer space
-+ * @data: Histogram payload
-+ */
-+struct mali_c720_stats_histogram {
-+	struct v4l2_isp_block_header header;
-+	__u8 reserved[8];
-+	struct mali_c720_ae_1024bin_hist data;
-+};
++.. _v4l2-meta-fmt-mali-c720-stats:
 +
-+/**
-+ * MALI_C720_STATS_MAX_SIZE - Maximum serialized statistics block size
-+ *
-+ * Maximum size of all statistics blocks in a full hardware configuration,
-+ * including the initial NOOP block used for alignment, but excluding the
-+ * struct v4l2_isp_buffer header. The actual buffer size depends on the
-+ * discovered statistics blocks and is reported through the metadata format.
-+ */
-+#define MALI_C720_STATS_MAX_SIZE				\
-+	(sizeof(struct v4l2_isp_block_header) +			\
-+	 sizeof(struct mali_c720_stats_color) +			\
-+	 sizeof(struct mali_c720_stats_histogram) +		\
-+	 sizeof(struct mali_c720_stats_histogram) +		\
-+	 sizeof(struct mali_c720_stats_histogram))
++*******************************************************************************
++V4L2_META_FMT_MALI_C720_STATS ('C72S')
++*******************************************************************************
 +
-+#define V4L2_CID_MALI_C720_STATS_CAPABILITIES		(V4L2_CID_USER_MALI_C720_BASE + 0)
++For details on queueing statistics buffers and synchronizing them with
++image buffers using Media Requests, see :ref:`mali-c720-frame-scheduling`.
 +
-+#endif
++3A Statistics
++=============
++
++The ISP collects statistics at different stages of frame processing. These
++may describe Bayer or processed image data, depending on the statistics
++block and its configuration. Userspace can obtain these statistics from the
++:ref:`mali-c720 3a stats <mali-c720-3a-stats>` metadata capture video node, using
++the :c:type:`v4l2_meta_format` interface.
++
++Userspace may consume these statistics in 3A algorithms, including
++auto-exposure, auto-white balance and autofocus, to compute adjustments to
++sensor and ISP settings.
++
++Statistics for the Mali-C720 use the :ref:`generic V4L2 ISP format <v4l2-isp>`.
++The buffer contains a :c:type:`v4l2_isp_buffer` header followed by statistics
++blocks in its ``data`` member. Each block embeds
++:c:type:`v4l2_isp_block_header` as its first member, with the ``type`` member
++set to a value from :c:type:`mali_c720_stats_type`. The available statistics
++depend on the hardware configuration. These can be queried via the statistics
++capability control
++:ref:`V4L2_CID_MALI_C720_STATS_CAPABILITIES <mali-c720-controls>`.
++
++For details of the statistics, see the statistics blocks defined in
++``mali-c720-config.h``.
++
++Arm Mali-C720 uAPI data types
++=============================
++
++.. kernel-doc:: include/uapi/linux/media/arm/mali-c720-config.h
 
 -- 
 2.55.0
