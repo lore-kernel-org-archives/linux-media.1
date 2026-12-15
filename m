@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.70
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.6
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797356325;
-	b=rx19GXbUBMbHdd5jedYqVay7ZxthIj2hQOqq2LzrvzwsIPYxidlIOZBmi8oZiXg3tSwT
-	 M/lRH6IA5mAjyB6v/XmFrGvirRcOTTj/m4CpTAWlH3EcgWln20tGp1L2QN+LBvsODqHLJ
-	 iZVyt4slJ+mdOCR6MajVZEwrEyQmo+amCPAyEkyMnX+9oS6O6tSOt81vyqncKa7/rG72h
-	 AnJ8Yt/Xu8VqMENcxqyi9zbYCOQsWZfOAunf0ucqowMWozPyxGkRi4o7YKM5UOeb4nJh3
-	 JDbl22ZlurRT16Uy2BraxeXsJtPYQGBUDcLFjIkB8dnvgBathGI53HSjWlgZ4sdiHJQ==
+	t=1797356323;
+	b=pHpSfvQYGzcoI0ov3gGIh42VQawVVLb2hHp8CNJSf4VIzgc4Y8z0qxo0n72vV/SwdJT+
+	 nLSfLojPyh11KtOV9P8L11GLjjWQ3muNEBzLlqLuQxa6pSjVUtTVYH0XbJJdTrzChHGyn
+	 YL7W9MAj9vJquGnmK5BMarmg0SXlvUE3ev+nlbGt/aOrOEu8iZPwCnS9heI3MvkHpaFpO
+	 mdpGpiTp2xJ+jdQwnYyzd6q0Pc7zLjZ/ae6pB5vfW9MAYF0SYBSMy1Jgg2CO7z10CRJ8c
+	 xe4NoIay1PRXOCExr4Jm2lR8o1xq28NbSTbQMYFiLldGo4b41ByFO5+1K8dWyhECZAg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356325;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356323;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=+rIoqv2F8U5XzcSoiaZxnk7ae4ZgPprmPeHm8cizz50=;
-	b=l8N8eyvZM9GVQpsxxgcI/u+aN0l3K2LPQMCBJMM83qqqlWTjA7GpxcMGhS5PzVE81Uur
-	 8XPnkDFk1geK2m0ui0Iywf+qibDQ4nqJESuvETNkAGbw/rAOkj3xpgYVz+CxcmheS/oFS
-	 zQBskaY3mia5jKr834j82Y89vOIrM8L1wy3LcWzfYvmczOWVKxrIJWGIkj5VANpY6R4Ko
-	 5BcBJNdwT3GJHrZoXvZY82pcSA72IwIb1V6kPyhpP0cZEjvPcUFY1Zv8JWiEx52cGB872
-	 cD7C/dh7RTI3PghvUnZG0kzZwYZZXHntYuv1+PvynIx0vyu5XNR+O1emNyiCXU3F5bw==
+	bh=GcO7WNpAbZP5MzmZIiP8n7c7zH4sHHWvg7vbby+tfSo=;
+	b=1Cnvq7ZAFwyrV7AZdpP6Zmx/059r6QJIq3C5PB9v3uWmz5Uk2nMtFocbBzT7o0ZCxBgD
+	 ewVZbHnQyquSHyTNJbrwjN5RKiOACQvUhkvpEGclGRqYWW9Hqase8W6VN0kyAOWli14hb
+	 GrC/T5ATuC1MNcqXjq958ru1AqlGnHRZsjGUJjFiSnDU/iDznUU2DuBOWgfHm5xjM0RiS
+	 mzI679MY8MTk+cEeCnopKB2qerwchmU5/BD7f0AfQ1aDfN6MqtkCm12fBzyJy/eDdt0VG
+	 Y/PY02HWKw3npQD9scbtrxu4LVeX/n1Gn4nhuD/vLhYjPr+nCKnhb00Oe6mQ7GUI3Wg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=foss.st.com;
 	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=a10WxcdG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.70
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011070.outbound.protection.outlook.com [40.107.130.70])
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=UxrPcxlx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.6
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010006.outbound.protection.outlook.com [52.101.84.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1CE860A381B;
-	Tue, 15 Dec 2026 17:38:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1CE860A381B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDA37606A69E;
+	Tue, 15 Dec 2026 17:38:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDA37606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=a10WxcdG
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=UxrPcxlx
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ininK4zFhmLuIFsXGzNjwsKWCZuuA/76x7xVYjRtbysRpKUyUz6gwip382nCjEoNpGiKkNw0QpMaPzjam1lQSZtQ7Q1RFRQkAU4Iws0NQ1xIVwbvhm58VdbTg0/JkFrJ2ug5g5YnApPJVBJA1SNigmrxMxgs/3nm48tzSd/xNt4FMkbYONawLtskgYobQtKaWdggqWI1zJQZMPFS8O36WMDpvn9BuR0T2b62Xz59IaaLWK2rko7nApcVHxOCDSWfMoKMc2zUDn0nZChjvQLRNsU5NUzBVCkAZz3xkevF4y08jIJmkqX/Z6lLi/EAo33q61AEqjT3G98lVC0AbFWFQA==
+ b=R6922ThZTdaRKSh4ibyzcaxpLv44Lke0D2wLGDSYhx18viJ4qwcM+LX2Vs46tSukEGq6zSK75kVzsfL/be4pcYUGHIkZ5f7xGh9ONRzJYnYTDEWqoa2Rxyo6otHIqR/YMpa9CA5N3sq/quk04KNwvJbT2LN1Iht0aRyODf4mPiu8UQyvBWhlQtvfK6b4imspNcwNcDJzwY09pPHY8IGARpQTgZR9Q4MeB1DZWSLFDbik44FSq8IvXKF2ZjPi+EjNqvcKv/qyzvcdVFckVFfwnVbDzjqHPu2B1vp5n2ujDIU1FgAClZB/gbiUZG64iFDoQrqMBSl8NpG2b82JTT1wGw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+rIoqv2F8U5XzcSoiaZxnk7ae4ZgPprmPeHm8cizz50=;
- b=qjfN96z+Zx5uG/avon6q+UijvzAvCRYxsRl49tqGDhtmujPJcFK+nECLj/wv74rKjhxoS59yCImvlq2anmYD6dUTqAADYMUms+u6xyQdpwQBlXf3MrOptOjADWiABfgs9RnsZgz2C60OI+AK4bjDO9Kl+2E1rDJ81UKoZCFPUb+XiXIXQ46d3Zn1SoCYmJRL4KS/os/gZnaixcU33Z/V/czZoUKj3X3wJFR4CT2aVsTiMu6+q+Qw3thTGl05nzuhtNpDf2+a9IfVJkgeAiPXKUhQNya9oc+ok79amYrFSSZR2H/7phHBrfVLWpw5O2KgJrPCB0fWHgSBSqoKdsPNqg==
+ bh=GcO7WNpAbZP5MzmZIiP8n7c7zH4sHHWvg7vbby+tfSo=;
+ b=OdZemFkfiNWy91yJelxMbNrbWCo2A5XEB7xvkEaBhRKcLuPiWv0FqK5qAzHNNk+h22WZY0bmRgU5sxMxpm2W2Okh/h2GNua2SQK9j6v5P0GyRuflrwN8EH2OdotxhGUQHUsziXY3CNWlROs3S9xmFwi3d7LlmEpv4oqYOKeO7C3hR3OodjSnmtzjNQtHC2Ba34iFS7ap8CyfjehLLyTej8ni4hapaszJoIEVnk5Ncx2himZ0N85HcyllbVkUiQYJMBzNV2PqoA9SDN7Gg6qCcioxyEtUQoZOQkskDfzZJwiZRnd/xttHOuQeJraA0fikMQrIygCEQKZqOK0gA04Ctw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
  164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
  dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+rIoqv2F8U5XzcSoiaZxnk7ae4ZgPprmPeHm8cizz50=;
- b=a10WxcdGPhUsLQS5lmeWjmLDEEt4uLH+Y37F7eWEyLs/Q9iidZ6bUIY9lsGARylYDl/n+mhPiKsaVXEQAKfDqD7TsDK2AdVZiFfrl6xkfoj9MBhr21WMCIHhQWtV+4+yVw236aBx81JGttUtep2vrdrSVuiXIdxxNVLO96nJwI/Rs6oZkZPrNLHZ4bB00Hncc5C188jAkqFnxPjZZsr9AdeR+DAOWadI8gP8QSg1qVXi5vdsdxo13787gUrzBBUcFu0W30352B6BVbOco6LOfH35q6mIqDZVCwx3Lbv3lQPl1zxSO9b7QPvDm8Q8Ib7ju6Xka3/TPSd0gOPJY9pqeA==
-Received: from PR1P264CA0089.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:345::16)
- by AS4PR10MB6278.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:58d::21) with
+ bh=GcO7WNpAbZP5MzmZIiP8n7c7zH4sHHWvg7vbby+tfSo=;
+ b=UxrPcxlxGXb2dfPsYhcK+owG+8SRAMwNViAqiGAccrf6Cb9AAXGuL0rgo65CYNR/BSY8Nwuaw55OUTCX1qYLbfBTPioRw592hCvVpnJuBjru+MZHi1osTHI7sOcfaqpMyWqxcwCKrDCTWJ6FQegXJxK9DF1R07IOZTkvudBD0xZSyNbrD+fsMRm7FbsksosvtlKb8XDqRz2nofTyn4ntbGhAtdfE9iZ1C5wNZUVaSmvBjq6cnkurDfeUFYh5OLNngZnd7LpahfgV6P+47EP1XcuNDJVOtlKIv2xNHB1RIJvuAcczzrfp7ZO80fLAZDekjcL5NK3bD4o98LZjI2EQDA==
+Received: from PR1P264CA0087.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:345::9)
+ by BESPR10MB992201.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:b10:147::21) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.0; Tue, 15 Dec
- 2026 17:38:36 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.6; Tue, 15 Dec
+ 2026 17:38:38 +0000
 Received: from MAD0EPF000008AF.eurprd04.prod.outlook.com
- (2603:10a6:102:345:cafe::73) by PR1P264CA0089.outlook.office365.com
- (2603:10a6:102:345::16) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10a6:102:345:cafe::68) by PR1P264CA0087.outlook.office365.com
+ (2603:10a6:102:345::9) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
- 15 Dec 2026 17:38:36 +0000
+ 15 Dec 2026 17:38:38 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
  is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
  header.d=none;dmarc=fail action=none header.from=foss.st.com;
@@ -83,19 +83,18 @@ Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
 Received: from smtpO365.st.com (164.130.1.59) by
  MAD0EPF000008AF.mail.protection.outlook.com (10.167.241.184) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 17:38:36 +0000
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 17:38:38 +0000
 Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
  (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
- 2026 18:39:58 +0100
+ 2026 18:40:00 +0100
 Received: from localhost (10.252.17.104) by STKDAG1NODE2.st.com
  (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
- 2026 18:38:35 +0100
+ 2026 18:38:37 +0100
 From: Olivier Moysan <olivier.moysan@foss.st.com>
-Date: Tue, 15 Dec 2026 18:38:15 +0100
-Subject: [PATCH v3 10/12] iio: adc: stm32-mdf: add dmic audio filter
- support
+Date: Tue, 15 Dec 2026 18:38:17 +0100
+Subject: [PATCH v3 12/12] MAINTAINERS: add STM32 MDF driver entry
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -107,7 +106,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261215-upstream_mdf_v2-v3-10-62589170d6fd@foss.st.com>
+Message-ID: <20261215-upstream_mdf_v2-v3-12-62589170d6fd@foss.st.com>
 References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
 In-Reply-To: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
 To: Olivier Moysan <olivier.moysan@foss.st.com>, Jonathan Cameron
@@ -133,409 +132,59 @@ X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
  (10.75.128.133)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MAD0EPF000008AF:EE_|AS4PR10MB6278:EE_
-X-MS-Office365-Filtering-Correlation-Id: 22962742-a9be-401a-55ed-08df5ad23f77
+X-MS-TrafficTypeDiagnostic: MAD0EPF000008AF:EE_|BESPR10MB992201:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9568fd2d-d400-49ff-4073-08df5ad240d2
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|82310400026|376014|36860700016|23010399003|1800799024|56012099006|11063799006|261009223027099003|6133799003|921020|18002099003|22082099003|261102130727099003|261102123227099003|261028144727099003|261022075727099003|261026140227099003|261022105027099003|261021123027099003|261021121427099003|261026121527099003|261021135927099003|10067099003;
+	BCL:0;ARA:13230040|82310400026|23010399003|376014|7416014|36860700016|1800799024|11063799006|261009221227099003|261009223027099003|921020|18002099003|22082099003|56012099006|261028144727099003|261021121427099003|261102123227099003|261026140227099003|261026121527099003|10067099003|261022105027099003;
 X-Microsoft-Antispam-Message-Info:
-	ILwaZW3vrZMwukboDiD0eOSW2khURW0Fhrzga34zUytsliNCakMkIn5udQeJZkbBHUIbGl3wkW3e+aeUIFis0Vr3UOXyuw9zKDsAivUAsvYXF9Yp0gGnd4++IDkinN0DfyG4tLu9rHhQVx9Z6yU0tCUH4qmJq9FaqHIRXVyPeIUQ2bOwLkkTOEgTA+KqZRcwHk5IZLk31zRgHEK0xs+EOJUslnQEkL+AGfR+ryKhuXIze6kWtGV+mvVpB56tQH5p4B/QcjQn0e4a524LFCW9ZEfr7NTKlOvkR9jzNQPz4QcAc9rqtCIZ+e08GvZQ29vKbywoPdrzznkfqnPLyN4HQXO5a4yZccrM83rDdOdILwiqsL5hNNxduuWx0dg6WOAnXSgLjvCTX87ZHIpuNlKQ2nTIP6tSuwbTVOQ9oJFv5KM8ml/3sNh1NsvBUQlQCFY8w5I12ClSpvX0HWPKi3tE/qLX2WqX0BBM91soqj/6pbNHLd1YCDGEclKsg9OrqJ2MSJERBbQymyoPLgy6UZCnUVBceYaLb3MSGfIHUhTCsl2vE8P1ijOOv7e+dlYyMfkmitcobC2uRI4+CS3YPX44aV5lnPH4PrCf9P9uM6cGgwaV0a7FbH4hQBYcsZgYEHrffkcmTPixmtN9M2yiEX1OYCjHBkIWQazEQCeH24a2zYSZXibkqccaETvcgNALkeJ9U4N6ptILcrcRsdS9TBsDqMe+rPCBIltL/kZfRgsXFvM4CM++e3LoWAPcez9YJZn2
+	CKQn2QrlS3xlH1GiJjOyfB3adIcQAxH/MgMUdhGhWNYdACPiaGf9fI5KEdUqbcgaiymgL+j3BdhNHovIIA5rsY+QZJUZvQyyG0nZiC9MgeOWFn5utl5iIR4DndSJ0oYFG8AnanFo1RsJCKewAhVFa8UCSkv+YMlfEpx6iAiMxjFEWtw6foNC3gwatpRCK6mpWNJYu8PJB8MRSSBjoqz3EMVXF7ZJW29ytJFmXFwT6gFm6T6HNiZxAdSvrnJrAzUoXF1AxzgEJqyDNPapL6ur7+XQ0IlY/vhmr9DyDNT89m0atSGOpcOL0AM+/HiZjigKIfKIffKyHo+Fm+8gqZGeYuKyKKd8mk9Ewe+ykJ+1M+3Ok0epLxth6Nl3FXLXUJRJ1i8lYHrvDr3rw3s4xZ1EOCuWZnuOuq+uJKhjR3MLsFskELI7IATfv+LqPp2zv2zqYezJgg47h+W265B/1vh3Jsc7SRBB7H4TVYN898GhY5NKiIkirQcu7EJ5Q2QSnlShOn0123UhnEZvq+7G5y3SPhyRvNOM90Rky0gquJs3KgWk2stj7KYycAcejhTAZf7n+AntYUG+EefQMjw9CbG4W/Qa77/TIFDe58pe0qjgchxcCiLNL6lASPNb23Zz4ICEZrtZuEc10KecDkxoyOKhXYcWPFvGyCLgFHIu9/dAq6UN/+zOWDciD4G/FLPLgQAQkIOZ1cQw/Ct05ed9Nren0i6+RLEk6kGiJ0T101yXXQqnmGTDBESnt+pXqQWZFwq7
 X-Forefront-Antispam-Report:
-	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(82310400026)(376014)(36860700016)(23010399003)(1800799024)(56012099006)(11063799006)(261009223027099003)(6133799003)(921020)(18002099003)(22082099003)(261102130727099003)(261102123227099003)(261028144727099003)(261022075727099003)(261026140227099003)(261022105027099003)(261021123027099003)(261021121427099003)(261026121527099003)(261021135927099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(376014)(7416014)(36860700016)(1800799024)(11063799006)(261009221227099003)(261009223027099003)(921020)(18002099003)(22082099003)(56012099006)(261028144727099003)(261021121427099003)(261102123227099003)(261026140227099003)(261026121527099003)(10067099003)(261022105027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	wmi3mP2vQArVAlmXmVJgQst8nJvK/re3ea+d0mMbF2jyblU5WHs/218NjSjISzdoK0o9X29GkY6eAUj2YIejca8S0JFBjyuqnJUEsrLraQqTLDuqoD4dxZmgc9xfJqdlYQ5d4P2EQa4v3zZveQ2lwVD6cF7WV1tXvoJcO44giXcZjfo9G3xaw3lcFvBW9fcBJjQoAj3FWJGvCbwvIuH/6T9XssBBpaiisvs5JFq6HJrqxG31Hfr4MXGN4El8fprTf47HugAEFond/7d4yfP/yym0sRt5iE2RQ90NYnpQdnP809f/V9Hv51PZ5V4WdZ4sbPXF1GHJ2OOzZ7HIlvdw3X/2MPXRN6s58djdhMasLJ2k5AWlCn8cdH0NcaDIJvj36o/WGrn4cNHlv80aMVJ8L95P7Mg8ZbQ8ChMynIWnk+LbCtdh8M46A0BF4AROlUYH
+	gK91oAh3y4OLfZ+Fd0diVVp2puyT9mR/pBPutTUYLjZTaIAk/SISEY4CwwIIYZ5IUUfW9OzMO3w9Lob8fcIPgPHXLD0432VuqU7bpPy7ewKByuyoZagjTEfgdxpySNq2CwNOrQld3Y5b6eDWfuJlp9MFFJm66z3NbWW9bBO5/x6RPS6WQcoPtWzWuuF15M4rKUC0ClmPJbQ7L2+qDdUqgouaKAyt+c5YKzaRfFe37vN8OWTzsfZWvquVcvdJi+sAllt802b+vUtaafeywT8oKK5FYgK3HOih/eBA9/FwzmCYGsJqMHFPqK7HBM5F8BsIygAUhSdnL6Sknte3i7jWXtMsg5CwPGylCM7eCsZ7wCyI7pyQJAyPJvYqTzNkIoHQbNcN6AwkfbjOgs/O5vL7CaINTcymJNK6TF2uM73gopzRH227hNuYG/l/1+u87O0b
 X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 17:38:36.3504
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 17:38:38.6293
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 22962742-a9be-401a-55ed-08df5ad23f77
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9568fd2d-d400-49ff-4073-08df5ad240d2
 X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
 X-MS-Exchange-CrossTenant-AuthSource:
 	MAD0EPF000008AF.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS4PR10MB6278
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BESPR10MB992201
 
-Extend the MDF filter driver to support digital microphones and provide
-the interface required by an audio consumer.
+Add the STM32 MDF maintainer entry.
 
 Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
 ---
- drivers/iio/adc/stm32-mdf-adc.c       | 205 ++++++++++++++++++++++++++++++++--
- include/linux/iio/adc/stm32-mdf-adc.h |  19 ++++
- 2 files changed, 216 insertions(+), 8 deletions(-)
+ MAINTAINERS | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/iio/adc/stm32-mdf-adc.c b/drivers/iio/adc/stm32-mdf-adc.c
-index 5add4ae8edf2..dcb4ddfb06b1 100644
---- a/drivers/iio/adc/stm32-mdf-adc.c
-+++ b/drivers/iio/adc/stm32-mdf-adc.c
-@@ -7,33 +7,45 @@
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 996dfba9f58e..2039f1fc5daf 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -27048,6 +27048,16 @@ F:	Documentation/arch/arm/stm32/stm32-dma-mdma-chaining.rst
+ F:	Documentation/devicetree/bindings/dma/stm32/
+ F:	drivers/dma/stm32/
  
- #include <linux/array_size.h>
- #include <linux/bitfield.h>
-+#include <linux/bits.h>
- #include <linux/cleanup.h>
- #include <linux/clk.h>
- #include <linux/clk-provider.h>
-+#include <linux/completion.h>
- #include <linux/dmaengine.h>
- #include <linux/dma-mapping.h>
-+#include <linux/device-id/of.h>
- #include <linux/device.h>
- #include <linux/err.h>
- #include <linux/errno.h>
-+#include <linux/export.h>
-+#include <linux/fwnode.h>
-+#include <linux/iio/adc/stm32-mdf-adc.h>
- #include <linux/iio/backend.h>
- #include <linux/iio/buffer.h>
- #include <linux/iio/iio.h>
- #include <linux/iio/kfifo_buf.h>
--#include <linux/iio/sysfs.h>
- #include <linux/iio/timer/stm32-lptim-trigger.h>
- #include <linux/iio/timer/stm32-timer-trigger.h>
- #include <linux/iio/trigger.h>
- #include <linux/int_log.h>
- #include <linux/interrupt.h>
-+#include <linux/ioport.h>
- #include <linux/jiffies.h>
-+#include <linux/limits.h>
-+#include <linux/list.h>
-+#include <linux/math.h>
-+#include <linux/math64.h>
-+#include <linux/minmax.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
--#include <linux/of.h>
- #include <linux/of_platform.h>
- #include <linux/platform_device.h>
-+#include <linux/pm.h>
- #include <linux/property.h>
- #include <linux/regmap.h>
--#include <linux/slab.h>
-+#include <linux/string.h>
-+#include <linux/sysfs.h>
- #include <linux/types.h>
- 
- #include "stm32-mdf.h"
-@@ -1156,6 +1168,42 @@ static const struct iio_buffer_setup_ops stm32_mdf_buffer_setup_ops = {
- 	.predisable = &stm32_mdf_adc_predisable,
- };
- 
-+/**
-+ * stm32_mdf_get_sub_channels_nb() - Get the number of MDF sub-channels
-+ * @indio_dev: MDF IIO device
-+ *
-+ * Return: Number of interleaved filters for filter 0 in interleaved mode, otherwise 1.
-+ */
-+unsigned int stm32_mdf_get_sub_channels_nb(struct iio_dev *indio_dev)
-+{
-+	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
++STM32 MULTIFUNCTION DIGITAL FILTER DRIVER
++M:	Olivier Moysan <olivier.moysan@foss.st.com>
++L:	linux-iio@vger.kernel.org
++L:	linux-stm32@st-md-mailman.stormreply.com (moderated for non-subscribers)
++S:	Maintained
++F:	Documentation/devicetree/bindings/iio/adc/st,stm32mp25-mdf.yaml
++F:	drivers/iio/adc/stm32-mdf*
++F:	include/linux/iio/adc/stm32-mdf-adc.h
++F:	sound/soc/stm/stm32_amdf.c
 +
-+	if (MDF_IS_FILTER0(adc) && adc->mdf->nb_interleave)
-+		return adc->mdf->nb_interleave;
-+
-+	return 1;
-+}
-+EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_get_sub_channels_nb, "stm32_amdf");
-+
-+static ssize_t stm32_mdf_adc_audio_get_channels(struct iio_dev *indio_dev, uintptr_t priv,
-+						const struct iio_chan_spec *chan, char *buf)
-+{
-+	return sysfs_emit(buf, "%u\n", stm32_mdf_get_sub_channels_nb(indio_dev));
-+}
-+
-+/*
-+ * IIO channel extended info used by the audio device IIO channel consumer.
-+ * sub_channels_nb: provides the number of audio channels associated to the IIO channel.
-+ */
-+static const struct iio_chan_spec_ext_info stm32_mdf_adc_audio_ext_info[] = {
-+	{
-+		.name = "sub_channels_nb",
-+		.shared = IIO_SHARED_BY_TYPE,
-+		.read = stm32_mdf_adc_audio_get_channels,
-+	},
-+	{},
-+};
-+
- static void stm32_mdf_dma_release(struct iio_dev *indio_dev)
- {
- 	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
-@@ -1270,6 +1318,9 @@ static int stm32_mdf_adc_chan_init_one(struct iio_dev *indio_dev, struct fwnode_
- 		ch->scan_type.shift = 8;
- 	}
- 
-+	if (adc->dev_data->type == STM32_MDF_AUDIO)
-+		ch->ext_info = stm32_mdf_adc_audio_ext_info;
-+
- 	ch->info_mask_shared_by_all = BIT(IIO_CHAN_INFO_SAMP_FREQ);
- 	ch->scan_type.sign = 's';
- 	ch->scan_type.realbits = STM32_MDF_DATA_RES;
-@@ -1278,7 +1329,8 @@ static int stm32_mdf_adc_chan_init_one(struct iio_dev *indio_dev, struct fwnode_
- 	return 0;
- }
- 
--static int stm32_mdf_adc_chan_init(struct iio_dev *indio_dev, struct iio_chan_spec *channels)
-+static int stm32_mdf_adc_chan_init(struct iio_dev *indio_dev, struct iio_chan_spec *channels,
-+				   unsigned int num_channels)
- {
- 	struct fwnode_handle *child;
- 	int chan_idx = 0, ret;
-@@ -1288,6 +1340,12 @@ static int stm32_mdf_adc_chan_init(struct iio_dev *indio_dev, struct iio_chan_sp
- 		if (fwnode_property_present(child, "compatible"))
- 			continue;
- 
-+		if (chan_idx == num_channels) {
-+			fwnode_handle_put(child);
-+			return dev_err_probe(indio_dev->dev.parent, -EINVAL,
-+					     "Too many channel nodes\n");
-+		}
-+
- 		ret = stm32_mdf_adc_chan_init_one(indio_dev, child, &channels[chan_idx], chan_idx);
- 		if (ret < 0) {
- 			fwnode_handle_put(child);
-@@ -1298,6 +1356,9 @@ static int stm32_mdf_adc_chan_init(struct iio_dev *indio_dev, struct iio_chan_sp
- 		chan_idx++;
- 	}
- 
-+	if (!chan_idx)
-+		return dev_err_probe(indio_dev->dev.parent, -EINVAL, "No channel nodes found\n");
-+
- 	return chan_idx;
- }
- 
-@@ -1516,6 +1577,13 @@ static int stm32_mdf_adc_read_label(struct iio_dev *indio_dev, const struct iio_
- 	return sysfs_emit(label, "%s\n", name);
- }
- 
-+static const struct iio_info stm32_mdf_info_audio = {
-+	.hwfifo_set_watermark = stm32_mdf_set_watermark,
-+	.write_raw = stm32_mdf_adc_write_raw,
-+	.read_raw = stm32_mdf_adc_read_raw,
-+	.read_label = stm32_mdf_adc_read_label,
-+};
-+
- static const struct iio_info stm32_mdf_info_adc = {
- 	.hwfifo_set_watermark = stm32_mdf_set_watermark,
- 	.write_raw = stm32_mdf_adc_write_raw,
-@@ -1579,6 +1647,42 @@ static irqreturn_t stm32_mdf_irq(int irq, void *arg)
- 	return IRQ_HANDLED;
- }
- 
-+static int stm32_mdf_audio_init(struct device *dev, struct iio_dev *indio_dev)
-+{
-+	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
-+	struct iio_chan_spec *ch;
-+	int ret;
-+
-+	/* Secondary filters feed filter 0 and expose no IIO channel. */
-+	if (MDF_IS_INTERLEAVED_FILT_NOT_0(adc))
-+		return 0;
-+
-+	ch = devm_kzalloc(&indio_dev->dev, sizeof(*ch), GFP_KERNEL);
-+	if (!ch)
-+		return -ENOMEM;
-+
-+	adc->channels = devm_kzalloc(&indio_dev->dev, sizeof(*adc->channels), GFP_KERNEL);
-+	if (!adc->channels)
-+		return -ENOMEM;
-+
-+	ret = stm32_mdf_adc_chan_init(indio_dev, ch, 1);
-+	if (ret < 0)
-+		return ret;
-+
-+	indio_dev->num_channels = 1;
-+	indio_dev->channels = ch;
-+
-+	ret = stm32_mdf_dma_request(dev, indio_dev);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to get DMA\n");
-+
-+	ret =  stm32_mdf_adc_filter_set_mode(adc, true);
-+	if (ret)
-+		stm32_mdf_dma_release(indio_dev);
-+
-+	return ret;
-+}
-+
- static int stm32_mdf_adc_init(struct device *dev, struct iio_dev *indio_dev)
- {
- 	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
-@@ -1613,9 +1717,9 @@ static int stm32_mdf_adc_init(struct device *dev, struct iio_dev *indio_dev)
- 		if (!adc->channels)
- 			return -ENOMEM;
- 
--		ret = stm32_mdf_adc_chan_init(indio_dev, ch);
-+		ret = stm32_mdf_adc_chan_init(indio_dev, ch, num_ch);
- 		if (ret < 0)
--			return dev_err_probe(dev, ret, "Channels init failed\n");
-+			return ret;
- 		num_ch = ret;
- 	}
- 
-@@ -1666,12 +1770,78 @@ static const struct stm32_mdf_dev_data stm32h7_mdf_adc_data = {
- 	.init = stm32_mdf_adc_init,
- };
- 
-+static const struct stm32_mdf_dev_data stm32_mdf_audio_data = {
-+	.type = STM32_MDF_AUDIO,
-+	.init = stm32_mdf_audio_init,
-+};
-+
-+/**
-+ * stm32_mdf_get_buff_cb() - register a callback that will be called when
-+ *                           DMA transfer period is achieved.
-+ *
-+ * @iio_dev: Handle to IIO device.
-+ * @cb: Pointer to callback function:
-+ *      - data: pointer to data buffer
-+ *      - size: size in byte of the data buffer
-+ *      - private: pointer to consumer private structure.
-+ * @private: Pointer to consumer private structure.
-+ *
-+ * Return: 0 on success, or a negative error code on failure.
-+ */
-+int stm32_mdf_get_buff_cb(struct iio_dev *iio_dev,
-+			  int (*cb)(const void *data, size_t size, void *private), void *private)
-+{
-+	struct stm32_mdf_adc *adc;
-+
-+	if (!iio_dev)
-+		return -EINVAL;
-+	adc = iio_priv(iio_dev);
-+
-+	if (!adc)
-+		return -EINVAL;
-+
-+	adc->cb = cb;
-+	adc->cb_priv = private;
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_get_buff_cb, "stm32_amdf");
-+
-+/**
-+ * stm32_mdf_release_buff_cb() - Unregister the buffer callback
-+ *
-+ * @iio_dev: Handle to IIO device.
-+ *
-+ * Return: 0 on success, or a negative error code on failure.
-+ */
-+int stm32_mdf_release_buff_cb(struct iio_dev *iio_dev)
-+{
-+	struct stm32_mdf_adc *adc;
-+
-+	if (!iio_dev)
-+		return -EINVAL;
-+	adc = iio_priv(iio_dev);
-+
-+	if (!adc)
-+		return -EINVAL;
-+
-+	adc->cb = NULL;
-+	adc->cb_priv = NULL;
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_release_buff_cb, "stm32_amdf");
-+
- static const struct of_device_id stm32_mdf_adc_match[] = {
- 	{
- 		.compatible = "st,stm32mp25-mdf-adc",
- 		.data = &stm32h7_mdf_adc_data,
- 	},
--	{}
-+	{
-+		.compatible = "st,stm32mp25-mdf-dmic",
-+		.data = &stm32_mdf_audio_data,
-+	},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, stm32_mdf_adc_match);
- 
-@@ -1845,6 +2015,9 @@ static int stm32_mdf_adc_probe(struct platform_device *pdev)
- 	int ret, irq;
- 
- 	dev_data = device_get_match_data(dev);
-+	if (!dev_data)
-+		return -ENODATA;
-+
- 	iio = devm_iio_device_alloc(dev, sizeof(*adc));
- 	if (!iio) {
- 		dev_err(dev, "Failed to allocate IIO device\n");
-@@ -1882,7 +2055,10 @@ static int stm32_mdf_adc_probe(struct platform_device *pdev)
- 	if (ret)
- 		return dev_err_probe(dev, ret, "Failed to request IRQ\n");
- 
--	iio->info = &stm32_mdf_info_adc;
-+	if (dev_data->type == STM32_MDF_AUDIO)
-+		iio->info = &stm32_mdf_info_audio;
-+	else
-+		iio->info = &stm32_mdf_info_adc;
- 	iio->name = dev_name(dev);
- 
- 	adc->dev = dev;
-@@ -1903,6 +2079,14 @@ static int stm32_mdf_adc_probe(struct platform_device *pdev)
- 		}
- 	}
- 
-+	if (dev_data->type == STM32_MDF_AUDIO) {
-+		ret = of_platform_populate(dev_of_node(dev), NULL, NULL, dev);
-+		if (ret) {
-+			dev_err_probe(dev, ret, "Failed to find an audio DAI\n");
-+			goto err_unregister;
-+		}
-+	}
-+
- 	if (MDF_IS_INTERLEAVED_FILT_NOT_0(adc)) {
- 		guard(mutex)(&stm32_mdf_filter_lock);
- 		list_add(&adc->entry, &adc->mdf->filter_list);
-@@ -1910,6 +2094,9 @@ static int stm32_mdf_adc_probe(struct platform_device *pdev)
- 
- 	return 0;
- 
-+err_unregister:
-+	if (!MDF_IS_INTERLEAVED_FILT_NOT_0(adc))
-+		iio_device_unregister(iio);
- err_cleanup:
- 	stm32_mdf_dma_release(iio);
- 
-@@ -1921,6 +2108,8 @@ static void stm32_mdf_adc_remove(struct platform_device *pdev)
- 	struct iio_dev *indio_dev = platform_get_drvdata(pdev);
- 	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
- 
-+	if (adc->dev_data->type == STM32_MDF_AUDIO)
-+		of_platform_depopulate(&pdev->dev);
- 	if (!MDF_IS_INTERLEAVED_FILT_NOT_0(adc))
- 		iio_device_unregister(indio_dev);
- 	stm32_mdf_dma_release(indio_dev);
-diff --git a/include/linux/iio/adc/stm32-mdf-adc.h b/include/linux/iio/adc/stm32-mdf-adc.h
-new file mode 100644
-index 000000000000..9cea5f1cf6c2
---- /dev/null
-+++ b/include/linux/iio/adc/stm32-mdf-adc.h
-@@ -0,0 +1,19 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * This file describe the STM32 MDF IIO driver API for audio part
-+ *
-+ * Copyright (C) 2023, STMicroelectronics.
-+ * Author(s): Olivier Moysan <olivier.moysan@foss.st.com>.
-+ */
-+
-+#ifndef STM32_MDF_ADC_H
-+#define STM32_MDF_ADC_H
-+
-+#include <linux/iio/iio.h>
-+
-+int stm32_mdf_get_buff_cb(struct iio_dev *iio_dev,
-+			  int (*cb)(const void *data, size_t size, void *private), void *private);
-+int stm32_mdf_release_buff_cb(struct iio_dev *iio_dev);
-+unsigned int stm32_mdf_get_sub_channels_nb(struct iio_dev *iio_dev);
-+
-+#endif
+ STM32 TIMER/LPTIMER DRIVERS
+ M:	Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+ S:	Maintained
 
 -- 
 2.43.0
