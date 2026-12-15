@@ -1,119 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797370034;
-	b=x+wypgGpp4ZSW3P74ojJrWmOr1ckd5QKJCTo+ccQLcr3pZ27dlLWNrx+9El/f6cPCEB1
-	 rnQbq5nh4NFuOv7sDSz7Hd36HKVQ3Zghhu/XA0KrYnAymg8Qt4Ac6rpYkbQA1WtXd+8q4
-	 HfrVfctzpfW722xF+RGywJv9KAolZwzsLgl5QVTA0fBpGMHnMr4eIZeRzDpU6zXQb7VjG
-	 Dq5oSvtZjL1AcN2zKxiO2SCQU3ToTQIHDAp4+ZuikvA42gXEKQ7DTG6te7925ljWtfCk2
-	 bxC937Q/0e72rNI+4N95G3Tz9A+RhVoixTMhWJTsysdyP1c2lJLuHv+kg+4xLgCuEfA==
+	t=1797370038;
+	b=bhPhK/qO4TwhrPX62zBhIb3T6IZ5mRq0bzkjG07XY1dMvakPWINDJuBhpAIV1Z/OPNoU
+	 V/V0aBwkdsY8CvqZsKSivrW0FRpZ2CZtfJNUoDGjSfvSy1VvU/M2GYyrSS+si5Blw6zT9
+	 h5mjGmQuX3yWYaS9cuMvM8PZes/KHlFQOsrd5zKlLR8f1W0TpGVpTUzOoo4Xr7+Qb3OIq
+	 lEMXO4LlX21sYdOTiz2pxiM7Bh4KjbtBgshU1zFwC1QzLseQ7iRsBJKmqPHz5AFjdsdby
+	 afDlE40MFhTn6nT3gdcNbT3udsTMyX8SQMccUgqfqTCFWZWr83GSqeCcDjPgWBrUrWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797370034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797370038;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=2FWm3W85YuZ0yWKcWDBIbVj1e1Euly4v6+TaM+gF8Kw=;
-	b=CDMLyy9zUnSxizL9A/ptuLss37AWK29QxO5VAvdn0p5ye+s1yADi4og3EVJtXO5SZcuL
-	 MyRSFrZoRa+TyU/wfxtjscsHViqe0AxstdU7AJuiYoTjIN4Ohq65WR4GGe8+uKdZE8nc5
-	 LgjQfXx68/vxVIWA4H0e4S69/GTdGWSnWAFi9pU4XBu5RNuSz0FngVJg3KAvpZz2StDdu
-	 V2WZg9UmzJ+xd+RTMk6RJlM5kk8AiWRINF6UIheEEMY7LSQ7QHIElCRl8wgkn8w5fewj4
-	 zfzAEEhrE3LmrYilY8HGhDInMSTwuDhEwyAr9YmAjN92PWN/iWGfENOufoPeI/SCpjg==
+	bh=BHtqfXKZaQh33UV+koBu/5mTrPi8Dm2UFNRsft8l2xs=;
+	b=CxnuGKexDjgtsfYmj+jBHAbScWFiFhwcq54C/LSgAMjAzwkvjtQ4SKXh6b2/2uiuDqOQ
+	 eRMqussNpTTu30F4cX7nBOkXT4hSkvp5sGLjkM4bcuCLA/Hqy/et58M+F5VWBXwOh05r3
+	 p9ctIHSucWG2iO/ZLSwIysNjuhaaXS/ERupI1OVyShHRxZSlK0OUR6nlPzRITEXkEEl5Z
+	 vpcLExrKA7al6/TTLubxPSNXJ6mYs0LwalAXC/Qym0UyjMRoHdxzMqDlgCIFvyl3+yh2G
+	 jzeuEiovskw88TGcbt+ZSKq3XRSioUBlWL9j4DcLLjH+UJbnctvMe5J0Nc4iTTltGtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ragnatech.se;
 	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b="Kl/RqdYp";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=g6oqXp2R;
-	arc=none smtp.remote-ip=202.12.124.146
-Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
+	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=FSFVdoTl;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iHF56761;
+	arc=none smtp.remote-ip=202.12.124.154
+Received: from fhigh-b3-smtp.messagingengine.com (fhigh-b3-smtp.messagingengine.com [202.12.124.154])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D62606A31D
-	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 21:27:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27D62606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07C53606A31D
+	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 21:27:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07C53606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=Kl/RqdYp;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=g6oqXp2R
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.stl.internal (Postfix) with ESMTP id 7DCBF1D000F7
-	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 16:27:13 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-02.internal (MEProxy); Tue, 15 Dec 2026 16:27:13 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=FSFVdoTl;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iHF56761
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 653207A0090
+	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 16:27:17 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 16:27:17 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
 	cc:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797370033;
-	 x=1797456433; bh=2FWm3W85YuZ0yWKcWDBIbVj1e1Euly4v6+TaM+gF8Kw=; b=
-	Kl/RqdYpjcyIKzj1VO5T/o3rFW6lkYEwPYYEtud5d5A5p0LNfec7nqyVU3fa37f6
-	cZhNC73cIIYZdfJZtfaNu/iIWjRDncsG9ied5Iei0grTJauIgTd+mFA9nLnTLRBF
-	R96zWkVRg0ylDUaC22nrOo1Y6U/zqzWZD69Qc2S8cZ7gqnfwJ61y/ZKDqrubZfdV
-	Bxeo+hJIcP2z1Xf0NTJqw1suChdnpFfYukxyJWeatCSz4HdoX7Wq9/hQoD/ZWmMd
-	IJGTomLl2MQdk3y+ZbGcPGkAJwSnbm0ThHp/BpSVwFy31cj2m+/gxKFxSKb6nUKM
-	HTWx2oBpspFFC/C7xOXtnA==
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797370036;
+	 x=1797456436; bh=BHtqfXKZaQh33UV+koBu/5mTrPi8Dm2UFNRsft8l2xs=; b=
+	FSFVdoTl+g7xEaH0qWd9DeBaIk2JawqT40c2x1LK8kU0+4XmFOA5+pc8cwK70fx/
+	q5WB9bTdEaGQcCeDu9l/C5gJ4y7ith+jJSgds9JqJuk3OgE7IsOlCEKLhoNwyMeg
+	4y1OOWvqJhe2x77M0I8ucJmdZWHC+gROqqGTwCGgchysppsKY98RNv5Nh+htDoJa
+	miCSK3OpEcGxKlQPQglDygXl7RpeHNk+VkwoH6aJ/e2MAnIKA5jCMVXC9Lrv0eUo
+	2mRse/x5mlczDGUgVZtZjlqN026Xiod0KILUOTXWOw8sMn1Y7Tu9SMFce4Zr8n0d
+	MiQJ1Sz335OBQYm3veXZTw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797370033; x=
-	1797456433; bh=2FWm3W85YuZ0yWKcWDBIbVj1e1Euly4v6+TaM+gF8Kw=; b=g
-	6oqXp2RVyJzuiuUNKm955nbSLohUJ/6nouOvS42WdsJrr4cAmYVu75FOUkL2kr9W
-	45B38D2R4jY/8yh978dxM74FPUfGPzx4NH0XUPFC5fXI2Qzo6MiKWwgqHSUnZgLf
-	KsCKlnb0zZrcHdear9zRN40+wJTzl4nRvfCdQZ9KcpB3DdqcVHBx5YrHukRIdlHv
-	NiZZWnVDwXVDyo8Wzq9uYGsxuTbAAsZuWMWbwY+fuWPoD4poFu2O2dCWTV5kpFfz
-	N7ubAf7ODBKLcxa7U2qJf3o1aTvWccImfKmSe+deQ9sIMb1pNPaPshtSjU5W72lf
-	TIIa/LySxyL9avr/E7IvA==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797370036; x=
+	1797456436; bh=BHtqfXKZaQh33UV+koBu/5mTrPi8Dm2UFNRsft8l2xs=; b=i
+	HF56761krvJ89INDN3z8jvElra1X/p6Li3rqDWC3djbGK0dtI13NO+lEz7o2Ef3d
+	W14kHgOHbFYzSn9j/y7UOwc2lkEq4MU6+2VeUpRW5S3S5GvH9kKwcJxDGfFXB03X
+	eU96q6qXAxDQNGVGM0Fy9uQTVcPqT+36EeGn9DvsT1zByP503TddjWScjHhKoeCu
+	/UTqDCBjYIbuMmMXbg0/QMKNhbXK/tK/mmsCmKfFmI0RE+2i+BiJGWtfn1sPVLyY
+	WrFGV76WJLjakvR8mPKcmlVDhLc0mE4fSTSEtbGEI7B9AJgP5qtN2DjgE3Ay1DRD
+	Bo3/GnZCasxcggCw+O6Ew==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797370033; d=ragnatech.se;
+DKIM2-Signature: i=1; m=1; t=1797370036; d=ragnatech.se;
 	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
 	rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm3:rsa-sha256:40sis/iJzgVNVsb5grotDO5tVf+RB7asEiL8Cb1sNIlssWB
-	V9TAX1nOZslM7sqA572KDxNKpAymf10jcqF6H4IZetrZyt6dEsP/Eo1/ywmuODs8
-	PuLgx+uo6AfX/HtB9p/qu6Ru7Wh1sDC8OsKoSN/Y/60YHermgv6+mcNPvIHG6V3u
-	DssS4kHTE/iHeMyNG1zmVbI4fgrD++S/i6Aqj+/dCMcnIvoaUpWfr9NzIMwKGWJQ
-	/aZfrMMkeedxMdf3isAvSAqXu5IpNkLH+GwRZ4rlw9MhKq0L7HWBhpljD8yYXj2R
-	Chi2xQBsWc4MkxaFTBIDYEGYnDhevRNzgxG9/bQ==;
+	s=fm3:rsa-sha256:ADW17Cj5VG4u7aA8+oUQ3AGs4Jn8AWOMX7upFOKlLMclmQO
+	4Ku0WpXdAwqhWKPVqncMD5mPU6cK9Lm5X3yf+EoBaZzbqMl8RXDAxQhcgxpiXBVx
+	57NO2RDYaqIDi6h6S0kvuFwXik9LNxhGk/Fc6MCw8M5VMcZ20EZ//n2uGsEqPAPO
+	/PQZS8QrCbkyNUctd31UfaIEMmx0DLjXm1JZ79ZOjNzUHnzeKMdICwGHzchfSdHC
+	8pptQnQkwxiGQeKkblXHPQ2FNMLKyq9b8cTO+xQrUtcEnKuj/WGkaj44yRmENW6D
+	4Z9pI68/tWWXDFmFFVTPvh4L/4H6zK0L9hel1ow==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:2/sC1eGHDh7/3InT3VUGQ6Sk8VNfv9YRtaVwL2pqyjI=:mERT1cxt3lw5QZXVCT7mMsv758PXy2LPw1aUZDXj/bM=;
-X-ME-Sender: <xms:sLAhaxHGXxNEKlHuHNy2HS6zl4yGyfOI7RlL6WH515K8Lmbyee6Z1Q>
-    <xme:sLAha0Kphnpccc91QUsGr7mnpIk-yvYtTJXVlxsyT4d-s6ykBKhW2Bmvf60OkIlfy
-    mr_wAHbH5riZ90XrgL2M4rU5EjL_Hfh5pzkL1rMaqxuaEOQY8s5tjzMgw>
-X-ME-Received: <xmr:sLAha9mSgBm_5VrINT0ZRX4bHdy5Kqr1KO8YbMpWnox-0OKSSq-TB6Ylhg5ghiKQ0o6Az7m-_luUJ_e--RGlmt85Lmg2oxg>
+Message-Instance: m=1; h=sha256:xpIMd/RVGmLv0tVNwPe9opEOxx5NGZr9l9ndPMQMJSE=:1Fs3Xlv3pfYVPjKt3ZwWqmfe9UMJcw9ZlcoWj5Ikd5Q=;
+X-ME-Sender: <xms:tLAha5AWJUwsN9xAXUsW3guTEZqvgag1sFw-CdSzhcLiiYFOjJmT3Q>
+    <xme:tLAha1UJ8EOrr2xn_PAc3N_xf14EqpmRNlscnt656N5YRV3GPDN75iviXDEifz5bv
+    S_rQRdB9LEZ3plXxb4t8SZIdeyKksat8paaqBnr3PagTQRerbkm7ycT>
+X-ME-Received: <xmr:tLAha_CMM5P0gf0zkvWPcFW4ckgegeJDkN7ud1ExKB-7tk7dKUVeFqaBzRpJJjq280tz7hGDv92rbBScLypvUd-azEzQ_w0>
 X-ME-Proxy-Cause: dmFkZTExroiPXFrKZDgpPQmc6cflCMxQcZg30oWYgzo9cpDCDeiONhO7cKYWAFMIi9pwEY
     HuZIyry9+pZGumtUb8xB4jnLIZsYRPiCGOC0H+5zb6NJtkpGJKIddclnm75njZ5sYB5EPg
     Fvya9meVJjG6zfT/hpXwO/smyrtjSxdlcs9Km8jHBWMiMkVf288w/6Y9QCouNL4B9rBwNU
     DPcnHhtctWwr4xuuP92Mf/buvokKEeYEPZLcouy+VVqrsnVvhYkND+ictE/8QeR2TqBXuI
-    wa4//k3+IkxGqZxabS1RqS18vEIE4Mdq45KJgwvyQajCC61vLulT6ruC6w5KEQrOWsIZCC
-    DJSExtDwCYVR+DiwWfO+PtvFDBgnlGmka/csXc15hf8p/Qv1MsyefqWqcw7Ak4h3rWfxtw
-    6bdnmNqaXInkA6/OyOgMmRLbZU93Ep0miDyOlDWQu2Jqy/weUCPtw2So5codpa38ZyehQ7
-    eyP42JTmEDIMm35D6UOEtrnqHlT2+YstUxocKdR3DmEgMrAZl2k90NAeuzmL1keYX+aMGQ
-    NH34taz/OcIoJaao34wcO6sJXvoNllBfEK+uG1pIsUpDq9G/uCPqafEnGEsEsRciBwayYj
-    Is2VCJyyHYpuL+DqD4NbT2/Q/arWqv+TD7v/KqHjfga4NKUVpoGf/b+gHy0A
-X-ME-Proxy: <xmx:sLAha0TKTzyJ3dPXtQdnao4JxcZ3r2C1IeC8lltLjGctVW1DzuMnDg>
-    <xmx:sLAha3JKTVT4EhXF7j6eAqmZw2vtZzHsi6AzxYhMpXeHLp_OOYQI5Q>
-    <xmx:sLAhayAFEO7WtEF4rafFl_COX8FgQLHR4X62VfWrflYroQBi9F07yw>
-    <xmx:sLAha4CB_90WATUEYp5NI04BDx4oTF2YPdMBXwIeeUdXmlBJMAgZ9g>
-    <xmx:sbAha5mJa5TuFONmmGVe07eRD-NZk-KJq7zJqARF6q-hH2YLyYTv9iSm>
+    wa4//k3+IkxGqZxabS1RqS18vEIE4Mdq45KJgwvyQajCC61vLulT6ruC6w5KEQrOWsIZfa
+    Qnk80+Dm8mkWPNoVkZln2S+vYL8TA9kEbKx1esxFsfV9PcJtzBdeFciBlEippoYjTgLUPP
+    dj5FIB/orGmhAKDlzzCzfcr9MA8u+1779z3YYu1EYJdWFNl9e1d/xthPiP7rPI9rT7nWlL
+    tXcZ2agoNMSdl8yGaf1ktsxWTtBvmWfYiXlRagUoNab7jBlkLS0u/MkamEy9BtXadEeO2u
+    vyq7jWswi7qrt61jW/G/fKpR9g10aE8lQPRk1RE4wEa4OrMO68axvE2bniuTStF/8UNRY1
+    wCHoYfn/fI/1t7aI6iLoZFlXjCQqtEkwDU3XhQvLxdjoEFs3lpYo7BYlir0A
+X-ME-Proxy: <xmx:tLAhaw_waFmsFgIgDjiav0u2SP9iMwpXZHEG8XG0GVBZ2633vRSBfA>
+    <xmx:tLAha-HDGjGzfQAEf6xl0dAJpwDYMpPOWgOZRtsLFUvIHsUHYoykiw>
+    <xmx:tLAha2Nz-sAx0F1pqufp-ImKMp83ETLIvbwgo-S8io6Rc2PxNNIR0Q>
+    <xmx:tLAhawempAoVWL3_wMwCgnjAp5-7KRlmWf-nkhDh-KfH7Leve1kWkA>
+    <xmx:tLAha4BXqpyyIiptQLv2tTo2YgApbUC-V98V7T6NQnijOg0Lv6bwXKxl>
 Feedback-ID: i80c9496c:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 16:27:11 -0500 (EST)
+ 15 Dec 2026 16:27:16 -0500 (EST)
 From: =?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
 To: Sakari Ailus <sakari.ailus@linux.intel.com>,
 	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Cc: linux-media@vger.kernel.org,
 	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
-Subject: [raw2rgbpnm PATCH 1/4] Align variable name for frame stride
-Date: Tue, 15 Dec 2026 22:26:24 +0100
-Message-ID: <20261215212627.3703393-2-niklas.soderlund+renesas@ragnatech.se>
+Subject: [raw2rgbpnm PATCH 2/4] Move padding calculation out of read_pixel_data()
+Date: Tue, 15 Dec 2026 22:26:25 +0100
+Message-ID: <20261215212627.3703393-3-niklas.soderlund+renesas@ragnatech.se>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215212627.3703393-1-niklas.soderlund+renesas@ragnatech.se>
 References: <20261215212627.3703393-1-niklas.soderlund+renesas@ragnatech.se>
@@ -129,208 +129,178 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The variable name use for a frame stride (line data + line padding) is
-mixed between 'stride' and 'line_length'. Align all sites to use stride
-to match the cli argument.
+Make the read_pixel_data() dumber by feeding it all the parameters it
+needs to extract image data from a frame. The calculations of how many
+lines and how much of each line is data or padding is left to the
+caller.
 
-There are no functional change.
+For now keep the same calculation as before but create a helper function
+to automatically calculate the padding which can be used at each call
+site. This will be reused in later work.
 
 Signed-off-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
 ---
- raw2rgbpnm.c | 76 ++++++++++++++++++++++++++--------------------------
- 1 file changed, 38 insertions(+), 38 deletions(-)
+ raw2rgbpnm.c | 74 +++++++++++++++++++++++++++++++++++++---------------
+ 1 file changed, 53 insertions(+), 21 deletions(-)
 
 diff --git a/raw2rgbpnm.c b/raw2rgbpnm.c
-index e1d31711f41e..501e818a0a22 100644
+index 501e818a0a22..aae2c77f318b 100644
 --- a/raw2rgbpnm.c
 +++ b/raw2rgbpnm.c
-@@ -60,7 +60,7 @@ struct format_info {
- 	unsigned int cb_pos;
- 	unsigned int cr_pos;
- 	unsigned char *(*read_data)(FILE *f, unsigned int *width, unsigned int *height,
--				    unsigned int line_length, const struct format_info *info);
-+				    unsigned int stride, const struct format_info *info);
- 	__u32 compat_fmt;
- };
- 
-@@ -92,52 +92,52 @@ static void *xalloc(int size)
+@@ -91,6 +91,29 @@ static void *xalloc(int size)
+ 	return b;
  }
  
++/**
++ * Calculate padding at end of each line assuming the full frame is used.
++ *
++ * @file_size: The complete frame size
++ * @nlines: Number of lines that contain data
++ * @line_data: Number of bytes per line that contains data
++ */
++static unsigned int calc_line_padding(unsigned int file_size,
++				      unsigned int nlines,
++				      unsigned int line_data)
++{
++	unsigned int line_padding = 0;
++
++	if (file_size % nlines == 0) {
++		line_padding = file_size / nlines - line_data;
++		printf("%u padding bytes detected at end of line\n", line_padding);
++	} else if (file_size % (line_data * nlines) != 0) {
++		printf("warning: input size not multiple of frame size\n");
++	}
++
++	return line_padding;
++}
++
  static void check_pixel_dimensions(unsigned int width, unsigned int height,
--				  unsigned int line_length, unsigned int bpp)
-+				  unsigned int stride, unsigned int bpp)
+ 				  unsigned int stride, unsigned int bpp)
  {
--	if (!width || !height || !line_length || !bpp)
-+	if (!width || !height || !stride || !bpp)
- 		error("Missing dimensions");
- 
- 	if (UINT_MAX / width / MAX(8, bpp) < height)
- 		error("width or height is bad");
- 
--	if (UINT_MAX / line_length < height || line_length < width * bpp / 8)
--		error("stride %u is bad", line_length);
-+	if (UINT_MAX / stride < height || stride < width * bpp / 8)
-+		error("stride %u is bad", stride);
- }
- 
- /**
+@@ -108,14 +131,17 @@ static void check_pixel_dimensions(unsigned int width, unsigned int height,
   * Read a file and extract the useful pixel data.
   *
   * @f: File to read
-- * @line_length: Length in bytes data in one line, excluding padding
-+ * @stride: Length in bytes data in one line, excluding padding
+- * @stride: Length in bytes data in one line, excluding padding
   * @nlines: Number of lines to read
++ * @line_data: Length in bytes data in one line, excluding padding
++ * @line_padding: Length in bytes padding in one line, if any
   */
--static unsigned char *read_pixel_data(FILE *f, unsigned int line_length, unsigned int nlines)
-+static unsigned char *read_pixel_data(FILE *f, unsigned int stride, unsigned int nlines)
+-static unsigned char *read_pixel_data(FILE *f, unsigned int stride, unsigned int nlines)
++static unsigned char *read_pixel_data(FILE *f, unsigned int nlines,
++				      unsigned int line_data,
++				      unsigned int line_padding)
  {
++	const unsigned int stride = line_data + line_padding;
  	unsigned int file_size = get_file_size(f);
  	unsigned char *buf = NULL;
- 	unsigned int padding = 0;
+-	unsigned int padding = 0;
  
--	if (file_size < line_length * nlines)
--		error("out of input data %u < %u * %u", file_size, line_length, nlines);
-+	if (file_size < stride * nlines)
-+		error("out of input data %u < %u * %u", file_size, stride, nlines);
- 
--	if (file_size > line_length * nlines)
-+	if (file_size > stride * nlines)
+ 	if (file_size < stride * nlines)
+ 		error("out of input data %u < %u * %u", file_size, stride, nlines);
+@@ -123,24 +149,17 @@ static unsigned char *read_pixel_data(FILE *f, unsigned int stride, unsigned int
+ 	if (file_size > stride * nlines)
  		printf("warning: too large image file\n");
  
- 	if (file_size % nlines == 0) {
--		padding = file_size / nlines - line_length;
-+		padding = file_size / nlines - stride;
- 		printf("%u padding bytes detected at end of line\n", padding);
--	} else if (file_size % (line_length * nlines) != 0) {
-+	} else if (file_size % (stride * nlines) != 0) {
- 		printf("warning: input size not multiple of frame size\n");
- 	}
- 
+-	if (file_size % nlines == 0) {
+-		padding = file_size / nlines - stride;
+-		printf("%u padding bytes detected at end of line\n", padding);
+-	} else if (file_size % (stride * nlines) != 0) {
+-		printf("warning: input size not multiple of frame size\n");
+-	}
+-
  	/* Read data */
--	buf = xalloc(line_length * nlines);
-+	buf = xalloc(stride * nlines);
- 	if (padding == 0) {
--		if (fread(buf, line_length * nlines, 1, f) != 1)
-+		if (fread(buf, stride * nlines, 1, f) != 1)
+-	buf = xalloc(stride * nlines);
+-	if (padding == 0) {
+-		if (fread(buf, stride * nlines, 1, f) != 1)
++	buf = xalloc(line_data * nlines);
++	if (line_padding == 0) {
++		if (fread(buf, line_data * nlines, 1, f) != 1)
  			error("fread");
  	} else {
  		for (unsigned int i = 0; i < nlines; ++i) {
--			if (fread(buf + i * line_length, line_length, 1, f) != 1)
-+			if (fread(buf + i * stride, stride, 1, f) != 1)
+-			if (fread(buf + i * stride, stride, 1, f) != 1)
++			if (fread(buf + i * line_data, line_data, 1, f) != 1)
  				error("fread");
  
- 			if (fseek(f, padding, SEEK_CUR))
-@@ -150,7 +150,7 @@ static unsigned char *read_pixel_data(FILE *f, unsigned int line_length, unsigne
- 
- /* Read and return image data at given width, height and format information. */
- static unsigned char *read_bpp_data(FILE *f, unsigned int *width,
--				    unsigned int *height, unsigned int line_length,
-+				    unsigned int *height, unsigned int stride,
+-			if (fseek(f, padding, SEEK_CUR))
++			if (fseek(f, line_padding, SEEK_CUR))
+ 				error("fseek");
+ 		}
+ 	}
+@@ -153,6 +172,8 @@ static unsigned char *read_bpp_data(FILE *f, unsigned int *width,
+ 				    unsigned int *height, unsigned int stride,
  				    const struct format_info *info)
  {
++	unsigned int line_padding;
++	unsigned int line_data;
  	unsigned int file_size;
-@@ -158,25 +158,25 @@ static unsigned char *read_bpp_data(FILE *f, unsigned int *width,
+ 	int bpp = info->bpp;
  
- 	file_size = get_file_size(f);
- 
--	if (line_length) {
-+	if (stride) {
- 		if (!*height) {
- 			if (UINT_MAX / bpp < file_size)
- 				error("line length too large");
--			*height = file_size / line_length;
--			*width = line_length * 8 / bpp;
-+			*height = file_size / stride;
-+			*width = stride * 8 / bpp;
- 		}
- 	} else {
--		line_length = (*width * bpp + 7) / 8;
-+		stride = (*width * bpp + 7) / 8;
+@@ -169,9 +190,12 @@ static unsigned char *read_bpp_data(FILE *f, unsigned int *width,
+ 		stride = (*width * bpp + 7) / 8;
  	}
  
--	check_pixel_dimensions(*width, *height, line_length, bpp);
-+	check_pixel_dimensions(*width, *height, stride, bpp);
+-	check_pixel_dimensions(*width, *height, stride, bpp);
++	line_data = (*width * bpp + 7) / 8;
++	line_padding = calc_line_padding(file_size, *height, line_data);
  
--	return read_pixel_data(f, line_length, *height);
-+	return read_pixel_data(f, stride, *height);
+-	return read_pixel_data(f, stride, *height);
++	check_pixel_dimensions(*width, *height, line_data + line_padding, bpp);
++
++	return read_pixel_data(f, *height, line_data, line_padding);
  }
  
  static unsigned char *read_nv12_data(FILE *f,
- 				     unsigned int *width, unsigned int *height,
--				     unsigned int line_length,
-+				     unsigned int stride,
+@@ -179,6 +203,8 @@ static unsigned char *read_nv12_data(FILE *f,
+ 				     unsigned int stride,
  				     const struct format_info *info)
  {
++	unsigned int line_padding;
++	unsigned int line_data;
  	unsigned int file_size;
-@@ -185,30 +185,30 @@ static unsigned char *read_nv12_data(FILE *f,
- 
- 	file_size = get_file_size(f);
- 
--	if (line_length) {
-+	if (stride) {
- 		if (!*height) {
- 			/* Calculate width and height assuming no padding. */
--			*height = ((file_size / line_length) * 3) / 2;
--			*width = line_length * 8 / bpc;
-+			*height = ((file_size / stride) * 3) / 2;
-+			*width = stride * 8 / bpc;
- 			printf("Calculated %u width and %u height from stride %u\n",
--			       *width, *height, line_length);
-+			       *width, *height, stride);
- 		}
- 	} else {
--		line_length = (*width * bpc + 7) / 8;
-+		stride = (*width * bpc + 7) / 8;
+ 	int bpc = info->bpc;
+ 	unsigned int nlines;
+@@ -198,12 +224,14 @@ static unsigned char *read_nv12_data(FILE *f,
  	}
  
  	nlines = (*height * 3) / 2;
++	line_data = (*width * bpc + 7) / 8;
++	line_padding = calc_line_padding(file_size, nlines, line_data);
  
--	check_pixel_dimensions(*width, nlines, line_length, bpc);
-+	check_pixel_dimensions(*width, nlines, stride, bpc);
+-	check_pixel_dimensions(*width, nlines, stride, bpc);
++	check_pixel_dimensions(*width, nlines, line_data + line_padding, bpc);
  
  	printf("Read NV12 %ux%u with %u lines\n", *width, *height, nlines);
  
--	return read_pixel_data(f, line_length, nlines);
-+	return read_pixel_data(f, stride, nlines);
+-	return read_pixel_data(f, stride, nlines);
++	return read_pixel_data(f, nlines, line_data, line_padding);
  }
  
  static unsigned char *read_nv16_data(FILE *f,
- 				     unsigned int *width, unsigned int *height,
--				     unsigned int line_length,
-+				     unsigned int stride,
+@@ -211,6 +239,8 @@ static unsigned char *read_nv16_data(FILE *f,
+ 				     unsigned int stride,
  				     const struct format_info *info)
  {
++	unsigned int line_padding;
++	unsigned int line_data;
  	unsigned int file_size;
-@@ -217,25 +217,25 @@ static unsigned char *read_nv16_data(FILE *f,
- 
- 	file_size = get_file_size(f);
- 
--	if (line_length) {
-+	if (stride) {
- 		if (!*height) {
- 			/* Calculate width and height assuming no padding. */
--			*height = (file_size / line_length) / 2;
--			*width = line_length * 8 / bpc;
-+			*height = (file_size / stride) / 2;
-+			*width = stride * 8 / bpc;
- 			printf("Calculated %u width and %u height from stride %u\n",
--			       *width, *height, line_length);
-+			       *width, *height, stride);
- 		}
- 	} else {
--		line_length = (*width * bpc + 7) / 8;
-+		stride = (*width * bpc + 7) / 8;
+ 	int bpc = info->bpc;
+ 	unsigned int nlines;
+@@ -230,12 +260,14 @@ static unsigned char *read_nv16_data(FILE *f,
  	}
  
  	nlines = *height * 2;
++	line_data = (*width * bpc + 7) / 8;
++	line_padding = calc_line_padding(file_size, nlines, line_data);
  
--	check_pixel_dimensions(*width, nlines, line_length, bpc);
-+	check_pixel_dimensions(*width, nlines, stride, bpc);
+-	check_pixel_dimensions(*width, nlines, stride, bpc);
++	check_pixel_dimensions(*width, nlines, line_data + line_padding, bpc);
  
  	printf("Read NV16 %ux%u with %u lines\n", *width, *height, nlines);
  
--	return read_pixel_data(f, line_length, nlines);
-+	return read_pixel_data(f, stride, nlines);
+-	return read_pixel_data(f, stride, nlines);
++	return read_pixel_data(f, nlines, line_data, line_padding);
  }
  
  static const struct format_info v4l2_pix_fmt_str[] = {
