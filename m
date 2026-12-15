@@ -1,84 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797336315;
-	b=WzPSt/m4uFueVR0WvRgDgGhX9SaQe1z7OIjjKPktiR6HBcMmhdjop8DvNPD4rsUSPWth
-	 6pQiMBBPKEiIKAg2E5XwzNuBf+KH0K7vlroYk2jvRuJf6PVsW9n3KaxY3/bcpM1CL5rZ9
-	 tPBzEKm3Wm6eJvK8O3k/gRuEgTUDVs3+av6LY3PUQ73lMFlphWWTwifMS8ylFkldlwrUd
-	 Q4BtRJVOO4hQJ7AZIbKB2dVJ5uesmrtBYCEb/+Zyw/2u8Zkr41jqs4o5nSJvnVeFll5V6
-	 1EWvvY1vwFkb6MHdt63OYeuEwfNxGf/dSfQ0msZvvQkIff9/8uXm+mxU6ByZx879L2g==
+	t=1797336531;
+	b=bGbfZijkRpBqem3SDWrtmXnet7bDyhehO1OD0rCVNLwDR/UCbu2rHjc9AMPxQwcOkMDK
+	 HJAs1dHVCT3eDaNtQDuxUqQAXA4ro+oO8G+lI9LM14gb6UZ+13ATgD4y6ayOsQ+519ZYE
+	 WBpSHIMpns0mhW1GbxGGYcuyoQUHcwbGkYUoRbrgFhZO3UkFsWBevRTSnYRMPgH99GjCq
+	 xbTcEkaqugHF0PbDLOkRqON+9bWFCDvBZq27KuSaxkbUgK5YcKok0MGQQpxuSm6zYYOyT
+	 SYvvZlqnTrYN278mnhmmeINvIWQVtQtAaNeWekETYKan/jJIP92mikbTtSZ4njVBfHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797336315;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
-	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Bc2tLV6OGJcwV3qhbGrigYeBIa8jo2baagZA370Ehzk=;
-	b=mGJE1LnD8e+mhywXflQXyjxsB50Gve722ZruKLhzWZWbfc5g1Qz9zfXGrD8Eqt9KsmFw
-	 XLEl1S/IDURNa1KI3s1aP3JV5/2WtSYiiDSpDd/XLAbocnBYCvAvmH5fxB+ysjsy1DzTT
-	 fNKn0usxv0kWfyvJVKPVyl1vADgee5JiGVmTah6MbdxMJodJQx04JfmKd6PvG4kOXoNgJ
-	 zPhJxHNA88Fos2BpXCw4qnncnrW3RWFekJNTN2rrOgBJGnKLxzyzBvn4l1eXliQsrTP1J
-	 0VNKGjzzOHmGLYQKry10DLLxGTJdUWJNYfa/llez56KaaxZrWiOAWlvcWwQTb80EmRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797336531;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=J6ded8Nq2GMWxbG4fHd7WiWYmh6oPW9Lh0Z6EHMv0Fg=;
+	b=uz+7ny6jMSIj4ZLG1x3ghuTc6sYtluzJ34c8D/mg3sUR5R94s3KqH9Ge2knxTWFUASpy
+	 0nGse/JoQkQunvwtolYcqHljh5EZi/8FytAuu0QMTyRvYaEa5V5YiRi6flE23CZB7mDAD
+	 YbxK7eE8VvcXGqr82AdD7DC7/nptKdhOzastYvAREHun4qF1pXoXXck03YkJ9OimuF2y6
+	 q93PU7PVekryG/ftLdNuLv7qkfmBj0X1bsGhinlXuivtuvCthKEQAAcx4TecJkWFjZRVx
+	 WiFmm1KwZP0hdHOMtz2IGClGO/DwQGiXh2RKChFUvSEthODGbjWzuf/cto26z1laWmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oD0HVXj2;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YI2RiDa3;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE34C606A31D
-	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 12:05:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE34C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8981C606A31F
+	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 12:08:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8981C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oD0HVXj2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YI2RiDa3
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4e8d74d9b51so54078f8f.3
+        for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 04:08:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797336315; x=1828872315;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Bc2tLV6OGJcwV3qhbGrigYeBIa8jo2baagZA370Ehzk=;
-  b=oD0HVXj2yCIdCuI37BWAtOdtLnLCCwMuRM6+hyseB/XdHLrhsRmceeQr
-   aIm/2PO1xqRv8XBMxr0Mt/uo2H46HUf7gYvZDHQOatUgO06DzZ0Vz6b74
-   Th+HSJXkJwOrfBcj+sdWUcugGrJo4sO/LYZL8P0S2IFFDet4RJinfat+w
-   r4mKyqPdLmgr64EZYJgiX4tB3y0isBD3e7vlpClX6NvCtu4yqiKazgTCu
-   ninnz/sHv92l3DLqQ+czU5iWcmmyQ/p3J8DVLdjnzm8E7qpKyWzEtSEPM
-   tnFTEX+ROu0hVX1+1PSQpZakEwTSJ06G6IEChxsWuDlhtUn0Xm/fO7CFE
-   Q==;
-X-CSE-ConnectionGUID: /yEOeU5CSSSYmVbRDhYkCw==
-X-CSE-MsgGUID: wDQthn0GQKugVBPK7cEx/g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6385132"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6385132"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 04:05:14 -0800
-X-CSE-ConnectionGUID: 2F2W3Hv/Rn6mrjW5ddfnCA==
-X-CSE-MsgGUID: 2Kwy+v+JR/COLwl06SFWEg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="16933309"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.244.76])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 04:05:13 -0800
-Received: from kekkonen.localdomain (localhost [IPv6:::1])
-	by kekkonen.fi.intel.com (Postfix) with SMTP id 457B411F828;
-	Tue, 15 Dec 2026 14:05:09 +0200 (EET)
-Date: Tue, 15 Dec 2026 14:05:09 +0200
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
-To: Hans de Goede <johannes.goede@oss.qualcomm.com>
+        d=gmail.com; s=20260707; t=1797336530; x=1797941330; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=J6ded8Nq2GMWxbG4fHd7WiWYmh6oPW9Lh0Z6EHMv0Fg=;
+        b=YI2RiDa3WnsISrLpsQGx/fpOt/VaE+id4zKtSI3fPfCihQ9noV7rUDAtB+QrKvDyiU
+         fzKe5lCWThTNbUcmUoeZAovsDXdsAJIQXJJ/ExKAb1CDIW6iygD23Ln3H1vogv+sAYJF
+         GGTXh44VXYQcJrYnlBybhUyuhoEOwlqy8JOqUgRAXhT1xHHeFo9ZlYh/wFi+rnQuVdER
+         666VBymcSkiBazQruh68jjepdhz36MmkcrPlw9Ip71VWwIUMjNwNzEJ4eVaWu7mYhd+p
+         WR9RakCGw/3cVJnOv4u8TEK3giH/vb8e9Jkn/5r4iLec2AsbVerOYsmimwXiRRuxQEwa
+         sfFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797336530; x=1797941330;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=J6ded8Nq2GMWxbG4fHd7WiWYmh6oPW9Lh0Z6EHMv0Fg=;
+        b=13cZJCyNgWYw6OrIT2ZXQb72bSp2cMI49QosFa2Q4ejUx2wt90wIFSJ90ejaosqqcE
+         jP2YDf+wk0RqKYtpqCInjlK+EkO5z85Zg1J34E9tPm0G1lZdZpWgDSUhhjBK4sjOZ5Lu
+         1+rKZYCuzyHankY8Dni1drYd3/0DLmtND1yXFyriGaXDw1sx02TY4/VvUHLgMAbXJD5q
+         ASW8Z+aZaoW9Q/yAAvkAfHbTdAz3BfRy1+7fKk6QesNpsDRr2hwITHwreQ7Ujz6BCLlK
+         VfuqXHCgwvYILn1zBXWYKymOv4jxrnYFiY7YXS4oov/6FmfwlDAobmPlKJgoeJnGeS4U
+         FTTQ==
+X-Forwarded-Encrypted: i=1; AL+hErHY6zU7My7ZcHYC3N3swRP3QU6WqrjhVCvaGddmhtQvVbWJ8XcHmFcvI6NS27ssezYrPHy62CO3tRqvIw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE/0tWIDnLWC+XVwnwrB8ZYJk8cAuQxuR8oUTwG3sMJ29GU0z+Z
+	OvsHVG6BYRHUAp54+EEut4hFSKZni/CQiMNheo7iZUJQ5mOVXQTI+63rY00q8zfG/Mg=
+X-Gm-Gg: AZFdTZeHVLyN2icOJua25QUqmi4k7Im3Cwn34gXn2V3fnbSOwY7B1xC4/L9od9KLqb+
+	LTwNeIhaJESubhp5emWHRvc/bk/DHygF/vCvfcRjnnoBbl0JB+XkVm4P6fPJbqvdda651lCc6Sk
+	lX0LL7AnF08WuBU3kBIhmWcflK9dMuT+Sa7qiuZZ9pmsP4Gfv1S5L9X8TMlMopvPcw49zQinFRQ
+	rEbh73s4KSTHG81pPrBunfTRBhx5k4OVI5dptP6TKvfWUp+HMjZiYGB2aTP95hQQZFBE7932b0/
+	r+jAh5rhG2uBmnKkvM+UYcyXZcLMygA4SRDOW08tJ3ot4LYmQuDUeCtQE/zG+NBfH5kSxiV9uxf
+	JbhYP/kU4TY4FP3p4gcIVYDVa/Oa6v/QxPz+tZSlFk1cZD4Jlti/k9wVu5Wixwk4GlFaDY2PxEl
+	62CAJNO1hIlJgM1+6mxQNoawkZ5Fz4AiwEJmQmJXuzhQdy7cymajoT1UqZ2WrlLjU/501q8heRr
+	pbLv9//TDuPwx9WySxPxikoEjMah/Gs1lKM9Qr43SFqhoBCmhp7QXHKozcCTppBtPgNtjR7ahqK
+	k5ywu3p89VL4wO9WaCpOK89JNYcx8T9iBpXGZph8Rho1iEN/4fUJEqqMy51d1tLCH6B5walWy/K
+	m9pM=
+X-Received: by 2002:a05:600c:3f14:b0:4bc:3acc:123e with SMTP id 5b1f17b1804b1-4bc3acc12c4mr155671235e9.2.1797336529761;
+        Tue, 15 Dec 2026 04:08:49 -0800 (PST)
+Received: from localhost.localdomain ([2a02:e0:5b02:1800:389a:990e:90c6:ae0e])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd88439372sm59243655e9.1.2026.12.15.04.08.48
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 15 Dec 2026 04:08:49 -0800 (PST)
+From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
+To: Sean Young <sean@mess.org>
 Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	=?iso-8859-1?Q?C=E9dric?= Bellegarde <cedric.bellegarde@adishatz.org>,
-	Kieran Bingham <kieran.bingham@ideasonboard.com>,
-	Naushir Patuck <naush@raspberrypi.com>,
-	Joonhoe Kim <26rote@gmail.com>, David Heidelberg <david@ixit.cz>,
-	linux-media@vger.kernel.org
-Subject: Re: [PATCH v2 1/6] media: v4l2-async: Always put the privacy-LED
- before subdev unregister
-Message-ID: <ayEs9Q53u5IAAlIZ@kekkonen.localdomain>
-References: <20261214224030.5039-1-johannes.goede@oss.qualcomm.com>
- <20261214224030.5039-2-johannes.goede@oss.qualcomm.com>
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] media: lirc: drop the lirc_dev reference in lirc_unregister()
+Date: Tue, 15 Dec 2026 15:08:45 +0300
+Message-ID: <20261215120845.56327-1-ahmetbilalyazicioglu@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -88,94 +99,57 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214224030.5039-2-johannes.goede@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Hans,
+lirc_register() initializes dev->lirc_dev and takes a reference on
+dev->dev, which is dropped by lirc_release_device(). However,
+lirc_unregister() calls cdev_device_del() without dropping the
+reference from device_initialize().
 
-Thanks for the set.
+This prevents both lirc_release_device() and rc_dev_release() from
+being called, leaking the rc_dev structure, raw event state, device
+names and the raw event thread's task_struct.
 
-On Mon, Dec 14, 2026 at 11:40:25PM +0100, Hans de Goede wrote:
-> The v4l2-async call v4l2_device_unregister_subdev() outside of
-> v4l2_async_unregister_subdev() in some error conditions and when
-> v4l2_async_nf_unregister() gets called.
-> 
-> Wrap v4l2_device_unregister_subdev() in a v4l2_async_unregister_subdev()
-> helper and move the v4l2_subdev_put_privacy_led(sd) call there to make
-> sure that the privacy-LED is always put.
-> 
-> Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-> ---
-> Changes in v2:
-> - This is a new patch in v2 of this patch-set
-> ---
->  drivers/media/v4l2-core/v4l2-async.c | 14 +++++++++-----
->  1 file changed, 9 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/media/v4l2-core/v4l2-async.c b/drivers/media/v4l2-core/v4l2-async.c
-> index 460bf3dbbb88..d58e8203f49f 100644
-> --- a/drivers/media/v4l2-core/v4l2-async.c
-> +++ b/drivers/media/v4l2-core/v4l2-async.c
-> @@ -338,6 +338,12 @@ static int v4l2_async_create_ancillary_links(struct v4l2_async_notifier *n,
->  #endif
->  }
->  
-> +static void v4l2_async_device_unregister_subdev(struct v4l2_subdev *sd)
-> +{
-> +	v4l2_subdev_put_privacy_led(sd);
+Restore the put_device() after cdev_device_del(), which was removed by
+commit 7e45d660e4d4. Open files keep the lirc device alive through the
+cdev, and lirc_open() holds a separate reference on dev->dev, so the
+device is not released prematurely.
 
-As it seems v4l2_subdev_put_privacy_led() might be called from multiple
-locations for the same sub-device due to being called from the same
-locations as v4l2_async_device_unregister_subdev() is, could you make it
-safe to call it multiple times as well by setting sd->privacy_led to NULL
-in v4l2_subdev_put_privacy_led()? On V4L2 side, I don't think there's more
-than one led_get() on a given privacy led in V4L2.
+I found the leak with kmemleak during repeated unbind/bind cycles of an
+RTL2832U USB stick (dvb_usb_rtl28xxu), using tests scripted with the
+help of Claude Code.
 
-> +	v4l2_device_unregister_subdev(sd);
-> +}
-> +
->  static int v4l2_async_match_notify(struct v4l2_async_notifier *notifier,
->  				   struct v4l2_device *v4l2_dev,
->  				   struct v4l2_subdev *sd,
-> @@ -395,7 +401,7 @@ static int v4l2_async_match_notify(struct v4l2_async_notifier *notifier,
->  
->  err_unregister_subdev:
->  	if (registered)
-> -		v4l2_device_unregister_subdev(sd);
-> +		v4l2_async_device_unregister_subdev(sd);
->  
->  	return ret;
->  }
-> @@ -474,7 +480,7 @@ static void v4l2_async_unbind_subdev_one(struct v4l2_async_notifier *notifier,
->  	list_move_tail(&asc->asc_entry, &notifier->waiting_list);
->  	if (list_is_singular(&asc->asc_subdev_entry)) {
->  		v4l2_async_nf_call_unbind(notifier, asc->sd, asc);
-> -		v4l2_device_unregister_subdev(asc->sd);
-> +		v4l2_async_device_unregister_subdev(asc->sd);
->  		asc->sd = NULL;
->  	}
->  	list_del(&asc->asc_subdev_entry);
-> @@ -887,8 +893,6 @@ void v4l2_async_unregister_subdev(struct v4l2_subdev *sd)
->  	if (!sd->async_list.next)
->  		return;
->  
-> -	v4l2_subdev_put_privacy_led(sd);
-> -
->  	mutex_lock(&list_lock);
->  
->  	__v4l2_async_nf_unregister(sd->subdev_notifier);
-> @@ -904,7 +908,7 @@ void v4l2_async_unregister_subdev(struct v4l2_subdev *sd)
->  			 * the sub-device may still well be registered.
->  			 * Unregister it now.
->  			 */
-> -			v4l2_device_unregister_subdev(sd);
-> +			v4l2_async_device_unregister_subdev(sd);
->  		} else {
->  			list_for_each_entry_safe(asc, asc_tmp, &sd->asc_list,
->  						 asc_subdev_entry)
+Tested on media-next with KASAN, kmemleak and kprobes. Before the
+fix, five unbind/bind cycles resulted in five calls to
+lirc_unregister() and rc_free_device(), but no calls to
+lirc_release_device(), rc_dev_release() or ir_raw_event_free().
+With the fix, all three release functions were called five times.
 
+Also tested unbinding with /dev/lirc0 held open and ir-ctl blocked
+in read(). The reader was woken with ENODEV, subsequent read() and
+ioctl() calls on the stale fd returned ENODEV, and the release
+occurred on close. No KASAN reports were observed.
+
+Fixes: 7e45d660e4d4 ("media: lirc: allow lirc device to be opened more than once")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
+---
+ drivers/media/rc/lirc_dev.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/media/rc/lirc_dev.c b/drivers/media/rc/lirc_dev.c
+index f7b8f1f66d9b..34f0dfec2ae1 100644
+--- a/drivers/media/rc/lirc_dev.c
++++ b/drivers/media/rc/lirc_dev.c
+@@ -790,6 +790,7 @@ void lirc_unregister(struct rc_dev *dev)
+ 
+ 	cdev_device_del(&dev->lirc_cdev, &dev->lirc_dev);
+ 	ida_free(&lirc_ida, MINOR(dev->lirc_dev.devt));
++	put_device(&dev->lirc_dev);
+ }
+ 
+ int __init lirc_dev_init(void)
 -- 
-Regards,
+2.56.0
 
-Sakari Ailus
