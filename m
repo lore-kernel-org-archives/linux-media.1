@@ -1,79 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797300785;
-	b=OKQiKcX7aS2qLL7kLY7Hu7u4Xbh+G7tbzucb77Zrk6a6R0ju4bWfx8gvw7vraUThyOGa
-	 hBbYZiC+jBG46lxwvHH34WFX/jv7+x5YIubOvAKXPuFWKoS3Qe9rHqMlro0zEYXmhOUr3
-	 7Ew8sALAsC3bT6kKPRqnBH4/IVNwyhc1bj6tr4qRzxsvW06xyiddw6B0yO3DuD9F2q82z
-	 mEG0Z0ToUXlfb1w8pYxpGnyzGmyEl45VWH1HGb9gg3IN4vU9Gb0D4gUxHbXXFj8ny3Jq9
-	 MK/qy5t1mR34HOcZXKt0MQhjxcqBjhT5xPvP87rICzfHsP5YuanB3cVRc3ka8mU7d+Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797300785;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5JajxhFR2T/WAyFqIinNLQZ7quy2v652D08zqsD+8fo=;
-	b=UeiqSIHyLa9HFU13twDUaXvxQGY4zl6x+p3IAjThNcjaQftxtOTj/2ph9DKdjknYpnPD
-	 LSJ80WZ+j9MN87UfMOeQPQn1+d+5ZXKbv18IjU2bfv69piA3T0TzF503sfAPiW+3rwY9I
-	 3PB13IKFLCcLTJoLKtQiQ2tYxqv7B+wB4bidF+fpyUyzo32DHyygGmasaBwBRggjU3ozi
-	 8W+bUnRF7XT/Is9R0NQ0mbWCZ5yPPEUGPrzTxb/3YPpbIx9epsHks+Ugxs9CymQW+1HmS
-	 yCyTetHHQVhTMjva2J0K6a38jXfBXEj9vmtHb4Gbil1USwhM+T+Uv5xO1gzT0pjwBaw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kb5srLGv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797301978;
+	b=gEadtTam5bsRjW6tS5C6wm2MbU9EaSyCdHIFsLPXB/XydF4RLZN3Tlr+dmN65twu+gP9
+	 JS3rKBoCpcpyYxKk/8+c2zN2B7KRZLatuD7w9jM684RsBkviUpR+P5DTJiL7EMcjjaJl/
+	 j2DhSgrLtFdTvG2M8VNDwmtsCT5fYPlEV4+w2vrEQqTVesF92Wu2ujWJP/C5YeqQ6+tQf
+	 6ajn+C3wfa7i5RxNS/kHCPS9ae8mKt5o3aZKw/8DuADqgDjyRmSvDaBVnxVzNEek3NM4e
+	 LZxiLdYcCrJEBPCcGFtHQSp//Q5QkGwsyd1p1gMgFQwZEkFWuPj8hWPb1hXvwldtldA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797301978;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=u7tylyQky4qZW2svZBL5cgR3U7DnAy11PlU/i6f/kQo=;
+	b=fmWFyBOHk8yJShMMGikrqtnmmh2FVJXhf2A+m4M4XiHCW++hLLR4snpFMdt9ltOovjba
+	 sTgcW1ODIF8v4Ac6ttdjI6PvB5EPa+J3ffvDtpTegA99bfrhol1LqVt6r2yurbWMBugde
+	 7avww9VWDYm4RLZ1m2GP4biDYxaVF+GjUFrei386vCa36dXYIaFbMyMUuhYfjEJt9Sza2
+	 uVACxEFuPQfYuoRIwvhRVqSBz1N+OkBPs+SGrpl7I/ebt81ZizRJe12ahf5O/liyWZSGB
+	 M5RlNbGGtjauQLhawrFezd+LiOaA9HRtiLAmnXhM+npgMPXrp6CY5+cQBxqm1awFaXg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsZoJ84w;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E2C1606A31D;
-	Tue, 15 Dec 2026 02:13:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD738606A31D;
+	Tue, 15 Dec 2026 02:32:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kb5srLGv
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797300785;
-	b=mvNTMvivlwjS87BewfccSdvbW5PT7aDRob2L4PHpgYVwHqT7x5WV2oPhFE/R6m4fiHeK
-	 U+XJmJdWzZSxUort5X+QARsGJBuN+wjw8N+SJZabmKdPWEcHU8vjNUZjEeeZ/xFZzO4Yy
-	 D4bZuGO8bNTUS5qHH5f26ETUCEeSR/cYO/sIYm4z9wv2CMc5ryqgQ/snNcw2Z72NMZyxC
-	 XrbwTv8kpMyoaYF8L5S5UI0y5Iuj5QZGDMgVchrvbJjXTfQ1u94Vzbqrhw39zBimSgHd0
-	 R74SfhDcuwCE7VD+FGdVl8MErUJ+nxI3EX6LWexQPJyahr2X74i3Mcf9KIZdE+xuDZg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797300785;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5JajxhFR2T/WAyFqIinNLQZ7quy2v652D08zqsD+8fo=;
-	b=jxIHj29JQqzlNlyaBT0euDTiGOQS5VJtkC449KPzz+OAhPxqpssGBz1ChUErs/g/1rkI
-	 4RIeM1pw/HA6+b86CvKLXrxSKyjAEFF1XdiYMS4lHoZNGUnwKnIGJJ33ie6EkMqBe10QI
-	 V9opqELj37VpQg59DFW4b9wZI+ArQhAfVpMXs4L6WD+KMDPBbkr+w7ZsSyc/gO6ftyhgW
-	 YUiTzRphEJVgU5sA6oPHebnODZPB/vQuiKs4eeC9Z1gizYX16t8Uw44eIDfMwKZJgFgqx
-	 orubXGfSU9mavD6YEGJfKcNZqJuO7RMoAHFUE6WtpN3R6lH2nBeNjEmOtJS+wQiTSaA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AAE9B1F00936;
-	Tue, 15 Dec 2026 02:13:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsZoJ84w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65FB71F01564;
+	Tue, 15 Dec 2026 02:32:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797300785;
-	bh=5JajxhFR2T/WAyFqIinNLQZ7quy2v652D08zqsD+8fo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Kb5srLGvDYZjICMOjmsVi7+77e+DFooz8N4VHTZEdIXOLCJwkxiIwRrhMkkWLmBSf
-	 iGGZWA72gWnLNSFO1Wani4uOzoTQUbDFPg3RdeZDC4UAoJJTG35O/SW0NkUSjcngeZ
-	 WLwDq0QEo/eZ5wzWcZJgxXa4D9by/ZR3/a55Bf4vGLJgoTWh3y/ojQrcDZpyb0Rnvr
-	 nnUKN0hMVnWlm0/czbQZ/GxZK5TNvR1P6OWV0jEzGjIY4BvUm9aN8J0cFrThlO7Bfv
-	 0dQ1bhqwKcOingV4Op2FoA0mrYlS9VavSDnO1Zf+CuQfPh6dHX5Ts7Ov/S0TgHjziI
-	 zkSQQotUPjaPw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 24D7053EF6;
-	Tue, 15 Dec 2026 02:13:04 +0000 (UTC)
-From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
-Date: Mon, 14 Dec 2026 20:13:04 -0600
-Subject: [PATCH] media: amphion: Limit the bytesperline requested by user
- space
+	s=k20260515; t=1797301978;
+	bh=u7tylyQky4qZW2svZBL5cgR3U7DnAy11PlU/i6f/kQo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=QsZoJ84wED0xUUdu12biXX0Tz/VMtfJlsJvh18UviQF+m1iWhyJ+lSToda8+OVGGQ
+	 +urcRdvhc1h31kQCplNgDSjy1+6GpPOPIZjaGIoetAnKlvrhwbq3zAOGKGtnUHavmd
+	 60nnIEZ7Qozu0myb7fDY+H9GxdOARmVn7ZPh643Or+abf9xVixeYZz+MFlIJNqVjPa
+	 ajmil7m2Gd1s6FoCCvx3HuNscPf7gFBb54kHemOnLG1mTLYyaueOuiunNlCd/Of6s1
+	 oC95cPZo6kSBBuRqtmq41h1wvn9GL2vEzUHWW6kmvrLVJxfixueuhzYLv3UOBXQHV/
+	 P8JkYN0+2AGuA==
+Message-ID: <4b8b7544-7dc1-4b4e-95c4-f42574293ab1@kernel.org>
+Date: Tue, 15 Dec 2026 03:32:48 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,99 +51,93 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-kbug-l2267-v1-1-88d59aabb8f1@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAC+iIGsC/yXMQQ5AMBBA0avIrDXRQYmriAU1GARpVSTi7orlW
- /x/gSXDZKEILjB0sOV18ZBhAHqol54Et96AESqJMhFT43oxI6pMxHUb6TxL81gr8MFmqOPzm5X
- Vb+uakfT+HuC+HwPh3ERuAAAA
-X-Change-ID: 20261214-kbug-l2267-3ad0c87583c6
-To: Ming Qian <ming.qian@nxp.com>, Zhou Peng <eagle.zhou@nxp.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Hans Verkuil <hverkuil@kernel.org>, Shijie Qin <shijie.qin@nxp.com>, 
- linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Zijie Zhao <zzjas98@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797300784; l=2556;
- i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
- bh=KmrX8WSQ3oV1gUyWiENbFTLvIM1/deZMfxdj6GitWTA=;
- b=sOObariiC7wa+MqMJWeI7aRfOYCVtFhg5kdXBEorgbNpvk1srTMhjtWRlrDYrU99XsuBKjUdW
- uro/Vvu5yRBA4GMca3s/SUTe05x5nHYfSh0LVzQSeQ5fzpwBsmu0Owa
-X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
- pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
-X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
- auth_id=1816
-X-Original-From: Zijie Zhao <zzjas98@gmail.com>
-Reply-To: zzjas98@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/7] dt-bindings: media: Add the MediaTek MT6983 video
+ decoder engines
+To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Sumit Semwal <sumits@kernel.org>, =?UTF-8?Q?Christian_K=C3=B6nig?=
+ <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>,
+ Tiffany Lin <tiffany.lin@mediatek.com>,
+ Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
+ Yunfei Dong <yunfei.dong@mediatek.com>
+Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, dri-devel@lists.freedesktop.org,
+ linaro-mm-sig@lists.linaro.org, phone-devel@vger.kernel.org
+References: <20261213-aries-vcp-v1-0-29d691be3039@yahoo.com>
+ <20261213-aries-vcp-v1-2-29d691be3039@yahoo.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261213-aries-vcp-v1-2-29d691be3039@yahoo.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-From: Zijie Zhao <zzjas98@gmail.com>
+On 13/12/2026 09:35, Venkat Yadlapati wrote:
+> +    else:
+> +      properties:
+> +        reg:
+> +          minItems: 2
+> +        reg-names:
+> +          minItems: 2
+> +        clocks:
+> +          items:
+> +            - description: Decoder clock
+> +            - description: Latency subsystem clock
+> +            - description: Latency engine clock
+> +        iommus:
+> +          maxItems: 9
+> +
+> +additionalProperties: false
+> 
 
-vpu_calc_fmt_bytesperline() takes bytesperline from user space without
-an upper limit, and the plane size helpers multiply it by the height in
-u32. A large value makes the product wrap, so sizeimage and the vb2
-buffers end up much smaller than the stride implies, while the encoder
-still passes that stride to the firmware as src_stride.
-
-Limit bytesperline to 64K, which is well above what the largest
-supported width needs and keeps the plane sizes within u32.
-
-Found by a static analysis tool.
-
-Fixes: 3cd084519c6f ("media: amphion: add vpu v4l2 m2m support")
-Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
----
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
-
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/media/platform/amphion/vpu_v4l2.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/media/platform/amphion/vpu_v4l2.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/media/platform/amphion/vpu_v4l2.c b/drivers/media/platform/amphion/vpu_v4l2.c
-index 7cccc994fc50..2fb462a0b685 100644
---- a/drivers/media/platform/amphion/vpu_v4l2.c
-+++ b/drivers/media/platform/amphion/vpu_v4l2.c
-@@ -24,6 +24,9 @@
- #include "vpu_msgs.h"
- #include "vpu_helpers.h"
- 
-+/* Keeps the plane size calculation within u32 for all supported heights */
-+#define VPU_MAX_BYTESPERLINE	SZ_64K
-+
- static char *vpu_type_name(u32 type)
- {
- 	return V4L2_TYPE_IS_OUTPUT(type) ? "output" : "capture";
-@@ -172,7 +175,8 @@ static int vpu_calc_fmt_bytesperline(struct v4l2_format *f, struct vpu_format *f
- 	}
- 	if (pixmp->num_planes == fmt->comp_planes) {
- 		for (i = 0; i < fmt->comp_planes; i++)
--			fmt->bytesperline[i] = pixmp->plane_fmt[i].bytesperline;
-+			fmt->bytesperline[i] = min(pixmp->plane_fmt[i].bytesperline,
-+						   VPU_MAX_BYTESPERLINE);
- 		return 0;
- 	}
- 	if (pixmp->num_planes > 1)
-@@ -182,7 +186,8 @@ static int vpu_calc_fmt_bytesperline(struct v4l2_format *f, struct vpu_format *f
- 	 * so the bytesperline of luma and chroma should be same
- 	 */
- 	for (i = 0; i < fmt->comp_planes; i++)
--		fmt->bytesperline[i] = pixmp->plane_fmt[0].bytesperline;
-+		fmt->bytesperline[i] = min(pixmp->plane_fmt[0].bytesperline,
-+					   VPU_MAX_BYTESPERLINE);
- 
- 	return 0;
- }
-
----
-base-commit: 8fd1cd28e9f96e85d2381a046ba2519dbd46c606
-change-id: 20261214-kbug-l2267-3ad0c87583c6
+How did you validate this binding without an example?
 
 Best regards,
---  
-Zijie Zhao <zzjas98@gmail.com>
-
-
+Krzysztof
