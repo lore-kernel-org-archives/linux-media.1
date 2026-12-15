@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797345439;
-	b=TtVHRwD+9JXkXE6ekZ99ylsxyiFD9z3qhR/B/DJTqpZgffMpOfb3tHfcNxx1aPvY0kaj
-	 IMvZFUXdTIo1xTg8HMo+jexUtMJXRBy50a7fYukjnccTxlBIIXAGB4GhDrMsxlMe1TUOl
-	 GwR7htNckAHCaZ4D9R/FmiEF2yikoIuGMKx3y/NfeJz5R2qfgUX9na2izfIJCANATiqPO
-	 fUV1chuvX9CT1vaNb/YrVEaO1Th9Hsy3HIU0V9UFrWPdzCLcOMZ/1Wt0xocNbzJCSb2Fx
-	 9ryFQbeiTAxgs3y6zyNeTPhcuQnMi/RFxg98TWiIWjL3qEKM2CbPPM8KucbZiOBV4Sw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345439;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-ZohoMailClient;
-	bh=gc3s7DyH+yRmzmcy1z1pNinIP1p98W8YG5mZ38vXJmc=;
-	b=2tNzPA7dIoBQpRJTKOECyGbxunuqQ2p3tcovWE4Idu6Rddf16hOBULaots9n9tYSt6qH
-	 JlDix49HSVW/a8kmdFEA2Od4anqvuU1udzsIRQ/QrYnhE9wdZJFn4Xej62o7hJtEzqeBc
-	 mZmrM4niZrtfDnqH09KjknEYMZXZENuIntxGrY5oAfPjEnXeRqlvi90leWOqfbVlNUrOQ
-	 Fs01dT0f7i2VoVrcfEhKgBJj0sb5NjAcI0JoLAUgD2eNuYWpvaJYS4KaP4kbEsC7W6st2
-	 NbiXx+0HCm8lPHqr7i8iX4YOgW9HuzoANH3d/EgxkEOmwhojMt7xCYnkPbogMXuL7UA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b="g3Se/+4T";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.97
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797345928;
+	b=iiOOuql26Tg7qoHCy6ls5n2reaGbVS01UpPMUVsPskny0itUrwtfUBEgpx22idlzhlZe
+	 NjP0qqp0c/3sAdPiP17vOhC81qBufp2h+G26CXR2CyVk3ncxfy8Poej+t96NejmNO70JT
+	 OQAsSwvulAEnO+4aBeMfNpjqcW3vrkmceMOOEdoDrRk3uvmQcItcI0AzRe7qMjbcoerJ0
+	 L/EVCCJYlIbVpGGPYU2y9bGW2JvOzz13cf1Q+P7j9tcmwIR5TjGhhFtYV2ob/Yp96ASxZ
+	 jSfS1L6iSOxN7tlQT4z3bCMBqqHHUF42rir3c7cyyuF5Vn1xMUAzKYcd9zxWHvbBemA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345928;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=xRQcIrJ9/qrN+ubHSPqfEG6nlKRS4j4iaGC0hd+GnsU=;
+	b=dWqw5JMrip1BKG7Bkz8YpOfx/Ql8y/JkOm5BGAi+ZkbnzzPaHxPlTkjczfxlHUF5zNjq
+	 s7AyX0Xdah9FumVW/2ILUtvT/2/FR8ATA80TaEXEHM7WLPiOzlTykt+mOaRBLMJ+EnLT/
+	 P5RUknWp+Q5LdIQiOTNT2l7EZHkILmuXzXlijuTaMgi6531Zo7OWBKUj2MkoJuUK3bnvc
+	 LST+l3fy+43MfmMDJjcP+E5YE7keq37HcjIa7shDXzksRliXUJh6f+L3r1g4DeBgCjPpu
+	 9TuU5EmHOq/aGbHD1sYpRO83trql0RgJsOrUHGlguBuK79lPDsRti17oMsluIR4X4QA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxsw.ie;
+	spf=pass smtp.mailfrom=nxsw.ie;
+	dkim=pass header.d=nxsw.ie header.i=@nxsw.ie header.a=rsa-sha256 header.s=protonmail2 header.b="TjODeWL/";
+	arc=none smtp.remote-ip=185.70.43.97
+Received: from mail-4397.protonmail.ch (mail-4397.protonmail.ch [185.70.43.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3699F606A683;
-	Tue, 15 Dec 2026 14:37:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3699F606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D531D606A31D;
+	Tue, 15 Dec 2026 14:45:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D531D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nxsw.ie
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxsw.ie
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=g3Se/+4T
-ARC-Seal: i=1; a=rsa-sha256; t=1797345407; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=j+Bmqth9xNR9XpBXLcyboknXWXpSU+zQ+9+JKeZ5Y8HG48kNnM9L1JMufRjdq01gYPPFLDVctZwZ6x5T3yUJ15dY8ojDp3BbT5gVOqeUVTpGAhkNZEPHx/jE/NxWmXEg2gTjr3VV+Fhx6jsmmqYiPTXn6fOQs5GoVk6TH+OKU6A=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797345407; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=gc3s7DyH+yRmzmcy1z1pNinIP1p98W8YG5mZ38vXJmc=; 
-	b=HSca5epPO3gKQQkgX0wJI036iOrxhmpvbNQcdE60fp1aniNeDHI5/aBWAhgTqWHV3GXXpzUxdq8bZsWx+IXJmEhdkClDQk/dCbOf2ax/U2nfeK8Vm66GXnWiNGoHbC9ciXm8lE5OraTya3+wt4NCr+QoCOlWXpL/74/9vFZb4uQ=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=michael.riesch@collabora.com;
-	dmarc=pass header.from=<michael.riesch@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=g3Se/+4T4ylkQ7vkFVmeHHE1IwDIfgvbKiDf+aITt8MJteIBPO6RQZdITKnabmhEi8vQ2KXyXucnpiqVPhegfHnitKnHVbmLCQMeUeZyTvGMJ3tmdXwO7jyfoRdDvZY8m8R+zceVN/XsbsAKnVr2VYbOwYgaFXJTgJDuX3ctLoc=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=gc3s7DyH+yRmzmcy1z1pNinIP1p98W8YG5mZ38vXJmc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797345403848619.6695153806319;
-	Tue, 15 Dec 2026 06:36:43 -0800 (PST)
-From: Michael Riesch <michael.riesch@collabora.com>
-Date: Tue, 15 Dec 2026 15:36:31 +0100
-Subject: [PATCH] media: rockchip: rkcif: fix yuv422 packed capture support
- for rk3588
+	dkim=pass (2048-bit key, unprotected) header.d=nxsw.ie header.i=@nxsw.ie header.a=rsa-sha256 header.s=protonmail2 header.b=TjODeWL/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxsw.ie;
+	s=protonmail2; t=1797345912; x=1797605112;
+	bh=xRQcIrJ9/qrN+ubHSPqfEG6nlKRS4j4iaGC0hd+GnsU=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=TjODeWL/E61kZQHL7/QB0fcnIFQS8Ak/jPLVo9gcdnKc8/ZUJiR2RHuwuLbgDZZqa
+	 z5XUm2JRXZA8A5kd37KKyU6TEWJw6uHTjw+sE7tRZPDrPF95M3GdQyaxYZrYnOmwS+
+	 V0+3SJfs9S2QWgTZdynQIPqBsh9wLCWZ1gJ1hvQam6kBMNnf9ZX8iCaotYSN+DcP2Z
+	 XCTjJPWeNQwS8tZsdulj7f8LL6oT/j6LXaPpLkTqlBeGroI/ivK+YDmH8gGLzgKGCE
+	 rqze4UzwvsJXaL+uWMppppugWgn7a2GL4PZ0qzrKhn6UvEAaeus6yf8wjY6mQlFRoL
+	 v27HPDZk1+AAg==
+Date: Tue, 15 Dec 2026 14:45:03 +0000
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Sakari Ailus <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Todor Tomov <todor.too@gmail.com>, Jacopo Mondi <jacopo@jmondi.org>, Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+From: Bryan O'Donoghue <bod.linux@nxsw.ie>
+Cc: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>, linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 3/3] arm64: dts: qcom: sdm845-db845c-navigation-mezzanine: add the OV7251 camera
+Message-ID: <e800fea5-1353-44c0-a48b-22d8a5ce70ae@nxsw.ie>
+In-Reply-To: <20261215-ov7251-fixes-v1-3-b7811cf701f2@oss.qualcomm.com>
+References: <20261215-ov7251-fixes-v1-0-b7811cf701f2@oss.qualcomm.com> <20261215-ov7251-fixes-v1-3-b7811cf701f2@oss.qualcomm.com>
+Feedback-ID: 136405006:user:proton
+X-Pm-Message-ID: 124ac88a18f247c41ae69df94d72358212d1aa35
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -61,161 +64,85 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-rkcif-yuv422-v1-1-412b92463e8f@collabora.com>
-X-B4-Tracking: v=1; b=H4sIAG9QIWsC/yXMQQ5AMBBA0avIrDXRSVm4ilhQMwwJ0tIQcXfF8
- i3+v8CTE/JQJhc4CuJlmSN0moAdmrknJV00YIaFRp0rN1lhde7BICq2GbPhzrR5AzFZHbEc366
- qf/u9Hclu7wPu+wEfQo7AcAAAAA==
-X-Change-ID: 20261215-rkcif-yuv422-fc0ff4fd4b5a
-To: Gerald Loacker <gerald.loacker@wolfvision.net>, 
- "Alex A. Mihaylov" <minimumlaw@rambler.ru>, 
- Mehdi Djait <mehdi.djait@linux.intel.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, 
- Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: Collabora Kernel Team <kernel@collabora.com>, 
- linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@kernel.org, Michael Riesch <michael.riesch@collabora.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797345398; l=4465;
- i=michael.riesch@collabora.com; s=20260428; h=from:subject:message-id;
- bh=ZeJY8ENeXAP8mZ8IiBTlY1GrU6LFon5SvsruOK/CcHg=;
- b=86qOABdjqcLHdwClsFn7CC0Knrky9VFnHXOUCIQW8PBW+ZgYPpPR9t2ESRx6WOrQgs7L9F4nN
- y6JZi2CKrDKB/LUfjBWTEtpQ5Cv4UA3XSBw3AUAP4MqRQhjm1dqdHB5
-X-Developer-Key: i=michael.riesch@collabora.com; a=ed25519;
- pk=tAbmpPTE1MELYweXqqDU40fa18uCO6s32GJL/RzyW2Y=
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Gerald Loacker <gerald.loacker@wolfvision.net>
+On 15/12/2026 14:01, Dmitry Baryshkov wrote:
+> The navigation mezzanine on Qualcomm RB3 has an OV7251 tracking camera,
+> connected to CCI I2C bus 1 and to CSIPHY3 with a single data lane.
+> Commit 80b47f14d543 ("arm64: dts: qcom:
+> sdm845-db845c-navigation-mezzanine: remove disabled ov7251 camera") has
+> dropped the description for the camera because it wasn't complete (it
+> lacked CSIPHY connection).
+>=20
+> Describe the camera and its link to CSIPHY3.
+>=20
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
+>   .../qcom/sdm845-db845c-navigation-mezzanine.dtso   | 40 +++++++++++++++=
++++++++
+>   1 file changed, 40 insertions(+)
+>=20
+> diff --git a/arch/arm64/boot/dts/qcom/sdm845-db845c-navigation-mezzanine.=
+dtso b/arch/arm64/boot/dts/qcom/sdm845-db845c-navigation-mezzanine.dtso
+> index 678a17c805f7..76d8d1ced3ec 100644
+> --- a/arch/arm64/boot/dts/qcom/sdm845-db845c-navigation-mezzanine.dtso
+> +++ b/arch/arm64/boot/dts/qcom/sdm845-db845c-navigation-mezzanine.dtso
+> @@ -27,6 +27,15 @@ csiphy0_ep: endpoint {
+>   =09=09=09=09remote-endpoint =3D <&ov8856_ep>;
+>   =09=09=09};
+>   =09=09};
+> +
+> +=09=09port@3 {
+> +=09=09=09reg =3D <3>;
+> +
+> +=09=09=09csiphy3_ep: endpoint {
+> +=09=09=09=09data-lanes =3D <0>;
+> +=09=09=09=09remote-endpoint =3D <&ov7251_ep>;
+> +=09=09=09};
+> +=09=09};
+>   =09};
+>   };
+>=20
+> @@ -74,3 +83,34 @@ ov8856_ep: endpoint {
+>   =09=09};
+>   =09};
+>   };
+> +
+> +&cci_i2c1 {
+> +=09#address-cells =3D <1>;
+> +=09#size-cells =3D <0>;
+> +
+> +=09camera@60 {
+> +=09=09compatible =3D "ovti,ov7251";
+> +=09=09reg =3D <0x60>;
+> +
+> +=09=09/* CAM3_RST_N */
+> +=09=09enable-gpios =3D <&tlmm 21 GPIO_ACTIVE_HIGH>;
+> +=09=09pinctrl-names =3D "default";
+> +=09=09pinctrl-0 =3D <&cam3_default>;
+> +
+> +=09=09clocks =3D <&clock_camcc CAM_CC_MCLK3_CLK>;
+> +=09=09clock-names =3D "xclk";
+> +=09=09assigned-clocks =3D <&clock_camcc CAM_CC_MCLK3_CLK>;
+> +=09=09assigned-clock-rates =3D <24000000>;
+> +
+> +=09=09vdddo-supply =3D <&vreg_lvs1a_1p8>;
+> +=09=09vdda-supply =3D <&cam3_avdd_2v8>;
+> +
+> +=09=09port {
+> +=09=09=09ov7251_ep: endpoint {
+> +=09=09=09=09data-lanes =3D <1>;
+> +=09=09=09=09link-frequencies =3D /bits/ 64 <240000000>;
+> +=09=09=09=09remote-endpoint =3D <&csiphy3_ep>;
+> +=09=09=09};
+> +=09=09};
+> +=09};
+> +};
+>=20
+> --
+> 2.47.3
 
-All the YUV422 packed formats (YUYV/UYVY/YVYU/VYUY) are incorrectly mapped
-to RKCIF_MIPI_TYPE_RAW8, resulting in corrupted data.
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
 
-Introduce a YUV422 packet type and an enum that represents the order of the
-components, and fix the definition of the MIPI capture formats. The YUV
-input order is known to be UYVY as per MIPI CSI-2 standard (data type
-0x1E). Then, implement the correct CTRL0 register content generation for
-the RK3588.
-
-Fixes: 2175323fdf82 ("media: rockchip: rkcif: add support for rk3588 vicap mipi capture")
-Cc: stable@kernel.org
-Signed-off-by: Gerald Loacker <gerald.loacker@wolfvision.net>
-[cleaned up for submission]
-Signed-off-by: Michael Riesch <michael.riesch@collabora.com>
----
-Tested on a custom RK3588 board with a Lontium LT6911GXD DP-to-CSI2 bridge
-as companion chip.
----
- .../platform/rockchip/rkcif/rkcif-capture-mipi.c     | 20 ++++++++++++++++----
- drivers/media/platform/rockchip/rkcif/rkcif-common.h |  9 +++++++++
- 2 files changed, 25 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
-index 4e172366f258..e7ca56bc99b1 100644
---- a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
-+++ b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
-@@ -40,6 +40,8 @@
- 
- #define RK3588_MIPI_CTRL0_DMA_EN      BIT(28)
- #define RK3588_MIPI_CTRL0_HIGH_ALIGN  BIT(27)
-+#define RK3588_MIPI_CTRL0_YUV_OUT(o)  ((o) << 18)
-+#define RK3588_MIPI_CTRL0_YUV_IN(o)   ((o) << 16)
- #define RK3588_MIPI_CTRL0_WRDDR(type) ((type) << 5)
- #define RK3588_MIPI_CTRL0_CROP_EN     BIT(4)
- #define RK3588_MIPI_CTRL0_PARSE(type) ((type) << 1)
-@@ -62,7 +64,8 @@ static const struct rkcif_output_fmt mipi_out_fmts[] = {
- 		.cplanes = 1,
- 		.mipi = {
- 			.dt = MIPI_CSI2_DT_YUV422_8B,
--			.type = RKCIF_MIPI_TYPE_RAW8,
-+			.type = RKCIF_MIPI_TYPE_YUV422_PACKET,
-+			.yuv_order = RKCIF_YUV_ORDER_YUYV,
- 		},
- 	},
- 	{
-@@ -72,7 +75,8 @@ static const struct rkcif_output_fmt mipi_out_fmts[] = {
- 		.cplanes = 1,
- 		.mipi = {
- 			.dt = MIPI_CSI2_DT_YUV422_8B,
--			.type = RKCIF_MIPI_TYPE_RAW8,
-+			.type = RKCIF_MIPI_TYPE_YUV422_PACKET,
-+			.yuv_order = RKCIF_YUV_ORDER_UYVY,
- 		},
- 	},
- 	{
-@@ -82,7 +86,8 @@ static const struct rkcif_output_fmt mipi_out_fmts[] = {
- 		.cplanes = 1,
- 		.mipi = {
- 			.dt = MIPI_CSI2_DT_YUV422_8B,
--			.type = RKCIF_MIPI_TYPE_RAW8,
-+			.type = RKCIF_MIPI_TYPE_YUV422_PACKET,
-+			.yuv_order = RKCIF_YUV_ORDER_YVYU,
- 		},
- 	},
- 	{
-@@ -92,7 +97,8 @@ static const struct rkcif_output_fmt mipi_out_fmts[] = {
- 		.cplanes = 1,
- 		.mipi = {
- 			.dt = MIPI_CSI2_DT_YUV422_8B,
--			.type = RKCIF_MIPI_TYPE_RAW8,
-+			.type = RKCIF_MIPI_TYPE_YUV422_PACKET,
-+			.yuv_order = RKCIF_YUV_ORDER_VYUY,
- 		},
- 	},
- 	{
-@@ -691,6 +697,12 @@ rkcif_rk3588_mipi_ctrl0(struct rkcif_stream *stream,
- 	case RKCIF_MIPI_TYPE_YUV400:
- 		ctrl0 |= RK3588_MIPI_CTRL0_WRDDR(0x3);
- 		break;
-+	case RKCIF_MIPI_TYPE_YUV422_PACKET:
-+		ctrl0 |= RK3588_MIPI_CTRL0_PARSE(0x4);
-+		ctrl0 |= RK3588_MIPI_CTRL0_WRDDR(0x2);
-+		ctrl0 |= RK3588_MIPI_CTRL0_YUV_IN(RKCIF_YUV_ORDER_UYVY);
-+		ctrl0 |= RK3588_MIPI_CTRL0_YUV_OUT(active_out_fmt->mipi.yuv_order);
-+		break;
- 	default:
- 		break;
- 	}
-diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-common.h b/drivers/media/platform/rockchip/rkcif/rkcif-common.h
-index 08a213438d34..a5156f77f3a9 100644
---- a/drivers/media/platform/rockchip/rkcif/rkcif-common.h
-+++ b/drivers/media/platform/rockchip/rkcif/rkcif-common.h
-@@ -80,10 +80,18 @@ enum rkcif_mipi_format_type {
- 	RKCIF_MIPI_TYPE_RAW12,
- 	RKCIF_MIPI_TYPE_RGB888,
- 	RKCIF_MIPI_TYPE_YUV422SP,
-+	RKCIF_MIPI_TYPE_YUV422_PACKET,
- 	RKCIF_MIPI_TYPE_YUV420SP,
- 	RKCIF_MIPI_TYPE_YUV400,
- };
- 
-+enum rkcif_yuv_order {
-+	RKCIF_YUV_ORDER_UYVY = 0,
-+	RKCIF_YUV_ORDER_VYUY = 1,
-+	RKCIF_YUV_ORDER_YUYV = 2,
-+	RKCIF_YUV_ORDER_YVYU = 3,
-+};
-+
- struct rkcif_buffer {
- 	struct vb2_v4l2_buffer vb;
- 	struct list_head queue;
-@@ -126,6 +134,7 @@ struct rkcif_output_fmt {
- 			u8 dt;
- 			bool compact;
- 			enum rkcif_mipi_format_type type;
-+			enum rkcif_yuv_order yuv_order;
- 		} mipi;
- 	};
- };
-
----
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
-base-tree: https://gitlab.freedesktop.org/linux-media/media-committers.git next
-change-id: 20261215-rkcif-yuv422-fc0ff4fd4b5a
-
-Best regards,
---  
-Michael Riesch <michael.riesch@collabora.com>
 
