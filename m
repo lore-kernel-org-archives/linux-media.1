@@ -1,75 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797357093;
-	b=wKxpgweSLbEQd1+ZHTrI5VEwvgLH0fmX4rLQLt5v0LTyGSVzVaeewAnUM69eCmkKKvHz
-	 I5+3o9aZMP0m+u1eZ056twyJmrn/0mRFGP2qRLoV8G7EamT+iUT4HamyAMO8DvJciiJ1O
-	 FbzoqzaQacSri3ev5/rTw7MD/XtUswHuFc4IPGuyqqgGyFxW9UPnHEr9S8GwXUwFVirbK
-	 obJ+IS0btkPFSC41hDGGk8OzAid4HQZ+r3JH7JN6PGqPyqb7Ebg9R+lpmSRDfefVWxvmv
-	 jlLdUAOV/EJRuX3v9K88ehuT4eCyayopWBcf05IOw0U+4AtMZeZHMUn5AhLk5l6b/eQ==
+	t=1797358163;
+	b=zudgFv4ubbq75PlLzhgxWPWNq+MhdJsc3X4i65WiWxcQXYf5aAFt4M/WG30+lwT7TvMs
+	 FXKs0xL9tBjsBFcZIZWRlBT/0sWYpIHdyXT5WdoAnxLZtesSjTE7WT2Z/7miy2NmdmUwf
+	 81l1aElQ13I6ueRQiMdHHHxPqpemtxouQauNXMP8e/FFXEO19C1Uknimek/E4WslAgTbP
+	 Oa9h2ngdpNd+7DN+bvHdnlhzrreOCD7x7Lm0vU9XlOfdleOEXVlKh8J8JCc+JZCvrB0UI
+	 LMrhNFae98KX9jAxE9gnwqDrdRUi6htau4cSUckvRXBVRl/WKep8J78f6DzD0g38syw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797357093;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=3Luz4i0qiDRDiNvs7k5WMyz+c6IddIguYwb9uIWGPJw=;
-	b=NKySeOyxqLDviFTHRFD4E30REOf9ePeh8xxCTE9KaZPBvMzwRcgstvZTKGNoVtKOsrFI
-	 9sn0U7kxY9QYKEHOFjz99Z7vCm7bUR++n9sEvPX3mTsZgKQ2swXNqPSiS8q9i9IeIG2Lc
-	 hhCKT54XeSHCTlOOlgA4K5ptFyEqPiKiP0ImVpN7Q11UZR/7u8SlVKlvn1ydTMKHS6GWK
-	 7o7OnLFgRWWcxwaZLeGjbnTqYmDPLJ5sIXXdOhYb8nebJL9ayI4UGn2UcHA8o9qc59w14
-	 /PmnrcTC4ShCz29fFeh1+aoYNkags4sXxR/Nryfo6xaSgDVc5XWK3ylz7aS3Zuy0f3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358163;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=bfyF2qYg6Xi7SZrc6peuIAn/h7/o1iTlAXD0m4mHbeI=;
+	b=BiLX/qQUCttxW3yIMslkAXeGTiLxGJMNhHBGDLYrVqZzFzBFo2P7qXB8HxmQb7Ook2ht
+	 9wV4PWlUIWXpzimdD9cXhsfQyKnJ5KUIPH+9xsNRH+KS0PXtcrWr5tuN7ARrBXv7D+pKU
+	 IcIZMv669vOvhX6nygAYSSAJx/hZUnNeZIVb/80ZgWVzxrs2EF5LWqj/gMRNy3LWUYAZV
+	 MtuBDcvuuWU6VdhU3oUlIS1e9J18cW9ZZYOXIyBaxSI3khlaXAFGt90QLCy2Bn2vsDmBm
+	 49zxML5VH3NwMjZMNlxxuW31hICiB31CzAS1V5yG7gInvYQ4m2ff8UJhJ8TW/aCp67A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=SvSymLEx;
-	arc=none smtp.remote-ip=212.227.17.12
-Received: from mout.web.de (mout.web.de [212.227.17.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="h+J3le/i";
+	arc=none smtp.remote-ip=209.85.128.177
+Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF7AD606A321
-	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 17:51:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF7AD606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E00B606A31D
+	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 18:09:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E00B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=SvSymLEx
-DKIM2-Signature:  i=1; m=1; t=1797357091;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
- d=web.de;
- s=s29768273:rsa-sha256:nJkJISTy4vNzt0CaluSbGLQEGo5h
-   v6kVTn52jOJldAfQpusNRXrhwhpZ1WNshPapEvmfd06QSafY1csR5KT99D27afj2arvrSna1ua/
-   kbcqpyfA0PFAVES1tPFo5VdZdxxjik1wtppx5CPv/7GSR1+cf6+U/mwn/hJKW3rP/BuoXT+yuBX
-   OOU6NGfn9HYU4hf/DZKXspkL/GlcMgyFP+5E/B5ETDDY4ffw0m3eiyELvMNJJnLgSPMq8F10SmD
-   2Yr5WCyMkajm7tRpgEg5KjF9Q9+VTMYkmYje8Rl+EVClU+h5NlgiPISo/mTugqO9L0JV/GMi4Wc
-   MqwOoWaQDKayUg==;
-Message-Instance:  m=1;
- h=sha256:
-   aUuHSKbrp3LJZBDGuZe5kCIyur+AibdI3yA10W2tyeg=:
-   QEZ+yYTWqUS0k6GSHGhQ6WmjfBj4uunPZjctAqHBCLM=,
-  sha512:
-   6qJVkkq1f13mI9BsChYu+xQQx9S4KLuKYtQuMHeJPA2KB9+lOZ0XlXpaCTQP4+bl+5yFQ1R5bZv/4gzDjHZ5dQ==:
-   mWpRWFw5PcekY1T6LmoUvExaSp3Qy7EU/H8DHKMlXU0j2atmeo7thUkoy83m9ylYsW2chvU+p1ahwUngQnm7tg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1797357079; x=1797961879; i=markus.elfring@web.de;
-	bh=3Luz4i0qiDRDiNvs7k5WMyz+c6IddIguYwb9uIWGPJw=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=SvSymLExz2GBU8GDEO6BsAzh8RfcG2lDwdqJOU+s07/XOhNPqo+/XjxLk+6e9oXK
-	 mrNp3U9sTipq4MNmNcMeNY8I0ytHggHBOsfO+FwKCUfbzG02IzLEOxewGeSk8m4wt
-	 ne4koQKdDnotByKh064Ol0foQ4sfbwjfZEZdpPqUhHV/EbpVztoJwmPKfq5tMFazf
-	 2zes4VJgihHX0URix8N2BmThKDOZ7TIzvRZeuI/Vv7WYHxazcKNCOaYM3Rdg48gWw
-	 t/V/+/naCcGCBtO01bqKrp9M4+5MOrkgLpRlBHGkNTqsjAy+x0Vms/mr6WrrxHS+O
-	 0Ss9hWNiieX+q6bX1g==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb105
- [213.165.67.124]) with ESMTPSA (Nemesis) id 1Mo6Nt-1yAsMn3UM7-00j5lg; Tue, 15
- Dec 2026 18:51:18 +0100
-Message-ID: <343e8f3d-3cf4-40ed-865c-7d74bb12af76@web.de>
-Date: Tue, 15 Dec 2026 18:51:15 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h+J3le/i
+Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b76a7ecf59so12061607b3.2
+        for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 10:09:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797358162; x=1797962962; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=bfyF2qYg6Xi7SZrc6peuIAn/h7/o1iTlAXD0m4mHbeI=;
+        b=h+J3le/iO8wT/iFjd4GgcsyFstyy5BOU91Zp487ZkLYfl5Dl9xkf5XwkFVViJo3LfL
+         wR4raD11ccOSJKVIcbO56lqYOG7aWXtpLQ7ukNCY/wmaHNnS2X3lyeEyXaAUFEdZinAF
+         rARb2jEjSLh9xYevQi1FxOJN1QI6EDbGcqRn2BbqFyi0nnd/BX3MGswtz6bbEZrQPKvL
+         JAxQwYc8njdOsDwv75ZeNppWH+c/A0jOfRvJUKCUfnTBbAyMIN2Pe6GBjjGb4NALS9dY
+         pBcK5pkOq5D6MMlQvp4lw4STsCaPpm2mkiSmGCDfL5BU26R6cAVqdEbLOz5TS3sJ8XlR
+         +V2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797358162; x=1797962962;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=bfyF2qYg6Xi7SZrc6peuIAn/h7/o1iTlAXD0m4mHbeI=;
+        b=F6wrlanhEWV4NQdTaDFzp16g5djsHvWZSDhFGhj4jwA8d6PMkMEdL7hnz7uEfBTbtN
+         dtCaMoE1wz329VRUdptVFhtuwsANANDwecgYjemKAjIYcBzfGKkvou5enMXwXLUF1jaO
+         Mgi6MXoNHHo9LOdg0Hq/IbQlL+EwN1my1Im9VrUlkEiftVxbpmMta7Fu8grcGtAUIEGK
+         bUdx4I8b+nev3F3nbBob5YlBov/GKkFGxbFjAEVuNoEltpuvIfk+CVJ28RjppXgY1RI3
+         dUkSg+Teqzi0rpb3iQivIuvFwMJU/jehSIauznM+OU7yFwZlAQOqduD+Bn07p+mEYrom
+         //bQ==
+X-Forwarded-Encrypted: i=1; AL+hErH1UEynK1ZoeuAJwdh8ox/+aguen6HOM4IuS/3Q/17nEm36/nmD+QmE8kJh6E4IeWo/FXcE+5GfPZMmWQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGzNu7bYA93XeaBSdtIDLT4lnGz8249yOnS5diJpjO5+W66xIK3
+	E7AAR6VS6HBdnHzzlV/rHKSKtHpDs1riyIsomytQtQzAxMegTZvVGfKJonmfFhvfwdk=
+X-Gm-Gg: AZFdTZftXkn28BdBlS9AqFBOm/xjr4s19oZBsMDO4AHD/fJZ+EjH3LHsS624/vV4r+4
+	hkpoOOcstw1racrf2Qc2Wh/3Jxj31doOsobtjwR6EtYr19szT6/y/QQhGauxbsnQ6QmlDFyP3nc
+	fRco0VVk2C1KadvL/C2tdrmI+VF8EkESNCRATsCDyXvWJZOam5AUK8TC0+P3mPgxlPcvaEf3GFZ
+	m3qEh32KnpcTCVv6KrNARzszu+g4ocvMz6wCvHlJONn0vGelJ+e2E5An7uMfjIbdYWctidmBnXe
+	gQrvegeDtH/98h66AyMFAFMR5nShfEbyh7e7uzfsI9CJPxq/bUL2EkGj8z+bQRV7jXk9R/SEMwg
+	3RaHK9hm3oNJsx+LcR0LIsJvX3+zqgLAfY3abMsopfpXtxbuP5DqtuJgla5HWjs43hpf8P4lOUD
+	CLnvPnprhmJGCxpR6n4De0XRkp727IB1fwZsFwXWIDbUX4m257/AOr6FZOSc/x70nto2OJmqEnE
+	4ABtrOARZQfCFW6FWod+bhjziuudeOMaJxpgRLEcvJKzKSLePJGnSC1W7MDnB5wDNkOjpV4trGH
+	jmC0trNum9XI6OJ2VO7MfMNI6Q2VgeKKlqmXAncbGZET4Q6CPDQaEzLEINiC5eeqeAGgnhC1X58
+	0Z1Fzk0BQaGS6y9nm8JCr6SXwRCdS75Un3BbZQlDBAer9g30zLkq6sbMrMHfW4kk=
+X-Received: by 2002:a05:690c:39a:b0:8ac:b167:4877 with SMTP id 00721157ae682-8b7775d43aamr38116167b3.36.1797358161800;
+        Tue, 15 Dec 2026 10:09:21 -0800 (PST)
+Received: from localhost ([2600:1702:7a90:6f9f:66f3:d5d6:2d12:d460])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a81b5460sm12660917b3.0.2026.12.15.10.09.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 10:09:20 -0800 (PST)
+From: Matt Turner <mattst88@gmail.com>
+Subject: [PATCH v6 0/5] drm/amdgpu: devcoredump and reset fixes
+Date: Tue, 15 Dec 2026 13:09:19 -0500
+Message-Id: <20261215-amdgpu-devcoredump-fixes-v6-0-c26b64697cb3@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -79,148 +93,197 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Shuai Liu <shuailiu.dev@gmail.com>, linux-media@vger.kernel.org,
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: linux-kernel@vger.kernel.org,
- syzbot+df088ca5706662932a26@syzkaller.appspotmail.com
-References: <20261215153440.82301-1-shuailiu.dev@gmail.com>
-Subject: Re: [PATCH] media: mc/v4l2-ctrls: serialize request unbind with
- handler teardown
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261215153440.82301-1-shuailiu.dev@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:rKgcIE2+zzm4DcOGflrWERZUzdumovZWdUQQ8Ub4sS7u//SoRDI
- Z4/8cT9lOZYVrigUovuJJeT98jy9JhSxlTpgsC+Rx/z8xL06J34ZMR969kRThgdSJpoj6tV
- NpoxmAAnQPVsg7ERQK+h4ITIY8GMk+D4l6dIVy8NSR0QxwENFOdnTPS9Y96rtBeTIB95+Nm
- GN5Ns3/aakvbWXxtqq2YQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:HwXbFQwxlME=;3XZVJs9rt5hdR14lsKw/XIB03XT
- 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
- nIwQacXqwtZAVZxg6xv4BtqNPrR8nJqd8
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43Py2rDMBAF0F8JWletNLbkKqv+R8lCj5EtqB9Ii
+ UkI/veOUwqpoSEbwUXcMzNXVjAnLGy/u7KMcyppHCjolx3znR1a5ClQZiBASynfue1DO514wNm
+ PGcOpn3hMZyxcVFFUNQQvLDCqTxlvH9T+PFB2tiB32Q6+W0Fy3kLuf70Bz8e11aVyHPPlts8s1
+ +7PaHr+Hz1LLrgyUQNYMI02H21v09erH3u2jp7hDpLiAQQESQzKV4ih0W4LVfdQ/QCqCILGBad
+ k8MrGLVQ/C9UEIZ2GEJWyQm8h9Syk1o0EOlkbE4X4c9qyLN9Wzv47CgIAAA==
+X-Change-ID: 20261118-amdgpu-devcoredump-fixes-03f0342dc0a2
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>, 
+ Le Ma <le.ma@amd.com>, Lijo Lazar <lijo.lazar@amd.com>, 
+ Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>, 
+ Hawking Zhang <Hawking.Zhang@amd.com>, Jack Xiao <Jack.Xiao@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>, 
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+ Gregoire Pean <gpean@netflix.com>, Jatin Kataria <jkataria@netflix.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8320; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=mPwH6GnXSjQYUS6VxT47JKxDNNRu6ZRLsdhEitU4ldA=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIVm/xnrddNrr+z1Vdj+tqFy2s0tjswLzZ2P/kr+NBJj
+ oZ3gaFbOj6yMIhxMcwUU2SJW6/IMqttx1Kf09K/YOawMoEMkRZpYAACFga+3MS8UiMdIz1TbUM9
+ QyBDxygeIqfHoJFZXFyaWqSbVlDkkJdfkliSmZ9XrJdfkJpXkF6gl5aZVpKRkV9UnAo0Qi8vtcT
+ U1dHNyNDAxNLRwszJwtHUxNnZydDJzdHR2dXJyNLcxMDZ0tHE1dKcgYtTAOaaPS8ZGb47qgQaiT
+ 4t+6Xwd09T0cSItsCVrxIs3OoPM7GtcHkZsp/hn+nj1J/nZiaJfq0p43+1uvqDZMKem94PhXe2+
+ 8yfdPL0Tm4A
+X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
+ fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 
-=E2=80=A6
-> +++ b/drivers/media/mc/mc-request.c
-=E2=80=A6
->  static void media_request_clean(struct media_request *req)
->  {
-=E2=80=A6
-> +	spin_lock_irqsave(&req->lock, flags);
->  	/* Just a sanity check. No other code path is allowed to change this. =
-*/
-=E2=80=A6
->  	req->manual_completion =3D false;
-> +	spin_unlock_irqrestore(&req->lock, flags);
-=E2=80=A6
+Five fixes found while working on the amdgpu devcoredump.
 
-Under which circumstances would you become interested to apply a macro cal=
-l
-like =E2=80=9Cscoped_guard(spinlock_irqsave, &req->lock)=E2=80=9D?
-https://elixir.bootlin.com/linux/v7.4-rc4/source/include/linux/cleanup.h#L=
-325-L328
+Patch 1 fixes reading the IB contents into the devcoredump: a NULL
+dereference for PRT mappings and purged BOs, a wrong offset for
+mappings that don't start at the beginning of their BO, no bounds
+check of the IB against its mapping, clobbering abo->kmap, dumping
+uninitialized memory for an IB address that isn't dword aligned,
+reading VRAM of another device in an XGMI hive through the wrong
+device, mapping placements with no CPU view or that are registers,
+keeping interrupts disabled while reading a large IB from CPU
+invisible VRAM, dumping IBs read through MM_DATA byte swapped on
+big-endian hosts, and reading VRAM of a runtime suspended device.
 
-Regards,
-Markus
+Patch 2 queues the devcoredump worker, which reads the IBs of the hung
+job from the GPU, once the recovery from the hang is done, rather than
+from the job timeout handler before any recovery is tried, and doesn't
+read VRAM if that recovery failed or was left to RAS.
+
+Patch 3 makes the devcoredump worker trylock the reservations it takes,
+since amdgpu_pci_remove() flushes it with the device lock held.
+
+Patch 4 skips reading the IBs from VRAM if another reset has started
+since then, or a reset lost the VRAM holding them, and holds the reset
+domain lock for read across all the reads.
+
+Patch 5 skips the MES legacy queue unmap during a GPU reset, as the
+KIQ path already does, so a hung MES doesn't add about 2.1 seconds per
+queue to recovery.
+
+Signed-off-by: Matt Turner <mattst88@gmail.com>
+---
+Changes in v6:
+- Patch 1: the CP and SDMA swap IB dwords on big-endian hosts, so IBs
+  are stored in host byte order. Swap only what MM_DATA returns, not
+  the aperture and system memory copies (Sashiko).
+- Patch 1: only read VRAM if the device is runtime active, holding a
+  runtime PM reference meanwhile (Sashiko).
+- Patch 1: drop Pierre-Eric's Acked-by, since the patch changed.
+- Patch 2: don't read VRAM if the last reset failed or a RAS error is
+  pending, as amdgpu_device_gpu_recover() then returns without a reset
+  (Sashiko).
+- Patch 2: take the coredump with xchg() in the worker, so queueing it
+  twice is harmless (Sashiko).
+- Patch 2: free a coredump that was never queued at teardown instead of
+  formatting it, and don't capture or queue one once the device is
+  unplugged (Sashiko).
+- New patch 3: trylock the VM root PD and the IB BOs in the worker
+  instead of waiting for them with drm_exec, since amdgpu_pci_remove()
+  flushes it with the device lock held (Christian).
+- Patch 4 (patch 3 in v5): check that an IB can be read before
+  allocating its buffer, and leave out the IBs that would no longer
+  fit in the dump (Sashiko).
+- Patch 4: stop reading VRAM if a reset is waiting for the reset domain
+  lock (Sashiko).
+- Patch 4: size the XGMI peer array from the hive's device list rather
+  than number_devices (Sashiko).
+- Patch 4: skip IBs in the VRAM of a device outside the locked reset
+  domain, as SR-IOV VFs in a hive don't share it (Sashiko).
+- Patch 4: still print the IB headers if allocating the IB array
+  fails (Sashiko).
+- Link to v5: https://lore.kernel.org/r/20261214-amdgpu-devcoredump-fixes-v5-0-20eb1499f00b@gmail.com
+
+Changes in v5:
+- Patch 1: return the IBs read from VRAM in host byte order, and swap
+  those copied from system memory as well, so the dump is not byte
+  swapped on big-endian hosts (Sashiko).
+- New patch 2: queue the coredump worker once the recovery is done,
+  instead of from the job timeout handler before any recovery is tried
+  (Christian).
+- Patch 3 (patch 2 in v4): don't wait for the reset in the worker, which
+  is now queued after it. Hold the reset domain lock for read across all
+  the VRAM reads rather than per IB (Christian), taken with a trylock
+  after the reservations, since a blocking down_read() can deadlock with
+  amdgpu_pci_remove() (Sashiko). Record the VRAM lost counter of every
+  device in the XGMI hive, which can lose its VRAM independently of the
+  hung device (Sashiko).
+- Patch 4 (patch 3 in v4): unmap all the temporary gfx rings through MES
+  in gfx_v11_0_cp_resume(), not only the first one (Sashiko).
+- Link to v4: https://lore.kernel.org/r/20261214-amdgpu-devcoredump-fixes-v4-0-e9f6e2f55a06@gmail.com
+
+Changes in v4:
+- Patch 1: read VRAM 4 KiB at a time, since the MM_INDEX/MM_DATA
+  fallback keeps interrupts disabled for the whole call, and within
+  drm_dev_enter() of the device the BO belongs to (Sashiko).
+- New patch 2: wait for the reset to finish before reading VRAM for the
+  devcoredump, skip the read if another reset started or VRAM was lost
+  since the hang (Sashiko).
+- Patch 3: drop the enable_mes check in gfx_v11_0_cp_resume(), since
+  gfx11 always uses MES (Alex).
+- Not changed: Sashiko's comment on the byte order of the dumped IB on
+  big-endian hosts, which comes from amdgpu_device_vram_access()
+  returning aperture reads as raw bytes and MM_INDEX/MM_DATA reads in
+  host order, and affects all its callers.
+- Link to v3: https://lore.kernel.org/r/20261214-amdgpu-devcoredump-fixes-v3-0-27bdb51dc5af@gmail.com
+
+Changes in v3:
+- Patch 1: read VRAM through the device the BO belongs to, which can be
+  another device in the XGMI hive (Sashiko).
+- Patch 1: only kmap GTT and preemptible BOs, and system memory BOs
+  whose pages are already allocated. Skip GDS, GWS, OA, doorbell and
+  MMIO remap BOs, which v2 kmapped once the NO_CPU_ACCESS check was gone
+  (Sashiko).
+- Patch 1: drop the memcpy_fromio() path, which none of the remaining
+  placements needs, and with it the __iomem cast without __force
+  (Sashiko).
+- Patch 2: point Fixes at f7fb9d677faf, which added the MES branch, and
+  credit 11815bb0e309 for the amdgpu_gfx_disable_kgq() reset check
+  (Sashiko).
+- Link to v2: https://lore.kernel.org/r/20261210-amdgpu-devcoredump-fixes-v2-0-1ed5c3eed76b@gmail.com
+
+Changes in v2:
+- Drop "drm/amdgpu: clear stale JPEG and VCN1 IP dump pointers", which
+  Alex applied.
+- Patch 1: skip IBs that aren't dword aligned and zero the IB buffer,
+  since amdgpu_device_vram_access() can fail without reporting it and
+  the uninitialized buffer was dumped (Sashiko).
+- Patch 2: gfx_v11_0_cp_resume() also runs after a reset, so unmap its
+  temporary gfx ring through MES directly instead of through
+  amdgpu_gfx_disable_kgq(), which now skips the unmap during a reset
+  and left the ring on an HQD meant for user queues (Sashiko).
+- Add Pierre-Eric's Acked-by, which was given for v1.
+- Link to v1: https://lore.kernel.org/r/20261202-amdgpu-devcoredump-fixes-v1-0-59f622a29769@gmail.com
+
+To: Alex Deucher <alexander.deucher@amd.com>
+To: Christian König <christian.koenig@amd.com>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>
+To: Sumit Semwal <sumit.semwal@linaro.org>
+To: Philipp Stanner <phasta@kernel.org>
+To: Hawking Zhang <Hawking.Zhang@amd.com>
+To: Jack Xiao <Jack.Xiao@amd.com>
+Cc: amd-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-media@vger.kernel.org
+Cc: linaro-mm-sig@lists.linaro.org
+
+---
+Matt Turner (5):
+      drm/amdgpu: fix IB content read in the devcoredump
+      drm/amdgpu: queue the devcoredump worker once the recovery is done
+      drm/amdgpu: don't wait for reservations in the devcoredump worker
+      drm/amdgpu: don't read VRAM for the devcoredump during a reset
+      drm/amdgpu: don't unmap legacy queues through MES during reset
+
+ drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 543 +++++++++++++++++++----
+ drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h |  11 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c       |  12 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c          |   8 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_job.c          |  24 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c           |  36 ++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h           |   2 +
+ drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c           |  10 +-
+ 8 files changed, 552 insertions(+), 94 deletions(-)
+---
+base-commit: a69db917063c539fa09325ea22f3ff7b0626b478
+change-id: 20261118-amdgpu-devcoredump-fixes-03f0342dc0a2
+
+Best regards,
+--  
+Matt Turner <mattst88@gmail.com>
+
