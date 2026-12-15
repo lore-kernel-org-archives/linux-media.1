@@ -1,127 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376399;
-	b=5J6/u/2nZNP6JnwuxcDr1be9UrYYeR0s7BEdR4K+kY5BjL+BBmeLG0cJkxkLGgV/zXO8
-	 ymdwCKPwf4GeH9AzrUOIBF0indNrKahYyC0lTrKn/wzju31r6aVzfVjnE21CoZcjIqNe+
-	 TZZhnBGbqwVjg1WDxwVfgftVR08B5rgZ+7ROjuQx0Y4Ovg856gyiwEB75oDF7LbSpfRVW
-	 Fsx2lqPoeq7i4A3cd2gyOLEqjUAdxfK2La8OEBN58Z4VtGrvGgq+kSjsfEFRZ5Srqn2ML
-	 f+0jKJlehwhY8dvQUrPPqMj6piqi9tbyb53GwCccGT12mt9OtXelwQQv7gpd4/3HZiA==
+	t=1797379129;
+	b=iZ1xthhP+7gIEayYH4bF9nY+KRVv8whYJzPQp8nkrWvzV5vIeFJ4zwh5wTBh+UUwntwH
+	 E7ZCk4O5PSv20QSXvUJ6S7Sq073/OVlaTaQx8CdbSXwy/auVJt+0aiM6BlPZEYK1pQ+i4
+	 PgjlyCf1Qm375bU5y+S7bItKCX+2dClt07Bj1iHCegYHDogvBW0Wtd85HVeswr3UxTUsh
+	 itI8hymNRMbtsOBzAsEollF9d8PIrw3l96IuM8D7+j4R6TFACqNk56rf7n8UNCnz49piS
+	 MNNvX3nhtPkLYXRR0Q1v3lSKQ91OrHPUrxKdVV/5e3ronKA+A6YejSGCsH9qJ8/rwrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376399;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=pQ4KigsHcJ4aoC0LiG5cfpPpS2deThjXXSPrqJerq2g=;
-	b=Bmmil1Z4Qu/1J6KUHm7YvGZhMCSPoBrATbHq9KcsJ/rkPIb9N/Q7utJeQQY8RnsvEcq9
-	 cMY9YXMOVlODsLFtUBc5hBuQ8YLT2ZCVHiuw1p9qiUJu+kA5n0vAmAARS8+V+EHdzQqY4
-	 bjNIyHCl8qJ4Mu3Ez0HRMxsTlyPgVRj4wZgKcumip5Iv1mrO7JR2vUHRCl17ekzt/yD7w
-	 WtOT2YrMT1gXlN/6pjQqmUjXlb36O8uVOX2+/v/5AorXWUPkwAn09Snm1p0z+JvyX4WmS
-	 aonMFDJ+F2Aac3abQFyPtYUqQv/9TqPuoV37ug5W4eS25nJCNK3jm7UasxPtZgvws/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797379129;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=psfwdDFFoRbRkmmLGD2KYFXVctneD2dl+D85Q94sG/E=;
+	b=M4jzto9Y7p31NP4849zsTsCurPl38Z55cJTPm73wgnfaNP76r9b82fYMSsBo9hzGpmMc
+	 xDVznVmthPpa49sTiwDc4ausoP4cWwxBZxY1KcTOMV8oEtUjw034ZowIRyZX7RkQlr2He
+	 Rluwx71Q5D4TuAuocdNA9A8Pi5l0Ru7jw7SHjpYUHeNQ1u3W8sYrK9IZLnkcCBDbDxhkJ
+	 Sn6elu4f3qf7n+xkSbk5YxfWyWMB49j1bd4IDnXgGmeg9ECGAmV4pJN33T298J126Rg1j
+	 N4tNUlxc2yeTm7MmQ6EqTWGU9QqjQkEW8Qw2tKqt/uQnE64E9aFYCS1Rgkcz8D9ab7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b="ZHhZO9Z/";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CiDYLJc8;
-	arc=none smtp.remote-ip=202.12.124.147
-Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRSriRUV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E678606A31F
-	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 23:13:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E678606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12319606A31D
+	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 23:58:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=ZHhZO9Z/;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CiDYLJc8
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfout.stl.internal (Postfix) with ESMTP id DA9311D00095
-	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 18:13:17 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-06.internal (MEProxy); Tue, 15 Dec 2026 18:13:17 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797376396;
-	 x=1797462796; bh=pQ4KigsHcJ4aoC0LiG5cfpPpS2deThjXXSPrqJerq2g=; b=
-	ZHhZO9Z/Dm6hmahPPKpVKf6gobskEVpI3exURECtP/VQ+ZaQEInynvzFJjAxvIqU
-	sD7sAV7NAoG6HNK2bqn64gVb8lbUY7KLSNK9BfYvzTdDKO2cmtp3umXd0zVuoTq9
-	JQHDVDIEX/+DWPJ1+1/Knv68SK3/vD+HSq8vDwfofvBxJpfPDfJI0SHFY3gXqHxs
-	BfNIl0FxVrAMZVW98ybc7GGTQ/c2sod97wtid/g36VdoBSioFMZdal9hwGI3QqKo
-	LzlmRxHe4/udaghPE5fSw/WcQz6KMjHvsDX6E9HI4qmfoAhBvdLMbCtToXT5KcAn
-	vt0Q5DXW9l1VrjXVaEanvg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797376396; x=
-	1797462796; bh=pQ4KigsHcJ4aoC0LiG5cfpPpS2deThjXXSPrqJerq2g=; b=C
-	iDYLJc8QGUzY26rfv0/TXCPMJBhZzZj5ZqH3q9Vyn4GZqPQGxloyjRKFea5yWOBT
-	UVmTfkzaFi5O4VFzPiGVfscKFew1TqHi3koAeyaaqbTP2ZCLjzTPk9E84PQS88KY
-	AT61/WEVBaSuyan1997/RZJoj+UFQKcDuoRdcRnccUUS6/bUWGmUfEQch23DLxAl
-	iMl90V+RehsKuf79MQZC8R7OhZk3XwELL0Qwy8P7x5tbf3zC9g8rWMBunrty06Zk
-	9BOeB3jVlnNavhlra9hkruE54oiN4Le87AxuJf6oba8dbrM1WkjTDbTZ08HqKJqj
-	FHfeyw54/MDsuvVKmMr7A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797376396; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+;
-	rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm3:rsa-sha256:iRQpk5qu+3Ey1ud+mbrES09pESFCpjiPwsRvQ40mCQOAnGM
-	xysUM/13uYUNVUweuDcOpjDkmYcdcpmq6MPjCUF7OVLsYhmlTDb9vrEpc3TKfp1A
-	57aof7NEP9UvQjkELkXhTllVAfcFM3EWIZtmzn2UFx17B2CBawXkRwP+e9oAzz/p
-	fBwko2a8nJvtaEjL+eSryC6XH+cdPbx1B+JTgHiqJfgVoJ3Ck1LPF9AvfNlzRxqE
-	zXTZIXl0O8QHImNfVCD0qXxr00Hfpg5xm6U6yT5VP0u6OmXM8n8bJqO/Id958EQX
-	V+JJAgxmu+y8ak4DOfYOFaRrVLAAXOztVGaPiTg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:yCX/LdmZtfpgmwCAOJMwZ0esaugQmEVC3qWcySTTX8k=:5BxXrYRL6w0fbxnVV4PVSW5gnId2UWqKqKby2d+4SDI=;
-X-ME-Sender: <xms:jMkha_C0uAPvbr28chqfdAiv44aH2U_wRIWRyd6yO4k7skSjdr4-Ew>
-    <xme:jMkha18dH6kqxVBg-RFsvr4QSuCesOMiF0T5kuaHQIZA1tanP15NUXfJoXKZ9txvj
-    SjciM_bn-fIjdxCKcLK3QsDCRk4mQhidNlYU-msCmUQnGMnNz6fqg>
-X-ME-Received: <xmr:jMkha6VLGs0RUjY_--77Fhgopx7_e4f62MbRWqSMrpsTy-oHBXgL3yFOQb1P2A>
-X-ME-Proxy-Cause: dmFkZTGr/CH8o/MmPRfFfpUJ9eS7LdlnpIROtikmmKmk1EKeldyG18sd8m9b5Qs82uj9dk
-    l0XBhwSZyj93Q5joQ2t+V5kwuiE9nhRvzdLM9XGEJitYnXBaLxilt8GGwPnEqdwAFaDYWe
-    bZ0DQDIbmAd9bP2OF8uxy2FahftaVpzAKhSyOy3j/lfKWLLfBjvAP9Cn4cBLMUXQ36qMMS
-    kgTpmCQxN9zfrC+vv0mhkCsBEd3xEKt/Vn22dowCd8F8QO9vAMzAQ/vdb4YFDZTecZ88cy
-    38efyKLAFu1KjRsBHQXDjoEAMprlTLBALCpkrAnz8bTW2ear7oKAp86ZWl584TcA3r7+sq
-    TJg65+wZDoZnVJQuhnEgDWzBsZd2QFxo1I3NlLHqr5Szv6jHCnu7ZZWyCOFv0Gx0HR4/Wo
-    DwXU5nbZ0l1G7oXPtJVH0tZrkeiYhvxscZo7mG45C5VKffdzLTRTdGQZ/+eFZLNmbrAm25
-    Zh1+21XLGsS0eUhp748ByKSI21Q1GvjCkovnL4CElWn5SVixSI4QaP5XhCbBtZP/09GhBf
-    D1Zcb8McdK8/gBBv0/DnCieJvNqQUs3IwyYs3KDPCo5Jmh1bPX3NhoqHm9Hnfcp9AoHtVi
-    yxV1+oNlY4lRrXfubZqFFIKckTvIAUlfSKAhR8R/YQSbvD6rbSypJRdNxjOw
-X-ME-Proxy: <xmx:jMkha-JC1hzMKB-QY-ZnfEOfz3zgumRNjOy8XKbOIdjS_vZurFNV_w>
-    <xmx:jMkha-CQVIbpN4gmQE3zyENxV_glo6GFzcReptzfIp78lq76PUAqjw>
-    <xmx:jMkha-FOXq7CvZTqK73hyOfW7DB3oAb8RW2Mi6dX3Ylz5FDC7QEIEQ>
-    <xmx:jMkha7JDw-JTgs2RJxJEc0DcHu8UsbCUZzSJuFvaovq6EmAlBMqwFw>
-    <xmx:jMkha6khVwM1UkBe2QqjrAeFIoe9Hywr9X66dQ2RMupxme9grVg8DEDs>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 18:13:15 -0500 (EST)
-Date: Tue, 15 Dec 2026 16:13:13 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: <mhonap@nvidia.com>
-Cc: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <piotr.piorkowski@intel.com>,
- <sumit.semwal@linaro.org>, <kvm@vger.kernel.org>,
- <virtualization@lists.linux.dev>, <linux-media@vger.kernel.org>,
- <dri-devel@lists.freedesktop.org>, <linaro-mm-sig@lists.linaro.org>,
- <linux-cxl@vger.kernel.org>, alex@shazbot.org,
- jonathan.cameron@oss.qualcomm.com, icheng@nvidia.com
-Subject: Re: [PATCH v3 7/9] vfio/pci: Take a list of excluded ranges in
- vfio_pci_core_do_io_rw()
-Message-ID: <20261215161313.007b7a64@shazbot.org>
-In-Reply-To: <20261213185557.4160807-8-mhonap@nvidia.com>
-References: <20261213185557.4160807-1-mhonap@nvidia.com>
-	<20261213185557.4160807-8-mhonap@nvidia.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRSriRUV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F9291F00936
+	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 23:58:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797379128;
+	bh=psfwdDFFoRbRkmmLGD2KYFXVctneD2dl+D85Q94sG/E=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=FRSriRUVW2NVJDe1yMz8Zyh1Gf7BOGPwI4Nabwc2IEqKc+xzHAw67mmiM3UBVg8AS
+	 63m5FTuoXuFwBPN2CpRsyqHhm3QNQxd4a2hAucZBjsEAvZ95pLyYi90fexxo5g3v86
+	 EJ8PMpwdIB4RDWAjU1Y5gNHcdkL4hSW9EtxUNKKWoe2Fsg0/cYh30OIJjdLlSZ555V
+	 upskc7baPLPmrSfOEUnVdrISFueDTgoC9RyTbRWMs1Le6VeiXgh7X8yF9XYOkrZC7i
+	 +cNrwZ8R9fCjDZPMCAzB3BCr0Cs3IlHeRWTT29ihnx4bMYKopBlgU/q1DrlAfElXmq
+	 s9T4DKMYJ1gMQ==
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c39f43238fso844708e87.3
+        for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 15:58:48 -0800 (PST)
+X-Gm-Message-State: AB4q+uEGzrUyMeJ2VOkOsJc/XOGBxWTWvivaIGldm3+B04mWMj2bpwv0
+	HJSgLnerlnPi/+TnLFgPWsz1lCEGhMTWXjQjg6M4+20BX08Y3CbfJoFvtS+a4d/C+EBf61bPuFZ
+	uPczKWj/UpMxog6Nvhn48FTY09gaONeM=
+X-Received: by 2002:a05:6512:3d03:b0:5c1:c3b6:49ca with SMTP id
+ 2adb3069b0e04-5c54bfe9808mr250051e87.42.1797379127434; Tue, 15 Dec 2026
+ 15:58:47 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -131,211 +58,52 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261215-mali-c720-media-controller-fix-v2-1-6df14e2f91e2@arm.com>
+In-Reply-To: <20261215-mali-c720-media-controller-fix-v2-1-6df14e2f91e2@arm.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Wed, 16 Dec 2026 00:58:35 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnMY8zcmFt+OJjt2tqzGtVm6u7eMg_qSmO2XRveUjU3aw@mail.gmail.com>
+X-Gm-Features: Aa3M54qCBdeUXR3o5qT_0TMUR9kHaRaDTDTjO0hVMyyBbyeMRBvCYgoQhudvKyo
+Message-ID: <CAD++jLnMY8zcmFt+OJjt2tqzGtVm6u7eMg_qSmO2XRveUjU3aw@mail.gmail.com>
+Subject: Re: [PATCH v2] media: mc: Reject disconnected pads on an active pipeline
+To: Anthony McGivern <anthony.mcgivern@arm.com>
+Cc: linux-media@vger.kernel.org, Vincenzo Frascino <vincenzo.frascino@arm.com>, 
+	Nayden Kanchev <nayden.kanchev@arm.com>, Konstantin Babin <konstantin.babin@arm.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil <hverkuil@kernel.org>, 
+	laurent.pinchart@ideasonboard.com, 
+	Sakari Ailus <sakari.ailus@linux.intel.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 14 Dec 2026 00:25:55 +0530
-<mhonap@nvidia.com> wrote:
+On Tue, Dec 15, 2026 at 1:33=E2=80=AFPM Anthony McGivern
+<anthony.mcgivern@arm.com> wrote:
 
-> From: Manish Honap <mhonap@nvidia.com>
-> 
-> vfio-cxl will exclude the HDM decoder registers of a CXL device from
-> writes only, in a BAR that can also hold the MSI-X table.
-> 
-> Take a list of struct vfio_pci_excluded_range, sorted by start, in
-> place of the single range. Each entry says whether reads, writes or
-> both are excluded. vfio_pci_bar_rw() passes a one-entry list built on
-> the stack; VGA and nvgrace-gpu pass NULL.
-
-Nit, we pushed the MSI-X branch into the non-ROM BAR branch of
-vfio_pci_bar_rw(), which I would agree is not a functional change, but
-deserves an acknowledgment in the commit log since it looks otherwise
-unrelated.  Maybe something like:
-
-  With the single entry list on the stack in vfio_pci_bar_rw() the MSI-X
-  exclusion range is pushed into the non-ROM branch to make it
-  programmatically impossible to corrupt the list.  The MSI-X table is
-  only valid within a non-ROM BAR anyway.
-
-I can fold this on when applied, but I do want to give last call for
-review on this series if Jonathan or Richard (or others) want to have a
-last opportunity to find issues or toss in their R-b.  Thanks,
-
-Alex
-
-PS - Please Cc your maintainers and active reviewers when posting.
-
-> 
-> No functional change.
-> 
-> Signed-off-by: Manish Honap <mhonap@nvidia.com>
+> From: Anthony McGivern <Anthony.McGivern@arm.com>
+>
+> When a pipeline is already active, __media_pipeline_start() skips
+> graph validation and increments the start count. It assumes that the
+> initial graph walk included the origin pad of every subsequent start.
+>
+> For example, rkisp1 shares a pipeline between its mainpath and selfpath
+> capture nodes. If the link from the ISP to the selfpath resizer is
+> disabled when mainpath starts, the graph walk skips selfpath. Starting
+> selfpath then succeeds and rkisp1 can program the capture hardware
+> without validating the formats on either side of the resizer.
+>
+> The selfpath capture pad still has no pipeline assigned to it. Stopping
+> selfpath therefore triggers WARN_ON(!pipe) in __media_pipeline_stop()
+> and leaves the start count elevated, preventing the last stop from
+> releasing the pipeline.
+>
+> Return -ENOLINK for a disconnected origin pad before incrementing the
+> start count.
+>
+> Signed-off-by: Anthony McGivern <Anthony.McGivern@arm.com>
 > ---
->  drivers/vfio/pci/vfio_pci_rdwr.c | 85 ++++++++++++++++++++------------
->  include/linux/vfio_pci_core.h    | 11 ++++-
->  2 files changed, 64 insertions(+), 32 deletions(-)
-> 
-> diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c b/drivers/vfio/pci/vfio_pci_rdwr.c
-> index b5d54b818b29..ea014e981d1f 100644
-> --- a/drivers/vfio/pci/vfio_pci_rdwr.c
-> +++ b/drivers/vfio/pci/vfio_pci_rdwr.c
-> @@ -172,42 +172,61 @@ static ssize_t __vfio_pci_do_io_rw(struct vfio_pci_core_device *vdev,
->  	return done;
->  }
->  
-> +static int vfio_pci_fill_reads(char __user *buf, size_t len)
-> +{
-> +	u8 val = 0xFF;
-> +
-> +	for (size_t i = 0; i < len; i++)
-> +		if (copy_to_user(buf + i, &val, 1))
-> +			return -EFAULT;
-> +
-> +	return 0;
-> +}
-> +
->  /*
->   * Read or write from an __iomem region (MMIO or I/O port) with an optional
-> - * excluded range which is inaccessible.  The excluded range drops writes and
-> - * fills reads with -1.  This is intended for handling MSI-X vector tables and
-> - * leftover space for ROM BARs.
-> + * list of excluded ranges, sorted by start and not overlapping.  A range
-> + * excluded from the access drops writes and fills reads with -1.  This is
-> + * intended for handling MSI-X vector tables and leftover space for ROM BARs.
->   */
->  ssize_t vfio_pci_core_do_io_rw(struct vfio_pci_core_device *vdev, bool test_mem,
->  			       void __iomem *io, char __user *buf,
->  			       loff_t off, size_t count,
-> -			       const struct range *excluded, bool iswrite,
-> +			       struct list_head *excluded, bool iswrite,
->  			       enum vfio_pci_io_width max_width)
->  {
-> +	u32 flag = iswrite ? VFIO_PCI_EXCLUDE_WRITE : VFIO_PCI_EXCLUDE_READ;
-> +	struct vfio_pci_excluded_range *x;
->  	u64 pos = off, end = off + count;
->  	ssize_t ret;
->  	size_t len;
->  
-> -	if (excluded && excluded->start < end && excluded->end >= pos) {
-> -		if (pos < excluded->start) {
-> -			len = excluded->start - pos;
-> -			ret = __vfio_pci_do_io_rw(vdev, test_mem, io, buf, pos,
-> -						  len, iswrite, max_width);
-> -			if (ret < 0)
-> -				return ret;
-> +	if (excluded) {
-> +		list_for_each_entry(x, excluded, entry) {
-> +			if (!(x->flags & flag) || x->range.end < pos)
-> +				continue;
-> +			if (x->range.start >= end)
-> +				break;
-> +
-> +			if (pos < x->range.start) {
-> +				len = x->range.start - pos;
-> +				ret = __vfio_pci_do_io_rw(vdev, test_mem, io,
-> +							  buf + pos - off,
-> +							  pos, len, iswrite,
-> +							  max_width);
-> +				if (ret < 0)
-> +					return ret;
-> +				pos += len;
-> +			}
-> +
-> +			len = min(end, x->range.end + 1) - pos;
-> +			if (!iswrite) {
-> +				ret = vfio_pci_fill_reads(buf + pos - off, len);
-> +				if (ret)
-> +					return ret;
-> +			}
->  			pos += len;
->  		}
-> -
-> -		len = min(end, excluded->end + 1) - pos;
-> -		if (!iswrite) {
-> -			u8 val = 0xFF;
-> -			size_t i;
-> -
-> -			for (i = 0; i < len; i++)
-> -				if (copy_to_user(buf + pos - off + i, &val, 1))
-> -					return -EFAULT;
-> -		}
-> -		pos += len;
->  	}
->  
->  	if (pos < end) {
-> @@ -227,7 +246,10 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
->  	struct pci_dev *pdev = vdev->pdev;
->  	loff_t pos = *ppos & VFIO_PCI_OFFSET_MASK;
->  	int bar = VFIO_PCI_OFFSET_TO_INDEX(*ppos);
-> -	struct range x, *excluded = NULL;
-> +	struct vfio_pci_excluded_range x = {
-> +		.flags = VFIO_PCI_EXCLUDE_READ | VFIO_PCI_EXCLUDE_WRITE,
-> +	};
-> +	LIST_HEAD(excluded);
->  	resource_size_t end;
->  	void __iomem *io;
->  	struct resource *res = &vdev->pdev->resource[bar];
-> @@ -263,8 +285,8 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
->  		if (!io)
->  			return -ENOMEM;
->  		if (rom_start < end) {
-> -			x = DEFINE_RANGE(rom_start, end - 1);
-> -			excluded = &x;
-> +			x.range = DEFINE_RANGE(rom_start, end - 1);
-> +			list_add(&x.entry, &excluded);
->  		}
->  
->  		/*
-> @@ -282,16 +304,17 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
->  			done = PTR_ERR(io);
->  			goto out;
->  		}
-> -	}
->  
-> -	if (bar == vdev->msix_bar) {
-> -		x = DEFINE_RANGE(vdev->msix_offset,
-> -				 vdev->msix_offset + vdev->msix_size - 1);
-> -		excluded = &x;
-> +		if (bar == vdev->msix_bar) {
-> +			x.range = DEFINE_RANGE(vdev->msix_offset,
-> +					       vdev->msix_offset +
-> +					       vdev->msix_size - 1);
-> +			list_add(&x.entry, &excluded);
-> +		}
->  	}
->  
->  	done = vfio_pci_core_do_io_rw(vdev, res->flags & IORESOURCE_MEM, io, buf, pos,
-> -				      count, excluded, iswrite, max_width);
-> +				      count, &excluded, iswrite, max_width);
->  
->  	if (done >= 0)
->  		*ppos += done;
-> diff --git a/include/linux/vfio_pci_core.h b/include/linux/vfio_pci_core.h
-> index d311534b185d..c13d3e5ef6b1 100644
-> --- a/include/linux/vfio_pci_core.h
-> +++ b/include/linux/vfio_pci_core.h
-> @@ -154,6 +154,15 @@ struct vfio_pci_core_device {
->  	struct list_head	dmabufs;
->  };
->  
-> +#define VFIO_PCI_EXCLUDE_READ	BIT(0)
-> +#define VFIO_PCI_EXCLUDE_WRITE	BIT(1)
-> +
-> +struct vfio_pci_excluded_range {
-> +	struct list_head	entry;
-> +	struct range		range;
-> +	u32			flags;
-> +};
-> +
->  enum vfio_pci_io_width {
->  	VFIO_PCI_IO_WIDTH_1 = 1,
->  	VFIO_PCI_IO_WIDTH_2 = 2,
-> @@ -198,7 +207,7 @@ void vfio_pci_core_finish_enable(struct vfio_pci_core_device *vdev);
->  ssize_t vfio_pci_core_do_io_rw(struct vfio_pci_core_device *vdev, bool test_mem,
->  			       void __iomem *io, char __user *buf,
->  			       loff_t off, size_t count,
-> -			       const struct range *excluded, bool iswrite,
-> +			       struct list_head *excluded, bool iswrite,
->  			       enum vfio_pci_io_width max_width);
->  bool __vfio_pci_memory_enabled(struct vfio_pci_core_device *vdev);
->  bool vfio_pci_core_range_intersect_range(loff_t buf_start, size_t buf_cnt,
+> Changes in v2:
 
+Fix looks good to me!
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+
+Yours,
+Linus Walleij
