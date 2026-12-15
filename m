@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374448;
-	b=aNhcj4MB4jcFnJ+Qk9Q1IxngRUKs/HZf4//Jp+kDehzF2zYNngEGYgyZhlEX0L1UB3x9
-	 LKVQwss7zs02at17SfXkYfug3U32vmjxv8+sR3BJRXuehfl4YhB9ovbjtmTLumYBL+Sk5
-	 o+PCt6807H/lnaY3a9zBVkkHqk6Xr/jOEUfAeqiyM7oHuSm23pfAC8VRKaOFlJSvN4PEy
-	 VX0QXTt/u7MmcVO5w4TYsvAZK5cVRNaREVzimhsvHHGtdImh407BgdxhwGyBZHalQXI7w
-	 C0QpXaTG5bvHlE0cNx/VGTg/2DO5YxmKdBcD3BUGY9JOdC+FKlXJvKS/cl+U8wIblsw==
+	t=1797374452;
+	b=DMU4G+lRFffWPTrQVcz5JcAM8wwhs20I5B/YnZNevGQWHAJ15BMneT9mN8i5bhbGwxkI
+	 8x8IBLggtXOJRIdd0H3LXRgA492ND8Vqini2WiVMLa6lSYw000SVhaIWmkdT9PxCytAc4
+	 YdJkcjPVs5NagcS4d0KHdWrbZA1uGAFAFiE6SNSx0zwayaZvGAJdq/4KK4hrEz+gUHki/
+	 6W+BoQJvckG4qSU9viTOMpmtdePoDDC/k1JZ5z8ucFC11q07iDVUpsR8yfRbmbj6Zzh07
+	 /bh2zkFUcoWwEPw7qeXhcjcwZVx0igVl8j9o1c8r2L/tPk/cRbYPIETZmXALndoRhrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374448;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374452;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=whOok1hFNTqQlTuIvNK4+rUQsK3V7YahE+Lo0klehLM=;
-	b=lWsa/E0Xm5zXS/wDp3/2oHtzYYZzDeO+hWO3RaQuVL2+78b6ndbI5nY8WUP/VHz8R7rm
-	 n2diTdVsChurNb/sYJXSWLsusifRaI97tB4RGYTbrXJobYwCi1OZmlhjJr/7R/LrjGdKO
-	 tSl67k9E8duLM9FXzywwjnNUnPR2wduDGlWqVRdW/nl2miKN1ZXqW5iXR76E0SLKeZi+2
-	 sTSK7j14dyCRSkwSKH90K6uWFc9Aa/HGqIL1oI0P4dgpZwzkHlRSVopGthV2SQgFTFfsg
-	 +YXS7DfJep1lOLuZhlQ4ddeVeaJ9A/156A7TU8gDsH5Sq7tFEUaX1oIXLcbP+mIlgWg==
+	bh=xIKZd/qATcH3nrHqnB09YugMCVmTSe6vyrdlQY/A2UI=;
+	b=JfbJwXpuAiq7NvS4RDTrXIwXmVcm+zXKCWC+BYMvazEcOgx4Hn33LbFw/o2ijzIXPfJT
+	 6HaNBYaq3Bof5ytEl8EOwc4Tf93L0nkDWBgX2xXtnRu07uz+WAoPoCIOwCIukXxo5Q+IC
+	 4H4kuJH/mIMY+5mAkEEs12NizCE5DHrqMhnnjl0Xn0P/7oYMIYAS2ejGrmlH26276q61a
+	 E6ss2gnEEXnerYJNrMhKtgjBnqnR6xmQczeipjzxgykS0ITYbHYbrnj0RQQVQnl+VLoyV
+	 /BIGg8mZ2WFzMb4mmv9cS1LZiG/tXFtnibTydbTWDsvVxlg6ZiSyqEGUyys82fQZWFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q4d2b7Qk;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=j1EoTFhn;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 371E5606A6A6
-	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 22:40:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 371E5606A6A6
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C13AB606A329
+	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 22:40:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C13AB606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q4d2b7Qk
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38a3ad5fcb9so1359296eec.1
-        for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 14:40:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=j1EoTFhn
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386c3309469so1853203eec.0
+        for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 14:40:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797374447; x=1797979247; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797374451; x=1797979251; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=whOok1hFNTqQlTuIvNK4+rUQsK3V7YahE+Lo0klehLM=;
-        b=Q4d2b7Qkh0XXMOtFnyijGynuOK8qKSLyBK/BNiqZdwdIGbh2UMP7YUlL8p8rzEISB1
-         SBis6Yii4o8AjKw7DSGvP53LAVYsJQAsPY+bgL31JE524NEWaTzBLRIVxeWR9M3zM57t
-         5kGpG2c9QijYnYifMM4CL+XG7fab6Gmzvum8WU+gFLqGoOVLR1/Dfw69jA0dfBa1s1lt
-         GxuJe6ZG9y1SnK3dOwo59AbOCnOM6HXjArl5mHptRfyPlPR4smqf9vDUIwG261fCL2fH
-         dNsD0dfYlPFqQMC7mgHafEPScpLyfhiaRROfM+49wUS1cHDublW9J0XffAzmHnUS5pKm
-         1UAw==
+        bh=xIKZd/qATcH3nrHqnB09YugMCVmTSe6vyrdlQY/A2UI=;
+        b=j1EoTFhnCOwv5+aUBRE44Y7UqcRZ5FeFGDWEZM9Zej3L/qVTjgtkRD3/F0BVcYhd6b
+         a3IOfex5arJPyoUFm4wA5fdzVdwolvyYOalvi7MAcpVx/BAipvW6dhFvMgsw23rMsMIK
+         ZUGCoioA5YdVN2dUhNiyKiED6Hf31X2109a9u6pgcXKbvliF3xu9XRbp+yxa9jq9i1Ae
+         jp1tzrdYO5ma2ZPb9QTPZM7g85yd+O3e3ssxJYCaTzakPCE5VD+tXQhrd5gIqyKRd2er
+         H9+pAyPs3UMcHeEusx4jxiXhH/LqjtYy145b0GsqkTqJ+T5MTn/3VYljuDHMIy32QjbE
+         WxKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797374447; x=1797979247;
+        d=1e100.net; s=20260707; t=1797374451; x=1797979251;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=whOok1hFNTqQlTuIvNK4+rUQsK3V7YahE+Lo0klehLM=;
-        b=TaaoUwv/K6Z3gkP68kk4AmmHDqeKEYd0MzKBfpQdch6PkNyLPXsgB56gyJPosLE5cY
-         pIZAkJ/TRc/9oV9D2qOzkvfuDCy5bLYJMIl1/aNP1+aI1ekrPzC8eBsXe+9OYbUBgLup
-         gOcTOxUIfIw3B18veDTgxbO8PMBYyaBUpiqYyJpgS9P0aqNTCJkeV4MJY1ZPv+J/mEPn
-         sEw5egSv4usAizBhxtJcT7pgnKFHkEt9V0pBKm0Yet/Ktx7winziNslMyekTJgbCOezE
-         wjFltMr2ruCvr9D8WrBc/H4i1oV0hqgPZlYkVm2oDlEwskV0np4vvov3vUHG8BbyT5W5
-         KlZg==
-X-Forwarded-Encrypted: i=1; AL+hErHUupZ+W69GiASR3hSg2NugQMwERZNAVF0zAn5tdARSWLlx0djjMfp+0St6PgNhUIPogJxYSOf1WuOtdQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBPEgtx0/LuXj3npCXxFL2k8kDVs95n+TB7ypOc5oU10eLyslD
-	lBOdPS/gcpoBz2UZcGZll2U6hftLJ6y26Mn5hqnMij9aCcLR2L2chR0gAbo1vk5TmAbSHntN2UJ
-	g+37u4/Id5g==
-X-Received: from dyvp27.prod.google.com ([2002:a05:693c:885b:b0:386:a06c:3241])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:5b83:b0:386:a816:ca16
- with SMTP id 5a478bee46e88-38a57668f33mr102856eec.15.1797374446845; Tue, 15
- Dec 2026 14:40:46 -0800 (PST)
-Date: Tue, 15 Dec 2026 14:40:38 -0800
+        bh=xIKZd/qATcH3nrHqnB09YugMCVmTSe6vyrdlQY/A2UI=;
+        b=qBzGM5t6LJULPJYY8UCRBsgd027e+v08CTZvqhiw6VgMc4iU/TWkTHxZIj6JQ4hHRV
+         vgokbF+qfIV1/NWK0/c96EDw6eaP7QJeQR6CSWG6XyXM589c+a84sYsB6QHT+l1uSFmH
+         l5VXQstUlxUTCWPjFtxdgYWjL5F45UTN7dX8wRw/OdXCajq7tqFO8LTcKbFq0vT6NVgd
+         NfGZVzRfKuQ4c4EpOlrgjwdeQXCQMtQGbOH4C3KK4Rf1QhCPeOMzkoQUrqcRy/Zwvvya
+         PmRIW2TPxgPC2vfsqoX635Q6TTiYpWsJe804CJ6puQ2pN/SFtuSpjZ6FGiA5kE8/A2uj
+         qfvQ==
+X-Forwarded-Encrypted: i=1; AL+hErH0qaME1KoSDQln6CTB8x8X8zuGYnlCcn7GNSXevfYrQx802xUmeWwSWekIK/tPIDHTySRFa0Dh/Lx4HA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEc26VjeuVv60DTpFQC707dSxEf1UUbaJE9Z7MRc7W2tGJ5P4s7
+	+WXjpyeeB9bgQoCeXBeY8IjRolSWLNMRKXaC9z/3jKz8mUhxBcHpejUCpRLQaEv4QNuUmOG8v5i
+	3HYZIJDxLMA==
+X-Received: from dled11-n2.prod.google.com ([2002:a05:701b:42cb:20b0:1b7:7295:9234])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:221c:b0:1b3:af3a:e78f
+ with SMTP id a92af1059eb24-1b85a57795cmr876172c88.27.1797374450642; Tue, 15
+ Dec 2026 14:40:50 -0800 (PST)
+Date: Tue, 15 Dec 2026 14:40:39 -0800
 In-Reply-To: <20261215224040.2178750-1-irogers@google.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261215224040.2178750-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261215224040.2178750-2-irogers@google.com>
-Subject: [PATCH 1/2] media: cxd2099: Set .owner = THIS_MODULE in dvb_ca_en50221
+Message-ID: <20261215224040.2178750-3-irogers@google.com>
+Subject: [PATCH 2/2] media: ddbridge: Set .owner = THIS_MODULE in dvb_ca_en50221
 From: Ian Rogers <irogers@google.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>
 Cc: Jasmin Jessich <jasmin@anw.at>, Ralph Metzler <rjkm@metzlerbros.de>, 
@@ -90,33 +90,42 @@ Cc: Jasmin Jessich <jasmin@anw.at>, Ralph Metzler <rjkm@metzlerbros.de>,
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-dvb_ca_en50221_io_open() calls try_module_get(ca->pub->owner) when
-/dev/dvb/adapterX/caY is opened, and every other dvb_ca_en50221_init()
-driver sets .owner = THIS_MODULE. Although current in-tree callers
-attach cxd2099 via dvb_module_probe() and call dvb_ca_en50221_release()
-before dvb_module_release(), en_templ omits .owner.
+dvb_ca_en50221_io_open() calls try_module_get(ca->pub->owner) to pin
+the CA driver module while the /dev/dvb/adapterX/caY character device
+is open. Because en_templ and en_xo2_templ omit .owner,
+try_module_get(NULL) succeeds without taking a reference on
+ddbridge.ko, allowing the module to be unloaded while userspace holds
+the CA device open.
 
-Set .owner = THIS_MODULE in en_templ for consistency with other
-dvb_ca_en50221 drivers and in preparation for annotating
-struct dvb_ca_en50221::owner with __must_init.
+Set .owner = THIS_MODULE in both en_templ and en_xo2_templ to match
+other dvb_ca_en50221 drivers.
 
+Fixes: 22e743898dcd ("media: ddbridge: bump ddbridge code to version 0.9.29")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- drivers/media/dvb-frontends/cxd2099.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/media/pci/ddbridge/ddbridge-ci.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/media/dvb-frontends/cxd2099.c b/drivers/media/dvb-frontends/cxd2099.c
-index e6110af1edcd..dfb9b4de803b 100644
---- a/drivers/media/dvb-frontends/cxd2099.c
-+++ b/drivers/media/dvb-frontends/cxd2099.c
-@@ -586,6 +586,7 @@ static int write_data(struct dvb_ca_en50221 *ca, int slot, u8 *ebuf, int ecount)
+diff --git a/drivers/media/pci/ddbridge/ddbridge-ci.c b/drivers/media/pci/ddbridge/ddbridge-ci.c
+index e1d1f277fa9d..657c1d98308c 100644
+--- a/drivers/media/pci/ddbridge/ddbridge-ci.c
++++ b/drivers/media/pci/ddbridge/ddbridge-ci.c
+@@ -141,6 +141,7 @@ static int poll_slot_status(struct dvb_ca_en50221 *ca, int slot, int open)
  }
  
- static const struct dvb_ca_en50221 en_templ = {
+ static struct dvb_ca_en50221 en_templ = {
 +	.owner               = THIS_MODULE,
  	.read_attribute_mem  = read_attribute_mem,
  	.write_attribute_mem = write_attribute_mem,
  	.read_cam_control    = read_cam_control,
+@@ -274,6 +275,7 @@ static int poll_slot_status_xo2(struct dvb_ca_en50221 *ca, int slot, int open)
+ }
+ 
+ static struct dvb_ca_en50221 en_xo2_templ = {
++	.owner               = THIS_MODULE,
+ 	.read_attribute_mem  = read_attribute_mem_xo2,
+ 	.write_attribute_mem = write_attribute_mem_xo2,
+ 	.read_cam_control    = read_cam_control_xo2,
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
