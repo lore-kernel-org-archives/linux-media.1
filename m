@@ -1,103 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.70
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797324919;
-	b=tC8AhOLH5XAaWhWoFiAJC+rC24HDOBs31M7MXKAyuMM2hFbTBVbZO98gb6glluIPktlQ
-	 oK328DyZG8tNuBMCE8E0VJ0WjRTco60PyQD9n5Lp9hu+WF6YVY0sKw7JLwtjsezTyUYOr
-	 5vgBDq1CK1CILZ+F6OJ2GbNSv+8SBDZcVAg2OQdan0nN5DvpSAJBfLtQrfBrnlLsa4VfV
-	 BHjEe7EEgceyi3zqsjkWlHB1A00RU4ZlYSyAvnoq8tTkFRpSL7vQabIOudaTHy1x0DwFy
-	 +Wkq9Dr2zGLsBbtCXUrndXZvOOIFfxg79Hd57Zw3BvRWkkTPrSYa7N0172N6We4KOmw==
+	t=1797326160;
+	b=2nk+ItX0XQxZsMemyn0vnCC3M6UPESiHHGIRfRxfcJ4kosJTOfWJydg5IcZlerVxT95u
+	 yroy+K+OHhr3j2zr5dyqJqwbPYMJnjONvP5xQb+TNAfOzIpBQMd2PB4KW/fi6mRjQyqeB
+	 mzI2WVjnZjX67F9Eucck6fRBJQLHOeUostN5PkugvHWVzrhrp+KMbGPYr+KazIiqnW3oU
+	 1MD8gLfxZ95el1H2Dgh096gZAJWzEUBci3jVDoGfUAk5LKxyaqccigYKivT4diy8XM2CK
+	 rmJn7Dru9NhJpMpaEmj9ZHCD4C47UgzSuvM4/xIJNADbUCRzsPpQFx20JZ8YT7Eyc1w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324919;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=xTPEoOMb+5443JO1Kxlo+8YSxzBDDiF7VIhxxSZ9DbY=;
-	b=VBtQNV4trBcF0/f4xOPUW7gkRIvq2PSxUP6QXLTYkb44uWCLBip0ajASuYOZ9oVF8odw
-	 wawQ8bFXD7l5qnnsO+VPXIzIYUVqumD6kETYJ7qLirVf//5iy4qV+bqv9xHLZMOzs75kB
-	 8bwS7/AyCdelVvZMCAPjm4Cq8XG1EKEKfpylI8UHVkg2EzBNJU4niKa9RbGIfzwq4Ju04
-	 KPMjiol0nkBYBlq11fT+PzHBX5hOKbX4xmkyMnfNfgDTHN/pVbvnIqyRDg+RxloT6xSnC
-	 qIHQD7+QMagok8FPiXvqMgikrda40ZSG/mzjh4FWCsGRYECfrOuQLL4xr8vxbWERu/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797326160;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=VhmseQOenwEpJzGBUILFuoZAgLOkA8h7K6ygyYonWzM=;
+	b=I5NMwIaJibXDyNrmcu+ejL3kTIjtkJvJOxT40A7VU0eiafqQEEbM4ZECl8B2U9/xDrO5
+	 lsxOl1nJuAlUMm2am9BmBwoo1vzM4SaaP2PP3Va9CVDg0Wz7i6ue26wPWR6O5oehXV50S
+	 egr4SLTlClMuDR/LeEsEeTd7n1Gghvsvmbrko/gOsGxSGWXuFe0XaAuYAjtpdZSLyZXTj
+	 mamDoLUoYN7iYnBumRY38mccpDa+9TSwmpZPLl86CS3yYwKNt9YQSdVZ7o9nBVdropYE5
+	 vPPHuQOmfwfGADUPke8Y3yhZzPRCtujeotI2u9U3GuMBRuiFXfs6cRheedRynE5YO2g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nisbPVHd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.70
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011070.outbound.protection.outlook.com [40.93.194.70])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=raspberrypi.com;
+	spf=pass smtp.mailfrom=raspberrypi.com;
+	dkim=pass header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=M4z9Is7Z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.53
+Received: from mail-vs1-f53.google.com (mail-vs1-f53.google.com [209.85.217.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1A84606A31D;
-	Tue, 15 Dec 2026 08:55:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1A84606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2359F606A33D
+	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 09:15:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2359F606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=raspberrypi.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raspberrypi.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nisbPVHd
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GFFS5Q5zySNLn5adhBbBqYzyE7gKxOue3V6RTQwbNex2EpJaHcBTmHdQqL4FEuEE+Eco2zuS63RrK89lkgpERccz20E9zBYMt4BN/JicsQ0HpeS5e32IPFr2YK7v6r3jJXRjdXFXC/9NVL2SOt71tiL3FgV7+UsWHwNR2wdvTAPKYAoSf4yCC/dgMykr9B9kNmloER5wGetLeH7qWb6AVl1oRaSYPcp12e9zWRqdMYFrJvM6dtFaTtj99B6akHR8ruKBRwYspF0rbGKh7yztqnP363b1hkhdWGKi/fZ+DQURI/2/4RzKJSn6v9JMB9OF1IE2RpQFk7Oy02utLe6N7A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xTPEoOMb+5443JO1Kxlo+8YSxzBDDiF7VIhxxSZ9DbY=;
- b=mm2jNgaF2L0EOfnzFz6Az0yhbZw0Co1jsJdvhMQmd1OQM3kRaadd5wlHA6gXj/2E9NIhnRWG/rX6izGKz+lRa2b6ou5uEK1ubXTcNvxfJti6Oj3pNG4BR2V7h7j5ZJuNE3pZ4ZNI3UwiUXQLmM28PRuYapx2oGLtHInLoKMxPdsVTcKf/OQwqd18+PSIWKv/rf05xH/pxS2iHqJCuN32YdqtLts2fQKpQ9J+UMKIF5Npam6eSYwOpEzFAscyKFlx8MrwFfYMyLB7585T+mrNG0vUmpAAcFiKDoZM+RVNHY75+1ypmVjn1yqpmK3mQRJ6W3WyaA75yGLcCFJwjwm1uw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xTPEoOMb+5443JO1Kxlo+8YSxzBDDiF7VIhxxSZ9DbY=;
- b=nisbPVHdiARWhK/5I9JTJtWpufuzk6Yu57StJP6N1jRnIlFQIGriMVNIJx9043kK7clGgarIFNJEqEy1zaFnoaS5+Q/XAznD6+UwyT/nxceYJMujMouMr/sTDhRpx3QCgcC7QkMTP33uWKtjhVUQWHKSMvVi8Mf05tymTG0fqTM=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by IA1PR12MB6482.namprd12.prod.outlook.com (2603:10b6:208:3a9::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Tue, 15 Dec
- 2026 08:55:16 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Tue, 15 Dec 2026
- 08:55:14 +0000
-Message-ID: <b43f9a26-ab81-4d03-b660-2f1ae5dcd6f2@amd.com>
-Date: Tue, 15 Dec 2026 09:55:09 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 6/7] drm/prime: drm_gem_prime_handle_to_dmabuf()
- cleanup
-To: Rob Clark <robin.clark@oss.qualcomm.com>, dri-devel@lists.freedesktop.org
-Cc: freedreno@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
- Daniel Almeida <daniel.almeida@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>,
- open list <linux-kernel@vger.kernel.org>,
- "open list:DMA BUFFER SHARING FRAMEWORK:Keyword:bdma_(?:buf|fence|resv)b"
- <linux-media@vger.kernel.org>,
- "moderated list:DMA BUFFER SHARING FRAMEWORK:Keyword:bdma_(?:buf|fence|resv)b"
- <linaro-mm-sig@lists.linaro.org>
-References: <20261214201546.1569466-1-robin.clark@oss.qualcomm.com>
- <20261214201546.1569466-7-robin.clark@oss.qualcomm.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261214201546.1569466-7-robin.clark@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0399.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:cf::8) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	dkim=pass (2048-bit key, unprotected) header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=M4z9Is7Z
+Received: by mail-vs1-f53.google.com with SMTP id ada2fe7eead31-7d2f53aa93eso15821137.0
+        for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 01:15:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797326155; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NX+loJYguSaezjZBA4vBmvy/TMVmbFdUTDJ6TwN++dxmHIoq19UzwxdZZeYM5dA+U8
+         lpi3ikkpRxiINCuhvZCwaOpylRri/0tvGBDTiW6ADmM6l611HpTLhleg6R7JxuEQEpXe
+         1A6uIR1H9W0TSqLfmMigPzc8v08wxRRBZCDiGROSkWToVKMsOtarS81YZNr/ANAmnLiY
+         wNTllpN4J6jEOpWmnuBTM911owt8iln9PJ5vwFc3eQHeDRqTOG82qPTBodCH6aRo8tXC
+         crOQmlRBxAQUAKXcTtN0308lH4qaMUQnCF+DwHy7scmylgiNmci7k2qvc217HWST2WbL
+         plfA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=VhmseQOenwEpJzGBUILFuoZAgLOkA8h7K6ygyYonWzM=;
+        fh=f0vTnn/1pfIYzKvkqSm73odVIN+vUAbHaq/taG6m97c=;
+        b=Vl7hSL1ql7FOLGSmlDm/ONBr11RpR3thA9HXWuFr12Tpf11QLdVJ43jyE29SxOnod1
+         VazCRmGHZk3qvH6a81tomy6a2kWNZH7xpFYAAn6RNdzX0/GbP9liqD7dyHVDFOoj6ksm
+         4tHrKdWVhi6LanxMW3+st75GetTEK/W0fWYpXuhIxhO15wtud/WMipGWU9i4AWgS/jCY
+         MwayAZXWDMw0oWujgDQIghdAMAcYPtTWKnKYY0ytxjtEwF8iUEPKG2GInsrf24ey27Rg
+         tytaI8dEI4KG3pBzuAElBKvVKm1q3biZ678bPbbJsOrDXveF7S8F9e/s4Z2xlr2eTQGv
+         KMLg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=raspberrypi.com; s=google; t=1797326155; x=1797930955; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VhmseQOenwEpJzGBUILFuoZAgLOkA8h7K6ygyYonWzM=;
+        b=M4z9Is7Z1PBoBzts9y+/lSZBjlIkcCm67GTaVoduhbr5cb697cLzkF3vb3nM0WIoXi
+         ASnvr/IT0McpsQEGPPXd9c6kf5hQM0pQ1EMa2RERwpIS6i8KR85WO8VC54P45Tmpl9wT
+         upU5iSIqe1N8jG8i05C4YNw5TDiDDHW+0YdiqG8mY68rxn8R57y7HDyoPfHwKZ7mvpWC
+         fnQCEJgkJY+k/VNHJiTueZRaYXA8aBjO0oxs6Ty/O6Gka8PEMfyAQEvfp5DOF/WsR0l4
+         CXGXkDi5nfuc25GGOWQFcHnGL3C2RTTscWZAqU8LtYa4Xir0gwl0sIonngXIKCOCxVuk
+         RsiA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797326155; x=1797930955;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=VhmseQOenwEpJzGBUILFuoZAgLOkA8h7K6ygyYonWzM=;
+        b=R/aoSpijHlajfhc6PytDpJx57ku7zh8AEi2BeeOF0qzClyT1y/druc7RWbFsfRkSoV
+         Rng9aRabE1d1MPT2mWtBGEPpTJy7m6HLPppPiypIZHayzhSnvAYvrYiZUtruG+wvC8NP
+         LEKV8EIgA6fOMBejAL4ydw4x3noMF9xFiYVW3fI0GAZA/r5vXOIUMcYj227VY4RKWlFr
+         5QREGSzlqUSJyp2rt+a9NJ2eapG8ATKsEFYFsh2uYKkq9yhW2Jv1VMvGu5/NAcHw1ydC
+         EHu+r1x4fqeBYlHF8zCVoOr8zdbReDftxGgzsJUzypSjpvgQYOvcg0+9zQs3Wwq231pk
+         8RrQ==
+X-Forwarded-Encrypted: i=1; AL+hErEMsux0OnNhO0dLWj7StR1uN8O/BYTiC3cAOiESi56uTq82KRkpDqkQUgwPiYOFUtzq8eaEHTTC3gOuAw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF4xSLtM2en0NSMIjNIOu/kfEVhNW2+4tOvXqAMNefMkb2+W1X9
+	7zJ3UQUve/Ht0g+K+0fGDSV+JNNTuvTxzD553rEFykbNJdxLHbCWuqCtqiNtM+/67TKT1JhRDbU
+	0SuFu1VGckAV0v+4ieh/MyeeCSkJX4GuzIpFB/c571A==
+X-Gm-Gg: AZFdTZclqYtG+EFLx+zPrHaHQrAkPQX/vd5hfDV4oeO77lv6f15oKSsm4D0+U/RCqlw
+	yApuTYI895VMWS4rsau0SA1VX1CZ7eTSgZWqLbG+LdKVmqT1l5K7tetsaosT3IIo3bm3+l+lpAz
+	gn4Y5ByDtw1OYAS1MXqk5FPaOT7HCksO8iieuE6/EPLyyknUk5IKxxNRb9Mooil93Xmic8ixjqJ
+	mwQFPQQpEv4stz4ktbi8aiGCtA3IngxHEKVWU+cXfiEd3RTeaqPwS9wDuklRjtBrFRl8waO9yJV
+	jYL7drXm0L88kbnGSPwWVLpinUHv9Oc2HV1bOWmOWVoTAsp12NXFvLjCcXYL7UblGU1C8Put+Os
+	Bbd+lQOn7JJeoxVE4dTO8n4lNLAMLJvue6CSjSsH3Ba/H0EBQjzM0o8ac/MkNSPBYsBDyvol+d7
+	/Fl6J7QZsAHGg+KMk/+Zv3mjnU/X4bJWiuI1Mrg5A2uE7BzyXp2VZadr7SF9/cMHYDG6X5kQN9B
+	KodahixqSm/OyFXKcTTpl2MuJRx4FZRVlU/cJQYRGJSiP3bZk/wTNfyHQKmOphUUI3v2hqXdZOT
+	Fp9mdy72BDOME/kcS1pOWjoFJqS2PfLSvGIeI5gogloLBfIN
+X-Received: by 2002:a05:6102:a1db:20b0:7db:1f42:1139 with SMTP id
+ ada2fe7eead31-7dbbf2e1b4bmr296706137.2.1797326154847; Tue, 15 Dec 2026
+ 01:15:54 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -107,172 +106,112 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|IA1PR12MB6482:EE_
-X-MS-Office365-Filtering-Correlation-Id: b30417a1-47cf-45c8-f860-08df5a892264
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|23010399003|366016|4143699003|11063799006|56012099006|22082099003|18002099003|261021123027099003|261102123227099003|261028144727099003|261102130727099003|261009223027099003|261022105027099003|261009221227099003|261021121427099003|261026140227099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	2e5241a6k0vWbt33MU3XWg9sbu7Gsi+ODs3qIJJKiNTas+r5cIXtxfVzNL5CFmOH6kC2YkJgA0tEEJpcKvlNTnP3pkwYYcfzddkpuSUUpZE8HsPpdPb58VyxyqxU8Gie34MB/FAY7oBcCAhIBOpDd8t9rPuG4vxqthH/Ue5UScF2N3ohXxYKxHmemJpkvQ/OCashQhi9lf4FCEy/c2LE12rjeDX2D5uQQDjFmaVgUN/2NWrmKzYj2qHqI5gkDpij5aQwI3Arr/sd5KXisPds0VnTGamjtwxhHSnDYzWP1BeLYz6oxQuHcznCejDOzJCy4qfsYcTn+s8ZKJ04AV0BnPYXzHB+l/rg8lT9jTR4dKdMmTAHCwNjgM05KJh17koxPpgiJPxer7+woWv6H/XRjQa+Y161arPUu6sZxpWy4ozeZtU4a28a0fLZyRpssvoImJio3GcVSDqKk0PWAeEwJoMDmjqBsPsNq4us63Y0qiIvJjD0FPiRKSDAD5C+xBGmrF/g8l4NOJlYB7EuE/VC34iFWG1Bbc6IoyCBdW0hNnOXDenY1gEMYzE5PNAHa9f7gsAMDOAYfIGEzOP379jXnr11XCTv74PEEI20YIT4FYPKJJd11gQ95aLCTqrwRIL9y2Kc+YtHQRMxjXfnSfM9nsm0yoMZkCRtDRFK6ytuP0M=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(23010399003)(366016)(4143699003)(11063799006)(56012099006)(22082099003)(18002099003)(261021123027099003)(261102123227099003)(261028144727099003)(261102130727099003)(261009223027099003)(261022105027099003)(261009221227099003)(261021121427099003)(261026140227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?WWt2Qks0WUpQZU9SalR4YnZsTlZua1k1bGxTVGtKdHRUak9QdlBpMzJBK01r?=
- =?utf-8?B?MmdIV1l4c21QMDFXN0NJTng5ekNra0w0czc0TnhOaE14QUYvUXYzT1NMaG9G?=
- =?utf-8?B?MmhGYnBqc01UQVl4TVMzZUp3L0tpVU4zZXVPQVRHaE4wOFBaODc5c1EyV1lR?=
- =?utf-8?B?TXdYS3FJZFFvbWVobm1jTXcvSEdvQmJEeEI4MGwzdnAzeDdhSUNHRmFwcmJK?=
- =?utf-8?B?blp4M3VWcXdZM1VGeWJtQmZKam5nRUE1QmpwczhrUFZWeUxLYVpJL1BBdmtU?=
- =?utf-8?B?MzVSdjNsbXlRcXdabkNOem5rYkpldFBFNjFRUW1FM1IyWjFUL0RtUGRoRUJx?=
- =?utf-8?B?ekxaQVMyUFFuUXp2dUxHclVOQzAveVAwSk03cEZuZWFzZmhGbXh0VDBLdDdG?=
- =?utf-8?B?dFAzWHVtNXEwU01nRmhtTFZnZmlTZ1lQZzRlUzl5Ykl5eEo1eEJjc20wNnFM?=
- =?utf-8?B?bjZ0bktMSlh6T2tsVk9kL1A1QkU2eUh5S1RCSjZMYVRCM0oyQm1kVE14K1lq?=
- =?utf-8?B?cVhZaFRmQjlCT1lXVEdaMTl4RjhkRUlDd2ZCUGJySXdJaDZHWlIyNmE3cFlR?=
- =?utf-8?B?cW1LOXNCcHliN2ZTK2F1b1ZWV3NIVEdQalJ2bFplK3JveHZRbDNsU2pLcmtt?=
- =?utf-8?B?VlF1cUhYR2p4TC8xVHg0Zyt6WDREcEFWa1lvRG1nYkNqWHBqSCtyK0ZGSlBm?=
- =?utf-8?B?TS83ZS9obzBFY01HejlBVWRZRFlTRTRueis0ZytlUm56aHJ4WTNqN3NJdGR4?=
- =?utf-8?B?bHlOeTBmWjBEQmRHQkdoWG5HcWo4NldkS3hEN21xUXM0RlVhRjZDMkZYWHU3?=
- =?utf-8?B?eUdia1lqeHpVUW5hUUdCQTVSbzMyUklPNVhlZkFTZmg5dFZCUUZCYUNWR0U3?=
- =?utf-8?B?L2NURWxidHZWTFkzTDJ6QU9RYkg2cVBXem1qVWM1T2JGaVVESVlFTXozNE4v?=
- =?utf-8?B?bnlTWXZlNExpb0JLNDk0NmQxblFXS0xqeWhWTWlkNVFyMjFCd042Zk85Y2Zt?=
- =?utf-8?B?bnpuWTFmRHNPSFZuR0NRYmFjb3pZZTFFS05ncUx6ZUJ2MjIzZXhRK1RhWXB6?=
- =?utf-8?B?TTNxYmdwY0k2cG91eGV3dnkxS25jUkw4V1NwZkNqTzRhdnhmaVdXVmY5TzdE?=
- =?utf-8?B?cWJoZzdBQndaMFlJd0EvR3ozK1lqdk5OS2JpQ0t6ZzdIejBjaEFVYURvSkpt?=
- =?utf-8?B?aHdnMTJ2eTRoMXFIYVl3NUx4SGVhZFZ2cXh1MUU2YTVHUHcveEd0bldFaldH?=
- =?utf-8?B?aU9pY3ExNUhYeTZWeEI5amRoU0libEpjbzNnZmhHUmNTNDFVMndUVzR1cHZS?=
- =?utf-8?B?K1BVZm5EWjZSWmQyS2JKV2N3YlN1cUk2eHJ0U1g5NGJ0UnpzSVh2ZFJ1Y2xn?=
- =?utf-8?B?dE0vdjRkcGxYWm9Wem1NWU1UVGRUVkVqU3ZMSnJGekpJaDR5eWVXNVBRRWZN?=
- =?utf-8?B?d3NIV3UyYlJobUxIbUVqQjJLc3U4b0RaT2xLdkU2WXp1bWxOZzdyTVkzTm5m?=
- =?utf-8?B?bmw1cm1qTWZkWFAwZktNc2ZOTVdqKzJJamxIV3NSYnhXZit2ZUJHamtydXpl?=
- =?utf-8?B?VlNxckJWbW1PNTViREViN1RNWDZncGNiSDhnV0trc2lxZVdSUXFkb1R4SFhy?=
- =?utf-8?B?VENxNnFpbFZ4NVdJaDZFb1ArWDZOMUFyRkIyUVp2V3N5QXNJMHp2Y0pPVGl2?=
- =?utf-8?B?YU9DOUhpTklIbWl4WFZ0bGc1WE42bHB2NnVvOHdycjFrUnU5T1Y1Q3p5RjRq?=
- =?utf-8?B?TUdIVUp6T0w0Y1VIcHZDUUZuSnNpN01Vb1ZmMGJBZDBaUFNoQWUwYzRYek96?=
- =?utf-8?B?WEF1bDAxQVd6ZHBSelpLY1JBT2Fjd0c5SHJva2NHYWE1U2tKSkhkcFMwTGpH?=
- =?utf-8?B?enk4YXZDeVdwa1hXS0drY3RhSEZUR2JQdDFTN3orOXR6S09kcWROUFFld1py?=
- =?utf-8?B?SXlOMWFSNUF4Z2ZDbjZxNzB1Rys1b0dIWkpKNVZZYkxjSHg0S0dOZVZ5K2g1?=
- =?utf-8?B?dVN2WitKeFQwaWF4YllOWEZWREhMNkxpdHNjeVB1anFxTjZ2a0ExSGplUm05?=
- =?utf-8?B?MlJ4VSthcWRkcEtyM29rZ0dIN0NXTUhsY2dCNDVSWnRlWC9pVTViaEI0eC9j?=
- =?utf-8?B?dTZoSVhobytlRkNvbmpISmgvVFE1ZlViN1pPNy83VXk5MUZpRjRZZFRhOXZr?=
- =?utf-8?B?TVlzdHZnS0h0ZFg0cmRQK0ZWdkJFNEhMOUFFbXNDRTNCYngra0cxQ3dzVzlC?=
- =?utf-8?B?NWZ2WUxWZlRPYXZoWGgvOU9FZS9OT2NPZzA4MWFGUGtCZlJmNU9OTzUzZEpo?=
- =?utf-8?Q?zjI6uaYWSbLv9gNyP0?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b30417a1-47cf-45c8-f860-08df5a892264
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 08:55:14.5840
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: fqcsfmlrGGQcjOj0LTqjw+9iV6F6BIXViRW8F4qj96RGRU0lXfl+w3mk4tir/Td2
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6482
+References: <20261214224030.5039-1-johannes.goede@oss.qualcomm.com>
+In-Reply-To: <20261214224030.5039-1-johannes.goede@oss.qualcomm.com>
+From: Naushir Patuck <naush@raspberrypi.com>
+Date: Tue, 15 Dec 2026 09:15:18 +0000
+X-Gm-Features: Aa3M54rMW6oq4LnbC0nJdQwi-62aYtekZWzYjb_h0wVQIbTOc3NMR3VdEB8MWC8
+Message-ID: <CAEmqJPp2ozeP1Q7BT12RaZNpfXfC8-kWE6aquEh0_90xN0Bwcg@mail.gmail.com>
+Subject: Re: [PATCH v2 0/6] media: v4l2-subdev: Add core runtime-pm support
+ for sensors and VCM
+To: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, =?UTF-8?Q?C=C3=A9dric_Bellegarde?= <cedric.bellegarde@adishatz.org>, 
+	Kieran Bingham <kieran.bingham@ideasonboard.com>, Joonhoe Kim <26rote@gmail.com>, 
+	David Heidelberg <david@ixit.cz>, linux-media@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/14/26 21:15, Rob Clark wrote:
-> Use cleanup helpers to simplify error paths.
-> 
-> Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
-> Reviewed-by: Daniel Almeida <daniel.almeida@kernel.org>
-> ---
->  drivers/gpu/drm/drm_prime.c | 56 +++++++++++++------------------------
->  1 file changed, 20 insertions(+), 36 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/drm_prime.c b/drivers/gpu/drm/drm_prime.c
-> index c1b7b0621807..aee587c78ce2 100644
-> --- a/drivers/gpu/drm/drm_prime.c
-> +++ b/drivers/gpu/drm/drm_prime.c
-> @@ -432,47 +432,37 @@ struct dma_buf *drm_gem_prime_handle_to_dmabuf(struct drm_device *dev,
->  			       struct drm_file *file_priv, uint32_t handle,
->  			       uint32_t flags)
->  {
-> -	struct drm_gem_object *obj;
->  	int ret = 0;
+ Hi Hans,
 
-While at it I think setting ret to zero is now unnecessary as well and we have automated checkers who complain about that.
+Thank you for this patch series!
 
-Apart from that it looks good to me,
-Christian.
+On Mon, 14 Dec 2026 at 22:40, Hans de Goede
+<johannes.goede@oss.qualcomm.com> wrote:
+>
+> Hi All,
+>
+> Here is v2 of my series tries to solve the VCM power-management problem by
+> moving the runtime-pm get() and sync() calls for VCMs into the v4l2-core,
+> as discussed here:
+>
+> https://lore.kernel.org/linux-media/22ff0499-1427-4d2e-8326-4d30262773d4@oss.qualcomm.com/
+>
+> For consistency this also adds runtime-pm management for sensors to
+> the v4l2-core. This is not strictly necessary but this makes the whole
+> runtime-pm story/experience a lot more consistent. This allows removing
+> a bunch of boiler-plate code from the sensor drivers and makes
+> the stream-start error-handling in sensor drivers more straight forward
+> since they no longer need to undo the runtime_pm_get() on stream start
+> errors.
+>
+> This has been tested on a Acer Iconia W4-820 tablet with an ov5693 sensor
+> and an ad5823 VCM. I've included the conversion of another sensor + VCM
+> driver as examples in this set because converting the ov5693 driver is
+> non-trivial and the ad5823 VCM driver is not upstream yet.
+>
+> Note it is not necessary for the sensor driver to be converted for this
+> to work, just converting the VCM driver is enough. On x86 the runtime-pm
+> link from VCM to sensor will then automatically turn on the sensor before
+> the VCM just before the sensor's s_stream() op is called. On non x86
+> the VCM will get turned on first (for unconverted sensor drivers) unless
+> such a runtime-pm link is added there too.
+>
+> We could also move the adding of the runtime-pm link from VCM to sensor
+> currently done on x86 to the v4l2-core to have this done automatically
+> everywhere.
+>
+> Changes in v2:
+> - New patch:
+>   media: v4l2-async: Always put the privacy-LED before subdev unregister
+> - Fix pre_stream_on() / post_stream_off() getting called twice when
+>   sd->ops->video->s_stream == v4l2_subdev_s_stream_helper
+> - Fix post_stream_off() not getting called from v4l2_subdev_disable_streams()
+>   because of calling v4l2_subdev_is_streaming() before
+>   v4l2_subdev_set_streams_enabled(..., false)
+> - Change clearing of sd.vcm pointer on unregister to use a back-pointer
+>   to the sensor to avoid needing to call media_device_for_each_entity()
+>   which causes a bunch of locking problems
+> - Clear sd.vcm (and the new sd.sensor) on media_create_ancillary_link()
+>   errors
+> - Switch dw9719_set_ctrl() to pm_runtime_get_if_active()
+>
+> Regards,
+>
+> Hans
+>
 
-> -	struct dma_buf *dmabuf;
->  
-> -	mutex_lock(&file_priv->prime.lock);
-> -	obj = drm_gem_object_lookup(file_priv, handle);
-> -	if (!obj)  {
-> -		dmabuf = ERR_PTR(-ENOENT);
-> -		goto out_unlock;
-> -	}
-> +	guard(mutex)(&file_priv->prime.lock);
-> +
-> +	struct drm_gem_object *obj __free(drm_gem_put) =
-> +		 drm_gem_object_lookup(file_priv, handle);
-> +	if (!obj)
-> +		return ERR_PTR(-ENOENT);
->  
-> -	dmabuf = drm_prime_lookup_buf_by_handle(&file_priv->prime, handle);
-> +	struct dma_buf *dmabuf __free(dma_buf) =
-> +		drm_prime_lookup_buf_by_handle(&file_priv->prime, handle);
->  	if (dmabuf) {
->  		get_dma_buf(dmabuf);
-> -		goto out;
-> +		return no_free_ptr(dmabuf);
->  	}
->  
-> -	mutex_lock(&dev->object_name_lock);
-> +	guard(mutex)(&dev->object_name_lock);
-> +
->  	/* re-export the original imported object */
->  	if (obj->import_attach) {
->  		dmabuf = obj->import_attach->dmabuf;
->  		get_dma_buf(dmabuf);
-> -		goto out_have_obj;
-> -	}
-> -
-> -	if (obj->dma_buf) {
-> +	} else if (obj->dma_buf) {
->  		get_dma_buf(obj->dma_buf);
->  		dmabuf = obj->dma_buf;
-> -		goto out_have_obj;
-> -	}
-> -
-> -	dmabuf = export_and_register_object(dev, obj, flags);
-> -	if (IS_ERR(dmabuf)) {
-> -		/* normally the created dma-buf takes ownership of the ref,
-> -		 * but if that fails then drop the ref
-> -		 */
-> -		mutex_unlock(&dev->object_name_lock);
-> -		goto out;
-> +	} else {
-> +		dmabuf = export_and_register_object(dev, obj, flags);
-> +		if (IS_ERR(dmabuf))
-> +			return dmabuf;
->  	}
->  
-> -out_have_obj:
->  	/*
->  	 * If we've exported this buffer then cheat and add it to the import list
->  	 * so we get the correct handle back. We must do this under the
-> @@ -481,16 +471,10 @@ struct dma_buf *drm_gem_prime_handle_to_dmabuf(struct drm_device *dev,
->  	 */
->  	ret = drm_prime_add_buf_handle(&file_priv->prime,
->  				       dmabuf, handle);
-> -	mutex_unlock(&dev->object_name_lock);
-> -	if (ret) {
-> -		dma_buf_put(dmabuf);
-> -		dmabuf = ERR_PTR(ret);
-> -	}
-> -out:
-> -	drm_gem_object_put(obj);
-> -out_unlock:
-> -	mutex_unlock(&file_priv->prime.lock);
-> -	return dmabuf;
-> +	if (ret)
-> +		return ERR_PTR(ret);
-> +
-> +	return no_free_ptr(dmabuf);
->  }
->  EXPORT_SYMBOL(drm_gem_prime_handle_to_dmabuf);
->  
+As mentioned on the libcamera mailing list, I ran into this exact
+problem with the Raspberry Pi Camera v3 module (IMX708 + DW9807 vcm)
+where the lens actuator remained powered on when nothing was using the
+device.  This patch series, along with a change to the dw9807 driver
+inline with this  series fixes it for me, so
 
+Tested-by: Naushir Patuck <naush@raspberrypi.com>
+
+Would you like me to add the dw9807 vcm driver patch to this series?
+
+Regards,
+Naush
+
+>
+> Hans de Goede (6):
+>   media: v4l2-async: Always put the privacy-LED before subdev unregister
+>   media: v4l2-subdev: Turn on privacy LED _before_ stream on
+>   media: v4l2-subdev: Add V4L2_SUBDEV_FL_PM_RUNTIME flag
+>   media: v4l2-subdev: Extend V4L2_SUBDEV_FL_PM_RUNTIME flag to cover
+>     VCMs
+>   media: dw9719: Switch to V4L2_SUBDEV_FL_PM_RUNTIME power-management
+>   media: ov02c10: Switch to V4L2_SUBDEV_FL_PM_RUNTIME power-management
+>
+>  drivers/media/i2c/dw9719.c            | 23 +-------
+>  drivers/media/i2c/ov02c10.c           | 22 ++-----
+>  drivers/media/v4l2-core/v4l2-async.c  | 40 ++++++++++---
+>  drivers/media/v4l2-core/v4l2-subdev.c | 85 ++++++++++++++++++++-------
+>  include/media/v4l2-subdev.h           | 11 ++++
+>  5 files changed, 116 insertions(+), 65 deletions(-)
+>
+>
+> base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+> --
+> 2.56.1
+>
