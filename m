@@ -1,122 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797370043;
-	b=DuQETTw/hadn2EH0fStIBSKDmUN2x3MIQJP0kjE/dDPw19ZrJU1oXuF2Vul61xPsTB/K
-	 P2mL3UgPPA5g+5dYNdQyqCLJ6o+onMfsODidO49Maa5eHv1DOH+7YrgbB2boh8cG5QIiL
-	 ntOWMD+iburLVLJtsRHbepF3hYBI44aB6zBxlzrOruuPpyON8d6bzGhKfjbRM/55VQvax
-	 MlMFTQ7QZSR51N6LzSs2COvKGIRiFQk9wqHtxnWJX3QQ36Ai8NKroD2DdfWoNQDCQfRRo
-	 S18+20/LWw7eH/9m5Xf/iYAw1vRS0dxv2CNk8RZt2ELeouVmYe/OYbMt1CuLiJzKBvQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797370043;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=EC/O2f1YsOg+J8L5kDl5GHioldN2eUdL6fv3fTxsnNo=;
-	b=uaH157fSsoSOa6BUAvVOpKzZaOnCq7GivPVimMD3VwT5n/h3DW3zORQtC4+6sbesf3JA
-	 oZSYBw86lohFAqius7txkqSvjkaRhoMo1m48l3WwFeOs8G8i6we5ltrlPM1l/2XMejJUd
-	 rIB1zdl6uBDktO1hGuvpyC/VznDm7SWzFYiRxDTf7bDY8fjvlVb+dNDAEan7GZpWfaeHj
-	 TPYOCs5Wbd/9HteInQuV+0iEDuVJZ9kGz+1LfrLWfsBF7t60sfwe0jv2YioySQkUdnLSP
-	 gl2vHfJLOVhBRQluYa2nro5uVw+dIz+1rv4ebO8lRdV/prkmgEdPKrkAEeAwmY43LAg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ragnatech.se;
-	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b="5RfuBp/t";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rBWDariJ;
-	arc=none smtp.remote-ip=202.12.124.146
-Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797370994;
+	b=KCOi/HqN/m7dXj/x42PrIz9K15k9vXsx4EBh/E6hVLJ1dYpZQpLhKzmQJpVBR9rtnLMz
+	 HretizG8HCzWr7ITPflms4J1KtqV81Zhc4214nrzpwuuYtAUBPZYN5Xf51LuKS7sjkeEy
+	 +HJHrLDCDeLQbfAEN2Q+6txnredeGAA0a/dC69ki9+FrOX9FfM9jzxVCKQXsIZpz8TWlb
+	 AnjD2vhW8PoGae0drIRMvoqo5F6PLKAfyHZLHRwZa3rUq9uME9FcawV0dW4jet2f4f2AI
+	 /D6mEWI4TKQVQEfIC2dLaoA0gzjtqPqlLTpTLNy/Z764449O3xHXaL0+J51o6aPeLug==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797370994;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=4+in3mqGVu/K/FWLPUw36jvTAvnmQBMIgVnxbZfsPQQ=;
+	b=Vo8DaF4QAEyTMbUw3i+WRtXZrN1srrQXNX/+XvDzdScGA1auycHAw95VWgfbakiO/xEV
+	 2hO9UDqEcyEzsqigw8TCFi3KmQLC1SwGHKqHefNMAaSTIDwtEFr8+m63rebmIX9JXpiIJ
+	 aQGk/AA7TMMM46RjiSR+GRRKRj1c7+ifXsNK/4VfmDcR69EM36rYjLA/PagnON892USd8
+	 wIe27S0V425fPxnIKR7Yvl5iZiSWFOZU1Ao1VS3+36Td2CzDzL1qywF4K9a4SjqceyQKu
+	 5tsfuW+xfRykvrfnCiu/3n1rJEojMoSIt6Ikv0i1YCvt+45hcGB7sANeHoOJ2sHD2Ug==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=H5507HHp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B0D9606A31D
-	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 21:27:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B0D9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D45B2606A31D;
+	Tue, 15 Dec 2026 21:43:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D45B2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=5RfuBp/t;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rBWDariJ
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.stl.internal (Postfix) with ESMTP id 9237E1D000B8
-	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 16:27:22 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Tue, 15 Dec 2026 16:27:22 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797370042;
-	 x=1797456442; bh=EC/O2f1YsOg+J8L5kDl5GHioldN2eUdL6fv3fTxsnNo=; b=
-	5RfuBp/t7QhuiqovXooqVyzc6Vx/9s6DCCOedH0zXkoB9sSBYtyB+wGkYfjLaoy7
-	HJECJvw7fzhYsnKxtzFl/LGjCgKxDWUwgUqeNTXCo0m2K3gC5Rpak/4rsRWCWSHu
-	MGgkuyAxFPlAYY4a3X74NPWYy8HrzdFtOV49i09Qc2zDedQvQi1Po+NyljZu4nYC
-	TYliltww7kaONQGstOmH0bjpnyUZEmRzQ6vruWC2bi77q3RnvSgdNqmhy32il4CV
-	41Zqug8hiHPfItTIMZ2j6m76b7O9GIlUPLVoN6UhsFq9KkVgTZZ59/qHIM5EP+0i
-	lxNr0A4P8LggRkzFSYHcRg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797370042; x=
-	1797456442; bh=EC/O2f1YsOg+J8L5kDl5GHioldN2eUdL6fv3fTxsnNo=; b=r
-	BWDariJ5R369BiVfwiPPCrjF2P8+GuMUPR2heJxniTnk7wO9M5bnJQRITtqFbdMf
-	zGQAFHvagdho1FJ/gNKHBMxZObur+0wVF2pD1QwgNs9/YubpvZhuYvJtE1/hsKNj
-	dAVBqHJfyP+jJBA8cIcauFCdQQrlck3tw4U/nEBRkChoqdDTNKaGDhQ//wf9crs8
-	wyBbSjm8cxvo0/pHYVcbOuxlyUq2BI6IOyqkjz1gs3sA9G1R2toPT2RlJQBVoLdL
-	XcO6vmiikn4lWBAuxn4PE7DsJf5IRMa+rekx67lNLXNMPSJWcUEOCbZR5HjjAJPl
-	LICClbqSvm606Wrzgv0Ug==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797370042; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
-	rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm3:rsa-sha256:y5rYs2z+N2/Dax9sw07vCpIDdBwTbm6DR9+rikW04auM6ay
-	qhwm8wjZO69UNUIbKi+GB7a5zKQFG2MpVDGTpVO6ITQoMoouagobFGd3xNSep/9e
-	nmvamOV5OfXhpZ8hSBGFExRy+qlZXP9Vm1s2ItdWheG+BOova5cUSjPSZs6kYQFB
-	E7DyfT87N05HudNvdznymHJMs9UKqFAmjB+Fy2PA7tpUzvftQv6PkB19e5NZ8XY2
-	ZVsOy3z14P7n9tBFszDYFKAxEUdhB65MxirBfoInkDuZZRbVoxR4ugF7/KMiKgnj
-	FOz3JDtF2Mg9WjWosZLh2U/ko6VPcBhIsdAGfKQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:smTZAajHuEnl/a5299d7Bq/8DOd7zrPil9DDBLwXmIM=:7w+5qtL0rIvHivfzijmFe3n9zSJhR22Ilzt4F63Fins=;
-X-ME-Sender: <xms:urAha11kI2WRlro7ygLawBQW0JAzU0Dl63QRBqTNS6WtDyebfBM_QA>
-    <xme:urAha55XGeFVO9KhlJ3CY2ZgPyV2EH6pUK3ozWVAN0r6jvj_qDVQ46odntjHvJthW
-    vabY0ftYEc8EXfhMQcBsP1znPlpW8c7HA4DBOXpqXKDJWvYQun2OT_W>
-X-ME-Received: <xmr:urAhawV4axOcbBRUw4D0pTOC6goVNr0daW4vxq71kVZJzj4jaTXlbnTCze8QHIyliGOwXXBnkJheiTTT1o-Ub-X6gmMHL-g>
-X-ME-Proxy-Cause: dmFkZTExroiPXFrKZDgpPQmc6cflCMxQcZg30oWYgzo9cpDCDeiONhO7cKYWAFMIi9pwEY
-    HuZIyry9+pZGumtUb8xB4jnLIZsYRPiCGOC0H+5zb6NJtkpGJKIddclnm75njZ5sYB5EPg
-    Fvya9meVJjG6zfT/hpXwO/smyrtjSxdlcs9Km8jHBWMiMkVf288w/6Y9QCouNL4B9rBwNU
-    DPcnHhtctWwr4xuuP92Mf/buvokKEeYEPZLcouy+VVqrsnVvhYkND+ictE/8QeR2TqBXuI
-    wa4//k3+IkxGqZxabS1RqS18vEIE4Mdq45KJgwvyQajCC61vLulT6ruC6w5KEQrOWsIZoz
-    b0fFoqp0EFtoYzZVtgn/AWFqsumhwmb9SsgSnDGwcsX0KvHuoq8CIrKOHEwNu0xv6QgLWo
-    oDwj2RPHPfyH+XXzo2imaCTzhfW/X4RiN65T+pPgRoyu3wn0kQj3AaZ3a1v1hwTmV6aYOL
-    jLUclMOnjjAda92iKntt/jUrIORt9tErYqlsiVvzGeY6I5p9lVVXn+YSkVMyMWY0WZB9oe
-    wVzx27hpIt9xFlKMG13PZw5rz6U0wnZnVe8txbTEjvG/fosEzGlHj6CFOaEHMTxkVnTMY7
-    VAfQb+uHtsVovNRQWbAc9fK9b+28Vw70XD1kdBDpeZZgNp3LfsfV6yXsjCdw
-X-ME-Proxy: <xmx:urAhawDmyBvwTpwwaRxSl0IbxzAHsskqeOi1-Ppo17HP9A67yQs2vQ>
-    <xmx:urAha34BGeP_rXQnitFQWL6TNF_xJDFvh-vByFcqqfklbWp9ni_lrQ>
-    <xmx:urAhazy9UegzR-N5V8N7vX15L7Tatrpul_cfslrnLA2U-IoYFzHgHw>
-    <xmx:urAha2wNNHlf5xM1VO68NbhNp5Y_sY72D1XdQbyXb-fLy0ODpDwA0w>
-    <xmx:urAhawVNTKDzrkVu2rwHum1Ikam11R42gJ0Iq-lvJEWo9I3LyY78eBXR>
-Feedback-ID: i80c9496c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 16:27:21 -0500 (EST)
-From: =?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: linux-media@vger.kernel.org,
-	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
-Subject: [raw2rgbpnm PATCH 4/4] Add help printout for --stride option
-Date: Tue, 15 Dec 2026 22:26:27 +0100
-Message-ID: <20261215212627.3703393-5-niklas.soderlund+renesas@ragnatech.se>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215212627.3703393-1-niklas.soderlund+renesas@ragnatech.se>
-References: <20261215212627.3703393-1-niklas.soderlund+renesas@ragnatech.se>
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=H5507HHp
+ARC-Seal: i=1; a=rsa-sha256; t=1797370963; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=kCFxxtZNXO6dHCq7LRlELG7MgJqLysLGUOnwCGm4XMaVARVs2agw+xrei8WC37Iri2ruimB4D9+qRjpgQvjpFA38fmJT/6VDbUblASnBZ730gF21lRI7kKyI0beoJySNkzJpA8zwjUwtw2YHDjZ1vEZhbIa1RIUEbwMNAyNwxOo=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797370963; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=4+in3mqGVu/K/FWLPUw36jvTAvnmQBMIgVnxbZfsPQQ=; 
+	b=PEX8tBWCGaoteYDrewu7Q4pSvPdz3Xzk++j0Ceezu7dp2eIr2B0L3k7FwBLgTMANnFREzJlvsuxmHJ09CRJI6oqilkWq1gEJFdS7CzmYmEQDj99NJT3jFPKydbUxiuU3KWFVIjGjF53gGwOFgUSW8Az0Lq5vve81jp0adOrCgo0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=dmitry.osipenko@collabora.com;
+	dmarc=pass header.from=<dmitry.osipenko@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=H5507HHp88TdSBR6u5cOpyiwgdUMJ71mso+pHBnk3zgUWQt4IQpYrQd47F4L8ZpZrW6os669LWGi+AMhtF8R18NkC8wmu/VobEbCoEkICrVPNjASXbCsL4vJLf/PcdVc3aPVKMJe6sCaV/00B7+ClnJAEzTNl1YUoHJBW7FWB8E=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=4+in3mqGVu/K/FWLPUw36jvTAvnmQBMIgVnxbZfsPQQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797370962270286.3021505352307;
+	Tue, 15 Dec 2026 13:42:42 -0800 (PST)
+Message-ID: <897c85e3-c7e2-4173-b2d3-e11a8a3e245d@collabora.com>
+Date: Wed, 16 Dec 2026 00:42:36 +0300
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -126,29 +58,70 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 3/4] arm64: dts: rockchip: add HDMI RX audio on RK3588
+To: =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
+ Ricardo Pardini <ricardo@pardini.net>, Igor Paunovic
+ <royalnet026@gmail.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-media@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ kernel@collabora.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20260721064115.64809-1-royalnet026@gmail.com>
+ <2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net>
+ <798cef54-e6c0-4e79-bfb4-9101fde716af@collabora.com>
+ <CS85QZpsSnSzhI_U2uHIiQ@sntech.de>
+Content-Language: en-US
+From: Dmitry Osipenko <dmitry.osipenko@collabora.com>
+In-Reply-To: <CS85QZpsSnSzhI_U2uHIiQ@sntech.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-When adding the --stride option it was left out of the help message, add
-it.
+On 12/15/26 20:11, Heiko Stübner wrote:
+> Am Dienstag, 15. Dezember 2026, 15:03:50 Mitteleuropäische Normalzeit schrieb Dmitry Osipenko:
+>> On 12/15/26 15:36, Ricardo Pardini wrote:
+>>> On 21/07/2026 08:41, Igor Paunovic wrote:
+>>>> Add a shared simple-audio-card routing the receiver I2S DAI to
+>>>> i2s7_8ch, the receive-only I2S interface dedicated to HDMI RX, with
+>>>> the receiver as bitclock and frame master.
+>>>
+>>> Tested on a Mekotronics R58X-Pro (RK3588), on 7.4-rc6 with this patch
+>>> and a board DT that enables &hdmi_receiver_sound and &i2s7_8ch. The
+>>> board's HDMI0 output is looped back into its HDMI input (3840x2160@30,
+>>> default EDID). A 440 Hz / 1 kHz L/R tone played on HDMI0 comes back
+>>> on the "RK3588 HDMI-IN" card with the right frequencies and level, at
+>>> 48 kHz and 44.1 kHz; 60s at 48 kHz without xruns or dropouts.
+>>>
+>>> Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
+>>>
+>>> About the cold-start issue from your v3 testing note (EIO until a
+>>> video stream has been started once): the driver sets AUDIO_ENABLE but
+>>> never resets the audio domain, while the vendor driver writes
+>>> AUDIO_SWRESETREQ right after it. Doing the same in
+>>> hdmirx_audio_setup() fixes it here: capture works right after boot
+>>> and after each replug, without any video stream. I'm sending that as
+>>> a separate fix to linux-media eventually.
+>>>
+>>> Heiko: the binding (ee6a964dca65) and the driver (d667a3c4d003) are
+>>> in mainline since v7.4-rc1, so 3/4 and 4/4 left behind, do you need
+>>> anything else for those? Sorry for pestering, let me know.
+>>
+>> Thanks for the testing. Feel free to send fixes.
+>>
+>> Heiko, could you please apply the device-tree patches?
+> 
+> I assume the media parts got merged, right?
+> Because there (as always) was no public mention of that.
 
-Signed-off-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
----
- raw2rgbpnm.c | 1 +
- 1 file changed, 1 insertion(+)
+Media patches were merged
 
-diff --git a/raw2rgbpnm.c b/raw2rgbpnm.c
-index 98fbae92ca64..414f0d0f1c03 100644
---- a/raw2rgbpnm.c
-+++ b/raw2rgbpnm.c
-@@ -1104,6 +1104,7 @@ int main(int argc, char *argv[])
- 			       "--help, -h                Show this help\n"
- 			       "--high-bits, -g           Use high bits for Bayer RAW 10 data\n"
- 			       "--size, -s <XxY>          Specify image size\n"
-+			       "--stride, -S <stride>     Specify image stride (data + padding)\n"
- 			       "--swap-rb, -w             Swap R and B channels\n",
- 			       progname, argv[0]);
- 			exit(0);
+> Anyway, we're past -rc7 now, so I haven't yet made up my mind if I'll
+> wait till after the merge-window or do a temporary branch meanwhile.
+Ack, thanks
+
 -- 
-2.56.1
-
+Best regards,
+Dmitry
