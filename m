@@ -1,90 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338178;
-	b=HdNYJelojGuvS0SGi5mSQep9qaYv6qL+tGcrHvfQj40NX9+tRES0yDqeIr7SjhqeM69G
-	 kdNvBoH/bLAFR2wWwCMQTDwsiY4Mb32lpw1mgbnADYezyY05FgI5DSixOdExmoMK9NiX9
-	 bK6PbjdW+tWwSucAujr/iV0zHtyY0sIO4tyaMpyH7MevyMHpIkSO6uNrTAe6Gw3Gyx8Wf
-	 2ohY2GZ1L6RSjSJPdyFxi9F4ClDXDRhkSylZtlK/eeR3trPyLLi+qvOGCIXm0SIq3IJIE
-	 nUUzoG9/e2SgF6FPkCHzrunM1Ap4XUjKq4oYXNmht/CxRzH12etPfe49fyEvvt6TX+A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338178;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=9rLrRDjsWhXM30qk7QrEv6sbEzTQXa8bWrloTWPleKU=;
-	b=X95TpoenhLZeNtiFYi9+1z0MBDbJ+h+MdAinj5teXKuFeHFj9LG2Ql3DXCAhQdA7yjgW
-	 Idj3aLsNikdiEbMe8hZNPJZtYsqvRrU7FR/OKaN3T2tlt0GXEBLTDc89iSlrv7wT0vn8X
-	 1ir9JdtsLR09XJnNiVTKkuYbAITiVJHpA3LFyRyHuHgKIVy0Qc8UjDvViHq+l3M9/Mg71
-	 50Qzu/Ae7Id79XDstM6MxlUCAiIz3wsiYnHMZiimH7MzREn20nSXhkwUpKldjzGbClr42
-	 uBNgYJIZAeu/85tyrFGpWQexRKZeJVNw2HUGLbfzhGG+sq4ZP8EJhC44QRBZ1ftoVZw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pardini.net;
-	spf=pass smtp.mailfrom=pardini.net;
-	dkim=pass header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256 header.s=google header.b=K+ceuBLP;
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797338891;
+	b=W9tMfuBRvyibPMxEZTkqRzH6a5azAs7diku1sXtWsimNNd5aBTYqAwSFGbHTmIC+WYyJ
+	 /xywTl7FHk4w61vpzGpiuCUc6yKz5d63VDEwN9Z4JdC6dcG4c7qe4b/TzVS4esRyLHhEF
+	 cZJSB/h/gLvLhGcAoQgmjJcmS98DsnGWAHDfDUA9QfkiP5d7WsOPi1ZKg8ylX8l1wehCJ
+	 sFVxFiM7W0mdD77f1gt5BzbnQMeTdFZs9hbSZYC3iayqg9ZggRR+xsi1EbpGG1jWGpiY6
+	 v3Y4B/sLz9GYGWioWCY8nAxgfyz/VfLUpyJ01MdwyDmKaHwRxksQjgqBQUgJNfoksAQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338891;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fi8dio12ht75UoX45VndZW2DgGbXAzJ6drfmRSQbVag=;
+	b=f4J4TmchEjakza95+EqCwABUjhK+5TE5MfZ10O8/hUI5gbix9zEPIcZHOzXEPX7I8ILF
+	 votLoXBKecIs8/vqwd29LiP2JUzyW63hjdSz2Ej/WSOmAcTyKhGxOjkDeoo5eWIdwuknX
+	 Xjt8ZTviSvl+jTN+XesKD1Afuzr3ycQhCtMHtes8j2qb/uZ7yWtYp4516IpateHB8NgFb
+	 zz9VTUxdCfMvnH4MggcgjTQE/mnt15zc4ZrKnceVeY7Ww7fNuiCAig0cFqzrFjH5xPYIa
+	 I5s+iMa0twiMzVFShtuPdueDDM4Jov21qexKaXcH2gCiphfQDcq2TlOP4LqaquGnuXw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8IBvXEg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 569F6606A682;
+	Tue, 15 Dec 2026 12:48:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8IBvXEg
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797338890;
+	b=G9fOe8Qmq2bT+mhPfKdLgMT//VrUyIgwRS47CsuZLZuhSAvGsj2QzU6gi2Cj5VtP0S+K
+	 2x3gkK4DllA+E1II/fz7WuXGYNYORdGVUyLA4bTgiWBlctR8BXHCCLO/X01iXLE9plrtk
+	 Rfsx5vI7Rh17AS6ZQ6hBnHSCWu8RUMWIqa8sKBmFTQDB0ozdAz3YAUmuR1L8qcAX/PcLI
+	 FJuLAamR3Q1zs+ECYXwad/rXdQxRlCS1wyl2aS7j+Na7o/xNuRrt/rquUeg7G8nKlQsP3
+	 HfusA11v4ImLj7PlLkej7xH3AN5BjnhK6HBdZsIAEzXh8CsgBDpVZU2ZXiYPtWGeeEA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797338890;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fi8dio12ht75UoX45VndZW2DgGbXAzJ6drfmRSQbVag=;
+	b=uO49L4T+mY0H3XkpOa3SAqYpMz8k+LAqSInp0xcYJjRY0cCf4EiOYs50QuxQW7IFmwol
+	 0C+4k3qbneaXB9Q9DidGxO7bjs454nFWVc2iOpPLvYSVe2FPdsmvOyN9dnLT2EoJBq+jP
+	 C6pzGz3nRdzwQvM14n6ph/tF8HTHhTH5cfn+cbUq6WJalSdhgXf6bkZG9FqO5SJNQsrlv
+	 vBq77HgvpjhV1ZdEd9RwYnDsPdXqNjkM+nYgJ3DBYzrbCRyP3x2IpxdvnHcUBKF0srjxX
+	 9WvHzAryRfo/rCnaroHGOF7ows0NLsJkxzMlhkIjgA4+EChwQH9phLdEy95pj3zgoCQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2330F606A329
-	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 12:36:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2330F606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pardini.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pardini.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256 header.s=google header.b=K+ceuBLP
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c55ee895fc8so105305266b.0
-        for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 04:36:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pardini.net; s=google; t=1797338176; x=1797942976; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9rLrRDjsWhXM30qk7QrEv6sbEzTQXa8bWrloTWPleKU=;
-        b=K+ceuBLPhVUZ6CImK6EjaUscZKrbNvgtrFc/KHJrPK2mCiBhLlX5mqPp1oXCI7vVWy
-         8UqVFPvUE44ZgXzDVJpmsdKiHs6i/N5KCQLsvDicIbGQlmrCbNxieLzW/IMyoU7QX17t
-         JB/Hc34TPUaEzC5oJuaDFcsgDne3EmsNfekKIfbrNXqiKHhSLgQblX2TGjemkoqHmrG0
-         tzT2V0npirF9G7z56XTD+p8RnfTgJt/FSc1BSkGdneslBjd+9LREUpCUhpv/c563i3rI
-         no+AdSs+ahQU7F2h7Uw9PHoG/0V4OJ871BB38wefMW9UO8HkV24dnOs5XTCwJD0XoSVL
-         GpPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797338176; x=1797942976;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9rLrRDjsWhXM30qk7QrEv6sbEzTQXa8bWrloTWPleKU=;
-        b=ANbk1FUHTKMzxhcEzlYGwnpjXzL4YuNNi/Kc+bggYvWlMbbyax+apuVJi8mgvpCpcM
-         hPVqa+09yRGRDzUbB9BvqG6eC6TsCupD3O5+qhyxZ+F9RoV53HimRGrU0o0juTI8Mz7h
-         5TAd/iel1+3Il9DqR6YBCOVFNozLLcTTOC06nBsrgUVUy5kw6oHmNU/JW50I2C3JPv2Q
-         zbT85/0oCQG9P+wKipTl3P6eXJUiX+jogmG1DrYdhgui8eaxmJZvCD4rNFCr5cfYwjGN
-         1NjVmJI0ePgXvD3NbDOIgfcjtlrX8pgNbq6TGeB0nqPeHCdzBf597HARB/5LzIPSKi1K
-         eHqw==
-X-Forwarded-Encrypted: i=1; AL+hErGEoThBHIU9tQnv5hsAPiAPwnyu2PJ4lbygkohc0DsEVDbEckekoH2Jx8hW2HuPP1RTOnKJf0S0L544ew==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/jEArNLKqgwecaLEOphk0sg+o7/zR3rie/2Pv15LHN0qJektrP
-	zCKLg+8h5gYfftsJtI7KY7PYQ6pJVyCwG0VssXnP2SxkrE7TIjVHe4nXn+zTuHIfQw==
-X-Gm-Gg: AZFdTZfVbFEJkBwkLJJDbVJrJQRiQ6FyLyGg9kL1Uy7hu/EibDLAtZYEjrKnPDr5QL8
-	TBtcUlnlCNyRKYq+XFKDPT594I8vVrA7KaZaQW9itjO19bYJdkdAsqlkJs6AqeZ/HB5UlV2tgGO
-	bjdMPN3eRKWwB2RIedj9SS07H0W+tvxxWM2Eiyt9/8jJ5ciDrLpJjB4fZC0ScgLNZF+e9GaXQMD
-	jrBBFmVCopht1fvMDEZAxQ/MMcQFd2SsvmPPcOB+phSwSm/vr9+jN6qVuUCnuhSTQ6dTrq03VtP
-	p0baZryQH2WcGz2YLNJi5PJ9GphlU6oLnZnQfDVkveT6w51ulV/rVvrtDfSIK5Hoa0qUh6Z26QG
-	4E6WaWK2Vsg82l+I/AoAdzW55IakvE9dqR5oBvv9ML/P14dpxTLk7MtLuWQWvlOyV2sQ2c8NmJk
-	yNE88lHDx3/srd2AS2/pKzC588y44mDAuswQHiYAu65VI5aQ3OaIIrsnSLusncrrN9m9OSKlHJ5
-	g/aDNufweO9O2/dGhCF1fu1qBc5siuWsi8u+XG/2lbjUY1BwmPp4/W29vS1/lubkvQPGaDM4HTS
-	0T3FVPyKzsEjlp+4pMjjPaPJH5RCK4Dzr+RO7TUJqPB5cptbPcDKeAoRnmgQ/VLIJvLMrJEZNmY
-	ql6mXEOQ+TOHEG0zYK3U342SdrpFk8kx0qRbro9OzoYbrC4uEB1iBc49HJz+trIwEPRa+drTDlj
-	OUkxpkHr3N3K9GDtogszWtmw==
-X-Received: by 2002:a17:907:6091:b0:c55:7351:eedb with SMTP id a640c23a62f3a-c55f384cf92mr689233966b.22.1797338176307;
-        Tue, 15 Dec 2026 04:36:16 -0800 (PST)
-Received: from ?IPV6:2a02:a466:4d7a:0:708b:b0b8:18f7:2be9? (2a02-a466-4d7a-0-708b-b0b8-18f7-2be9.fixed6.kpn.net. [2a02:a466:4d7a:0:708b:b0b8:18f7:2be9])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783ee46sm54009466b.44.2026.12.15.04.36.15
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 04:36:15 -0800 (PST)
-Message-ID: <2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net>
-Date: Tue, 15 Dec 2026 13:36:15 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 774FF1F00936;
+	Tue, 15 Dec 2026 12:48:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797338890;
+	bh=fi8dio12ht75UoX45VndZW2DgGbXAzJ6drfmRSQbVag=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=G8IBvXEgGUftjHZ427RzkAicvw4bG/sM+KhnLWi2R9ZzLfkFQ3fkqrz2qCBRJtmgU
+	 fLjGzWadR0OJO/RNtUJGPRWF+kXLZAHXDh09UbNgGAWFjvRE7XlmKLLCbmgNupSSIR
+	 11sWx8g/c8t5fETXuKbuVJfgWDrT83+rdp417UCts1D11ffIDZWbi03tV6GHOK5wOW
+	 rahhLAl74+5eMSNw2loeaqnyU1s9BAPcwFFt6DJMIttQxMj9mzT3tEhJqvBgGW8A0d
+	 6oauN+ZpDrckEE1amozhV9mpnXziJXNYLMj81CUy5eVBZvkWCZHEaYRIAyn7mzIlK0
+	 ah9ViTQNiCYyQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 077B054127;
+	Tue, 15 Dec 2026 12:48:10 +0000 (UTC)
+From: Minase Ray via B4 Relay <devnull+nemu1.2500.o.o.gmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 21:48:10 +0900
+Subject: [PATCH] media: i2c: s5k3m5: Fix crop height returned by
+ get_selection
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -94,50 +83,69 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/4] arm64: dts: rockchip: add HDMI RX audio on RK3588
-To: Igor Paunovic <royalnet026@gmail.com>,
- Dmitry Osipenko <dmitry.osipenko@collabora.com>,
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-s5k3m5-crop-height-v1-1-14caaeec6914@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBCF4auUWTuQjEbEq4iLJh2bsTQtmShCy
+ d0bdfnxeP8GyllY4dptkPktKktqsIcOQuzTyChDM5ChsyXrUN10nB2GvKwYWcZY8OJObTTkjbH
+ Qjmvmh3x+0dv9b335J4fyLUGtO1Ilz4Z2AAAA
+X-Change-ID: 20261215-s5k3m5-crop-height-85426102b001
+To: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>, 
  Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
- linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, kernel@collabora.com,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20260721064115.64809-1-royalnet026@gmail.com>
- <20260721064115.64809-4-royalnet026@gmail.com>
-Content-Language: en-US
-From: Ricardo Pardini <ricardo@pardini.net>
-In-Reply-To: <20260721064115.64809-4-royalnet026@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Cc: linux-media@vger.kernel.org, stable@vger.kernel.org, 
+ Minase Ray <nemu1.2500.o.o@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797338889; l=1198;
+ i=nemu1.2500.o.o@gmail.com; s=20261215; h=from:subject:message-id;
+ bh=gxC5h2SX3KJP2otdzQdxKSgywQuBsECEKknP8DwFV30=;
+ b=GQwSUOYAwJbDJCNnALs4TQTHQKqUs5anEgWV7UezcVSBbVvgKlOv2Rfm7RlLr4TZyjy3fBPZJ
+ CWp5JtK9l38CXGIDny+7Lo0RM6r/5cO4Nsg8Z3uOkT3PbHeLsT/GTwG
+X-Developer-Key: i=nemu1.2500.o.o@gmail.com; a=ed25519;
+ pk=9wd0CUTSeF6wZ8XfZxKudI3ko8o+Fe2XFmlv3pc3Q4M=
+X-Endpoint-Received: by B4 Relay for nemu1.2500.o.o@gmail.com/20261215 with
+ auth_id=1884
+X-Original-From: Minase Ray <nemu1.2500.o.o@gmail.com>
+Reply-To: nemu1.2500.o.o@gmail.com
 Content-Transfer-Encoding: 7bit
 
-On 21/07/2026 08:41, Igor Paunovic wrote:
-> Add a shared simple-audio-card routing the receiver I2S DAI to
-> i2s7_8ch, the receive-only I2S interface dedicated to HDMI RX, with
-> the receiver as bitclock and frame master.
+From: Minase Ray <nemu1.2500.o.o@gmail.com>
 
-Tested on a Mekotronics R58X-Pro (RK3588), on 7.4-rc6 with this patch
-and a board DT that enables &hdmi_receiver_sound and &i2s7_8ch. The
-board's HDMI0 output is looped back into its HDMI input (3840x2160@30,
-default EDID). A 440 Hz / 1 kHz L/R tone played on HDMI0 comes back
-on the "RK3588 HDMI-IN" card with the right frequencies and level, at
-48 kHz and 44.1 kHz; 60s at 48 kHz without xruns or dropouts.
+s5k3m5_get_selection() assigns the mode width to the height of the
+rectangle, so userspace gets a wrong height for both the crop rectangle
+and the crop bounds.
 
-Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
+Return the mode height instead.
 
-About the cold-start issue from your v3 testing note (EIO until a
-video stream has been started once): the driver sets AUDIO_ENABLE but
-never resets the audio domain, while the vendor driver writes
-AUDIO_SWRESETREQ right after it. Doing the same in
-hdmirx_audio_setup() fixes it here: capture works right after boot
-and after each replug, without any video stream. I'm sending that as
-a separate fix to linux-media eventually.
+Found by code inspection with the help of Claude Code, which also
+drafted the fix and this message.
 
-Heiko: the binding (ee6a964dca65) and the driver (d667a3c4d003) are
-in mainline since v7.4-rc1, so 3/4 and 4/4 left behind, do you need
-anything else for those? Sorry for pestering, let me know.
+Fixes: 7d402666094c ("media: i2c: Add Samsung S5K3M5 13MP camera sensor driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
+---
+ drivers/media/i2c/s5k3m5.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Thanks,
-Ricardo
+diff --git a/drivers/media/i2c/s5k3m5.c b/drivers/media/i2c/s5k3m5.c
+index eb08a386c..9f4348a66 100644
+--- a/drivers/media/i2c/s5k3m5.c
++++ b/drivers/media/i2c/s5k3m5.c
+@@ -1054,7 +1054,7 @@ static int s5k3m5_get_selection(struct v4l2_subdev *sd,
+ 		sel->r.left = 0;
+ 		sel->r.top = 0;
+ 		sel->r.width = s5k3m5->mode->width;
+-		sel->r.height = s5k3m5->mode->width;
++		sel->r.height = s5k3m5->mode->height;
+ 		return 0;
+ 	default:
+ 		return -EINVAL;
+
+---
+base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
+change-id: 20261215-s5k3m5-crop-height-85426102b001
+
+Best regards,
+--  
+Minase Ray <nemu1.2500.o.o@gmail.com>
+
+
