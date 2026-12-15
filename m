@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.24
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797330667;
-	b=u4A1qk2Vd0KehKqSLDcomSVBOND9mJmu5DpVmalO0poLtIE3ioUyAH3TvpVIVULb9E2T
-	 /w6ZS/f+yMH+U/Msm1l0cNN2kjIzrpFjHzZ2Qx5hCgR63ppAqZyfKMQWmnKHVPMsxOB6j
-	 Srj2+IWcjbQVX48RJ38OOoCPnIuK8AErSCvKX3UTT12+wV9T6o0wQCdzdgchYI89jndaT
-	 hKM9IoyYq7NfkcQmkFSkDjjeXdY8nRJDP++XhcsSTkQJHyB2vDqRmC/FWzjtg6MC1RE0W
-	 B5rIBxB3GcKO0yTKkpXZEsOiIwd8rRLWNaG20iXg/EUloUQEEz623V6JLpj41wsWqdg==
+	t=1797331628;
+	b=23qye0ifRorLp590L+wwgPsFUOB2MoICzOMpV8fsIGt2r5CBacEYkzRVlwWwwikQHFOw
+	 g7wMAN1XkQ88ojpdKneBoOd4dOFxjQuTRG/Y7qkC/1hLL56OLFcSd6uRpPDuIlx6dKgoi
+	 d+F06w0DsCFMQt9OGvoJkQDjZ2rCCU9K785BKWk0sEvRap0E/5ipvMndkdl1WX5bAnmTX
+	 3ltf+q0PYLG32udqg5yc8gtELyro0KugGsfdqGkALhdcTzxrAXUoru+nLUn4yNUlajJoa
+	 b+ebiYFu5S93mjnQ3ZsFGYy8DItGD6kuPUhwgEPtSyAJYvSYcClXnKYDxuKMW+vYN7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797330667;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=bbBUWyzBME80CqICLHE+NSUtqOb//rkseijNf0ho5VI=;
-	b=f12SMQrRZ966NjOqMSOezcQt/Vzxrqu5Xj/vYKYE9Ioz4oMdfEom3GmhEsbpN/29oiHb
-	 ZW4XmuC4OqvauRhPIIXqLSX2lCxeW1DQjPqH18L58UFs+lYvco3Obl3YDS+6tjSBvMWO6
-	 Ja++mKWhu5OfKFRDnFgNmp7o5zUMgvwXTgdZlUxyIDFHTNNOWH7M280hyQp77aCgzQIAk
-	 zlEWB2DKUOf5v3JRftoHV2CqVYXxnfcEBfD4bQGHk/cZgzxRDWCM2DLMe/d9BZErrzIJv
-	 +0O72luVYPWYa7rj/DLum2HAX9NFFCocJyi8/XXuJkVLX8A0xikOJtePlLU7fBfqTjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331628;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=o4VMmyI/ds2g6GOVRjKT+6rVLBLcBHyBt25EQNOVTN8=;
+	b=4eKthMuxZ9wt3mMZ46a/p9taw2QDiQ1HNOUswF6mdT5Vsbf8uE4M6zqqVn528MY/YUyT
+	 F9vVfRHKTW/uCh90cXRM1zBf+xHkEVQNOKBovTVDivBAX9qU2bh/3J6thH5A2NbRa4ytb
+	 T460X6qz0kcRVYiXirB/LjnqhecGGLvHTlsEKP2ZQtgpNjTMsnNaJ1VU7QS+OVqKzycvX
+	 /OjjoR3O0HPJvPk3sPc3sJ8LPluR1tbDtkXV5jAq63iisr2BQLgqHYBC1i+AM7vmop6p2
+	 Rzfy82dKu16nqFg4Y5wYDXYsNE5Hx9KNtnpIWe5K66Sg5f38d/0qUF+Wo1HQxAEbkpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=a1b7NTTH;
-	arc=none smtp.remote-ip=91.218.175.24
-Received: from mta0.migadu.com (out-24.mta0.migadu.com [91.218.175.24])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=UHgAgQ8U;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D7C606A324
-	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 10:31:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41D7C606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D80606A31F
+	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 10:47:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82D80606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=a1b7NTTH
-X-Envelope-To: linux-media@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=/IDlpU36lyJT95bX+RgLqcebJW+dRX0oMu+R6gpXmhQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797330665; v=1; x=1797935465;
- b=a1b7NTTHkXvMdgUB8eqtTZAVgKO7Ly6D0zExsZ+p9yzV24XZFOL4DBRnxBsWEKH7oZQT5cKl
- DDSlBjmTUxNNIyleHQgv7nJZHvzZt/0jn6+z++QXId2zmPdI6OaozbDwBuZqmNRX234k8f42pwZ
- LVs/mhAAOO22xMDPyAmp2oB4=
-X-Envelope-To: linux-media@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 45e68bae0576a9c0;
-	Tue, 15 Dec 2026 10:30:38 +0000
-X-Mizu-Trace-ID: 45e68bae0576a9c0
-X-Migadu-Flow: FLOW_OUT
-From: Hongfu Li <hongfu.li@linux.dev>
-Date: Tue, 15 Dec 2026 18:29:39 +0800
-Subject: [PATCH 3/3] mm/hugetlb_cgroup: fall back to root when the mm has
- no owner
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=UHgAgQ8U
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261215104658euoutp02c5f87d7af85ec38c16a2999d39aa5f37~xZ5WWib9U0764107641euoutp02N
+	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 10:46:58 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261215104658euoutp02c5f87d7af85ec38c16a2999d39aa5f37~xZ5WWib9U0764107641euoutp02N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1797331618;
+	bh=o4VMmyI/ds2g6GOVRjKT+6rVLBLcBHyBt25EQNOVTN8=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=UHgAgQ8UgbWHVxAP4isakPlAtCbcODKkuxjKuPRKFAS3DgWiHyIJl/yC7BvAe7wSi
+	 XzOzcuYOqP2RcFKbEhgzF/6lMa+0/IV9ErbXNh/+48D/yQkOUJPYfNJaYR7VFv8+yg
+	 vItJHmPT0Z6ihGF2SZe3nZqEEIYatUk+whBz++RA=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261215104658eucas1p2dcb51b36f0d3bdc492576a33ae34cffe~xZ5WF-K2H0726407264eucas1p2u;
+	Tue, 15 Dec 2026 10:46:58 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261215104657eusmtip10108eb2d5a4c54cefd373ac66bcfdc4f~xZ5VZzYDF2399223992eusmtip1B;
+	Tue, 15 Dec 2026 10:46:57 +0000 (GMT)
+Message-ID: <09f654ac-4e63-4838-a3ab-94231fa46710@samsung.com>
+Date: Tue, 15 Dec 2026 11:46:56 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -60,92 +64,105 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH] media: videobuf2: dma-contig: Sync non-coherent buffers
+ on CPU access
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>, Mauro Carvalho Chehab
+	<mchehab@kernel.org>, Sergey Senozhatsky <senozhatsky@chromium.org>, Hans
+	Verkuil <hverkuil@kernel.org>
+Cc: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
+	linux-media@vger.kernel.org, bryan.odonoghue@linaro.org,
+	stable@vger.kernel.org
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <20261214-non-coherent-fix-v1-1-797ff380c36c@oss.qualcomm.com>
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-b4-for-memfd-cgroup-v1-3-124d43ed4e63@kylinos.cn>
-References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
-In-Reply-To: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
-To: Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- David Hildenbrand <david@kernel.org>, Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Pasha Tatashin <pasha.tatashin@soleen.com>, 
- Pratyush Yadav <pratyush@kernel.org>, 
- "Gregory Price (Meta)" <gourry@gourry.net>, 
- Dave Airlie <airlied@redhat.com>
-Cc: hongfu.li@linux.dev, dri-devel@lists.freedesktop.org, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- iommu@lists.linux.dev, linux-mm@kvack.org, kexec@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Hongfu Li <lihongfu@kylinos.cn>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797330584; l=1977;
- i=lihongfu@kylinos.cn; s=20260915; h=from:subject:message-id;
- bh=gPRe4z7KAudLuvh51LycXjlNsi7gOuuJ/gWFo2tEZ54=;
- b=IBYo14jhzIH+LjuWmRoqRDEKoPZTDIEMvUygNKn/f/zNtYs6hJFtFOg0xaSdABEt4M747/Cmg
- qbROWmtC0lxDdEkFDKS+Kz4Md21/PlxPKpnqYdeTUjuAorve7YiFTdh
-X-Developer-Key: i=lihongfu@kylinos.cn; a=ed25519;
- pk=rUpDSpB3neoNZRlGG6dHlFb3RepiJakcev+ucyqaZzw=
+X-CMS-MailID: 20261215104658eucas1p2dcb51b36f0d3bdc492576a33ae34cffe
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261214170045eucas1p1fa1dcac5599f9a4079345414bf977141
+X-EPHeader: CA
+X-CMS-RootMailID: 20261214170045eucas1p1fa1dcac5599f9a4079345414bf977141
+References: <CGME20261214170045eucas1p1fa1dcac5599f9a4079345414bf977141@eucas1p1.samsung.com>
+	<20261214-non-coherent-fix-v1-1-797ff380c36c@oss.qualcomm.com>
 
-From: Hongfu Li <lihongfu@kylinos.cn>
+On 14.12.2026 18:00, Loic Poulain wrote:
+> The begin_cpu_access() and end_cpu_access() dma-buf operations of
+> vb2-dma-contig are no-ops since commit 129134e5415d ("media:
+> media/v4l2: remove V4L2_FLAG_MEMORY_NON_CONSISTENT flag"). When
+> support for non-coherent memory was reintroduced with
+> V4L2_MEMORY_FLAG_NON_COHERENT, cache maintenance was only
+> implemented in the vb2 prepare and finish operations, called when
+> buffers are queued and dequeued.
+>
+> This is not sufficient when userspace skips that cache maintenance
+> with the V4L2_BUF_FLAG_NO_CACHE_INVALIDATE or
+> V4L2_BUF_FLAG_NO_CACHE_CLEAN buffer flags, and synchronizes the
+> caches with DMA_BUF_IOCTL_SYNC when the buffer content is actually
+> accessed by the CPU, as required by the dma-buf API. Since the sync
+> ioctl is a no-op, the CPU may read stale data, or the device may
+> miss CPU writes.
+>
+> Implement the begin_cpu_access() and end_cpu_access() operations
+> for non-coherent buffers, mirroring the vb2 finish and prepare
+> operations. Coherent buffers don't need any cache maintenance and
+> are left unchanged.
+>
+> Fixes: de27891f675e ("media: videobuf2: handle non-contiguous DMA allocations")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 
-When the mm has no owner, hugetlb_cgroup_from_mm() returns NULL and
-__hugetlb_cgroup_charge_cgroup() fails with -ENOMEM.
-mm_update_next_owner() clears mm->owner when the owner exits or execs
-and no other task can take over the mm. The mm_struct can still outlive
-its owner because other references keep it alive: iommufd records the mm
-that set up an IOMMU_IOAS_MAP_FILE mapping in iopt_pages->source_mm,
-held with mmgrab(), and passes it to the allocation when a kernel thread
-populates the mapping. The mapping can outlive the process that created
-it, for example when that process exits after the iommufd and mdev fds
-were inherited or passed to another process, or when it execs with those
-fds still open, leaving source_mm without an owner.
+Reviewed-by: Marek Szyprowski <m.szyprowski@samsung.com>
 
-For such a mapping, the charge would fail with -ENOMEM even though the
-mapping can still be used. Fall back to root_h_cgroup for the hugetlb
-cgroup charge, and drop the now unreachable NULL check in
-__hugetlb_cgroup_charge_cgroup().
+Sashiko points some issues, but those are preexisting items that need
+more work on the corner cases of the dma-buf handling in vb2:
 
-Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
----
- mm/hugetlb_cgroup.c | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+https://sashiko.dev/#/patchset/20261214-non-coherent-fix-v1-1-797ff380c36c%40oss.qualcomm.com
 
-diff --git a/mm/hugetlb_cgroup.c b/mm/hugetlb_cgroup.c
-index 67446ad41757..51a62f4c4f09 100644
---- a/mm/hugetlb_cgroup.c
-+++ b/mm/hugetlb_cgroup.c
-@@ -292,7 +292,7 @@ static struct hugetlb_cgroup *hugetlb_cgroup_from_mm(struct mm_struct *mm)
- 	if (mm)
- 		task = rcu_dereference(mm->owner);
- #endif
--	return task ? hugetlb_cgroup_from_task(task) : NULL;
-+	return task ? hugetlb_cgroup_from_task(task) : root_h_cgroup;
- }
- 
- static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
-@@ -307,11 +307,6 @@ static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
- again:
- 	rcu_read_lock();
- 	h_cg = hugetlb_cgroup_from_mm(mm);
--	if (!h_cg) {
--		rcu_read_unlock();
--		ret = -ENOMEM;
--		goto done;
--	}
- 	if (!css_tryget(&h_cg->css)) {
- 		rcu_read_unlock();
- 		goto again;
-
+> ---
+>  .../media/common/videobuf2/videobuf2-dma-contig.c    | 20 ++++++++++++++++++++
+>  1 file changed, 20 insertions(+)
+>
+> diff --git a/drivers/media/common/videobuf2/videobuf2-dma-contig.c b/drivers/media/common/videobuf2/videobuf2-dma-contig.c
+> index d4f5e06ee04f..ceb3e6d24475 100644
+> --- a/drivers/media/common/videobuf2/videobuf2-dma-contig.c
+> +++ b/drivers/media/common/videobuf2/videobuf2-dma-contig.c
+> @@ -428,6 +428,16 @@ static int
+>  vb2_dc_dmabuf_ops_begin_cpu_access(struct dma_buf *dbuf,
+>  				   enum dma_data_direction direction)
+>  {
+> +	struct vb2_dc_buf *buf = dbuf->priv;
+> +
+> +	if (!buf->non_coherent_mem)
+> +		return 0;
+> +
+> +	if (buf->vaddr)
+> +		invalidate_kernel_vmap_range(buf->vaddr, buf->size);
+> +
+> +	dma_sync_sgtable_for_cpu(buf->dev, buf->dma_sgt, buf->dma_dir);
+> +
+>  	return 0;
+>  }
+>  
+> @@ -435,6 +445,16 @@ static int
+>  vb2_dc_dmabuf_ops_end_cpu_access(struct dma_buf *dbuf,
+>  				 enum dma_data_direction direction)
+>  {
+> +	struct vb2_dc_buf *buf = dbuf->priv;
+> +
+> +	if (!buf->non_coherent_mem)
+> +		return 0;
+> +
+> +	if (buf->vaddr)
+> +		flush_kernel_vmap_range(buf->vaddr, buf->size);
+> +
+> +	dma_sync_sgtable_for_device(buf->dev, buf->dma_sgt, buf->dma_dir);
+> +
+>  	return 0;
+>  }
+>
+Best regards
 -- 
-2.54.0
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
