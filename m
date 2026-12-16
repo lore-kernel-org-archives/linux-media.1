@@ -1,83 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797393864;
-	b=h8jml5Cg41IpPwuQY2LkWY9aj7dgOTnLP8kjl+PMNakPne3rIRyYLg+/9qYhag/dFrN3
-	 ji+Fmony6xlE9c4Cyy0NeWQyCiEKQ9Ud4Q8E3Lv9f+1PNcBlcdrmPvc6ZGHfK6Kr/s/D+
-	 UPPDrk0FgBV/LZGgjDHcfTGa6AeDSNV6/mCKemyz957kvh0Wx48ZUxVa7grOxHvbkMbD2
-	 dAKE4t4NbZMu/GRqpFBKLPLdOiodDi58iivBWy7tU1UZIBtlS00jt85SBB9feyXlXCiTi
-	 uGBLFALGrAdmoIP5k7Iy9cPgKElR3d5VVxcZVAlM7VLTd/Ari3bwA3lRDqMfpl8bqyw==
+	t=1797395003;
+	b=4oFq10LA127GXzsgFR3bp0e/5VHxZ6APsN1yF35cwMcImpqV2yLFikfSxkZtV5pt2Znk
+	 m8aS6CnCXNDkVUWLeLukVpBbUDsrf2NPW8Aey2XtamJ0rQ3FJAWJ9GuupwhrvHyGyK8Wn
+	 ghSuTMbWhOxHMkvA/GnoQXNpy3H7fR6bBsk1zfz0xTo6p3FR+tv/X2BWWa9wcvqk7XHoK
+	 92IdJIMP+bCKUw+sadB6dRBqwZZYPE3carnyYo1YUEgBII+OBEjWvcUx2W3ZU7ewusJzQ
+	 2LJx7gVU0GR4usf2UjctTpg5pa4y633P9s7dh7DkkgN49h1eGIxm8WrTG4UVmmDa5Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797393864;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=7AqSJAfuqeR3WQJVG6rOSMRXPyoWAEhbjqr6PO8Iero=;
-	b=NXeme4cSeqsMsHJ7vDiFtsd98H7zCm1vfaInJF6RZW/7H0Sn9SBOn7ve+F0SoivXhEGp
-	 Sfm6PPE7UNANlAwfAQ8uQdi4idRAoqzpqr5G3d2FgUKyVLEoIZqxEuzKyniJIZtltN/lh
-	 HZTaiO66R+xiclN9DxCYpSDfC3AA39UY6R5FZrt43wa5WUtR0nt0afk1ZFthgHfkOsAii
-	 Lal/ZneO7BZTdrExypprMKzMEi0a2JykiPGhusDomS0CALfzjw1UnLPsedDiGi18YuuZ5
-	 MblEqGF7ZNr2zlFi2RmNDMADot/TnRo4I7u96FttaV2h9Wy9ViKgKuYjyuC9Q/0hTrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797395003;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=3lVC8iyfp8MKqfaX4/fmjnDa/czvGPq433g1taKD14Y=;
+	b=1d1ZNJMddwSMaectEYJxUJYg7W/8BAt7lW9SEqVaWNTbwdyubAZ5aVs31/qYIzPEXuMT
+	 3QhSg+1eEoL65HiEk6u2OowBLs0WwYgWJtzitDbiXEBLT38ulvxSS3oF5+V2kxUMvV+g0
+	 LxkPCVXUuFGiHie2FiQQ6jveFXbnjwuEo4Tujoiu+j0bInyHbN+brvjMbMZPIHvYykfUL
+	 XnmdwT3elyGB2xdcGOu8E/W2kub1Ttr6LX/BYNPcvxOySUamoX+gSzU5U2uPdT4b1dl9r
+	 mDZPLCStFga9QMtXMjED6qqcIl9LhuAfaSSzW9srzOMY/v/Fi2sYN4YnJ+MXQTArXbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XPymD5Z4;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E716A606A321
-	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 04:04:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E716A606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=BRN1GjrQ;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3E77E606A321;
+	Wed, 16 Dec 2026 04:23:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E77E606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XPymD5Z4
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=BRN1GjrQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797393865; x=1828929865;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=7AqSJAfuqeR3WQJVG6rOSMRXPyoWAEhbjqr6PO8Iero=;
-  b=XPymD5Z45Gkd/+XgMcaQPwv87YlTdFMuu3Q1qrWD/NFjQh8gHnqgLsaf
-   VxQ4qQNUgmwIKahH8Fi/Arck66jgHdrzhD0TLlm7GLcQh8REHuiwNZ62U
-   U4hjQtkCtwy0AOHuxHxpTzF3jMaEHnuHuvjB4+uEYd1yLAhKbu17u+If7
-   wkpnVDPuLMXLPjhkAfvqAC3Ud/jv0F+QEsdUOJukTAwupIDXusmOXSEG+
-   207hUHbsXFbtLQhcTV9hsnY9sgvvseWYrKQYmNEkWBzMBv78OTam7kq5U
-   BG8H+6pMzfowixY/Upg+hGSejwbu86ZMUvFjT86qlEJ87b026d0IJ0+q5
-   w==;
-X-CSE-ConnectionGUID: MD1bIYYDQJmXLieg2hry0g==
-X-CSE-MsgGUID: IYbFo93PQVS0OXPGAoxMbA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6394181"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6394181"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 20:04:24 -0800
-X-CSE-ConnectionGUID: jVomx9LFTOKAfrQce7RmFQ==
-X-CSE-MsgGUID: jGJa7NvpTJSC5fhlQtSn6Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="19214530"
-Received: from pg12hl01tchew6.png.intel.com ([10.107.246.123])
-  by fmviesa013.fm.intel.com with ESMTP; 15 Dec 2026 20:04:16 -0800
-From: vunny.sodhi@intel.com
-To: demonsingur@gmail.com,
-	dumitru.ceclan@analog.com,
-	nuno.sa@analog.com
-Cc: kris.pan@intel.com,
-	linux-media@vger.kernel.org,
-	sakari.ailus@linux.intel.com,
-	andriy.shevchenko@intel.com,
-	chang.ching.yew@intel.com,
-	ong.hock.yu@intel.com,
-	vunny.sodhi@intel.com
-Subject: [PATCH v2 2/2] media: i2c: maxim-serdes: resolve V4L2_FIELD_ANY in set_fmt
-Date: Wed, 16 Dec 2026 10:09:34 +0800
-Message-ID: <20261216020934.3000866-3-vunny.sodhi@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261216020934.3000866-1-vunny.sodhi@intel.com>
-References: <20261216020934.3000866-1-vunny.sodhi@intel.com>
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=3lVC8iyfp8MKqfaX4/fmjnDa/czvGPq433
+	g1taKD14Y=; b=BRN1GjrQLtlT2gcb+VPijlVpfGyDqFPDkF6TiAhChq18/nUS6M
+	iVarRCb3zPisB5vMN5njgHtjeNqoEigocb0VI+vHWVLOJlACXa41C1tQBUBQQo6E
+	o6xeIIKrxp1JkBK1t9OyRHcPGIaUFGQqFR/7/mVwLvAYQsp8yJrs0Ardc=
+Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.190.185])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgDXRisuEiJrQDZrAQ--.262S3;
+	Wed, 16 Dec 2026 12:23:12 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: bryan.odonoghue@linaro.org,
+	linux-media@vger.kernel.org
+Cc: mchehab@kernel.org,
+	loic.poulain@oss.qualcomm.com,
+	vladimir.zapolskiy@linaro.org,
+	vijay.tumati@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 1/1] media: qcom: camss: csid: unwind the power-on path with one error label
+Date: Wed, 16 Dec 2026 12:23:10 +0800
+Message-ID: <20261216042310.3583631-2-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216042310.3583631-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261216042310.3583631-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -88,64 +66,117 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgDXRisuEiJrQDZrAQ--.262S3
+X-Coremail-Antispam: 1UD129KBjvJXoWxZFyDXr18ur18XF1rJw1kKrg_yoW5GF4rpr
+	W5J3y7Ar4FqF409rs2ya12qFy5GrZ5Wa47JF17Ca4Ivw1Fka4xtr48GryYgFykKrZ8Aa1a
+	vrZxtF4UZF1YqaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUmlb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_JFI_Gr1l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIE
+	c7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I
+	8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCF
+	s4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4
+	vE14v_Gryl42xK82IYc2Ij64vIr41l4c8EcI0Ec7CjxVAaw2AFwI0_JF0_Jw1l4I8I3I0E
+	4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGV
+	WUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_
+	Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rV
+	WUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4U
+	JbIYCTnIWIevJa73UjIFyTuYvjxUI7PEDUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREDB2shzaUf6wAKsI
 
-From: "Sodhi, Vunny" <vunny.sodhi@intel.com>
+csid_set_power() repeats the same cleanup sequence in every error branch
+and gets it wrong in the first one: when pm_runtime_resume_and_get()
+fails, the parent device reference taken by parent_dev_ops->get() is
+never dropped, so a failing power-on leaks it and the matching VFE stays
+powered.
 
-V4L2_FIELD_ANY (0) is the value applications use to tell the driver that
-any field order is acceptable, and it is also what a zero-initialized
-struct v4l2_mbus_framefmt carries when userspace does not care about the
-field. Per Documentation/userspace-api/media/v4l/field-order.rst, the
-driver must then pick a field order supported by the hardware, and
-"Drivers must never return V4L2_FIELD_ANY".
+Replace the four open-coded unwind blocks with gotos to a shared label
+chain and route the pm_runtime failure through the parent put as well.
+No functional change on the success path.
 
-max_ser_set_fmt() and max_des_set_fmt() instead copy the requested format
-into the pad state unchanged. V4L2_FIELD_ANY is thus stored as the active
-format and returned to userspace, violating the API. It also breaks
-pipeline validation, since the upstream sensor correctly reports a
-concrete field (V4L2_FIELD_NONE):
-
-  v4l2_subdev_link_validate_default: field does not match (source 1, sink 0)
-
-and VIDIOC_STREAMON fails with -EPIPE.
-
-Resolve V4L2_FIELD_ANY to V4L2_FIELD_NONE, matching the default format
-the drivers already use. Other field values are left untouched.
-
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-Signed-off-by: Sodhi, Vunny <vunny.sodhi@intel.com>
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
- drivers/media/i2c/maxim-serdes/max_des.c | 3 +++
- drivers/media/i2c/maxim-serdes/max_ser.c | 3 +++
- 2 files changed, 6 insertions(+)
+ .../media/platform/qcom/camss/camss-csid.c    | 45 +++++++++----------
+ 1 file changed, 20 insertions(+), 25 deletions(-)
 
-diff --git a/drivers/media/i2c/maxim-serdes/max_des.c b/drivers/media/i2c/maxim-serdes/max_des.c
-index 37f438608616..8e9ebfae0956 100644
---- a/drivers/media/i2c/maxim-serdes/max_des.c
-+++ b/drivers/media/i2c/maxim-serdes/max_des.c
-@@ -1923,6 +1923,9 @@ static int max_des_set_fmt(struct v4l2_subdev *sd,
- 	if (format->format.code == ~0U)
- 		format->format.code = MEDIA_BUS_FMT_UYVY8_1X16;
+diff --git a/drivers/media/platform/qcom/camss/camss-csid.c b/drivers/media/platform/qcom/camss/camss-csid.c
+index 48459b4..592c1df 100644
+--- a/drivers/media/platform/qcom/camss/camss-csid.c
++++ b/drivers/media/platform/qcom/camss/camss-csid.c
+@@ -696,44 +696,28 @@ static int csid_set_power(struct v4l2_subdev *sd, int on)
  
-+	if (format->format.field == V4L2_FIELD_ANY)
-+		format->format.field = V4L2_FIELD_NONE;
-+
- 	fmt = v4l2_subdev_state_get_format(state, format->pad, format->stream);
- 	if (!fmt)
- 		return -EINVAL;
-diff --git a/drivers/media/i2c/maxim-serdes/max_ser.c b/drivers/media/i2c/maxim-serdes/max_ser.c
-index 1c4cec2efb95..b4c1afd6cad4 100644
---- a/drivers/media/i2c/maxim-serdes/max_ser.c
-+++ b/drivers/media/i2c/maxim-serdes/max_ser.c
-@@ -510,6 +510,9 @@ static int max_ser_set_fmt(struct v4l2_subdev *sd,
- 	if (format->format.code == ~0U)
- 		format->format.code = MEDIA_BUS_FMT_UYVY8_1X16;
+ 		ret = pm_runtime_resume_and_get(dev);
+ 		if (ret < 0)
+-			return ret;
++			goto put_parent;
  
-+	if (format->format.field == V4L2_FIELD_ANY)
-+		format->format.field = V4L2_FIELD_NONE;
+ 		ret = regulator_bulk_enable(csid->num_supplies,
+ 					    csid->supplies);
+-		if (ret < 0) {
+-			pm_runtime_put_sync(dev);
+-			return ret;
+-		}
++		if (ret < 0)
++			goto put_pm;
+ 
+ 		ret = csid_set_clock_rates(csid);
+-		if (ret < 0) {
+-			regulator_bulk_disable(csid->num_supplies,
+-					       csid->supplies);
+-			pm_runtime_put_sync(dev);
+-			return ret;
+-		}
++		if (ret < 0)
++			goto disable_regulators;
+ 
+ 		ret = camss_enable_clocks(csid->nclocks, csid->clock, dev);
+-		if (ret < 0) {
+-			regulator_bulk_disable(csid->num_supplies,
+-					       csid->supplies);
+-			pm_runtime_put_sync(dev);
+-			return ret;
+-		}
++		if (ret < 0)
++			goto disable_regulators;
+ 
+ 		csid->phy.need_vc_update = true;
+ 
+ 		enable_irq(csid->irq);
+ 
+ 		ret = csid->res->hw_ops->reset(csid);
+-		if (ret < 0) {
+-			disable_irq(csid->irq);
+-			camss_disable_clocks(csid->nclocks, csid->clock);
+-			regulator_bulk_disable(csid->num_supplies,
+-					       csid->supplies);
+-			pm_runtime_put_sync(dev);
+-			return ret;
+-		}
++		if (ret < 0)
++			goto disable_clocks;
+ 
+ 		csid->res->hw_ops->hw_version(csid);
+ 	} else {
+@@ -746,6 +730,17 @@ static int csid_set_power(struct v4l2_subdev *sd, int on)
+ 	}
+ 
+ 	return ret;
 +
- 	fmt = v4l2_subdev_state_get_format(state, format->pad, format->stream);
- 	if (!fmt)
- 		return -EINVAL;
++disable_clocks:
++	disable_irq(csid->irq);
++	camss_disable_clocks(csid->nclocks, csid->clock);
++disable_regulators:
++	regulator_bulk_disable(csid->num_supplies, csid->supplies);
++put_pm:
++	pm_runtime_put_sync(dev);
++put_parent:
++	csid->res->parent_dev_ops->put(camss, csid->id);
++	return ret;
+ }
+ 
+ /*
 -- 
-2.43.0
+2.53.0
 
