@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433075;
-	b=ErqVdg1rVGkZPlzoCEtvdkboCN/z2yDne2L3HMHLrWQU4uYQaLc4Qgk6l+NwfXDw7wlf
-	 8enG7Ac5wWySG97BE/b/C1S3LWiyHdWkPF7IbFobSqoyDS0k/SILyhEdyERUeJPKRvG65
-	 61S/SUwQSXqZNAb7+eeffAkJ1q8HjAI8/hcKBnd0rexmJmHOjTqGYOGSCliGV9FIb64I2
-	 3RclZSX+HXhCHJZRYfSTCy98o6lY8e9A9xkxQQm+yNPRAn1jWm7uVfjBbtx8NVq/dSHgM
-	 jUi19HAhg8yFaQ/vCdT8kUVTR4ooYPsoPwSzP6jV8Y7fRJEQ2yH123ZNxFqmrqA5oYw==
+	t=1797433089;
+	b=MTtr9kEgYuhjnok2/elw4twESMVyr5P/fixvVJwKGpNyls5bGcUVSEtnCFM6WJLhOwUI
+	 ZELXHBChQM+BfeX6RfNBUZncoYGUu5HJlWCRNe+OBzmMVyIdlZDN6C4A2MrbmR/VTzl+e
+	 UiFLlXgn3jZZfk0toYi5gpTiUqBDb3+fkKQi6R9G6UQRd/h0eekntRP5YlehyaaxXbXF9
+	 nL3WNmoFcmtGk2mRiCI+5hlcnBmRorlUEZ/ceci7gk2NmZcAE6ggMZRqHqSQuUC5s8ks/
+	 nHa7mGiJ4+xpVYzEca3PpHu8nXYnXnbqzDOKLUuwM4SREps21YfRWYcCHT2udk75ZEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433075;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433089;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=4Kct9aD0wTMfZjOKLx7QfC0OvVEfyL6eTQ3qT3Vjz/s=;
-	b=sByHmrI/KuYiD/053PchLqBq+xQYy/uLoqs7SvwSeh7AA2MbbsVxrnqK0Jpcd7v3eL8H
-	 OKKgGnYwyTbNQEmUA5gBQCvRAHwvt/X3MAPUs5UtYJHUl4kCi6QmQrEZ1ki838Xl4nLtg
-	 Hu9rWi31yN4/HlbQy2C/KMAJc2PtcMJVxhSYJ1ZBIJ3EB6HPbKAmylX7RUdwbXfQnE4bC
-	 OMbqV3pQxOJ4amMgvCHGIEMj/QXqhbuv6wTBQ6UpXBUd/dq2J39zx9YiwLWOm9fi+r3Yu
-	 IGVUoXDhppys6aeA9tsNqIS+iG6+W+OR2Im8OflwzFfXynNVJGQq9BiIVe0ZH10kNNg==
+	bh=kk9BeNlxCyezs00AGl2GxTeLJN1EMarsKWJaxYTCJGc=;
+	b=sFcdxoKXQV5rhL3q+u+nX4+32Fn1D+TnBvIpeNO/Xbo7h//9xq90FOXraJpLNNSymvwo
+	 2xdECbXDMUf3YD3vpF9asTxa7Aw5VZdB5zrza3G6tnphfp3vQ3MUcqO7VGX9Nq0Ru2M2n
+	 lBv9n6gkyQAO+QqkiG30bP6HGSh7YBuIgDGGFzAwCbQcmSpScr6RzjN843NE9q5arUIF+
+	 PKq51xQuHoKzjswgKYL7ISdPF5AVFu2Hs49DJ8TRYAyvk/z6RilEyUVoA2YgFhiq9B1iO
+	 l8oMt7Q0jNE+J/NoWVWi4JiW6ayKOWKLjOwFnnfC53yhA5PpUCAUh8lyrhhrAwgHHhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=innora.ai;
 	spf=pass smtp.mailfrom=innora.ai;
-	dkim=pass header.d=innora.ai header.i=@innora.ai header.a=rsa-sha256 header.s=protonmail3 header.b=LYQ02NVr;
-	arc=none smtp.remote-ip=185.70.43.17
-Received: from mail-4317.protonmail.ch (mail-4317.protonmail.ch [185.70.43.17])
+	dkim=pass header.d=innora.ai header.i=@innora.ai header.a=rsa-sha256 header.s=protonmail3 header.b=ZJ2EJqdA;
+	arc=none smtp.remote-ip=109.224.244.21
+Received: from mail-24421.protonmail.ch (mail-24421.protonmail.ch [109.224.244.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A21FA606A327
-	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 14:57:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A21FA606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 856AB606A327
+	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 14:58:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 856AB606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=innora.ai
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=innora.ai
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=innora.ai header.i=@innora.ai header.a=rsa-sha256 header.s=protonmail3 header.b=LYQ02NVr
+	dkim=pass (2048-bit key, unprotected) header.d=innora.ai header.i=@innora.ai header.a=rsa-sha256 header.s=protonmail3 header.b=ZJ2EJqdA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=innora.ai;
-	s=protonmail3; t=1797433061; x=1797692261;
-	bh=4Kct9aD0wTMfZjOKLx7QfC0OvVEfyL6eTQ3qT3Vjz/s=;
+	s=protonmail3; t=1797433086; x=1797692286;
+	bh=kk9BeNlxCyezs00AGl2GxTeLJN1EMarsKWJaxYTCJGc=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=LYQ02NVrf18i2uKqzwCoZ784eTsC+teRxU4h6JNr2F8UMsc/EhbBYVWNVvOUSsUbe
-	 TLk6LFbj4s9mD6aQy5zpyqzY6Hd0GZbrtv5C4ZWm/HgR5AoSW39rSCLn0GMTE036xr
-	 qGhrYF+arH1/8lllsERXX6odlRD+j3anRf/jFr35P9RVMROmsDW9y/gLslw5RP9QZP
-	 PVAU4xe/OlZNhQQtB69xSieedFXfF10g5wb0K+6lm4CQ8iepBCkqZvOFgYEgYJ74el
-	 QGgkCaRG4XG9XFsoaakPpbBl8b6ffWMhGbQ3BPVQghWRYZWizg9H5uAWpwNUJ9eOct
-	 ccN7pXMazgCvQ==
-Date: Wed, 16 Dec 2026 14:57:37 +0000
-To: linux-media@vger.kernel.org
+	b=ZJ2EJqdAYvaEjV1Jk4mmpH7JnzYqbKklOesnXqJGvPfoGKZvWrnG4Yg6weHz91Mnm
+	 T/1sDFGaXTaDFYLtiqUE0ffq1gcjqu2cnkVgCIhu9pVhCxqlF5IIqdok2DABV47WQi
+	 JvQRnVhK5NNRNcDC9YplUwW0yqKetwL7lQbkzO/e8lu/xakMjejhZeS3ybhnPiOGQl
+	 NQYpN3ywFrkWc+w+pE/90/b7/0v127wUDcKvdb014Ts/yOgLR8cD3PDd3tTcKeJ91p
+	 LRRffhr1gFuDEFlUjhoTZ5kDBbidZc66ORe0GO2lSJ4zh6Gxva0nXgKnb52oCf8ixp
+	 O9OSKiklEAdqQ==
+Date: Wed, 16 Dec 2026 14:58:02 +0000
+To: Rodrigo Gobbi <rodrigo.gobbi.7@gmail.com>, andy@kernel.org, hansg@kernel.org, mchehab@kernel.org, sakari.ailus@linux.intel.com, gregkh@linuxfoundation.org
 From: Feng Ning <feng@innora.ai>
-Cc: linux-staging@lists.linux.dev, Hans de Goede <hansg@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Subject: Re: [PATCH v2] staging: media: atomisp: validate DVS 6-axis config dimensions
-Message-ID: <khaEQMJceKfyBwIxNHypW6oXJNBkbB88AUYHlylVPqjHnDIoJc0bmhN9cBYJs9Ixk3k6aN54kRgv8QiOttoKOgDMZQbFdiPHHwNg4T_2ZjI=@innora.ai>
-In-Reply-To: <20261126011505.85041-1-feng@innora.ai>
-References: <20261126011505.85041-1-feng@innora.ai>
+Cc: ~lkcamp/patches@lists.sr.ht, linux-kernel-mentees@lists.linux.dev, linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, linux-staging@lists.linux.dev
+Subject: Re: [PATCH v4 0/3] staging: media: atomisp: use kvmalloc_objs() and drop redundant OOM messages
+Message-ID: <hJsjct8uKjt_k5D8QCtv-ehNFlwZBuNa6jN2XRATHaddC-8jg0knSrcF834j0vhtOAmqOhYkEADxbl8knwuk_I1bZOUcc3nR-oTLIr5L388=@innora.ai>
+In-Reply-To: <aa66ac2a-e51a-45eb-92a7-ec914eccb0c3@gmail.com>
+References: <20260714225235.47134-1-rodrigo.gobbi.7@gmail.com> <a848c700-f1b4-4975-8c80-27b8c81160ec@gmail.com> <fFOS6YphXT9R2XDv53HTfEYV5vtnDpJcxclUqfj6zTAiE3lzliiJwFvLcdzqa8Fa0hkkyo_lQPZ3Rig_d1bBLIaIXoDYI5glhBs15cjjZ_E=@innora.ai> <aa66ac2a-e51a-45eb-92a7-ec914eccb0c3@gmail.com>
 Feedback-ID: 140578448:user:proton
-X-Pm-Message-ID: 8107a3a39da30e0dd136858b0622dd43479299e5
+X-Pm-Message-ID: f5725888f7fc5d01c45469735f110651fd57e043
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -67,16 +67,15 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Hi,
+On 12/7/26 20:48, Rodrigo Gobbi wrote:
+> Please go ahead with the rebase onto the current media tree and the
+> v5, if one is needed. I'm fine with you taking the series from here,
+> as I'm short on time at the moment.
 
-Gentle ping on this patch, and on the related fix I sent the same day:
+Thanks, Rodrigo. I'll take it from here. I'll check the series against
+the current media tree and either resend it or send a v5 if it needs a
+rebase, keeping the existing authorship and tags.
 
-  [PATCH] staging: media: atomisp: don't free the current DVS 6-axis
-  table on error
-  https://lore.kernel.org/r/20261126013631.53654-1-feng@innora.ai
-
-Please let me know if either of them needs changes.
-
-Thanks,
+Best regards,
 Feng Ning
 
