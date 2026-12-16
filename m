@@ -1,57 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797400209;
-	b=psVX9iDPU5IX4eP0nsGIDzI+7eI34oLet+pSKwsB5dCIF/nlE/Rg4Vy2f9Fw+m/TSC0e
-	 qq3pGaFgzxeTKrE1mzi3/alNoTkWO3I9IG1wmtJSp3m6puiYltzjXAsB45/gVxAGq6nYb
-	 wx5ADGneSpWkaeus1037FF983Sp9YTS7A4I7aKdREXyNZ3j+BjvtpCw9cZidd+kUr2H0v
-	 fEgzoElxTffvwRlP4Ji4G2IYNQ7K6lhUBuLzpuPjrInNxFB18cZInNS6O67r5Vm4TlUEn
-	 Xxex8Q26iqHqZkr0tcvtGSz1kdYphPo3h9c/duR7BnaOZS22RxUxWhNDwDes+IsNAZA==
+	t=1797401703;
+	b=I0nrhD+bwOqLGJrjFelpYzGCbg9lbX0mfs0xO1VRc28TwZygFNZY0R7iLr2Y5SdiihvZ
+	 4/Pq8lCx8SJWFZZbWd62QskTFiI6KjyFeBk+5agdlfqtUMgmUtRqAmC9gFcrerkeKqfkg
+	 DP1LuiWR1oKSrEeITeluT3jtHImLRup+1dtpy6eTqrRpbf9nRs6GdpIPiMzbV3D1t2eGI
+	 ZugkzgrqE8Vng4Y1SU0FqJ51KSRIrwq/WFSgdjTbgMpTAq+rhNyfmECWe4K6b7khodl76
+	 vzwu3vNL+MwQejiOEFJUYzRZqdyq47coSWey6BgsqtWYORB9/uWhQ2c5sBwBVdHE73Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400209;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=fJ863u0Eua7VHWCWryy91EzT09KjUi1usLQoUhoYZDo=;
-	b=B6YQLdA+LeO1ldBr4JQPYQwsAHd99ER8OzJDS+WVd4YmLyhkApsKFKECG9ciJm6d4fza
-	 Apr2GeCACdowW4Y5Rt9vxGZA2MNmDbnylXOZxvy0KhekLU3/oc9+m2K8osGc8ZLF4THrh
-	 ShYQDy2TCOPqhLJYk7skMDCYvHYcmUweLkQV32R1e8GdGYFgqUMRvlZkJux8d72g6Zq0c
-	 hMZ0eR8mssGQrM/3+mJw/6YuVFPsmvtrGQUs+ZyAV/xmViw2TxWmEUG2aRsqAEIP2bkRl
-	 hopq/ss6WSCCFnDCc2NaaJRZs6L/RI4SU8IET5VBsXSpSQI6oGSPuqmhe4pic6UaxhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797401703;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=QHvNclXhRrAxe1cBF+mKtjSax583M9K+w6VlJDK7DAU=;
+	b=gR0BKET05ItyFM8UsUfJuS6EnvdlNF4t0VhpyZTE7pbqJPNLCHh0sqJpoVmSw+5DbF8H
+	 4JKNRT7Uxgjm+7rY5ahzprKsfAVtFyt704u4LTIV69IYK30cIEt/DHinxEX7HIbKQ5KCT
+	 vYb0as6cxgE/ltZz1MUzsp+Qf8BbgBbzuWRpaShekCoXbNzktFk5rUQDEHocN6HNX8dc9
+	 e9Thh5EHjqcxaA+4j/8+Qa4gcIVQGuoEkoRwh9zjeTxIaXptysP633KGNy8OEb1mYcFpV
+	 s6bM4DWcaUyNzNbfhS9Uwdzgaru9KwkLtJQchsMxC0CRkyaARNRzPaYx3HJ/SwBlepQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=U6MOw6gl;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9bKXhpL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9950C606A31D;
-	Wed, 16 Dec 2026 05:50:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9950C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7B82606A31D;
+	Wed, 16 Dec 2026 06:15:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=U6MOw6gl
-Received: from LSSP.. (unknown [IPV6:2001:da8:7001:22:2404:16aa:5fc7:5f39])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 711b13175;
-	Wed, 16 Dec 2026 13:50:04 +0800 (GMT+08:00)
-From: Guanxin Li <202635561@mail.sdu.edu.cn>
-To: andriy.shevchenko@intel.com
-Cc: dawei.feng@seu.edu.cn,
-	hansg@kernel.org,
-	mchehab@kernel.org,
-	sakari.ailus@linux.intel.com,
-	andy@kernel.org,
-	gregkh@linuxfoundation.org,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	Guanxin Li <202635561@mail.sdu.edu.cn>
-Subject: [PATCH v2] media: atomisp: Fix scaler descriptor leaks on setup failure
-Date: Wed, 16 Dec 2026 13:50:01 +0800
-Message-ID: <20261216055001.353549-1-202635561@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9bKXhpL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1EB81F00936;
+	Wed, 16 Dec 2026 06:14:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797401703;
+	bh=QHvNclXhRrAxe1cBF+mKtjSax583M9K+w6VlJDK7DAU=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=c9bKXhpLSBdI8DFRqvWOjdyBCpyPj9nCbzgzFuIlelncgFAWrbfuZPKruPFUSN1Jr
+	 ro9lEBPOBdKev3+R9SQCu4+6j7mejp6DWDfUjYaKMB5cpEgXaF9wSYu1IMuiFUbCbc
+	 WqRo0hU3BzPoZUjbSYhJPjLdvPCutgom9lli7AJmUEaeMSQjeowiCRTL/DpTcMeJR3
+	 TNV1zZbausKogpRCG3wmAB1VblYWKojWGmrgaUBUv3zL81lossNr6f28xN3hkxPNkX
+	 Z6ZplhIVRW0WeHZhdkr/gbo0AByqmx4kauAXuDR+wxPdQEc7QD7wD9Y1uI0U5fK1Vq
+	 In5afHjeN1l6A==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Alexey Kardashevskiy <aik@amd.com>, linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 16/23] dma-pool: Align shared atomic pools to the
+ CoCo sharing granule
+In-Reply-To: <244c7754-f82a-4e9e-97b2-b00bfac28afe@amd.com>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-17-aneesh.kumar@kernel.org>
+ <244c7754-f82a-4e9e-97b2-b00bfac28afe@amd.com>
+Date: Wed, 16 Dec 2026 11:44:44 +0530
+Message-ID: <yq5ao6alkazv.fsf@kernel.org>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -61,133 +96,86 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa27d6692a903a1kunm43fccd63218486
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTkhOVhpNHh9DHUpLHkkYHVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJS0tKQR8aQ0FMS0tKQUlJQUlPS09BSk0aGkFOHRhMQU4dSE
-	JZV1kWGg8SFR0UWUFZT0tIVUpLSUhOQ0NVSktLVUtZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=U6MOw6glFDfvzZotEuELSOL+isMItNEbWKdDbHCfWMXrZU8mku95I8ii4nO6dmpzja00F9tzIx5bHWun3gvWoEElQR18BbmJy633RtyPCrqZTr4Mqv7XrFxlkSElMwJS+pdirJYzyNCUbLCNau+vYcnm5kGDePbmQDNeVwV54Fc=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=fJ863u0Eua7VHWCWryy91EzT09KjUi1usLQoUhoYZDo=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain
 
-The single-output scaler descriptor is local to the video and capture
-loaders. A failed allocation in the constructor leaves earlier arrays
-allocated. After construction, both loaders can return on a scaler
-allocation or binary lookup failure before destroying the descriptor.
+Alexey Kardashevskiy <aik@amd.com> writes:
 
-Destroy a partially built descriptor in the constructor. In each loader,
-route failures after construction to a common ERR label to destroy the
-descriptor and clean up, and clear the capture scaler count if its
-binary array could not be allocated.
+> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
 
-Fixes: a49d25364dfb ("staging/atomisp: Add support for the Intel IPU v2")
-Signed-off-by: Guanxin Li <202635561@mail.sdu.edu.cn>
----
-Changes in v2:
-  - Route all three post-construction failures in each caller to a
-    common cleanup label.
-  - Correct the Fixes tag.
+ [ ... 59 lines skipped ... ] 
 
-Link: https://lore.kernel.org/r/20261213082129.1503588-1-202635561@mail.sdu.edu.cn/
+>> @@ -92,6 +95,21 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
+>>   	int ret = -ENOMEM;
+>>   	pgprot_t prot __maybe_unused;
+>>   
+>> +	if (dma_pool->cc_shared) {
+>> +		int err;
+>> +
+>> +		err = cc_shared_round_size(pool_size, &shared_size);
+>> +		if (err)
+>> +			return err;
+>> +
+>> +		pool_size = shared_size;
+>> +		min_order = get_order(cc_shared_granule_size());
+>> +		if (min_order > MAX_PAGE_ORDER)
+>> +			return -E2BIG;
+>> +
+>> +		attrs = __DMA_ATTR_ALLOC_CC_SHARED;
+>
+>
+> am I correct to assume I can ditch https://lore.kernel.org/r/20260916115159.1938195-10-aik@amd.com now?
+>
 
- drivers/staging/media/atomisp/pci/sh_css.c | 38 +++++++++++++---------
- 1 file changed, 23 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/staging/media/atomisp/pci/sh_css.c b/drivers/staging/media/atomisp/pci/sh_css.c
-index 4a182dc384ca..1d9be85900ac 100644
---- a/drivers/staging/media/atomisp/pci/sh_css.c
-+++ b/drivers/staging/media/atomisp/pci/sh_css.c
-@@ -4535,13 +4535,13 @@ static int load_video_binaries(struct ia_css_pipe *pipe)
- 		if (!mycs->yuv_scaler_binary) {
- 			mycs->num_yuv_scaler = 0;
- 			err = -ENOMEM;
--			return err;
-+			goto ERR;
- 		}
- 		mycs->is_output_stage = kzalloc_objs(bool,
- 						     cas_scaler_descr.num_stage);
- 		if (!mycs->is_output_stage) {
- 			err = -ENOMEM;
--			return err;
-+			goto ERR;
- 		}
- 		for (i = 0; i < cas_scaler_descr.num_stage; i++) {
- 			struct ia_css_binary_descr yuv_scaler_descr;
-@@ -4554,13 +4554,16 @@ static int load_video_binaries(struct ia_css_pipe *pipe)
- 							     &cas_scaler_descr.vf_info[i]);
- 			err = ia_css_binary_find(&yuv_scaler_descr,
- 						 &mycs->yuv_scaler_binary[i]);
--			if (err) {
--				kfree(mycs->is_output_stage);
--				mycs->is_output_stage = NULL;
--				return err;
--			}
-+			if (err)
-+				goto ERR;
- 		}
-+ERR:
- 		ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
-+		if (err) {
-+			kfree(mycs->is_output_stage);
-+			mycs->is_output_stage = NULL;
-+			return err;
-+		}
- 	}
- 
- 	{
-@@ -5111,16 +5114,15 @@ static int load_primary_binaries(
- 		mycs->yuv_scaler_binary = kzalloc_objs(struct ia_css_binary,
- 						       cas_scaler_descr.num_stage);
- 		if (!mycs->yuv_scaler_binary) {
-+			mycs->num_yuv_scaler = 0;
- 			err = -ENOMEM;
--			IA_CSS_LEAVE_ERR_PRIVATE(err);
--			return err;
-+			goto ERR;
- 		}
- 		mycs->is_output_stage = kzalloc_objs(bool,
- 						     cas_scaler_descr.num_stage);
- 		if (!mycs->is_output_stage) {
- 			err = -ENOMEM;
--			IA_CSS_LEAVE_ERR_PRIVATE(err);
--			return err;
-+			goto ERR;
- 		}
- 		for (i = 0; i < cas_scaler_descr.num_stage; i++) {
- 			struct ia_css_binary_descr yuv_scaler_descr;
-@@ -5133,12 +5135,15 @@ static int load_primary_binaries(
- 							     &cas_scaler_descr.vf_info[i]);
- 			err = ia_css_binary_find(&yuv_scaler_descr,
- 						 &mycs->yuv_scaler_binary[i]);
--			if (err) {
--				IA_CSS_LEAVE_ERR_PRIVATE(err);
--				return err;
--			}
-+			if (err)
-+				goto ERR;
- 		}
-+ERR:
- 		ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
-+		if (err) {
-+			IA_CSS_LEAVE_ERR_PRIVATE(err);
-+			return err;
-+		}
- 
- 	} else {
- 		capt_pp_out_info = pipe->output_info[0];
-@@ -5898,6 +5903,9 @@ static int ia_css_pipe_create_cas_scaler_desc_single_output(
- 		tmp_in_info = descr->internal_out_info[i];
- 	}
- ERR:
-+	if (err)
-+		ia_css_pipe_destroy_cas_scaler_desc(descr);
-+
- 	ia_css_debug_dtrace(IA_CSS_DEBUG_TRACE_PRIVATE,
- 			    "ia_css_pipe_create_cas_scaler_desc() leave, err=%d\n",
- 			    err);
--- 
-2.43.0
+It is not clear to me why that change was needed before. We should
+already be marking things correctly. This patch passes attrs to
+dma_alloc_from_contiguous().
 
+>
+>> +	}
+>> +
+>>   	/* Cannot allocate larger than MAX_PAGE_ORDER */
+>>   	order = min(get_order(pool_size), MAX_PAGE_ORDER);
+>>   
+>> @@ -99,10 +117,10 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
+>>   		pool_size = 1 << (PAGE_SHIFT + order);
+>>   		if (cma_in_zone(gfp))
+>>   			page = dma_alloc_from_contiguous(NULL, 1 << order,
+>> -							 order, 0, false);
+>> +							 order, attrs, false);
+>>   		if (!page)
+>>   			page = alloc_pages(gfp | __GFP_NOWARN, order);
+>> -	} while (!page && order-- > 0);
+>> +	} while (!page && order-- > min_order);
+>>   	if (!page)
+>>   		goto out;
+>>   
+>> @@ -111,8 +129,7 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
+>>   	 * shrink so no re-encryption occurs in dma_direct_free().
+>>   	 */
+>>   	if (dma_pool->cc_shared) {
+>> -		ret = set_memory_decrypted((unsigned long)page_to_virt(page),
+>> -					   1 << order);
+>> +		ret = cc_make_shared(page_to_virt(page), pool_size);
+>
+>
+> cc_make_shared() is "if (!cc_validate_transition()
+> set_memory_decrypted()" and all the checks in cc_validate_transition()
+> seem useless as just above cc_shared_round_size/cc_shared_granule_size
+> were called, and then memory allocated (so page is valid) and so on...
+>
+
+The sequence here is
+__dma_alloc_shared_contiguous()
+	cc_shared_round_size(size, &size)
+	page = __dma_alloc_contiguous(dev, size, gfp, attrs);
+	cc_make_shared(addr, size)
+
+
+I wanted to avoid using set_memory_decrypted() directly here and keep
+the calls within the cc_shared namespace. If the additional validation
+is a concern, I can add __cc_make_shared() that skips it. I guess the
+overhead is small enough to continue using cc_make_shared() for consistency
+and simplicity?
+
+-aneesh
