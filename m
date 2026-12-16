@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797393863;
-	b=fxm+QcrFVHxCZ6CUHYTY3Eb4ozqpAlES9OKwDKOUZ9BA3quqgDLkzz9n8CtX7B9prZoE
-	 RIWPrTq2eLVk0sivr12Eh7/K8b4lvGomdOvoibcXdr5uwc5Eaq6pdykaaS+EIxIeHqNOw
-	 YwNDVlZLY2bRxzVdRxwV9Ango1Vk86rBLNQ+od3LJ+N7HZv5rLZwyzwrpaymfs24/8igE
-	 ctgTdjkqfcn7mtRCCuiPWOGCHntJRm26xpvdq13zQ+GCBfODwB9rJ207hw9Q7bw82SXbu
-	 lDdwQhC2w7EAKH3KEnZWIsFwzCSlmqGJSLu5Z+E2NSyzVuZBgb74wfMhn6MxSwBxmHQ==
+	t=1797393864;
+	b=h8jml5Cg41IpPwuQY2LkWY9aj7dgOTnLP8kjl+PMNakPne3rIRyYLg+/9qYhag/dFrN3
+	 ji+Fmony6xlE9c4Cyy0NeWQyCiEKQ9Ud4Q8E3Lv9f+1PNcBlcdrmPvc6ZGHfK6Kr/s/D+
+	 UPPDrk0FgBV/LZGgjDHcfTGa6AeDSNV6/mCKemyz957kvh0Wx48ZUxVa7grOxHvbkMbD2
+	 dAKE4t4NbZMu/GRqpFBKLPLdOiodDi58iivBWy7tU1UZIBtlS00jt85SBB9feyXlXCiTi
+	 uGBLFALGrAdmoIP5k7Iy9cPgKElR3d5VVxcZVAlM7VLTd/Ari3bwA3lRDqMfpl8bqyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797393863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797393864;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=PiFUO8v8Uv/ExoGWV0Q/ELjNl2PEACC5p3AgFriiNgY=;
-	b=b7zcvNpqnNBgngJfVfihdxUe/1ij+hz1HE+x3GONX86kWgCQr61QAoI6TbRoYRugTAUm
-	 3vIv2umIr34uGJsTJWfF/ZwYM9r8qOjuc21zPKsrboPqiOi4SCOp7dQZHVxc0dyJayPnA
-	 YWUTbhQlkg7LMUhhAMLTjJK0vDUiOpPCuBVBO1HezgIWL0xJUsiz4oKjZHL0DMFRQolf3
-	 hX/50/n6lri+7duCJhAPVK0t/8SZbEzO4MwfzRRV1TQ5KfRiXXzYiH1Pa1/6wHeNdCN6g
-	 sRGT2Xdku3l/uXR45V8+FIgD3bsK4ct9ywtqSo98plkIDhQ2QMjcgz/H0PH4Uadl3jA==
+	bh=7AqSJAfuqeR3WQJVG6rOSMRXPyoWAEhbjqr6PO8Iero=;
+	b=NXeme4cSeqsMsHJ7vDiFtsd98H7zCm1vfaInJF6RZW/7H0Sn9SBOn7ve+F0SoivXhEGp
+	 Sfm6PPE7UNANlAwfAQ8uQdi4idRAoqzpqr5G3d2FgUKyVLEoIZqxEuzKyniJIZtltN/lh
+	 HZTaiO66R+xiclN9DxCYpSDfC3AA39UY6R5FZrt43wa5WUtR0nt0afk1ZFthgHfkOsAii
+	 Lal/ZneO7BZTdrExypprMKzMEi0a2JykiPGhusDomS0CALfzjw1UnLPsedDiGi18YuuZ5
+	 MblEqGF7ZNr2zlFi2RmNDMADot/TnRo4I7u96FttaV2h9Wy9ViKgKuYjyuC9Q/0hTrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A+DGNVq6;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XPymD5Z4;
 	arc=none smtp.remote-ip=198.175.65.12
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C6DE606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E716A606A321
 	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 04:04:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C6DE606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E716A606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A+DGNVq6
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XPymD5Z4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797393864; x=1828929864;
+  t=1797393865; x=1828929865;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=PiFUO8v8Uv/ExoGWV0Q/ELjNl2PEACC5p3AgFriiNgY=;
-  b=A+DGNVq65wPrEGj2xwVu1i6+T/30oAjgyQaF7KakOrzFeGOF1ReK9MKA
-   8DOgj/7aeqUYAg9+PJh1L+YcjqEcTkjI/W3nzQTZNxvbvH9GHuwO8MYb6
-   PbhS9cnsSV3oiAe9gia6DawS3wUuLKHgJ/AvPcv/JzIUhOJucjSYSLaR/
-   GNZHO3t2b8CFJghaWKAMntrizd8v/EruhE6x5CUqeuKDUpmneXFZ8AqH9
-   4IMrpLZFVaZBpRU/BTEVyeuuou7y7yQ9pul0805h4SDVMqgW5KqYKD7l4
-   2dj4rY4zXUrmyZprHALf2lpr+Gc2FKpPP2lavqmJOHodPgfIOaotPLidh
-   A==;
-X-CSE-ConnectionGUID: jMp0LSH/Rjm6YjztZAFhpw==
-X-CSE-MsgGUID: j18/AItDREitRW4UKzs/sQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6394178"
+  bh=7AqSJAfuqeR3WQJVG6rOSMRXPyoWAEhbjqr6PO8Iero=;
+  b=XPymD5Z45Gkd/+XgMcaQPwv87YlTdFMuu3Q1qrWD/NFjQh8gHnqgLsaf
+   VxQ4qQNUgmwIKahH8Fi/Arck66jgHdrzhD0TLlm7GLcQh8REHuiwNZ62U
+   U4hjQtkCtwy0AOHuxHxpTzF3jMaEHnuHuvjB4+uEYd1yLAhKbu17u+If7
+   wkpnVDPuLMXLPjhkAfvqAC3Ud/jv0F+QEsdUOJukTAwupIDXusmOXSEG+
+   207hUHbsXFbtLQhcTV9hsnY9sgvvseWYrKQYmNEkWBzMBv78OTam7kq5U
+   BG8H+6pMzfowixY/Upg+hGSejwbu86ZMUvFjT86qlEJ87b026d0IJ0+q5
+   w==;
+X-CSE-ConnectionGUID: MD1bIYYDQJmXLieg2hry0g==
+X-CSE-MsgGUID: IYbFo93PQVS0OXPGAoxMbA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6394181"
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6394178"
+   d="scan'208";a="6394181"
 Received: from fmviesa013.fm.intel.com ([10.60.135.153])
   by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 20:04:24 -0800
-X-CSE-ConnectionGUID: s4ABZ9EjQWKUSVR7hIgGaA==
-X-CSE-MsgGUID: Zi3FnjjFQcOYgPftCxG/fw==
+X-CSE-ConnectionGUID: jVomx9LFTOKAfrQce7RmFQ==
+X-CSE-MsgGUID: jGJa7NvpTJSC5fhlQtSn6Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="19214525"
+   d="scan'208";a="19214530"
 Received: from pg12hl01tchew6.png.intel.com ([10.107.246.123])
-  by fmviesa013.fm.intel.com with ESMTP; 15 Dec 2026 20:04:13 -0800
+  by fmviesa013.fm.intel.com with ESMTP; 15 Dec 2026 20:04:16 -0800
 From: vunny.sodhi@intel.com
 To: demonsingur@gmail.com,
 	dumitru.ceclan@analog.com,
@@ -72,9 +72,9 @@ Cc: kris.pan@intel.com,
 	chang.ching.yew@intel.com,
 	ong.hock.yu@intel.com,
 	vunny.sodhi@intel.com
-Subject: [PATCH v2 1/2] media: i2c: max9296a: fix video pipe status register offset
-Date: Wed, 16 Dec 2026 10:09:33 +0800
-Message-ID: <20261216020934.3000866-2-vunny.sodhi@intel.com>
+Subject: [PATCH v2 2/2] media: i2c: maxim-serdes: resolve V4L2_FIELD_ANY in set_fmt
+Date: Wed, 16 Dec 2026 10:09:34 +0800
+Message-ID: <20261216020934.3000866-3-vunny.sodhi@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216020934.3000866-1-vunny.sodhi@intel.com>
 References: <20261216020934.3000866-1-vunny.sodhi@intel.com>
@@ -89,52 +89,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Khai Wen Ng <khai.wen.ng@intel.com>
+From: "Sodhi, Vunny" <vunny.sodhi@intel.com>
 
-MAX9296A_VPRBS(p) is indexed by the hardware pipe ID, like the other
-per-pipe registers (e.g. MAX9296A_RX50(p)), but its base is 0x1fc, the
-VPRBS register of pipe Y, instead of 0x1dc, the one of pipe X.
+V4L2_FIELD_ANY (0) is the value applications use to tell the driver that
+any field order is acceptable, and it is also what a zero-initialized
+struct v4l2_mbus_framefmt carries when userspace does not care about the
+field. Per Documentation/userspace-api/media/v4l/field-order.rst, the
+driver must then pick a field order supported by the hardware, and
+"Drivers must never return V4L2_FIELD_ANY".
 
-The data sheet "MAX9296A Dual GMSL2/GMSL1 to CSI-2 Deserializer"
-(19-100424, Rev 0, 11/18), Appendix A "Register Map and Tables", lists
-VPRBS at 0x1DC, 0x1FC, 0x21C and 0x23C in the VRX X, VRX Y, VRX Z and
-VRX U tables of section "Register Map", and in section "Register
-Details".
+max_ser_set_fmt() and max_des_set_fmt() instead copy the requested format
+into the pad state unchanged. V4L2_FIELD_ANY is thus stored as the active
+format and returned to userspace, violating the API. It also breaks
+pipeline validation, since the upstream sensor correctly reports a
+concrete field (V4L2_FIELD_NONE):
 
-The MAX96714 only has video pipe Y (pipe_hw_ids = { 1 }). Its data
-sheet "MAX96714/MAX96714F/MAX96714R Single GMSL2/GMSL1 to CSI-2
-Deserializer" (19-101134, Rev 3, 10/25) lists VPRBS at 0x1FC in the
-VRX Y table of section "Register Map", with PATGEN_CLK_SRC as bit 7 in
-section "Register Details". The current base resolves it to 0x21C,
-which that data sheet does not define.
+  v4l2_subdev_link_validate_default: field does not match (source 1, sink 0)
 
-As a result, max9296a_log_pipe_status() reports the VIDEO_LOCK bit of
-the wrong pipe, and the test pattern generator clock source is
-programmed in the wrong register. Use 0x1dc as the base.
+and VIDIOC_STREAMON fails with -EPIPE.
 
-Link: https://datasheet.lcsc.com/datasheet/pdf/02275ad672baf206e37e1fccbd8e4fbe.pdf
-Link: https://www.analog.com/media/en/technical-documentation/data-sheets/max96714.pdf
-Fixes: 64f76d5d9fd1 ("media: i2c: maxim-serdes: add MAX9296A driver")
-Signed-off-by: Khai Wen Ng <khai.wen.ng@intel.com>
-Reviewed-by: Kris Pan <kris.pan@intel.com>
+Resolve V4L2_FIELD_ANY to V4L2_FIELD_NONE, matching the default format
+the drivers already use. Other field values are left untouched.
+
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 Signed-off-by: Sodhi, Vunny <vunny.sodhi@intel.com>
 ---
- drivers/media/i2c/maxim-serdes/max9296a.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/media/i2c/maxim-serdes/max_des.c | 3 +++
+ drivers/media/i2c/maxim-serdes/max_ser.c | 3 +++
+ 2 files changed, 6 insertions(+)
 
-diff --git a/drivers/media/i2c/maxim-serdes/max9296a.c b/drivers/media/i2c/maxim-serdes/max9296a.c
-index abc2a0f03a8c..081f7ca2ec65 100644
---- a/drivers/media/i2c/maxim-serdes/max9296a.c
-+++ b/drivers/media/i2c/maxim-serdes/max9296a.c
-@@ -65,7 +65,7 @@
- #define MAX9296A_VIDEO_PIPE_SEL_STREAM(p)	(GENMASK(1, 0) << ((p) * 3))
- #define MAX9296A_VIDEO_PIPE_SEL_LINK(p)		BIT(2 + (p) * 3)
+diff --git a/drivers/media/i2c/maxim-serdes/max_des.c b/drivers/media/i2c/maxim-serdes/max_des.c
+index 37f438608616..8e9ebfae0956 100644
+--- a/drivers/media/i2c/maxim-serdes/max_des.c
++++ b/drivers/media/i2c/maxim-serdes/max_des.c
+@@ -1923,6 +1923,9 @@ static int max_des_set_fmt(struct v4l2_subdev *sd,
+ 	if (format->format.code == ~0U)
+ 		format->format.code = MEDIA_BUS_FMT_UYVY8_1X16;
  
--#define MAX9296A_VPRBS(p)			(0x1fc + (p) * 0x20)
-+#define MAX9296A_VPRBS(p)			(0x1dc + (p) * 0x20)
- #define MAX9296A_VPRBS_VIDEO_LOCK		BIT(0)
- #define MAX9296A_VPRBS_PATGEN_CLK_SRC		BIT(7)
- #define MAX9296A_VPRBS_PATGEN_CLK_SRC_150MHZ	0b0
++	if (format->format.field == V4L2_FIELD_ANY)
++		format->format.field = V4L2_FIELD_NONE;
++
+ 	fmt = v4l2_subdev_state_get_format(state, format->pad, format->stream);
+ 	if (!fmt)
+ 		return -EINVAL;
+diff --git a/drivers/media/i2c/maxim-serdes/max_ser.c b/drivers/media/i2c/maxim-serdes/max_ser.c
+index 1c4cec2efb95..b4c1afd6cad4 100644
+--- a/drivers/media/i2c/maxim-serdes/max_ser.c
++++ b/drivers/media/i2c/maxim-serdes/max_ser.c
+@@ -510,6 +510,9 @@ static int max_ser_set_fmt(struct v4l2_subdev *sd,
+ 	if (format->format.code == ~0U)
+ 		format->format.code = MEDIA_BUS_FMT_UYVY8_1X16;
+ 
++	if (format->format.field == V4L2_FIELD_ANY)
++		format->format.field = V4L2_FIELD_NONE;
++
+ 	fmt = v4l2_subdev_state_get_format(state, format->pad, format->stream);
+ 	if (!fmt)
+ 		return -EINVAL;
 -- 
 2.43.0
 
