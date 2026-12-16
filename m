@@ -1,97 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797403428;
-	b=yE7qpV6umpcrofrh2NDLpTn9ma1dKIrkPP8sBPCwl0fuRAtF1y3vXJUiPuD6u9P0zsb9
-	 uSjrmCuCXsgxN7TAwIAFoNY8kgtHig3pATngBYzQ/zB1JG0zY6jvxd8RSQw2xpy25Bnhf
-	 CNLC9/slZo4rvDYZdsoO6EF6QxMddirNW+fBxbOWNJy9z7FCQLoHCmLbDiH9TLw6PfXDF
-	 jQr9ddRBG8xD1zFV0xUKLroZDAHbcQKs6swF3jcVlEx4XMBJ81W15KynMdhnVa3O7vtnv
-	 ZFsltXADOrNrBa3t39+4c1wyUPlALwUTJVV55DKKuBRN0x8BVJf/2bHyIJIoqhf77gg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797403428;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=vatYM2DaT9SQakyeTG82ksvlJcOfsd/L00iOciLOYUs=;
-	b=iKdnmQBmQcKpxsU8lW/fCw1g5CjU+qkce9j2nLj7JqJETysnQCVOkFh48aSV8yNV6UjN
-	 vqqCzaVz/B2BNkFdohtFfSRNyNQky9gJudwU0kj9yddPl1LF3ZSzJheoYiv/m6a2FlLKR
-	 s4J3RYSgxV+x2bCN48FDb7fJeorGhgrz2zlJUgDvxs/NhJtnxTrn5P6izPoDba6iM5Q3/
-	 LEkx1gSAo4lMGtcjeHNj0U3OPc9NWkQYEmesC/lryRXOKVBExD0z6a83wQ290LEu3SVEF
-	 tubD43q9A8yCU3rTOuIpBP7NSFGUsc5U1mLWXiGFSfkp3PyK5/1bjpx1g0TONqhhNLA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DRhA9eU6;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797405072;
+	b=HZkVnNAm0qexDY+u1TPOUPdon3KJv+4RvJHcAZ1k+f3Y1+m0EmZ3UyqHrtJ3IDb+pE0g
+	 2Vr8l3xFtWolSM+M73xCL7vNyD9lyy+Dn+EMKVxLDxAf0adP6XYpvqYVpvC02aS2o8qIc
+	 jyqv+/OzGlP5NHf4AmABYr9qtAaScSpPyIhRfRgWsykgAryUIDAJFC4Fh+89FrHRxxuYn
+	 2P5oSPxd5S4czx03k76ZpP/p83l2/i2K8EZ1Qim9WVU90DR4e+wbzqvwJZndfk4L74Ldm
+	 FOvrMir+LBJWz4Obgoiat6Dare/wTQptcvBV6+je3Bztcbz0DwCWcLLIDANp7RqNMnA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797405072;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BxDQTc3H+U2aO7uBM+0rMTE9CRvli2hXi7Jeh8Jnhr0=;
+	b=Qjh54KnnOPGtLrJMhrl6VIXJy6s7dzM7GArUbN1OM6tcYo/xBH2ABR9n95G84jkTyGya
+	 2G0E3gYIObSEMOuUPnIsHAscppvSKUvgyo//eqk1WqGYzbSOUMnjAcDYr3QUE36jsGguE
+	 MXpkkxrRgsgo1SNgSyWuUAwK9jP9SkffF7siwiiISFK0sA5unNHxLDBeklpGI6ox/69uo
+	 4IlM6fcwL3+Yk+MhFc+1cQ4rBLY5DYjF8VA/YrbzYVG1dEBenbFMQ20g21O59UNfEaMML
+	 T9apV7dWpZ7HZ71TcZIP/xcpIXz3gIzhNXLK9b78Flwqxrx4DEcoBLUCLVAacTHvpiQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IeOZ9GU0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C63E5606A31D;
+	Wed, 16 Dec 2026 07:11:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IeOZ9GU0
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797405072;
+	b=D8bRS5BqAKE6+G1sZQyzGBEGS5yxc9RS1dO+D+5sBHoGHTWAcgs28WO+xoK66nwO5M7j
+	 C7pdAxawVzOpOL1qRMkUFKQUbSGr9Bn6uyrogoiGjsDHOQdVGAmPAAnmhH+2ql0OheA84
+	 y0ry7UK8y4yj62PGYHwCMPKip+9kXaYeOFXZSuXrKBQ3sxgerVbesvoA2GOEwEJBdTtJ5
+	 P6R54hX81zKC5XRJ7DjI4tiqhtJtwU+nKy5CYs3fCqa3YnQUYsjkUQQBe8XBWZcIHq+i4
+	 vnCa6YmPDvoVlo/lOwYxbcv8aXcARXQ+zYQeCEJSrVSB2LvTM6eAKjpnj/D9MkN+B1A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797405072;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BxDQTc3H+U2aO7uBM+0rMTE9CRvli2hXi7Jeh8Jnhr0=;
+	b=riX+v7gwHX6gOLtE98fR04MzXQkIqhj9oVRjH6Q9mp4lTM07iMt2yx+sAIpjcMTkoiN8
+	 zYVD5K28VApcMYZlU4SO4KNL6+wNMKm5+n4E8Hb7MarMeG3swLGEDH5j5ZMR+sDCjbFQa
+	 hLuZM2W1iF7bjKwsXDEz/L+cM/wqe+dOT+CTDGyTRy4Wl8be7AGr4fEEXGtOMltWSL5pJ
+	 sSb4aPxqrcvPpvJ0DIbxbJNh1tTlPRKeYL5SLEP2su2nkvcvyVfmD2wwqTvT7uQ4ri96S
+	 VKZrhW7dt43vsUsqDI3mc3VArD1pgiSbUcAKED58vVGEjzLQxJdy7EII3H/61sHwX2Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D237D606A31F
-	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 06:43:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D237D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DRhA9eU6
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc254f61cdso14186745e9.2
-        for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 22:43:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797403426; x=1798008226; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vatYM2DaT9SQakyeTG82ksvlJcOfsd/L00iOciLOYUs=;
-        b=DRhA9eU6ZPyLYwnScqIdklxwk29oTSLxnTgdbCCC/J7bVYOCNFOKdcy4fDMfQWMad3
-         eBYeWrp2AXd7t/l6UjT4pxhNK7C9TRkr8a1AO3ReK1cQCE1Ro7hfTMTzU6DpHXnvcySM
-         chlh/bKQXz6+iFZoitgZ6ckX70+Chx9+HzuvGVOZ/I14toT9C5tVZoUlpjauyEGO4xgp
-         Gzbd5B8tWkQVDJs2FixvX2ngjmTxXfo504qljqwYxYztD2WPuRZ5PMx/UdTfZukJp5I0
-         4tAv5yt/uFC48U1QC78PyRY3PmpJcB6EqRrmf7EpH2DcQTMLf62jBdtxfJgU6lCuC8yW
-         a2Tw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797403426; x=1798008226;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vatYM2DaT9SQakyeTG82ksvlJcOfsd/L00iOciLOYUs=;
-        b=YxqrH6WHTAhAU1fhRwFgQNSf1bFb2gHdnTwY+NLGRRdcJo0XDwMB8Tjs6HXbg6FP9G
-         2+5uujDqIU2bQheptcIDBZe1RNqEzzeN/1G5H/FsqGBfjVhXhQLy47NzoGaZ6LJyubGV
-         MxDaD9gZzecM7kWdttKB3C+bUj/xE7jU2uOH1EIMns3A6tlhJPrcQt2A9PhQCRe3bMX+
-         4HBi777UeWHuD5fViVWZK/hoBhKNm7hGPdMw2FO5kq3zce8Zt3l695ak6fbBE0PaisYZ
-         MPdgm/aywQFGSsXFrNnOBUYTkaqsSloyMdj5G4MO5ZvFMyMidjjIWDNic+abov3hieWU
-         VOnA==
-X-Forwarded-Encrypted: i=1; AL+hErEUnomyXSojRhsRTf1oVQgQcGjqbdBncmqlaTbjNNvdLM8e5JzYhzcw97MgPMv7SzdmxR3aOlBWuz2xyA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEJlXv7Yd5OQetGSO/ePLR3YTzszqt7aUJTWWS0tNyjaJ25BrLu
-	HSZhcLf8Yzyn7bkZ833c0izuvMFb4waOJzvdwrGP+LozSlrpYD3rRkmw
-X-Gm-Gg: AZFdTZegaOAmqGJmLZVDAlTS2h5kXn7IlQTV1CpNGqDkLIm3qwzblIQOii4OSA1s3Up
-	UB+PomRVvDwKDwMoFmFhLmD725Dxz+RexgOSN02jQT8IkEKC809ekearA2QidNGLu/L4ouzO91N
-	xIfEb7LMx9TmDbe5xQVwuGl0C3kNvI82aGHRoimjITGwi+Es7m5fU3IjFwRCXd9WPtus8wqYt06
-	6L6v3HZ86lMVSfa0xrVL8LcqOEEIg9a5AwP1eVaWjEr8QH5gIRZ9hNS/0fwOG7tHeHFD7UCLteF
-	TAzEoykFSmfm1VXhj5lM0wDjz1+bkBMdwCDrG7uyEQFXiS8us7tZ99k7qtmExjJ5nemafDc8w5a
-	o+uqNFnEFk+V5ujt3s07mBbRoxfmC9Ye42jr0UT9EbsX9Q8QuUF86oBmzLvO3aLkQhmduzoJouO
-	neaynFSxV+lkT2h+J253vTxL5WetlmUMqu3Vn2q9uBJMzrJ04mixiQEZJD7HxNyrHQje1Fprsi/
-	nunEE60xfv3FLjEbTIZahZ4JSRuCYp0/S6w+ot+N7LWful1TGwwS4zh8/lYVlVlII24NH92yY5c
-	ZuZkXDmu49DGja0FFA+bW+wTftllGh+tFFxGK/xmcOLUCDTKeNNAg0i28LEziXSP7ggFdFyEExn
-	kKN35R1ejhruG9LO8pRP3LUkGhkVhuCjOygwuyshwV3dTxSztWeqCSola1SKLCNGqVlkd7MgWfU
-	qyn9db1rBr6lcQKg==
-X-Received: by 2002:a05:600c:e556:20b0:4bb:db77:2a5f with SMTP id 5b1f17b1804b1-4bd92d3a055mr19506895e9.28.1797403426110;
-        Tue, 15 Dec 2026 22:43:46 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8970ebdesm111505875e9.2.2026.12.15.22.43.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 22:43:45 -0800 (PST)
-Date: Wed, 16 Dec 2026 09:43:41 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: Guanxin Li <202635561@mail.sdu.edu.cn>
-Cc: andriy.shevchenko@intel.com, dawei.feng@seu.edu.cn, hansg@kernel.org,
-	mchehab@kernel.org, sakari.ailus@linux.intel.com, andy@kernel.org,
-	gregkh@linuxfoundation.org, linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-staging@lists.linux.dev
-Subject: Re: [PATCH v2] media: atomisp: Fix scaler descriptor leaks on setup
- failure
-Message-ID: <ayIzHX2j3tzhE4tZ@stanley.mountain>
-References: <20261216055001.353549-1-202635561@mail.sdu.edu.cn>
+	by smtp.kernel.org (Postfix) with ESMTPS id D97BE1F00936;
+	Wed, 16 Dec 2026 07:11:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797405072;
+	bh=BxDQTc3H+U2aO7uBM+0rMTE9CRvli2hXi7Jeh8Jnhr0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=IeOZ9GU0uywszBW5TS1+Ws5f0nt4SCjAh88YWE2uLjGWqzvrW4dmiwCK7duP/hj/d
+	 fZJfVZBOQqYCVmOAG97oCSlW10G0g6IJObqA7gC2ym01u9p+gobrtwTVgkNgxc7qp7
+	 FkbJSYq6A9cItB1n5GXvwCsthCIqBAFeV+zIkqKtcPNo+zmmYFgiJaFoZ9RhYiRDXH
+	 6eYwpcUywQPJwYylhmb4PLjPap60rRnjgv2wQwHv4PvsGJwbwo68+hSlNxJmM0iJId
+	 CwRh6jOakI1LOOrhEHgA58qOsOKBSrMMiVI3H8TJK+hIlU/GjcfKQtYHgUxSFWYw5K
+	 TziuOEAbaQwww==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3FEA25453D;
+	Wed, 16 Dec 2026 07:11:11 +0000 (UTC)
+From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
+Date: Wed, 16 Dec 2026 14:11:10 +0700
+Subject: [PATCH] media: stm32: dcmi: Clear prepared flag in buf_cleanup
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -101,37 +82,92 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216055001.353549-1-202635561@mail.sdu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-kbug-l2557-v1-1-33002bef6db6@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAI05ImsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0Mz3eyk0nTdHCNTU3PdxGRjcxMTixSzFHMjJaCGgqLUtMwKsGHRsRB
+ +cWlSVmpyCcgEpdpaAFXBbZ5uAAAA
+X-Change-ID: 20261216-kbug-l2557-ac37448d6d72
+To: Hugues Fruchet <hugues.fruchet@foss.st.com>, 
+ Alain Volmat <alain.volmat@foss.st.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ linux-media@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Anh Nguyen Hoang <anhnh.4work@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797405070; l=2358;
+ i=anhnh.4work@gmail.com; s=20261210; h=from:subject:message-id;
+ bh=4ISRHt6jzY9BvSk3Ug/PVZnGGeguMe9/tFse0STI+8Q=;
+ b=CBE+AThXSLP+Q5M8j9mp12YBfsQB2pI9szT9lryC+28xHsRReNAhOv5Av3kOgkXhKhWmrD4lx
+ Jye01NdfTM7DXDDRJ0GOAS82aUGl2U1uWuIR9bN4rpr1mv+irIqCVj6
+X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
+ pk=qep3A1lIz9kbrRbJzMKJBUqwrN9O7QoQUSno6aVko3g=
+X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261210 with
+ auth_id=1820
+X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Reply-To: anhnh.4work@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026 at 01:50:01PM +0800, Guanxin Li wrote:
-> The single-output scaler descriptor is local to the video and capture
-> loaders. A failed allocation in the constructor leaves earlier arrays
-> allocated. After construction, both loaders can return on a scaler
-> allocation or binary lookup failure before destroying the descriptor.
-> 
-> Destroy a partially built descriptor in the constructor. In each loader,
-> route failures after construction to a common ERR label to destroy the
-> descriptor and clean up, and clear the capture scaler count if its
-> binary array could not be allocated.
-> 
-> Fixes: a49d25364dfb ("staging/atomisp: Add support for the Intel IPU v2")
-> Signed-off-by: Guanxin Li <202635561@mail.sdu.edu.cn>
-> ---
-> Changes in v2:
->   - Route all three post-construction failures in each caller to a
->     common cleanup label.
->   - Correct the Fixes tag.
-> 
-> Link: https://lore.kernel.org/r/20261213082129.1503588-1-202635561@mail.sdu.edu.cn/
-> 
+From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-It really is always better to use normal kernel unwind ladders.
-https://staticthinking.wordpress.com/2022/04/28/free-the-last-thing-style/
+dcmi_buf_cleanup() frees the DMA descriptors and sg tables of a buffer
+but leaves buf->prepared set. When a DMABUF buffer is queued again with
+a different dmabuf, vb2 calls buf_cleanup and then buf_prepare on the
+same buffer, and dcmi_buf_prepare() skips the rebuild. The freed
+descriptors are then submitted, causing a use-after-free, and the
+capture is still written to the address of the previous dmabuf. The
+descriptors are freed a second time when the buffer is released.
 
-The name "ERR" is bad and vague and doesn't say what the goto does.
+Clear buf->prepared in dcmi_buf_cleanup().
 
-regards,
-dan carpenter
+Not tested on STM32 hardware. Tested under KASAN in a KVM guest with
+models of the DCMI registers, the DMA engine (built on virt-dma, like
+stm32-dma) and the sensor. On the unpatched kernel, queueing a buffer
+with a different dmabuf gives a slab-use-after-free in
+dcmi_start_capture(), then an oops in vchan_tx_submit() on the poisoned
+list node or, with CONFIG_DEBUG_LIST, a list_del corruption warning and
+the next frame written to the old dmabuf. On the patched kernel every
+frame lands in the dmabuf that was queued and KASAN reports nothing.
+
+Found by a static analysis tool.
+
+Fixes: 9b6f6208f40d ("media: stm32: dcmi: only create dma descriptor once at buf_prepare")
+Cc: stable@vger.kernel.org
+Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+---
+This patch was drafted with AI assistance (Claude, claude-fable-5-2).
+
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/media/platform/st/stm32/stm32-dcmi.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/media/platform/st/stm32/stm32-dcmi.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/media/platform/st/stm32/stm32-dcmi.c b/drivers/media/platform/st/stm32/stm32-dcmi.c
+index 3d774cb4907b..3e1de0a34425 100644
+--- a/drivers/media/platform/st/stm32/stm32-dcmi.c
++++ b/drivers/media/platform/st/stm32/stm32-dcmi.c
+@@ -647,6 +647,8 @@ static void dcmi_buf_cleanup(struct vb2_buffer *vb)
+ 		dev_err(dcmi->dev, "%s: Failed to free the mdma descriptor (0x%x)\n",
+ 			__func__, ret);
+ 	sg_free_table(&buf->sgt);
++
++	buf->prepared = false;
+ }
+ 
+ static void dcmi_buf_queue(struct vb2_buffer *vb)
+
+---
+base-commit: 870d766e75582759e2cb3d214a4c39aad4b031ea
+change-id: 20261216-kbug-l2557-ac37448d6d72
+
+Best regards,
+--  
+Anh Nguyen Hoang <anhnh.4work@gmail.com>
+
 
