@@ -1,111 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431262;
-	b=KZSkB6Iv8yKXWa8DMhEuZ7T76YHz2jqlIjv97Ykx/p1Ms+TH3t53H/1TkO8iQ9wRRy5g
-	 6esPMfQ4qly1a4wjjvAQqF5+OdYENk4tmTqKLIP7B2e8XVQPSo468zI25ZETWUp7XFK22
-	 uJUDHHTVT7R9sWp88XZVahXnRm/vo47MaETkmNApGIeJwy0VXtKpJeO8tGQFTgnP4M9ms
-	 earu9n8X7Xras+3POjKknG8PVBo8x8eyT4ISdi3DGS7mR0pr9kMg9Y5bKr7JeRlNIc0LJ
-	 qQxOtKk4aO8oSscFgbOdZE8169IrveLAphx3+hEDivTU4mFKnr6MsP6U8ieZVwHApkQ==
+	t=1797431296;
+	b=GfbYk8NxIPiVhxw+Fjv0r6hCYJg0GEK6CqOp+CpTcKVm7UET7wXWud9L9afCsaPgRYCv
+	 PNPkNbrAybntgwQub2vya8shQ2hVa96CIJ+EO6kOMR7rGZ2jnLY5tE9AuQnekiHVp2JBY
+	 eANNB1oNDE4QQYxbfyoc9oTK1MVDt2tsfMqOTxBaLm1T3H1lHRy7s3VxDaPeJOhd0AC31
+	 qwhSfRIS5Z4J7+VsWHcd5aAXeFybfMUniAIjE9vGUf7KJgsFZ7YsQRWyxZrpgQtfsWJ0S
+	 z6yiPQsIFC5cDIlSyNzJCtxWfYimGUtAZATg2PzXSUU0JlOD2HsQGsgq0sToqutRQdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431262;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=3L8TN5rrziWb5Rgme471cdklMkYQyiaOuzXTt0ozw88=;
-	b=2O5CKf1b38VNtfWsaTXSzuBcyyC4DPcn/0owqdJ4Po5SvU4MbzlySxN/t00JMkBaXA7B
-	 nHomlA3seL/lhAJkmG1RBl6uHWipdlGl7z+euz1OshitAtQmULTEK29DvpscdRTzZm9k+
-	 D2I7Saz0ZPXHl9gSv7gQl9wythMgz2lmzanFP2xHaRMn9oYoD6oYIpaC6Qmmb/ztV2+SN
-	 vBOEPI+os6VbeTpn5FVLh/H+tXPFnK4YrBDyNZOKK7Kg8ke0zNmw6/hVsXQ8S1c+Z30SK
-	 Dwc8fPPas6iCkgNyYbpX9VkiMCAEoXSPffnQIsp3/znuOyDc44nL83KptccexJ1sLrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431296;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=RHDcOdCfTO0h8Y5dtKnu5MUteLqmWAPMWpL+RrV0des=;
+	b=UyMdA6B5Pz9QAY5pVhr4/42K8PwLiKhPr+mu3mRij/+5nizxCvWdeynWWuAfiVOo3j6D
+	 eCQCeTYqTp2CprGo73ZOAeJdHVjEX7PATOcJl9lYLBbhRXYLSFnc/5E8dH/3rdc3OBTjp
+	 450TMu29sZGmIMP1lVBR/Zii6eGtmf8zXOeZrwq7e39/oU2Q6jD7RtTg3lWk68+67NSGc
+	 GeWCZW81GsAsayriv4c/bTu4/8LtBPiIoO8QkgaCBXkH7/P6rWLtwh3LOUVTTEuwK0jr/
+	 a178vxdMFQMdHBtjpmNiDuU1itFItzZVVML6ckS/HMFUCwM+qectdJLAhU58X4H43dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=U52g9BI6;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=WIVcRCs6;
-	arc=none smtp.remote-ip=103.168.172.140
-Received: from flow-a5-smtp.messagingengine.com (flow-a5-smtp.messagingengine.com [103.168.172.140])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ky0780+a;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2615606A6A0
-	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 14:27:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2615606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ED94606A322
+	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 14:28:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ED94606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=U52g9BI6;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=WIVcRCs6
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id DB1521380222
-	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 09:27:40 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Wed, 16 Dec 2026 09:27:41 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797431254;
-	 x=1797434854; bh=3L8TN5rrziWb5Rgme471cdklMkYQyiaOuzXTt0ozw88=; b=
-	U52g9BI6V5MIfko4RHyPpBK4sm8elidsNvFZU1eRjbDBMYNschnAmdQZmjLXfHQt
-	C1LdA1uzbP8mAvkrSn3Rjva5c4ZslfUDABjDrltKJ1UFdeWlxO6a0YC5IUwfKU6P
-	pBwsbsuId4uAoYzfveL0UEaBuBr4aXRt+lf69BFGZ1Zfd+eaUOX1lbVBwnuLWa6d
-	Z/X0SD4Y7T6X7eM/uhiPXqk7gG22MHxlVpeWoGjQm3vE4Q9U6OeC2YuMChMOxv4o
-	uI9wCox2w1RjOGWSFqR9tB9qUznjbPdl3RFjaP14Zkt0BNMnkRb61wOVyE4bsixw
-	ypVP7pGKUWY5XE857ddD5A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797431254; x=
-	1797434854; bh=3L8TN5rrziWb5Rgme471cdklMkYQyiaOuzXTt0ozw88=; b=W
-	IVcRCs6m1EmpQbPpAeeJwQePKs2zwwPRv5IFJ1ZN7n/5fo3PAlOQkTqW2HDMndCN
-	kOeJuEHWe3s4Bf8XpsCSLi9rDERyZqhQjggIsLzGyp/5jn7ZLexEVN74CTL+1COm
-	kscW9jZVRtCHUljBBxHdWNE82sbvnL6dtPEmPILGpkhLm0jBWz73NI4Cdr6+zSvX
-	RiasZT2u0lMhZZSQz2DRXIm2A43FRlyq8kfXBpFD5kiyF2ADYs7djlvgvkVAwfAM
-	Wk+K9aBmx5jueLY6f3OG0dW02WiF5sf3XVKXAuUG7PDhXgt4AccWMS8/NoNf+VK9
-	61u41/eHR+qaoOBVHW8Tw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797431254; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:Vdrf5sAj7faPeur5qljZEwNy0//GfO1r/Ng08GKnkb0o2uC
-	K8qPe71ha/lfUjebrGZPX1HwWdpH++I3LnWazOQ53Rbq7C+8gagsDgm5bOVDSt05
-	hg4G42LyeJcV9lWQrdIBfzww47YkR2UXXDkPvFdkrMvrKyJrluzPp6XZyw8XB+J0
-	6okhApidrSTgG4d+WPuxoMITbEgw2tx8DgRHaghXJ16hFnR/2wjiYKmguQekKo3o
-	EdH+oHUt/9XlQU2BxmYWSGAT9oZoX7LCCNjrrk2V+37EDreXwE8HhQJI8Gb9PbQA
-	lACAL2mxXtdOCjkWAmeeHFy0yjWZ1x/EUjxkgcg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:rPedGNXKLdfjKN941sIdAjXm9MBGbudCfH3V2ubdwUA=:cCN0CVXQzH4IgxK7V1EsypgwmBZu0hkXn4F5RSZfX68=;
-X-ME-Sender: <xms:0Z8ia7Jid7Mo9I9oPCFC_c7SHVy8bHEbTPhDlTxap1BpwVVn1_9R7w>
-    <xme:0Z8ia5_FJ-CRS-ljZyRCZK0oG5MegeiS1ZkmSgrAAHs6z8Inm1WhgquHOLj7ez8RO
-    xxwg7RCbjEEZq2_2uORufz5Gx8ttjIJ-L4NxDiowGy9eOAUUmbxce1Q>
-X-ME-Proxy-Cause: dmFkZTEhn/HpExwlWEFZ/N5eHr9d/njHZFboftCH9OxWhGaq28dOU+zUqnCzgbmziYOlG7
-    Nr0m/WxJTtIuZWU6UNPWMzeirQ2TUYCVD5yZGl7WHfTKoOk1OUuTkk0n3k/uCTWTU+7uca
-    tpsHhISgpDo1GCVRbOfXzBV9/grqgfDvGIUODJHMfhZwgswFrC5kNZ7uOk07ViGVWC7rAd
-    9KUiJQh4BSh0kf3vAewxOy1Qj6Tpo/CJMCp40fq1AAD06in7ydeRJINMPOszXR4TpVysCm
-    yKXmMuvLaMK792sZ0bwT7YBYNssKJVL1u2JRfAHGqo06vQ5AUNnyAonhi8bWZBCQcahqlS
-    Z4NsW7ec7YsUbZ2X5KJnOvIntxzCL4FIrWOqFtdmpS2Rgf86cFglHcmESmOe8xx4TRkeLC
-    YN2D5cj/u0sntndhVxrxDq3iaDmTkVpEnkXLZqc4UwM1CTWFDSLLq+jSsQ1XMLSzpEMhs5
-    BWYdb4N/jbKSwOyPWaMlGFecH8XOYtsf3r3qSm81m1Fc9cxP86W4dzkXXkYK1svcFNab3J
-    umaNf3PhVGLiGUKk9SuSehrIV8IGm4NWSum+mN1KMWo9C5ZgjIlAImgs3R4i6Is847tTJs
-    dMS5qQcLCv3LP0AYIzD95B0iookFniH8l12/PQnFUzQfx/w95OSekKdKhPNg
-X-ME-Proxy: <xmx:058ia4hQjr-NsBmfEATe8u2PgWgYPZCnparkM7lH1yG_UFRuDExshw>
-    <xmx:058ia80BpK3rNzjXqXGGyC0Ng_-5zR1a7ic76ZBGIMTqG58o87T2KA>
-    <xmx:058ia1kw9ZahGS7W-IzZ3ZflqLgoVB1a7PZTK-Z5aQoZhFxwFd_-XA>
-    <xmx:058ia7un3cUPKPJFGFUWlGd8WrMp9MQgUk703TxQPw-vvUhL-T5RKQ>
-    <xmx:1p8iayGv6fuC-ChWz8XBmdfcVO__pCEKrbYix-LIeIRyl8MreV2rpd3Z>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 8DFD4F8009C; Wed, 16 Dec 2026 09:27:29 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ky0780+a
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f0464dd6b6so10125395ad.1
+        for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 06:28:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797431295; x=1798036095; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RHDcOdCfTO0h8Y5dtKnu5MUteLqmWAPMWpL+RrV0des=;
+        b=ky0780+aZiOiWQLYKiQdo4XcAZsZeXLjcULVbdaN21u6mruhANj0eoCjlC8bXtIr5O
+         H8DnLjiaUvM1Rnh61dLAbxgytHsvHaYvCXMVI8xrrbPLCz4JhjyNJFgdnzdySbF5SDh9
+         /BqZcs+aqjOWEAM10/GPHPiBFdAqxFp2LCkOzZgdGFLwVlyAmQlUfGJOMPQniRsXJM5e
+         hZHpbr4OoJR3+K8FyACjPnFxZy5hPezboS/kTglej7FAHd3D0t6WKhty043Ccdn/zFcM
+         Hg9HcfDcWeZlByp42gW9qlGsl9X9f0RbjJhvf7rjnApcsuPPWCbtdrirZhCXPWIfZX8X
+         WbRg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797431295; x=1798036095;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RHDcOdCfTO0h8Y5dtKnu5MUteLqmWAPMWpL+RrV0des=;
+        b=Wmf5/ikS7BLzm28zi4ETnqLHLGUMCe55mqbah3UGxc9CzrTDTokdRwaOrl02AjyuMw
+         ht8pkKUNO8gechmm8iaxAoIwkk/mdDcgBTpsKNHhPNL9DVHAD7YUf36Us2mxdJNs6tWR
+         m0lktRUU+vxcO93cd65KWscYvaHnSeg5xUic2Ze79x2cu+EUB0GF1NR8RAOnR9EvwCPS
+         nUhNfMgSCdCNufQ23QCcOfiyLsVZgFpL2lKWPz/42PkIaM9NKmkTWpX6UYeAplFn+4q5
+         Y0eS5i7HAjppqZ68xacy0iel+BeuHO4PgieOawLRmrVhPF69xUuwSlRlBX642Bk6L3PY
+         mgQg==
+X-Forwarded-Encrypted: i=1; AL+hErHWLZfHfceTUzPqMkKIk2XQCGCFR5FYf6+MAqE89lmKHuyghaNJPexOZxceGKxeRxBZQ4G9JNNkvHwhSg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uESe1Eetxt48mb/gDaK2+jIVIOlgg23QchCeOoQH7o4E+pwsWba
+	nErXB4jOtQwY6uZMjQQXXdmqt+dEUP2eWByiFxbxQsq2yH+QnwJwbLdd
+X-Gm-Gg: AZFdTZeE3OB4TtgyYhFMl/GbOcxZxeyaH5+pFWrgWlIZOLgby2csG926r/bAQuQxN4c
+	15rmZ2RTUYYci6bWtJL9oBdC45ROisAMLYGCPKfREqiyDHdYcjGjpI4a4Ww2BeNkZsKKZ9N1RyO
+	4JN1wGwUJ8Dj8CLzDTREfndNYu1mZgmvqwLcPVqyjKe4C0fbTrL8Muj3YlT4dBb69NnMh4CJU/H
+	879jnS24aAGXXxBYYDDcHPg/OoPpKloqG9Bimvro/4pU/CvHaTOb6yG/9cG7zhZ6BnHkgFEfoRW
+	IRL7w3sXcXYj8flv7iO8Jw5wOlQmiJPP2eHFG0UoUQG0szfLBo097Iz2lAbO0ZJiXudvg5MLIkm
+	RyskC6JSKt0FOZapN5rcY2y1hMqQ6vd8ix8n/ezhPQhACuYH/6jfWMEUSdC+MHF022xn5x8PkSl
+	iXlknLHgqaXV9cMmU1wnrqERchpDc1lNGw6JQSmJ7a9YiuJ9CefWsIEHm/oOby8+JcIZxBSiQdP
+	jOIWP4erXGdH5ai7pGEOgfqtKFcFiUHNFxHMe+xxdc+AvYT6HWnvCtDlWMz1h3f29q6LGAADItV
+	qgPXvh6yjgcfNkyu1+4eC+Caz+Fin0Z4rwzHHZglpfJz1QEPhunraTTPie5UWDqfGasHvJYz6W/
+	px78sFQ==
+X-Received: by 2002:a17:902:ef01:b0:2ef:e864:e0fd with SMTP id d9443c01a7336-2f5211daba8mr24280975ad.5.1797431294345;
+        Wed, 16 Dec 2026 06:28:14 -0800 (PST)
+Received: from X870E-AORUS-MASTER.kkp-group.com ([2400:4053:d960:1a00:8842:f437:1e12:8a3c])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a28b30sm50071985ad.13.2026.12.16.06.28.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 06:28:13 -0800 (PST)
+From: Shigeaki Asai <asai.6265@gmail.com>
+To: ramonjesusmiranda@gmail.com
+Cc: abhinav.kumar@linux.dev,
+	bod@kernel.org,
+	dikshita.agarwal@oss.qualcomm.com,
+	dmitry.baryshkov@oss.qualcomm.com,
+	hverkuil@kernel.org,
+	konrad.dybcio@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	mchehab@kernel.org,
+	stable@vger.kernel.org,
+	vikash.garodia@oss.qualcomm.com,
+	Shigeaki Asai <asai.6265@gmail.com>
+Subject: Re: [PATCH 1/7] media: iris: return pre-queued buffers as QUEUED when the instance is in error
+Date: Wed, 16 Dec 2026 23:27:53 +0900
+Message-ID: <20261216142753.59936-1-asai.6265@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261208184253.3579777-2-ramonjesusmiranda@gmail.com>
+References: <20261208184253.3579777-2-ramonjesusmiranda@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -115,138 +109,41 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AR2yGQ-LV1Tc
-Date: Wed, 16 Dec 2026 15:27:09 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Diogo Ivo" <diogo.ivo.sx@renesas.com>
-Cc: linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
- linux-media@vger.kernel.org, devicetree@vger.kernel.org,
- "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>,
- "Mauro Carvalho Chehab" <mchehab@kernel.org>,
- "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
- "Lad Prabhakar" <prabhakar.mahadev-lad.rj@bp.renesas.com>,
- "Jacopo Mondi" <jacopo.mondi@ideasonboard.com>
-Message-Id: <5f236f25-4420-40a2-a007-69d6fbe6164f@app.fastmail.com>
-In-Reply-To: 
- <20261216-divo-ssgrlpcsrc-2954-cru-v1-7-c86c73762e16@renesas.com>
-References: <20261216-divo-ssgrlpcsrc-2954-cru-v1-0-c86c73762e16@renesas.com>
- <20261216-divo-ssgrlpcsrc-2954-cru-v1-7-c86c73762e16@renesas.com>
-Subject: Re: [PATCH 7/7] arm64: dts: renesas: r9a08g046: Add CSI-2 and CRU nodes
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Diogo,
+On 12/8/26 18:42, Ramon Jesus Miranda wrote:
+> Give the buffer back as QUEUED when streaming has not been started.
 
-On Wed, Dec 16, 2026, at 12:42, Diogo Ivo wrote:
-> Add the CSI-2 and CRU nodes for the RZ/G3L SoC.
->
-> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
+Tested on a Radxa Dragon Q6A (QCS6490), kernel 7.4-rc6 + the Radxa Dragon
+Q6A DTS series v3, BOOT.MXF.1.0.1-00549-KODIAKWP-1 version boot firmware.
+Video firmware: qcom/vpu/vpu20_p1_gen2_s6.mbn (Gen2),
+                QC_IMAGE_VERSION_STRING=vfw-3.4:rel0059-6b205d3781e0dbd192a3ba6fb1ef00733bac58a8
+Also applied: Vishnu Reddy's "media: iris: Fix issues exposed during
+decoder seek" v3.
 
-Thanks for your patch!
+- Without this patch:
+  When interlaced H.264 (MBAFF) content was passed to iris, iris
+  reported "unsupported content" and the session went into the error
+  state; meanwhile, each time Kodi (via FFmpeg) attempted to re-issue
+  the STREAMON command, a large number of "WARNING" messages from
+  vb2_start_streaming were triggered.
+- With this patch:
+  - Following the same procedure, no WARNINGs related to
+    vb2_start_streaming appeared.
+  - Since iris remains in an error state, Kodi does not switch to
+    the playback screen and instead remains waiting. However, it was
+    possible to return to the menu by selecting "Back."
+- Note:
+  - For this test, I removed a patch from the Kodi build in LibreELEC
+    that forces interlaced H.264 content to be processed via software
+    (normally, such content is not passed to the iris component).
+  - With this patch applied and the Kodi patch restored, there are no
+    issues with the playback, seeking, or full-length playback of
+    standard H.264, VP9, or 10-bit HEVC content.
 
-> --- a/arch/arm64/boot/dts/renesas/r9a08g046.dtsi
-> +++ b/arch/arm64/boot/dts/renesas/r9a08g046.dtsi
-> @@ -772,6 +772,76 @@ ssi3: ssi@100e4c00 {
->  			status = "disabled";
->  		};
-> 
-> +		cru: video@10830000 {
-> +			compatible = "renesas,r9a08g046-cru", "renesas,r9a09g047-cru";
-> +			reg = <0 0x10830000 0 0x400>;
-> +			clocks = <&cpg CPG_MOD R9A08G046_CRU_VCLK>,
-> +				 <&cpg CPG_MOD R9A08G046_CRU_PCLK>,
-> +				 <&cpg CPG_MOD R9A08G046_CRU_ACLK>;
-> +			clock-names = "video", "apb", "axi";
-> +			interrupts = <GIC_SPI 196 IRQ_TYPE_LEVEL_HIGH>,
-> +				     <GIC_SPI 197 IRQ_TYPE_LEVEL_HIGH>,
-> +				     <GIC_SPI 198 IRQ_TYPE_EDGE_RISING>,
-> +				     <GIC_SPI 199 IRQ_TYPE_EDGE_RISING>,
-> +				     <GIC_SPI 200 IRQ_TYPE_LEVEL_HIGH>;
-> +			interrupt-names = "image_conv", "axi_mst_err",
-> +					  "vd_addr_wend", "sd_addr_wend",
-> +					  "vsd_addr_wend";
-> +			resets = <&cpg R9A08G046_CRU_PRESETN>,
-> +				 <&cpg R9A08G046_CRU_ARESETN>;
-> +			reset-names = "presetn", "aresetn";
-> +			power-domains = <&cpg>;
-> +			status = "disabled";
+I used Claude (AI) to help check my English.
 
-The hardware parameters LGTM, so
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+Tested-by: Shigeaki Asai <asai.6265@gmail.com>
 
-> +
-> +			ports {
-> +				#address-cells = <1>;
-> +				#size-cells = <0>;
-> +
-> +				port@1 {
-> +					reg = <1>;
-
-No address/size-cells?
-
-> +
-> +					crucsi2: endpoint {
-
-No unit-address?
-
-> +						remote-endpoint = <&csi2cru>;
-> +					};
-> +				};
-> +			};
-> +		};
-> +
-> +		csi2: csi2@10830400 {
-> +			compatible = "renesas,r9a08g046-csi2";
-> +			reg = <0 0x10830400 0 0xfc00>;
-> +			interrupts = <GIC_SPI 195 IRQ_TYPE_LEVEL_HIGH>;
-> +			clocks = <&cpg CPG_MOD R9A08G046_CRU_SYSCLK>,
-> +				 <&cpg CPG_MOD R9A08G046_CRU_VCLK>,
-> +				 <&cpg CPG_MOD R9A08G046_CRU_PCLK>;
-> +			clock-names = "system", "video", "apb";
-> +			resets = <&cpg R9A08G046_CRU_PRESETN>,
-> +				 <&cpg R9A08G046_CRU_CMN_RSTB>;
-> +			reset-names = "presetn", "cmn-rstb";
-> +			power-domains = <&cpg>;
-> +			status = "disabled";
-> +
-> +			ports {
-> +				#address-cells = <1>;
-> +				#size-cells = <0>;
-> +
-> +				port@0 {
-> +					reg = <0>;
-> +				};
-> +
-> +				port@1 {
-> +					#address-cells = <1>;
-> +					#size-cells = <0>;
-> +					reg = <1>;
-> +
-> +					csi2cru: endpoint@0 {
-
-... while here you have all of them.
-
-> +						reg = <0>;
-> +						remote-endpoint = <&crucsi2>;
-> +					};
-> +				};
-> +			};
-> +		};
-> +
->  		dsi: dsi@10850000 {
->  			compatible = "renesas,r9a08g046-mipi-dsi";
->  			reg = <0 0x10850000 0 0x20000>;
->
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+Thanks,
+Shigeaki
