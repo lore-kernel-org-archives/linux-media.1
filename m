@@ -1,94 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410138;
-	b=kopZW3SMsfhuCbwhYA9Xv+yMZTfLuNSzDMGqAUm5pbAu8SfgxaqIaJs+/59kkyVWBFmQ
-	 pAEyLOKxZRusNWcBTZ0ciA1dXMuXUst6mH9qiPrW2FcRH3mxCLbgvzUul0pKjFQQ5vx1z
-	 ESj4EgYCFB0ioQGbinQKul7V+wp41Ho3q3dr0+xz96Yr2euHIxrHy58p5G+aWu1+wPKoX
-	 sNrMeHlCWJuIqVAS20/CwieWjk8ssa1Rnkk3m6Le4VDmiBouktq+sQnN/nKAfHdCsSmbC
-	 5yVZd2oQxnZe3kanL/xcm4IyvxIgYUu90bB93o0Hn0/KID3VOos4UcK3HRD6J9mc4ug==
+	t=1797410853;
+	b=alkZNXjwbh/wrRhHZh/SP5b2iGNK9MdaM0LywvAQp4CFpsmeVZya04fWY8PCN87UL8rh
+	 MwxGQvs4BuSAlwCpmR1nhx3MPsUFZQmzGJy/S1KYZ3HN2nAr/AlIZWKmqHST5juCfUPo+
+	 k9wmbNb68keff1adAJBv08Teuh0kg+bugvYberc5QH/OLSEZjfmI4Hyb/ocrjmoseHWQG
+	 pnIb/FDFz8wJz9Uk9dNc4TLjV5LRvvQ5ePt+nFGw4oEb1KxoaXPVWI7xd9M3/kZ0EGqp4
+	 Pb60jHHOYDBFtKFbfOK2QWC2qWIj5+Y6skQumNVoHGjhue7Nnwpkfo+Z5Qa3mS08PvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410138;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=xc9fE6QMB0DLX7jetZvXu17ZbVE0zqnCRbV5TGxA5Ag=;
-	b=rec+zJ91q8HOzgIxxbAVlA44ONVE9Xe8AU9v8yyJxEI8JX12WEEiyZP23I9RPcReLa6l
-	 WDEZ7qxgJjhEwT/4KK/Jie2WISwuuuAjn5yovohf1UxaVFhj6BQBje/2BtMbJdopCnSMu
-	 +6Uh/Xx5vbx4gAEfGk18dKbTRmBoUEbMxl1Gfzo3/nqNJjHyX8/4rMmG/FmjM9rydlv6c
-	 +HfqqhZwwkYI9I5AzcW9aggQOBfKbjdS2rDEqYjgh+ED4mnP5sNV/iQr2Mlpt16FG/mgF
-	 LhWDQdBpf3s3wsq1m3YuTbZiRUQy6TdMc+FG8uQcHs3sO5jG/DKTFsZRLzWpFnIVJJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410853;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=jU/wGLnagzGkxBSYSnskBXPmMrxGtZa/6DPQPH/5ecM=;
+	b=UcFacf3rtz6zDE/oxx0FecGPIbTLNd8r2FyOwHgeW453zZccJ2h4yXiPrhefEqaNMTxE
+	 UDdvK0Ez+UvE+4Wlq6n/cAgl/1k3t04rA41f2XVpLd53MLjEIoVNui+9Tmh6vcVZ9JBxE
+	 z9JDCZa1dtkFpi+urD5UFnfkFjiaz2XDCZGx7HgS00F2DRWaUvc+yzoQhmifQADDoJMFR
+	 5UIoaaOexhl1ZNWZnor48Irb7/VMt63j1CUvs+7Q4tR1MmL6cCpMgds/B8nvCaspNCMlV
+	 YSuiFIywa4c2hDLbbVWUVLQSWoTtn0FwcjpNBXYc8iIKhLA6UV3EAvFw03J3o05Axog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGGwrA0l;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FD5ZRNm3;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=a4sfuvma;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0388F606A31F;
-	Wed, 16 Dec 2026 08:35:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CDF7606A31F
+	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 08:47:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CDF7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGGwrA0l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E6D01F01562;
-	Wed, 16 Dec 2026 08:35:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410137;
-	bh=xc9fE6QMB0DLX7jetZvXu17ZbVE0zqnCRbV5TGxA5Ag=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=lGGwrA0ltF4KfwgM2mzlnyoRIUFO6aMQbRHjY9MuUsJ9i7/GKaYfJMihZTWtQA7Pt
-	 MMohCrsexOztSlDw304aHj6uz8/mUt4wqVmriSy7kFznncl0jHTsIuk1TFK1f2qpgz
-	 SYQyUSeL9mZxssQ/fXPyOzmrgiC0nUcA47guw4PvczmLOnddQeOHEHkPFPzPC9kKam
-	 IR2rAHHEuA9pRqymPmYj+X++wVYeEUHulEg+sKeDQ+6GgxBsGAQtfwefYDbAcDyJjJ
-	 nh08TEi+y/Afq1XAStlHytGo31H2AwEMBzQp5StUoO4mWglgqtxw8lfn4iwyLUurv8
-	 L8mumdMkc6o3A==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Borislav Petkov <bp@alien8.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jason Gunthorpe <jgg@nvidia.com>
-Cc: linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-In-Reply-To: <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
-Date: Wed, 16 Dec 2026 14:05:19 +0530
-Message-ID: <yq5aecbhk4hk.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FD5ZRNm3;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=a4sfuvma
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8BLBH3034858
+	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 08:47:32 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=jU/wGLnagzGkxBSYSnskBX
+	PmMrxGtZa/6DPQPH/5ecM=; b=FD5ZRNm3aJMbFwxT5k7z4zd+wHBINd10ElUZbd
+	FmBnYl5PIn2rYwM96joJXdyFoocCxNzOvjy89m1Qs2+YR/Mjg0YfuZR7D9TUNRwA
+	ggkdRTiPV+NBLHsaJtXaoFN0nELA5ISfSV1oIVXuHeHV/ZYyAR7OF8qNuFLdpuoV
+	/1HOPwNvmStVYA/OZDfeDbWuw+JlptNLya4+LzP/qE87E03Xu+Z8cmxnjgtext3f
+	RFYtBU/qc+Jp3IogHC4p3BdJmcoU7vOgHxpwWcCoU8Md5C0Lg4Mw1VQTfiIbilTe
+	Y2BkGl1zRmvXDitYR8y9XD3BeDsLyagAsswzhxXDnZRDZkPw==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkfx7sv6f-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 08:47:31 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f2373e9b4so219908885a.1
+        for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 00:47:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797410851; x=1798015651; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=jU/wGLnagzGkxBSYSnskBXPmMrxGtZa/6DPQPH/5ecM=;
+        b=a4sfuvma1VT1mJ5EgHDVHYmZ4enJ83L0rMpFOEKBEuir9Kpk6mB/g/Zp/f0FWz8WTs
+         NRzgcg6bh0MT1yGqn/PfY7mRNhd8F2ZvruG9pFbMz1wR9bgYt4nPVA+5MDnwqFxlqxLa
+         rQy9yhtN/smRWE+HaDHgG1NkhhWyZI24PZPbMv+obE9uV45WPOz0uyakzpfcZccjTcNU
+         BDpGs4JA9+kK//nELlFz+ql8m+VfMqui4lnwUWON2Sxg9h94Cj4iTMDWKkdtHg+9WhM/
+         9MlfcErzknUS8bsiHu4CHi6lFKFkWXY9/FETE/FCn2CbN7bFgg9zcdm6iuzbfMY/KgId
+         BQ5Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797410851; x=1798015651;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=jU/wGLnagzGkxBSYSnskBXPmMrxGtZa/6DPQPH/5ecM=;
+        b=o/mzKIX36fFfcCho7MMKyQe9Rp7vuuz6Ib4nIcJJ4x824FNsNKR/mopOpvlKk/kaQg
+         AiXV5KjW81m3fCzM1mjxUIIJt1zedb1b0hk76UiaPO/0EYmb3vzHM2wifETyefS1S9E2
+         cAmvvrSYx9iFTbOfv6BJmGWdUUw84p5zGRw/wiOh/OWDRytGFhwd8Rdrvy+bxiGoUkzr
+         YsBzcdfEsRTTCH/6/XgrDwbkX8pgpoGGNg/IBsdLT7nOqN6vm2zzz53yzmGl3zUnLLLE
+         etrxvbvNoCZe8srHVW2zck0+b/wYiWx2iCa5KOYvbdZVEmGkUnyBWGAhGobIqnQmqM5F
+         wRcg==
+X-Gm-Message-State: AB4q+uHYJrfC/hl/hbRxy6AMeioRuJe59I3hAix6J2SXKZwhW/x3kW2b
+	7grm5/sjL85WduNv29ERtIZaiZkYPtkucZHFt3Rh9EbPZ0koXZiW4yI+KPvh8+A2joUM+nGDc+F
+	rGn/o4tmQYZL355ej1ouojZplJ5rpBp57JuiNuPbDmPiyaHiM7LJAlgZHm57bi4vUzQ==
+X-Gm-Gg: AZFdTZfe4qwCzPowdgW3Yk+/quvd3BKRKQDwZUPxSAuYxED1MdDDHUDk7WK2gyTA00w
+	5NBPfhJSRq+FUMKAQBW8bjCHAYz1lhhPXakQ9EioS+rSKoMs2XAewFbmRcW8NUGZ0Wew+l/5ruT
+	vvjMleb/i6tssOvX2Tie8b0tXuuaQXRyfiqcemNWVYbmp8EB47oPbqMDlDey/4UqR3pqxDEY8aD
+	TO87nck6Ic7aC1BciNL26VWWJs2+y3W5ctWDzGmkjfpyig8LeuafvxomEvXi3jH7hWcxQOfh8L1
+	y3GEsYxecMmvZoEvGzJ67+AbMrecJZKJkDAkkUnOaEXPDNNX4oZauIR3++ELigEcxGJ9dga4bnB
+	75h4MAW0ZwvT0/pbQR954pOn4/qYwV0HH9VwBAWDhza2JpLzztfbtBy+Cx5s4MDSE+gaN0wSCCI
+	fLOEq3ECavGcN4HenQ8dQTrebhfKOAcKKyV9RQQw6jLr9rk/N700fLYg==
+X-Received: by 2002:a05:620a:410e:b0:949:44d2:3275 with SMTP id af79cd13be357-94d7fa70134mr255125985a.21.1797410851221;
+        Wed, 16 Dec 2026 00:47:31 -0800 (PST)
+X-Received: by 2002:a05:620a:410e:b0:949:44d2:3275 with SMTP id af79cd13be357-94d7fa70134mr255123385a.21.1797410850740;
+        Wed, 16 Dec 2026 00:47:30 -0800 (PST)
+Received: from WENMLIU-LAB01.ap.qualcomm.com (Global_NAT1_IAD_FW.qualcomm.com. [129.46.232.65])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3df63e1fsm135366385a.9.2026.12.16.00.47.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 00:47:29 -0800 (PST)
+From: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 16:47:10 +0800
+Subject: [PATCH] media: qcom: camss: Do not use legacy CSIPHY mode without
+ hw_ops
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -98,126 +113,90 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-tpg-fix-v1-1-d0b028d7b839@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAA1QImsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0Mz3ZKCdN20zArdJEMLM8vExMS0JCNTJaDqgqJUoDDYpOjY2loAkx1
+ MslkAAAA=
+X-Change-ID: 20261216-tpg-fix-b1869aaafb25
+To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797410847; l=1466;
+ i=wenmeng.liu@oss.qualcomm.com; s=20250925; h=from:subject:message-id;
+ bh=ZwgJBJsDevpu0LviLUOiVbsulQRQHvE3xbDFSYvlStc=;
+ b=UtXm8D+uZ74qfdd42u9FkiCk65gEdknMRV2Ie8iTpEWlVcLPUSZxOAiax2hDLZ3bQsUrfrKsA
+ 1yn/DHcR1hxAYUAa8P+srC0NkdblgIyGFFoiDhXF3AQXc/88RKL2Cl1
+X-Developer-Key: i=wenmeng.liu@oss.qualcomm.com; a=ed25519;
+ pk=fQJjf9C3jGDjE1zj2kO3NQLTbQEaZObVcXAzx5WLPX0=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzNCBTYWx0ZWRfX/t//7wg9/NOs
+ +Gf8J/X11PCTi5/IVmgwQY7FXf1pEPmvhiu/D0XaNJvPy+LDHlZegcQ9ohO00RwORgXi7/NQ3D3
+ cDf2hjVKhDRZrr3h9zUMB69AOUgQnx1Bl9ip9VEDaM/hG6kQEcyVVW11K3qU2+R2bAn/SXFnf0u
+ fWVUHTH6vW+RyVxB8cqgbn9ZeH/cQcWt7Vq0Trm70bbiuu2xOIm1Xjxg4EO9xiqBI+JG9SAi4rZ
+ chZgc8n6bYphdTJcQ8YtrvO2Xh/UrUAwaC834o5vq3fI9Lj8XgUCiFHiR998xQAv1FjOGSCSkss
+ 1Br5JYztWMgrHmUOtfnYMWKWGeXhIySXHQOUb1fpXzub6INu/80rK3RK6nPNq5FeJ4LR2cFiNq8
+ +4rRW/KoRcqj659cEzUiEj0dvfFwnvPdZdoNErEWBPvFHcls91TKjX+ouXe9byZ+oca+e7awycK
+ XlmZprO6wpfy1W9wC+A==
+X-Authority-Analysis: v=2.4 cv=K6m3jCWI c=1 sm=1 tr=0 ts=6b225023 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=C3Dk8TwHQYyIj7nOf9RCJw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=EUspDBNiAAAA:8 a=QJLVD1wHvyW3rMBbdoAA:9 a=QEXdDO2ut3YA:10
+ a=IoWCM6iH3mJn3m4BftBB:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzNCBTYWx0ZWRfXxLw6ePMD5JeJ
+ l8sZobtPLA+SoS/Qwg48R0ltVGeXX8MUdsNZL3rQ/ihB93xOUYlJ26cWUOYcWKcfqL4dCw0jQbY
+ dVOK7ZmYpqBN70O7Vg7OZcNJAckg7dc=
+X-Proofpoint-ORIG-GUID: Xe2ZpyqSj-CV05WPtSKv4hf3M2_z0-Fb
+X-Proofpoint-GUID: Xe2ZpyqSj-CV05WPtSKv4hf3M2_z0-Fb
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0
+ clxscore=1015 priorityscore=1501 suspectscore=0 impostorscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160034
 
-Borislav Petkov <bp@alien8.de> writes:
+When no endpoint is found, e.g. when only the TPG is used,
+camss_detect_legacy_phy() selects the legacy CSIPHY mode whenever
+CSIPHY resources are provided. On platforms whose CSIPHY resources
+have no legacy hw_ops, msm_csiphy_subdev_init_legacy() then
+dereferences the NULL hw_ops.
 
-> On Wed, Dec 16, 2026 at 11:07:39AM +0530, Aneesh Kumar K.V (Arm) wrote:
->> Clear the final mapping after __set_memory_enc_dec() succeeds.
->> Conversion may change the contents, so zeroing must follow the
->> successful transition. This applies to the common x86 wrapper, including
->> when no encryption change is needed.
->> 
->> Cc: Dave Hansen <dave.hansen@linux.intel.com>
->> Cc: Andy Lutomirski <luto@kernel.org>
->> Cc: Peter Zijlstra <peterz@infradead.org>
->> Cc: Thomas Gleixner <tglx@kernel.org>
->> Cc: Ingo Molnar <mingo@redhat.com>
->> Cc: Borislav Petkov <bp@alien8.de>
->> Cc: x86@kernel.org
->> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
->> ---
->>  arch/x86/mm/pat/set_memory.c | 12 +++++++++++-
->>  1 file changed, 11 insertions(+), 1 deletion(-)
->> 
->> diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
->> index 2aea3c72dd75..17379586093e 100644
->> --- a/arch/x86/mm/pat/set_memory.c
->> +++ b/arch/x86/mm/pat/set_memory.c
->> @@ -2545,7 +2545,17 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
->>  
->>  int set_memory_decrypted(unsigned long addr, int numpages)
->>  {
->> -	return __set_memory_enc_dec(addr, numpages, false);
->> +	int ret = __set_memory_enc_dec(addr, numpages, false);
->> +
->> +	/*
->> +	 * Firmware may scrub pages with nonzero values during private-to-shared
->> +	 * conversion.
->
-> Which firmware? Where?
->
+Only allow the legacy mode when the CSIPHY resources provide hw_ops.
 
-I meant the CoCo firmware stack. As you can see from the existing x86
-callers that need zeroed memory, they do memset() after a
-private-to-shared conversion because the conversion can modify the
-contents.
+Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+---
+ drivers/media/platform/qcom/camss/camss.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
+diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
+index 189f4bada15a0c0ae49ce2b39b10268369e1c824..e767be52d5057dcb66684586439d6faddaa72fa0 100644
+--- a/drivers/media/platform/qcom/camss/camss.c
++++ b/drivers/media/platform/qcom/camss/camss.c
+@@ -5369,8 +5369,9 @@ static void camss_detect_legacy_phy(struct camss *camss)
+ 	struct device_node *remote;
+ 	struct device_node *ep;
+ 
+-	/* Legacy CSIPHY description implies the provided CSIPHY resources */
+-	camss->legacy_phy = !!camss->res->csiphy_res;
++	/* Legacy CSIPHY mode needs CSIPHY resources with hw_ops */
++	camss->legacy_phy = camss->res->csiphy_res &&
++			    camss->res->csiphy_res[0].csiphy.hw_ops;
+ 	if (!camss->legacy_phy)
+ 		goto done;
+ 
 
->
->>	 * Clear the final shared mapping after the transition so
->> +	 * that callers receive zeroed memory.
->> +	 */
->> +	if (!ret)
->> +		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
->
-> So I looked.
->
-> Lemme see if I understand it correctly:
->
-> "Zero memory at the point required by each arm64 sharing implementation."
-> - that sounds like some ARM requirement.
->
-> So you're adding alloc_cc_shared() and basically making it a rule that if some
-> sort of memory encryption is in use, then memory should always be zeroed.
-> I fail to find an explanation why, maybe there is one.
->
-> Oh and caller should be careful not to zero it twice.
->
-> Why twice? Because you're basically saying, oh well, set_memory_decrypted() is
-> a good place to unconditionally clear memory - the name is fitting </irony>
-> - so let's do it there. You're basically dancing around a bad choice
-> - something I've been trying to explain so many times already - by toggling
->  the GFP flags.
->
-> Dunno, I would've done the straight-forward thing:
->
-> void *alloc_cc_shared_node(int nid, gfp_t gfp
->
-> ...
->
-> 	if (encrypted && cc_make_shared(addr, size)) {
-> 		...
-> 	}
->
-> 	if (gfp &= __GFP_ZERO)
-> 		memset()
->
-> That's it. Plain and simple. Clear the memory when the caller requests it.
->
+---
+base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
+change-id: 20261216-tpg-fix-b1869aaafb25
 
+Best regards,
+-- 
+Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
 
-But pKVM needs to zero the memory in cc_make_shared() before marking it shared.
-
->
-> No hijacking of existing interfaces, no adding of a _nozero() new ones.
-> Setting memory to decrypted did not really have anything to do with clearing
-> that memory.
->
-> But maybe I'm missing an aspect and this needs to be that unnecessarily
-> confusing for some reason.
->
-
-From the SME host memory encryption point of view, I agree that there is
-no requirement for zeroing, and we are overloading that API.
-
-For pKVM, memory needs to be scrubbed before sharing to avoid exposing
-private data to the host. For other CoCo implementations, a page that
-was zeroed before conversion may not remain zeroed afterwards, because
-the conversion can modify its contents. Callers needing zero-filled
-shared memory therefore need a memset() after conversion.
-
-The conclusion from the earlier discussion was that the API converting
-memory from private to shared state would also ensure that the memory is
-zeroed on return. Having this clear guarantee lets callers in different
-parts of the code avoid doing memset() multiple times. The architecture
-backend handles zeroing at the appropriate point in the conversion.
-
-As I mentioned in the other email thread, I can switch this to
-arch_cc_make_shared() for CoCo private-to-shared conversions and leave
-set_memory_decrypted() untouched.
-
-Catalin/Jason, any opinion on adding arch_cc_make_shared() with this
-zeroing guarantee and using that for CoCo private-to-shared conversion?
-
--aneesh
