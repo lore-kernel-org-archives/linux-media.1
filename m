@@ -1,84 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417606;
-	b=icR5rsMJeHp52h6p3C6OIyJ+Epo3GYGZY+GQ6TllwBcXg7+k7zWy+qxnvVoLzv0tt0dw
-	 zN2ucYR79ukz3bLmXkJrIMlXJQkOJHuL/tlkFvBW/Su4bV0dx68F5nNWLaSKp3xHDjxhv
-	 1fhfVmiioqVNIbfb5Zz58+KpvtoBDBNBaDD3aQxsvzhNlwZddjGmP8cuETBFJgRwhlw39
-	 LgKb1VY9skiaMM8oiUASr2RVGGOMB57iwnkWq8JNN7eX6uZEsbyqtEbSxtutw1jcZF6IG
-	 sH7yrkb9CZ6BkZ/upPGMuf4djYoaxQ85hKA+o2I/0gS7Nog9XfJjqC/LFGvwe9HvZNg==
+	t=1797417845;
+	b=2huyWjh5HFwLqWyCECp/wkXaCVxIOBdxvwqPSUKzHuWUZjQs4vhnxOlwouHM+swOYsrM
+	 pBFtapif1+5bJkDQnVW31kymcDzkA7yfgFdhvmPcdYCfpnhZmdLlUFF2lox+HgdeUmlAj
+	 6mYblil/w+pCSmDIPQxDGMclyh9r4/pYGnWqDqfVU6Z3X6zUA4uBRn4MByMs8ldFL6Gln
+	 VuubaS/aaofMwUunTi01t7y/Pg0bsbw3x9BExf7LRJUx0eu9B3/Tj/5e0u0oYxx1JkwLd
+	 2xjpcZ0QhHHTOCetiJnRUprIYeBiKKGZREUsEnoLyCffHCAHP1Sfgo++MVHhziAEHrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417606;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-MTK;
-	bh=m306rtB8yxF2j6kG61wWyvnly+eRChUcW7kXYWWwBJk=;
-	b=FT8n/AC/mDGVV6GuKPKA/DddYeS5zlywd/UYUh8gELadl8UfrG8BDDS6plUspawULgR4
-	 rQpjhyl5BgrAwMX/aSba4pc3H1b/9rLLKYjHIM+/FKxI0XgdXhe4YXORkkQ0WVExhp/Ez
-	 AoKHkVtAWKip3zj7rA2sY9HrqRotYZHUh4SFcv37uDrA2aXpLm/o/L5Y4ni2yi1Wa1cuI
-	 o3BY4auqrLfwvcfcwy9lf/tlUkBkmah6W8caP+CartnVBWNFWCOeXT7OmRww2+BW4mcfJ
-	 z8zG6AotkMRlQS8wB1J9Jrrrc5YqZdJ5v4k1a+ykqSCVAm5m/Nd17dj1L1lfccfUhhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417845;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=iQ2LzdwoXaKjKg7nptQMFcroZBZ64+ttqly2ex6e9kQ=;
+	b=41JJIqPXD6yqAip5jGlnhRM6UBbro194++UNuCEKzfs5Hd/r3b5V+daUPFAffJ7rhnIP
+	 cLr7aLQyB0QXPrlGGSGCwtK6jT7NGWPRMB5pHToNgsASlQZv7HS0d9gLa9stNtTI/S9kE
+	 5IbnBM93X1/ilCo2ay3dokpzYj7IXBfqq/fdvieEYHEEZqoU3NrF7tdwd0NNSzi4ALV3z
+	 SYHWiNaxinY90RSoLI8K4no77Y0stgkhOo/s+/uL27bc02CXQcEaMk9sztheCFtAfzdns
+	 NAbOs8GmssJnBf+M76WRl8N4sBO036XGeZurAKCdfWEp9RlGozO4bpuKy56EJDKPOoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=gyOIKOo7;
-	arc=none smtp.remote-ip=60.244.123.138
-Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AmIGgsCF;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5536A606A336;
-	Wed, 16 Dec 2026 10:40:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5536A606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3078606A324
+	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 10:44:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3078606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=gyOIKOo7
-X-UUID: 092bb8caf93d11f1b9cf3d4034dccee2-20261216
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=m306rtB8yxF2j6kG61wWyvnly+eRChUcW7kXYWWwBJk=;
-	b=gyOIKOo7y4SLdr5aWR0vpwLwGY/ZrJrYEOAfE+/Qu6wqql39uUXnkyoGv+y9lEQZjWghSLG2r7tVAaSxXsdrdmKtUTY5W+cQrAjkgmbq4ZlRcGBOlFnqdMgZpeC4YTmSOZzST9enU+KgZ0iDAzvfWYxMhgV5fVlyN90GdkgNpFE=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:e99add9e-4bd5-4695-bd6d-4d7c5658d552,IP:0,U
-	RL:25,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
-	ON:release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:4fd7a34a-84be-47d5-8163-313ba852bcee,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
-	15|50|99,EDM:-3,IP:nil,URL:11|97|99|83|106|1,File:130|132|133,RT:0,Bulk:ni
-	l,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE
-	:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULN
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 092bb8caf93d11f1b9cf3d4034dccee2-20261216
-Received: from mtkmbs11n2.mediatek.inc [(172.21.101.187)] by mailgw01.mediatek.com
-	(envelope-from <justin.yeh@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1999962301; Wed, 16 Dec 2026 18:39:56 +0800
-Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 16 Dec 2026 18:39:52 +0800
-Received: from mtksitap99.mediatek.inc (10.233.130.16) by
- mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Wed, 16 Dec 2026 18:39:51 +0800
-From: Justin Yeh <justin.yeh@mediatek.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>
-CC: <Project_Global_Chrome_Upstream_Group@mediatek.com>,
-	<linux-media@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
-	<linux-arm-kernel@lists.infradead.org>, <devicetree@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, Justin Yeh <justin.yeh@mediatek.com>
-Subject: [PATCH v8 1/5] dt-bindings: media: mediatek: Add MT8188 AIE
-Date: Wed, 16 Dec 2026 18:39:04 +0800
-Message-ID: <20261216103924.1202381-2-justin.yeh@mediatek.com>
-X-Mailer: git-send-email 2.45.2
-In-Reply-To: <20261216103924.1202381-1-justin.yeh@mediatek.com>
-References: <20261216103924.1202381-1-justin.yeh@mediatek.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AmIGgsCF
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-33c10faf6easo260201eec.0
+        for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 02:44:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797417844; x=1798022644; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iQ2LzdwoXaKjKg7nptQMFcroZBZ64+ttqly2ex6e9kQ=;
+        b=AmIGgsCF3/bm+2yumz1oRLQWM3lC+YfbcaKf+h2JdojNaw6jZ6sg9fgCgpS8borc46
+         Zamf87vU+pEk1+FQpGGyUngHvcJH6dX0Upqw2w32+19Bbdw6QydqXGTqQ3NlDC9jTaVN
+         tblFq8xLLHnai5Mkssvxifz8NFEY5pH/dr+iarVqYs26KjY611qMCX/U2PTWwTO9ccSW
+         sgfiEBNvO6X8G+vYWdckxYIAz47teUNwNNj7SSW/p7GqcNqLq7WOX50Q+c1ZiD/8yZ1P
+         G16Te0tW00Dpc+ruKatDsysewlKMHUiksL69MdoqSw3/2ruUJgNFyxKkWefDKutx2/Kl
+         Nlhw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797417844; x=1798022644;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iQ2LzdwoXaKjKg7nptQMFcroZBZ64+ttqly2ex6e9kQ=;
+        b=0GMzrWczrrND5xxGlL7c3+RnKFMOVEopCo62nNkBvLEF/o0+ScAd7L79C3ltxS6LCI
+         DRzsKPM+FXD71lfkLsfGwJ/9m/ZD8xWoxDWkPfRs505yiSwu0U/uVQneAFY9mWja9ebK
+         o4XWUFh9kD35tiI7gw4k5dxej0g9KPmVy+Z7OaaHCxnavpdzPpPsDHEXt1wEmkAPC9tF
+         POP3hwrSASCmv8fXiEvdbOp10UMeCKHnoKBVFoNfh9yL6I/n/gk1uQudEr3NE0MW0thV
+         seZpDo9WX9s8gpRFnvlAexXcD/z1KUkjbU8u6inf+rGm1nHGLNxYVgFI8lhDso2xlGjb
+         vixg==
+X-Forwarded-Encrypted: i=1; AL+hErGl3nm6ikejIQormHv2r7sgn4gqsAVLy7P6KYa1rlr3j2RPvo4+qnZGlKFeetuWJGpViuZA4I720jgR7A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHRn3iw/BLFfhGVJIviTI3+U2sBHA54/cl96xHWnOrQ7Nu2jpra
+	1qfoaTk83ZlqXmJxH0jK2yeR/jVkXBER34N/SybbEELs/BeUmhx3Wx9O
+X-Gm-Gg: AZFdTZdEpgRbL5lKUujDXoxhe4L4Gz+vyesPgrV5kvxnByVwACoHQZuzwlHpEcROTu1
+	UcPeo3wHkmxXxRNAjSKC2DOfIC1nuSARAu2xD2dWY6WzimaqtGy5DbIdlcVePRZLbarqOsN9OgY
+	34588vi2/ctgv+M83+OEKNfaa1/sNkrKtPXCRYweBCvLEIPRoHEkR0I0YMvqPd3RopThVcpVfVz
+	k0LnvWsUC1mxoLfEl46ahGfaOPdqDM7KOIOVPvBb1+1zJq+PisUszP90eKLqjlFn2PM7hP4iQ8h
+	FPqUHUBjY74JPh35IBGjKYSEJeEoEqokjOmDyQWZQeuZDe61AY05aBEk2j0V7gNECCLCqWCcfjV
+	nofq3VsOCSXSU0I4psNzvhbyGMfg+DBOb1OaO1sn1wtQhD0j7eHan55/RUQXj5Uc+LxhNrSIwTJ
+	4rO3myGBXd31O7EaHwLVvwtqm+aKPJsEI/CJTbFi0+fURQuB9WJLYnaeABP2G3p3R2Y3kvbLvqQ
+	GJ69fslbQlOAX9jE1g95LUbSfMLJ5SfK/3SVRh4x8dkWFT+rvkUUg78JW3wVjt2U3COgvPjySPu
+	S/q2bvCO5KdyXF/+KeAlBtAdIsszjKVuky18iS1vmxqKX6XlrzcrK36jazC4wB7/1eb8auoiBGZ
+	jvwNjNQHu58QY6EtedReFiOs2UDynvX6XacAFLe5jBUokXQ==
+X-Received: by 2002:a05:7023:e56:10b0:1b5:88a5:80a with SMTP id a92af1059eb24-1b8569ab75dmr3455376c88.2.1797417843843;
+        Wed, 16 Dec 2026 02:44:03 -0800 (PST)
+Received: from DESKTOP-CJ1L666.localdomain ([211.198.99.62])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841d92absm10117777c88.13.2026.12.16.02.43.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 02:44:03 -0800 (PST)
+From: Jiwoo Kim <arpe1618@gmail.com>
+To: Rob Clark <rob.clark@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org,
+	linux-arm-msm@vger.kernel.org,
+	freedreno@lists.freedesktop.org,
+	Connor Abbott <cwabbott0@gmail.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	linaro-mm-sig@lists.linaro.org
+Subject: Re: [PATCH 7/7] drm/msm/gem: Add VMA map_fence
+Date: Wed, 16 Dec 2026 19:43:55 +0900
+Message-ID: <20261216104355.707-1-arpe1618@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <CACSVV00Gev-Mp6+2VYYPAaTE5VofL-PA4-gH3EvLRpD8Gd0ZHg@mail.gmail.com>
+References: <CACSVV00Gev-Mp6+2VYYPAaTE5VofL-PA4-gH3EvLRpD8Gd0ZHg@mail.gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -89,111 +114,20 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-MTK: N
 
-Add the device tree binding for the MediaTek AI Engine (AIE) found in the
-MT8188 SoC. The AIE is a hardware accelerator for face detection, facial
-landmark detection and face attribute analysis.
+On Tue, Dec 15, 2026 at 7:10 PM Rob Clark <rob.clark@oss.qualcomm.com> wrote:
+> It would be kinda nice to have a singleton "already signaled fence"
+> that we could plug in here instead of using NULL as an "already
+> signaled" value..
 
-Signed-off-by: Justin Yeh <justin.yeh@mediatek.com>
+dma_fence_get_stub() returns one: a reference to a static fence that
+is already signaled.
 
----
- .../bindings/media/mediatek,mt8188-aie.yaml   | 85 +++++++++++++++++++
- 1 file changed, 85 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml
+If msm_vma_job_free() put the stub in map_fence instead of NULL, the
+remap would copy it to prev/next as it does now, and
+vm_bind_job_attach_fences() would leave them alone. Only VMAs created
+by the job itself would then have a NULL map_fence. The check in
+msm_vma_job_run() needs no change, since the stub is signaled.
 
-diff --git a/Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml b/Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml
-new file mode 100644
-index 000000000000..5ed08077e194
---- /dev/null
-+++ b/Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml
-@@ -0,0 +1,85 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/media/mediatek,mt8188-aie.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: MediaTek AI Engine (AIE) for Face Detection
-+
-+maintainers:
-+  - Justin Yeh <justin.yeh@mediatek.com>
-+
-+description: |
-+  The MediaTek AI Engine (AIE) provides hardware-accelerated face detection,
-+  facial landmark detection, and face attribute analysis. It is found in the
-+  IPE (Image Processing Engine) subsystem of MediaTek SoCs.
-+
-+properties:
-+  compatible:
-+    enum:
-+      - mediatek,mt8188-aie
-+
-+  reg:
-+    maxItems: 1
-+
-+  clocks:
-+    items:
-+      - description: clock for imgsys main ipe
-+      - description: clock for ipe fdvt
-+      - description: clock for ipe smi larb12
-+      - description: clock for ipe top
-+
-+  clock-names:
-+    items:
-+      - const: img-ipe
-+      - const: ipe-fdvt
-+      - const: ipe-smi-larb12
-+      - const: ipe-top
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  power-domains:
-+    maxItems: 1
-+
-+  iommus:
-+    minItems: 1
-+    maxItems: 8
-+
-+  mediatek,larb:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description: phandle to the local arbiter (LARB) node
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - clock-names
-+  - interrupts
-+  - power-domains
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/clock/mediatek,mt8188-clk.h>
-+    #include <dt-bindings/power/mediatek,mt8188-power.h>
-+
-+    soc {
-+        #address-cells = <2>;
-+        #size-cells = <2>;
-+
-+        aie@15310000 {
-+            compatible = "mediatek,mt8188-aie";
-+            reg = <0 0x15310000 0 0x1000>;
-+            clocks = <&imgsys CLK_IMGSYS_MAIN_IPE>,
-+                     <&ipesys CLK_IPE_FDVT>,
-+                     <&ipesys CLK_IPE_SMI_LARB12>,
-+                     <&ipesys CLK_IPESYS_TOP>;
-+            clock-names = "img-ipe", "ipe-fdvt",
-+                          "ipe-smi-larb12", "ipe-top";
-+            interrupts = <GIC_SPI 787 IRQ_TYPE_LEVEL_HIGH 0>;
-+            power-domains = <&spm MT8188_POWER_DOMAIN_IPE>;
-+        };
-+    };
--- 
-2.45.2
-
+Thanks,
+Jiwoo Kim
