@@ -1,92 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797406553;
-	b=nPTCpGaC0xQm53/5Jyz5g1jO3smoXcogI4jH8jTnmr9tgQTWREqw00sbFZEP4ZhxcF0j
-	 Ztl4NCC2Kwaa4m9vQJF439/S5+LpBNnOYZJV66sR5ZSJ0I69hP8ua4LjWE2QN0e/94V+a
-	 LqwjylysoDHzq6qJYyZFLtW80DtN9xCln8fJC5rdY9jKj4807xNz5sWbkE+Nfwn/N5upm
-	 39VKFEkQOnFrfBPKzfC7Nea5yDQ6Qgi6blGo8ckw+61mBCdRC4vwqlcQsLZbhNofgfvuF
-	 kupgPTQ7zzfN7qm6ihKUp+A/JE+JQqZRWv+3CHlon+QMVXfyIdUBKmzA+qHM+8Ljpsg==
+	t=1797408780;
+	b=l2hXDYxLZQgLYggS0sboTpAZlNw6chzGEXW4DzGIx4cln5Qtzo8ohprnNRo27FMfQjA5
+	 bjqgMT/OABblDnV/sXd5ERdKKOVFhz+DQWuyCrrYKscdiEeJtXA4BtoDs1yXm+/U/A8u5
+	 /o7Lq1FPAey/mqLOM1i4WeOvzDDRV9a86ysL1jlobzxX+Pezycd4xnMNXGVbswzszkyI8
+	 piVi1DHJcXp8PKfse0Iub6HfQrWTRN9KZazhqEZs6KStkpQ8rsY3Z7C7mi+OCcU3yjQTT
+	 G91o4DeYK3aQuxTr/ko4hrQPv9qDWbYzhi08ll7oi8Z5xfucmFbSivpoH2dFgwDiU2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797406553;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=ntKXHdzgINh4BGig0FkiJmrCOZ5FBfY0ag3MD1D+JwU=;
-	b=n/FwheJNFO42wRxDZoPU68/j5ohIURcgZK+wAZaaq7dvWgUqxzGItsW/kAB0Mg8+SIo5
-	 TGzpT0CwQ3wN7g+vWttfEORCuHMMbVwBUV5JJc76Tgd5fnPBtYvauVQxIpjPk5ADjAKPY
-	 u4CaZHakMcYJga4pymnptk2tFGlwc3iJ8xTRkrcOf+FiMDrCLH/8fDlBMx6zKD1Y13GsO
-	 mn/9IKhrmlwPq0zp0v0a3okN9p47azCLDqXdYksJX02XiWLgAoUlLBzZrY2Aw3zs03Dvr
-	 0KptL56hIAEl0SYvqNPlId5wG02fgx9LaIMDR5fGnQJYvvOgoiOjngcGtP+yPTnC4vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408780;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=eG7eBduCJpT+7h4iPB5EVNTJgzjEcYkc3qGwEyGWmB4=;
+	b=x3bTsA6DeFVeLqQX1PhWGUanWGVN1CqRGEbLml+Q9qbetYJc5vZD9nUXftmtp8eHNE22
+	 JPh6l3w3HyCarRgHcVHOLNPV1MrxAP6zBkXs2Pp5MiZg5sJHWS9+uY+AY46A/oULGkya5
+	 Jl91V+FG34HHS9UGpfCgqvAHUU2YxiGL5wpO8rUGNmpAnCJymaVCaHGz9yfHj+Z5R21tI
+	 XNMBPhfFpAevvcF30SCWcd/BTRgfDx80/xiprFbk4SrklkJ+U/RceGnzqIf7ofNWqOxEv
+	 zclw6uEhJTtodtfdEa4mv7ruIky8uCsWavfoG2iFvACzDPAzQGaOG4cxfRqtFMAx+Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jthAPHOB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=lqhR3mZJ;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7070606A324;
-	Wed, 16 Dec 2026 07:35:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F2CD606A320
+	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 08:12:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F2CD606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jthAPHOB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3157D1F00936;
-	Wed, 16 Dec 2026 07:35:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797406553;
-	bh=ntKXHdzgINh4BGig0FkiJmrCOZ5FBfY0ag3MD1D+JwU=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=jthAPHOB/EEaMX4R84ygxDHedAEjKrjfKLwddr7Nl0dBovAYwTu0FrP4Hu4oHhVkA
-	 jQH53DSnHdMD/twhy9c3mJUOO8ar7Sd79S5sxMv3qOzHMKyPwEfzdNbS9lQKFJyTL3
-	 x/CJdZOjrB7EBNrxtN7HXShkwPEz++YfJZnuCqCn2QOetEptNByUeqlXN9TY5pm+LE
-	 N+AvR/UZOFbgSYAO6MVKs0M78H+es9RO0B0PFhOnFHsseK+DuA8lLGgfiMcepfnM7I
-	 VDoHJfQlzwN5KpoDVq7huCQyQui5xMqGDDmZwNxvKIsvkH8TrMAJRu4sNvioi8EY2U
-	 lWk0Z2prVFtow==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Alexey Kardashevskiy <aik@amd.com>, linux-coco@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 23/23] swiotlb: Make rounded shared pool capacity
- allocatable
-In-Reply-To: <305d14a8-a67d-4ec7-8fa7-574633e03758@amd.com>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <20261202095446.2029567-24-aneesh.kumar@kernel.org>
- <305d14a8-a67d-4ec7-8fa7-574633e03758@amd.com>
-Date: Wed, 16 Dec 2026 13:05:35 +0530
-Message-ID: <yq5ah5gdk794.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=lqhR3mZJ
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-48dee593f18so1245830f8f.3
+        for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 00:12:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797408778; x=1798013578; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eG7eBduCJpT+7h4iPB5EVNTJgzjEcYkc3qGwEyGWmB4=;
+        b=lqhR3mZJ7vBOx3Wn15PTRjGWz72dEE0bPeRMuYp3Euymxdlll+LN36giKSXW3uJR89
+         i+EqYDsvf74X0uooCDcNcmlRcacB9EqoCmMpeLpda5KO5cI7kiPnXX1i7RR6isitzCJX
+         tQvjS2Tc6vWQ6iGWShoGDxa03l8jpSstquAoibO8zL2e9hgtg2N4Ue+o6GwBU4mttPpG
+         d65PbrIugnsNqWsXTC+woYmenvo0zcXZUzJLI2Sqgc8G7lXLyXre1gY2QKUQz4CgYrQg
+         Whs5XvrYODjdo3dNicqCXQXq+2Ryyy0Ewmu9NtULA736ta2yHgDKEmKSI4yi6krvS2Fp
+         kxbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797408778; x=1798013578;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eG7eBduCJpT+7h4iPB5EVNTJgzjEcYkc3qGwEyGWmB4=;
+        b=19SJ7vCrogRLes9vjwSFxxYBLKr6DKrmz2Xw9AukaOL1N+6TfuAQOEfmrNfM67JcC9
+         RWGfww1Uih0T+sEZtg1DDuCypDYb01Nsvxah1DhUNKaiUtgEjx3tGOkqtzWdjZ0Dt3aO
+         hGhd184TlhQC26wb+qhKHe/Fx2ytePyIMfP+beE6KN9Ty7mVA4qWo3vs/07Iegzj9/k/
+         F/zkbfl5W5TG81kJe7XyKcQ5UfDMRwTuRoHTmbJmBR1kPilVjoG1PgwPXWRriNrYEMVJ
+         Ng/jp8zrUp/zhA1IwAaKe05/GiCv0RX1UnFHYMWKD0aGKDKeW+D2PMLZlJ5DFrc/6uRV
+         lRRg==
+X-Forwarded-Encrypted: i=1; AL+hErHBD6cVuz3Ifpqn8+0hsF3gq2PVufd9zKKBWEed/TS+loFmjdLEiP/0kS3kDEPQq3e0PoOiiS9UtECThQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF11CPZ07oITqPzhrLO9JGMpu/lK5+jWZyfn4lW0MxCswBoEhTD
+	+T9r54sZh5B1RZOMhfMv1GMLZBLfave2D5LdPP5XSn5S2x297AfDilVEr1vXapTbVkI=
+X-Gm-Gg: AZFdTZe7CjdII0qs+13glF8OpAU76JrxxzDikYM8/niZtDooyox/4iUSeHs1ebVB5lC
+	2MLmF21/g6ThbqgHqH8+ikl1WHx18ZaTIweRQXql7qX905PPRjIwxysgBjZctAIm36f9y9nuXsL
+	N29YYY4N3K+kinjlh2OoCb/zzlNpZMX5oXFXiHga31iP5y2IywFJ0TLEYpIakvsCumd59OHRVdq
+	3OHbiIZ0kTNGlfHSTFcBFks8gE8njaEC1jE9J6B1EP/izqm8jttA/ZQL7X4a7+rzjX2b4UTYq9f
+	oHiDvXwVXD0X2fYQBWIjXWzEo5+gyL/75Cgyy0mA7wyUg6u2bMWmDAFK/tbabo93svcenbQuPyx
+	eAYwSRyytfETvWgBnbHyoTlfCiK0to4KMqRXbGLRpfcAR3FrHh64zDOaIS4EVf4FS0xkiUMItxf
+	Ts3YZTtr1tyBZis367WBoTKQ8P8XSjnqOulgWwDdXnQkbjJutQtY6Wl/605orpwtse284YyopX9
+	gpfkZ52yYgXvkc51ROlIXp1dSJ2sInwbDbQDTihIa+FQCoe+6ZOP37oukm1fmbnIwxGVPJM8RM3
+	xyT5LkJ/pNGt0m/yChxTc36DK+zKRXlmq+elC3LpEvSAt6/IRLMLbL/3PsFI9Q==
+X-Received: by 2002:a05:6000:4304:b0:48b:9d2:1a6a with SMTP id ffacd0b85a97d-4ea7a886aebmr2568446f8f.1.1797408777841;
+        Wed, 16 Dec 2026 00:12:57 -0800 (PST)
+Received: from [192.168.0.167] ([109.76.4.160])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5d4cdsm3822939f8f.31.2026.12.16.00.12.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 00:12:57 -0800 (PST)
+Message-ID: <1d0a96dd-39f5-46c5-b5fe-5d256af86945@linaro.org>
+Date: Wed, 16 Dec 2026 08:12:56 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -96,58 +90,32 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/1] media: qcom: camss: csid: unwind the power-on path
+ with one error label
+To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>, linux-media@vger.kernel.org
+Cc: mchehab@kernel.org, loic.poulain@oss.qualcomm.com,
+ vladimir.zapolskiy@linaro.org, vijay.tumati@oss.qualcomm.com,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261216042310.3583631-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261216042310.3583631-2-xiaqinghuan@mail.ustc.edu.cn>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <20261216042310.3583631-2-xiaqinghuan@mail.ustc.edu.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Alexey Kardashevskiy <aik@amd.com> writes:
-
-> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
-
- [ ... 117 lines skipped ... ] 
-
->> @@ -496,14 +508,16 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
->>   		swiotlb_adjust_nareas(num_possible_cpus());
->>   
->>   	nslabs = default_nslabs;
->> -	nareas = limit_nareas(default_nareas, nslabs);
->> -	while ((tlb = swiotlb_memblock_alloc(nslabs, flags, remap)) == NULL) {
->> +	while ((tlb = swiotlb_memblock_alloc(nslabs, &alloc_nslabs, flags,
->> +					     remap)) == NULL) {
->>   		if (nslabs <= IO_TLB_MIN_SLABS)
->>   			return;
->>   		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
->
->
-> The loop is trying to allocate 2 times fewer memory on every iteration
-> but swiotlb_memblock_alloc() bumps the nslabs to the granule size if
-> the requested memory for nslabs is smaller than
-> cc_shared_granule_size()). Hardly possible in the real life I suppose
-> (although I am considering making cc_shared_granule_size() return 2MB
-> on AMD) but confusing, do I miss something?
->
-
-
-No, you are correct. Once the request becomes smaller than the sharing
-granule, reducing it further does not necessarily reduce the backing
-allocation.
-
-In the series, rounding to cc_shared_granule_size() is internal to the
-allocation APIs. Callers retain their requested sizes and existing
-fallback policies. After a successful allocation, callers that can use
-the additional capacity obtain the actual size with
-cc_shared_alloc_size().
-
-The dma-buf system heap is the other example. alloc_largest_available()
-tries the existing candidate orders even when rounding produces the same
-backing size. Those attempts are still useful because the final fallback
-allows reclaim and does not set __GFP_NORETRY.
-
-Other examples are atomic_pool_expand(), which reduces the requested
-order, and the SWIOTLB allocation loops, which retain their
-IO_TLB_MIN_SLABS limits. swiotlb_init_late() also bases remap retries on
-the requested order rather than the rounded allocation size.
-
-So these loops still make progress through their requested sizes or
-allocation policies. However, as you point out, some attempts can
-request the same backing size after rounding.
-
--aneesh
+On 16/12/2026 04:23, Qianhui Xu wrote:
+> csid_set_power() repeats the same cleanup sequence in every error branch
+> and gets it wrong in the first one: when pm_runtime_resume_and_get()
+> fails, the parent device reference taken by parent_dev_ops->get() is
+> never dropped, so a failing power-on leaks it and the matching VFE stays
+> powered.
+> 
+> Replace the four open-coded unwind blocks with gotos to a shared label
+> chain and route the pm_runtime failure through the parent put as well.
+> No functional change on the success path.
+> 
+> Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+> ---
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
