@@ -1,87 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416894;
-	b=ZsYjs7SZaTg9SAnvbX04TnICKCzyVpgF3eI4DlrgJlFYfiwAEMv+nroL5DwSx0tdO50J
-	 rf0+fVFQ06WGJz289IAQ/VhKWbY2jN5T+LAV0DgUcTwiVNWUQ62RQ8R+nC/w8ks+Rr0S7
-	 LZpZmWTQ9dohT8+h5UKICBYGQEAqYTAjSejde0Wadk88mUbFHTlVTr0yJSLlG6AFz16xD
-	 K5ILzrzQSR4zyObvezLHQUO17EHCTHFKuzk4RsqyHs+16uljX+bCOCpq0aBhAt26VVamN
-	 7v+T0jAAZgK1shWLg9tNa8/bvJNjMf30fBZXNPEnrIjMzhL+WawUv9UY3NkO+uw7AlA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416894;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
-	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=RW+obCj/ZktDNF/vEHW2rvFCtuZL3iQT1Z4tPIIeaN0=;
-	b=s6koi1SJUlxXRYBbeWAGUU2/ijzAv/ZeiFV2SKKS1oGW1qqAo7nE90snef6tR8SIQo8o
-	 9MwQsuNNyF7yzKvimBUfJF3P3gipCz5cC0sq1hUns6daE2pxF7JVUxvPAyMJzx7M6sQT4
-	 0oRAmUXIVoxmX9Y+twqzbN8TMMZ9Xyo1zUeocqLK9Y8w8NV/buMDvilw51YoGFCIZoyb8
-	 adcRxp8TTlQ0veg2p9ohpeLfiHNJmmQOiIUCo03C8m95kjzBGiOShbXSm9UD0GL98024C
-	 JFQoMDeuWwt7jqStu1+/lUgEBo0foLiv+EtzQWvJL2KsXr/VFjLyD99sRZKfL0P8N0A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IYHS0MTL;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797416902;
+	b=1NUEzCLGWac56juCSNf7lVrbgjvTj7Z9TW/jpMSrSWpyferjqSQyJkYfZUvvlofsG22g
+	 PjMlqew6ZsSnBim9weQ/P0sIvZz6As12+4hThQBbql5sUy6Rr7EWQp/wTNXfUpjT+fUCE
+	 5oRjZn4qsJ6hx2zvGXa+Zd8mTESN21HCE9VB4MYmVza03lzCmtJ2GEXFBR2Lslk/J4gZc
+	 G4dMEU4gyi0eGprGHmCsds/GbYLszyOLMp8Jw073GIQH2oXmS8J9q76OkgYwpd+3vfJOm
+	 iAexAXrkCgmRwowQjiwYZGGJHaNQ9l87lB029qqZahGPbVgEiTMAyCb2SwE9Q+MP4Jw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416902;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4onPQdgho+vhAG9Rz6pVS+vzPbJOknM5omCQtd2kBmU=;
+	b=njUPcCrq+2XNuyExQIHOIo8HA5RoEZ4F/mHfh7l4Rttea0h44mSMxyH7ux8ZFnaeUNi0
+	 uwI1jnNggbyUs6WHd9ZRBhEf3qVBw5HRAeYIrHUolcPnXxXBTOVC/2i6MCWW4EmeFt3/B
+	 fCKxMlUtngpqh6+dRnwGqLx3Ct8Blm+jCv6kifHysZ8rXSODr+Ag4URu39TTVUywjXjOX
+	 ZN6o4xB5nFmhmFX/Wf1t3VmCIkp+B30u5GietTVOuxO7Ksi6tDN5RfM+JMrtJ1jCXETx+
+	 yoXOaHHdGnXgH/TXzmvGx9GYkGgZhVxNlMRZxTCyH197aCYeQGrLpYJabciLXzO7hIA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WI2h2Vg6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5858606A321;
-	Wed, 16 Dec 2026 10:28:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5858606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A136606A322
+	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 10:28:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A136606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IYHS0MTL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797416894; x=1828952894;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=gMJ3BzCdYA2Qk7KpP6LKmgEWc7rOCT49dp+Qulhqayo=;
-  b=IYHS0MTLWDHrD01UJ6YLXYmv0AkZtabSNNGYbWsAkDF1ctMg540ykeGH
-   /XB9l5FwhqTAXWj/KrcAsCzcemrHo2ttZunV9cWgeJSzuK/uIAKRZEn9D
-   GeV7Y9BrvPwvmTujKBOAQro219U7aJ+rDGIYUqjt1G5AMZolYmJdW1zBe
-   anHdrkA3oMzLYPy2ojrD/ort5fXr8VLvq5eUsetMuNnKXmjOs9CjIAkyw
-   qZmsNTCZhwyyOC+lkR92MuH/Sh9GNDY2m8wTj/6ZeTbssiBDBeEUR0rQG
-   d/tN9ih/3z7X2z04BUQ6oPt9IUt214wC6CYUr8lgw+tKkTo/KKjkc+20W
-   g==;
-X-CSE-ConnectionGUID: YQO72RAqRHqGyVzL1CuktQ==
-X-CSE-MsgGUID: IItZhYyRQn+fQxg421QCyA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="152801"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="152801"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 02:28:13 -0800
-X-CSE-ConnectionGUID: gAiokArIQvq0y6KAx/KTxg==
-X-CSE-MsgGUID: kRfku7h+RU+MVbEx3CaCfw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="17419921"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.244.238])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 02:28:11 -0800
-Received: from kekkonen.localdomain (localhost [IPv6:::1])
-	by kekkonen.fi.intel.com (Postfix) with ESMTP id 739351205E3;
-	Wed, 16 Dec 2026 12:28:08 +0200 (EET)
-Date: Wed, 16 Dec 2026 12:28:08 +0200
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
-To: Hans de Goede <hansg@kernel.org>
-Cc: Edvinas =?utf-8?Q?=C5=A0ulcas?= <edvinas.sulcas@gmail.com>,
-	Pierre PINON <pierre@pinon1.fr>,
-	Jason Chen <jason.z.chen@intel.com>, Jimmy Su <jimmy.su@intel.com>,
-	linux-media@vger.kernel.org,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] media: i2c: ov08x40: Do not expose the broken
- 1928x1088 binned mode
-Message-ID: <ayJnuFwzu5ndJk0Y@kekkonen.localdomain>
-References: <c09eb409-a7df-4d9e-8a18-944382a6cf0f@pinon1.fr>
- <20261017132953.45183-1-edvinas.sulcas@gmail.com>
- <24f42252-43ee-429b-a70f-e13ecade1545@kernel.org>
- <25a83b1f-e615-4dcf-bcf0-4e49e3d00e6b@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WI2h2Vg6
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-33fb4680717so4455686eec.1
+        for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 02:28:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797416901; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dPCmKZ+BHUgjdc6GlVphVe54yYY5MCEl/s/qf92WLww5cAjH1cnl692l52/GEILM8n
+         DeeWtTEBBXqa/xokSXCToQjuLvaCSwDcXt3Cnh1TsXNFaW0RmvpWoaRhcjrSvnOoEc8q
+         o+AtnZIQgTY/WYJYWiPPxyrL6Sx8/6WRa0KAixRzBhT4v9HPl1tewZR5xKdbEfbK9n+Z
+         0t/jowrY4UP4nWZq/wIktHibDgA8cAgxDIB2dDoSl2azy/nTaTrP+4TtlTmaJwzvwVfD
+         5sq9JphuFeuDu+98sSn+iu//2cXkf529kfL7fNVbPSDm8xqsjuoD9ATfvAOXdx4MfYhf
+         goFA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=4onPQdgho+vhAG9Rz6pVS+vzPbJOknM5omCQtd2kBmU=;
+        fh=8O1ySD96qKQcBFu2J8xAQm30j6ghQezUhR4j5hvy/OU=;
+        b=avmM0hVk1oYwaolhi61N4xi6jjODfgjVJSq9seVh+Qz4ls65c/77JIb9ycjSBX75K3
+         AvG7pRtO3muYzVySRyK875v4l8lb5GQ4bzqBzxRrULKimjW2Bwb1xg6ME2vaOeiahAqP
+         BvG72KYzm30AfA8cJJaOauxxSn1jkDXtE7Xp+jmF6oVLUxWVqegJ/kfBUhyICbpPcdlR
+         JDsh3JBL2cMnJBq7mOJ4RIq4akBqD1EmMzdrtbbGlMmmY17NWJ61+5HHMWZ8eAEtjq+6
+         FsJfLB0qpFptACXU+6LYE0e1WnZQh8USCLkwawobCd0zy3tHoHSkFHNrjsCHnmtbJIUh
+         ZV2Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797416901; x=1798021701; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4onPQdgho+vhAG9Rz6pVS+vzPbJOknM5omCQtd2kBmU=;
+        b=WI2h2Vg6sDy6ikANweYxue+3YdMpeFmNIfwI2juXOGk3vcJqM3U93m/WWR95FAejIU
+         09KzxlzPyUCYuXGO1iYS+59BcFycLUqXs7xJ85K1DYn1hklCWtxGFvQZKu/ri2kVDJlc
+         kYwo2srQn4GqgStPSQNTzyrcLGdL9zQ3ygXAsxf+uBwN+nb1EIDPYTM9i5XedYGiysbK
+         +OD5BhN24ASlnvrbrVLwR7fli0vtS3/RCgGoAPiRKdkjtLrsSsq6LtGTte2rRNsle3Xw
+         lOknmIQRvqu7rMR3DN3+qHWM3K4q9g6Pbuf1Nl50SnBC6q6NzIcuKC5Xi3MRPETG+W6o
+         dX/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797416901; x=1798021701;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4onPQdgho+vhAG9Rz6pVS+vzPbJOknM5omCQtd2kBmU=;
+        b=VpJrV+pCU9DMjE1LRxk8qDV7lZ3aXmJWxHluv89uwq/9QGeu7t6cxXkXJMs0k05mgz
+         PCCpbGE/raabhG5J2iMMGmON4AWhtnQ50y+6hP0vAUvT+bJcZSXnGafERQYWfl91yQjq
+         uqVe+KbZH1T9T7uXBIjz0BecoXPzg5lSjgHh+NzcgYW6AQHKBPLFXKn+gqDiQvVMsEWn
+         q2o3snKJYaAJFwRDZ7GHYRgE+3PLrFmDD/dw1kOsP+IlfzSP0Xb1Wa42ymCGPlU1Vfou
+         U02I42y0wqHap5jrk7x1tQn8cDfSmmOQJQARnnp5ZpY09+RnGSGddVNNPdekwKyjST5T
+         HXIg==
+X-Gm-Message-State: AB4q+uHtp2TiH0pZnM8C6szXZNmOB0B4cZn8k5U9nJ/VDmpvNjYswDT3
+	+o9FGzrvfZFHQbRGitdD6Gf0L7KIHsGD95bUnuIDC6SU6K003Sc3YGoTRX6kKJmbu5J+MGzDDiA
+	e7GQ9t6STGk3WNiRh86hreObAyiCvBPo=
+X-Gm-Gg: AZFdTZfl+R+hqB3BXEc3YcIaD/okrsnlTSIFJ9WyJJsFUz3b/QItCGQLfeWN/U+tKZi
+	CYwAH7P8waPmjI1/Q8tssGrChfwsbjBk082COFH8MyDc5ockwGDKOm3JXt8WeZyTuwdZLc/pBo1
+	27eKltA7nf2Tulx/AZKscypqn8gMliGK0WVMR2ox3y44t7sSP56fzhhHU7SOXk+Aqm9+TkKJ5Ng
+	KPI/ksFslwxZlde1Qf2y3d+EFumWdXQ+VP0jNQXViXIlzPu6flxHk2gmWr0QZQsc06fwJsgnySJ
+	8mz6V1mq6Q2+ApVTo3z8LlzCEU/tBNBjcsbRTXVSUdygiztqYYPg90eT+KAwUv2c83IxqaNTpqd
+	5HE7JpSVOrEMd3IhiFyHgu84TY2Ss15noOdpn2vk7I5rRUTR3EvoPUauAvq1MrAts19NPzeOJy8
+	ko7mA0s8wJ4VRIrxFBG+zXifWUJSbKzgFbXz9G7wlrkr0H31yh1uYdDR2LIg/7f7n5GHiam6BL
+X-Received: by 2002:a05:7300:3b21:b0:386:b3aa:77f0 with SMTP id
+ 5a478bee46e88-38a576a133emr2377806eec.18.1797416901310; Wed, 16 Dec 2026
+ 02:28:21 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -91,141 +104,52 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <25a83b1f-e615-4dcf-bcf0-4e49e3d00e6b@kernel.org>
+References: <20261211134049.164951-1-clamor95@gmail.com>
+In-Reply-To: <20261211134049.164951-1-clamor95@gmail.com>
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+Date: Wed, 16 Dec 2026 12:28:09 +0200
+X-Gm-Features: Aa3M54qHdXa_iujjdxVZY5C5U6erLI1GafFwccTTeCahqal8clGqLS9PAOHGF6s
+Message-ID: <CAPVz0n1Ev4vowaM1G1emD9NnUnihp4w2bnZatTULvSzHMzeMOw@mail.gmail.com>
+Subject: Re: [PATCH v1 RESEND] media: i2c: ov5693: Implement PLL configuration
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Daniel Scally <dan.scally@ideasonboard.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Hans,
+=D0=BF=D1=82, 11 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 15:4=
+0 Svyatoslav Ryhel <clamor95@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5:
+>
+> Currently, the ov5693 driver hardcodes PLL register values in the global
+> register sequence and assumes a fixed 19.2 MHz XVCLK input, resulting in
+> hardcoded link frequency (419.2 MHz) and pixel rate (167.68 MHz) values.
+>
+> Add dynamic PLL configuration support for multiple XVCLK frequencies
+> (6 MHz, 13.5 MHz, 19.2 MHz, 24 MHz, and 27 MHz) by:
+> - Introducing a PLL configuration table and ov5693_pll_configure() to
+>   program PLL1 and PLL2 dividers and multipliers during sensor init.
+> - Dynamically deriving the default link frequency and pixel rate from
+>   the selected PLL1 clock rate rather than relying on static defines.
+> - Updating VTS, frame interval, and V4L2 control initialization to use
+>   the calculated pixel rate and link frequency.
+> - Fetching XVCLK earlier in probe via devm_v4l2_sensor_clk_get() with a
+>   NULL connection ID to support standard DT clock lookups before checking
+>   the hardware configuration.
+>
+> The new 19.2 MHz XVCLK link frequency and pixel rate calculations match
+> the original hardcoded values.
+>
+> Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> ---
+> Tested on Nvidia Tegra Note 7 and ASUS Transformer TF701T, Tegra 4 device=
+s
+> where this sensor is used in the rear position.
+> ---
+>  drivers/media/i2c/ov5693.c | 194 ++++++++++++++++++++++++++++---------
+>  1 file changed, 150 insertions(+), 44 deletions(-)
+>
 
-On Sun, Dec 06, 2026 at 11:24:20AM +0100, Hans de Goede wrote:
-> Hi All,
-> On 30-Nov-26 15:15, Hans de Goede wrote:
-> > Hi,
-> > 
-> > On 17-Oct-26 15:29, Edvinas Šulcas wrote:
-> >> Hi,
-> >>
-> >> I can confirm this on a second CVS machine, and I think the data
-> >> supports what Jimmy wrote about CVS and Sakari's suggestion to deal
-> >> with it on the CVS side.
-> >>
-> >> Machine: Dell XPS 14 DA14260 (Panther Lake), OV08X40 (OVTI08F4) behind
-> >> the CVS chip (ACPI INTC10E1, USB 06cb:0701), 2 data lanes. Ubuntu
-> >> 7.0.0-38-generic with the in-tree intel_ipu7 and ov08x40 (the latter
-> >> built out of tree from v7.0 for the tests), intel_cvs from
-> >> intel/vision-drivers at 845d6f8.
-> >>
-> >> - 1928x1088 (2 lanes, 749 MHz link frequency): the kernel logs "error
-> >>   group 3 code 18 details [0 0]" about twice per frame, which is
-> >>   INSYS_MSG_ERR_CAPTURE_HW_ERR_BAD_FRAME_DIM as Pierre found. A raw
-> >>   dump with libcamera's raw stream (stride 3904 bytes) has data only in
-> >>   line 0 (samples 42-90); the other 1087 lines are entirely 0xffff.
-> >>   Pierre saw the first and the last line; my buffer has 1088 lines, so
-> >>   a 1089th line would not fit. In the 3856x2176 mode all 2176 lines
-> >>   carry data and there are no errors.
-> >>
-> >> - It does not depend on the extra registers of the binned list. That
-> >>   list writes about 110 registers the 3856x2176 list never touches
-> >>   (0x3a1a-0x3b06, 0x4911-0x497f, 0x49e0-0x49f1) and differs in 0x4501,
-> >>   0x4542, 0x3894 and 0x5000/0x5001. With a debug parameter that drops
-> >>   each group alone, all of them, and with 0x4501/0x4542 forced to the
-> >>   full-mode values, 20 captured frames at 1280x720 gave the same number
-> >>   of errors (43 or 44) in every case. That fits Jimmy's description
-> >>   that CVS only handles 1928x1088 as sHDR while the driver programs it
-> >>   as linear: changing details of the linear programming does not help.
-> >>
-> >> - It is not CPU frequency either (all CPUs at 4.3 GHz instead of
-> >>   400 MHz while capturing, the idea from libcamera issue #328): same
-> >>   errors.
-> >>
-> >> - Pierre's patches 1/2 and 2/2 applied to ov08x40.c from v7.0 (2/2 with
-> >>   fuzz 1) work here: 640x480, 1280x720, 1920x1080 and 3840x2160 all run
-> >>   at 28.6 fps with zero ISYS errors, and libcamera no longer complains
-> >>   about the missing crop rectangles. I have been using it in video
-> >>   calls. For patch 2/2 as posted:
-> >>
-> >>   Tested-by: Edvinas Šulcas <edvinas.sulcas@gmail.com>
-> >>
-> >> Oleg's report that the mode streams fine on a Yoga Slim 7x without a
-> >> vision chip in between points the same way: the mode itself works, it
-> >> is the combination with CVS that does not. Hiding it unconditionally
-> >> would take a working mode away from boards without CVS. So I think the
-> >> better place is on the CVS side, as Sakari suggested: either only make
-> >> the mode unavailable when the sensor is behind CVS (for example the
-> >> CVS driver restricting the sizes a sensor may use), or program the
-> >> sHDR variant of 1928x1088 for that case, which I cannot do without
-> >> documentation of the sensor's sHDR setup. Until one of these exists,
-> >> 2/2 is a fine workaround for the affected machines.
-> >>
-> >> I can test patches or run experiments on this machine, for example
-> >> logging the ISYS CSI-2 frame/line counts with dyndbg, or trying a
-> >> larger minimum size from the CVS driver. I can also send the lsusb
-> >> output if useful.
-> > 
-> > So it looks like this is not going anywhere (wrt finding a solution
-> > for this) and in the mean time more and more x86 laptop users are
-> > being bitten by this, see .e.g:
-> > 
-> > https://bugzilla.redhat.com/show_bug.cgi?id=2415297
-> > 
-> > At this point I think it would be best to disable the non max-resolution
-> > modes but on x86_64 only.
-> > 
-> > So basically wrap the lower-res/binned modes in a:
-> > 
-> > #ifndef CONFIG_X86
-> > #endif
-> > 
-> > pair with a short comment explaining te problem + a link to this kernel
-> > thread.
-> > 
-> > This then would need to be done with both the hi556 and ov08x40 drivers,
-> > since there are bug reports for both not working when a binned mode is
-> > selected on some x86_64 devices.
-> > 
-> > Doing this might cause problems for the out of tree proprietary IPU6 psys
-> > support, but with that being out of tree I consider that not a problem,
-> > while the current status quo is hurting mainline kernel users.
-> > 
-> > Sakari would wrapping #ifndef CONFIG_X86 .. #endif around the trouble-
-> > some modes be an acceptable solution to you ?
-> 
-> Sakari, it has now also been (re)confirmed that the binned modes on
-> hi556 also are broken on some IPU6 laptops from HP, see:
-> 
-> https://github.com/intel/ipu6-drivers/issues/202#issuecomment-7440464235
-> 
-> These are the same HP models which need the long handshake GPIO
-> delays. I suspect these have an ivsc / cvs Intel chip with only
-> the handshake GPIO connected (or at least only that GPIO described
-> in ACPI). So that this is the same issue. But here a fix at the ivcs
-> driver level cannot work since the ivcs is not described in the ACPI
-> tables.
-> 
-> Which brings me back to my suggestion to just disable binned modes with
-> #ifndef CONFIG_X86 ... #endif on some sensor drivers. For the HP case
-> this is the only way how I see we can fix this.
+Hello there!
 
-I'm more than a bit reluctant to just disable these modes on x86 -- I don't
-know if they're being used by someone on platforms without CVS, ChromeOS
-systems in particular. Also AMD will presumably use these drivers rather
-soon. Still, at the same time, it is likely quite a few people are
-adversely affected by having them at the same time.
-
-My suspicion is the CVS/CVF might require a fixed image size, depending on
-the camera sensor attached.
-
-The ipu-bridge could create a dummy-CVS device that still sits on the
-pipeline, and after all I think it's worth having it: it very much affects
-how the pipeline works (or rather doesn't)...
-
-I wrote a few patches to restrict the size on CVS (the exact limitations
-are a bit murky to me so I just have a size a little bigger than what the
-binned mode of ov08x40 has) and libcamera already works with that. If we
-need to, we can make it specific to the sensor / CVS implementation.
-
--- 
-Kind regards,
-
-Sakari Ailus
+If everyone is fine with this change and have no comments, may it be
+applied? Thank you!
