@@ -1,128 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.12
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797447621;
-	b=rka9WgbBSe9ceUq7/WhmAYtFII/2hNpKxuSQkgGWW1mYD/0JMM6j0yqckj+szVPvLtw+
-	 hg+tKqU1QMOEaVc4R73UmJn3Zl0w3kaTWJvgJXruhE9z4OfKGrv84nC/2RQiX0IkPPGiL
-	 Y8d0/p4CygpRfdUwzv34SvFVY3rcHrdg+7haNx5/0KI39HQOqT7R5M8O0dXtSLrTMCrlM
-	 U5M/CyVkbJL+DDBxyS0agHINCwG6ZQ4H6mtzE/8+x7KSOo/hqcNkVm/AaVOUwzR3T/aHN
-	 Ur1LJzmTttWdPGsklO2Plr4r5hkTxR4sPHhjUkN2Ekonln+oeadjTjOOLRKkZ0/tsFQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447621;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ULa0XzBA+KCSlwLoYq0tbvIgHfKXwPOh1vTPOeT5zzw=;
-	b=GQfK/gp5ZA4CMUfGefMxGowH77mPTgj389WqMsdHAe+FZ7AQQGb5y4+uV9AVL51SrADS
-	 l4MAG4Alwfu5K9sdpR7aocgdka6olxVkjI1zYsrBX9deq/+AUXY/6+diTGBkUOgIX8F/O
-	 wFU/cLh5MgYnXgaOL1OxAsP8YG1E46sVNvWcQRYpb8/Fsudx1x6GhOp26oujid78+rYEH
-	 kr9QL/9Fhj0nSnQR46uIjAVZVGXsj1xpL0bdPlQm/1bzGxP1nMbWASVdTLTl8yYTqDoSl
-	 tjrpOu5nMR1NP9Jv/DW5REp9OtVNgtrSjkNxIr1AdiBfzogxbHnbogb00yadEKe5WdA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Ib3sfYnH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.12
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011012.outbound.protection.outlook.com [40.107.208.12])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797447693;
+	b=0/tOKN2+omxEvjzFjNAbB8wZ8yhVT2LA6hxHE/cGMVu2pwgr7kUEj3edPSkXPyL+Wmw9
+	 m39SY4GSa4QN6TyhxmpyjYBcr3VXxiULU+gLt9o1vC/nreTkdidPaEztd/vxpCM3L/Eom
+	 8efUCFx54WSEsaLzPHFz6fL81lH0+ij9hY4MosXrxunzvl7PxzSrXOctJ6X98oBzdZhJE
+	 mjmwkjib8QXxI6VZ983YxqeBiyPdKgnW2BX2QHVF2WCycFhFBdAaRmMjqc3/wWh7iKfJY
+	 Uf7Xgxicw2DOLsVCrGuDkI5YFL25GSzvsGKeY+aZ01DjwG8E/DzztiGOnkuF15QtjYw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447693;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=V88+YdIITAkIK1NNgkhTnUd/zydpnRIIG8CxUN6POhw=;
+	b=ux4Rw3mOmeAOmMc/reCLgweCVtUkt4N8RyxY/eEMUXbgNYJaw/q7BbVLTPlEdunYaXUm
+	 9BCWyOYzZRo9g4kEIFB0LOoKllmxNlEteWoNWtI6liht+7gOtv4q4KmPO2/WQq1m/JaY7
+	 ok8zj/0O9yCPmQENZch4LOk9ylY934fJzV6TZJ/j+JPoN/tdIXSMfZPr0mpfJygpnanIl
+	 KL7bJuC7Q/Lhylns3Nn4r2ovcxq0oeys/k5Mm5I/toSqXiQz05vF8xPIqBMg7B/js/pSu
+	 AxaG84vAEJKTlNZoQSPa12TsQ8TxYuEWnFQh+/UGiP9FjajTkay9s9pfMSmMU5cRz+w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Rx0CX321;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XjtC87ig;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51926606A33B
-	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 19:00:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51926606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A79B5606A31D
+	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 19:01:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A79B5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Ib3sfYnH
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=K+JoUPsNjGxK8++aUbsoZx7m7Kau7UVtTTFcwlHjFxO3N9gACJUODMjpkDRc7IR8NyFA1rLHb8/Ibcn0FLxjb57Ix/oS5HzBXUMFO3Wq7NgAw8NteGyJMo4pJeEbxW/4ocahv5v9CPGj5SGAj0sKTTrRzkLryDD45a+kV+2FWpUCiSPdjzsLtW3Q0TOxs1HjFfyUAjgdbHZ89zPMjJ7EHAGhLUCm+5HKA4uw05yCuZHiLz1LQ7Bb6JrK/ieqzppnrlWxhZL1fponWnT0h8ItAdGDo3RgxNVSD4YuwuqqOpNqpjMB/gbSJvVFYRtJ+4TIeA6sMS6BFpTrtex5dDiE6g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ULa0XzBA+KCSlwLoYq0tbvIgHfKXwPOh1vTPOeT5zzw=;
- b=C99CqLjzDdCV7dogPrYWGyp+YjIxGSgsLKM0C0psIKZ+jsZo0qKEhPA6QL2Jm3sb9g1qbY6f4vgCFvtRHMcvUDBfONdDTEHRMiW5R41uLNTxhLHgpxAS0pvyeYMgC+fC8r6fyYTm9TWcq6+djjStqHEso0k+FhgydNPsvRO92bVaFQj9lb+MqeV8MRPdgQBl5uB6DSqXRv3Nysvh+mZMAFcBGGGRm3LIm42NBb2E2E2BNgQs6caZxhnUmYiLSZOTulc9xDnVtRPcqiOuNDAqI6cq5qrbguGyizsKx8KxssF5PhSPJ9mnFsFuz0utzarXOXJvzTqD6op2ExbTt11s+g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ULa0XzBA+KCSlwLoYq0tbvIgHfKXwPOh1vTPOeT5zzw=;
- b=Ib3sfYnHpeaELOFFWwrDfntYlD77yNyZrGOZMgGzwk2QwA5URQNtT47+1/LEW+UYLWSMAM0aUiziJaHTAdGUhemwAt30uGehzNixJI/3Ell/D56GYQ8saWJo+BuN/hQXg/8/uOrAWlGWjSpefmX7F3cqcgPdy0QvddkfSeycWO5NRpZt/SxBHOUJVD5tjzYoUdLiLZ7/E+e4aDoCP8ro5/i72mCGkkai2zgD966vlbJyy1z0NVu0Oo8K2Gs03kX4L0pTngxzU/PTPf03wIYb3r/Iw03GhlMzIb3xUA7XcD6VFXWUWrHoHVrtAct0V7+ChwVrgkBVb6xSUcSusGu0ng==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by CH3PR12MB8533.namprd12.prod.outlook.com
- (2603:10b6:610:159::16) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Wed, 16 Dec
- 2026 19:00:01 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.015; Wed, 16 Dec 2026
- 19:00:01 +0000
-Date: Wed, 16 Dec 2026 14:59:59 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Dave Hansen <dave.hansen@intel.com>
-Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Borislav Petkov <bp@alien8.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-Message-ID: <20261216185959.GB4979@nvidia.com>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
- <c099624c-0337-49fe-8cff-efecb3d03f58@intel.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <c099624c-0337-49fe-8cff-efecb3d03f58@intel.com>
-X-ClientProxiedBy: SA9PR13CA0120.namprd13.prod.outlook.com
- (2603:10b6:806:24::35) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Rx0CX321;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XjtC87ig
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFpNFr3501557
+	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 19:01:31 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	V88+YdIITAkIK1NNgkhTnUd/zydpnRIIG8CxUN6POhw=; b=Rx0CX3210Vm7pQ0Z
+	UC+E0L7SunSWMRyx/P6HM2allnIQQunDqstaI08M8kxki5+UhrOcnAJVoEGAefwl
+	28SxRGSwx9jJfhPhyDrH6ViyPHOe6QZggNi79nYi5hcnbWGZ29st1+k+7kETsmDX
+	ia2IaVv07ZXoYdKces0FYTnWurDfbZhBr/Uo/Flz5OcpOhKk72AmceLhAg6Vo+IO
+	1g3uufTpqVCh4BL0hBhvHx9Q/vgH0Hl6fKfXCGJIpg+tgMRiHR1cGARvPAq95G/E
+	Oc+p9VBdeE2b2577aoBpDzXzQdXmSWM9HBiOQcWZnyVTokulPKsxcNdzcCmMmY/4
+	0HyRmA==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkr46jhh6-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 19:01:31 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38a20873e1cso159243eec.1
+        for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 11:01:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797447690; x=1798052490; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=V88+YdIITAkIK1NNgkhTnUd/zydpnRIIG8CxUN6POhw=;
+        b=XjtC87igx6ubO2bKMBmLYBPVBHCV764zWrlgjoYR5oXMfbYf15tAOfYM0GC2b/1TRV
+         RE8UUT4wtyN5qd3AyxXBIDFD0QyAtBT7sRdTwFYTEA+P1kECJMXgQLcVW2/kdC53qD7m
+         6922xxRJ8BA9Hxt6Te8zWYhD2GUHmXCOaqmFjH+XjvggZ5x+Q2Xcv4m4ujXW1Iq3MWfI
+         CstwpWVmzmgxezA5MQtIaUYPZ41qc5/Jk6ESMY2MI+DQUTFBI2ePo5SXVRHw40zmNYqz
+         g1ewnZrxZSUIK+vl777SvZhTFZKECnf10j2ZkpMS3HLKHsNDWLo+IdZQHX+t9dp2I7lU
+         kf3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797447690; x=1798052490;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=V88+YdIITAkIK1NNgkhTnUd/zydpnRIIG8CxUN6POhw=;
+        b=Su4PAPnoy6KABOrmoQPhjUeTAb9U0ObnqUWXK4L2tZzKbdhIF8X5NyYBMQ1kvSCGRh
+         19Tp7S1enbmYLV4vRGxUBiiysp4dE28RCX8o3aUzaBUf3GW2lJveDvfJcXZhnwFyPPnB
+         G+Rj1I1hjJ2cKmgUM4po+I7s/LqXcRTri4iYWlP0L7a14hKUnlkCoIRUVZrCSj7bq9xn
+         mnQtRvBdWAkXjWfLBqMSPehK6goEB6SIqQDhGMyNtgbc5H+YAba5mJqwxXKEUxshN+Om
+         uVcKlFB29pTli6Os2FxVWW9xejGG3Dl/YDskGt+VaZ3Qx5zVMFt49H8XDi+YYb4lPLWU
+         ypsg==
+X-Forwarded-Encrypted: i=1; AL+hErFUU2hPdZpFv7So4mKCRrmJqKSrPozyhc+MJxsQiHlE/oTzudqANZM4NyvCfFXz3FZsIxS02a6CpCG0Fg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEzLpnQqkVkw/P/DD0T9R2JIKlG2cW/9RZcpgC5lq6N/KMLgh4S
+	PmFL6qeVUj24mlsRfQnq6aTkrSgCsEiQdFspTHo0oX3mBGz+mCC1ESps43+RVj8ihOqwvfRjMV+
+	bO55e/J24OUrJnPGngg3nenki9cP5GzuUxVwt5preQs1vw023u7ageI+uiH43lBcFqA==
+X-Gm-Gg: AZFdTZfsjyho4jYKtstdUteP9p5ti7XvP8qmWsWZoO1b1SFgFMg7tdOBKbmoKGwRMJy
+	aZs3RnZcEpZUnuY9eRrLDEgtuXbjFTIog2Sg/caUrdfZh/wtk7gXpp4LLEAg/AZqBaySvMKIg+I
+	PWfzOizT6ACLPYk5RPPejCpv4zIW7Zjwe567zRA53OX49H0S6WKRRkZNwvpOvsdYGtoR2io0KfT
+	SQc5/kPWFl+Nt1YoAwvvbutRBA8RB+cfQkQS0pTrqBNBDuqerexcpDPW56jnPEeyWatcwg9hcC7
+	SC//E50+ZHX8JY7nTz7Y9tz2M6Smx+NkKN5vHghElBje37S+7iXcVzj136euBnvdmeUsiAxDFIF
+	z77KIGIX9FlLK9EqJDLgmPEe5gnEYuoSbija0F/lv910iTFQ7AQTVHkHOmZ+g520R1U+wtH8tL3
+	hf6rV7iLHzHCIe4brPDFBhh+j/X+uJ5M1C+HFkZTVkQI23Nw8j
+X-Received: by 2002:a05:7300:24d4:b0:381:6297:8f99 with SMTP id 5a478bee46e88-38a545bb83emr4808100eec.2.1797447690104;
+        Wed, 16 Dec 2026 11:01:30 -0800 (PST)
+X-Received: by 2002:a05:7300:24d4:b0:381:6297:8f99 with SMTP id 5a478bee46e88-38a545bb83emr4808037eec.2.1797447689027;
+        Wed, 16 Dec 2026 11:01:29 -0800 (PST)
+Received: from [10.110.124.167] (i-global254.qualcomm.com. [199.106.103.254])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cdbf8sm14051896eec.6.2026.12.16.11.01.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 11:01:28 -0800 (PST)
+Message-ID: <7c6fc267-093d-4dfd-87f0-4fdd722b2e92@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 11:01:27 -0800
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -132,91 +116,397 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|CH3PR12MB8533:EE_
-X-MS-Office365-Filtering-Correlation-Id: e4366926-d23f-4ee2-bc35-08df5ba6c945
-X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|376014|366016|7416014|4143699003|8126099003|11063799006|261021121427099003|261022105027099003|22082099003|18002099003|56012099006|261026140227099003|261026121527099003|261102123227099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	Izo5Tqi9NCfhwn6dYg1tXRufhe9fWJ9acYNouQbaYlBbuwmqyfuCYaXfycdFCEjYrvtfhJqnyBcF3j5T+wNMJSMmLN+ilSONFAbk0+OC5wusJSDb3Wp7GSROxF8jlczrawHreOxEasxPDcDGAqNAlckiClzXQkZfO7RdxiHKmq7Fqf4GSHXbuvyh4D6VurU5NuS/x9fniO0KCSCsR2ncLdWQAioZwEmT91wU+CM1+j/GMjRI2Q4mk7OCsCcWWcXk338gjjLO7cUDPg2bXnhIGzGLg4GcyP483qXJ8RzHMYvha7TfgrZDrqXH38Yg50cVkVIgmqCWmsg4X1EVrffHx0UZPtWGXCxB6c0bMkOQ1c2+WvJcE80hp6uDicTxlfMvqYHvfeYp8Hoyrb4NnxVCyHo4XKcCAvLeZui6JGtM8kNo1KwVXiDyXz15+rNZnjPI8+332kjSVa6dPXAolKCH77dLUF7hr+C9yclrngGJsH8L7lQenlv150a4DVA1FJQZi3NCsqIWk/GDonWsjd+WXd3wIum4AqykljxVOAVlvRoiAtqzOB5IbyMm3hJsqNXrLTzgfn8sCrvWGKWuLVXiEBlrXEv+We2Ir7aYk9L2WLcqaRFf9nLTBlKshwVlD6u0yDrtEvYnHB+bQJjXwYs2b9cBxJpObN/QSzRTmyMvqjc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(376014)(366016)(7416014)(4143699003)(8126099003)(11063799006)(261021121427099003)(261022105027099003)(22082099003)(18002099003)(56012099006)(261026140227099003)(261026121527099003)(261102123227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?cbMP4qikuaz4ldnhMVBw8TF/iPUKtEgkc57disuJmlHO1oRAxJwg4eXN4Ixk?=
- =?us-ascii?Q?DPqBTOdCLk86Lr7vKKDeZVEtnjXkh8/Upnp8xeSSbhUXsgY6/lpdIfxkZZBf?=
- =?us-ascii?Q?2CdYIPeuhnfYT+g+tXuqMQs4JII5dHuobceAKHvMGW9Z+kwEYiaJBYL0aHcu?=
- =?us-ascii?Q?0AyA8xOnsm09mS9eK7oepWPnKRAdmexypGkq+S1meg6RdWui8h/mv27BltwV?=
- =?us-ascii?Q?zHs4Nlz+xqQvNJ2pkYMPmb6tc1mYDx3SxHLM9cBYj2wAkDvYDrMOpTzdf/FA?=
- =?us-ascii?Q?ApuEps/dpHIR1YqN5yxSiGKDsQofvkVxBzQ5dHmVSSBNyAk+Uh1r21VgZwMf?=
- =?us-ascii?Q?E/Ql4iU0zq6j6PmjntWFgiHVsg3eIosUCCS7zRjY+KkF3Ch8iQ5dgvK2ymdM?=
- =?us-ascii?Q?X/gCgKOj+DD12Gdimna6bzNce1HkIUGsvugf0vnW++ZqjCeScLv+frf7sc1j?=
- =?us-ascii?Q?LamSfxxmBBlHzsCGze+RcYIR7UFsT9V3r/I+4waPCcnVMWjR3Dg80HxP/Dqh?=
- =?us-ascii?Q?AYZ6uCPfMoaNuq0v9/WbM3hUoG/N5lWfSCXV5tMUd+RUHfEJLR3lOGOPyeis?=
- =?us-ascii?Q?b6OuPtjSxiYLQ/PhPFPPX4NvUFRh0C1/HFnuguhTKW3FH2jkcVpOE1PIy6sh?=
- =?us-ascii?Q?l19HlCBHNEYvwdmiG/As5CMIIWWBYLvPVD2Xvgdi/W5ZCfA85pzfd7xOtnqm?=
- =?us-ascii?Q?2qOJG2+4KDuVIAmGdtyvrNAhIR9Udzc2JWdjRQPhw305LY3JjoXpQHlrzxVs?=
- =?us-ascii?Q?zfZ2Kn3dze39t9/fPhUpqz/2g8/5N9xMuaqis995+t+8Uq7QtCnTsLiem2XB?=
- =?us-ascii?Q?9bj69Tex5ANrfZSRGIuKCrVziDCgLcbWFcxQsXFhFL84v31pQog0wqVP43X2?=
- =?us-ascii?Q?Gwz7/gUYM2f/FZlYXc1MQKH0J7TQhLNKONHJ/kLFPo3TrY4cT+jAxGxG3qEB?=
- =?us-ascii?Q?mcKhMewtuudmb4ht2QaBzCdhjnU0l+0S53x6zcN/BhOeUSi/7n+0INM3mdoS?=
- =?us-ascii?Q?/2pcEj/A3Z9x4qPSPQ0LEmqz4YzsvfErjuUH5ES54vosigb3SRb4PFGtCrn/?=
- =?us-ascii?Q?mbsVl3SYKphfNH9eoiGxv4wu6d7640QHqPuetOSKmolCsYHySck9yYs28ASm?=
- =?us-ascii?Q?V8HCAB2HixjixrvokNb/fg6wVDYxKTHyFfVLcyO3PzIfX3/TvjcnmN624KQt?=
- =?us-ascii?Q?KMltNCL+fxoMBDT6ZTY2a9BQf+N174TPTTje+uRz381x1mfpYlZn3lVfxQL2?=
- =?us-ascii?Q?Ur6jHIfkXW9r0sm6QhreSTRgl5z/R7jQHMLA3ZjRLgDMhJsc2L6cde7yewP4?=
- =?us-ascii?Q?dSGaL5B5hBXcBqh/X4x9Pch2AyjcBrSplvxWq0com4r8Vs5oDalkpPwPrTVD?=
- =?us-ascii?Q?Cdg3BbAXd//tPxQ+8VSLGIoMvXq7xPPROSNm5BUf7u6exghBsXAkVYT82OsZ?=
- =?us-ascii?Q?eu4CG97Tlq2i5QiRIzLCwq4rM6uTKuMdxTv8OJJ4kn1w06MkBd+6SnfQtlQi?=
- =?us-ascii?Q?WZMoVQ04gMhvQIvTaQePG/AeVZV1LXhh84WPytyFynV01lIuyUAm4sONwquH?=
- =?us-ascii?Q?51LP72f8G/dNVUxTm1RrLJ+NPW6xm40xq1r1dLXvTvJOTfgKEn9pYdyWza+z?=
- =?us-ascii?Q?UpFd702+w3xnRlthCCLa2ROtabX3A946p0oM+PfgXTeS+ovJAZDCTqUWGQP5?=
- =?us-ascii?Q?eJGW8olrfJYxCa9qArkqHcur1C/V7MdR0/K2k+q6Kl9KUFUj?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e4366926-d23f-4ee2-bc35-08df5ba6c945
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 19:00:01.0393
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 5fza3sn+u4CKlRP4iSGad4JRno4YOHzEms7QJwElBrSBGSE0pwNAKirTKpfbP3MD
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8533
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/3] media: iris: Add support for mahua platform
+To: Marco Ribeiro <marrbr@gmail.com>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, linux-media@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org
+References: <20261130-mahua_iris_enable-v3-0-311fdb15a11e@oss.qualcomm.com>
+ <20261204000237.20645-1-marrbr@gmail.com>
+ <275ec71e-7449-4e56-b1c1-a6b8e86ebccc@oss.qualcomm.com>
+ <CABv75mLP1n9jQEQS0XUNXLcmEXyvrV48oP1egdP5aV+SYDEupQ@mail.gmail.com>
+ <2225b49c-6c4b-468e-9872-8b0becb846a0@oss.qualcomm.com>
+ <CABv75mK8_vDwhkB_+_X9Ek5XRX6aNdUCiZmUwYFGYP-aAkM2aA@mail.gmail.com>
+ <ea328673-60dc-4eda-9ea7-78a151b6cfc4@oss.qualcomm.com>
+ <CABv75mL1azRDSCJtYOKx+1n5KSbefN370r6_YOJNj-xVtT126g@mail.gmail.com>
+Content-Language: en-US
+From: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
+In-Reply-To: <CABv75mL1azRDSCJtYOKx+1n5KSbefN370r6_YOJNj-xVtT126g@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=V4roQuni c=1 sm=1 tr=0 ts=6b22e00b cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=yMhMjlubAAAA:8 a=EUspDBNiAAAA:8 a=NEAV23lmAAAA:8 a=xFqJyBD13KkiN6My2WoA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-GUID: NDh00Nr1CVpC7900UbNIRCHQFhuPkwme
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA3NSBTYWx0ZWRfXxJRRRnCU/c+P
+ Wl38bB8ztbfJMtgSddcudiBBtV6JjiB5+o0tnZTjLbABLO5cWn3gHrG6DsrZ0YkBFQh36ZDbV3N
+ qDsBslEZGYPYgk+uXJjDvFVsfDw2T3I=
+X-Proofpoint-ORIG-GUID: NDh00Nr1CVpC7900UbNIRCHQFhuPkwme
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA3NSBTYWx0ZWRfX96cxz7Rknwpd
+ LFZuF7Z/LwadWt2hq/ni88eL5XEmLqSOO+z0jGmikFoWYIiK86JS7qdEPByE/TSBXgy/7JGswS+
+ bLKwQEuSAWMkPS2P1ilPaNmgKRgXqPUI2VPH23YwWkpohJ9Q/jnFtq741lleT8cfCatg008+kDf
+ WAbn02c2tNhZVuC8/ktl2xMMBXjKseoxd11hD2E1CipDX3RLFuCv/tCRKO1ph+/nLSz+wOxnoTQ
+ AO/HYt4oGxfQDxe3lt315nC8O1QzhSfyRvpLOcm8Pz65DT/Z2aF5/3oQcCQDA2hfaqke3T3b6Go
+ 06TXU5scN1N44L//KEPR0ywoU05aW/1tMPhCienKC3IqqnkpVUNnsNPQ15Q2zpH8erAsV4lfxdd
+ yDTij3Y/lf4fKEN0fR6MxSj5v1+sYCpASZjkYuyafWJFvIdd9AUiIy1+Eiz0Pcyk1hyybE81p62
+ ofvRmeOrRTBq6qi3nwA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 phishscore=0 lowpriorityscore=0
+ priorityscore=1501 adultscore=0 clxscore=1015 malwarescore=0 bulkscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612160075
 
-On Wed, Dec 16, 2026 at 08:33:35AM -0800, Dave Hansen wrote:
-> On 12/16/26 00:35, Aneesh Kumar K.V wrote:
-> > Catalin/Jason, any opinion on adding arch_cc_make_shared() with this
-> > zeroing guarantee and using that for CoCo private-to-shared conversion?
-> 
-> Aneesh, something is wrong here. I think it's because this series is too
-> big and trying to do too many things at once. It's at v12 and on its way
-> to v120.
 
-I think you should try to implement an allocator API and come with
-*simple* conversions in one series to consume it. It can be
-ineffecient with extra memzeroing.
-
-Then do the DMA API in its own series when you have the allocator
-primitives..
-
-Lets not loose sight of the goal, we want to remove substantially all
-the calls to set_memory_decrypted() and move those uses to one of the
-allocator based interfaces.
-
-Try to go step by step to get the new interfaces and then things
-converted.
-
-> A _simple_ implementation might be to do the pKVM-required behavior
-> (clear before convert) universally. It wouldn't be optimized for things
-> like TDX, but TDX also wouldn't even notice.
-
-I'm pretty adament that anything that needs this must have a dedicated
-special purpose API. I don't know what what looks like and I don't
-know if we even have a user, but it should not be abusing the very low
-level arch helpers and assuming pkvm semantics..
-
-Jason
+On 12/15/2026 3:17 AM, Marco Ribeiro wrote:
+> On 12/14/2026 1:37 PM, Deepa Guthyappa Madivalara wrote:
+> > It would really help if you could give exact product link. The shared
+> > link just dowloads a pdf.
+>
+> Sorry, I pasted the wrong download ID. The right page is
+>
+> https://www.microsoft.com/en-us/download/details.aspx?id=108705
+>
+> and the file itself (693526528 bytes) is
+>
+> https://download.microsoft.com/download/912431b4-2920-4990-8b62-50b573263fda/SurfaceLaptop8withSnapdragon_Win11_28000_26.091.10521.0.msi
+>   sha256 e888288deb0e5f25322a118d2b36522df06b25bd56be952cd6fb7b6ffb4f20a0
+>
+> It unpacks on Linux with msitools, no Windows needed:
+>
+>   msiextract -C out 
+> SurfaceLaptop8withSnapdragon_Win11_28000_26.091.10521.0.msi
+>   out/SurfaceUpdate/qcdx8480/qcvss8480.mbn
+>   sha256 322617c9a755d0d9a37edc303e9aff66c9e03c3ba80ee58af552ea5010016f20
+>
+> You may not need it any more, though: the laptop is decoding now.
+>
+Great!
+> Since my last mail I found a second production-signed image, in
+> Qualcomm's own Windows graphics driver package:
+>
+> https://softwarecenter.qualcomm.com/api/download/software/tools/Windows_Graphics_Driver/Windows/ARM64/2026.10.1/Qualcomm_Adreno_Driver-v2026.10.1.zip
+>
+>   qcvss8480.mbn
+> QC_IMAGE_VERSION_STRING=vfw-3.6:rel0048-dabca6f447e90379a5ba59dcecdedbb81ec9567d
+>   IMAGE_VARIANT_STRING=PROD
+>   sha256 f6f275d4dcb47a9da73270234bbeb8d289c7d95c3106bc33619d62cc72186b34
+>
+> This laptop accepts it, and with it your series works here. Nothing
+> else changed: same kernel (your v3 2/3 as posted on top of Glymur v12,
+> no local driver changes), same device tree node, same EFUSE_MONITOR
+> value (0x88000800). H.264, HEVC and VP9 decode through the GStreamer
+> V4L2 decoders is byte-identical to software decode at 720p, 1080p and
+> 2160p, also after a suspend/resume cycle.
+>
+> So the failure of every session at stream-on that I reported is
+> specific to the aeb98f00 build, which is the one the laptop vendors
+> ship. It is not a problem in the series.
+>
+> The distribution I use (Omarchy) made this the default for the Surface
+> Laptop 8 13.8" on 12 December: the series, the node enabled in the
+> board's device tree, and rel0048 as the firmware.
+>
+> https://github.com/omacom/omarchy-pkgs/pull/5493
+>
+> It still decodes correctly here today.
+>
+Thanks for trying another firmware.
+> One smaller thing remains with rel0048: ffmpeg's v4l2m2m wrapper is
+> intermittent here (occasional 0x4000003 on H.264, and "driver decode
+> error" on VP9 even when the frames match). I haven't found the cause.
+> I can send logs if that is useful.
+>
+Sure, that would be helpful, while I try rel0048 on mine.
+> A question: could rel0048, or a later production-signed build, go to
+> linux-firmware for Mahua? Retail laptops refuse the test-signed
+> vpu36_p4_s7.mbn, so today the only image that works on them has to be
+> taken out of a Windows driver package.
+>
+I am not sure of the process. I will get back on this. My assumption so 
+far was that
+the upstream firmware should work, as it works on mine.
+> Thanks,
+> Marco
+>
+> (Investigated with help from Claude; the measurements are from my
+> machine.)
+>
+> Em seg., 14 de dez. de 2026 às 18:37, Deepa Guthyappa Madivalara 
+> <deepa.madivalara@oss.qualcomm.com> escreveu:
+>
+>
+>     On 12/10/2026 8:42 AM, Marco Ribeiro wrote:
+>     > On 12/9/2026 5:50 PM, Deepa Guthyappa Madivalara wrote:
+>     > >> 1. What does WRAPPER_EFUSE_MONITOR (0xb0008) read on your
+>     board? On
+>     > >>    this laptop it reads 0x88000800, and the aeb98f00 firmware
+>     logged
+>     > >>    "Configured core ... is not supported, Monitor=88000800" in my
+>     > >>    first mail.
+>     > >
+>     > > Its reading 0x08000000 on mine.
+>     >
+>     > Thanks. So bits 31 and 11 are set only on this laptop; bit 27 is
+>     set on
+>     > both. That means the guess in my first mail, (monitor >> 27) &
+>     3, gives
+>     > 1 on both parts and can't be the whole story. The firmware's
+>     core check
+>     > may look at bit 31 or bit 11 instead.
+>     >
+>     > > Where can I find this fw image (video-firmware.3.6-aeb98f00) ?
+>     >
+>     > It is qcvss8480.mbn in Microsoft's Surface Laptop 8 driver and
+>     firmware
+>     > package:
+>     >
+>     > https://www.microsoft.com/en-us/download/details.aspx?id=103325
+>     >
+>     > Inside the MSI it is SurfaceUpdate\qcdx8480\qcvss8480.mbn:
+>     >
+>     It would really help if you could give exact product link. The shared
+>     link just dowloads a pdf.
+>     I tried a couple that don't have the one you are pointing to.
+>     >
+>     QC_IMAGE_VERSION_STRING=video-firmware.3.6-aeb98f00ce9fd019d4902f480bfe2f73a56f7c4d
+>     >   sha256
+>     322617c9a755d0d9a37edc303e9aff66c9e03c3ba80ee58af552ea5010016f20
+>     >
+>     > The ASUS Zenbook A14/A16, HP OmniBook Ultra 14 and Surface Pro 12
+>     > driver packs carry the same build. Since the hash is a Qualcomm
+>     build
+>     > ID, it may also be easier to find internally.
+>     >
+>     > If it decodes on your board, that would point at the fuse value. I'm
+>     > happy to run anything on this machine: a different firmware build,
+>     > driver changes, or register reads.
+>     >
+>     > Thanks,
+>     > Marco
+>     >
+>     > (Investigated with help from Claude; the measurements are from my
+>     > machine.)
+>     >
+>     > Em qua., 9 de dez. de 2026 às 22:50, Deepa Guthyappa Madivalara
+>     > <deepa.madivalara@oss.qualcomm.com> escreveu:
+>     >
+>     >
+>     >     On 12/9/2026 8:45 AM, Marco Ribeiro wrote:
+>     >     > On 12/7/2026 4:10 PM, Deepa Guthyappa Madivalara wrote:
+>     >     > > Which version of Glymur patch was used here?
+>     >     > > Any reason to choose an older version?
+>     >     >
+>     >     > v12 of the Glymur series (20261125-glymur-v12), with v7 of the
+>     >     context
+>     >     > bank series and v3 of the unbind fixes, as backported into the
+>     >     > distribution kernel I run (Omarchy, linux-omarchy 7.3.6).
+>     So the
+>     >     base
+>     >     > is newer than v9.
+>     >     >
+>     >     > Today I repeated the test with no local driver changes:
+>     that kernel
+>     >     > now carries your v3 patch 2/3 as posted (the v4 2/3 code
+>     is the
+>     >     same).
+>     >     > Only the device tree changed, to enable the
+>     qcom,mahua-iris node
+>     >     (your
+>     >     > 3/3 node, plus a video-firmware child with SID 0x19e2 for
+>     EL2). With
+>     >     > Microsoft's production firmware the result is unchanged:
+>     >     >
+>     >     >   qcom-iris aa00000.video-codec: firmware version:
+>     >     >
+>     14:video-firmware.3.6-aeb98f00ce9fd019d4902f480bfe2f73a56f7c4d PROD
+>     >     >   qcom-iris aa00000.video-codec: session error received
+>     0x4000003:
+>     >     > fatal error
+>     >     >
+>     >     > for H.264, HEVC and VP9 alike.
+>     >     >
+>     >     > > I have used the vpu36_p4_s7.mbn available upstream.
+>     >     >
+>     >     > I think that is the difference. vpu36_p4_s7.mbn
+>     (vfw-3.6:rel0049) is
+>     >     > a different build from the production image the laptop
+>     vendors ship
+>     >     > (video-firmware.3.6-aeb98f00), and a retail laptop only
+>     accepts the
+>     >     > production-signed one, so I can't load vpu36_p4_s7.mbn
+>     here (-22
+>     >     from
+>     >     > PAS init).
+>     >     >
+>     >     > Two questions that would settle it:
+>     >     > 1. What does WRAPPER_EFUSE_MONITOR (0xb0008) read on your
+>     board? On
+>     >     >    this laptop it reads 0x88000800, and the aeb98f00
+>     firmware logged
+>     >     >    "Configured core ... is not supported,
+>     Monitor=88000800" in my
+>     >     >    first mail.
+>     >
+>     >     Its reading 0x08000000 on mine.
+>     >
+>     >     > 2. Could you try the aeb98f00 image on a Mahua part? If it
+>     >     rejects the
+>     >     >    core there too, Mahua laptops will need an updated
+>     signed image
+>     >     >    from the OEMs, and it would help to know whether one is
+>     planned.
+>     >     >
+>     >     Where can I find this fw image (video-firmware.3.6-aeb98f00) ?
+>     >
+>     >     > I can test anything on this machine.
+>     >     >
+>     >     > Thanks,
+>     >     > Marco
+>     >     >
+>     >     > (Investigated with help from Claude; the
+>     >     > measurements and log lines are from my machine.)
+>     >     >
+>     >     > Em seg., 7 de dez. de 2026 às 21:10, Deepa Guthyappa
+>     Madivalara
+>     >     > <deepa.madivalara@oss.qualcomm.com> escreveu:
+>     >     >
+>     >     >
+>     >     >     On 12/3/2026 4:02 PM, Marco Ribeiro wrote:
+>     >     >     > Hi Deepa,
+>     >     >     >
+>     >     >     > I tried this series on a retail Mahua laptop, a
+>     Microsoft
+>     >     >     Surface Laptop
+>     >     >     > 8 13.8" (Linux at EL2). The single-core power-up works,
+>     >     but decoding
+>     >     >     > fails with the production firmware the OEMs ship, so I
+>     >     wanted to
+>     >     >     report
+>     >     >     > it before the series lands.
+>     >     >     >
+>     >     >     > Setup: patches 2/3 and 3/3 backported onto 7.3.6
+>     with the
+>     >     Glymur
+>     >     >     Iris
+>     >     >     > series. The node is qcom,mahua-iris with your clocks,
+>     >     resets, power
+>     >     >     > domains and OPPs, plus a video-firmware child (SID
+>     0x19e2)
+>     >     for EL2.
+>     >     >
+>     >     >     Which version of Glymur patch was used here?
+>     >     >     Any reason to choose an older version?
+>     >     >
+>     >     >     > Firmware: Microsoft's signed qcvss8480.mbn from the
+>     >     Surface Laptop 8
+>     >     >     > driver pack:
+>     >     >     >
+>     >     >
+>     >
+>       QC_IMAGE_VERSION_STRING=video-firmware.3.6-aeb98f00ce9fd019d4902f480bfe2f73a56f7c4d
+>     >     >     > The ASUS Zenbook A14/A16, HP OmniBook Ultra 14 and
+>     Surface Pro
+>     >     >     12 packs
+>     >     >     > carry the same build. It is the only production-signed
+>     >     build I could
+>     >     >     > find.
+>     >     >     >
+>     >     >     > Result: the firmware boots and lists formats, but
+>     every decode
+>     >     >     session
+>     >     >     > (H.264, HEVC, VP9) fails at stream-on:
+>     >     >     >
+>     >     >     >    qcom-iris aa00000.video-codec: session error received
+>     >     >     0x4000003: fatal error
+>     >     >     >
+>     >     >     > In an earlier run with the same firmware, a host
+>     forced to
+>     >     one core
+>     >     >     > (vcodec0 only, HFI_PROP_CORE_ID = 1, as this series
+>     does), and
+>     >     >     > HFI_PROP_DEBUG_LOG_LEVEL set, the firmware logged:
+>     >     >     >
+>     >     >     >    vDec_SetProperty_c2(2421): Configured core 1 is not
+>     >     >     supported, Monitor=88000800.
+>     >     >     >    vDec_Start(2951): Configured core 0 is not supported,
+>     >     >     Monitor=88000800.
+>     >     >     >
+>     >     >     > WRAPPER_EFUSE_MONITOR (0xb0008) reads 0x88000800 on this
+>     >     part, and
+>     >     >     > WRAPPER_CORE_POWER_STATUS (0xb0080) reads 0x2 with
+>     only mvs0
+>     >     >     powered.
+>     >     >     > With HFI_PROP_CORE_ID = 2 the firmware accepts one
+>     ETB/FTB
+>     >     and then
+>     >     >     > stops responding. Microsoft's Windows driver ships a
+>     >     separate Mahua
+>     >     >     > description (qcdxkmbase8480_ma.bin) with HwCoreId =
+>     1 only. My
+>     >     >     > unverified reading is that the Codec2 path compares
+>     >     (monitor >>
+>     >     >     27) & 3
+>     >     >     > against the core mask with the two bits swapped. The
+>     DirectX
+>     >     >     path Windows
+>     >     >     > uses doesn't run that check, which would explain why
+>     >     Windows decodes
+>     >     >     > fine.
+>     >     >     >
+>     >     >     > The vpu36_p4_s7.mbn in linux-firmware
+>     (vfw-3.6:rel0049) is
+>     >     >     test-signed,
+>     >     >     > so this laptop refuses it (-22 from PAS init) and I
+>     can't
+>     >     >     compare it.
+>     >     >     >
+>     >     >     > Questions:
+>     >     >     > 1. Which firmware build and EFUSE_MONITOR value did you
+>     >     test with?
+>     >     >
+>     >     >     I have used the vpu36_p4_s7.mbn available upstream. As
+>     >     EFUSE_MONITOR,
+>     >     >     is read only, I have not modified anything from driver
+>     side
+>     >     for this.
+>     >     >
+>     >     >     > 2. Is the core check fixed in a newer production
+>     build, and is
+>     >     >     one going
+>     >     >     >     to OEMs?
+>     >     >
+>     >     >     Patch 2 of the series already includes the fix for
+>     choosing the
+>     >     >     right core.
+>     >     >     The session error is resolved with it.
+>     >     >     I have verified the build on Mahua platform with a
+>     yocto build.
+>     >     >     I had Glymur V9 as my base for first post and above for
+>     >     latest ones.
+>     >     >
+>     >     >     > I can test a firmware build or driver changes on
+>     this machine.
+>     >     >
+>     >     >     Can you move to v9 or later for glymur patchset?
+>     >     >
+>     >     >     > Thanks,
+>     >     >     > Marco
+>     >     >     > (Investigated with help from Claude, an AI coding
+>     >     assistant; the
+>     >     >     > measurements and log lines are from my machine.)
+>     >     >
+>     >
+>
