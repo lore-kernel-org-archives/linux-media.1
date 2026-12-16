@@ -1,129 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.4
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797425492;
-	b=oa+OVMnNbFl2GRoGH88ZPaeKmfres+uJ53RZrwx61CeewfV+WMIw/wCaUp14JCtmM6ZF
-	 i9v094R1wzhQmnT264YLEd0+gReHiBUjA/qwcpJkJtzxMCICb3xsCptReFFjADoDVaWVi
-	 Uh3/zfrznnSCaoxCGhlRRgJlQ+RmKTE/F9omtJ9vGKggKa5YIarz8MlIb5+LfscMEgPk0
-	 vp9Q/oE5u+Xh/10RV9aG3sNBID7DVc3miMZZChxkpQlrAsQgfV1aNAm2lGsaDDbrAww+r
-	 RqMV1EMbEN+t364sn9f3+cT7HxaWAQINnGTYZSp8X6IlALGH+3hSzqNtNw2TjH4TYFg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425492;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=OZTPWWrP71mn7WHGwebGHtyrxC4DKLMgq/TiWX60ZIg=;
-	b=gFTFQouk6Kqx85ON2dWDatGYnru3Awhhvqp2//l7dP35ejQYYRZxeS07iZTVrRq3M8o6
-	 534EgAXtcsUonKskoI/w9ytJXkzVbIAsPrBYX69viY3sdGbUIoGuqBy9TPaJyi8d6bc3z
-	 HbdTyXTeVbXVkGebeGHHDZCUkoDbemq4QiwKYIof3H8gfA6Up20s1ZdGFC2nRwGf3PmYO
-	 4Wf+EgVQKvgwtqf10sbilIlWRmsA8EUAxiL3s5PfgAHNPLpFBlvrbY2htb8k6wDHPzjZs
-	 RDtN/QBizXiSl9ez7wD4VrqGfIvszuPQdMmROSeJk7Wf9UT/4LeRnpK0824h5ffM0kA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n+ZarWuV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797425614;
+	b=SJWrlCt/ZXSc9T47xRHQdrD3fcH4Dc8jDOS4URKw08/dlRx5ddil+G9/Pb/3hle8kWFe
+	 Jl7gueOQAQrbJ5pdMYktGm+1xEvu5GNuwthm/3zaqfEzWgDbS8QQRxhLDYTHfYeRRXWOP
+	 asJMw7tY/ibVzE9VzHheP+2fXo47RKFqHsKiQ20QcPhcVkr1PNPA0ZpdSri2kLbo1qO/H
+	 0Xao0JAbBbRfSgZphA9PWafx+pvLei08PSUo2wJS+k/ZAy6BpNZI4ZoQp9ASiBjt5akil
+	 EAr5FFQUGQTBHjvYNdxEXxU6v5ncekxx4TL+CungBg3znm41m2K9h7PHjgEdnmdZ9Wg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425614;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=fypJul9W3nx++8+8GEBFwqfEzOTd7naGHkrITsq44fI=;
+	b=LDgR0euIX7uWDsTzn7rolDNJ0Fqyge2Vok08oc/oY2uzpEcp9sQaBI8gw+orTGmKL0oG
+	 OH4uAJQ6sG3r0gbNWkQudVRDYA+xLwDpoArzMQtl3E5uVQuXBQW95XrXwxiyTqzrdeL5c
+	 TZoZP6naQlEJuufVJoopjYHDTRKjSF1KPGxeKthOLnNjZBKgVaYoe9TF/csviWUSSCpgK
+	 Qs8BWOL8HWmQ3Odrg4wzGzdLALR6xfxoGyhHq/iaaCZ0ekLkbyzGnj79jxlp1fuy7z4n8
+	 sxtCXOnnrGcvvgxzgtPCyXKRdjKdwVacstCB8GpX82Vv3bYKpxFA8aXYfISlshzvplw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="H74/0Hnk";
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90B1C606A31D;
-	Wed, 16 Dec 2026 12:51:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90B1C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FB6E606A32D
+	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 12:53:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FB6E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n+ZarWuV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797425492; x=1828961492;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=SvH0BTvVGRXl1rRb8Q6C/oio28hEbB8AXkCK7+Or/tY=;
-  b=n+ZarWuVjMf5DA9qQHuUjXwSrby2kdYVMNvbtn2FLXzfa0m1xUX633cb
-   Zk2W6N0SekVbfXQs7sY4op3d9xWgrK19lMPFZQqQ8vvF6cXbTtiW4Ao5i
-   Waw8ZgoqGdbFPUnd46TeXpE0+ZsMlSNEMf8n2msVeI077Q2bReOlp3ufp
-   Y+3ruouPYmsRNsxZDLifMNPBczuKJlNpJlFvmeOb8uioYtIsr31jj7w+7
-   YTq1wZnK5vxO19TXhI36Pz20HupL1w+6ZLbZbqv78r6BqbTJIwJYsPjAo
-   y8/NcgqiUYXQU1kd5x0+8iT3SFC7dOZZ1wyerrN4tS7Ulftu7jmcS1n4C
-   w==;
-X-CSE-ConnectionGUID: bbeRl0c+SJK2vM1SKUjGxA==
-X-CSE-MsgGUID: B1aZB1DVQrGEct4/6qKCqw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="1274056"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="1274056"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 04:51:32 -0800
-X-CSE-ConnectionGUID: ChIIU3rVRBueAb46c4cMYQ==
-X-CSE-MsgGUID: 7duqFVCbTQyeh8sYG6DcFA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17579844"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa009.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 04:51:31 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 04:51:30 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Wed, 16 Dec 2026 04:51:30 -0800
-Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.63) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 04:51:30 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=JN8KtJEIGksquBVwB2kRr9E0oJ8e3MfoSD+feHO2eofeg9LvBDeUBYZYkt/gBEc2M3Rb18V4XfYnx3t2NKr4gq2tFz2z0nhjG0UddHfV5JETpVse17jNuxmuSiJ1PfgMEAEwe0mYzswTptBHJrr9lqGwA19k7VQr23FZzh73Kx5iEeYkRlx6F1ck7DnYE6QAJL6FjI5ANxbV7OgbZSL69yeitBLcteGdcN33AH6Tjrzl9GZbhwOPexsugCPC0GLHz652ifNFguqplwffrijh/ceviBaH+l7luz1fMUnOmtZq+vBMW7AixvgoJthe03915Li6rAzO7dsRUDji9vu2jg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=OZTPWWrP71mn7WHGwebGHtyrxC4DKLMgq/TiWX60ZIg=;
- b=if2QocRdqGH2UIjt1MEqWXqNN2Ss1aY4NxeWPIHZNIsKEc0u0KjpAYmzAjIOQVEV0DUIyAVtAwmgMDDTpqMDibi90Pqytfp9qEYknJOfVCISoyr+NJNelWLFfzfudn61yWjAwGm2TTO6i7IMhnfZA1omJVviSgQ2KXYwOxeR74J3HatOXxK+nmhGg9ssUCBBK6cUBOrniOTRoxHwtgUOE+Qr/cIUN0POBMr5ytJzbZpZ5RjiwK1Xqe0wWfi2baiyxPKQ48gRNmkoPI02yuBbkVnWEUy8e+hI4OLjUn0rO19Z+sS9mh2tSB8e/vzRbwtyxz9AUvTwPCuTZ2XMovE4KQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from PH8PR11MB8039.namprd11.prod.outlook.com (2603:10b6:510:25f::18)
- by DSWPR11MB9713.namprd11.prod.outlook.com (2603:10b6:8:356::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Wed, 16 Dec
- 2026 12:51:27 +0000
-Received: from PH8PR11MB8039.namprd11.prod.outlook.com
- ([fe80::42df:f465:90a8:df92]) by PH8PR11MB8039.namprd11.prod.outlook.com
- ([fe80::42df:f465:90a8:df92%3]) with mapi id 15.21.0688.018; Wed, 16 Dec 2026
- 12:51:27 +0000
-Date: Wed, 16 Dec 2026 13:51:23 +0100
-From: Piotr =?utf-8?Q?Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>
-To: <mhonap@nvidia.com>
-CC: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <sumit.semwal@linaro.org>,
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>,
-	<linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<linaro-mm-sig@lists.linaro.org>, <linux-cxl@vger.kernel.org>
-Subject: Re: [PATCH v3 0/9] vfio/pci: Per-BAR excluded ranges
-Message-ID: <20261216125123.zavmympscvn6slm6@intel.com>
-References: <20261213185557.4160807-1-mhonap@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261213185557.4160807-1-mhonap@nvidia.com>
-X-ClientProxiedBy: DU2PR04CA0350.eurprd04.prod.outlook.com
- (2603:10a6:10:2b4::22) To PH8PR11MB8039.namprd11.prod.outlook.com
- (2603:10b6:510:25f::18)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=H74/0Hnk
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so1564552f8f.0
+        for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 04:53:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797425613; x=1798030413; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fypJul9W3nx++8+8GEBFwqfEzOTd7naGHkrITsq44fI=;
+        b=H74/0Hnkhp/e2ep4IASDx9H4s7qeQjyiIxGlcaJ3z1a6/0iAhkQmal52CQ3L4zgccQ
+         yHPeDL/j8sM6C8AVcMJRLPFx6fSqZ3tflDrH2gGS0RGI+KdjeQHk3iBfD8lWXRV0W3Y+
+         7Q82d4PL0DCjApbN0lnwVS6KuuAFeDzP770qBki+z6t+tOU5ZqmgyPblsyu14N+xiJqy
+         6m5jD/350iDKmtYiRd4poJk0T2KlDlGC+0CBVp07LCoVENzFV7zlw+AYJUFWjLZO1BKP
+         qyJvZKfEe3soWZ0KO3VQC/pD8wwWD2XLbEDeslN5bP70+KD7+C1FHAfLtxcp1LnrZEh3
+         G5NQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797425613; x=1798030413;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fypJul9W3nx++8+8GEBFwqfEzOTd7naGHkrITsq44fI=;
+        b=A5VfvkLYZqYid1kOHLTQ2+ijDJUY0FXuNmgQvlbP2s/DIjrMRZnk8op0cslivdmLa/
+         h46JSZRIQH297Cg4ccucdOMtlGl6MzZhr1syQ9GDqdwPzwnUO7SeN3dO/W7VCMqgULqd
+         TBI1Rv5mUxmF9+KFxMGD2cjIXv4ErcMueHZxp+4DXgn8D4YpPHYQK4Zvt4Y9J5YGl+nD
+         iE+jwB2Q1zOEpIfGZ0dGBNnPhduXnuZyAsVXxSMFMB8dFGIISNi9DH+QRpGIGt2GW4jj
+         3E8BxpEqLBMz4uxJHIxtBuWCQHDW9fSEVTh8v4HATd0oUrpLZDIVUIU/Eu0fmoGRNeNp
+         kppA==
+X-Gm-Message-State: AB4q+uGvbTHW0Zdk0ECezxgb1vFlQ/QT/d97QV9E2MQ1ZiJv0CpkQdAP
+	EWgwI/M+N/SR4Tq8ClY4Gb6meZs3ixd3KQTNu3DqLu/+bDHFfi0/bRXEfjVHXfSdtrzoUZ4Aght
+	shYE89yY=
+X-Gm-Gg: AZFdTZeYgyGjROYo7iEVEr8UnEuaov5gKAJehhmDfKwBHTagK/DZ27KLYNpH/qlXL9U
+	sjmSK3cW8LUOwiyhnfMJhgSOn7xRQX7fh/UKmE2WqQwEI1cboawl/+vhdpt3a0rZ+1Ffft0DZqA
+	lBPlAPDHdFLzJ9JgiAGmm3/5lLuSfxhinnwAZRxNy204GtqqV9q+TAjS88EMemT5ghL0vI9C7sT
+	3yF6xqM7t/KPy1zlmTwhXdRR7nnv/+4AAisXuJc4r21CzO3Glbeq0fqYwbvJl5rTtIMZe8kMwHx
+	PpQp3LlOPPeUKNGyVy5U281gDhqjh1bFnwAqZ8RvTdHkql0Ze/MDCxvCUksg3isbewj5ej0c3sJ
+	eDjlyQIVCPfl57Q6ymYx1vXRx93oR56d5jOrz6eg8ImLT5j1+TXaGFtFESjmuehcxt5d2Lgb1/R
+	3U8VonzTc+vaRVkFf52z6lpmQIcoEl1Eo1kyh0Uz4AxUdb6XlDgwSZwl7Phl0h3Ks9T7eXSB0yy
+	OFFXhtpu/CQjHPsTq2y2dJlmbm0/Hjxwoaj9olkmhzp4ZEFpPO74l0qe6Lcy4uasAa9o2gUdHEk
+	/F5mMHBiptrZsW6050M3y/GcCcOgj7N7QyS4Ar9UVwNkPR8bSnHeNferwiCRCg==
+X-Received: by 2002:a5d:5e08:0:b0:4ce:6b61:1405 with SMTP id ffacd0b85a97d-4ea7a97c8camr4512665f8f.1.1797425612680;
+        Wed, 16 Dec 2026 04:53:32 -0800 (PST)
+Received: from [192.168.0.167] ([109.76.4.160])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c573sm5674924f8f.22.2026.12.16.04.53.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 04:53:31 -0800 (PST)
+Message-ID: <cf95ba46-20fc-40c2-bb0d-db7a2b5ad849@linaro.org>
+Date: Wed, 16 Dec 2026 12:53:31 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -133,187 +90,58 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|DSWPR11MB9713:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6952c852-0859-481e-be2b-08df5b734c8f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|1800799024|23010399003|376014|366016|18002099003|22082099003|10067099003|261022105027099003|261021121427099003|261021123027099003|261102123227099003|261026140227099003|261028144727099003|261026121527099003|261102130727099003|261009223027099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: OVEKnG/GJ14FAn7dBfnx0kEyxNhjgtA5fLgegTkDytNNr1B3UG8yggADscPyTAc7gd0CoJFUDK+6y3LNMjpcnpOLZaCVeVRnjmMcK1iYnO1oZ3iwRpMuvBbbUH1/NACjI93cqXGGwSbQo13PBr+6M+2jvxpLX+gQ3q1rohFNkpGrXJM/dDcdWCyQHWGwxOfVYkODSugFrTznQA9Zd/cq+AA055qBLCVBdsh+rtOD//3dwsZI64Pw42MP3ryo6YLOFtppABfK8hZcdCII6wwpDYeisXDih/+12I8zHNkEDShmXmXrhVqzMbh8sWpfveVXoiB9eTDJUHyEtXEz2P2QkNQGut0zkWYn9aOFYvAvwpd5ruaoM2nd4PGn49/7uc7611QWTP9dk0x3s6SPvKbkfTdyIAWvcwWZH35I72DEvXH2ijOlzgbUmYywCrF6jq1667B7hnoGBdzetvs4OH8ZVnLCSMOLQR29hJejO6zCuIyd8iw2mHlqBEEF2AUaSFGom3cOJqNDWeL52Yt9Yfcboqq00T8dH+SvfDUqk/YAyNC4YCMaKC7p6+KKMAkgsSWT+Oz7QwjelQjSw4LxV7FuRuFeqUaKppD/lynY6D0FCQ/VZfn0/XeLAJC+HiYaCkgS
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH8PR11MB8039.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(23010399003)(376014)(366016)(18002099003)(22082099003)(10067099003)(261022105027099003)(261021121427099003)(261021123027099003)(261102123227099003)(261026140227099003)(261028144727099003)(261026121527099003)(261102130727099003)(261009223027099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?L1dvN0RyT2VSZDBTSnZMdFVDckswR2xsS0FhRklhN1hYUlN6Q3NpeGgzbTkx?=
- =?utf-8?B?TXRjalNKdFdCbkgzSE43azFpU2p1aGdyNVI1bytUSGJCSmF1MTh4TzN4aTNv?=
- =?utf-8?B?NzhRYitVdnlrT01HUStSMDVMd21pdEtsa3dDZC9HS0pJVjduNm51L1JTSldy?=
- =?utf-8?B?MEtPeDZ2ZXVwU3NXTTFWYmNBS0JQclVTbEJOZHpHQnJGOUw5b0Jrd2pqMDZ6?=
- =?utf-8?B?NFZBeGxsWmtvYk9DbjVMVC9jSXRqWEpvUkFDejBoQkRUdmpkMTBjd08xd2xx?=
- =?utf-8?B?b3dkTkRTeGdXUmNHbXBjZXp4ekdMbUFqb09KWlI1dmhrQ24xV0dhVDBPbDRD?=
- =?utf-8?B?YXN2bWdwMk5JUkYxVlkzMHBLODJiK1EwU0h0dzRBL2tMRjcwNkVDVFdFenUr?=
- =?utf-8?B?M1ltOEoycm1hTDlXR0p3Y29KU2g2eGN4VlEvRWYwUHB5cmwrL29vcFM3RjVH?=
- =?utf-8?B?SnRrMDRwTFFVazVXV0xHR1RpZU1ETzIvVFlFTXJyamlyTGIyRXAzRzNNRmcx?=
- =?utf-8?B?MUJMcEVFeW0zTzdRV2k3UmVlQ28vTTVMc0dWZ2RFb2h2Y3ZIQ3ZXOHVubnEz?=
- =?utf-8?B?dEtUcS9ZY1dvRmI4NGNJRWRQUGdZbE8zbHZyamJTajF5M25iOGUzSTVGc2JU?=
- =?utf-8?B?QmttdVV6YW9xN0RBT25OMVVqdC9ITEkwTW5lU3FwcmZYRi8yMXFzeWdNTFlz?=
- =?utf-8?B?WGhoZDV0V21rQWEzTVI4cGhER3FUZ2dWVW1iUzZTdjBKc2ovWW8vRXFMYzgz?=
- =?utf-8?B?dGlPWGQxSG1oMDBoeVlKYk5Fa0RlK1IyS0Z6YXJid01CaDlMdzZ5Zzh6aWpY?=
- =?utf-8?B?d09zMjRHSGxqSkdicmh2TmJiUkFVeG5TUjFnNitZZTZYY2xNT3phQytCamcw?=
- =?utf-8?B?cWJOdzBtalNYdWFCdTRDcDhmVzB1R01rZ3lyUDU1Y2lXbTNXRjdkd0c2dnJO?=
- =?utf-8?B?US9EVWtIU0xjRkl3b0dzM0IyazVaN25Vcjh6WmxrdFpKekllWUVrWHozQUty?=
- =?utf-8?B?eVlKSXJSMDhpNlQ0c3VITzREVVE2TUFYSVBqWGcrd1pCNGg0cFhlaytpb0cw?=
- =?utf-8?B?TGMwb3ZqWUR0STRoQ1NhNUJBZ0FOcmttckdsQWxxY29uYXpuMWRCYW9KVnZE?=
- =?utf-8?B?YzV2TUFOMmhDUjlRQVdlbG9NSWY5djl6MHpFWW8vb0FsaUs0djFkWGZWYU1K?=
- =?utf-8?B?UFBKNWVuYm9PZVZDR3lMQWJBblFObXRpMzI3bk9BWThuMHVWRkwyWUtkbEZW?=
- =?utf-8?B?bVV0b1VDZ1F4OGx5cFF3eTlIZDdaL0t2aW55Ulk0alBFSVhLeVZEUGtpSjJh?=
- =?utf-8?B?QU8rTldCeGgyd29rM2VNSjMxTUJSTlFPcmRWVndhQVpvc1NzWnd3alc1Lzds?=
- =?utf-8?B?R01uTWt0eUkva3MrR0tmMjdsYU5yVWRPWXd1RzdNV3ZRQmI4UjFtRU5DTjBW?=
- =?utf-8?B?ZEcwY0hiT25uOVNOWDNmM3A3YnBFK0xqNHByWUlhM0x2a1ZjV244UnQzRkM5?=
- =?utf-8?B?dE9IQVI3M1dMcDc1MzZyQ1lUb1FOTkVsZ0VSKytIL29GTkpONkxNckFqSzBn?=
- =?utf-8?B?NUZUUVdoU1hlL3JLUkYzZ0hDclF3QlQ3cVNEeVFCZ0NTK29ISmwrOXlKenph?=
- =?utf-8?B?YTA2VTRtNGt1Y2tWQk1nSFFpYmt0WktZd3VQZTdsdGhTY0NJbUVpalZCY3JC?=
- =?utf-8?B?WUVTditRRk9NbTlXYnpKdzdYZjFMcWdwWTJrWW5jWkllSzZ2RkpCdEpJeC8v?=
- =?utf-8?B?L0tIa3QvL0JLc2p2ajRiRTg5TFp3ZjY3UUtnS3Q4K2duRDJNNmZKeEtoWmhI?=
- =?utf-8?B?OSsxTzJNRVNhYjA3SmU4NGU2VnFvNzJGR0dFUVJBSllocytKQkNXeVZZck1U?=
- =?utf-8?B?a1dXS2ZMdGl1Q05uaFVhcmtlVDJBbzN1bTZsNlFOMTlLTjdsT21PNy9BQVJo?=
- =?utf-8?B?S1h4bUEvVkVnU0RDOWVuVVFjelg3dFlDeCsva1k5MlFUL3c4T2IyYnpyMWZN?=
- =?utf-8?B?cGFWcFlMa1dIU2VIR0xjRjFoUnVlRnlUakgvV2FFMDVHbkI3RDZnVjl6NEhC?=
- =?utf-8?B?dWY2NmhJZUovQkN3TC9CWUx5VlF3eEhyWXRLblROdGNkd21hTG9rSzBTWUFk?=
- =?utf-8?B?dllmZEg0TXZhV2FDVFVncVJpMzZacStyNlVVSHhTVW80NHp3L3JyeEJBOG0x?=
- =?utf-8?B?Ukl5M0syWmlWY1Z0dWtvZTM4Tmd3Q0NzeXR2RkNudUtsS1o0RUExQWVtTkZW?=
- =?utf-8?B?MWtDZjNWcklwenEyRXQrS3ZoQ2R4N1krOUYvTFpsYXlhWWVFLzNGUGFyNmVS?=
- =?utf-8?B?TVFMTmhyTnlqVWsrOW4wQThvdjRLT3V3T1g4VlRSaU13UFJ4UGpIUTZmSjNs?=
- =?utf-8?Q?T7ohRa798izN/Zfs=3D?=
-X-Exchange-RoutingPolicyChecked: mBNiySOPrn8LgTKps/OENsZ0iAeyqpcqwCm9naKc4TJltzZCgmQRbYadNV34bHBVN1rjFeqLRrF4qFOO9Xo/SpnaGLQGmKaL9Iv/bsto3JXvaTej66cKQzt97vOrE5JDB1iKfj+b/MaTfwZT+I7QBVk+9EdHff9lP82zYldPn4RKlR5MxBi5xvMtCUoWRVvN7HGAIp1D3C+7I12b6p4TKdk7DVUrh1jlXTjVogI6KNhnEWYmb6woXMNWCRm5nQxs4XBg4xK5RNvTKqdQmvskquOU2mEDN1/p88L3cBs3Kd1G6Z3FOIiTCvxfsjqtxFMEkS37YK4jbd3h0UW90/SeUg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6952c852-0859-481e-be2b-08df5b734c8f
-X-MS-Exchange-CrossTenant-AuthSource: PH8PR11MB8039.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 12:51:27.5365
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: CHvvQ837+b1hUzRKTA/4amA1G8of1CEnVV78XFJTSvLjkWiOlt3XNoar4e3FqIuj1kHtrEbemwPH05XLmEPgsi93oqVMMTeAlDWw/glIgb8=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSWPR11MB9713
-X-OriginatorOrg: intel.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] media: qcom: camss: Do not use legacy CSIPHY mode without
+ hw_ops
+To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org
+References: <20261216-tpg-fix-v1-1-d0b028d7b839@oss.qualcomm.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <20261216-tpg-fix-v1-1-d0b028d7b839@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-mhonap@nvidia.com <mhonap@nvidia.com> wrote on pon [2026-gru-14 00:25:48 +0530]:
-> From: Manish Honap <mhonap@nvidia.com>
+On 16/12/2026 08:47, Wenmeng Liu wrote:
+> When no endpoint is found, e.g. when only the TPG is used,
+> camss_detect_legacy_phy() selects the legacy CSIPHY mode whenever
+> CSIPHY resources are provided. On platforms whose CSIPHY resources
+> have no legacy hw_ops, msm_csiphy_subdev_init_legacy() then
+> dereferences the NULL hw_ops.
 > 
-> vfio-pci does not let the user access one range of a BAR, the MSI-X
-> table. vfio-cxl needs the same for the HDM decoder registers of a CXL
-> device, and Piotr's xe RFC [1] for ranges of an xe BAR. Alex asked for
-> one generic interface [2]. This series adds it, with the MSI-X table as
-> its first user.
+> Only allow the legacy mode when the CSIPHY resources provide hw_ops.
+> 
+> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+> ---
+>   drivers/media/platform/qcom/camss/camss.c | 5 +++--
+>   1 file changed, 3 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
+> index 189f4bada15a0c0ae49ce2b39b10268369e1c824..e767be52d5057dcb66684586439d6faddaa72fa0 100644
+> --- a/drivers/media/platform/qcom/camss/camss.c
+> +++ b/drivers/media/platform/qcom/camss/camss.c
+> @@ -5369,8 +5369,9 @@ static void camss_detect_legacy_phy(struct camss *camss)
+>   	struct device_node *remote;
+>   	struct device_node *ep;
+>   
+> -	/* Legacy CSIPHY description implies the provided CSIPHY resources */
+> -	camss->legacy_phy = !!camss->res->csiphy_res;
+> +	/* Legacy CSIPHY mode needs CSIPHY resources with hw_ops */
+> +	camss->legacy_phy = camss->res->csiphy_res &&
+> +			    camss->res->csiphy_res[0].csiphy.hw_ops;
+>   	if (!camss->legacy_phy)
+>   		goto done;
+>   
+> 
+> ---
+> base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
+> change-id: 20261216-tpg-fix-b1869aaafb25
+> 
+> Best regards,
 
-Thanks for splitting this out. It works as a base for xe, and I'm
-moving my xe changes on top of it.
+I'll add the appropriate Fixes:
 
-> 
-> Patches 1 and 2 release what vfio_pci_core_init_dev() set up on two
-> error paths, which patch 8 needs. Patches 3 and 4 fix the two bugs
-> Sashiko found in v1.
-> 
-> Patches 5 to 7 turn the excluded window of vfio_pci_core_do_io_rw()
-> into a sorted list of ranges, each excluded from read, write or both.
-> No functional change.
-> 
-> Patch 8 adds a list for each standard BAR, fixed while the device is
-> registered, and puts the MSI-X table on it. The table location is read
-> once, at init, instead of at each open.
-> 
-> Patch 9 refuses ioeventfds over write-excluded ranges, in place of the
-> MSI-X test.
-> 
-> The vfio-cxl series adds the HDM decoder registers, and the mmap and
-> dma-buf exclusion with them.
-> 
-
-For xe, the read/write trap alone isn't enough, since QEMU mmaps the
-BAR and the guest then never goes through vfio_pci_bar_rw().
-
-I have patches on top of this series that:
- - add a VFIO_PCI_EXCLUDE_MMAP flag: the pages holding such a range are
-   left out of the sparse mmap capability, and an mmap or dma-buf
-   covering them is refused,
- - export vfio_pci_core_add_excluded_range(),
- - use it in xe-vfio-pci.
-
-A separate flag keeps the MSI-X table mmappable as it is today, while
-xe can use READ | WRITE | MMAP, and vfio-cxl e.g. WRITE | MMAP.
-
-I'll post them once this series is in, unless you'd rather carry the
-mmap/dma-buf part in vfio-cxl. In that case, let's agree on the flag,
-so both users can share it.
-
-Thanks
-Piotr
-
-> Changes since v2 [3]:
-> - 1/9, 2/9:
->   - Fixes tags dropped
->   - Reviewed-by added; the messages name the later users of the error
->     paths (Yishai, Jonathan).
-> - 3/9:
->   - simpler fix (Alex).
-> - 4/9:
->   - The message gives the alignment rule of vfio_pci_core_do_io_rw()
->     and the one-dword limit of an I/O Request (Richard).
-> - 7/9:
->   - size_t loop variable
->   - the loop runs under a NULL check of the list instead of after an
->     early return (Jonathan)
->   - the MSI-X block moves into the non-ROM branch, so patch 8 only
->     replaces it (Alex).
-> - 8/9:
->   - the message says why the ROM BAR keeps its list on the stack
->   - kernel-doc wording
->   - the registration helpers instead of refcount_read()
->   - u8 bar
->   - a comment on the clip of the table (Alex, Sashiko)
->   - the insertion point in its own variable
->   - the message says that a config read returning all ones also fails
->     the init (Richard).
->   - Blank line before the trailers (Jonathan).
->   - Patch order unchanged: Alex asked to keep the steps from v1 [4].
-> 
-> Changes since v1 [5]:
-> - Patches 1 to 7 reworked after review, with Fixes tags added.
-> - Patch 8 reads the MSI-X table location once, at init, and a config
->   read error fails the init with -EIO; patch 9 removes msix_offset and
->   msix_size. A range added after registration gets -EBUSY.
-> 
-> Testing:
->  - Tested with a passthrough ubuntu guest on VR-NVL72 system with
->    running CUDA/UVM workloads in guest.
-> 
-> [1] https://lore.kernel.org/all/20261105153738.1938345-1-piotr.piorkowski@intel.com/
-> [2] https://lore.kernel.org/all/20261105085032.679881ff@shazbot.org/
-> [3] https://lore.kernel.org/all/20261206123843.1727988-1-mhonap@nvidia.com/
-> [4] https://lore.kernel.org/all/20261211165312.4db7b52b@shazbot.org/
-> [5] https://lore.kernel.org/all/20261202093250.1683744-1-mhonap@nvidia.com/
-> 
-> Manish Honap (9):
->   vfio/virtio: Release vfio-pci-core state when legacy I/O setup fails
->   vfio/pci: Destroy the mutexes when vfio_pci_core_init_dev() fails
->   vfio/nvgrace-gpu: Return 0 for a successful resmem access
->   vfio/pci: Refuse ioeventfds at an unaligned BAR offset
->   vfio/pci: Pass the excluded range of vfio_pci_core_do_io_rw() as a
->     range
->   vfio/pci: Split the contiguous access out of vfio_pci_core_do_io_rw()
->   vfio/pci: Take a list of excluded ranges in vfio_pci_core_do_io_rw()
->   vfio/pci: Add per-BAR excluded ranges and put the MSI-X table on them
->   vfio/pci: Refuse ioeventfds over write-excluded ranges
-> 
->  drivers/vfio/pci/nvgrace-gpu/main.c |   8 +-
->  drivers/vfio/pci/vfio_pci_core.c    | 151 +++++++++++++++++++++++---
->  drivers/vfio/pci/vfio_pci_rdwr.c    | 163 +++++++++++++++++++---------
->  drivers/vfio/pci/virtio/main.c      |   6 +-
->  include/linux/vfio_pci_core.h       |  18 ++-
->  5 files changed, 269 insertions(+), 77 deletions(-)
-> 
-> 
-> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-> -- 
-> 2.53.0
-> 
-
--- 
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
