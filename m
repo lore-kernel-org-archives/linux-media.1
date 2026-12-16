@@ -1,124 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.244.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797455125;
-	b=ZtPe7gBVG/A+QG3KR2oK0YLZHPUDVb+VSz78IycuZVxLFUZyjqiungsCb5lU/VTF2Y9G
-	 p99XKdx5V7ezySKwWTPJHTwMlpt6Xm0Z4Rk+PbKzTJvjeT+x7zbfcgtEWnbr3iAXA+sDe
-	 TrW4mAwe/BIcI8sV6KC/RIt15MMupdut8ZFdwlLI56dmdUJPFLjiBpHIftqTg9swvUM/j
-	 bbcDt1GB1zw7MI8mcPx1Bk5iHs61knBvLtlRZxCxAO/fB7qLgIN07ENU8nhNKOFwiG5tg
-	 gjOfwZgX471imVP/ImvJhm3BpE4rRaS5h2COVMBHKLKaAMquGeYmBscItbt3S6D1uuA==
+	t=1797456289;
+	b=qH5mUN3EMW88dVZ1ux7RQQwtIpiUToJ0jT92Bz8XTJa28eJJnk7ECvEGnYexgsZwxbpu
+	 g9h3DTmhhWGDe1leKTCLsml8YojoOjlnNvSDawALio5d6G5NY0V5FtYDjFgfTlhu+n2r3
+	 P2AOIqeP44Ta3RhRJe0Pi07q1UQqJF+n5vBiA8gs3spOjLPQYxV4BCiLXxMAdvCEkuGNZ
+	 Fm86uYZJtNIxJwgfJEECGssb+Nwo7JaZ06WqKf4Tm4HwNEO6O8239R1wKcwKeqAlDAJMR
+	 vqgwVfjqLILH657Jh4hVNtXcFCJusfpKes03QGAkR8SFeFJwUcKfP3inIRYg6NeYqeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797455125;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=FWM8G+qoV2bgHMt7MnIrYECdSttMk+zsTzzgp1t4Sh4=;
-	b=IU9VTHAMlUGQYJ4F+r/aSsbDTo6Yo5feAkGG3uCugAZRCfnJfMwN+h4knGqLmpfIeBLA
-	 paUxRfP10tSbGLWm75YuX3bntCBSeHZbQP6xiAqF/HZYqe+zGaeKyUbU2B6nkfxXCdwdP
-	 hxvjDPomn48vU2rd87+uFGKb5d8G24NuGwICg7dJU9mxAlURTvkRgP6sqZIOJFDr3757M
-	 Xju5Rc1Yq98uEN/UcjQXb9sGuaA4AZJsVNFJMj8l4XgHTaCOYhhbQjJLS6FLT1FIHcmaZ
-	 FV61FdUuZOPmXlgCR8zrBw/w94SWKL66DwtsICsZYvAfmeBIudLJdY9QM5/Ra1mpPIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797456289;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zt0RjGpR25llrxp+wBHskbw2GbhPgySE9FmssfrotUg=;
+	b=VdHsyXEYRH8gDaSJmi24d4o0EZGMDNw5w2l3gtjs6ktBeS83FsUouEbClr4wxLOwyhDR
+	 rxr5lv98S66dMnTMWPLplqQER57D+B9yCbUPidnrWb32k/Dw5d9pdO1qLCivM9DgHGWwv
+	 EMRrwEv2mFfCb+KGku1JYr9/1r4SI2SS6fxcl5ZG8JEeyaocf2td/RwlgxSXMmU1+QJL5
+	 zKg0vJzlqtjEYvnQm6OnikRuvNG29dTCvIoSA2vu86aHA14cYf1z8bDPehE8HMhxiP87+
+	 BCfjR5GT1OhuTFaPWabFXmK6fQ0cmarhgOSjTz4IN+hyBRnL5jMQB3y47YLgUhi4+ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=iSJMsgWS;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=D8kdis1g;
-	arc=none smtp.remote-ip=202.12.124.150
-Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=g2ZJlkX9;
+	arc=none smtp.remote-ip=106.10.244.83
+Received: from sonic309-20.consmr.mail.sg3.yahoo.com (sonic309-20.consmr.mail.sg3.yahoo.com [106.10.244.83])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C139C606D9CD
-	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 21:05:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C139C606D9CD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05D67606A322
+	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 21:24:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05D67606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=iSJMsgWS;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=D8kdis1g
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.stl.internal (Postfix) with ESMTP id 449691D0013D
-	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 16:05:24 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 16:05:24 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797455122;
-	 x=1797541522; bh=FWM8G+qoV2bgHMt7MnIrYECdSttMk+zsTzzgp1t4Sh4=; b=
-	iSJMsgWSRgBxVoAjytQfT0zizjFN1sjLmmsH/1QsMjDAKhVUjpweOt70ukbtZzCc
-	gXSnU0rXKfk/uw4TrLH4Rj1YydTSepag3JnBOdNKzQw2LYjkh2MgqM06BXATWVGl
-	099ocWAcqK6UZRSCTOJABhF3ooPCKNEjoUG6nwwG81uAU5sFOUtIxn0qrerA/91a
-	v7ZKUq5H09w8Abjr7TUach3kjLWV8irpeTsKiBvSzOSyFrSp1iI7DutrvB61Z4Sy
-	Rstu+9PvnyiDQF/mJ4vZ/NJpv2xHFkhGsyHLEuYTCSryfgJhedkXDTy1UeLMzsed
-	XPACQHjlQyanP6PrBa7Lqg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797455122; x=
-	1797541522; bh=FWM8G+qoV2bgHMt7MnIrYECdSttMk+zsTzzgp1t4Sh4=; b=D
-	8kdis1gwUuzvnUUviXbg/JfuEud7rnw0+RiotDI6uR5w0CoWGxOhA2hQycd/6L7e
-	idFFkDL26EnV+nvowuthEhLs3y3VolbXb6/umAFr2DIxk636264+Ew5EbHeAmWr0
-	K3rkhhkBl8PGBT0nDerFD3tTU9l+jxNlifbMi1H5ASp0bvGMSW+xCyP5IFQ21D/H
-	XmjLWQVaAPafD4LyU9hkHmyUrNZ8uff++JNCuuuf6vI/3r3YV6icAwXn+N5BEs1G
-	YsRPwv/Cmxfoneoofn+8QRtzvXgtglGuKMZsOxQeftrVMLlD4t76GGQltIy0Mu8u
-	OoZXUGrCKw7N4a0TTOhmg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797455122; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+;
-	rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm3:rsa-sha256:DT36/mEfnRyDYct/Y+KmS3dxGwr2aaOlFjGgvgHczXtx11G
-	hiJj4j+K65UbIWS4lulMhK74OrD7Wdlkemz/WvHynIe2am5jN8XWICUpopCozCK9
-	p9jf4YF39njpWVWmwF9KIbdabZZq5n7hoO9gtK3pCcLdL9h/5YqfRtHiZAvdIqPA
-	lSdK2DOG62O5XCBxc770aSmlOdFcgEieCaOKKUaC25LRqaNx7ShSy9yHSdZEj3Ax
-	5DnALBeZqs6bWXH1XMQpJT0FP5mFq9yul7fHmCZtUzrBbRrHx51G/70Af68U0cFa
-	bUAzIUDnlW3Ypg1U8yuvJRwXGtmScTr+QnwsKTw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:vETn8eDc6u3trYbV6iSQOAOAEEzjnSWLFWUAEbNlqoQ=:058ENYTRtJHO3SzNslC/cyelLaokFrGm4HKiItm2F2c=;
-X-ME-Sender: <xms:Ev0ia3tHMGHJYcvdi4kUxnX-ShJp-ghQnd2FSCMq9o-RK_af-Fkv7w>
-    <xme:Ev0ia1I91V7STmQtsQDbFUyDY1VWJv4Pvw19N-8-qOsbwJ3QzI_JKn5egis-StxZs
-    Xx91YOWL-mIZu8gIWLU_wrELUnAHdi1kcOUyi1t-r_gA8MfiX37ZSc>
-X-ME-Received: <xmr:Ev0ia-qqaBMSegGdvZsAhOzsKzSPLEHZwmadPydEXCmVpD78EaX2HQ1oPBaSkA>
-X-ME-Proxy-Cause: dmFkZTFykI1uaxAerTrBhFFVtOmNctFjFi9Yx67A6G0bh1raexOJ9TsE7IeCni2WXclg2a
-    H1s5fjUE42OYV253wgorxQAnT8mdmGavSvD7EnlUg+7qnJGfCPIAKaQXGDD5xZ36Lbs7bu
-    4WIIf3UnxSSFssM+4k+E8pBR/9ygSySToFjYjhxVKI3K3Vv9WW0+iFGXGZndbtf+zOMYOq
-    UcvmUkCuvY1mXkNSTWJN1bWorxCcyE8z1Kq+Dt6Y6P786sKD5Ie7/ZHa/ZbeBKgljTq9Dz
-    FNJZjachPoVHbl14ADu1eQTrb0IQGkrPYeB+pGxTXQkpMxe32bLPRSMPe6MgKgqpR4xaVO
-    y+Pyvr9WkFh+/9Lhg1L0n0OJZlt0lI352wBkae13/zqvzKZ7GiG2smdLBe3d1b/k4BA+PV
-    670m1qBRRJc/4b4rkmqHXTJOUIH7WaiRYUJiTnrZXyZpLSDfyEfiShUN71ShsOGYz2jHis
-    4dvqh3OF7C74a2+HOcHN06/LrQ9qDUVt4QD1MnYBehnj7z5c7MTqKK9VMZ6moTZSE7YOK7
-    Q6ApMdl8gkVAoN7SD6tQLJGd24ZlmqYKYLKykPwMmPUX0BUfoU56cs2oHbnr+DTcncF1ZG
-    4P2IWJPKvri03FusnIKN4yL+iZUPorRPKYrF5l6WCgDh+lQj45cn3bYb0COQ
-X-ME-Proxy: <xmx:Ev0iawX1nGYERe8Ld6AQMMrQL1ORMEcclA6n5gBzMzmmGNkm2lIiPw>
-    <xmx:Ev0ia70eCrPeiubQYKBCitvEZNBbGj00NtXjumraHVbPru6LDo0o5Q>
-    <xmx:Ev0ia_Qrqb_mMr9aFN667Cqswx4ri50XfDIDAFiIdmolfz5QRn-iAg>
-    <xmx:Ev0ia_R239QgprDZGKro6HbLGZQtCQSKHzmrlRjN1hDqhsz6f5df_g>
-    <xmx:Ev0ia9kwHFsdDtcWGJAdgfxoUvS_UOIzJzTHXmxFrUjOZ44KCGTA4X0z>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 16:05:21 -0500 (EST)
-Date: Wed, 16 Dec 2026 14:04:38 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: <mhonap@nvidia.com>
-Cc: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <piotr.piorkowski@intel.com>,
- <sumit.semwal@linaro.org>, <kvm@vger.kernel.org>,
- <virtualization@lists.linux.dev>, <linux-media@vger.kernel.org>,
- <dri-devel@lists.freedesktop.org>, <linaro-mm-sig@lists.linaro.org>,
- <linux-cxl@vger.kernel.org>, alex@shazbot.org
-Subject: Re: [PATCH v3 0/9] vfio/pci: Per-BAR excluded ranges
-Message-ID: <20261216140438.6ea20fc8@shazbot.org>
-In-Reply-To: <20261213185557.4160807-1-mhonap@nvidia.com>
-References: <20261213185557.4160807-1-mhonap@nvidia.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=g2ZJlkX9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797456287; bh=zt0RjGpR25llrxp+wBHskbw2GbhPgySE9FmssfrotUg=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=g2ZJlkX9zAWWnT3IWxqCn78VlGmh3BKP3tiF6wUaOZwrxscQYF7C7O6VKN6xduAygqRZzES5T9W
+ oy6RltcfpvEQRRxTsm2i13d8jRSRv2ViqLiGg9lAnU3lr/6B5ufL/17FhISZSZj9anVj2I+aFxJ3T
+ 3ktMassVTr5dAXPoFG9u5T3zpzQ/H0NSXkuLGOS5VSLgTnMBTliqxzi1CqhZI+JQCHlvpLM1NckCb
+ isMl5kcqSdo5b3VPqOWueU48xjEN7XIWnSVD4I8fDUgptcmKm/M+go1GoeVU4LXprSlaEK5NoAPv0
+ hMqvu6f4vdAmt2R9BiypmSiM+VkxQkI3oD7g==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797456287; bh=yHZXr5Wn1vZQry6tfsypBbT8HQlGzMcMqKKa5ZlA5oY=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=sVhEnnC8H6riJYsdNKgNBYtf8IH
+ YBfWFD9VT0P+JBEpjWsuAtRUPa/3DdZTN3PdF+mM8XOT8wogPqKwpEv49/fcM8v+djHdd3pZPF36g
+ 2KSlDYhB5vtNdzAQ2TQLH+sdBpBgis1XUxo+oFWrgSW6dOVmzyZOhCu8aCpaSyRMYY5JCit7XZNBB
+ Zj+ld30tnYEuAD8HEHY5NHvciBDR7y675wUhaejAVw+qthdBvYeolF8SioPUCbx+sR4SOnZOZMqx2
+ 3i5RFeQc5gHUTNTqfoD08J3X1/+n277HiM/VytPdxPDlEMIZBJklW/49gg2JwdwLgWH+yScQOyIdv
+ GoNaKQg==
+X-YMail-OSG: XRR0U3oVM1mXxTwpRAqM4I7QjkKFCxYNwb.nIY5Q9pxyp1cEhKh.hitjWrYHvvg
+ E5M3x_JCeo4.uJq0YETUr5vgFOeCmsujWyvd8ANcTiBgwxmT2B0_TZwI9bQN61iB1wd361QknRX4
+ DIo28MWXKNmhRt_rVOYpBRNpAinyFVlLgSOoTwifrHQW4hFHFIsQxtKR1ggOGsUPJmFOf7dmumrj
+ cnkWA_iwTqFq.z8QXvKEnq2iAnAql8xYTQ.5D3rvAgKGE0QaEYliOkj7ljBtEzHuhGMwyS05ZB.e
+ QRIWwYCgbsbf11_gsOOB0YS1rwMPZQSi6Cw5lrVskI4INwIYbsLT1ictTSbv9saGXQoDZdk4urcs
+ cqlIHfhoP4lrf3dqcVf2wYUdt30Y1FKXSX_ubAhS3mkM6FKKsPcH5BmTG_2UZAtBy7tm78RS0JRH
+ 6UA4X6ZMd6s47_m544686oaC0N3e9FJwj2Jwgf4NCciKBZvj1Do2DsbREqVKgbiN70Q92bwxM.Mv
+ i_D6D14SFSmtuH2X9zRz61WgFsOEdBBMOFsno.fxKNqUuq2Kzz88i7RuCh46LQOTc19YlvKiBIVJ
+ QQIB7VdpV.85CfYSIGIeKjHxtVz0QnISrfrN9nvt4Ky56dipEdiznP2filkBF_qiSbqBq1yo_nrK
+ 9kaNKPQtF1nTshdmjGNcetQ.MtWWveEVgmFeGOv05x4TEtKWBLUdfmPbG4lQmtqF5z49W6WCDSwg
+ 0D_z6l1AzLCB2iBlO565xNHBbF9scsfuvz00q4t2eCvYBgCljpxXvbOXT2Jg31HzQsza0WUcWmjO
+ HztMJx.W62xEL1t6eg0Nt1VUCtVcqdAJSpzJ3tLoIhxo9m25MAkwvZK3DS3X6u7jX3Mv4GXeGmpt
+ OtKn8avHHHi4QQywLLWuIqGdMUW5HC55XVBQQlVR892AEFoHJzbVIQtLweHhAgG92jeoBW2bvDKq
+ 0uN53fYIW2mqUzk36aFndv_p3uKcVvXY5yX0on1LZvJVpBo2BlOVjukQBSai6rDe2bYbFpsqbMK.
+ GUHZBRaEZyDhE7xv08SP4NjWDk3xk.VuMFDTjT96QRXVSuzUEUu8towfwZ4aiyzSis4mlyHHUX7C
+ mS1cu.gFPoCZmfm9Usq9TGLI8Cim.TN706Xi9fBAgTX_bQR8Kncl7yfql1hsg4DyWhXktzlVawqO
+ qXk1OBwwP0.HLjg.FPPX6Tu9X1gTigoqNgfImaSob1hrdzxS8DvMmjyz1.JqHpIsg84TSh6v1Rc9
+ NG1np9mERRmYVxbcGFALQEuiE2MSxIcfl5FUdaR7RQKCkx36mub6iHzw9dPMVQqhaFFBaB5ngktx
+ qzCQJGiRxjdyv7hBW6FvnDIDyX3kmFoA4EFDzI1Zh3VL6LwCvt4SNh.e_Dftj_m5YpVg6hmMK1Hn
+ yJaBdXafdfbxO6F6zDNeLGrx0mva7cuD72VhwLnTXua32vG07Ug0h7deCiJx4PX2c2QAfYS161fF
+ Fhgi6dPWXpKaJ8F9VvQfzenZjbi3ymt_21c.iAMBib1LdJrBNGTV9zXf3Nwh74PazruBjCsufFv0
+ CptQ0eGzf5BzSrI76Go8rU.RfFJqvLYu.Nar30z8KtfoDG09VaQWpHQk.DlCMQYfen9vHGN44VIL
+ _Mz0YZK.vPbCgY7n_sUihfvPKyECjujWee2Tg2flcVOVT768lKx.ppOW80JjDh4RRnR38TMsbOnr
+ vCWg7sjTRFPGKmM.os_MQTAeY91KLwN3VDDtdizO.gygUf7jj6cAwRIu76e.jExj0BWALeWh2JKj
+ cprO.5ItyicanmUTwpQwGkcmtrzQT.8EPmvfX9SCj2LmPQZN7p_qJGXGT75E.z28GI5rrf_WkDwr
+ 3QtMxsVVOM6SMEj.R0ImIqzf_mxKeOl0PpzeXY6UIhOVHslbnUdFYRKRsL1OdoVDs.Inb0YBVzi.
+ 3iq_87hx.PzKqcRqE2lseTA9yzITvvlp6TlxxT9xjnlcT1EuPEg_2M5qBfu2KSIF7.IpsiIz84pT
+ uRnDpG_iSilROjwlojyHYjFQI3.fjoGWNatNxN2InYUOiWoK7FW7X.dc5k4iblDGg.OXr7tx2I7S
+ 4oIBejfMAcuJJPAwNDhhV61dEMZ61SBSD8y5.O_XiHaWdjiwKqEg5sKZu4_9.edLsw_2XziHwsDQ
+ 12LEmHTdob2s7Y8QYU64.f1qEeGEeC4mC.fRWRSXhMd7Wjn5cqysIE5iZIW6sxeobMzO3liapHwd
+ af1_lsytNxEihsmkoOBYr00YEfWp9uFVAdmdBQqt6b5OoMMQ-
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: 1b531782-8d63-4474-a6ee-63d81e1230d4
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic309.consmr.mail.sg3.yahoo.com with HTTP; Wed, 16 Dec 2026 21:24:47 +0000
+Received: by hermes--production-sg3-5ff9d6888d-46797 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 7cdcc81b353a0a1b955b1f93595bc5a8;
+          Wed, 16 Dec 2026 21:24:45 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: Akari Tsuyukusa <akkun11.open@gmail.com>
+Cc: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-leds@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 0/6] Add raw camera capture for the MediaTek MT6983
+Date: Thu, 17 Dec 2026 02:54:38 +0530
+Message-ID: <20261216212439.1175847-1-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CAKr_iV4fwV_4o3d1B6RKjAY8VKZ2TukDk26uFsVfpp=E_Mdkog@mail.gmail.com>
+References: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com> <CAKr_iV4fwV_4o3d1B6RKjAY8VKZ2TukDk26uFsVfpp=E_Mdkog@mail.gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -128,104 +120,33 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Mon, 14 Dec 2026 00:25:48 +0530
-<mhonap@nvidia.com> wrote:
+Hi Akari,
 
-> From: Manish Honap <mhonap@nvidia.com>
-> 
-> vfio-pci does not let the user access one range of a BAR, the MSI-X
-> table. vfio-cxl needs the same for the HDM decoder registers of a CXL
-> device, and Piotr's xe RFC [1] for ranges of an xe BAR. Alex asked for
-> one generic interface [2]. This series adds it, with the MSI-X table as
-> its first user.
-> 
-> Patches 1 and 2 release what vfio_pci_core_init_dev() set up on two
-> error paths, which patch 8 needs. Patches 3 and 4 fix the two bugs
-> Sashiko found in v1.
-> 
-> Patches 5 to 7 turn the excluded window of vfio_pci_core_do_io_rw()
-> into a sorted list of ranges, each excluded from read, write or both.
-> No functional change.
-> 
-> Patch 8 adds a list for each standard BAR, fixed while the device is
-> registered, and puts the MSI-X table on it. The table location is read
-> once, at init, instead of at each open.
-> 
-> Patch 9 refuses ioeventfds over write-excluded ranges, in place of the
-> MSI-X test.
-> 
-> The vfio-cxl series adds the HDM decoder registers, and the mmap and
-> dma-buf exclusion with them.
-> 
-> Changes since v2 [3]:
-> - 1/9, 2/9:
->   - Fixes tags dropped
->   - Reviewed-by added; the messages name the later users of the error
->     paths (Yishai, Jonathan).
-> - 3/9:
->   - simpler fix (Alex).
-> - 4/9:
->   - The message gives the alignment rule of vfio_pci_core_do_io_rw()
->     and the one-dword limit of an I/O Request (Richard).
-> - 7/9:
->   - size_t loop variable
->   - the loop runs under a NULL check of the list instead of after an
->     early return (Jonathan)
->   - the MSI-X block moves into the non-ROM branch, so patch 8 only
->     replaces it (Alex).
-> - 8/9:
->   - the message says why the ROM BAR keeps its list on the stack
->   - kernel-doc wording
->   - the registration helpers instead of refcount_read()
->   - u8 bar
->   - a comment on the clip of the table (Alex, Sashiko)
->   - the insertion point in its own variable
->   - the message says that a config read returning all ones also fails
->     the init (Richard).
->   - Blank line before the trailers (Jonathan).
->   - Patch order unchanged: Alex asked to keep the steps from v1 [4].
-> 
-> Changes since v1 [5]:
-> - Patches 1 to 7 reworked after review, with Fixes tags added.
-> - Patch 8 reads the MSI-X table location once, at init, and a config
->   read error fails the init with -EIO; patch 9 removes msix_offset and
->   msix_size. A range added after registration gets -EBUSY.
-> 
-> Testing:
->  - Tested with a passthrough ubuntu guest on VR-NVL72 system with
->    running CUDA/UVM workloads in guest.
-> 
-> [1] https://lore.kernel.org/all/20261105153738.1938345-1-piotr.piorkowski@intel.com/
-> [2] https://lore.kernel.org/all/20261105085032.679881ff@shazbot.org/
-> [3] https://lore.kernel.org/all/20261206123843.1727988-1-mhonap@nvidia.com/
-> [4] https://lore.kernel.org/all/20261211165312.4db7b52b@shazbot.org/
-> [5] https://lore.kernel.org/all/20261202093250.1683744-1-mhonap@nvidia.com/
-> 
-> Manish Honap (9):
->   vfio/virtio: Release vfio-pci-core state when legacy I/O setup fails
->   vfio/pci: Destroy the mutexes when vfio_pci_core_init_dev() fails
->   vfio/nvgrace-gpu: Return 0 for a successful resmem access
->   vfio/pci: Refuse ioeventfds at an unaligned BAR offset
->   vfio/pci: Pass the excluded range of vfio_pci_core_do_io_rw() as a
->     range
->   vfio/pci: Split the contiguous access out of vfio_pci_core_do_io_rw()
->   vfio/pci: Take a list of excluded ranges in vfio_pci_core_do_io_rw()
->   vfio/pci: Add per-BAR excluded ranges and put the MSI-X table on them
->   vfio/pci: Refuse ioeventfds over write-excluded ranges
-> 
->  drivers/vfio/pci/nvgrace-gpu/main.c |   8 +-
->  drivers/vfio/pci/vfio_pci_core.c    | 151 +++++++++++++++++++++++---
->  drivers/vfio/pci/vfio_pci_rdwr.c    | 163 +++++++++++++++++++---------
->  drivers/vfio/pci/virtio/main.c      |   6 +-
->  include/linux/vfio_pci_core.h       |  18 ++-
->  5 files changed, 269 insertions(+), 77 deletions(-)
-> 
-> 
-> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+On Wed, Dec 16, 2026 at 02:04:28AM +0900, Akari Tsuyukusa wrote:
+> There is already ongoing work for MediaTek SENINF and CAMSV support
+> (targeting ISP 3.0 / MT8365) [1].
+> Although MT6983 has newer ISP hardware, many parts of that series seem
+> useful.
+> Have you had a chance to look at it?
 
-Applied to vfio next branch for v7.5.  Thanks,
+I hadn't, thanks for the pointer. The MT6983 SENINF and CSI receiver
+registers are a different generation from the MT8365 ones, so I can't
+share the code, but I'll follow the same design in the next version:
+the CSI receiver as a PHY driver, SENINF as a V4L2 subdev between the
+sensor and CAMSV, and a v4l2-compliance report in the cover letter.
 
-Alex
+> Also, AW36515 and HI1336 patches are not related to MediaTek camsys
+> so they should be sent in different series.
+
+Agreed, they'll be separate series.
+
+> However, the recent volume
+> of patch submissions (not only yours) is exceeding the capacity of our
+> busy maintainers.
+
+Sorry for the spam. I won't send any of this before the new year.
+
+Thanks,
+Venkat
