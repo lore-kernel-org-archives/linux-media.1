@@ -1,77 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.103
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428668;
-	b=J0wuJLGaAKKt/uWF3+GWilH6Rva9LTFH6AYHDAkbMVuy825YIYgrPgtya4u1l6HiyOGN
-	 1ffgcK7P/3acLASSTPOb7ud3trCufB5f2lunbmt+Sv4zmIFmK/qVojUOkkx5C41nEIAdy
-	 TADKOXci+lm4Bglc3R0KfHy+AXlVGAInrhOQXIbj2CAvlzcVCXVbgHzz0P5IHGwRW6+lO
-	 dEFyNr9yne9fyDZ7iAG5ld39xu09bCyMzKtmyV5gYdDAsoYieCSS0+j/tnbhdiy+X/MXm
-	 CosBL+FJy/ddhTu4hDcd324t64eruLZnJQKRcFg/aEyJOGGpFjIdzYAmEDCJqjzDypQ==
+	t=1797428873;
+	b=LgGyenrpKazzsFWWdO+sbkNwdeoGr5tM4qeOu1V55NBvx/vqRM096QVB4mi0ZRs0axcT
+	 ZPyE3EITS2erQr8xNqxi49cTmqSEYowJ9jye3kx4bKh10lm+wou4ZhaTvLlmQ0NF2D/7w
+	 JVISkDuRppTvvvaR2sHrsKY9tjaoKEzKSX6id98rYxvDpQBQCQucKidMlkQcrblsU+KeN
+	 BRBijliZzJWo/U5ZgfXRryXqEoFGTny/5Av0BgEeKTtCon9OBOOs1YERlycVNJj4Dmr4x
+	 yH7CdazBubNAgOJ57OmN7cl2VnY0vA87/RqbRS9XgKLcAVx50kx7xJ8JvEUGdelsZGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428668;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Date:X-OQ-MSGID;
-	bh=GBJ7QK8E0yjm6HJ3qB0CvWgOncxNe9dw6LZyfXke3Ek=;
-	b=zHFBGOFXFgBReTEK7WY5peoiFLKMCyAoS+e6k1MeKzIU5sew+gT8hJrqvsrkPencNA4V
-	 nfRQkmldCAlkEbkcuqf6qF2OG/6G0vqn+FR1bqfMLPsPdQtLqP5D2xGE5BzpiyHaEwoUN
-	 fqez+yO7gCB43IRXgA1V7pf4kTY49n98ME4ZwM97/gfHx8fxc4OahjwEwitVojylbx5e5
-	 FGGvgVzFGgu+Ta6mTxW3LZBFjQueYBiCsZWWcVdiyGz99g7VDKoSvl7Q8UkQeR7wrDoZ/
-	 cI0Fr0jgUoG5zjMqpD1ze8eu0Woj2AqNiPpBArFR1Kq/IiqUDcKWR/II3TyEplxVpIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428873;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3XoYdviDWzWdpBmTvM/Zy779qljCZm1AGT9bHIKbLJ0=;
+	b=PAjTXtyXjmtl9ggIVVrzi2G27fKuzWRrpIRP6aC3fVnj9fhpud9GqvZGgPTVTb1FiUC3
+	 nS3uR6GrYMvzj+s02w/skL6z11XHHpjVymCTxmrT1CXwPsH8f/TUf5GYJbXZak5RXBmSH
+	 rsGHyHZOVN3VntVDem+wX8PEQgj7BAIYuJC8BImIk8HtXUNkMur6nviF1E+OlPjte1Xp6
+	 uOZyxBeCSS+Y91y79cWfT6EG8Du7jwunNgtaIlkFX7veevKT2n4lCATbEcf0EdduhCjom
+	 E/MU5t+TWF9qVzBSzY/jhJkYFL1k/k8IIiqRS3Wy5iHrb39SE2I8u/e8hWcHI+U3dlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=TKdUVE27;
-	arc=none smtp.remote-ip=162.62.57.137
-Received: from out162-62-57-137.mail.qq.com (out162-62-57-137.mail.qq.com [162.62.57.137])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=ueypjkjrjzavleogg6ajw4yaj4.protonmail2 header.b=I5EkZEav;
+	arc=none smtp.remote-ip=79.135.106.103
+Received: from mail-106103.protonmail.ch (mail-106103.protonmail.ch [79.135.106.103])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 123D0606A31D;
-	Wed, 16 Dec 2026 13:44:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 123D0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36CA0606A31D
+	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 13:47:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36CA0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=TKdUVE27
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797428654; bh=GBJ7QK8E0yjm6HJ3qB0CvWgOncxNe9dw6LZyfXke3Ek=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=TKdUVE27yhHr11Ts1uAmnRORmnh8Wg3dfAo4lkhO8HAQ/kFzhmBOaS/j1vS+5ntQy
-	 l6sQWFs6aJ0sdVTbSGYFLOfR5lRSZLpzPKmFW7zm1ei9lZht3OxKFZCt0fmOBx8/sD
-	 3qiACTJIZ/UftSQfK9irSUANNUeXndEi+rzPJZKo=
-Received: from localhost ([120.253.195.162])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id B0B2BEBF; Wed, 16 Dec 2026 21:44:11 +0800
-X-QQ-mid: xmsmtpt1797428651twn7q43un
-Message-ID: <tencent_E4B2FE4A104D4E706AA85DD4954F6EAF5E06@qq.com>
-X-QQ-XMAILINFO: MuMd8wcAiX0q9/WQyOd9LTL7wpc0WjGANBiLrhMnO0XQ05XeVdypiCEPGC31HB
-	 tCp++Y+nX1TUqrinMy2hsqpwSudUSUibkRf7mO9XHz6SrH1+lFSBuo2lyG/gGHzQNzrsuJ905jH1
-	 AT1j1eYsojsQxdX0g1D/RsGnOuWMbSLbuAEscS5OqGWONMDvFcA24z3+iTCAk9cwrb+G+p1nTpNh
-	 tHtrQNFpGUlDOv1E33xYcyqfq6ULEaQghU4/zWkyNDvig1CseRcDOlSKMR7lDnrnBuazd5Xjrtl8
-	 N2EJZ8rGSyan9y0BHAmSEoiUEohNI6RJoPVAHHkwbT/mWmJ6rTQWAQepeYrkRhZkUJ9/cuTpYdnY
-	 PQQ4WStUy+sMB2nhN31iUbF7uBmNmhLDRVfUzoJefJ8hYTqOb2YhZHgJzr1VzD4ObehUmSv5PX8t
-	 4/JRPHhIkX+tXryan3Wqx737FKN9xKBPSAz7yxFdKE55d2/Ack2xpwgmONW1TB/idZoJspS3f5uu
-	 3O90p15PSD++qexO4BsqbN+t4gvtxXyYW+MrpfnhEqclMOr1id80iNENYykwas62LK3ohbKKSWS3
-	 fmh3fhSe24/aB69jnzVbRh53TNDu1YMX/cYDLpjInBXaDUrFJnnY6zU/Ot86sD6TZqHnM37auEvT
-	 6USy/xSKxaaG5l9+RY9ixO60aM0V8XmlAPqB/9x3BVlCf9KmsDaQSBk91gefFkzZhiXAqBIqG+n7
-	 NL4cAdxEOnSq4t7+ZmLwZYlCHVBrnOSLHSAb25zgIxvfznQ/mbdGT/rRl4KpQhcrpxVyKW3nj1m7
-	 Pt9rz48lq05fk7VuavjeR1sLIWqtdcADgGmNaK6N1BB6rAjTTMCMUnlDK3hnvzU5k79k3SM/Zf6r
-	 kHC3H36qzkex01UGkPrxjWAse81TVtfu/ZKjph95AhIMRmPi5Tzw/GfFj1XHCuSGZEdfS7K7j+iT
-	 XmkpSIRsbQMqGv7xxCTqwTD0vde9slT5drre+mkwDRnXJgSCpNzY6xvFV2ZyBKYZ6B52JV07INMn
-	 dEk2T4cSWQuw8GN5M3KoasB2PKl3klLOmwQ6eaCOFG3UBOMTGdHgFjCHmbpJwKOwNvvk75vQycUT
-	 +EogShpginhfwqDJV3Y4O2kOW4wifQNa3+WfpQ
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-From: Mingxuan Guo <gmx472@qq.com>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>,
-    Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Rob Herring <robh@kernel.org>,
-    Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-    Conor Dooley <conor+dt@kernel.org>,
-    devicetree@vger.kernel.org,
-    linux-media@vger.kernel.org,
-    linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] dt-bindings: media: i2c: dongwoon,dw9768: add Giantec GT9764
-In-Reply-To: <tencent_D9A0A9BF766957BDB9C77A8EFA5941993908@qq.com>
-References: <tencent_D9A0A9BF766957BDB9C77A8EFA5941993908@qq.com>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=ueypjkjrjzavleogg6ajw4yaj4.protonmail2 header.b=I5EkZEav
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=ueypjkjrjzavleogg6ajw4yaj4.protonmail2; t=1797428869;
+	x=1797688069; bh=3XoYdviDWzWdpBmTvM/Zy779qljCZm1AGT9bHIKbLJ0=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=I5EkZEavgld152RwXS4XIR5KCVW4drszd5iBeauWA6jUOx3Td6bNz4N2WA5+skLP8
+	 jt08RU1ZIoAknso1pkizUsYH4hqgXQHgw5hprHgZlpw8tJXGDVBe+KqIXnGlXYLxXW
+	 Gyirsu3rQSp0W93NjtUglKsLq5jqgPq/bCu+PEZHSd39kC8EMkPL3l4JJUc+3s8hH3
+	 UvlFgtg7QsB+hTrMPgCq2oI0odzSL9oZnZ/4IHZInpaMpSFrjD8kqJiBewXDgMBBKX
+	 PyozmD/LN8N9zbX3dRh8HDLG3bWbKPQ+EoWyvUBHROPdB8WbLS4xNt1b/afL0Q8x4P
+	 m8Jr+uwcD2ZTg==
+Date: Wed, 16 Dec 2026 13:47:45 +0000
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+From: Minwoo Choi <binast.c@proton.me>
+Cc: "linux-media@vger.kernel.org" <linux-media@vger.kernel.org>, Hans Verkuil <hverkuil@kernel.org>, =?utf-8?Q?Richard_R=C3=B6jfors?= <richard.rojfors@pelagicore.com>
+Subject: [PATCH] media: radio-timb: release I2C adapter after creating subdevices
+Message-ID: <BEbavEeAZLbIWUOhWg-shwNEwQB413YmG0-wPtN8ZJcs85dQv265TxRCp0B0EZcOm5lVALqtiA_gx26CVwKIt3prFN35iyX0ASSvFm3kFhQ=@proton.me>
+Feedback-ID: 240701770:user:proton
+X-Pm-Message-ID: 54e3458a1463d330319ab42e02be5e9f4b70c940
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -81,26 +61,69 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Wed, 16 Dec 2026 21:44:10 +0800
-X-OQ-MSGID: <295c93cedb455d769d17243d27d34eb6@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Sakari and Mauro,
+Each i2c_get_adapter() call in timbradio_probe() takes a device and
+module reference, but the driver never puts either of its two
+references. They remain held on both successful registration and
+probe failure.
 
-Could you please let me know if anything else is needed for this
-binding change?
+Get the adapter once, use it for both subdevice requests, and release
+it after those requests. Return an error if the adapter is absent
+instead of passing NULL to the I2C client creation code. A KUnit
+reproducer with an adapter and unbound tuner/DSP clients observes two
+extra adapter references before this change and none afterward.
 
-The Xiaomi Pad 6 Pro (liuqin) uses a GT9764 lens actuator. Following
-Conor's suggestion, v2 used "giantec,gt9769" as the fallback and
-dropped the driver change. In v3 I removed the redundant comments
-and included Krzysztof's Acked-by.
+OpenAI Codex assisted with source analysis, code and commit-message
+drafting, and KUnit test preparation. KUnit was run in QEMU.
 
-I also noticed a later proposal for the same part [1]. I'm happy
-to coordinate with Qianhui if that would help.
+Fixes: d44d1f3bfaef ("V4L/DVB: radio: Add radio-timb")
 
-Thanks,
-Mingxuan
+Signed-off-by: Minwoo Choi <binast.c@proton.me>
+---
+ drivers/media/radio/radio-timb.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-[1] https://lore.kernel.org/linux-media/20261027051048.213177-2-xiaqinghuan@mail.ustc.edu.cn/
+diff --git a/drivers/media/radio/radio-timb.c b/drivers/media/radio/radio-t=
+imb.c
+index 534bb40bbe41b538ba722239b4def100bf8c43f7..43d181ad41fcd6c4d1807d1343c=
+87a3f6b36f406 100644
+--- a/drivers/media/radio/radio-timb.c
++++ b/drivers/media/radio/radio-timb.c
+@@ -87,6 +87,7 @@ static const struct v4l2_file_operations timbradio_fops =
+=3D {
+ static int timbradio_probe(struct platform_device *pdev)
+ {
+ =09struct timb_radio_platform_data *pdata =3D pdev->dev.platform_data;
++=09struct i2c_adapter *adapter;
+ =09struct timbradio *tr;
+ =09int err;
+=20
+@@ -121,10 +122,17 @@ static int timbradio_probe(struct platform_device *pd=
+ev)
+=20
+ =09tr->video_dev.v4l2_dev =3D &tr->v4l2_dev;
+=20
++=09adapter =3D i2c_get_adapter(pdata->i2c_adapter);
++=09if (!adapter) {
++=09=09err =3D -ENODEV;
++=09=09goto err_video_req;
++=09}
++
+ =09tr->sd_tuner =3D v4l2_i2c_new_subdev_board(&tr->v4l2_dev,
+-=09=09i2c_get_adapter(pdata->i2c_adapter), pdata->tuner, NULL);
++=09=09adapter, pdata->tuner, NULL);
+ =09tr->sd_dsp =3D v4l2_i2c_new_subdev_board(&tr->v4l2_dev,
+-=09=09i2c_get_adapter(pdata->i2c_adapter), pdata->dsp, NULL);
++=09=09adapter, pdata->dsp, NULL);
++=09i2c_put_adapter(adapter);
+ =09if (tr->sd_tuner =3D=3D NULL || tr->sd_dsp =3D=3D NULL) {
+ =09=09err =3D -ENODEV;
+ =09=09goto err_video_req;
+
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+--=20
+2.54.0 (Apple Git-157)
+
 
