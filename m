@@ -1,50 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797391603;
-	b=tTB119GHuYXwrvCJ/eK5XA+AUOk6XII09L505TzIcu1izFtsE8iSnRxwqJ40Pz5NmRnd
-	 Lf+hUOD/ZCf21mFdJ/wGykVDTTLfK3i9ltYcima/6E0ySa4k+dx2Iq0jx9c5PvLofsSh4
-	 IYtkBE/CFxAqvuPh9zVhqGM779fxQRzEg3TfdlL0ptX34dZobDqvJdCqDUQjgZCJGFBXt
-	 KZtWlu7BUYFGK1sH+bH1DemQ7MtVcv8BETn/uE1G9RHEwtl1HHAEyUvsrNnJELklEetBg
-	 fCV8rkatMEB1JaHsI2iJxH5OcHtp/JvzOW1yuVoE40smefoSzJY7h6CaPLab3ISzuHQ==
+	t=1797393854;
+	b=wjM7M4fk0pOk2tPyyLI4ISO2jcgJAeyPKbiPNArKInsEOBEOCcQlco/Rdy8/AYqrRtMu
+	 NA3pbOO5xtQg+Of+Wqwa5LuopgNit8Lpa2oSxmpmvX7KyszO7IWaVMxdkSfNlZGtKbv4y
+	 zHOnDG+BgLf4HsIJE5ywvpAIaDBLCetv5Xn6tOIWsmQg8PHTMTnLP0k4fNKFOTRtTcQJD
+	 H7eTRGCtusA47OmTekmMK2QlvEKNfJCEleo9eScwM3XOCR8vv9o66WJ6xhQFQN4QztrBX
+	 4wr8Z067YjSbXuXJ+llBGH/wgJWyGERFsGDqxIpq6sv2h36PkDguyEj4WluNpVa5HYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797391603;
-	h=Received:DKIM-Signature:Received:Content-Type:Mime-Version:Subject:
-	 From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
-	 References:To:X-Mailer;
-	bh=oW+ZUjV03JGvOEROxBjvDjhIy3i+r5vwnWMwReUkw1o=;
-	b=KiXoVKIeFJiW0JLlQGrX6LzzDj0QJfAhWXbuhVaLu1k99dH+je3YG+LttXc/vt7ED85i
-	 UYsa1xooe3dM1BUqdYewhCxj8TyvBS6M6huaO82SfOmy8wIIcM2qfVHbrEXzWcGjF6wZH
-	 fv6ho1k2XTGbi4QBAOjdFjtTM8eo9Cfkzt6Ickezof5MhRlthfhzZhbiq0peTWiV6yTbx
-	 PeCo7AHfGdrSIyLozOwIZaMCfUFvZt09XzEbD6cop3dstEl16Hu9z9KqBO1XsdgUuFAcT
-	 1GxL6IdXBMv+vIGYsh/f0g/cj/TCKEfTmxbMSeM1RN8qg2iq9U6aTYNFvxKCL6AbHig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797393854;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=1HR/K1Mx4af8P1fZecKnprL5oRnlHJb4FtjKujle83o=;
+	b=0ta/cEzqGHzbPCZINdtNNzAJiEvOoFz3HQYVwrC0GF3iv1gG4yLYupKIRwIC/6Kt0fSR
+	 m4hWCj/oqd57VXexprHwHvMC0DoG3xfB4OakvrC/Qv1RrF9rKjObneqbTUjts1FzFqUxW
+	 8SkxP6Zmi2FkSzNNxrfG+qluju0F9fHCYfAFapW5qoFMSv08wwTSbnIBT85lmkPNAfcmo
+	 Uo9mJ2rWNNJG9BpFg6lwXWLkdGdXmjgq8xt8UN2AqiyvtA9R0Ac2vSAVtZIh34bzpk29H
+	 eI4Zx+3WEjvpKHmvrUq31XTAW2yKOiGtETw1coFAn7k4TQGilDuA23phd5aidkvyakg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aFBVhYdg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="O1xX/A7X";
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00E8B606A31D;
-	Wed, 16 Dec 2026 03:26:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0795A606A31D
+	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 04:04:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0795A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aFBVhYdg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1AE41F00936;
-	Wed, 16 Dec 2026 03:26:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797391602;
-	bh=oW+ZUjV03JGvOEROxBjvDjhIy3i+r5vwnWMwReUkw1o=;
-	h=Subject:From:In-Reply-To:Date:Cc:References:To;
-	b=aFBVhYdgTz3AhCiYtvmpRYewYSnUtQr5wfksq3js40iyu27NBXgN/7w+2bHMGOIlr
-	 qz0TaTL53v73S/AurjLwEPvuml6694UsdJPh4/eZBb/f9elzI+apYMH5disUmAfNFq
-	 oRF3q1M26dD7Yne4MpWDu7hCzWSlcmlTu1mrtyrffjx0zSVMpUZuHAOT6MWg5bHBWK
-	 ZSP2FmAmaGdX0vnB5O6Jywh/Gv8trrF9ZvGKs1XrYoCJwqZ/YaR6nWu2PuUbLL3547
-	 pAx4MFwM00cSxoVbxyL+VXuZj511GYMyAkmP1jbzbk5m4n5VEdL30mk3B7AgeX1YJT
-	 BDXp4IT5CGsfg==
-Received: from smtpclient.apple (localhost [127.0.0.1])
-	by Daniels-MacBook-Air-2.local (Postfix) with ESMTP id 950946A54854;
-	Wed, 16 Dec 2026 00:26:39 -0300 (-03)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O1xX/A7X
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797393855; x=1828929855;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=1HR/K1Mx4af8P1fZecKnprL5oRnlHJb4FtjKujle83o=;
+  b=O1xX/A7XodEVilU+FrjBWCop21gBM5oDNRDfs3f9l1ZgPmPhpIpGhPKn
+   o3YuxjamSSuTaZlrU2tDZfmnVUWIw7ch3g1czQWY6hheDV7D6sN+iBhJf
+   dEUF55KBbcglrMcfVvymOpje0OtYgxGB+75gZRuXZ1czskDI4dmmTmZhh
+   VjkWtOnT2xizeu7Hl9OXiTclUo2cHJ1IH8ovk4DMnNmnXBxA7x2LbULYX
+   34VG/nPzpYwsC+KOKlgsn8ei1UEKrGvyPQPMBLoiLq9S0sewVie/6tN1s
+   ltiyiX57fswYxKoM9nccUA2SFMnfgHvnGnMXft6XPLtt9UQ1U3e0Z1Jb1
+   g==;
+X-CSE-ConnectionGUID: HZx1P8w7TTy1B1qr32XVJA==
+X-CSE-MsgGUID: nM5K/j8fTVey01VH8TLhog==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6394154"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6394154"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 20:04:14 -0800
+X-CSE-ConnectionGUID: v4WEKP9wTeeWPjZTg2TEKA==
+X-CSE-MsgGUID: xGm98ZuDS+2dP2ofJXGctQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="19214508"
+Received: from pg12hl01tchew6.png.intel.com ([10.107.246.123])
+  by fmviesa013.fm.intel.com with ESMTP; 15 Dec 2026 20:04:11 -0800
+From: vunny.sodhi@intel.com
+To: demonsingur@gmail.com,
+	dumitru.ceclan@analog.com,
+	nuno.sa@analog.com
+Cc: kris.pan@intel.com,
+	linux-media@vger.kernel.org,
+	sakari.ailus@linux.intel.com,
+	andriy.shevchenko@intel.com,
+	chang.ching.yew@intel.com,
+	ong.hock.yu@intel.com,
+	vunny.sodhi@intel.com
+Subject: [PATCH v2 0/2] media: i2c: maxim-serdes: fix format and status handling
+Date: Wed, 16 Dec 2026 10:09:32 +0800
+Message-ID: <20261216020934.3000866-1-vunny.sodhi@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -53,29 +83,43 @@ List-Subscribe: <mailto:linux-media+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v4 7/7] drm/prime: drm_gem_prime_fd_to_handle() cleanup
-From: Daniel Almeida <daniel.almeida@kernel.org>
-In-Reply-To: <20261214201546.1569466-8-robin.clark@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 00:26:27 -0300
-Cc: dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
-	linux-arm-msm@vger.kernel.org,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	=?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	open list <linux-kernel@vger.kernel.org>,
-	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
-	"open list:DMA BUFFER SHARING FRAMEWORK:Keyword:bdma_(?:buf|fence|resv)b <linux-media"@vger.kernel.org (ope>),
-	"moderated list:DMA BUFFER SHARING  FRAMEWORK:Keyword:bdma_(?:buf|fence|resv)b <linaro-mm-sig"@lists.linaro.org (mod>)
-Content-Transfer-Encoding: 7bit
-Message-Id: <D7A1194D-E839-4746-83BE-9326EA18F5EE@kernel.org>
-References: <20261214201546.1569466-1-robin.clark@oss.qualcomm.com>
- <20261214201546.1569466-8-robin.clark@oss.qualcomm.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Reviewed-by: Daniel Almeida <daniel.almeida@kernel.org>
+From: "Sodhi, Vunny" <vunny.sodhi@intel.com>
+
+This series fixes two issues in the Maxim serializer/deserializer
+drivers:
+
+- Correct the MAX9296A video pipe status register offset.
+- Resolve V4L2_FIELD_ANY in set_fmt.
+
+Regarding MAX96714 not defining 0x1dc: it only has video pipe Y, which
+the driver describes with pipe_hw_ids = { 1 }. The register index is the
+hardware pipe ID, as for the other per-pipe registers (e.g.
+MAX9296A_RX50(p) = 0x50 + p). The MAX96714 data sheet lists VPRBS, with
+PATGEN_CLK_SRC as bit 7, at 0x1FC and does not define 0x21C, so with
+this patch its VPRBS access moves from 0x21c to 0x1fc.
+
+Changes in v2:
+- Patch 1: reference the public MAX9296A and MAX96714 data sheets
+  (title, document number, revision and sections) with Link tags,
+  describe the impact on MAX96714, and add a Fixes tag.
+- Patch 2: add Andy's Reviewed-by.
+
+v1: https://lore.kernel.org/linux-media/20261204033050.1188750-1-vunny.sodhi@intel.com/
+
+Khai Wen Ng (1):
+  media: i2c: max9296a: fix video pipe status register offset
+
+Sodhi, Vunny (1):
+  media: i2c: maxim-serdes: resolve V4L2_FIELD_ANY in set_fmt
+
+ drivers/media/i2c/maxim-serdes/max9296a.c | 2 +-
+ drivers/media/i2c/maxim-serdes/max_des.c  | 3 +++
+ drivers/media/i2c/maxim-serdes/max_ser.c  | 3 +++
+ 3 files changed, 7 insertions(+), 1 deletion(-)
+
+-- 
+2.43.0
+
