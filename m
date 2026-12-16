@@ -1,93 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452252;
-	b=Q9i+RijgZEC168aHwPHxeGRLquGcqjcOeaLudXRNusTIb924HuP0WAs+a5V74qVpWHw1
-	 5QNgjJS488czriDw2JdygNnNjRjc3CUg8+JEchhALAj3JKHOp+qjBS/STcqiYkprnwf4k
-	 NatszG975cuRzAuGRRzwhhRSnmip18KzucTNYZJAb0PLhft8YQj5XQIo/wjRVon1TwmAR
-	 egj2kR8AuSmDNjdslTw1M+UAzS4atydokRSP1QebRk3i1Af1Gw32Vk4eKMkygFL8c1lak
-	 trt4VC8dtRdxs64JhldTZw6dCjYruPcphYknK4q8FLutjCEd5lh/PXDR72N1tm5nGvg==
+	t=1797452249;
+	b=wVrmdQtTWi9HNCfItgYRMH2I+8XClLsytt+Nj09HVDDcrePCtxMVQ8XwRNgH1Whf+xQT
+	 a5KLrg02ea6uigCFO6ffsGYL4DnSAVOpOuGg53mlXQQ5EIaYynZ+/ti1lbEvBSzzTNERb
+	 Y+XHB720BFxdUiftS4Z4WCMi1W3oObLgjWPqiFSLYpytjb/mrvQecSBjIC3iAzD0/H/pf
+	 /rRpl/aJ0eqoVHcJX+apYGPWDtjgEu7cPTvkicgdSnPOle/P3TyxKrwJs7rVd0st0Coti
+	 /0rGZOjhjn9xImnuVeNF4OZpvnXC647IXj3PhdGWlyHwid+UQxSRAIgNBMx2vo3LL1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452252;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452249;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=TD+NjdtLY49jORq3zl2sTekfemi/D1uFiyv2OsJmvl8=;
-	b=ng7Ezu4+LlFXNP92+Dzzxp97FDV2ClKiRKqSCYfqlzu6iw55Pz59lJunoGs/nMguvzcD
-	 dnMJaTBWprUGprw+cFkUgrSOBmCQdRAI2ZRRN52eGGrUz2b3h760AYFm3r8xoFsyzfyn2
-	 1zxrzRgQgKm5UVi1gSIqeg2foruFHNCqohthlBrFmZ0SvbZyKkCaXOBM/lLHsIOtTQily
-	 DsC9cvyAvI6K34SVqdc2i8OBfBb71Wz4ecffeBikEskTYdpbRmRDLzJfT6KrwffS3z9FY
-	 yM2d+PV8WQx7Gp8PZi7BGTAWCvbimaM7h8/3CAx01gC/sOcPvioMy6pHZFK0+YwVEEg==
+	bh=sghDm/3GwmYbwnsmrI0VCxTGfvofbCvjdzicoLSw6Cg=;
+	b=DhwFRT87EGCapSuVYtiC++ubPGC7h9L/kyFszqyDbSFd1aQJhUm7E65Ky7dNMlPfVOLC
+	 Ho/v6EKp9Jx0GA1Ng3f7kedR4kI3rmV3dHdrl4aml4+i/8pO0CHoczV0cF6/cJrs3F2ek
+	 DPAAS2b/Lf00tzEpv/jdt1XGl9YfHJUC+Yqokv8VE0HCFvOXXqla4TNWwWKzv9aH8nL65
+	 kanj7RKT5sUKrnTOIZUjgew5aIVg91tCHTc6w0XRambnPhBMdFJTxvQFOv8/yU/AHlM02
+	 wjcOueBOvx1N8Iln1LuLrhM/MC5tdXNLeGvHuSFizxac9xCcgklQIrMZON196umw05g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=odB35jBE;
-	arc=none smtp.remote-ip=209.85.128.180
-Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xZ+m7pZ4;
+	arc=none smtp.remote-ip=209.85.128.169
+Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 050B360A2625
-	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 20:17:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 050B360A2625
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A36060A260B
+	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 20:17:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A36060A260B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=odB35jBE
-Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b360828905so24017347b3.2
-        for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 12:17:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xZ+m7pZ4
+Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b4c2da74c0so23643577b3.1
+        for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 12:17:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797452244; x=1798057044; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797452239; x=1798057039; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TD+NjdtLY49jORq3zl2sTekfemi/D1uFiyv2OsJmvl8=;
-        b=odB35jBEJ+eg6fTcKdNIn9/fMEhs/8fWnPhTQQkUnIj+gjz07LIhPeR/7JuLL6kl+e
-         oUlOScitQmFmGbGObXG14XtROpHThk4cUYN5LwRHN/on5qBC2gNPbG+emPHyv40AEBwp
-         uUZj0v27CQcWovb2RjTOfSO+LwyxFqX9n1U5kJ/0J1K+EBc/lD/c7I1EK3BiEAkdbMck
-         /lvAZ6pUBYRVFvq54VKrv7fwUk4SJ0sxZaydM1HIafRaZGFPZVA2/NZr/+/z7NsVJCyV
-         SOzmgbrqSCq7jMbBabSB9Zkv99kuRyuvTx0V9i/riOgKrnVXtX7LK89CVaBhHYqgHLGM
-         EL/g==
+        bh=sghDm/3GwmYbwnsmrI0VCxTGfvofbCvjdzicoLSw6Cg=;
+        b=xZ+m7pZ4VAcgpjzb70gYkq2GoCZLanrHg58DLGzQPOMfTAZviEn1AsoDxvaDwRnamz
+         enqoIYW8fEl5kuPw22NzKQWBtzFs6Bg2ChahM3ViPiI1X8e8GpHB2hKiGTrXmWqWh6b/
+         UZbq3B/tfVwlezMFS+ea8FOYiUbamTx7pjoZW3vTT3zJUa3KYnLRGIIFEqS1yUwRjEqS
+         28g9+Kz0hvnov5SDiZ0xCi4JPQwcm9Z7T395yztBHUel2ZyelHCTdIrJJu4nM+fzgpkN
+         PDOaNlxc8ztuwxPfoaHa6WwgMUImgYiJ8HE1mobbFP3ler/BmAt0M4BTXmbV4F2hrFpF
+         8wuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797452244; x=1798057044;
+        d=1e100.net; s=20260707; t=1797452239; x=1798057039;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=TD+NjdtLY49jORq3zl2sTekfemi/D1uFiyv2OsJmvl8=;
-        b=TzkcOrNrtPRRbheBN1x9330zdRZoOi6lnBTtQ//hLZlLT77RjSBmc3Q3gjsC26OG2Y
-         uQld5kONl9Ob/c7mFk5v89Mxc35Kx059Hzr7QZNOSbJqZMSLEQMpviBKcnBucepo1J4P
-         N8xdK0JuXaNNEdPms/EmSL0e5ogBi0+3kpF2BHYJA6Y4zBu6VeVgSiMiz/bt9fnhsvk1
-         T9HkDg0cFBSdV7S/NGTRo2/VCv1fECdK2vaeP/5im5RteuJIRF093zJM53q1PD1pQpfb
-         CrOXN5yLbN0v9SFfIvkUEQfKOGL1cAzEHPitGhdQhZF3zpeeWx0TCfoBkmPXPFKy4YLZ
-         DQGw==
-X-Forwarded-Encrypted: i=1; AL+hErF2OCFu/+Rspq/Rhvq4eVkPRX7ggb2NaPnHrY0zJUajVYpSvVR+3TXuYS+8S71Yi2aH2rlAwe+befZgUg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEMkaPhWAwQoqoAJpbchvbx7QqpLQWn2eVgnXENqNgphRSeAkDS
-	wspPf+xGu0QB/5rV51QR2IOIMLt4ZKk2sqTau7nN92FlCxSOyPoCC/Ke
-X-Gm-Gg: AZFdTZcGZpu7TC2A8EvWKh07+7AK9LuD82GG25F5SS+pm5YtZOiMAkdNLgpRF7uDDl+
-	v2t/kZr6RllWrF8w0fw4qCtjT3aQnguEJWj8+HDpJ9ZLz8bvTCxtyMJ92A7Qkb+fsZwk2FB9CPC
-	446KjtmhNHNWxuxgJ+rBuAmNbXlPbFxZnDkee8X7XK7lAGYzK/ZeTZgf1sujypRWAwV7KZ9TkM4
-	6IDeR5PPzjhwZn9UWgKpkPuQHcLFGYdZmBOo9mdrz0aq2B2nWGl6EnQqAZr80oycxEUslIdHfs7
-	Uhn88idc3q27mt1W95c30F3rH/yISdRD8+2MF/iYlkq5Cq0H5b8q6Sonsj4v55O4o+dn8Z/ii0D
-	oTqsO7FHmQcMQfadVO7q8Y9Ih6axGd+VgyASHDbNG+XZqZd3DZxlY2/16VdeFemPbaHFgil9IQE
-	LC85ENLNliafEdjEW9i3REhFKcrNj/+CRvgYVFAVBzPyVGTW/VPz/aGYWVvUMlbV5xgkQ5HyYTm
-	Xbqf5kINIl1w8CjOk7faPZm7PPMH1ETOfwHKWQKNpR+Li6d30I3q5ECwsX5Juat3yaUiWXkUiWr
-	gfeaPLaZD0gboynQl2zU/U08w9/2Do9ZLFKP0BoNJZWA1iQxideOL+VeW3CMPHEBHGYqmiirDx6
-	/RjtGtEqL9vk/Yr/Zmp/yEsQvdN9Md5QuDWwo8w3DF1zMd7cqgqRfQ6/Jl2hasU4=
-X-Received: by 2002:a05:690c:e1c9:20b0:8b7:59d0:cbb3 with SMTP id 00721157ae682-8b7bf22b762mr9411427b3.61.1797452244009;
-        Wed, 16 Dec 2026 12:17:24 -0800 (PST)
+        bh=sghDm/3GwmYbwnsmrI0VCxTGfvofbCvjdzicoLSw6Cg=;
+        b=bVFfcquTGDD9UjXf0OwU/sU7ifflEGSLHitBxDwcCYVezXLyolJTRqBoyM2t8d+gY1
+         wIa2MToSP3aUTu6LVeC213jDLaPcSofca9EpV5pPGymI4dzDm/nmvsZQrTut8auIUPc3
+         nYzJVIMHYQbtS/Av4DKc+didW2Z1CpZs9itWNJjEFM8M6k09xzlNUQWNFaUEON8bIzyM
+         GTGAFoCiPSwMVj11qdXidxijIu6DbPyViVw4ozFFUHNn4UN2/sWQFx3woZi0rhA4I3d7
+         hX2qS9xS3Rwl7dMuDDa2Fll9x5pTW05bCmMcnVL0HRSk6Kz5JnI7Q1XPzz2EVbw+4ME0
+         HN8w==
+X-Forwarded-Encrypted: i=1; AL+hErFSBmwr4xpndsO7fJ5X52O3aeUxzmBLPja/MWSJXvY9i1vvkKC6CwQMC7ZUQ0bOEjq2jvZC2KOuFpBruA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVuI7CN+GWbOg642YCDydXAggn8bQzkkh1HXaZIpo5JtTCjeHZ
+	zxNp/hZ2APhpUjYHpbHh99w5Ebk21Fhy8nYvSrDlmvxVA2Gdu9sU6FDq
+X-Gm-Gg: AZFdTZdmZieaQyvvxWRVDxzSnCGu5my2QybBVsRcNfItlPQvYWEnMP0sS27EEqrVVeD
+	MLrPSEtP8ZKriEckM2+y+g28KLppRbsS/1npw9gbHFdoI6GjXSdPnV86io589orZgcoBbEcfH5T
+	4psuJSPGpSEpWD5yt9wWKf5dlz90tWohK8R5Ik3JwAZJM5vEBFBsW0pmJs/j/FkvaNqZWVaEVzR
+	baq9xj0XhEz+sqUHsGtHzgxEefiNzbp7MVENUwhhxBtg6+TKDZdsDUNSg0fjX06Mh0X+Ywtmutd
+	6prmma15h5rXXDFKJ4Mdii9BGrvUL6S8JlAqOj8k515Qn18s1/LtfHJvVTiOvExH8rowmgP5aYu
+	ZsbryRrVyEp6odUEVXoc2+QJleUuCfDSbIFazFXuPdCOc+OGEVvbuv7kzMusi/iwXAxMhtFS1yV
+	41XGXLwjRzkTBzeVl6vbsKutldQrL6kMqeTYqB17CUusWNIxVz/OhW9lD8mgYsrJJ2N/zI8YaNO
+	AtXdb7x/SjX+lKNPsgs88TED6ctUg8FnLg9a4QMmhGD3EUINswrsueyFyP/OjjrnWB9rXBOYvAG
+	FWTuFIfOgg2g8REBdW4h8q6j3y+P+/UFOPgfl5hAUdi97lOAJ/7UqksloVy3fH7qPsSdzsctfD4
+	e6FnpuqqpZLr2qiW1nFtaHHtL8o2wjdXE8bgJ/9RHvT5+Lm6OFoHghPxoZVLhvGxw8vcKLq2rzT
+	jqm1QT/ZHt
+X-Received: by 2002:a05:690c:6812:b0:8b7:b238:8e9d with SMTP id 00721157ae682-8b7bf28cb81mr12101367b3.34.1797452238946;
+        Wed, 16 Dec 2026 12:17:18 -0800 (PST)
 Received: from localhost ([2600:1702:7a90:6f9f:66f3:d5d6:2d12:d460])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7c5bd9b1bsm10134107b3.43.2026.12.16.12.17.21
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8482551sm29329387b3.38.2026.12.16.12.17.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 12:17:21 -0800 (PST)
+        Wed, 16 Dec 2026 12:17:18 -0800 (PST)
 Received: from [10.0.0.45] (wg-ocga2026 [203.0.113.45])
 	by framework [203.0.113.13] (msmtpd) with ESMTP;
-	Wed, 16 Dec 2026 15:17:20 -0500
+	Wed, 16 Dec 2026 15:17:16 -0500
 From: Matt Turner <mattst88@gmail.com>
-Date: Wed, 16 Dec 2026 15:17:13 -0500
-Subject: [PATCH v7 6/8] drm/amdgpu: don't wait for the devcoredump worker
- at teardown
+Date: Wed, 16 Dec 2026 15:17:11 -0500
+Subject: [PATCH v7 4/8] drm/amdgpu: don't read VRAM of a powered down
+ device for the devcoredump
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -98,8 +99,8 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261216-amdgpu-devcoredump-fixes-v7-6-e74b556769ce@gmail.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-amdgpu-devcoredump-fixes-v7-4-e74b556769ce@gmail.com>
 References: <20261216-amdgpu-devcoredump-fixes-v7-0-e74b556769ce@gmail.com>
 In-Reply-To: <20261216-amdgpu-devcoredump-fixes-v7-0-e74b556769ce@gmail.com>
 To: Alex Deucher <alexander.deucher@amd.com>, 
@@ -112,281 +113,198 @@ To: Alex Deucher <alexander.deucher@amd.com>,
  Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
- linaro-mm-sig@lists.linaro.org, Matt Turner <mattst88@gmail.com>
+ linaro-mm-sig@lists.linaro.org, Matt Turner <mattst88@gmail.com>, 
+ Gregoire Pean <gpean@netflix.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10277; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=7SJcznqJeXpglb7Dekxf22foUcRgCHCWMRwsyrsxW18=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLKVPh55n7Naf5LdwSd7svQ/ud9TsnLbvPUeU0P25q8b4
- qZq/ots75jIwiDGxWAppsgSt16RZVbbjqU+p6V/wcxhZQIZIi3SwAAELAx8uYl5pUY6Rnqm2oZ6
- hkCGjhEDF6cATLVmKSPDhscWbVWRi+xvZoap7JnEbFJRVxR+RcDqscqnOp7Dy29/YmQ4f0pldbH
- J3v8VjNkLnXLUGCec/3ts5kWNO7wmly9s4S1gBAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6806; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=0rx83bHsZx2INtkennM2hE4YEN+iYrrpeZ/L3m4S4TU=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLKVPh5ZeteMOV+++uuFRK39ATdKnM5M6fup++JQ30vdP
+ xvLD2QZdUxkYRDjYrAUU2SJW6/IMqttx1Kf09K/YOawMoEMkRZpYAACFga+3MS8UiMdIz1TbUM9
+ QyBDx4iBi1MApvqLH8Nfic3F27fymSS9/GIq4Vsi4n698VTgtpy3zCvWRIcaqIvZMjLc++fSuUN
+ Dq+f49ZKaDyxPl+Q++SBqV70k59jGB3uTf03mBAA=
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 
-The coredump worker reserves the VM root PD and the BOs of the IBs of the
-hung job with drm_exec, which waits for the reservations to be released.
-amdgpu_pci_remove() holds the device lock while it flushes the worker in
-amdgpu_coredump_fini(). The worker can be waiting for the root PD, which
-amdgpu_userq_vm_validate_and_restore_queue() holds while it waits for
-the reset domain lock in amdgpu_userq_map_helper(). PCIe error recovery
-holds that lock for write from amdgpu_pci_error_detected() until
-amdgpu_pci_resume(), and the PCI core takes the device lock for each of
-those callbacks, which closes the cycle.
+Nothing holds a runtime PM reference while the devcoredump worker reads
+VRAM, so the device can be runtime suspended under the worker, which
+runs after the hung job's fence has signaled. Nothing keeps system
+suspend from powering it down under the worker either. A failed resume
+also leaves no_hw_access set without unplugging the device; the MM_DATA
+path checks it, the aperture path doesn't.
 
-Trylocking the reservations would leave the IBs out of most dumps, since
-command submission and processes cleaning up after the reset contend for
-them right when the worker runs. So don't wait for the worker at
-teardown. amdgpu_coredump_queue() takes a reference on the drm_device
-for the worker, which drops it when it is done, so adev stays around
-until then even if the device is removed. Holding drm_dev_enter() across
-the whole worker wouldn't help: drm_dev_unplug() waits for it in
-synchronize_srcu(), which is the same wait.
+Don't read VRAM once no_hw_access is set. Read only if the device is
+runtime active, holding a reference meanwhile; pm_runtime_get_if_active()
+always fails without CONFIG_PM, where nothing can suspend the device.
 
-The worker only touches the hardware to read VRAM, which drm_dev_enter()
-already keeps it from doing once amdgpu_pci_remove() has unplugged the
-device, before amdgpu_device_fini_hw() tears it down. A device whose
-probe failed is never unplugged, so amdgpu_coredump_fini() also sets a
-flag under coredump_vram_lock that stops the worker reading VRAM, as
-amdgpu_coredump_suspend() does for system suspend.
-
-A worker that outlives its device still runs module code, so queue it
-on a workqueue of its own, which the module destroys when it is
-unloaded, after the PCI driver is unregistered.
-
-amdgpu_coredump_fini() still frees a coredump that was captured but
-never queued, but leaves a queued one to the worker.
-
-This reverts the flush added by commit bf89091035e3 ("drm/amdgpu: flush
-coredump work before HW teardown"); drm_dev_enter() and coredump_hw_fini
-now keep the worker off the torn down hardware.
+System suspend disables runtime PM only after amdgpu_device_suspend()
+has suspended the IPs, so the reference doesn't cover it. The worker
+holds a new lock while it reads the VRAM of a device and checks
+in_suspend under it, and amdgpu_device_suspend() takes and drops that
+lock after setting in_suspend, so no read is in flight once the IPs are
+suspended, and none starts until the device has resumed.
 
 Fixes: 7b15fc2d1f1a ("drm/amdgpu: dump job ibs in the devcoredump")
-Fixes: bf89091035e3 ("drm/amdgpu: flush coredump work before HW teardown")
-Reported-by: Christian König <christian.koenig@amd.com>
-Closes: https://lore.kernel.org/r/a38323a3-dfcd-4e12-b482-a777bc325cd2@amd.com
-Suggested-by: Christian König <christian.koenig@amd.com>
-Link: https://lore.kernel.org/r/8033f8d5-6c97-46c8-8a58-e831ffb2b5a1@amd.com
+Suggested-by: Gregoire Pean <gpean@netflix.com>
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
  drivers/gpu/drm/amd/amdgpu/amdgpu.h              |  2 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 73 +++++++++++++++++++-----
- drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h |  2 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c          |  8 +++
- 4 files changed, 70 insertions(+), 15 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 60 +++++++++++++++++++++++-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h |  1 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c       |  1 +
+ 4 files changed, 62 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu.h b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-index 7ec1addffede..e64bf3336902 100644
+index 9d7fa1aa63a0..7ec1addffede 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu.h
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-@@ -941,6 +941,8 @@ struct amdgpu_device {
+@@ -939,6 +939,8 @@ struct amdgpu_device {
+ #ifdef CONFIG_DEV_COREDUMP
+ 	struct amdgpu_coredump_info	*coredump;
  	struct work_struct		coredump_work;
- 	/* Held by the coredump worker while it reads this device's VRAM. */
- 	struct mutex			coredump_vram_lock;
-+	/* Set under coredump_vram_lock once the hardware is torn down. */
-+	bool				coredump_hw_fini;
++	/* Held by the coredump worker while it reads this device's VRAM. */
++	struct mutex			coredump_vram_lock;
  #endif
  
  	struct mutex			benchmark_mutex;
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-index caa327d04891..70d07b9e09ed 100644
+index 539607a51ad6..5dbc20985a00 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-@@ -48,10 +48,20 @@ void amdgpu_coredump_fini(struct amdgpu_device *adev)
- void amdgpu_coredump_suspend(struct amdgpu_device *adev)
+@@ -23,6 +23,7 @@
+  */
+ 
+ #include <linux/devcoredump.h>
++#include <linux/pm_runtime.h>
+ #include <linux/utsname.h>
+ #include <drm/drm_drv.h>
+ #include <drm/drm_exec.h>
+@@ -41,6 +42,9 @@ void amdgpu_coredump_init(struct amdgpu_device *adev)
+ void amdgpu_coredump_fini(struct amdgpu_device *adev)
  {
  }
-+int amdgpu_coredump_module_init(void)
-+{
-+	return 0;
-+}
-+void amdgpu_coredump_module_fini(void)
++void amdgpu_coredump_suspend(struct amdgpu_device *adev)
 +{
 +}
  #else
  
  #define AMDGPU_CORE_DUMP_SIZE_MAX (256 * 1024 * 1024)
+@@ -338,12 +342,40 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+ 			struct amdgpu_device *bo_adev =
+ 				amdgpu_ttm_adev(abo->tbo.bdev);
+ 			struct amdgpu_res_cursor cursor;
+-			int idx;
++			bool aborted = false;
++			int idx, pm;
  
-+/* Unloading the module waits for the workers; device teardown doesn't. */
-+static struct workqueue_struct *amdgpu_coredump_wq;
-+
- const char *hw_ip_names[MAX_HWIP] = {
- 	[GC_HWIP]		= "GC",
- 	[HDP_HWIP]		= "HDP",
-@@ -252,6 +262,13 @@ static bool amdgpu_devcoredump_can_read_vram(struct amdgpu_device *adev)
- 	       !amdgpu_ras_is_err_state(adev, AMDGPU_RAS_BLOCK__ANY);
- }
+ 			/* The aperture path doesn't check for unplug itself. */
+ 			if (!drm_dev_enter(adev_to_drm(bo_adev), &idx))
+ 				break;
  
-+/* @adev is being suspended, or its hardware has been torn down. */
-+static bool amdgpu_devcoredump_vram_blocked(struct amdgpu_device *adev)
-+{
-+	lockdep_assert_held(&adev->coredump_vram_lock);
-+	return READ_ONCE(adev->in_suspend) || adev->coredump_hw_fini;
-+}
++			/*
++			 * A failed resume sets no_hw_access without
++			 * unplugging the device.
++			 */
++			if (bo_adev->no_hw_access) {
++				drm_dev_exit(idx);
++				break;
++			}
 +
- static void
- amdgpu_devcoredump_print_ibs(struct drm_printer *p,
- 			     struct amdgpu_coredump_info *coredump,
-@@ -400,7 +417,7 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
++			/*
++			 * Without CONFIG_PM this always returns -EINVAL. With
++			 * it, -EINVAL means system suspend has disabled runtime
++			 * PM.
++			 */
++			pm = pm_runtime_get_if_active(bo_adev->dev);
++			if (!pm || (pm < 0 && IS_ENABLED(CONFIG_PM))) {
++				drm_dev_exit(idx);
++				break;
++			}
++
++			/*
++			 * The PM reference doesn't cover system suspend, which
++			 * disables runtime PM only after the IPs are suspended.
++			 * amdgpu_coredump_suspend() waits for the reads
++			 * instead.
++			 */
++			mutex_lock(&bo_adev->coredump_vram_lock);
+ 			off = 0;
+ 			amdgpu_res_first(abo->tbo.resource, offset, size,
+ 					 &cursor);
+@@ -355,15 +387,23 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
  				 */
  				u64 len = min_t(u64, cursor.size, SZ_4K);
  
--				if (READ_ONCE(bo_adev->in_suspend)) {
-+				if (amdgpu_devcoredump_vram_blocked(bo_adev)) {
- 					aborted = true;
- 					break;
- 				}
-@@ -658,7 +675,7 @@ static void amdgpu_devcoredump_deferred_work(struct work_struct *work)
- 	 */
- 	coredump = xchg(&adev->coredump, NULL);
- 	if (!coredump)
--		return;
-+		goto put;
- 
- 	/* Do a one-time preparation of the coredump output because
- 	 * repeatingly calling drm_coredump_printer is very slow.
-@@ -668,7 +685,7 @@ static void amdgpu_devcoredump_deferred_work(struct work_struct *work)
- 	coredump->formatted = kvzalloc(coredump->formatted_size, GFP_KERNEL);
- 	if (!coredump->formatted) {
- 		amdgpu_devcoredump_free(coredump);
--		return;
-+		goto put;
- 	}
- 
- 	amdgpu_devcoredump_format(coredump->formatted, coredump->formatted_size, coredump);
-@@ -678,6 +695,10 @@ static void amdgpu_devcoredump_deferred_work(struct work_struct *work)
- 	 */
- 	dev_coredumpm(coredump->adev->dev, THIS_MODULE, coredump, 0, GFP_NOWAIT,
- 		      amdgpu_devcoredump_read, amdgpu_devcoredump_free);
++				if (READ_ONCE(bo_adev->in_suspend)) {
++					aborted = true;
++					break;
++				}
 +
-+put:
-+	/* This can free adev, and this work item with it. */
-+	drm_dev_put(adev_to_drm(adev));
- }
+ 				amdgpu_devcoredump_read_vram(bo_adev, cursor.start,
+ 							     &ib_content[off], len);
+ 				off += len / 4;
+ 				amdgpu_res_next(&cursor, len);
+ 				cond_resched();
+ 			}
++			mutex_unlock(&bo_adev->coredump_vram_lock);
  
- void amdgpu_coredump(struct amdgpu_device *adev, bool skip_vram_check,
-@@ -803,14 +824,22 @@ void amdgpu_coredump(struct amdgpu_device *adev, bool skip_vram_check,
-  */
- void amdgpu_coredump_queue(struct amdgpu_device *adev)
++			if (pm > 0)
++				pm_runtime_put_autosuspend(bo_adev->dev);
+ 			drm_dev_exit(idx);
+-			emit_content = true;
++			emit_content = !aborted;
+ 			break;
+ 		}
+ 		case TTM_PL_SYSTEM:
+@@ -729,6 +769,7 @@ void amdgpu_coredump(struct amdgpu_device *adev, bool skip_vram_check,
+ void amdgpu_coredump_init(struct amdgpu_device *adev)
  {
-+	struct drm_device *dev = adev_to_drm(adev);
- 	int idx;
- 
- 	/* Once unplugged, amdgpu_coredump_fini() frees it instead. */
--	if (!drm_dev_enter(adev_to_drm(adev), &idx))
-+	if (!drm_dev_enter(dev, &idx))
- 		return;
- 
--	if (READ_ONCE(adev->coredump))
--		queue_work(system_dfl_wq, &adev->coredump_work);
-+	/*
-+	 * Nothing waits for the worker at teardown, so keep adev alive until it
-+	 * is done.
-+	 */
-+	if (READ_ONCE(adev->coredump)) {
-+		drm_dev_get(dev);
-+		if (!queue_work(amdgpu_coredump_wq, &adev->coredump_work))
-+			drm_dev_put(dev);
-+	}
- 
- 	drm_dev_exit(idx);
+ 	INIT_WORK(&adev->coredump_work, amdgpu_devcoredump_deferred_work);
++	mutex_init(&adev->coredump_vram_lock);
  }
-@@ -826,17 +855,19 @@ void amdgpu_coredump_fini(struct amdgpu_device *adev)
- 	struct amdgpu_coredump_info *coredump;
  
- 	/*
--	 * Finish deferred coredump formatting before HW/IP teardown. On
--	 * removal the device is unplugged by now, so the worker can't be
--	 * queued again.
-+	 * Don't flush the worker: it waits for reservations whose holders can
-+	 * wait for a reset that needs the device lock held here. It holds a
-+	 * device reference, and stops reading VRAM once coredump_hw_fini is
-+	 * set.
- 	 */
--	flush_work(&adev->coredump_work);
+ void amdgpu_coredump_fini(struct amdgpu_device *adev)
+@@ -736,4 +777,19 @@ void amdgpu_coredump_fini(struct amdgpu_device *adev)
+ 	/* Finish deferred coredump formatting before HW/IP teardown. */
+ 	flush_work(&adev->coredump_work);
+ }
++
++/**
++ * amdgpu_coredump_suspend - wait for the coredump worker to stop reading VRAM
++ * @adev: amdgpu device pointer
++ *
++ * Called by amdgpu_device_suspend() once adev->in_suspend is set. The worker
++ * checks that flag with adev->coredump_vram_lock held before each read of the
++ * VRAM of @adev, so once the lock has been taken here, it doesn't read the
++ * VRAM again until the device has resumed.
++ */
++void amdgpu_coredump_suspend(struct amdgpu_device *adev)
++{
 +	mutex_lock(&adev->coredump_vram_lock);
-+	adev->coredump_hw_fini = true;
 +	mutex_unlock(&adev->coredump_vram_lock);
-+
-+	/* A queued worker frees the coredump itself. */
-+	if (work_pending(&adev->coredump_work))
-+		return;
- 
--	/*
--	 * A coredump captured during a reset that is still running is never
--	 * queued. Don't format it here, as the worker would read the GPU in
--	 * the middle of that reset.
--	 */
- 	coredump = xchg(&adev->coredump, NULL);
- 	if (coredump)
- 		amdgpu_devcoredump_free(coredump);
-@@ -856,4 +887,16 @@ void amdgpu_coredump_suspend(struct amdgpu_device *adev)
- 	mutex_lock(&adev->coredump_vram_lock);
- 	mutex_unlock(&adev->coredump_vram_lock);
- }
-+
-+int amdgpu_coredump_module_init(void)
-+{
-+	amdgpu_coredump_wq = alloc_workqueue("amdgpu-coredump", WQ_UNBOUND, 0);
-+	return amdgpu_coredump_wq ? 0 : -ENOMEM;
-+}
-+
-+/* Wait for the coredump workers before the module text goes away. */
-+void amdgpu_coredump_module_fini(void)
-+{
-+	destroy_workqueue(amdgpu_coredump_wq);
 +}
  #endif
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
-index 39c5ecdb170c..89d46fe72d3b 100644
+index cb874d8c3394..7e941423a456 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
-@@ -74,4 +74,6 @@ void amdgpu_coredump_queue(struct amdgpu_device *adev);
+@@ -72,4 +72,5 @@ void amdgpu_coredump(struct amdgpu_device *adev, bool skip_vram_check,
+ 		     bool vram_lost, struct amdgpu_job *job);
  void amdgpu_coredump_init(struct amdgpu_device *adev);
  void amdgpu_coredump_fini(struct amdgpu_device *adev);
- void amdgpu_coredump_suspend(struct amdgpu_device *adev);
-+int amdgpu_coredump_module_init(void);
-+void amdgpu_coredump_module_fini(void);
++void amdgpu_coredump_suspend(struct amdgpu_device *adev);
  #endif
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-index 60d1c194d8cf..6eb21e4614f2 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-@@ -42,6 +42,7 @@
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+index ba41776184dd..1a004d50cede 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+@@ -4671,6 +4671,7 @@ int amdgpu_device_suspend(struct drm_device *dev, bool notify_clients)
+ 	amdgpu_vm_flush_entities(adev);
  
- #include "amdgpu.h"
- #include "amdgpu_amdkfd.h"
-+#include "amdgpu_dev_coredump.h"
- #include "amdgpu_dma_buf.h"
- #include "amdgpu_drv.h"
- #include "amdgpu_fdinfo.h"
-@@ -3297,6 +3298,10 @@ static int __init amdgpu_init(void)
- 	if (r)
- 		return r;
+ 	adev->in_suspend = true;
++	amdgpu_coredump_suspend(adev);
  
-+	r = amdgpu_coredump_module_init();
-+	if (r)
-+		goto error_fini_sync;
-+
- 	amdgpu_register_atpx_handler();
- 	amdgpu_acpi_detect();
- 
-@@ -3323,6 +3328,8 @@ static int __init amdgpu_init(void)
- error_release_acpi:
- 	amdgpu_acpi_release();
- 	amdgpu_unregister_atpx_handler();
-+	amdgpu_coredump_module_fini();
-+error_fini_sync:
- 	amdgpu_sync_fini();
- 	return r;
- }
-@@ -3339,6 +3346,7 @@ static void __exit amdgpu_exit(void)
- 	 */
- 	amdgpu_amdkfd_fini();
- 	pci_unregister_driver(&amdgpu_kms_pci_driver);
-+	amdgpu_coredump_module_fini();
- 	amdgpu_acpi_release();
- 	amdgpu_unregister_atpx_handler();
- 	amdgpu_sync_fini();
+ 	if (amdgpu_sriov_vf(adev)) {
+ 		if (!adev->in_runpm)
 
 -- 
 2.56.1
