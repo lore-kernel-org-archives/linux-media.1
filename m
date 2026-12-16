@@ -1,94 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452249;
-	b=wVrmdQtTWi9HNCfItgYRMH2I+8XClLsytt+Nj09HVDDcrePCtxMVQ8XwRNgH1Whf+xQT
-	 a5KLrg02ea6uigCFO6ffsGYL4DnSAVOpOuGg53mlXQQ5EIaYynZ+/ti1lbEvBSzzTNERb
-	 Y+XHB720BFxdUiftS4Z4WCMi1W3oObLgjWPqiFSLYpytjb/mrvQecSBjIC3iAzD0/H/pf
-	 /rRpl/aJ0eqoVHcJX+apYGPWDtjgEu7cPTvkicgdSnPOle/P3TyxKrwJs7rVd0st0Coti
-	 /0rGZOjhjn9xImnuVeNF4OZpvnXC647IXj3PhdGWlyHwid+UQxSRAIgNBMx2vo3LL1g==
+	t=1797455125;
+	b=ZtPe7gBVG/A+QG3KR2oK0YLZHPUDVb+VSz78IycuZVxLFUZyjqiungsCb5lU/VTF2Y9G
+	 p99XKdx5V7ezySKwWTPJHTwMlpt6Xm0Z4Rk+PbKzTJvjeT+x7zbfcgtEWnbr3iAXA+sDe
+	 TrW4mAwe/BIcI8sV6KC/RIt15MMupdut8ZFdwlLI56dmdUJPFLjiBpHIftqTg9swvUM/j
+	 bbcDt1GB1zw7MI8mcPx1Bk5iHs61knBvLtlRZxCxAO/fB7qLgIN07ENU8nhNKOFwiG5tg
+	 gjOfwZgX471imVP/ImvJhm3BpE4rRaS5h2COVMBHKLKaAMquGeYmBscItbt3S6D1uuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452249;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=sghDm/3GwmYbwnsmrI0VCxTGfvofbCvjdzicoLSw6Cg=;
-	b=DhwFRT87EGCapSuVYtiC++ubPGC7h9L/kyFszqyDbSFd1aQJhUm7E65Ky7dNMlPfVOLC
-	 Ho/v6EKp9Jx0GA1Ng3f7kedR4kI3rmV3dHdrl4aml4+i/8pO0CHoczV0cF6/cJrs3F2ek
-	 DPAAS2b/Lf00tzEpv/jdt1XGl9YfHJUC+Yqokv8VE0HCFvOXXqla4TNWwWKzv9aH8nL65
-	 kanj7RKT5sUKrnTOIZUjgew5aIVg91tCHTc6w0XRambnPhBMdFJTxvQFOv8/yU/AHlM02
-	 wjcOueBOvx1N8Iln1LuLrhM/MC5tdXNLeGvHuSFizxac9xCcgklQIrMZON196umw05g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455125;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=FWM8G+qoV2bgHMt7MnIrYECdSttMk+zsTzzgp1t4Sh4=;
+	b=IU9VTHAMlUGQYJ4F+r/aSsbDTo6Yo5feAkGG3uCugAZRCfnJfMwN+h4knGqLmpfIeBLA
+	 paUxRfP10tSbGLWm75YuX3bntCBSeHZbQP6xiAqF/HZYqe+zGaeKyUbU2B6nkfxXCdwdP
+	 hxvjDPomn48vU2rd87+uFGKb5d8G24NuGwICg7dJU9mxAlURTvkRgP6sqZIOJFDr3757M
+	 Xju5Rc1Yq98uEN/UcjQXb9sGuaA4AZJsVNFJMj8l4XgHTaCOYhhbQjJLS6FLT1FIHcmaZ
+	 FV61FdUuZOPmXlgCR8zrBw/w94SWKL66DwtsICsZYvAfmeBIudLJdY9QM5/Ra1mpPIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xZ+m7pZ4;
-	arc=none smtp.remote-ip=209.85.128.169
-Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=iSJMsgWS;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=D8kdis1g;
+	arc=none smtp.remote-ip=202.12.124.150
+Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A36060A260B
-	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 20:17:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A36060A260B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C139C606D9CD
+	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 21:05:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C139C606D9CD
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xZ+m7pZ4
-Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b4c2da74c0so23643577b3.1
-        for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 12:17:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797452239; x=1798057039; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sghDm/3GwmYbwnsmrI0VCxTGfvofbCvjdzicoLSw6Cg=;
-        b=xZ+m7pZ4VAcgpjzb70gYkq2GoCZLanrHg58DLGzQPOMfTAZviEn1AsoDxvaDwRnamz
-         enqoIYW8fEl5kuPw22NzKQWBtzFs6Bg2ChahM3ViPiI1X8e8GpHB2hKiGTrXmWqWh6b/
-         UZbq3B/tfVwlezMFS+ea8FOYiUbamTx7pjoZW3vTT3zJUa3KYnLRGIIFEqS1yUwRjEqS
-         28g9+Kz0hvnov5SDiZ0xCi4JPQwcm9Z7T395yztBHUel2ZyelHCTdIrJJu4nM+fzgpkN
-         PDOaNlxc8ztuwxPfoaHa6WwgMUImgYiJ8HE1mobbFP3ler/BmAt0M4BTXmbV4F2hrFpF
-         8wuA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797452239; x=1798057039;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sghDm/3GwmYbwnsmrI0VCxTGfvofbCvjdzicoLSw6Cg=;
-        b=bVFfcquTGDD9UjXf0OwU/sU7ifflEGSLHitBxDwcCYVezXLyolJTRqBoyM2t8d+gY1
-         wIa2MToSP3aUTu6LVeC213jDLaPcSofca9EpV5pPGymI4dzDm/nmvsZQrTut8auIUPc3
-         nYzJVIMHYQbtS/Av4DKc+didW2Z1CpZs9itWNJjEFM8M6k09xzlNUQWNFaUEON8bIzyM
-         GTGAFoCiPSwMVj11qdXidxijIu6DbPyViVw4ozFFUHNn4UN2/sWQFx3woZi0rhA4I3d7
-         hX2qS9xS3Rwl7dMuDDa2Fll9x5pTW05bCmMcnVL0HRSk6Kz5JnI7Q1XPzz2EVbw+4ME0
-         HN8w==
-X-Forwarded-Encrypted: i=1; AL+hErFSBmwr4xpndsO7fJ5X52O3aeUxzmBLPja/MWSJXvY9i1vvkKC6CwQMC7ZUQ0bOEjq2jvZC2KOuFpBruA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGVuI7CN+GWbOg642YCDydXAggn8bQzkkh1HXaZIpo5JtTCjeHZ
-	zxNp/hZ2APhpUjYHpbHh99w5Ebk21Fhy8nYvSrDlmvxVA2Gdu9sU6FDq
-X-Gm-Gg: AZFdTZdmZieaQyvvxWRVDxzSnCGu5my2QybBVsRcNfItlPQvYWEnMP0sS27EEqrVVeD
-	MLrPSEtP8ZKriEckM2+y+g28KLppRbsS/1npw9gbHFdoI6GjXSdPnV86io589orZgcoBbEcfH5T
-	4psuJSPGpSEpWD5yt9wWKf5dlz90tWohK8R5Ik3JwAZJM5vEBFBsW0pmJs/j/FkvaNqZWVaEVzR
-	baq9xj0XhEz+sqUHsGtHzgxEefiNzbp7MVENUwhhxBtg6+TKDZdsDUNSg0fjX06Mh0X+Ywtmutd
-	6prmma15h5rXXDFKJ4Mdii9BGrvUL6S8JlAqOj8k515Qn18s1/LtfHJvVTiOvExH8rowmgP5aYu
-	ZsbryRrVyEp6odUEVXoc2+QJleUuCfDSbIFazFXuPdCOc+OGEVvbuv7kzMusi/iwXAxMhtFS1yV
-	41XGXLwjRzkTBzeVl6vbsKutldQrL6kMqeTYqB17CUusWNIxVz/OhW9lD8mgYsrJJ2N/zI8YaNO
-	AtXdb7x/SjX+lKNPsgs88TED6ctUg8FnLg9a4QMmhGD3EUINswrsueyFyP/OjjrnWB9rXBOYvAG
-	FWTuFIfOgg2g8REBdW4h8q6j3y+P+/UFOPgfl5hAUdi97lOAJ/7UqksloVy3fH7qPsSdzsctfD4
-	e6FnpuqqpZLr2qiW1nFtaHHtL8o2wjdXE8bgJ/9RHvT5+Lm6OFoHghPxoZVLhvGxw8vcKLq2rzT
-	jqm1QT/ZHt
-X-Received: by 2002:a05:690c:6812:b0:8b7:b238:8e9d with SMTP id 00721157ae682-8b7bf28cb81mr12101367b3.34.1797452238946;
-        Wed, 16 Dec 2026 12:17:18 -0800 (PST)
-Received: from localhost ([2600:1702:7a90:6f9f:66f3:d5d6:2d12:d460])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8482551sm29329387b3.38.2026.12.16.12.17.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 12:17:18 -0800 (PST)
-Received: from [10.0.0.45] (wg-ocga2026 [203.0.113.45])
-	by framework [203.0.113.13] (msmtpd) with ESMTP;
-	Wed, 16 Dec 2026 15:17:16 -0500
-From: Matt Turner <mattst88@gmail.com>
-Date: Wed, 16 Dec 2026 15:17:11 -0500
-Subject: [PATCH v7 4/8] drm/amdgpu: don't read VRAM of a powered down
- device for the devcoredump
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=iSJMsgWS;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=D8kdis1g
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.stl.internal (Postfix) with ESMTP id 449691D0013D
+	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 16:05:24 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 16:05:24 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797455122;
+	 x=1797541522; bh=FWM8G+qoV2bgHMt7MnIrYECdSttMk+zsTzzgp1t4Sh4=; b=
+	iSJMsgWSRgBxVoAjytQfT0zizjFN1sjLmmsH/1QsMjDAKhVUjpweOt70ukbtZzCc
+	gXSnU0rXKfk/uw4TrLH4Rj1YydTSepag3JnBOdNKzQw2LYjkh2MgqM06BXATWVGl
+	099ocWAcqK6UZRSCTOJABhF3ooPCKNEjoUG6nwwG81uAU5sFOUtIxn0qrerA/91a
+	v7ZKUq5H09w8Abjr7TUach3kjLWV8irpeTsKiBvSzOSyFrSp1iI7DutrvB61Z4Sy
+	Rstu+9PvnyiDQF/mJ4vZ/NJpv2xHFkhGsyHLEuYTCSryfgJhedkXDTy1UeLMzsed
+	XPACQHjlQyanP6PrBa7Lqg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797455122; x=
+	1797541522; bh=FWM8G+qoV2bgHMt7MnIrYECdSttMk+zsTzzgp1t4Sh4=; b=D
+	8kdis1gwUuzvnUUviXbg/JfuEud7rnw0+RiotDI6uR5w0CoWGxOhA2hQycd/6L7e
+	idFFkDL26EnV+nvowuthEhLs3y3VolbXb6/umAFr2DIxk636264+Ew5EbHeAmWr0
+	K3rkhhkBl8PGBT0nDerFD3tTU9l+jxNlifbMi1H5ASp0bvGMSW+xCyP5IFQ21D/H
+	XmjLWQVaAPafD4LyU9hkHmyUrNZ8uff++JNCuuuf6vI/3r3YV6icAwXn+N5BEs1G
+	YsRPwv/Cmxfoneoofn+8QRtzvXgtglGuKMZsOxQeftrVMLlD4t76GGQltIy0Mu8u
+	OoZXUGrCKw7N4a0TTOhmg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797455122; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+;
+	rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm3:rsa-sha256:DT36/mEfnRyDYct/Y+KmS3dxGwr2aaOlFjGgvgHczXtx11G
+	hiJj4j+K65UbIWS4lulMhK74OrD7Wdlkemz/WvHynIe2am5jN8XWICUpopCozCK9
+	p9jf4YF39njpWVWmwF9KIbdabZZq5n7hoO9gtK3pCcLdL9h/5YqfRtHiZAvdIqPA
+	lSdK2DOG62O5XCBxc770aSmlOdFcgEieCaOKKUaC25LRqaNx7ShSy9yHSdZEj3Ax
+	5DnALBeZqs6bWXH1XMQpJT0FP5mFq9yul7fHmCZtUzrBbRrHx51G/70Af68U0cFa
+	bUAzIUDnlW3Ypg1U8yuvJRwXGtmScTr+QnwsKTw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:vETn8eDc6u3trYbV6iSQOAOAEEzjnSWLFWUAEbNlqoQ=:058ENYTRtJHO3SzNslC/cyelLaokFrGm4HKiItm2F2c=;
+X-ME-Sender: <xms:Ev0ia3tHMGHJYcvdi4kUxnX-ShJp-ghQnd2FSCMq9o-RK_af-Fkv7w>
+    <xme:Ev0ia1I91V7STmQtsQDbFUyDY1VWJv4Pvw19N-8-qOsbwJ3QzI_JKn5egis-StxZs
+    Xx91YOWL-mIZu8gIWLU_wrELUnAHdi1kcOUyi1t-r_gA8MfiX37ZSc>
+X-ME-Received: <xmr:Ev0ia-qqaBMSegGdvZsAhOzsKzSPLEHZwmadPydEXCmVpD78EaX2HQ1oPBaSkA>
+X-ME-Proxy-Cause: dmFkZTFykI1uaxAerTrBhFFVtOmNctFjFi9Yx67A6G0bh1raexOJ9TsE7IeCni2WXclg2a
+    H1s5fjUE42OYV253wgorxQAnT8mdmGavSvD7EnlUg+7qnJGfCPIAKaQXGDD5xZ36Lbs7bu
+    4WIIf3UnxSSFssM+4k+E8pBR/9ygSySToFjYjhxVKI3K3Vv9WW0+iFGXGZndbtf+zOMYOq
+    UcvmUkCuvY1mXkNSTWJN1bWorxCcyE8z1Kq+Dt6Y6P786sKD5Ie7/ZHa/ZbeBKgljTq9Dz
+    FNJZjachPoVHbl14ADu1eQTrb0IQGkrPYeB+pGxTXQkpMxe32bLPRSMPe6MgKgqpR4xaVO
+    y+Pyvr9WkFh+/9Lhg1L0n0OJZlt0lI352wBkae13/zqvzKZ7GiG2smdLBe3d1b/k4BA+PV
+    670m1qBRRJc/4b4rkmqHXTJOUIH7WaiRYUJiTnrZXyZpLSDfyEfiShUN71ShsOGYz2jHis
+    4dvqh3OF7C74a2+HOcHN06/LrQ9qDUVt4QD1MnYBehnj7z5c7MTqKK9VMZ6moTZSE7YOK7
+    Q6ApMdl8gkVAoN7SD6tQLJGd24ZlmqYKYLKykPwMmPUX0BUfoU56cs2oHbnr+DTcncF1ZG
+    4P2IWJPKvri03FusnIKN4yL+iZUPorRPKYrF5l6WCgDh+lQj45cn3bYb0COQ
+X-ME-Proxy: <xmx:Ev0iawX1nGYERe8Ld6AQMMrQL1ORMEcclA6n5gBzMzmmGNkm2lIiPw>
+    <xmx:Ev0ia70eCrPeiubQYKBCitvEZNBbGj00NtXjumraHVbPru6LDo0o5Q>
+    <xmx:Ev0ia_Qrqb_mMr9aFN667Cqswx4ri50XfDIDAFiIdmolfz5QRn-iAg>
+    <xmx:Ev0ia_R239QgprDZGKro6HbLGZQtCQSKHzmrlRjN1hDqhsz6f5df_g>
+    <xmx:Ev0ia9kwHFsdDtcWGJAdgfxoUvS_UOIzJzTHXmxFrUjOZ44KCGTA4X0z>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 16 Dec 2026 16:05:21 -0500 (EST)
+Date: Wed, 16 Dec 2026 14:04:38 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: <mhonap@nvidia.com>
+Cc: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <piotr.piorkowski@intel.com>,
+ <sumit.semwal@linaro.org>, <kvm@vger.kernel.org>,
+ <virtualization@lists.linux.dev>, <linux-media@vger.kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <linaro-mm-sig@lists.linaro.org>,
+ <linux-cxl@vger.kernel.org>, alex@shazbot.org
+Subject: Re: [PATCH v3 0/9] vfio/pci: Per-BAR excluded ranges
+Message-ID: <20261216140438.6ea20fc8@shazbot.org>
+In-Reply-To: <20261213185557.4160807-1-mhonap@nvidia.com>
+References: <20261213185557.4160807-1-mhonap@nvidia.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -98,214 +128,104 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-amdgpu-devcoredump-fixes-v7-4-e74b556769ce@gmail.com>
-References: <20261216-amdgpu-devcoredump-fixes-v7-0-e74b556769ce@gmail.com>
-In-Reply-To: <20261216-amdgpu-devcoredump-fixes-v7-0-e74b556769ce@gmail.com>
-To: Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>, 
- Le Ma <le.ma@amd.com>, Lijo Lazar <lijo.lazar@amd.com>, 
- Jesse Zhang <Jesse.Zhang@amd.com>, Jack Xiao <Jack.Xiao@amd.com>, 
- Hawking Zhang <Hawking.Zhang@amd.com>, 
- Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
- linaro-mm-sig@lists.linaro.org, Matt Turner <mattst88@gmail.com>, 
- Gregoire Pean <gpean@netflix.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6806; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=0rx83bHsZx2INtkennM2hE4YEN+iYrrpeZ/L3m4S4TU=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLKVPh5ZeteMOV+++uuFRK39ATdKnM5M6fup++JQ30vdP
- xvLD2QZdUxkYRDjYrAUU2SJW6/IMqttx1Kf09K/YOawMoEMkRZpYAACFga+3MS8UiMdIz1TbUM9
- QyBDx4iBi1MApvqLH8Nfic3F27fymSS9/GIq4Vsi4n698VTgtpy3zCvWRIcaqIvZMjLc++fSuUN
- Dq+f49ZKaDyxPl+Q++SBqV70k59jGB3uTf03mBAA=
-X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
- fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 
-Nothing holds a runtime PM reference while the devcoredump worker reads
-VRAM, so the device can be runtime suspended under the worker, which
-runs after the hung job's fence has signaled. Nothing keeps system
-suspend from powering it down under the worker either. A failed resume
-also leaves no_hw_access set without unplugging the device; the MM_DATA
-path checks it, the aperture path doesn't.
+On Mon, 14 Dec 2026 00:25:48 +0530
+<mhonap@nvidia.com> wrote:
 
-Don't read VRAM once no_hw_access is set. Read only if the device is
-runtime active, holding a reference meanwhile; pm_runtime_get_if_active()
-always fails without CONFIG_PM, where nothing can suspend the device.
+> From: Manish Honap <mhonap@nvidia.com>
+> 
+> vfio-pci does not let the user access one range of a BAR, the MSI-X
+> table. vfio-cxl needs the same for the HDM decoder registers of a CXL
+> device, and Piotr's xe RFC [1] for ranges of an xe BAR. Alex asked for
+> one generic interface [2]. This series adds it, with the MSI-X table as
+> its first user.
+> 
+> Patches 1 and 2 release what vfio_pci_core_init_dev() set up on two
+> error paths, which patch 8 needs. Patches 3 and 4 fix the two bugs
+> Sashiko found in v1.
+> 
+> Patches 5 to 7 turn the excluded window of vfio_pci_core_do_io_rw()
+> into a sorted list of ranges, each excluded from read, write or both.
+> No functional change.
+> 
+> Patch 8 adds a list for each standard BAR, fixed while the device is
+> registered, and puts the MSI-X table on it. The table location is read
+> once, at init, instead of at each open.
+> 
+> Patch 9 refuses ioeventfds over write-excluded ranges, in place of the
+> MSI-X test.
+> 
+> The vfio-cxl series adds the HDM decoder registers, and the mmap and
+> dma-buf exclusion with them.
+> 
+> Changes since v2 [3]:
+> - 1/9, 2/9:
+>   - Fixes tags dropped
+>   - Reviewed-by added; the messages name the later users of the error
+>     paths (Yishai, Jonathan).
+> - 3/9:
+>   - simpler fix (Alex).
+> - 4/9:
+>   - The message gives the alignment rule of vfio_pci_core_do_io_rw()
+>     and the one-dword limit of an I/O Request (Richard).
+> - 7/9:
+>   - size_t loop variable
+>   - the loop runs under a NULL check of the list instead of after an
+>     early return (Jonathan)
+>   - the MSI-X block moves into the non-ROM branch, so patch 8 only
+>     replaces it (Alex).
+> - 8/9:
+>   - the message says why the ROM BAR keeps its list on the stack
+>   - kernel-doc wording
+>   - the registration helpers instead of refcount_read()
+>   - u8 bar
+>   - a comment on the clip of the table (Alex, Sashiko)
+>   - the insertion point in its own variable
+>   - the message says that a config read returning all ones also fails
+>     the init (Richard).
+>   - Blank line before the trailers (Jonathan).
+>   - Patch order unchanged: Alex asked to keep the steps from v1 [4].
+> 
+> Changes since v1 [5]:
+> - Patches 1 to 7 reworked after review, with Fixes tags added.
+> - Patch 8 reads the MSI-X table location once, at init, and a config
+>   read error fails the init with -EIO; patch 9 removes msix_offset and
+>   msix_size. A range added after registration gets -EBUSY.
+> 
+> Testing:
+>  - Tested with a passthrough ubuntu guest on VR-NVL72 system with
+>    running CUDA/UVM workloads in guest.
+> 
+> [1] https://lore.kernel.org/all/20261105153738.1938345-1-piotr.piorkowski@intel.com/
+> [2] https://lore.kernel.org/all/20261105085032.679881ff@shazbot.org/
+> [3] https://lore.kernel.org/all/20261206123843.1727988-1-mhonap@nvidia.com/
+> [4] https://lore.kernel.org/all/20261211165312.4db7b52b@shazbot.org/
+> [5] https://lore.kernel.org/all/20261202093250.1683744-1-mhonap@nvidia.com/
+> 
+> Manish Honap (9):
+>   vfio/virtio: Release vfio-pci-core state when legacy I/O setup fails
+>   vfio/pci: Destroy the mutexes when vfio_pci_core_init_dev() fails
+>   vfio/nvgrace-gpu: Return 0 for a successful resmem access
+>   vfio/pci: Refuse ioeventfds at an unaligned BAR offset
+>   vfio/pci: Pass the excluded range of vfio_pci_core_do_io_rw() as a
+>     range
+>   vfio/pci: Split the contiguous access out of vfio_pci_core_do_io_rw()
+>   vfio/pci: Take a list of excluded ranges in vfio_pci_core_do_io_rw()
+>   vfio/pci: Add per-BAR excluded ranges and put the MSI-X table on them
+>   vfio/pci: Refuse ioeventfds over write-excluded ranges
+> 
+>  drivers/vfio/pci/nvgrace-gpu/main.c |   8 +-
+>  drivers/vfio/pci/vfio_pci_core.c    | 151 +++++++++++++++++++++++---
+>  drivers/vfio/pci/vfio_pci_rdwr.c    | 163 +++++++++++++++++++---------
+>  drivers/vfio/pci/virtio/main.c      |   6 +-
+>  include/linux/vfio_pci_core.h       |  18 ++-
+>  5 files changed, 269 insertions(+), 77 deletions(-)
+> 
+> 
+> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
 
-System suspend disables runtime PM only after amdgpu_device_suspend()
-has suspended the IPs, so the reference doesn't cover it. The worker
-holds a new lock while it reads the VRAM of a device and checks
-in_suspend under it, and amdgpu_device_suspend() takes and drops that
-lock after setting in_suspend, so no read is in flight once the IPs are
-suspended, and none starts until the device has resumed.
+Applied to vfio next branch for v7.5.  Thanks,
 
-Fixes: 7b15fc2d1f1a ("drm/amdgpu: dump job ibs in the devcoredump")
-Suggested-by: Gregoire Pean <gpean@netflix.com>
-Signed-off-by: Matt Turner <mattst88@gmail.com>
----
- drivers/gpu/drm/amd/amdgpu/amdgpu.h              |  2 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 60 +++++++++++++++++++++++-
- drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h |  1 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c       |  1 +
- 4 files changed, 62 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu.h b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-index 9d7fa1aa63a0..7ec1addffede 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-@@ -939,6 +939,8 @@ struct amdgpu_device {
- #ifdef CONFIG_DEV_COREDUMP
- 	struct amdgpu_coredump_info	*coredump;
- 	struct work_struct		coredump_work;
-+	/* Held by the coredump worker while it reads this device's VRAM. */
-+	struct mutex			coredump_vram_lock;
- #endif
- 
- 	struct mutex			benchmark_mutex;
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-index 539607a51ad6..5dbc20985a00 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-@@ -23,6 +23,7 @@
-  */
- 
- #include <linux/devcoredump.h>
-+#include <linux/pm_runtime.h>
- #include <linux/utsname.h>
- #include <drm/drm_drv.h>
- #include <drm/drm_exec.h>
-@@ -41,6 +42,9 @@ void amdgpu_coredump_init(struct amdgpu_device *adev)
- void amdgpu_coredump_fini(struct amdgpu_device *adev)
- {
- }
-+void amdgpu_coredump_suspend(struct amdgpu_device *adev)
-+{
-+}
- #else
- 
- #define AMDGPU_CORE_DUMP_SIZE_MAX (256 * 1024 * 1024)
-@@ -338,12 +342,40 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
- 			struct amdgpu_device *bo_adev =
- 				amdgpu_ttm_adev(abo->tbo.bdev);
- 			struct amdgpu_res_cursor cursor;
--			int idx;
-+			bool aborted = false;
-+			int idx, pm;
- 
- 			/* The aperture path doesn't check for unplug itself. */
- 			if (!drm_dev_enter(adev_to_drm(bo_adev), &idx))
- 				break;
- 
-+			/*
-+			 * A failed resume sets no_hw_access without
-+			 * unplugging the device.
-+			 */
-+			if (bo_adev->no_hw_access) {
-+				drm_dev_exit(idx);
-+				break;
-+			}
-+
-+			/*
-+			 * Without CONFIG_PM this always returns -EINVAL. With
-+			 * it, -EINVAL means system suspend has disabled runtime
-+			 * PM.
-+			 */
-+			pm = pm_runtime_get_if_active(bo_adev->dev);
-+			if (!pm || (pm < 0 && IS_ENABLED(CONFIG_PM))) {
-+				drm_dev_exit(idx);
-+				break;
-+			}
-+
-+			/*
-+			 * The PM reference doesn't cover system suspend, which
-+			 * disables runtime PM only after the IPs are suspended.
-+			 * amdgpu_coredump_suspend() waits for the reads
-+			 * instead.
-+			 */
-+			mutex_lock(&bo_adev->coredump_vram_lock);
- 			off = 0;
- 			amdgpu_res_first(abo->tbo.resource, offset, size,
- 					 &cursor);
-@@ -355,15 +387,23 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
- 				 */
- 				u64 len = min_t(u64, cursor.size, SZ_4K);
- 
-+				if (READ_ONCE(bo_adev->in_suspend)) {
-+					aborted = true;
-+					break;
-+				}
-+
- 				amdgpu_devcoredump_read_vram(bo_adev, cursor.start,
- 							     &ib_content[off], len);
- 				off += len / 4;
- 				amdgpu_res_next(&cursor, len);
- 				cond_resched();
- 			}
-+			mutex_unlock(&bo_adev->coredump_vram_lock);
- 
-+			if (pm > 0)
-+				pm_runtime_put_autosuspend(bo_adev->dev);
- 			drm_dev_exit(idx);
--			emit_content = true;
-+			emit_content = !aborted;
- 			break;
- 		}
- 		case TTM_PL_SYSTEM:
-@@ -729,6 +769,7 @@ void amdgpu_coredump(struct amdgpu_device *adev, bool skip_vram_check,
- void amdgpu_coredump_init(struct amdgpu_device *adev)
- {
- 	INIT_WORK(&adev->coredump_work, amdgpu_devcoredump_deferred_work);
-+	mutex_init(&adev->coredump_vram_lock);
- }
- 
- void amdgpu_coredump_fini(struct amdgpu_device *adev)
-@@ -736,4 +777,19 @@ void amdgpu_coredump_fini(struct amdgpu_device *adev)
- 	/* Finish deferred coredump formatting before HW/IP teardown. */
- 	flush_work(&adev->coredump_work);
- }
-+
-+/**
-+ * amdgpu_coredump_suspend - wait for the coredump worker to stop reading VRAM
-+ * @adev: amdgpu device pointer
-+ *
-+ * Called by amdgpu_device_suspend() once adev->in_suspend is set. The worker
-+ * checks that flag with adev->coredump_vram_lock held before each read of the
-+ * VRAM of @adev, so once the lock has been taken here, it doesn't read the
-+ * VRAM again until the device has resumed.
-+ */
-+void amdgpu_coredump_suspend(struct amdgpu_device *adev)
-+{
-+	mutex_lock(&adev->coredump_vram_lock);
-+	mutex_unlock(&adev->coredump_vram_lock);
-+}
- #endif
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
-index cb874d8c3394..7e941423a456 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
-@@ -72,4 +72,5 @@ void amdgpu_coredump(struct amdgpu_device *adev, bool skip_vram_check,
- 		     bool vram_lost, struct amdgpu_job *job);
- void amdgpu_coredump_init(struct amdgpu_device *adev);
- void amdgpu_coredump_fini(struct amdgpu_device *adev);
-+void amdgpu_coredump_suspend(struct amdgpu_device *adev);
- #endif
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-index ba41776184dd..1a004d50cede 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-@@ -4671,6 +4671,7 @@ int amdgpu_device_suspend(struct drm_device *dev, bool notify_clients)
- 	amdgpu_vm_flush_entities(adev);
- 
- 	adev->in_suspend = true;
-+	amdgpu_coredump_suspend(adev);
- 
- 	if (amdgpu_sriov_vf(adev)) {
- 		if (!adev->in_runpm)
-
--- 
-2.56.1
-
+Alex
