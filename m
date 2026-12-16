@@ -1,54 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797379129;
-	b=iZ1xthhP+7gIEayYH4bF9nY+KRVv8whYJzPQp8nkrWvzV5vIeFJ4zwh5wTBh+UUwntwH
-	 E7ZCk4O5PSv20QSXvUJ6S7Sq073/OVlaTaQx8CdbSXwy/auVJt+0aiM6BlPZEYK1pQ+i4
-	 PgjlyCf1Qm375bU5y+S7bItKCX+2dClt07Bj1iHCegYHDogvBW0Wtd85HVeswr3UxTUsh
-	 itI8hymNRMbtsOBzAsEollF9d8PIrw3l96IuM8D7+j4R6TFACqNk56rf7n8UNCnz49piS
-	 MNNvX3nhtPkLYXRR0Q1v3lSKQ91OrHPUrxKdVV/5e3ronKA+A6YejSGCsH9qJ8/rwrw==
+	t=1797385635;
+	b=EKDlAARI3smdSMr6gtiAQocRAcrr/G8hHagMuqcYgoRhk7ABrpwqigbC2SL7MPRIlMHK
+	 8GK9whRsNiK0nnMtelkWPXWZlkKIk3ow5l1vAxotxP7c2n/iXIoouspEatgMrtt5NseYt
+	 6fjfflwaU0Wca3qpElL3s4jzPUfwpdYFtNGDH21ckwpm/fLJTshD/lvE6wOuGEWIefsZJ
+	 xPXIEnXfUjEhJF/QmAkVNrXzYc0RPhl0TNNs3imvgdGz0uyW5ysI64tVVE+9vcC+7mlCL
+	 T3TXp+tBHomPW29JsitLogyW2HW/KcZUi5VpHHxX9CSnrHoWXLitmgKLR2S4Ib843Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797379129;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=psfwdDFFoRbRkmmLGD2KYFXVctneD2dl+D85Q94sG/E=;
-	b=M4jzto9Y7p31NP4849zsTsCurPl38Z55cJTPm73wgnfaNP76r9b82fYMSsBo9hzGpmMc
-	 xDVznVmthPpa49sTiwDc4ausoP4cWwxBZxY1KcTOMV8oEtUjw034ZowIRyZX7RkQlr2He
-	 Rluwx71Q5D4TuAuocdNA9A8Pi5l0Ru7jw7SHjpYUHeNQ1u3W8sYrK9IZLnkcCBDbDxhkJ
-	 Sn6elu4f3qf7n+xkSbk5YxfWyWMB49j1bd4IDnXgGmeg9ECGAmV4pJN33T298J126Rg1j
-	 N4tNUlxc2yeTm7MmQ6EqTWGU9QqjQkEW8Qw2tKqt/uQnE64E9aFYCS1Rgkcz8D9ab7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797385635;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=M2ALotoRyetl5BzvPqRV7R8ykooFzr8CLMHpD25K0mE=;
+	b=mVfFv9n1O3rc/e/9R9tNYa9j6i/MryMLKHvjc1ZKUzQW73w30KaVsabsmRrE9ZCNT6KT
+	 9JsumPkWftUDbaOLE7yXWOBcmvPyTlFZ3M4TTF/va+1l2aGVNHC0rslkJZdC1eH5313bS
+	 IBO/qqCnHu/87q8CXazO+mngLwI8dUnYLaqHpe3iONojnyrvJ1l528Xrn7zY7NwPRRW4D
+	 MGcRtBv+5FeUb3wc43qjdognH/ouguqV+H9Jls5XArlYmSRGTDJz1VakP5GjtpZ48fu0n
+	 zS1GaeW3X7UjCKuZXgAVSjlFFNpX1YMtiffvov2Zoa7Km3jFIx09yRDvzPI39iq7lGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRSriRUV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TPokM5U6;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12319606A31D
-	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 23:58:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE2CB606A321
+	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 01:47:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE2CB606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRSriRUV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F9291F00936
-	for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 23:58:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797379128;
-	bh=psfwdDFFoRbRkmmLGD2KYFXVctneD2dl+D85Q94sG/E=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=FRSriRUVW2NVJDe1yMz8Zyh1Gf7BOGPwI4Nabwc2IEqKc+xzHAw67mmiM3UBVg8AS
-	 63m5FTuoXuFwBPN2CpRsyqHhm3QNQxd4a2hAucZBjsEAvZ95pLyYi90fexxo5g3v86
-	 EJ8PMpwdIB4RDWAjU1Y5gNHcdkL4hSW9EtxUNKKWoe2Fsg0/cYh30OIJjdLlSZ555V
-	 upskc7baPLPmrSfOEUnVdrISFueDTgoC9RyTbRWMs1Le6VeiXgh7X8yF9XYOkrZC7i
-	 +cNrwZ8R9fCjDZPMCAzB3BCr0Cs3IlHeRWTT29ihnx4bMYKopBlgU/q1DrlAfElXmq
-	 s9T4DKMYJ1gMQ==
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c39f43238fso844708e87.3
-        for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 15:58:48 -0800 (PST)
-X-Gm-Message-State: AB4q+uEGzrUyMeJ2VOkOsJc/XOGBxWTWvivaIGldm3+B04mWMj2bpwv0
-	HJSgLnerlnPi/+TnLFgPWsz1lCEGhMTWXjQjg6M4+20BX08Y3CbfJoFvtS+a4d/C+EBf61bPuFZ
-	uPczKWj/UpMxog6Nvhn48FTY09gaONeM=
-X-Received: by 2002:a05:6512:3d03:b0:5c1:c3b6:49ca with SMTP id
- 2adb3069b0e04-5c54bfe9808mr250051e87.42.1797379127434; Tue, 15 Dec 2026
- 15:58:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TPokM5U6
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1430eec0070so69233c88.3
+        for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 17:47:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797385633; x=1797990433; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=M2ALotoRyetl5BzvPqRV7R8ykooFzr8CLMHpD25K0mE=;
+        b=TPokM5U6znyUsZF8XYR9s3t6uzF4IdcZN+XI+XWdc7Z2kNnZbB0YOikun4pSshpFAe
+         gi3kdJ9X0juQ7jCXA36g8VSMsOk/K3f8UD2ULtxaDZGKvaO326tTB2mwgw5a01RtE/My
+         /FnSLLbShck1ojM9YIU0vHl+0lEMNfO4UhF6/W34C30ctHGOziHhKqA8fC932EsDpY9k
+         0CPcYR7qChfboVGVrjPyMNm0HcZjvTOBRjU8IJ/Ip3pDUfhW+np/wxZAbHcSrzc+IByW
+         wsuAOq1Vm+NKxpD5SBLrw2P9kpqLYbTvEjUMHmXXG5BJuMMMm/2NBqbQELWE8TRlbiyd
+         7RSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797385633; x=1797990433;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=M2ALotoRyetl5BzvPqRV7R8ykooFzr8CLMHpD25K0mE=;
+        b=1kVYq1sHKuA2ilqoY0m3lE1qzZ+K1Qes1R5g/CJU6EgjUNIKh0RjXW6J7caeitkcny
+         uBUPjIMecG+JuDjMnkCztmv0oPavQvT1EImphuY1qg4fvIyqfRai2lV4Fn/wnk5j2T52
+         ojVxa1SuHNisALLV3MFyhrxIxe+VhYjQwAgysQ97gmnot4pOiWM4X7u2d6oLtY1nA4Eb
+         +MYJ3JQl7s0+y+K5xMEU1/6scWbOiZiiKzkd5roJP4NEISwNYvwuVPbPnO+Tcbq1wFZV
+         GQ4NWlzXHwWw82KRFQ9C+2NYPjsrPVJ6pDhKsNEwZiescvG/8ZJ+4QAWYdd7LR0Eer7m
+         cKcQ==
+X-Forwarded-Encrypted: i=1; AL+hErE1f0m101hYqRMVRbS8/1mKwp1Erlx7MhI91OMK2sXQ286zqGoi4Nv3k8oSIPFBGw/95fN+kE2xblWURw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHHoo08mZiXZ1XdrAt09Fn2GW/dKviqM40X1eVF9ktEA85erbAe
+	VMAZvjnZvJ3qp8MZMkOfiYc6TgchyNwY9qBViZN0F2WkkCM8nTEF9srE
+X-Gm-Gg: AZFdTZcJQFTbzJTPJLwUk6wDvTv21cszf28BwocNI8WuwkyxkXNaVmv+oxx6P0838Xu
+	rTyOJ5/4sklV8RFWPJGrMAeyNx3NELZmF0K0jCA7lN26sY+ulVECoqDfjgF7HsorjMCqNzr/bnW
+	zL2lJYRH/lKxXTjQn6nO7njmivXAPxyKxu5Z18bWVCiiHaxTDr3Ly8FBnNG6OKY0u8EGinLOkDo
+	MCKimQuxhOMP1/Nasw1eWDIJEOZDf7OjMcvmLf2QMdftOCJq3ShAJ94xtdWKsRGOz4GudY0gFhI
+	LSH9XgtrnMPqqM7g/ZmwHz+yg5oVjAsDvQVd7b2PDuIZGJNyiUiQ6J57c/lXmNet6JA99JawEmG
+	gVTXCn/d8F2oTlj0VqXjXVAOzQAMdGRNoHI/qiyCmnqdHd0Lq8tqswEjI4ubWk2df8zSD86iPS6
+	6fW1tRk71pd0ALgpJbxzI0ZYnr5U+GyeBsVBkF344/JZaL8tLfQJT7Ggfy0sI51swlE3+Qy0DJv
+	q68x1uN5zFz8g0ys++/n4N4Y1/YsGzxjk+XDZnQ8JzNOOO4J9C5/P7m9L8z5MfmF6i5+kzUMOsz
+	JvSCVT0uGFlcuC7OhqSVRxJpvFTPEQY121LnAJ1mW6HuDmC06EpVvC0yTk2PCYd1u5TPBzYmn2F
+	5sYqKmVLpHw+S6BwuiI3lqT2g
+X-Received: by 2002:a05:7023:e58:10b0:1b7:7c8a:233b with SMTP id a92af1059eb24-1b855475878mr1990956c88.1.1797385632938;
+        Tue, 15 Dec 2026 17:47:12 -0800 (PST)
+Received: from DESKTOP-CJ1L666.localdomain ([211.198.99.62])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a6739sm7452146c88.6.2026.12.15.17.47.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 17:47:12 -0800 (PST)
+From: Jiwoo Kim <arpe1618@gmail.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org,
+	linux-arm-msm@vger.kernel.org,
+	freedreno@lists.freedesktop.org,
+	Connor Abbott <cwabbott0@gmail.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	linaro-mm-sig@lists.linaro.org
+Subject: Re: [PATCH 7/7] drm/msm/gem: Add VMA map_fence
+Date: Wed, 16 Dec 2026 10:47:05 +0900
+Message-ID: <20261216014705.759-1-arpe1618@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261215223743.233144-8-robin.clark@oss.qualcomm.com>
+References: <20261215223743.233144-8-robin.clark@oss.qualcomm.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,52 +113,50 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215-mali-c720-media-controller-fix-v2-1-6df14e2f91e2@arm.com>
-In-Reply-To: <20261215-mali-c720-media-controller-fix-v2-1-6df14e2f91e2@arm.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Wed, 16 Dec 2026 00:58:35 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnMY8zcmFt+OJjt2tqzGtVm6u7eMg_qSmO2XRveUjU3aw@mail.gmail.com>
-X-Gm-Features: Aa3M54qCBdeUXR3o5qT_0TMUR9kHaRaDTDTjO0hVMyyBbyeMRBvCYgoQhudvKyo
-Message-ID: <CAD++jLnMY8zcmFt+OJjt2tqzGtVm6u7eMg_qSmO2XRveUjU3aw@mail.gmail.com>
-Subject: Re: [PATCH v2] media: mc: Reject disconnected pads on an active pipeline
-To: Anthony McGivern <anthony.mcgivern@arm.com>
-Cc: linux-media@vger.kernel.org, Vincenzo Frascino <vincenzo.frascino@arm.com>, 
-	Nayden Kanchev <nayden.kanchev@arm.com>, Konstantin Babin <konstantin.babin@arm.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil <hverkuil@kernel.org>, 
-	laurent.pinchart@ideasonboard.com, 
-	Sakari Ailus <sakari.ailus@linux.intel.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 1:33=E2=80=AFPM Anthony McGivern
-<anthony.mcgivern@arm.com> wrote:
+On Tue, Dec 15, 2026 at 2:37 PM Rob Clark <robin.clark@oss.qualcomm.com> wrote:
+> Use the existing job fence to detect if an unmap on a different queue
+> races ahead of a map job.  This way, any failed unmap is legitimately
+> a kernel bug.
 
-> From: Anthony McGivern <Anthony.McGivern@arm.com>
->
-> When a pipeline is already active, __media_pipeline_start() skips
-> graph validation and increments the start count. It assumes that the
-> initial graph walk included the origin pad of every subsequent start.
->
-> For example, rkisp1 shares a pipeline between its mainpath and selfpath
-> capture nodes. If the link from the ISP to the selfpath resizer is
-> disabled when mainpath starts, the graph walk skips selfpath. Starting
-> selfpath then succeeds and rkisp1 can program the capture hardware
-> without validating the formats on either side of the resizer.
->
-> The selfpath capture pad still has no pipeline assigned to it. Stopping
-> selfpath therefore triggers WARN_ON(!pipe) in __media_pipeline_stop()
-> and leaves the start count elevated, preventing the last stop from
-> releasing the pipeline.
->
-> Return -ENOLINK for a disconnected origin pad before incrementing the
-> start count.
->
-> Signed-off-by: Anthony McGivern <Anthony.McGivern@arm.com>
-> ---
-> Changes in v2:
+[...]
 
-Fix looks good to me!
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+> @@ -1471,6 +1517,16 @@ vm_bind_job_attach_fences(struct msm_vm_bind_job *job)
+>  		dma_resv_add_fence(obj->resv, job->fence,
+>  				   DMA_RESV_USAGE_KERNEL);
+>  	}
+> +
+> +	list_for_each_entry (vma, &job->vma_list, vm_bind_link) {
+> +		/*
+> +		 * A VMA created by a remap step splitting an existing VMA
+> +		 * will already hold a fence from the original VMA
+> +		 */
+> +		if (vma->map_fence)
+> +			continue;
+> +		vma->map_fence = dma_fence_get(job->fence);
+> +	}
+>  }
 
-Yours,
-Linus Walleij
+The original VMA only holds a fence until the job that created it is
+freed, as msm_vma_job_free() clears map_fence then. After that, the
+prev/next VMAs of a remap start with a NULL map_fence and get the
+remap job's fence here, although that job does not map them: their
+pages were mapped by the earlier job.
+
+For example, with V mapped by a job that has since been freed: J1 on
+queue 1 unmaps the middle of V and waits for an in-fence, then J2 on
+queue 2 unmaps the prev VMA that J1 left. The two do not overlap, but
+J2's unmap op takes J1's fence as its map_fence, so if J2 runs first,
+it fails with "out of order unmap!" and the VM is marked unusable. The
+same happens when a map on one queue replaces part of V, and the rest
+of V is unmapped on another queue.
+
+Maybe prev/next could take over the original VMA's map_fence as it is,
+NULL or not, and only get the job's fence when the original VMA was
+created by the same job?
+
+This is from reading the code; I haven't reproduced it.
+
+Thanks,
+Jiwoo Kim
