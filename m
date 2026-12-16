@@ -1,107 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.44
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797386287;
-	b=ooyZaQW7AHQ4ipmIZmMOi42EPHcOCdgTKp8eMM0QMiThnjbtGJp1dWp5bH3RXXfXtoRD
-	 LaIQAtZb4JnnIplmIUzP9uqnmAieIwgrmDRSvgtHvxCK3+tp6H+vO6go4ecfk9VemOPYy
-	 VVieRCONtmERWSwovJxRZ5MVovATcREbZp5TxMHG/dN1jHlhWGCcVn3mYoHVLWp4pdH6S
-	 lp5fjCJ20z/zKVWIaTosYG1la9fUfu2+CLT9I37cQtOStoYfH0BgYGci0CyF38UVGmaOe
-	 W+90mpksMql5Jq91BMbAS7lPLplplXgi3grMdxyuJBmqiNlITmCqQHsI00aXu+9abdg==
+	t=1797388395;
+	b=HgalcU4GWUtPFcOCfUvUcASMvu/ltHSQfQwEdDwDAzCrqqXzg2L73KaQlY09IMPRHbu+
+	 UOj+3ipkJS8LlYMPnXloRiJuHoNhkW/nJzZYuNXgWESwrUIGPDtFmeAh5KMAYGSpZeUKN
+	 yynrZ1KmRieavJMLVGm+7pUg1YjT+CoraVllK4LJy0H2IO+7UY99ZHykC72KoznBgBBKT
+	 RmIgQGGUp0mbqhv1NMXhfpy1zVCBihmiEyUsqmeOCBqYolxH6gSFP1qPhCdL3Eh5I0QoF
+	 QfCxtMwZ8WF+6kxi+OAt9Gysf6N7yOtBc2Qs0++DxMGftSi7Bxs3CrVqK7A5GBcVtdA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797386287;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:From:
-	 In-Reply-To:References:MIME-Version:Date:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=TNL0vhQZY/wAf7mtolRER+y977EC7TBkHy168Z+RePU=;
-	b=Muo8aoqIj34TonGmsSU9ipu6be43zhYNa/bx//KUq5lVy3yjrKe0UzYbjrxelauwYKOc
-	 ErXEEEvNym6spWRUJ5PWssn1dfEfb8RGEelz8hS16LmmxWZHsOwdP9aP5U7/IMltrcTNh
-	 4XaV3i0DL7BPdT/CEMqSAKCZrvZQ8S9kMcO5c207e7vHB9nI9kw075IPHrhRL5Sj+T8CY
-	 IT4gwGBNl1Jp55+sQZewGAewIYZvJ/o425g4p3i0fOnJMw/JXJfbWUwtTjpBZL+DJcL2j
-	 Qv1Wo4YQS5oqcaC/MpbW/uaYWMt6WpS99/gtnqv3W403Z+gKWoJqP4k+/fKSb20iuIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797388395;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Z3itv3MK1v5X8pY6Bk8/FQ2QVKX+ZA50SVd3bOMRi3U=;
+	b=5iO0Z6GhaCtE9WoPKz9OUpIq0TxndENwYVw2FTRtH50x6h7UEae27UkQ0DJEbPeqyD07
+	 mGZAZEHBb07WYU2bxQJDmQpASN88ABQvV5+xZDKwkfqdfwGO4ZnZ5ak2TV4gc9ujU18tB
+	 bP3oY1TOhM+lxGri9FElL6A08fXL1zxzqxPbYCctq8sfSWJiyx5Ly5/PYdw/C90LGvma6
+	 BYrmSX8cmgJio9BABRUg7G3FP5lDfbeRUwnQMJ1+lNXIdnnmWp4ZSkz0AYmvHfGSgIwzh
+	 LWK67nslOi/49XrLZT/7vxIsR6KCRSHnnnsSxbMg8mDGcWAGboO5V9KwosW0gHaZI7w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZmqjAnn4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.44
-Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5RzRSzU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F7B606A33B;
+	Wed, 16 Dec 2026 02:33:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5RzRSzU
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797388395;
+	b=1wEahO3R8wDKcC8Mr85nPYnyBStzoN7fvWZ+EeOmlnD5f+cTMk/0351sjYvwlFlQMAcB
+	 75x74LQo+1GY77Oj+5QStXmJPeceXGJvcxjsEPk9kkxemvEx42GzuMrNg6e6x5esYSuoj
+	 QyiZAHrqaaZ9Mrw1zti2SLvD1Y2+egv9zTwJtoCcMFforIfDxoCyc5wB5ie/PS9QXiHvt
+	 M1RRSmAIhsnNsWhG/aCs1lxwggwalGnCwbBcq8E5uPuMECb7YwPd6NeJl/ux3SMmN85v2
+	 NWW63XtF5HP3kHoUD0VM+xbKMzORNZxF5st74mJn7W00bhr3oCGuY+zltpM6vJ84WPg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797388395;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Z3itv3MK1v5X8pY6Bk8/FQ2QVKX+ZA50SVd3bOMRi3U=;
+	b=o7W1ZUUw3AyJ0cmvZGL3nZP0SD1RES6nx4O+KzG4EeS06bQA8TA1lLhL2ClHFNgIIrpi
+	 gZXAhLVCa3JcYNCfMdn1Bx5yGn0jWHCgsaWsCr5xG6Vb8+/JI8fpeO0beLT3iVXjOLblq
+	 tmeICch2n53db+WT5Jtu/6kLMVKHF9kEL0hgLC6neJYv6xk2lAo6X/vzT2nm1gLKCB+N9
+	 NMp8BAdLOozGh7Rrir0K7vMZzYmz+M/KO8NawVugVwoRRJ764cgS80I7BPpDfspzsdZwN
+	 i/x30YuJs1V/oDKkXCcV4uLSOZtyQe208nmi/DimJMbE9pOJr9iYCkiI1BUg/T0/W+g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27910606A331
-	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 01:58:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27910606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZmqjAnn4
-Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-9215934a14cso12875266d6.0
-        for <linux-media@vger.kernel.org>; Tue, 15 Dec 2026 17:58:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797386286; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Nm1U/jh3BGr7zLl7qgbOQo4sP8gM0qS4oFMNjvkVmQbWtMh8VmfFYItW5c41IsDIRq
-         h80pB/kWG7M7kcqEHkmC/PVt34B407r4Wqikd4ZGozCzQlQjkrarEbXgkARls1mOfLWL
-         m+vrOdsmDsp1TrxWFoZyRBYI5CajFm5uY4B9N5XWPRSnRITl3Y4ZDOopLFHk7KoOjNwn
-         cVD07ehQFeVH1sDVL875x/c/e3sqt2SM4fVY3aZvYsPQcPf7hPtlmLKNVGmPRA+j/vjs
-         o8q3yjtGpoqQXijpkHrgDocJPy9ZoAq3AYI87PmM5AElCQb+GO3KxwPuWarFmE+jpqvw
-         0YCA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=TNL0vhQZY/wAf7mtolRER+y977EC7TBkHy168Z+RePU=;
-        fh=vIZcrsye4Wf2cMC4+IXyvsa3wUPE2vC1bgWEbwTq1zI=;
-        b=TvW5a5OU6IvYnCAGCHRU0a8jNbMAaNYDKpAoQYQ8KuePoIu+FQvLfH+T+gNv0IIbYC
-         4MZVEBUoBAN43VlfLrkE+mk9pGLvvD7EpvWw+6fm+ZckGOf2aBHjhDobbks6hXqLE3QN
-         oPhpliJlMvurbFNX7nBR2A+2wOiWBGiYWK1oLbi6hLFROtqiQS7U5bbU7CR5fya5RfcZ
-         uDd7Uu8Ga2YD02PC2xugavAi5mdrI+VhlM+PcWBb5oDfZD4vpQxsqt4e0j/xZDc/E1Wo
-         7TcQIa9Ya5PGzxUItjdy9VEqLI8u0JEMzKGH2FpocBNNcgbKByxo9ls69m+UL9GISedo
-         q3ig==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797386286; x=1797991086; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TNL0vhQZY/wAf7mtolRER+y977EC7TBkHy168Z+RePU=;
-        b=ZmqjAnn4Pp/z00ttyGNEnbS1xLDFPDV9Svsl5gbLTgc50vZyRuPq3pToxTZInixsoZ
-         ND0C0T1AnjcVWxf7pvaHvv8HX5fM+1/VOhlykg0JK955JKnhLL/A+GeZQsKXU9GutaoN
-         4BMTTxnrMWVtd+c0o5/42bA77zOuG/gH//RYzhdiW8a1t3gTmsLzzTL7Z5Anmla+sSYF
-         UmOKIjlG9ZA9PTksVrgRZ3kYJQycXs0jy90fSHfbCYt5wlHBSSvQbxFCwjGXyPHs5VfW
-         6tsX+SHbD/CUrGFGH+cc/e7T5MG647KF1SnlSrCPFGCJhnx+vcKkM1lAX2FhRLZiRkX4
-         JLAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797386286; x=1797991086;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TNL0vhQZY/wAf7mtolRER+y977EC7TBkHy168Z+RePU=;
-        b=aEClh2tp0PRv1Y7J5RMNavxX6Tc2ar0f1zKxiGKkq+yJDTjf+WpHvDum7bxHUFL/p4
-         BKbAl3uepsjbMwqfqccR0OaAn6dTEMqLAI4HMgjyw/dYjmy7Um8t40oRTkRWn0AjmBuJ
-         t8kGEQP+vm77pt+kDHZNKkQHBcSM5YQbF4JodT+C6u68dokQHbnX55DYCkiZSGXgj3qM
-         yNhsSgsDY4yPrPwRRIlG2TrUPP9BQj7fgSPzhlfGXxwwHXX5F82EmHZ4W9rSng5+HIZD
-         oUjTXoCSVNyOw3a41QGqEQEsZuzlDnxKZvcx92fdIS4MV+WbgMIPQ0Wu/rDnd4XRPtht
-         4x3Q==
-X-Gm-Message-State: AB4q+uHgjxkQ6tpmSqbxUArJ2Sa4ddPhiHjI1oYfgiXKphcxKIIA65gZ
-	GzwQsphf4pdW2P05hLbdVXMVHTO2VAvFzcUq2wGHgw5G3oUzZx0QcDgYrlkyXoK8zQLxtJRLsYy
-	Aevzz2vcTcewxjdme5U2nKSUrhtT4WBE=
-X-Gm-Gg: AZFdTZeUMmBi43e+JZYCeG/IVMyTaLeBxQb+3foiBZuACisWw3YhBSRAXZia+Eq2MYS
-	+UEHumODgqEC2VgiSGkszrmCNYOftaVmw+zw7uD+cDjWTB4BLnu2DISLItDehjD1MIVVzuMHq+z
-	GFyWb7OE/f1U4hnRdWix7IMvrlgijT43QwQSX4TyDi9uXLfDk3urHkJ5ErzUi41xv9Eyxc3yp6V
-	WDgGqCsm8MuooMEslVLrihJ6RWVtY+QpYOCK+iVHV6AG6TGNcePI3CbhGYhG3AwjDFrP4Rh5lCi
-	PMesH9HSlLNmjQRYlcda50oEbGft8tTpczhYFdPHDLXX3T1oO4639KQqiBJBUvz0wLBPQmAnTUj
-	DH/SbjKmkZzgRb8uUJMIiClPEVFVone5Dct9TOC7jR+nF2SSEfZLlTKG9qgsJTr3KFmOsGEGrYq
-	D9AifmtzjW/6PEShSXYMk=
-X-Received: by 2002:a05:6214:2123:b0:91e:8d6d:21c8 with SMTP id
- 6a1803df08f44-924368400cdmr17984596d6.54.1797386286201; Tue, 15 Dec 2026
- 17:58:06 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Tue, 15 Dec 2026 17:58:05 -0800
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Tue, 15 Dec 2026 17:57:49 -0800
-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-In-Reply-To: <741b68cb-2c25-41de-9b82-c7392f4dd350@linaro.org>
-References: <20261215-camss-runtime-resume-cleanup-v1-0-5a262995f188@gmail.com>
- <20261215-camss-runtime-resume-cleanup-v1-2-5a262995f188@gmail.com> <741b68cb-2c25-41de-9b82-c7392f4dd350@linaro.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id D87651F00936;
+	Wed, 16 Dec 2026 02:33:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797388395;
+	bh=Z3itv3MK1v5X8pY6Bk8/FQ2QVKX+ZA50SVd3bOMRi3U=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=Z5RzRSzUYMjZHPk0szXgGUeSkZFossTjHW1fN2pYNM8o5G/3XgrGVoxKo6fOAxciE
+	 nvVjyXjgxRye0qveHErzZn7QER/n6pe8hjz0HPZAUL+0ffqX+h2MCeh+I01UtZkIOV
+	 YtAq634qCnyijESNU5NNZHBCizmHWkChoeVNR1qqysqCAcE0HeOET6+TuPux2oJbOU
+	 VKsls2iGujf2x/MqsVagrYgfjJGBo77cTz2VVOC9NkWGsKjRRLL3nhlnF+N+6/NHDc
+	 0No1VPUjN1onbQP0ceZHOOGldSeOXjYescdrOVdUA1LSb2YiGwbBalM0BvKcW/Twkw
+	 /5Aza4gPPhTVQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3A2045443F;
+	Wed, 16 Dec 2026 02:33:14 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Hans Verkuil <hverkuil@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+Subject: [PATCH] media: cec: core: avoid dropping adap->lock for blocking
+ transmits in cec_received_msg_ts()
+Date: Wed, 16 Dec 2026 10:33:13 +0800
+Message-ID: <20261216023313.501-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -111,29 +90,105 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 17:58:05 -0800
-X-Gm-Features: Aa3M54pFOZSSAX2yY9I-VZCpui5Vxm5HbkqVx3JXPid9V8IW3gehEft5mfdpUzI
-Message-ID: <CALemegGwRnM6DwuGyXxd_spS5w3=fMLSRTe=UKontgpd6GAO3A@mail.gmail.com>
-Subject: Re: [PATCH 2/2] media: qcom: camss: Suspend PM clocks on runtime
- resume failure
-To: "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>, 
-	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
-	Loic Poulain <loic.poulain@oss.qualcomm.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797388393; l=3737;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=QnW62F4xUwzBb5jT02lzAsYSWlqeuaVZaha5pRJRpA0=;
+ b=GXaTZIX14hDe9v3DS5wWI2rOwr+o4jKUvEukNnD34YqGnLr6SmxKe+Azn898KZIE53tx8Dfiq
+ 7wfgrHpsijhCXupX43xo8VtD2OfiH+lx8FHG2MYkkaCiigiX26/TCjL
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-On Tue, Dec 15, 2026 at 02:50:44PM +0000, Bryan O'Donoghue wrote:
-> On 15/12/2026 13:12, Lorenzo Golluscio via B4 Relay wrote:
-> > Fixes: e4a73365ec8c ("media: qcom: camss: Add PM clock support and integrate with runtime PM")
->
-> Not the correct Fixes:
+From: Bin Luo <luob87709@gmail.com>
 
-e4a73365ec8c added pm_clk_resume() before the ICC loop without
-suspending the clocks on failure (and 907488352d41 first populated
-pm_clks, if you'd prefer that). It also reproduces without the CPU
-latency QoS change (b2aa42597d06).
+In cec_received_msg_ts(), when a received message matches a pending entry
+in adap->wait_queue, the entry is unlinked from adap->wait_queue and
+cancel_delayed_work(&data->work) is called. If cancel_delayed_work()
+returns false, cec_received_msg_ts() temporarily releases adap->lock to
+call cancel_delayed_work_sync(&data->work) before reacquiring adap->lock
+and dereferencing data->fh and calling cec_data_completed(data).
 
-Which commit would you like referenced here?
+For blocking transmits, this unlock opens a use-after-free window against
+an interrupted cec_transmit_msg_fh():
 
-Lorenzo
+  CPU 0 (cec_transmit_msg_fh)        CPU 1 (cec_received_msg_ts)
+  ---------------------------        ---------------------------
+  wait_for_completion_killable()
+    -> interrupted by signal
+  disable_delayed_work_sync()
+                                     mutex_lock(&adap->lock)
+                                     list_del_init(&data->list)
+                                     cancel_delayed_work() -> false
+                                     mutex_unlock(&adap->lock)
+  mutex_lock(&adap->lock)
+  !data->completed -> cancel
+  kfree(data)
+  mutex_unlock(&adap->lock)
+                                     cancel_delayed_work_sync()
+                                     mutex_lock(&adap->lock)
+                                     if (data->fh)            // UAF read
+                                     cec_data_completed(data) // UAF r/w
+
+This can happen both when cec_transmit_msg_fh() already disabled
+data->work via disable_delayed_work_sync() before acquiring adap->lock
+(causing cancel_delayed_work() to return false), and when
+cec_wait_timeout() is concurrently running while cec_transmit_msg_fh() is
+interrupted.
+
+On v7.4-rc4 with KASAN and vivid CEC, this reproduces as:
+
+  BUG: KASAN: slab-use-after-free in cec_received_msg_ts+0x24e1/0x2660
+  Read of size 8 at addr ffff88800cada468 by task vivid_cec-vivid/77
+  Freed by task 111:
+   kfree+0x303/0x530
+   cec_transmit_msg_fh+0x1459/0x26e0
+  BUG: KASAN: slab-use-after-free in cec_data_completed+0x1ad/0x1e0
+
+For blocking transmits, cec_transmit_msg_fh() always calls
+disable_delayed_work_sync(&data->work) before freeing data, and
+cec_wait_timeout() checks list_empty(&data->list) under adap->lock. Thus
+cec_received_msg_ts() only needs to drop adap->lock and call
+cancel_delayed_work_sync(&data->work) for non-blocking transmits
+(!data->blocking), where cec_data_completed() itself frees data.
+
+Fixes: 9fe2816816a3 ("media: cec: cec-adap: always cancel work in cec_transmit_msg_fh")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+ drivers/media/cec/core/cec-adap.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/cec/core/cec-adap.c b/drivers/media/cec/core/cec-adap.c
+index ee8a200..1f05a3e 100644
+--- a/drivers/media/cec/core/cec-adap.c
++++ b/drivers/media/cec/core/cec-adap.c
+@@ -1295,8 +1295,18 @@ void cec_received_msg_ts(struct cec_adapter *adap,
+ 			/* Remove it from the wait_queue */
+ 			list_del_init(&data->list);
+ 
+-			/* Cancel the pending timeout work */
+-			if (!cancel_delayed_work(&data->work)) {
++			/*
++			 * Cancel the pending timeout work.
++			 *
++			 * For blocking transmits, cec_transmit_msg_fh() always
++			 * calls disable_delayed_work_sync(&data->work) before
++			 * freeing data, so do not drop adap->lock here;
++			 * otherwise an interrupted cec_transmit_msg_fh() could
++			 * acquire adap->lock and free data before we reacquire
++			 * it.
++			 */
++			if (!cancel_delayed_work(&data->work) &&
++			    !data->blocking) {
+ 				mutex_unlock(&adap->lock);
+ 				cancel_delayed_work_sync(&data->work);
+ 				mutex_lock(&adap->lock);
+-- 
+2.43.0
+
+
+
