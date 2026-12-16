@@ -1,103 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797434618;
-	b=v1pxYbXgD0f2zw5oNCyGJ6h5VtZ7QA3zAUgWSvfzzCvbNW8DruYWbAtzMlTfWPFA++L7
-	 dio4CQ59k/NOuD/zJ2oXX3Ps2ssNC2jKK7Lr5rfyenaSk32GPQp4nmucyGoKMJii/V9Lm
-	 uNbg6Az470KmHtSbMUeXIc7v9Ss3595PHSCMaMdu04FPr08jOwdaVUniDZX/CG7TP/a97
-	 cLDVaO+HHgY+9KS3dcfA6BbXlgM7lnvvN4EqcRYv4gpjVQzo0kJHON4yzkNKiJ5gpju0S
-	 JAhhvVkyH4yiZxuvKv0NHXEKJhILbWuqWcJE5xOIktl1MZHT9spuhJ4Aekz2lBRzrjQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434618;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797435510;
+	b=tMTK9BC+QsLy/OVH1obWXy6nlvN07Qgbqp+Q47CPxbTJeKO0Jphx1dVqoaM5DtDmlKhq
+	 LLdZoP7aa8s4eGOupdxYDNS1idKAFI8JlulBPP7LpGpmeARnQXOU5uVpiyDgVbQqJcVq+
+	 dOjrhdRxlEMhC4BpiKQKGBLPibSxT28y1q2/eoj3/CRXz8LtQKVbNfGC/36ftGElq+W9J
+	 toFvw5zD6ZjVsIsLXS9YEBFgGjwQQdeFjptf7EHwcNpA2axC0DfKRPDeN2Rob5kt8Ipec
+	 5Jl3UHRrM/BM9En3RhfMB/DiMmZZDD3UJ1Sxi+LA1IHOGe7UUQVwnIiEHbLFBkJWvAg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435510;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9it2eXhl2uCANJLfzmmi8C7HEPNRxpqQDvMkRq8o9tE=;
-	b=hhJUvml+l0+Fe6yjyfQ9Y6ZpoArujCQaDq0XsJU3MOD1dJ+dS3k7t6j5miQHL3GvjwFg
-	 dTqBgJTo+huA6aXthuQwFNVW7fUbehygTYJRRy/jPI6+5K5gsbvjYqR0l3d4DOG7EO7D1
-	 G2AUD0bdjm/i06wmhLwxHgOjVz6iUnFKtmrfaHLjWznZ4NRtWtjIej4kaZ0PjrxcPKbp9
-	 vyV5T9AiCO4iFQnAhm8kVFoCF54rcKWTJuqglz/BsbtzeyijROoJA+0bnAd1Gln5SQNb/
-	 whUPIYr2QtEAWuN890L/iozpe6jgCTFa3z6/XazrNOetUiH8oEPh8/FqpETGNTzWIXw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ED6+7SGA037/HlAb2e145dQI7a+2dG0lUBlaTfloe2s=;
+	b=ofa6URLYBVz1LjxuBocnZhsLo87k/rI3qWXUgTbWL7Ip/06iITcZPK0ikTyy6+OrUdCJ
+	 3RD/Qpkn7H/lO1Jke6kp6KeTLSVBvAH18LRDnzCt9HiyLcmTmd+zbf8GIFudDoE+z0VW3
+	 XPeauS5qU6E+nMw4Y8mtytWBwl/eUaSwKKMywZ7Zjbm6fnDFgY+Y3t/7D/oneVRWFO49t
+	 hOEc0pova43UfqEaI4fOrrPg0t/nA3Qo95OhGaKdejA/G9BgMCZuPTaHhjAZn+fvcxjxv
+	 DnMX/Zb4/o5ykfMp++tc5q05MeafCMID/DdeR5s8P1Y8tuZa29Vs7RQoEkKdFWfmjEw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jfrh4n28;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
-Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N6OeA9Qd;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F822606A32C
-	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 15:23:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F822606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2D01606A320
+	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 15:38:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2D01606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jfrh4n28
-Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-68025ff7ea2so1983008d50.2
-        for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 07:23:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797434617; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fT5u1cNROqVh5OoOyIlPTrZxk1EUoqvOp4oTJ1yXAIiqkJMpXmh9mHbGCwCPm/yBJz
-         mZ1xR47Iffz0Mg+Wk1/xkgWLuVRbX9SkmbHRqdyEWdn5vo/ssBK9RAjooA4f9jJiyqr+
-         j9YohCNfiDKpBsLeJySG+3vihCDQi9LR+zKYLLO+uGsVupiNwlFZjS6mlnStg/xw3mbb
-         +gT5W+kJIz2OO9gkjkOjDJE1n0LlbRYTqF9Z9E2m0Q/FdkN/q4DU0d9/0eqmh+UNFeS+
-         TQMgCAt3XaxVgTSXVu4QaKM0NRvhLXQTtZ+TmUjupGpxdoLeBQ08xkCdI8CLzj+Uye61
-         VPwA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9it2eXhl2uCANJLfzmmi8C7HEPNRxpqQDvMkRq8o9tE=;
-        fh=04foMOneyoVqDuKNmwUL+mEwq6KmCYxVKIOhr4MhRvE=;
-        b=IGvs07VrWpF+oO7GS5bBhlsPeIW+0fKykK3ZSgKUjfIsVpRv0CXuwSS33AJalkbTb8
-         3w+71NVzYdQxxdfVxsAWhCjZuPApcEHf/ABbnjMDguBKinu7hcxrHFL3HT7K33prdanV
-         b/ZPh8zOOnsyOMC3OU0ShTnbZL6edsZW2aERJSJ6mxEogEupTEQqO5r9ebMkw3j5q54R
-         4jMbh+er39H6fH20+8aAa+2yA+Wb/YakaRH9HioCYzUcJFYsbwnK8AigVoJw/xTkp+ot
-         Y1IcfacWCyKCuvHGgBRBkEL8lblDxfbYPhFUo2Ur/KpQ069eT5ZKNTsYMYsBxzkkhA+2
-         0r5Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N6OeA9Qd
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so3692475e9.2
+        for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 07:38:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797434617; x=1798039417; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9it2eXhl2uCANJLfzmmi8C7HEPNRxpqQDvMkRq8o9tE=;
-        b=jfrh4n28UJQA3nAbCuvZFG/El7KaMKqx1gwNoEkuHFOVxha3nDFrQphijfX/4ZhIp5
-         TTCoduGBSSJ1bRV7yLzNXmhscZN+bDvYocs+erMaS0/545KxiBKbXNyhU9v5YGlvsuBs
-         mCy02HF+VOUggJZlXHw1aP0LiyuQg2Ttu2zUzy+dqj4oPXkhOQ3m1VfQJ1i4CrQXo2JZ
-         SIkoKqDcLk4lgchOQT/Dv7jTk2os7Yev92f/rvgLcYCt/xK8+sG6y4vksh36sHNfdCaj
-         aVlOGDwX8cctCpDn0KPjDqgaj7jX8fwPGdvWxrOet7wgegKb53CVzLwQKF5dhXGJeoN9
-         PZuw==
+        d=gmail.com; s=20260707; t=1797435508; x=1798040308; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ED6+7SGA037/HlAb2e145dQI7a+2dG0lUBlaTfloe2s=;
+        b=N6OeA9QdcthQ5YCyDGc9rTpTmskqfnKCkXvm0TnyQgLLFhFcnBL+xjgDdei5WmkXj9
+         FToa6Jur6zJ9R/0oXFQU1SOrrbozyc1i1TG/MYglP7EHRc8LS38r8c70FsjSKdCqZyzG
+         dsCkUo1kHEsab4o53PfxkUriKDtjjWkVzLFVBq8bLMJ/7Gw0jbV4Cef448Mvz3PKdaIP
+         vwhfV8Nu2T39LAtLq4yLu/YnqVCRYIDp86WVG3TyRLFsA5NAMuZhua/pxcGcstBwB803
+         Bx2KZDPHJ8CDICf383l3M87LjBJD4bRtdKR1XeWIeau/oBcFsm/TA+R0cafmvyCpTnbk
+         9rtg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797434617; x=1798039417;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797435508; x=1798040308;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9it2eXhl2uCANJLfzmmi8C7HEPNRxpqQDvMkRq8o9tE=;
-        b=iDbF2O/1VYd+K9Gih0emFmqVHdFLV7LPbNu6L53erzcrIrz0m6+eAv3/nJm0uqw7rT
-         9y3HHO7W5T0IyHAARySnu6exJCQ5tbDfiieScw6xZtv80UMyi1XcI6j1ilJJlBFig+1e
-         JnyOOw+dbwABxW9f6sJso2NtFN7fDzq1iMVkeCPy5FOyLWd0WgRNOlcPOg1Y7tisJEBy
-         2oi7OzGhdeaqqlslpOFIuXZfZvCRIn3FZ7MkTmh46NONSKqkAWFyWTCBi9uyChv+SF72
-         AgPlkKT6tVe14bA7oPsw9PHOom/8q1Ev0zKRy8V+2xTW9P76QCGY+8FPi+1Xl6EFJ15R
-         0xUw==
-X-Forwarded-Encrypted: i=1; AL+hErFuTuTEXF+TA6or6ZlbDT7kDdlelvohdV8g1AyzIwgk+Xx+s+2pT2kvRYs8Y1hZ6oEQkJ4sE4GPHL1H7A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHz00ayq9fg8Gc0makBAYHWsTC0iPoK+Q6KM9cyi5id0CQEFMgN
-	PrNmS3sp/ELkFMnbWVsh1r+sNuvWadQuChRFXNRQCKwYQuwCiMV/VH5AErR2trGyGgd2OM7SqwT
-	1x1AocF6+n7sSDKhI3CCVhdS7kZAkNHo=
-X-Gm-Gg: AZFdTZc/pur9U1lwlp2+ccKx0RCK+kkt0Opg/jdJBtciBFs/3+VuCwgn21vW4WPH2Qf
-	DehlQUZcBrsfFOcMgMg/9KXr/zqnTsmbI9H0DtmGINdep7caOXh14B0A+A+mvPVxcHKzCbI+SVA
-	GaAPOshpbEQPsBNZ0tpS0RGqCb524sHo8hZXBakUHtp0Uaf9eqfW7k0eJUnihiguBkCr4fkCL9D
-	xrScQBQr8p/zVR91Q+05wXW5Nslv6RGdEs0sgcXLzThUZxwC9kCmussTdTIxDDX6oLrVkKiRSy9
-	YD4WdOPaUtz4oXtKC9Aivjbe/uHlxYdyA5RQVQbRo1h6zXnAkg+a9nJnRGtKo1CzEKsZmWhQVIQ
-	gNLoR6xUHeYn7rp7StSnEf60imc6Qfa54OTxvumfDeso3pbt7sGWYqORH88RJEN/9guYe8leDn8
-	vQTP6e41hOzOJYa5A5w5Eo/O5WiVnDlD+OiGztbWZXcqu4M+TNAicHmw5irDJDeDn9FD6VOqj+c
-	PSSmesHbM6ZNgwdUiwIyi7flTso3tKcUd8IuVH59XTpjQqy652tm0u8Pb7lVPyglHx9KzLZV8qH
-	VSKf6lk=
-X-Received: by 2002:a53:db04:0:b0:67c:2488:b2de with SMTP id
- 956f58d0204a3-680a3df25a8mr1077563d50.3.1797434617464; Wed, 16 Dec 2026
- 07:23:37 -0800 (PST)
+        bh=ED6+7SGA037/HlAb2e145dQI7a+2dG0lUBlaTfloe2s=;
+        b=16Y3PRWzM0PxfU7vDo9LnKg3INIyjO0g5ychnvpaE0BxqkVzpD9LkOYmrjGtm5K9Qg
+         KjTuD2hAhS63AppP2a1z7LTdXCnWuq1JxWhz+ZQHOj1icj0qNq7+RTD2jqYGEUZI+6Xy
+         eKkEKL5fdOnQ1Q6W1f8SaZp0q0n3HAq/timPmdS+zFHH3QBOvlsrTQwf8jmdr1vs6eU9
+         KRhvFOJiV3RK2WNTmR6aO62UKKYTqP5YQs/zxqibGRWhk1W0fYliABgIzg2qVt4ykSV8
+         soc9xfK0+0vGZHKTAdqDZ56CZAAgd+MDwXP3Q1docQUvm/z3yRALAH0wagUOcAe6eCtw
+         snEA==
+X-Gm-Message-State: AB4q+uH4yY8qb6OgHYGioixINNYx9M1fdwqjBKVoYAzzQIljVuEDceTR
+	mriunM1aZymzBQHCTM3OT2f5yvwHttlmqxPl2L5m6jqJizK/2Jesfq2A4fzolYzj
+X-Gm-Gg: AZFdTZefHfPDTUP8SHz02A8tNMj4n6TY3lu9Fg1F0bRWJnFC5mlvY+9Kh+gwOHP26ZQ
+	N64SOHk3RofmP08FT1WVRjguZ/PtQuXIeOApheXh4lfb+0gc8fCOpNDoFcBFjhUNdz3QhmSHRTx
+	qeBCI+EWe4OTI9zmUZPC5a/sbSZQnqfJmJr0UAyYOPspTrtCxrDhDLE8IRNZddYWQjw01lHNEMZ
+	C36iDUk8qo/dyj8I9Lr+bJnsfSwNh2YrvDU55Q4txcgYNNKKqItmbTdmgLIseCwn61y3l5FYrjQ
+	SEkY+b+oTKlxo9ao+ZLgfyP2g21N2lAvEkc5t77yVnugIiLpw4P+C0zrNSaVfIaTHUa5ksaVEfs
+	nSEpH43AJR4T/GlWQvYvbgsj2GyiMkmopb6BG+0E/3ewIOQ0vRjxgzDT3vxoQJnK2qk6WQqxlB9
+	JF/wsSJVZaZPOhReXLLqTHXVBqI6GYIOWOG8Itp4p/J8m/ZDQ0fwZr6nESwQcRMsCn4vseDRLhJ
+	TNagwz92IMKhZOto+3IpBiGR81FxbO9X2z39H3SSEwyf02WJItfGMYaYnjxEf4tucgES4AFs4g0
+	flQVcuz+qn1UoRqRR390BmtmQGGbR+oanc81fKgeSfhbiHinZhHDs9TKAo4GNka8+vVn8dKisIk
+	b1IK6//IRPeukaHjcWotx6E1w31CAJv0cgZSTI4JzIXhPXkC8ifdNvyIgEytEriioNmuNaJ7VI1
+	TFRxIUNt00ISEFNd5dQ3GJlU9LIOs2Fny0Xidd7FbsDhWP7cLvqxh+v0XJzBLqh+wsO4aFE5t50
+	5L+zsLSb9FoFQsFd5IOW4jkWdP+XqsA8xhx
+X-Received: by 2002:a05:600c:4f0e:b0:4bd:8835:d13e with SMTP id 5b1f17b1804b1-4bd92d19196mr59767345e9.15.1797435508065;
+        Wed, 16 Dec 2026 07:38:28 -0800 (PST)
+Received: from [127.0.1.1] (156-17.hsh01.cust.lightningfibre.net.uk. [212.221.156.17])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8968fc11sm145131445e9.0.2026.12.16.07.38.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 07:38:27 -0800 (PST)
+From: Sheridan Hutchinson <sheridan.ph.hutchinson@gmail.com>
+To: Zack Eckersley Pallett <zackary12389@yahoo.co.uk>
+Cc: linux-media@vger.kernel.org, mchehab@kernel.org, banan@ludd.ltu.se
+Subject: Re: [PATCH] media: mn88472: stop the firmware download spilling into
+ other registers
+In-Reply-To: <20261207-mn88472-fwload-v1-1-3f95fc35d2b0@yahoo.co.uk>
+References: <20261207-mn88472-fwload-v1-1-3f95fc35d2b0@yahoo.co.uk>
+Date: Wed, 16 Dec 2026 15:38:27 +0000
+Message-ID: <179743550746.1712946.17911745541494977048@gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -107,30 +101,45 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216132522.10586-1-anandajiths2006@gmail.com>
-In-Reply-To: <20261216132522.10586-1-anandajiths2006@gmail.com>
-From: Andy Shevchenko <andy.shevchenko@gmail.com>
-Date: Wed, 16 Dec 2026 17:23:00 +0200
-X-Gm-Features: Aa3M54rrMpyHU2WHRTCdfHRLsooXD8JuZE4bU5bu7w65dntitl6N5rjCMu0BCY4
-Message-ID: <CAHp75VeBvXj-k10RMCJfWrHZJjW2hZC9oezHp6TrqMMca_SSqw@mail.gmail.com>
-Subject: Re: [PATCH] media: atomisp: Remove unused version header
-To: AnandajithS <anandajiths2006@gmail.com>
-Cc: hansg@kernel.org, mchehab@kernel.org, sakari.ailus@linux.intel.com, 
-	andy@kernel.org, gregkh@linuxfoundation.org, linux-media@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-staging@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 3:26=E2=80=AFPM AnandajithS <anandajiths2006@gmail.=
-com> wrote:
->
-> Remove the unused version.h header and its include from hive_types.h
+Hi Zack,
 
-MIssing period at the end of the line.
+I saw a substantial difference during initial DVB-T2 acquisition on an
+Xbox One Digital TV Tuner (045e:02d5, DiB0700 + MN88472 + TDA18250).
+Once reception settled, the stream was clean even before the change.
 
-Otherwise pretty good finding!
-Reviewed-by: Andy Shevchenko <andy@kernel.org>
+I tested the effect of your patch from userspace on Debian 13,
+6.12.121+deb13-amd64. After resetting the tuner I wrote 0x20 to bank 0
+register 0xf0 before the first frontend open, then let the stock driver
+load dvb-demod-mn88472-02.fw (MD5 088b891ac9273ff8c6818fca27b24d81).
+I haven't tested a kernel built with the patch.
 
---=20
-With Best Regards,
-Andy Shevchenko
+I reproduced the register spill you described. With the stock sequence
+0xf1 read 0x00 and the program counter stayed at zero. With the setup
+write 0xf1 read 0x22, the counter advanced and 0x02-0x0a retained their
+reset values.
+
+With Tvheadend stopped, I tuned directly via Linux DVB from 634 MHz
+DVB-T to 682 MHz UK Freeview DVB-T2 (8 MHz, 32K, 256-QAM, FEC 2/3,
+GI 1/128, PLP 0). I counted transport error indicators across the full
+multiplex after lock.
+
+* In the control immediately before the change, lock took 1.05 s but
+  errors continued until 5.96 s from tune, with 76,851 flagged packets
+  out of 181,440.
+* Across seven HD tunes after the change, covering two hardware resets,
+  the first packets arrived 0.76-1.04 s from tune. None of the 395,430
+  packets sampled had TEI set. Each sample included at least 2.1 s of
+  clean output.
+
+In Kodi via Tvheadend, six of seven switches to HD previously hit one
+or two five-second decoder timeouts. Repeating the same channel sequence
+with the setup write, none of the seven did. I also confirmed the
+improvement after a cold boot.
+
+The acquisition window might be worth checking separately on your
+setup. Monitoring an already tuned multiplex would have missed it here.
+
+Thanks for finding this.
+
+Sheridan Hutchinson
