@@ -1,98 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.29
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797416736;
-	b=p+Grz6hRPD7aOi5JvyAUJ1e3U9RauA6Db1ohR9GLCsnihmu9ELS5jVqPzTSlqm2xKVax
-	 AqJAndMyOw+fBAGHgoR/4lBrSfj9WBxgllYE/VFXdAajzH9sPQf3DrqZx+aRc9weN4qfT
-	 WGoR+vL6NNEQTJWLfsWVv0JzkwX1ghep4IoHXv71RvFgaPu1CE1kdF71DsGBO5ZGIO0on
-	 a/3dFlo1mHkQ8zcj3dLePjiUMgT1uG1zKYQALOALwhEAReeXms6NHjtqXtHmQuSOIRImQ
-	 sk5oBniKt4iIO1x04uzd0OBhrBMN3pUPPyndQWK040CAv76tAZ9+trNfsBEafP0BNdg==
+	t=1797416759;
+	b=DPdrKwGG3WwgZoER2DtfgVNbCbUl3A8k1K0Pih8XY7ZeD4eTcr9z6rKlPb6L7kE1Om74
+	 2FbCp3h3qac3qEYuK8ZcJCEBH0PCJhyIEAf+jDrPQ1c4QVKvgCW4WO1WclIACwKbjJ3au
+	 omJ0A30HURN3E4wGzkiGJ0QM5L5r+Jy8C3cXbe9mU5+TM2k58XRIy2Rp+GWhC0TBaMKkd
+	 uwRfFl2NKuNoLpNMKmGZmMJzKPkK57pGGVhaMCS3i6+rqFERW5m/KS0AR/4hZoQWXFSZr
+	 cQWgPNxBWkb+0rDyI13QPNLZl7dfXYx/ZFC0r9LKSU+0MxiQMQnPUt/bxfGODFNlTZw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416736;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=a1VS/Yg25ONBQ81hboqSJyYF0xQ129ETkvEK6PeXphc=;
-	b=uoCskd79yE+iaNHwcI/orJfdzjdH/VRmECy5N+VkGfMJGdrbDpcUXAeei3zkkV2v3fHq
-	 3WSS9lYHWQli8jiMHjoMqKBRc+/qlbazSInWoBQntuATkYAS2ZGfEr4vb7EMUMdHTT6B6
-	 XBRj7xGsG/2C9LQFrimDhz5zDW33JEJOCaC87pZJ8cDisfSEgedYK3N70qe87C93XsMaW
-	 BNSdko5SDqW+08ZyfI2uu6rLVU2BVXlqMWojJtiLwx8Zx13z3wgGcUXxf7PHEVVQ6I8ju
-	 40DPNjQ76UN+jI2mPfNf/ZiEg5daFjLib8m+0WAefhvNSx0yE6QWkTI59TcoUJz/gXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416759;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=RR6vuUGDSzT2YkKtndrwnaHuWHnWza8e4fID3SpsNkw=;
+	b=WTLBZemjTytxf7xlJVCJgfL0IYiwUeF25xOrwFHYm2HekqWHN+idSe02S20GcgYK+Qw6
+	 OfoQTa3RhiG1PomoJVMS+flEi9q5ja0O8sSlDutaKVA6X5d7jRTuorZQJAyQWsOnXJ9WN
+	 CxUVagYEbgssPLo5k9uehOyXKYzRon6Wlj7RGx6VyIWzVtsgZWQV/mk1U8W93r2VOACPx
+	 A3olj+MMsI9TELlYvOEZL1TMdqOn447wqevrPok5iD7Fs1xW67inZjw5MP0O2P5x6DP+f
+	 GMK2BATtombDHw3/cdFUhMHdaBNelicnSyOl1QcnJronEluBqSkkzNdZwpDYIhNPLCQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ntrCmQ+w;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.29
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012029.outbound.protection.outlook.com [52.101.48.29])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u1chl0mE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63331606A68C;
-	Wed, 16 Dec 2026 10:25:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63331606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B392606A6B9
+	for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 10:25:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B392606A6B9
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ntrCmQ+w
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ALFMgEDPaIAmc+YPYfZEzxDnm/ov+DXxgonexYtsEXnb0rMX6czIX3QOJiqnbMk9m/EjjtUz8MIGoZRJZMdKUGobfgN/oe+1yPTlnF2Qi4+NIzJ2L6lm9P4ZQGhorUOglJQozMDpF7asbsZFyX5fw9TEMeDokAF3Tqc01/4nUYw2X5jERm/zmgurRnGfzbJAQGb8n00XF3s3HaIhODCpp6J91HsLz2vemrlFs7+/XLx9Yp4qe70CMwgi2cUMAVTSAyfoBCa+RMc5tNnKrC6zrQJ0FapOb4AtQVl5vj0jqywcfVMkDFvRyDKBVcdLG6H7H1sq165onKeL+ssZn/wVgw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=a1VS/Yg25ONBQ81hboqSJyYF0xQ129ETkvEK6PeXphc=;
- b=HSoxytGHzX3xlo5GBLqvYVrP4era/2/0wf6Fw9iLP5Sj6YAY/0E/7yb4P80/7apA1tRcAblrI2JJh3JzHuw9VbFCTNA5mYWtnHoMqz68cxPTpswyFRd0I8KKHrj1l//iWKj2J7dQOReUJxiGobSZpParG6PFiECrkx9BjVWweawD9GKPp9dufl472FWlSBr+q/SgpB1J8JgWoXGTuQXLLHb0TIYUdMjYItOc7WiJe1siILJ2pyxdF3+7+uaYP1TBDJljcHu43gxlgRaAsB3+6FH6y0GdMhehGWRAmKJgMiykdqtYOTZ+V5LrnFVdYgXhTCWk6Z9kp1QNpvtjzCD6pA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=a1VS/Yg25ONBQ81hboqSJyYF0xQ129ETkvEK6PeXphc=;
- b=ntrCmQ+w7ctxWxug/fC8vfiZrjk0XW0Fa7D9gGv/MsC4w7a6pDP7MtvJ0ADpJgit4n652llxxzqECAsdgymir2CthJlj1FVSHzZtMKzMjgx2sdGF7MuckIkU+M1ZVEbHQ1wENoFoWIDu9qFjF5eku7BmU5B/IZZ7Q2VYCEHfR6w=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by SN7PR12MB7021.namprd12.prod.outlook.com (2603:10b6:806:262::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 16 Dec
- 2026 10:25:32 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Wed, 16 Dec 2026
- 10:25:32 +0000
-Message-ID: <0305af8e-cb6c-4c06-93a0-4e63b84e14a6@amd.com>
-Date: Wed, 16 Dec 2026 11:25:28 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/7] dma-buf/sync-file: Allow split
- allocation/initialization
-To: Rob Clark <robin.clark@oss.qualcomm.com>, dri-devel@lists.freedesktop.org
-Cc: linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org,
- Jiwoo Kim <arpe1618@gmail.com>, Connor Abbott <cwabbott0@gmail.com>,
- Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>,
- "open list:SYNC FILE FRAMEWORK" <linux-media@vger.kernel.org>,
- "moderated list:DMA BUFFER SHARING FRAMEWORK"
- <linaro-mm-sig@lists.linaro.org>, open list <linux-kernel@vger.kernel.org>
-References: <20261215223743.233144-1-robin.clark@oss.qualcomm.com>
- <20261215223743.233144-3-robin.clark@oss.qualcomm.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261215223743.233144-3-robin.clark@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0053.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:cc::18) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u1chl0mE
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso4234056eec.0
+        for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 02:25:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797416758; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Rt8tUZFOi1ajuEfRQRl6UqM7QLWnKTs12muw2XdExk56yjctFs2B0RZoP7YmQYGZSc
+         0O+AIvhx8k1byS+VQsj147MfI3rfpKLFlmGExpN6EmJVwGRvZIVZSps/HO7PRZT7WcEl
+         LzND6b/Ztr2ojNJlNpMSL5gUZ0caEbtO2CYCMXLSGBugKzFK9YwrxC9Q/AXElX0YGAkU
+         ORPVAkimoDL7SebdbQUiBmQ0GcNVazmYAdsUU4YhG2yTMU0s8910/vglPijVKBUttwZ+
+         j9/ejC7KV5X68ZuzLoLBVExrU6IJYJz1ma4JxwHYT4ZpMpOSltFo0jy2y1zEs0XvWepC
+         rhUQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=RR6vuUGDSzT2YkKtndrwnaHuWHnWza8e4fID3SpsNkw=;
+        fh=fq/72fUVRlcFUmdbeB1CM8IkZpXXF/aUsrmjcNz0aEs=;
+        b=T4X2aUSP9h3jJQ1WIAdf6ry07l97ApAELAzF1TbRwAL04iH8/mJOkw329F9c4Hlt/z
+         1ivP9KD98SXvGMYwP8I8Y+bhpSe4NttfR3XjyyBrTqglZ4jm9lYpVKkBDv8NX8Un3+4V
+         cBpyMG2pHEud79A8p8BAJal4/w1Z5kC4XDNZB2f8JD2sT506dqEm4qBhRnSOO1veP8sj
+         6GTCGtESOjvRmHo+Ex2MOt0I+dI61qNfrYidJuY3TuyHzBMNyp+ISMZnAfIo4jbl3UQO
+         AU+usz4Oy3EYSwM3OF4YROWo/WwDqrC10Ik/Svlkcu8XH7ssY+traL1AlDz6SVUp4eWX
+         Q04A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797416758; x=1798021558; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RR6vuUGDSzT2YkKtndrwnaHuWHnWza8e4fID3SpsNkw=;
+        b=u1chl0mEMf68j+bGeKF9qVZT8Pz3zKfS7GToPE608MWI/v+fHHoB+KIlMUAzZXiwvm
+         XBRJMYApqgAfz0z5IptXN/uXRRqSmcbbEL1gnodGTEvZFpge77i8kz7c9avhIwUKuQGS
+         wKn0zNPaEVjFbwMOKu1XX8ugoFd7q1w0G6cuADrc83YdkXken7oBBQXPn2fhNvT3r0BL
+         V8CO3UAVv5keRKu+JgLT7K2fnTF7QVqFgp770BUXFfgFlOeCoSbKYkVEqlYGmbEczs7j
+         MqIA/Cy8h+NYlagHKRZish9WZQvV688LgYbo/NejtFO3LLxn6Q03qPzpzh4swqgkBpIM
+         5E5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797416758; x=1798021558;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RR6vuUGDSzT2YkKtndrwnaHuWHnWza8e4fID3SpsNkw=;
+        b=DJy0XDB+kMbeT5t4nWZj/7+SP7sKKkn977lvIqa6z+uufjATeqCpj7ZTltt9L+9Z8n
+         tDYHl5H3p0mUPwwM3xBjSNJaTCq0/ZKp072/9GxX53aVq1EFBzRtIgjRQ/LSeqvQjvI/
+         SauAP6KwnylNXq0f2740boiWa2/9CnkbxLptEyV5rSxUvgRZwAPe0VH4dpFkyuD6b5R8
+         rbp0OoxvxMN+s//fmIgdLTXK2becf0Dz3D+SM5uAVFLulRC6shhmd4Zfvd7ZDFujB+Fa
+         4GuHA83twgUxZ2ibLMnhnXcycQeklPfr/rtCFyXUV12/dJwp4UsPuXJaxLaqA3UL0t85
+         5ahA==
+X-Gm-Message-State: AB4q+uEetlCF+czzuhLJ9vrJirgxdWO3II9fGmmdZfpAlx3A9tRPQMgL
+	VNhEvzrXQj1/NhkOpRh5a0/aoLe0jKAKoQFFC3QKhyA5b2D6N0AZ+i+VPueaWbLoQnOd76znmTy
+	zWbPGyZgDP3xHhG0qn2SLVCBCt8BEJ4K6QSs8
+X-Gm-Gg: AZFdTZeXARq+zewE+PM1OOIl/4l2JP+h7VmYnXPe/gx6BJ2VLsyWH+5Xvg0bumwvfu8
+	+YJplFcKV5bCgeX/8mchfwLx/utQb0H1iAcRKhxV6uYpvqhN4sr70YzDxPkxm81+TvR+XaNSxE4
+	DrcW2Qcgbdzr9Seya7ZzTnm65svYYcHJRSdJ2siyWmxV4JZgxuIYfu+AguP/YTumKF3rXJrriwC
+	tbbKm/u0G449raAnriUtq6Ly6Ltm+43H4lQRT24ymMf4v3lcRHD494n5yeZMDPQMDZbhG64C867
+	FvxUHrV53nnhzqTxMo6bik9gW3C9BkXZVPNj5ubPza+fxb2G0m4A9HvPuUs6CzDmo++4MWgy1ze
+	hTschHCIHyo2CXlXvJnaRsKphfrmKT0A0CN2zJVIjOhmz+FSmuiwOUvlpc4nhhhhEQLzy+qIJYi
+	V4D404AOKlUGN9sOr2yRTPiYSeOCi0e3UQRxMq2BXZeqx+c4evNjWYdOLdAhdwEPfzfVQL4S7x
+X-Received: by 2002:a05:693c:69c3:b0:386:da66:671f with SMTP id
+ 5a478bee46e88-38a577f2cd5mr1687452eec.28.1797416758032; Wed, 16 Dec 2026
+ 02:25:58 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -102,162 +104,174 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|SN7PR12MB7021:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2882cfd5-5009-41f4-8f3a-08df5b5eea22
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|376014|7416014|1800799024|366016|10067099003|6133799003|261021121427099003|261021123027099003|261102130727099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|261009223027099003|261022105027099003|11063799006|4143699003|56012099006|18002099003|22082099003;
-X-Microsoft-Antispam-Message-Info:
-	NBjIzquf6kpYSZN9sf74I6VU1NmGJzOFtpv29qj3yzHtfhT8VAZRcje5odXYpHULV18T1yGWmSCg0ITagf9pA+POGutekuasl0nnPdcdDcrVvl0clQli4NvjO0syGIC4KqZul8HA5txFtYipXaIF00/x/nZZ6eOSP/OINKY1UXz163lUF4G91L4rHOQ9MPjuY5kguvluzTtfP3gGRZSF+LaTZ6pSXVqrql3TIYf4Ei8R/82Z/kY3SBck+AJGuzviqdioBNd5kHRpyyHbRlevHivUBM6h2eutU8BpgN4lTVTiNJI5nHRpHwmDvoSyj6dlWfj2azh+tovmQM2fIGgMmraDHB5ML7IBKlk6S3BljSdSFqaI5ChhAqZhZ7DZiCkxsu5je72250k122pmwunMXT9F8XRqQbjZwGqRe5rfUufemwUsukeYxExg8dwMQTCD2WVX7rxnPxWs1zs9YVlTBIR9+OEY4mk/8Kg9r+ilpL5HFLEJjiqe3pwErJqCdaH5Ym1/JxCpWvTPrLGXBM7h0UPItAtDWzGJoifqGR1NL5TIgVpDAjEySrx2G0N+fv1wY6iigP0MRsmMg4MwjQK3AfcCFKCi7walO62Z8cJlQC8WwSku5sGvPgm/QHkjv+7JS0lyAQaRlNnLKdVlgNSv69NBN/KkzOQ64QP9RUT+TRA=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(7416014)(1800799024)(366016)(10067099003)(6133799003)(261021121427099003)(261021123027099003)(261102130727099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(261009223027099003)(261022105027099003)(11063799006)(4143699003)(56012099006)(18002099003)(22082099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MEdyYTVRYnJrMHBRVEhaL1pWVUlOMHRyNmp1bVNabkVtUUpINlk5Ry9GRCtm?=
- =?utf-8?B?bnBLZTRqeU9zUUZ1T3gzeXJmaWpCcWJZQkdXdGdnNlZBemtVMytuZG5YTUdw?=
- =?utf-8?B?U3lGem0vbkduaXE2UDBEVEpjdm1YWHR6RGZGdW4zNkJWeHhyYjJQZERJQjBF?=
- =?utf-8?B?QVl4TG1HWm05K2hQVVIwQkh0RkpnSk9iVHlqNExzUFJoYTUzamlCNk9RSWV0?=
- =?utf-8?B?T015TFhQMk1WeFg3VmxtNTh3dDVQVmFjd1N4a2prbmxVQUxMdXQzM1hoeGJo?=
- =?utf-8?B?b0pCQ1hjeFYxSlhyUGozT3YrYmV4akYwWHhxL210aER6UWZscmQrbkNSTFpG?=
- =?utf-8?B?UkJZVkQ5MElyZHIzUCszbXkzL1RrV0h5c0trRzB5Qko4N0kvSXU0YXI0VjAv?=
- =?utf-8?B?ekFsSTJ5bEJSd0xSRGplN0tPTGJldU9ZeGx5VWtraXV1T28rS1FJYXpza2xh?=
- =?utf-8?B?cWpMZFp2STVMRGQrK2xvMTVicEZ1SGtEOUZxVGpQODFqTCtDWFNuMjdPc0V1?=
- =?utf-8?B?U1pQTjVqaW5zRWNBMzB5bWlGMVlFYzZ3cDliTXM5aGZpTGN6TzJCUmNvR3J6?=
- =?utf-8?B?STlZZ3hCbUtjbWZZNktIS1pQTDdPcHVHajREbmhndFd0VHR4TWFWV2wrWW1k?=
- =?utf-8?B?c2ZnSXBmWTR3dEpEYnE4Q2l1WEdnTkRNb3BFUDdrVjUwMzRaUkx6cHRIcjdC?=
- =?utf-8?B?OHNLRU5yMFo4QWpOaC9QZWdFYS9DcUJVejd0MnFVbnN4bmF4dXE0WXVoSVJr?=
- =?utf-8?B?ZGZDYmpVeDNDeWNjM0FCMGlOTkJLT1lUTExGc3lGL0hFOS9JYTB1a3B2ejNF?=
- =?utf-8?B?OEtObWQxa2JwUjNWanhHNzVtWjhuR0pEMFlNUTZwdWQxNkRiRmRjTGdxMHZk?=
- =?utf-8?B?aUZMV3hDTFNFMGUvaytaZ2NGSkV5ZW1VTldLUlU5MjBIWUhmVnJqeWNITzNG?=
- =?utf-8?B?NFVRRGNVZzUrL3JIUzJZRjBmV0tjTkE5YU5pQWkyb1ZpTUJFR1A2NUdheXBV?=
- =?utf-8?B?OUF1azhVdVo4djN0VFFBeU91QXgzTjM4ZjRkam8rc1hMNXJrMVA4TVNobzQ0?=
- =?utf-8?B?enZzQnh1ckkycnorYkVZcVN3bVE3a3d5bkNUZ3F6T0V3TXcwaTk1MVd2aENm?=
- =?utf-8?B?SnlnQzZGdi80dTNTbHprS080MnkvTnNsSkdQVzgxc0ZZbkNJbDR3ZjBydHB0?=
- =?utf-8?B?cDd6emVzTlcrbytEV3NSY3FlcTNFUFQ1WGprc1R2L3hVSWRXUzZjYWM0MGlt?=
- =?utf-8?B?Q3hJTmduY1B2cHdDWCtkcDdvR1Fja2pDVnlwUkJVM3JLQ09JWUtndFcxTE94?=
- =?utf-8?B?dU56ZHpLVTZ0YW1GbWNhUitTZ0MxNURzSk4yZkIzdEJVRWk3WCtUS0pETWhh?=
- =?utf-8?B?eEdmTE1yNWdpRlVsbFpYWSszYWk3V0JZKzM4a3RQdFhsZ3lRcUpneFlQR0Ry?=
- =?utf-8?B?WVd1NndQSnJzWm44aWRjaEkxeHpuTU5OTDJQRDRXNzB1NThtODBkWHJ4RGJj?=
- =?utf-8?B?VStGU0FENTdOQVpHbU5WTlJzVFhaem0vbnpsZDZoZ282YmtEeXV5bnhHTUlh?=
- =?utf-8?B?SjdGMml6aStpbUpWejIyVzVnaVFoRHEwc1ZOdnI2dzc5RzR4QlZERGYxTWNr?=
- =?utf-8?B?SzlUTzZkSGtna0tXRkU0VzRjbjdIYllxRGo4TG0vWHF0aFJHSFF0QWIvODdQ?=
- =?utf-8?B?eFBqRnJqL0JrZTZzOEJVbk9sMVJvaWJhMTJtZlNIRjBuUVV6cjBjWmtIc1lC?=
- =?utf-8?B?Ukk4emxBb3gxcXhPMjJUYURXdlYzWVFJQWZuWnBhLzJHYmdDVGFQbFpaVWJj?=
- =?utf-8?B?V1BuaGMvSUFaK0lJd3F0TEhEbGZaUGhkdTEyVHVFTkZJcGFYOTlsT0xxWHZN?=
- =?utf-8?B?YkJhNThlZHlpQ3BxakxwSTdlbk5LQk1sekk4ODN5bnBjbjA1bWxKNmdpRzAy?=
- =?utf-8?B?clA5RVh0VEc2Mm1NcTg5cnRCL25Pd1Y2b2FGOTNWUFNpblh3ZWt2S3FBdE1i?=
- =?utf-8?B?RU1zQWpGSVZLMGxDbVdXYXgwMXdDR1JPcnlqL25JWkVLTkVkbHl2Q3JxTjNB?=
- =?utf-8?B?ZXN5YVFzbGh3TE5oWjVhc1ZNREFZNGpVeVBTOWdFaERVWEw0cmViQXFURlhB?=
- =?utf-8?B?R1U3clJicFJNRlNFZmgyK1ZRZC9mc0RaYlRtUmxaTkhXY0F1RWFQRHppWlR4?=
- =?utf-8?B?MGlFSTcyRWt3RFRjZ1BINTFTdHZkc3ZVYW53SVkrVklFa0hTaUdQUFg0YzB1?=
- =?utf-8?B?cm9STWFjQ1lRWHdsQWpoQXNiZldQbktNZEQ5ZGxQRjVhZm8zUGovdmJvcWFs?=
- =?utf-8?Q?irtotKbQta4Gs5HIwp?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2882cfd5-5009-41f4-8f3a-08df5b5eea22
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 10:25:32.5201
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: /zigxLj/vb3zSHjJde3R9+50bKJCoc/wMPXHzsZpysVvCh6ios2/f67nAaNAruzw
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7021
+References: <20261006153619.304520-1-clamor95@gmail.com> <20261006153619.304520-2-clamor95@gmail.com>
+ <20261120213147.GA2510168@killaraus.ideasonboard.com> <CAPVz0n3-+m6ke=RmjWtTtDChBi6n695ndYsyQ7XN4WwNQtQUtw@mail.gmail.com>
+In-Reply-To: <CAPVz0n3-+m6ke=RmjWtTtDChBi6n695ndYsyQ7XN4WwNQtQUtw@mail.gmail.com>
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+Date: Wed, 16 Dec 2026 12:25:46 +0200
+X-Gm-Features: Aa3M54oaC1cqRFcewmq7nu7-oQjMAm0ugN9Xu2LIf66IA2eBMRZVsJexQtZyoYo
+Message-ID: <CAPVz0n3OaCKzgkARyE8GnC5eMCu4BohWhsePhFKQc2LX9JWwJQ@mail.gmail.com>
+Subject: Re: [PATCH v2 1/1] media: i2c: mt9m114: Add get_fwnode_pad operation
+ for IFP
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/15/26 23:37, Rob Clark wrote:
-> In some cases, such as drivers utilizing drm/sched, we'd like to move
-> all potential failure points ahead of drm_sched_job_arm(), which is
-> supposed to be beyond the last point of failure.
-> 
-> Enable this by exposing the existing sync_file_alloc(), which can fail,
-> and adding sync_file_init() which cannot fail.
+=D1=81=D0=B1, 21 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=BE 08:0=
+1 Svyatoslav Ryhel <clamor95@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5:
+>
+> =D0=BF=D1=82, 20 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=BE 23=
+:31 Laurent Pinchart
+> <laurent.pinchart@ideasonboard.com> =D0=BF=D0=B8=D1=88=D0=B5:
+> >
+> > On Tue, Oct 06, 2026 at 06:36:19PM +0300, Svyatoslav Ryhel wrote:
+> > > Currently, the driver's binding exposes only one endpoint, which maps=
+ to
+> > > the IFP subdevice's SOURCE pad. This configuration causes failures fo=
+r
+> > > many devices using this camera because both the DT binding and the
+> > > one-to-one pad mapping logic map the endpoint to the wrong pad. Fix t=
+his
+> > > by implementing the get_fwnode_pad operation for the IFP, which corre=
+ctly
+> > > matches the endpoint to the corresponding IFP pad.
+> >
+> > The discussion in the review of v1 died out after my last reply. Let's
+> > continue it there.
+> >
+> > https://lore.kernel.org/linux-media/20260721103845.GJ50424@killaraus.id=
+easonboard.com/
+> >
+>
+> Yes, sure. Mt9m114 has only one fw endpoint which co-responds to pad 0
+> of IFP, pad 0 of IFP is sink. Implementing get_fwnode_pad() allows to
+> map endpoint to source pad (pad 1), the sink pad is linked to PA
+> internally.
+>
+> > > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> > > ---
+> > >  drivers/media/i2c/mt9m114.c | 39 +++++++++++++++++++++++++++--------=
+--
+> > >  1 file changed, 29 insertions(+), 10 deletions(-)
+> > >
+> > > diff --git a/drivers/media/i2c/mt9m114.c b/drivers/media/i2c/mt9m114.=
+c
+> > > index c6c950d5c8f3d..583cf47aa652e 100644
+> > > --- a/drivers/media/i2c/mt9m114.c
+> > > +++ b/drivers/media/i2c/mt9m114.c
+> > > @@ -9,6 +9,7 @@
+> > >   * itself based on work from Andrew Chew <achew@nvidia.com>.
+> > >   */
+> > >
+> > > +#include <linux/cleanup.h>
+> > >  #include <linux/clk.h>
+> > >  #include <linux/delay.h>
+> > >  #include <linux/errno.h>
+> > > @@ -1019,14 +1020,6 @@ static int mt9m114_stop_streaming(struct mt9m1=
+14 *sensor)
+> > >       return ret;
+> > >  }
+> > >
+> > > -/* -----------------------------------------------------------------=
+------------
+> > > - * Common Subdev Operations
+> > > - */
+> > > -
+> > > -static const struct media_entity_operations mt9m114_entity_ops =3D {
+> > > -     .link_validate =3D v4l2_subdev_link_validate,
+> > > -};
+> > > -
+> > >  /* -----------------------------------------------------------------=
+------------
+> > >   * Pixel Array Control Operations
+> > >   */
+> > > @@ -1383,6 +1376,10 @@ static const struct v4l2_subdev_internal_ops m=
+t9m114_pa_internal_ops =3D {
+> > >       .init_state =3D mt9m114_pa_init_state,
+> > >  };
+> > >
+> > > +static const struct media_entity_operations mt9m114_pa_entity_ops =
+=3D {
+> > > +     .link_validate =3D v4l2_subdev_link_validate,
+> > > +};
+> > > +
+> > >  static int mt9m114_pa_init(struct mt9m114 *sensor)
+> > >  {
+> > >       struct v4l2_ctrl_handler *hdl =3D &sensor->pa.hdl;
+> > > @@ -1405,7 +1402,7 @@ static int mt9m114_pa_init(struct mt9m114 *sens=
+or)
+> > >
+> > >       /* Initialize the media entity. */
+> > >       sd->entity.function =3D MEDIA_ENT_F_CAM_SENSOR;
+> > > -     sd->entity.ops =3D &mt9m114_entity_ops;
+> > > +     sd->entity.ops =3D &mt9m114_pa_entity_ops;
+> > >       pads[0].flags =3D MEDIA_PAD_FL_SOURCE;
+> > >       ret =3D media_entity_pads_init(&sd->entity, 1, pads);
+> > >       if (ret < 0)
+> > > @@ -2097,6 +2094,23 @@ static int mt9m114_ifp_registered(struct v4l2_=
+subdev *sd)
+> > >       return 0;
+> > >  }
+> > >
+> > > +/*
+> > > + * The IFP has only one fwnode endpoint, which corresponds to the pa=
+d
+> > > + * linked to the PA (PA SINK), while it should be the SOURCE for the
+> > > + * next media device in the pipe.
+> > > + */
+> > > +static int mt9m114_ifp_get_fwnode_pad(struct media_entity *entity,
+> > > +                                   struct fwnode_endpoint *endpoint)
+> > > +{
+> > > +     struct v4l2_subdev *sd =3D media_entity_to_v4l2_subdev(entity);
+> > > +     struct mt9m114 *sensor =3D ifp_to_mt9m114(sd);
+> > > +     struct fwnode_handle *fwnode =3D dev_fwnode(&sensor->client->de=
+v);
+> > > +     struct fwnode_handle *ifp_ep __free(fwnode_handle) =3D
+> > > +             fwnode_graph_get_next_endpoint(fwnode, NULL);
+> > > +
+> > > +     return endpoint->local_fwnode =3D=3D ifp_ep ? 1 : -ENXIO;
+> > > +}
+> > > +
+> > >  static const struct v4l2_subdev_video_ops mt9m114_ifp_video_ops =3D =
+{
+> > >       .s_stream =3D mt9m114_ifp_s_stream,
+> > >  };
+> > > @@ -2124,6 +2138,11 @@ static const struct v4l2_subdev_internal_ops m=
+t9m114_ifp_internal_ops =3D {
+> > >       .unregistered =3D mt9m114_ifp_unregistered,
+> > >  };
+> > >
+> > > +static const struct media_entity_operations mt9m114_ifp_entity_ops =
+=3D {
+> > > +     .link_validate =3D v4l2_subdev_link_validate,
+> > > +     .get_fwnode_pad =3D mt9m114_ifp_get_fwnode_pad,
+> > > +};
+> > > +
+> > >  static int mt9m114_ifp_init(struct mt9m114 *sensor)
+> > >  {
+> > >       struct v4l2_subdev *sd =3D &sensor->ifp.sd;
+> > > @@ -2141,7 +2160,7 @@ static int mt9m114_ifp_init(struct mt9m114 *sen=
+sor)
+> > >
+> > >       /* Initialize the media entity. */
+> > >       sd->entity.function =3D MEDIA_ENT_F_PROC_VIDEO_ISP;
+> > > -     sd->entity.ops =3D &mt9m114_entity_ops;
+> > > +     sd->entity.ops =3D &mt9m114_ifp_entity_ops;
+> > >       pads[0].flags =3D MEDIA_PAD_FL_SINK;
+> > >       pads[1].flags =3D MEDIA_PAD_FL_SOURCE;
+> > >       ret =3D media_entity_pads_init(&sd->entity, 2, pads);
+> > > --
+> > > 2.53.0
+> > >
+> >
+> > --
+> > Regards,
+> >
+> > Laurent Pinchart
 
-Yeah that is one of the reasons why pretty much nobody is using sync_files any more, that was not well designed from the beginning.
+Hello there!
 
-You need a rather complicated dance in your driver of get_unused_fd_flags(), sync_file_alloc(), submission, sync_file_init(), fd_install() plus all the necessary cleanup if anything goes wrong.
-
-I strongly suggest to use a drm_syncobj for the command submission and the later calling DRM_IOCTL_SYNCOBJ_HANDLE_TO_FD with DRM_SYNCOBJ_HANDLE_TO_FD_FLAGS_EXPORT_SYNC_FILE instead.
-
-If you need to get this working cleanly because of some legacy userspace driver stack then I'm ok with it, but I would rather like to avoid the additional complexity.
-
-Regards,
-Christian.
-
-> 
-> Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
-> ---
->  drivers/dma-buf/sync_file.c | 30 ++++++++++++++++++++++++++++--
->  include/linux/sync_file.h   |  2 ++
->  2 files changed, 30 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/dma-buf/sync_file.c b/drivers/dma-buf/sync_file.c
-> index 2166bbdf7e4a..18244bb68914 100644
-> --- a/drivers/dma-buf/sync_file.c
-> +++ b/drivers/dma-buf/sync_file.c
-> @@ -20,7 +20,17 @@
->  
->  static const struct file_operations sync_file_fops;
->  
-> -static struct sync_file *sync_file_alloc(void)
-> +/**
-> + * sync_file_alloc() - create an uninitialized sync_file
-> + *
-> + * Creates an uninitialized sync_file.  The sync_file must be initialized
-> + * with sync_file_init() before it is exposed to userspace.
-> + *
-> + * This is useful for drivers that need to move potential failure points
-> + * to prior to arming a fence, as the allocation step can fail, but
-> + * sync_file_init() will not.
-> + */
-> +struct sync_file *sync_file_alloc(void)
->  {
->  	struct sync_file *sync_file;
->  
-> @@ -43,6 +53,22 @@ static struct sync_file *sync_file_alloc(void)
->  	kfree(sync_file);
->  	return NULL;
->  }
-> +EXPORT_SYMBOL(sync_file_alloc);
-> +
-> +/**
-> + * sync_file_init() - initialize a previous allocated sync_file
-> + * @sync_file:	previously allocated, but unintialized sync_file
-> + * @fence:	fence to add to the sync_fence
-> + *
-> + * An unitialized sync_file created with sync_file_alloc() must be initialized
-> + * with sync_file_init().
-> + */
-> +void sync_file_init(struct sync_file *sync_file, struct dma_fence *fence)
-> +{
-> +	WARN_ON(sync_file->fence);
-> +	sync_file->fence = dma_fence_get(fence);
-> +}
-> +EXPORT_SYMBOL(sync_file_init);
->  
->  static void fence_check_cb_func(struct dma_fence *f, struct dma_fence_cb *cb)
->  {
-> @@ -70,7 +96,7 @@ struct sync_file *sync_file_create(struct dma_fence *fence)
->  	if (!sync_file)
->  		return NULL;
->  
-> -	sync_file->fence = dma_fence_get(fence);
-> +	sync_file_init(sync_file, fence);
->  
->  	return sync_file;
->  }
-> diff --git a/include/linux/sync_file.h b/include/linux/sync_file.h
-> index 790ca021203a..da0ab3dc1d1b 100644
-> --- a/include/linux/sync_file.h
-> +++ b/include/linux/sync_file.h
-> @@ -55,6 +55,8 @@ struct sync_file {
->  
->  #define POLL_ENABLED 0
->  
-> +struct sync_file *sync_file_alloc(void);
-> +void sync_file_init(struct sync_file *sync_file, struct dma_fence *fence);
->  struct sync_file *sync_file_create(struct dma_fence *fence);
->  struct dma_fence *sync_file_get_fence(int fd);
->  char *sync_file_get_name(struct sync_file *sync_file, char *buf, int len);
-
+If everyone is fine with this change and has no comments, may it be
+applied? Thank you!
