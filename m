@@ -1,116 +1,120 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533363;
-	b=X+r7qkIoQG1fleoEvVxPUX5Xm5D7UGQTZK1CUYsFMzj/fcnx/Gaj8ShztPtepFGFWaRx
-	 nOyVyfnDXPLLlyuFoufmZaeGXP8xjft/VowSVepUN2zDEc85RdXqNtKkvcchsXiz0ZLp5
-	 PeKqtEMpRb1jiYgYcWkHJ/r+RlfqpHhMBdgtGgncLh5cMPxrg8lb976WBBzJSrHdVAlTq
-	 9oaR/SFID0l+ZhYilCErPmqh+cVfsRQjhKWS7E7PZSRFupYeIyEwfW4/WoHigc3GaEL9X
-	 WrdQBPFIhwIb/ohGkgwBRP8nTdNjwnRj5UEsxnAD+AiEDhwEvLABRXYP+i8aZyWKllA==
+	t=1797533369;
+	b=DwBIJbBoCj/jnE65zXOA9+SlEjSleFO1cteNnmi74QN9+vBe//CR9UJVFWwwtasqKZeT
+	 NvuV57SbH1xxExBbgtQqnVhFb3/94IZxL7ZiIQMb71Y5OhMCNepb2pCUui8Lad2KbRLvo
+	 tTiacqyE4ZG9iO8boSXBqh+grG64eKZWP2DjszCvZKKrZ6mtQKa+L3N5Vc52uyMg7/N7s
+	 owneH8BkFz6+yz49FI06ErZfSmJS56460e1/MfMOD5SoIW2QR0ZKYx4p5jPc5919p/6vF
+	 owYMDDmODJbobfHfK4M5RKvzkhS0jHzKmxNwsWfG4IFn6MykP6uEX9nH/eqKQdPcL1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533363;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533369;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=nl04iFJCQp0MITL5Zihew5diSS6HmSX2icgUhiH+nyo=;
-	b=Z0fQY6lFO7gT5F/25iNrkGpfiVmeB016zUVivHkASVmr0PyGGhj2gZ4Q2y/r/5Pz0UP8
-	 dR+SvnXFDxEadLrZRrFrtWX30LXqg/Ze9twGIPRipuUolJ5tZnH7bvnV4DxXNNPRdNluj
-	 bMbIOQnosZfejKS+r5vpV2XFkoRulHFTbZuUptm1x0YZ2IpsRJDV07rm0tZiD0IF7KQR4
-	 1SI0JCW7htCbbD1FgQ2NEwwdvs+pmSQgYx0eqj9P960tVApfxqrtHPUjQcllT43enQ1UJ
-	 GtPXTzFcA6HXGe7+qqtTDpg0Nq2pUju7pDicEyT/HnfVV+T8afAeuhl8o7avNK1D62A==
+	bh=dxGQRDk8pOmzqQ4roni0h69BVdS6OZzfZ56nfe6HgR8=;
+	b=N/P0b1mVuYKAXy3rePurMCK48JH1gIEzizeBqoqGPOe0SKNlPPM3zBKFY8ypljylatAm
+	 53/HBzX20tgZ/XGxNMNaVDpCtxdVL+JsMPkYE9kjN7DitGLQpk7MYdO1ZAHJny4a/RMdj
+	 LBBb016zBNRmvHptYHmtC5n+DBAI+OZZGKOmdksmMzWW94PdUT9FsFhHdhLVjkMNsathe
+	 ZyhuSu7aqKm3F7BExfRtW413tug2zYq8RmA3kERWNFKuuWPwOliuwted3zl6oOoVufTPV
+	 3NOsq1pjINURCx+Tw+4h04KJy4LmWU8gdfpoNCUn22wCToRcV9rIo6qvuXdgrollzIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hy9CDZHf;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IbMccG4m;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="k/ii7okk";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YipMyG80;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 474EF606B792
-	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 18:49:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 474EF606B792
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC4D0606B978
+	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 18:49:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC4D0606B978
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hy9CDZHf;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IbMccG4m
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8TEJ891052
-	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 18:49:21 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k/ii7okk;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YipMyG80
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHHMHxO1264306
+	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 18:49:27 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=nl04iFJCQp0
-	MITL5Zihew5diSS6HmSX2icgUhiH+nyo=; b=hy9CDZHfvLeiBlNHx6lUbJATHmV
-	Hpw+FIOKo3yRNy8pmR5S8P4tCZVcfMohecylznP/9sVbGa36jG/GscZB0i+wPSvH
-	XQQwuFLcEO40WYU5aRapHWsHSO/GwGjP5GEwgpjaK3IEtamfMU28NYMxN2ZMLfRY
-	MHTTWwD28BJGAFLsNouvJJyeAk52OeNBOuFpq9mvlQT6GPVlOhGnC2Abnb6u8U/b
-	wzFhWOdzZVAA/QXlaxH+QY5CVwE2jIkx+IUrpQ3Yf3LoMui/He84TMBEqCO/LrCv
-	GI46CPKD4wOVL70sZCWi5WUBlxH37dwqVAFdpHOrZ8DRivp4nmvhvTBvbgg==
+	:mime-version:references:subject:to; s=qcppdkim1; bh=dxGQRDk8pOm
+	zqQ4roni0h69BVdS6OZzfZ56nfe6HgR8=; b=k/ii7okkmpR1lOJZ+CFzySbKfwN
+	OQExxiyWXIC/qPjaqjP7UNAQ+82GJmlTkv1Ix+hJTeRhXd8rtuEpwFOC/zF0gKrY
+	1Z5n1IBwXyyRmXrJaYUvHIdhKWzBmPNXVX5ox8mOU5JJf6A4pP87EW6TBcKgfZbp
+	faS4clkiSU+zhqIfKPdQLl7o+0v7owmmYLiFdWA5TPeJ40W0ylhww2v4ciP8nUY5
+	vbBihe3+Gr8kHLa9RzORLoNUs1GUPvjNb0yQXAIZfhJNxjCemWc6dNsAutrAT2vn
+	bf3bsv11J5ikMyFl70qukMOcban/PFTvDaiZHZZxb8BJ8KR7eqoiXb/2OAw==
 Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jme8s20pw-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmm310cn5-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 18:49:21 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f531930252so14165985ad.2
-        for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 10:49:21 -0800 (PST)
+	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 18:49:27 +0000 (GMT)
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f0578f1d51so16159915ad.3
+        for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 10:49:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797533360; x=1798138160; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797533367; x=1798138167; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nl04iFJCQp0MITL5Zihew5diSS6HmSX2icgUhiH+nyo=;
-        b=IbMccG4mcvCKoItMCNAt3z3X7y5AhBGT1vmtqMhqmXcqdDKT8Sr743mfmke7U9NE52
-         btzXmAQYwRYUAOKgH5YwYtwJZ+gjjltXTHCZ9MkqoxqZubBL3Miqs1Wy24r9E8jU9Xpf
-         vfqux3iGY0V1t6kS03RvqAFmBohduuiTjH9ENoUAfyuSFYHCFoNdaDSlqWOzpdLB3Cr7
-         NvpHUnLUSndNUESPrkKCo7qvo7o7bhFlBxs4VpFQ1YuqkTQhd2Prv2gNroz0EaYiG3pS
-         GYaE+RvKXg2NGAsJiIja2aiMbfmrqK9nR/EbgJrwkOidnhobx7Do5J/zS624jG7zXgqB
-         S3eA==
+        bh=dxGQRDk8pOmzqQ4roni0h69BVdS6OZzfZ56nfe6HgR8=;
+        b=YipMyG80btx8nNaEXPl1+HWYfakP7VgsylO+4mEbryp+QzfWQauFEWYtfRsztJ46OO
+         LTJEHuT8febNDJlF+z9FyFVxL01NuA6RyqaAvGljqROXrKLE8mcn+xQZUboBvYTV9gxr
+         KVQtUkfLQM/sM3ozE/BcG8iVq1xA1fJKvdURNW20ngFF8EY0KfLpsiL+fJnfYSpB1pDq
+         t5fwhV4u/ohocQWV5EsswQDxvmLMC21yMB06X2ElJPInD/tty0xs0iHOmOHUWaNPeanh
+         OWdNvJjcwrRGElsvzzpfvRUoHdwU23n10ILWGvAlKpW6En6FSIiomyz8Pbbkk9Ewaaas
+         KcAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533360; x=1798138160;
+        d=1e100.net; s=20260707; t=1797533367; x=1798138167;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nl04iFJCQp0MITL5Zihew5diSS6HmSX2icgUhiH+nyo=;
-        b=I704wQ46CMyF+SyFew4wrRNa07dVw+4yCOAtx5OS4tOEPaeY12QIMU1W+n9BOF+sIM
-         M+FQTx6QDghSowGJkYUJqkoQNYeM7YAkS+kT37Alw4K/gp9Rf2jQLmnpzJURfyKYW25E
-         +ZiyWllToi4/BbHMmWT0UYZ79HRtYYi3VAxojG1yDL0SIU0Ol0vNmeSax3kv6FwgtKWK
-         xXkiMkGvO0X2ipSNrzHtOLtXfsmXyMtPWEXmTCiXJXI7Ev+7ej0mJva+e1//DpV9Ft9T
-         pe94WCVIkDon5GJD0CPahx/ahvcMFRLiPjgsHNnlAbyoFtvJxJX88Fini2aU/WW3Db8p
-         +AWg==
-X-Forwarded-Encrypted: i=1; AL+hErEwIKKRjAtRpxtxJeDLxSaTxZ3iinaGhE/TcgY5CoW3ygyg5ZZ7wo+iqYd3YV+SX6/dyOONmNy/SvmJZQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEiXIYNSWQn6C0aGXE0GACvSMDsA+AnmZGYcSvWOYfV9CcqdTPS
-	xDE0SRx6Ok4DZX3q2BT98D4owtrvYUpMkCDJADipRXdcypyuI3KVX/izsO42g4Bu7Qh2+wrFjp2
-	ftjxC0CIDidfJCSaVcH5ESlLAdLXwDc/Rwq2e4Q/y8SX6d94yBGtE7zQiLh3Uq7nD4g==
-X-Gm-Gg: AZFdTZfCgxzdDi2lyK5jCNrDNnOOq8k7kGRMFj8u26RbZfCeQ0xnyGscDjijSb3fg2k
-	tSuBF/pZb4hkMhU3CaeNrrLi4A0YlBT4cBdNbWWXxiVav8XUUhzRLr2B55nnuCGGbBJlBd2I2Bp
-	jAgXWDDri5yUy6gvikitCGcqfmPiN/6XWEsyCuz2Q1mXDKdBE0Dq5o5zMDaS+Ou/BX3zfLC1XCP
-	0j97dp0VozSozDhmP3mAtf8+4muXX3yoNUJ1bPhtGNi8fiu7KF6asGz3WNK5F3VVkT/uLYScYH2
-	Q6HOwelziWP3/2kDrIOkkgutoBQBh2bPwO5upt/8Iq6CzUI4nHgJk970wAyaz7Cs0tSy9/kEnRJ
-	MD/2rW6ee0Zynb5AuLyQIo2HE2spiqjbLmg6blqIJGwKR8+w+AxOdLAAd+Jg0cYGoyA/ZE4L7Es
-	w6qzL9jCrgB2ol
-X-Received: by 2002:a17:902:da92:b0:2e9:a16b:c251 with SMTP id d9443c01a7336-2f5488dc775mr27167445ad.3.1797533359880;
-        Thu, 17 Dec 2026 10:49:19 -0800 (PST)
-X-Received: by 2002:a17:902:da92:b0:2e9:a16b:c251 with SMTP id d9443c01a7336-2f5488dc775mr27167115ad.3.1797533359189;
-        Thu, 17 Dec 2026 10:49:19 -0800 (PST)
+        bh=dxGQRDk8pOmzqQ4roni0h69BVdS6OZzfZ56nfe6HgR8=;
+        b=oE8ey3XxonCAZN2aeeE+OvhZNiGvXT+QWbE6/zPqn2fzj16M1On7tn0mkVMRGCjvnv
+         ga8ErjquW8Vp3mTWsodVdLX1Ks9U8xlOy17vUztG6fouZL+AGbI1cguz059HoAvocFW0
+         FG3IWkEM1vXXdiw+/7joLxCsc7jaoXuB6SXvi7arNXkkkc1eOm6VCgdvdZZqkSAy6y9I
+         jOcCbyz1IInr/XjOjWHMUd+9YrucjF7r8tgcouJA6SjooCsbdoP2D0dN3JMw9g6i6fGG
+         I7j3lfrsWKwvts+uH7DmLmML5OpCgKvTWHyOyKJvqrXjL9WrljIAfm3levhgTARM9dcp
+         I1/A==
+X-Forwarded-Encrypted: i=1; AL+hErFfeXeuh9z9iTD+JNI0/bebeIxnvEdXYwjHic08q3rbKEQgpDu3544OijpMjSbKaRoHO/qIeQzpWcrPPg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/lIoBpv/D6M3nJej/J6UQi/gYrrz6fNoiaDX6yJ+TjUQ5uNqA
+	IXAv5Px3AULMYmA1SKg5Ksmfj9EJLr/iBrG5s7aX8CmG2dE7L2ug0NBykDlh1SmrcfPwAO3JfKe
+	bZfSBj1rBMsBIbZfAAYhjV0eNq9oOn+vAUST2refzUyyaGMNExBuCxOe4m4Ulhc/bvwAEqQl1Dw
+	==
+X-Gm-Gg: AZFdTZe/cnvPAgj1Idiv1N1JFtXaZhV2jJe0Q7ats4YkV7jUTkCZ2keXf2WN0D0oDZ/
+	sRTlcyns/Nlo8aS5gwqPFymCICAj/4r2BRIhpogz8LPJ1xk2NVWm+DUP1BbLn4sTk3ojlBJ64Vc
+	lX7OLDq5fJhnx5OrZTAXwdoLfBmNnRnSJ4XmEo2LUwNIm9PW32FgZY+7QPBCK74Twomy2uA5v9g
+	nRy44t7tnFtZef79M7FlqwQOiKvCMUPfPfmoyplyFlZLhUkXClSnv9BvRNCbtnVFvQjySdPY0Ge
+	RyY08kclTDRx4dzjBRG1zYLpQTFez/QMZdLpa3F3IYPDpyKa5gCB5C92nHIu/36xw5YYp7UwCJm
+	6l9ErHvgZd5XDjjMvSpKCY8k+45VHlFRxI835shHoRryZ5JUOJMYb6Khha4wIGQT3xSNVv7bdDZ
+	m74HUlz/TeLPGy
+X-Received: by 2002:a17:903:240d:b0:2f0:4ebf:84e3 with SMTP id d9443c01a7336-2f54916a5d8mr27470545ad.60.1797533366556;
+        Thu, 17 Dec 2026 10:49:26 -0800 (PST)
+X-Received: by 2002:a17:903:240d:b0:2f0:4ebf:84e3 with SMTP id d9443c01a7336-2f54916a5d8mr27470345ad.60.1797533366033;
+        Thu, 17 Dec 2026 10:49:26 -0800 (PST)
 Received: from hu-diproy-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm83683545ad.7.2026.12.17.10.49.14
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm83683545ad.7.2026.12.17.10.49.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:49:18 -0800 (PST)
+        Thu, 17 Dec 2026 10:49:25 -0800 (PST)
 From: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 To: bod@kernel.org, mchehab@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
         conor+dt@kernel.org, andersson@kernel.org, konradybcio@kernel.org
 Cc: dmitry.baryshkov@oss.qualcomm.com, vikash.garodia@oss.qualcomm.com,
         abelvesa@kernel.org, linux-media@vger.kernel.org,
         linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Subject: [PATCH 22/36] media: qcom: av1e: Queue frames to the firmware
-Date: Fri, 18 Dec 2026 00:16:10 +0530
-Message-ID: <20261217184700.2460913-23-dipayaan.roy@oss.qualcomm.com>
+        linux-kernel@vger.kernel.org, Sumit Semwal <sumit.semwal@linaro.org>,
+        =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+        Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org,
+        linaro-mm-sig@lists.linaro.org
+Subject: [PATCH 23/36] media: qcom: av1e: Return the encoded frames
+Date: Fri, 18 Dec 2026 00:16:11 +0530
+Message-ID: <20261217184700.2460913-24-dipayaan.roy@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
 References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
@@ -124,868 +128,475 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: ETu--6i95wylPaUme4oNVMAl4p68YBzS
-X-Authority-Analysis: v=2.4 cv=abf0Dhot c=1 sm=1 tr=0 ts=6b242eb1 cx=c_pps
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX3nQ9RMBlFs0V
+ CmqzOzuLQw011Ot1gAEJMF1u8hmLsC0wkhEBZzUSjzjiqfJ7vHtyCO0FvMN+pWCKAJ55eN55Zvl
+ byDe7GPVExA9nrRuKi9Opr5WjUpGFoo=
+X-Proofpoint-GUID: DodMQkKf9nUvESMhMnGnGdhwAZ-_NooP
+X-Authority-Analysis: v=2.4 cv=AqR7T+9P c=1 sm=1 tr=0 ts=6b242eb7 cx=c_pps
  a=cmESyDAEBpBGqyK7t0alAg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
- a=J6KGU61rDrtUaItrEckA:9 a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-GUID: ETu--6i95wylPaUme4oNVMAl4p68YBzS
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX/781mlZb2NWx
- 3H6324GCoeMTXYWf2NS9ZQjHOFG8Tgyp2/DtOvN6u2rETPVOHAWFiaIswIC5pRbFEV882BbOrmI
- JB5ZbLAf3tX1dq/Zo4HZbthwzd/+lfE2MUMK2zBEE/rerBtmo+pg5JEBMEIcsewPf9hE5sLXtcO
- r7rd95uUV61n/EzIyOUwhF+Q8DEUi7aaVL3EtJqF2OIl3uR7R+zhp0XeslEU9cgEx4nCtPeQzaX
- 0IN7lPcArw+Evj5E3fIA5Jaj0yIOyeyVvYRlIbaloGWhUxRSTtrwWvV0bjju5YyBPQoqEkAbwbC
- pmMNg/YRldzHsbk55sfUujNjZ/VnUAGccc44zeQMnwwV6yqp2ex0Be4Dvf/sQjqtEYnBSIsK02/
- QaaUheKWUW+B6Ca2+BUUdTctfKjob9ZA+8k6221Sj+W3tHD1JMbxKS6TNuA06xSkrxkcI1jpWva
- owMFyYCURd5Nf6mnLBQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX/tdg7kANTI4Z
- +e25SB1+hP8ikcYbuqmPWPRxY+o7F52N4FDMEEHB08RbSSsNlQc0BLvpaIZehHrWkma7ZCemN4w
- tRXNKGZ+fXZqK/K2ZjFPkNszKm+qyaE=
+ a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
+ a=HphQzCWuqiRSbcyzi0UA:9 a=1OuFwYUASf3TG4hYMiVC:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfXzSIf9CgI9lLU
+ t5Ml9be4SMRw/AtuTimwzBP5QRZHXYyzeZMCXUDKcOBtwk73soiOqS+mliQC6BrJqR6ZVQrD6ww
+ dg5ekK78kBM40ZdU9wKCBGxGk+Brnh/mnJ2OyA5dP/ANS1bBrs+R1aPoEjUgh29LhwDIeBVbwSl
+ lDWw6W1qofwDuHLFiSIEB45AqBMhq6c2mXEzi3UWC0y8eOezJ4AkHUxSdn1p9dBiI7j/ALma4up
+ AvI9nHIYrvp6DcSt0s7BKM8SYWoBFz9Apy+3efjFk1UkoGFqxMeVUqYK4K2UP/CY5hSHWkdjR1z
+ 7Kq9bcO56OBJIit5471HKR7cqCg3zNNk0kJtawRa3N5FA6Dk7C5fa7wlDHNUeC8xfs1170j5YTZ
+ dlCh5AD2dgeWyQRz3qoapJHMUWOk62FxJ7pNQ3bmpnDwPi2J2QQVwDb4iy7QqhdIGWRzx3kuaj4
+ gqnnPoAuvBBK6RQKq0Q==
+X-Proofpoint-ORIG-GUID: DodMQkKf9nUvESMhMnGnGdhwAZ-_NooP
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- clxscore=1015 phishscore=0 impostorscore=0 bulkscore=0 lowpriorityscore=0
+ bulkscore=0 priorityscore=1501 spamscore=0 phishscore=0 lowpriorityscore=0
+ clxscore=1015 impostorscore=0 adultscore=0 malwarescore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170074
 
-Wire the encoder to mem2mem and videobuf2. Both queues use dma-contig
-buffers. One mem2mem device is shared by all files.
+The firmware answers each frame with the output buffer, the offset and
+length of the bitstream in it, the picture type and the input buffers it
+released. Look the buffers up by address, or by the frame tag for an
+input the firmware does not name, and complete them.
 
-Once both queues stream, the session of the file is created on first use,
-configured from the format and started. Until the controls are added the
-rate control, bitrate and GOP are fixed defaults. Every mem2mem job sends
-one OUTPUT and one CAPTURE buffer with HFI_CMD_SESSION_ENC_FRAME and
-finishes right away, the firmware pipelines up to AV1E_MAX_INFLIGHT
-frames. STREAMOFF stops the session and returns the buffers it held. A
-session or core error fails both queues. S_FMT returns -EBUSY once
-buffers are allocated.
+The firmware output is a frame with a temporal delimiter of its own,
+while the CAPTURE buffer must hold a full temporal unit of the low
+overhead OBU format with the sequence header on key frames. When a
+frame comes back, add a temporal delimiter unless the firmware put one
+in, and on key frames the sequence header that
+HFI_CMD_SESSION_GET_SEQ_HEADER returned at start, with the frame moved
+behind them. The headers can't be written in front at submit with the
+output offset: the firmware starts its output there with a temporal
+delimiter, which splits the frame into a second temporal unit. An
+imported DMABUF is bracketed with CPU access. Key, P and B frames are
+flagged from the picture type.
 
-The firmware frame done messages are handled in the next patch, until
-then the buffers are only returned on STREAMOFF.
+A returned frame frees a slot in the firmware pipeline, so try to run the
+next job from a work item: the IRQ thread must not send commands.
 
 Signed-off-by: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 ---
- drivers/media/platform/qcom/av1e/Kconfig      |   2 +
- drivers/media/platform/qcom/av1e/av1e_core.h  |   6 +
- .../platform/qcom/av1e/av1e_hfi_packet.c      |   7 +
- drivers/media/platform/qcom/av1e/av1e_probe.c |  14 +-
- drivers/media/platform/qcom/av1e/av1e_vidc.c  | 544 +++++++++++++++++-
- drivers/media/platform/qcom/av1e/av1e_vidc.h  |   2 +
- 6 files changed, 572 insertions(+), 3 deletions(-)
+ .../platform/qcom/av1e/av1e_hfi_defines.h     |   8 +
+ drivers/media/platform/qcom/av1e/av1e_probe.c |   1 +
+ drivers/media/platform/qcom/av1e/av1e_vidc.c  | 318 ++++++++++++++++++
+ 3 files changed, 327 insertions(+)
 
-diff --git a/drivers/media/platform/qcom/av1e/Kconfig b/drivers/media/platform/qcom/av1e/Kconfig
-index 14a0703571c1..d18b243da5cc 100644
---- a/drivers/media/platform/qcom/av1e/Kconfig
-+++ b/drivers/media/platform/qcom/av1e/Kconfig
-@@ -5,10 +5,12 @@ config VIDEO_QCOM_AV1E
- 	depends on ARCH_QCOM || COMPILE_TEST
- 	depends on IOMMU_DMA || COMPILE_TEST
- 	depends on PM
-+	select V4L2_MEM2MEM_DEV
- 	select QCOM_MDT_LOADER
- 	select QCOM_SCM
- 	select QCOM_PAS
- 	select PM_OPP
-+	select VIDEOBUF2_DMA_CONTIG
- 	help
- 	  This is a V4L2 stateful memory-to-memory driver for the Qualcomm
- 	  AV1E hardware AV1 video encoder found on Glymur SoCs. The driver
-diff --git a/drivers/media/platform/qcom/av1e/av1e_core.h b/drivers/media/platform/qcom/av1e/av1e_core.h
-index e8e673718490..2c1a1dcaad24 100644
---- a/drivers/media/platform/qcom/av1e/av1e_core.h
-+++ b/drivers/media/platform/qcom/av1e/av1e_core.h
-@@ -22,6 +22,7 @@ struct device;
- struct icc_bulk_data;
- struct iommu_domain;
- struct qcom_pas_context;
-+struct v4l2_m2m_dev;
+diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h b/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h
+index 8ddc98d0a7ae..b950648fa5da 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h
++++ b/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h
+@@ -179,6 +179,14 @@
+ #define HFI_SYNC_FLAGS_SET_COMPLETED_FENCE_ID		0x1
+ #define HFI_SYNC_FLAGS_NEED_PREEMPTION			0x2
  
- /* Size of the HFI scratch buffers */
- #define AV1E_HFI_SCRATCH_SIZE			4096
-@@ -112,6 +113,9 @@ struct av1e_codec_caps {
- 	u32 max_width;
- 	u32 min_height;
- 	u32 max_height;
-+	u32 max_frame_rate;
-+	u32 min_qp;
-+	u32 max_qp;
- };
- 
- /* struct av1e_vpu_info - VPU identification read at boot, kept for logging */
-@@ -183,6 +187,7 @@ struct av1e_soc_data {
-  * @hwl_state: SysInit progress.
-  * @irq_events: AV1E_IRQ_EVT_* bits set by the hard IRQ handler and consumed
-  *	by the IRQ thread.
-+ * @m2m_dev: shared by all encoder instances, the VPU runs one job at a time.
-  * @sess_lock: protects @sessions and every session state. Taken by the
-  *	IRQ thread, which never takes @lock.
-  * @sessions: sessions that hold a session id.
-@@ -224,6 +229,7 @@ struct av1e_core {
- 	struct av1e_codec_caps caps;
- 	struct av1e_vpu_info vpu_info;
- 	unsigned long irq_events;
-+	struct v4l2_m2m_dev *m2m_dev;
- 	spinlock_t sess_lock;		/* @sessions, session states */
- 	struct list_head sessions;
- 	struct ida sess_ida;
-diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c b/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c
-index 01827b97ec06..d2ce136045d3 100644
---- a/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c
-+++ b/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c
-@@ -424,5 +424,12 @@ int av1e_hfi_process_prop_caps_resp(struct av1e_core *core, struct av1e_hfi_pkt
- 		payload[10] & 0x07, payload[11], payload[12], payload[13],
- 		(payload[14] & 0xffff0000) >> 16);
- 
-+	/* Q16, saturated so a large FW value cannot wrap to no limit */
-+	caps->max_frame_rate = min_t(u32, payload[7], U16_MAX) << 16;
++#define HFI_PICTURE_TYPE_IDR				0x00000001
++#define HFI_PICTURE_TYPE_P				0x00000002
++#define HFI_PICTURE_TYPE_B				0x00000004
++#define HFI_PICTURE_TYPE_I				0x00000008
++#define HFI_PICTURE_TYPE_CRA				0x00000010
++#define HFI_PICTURE_TYPE_BLA				0x00000020
++#define HFI_PICTURE_TYPE_NOSHOW				0x00000040
 +
-+	/* QP range, not reported by the FW */
-+	caps->min_qp = 0;
-+	caps->max_qp = 63;
-+
- 	return 0;
- }
+ /* struct hfi_header */
+ struct av1e_hfi_header {
+ 	u32 size;
 diff --git a/drivers/media/platform/qcom/av1e/av1e_probe.c b/drivers/media/platform/qcom/av1e/av1e_probe.c
-index c54bef2d6e25..3e7f24323ead 100644
+index 3e7f24323ead..00a70426f9db 100644
 --- a/drivers/media/platform/qcom/av1e/av1e_probe.c
 +++ b/drivers/media/platform/qcom/av1e/av1e_probe.c
-@@ -14,6 +14,7 @@
- #include <linux/pm_domain.h>
- #include <linux/pm_opp.h>
- #include <linux/reset.h>
-+#include <media/v4l2-mem2mem.h>
- 
- #include "av1e_core.h"
- #include "av1e_firmware.h"
-@@ -178,7 +179,7 @@ static int av1e_register_video_device(struct av1e_core *core)
- 	vdev->ioctl_ops = &av1e_v4l2_ioctl_ops_enc;
- 	vdev->vfl_dir = VFL_DIR_M2M;
- 	vdev->v4l2_dev = &core->v4l2_dev;
--	vdev->device_caps = V4L2_CAP_VIDEO_M2M_MPLANE;
-+	vdev->device_caps = V4L2_CAP_VIDEO_M2M_MPLANE | V4L2_CAP_STREAMING;
- 	video_set_drvdata(vdev, core);
- 
- 	ret = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
-@@ -197,6 +198,7 @@ static void av1e_v4l2_release(struct v4l2_device *v4l2_dev)
- {
- 	struct av1e_core *core = container_of(v4l2_dev, struct av1e_core, v4l2_dev);
- 
-+	v4l2_m2m_release(core->m2m_dev);
- 	ida_destroy(&core->sess_ida);
- 	mutex_destroy(&core->lock);
- 	kfree(core);
-@@ -302,15 +304,23 @@ static int av1e_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto err_fw_deinit;
- 
-+	core->m2m_dev = v4l2_m2m_init(&av1e_m2m_ops);
-+	if (IS_ERR(core->m2m_dev)) {
-+		ret = PTR_ERR(core->m2m_dev);
-+		goto err_v4l2_unreg;
-+	}
-+
- 	ret = av1e_register_video_device(core);
- 	if (ret)
--		goto err_v4l2_unreg;
-+		goto err_m2m_release;
- 
- 	/* From here on the core is freed by the last v4l2_device_put() */
- 	core->v4l2_dev.release = av1e_v4l2_release;
- 
- 	return 0;
- 
-+err_m2m_release:
-+	v4l2_m2m_release(core->m2m_dev);
- err_v4l2_unreg:
- 	v4l2_device_unregister(&core->v4l2_dev);
- err_fw_deinit:
+@@ -362,3 +362,4 @@ module_platform_driver(qcom_av1e_driver);
+ MODULE_DESCRIPTION("Qualcomm AV1 encoder driver");
+ MODULE_FIRMWARE("qcom/vpu/qcav1e8480.mbn");
+ MODULE_LICENSE("GPL");
++MODULE_IMPORT_NS("DMA_BUF");
 diff --git a/drivers/media/platform/qcom/av1e/av1e_vidc.c b/drivers/media/platform/qcom/av1e/av1e_vidc.c
-index 74c7d39fa2cf..8e84066d013c 100644
+index 8e84066d013c..c4041f2368f8 100644
 --- a/drivers/media/platform/qcom/av1e/av1e_vidc.c
 +++ b/drivers/media/platform/qcom/av1e/av1e_vidc.c
-@@ -6,6 +6,15 @@
- /*
-  * V4L2 stateful encoder interface.
-  *
-+ * One open file is one FW session, its id is only taken at the first STREAMON
-+ * so that opens are not limited by the FW session count. Opening the device
-+ * boots the firmware. The V4L2 calls map onto these HFI commands:
-+ *
-+ *   STREAMON (both queues)	HFI_CMD_OPEN, properties,
-+ *				HFI_CMD_SESSION_GET_SEQ_HEADER, HFI_CMD_START
-+ *   device_run			HFI_CMD_SESSION_ENC_FRAME
-+ *   STREAMOFF			HFI_CMD_STOP, HFI_CMD_CLOSE
-+ *
-  * The OUTPUT queue takes linear NV12: Y plane of bytesperline x height
-  * followed by the UV plane, both aligned as the firmware requires. The
-  * CAPTURE queue returns one AV1 temporal unit (OBU stream, "Section 5" low
-@@ -16,6 +25,8 @@
+@@ -21,8 +21,10 @@
+  * overhead format) per buffer.
+  */
+ 
++#include <linux/dma-buf.h>
+ #include <linux/sizes.h>
  #include <linux/slab.h>
++#include <linux/workqueue.h>
  #include <media/v4l2-fh.h>
  #include <media/v4l2-ioctl.h>
-+#include <media/v4l2-mem2mem.h>
-+#include <media/videobuf2-dma-contig.h>
+ #include <media/v4l2-mem2mem.h>
+@@ -54,6 +56,13 @@
+ /* Frames queued to the FW per session */
+ #define AV1E_MAX_INFLIGHT		8
  
- #include "av1e_core.h"
- #include "av1e_session.h"
-@@ -29,30 +40,66 @@
- #define AV1E_DEF_WIDTH			1280
- #define AV1E_DEF_HEIGHT			720
- 
-+/* Encoding defaults */
-+#define AV1E_DEF_BITRATE		10000000
-+#define AV1E_DEF_GOP			60
-+#define AV1E_DEF_FPS			30
++/* HFI_INPUT_NOT_RELEASED: the FW has not released the input buffer */
++#define AV1E_INPUT_NOT_RELEASED		0xffffffff
 +
- /* Room for the temporal delimiter and sequence header added by the driver */
- #define AV1E_BITS_HEADROOM		4096
- 
- /* Upper bound for a user supplied CAPTURE sizeimage */
- #define AV1E_MAX_BITS_SIZE		SZ_32M
- 
-+/* Frames queued to the FW per session */
-+#define AV1E_MAX_INFLIGHT		8
++/* AV1 spec 6.2.2 obu_type */
++#define AV1_OBU_SEQUENCE_HEADER		1
++#define AV1_OBU_TEMPORAL_DELIMITER	2
 +
-+struct av1e_buf {
-+	struct v4l2_m2m_buffer m2m;
-+	struct list_head list;
-+	u32 daddr;
-+	u32 tag;
-+};
-+
- /*
-  * struct av1e_inst - one open file
-  *
-  * @lock: serialises the ioctls.
-+ *	It is the vb2 queue lock as well.
-+ * @buf_lock: protects the in-flight lists and the state flags, which are
-+ *	touched from device_run, the IRQ thread and the ioctls.
-  * @in_width/@in_height: OUTPUT format size, the height is the aligned Y
-  *	scanline count.
-+ *	It is the crop bounds, @crop is what gets encoded.
+ struct av1e_buf {
+ 	struct v4l2_m2m_buffer m2m;
+ 	struct list_head list;
+@@ -73,6 +82,7 @@ struct av1e_buf {
+  *	It is the crop bounds, @crop is what gets encoded.
   * @dst_min_size: CAPTURE sizeimage the FW needs for the OUTPUT format.
-+ * @closing: release in progress, no new job is started.
+  * @closing: release in progress, no new job is started.
++ *	The IRQ thread must not queue @work either.
   */
  struct av1e_inst {
  	struct v4l2_fh fh;
- 	struct av1e_core *core;
+@@ -80,6 +90,7 @@ struct av1e_inst {
  	struct mutex lock;		/* see @lock */
-+	spinlock_t buf_lock;		/* see @buf_lock */
-+	struct av1e_session sess;
+ 	spinlock_t buf_lock;		/* see @buf_lock */
+ 	struct av1e_session sess;
++	struct work_struct work;
  
  	struct v4l2_pix_format_mplane fmt_src;
  	struct v4l2_pix_format_mplane fmt_dst;
- 	u32 dst_min_size;
- 	u32 in_width;
- 	u32 in_height;
-+	struct v4l2_rect crop;
-+	struct v4l2_fract timeperframe;
-+
-+	struct av1e_dyn_props dyn;
-+	struct list_head src_inflight;
-+	struct list_head dst_inflight;
-+	u32 num_src_inflight;
-+	u32 num_dst_inflight;
-+	u32 tag;
-+	u32 sequence_out;
-+	u32 sequence_cap;
-+	bool started;
-+	bool error;
-+	bool closing;
- };
- 
- static struct av1e_inst *av1e_fh_to_inst(struct v4l2_fh *fh)
-@@ -65,6 +112,11 @@ static struct av1e_inst *av1e_file_to_inst(struct file *filp)
- 	return av1e_fh_to_inst(file_to_v4l2_fh(filp));
- }
- 
-+static struct av1e_buf *av1e_to_buf(struct vb2_v4l2_buffer *vbuf)
-+{
-+	return container_of(vbuf, struct av1e_buf, m2m.vb);
-+}
-+
- /*
-  * The firmware range narrows the driver one, a zero max means no limit. Both
-  * ends are even for NV12, an empty range falls back to the driver defaults.
-@@ -137,8 +189,16 @@ static int av1e_set_src_fmt(struct av1e_inst *inst, u32 width, u32 height)
- 		return ret;
- 
- 	inst->fmt_src.colorspace = inst->fmt_src.colorspace ?: V4L2_COLORSPACE_REC709;
-+	/*
-+	 * Stateful encoder spec: the crop is reset to the whole OUTPUT format,
-+	 * the application sets the visible size with S_SELECTION.
-+	 */
- 	inst->in_width = inst->fmt_src.width;
- 	inst->in_height = inst->fmt_src.height;
-+	inst->crop.left = 0;
-+	inst->crop.top = 0;
-+	inst->crop.width = inst->in_width;
-+	inst->crop.height = inst->in_height;
- 
- 	dst->width = inst->in_width;
- 	dst->height = inst->in_height;
-@@ -156,6 +216,430 @@ static int av1e_set_src_fmt(struct av1e_inst *inst, u32 width, u32 height)
+@@ -216,6 +227,298 @@ static int av1e_set_src_fmt(struct av1e_inst *inst, u32 width, u32 height)
  	return 0;
  }
  
-+/* Atomic context, core->sess_lock held */
-+static void av1e_session_err(struct av1e_session *sess)
++static void av1e_queue_work(struct av1e_inst *inst)
 +{
-+	struct av1e_inst *inst = sess->priv;
-+	struct v4l2_m2m_ctx *ctx = inst->fh.m2m_ctx;
-+
-+	WRITE_ONCE(inst->error, true);
-+	vb2_queue_error(v4l2_m2m_get_src_vq(ctx));
-+	vb2_queue_error(v4l2_m2m_get_dst_vq(ctx));
-+}
-+
-+static const struct av1e_session_ops av1e_session_ops = {
-+	.error = av1e_session_err,
-+};
-+
-+static int av1e_job_ready(void *priv)
-+{
-+	struct av1e_inst *inst = priv;
 +	unsigned long flags;
-+	int ready;
 +
-+	/*
-+	 * The core fence space is not checked here. A fence completes once
-+	 * the FW has read its submission, av1e_session_submit() waits briefly.
-+	 */
 +	spin_lock_irqsave(&inst->buf_lock, flags);
-+	ready = inst->started && !inst->error && !inst->closing &&
-+		inst->num_src_inflight < AV1E_MAX_INFLIGHT &&
-+		inst->num_dst_inflight < AV1E_MAX_INFLIGHT;
++	if (!inst->closing)
++		schedule_work(&inst->work);
 +	spin_unlock_irqrestore(&inst->buf_lock, flags);
-+
-+	return ready;
 +}
 +
-+static bool av1e_take_inflight(struct av1e_inst *inst, struct av1e_buf *buf, bool src)
++static struct av1e_buf *av1e_find_buf(struct list_head *head, u32 daddr, u32 tag, bool by_tag)
 +{
-+	unsigned long flags;
-+	bool found;
++	struct av1e_buf *buf;
 +
-+	spin_lock_irqsave(&inst->buf_lock, flags);
-+	found = !list_empty(&buf->list);
-+	if (found) {
-+		list_del_init(&buf->list);
-+		if (src)
-+			inst->num_src_inflight--;
-+		else
-+			inst->num_dst_inflight--;
++	list_for_each_entry(buf, head, list) {
++		if (by_tag ? buf->tag == tag : buf->daddr == daddr)
++			return buf;
 +	}
-+	spin_unlock_irqrestore(&inst->buf_lock, flags);
 +
-+	return found;
++	return NULL;
++}
++
++/* The OUTPUT buffer by its Y address, as av1e_device_run() sent it */
++static struct av1e_buf *av1e_find_src(struct av1e_inst *inst, u32 y_addr)
++{
++	struct av1e_buf *buf;
++
++	list_for_each_entry(buf, &inst->src_inflight, list) {
++		if (buf->daddr + buf->m2m.vb.vb2_buf.planes[0].data_offset == y_addr)
++			return buf;
++	}
++
++	return NULL;
++}
++
++/* Total length of the OBU at @p including header and size, 0 if unknown */
++static u32 av1e_obu_len(const u8 *p, u32 len)
++{
++	u32 hdr = 1, i;
++	u64 size = 0;
++
++	if (!len || !(p[0] & 0x02))
++		return 0;
++
++	if (p[0] & 0x04)
++		hdr++;
++
++	for (i = 0; i < 8; i++) {
++		if (hdr + i >= len)
++			return 0;
++		size |= (u64)(p[hdr + i] & 0x7f) << (7 * i);
++		if (!(p[hdr + i] & 0x80))
++			break;
++	}
++
++	if (i == 8 || hdr + i + 1 + size > len)
++		return 0;
++
++	return hdr + i + 1 + size;
++}
++
++static u8 av1e_obu_type(const u8 *p)
++{
++	return (p[0] >> 3) & 0xf;
++}
++
++static const u8 av1e_td_obu[] = { 0x12, 0x00 };
++
++/*
++ * CPU access to a CAPTURE buffer. An imported DMABUF is bracketed so the
++ * exporter can sync caches. Returns the mapping, NULL if there is none.
++ */
++static u8 *av1e_cap_begin_cpu(struct av1e_inst *inst, struct vb2_buffer *vb,
++			      enum dma_data_direction dir)
++{
++	struct dma_buf *dbuf = NULL;
++	u8 *vaddr;
++	int ret;
++
++	if (vb->memory == VB2_MEMORY_DMABUF)
++		dbuf = vb->planes[0].dbuf;
++
++	if (dbuf) {
++		ret = dma_buf_begin_cpu_access(dbuf, dir);
++		if (ret) {
++			dev_err_ratelimited(inst->core->dev,
++					    "session %u: CAPTURE %u CPU access failed %d\n",
++					    inst->sess.id, vb->index, ret);
++			return NULL;
++		}
++	}
++
++	vaddr = vb2_plane_vaddr(vb, 0);
++	if (!vaddr) {
++		dev_err_ratelimited(inst->core->dev, "session %u: CAPTURE %u has no mapping\n",
++				    inst->sess.id, vb->index);
++		if (dbuf)
++			dma_buf_end_cpu_access(dbuf, dir);
++	}
++
++	return vaddr;
++}
++
++static void av1e_cap_end_cpu(struct vb2_buffer *vb, enum dma_data_direction dir)
++{
++	if (vb->memory == VB2_MEMORY_DMABUF)
++		dma_buf_end_cpu_access(vb->planes[0].dbuf, dir);
 +}
 +
 +/*
-+ * Queue one frame to the FW and finish the m2m job right away, the FW
-+ * pipelines frames and returns them through the MsgQ.
++ * Build the AV1 stream from the FW output: every temporal unit starts with a
++ * temporal delimiter and a key frame carries the sequence header returned by
++ * HFI_CMD_SESSION_GET_SEQ_HEADER, unless the FW already put them in. The
++ * result is moved to the start of the buffer. Returns the new length, 0 if
++ * the headers don't fit.
++ *
++ * The headers can't be written in front of the frame at submit: the FW
++ * starts its output at the output offset with a temporal delimiter of its
++ * own, which would split the frame from them into a second temporal unit.
 + */
-+static void av1e_device_run(void *priv)
++static u32 av1e_fixup_bitstream(struct av1e_inst *inst, u8 *base, u32 cap, u32 offset,
++				u32 len, bool key)
 +{
-+	struct av1e_inst *inst = priv;
-+	struct v4l2_m2m_ctx *ctx = inst->fh.m2m_ctx;
-+	struct av1e_session *sess = &inst->sess;
-+	struct vb2_v4l2_buffer *src_vb, *dst_vb;
-+	struct av1e_enc_frame frame = { };
-+	struct av1e_dyn_props dyn;
-+	struct av1e_buf *src, *dst;
-+	unsigned long flags;
-+	int ret;
++	struct av1e_seq_hdr *seq = &inst->sess.seq_hdr;
++	u32 td_len = 0, seq_len = 0, seq_skip = 0, hdr_len, payload, total;
++	const u8 *seq_data = seq->buff.kva;
++	u8 *data = base + offset;
++	bool has_seq = false;
 +
-+	spin_lock_irqsave(&inst->buf_lock, flags);
-+	if (!inst->started || inst->error) {
-+		spin_unlock_irqrestore(&inst->buf_lock, flags);
-+		goto finish;
++	if (!len)
++		return 0;
++
++	dev_dbg(inst->core->dev, "session %u: fw output %u bytes at %u: %*ph\n",
++		inst->sess.id, len, offset, (int)min_t(u32, len, 16), data);
++
++	/* Keep a FW temporal delimiter of any length, the size can be padded */
++	if (av1e_obu_type(data) == AV1_OBU_TEMPORAL_DELIMITER)
++		td_len = av1e_obu_len(data, len);
++
++	if (len > td_len)
++		has_seq = av1e_obu_type(data + td_len) == AV1_OBU_SEQUENCE_HEADER;
++
++	if (key && !has_seq && seq_data) {
++		seq_len = READ_ONCE(seq->len);
++		if (seq_len && av1e_obu_type(seq_data) == AV1_OBU_TEMPORAL_DELIMITER)
++			seq_skip = av1e_obu_len(seq_data, seq_len);
++		seq_len = seq_len > seq_skip ? seq_len - seq_skip : 0;
 +	}
 +
-+	src_vb = v4l2_m2m_src_buf_remove(ctx);
-+	dst_vb = v4l2_m2m_dst_buf_remove(ctx);
-+	if (!src_vb || !dst_vb) {
-+		/* m2m only runs the job with both queues ready */
-+		if (src_vb)
-+			v4l2_m2m_buf_queue(ctx, src_vb);
-+		if (dst_vb)
-+			v4l2_m2m_buf_queue(ctx, dst_vb);
-+		spin_unlock_irqrestore(&inst->buf_lock, flags);
-+		goto finish;
-+	}
-+
-+	src = av1e_to_buf(src_vb);
-+	dst = av1e_to_buf(dst_vb);
-+	src->tag = ++inst->tag;
-+	dst->tag = src->tag;
-+	list_add_tail(&src->list, &inst->src_inflight);
-+	list_add_tail(&dst->list, &inst->dst_inflight);
-+	inst->num_src_inflight++;
-+	inst->num_dst_inflight++;
-+	dyn = inst->dyn;
-+	memset(&inst->dyn, 0, sizeof(inst->dyn));
-+	spin_unlock_irqrestore(&inst->buf_lock, flags);
-+
-+	/* Linear NV12 in one buffer: input[1] = Y, input[3] = UV, metadata 0 */
-+	frame.timestamp = src_vb->vb2_buf.timestamp;
-+	frame.input[1] = src->daddr + src_vb->vb2_buf.planes[0].data_offset;
-+	frame.input[3] = frame.input[1] + sess->yuv_req.size[1];
-+	frame.output = dst->daddr;
-+	frame.output_len = vb2_plane_size(&dst_vb->vb2_buf, 0);
-+	frame.tag = src->tag;
-+
-+	ret = av1e_session_process_frame(sess, &frame, &dyn);
-+	if (ret) {
-+		dev_err(inst->core->dev, "session %u: encode frame failed %d\n", sess->id, ret);
-+		if (av1e_take_inflight(inst, src, true))
-+			v4l2_m2m_buf_done(src_vb, VB2_BUF_STATE_ERROR);
-+		if (av1e_take_inflight(inst, dst, false))
-+			v4l2_m2m_buf_done(dst_vb, VB2_BUF_STATE_ERROR);
-+	}
-+
-+	spin_lock_irqsave(&inst->buf_lock, flags);
-+	/* Put back what was not sent */
-+	if (ret) {
-+		/* With its value, unless a newer one was set since */
-+		if (dyn.frame_rate_chng && !inst->dyn.frame_rate_chng) {
-+			inst->dyn.frame_rate = dyn.frame_rate;
-+			inst->dyn.frame_rate_chng = true;
-+		}
-+		if (dyn.bitrate_chng && !inst->dyn.bitrate_chng) {
-+			inst->dyn.bitrate = dyn.bitrate;
-+			inst->dyn.bitrate_chng = true;
-+		}
-+		inst->dyn.inject_key_frame |= dyn.inject_key_frame;
-+	}
-+	spin_unlock_irqrestore(&inst->buf_lock, flags);
-+finish:
-+	v4l2_m2m_job_finish(inst->core->m2m_dev, ctx);
-+}
-+
-+const struct v4l2_m2m_ops av1e_m2m_ops = {
-+	.device_run = av1e_device_run,
-+	.job_ready = av1e_job_ready,
-+};
-+
-+static int av1e_queue_setup(struct vb2_queue *q, unsigned int *num_buffers,
-+			    unsigned int *num_planes, unsigned int sizes[],
-+			    struct device *alloc_devs[])
-+{
-+	struct av1e_inst *inst = vb2_get_drv_priv(q);
-+	struct v4l2_pix_format_mplane *fmt;
-+
-+	fmt = V4L2_TYPE_IS_OUTPUT(q->type) ? &inst->fmt_src : &inst->fmt_dst;
-+
-+	if (*num_planes) {
-+		if (*num_planes != 1 || sizes[0] < fmt->plane_fmt[0].sizeimage)
-+			return -EINVAL;
++	payload = len - td_len;
++	hdr_len = td_len ?: sizeof(av1e_td_obu);
++	total = hdr_len + seq_len + payload;
++	if (total > cap) {
++		dev_warn_ratelimited(inst->core->dev,
++				     "session %u: no room for OBU headers (%u > %u)\n",
++				     inst->sess.id, total, cap);
 +		return 0;
 +	}
 +
-+	*num_planes = 1;
-+	sizes[0] = fmt->plane_fmt[0].sizeimage;
++	/* The FW TD lands below its payload, so it moves first */
++	if (td_len)
++		memmove(base, data, td_len);
++	memmove(base + total - payload, data + td_len, payload);
++	if (!td_len)
++		memcpy(base, av1e_td_obu, sizeof(av1e_td_obu));
++	if (seq_len)
++		memcpy(base + hdr_len, seq_data + seq_skip, seq_len);
 +
-+	return 0;
++	return total;
 +}
 +
-+static int av1e_buf_init(struct vb2_buffer *vb)
++/*
++ * Run av1e_fixup_bitstream() on the CAPTURE buffer. Returns the payload, 0 if
++ * the buffer can't be accessed by the CPU.
++ */
++static u32 av1e_finish_bitstream(struct av1e_inst *inst, struct vb2_v4l2_buffer *vbuf, u32 cap,
++				 u32 offset, u32 len, bool key)
 +{
-+	struct av1e_buf *buf = av1e_to_buf(to_vb2_v4l2_buffer(vb));
-+	dma_addr_t daddr = vb2_dma_contig_plane_dma_addr(vb, 0);
++	struct vb2_buffer *vb = &vbuf->vb2_buf;
++	u8 *vaddr;
 +
-+	INIT_LIST_HEAD(&buf->list);
-+
-+	buf->daddr = daddr;
-+
-+	return 0;
-+}
-+
-+static int av1e_buf_prepare(struct vb2_buffer *vb)
-+{
-+	struct av1e_inst *inst = vb2_get_drv_priv(vb->vb2_queue);
-+	struct vb2_v4l2_buffer *vbuf = to_vb2_v4l2_buffer(vb);
-+	struct v4l2_pix_format_mplane *fmt;
-+
-+	fmt = V4L2_TYPE_IS_OUTPUT(vb->type) ? &inst->fmt_src : &inst->fmt_dst;
-+	if (vb2_plane_size(vb, 0) < fmt->plane_fmt[0].sizeimage)
-+		return -EINVAL;
-+
-+	if (V4L2_TYPE_IS_OUTPUT(vb->type)) {
-+		/* The FW reads a whole frame from data_offset */
-+		if (vb->planes[0].data_offset >
-+		    vb2_plane_size(vb, 0) - fmt->plane_fmt[0].sizeimage)
-+			return -EINVAL;
-+		if (vbuf->field == V4L2_FIELD_ANY)
-+			vbuf->field = V4L2_FIELD_NONE;
-+		if (vbuf->field != V4L2_FIELD_NONE)
-+			return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
-+static void av1e_buf_queue(struct vb2_buffer *vb)
-+{
-+	struct av1e_inst *inst = vb2_get_drv_priv(vb->vb2_queue);
-+	struct vb2_v4l2_buffer *vbuf = to_vb2_v4l2_buffer(vb);
-+
-+	v4l2_m2m_buf_queue(inst->fh.m2m_ctx, vbuf);
-+}
-+
-+static u32 av1e_fps_q16(const struct v4l2_fract *tpf)
-+{
-+	u64 q16;
-+
-+	if (!tpf->numerator || !tpf->denominator)
-+		return AV1E_DEF_FPS << 16;
-+
-+	q16 = div_u64((u64)tpf->denominator << 16, tpf->numerator);
-+
-+	return clamp_t(u64, q16, 1, U32_MAX);
-+}
-+
-+/* Session properties from the V4L2 state */
-+static void av1e_fill_session_prop(struct av1e_inst *inst)
-+{
-+	struct av1e_session_prop *p = &inst->sess.prop;
-+	const struct av1e_codec_caps *caps = &inst->core->caps;
-+
-+	memset(p, 0, sizeof(*p));
-+	p->input_width = inst->in_width;
-+	p->input_height = inst->in_height;
-+	p->output_width = inst->crop.width;
-+	p->output_height = inst->crop.height;
-+	p->color_format = HFI_COLOR_FMT_NV12;
-+	p->profile = HFI_AV1_PROFILE_MAIN;
-+	p->level = V4L2_MPEG_VIDEO_AV1_LEVEL_5_1;
-+	p->tier = HFI_AV1_TIER_MAIN;
-+	p->frame_rate = av1e_fps_q16(&inst->timeperframe);
-+	if (caps->max_frame_rate)
-+		p->frame_rate = min(p->frame_rate, caps->max_frame_rate);
-+	p->quality_vs_speed = 50;
-+	p->low_power = false;
-+	p->gop_size = AV1E_DEF_GOP;
-+	p->secure = false;
-+	p->rc_mode = AV1E_RC_PEAK_CONSTRAINED_VBR;
-+	p->bitrate = AV1E_DEF_BITRATE;
-+	p->peak_bitrate = 2 * AV1E_DEF_BITRATE;
-+	p->min_qp = caps->min_qp;
-+	p->max_qp = caps->max_qp;
-+	p->initial_qp = (caps->min_qp + caps->max_qp) / 2;
-+}
-+
-+static void av1e_return_buffers(struct av1e_inst *inst, struct vb2_queue *q,
-+				enum vb2_buffer_state state)
-+{
-+	struct v4l2_m2m_ctx *ctx = inst->fh.m2m_ctx;
-+	struct vb2_v4l2_buffer *vbuf;
-+	struct av1e_buf *buf, *tmp;
-+	unsigned long flags;
-+	LIST_HEAD(done);
-+
-+	spin_lock_irqsave(&inst->buf_lock, flags);
-+	if (V4L2_TYPE_IS_OUTPUT(q->type)) {
-+		list_splice_init(&inst->src_inflight, &done);
-+		inst->num_src_inflight = 0;
-+	} else {
-+		list_splice_init(&inst->dst_inflight, &done);
-+		inst->num_dst_inflight = 0;
-+	}
-+	spin_unlock_irqrestore(&inst->buf_lock, flags);
-+
-+	list_for_each_entry_safe(buf, tmp, &done, list) {
-+		list_del_init(&buf->list);
-+		vb2_buffer_done(&buf->m2m.vb.vb2_buf, state);
-+	}
-+
-+	for (;;) {
-+		if (V4L2_TYPE_IS_OUTPUT(q->type))
-+			vbuf = v4l2_m2m_src_buf_remove(ctx);
-+		else
-+			vbuf = v4l2_m2m_dst_buf_remove(ctx);
-+		if (!vbuf)
-+			break;
-+		v4l2_m2m_buf_done(vbuf, state);
-+	}
-+}
-+
-+static int av1e_start_streaming(struct vb2_queue *q, unsigned int count)
-+{
-+	struct av1e_inst *inst = vb2_get_drv_priv(q);
-+	struct v4l2_m2m_ctx *ctx = inst->fh.m2m_ctx;
-+	struct vb2_queue *other;
-+	unsigned long flags;
-+	int ret;
-+
-+	if (V4L2_TYPE_IS_OUTPUT(q->type)) {
-+		inst->sequence_out = 0;
-+		other = v4l2_m2m_get_dst_vq(ctx);
-+	} else {
-+		inst->sequence_cap = 0;
-+		other = v4l2_m2m_get_src_vq(ctx);
-+	}
-+
-+	if (!vb2_is_streaming(other))
++	vaddr = av1e_cap_begin_cpu(inst, vb, DMA_BIDIRECTIONAL);
++	if (!vaddr)
 +		return 0;
 +
-+	/* The FW failed since open or since the last run: reset and reboot it */
-+	ret = av1e_core_init(inst->core);
-+	if (ret) {
-+		dev_dbg(inst->core->dev, "core recovery failed %d\n", ret);
-+		av1e_return_buffers(inst, q, VB2_BUF_STATE_QUEUED);
-+		return ret;
-+	}
++	len = av1e_fixup_bitstream(inst, vaddr, cap, offset, len, key);
++	av1e_cap_end_cpu(vb, DMA_BIDIRECTIONAL);
 +
-+	/* The session is kept until the file is closed */
-+	if (!inst->sess.id) {
-+		ret = av1e_session_create(&inst->sess);
-+		if (ret) {
-+			dev_dbg(inst->core->dev, "no free session %d\n", ret);
-+			av1e_return_buffers(inst, q, VB2_BUF_STATE_QUEUED);
-+			return ret;
-+		}
-+	}
-+
-+	/* Both queues are streaming now */
-+	av1e_fill_session_prop(inst);
-+	/* A START failure is reported after av1e_session_start() returns */
-+	WRITE_ONCE(inst->error, false);
-+	ret = av1e_session_start(&inst->sess);
-+	if (ret) {
-+		dev_err(inst->core->dev, "session %u: start failed %d\n", inst->sess.id, ret);
-+		av1e_return_buffers(inst, q, VB2_BUF_STATE_QUEUED);
-+		return ret;
-+	}
-+
-+	spin_lock_irqsave(&inst->buf_lock, flags);
-+	inst->started = true;
-+	inst->tag = 0;
-+	memset(&inst->dyn, 0, sizeof(inst->dyn));
-+	spin_unlock_irqrestore(&inst->buf_lock, flags);
-+
-+	return 0;
++	return len;
 +}
 +
-+static void av1e_stop_streaming(struct vb2_queue *q)
++static void av1e_frame_done(struct av1e_session *sess,
++			    const struct av1e_hfi_cmd_encode_frame_done *done, bool error)
 +{
-+	struct av1e_inst *inst = vb2_get_drv_priv(q);
++	struct av1e_inst *inst = sess->priv;
++	struct av1e_buf *src = NULL, *dst = NULL;
++	enum vb2_buffer_state state;
++	u32 released, len;
 +	unsigned long flags;
-+	bool started;
++	bool key, miss = false;
++
++	/* Slot 1 is Y and slot 3 UV, slot 0 (metadata) is not sent */
++	if (done->input_released[1] != AV1E_INPUT_NOT_RELEASED)
++		released = done->input_released[1];
++	else if (done->input_released[3] != AV1E_INPUT_NOT_RELEASED)
++		released = done->input_released[3] - sess->yuv_req.size[1];
++	else
++		released = AV1E_INPUT_NOT_RELEASED;
 +
 +	spin_lock_irqsave(&inst->buf_lock, flags);
-+	started = inst->started;
-+	inst->started = false;
-+	spin_unlock_irqrestore(&inst->buf_lock, flags);
-+
-+	/* The FW is done with every buffer afterwards */
-+	if (started)
-+		av1e_session_stop(&inst->sess);
-+
-+	av1e_return_buffers(inst, q, VB2_BUF_STATE_ERROR);
-+	if (started) {
-+		struct v4l2_m2m_ctx *ctx = inst->fh.m2m_ctx;
-+		struct vb2_queue *other = V4L2_TYPE_IS_OUTPUT(q->type) ?
-+					  v4l2_m2m_get_dst_vq(ctx) : v4l2_m2m_get_src_vq(ctx);
-+		struct av1e_buf *buf, *tmp;
-+		LIST_HEAD(done);
-+
-+		/* Frames of the other queue the FW had, they stay with the driver */
-+		spin_lock_irqsave(&inst->buf_lock, flags);
-+		if (V4L2_TYPE_IS_OUTPUT(other->type)) {
-+			list_splice_init(&inst->src_inflight, &done);
-+			inst->num_src_inflight = 0;
-+		} else {
-+			list_splice_init(&inst->dst_inflight, &done);
-+			inst->num_dst_inflight = 0;
-+		}
-+		spin_unlock_irqrestore(&inst->buf_lock, flags);
-+
-+		list_for_each_entry_safe(buf, tmp, &done, list) {
-+			list_del_init(&buf->list);
-+			vb2_buffer_done(&buf->m2m.vb.vb2_buf, VB2_BUF_STATE_ERROR);
++	if (done->output_buffer) {
++		dst = av1e_find_buf(&inst->dst_inflight, done->output_buffer, 0, false);
++		if (dst) {
++			list_del_init(&dst->list);
++			inst->num_dst_inflight--;
 +		}
 +	}
 +
-+	spin_lock_irqsave(&inst->buf_lock, flags);
-+	inst->error = false;
++	if (released != AV1E_INPUT_NOT_RELEASED) {
++		src = av1e_find_src(inst, released);
++		if (!src) {
++			miss = true;
++			src = av1e_find_buf(&inst->src_inflight, 0, done->tag, true);
++		}
++		if (src) {
++			list_del_init(&src->list);
++			inst->num_src_inflight--;
++		}
++	}
 +	spin_unlock_irqrestore(&inst->buf_lock, flags);
-+}
 +
-+static const struct vb2_ops av1e_vb2_ops = {
-+	.queue_setup = av1e_queue_setup,
-+	.buf_init = av1e_buf_init,
-+	.buf_prepare = av1e_buf_prepare,
-+	.buf_queue = av1e_buf_queue,
-+	.start_streaming = av1e_start_streaming,
-+	.stop_streaming = av1e_stop_streaming,
-+};
++	dev_dbg(inst->core->dev,
++		"session %u: done tag %u pic 0x%x out 0x%x+%u len %u in 0x%x skip %u err %d\n",
++		sess->id, done->tag, done->picture_type, done->output_buffer, done->start_offset,
++		done->output_len, released, done->skip_frame, error);
 +
-+static int av1e_queue_init(void *priv, struct vb2_queue *src_vq, struct vb2_queue *dst_vq)
-+{
-+	struct av1e_inst *inst = priv;
-+	int ret;
++	if (done->output_buffer && !dst)
++		dev_warn_ratelimited(inst->core->dev, "session %u: unknown output 0x%x\n",
++				     sess->id, done->output_buffer);
++	if (miss)
++		dev_warn_ratelimited(inst->core->dev, "session %u: unknown input 0x%x, tag %u\n",
++				     sess->id, released, done->tag);
 +
-+	src_vq->type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE;
-+	src_vq->io_modes = VB2_MMAP | VB2_DMABUF;
-+	src_vq->drv_priv = inst;
-+	src_vq->buf_struct_size = sizeof(struct av1e_buf);
-+	src_vq->ops = &av1e_vb2_ops;
-+	src_vq->mem_ops = &vb2_dma_contig_memops;
-+	src_vq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_COPY;
-+	src_vq->lock = &inst->lock;
-+	src_vq->dev = inst->core->dev;
-+	ret = vb2_queue_init(src_vq);
-+	if (ret)
-+		return ret;
++	state = error ? VB2_BUF_STATE_ERROR : VB2_BUF_STATE_DONE;
 +
-+	dst_vq->type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
-+	dst_vq->io_modes = VB2_MMAP | VB2_DMABUF;
-+	dst_vq->drv_priv = inst;
-+	dst_vq->buf_struct_size = sizeof(struct av1e_buf);
-+	dst_vq->ops = &av1e_vb2_ops;
-+	dst_vq->mem_ops = &vb2_dma_contig_memops;
-+	dst_vq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_COPY;
-+	dst_vq->lock = &inst->lock;
-+	dst_vq->dev = inst->core->dev;
-+
-+	return vb2_queue_init(dst_vq);
-+}
-+
- static int av1e_querycap(struct file *filp, void *fh, struct v4l2_capability *cap)
- {
- 	strscpy(cap->driver, AV1E_DRV_NAME, sizeof(cap->driver));
-@@ -262,6 +746,12 @@ static int av1e_s_fmt_vid_out(struct file *filp, void *fh, struct v4l2_format *f
- 	int ret;
- 
- 	mutex_lock(&inst->lock);
-+	if (vb2_is_busy(v4l2_m2m_get_src_vq(inst->fh.m2m_ctx)) ||
-+	    vb2_is_busy(v4l2_m2m_get_dst_vq(inst->fh.m2m_ctx))) {
-+		ret = -EBUSY;
-+		goto unlock;
++	if (src) {
++		src->m2m.vb.sequence = inst->sequence_out++;
++		vb2_buffer_done(&src->m2m.vb.vb2_buf, state);
 +	}
 +
- 	ret = av1e_try_fmt_out(inst, f, &width, &height);
- 	if (ret)
- 		goto unlock;
-@@ -282,13 +772,20 @@ static int av1e_s_fmt_vid_out(struct file *filp, void *fh, struct v4l2_format *f
- static int av1e_s_fmt_vid_cap(struct file *filp, void *fh, struct v4l2_format *f)
- {
- 	struct av1e_inst *inst = av1e_file_to_inst(filp);
-+	int ret = 0;
- 
- 	mutex_lock(&inst->lock);
-+	if (vb2_is_busy(v4l2_m2m_get_dst_vq(inst->fh.m2m_ctx))) {
-+		ret = -EBUSY;
-+		goto unlock;
++	if (dst) {
++		struct vb2_v4l2_buffer *vbuf = &dst->m2m.vb;
++		u32 cap = vb2_plane_size(&vbuf->vb2_buf, 0);
++
++		key = done->picture_type & (HFI_PICTURE_TYPE_IDR | HFI_PICTURE_TYPE_I);
++		len = done->output_len;
++		if (error) {
++			len = 0;
++		} else if ((u64)done->start_offset + len > cap) {
++			dev_warn_ratelimited(inst->core->dev,
++					     "session %u: output %u+%u past the %u byte buffer\n",
++					     sess->id, done->start_offset, len, cap);
++			len = 0;
++			state = VB2_BUF_STATE_ERROR;
++		}
++
++		vbuf->vb2_buf.planes[0].data_offset = 0;
++		if (len) {
++			len = av1e_finish_bitstream(inst, vbuf, cap, done->start_offset, len, key);
++			if (!len)
++				state = VB2_BUF_STATE_ERROR;
++		}
++
++		vb2_set_plane_payload(&vbuf->vb2_buf, 0, len);
++		vbuf->flags &= ~(V4L2_BUF_FLAG_KEYFRAME | V4L2_BUF_FLAG_PFRAME |
++				 V4L2_BUF_FLAG_BFRAME);
++		/* A skipped frame (no output) is neither */
++		if (len && key)
++			vbuf->flags |= V4L2_BUF_FLAG_KEYFRAME;
++		else if (len && (done->picture_type & HFI_PICTURE_TYPE_B))
++			vbuf->flags |= V4L2_BUF_FLAG_BFRAME;
++		else if (len)
++			vbuf->flags |= V4L2_BUF_FLAG_PFRAME;
++		vbuf->vb2_buf.timestamp = ((u64)done->pts_hi << 32) | done->pts_lo;
++		vbuf->field = V4L2_FIELD_NONE;
++		vbuf->sequence = inst->sequence_cap++;
++		vb2_buffer_done(&vbuf->vb2_buf, state);
 +	}
 +
- 	av1e_try_fmt_cap(inst, f);
- 	inst->fmt_dst = f->fmt.pix_mp;
-+unlock:
- 	mutex_unlock(&inst->lock);
- 
--	return 0;
-+	return ret;
++	av1e_queue_work(inst);
++}
++
+ /* Atomic context, core->sess_lock held */
+ static void av1e_session_err(struct av1e_session *sess)
+ {
+@@ -228,6 +531,7 @@ static void av1e_session_err(struct av1e_session *sess)
  }
  
- static int av1e_enum_framesizes(struct file *filp, void *fh, struct v4l2_frmsizeenum *fsize)
-@@ -333,6 +830,11 @@ static int av1e_open(struct file *filp)
+ static const struct av1e_session_ops av1e_session_ops = {
++	.frame_done = av1e_frame_done,
+ 	.error = av1e_session_err,
+ };
  
- 	inst->core = core;
- 	mutex_init(&inst->lock);
-+	spin_lock_init(&inst->buf_lock);
-+	INIT_LIST_HEAD(&inst->src_inflight);
-+	INIT_LIST_HEAD(&inst->dst_inflight);
-+	inst->timeperframe.numerator = 1;
-+	inst->timeperframe.denominator = AV1E_DEF_FPS;
+@@ -351,6 +655,18 @@ static void av1e_device_run(void *priv)
+ 	v4l2_m2m_job_finish(inst->core->m2m_dev, ctx);
+ }
  
- 	v4l2_fh_init(&inst->fh, video_devdata(filp));
- 
-@@ -342,6 +844,16 @@ static int av1e_open(struct file *filp)
- 	if (ret)
- 		goto err_fh_exit;
- 
-+	inst->fh.m2m_ctx = v4l2_m2m_ctx_init(core->m2m_dev, inst, av1e_queue_init);
-+	if (IS_ERR(inst->fh.m2m_ctx)) {
-+		ret = PTR_ERR(inst->fh.m2m_ctx);
-+		goto err_fh_exit;
-+	}
-+	inst->fh.m2m_ctx->q_lock = &inst->lock;
-+
-+	/* Last, the session callbacks use the m2m context */
-+	av1e_session_init(core, &inst->sess, &av1e_session_ops, inst);
-+
- 	v4l2_fh_add(&inst->fh, filp);
- 
- 	return 0;
-@@ -357,6 +869,25 @@ static int av1e_open(struct file *filp)
- static int av1e_close(struct file *filp)
- {
- 	struct av1e_inst *inst = av1e_file_to_inst(filp);
++/*
++ * Re-scheduling. Runs from a work item so that neither the IRQ thread nor the
++ * device_run path sends commands with each other's locks.
++ */
++static void av1e_work(struct work_struct *work)
++{
++	struct av1e_inst *inst = container_of(work, struct av1e_inst, work);
 +	struct v4l2_m2m_ctx *ctx = inst->fh.m2m_ctx;
-+	unsigned long flags;
 +
-+	spin_lock_irqsave(&inst->buf_lock, flags);
-+	inst->closing = true;
-+	spin_unlock_irqrestore(&inst->buf_lock, flags);
++	v4l2_m2m_try_schedule(ctx);
++}
 +
-+	/* Waits for a running job and stops the session */
-+	mutex_lock(&inst->lock);
-+	v4l2_m2m_streamoff(filp, ctx, V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
-+	v4l2_m2m_streamoff(filp, ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
-+	mutex_unlock(&inst->lock);
-+
-+	/* No session callback after this, the context can go */
-+	av1e_session_destroy(&inst->sess);
-+
-+	mutex_lock(&inst->lock);
-+	v4l2_m2m_ctx_release(ctx);
-+	mutex_unlock(&inst->lock);
+ const struct v4l2_m2m_ops av1e_m2m_ops = {
+ 	.device_run = av1e_device_run,
+ 	.job_ready = av1e_job_ready,
+@@ -833,6 +1149,7 @@ static int av1e_open(struct file *filp)
+ 	spin_lock_init(&inst->buf_lock);
+ 	INIT_LIST_HEAD(&inst->src_inflight);
+ 	INIT_LIST_HEAD(&inst->dst_inflight);
++	INIT_WORK(&inst->work, av1e_work);
+ 	inst->timeperframe.numerator = 1;
+ 	inst->timeperframe.denominator = AV1E_DEF_FPS;
  
- 	v4l2_fh_del(&inst->fh, filp);
- 	v4l2_fh_exit(&inst->fh);
-@@ -371,6 +902,8 @@ const struct v4l2_file_operations av1e_v4l2_file_ops = {
- 	.open = av1e_open,
- 	.release = av1e_close,
- 	.unlocked_ioctl = video_ioctl2,
-+	.poll = v4l2_m2m_fop_poll,
-+	.mmap = v4l2_m2m_fop_mmap,
- };
+@@ -875,6 +1192,7 @@ static int av1e_close(struct file *filp)
+ 	spin_lock_irqsave(&inst->buf_lock, flags);
+ 	inst->closing = true;
+ 	spin_unlock_irqrestore(&inst->buf_lock, flags);
++	cancel_work_sync(&inst->work);
  
- const struct v4l2_ioctl_ops av1e_v4l2_ioctl_ops_enc = {
-@@ -384,4 +917,13 @@ const struct v4l2_ioctl_ops av1e_v4l2_ioctl_ops_enc = {
- 	.vidioc_s_fmt_vid_out_mplane = av1e_s_fmt_vid_out,
- 	.vidioc_s_fmt_vid_cap_mplane = av1e_s_fmt_vid_cap,
- 	.vidioc_enum_framesizes = av1e_enum_framesizes,
-+	.vidioc_reqbufs = v4l2_m2m_ioctl_reqbufs,
-+	.vidioc_querybuf = v4l2_m2m_ioctl_querybuf,
-+	.vidioc_create_bufs = v4l2_m2m_ioctl_create_bufs,
-+	.vidioc_prepare_buf = v4l2_m2m_ioctl_prepare_buf,
-+	.vidioc_qbuf = v4l2_m2m_ioctl_qbuf,
-+	.vidioc_dqbuf = v4l2_m2m_ioctl_dqbuf,
-+	.vidioc_expbuf = v4l2_m2m_ioctl_expbuf,
-+	.vidioc_streamon = v4l2_m2m_ioctl_streamon,
-+	.vidioc_streamoff = v4l2_m2m_ioctl_streamoff,
- };
-diff --git a/drivers/media/platform/qcom/av1e/av1e_vidc.h b/drivers/media/platform/qcom/av1e/av1e_vidc.h
-index 96d074e402f8..c52a6d49e79b 100644
---- a/drivers/media/platform/qcom/av1e/av1e_vidc.h
-+++ b/drivers/media/platform/qcom/av1e/av1e_vidc.h
-@@ -8,8 +8,10 @@
- 
- struct v4l2_file_operations;
- struct v4l2_ioctl_ops;
-+struct v4l2_m2m_ops;
- 
- extern const struct v4l2_file_operations av1e_v4l2_file_ops;
- extern const struct v4l2_ioctl_ops av1e_v4l2_ioctl_ops_enc;
-+extern const struct v4l2_m2m_ops av1e_m2m_ops;
- 
- #endif
+ 	/* Waits for a running job and stops the session */
+ 	mutex_lock(&inst->lock);
 -- 
 2.43.0
 
