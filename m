@@ -1,108 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.43
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797523925;
-	b=2PGJHcqSy9QumwNi6julChSFY4RBppdwJdlfFi7llFN3ky3w1MTCELZuoVqOQMwBSUDa
-	 avxNxuMtMuyvvYESL3aCSFW1VE8NYjvYpvdxszOAr45P4QAWRT2ANUIS0Bs9/mWu5dTAS
-	 n5S/KW1B2F9IX7PrKZWQGhr2LiPbxsvwIl9tuxjRF/7Fw0Z3kwCGoZGk625/4sazvzgM0
-	 v+XgQJY7ksQ0GXjIFm2tfz0a9UO+LS1sPWdNHugNJgtUtB6CLwsjk2397Z9q//dwYR5M9
-	 uWsFETtHzo1zEMcdxo66aitYbhOED3SBs/cdUsoJScomkXRTfGUvnJVJpJx19TAX2mQ==
+	t=1797524034;
+	b=IChN8QaRrjiJuqz/IisMleea5GoXVn1EU0r9HlqIZI7rGX2NYRehQtFS3jSFgdcDpQvW
+	 NA2bT+xLRtBV7D6XfFyQ7Sr0Ipuzgfz8ps01iu8mlR9wfL5rX9IhjtLcL3uGu3/pM5YC1
+	 pngXNKjUmrjYpGKTQtdeEzJvmg5632DmH3A87+Loenam7nSEIVMQwEx+s4SkvJnLhvP9h
+	 TwyRh5RUGPZW1Mwy2FJMDcLKtU7rIZ68T5ceSwGXPgmSRRZMvPNs+Re3O7r2lnTtBlaD6
+	 CHiy7WYsjvXkAepovOM8DMiVVSHUokeyDONbQUOcmsFo5DgMnEZMMkUBjjwEsyUDlSw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797523925;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524034;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IvwkOMULvEUtMMnoDUnXLkANVnCRqB63JOGqahYuO1s=;
-	b=4oBa1LaG17vd0U/HmrK52svhgFxcjleSNZaZaSg6AFwDs3taBcV0J5ZC2Gstki/A+pfq
-	 LhZP0J2Tpg7QH4k5JZOcLP5r14BwIyxigZePk1leW+V3NauExqNvF/jrRr0JOAa32/4m/
-	 8gsfGr5GaSyTE1v7oIVzndwlRy2H3AvO0DLstMLw9MJxn/z5yzoydYI2aoUTXutX6doWg
-	 vZ5AR2Ufwuamrk+X+ulxRI8x5EAg6X0x2uY3jxEZ17UXlLg7S02/VBM2lXQo7C/4KEju2
-	 bxpJEWzAphnKY9/+TeNSx/pbPDMsJIaC/eE0KFZKKulzTbC/10Q0YsNoWauDmNiqA5Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=79pvYwUM4T85fryZ5JSEqPEJx1jvv9zOnYbZQn2u77I=;
+	b=aqOGfQCvHuQSFgXSODxKqUMzSdYopHgDjjvoExi4C8fIcG5Nk/Arie1lBsbVqmJmwbpT
+	 8gOTNvOjpLapVfsHJdo46Roc2fU8TUy8voEreMS/TqLBq2+CR8I9SGLdMB7gq6mjV6RwL
+	 x1H6Y7nKzcqRa0joqfIo21s2kYNT8mZn5KmVS17modVMENTfi+znm8YX/s8gmerZiM0Nt
+	 WRSVgbjLaROBT/f9uzooDbdsVc0U735ExYhmraZSL9b16/4/13lyN9Rnx5L1wvNutGOjF
+	 EqTszDU8xdDhALBTGs1By4Q6d20DBNaJg0ZayJ8S2Tbo4zdfPHDkAiYHjLym8JmX9pA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C+0BghPU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.43
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
+	dmarc=pass header.from=raspberrypi.com;
+	spf=pass smtp.mailfrom=raspberrypi.com;
+	dkim=pass header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b="NfHGI/Rm";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.49
+Received: from mail-oa1-f49.google.com (mail-oa1-f49.google.com [209.85.160.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE553606A323
-	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 16:12:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE553606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D897B60A2626
+	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 16:13:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D897B60A2626
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=raspberrypi.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raspberrypi.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C+0BghPU
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-92446832f5cso7353446d6.3
-        for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 08:12:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797523923; cv=none;
+	dkim=pass (2048-bit key) header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=NfHGI/Rm
+Received: by mail-oa1-f49.google.com with SMTP id 586e51a60fabf-451a49abd8aso540314fac.3
+        for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 08:13:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797524032; cv=none;
         d=google.com; s=arc-20260327;
-        b=YRZtcSHA4w5l0qOK2ipwkTC+yL9n9+JTUnPLdBPdhIJptNBDbUi4IrF7X5OGEd11gN
-         Y8PcQ54BdSiauiWm9BUje011Ud5O73ITimF3Mryx0hq6GUd3Z4uNjSV4cqIO1+i5YB7N
-         h1A3UEexbXYv6j8xUZjy4VR1zsaaVY//gpsePFKE1SK0MRGZ536K4z+zt6iGvoHlhHdX
-         bdQXAoJv3DM3EvuPHvku8eWLYrT7NCWUIZ8ycFxUdCWHC63iI0EEVC/cVHfNJG0MzPF1
-         +U9C+oqPjT8lkU7TW2pb77MtvdVimi6PNmhVIkU60yOvY/fcua+PGjK6WPqZri8Rtidl
-         2cXQ==
+        b=m0aVgw1gmAM3JaaXIXrMdU0YjtgrOq/331dovGFDRvMiBXJzUEOAW/nc94FQ6NuyD5
+         AyejoY4UdwuyRvZZ6uaXi+TOIEBdOEXwutzPVsKjphfVNBRdB4lNM9j2HhCPBZ58DGVG
+         GzjP5b5prxsvcyyqSCw/3yHoUbPgbudMmFZqLhOqrBrCZRJjgtxOhAlmXQb6Q797KxHb
+         3xPOV9nfvM6r0rIsqHK7SO4QKBsirwWY8Mf/UEz49yoFBhXEzHdM9rG6i1vo3gVQpnRv
+         urIYRltIwU6YbP1EiU5EZeK9UVm2WYCCiI/9LIPMBvaFju3cjnqOgFjnyWZDYFkIs5ef
+         GS3Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date
-         :mime-version:references:in-reply-to:from:dkim-signature;
-        bh=IvwkOMULvEUtMMnoDUnXLkANVnCRqB63JOGqahYuO1s=;
-        fh=bQ3ThMYmN/WR62GnT4Cm2hLPHkZk53JT2TJI4YiTcns=;
-        b=AE1xhtvndw9HpGQdQrHfJTFNGDuwtchh60z8+P+ZosRgJ2bR1DczpYmlS72OQWsR/R
-         Bad6egdYKa44XamwzWEIJ+Kya/pmsebCeanPruUfZiyDoi2++h4feF49kWWUncet/MVf
-         80t9Izpc2YdLv23k0BOo+YNvqSosRZldzCsNRIxsgpVotHNsihnJGeRNIkgFl8z/czbl
-         LA2P8LM6wrA77pKSmRaFNPcyynApntyOyDUASCWo3eWZM8PZy5mNCu8n5QJxpB70TDcu
-         YXSvNhxMWQGTb4tIIAzdSKltjpAH3Ny69LcnUZYUzP3PQv+dY3BQjEdl4Iv84+ZNriZe
-         e2kg==;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=79pvYwUM4T85fryZ5JSEqPEJx1jvv9zOnYbZQn2u77I=;
+        fh=swU+QTbXAY545mWoL7pmtIJg4fh3E2z7PqLIDkvZKd0=;
+        b=gp7hWjz0Lu7yQUsmiM+zQxAP2kH4nR0ZKD+CWeeSEYf8y07jN96hifrOfdVF6RcRUD
+         2jJGQP7ypct+Pllst7FGQC+TNT5O33fTfe+gisupa+8dAJECUWTsr/EjrBD9gPBynDIp
+         CcSbBPBryc3ZQ71JWkV9HZbNifRKG2ugnJcdO5xQK3CmzmpSGZqTp4FEbHPYp61I1fOP
+         fNKbP7LHXa8M/y1tTi8TUD+Z+1wnxAPw4ZTHtORxe+S+EsaHnOmvPezcVyy+qb2fjv9Y
+         dEUaPv6bqnmJxktEf9bLsimRPijjjcWm8Zm4HbfTkMk3xfoSMES3kox7Y2Emr80PDK5p
+         A+kQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797523923; x=1798128723; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:mime-version:references:in-reply-to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IvwkOMULvEUtMMnoDUnXLkANVnCRqB63JOGqahYuO1s=;
-        b=C+0BghPUWQu6My3Iml+GQVyVEQO2f6WstIDG03GMH0re2g9sfURKhIX0tvUaAxkrMk
-         OhCxPWlefGEhN5UTAvmiUM5/3VrJzhV0h09gSFsK0tW4L/oksq9D1tmYXaHz9xo4/97k
-         T+BD7e9JL+Kx6vob4Lm2h6zrY2gxecPLpRxTlv0lLwcow4xj+DNqFO12Bd432Mp2LltF
-         xcCf/UTe5BNMJspt+GTjRfd5KB0QnP/D9Ke9PtUlmmBp+tsIGqRetK3Jk+90REXmorTY
-         JG3+6Ja5NRanXYtIKH9zK2Ml8/RyxQg+21ckpsueiRjiA5FQrjap77hA0rw9qL3psYq1
-         TbQw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797523923; x=1798128723;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:mime-version:references:in-reply-to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=raspberrypi.com; s=google; t=1797524032; x=1798128832; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=IvwkOMULvEUtMMnoDUnXLkANVnCRqB63JOGqahYuO1s=;
-        b=fl94wdHRPKvCLSSTl6ue8ZL6RVBSJDqhsQHIm/ltjOayPfEvi8jZV3IRVzE0+eOwK9
-         2xaoVGAHLqUmb36TK3Zs3c7IavPqxeVDJW5KPrL4r9WUZkd42aWOpOMvsad8Sc+Ffbku
-         bvx3Bm8s5BE8JHGAEhA0IZRAywF4A9iHtOEKgeGyIBmaIa5VahNrj96uEijQiA9Ek4GA
-         RGQ/qFqz1RV0gXaveultbgyrql2LH27rAUyE4MwH2iVGW1+zubYFH98kviG1LUPiFJSh
-         59XZdtNk+tnoWtq/x2MxhvQH6nhNU6fqv42wEO+/ITeCTidm2Qugnswi+D+1G84EOCyz
-         Zlxg==
-X-Forwarded-Encrypted: i=1; AL+hErG5idJVhAQCmMsmehoaiZtTgogFHOJ/QX2q7GC3lYXWVnNxDmFDE24PJmvHBQcj1G6nQj8dJKMcfC6fgA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0eaaGjUgy0Ck4ag8G0GM9a4P7t6obc+cs3C3goVXywQF02Lp1
-	45DcAuigDssDHwUzgMytsS4uoS8X2eXXTMu14N9jJTFf2J2xpNCFAPPmJu4LoXt2BML11FgnYvJ
-	7fzvr3ZqjzFwHA4ylGJkX6m2NSn9gz/oxQo7YQ/81
-X-Gm-Gg: AZFdTZfk2CV3ff62tRoYR5fbghztax5mjJl5KD6bOhsmyzrqBFtnOw1HGnAFNccVjm9
-	j09YD4ckEJOIHYV3v+Fgoc7t8ccMmonwwDrHdTOcoGybr+09Q8gXS8sgxVoA1LJ0LsJCrrRQXbz
-	eSU9nyUddzqkLtXYNWSM/Jr4NqOCj0gOu/LjoF2eudknlbJlF6xxCMt+ADGHPhSIn+p//7zOmaB
-	pWkHB4gvoMjuSTc0eZN8a3b1N0RpGcLtTPCQxePqGx5lzdunCYDZGKoLFd+WLKuyWkRCohyg4jA
-	aomtAZbQrixJVdHE26HOYf8T7SQH62MQPhmeFUJdAGGIFr+YVLTV/MNSl4/f9oWtizCn7JdhaK3
-	3kMXeXqTnywXUU0xNXMvbTP1lBSvKhgBjBiheSKU131B12kK5b10IZ+bpN1v+kmlCIC0uDTUuBG
-	75piXutj2Jb4k=
-X-Received: by 2002:a05:6214:428f:b0:923:eb8e:ac27 with SMTP id
- 6a1803df08f44-92453389733mr41643716d6.39.1797523922802; Thu, 17 Dec 2026
- 08:12:02 -0800 (PST)
-Received: from 176938342045 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 17 Dec 2026 08:12:01 -0800
-From: Ackerley Tng <ackerleytng@google.com>
-In-Reply-To: <ayPy3eSzEWcAfZCw@kernel.org>
-References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
- <a970129a-57eb-4771-82d9-5089b0464b9a@kernel.org> <9c324260-0022-4d1a-9318-d430e118249d@linux.dev>
- <31673a10-a223-40c4-8800-fa4ffaca0741@kernel.org> <ayPy3eSzEWcAfZCw@kernel.org>
+        bh=79pvYwUM4T85fryZ5JSEqPEJx1jvv9zOnYbZQn2u77I=;
+        b=NfHGI/Rmm9998W1fYZBGFzd1MWKv6hrWrX6xPOGGa6rYGTboKCRe8nxM67s7F2EEub
+         Q4afEJUGSU/PN4aAcfp1KNlGxIDaRUFhrCi4aL7lpplbXErW5xzaiI6m1e/oke6qSD7k
+         XwjwKM2mgEnJfSEF/BgN31XDTpuXhm4Ju6wJjCM2ppZMyK5DuzXcGJHqaUoB/VjGIzKy
+         nu7ltqd5X9FXhIqqcc5zTw8ouAl1Akd+9rHURFmyfIDH14H7NBVnlNbboxIO/NhSyH1C
+         5KcoG8YborfTtgd6Kxfyu0eV6l898ioZfSezob9yEeYWcQ2vsPDZPjArO7sRlZOhbf91
+         xrEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797524032; x=1798128832;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=79pvYwUM4T85fryZ5JSEqPEJx1jvv9zOnYbZQn2u77I=;
+        b=Fe+0cp6iu9unRALpcF5gB5pR93chgyjTGZ/k5wYKYC5ohxTUN7W4j7zGyckp6N3bGe
+         qPxBOVt4cGnQeG4eFxjeu2BQ25QznP1rePA/LBPWMurO65Lc6JbTDSys8zGpMZp2EI9/
+         +/o7PJhRSHAlfFzIXaqWFfYIIp8kFJOLAYXsPApU8aSL4GpinsklFY1UmcJuWY/KdiZY
+         ujYVCxXYROlPSQOXMDyORarDUOsByMHc0neyldX1y2NiBC8N3QPMAB70eypC8mLwWllf
+         bXrlb7P9Y5+dhNfF4FEY58rCX+xngMmcZ6pL5lC9BJoweFuGREs24tlLO6XRT/P8luFy
+         dMiw==
+X-Forwarded-Encrypted: i=1; AL+hErF3ThKHFnwa8Xn+EvunpTpTmsn+m4v4aKnLgiOvHrZRYxl6NIVWxU0NKw1x7L/8YPEVpeVQWgarJmR8Cw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE8sH8BSdSp6GL/wrEYIXSqs+pxs9zlwXu8rn66WlVxz0duIrRl
+	7S2hj+0TY8kr7apoA0Mv9ThBmvva+Wkh1QuYVtAMZAYewiwpIQ82EbAuzfAUhvXvSJFh9w3v5JB
+	5dTN9OcOHFYmqD8wpHSqeZCL+TB2auv0BhB9HoA3CCg==
+X-Gm-Gg: AZFdTZf7Mks8URNuQhNHoJeei2AFyOvQ10MMcZcLMwb2hD6TDH8oFojcvr4IId+qNeU
+	gx0ufOp/nzgWMSXR0+A+IrXEeLWvMj7B8flwsOKDLLXtOS2J48wAGbGRwEPgdlHBcPWBUyWaeAh
+	qK1642sNC49hMJ6aOm/Ta5csiITVCeBpZVVNe/SYjJG3M0kZeD4VygTdPtMrYdVT6hmvLWCwBbX
+	GpRrFdghelaacyYl00IKhBALh3ouXoll31C1mpkgmoUoQTIlTwIF6RoJzfSg6JFJoPMl82787vQ
+	A6y2l6phh0Sn0tbsXZKFG+xfcY1ZuFiK258ssoR42X1r/mD6y2OAEpupeR8JUr9+hGP6Gh3O2Xv
+	lSMM7DD+56rt+nkeFDeX/Ohjp1Tjz8cgu83ifq5mQg8f8OPCl9BTr9sRi53X6bX56A2uw+eDrGe
+	R1gbQm3pucbnYD/jP1LtNdNvwulAulER60eNyKUYaQLBIbggSvAqrbZ7Fd0HZclL+uRxXkbpmK0
+	ms=
+X-Received: by 2002:a05:6870:b3e3:b0:4a6:a925:e13 with SMTP id
+ 586e51a60fabf-50c8c1a8f3emr1864545fac.14.1797524031697; Thu, 17 Dec 2026
+ 08:13:51 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -112,168 +105,124 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 08:12:01 -0800
-X-Gm-Features: Aa3M54opDRC95X4m46Y5cQ1Nuqcy0vYuIrCiwbZRyFAjv-6gCADK-FxxbpGg9cU
-Message-ID: <CAEvNRgF_rv2-bd2fQK7a+UP+fp60tqCOHFP=9E+KvkdKwD4wqQ@mail.gmail.com>
-Subject: Re: [PATCH 0/3] iommufd: charge memfd folios to the mapping owner's cgroups
-To: Mike Rapoport <rppt@kernel.org>, "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hongfu Li <hongfu.li@linux.dev>, Gerd Hoffmann <kraxel@redhat.com>, 
-	Vivek Kasireddy <vivek.kasireddy@intel.com>, Sumit Semwal <sumit.semwal@linaro.org>, 
-	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
-	Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>, Kevin Tian <kevin.tian@intel.com>, 
-	"Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
-	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Hugh Dickins <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
-	Pratyush Yadav <pratyush@kernel.org>, "Gregory Price (Meta)" <gourry@gourry.net>, 
-	Dave Airlie <airlied@redhat.com>, dri-devel@lists.freedesktop.org, 
-	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
-	iommu@lists.linux.dev, linux-mm@kvack.org, kexec@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Hongfu Li <lihongfu@kylinos.cn>, 
-	Luca Boccassi <luca.boccassi@gmail.com>, jackyli@google.com
+References: <20261214171834.68328-1-0xbeac@gmail.com>
+In-Reply-To: <20261214171834.68328-1-0xbeac@gmail.com>
+From: Dave Stevenson <dave.stevenson@raspberrypi.com>
+Date: Thu, 17 Dec 2026 16:13:35 +0000
+X-Gm-Features: Aa3M54prDSuFJ_EJJ8TEIC7fbU-ssOUt_gCudnnLIVa-wE9iDrJlJWadmrns8OM
+Message-ID: <CAPY8ntCxu_O4XfTt8nv6bC3zD8-axsLG8o0uE2MPPaZO63=TrQ@mail.gmail.com>
+Subject: Re: [PATCH] media: bcm2835-unicam: Fix refcount underflow and double
+ DMA free
+To: Yuansheng Yang <0xbeac@gmail.com>
+Cc: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, Ray Jui <rjui@broadcom.com>, 
+	Scott Branden <sbranden@broadcom.com>, Dawei Feng <dawei.feng@seu.edu.cn>, 
+	bcm-kernel-feedback-list@broadcom.com, linux-media@vger.kernel.org, 
+	linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Mike Rapoport <rppt@kernel.org> writes:
+Hi Yuansheng
 
-> On Thu, Dec 17, 2026 at 10:33:28AM +0100, David Hildenbrand (Arm) wrote:
->> On 12/17/26 09:36, Hongfu Li wrote:
->> >
->> > =E5=9C=A8 12/17/26 16:05, David Hildenbrand (Arm) =E5=86=99=E9=81=93:
->> >> On 12/15/26 11:29, Hongfu Li wrote:
->> >>> A memfd mapped with IOMMU_IOAS_MAP_FILE remains unpopulated when its
->> >>> IOAS has no iommu_domain attached. An IOAS that only serves emulated=
--IOMMU
->> >>> devices, such as an mdev, has no such domain, so the first access ca=
-n come
->> >>> from a kernel thread instead, for example vfio_dma_rw() in the i915 =
-GVT-g
->> >>> worker.
->> >>>
->> >>> memfd_alloc_folio() then allocates the missing folios, and the huget=
-lb
->> >>> reservation and folio charges resolve their target cgroups from
->> >>> current->mm. For a kernel thread current->mm is NULL, so the memcg c=
-harge
->> >>> lands in root_mem_cgroup and the hugetlb cgroup charge in the worker=
-'s own
->> >>> hugetlb cgroup (usually root), instead of the mapping owner's cgroup=
-s. A
->> >>> process confined to a hugetlb or memory cgroup can then bypass
->> >>> hugetlb.<size>.rsvd.max, hugetlb.<size>.max and memory.max.
->> >>>
->> >>> The series makes the folio charges use the mm that owns the mapping:
->> >> Is that only a hugetlb problem or also an ordinary memfd->shmem probl=
-em?
->> >
->> > It is also an ordinary shmem memfd problem. Patch 1 handles the hugetl=
-b
->> > case, and patch 2 handles the shmem memfd case.
->>
->> Ah, I missed that piece, thanks.
->>
->> >
->> >> Charging to the owner is just like what we do during ordinary GUP, ri=
-ght?
->> >
->> > Yes, charging to the owner is what ordinary GUP/faults do: when a
->> > fault or GUP faults in a page for an mm, the charge is resolved from t=
-hat
->> > mm (vma->vm_mm / mm->owner), not from the task that triggers it.
->> >
->> > The memfd folios are populated without going through a VMA fault, so t=
-he
->> > series uses the mapping owner's mm recorded in iopt_pages->source_mm:
->> > patch 1 passes it down for the hugetlb charge, and patch 2 sets the ac=
-tive
->> > memcg to the memcg of its owner for the shmem charge.
->>
->> Ok, so the general idea of not charging the caller makes sense to me.
->>
->> ... but passing in an MM to memfd_pin_folios for charging purposes? That=
- looks a
->> bit odd to me. Why not pass in a memcg?
->>
->> But I also wonder: shouldn't we have a different mechanism to set/rememb=
-er who
->> the memcg of a memfd is?
+On Mon, 14 Dec 2026 at 17:18, Yuansheng Yang <0xbeac@gmail.com> wrote:
 >
-> It gets even more interested if memfd is sent with SCM_RIGHTS. The memcg
-> charge remains behind which is an issue for systemd's fdstore AFAIU.
-> Adding Luca as well.
+> unicam_async_complete() does not take a reference on struct unicam_device,
+> yet its unregister error path calls unicam_put(unicam) after
+> unicam_unregister_nodes(). Dropping the baseline reference acquired in
+> unicam_probe() frees unicam prematurely while the async notifier and
+> platform device remain active, causing immediate use-after-free accesses
+> in async unbind and unicam_remove():
 >
+>   BUG: KASAN: slab-use-after-free in __v4l2_async_register_subdev
+>   Read of size 8
+>   Call Trace:
+>    __v4l2_async_register_subdev
+>    v4l2_async_nf_try_complete
 
-+1 Google does have this issue too, in the context of guest_memfd (or
-guest memory in general).
+Agreed should "unicam_register_node(unicam, UNICAM_IMAGE_NODE);" fail,
+but not if "unicam_register_node(unicam, UNICAM_METADATA_NODE);"
+fails, which uses the same "unregister:" label.
 
->> I have the faint recollection that this was raised before by Ackerley re=
-garding
->> guest_memfd. Let me CC him if he remembers what I have in mind.
->>
+Based on a relatively quick reading, the unicam_put should be in the
+"if (node->registered)" conditional of unicam_unregister_nodes. That
+then balances the unicam_get in unicam_register_node succeeding.
 
-Yes, thanks for reaching out! Jacky and I raised a subset of this
-issue.
-
-=3D=3D How we had this issue with guest_memfd
-
-* guest_memfd is used for guest (VM) memory
-* We want allocations to be charged to the guest's memcg instead of the
-  VMM's memcg
-* We initially did the allocations in thread configured with the guest
-  memcg, only to find that it still gets charged to the thread group
-  leader's memcg (in our case the VMM's memcg)
-* Why: all threads share the same mm, filemap_get_folio() charges
-  current->mm's memcg, which is the VMM's memcg
-
-=3D=3D Why I think this issue exists
-
-I agree with David, I think memfd_pin_folios()'s oddness begins with
-mem_cgroup_charge(), which accepts mm instead of the memcg directly.
-
-This nudges callers to make allocations in the entire thread group to go
-to the thread leader's memcg. filemap_get_folio() also got nudged to do
-charge to the thread leader's memcg. guest_memfd uses
-filemap_get_folio() so gmem also charges the thread leader's memcg.
-
-set_active_memcg() could be a workaround but that seems awkward.
-(Looking at get_mem_cgroup_from_mm(), maybe the part that considers the
-active memcg should be refactored out of get_mem_cgroup_from_mm().)
-
-For shmem, is charging the thread leader and ignoring the configured
-memcg a bug or feature? Now that shmem has already been charging the
-thread leader, is changing that okay or is it a userspace breaking
-change?
-
-=3D=3D Sending fds is a problem for us too
-
-We have exactly the issue wrt sent fds that Mike raised. Continuing the
-scenario from above, we always want the guest to be charged for the
-allocations even if the other process (a little like virtio-vsock),
-touches the memory first.
-
-I think for IOMMU_IOAS_MAP_FILE it is a bit more obvious that the file
-being mapped by IOMMU_IOAS_MAP_FILE doesn't really belong to the
-mapper. When the fd is sent, it isn't that clear to the kernel who the
-owner is.
-
-=3D=3D Fixing this...
-
-I would prefer all fds (memfd, tmpfs, HugeTLB, guest_memfd, etc), to
-have the same way to handle this charging.
-
-Jacky (IIRC) had the idea of storing the memcg at fd creation time.
-
-When this was discussed at the guest_memfd biweekly, David raised the
-issue that if we were to track the memcg, there will be extra complexity
-since coming from memcg offlining.
-
->> --
->> Cheers,
->>
->> David
+> In addition, both unicam_register_node() on video registration failure and
+> unicam_unregister_nodes() call dma_free_coherent() on
+> node->dummy_buf_cpu_addr without clearing it to NULL, leading to a second
+> free when unicam_unregister_nodes() or unicam_remove() runs:
 >
+>   DMA-API: device driver tries to free DMA memory it has not allocated
+>   Call Trace:
+>    check_unmap
+>    debug_dma_free_coherent
+>    unicam_unregister_nodes
+>    unicam_async_complete
+
+Separate patch please.
+
+> Remove the unbalanced unicam_put(unicam) from unicam_async_complete() and
+> reset node->dummy_buf_cpu_addr to NULL whenever it is freed.
+
+There's no need to describe the patch changes seeing as they are
+inherently linked with the commit text.
+
+> An earlier unmerged patch addressed only the dummy buffer double-free;
+> this patch retains that fix and also removes the extra unicam_put() on
+> the unicam_async_complete() error path.
+
+This is irrelevant for the commit text. Drop, or put after the ---.
+
+Thanks
+  Dave
+
+> Fixes: 392cd78d495f ("media: bcm2835-unicam: Add support for CCP2/CSI2 camera interface")
+> Link: https://lore.kernel.org/all/20260515152529.1007540-1-dawei.feng@seu.edu.cn/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+> ---
+> Notes:
+>   Compile-tested with `make W=1 drivers/media/platform/broadcom/bcm2835-unicam.o`
+>   (0 warnings). Reproduced the DMA-API double free and KASAN UAF in
+>   QEMU/KASAN using a DT overlay and kprobe failure on unicam-embedded,
+>   and verified 10/10 iterations pass cleanly with this fix.
+>  drivers/media/platform/broadcom/bcm2835-unicam.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/media/platform/broadcom/bcm2835-unicam.c b/drivers/media/platform/broadcom/bcm2835-unicam.c
+> index e7c708cdd7f..2832fce0ff5 100644
+> --- a/drivers/media/platform/broadcom/bcm2835-unicam.c
+> +++ b/drivers/media/platform/broadcom/bcm2835-unicam.c
+> @@ -2362,6 +2362,7 @@ static int unicam_register_node(struct unicam_device *unicam,
+>         dma_free_coherent(unicam->dev, node->dummy_buf.size,
+>                           node->dummy_buf_cpu_addr,
+>                           node->dummy_buf.dma_addr);
+> +       node->dummy_buf_cpu_addr = NULL;
+>  err_entity_cleanup:
+>         media_entity_cleanup(&vdev->entity);
+>  err_unicam_put:
+> @@ -2381,10 +2382,12 @@ static void unicam_unregister_nodes(struct unicam_device *unicam)
+>                         node->registered = false;
+>                 }
+>
+> -               if (node->dummy_buf_cpu_addr)
+> +               if (node->dummy_buf_cpu_addr) {
+>                         dma_free_coherent(unicam->dev, node->dummy_buf.size,
+>                                           node->dummy_buf_cpu_addr,
+>                                           node->dummy_buf.dma_addr);
+> +                       node->dummy_buf_cpu_addr = NULL;
+> +               }
+>         }
+>  }
+>
+> @@ -2510,7 +2513,6 @@ static int unicam_async_complete(struct v4l2_async_notifier *notifier)
+>
+>  unregister:
+>         unicam_unregister_nodes(unicam);
+> -       unicam_put(unicam);
+>
+>         return ret;
+>  }
 > --
-> Sincerely yours,
-> Mike.
+> 2.53.0
+>
