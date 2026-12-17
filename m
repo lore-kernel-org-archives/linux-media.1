@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501223;
-	b=f0UNWjoyDCmHvxKUAI07VyM/HbNrYhDPU1+iQnThb8jv6KWpAAMbDS8+k9MV8gGD4O7r
-	 +TBXGvBqpz87WiitDSPNUPY6QmuEkkZ/jAq1kVEC1L6XG51xTyOsAYlFkcnoJrHxXsyz1
-	 LsWBLYxcw9gDmISfnyiuOpIczvRAQqSFlJco6w6Pu0jIrpFIE1iHe2QoM5wfj6MHkzAi0
-	 AkkvQ9wzkopbgyLzZ+pUVb6pzaBmrFpUs55uTqyVnhMaKnVFXewQU6uHs7dKNJW4UhZHQ
-	 RpodLoTxeLBuimo74mvGvKFxAHtHB7GfG4Pzb1fjLXAorSyzvLd/m3wyoKtn5iqNgOQ==
+	t=1797501225;
+	b=aSOQU0cEnEYGuTWGDSWZk2MwTuLjo+NxJS4WifO1dpkrZY1JZqaox/P1QbmysqZRmgPI
+	 t//sV6dt2vYoCXximgiDVGBfWlco2CtqqjV0mf7dk2Mkb+SF3C7X748Y3nLvUHqbCg/W3
+	 zxCXmdb94IVC5galtt9S9utvGdoVrCqkF6SRDSNQ+ToTtd0g9uUaWGt5enVySG5JPviWD
+	 nUxQ6gbqkISmirjI6Dv3KixQjVmhBdYUL2/XnKF26PJdVxfy82T1rYjnq/+7rqGF/maUZ
+	 VonN3mUV2th7o6dQ8kklhoTKWWRlCyPurJ7b+qGMQtc9ddKRVeaUWIyTu9/GSsLgzdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501223;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=2rjuaO4FN4BhWJbl/5P7NbmD6tzPR6A0GZWVS7IK7Es=;
-	b=gTyUVAYK5RpSn8CfNUfYQp66rnhgU87/lVX8kUfDsfXqm7KmDPtUstNJob1DF+p33Gyx
-	 nv64cP+25l7wXyUsEPrayC/dpxCs0YGaGm/c21yMB3t65SiZy02ffnmVMaK7PMWxuj57H
-	 re2/8xaM/ZmoxnB1udfhYrsS+ICbU9wiWlEda0UDtXX3gHvT89g8iIAKLX4Jl/1eRq/Qb
-	 Of83f6JUUNxh2OAHfjZ4KMSDZm4BOG4cGkgbz0eqlOVY1cSWTapswNhvEL5L5FIl+aoQP
-	 8SwW268b3/j0Gg8BE23YSrjWpOTDYBnVTPgAIrg4Iy0u+UQ/pQIwR8g1c4CtD9DjIRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501225;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=BppCNg7//yIgPcGIM2fs4B+jYame/rcDbzNN9LZqboE=;
+	b=FOyl9bP9mIVcnV3opLWGWS2XpMLcJV1PwbbQ5RJgTCBv0SZ6uXI1eyTgc35cAr6sIOZn
+	 9kYMzSJkpLb6DOAuj8CeQaJIipgznVB+NqOQHEF2hzv75cXlrZnYFZVIOFEMn/1lkI3Gr
+	 zJtZWIwVgTXj3oyXBkCjLlEs3oksFWxrlstYTsFFh0PHqfIAOjHokjD1mRh4+bEKebHIn
+	 Pe77d6mP/K1BZkPi7SUu221KWdkKy9Hh8EvCFH53Myja7opTdnfMYjjgI7NonSvn+zQDP
+	 pb39iw5j/Et9qisp60lgNRTa1MCx/fgbhtQdLh0Oq5+jSF4NZOWJSoFQuRQEACGmeaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ideasonboard.com;
 	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Pgovs5gt;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=o9QWUcB5;
 	arc=none smtp.remote-ip=213.167.242.64
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7619C606A31D;
-	Thu, 17 Dec 2026 09:53:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7619C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C011D606A32E;
+	Thu, 17 Dec 2026 09:53:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C011D606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Pgovs5gt
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=o9QWUcB5
 Received: from [192.168.1.7] (unknown [93.65.100.155])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 9785A177;
-	Thu, 17 Dec 2026 10:50:40 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 94BE6C6A;
+	Thu, 17 Dec 2026 10:50:44 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797501041;
-	bh=QaJ5yfB0HmfN9P8UhSitfGsgIkOxAMsxJl++jegPWUQ=;
-	h=From:Subject:Date:To:Cc:From;
-	b=Pgovs5gtThwRDXlWSSCk9y4Elgt3sUZGeVKCbTSJhKAR1jU8WOGB3I8UIv4NosP+9
-	 v2zeGbqfc8yWXt8UP0UqLC46NoDaOQHrCgoHXp8sIkGYKBbfkF4yNifucFZKLTUz63
-	 X39xs4+JcRdgPFWCLfT+6gE2xbeWc8bg7cKr3rw4=
+	s=mail; t=1797501045;
+	bh=w71L2wGU5Gy/3vjjSYndVz8uKLeQFMQem7Y/9dIQTSw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=o9QWUcB5K/z8/8Il5LcLNNXJhVWuhu4R7MJvNn2Rp9nhwj7f+pYZUFICGqVGqfCU1
+	 3OCtI0DCQkIgLMSFtllRpqSKgcg0uGkP8Jo+aqbN2WmdPEelP3gmQlklYWINaqzrO/
+	 cetdamBXZb+OVrUZ4JS58EYP5uWEJIYe7FUpQ+9s=
 From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Subject: [PATCH v3 00/24] media: Add support for multi-context operations
-Date: Thu, 17 Dec 2026 10:53:13 +0100
-Message-Id: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
+Date: Thu, 17 Dec 2026 10:53:16 +0100
+Subject: [PATCH v3 03/24] media: media-entity: Introduce
+ media_entity_context
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,11 +58,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2OywrCMBBFf6Vk7UjS1r4Q8T/ERR5THbFNzaRFE
- P/dWF0eOHPmvgRjIGTRZS8RcCEmPyYoNpmwVz1eEMglFrnMK5WrCob5Hsn6MeIzQtnWtaua0qA
- qRDqZAvb0XHOn8495Nje08dv4GwEfc/oTf5owmhGsHwaKXdZj0ZpdL3dSll99QGa9juiy/bpBq
- QZMCYu90gOIJ1hqkGAa2yin2kKb/kgONfvReB3cNpUP4vx+fwCkuWpI6gAAAA==
-X-Change-ID: 20261216-multicontext-4977d684be13
+Message-Id: <20261217-multicontext-v3-3-29a163b875eb@ideasonboard.com>
+References: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
+In-Reply-To: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
  Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
  Hans Verkuil <hverkuil@kernel.org>, 
@@ -87,253 +85,246 @@ To: Sakari Ailus <sakari.ailus@linux.intel.com>,
  Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>
 Cc: Jacopo Mondi <jacopo.mondi@ideasonboard.com>, 
  linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
- linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>, 
- Hans Verkuil <hverkuil@kernel.org>
+ linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=11483;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8093;
  i=jacopo.mondi@ideasonboard.com; h=from:subject:message-id;
- bh=QaJ5yfB0HmfN9P8UhSitfGsgIkOxAMsxJl++jegPWUQ=;
- b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EWqWlwVprFQ0S3HLjYAln4WR3FJcnpbnunm
- i+hzc90reGJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxFgAKCRByNAaPFqFW
- PM5eD/sHRw2kG9mGnHYgJYGhRLbd4+wCbndSbVTdqpkd701kOk6lsjlpWs3k9gynKefOs0O9Atl
- lOys3I41OyhuzHgTpU82WMg9OBITD7OQqjaoxWICCgKY0h2nNAkGqwP4Lv27kV4eXS5Sj1KQt8d
- Z+2frYRlXyLgKAweS+Fw6qbwCHtMcyOFW5/TCS4aorWAuWQkgh5Azef2h4QaoBxVjpf+7BIfI7Y
- Hn7WWIIR62y8CaLLIhKrdGzTT3hZVCFlVdBHLOZ/dv1iOzzh2bAOo7ASiCYyty9V3Y/gmOdNbb7
- KkbHxPU35SVBYvjCzkyNK/2pW8Xbj2Bo/P6tkuzq5QUCfldf4wRQJ0BodLx0mQ2R0uA7A1yc0Wv
- fui4XPrlixsvo+6b0DUhi9BpJQtn/THjKinz3qv4Vv4rV4+foJ6xnzeQfKmHUQ4FUeF4vaWxQiz
- qKE8bSAkX1+eoDsqCUYHA/KfHWwRqcuYDGpxr3QEZqqB8VbuhXFUV8AL/98rgsqcAlo/q/o55Xl
- b1FKe7bYJOeoL/syMb/9hg3qbj7eX8ZM6c+x8evHVyLdByzb0yPfl9m1I6t26lcpGlvYLhBJRTl
- UEx/1DnAt11JMZSxz4beUjMqd37BQ86379/p1ILkHH7x/VDmSFpPVtkR5Wzovm2tnrySOSgxlGU
- xaWHJUFlLEcMuzg==
+ bh=w71L2wGU5Gy/3vjjSYndVz8uKLeQFMQem7Y/9dIQTSw=;
+ b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EXXyTBekkydLk55HK4+fE6Jz4NTnnVIyJbl
+ 29KFisz81GJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxFwAKCRByNAaPFqFW
+ PLgqEACxwhP9Lv2rO1xr7i0hQ5/9sP70brjjvxKHnmhbDV7WA+HG7exLP0T0YUbWnex0kn+Yhqc
+ pDbt2SuFWA+2gOVx1tEYSFkMDuF9ey5VROWM5+hkdXTKY7sppWR08MUV5thtFnCnygn1oG2d3qy
+ v+ISjS+1pr8eUz3inYn0Wk08caxw+j2XtC0gu/4yfAc9AIET7OuWKGLPrUPGhX91Cc2M2yoY5cw
+ a7plbB8cbrSUmPssQzRU//7DrgVT/2bOyerbTmlAfRPxXGkb70O1v3cYc4a6QR+hDhbL9I7bpUJ
+ /hT6ROi6dU5oQinD8kZsadJ0IO4iG7HImtUuDukdj9VZwYA3Ov05isWxLur9UYTT9wNxyrD1Vx0
+ /qQ1i0UZelqv1k0Zb7RxAF+mskVGztfH5Wm/EhpKygfEJs2xKOrrnvIMoC3aGBBr1IhMPILtzxn
+ chZzPxcVT/8uVwZOw3MYvMQ9sdSMxjr/r4AOuHvS6xaNtn+Wh8EYr81iqX+bN+UAfqo3s6Wd7MY
+ EUtWXzYTyllXQTgXJUwUCgZ4igtMllEjvHyDepeqkQ7W8gZglaAEt4mbFPxQqyQv9ew2aDQDvxc
+ +I33mox+P2x1Fy7303NScnOIvLFqUMfb/s89wSDLq5bHDS/RfTNrP0hTGQo+PfcADn422evI4em
+ ToUf4Fri1McfVUg==
 X-Developer-Key: i=jacopo.mondi@ideasonboard.com; a=openpgp;
  fpr=72392EDC88144A65C701EA9BA5826A2587AD026B
 
-Modern ISPs are designed to handle multiple "streams" of data, not necessarily
-related to the same image or video stream.
+Introduce the 'struct media_entity_context' type, which serves for
+reference counting and introduce new media entity operations to
+allow drivers to allocate and free a media entity context and get
+notified when a context gets bound.
 
-The hardware resources are generally time-multiplexed between different
-execution contexts at the hardware or firmware level and in order to operate the
-ISP with multiple video sources it is necessary for drivers to keep track of
-per-context data and resources.
-
-In V4L2 the M2M framework supports multiple contexts through multiple opens of
-the same video device. This doesn't however support drivers exposing multiple
-video devices and sub-devices. Several out-of-tree drivers implement
-multi-context support by registering multiple 'logical' instances of the same
-media graph, one for each context. This effectively multiplies the number of
-video device nodes and subdevice nodes. Userspace applications open one media
-graph instance and operate on the corresponding video devices, under the
-impression of dealing with a dedicated instance of the sole underlying hardware
-resource.
-
-This solution is however a short term hack, it doesn't scale well when the
-number of contexts grow. ISPs such as the Mali C55 have been designed to process
-8 cameras concurrently, and other ISPs may do more.
-
-For this reason, a solution to expose and manage multiple execution contexts
-without duplicating the number of media, video and sub-devices registered to
-userspace is needed to improve support for multi-context devices in V4L2.
-
-The series enables userspace to multiplex the usage of a media device and of
-video devices without duplicating the number of devnodes in userspace, by
-introducing the following concept in the framework:
-
-- Media Device Context: a context created at media-device open time and stored
-  in the media-fh file handle. To a media device context is associated a list
-  of media entity contexts which are 'bound' to it.
-
-- Video Device Context: represents an isolated execution context of a
-  video device. By storing the data and the configuration of a video
-  device userspace is allowed to effectively multiplex the usage of a
-  device node.
-
-- Video Subdevice Context: represents an isolated execution context of
-  v4l2 subdevice. It stores that subdev state which is now available in
-  three locations:
-  - in the file handle: for TRY formats
-  - in the subdevice: for ACTIVE formats to support operations of subdevices
-    drivers that do not implement context support
-  - in the subdevice default context: for ACTIVE formats to support
-    operations of subdevice drivers that implement context support and
-    are operated by non-context-aware userspace
-  - in the subdevice file-handle context: for ACTIVE formats to support
-    operations of subdevices drivers that implement context support and
-    are  bound to a media device context
-
-  Both the Video Device Context and the V4L2 Subdevice
-  Context extend the Media Entity Context base type so that the MC and
-  V4L2 layers are kept independent one from each other.
-
-- A Video Device Context is created by a new ioctl VIDIOC_BIND_CONTEXT and is
-  stored in the v4l2-fh file handle.
-
-- A V4L2 Subdevice context is created by a new ioctl
-  VIDIOC_SUBDEV_BIND_CONTEXT and is stored in the v4l2_subdev_fh file
-  handle.
-
-  The VIDIOC_BIND_CONTEXT and VIDIOC_SUBDEV_BIND_CONTEXT ioctls associates a
-  Video/Subdevice Context to a Media Device Context. By binding a set of video
-  devices and subdevices to a media device context userspace can create several
-  isolated 'execution contexts' which can be operated independently one from
-  each other.
-
-- A V4L2 Video Device and V4L2 Subdevice default context is made
-  created to allow drivers that implement multi-context support but are
-  operated by userspace that is not context aware (IOW doesn't call
-  VIDIOC_BIND_CONTEXT).
-
-The first 20 patches implement the above described changes in the
-framework:
-
-For testing the implementation I used both Raspberry Pi5 PiSP and
-RaspberryPi4 BCM2835-ISP using the patches from Jai which are currently
-in review.
-
-Both drivers however only implements video devices, as the single ISP
-subdev is not exposed to userspace and doesn't require any
-configuration. To test the V4L2 subdev context operations I had to first
-expose the ISP subdev to userspace and implement link validation and
-pipeline allocation for it.  A branch for testing sudev operations is
-available on request.
-
-In order to validate the fact that introducing context support in
-drivers doesn't break existing userspace which is not context-aware,
-capturing from a single camera with [mainline libcamera + ISP subdev
-configuration] has been tested as well.
-
-CI:
-https://gitlab.freedesktop.org/linux-media/users/jmondi/-/pipelines/1824260
-
-The documentation errros seems unrelated, while I'm not sure I
-understand if the virtme tests failure are anyway related or not.
+The newly introduced type will be used as a base type for the
+device context types (video_device_context and v4l2_subdevice_context)
+that will be introduced in the next patches.
 
 Signed-off-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
 ---
-Changes in v3:
-- Add support for BCM2835 ISP and port it to multi-context
-- Add a 'bound' entity operation which is used by BCM2835 ISP
-- Add cleanup macros for video_device_context_put and
-  v4l2_subdev_context_put
-- Document VIDIOC_BIND_CONTEXT and VIDIOC_SUBDEV_BIND_CONTEXT
-- Address bug reports from John Cox @ RPi
-- Address grammar fixes from Micheal @ Collabora
-- Link to v2: https://lore.kernel.org/all/20250724-multicontext-mainline-2025-v2-0-c9b316773486@ideasonboard.com/#r
+ drivers/media/mc/mc-entity.c |  44 +++++++++++++++++
+ include/media/media-entity.h | 111 +++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 155 insertions(+)
 
-Changes in v2:
-- Add "media: uapi: Add 'flags' to media_device_info"
-- Fix robots complaints by protecting users of symbols only defined if
-  CONFIG_MEDIA_CONTROLLER with pre-processor guards
-- Link to v1: https://lore.kernel.org/r/20250717-multicontext-mainline-2025-v1-0-81ac18979c03@ideasonboard.com
+diff --git a/drivers/media/mc/mc-entity.c b/drivers/media/mc/mc-entity.c
+index 7938f785e2e3..b28e1830378f 100644
+--- a/drivers/media/mc/mc-entity.c
++++ b/drivers/media/mc/mc-entity.c
+@@ -1682,3 +1682,47 @@ struct media_link *__media_entity_next_link(struct media_entity *entity,
+ 	return NULL;
+ }
+ EXPORT_SYMBOL_GPL(__media_entity_next_link);
++
++static void media_entity_release_context(struct kref *refcount)
++{
++	struct media_entity_context *ctx =
++		container_of(refcount, struct media_entity_context, refcount);
++
++	ctx->entity->ops->destroy_context(ctx);
++}
++
++struct media_entity_context *
++media_entity_context_get(struct media_entity_context *ctx)
++{
++	if (!ctx)
++		return ERR_PTR(-EINVAL);
++
++	kref_get(&ctx->refcount);
++
++	return ctx;
++}
++EXPORT_SYMBOL_GPL(media_entity_context_get);
++
++void media_entity_context_put(struct media_entity_context *ctx)
++{
++	if (ctx)
++		kref_put(&ctx->refcount, media_entity_release_context);
++}
++EXPORT_SYMBOL_GPL(media_entity_context_put);
++
++void media_entity_init_context(struct media_entity *entity,
++			       struct media_entity_context *ctx)
++{
++	if (!ctx)
++		return;
++
++	ctx->entity = entity;
++	kref_init(&ctx->refcount);
++	INIT_LIST_HEAD(&ctx->list);
++}
++EXPORT_SYMBOL_GPL(media_entity_init_context);
++
++void media_entity_cleanup_context(struct media_entity_context *ctx)
++{
++}
++EXPORT_SYMBOL_GPL(media_entity_cleanup_context);
+diff --git a/include/media/media-entity.h b/include/media/media-entity.h
+index fa393e840669..873392cf3491 100644
+--- a/include/media/media-entity.h
++++ b/include/media/media-entity.h
+@@ -15,11 +15,14 @@
+ #include <linux/bug.h>
+ #include <linux/container_of.h>
+ #include <linux/fwnode.h>
++#include <linux/kref.h>
+ #include <linux/list.h>
+ #include <linux/media.h>
+ #include <linux/minmax.h>
+ #include <linux/types.h>
+ 
++struct media_device_context;
++
+ /* Enums used internally at the media controller to represent graphs */
+ 
+ /**
+@@ -248,6 +251,34 @@ struct media_pad {
+ 	struct media_pipeline *pipe;
+ };
+ 
++/**
++ * struct media_entity_context - A media entity execution context
++ * @mdev_context: The media device context this media entity is bound to.
++ *		  The field is initialized when the entity is bound to a media
++ *		  device context.
++ * @entity: The media entity this context belongs to
++ * @refcount: The kref reference counter
++ * @list: The list entry to link the entity context in the media device context
++ *
++ * This type represent the 'base class' used to implement execution context for
++ * video device contexts and subdevice contexts. Those types embeds an instance
++ * of 'struct media_entity_context' as their first member, allowing the MC core
++ * to implement type polymorphism and handle video device and subdevice contexts
++ * transparently.
++ *
++ * The main function of this type is to provide reference counting and a
++ * list_head handle for the 'derived' context types
++ *
++ * Drivers are not expected to use this type directly, but only the MC core
++ * will.
++ */
++struct media_entity_context {
++	struct media_device_context *mdev_context;
++	struct media_entity *entity;
++	struct kref refcount;
++	struct list_head list;
++};
++
+ /**
+  * struct media_entity_operations - Media entity operations
+  * @get_fwnode_pad:	Return the pad number based on a fwnode endpoint or
+@@ -269,6 +300,23 @@ struct media_pad {
+  *			media_entity_has_pad_interdep().
+  *			Optional: If the operation isn't implemented all pads
+  *			will be considered as interdependent.
++ * @alloc_context:	Allocate a media entity context. Drivers are allowed to
++ *			sub-class the entity context type by defining a driver
++ *			specific type that embeds an instance of either a
++ *			video_device_context or subdevice_context as first
++ *			member, and allocate the size of a driver-specific type
++ *			in the implementation of this operation. Returns 0 for
++ *			success, or an error code < 0 otherwise. This operation
++ *			is mandatory for drivers that support multi-context
++ *			operations.
++ * @destroy_context:	Release a media entity context previously allocated by
++ *			the driver. This operation is mandatory for drivers that
++ *			support multi-context operations.
++ * @bound:		Callback for drivers after the media entity context
++ *			has been bound to a media device context. The callback
++ *			is useful for drivers that want to use information from
++ *			the media context they have been bound to. Returns 0
++ *			for success, or an error code < 0 otherwise. Optional.
+  *
+  * .. note::
+  *
+@@ -284,6 +332,11 @@ struct media_entity_operations {
+ 	int (*link_validate)(struct media_link *link);
+ 	bool (*has_pad_interdep)(struct media_entity *entity, unsigned int pad0,
+ 				 unsigned int pad1);
++	int (*alloc_context)(struct media_entity *entity,
++			     struct media_entity_context **context);
++	void (*destroy_context)(struct media_entity_context *context);
++	int (*bound)(struct media_device_context *mdev_context,
++		     struct media_entity_context *context);
+ };
+ 
+ /**
+@@ -1447,3 +1500,61 @@ struct media_link *__media_entity_next_link(struct media_entity *entity,
+ 					     MEDIA_LNK_FL_DATA_LINK))
+ 
+ #endif
++
++/**
++ * media_entity_context_get - Increase the media entity context reference count
++ *			      and return a reference to it
++ *
++ * @ctx: the media entity context
++ *
++ * Increase the media entity context reference count. The reference count
++ * is increased by the V4L2 core when:
++ *
++ * - a new context is allocated when bounding a media entity to a media device
++ *   context (by kref_init())
++ * - the media pipeline the context is part of starts streaming
++ *
++ * Drivers are not supposed to use this function directly but rather go through
++ * the video device and v4l2 subdevice layers.
++ */
++struct media_entity_context *
++media_entity_context_get(struct media_entity_context *ctx);
++
++/**
++ * media_entity_context_put - Decrease the media entity context reference count
++ *
++ * @ctx: the media entity context
++ *
++ * Decrease the media entity context reference count. The reference count
++ * is decreased by the V4L2 core when:
++ *
++ * - the file descriptor that refers to a bound context is closed
++ * - the media pipeline the context is part of stops streaming
++ *
++ * Drivers are not supposed to use this function directly but rather go through
++ * the video device and v4l2 subdevice layers.
++ */
++void media_entity_context_put(struct media_entity_context *ctx);
++
++/**
++ * media_entity_init_context - Initialize the media entity context
++ *
++ * @entity: the media entity this context belongs to
++ * @ctx: the media entity context
++ *
++ * Initialize the media entity context by initializing the kref reference
++ * counter. The intended caller of this function are the video device context
++ * and subdevice context initialize functions.
++ */
++void media_entity_init_context(struct media_entity *entity,
++			       struct media_entity_context *ctx);
++
++/**
++ * media_entity_cleanup_context - Cleanup the media entity context
++ *
++ * @ctx: the media entity context
++ *
++ * Cleanup the media entity context. The intended caller of this function are
++ * the video device and subdevice context cleanup functions.
++ */
++void media_entity_cleanup_context(struct media_entity_context *ctx);
 
-rfc->v1 Compared to the RFC version sent in September 2024:
-  - Implement support for V4L2 Subdevice context
-  - Implement context-aware pipeline start and link validation
-  - Break out from Sakari's media lifetime series the only 2 required
-    patches that introduce media_device_fh
-  - Test the BE ISP subdevice by implementing support for the ISP
-    subdevice in the BE driver
-
-To: Sakari Ailus <sakari.ailus@linux.intel.com>
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Hans Verkuil <hverkuil@kernel.org>
-To: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-To: Kieran Bingham <kieran.bingham@ideasonboard.com>
-To: Jai Luthra <jai.luthra@ideasonboard.com>
-To: Dave Stevenson <dave.stevenson@raspberrypi.com>
-To: Naushir Patuck <naush@raspberrypi.com>
-To: David Plowman <david.plowman@raspberrypi.com>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-To: Hans de Goede <hansg@kernel.org>
-To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-To: Anthony McGivern <anthony.mcgivern@arm.com>
-To: Vincenzo Frascino <vincenzo.frascino@arm.com>
-To: Nayden Kanchev <nayden.kanchev@arm.com>
-To: Konstantin Babin <konstantin.babin@arm.com>
-To: Linus Walleij <linusw@kernel.org>
-To: Michael Riesch <michael.riesch@collabora.com>
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: Antoine Bouyer <antoine.bouyer@nxp.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-To: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-media@vger.kernel.org
-Cc: linux-rpi-kernel@lists.infradead.org
-Cc: linux-arm-kernel@lists.infradead.org
-Signed-off-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-
----
-Jacopo Mondi (22):
-      media: media-entity: Introduce media_entity_context
-      media: media-device: Introduce media device context
-      media: v4l2-dev: Introduce video device context
-      media: v4l2-ioctl: Introduce VIDIOC_BIND_CONTEXT
-      media: Documentation: Document VIDIOC_BIND_CONTEXT ioctl
-      media: Introduce default contexts
-      media: v4l2-dev: Add video_device_context_from_file()
-      media: v4l2-dev: Add video_device_context_from_queue()
-      media: videobuf2-v4l2: Support vb2_queue embedded in a context
-      media: v4l2-subdev: Introduce v4l2 subdev context
-      media: v4l2-subdv: Introduce VIDIOC_SUBDEV_BIND_CONTEXT
-      media: Documentation: Document VIDIOC_SUBDEV_BIND_CONTEXT
-      media: v4l2_subdev: Introduce default context
-      media: v4l2-subdev: Add subdev state accessor helpers
-      media: v4l2-subdev: Get state from context
-      media: media-entity: Support context in pipeline start
-      media: mc-entity: Add link_validate_context
-      media: v4l2-subdev: Validate media links with context
-      media: uapi: Add 'flags' to media_device_info
-      media: pispbe: Add support for multi-context
-      media: bcm2835-isp: Remove support for multiple instances
-      media: bcm2835-isp: Add support for multi-context
-
-Laurent Pinchart (1):
-      media: mc: Add per-file-handle data support
-
-Sakari Ailus (1):
-      media: mc: Maintain a list of open file handles in a media device
-
- .../media/mediactl/media-ioc-device-info.rst       |   6 +-
- .../userspace-api/media/mediactl/media-types.rst   |  13 +
- .../userspace-api/media/v4l/user-func.rst          |   2 +
- .../media/v4l/vidioc-bind-context.rst              |  83 +++
- .../media/v4l/vidioc-subdev-bind-context.rst       |  82 +++
- drivers/media/common/videobuf2/videobuf2-v4l2.c    | 139 ++--
- drivers/media/mc/mc-device.c                       | 211 +++++-
- drivers/media/mc/mc-devnode.c                      |  20 +-
- drivers/media/mc/mc-entity.c                       | 214 +++++-
- .../broadcom/bcm2835-isp/bcm2835-isp-common.h      |  31 +-
- .../broadcom/bcm2835-isp/bcm2835-isp-params.c      | 210 ++++--
- .../broadcom/bcm2835-isp/bcm2835-v4l2-isp.c        | 718 +++++++++++++--------
- .../media/platform/raspberrypi/pisp_be/pisp_be.c   | 603 ++++++++++++-----
- drivers/media/v4l2-core/v4l2-dev.c                 | 172 ++++-
- drivers/media/v4l2-core/v4l2-device.c              |  11 +-
- drivers/media/v4l2-core/v4l2-fh.c                  |   1 +
- drivers/media/v4l2-core/v4l2-ioctl.c               |  83 ++-
- drivers/media/v4l2-core/v4l2-subdev.c              | 414 +++++++++++-
- include/media/media-device.h                       | 235 +++++++
- include/media/media-devnode.h                      |  22 +-
- include/media/media-entity.h                       | 173 ++++-
- include/media/media-fh.h                           |  36 ++
- include/media/v4l2-dev.h                           | 255 ++++++++
- include/media/v4l2-fh.h                            |   3 +
- include/media/v4l2-ioctl.h                         |   7 +
- include/media/v4l2-subdev.h                        | 297 +++++++--
- include/uapi/linux/media.h                         |   6 +-
- include/uapi/linux/v4l2-subdev.h                   |  11 +
- include/uapi/linux/videodev2.h                     |  11 +
- 29 files changed, 3355 insertions(+), 714 deletions(-)
----
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
-change-id: 20261216-multicontext-4977d684be13
-prerequisite-message-id: <20261118-b4-vchiq-isp-v7-0-b8c81d193abf@ideasonboard.com>
-prerequisite-patch-id: 2a3d146ddfc090b5854a785c99a13f4224ba7ecc
-prerequisite-patch-id: 8a3b03ea5af57c5a2afacc2ad9a5ec81c1b61280
-prerequisite-patch-id: 43f93c8d8635841c34e2521b85930eab149b60e9
-prerequisite-patch-id: 6d7834c2af2981f0a5b28acb69c925bcf0058efe
-prerequisite-patch-id: 3098e28a04904a5f11fd5f9317a781580073b423
-
-Best regards,
---  
-Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+-- 
+2.56.1
 
