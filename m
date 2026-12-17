@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512659;
-	b=hEeEWNBv35cutc7wliY6i1yBEq9bGZyvW/H82Av7n/qgLlrpkmY/8kzmU6SanLqs4iYR
-	 uWeLIjQMU1Sp4HUa893Aug/eScy1EQSNspykpfaAEAifo0QiOuEjQOcDeHF8EWoFOzRls
-	 4fQ9hUA/EdL0imXg4SlezONYu8L0WP3Ek3GJbtgYMWJpEo+pROPEQb2iLSKDUykAzLWsT
-	 COqXe7n/YT0Vji6oYxIak3tFQc5aMCYQuFI/mOuoU0VbYWg/VlVCEmSi5rOnflDzhQGc3
-	 J/kh2+zsKh7/BFXDVlYSfgTH7DRpxZsSb6sD3ePQtJ2jYzul67mqcfZiMfK7BEI6SPQ==
+	t=1797512660;
+	b=pCO6iQINVd/wNZLZovKL0c+ahywyaT1enWWlWTc9zZcDRhibfraXKE1ZYjU8TQQOnM5p
+	 VCJeYAIijUb17T4AQthLiPvWXGKtc+bjc5GxaTzCx4VXYglc6bjx/qTQ5BWQVEWWJUg4O
+	 JOB7CWX3jdO2gztXUDuvR0XN9PbMnBqmzyua7QBs5KiAejV/nW5vDGjCMROVg3+bbIfYx
+	 lCXx/7m56jnoaYoyrrLUbeudzB2OAriwm+xiQCPDLmMCTpx8/UmUS1uFlxcRwpBl4C22m
+	 z9Y/US4xEjPburllkFxROV22C3zP84edMoNRt+i4c+CDjDAcKLvFJZ2YSTd4CMFHJBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512659;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512660;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6FJ0QG7qUuQwwKPN+709CQRnXr7/MdU1uijMOsXtpOM=;
-	b=YGWIGDuF5DquvGqF2NWdbJU1ni7Mb1qNkBOGpqs5p8oKJqRCPUGLdH+W9EqrmruEVplp
-	 Qvrgi/olEm3KVi/9feuzDRBCnjhvqb0Y3pDZeBW1tEZaiMj8bPAhOtCc/k5iYxUPgKRiC
-	 NPcoDeWdIfnGugx2yNhi2izpyKlNrA7AsIJ3dC9UzHQB5RwTD8/DFJnGjnb0VsxFbrk5f
-	 ld7m/fGEg21NDMvGTAe5vWHgkc5RCXNbwr/1L8B8vM0JVH+oIiTQ4VWpddu5d0+vc5fDM
-	 0O3C8jYVtMSUQlcxZT1mWP0hkoG6THJehD91M3qIOOdzidcsKHpwYAmu+nxcJfl4e2g==
+	bh=yptw/1FGMHMooeU3MnwZx8Cj++kH2FMaCUPS5WUiO10=;
+	b=u1Sf9CKKHNQp5wDBaIrs6UwVaAhPpdIbUm+2fcaJ+Ikd9Dbzo/9a8hGgAMk2Z0TuIcuW
+	 GWiwiYFfWl3Z+10oJjl3ko9orzQ1LEAa052vJlm2+M1cX8Vy+9ctw54fyEvD/UWd4azcz
+	 SUfvUwFvOKqAis8Kf/DbhpuayU9Myc3F2ETcbAxl6sHg0W/R/G1vCTcZhzu7B+ffJjYhM
+	 s0vm2kpGhcH7onaHiNw2AI9pAqqL2WYHRk+JjuY6Q4TQdQd/hxgAnj9eg1crE/4H1yIVs
+	 b6nlh/JkOGtNnc2ZpVzIOoAZ7JTOMxHgbton6o7wYhwD+eYaH1yKR/u0zebgNqU5E0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zf6tI0+F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PtYYotKi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BE51606A31D
-	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 13:04:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8782606A31D
+	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 13:04:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zf6tI0+F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 948DF1F00936;
-	Thu, 17 Dec 2026 13:04:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PtYYotKi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5787E1F00936;
+	Thu, 17 Dec 2026 13:04:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797512658;
-	bh=6FJ0QG7qUuQwwKPN+709CQRnXr7/MdU1uijMOsXtpOM=;
+	s=k20260515; t=1797512660;
+	bh=yptw/1FGMHMooeU3MnwZx8Cj++kH2FMaCUPS5WUiO10=;
 	h=From:To:Cc:Subject:Date;
-	b=Zf6tI0+FNjtLgu0FMwxNwKNFYezuqUWfP9Fvcieql7XennOWS6aQGjHvFGOFn7mG8
-	 YV/27wLQC2HjIeg43tHLTVTZ0qvXg1/q+XjhJMompSD3nHHQDYu6HymJXfeTrrs9nZ
-	 8lbFO+G7mo5SVSdXxYQ6SB2F1ZVGgHJ4Bo+F/SxV7ZAMOJDoe2lZWYJEUObT5dHpn0
-	 JEZpEdYteG4Z4FCbHv3Jy8Q0A9nA98SO/OTawI7DW4N8Bqe9Qo4bPRNdT53jabLoa5
-	 D5MvHXBdsNnpt8l/93UYIdnK8rzM5OURG3zM77w0po8Xldb5gpsWoqTV8DEMv5VE23
-	 KcuWLobALiqyw==
+	b=PtYYotKi93eBQEIF4lLfNRZWG67N63dYdo2H3qTrNOyZIeR7BANT9E1Y/w+MPAiyj
+	 eyM2lgdr1n8M4Cr1y2IZwHyP7RM3v6DN4mhWYtPpqb03JEjBiO4MeXz90gwtUuDazt
+	 R6trjvVgQh8rDk4p35B6yq7uley8aKMxeG8EIkHdVHq69/zB2QsvZEba6tBfLaZFb2
+	 kwNZSp4Xzz6Oxe1cj/YKDdW32Rzhd3ovsWHN1LpLNjEwM1cjb1OqnevuSZb7vp+XDZ
+	 kqIusqtDOdTHYcMSWkKdk0moDs7KAq867CT8KucnP0X9fGjLm7IhtAAWUUGOaEhgFN
+	 ugOEffod7WbMw==
 From: Sasha Levin <sashal@kernel.org>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>
 Cc: linux-media@vger.kernel.org
-Subject: [PATCH] media: cx231xx: close extensions after dropping dev->lock on disconnect
-Date: Thu, 17 Dec 2026 08:04:17 -0500
-Message-ID: <20261217130417.2741452-1-sashal@kernel.org>
+Subject: [PATCH] media: cx88: Call the WM8775 mute control outside reg_lock
+Date: Thu, 17 Dec 2026 08:04:19 -0500
+Message-ID: <20261217130419.2741496-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
@@ -57,97 +57,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Unplugging a DVB-capable cx231xx device can deadlock against a load of
-cx231xx-dvb. cx231xx_register_extension() holds cx231xx_devlist_mutex
-and calls dvb_init() for every listed device, which takes dev->lock.
-cx231xx_usb_disconnect() holds dev->lock and calls
-cx231xx_close_extension(), which takes cx231xx_devlist_mutex. The device
-stays on the list until cx231xx_release_resources(), after dev->lock is
-dropped. If cx231xx-dvb is loaded, for example when root reloads it,
-while a device that is already listed is being unplugged, modprobe and
-the USB hub thread block on each other, and that hub handles no more
-events. With lockdep enabled, the first unplug of such a device after
-the DVB extension has initialized it prints a circular locking
-dependency warning.
+On cx88 boards with a WM8775 audio ADC (Hauppauge Nova-S-Plus, HVR1300,
+HVR3000, HVR4000 and KWorld DVB-S 100), changing the ALSA "Analog-TV
+Switch" control calls sleeping functions with interrupts disabled.
+snd_cx88_switch_put() holds chip->reg_lock with spin_lock_irq() while
+it calls wm8775_s_ctrl(), which takes the WM8775 control handler mutex
+in v4l2_ctrl_find() and v4l2_ctrl_s_ctrl() and then writes the WM8775
+registers over I2C. With CONFIG_DEBUG_ATOMIC_SLEEP this prints "BUG:
+sleeping function called from invalid context" when the switch
+changes, and a contended mutex or I2C bus lock can schedule while
+atomic. Any user with write access to the card's mixer can trigger it, for
+example with amixer.
 
-Call cx231xx_close_extension() after dev->lock is released, and decide
-whether to release the device from dev->users as read under the lock.
-Analog ioctls running under dev->lock reach dev->dvb through
-cx231xx_set_analog_freq() and cx231xx_reset_analog_tuner(), so
-dvb_fini() now takes dev->lock, nested inside cx231xx_devlist_mutex as
-in dvb_init(), only to detach dev->dvb, and unregisters and frees it
-after dropping the lock. cx231xx_audio_fini() must not run under
-dev->lock either: snd_card_free_when_closed() takes the PCM open_mutex
-to disconnect the PCM, and an ALSA open or close takes dev->lock while
-holding that mutex, so an ALSA close racing with the unplug deadlocks
-as well.
+Update AUD_VOL_CTL under the lock as before and pass the new mute state
+to the WM8775 after unlocking. snd_cx88_volume_put() already calls the
+WM8775 outside reg_lock. ALSA serializes control writes on a card with
+controls_rwsem, so the WM8775 still sees the changes in order.
 
 Found with slockdep.
 
-Fixes: 761f6cf6425e ("[media] cx231xx: fix race condition in DVB initialization")
+Fixes: 6951803c2402 ("[media] Add proper audio support for Nova-S Plus with wm8775 ADC")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/media/usb/cx231xx/cx231xx-cards.c |  7 +++++--
- drivers/media/usb/cx231xx/cx231xx-dvb.c   | 12 +++++++++---
- 2 files changed, 14 insertions(+), 5 deletions(-)
+ drivers/media/pci/cx88/cx88-alsa.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/media/usb/cx231xx/cx231xx-cards.c b/drivers/media/usb/cx231xx/cx231xx-cards.c
-index e4119a3bf2e33..b75248a0257a1 100644
---- a/drivers/media/usb/cx231xx/cx231xx-cards.c
-+++ b/drivers/media/usb/cx231xx/cx231xx-cards.c
-@@ -1931,6 +1931,7 @@ static int cx231xx_usb_probe(struct usb_interface *interface,
- static void cx231xx_usb_disconnect(struct usb_interface *interface)
- {
- 	struct cx231xx *dev;
-+	int users;
- 
- 	dev = usb_get_intfdata(interface);
- 	usb_set_intfdata(interface, NULL);
-@@ -1968,11 +1969,13 @@ static void cx231xx_usb_disconnect(struct usb_interface *interface)
- 	} else {
+diff --git a/drivers/media/pci/cx88/cx88-alsa.c b/drivers/media/pci/cx88/cx88-alsa.c
+index d2534f90cfbad..6dee03cb03cfc 100644
+--- a/drivers/media/pci/cx88/cx88-alsa.c
++++ b/drivers/media/pci/cx88/cx88-alsa.c
+@@ -740,13 +740,13 @@ static int snd_cx88_switch_put(struct snd_kcontrol *kcontrol,
+ 	if (value->value.integer.value[0] != !(vol & bit)) {
+ 		vol ^= bit;
+ 		cx_swrite(SHADOW_AUD_VOL_CTL, AUD_VOL_CTL, vol);
+-		/* Pass mute onto any WM8775 */
+-		if (core->sd_wm8775 && ((1 << 6) == bit))
+-			wm8775_s_ctrl(core,
+-				      V4L2_CID_AUDIO_MUTE, 0 != (vol & bit));
+ 		ret = 1;
  	}
- 
--	cx231xx_close_extension(dev);
-+	users = dev->users;
- 
- 	mutex_unlock(&dev->lock);
- 
--	if (!dev->users)
-+	cx231xx_close_extension(dev);
+ 	spin_unlock_irq(&chip->reg_lock);
 +
-+	if (!users)
- 		cx231xx_release_resources(dev);
- }
- 
-diff --git a/drivers/media/usb/cx231xx/cx231xx-dvb.c b/drivers/media/usb/cx231xx/cx231xx-dvb.c
-index 472a4405a1056..37a8549dcec05 100644
---- a/drivers/media/usb/cx231xx/cx231xx-dvb.c
-+++ b/drivers/media/usb/cx231xx/cx231xx-dvb.c
-@@ -1140,17 +1140,23 @@ static int dvb_init(struct cx231xx *dev)
- 
- static int dvb_fini(struct cx231xx *dev)
- {
-+	struct cx231xx_dvb *dvb;
-+
- 	if (!dev->board.has_dvb) {
- 		/* This device does not support the extension */
- 		return 0;
- 	}
- 
--	if (dev->dvb) {
--		unregister_dvb(dev->dvb);
--		kfree(dev->dvb);
-+	scoped_guard(mutex, &dev->lock) {
-+		dvb = dev->dvb;
- 		dev->dvb = NULL;
- 	}
- 
-+	if (dvb) {
-+		unregister_dvb(dvb);
-+		kfree(dvb);
-+	}
-+
- 	return 0;
++	/* Pass mute onto any WM8775 */
++	if (ret && core->sd_wm8775 && ((1 << 6) == bit))
++		wm8775_s_ctrl(core, V4L2_CID_AUDIO_MUTE, 0 != (vol & bit));
+ 	return ret;
  }
  
 -- 
