@@ -1,54 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797470361;
-	b=UeCdXig1aNLNQ04Q5e0Im5AradpWKusrTesS7CjNUtKX6OKxP2a4Lux3UfABenyHDjWB
-	 dTfYvYS76o1j7xapk/yHEFN3kPXuZkCoKjJA9Twnemz90BIdwIisV0vaAvfJ64JFYWb5u
-	 dwXTywEc2C7l7b4fX1k+8nLWQ9WrWszV7YmhGGvibdgqfto49AGj48Z6dDDTjLXDXZd5R
-	 qCVQP6lNl1bsIHjt6syTiyBJSz9OStbMcCvuX6BAR/OZV1d8Gfw123BHHgDi9qyK5IZ0I
-	 jf+z6u99QhKVea0asjnL13gaHsVlwGrvqNKD9FDugpTYnq5lYexoZtGesbtpyW0gMpQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797470361;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=8FSjNSbT4MIv8uzfZJqKJD5jWFFJVbQ+OXXneuDVTJY=;
-	b=2ltH/HMCADDWpMnjuRFlaSBhYIhfh9w/W219k0n2XE8C12oxU4LsNfr7iUi4UH6QPE1n
-	 O2ruu74bk2kU6jkbd8C3X+KDbgnLeuHjx6+wJtTbQB7LSnobbpLDJYyoLvmysHCaLnbVm
-	 Qye20AgScmZokd+bLlv9rwWV7CIFH0DTBRCcmt1m2NJuynED8lsXyZduQzj4LghzOqhsj
-	 3gCLzBc5UmFtV9ljynlWHXJ69AjDiYv7vNc7V/1ASJCd5ed2D2Yv6KSht5p1n81KjYmoq
-	 NEoNkQrfKabu2BqJ4QqiLljB3hDRnrAsXcLesf5oh5D5VeM7BUHcOd+GfWsbgAxXMhw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DB6FE606A31D;
-	Thu, 17 Dec 2026 01:19:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB6FE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:Content-Type:MIME-Version:Content-Transfer-Encoding;
-	bh=8FSjNSbT4MIv8uzfZJqKJD5jWFFJVbQ+OXXneuDVTJY=; b=uLsX5+CXaaLu1
-	XrRs/qMd2PLr38pcIMJpspQegiScYSSqFQC4rXlFF9kQStFDMnrYBFlKigsf5nZD
-	e9KtFTVtKCmKnhhixYewirE5656Mz4eyf5miyENww3mzinzeEpOrsnLWJvXix30P
-	xk037LYiEEpyBI/gdyMYxWlO6goH6o=
-Received: from localhost.localdomain (unknown [113.200.174.23])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkA2X5VkOCNr+CxfAA--.7574S2;
-	Thu, 17 Dec 2026 09:19:04 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Andy Walls <awalls@md.metrocast.net>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>
-Subject: [BUG] media: cx18: kmemleak reports for V4L2 control allocations
-Date: Thu, 17 Dec 2026 09:17:23 +0800
-Message-Id: <179742132090.16192.4858346173448053119@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
-Content-Type: text/plain; charset="us-ascii"
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.19
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797470912;
+	b=rIvRctMV4Xak3Vg4d8nHE8660MCGaqoykAivdXXfjGmc9y3FEDxZg4+X1iXFdYFJshXr
+	 4Q+NXeQR4QXLVffpvcygQDLgqp7sGV4yQBVnvTcYBqi6CPVyU9GL7cpAyisTdzqJs5lAw
+	 8XxRG9tVcSqL7m/5OEIi5lXMqddQ2BefiRlLmOkO3QEOQq1fdNtm21INYaLvnFxR06mcJ
+	 PFOKByDzOemV1G1mxp7WEFdSOpmB133H9y7EGX18H8y644AwfbrJQqA6ow7THfe2uDqtr
+	 mOqvgXvMeZ7ZLZaoYM6Akw6NEIa1iF2iM4GgIQwjrcYjq2FHnWXUWhzdm3X28E3gD0g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797470912;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=DG1Mb2nos3nUEy8IT1jrRZ9PhoQGru28BWD1hJshWFw=;
+	b=I51B3+f3lP1IQH7Ca+RdfrR5ZSHAlxbv8QRyJBWHUKFXldzpl5aP4+Sh+UxyGFTebHzF
+	 MzFRm/QBwTWGfo/Z+bgbR+l7MHzRJgIFn4f8pRLA9Q6sscLmN5VMhtxoebS1E5CfBN2EP
+	 Ayw9uBPEsUOJ4h/tmSsC7jFEm/l2Udi9KumHfQ/0eRqoxKP69G5FRelgO2vSgA5ZeLaXc
+	 3TltD3m1UCw5IoH1jHS9UTLdyY4l3Tc+48elTlC2lZDOWm1eL3zzdTEQOZd7s/7oRC347
+	 Hz6AgYDOLd0KymlAcx8fK2M81aB9hwMrOv+faaf0nuPZhsRSnYAzDLfSNGA0/FjuqYA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=SWOaGLHq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.19
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012019.outbound.protection.outlook.com [40.93.195.19])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 680F6606A31D
+	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 01:28:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 680F6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=SWOaGLHq
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mXPb5hEZHACjSSR8up4WbaD5yg0OR23Me1Yb7hecDY7J64rhj2Xf4AogUg1TGtEZLtgq6pvqyyElSP/DwikQYczPBnHcleJG8qFkQkis6jwQ2znLrkiCGFDjjsdS0GlOR8tI5aAsRMfqM5K7uBkLLEn7i7bKkNqUzeNqPEXC/ZQw2YrHqdZrILrGp9wkMGUCGScwddbU7a28tMYGzxRaGQJUd8oySurUJPIKEyO3hdlCNqy1Hkd9lrRX+99ZPx+qjZEEEkhiB1b6i1t15RMMpgYkQUZ1xyoJbAqfQHGHbvWQh83h8rk1CU5wgG5ntQhvy1fgm/KNXil1EcDCx6h2AQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=DG1Mb2nos3nUEy8IT1jrRZ9PhoQGru28BWD1hJshWFw=;
+ b=oIgw4lo3BPl7Nj/TK2cQwEqqk5uuV2gTyzZ7GUQzWW6J0GaI8e6Wfb7BLW6vWxitZTcttIzj3+kZqxLOjS+WC8sdkEoZD1c+qShQ3YKQibklixxJ8Qrm71aE9goMrbjaBBiAMTy+4UUVf/MFI0X7Y1PVmgRYUi98wmjECHWjORMbrEh/DN/5GwOwGgOO9KcIjXHwxtDD8D/nSzug5HB8DjezLLJP3eV6lF6V/4/KhMHG4XOCXvXRWpgqAztfH/SK5fyyVktZYIvDHojVF8rys9w8Lj4bqZNU/7q9uFMINbKEykJugsSRhZ7UT2wbPEEI5H99GJs4jjNM0J7SwPNGkg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=DG1Mb2nos3nUEy8IT1jrRZ9PhoQGru28BWD1hJshWFw=;
+ b=SWOaGLHqcGtiPElgk30zp5qSaUDcZiIFZlzVHrqb5SZu4n/VTnlAMI1eUV6BsuedgTbVg8+8s2pqCDRpRFqgBzonESsimw0YvK947fcbtwIBVsf47w+Jc7cI6wb3UG6lNdgZ+xgUjP8/EFF24X98NWEq+za4RpMkgLqoZNwtPZ4=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by CH3PR12MB8233.namprd12.prod.outlook.com
+ (2603:10b6:610:129::15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 17 Dec
+ 2026 01:28:25 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Thu, 17 Dec 2026
+ 01:28:25 +0000
+Message-ID: <95fc9bb4-bafc-4ef8-934e-5239eb5c0912@amd.com>
+Date: Thu, 17 Dec 2026 12:28:14 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v11 16/23] dma-pool: Align shared atomic pools to the CoCo
+ sharing granule
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+ patches@lists.linux.dev
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-17-aneesh.kumar@kernel.org>
+ <244c7754-f82a-4e9e-97b2-b00bfac28afe@amd.com> <yq5ao6alkazv.fsf@kernel.org>
+ <yq5ald5pk82x.fsf@kernel.org>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <yq5ald5pk82x.fsf@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SY6PR01CA0131.ausprd01.prod.outlook.com
+ (2603:10c6:10:1b9::7) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,72 +124,314 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkA2X5VkOCNr+CxfAA--.7574S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7Aw1fCF4kWr13JF1xWrykKrg_yoW8Cr43pa
-	y0qrySkrWktr4qgF4DZw1jkF95C3Z3GFWjgr13K34kWF15ur43Aa4vqa1jqrsIyF47Xa9x
-	tr1UJr9ruFs5trJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU92b7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6w4l42xK82IYc2Ij64vIr41l4I8I3I0E4I
-	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
-	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
-	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
-	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYx
-	BIdaVFxhVjvjDU0xZFpf9x07joApnUUUUU=
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUJCWshVOCrSgABsZ
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|CH3PR12MB8233:EE_
+X-MS-Office365-Filtering-Correlation-Id: 144c3bfe-7f42-4135-8e64-08df5bdd0b95
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|7416014|4143699003|11063799006|261022105027099003|261026121527099003|261026140227099003|261021135927099003|261021121427099003|18002099003|22082099003|56012099006|261102123227099003|261009221727099003|261009221227099003|261009223327099003|261009223027099003|261028144727099003|261009220027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	lEQMUsQt+2Cj31WNDSGNTBCOL0DPboMqrDzwCaNkb7/xEu1MPq/HmuA8teyaQ1ioWyeZW7F9oRcoACy0b72eKXfIzlzgXkwPdtwC0f0umaYwriYNhNNC1JCNhtGXPUWWGpeUqqJ84YYgSb24nFq+7PKWit6M61cT1LZ1hfJqKM3oZx4FRLWHT1ZPIgjG94dkjKNYwgm4Mqgg8FyecchuQzj5y9wq0J9FXCdUTUranYu4Mm8WnLwWA3qn3IzJ50lOHJ1cFPASC3Z9a5uZoity2qKKAMySm4PqGSf69HXw1Y4fbQlOv/kjEvUHPcDYwlm8yO8Hn3gzLBbJo2OzU6ZnAu1TF/ablDMog0j/jrQFgt+ybO8QWTe/kJMvEpDvtNrSPx6lqQyg7HBLwWsp9JiHEgkv6fv+8qD/EpKZ7zewM4Dat1uWNf3htVSw6sQWa4p9bpoSiPWVHfLnGhI5JCRPTakk4tTLNZrXS9UgzdZPZfLlNNjaInVTGeFn8EcN8bgh8lzEWEe0dyzBqYsohOXWDHepyoW2IpSi0qp0ObQAz6lRctNtjGxXSq3c9CVVI+rPItZCb2SgJYrM7KFAMGGUcEt5zsrQhoNNkLbJy0Y9bqxZTTbsS9S2gufh/eCIvE3N
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(7416014)(4143699003)(11063799006)(261022105027099003)(261026121527099003)(261026140227099003)(261021135927099003)(261021121427099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261009221727099003)(261009221227099003)(261009223327099003)(261009223027099003)(261028144727099003)(261009220027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?OElzWmxjMy9nWFgvbU1hZTlldXQxSEt1eS8wN2hEcU5vbHdsWlNaRGxQTHFl?=
+ =?utf-8?B?MlgyUzFBalNGL1ZJZi9DNW1zblZRSk5sYms5N25HNmNUQWlPS083U1ZiZ1Fi?=
+ =?utf-8?B?N2JtbFdndVB1ZmtmaWNYN0pYaDVaTkJsWG94U1oyYkZSOUxqVWFOQmJUbm9O?=
+ =?utf-8?B?N0hvS3ZxbzVEMjRMKzFhS2JEWS8vaERUVm1VZVV2emtZVFpvckU0R3ZvT2RL?=
+ =?utf-8?B?YmN1RndnS2ZkWkR5WEF0d2xhSmtxdHpSQzlESVJ4eks2ZnJEUktIWVdkbE84?=
+ =?utf-8?B?Q3NlNjlENmZ1ajE4bWxoZElFREc4TG1PVnpEa2orb0V1OW05aWtUMmhtK1JO?=
+ =?utf-8?B?eU5MeXRwRWZyL1A2dExRVHYyU3JIN3RWYWlENWUrTndtTkFXYlpVengvRjNF?=
+ =?utf-8?B?TFY4ZkFPNWp1VkhhRG12WWVodCtlNlhJOWgzTkhDd3ZpaGZWSDQrYXE2SUxO?=
+ =?utf-8?B?WnoyRDhHUjFNSTlLd3dsaHh3Yk1ZWUM0amFWOHFVcE9sSjRhMnBFM2w5bEh3?=
+ =?utf-8?B?QjloalNpZG5hZitsYmpFby8ydTdRdXpIN2dOcm1WQmRiZEJhSisxZDhOQXMy?=
+ =?utf-8?B?NC81NEcwb1NxQk1pck5mVmZ5MFh5UkZhU2trK3B3N0U3K2twNFp3bGVINzMz?=
+ =?utf-8?B?SXJycnFhQnFNcTM4cklkNTN1MmlQTWdXUDRsOXArN3BKWWxjaGUwNnpjZkx5?=
+ =?utf-8?B?cTBpejhSMjFLd29nYWlmNXRJbVVvK0R4Zi8zOENwM08wSW5OUytjUTRWZjN2?=
+ =?utf-8?B?amtTVHorM2lMZ0JyZjUzbG1qNlZsMWd1T0ttMnpoK1hNeHJSdndjcWV0V3lY?=
+ =?utf-8?B?M2pHb0FZZnpyeHk0cE92cENkU2Q0QXQ1alYyYnhlYnZHTWhuZ1VkaU9BWGN5?=
+ =?utf-8?B?QjZIbGFSYjBlSldCTExHZ2xvVW5xM1A1d0oxY2xUV1A1eURzWkhZdEhnRGFz?=
+ =?utf-8?B?OVdEUkEvRFpJRkM1aWp2djNiclM1ZFpnb2RJMlZLYlA2bVJBRFpER3gzTWkz?=
+ =?utf-8?B?dk9sRUxuRTAvWTBRclhDTW84eXZTOWk0OGhlODdnb3dMTVZ0bGdUU0U4NUZa?=
+ =?utf-8?B?RTlabHJDeTBUU1J0WGwrSnNiV1dvUWVpZXhjbXZJQVZKSFZWOXVJdlVWVVBX?=
+ =?utf-8?B?ZDJmeHlQYzNqQyszZG91VUpjY2ZwcEV2cEZVZVFNTlgwY29acFNrUmphVzc3?=
+ =?utf-8?B?QlNNbmpjWng1VWNhZnNDMTBGK0VwMzdSWU1XL2FGWWZvNThZNjJLYnlNWVJ3?=
+ =?utf-8?B?TzV3ckl4bmxUaGllc3BzaWoxaGJqTmFrYzRWcEliWmNJMlJjQ21jRERwdlRv?=
+ =?utf-8?B?TDRMVXdMbXY4aFg1b1lwUW9XaUpDRWFwMDdidG51czdFMll5cGFPdXlTcytv?=
+ =?utf-8?B?N0dkS1FJeTBMSHhaUnR6RFVmbnZ0WkRnL05aeXNMYnFWaFVHQXBwaWc0bUFh?=
+ =?utf-8?B?b0wzcTdqN0tpME9qUEh6Zk5mcHpqU1FDRHY0d1VUNjcrdm5pREptMk4vU3pC?=
+ =?utf-8?B?ZHBJbCs4TlB5UW02SjgySFRRNXdhMzllZEtISytaMFdJdXp3Z0pubjJXRVdH?=
+ =?utf-8?B?cUp3dTUvUWREellmMFJCWkI3Y2tncnVqdUhhNVdjajRsZGhrQk51ZHg4WHBt?=
+ =?utf-8?B?SWxkelJiNXRXbmlZSkZzU0NvYVBucGt6M010b3F1b1NvYlA0NWQwZ09EMyty?=
+ =?utf-8?B?K3VvUjA5T0ZGdVVUb0NtMm9nWXJ1NE4wRHZVSFg5alM2UE5SV0tXMUZFMXB5?=
+ =?utf-8?B?eXdQWWZZWlZGOXNDYTdTVGoxdHpoNlE2OWpTR1pWV1p4QkF3N2RGdHEzb3JZ?=
+ =?utf-8?B?RXRqUXF4WkZSVDF2VkFSSTVITFo3bUJlYkM5NWhWQkxqaTdxL0RIRHk5ZVJF?=
+ =?utf-8?B?NW5iK3pzRmFUSmVkYnZyVkFRM3huMnAvRGtYdzlqRWVDbHBtR3hoMnN6enpR?=
+ =?utf-8?B?ZlF0RmdTdTVsenFqcGhWNU82WnVuNkZ6VStNOUFRaTFSUy9TNTNReCt6M3Js?=
+ =?utf-8?B?R0lnL21MclVnZndSaG9oWXo5MlZhTWhnR0VVOXhqWGNBWEJoWlFnNGF6Rlhm?=
+ =?utf-8?B?Wk9DYlB1dHRpa0hVR3J2RU8xb2JWZWVNTWpXblpKWE5jaHhDVnIrdDlBME4r?=
+ =?utf-8?B?ZEFwdWEwNHRmV1JnZmxRN0RhR2NTZElPVTdPdDFRYWQ4emhWUXl1WEZNR0NI?=
+ =?utf-8?B?SE5uT0dNQkpZdGZYTEpmcUNzTHNVNm9JQ1Qwd1FmM2tzRE9jUTlkdWlzK3ND?=
+ =?utf-8?B?TFRab24xUkF1eHRCU04rT25nVFY0TEJpSTZoQ0VFc3V3WS9wNExOdUh0b0di?=
+ =?utf-8?B?emJORnUvMjVISDNFYkxqMVZqeGt3OTg1WWVXYS9PK2hqS1I2ZkptQT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 144c3bfe-7f42-4135-8e64-08df5bdd0b95
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 01:28:25.2816
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: lPWHAFi3XfOMrIVQYx79AFLFSKUs0EVmIxPlVdmqo7k/fF7kEvgSnll24HqCZqmD1rBBsZkckSu3+ituy6gmOA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8233
 
-Hi Andy and Mauro,
+On 16/12/26 18:17, Aneesh Kumar K.V wrote:
+> Aneesh Kumar K.V <aneesh.kumar@kernel.org> writes:
+> 
+>> Alexey Kardashevskiy <aik@amd.com> writes:
+>>
+>>> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
+>>
+>>   [ ... 59 lines skipped ... ]
+>>
+>>>> @@ -92,6 +95,21 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
+>>>>    	int ret = -ENOMEM;
+>>>>    	pgprot_t prot __maybe_unused;
+>>>>    
+>>>> +	if (dma_pool->cc_shared) {
+>>>> +		int err;
+>>>> +
+>>>> +		err = cc_shared_round_size(pool_size, &shared_size);
+>>>> +		if (err)
+>>>> +			return err;
+>>>> +
+>>>> +		pool_size = shared_size;
+>>>> +		min_order = get_order(cc_shared_granule_size());
+>>>> +		if (min_order > MAX_PAGE_ORDER)
+>>>> +			return -E2BIG;
+>>>> +
+>>>> +		attrs = __DMA_ATTR_ALLOC_CC_SHARED;
+>>>
+>>>
+>>> am I correct to assume I can ditch https://lore.kernel.org/r/20260916115159.1938195-10-aik@amd.com now?
+>>>
+>>
+>>
+>> It is not clear to me why that change was needed before. We should
+>> already be marking things correctly. This patch passes attrs to
+>> dma_alloc_from_contiguous().
+>>
+> 
+> 
+> I think I now understand why this is needed. We should do something
+> similar to swiotlb_map() here. How about the following?
+> 
+> commit 2b5bfcdcc874f0e14669b7aa09f7f4cf521ebe6b
+> Author: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> Date:   Wed Dec 16 12:14:15 2026 +0530
+> 
+>      dma-direct: Derive SWIOTLB allocation attributes from the pool
+>      
+>      A restricted SWIOTLB pool can contain shared memory even when
+>      force_dma_unencrypted() is false for the device. For example, an SME
+>      host may attach a shared pool to a device that supports encrypted DMA.
+>      
+>      Return the pool's sharing state through swiotlb_alloc() and use it when
+>      checking the DMA mask and constructing the DMA address. This allows the
+>      allocation to succeed with addressing that matches its backing memory.
+>      
+>      Also use the pool's sharing state when mapping the buffer into
+>      userspace. The allocation attributes are local to the allocator and are
+>      not passed back by a later dma_mmap_attrs() call. Add
+>      is_swiotlb_shared() so this check works for any SWIOTLB pool, with a
+>      stub when SWIOTLB is disabled.
+>      
+>      Fixes: d5fd03cdd6c0 ("dma: swiotlb: track pool encryption state and honor DMA_ATTR_CC_SHARED")
+>      Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> 
+> diff --git a/include/linux/swiotlb.h b/include/linux/swiotlb.h
+> index 5f24edf47b68..f0e22644ba85 100644
+> --- a/include/linux/swiotlb.h
+> +++ b/include/linux/swiotlb.h
+> @@ -176,6 +176,12 @@ static inline struct io_tlb_pool *swiotlb_find_pool(struct device *dev,
+>   	return NULL;
+>   }
+>   
+> +/* Report the backing memory state for an address in a SWIOTLB pool. */
+> +static inline bool is_swiotlb_shared(struct device *dev, phys_addr_t paddr)
+> +{
+> +	return swiotlb_find_pool(dev, paddr) && dev->dma_io_tlb_mem->cc_shared;
+> +}
+> +
+>   static inline bool is_swiotlb_force_bounce(struct device *dev)
+>   {
+>   	struct io_tlb_mem *mem = dev->dma_io_tlb_mem;
+> @@ -206,6 +212,12 @@ static inline struct io_tlb_pool *swiotlb_find_pool(struct device *dev,
+>   {
+>   	return NULL;
+>   }
+> +
+> +static inline bool is_swiotlb_shared(struct device *dev, phys_addr_t paddr)
+> +{
+> +	return false;
+> +}
+> +
+>   static inline bool is_swiotlb_force_bounce(struct device *dev)
+>   {
+>   	return false;
+> @@ -290,7 +302,7 @@ extern void swiotlb_print_info(void);
+>   
+>   #ifdef CONFIG_DMA_RESTRICTED_POOL
+>   struct page *swiotlb_alloc(struct device *dev, size_t size,
+> -		unsigned long attrs);
+> +		unsigned long *attrs);
+>   bool swiotlb_free(struct device *dev, struct page *page, size_t size);
+>   void swiotlb_free_from_pool(struct device *dev,
+>   		phys_addr_t tlb_addr, struct io_tlb_pool *pool);
+> @@ -301,7 +313,7 @@ static inline bool is_swiotlb_for_alloc(struct device *dev)
+>   }
+>   #else
+>   static inline struct page *swiotlb_alloc(struct device *dev, size_t size,
+> -		unsigned long attrs)
+> +		unsigned long *attrs)
+>   {
+>   	return NULL;
+>   }
+> diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
+> index eb8612fa5b1c..5dc54ba84101 100644
+> --- a/kernel/dma/direct.c
+> +++ b/kernel/dma/direct.c
+> @@ -70,10 +70,10 @@ static gfp_t dma_direct_optimal_gfp_mask(struct device *dev, u64 *phys_limit)
+>   	return 0;
+>   }
+>   
+> -bool dma_coherent_ok(struct device *dev, phys_addr_t phys, size_t size)
+> +static bool __dma_coherent_ok(struct device *dev, phys_addr_t phys, size_t size,
+> +		bool unencrypted)
+>   {
+> -	bool require_decrypted = force_dma_unencrypted(dev);
+> -	dma_addr_t dma_addr = phys_to_dma_direct(dev, phys, require_decrypted);
+> +	dma_addr_t dma_addr = phys_to_dma_direct(dev, phys, unencrypted);
 
-While testing cx18, we saw kmemleak reports for allocations in
-v4l2_ctrl_handler_init_class() and v4l2_ctrl_new().
 
-Environment:
-  Kernel: Linux 7.3.1 #1
-  Platform: QEMU (x86_64)
-  Driver: cx18
+Well, this approach does not work for my niche case from my other email in this thread.
 
-The kernel version above comes from the control handler test log. The
-second report has no independent version banner. Both reports appear to
-involve the main control handler, but we have not verified a common
-cause on current mainline.
+My variant worked as here force_dma_unencrypted() returned false, dma_addr did not get the offset and the min_not_zero(dev->coherent_dma_mask, dev->bus_dma_limit) check passed.
 
-Here are excerpts from the two kmemleak reports. Object addresses
-and hex dumps have been omitted, and the backtraces are shortened.
+To make your variant work, another patch is needed:
 
-BUG: memory leak
-unreferenced object [address omitted] (size 64):
-  [...]
-  backtrace (crc 93162452):
-    [...]
-    v4l2_ctrl_handler_init_class+0x206/0x350 drivers/media/v4l2-core/v4l2-ctrls-core.c:1805
-    cx2341x_handler_init+0xe1/0x10a0 drivers/media/common/cx2341x.c:1586 [cx2341x]
-    cx18_init_struct1 drivers/media/pci/cx18/cx18-driver.c:738 [inline] [cx18]
-    cx18_probe+0x110b/0x4c80 drivers/media/pci/cx18/cx18-driver.c:925 [cx18]
-    [...]
+--- a/drivers/pci/probe.c
++++ b/drivers/pci/probe.c
+@@ -2767,7 +2767,7 @@ void pci_device_add(struct pci_dev *dev, struct pci_bus *bus)
+         set_dev_node(&dev->dev, pcibus_to_node(bus));
+         dev->dev.dma_mask = &dev->dma_mask;
+         dev->dev.dma_parms = &dev->dma_parms;
+-       dev->dev.coherent_dma_mask = 0xffffffffull;
++       dev->dev.coherent_dma_mask = 0xffffffffffffffffull;
 
-BUG: memory leak
-unreferenced object [address omitted] (size 256):
-  [...]
-  backtrace (crc 952a0b41):
-    [...]
-    v4l2_ctrl_new+0xbac/0x1ef0 drivers/media/v4l2-core/v4l2-ctrls-core.c:2216
-    v4l2_ctrl_new_std_menu+0x276/0x300 drivers/media/v4l2-core/v4l2-ctrls-core.c:2404
-    cx2341x_ctrl_new_menu drivers/media/common/cx2341x.c:1571 [inline] [cx2341x]
-    cx2341x_handler_init+0x114/0x10a0 drivers/media/common/cx2341x.c:1590 [cx2341x]
-    cx18_init_struct1 drivers/media/pci/cx18/cx18-driver.c:738 [inline] [cx18]
-    cx18_probe+0x110b/0x4c80 drivers/media/pci/cx18/cx18-driver.c:925 [cx18]
-    [...]
+as for reasons I do not understand the mask is just... 32bit. I need to either set the coherent mask to 0 and rely on dev->bus_dma_limit or increase it when the TDI gets accepted.
 
-Thank you for your time.
+The "niche case" is "let's test vTOM in CVM + accepted TDI by enforcing SWIOTLB for all DMA allocations" so not very useful for real systems.
 
-Reported-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+Back to my patch, I thought since we say "SWIOTLB is always shared", enforcing it right away would be easier to follow.
 
-Best regards,
-Shuo Qin
+Thanks,
+
+
+>   
+>   	if (dma_addr == DMA_MAPPING_ERROR)
+>   		return false;
+> @@ -81,12 +81,18 @@ bool dma_coherent_ok(struct device *dev, phys_addr_t phys, size_t size)
+>   		min_not_zero(dev->coherent_dma_mask, dev->bus_dma_limit);
+>   }
+>   
+> +bool dma_coherent_ok(struct device *dev, phys_addr_t phys, size_t size)
+> +{
+> +	return __dma_coherent_ok(dev, phys, size, force_dma_unencrypted(dev));
+> +}
+> +
+>   static struct page *dma_direct_alloc_swiotlb(struct device *dev, size_t size,
+> -		unsigned long attrs)
+> +		unsigned long *attrs)
+>   {
+>   	struct page *page = swiotlb_alloc(dev, size, attrs);
+>   
+> -	if (page && !dma_coherent_ok(dev, page_to_phys(page), size)) {
+> +	if (page && !__dma_coherent_ok(dev, page_to_phys(page), size,
+> +				       *attrs & __DMA_ATTR_ALLOC_CC_SHARED)) {
+>   		swiotlb_free(dev, page, size);
+>   		return NULL;
+>   	}
+> @@ -292,7 +298,7 @@ void *dma_direct_alloc(struct device *dev, size_t size,
+>   	}
+>   
+>   	if (is_swiotlb_for_alloc(dev)) {
+> -		page = dma_direct_alloc_swiotlb(dev, size, attrs);
+> +		page = dma_direct_alloc_swiotlb(dev, size, &attrs);
+>   		if (page) {
+>   			/*
+>   			 * swiotlb allocations comes from pool already marked
+> @@ -441,7 +447,7 @@ struct page *dma_direct_alloc_pages(struct device *dev, size_t size,
+>   						  &cpu_addr, gfp, attrs);
+>   
+>   	if (is_swiotlb_for_alloc(dev)) {
+> -		page = dma_direct_alloc_swiotlb(dev, size, attrs);
+> +		page = dma_direct_alloc_swiotlb(dev, size, &attrs);
+>   		if (!page)
+>   			return NULL;
+>   
+> @@ -640,7 +646,8 @@ int dma_direct_mmap(struct device *dev, struct vm_area_struct *vma,
+>   	const pgoff_t pgoff_end = vma_end_pgoff(vma);
+>   	int ret = -ENXIO;
+>   
+> -	if (force_dma_unencrypted(dev))
+> +	if (force_dma_unencrypted(dev) ||
+> +	    is_swiotlb_shared(dev, PFN_PHYS(pfn)))
+>   		attrs |= DMA_ATTR_CC_SHARED;
+>   
+>   	vma->vm_page_prot = dma_pgprot(dev, vma->vm_page_prot, attrs);
+> diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
+> index 32908a559bcf..bcd6782f450b 100644
+> --- a/kernel/dma/swiotlb.c
+> +++ b/kernel/dma/swiotlb.c
+> @@ -2000,7 +2000,8 @@ static inline void swiotlb_create_debugfs_files(struct io_tlb_mem *mem,
+>   
+>   #ifdef CONFIG_DMA_RESTRICTED_POOL
+>   
+> -struct page *swiotlb_alloc(struct device *dev, size_t size, unsigned long attrs)
+> +struct page *swiotlb_alloc(struct device *dev, size_t size,
+> +		unsigned long *attrs)
+>   {
+>   	struct io_tlb_mem *mem = dev->dma_io_tlb_mem;
+>   	struct io_tlb_pool *pool;
+> @@ -2011,9 +2012,6 @@ struct page *swiotlb_alloc(struct device *dev, size_t size, unsigned long attrs)
+>   	if (!mem)
+>   		return NULL;
+>   
+> -	if (mem->cc_shared != !!(attrs & __DMA_ATTR_ALLOC_CC_SHARED))
+> -		return NULL;
+> -
+>   	align = (1 << (get_order(size) + PAGE_SHIFT)) - 1;
+>   	index = swiotlb_find_slots(dev, 0, size, align, &pool);
+>   	if (index == -1)
+> @@ -2027,6 +2025,12 @@ struct page *swiotlb_alloc(struct device *dev, size_t size, unsigned long attrs)
+>   		return NULL;
+>   	}
+>   
+> +	/* Derive DMA addressing and CPU mappings from the pool's memory. */
+> +	if (mem->cc_shared)
+> +		*attrs |= __DMA_ATTR_ALLOC_CC_SHARED;
+> +	else
+> +		*attrs &= ~__DMA_ATTR_ALLOC_CC_SHARED;
+> +
+>   	return pfn_to_page(PFN_DOWN(tlb_addr));
+>   }
+>   
+> 
+
+-- 
+Alexey
 
