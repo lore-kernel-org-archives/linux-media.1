@@ -1,89 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797495126;
-	b=DTnmJgoNxoMEgn2cl6n3quy/x+6udSMd4T9NLB1uwetMbFefkErs7UupB4M85163x4RE
-	 kK+gnLAzy7BbD324LguYMIyfIdvXhBrH7amgdc72H8iQQUJXQPULzIpVC145kwwEoqGLE
-	 /WpGVOVN1sCHIVFs65c0brS3/Y/LuE9uRtKHJSgxYU2yn/MxTs871ZMJlU+ERZYFqeRL2
-	 l5+fm9vlCjzAzvyF6VGYJudgHIYyn39j0xS3ARMbcudJmV2jiMwBcz8NNqnf4m2NB4YqW
-	 NGbB3YGrTnsLXmTyT6FGPb0hqz4T6x2azXSkoL7UlDk/ewudC4erBJ8hP0+diMChbhQ==
+	t=1797496615;
+	b=fCHR/qpMz/MIkP8mk13V6wgk4P2+0etq0vTdiU1YNQt9L62CK45NW1+3nbISqN6WFSXo
+	 EdLDXHEVHYjXIp1uuRzF+hftaiBz9vFfvv2FeN+UEwwxLDUJcx1REQJRVMKzrrlKvc+vb
+	 qlYzijN12dGOQ4NgDBtV9K4QlsOr0wJ48vepdFw0D+Kh8ZHHAAoV487dHvKe3JI3ZejuK
+	 V/J6jR0ZuGv2Dya0Lqbjs0aBRfey2TYR7hwY09tYpQ75/TaaEY8e/0HHkhAQw8evV9jhW
+	 7VzhKACUryPknMIkGffMmyyMM/VBYds8c3gfrzTuha6JGt2FUAFTKQmtpRVNVDSiWnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495126;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=QsBlwbrofB6I+IBMtuqmPekSi1RWvVU1/RgbbLsZ2qA=;
-	b=ge8WF5gq35QO64J6J0gMWcS/DOJZ9e/42KB0mbB2/xNK/HuQNs/mO4x0LUqd/Iz1OiRv
-	 Eh9uIF2c6iiRQlgURIsVS4tmqmjfHjeAFjXba7E0Hrod5g19AhAifDI9ozaFVM/xZOmvR
-	 2g8XT7fN9XsN4dLXkpZJSn0ytmRZxONQ40H85TZr+2lvwJ6EN+KADIxYHE0QAZPdVkDRQ
-	 D0oLmh8iOptNJFoA2teBMFeIbVCOtweyRW4T1NMDA/QF31ETNq1pWPU5n3Xm0HYjeJS79
-	 DvEhoXVGHBJn6wjIbEJUNYLLpquORxKxWhMXkHEWDlsEAXasNErWJvN/gbJ75nN34fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496615;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1szom4HNSdyonqVgIEDLfbfge4cjB8kF6xrIBxEakLM=;
+	b=jRdAs5x4UJfKuWs0Nux55lNtoQoY+Q+slF3RFjBFsL9v5hN57QkkvylrMLXJbXJuY0jj
+	 QF6m6ykKfFwYVfDrrRQkW1JMbIRy0L6HKaFNpYMVQWRVzy/kgrZwLsZEj05fAe+nDb0ul
+	 nAjJ0aloajgorYB6eXPFMeObC3ws3wauDoSCIKHE2YrGVJOnQo8M8mLtIDicNj9wq095Y
+	 h7R3LO/itHVVM9P/0TsDhqNdJctRj5Ps9PZnOeBdR3VlrCyD2p/H6OQUe/otkAAgndkdL
+	 GQhKhovRSWzc+OeVM1FQLRNnPZOzsFbPSbA2aUq8P9ERF0MsahFA0X+n82h3w2ylvDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FdtIj7GJ;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Itm047+L;
+	arc=none smtp.remote-ip=95.215.58.55
+Received: from mta1.migadu.com (out-55.mta1.migadu.com [95.215.58.55])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52A4C606A31D;
-	Thu, 17 Dec 2026 08:12:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52A4C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 667EE606A332
+	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 08:36:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 667EE606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FdtIj7GJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797495125; x=1829031125;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=QsBlwbrofB6I+IBMtuqmPekSi1RWvVU1/RgbbLsZ2qA=;
-  b=FdtIj7GJPfnCRrkpDHHYerldHe6Fz87dh9Z7w1l72vnN1JDVhNXHMWRn
-   uG9LqwH/B1VIqp7Mgf2bW9rG1EquCFpWZOeWKzap9RCWlMvMZxLfgOI53
-   zZT5ZS/1Hs2pzuLgat4U7Zp+eoCI1T9C+lmhDjjdVS07bLXJ+uSz01w58
-   YJD/vSaIHirY9ZIkK9mAkkzqAN0oJB30Nxji7Vb7rODN9GbXLHd++NPt6
-   VHHj6vbawoiZ9fwKdal31SHHxc6gVVGdtxb1XiPt+bbX00OrXahxrMXqI
-   IlFAhVeATEtc+AqxGIQ42kz/Swebp8o5IDRp84EwzekgVftgAVc679f8p
-   w==;
-X-CSE-ConnectionGUID: eo5LVM6DQmaJWr1oz6D8uA==
-X-CSE-MsgGUID: 0/+1/MUqSFmxeqO+L3YHag==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6611932"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6611932"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 00:12:04 -0800
-X-CSE-ConnectionGUID: M91Ymrt3QQS9wvBpGjjDpA==
-X-CSE-MsgGUID: ctDC0k/RQ1aAZOWoZQwnOQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17465232"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa008.jf.intel.com with ESMTP; 17 Dec 2026 00:12:01 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xe6ak-00000000Mdj-0Cz9;
-	Thu, 17 Dec 2026 08:11:58 +0000
-Date: Thu, 17 Dec 2026 16:11:15 +0800
-From: kernel test robot <lkp@intel.com>
-To: Justin Yeh <justin.yeh@mediatek.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	linux-media@vger.kernel.org,
-	Project_Global_Chrome_Upstream_Group@mediatek.com,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Justin Yeh <justin.yeh@mediatek.com>
-Subject: Re: [PATCH v8 2/5] media: platform: mediatek: Add MT8188 AIE face
- detection driver
-Message-ID: <20261217160342.fHelcXqz-lkp@intel.com>
-References: <20261216103924.1202381-3-justin.yeh@mediatek.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Itm047+L
+X-Envelope-To: linux-media@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=2RwVXaopR7/k8saT4jR3bgIycgfEo4c7OFGzdnzvRRg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797496603; v=1; x=1798101403;
+ b=Itm047+LipPEmGmMO+pl9FXPz0OuRf016Lrr5C1u7TVPmTKpp4DleVu6daggRsUriDoQIsoQ
+ Wpii4/2bVZlivfDG6jEs/ONnewv6LdxyDu8V66czkhOEFgNTWYugIeaypi/eOkwFG5b3ud+etIK
+ lT1qTIc6JFGAF8HKlx9gYG/w=
+X-Envelope-To: linux-media@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id c80744b3b917c86b;
+	Thu, 17 Dec 2026 08:36:42 +0000
+X-Mizu-Trace-ID: c80744b3b917c86b
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <9c324260-0022-4d1a-9318-d430e118249d@linux.dev>
+Date: Thu, 17 Dec 2026 16:36:34 +0800
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -93,84 +58,72 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216103924.1202381-3-justin.yeh@mediatek.com>
-
-Hi Justin,
-
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Justin-Yeh/dt-bindings-media-mediatek-Add-MT8188-AIE/20261216-183904
-base:   25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
-patch link:    https://lore.kernel.org/r/20261216103924.1202381-3-justin.yeh%40mediatek.com
-patch subject: [PATCH v8 2/5] media: platform: mediatek: Add MT8188 AIE face detection driver
-config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261217/20261217160342.fHelcXqz-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261217/20261217160342.fHelcXqz-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261217160342.fHelcXqz-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
->> drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2323:40: warning: shift count >= width of type [-Wshift-count-overflow]
-    2323 |                 writel((u32)(fd->reg_cfg.yuv2rgb_adr >> 32),
-         |                                                      ^  ~~
-   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2325:35: warning: shift count >= width of type [-Wshift-count-overflow]
-    2325 |                 writel((u32)(fd->reg_cfg.rs_adr >> 32),
-         |                                                 ^  ~~
-   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2327:35: warning: shift count >= width of type [-Wshift-count-overflow]
-    2327 |                 writel((u32)(fd->reg_cfg.fd_adr >> 32),
-         |                                                 ^  ~~
-   3 warnings generated.
+User-Agent: Mozilla Thunderbird
+Cc: hongfu.li@linux.dev, dri-devel@lists.freedesktop.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ iommu@lists.linux.dev, linux-mm@kvack.org, kexec@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Hongfu Li <lihongfu@kylinos.cn>
+Subject: Re: [PATCH 0/3] iommufd: charge memfd folios to the mapping owner's
+ cgroups
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, John Hubbard <jhubbard@nvidia.com>,
+ Peter Xu <peterx@redhat.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pratyush Yadav <pratyush@kernel.org>,
+ "Gregory Price (Meta)" <gourry@gourry.net>, Dave Airlie <airlied@redhat.com>
+References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
+ <a970129a-57eb-4771-82d9-5089b0464b9a@kernel.org>
+From: Hongfu Li <hongfu.li@linux.dev>
+In-Reply-To: <a970129a-57eb-4771-82d9-5089b0464b9a@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
 
-vim +2323 drivers/media/platform/mediatek/aie/mtk_aie_drv.c
+在 12/17/26 16:05, David Hildenbrand (Arm) 写道:
+> On 12/15/26 11:29, Hongfu Li wrote:
+>> A memfd mapped with IOMMU_IOAS_MAP_FILE remains unpopulated when its
+>> IOAS has no iommu_domain attached. An IOAS that only serves emulated-IOMMU
+>> devices, such as an mdev, has no such domain, so the first access can come
+>> from a kernel thread instead, for example vfio_dma_rw() in the i915 GVT-g
+>> worker.
+>>
+>> memfd_alloc_folio() then allocates the missing folios, and the hugetlb
+>> reservation and folio charges resolve their target cgroups from
+>> current->mm. For a kernel thread current->mm is NULL, so the memcg charge
+>> lands in root_mem_cgroup and the hugetlb cgroup charge in the worker's own
+>> hugetlb cgroup (usually root), instead of the mapping owner's cgroups. A
+>> process confined to a hugetlb or memory cgroup can then bypass
+>> hugetlb.<size>.rsvd.max, hugetlb.<size>.max and memory.max.
+>>
+>> The series makes the folio charges use the mm that owns the mapping:
+> Is that only a hugetlb problem or also an ordinary memfd->shmem problem?
 
-  2296	
-  2297	/*
-  2298	 * Start the FD or the attribute engine. Both modes program the same set of
-  2299	 * registers; attribute mode is selected by passing nr_pyramid == 0.
-  2300	 */
-  2301	static void aie_execute_face_attr(struct mtk_aie_dev *fd, u32 nr_pyramid)
-  2302	{
-  2303		u32 loop_num, loop_reg_val;
-  2304	
-  2305		writel(0x0, fd->fd_base + AIE_START_REG);
-  2306		if (nr_pyramid) {
-  2307			writel(0x00000111, fd->fd_base + AIE_ENABLE_REG);
-  2308			loop_num = FD_LOOP_NUM / 3 * nr_pyramid;
-  2309			loop_reg_val = (loop_num << 8) | (nr_pyramid - 1);
-  2310			writel(loop_reg_val, fd->fd_base + AIE_LOOP_REG);
-  2311		} else {
-  2312			writel(0x00000101, fd->fd_base + AIE_ENABLE_REG);
-  2313			writel(0x00001A00, fd->fd_base + AIE_LOOP_REG);
-  2314		}
-  2315		writel(0x1, fd->fd_base + AIE_INT_EN_REG);
-  2316		writel((u32)fd->reg_cfg.rs_adr, fd->fd_base + AIE_RS_CON_BASE_ADR_REG);
-  2317		writel((u32)fd->reg_cfg.fd_adr, fd->fd_base + AIE_FD_CON_BASE_ADR_REG);
-  2318		writel((u32)fd->reg_cfg.yuv2rgb_adr,
-  2319		       fd->fd_base + AIE_YUV2RGB_CON_BASE_ADR_REG);
-  2320	
-  2321		if (fd->variant->hw_version == 31) {
-  2322			/* The base address registers only hold the low 32 bits. */
-> 2323			writel((u32)(fd->reg_cfg.yuv2rgb_adr >> 32),
-  2324			       fd->fd_base + AIE_YUV2RGB_CON_BASE_ADR_MSB);
-  2325			writel((u32)(fd->reg_cfg.rs_adr >> 32),
-  2326			       fd->fd_base + AIE_RS_CON_BASE_ADR_MSB);
-  2327			writel((u32)(fd->reg_cfg.fd_adr >> 32),
-  2328			       fd->fd_base + AIE_FD_CON_BASE_ADR_MSB);
-  2329		}
-  2330	
-  2331		writel(0x1, fd->fd_base + AIE_START_REG);
-  2332	}
-  2333	
+It is also an ordinary shmem memfd problem. Patch 1 handles the hugetlb
+case, and patch 2 handles the shmem memfd case.
+
+> Charging to the owner is just like what we do during ordinary GUP, right?
+
+Yes, charging to the owner is what ordinary GUP/faults do: when a
+fault or GUP faults in a page for an mm, the charge is resolved from that
+mm (vma->vm_mm / mm->owner), not from the task that triggers it.
+
+The memfd folios are populated without going through a VMA fault, so the
+series uses the mapping owner's mm recorded in iopt_pages->source_mm:
+patch 1 passes it down for the hugetlb charge, and patch 2 sets the active
+memcg to the memcg of its owner for the shmem charge.
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Best regards,
+Hongfu
+
