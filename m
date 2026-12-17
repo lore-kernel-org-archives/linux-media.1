@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797543714;
-	b=NJvBFdty11B1ZQQDUTYkp2sOddR55QD21WcSifZAjTVLes85LrF64/Dr9a64ACqCQciv
-	 5UXDlfBwQJWW1JLsHqWnxymPxmTWMczvIPdh1r4Q6FY8Vat7UllbcgZ+5Rt9jttSYLqc6
-	 v7sfvI0FM3I5vzBznXtGpH5NQ8rNyegqm+VDkpoa8dTdKlE98dTkDZdSyugQ/T3Qcca1b
-	 jxnrdyOWBwUjkQBj63uNFWE9CNOscpB0Od/wzj70hGCfaWfj3P7acoEjOOq9n041qI4qd
-	 2WGHoLAdGxaTFVVCzbamwvgMZAkZpxaTjYrP2/6ARqQWJvRK4FBlCdOU/WQwHKu+tGg==
+	t=1797543716;
+	b=MXeox6LWBVTxbC7DuJ46y3IvcR6S6lu453uvVTtEk6kv9sKF1JdmJC9dBpf0A5Cmbq1g
+	 YiJ+0phbbfOYxS/xf0S/hRx9cTJFke/HBsS4QP4Z3CSteM79QJpanDXpz50r/WKktJtF5
+	 h+TL9/DS1E7EJ7szVV96nPSWce9MExUbryVB9FG75Z4cRfqiuK1UxOjJojlV6YMyqS5bI
+	 nCe93UxKE7ZIp+JbV4yhOM4Vz7SPiBa8Y/38CEK5nusukF60+AaCy5hZNa5GdXDuLkiTc
+	 3VCm7T2TNRE6TSeehbxfga8b9S3nNlPN49Yjlj/Kk45IhuYNwomJTLvNT1rZYKMxopQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797543714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797543716;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=59sepV15AhQk2iIRARR34IjZKb44D64Sf55/13OOtG4=;
-	b=yzDt0bPc3WGlFPy2sb0Cc9Vs846asPEx6fwz8aMWFk3+AqMpRZ90Zqobk/H52UoqIn0m
-	 Tktb/UJXC5b/F6qyNu8c9iRDMlJWMmlgHfr3elkKrtX8QkvCGLdGL+4fqOUKZZ5iwgm8X
-	 riIiu8GeLMU2LZ2lFn61WeRXdWz5wQRbkGWDhOOUG9Wv5jOJnuwn1kgVdprM8CJBkZb1X
-	 vKYWGUoqyCbqeKsRXi09OUdohrLG30OohL++feOzYVbqAgKKwVs04YWc2X7uaqmJe4760
-	 1PpKYstziyLijsSWQM/l9VdrdosEKiJ5wKn7Iam+KyO3UdxyrY5tthwJDNPYUnZeSCA==
+	bh=QnES0kiNlfznh4mP+bYH7Lep1f8fLkIEmBzoAfTsVho=;
+	b=jm+Sr9ZP8FynJ72OdPtJStaRtR36heAZSopT4UJG1+YkxehW6x4CGzTk9/aWpUXP8ndZ
+	 ODlojjgE2i4Z6+BOEqmmOVRlKZYyykbc9EYvkU9s1BoamaH18mFyeVJxB4P5XONx8zBWs
+	 t9BLYwKOVZHPqO1/InnfdFCmmv4Rcxx2TqtjsPCNjLB7RFL3/lXdb+BR2WMQ1oJqqFqc9
+	 qIu8WGuaIrQ3qUGG/9McXkcT5L2//Mp0ot/zEys4LhLYjAK7rFDlT5D85rkuROHf/kAn/
+	 ijiCvuLWtC5U4TIQxzUNke+K0XjReKo2UQzEkPUugDZKtq0eaqo1fwegWHghzLYuy/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ideasonboard.com;
 	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=ZFJyJaut;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=cB5kI2z1;
 	arc=none smtp.remote-ip=213.167.242.64
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A182606A32E
-	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 21:41:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A182606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12720606A329
+	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 21:41:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12720606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=ZFJyJaut
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=cB5kI2z1
 Received: from [127.0.1.1] (chfd-03-b2-v4wan-176392-cust229.vm15.cable.virginm.net [82.19.20.230])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id C01F1232A;
-	Thu, 17 Dec 2026 22:38:55 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 53AD152E0;
+	Thu, 17 Dec 2026 22:38:56 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
 	s=mail; t=1797543536;
-	bh=y5kE9pjTr2VG+tPqJLsUDAW+rF3EJX+e7FYtrcXgFwQ=;
+	bh=kqnLg03P8FYnz8YQtudUYNCwdToM17wD0wpg043fUEE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=ZFJyJautORk5QdRF5+dhR4NgjqjqboqJ/2fzVurN/ZgW3L0Z8E7NB5IDgqTWiGt15
-	 fRVo00JEY3FkMikk5M+/6gt2qXhmn1KvGRnZDamfA+nnde7a/foEJ41Ly9z7U1/9LP
-	 aoCtSYu2Yr/JBH7z5P3O7eSvsuhcnZJrFeX588DY=
+	b=cB5kI2z1qPc9F3bVu7ampCD/6/Q+UuZkNx8DZ9w4KA4b7NO0VHVpIvnhIkW5nY1tf
+	 mnBLx9FbenppQLdgBmG0jCFolh++pcmDZCmDwOjZ5Jl5CpU+buT6ZpRfwG2sTF+kqT
+	 CTssIMX22zgFv89IZxdd+Fs+kbleuSHvwctt2I4o=
 From: Daniel Scally <dan.scally@ideasonboard.com>
-Date: Thu, 17 Dec 2026 21:41:35 +0000
-Subject: [PATCH v2 11/16] media: rkisp1: Switch resizer subdevice to
+Date: Thu, 17 Dec 2026 21:41:36 +0000
+Subject: [PATCH v2 12/16] media: rkisp1: Switch ISP subdevice to
  .enable/disable_streams()
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
@@ -58,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-rkisp1-suspend-and-resume-v2-11-bcabd822c335@ideasonboard.com>
+Message-Id: <20261217-rkisp1-suspend-and-resume-v2-12-bcabd822c335@ideasonboard.com>
 References: <20261217-rkisp1-suspend-and-resume-v2-0-bcabd822c335@ideasonboard.com>
 In-Reply-To: <20261217-rkisp1-suspend-and-resume-v2-0-bcabd822c335@ideasonboard.com>
 To: Tomasz Figa <tfiga@chromium.org>, 
@@ -72,27 +72,27 @@ Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
  linux-arm-kernel@lists.infradead.org, 
  Daniel Scally <dan.scally@ideasonboard.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3845;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4782;
  i=dan.scally@ideasonboard.com; h=from:subject:message-id;
- bh=y5kE9pjTr2VG+tPqJLsUDAW+rF3EJX+e7FYtrcXgFwQ=;
- b=owEBbQKS/ZANAwAKAchJV3psRXUyAcsmYgBrJFcSC6hwnhFFfJ9Rmt/hmmm9+mOsep6+oZOy+
- Y0XqBtPh5SJAjMEAAEKAB0WIQQqyuwyDnZdb+mxmm/ISVd6bEV1MgUCayRXEgAKCRDISVd6bEV1
- MjP6D/4+Rlj4dHl07t10ADP+hRPzhy7kbMURcynUj6mRTi8DJyiDkjoblotgTORBi8YO8s2XvQW
- GizU/7mp4CN8EyVUZgP5E3vNPVhWXBLS4dlchKoSwQPOx4hnW+Ynk36S+KZnqNqGRCaKRUh6b29
- OFQtyFCKKGxY9GnpgimKlcvUsLnEKR4RcWVv0dCBaEb+dBXXC3nqd3j3yWJf20EX9BDACV3NGBK
- jGMAN7YQu5A4r3smZZIlzRJ7lVt//8qKpfBG0UC0xZNLdzDUq0mlv/08BE5opcOJ+cggi7qiauo
- Lk8On4ipoTtHnyKUKbTakWSwKptDmoqkOQEX1mlDk7G9RvlmZfFLHNzO4stX0z0o7XO7nOzUmah
- e9lU96BlZMMEx4kIQeVtiAs5G34RMve4yM8UJjPMnekmRemkxHNwQuOg3xRgiajYZPQvSBMHgg1
- iCBmMYDLsSgsMTacT0Ipis0lOjWLJ+7E47M4/fMmdrCPCDao3QA+PMyz7IvqXgQQAzl8HX+UFsk
- GQDjqSOHMIYrV1XQA1TY66OIrcZzeGTGC7flsCLzJ9wCiXGJOdFO2qGmMCb60l3m7sihFgc3eaK
- Cm4VGc8uxWJTlkZOocGiKYy6SlWeuHlLGIXCbuKiTUBZ0VMScmCd7pN9YRO4N5vzPyC0hwCSS9m
- lsbYZ29m8VtDaHg==
+ bh=kqnLg03P8FYnz8YQtudUYNCwdToM17wD0wpg043fUEE=;
+ b=owEBbQKS/ZANAwAKAchJV3psRXUyAcsmYgBrJFcSU/g1HqNsSxLGKNa7KPRhdtrUEGpU05P8i
+ D0kAfjZ6EiJAjMEAAEKAB0WIQQqyuwyDnZdb+mxmm/ISVd6bEV1MgUCayRXEgAKCRDISVd6bEV1
+ Mk2GD/4rhe6ocjz89dfs8UlpM/pM8pK8NI2mBEEj8SbOTFc3MDZvfRyObR8FPWk2PytdwEBKGS0
+ DtlMJpg9u5qOmj7vWuiMTCsCCgiTJ5ZLcUVKzx+c1Qb9aqhhW6a4GDQivCy9ZKjbbvWObXaTEKg
+ NFjTMCddOB5ZRsX+fpMUUZZQHLAa6pTicu4+DQE4BMhbBKOLztGbBW/x5dJiq/X8FpEICQLmk1m
+ +hDiot3n/eDywGB5l/E5iFKAhAe2pLDTkucbO/KB+mpTrD+j/pq1c+81R05cg7hagOgYDnLeL6i
+ omdsFM04xvEDQQTw2i7V8OgaRK0Eza/jM0ilca8GBCPjeTaEkSDhlvu39Mkc/QjtgooKN1Pu3LS
+ zRpoih2UEAPrJwRfR9BEgTsDletRFVG/LCEr7OD/YovNV9meIBgXv8sQnCil/DS7dXDJPu1bv2k
+ 4Td3cpIBcVlBe0v7LdZSn5QE3p8qVBOFk9ba0mA0kRJv8coGWZYdQ+NmQgjEeIQ6TnirR+aOsil
+ S8o52Fbce7WzIOxMoyNFuw5uavnd89rlYH0GakHh2ijLY3TCwQ6sUAwQCQX1RxZIcqZ6q7BLU8P
+ a4uOePoPvkUElgX4II64TIqknXoyWVATj3TbTY01Vs1+kqZItw51eAJ/ItbcvCXzujQOsqht9Bg
+ S77YggDENuTEUmA==
 X-Developer-Key: i=dan.scally@ideasonboard.com; a=openpgp;
  fpr=EEC699ACA1B7CB5D31330C0BBD501C2A3546CCF6
 
-The rkisp1 driver's resizer subdevices currently use the legacy
+The rkisp1 driver's ISP subdevice currently uses the legacy
 .s_stream() operation. Switch to the newer .enable_streams() and
-.disable_streams().
+.disable_streams()
 
 Signed-off-by: Daniel Scally <dan.scally@ideasonboard.com>
 ---
@@ -100,100 +100,135 @@ Changes in v2:
 
         - None
 ---
- .../platform/rockchip/rkisp1/rkisp1-resizer.c      | 62 +++++++++++-----------
- 1 file changed, 32 insertions(+), 30 deletions(-)
+ .../media/platform/rockchip/rkisp1/rkisp1-isp.c    | 72 +++++++++++-----------
+ 1 file changed, 36 insertions(+), 36 deletions(-)
 
-diff --git a/drivers/media/platform/rockchip/rkisp1/rkisp1-resizer.c b/drivers/media/platform/rockchip/rkisp1/rkisp1-resizer.c
-index 5926917434af441f718b46388860139600af0fe2..ce0b2c68cf826992ed07c453a611a7cab7dfb96a 100644
---- a/drivers/media/platform/rockchip/rkisp1/rkisp1-resizer.c
-+++ b/drivers/media/platform/rockchip/rkisp1/rkisp1-resizer.c
-@@ -615,20 +615,9 @@ static const struct media_entity_operations rkisp1_rsz_media_ops = {
- 	.link_validate = v4l2_subdev_link_validate,
- };
+diff --git a/drivers/media/platform/rockchip/rkisp1/rkisp1-isp.c b/drivers/media/platform/rockchip/rkisp1/rkisp1-isp.c
+index 95e9cdccd650b7bcf89dd6cdd42bdf8af2113ced..a480fc3547b989865406380560ed57b57e0350c1 100644
+--- a/drivers/media/platform/rockchip/rkisp1/rkisp1-isp.c
++++ b/drivers/media/platform/rockchip/rkisp1/rkisp1-isp.c
+@@ -905,40 +905,22 @@ static int rkisp1_subdev_link_validate(struct media_link *link)
+ 	return v4l2_subdev_link_validate(link);
+ }
  
--static const struct v4l2_subdev_pad_ops rkisp1_rsz_pad_ops = {
--	.enum_mbus_code = rkisp1_rsz_enum_mbus_code,
--	.get_selection = rkisp1_rsz_get_selection,
--	.set_selection = rkisp1_rsz_set_selection,
+-static const struct v4l2_subdev_pad_ops rkisp1_isp_pad_ops = {
+-	.enum_mbus_code = rkisp1_isp_enum_mbus_code,
+-	.enum_frame_size = rkisp1_isp_enum_frame_size,
+-	.get_selection = rkisp1_isp_get_selection,
+-	.set_selection = rkisp1_isp_set_selection,
 -	.get_fmt = v4l2_subdev_get_fmt,
--	.set_fmt = rkisp1_rsz_set_fmt,
+-	.set_fmt = rkisp1_isp_set_fmt,
 -	.link_validate = v4l2_subdev_link_validate_default,
 -};
 -
--/* ----------------------------------------------------------------------------
-- * Stream operations
-- */
--
--static int rkisp1_rsz_s_stream(struct v4l2_subdev *sd, int enable)
-+static int rkisp1_rsz_enable_streams(struct v4l2_subdev *sd,
+ /* ----------------------------------------------------------------------------
+  * Stream operations
+  */
+ 
+-static int rkisp1_isp_s_stream(struct v4l2_subdev *sd, int enable)
++static int rkisp1_isp_enable_streams(struct v4l2_subdev *sd,
 +				     struct v4l2_subdev_state *state, u32 pad,
 +				     u64 streams_mask)
  {
- 	struct rkisp1_resizer *rsz =
- 		container_of(sd, struct rkisp1_resizer, sd);
-@@ -636,35 +625,48 @@ static int rkisp1_rsz_s_stream(struct v4l2_subdev *sd, int enable)
- 	struct rkisp1_capture *other = &rkisp1->capture_devs[rsz->id ^ 1];
- 	enum rkisp1_shadow_regs_when when = RKISP1_SHADOW_REGS_SYNC;
- 	bool has_self_path = rkisp1_has_feature(rkisp1, SELF_PATH);
+ 	struct rkisp1_isp *isp = to_rkisp1_isp(sd);
+ 	struct rkisp1_device *rkisp1 = isp->rkisp1;
 -	struct v4l2_subdev_state *sd_state;
--
+ 	enum v4l2_mbus_type mbus_type;
+ 	struct media_pad *sink_pad;
+ 	struct v4l2_subdev *src_sd;
+ 	u32 mbus_flags;
+ 	int ret;
+ 
 -	if (!enable) {
--		if (rkisp1_has_feature(rkisp1, DUAL_CROP))
--			rkisp1_dcrop_disable(rsz, RKISP1_SHADOW_REGS_ASYNC);
--		rkisp1_rsz_disable(rsz, RKISP1_SHADOW_REGS_ASYNC);
+-		src_sd = media_entity_to_v4l2_subdev(rkisp1->source->entity);
+-		if (!src_sd)
+-			return -EPIPE;
+-
+-		v4l2_subdev_disable_streams(src_sd, rkisp1->source->index, BIT(0));
+-		rkisp1_isp_stop(isp);
 -		return 0;
 -	}
  
- 	if (has_self_path && other->is_streaming)
- 		when = RKISP1_SHADOW_REGS_ASYNC;
+ 	sink_pad = &isp->pads[RKISP1_ISP_PAD_SINK_VIDEO];
+ 	rkisp1->source = media_pad_remote_pad_unique(sink_pad);
+@@ -974,27 +956,50 @@ static int rkisp1_isp_s_stream(struct v4l2_subdev *sd, int enable)
+ 	isp->frame_sequence = -1;
+ 	isp->frame_active = false;
  
 -	sd_state = v4l2_subdev_lock_and_get_active_state(sd);
 -
--	rkisp1_rsz_config(rsz, sd_state, when);
-+	rkisp1_rsz_config(rsz, state, when);
- 	if (rkisp1_has_feature(rkisp1, DUAL_CROP))
--		rkisp1_dcrop_config(rsz, sd_state);
-+		rkisp1_dcrop_config(rsz, state);
+-	ret = rkisp1_config_cif(isp, sd_state, mbus_type, mbus_flags);
++	ret = rkisp1_config_cif(isp, state, mbus_type, mbus_flags);
+ 	if (ret)
+-		goto out_unlock;
++		return ret;
  
+-	ret = rkisp1_isp_start(isp, sd_state, rkisp1->source);
++	ret = rkisp1_isp_start(isp, state, rkisp1->source);
+ 	if (ret)
+-		goto out_unlock;
++		return ret;
+ 
+ 	ret = v4l2_subdev_enable_streams(src_sd, rkisp1->source->index, BIT(0));
+ 	if (ret) {
+ 		rkisp1_isp_stop(isp);
+-		goto out_unlock;
++		return ret;
+ 	}
+ 
+-out_unlock:
 -	v4l2_subdev_unlock_state(sd_state);
+-	return ret;
 +	return 0;
-+}
-+
-+static int rkisp1_rsz_disable_streams(struct v4l2_subdev *sd,
+ }
+ 
++static int rkisp1_isp_disable_streams(struct v4l2_subdev *sd,
 +				      struct v4l2_subdev_state *state, u32 pad,
 +				      u64 streams_mask)
 +{
-+	struct rkisp1_resizer *rsz =
-+		container_of(sd, struct rkisp1_resizer, sd);
-+	struct rkisp1_device *rkisp1 = rsz->rkisp1;
++	struct rkisp1_isp *isp = to_rkisp1_isp(sd);
++	struct rkisp1_device *rkisp1 = isp->rkisp1;
++	struct v4l2_subdev *src_sd;
 +
-+	if (rkisp1_has_feature(rkisp1, DUAL_CROP))
-+		rkisp1_dcrop_disable(rsz, RKISP1_SHADOW_REGS_ASYNC);
-+	rkisp1_rsz_disable(rsz, RKISP1_SHADOW_REGS_ASYNC);
- 
- 	return 0;
- }
- 
--static const struct v4l2_subdev_video_ops rkisp1_rsz_video_ops = {
--	.s_stream = rkisp1_rsz_s_stream,
-+static const struct v4l2_subdev_pad_ops rkisp1_rsz_pad_ops = {
-+	.enum_mbus_code = rkisp1_rsz_enum_mbus_code,
-+	.get_selection = rkisp1_rsz_get_selection,
-+	.set_selection = rkisp1_rsz_set_selection,
++	src_sd = media_entity_to_v4l2_subdev(rkisp1->source->entity);
++	v4l2_subdev_disable_streams(src_sd, rkisp1->source->index, BIT(0));
++	rkisp1_isp_stop(isp);
++
++	return 0;
++}
++
++static const struct v4l2_subdev_pad_ops rkisp1_isp_pad_ops = {
++	.enum_mbus_code = rkisp1_isp_enum_mbus_code,
++	.enum_frame_size = rkisp1_isp_enum_frame_size,
++	.get_selection = rkisp1_isp_get_selection,
++	.set_selection = rkisp1_isp_set_selection,
 +	.get_fmt = v4l2_subdev_get_fmt,
-+	.set_fmt = rkisp1_rsz_set_fmt,
++	.set_fmt = rkisp1_isp_set_fmt,
 +	.link_validate = v4l2_subdev_link_validate_default,
-+	.enable_streams = rkisp1_rsz_enable_streams,
-+	.disable_streams = rkisp1_rsz_disable_streams,
++	.enable_streams = rkisp1_isp_enable_streams,
++	.disable_streams = rkisp1_isp_disable_streams,
++};
++
+ static int rkisp1_isp_subs_evt(struct v4l2_subdev *sd, struct v4l2_fh *fh,
+ 			       struct v4l2_event_subscription *sub)
+ {
+@@ -1012,10 +1017,6 @@ static const struct media_entity_operations rkisp1_isp_media_ops = {
+ 	.link_validate = rkisp1_subdev_link_validate,
  };
  
-+/* ----------------------------------------------------------------------------
-+ * Stream operations
-+ */
-+
- static const struct v4l2_subdev_ops rkisp1_rsz_ops = {
--	.video = &rkisp1_rsz_video_ops,
- 	.pad = &rkisp1_rsz_pad_ops,
+-static const struct v4l2_subdev_video_ops rkisp1_isp_video_ops = {
+-	.s_stream = rkisp1_isp_s_stream,
+-};
+-
+ static const struct v4l2_subdev_core_ops rkisp1_isp_core_ops = {
+ 	.subscribe_event = rkisp1_isp_subs_evt,
+ 	.unsubscribe_event = v4l2_event_subdev_unsubscribe,
+@@ -1023,7 +1024,6 @@ static const struct v4l2_subdev_core_ops rkisp1_isp_core_ops = {
+ 
+ static const struct v4l2_subdev_ops rkisp1_isp_ops = {
+ 	.core = &rkisp1_isp_core_ops,
+-	.video = &rkisp1_isp_video_ops,
+ 	.pad = &rkisp1_isp_pad_ops,
  };
  
 
