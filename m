@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501225;
-	b=LJ7W+WHs+f28IqZxmCou8Ikt2qNuD255iF8Zw4azZPGObrP6USLacGOTVzmURG2IsZpw
-	 DTtkh/J4BpaWrchARzV169ktPTqmu9eQJCzePa+lnC9pXIVS2/iUyL4+BFPAuR07koAAl
-	 rhhLnxWEGcDGNQPgfmcuGNhm9F9FsYWC90UlSzVv/6LwnRYO6HQAXNvauP+HdDr+I2P86
-	 c6SySsg+0udBkgE+a0jh4zRBFcxp2Zjo6UFgYqqSFsYYfzRxWrPh76CJiRwjXVXJ9aGIz
-	 psnEGETUCgUyGnoBoULQjAmbmHRczwYltNo8txrSO7O3arefD/78/2LxQZUMDWCmBPw==
+	t=1797501232;
+	b=DZQU6KGfrTA+QmS156/6oFuoCmaAQFmQgQQXovs6qg11yIxcOnzAXtb1vBBu3ddCmGF5
+	 Q8jBn5zy9W8iruIVaEK+6XfSBwKpmElO5XCBPNfGXO0DwB2+lNCYVSqBf7Gy5mhF+ZAy9
+	 9yeVMl2++s1OjIvy8ho97RGdARn2rl051PknV7qweu5zM/iJolpOMVQuBrtzT3iglidl5
+	 30/2jOkQOjmYHuMiV94uQ64nOYQBkaF+7+W5R+WSOtP93BK90czKzNuevSUbr9GIW1jlq
+	 o8Vp83RUm7/5/YKz9s4hmzDednM8C3IO6ovm+WZOSY1u7mHSg5ZQTadQWsn7+Ex0piA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501225;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501232;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=dO/vlnfDFQnEKBgZNnN6XXtszhSrJiZq0xbMLPDLWZg=;
-	b=SSCKAIi0UjyJOOjRYxMarmzi3t0HcL07oegDNlHfsB+kSlScOV+HbaRDnGF6qov4xovI
-	 QWsyAsn8M+RjBGJMRpPUjHuvY5hEXmjDxQv/DapwI7VTOP04o39mE+b5Vr600198xkMGE
-	 CzMEL97roLh7iTHZj1AYKhWQeA8i1Y3zLu8jq7KagPGaeKxuxzwP/Z8NgpNaElif5EWZs
-	 EaRIsP4DRoFP4ft/wv41SPZgW6aInonFBOz0BwSyhhv1JgDw5JEGNImlHtr6HsmGId+6m
-	 CO1KDV7pG5w5msnWwOs9dY3s3UFsLtZ8H43dCOTb7dGDhZKRUCHk25ZWCl3h9qvAdgg==
+	bh=bUkt2VtBwIgr7Vusyv38tQIM/Ki0JqAnykk3l2fafxs=;
+	b=AH1vx3TLcoc+krHc444ga/gtHKdnvsfUilYneqAqYuXESHaMWJJzzB2GwWSZP8iKdy9h
+	 l/G5G7rPWBkOlmE8QH10LIVB5Stlq4tyOeUromHqiMF3W8JdRzqsBLR4+oNXV8CIk3wjS
+	 qZoEOIzNONfZ1rFCzNJ9MwEAIq5FZK61vu8OCoRlfGfHrHf/bQiN/Fz7tc47AgrYFI3oQ
+	 LOxSl/J2HJX2v5p8KZpVaB4rmeOGFL1q+LUxAguvxVkSNiowIEDId68w9AyBGbUS9mVN9
+	 TzkMKE5hU/6H3OyoUPvjKYgxvq4osZkRR9DL8Ld+6mpm7gLkk1hD7XH9VuZpdPIA7EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ideasonboard.com;
 	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=JRFw9Mud;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=F8JI7x0K;
 	arc=none smtp.remote-ip=213.167.242.64
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0034606A32D;
-	Thu, 17 Dec 2026 09:53:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0034606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95766606A698;
+	Thu, 17 Dec 2026 09:53:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95766606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=JRFw9Mud
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=F8JI7x0K
 Received: from [192.168.1.7] (unknown [93.65.100.155])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 4E820593;
-	Thu, 17 Dec 2026 10:50:43 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 0DE471D0C;
+	Thu, 17 Dec 2026 10:50:51 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797501044;
-	bh=IEaevcw6Za5NMuo8XrqXFJqgQ14H+q53WvtkMHO/1kg=;
+	s=mail; t=1797501052;
+	bh=DoJihQLWAZxKLU1y9xtafvA4S9UBIKSMNWJy5LaozbQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=JRFw9MudqRzYr5IbibFvDAcu+5A8hCSyIWF8pK4j2Qix0Hk0ZcVoBITdealkXHn80
-	 Yhk3fWKabJg5lIWnh4druDC+jTEx1A04qGgYdf/GeKf7ErxDm3DUVTBJYFIGdmx6SQ
-	 2seBN5HjVKw062eIKaMA/l0eBxOEY+ElmUOQh38s=
+	b=F8JI7x0K9r5tEAWj1jr2kAPpK1kWJ1Cwt3o7dwQVVuXzsiyGQJ8iCnA3mNcSMXVqJ
+	 s21/d2kgUCdag9DzUL2sEzN1F102eeAZeE1hbmBFDBMQwf7J12cqAhVExAhMw0Qxt0
+	 EU96H0iC+m+hAi9MfdBmiFkl2l0sUqNPn70xYUwo=
 From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Date: Thu, 17 Dec 2026 10:53:15 +0100
-Subject: [PATCH v3 02/24] media: mc: Maintain a list of open file handles
- in a media device
+Date: Thu, 17 Dec 2026 10:53:21 +0100
+Subject: [PATCH v3 08/24] media: Introduce default contexts
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,7 +57,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-multicontext-v3-2-29a163b875eb@ideasonboard.com>
+Message-Id: <20261217-multicontext-v3-8-29a163b875eb@ideasonboard.com>
 References: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 In-Reply-To: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
@@ -87,136 +86,204 @@ Cc: Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
  linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
  linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3806;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6621;
  i=jacopo.mondi@ideasonboard.com; h=from:subject:message-id;
- bh=ZkzF1ma7pL72hl4ztl4PiLTQNw4cF4MPTKUltOkyqp0=;
- b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EXY9vFfmHbWXcXzUd8ul4Sz+d3FR3Id3QQA
- yqAQwwvi2WJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxFwAKCRByNAaPFqFW
- PH01EACxmzAI6aX9qw6AYwqo8OF8Ak7KPD/Zo2lGxx0yW9eeD4i8cOxhYuxZq6jIDVfoPDoLi2T
- E1PgM0VrqCdpm0vejGQ/vdoQ7mwCn/2XsiLFI8FAlkKOy6FUyYx+w/JTIQvsqFC0DPxy2ZLPJoG
- 09TYvoZX23C4xFYVbPS1xCltiqIa8b7DFe2Ui1qcViLQI4u/w4AH1iSNNruD9jb72Bvvdh0FuWj
- QrUy6j12WKkUrdkjbOa4VseljyZcjxcI04vhSB3vGFuzbIKZPHG4mGwu3yoLpwkdWap+PCRse7T
- 8f4lste40Cff1pAf4wqdUdebMfH/IECRaWKv0JmdpGJx1JpTHYxDlQ4DWesgDYINHWTmH8gecax
- F7WRgPqxA4dLX1/mpUWBTfWO+itpnRZx/9nGmcFoM1uI9vSFYYHfADOnfr8Cls5l6ClZADYTgqH
- ZMieLm+SDVnVHSYADwwx7qaYdcwV77T0nz2ZZyw8MnfUoSmw4YhhuAb9kr7q6IZEWBYpUVNbtFc
- aPCGrlDjWjbsbbz/Uu5OYvsEw51D6zrEleMl8L+TFNcrIJ/Tkyih//tWjM+1ecmYG9N6vfLStHa
- vkKi/fMt5JJWAAbbpCXv2LbHScQ6B5c+Qor0KqHi/To19ktVMNmR2K+4JlcW3ySbiLbL/law1Rs
- mbeiVtl86+oNn3Q==
+ bh=DoJihQLWAZxKLU1y9xtafvA4S9UBIKSMNWJy5LaozbQ=;
+ b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EXgwp5cLEPyYQTFO9RPJ8XOM8aceCVRMnnA
+ DA7DVoVmxyJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxFwAKCRByNAaPFqFW
+ PJ8GD/9InFEvG3xu7jUllYwg+YaGv2pYASOr9LMHZD51+3m+aNxpkD9RaX7K9QP71C7uAJ9X5EV
+ MT0C1XdYNqdsggNZrjqRbf934ziGaJ8dNo0oRxvPpz8JzmxIXLicNpVWqbhBAN4nc6jHHrFSWWl
+ GsxuZdoK5o5Y/D+LP4YcYJPk0LlQ9TJsTIm+o9NN18TqtCtFQa9Wu44J+/ykYYeaVXS3XD68omE
+ S7tkuezh+HO8yCXjEPKpMUJHw+KEW+BKFoUKBHQzKVON/L5L3omnOUKiFSYAx9vJvi3Vuvr9Dbr
+ 99BOIyAE7I91twlIYPp0yjmGJ+5wvDAWN9K3MyfhpbqChFC55DRLuvScWuKl1QHGxcBrReMooKV
+ froTEbHazs+1v0aBqmFstV6H9Yab+TdwfcuECOeTTut2efwIOELdDrrhhrvw+v4ZwilvfndHKAl
+ +hfMQjdkxQMF52SGp9edXT6RPJOMygQ2AXiwh6rmWJZDZ9KppT9YVAfyVKpJH5kwFpm7S41cDnL
+ 1xsy+0mfbMYT9TisDHVbDVEkqZHcJjRttzlbxMKifXdIhknkIyG5CnhXmnKiXstXItTFroBQyXy
+ WAOfqyKdEeka7O3Yx9zI8owVLyM00OhpIr6wXN4d+emoAHBrICLfMHZjOZDGANAHm4uvs8KNjgP
+ z5w9mKsNsnJciOA==
 X-Developer-Key: i=jacopo.mondi@ideasonboard.com; a=openpgp;
  fpr=72392EDC88144A65C701EA9BA5826A2587AD026B
 
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
+Introduce the media device and video device default contexts.
 
-The list of file handles is needed to deliver media events as well as for
-other purposes in the future.
+Drivers ported to use multi-context support that used to work with a
+non-context aware userspace (which doesn't call VIDIOC_BIND_CONTEXT)
+shall continue to work even if they are context aware.
 
-Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
-[Access media_device with devnode->media_dev]
+Provide a default context in the media device and in the video device
+structures and let drivers allocate and release them with the newly
+introduced operations.
+
+Bind the video device default context to the default context of the
+media device associated with the v4l2_dev.
+
 Signed-off-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
 ---
- drivers/media/mc/mc-device.c  | 19 ++++++++++++++++++-
- drivers/media/mc/mc-devnode.c |  2 +-
- include/media/media-devnode.h |  4 +++-
- 3 files changed, 22 insertions(+), 3 deletions(-)
+ drivers/media/mc/mc-device.c       | 11 +++++++
+ drivers/media/v4l2-core/v4l2-dev.c | 62 ++++++++++++++++++++++++++++++++++++--
+ include/media/media-device.h       |  5 +++
+ include/media/v4l2-dev.h           |  3 ++
+ 4 files changed, 78 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/media/mc/mc-device.c b/drivers/media/mc/mc-device.c
-index 0ac771c7e58a..0df884d9fff8 100644
+index 633f5d3f25b3..78be0f7f08fd 100644
 --- a/drivers/media/mc/mc-device.c
 +++ b/drivers/media/mc/mc-device.c
-@@ -45,8 +45,9 @@ static inline void __user *media_get_uptr(__u64 arg)
- 	return (void __user *)(uintptr_t)arg;
+@@ -766,12 +766,23 @@ void media_device_init(struct media_device *mdev)
+ 	atomic_set(&mdev->num_requests, 0);
+ 	atomic_set(&mdev->num_request_objects, 0);
+ 
++	mdev->default_context = NULL;
++	if (mdev->ops &&
++	    mdev->ops->alloc_context && mdev->ops->destroy_context) {
++		if (mdev->ops->alloc_context(mdev, &mdev->default_context)) {
++			dev_err(mdev->dev,
++				"Failed to initialize media device default context\n");
++			return;
++		}
++	}
++
+ 	dev_dbg(mdev->dev, "Media device initialized\n");
  }
+ EXPORT_SYMBOL_GPL(media_device_init);
  
--static int media_device_open(struct file *filp)
-+static int media_device_open(struct media_devnode *devnode, struct file *filp)
+ void media_device_cleanup(struct media_device *mdev)
  {
-+	struct media_device *mdev = devnode->media_dev;
- 	struct media_device_fh *fh;
++	media_device_context_put(mdev->default_context);
+ 	ida_destroy(&mdev->entity_internal_idx);
+ 	mdev->entity_internal_idx_max = 0;
+ 	media_graph_walk_cleanup(&mdev->pm_count_walk);
+diff --git a/drivers/media/v4l2-core/v4l2-dev.c b/drivers/media/v4l2-core/v4l2-dev.c
+index ff5373ccb003..5737697a97da 100644
+--- a/drivers/media/v4l2-core/v4l2-dev.c
++++ b/drivers/media/v4l2-core/v4l2-dev.c
+@@ -31,6 +31,8 @@
+ #include <media/v4l2-ioctl.h>
+ #include <media/v4l2-event.h>
  
- 	fh = kzalloc_obj(*fh);
-@@ -55,13 +56,23 @@ static int media_device_open(struct file *filp)
- 
- 	filp->private_data = &fh->fh;
- 
-+	spin_lock_irq(&mdev->fh_list_lock);
-+	list_add(&fh->mdev_list, &mdev->fh_list);
-+	spin_unlock_irq(&mdev->fh_list_lock);
++#include <media/media-device.h>
 +
- 	return 0;
- }
+ #define VIDEO_NUM_DEVICES	256
+ #define VIDEO_NAME              "video4linux"
  
- static int media_device_close(struct file *filp)
- {
-+	struct media_devnode *devnode = media_devnode_data(filp);
-+	struct media_device *mdev = devnode->media_dev;
- 	struct media_device_fh *fh = media_device_fh(filp);
+@@ -220,8 +222,13 @@ static void v4l2_device_release(struct device *cd)
+ 	if (v4l2_dev->release == NULL)
+ 		v4l2_dev = NULL;
  
-+	spin_lock_irq(&mdev->fh_list_lock);
-+	list_del(&fh->mdev_list);
-+	spin_unlock_irq(&mdev->fh_list_lock);
+-	/* Release video_device and perform other
+-	   cleanups as needed. */
++	/* Release default context. */
++#ifdef CONFIG_MEDIA_CONTROLLER
++	video_device_context_put(vdev->default_context);
++#endif
++	vdev->default_context = NULL;
 +
- 	kfree(fh);
++	/* Release video_device and perform other cleanups as needed. */
+ 	vdev->release(vdev);
  
- 	return 0;
-@@ -715,10 +726,12 @@ void media_device_init(struct media_device *mdev)
- 	INIT_LIST_HEAD(&mdev->pads);
- 	INIT_LIST_HEAD(&mdev->links);
- 	INIT_LIST_HEAD(&mdev->entity_notify);
-+	INIT_LIST_HEAD(&mdev->fh_list);
+ 	/* Decrease v4l2_device refcount */
+@@ -1117,7 +1124,56 @@ int __video_register_device(struct video_device *vdev,
+ 	/* Part 5: Register the entity. */
+ 	ret = video_register_media_controller(vdev);
  
- 	mutex_init(&mdev->req_queue_mutex);
- 	mutex_init(&mdev->graph_mutex);
- 	ida_init(&mdev->entity_internal_idx);
-+	spin_lock_init(&mdev->fh_list_lock);
- 
- 	atomic_set(&mdev->request_id, 0);
- 
-@@ -838,6 +851,10 @@ void media_device_unregister(struct media_device *mdev)
- 		return;
- 	}
- 
-+	spin_lock_irq(&mdev->fh_list_lock);
-+	list_del_init(&mdev->fh_list);
-+	spin_unlock_irq(&mdev->fh_list_lock);
+-	/* Part 6: Activate this minor. The char device can now be used. */
++	/*
++	 * Part 6: Complete the video device registration by initializing the
++	 * default context. The defaul context serves for context-aware driver
++	 * to operate with a non-context-aware userspace that never creates
++	 * new contexts. If the video device driver is not context aware, it
++	 * will never implement 'context_ops' and will never use the default
++	 * context.
++	 */
++	vdev->default_context = NULL;
++#ifdef CONFIG_MEDIA_CONTROLLER
++	if (vdev->entity.ops && vdev->entity.ops->alloc_context &&
++	    vdev->entity.ops->destroy_context) {
++		struct media_device_context *default_context;
 +
- 	/* Clear the devnode register bit to avoid races with media dev open */
- 	media_devnode_unregister_prepare(mdev->devnode);
- 
-diff --git a/drivers/media/mc/mc-devnode.c b/drivers/media/mc/mc-devnode.c
-index 6efb5eb0f833..b595adcd22bf 100644
---- a/drivers/media/mc/mc-devnode.c
-+++ b/drivers/media/mc/mc-devnode.c
-@@ -161,7 +161,7 @@ static int media_open(struct inode *inode, struct file *filp)
- 	get_device(&devnode->dev);
- 	mutex_unlock(&media_devnode_lock);
- 
--	ret = devnode->fops->open(filp);
-+	ret = devnode->fops->open(devnode, filp);
- 	if (ret) {
- 		put_device(&devnode->dev);
- 		return ret;
-diff --git a/include/media/media-devnode.h b/include/media/media-devnode.h
-index 0912368ea049..5d6067e2a9f9 100644
---- a/include/media/media-devnode.h
-+++ b/include/media/media-devnode.h
-@@ -27,6 +27,8 @@ struct media_device;
- /* debugfs top-level media directory */
- extern struct dentry *media_debugfs_root;
- 
-+struct media_devnode;
++		ret = vdev->entity.ops->alloc_context(&vdev->entity,
++					(struct media_entity_context **)
++					&vdev->default_context);
++		if (ret) {
++			pr_err("%s: default context alloc failed\n", __func__);
++			mutex_unlock(&videodev_lock);
++			goto cleanup;
++		}
 +
- /*
-  * Flag to mark the media_devnode struct as registered. Drivers must not touch
-  * this flag directly, it will be set and cleared by media_devnode_register and
-@@ -55,7 +57,7 @@ struct media_file_operations {
- 	__poll_t (*poll) (struct file *, struct poll_table_struct *);
- 	long (*ioctl) (struct file *, unsigned int, unsigned long);
- 	long (*compat_ioctl) (struct file *, unsigned int, unsigned long);
--	int (*open) (struct file *);
-+	int (*open) (struct media_devnode *, struct file *);
- 	int (*release) (struct file *);
++		default_context = vdev->v4l2_dev->mdev->default_context;
++
++		ret = media_device_bind_context(default_context,
++						&vdev->default_context->base);
++		if (ret) {
++			pr_err("%s: default context bind failed\n", __func__);
++			video_device_context_put(vdev->default_context);
++			vdev->default_context = NULL;
++			mutex_unlock(&videodev_lock);
++			goto cleanup;
++		}
++
++		if (vdev->entity.ops->bound) {
++			ret = vdev->entity.ops->bound(default_context,
++						      (struct media_entity_context *)
++						      vdev->default_context);
++			if (ret) {
++				video_device_context_put(vdev->default_context);
++				vdev->default_context = NULL;
++				mutex_unlock(&videodev_lock);
++				goto cleanup;
++			}
++		}
++	}
++#endif
++
++	/* Part 7: Activate this minor. The char device can now be used. */
+ 	set_bit(V4L2_FL_REGISTERED, &vdev->flags);
+ 	mutex_unlock(&videodev_lock);
+ 
+diff --git a/include/media/media-device.h b/include/media/media-device.h
+index e8f5beca6720..1f0d241d8b49 100644
+--- a/include/media/media-device.h
++++ b/include/media/media-device.h
+@@ -188,6 +188,9 @@ struct media_device_ops {
+  * @fh_list:	List of file handles in the media device
+  *		(&struct media_device_fh.mdev_list).
+  * @fh_list_lock: Serialise access to fh_list list.
++ * @default_context: The default video device context. Used by drivers that
++ *		     support multi-context operation when operated by a
++ *		     non-context aware userspace.
+  *
+  * This structure represents an abstract high-level media device. It allows easy
+  * access to entities and provides basic media device-level support. The
+@@ -269,6 +272,8 @@ struct media_device {
+ 
+ 	struct list_head fh_list;
+ 	spinlock_t fh_list_lock;
++
++	struct media_device_context *default_context;
  };
  
+ /* We don't need to include usb.h here */
+diff --git a/include/media/v4l2-dev.h b/include/media/v4l2-dev.h
+index dcdc1b4adfe0..b4089f03a1cb 100644
+--- a/include/media/v4l2-dev.h
++++ b/include/media/v4l2-dev.h
+@@ -237,6 +237,8 @@ struct v4l2_file_operations {
+  * @ctrl_handler: Control handler associated with this device node.
+  *	 May be NULL.
+  * @queue: &struct vb2_queue associated with this device node. May be NULL.
++ * @default_context: pointer to &struct video_device_context for the default
++ *                   video device context.
+  * @prio: pointer to &struct v4l2_prio_state with device's Priority state.
+  *	 If NULL, then v4l2_dev->prio will be used.
+  * @name: video device name
+@@ -283,6 +285,7 @@ struct video_device {
+ 
+ 	struct vb2_queue *queue;
+ 
++	struct video_device_context *default_context;
+ 	struct v4l2_prio_state *prio;
+ 
+ 	/* device info */
 
 -- 
 2.56.1
