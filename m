@@ -1,126 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516921;
-	b=baFMOZsfJzTJa6N44h6aGhTD1ivReJaeCKGuMHqS6wOqzUNnwWJeUPosgn1fg+F/fjK5
-	 tFmlsc3g2BH8s3nCQxjVbGnQT+5ENKqUtLa9xJyfw2riJ1VkYksOl9e414nKmV+lj8Yyt
-	 lHzs3Oxzb4IVQCEhevRWEXRDxeFQOdlxp/aFgoyluBGuvP2/du1hlqpo/KCha5KqtkHfn
-	 z6jI0ud5L1lyrC0VStKLKIRNzJnTFw+pEoBiN6srf9Sl1Td95WxkEoKEqpBSbCECWQp51
-	 ATq89F6RdHeMiLiXcKjLCspn0Exb2+1Z2PQHfEYDOZ8p6XfQlss6fuP4R71QX4yBpzw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516921;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=AS/ERbe/gPVHQ7ueFxZ9iMa8sPlQuaVmUlVeturbphU=;
-	b=AidG9yADRud1r7NM5BU79L5zG6rIC8hw4QKvhlJjl+n2GXVqgpy3Bs58w0I3FNW1lpfA
-	 7YuGSUvot6oyaN8HkeHPzT0WE5EcPPPAuao2Tgq20lFCo1SqeUH18xejla0Llc2HCUu0o
-	 fRSzeQmvZ96SrL6+v1pAjTaJjsSVC3v1ywvFbUJQJteBvJJo1jVDYkDk3fCuOmZKlLs2z
-	 fBqV2iBXlb3K4kBCAXZy+RuDRqcBsp7ID0ndcBI9TnDKPAmYdMhWRKbjRYVmYfq19z6c0
-	 /SLv2CKqt/sCNY/brcFq0OmhLIe09Q96XtFA/3H8zCHBFWmub8sAq5/u0e8+TNk/LgA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="Y9WKIw/+";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZImFEuto;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797517517;
+	b=skkXwe0bePvdxUtQ+MlhPMRGVa7KEa6/94wtPReQzzDm1vt3fqSrBtV2xNEVuCEnNfjl
+	 tpa5U+F9TsojkyC8+hEnBMcWpCVD8PNQ5ehHPN6wufIxuy48bmw67qEkIH8qmcPTorZqo
+	 fIBzS+Xrup2+1OT9f9B9r1n6ZzRN23q7MGjt7+fPheOcTZxOGZCBCGukPL/NBgLSzpyFG
+	 bIhBcOVfOxIpPb16AwEZfiExNCly3WF328NtfJ4lFcLSD9d06q7I3Aw9lmqSwBLd8aW/g
+	 YN7g3TeF1GfZkg2cy6wWNknxvxaeQu88XT+8xPhSSsi2rqA8vyCH4s+s28+CBPOVhrQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517517;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Gkg1SO2QAg1dYBvTciSisOfldzEaAxnAlbm0R6k3mww=;
+	b=FWfkZjbdXw2VfPRbmJlxcM42u+TAQc29om4u6pnvGcRNNq30rz56wgs3bckdgB8islUs
+	 PaHLCBUx2QvZr6z3eaZpUTgSY9LA9TkiXldGaitGyt+gnrCrcUOj091AhfDOunkWSXZSD
+	 twhu9nmOrM2i1nFii3r4oMRfGmPzrEbsQ1MpYZjBvslYUTdGZgshD1uBlsJ0A2DSeGuKt
+	 GCcxDOR2jJqu2G/tqn6d2n8BURy6IeHrxg/+l4q7f2NPpk43D2F0HZ46dyi2Tcz8DhB+s
+	 KF6RjxTU+Se97tgtihRSaU8Z2SzDt9FC2MArECUSUjj81aH2rVlAqA8D5lOrpaZWOCQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L3DjVGDN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A1E5606A31D;
+	Thu, 17 Dec 2026 14:25:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L3DjVGDN
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797517516;
+	b=VEvkMiZuoKDDOiHAJ8oVq9SiNfxOGnw/ZVxtSwHOJHjYsfbnrR6wGcd8NoRv6f+08UGL
+	 cP0RjkYTcVAnnL2yfRzrAaJAj2IJEzHzLq2CWjAWvZgaGAut8XkPhzccIbg59Kw8r7E/o
+	 AmCP4yXSF2/4FElpXN/UjGI1s4oGH7cykAu9kSAVJu+B100MyaUA7Ozc03eN8beC3dRQ1
+	 bBmy7iCDd2nV4maU34nN8I/PvP6JiUH8NJszbGY451bSVV5uRP4atOYhTvG1ouaGX/dvG
+	 VW8p/NgYLEacI0HSEFjqWs9TI5ujPrceyS6Sc/9eZNMsfB7awr33nhLufepmzw+v9vg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797517516;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Gkg1SO2QAg1dYBvTciSisOfldzEaAxnAlbm0R6k3mww=;
+	b=erX4LAag82wJ9PERTCpXzzhr9D5X3ipUR0SWkZSIkd3BxIq/tYL2niReH7Rj8CkvTHRi
+	 duw/2XRNh9hG9fw/hKgwECbfyDf65AjdNIbP1w+BSDHgPgm5sSivHgEzceIzKSt+jW38x
+	 ZMmPZ5ZW0M/nOaXJ3zoS3j81+6vidzj96YsYSZM5ndfQ8Zf6/5O/YscLZrECdP3F24Q+6
+	 qsqS7Y4ZdJ8eiTojKwyIbTXQjm9syr9lgUmdidSVtSEdlHo8Zpken8s0CZnFv/sAV3Ity
+	 sSgLXfTnMNlHomlzgaQrsnEAv1xjtDxcTsI1gXu2AA4zYa1h7RtvqDoy3QuPGEnm7NA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9250606A339
-	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 14:15:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9250606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Y9WKIw/+;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZImFEuto
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHBQRLM109697
-	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 14:15:19 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=AS/ERbe/gPVHQ7ueFxZ9iMa8
-	sPlQuaVmUlVeturbphU=; b=Y9WKIw/+f2abEuziMsIjCWzBdsiLbuO42phquK/4
-	QPmicmdeBJwiBcvT/QyhX0VxNpfFDRe+RQy3Bl0z8ptpJxtRjlazcf5zqJG82yCm
-	YUn5WeqlrcZcGT3eF8513g4BveS5NeWflPEKvhcxwBhAMhFId6MxgiDIHkg3nj0g
-	TPPQ7rX/MnbGrGuQlD55xoTl1LTRV/aBvGiPcCCg/wqA75bw/Dqr1PlZ+5IZCNHX
-	2OHpwlWWouSlDqIxKHAPB8lI8dpMxy7Nd2kdPdJWY+tRjyyCZe9qjrfkpSePnwmK
-	qCLisQouQnWK9bxVOgqmBnAuB7LED5DEl3CU9yjTxBoZww==
-Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jme8s0ry6-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 14:15:19 +0000 (GMT)
-Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7d2cba05824so483504137.1
-        for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 06:15:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797516919; x=1798121719; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AS/ERbe/gPVHQ7ueFxZ9iMa8sPlQuaVmUlVeturbphU=;
-        b=ZImFEutoWxn5MzQCojxpxaTKTDeu3drIDut8fUwe/0di6q4KaAAOGbug6zSYeMAZjr
-         6l4eWHKambDLY/r+fS+TdB3WQHia+7H1wTn+lGssFOJr2Zjpcwd4X8V6quPMdaHrdCgD
-         6BeargIHFpNh7iuKq9GvmLckhev26bjBy40dsbkyoMhgT7wgk5ZB0DLtWHgEfChektXl
-         MJueWD9j8CkUOktkJeh0KgK99NtZowOoUPE2Afju5MhTUPd359W1yiG2ZzzgzH0mApa/
-         9/e7IaHVtzuSMNGny9RWmt4jUt/Hr+PgLQyR84ngKsIt6fu0/H4XEyk0bLqMZdYQJYaB
-         Mntg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797516919; x=1798121719;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AS/ERbe/gPVHQ7ueFxZ9iMa8sPlQuaVmUlVeturbphU=;
-        b=IBXPP6n0gxUgdzSg3jx8eRxqe0AaZYZYOygDz04Ik0zWzuCZOeW6QQhrTxIYp+YvSH
-         7R4MgvF4HeVRWjlPumQXUCdOGSPJWScmvbZej70tm3wRvfWkTJAccDh7ED4FGGJId+vM
-         aRwFMRpJBnCn5+asNL5zXI2rLngrQQTytoW+gq/dqqa4w39uHpuHBx1CJ24VrbmkUTGo
-         JYPA93/A57gBT4tDQm1EVp/JzU3QxRpox1Z9Abd88zmq93BLmvWxmZWe6s5Lz1jOTRH5
-         FbyltQf6Ikg3e60844SJ3y7lq0494iQlhdPQeGnCCwSqUiGkB8ckbcOBZs1XGb6/JcRu
-         diUg==
-X-Forwarded-Encrypted: i=1; AL+hErGz+a+oZ0y4nWslehdE2Z2kkxIkWd0gN5HnnmF01OlQ2jOiU7mOMHAupvVUBMX1zvsTVHLSei8MxT1NQQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFd1VrWh2zpm9iayfuiPVrLhdfjR4R/lJV5CTvaXrZWzZlUGjtH
-	9+P7T9y6OhSK062dc+Z8GmAb15GgfEShHA5qAkQq9CI+BGuo46g1sPYbmzrzNt0+m0XkcEnw94s
-	g+tqtGEkNwc8DrtXRWE9So3mngQriKKZlMRpUicNV639f23kZYd18mwHq1rOAE/u1gw==
-X-Gm-Gg: AZFdTZegQis5cqUfzqkhr84fzCfGcg2A7/TYY5SO1gqVgIQk+YVFreKLD8967H2yFXy
-	d8zZd6Nox9fnnWX5scT507l+WsljUk50cy+j18VQmaSp4SQEKwr1ea9eLW4nJPz/6cDIb4WU17u
-	5Y68t4JwWYZpEiYQxYImk+ZNOnHrnRo/y8PbfV6ZCK4Wy24CXKd1JlgIEPmXDY7wzpLof/0sIMO
-	IoG7zocr6Y6fNHq6yLjthdHYKChiPLFuNQLvLHfvSzi5z6ugR1mlZIA0EwBKWR6HLxyU7tUNiPy
-	1IFcWt0aZcsZ6eET1IfJgQ3mrl+1yUcjlwZVcIyJ0qH04+RfISV0NdpweBVuss2dyfIe5JqzYER
-	8Pz6t/mRXE9Hq4ZPhmDuCE+H2B/38Cq0yb9HGB1rlCVGdomoHIOLlaHV0v6YfFMWCdWSrVTG8jk
-	xC
-X-Received: by 2002:a05:6102:512c:b0:7cc:2086:34c9 with SMTP id ada2fe7eead31-7dd6becee52mr800114137.2.1797516918896;
-        Thu, 17 Dec 2026 06:15:18 -0800 (PST)
-X-Received: by 2002:a05:6102:512c:b0:7cc:2086:34c9 with SMTP id ada2fe7eead31-7dd6becee52mr800061137.2.1797516918343;
-        Thu, 17 Dec 2026 06:15:18 -0800 (PST)
-Received: from oss.qualcomm.com ([188.27.161.160])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897b546fsm252101135e9.12.2026.12.17.06.15.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 06:15:17 -0800 (PST)
-Date: Thu, 17 Dec 2026 16:15:16 +0200
-From: Abel Vesa <abel.vesa@oss.qualcomm.com>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Todor Tomov <todor.too@gmail.com>, Jacopo Mondi <jacopo@jmondi.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Mauro Carvalho Chehab <mchehab+samsung@kernel.org>,
-        linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org
-Subject: Re: [PATCH 3/3] arm64: dts: qcom:
- sdm845-db845c-navigation-mezzanine: add the OV7251 camera
-Message-ID: <x3rau5zp4prdvc6ufnivz33z2ssvqlk6rjhln4ctutjt2cerx7@3v4qvn4zrj33>
-References: <20261215-ov7251-fixes-v1-0-b7811cf701f2@oss.qualcomm.com>
- <20261215-ov7251-fixes-v1-3-b7811cf701f2@oss.qualcomm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id BDE091F00936;
+	Thu, 17 Dec 2026 14:25:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797517516;
+	bh=Gkg1SO2QAg1dYBvTciSisOfldzEaAxnAlbm0R6k3mww=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=L3DjVGDNXdgkQeZqQr5ffxy0oqbyxd+tZiJQarokTUsYRmbcWlRTPZtR2t2JecEbG
+	 voipB7ohhWb4yWrLwbMo3YExkfdR6nViQJ6AJfFnjv2P1VAe2AM9r0I2N6anjLkgPM
+	 sVfJXw7Cn0DQh6V+p6261gf73JWw2rhKMq8zFAi5mZrTuPdLeDoz1xJRvIhQOFgzT0
+	 KhBIZXrG/bi3ArO3YcBhLs+LWxsc9fT0tq6Rqplxx0BaWBBC2PQTdm+kjkSiw/23T6
+	 hzbAry2MRmlCgrtr2fz1wwF8Vf+kZ1BVlrcomBXXdn00NFs8TbPmvAElPR4FPuojc+
+	 9dwuvszBJTTqQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 21F8B54D4B;
+	Thu, 17 Dec 2026 14:25:15 +0000 (UTC)
+From: =?utf-8?q?Jessica_H=C3=B6ck_via_B4_Relay?= <devnull+thedirtypanda001.gmail.com@kernel.org>
+Date: Thu, 17 Dec 2026 15:25:11 +0100
+Subject: [PATCH] staging: media: atomisp: rename uDIGIT_FITTING() to
+ u_digit_fitting()
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -130,49 +83,392 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215-ov7251-fixes-v1-3-b7811cf701f2@oss.qualcomm.com>
-X-Proofpoint-ORIG-GUID: V8HcRwJBLkU6qWFqbr3YMEx6he72k7Jk
-X-Authority-Analysis: v=2.4 cv=abf0Dhot c=1 sm=1 tr=0 ts=6b23ee77 cx=c_pps
- a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=bAt6GvX9gEzK4Qdt/lkjMw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=chkT-VEGrY4_2G-LCu4A:9 a=CjuIK1q_8ugA:10
- a=gYDTvv6II1OnSo0itH1n:22
-X-Proofpoint-GUID: V8HcRwJBLkU6qWFqbr3YMEx6he72k7Jk
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA1NiBTYWx0ZWRfX7oot30YhMWDv
- Om08TbNi0ga1akhRHaGpf6uBVvtB+pskTS52Wrmjtcu1/Dj1U0igLhrJQ4pwg0miPhhG0B6ZlpG
- 0S5UhU1Kvz07rrttrr4Ooj6MW575ClUGHmN09uZOa8c4zB0X+rry+R/kkmX/Ke0LkJlyHQAJfLs
- lioybM0koo6/32kNO7BYHAq32hZwg/yVleGBhKfslROh5WYwAlvN6vxHL+GCFApmj9FNiQDyfqy
- 0PI5VQALeO+hy6qgaZFf0ygizlUGUpVFQ5dWZuAea6IXusC3jaA5Z2opeCgZhevnUOvvWoFQOLg
- 5Nubs8FaVXeFo3sQXSUEWkwLhbW2AiR4s9UCJqDoS60WsbW2Xvpg5Prqisxrx+sPGI5h4FT66m0
- uLkwuLoJSpZVK0o3iBPDjfB+De3zVcDGC/A6OuunAX+58GPbF/4NuHX908Ux20KjgvCf0Xi9hO2
- Fr3MQAvkyFW0Q8jjQbA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA1NiBTYWx0ZWRfX03QMNzzQQNqw
- LQm4vPgrtB0/U9aGKE15XQRtnyPk2Z1HBZ659te8VudFqNgASdonbw0TT7IqYgpvxVB3anvTDH4
- cjpAiKRK1xtQw+OBl2I984WbCsOzdes=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- clxscore=1015 phishscore=0 impostorscore=0 bulkscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170056
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-kernel-fix-atomisp-u-digit-fitting-v1-1-1d015f77614e@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAMbwI2sC/yWN0Q6CMAxFf4X02SZsEZb4K8aHAWUUdZC1GBPCv
+ 1v18dycnLuDUGESuFQ7FHqx8JIN3KmCfoo5EfJgDL72rfMu4J1KpgeO/Maoy5NlxQ0HTqy2qXJ
+ OeG66GEJN5rdgobWQ6b+T6+3PsnUz9fotw3F8AEO6t/6GAAAA
+X-Change-ID: 20261217-kernel-fix-atomisp-u-digit-fitting-45ba770e1216
+To: Hans de Goede <hansg@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-staging@lists.linux.dev, 
+ =?utf-8?q?Jessica_H=C3=B6ck?= <thedirtypanda001@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797517513; l=16260;
+ i=thedirtypanda001@gmail.com; h=from:subject:message-id;
+ bh=rU3uOcX7MwjBvHt0YXDIxaFPcw9LgSrvG+xmfxEYrYs=;
+ b=ZICNy5MSsbArFEPcJVUZxxO2JWujcrjS2cOPWCVczITi6hVIwVINLxzUaCQ85USzgH3z70opW
+ LpyKe+ijcbiCVI6GUXvArcBrB/12D+FJyIy++PM8Xq4FZtU9czcYtdZ
+X-Developer-Key: i=thedirtypanda001@gmail.com; a=ed25519;
+ pk=r3RWSQDcZ1ZPSZzOZaryoWMxxfJPBDViV6zfaRNeO6Q=
+X-Endpoint-Received: by B4 Relay for thedirtypanda001@gmail.com/default
+ with auth_id=1840
+X-Original-From: =?utf-8?q?Jessica_H=C3=B6ck?= <thedirtypanda001@gmail.com>
+Reply-To: thedirtypanda001@gmail.com
+Content-Transfer-Encoding: 8bit
 
-On 26-12-15 16:01:19, Dmitry Baryshkov wrote:
-> The navigation mezzanine on Qualcomm RB3 has an OV7251 tracking camera,
-> connected to CCI I2C bus 1 and to CSIPHY3 with a single data lane.
-> Commit 80b47f14d543 ("arm64: dts: qcom:
-> sdm845-db845c-navigation-mezzanine: remove disabled ov7251 camera") has
-> dropped the description for the camera because it wasn't complete (it
-> lacked CSIPHY connection).
-> 
-> Describe the camera and its link to CSIPHY3.
-> 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+From: Jessica Höck <thedirtypanda001@gmail.com>
 
-With Konrad's comment addressed, this looks good to me, so:
+Rename uDIGIT_FITTING() to u_digit_fitting() across the atomisp driver
+to follow the kernel coding style and avoid CamelCase warnings
+reported by checkpatch.pl.
 
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Signed-off-by: Jessica Höck <thedirtypanda001@gmail.com>
+---
+ .../pci/isp/kernels/bh/bh_2/ia_css_bh.host.c       |  6 ++---
+ .../pci/isp/kernels/bnr/bnr_1.0/ia_css_bnr.host.c  |  8 +++---
+ .../pci/isp/kernels/de/de_1.0/ia_css_de.host.c     | 12 ++++-----
+ .../pci/isp/kernels/dp/dp_1.0/ia_css_dp.host.c     | 20 +++++++--------
+ .../pci/isp/kernels/gc/gc_1.0/ia_css_gc.host.c     | 10 +++-----
+ .../pci/isp/kernels/ob/ob2/ia_css_ob2.host.c       |  8 +++---
+ .../pci/isp/kernels/s3a/s3a_1.0/ia_css_s3a.host.c  | 12 ++++-----
+ .../pci/isp/kernels/tnr/tnr_1.0/ia_css_tnr.host.c  |  6 ++---
+ .../pci/isp/kernels/wb/wb_1.0/ia_css_wb.host.c     | 20 ++++++---------
+ .../pci/isp/kernels/xnr/xnr_1.0/ia_css_xnr.host.c  |  2 +-
+ .../pci/isp/kernels/ynr/ynr_1.0/ia_css_ynr.host.c  | 29 +++++++++++-----------
+ drivers/staging/media/atomisp/pci/sh_css_frac.h    |  2 +-
+ 12 files changed, 63 insertions(+), 72 deletions(-)
+
+diff --git a/drivers/staging/media/atomisp/pci/isp/kernels/bh/bh_2/ia_css_bh.host.c b/drivers/staging/media/atomisp/pci/isp/kernels/bh/bh_2/ia_css_bh.host.c
+index b87eb1a21b21..557a1edc08cd 100644
+--- a/drivers/staging/media/atomisp/pci/isp/kernels/bh/bh_2/ia_css_bh.host.c
++++ b/drivers/staging/media/atomisp/pci/isp/kernels/bh/bh_2/ia_css_bh.host.c
+@@ -42,10 +42,10 @@ void ia_css_bh_encode(struct sh_css_isp_bh_params *to,
+ 	(void)size;
+ 	/* coefficients to calculate Y */
+ 	to->y_coef_r =
+-	    uDIGIT_FITTING(from->ae_y_coef_r, 16, SH_CSS_AE_YCOEF_SHIFT);
++	    u_digit_fitting(from->ae_y_coef_r, 16, SH_CSS_AE_YCOEF_SHIFT);
+ 	to->y_coef_g =
+-	    uDIGIT_FITTING(from->ae_y_coef_g, 16, SH_CSS_AE_YCOEF_SHIFT);
++	    u_digit_fitting(from->ae_y_coef_g, 16, SH_CSS_AE_YCOEF_SHIFT);
+ 	to->y_coef_b =
+-	    uDIGIT_FITTING(from->ae_y_coef_b, 16, SH_CSS_AE_YCOEF_SHIFT);
++	    u_digit_fitting(from->ae_y_coef_b, 16, SH_CSS_AE_YCOEF_SHIFT);
+ }
+ 
+diff --git a/drivers/staging/media/atomisp/pci/isp/kernels/bnr/bnr_1.0/ia_css_bnr.host.c b/drivers/staging/media/atomisp/pci/isp/kernels/bnr/bnr_1.0/ia_css_bnr.host.c
+index 0c08077c741b..27e4b8fc8a3c 100644
+--- a/drivers/staging/media/atomisp/pci/isp/kernels/bnr/bnr_1.0/ia_css_bnr.host.c
++++ b/drivers/staging/media/atomisp/pci/isp/kernels/bnr/bnr_1.0/ia_css_bnr.host.c
+@@ -20,15 +20,15 @@ ia_css_bnr_encode(
+ 	(void)size;
+ 	/* BNR (Bayer Noise Reduction) */
+ 	to->threshold_low =
+-	    uDIGIT_FITTING(from->direction, 16, SH_CSS_BAYER_BITS);
++	    u_digit_fitting(from->direction, 16, SH_CSS_BAYER_BITS);
+ 	to->threshold_width_log2 = uFRACTION_BITS_FITTING(8);
+ 	to->threshold_width =
+ 	    1 << to->threshold_width_log2;
+ 	to->gain_all =
+-	    uDIGIT_FITTING(from->bnr_gain, 16, SH_CSS_BNR_GAIN_SHIFT);
++	    u_digit_fitting(from->bnr_gain, 16, SH_CSS_BNR_GAIN_SHIFT);
+ 	to->gain_dir =
+-	    uDIGIT_FITTING(from->bnr_gain, 16, SH_CSS_BNR_GAIN_SHIFT);
+-	to->clip = uDIGIT_FITTING(16384U, 16, SH_CSS_BAYER_BITS);
++	    u_digit_fitting(from->bnr_gain, 16, SH_CSS_BNR_GAIN_SHIFT);
++	to->clip = u_digit_fitting(16384U, 16, SH_CSS_BAYER_BITS);
+ }
+ 
+ void
+diff --git a/drivers/staging/media/atomisp/pci/isp/kernels/de/de_1.0/ia_css_de.host.c b/drivers/staging/media/atomisp/pci/isp/kernels/de/de_1.0/ia_css_de.host.c
+index 52a07feb48ec..179b6b85193a 100644
+--- a/drivers/staging/media/atomisp/pci/isp/kernels/de/de_1.0/ia_css_de.host.c
++++ b/drivers/staging/media/atomisp/pci/isp/kernels/de/de_1.0/ia_css_de.host.c
+@@ -24,13 +24,11 @@ ia_css_de_encode(
+ {
+ 	(void)size;
+ 	to->pixelnoise =
+-	    uDIGIT_FITTING(from->pixelnoise, 16, SH_CSS_BAYER_BITS);
+-	to->c1_coring_threshold =
+-	    uDIGIT_FITTING(from->c1_coring_threshold, 16,
+-			   SH_CSS_BAYER_BITS);
+-	to->c2_coring_threshold =
+-	    uDIGIT_FITTING(from->c2_coring_threshold, 16,
+-			   SH_CSS_BAYER_BITS);
++		u_digit_fitting(from->pixelnoise, 16, SH_CSS_BAYER_BITS);
++	to->c1_coring_threshold = u_digit_fitting(from->c1_coring_threshold, 16,
++						  SH_CSS_BAYER_BITS);
++	to->c2_coring_threshold = u_digit_fitting(from->c2_coring_threshold, 16,
++						  SH_CSS_BAYER_BITS);
+ }
+ 
+ void
+diff --git a/drivers/staging/media/atomisp/pci/isp/kernels/dp/dp_1.0/ia_css_dp.host.c b/drivers/staging/media/atomisp/pci/isp/kernels/dp/dp_1.0/ia_css_dp.host.c
+index 98144a1a9db4..1d605fd78eb1 100644
+--- a/drivers/staging/media/atomisp/pci/isp/kernels/dp/dp_1.0/ia_css_dp.host.c
++++ b/drivers/staging/media/atomisp/pci/isp/kernels/dp/dp_1.0/ia_css_dp.host.c
+@@ -49,26 +49,26 @@ ia_css_dp_encode(
+ 	to->threshold_single =
+ 	    SH_CSS_BAYER_MAXVAL;
+ 	to->threshold_2adjacent =
+-	    uDIGIT_FITTING(from->threshold, 16, SH_CSS_BAYER_BITS);
++	    u_digit_fitting(from->threshold, 16, SH_CSS_BAYER_BITS);
+ 	to->gain =
+-	    uDIGIT_FITTING(from->gain, 8, SH_CSS_DP_GAIN_SHIFT);
++	    u_digit_fitting(from->gain, 8, SH_CSS_DP_GAIN_SHIFT);
+ 
+ 	to->coef_rr_gr =
+-	    uDIGIT_FITTING(gain * gr / r, 8, SH_CSS_DP_GAIN_SHIFT);
++	    u_digit_fitting(gain * gr / r, 8, SH_CSS_DP_GAIN_SHIFT);
+ 	to->coef_rr_gb =
+-	    uDIGIT_FITTING(gain * gb / r, 8, SH_CSS_DP_GAIN_SHIFT);
++	    u_digit_fitting(gain * gb / r, 8, SH_CSS_DP_GAIN_SHIFT);
+ 	to->coef_bb_gb =
+-	    uDIGIT_FITTING(gain * gb / b, 8, SH_CSS_DP_GAIN_SHIFT);
++	    u_digit_fitting(gain * gb / b, 8, SH_CSS_DP_GAIN_SHIFT);
+ 	to->coef_bb_gr =
+-	    uDIGIT_FITTING(gain * gr / b, 8, SH_CSS_DP_GAIN_SHIFT);
++	    u_digit_fitting(gain * gr / b, 8, SH_CSS_DP_GAIN_SHIFT);
+ 	to->coef_gr_rr =
+-	    uDIGIT_FITTING(gain * r / gr, 8, SH_CSS_DP_GAIN_SHIFT);
++	    u_digit_fitting(gain * r / gr, 8, SH_CSS_DP_GAIN_SHIFT);
+ 	to->coef_gr_bb =
+-	    uDIGIT_FITTING(gain * b / gr, 8, SH_CSS_DP_GAIN_SHIFT);
++	    u_digit_fitting(gain * b / gr, 8, SH_CSS_DP_GAIN_SHIFT);
+ 	to->coef_gb_bb =
+-	    uDIGIT_FITTING(gain * b / gb, 8, SH_CSS_DP_GAIN_SHIFT);
++	    u_digit_fitting(gain * b / gb, 8, SH_CSS_DP_GAIN_SHIFT);
+ 	to->coef_gb_rr =
+-	    uDIGIT_FITTING(gain * r / gb, 8, SH_CSS_DP_GAIN_SHIFT);
++	    u_digit_fitting(gain * r / gb, 8, SH_CSS_DP_GAIN_SHIFT);
+ }
+ 
+ void
+diff --git a/drivers/staging/media/atomisp/pci/isp/kernels/gc/gc_1.0/ia_css_gc.host.c b/drivers/staging/media/atomisp/pci/isp/kernels/gc/gc_1.0/ia_css_gc.host.c
+index afef48ebd818..815a02236d12 100644
+--- a/drivers/staging/media/atomisp/pci/isp/kernels/gc/gc_1.0/ia_css_gc.host.c
++++ b/drivers/staging/media/atomisp/pci/isp/kernels/gc/gc_1.0/ia_css_gc.host.c
+@@ -32,12 +32,10 @@ ia_css_gc_encode(
+     unsigned int size)
+ {
+ 	(void)size;
+-	to->gain_k1 =
+-	    uDIGIT_FITTING((int)from->gain_k1, 16,
+-			   IA_CSS_GAMMA_GAIN_K_SHIFT);
+-	to->gain_k2 =
+-	    uDIGIT_FITTING((int)from->gain_k2, 16,
+-			   IA_CSS_GAMMA_GAIN_K_SHIFT);
++	to->gain_k1 = u_digit_fitting((int)from->gain_k1, 16,
++				      IA_CSS_GAMMA_GAIN_K_SHIFT);
++	to->gain_k2 = u_digit_fitting((int)from->gain_k2, 16,
++				      IA_CSS_GAMMA_GAIN_K_SHIFT);
+ }
+ 
+ void
+diff --git a/drivers/staging/media/atomisp/pci/isp/kernels/ob/ob2/ia_css_ob2.host.c b/drivers/staging/media/atomisp/pci/isp/kernels/ob/ob2/ia_css_ob2.host.c
+index 5c9e56a0bd59..57bec4b6d1b6 100644
+--- a/drivers/staging/media/atomisp/pci/isp/kernels/ob/ob2/ia_css_ob2.host.c
++++ b/drivers/staging/media/atomisp/pci/isp/kernels/ob/ob2/ia_css_ob2.host.c
+@@ -29,10 +29,10 @@ ia_css_ob2_encode(
+ 	(void)size;
+ 
+ 	/* Blacklevels types are u0_16 */
+-	to->blacklevel_gr = uDIGIT_FITTING(from->level_gr, 16, SH_CSS_BAYER_BITS);
+-	to->blacklevel_r  = uDIGIT_FITTING(from->level_r,  16, SH_CSS_BAYER_BITS);
+-	to->blacklevel_b  = uDIGIT_FITTING(from->level_b,  16, SH_CSS_BAYER_BITS);
+-	to->blacklevel_gb = uDIGIT_FITTING(from->level_gb, 16, SH_CSS_BAYER_BITS);
++	to->blacklevel_gr = u_digit_fitting(from->level_gr, 16, SH_CSS_BAYER_BITS);
++	to->blacklevel_r  = u_digit_fitting(from->level_r,  16, SH_CSS_BAYER_BITS);
++	to->blacklevel_b  = u_digit_fitting(from->level_b,  16, SH_CSS_BAYER_BITS);
++	to->blacklevel_gb = u_digit_fitting(from->level_gb, 16, SH_CSS_BAYER_BITS);
+ }
+ 
+ #ifndef IA_CSS_NO_DEBUG
+diff --git a/drivers/staging/media/atomisp/pci/isp/kernels/s3a/s3a_1.0/ia_css_s3a.host.c b/drivers/staging/media/atomisp/pci/isp/kernels/s3a/s3a_1.0/ia_css_s3a.host.c
+index 823a1b0c0991..b2537e82c361 100644
+--- a/drivers/staging/media/atomisp/pci/isp/kernels/s3a/s3a_1.0/ia_css_s3a.host.c
++++ b/drivers/staging/media/atomisp/pci/isp/kernels/s3a/s3a_1.0/ia_css_s3a.host.c
+@@ -43,11 +43,11 @@ ia_css_ae_encode(
+ 	(void)size;
+ 	/* coefficients to calculate Y */
+ 	to->y_coef_r =
+-	    uDIGIT_FITTING(from->ae_y_coef_r, 16, SH_CSS_AE_YCOEF_SHIFT);
++	    u_digit_fitting(from->ae_y_coef_r, 16, SH_CSS_AE_YCOEF_SHIFT);
+ 	to->y_coef_g =
+-	    uDIGIT_FITTING(from->ae_y_coef_g, 16, SH_CSS_AE_YCOEF_SHIFT);
++	    u_digit_fitting(from->ae_y_coef_g, 16, SH_CSS_AE_YCOEF_SHIFT);
+ 	to->y_coef_b =
+-	    uDIGIT_FITTING(from->ae_y_coef_b, 16, SH_CSS_AE_YCOEF_SHIFT);
++	    u_digit_fitting(from->ae_y_coef_b, 16, SH_CSS_AE_YCOEF_SHIFT);
+ }
+ 
+ static void
+@@ -59,11 +59,11 @@ ia_css_awb_encode(
+ 	(void)size;
+ 	/* AWB level gate */
+ 	to->lg_high_raw =
+-	    uDIGIT_FITTING(from->awb_lg_high_raw, 16, s3a_raw_bit_depth);
++	    u_digit_fitting(from->awb_lg_high_raw, 16, s3a_raw_bit_depth);
+ 	to->lg_low =
+-	    uDIGIT_FITTING(from->awb_lg_low, 16, SH_CSS_BAYER_BITS);
++	    u_digit_fitting(from->awb_lg_low, 16, SH_CSS_BAYER_BITS);
+ 	to->lg_high =
+-	    uDIGIT_FITTING(from->awb_lg_high, 16, SH_CSS_BAYER_BITS);
++	    u_digit_fitting(from->awb_lg_high, 16, SH_CSS_BAYER_BITS);
+ }
+ 
+ static void
+diff --git a/drivers/staging/media/atomisp/pci/isp/kernels/tnr/tnr_1.0/ia_css_tnr.host.c b/drivers/staging/media/atomisp/pci/isp/kernels/tnr/tnr_1.0/ia_css_tnr.host.c
+index 31b96d93c3cc..e6fffca3740d 100644
+--- a/drivers/staging/media/atomisp/pci/isp/kernels/tnr/tnr_1.0/ia_css_tnr.host.c
++++ b/drivers/staging/media/atomisp/pci/isp/kernels/tnr/tnr_1.0/ia_css_tnr.host.c
+@@ -29,11 +29,11 @@ ia_css_tnr_encode(
+ {
+ 	(void)size;
+ 	to->coef =
+-	    uDIGIT_FITTING(from->gain, 16, SH_CSS_TNR_COEF_SHIFT);
++	    u_digit_fitting(from->gain, 16, SH_CSS_TNR_COEF_SHIFT);
+ 	to->threshold_Y =
+-	    uDIGIT_FITTING(from->threshold_y, 16, SH_CSS_ISP_YUV_BITS);
++	    u_digit_fitting(from->threshold_y, 16, SH_CSS_ISP_YUV_BITS);
+ 	to->threshold_C =
+-	    uDIGIT_FITTING(from->threshold_uv, 16, SH_CSS_ISP_YUV_BITS);
++	    u_digit_fitting(from->threshold_uv, 16, SH_CSS_ISP_YUV_BITS);
+ }
+ 
+ void
+diff --git a/drivers/staging/media/atomisp/pci/isp/kernels/wb/wb_1.0/ia_css_wb.host.c b/drivers/staging/media/atomisp/pci/isp/kernels/wb/wb_1.0/ia_css_wb.host.c
+index bc18bdaaaf0d..abb8202fea71 100644
+--- a/drivers/staging/media/atomisp/pci/isp/kernels/wb/wb_1.0/ia_css_wb.host.c
++++ b/drivers/staging/media/atomisp/pci/isp/kernels/wb/wb_1.0/ia_css_wb.host.c
+@@ -30,18 +30,14 @@ ia_css_wb_encode(
+ 	(void)size;
+ 	to->gain_shift =
+ 	    uISP_REG_BIT - from->integer_bits;
+-	to->gain_gr =
+-	    uDIGIT_FITTING(from->gr, 16 - from->integer_bits,
+-			   to->gain_shift);
+-	to->gain_r =
+-	    uDIGIT_FITTING(from->r, 16 - from->integer_bits,
+-			   to->gain_shift);
+-	to->gain_b =
+-	    uDIGIT_FITTING(from->b, 16 - from->integer_bits,
+-			   to->gain_shift);
+-	to->gain_gb =
+-	    uDIGIT_FITTING(from->gb, 16 - from->integer_bits,
+-			   to->gain_shift);
++	to->gain_gr = u_digit_fitting(from->gr, 16 - from->integer_bits,
++				      to->gain_shift);
++	to->gain_r = u_digit_fitting(from->r, 16 - from->integer_bits,
++				     to->gain_shift);
++	to->gain_b = u_digit_fitting(from->b, 16 - from->integer_bits,
++				     to->gain_shift);
++	to->gain_gb = u_digit_fitting(from->gb, 16 - from->integer_bits,
++				      to->gain_shift);
+ }
+ 
+ #ifndef IA_CSS_NO_DEBUG
+diff --git a/drivers/staging/media/atomisp/pci/isp/kernels/xnr/xnr_1.0/ia_css_xnr.host.c b/drivers/staging/media/atomisp/pci/isp/kernels/xnr/xnr_1.0/ia_css_xnr.host.c
+index 9f9f3af9fb41..3fbdde442924 100644
+--- a/drivers/staging/media/atomisp/pci/isp/kernels/xnr/xnr_1.0/ia_css_xnr.host.c
++++ b/drivers/staging/media/atomisp/pci/isp/kernels/xnr/xnr_1.0/ia_css_xnr.host.c
+@@ -35,7 +35,7 @@ ia_css_xnr_encode(
+ 	(void)size;
+ 
+ 	to->threshold =
+-	    (uint16_t)uDIGIT_FITTING(from->threshold, 16, SH_CSS_ISP_YUV_BITS);
++	    (uint16_t)u_digit_fitting(from->threshold, 16, SH_CSS_ISP_YUV_BITS);
+ }
+ 
+ void
+diff --git a/drivers/staging/media/atomisp/pci/isp/kernels/ynr/ynr_1.0/ia_css_ynr.host.c b/drivers/staging/media/atomisp/pci/isp/kernels/ynr/ynr_1.0/ia_css_ynr.host.c
+index d43a3539c6d4..fad652274957 100644
+--- a/drivers/staging/media/atomisp/pci/isp/kernels/ynr/ynr_1.0/ia_css_ynr.host.c
++++ b/drivers/staging/media/atomisp/pci/isp/kernels/ynr/ynr_1.0/ia_css_ynr.host.c
+@@ -35,15 +35,15 @@ ia_css_nr_encode(
+ 	(void)size;
+ 	/* YNR (Y Noise Reduction) */
+ 	to->threshold =
+-	    uDIGIT_FITTING(8192U, 16, SH_CSS_BAYER_BITS);
++	    u_digit_fitting(8192U, 16, SH_CSS_BAYER_BITS);
+ 	to->gain_all =
+-	    uDIGIT_FITTING(from->ynr_gain, 16, SH_CSS_YNR_GAIN_SHIFT);
++	    u_digit_fitting(from->ynr_gain, 16, SH_CSS_YNR_GAIN_SHIFT);
+ 	to->gain_dir =
+-	    uDIGIT_FITTING(from->ynr_gain, 16, SH_CSS_YNR_GAIN_SHIFT);
++	    u_digit_fitting(from->ynr_gain, 16, SH_CSS_YNR_GAIN_SHIFT);
+ 	to->threshold_cb =
+-	    uDIGIT_FITTING(from->threshold_cb, 16, SH_CSS_BAYER_BITS);
++	    u_digit_fitting(from->threshold_cb, 16, SH_CSS_BAYER_BITS);
+ 	to->threshold_cr =
+-	    uDIGIT_FITTING(from->threshold_cr, 16, SH_CSS_BAYER_BITS);
++	    u_digit_fitting(from->threshold_cr, 16, SH_CSS_BAYER_BITS);
+ }
+ 
+ void
+@@ -59,25 +59,24 @@ ia_css_yee_encode(
+ 	(void)size;
+ 	/* YEE (Y Edge Enhancement) */
+ 	to->dirthreshold_s =
+-	    min((uDIGIT_FITTING(from->nr.direction, 16, SH_CSS_BAYER_BITS)
++	    min((u_digit_fitting(from->nr.direction, 16, SH_CSS_BAYER_BITS)
+ 		 << 1),
+ 		SH_CSS_BAYER_MAXVAL);
+ 	to->dirthreshold_g =
+-	    min((uDIGIT_FITTING(from->nr.direction, 16, SH_CSS_BAYER_BITS)
++	    min((u_digit_fitting(from->nr.direction, 16, SH_CSS_BAYER_BITS)
+ 		 << 4),
+ 		SH_CSS_BAYER_MAXVAL);
+ 	to->dirthreshold_width_log2 =
+ 	    uFRACTION_BITS_FITTING(8);
+ 	to->dirthreshold_width =
+ 	    1 << to->dirthreshold_width_log2;
+-	to->detailgain =
+-	    uDIGIT_FITTING(from->ee.detail_gain, 11,
+-			   SH_CSS_YEE_DETAIL_GAIN_SHIFT);
++	to->detailgain = u_digit_fitting(from->ee.detail_gain, 11,
++					 SH_CSS_YEE_DETAIL_GAIN_SHIFT);
+ 	to->coring_s =
+-	    (uDIGIT_FITTING(56U, 16, SH_CSS_BAYER_BITS) *
++	    (u_digit_fitting(56U, 16, SH_CSS_BAYER_BITS) *
+ 	     from->ee.threshold) >> 8;
+ 	to->coring_g =
+-	    (uDIGIT_FITTING(224U, 16, SH_CSS_BAYER_BITS) *
++	    (u_digit_fitting(224U, 16, SH_CSS_BAYER_BITS) *
+ 	     from->ee.threshold) >> 8;
+ 	/* 8; // *1.125 ->[s4.8] */
+ 	to->scale_plus_s =
+@@ -92,12 +91,12 @@ ia_css_yee_encode(
+ 	to->scale_minus_g =
+ 	    (asiWk3) >> (11 - SH_CSS_YEE_SCALE_SHIFT);
+ 	to->clip_plus_s =
+-	    uDIGIT_FITTING(32760U, 16, SH_CSS_BAYER_BITS);
++	    u_digit_fitting(32760U, 16, SH_CSS_BAYER_BITS);
+ 	to->clip_plus_g = 0;
+ 	to->clip_minus_s =
+-	    uDIGIT_FITTING(504U, 16, SH_CSS_BAYER_BITS);
++	    u_digit_fitting(504U, 16, SH_CSS_BAYER_BITS);
+ 	to->clip_minus_g =
+-	    uDIGIT_FITTING(32256U, 16, SH_CSS_BAYER_BITS);
++	    u_digit_fitting(32256U, 16, SH_CSS_BAYER_BITS);
+ 	to->Yclip = SH_CSS_BAYER_MAXVAL;
+ }
+ 
+diff --git a/drivers/staging/media/atomisp/pci/sh_css_frac.h b/drivers/staging/media/atomisp/pci/sh_css_frac.h
+index c2cf244ac06e..0bcd6aa9f644 100644
+--- a/drivers/staging/media/atomisp/pci/sh_css_frac.h
++++ b/drivers/staging/media/atomisp/pci/sh_css_frac.h
+@@ -34,7 +34,7 @@ static inline int sDIGIT_FITTING(int v, int a, int b)
+ 	return clamp_t(int, v, sISP_VAL_MIN, sISP_VAL_MAX);
+ }
+ 
+-static inline unsigned int uDIGIT_FITTING(unsigned int v, int a, int b)
++static inline unsigned int u_digit_fitting(unsigned int v, int a, int b)
+ {
+ 	int fit_shift = uFRACTION_BITS_FITTING(a) - b;
+ 
+
+---
+base-commit: 75ac49dbd67ae4054bc6e9ec7174b1fa9f0372b2
+change-id: 20261217-kernel-fix-atomisp-u-digit-fitting-45ba770e1216
+
+Best regards,
+--  
+Jessica Höck <thedirtypanda001@gmail.com>
+
+
