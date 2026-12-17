@@ -1,76 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518071;
-	b=b275p5PLuWdVcLYRoiTdq1UM6i6SrzhAm7nEWJZLqwXFXqLTnUoPhGqkLdkxd9itt3AG
-	 cFmdjO5Tj/iuydq910uNPUMvHPVvotTHvmBnpK6Sfp1oskSvKtoeHjXsTXdpVWdh2w8u+
-	 ya95jH5ekFWQM3dRQZvhFOeCflW5gP3XWZtrXCeFNX9mZwaSOXr5iUi1Ol8+NUOZEDLwb
-	 JCf2MX3WTCiskfb2B2Okg4VavANQKmtrmn0Hf8TpxmNSyVCbhCwADKQ+fAhtZZJpbMnrR
-	 JG+OhN33k5NbX9q+AxGpgmKNLHctZTzF0nUK4gBSZtmAUMyqeiCbv43Rn+dQ32pZ4DQ==
+	t=1797519082;
+	b=dcYxaffKTqmjIzl/CwAr2hcwDlTh6UKmtRfg3cCxb6+dOR9JiS8iixiNT2csUrS3ONLq
+	 QoWpFtkLf6fmoJQF8sYq6EZ2cXHyLX+oUlxiTVAq9ICNX4rgvfuHeAOmk6Ryf4/TMXcWQ
+	 2w/dP8+f1nHtICuAjWuKIEWsqb6F6EExEAAZMlqhDQZ8AJ/Wy9uDciniwoov338hBgFiS
+	 gF/o4L33/tIooRrmLCFUJJuaDoCTi5YTsbw67K6XJ0PRtdT1OddSpZJjGC2z6gFFp05n3
+	 ZZqipBrfEruQRCz1nu0bWq2chnrOFVZPnq+8Sod/xM08mJbvmyNUBtOUDVUtdSZQsWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518071;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Organization:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Virus-Scanned;
-	bh=G8h8NANZ4itJ8hx3URQ1Axfe4AqNLYJ26DpKgFzeXD0=;
-	b=gDXzLhIS82symhDb1BKAa1jx0pphtbenLP3xGIDB+J2iH8xCm6oUG2wBIsDCgIElMd3o
-	 +mmjoHIdC5aHR3ci++VAmokKjcHmsxcWjJ8qGIvRCOOPBigRGB7RLSYHjDqZsVWLhICHu
-	 jAmkJRNF2mH9gEQEeu9/B9ujcUMWmNOk4oQ4JzHJju6BOSgaAPUc4Pg1elKv0GKs7pxA2
-	 CHd2pf1A2lXS6A7O2SQ60xPdz7YvhU1MPvjPH04fq6Pl0qCMODWCeABkY8rQ3QS6qR55G
-	 3qn3r1pLJeIBP+AgGhDKgDzdv/ANAPHAjNNpOvwkUMT8OigMinu1h6WMHfEd4jlcezw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519082;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=NLyJDCrQWzj35Ic2yB54sQstlDsy6pZPdqsdTQT07Lc=;
+	b=GIMvqBLTCDWeWMSz0JWeAhm0PYR1qcTHDX4cZNXvb6nWdKaSJN9tJXikkvLd1rieEULD
+	 MmSIsVchLv9ju+E3e03v5kXwaGvBQSL7/rIa8YxqHIHkJDOQN8vXXVKjypVZV5mz5YbYV
+	 7PayeJzrKCJe7IRmc6pEJFmnQ4zcWWVIK1O/Y2TiLxcOo5kliNOHgymcVXpCtujJBU9vd
+	 i397HnT/nsxBEy2aFoEEDjKWHam2OvOfNQ8ZkqzOO+2Ev0Vsq+7FKNmD+dSTCnVR68FwS
+	 tSh02UTxVjdI9lDqAUTaKTQwhdWzXx8mWxvbGCPj6aqe5ZE2yX9rvXy/IiKepqEGiIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ew.tq-group.com;
-	spf=pass smtp.mailfrom=ew.tq-group.com;
-	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=M+RFbHVl;
-	arc=none smtp.remote-ip=188.40.3.216
-Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VYNgRuKb;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7375B606A31D;
-	Thu, 17 Dec 2026 14:34:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7375B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CCCD606A329
+	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 14:51:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CCCD606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=M+RFbHVl
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=ew.tq-group.com; s=default2602; h=Content-Type:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-ID:Content-Description;
-	bh=G8h8NANZ4itJ8hx3URQ1Axfe4AqNLYJ26DpKgFzeXD0=; b=M+RFbHVlHJpdcjoPpbm9RftdaJ
-	zjRZ0CF6WLseha1IAxw9jiZ9woJ2d8CGp/coQPiOHPQbjAozz6rAd2pDDlYE07rZFgNbByaxpb+QR
-	s4+rmRqpZFLic6ava+/Ob5JA36GBRnq1B7VTOPimbQRjD6e8NYxEB73EjM+AZ/QdlsJ5VeKoIkckq
-	L+pcF3/d1M44i1jExh8kSj+/ekTgx0eIeiXRFmAI7lDvWx9eSW4QO6g6jhqbXmPtP1yfXHb5mDu7i
-	modycer/lL08cGK+2zgcu/8bXql6MWWW8vtCamdGQ2aze8LFhimfH7E35rG3Tke2Ks80/IG2sq/0c
-	WaouPL/Q==;
-Received: from sslproxy02.your-server.de ([78.47.166.47])
-	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xeCYm-000LvQ-1i;
-	Thu, 17 Dec 2026 15:34:20 +0100
-Received: from localhost ([127.0.0.1])
-	by sslproxy02.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xeCYm-000EYh-1H;
-	Thu, 17 Dec 2026 15:34:20 +0100
-From: Alexander Stein <alexander.stein@ew.tq-group.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Richard Leitner <richard.leitner@linux.dev>
-Cc: Richard Leitner <richard.leitner@linux.dev>,
- Gyula Kelemen <gyula.kelemen@advasolutions.com>,
- Sakari Ailus <sakari.ailus@linux.intel.com>, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org
-Subject: Re: [PATCH v3 0/3] Add Vision Components MIPI Camera Module support
-Date: Thu, 17 Dec 2026 15:34:18 +0100
-Message-ID: <17105258.O9o76ZdvQC@steina-w>
-Organization: TQ-Systems GmbH
-In-Reply-To: <20261217-vc-mipi-ctrl-v3-0-f3ae3b8cf5ff@linux.dev>
-References: <20261217-vc-mipi-ctrl-v3-0-f3ae3b8cf5ff@linux.dev>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VYNgRuKb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797519082; x=1829055082;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=NLyJDCrQWzj35Ic2yB54sQstlDsy6pZPdqsdTQT07Lc=;
+  b=VYNgRuKb2lvNuBO5U/msoshab8BpxVRYggPvSL9te1KpJ7qkOhN+dq0l
+   NV8WjIVe5NOKx9IveOjkte1eA6qAvmqTZTZFVyluVCUK1zRIr/y8yzuPK
+   bKphcNkm4BSt5/4Yj+X13Kp/0Q8uNMonGQljyzrYIvqesOJ06oEwj1n8D
+   5ySq853TPLDljBtt14R+yfZ41jS37Zm7CQYQSo06I8Jo8YI+8GNZuK5wF
+   0JI+c3Qa5wWB90IPiYyGqycSUjCaTp0/TsK547JORkIe2X6Lv/CrQBinV
+   G4wBFRPWyC7few8/NYij2163GAivc8JiApKcPeKxEjGOlAmGre6kvqryo
+   A==;
+X-CSE-ConnectionGUID: nAPz5FnsSiKx1DBoB2CybQ==
+X-CSE-MsgGUID: 6J0Q9mPsSvecmt9AcVZrgA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6532173"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6532173"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 06:51:21 -0800
+X-CSE-ConnectionGUID: EgsYphWMRPG2t8pBM5nfUQ==
+X-CSE-MsgGUID: ICZa4hJNTvyuX9lpNGBgLg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17549546"
+Received: from iherna2-mobl4.amr.corp.intel.com (HELO [10.125.110.135]) ([10.125.110.135])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 06:51:20 -0800
+Message-ID: <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
+Date: Thu, 17 Dec 2026 06:51:12 -0800
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -80,132 +73,111 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Virus-Scanned: Clear (ClamAV 1.4.7/28214/Thu Dec 17 07:29:34 2026)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+To: Borislav Petkov <bp@alien8.de>, "Aneesh Kumar K.V"
+ <aneesh.kumar@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+ Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
+ Andrew Morton <akpm@linux-foundation.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+ patches@lists.linux.dev
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Richard,
+On 12/16/26 18:42, Borislav Petkov wrote:
+> On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
+>> I meant the CoCo firmware stack. As you can see from the existing x86
+>> callers that need zeroed memory, they do memset() after a
+>> private-to-shared conversion because the conversion can modify the
+>> contents.
+> What CoCo firmware stack and what does that have to do with zeroed memory?
 
-Am Donnerstag, 17. Dezember 2026, 13:20:51 Mitteleurop=C3=A4ische Normalzei=
-t schrieb Richard Leitner:
-> This series adds support for Vision Components MIPI camera modules by
-> adding a device driver for the controller chip found on those modules.
->=20
-> The controller is an I2C-accessible FPGA that provides three main
-> functions for the attached image sensor:
->=20
->  - power sequencing and control of the module supply
->  - a fixed clock output used as the sensor input clock
->  - routing of I2C traffic between the host and the sensor
->=20
-> The initial version of this driver was written by Laurent Pinchart and
-> is available at: gitlab.com/ideasonboard/nxp/linux.git in the
-> v7.0/sensors/vcmipi branch. Therefore I've added Laurent and me as a
-> maintainer for this driver and left Laurent as MODULE_AUTHOR. If that's
-> incorrect or not desired, please feel free to reach out! Thanks
->=20
-> This series was tested using ov9282 camera modules from Vision
-> Components. Those were flashed with different FPGA firmware versions and
-> connected to an i.MX8MP SoC.
->=20
-> Any feedback is warmly welcome.
->=20
-> Thanks!
->=20
-> Link: https://lore.kernel.org/all/20260728092856.GB1494774@killaraus.idea=
-sonboard.com/
-> Link: https://gitlab.com/ideasonboard/nxp/linux/-/commits/v7.0/sensors/vc=
-mipi
-> Signed-off-by: Richard Leitner <richard.leitner@linux.dev>
+IIRC, there are SEV (or maybe it was SME) variants that don't hide
+ciphertext. They change the memory encryption key on conversions. Reads
+after this see the old contents, but decrypted with the wrong key.
 
-Thanks for the update. My remarks are dealt with. The FPGA and the sensor a=
-re
-both marked as used on the parent-i2c and on the vc-i2c bus.
+It's not quite right to say that the conversion modifies the contents,
+though. It _looks_ that way, but there was no actual write to memory.
 
-=46or the whole series:
-Acked-by: Alexander Stein <alexander.stein@ew.tq-group.com>
-Tested-by: Alexander Stein <alexander.stein@ew.tq-group.com> # TQMa8MPxL/MB=
-a8MPxL + IMX327.
+TDX also _must_ write to the memory as a part of the private=>shared
+conversion process. You get machine checks without them because TDX
+endeavors to hide ciphertext.
 
-Thanks again and best regards
-Alexander
-
-> ---
-> Changes in v3:
-> - bindings: fix strict dt-check-style findings and example clock rate
-> - vc-mipi.c: fix missing rollback on vc_mipi_regulator_enable() errors
-> - vc-mipi.c: remove unneeded flash disable from vc_mipi_regulator_disable=
-()
-> - vc-mipi.c: take i2c parent functionality into account for i2c tunnel
-> - vc-mipi.c: inherit the parents i2c quirks and apply max_read_len on top
-> - vc-mipi.c: verify dts and i2c xfer against sensor i2c address from the =
-ROM
-> - vc-mipi.c: set vc-mipi-ctrl i2c parent to parent bus
-> - Thanks to Alexander for the feedback!
-> - Link to v2: https://patch.msgid.link/20261210-vc-mipi-ctrl-v2-0-3c9b6ee=
-2c497@linux.dev
->=20
-> Changes in v2:
-> - vendor-prefixes: Fix alphabetical order
-> - bindings: Rename downstream I2C node to i2c-tunnel and fix its bindings
-> - bindings: Improve the description
-> - vc-mipi.c: Simplify i2c-tunnel of child node parsing
-> - vc-mipi.c: Change clk setup to devm_ helpers
-> - vc-mipi.c: Let the regulator core switch vcc & get rid of runtime_pm
-> - vc-mipi.c: Remove unneeded external flash trigger disable in vc_mipi_re=
-gulator_disable
-> - vc-mipi.c: Fix device node handling of i2c-tunnel
-> - vc-mipi.c: Use devm_kasprintf() instead of fixed-len array for clk name
-> - Thanks to Krzysztof, Laurent and Gyula for their feedback.
-> - Link to v1: https://patch.msgid.link/20260915-vc-mipi-ctrl-v1-0-8a42b69=
-3d889@linux.dev
->=20
-> To: Rob Herring <robh@kernel.org>
-> To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-> To: Conor Dooley <conor+dt@kernel.org>
-> To: Mauro Carvalho Chehab <mchehab@kernel.org>
-> To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-> To: Richard Leitner <richard.leitner@linux.dev>
-> Cc: Alexander Stein <alexander.stein@ew.tq-group.com>
-> Cc: Gyula Kelemen <gyula.kelemen@advasolutions.com>
-> Cc: Sakari Ailus <sakari.ailus@linux.intel.com>
-> Cc: devicetree@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: linux-media@vger.kernel.org
->=20
-> ---
-> Richard Leitner (3):
->       dt-bindings: vendor-prefixes: add Vision Components GmbH
->       dt-bindings: media: i2c: Add vision-components,mipi-module-controll=
-er
->       media: i2c: vc-mipi: add Vision Components MIPI Module Controller
->=20
->  .../vision-components,mipi-module-controller.yaml  | 100 +++++
->  .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
->  MAINTAINERS                                        |   8 +
->  drivers/media/i2c/Kconfig                          |  14 +
->  drivers/media/i2c/Makefile                         |   1 +
->  drivers/media/i2c/vc-mipi.c                        | 486 +++++++++++++++=
-++++++
->  6 files changed, 611 insertions(+)
-> ---
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-> change-id: 20260903-vc-mipi-ctrl-6d442cefcc40
->=20
-> Best regards,
-> -- =20
-> Richard Leitner <richard.leitner@linux.dev>
->=20
->=20
->=20
-
-
-=2D-=20
-TQ-Systems GmbH | M=C3=BChlstra=C3=9Fe 2, Gut Delling | 82229 Seefeld, Germ=
-any
-Amtsgericht M=C3=BCnchen, HRB 105018
-Gesch=C3=A4ftsf=C3=BChrer: Detlef Schneider, R=C3=BCdiger Stahl, Stefan Sch=
-neider
-http://www.tq-group.com/
-
-
+Aneesh, I also think it would be a valuable exercise to collect all of
+the "encryption" users you are targeting here and explain what their
+properties and constraints are. That seems like excellent cover letter
+fodder.
