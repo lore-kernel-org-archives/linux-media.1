@@ -1,95 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797545950;
-	b=45HC/ETyzxb35Jq2I5Vq44313DWzDHnXVEtJ/8OpkqlOKfP/uUWC2XFjLxKANtDbnW4W
-	 7Ai06QkJ8h4kUWPe3ZGMEcmURyap58MVeMp+iRdh3odvZJi0JAnHYs7tBZ+YxNVqJl/st
-	 34/COnbv4VjaUWvOxL0MgHzH7W7Dhqlc69g9rWmBH435w/QWCgKmF0fn7bmV8OFsqxKQj
-	 DHixqdU4RQPn+kNrBKbSnatEghxJrSrT7YRc8M5UU4DpJawimh1Wi8iHasDkumowO4xif
-	 BkhQJvDu1miJQ/zrjNNkxUnuAbrKvOdKeJ/TsFPWkLOcnJYNRzid8CMXMtYs8defnnQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797545950;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KEM8TM8avJELBGnnXBGHrgZGFRzfhOew3y1ucP0Q0bo=;
-	b=P3eJVuPQpOf7dVT26EqdKKdruuDgQuOsR+ieau6vxDCJBellmEc/ENbzB5BmOobiyNyF
-	 Ni57zVECVy6vZqPXAVInFPnZtFsSK+FyvZSWXGqNG6BO2oda9+9q0LSqnDZtO7fu1g/ub
-	 Bx1tri5TS+NhMuLeYXXVbnySDVY6CEoSrrdNbhgDLN9wKA+KYDXuB7A7VzbhOYDR+MWa8
-	 JnLij1/u07Zd++wp0zl98mIzyHo/oZiGUPBd4sIb5dvYTVPaQfECnF5HL0KmNPSaGYn2h
-	 gR2/4lFaZWDPVjPoT/gItOkCmjlGGfWfrcFoe7TYayyVIFHYIJ6QnUghLN4q0YuqWAA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ec5AIurJ;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797547247;
+	b=mNKMOuhsexFHQYNPtV7EVGgJUF15jAn8+ml+oseAF2yYxSCXk4CI+yg33emKmo9BUdod
+	 75TVHAJJW2HvkHGU+I4MTvbRpJuydZrBi9yB0D6l+u5lhVnPGm4djqHjdlIVp4Lmjer++
+	 OZWzk02enWxWXocaiJTdPLzerq8jgcyirNOmhPnRtorhA7ZLRpTYm3DfCsYFtjIabBxwl
+	 OuyVv3t77SXZySbIqzVLvVJPV1yjOOe8dVifOdKBgXI7k6AWYQc9+33uif+voWb84A1X8
+	 FvNwcX8bQ/vemrF1QRn3VrPVec097nu+dgPF4fM2AkBik2wVJvOQmIt/inAa+RDVMcQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797547247;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+kjltxbnkDZN6ozblFVGNzhZMSJyfZBHb8P9h4q1fs8=;
+	b=PiA5U5reXHfh23Mxmoe5vt85gd1lxSxJ87qszKYVhfNV8lLQFWbzWXf5G8jqdKNOE6Cv
+	 6HnSvSFAorPSaW9DRAnnBqNt1szbFnMORPJw8/6hOzyGVBimFHcW1bSrHm0Eoo6H80S8F
+	 eemuEsR2Rnl43HbEl+9U0ZWLBgP+N+EnCZNRJZuHT19NKRITvIkYM9lXHyjINr0kLNRps
+	 puUDllkBc9lrQfl0KTgUhhpgmYIRlBtyLJJoWMUiMDHgpNDU9QDXDKNEajMhMmo5o7N6k
+	 e69ctt18cv06aNqfQyTe+D8eh5oe1V/WIlweDggsWAOpAJL96SDJZQOffLuXZHMTH5g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xmcl5JGs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C73606A32C;
+	Thu, 17 Dec 2026 22:40:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xmcl5JGs
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797547247;
+	b=tKUP8U5fJJLQEQlvUUckAZZ14uhyTa0nU7L05XLp4vozqhi1kE9OOf0Icv5tylNuzSjF
+	 TbAwW3srh4c/+GgGGPF6p8TRkjJzEUvu9Y+Yb5GtmrH+HMuKqO31ZB/46ycxaB8nIJB0/
+	 xt25BA5M9yvC11B9unupV4dqqpfAlgW6FFTc3Qw2AP51j9dvsMShWgnNl+8hGl0U5ygoA
+	 4ASaVP8KtYskJbpXJ0FYdwDLLQvEd8+O8Ftng5QZo12j9XU+shloXxAXujx2feqTviWju
+	 KxWIwgd3KQbyi3B8tKZ76B17+cMkKb00fQdVahbMZbD9BP02IexsosyzhT/Xnzwoy+g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797547247;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+kjltxbnkDZN6ozblFVGNzhZMSJyfZBHb8P9h4q1fs8=;
+	b=n2rFcapaZbV+5uSRr2GKMllXxfw70V7hR3apuTjld+Rv0YCRFmTffvt52WmvVV0WPu2r
+	 4VcwJMdkUqVYtYdj9TN43yymjS/wAMp7FBi4vWQBxlCwZOBdYl2RSYlkXWklISDOsDbmP
+	 7lXTRdu/g+0bS0TcyHHuDGdoCsrAClib3VjcB864o0Fp1T6z0A8AG3/ha8ah0Fs0U2eCf
+	 n6enqOpA20L9vTtO8SRhR3SaNbMJFwqo97rfTDlPuJJvx3NLUKGn1xtrNQD9/XqX4F+o2
+	 KqZhVGNMK1uTY5vsNPgyskdaqtxaD6vnQGvz/Yk8ylw2SgFNESvYPUqQlxKqmY05p8Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFEAC606A323
-	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 22:19:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFEAC606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ec5AIurJ
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so12098755e9.2
-        for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 14:19:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797545948; x=1798150748; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KEM8TM8avJELBGnnXBGHrgZGFRzfhOew3y1ucP0Q0bo=;
-        b=Ec5AIurJ23zPez8eCOfU+hS7jltT5v3l7lkGcgT6yyQxFsDK7ZO7HUedw0poWCfjX4
-         kXayT8BApBiE7vJoDvSAWr2nlk4SwOLGhO+Jjm83NNDf0F3lGD8BiFal0BqBPUZK/5K/
-         23aU6RQAlXAPGHubefGKCyN7xmHH4Dg0k1iaOkP2Rpu/lM0uqL3lqcHadTRSmge9miOu
-         Io4V6i1xjk/o1nMVt0vwkTg84HAGPEZawCA9inWZOJZ9QSDgT9X5MBJ5fZY0dI9UJLLe
-         kf4vDbINEcCgYhnyQ+jWSs0Wt+YwyByx3qHbQTLk7tOR1ZhkcYHGHv24HJyuIeNkPW3s
-         2r8Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797545948; x=1798150748;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KEM8TM8avJELBGnnXBGHrgZGFRzfhOew3y1ucP0Q0bo=;
-        b=hdRz4OKvNbLhLtO7BNECCyGZAhv1gIxqi/UqxO0+oFQ1oXNrT5lo0bJVvrTj9m+Ry0
-         +bj3c/3yF53rFz0Pk1fQLXlq1KxpvWrCYhv93gWLzwgsiOEWjqsD0wW/3Pxg0nEg9Ksm
-         yoo9kNQMEiMgh75G7nbvqKkQWo1dyTUJuodFJ4LcEr1OhDWh1EHI2afxisxKkQMNi758
-         dbok/t3P7sbBlcTGzwEU0KASs/szJMIs5jSMcFaXy8MKikg/MHbCog7Rtca3ehegfygL
-         NVbRpVOFjnmh7693x1qwbZA1Xn2ELPv1e3D7uYusuk9t8TdaH67/nL8n8d2vQed37uQP
-         nW/w==
-X-Gm-Message-State: AB4q+uExOh7RieCPRIpuO5NoERmFGjHvdXo7P8/DlKk2OoAevSSqjXED
-	veeudtZuOv01j3MMZnOJ67IxM7L2mJyGxm+uAfR63XJr75nWJZ3DKToU+ZGqE6pO
-X-Gm-Gg: AZFdTZc4Fa6/2fCe91Tq7finubkuf9W5n3kxC+cpsh2RKatNaz4LLHIpA5ISb5gXDw1
-	Za3/WZSl1pTUXOgfCBRk1bmn19dEdFlV5zf1b+iGLLk/CpG654Ad5X1QwmZmcSEXK4wnEFsxZEb
-	lLhdrfDOWI/Q9bHk67qgA5e9yR4SJ9NA1Z7NyFeT7gH3gjsIRtwGEDiEkcgI90EY8jiCmpmuD7x
-	cF/XUlnpEFrlAc+iRpFGdLvlvtJPXC1IdNiCXzRWXcjTcczq0i9cDbFjYd0KaxK9rk5BNxkm1hp
-	lwDvE7sW5SVDU0X71/z2CIo/L8+9Uxeg+KBkzzK+HiPi4ukp6HF4PrOGyg0sXSBf+h0qpA1VsL9
-	md8d2Rt54k8LLaPWq68a4jIAZBAf6EcvhAfzbW0BNSAZRUorZGtapCDmyMS3q/uBwiybGBgjdt1
-	CxQp0pZEWk5hXsItF8X4Rfw4HAGs8690bdAItaQm+n0Qd0VT0Pt6J3tkCvDh9voh1V6FW7SpGXT
-	C+8SEm9Lgbdpd13erhg8dW0mSHN5gE+m98Xuo7V3dFrqDdTusvj1FEG/vhZcjvxmVFeBYPUl7c+
-	bdQw1Zcd94ZT2HP/g1dq5qr6glnJQ2X8ixI5EP4pxkCZV3XsEhIyZxyC++X3so3ClFmDmI2vEdt
-	WAZYyHiaQxGJ/VqjrP1jg3tEex/huMUOY7835
-X-Received: by 2002:a05:600c:5394:b0:4a1:f377:5c68 with SMTP id 5b1f17b1804b1-4bd9e0eec62mr62601985e9.34.1797545947584;
-        Thu, 17 Dec 2026 14:19:07 -0800 (PST)
-Received: from desktop (basf-15-b2-v4wan-170939-cust729.vm15.cable.virginm.net. [86.30.166.218])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfb891csm223088275e9.3.2026.12.17.14.19.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 14:19:06 -0800 (PST)
-From: Perry Joyce <perrygjoyce97@gmail.com>
-To: linux-media@vger.kernel.org
-Cc: Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	hansg@kernel.org,
-	Ricardo Ribalda <ribalda@chromium.org>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] media: uvcvideo: Add PROBE_DEF quirk for Logitech Brio 500
-Date: Thu, 17 Dec 2026 22:19:01 +0000
-Message-ID: <20261217221901.48015-1-perrygjoyce97@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261028220109.95107-1-perrygjoyce97@gmail.com>
-References: <20261028220109.95107-1-perrygjoyce97@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 39C9C1F000DA;
+	Thu, 17 Dec 2026 22:40:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797547247;
+	bh=+kjltxbnkDZN6ozblFVGNzhZMSJyfZBHb8P9h4q1fs8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Xmcl5JGs5xKicYeMw/We/TOYgteJkDbwNTSNV6Q8BsdtRCeoWCbMZmJBIgcXN158E
+	 5p1DXrXgPEO21o/GBfGqW3JoHhBioaS643eiJrzzchUAAjqLSLUjxe3eR/JO60kuwa
+	 +iDf6DX9LnqQ7YHMiO9BULi5C8owWIobi3F7IqjiJ+pGgB+UOB2wR0n1kYa7KkGYtI
+	 mGnQlKwr8zlE4Dc9TPDjzDYDogbwilF9GGCseNrojQs+uYHwFf4hF++5ycElBwywfi
+	 CMt28L3M6Ubf5A9uPNrcCwsuJr39FwXH8QJYuOnjzYjdRKREk4KkhWHd3TguGnTUyL
+	 JcXvDJinpWdXg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BD9EA412D2;
+	Thu, 17 Dec 2026 22:40:45 +0000 (UTC)
+From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
+Date: Thu, 17 Dec 2026 23:40:30 +0100
+Subject: [PATCH RESEND v3 1/2] media: imx355: Reuse existing CCS defines
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -99,1576 +82,308 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-imx355-ccsify-v3-1-b622a513b5c1@ixit.cz>
+References: <20261217-imx355-ccsify-v3-0-b622a513b5c1@ixit.cz>
+In-Reply-To: <20261217-imx355-ccsify-v3-0-b622a513b5c1@ixit.cz>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Dave Stevenson <dave.stevenson@raspberrypi.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Jai Luthra <jai.luthra@ideasonboard.com>, linux-media@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, David Heidelberg <david@ixit.cz>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9843; i=david@ixit.cz;
+ h=from:subject:message-id;
+ bh=F6VsM+VGXnh6G4/JbUAIcADcqcIPq31RGAxTnO6cATU=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrJGTsrQMeYan/30VJhUCPawenGWdsH+m+S3w7R
+ uLvz901u1mJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCayRk7AAKCRBgAj/E00kg
+ coe7D/4kqhRSXltlURI5hmFuvTMdIhiEEfgGqaqgourpYw63W0DCa6yErc8xRS/HTZWxDEXPjED
+ 8LzHfgpeIeB7s61Al3XOhxIaI4wH0oyGKo6G+aj/fAMEJh/B5sjxqseqirEd7jw8H2vZBxSLetr
+ is8mHS+HbCQ0A3Rmz27AoFaizbnENOGd5QUqSvebghoDPuv4YkC0j7iRfrYc747Bx6JxeTq3spp
+ 0S+wwdqkArZmObFW0NyO7XanzumrJPwP9sJou5RWYg6qCjDDuxs3FsrubAS0Vl5EhUHdayp8Kpq
+ 0mY06E4hoD9yggciJLHjCrDx9oiqWULmyQogf68mEDYbvoP7VUvD9NrcPoNlkeivVxoXHz1Bg6V
+ 8C2VuaBjN4AWKb52Kmk64wwVDIwM/83V8JhluarQoF3Qudey8uRZq6MvFOhXkmk/ezsED/5hw2T
+ IRoXvq3PC/nSPz2iyHFfWOJ/7sTraSVu5Am9Sj5EGiSXPAr/qXczwPowZSTVGE9dwIJXDKTAPul
+ Hw0ql7cVXgZ8DS81yP2IAOUO7E7I8UR/sIqQ9F1mvRMKlm8+D8MODV/aqaotauCEYM0ULcoi8xm
+ YCV+Fbf+m3kqe7EwTOzn2snvToo1J8gtpFXUt6Fgq/qpy3SoZlraY4ZBUDx+ny8ND7I5lEYC+M9
+ 8b9KCHkzdptnneA==
+X-Developer-Key: i=david@ixit.cz; a=openpgp;
+ fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
+X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
+X-Original-From: David Heidelberg <david@ixit.cz>
+Reply-To: david@ixit.cz
+Content-Transfer-Encoding: 7bit
 
-The Logitech Brio 500 fails to set the probe control during
-initialisation:
+From: David Heidelberg <david@ixit.cz>
 
-  uvcvideo 1-3:1.1: Failed to set UVC probe control : -32 (exp. 26).
+The driver may not be MIPI CCS compliant, but does use same address and
+often set same values as compliant drivers. Do not redefine registers we
+already know and are standard.
 
-Loading uvcvideo with quirks=0x100 (UVC_QUIRK_PROBE_DEF) makes the
-error go away, including across reboots, and 1920x1080 MJPEG capture
-at 30 fps keeps working.
+No functional changes.
 
-Add the device to the quirk list.
-
- Bus 001 Device 002: ID 046d:0943 Logitech, Inc. Brio 500
- Negotiated speed: High Speed (480Mbps)
- Device Descriptor:
-   bLength                18
-   bDescriptorType         1
-   bcdUSB               2.10
-   bDeviceClass          239 Miscellaneous Device
-   bDeviceSubClass         2 [unknown]
-   bDeviceProtocol         1 Interface Association
-   bMaxPacketSize0        64
-   idVendor           0x046d Logitech, Inc.
-   idProduct          0x0943 Brio 500
-   bcdDevice            0.21
-   iManufacturer           0
-   iProduct                2 Brio 500
-   iSerial                 3 2419LZ50AFL8
-   bNumConfigurations      1
-   Configuration Descriptor:
-     bLength                 9
-     bDescriptorType         2
-     wTotalLength       0x0a22
-     bNumInterfaces          6
-     bConfigurationValue     1
-     iConfiguration          0
-     bmAttributes         0x80
-       (Bus Powered)
-     MaxPower              500mA
-     Interface Association:
-       bLength                 8
-       bDescriptorType        11
-       bFirstInterface         0
-       bInterfaceCount         2
-       bFunctionClass         14 Video
-       bFunctionSubClass       3 Video Interface Collection
-       bFunctionProtocol       0
-       iFunction               0
-     Interface Descriptor:
-       bLength                 9
-       bDescriptorType         4
-       bInterfaceNumber        0
-       bAlternateSetting       0
-       bNumEndpoints           1
-       bInterfaceClass        14 Video
-       bInterfaceSubClass      1 Video Control
-       bInterfaceProtocol      0
-       iInterface              0
-       VideoControl Interface Descriptor:
-         bLength                13
-         bDescriptorType        36
-         bDescriptorSubtype      1 (HEADER)
-         bcdUVC               1.00
-         wTotalLength       0x0126
-         dwClockFrequency       30.000000MHz
-         bInCollection           1
-         baInterfaceNr( 0)       1
-       VideoControl Interface Descriptor:
-         bLength                18
-         bDescriptorType        36
-         bDescriptorSubtype      2 (INPUT_TERMINAL)
-         bTerminalID             1
-         wTerminalType      0x0201 Camera Sensor
-         bAssocTerminal          0
-         iTerminal               0
-         wObjectiveFocalLengthMin      0
-         wObjectiveFocalLengthMax      0
-         wOcularFocalLength            0
-         bControlSize                  3
-         bmControls           0x00020a2e
-           Auto-Exposure Mode
-           Auto-Exposure Priority
-           Exposure Time (Absolute)
-           Focus (Absolute)
-           Zoom (Absolute)
-           PanTilt (Absolute)
-           Focus, Auto
-       VideoControl Interface Descriptor:
-         bLength                11
-         bDescriptorType        36
-         bDescriptorSubtype      5 (PROCESSING_UNIT)
-       Warning: Descriptor too short
-         bUnitID                 3
-         bSourceID               1
-         wMaxMultiplier      16384
-         bControlSize            2
-         bmControls     0x0000175b
-           Brightness
-           Contrast
-           Saturation
-           Sharpness
-           White Balance Temperature
-           Backlight Compensation
-           Gain
-           Power Line Frequency
-           White Balance Temperature, Auto
-         iProcessing             0
-         bmVideoStandards     0x1b
-           None
-           NTSC - 525/60
-           SECAM - 625/50
-           NTSC - 625/50
-       VideoControl Interface Descriptor:
-         bLength                27
-         bDescriptorType        36
-         bDescriptorSubtype      6 (EXTENSION_UNIT)
-         bUnitID                 2
-         guidExtensionCode         {2c49d16a-32b8-4485-3ea8-643a152362f2}
-         bNumControls            6
-         bNrInPins               1
-         baSourceID( 0)          6
-         bControlSize            2
-         bmControls( 0)       0x3f
-         bmControls( 1)       0x00
-         iExtension              0
-       VideoControl Interface Descriptor:
-         bLength                27
-         bDescriptorType        36
-         bDescriptorSubtype      6 (EXTENSION_UNIT)
-         bUnitID                 6
-         guidExtensionCode         {23e49ed0-1178-4f31-ae52-d2fb8a8d3b48}
-         bNumControls           10
-         bNrInPins               1
-         baSourceID( 0)          3
-         bControlSize            2
-         bmControls( 0)       0xff
-         bmControls( 1)       0x6f
-         iExtension              0
-       VideoControl Interface Descriptor:
-         bLength                27
-         bDescriptorType        36
-         bDescriptorSubtype      6 (EXTENSION_UNIT)
-         bUnitID                 8
-         guidExtensionCode         {69678ee4-410f-40db-a850-7420d7d8240e}
-         bNumControls           14
-         bNrInPins               1
-         baSourceID( 0)          3
-         bControlSize            2
-         bmControls( 0)       0xfb
-         bmControls( 1)       0x3f
-         iExtension              0
-       VideoControl Interface Descriptor:
-         bLength                28
-         bDescriptorType        36
-         bDescriptorSubtype      6 (EXTENSION_UNIT)
-         bUnitID                 9
-         guidExtensionCode         {1f5d4ca9-de11-4487-840d-50933c8ec8d1}
-         bNumControls           19
-         bNrInPins               1
-         baSourceID( 0)          3
-         bControlSize            3
-         bmControls( 0)       0xf3
-         bmControls( 1)       0xff
-         bmControls( 2)       0xff
-         iExtension              0
-       VideoControl Interface Descriptor:
-         bLength                27
-         bDescriptorType        36
-         bDescriptorSubtype      6 (EXTENSION_UNIT)
-         bUnitID                10
-         guidExtensionCode         {49e40215-f434-47fe-b158-0e885023e51b}
-         bNumControls           13
-         bNrInPins               1
-         baSourceID( 0)          3
-         bControlSize            2
-         bmControls( 0)       0xba
-         bmControls( 1)       0x1f
-         iExtension              0
-       VideoControl Interface Descriptor:
-         bLength                28
-         bDescriptorType        36
-         bDescriptorSubtype      6 (EXTENSION_UNIT)
-         bUnitID                11
-         guidExtensionCode         {ffe52d21-8030-4e2c-82d9-f587d00540bd}
-         bNumControls            8
-         bNrInPins               1
-         baSourceID( 0)          3
-         bControlSize            3
-         bmControls( 0)       0x24
-         bmControls( 1)       0xc9
-         bmControls( 2)       0x81
-         iExtension              0
-       VideoControl Interface Descriptor:
-         bLength                27
-         bDescriptorType        36
-         bDescriptorSubtype      6 (EXTENSION_UNIT)
-         bUnitID                20
-         guidExtensionCode         {a8bd5df2-1a98-474e-8dd0-d92672d194fa}
-         bNumControls            2
-         bNrInPins               1
-         baSourceID( 0)          3
-         bControlSize            2
-         bmControls( 0)       0x00
-         bmControls( 1)       0x80
-         iExtension              0
-       VideoControl Interface Descriptor:
-         bLength                26
-         bDescriptorType        36
-         bDescriptorSubtype      6 (EXTENSION_UNIT)
-         bUnitID                21
-         guidExtensionCode         {5a6d654c-7e35-4d4e-810d-069d15e0f79b}
-         bNumControls            2
-         bNrInPins               1
-         baSourceID( 0)          3
-         bControlSize            1
-         bmControls( 0)       0x03
-         iExtension              0
-       VideoControl Interface Descriptor:
-         bLength                26
-         bDescriptorType        36
-         bDescriptorSubtype      6 (EXTENSION_UNIT)
-         bUnitID                22
-         guidExtensionCode         {29144c1f-658d-4f47-a40f-0ed339428bf0}
-         bNumControls            1
-         bNrInPins               1
-         baSourceID( 0)          3
-         bControlSize            1
-         bmControls( 0)       0x01
-         iExtension              0
-       VideoControl Interface Descriptor:
-         bLength                 9
-         bDescriptorType        36
-         bDescriptorSubtype      3 (OUTPUT_TERMINAL)
-         bTerminalID             4
-         wTerminalType      0x0101 USB Streaming
-         bAssocTerminal          0
-         bSourceID               3
-         iTerminal               0
-       Endpoint Descriptor:
-         bLength                 7
-         bDescriptorType         5
-         bEndpointAddress     0x86  EP 6 IN
-         bmAttributes            3
-           Transfer Type            Interrupt
-           Synch Type               None
-           Usage Type               Data
-         wMaxPacketSize     0x0040  1x 64 bytes
-         bInterval               8
-         VideoControl Endpoint Descriptor:
-           bLength                 5
-           bDescriptorType        37
-           bDescriptorSubtype      3 (EP_INTERRUPT)
-           wMaxTransferSize       64
-     Interface Descriptor:
-       bLength                 9
-       bDescriptorType         4
-       bInterfaceNumber        1
-       bAlternateSetting       0
-       bNumEndpoints           0
-       bInterfaceClass        14 Video
-       bInterfaceSubClass      2 Video Streaming
-       bInterfaceProtocol      0
-       iInterface              0
-       VideoStreaming Interface Descriptor:
-         bLength                            15
-         bDescriptorType                    36
-         bDescriptorSubtype                  1 (INPUT_HEADER)
-         bNumFormats                         2
-         wTotalLength                   0x0733
-         bEndpointAddress                 0x81  EP 1 IN
-         bmInfo                              0
-         bTerminalLink                       4
-         bStillCaptureMethod                 0
-         bTriggerSupport                     0
-         bTriggerUsage                       0
-         bControlSize                        1
-         bmaControls( 0)                     0
-         bmaControls( 1)                     4
-       VideoStreaming Interface Descriptor:
-         bLength                            27
-         bDescriptorType                    36
-         bDescriptorSubtype                  4 (FORMAT_UNCOMPRESSED)
-         bFormatIndex                        1
-         bNumFrameDescriptors               18
-         guidFormat                            {32595559-0000-0010-8000-00aa00389b71}
-         bBitsPerPixel                      16
-         bDefaultFrameIndex                  1
-         bAspectRatioX                       0
-         bAspectRatioY                       0
-         bmInterlaceFlags                 0x00
-           Interlaced stream or variable: No
-           Fields per frame: 2 fields
-           Field 1 first: No
-           Field pattern: Field 1 only
-         bCopyProtect                        0
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
-         bFrameIndex                         1
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            640
-         wHeight                           480
-         dwMinBitRate                 24576000
-         dwMaxBitRate                147456000
-         dwMaxVideoFrameBufferSize      614400
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
-         bFrameIndex                         2
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            160
-         wHeight                            90
-         dwMinBitRate                  1152000
-         dwMaxBitRate                  6912000
-         dwMaxVideoFrameBufferSize       28800
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
-         bFrameIndex                         3
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            160
-         wHeight                           120
-         dwMinBitRate                  1536000
-         dwMaxBitRate                  9216000
-         dwMaxVideoFrameBufferSize       38400
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
-         bFrameIndex                         4
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            176
-         wHeight                           144
-         dwMinBitRate                  2027520
-         dwMaxBitRate                 12165120
-         dwMaxVideoFrameBufferSize       50688
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
-         bFrameIndex                         5
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            320
-         wHeight                           180
-         dwMinBitRate                  4608000
-         dwMaxBitRate                 27648000
-         dwMaxVideoFrameBufferSize      115200
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
-         bFrameIndex                         6
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            320
-         wHeight                           240
-         dwMinBitRate                  6144000
-         dwMaxBitRate                 36864000
-         dwMaxVideoFrameBufferSize      153600
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
-         bFrameIndex                         7
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            352
-         wHeight                           288
-         dwMinBitRate                  8110080
-         dwMaxBitRate                 48660480
-         dwMaxVideoFrameBufferSize      202752
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
-         bFrameIndex                         8
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            432
-         wHeight                           240
-         dwMinBitRate                  8294400
-         dwMaxBitRate                 49766400
-         dwMaxVideoFrameBufferSize      207360
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
-         bFrameIndex                         9
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            640
-         wHeight                           360
-         dwMinBitRate                 18432000
-         dwMaxBitRate                110592000
-         dwMaxVideoFrameBufferSize      460800
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
-         bFrameIndex                        10
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            800
-         wHeight                           448
-         dwMinBitRate                 28672000
-         dwMaxBitRate                172032000
-         dwMaxVideoFrameBufferSize      716800
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            50
-         bDescriptorType                    36
-         bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
-         bFrameIndex                        11
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            800
-         wHeight                           600
-         dwMinBitRate                 38400000
-         dwMaxBitRate                184320000
-         dwMaxVideoFrameBufferSize      960000
-         dwDefaultFrameInterval         416666
-         bFrameIntervalType                  6
-         dwFrameInterval( 0)            416666
-         dwFrameInterval( 1)            500000
-         dwFrameInterval( 2)            666666
-         dwFrameInterval( 3)           1000000
-         dwFrameInterval( 4)           1333333
-         dwFrameInterval( 5)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            50
-         bDescriptorType                    36
-         bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
-         bFrameIndex                        12
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            864
-         wHeight                           480
-         dwMinBitRate                 33177600
-         dwMaxBitRate                159252480
-         dwMaxVideoFrameBufferSize      829440
-         dwDefaultFrameInterval         416666
-         bFrameIntervalType                  6
-         dwFrameInterval( 0)            416666
-         dwFrameInterval( 1)            500000
-         dwFrameInterval( 2)            666666
-         dwFrameInterval( 3)           1000000
-         dwFrameInterval( 4)           1333333
-         dwFrameInterval( 5)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            42
-         bDescriptorType                    36
-         bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
-         bFrameIndex                        13
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            960
-         wHeight                           720
-         dwMinBitRate                 55296000
-         dwMaxBitRate                165888000
-         dwMaxVideoFrameBufferSize     1382400
-         dwDefaultFrameInterval         666666
-         bFrameIntervalType                  4
-         dwFrameInterval( 0)            666666
-         dwFrameInterval( 1)           1000000
-         dwFrameInterval( 2)           1333333
-         dwFrameInterval( 3)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            42
-         bDescriptorType                    36
-         bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
-         bFrameIndex                        14
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                           1024
-         wHeight                           576
-         dwMinBitRate                 47185920
-         dwMaxBitRate                141557760
-         dwMaxVideoFrameBufferSize     1179648
-         dwDefaultFrameInterval         666666
-         bFrameIntervalType                  4
-         dwFrameInterval( 0)            666666
-         dwFrameInterval( 1)           1000000
-         dwFrameInterval( 2)           1333333
-         dwFrameInterval( 3)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            38
-         bDescriptorType                    36
-         bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
-         bFrameIndex                        15
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                           1280
-         wHeight                           720
-         dwMinBitRate                 73728000
-         dwMaxBitRate                147456000
-         dwMaxVideoFrameBufferSize     1843200
-         dwDefaultFrameInterval        1000000
-         bFrameIntervalType                  3
-         dwFrameInterval( 0)           1000000
-         dwFrameInterval( 1)           1333333
-         dwFrameInterval( 2)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            34
-         bDescriptorType                    36
-         bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
-         bFrameIndex                        16
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                           1600
-         wHeight                           896
-         dwMinBitRate                114688000
-         dwMaxBitRate                172032000
-         dwMaxVideoFrameBufferSize     2867200
-         dwDefaultFrameInterval        1333333
-         bFrameIntervalType                  2
-         dwFrameInterval( 0)           1333333
-         dwFrameInterval( 1)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            30
-         bDescriptorType                    36
-         bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
-         bFrameIndex                        17
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                           1920
-         wHeight                          1080
-         dwMinBitRate                165888000
-         dwMaxBitRate                165888000
-         dwMaxVideoFrameBufferSize     4147200
-         dwDefaultFrameInterval        2000000
-         bFrameIntervalType                  1
-         dwFrameInterval( 0)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            30
-         bDescriptorType                    36
-         bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
-         bFrameIndex                        18
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                           2560
-         wHeight                          1440
-         dwMinBitRate                294912000
-         dwMaxBitRate                294912000
-         dwMaxVideoFrameBufferSize     7372800
-         dwDefaultFrameInterval        4999998
-         bFrameIntervalType                  1
-         dwFrameInterval( 0)           4999998
-       VideoStreaming Interface Descriptor:
-         bLength                             6
-         bDescriptorType                    36
-         bDescriptorSubtype                 13 (COLORFORMAT)
-         bColorPrimaries                     1 (BT.709,sRGB)
-         bTransferCharacteristics            1 (BT.709)
-         bMatrixCoefficients                 4 (SMPTE 170M (BT.601))
-       VideoStreaming Interface Descriptor:
-         bLength                            11
-         bDescriptorType                    36
-         bDescriptorSubtype                  6 (FORMAT_MJPEG)
-         bFormatIndex                        2
-         bNumFrameDescriptors               17
-         bFlags                              1
-           Fixed-size samples: Yes
-         bDefaultFrameIndex                  1
-         bAspectRatioX                       0
-         bAspectRatioY                       0
-         bmInterlaceFlags                 0x00
-           Interlaced stream or variable: No
-           Fields per frame: 1 fields
-           Field 1 first: No
-           Field pattern: Field 1 only
-         bCopyProtect                        0
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  7 (FRAME_MJPEG)
-         bFrameIndex                         1
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            640
-         wHeight                           480
-         dwMinBitRate                 24576000
-         dwMaxBitRate                147456000
-         dwMaxVideoFrameBufferSize      614400
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  7 (FRAME_MJPEG)
-         bFrameIndex                         2
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            160
-         wHeight                            90
-         dwMinBitRate                  1152000
-         dwMaxBitRate                  6912000
-         dwMaxVideoFrameBufferSize       28800
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  7 (FRAME_MJPEG)
-         bFrameIndex                         3
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            160
-         wHeight                           120
-         dwMinBitRate                  1536000
-         dwMaxBitRate                  9216000
-         dwMaxVideoFrameBufferSize       38400
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  7 (FRAME_MJPEG)
-         bFrameIndex                         4
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            176
-         wHeight                           144
-         dwMinBitRate                  2027520
-         dwMaxBitRate                 12165120
-         dwMaxVideoFrameBufferSize       50688
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  7 (FRAME_MJPEG)
-         bFrameIndex                         5
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            320
-         wHeight                           180
-         dwMinBitRate                  4608000
-         dwMaxBitRate                 27648000
-         dwMaxVideoFrameBufferSize      115200
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  7 (FRAME_MJPEG)
-         bFrameIndex                         6
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            320
-         wHeight                           240
-         dwMinBitRate                  6144000
-         dwMaxBitRate                 36864000
-         dwMaxVideoFrameBufferSize      153600
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  7 (FRAME_MJPEG)
-         bFrameIndex                         7
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            352
-         wHeight                           288
-         dwMinBitRate                  8110080
-         dwMaxBitRate                 48660480
-         dwMaxVideoFrameBufferSize      202752
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  7 (FRAME_MJPEG)
-         bFrameIndex                         8
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            432
-         wHeight                           240
-         dwMinBitRate                  8294400
-         dwMaxBitRate                 49766400
-         dwMaxVideoFrameBufferSize      207360
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  7 (FRAME_MJPEG)
-         bFrameIndex                         9
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            640
-         wHeight                           360
-         dwMinBitRate                 18432000
-         dwMaxBitRate                110592000
-         dwMaxVideoFrameBufferSize      460800
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  7 (FRAME_MJPEG)
-         bFrameIndex                        10
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            800
-         wHeight                           448
-         dwMinBitRate                 28672000
-         dwMaxBitRate                172032000
-         dwMaxVideoFrameBufferSize      716800
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  7 (FRAME_MJPEG)
-         bFrameIndex                        11
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            800
-         wHeight                           600
-         dwMinBitRate                 38400000
-         dwMaxBitRate                230400000
-         dwMaxVideoFrameBufferSize      960000
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  7 (FRAME_MJPEG)
-         bFrameIndex                        12
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            864
-         wHeight                           480
-         dwMinBitRate                 33177600
-         dwMaxBitRate                199065600
-         dwMaxVideoFrameBufferSize      829440
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  7 (FRAME_MJPEG)
-         bFrameIndex                        13
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                            960
-         wHeight                           720
-         dwMinBitRate                 55296000
-         dwMaxBitRate                331776000
-         dwMaxVideoFrameBufferSize     1382400
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  7 (FRAME_MJPEG)
-         bFrameIndex                        14
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                           1024
-         wHeight                           576
-         dwMinBitRate                 47185920
-         dwMaxBitRate                283115520
-         dwMaxVideoFrameBufferSize     1179648
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            58
-         bDescriptorType                    36
-         bDescriptorSubtype                  7 (FRAME_MJPEG)
-         bFrameIndex                        15
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                           1280
-         wHeight                           720
-         dwMinBitRate                 73728000
-         dwMaxBitRate                884736000
-         dwMaxVideoFrameBufferSize     1843200
-         dwDefaultFrameInterval         166666
-         bFrameIntervalType                  8
-         dwFrameInterval( 0)            166666
-         dwFrameInterval( 1)            333333
-         dwFrameInterval( 2)            416666
-         dwFrameInterval( 3)            500000
-         dwFrameInterval( 4)            666666
-         dwFrameInterval( 5)           1000000
-         dwFrameInterval( 6)           1333333
-         dwFrameInterval( 7)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  7 (FRAME_MJPEG)
-         bFrameIndex                        16
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                           1600
-         wHeight                           896
-         dwMinBitRate                114688000
-         dwMaxBitRate                688128000
-         dwMaxVideoFrameBufferSize     2867200
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                            54
-         bDescriptorType                    36
-         bDescriptorSubtype                  7 (FRAME_MJPEG)
-         bFrameIndex                        17
-         bmCapabilities                   0x00
-           Still image unsupported
-         wWidth                           1920
-         wHeight                          1080
-         dwMinBitRate                165888000
-         dwMaxBitRate                995328000
-         dwMaxVideoFrameBufferSize     4147200
-         dwDefaultFrameInterval         333333
-         bFrameIntervalType                  7
-         dwFrameInterval( 0)            333333
-         dwFrameInterval( 1)            416666
-         dwFrameInterval( 2)            500000
-         dwFrameInterval( 3)            666666
-         dwFrameInterval( 4)           1000000
-         dwFrameInterval( 5)           1333333
-         dwFrameInterval( 6)           2000000
-       VideoStreaming Interface Descriptor:
-         bLength                             6
-         bDescriptorType                    36
-         bDescriptorSubtype                 13 (COLORFORMAT)
-         bColorPrimaries                     1 (BT.709,sRGB)
-         bTransferCharacteristics            1 (BT.709)
-         bMatrixCoefficients                 4 (SMPTE 170M (BT.601))
-     Interface Descriptor:
-       bLength                 9
-       bDescriptorType         4
-       bInterfaceNumber        1
-       bAlternateSetting       1
-       bNumEndpoints           1
-       bInterfaceClass        14 Video
-       bInterfaceSubClass      2 Video Streaming
-       bInterfaceProtocol      0
-       iInterface              0
-       Endpoint Descriptor:
-         bLength                 7
-         bDescriptorType         5
-         bEndpointAddress     0x81  EP 1 IN
-         bmAttributes            5
-           Transfer Type            Isochronous
-           Synch Type               Asynchronous
-           Usage Type               Data
-         wMaxPacketSize     0x00c0  1x 192 bytes
-         bInterval               1
-     Interface Descriptor:
-       bLength                 9
-       bDescriptorType         4
-       bInterfaceNumber        1
-       bAlternateSetting       2
-       bNumEndpoints           1
-       bInterfaceClass        14 Video
-       bInterfaceSubClass      2 Video Streaming
-       bInterfaceProtocol      0
-       iInterface              0
-       Endpoint Descriptor:
-         bLength                 7
-         bDescriptorType         5
-         bEndpointAddress     0x81  EP 1 IN
-         bmAttributes            5
-           Transfer Type            Isochronous
-           Synch Type               Asynchronous
-           Usage Type               Data
-         wMaxPacketSize     0x0180  1x 384 bytes
-         bInterval               1
-     Interface Descriptor:
-       bLength                 9
-       bDescriptorType         4
-       bInterfaceNumber        1
-       bAlternateSetting       3
-       bNumEndpoints           1
-       bInterfaceClass        14 Video
-       bInterfaceSubClass      2 Video Streaming
-       bInterfaceProtocol      0
-       iInterface              0
-       Endpoint Descriptor:
-         bLength                 7
-         bDescriptorType         5
-         bEndpointAddress     0x81  EP 1 IN
-         bmAttributes            5
-           Transfer Type            Isochronous
-           Synch Type               Asynchronous
-           Usage Type               Data
-         wMaxPacketSize     0x0200  1x 512 bytes
-         bInterval               1
-     Interface Descriptor:
-       bLength                 9
-       bDescriptorType         4
-       bInterfaceNumber        1
-       bAlternateSetting       4
-       bNumEndpoints           1
-       bInterfaceClass        14 Video
-       bInterfaceSubClass      2 Video Streaming
-       bInterfaceProtocol      0
-       iInterface              0
-       Endpoint Descriptor:
-         bLength                 7
-         bDescriptorType         5
-         bEndpointAddress     0x81  EP 1 IN
-         bmAttributes            5
-           Transfer Type            Isochronous
-           Synch Type               Asynchronous
-           Usage Type               Data
-         wMaxPacketSize     0x0280  1x 640 bytes
-         bInterval               1
-     Interface Descriptor:
-       bLength                 9
-       bDescriptorType         4
-       bInterfaceNumber        1
-       bAlternateSetting       5
-       bNumEndpoints           1
-       bInterfaceClass        14 Video
-       bInterfaceSubClass      2 Video Streaming
-       bInterfaceProtocol      0
-       iInterface              0
-       Endpoint Descriptor:
-         bLength                 7
-         bDescriptorType         5
-         bEndpointAddress     0x81  EP 1 IN
-         bmAttributes            5
-           Transfer Type            Isochronous
-           Synch Type               Asynchronous
-           Usage Type               Data
-         wMaxPacketSize     0x0320  1x 800 bytes
-         bInterval               1
-     Interface Descriptor:
-       bLength                 9
-       bDescriptorType         4
-       bInterfaceNumber        1
-       bAlternateSetting       6
-       bNumEndpoints           1
-       bInterfaceClass        14 Video
-       bInterfaceSubClass      2 Video Streaming
-       bInterfaceProtocol      0
-       iInterface              0
-       Endpoint Descriptor:
-         bLength                 7
-         bDescriptorType         5
-         bEndpointAddress     0x81  EP 1 IN
-         bmAttributes            5
-           Transfer Type            Isochronous
-           Synch Type               Asynchronous
-           Usage Type               Data
-         wMaxPacketSize     0x03b0  1x 944 bytes
-         bInterval               1
-     Interface Descriptor:
-       bLength                 9
-       bDescriptorType         4
-       bInterfaceNumber        1
-       bAlternateSetting       7
-       bNumEndpoints           1
-       bInterfaceClass        14 Video
-       bInterfaceSubClass      2 Video Streaming
-       bInterfaceProtocol      0
-       iInterface              0
-       Endpoint Descriptor:
-         bLength                 7
-         bDescriptorType         5
-         bEndpointAddress     0x81  EP 1 IN
-         bmAttributes            5
-           Transfer Type            Isochronous
-           Synch Type               Asynchronous
-           Usage Type               Data
-         wMaxPacketSize     0x0a80  2x 640 bytes
-         bInterval               1
-     Interface Descriptor:
-       bLength                 9
-       bDescriptorType         4
-       bInterfaceNumber        1
-       bAlternateSetting       8
-       bNumEndpoints           1
-       bInterfaceClass        14 Video
-       bInterfaceSubClass      2 Video Streaming
-       bInterfaceProtocol      0
-       iInterface              0
-       Endpoint Descriptor:
-         bLength                 7
-         bDescriptorType         5
-         bEndpointAddress     0x81  EP 1 IN
-         bmAttributes            5
-           Transfer Type            Isochronous
-           Synch Type               Asynchronous
-           Usage Type               Data
-         wMaxPacketSize     0x0b20  2x 800 bytes
-         bInterval               1
-     Interface Descriptor:
-       bLength                 9
-       bDescriptorType         4
-       bInterfaceNumber        1
-       bAlternateSetting       9
-       bNumEndpoints           1
-       bInterfaceClass        14 Video
-       bInterfaceSubClass      2 Video Streaming
-       bInterfaceProtocol      0
-       iInterface              0
-       Endpoint Descriptor:
-         bLength                 7
-         bDescriptorType         5
-         bEndpointAddress     0x81  EP 1 IN
-         bmAttributes            5
-           Transfer Type            Isochronous
-           Synch Type               Asynchronous
-           Usage Type               Data
-         wMaxPacketSize     0x0be0  2x 992 bytes
-         bInterval               1
-     Interface Descriptor:
-       bLength                 9
-       bDescriptorType         4
-       bInterfaceNumber        1
-       bAlternateSetting      10
-       bNumEndpoints           1
-       bInterfaceClass        14 Video
-       bInterfaceSubClass      2 Video Streaming
-       bInterfaceProtocol      0
-       iInterface              0
-       Endpoint Descriptor:
-         bLength                 7
-         bDescriptorType         5
-         bEndpointAddress     0x81  EP 1 IN
-         bmAttributes            5
-           Transfer Type            Isochronous
-           Synch Type               Asynchronous
-           Usage Type               Data
-         wMaxPacketSize     0x1380  3x 896 bytes
-         bInterval               1
-     Interface Descriptor:
-       bLength                 9
-       bDescriptorType         4
-       bInterfaceNumber        1
-       bAlternateSetting      11
-       bNumEndpoints           1
-       bInterfaceClass        14 Video
-       bInterfaceSubClass      2 Video Streaming
-       bInterfaceProtocol      0
-       iInterface              0
-       Endpoint Descriptor:
-         bLength                 7
-         bDescriptorType         5
-         bEndpointAddress     0x81  EP 1 IN
-         bmAttributes            5
-           Transfer Type            Isochronous
-           Synch Type               Asynchronous
-           Usage Type               Data
-         wMaxPacketSize     0x1400  3x 1024 bytes
-         bInterval               1
-     Interface Association:
-       bLength                 8
-       bDescriptorType        11
-       bFirstInterface         2
-       bInterfaceCount         2
-       bFunctionClass          1 Audio
-       bFunctionSubClass       2 Streaming
-       bFunctionProtocol       0
-       iFunction               0
-     Interface Descriptor:
-       bLength                 9
-       bDescriptorType         4
-       bInterfaceNumber        2
-       bAlternateSetting       0
-       bNumEndpoints           0
-       bInterfaceClass         1 Audio
-       bInterfaceSubClass      1 Control Device
-       bInterfaceProtocol      0
-       iInterface              0
-       AudioControl Interface Descriptor:
-         bLength                 9
-         bDescriptorType        36
-         bDescriptorSubtype      1 (HEADER)
-         bcdADC               1.00
-         wTotalLength       0x0026
-         bInCollection           1
-         baInterfaceNr(0)        3
-       AudioControl Interface Descriptor:
-         bLength                12
-         bDescriptorType        36
-         bDescriptorSubtype      2 (INPUT_TERMINAL)
-         bTerminalID             1
-         wTerminalType      0x0403 Speakerphone, no echo reduction
-         bAssocTerminal          0
-         bNrChannels             1
-         wChannelConfig     0x0003
-           Left Front (L)
-           Right Front (R)
-         iChannelNames           0
-         iTerminal               0
-       AudioControl Interface Descriptor:
-         bLength                 9
-         bDescriptorType        36
-         bDescriptorSubtype      3 (OUTPUT_TERMINAL)
-         bTerminalID             3
-         wTerminalType      0x0101 USB Streaming
-         bAssocTerminal          0
-         bSourceID               5
-         iTerminal               0
-       AudioControl Interface Descriptor:
-         bLength                 8
-         bDescriptorType        36
-         bDescriptorSubtype      6 (FEATURE_UNIT)
-         bUnitID                 5
-         bSourceID               1
-         bControlSize            1
-         bmaControls(0)       0x03
-           Mute Control
-           Volume Control
-         iFeature                0
-     Interface Descriptor:
-       bLength                 9
-       bDescriptorType         4
-       bInterfaceNumber        3
-       bAlternateSetting       0
-       bNumEndpoints           0
-       bInterfaceClass         1 Audio
-       bInterfaceSubClass      2 Streaming
-       bInterfaceProtocol      0
-       iInterface              0
-     Interface Descriptor:
-       bLength                 9
-       bDescriptorType         4
-       bInterfaceNumber        3
-       bAlternateSetting       1
-       bNumEndpoints           1
-       bInterfaceClass         1 Audio
-       bInterfaceSubClass      2 Streaming
-       bInterfaceProtocol      0
-       iInterface              0
-       AudioStreaming Interface Descriptor:
-         bLength                 7
-         bDescriptorType        36
-         bDescriptorSubtype      1 (AS_GENERAL)
-         bTerminalLink           3
-         bDelay                  1 frames
-         wFormatTag         0x0001 PCM
-       AudioStreaming Interface Descriptor:
-         bLength                11
-         bDescriptorType        36
-         bDescriptorSubtype      2 (FORMAT_TYPE)
-         bFormatType             1 (FORMAT_TYPE_I)
-         bNrChannels             2
-         bSubframeSize           2
-         bBitResolution         16
-         bSamFreqType            1 Discrete
-         tSamFreq[ 0]        16000
-       Endpoint Descriptor:
-         bLength                 9
-         bDescriptorType         5
-         bEndpointAddress     0x83  EP 3 IN
-         bmAttributes            5
-           Transfer Type            Isochronous
-           Synch Type               Asynchronous
-           Usage Type               Data
-         wMaxPacketSize     0x0044  1x 68 bytes
-         bInterval               4
-         bRefresh                0
-         bSynchAddress           0
-         AudioStreaming Endpoint Descriptor:
-           bLength                 7
-           bDescriptorType        37
-           bDescriptorSubtype      1 (EP_GENERAL)
-           bmAttributes         0x01
-             Sampling Frequency
-           bLockDelayUnits         0 Undefined
-           wLockDelay         0x0000
-     Interface Descriptor:
-       bLength                 9
-       bDescriptorType         4
-       bInterfaceNumber        3
-       bAlternateSetting       2
-       bNumEndpoints           1
-       bInterfaceClass         1 Audio
-       bInterfaceSubClass      2 Streaming
-       bInterfaceProtocol      0
-       iInterface              0
-       AudioStreaming Interface Descriptor:
-         bLength                 7
-         bDescriptorType        36
-         bDescriptorSubtype      1 (AS_GENERAL)
-         bTerminalLink           3
-         bDelay                  1 frames
-         wFormatTag         0x0001 PCM
-       AudioStreaming Interface Descriptor:
-         bLength                11
-         bDescriptorType        36
-         bDescriptorSubtype      2 (FORMAT_TYPE)
-         bFormatType             1 (FORMAT_TYPE_I)
-         bNrChannels             2
-         bSubframeSize           2
-         bBitResolution         16
-         bSamFreqType            1 Discrete
-         tSamFreq[ 0]        32000
-       Endpoint Descriptor:
-         bLength                 9
-         bDescriptorType         5
-         bEndpointAddress     0x83  EP 3 IN
-         bmAttributes            5
-           Transfer Type            Isochronous
-           Synch Type               Asynchronous
-           Usage Type               Data
-         wMaxPacketSize     0x0084  1x 132 bytes
-         bInterval               4
-         bRefresh                0
-         bSynchAddress           0
-         AudioStreaming Endpoint Descriptor:
-           bLength                 7
-           bDescriptorType        37
-           bDescriptorSubtype      1 (EP_GENERAL)
-           bmAttributes         0x01
-             Sampling Frequency
-           bLockDelayUnits         0 Undefined
-           wLockDelay         0x0000
-     Interface Descriptor:
-       bLength                 9
-       bDescriptorType         4
-       bInterfaceNumber        3
-       bAlternateSetting       3
-       bNumEndpoints           1
-       bInterfaceClass         1 Audio
-       bInterfaceSubClass      2 Streaming
-       bInterfaceProtocol      0
-       iInterface              0
-       AudioStreaming Interface Descriptor:
-         bLength                 7
-         bDescriptorType        36
-         bDescriptorSubtype      1 (AS_GENERAL)
-         bTerminalLink           3
-         bDelay                  1 frames
-         wFormatTag         0x0001 PCM
-       AudioStreaming Interface Descriptor:
-         bLength                11
-         bDescriptorType        36
-         bDescriptorSubtype      2 (FORMAT_TYPE)
-         bFormatType             1 (FORMAT_TYPE_I)
-         bNrChannels             2
-         bSubframeSize           2
-         bBitResolution         16
-         bSamFreqType            1 Discrete
-         tSamFreq[ 0]        48000
-       Endpoint Descriptor:
-         bLength                 9
-         bDescriptorType         5
-         bEndpointAddress     0x83  EP 3 IN
-         bmAttributes            5
-           Transfer Type            Isochronous
-           Synch Type               Asynchronous
-           Usage Type               Data
-         wMaxPacketSize     0x00c4  1x 196 bytes
-         bInterval               4
-         bRefresh                0
-         bSynchAddress           0
-         AudioStreaming Endpoint Descriptor:
-           bLength                 7
-           bDescriptorType        37
-           bDescriptorSubtype      1 (EP_GENERAL)
-           bmAttributes         0x01
-             Sampling Frequency
-           bLockDelayUnits         0 Undefined
-           wLockDelay         0x0000
-     Interface Descriptor:
-       bLength                 9
-       bDescriptorType         4
-       bInterfaceNumber        4
-       bAlternateSetting       0
-       bNumEndpoints           1
-       bInterfaceClass         3 Human Interface Device
-       bInterfaceSubClass      0 [unknown]
-       bInterfaceProtocol      0
-       iInterface              0
-         HID Device Descriptor:
-           bLength                 9
-           bDescriptorType        33
-           bcdHID               1.11
-           bCountryCode            0 Not supported
-           bNumDescriptors         1
-           bDescriptorType        34 Report
-           wDescriptorLength     246
-           Report Descriptors:
-             ** UNAVAILABLE **
-       Endpoint Descriptor:
-         bLength                 7
-         bDescriptorType         5
-         bEndpointAddress     0x84  EP 4 IN
-         bmAttributes            3
-           Transfer Type            Interrupt
-           Synch Type               None
-           Usage Type               Data
-         wMaxPacketSize     0x0020  1x 32 bytes
-         bInterval               2
-     Interface Descriptor:
-       bLength                 9
-       bDescriptorType         4
-       bInterfaceNumber        5
-       bAlternateSetting       0
-       bNumEndpoints           1
-       bInterfaceClass       255 Vendor Specific Class
-       bInterfaceSubClass    255 Vendor Specific Subclass
-       bInterfaceProtocol      0
-       iInterface              0
-       Endpoint Descriptor:
-         bLength                 7
-         bDescriptorType         5
-         bEndpointAddress     0x82  EP 2 IN
-         bmAttributes            2
-           Transfer Type            Bulk
-           Synch Type               None
-           Usage Type               Data
-         wMaxPacketSize     0x0200  1x 512 bytes
-         bInterval               0
- Binary Object Store Descriptor:
-   bLength                 5
-   bDescriptorType        15
-   wTotalLength       0x0016
-   bNumDeviceCaps          2
-   USB 2.0 Extension Device Capability:
-     bLength                 7
-     bDescriptorType        16
-     bDevCapabilityType      2
-     bmAttributes   0x00000006
-       BESL Link Power Management (LPM) Supported
-   SuperSpeed USB Device Capability:
-     bLength                10
-     bDescriptorType        16
-     bDevCapabilityType      3
-     bmAttributes         0x00
-     wSpeedsSupported   0x000e
-       Device can operate at Full Speed (12Mbps)
-       Device can operate at High Speed (480Mbps)
-       Device can operate at SuperSpeed (5Gbps)
-     bFunctionalitySupport   2
-       Lowest fully-functional device speed is High Speed (480Mbps)
-     bU1DevExitLat          10 micro seconds
-     bU2DevExitLat         256 micro seconds
- Device Status:     0x0000
-   (Bus Powered)
-
-Signed-off-by: Perry Joyce <perrygjoyce97@gmail.com>
+Reviewed-by: Jai Luthra <jai.luthra@ideasonboard.com>
+Reviewed-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
+Signed-off-by: David Heidelberg <david@ixit.cz>
 ---
-Changes in v2:
-- Rebased onto media-committers next, after the uvc_ids table was sorted
-  and converted to USB_DEVICE_AND_INTERFACE_INFO(); the entry now sits at
-  its sorted position.
-- Use the shared uvc_quirk_probe_def, like the other PROBE_DEF-only entries.
-- No functional change from v1.
+ drivers/media/i2c/imx355.c | 84 ++++++++++++++--------------------------------
+ 1 file changed, 25 insertions(+), 59 deletions(-)
 
-v1: https://lore.kernel.org/all/20261028220109.95107-1-perrygjoyce97@gmail.com/
+diff --git a/drivers/media/i2c/imx355.c b/drivers/media/i2c/imx355.c
+index 45e3002bd93ca..05a561636407c 100644
+--- a/drivers/media/i2c/imx355.c
++++ b/drivers/media/i2c/imx355.c
+@@ -14,89 +14,55 @@
+ #include <linux/unaligned.h>
+ 
+ #include <media/v4l2-cci.h>
+ #include <media/v4l2-ctrls.h>
+ #include <media/v4l2-device.h>
+ #include <media/v4l2-event.h>
+ #include <media/v4l2-fwnode.h>
+ 
+-#define IMX355_REG_MODE_SELECT		CCI_REG8(0x0100)
+-#define IMX355_MODE_STANDBY		0x00
+-#define IMX355_MODE_STREAMING		0x01
++#include "ccs/ccs-regs.h"
+ 
+-/* Chip ID */
+-#define IMX355_REG_CHIP_ID		CCI_REG16(0x0016)
+ #define IMX355_CHIP_ID			0x0355
+ 
+-#define IMX355_REG_LANE_SEL		CCI_REG8(0x0114)
+-
+ /* PLL registers that depend on the external clock frequency */
+-#define IMX355_REG_EXTCLK_FREQ		CCI_REG16(0x0136)
+ #define IMX355_REG_PLL_OP_PREDIV	CCI_REG8(0x030d)
+-#define IMX355_REG_PLL_OP_MUL		CCI_REG16(0x030e)
+ #define IMX355_REG_PLL_IVT_PCK_DIV	CCI_REG8(0x0301)
+ #define IMX355_REG_PLL_IVT_SYSCK_DIV	CCI_REG8(0x0303)
+ #define IMX355_PLL_OP_PREDIV		2
+ #define IMX355_PLL_IVT_PCK_DIV		5
+ 
+ /* V_TIMING internal */
+-#define IMX355_REG_FLL			CCI_REG16(0x0340)
+ #define IMX355_FLL_MAX			0xffff
+ #define IMX355_VBLANK_MIN		20
+ 
+-#define IMX355_REG_LLP			CCI_REG16(0x0342)
+ #define IMX355_LLP_MAX			0xffff
+ 
+-#define IMX355_REG_X_ADD_START		CCI_REG16(0x0344)
+-#define IMX355_REG_Y_ADD_START		CCI_REG16(0x0346)
+-#define IMX355_REG_X_ADD_END		CCI_REG16(0x0348)
+-#define IMX355_REG_Y_ADD_END		CCI_REG16(0x034a)
+-#define IMX355_REG_X_OUT_SIZE		CCI_REG16(0x034c)
+-#define IMX355_REG_Y_OUT_SIZE		CCI_REG16(0x034e)
+-
+ /* Exposure control */
+-#define IMX355_REG_EXPOSURE		CCI_REG16(0x0202)
+ #define IMX355_EXPOSURE_MIN		1
+ #define IMX355_EXPOSURE_STEP		1
+ #define IMX355_EXPOSURE_DEFAULT		0x0282
+ #define IMX355_EXPOSURE_OFFSET		10
+ 
+ /* Analog gain control */
+-#define IMX355_REG_ANALOG_GAIN		CCI_REG16(0x0204)
+ #define IMX355_ANA_GAIN_MIN		0
+ #define IMX355_ANA_GAIN_MAX		960
+ #define IMX355_ANA_GAIN_STEP		1
+ #define IMX355_ANA_GAIN_DEFAULT		0
+ 
+ /* Digital gain control */
+ #define IMX355_REG_DPGA_USE_GLOBAL_GAIN	CCI_REG8(0x3070)
+-#define IMX355_REG_DIG_GAIN_GLOBAL	CCI_REG16(0x020e)
+ #define IMX355_DGTL_GAIN_MIN		256
+ #define IMX355_DGTL_GAIN_MAX		4095
+ #define IMX355_DGTL_GAIN_STEP		1
+ #define IMX355_DGTL_GAIN_DEFAULT	256
+ 
+-/* Test Pattern Control */
+-#define IMX355_REG_TEST_PATTERN		CCI_REG16(0x0600)
+-#define IMX355_TEST_PATTERN_DISABLED		0
+-#define IMX355_TEST_PATTERN_SOLID_COLOR		1
+-#define IMX355_TEST_PATTERN_COLOR_BARS		2
+-#define IMX355_TEST_PATTERN_GRAY_COLOR_BARS	3
+-#define IMX355_TEST_PATTERN_PN9			4
+-
++/* Link rate register: 16-bit wide, unlike the CCS 32-bit one */
+ #define IMX355_REG_REQ_LINK_BIT_RATE	CCI_REG16(0x0820)
+ 
+-#define IMX355_REG_BINNING_MODE		CCI_REG8(0x0900)
+-#define IMX355_REG_BINNING_TYPE		CCI_REG8(0x0901)
+-#define IMX355_REG_BINNING_WEIGHTING	CCI_REG8(0x0902)
+-
+-/* Flip Control */
+-#define IMX355_REG_ORIENTATION		CCI_REG8(0x0101)
+-
+ #define IMX355_PIXEL_ARRAY_TOP		0
+ #define IMX355_PIXEL_ARRAY_LEFT		0
+ #define IMX355_PIXEL_ARRAY_WIDTH	3280
+ #define IMX355_PIXEL_ARRAY_HEIGHT	2464
+ 
+ struct imx355_reg_list {
+ 	u32 num_of_regs;
+ 	const struct cci_reg_sequence *regs;
+@@ -616,39 +582,39 @@ static int imx355_set_ctrl(struct v4l2_ctrl *ctrl)
+ 	 * when power is up for streaming
+ 	 */
+ 	if (!pm_runtime_get_if_in_use(imx355->dev))
+ 		return 0;
+ 
+ 	switch (ctrl->id) {
+ 	case V4L2_CID_ANALOGUE_GAIN:
+ 		/* Analog gain = 1024/(1024 - ctrl->val) times */
+-		ret = cci_write(imx355->regmap, IMX355_REG_ANALOG_GAIN,
++		ret = cci_write(imx355->regmap, CCS_R_ANALOG_GAIN_CODE_GLOBAL,
+ 				ctrl->val, NULL);
+ 		break;
+ 	case V4L2_CID_DIGITAL_GAIN:
+-		ret = cci_write(imx355->regmap, IMX355_REG_DIG_GAIN_GLOBAL,
++		ret = cci_write(imx355->regmap, CCS_R_DIGITAL_GAIN_GLOBAL,
+ 				ctrl->val, NULL);
+ 		break;
+ 	case V4L2_CID_EXPOSURE:
+-		ret = cci_write(imx355->regmap, IMX355_REG_EXPOSURE,
++		ret = cci_write(imx355->regmap, CCS_R_COARSE_INTEGRATION_TIME,
+ 				ctrl->val, NULL);
+ 		break;
+ 	case V4L2_CID_VBLANK:
+ 		/* Update FLL that meets expected vertical blanking */
+-		ret = cci_write(imx355->regmap, IMX355_REG_FLL,
++		ret = cci_write(imx355->regmap, CCS_R_FRAME_LENGTH_LINES,
+ 				format->height + ctrl->val, NULL);
+ 		break;
+ 	case V4L2_CID_TEST_PATTERN:
+-		ret = cci_write(imx355->regmap, IMX355_REG_TEST_PATTERN,
++		ret = cci_write(imx355->regmap, CCS_R_TEST_PATTERN_MODE,
+ 				ctrl->val, NULL);
+ 		break;
+ 	case V4L2_CID_HFLIP:
+ 	case V4L2_CID_VFLIP:
+-		ret = cci_write(imx355->regmap, IMX355_REG_ORIENTATION,
++		ret = cci_write(imx355->regmap, CCS_R_IMAGE_ORIENTATION,
+ 				imx355->hflip->val | imx355->vflip->val << 1,
+ 				NULL);
+ 		break;
+ 	default:
+ 		ret = -EINVAL;
+ 		dev_info(imx355->dev, "ctrl(id:0x%x,val:0x%x) is not handled",
+ 			 ctrl->id, ctrl->val);
+ 		break;
+@@ -825,75 +791,75 @@ static int imx355_start_streaming(struct imx355 *imx355)
+ 	crop = v4l2_subdev_state_get_crop(state, 0);
+ 	mode = v4l2_find_nearest_size(supported_modes,
+ 				      ARRAY_SIZE(supported_modes),
+ 				      width, height, fmt->width, fmt->height);
+ 	cci_multi_reg_write(imx355->regmap, mode->reg_list.regs,
+ 			    mode->reg_list.num_of_regs, &ret);
+ 
+ 	/* Set readout crop and size registers  */
+-	cci_write(imx355->regmap, IMX355_REG_X_ADD_START, crop->left,
++	cci_write(imx355->regmap, CCS_R_X_ADDR_START, crop->left,
+ 		  &ret);
+-	cci_write(imx355->regmap, IMX355_REG_Y_ADD_START, crop->top, &ret);
+-	cci_write(imx355->regmap, IMX355_REG_X_ADD_END,
++	cci_write(imx355->regmap, CCS_R_Y_ADDR_START, crop->top, &ret);
++	cci_write(imx355->regmap, CCS_R_X_ADDR_END,
+ 		  crop->width + crop->left - 1, &ret);
+-	cci_write(imx355->regmap, IMX355_REG_Y_ADD_END,
++	cci_write(imx355->regmap, CCS_R_Y_ADDR_END,
+ 		  crop->height + crop->top - 1, &ret);
+-	cci_write(imx355->regmap, IMX355_REG_X_OUT_SIZE, fmt->width, &ret);
+-	cci_write(imx355->regmap, IMX355_REG_Y_OUT_SIZE, fmt->height, &ret);
++	cci_write(imx355->regmap, CCS_R_X_OUTPUT_SIZE, fmt->width, &ret);
++	cci_write(imx355->regmap, CCS_R_Y_OUTPUT_SIZE, fmt->height, &ret);
+ 
+ 	binning_mode = ((crop->width / fmt->width) << 4) |
+ 			(crop->height / fmt->height);
+-	cci_write(imx355->regmap, IMX355_REG_BINNING_MODE,
++	cci_write(imx355->regmap, CCS_R_BINNING_MODE,
+ 		  binning_mode == 0x11 ? 0x00 : 0x01, &ret);
+-	cci_write(imx355->regmap, IMX355_REG_BINNING_TYPE, binning_mode, &ret);
+-	cci_write(imx355->regmap, IMX355_REG_BINNING_WEIGHTING, 0x00, &ret);
++	cci_write(imx355->regmap, CCS_R_BINNING_TYPE, binning_mode, &ret);
++	cci_write(imx355->regmap, CCS_R_BINNING_WEIGHTING, 0x00, &ret);
+ 
+ 	/* Set PLL registers for the external clock frequency */
+-	cci_write(imx355->regmap, IMX355_REG_EXTCLK_FREQ,
++	cci_write(imx355->regmap, CCS_R_EXTCLK_FREQUENCY_MHZ,
+ 		  imx355->clk_params->extclk_freq, &ret);
+-	cci_write(imx355->regmap, IMX355_REG_PLL_OP_MUL,
++	cci_write(imx355->regmap, CCS_R_OP_PLL_MULTIPLIER,
+ 		  imx355->clk_params->pll_op_mpy[lane_idx], &ret);
+ 	cci_write(imx355->regmap, IMX355_REG_PLL_OP_PREDIV,
+ 		  imx355->clk_params->pll_op_prediv[lane_idx], &ret);
+ 	cci_write(imx355->regmap, IMX355_REG_PLL_IVT_SYSCK_DIV,
+ 		  lane_idx ? 2 : 1, &ret);
+ 
+ 	/* Set MIPI configuration */
+-	cci_write(imx355->regmap, IMX355_REG_LANE_SEL,
++	cci_write(imx355->regmap, CCS_R_CSI_LANE_MODE,
+ 		  imx355->hwcfg->num_lanes - 1, &ret);
+ 
+ 	link_bitrate = imx355->link_freq->qmenu_int[imx355->link_freq->val] *
+ 		       imx355->hwcfg->num_lanes * 2;
+ 	do_div(link_bitrate, 1000000);
+ 	cci_write(imx355->regmap, IMX355_REG_REQ_LINK_BIT_RATE, link_bitrate,
+ 		  &ret);
+ 
+ 	/* set digital gain control to all color mode */
+ 	cci_write(imx355->regmap, IMX355_REG_DPGA_USE_GLOBAL_GAIN, 1, &ret);
+ 
+ 	/* set line length */
+-	cci_write(imx355->regmap, IMX355_REG_LLP,
++	cci_write(imx355->regmap, CCS_R_LINE_LENGTH_PCK,
+ 		  imx355->hblank->val + fmt->width, &ret);
+ 
+ 	/* Apply customized values from user */
+ 	if (!ret)
+ 		ret = __v4l2_ctrl_handler_setup(imx355->sd.ctrl_handler);
+ 
+-	cci_write(imx355->regmap, IMX355_REG_MODE_SELECT, IMX355_MODE_STREAMING,
++	cci_write(imx355->regmap, CCS_R_MODE_SELECT, CCS_MODE_SELECT_STREAMING,
+ 		  &ret);
+ 
+ 	return ret;
+ }
+ 
+ /* Stop streaming */
+ static int imx355_stop_streaming(struct imx355 *imx355)
+ {
+-	return cci_write(imx355->regmap, IMX355_REG_MODE_SELECT,
+-			 IMX355_MODE_STANDBY, NULL);
++	return cci_write(imx355->regmap, CCS_R_MODE_SELECT,
++			 CCS_MODE_SELECT_SOFTWARE_STANDBY, NULL);
+ }
+ 
+ static int imx355_set_stream(struct v4l2_subdev *sd, int enable)
+ {
+ 	struct imx355 *imx355 = to_imx355(sd);
+ 	struct v4l2_subdev_state *state;
+ 	int ret = 0;
+ 
+@@ -933,17 +899,17 @@ static int imx355_set_stream(struct v4l2_subdev *sd, int enable)
+ }
+ 
+ /* Verify chip ID */
+ static int imx355_identify_module(struct imx355 *imx355)
+ {
+ 	int ret;
+ 	u64 val;
+ 
+-	ret = cci_read(imx355->regmap, IMX355_REG_CHIP_ID, &val, NULL);
++	ret = cci_read(imx355->regmap, CCS_R_SENSOR_MODEL_ID, &val, NULL);
+ 	if (ret)
+ 		return ret;
+ 
+ 	if (val != IMX355_CHIP_ID) {
+ 		dev_err(imx355->dev, "chip id mismatch: %x!=%llx",
+ 			IMX355_CHIP_ID, val);
+ 		return -EIO;
+ 	}
 
- drivers/media/usb/uvc/uvc_driver.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
-index 9aac7e8..69b5fa2 100644
---- a/drivers/media/usb/uvc/uvc_driver.c
-+++ b/drivers/media/usb/uvc/uvc_driver.c
-@@ -2624,6 +2624,9 @@ static const struct usb_device_id uvc_ids[] = {
- 	/* Logitech Rally Bar Mini */
- 	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08d3, USB_CLASS_VIDEO, 1, 0),
- 	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
-+	/* Logitech Brio 500 */
-+	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x0943, USB_CLASS_VIDEO, 1, 0),
-+	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_def },
- 	/* Chicony CNF7129 (Asus EEE 100HE) */
- 	{ USB_DEVICE_AND_INTERFACE_INFO(0x04f2, 0xb071, USB_CLASS_VIDEO, 1, 0),
- 	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_RESTRICT_FRAME_RATE) },
 -- 
-2.56.1
+2.55.0
+
 
