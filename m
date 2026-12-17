@@ -1,54 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517835;
-	b=aauD0D5TzdvOCS5Aa7JxENcfnGUu/z2vGS3AHUGYqc1KqcJuuxvXo191yGFJ55o29FUr
-	 YvVP3nZ4ompOUXKfKB2QbJgJjYsvz5G/QlV+4aOI0jXQwNVhsFR6PtjdjNtUZjqHJmmOF
-	 7zsFr9pANSWbWa5RiZq0K9NbcF+6cVdi+uqolMakVdi6qy2IMGrnbIeAs9XKtHMHMlNZv
-	 dBiBVNEk2CqnkPwuphO1ebFJSuWzcXcdorbpgpVSc3A+1Mp9wfmuuiqAOqwYvMr4qWAPO
-	 L2DRIjJQo7iFebgY9Pji9Nacyy9sxVFWMe6SkU+VVYr18VcljjX3xO/toM5TD5TC22g==
+	t=1797518060;
+	b=k+6LYZTY4gn6IFNRo30or1FrirT9LylkGM9WXoNSeR9iQQ/OF6gXlI1VJdczz/JtQqAD
+	 y3UowW7tG1+krkc82IWqN2H5eeouvoGIRc7jT0uLfiQzu4JjppdGNYOj1Om2icF+U0J64
+	 Vz6STUZaAI6ERRPR7C63e7vmR5Lo8u9SUxpnTosy5FyjcKOYPfZWosCEWKD8GjcguIBee
+	 lQiZIUPidkMEiGHEtq9a+RVMsPIUVoVo3pahUsu/YAgsSpqNWGaqwXQBT+DqGzqyMnZ8I
+	 3O33DGniebsQL72mqGcS6rV7BUs2ijalf8Xr4K6D6VfV0l243G7r52ja3sqLqbpKRDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517835;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518060;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=uqf9H0E0qkdoBm63Kv2KSQbwZ5p6fC3Zck0gOSXjZjk=;
-	b=Lst6UlPQPdDQBxf+aKc5dH1e2cTo+WlWU5H6Xot7HxxYtJy7PMcQq1Y7bw7Of1dGFtPx
-	 uFKizTso0KhW+mBC3XYW0cAecUlitewv81cGjNp+VvOAfwNdugY2l0XkZhvYYWozK7AWR
-	 3k45ax4kNPrNNOcR6iH5xSVAoXy24eo5I1iEybhf25pgLMirg+byY92DOY0jpuh+Wfgur
-	 ahwgcd0m2V7rZZye03szxdZVpxlEEb/gmdrA6ZpPwpQOFwdO9TD2e/GA8Zws4pKjgnhzY
-	 L78ep96zTt+Lc4Qfa1u89eLVqGUDMCUkW4XL7c6wkG8ULAMN4Vl0u+9t1PEO75bMEJw==
+	bh=d6AGwfHz0ryvr2OpKTR46rFmXIwy1/VsM3h7WkFpKbs=;
+	b=HroWAZhlXZ/1Vwr01RuYcIIi6VfekF33wRoNA8a1aiH5h3tVYJV7LdKlQWEjtBj4TNSB
+	 lwnFbCvsoECQOdsPLItvTwYYo7Dri/Wy/E0+AFitV9Caoot2Ovx2YcY3AsGXQIBzx86sD
+	 5M2YT7PYtsqNtzvEzGfDAI1iW65dJ8zCsRNfyfXYTaW+nIGKs5nlEFgby1hRbLcHBqE5T
+	 c+YLs7t8ANcotr3kZ3ITIqvwQbloz6IKTGw91tUjy3775sv8K+79NsiHaDnTnhzBbycyK
+	 AEBwFcRWlq7/lyQ22UYh4Euy2Ka4kVZ62erAr6PqYqOVkajjZGjFownu31/NdBpIhgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="HfMYdK/D";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxhsWIrt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9361D606A31D;
-	Thu, 17 Dec 2026 14:30:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7ED6606A323;
+	Thu, 17 Dec 2026 14:34:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HfMYdK/D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6A7C1F00936;
-	Thu, 17 Dec 2026 14:30:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797517835;
-	bh=uqf9H0E0qkdoBm63Kv2KSQbwZ5p6fC3Zck0gOSXjZjk=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxhsWIrt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E41961F00936;
+	Thu, 17 Dec 2026 14:34:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797518059;
+	bh=d6AGwfHz0ryvr2OpKTR46rFmXIwy1/VsM3h7WkFpKbs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HfMYdK/DaQcuEass1Hc/1vLCwcZSlMhiJfOtJ1BTke63o87M6sIO9M+jKq63KCMmW
-	 AkFkRGH/gyff/TyyGDbMi+oLlryyFNXKJfxo2hKgVvikUNiP3xI9G1d+e9NB13y8BB
-	 QAEDr0ktvDk09PHlzIm7ZQABRbdaomNYbys5oBQw=
-Date: Thu, 17 Dec 2026 15:30:25 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: thedirtypanda001@gmail.com
-Cc: Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Andy Shevchenko <andy@kernel.org>, linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-staging@lists.linux.dev
-Subject: Re: [PATCH] staging: media: atomisp: rename uDIGIT_FITTING() to
- u_digit_fitting()
-Message-ID: <2026121713-congenial-lustily-ee3f@gregkh>
-References: <20261217-kernel-fix-atomisp-u-digit-fitting-v1-1-1d015f77614e@gmail.com>
+	b=VxhsWIrtjg5j7W1wbwv6n9LXmZVJ0Mbsz54bF5F622FViVY07xGpx3jybDmdgPW8z
+	 vjRwfvxofcLLpizlKk/rUf8g4viplYh+6ygpEwvvbYa5XkSEslL2PqLKmyn9ZEvqWf
+	 02n4WqhKstPrAvxfLYllaga3qNJlprGqwbLy4Urw1Hcn1GNzNLiY6pCNGnNp8KyoP6
+	 D5GcH8rh1mqMgVXDV9RlNru2Fy7IMlFw1UFfN3eTJzlklw9mNcqoOJ66gFJlCW0xSp
+	 +t8L52evSVCBZ+XfuMtM967+jpeBIxSYfCmF39EQ/kJXtR60fXgcjsFakKGs8iWCtT
+	 uBsVBYsNNvOXw==
+Date: Thu, 17 Dec 2026 16:34:05 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hongfu Li <hongfu.li@linux.dev>, Gerd Hoffmann <kraxel@redhat.com>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Kevin Tian <kevin.tian@intel.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	Muchun Song <muchun.song@linux.dev>,
+	Oscar Salvador <osalvador@suse.de>, Hugh Dickins <hughd@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	"Gregory Price (Meta)" <gourry@gourry.net>,
+	Dave Airlie <airlied@redhat.com>,
+	Ackerley Tng <ackerleytng@google.com>,
+	dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
+	linaro-mm-sig@lists.linaro.org, iommu@lists.linux.dev,
+	linux-mm@kvack.org, kexec@lists.infradead.org,
+	linux-kernel@vger.kernel.org, Hongfu Li <lihongfu@kylinos.cn>,
+	Luca Boccassi <luca.boccassi@gmail.com>
+Subject: Re: [PATCH 0/3] iommufd: charge memfd folios to the mapping owner's
+ cgroups
+Message-ID: <ayPy3eSzEWcAfZCw@kernel.org>
+References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
+ <a970129a-57eb-4771-82d9-5089b0464b9a@kernel.org>
+ <9c324260-0022-4d1a-9318-d430e118249d@linux.dev>
+ <31673a10-a223-40c4-8800-fa4ffaca0741@kernel.org>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,17 +84,70 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261217-kernel-fix-atomisp-u-digit-fitting-v1-1-1d015f77614e@gmail.com>
+In-Reply-To: <31673a10-a223-40c4-8800-fa4ffaca0741@kernel.org>
 
-On Thu, Dec 17, 2026 at 03:25:11PM +0100, Jessica Höck via B4 Relay wrote:
-> From: Jessica Höck <thedirtypanda001@gmail.com>
+On Thu, Dec 17, 2026 at 10:33:28AM +0100, David Hildenbrand (Arm) wrote:
+> On 12/17/26 09:36, Hongfu Li wrote:
+> > 
+> > åœ¨ 12/17/26 16:05, David Hildenbrand (Arm) å†™é“:
+> >> On 12/15/26 11:29, Hongfu Li wrote:
+> >>> A memfd mapped with IOMMU_IOAS_MAP_FILE remains unpopulated when its
+> >>> IOAS has no iommu_domain attached. An IOAS that only serves emulated-IOMMU
+> >>> devices, such as an mdev, has no such domain, so the first access can come
+> >>> from a kernel thread instead, for example vfio_dma_rw() in the i915 GVT-g
+> >>> worker.
+> >>>
+> >>> memfd_alloc_folio() then allocates the missing folios, and the hugetlb
+> >>> reservation and folio charges resolve their target cgroups from
+> >>> current->mm. For a kernel thread current->mm is NULL, so the memcg charge
+> >>> lands in root_mem_cgroup and the hugetlb cgroup charge in the worker's own
+> >>> hugetlb cgroup (usually root), instead of the mapping owner's cgroups. A
+> >>> process confined to a hugetlb or memory cgroup can then bypass
+> >>> hugetlb.<size>.rsvd.max, hugetlb.<size>.max and memory.max.
+> >>>
+> >>> The series makes the folio charges use the mm that owns the mapping:
+> >> Is that only a hugetlb problem or also an ordinary memfd->shmem problem?
+> > 
+> > It is also an ordinary shmem memfd problem. Patch 1 handles the hugetlb
+> > case, and patch 2 handles the shmem memfd case.
 > 
-> Rename uDIGIT_FITTING() to u_digit_fitting() across the atomisp driver
-> to follow the kernel coding style and avoid CamelCase warnings
-> reported by checkpatch.pl.
+> Ah, I missed that piece, thanks.
+> 
+> > 
+> >> Charging to the owner is just like what we do during ordinary GUP, right?
+> > 
+> > Yes, charging to the owner is what ordinary GUP/faults do: when a
+> > fault or GUP faults in a page for an mm, the charge is resolved from that
+> > mm (vma->vm_mm / mm->owner), not from the task that triggers it.
+> > 
+> > The memfd folios are populated without going through a VMA fault, so the
+> > series uses the mapping owner's mm recorded in iopt_pages->source_mm:
+> > patch 1 passes it down for the hugetlb charge, and patch 2 sets the active
+> > memcg to the memcg of its owner for the shmem charge.
+> 
+> Ok, so the general idea of not charging the caller makes sense to me.
+> 
+> ... but passing in an MM to memfd_pin_folios for charging purposes? That looks a
+> bit odd to me. Why not pass in a memcg?
+> 
+> But I also wonder: shouldn't we have a different mechanism to set/remember who
+> the memcg of a memfd is?
 
-Why is "u_" still needed?
+It gets even more interested if memfd is sent with SCM_RIGHTS. The memcg
+charge remains behind which is an issue for systemd's fdstore AFAIU.
+Adding Luca as well.
+ 
+> I have the faint recollection that this was raised before by Ackerley regarding
+> guest_memfd. Let me CC him if he remembers what I have in mind.
+> 
+> -- 
+> Cheers,
+> 
+> David
 
+-- 
+Sincerely yours,
+Mike.
