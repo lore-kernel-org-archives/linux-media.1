@@ -1,98 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526596;
-	b=gtBxIuHjhIQeNlC3J5iiXlOUv1yBVDgPJvBndnlhG03USNTJB+K2Lo6wscJm/n8UygDc
-	 NSDysMSwRxbRi3B7soXuzrz4gnyP+T8S2vn6Lod3YRDhEisBfD5R6bTFLE5r6TPMTe3G+
-	 PPk2F/9r91BsiWvUu2cB9rhi3DbTcUPoTiZGC0SWYv4gFLq8vWfCzOHaKEuasChFsuYdf
-	 sDuDS0p/n0xbRFv+5h/Bia7EPe7uKwMf9bBd3Mwq1bk4o1G4aCpqyUqchVrYnxFeKmoI3
-	 jMu8n+Z5DJDiohp+1UecKx6LMSIvWCBtJvBnEpGvrqTgKDH3QhnTHeeTYucQgliqELg==
+	t=1797527558;
+	b=0dgITkTCQpScpmt6ZEIVNdZw+Lkp5IbOJTf4iKveuOzRZnT+/6dRAmJnF1Djbmms0Q+5
+	 3vPyeTUjJda2fUNjD2XVp6MmSFnchHYeFsac+eihbTwVxCdXlecAEbnMk49N+LmdeoAU9
+	 v6zVYxap7YlKBIkWFIpTy1KHMAfwqwZR4Fw4zmkzW06ly7Z6EvWBiHtg9XiulF8+gSozW
+	 5KoM04qlwORNOwNHr4CKbW+BlIE0SexVYmmKGjOSwYGxbxn3sO3o/77wpOCGeBrfu+0QB
+	 l16PnPuBsr0pmLD6U7spImCVwAEmffGkVAHCVFoavYUIJOl66VtUt+XH9GSXTCCeBYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526596;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=QevYETZltSOZTjubG6e9LV/aXr0RQ+d1nQZD1YUSbEU=;
-	b=ho6hNUWkR5AgudkKzbuRp2r4nZrOndkcAjpBUGnMTF6HSjpHpJIkR4w6CwvgOiKZsob0
-	 yMzaiquIJy2ndh11PG52xh3Uw1vAJTj8R8L5n7dFXxOOg3kn7K4aXvV+xwRheJphm83vB
-	 VMpXPe7Hgbk+OeARv68Hujny+nltKCuwumJu/lOqP0f0RNStfp5cqbTHR21sJvM9sd4tI
-	 Ga++q+4vIK6ghkEk86IT2HYeiIzTUVuTPZbC95XbklcTrUs2Fz9fMjQsgEONBjOAP2k5s
-	 c+kcI3S5kRN7UOetd7o87XGC5G6YoeTXpc7CbExIe0aTd4wq0VgTZ6vz10Iy2egaWKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527558;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=tNEpfyEE91TeV7f/MtAfOLB5gno4vDilzkT8yf8xeus=;
+	b=QBcGG+oivOtsE7CPr+Lsn0jdnT7mhHcpiIUGc2QLg2IeqQoRYc9lllBBNY2ja8AUlOjg
+	 T7HOqYoFjUzPkZB4p1s63zn6QZNIV2d4u4rF7idh2U+XKM/iYNFkz6CpNw3cOoHn2htOk
+	 cMRbFTE6zrCYBjsUSOSGxo5g2rAHhRXIncIoSof9Az+iPgsEJMiDVdSuKgLOdxK4NmR1n
+	 K2bnUVNFcQH9Yu2IHpG4WynA7qJscEaPFwjkxXwgkIEyixZGssSEqyNFj1MbflNB6uK3u
+	 E21QPqFLKphnGN5YIVjash6NvGoKIq9uAsRzT1ZxMD7sPcj3sQDF3yy7cXNWrCuLr7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eu2XEuz5;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.198
+Received: from mail-oi2-f6.google.com (mail-oi2-f6.google.com [74.125.231.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23232606A33C
-	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 16:56:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23232606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eu2XEuz5
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-33fb4680717so23114eec.1
-        for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 08:56:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797526595; x=1798131395; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QevYETZltSOZTjubG6e9LV/aXr0RQ+d1nQZD1YUSbEU=;
-        b=eu2XEuz5E7YTA8sf5Tg3TZu6IlbebtScCqpY9FXLO45yVogwUTHYeAnbnF/HXasmo8
-         O0/IJ7X1x1MlWwVHMVWvlPpwH5pEZFo4aUJU4jgqyu25jI+4gRkTsvD/PytLdye6Z9uX
-         Wv/i30N5zXtoB4CuRaiW6jvx3I06k7yCOYLzXssFtT9upw/fZHiJLcJ3FAM9M0kqpDQQ
-         lihRXu28L39hhuHrxGQcS4G3v1foxJqYzFwN3Nylmkb3hpOBIMVLNw1uSkgHIjIimL/f
-         f3iY8YjSRsHBE8j655gWQAvr3AFuV6UJ4Jn80TIo5/3iByiYIRHtzG1K1+OWJGPfeob0
-         pqVA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E473E606A6A0
+	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 17:12:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E473E606A6A0
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f6.google.com with SMTP id 5614622812f47-545a4fb8d5dso237140b6e.1
+        for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 09:12:37 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797526595; x=1798131395;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QevYETZltSOZTjubG6e9LV/aXr0RQ+d1nQZD1YUSbEU=;
-        b=G978iku3Vc4CJI7YfDyXxgdxXaNmtlSl0bqmg+MO1waF3dZZFn6GS3WMsFbWWTChU8
-         zKUPFXIgLDKr+Dg8ITQSqiBy3pKPvGGQMPJAqaXMEbEFOmcGzvunK9HgWOVvwKsM7Js/
-         31hNjEKeGpdl6WSck89EGcovIU91KxWgilLO5ZjFgm9Cg/eQB83tBsvpwvXOwmkGcavx
-         SCDbE8kWQT+lti6/Ec4CJk6AJho42eri1yfhDiqxVL3Q8s71wn+lAZJTBU9n+Hhd6SUI
-         wnpQQyq7q1BdSM24qO57h17N712soEGyKF1ZJnbVsR62BXpC2EbvVy8x1OnYyqwDxfVR
-         t+Vw==
-X-Forwarded-Encrypted: i=1; AL+hErE9/EikQ3LTG4q9+LpLus8zcj9zUNg0lVv3UfV8/PPOI7pwKje+h+XkbYPJO0T6wJJ1GMkFYJ+wX5JIqw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGghL4Jxhtj16J8N2YtQ8VMvKVMHnMior6gPjzpDssCi9MEeQUE
-	gjX31w1f5BIeY/KH2ZN1il0Y9oH92tMIyXS3HrpH05gUNBy4abElwYHl
-X-Gm-Gg: AZFdTZcIRAlKYzvocLZ1QsQy2hY5A9UJ3gmBrhPkjAE/GfiMGOm8/0ogno5LAEVQl70
-	lNoAML/bVfhaeDfsuGidEXQkJQU+2zjuPqD/pqMLyrPHmPKvfRwpzT141psXRqLBlm14VLx927C
-	emP41sYbhkqatLOqmrfVhk0CuZ8jg+q6e0AUTK7P3WaQCkp52XcXqszAo6kY6l/x9cEc2qgjyB/
-	aaHNcR1J/D9M5ffyxDQLGsADIsUHIRFKP64tkhMko9E3lmWl7Dy8dwl4kgHvB3TBXw8pfywTuYD
-	fae+ZISanLfZAuMav7mRsGA6FscbCnNotNG9WofiGF8RJnK1arc8+16G8uKYl3tItaSFW7ltXrJ
-	N7X4+x6LgeAylav/jXIwcSxiX5I0eScS7bGkDlyeZDKFoFZUh4FMFrAlBCEA3Zqq4u23mH+eLte
-	dyxMOAAKGEXGz7Lz4h7SGRHqp/lfSrMIOevnV32hQZG2GNMmjpcajYfAHf3UQqcVrqWOoWqIKFv
-	jVJFU3dCDumwtWspnI92Trm+TajtJMlxkRzqLRu1QY0SxrJmDBO05nadVsObQxUG5NEGLvR9L7S
-	C3vdsGaDB2J6yynjSn0ejEapVqL32GhVyUmq+OnmCgD/iTl7y6qWF2omXoQ=
-X-Received: by 2002:a05:7300:6d06:b0:38a:6aa7:1523 with SMTP id 5a478bee46e88-38a7259e581mr3535468eec.8.1797526594878;
-        Thu, 17 Dec 2026 08:56:34 -0800 (PST)
-Received: from [127.0.1.1] ([216.195.223.48])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419ffe03sm23551497eec.13.2026.12.17.08.56.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 08:56:34 -0800 (PST)
-From: Yangxi Xiang <xyangxi5@gmail.com>
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Ricardo Ribalda <ribalda@chromium.org>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Yangxi Xiang <xyangxi5@gmail.com>
-Subject: Re: [PATCH] media: uvcvideo: Fix lock order inversion in uvc_ctrl_add_event()
-Date: Fri, 18 Dec 2026 00:56:27 +0800
-Message-Id: <20261217165627.3974530-1-xyangxi5@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261217164831.GF3225@killaraus.ideasonboard.com>
-References: <20261217153434.3949054-1-xyangxi5@gmail.com> <20261217162948.GD3225@killaraus.ideasonboard.com> <20261217163748.3968953-1-xyangxi5@gmail.com> <20261217164831.GF3225@killaraus.ideasonboard.com>
+        d=1e100.net; s=20260707; t=1797527557; x=1798132357;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tNEpfyEE91TeV7f/MtAfOLB5gno4vDilzkT8yf8xeus=;
+        b=0l9V71DiL6nlDMPaLmxyvSXt8b4Ga4Z++Q55452LOzzo78OcIxi8kUwUwxWljR9IVP
+         anjCwyZmslcYnKyxsmCUc+fm7wdMu3mAwaEa7X9ThqqWJkL6PYeyTWWPPsC4sEtmmcsf
+         pHCAsqbYd9Uo9UdHZTfR2ubp1gba74EOBUtAmRDQhMWFzxVy3ObY5mp9CW7JvfwjZokN
+         CUxmBwEyPli5nbs37nbKNJyLTFh73aQxNPV4eWnXPpzXzaIvsnEF5OvWG7hXaiqK3cQC
+         z5Ph6UFNI++j/ZYbUrDcTDtcgNRWG4GxKRYm96c8tIXE1qP8OXVWOkmrm3DghE0ZWA+s
+         UV8w==
+X-Forwarded-Encrypted: i=1; AL+hErEdjmdIMkNexbtwn+9gTgQImpqqT0xoWwXkKa3SLYYUZPUOOja/hheUhL5xpdeQg480QaDjw7zfTIp4tg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEbIuL2ZRPEtnmJpZrpFBtV6kOO5E6juuGZmylBgWjzUsA4j2VJ
+	WTAEZPve/W8bX1vGf1CpefjQ7kcAA+chzRR0PvP76I+x1W+8QgnvtLFBaTAD+tysrrYdxzR35bA
+	Q2v9JI14K/2xm8vN6+Myfqrk/LLORHuxceyMyXHdWlCKtzBZPRwtCtH1g4Do=
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -102,18 +58,380 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6809:74a:20b0:583:50ec:bee1 with SMTP id
+ 5614622812f47-58350ecce1bmr463648b6e.21.1797527556927; Thu, 17 Dec 2026
+ 09:12:36 -0800 (PST)
+Date: Thu, 17 Dec 2026 09:12:36 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b241804.4d0c2b3a.33b95a.003f.GAE@google.com>
+Subject: [syzbot] [nbd?] [media?] possible deadlock in vb2_core_reqbufs (2)
+From: syzbot <syzbot+047854ee2b08fe6ce742@syzkaller.appspotmail.com>
+To: axboe@kernel.dk, edumazet@google.com, josef@toxicpanda.com, 
+	kartikey406@gmail.com, linux-block@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+	m.szyprowski@samsung.com, mchehab@kernel.org, nbd@other.debian.org, 
+	syzkaller-bugs@googlegroups.com, tfiga@chromium.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, Dec 17, 2026 at 06:48:31PM +0200, Laurent Pinchart wrote:
-> I don't take LLM-generated patches that have been tested in QEMU only.
-> If I decide that this problem needs fixing, I may submit a patch (that
-> may or may not be similar or identical to yours) without crediting you.
+Hello,
 
-Fair enough. For what it's worth, the bug was found by static lock-order
-analysis, not an LLM, and I used QEMU only because I don't have a UVC
-camera that generates async control status events.
+syzbot found the following issue on:
 
-Handle the fix however you prefer.
+HEAD commit:    741be8d29b7e Merge tag 'for_linus' of git://git.kernel.org..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=11dae5bb580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=241ed059340ca5cc
+dashboard link: https://syzkaller.appspot.com/bug?extid=047854ee2b08fe6ce742
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-Yangxi
+Unfortunately, I don't have any reproducer for this issue yet.
 
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/777de6b45600/disk-741be8d2.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/a2208a76a82b/vmlinux-741be8d2.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/9a742049638c/bzImage-741be8d2.xz
+
+The issue was bisected by AI to:
+
+commit 9280e6edf65662b6aafc8b704ad065b54c08b519
+Author: Deepanshu Kartikey <kartikey406@gmail.com>
+Date:   Sun Jun 21 23:52:55 2026 +0000
+
+    nbd: don't warn when reclassifying a busy socket lock
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=81ffc0af-ce7e-4ee4-872a-23828af2f7fb
+
+AI-generated root cause summary:
+Lockdep reports a circular locking dependency (`fs_reclaim -> &mm->mmap_lock ->
+&q->mmap_lock -> fs_reclaim`) caused primarily by an invalid lock ordering in
+the NBD driver (`drivers/block/nbd.c`) combined with `GFP_KERNEL` allocations
+held under `q->mmap_lock` in videobuf2
+(`drivers/media/common/videobuf2/videobuf2-core.c`). Because
+`nbd_reclassify_socket()` silently returns without reclassifying or rejecting a
+userspace-supplied socket when `sock_allow_reclassification(sk)` is false (e.g.,
+when another thread concurrently holds `sk_lock`), NBD's I/O and disconnect
+paths (`nbd_queue_rq` -> `nbd_handle_cmd` / `recv_work` -> `nbd_mark_nsock_dead`
+-> `kernel_sock_shutdown`) acquire `sk_lock-AF_INET` beneath `fs_reclaim`,
+linking `fs_reclaim` to `&mm->mmap_lock` via `tcp_sendmsg_locked` user-copy
+faults. Meanwhile, `vb2_mmap()` acquires `&q->mmap_lock` under `&mm->mmap_lock`,
+and `vb2_core_reqbufs()` (as well as `vb2_core_create_bufs()`) calls
+`vb2_core_allocated_buffers_storage()` with `GFP_KERNEL` allocations while
+holding `&q->mmap_lock`, closing the cycle.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=047854ee2b08fe6ce742
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+047854ee2b08fe6ce742@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 9280e6edf656 ("nbd: don't warn when reclassifying a busy socket lock")
+
+======================================================
+WARNING: possible circular locking dependency detected
+syzkaller #0 Tainted: G             L     
+------------------------------------------------------
+syz.0.2167/12187 is trying to acquire lock:
+ffffffff90295a40 (fs_reclaim){+.+.}-{0:0}, at: might_alloc include/linux/sched/mm.h:316 [inline]
+ffffffff90295a40 (fs_reclaim){+.+.}-{0:0}, at: slab_pre_alloc_hook mm/slub.c:4673 [inline]
+ffffffff90295a40 (fs_reclaim){+.+.}-{0:0}, at: slab_alloc_node mm/slub.c:5011 [inline]
+ffffffff90295a40 (fs_reclaim){+.+.}-{0:0}, at: __do_kmalloc_node mm/slub.c:5530 [inline]
+ffffffff90295a40 (fs_reclaim){+.+.}-{0:0}, at: __kmalloc_noprof+0xbc/0x710 mm/slub.c:5556
+
+but task is already holding lock:
+ffff888147ec9470 (&q->mmap_lock){+.+.}-{4:4}, at: vb2_core_reqbufs+0x8c7/0x1470 drivers/media/common/videobuf2/videobuf2-core.c:969
+
+which lock already depends on the new lock.
+
+
+the existing dependency chain (in reverse order) is:
+
+-> #8 (&q->mmap_lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       vb2_mmap+0x168/0x7f0 drivers/media/common/videobuf2/videobuf2-core.c:2583
+       v4l2_mmap+0x17a/0x290 drivers/media/v4l2-core/v4l2-dev.c:403
+       vfs_mmap include/linux/fs.h:2073 [inline]
+       mmap_file mm/internal.h:257 [inline]
+       __mmap_new_file_vma mm/vma.c:2688 [inline]
+       __mmap_new_vma mm/vma.c:2785 [inline]
+       __mmap_region mm/vma.c:3119 [inline]
+       mmap_region+0x1d47/0x2820 mm/vma.c:3201
+       do_mmap+0xe0a/0x1300 mm/mmap.c:573
+       vm_mmap_pgoff+0x27a/0x520 mm/util.c:581
+       ksys_mmap_pgoff+0x4dc/0x760 mm/mmap.c:619
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #7 (&mm->mmap_lock){++++}-{4:4}:
+       __might_fault+0xcb/0x130 mm/memory.c:7602
+       _copy_from_iter+0x100/0x1680 lib/iov_iter.c:271
+       copy_from_iter include/linux/uio.h:236 [inline]
+       copy_from_iter_full include/linux/uio.h:253 [inline]
+       skb_do_copy_data_nocache include/net/sock.h:2346 [inline]
+       skb_copy_to_page_nocache include/net/sock.h:2372 [inline]
+       tcp_sendmsg_locked+0x244e/0x57c0 net/ipv4/tcp.c:1324
+       tcp_sendmsg+0x2f/0x50 net/ipv4/tcp.c:1467
+       sock_sendmsg_nosec+0x10f/0x190 net/socket.c:799
+       __sock_sendmsg net/socket.c:816 [inline]
+       sock_write_iter+0x2de/0x3e0 net/socket.c:1267
+       new_sync_write fs/read_write.c:575 [inline]
+       vfs_write+0x612/0xba0 fs/read_write.c:667
+       ksys_write+0x150/0x270 fs/read_write.c:719
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #6 (sk_lock-AF_INET){+.+.}-{0:0}:
+       lock_sock_nested+0x41/0x100 net/core/sock.c:3914
+       lock_sock include/net/sock.h:1717 [inline]
+       inet_shutdown+0x6a/0x390 net/ipv4/af_inet.c:913
+       nbd_mark_nsock_dead+0x2cb/0x550 drivers/block/nbd.c:319
+       recv_work+0x1d14/0x1e30 drivers/block/nbd.c:1030
+       process_one_work kernel/workqueue.c:3512 [inline]
+       process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3595
+       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3676
+       kthread+0x38b/0x480 kernel/kthread.c:436
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #5 (&nsock->tx_lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       nbd_handle_cmd drivers/block/nbd.c:1143 [inline]
+       nbd_queue_rq+0x373/0xff0 drivers/block/nbd.c:1207
+       blk_mq_dispatch_rq_list+0x499/0x1990 block/blk-mq.c:2141
+       __blk_mq_do_dispatch_sched block/blk-mq-sched.c:168 [inline]
+       blk_mq_do_dispatch_sched block/blk-mq-sched.c:182 [inline]
+       __blk_mq_sched_dispatch_requests+0xd36/0x1580 block/blk-mq-sched.c:307
+       blk_mq_sched_dispatch_requests+0xd7/0x190 block/blk-mq-sched.c:329
+       blk_mq_run_work_fn+0x167/0x2f0 block/blk-mq.c:2556
+       process_one_work kernel/workqueue.c:3512 [inline]
+       process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3595
+       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3676
+       kthread+0x38b/0x480 kernel/kthread.c:436
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #4 (&cmd->lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       nbd_queue_rq+0xc1/0xff0 drivers/block/nbd.c:1199
+       blk_mq_dispatch_rq_list+0x499/0x1990 block/blk-mq.c:2141
+       __blk_mq_do_dispatch_sched block/blk-mq-sched.c:168 [inline]
+       blk_mq_do_dispatch_sched block/blk-mq-sched.c:182 [inline]
+       __blk_mq_sched_dispatch_requests+0xd36/0x1580 block/blk-mq-sched.c:307
+       blk_mq_sched_dispatch_requests+0xd7/0x190 block/blk-mq-sched.c:329
+       blk_mq_run_work_fn+0x167/0x2f0 block/blk-mq.c:2556
+       process_one_work kernel/workqueue.c:3512 [inline]
+       process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3595
+       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3676
+       kthread+0x38b/0x480 kernel/kthread.c:436
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #3 (set->srcu){.+.+}-{0:0}:
+       srcu_lock_sync include/linux/srcu.h:261 [inline]
+       __synchronize_srcu+0xca/0x2f0 kernel/rcu/srcutree.c:1662
+       elevator_switch+0x1e8/0x7b0 block/elevator.c:576
+       elevator_change+0x2fa/0x480 block/elevator.c:681
+       elevator_set_default+0x375/0x440 block/elevator.c:754
+       blk_register_queue+0x404/0x4f0 block/blk-sysfs.c:992
+       __add_disk+0x6b8/0xdb0 block/genhd.c:531
+       add_disk_fwnode+0x100/0x3a0 block/genhd.c:600
+       add_disk include/linux/blkdev.h:799 [inline]
+       nbd_dev_add+0x733/0xb60 drivers/block/nbd.c:2027
+       nbd_init+0x168/0x1f0 drivers/block/nbd.c:2744
+       do_one_initcall+0x250/0x870 init/main.c:1432
+       do_initcall_level+0x10a/0x1a0 init/main.c:1494
+       do_initcalls+0x59/0xa0 init/main.c:1510
+       kernel_init_freeable+0x29d/0x3e0 init/main.c:1745
+       kernel_init+0x22/0x1d0 init/main.c:1635
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #2 (&q->elevator_lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       elevator_change+0x1af/0x480 block/elevator.c:679
+       elv_iosched_store+0x50e/0x630 block/elevator.c:831
+       queue_attr_store+0x207/0x2b0 block/blk-sysfs.c:906
+       kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
+       new_sync_write fs/read_write.c:575 [inline]
+       vfs_write+0x612/0xba0 fs/read_write.c:667
+       ksys_write+0x150/0x270 fs/read_write.c:719
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #1 (&q->q_usage_counter(io)#17){++++}-{0:0}:
+       blk_alloc_queue+0x544/0x690 block/blk-core.c:503
+       blk_mq_alloc_queue block/blk-mq.c:4471 [inline]
+       __blk_mq_alloc_disk+0x194/0x390 block/blk-mq.c:4518
+       loop_add+0x480/0xb40 drivers/block/loop.c:1971
+       loop_init+0xd7/0x160 drivers/block/loop.c:2210
+       do_one_initcall+0x250/0x870 init/main.c:1432
+       do_initcall_level+0x10a/0x1a0 init/main.c:1494
+       do_initcalls+0x59/0xa0 init/main.c:1510
+       kernel_init_freeable+0x29d/0x3e0 init/main.c:1745
+       kernel_init+0x22/0x1d0 init/main.c:1635
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #0 (fs_reclaim){+.+.}-{0:0}:
+       check_prev_add kernel/locking/lockdep.c:3209 [inline]
+       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+       validate_chain kernel/locking/lockdep.c:3952 [inline]
+       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
+       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
+       __fs_reclaim_acquire mm/page_alloc.c:4388 [inline]
+       fs_reclaim_acquire+0x71/0x100 mm/page_alloc.c:4402
+       might_alloc include/linux/sched/mm.h:316 [inline]
+       slab_pre_alloc_hook mm/slub.c:4673 [inline]
+       slab_alloc_node mm/slub.c:5011 [inline]
+       __do_kmalloc_node mm/slub.c:5530 [inline]
+       __kmalloc_noprof+0xbc/0x710 mm/slub.c:5556
+       _kmalloc_noprof include/linux/slab.h:995 [inline]
+       _kzalloc_noprof include/linux/slab.h:1312 [inline]
+       vb2_core_allocated_buffers_storage drivers/media/common/videobuf2/videobuf2-core.c:886 [inline]
+       vb2_core_reqbufs+0x931/0x1470 drivers/media/common/videobuf2/videobuf2-core.c:970
+       __vb2_init_fileio+0x310/0x1040 drivers/media/common/videobuf2/videobuf2-core.c:2948
+       vb2_core_poll+0x4b0/0x830 drivers/media/common/videobuf2/videobuf2-core.c:2782
+       vb2_poll drivers/media/common/videobuf2/videobuf2-v4l2.c:966 [inline]
+       vb2_fop_poll+0x196/0x310 drivers/media/common/videobuf2/videobuf2-v4l2.c:1232
+       v4l2_poll+0x147/0x2c0 drivers/media/v4l2-core/v4l2-dev.c:350
+       vfs_poll include/linux/poll.h:82 [inline]
+       __io_arm_poll_handler+0x37e/0xd00 io_uring/poll.c:610
+       io_poll_add+0x1a0/0x2c0 io_uring/poll.c:985
+       __io_issue_sqe+0x180/0x450 io_uring/io_uring.c:1514
+       io_issue_sqe+0x177/0x1320 io_uring/io_uring.c:1537
+       io_queue_sqe io_uring/io_uring.c:1796 [inline]
+       io_submit_sqe io_uring/io_uring.c:2067 [inline]
+       io_submit_sqes+0xeb6/0x2550 io_uring/io_uring.c:2190
+       __do_sys_io_uring_enter io_uring/io_uring.c:2900 [inline]
+       __se_sys_io_uring_enter+0x35b/0x1bb0 io_uring/io_uring.c:2849
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+other info that might help us debug this:
+
+Chain exists of:
+  fs_reclaim --> &mm->mmap_lock --> &q->mmap_lock
+
+ Possible unsafe locking scenario:
+
+       CPU0                    CPU1
+       ----                    ----
+  lock(&q->mmap_lock);
+                               lock(&mm->mmap_lock);
+                               lock(&q->mmap_lock);
+  lock(fs_reclaim);
+
+ *** DEADLOCK ***
+
+locks held by syz.0.2167/12187: 3, on CPU#0:
+ #0: ffff88802d31e0a0 (&ctx->uring_lock){+.+.}-{4:4}, at: __do_sys_io_uring_enter io_uring/io_uring.c:2899 [inline]
+ #0: ffff88802d31e0a0 (&ctx->uring_lock){+.+.}-{4:4}, at: __se_sys_io_uring_enter+0x350/0x1bb0 io_uring/io_uring.c:2849
+ #1: ffff888147ec5e10 (&dev->mutex#3){+.+.}-{4:4}, at: vb2_fop_poll+0xce/0x310 drivers/media/common/videobuf2/videobuf2-v4l2.c:1227
+ #2: ffff888147ec9470 (&q->mmap_lock){+.+.}-{4:4}, at: vb2_core_reqbufs+0x8c7/0x1470 drivers/media/common/videobuf2/videobuf2-core.c:969
+
+stack backtrace:
+CPU: 0 UID: 0 PID: 12187 Comm: syz.0.2167 Tainted: G             L      syzkaller #0 PREEMPT(full) 
+Tainted: [L]=SOFTLOCKUP
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
+ check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
+ check_prev_add kernel/locking/lockdep.c:3209 [inline]
+ check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+ validate_chain kernel/locking/lockdep.c:3952 [inline]
+ __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
+ lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
+ __fs_reclaim_acquire mm/page_alloc.c:4388 [inline]
+ fs_reclaim_acquire+0x71/0x100 mm/page_alloc.c:4402
+ might_alloc include/linux/sched/mm.h:316 [inline]
+ slab_pre_alloc_hook mm/slub.c:4673 [inline]
+ slab_alloc_node mm/slub.c:5011 [inline]
+ __do_kmalloc_node mm/slub.c:5530 [inline]
+ __kmalloc_noprof+0xbc/0x710 mm/slub.c:5556
+ _kmalloc_noprof include/linux/slab.h:995 [inline]
+ _kzalloc_noprof include/linux/slab.h:1312 [inline]
+ vb2_core_allocated_buffers_storage drivers/media/common/videobuf2/videobuf2-core.c:886 [inline]
+ vb2_core_reqbufs+0x931/0x1470 drivers/media/common/videobuf2/videobuf2-core.c:970
+ __vb2_init_fileio+0x310/0x1040 drivers/media/common/videobuf2/videobuf2-core.c:2948
+ vb2_core_poll+0x4b0/0x830 drivers/media/common/videobuf2/videobuf2-core.c:2782
+ vb2_poll drivers/media/common/videobuf2/videobuf2-v4l2.c:966 [inline]
+ vb2_fop_poll+0x196/0x310 drivers/media/common/videobuf2/videobuf2-v4l2.c:1232
+ v4l2_poll+0x147/0x2c0 drivers/media/v4l2-core/v4l2-dev.c:350
+ vfs_poll include/linux/poll.h:82 [inline]
+ __io_arm_poll_handler+0x37e/0xd00 io_uring/poll.c:610
+ io_poll_add+0x1a0/0x2c0 io_uring/poll.c:985
+ __io_issue_sqe+0x180/0x450 io_uring/io_uring.c:1514
+ io_issue_sqe+0x177/0x1320 io_uring/io_uring.c:1537
+ io_queue_sqe io_uring/io_uring.c:1796 [inline]
+ io_submit_sqe io_uring/io_uring.c:2067 [inline]
+ io_submit_sqes+0xeb6/0x2550 io_uring/io_uring.c:2190
+ __do_sys_io_uring_enter io_uring/io_uring.c:2900 [inline]
+ __se_sys_io_uring_enter+0x35b/0x1bb0 io_uring/io_uring.c:2849
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f2dba5a9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f2dbb4ce028 EFLAGS: 00000246 ORIG_RAX: 00000000000001aa
+RAX: ffffffffffffffda RBX: 00007f2dba835fa0 RCX: 00007f2dba5a9c99
+RDX: 00000000fffffffd RSI: 0000000001000001 RDI: 0000000000000004
+RBP: 00007f2dba63b203 R08: 0000000000000000 R09: 0000000000000000
+R10: 000000000000004b R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f2dba836038 R14: 00007f2dba835fa0 R15: 00007fff129775e8
+ </TASK>
+vivid-000: kernel_thread() failed
+vivid-000: kernel_thread() failed
+vivid-000: kernel_thread() failed
+vivid-000: kernel_thread() failed
+vivid-000: kernel_thread() failed
+vivid-000: kernel_thread() failed
+vivid-000: kernel_thread() failed
+vivid-000: kernel_thread() failed
+vivid-000: kernel_thread() failed
+vivid-000: kernel_thread() failed
+vivid-000: kernel_thread() failed
+vivid-000: kernel_thread() failed
+vivid-000: kernel_thread() failed
+vivid-000: kernel_thread() failed
+vivid-000: kernel_thread() failed
+vivid-000: kernel_thread() failed
+vivid-000: kernel_thread() failed
+vivid-000: kernel_thread() failed
+vivid-000: kernel_thread() failed
+vivid-000: kernel_thread() failed
+vivid-000: kernel_thread() failed
+vivid-000: kernel_thread() failed
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
