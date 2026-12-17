@@ -1,78 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797510289;
-	b=RzpXJj5pHMwhbkXpXn1wiAN2hsqJOyAYNPz2/8Wn7RGV3oHs/fb077GAlKJMvvmAz+zX
-	 2RB4+rda3X5DbvUl8yyWR0/Vuu9OMlPjKHf7w7k22zFwgy4UzgcbktgnnVkNk8rNBh5Ay
-	 lHSA+T+xKkoJWLQlXbsPrn9rrUn6zWJj9XgtE1huLS41MAm5UQkOBH2wn9pJXwpkWRU0o
-	 BqJtBF0eivfzmI0nG8hJEAPjo8p/KIzZgNsSIxPecrzfabf3+NWcTyh+12EdKwIbG+cMQ
-	 NK8gx7k20FC6abVzQ1o0iLnbuETot+rDhzRSpqjnHRBQ3l9F8jfs4GrnQ7uYaKPo0OQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510289;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=34XAka/1gWbWX96P90JfRgf7/PrPCG+u1tUai4ndQNM=;
-	b=JzT25pKGKt/pieLLgG3mLLZ83sfCy21nJqPWu0mOMqabG8YMokzU74IymGBJB9OjG/Gm
-	 lG6nOG3msOTG3fYLbsPXSF7bs8hmrSdFJqOSHqw1KQNGsBTL+H6j1GlRJjhBWMx23jluB
-	 BL34r5aELrqxHcy4EgvS+yxoNcWSEErj6TdUr3Af3Xg7Gt3vQ6CIzTyivnVy3IIHfo0Ky
-	 CMvtekTLh8tHbiGr+EwO2JFB/5f7YOnN4ATDd9kfqgt0HJ2tvPLSoni9CcumKku8xUe6k
-	 OyvBclkNht8Oo8/+gdbgQukdJfQb13li8hRrgSfphrIJuLECZGCgMTqKMzo2cdn2Wbg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LH85hPRg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797512659;
+	b=hEeEWNBv35cutc7wliY6i1yBEq9bGZyvW/H82Av7n/qgLlrpkmY/8kzmU6SanLqs4iYR
+	 uWeLIjQMU1Sp4HUa893Aug/eScy1EQSNspykpfaAEAifo0QiOuEjQOcDeHF8EWoFOzRls
+	 4fQ9hUA/EdL0imXg4SlezONYu8L0WP3Ek3GJbtgYMWJpEo+pROPEQb2iLSKDUykAzLWsT
+	 COqXe7n/YT0Vji6oYxIak3tFQc5aMCYQuFI/mOuoU0VbYWg/VlVCEmSi5rOnflDzhQGc3
+	 J/kh2+zsKh7/BFXDVlYSfgTH7DRpxZsSb6sD3ePQtJ2jYzul67mqcfZiMfK7BEI6SPQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512659;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6FJ0QG7qUuQwwKPN+709CQRnXr7/MdU1uijMOsXtpOM=;
+	b=YGWIGDuF5DquvGqF2NWdbJU1ni7Mb1qNkBOGpqs5p8oKJqRCPUGLdH+W9EqrmruEVplp
+	 Qvrgi/olEm3KVi/9feuzDRBCnjhvqb0Y3pDZeBW1tEZaiMj8bPAhOtCc/k5iYxUPgKRiC
+	 NPcoDeWdIfnGugx2yNhi2izpyKlNrA7AsIJ3dC9UzHQB5RwTD8/DFJnGjnb0VsxFbrk5f
+	 ld7m/fGEg21NDMvGTAe5vWHgkc5RCXNbwr/1L8B8vM0JVH+oIiTQ4VWpddu5d0+vc5fDM
+	 0O3C8jYVtMSUQlcxZT1mWP0hkoG6THJehD91M3qIOOdzidcsKHpwYAmu+nxcJfl4e2g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zf6tI0+F;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E906606A31D;
-	Thu, 17 Dec 2026 12:24:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BE51606A31D
+	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 13:04:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LH85hPRg
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797510289;
-	b=A6VBbTL24AqOYV3w8AeV8eYTKQKGcnrQWDw0CHHzIaSBJm0rXcAVKn8J+7bOIH3hMb7u
-	 LZVVmIWWXC491PV/abSKgbGvdYgqHgVUcryA9jzBPDiEU5mKaVMttJ34bLO4AysAYvEMh
-	 BAIXTARYSRWEPB0FsqCGLDLkyP7LJUKZWf68fMTOdN+t/7XGr1PMg0KZUVpDgSuraFdsy
-	 UTzQofe/7ETs6KMz9QnHhssuKjD8ceOhkBLp5YpgshJUZVRlBajpi2PnL/l7rSbn/PDCw
-	 BGUIcccOAXr5TouhTTvr9z6jBQBmhf72Nmo9mbK53Dh4Y3RzB1qreB/sptxWFbbFQ3w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797510289;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=34XAka/1gWbWX96P90JfRgf7/PrPCG+u1tUai4ndQNM=;
-	b=XRJ2mHKm5nUAOGFd//FouhZ9upM79MpjH5OKAF3rJwegaKI0qxDK7oEOaHrdp+KrOOMd
-	 j7r7a21d8AKNbzEKC7TPI6klza2zr8S2Kog6GT3reW8C3ThlauEpbCTJgZtesSq2H9DLE
-	 tsWbSBUoY7xhzZ3b5FhQDL5J4mZkPe/I9FGQa9vfFeS920XD+wekmLVWnGyRvUTS9JqWh
-	 ir7dRxDeWRpY/4uLc0EqwBRDWPnoGZvU3FLQaF4Po/Urzv1DFPCy0uhM6wpG5sUFFYBne
-	 x6pTK4A9cm9PReFdgMGXQlhrMm0oyiJKKmkGiOKRRa6iD6mSDcSr5DPf2BopWBY/3OA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B8A821F00936;
-	Thu, 17 Dec 2026 12:24:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zf6tI0+F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 948DF1F00936;
+	Thu, 17 Dec 2026 13:04:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797510289;
-	bh=34XAka/1gWbWX96P90JfRgf7/PrPCG+u1tUai4ndQNM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=LH85hPRgELsLGDQ20hPVE3Mung8sas0hZ0SbIYl0pSJ8Yc/m+d2ohYwEKy59giabr
-	 q6ZUaVqnC/jTFn75fdKPXrhxBXNl7HY8eNu2QVGSlBc64kRO4EjvkK8fWU36+2CbMO
-	 lupVHZWnSDmqR+ApBlWxrJikI60bfnNbY5ezaGyJVLyOoWcZfJ2fOMWzG8wCBZVsCA
-	 rhdrLpCtf38RU01f/z3zghAfJSSlg6RR/bbzw2TttT6rY3o63PaCYtUOHvqG9hipax
-	 ZeigG40bbl+NsEgdhqZLNfiIXfyeTQyNHoPTMATzMskfOJ2jXctpgc3Yp2kH+e/d4X
-	 +ATUMNdWQ1IRQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1E52B54C2C;
-	Thu, 17 Dec 2026 12:24:48 +0000 (UTC)
-From: =?utf-8?q?Jessica_H=C3=B6ck_via_B4_Relay?= <devnull+thedirtypanda001.gmail.com@kernel.org>
-Date: Thu, 17 Dec 2026 13:24:43 +0100
-Subject: [PATCH] media: av7110: rename ChangePIDs() to av7110_change_pids()
+	s=k20260515; t=1797512658;
+	bh=6FJ0QG7qUuQwwKPN+709CQRnXr7/MdU1uijMOsXtpOM=;
+	h=From:To:Cc:Subject:Date;
+	b=Zf6tI0+FNjtLgu0FMwxNwKNFYezuqUWfP9Fvcieql7XennOWS6aQGjHvFGOFn7mG8
+	 YV/27wLQC2HjIeg43tHLTVTZ0qvXg1/q+XjhJMompSD3nHHQDYu6HymJXfeTrrs9nZ
+	 8lbFO+G7mo5SVSdXxYQ6SB2F1ZVGgHJ4Bo+F/SxV7ZAMOJDoe2lZWYJEUObT5dHpn0
+	 JEZpEdYteG4Z4FCbHv3Jy8Q0A9nA98SO/OTawI7DW4N8Bqe9Qo4bPRNdT53jabLoa5
+	 D5MvHXBdsNnpt8l/93UYIdnK8rzM5OURG3zM77w0po8Xldb5gpsWoqTV8DEMv5VE23
+	 KcuWLobALiqyw==
+From: Sasha Levin <sashal@kernel.org>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org
+Subject: [PATCH] media: cx231xx: close extensions after dropping dev->lock on disconnect
+Date: Thu, 17 Dec 2026 08:04:17 -0500
+Message-ID: <20261217130417.2741452-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -82,123 +55,101 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-kernel-fix-av7110-change-pids-v1-1-b64b374ed186@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAIrUI2sC/y3MQQqDMBBA0avIrB3IRDHSqxQXmozt1JJKRqUg3
- r2x7fLB5++gnIQVLsUOiTdRecUMKgvw9z7eGCVkgzW2IUsOJ06RnzjKG/vNERn8d7MExbai2hk
- fKhoc5MecOJff/7X7WdfhwX45p3AcH0hws5OBAAAA
-X-Change-ID: 20261217-kernel-fix-av7110-change-pids-831470cd31b7
-To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-media@vger.kernel.org, linux-staging@lists.linux.dev, 
- =?utf-8?q?Jessica_H=C3=B6ck?= <thedirtypanda001@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797510286; l=3803;
- i=thedirtypanda001@gmail.com; h=from:subject:message-id;
- bh=f7nIhg5pqQkK97oYAsJYHGXYWtWFYVvGyCDOyB3kWTE=;
- b=CiLiWpQpKxHcK/K+w62dIECJ1nlPGsIGYViS8DXvP6X/eqenY+e4VUMvweTey274cDRIA6M7A
- N2Nn179fzFfB7wqEFu68QY9+/jpcMaCD9N1Ygw8OU2yiMj6wrQnaPJ5
-X-Developer-Key: i=thedirtypanda001@gmail.com; a=ed25519;
- pk=r3RWSQDcZ1ZPSZzOZaryoWMxxfJPBDViV6zfaRNeO6Q=
-X-Endpoint-Received: by B4 Relay for thedirtypanda001@gmail.com/default
- with auth_id=1840
-X-Original-From: =?utf-8?q?Jessica_H=C3=B6ck?= <thedirtypanda001@gmail.com>
-Reply-To: thedirtypanda001@gmail.com
 Content-Transfer-Encoding: 8bit
 
-From: Jessica Höck <thedirtypanda001@gmail.com>
+Unplugging a DVB-capable cx231xx device can deadlock against a load of
+cx231xx-dvb. cx231xx_register_extension() holds cx231xx_devlist_mutex
+and calls dvb_init() for every listed device, which takes dev->lock.
+cx231xx_usb_disconnect() holds dev->lock and calls
+cx231xx_close_extension(), which takes cx231xx_devlist_mutex. The device
+stays on the list until cx231xx_release_resources(), after dev->lock is
+dropped. If cx231xx-dvb is loaded, for example when root reloads it,
+while a device that is already listed is being unplugged, modprobe and
+the USB hub thread block on each other, and that hub handles no more
+events. With lockdep enabled, the first unplug of such a device after
+the DVB extension has initialized it prints a circular locking
+dependency warning.
 
-Rename ChangePIDs() to av7110_change_pids() to follow the kernel
-coding style and avoid CamelCase warnings reported by checkpatch.pl.
+Call cx231xx_close_extension() after dev->lock is released, and decide
+whether to release the device from dev->users as read under the lock.
+Analog ioctls running under dev->lock reach dev->dvb through
+cx231xx_set_analog_freq() and cx231xx_reset_analog_tuner(), so
+dvb_fini() now takes dev->lock, nested inside cx231xx_devlist_mutex as
+in dvb_init(), only to detach dev->dvb, and unregisters and frees it
+after dropping the lock. cx231xx_audio_fini() must not run under
+dev->lock either: snd_card_free_when_closed() takes the PCM open_mutex
+to disconnect the PCM, and an ALSA open or close takes dev->lock while
+holding that mutex, so an ALSA close racing with the unplug deadlocks
+as well.
 
-Signed-off-by: Jessica Höck <thedirtypanda001@gmail.com>
+Found with slockdep.
+
+Fixes: 761f6cf6425e ("[media] cx231xx: fix race condition in DVB initialization")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/staging/media/av7110/av7110.c    | 10 +++++-----
- drivers/staging/media/av7110/av7110.h    |  4 ++--
- drivers/staging/media/av7110/av7110_av.c |  8 ++++----
- 3 files changed, 11 insertions(+), 11 deletions(-)
+ drivers/media/usb/cx231xx/cx231xx-cards.c |  7 +++++--
+ drivers/media/usb/cx231xx/cx231xx-dvb.c   | 12 +++++++++---
+ 2 files changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/staging/media/av7110/av7110.c b/drivers/staging/media/av7110/av7110.c
-index 432404eceaea..d302bb36f071 100644
---- a/drivers/staging/media/av7110/av7110.c
-+++ b/drivers/staging/media/av7110/av7110.c
-@@ -712,8 +712,8 @@ static inline int SetPIDs(struct av7110 *av7110, u16 vpid, u16 apid, u16 ttpid,
- 			     pcrpid, vpid, apid, ttpid, subpid, aflags);
- }
- 
--int ChangePIDs(struct av7110 *av7110, u16 vpid, u16 apid, u16 ttpid,
--	       u16 subpid, u16 pcrpid)
-+int av7110_change_pids(struct av7110 *av7110, u16 vpid, u16 apid, u16 ttpid,
-+		       u16 subpid, u16 pcrpid)
+diff --git a/drivers/media/usb/cx231xx/cx231xx-cards.c b/drivers/media/usb/cx231xx/cx231xx-cards.c
+index e4119a3bf2e33..b75248a0257a1 100644
+--- a/drivers/media/usb/cx231xx/cx231xx-cards.c
++++ b/drivers/media/usb/cx231xx/cx231xx-cards.c
+@@ -1931,6 +1931,7 @@ static int cx231xx_usb_probe(struct usb_interface *interface,
+ static void cx231xx_usb_disconnect(struct usb_interface *interface)
  {
- 	int ret = 0;
+ 	struct cx231xx *dev;
++	int users;
  
-@@ -850,13 +850,13 @@ static int dvb_feed_start_pid(struct dvb_demux_feed *dvbdmxfeed)
- 	npids[i] = (pid[i] & 0x8000) ? 0 : pid[i];
- 	if ((i == 2) && npids[i] && (dvbdmxfeed->ts_type & TS_PACKET)) {
- 		npids[i] = 0;
--		ret = ChangePIDs(av7110, npids[1], npids[0], npids[2], npids[3], npids[4]);
-+		ret = av7110_change_pids(av7110, npids[1], npids[0], npids[2], npids[3], npids[4]);
- 		if (!ret)
- 			ret = StartHWFilter(dvbdmxfeed->filter);
- 		return ret;
+ 	dev = usb_get_intfdata(interface);
+ 	usb_set_intfdata(interface, NULL);
+@@ -1968,11 +1969,13 @@ static void cx231xx_usb_disconnect(struct usb_interface *interface)
+ 	} else {
  	}
- 	if (dvbdmxfeed->pes_type <= 2 || dvbdmxfeed->pes_type == 4) {
--		ret = ChangePIDs(av7110, npids[1], npids[0], npids[2], npids[3], npids[4]);
-+		ret = av7110_change_pids(av7110, npids[1], npids[0], npids[2], npids[3], npids[4]);
- 		if (ret)
- 			return ret;
- 	}
-@@ -919,7 +919,7 @@ static int dvb_feed_stop_pid(struct dvb_demux_feed *dvbdmxfeed)
- 		break;
- 	}
- 	if (!ret)
--		ret = ChangePIDs(av7110, npids[1], npids[0], npids[2], npids[3], npids[4]);
-+		ret = av7110_change_pids(av7110, npids[1], npids[0], npids[2], npids[3], npids[4]);
- 	return ret;
+ 
+-	cx231xx_close_extension(dev);
++	users = dev->users;
+ 
+ 	mutex_unlock(&dev->lock);
+ 
+-	if (!dev->users)
++	cx231xx_close_extension(dev);
++
++	if (!users)
+ 		cx231xx_release_resources(dev);
  }
  
-diff --git a/drivers/staging/media/av7110/av7110.h b/drivers/staging/media/av7110/av7110.h
-index 797dda437cbe..713c2641916e 100644
---- a/drivers/staging/media/av7110/av7110.h
-+++ b/drivers/staging/media/av7110/av7110.h
-@@ -286,8 +286,8 @@ struct av7110 {
- 	int (*fe_set_frontend)(struct dvb_frontend *fe);
- };
+diff --git a/drivers/media/usb/cx231xx/cx231xx-dvb.c b/drivers/media/usb/cx231xx/cx231xx-dvb.c
+index 472a4405a1056..37a8549dcec05 100644
+--- a/drivers/media/usb/cx231xx/cx231xx-dvb.c
++++ b/drivers/media/usb/cx231xx/cx231xx-dvb.c
+@@ -1140,17 +1140,23 @@ static int dvb_init(struct cx231xx *dev)
  
--int ChangePIDs(struct av7110 *av7110, u16 vpid, u16 apid, u16 ttpid,
--	       u16 subpid, u16 pcrpid);
-+int av7110_change_pids(struct av7110 *av7110, u16 vpid, u16 apid, u16 ttpid,
-+		       u16 subpid, u16 pcrpid);
+ static int dvb_fini(struct cx231xx *dev)
+ {
++	struct cx231xx_dvb *dvb;
++
+ 	if (!dev->board.has_dvb) {
+ 		/* This device does not support the extension */
+ 		return 0;
+ 	}
  
- void av7110_ir_handler(struct av7110 *av7110, u32 ircom);
- int av7110_set_ir_config(struct av7110 *av7110);
-diff --git a/drivers/staging/media/av7110/av7110_av.c b/drivers/staging/media/av7110/av7110_av.c
-index 22f1335d371b..906f7e1cf4a8 100644
---- a/drivers/staging/media/av7110/av7110_av.c
-+++ b/drivers/staging/media/av7110/av7110_av.c
-@@ -349,10 +349,10 @@ int av7110_set_vidmode(struct av7110 *av7110, enum av7110_video_mode mode)
- 			    AV7110_LOAD_VID_CODE, 1, mode);
+-	if (dev->dvb) {
+-		unregister_dvb(dev->dvb);
+-		kfree(dev->dvb);
++	scoped_guard(mutex, &dev->lock) {
++		dvb = dev->dvb;
+ 		dev->dvb = NULL;
+ 	}
  
- 	if (!ret && !av7110->playing) {
--		ret = ChangePIDs(av7110, av7110->pids[DMX_PES_VIDEO],
--				 av7110->pids[DMX_PES_AUDIO],
--			   av7110->pids[DMX_PES_TELETEXT],
--			   0, av7110->pids[DMX_PES_PCR]);
-+		ret = av7110_change_pids(av7110, av7110->pids[DMX_PES_VIDEO],
-+					 av7110->pids[DMX_PES_AUDIO],
-+					 av7110->pids[DMX_PES_TELETEXT], 0,
-+					 av7110->pids[DMX_PES_PCR]);
- 		if (!ret)
- 			ret = av7110_fw_cmd(av7110, COMTYPE_PIDFILTER,
- 					    AV7110_SCAN, 0);
-
----
-base-commit: 75ac49dbd67ae4054bc6e9ec7174b1fa9f0372b2
-change-id: 20261217-kernel-fix-av7110-change-pids-831470cd31b7
-
-Best regards,
---  
-Jessica Höck <thedirtypanda001@gmail.com>
-
++	if (dvb) {
++		unregister_dvb(dvb);
++		kfree(dvb);
++	}
++
+ 	return 0;
+ }
+ 
+-- 
+2.53.0
 
