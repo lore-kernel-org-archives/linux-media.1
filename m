@@ -1,58 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.243.27.206
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507855;
-	b=ntZAUPVzLAWHejb1aanX1+ti9aPQ5zxCIKj79GfY7Q5if99+2QiHJTfmjzwDQydqj5Xh
-	 kOVmeN2tAOhfX12MnxrEvrUNqqSEWnnWhI9fuhgZmsqRcb02qphcHb8rGh/TDWquox/2Z
-	 9jGMPxlB6vQYrXRzN7G5bCkReIEF2eawtdv/e/2qD1kY7MNVGGqDKaxNw2YwlYLpFmIHF
-	 3GYdqT1bK3xv7YFUCD3Q1thLXlgbYQllt9+zyR597n3tlf+SjbISnHHOpV6fCxjeYMPet
-	 DMxm9VoFDLoucKyyh1n1HQ4y3bR1aCX9EpWcgcA5aATbyImXPZ/+LUP9ZsQvGPcV8GA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507855;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=q8Rx/CB5bZ74U8lXjmAfcHZy+EdBTd+FBdM2ATYh1GQ=;
-	b=3iEPPFKnmgZVdXgfdZuJPIYoAogy60OVfAx0LVEeRWXGHWndUE8Cx3JXCl5tmQ9NCHMK
-	 jXU2uZS7PzxNiOfe4Vn28tjkjjggCGKGa6JDA0ujnB64j1S20acGNEebGmn6rW8EUiwfa
-	 efvPAC6n/LtputXwEjmYq3+oCiElAdBm92yz2M4Db3Jpu6o+MVJrvGBDc0V2dOIhUm0P3
-	 VZcojbw8LJeSd3Ct9lc1aQNuDQlFhUYpLlMgHY+iuCL41Txb5hubWuoBnJYuLr7UD2RFb
-	 Q4AyLM//pU4yIKBccPVU1Agmpf1XIGmQWBRzrXAnBLSu9oBv8l2/q3x+oTHNFsHLGCA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mess.org;
-	spf=pass smtp.mailfrom=mess.org;
-	dkim=pass header.d=mess.org header.i=@mess.org header.a=rsa-sha256 header.s=2020 header.b=oeib94F4;
-	arc=none smtp.remote-ip=92.243.27.206
-Received: from extorris.mess.org (extorris.mess.org [92.243.27.206])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797510064;
+	b=OqfHKjAZkd31dy2FLA7b5KiwvEU3B2uF1ht1LYkGugQn9/HVaJ9Wv1WhPlVV82//lUuw
+	 UoWwYTd1UTO8pWHO8sK9e7NV2twgc2dbmKDFvkCJSWRSpRjpJgrZjga78N0kCKuZxBXp/
+	 YajHZ/R4gFKE/vRp13RaOF5Luxqm4mQZan6dPvaLsPCq7kdiM1g7uYxcC8DN5WhBrW7Qu
+	 LxIwfYOTRhZkEz+m8aYsSBHz0Q1Ah2v+PRGWMoQ9AZ5RZV94W0Mo8erT8yzNQlkZpWqVD
+	 kSXR0OZ9hyjqVTlVfsCkBn8OdCzL1GdhdRQ8OcuikwdsQar3V3/eoCUNaCxHsiCfYYA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510064;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received;
+	bh=smCz7R/gDssh7xo/EuyWU+znSRdzxzy/Gh9CgQ6xsVw=;
+	b=31gByQXO6WDDHicHF6omj0akf/iQHExgYjYuytDPa031F8GjiSMVguw2OkCguWdI6CCs
+	 KwAxcfQlt6r+LCcaGDBp0wyQN4oe8OFk0f7KF5cLce4PthFshai+Jd2p7lwHpeCBb+vZi
+	 MagFXuhQFqg/WJ0Ca3WfsvLU7fweGxrPrS+AjXI55vBRQLylP/+n+fyTwa0KRMviSh9hY
+	 AwBgvlZ0SrY4W7ZYZr+7MlfjIPpj2k3kMTaPlECi6KnOWqWk/SiDSzjYockuaoTFm1IRY
+	 b0c84IajPIkBmcW3nVWR53Cy7Sn5mmRfGUC6+1cg4saX/LTLAM6sjR9omgQoi2a1d5g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b="2PKJ/qfl";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5825606A329;
+	Thu, 17 Dec 2026 12:21:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=2PKJ/qfl
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797510064;
+	b=awLVc/jhj97L1kxZBiHScupcsRhv8mEw7D+9YMnd9gwz8J4sWg2sDz39ta6TUjbGDhv1
+	 o4BoBqJ+DqsxOcmh1OhMPWZv5Cb0LQjvjb9FtE+bax35+YEWIR73qWksOtVG6ycrD522B
+	 kD4OYrjYyFrZsmjrsC7sFTxtD94GnB0IGRtVLcdAHcN9oFWT+Jst1m/y/+FJt6PbAn6M4
+	 4sjHO5ZGnPTBnj5uri2k70iICKwP7lokdyF+RXKLSoNn4sVnGeW9qdJqW+q16yfaQKG3y
+	 VvxW9CM6SiZ5PfVK9zM94c2U5Ynd6RfPznWxk3g3qes5b4FEcRSDLnnGA2fvli3AftA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797510064;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
+	bh=smCz7R/gDssh7xo/EuyWU+znSRdzxzy/Gh9CgQ6xsVw=;
+	b=M2LSHBjrtzDdCXSRSuRTFifaqXC3LDi7lwrto2M+Ma5nXErVupSo8aPfElrJuolloiDy
+	 s+AE3pstKbdEZaqeB0iYQVzI+tLK1TeKi1BLqFTBuN22//708q67+RpGmvWwEdFYoRdMy
+	 1VlETpbEkJq1DlH2JQkmj3KBUpaEbztN97+uvuGSt4Ws1B/BQap4IDDpdhFeFAEc2Jieq
+	 IWV4VqrfjSk/+7ee1H111PQjgdowkDzkuTAw5VtYpbPSJB/HE+yO+bDlsIjWwJfk6yhEV
+	 ZB0psPfLQ+/pNT2szqm9BtCNztccrxalTUsaj86MAWT41GVsF+xdbtnn5ghO/FWfo7g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA29606A31D
-	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 11:44:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBA29606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mess.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mess.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mess.org header.i=@mess.org header.a=rsa-sha256 header.s=2020 header.b=oeib94F4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mess.org; s=2020;
-	t=1797507846; bh=TzRx64q7XarKilnRIcjO34eHEYSYLoPQNSQCvO6Ch9I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=oeib94F4Veht/jwPWV3OuzLyzC6vs3u74ZyBNQ1GyJ5HRo3uU/3hkxGoO517oq9od
-	 Cz+1GeO339mPTi0grauuqxsAYfldSvoh0SF0qUQIFNcPTk+S9DF/w0++8kqB1fdRvX
-	 wuXfv6tNM+KXsN9DMHRSJo+q+k21JeSzSW++rjxWsa6CZRc12bPxk/Wj8NuuOontON
-	 s9eli3kNX6XTHbbC0DG3Vg1m791/4QazEPeWpJF6Flz8sXtn4/8vT0UMFRe0OaUSVy
-	 uYdFXI+951u4gyJCYZ5pUoLV2mGdxZ9XaFRFTPNlovWjge9kE3d+IJeDrNXROxEY37
-	 GqJYAzNOIOdhQ==
-Received: by extorris.mess.org (Postfix, from userid 1001)
-	id E95D2409E1; Thu, 17 Dec 2026 11:44:06 +0000 (GMT)
-Date: Thu, 17 Dec 2026 11:44:06 +0000
-From: Sean Young <sean@mess.org>
-To: Yao Yiqi <yaoyiqi3@huawei.com>
-Cc: mchehab@kernel.org, hverkuil+cisco@kernel.org,
-	linux-media@vger.kernel.org, tanghui20@huawei.com,
-	yusongping@huawei.com
-Subject: Re: [PATCH] media: rc: Don't free rc_map for IR raw TX devices
-Message-ID: <ayPLBj6FgdSJzfXa@extorris.mess.org>
-References: <20261217082511.1625284-1-yaoyiqi3@huawei.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id C1F7E1F01565;
+	Thu, 17 Dec 2026 12:21:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
+	t=1797510064; bh=smCz7R/gDssh7xo/EuyWU+znSRdzxzy/Gh9CgQ6xsVw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=2PKJ/qfl83hK36S1GUSxvqBkhb5F57I6Xun1vN2OkmsJQIxBGoODg8yDFSomIzdPk
+	 KDtmxur5qJ8Ez1fdSAoqKSMJ1AMpdBs14UZgliPEVw6lKTmZhevCu2XByO00JI3U9E
+	 uJ9P2+X4MfL19XjsTOWatiqtqf83a3JIIl9sF4Cc=
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 53C2854C40;
+	Thu, 17 Dec 2026 12:21:03 +0000 (UTC)
+From: Richard Leitner <richard.leitner@linux.dev>
+Date: Thu, 17 Dec 2026 13:20:53 +0100
+Subject: [PATCH v3 2/3] dt-bindings: media: i2c: Add
+ vision-components,mipi-module-controller
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -62,51 +78,183 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217082511.1625284-1-yaoyiqi3@huawei.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-vc-mipi-ctrl-v3-2-f3ae3b8cf5ff@linux.dev>
+References: <20261217-vc-mipi-ctrl-v3-0-f3ae3b8cf5ff@linux.dev>
+In-Reply-To: <20261217-vc-mipi-ctrl-v3-0-f3ae3b8cf5ff@linux.dev>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: Richard Leitner <richard.leitner@linux.dev>, 
+ Alexander Stein <alexander.stein@ew.tq-group.com>, 
+ Gyula Kelemen <gyula.kelemen@advasolutions.com>, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797510062; l=5603;
+ i=richard.leitner@linux.dev; s=20250225; h=from:subject:message-id;
+ bh=clAuorNO5krBvQhxpOtLyBVU046G1YGHKfyDXaZncxQ=;
+ b=cPXQXfbEi30hj7X9R1WgR7lD/X/dY84nxUQTvmN031d+ejI+ZG3oMpuS6G3o02FFCwInEKk6U
+ pVwnNevPAFRDH2Mi8DhgOzpl4y2GNhu1/QQL8pCI2vL12zv0s2JjwTZ
+X-Developer-Key: i=richard.leitner@linux.dev; a=ed25519;
+ pk=8hZNyyyQFqZ5ruVJsSGBSPIrmJpfDm5HwHU4QVOP1Pk=
+X-Endpoint-Received: by B4 Relay for richard.leitner@linux.dev/20250225
+ with auth_id=350
 
-On Thu, Dec 17, 2026 at 08:25:11AM +0000, Yao Yiqi wrote:
-> ir_free_table() takes rc_map->lock, but rc_map->lock is only
-> initialized in rc_allocate_device() for non-TX devices. Commit
-> ab9567336171 ("media: rc: Add missing locking for keymap") added
-> the spinlock to ir_free_table() and skipped the call for TX devices
-> in rc_register_device(), but rc_unregister_device() still calls
-> rc_free_rx_device() which unconditionally calls ir_free_table().
-> This results in taking an uninitialized spinlock when an IR raw TX
-> device is removed.
+Vision Components MIPI camera modules feature an FPGA-based controller
+between the module connector and the image sensor. The controller sits
+on the host I2C bus and forwards I2C transactions addressed to the
+sensor onto a separate, sensor-facing I2C bus. It also provides the
+sensor clock, derived from an oscillator on the module, and switches
+the on-module sensor supplies.
 
-This should already be fixed in
+This binding describes this FPGA-based controller as a single, generic
+compatible. All VC MIPI modules use the same controller with the same
+register interface regardless of the attached sensor.
 
-https://gitlab.freedesktop.org/linux-media/media-committers/-/commit/d436c7f8ea273f01ec8d11648700f8103aeae27b
+This stability "guarantee" is based on information from the vendor and
+on about a decade of experience with these modules. Differences
+observed so far come from FPGA bitstream revisions that fix bugs. They
+do not change the register interface, are not tied to a sensor type and
+cannot be distinguished by a sensor-specific compatible.
 
-> 
-> Skip ir_free_table() for TX devices in rc_free_rx_device() as well,
-> matching the check in rc_register_device() and the original intent
-> that TX devices don't use rc_map.
-> 
-> Fixes: ab9567336171e4 ("media: rc: Add missing locking for keymap")
-> Signed-off-by: Yao Yiqi <yaoyiqi3@huawei.com>
-> ---
->  drivers/media/rc/rc-main.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/media/rc/rc-main.c b/drivers/media/rc/rc-main.c
-> index 4bf645ac8d7b..268a39d5b4b7 100644
-> --- a/drivers/media/rc/rc-main.c
-> +++ b/drivers/media/rc/rc-main.c
-> @@ -1933,7 +1933,8 @@ static void rc_free_rx_device(struct rc_dev *dev)
+Should a module ever expose an incompatible interface a more specific
+compatible can be added then.
 
-Why should rc_free_rx_device() be called for tx-only devices?
+Signed-off-by: Richard Leitner <richard.leitner@linux.dev>
+---
+ .../vision-components,mipi-module-controller.yaml  | 100 +++++++++++++++++++++
+ MAINTAINERS                                        |   7 ++
+ 2 files changed, 107 insertions(+)
 
->  	if (dev->input_dev)
->  		input_unregister_device(dev->input_dev);
->  
-> -	ir_free_table(&dev->rc_map);
-> +	if (dev->driver_type != RC_DRIVER_IR_RAW_TX)
-> +		ir_free_table(&dev->rc_map);
->  }
->  
->  int rc_register_device(struct rc_dev *dev)
-> -- 
-> 2.34.1
+diff --git a/Documentation/devicetree/bindings/media/i2c/vision-components,mipi-module-controller.yaml b/Documentation/devicetree/bindings/media/i2c/vision-components,mipi-module-controller.yaml
+new file mode 100644
+index 0000000000000..80c5cf346f450
+--- /dev/null
++++ b/Documentation/devicetree/bindings/media/i2c/vision-components,mipi-module-controller.yaml
+@@ -0,0 +1,100 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/media/i2c/vision-components,mipi-module-controller.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Vision Components MIPI Camera Module Controller
++
++maintainers:
++  - Laurent Pinchart <laurent.pinchart@ideasonboard.com>
++  - Richard Leitner <richard.leitner@linux.dev>
++
++description: |-
++  The VC MIPI camera module controller is an I2C-accessible system controller
++  found on VC MIPI camera modules from Vision Components. It is implemented as
++  an FPGA-based soft core and provides unified register interface capabilities
++  for camera module control and sequencing, along with management of on-board
++  power supplies and clock generation.
++
++  The controller has two I2C interfaces, one towards the host and one towards
++  the sensor. It forwards all I2C transactions addressed to the sensor to the
++  downstream aka tunneled I2C bus. Therefore the sensor can be directly
++  accessed from the host bus. The sensor device is represented by a child node
++  in the device tree and communicates through the normal sensor device driver.
++
++  The controller also offers an optional sensor abstraction interface, which
++  is not what this binding aims for. Instead it describes the direct sensor
++  access through the tunneled I2C bus use-case.
++
++properties:
++  compatible:
++    const: vision-components,mipi-module-controller
++
++  reg:
++    maxItems: 1
++
++  vcc-supply:
++    description: Power supply of the module (3.3V)
++
++  '#clock-cells':
++    const: 0
++
++  clock-frequency:
++    description: Frequency of the sensor clock provided by the module
++
++  i2c-tunnel:
++    $ref: /schemas/i2c/i2c-controller.yaml#
++    description: Tunneled downstream I2C port towards the imaging sensor
++    unevaluatedProperties: false
++
++required:
++  - compatible
++  - reg
++  - vcc-supply
++  - '#clock-cells'
++  - clock-frequency
++  - i2c-tunnel
++
++additionalProperties: false
++
++examples:
++  - |
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        vc_mipi_ctrl: controller@10 {
++            compatible = "vision-components,mipi-module-controller";
++            reg = <0x10>;
++            vcc-supply = <&cam_3v3>;
++
++            #clock-cells = <0>;
++            clock-frequency = <24000000>;
++
++            i2c-tunnel {
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                camera@60 {
++                    compatible = "ovti,ov9281";
++                    reg = <0x60>;
++
++                    clocks = <&vc_mipi_ctrl>;
++
++                    avdd-supply = <&vc_mipi_ctrl>;
++                    dvdd-supply = <&vc_mipi_ctrl>;
++                    dovdd-supply = <&vc_mipi_ctrl>;
++
++                    port {
++                        endpoint {
++                            remote-endpoint = <&mipi_csi_0_in>;
++                            data-lanes = <1 2>;
++                            link-frequencies = /bits/ 64 <400000000>;
++                        };
++                    };
++                };
++            };
++        };
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2f49dfb82fa26..47a3890687744 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -29886,6 +29886,13 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/iio/light/vishay,veml6075.yaml
+ F:	drivers/iio/light/veml6075.c
+ 
++VISION COMPONENTS MIPI MODULE CONTROLLER DRIVER
++M:	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
++M:	Richard Leitner <richard.leitner@linux.dev>
++L:	linux-media@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/media/i2c/vision-components,mipi-module-controller.yaml
++
+ VISL VIRTUAL STATELESS DECODER DRIVER
+ M:	Daniel Almeida <daniel.almeida@collabora.com>
+ L:	linux-media@vger.kernel.org
+
+-- 
+2.53.0
+
+
