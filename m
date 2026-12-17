@@ -1,96 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797500981;
-	b=VzLoL4jQmKjzd+JSzOr3H0yJr0+RWQR4gRNwr5rErG4ehcv4yFBLfdyDbcmQgLXQvmWK
-	 YkifMcfgbMYoOGb6koe+jhp3aHOTX0plbENis5OtyEdEhV/vegWKP3/z85poSFpPznWub
-	 2mpk2pTPlM7MpVf9f8hvFdhmgAgM77E+RNyL2lCawHLfm7SaAFUIUjzQSaGCvTqCAVI0f
-	 4zF7zVIdhdFLBZ5oavNxXCFjBKUwhIfE42JeL5v8XKiESbt5rMx4KgkuzWNhP9mZTIHSd
-	 Xi+ZQa+28+49dZASTxMAUP0B47cYy2AeRU1K9bMVP/PhLq1VhlGkmJglm3ttPN62+hA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500981;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=RSRjF0kNIMyVhE3OZIdYZhnXWtzB6nq+UFTyv/FHeO8=;
-	b=5cU3qm92nhSIxU3/dIwIAdB1HUSSttsBjZzE3YTpFPPSvXoojEDjiWLCyOGG8YYXRlJE
-	 WlwzxzZBxzuvb0YwNYHs7SDh9Z2yDsHAflhgWZzVs6y2qrKk+HQB9gJlZzhCRIB3ZF4Rq
-	 we/lydMwsXdsBNzoZb50DuzAD2wX2coNDODJ65thg6EgYMBTNozeJxjiTKiEpTSIEGAzH
-	 Ry5feq/9ytgKWoqJJPfdbsQILw1unOWG6sjYSUxw3nT/w7Vyj5HPkwZnvZVj2vau8mQXG
-	 YYJTxcHHXY4lvZm5yqEZS5a76OvBxzagX9HQR5/u73vNi2pV+Tg6es8agV3n3hVn92Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=JHo+TunJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.51
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013051.outbound.protection.outlook.com [40.93.196.51])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797501223;
+	b=f0UNWjoyDCmHvxKUAI07VyM/HbNrYhDPU1+iQnThb8jv6KWpAAMbDS8+k9MV8gGD4O7r
+	 +TBXGvBqpz87WiitDSPNUPY6QmuEkkZ/jAq1kVEC1L6XG51xTyOsAYlFkcnoJrHxXsyz1
+	 LsWBLYxcw9gDmISfnyiuOpIczvRAQqSFlJco6w6Pu0jIrpFIE1iHe2QoM5wfj6MHkzAi0
+	 AkkvQ9wzkopbgyLzZ+pUVb6pzaBmrFpUs55uTqyVnhMaKnVFXewQU6uHs7dKNJW4UhZHQ
+	 RpodLoTxeLBuimo74mvGvKFxAHtHB7GfG4Pzb1fjLXAorSyzvLd/m3wyoKtn5iqNgOQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501223;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=2rjuaO4FN4BhWJbl/5P7NbmD6tzPR6A0GZWVS7IK7Es=;
+	b=gTyUVAYK5RpSn8CfNUfYQp66rnhgU87/lVX8kUfDsfXqm7KmDPtUstNJob1DF+p33Gyx
+	 nv64cP+25l7wXyUsEPrayC/dpxCs0YGaGm/c21yMB3t65SiZy02ffnmVMaK7PMWxuj57H
+	 re2/8xaM/ZmoxnB1udfhYrsS+ICbU9wiWlEda0UDtXX3gHvT89g8iIAKLX4Jl/1eRq/Qb
+	 Of83f6JUUNxh2OAHfjZ4KMSDZm4BOG4cGkgbz0eqlOVY1cSWTapswNhvEL5L5FIl+aoQP
+	 8SwW268b3/j0Gg8BE23YSrjWpOTDYBnVTPgAIrg4Iy0u+UQ/pQIwR8g1c4CtD9DjIRg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Pgovs5gt;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82FD7606A687;
-	Thu, 17 Dec 2026 09:49:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82FD7606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7619C606A31D;
+	Thu, 17 Dec 2026 09:53:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7619C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=JHo+TunJ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=C+T8vUuOCakjV2IK6ysRR+yiWyQ5Pi8GlJM16VeDOXFRxi14oe+ZCj9Fmp10XQxo8/et8rle6Vo3EKwkaXWie+u+SpZcTogS9sn3qAcm1gfaZx8gMATESC1kwXtuzluwHpgNHn4rQKuaNgiLEiaHX23oW3xZFVHSM7Wha7+QySP5zQSeF+FHU5bzLY0HSo5ZELXdUPLb8JnoN7Gn3AKjJonYNqGFmucuKw7MDLVbBo/lQoerxu3DD/xDBOpNVZQA27Z1WuA3ELuG5VBs/0f50jK1sBXK40oNcU0X4mOHUOkOhVThKh703vYfPMPi1hTUZI9aAaucGNOEAjFWOL7MXw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RSRjF0kNIMyVhE3OZIdYZhnXWtzB6nq+UFTyv/FHeO8=;
- b=HKqRtrnwYd/KTZ9ULjBZXEPRo9erqZj5bOMPSAVqXjDF7/78gQW6+Jd7vaoS+sZ1GuaXjMK8Vde+3875BaGEnWeTSQmzRdGOKgUEMBG4lyFog988Yi3Q5F2ucD8SUMIAflQu6BD0dT8ADbS0CsaHTGZVrd2PaYQ9WCbV6LY2mwTHUz6TfAFLmCpuzt29jxLLN3jBQ5BVGZIDzH62wOnNTukfYSE6ef3x5wV1CkthcpZHrPBnDRL3kiSREpsNOf6hCbD+naJkTAWsi1g7DDN+nNAzfPfQI9JZWuPLKLLqpghDfBh3LrFiOil+KMESVIqjbTaXeo/g3NSTo/YJpF4Pwg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=RSRjF0kNIMyVhE3OZIdYZhnXWtzB6nq+UFTyv/FHeO8=;
- b=JHo+TunJDlYghfDEVdJ3xOYTTHUsCK2OttAHFMFyEL/pgNvGcbVbWJhEFUMM+qpLo8yINRL9sWxJBmPRHOSmPFU6OdbZx7dFZfr/el6qe41JR09euUfPT++L2fb6wUcPLMpTVVJf2vQw5BSQeilzD6umiLHLTVpiDKJaPv/Nw0I=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by PH7PR12MB5735.namprd12.prod.outlook.com (2603:10b6:510:1e2::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
- 2026 09:49:36 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Thu, 17 Dec 2026
- 09:49:36 +0000
-Message-ID: <3b2d50c7-d1c9-4364-931d-bfc8fee082ca@amd.com>
-Date: Thu, 17 Dec 2026 10:49:31 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] dma-buf/udmabuf: serialize sg_table init and map
- bidirectionally
-To: luob87709@gmail.com, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>
-Cc: Sumit Semwal <sumit.semwal@linaro.org>,
- Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261217033751.512-1-luob87709@gmail.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261217033751.512-1-luob87709@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: LV3P220CA0040.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:408:2c7::7) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Pgovs5gt
+Received: from [192.168.1.7] (unknown [93.65.100.155])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 9785A177;
+	Thu, 17 Dec 2026 10:50:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797501041;
+	bh=QaJ5yfB0HmfN9P8UhSitfGsgIkOxAMsxJl++jegPWUQ=;
+	h=From:Subject:Date:To:Cc:From;
+	b=Pgovs5gtThwRDXlWSSCk9y4Elgt3sUZGeVKCbTSJhKAR1jU8WOGB3I8UIv4NosP+9
+	 v2zeGbqfc8yWXt8UP0UqLC46NoDaOQHrCgoHXp8sIkGYKBbfkF4yNifucFZKLTUz63
+	 X39xs4+JcRdgPFWCLfT+6gE2xbeWc8bg7cKr3rw4=
+From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+Subject: [PATCH v3 00/24] media: Add support for multi-context operations
+Date: Thu, 17 Dec 2026 10:53:13 +0100
+Message-Id: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -100,235 +56,284 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|PH7PR12MB5735:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5d6b19d8-6a94-4d01-c30c-08df5c230f98
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|7416014|23010399003|366016|376014|5023799004|56012099006|6133799003|11063799006|22082099003|18002099003|261022075727099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|261102130727099003|261021121427099003|261009223027099003|261102123227099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	f5k1/mAbxHi+nr+u3DmSCgrOM4t5a3wvBRqb4TsEwLXOsoqT48UwpeLeAUk6VukdvA3fbeYz019Z9Z7mwG9R1XZuapjfczAdZJwqlM571kQ6xk2FvPyRwOL3QGN1xNShiIXWRisL+a7Gg6iPWqpwdGqGRWAQ8Lgbrd5nNxACjb1XqQsjfSTzkYURTp9hbwfbBLmv3gqThbDlXk9+5h/hwY30sEK7d8ewhKFBLhyaNH8ZApzUISHDplcmSUBv1Tk1uWQuvEyHze2XlTWTbk7Nc+nwewUF/zAl1gwQx/NVQq/QURzcfvepUCz1F1+13sETcqABbihGrv//S2t6KoIfge7OeCYrVYqwr+h4JA96r1bYI82tdI0cW2+98M186r+oonALClsoJszhb1DQEr2kAy4yNmnVCbBgUuuQq2c0OxJ+zPNDVBBjZ2oJgXL8X5b+btLl+ex5ymp8vaLBVfVDsrP/2R4joDsX/6R9qlM8xVzH5f27/MWYKd91gvsE+F6I4hPk649jvO81C1dwDMNYCVdf8uXP7KUpTVqT8Ob8tI0j+yhuujwufBt30OY0bZEkcm3bytk6ZkWK+MsOWfdZdRMESvGpfAkVVadpAvqnuhEU6H6VhQkAa1d6zx6pHqB+oxERNTPAYLamz9rOBLlaV+XiEWPTjuLC62gtPTWiKss=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(23010399003)(366016)(376014)(5023799004)(56012099006)(6133799003)(11063799006)(22082099003)(18002099003)(261022075727099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(261102130727099003)(261021121427099003)(261009223027099003)(261102123227099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?d1gyL1RTYlJja2h6YzJ3WEF1SVV3dVY5RkxLeVhNZkRrd1REZCs2dGtHNEFS?=
- =?utf-8?B?VVNhTG9FYVdlK3JHNmhqWTFhaDMvak45Vy9ZTGZXdFBCUnU5eStnWVpaM3Jy?=
- =?utf-8?B?TUtVc2ZWaHlRMFBjTFZDbld6MllLeHVkQmRZaHFWa29KVHdYZVRYTlQ3eTg1?=
- =?utf-8?B?QlVhQk1wRERiMnhOZVBKOGQ2bUd3Y29JUG1EcHdWSUdoOUxrVEt6cXZlZ1dp?=
- =?utf-8?B?TDRPb29qVUVqdmt4K0d0NEU1VExaMDFBaWtnNmJtYkFwZnU2eThlekdnVUNs?=
- =?utf-8?B?MENuWWM3b2xMc0dmWldFYkJ2dzcvaFF2UlpjRmlkRlNjRk9iK1U2Q3BoaWNw?=
- =?utf-8?B?dTRVOGlBVGVtMS9BdGsyNTVBMXZTelBhOThSaStqU3ZyQis1WW1jaUNjRFlY?=
- =?utf-8?B?Q1NWK243Z0Jub0o1bExrTjQ3bXR1L3ZzWSt0OGFjZFBvblA2dFV5bHpvVXRm?=
- =?utf-8?B?WXU3dzlTR2pWZkhHdUZiS0J4SjRLZEQvN2pydmdQQlhGb3dzOHc3cEF0YWJJ?=
- =?utf-8?B?YTg2UERPL3VLaHhiNmlQL1NhNHpWYkZKVTYwallObWVFQzlmWWE5K05DbW1S?=
- =?utf-8?B?LzgrS3BYU1p3Y0F3SWdTZElqSHRqL0RoRElFQlBEbmxiSTZHNkgwTFFWMmNC?=
- =?utf-8?B?dXhFU3VkU0NrTEkzcm0zUHAzakwwdU1aM1FFWHJPVExmSXkyNFE1eERTVE95?=
- =?utf-8?B?QXgwVjMwYUZxMmdJR1RBWWdLZFlDa2FHZGV3Z0hDZXQ1Z1AzdjI5SUVoTUNB?=
- =?utf-8?B?ZzJGNncxQ3ZQYk9GRVE1bnFOS3lRblJpNlg5THh1bGNCdWkrcWJBWDd3Qld0?=
- =?utf-8?B?LzdIWU1ic2hEMnROVkduVTN0eFgyeW4yMnZBZmRCRHkrREFVQ1orTlJQTUUx?=
- =?utf-8?B?SDZxTTJnNHZ3eElEYXo5MDZDK1ZmM3hEcWV4ZU1kV0dFL2pnK1hMNld6dTU0?=
- =?utf-8?B?ZU9WdUNTZXZXUS9LRFVXUTQ0VWxWbHh4cy9ERU5TT1BLK1pqWk40NExDQUls?=
- =?utf-8?B?K0MrY2dsTEwvU1dPRXhHWFBkK0hCS3hwRWY5ZHhGdGc0UDgrMHR1M1ErNmsv?=
- =?utf-8?B?emJJU0pMNkJhWTdwV1dJVEh2RmpZb2ZObG1FcFhMRGFpS28xaHk2eDB0STd5?=
- =?utf-8?B?ejF2YTV0Wko2K0Z6dnZRK3R0MHg3cGxiK1BZd2tDVEJ4U3lmV2RIcEh4MWdo?=
- =?utf-8?B?VExWbjJ5NkNmWVcyMTBzWXppTld5bm16cWxvb0J6NVhhV0hZejRjb1djc0F2?=
- =?utf-8?B?LytvT0RFc1ppa3cwZERPVlFvdFg2bU1KVm5vZ0gva1dGOVp3TTVvdHpwZ3RT?=
- =?utf-8?B?UFI1TXdUSmRCZHo1U0F5VVlSWkJQTXNVT3NyNHlzczExWlV4NDFjMUpxT2k5?=
- =?utf-8?B?RWJtUlBLL2ZQd0hhVGtYelIyTGk1a0ZPQXFtWHdtbFR4RjcweDVFQm9UYnhl?=
- =?utf-8?B?cktHZTRrd3RtVk1wbFZsQlFLb2xydlAvblpyaFAvV0hRWGFsaHZ4Q0N4Skpn?=
- =?utf-8?B?NDBoWXAzYUV0OThkSGdUQ3pTUUlrSGorQ1dWanN5a01namc3dHlHWEdIS1B3?=
- =?utf-8?B?QXgyQ2gyMkx5MGdkK29iTFRJVlhNWWZ2U1pBQ1E4K05MWXRGSlBUNEtFSDBC?=
- =?utf-8?B?azJKL0l4YUxqV3REUmVNd25vc2VZQ1BYc1V3cWpoY0htc2RjVmhFSkZhV2k0?=
- =?utf-8?B?RVQ3b1BHN0hkU09qeFRMODNyVnd1cXo2cktaTnQ2MjQzaVRWTWhQaHB5bEY4?=
- =?utf-8?B?S251eUtIcThYdFI2azZvUVh6dzhoOUl2a3h5dGlMTy9iZzVIRGFNc1ltNW0v?=
- =?utf-8?B?OUphMTllNWtpLzdUYXBkUmFtWFBaajNJd3RDRnBsSE1GK0tid3lZUmVwQkVP?=
- =?utf-8?B?ZlE0VWdkemJ4RTd6VExCTDZIa1VhTGE3eEFISTNCalRHRHYwQVJDQ0dCUnZ3?=
- =?utf-8?B?SUdLbzV3bEgzQ3BtM3dLUGhPMWZSa05HaWtUOHpHT1JPMU1PTnUwRFRXa3Z6?=
- =?utf-8?B?QUkrZjJYb3A2TEk4bjdRN2c5Q2tOS3g0bmJ0Ym1LQUE4T2IweVovTzJBM215?=
- =?utf-8?B?VXQzKzBUaXNuU1Y4OFBmNHRBSDdOUTdEWkN6TUNzZzg1NTI1c1FjR3JhMFps?=
- =?utf-8?B?ZkcvZS93bk9OTHBPd1RVcW1NVVBBZWM4MmFsUUtGeiswTlAyaEtXOG5RUnRa?=
- =?utf-8?B?MDZMcFBuVXdBdk5KZ3NsRm5NbWpBa3lvaTUrQ1BZVDVVayt3ci82OGhwb3Fy?=
- =?utf-8?B?ay9BRGVPRDc3M0lZNENKTkZpMGcrQkJrV0lGa3BDZDczZUlYMGI4eG9VbDAz?=
- =?utf-8?Q?Td4lqHd1BsXYA/lgnM?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5d6b19d8-6a94-4d01-c30c-08df5c230f98
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 09:49:36.7421
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +YGe1apPSkp2TopvdyAQZMS2jNWq7EoIV/E0fE+vIvxrx5baUeiGPGIA1HY++v2A
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB5735
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2OywrCMBBFf6Vk7UjS1r4Q8T/ERR5THbFNzaRFE
+ P/dWF0eOHPmvgRjIGTRZS8RcCEmPyYoNpmwVz1eEMglFrnMK5WrCob5Hsn6MeIzQtnWtaua0qA
+ qRDqZAvb0XHOn8495Nje08dv4GwEfc/oTf5owmhGsHwaKXdZj0ZpdL3dSll99QGa9juiy/bpBq
+ QZMCYu90gOIJ1hqkGAa2yin2kKb/kgONfvReB3cNpUP4vx+fwCkuWpI6gAAAA==
+X-Change-ID: 20261216-multicontext-4977d684be13
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+ Hans Verkuil <hverkuil@kernel.org>, 
+ Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
+ Kieran Bingham <kieran.bingham@ideasonboard.com>, 
+ Jai Luthra <jai.luthra@ideasonboard.com>, 
+ Dave Stevenson <dave.stevenson@raspberrypi.com>, 
+ Naushir Patuck <naush@raspberrypi.com>, 
+ David Plowman <david.plowman@raspberrypi.com>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Hans de Goede <hansg@kernel.org>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ Anthony McGivern <anthony.mcgivern@arm.com>, 
+ Vincenzo Frascino <vincenzo.frascino@arm.com>, 
+ Nayden Kanchev <nayden.kanchev@arm.com>, 
+ Konstantin Babin <konstantin.babin@arm.com>, 
+ Linus Walleij <linusw@kernel.org>, 
+ Michael Riesch <michael.riesch@collabora.com>, 
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Antoine Bouyer <antoine.bouyer@nxp.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>
+Cc: Jacopo Mondi <jacopo.mondi@ideasonboard.com>, 
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+ linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>, 
+ Hans Verkuil <hverkuil@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=11483;
+ i=jacopo.mondi@ideasonboard.com; h=from:subject:message-id;
+ bh=QaJ5yfB0HmfN9P8UhSitfGsgIkOxAMsxJl++jegPWUQ=;
+ b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EWqWlwVprFQ0S3HLjYAln4WR3FJcnpbnunm
+ i+hzc90reGJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxFgAKCRByNAaPFqFW
+ PM5eD/sHRw2kG9mGnHYgJYGhRLbd4+wCbndSbVTdqpkd701kOk6lsjlpWs3k9gynKefOs0O9Atl
+ lOys3I41OyhuzHgTpU82WMg9OBITD7OQqjaoxWICCgKY0h2nNAkGqwP4Lv27kV4eXS5Sj1KQt8d
+ Z+2frYRlXyLgKAweS+Fw6qbwCHtMcyOFW5/TCS4aorWAuWQkgh5Azef2h4QaoBxVjpf+7BIfI7Y
+ Hn7WWIIR62y8CaLLIhKrdGzTT3hZVCFlVdBHLOZ/dv1iOzzh2bAOo7ASiCYyty9V3Y/gmOdNbb7
+ KkbHxPU35SVBYvjCzkyNK/2pW8Xbj2Bo/P6tkuzq5QUCfldf4wRQJ0BodLx0mQ2R0uA7A1yc0Wv
+ fui4XPrlixsvo+6b0DUhi9BpJQtn/THjKinz3qv4Vv4rV4+foJ6xnzeQfKmHUQ4FUeF4vaWxQiz
+ qKE8bSAkX1+eoDsqCUYHA/KfHWwRqcuYDGpxr3QEZqqB8VbuhXFUV8AL/98rgsqcAlo/q/o55Xl
+ b1FKe7bYJOeoL/syMb/9hg3qbj7eX8ZM6c+x8evHVyLdByzb0yPfl9m1I6t26lcpGlvYLhBJRTl
+ UEx/1DnAt11JMZSxz4beUjMqd37BQ86379/p1ILkHH7x/VDmSFpPVtkR5Wzovm2tnrySOSgxlGU
+ xaWHJUFlLEcMuzg==
+X-Developer-Key: i=jacopo.mondi@ideasonboard.com; a=openpgp;
+ fpr=72392EDC88144A65C701EA9BA5826A2587AD026B
 
-On 12/17/26 04:37, Bin Luo via B4 Relay wrote:
-> From: Bin Luo <luob87709@gmail.com>
-> 
-> dma_buf_begin_cpu_access() and dma_buf_end_cpu_access() invoke the
-> exporter's .begin_cpu_access() and .end_cpu_access() callbacks without
-> holding any lock.  In udmabuf, begin_cpu_udmabuf() lazily allocates and
-> DMA-maps ubuf->sg without synchronization, causing three issues:
-> 
-> 1. Concurrent DMA_BUF_IOCTL_SYNC (DMA_BUF_SYNC_START) calls on a fresh
->    udmabuf race on `if (!ubuf->sg)` and concurrently call get_sg_table().
->    The overlapping writes to ubuf->sg leak both the displaced sg_table
->    allocations and their active DMA mappings, and trigger overlapping
->    cacheline warnings under CONFIG_DMA_API_DEBUG=y:
-> 
->    DMA-API: exceeded 7 overlapping mappings of cacheline 0x000000000028a0c0
->    WARNING: kernel/dma/debug.c:465 at add_dma_entry+0x312/0x3d0
->     debug_dma_map_sg+0x51b/0xcb0
->     dma_map_sgtable+0x6a/0xe0
->     get_sg_table.isra.0+0xcc/0x150
->     begin_cpu_udmabuf+0x161/0x230
-> 
-> 2. Assigning `ubuf->sg = get_sg_table(...)` before checking IS_ERR()
->    transiently exposes an ERR_PTR() in ubuf->sg to concurrent
->    begin_cpu_udmabuf() and end_cpu_udmabuf() callers.
-> 
-> 3. Mapping the cached buffer-wide ubuf->sg with the first caller's
->    unidirectional direction (e.g., DMA_FROM_DEVICE) triggers a DMA-API
->    direction-mismatch warning as soon as a subsequent sync uses a
->    different direction (e.g., DMA_TO_DEVICE or DMA_BIDIRECTIONAL):
-> 
->    DMA-API: misc udmabuf: device driver syncs DMA memory with different
->    direction [mapped with DMA_FROM_DEVICE] [synced with DMA_BIDIRECTIONAL]
->    WARNING: kernel/dma/debug.c:1183 at check_sync+0xd7b/0x1bd0
->     end_cpu_udmabuf+0x13e/0x1a0
-> 
-> Because ubuf->sg is write-once (allocated once in begin_cpu_udmabuf() and
-> freed only in release_udmabuf()), use smp_load_acquire() on the fast path
-> in both begin_cpu_udmabuf() and end_cpu_udmabuf(), and take a per-buffer
-> mutex only on the one-time NULL initialization path in begin_cpu_udmabuf(),
-> publishing the mapped table via smp_store_release() only after
-> get_sg_table() succeeds.  Map and unmap the cached ubuf->sg with
-> DMA_BIDIRECTIONAL (keeping DMA_ATTR_SKIP_CPU_SYNC in get_sg_table() so
-> each sync still performs only the caller-requested direction).
-> 
-> Fixes: 284562e1f348 ("udmabuf: implement begin_cpu_access/end_cpu_access hooks")
-> Fixes: fb7b1a0ab25a ("udmabuf: fix DMA direction mismatch in release_udmabuf()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bin Luo <luob87709@gmail.com>
-> ---
-> Changes in v2:
-> - Use lock-free smp_load_acquire()/smp_store_release() on the steady-state
->   fast path of begin_cpu_udmabuf() and end_cpu_udmabuf() so ubuf->lock is
->   only acquired during one-time ubuf->sg initialization (suggested by Sashiko).
-> - Re-tested with W=1, checkpatch --strict, and 500-iteration concurrent KVM
->   regression with CONFIG_DMA_API_DEBUG=y (delta=0, BAD_COUNT=0).
-> 
->  drivers/dma-buf/udmabuf.c | 41 +++++++++++++++++++++++++--------------
->  1 file changed, 26 insertions(+), 15 deletions(-)
-> 
-> diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
-> index df6dd00..544a7f9 100644
-> --- a/drivers/dma-buf/udmabuf.c
-> +++ b/drivers/dma-buf/udmabuf.c
-> @@ -9,6 +9,7 @@
->  #include <linux/memfd.h>
->  #include <linux/miscdevice.h>
->  #include <linux/module.h>
-> +#include <linux/mutex.h>
->  #include <linux/shmem_fs.h>
->  #include <linux/hugetlb.h>
->  #include <linux/slab.h>
-> @@ -39,8 +40,8 @@ struct udmabuf {
->  	pgoff_t nr_pinned;
->  	struct folio **pinned_folios;
->  
-> +	struct mutex lock; /* protects one-time sg initialization */
+Modern ISPs are designed to handle multiple "streams" of data, not necessarily
+related to the same image or video stream.
 
-Please don't add a new lock for this, use the dma_resv lock instead.
+The hardware resources are generally time-multiplexed between different
+execution contexts at the hardware or firmware level and in order to operate the
+ISP with multiple video sources it is necessary for drivers to keep track of
+per-context data and resources.
 
-And in general comments either above the member or for the whole structure and preferable as kerneldoc.
+In V4L2 the M2M framework supports multiple contexts through multiple opens of
+the same video device. This doesn't however support drivers exposing multiple
+video devices and sub-devices. Several out-of-tree drivers implement
+multi-context support by registering multiple 'logical' instances of the same
+media graph, one for each context. This effectively multiplies the number of
+video device nodes and subdevice nodes. Userspace applications open one media
+graph instance and operate on the corresponding video devices, under the
+impression of dealing with a dedicated instance of the sole underlying hardware
+resource.
 
->  	struct sg_table *sg;
-> -	enum dma_data_direction sg_dir;
->  	struct miscdevice *device;
->  };
->  
-> @@ -213,7 +214,7 @@ static void release_udmabuf(struct dma_buf *buf)
->  	struct device *dev = ubuf->device->this_device;
->  
->  	if (ubuf->sg)
-> -		put_sg_table(dev, ubuf->sg, ubuf->sg_dir);
-> +		put_sg_table(dev, ubuf->sg, DMA_BIDIRECTIONAL);
->  
->  	deinit_udmabuf(ubuf);
->  	kfree(ubuf);
-> @@ -224,21 +225,26 @@ static int begin_cpu_udmabuf(struct dma_buf *buf,
->  {
->  	struct udmabuf *ubuf = buf->priv;
->  	struct device *dev = ubuf->device->this_device;
-> +	struct sg_table *sg;
->  
-> -	if (!ubuf->sg) {
-> -		ubuf->sg = get_sg_table(dev, buf, direction);
-> -		if (IS_ERR(ubuf->sg)) {
-> -			int ret;
-> -
-> -			ret = PTR_ERR(ubuf->sg);
-> -			ubuf->sg = NULL;
-> -			return ret;
-> -		} else {
-> -			ubuf->sg_dir = direction;
-> +	/* Pairs with smp_store_release() below */
-> +	sg = smp_load_acquire(&ubuf->sg);
+This solution is however a short term hack, it doesn't scale well when the
+number of contexts grow. ISPs such as the Mali C55 have been designed to process
+8 cameras concurrently, and other ISPs may do more.
 
-Please stop such hacks and just properly grab the lock.
+For this reason, a solution to expose and manage multiple execution contexts
+without duplicating the number of media, video and sub-devices registered to
+userspace is needed to improve support for multi-context devices in V4L2.
 
-This is not something which needs to run in paralel.
+The series enables userspace to multiplex the usage of a media device and of
+video devices without duplicating the number of devnodes in userspace, by
+introducing the following concept in the framework:
 
-Regards,
-Christian.
+- Media Device Context: a context created at media-device open time and stored
+  in the media-fh file handle. To a media device context is associated a list
+  of media entity contexts which are 'bound' to it.
 
-> +	if (!sg) {
-> +		mutex_lock(&ubuf->lock);
-> +		sg = ubuf->sg;
-> +		if (!sg) {
-> +			sg = get_sg_table(dev, buf, DMA_BIDIRECTIONAL);
-> +			if (IS_ERR(sg)) {
-> +				mutex_unlock(&ubuf->lock);
-> +				return PTR_ERR(sg);
-> +			}
-> +			/* Publish mapped sg_table before lockless readers see it */
-> +			smp_store_release(&ubuf->sg, sg);
->  		}
-> +		mutex_unlock(&ubuf->lock);
->  	}
->  
-> -	dma_sync_sgtable_for_cpu(dev, ubuf->sg, direction);
-> +	dma_sync_sgtable_for_cpu(dev, sg, direction);
->  	return 0;
->  }
->  
-> @@ -247,11 +253,14 @@ static int end_cpu_udmabuf(struct dma_buf *buf,
->  {
->  	struct udmabuf *ubuf = buf->priv;
->  	struct device *dev = ubuf->device->this_device;
-> +	struct sg_table *sg;
->  
-> -	if (!ubuf->sg)
-> +	/* Pairs with smp_store_release() in begin_cpu_udmabuf() */
-> +	sg = smp_load_acquire(&ubuf->sg);
-> +	if (!sg)
->  		return -EINVAL;
->  
-> -	dma_sync_sgtable_for_device(dev, ubuf->sg, direction);
-> +	dma_sync_sgtable_for_device(dev, sg, direction);
->  	return 0;
->  }
->  
-> @@ -363,6 +372,8 @@ static long udmabuf_create(struct miscdevice *device,
->  	if (!ubuf)
->  		return -ENOMEM;
->  
-> +	mutex_init(&ubuf->lock);
-> +
->  	pglimit = ((u64)size_limit_mb * 1024 * 1024) >> PAGE_SHIFT;
->  	for (i = 0; i < head->count; i++) {
->  		pgoff_t subpgcnt;
+- Video Device Context: represents an isolated execution context of a
+  video device. By storing the data and the configuration of a video
+  device userspace is allowed to effectively multiplex the usage of a
+  device node.
+
+- Video Subdevice Context: represents an isolated execution context of
+  v4l2 subdevice. It stores that subdev state which is now available in
+  three locations:
+  - in the file handle: for TRY formats
+  - in the subdevice: for ACTIVE formats to support operations of subdevices
+    drivers that do not implement context support
+  - in the subdevice default context: for ACTIVE formats to support
+    operations of subdevice drivers that implement context support and
+    are operated by non-context-aware userspace
+  - in the subdevice file-handle context: for ACTIVE formats to support
+    operations of subdevices drivers that implement context support and
+    are  bound to a media device context
+
+  Both the Video Device Context and the V4L2 Subdevice
+  Context extend the Media Entity Context base type so that the MC and
+  V4L2 layers are kept independent one from each other.
+
+- A Video Device Context is created by a new ioctl VIDIOC_BIND_CONTEXT and is
+  stored in the v4l2-fh file handle.
+
+- A V4L2 Subdevice context is created by a new ioctl
+  VIDIOC_SUBDEV_BIND_CONTEXT and is stored in the v4l2_subdev_fh file
+  handle.
+
+  The VIDIOC_BIND_CONTEXT and VIDIOC_SUBDEV_BIND_CONTEXT ioctls associates a
+  Video/Subdevice Context to a Media Device Context. By binding a set of video
+  devices and subdevices to a media device context userspace can create several
+  isolated 'execution contexts' which can be operated independently one from
+  each other.
+
+- A V4L2 Video Device and V4L2 Subdevice default context is made
+  created to allow drivers that implement multi-context support but are
+  operated by userspace that is not context aware (IOW doesn't call
+  VIDIOC_BIND_CONTEXT).
+
+The first 20 patches implement the above described changes in the
+framework:
+
+For testing the implementation I used both Raspberry Pi5 PiSP and
+RaspberryPi4 BCM2835-ISP using the patches from Jai which are currently
+in review.
+
+Both drivers however only implements video devices, as the single ISP
+subdev is not exposed to userspace and doesn't require any
+configuration. To test the V4L2 subdev context operations I had to first
+expose the ISP subdev to userspace and implement link validation and
+pipeline allocation for it.  A branch for testing sudev operations is
+available on request.
+
+In order to validate the fact that introducing context support in
+drivers doesn't break existing userspace which is not context-aware,
+capturing from a single camera with [mainline libcamera + ISP subdev
+configuration] has been tested as well.
+
+CI:
+https://gitlab.freedesktop.org/linux-media/users/jmondi/-/pipelines/1824260
+
+The documentation errros seems unrelated, while I'm not sure I
+understand if the virtme tests failure are anyway related or not.
+
+Signed-off-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+---
+Changes in v3:
+- Add support for BCM2835 ISP and port it to multi-context
+- Add a 'bound' entity operation which is used by BCM2835 ISP
+- Add cleanup macros for video_device_context_put and
+  v4l2_subdev_context_put
+- Document VIDIOC_BIND_CONTEXT and VIDIOC_SUBDEV_BIND_CONTEXT
+- Address bug reports from John Cox @ RPi
+- Address grammar fixes from Micheal @ Collabora
+- Link to v2: https://lore.kernel.org/all/20250724-multicontext-mainline-2025-v2-0-c9b316773486@ideasonboard.com/#r
+
+Changes in v2:
+- Add "media: uapi: Add 'flags' to media_device_info"
+- Fix robots complaints by protecting users of symbols only defined if
+  CONFIG_MEDIA_CONTROLLER with pre-processor guards
+- Link to v1: https://lore.kernel.org/r/20250717-multicontext-mainline-2025-v1-0-81ac18979c03@ideasonboard.com
+
+rfc->v1 Compared to the RFC version sent in September 2024:
+  - Implement support for V4L2 Subdevice context
+  - Implement context-aware pipeline start and link validation
+  - Break out from Sakari's media lifetime series the only 2 required
+    patches that introduce media_device_fh
+  - Test the BE ISP subdevice by implementing support for the ISP
+    subdevice in the BE driver
+
+To: Sakari Ailus <sakari.ailus@linux.intel.com>
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Hans Verkuil <hverkuil@kernel.org>
+To: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+To: Kieran Bingham <kieran.bingham@ideasonboard.com>
+To: Jai Luthra <jai.luthra@ideasonboard.com>
+To: Dave Stevenson <dave.stevenson@raspberrypi.com>
+To: Naushir Patuck <naush@raspberrypi.com>
+To: David Plowman <david.plowman@raspberrypi.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+To: Hans de Goede <hansg@kernel.org>
+To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+To: Anthony McGivern <anthony.mcgivern@arm.com>
+To: Vincenzo Frascino <vincenzo.frascino@arm.com>
+To: Nayden Kanchev <nayden.kanchev@arm.com>
+To: Konstantin Babin <konstantin.babin@arm.com>
+To: Linus Walleij <linusw@kernel.org>
+To: Michael Riesch <michael.riesch@collabora.com>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+To: Antoine Bouyer <antoine.bouyer@nxp.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+To: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-media@vger.kernel.org
+Cc: linux-rpi-kernel@lists.infradead.org
+Cc: linux-arm-kernel@lists.infradead.org
+Signed-off-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+
+---
+Jacopo Mondi (22):
+      media: media-entity: Introduce media_entity_context
+      media: media-device: Introduce media device context
+      media: v4l2-dev: Introduce video device context
+      media: v4l2-ioctl: Introduce VIDIOC_BIND_CONTEXT
+      media: Documentation: Document VIDIOC_BIND_CONTEXT ioctl
+      media: Introduce default contexts
+      media: v4l2-dev: Add video_device_context_from_file()
+      media: v4l2-dev: Add video_device_context_from_queue()
+      media: videobuf2-v4l2: Support vb2_queue embedded in a context
+      media: v4l2-subdev: Introduce v4l2 subdev context
+      media: v4l2-subdv: Introduce VIDIOC_SUBDEV_BIND_CONTEXT
+      media: Documentation: Document VIDIOC_SUBDEV_BIND_CONTEXT
+      media: v4l2_subdev: Introduce default context
+      media: v4l2-subdev: Add subdev state accessor helpers
+      media: v4l2-subdev: Get state from context
+      media: media-entity: Support context in pipeline start
+      media: mc-entity: Add link_validate_context
+      media: v4l2-subdev: Validate media links with context
+      media: uapi: Add 'flags' to media_device_info
+      media: pispbe: Add support for multi-context
+      media: bcm2835-isp: Remove support for multiple instances
+      media: bcm2835-isp: Add support for multi-context
+
+Laurent Pinchart (1):
+      media: mc: Add per-file-handle data support
+
+Sakari Ailus (1):
+      media: mc: Maintain a list of open file handles in a media device
+
+ .../media/mediactl/media-ioc-device-info.rst       |   6 +-
+ .../userspace-api/media/mediactl/media-types.rst   |  13 +
+ .../userspace-api/media/v4l/user-func.rst          |   2 +
+ .../media/v4l/vidioc-bind-context.rst              |  83 +++
+ .../media/v4l/vidioc-subdev-bind-context.rst       |  82 +++
+ drivers/media/common/videobuf2/videobuf2-v4l2.c    | 139 ++--
+ drivers/media/mc/mc-device.c                       | 211 +++++-
+ drivers/media/mc/mc-devnode.c                      |  20 +-
+ drivers/media/mc/mc-entity.c                       | 214 +++++-
+ .../broadcom/bcm2835-isp/bcm2835-isp-common.h      |  31 +-
+ .../broadcom/bcm2835-isp/bcm2835-isp-params.c      | 210 ++++--
+ .../broadcom/bcm2835-isp/bcm2835-v4l2-isp.c        | 718 +++++++++++++--------
+ .../media/platform/raspberrypi/pisp_be/pisp_be.c   | 603 ++++++++++++-----
+ drivers/media/v4l2-core/v4l2-dev.c                 | 172 ++++-
+ drivers/media/v4l2-core/v4l2-device.c              |  11 +-
+ drivers/media/v4l2-core/v4l2-fh.c                  |   1 +
+ drivers/media/v4l2-core/v4l2-ioctl.c               |  83 ++-
+ drivers/media/v4l2-core/v4l2-subdev.c              | 414 +++++++++++-
+ include/media/media-device.h                       | 235 +++++++
+ include/media/media-devnode.h                      |  22 +-
+ include/media/media-entity.h                       | 173 ++++-
+ include/media/media-fh.h                           |  36 ++
+ include/media/v4l2-dev.h                           | 255 ++++++++
+ include/media/v4l2-fh.h                            |   3 +
+ include/media/v4l2-ioctl.h                         |   7 +
+ include/media/v4l2-subdev.h                        | 297 +++++++--
+ include/uapi/linux/media.h                         |   6 +-
+ include/uapi/linux/v4l2-subdev.h                   |  11 +
+ include/uapi/linux/videodev2.h                     |  11 +
+ 29 files changed, 3355 insertions(+), 714 deletions(-)
+---
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+change-id: 20261216-multicontext-4977d684be13
+prerequisite-message-id: <20261118-b4-vchiq-isp-v7-0-b8c81d193abf@ideasonboard.com>
+prerequisite-patch-id: 2a3d146ddfc090b5854a785c99a13f4224ba7ecc
+prerequisite-patch-id: 8a3b03ea5af57c5a2afacc2ad9a5ec81c1b61280
+prerequisite-patch-id: 43f93c8d8635841c34e2521b85930eab149b60e9
+prerequisite-patch-id: 6d7834c2af2981f0a5b28acb69c925bcf0058efe
+prerequisite-patch-id: 3098e28a04904a5f11fd5f9317a781580073b423
+
+Best regards,
+--  
+Jacopo Mondi <jacopo.mondi@ideasonboard.com>
 
