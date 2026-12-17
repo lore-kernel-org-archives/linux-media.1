@@ -1,60 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=94.136.29.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499159;
-	b=q6AtbNFetx++8ztpjA2vjKd/vOJD6b7pJsluKxGMP9/Y3D6ceSQlS/6LreZuGNaIYzKr
-	 +eCSmAwm4OAWEdMXXpl0vLwi7kQRJMulH6kCQLkLVBaP3vOgvjjAL5IDMYJ6TZMayIhSx
-	 uLKAziRqfewSO18KG3egMMh6juz3oWcmyovJK80WW/v8AfBI8UemVjGpSL0N8uEOlI6T8
-	 edK0DqXZIw6muZRNqp803POlxHcvsCyrT98p5GKZVu8v3otg3nV81HE2QRakW8YRup28L
-	 DPWxUeO9SRsoA3d4X+XQWnvXHoX/QPi3mjLRX3FYtpi7rrDaNny6+yCZm+nHReaauqA==
+	t=1797499450;
+	b=sQxrxwEvi85yH48Z8uDpo3+19G9XK7FUDZs9peM2x02J72Ch78amHvGmB39kLISHJUP9
+	 amGQ0ESJBnXnDTMFXetVNPtxFoj0Ej4/7bDmQTcjWcKvrK55KLwsnkth1YByZeru8yvTm
+	 +h2dOuO4PQ/Fp6mXyKOngInGrkU32plyY1OXX5vO5zKbvR8kCzg0yUhW6PT989SsVWAwA
+	 QXDw1liDUAzXVgX8TR0Pb6nISrV7TnIZhoqFfFpGnJXfEeFXir0ejMAFO4DzSFtcR0BVG
+	 cCRGtudedeXmL3EdZS/ZKerB2ymne93GGBjkIGCfVMI/iaFyt+uuF0WNMqZLdyqi3mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499159;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=BqmGpF+RvjyALykioNcrpAdq6su1lB6zSxPFRxwkTbw=;
-	b=h0DJChTZkg3lSqPUACInqaaLrv1EMvrJt8fuWDTPNjMzSfsJBKGUu0ObaQytRHxtA4jJ
-	 k5KioOnNK9k8TlFZO7Ntjkk3iR/oKoy1jSde0NR6L/MbW/YeFuQcpKM7v1W0JV7VV2xVz
-	 QMaW3rKvz1+JLAvagofHaN1kwyUtjBZgRvB6tw/FF1YUk/cm2k0/fA/K0CL1F/Ypx4E2F
-	 d+0sqiZ1H62J2VjD1HN6B/WkPP8j9lhP04wgsMA6xulH4Q7Dg30ov0ov+2BBzs59gAsBM
-	 0lqMpA1jSaMnqPnYYC9apScFpo4xJqS7q4DHtgkcPz5flKxiwAHSUyg0dPRK5acEwRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499450;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:X-Change-ID:X-Mailer:
+	 Content-Transfer-Encoding:X-Bm-Milter-Handled:
+	 X-Bm-Transport-Timestamp;
+	bh=aV/dltBw+Das4PpG/+rNh2ZOPYX22UbmMASgTqNFSQE=;
+	b=eHbew+1FxfOGkpwdeyrSghRS3/XKmgLY6BIyxS1LJf+6IQcJjo2WuXN+/N2PHV+orlDc
+	 TZM2PcesCrY60QbRDW5oKOtSquvhq4My8qzlreMORNsdG9MGlKFpVRXm9vvaCSiwRFQPm
+	 QUUOPHHp+57JGEflfL9YqwiFna2pL11QqydvjQhyLbIQmE9716CUWb++p3TxXt31fvhAS
+	 3ZPQ8QZK9jJtL7LgTOYB2WoUs6sbLXzPHS46vIgcGdz4Ns9w27n+8Xk5JRW86dBhbG0at
+	 zn5wj+1XFFJ9oURu7jRuOLb2RvQM9PBBE/oNZ53E2cCCV1LrAoQZXuh5h6fo2zEN94w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=pWGOtRcP;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=proxmox.com;
+	spf=pass smtp.mailfrom=proxmox.com;
+	arc=none smtp.remote-ip=94.136.29.106
+Received: from proxmox-new.maurer-it.com (proxmox-new.maurer-it.com [94.136.29.106])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16D7D606A329
-	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 09:19:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16D7D606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=pWGOtRcP
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261217091910euoutp011c9171e98e2f418b7a0f41966ece385d~x--QaAbpI3244932449euoutp01e
-	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 09:19:10 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261217091910euoutp011c9171e98e2f418b7a0f41966ece385d~x--QaAbpI3244932449euoutp01e
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797499150;
-	bh=BqmGpF+RvjyALykioNcrpAdq6su1lB6zSxPFRxwkTbw=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=pWGOtRcPrXxu9VdAWrxEwoeE0magt4CErgV3jCYv1sxWoiQwfGiMdkaqusweErVPf
-	 q/kUX1jN7yEy6Ai8RmSW1P5K1f4tD4qB8D4fLtmSNHjQQYqKIjgPr5bvxF3JvR3W7k
-	 L6BpblBmY24fSlSZp45AQ/taalJ+V8TV3KeSjNmA=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261217091909eucas1p1e9e587097494d7db256ea2858e2cc675~x--P6OPzg2946929469eucas1p1J;
-	Thu, 17 Dec 2026 09:19:09 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261217091908eusmtip2955732435a26a5cfb1f35bc957a33273~x--OupLAt1460414604eusmtip2c;
-	Thu, 17 Dec 2026 09:19:08 +0000 (GMT)
-Message-ID: <706a8e72-39cc-435d-a5a9-0a69e886ca48@samsung.com>
-Date: Thu, 17 Dec 2026 10:19:08 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50C69606A31D;
+	Thu, 17 Dec 2026 09:24:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50C69606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=proxmox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proxmox.com
+Received: from proxmox-new.maurer-it.com (localhost.localdomain [127.0.0.1])
+	by proxmox-new.maurer-it.com (Proxmox) with ESMTP id 223F048C53;
+	Thu, 17 Dec 2026 10:24:01 +0100 (CET)
+From: =?UTF-8?q?Fabian=20Gr=C3=BCnbichler?= <f.gruenbichler@proxmox.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	"Jiangong.Han" <jiangong.han@windriver.com>,
+	Diego Fernando Mancera Gomez <diegomancera.dev@gmail.com>
+Cc: linux-media@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] media: em28xx: fix null pointer dereference
+Date: Thu, 17 Dec 2026 10:23:27 +0100
+Message-ID: <20261217-em28xx-null-fix-v1-1-6de2534f26bc@proxmox.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -64,146 +54,56 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [RFC PATCH 0/2] s5p-mfc: Firmware IOVA window with IOMMU-DMA on
- arm64
-To: Paul Menzel <pmenzel@molgen.mpg.de>, Robin Murphy
-	<robin.murphy@arm.com>, Jason Gunthorpe <jgg@nvidia.com>
-Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, Christoph
-	Hellwig <hch@lst.de>, Krzysztof Kozlowski <krzk@kernel.org>, Alim Akhtar
-	<alim.akhtar@samsung.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Hans
-	Verkuil <hverkuil@kernel.org>, Thierry Reding <thierry.reding@kernel.org>,
-	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Ajay
-	Kumar <ajaykumar.rs1989@gmail.com>, iommu@lists.linux.dev,
-	linux-media@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <cover.1797370235.git.pmenzel@molgen.mpg.de>
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261217091909eucas1p1e9e587097494d7db256ea2858e2cc675
-X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261215224227eucas1p1b6aeffe2de3ec393d574923db2246bfe
-X-EPHeader: CA
-X-CMS-RootMailID: 20261215224227eucas1p1b6aeffe2de3ec393d574923db2246bfe
-References: <CGME20261215224227eucas1p1b6aeffe2de3ec393d574923db2246bfe@eucas1p1.samsung.com>
-	<cover.1797370235.git.pmenzel@molgen.mpg.de>
+X-Change-ID: 20261217-em28xx-null-fix-dbc33c8efc42
+X-Mailer: b4 0.14.2
+Content-Transfer-Encoding: quoted-printable
+X-Bm-Milter-Handled: 55990f41-d878-4baa-be0a-ee34c49e34d2
+X-Bm-Transport-Timestamp: 1797499440320
 
-On 15.12.2026 23:41, Paul Menzel wrote:
-> Dear Robin, dear Marek,
->
->
-> In 2022 the DMA_ATTR_LOW_ADDRESS series for s5p-mfc ended with Robin’s
-> point that a driver with such constraints should not rely on the order
-> of a generic allocator, and Marek’s question whether drivers could mark
-> parts of their IOVA space as reserved [1]. I ran into the same
-> constraint while porting the MFC v11 of the Exynos7885 (Samsung Galaxy
-> Tab A 10.1, SM-T510) to mainline. This RFC proposes using the
-> iommu-addresses property of reserved-memory nodes for it, and I would
-> like to know whether you would accept this direction.
->
-> What I measured with the vendor firmware (MFC v11.2, 2019-02-08):
->
-> 1.  The firmware rejects buffers below its base address. With IOMMU-DMA
->     the firmware block, the first allocation of the device, gets the
->     highest IOVA, and parsing the first header fails with error 0x37
->     (the firmware image contains the string "Illegal address").
->
-> 2.  Allocating the firmware block with a small coherent DMA mask puts it
->     at the bottom, but the allocator continues downwards from there, so
->     the next buffer lands right below it (block at 0x04000000, buffer at
->     0x03e00000, error 0x37 again).
->
-> 3.  The firmware also rejects buffers far above its base (block at
->     0x00800000, buffer at 0xffe00000). The vendor kernel gives the MFC
->     the window 0x10000000-0x7fffffff (dma-window = <0x10000000
->     0x70000000>) with the firmware at its bottom.
->
-> The two patches:
->
-> -   Patch 1: s5p-mfc looks up its reserved regions with
->     iommu_get_resv_regions(), takes the end of the reservation starting
->     at IOVA 0, and allocates the firmware block with the coherent DMA
->     mask set to base + size - 1 for that one allocation, so it can only
->     land at the base. Without such a reservation nothing changes.
->
-> -   Patch 2: exynos7885.dtsi reserves the IOVAs outside the window for
->     the MFC:
->
->         mfc_iova: mfc-iova {
->                 iommu-addresses = <&mfc 0x0 0x10000000>,
->                                   <&mfc 0x80000000 0x80000000>;
->         };
->
-> With both, the firmware block is at 0x10000000, all buffers are below
-> 0x80000000, and H.264, HEVC, VP8 and VP9 decode bit-exact with ffmpeg’s
-> software decoders.
->
-> So nothing depends on the allocation order any more, only on the
-> reservation and on the mask being honoured. Questions:
->
-> 1.  Is describing the window in the device tree like this acceptable,
->     or is it policy rather than hardware description? The limits come
->     from the firmware, not from the bus.
->
-> 2.  Is lowering the coherent DMA mask for one allocation acceptable, or
->     would you prefer another way to get the firmware block to a given
->     IOVA, for example an IOMMU_RESV_DIRECT region with reg and
->     iommu-addresses, which costs a fixed carve-out of physical memory?
-This is exactly the issue I've pointed in this thread:
-https://lore.kernel.org/all/874f643c-7958-4685-9b27-f185e976bc13@samsung.com/
-
-IMHO this is a driver/firmware design detail, not a strict hardware limitation,
-thus I'm not really keen on exposing those arbitrary IOVA values in device-tree
-and, like Robin already pointed long time ago, hacking the DMA mask to force
-allocations in given IOVA range. It would be much clearer if DMA-IOMMU would
-provide an API to mark some DMA ranges as reserved (for whatever reasons) to
-let driver shape the IOVA layout according to its preference.
-
-I've already tried other workarounds while trying to get ARM 32bit and legacy
-Exynos multimedia drivers working with generic DMA-IOMMU glue long time ago:
-https://lore.kernel.org/all/20200925141218.13550-1-m.szyprowski@samsung.com/
-
-
-> 3.  Marek, the Exynos5433 (MFC v8) also runs with IOMMU-DMA on arm64.
->     Does s5p-mfc work there today? If not, the same reservation in
->     exynos5433.dtsi might be needed.
-Fortunately the MFC v8 uses absolute addressing and works fine with any ordering
-of firmware and video buffers in the IOVA space, but older MFC variants required
-the firmware to be allocated below the video buffers (like v11 according to Your
-research).
-
-
-> The patches apply on top of the Exynos7885 MFC support (clocks, power
-> domain, MFC v11 variant, device tree node), which I have not posted
-> yet; I will post everything as one series after your feedback.
->
-> Tool use: I used an LLM, Claude Code (claude-opus-5-5), in a long
-> interactive session asking it to port the MFC to the SM-T510. It
-> compared the vendor driver, wrote the code and the commit messages, ran
-> the test kernels on the device and analysed the logs. I reviewed the
-> result.
->
-> [1]: https://lore.kernel.org/all/27b927de-4523-1327-b850-aa389c8c8638@samsung.com/
->
->
-> Kind regards,
->
-> Paul
->
-> Paul Menzel (2):
->   media: s5p-mfc: Put the firmware right above the reserved IOVAs
->   arm64: dts: exynos: exynos7885: Reserve the IOVAs outside the MFC
->     window
->
->  arch/arm64/boot/dts/exynos/exynos7885.dtsi    | 17 ++++++++
->  .../media/platform/samsung/s5p-mfc/s5p_mfc.c  | 39 +++++++++++++++++++
->  2 files changed, 56 insertions(+)
->
-Best regards
--- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
+Since audio-only extension registration has been deferred, this list=0D
+only contains primary devices, so the original UAF fix is now causing=0D
+a null pointer dereference when removing/unbinding the device.=0D
+=0D
+Fixes: 826915b6b65e ("media: em28xx: fix use-after-free of dev_next->devlis=
+t on disconnect")=0D
+Fixes: 95f76f51937f ("media: em28xx: defer audio-only extension registratio=
+n")=0D
+=0D
+Cc: stable@vger.kernel.org=0D
+=0D
+Signed-off-by: Fabian Gr=C3=BCnbichler <f.gruenbichler@proxmox.com>=0D
+---=0D
+Multiple reports with various downstream stable-based kernel versions:=0D
+=0D
+https://forum.proxmox.com/threads/crash-with-kernel-7-0-14-20-pve-and-passe=
+d-through-em28xx-tuner-on-vm-start.186799/=0D
+=0D
+ drivers/media/usb/em28xx/em28xx-core.c | 2 --=0D
+ 1 file changed, 2 deletions(-)=0D
+=0D
+diff --git a/drivers/media/usb/em28xx/em28xx-core.c b/drivers/media/usb/em2=
+8xx/em28xx-core.c=0D
+index 62a1c25a2de13e25fe25b8e8001244378d57190d..ecbadf50a1b883d31215e5ec550=
+c145b1f4b9c5b 100644=0D
+--- a/drivers/media/usb/em28xx/em28xx-core.c=0D
++++ b/drivers/media/usb/em28xx/em28xx-core.c=0D
+@@ -1262,8 +1262,6 @@ void em28xx_close_extension(struct em28xx *dev)=0D
+ 			ops->fini(dev);=0D
+ 		}=0D
+ 	}=0D
+-	if (dev->dev_next)=0D
+-		list_del(&dev->dev_next->devlist);=0D
+ 	list_del(&dev->devlist);=0D
+ 	mutex_unlock(&em28xx_devlist_mutex);=0D
+ }=0D
+=0D
+---=0D
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24=0D
+change-id: 20261217-em28xx-null-fix-dbc33c8efc42=0D
+=0D
+Best regards,=0D
+-- =0D
+Fabian Gr=C3=BCnbichler <f.gruenbichler@proxmox.com>=0D
+=0D
 
