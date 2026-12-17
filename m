@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501239;
-	b=ZZbRZsNPt40xUamINKjlT9BAffHPIP/kFlNB2GfdC/mjjXIMjIFMUZbtszfyeASUX9Bg
-	 jrVlubs++pSO5vcPAF2lxCnS8+eLIuWO0Tew6Ai5g54Ggbw6ZLiMr70jEHTqLrtbieIzo
-	 4WBIupKYOx3lbrkyBWVOvQ6jlB5untqARJPKdENHzRDN/mkZCpoZLtsxeFigmnm/xuzf1
-	 Ye+u2WiUuvOUlkyGVIoq1/Cy2e2a2y0xS8BAGMnP1XRneLN5dywmCYHqb0AG1L59ZyYDy
-	 UN+rFASwfidKEm1QfCqc5sM7n0aTUIfX0p4u6i6iAGU/wHzS+r41wGP++/MdNLa/1mw==
+	t=1797501234;
+	b=StLhcBv3Kie6HsQsbdkMrw2NJdceCANJ/EmLNe7G6vkQohUuk3A2zLvGUukAtHONuvOS
+	 LwrH9LDAFj2hqJYZZxf5/sC4OXk9VrEHpeIlE69/BcrA7CyiTqhBIMhH9URRh7vC0Vjqe
+	 5DfLyF2VOBgRtzJ0hQti2CCYmPYz2lEp0KgIA7iPejgM3NR4CdAiMdRZ3K/ZsaUGrpCQI
+	 jeoFLA76YZ6tYF019ZHCoRnU1en/8d4APBUkx2i5GOR6Sc7IKfvrgcitVxKg12ohQdZec
+	 IaOACxBo1+8p0kuOM/4iqzN3rVrVO9PcuEG00QP5gx7GfFV1nSgHUcUHENHJaaV6CbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501234;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=EpRdVBHc1hNbe+5ef4JExFs2uEIzU7TsBpg0ZyzoxB0=;
-	b=xAo9OA73Yhet3pMHg6G9tZ5MmOG6j+m4+TxbcKIyEXKQnCMdJTBXhsmUyyrpQd2lUHNI
-	 o3PdqNdcpcrf10wfzsHMTmYz3WzYvzdoFB1ikhtX1xCoyM2pSNy40OR7Ia4XdO9b1DskX
-	 nAY6fHKWMeREAff8AlPOGkpKy8LTno+qSyP5uG15n5rFN5JPTXFUkfelShYMLHTUFOolo
-	 gSvt2v7Yvy0g/NDga1pZkbmxoLdAzUvr+/xBfo6FtcjQeUSjKpxRqS3G7KLBl8DrRk3ph
-	 8ZtrAGpYjdQDKK1GL82O4VQuyeoO7sBkg5sG4sPjnfihQOFbktaw9rdU7QPF/Ixfchw==
+	bh=XZ0UwBsBUnzZiCYFQNBzNdwkoor3yhV0KuUdfkeC/Yo=;
+	b=rOIQZYm39P7kFw4Zl57hVc7YPSiKzpUJHHeXB0a6jvp9HwfiYlCOOmt+TdKtSHxV69Am
+	 ELO7a7SfBILwcGTteCiLcyHstaDDeZ3OjCoudKz0b3sZqRaWdwVp51ycCTYfD/92Ba+bn
+	 AQCMfDd18X3d820eIsbMO6Qkgh+sFqg8IlIfeeqOCWdEpQQWgnuvLqBe5ffQ0PgQC2BWg
+	 CEhkNoFgo2nSgvYYmPNg7PKmodFb33Xshm86VDVRKhOwpJyThRxe8i4DzGwl1aSfpA8q2
+	 Dmy5I+7+wix0U6abTAEhR1wZHaM/5TWIVI+emsVKfDHE6I3lnGgFmbigxEPe3xd3bEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ideasonboard.com;
 	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b="wOeoe/6e";
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=NxpZT2i6;
 	arc=none smtp.remote-ip=213.167.242.64
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BA7E60A3815;
-	Thu, 17 Dec 2026 09:53:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BA7E60A3815
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD41B606A333;
+	Thu, 17 Dec 2026 09:53:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD41B606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=wOeoe/6e
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=NxpZT2i6
 Received: from [192.168.1.7] (unknown [93.65.100.155])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 278FD269;
-	Thu, 17 Dec 2026 10:51:00 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id F125D177;
+	Thu, 17 Dec 2026 10:50:54 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797501061;
-	bh=c4r2CfwasX1D8fiPjhgi90HrA0OSWvn2o1xBfYqa3AQ=;
+	s=mail; t=1797501056;
+	bh=LMLkPpUixYt9qOvhvA7TCHnozJ6WOvumFQv+AcxltjU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=wOeoe/6enSbfa0Qe6PAB4m4QcQzA3CZNpFlgO5SY8O82lmnRl4UD4Z4UIi6LUIMQh
-	 17I+xqsrYKWgQUn9YPuEnYdP67UUWraHr/7fC3Uwc24voTPmc1RU0mH/IuGLUc7bdS
-	 4xJZ1UgTAqQmjOgKeEM/ieObqnWZoB3iXOOvZp3I=
+	b=NxpZT2i6epXGQyUdzytYZv4Fx0/bIhlAXi0jeu+JNyBe41SFhHWDC0fLg3xYx/Stb
+	 1K2x0pHqyl/cuXclr6191s6+vJ/eHpU4AUyYAKtrEDaHxzQ99wiTehT7vWvFBir9Zl
+	 PxSmWXiUuY/15I8UMT84zpR1wTllwVEdZuG9b2s0=
 From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Date: Thu, 17 Dec 2026 10:53:28 +0100
-Subject: [PATCH v3 15/24] media: v4l2_subdev: Introduce default context
+Date: Thu, 17 Dec 2026 10:53:24 +0100
+Subject: [PATCH v3 11/24] media: videobuf2-v4l2: Support vb2_queue embedded
+ in a context
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -57,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-multicontext-v3-15-29a163b875eb@ideasonboard.com>
+Message-Id: <20261217-multicontext-v3-11-29a163b875eb@ideasonboard.com>
 References: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 In-Reply-To: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
@@ -86,188 +87,400 @@ Cc: Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
  linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
  linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5691;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=13395;
  i=jacopo.mondi@ideasonboard.com; h=from:subject:message-id;
- bh=c4r2CfwasX1D8fiPjhgi90HrA0OSWvn2o1xBfYqa3AQ=;
- b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EY/vNFthwjV5AEJtWEs3EhSXaXlO3TCIaTl
- /PdwlLM4yGJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxGAAKCRByNAaPFqFW
- POdlD/9KFdT1tqWNWKlEHbIGj0Q8HhFc5L8TAJW03F/Wnyg8XVwSECU7YXVFRnG2Vo0SNcv4Z33
- nnK/5rWV7VB3fogzu886OVf6yc9YLaS2g6iKkL0hpvS3ac4Doyjx8pGq2aqg1fxu6c0eh/LaA0j
- BjDPdMMa/09qjz6alQkJhxCKipFHNskAm9KxGEZRgwVQ+68yP+FPJtHLVF6CSf/QNBmDQLt0xgF
- Gd9hfAkteNCLY60fYIH+yNLitB/Og7rmqu1+8isLUYRl7jtH2a5djALL4GRNUG6BvI9AcUYg8WN
- tx09eN8tkyggLLRPQKgtq9IuexXjBtn3GC5OjdEzfdyi/nhCGcZahSoyFjxz8f8WRppBbEslg+K
- IVu8sKvdREz4E+63VyLBm33449+teTyYfGhY4ifLvCu3ZJKLqbFRBVV6AcMLylSvL8UOQYxRecI
- ZfIgzr/S/u3cxCTrvvFvBM82wzuwhbYlQvE2ZyYTebYx9s+wK5IPG0GNzgDld0JBaOysmtXUUYJ
- pxmWQsjogAYRD9i4U6DM/4VeKLHkkPollLE2ootHfl6eMSIwRR6bCRObFH8O5YK4DGBnKnfyICm
- pkVVDm5KkSjJYfVNQ/d/nVRrm0+iSyUPx8o2H01y3RU8x5OdFzq4njBuQbppPFvkvZ8ZIe+HJLH
- O8vFHpV+WCbmibA==
+ bh=LMLkPpUixYt9qOvhvA7TCHnozJ6WOvumFQv+AcxltjU=;
+ b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EYFTryip7x/VkikN4HIXPKURrq6rytw4BC9
+ 6XP0kooZQiJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxGAAKCRByNAaPFqFW
+ PCkPD/0TGlDDL1ijrShwsgIgUS2aa9tqe2YMIeVgdyFX+9y2LfEzk9UUBbI1aeU2jWKcLlkJsej
+ /ZgpzrNP5W9vTBiw4jI+Lej9uneFay0VGjLAGSULw3kPl+eIy/GjygAnMktVJwilaPN0TJzMjW0
+ m5iJwT75j82ZF88SitNCwugOtmFeLfTWp6UYshypkqCWuEq7hbaxkKlHP1npolApNwIQ299C4E2
+ 5txu8xnDPZ+Pho9paOkQukFXnA7StBpUMnkFOtjSAGemo0Qe3VNK1LmG+oy+1oKqVOoS8GpCFLf
+ 0DXUB//FWF9CA/0/V/t8TH942LjEG6JUpEBJEIhEBirJS+k3uY0+l67xWss5BfylNDCMmwMD0nC
+ rS1C+GbmligLeOmj18/mr/Ud715o42J+bEThWm1UBV6LLO6YFMCXzfUADkV3NnbFoBm0kS9ATrp
+ kG98uKmNibSifRGWkoirRiRLSrk/DQQPhHoGtUWpJLSi3AOsG+5uPN9G9qCeN3I0E2mxz7VBi8z
+ D5Jfaiqnpz58Hw8KEaXtvzWQsHeJ+grFwfmzPMS8pcxb+yg6GuO+ZwsNR8Dxvi4x2wQsFLPLR5+
+ JwOy+kN+S8gLVXFFbyCccE4VPSbwZwYg7NYiaEcTN+fmPoGPl7KwsKM4yayNF1qSG87tv6JM4ZK
+ ibeCRSfTlYSWdNg==
 X-Developer-Key: i=jacopo.mondi@ideasonboard.com; a=openpgp;
  fpr=72392EDC88144A65C701EA9BA5826A2587AD026B
 
-Introduce a default context for v4l2 subdvice.
+Support device drivers that implement multi-context operations in the
+videobuf2 core by providing an helper to retrieve the vb2_queue from
+the context associated with an open file handle. If no context is
+associated with a file handle, retrieve it from the video device
+default context, created by the core for multi-context aware drivers.
 
-Drivers ported to use multi-context support that used to work with a
-non-context aware userspace (which doesn't call VIDIOC_SUBDEV_BIND_CONTEXT)
-shall continue to work even if they are context aware.
-
-Provide a default context in the v4l2 subdev and bind it to the media
-device default context when the subdevice is fully registered by
-providing a v4l2_subdev_registered() function.
-
-Release the context when the subdevice gets unregistered by the core,
-providing a v4l2_subdev_unregistered() helper.
+Fall-back to use the vb2_queue from the video_device to support existing
+drivers which are not context aware.
 
 Signed-off-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
 ---
- drivers/media/v4l2-core/v4l2-device.c | 11 +++-----
- drivers/media/v4l2-core/v4l2-subdev.c | 50 +++++++++++++++++++++++++++++++++++
- include/media/v4l2-subdev.h           | 29 ++++++++++++++++++++
- 3 files changed, 83 insertions(+), 7 deletions(-)
+ drivers/media/common/videobuf2/videobuf2-v4l2.c | 139 +++++++++++++++---------
+ drivers/media/v4l2-core/v4l2-ioctl.c            |  12 +-
+ 2 files changed, 95 insertions(+), 56 deletions(-)
 
-diff --git a/drivers/media/v4l2-core/v4l2-device.c b/drivers/media/v4l2-core/v4l2-device.c
-index 67e3073de132..c22f01f04760 100644
---- a/drivers/media/v4l2-core/v4l2-device.c
-+++ b/drivers/media/v4l2-core/v4l2-device.c
-@@ -146,11 +146,9 @@ int __v4l2_device_register_subdev(struct v4l2_device *v4l2_dev,
+diff --git a/drivers/media/common/videobuf2/videobuf2-v4l2.c b/drivers/media/common/videobuf2/videobuf2-v4l2.c
+index aee1a9244a7b..51a567417917 100644
+--- a/drivers/media/common/videobuf2/videobuf2-v4l2.c
++++ b/drivers/media/common/videobuf2/videobuf2-v4l2.c
+@@ -985,28 +985,47 @@ EXPORT_SYMBOL_GPL(vb2_poll);
+  * and so they simplify the driver code.
+  */
+ 
++/*
++ * Helper to get the vb2 queue either from:
++ * 1) The video context bound to the open file handle
++ * 2) The default context for context-aware drivers if userspace has not bound
++ *    a context to the file handle
++ * 3) From the video device for non-context aware drivers
++ */
++static struct vb2_queue *get_vb2_queue(struct file *file,
++				       struct video_device *vdev)
++{
++	struct video_device_context *ctx =
++				video_device_context_from_file(file, vdev);
++
++	return ctx ? &ctx->queue
++		   : vdev->default_context ? &vdev->default_context->queue
++		   : vdev->queue;
++}
++
+ /* vb2 ioctl helpers */
+ 
+ int vb2_ioctl_remove_bufs(struct file *file, void *priv,
+ 			  struct v4l2_remove_buffers *d)
+ {
+ 	struct video_device *vdev = video_devdata(file);
++	struct vb2_queue *q = get_vb2_queue(file, vdev);
+ 
+-	if (vdev->queue->type != d->type)
++	if (q->type != d->type)
+ 		return -EINVAL;
+ 
+ 	if (d->count == 0)
+ 		return 0;
+ 
+-	if (vb2_queue_is_busy(vdev->queue, file))
++	if (vb2_queue_is_busy(q, file))
+ 		return -EBUSY;
+ 
+-	if (vb2_fileio_is_active(vdev->queue)) {
+-		dprintk(vdev->queue, 1, "file io in progress\n");
++	if (vb2_fileio_is_active(q)) {
++		dprintk(q, 1, "file io in progress\n");
+ 		return -EBUSY;
  	}
+ 
+-	return vb2_core_remove_bufs(vdev->queue, d->index, d->count);
++	return vb2_core_remove_bufs(q, d->index, d->count);
+ }
+ EXPORT_SYMBOL_GPL(vb2_ioctl_remove_bufs);
+ 
+@@ -1014,21 +1033,21 @@ int vb2_ioctl_reqbufs(struct file *file, void *priv,
+ 			  struct v4l2_requestbuffers *p)
+ {
+ 	struct video_device *vdev = video_devdata(file);
+-	int res = vb2_verify_memory_type(vdev->queue, p->memory, p->type);
++	struct vb2_queue *q = get_vb2_queue(file, vdev);
++	int res = vb2_verify_memory_type(q, p->memory, p->type);
+ 	u32 flags = p->flags;
+ 
+-	vb2_set_flags_and_caps(vdev->queue, p->memory, &flags,
+-			       &p->capabilities, NULL);
++	vb2_set_flags_and_caps(q, p->memory, &flags, &p->capabilities, NULL);
+ 	p->flags = flags;
+ 	if (res)
+ 		return res;
+-	if (vb2_queue_is_busy(vdev->queue, file))
++	if (vb2_queue_is_busy(q, file))
+ 		return -EBUSY;
+-	res = vb2_core_reqbufs(vdev->queue, p->memory, p->flags, &p->count);
++	res = vb2_core_reqbufs(q, p->memory, p->flags, &p->count);
+ 	/* If count == 0, then the owner has released all buffers and he
+ 	   is no longer owner of the queue. Otherwise we have a new owner. */
+ 	if (res == 0)
+-		vdev->queue->owner = p->count ? file->private_data : NULL;
++		q->owner = p->count ? file->private_data : NULL;
+ 	return res;
+ }
+ EXPORT_SYMBOL_GPL(vb2_ioctl_reqbufs);
+@@ -1037,11 +1056,12 @@ int vb2_ioctl_create_bufs(struct file *file, void *priv,
+ 			  struct v4l2_create_buffers *p)
+ {
+ 	struct video_device *vdev = video_devdata(file);
+-	int res = vb2_verify_memory_type(vdev->queue, p->memory, p->format.type);
++	struct vb2_queue *q = get_vb2_queue(file, vdev);
++	int res = vb2_verify_memory_type(q, p->memory, p->format.type);
+ 
+-	p->index = vb2_get_num_buffers(vdev->queue);
+-	vb2_set_flags_and_caps(vdev->queue, p->memory, &p->flags,
+-			       &p->capabilities, &p->max_num_buffers);
++	p->index = vb2_get_num_buffers(q);
++	vb2_set_flags_and_caps(q, p->memory, &p->flags, &p->capabilities,
++			       &p->max_num_buffers);
+ 	/*
+ 	 * If count == 0, then just check if memory and type are valid.
+ 	 * Any -EBUSY result from vb2_verify_memory_type can be mapped to 0.
+@@ -1050,12 +1070,12 @@ int vb2_ioctl_create_bufs(struct file *file, void *priv,
+ 		return res != -EBUSY ? res : 0;
+ 	if (res)
+ 		return res;
+-	if (vb2_queue_is_busy(vdev->queue, file))
++	if (vb2_queue_is_busy(q, file))
+ 		return -EBUSY;
+ 
+-	res = vb2_create_bufs(vdev->queue, p);
++	res = vb2_create_bufs(q, p);
+ 	if (res == 0)
+-		vdev->queue->owner = file->private_data;
++		q->owner = file->private_data;
+ 	return res;
+ }
+ EXPORT_SYMBOL_GPL(vb2_ioctl_create_bufs);
+@@ -1064,69 +1084,76 @@ int vb2_ioctl_prepare_buf(struct file *file, void *priv,
+ 			  struct v4l2_buffer *p)
+ {
+ 	struct video_device *vdev = video_devdata(file);
++	struct vb2_queue *q = get_vb2_queue(file, vdev);
+ 
+-	if (vb2_queue_is_busy(vdev->queue, file))
++	if (vb2_queue_is_busy(q, file))
+ 		return -EBUSY;
+-	return vb2_prepare_buf(vdev->queue, vdev->v4l2_dev->mdev, p);
++	return vb2_prepare_buf(q, vdev->v4l2_dev->mdev, p);
+ }
+ EXPORT_SYMBOL_GPL(vb2_ioctl_prepare_buf);
+ 
+ int vb2_ioctl_querybuf(struct file *file, void *priv, struct v4l2_buffer *p)
+ {
+ 	struct video_device *vdev = video_devdata(file);
++	struct vb2_queue *q = get_vb2_queue(file, vdev);
+ 
+ 	/* No need to call vb2_queue_is_busy(), anyone can query buffers. */
+-	return vb2_querybuf(vdev->queue, p);
++	return vb2_querybuf(q, p);
+ }
+ EXPORT_SYMBOL_GPL(vb2_ioctl_querybuf);
+ 
+ int vb2_ioctl_qbuf(struct file *file, void *priv, struct v4l2_buffer *p)
+ {
+ 	struct video_device *vdev = video_devdata(file);
++	struct vb2_queue *q = get_vb2_queue(file, vdev);
+ 
+-	if (vb2_queue_is_busy(vdev->queue, file))
++	if (vb2_queue_is_busy(q, file))
+ 		return -EBUSY;
+-	return vb2_qbuf(vdev->queue, vdev->v4l2_dev->mdev, p);
++	return vb2_qbuf(q, vdev->v4l2_dev->mdev, p);
+ }
+ EXPORT_SYMBOL_GPL(vb2_ioctl_qbuf);
+ 
+ int vb2_ioctl_dqbuf(struct file *file, void *priv, struct v4l2_buffer *p)
+ {
+ 	struct video_device *vdev = video_devdata(file);
++	struct vb2_queue *q = get_vb2_queue(file, vdev);
+ 
+-	if (vb2_queue_is_busy(vdev->queue, file))
++	if (vb2_queue_is_busy(q, file))
+ 		return -EBUSY;
+-	return vb2_dqbuf(vdev->queue, p, file->f_flags & O_NONBLOCK);
++	return vb2_dqbuf(q, p, file->f_flags & O_NONBLOCK);
+ }
+ EXPORT_SYMBOL_GPL(vb2_ioctl_dqbuf);
+ 
+ int vb2_ioctl_streamon(struct file *file, void *priv, enum v4l2_buf_type i)
+ {
+ 	struct video_device *vdev = video_devdata(file);
++	struct vb2_queue *q = get_vb2_queue(file, vdev);
+ 
+-	if (vb2_queue_is_busy(vdev->queue, file))
++	if (vb2_queue_is_busy(q, file))
+ 		return -EBUSY;
+-	return vb2_streamon(vdev->queue, i);
++	return vb2_streamon(q, i);
+ }
+ EXPORT_SYMBOL_GPL(vb2_ioctl_streamon);
+ 
+ int vb2_ioctl_streamoff(struct file *file, void *priv, enum v4l2_buf_type i)
+ {
+ 	struct video_device *vdev = video_devdata(file);
++	struct vb2_queue *q = get_vb2_queue(file, vdev);
+ 
+-	if (vb2_queue_is_busy(vdev->queue, file))
++	if (vb2_queue_is_busy(q, file))
+ 		return -EBUSY;
+-	return vb2_streamoff(vdev->queue, i);
++	return vb2_streamoff(q, i);
+ }
+ EXPORT_SYMBOL_GPL(vb2_ioctl_streamoff);
+ 
+ int vb2_ioctl_expbuf(struct file *file, void *priv, struct v4l2_exportbuffer *p)
+ {
+ 	struct video_device *vdev = video_devdata(file);
++	struct vb2_queue *q = get_vb2_queue(file, vdev);
+ 
+-	if (vb2_queue_is_busy(vdev->queue, file))
++	if (vb2_queue_is_busy(q, file))
+ 		return -EBUSY;
+-	return vb2_expbuf(vdev->queue, p);
++	return vb2_expbuf(q, p);
+ }
+ EXPORT_SYMBOL_GPL(vb2_ioctl_expbuf);
+ 
+@@ -1135,20 +1162,22 @@ EXPORT_SYMBOL_GPL(vb2_ioctl_expbuf);
+ int vb2_fop_mmap(struct file *file, struct vm_area_struct *vma)
+ {
+ 	struct video_device *vdev = video_devdata(file);
++	struct vb2_queue *q = get_vb2_queue(file, vdev);
+ 
+-	return vb2_mmap(vdev->queue, vma);
++	return vb2_mmap(q, vma);
+ }
+ EXPORT_SYMBOL_GPL(vb2_fop_mmap);
+ 
+ int _vb2_fop_release(struct file *file, struct mutex *lock)
+ {
+ 	struct video_device *vdev = video_devdata(file);
++	struct vb2_queue *q = get_vb2_queue(file, vdev);
+ 
+ 	if (lock)
+ 		mutex_lock(lock);
+-	if (!vdev->queue->owner || file->private_data == vdev->queue->owner) {
+-		vb2_queue_release(vdev->queue);
+-		vdev->queue->owner = NULL;
++	if (!q->owner || file->private_data == q->owner) {
++		vb2_queue_release(q);
++		q->owner = NULL;
+ 	}
+ 	if (lock)
+ 		mutex_unlock(lock);
+@@ -1159,7 +1188,8 @@ EXPORT_SYMBOL_GPL(_vb2_fop_release);
+ int vb2_fop_release(struct file *file)
+ {
+ 	struct video_device *vdev = video_devdata(file);
+-	struct mutex *lock = vdev->queue->lock ? vdev->queue->lock : vdev->lock;
++	struct vb2_queue *q = get_vb2_queue(file, vdev);
++	struct mutex *lock = q->lock ? q->lock : vdev->lock;
+ 
+ 	return _vb2_fop_release(file, lock);
+ }
+@@ -1169,19 +1199,20 @@ ssize_t vb2_fop_write(struct file *file, const char __user *buf,
+ 		size_t count, loff_t *ppos)
+ {
+ 	struct video_device *vdev = video_devdata(file);
+-	struct mutex *lock = vdev->queue->lock ? vdev->queue->lock : vdev->lock;
++	struct vb2_queue *q = get_vb2_queue(file, vdev);
++	struct mutex *lock = q->lock ? q->lock : vdev->lock;
+ 	int err = -EBUSY;
+ 
+-	if (!(vdev->queue->io_modes & VB2_WRITE))
++	if (!(q->io_modes & VB2_WRITE))
+ 		return -EINVAL;
+ 	if (lock && mutex_lock_interruptible(lock))
+ 		return -ERESTARTSYS;
+-	if (vb2_queue_is_busy(vdev->queue, file))
++	if (vb2_queue_is_busy(q, file))
+ 		goto exit;
+-	err = vb2_write(vdev->queue, buf, count, ppos,
+-		       file->f_flags & O_NONBLOCK);
+-	if (vdev->queue->fileio)
+-		vdev->queue->owner = file->private_data;
++	err = vb2_write(q, buf, count, ppos,
++			file->f_flags & O_NONBLOCK);
++	if (q->fileio)
++		q->owner = file->private_data;
+ exit:
+ 	if (lock)
+ 		mutex_unlock(lock);
+@@ -1193,20 +1224,21 @@ ssize_t vb2_fop_read(struct file *file, char __user *buf,
+ 		size_t count, loff_t *ppos)
+ {
+ 	struct video_device *vdev = video_devdata(file);
+-	struct mutex *lock = vdev->queue->lock ? vdev->queue->lock : vdev->lock;
++	struct vb2_queue *q = get_vb2_queue(file, vdev);
++	struct mutex *lock = q->lock ? q->lock : vdev->lock;
+ 	int err = -EBUSY;
+ 
+-	if (!(vdev->queue->io_modes & VB2_READ))
++	if (!(q->io_modes & VB2_READ))
+ 		return -EINVAL;
+ 	if (lock && mutex_lock_interruptible(lock))
+ 		return -ERESTARTSYS;
+-	if (vb2_queue_is_busy(vdev->queue, file))
++	if (vb2_queue_is_busy(q, file))
+ 		goto exit;
+-	vdev->queue->owner = file->private_data;
+-	err = vb2_read(vdev->queue, buf, count, ppos,
++	q->owner = file->private_data;
++	err = vb2_read(q, buf, count, ppos,
+ 		       file->f_flags & O_NONBLOCK);
+-	if (!vdev->queue->fileio)
+-		vdev->queue->owner = NULL;
++	if (!q->fileio)
++		q->owner = NULL;
+ exit:
+ 	if (lock)
+ 		mutex_unlock(lock);
+@@ -1217,7 +1249,7 @@ EXPORT_SYMBOL_GPL(vb2_fop_read);
+ __poll_t vb2_fop_poll(struct file *file, poll_table *wait)
+ {
+ 	struct video_device *vdev = video_devdata(file);
+-	struct vb2_queue *q = vdev->queue;
++	struct vb2_queue *q = get_vb2_queue(file, vdev);
+ 	struct mutex *lock = q->lock ? q->lock : vdev->lock;
+ 	__poll_t res;
+ 	void *fileio;
+@@ -1233,7 +1265,7 @@ __poll_t vb2_fop_poll(struct file *file, poll_table *wait)
+ 
+ 	fileio = q->fileio;
+ 
+-	res = vb2_poll(vdev->queue, file, wait);
++	res = vb2_poll(q, file, wait);
+ 
+ 	/* If fileio was started, then we have a new queue owner. */
+ 	if (!fileio && q->fileio)
+@@ -1249,8 +1281,9 @@ unsigned long vb2_fop_get_unmapped_area(struct file *file, unsigned long addr,
+ 		unsigned long len, unsigned long pgoff, unsigned long flags)
+ {
+ 	struct video_device *vdev = video_devdata(file);
++	struct vb2_queue *q = get_vb2_queue(file, vdev);
+ 
+-	return vb2_get_unmapped_area(vdev->queue, addr, len, pgoff, flags);
++	return vb2_get_unmapped_area(q, addr, len, pgoff, flags);
+ }
+ EXPORT_SYMBOL_GPL(vb2_fop_get_unmapped_area);
  #endif
- 
--	if (sd->internal_ops && sd->internal_ops->registered) {
--		err = sd->internal_ops->registered(sd);
--		if (err)
--			goto error_unregister;
--	}
-+	err = v4l2_subdev_registered(sd);
-+	if (err)
-+		goto error_unregister;
- 
- 	sd->owner = module;
- 
-@@ -274,8 +272,7 @@ void v4l2_device_unregister_subdev(struct v4l2_subdev *sd)
- 	list_del(&sd->list);
- 	spin_unlock(&v4l2_dev->lock);
- 
--	if (sd->internal_ops && sd->internal_ops->unregistered)
--		sd->internal_ops->unregistered(sd);
-+	v4l2_subdev_unregistered(sd);
- 	sd->v4l2_dev = NULL;
- 
- #if defined(CONFIG_MEDIA_CONTROLLER)
-diff --git a/drivers/media/v4l2-core/v4l2-subdev.c b/drivers/media/v4l2-core/v4l2-subdev.c
-index a8733566ab81..971606c3f468 100644
---- a/drivers/media/v4l2-core/v4l2-subdev.c
-+++ b/drivers/media/v4l2-core/v4l2-subdev.c
-@@ -1359,6 +1359,56 @@ const struct v4l2_file_operations v4l2_subdev_fops = {
- 	.poll = subdev_poll,
- };
- 
-+#ifdef CONFIG_MEDIA_CONTROLLER
-+static int v4l2_subdev_register_default_context(struct v4l2_subdev *sd)
-+{
-+	struct media_device_context *mdev_context;
+diff --git a/drivers/media/v4l2-core/v4l2-ioctl.c b/drivers/media/v4l2-core/v4l2-ioctl.c
+index 7cda2e1d8c38..b1a8b76d686b 100644
+--- a/drivers/media/v4l2-core/v4l2-ioctl.c
++++ b/drivers/media/v4l2-core/v4l2-ioctl.c
+@@ -3086,6 +3086,8 @@ static struct mutex *v4l2_ioctl_get_lock(struct video_device *vdev,
+ 					 struct v4l2_fh *vfh, unsigned int cmd,
+ 					 void *arg)
+ {
++	struct vb2_queue *queue;
 +
-+	/* If the driver does not support contexts, return here. */
-+	if (!sd->entity.ops || !sd->entity.ops->alloc_context ||
-+	    !sd->entity.ops->destroy_context)
-+		return 0;
+ 	if (_IOC_NR(cmd) >= V4L2_IOCTLS)
+ 		return vdev->lock;
+ 	if (vfh && vfh->m2m_ctx &&
+@@ -3093,9 +3095,13 @@ static struct mutex *v4l2_ioctl_get_lock(struct video_device *vdev,
+ 		if (vfh->m2m_ctx->q_lock)
+ 			return vfh->m2m_ctx->q_lock;
+ 	}
+-	if (vdev->queue && vdev->queue->lock &&
+-			(v4l2_ioctls[_IOC_NR(cmd)].flags & INFO_FL_QUEUE))
+-		return vdev->queue->lock;
 +
-+	mdev_context = sd->entity.graph_obj.mdev->default_context;
-+	return subdev_do_bind_context(sd, &sd->default_context, mdev_context);
-+}
-+#endif /* CONFIG_MEDIA_CONTROLLER */
-+
-+int v4l2_subdev_registered(struct v4l2_subdev *sd)
-+{
-+	int ret;
-+
-+#ifdef CONFIG_MEDIA_CONTROLLER
-+	ret = v4l2_subdev_register_default_context(sd);
-+	if (ret)
-+		return ret;
-+#endif /* CONFIG_MEDIA_CONTROLLER */
-+
-+	if (sd->internal_ops && sd->internal_ops->registered) {
-+		ret = sd->internal_ops->registered(sd);
-+		if (ret)
-+			goto err_registered;
-+	}
-+
-+	return 0;
-+
-+err_registered:
-+	if (sd->default_context)
-+		v4l2_subdev_context_put(sd->default_context);
-+	return ret;
-+}
-+EXPORT_SYMBOL_GPL(v4l2_subdev_registered);
-+
-+void v4l2_subdev_unregistered(struct v4l2_subdev *sd)
-+{
-+	if (sd->default_context)
-+		v4l2_subdev_context_put(sd->default_context);
-+
-+	if (sd->internal_ops && sd->internal_ops->unregistered)
-+		sd->internal_ops->unregistered(sd);
-+}
-+EXPORT_SYMBOL_GPL(v4l2_subdev_unregistered);
-+
- #ifdef CONFIG_MEDIA_CONTROLLER
- 
- int v4l2_subdev_get_fwnode_pad_1_to_1(struct media_entity *entity,
-diff --git a/include/media/v4l2-subdev.h b/include/media/v4l2-subdev.h
-index b82d01f4f64e..624c09cfaaba 100644
---- a/include/media/v4l2-subdev.h
-+++ b/include/media/v4l2-subdev.h
-@@ -1130,6 +1130,10 @@ struct v4l2_subdev_platform_data {
-  * @active_state: Active state for the subdev (NULL for subdevs tracking the
-  *		  state internally). Initialized by calling
-  *		  v4l2_subdev_init_finalize().
-+ * @default_context: Default context for the subdev, allows to operate
-+ *		     context-aware drivers with a context-unaware userspace.
-+ *		     It is initialized when the subdev is registered in
-+ *		     v4l2_subdev_registered().
-  * @enabled_pads: Bitmask of enabled pads used by v4l2_subdev_enable_streams()
-  *		  and v4l2_subdev_disable_streams() helper functions for
-  *		  fallback cases.
-@@ -1182,6 +1186,7 @@ struct v4l2_subdev {
- 	 * doesn't support it.
- 	 */
- 	struct v4l2_subdev_state *active_state;
-+	struct v4l2_subdev_context *default_context;
- 	u64 enabled_pads;
- 	bool s_stream_enabled;
- };
-@@ -1287,6 +1292,30 @@ static inline void *v4l2_get_subdev_hostdata(const struct v4l2_subdev *sd)
- 	return sd->host_priv;
++	queue = vfh && vfh->context ? &vfh->context->queue
++	      : vdev->default_context ? &vdev->default_context->queue
++	      : vdev->queue;
++	if (queue && queue->lock &&
++	    (v4l2_ioctls[_IOC_NR(cmd)].flags & INFO_FL_QUEUE))
++		return queue->lock;
+ 	return vdev->lock;
  }
  
-+/**
-+ * v4l2_subdev_registered - Subdevice registered notification
-+ *
-+ * @sd: The subdevice that has been registered
-+ *
-+ * Notify that a subdevice has been registered by the core. This function wraps
-+ * a call to sd->internal_ops->registered (if available) and instantiates the
-+ * default v4l2 subdevice context.
-+ *
-+ * Returns 0 on success, a negative error code otherwise.
-+ */
-+int v4l2_subdev_registered(struct v4l2_subdev *sd);
-+
-+/**
-+ * v4l2_subdev_unregistered - Subdevice unregistered notification
-+ *
-+ * @sd: The subdevice that has been unregistered
-+ *
-+ * Notify that a subdevice has been unregistered by the core. This function
-+ * wraps a call to sd->internal_ops->unregistered (if available) and deletes
-+ * the default v4l2 subdevice context.
-+ */
-+void v4l2_subdev_unregistered(struct v4l2_subdev *sd);
-+
- #ifdef CONFIG_MEDIA_CONTROLLER
- 
- /**
 
 -- 
 2.56.1
