@@ -1,108 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797475412;
-	b=tvEYa7NqgAZOrcyv9efa+t4K3pPIrtDEHw2ilShbfGc5NxxYfJUi0s7mXaNydWRztOJS
-	 asi3kYZu6FiLhAOOBC/WYEhVZH/jIlpe5T+DeL5GKXhTmnWgM6Tg7xa+g+48q8RMkCr+l
-	 euB5sJRxVxJJLwoIzUa0YS1sLEjJTF82ldffS5Ld5TIRzqnxZU6aKKyPQNKmSreLWeQpi
-	 /mvpLTdfg+DWQWkNpJKXmVxFf0vsKXb5ZTX1aboizxbkCMnGbvpxcMBy/NXCavBw+1w3K
-	 0qb8S9BDpSfuyMdFVJGBcxVKPHHOjR3OWUSYz6Csh3NaxsrJsfuxLy/pYTFr8npawSw==
+	t=1797478147;
+	b=qeSGkvGAIS0I8o/NY2qbENgmqndDbiHGjUXptqBXj6iWQUyaZGVwQ6zxD42Bx2zhJyLM
+	 K7F2DtgSrqqmUoE9opbwg9f+rgMjbXNpzILpwbYu4lNJI45kLcW97tHRG7LWidNYpErb9
+	 Rn0ZYlJCFgUTOj/V3c7gj2c80aRWoOITLwILMVOOmXNyLl7LgvdRF9pPVFnwLRILe7NDS
+	 eKC6FHij/jIYKjZv40MuPrp/0PUITsavjTw+Cf3RP2lPSCFlsUlH0H9+YSgUFPjmnB9nt
+	 zQB/axb/10QsucxIMNHjEIKlM4oKVYFCktfUJUSUZ3gOFdWL5i6F9EeS2LbUdy7eJNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797475412;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=00TcMcEbzAONhh3xJe92pybKWpuuMq8IKzo0SzpfJVI=;
-	b=B9iBwgs0nXtpKtXHmBXDs8Lsh0UwtvNRXneM6kIMc7Idx4BTasuYfYJxHZlnsBwlykeJ
-	 LFXg5VWK+o+gVuL0YCeiD6bd4FboHVvx0z7p3rmCRSrPQo9YdoxDyIM0V8Yvy+uTl0wJh
-	 88wWQVx8Kq3i/de3dg4dKp/hFo2MwPChiuODFVJ8mEli+hJsdaFIHeLos4MEimr2FBwia
-	 chfyHkQfjFvQzjFogw2ycE1zxC6peNn4ICeNvGApwn6GmNPR6l3FB200dgBKnGKyHS23r
-	 Y2+Swt/TajUxHuHVut8BrhGzkzDa/bMUoF9i0v5CID9+samyt94A2mRhyG+QPxZ0Ptg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478147;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=G4prNHD/BftmBxLdhhmPweazTs1UTS15qpSBG/xjttE=;
+	b=Rmt3nnkvnKRxgetoaZ1QMK9uNQg2gyWowzqWt9EFDY/nrp99jCanyx3+P8f4Vwy5X5/p
+	 /YK8l2G7NhfpwmiBZQq7VsEZAZn5kVNTrh8r+e9SxbBpHKPh44yWGFjl+gMeKc8eIl85N
+	 FbANUuA1sbwbkPXDXICXgn1+XJmiS4l3H8NJbCuC4CUFbQ7YrUQ1da7da1jYG+8YgJb3W
+	 h7TR6me+1UVq/CC6/SooR7eVLGRDLL8vwNlSYWrX1xFOpbQggCVx2IIUGgz4/MzF62V+m
+	 u1EXw4EHVps2Z6Ohesg+0supeRpB5d7bzW9cY73CKGLTwQxuqGePDSIaxpKu9LuDpIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b="kDO4Fb5/";
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d0Lyyl3M;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9399B606A320
-	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 02:43:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9399B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 874E0606A320;
+	Thu, 17 Dec 2026 03:29:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 874E0606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=kDO4Fb5/
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id A4C0840E021D;
-	Thu, 17 Dec 2026 02:43:28 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id xCpwEfD97n6o; Thu, 17 Dec 2026 02:43:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797475405; bh=00TcMcEbzAONhh3xJe92pybKWpuuMq8IKzo0SzpfJVI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=kDO4Fb5/FySD2oS0YEpqauUpVa7qHup8MX3HBzkF7nZ79hr4kbEuIFWNbVTrTCbTQ
-	 8aSiiQ5P5mTSXJp4Ha2WD0XJnfV2xdTOaEpBt8JUEhOnhsN0dc5F0tSQNdlBuLuOw4
-	 m1TaZWuS5RU9Vl2J6TCF/TPAolvBhbtdHso1XgLEr3zYp6BaQYAc6zE8DkICcRl6Kf
-	 j7yQ16dZyIYRd3fwd7gpjCd+aUQkph67GSu9CPqWFGJ0wH8vSCkPegj3LFP/PxAryT
-	 oxmFw+YnXRjtgaLiK7W3slGc5jH6hyELUzz2lojY/92CrdZ4oL+k37/piU9iG7pIYQ
-	 CaB8Bj1OXE4ABDzfXDfEasEWgcpHPrSYW7RvPgKl6eb8alncS3V/SuETXE6Kyu6VSM
-	 JFIpY7+KgyQd2tatQxh5CLErJLTPKjPmfb6qtgy8hkuAvnr+kkSVOLwVUX50TCrGPJ
-	 ND9FTWUCj14JllzcoRvCeTg4ZEFgmP393zuzfXDF++p3hjy5PPeRt5gMBpQ1Agabeo
-	 X5KIS4wgaGL/flqpGvrrBzlQVw9aW8KOkcUsw+FsmGcTtXQjXz4+IVns85cEMzhZlc
-	 0U/8B97uy3h8JXAwN9uYNTSw9jFWUI2cCM4IdCwX/UwHB+vFEWSOHFS8TS6exBA+Ql
-	 bxYyk+Vk6IT2nZ3NbYaN+1+M=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 8AA0C40E01B4;
-	Thu, 17 Dec 2026 02:42:41 +0000 (UTC)
-Date: Wed, 16 Dec 2026 18:42:38 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-Message-ID: <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d0Lyyl3M
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797478147; x=1829014147;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=G4prNHD/BftmBxLdhhmPweazTs1UTS15qpSBG/xjttE=;
+  b=d0Lyyl3MLnbL+zsn2++fghEBDjTf+NyxNUyy+Xlk3WBDlzSMZQ6uAF8g
+   bvW6B/15pX9PRlvNq9xqXZq9IjCDaJh6nJoJvC6SbqPqk9bcsHTOBkRSU
+   O7ECj55faT85K0vjPvEcDutYvSOYRT+07Xg3YEe+0ptrjk4ySpSFLeTRE
+   LmH0BZAzhc2HFYCXEArnm+jj/wgalk3b1g1cLu5F505SBvkYeluIibAGG
+   2CXwelH+0ejNY/fUz/6SrlFj1/2U8whSeSATH0is1y36NTXJ1S51xWnz2
+   PlSuuyztqeGnBHZKolfpxCxju3c6+EQkimz4/Maw7gIadhUbyKavfbI5n
+   g==;
+X-CSE-ConnectionGUID: A21WxObsQ2a/17/8bN+y8g==
+X-CSE-MsgGUID: j6woATRZTOKY1HWxjVDMTw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6633352"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6633352"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 19:29:06 -0800
+X-CSE-ConnectionGUID: KjcuhM88TRO/LvUxcQfnMw==
+X-CSE-MsgGUID: 3y0kkmyZRe+UfE5zMwWy4w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="18239655"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa010.fm.intel.com with ESMTP; 16 Dec 2026 19:29:02 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xe2At-00000000MGx-3xOM;
+	Thu, 17 Dec 2026 03:28:59 +0000
+Date: Thu, 17 Dec 2026 11:28:30 +0800
+From: kernel test robot <lkp@intel.com>
+To: Justin Yeh <justin.yeh@mediatek.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-media@vger.kernel.org,
+	Project_Global_Chrome_Upstream_Group@mediatek.com,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Justin Yeh <justin.yeh@mediatek.com>
+Subject: Re: [PATCH v8 2/5] media: platform: mediatek: Add MT8188 AIE face
+ detection driver
+Message-ID: <20261217111836.UrsmM4ng-lkp@intel.com>
+References: <20261216103924.1202381-3-justin.yeh@mediatek.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -112,20 +92,123 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <yq5aecbhk4hk.fsf@kernel.org>
+In-Reply-To: <20261216103924.1202381-3-justin.yeh@mediatek.com>
 
-On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
-> I meant the CoCo firmware stack. As you can see from the existing x86
-> callers that need zeroed memory, they do memset() after a
-> private-to-shared conversion because the conversion can modify the
-> contents.
+Hi Justin,
 
-What CoCo firmware stack and what does that have to do with zeroed memory?
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Justin-Yeh/dt-bindings-media-mediatek-Add-MT8188-AIE/20261216-183904
+base:   25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
+patch link:    https://lore.kernel.org/r/20261216103924.1202381-3-justin.yeh%40mediatek.com
+patch subject: [PATCH v8 2/5] media: platform: mediatek: Add MT8188 AIE face detection driver
+config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261217/20261217111836.UrsmM4ng-lkp@intel.com/config)
+compiler: sh4-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261217/20261217111836.UrsmM4ng-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261217111836.UrsmM4ng-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+   In file included from include/linux/io.h:12,
+                    from drivers/media/platform/mediatek/aie/mtk_aie.h:10,
+                    from drivers/media/platform/mediatek/aie/mtk_aie_drv.c:9:
+   drivers/media/platform/mediatek/aie/mtk_aie_drv.c: In function 'aie_execute_face_attr':
+>> drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2323:54: warning: right shift count >= width of type [-Wshift-count-overflow]
+    2323 |                 writel((u32)(fd->reg_cfg.yuv2rgb_adr >> 32),
+         |                                                      ^~
+   arch/sh/include/asm/io.h:30:83: note: in definition of macro '__raw_writel'
+      30 | #define __raw_writel(v,a)       (__chk_io_ptr(a), *(volatile u32 __force *)(a) = (v))
+         |                                                                                   ^
+   arch/sh/include/asm/io.h:45:66: note: in expansion of macro 'ioswabl'
+      45 | #define writel_relaxed(v,c)     ((void)__raw_writel((__force u32)ioswabl(v),c))
+         |                                                                  ^~~~~~~
+   arch/sh/include/asm/io.h:55:43: note: in expansion of macro 'writel_relaxed'
+      55 | #define writel(v,a)             ({ wmb(); writel_relaxed((v),(a)); })
+         |                                           ^~~~~~~~~~~~~~
+   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2323:17: note: in expansion of macro 'writel'
+    2323 |                 writel((u32)(fd->reg_cfg.yuv2rgb_adr >> 32),
+         |                 ^~~~~~
+   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2325:49: warning: right shift count >= width of type [-Wshift-count-overflow]
+    2325 |                 writel((u32)(fd->reg_cfg.rs_adr >> 32),
+         |                                                 ^~
+   arch/sh/include/asm/io.h:30:83: note: in definition of macro '__raw_writel'
+      30 | #define __raw_writel(v,a)       (__chk_io_ptr(a), *(volatile u32 __force *)(a) = (v))
+         |                                                                                   ^
+   arch/sh/include/asm/io.h:45:66: note: in expansion of macro 'ioswabl'
+      45 | #define writel_relaxed(v,c)     ((void)__raw_writel((__force u32)ioswabl(v),c))
+         |                                                                  ^~~~~~~
+   arch/sh/include/asm/io.h:55:43: note: in expansion of macro 'writel_relaxed'
+      55 | #define writel(v,a)             ({ wmb(); writel_relaxed((v),(a)); })
+         |                                           ^~~~~~~~~~~~~~
+   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2325:17: note: in expansion of macro 'writel'
+    2325 |                 writel((u32)(fd->reg_cfg.rs_adr >> 32),
+         |                 ^~~~~~
+   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2327:49: warning: right shift count >= width of type [-Wshift-count-overflow]
+    2327 |                 writel((u32)(fd->reg_cfg.fd_adr >> 32),
+         |                                                 ^~
+   arch/sh/include/asm/io.h:30:83: note: in definition of macro '__raw_writel'
+      30 | #define __raw_writel(v,a)       (__chk_io_ptr(a), *(volatile u32 __force *)(a) = (v))
+         |                                                                                   ^
+   arch/sh/include/asm/io.h:45:66: note: in expansion of macro 'ioswabl'
+      45 | #define writel_relaxed(v,c)     ((void)__raw_writel((__force u32)ioswabl(v),c))
+         |                                                                  ^~~~~~~
+   arch/sh/include/asm/io.h:55:43: note: in expansion of macro 'writel_relaxed'
+      55 | #define writel(v,a)             ({ wmb(); writel_relaxed((v),(a)); })
+         |                                           ^~~~~~~~~~~~~~
+   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2327:17: note: in expansion of macro 'writel'
+    2327 |                 writel((u32)(fd->reg_cfg.fd_adr >> 32),
+         |                 ^~~~~~
+
+
+vim +2323 drivers/media/platform/mediatek/aie/mtk_aie_drv.c
+
+  2296	
+  2297	/*
+  2298	 * Start the FD or the attribute engine. Both modes program the same set of
+  2299	 * registers; attribute mode is selected by passing nr_pyramid == 0.
+  2300	 */
+  2301	static void aie_execute_face_attr(struct mtk_aie_dev *fd, u32 nr_pyramid)
+  2302	{
+  2303		u32 loop_num, loop_reg_val;
+  2304	
+  2305		writel(0x0, fd->fd_base + AIE_START_REG);
+  2306		if (nr_pyramid) {
+  2307			writel(0x00000111, fd->fd_base + AIE_ENABLE_REG);
+  2308			loop_num = FD_LOOP_NUM / 3 * nr_pyramid;
+  2309			loop_reg_val = (loop_num << 8) | (nr_pyramid - 1);
+  2310			writel(loop_reg_val, fd->fd_base + AIE_LOOP_REG);
+  2311		} else {
+  2312			writel(0x00000101, fd->fd_base + AIE_ENABLE_REG);
+  2313			writel(0x00001A00, fd->fd_base + AIE_LOOP_REG);
+  2314		}
+  2315		writel(0x1, fd->fd_base + AIE_INT_EN_REG);
+  2316		writel((u32)fd->reg_cfg.rs_adr, fd->fd_base + AIE_RS_CON_BASE_ADR_REG);
+  2317		writel((u32)fd->reg_cfg.fd_adr, fd->fd_base + AIE_FD_CON_BASE_ADR_REG);
+  2318		writel((u32)fd->reg_cfg.yuv2rgb_adr,
+  2319		       fd->fd_base + AIE_YUV2RGB_CON_BASE_ADR_REG);
+  2320	
+  2321		if (fd->variant->hw_version == 31) {
+  2322			/* The base address registers only hold the low 32 bits. */
+> 2323			writel((u32)(fd->reg_cfg.yuv2rgb_adr >> 32),
+  2324			       fd->fd_base + AIE_YUV2RGB_CON_BASE_ADR_MSB);
+  2325			writel((u32)(fd->reg_cfg.rs_adr >> 32),
+  2326			       fd->fd_base + AIE_RS_CON_BASE_ADR_MSB);
+  2327			writel((u32)(fd->reg_cfg.fd_adr >> 32),
+  2328			       fd->fd_base + AIE_FD_CON_BASE_ADR_MSB);
+  2329		}
+  2330	
+  2331		writel(0x1, fd->fd_base + AIE_START_REG);
+  2332	}
+  2333	
 
 -- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
