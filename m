@@ -1,97 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797488338;
-	b=bFOnr+YRLwdyKro1im0R/hTQT9k+zM79WysN7vYOpYSlb6j0KNfN9RIrkP5QLMK8Y5ZO
-	 iJkr3PPD5oNRNQRRirich4WfjzPwo0RevijFylFZhAo/+CvxhuxVG3KoryccfumVhNNeW
-	 9K1NlB4xkT1r03hM5eR0/91M3xDJ40T8lm6CRv3CXfFYgsmSnpwlSD5Ir8h0J5Kg/3l7d
-	 +ehZQEmcGUdbYD/0UorrbEnhSszkiLTcOMOfa6O9s1NOrF1cMJ3aJ7AjZYE8OTE3LRrn9
-	 SZTBSYyQkWAcAf4xLyE9CORJSi1iaO2Cax6Rbi5mlDMKMbWGQjrx21gdDqQlsn29Kzg==
+	t=1797489684;
+	b=dxdOjQo8xY4W21WzLMaXcPoLkOZKBCanOo6f9kix0Ma0CkD6aA1t/6+PQndllgtYx5Fx
+	 yUwl5IV0RIvJ2LHqHS6Lx2HzbEcKwZDhCQocOBcdYmxLflNomN49QD/fq015wQKUnSduQ
+	 zlVENH/hI3D3fYwu0X0oCHnLuJYRDXM4aoMe0CiMxO/6ZAgi90jFZmJdT6Jih+UivNdMC
+	 ZVaOb0TSmB5p7FQvRYSq4SLvYCY0ZUvC/9oNv7idedIPwzdYZ97Aybn6fLsKldNlLlYT+
+	 VV5GOtAtKXSIZ2Gk5ixXoY+U6ThUc5eY96nrKmPd1WwnEXAcZombmnEECOShE4fdjkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797488338;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=9DuNjDwFqlpxJy43y642p86v8Hz0M7gDOgFucrNlzlg=;
-	b=bOaaKZDuP/koHIU1/FRQX1bT69Dis7fEZ6aNIySnfHB70S0BC84Cwr/xSLAJMJR2O6ma
-	 ROGbDhlrIAudo7JzrODfyH0pbqg3Mh94z6z291/8PlxcW6YqQzK8SGXB4vhrVawqqfEwD
-	 joVXUIeK9z9nofgwJb8qWx0/66iOjioa8c0jRnaMSTnEvGBFBECnP+Lbr3avByUTfXr6I
-	 K5r7tjYybE+/lnJVJlmJPWcBgLhyZ9tyrNxT1TFdfwvwPZ76ef27EHudsjk26dMJFEEAZ
-	 2gtZo4POmwURaoyu8WBCp+ZFQKBjMR+tqodae4TGDiPygZBDoClB9XxhUq+yE25o9Sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797489684;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=FG9f8UsxPhr4qZq9oQbIM3Zo3ET2nZtb52PzZ/mJTWQ=;
+	b=s29qbIA+dT/kGSrsAU1IX60h5xxBzejwI4HbQIOAWuLf7Ge3GC4LsBGl89r8mzNEXdXW
+	 hoUTQTi8euUcn8EkwjEWS2r+V0w05pTbWWBpyXpoLw47xjoxcQwagrkCXMe39qfOxXg0Y
+	 BacZHY8mVuj80mhsvr7DPvRj5QbW3sFMlA5NTN7m8o3HlcjZvDTjxhxaGUxjN+x+Kv6wS
+	 UHsnZtTzMlzOlHPTHxyOrMW/PtuexwBA6Ny2TzmDORdjXEDv28Py/iFF0D0zwWrMAT9Ip
+	 CIxCRY+9/T6H0BuGKKuH0uwGm6gYrdCtPUD5DkB14KaoROFyUfx8KZeXIpBK04oke9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N0duO3yp;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jT/TweGg";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 338E3606A31D
-	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 06:18:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 338E3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B85B7606A31D;
+	Thu, 17 Dec 2026 06:41:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N0duO3yp
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb995ade6cso322395e9.2
-        for <linux-media@vger.kernel.org>; Wed, 16 Dec 2026 22:18:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797488336; x=1798093136; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9DuNjDwFqlpxJy43y642p86v8Hz0M7gDOgFucrNlzlg=;
-        b=N0duO3ypyCJ5olBzucq+ntGkzYcauXxG92fhuOvL3X1S6cKzmMDHcFS2byaVEpPloG
-         l7DVJy6AovuADzaMYb8Kb/RDSVtvxTUM3yjHP92ue187/k6KFGmcz2Mnr8X2Y3HUx6oA
-         fD2TMkwZsZI5lWe/c1oC59rnFX9Hqv9XBoEeaNi2fofKmN7fp/woztR3QewULuPX5ljm
-         E2JwzvpSxlhoc4C+TVohp47m0ZHFpKOmm9LBFCqeClqxkcF9ZSMMaKzMWJAPZTRNixhI
-         9/M+4hB+wFMS05kBJuOmPkKJnqapFgnrm8NBiwUm4u1+Chl05ktuXK3GEzv7Loarc/Jw
-         tA1A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797488336; x=1798093136;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9DuNjDwFqlpxJy43y642p86v8Hz0M7gDOgFucrNlzlg=;
-        b=ljX1zwNw6r/ABPdivOSjCiP3HYl26gKrnIUw7p+bIFDnNZLD41Iy4/7BRY5z7Zu2DB
-         C6iPNGeiaxDjyWQrFqOBNcs7Dib8NHQ6TO9YgVqtnS0fPyFy8DqEJSPgh1N3FU4QT6h4
-         CyF8QlDxlvxRsXkAU3FWSO+dXxTmJi4xzrgokYpU4//vu8h5dTjn3wxjothEn7Ky1JJM
-         019mgzAW3DvY0gDF8O8ZQEoiFsvAh8EK+8sN9JegGvMnK2d5bdarKOG4FG4+w7iIab12
-         q5M8EkIU6438UuCV7TD93/47Iidiw5AQeq9H7FsYtA/Cs2tKX6bVIYP54Uu7E6ZHGSo1
-         s4dA==
-X-Forwarded-Encrypted: i=1; AL+hErFHA07xA5+gHGTIMbc9UUKsegWtkIfrxJxz/pJ4MA4cBUPSKkc8iLmffpCJWw0esbU2vUDQHXPrk8IDIQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHlkFSC2ZKv/RHbx4QKccEAgi5zK8wbtvbZbQdSBxOu6DPZDzg
-	YY61jfpr9jMsoClxOR16dwyvnLYrRHTBf9T9uHQCO7MzXrkN89STxwNx
-X-Gm-Gg: AZFdTZe3GMdGNe9efNcapSIi74ffyY/mJ37W+VKLpRNHxMQNMSlUn3j1DMxT1Rh88eo
-	BB0Go3hG0juEjYKMkVlDQJCoMj3HKMndVw31FMHbZhr3FrTcCFVkRzVT9tAiL/A0quvU0KV9Hi7
-	PPjad9jvHm+vpHKcuHJ1PK9BfFRV1+B4V2Vf9fihV8YVDhoQg2Dnhq78Nlw/XQ3WnSPTFDath21
-	C7TJl7aE5BdbI1voXsroq279IVwHkMiqj7JQLX8GmcjLziA2WmRk5eqyWHWOMBCOAwoe52COP9d
-	b6FA1BpmwI4RAvSZdjXhpIVk/PfWJyuj3YdBHcuAq04p/uz0oZxaCr9GBae6dap361L0k0Extts
-	YlTnk2kJJGoPFwfAWZauu2vC6mknjtOh+GUUrg05CIN3D6fPgwgmrcdM8IpjhIUj2UxyYfMq4/w
-	sta74WBWQCfgNmRWmjmPRoG7nQQveWvTF53lNZrPGEyPg+G7nidZwI7WiLwa2lPNAcVMmWyFiXB
-	BVBsHiPlHdFgFAmhIiNyLOsfPqKjy8e1w+wlMu15xeWfwbXdoei0fBC3S5v1hzXx95QfczPblD3
-	sq8qZ3EFQ1UCiDanjrJ+7CsV4oz16MwCqS01hRvLleosSuuYeiPBwnXmyZ4T5CVuap8jADhWdof
-	OotDtswZDbi5J
-X-Received: by 2002:a05:600c:8597:b0:4bd:8d8c:26c3 with SMTP id 5b1f17b1804b1-4bd9e0aed48mr10050985e9.1.1797488336604;
-        Wed, 16 Dec 2026 22:18:56 -0800 (PST)
-Received: from localhost.localdomain ([193.255.169.14])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89790912sm216945575e9.7.2026.12.16.22.18.56
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 22:18:56 -0800 (PST)
-From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
-To: John O'Callaghan <johnocallaghan@gmail.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	linux-media@vger.kernel.org,
-	=?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
-Subject: Re: [PATCH 0/2] media: support DVB-T on the RTL-SDR Blog V4L
-Date: Thu, 17 Dec 2026 09:18:52 +0300
-Message-ID: <20261217061852.95594-1-ahmetbilalyazicioglu@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261211164847.1091869-1-johnocallaghan@gmail.com>
-References: <20261211164847.1091869-1-johnocallaghan@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jT/TweGg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6B091F00936;
+	Thu, 17 Dec 2026 06:41:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797489684;
+	bh=FG9f8UsxPhr4qZq9oQbIM3Zo3ET2nZtb52PzZ/mJTWQ=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=jT/TweGgcoqG0SkqSA/dRyZ8r6VbKnW0yNZ+gDrt9rbYfuCngVWPnbHJFZwSnpFy+
+	 f0Iqmsl5o7CKapHhVx8Eo+hNJY5Au/Esj+xlTWffBHsbbm22neVy0/x7HOC3qF70b8
+	 Jo+TtEtmmDEJq+HSwiJhYiqriasnpSxr5yF9fIzrgAV/GZpbdU/efKtpKUAbnNI1Af
+	 MwU9lTA6W8xyYTOom4t5C+rD1ZXaI/mNC1dXl9RAnbchdZ7kFErs9Hec4DRWb1+bCM
+	 QTt92AxJ4F70kSOOIaQ+EbWQQ2Mz7w8/EumYHF29ZK52L0srAkW/TJApM6SfxZqehb
+	 AdPor0Tc9/0IQ==
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -101,28 +49,54 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] dt-bindings: media: renesas,r9a09g057-ivc: Add RZ/V2N
+ support
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Prabhakar <prabhakar.csengg@gmail.com>
+Cc: Daniel Scally <dan.scally@ideasonboard.com>, 
+ Jacopo Mondi <jacopo.mondi@ideasonboard.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Magnus Damm <magnus.damm@gmail.com>, linux-media@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+ Prabhakar <prabhakar.csengg+renesas@gmail.com>, 
+ Biju Das <biju.das.jz@bp.renesas.com>, 
+ Fabrizio Castro <fabrizio.castro.jz@renesas.com>, 
+ Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261216194727.3026064-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+References: <20261216194727.3026064-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+Date: Thu, 17 Dec 2026 07:41:20 +0100
+Message-Id: <179748968080.16237.13195191829693289124.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-Hi John,
+On 2026-12-16 19:47 +0000, Prabhakar wrote:
+> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+> 
+> The IVC block on the RZ/V2N SoC is identical to one found on the RZ/V2H(P)
+> SoC. Add a compatible string for RZ/V2N.
+> 
+> Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+> ---
+> V2H and V2N SoCs have Mali-C55 ISP 9000043.31032022.0
+> ---
+>  .../devicetree/bindings/media/renesas,r9a09g057-ivc.yaml   | 7 ++++++-
+>  1 file changed, 6 insertions(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/media/renesas,r9a09g057-ivc.yaml b/Documentation/devicetree/bindings/media/renesas,r9a09g057-ivc.yaml
+> index 75ecb47422b2..a56c88d09d8c 100644
+> --- a/Documentation/devicetree/bindings/media/renesas,r9a09g057-ivc.yaml
+> +++ b/Documentation/devicetree/bindings/media/renesas,r9a09g057-ivc.yaml
+> @@ -15,7 +15,12 @@ description:
 
-I had a look at the series. No other driver currently uses CHIP_R828S,
-so patch 1/2 shouldn't affect any existing devices. r820t.c already
-handles R828S alongside R820T in the diplexer and xtal cap paths,
-and the new config is identical to the R820T one apart from the
-chip type. librtlsdr also identifies this dongle using the same
-"RTLSDRBlog" / "Blog V4L" strings.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-One small thing I noticed: librtlsdr doesn't skip the correction
-but uses 1 as the VCO power reference. Were you consistently
-getting 1 for vco_fine_tune during your tests?
+Best regards,
+Krzysztof
 
-Also, the RTL-SDR Blog V4 (non-Lite) uses an R828D with a 28.8 MHz
-crystal, while the kernel assumes 16 MHz for R828D. I suspect that
-device might be affected as well, but I don't have the hardware
-to verify it.
-
-Reviewed-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
-
-Thanks,
-Bilal
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
