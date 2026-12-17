@@ -1,74 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=79.135.107.171
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797510064;
-	b=kHmtBnaxcxSm9ILyzRFfHRCd/g6HM91x/xwHYGE5eiulwxKJtYNHSkZ/Qy6AkLWOHXS9
-	 FH2cslokZCelehpWcptv/21QC4F7Y8pmko8Kio05SX2qlkJNxeukD9zBeXap61x47uKSk
-	 DubQ+tjBKCdMkU7tdTerUtoroiAobiwB2bHMpMqqjlZGyrxrNBSjM+zFEQTrcYeUF4hj6
-	 BSItEJCLccIdNffsECUaELyqYorujz5qh0TFwlqul0+fAa+tUG3/B9u27FyzZuwCaQo0o
-	 HfugI3Sb8yO8Dfl/wkuWn5pWGsrPiCrf9Ci3SdhRYNeQAyAokzf6NbIOCrOcbt/YOpg==
+	t=1797510085;
+	b=ZtrmkYxOy0zeQpgs84IlFsNgbmSFBjd8iS2M0xIBVTwrnrxSFo8JoQ4YhW3ruMMLgPMy
+	 XwXvxkLHjxe8lNcFKYb3GbQGtqpDJfrwIuHHaQfEBdXL2WivMgBjGspqW926AfyG6nVT0
+	 07WRjE21UaVxZbIJeDsSouEEcwrS7Xgfv6yMqV0asTJu73Sum4fLsmtQNRlJXGMoGogqF
+	 o80dwU5FakYJHc9efnpoFMuNDNBGDzP42gqBlsoFVHorpRDcawSRJMmIduzpGiU/rC6+m
+	 y2fZg1PJAxPojSUxgMMB0iC7vIkQAVAX2dizbiQLMmGUWMnuofEb+bESqzeFgiN7e+w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510064;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received;
-	bh=ijD2MCDdt3Z9/K7J5xeNM9ujA7kgMfR4OdjvCYL1aj4=;
-	b=UCSFzoQ55Fdnwp0r2KPzWHDKymWU2bZbAN/OpS9h8hVyHZ9Gyfc0bMDeUyYxQUl6pRIZ
-	 8PPmLWgCSFnVufCehZ6gnSU1B1uGg2nQx2GHOQWj/RjT144kyTPirYaO4v/0zluqWY8R0
-	 tE8jLk/TSogktSVvO+xBwHBoTcmrt//IZYnX7JGPiQcLIKxjoWx86X6k3THfJ5Bb7tuRG
-	 ha44TiBrFmHoeEq7NZoIxSfLGms+lp8/4XIaKtUhKywHj8nwN6YphgxvNPPG+ElRCvqIq
-	 +0lZc2k2AFJfOe1AvZFRR/a4nTOiM8C5cxqTGNDTFtHWoU8vdVnt4vr58Z0yE6mZOcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510085;
+	h=DMARC-Filter:DKIM-Signature:Date:Subject:In-Reply-To:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:From:To:Cc:Message-ID:
+	 References:X-SimpleLogin-Type:X-SimpleLogin-EmailLog-ID:
+	 X-SimpleLogin-Want-Signing;
+	bh=3nkvT2spwW2Z5s4FDKhD1G5bSlwCJ0mV1bjUsa2baGQ=;
+	b=isC91qMEEir4P9iWP4UA02i4lppHBk406xRMg0UGqlsI78YQd+mwQq06EySvvxR7wDHc
+	 WYZvWwQI4lNkMuImOITFEPnIwaEf1578p7/nfcCUCx5tAJD951ysXdhcjxb8w7cQDmAWy
+	 2ep1w04Gy28tDntwZQa7GeueOrv1vZd6qGw+VpgaeE3+zo7LKo3iKY7o3OU1KryJKucEu
+	 s8mS2WiGr8mf8BO7v0LoF1GH+YfAU8B44xGlIJT1scZGCK/q614h1iMolhAUtQ60i4gG9
+	 nZavhFwGsMbGfecDeU1SRnlNUIyLfwknV/YNxJ+68K/Y41aw64afGcHIRAVKQhaLqxg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=0R+REfoS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CA2E606A31D;
-	Thu, 17 Dec 2026 12:21:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=0R+REfoS
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797510064;
-	b=FyHaJnouEl5MlJbB8jBftEQHRwCgeNyGbhLFA1QdZuG3aFBpaN0OaOKrys1WUp5Wx04O
-	 Igy+rN0o39oWAF6UZqLq3v5SM8ZMIqSeeYBF66Lq0d8H4EnBDMb/wATDCp2eExWenbJ6c
-	 g4M7kf1q4hYE82HyftmqzzPI0s87b+acL/nyiVRa61ti+UBwp7fQ9afkK1A86wtLqgFrL
-	 0ytXSgVR1KsKBV8P6ApQNb12EMzsR7ZTmNKApW3KpBIlDATWww0f/gCSVZeqbsnJV23th
-	 vLqccpfc8jv2yuAGxmMsmVPMQ8xFgPAKhZPlrE2nxt2x5yB1c1a/TbDqZYIubzGhNSQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797510064;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
-	bh=ijD2MCDdt3Z9/K7J5xeNM9ujA7kgMfR4OdjvCYL1aj4=;
-	b=0cDA2jt4HwuhgG+LvAJ+xj7oALuwFBKmfCwA8kZo8TXGehqrpW9J3aWcSXokqafOxYwg
-	 2BOcj3ZpCLkt80C0CaZOEhsLAg9ONfB4etdCh2WfefDKvFUuHBwIRqBEtQxFWmUU9kOvr
-	 SiPoAfIFRQR5BBqsW+E+TNTzuzCfbDLA5FCccicRBB5OppdvQGl7tRUWyhgyf2z0eYCqO
-	 WWmrp1T5T0Vd3CeoqiwO4gWzI6MkvibJcG3N9tMI1aHg9IN033H7iXAYYXweq0y6oEUU/
-	 kR1G3og9md577P3ElBJ4LNskGwR6PVgG02F/ldoYArKd4l3piIr0H2vNGA/JlXHHDog==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	dmarc=pass header.from=yasunobu.dev;
+	spf=pass smtp.mailfrom=yasunobu.dev;
+	dkim=pass header.d=yasunobu.dev header.i=@yasunobu.dev header.a=rsa-sha256 header.s=dkim header.b=h8N3OxTy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=79.135.107.171
+Received: from mail-107171.simplelogin.co (mail-107171.simplelogin.co [79.135.107.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 907651F01564;
-	Thu, 17 Dec 2026 12:21:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
-	t=1797510064; bh=ijD2MCDdt3Z9/K7J5xeNM9ujA7kgMfR4OdjvCYL1aj4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=0R+REfoSMlKH+UMQH5nAryrr14MQjiJwWN2M880fDyQalGHJezi7B5PRjFtU3WPmn
-	 cFzlP6wzqUkne3LXQVUDN6PZ8sJmvSt+Vje/vyrEtbSRuTJ+wWTbvQV/EEBo7A6622
-	 GqTnRvs83W6xtxmclY+N+rwLwpbXKcp5sq8D4BOI=
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2251E54C3E;
-	Thu, 17 Dec 2026 12:21:03 +0000 (UTC)
-From: Richard Leitner <richard.leitner@linux.dev>
-Date: Thu, 17 Dec 2026 13:20:52 +0100
-Subject: [PATCH v3 1/3] dt-bindings: vendor-prefixes: add Vision Components
- GmbH
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3D7D606A68C
+	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 12:21:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3D7D606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=yasunobu.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yasunobu.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=yasunobu.dev header.i=@yasunobu.dev header.a=rsa-sha256 header.s=dkim header.b=h8N3OxTy
+ARC-Seal: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626; t=1797510083;
+	cv=none; b=taoUjMVlx8w+d/emX4lxUxg1cbErsyRKLcTnDTvd0mY+RTTiSnQTzDlbbORF7w6ZRlVXVaK/h7CzZXOVDHssfR0C4Fq0AVU8UITsqbbWKlmktWTMgWgmHlJWAr30AbTGVog0Lo35SeXC9Xbrv8DV2CADXps34urbpgRlLFsOgdZewaxjA5BiCEQ5SLD3zcwYle4DSoXVFQ2ZswWXByYI3hfdq0XECgqZ3uGKb0S6qMWw9ijDyUxU+DzxXeVaELQ8gkQhqhEECDuSVsSu9bd1Pfovh6LOvjbQcUKsDkHjMjy+VNiKCKcb6aaaKiQqQCV6mP6bAx3+6xnCGHYqAgKsZA==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626;
+	t=1797510083; c=relaxed/simple;
+	bh=3nkvT2spwW2Z5s4FDKhD1G5bSlwCJ0mV1bjUsa2baGQ=;
+	h=Date:Subject:In-Reply-To:From:To:Cc:References; b=Ohm+95aj/BdmOGxk0hn9dfSXAgwzpvNw35GC87oPUOkrT1psolWgJECBZvVi3/faQS0vj8ghWAGaTzklvXwQ/LJPbiYKajRAfu34hZ1nUbz319PWm+CAeAYQMRzUz+yxzz390ERKxUvAAdN2eYUSO+mrorbCG18WVidldg2JjaQrDJIuMq7ZXWDrd6hqwAM+AGQtlAIEK+HFNnbAAit1LFqJ5ZaVPA3mhbWsaV7thz6dFJeWd+cn/WOuadZXEqtCZZ7gPXheGLRny4npBMcAOYf3MA/CMAzc6Ghn69agUTkQl6VWc0wRaMD4bRHUrddAgwApeYOp6jEXcGkP3Pf+UQ==
+ARC-Authentication-Results: i=1; mail.protonmail.ch
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yasunobu.dev;
+	s=dkim; t=1797510083;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3nkvT2spwW2Z5s4FDKhD1G5bSlwCJ0mV1bjUsa2baGQ=;
+	b=h8N3OxTyyfcAXT0iTedrlF36A/Hc4Dw3NVmvmSAspKs/kiITFfkNjlHWWY4VADytNz9uxV
+	6G39I6Uydbj1oLhqUL050ydMMMcTZIvaOMOU4arRBPujcphNHVH1aTttDQfObk6r8/mT7F
+	sBr2lMiOFNNT4hX3zv/4gUqU46Cx0A4=
+Date: Thu, 17 Dec 2026 12:21:15 +0000
+Subject: Re: [PATCH] media: uvcvideo: Batch StreamCam unlinks on ASUS ASM2142
+In-Reply-To: <20261217123651.4e17f168.michal.pecio@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -78,57 +63,45 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-vc-mipi-ctrl-v3-1-f3ae3b8cf5ff@linux.dev>
-References: <20261217-vc-mipi-ctrl-v3-0-f3ae3b8cf5ff@linux.dev>
-In-Reply-To: <20261217-vc-mipi-ctrl-v3-0-f3ae3b8cf5ff@linux.dev>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: Richard Leitner <richard.leitner@linux.dev>, 
- Alexander Stein <alexander.stein@ew.tq-group.com>, 
- Gyula Kelemen <gyula.kelemen@advasolutions.com>, 
- Sakari Ailus <sakari.ailus@linux.intel.com>, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797510062; l=1053;
- i=richard.leitner@linux.dev; s=20250225; h=from:subject:message-id;
- bh=kIyjk1VPxgVwiAAmNRC5TdhGp2L8q9aQNDdkU0Taho8=;
- b=NbHOo1y17hxponMUTPPAAiUp1TKxRXwYaGqKkHxrQINC/5HkbCWRc7v/7qHSqVieX8gbJU4XP
- Bx3Pr6RNSXGAcUUPP1IS+aZirbdTi4mBME4Xbbu0ta/GV5X5FQKrcqp
-X-Developer-Key: i=richard.leitner@linux.dev; a=ed25519;
- pk=8hZNyyyQFqZ5ruVJsSGBSPIrmJpfDm5HwHU4QVOP1Pk=
-X-Endpoint-Received: by B4 Relay for richard.leitner@linux.dev/20250225
- with auth_id=350
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: hi@yasunobu.dev
+To: Michal Pecio <michal.pecio@gmail.com>
+Cc: Ricardo Ribalda <ribalda@chromium.org>,linux-media@vger.kernel.org,Laurent
+ Pinchart <laurent.pinchart@ideasonboard.com>,Hans de Goede
+ <hansg@kernel.org>,Mauro Carvalho Chehab <mchehab@kernel.org>,Mathias Nyman
+ <mathias.nyman@intel.com>,linux-usb@vger.kernel.org
+Message-ID: <179751008263.7.15277554674109182992.1869300770@yasunobu.dev>
+References: <20261119-streamcam-batched-unlink-v1-1-076bc02866c1@yasunobu.dev>
+ <CANiDSCsdaokL_2u_74b3ADT+U8TXskK53+k+hVA8D+PtttYEZQ@mail.gmail.com>
+ <20261119141956.2f320b1e.michal.pecio@gmail.com>
+ <8OGwIX2InBIZLL0RsWH226msVLPVT_WeZX97FkNQlcT6-tIFRIfbaRk3oz3T6HL94zMzJN8SPqRaL7tlQdpunveTxdM32YD1sNjzena0cO4=@proton.me>
+ <20261122235325.3526f7bb.michal.pecio@gmail.com>
+ <179743844206.7.17114872811555218692.1866939845@yasunobu.dev>
+ <20261217105429.0507d8b1.michal.pecio@gmail.com>
+ <179750643983.7.12888382025470596695.1869163977@yasunobu.dev>
+ <20261217123651.4e17f168.michal.pecio@gmail.com>
+X-SimpleLogin-Type: Reply
+X-SimpleLogin-EmailLog-ID: 1869300770
+X-SimpleLogin-Want-Signing: yes
 
-Add vendor prefix for Vision Components GmbH, a manufacturer of camera
-modules. The prefix will be used in the Vision Components MIPI Camera
-Controller driver.
+Hi Michal,
 
-Link: https://www.vision-components.com
-Acked-by: Alexander Stein <alexander.stein@ew.tq-group.com>
-Signed-off-by: Richard Leitner <richard.leitner@linux.dev>
----
- Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+With Event Data on Linux 7.3.5, stopping 1080p30 YUYV at alt 11 also hung t=
+he controller and produced the same type 15 event as the split test.
 
-diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index 5471a06f93f10..f666bf8d34885 100644
---- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -1865,6 +1865,8 @@ patternProperties:
-     description: Used for virtual device without specific vendor.
-   "^vishay,.*":
-     description: Vishay Intertechnology, Inc
-+  "^vision-components,.*":
-+    description: Vision Components GmbH
-   "^visionox,.*":
-     description: Visionox
-   "^vitesse,.*":
+No reboot was needed.
+Unbinding and rebinding xhci-hcd in the guest recovered the controller with=
+out a PCI reset.
+The camera streamed after a second rebind.
 
--- 
-2.53.0
+Without a TRB patch, alts 1 through 6 stream and alts 7 through 11 deliver =
+no frames.
+Either RFC patch makes all 11 alts stream.
+The stop hang has occurred at alts 8, 9, and 11, but not at alts 1 through =
+6.
+Alts 7 and 10 remain inconclusive.
 
+Regards,
+Yasunobu
 
