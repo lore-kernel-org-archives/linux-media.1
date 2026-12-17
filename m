@@ -1,47 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500023;
-	b=3gM0hyEGL0dYG/GKm0c61/fFFLfS1fDeIAPe1tyRay4ZCHJw+fxjIT5EKHC4pVIw4SEt
-	 WxPo6SmpJXLSFRL7sfsvDVSmVYE5aTXjmIZYQMkq0KBMw8yid5hjspG1H922G1DxMXrbB
-	 34mKCni28KGa3pdhxhzRiD21e2CbgVLPcXG87ad75x5QE0Kpkqtm6nbGT802Wf1I4k8tk
-	 iK2KO7ob5D/BUfXSN868Pu18rBv/WXR13MnyshWC1vAmgmXchfO5PeaB6rIhfVJLStbYh
-	 QlHZrPdcdmO6aThGiY1u9vPPWszMlb6cK40Pii+hXvjL7kAK0tSQEobT9YxCUs45jYg==
+	t=1797500097;
+	b=5Ivqt/gYnL5BsVTPIJFQMxPJebcPvMbPG9uCV35Dwg5ZrrYsm6BAEQTh1IqFCgGuA5i/
+	 Wk85HgMk1mHRI62f/CixXCJRxl49YjhBhz0KZkGJe3thnYnBwOAjEZNVLr6lmHhyCUjKN
+	 esvdvRPXDFzvK3QeylLNIOALhxLqJmx2LVvfBkWgZSaewC7DqJi2jJFCZQo4Belz5OGr3
+	 2OxNxcx6GKJLWKIBitmKDJlNEBQhw8OK/J+yjgW/aTDHK64QogHWWr3cc+F0wZdEIapdw
+	 ldYrFh1w6TurZv0OmtqezWhxPB1ClrnJ2kLbn5RiBAKjxKbgCaL2+gLya+XjzrcVEmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500023;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=XolXQiUowH4LijAMoq+GXYGfXi4naLkzbXI3+1cGb4c=;
-	b=n0Ff/PGfhgLPUY9jMeErsMjZGgSAvEAfu7TFZKsqx7S2CrST1yZYSeEw72gbW2f3hqdK
-	 Op1snawCEkwqZlFF07/swrhRyNFp5rIw2GbHzkaQIa6DPqZIBKxhtSUANxt579+1Svv6C
-	 vdWWASEJg4vWHAYVnQirruhfjt5iaeOLh5SWMMh4p5iTwDa7+iRaahcY0BKAwbHgh7Aoc
-	 0Eo7ylugC0T5U2YYBDU0gavBj+XLnmzViB7IO2X3hLOfVhWsk4QRVgga0YmbCUWaq6bt8
-	 N3hOcCxDaal/dEeRoie4w74hWi0qrKKpVD04vxB7W1UugvP2VUPrYurZCKYYcKmnjcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500097;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ibLl14nDq0sh9DYejhQl2Bbe4XsW6sO97FzXo1VLIn4=;
+	b=ZUYEqa85tGn46H2mwyER9d/MNjaE0PMSXoy2OEk4OB9M0f6mbXIfnhWRiKp9sY/mlo2A
+	 8vzxncsVlIIVBZGzLBWaxL+yFqr/DMTUwnUCXVHEE7ERKFnbz71w8LIIkc2TUemNW5GD0
+	 M3U4LWGS85IXZ25o+0urhT4GyVfAFvWIboQMDNw+00edxO3QsOOybFSJa4zeLL1fTml1M
+	 i1uRcdAucD+gN6Zo7bSvVkEb9m5rddgaDGySINwZZShGIw7SnI6qSBkMU0lJyMh/dfQ0i
+	 bruM21XlrbuPR1X9+1zSKp2pRnF1zv0UQCGmAN9zHVC2bR3uoMcVMPALfimP85dfHlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngsv71pJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FXOrbKmu;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=M3tEH3Gk;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3C3E606A683;
-	Thu, 17 Dec 2026 09:33:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADE47606A331
+	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 09:34:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADE47606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngsv71pJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A092C1F00936;
-	Thu, 17 Dec 2026 09:33:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797500023;
-	bh=XolXQiUowH4LijAMoq+GXYGfXi4naLkzbXI3+1cGb4c=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ngsv71pJxjjcy/8nzfObDu9kdpfXCxiCnBcWLFnAZz29FTrmR1WnrDQ9/s0A5jn6h
-	 HBD9/33zAtqzgFP2fmnT4+ohUFP8FCvv9I3PCgWXaoyCakyFr7D9/iDceL1IzXkoO9
-	 26r46qLBJH+YR/7lf3UGWNQ1Fhl3G7rF1zkakzldX9vx8NL05LYb8J5jqWMmeF6Lkb
-	 1J18yXc3JyEMlJQTsMMTUMjuriYcMkGT1SeTxuRwYudl4TGE4q54IFRfXCJdYUIT6E
-	 WNp2Ru87nBJObg+0RORbUZAMz3ZkB52QzrJ8Ugo2zSP8ORQmhfr0bYn+F93JT5p2N+
-	 2KKlnn6+/P2mg==
-Message-ID: <31673a10-a223-40c4-8800-fa4ffaca0741@kernel.org>
-Date: Thu, 17 Dec 2026 10:33:28 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FXOrbKmu;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=M3tEH3Gk
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7c2eX4071304
+	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 09:34:56 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	ibLl14nDq0sh9DYejhQl2Bbe4XsW6sO97FzXo1VLIn4=; b=FXOrbKmuWK/pYFUm
+	Pv+AdIhpEkLlDOlZFNetLT/3OEo6RQwTuI+yhC/tSQgoxNRSgEx/I7zSh+MSARnG
+	/NgFAchdjcrNE1NTn3X4vGnKhvQd5DF9eOjTK2pz9RRNVLiV8fssH36/SabTBmpK
+	+adUeiMvWcAAiGEr18osWSEZpWuJIfwbsokc8M20rlFYlSSr7AxMza2pUPd4Y9e2
+	hIeKscrsR0V5eSscTidiHqr5eQkC9c42rclkma3RDUQSSACxheH+VBQGW8r3/hOi
+	5m/JJt5/fnxlsoVqjvXxh1bcoVgoZ6d7+ZnuE0F1jDpI9+WX3XgvnXFQg19QUi7f
+	cI3zzA==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkv9h4b6w-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 09:34:55 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55e7c8ba388so1110751cf.0
+        for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 01:34:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797500095; x=1798104895; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ibLl14nDq0sh9DYejhQl2Bbe4XsW6sO97FzXo1VLIn4=;
+        b=M3tEH3Gk528Pjx4F3HrjlttYgqsEuNPgoR8dd3vg43MjBLt6yYpzQHg67J3WPeeUjH
+         gWcprFgnM2Bnpy5aXEkRaSNrDNj3O9/uuiiILmR6S0Ru4TBLtMWWFUDel4RW+Gre6qYm
+         YQoc7cF3Arj7YfoD0uA+MnhL12kOgylKvwM88Ag+FJNIhh6glj8Vf++b20lm5ntAEWP7
+         VrhvFTh1uq33QPanFNrlUfKkuF7Bnnc8UpAxPZcBKB0FeMUBSWWn8+MW3Ha75aw9X8d2
+         HDFtO/SBptRdIMkIR1YGm+Az7X5CZ5N/AsHvK3Z5Al/riy16kBnuBM6xJ9ui48UD+aHE
+         3WlA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797500095; x=1798104895;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ibLl14nDq0sh9DYejhQl2Bbe4XsW6sO97FzXo1VLIn4=;
+        b=OjU+BdZKWKAnF0IpLin5hszS4A7rsyryK8q1rlCyS6WNODPyGfeOm6C5/4H4b+FfNi
+         2ME8lKgbZTRScDD0487aJU1iW8FflVccxknSBDOYak2kH8Z7mMXwjajyPhvou/xRoISD
+         s/hhve4Nk2w7yWXnebYIIYrhDoAKSy1Ne1O+l02SH1H/yIQX22pav4gtkkRyuRlsF443
+         I9Y7/7+zeZBrIrfTEugmJm4YgGrT4Z5OeOcw/zb9o9AWZ8F717wB8+kO9eBMEMlxWd3D
+         Vp8uTx75hpgLI07JVsNebOrKUUOSBYq7In6AR1UhhhHtGdpEOZ7/UeGdtKx2cqa8IagW
+         UeFg==
+X-Gm-Message-State: AB4q+uHBsWkzAMRvDh3UH2YVLdzlPQs1q0Hy3jSbGcxmFvKx9YhT73Bp
+	fSMqYaoFidfTmxH4+OiU75LbucEO5tiTPRVKj6HUNq+Rum6DPCTJLYG52KtJuPsmcUZZrmOJ/O+
+	GfJzhAlYeMBkaRyOM8iUDbtMm58yt8MrP7xi6TMVO7UrJq4FM7LcH005IFIz5fochNQ==
+X-Gm-Gg: AZFdTZfumxO79bL5plIltVyIG4XqNFW+UKP7BqgV+EN52OvIfy82MZKjsNfqIvw3Ivi
+	z+O20dYuwVdq1UK06sDPogNL8o+B6H9mHyWKcfOfhTImzb7xj/IzecwPLPC2E5cwkc5T2iNkT3X
+	MycC0/k1dKKBOkZPysxb8H/xl3TRtximiTuxWUuvqAcKI6JCc15vRL1hM3+q+6PFKFZV1T5pDG1
+	enUkY3scJFxE8dESEySF0DdLQ69PJN9rvpLkyv5jhzt0z82JfNM1+s/FG80bK3rwjD+nZAEwXVu
+	3xH4nNOJhB0VyqGB/iOLvYiWkEI1FpohYK0Kam48kb+21Gg7jX5cUMlvZW4+7ZUo+XraQaOC+jw
+	Oq5xZGa6ocG9YYXTffFhaxtZAYVo5NralukY8HciUowroEk2wTIZ7+mSbQ98NZmnJdj02lMhvqT
+	9qz1m1Hg==
+X-Received: by 2002:a05:622a:8595:b0:55c:2657:9cb8 with SMTP id d75a77b69052e-56050a87729mr19587831cf.5.1797500094897;
+        Thu, 17 Dec 2026 01:34:54 -0800 (PST)
+X-Received: by 2002:a05:622a:8595:b0:55c:2657:9cb8 with SMTP id d75a77b69052e-56050a87729mr19587431cf.5.1797500094396;
+        Thu, 17 Dec 2026 01:34:54 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670f17920sm154081966b.84.2026.12.17.01.34.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 01:34:53 -0800 (PST)
+Message-ID: <93b2dded-7ca9-4b38-a242-97dbe1d26e8a@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 10:34:50 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -52,132 +115,71 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] iommufd: charge memfd folios to the mapping owner's
- cgroups
-To: Hongfu Li <hongfu.li@linux.dev>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
- Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, John Hubbard <jhubbard@nvidia.com>,
- Peter Xu <peterx@redhat.com>, Andrew Morton <akpm@linux-foundation.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>,
- "Gregory Price (Meta)" <gourry@gourry.net>, Dave Airlie
- <airlied@redhat.com>, Ackerley Tng <ackerleytng@google.com>
-Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
- linaro-mm-sig@lists.linaro.org, iommu@lists.linux.dev, linux-mm@kvack.org,
- kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
- Hongfu Li <lihongfu@kylinos.cn>
-References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
- <a970129a-57eb-4771-82d9-5089b0464b9a@kernel.org>
- <9c324260-0022-4d1a-9318-d430e118249d@linux.dev>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: Re: [PATCH v5 0/3] media: iris: Add support for mahua platform
+To: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>
+References: <20261216-mahua_iris_enable-v5-0-524f89fa4c91@oss.qualcomm.com>
 Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <9c324260-0022-4d1a-9318-d430e118249d@linux.dev>
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261216-mahua_iris_enable-v5-0-524f89fa4c91@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzNyBTYWx0ZWRfX66buEPgWxmmx
+ kLoSzMAhmb3ljFSFh8swueTUOXaUdHGbonX3ud4F5wyaIgqlvRAwzhC8AJ5vxpi6ZuPfEgOpf98
+ 6xulPJpbideIAkPcDJDouQykVXFUlDQfBu+1xFo6I4jOhqBEfUEDzOlpYmzwx/VdPrXtJ6eu6Nx
+ ty2eoLk9f1fnri0jTwhc/5ImVfePnOKnspvZT5h/k1pbvhMVOkwoAPu5z4CdimEHVuLrKlaUcko
+ kkHdBdYb6JbIe/gw3PT2trxoCU13cg5SmUZiRK3KPECnftf1+MPxLTjACQtLsYvDUa7YR4Fde9i
+ FiA7h+vMEVOWxnnUTu6Q1YWP1flHBOW1usSSyf8ba9kPI76Jftyo+QwbWhrRO74cOU/L5egMQcZ
+ 14nSRNIfXUy5ghQdJl8fJ0+21dXkYjxsl0z02zsXwl6BKmlMCvuWDJ++EBbHyrLYCh5Koj/gb+T
+ A0FJAosnX3nJaLIi+ww==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzNyBTYWx0ZWRfX/3SSqZRmfABI
+ 7nhrRdwU1JKgSe3nzu4SOLRgb5p9y2jukE9iJxAKmJg4XHua7HDHgZAP6Iuz6miNgViBy5rtB6u
+ 8DXWCI5IkJ/3i5CmCOwjXMd3/Wgk+24=
+X-Authority-Analysis: v=2.4 cv=Xv5vqlF9 c=1 sm=1 tr=0 ts=6b23acbf cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=zsi_aElMClTMOsyu0mcA:9 a=QEXdDO2ut3YA:10
+ a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-ORIG-GUID: K5WAmkJD0RDbL9UJFdU5dxtcV3L_VUNh
+X-Proofpoint-GUID: K5WAmkJD0RDbL9UJFdU5dxtcV3L_VUNh
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 priorityscore=1501 clxscore=1015 impostorscore=0 malwarescore=0
+ adultscore=0 suspectscore=0 bulkscore=0 lowpriorityscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170037
 
-On 12/17/26 09:36, Hongfu Li wrote:
+On 12/16/26 8:15 PM, Deepa Guthyappa Madivalara wrote:
+> Mahua is a derivative of glymur video accelerator with single core.
+> This series introduces qcom,mahua-iris video driver support.
 > 
-> 在 12/17/26 16:05, David Hildenbrand (Arm) 写道:
->> On 12/15/26 11:29, Hongfu Li wrote:
->>> A memfd mapped with IOMMU_IOAS_MAP_FILE remains unpopulated when its
->>> IOAS has no iommu_domain attached. An IOAS that only serves emulated-IOMMU
->>> devices, such as an mdev, has no such domain, so the first access can come
->>> from a kernel thread instead, for example vfio_dma_rw() in the i915 GVT-g
->>> worker.
->>>
->>> memfd_alloc_folio() then allocates the missing folios, and the hugetlb
->>> reservation and folio charges resolve their target cgroups from
->>> current->mm. For a kernel thread current->mm is NULL, so the memcg charge
->>> lands in root_mem_cgroup and the hugetlb cgroup charge in the worker's own
->>> hugetlb cgroup (usually root), instead of the mapping owner's cgroups. A
->>> process confined to a hugetlb or memory cgroup can then bypass
->>> hugetlb.<size>.rsvd.max, hugetlb.<size>.max and memory.max.
->>>
->>> The series makes the folio charges use the mm that owns the mapping:
->> Is that only a hugetlb problem or also an ordinary memfd->shmem problem?
+> This series depends on the Glymur Iris enablement series:
+> https://lore.kernel.org/linux-media/20260917-glymur-v11-0-e0c8bc914742@oss.qualcomm.com/
 > 
-> It is also an ordinary shmem memfd problem. Patch 1 handles the hugetlb
-> case, and patch 2 handles the shmem memfd case.
+> In particular, the qcom,glymur-iris compatible and the corresponding
+> Iris driver is introduced by the prerequisite Glymur series. Therefore,
+> this Mahua series must be applied on top of the Glymur series.
 
-Ah, I missed that piece, thanks.
+As I told you the last time you sent this, we can't do anything
+with this submission for the forseeable future.
 
-> 
->> Charging to the owner is just like what we do during ordinary GUP, right?
-> 
-> Yes, charging to the owner is what ordinary GUP/faults do: when a
-> fault or GUP faults in a page for an mm, the charge is resolved from that
-> mm (vma->vm_mm / mm->owner), not from the task that triggers it.
-> 
-> The memfd folios are populated without going through a VMA fault, so the
-> series uses the mapping owner's mm recorded in iopt_pages->source_mm:
-> patch 1 passes it down for the hugetlb charge, and patch 2 sets the active
-> memcg to the memcg of its owner for the shmem charge.
+Please resend once that is cleared.
 
-Ok, so the general idea of not charging the caller makes sense to me.
-
-... but passing in an MM to memfd_pin_folios for charging purposes? That looks a
-bit odd to me. Why not pass in a memcg?
-
-But I also wonder: shouldn't we have a different mechanism to set/remember who
-the memcg of a memfd is?
-
-I have the faint recollection that this was raised before by Ackerley regarding
-guest_memfd. Let me CC him if he remembers what I have in mind.
-
--- 
-Cheers,
-
-David
+Konrad
