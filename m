@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797543718;
-	b=ny9BK7niV8/1pcFCQXA1ILPCmovb/f3welhNgH8v4Vk4Ihb4tDnxT7Hlz6w9/Vel7vVj
-	 Nn4MvFcQIAfzscOdvHHp/QUz/H6h3NCC5BUi4Yi/tqyUFi+BdM3ROtU8HtM6EHIETslTE
-	 IPvqwh9o1K/Bj7/TFHIvH85k3UKABuuh3HL2K558pMwsvCUjyYeXjjZzFGpopT1P/Resr
-	 nuO10M7tcEHeF3I3py5XJ5BLZnGOPZv2TnwjuqHud2lu4WdJZPxez6/2UkhVZdrlffLZr
-	 Vda+MxIhj4YJZrmpD6jVfsdFGh09Ifg2rMkKnMV4F1IfAYVPB8y2a82uJ+Zw1YHkIgA==
+	t=1797543720;
+	b=0bO/UTrf559TAsN3hvi43ojxZelF6Qupj0mYcwbAvuBAvlYcYwkDl7crjsTc1QiqCA3m
+	 JgouTchWRnNutRYUyuySkmruCtdVovtnqBWz/I4RIoPnZEOFyc0bixjsORFhit6iCeSfZ
+	 kK9NR5mIHa+hsIwuOXDe3WiJqe3J9V9J85Rij9qC/srOmMnblyPhoJ4mG3Sg7u09+FU9J
+	 YqcOweMyditukUBHGM6bEDAR7R4k0HSB0d/ZRix01zezCZGfhhF+b0g1DHxy7dyfSfb34
+	 prRQYVsgOpfsQh6YdpkV4GfqKP6WK0505CptC/zZEhmCXBGXn628VEnNxRP8Mn4kn6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797543718;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797543720;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=yEpHSr8Q7nGxvAEps0rdWkEu+y0AIx6AfGFFgj4acKI=;
-	b=2RBDjgCt5MaEKeFhssl9P9owj14bmEUo3SSo7nx+jzE6IURUBOy74tHgWDXBrevg/Njj
-	 WSYPGLB5KHSTomj/teT85dcgLWGeEwPb5y/x6tQy/LE0JZ6zkEpCT1kEBQAr1RCP7GTNA
-	 qz8m433oNVnuPAoVcuWsykYKNuqnbCrto/1aQO3hdN2qWSQSqO/t4n7F3DHPuIeZ6GJpo
-	 SMj5o6jJI6Fhi/4j90f2m0bp1+oih4rm1lw2YfRJtB30XEwwy/TqqhVCNCXV6sA8sW+ke
-	 Ijdty6EQ0MHODEkpIu9y/YZSsviAkFzhFjBuz/MQ7kEOGtNDnLxykNKmgdSI/oL+Tag==
+	bh=B3Q0sDSnP9mYjBDl+heSlW7/YaRxnHAcb5Xj3KcdClU=;
+	b=U8fu7hft/1JxI4vPprqeYijjR2Ug62yWyfqhfaG8oq3c28ElKz3Be1oRieEQivFtCFiM
+	 ugcreU54yMG0DoVnc2hM0AqyduNujcblk4uNggcb+met8A2PKwYMUinhihANHEB5TIZAb
+	 CFVbokWAXeJhG9Y8AJIdvbiXfSKg/8xDnt5quRth3GYF4fbiBdJi4+1pY+wvrJKbNEUBx
+	 QT5tIYLrdug6wy8bide1pYNvhEMe1DEjRuPB1ZC0HuyMABDkQ9zvPHi1gt6Vtnc0txPJi
+	 /ylQQuBnaGygIdPm9Zmx705NmiQsk0OfgK3A0PCVADfc0fi2kUoFHWSjUkS2cgC+IRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ideasonboard.com;
 	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=qn+yB5UI;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=mAgi9wkg;
 	arc=none smtp.remote-ip=213.167.242.64
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B8E5606A323
-	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 21:41:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B8E5606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23F7D606A323
+	for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 21:41:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23F7D606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=qn+yB5UI
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=mAgi9wkg
 Received: from [127.0.1.1] (chfd-03-b2-v4wan-176392-cust229.vm15.cable.virginm.net [82.19.20.230])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 010C12813;
-	Thu, 17 Dec 2026 22:38:57 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 9D4C2C6A;
+	Thu, 17 Dec 2026 22:38:58 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797543538;
-	bh=XojUXG/VYbqtlU7fx21CXSiLnu6ScIq1xcOVmw6nl60=;
+	s=mail; t=1797543539;
+	bh=+hlUajlGsnfReiq956Ga1WmS18Pyc3vL9DpLGfXbOCc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=qn+yB5UIqQbXW/wAUELuaY6bREACQZhBDXhwbztWtp6KTbcTngW4bGqorvpFI8cBF
-	 K0s6lav3ctXCg/y830UCsO/LXzz3yzPwgzwLKrYZNUtgZIqZhulB43Hzccsz6kBza0
-	 pJmH2f7GMEWWm3m5pwTHI+sgKj6yQ1RoVwt8Azek=
+	b=mAgi9wkge0+8G4VZaA+1j24MdoY2PTX/zegy1E/Ug1wxj7Zpab7X9Vl2hCHvcYG/D
+	 uMW71tAxQbhyBSh3mxAuyIB+E1n7FIs36djcqsAIjikV/JoXXE7F8MJtOsP2rSpzqJ
+	 qbvm+kVMFoU3j3zaD78T8ek1PAdfTljk+hvjir1M=
 From: Daniel Scally <dan.scally@ideasonboard.com>
-Date: Thu, 17 Dec 2026 21:41:39 +0000
-Subject: [PATCH v2 15/16] media: rkisp1: Expose startup and shutdown
- functions
+Date: Thu, 17 Dec 2026 21:41:40 +0000
+Subject: [PATCH v2 16/16] media: rkisp1: Allow a live stream to suspend and
+ resume
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-rkisp1-suspend-and-resume-v2-15-bcabd822c335@ideasonboard.com>
+Message-Id: <20261217-rkisp1-suspend-and-resume-v2-16-bcabd822c335@ideasonboard.com>
 References: <20261217-rkisp1-suspend-and-resume-v2-0-bcabd822c335@ideasonboard.com>
 In-Reply-To: <20261217-rkisp1-suspend-and-resume-v2-0-bcabd822c335@ideasonboard.com>
 To: Tomasz Figa <tfiga@chromium.org>, 
@@ -72,176 +72,157 @@ Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
  linux-arm-kernel@lists.infradead.org, 
  Daniel Scally <dan.scally@ideasonboard.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6563;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5762;
  i=dan.scally@ideasonboard.com; h=from:subject:message-id;
- bh=XojUXG/VYbqtlU7fx21CXSiLnu6ScIq1xcOVmw6nl60=;
- b=owEBbQKS/ZANAwAKAchJV3psRXUyAcsmYgBrJFcTtgI9maC3DT0mozi1IipTmPE3WLccxEqgf
- XeslTjwp8KJAjMEAAEKAB0WIQQqyuwyDnZdb+mxmm/ISVd6bEV1MgUCayRXEwAKCRDISVd6bEV1
- MtaEEACDkQVWDvrplZn3X7bghj6DiX6ENRuP31DMgZhpBLmvaxmsyNBjeZ9bWyBk07sJw2tqRlO
- aF9dsPTabJYyvcNuicssOr/cgNusCnvW4S0Q1ZP7YcSiWa8Pu1WRFnYDxgKdPlUV1DT3LBf6CAj
- 5KH1eyw6nqj/uiaJLFMD129/t7gCuwsB6C+BRCxWchEd+VHHTfBURwvLy/OrxMOl9zFX5X0UJXo
- HgEOmRpAaNidGpmwBNnDrMyR0o6UyIYkUU4DsJBuclQ++z9zVE8gUyxaW+G4t88GS2C/pW8KvWs
- zclvs5CDQdOoZVEbu/zWRngM/XiGd0PyXVebiYTCYLLwLPFCk0S/UcGBTuAbgQOaiYwiaS/oux7
- amk+DpPjA633eb/TFTHvwNAi0NRJAQIeEalXRdKcdJ0DoM9+cV7PnVOfxpX2K/qr0kK0ljd+QKD
- +vQwTi8B7zqO0Ko5hLSG85HdBKVasJsGJUNGBWZFwAS8yTnVNRiGSVkE9StT67yNWN+J2YpelgJ
- O2AC7idD3JvuTE2Dzf4sugK5h/P30c+1gY368Mz2kfYtV9wmB+U8sIbxAUnkoJZ1SC+aC766ZEz
- M/3GaGLCrRusCfrg27iv9S9oj+4aZVTnpauhHR5KsFvSIi2YTz89QreOxsyq1lWL1BCVaDvBs6h
- Dh4YPmci1ho3qWg==
+ bh=+hlUajlGsnfReiq956Ga1WmS18Pyc3vL9DpLGfXbOCc=;
+ b=owEBbQKS/ZANAwAKAchJV3psRXUyAcsmYgBrJFcTlIX1NncoWzW5yADZtZALCTZzjdhJIgsgv
+ 3CUP8JJ9O+JAjMEAAEKAB0WIQQqyuwyDnZdb+mxmm/ISVd6bEV1MgUCayRXEwAKCRDISVd6bEV1
+ MnFgD/96AOS+sROon+OkaN2AgSCst9nirUIJIusBMKsCdQymTsIOS7cLkl2CQBwkLFhvHTo/niH
+ +dIglB3rhAjgwPMtcx7/bfIP2EvzLDjTaYnWoJJVAsR9SAqO91tLlnxC7yHSP+PceGPpkb3LQML
+ 6vQYKXKeejFQZ26lsF/ab/zzykV4lj5CaEnB2lc1jpEG6U6QJTYqOm7ewl/fW6F6+pG81U/KJ4V
+ lyDruB8zJB24W0dkTlgAYHwueShsyWQ4uKj+ccZlxriDqvGq8s1pZVsLAWlsO1ABJ41bfrE2Av7
+ wB9TQd1ebKdMQCqwEiUpy89Y2heWYSoKLd9eQg1d6W7r07G2eepCX/ZLIe5qi4yqRz2QXhl7+g0
+ VfyJ9NAmQ4S9oqry2Nkt3x1o17KflubsEpbbbwCQBXwZeazJ6XFLMuNrFijGkVFt2Q/XTltopnT
+ qUP3tDz/o0geQzFzec26WOzE53jdCt6kNJclhyG5555mtu79nfFPF3KU9ijJXqYnwHzYPQ3G6Tk
+ 2LIU4POSLX4A7QDBDJGjpct2BB3WL6fXe0r3AQly4IKBN0G5dT7g41wGcEWYiRowtu35ApdIURv
+ TK/xVnW+eQftW81McdkXCAoNWZmmmpcCY69comeObfncHscHLyX2UimkpAMSiQm/7ZJ8LwtkaIx
+ gMrzkVyr0Zl2jSQ==
 X-Developer-Key: i=dan.scally@ideasonboard.com; a=openpgp;
  fpr=EEC699ACA1B7CB5D31330C0BBD501C2A3546CCF6
 
-Expose the startup and shutdown functions throughout the module so
-that they can be called from different source files to the one that
-they are defined in - this is in preparation for the runtime resume
-and suspend operations being updated to accommodate hibernation and
-suspension with an active stream.
+At present the rkisp1 driver makes no provision in its suspend and
+resume operations for a live stream. The effect of this is that if
+userspace is streaming images through the ISP and suspends to RAM,
+upon resuming the system that stream has died, but userspace has no
+visibility of that.
+
+To resolve the problem check if a VB2 queue is streaming in runtime
+suspend and if so, tell connected subdevices to stop streaming and
+mark all buffers as returned to userspace. On runtime resume, check
+again if a VB2 queue is streaming and if so set tell the connected
+subdevices to stream again. Userspace will - when unfrozen - process
+the returned buffers and requeue them ready to receive images.
+
+Because the hardware will have been power-cycled and therefore lost
+its configuration, reapply the parameters buffer to restore as much
+of that as possible.
 
 Signed-off-by: Daniel Scally <dan.scally@ideasonboard.com>
+---
+This patch re-applies the last-applied params buffer.
+
+The driver can use the extensible parameters format, in which case
+the majority of frames will not have the full configuration. Most of
+them will only contain rapidly changing settings like AWB gains, and
+in that case unless the scene has not changed at all (which does not
+seem very likely) then they will be out of date anyway. If userspace
+has configured the extensible format then at this stage the
+reapplication of parameters is probably not that useful, but I have a
+follow-up series which will handle that more fully.
 ---
 Changes in v2:
 
         - None
 ---
- .../media/platform/rockchip/rkisp1/rkisp1-capture.c  | 14 ++++++++++----
- .../media/platform/rockchip/rkisp1/rkisp1-common.h   |  9 +++++++++
- .../media/platform/rockchip/rkisp1/rkisp1-params.c   |  9 +++++++--
- .../media/platform/rockchip/rkisp1/rkisp1-stats.c    | 20 +++++++++++---------
- 4 files changed, 37 insertions(+), 15 deletions(-)
+ .../media/platform/rockchip/rkisp1/rkisp1-common.h |  1 +
+ .../media/platform/rockchip/rkisp1/rkisp1-dev.c    | 28 ++++++++++++++++++++++
+ .../media/platform/rockchip/rkisp1/rkisp1-params.c | 18 ++++++++++++++
+ 3 files changed, 47 insertions(+)
 
-diff --git a/drivers/media/platform/rockchip/rkisp1/rkisp1-capture.c b/drivers/media/platform/rockchip/rkisp1/rkisp1-capture.c
-index 3204f5afe3bbf1a5de88d57b50a120e716b1345b..3e199814a50f4042624393ee28bbf3b6485e5844 100644
---- a/drivers/media/platform/rockchip/rkisp1/rkisp1-capture.c
-+++ b/drivers/media/platform/rockchip/rkisp1/rkisp1-capture.c
-@@ -953,8 +953,8 @@ static int rkisp1_vb2_buf_prepare(struct vb2_buffer *vb)
- 	return 0;
- }
- 
--static void rkisp1_return_all_buffers(struct rkisp1_capture *cap,
--				      enum vb2_buffer_state state)
-+void rkisp1_return_all_buffers(struct rkisp1_capture *cap,
-+			       enum vb2_buffer_state state)
- {
- 	struct rkisp1_buffer *buf;
- 
-@@ -1061,7 +1061,7 @@ static void rkisp1_cap_stream_disable(struct rkisp1_capture *cap)
-  * rkisp1_pipeline_stream_enable() and disable the DMA engine.
-  * Should be called before video_device_pipeline_stop()
-  */
--static void rkisp1_pipeline_stream_disable(struct rkisp1_capture *cap)
-+void rkisp1_pipeline_stream_disable(struct rkisp1_capture *cap)
- 	__must_hold(&cap->rkisp1->stream_lock)
- {
- 	struct rkisp1_device *rkisp1 = cap->rkisp1;
-@@ -1077,7 +1077,7 @@ static void rkisp1_pipeline_stream_disable(struct rkisp1_capture *cap)
-  * Enable the DMA Engine and call s_stream(true) through the pipeline.
-  * Should be called after video_device_pipeline_start()
-  */
--static int rkisp1_pipeline_stream_enable(struct rkisp1_capture *cap)
-+int rkisp1_pipeline_stream_enable(struct rkisp1_capture *cap)
- 	__must_hold(&cap->rkisp1->stream_lock)
- {
- 	struct rkisp1_device *rkisp1 = cap->rkisp1;
-@@ -1173,6 +1173,12 @@ rkisp1_vb2_start_streaming(struct vb2_queue *queue, unsigned int count)
- 	return ret;
- }
- 
-+bool rkisp1_vb2_is_streaming(struct rkisp1_capture *cap)
-+{
-+	return vb2_is_streaming(&cap->vnode.buf_queue) &&
-+	       vb2_start_streaming_called(&cap->vnode.buf_queue);
-+}
-+
- static const struct vb2_ops rkisp1_vb2_ops = {
- 	.queue_setup = rkisp1_vb2_queue_setup,
- 	.buf_init = rkisp1_vb2_buf_init,
 diff --git a/drivers/media/platform/rockchip/rkisp1/rkisp1-common.h b/drivers/media/platform/rockchip/rkisp1/rkisp1-common.h
-index 90942b22df313d83d9722cc550f01758cda9fa27..8f379a783da1fa97a330a7ec547354eb936cfadd 100644
+index 8f379a783da1fa97a330a7ec547354eb936cfadd..94f03310e92f110062313bf2a34afb0692d9122c 100644
 --- a/drivers/media/platform/rockchip/rkisp1/rkisp1-common.h
 +++ b/drivers/media/platform/rockchip/rkisp1/rkisp1-common.h
-@@ -691,6 +691,15 @@ void rkisp1_stats_unregister(struct rkisp1_device *rkisp1);
- int rkisp1_params_register(struct rkisp1_device *rkisp1);
- void rkisp1_params_unregister(struct rkisp1_device *rkisp1);
+@@ -697,6 +697,7 @@ void rkisp1_stats_vb2_return_all_buffers(struct rkisp1_stats *stats);
+ void rkisp1_params_vb2_return_buffers(struct rkisp1_params *params);
+ void rkisp1_return_all_buffers(struct rkisp1_capture *cap,
+ 			       enum vb2_buffer_state state);
++void rkisp1_params_reapply_config(struct rkisp1_params *params);
+ int rkisp1_pipeline_stream_enable(struct rkisp1_capture *cap);
+ void rkisp1_pipeline_stream_disable(struct rkisp1_capture *cap);
  
-+/* suspend / resume handling helpers */
-+bool rkisp1_vb2_is_streaming(struct rkisp1_capture *cap);
-+void rkisp1_stats_vb2_return_all_buffers(struct rkisp1_stats *stats);
-+void rkisp1_params_vb2_return_buffers(struct rkisp1_params *params);
-+void rkisp1_return_all_buffers(struct rkisp1_capture *cap,
-+			       enum vb2_buffer_state state);
-+int rkisp1_pipeline_stream_enable(struct rkisp1_capture *cap);
-+void rkisp1_pipeline_stream_disable(struct rkisp1_capture *cap);
+diff --git a/drivers/media/platform/rockchip/rkisp1/rkisp1-dev.c b/drivers/media/platform/rockchip/rkisp1/rkisp1-dev.c
+index 2b1430d057bb17fa34167034ae0cea6e008837de..2b461b6a24a9a49f39f3e7c0e8af75786c330f1c 100644
+--- a/drivers/media/platform/rockchip/rkisp1/rkisp1-dev.c
++++ b/drivers/media/platform/rockchip/rkisp1/rkisp1-dev.c
+@@ -307,6 +307,22 @@ static int rkisp1_subdev_notifier_register(struct rkisp1_device *rkisp1)
+ static int rkisp1_runtime_suspend(struct device *dev)
+ {
+ 	struct rkisp1_device *rkisp1 = dev_get_drvdata(dev);
++	bool active_stream = false;
 +
- #if IS_ENABLED(CONFIG_DEBUG_FS)
- void rkisp1_debug_init(struct rkisp1_device *rkisp1);
- void rkisp1_debug_cleanup(struct rkisp1_device *rkisp1);
++	for (unsigned int i = 0; i < rkisp1_path_count(rkisp1); i++) {
++		struct rkisp1_capture *cap = &rkisp1->capture_devs[i];
++
++		if (rkisp1_vb2_is_streaming(cap)) {
++			active_stream = true;
++			rkisp1_pipeline_stream_disable(cap);
++			rkisp1_return_all_buffers(cap, VB2_BUF_STATE_ERROR);
++		}
++	}
++
++	if (active_stream) {
++		rkisp1_stats_vb2_return_all_buffers(&rkisp1->stats);
++		rkisp1_params_vb2_return_buffers(&rkisp1->params);
++	}
+ 
+ 	rkisp1->irqs_enabled = false;
+ 	/* Make sure the IRQ handler will see the above */
+@@ -333,6 +349,7 @@ static int rkisp1_runtime_suspend(struct device *dev)
+ static int rkisp1_runtime_resume(struct device *dev)
+ {
+ 	struct rkisp1_device *rkisp1 = dev_get_drvdata(dev);
++	unsigned int sequence;
+ 	int ret;
+ 
+ 	ret = pinctrl_pm_select_default_state(dev);
+@@ -346,6 +363,17 @@ static int rkisp1_runtime_resume(struct device *dev)
+ 	/* Make sure the IRQ handler will see the above */
+ 	mb();
+ 
++	for (unsigned int i = 0; i < rkisp1_path_count(rkisp1); i++) {
++		struct rkisp1_capture *cap = &rkisp1->capture_devs[i];
++
++		if (rkisp1_vb2_is_streaming(cap)) {
++			sequence = rkisp1->isp.frame_sequence;
++			rkisp1_pipeline_stream_enable(cap);
++			rkisp1_params_reapply_config(&rkisp1->params);
++			rkisp1->isp.frame_sequence = sequence;
++		}
++	}
++
+ 	return 0;
+ }
+ 
 diff --git a/drivers/media/platform/rockchip/rkisp1/rkisp1-params.c b/drivers/media/platform/rockchip/rkisp1/rkisp1-params.c
-index cc42b5afbf65a9a992323c40cff1a6fe2d8b61e4..1f08b57e616159a389411e13f9217c4f4fcddd57 100644
+index 1f08b57e616159a389411e13f9217c4f4fcddd57..f440e15afc74c029510e0777a9ec2f6ea4d5be88 100644
 --- a/drivers/media/platform/rockchip/rkisp1/rkisp1-params.c
 +++ b/drivers/media/platform/rockchip/rkisp1/rkisp1-params.c
-@@ -2761,9 +2761,8 @@ static int rkisp1_params_vb2_buf_prepare(struct vb2_buffer *vb)
- 	return 0;
- }
- 
--static void rkisp1_params_vb2_stop_streaming(struct vb2_queue *vq)
-+void rkisp1_params_vb2_return_buffers(struct rkisp1_params *params)
- {
--	struct rkisp1_params *params = vq->drv_priv;
- 	struct rkisp1_params_buffer *buf;
- 	LIST_HEAD(tmp_list);
- 
-@@ -2778,7 +2777,13 @@ static void rkisp1_params_vb2_stop_streaming(struct vb2_queue *vq)
- 
- 	list_for_each_entry(buf, &tmp_list, queue)
- 		vb2_buffer_done(&buf->vb.vb2_buf, VB2_BUF_STATE_ERROR);
-+}
-+
-+static void rkisp1_params_vb2_stop_streaming(struct vb2_queue *vq)
-+{
-+	struct rkisp1_params *params = vq->drv_priv;
- 
-+	rkisp1_params_vb2_return_buffers(params);
- 	params->enabled_blocks = 0;
- }
- 
-diff --git a/drivers/media/platform/rockchip/rkisp1/rkisp1-stats.c b/drivers/media/platform/rockchip/rkisp1/rkisp1-stats.c
-index fba95a1786be0d6782829a5604d41893dda8e826..c476310b401b39c3bf1784fcc6b521421192877f 100644
---- a/drivers/media/platform/rockchip/rkisp1/rkisp1-stats.c
-+++ b/drivers/media/platform/rockchip/rkisp1/rkisp1-stats.c
-@@ -128,23 +128,25 @@ static int rkisp1_stats_vb2_buf_prepare(struct vb2_buffer *vb)
- 	return 0;
- }
- 
--static void rkisp1_stats_vb2_stop_streaming(struct vb2_queue *vq)
-+void rkisp1_stats_vb2_return_all_buffers(struct rkisp1_stats *stats)
- {
--	struct rkisp1_stats *stats = vq->drv_priv;
--	struct rkisp1_buffer *buf;
--	unsigned int i;
-+	struct rkisp1_buffer *buf, *tmp;
- 
- 	guard(spinlock_irq)(&stats->lock);
--	for (i = 0; i < RKISP1_ISP_STATS_REQ_BUFS_MAX; i++) {
--		if (list_empty(&stats->stat))
--			break;
--		buf = list_first_entry(&stats->stat,
--				       struct rkisp1_buffer, queue);
-+
-+	list_for_each_entry_safe(buf, tmp, &stats->stat, queue) {
- 		list_del(&buf->queue);
- 		vb2_buffer_done(&buf->vb.vb2_buf, VB2_BUF_STATE_ERROR);
+@@ -2326,6 +2326,24 @@ static void rkisp1_ext_params_config(struct rkisp1_params *params,
  	}
  }
  
-+static void rkisp1_stats_vb2_stop_streaming(struct vb2_queue *vq)
++void rkisp1_params_reapply_config(struct rkisp1_params *params)
 +{
-+	struct rkisp1_stats *stats = vq->drv_priv;
++	guard(spinlock)(&params->buf.lock);
 +
-+	rkisp1_stats_vb2_return_all_buffers(stats);
++	if (!params->buf.curr)
++		return;
++
++	if (params->metafmt->dataformat == V4L2_META_FMT_RK_ISP1_PARAMS) {
++		rkisp1_isp_isr_other_config(params, params->buf.curr->cfg);
++		rkisp1_isp_isr_lsc_config(params, params->buf.curr->cfg);
++		rkisp1_isp_isr_meas_config(params, params->buf.curr->cfg);
++	} else {
++		rkisp1_ext_params_config(params, params->buf.curr->cfg,
++					 RKISP1_EXT_PARAMS_BLOCK_GROUP_OTHERS |
++					 RKISP1_EXT_PARAMS_BLOCK_GROUP_LSC);
++	}
 +}
 +
- static const struct vb2_ops rkisp1_stats_vb2_ops = {
- 	.queue_setup = rkisp1_stats_vb2_queue_setup,
- 	.buf_queue = rkisp1_stats_vb2_buf_queue,
+ static void rkisp1_params_complete_buffer(struct rkisp1_params *params,
+ 					  struct rkisp1_params_buffer *buf,
+ 					  unsigned int frame_sequence)
 
 -- 
 2.43.0
