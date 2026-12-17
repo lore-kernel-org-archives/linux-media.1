@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501245;
-	b=L56Q7RFUOGCJvdLGzQEZJ/Dn2JzSi3ouBkc8cnAxM64tCR+L9QpzPEg9LCVNY5ZUGyla
-	 U3is16tuUrxybfSyr1x696z5CWzUJOgRp5KTXdFKjrwtyxExFRNzNAkm/3ZGM8XY6qlIu
-	 DTgUcYN9c6b7WlollAAs7QqF/+8pI+VVj5VDTRWiAcMK8xIdJZV3415271BICnNECu8zG
-	 87Uwbr/pUpHcdvhQCZYUEPBUlx70R6GA2b22fDFiKLhzK9uFLLBbdJCO+hJulcLMx36Xu
-	 RDy8dNgytNRkHuuB48ytSzwMTxJziAfLfwcxiINGQ41TNx6SNvtyof33jUOLhTUiW6g==
+	t=1797501247;
+	b=WsKYJf1wzWRP54zcrp7L3EaieXu7sE9Y1ZoTitGZmOaxAujHuQUejbRJ7x9EsrDtYI+w
+	 4QnSOUjrVJ3YtmW78jdRsA+fou24JP0FPuIi2lOhdgRPc03nSuIPStdEuY8N4dOtL+V5W
+	 Nj11a/Dn2/BoBW+YtEg9u8cM3kOse7N6jFimESIrSkAdtHgGGYNFd/UTaL9MpYKOzPUYu
+	 RyiyITQUyR3Eez8mzOPVp5A/tfvmq3nRI/cBeRYq/uChivv4AP42r/wnnOaIfiuTQEMPL
+	 GfA1/9SM8WI5zm1S2B9s+xy72nmW2YH3hdR3cwFHF3IFCmesaSpyTNmxdVVyI5lTOEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501245;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501247;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=MBWkF1Y8Q9cN1JlVkF8wr3rc4yWi6QUv0GpcIS7VQWs=;
-	b=AouR35WTQmbgqTxaqldSidG5wIu9S5Pi72Fsw2MVhPjVOlfqIEcamGQ3gcXC0Lp/8EKn
-	 Bnh+pIvzTKsDS/pR4rJIC9R0O9+JSmNfvAJx9GQEp6SNAz6GVy0ErJXvUqM0sGJvsA+7d
-	 C4PK7oGJWhwBaYkaftBu58MgkMhKBK8bqjDLSM2GcRGuKipI54LwJzoVdQATw902+sHlj
-	 DTzc8klT2IlbhoOBpHxoYZSMwrD2TlhtsYoWXLRYyp/H3zwDRUkondpJHeCgJfcoAMCdW
-	 oEFC3f8jaobpAWzptuOCzBtYDlnowYjPQ1hpgFL0f7HGlKTZw9bYenanyxq9gv6uVhQ==
+	bh=QvC5+0ZL3C/TanicuoLJ2LrFI+Dq5WmSJmC7OOgH6hk=;
+	b=UqQaeulAXuNtL4ixtDCyDaXqkqYUB2FW5+ELuDJIbuoOQ/Y4ioxpMi4Q2qLzeTJEdZPf
+	 1GYBj62ld2IvpJ3BzKV6T0usmR2earajjvoICdLUBvzzFvRcD5uUBc5SjJ+dOEQw8lXXi
+	 ettRsFMyzYRW5HBTpmYPhaqtYGS+KRuQopxRBZr3HS+eEuTKaANTDduq5PgKAXRDTa0+H
+	 mXmKGjBoF567B85nSVq9jr4aQ4zgYaQwQkh0StlFFLIB2ENl4zxDkZY6XT8Z5OY3+Y+o1
+	 vSkZNdz1O2Srspg/RwbLYxeGU9ycdLLSQoDffBcAltV4lp0fcioJ0qDy4M6HZbYiB6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ideasonboard.com;
 	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=EbNtVbbs;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=lOBQXv3F;
 	arc=none smtp.remote-ip=213.167.242.64
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68FBE60A5BD1;
-	Thu, 17 Dec 2026 09:54:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68FBE60A5BD1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58986606A681;
+	Thu, 17 Dec 2026 09:54:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58986606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=EbNtVbbs
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=lOBQXv3F
 Received: from [192.168.1.7] (unknown [93.65.100.155])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 9BE9B1F1A;
-	Thu, 17 Dec 2026 10:51:06 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 81E2E593;
+	Thu, 17 Dec 2026 10:51:10 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797501067;
-	bh=sL8DHfLw+k5eWzzECLxAXkdZV7OVNX6kash7tsV5dxQ=;
+	s=mail; t=1797501071;
+	bh=PBn/bcLL5pN/IEBmJLyjhtJpcxOuB7ZOCPKtJEA8k8Q=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=EbNtVbbszkUGU+2quXFnZ8MPMFtfUHC9GxXAI/rsxkx2qxGxYwUhuKF0P4SQu/7Fj
-	 fE540/zU3e+WVpSNHF/ukW5RzPiih2ymWEsR+CWi5p8BDnLGX6fAjZoCUe59It6Aok
-	 MYUdvG9K1faM/gLaCDJSakmAm7ZkP7BBNe8eETB8=
+	b=lOBQXv3FQ5MpEs3Hd+J7Z65mzNdcRyjozhCQUgvC8L9cEhnJ/ohZ+79CAc8opQFLL
+	 +C5PnZ0co22/WMO2IvPVZ6mR+eaS7/O9UnvaY4h8IZvm1B3Nqq73b7Iz4UxSQNwAG8
+	 sqfqFDEYZI7cMF08hArXUy3+RAuvwSa95Alvz7zY=
 From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Date: Thu, 17 Dec 2026 10:53:33 +0100
-Subject: [PATCH v3 20/24] media: v4l2-subdev: Validate media links with
- context
+Date: Thu, 17 Dec 2026 10:53:36 +0100
+Subject: [PATCH v3 23/24] media: bcm2835-isp: Remove support for multiple
+ instances
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-multicontext-v3-20-29a163b875eb@ideasonboard.com>
+Message-Id: <20261217-multicontext-v3-23-29a163b875eb@ideasonboard.com>
 References: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 In-Reply-To: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
@@ -87,367 +87,264 @@ Cc: Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
  linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
  linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=13144;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7696;
  i=jacopo.mondi@ideasonboard.com; h=from:subject:message-id;
- bh=sL8DHfLw+k5eWzzECLxAXkdZV7OVNX6kash7tsV5dxQ=;
- b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EZBUk921anQKZ3jCSbGrTVJGVihoAmNWa0a
- v2Lwv2Q4XaJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxGQAKCRByNAaPFqFW
- POWSD/9L66PfQk5jB4X/B5z7s5p7C6ZW7XxSTE7+h0J+BpJPc/WdF6W/B7zJBhGIa7LS7eRgXOJ
- YIMz6KbrcyffutD/HuTcg39TVaDV/Mf5l5/0Ylqn9op7QUsXdkIt6M0NHnZF8uYAMpIgE89dNNH
- wGgpYhjUzRi1smHj9wbyN76T6+dDOF7LU4Eta3nRQiLEAb1xpnGQxbQY7IoHj+r3gOw4wSsqQtj
- bnl/Qg4+71HUFq4Lw0W31QaNpkYmj0HA/gezEPvC5hPR9+KWpTF15FOwYaW4vye0ehQxEVQMV48
- janDlFydP7fWtBylWkrmaNAW8quzSlfVtuRgVM7f3UwEb6bjjqhMgqwIywQoubBFY3EbxWf+zOM
- 8sDLVD5qSj97YqGlAMrRChspAnCxI/y41/5ecSSXU/nauRloR97nSuQtnqgPl/wqQ3vfHOjlq13
- PwpVaDhL5BGJ18CLmlRNnjauoLMI0iTBtBJNxPKh6cY15ABzoAMonTS4Nqnc0qkpuucoWhXNTgm
- qvI+YeN3tVV5mu/6yNOFeax9hzObbM9BvUKrtbTrsKFM9joWbptDSzYxpf1n+EFM+XYBAwNy2nb
- 5G78IuDszHuT5RTuP0f8z5+AEXoTdQBRis2T0RxJmTlgD9IY+EmrdkePqA7w2mwTm3Z+zmNMihj
- 7l/oswU4+/typdw==
+ bh=PBn/bcLL5pN/IEBmJLyjhtJpcxOuB7ZOCPKtJEA8k8Q=;
+ b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EZb+bWZbgLCVGgDFw3fDXjj2efCORMNHEpG
+ RGph2DWXbyJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxGQAKCRByNAaPFqFW
+ PJ1FEACkTHNDD/rnupMhwlYGZ2NDIgIKmBAJgK4Yu7+X1an1StijZkr0ptDD54Z+5DWI/2vT1cs
+ oFv4mDs2cX+SzOW4+mW9AblXSKQ+9AoB/3kO5Z1S7Wd10tET3xx60wbmDEXiqRIGLpZSaMhta7E
+ /LXvva/A8ToH0zpmU8MXEaaiAmmlC7C0z50u2KxgKMOV3Pkvl1QkqNyBOgyoV7aFJLoRF6Gh9Tq
+ eNUzVu+dJrP6fEZq+BCl8IvzPAfkq87VYoM/2zY77hgHeH0sEzc25X+3QAsFmc01+eWK6/7LFOC
+ 8WYSA32oiO58VxZLALWgmpdR0lg+csyK4r6NhNmdMeQKebk4o5XpVrWx4MyuOIUneZ4v3X114nf
+ KCORm/drJLfnJHmxm5sLzfVF+giXomh2O0WdayzeuTvJZKDJbQXCYBrGeKOc8wq5BtYVpbN/Eos
+ MUfrlrKruGGeMTANLDHxffvppD1N7uEfRzmTv9boLCymQCn72iKgtD+c19RVlVIFrn2Ue+zSV2U
+ WHIYXkIP2iuyxy7wWxoCabNdD+I40H6agbyDXei2GpJTCE8jxLGpzhWatS9PlVYLaB9BhaY2mMU
+ gMQGo2jSVoYOmWb35luaggDiOMnQnZ2YEzDb77TTy5IJ7vk8IAnHhDDFWT+G80MO4lp1kT2P2vE
+ ElWh8hzkDEGSmiA==
 X-Developer-Key: i=jacopo.mondi@ideasonboard.com; a=openpgp;
  fpr=72392EDC88144A65C701EA9BA5826A2587AD026B
 
-The v4l2-subdev.c file provides an helper for subdevs to implement
-the media entity .link_validate() operation which can be used by
-subdevice drivers.
+Remove support for multiple ISP instances in the bcm2835-isp driver.
 
-Provide an 'overload' of the v4l2_subdev_link_validate() function
-that supports contexts to be used by context-aware subdev drivers to
-implement .link_validate_context().
+The driver will be ported to multi-context, and a single instance has
+to be registered in the system.
 
-When v4l2_subdev_link_validate() is used to validate a subdev-to-subdev
-link, propagate the media_device_context to all the call chain and
-introduce (and use) helpers to get the subdevice state from either the
-context or the subdev in case no context is available.
+Remove from the driver BCM2835_ISP_NUM_INSTANCES and rework the isp
+registration and removal functions.
 
 Signed-off-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
 ---
- drivers/media/v4l2-core/v4l2-subdev.c | 148 +++++++++++++++++++++++++++-------
- include/media/v4l2-subdev.h           |  33 +++++++-
- 2 files changed, 150 insertions(+), 31 deletions(-)
+ .../broadcom/bcm2835-isp/bcm2835-v4l2-isp.c        | 125 +++++++++------------
+ 1 file changed, 52 insertions(+), 73 deletions(-)
 
-diff --git a/drivers/media/v4l2-core/v4l2-subdev.c b/drivers/media/v4l2-core/v4l2-subdev.c
-index decee0aeb6e6..fa0625e4de65 100644
---- a/drivers/media/v4l2-core/v4l2-subdev.c
-+++ b/drivers/media/v4l2-core/v4l2-subdev.c
-@@ -1548,6 +1548,71 @@ int v4l2_subdev_get_fwnode_pad_1_to_1(struct media_entity *entity,
- }
- EXPORT_SYMBOL_GPL(v4l2_subdev_get_fwnode_pad_1_to_1);
+diff --git a/drivers/media/platform/broadcom/bcm2835-isp/bcm2835-v4l2-isp.c b/drivers/media/platform/broadcom/bcm2835-isp/bcm2835-v4l2-isp.c
+index cc9f4a71df5f..a35c884cc9c4 100644
+--- a/drivers/media/platform/broadcom/bcm2835-isp/bcm2835-v4l2-isp.c
++++ b/drivers/media/platform/broadcom/bcm2835-isp/bcm2835-v4l2-isp.c
+@@ -23,20 +23,13 @@
+ #include "bcm2835-isp-fmts.h"
+ #include "bcm2835-isp-common.h"
  
-+/*
-+ * Retrieve the subdevice state from the media device context or,
-+ * if there is no context, use the active state from the subdevice.
-+ *
-+ * These three functions wraps the usual subdev state helpers:
-+ *
-+ * - get_unlocked
-+ * - get_locked
-+ * - lock_and_get
-+ */
-+
-+static struct v4l2_subdev_state *
-+v4l2_subdev_get_unlocked_state_from_mdev_ctx(struct v4l2_subdev *sd,
-+					     struct media_device_context *mdev_ctx)
-+{
-+	struct v4l2_subdev_context *ctx = NULL;
-+
-+	if (mdev_ctx) {
-+		ctx =  v4l2_subdev_context_get(mdev_ctx, sd);
-+		if (WARN_ON(!ctx))
-+			return NULL;
-+	}
-+
-+	if (ctx)
-+		return v4l2_subdev_get_unlocked_active_state(ctx);
-+
-+	return v4l2_subdev_get_unlocked_active_state(sd);
-+}
-+
-+static struct v4l2_subdev_state *
-+v4l2_subdev_get_locked_state_from_mdev_ctx(struct v4l2_subdev *sd,
-+					   struct media_device_context *mdev_ctx)
-+{
-+	struct v4l2_subdev_context *ctx = NULL;
-+
-+	if (mdev_ctx) {
-+		ctx =  v4l2_subdev_context_get(mdev_ctx, sd);
-+		if (WARN_ON(!ctx))
-+			return NULL;
-+	}
-+
-+	if (ctx)
-+		return v4l2_subdev_get_locked_active_state(ctx);
-+
-+	return v4l2_subdev_get_locked_active_state(sd);
-+}
-+
-+static struct v4l2_subdev_state *
-+v4l2_subdev_lock_and_get_state_from_mdev_ctx(struct v4l2_subdev *sd,
-+					     struct media_device_context *mdev_ctx)
-+{
-+	struct v4l2_subdev_context *ctx = NULL;
-+
-+	if (mdev_ctx) {
-+		ctx =  v4l2_subdev_context_get(mdev_ctx, sd);
-+		if (WARN_ON(!ctx))
-+			return NULL;
-+	}
-+
-+	if (ctx)
-+		return v4l2_subdev_lock_and_get_active_state(ctx);
-+
-+	return v4l2_subdev_lock_and_get_active_state(sd);
-+}
-+
- int v4l2_subdev_link_validate_default(struct v4l2_subdev *sd,
- 				      struct media_link *link,
- 				      struct v4l2_subdev_format *source_fmt,
-@@ -1606,8 +1671,9 @@ int v4l2_subdev_link_validate_default(struct v4l2_subdev *sd,
- EXPORT_SYMBOL_GPL(v4l2_subdev_link_validate_default);
- 
- static int
--v4l2_subdev_link_validate_get_format(struct media_pad *pad, u32 stream,
--				     struct v4l2_subdev_format *fmt,
-+v4l2_subdev_link_validate_get_format(struct media_pad *pad,
-+				     struct media_device_context *mdev_context,
-+				     u32 stream, struct v4l2_subdev_format *fmt,
- 				     bool states_locked)
- {
- 	struct v4l2_subdev_state *state;
-@@ -1621,9 +1687,11 @@ v4l2_subdev_link_validate_get_format(struct media_pad *pad, u32 stream,
- 	fmt->stream = stream;
- 
- 	if (states_locked)
--		state = v4l2_subdev_get_locked_active_state(sd);
-+		state = v4l2_subdev_get_locked_state_from_mdev_ctx(sd,
-+								   mdev_context);
- 	else
--		state = v4l2_subdev_lock_and_get_active_state(sd);
-+		state = v4l2_subdev_lock_and_get_state_from_mdev_ctx(sd,
-+								     mdev_context);
- 
- 	ret = v4l2_subdev_call(sd, pad, get_fmt, state, fmt);
- 
-@@ -1636,6 +1704,7 @@ v4l2_subdev_link_validate_get_format(struct media_pad *pad, u32 stream,
- #if defined(CONFIG_VIDEO_V4L2_SUBDEV_API)
- 
- static void __v4l2_link_validate_get_streams(struct media_pad *pad,
-+					     struct media_device_context *mdev_context,
- 					     u64 *streams_mask,
- 					     bool states_locked)
- {
-@@ -1648,10 +1717,11 @@ static void __v4l2_link_validate_get_streams(struct media_pad *pad,
- 	*streams_mask = 0;
- 
- 	if (states_locked)
--		state = v4l2_subdev_get_locked_active_state(subdev);
-+		state = v4l2_subdev_get_locked_state_from_mdev_ctx(subdev,
-+								   mdev_context);
- 	else
--		state = v4l2_subdev_lock_and_get_active_state(subdev);
+-/*
+- * There is no standard API today for multiplexing ISP instances, so we hardcode
+- * the number of instances to 1 here. The firmware backend can work with more.
+- */
+-#define BCM2835_ISP_NUM_INSTANCES 1
 -
-+		state = v4l2_subdev_lock_and_get_state_from_mdev_ctx(subdev,
-+								     mdev_context);
- 	if (WARN_ON(!state))
- 		return;
+ MODULE_IMPORT_NS("DMA_BUF");
  
-@@ -1680,6 +1750,7 @@ static void __v4l2_link_validate_get_streams(struct media_pad *pad,
- #endif /* CONFIG_VIDEO_V4L2_SUBDEV_API */
+ static unsigned int debug;
+ module_param(debug, uint, 0644);
+ MODULE_PARM_DESC(debug, "activates debug info");
  
- static void v4l2_link_validate_get_streams(struct media_pad *pad,
-+					   struct media_device_context *mdev_context,
- 					   u64 *streams_mask,
- 					   bool states_locked)
- {
-@@ -1692,14 +1763,17 @@ static void v4l2_link_validate_get_streams(struct media_pad *pad,
- 	}
+-static unsigned int video_nr[BCM2835_ISP_NUM_INSTANCES] = { 13 };
+-module_param_array(video_nr, uint, NULL, 0644);
++static unsigned int video_nr = 13;
+ MODULE_PARM_DESC(video_nr, "base video device numbers");
  
- #if defined(CONFIG_VIDEO_V4L2_SUBDEV_API)
--	__v4l2_link_validate_get_streams(pad, streams_mask, states_locked);
-+	__v4l2_link_validate_get_streams(pad, mdev_context, streams_mask,
-+					 states_locked);
- #else
- 	/* This shouldn't happen */
- 	*streams_mask = 0;
- #endif
- }
- 
--static int v4l2_subdev_link_validate_locked(struct media_link *link, bool states_locked)
-+static int v4l2_subdev_link_validate_locked(struct media_link *link,
-+					    struct media_device_context *mdev_context,
-+					    bool states_locked)
- {
- 	struct v4l2_subdev *sink_subdev =
- 		media_entity_to_v4l2_subdev(link->sink->entity);
-@@ -1714,8 +1788,10 @@ static int v4l2_subdev_link_validate_locked(struct media_link *link, bool states
- 		link->source->entity->name, link->source->index,
- 		link->sink->entity->name, link->sink->index);
- 
--	v4l2_link_validate_get_streams(link->source, &source_streams_mask, states_locked);
--	v4l2_link_validate_get_streams(link->sink, &sink_streams_mask, states_locked);
-+	v4l2_link_validate_get_streams(link->source, mdev_context,
-+				       &source_streams_mask, states_locked);
-+	v4l2_link_validate_get_streams(link->sink, mdev_context,
-+				       &sink_streams_mask, states_locked);
- 
- 	/*
- 	 * It is ok to have more source streams than sink streams as extra
-@@ -1742,7 +1818,8 @@ static int v4l2_subdev_link_validate_locked(struct media_link *link, bool states
- 			link->source->entity->name, link->source->index, stream,
- 			link->sink->entity->name, link->sink->index, stream);
- 
--		ret = v4l2_subdev_link_validate_get_format(link->source, stream,
-+		ret = v4l2_subdev_link_validate_get_format(link->source,
-+							   mdev_context, stream,
- 							   &source_fmt, states_locked);
- 		if (ret < 0) {
- 			dev_dbg(dev,
-@@ -1752,7 +1829,8 @@ static int v4l2_subdev_link_validate_locked(struct media_link *link, bool states
- 			continue;
- 		}
- 
--		ret = v4l2_subdev_link_validate_get_format(link->sink, stream,
-+		ret = v4l2_subdev_link_validate_get_format(link->sink,
-+							   mdev_context, stream,
- 							   &sink_fmt, states_locked);
- 		if (ret < 0) {
- 			dev_dbg(dev,
-@@ -1781,7 +1859,8 @@ static int v4l2_subdev_link_validate_locked(struct media_link *link, bool states
- 	return 0;
- }
- 
--int v4l2_subdev_link_validate(struct media_link *link)
-+int __v4l2_subdev_link_validate(struct media_link *link,
-+				struct media_device_context *mdev_context)
- {
- 	struct v4l2_subdev *source_sd, *sink_sd;
- 	struct v4l2_subdev_state *source_state, *sink_state;
-@@ -1804,28 +1883,35 @@ int v4l2_subdev_link_validate(struct media_link *link)
- 	if (is_media_entity_v4l2_video_device(link->source->entity)) {
- 		struct media_entity *source = link->source->entity;
- 
--		if (!source->ops || !source->ops->link_validate) {
-+		if (!source->ops ||
-+		    (mdev_context && !source->ops->link_validate_context) ||
-+		    (!mdev_context && !source->ops->link_validate)) {
- 			/*
--			 * Many existing drivers do not implement the required
--			 * .link_validate() operation for their video devices.
--			 * Print a warning to get the drivers fixed, and return
--			 * 0 to avoid breaking userspace. This should
--			 * eventually be turned into a WARN_ON() when all
--			 * drivers will have been fixed.
-+			 * Many existing drivers do not implement the correct
-+			 * .link_validate() or .link_validate_context()
-+			 * operations for their video devices. Print a warning
-+			 * to get the drivers fixed, and return 0 to avoid
-+			 * breaking userspace. This should eventually be turned
-+			 * into a WARN_ON() when all drivers will have been
-+			 * fixed.
- 			 */
--			pr_warn_once("video device '%s' does not implement .link_validate(), driver bug!\n",
-+			pr_warn_once("video device '%s' does not implement the correct .link_validate operation: driver bug!\n",
- 				     source->name);
- 			return 0;
- 		}
- 
- 		/*
- 		 * Avoid infinite loops in case a video device incorrectly uses
--		 * this helper function as its .link_validate() handler.
-+		 * this helper function as its .link_validate[_context]()
-+		 * handler.
- 		 */
--		if (WARN_ON(source->ops->link_validate == v4l2_subdev_link_validate))
-+		if (WARN_ON(source->ops->link_validate == v4l2_subdev_link_validate ||
-+			    source->ops->link_validate_context == v4l2_subdev_link_validate_context))
- 			return -EINVAL;
- 
--		return source->ops->link_validate(link);
-+		return (mdev_context && source->ops->link_validate_context) ?
-+		       source->ops->link_validate_context(link, mdev_context) :
-+		       source->ops->link_validate(link);
- 	}
- 
- 	/*
-@@ -1838,22 +1924,24 @@ int v4l2_subdev_link_validate(struct media_link *link)
- 	sink_sd = media_entity_to_v4l2_subdev(link->sink->entity);
- 	source_sd = media_entity_to_v4l2_subdev(link->source->entity);
- 
--	sink_state = v4l2_subdev_get_unlocked_active_state(sink_sd);
--	source_state = v4l2_subdev_get_unlocked_active_state(source_sd);
--
-+	sink_state = v4l2_subdev_get_unlocked_state_from_mdev_ctx(sink_sd,
-+								  mdev_context);
-+	source_state = v4l2_subdev_get_unlocked_state_from_mdev_ctx(source_sd,
-+								    mdev_context);
- 	states_locked = sink_state && source_state;
- 
- 	if (states_locked)
- 		v4l2_subdev_lock_states(sink_state, source_state);
- 
--	ret = v4l2_subdev_link_validate_locked(link, states_locked);
-+	ret = v4l2_subdev_link_validate_locked(link, mdev_context, states_locked);
- 
- 	if (states_locked)
- 		v4l2_subdev_unlock_states(sink_state, source_state);
- 
- 	return ret;
-+
- }
--EXPORT_SYMBOL_GPL(v4l2_subdev_link_validate);
-+EXPORT_SYMBOL_GPL(__v4l2_subdev_link_validate);
- 
- bool v4l2_subdev_has_pad_interdep(struct media_entity *entity,
- 				  unsigned int pad0, unsigned int pad1)
-diff --git a/include/media/v4l2-subdev.h b/include/media/v4l2-subdev.h
-index 08befdaadbbf..5e0021d84e28 100644
---- a/include/media/v4l2-subdev.h
-+++ b/include/media/v4l2-subdev.h
-@@ -1352,6 +1352,9 @@ int v4l2_subdev_link_validate_default(struct v4l2_subdev *sd,
- 				      struct v4l2_subdev_format *source_fmt,
- 				      struct v4l2_subdev_format *sink_fmt);
- 
-+int __v4l2_subdev_link_validate(struct media_link *link,
-+				struct media_device_context *mdev_context);
-+
- /**
-  * v4l2_subdev_link_validate - validates a media link
-  *
-@@ -1369,7 +1372,35 @@ int v4l2_subdev_link_validate_default(struct v4l2_subdev *sd,
-  * the video devices also implement their &media_entity_ops.link_validate
-  * operation.
+ #define BCM2835_ISP_NAME "bcm2835-isp"
+@@ -1085,7 +1078,6 @@ static int bcm2835_isp_get_supported_fmts(struct bcm2835_isp_node *node)
+  * or output nodes.
   */
--int v4l2_subdev_link_validate(struct media_link *link);
-+static inline int v4l2_subdev_link_validate(struct media_link *link)
-+{
-+	return __v4l2_subdev_link_validate(link, NULL);
-+}
-+
-+/**
-+ * v4l2_subdev_link_validate_context - validates a media link in a media context
-+ *
-+ * @link: pointer to &struct media_link
-+ * @mdev_context: the media device context
-+ *
-+ * This function calls the subdev's link_validate_context ops to validate
-+ * if a media link is valid for streaming in a media device context. It also
-+ * internally calls v4l2_subdev_link_validate_default() to ensure that width,
-+ * height and the media bus pixel code are equal on both source and sink of the
-+ * link.
-+ *
-+ * The function can be used as a drop-in &media_entity_ops.link_validate_context
-+ * implementation for v4l2_subdev instances. It supports all links between
-+ * subdevs, as well as links between subdevs and video devices, provided that
-+ * the video devices also implement their
-+ * &media_entity_ops.link_validate_context operation.
-+ */
-+static inline int
-+v4l2_subdev_link_validate_context(struct media_link *link,
-+				  struct media_device_context *mdev_context)
-+{
-+	return __v4l2_subdev_link_validate(link, mdev_context);
-+}
+ static int bcm2835_isp_register_node(struct bcm2835_isp_dev *dev,
+-				     unsigned int instance,
+ 				     struct bcm2835_isp_node *node, int index)
+ {
+ 	struct video_device *vfd;
+@@ -1195,7 +1187,7 @@ static int bcm2835_isp_register_node(struct bcm2835_isp_dev *dev,
+ 	if (ret)
+ 		goto queue_cleanup;
  
- /**
-  * v4l2_subdev_has_pad_interdep - MC has_pad_interdep implementation for subdevs
+-	ret = video_register_device(vfd, VFL_TYPE_VIDEO, video_nr[instance]);
++	ret = video_register_device(vfd, VFL_TYPE_VIDEO, video_nr);
+ 	if (ret) {
+ 		v4l2_err(&dev->v4l2_dev,
+ 			 "Failed to register video %s[%d] device node\n",
+@@ -1329,36 +1321,11 @@ static int media_controller_register(struct bcm2835_isp_dev *dev)
+ 	return ret;
+ }
+ 
+-static void bcm2835_isp_remove_instance(struct bcm2835_isp_dev *dev)
++static int bcm2835_isp_init(struct vchiq_device *device,
++			    struct bcm2835_isp_dev *dev)
+ {
+-	if (!IS_ERR_OR_NULL(dev->params))
+-		bcm2835_isp_params_unregister(dev->params);
+-
+-	for (unsigned int i = 0; i < BCM2835_ISP_NUM_NODES; i++)
+-		bcm2835_unregister_node(&dev->node[i]);
+-
+-	v4l2_device_unregister(&dev->v4l2_dev);
+-	media_controller_unregister(dev);
+-
+-	if (dev->component)
+-		vchiq_mmal_component_finalise(dev->mmal_instance,
+-					      dev->component);
+-
+-	vchiq_mmal_finalise(dev->mmal_instance);
+-}
+-
+-static int bcm2835_isp_probe_instance(struct vchiq_device *device,
+-				      struct bcm2835_isp_dev **dev_int,
+-				      unsigned int instance)
+-{
+-	struct bcm2835_isp_dev *dev;
+ 	int ret;
+ 
+-	dev = devm_kzalloc(&device->dev, sizeof(*dev), GFP_KERNEL);
+-	if (!dev)
+-		return -ENOMEM;
+-
+-	*dev_int = dev;
+ 	dev->dev = &device->dev;
+ 	dev->mdev.dev = &device->dev;
+ 
+@@ -1374,17 +1341,15 @@ static int bcm2835_isp_probe_instance(struct vchiq_device *device,
+ 		return ret;
+ 
+ 	ret = vchiq_mmal_init(&device->dev, &dev->mmal_instance);
+-	if (ret) {
+-		v4l2_device_unregister(&dev->v4l2_dev);
+-		return ret;
+-	}
++	if (ret)
++		goto error_unregister_v4l2;
+ 
+ 	ret = vchiq_mmal_component_init(dev->mmal_instance, "ril.isp",
+ 					&dev->component);
+ 	if (ret) {
+ 		v4l2_err(&dev->v4l2_dev,
+ 			 "%s: failed to create ril.isp component\n", __func__);
+-		return ret;
++		goto error_unregister_v4l2;
+ 	}
+ 
+ 	if (dev->component->inputs < BCM2835_ISP_NUM_OUTPUTS ||
+@@ -1396,7 +1361,8 @@ static int bcm2835_isp_probe_instance(struct vchiq_device *device,
+ 			  BCM2835_ISP_NUM_OUTPUTS,
+ 			  dev->component->outputs,
+ 			  BCM2835_ISP_NUM_CAPTURES + BCM2835_ISP_NUM_METADATA);
+-		return -EINVAL;
++		ret = -EINVAL;
++		goto error_unregister_v4l2;
+ 	}
+ 
+ 	atomic_set(&dev->num_streaming, 0);
+@@ -1404,40 +1370,64 @@ static int bcm2835_isp_probe_instance(struct vchiq_device *device,
+ 	for (unsigned int i = 0; i < BCM2835_ISP_NUM_NODES; i++) {
+ 		struct bcm2835_isp_node *node = &dev->node[i];
+ 
+-		ret = bcm2835_isp_register_node(dev, instance, node, i);
++		ret = bcm2835_isp_register_node(dev, node, i);
+ 		if (ret)
+-			return ret;
++			goto error_unregister_nodes;
+ 	}
+ 
+ 	/* Register extensible params node */
+ 	dev->params = bcm2835_isp_params_register(&dev->v4l2_dev, dev->dev,
+ 						  dev->mmal_instance,
+ 						  &dev->component->input[0],
+-						  video_nr[instance] + BCM2835_ISP_NUM_NODES);
+-	if (IS_ERR(dev->params))
+-		return PTR_ERR(dev->params);
++						  video_nr + BCM2835_ISP_NUM_NODES);
++	if (IS_ERR(dev->params)) {
++		ret = PTR_ERR(dev->params);
++		goto error_unregister_nodes;
++	}
+ 
+ 	ret = media_controller_register(dev);
+ 	if (ret)
+-		return ret;
++		goto error_unregister_params;
+ 
+ 	return 0;
++
++error_unregister_params:
++	bcm2835_isp_params_unregister(dev->params);
++error_unregister_nodes:
++	for (unsigned int i = 0; i < BCM2835_ISP_NUM_NODES; i++)
++		bcm2835_unregister_node(&dev->node[i]);
++error_unregister_v4l2:
++	v4l2_device_unregister(&dev->v4l2_dev);
++	return ret;
+ }
+ 
+ static void bcm2835_isp_remove(struct vchiq_device *device)
+ {
+-	struct bcm2835_isp_dev **bcm2835_isp_instances;
++	struct bcm2835_isp_dev *bcm2835_isp;
+ 
+-	bcm2835_isp_instances = vchiq_get_drvdata(device);
+-	for (unsigned int i = 0; i < BCM2835_ISP_NUM_INSTANCES; i++) {
+-		if (bcm2835_isp_instances[i])
+-			bcm2835_isp_remove_instance(bcm2835_isp_instances[i]);
+-	}
++	bcm2835_isp = vchiq_get_drvdata(device);
++	if (!bcm2835_isp)
++		return;
++
++	if (!IS_ERR_OR_NULL(bcm2835_isp->params))
++		bcm2835_isp_params_unregister(bcm2835_isp->params);
++
++	for (unsigned int i = 0; i < BCM2835_ISP_NUM_NODES; i++)
++		bcm2835_unregister_node(&bcm2835_isp->node[i]);
++
++	v4l2_device_unregister(&bcm2835_isp->v4l2_dev);
++	media_controller_unregister(bcm2835_isp);
++
++	if (bcm2835_isp->component)
++		vchiq_mmal_component_finalise(bcm2835_isp->mmal_instance,
++					      bcm2835_isp->component);
++
++	vchiq_mmal_finalise(bcm2835_isp->mmal_instance);
+ }
+ 
+ static int bcm2835_isp_probe(struct vchiq_device *device)
+ {
+-	struct bcm2835_isp_dev **bcm2835_isp_instances;
++	struct bcm2835_isp_dev *bcm2835_isp;
+ 	int ret;
+ 
+ 	ret = dma_set_mask_and_coherent(&device->dev, DMA_BIT_MASK(32));
+@@ -1447,29 +1437,18 @@ static int bcm2835_isp_probe(struct vchiq_device *device)
+ 		return ret;
+ 	}
+ 
+-	bcm2835_isp_instances = devm_kzalloc(&device->dev,
+-					     sizeof(*bcm2835_isp_instances) *
+-						      BCM2835_ISP_NUM_INSTANCES,
+-					     GFP_KERNEL);
+-	if (!bcm2835_isp_instances)
++	bcm2835_isp = devm_kzalloc_obj(&device->dev, *bcm2835_isp);
++	if (!bcm2835_isp)
+ 		return -ENOMEM;
+ 
+-	vchiq_set_drvdata(device, bcm2835_isp_instances);
++	vchiq_set_drvdata(device, bcm2835_isp);
+ 
+-	for (unsigned int i = 0; i < BCM2835_ISP_NUM_INSTANCES; i++) {
+-		ret = bcm2835_isp_probe_instance(device,
+-						 &bcm2835_isp_instances[i], i);
+-		if (ret)
+-			goto error;
+-	}
++	ret = bcm2835_isp_init(device, bcm2835_isp);
++	if (ret)
++		return ret;
+ 
+ 	dev_info(&device->dev, "Loaded V4L2 %s\n", BCM2835_ISP_NAME);
+ 	return 0;
+-
+-error:
+-	bcm2835_isp_remove(device);
+-
+-	return ret;
+ }
+ 
+ static struct vchiq_device_id device_id_table[] = {
 
 -- 
 2.56.1
