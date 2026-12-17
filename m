@@ -1,47 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797494735;
-	b=wUjhQjMegesVoo9oZqym8IUPxjmuMACzHfcbmNOtcLhpNjeU4zg6nfMCzRGzE+pNyQEf
-	 ou989mmudNbestdBBLYpNdrtGC6xbwmQG8gT0fcqnFPLipOIcNR/RYJUKj7qHL7zHSgyP
-	 N0W93DyMBeqgY3G/ZkDK+zG50qmevNfCxNORdbxf9BGUdUJbtQ3ktJtl6qHyCEvEQsAQm
-	 u2mYHkfxxrs1qTsMQ1WWW6K5WJGG0iO/0VE/KXCov4dD5LQJjwKmVUyS8/6HXn+jllxIq
-	 VO7U6t5DoYAT+jJjhxgz/XJX/XNZRg7Pm8x7A6uTbrXXov5TOXJls3Rr3yafxE/9SCQ==
+	t=1797495126;
+	b=DTnmJgoNxoMEgn2cl6n3quy/x+6udSMd4T9NLB1uwetMbFefkErs7UupB4M85163x4RE
+	 kK+gnLAzy7BbD324LguYMIyfIdvXhBrH7amgdc72H8iQQUJXQPULzIpVC145kwwEoqGLE
+	 /WpGVOVN1sCHIVFs65c0brS3/Y/LuE9uRtKHJSgxYU2yn/MxTs871ZMJlU+ERZYFqeRL2
+	 l5+fm9vlCjzAzvyF6VGYJudgHIYyn39j0xS3ARMbcudJmV2jiMwBcz8NNqnf4m2NB4YqW
+	 NGbB3YGrTnsLXmTyT6FGPb0hqz4T6x2azXSkoL7UlDk/ewudC4erBJ8hP0+diMChbhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797494735;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=EejMzVjLo4nQQ1Ic6WkclS5iYEu0hytZLjWyfbNLrMM=;
-	b=lf/UoY9IOmXnIlP1YMUUM6+OqMfvjrE8KwOKxl6aOEzljFXQtogXji/UyB988H2tBZOO
-	 OJQq03Fse9Hlq/zUdZl87UfuzVpK9O3+AnEmezOFCDk+WWnmD9W2JBUHQwaWU0k8s3q0J
-	 OjVHCUBoawksYPmmIgE5CwsBx9XgQjMTbRgQeqKq3Y/vvdgl7/gKsigEdUJRyFqoQBc2n
-	 ALgZhfz8pa4+Bd8kLIn0UkfsMFEiyuEJEI3y1Z1p6zlH1G42vm+WM0YyJz0Pfi9+bgMws
-	 mBNlQdCiOpea3ojuxcwNWqyq7gzY0E3LQqyw6cp61mVQVmwzVLc8HeVpjUJDihhDBzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495126;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=QsBlwbrofB6I+IBMtuqmPekSi1RWvVU1/RgbbLsZ2qA=;
+	b=ge8WF5gq35QO64J6J0gMWcS/DOJZ9e/42KB0mbB2/xNK/HuQNs/mO4x0LUqd/Iz1OiRv
+	 Eh9uIF2c6iiRQlgURIsVS4tmqmjfHjeAFjXba7E0Hrod5g19AhAifDI9ozaFVM/xZOmvR
+	 2g8XT7fN9XsN4dLXkpZJSn0ytmRZxONQ40H85TZr+2lvwJ6EN+KADIxYHE0QAZPdVkDRQ
+	 D0oLmh8iOptNJFoA2teBMFeIbVCOtweyRW4T1NMDA/QF31ETNq1pWPU5n3Xm0HYjeJS79
+	 DvEhoXVGHBJn6wjIbEJUNYLLpquORxKxWhMXkHEWDlsEAXasNErWJvN/gbJ75nN34fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFik3PjL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FdtIj7GJ;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BF52606A31D;
-	Thu, 17 Dec 2026 08:05:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52A4C606A31D;
+	Thu, 17 Dec 2026 08:12:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52A4C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFik3PjL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 531AA1F00936;
-	Thu, 17 Dec 2026 08:05:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797494735;
-	bh=EejMzVjLo4nQQ1Ic6WkclS5iYEu0hytZLjWyfbNLrMM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=NFik3PjL9v2v7VTxZhFyiFvjNLDJXJDDGgbMcz/98EvfW7Q27cuts3Jml2kF/fGdu
-	 AvuJ0zGsE/E3zLAEYIqSzIHlE+tn3FBsNTGf9tIdfSFMrdTp6hUHXBpmDcMN2APyuE
-	 XCg/3ENKDT6Ym47RXkNPeLOqTYXT4gyCsDra5wbW71LRqoAB6sq8Ljo3iLCVaG5Bwk
-	 vjanqvwwnGq+KOvLlWiaTxh6Gn8kYWTyJn0MUx46kAAvyOuoM0U/NKyAR/vavWDWr8
-	 gY3aWFGnGGSfU7q4Hl8yoyPoOQ5QWq4b6BKRKuPsti/Gy8wF9//1Igx4gx7qXHaGBh
-	 fzTnwtV27SB7A==
-Message-ID: <a970129a-57eb-4771-82d9-5089b0464b9a@kernel.org>
-Date: Thu, 17 Dec 2026 09:05:19 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FdtIj7GJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797495125; x=1829031125;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=QsBlwbrofB6I+IBMtuqmPekSi1RWvVU1/RgbbLsZ2qA=;
+  b=FdtIj7GJPfnCRrkpDHHYerldHe6Fz87dh9Z7w1l72vnN1JDVhNXHMWRn
+   uG9LqwH/B1VIqp7Mgf2bW9rG1EquCFpWZOeWKzap9RCWlMvMZxLfgOI53
+   zZT5ZS/1Hs2pzuLgat4U7Zp+eoCI1T9C+lmhDjjdVS07bLXJ+uSz01w58
+   YJD/vSaIHirY9ZIkK9mAkkzqAN0oJB30Nxji7Vb7rODN9GbXLHd++NPt6
+   VHHj6vbawoiZ9fwKdal31SHHxc6gVVGdtxb1XiPt+bbX00OrXahxrMXqI
+   IlFAhVeATEtc+AqxGIQ42kz/Swebp8o5IDRp84EwzekgVftgAVc679f8p
+   w==;
+X-CSE-ConnectionGUID: eo5LVM6DQmaJWr1oz6D8uA==
+X-CSE-MsgGUID: 0/+1/MUqSFmxeqO+L3YHag==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6611932"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6611932"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 00:12:04 -0800
+X-CSE-ConnectionGUID: M91Ymrt3QQS9wvBpGjjDpA==
+X-CSE-MsgGUID: ctDC0k/RQ1aAZOWoZQwnOQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17465232"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa008.jf.intel.com with ESMTP; 17 Dec 2026 00:12:01 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xe6ak-00000000Mdj-0Cz9;
+	Thu, 17 Dec 2026 08:11:58 +0000
+Date: Thu, 17 Dec 2026 16:11:15 +0800
+From: kernel test robot <lkp@intel.com>
+To: Justin Yeh <justin.yeh@mediatek.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-media@vger.kernel.org,
+	Project_Global_Chrome_Upstream_Group@mediatek.com,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Justin Yeh <justin.yeh@mediatek.com>
+Subject: Re: [PATCH v8 2/5] media: platform: mediatek: Add MT8188 AIE face
+ detection driver
+Message-ID: <20261217160342.fHelcXqz-lkp@intel.com>
+References: <20261216103924.1202381-3-justin.yeh@mediatek.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -51,102 +93,84 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] iommufd: charge memfd folios to the mapping owner's
- cgroups
-To: Hongfu Li <hongfu.li@linux.dev>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
- Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, John Hubbard <jhubbard@nvidia.com>,
- Peter Xu <peterx@redhat.com>, Andrew Morton <akpm@linux-foundation.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>,
- "Gregory Price (Meta)" <gourry@gourry.net>, Dave Airlie <airlied@redhat.com>
-Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
- linaro-mm-sig@lists.linaro.org, iommu@lists.linux.dev, linux-mm@kvack.org,
- kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
- Hongfu Li <lihongfu@kylinos.cn>
-References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216103924.1202381-3-justin.yeh@mediatek.com>
 
-On 12/15/26 11:29, Hongfu Li wrote:
-> A memfd mapped with IOMMU_IOAS_MAP_FILE remains unpopulated when its
-> IOAS has no iommu_domain attached. An IOAS that only serves emulated-IOMMU
-> devices, such as an mdev, has no such domain, so the first access can come
-> from a kernel thread instead, for example vfio_dma_rw() in the i915 GVT-g
-> worker.
-> 
-> memfd_alloc_folio() then allocates the missing folios, and the hugetlb
-> reservation and folio charges resolve their target cgroups from
-> current->mm. For a kernel thread current->mm is NULL, so the memcg charge
-> lands in root_mem_cgroup and the hugetlb cgroup charge in the worker's own
-> hugetlb cgroup (usually root), instead of the mapping owner's cgroups. A
-> process confined to a hugetlb or memory cgroup can then bypass
-> hugetlb.<size>.rsvd.max, hugetlb.<size>.max and memory.max.
-> 
-> The series makes the folio charges use the mm that owns the mapping:
+Hi Justin,
 
-Is that only a hugetlb problem or also an ordinary memfd->shmem problem?
+kernel test robot noticed the following build warnings:
 
-Charging to the owner is just like what we do during ordinary GUP, right?
+[auto build test WARNING on 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Justin-Yeh/dt-bindings-media-mediatek-Add-MT8188-AIE/20261216-183904
+base:   25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
+patch link:    https://lore.kernel.org/r/20261216103924.1202381-3-justin.yeh%40mediatek.com
+patch subject: [PATCH v8 2/5] media: platform: mediatek: Add MT8188 AIE face detection driver
+config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261217/20261217160342.fHelcXqz-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261217/20261217160342.fHelcXqz-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261217160342.fHelcXqz-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2323:40: warning: shift count >= width of type [-Wshift-count-overflow]
+    2323 |                 writel((u32)(fd->reg_cfg.yuv2rgb_adr >> 32),
+         |                                                      ^  ~~
+   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2325:35: warning: shift count >= width of type [-Wshift-count-overflow]
+    2325 |                 writel((u32)(fd->reg_cfg.rs_adr >> 32),
+         |                                                 ^  ~~
+   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2327:35: warning: shift count >= width of type [-Wshift-count-overflow]
+    2327 |                 writel((u32)(fd->reg_cfg.fd_adr >> 32),
+         |                                                 ^  ~~
+   3 warnings generated.
+
+
+vim +2323 drivers/media/platform/mediatek/aie/mtk_aie_drv.c
+
+  2296	
+  2297	/*
+  2298	 * Start the FD or the attribute engine. Both modes program the same set of
+  2299	 * registers; attribute mode is selected by passing nr_pyramid == 0.
+  2300	 */
+  2301	static void aie_execute_face_attr(struct mtk_aie_dev *fd, u32 nr_pyramid)
+  2302	{
+  2303		u32 loop_num, loop_reg_val;
+  2304	
+  2305		writel(0x0, fd->fd_base + AIE_START_REG);
+  2306		if (nr_pyramid) {
+  2307			writel(0x00000111, fd->fd_base + AIE_ENABLE_REG);
+  2308			loop_num = FD_LOOP_NUM / 3 * nr_pyramid;
+  2309			loop_reg_val = (loop_num << 8) | (nr_pyramid - 1);
+  2310			writel(loop_reg_val, fd->fd_base + AIE_LOOP_REG);
+  2311		} else {
+  2312			writel(0x00000101, fd->fd_base + AIE_ENABLE_REG);
+  2313			writel(0x00001A00, fd->fd_base + AIE_LOOP_REG);
+  2314		}
+  2315		writel(0x1, fd->fd_base + AIE_INT_EN_REG);
+  2316		writel((u32)fd->reg_cfg.rs_adr, fd->fd_base + AIE_RS_CON_BASE_ADR_REG);
+  2317		writel((u32)fd->reg_cfg.fd_adr, fd->fd_base + AIE_FD_CON_BASE_ADR_REG);
+  2318		writel((u32)fd->reg_cfg.yuv2rgb_adr,
+  2319		       fd->fd_base + AIE_YUV2RGB_CON_BASE_ADR_REG);
+  2320	
+  2321		if (fd->variant->hw_version == 31) {
+  2322			/* The base address registers only hold the low 32 bits. */
+> 2323			writel((u32)(fd->reg_cfg.yuv2rgb_adr >> 32),
+  2324			       fd->fd_base + AIE_YUV2RGB_CON_BASE_ADR_MSB);
+  2325			writel((u32)(fd->reg_cfg.rs_adr >> 32),
+  2326			       fd->fd_base + AIE_RS_CON_BASE_ADR_MSB);
+  2327			writel((u32)(fd->reg_cfg.fd_adr >> 32),
+  2328			       fd->fd_base + AIE_FD_CON_BASE_ADR_MSB);
+  2329		}
+  2330	
+  2331		writel(0x1, fd->fd_base + AIE_START_REG);
+  2332	}
+  2333	
 
 -- 
-Cheers,
-
-David
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
