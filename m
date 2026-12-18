@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797592273;
-	b=POKU+9zqmDLirCLnRrQXL/SnlHRk2BV9BAsFzxPCPLHSp/WlhnnTouco0GwLBxBzezZ8
-	 NEiG30mX2P38foNo9d1rapkOUfACawBfcQpm7i7DLjFIdxH8R0M+iBBYKBRTOnapu9ivv
-	 QSQqStGz0auJbkLlykUHD3fg4mrIGkHsY2gNxOaefJH94zmuAeMw9CdcGkpqY0nAGP04Y
-	 Nb/azB5Ne9uJqrmLyZ87tXI5VQHlgLrcp2x4eVyuluKQVy9EKa1nB4mrJvy0ySznpv1B7
-	 ekW2XpWqzt5TBL/2//NYdg1rj476X1PdIARIdmWN/3rBKeE5FuYKBpvawDN9yQISYEA==
+	t=1797592411;
+	b=sTH7oZkLVG5HbAR6eXsP207Nk6L0iIbk0D8EX2v5GnD0CHDYyR5wFSbvaBZbxknehoNB
+	 GTioaRQeQVv4wCUHHI9C2NHOk8tY9jHoh/oc6q+8IbUwEY6Oxo6zHaEWZsI2e7Y+d8x/d
+	 h/11Ssww8bcH8OoSgDEIF7H+Um4NvrNxzQeJ7RE55EbzSJVUVdgQDb27L1EbNmPWJut9r
+	 xeVt7XgC0ibmG3DCzALPEvWiUa5aPBZxKx/JZIDna8n1oJ5S/ip69gW5PbmWxJbiMvxsX
+	 8wAwpzka6ppwwhlQBHWlHcKMEeGPJInjwFnR2snwbeh5E3btJaHtz/i032Cd+lQ4aLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797592273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797592411;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ASn+wdvEBw0i1eAMi1ChHNkgNVWWsCYUVtP0DT1P7NQ=;
-	b=fzDbZM+Ibvw8QydARBR8r/k8c6k4HScClWtgaz3JDcpkJgIV6n9phKr8fUtgxbo/s3T5
-	 zGPVq62JOAVhztLCQ0UFz9m9/djIcNkUl/1dMQJY0BzJvbPk2xsICpmUfTIna+0OORW8v
-	 HaW97zXcifhPOFcExFWjiJFKTBKpDL1e9lhu5g0zkMgOlFFRgrACTK7gKYhFyEZNVJlYG
-	 bAt5Q1ZpKbQbOxNUYe2ZhH74KlDCRgC7Y0q6eanSleta6IIGx71c5Df3oj39fqraFwuC9
-	 Uc0xMUBp0PT2FxsqPBRbAqHA69C7jvcITDN/ZbtvupJVi/iazXuZtVom7Kt3GQh6M6A==
+	bh=qcZuc8P0vO9G8bdX54uC63Vhg5hNv9OZ8rslleRqqI4=;
+	b=g0MxBcoS6VcMq8idO8n5T6XfRV4E4/sKky1MAw//hbAp/b5ppZX6WavKkhdQyEIHJNy9
+	 PFD4WNv3tfdi5X7ilxIVHdR1AfpAmbcvrIhnXnGD3S263Osu4vB+Hc/UrtChlNKTDA1w8
+	 /G7mMW2eeLTVXfhZlLAOEYYBXy/yoUSh3pwh7+hHD/2w3OTvpGtAjqKFwwOlm04JIo7Oi
+	 VR1uPVKZX2qYeZX+freYrbjFCRI7aXiHlAwCGZrBgyIpgbDMDd8oUya5BLXBa4srD9R9r
+	 Y1v41HVrieWBOkfEjslwHJoNsK4Dc1PpgwZPy4KzRxdRIwajb1quwrwulxI67LEsBJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yG94XJkL;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zP7Gg0Iq;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5885E606A32F
-	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 11:11:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5885E606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 095E5606A682
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 11:13:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 095E5606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yG94XJkL
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd84544573so14054815e9.0
-        for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 03:11:13 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zP7Gg0Iq
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so5345665e9.1
+        for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 03:13:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797592272; x=1798197072; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797592409; x=1798197209; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:content-language
          :from:references:cc:to:subject:user-agent:mime-version:date
          :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ASn+wdvEBw0i1eAMi1ChHNkgNVWWsCYUVtP0DT1P7NQ=;
-        b=yG94XJkLPPnL9NjYqK4NLPxYrejlgq1LGXU5iQNvouk86hZ+u8judnZtpW6oDwNrTl
-         Qdwr2S8dz0QU4GJ3SKE57jfseoA18PvQ6u9lwTIkQAbJ2BKpcoeo2J35mtCxgoBwEg8C
-         nfuvh53q/m/AvV0iuvB6Jw2jdyRcTZhhdjL31otm58qU6nGQtw4pFUfIciTG4Ujy1vPc
-         QvdwgQ9lUhXXft+AaA/ulkGkb2179mZH1UnIyj5/9FR9UDn2056kL4Kr/p7rOJ/jft6f
-         0io0KbSCZ4VKFWxA+q3lwmvuKrDgxTcagbDqCZdE9lFA2do7OAbephNxL23slMEE+a0k
-         pAvg==
+        bh=qcZuc8P0vO9G8bdX54uC63Vhg5hNv9OZ8rslleRqqI4=;
+        b=zP7Gg0Iqs4AWWsXvIRL3+0/sPbEvn8IMp2vs4N2cxpKejUlZdoQlqYXHuef224PwqW
+         WM3t1kpd8We+TOH6dChStELXG0E67znnSJuokLjnhF42ESm5pc8d9+Sjk848ZOlJvcQ+
+         S2MuwURqh+3HQBpIPvgLRAm7kso+YNorxsbyq+90Is96KG1543YUDf+MJk4UHI2RtaWz
+         NU3akykDPf7DiR74CexzPUM0Eiqc+tPKwR43rEynO17iNamJyhSCENgeOX4KpUI6OKKd
+         BctGPfXFcSYpT4lCEebqBoJE+wfv4FjftJiIM0dyGctX/vBI5OR+M0tabyNv4UXD/JAx
+         RsIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797592272; x=1798197072;
+        d=1e100.net; s=20260707; t=1797592409; x=1798197209;
         h=content-transfer-encoding:content-type:in-reply-to:content-language
          :from:references:cc:to:subject:user-agent:mime-version:date
          :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ASn+wdvEBw0i1eAMi1ChHNkgNVWWsCYUVtP0DT1P7NQ=;
-        b=G//HlZH2qnWc+Y+EbJwfZCA+bqPrN9lsmEKVX2tV8xb1OVajViEGybfbMKbs1QmYBz
-         UyTTG+4E7qAz663GY83WPA0FVPRKE8L3gzq6l+s/UMl578ihv3LFbxeUYs8rEX/xuQXo
-         pVz64wwvgEMcKE2acoiQnZebkzr1ONuzF9GOFCSBTmHYn0GwCNi7imrFAtWN80WM9uwa
-         u9vCHXxJ4e+EyTatSjA+wntTrb9rcFDQJNSUSyw+Bam5Vj59tnZ0CQiT7WHXsTCdvv1r
-         8F2bMldtXdelwsdAW4rQwLkoLM9D/JvVKM+cGBKL0e9VEj6Vgvl3flLQLF4GlN0DqkzL
-         0SjQ==
-X-Gm-Message-State: AB4q+uFOko04Kg+E2j3CfDbHAOyQwAqubpETVfM4YF6RBnaQqzO4FQCf
-	GpCeTjd8ZynlKUBzdGr8w7cRyeqtUSFv+i1w4Ag2nGVpaLCPmv4tVownOepIa9yNm08=
-X-Gm-Gg: AZFdTZd+dL8o3TKzRyNSwpGc5jyIgVbjeUXvbhGk0Y15a/fRkuivL4bNmH4Blu93sGU
-	CSDToEghzHA3AL9drx+gCwE6+JB7Jc42apdNgr/ss0Ya4FsYw85x0zJO8t9Pazlk6i7FwcrG/+4
-	VxFNlz6c4USmAo7kTPkaMFUDOioR6bZUlgpMNZfdc+dv7s2t07CGfvRsDzGBJCxLQWMxjEicnsk
-	RTDRNV5XijQFMCkVeNDEOmBvPSkvU9ASYQiJQRkCrRcXcT3PZ+6xPJUhbiuKFLPpFHhThS7mu8t
-	f9Vm+XmIHJdRCJimRt87wvoR/fQJTSV1B8iGf1I+1jwF9drYJD4x8QLHpXaDiL0dbJ7B7eC0slC
-	3F/3Df+nlu0sC1Wb0ngxEpeL5p9T8kENkhW03i4LfRnEVw/CbO3Ed/haZfpj1ANGFBP2LwK+IxT
-	7MrNJPScztSaajab+d6H7GtM4axHKWUkwBNsYZvDLT+aKmMtfyOC9Kgro1z03tF912awhrhTeNE
-	7xB4qfR5mKGT4SE6PVH+2BPydUv5bpVJOoiHhCSMoCEuQwKkKCmKCQECYepYZAl2QrihRcaNmKY
-	S4dnZgY/b1DTnufgy6r20usaG4M9Duwj7aD8T6Xym6Qqv98UUp088bVIs/c9BA==
-X-Received: by 2002:a05:600c:a46:b0:4bc:39e5:cdd1 with SMTP id 5b1f17b1804b1-4bd9e0ad8bbmr84073835e9.5.1797592271518;
-        Fri, 18 Dec 2026 03:11:11 -0800 (PST)
+        bh=qcZuc8P0vO9G8bdX54uC63Vhg5hNv9OZ8rslleRqqI4=;
+        b=XQw3bnyQlmK0sgS7pO23Jeu1RChVb22esXX0NnbVCB9qHT0usYI5R9jtqeVobLoS+2
+         0rzHcrBtKG/v6TPBlji84EBgXkIFgoBrq0G6cgin6brlIyl4yV5VZbWDU1ADeThjF8hd
+         EW/sulcUodKNCQ7frNNzsLe/v0WYNd1c6SoPnsw41Mhwl7bSm0txHBdETxSRWWqr3/We
+         wCn9jkl01ZQMLrYJidbtP7KVa5KoDEIcSFRyKL/AfYg3oIQaH7EUri42RTTLQIH1XnTk
+         c24lSoZ9F4LBl4g2DREB9oQFpxzGeo21/QkQ/MJFhxx8GzJKtEFR52qwDZxiDi7yVsA8
+         gfrA==
+X-Gm-Message-State: AB4q+uGnk9f2f0Veeappaz7v7sBnKgMbJ72rGPhnfBTJ6qPgWktzLDVN
+	LpWXs1RGZBu44zR8AbyJ4KVoH7eOszdBmwUkBS16vK4mqeWxdyqziUjtVF/goRxLDP8=
+X-Gm-Gg: AZFdTZc2RviW5n5X/fKIv729qgGnetom6Y+QmDtrPhxMM7hkTtcNtHGGEriDlHx9VGH
+	L2KGhD+urkSKBEhUfph1FiMatlb6Kp+lFA6gMyH4JXm/MsN+narftcv4mAzydfE+ql/4pqcQX4I
+	iYd1+c/xOiiNNG2TTiNA9GgHLIaQdtP/FRB0gdTn37dhjHrn80FnjinMHfV5zhOZhB6PWoxGaPR
+	z7U13/35QANoxlVfhJP8Iwp1wkaPo2F+7KQ1QYua+Eot40dPGyTrgOzO/Ymb6wGvBVusu1CZ+I7
+	v7caFh+dWamCqlBrCSlVaDpqqpjxtGawaQpWcQgTAarIjmm/gNwoZaEF4tJRuGK9bo4pOPKH/xf
+	73GNXg7jLVnqyO21azXhxuDfi5VTARdWAozbqDf2JRKciPEur4lpmMbR8Z0rv1SPCp4dIJ3xlXU
+	0Qu8rIsybFvHUaOo6De8TsZuPk0x9i4QI81oJfG77s+3ucUMsaQV7gBjyaOCv/ji3lPrIN17Of9
+	W76Bq4CFtSQpogv3F6PYGagAYpOZGUVgKNx+axwq9W3uVCEWIa78/RtnR7an9zdxWDoe4drsCdb
+	oATJuMbcvAtTUPqJ1UCEofk0KHSptm6/nX52UgyXCbCSAvtaUMK8tX/FkBsYwg==
+X-Received: by 2002:a05:600c:4c17:b0:4bd:8d60:42e0 with SMTP id 5b1f17b1804b1-4bd9900e904mr86327365e9.11.1797592409268;
+        Fri, 18 Dec 2026 03:13:29 -0800 (PST)
 Received: from [192.168.0.167] ([109.79.27.44])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb38a70583sm14897079f8f.15.2026.12.18.03.11.09
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb41f07ccdsm14210228f8f.3.2026.12.18.03.13.28
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 03:11:09 -0800 (PST)
-Message-ID: <7459fb78-5e65-4316-bc62-2d327763190e@linaro.org>
-Date: Fri, 18 Dec 2026 11:11:08 +0000
+        Fri, 18 Dec 2026 03:13:28 -0800 (PST)
+Message-ID: <b2e9692e-2849-448f-b977-edb6b26e772e@linaro.org>
+Date: Fri, 18 Dec 2026 11:13:27 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -90,8 +90,8 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] media: qcom: camss: vfe: Fix out-of-bounds line
- lookup in buf_done
+Subject: Re: [PATCH 2/2] media: qcom: camss: vfe-17x: Fix out-of-bounds line
+ lookup in wm_done
 To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
  Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
  Loic Poulain <loic.poulain@oss.qualcomm.com>,
@@ -102,51 +102,24 @@ To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
 Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
  Mauro Carvalho Chehab <mchehab+huawei@kernel.org>, stable@vger.kernel.org
 References: <20261218-vfe-fix-v1-0-fc08a3869f4c@oss.qualcomm.com>
- <20261218-vfe-fix-v1-1-fc08a3869f4c@oss.qualcomm.com>
+ <20261218-vfe-fix-v1-2-fc08a3869f4c@oss.qualcomm.com>
 From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
 Content-Language: en-GB
-In-Reply-To: <20261218-vfe-fix-v1-1-fc08a3869f4c@oss.qualcomm.com>
+In-Reply-To: <20261218-vfe-fix-v1-2-fc08a3869f4c@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 18/12/2026 09:14, Wenmeng Liu wrote:
-> Hit the following crash during stream-off:
-> 
-> Call trace:
->   vfe_buf_done+0x238/0x270 [qcom_camss] (P)
->   camss_buf_done+0x48/0x60 [qcom_camss]
->   csid_isr+0x230/0x4e8 [qcom_camss]
->   __handle_irq_event_percpu+0x68/0x2a0
->   handle_irq_event+0x4c/0xc0
->   handle_fasteoi_irq+0xfc/0x1a8
->   handle_irq_desc+0x3c/0x68
->   generic_handle_domain_irq+0x24/0x40
->   gic_handle_irq+0x54/0x140
->   call_on_irq_stack+0x30/0x48
->   do_interrupt_handler+0x88/0x98
->   el1_interrupt+0x38/0x60
->   el1h_64_irq_handler+0x18/0x30
->   el1h_64_irq+0x70/0x78
->   cpuidle_enter_state+0x294/0x518 (P)
->   cpuidle_enter+0x3c/0x60
->   do_idle+0x158/0x2c0
->   cpu_startup_entry+0x3c/0x50
->   rest_init+0xf0/0x100
->   start_kernel+0x7c4/0x7d0
->   __primary_switched+0x88/0x98
-> 
-> vfe_buf_done() reads wm_output_map[wm] into "line" before taking
-> vfe->output_lock, while vfe_put_output() clears wm_output_map[wm] to
-> VFE_LINE_NONE under that lock on stream-off. The two aren't actually
-> synchronized on this field, so a buf_done IRQ racing a stream-off can
-> see -1 and index vfe->line[-1].
+> vfe_isr_wm_done() has the same bug as vfe_buf_done(): it reads
+> wm_output_map[wm] into "line" before taking vfe->output_lock, while
+> vfe_put_output() clears that field to VFE_LINE_NONE under the lock on
+> stream-off. A wm_done IRQ racing a stream-off can therefore see -1 and
+> index vfe->line[-1].
 > 
 > Move the lookup below the existing VFE_LINE_NONE check, under the lock.
 > 
-> Fixes: 10693fed125d ("media: qcom: camss: vfe: Move common code into vfe core")
+> Fixes: 7319cdf189bb ("media: camss: Add support for VFE hardware version Titan 170")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
 > ---
-Good work.
-
 Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
