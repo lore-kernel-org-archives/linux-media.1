@@ -1,82 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626470;
-	b=mN1qf+haIO0jRuxzopClW6fsMrqvgc/2cNWdq0qNgesCUh22yecf1dKo4AWsTjXWpbBS
-	 8Kkx9bqJUQFhY5y1dJEPWoTLr44FHL3ZaVnqFfk0HDhJK+6vmVsbhF49z0ioJ9O1MdRL6
-	 XVM1ShREKVqpialqum6wK85pCTNFqLOnYbzZwqIl0nYU+nPvMhu8b3kGnZn8MtGhBAhP+
-	 cxm4PgyYGARUdP36P80pvnkD9joDatMjcYf+ot6TQ5/NQOMpKZY5rIMYLQztSLhUmhn5J
-	 A9rO9a6gcX1en/BUIkw8dmrK01jGJ0BLYoV0OgFcUg6fq5/dTD+YyUlpG/P9W6HX7Lg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626470;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=qN/BavKo2Yewfr1sihFuTBbk+VeG6DVILoqtIegw5L8=;
-	b=I6HDc2oIfp6WAocQkWNWJanv/wkKQ4tNCiXXBNbt7jDy5lRD8ACz2+5n56HbpscSOw3h
-	 hbcqIwp2F5TTMX9FcYVCVJHeJXrEIYVarL3oOFWmmiTY6i3XqYC2t+uyu/ELZ12bzW/da
-	 sgdryTLcAx4gUmhFc9QaLlF5JuWtZ0okUXrlUr+7QCeCkFJbsnYmqvSfoQUNoD4ob/Vfy
-	 LFLPXSp5FdF+QLt+S1R9HKX1f/9XY4uBVcvtQQTVlNqLxO0wvSnRBR+DP/rKufnKaRu8t
-	 /6XH5flMpooby9bVLpEN9OQUjLZP8RaBb0gI+5nnFMnb2WiR9GYBPSWLlmCNdE6Pejw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SNPMaZG4;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797629420;
+	b=pBdCiCNV9h14CfoOEkdIF91WJbGZxfGSlffpIHWZYoJ04cjL3QQqzYllX6Z/SluFwCft
+	 wHwRA9lM1spGAU2pouWQWJG2qDeC8+09kM+69p3/glqZKfWBztaJuCuBtbEdnokBKsS9F
+	 M07Fsm7ZNL6DQsRyJ409OxjkFN6BL7IWh/58VM3RwiOwAkdX9De93C8PXUEWRO2QraXVV
+	 1mkHI0V+fqbEYMKzX0nTRD7Wfl1RPXnkX6ndp1oJNmShDHqXPdf4jO9IxBA5MzUYjceL6
+	 tdbh7MLf2TSh9WUXyFmTk69cmKgawXPWxJ+DeH3o9UFdCfH11DUlCG9XDUm/EbebV5A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797629420;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=uGBLXLUGXa62svarPIHCQdp3C595d1OKN7RsoFaALGQ=;
+	b=lBjNrbBtdrZcIDYfiyosmgdWsRFrCwiv3ogPwOM8WLRvfly8urj8OfBgbYOw9nEqeGJ1
+	 nyR9MLpn5Bl8AFl3OpFnPIp6LRS9mTsrEuir8BcijVwnw6/kz8/DTBauPrUikL6UNGITh
+	 0aezUZRCqnOrWjB625TJbBlb81yYPHmo0IeMlmiYskj64Z/pxBCNOaVDu+pabNmZOO3Uq
+	 ZEdL+aiVpEG1UDDO16r1ZPUk7QZiht7QlPXEVKFHh677nllZcE40Gnwd2e4zwkkocQw0o
+	 m5Bzjvp3CCsS1Xggl4tplriX0pl5tvacSnwg3tL+yVDT/KPI0708j2N3F/iW3EXkuhg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iUqljprM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
+Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E46ED606A334;
-	Fri, 18 Dec 2026 20:41:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E46ED606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C9F1606A331
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 21:30:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C9F1606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SNPMaZG4
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iUqljprM
+Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-680ce67bfaaso1011557d50.3
+        for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 13:30:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797629418; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AKJC+3Onp79VrAQCzj86zY7Cml88whtdvHWWSvB+wj85MsoiaOoEeLM8V7YCxfQy6U
+         WTl1hU6Sd6Jk8D0obBzu5f2T4fI79op4cWDHqMEFFQfP2uROGvTS8zBLT2di4P0O+lp0
+         3dc1y5uEwXlwhnmoSGwqEQ8O1fhA0yHqX6A/rUIVqvRc/3aEuO58DsLCdlHd2J1tSWYD
+         7bjNESNO136V38b4KKbB7ZM2ewpLS6Cdw1Is4NBs8DX/69PtnU/GbtIM5ww6tITrR7VO
+         yjvssRpLWOILeQLNQCXoLIE2+aom+ZVX2oOzaTWpsstqfDxEp5SoSPUnIhwg+9s3ikzh
+         WNKA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=uGBLXLUGXa62svarPIHCQdp3C595d1OKN7RsoFaALGQ=;
+        fh=DSNPxKmf41atiMhD4/L5hwVDtEghMRz+hoksGQX95XE=;
+        b=iQNKnk2IhxBcMbxvVc+fpHxi88Cy0MzSLeP/AIcMGWIMSvHaGHVPh2LVPYOhmDu2gP
+         RoKTtCoOD6o4YWE/3FYWreZm/oM0gLER/sZmWAx1LWSA45ifocDqnCAFc+IHEayoPze7
+         M//0zHFCKkMzEhFMmfkem3Dzg3XqP9McPTVjzKLYh5SCA0Xd7PmFLrQobamOTJORQ7o0
+         1WJ2IMXcnETDG46YIGCa6gfX30wsfp0YrwEiDBS2r3H6WOPH8GrkBoGBS3lodld1GeUC
+         2ZzZ0eSzwCEYGHOqBRKKEFZnSTFojZBeXPOaqbyZyx+C+4do8CtrIndwp8uujDPAXKMj
+         sqCA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797626469; x=1829162469;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=qN/BavKo2Yewfr1sihFuTBbk+VeG6DVILoqtIegw5L8=;
-  b=SNPMaZG4RnMxMxTUnEEtuSgEB83KTPV9CKDXThyXF3Q46lyUo8aZ1hXz
-   bOof0smw9f8cTIwUr22Fg2looOnAN5piA9aH4vr0RKvUbocVqcgrFPkV7
-   Ps2vocscsedcuOTXlXijKEkkXbfhqCSl/NcZUeolUklmdYXSeFaXr+ofL
-   MMpSLN0bv51W7MmVf4aOQjwHkBNT5h7o33qIIDhozJY4NiUw23zoW+66z
-   uH6oMEfABUiieKRsQ2jXdsku+RjcLausBLx0iONDbwz4H2qYFiAOWx7Kw
-   ywXUevi6j5TVjzF3YFfeovMBNyfDYi1i820SxO+VQWn0g9LTk7eouA1u4
-   A==;
-X-CSE-ConnectionGUID: KfQxDhEhSTK/poDmObvU9g==
-X-CSE-MsgGUID: zmlLc/9wQGuEZZ6FaSuwkw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6737797"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6737797"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 12:41:09 -0800
-X-CSE-ConnectionGUID: YiqCSnm8TwCcoVOEHFwI2g==
-X-CSE-MsgGUID: U5YXgMIBSrKOkP6woyVjZA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18606500"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa006.fm.intel.com with ESMTP; 18 Dec 2026 12:41:07 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xeelE-000000004hJ-1uDQ;
-	Fri, 18 Dec 2026 20:41:04 +0000
-Date: Fri, 18 Dec 2026 21:40:51 +0100
-From: kernel test robot <lkp@intel.com>
-To: Jialin Yang via B4 Relay <devnull+zeshimengxin71453.gmail.com@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Arec Kao <arec.kao@intel.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-kernel@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, linux-media@vger.kernel.org,
-	Jialin Yang <zeshimengxin71453@gmail.com>
-Subject: Re: [PATCH v2 2/2] media: i2c: ov8856: implement get_selection pad op
-Message-ID: <20261218213519.7lBgOLkb-lkp@intel.com>
-References: <20261218-ov13b10-ov8856-get-selection-v2-2-c137ffb247a5@gmail.com>
+        d=gmail.com; s=20260707; t=1797629418; x=1798234218; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uGBLXLUGXa62svarPIHCQdp3C595d1OKN7RsoFaALGQ=;
+        b=iUqljprMHNFENBFjJV5VytId7RTpJtwkyLKLGpr0kwsHu1+sebkEVNVdiy9/gMo9g7
+         eWoXqP5QjFcO+1KMFiN9cxHiH1Er10sZnlN/x6Bg6mCzsDPt0LMrEHM9oK8Kwv4te9HK
+         PbY+Rf2nYiBZCEVb8wQuOUzfvoHedBG+/KXMwILUC+b9saeV8aVI00hApiWGBvf8BWmU
+         c6I84oWgHYb8WUc2JNPcJ+3cyM4wpRDGXuFPRdXbPy4ZcLh16TB7ouBi/isi1s/jr3+V
+         vRigisDNFNR9P3uVhUV8tnIzKP8+UZMg1ZjX/+Lxop0aEb2/wvO0F56mDsxNtQO8vX73
+         MuWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797629418; x=1798234218;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uGBLXLUGXa62svarPIHCQdp3C595d1OKN7RsoFaALGQ=;
+        b=1UtrAHahKOWxjAbscKSUb6Hkh8EnERQPANm9wayUUJO55djWljK6ze1uBtjTXdWmsV
+         mozE9W+95nMXg4QwPp630Tg71k0HDOa8ORbkb8KaWReXk0xd4jBEcQ0IsioPFmZVfeuQ
+         pvY8E58EV7tf0svgqJcxP2wrnB/zylD4t48FFhbF2/2+pQvONYHzcc61SEXY2k/5EDLr
+         Q1FP/ogVi3MYU6Pr7PEmXCCqgvjZo786TCHlxszWQ7vxQycMD1UZevVoTMaNE/oba7ex
+         GeCV8E8RGz+4AWMrL11dtaZ/LxPLZaZmUpzJ7olT+R7tZ+YI9PPQAIzSq0MejLXnPz43
+         zxcw==
+X-Forwarded-Encrypted: i=1; AL+hErEEEfPbocsJEROR1FUo8N3asc3ABYbhU0YHBChL7L+e1e+mtuU0c2mc+bYgfTP3fpealjKTtbfyVV2WKQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH+QLpvhUsDK9UXlpjykcbeUaMwXATTqy5ZpZqxrkmfPw1fzAhN
+	+5yO2nZBYACIaCAA7nY1jfT33Rx20wFiSy8e4uTzrFtQPoXTMcMSIeDEZaUGty6i4RJJgsiiVHu
+	1OjnXgV2izrkJexcAOFY27zszAKSSjHM=
+X-Gm-Gg: AZFdTZd3yYWQ0Kzbvbna4cfPmahZfMvQZY+V9lVRmpmvVccC37a2yixhQVkHBUTSHJN
+	WsRXfF1zdbBePv5gDc+tyFzBeHxbOK/IA/2lCvj6NqBXCqhvwHBTS1aerwFgARH5YUPqKjz6c4G
+	XO5uNSeDD64FUy6TouRNtkoAGW/TG9xAqGrPKC4rZuHROL86QxUaFgRVUCZk8vsNcVSHWYjd5z/
+	rejOb4FVjsCrfExyyAzxb8QkAqggkAk8JerJ87WNJIEApDoSLurNDNuaLxrhEPxZX8a4fbkkJQX
+	9cox0X8NIYele6x8D+w31+C4jdXL7EyN8bDjJN3r/4UZGf9Bu3rIrYgrXi4Akh5fIzI+GObh2We
+	W1nl/mJ5cj+QHHoH+pjO3CQhrKe3LqssG99d8K4q9yDTHnYDVOsjRprt3UyVv7ZPgiPhSn8i61M
+	7qG40Wu6eKI1OdxNLjXlBs3TjnxS+bWiarLrqHr6rdm+j41smcvk6jjom7dLDelgRhuqWE5LXUQ
+	Sn1nl4y4a/sUpwQjvJtIQws1pyJTG4hE7fqeuPhCGaSFkagIjkEOonKlJOGrrCfbJsgiR5i1Rle
+	geBhJas=
+X-Received: by 2002:a05:690e:118b:b0:67c:3484:f8e6 with SMTP id
+ 956f58d0204a3-680bd5c153bmr2887986d50.38.1797629417532; Fri, 18 Dec 2026
+ 13:30:17 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -86,50 +107,39 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-ov13b10-ov8856-get-selection-v2-2-c137ffb247a5@gmail.com>
+References: <20261218164814.3544462-1-sashal@kernel.org>
+In-Reply-To: <20261218164814.3544462-1-sashal@kernel.org>
+From: Andy Shevchenko <andy.shevchenko@gmail.com>
+Date: Fri, 18 Dec 2026 23:29:41 +0200
+X-Gm-Features: Aa3M54q_e7Hp08Em_XySQi_p3oEiVvbDrgFe5l2QcDqDxWWKYeaBUpYvNxNLUvg
+Message-ID: <CAHp75VcNykwi4vycfyuX=kg5tBbuUB7C3gXXZ=_AqMtfYsByEg@mail.gmail.com>
+Subject: Re: [PATCH] media: atomisp: Fix deadlock in mmu_map() error paths
+To: Sasha Levin <sashal@kernel.org>
+Cc: Hans de Goede <hansg@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Sakari Ailus <sakari.ailus@linux.intel.com>, Andy Shevchenko <andy@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-media@vger.kernel.org, 
+	linux-staging@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Jialin,
+On Fri, Dec 18, 2026 at 6:48=E2=80=AFPM Sasha Levin <sashal@kernel.org> wro=
+te:
+>
+> mmu_map() holds pt_mutex while mmu_l1_map() and mmu_l2_map() fill in
+> the page tables. Their error paths call free_mmu_map(), which calls
+> mmu_unmap(), and mmu_unmap() takes pt_mutex again. So when
+> alloc_page_table() fails for a new L2 table, the task blocks on its own
+> mutex and lockdep reports recursive locking.
+>
+> Make free_mmu_map() call mmu_l1_unmap() directly, since pt_mutex is
+> already held. As that rollback now runs, make it undo only what was
+> mapped: return early on an empty range, which mmu_l1_unmap() would still
+> act on, and have mmu_l1_map() unmap only up to the start of the failed
+> L2 range, as mmu_l2_map() already undid its own part.
 
-kernel test robot noticed the following build errors:
+Thank you for the fix!
+Reviewed-by: Andy Shevchenko <andy@kernel.org>
 
-[auto build test ERROR on fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Jialin-Yang-via-B4-Relay/media-i2c-ov13b10-implement-get_selection-pad-op/20261218-182121
-base:   fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
-patch link:    https://lore.kernel.org/r/20261218-ov13b10-ov8856-get-selection-v2-2-c137ffb247a5%40gmail.com
-patch subject: [PATCH v2 2/2] media: i2c: ov8856: implement get_selection pad op
-config: mips-randconfig-2200-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218213519.7lBgOLkb-lkp@intel.com/config)
-compiler: clang version 21.1.6 (https://github.com/llvm/llvm-project a832a5222e489298337fbb5876f8dcaf072c5cca)
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218213519.7lBgOLkb-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218213519.7lBgOLkb-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> drivers/media/i2c/ov8856.c:2333:19: error: incompatible function pointer types initializing 'int (*)(struct v4l2_subdev *, const struct v4l2_subdev_client_info *, struct v4l2_subdev_state *, struct v4l2_subdev_selection *)' with an expression of type 'int (struct v4l2_subdev *, struct v4l2_subdev_state *, struct v4l2_subdev_selection *)' [-Wincompatible-function-pointer-types]
-    2333 |         .get_selection = ov8856_get_selection,
-         |                          ^~~~~~~~~~~~~~~~~~~~
-   1 error generated.
-
-
-vim +2333 drivers/media/i2c/ov8856.c
-
-  2329	
-  2330	static const struct v4l2_subdev_pad_ops ov8856_pad_ops = {
-  2331		.set_fmt = ov8856_set_format,
-  2332		.get_fmt = ov8856_get_format,
-> 2333		.get_selection = ov8856_get_selection,
-  2334		.enum_mbus_code = ov8856_enum_mbus_code,
-  2335		.enum_frame_size = ov8856_enum_frame_size,
-  2336	};
-  2337	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+--=20
+With Best Regards,
+Andy Shevchenko
