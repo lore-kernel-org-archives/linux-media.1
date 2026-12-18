@@ -1,126 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582962;
-	b=Qt/KFE5shBzVvXi0fM3vJWnLj/8kIeVvAEezO+MjJLkiJZqMkaIsAiu+Ej1Io2A38RUA
-	 vjy+66g1sVZvmkiPnQvjU2ONYNNcN2An6QtPsLNC1yjM2CqWIIXJpGy1Q8ob1YMU5x3fV
-	 ehoe3Hox2oQrqPQw2xW8E3FhFoZs5ptTjAt68f3/RU2zyJpEhfAGps2HgUIS5T6O2WrC8
-	 +F0q2A/cSHn8yEPoIa8pyHqY/pv6/dCgJwj006kzgouxQ8EHemtfukfSrn+qLgUAEQ4pL
-	 WuIQ7zsnl/gW2JFeIxNiesgmm4VFyR7n84UujutpS52rFbuj75g4xSRoOsu+UjB30vw==
+	t=1797583359;
+	b=OnkVUoS46avgY6SPUHNmk9fPqbKI9ipM9js0BGGmc6T/PEEUY2rGYaff4mJz7HlDxViJ
+	 trCS0jlCKSPRQgPJWGey23wZGb/4BNeHggJaHirhfY3sCt90gK1V1YMALs3c43qJ1aoj1
+	 iVWfkhudQMoUKs/GaoHNzIkjl1TrOEaBOfsusRWncc22i+y0Y1D/gRLYSknnIPPCssqWg
+	 wxB/0cXqQmoVjAKZfH/RefXzbFHdHEWlSTzb26yLbxwolOLDhXCC4J0Lny4RId5Z5x0T9
+	 ARUvaZNJehKIiPZu4NEtIGR+8H4ka+FoTthEnY7l0vDFJGJy7/dX5IMJ6Ev+OaDFzBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582962;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797583359;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=RRM1myuywPwKpOKX2rUe3yx9CucMAQFyATTdtfWvHSs=;
-	b=KveGLUgJyrS+YtGOlN3qKY3rXd/jqctNYLodH5ibejXSYsrqannsB+b0ViwAX19Ae0XI
-	 BlpZ5tm4wp9v2KtP5cf5DbjnhxU6PatOint8Y9ktXDVJNSfHaGohd+hHJIAiZWmCGS725
-	 sAbCmRGlmd95bro/xpgcsfdOY/nKiGAKu3J265LRbZmcWj/wPYXcZfaXhB9SAqtrrf3oe
-	 33klDdtOeSSLYLZQHli5CNn+tDElkmFFQEhwoDiuhdnJmAimx6cCJo/B0Ncr0mnQN61sh
-	 Wfn4njsVPIPCDkoQDWbvW8NzD/b07m1RKI6Si/fJLWdA7pWuxhel9M7IVE+CsCohP5A==
+	bh=tDYxnRG1qPKqN4dY+jU4aTS5HqJs8t1rtPk25YOKXt4=;
+	b=jvDQH9VcZtgNxQ/8R+hikVjsO8Vr+Uksq27hxQ0zKEmKV9FSyX6J5Rjx014dIdFi9U1j
+	 6bJAla5N6wwDCJXNzb5mfZWFZ4YQ+bp+Gi/4/SeBbz0QNyxiYT69e6DoMqdrlYmL/WjUn
+	 EXN4kyZRgt3Q+DkFkZ/z/pCvheXjste5y2T/wwH5GUoScrOmeiTUEOL7s9ZtDJn91JsJk
+	 niWyOfg4q/GruD/QscYTVB4MUKs0rOIHDi0maWEh/SqxOeX4KhzCE0kYZZTGx4SRHgxG9
+	 kl1tp2e0ViKtwC3LxRxqraaEMBDY2INwECkQcMIdQtI0ea43o3Fnz6RoCWhPcTUaYig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ragnatech.se;
-	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=ELHdTKnC;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qgovbKNo;
-	arc=none smtp.remote-ip=103.168.172.149
-Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=i150nS2D;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB9C6606A33D
-	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 08:36:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB9C6606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5051E606A32D;
+	Fri, 18 Dec 2026 08:42:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5051E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=ELHdTKnC;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qgovbKNo
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfout.phl.internal (Postfix) with ESMTP id 3D118EC0281
-	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 03:36:01 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-09.internal (MEProxy); Fri, 18 Dec 2026 03:36:01 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797582961;
-	 x=1797669361; bh=RRM1myuywPwKpOKX2rUe3yx9CucMAQFyATTdtfWvHSs=; b=
-	ELHdTKnCFg2hqYgodrmsZH/afR7xZQoVJuyjnzgzgqXZ2NTNZjHy1kJp9rsTEvt6
-	nr4Dr+ewD+T/INItJL2EPDLoemOeW+txNshIntmal31jTXYtplDefpyOZLNrQKXP
-	UwO/qnZI7CkLOYoL5mQEa7OzTmPASHB+Iu3TTV7Exsl1X8agaWig2c1I6YwwjPKW
-	yusF9Gx/OcXgGAiV9aZLMbH/y89D+Mky/2gAcQpDo/ObaisM/OucM3kuuRB08GQv
-	LXitsvYVZyGF76ig+peB8Azcnu7+69wgIK1Iktd6QaiBgDrHzYmt7CqIUpVIQhmT
-	WnPZeLhlYZ0ttxMKuQ98wg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797582961; x=
-	1797669361; bh=RRM1myuywPwKpOKX2rUe3yx9CucMAQFyATTdtfWvHSs=; b=q
-	govbKNozfWr+hcac+VlTb29+OTLe49DcPpHan8x1qoT91tkbXAKipLaOwppf46GP
-	/TviXfYMGtnNrgM0Kj95629jkBcf9aZITRnxTYH272zNSr6LCKhFs+G0QYexdlhx
-	FW8UAIDCRnVIrYtzqqm52ST1u/VdMqSM0/RFUaYSWl8BX2/yvJNjTwdSXg4t9dGH
-	4Sziu2DVYrwvJESTVlVMQNXN+ocQvIJVTLXZEWS2CUnSoJHzHsayRGeDY7yABim1
-	bD0RKvQqxgs2qJAlM8C+xN56TA2QetljNgSIXVFawagwRpFsp6bW64GHpxI4WNb3
-	ytEaP8zzrK562j4mkNw6A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797582961; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
-	rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm3:rsa-sha256:L0ePrYqmxcpM8xIHnGRsQDNADban1drtQARueh1rH45qQPK
-	QnaDXgd9OFby4AMk5H5QvFq5qMFq5F2r8dzPNN/T0cvrjf5dnXqPVtso4UPNA9m2
-	OBv8CXczmIz2ChQUArtHUSEzLkhyuzpYvsSwIpRfPAfwc9w1AhD8c85fWH4uJbvo
-	DTrlGIl9wOw4/dk0XzdBBz+TrOh+CClWsuSgJNobz/Wxhm7B5uru0M/u7g/90bSM
-	K5iJ9SWlnuCM1mIjK+HU/0pOfSRGFvmT5NIKkrG1h/JGPp0L1K+KvSzhMsSEomrD
-	n4TlRUUNBrWOA1D04UUAG/ojQzkeGKJIBHx0a+Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:PoSLN6SkOH8ATZ6rID2FMSKLgGcVL7MHuC+dgd1uWuk=:g04L83AAjlZOIL3SL3Ptk3YQLeA659GnR7lojCjskY0=;
-X-ME-Sender: <xms:cfAka_U-2b8aumrsYsrLhGnNEGMAc9ypmO8MeZhOKDCJWAFlFBkxfA>
-    <xme:cfAka6LMn5CtVM3AD-86k5Ta-mONpeA0wFziElNY-DHMhPboIDozcuWLVBfHe9QyN
-    VpzFVXSlKQFXQ1BQ7Ls5pOXsuH-C-CpM_2mzYj8CigszLrEYHyJrpdC>
-X-ME-Received: <xmr:cfAka_CBWc5srxJe4_96guUdUSnEicAR6uAGB3MZ_JZcnuu5GyNGPWAtD5_dEN8elWdMNg5kDzEDubxJkj5QRAKYbn1uFG8>
-X-ME-Proxy-Cause: dmFkZTF+owhYbsGrXBUwjQSGV7lEBd18Ya59UKENpv9wwK96IseE0UNsZ1phzV3X9azeEW
-    A7WNgYW7moCPT2bJKRNvEHLrCxv3/oW1b8z9yvcaCqqB3Vykio6ObRE7Bu+7yMjSGQ3TAT
-    9B+bm7fT2MDDtu5hhdW2HrhAXjhmdFQV3Jl7cPW9R/NewK422Yw7ZBJkOF9u56PrS5Mtlx
-    XnO5vax9wxTv7EzV1SbSAwb0IeUrlx0h8FImisaGbJ149daKNZ+/xNvzrCqrXrxzzATjgv
-    udcNJYKB3UC1c3d2fdEzR1IQa5hd5t6ChI3VKR6f+sBmLYypSG/++XKHLh9ZRLaii3uJHp
-    twGBWwGSJ5axk0y3h8Vjdq+6HYvRKC1FGdrQIAV3+MBkwbhY+hOvrT/DbpAOUuNzbPtxpc
-    6Dd62moVHstd1NGafpba24UJeeLNlttZ3myONZw324dR2k2hrq56vyeAdJWN+qBJm8ioLm
-    VNJtTC/kXoSoqkvHewiTt5Qj1MgmZ0CYDqE3qLMlPhEg9xswI2Ci9I7pj5xTmCAHMhsnny
-    BQQ0Lf2RkOTA0lwwWvSTzuRe4LeCCJTKHfwr+OumaS4CKApexESbg3hHyAzsvSz2GIKMWE
-    748QNwCX2Zv19FQHz+VxsBvcRa03RIiZNg7rPachHqhlqGcMGjSb6Y6t6Nxg
-X-ME-Proxy: <xmx:cfAka6eopj3jTguo2oG7Gk-ResypgP1MDgW5Ab65moFqNOlRDPqt4w>
-    <xmx:cfAka-0I8MgL0iibcGQf9ZzJR3h0Yp3mva6h7peROMSwdD6x1s7_zg>
-    <xmx:cfAkaxhxVgjYhvi9CsFUGDDxHQBasj7XOkEfmnyq4MJIk2QfTrR_Hw>
-    <xmx:cfAka3mzkBGvfJ90SJzcOPEwZDPJMClCBv4Ig2AoPIFFzWwap_6joQ>
-    <xmx:cfAkaxU0ir0n0zCbREWyNL13YT5TDUAmQHYbyRXjlwTL8xA1PaNxvBha>
-Feedback-ID: i80c9496c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 18 Dec 2026 03:36:00 -0500 (EST)
-Date: Fri, 18 Dec 2026 09:35:58 +0100
-From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-To: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>, linux-media@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] media: rcar-isp: Fail buffer preparation if the
- ConfigDMA buffer is full
-Message-ID: <20261218083558.GH1104229@ragnatech.se>
-References: <20261218004914.72493-1-hyeonjunhong330@gmail.com>
- <20261218004914.72493-4-hyeonjunhong330@gmail.com>
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=i150nS2D
+Received: from ideasonboard.com (unknown [IPv6:2001:b07:6462:5de2:520d:d7a3:63ca:99e8])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 7DFFE145C;
+	Fri, 18 Dec 2026 09:39:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797583184;
+	bh=DkoAPHfozvRhIpgtvyYuYCsguDuNJg2vwXQPyVTbg/U=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=i150nS2DjhmSdGXkban6KgXeVPyOLLXmIcSYzblSOu6IbNpUTYsdRGpkyKAWxvOOR
+	 WeBp0N5inUCjxUp68aMNytsIHcKJUYK4bB1psOwgaWr4GRVTKVTEk+Q7KBLyVlptEM
+	 q2SYc/wjjJRfOXHEMOzGY4OXFzjHprOIkV4JaNOE=
+Date: Fri, 18 Dec 2026 09:42:31 +0100
+From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+To: Jai Luthra <jai.luthra@ideasonboard.com>
+Cc: Jacopo Mondi <jacopo.mondi@ideasonboard.com>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, Tomasz Figa <tfiga@chromium.org>, 
+	Marek Szyprowski <m.szyprowski@samsung.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Hans Verkuil <hans@jjverkuil.nl>, Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+	Kieran Bingham <kieran.bingham@ideasonboard.com>, Dave Stevenson <dave.stevenson@raspberrypi.com>, 
+	Naushir Patuck <naush@raspberrypi.com>, Stefan Wahren <wahrenst@gmx.net>, 
+	Paul Elder <paul.elder@ideasonboard.com>, linux-media@vger.kernel.org, 
+	linux-rpi-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v7 4/5] media: platform: broadcom: Add bcm2835-isp driver
+Message-ID: <ayTse8pw5k2a9hL8@zed>
+References: <20261118-b4-vchiq-isp-v7-0-b8c81d193abf@ideasonboard.com>
+ <20261118-b4-vchiq-isp-v7-4-b8c81d193abf@ideasonboard.com>
+ <ax-rbSt2rNoq3bYY@zed>
+ <179753354930.199878.6617830684316040779@freya>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -132,115 +72,594 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261218004914.72493-4-hyeonjunhong330@gmail.com>
+In-Reply-To: <179753354930.199878.6617830684316040779@freya>
 
-Hi Hyeonjun,
+Hi Jai
 
-Thanks for your efforts.
+On Fri, Dec 18, 2026 at 12:22:29AM +0530, Jai Luthra wrote:
+> Hi Jacopo,
+>
+> Quoting Jacopo Mondi (2026-12-14 15:44:50)
+> > Hi Jai, a few more nitpicks while having worked a bit more on the
+> > driver
+> >
+>
+> Thanks for the second-pass of review. I've fixed most of the nits, except
+> some, mostly those that deal with the firmware. Only quoting those below:
+>
 
-On 2026-12-18 09:49:14 +0900, Hyeonjun Hong wrote:
-> risp_conf_dma_prepare() returns -ENOMEM when the ConfigDMA buffer is
-> full, but none of the rppx1 block handlers that call it checks the
-> result of the write callback. rppx1_params() then returns 0, the
-> remaining register writes are dropped without notice and the truncated
-> configuration is queued.
-> 
-> Keep counting the pairs in the writer once the buffer is full, without
-> storing them, and fail risp_io_params_buffer_prepare() with -ENOMEM if
-> the count is above the number of pairs that fit.
-> 
-> As the result of the write callback is not used by any caller, change
-> rppx1_reg_write to return void to make that clear. The rcar-isp writer
-> is its only implementation.
-> 
-> Not tested on hardware. Build tested for arm64 with W=1, and the writer
-> and the prepare path were checked in a userspace model built with
-> AddressSanitizer.
-> 
-> Fixes: 2151350f60d1 ("media: rcar-isp: Add support for ISPCORE")
-> Suggested-by: Niklas Söderlund <niklas.soderlund@ragnatech.se>
-> Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-> ---
->  .../media/platform/renesas/rcar-isp/core-io.c | 19 +++++++++++--------
->  include/media/rppx1.h                         |  2 +-
->  2 files changed, 12 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/media/platform/renesas/rcar-isp/core-io.c b/drivers/media/platform/renesas/rcar-isp/core-io.c
-> index db741d27b844..d5a5790ca1c1 100644
-> --- a/drivers/media/platform/renesas/rcar-isp/core-io.c
-> +++ b/drivers/media/platform/renesas/rcar-isp/core-io.c
-> @@ -503,20 +503,19 @@ struct risp_conf_dma_write_desc {
->  	unsigned int count;
->  };
->  
-> -static int risp_conf_dma_prepare(void *priv, u32 offset, u32 value)
-> +static void risp_conf_dma_prepare(void *priv, u32 offset, u32 value)
->  {
->  	struct risp_conf_dma_write_desc *desc = priv;
->  
-> -	/* Bounds check, the pairs follow the header in the buffer. */
-> -	if (desc->count >= RISP_IO_PARAMS_MAX_PAIRS)
-> -		return -ENOMEM;
-> +	/*
-> +	 * Bounds check, the pairs follow the header in the buffer. Pairs that
-> +	 * do not fit are counted but not stored, the caller checks the count.
-> +	 */
-> +	if (desc->count++ >= RISP_IO_PARAMS_MAX_PAIRS)
+Thanks for addressing my comments
 
-Please don't increment count here, it will become very confusing. Move 
-the count before the if.
+> > On Wed, Nov 18, 2026 at 11:38:17PM +0530, Jai Luthra wrote:
+> > > From: Naushir Patuck <naush@raspberrypi.com>
+> > >
+> > > The BCM2835 ISP is a fixed-function hardware block that performs image
+> > > processing on Bayer, RGB, and YUV frames. It produces two processed
+> > > video outputs at different resolutions and can generate statistics for
+> > > Bayer inputs. The hardware is not accessible directly, so this driver
+> > > programs it through the VCHIQ MMAL interface.
+> > >
+> > > As the topology cannot be represented as a simple V4L2 M2M device, we
+> > > register a media device with 5 video nodes: one output (sink), two
+> > > capture (processed frames), one metadata capture (statistics), and one
+> > > metadata output (config parameters). The VCHIQ firmware supports two
+> > > concurrent users, so instantiate two identical media graphs.
+> > >
+> > > ISP configuration uses the V4L2 extensible parameters framework through
+> > > the dedicated params node, allowing userspace to batch multiple
+> > > parameter blocks (black level, gamma, CCM, lens shading, etc.) in a
+> > > single buffer that is applied on the next frame boundary.
+> > >
+> > > Signed-off-by: Naushir Patuck <naush@raspberrypi.com>
+> > > Co-developed-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
+> > > Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
+> > > Co-developed-by: Jai Luthra <jai.luthra@ideasonboard.com>
+> > > Signed-off-by: Jai Luthra <jai.luthra@ideasonboard.com>
+> > > Tested-by: Paul Elder <paul.elder@ideasonboard.com>
+> > > Reviewed-by: Paul Elder <paul.elder@ideasonboard.com>
+> > > ---
+> > > Changes in v6:
+> > > - Update usage of vc_sm_cma_int_handle() which is now renamed to
+> > >   vc_sm_cma_get_vc_handle()
+> > > Changes in v5:
+> > > - Fix warnings reported by media-ci (coccinelle, smatch etc.)
+> > >   - Use struct_group() around the fields we want to memcpy from UAPI param
+> > >     struct to the anonymous structs inside mmal_parameter_isp_parameters
+> > >   - Don't use complicated pointer arithmetic and instead write
+> > >     mmal_param->_mmal_substruct.update = 1 explicitly
+> > >   - Only check for IS_ERR and not IS_ERR_OR_NULL for output of
+> > >     vb2_core_expbuf_dmabuf()
+> > >   - Check node->id against array bounds
+> > > Changes in v4:
+> > > - Set ISP_NUM_INSTANCES to 1 until we have proper support for
+> > >   multiplexing ISP instances (Laurent)
+> > > - Add a new struct mmal_parameter_isp_parameters {} in mmal-parameters.h
+> > >   to send combined updates the firmware (Dave)
+> > > - Rework bcm2835-isp-params.c to use the above and save expensive
+> > >   messages over IPC boundary (Dave)
+> > > - Test if the firmware supports the single struct, and fail with an
+> > >   error message asking the user to update their firmware if not (Dave)
+> > > - Check for retval of isp_set_param() and print error messages if it
+> > >   fails
+> > > - Various cleanups and suggestions (Paul)
+> > > ---
+> > >  Documentation/admin-guide/media/bcm2835-isp.dot    |   14 +
+> > >  Documentation/admin-guide/media/bcm2835-isp.rst    |   78 +
+> > >  Documentation/admin-guide/media/v4l-drivers.rst    |    1 +
+> > >  .../userspace-api/media/v4l/meta-formats.rst       |    1 +
+> > >  .../media/v4l/metafmt-bcm2835-isp.rst              |  108 ++
+> > >  MAINTAINERS                                        |    9 +
+> > >  drivers/media/platform/broadcom/Kconfig            |    1 +
+> > >  drivers/media/platform/broadcom/Makefile           |    1 +
+> > >  .../media/platform/broadcom/bcm2835-isp/Kconfig    |   15 +
+> > >  .../media/platform/broadcom/bcm2835-isp/Makefile   |    4 +
+> > >  .../broadcom/bcm2835-isp/bcm2835-isp-common.h      |   50 +
+> > >  .../broadcom/bcm2835-isp/bcm2835-isp-fmts.h        |  558 ++++++++
+> > >  .../broadcom/bcm2835-isp/bcm2835-isp-params.c      |  516 +++++++
+> > >  .../broadcom/bcm2835-isp/bcm2835-v4l2-isp.c        | 1494 ++++++++++++++++++++
+> > >  drivers/media/v4l2-core/v4l2-ioctl.c               |    2 +
+> > >  include/linux/raspberrypi/mmal-parameters.h        |  155 +-
+> > >  include/uapi/linux/media/broadcom/bcm2835-isp.h    |  530 +++++++
+> > >  include/uapi/linux/videodev2.h                     |    2 +
+> > >  18 files changed, 3527 insertions(+), 12 deletions(-)
+> > >
+> > > diff --git a/Documentation/admin-guide/media/bcm2835-isp.dot b/Documentation/admin-guide/media/bcm2835-isp.dot
+> > > new file mode 100644
+> > > index 000000000000..cda3defe2d99
+> > > --- /dev/null
+> > > +++ b/Documentation/admin-guide/media/bcm2835-isp.dot
+>
+> ...
+>
+> >
+> > > +V4L2 extensible parameters framework using a dedicated params node.
+> > > +
+> > > +The media topology registered by the driver is represented below:
+> > > +
+> > > +.. _bcm2835-isp-topology:
+> > > +
+> > > +.. kernel-figure:: bcm2835-isp.dot
+> > > +    :alt:   Diagram of the default media pipeline topology
+> > > +    :align: center
+> > > +
+> > > +The media graph registers the following video device nodes:
+> > > +
+> > > +- bcm2835-isp-output0: output device that queues frames to the ISP input.
+> > > +- bcm2835-isp-capture0: capture device for the main processed output.
+> > > +- bcm2835-isp-capture1: capture device for the secondary processed output.
+> > > +- bcm2835-isp-stats2: metadata capture device for ISP statistics.
+> >
+> > why is this 'stats2' ? where are stats0 and stats1 ?
+> >
+> > Same question for output0, there are no other outputs what does the 0
+> > means ?
+> >
+>
+> The numbers are mostly to match with the MMAL instance port numbers, but I
+> agree stats2 is a bit odd. Ah maybe I should directly set node->name and
+> drop node->id altogether.
+>
+> > Also, and this might be just me, yes it's a V4L2 output device, but
+> > naming the node where frames are input to 'output' is not ideal imho.
+> > I would be fine with 'input' here, but I'll let you decide if it's
+> > worth it or not
+> >
+>
+> I see for PiSP we use the input/output terminology for userspace, so I
+> think we can switch it to that here too for consistency.
+>
+> While I am avoiding changes that break userspace between downstream and
+> upstream, but in this case we have already diverged for the node names
+> before. (And unicam is also using different node names)
+>
 
-    /* Increment the number of data pairs in the buffer but ignore the 
-     * write if it would overflow the buffer. The count will be used 
-     * before consuming the buffer to check if it have overflowed.
-     */
+Thanks, aligning to pisp I think it's nice.
 
-    desc->count++;
+> >
+> > > +- bcm2835-isp-params: metadata output device for ISP configuration parameters.
+> > > +
+> > > +bcm2835-isp-output0
+> > > +-------------------
+> > > +
+> > > +Frames to be processed by the ISP are queued to `bcm2835-isp-output0`. Supported
+> > > +input formats include Bayer, RGB, and YUV.
+> > > +
+> > > +bcm2835-isp-capture0, bcm2835-isp-capture1
+> > > +------------------------------------------
+> > > +
+> > > +The two capture devices return processed images in YUV or RGB formats. The
+> > > +secondary output is typically used for a lower-resolution stream.
+> > > +
+> > > +bcm2835-isp-stats2
+> > > +------------------
+> > > +
+> > > +The `bcm2835-isp-stats2` node provides per-frame statistics for Bayer inputs as
+> > > +metadata buffers. The metadata format is described at
+> > > +:ref:`v4l2-meta-fmt-bcm2835-isp-stats`.
+> > > +
+> > > +bcm2835-isp-params
+> > > +------------------
+> > > +
+> > > +The `bcm2835-isp-params` node accepts configuration buffers that define the ISP
+> > > +processing parameters to apply on the next frame boundary. The metadata format
+> > > +is described at :ref:`v4l2-meta-fmt-bcm2835-isp-params`.
+>
+> ...
+>
+> > > +/*
+> > > + * Maximum frame dimension of 16384 pixels.  Even though the ISP runs in tiles,
+> > > + * have a sensible limit so that we do not create an excessive number of tiles
+> > > + * to process.
+> > > + */
+> > > +#define MAX_DIM 16384U
+> >
+> > I would make this explicit _WIDTH and _HEIGHT
+> >
+>
+> Why? I don't see the point given this is anyway arbitrary.
 
-    if (desc->count++ >= RISP_IO_PARAMS_MAX_PAIRS)
-        return;
+Ah, I thought it came directly from the fw interface
 
-> +		return;
->  
->  	(*desc->buf++) = desc->base | offset;
->  	(*desc->buf++) = value;
-> -
-> -	desc->count++;
-> -
-> -	return 0;
->  }
->  
->  static int risp_io_params_buffer_prepare(struct vb2_buffer *vb)
-> @@ -541,6 +540,10 @@ static int risp_io_params_buffer_prepare(struct vb2_buffer *vb)
->  	if (ret)
->  		return ret;
->  
-> +	/* The writer can not fail, check that all pairs fit in the buffer. */
-> +	if (desc.count > RISP_IO_PARAMS_MAX_PAIRS)
-> +		return -ENOMEM;
-> +
->  	/* Fill params header. */
->  	cpu_addr[0] = desc.count;
->  	cpu_addr[1] = 0x0;
-> diff --git a/include/media/rppx1.h b/include/media/rppx1.h
-> index 2e761046db38..0ea4c7e41265 100644
-> --- a/include/media/rppx1.h
-> +++ b/include/media/rppx1.h
-> @@ -27,7 +27,7 @@ int rppx1_stop(struct rppx1 *rpp);
->  
->  bool rppx1_interrupt(struct rppx1 *rpp, u32 *isc);
->  
-> -typedef int (*rppx1_reg_write)(void *priv, u32 offset, u32 value);
-> +typedef void (*rppx1_reg_write)(void *priv, u32 offset, u32 value);
->  int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
->  		 rppx1_reg_write write, void *priv);
->  
-> -- 
-> 2.34.1
-> 
-> 
+> If there were some hardware constraints for width or height specifically it
+> would make more sense.
+>
 
--- 
-Kind Regards,
-Niklas Söderlund
+I see
+
+> > > +/*
+> > > + * Minimum frame dimension of 64 pixels.  Anything lower, and the tiling
+> > > + * algorithm may not be able to cope when applying filter context.
+> > > + */
+> > > +#define MIN_DIM 64U
+> > > +
+> > > +/* Timeout for stop_streaming to allow all buffers to return */
+> > > +#define COMPLETE_TIMEOUT (2 * HZ)
+> >
+> > That's quite a timeout, but if it involves firmware, I won't bother
+> > asking the reasons behind it
+> >
+>
+> Everything involves the firmware, the driver is mostly a V4L2 abstraction
+> layer :-)
+>
+> > > +
+> > > +/* Per-queue, driver-specific private data */
+> > > +struct bcm2835_isp_q_data {
+> >
+> > This really is the node format
+> >
+> > > +	/*
+> > > +	 * These parameters should be treated as gospel, with everything else
+> > > +	 * being determined from them.
+> > > +	 */
+> >
+> > I fail to get what this actually means
+> >
+>
+> I'm of course not the original author, but I guess this means we derive all
+> MMAL port settings using the values popoulated in this struct as the
+> ultimate source of truth.
+>
+> I'll drop the existing comments and replace it with this on top:
+>
+> /* Current active V4L2 format for the node, used to configure the MMAL port. */
+
+Thanks
+
+>
+> As for renaming the struct, if Raspberry Pi folks call this q_data
+> consistently, which they do, I'm happy with that. Bikeshedding on naming
+> of an internal struct for a decade old device seems a bit pointless :-)
+>
+
+Well, it might be, but let's at least agree bcm2835_isp_q_data is not
+that expressive as a name :)
+
+> > > +	unsigned int bytesperline;
+> > > +	unsigned int width;
+> > > +	unsigned int height;
+> > > +	unsigned int sizeimage;
+> > > +	enum v4l2_colorspace colorspace;
+> > > +	enum v4l2_ycbcr_encoding ycbcr_enc;
+> > > +	enum v4l2_xfer_func xfer_func;
+> > > +	enum v4l2_quantization quantization;
+> > > +	const struct bcm2835_isp_fmt *fmt;
+> > > +};
+>
+> ...
+>
+> > > +
+> > > +	for (i = 0; i < ARRAY_SIZE(translations); i++) {
+> > > +		if (color_space == translations[i].v4l2_value)
+> > > +			return translations[i].mmal_value;
+> > > +	}
+> > > +
+> > > +	return MMAL_COLOR_SPACE_UNKNOWN;
+> > > +}
+> > > +
+> > > +static void setup_mmal_port_format(struct bcm2835_isp_node *node,
+> > > +				   struct vchiq_mmal_port *port)
+> > > +{
+> > > +	struct bcm2835_isp_q_data *q_data = &node->q_data;
+> > > +
+> > > +	port->format.encoding = q_data->fmt->mmal_fmt;
+> > > +	/* Raw image format - set width/height */
+> > > +	port->es.video.width = (q_data->bytesperline << 3) / q_data->fmt->depth;
+> >
+> > Reading get_bytesperline() and this I'm not sure I understand the fw
+> > expectations on the image size, but that's unrelated to the driver,
+> > I'm just curious
+> >
+>
+> I know as much as you do :-)
+>
+
+Honestly, the handling of stride and bytesperline is the only thing
+which is not clear to me, even in the last version.
+
+> > > +	port->es.video.height = q_data->height;
+> > > +	port->es.video.crop.width = q_data->width;
+> > > +	port->es.video.crop.height = q_data->height;
+> > > +	port->es.video.crop.x = 0;
+> > > +	port->es.video.crop.y = 0;
+> > > +	port->es.video.color_space = translate_color_space(q_data->colorspace);
+> > > +};
+> > > +
+> > > +static int setup_mmal_port(struct bcm2835_isp_node *node)
+> > > +{
+> > > +	struct bcm2835_isp_dev *dev = node_get_dev(node);
+> > > +	unsigned int enable = 1;
+> > > +	int ret;
+> > > +
+> > > +	v4l2_dbg(2, debug, &dev->v4l2_dev, "%s: setup %s[%d]\n", __func__,
+> > > +		 node->name, node->id);
+> > > +
+> > > +	vchiq_mmal_port_parameter_set(dev->mmal_instance, node->port,
+> > > +				      MMAL_PARAMETER_ZERO_COPY, &enable,
+> > > +				      sizeof(enable));
+> > > +	setup_mmal_port_format(node, node->port);
+> > > +	ret = vchiq_mmal_port_set_format(dev->mmal_instance, node->port);
+> > > +	if (ret < 0) {
+> > > +		v4l2_dbg(1, debug, &dev->v4l2_dev,
+> > > +			 "%s: vchiq_mmal_port_set_format failed\n",
+> > > +			 __func__);
+> > > +		return ret;
+> > > +	}
+> > > +
+> > > +	if (node->q_data.sizeimage < node->port->minimum_buffer.size) {
+> > > +		v4l2_err(&dev->v4l2_dev,
+> > > +			 "buffer size mismatch sizeimage %u < min size %u\n",
+> > > +			 node->q_data.sizeimage,
+> > > +			 node->port->minimum_buffer.size);
+> > > +		return -EINVAL;
+> > > +	}
+> > > +
+> > > +	return 0;
+> > > +}
+> > > +
+> > > +static int bcm2835_isp_mmal_buf_cleanup(struct mmal_buffer *mmal_buf)
+> > > +{
+> > > +	mmal_vchi_buffer_cleanup(mmal_buf);
+> > > +
+> > > +	if (mmal_buf->dma_buf) {
+> > > +		dma_buf_put(mmal_buf->dma_buf);
+> > > +		mmal_buf->dma_buf = NULL;
+> > > +	}
+> > > +
+> > > +	return 0;
+> > > +}
+> > > +
+> > > +static int bcm2835_isp_node_queue_setup(struct vb2_queue *q,
+> > > +					unsigned int *nbuffers,
+> > > +					unsigned int *nplanes,
+> > > +					unsigned int sizes[],
+> > > +					struct device *alloc_devs[])
+> > > +{
+> > > +	struct bcm2835_isp_node *node = vb2_get_drv_priv(q);
+> > > +	unsigned int size;
+> > > +
+> > > +	if (setup_mmal_port(node))
+> > > +		return -EINVAL;
+> > > +
+> > > +	size = node->q_data.sizeimage;
+> > > +	if (size == 0) {
+> >
+> > This is not possible as setup_mmal_port() checks that
+> >
+> >
+> > 	if (node->q_data.sizeimage < node->port->minimum_buffer.size) {
+> > 		return -EINVAL;
+> >
+>
+> node->port->minimum_buffer.size and node->q_data.sizeimage (for stats) are
+> all populated by values that come from firmware messages.
+>
+> It may be a good idea to keep these around as sanity checks, even if the
+> firmware might not see much changes these days that could break it.
+
+Ah ok, if they come from fw then it make sense to validate them
+
+>
+> ...
+>
+> > > +static void bcm2835_isp_node_stop_streaming(struct vb2_queue *q)
+> > > +{
+> > > +	struct bcm2835_isp_node *node = vb2_get_drv_priv(q);
+> > > +	struct bcm2835_isp_dev *dev = node_get_dev(node);
+> > > +	int ret;
+> > > +
+> > > +	v4l2_dbg(1, debug, &dev->v4l2_dev, "%s: node %s[%d], mmal port %p\n",
+> > > +		 __func__, node->name, node->id, node->port);
+> > > +
+> > > +	init_completion(&dev->frame_cmplt);
+> > > +
+> > > +	/* Disable MMAL port - this will flush buffers back */
+> > > +	ret = vchiq_mmal_port_disable(dev->mmal_instance, node->port);
+> > > +	if (ret)
+> > > +		v4l2_err(&dev->v4l2_dev,
+> > > +			 "%s: Failed disabling %s port, ret %d\n", __func__,
+> > > +			 node_is_output(node) ? "i/p" : "o/p",
+> > > +			 ret);
+> > > +
+> > > +	while (atomic_read(&node->port->buffers_with_vpu)) {
+> > > +		v4l2_dbg(1, debug, &dev->v4l2_dev,
+> > > +			 "%s: Waiting for buffers to be returned - %d outstanding\n",
+> > > +			 __func__, atomic_read(&node->port->buffers_with_vpu));
+> > > +		ret = wait_for_completion_timeout(&dev->frame_cmplt,
+> > > +						  COMPLETE_TIMEOUT);
+> > > +		if (ret <= 0) {
+> > > +			v4l2_err(&dev->v4l2_dev,
+> > > +				 "%s: Timeout waiting for buffers to be returned - %d outstanding\n",
+> > > +				 __func__,
+> > > +				 atomic_read(&node->port->buffers_with_vpu));
+> > > +			break;
+> > > +		}
+> > > +	}
+> > > +
+> > > +	atomic_dec(&dev->num_streaming);
+> >
+> > I understand it's tiny but I guess there might be a window here
+> >
+> > thread 1                thread 2
+> >
+> > atomic_dec = 1
+> >                         atomic_dec = 0
+> >
+> > atomic_read = 0         atomic_read = 0
+> >
+> > I would rather use a spinlock here to protect access to
+> > num_streaming by caching its value
+> >
+> >         unsigned int num_streaming;
+> >         scoped_guard(spinlock_irq, &dev->lock) {
+> >                 atomic_dec(&dev->num_streaming);
+> >                 num_streaming = atomic_read(&dev->num_streaming);
+> >         }
+> >
+> >         if (num_streaming == 0) {
+> >
+> >         }
+> >
+> > If you always protect num_streaming with the spinlock I guess you can
+> > even avoid using atomic_t
+> >
+>
+> Spinlocks seem to be an overkill, I found out about `atomic_dec_and_test`
+> which seems well suited here.
+
+Ah, even nicer yes
+
+>
+> > > +	/* If all ports disabled, then disable the component */
+> > > +	if (atomic_read(&dev->num_streaming) == 0) {
+> > > +		ret = bcm2835_isp_params_drop_ls_ref(dev->params);
+> > > +		if (ret) {
+> > > +			v4l2_err(&dev->v4l2_dev,
+> > > +				 "%s: Failed dropping LS buffer, ret %d\n",
+> > > +				 __func__, ret);
+> > > +		}
+>
+> ...
+>
+> > > +	v4l2_dbg(1, debug, &dev->v4l2_dev,
+> > > +		 "%s: Calculated bpl as %u, size %u\n", __func__,
+> > > +		 q_data->bytesperline, q_data->sizeimage);
+> > > +
+> > > +	setup_mmal_port_format(node, node->port);
+> > > +	ret = vchiq_mmal_port_set_format(dev->mmal_instance, node->port);
+> > > +	if (ret) {
+> > > +		v4l2_err(&dev->v4l2_dev,
+> > > +			 "%s: Failed vchiq_mmal_port_set_format on port, ret %d\n",
+> > > +			 __func__, ret);
+> > > +		ret = -EINVAL;
+> > > +	}
+> > > +
+> > > +	if (q_data->sizeimage < node->port->minimum_buffer.size) {
+> >
+> > Can this happen ?
+> >
+>
+> <It may be a good idea to keep these around as sanity checks, even if the
+> firmware doesn't really change much these days>
+>
+
+Ack
+
+> > > +		v4l2_err(&dev->v4l2_dev,
+> > > +			 "%s: Current buffer size of %u < min buf size %u - driver mismatch to MMAL\n",
+> > > +			 __func__,
+> > > +			 q_data->sizeimage,
+> > > +			 node->port->minimum_buffer.size);
+> > > +		ret = -EINVAL;
+> > > +	}
+> > > +
+> > > +	v4l2_dbg(1, debug, &dev->v4l2_dev,
+> > > +		 "%s: Set format for type %d, wxh: %dx%d, fmt: %08x, size %u\n",
+> > > +		 __func__, f->type, q_data->width, q_data->height,
+> > > +		 q_data->fmt->fourcc, q_data->sizeimage);
+> > > +
+> > > +	return ret;
+> > > +}
+>
+> ...
+>
+> > > +	switch (queue->type) {
+> > > +	case V4L2_BUF_TYPE_VIDEO_OUTPUT:
+> > > +		vfd->device_caps = V4L2_CAP_VIDEO_OUTPUT | V4L2_CAP_STREAMING;
+> > > +		node->id = index;
+> > > +		node->vfl_dir = VFL_DIR_TX;
+> > > +		node->name = "output";
+> > > +		if (node->id >= ARRAY_SIZE(dev->component->input))
+> > > +			return -EINVAL;
+> >
+> > How is this possible ?
+> >
+>
+> While the number of ISP inputs and outputs are assumed to be fixed by the
+> driver, the arrays for input/output nodes in dev->component are populated
+> by the firmware on runtime.
+
+What I meant is that
+
+        ARRAY_SIZE(dev->component->input)
+
+will always return MAX_PORT_COUNT, it doesn't give you back the number
+of actually allocated ports.
+
+There are other fields that seem to be for that purpose:
+
+struct vchiq_mmal_component {
+	bool in_use;
+	bool enabled;
+	u32 handle;  /* VideoCore handle for component */
+	u32 inputs;  /* Number of input ports */
+	u32 outputs; /* Number of output ports */
+	u32 clocks;  /* Number of clock ports */
+	struct vchiq_mmal_port control; /* control port */
+	struct vchiq_mmal_port input[MAX_PORT_COUNT]; /* input ports */
+	struct vchiq_mmal_port output[MAX_PORT_COUNT]; /* output ports */
+	struct vchiq_mmal_port clock[MAX_PORT_COUNT]; /* clock ports */
+	u32 client_component;	/* Used to ref back to client struct */
+};
+
+>
+> Of course, I am not aware of a different number of input or output nodes
+> exposed by any firmware variant for BCM2835 derivative SoCs, but I am not
+> the best person on firmware questions. I will keep this around though as it
+> doesn't hurt.
+
+It doesn't, but in this way it's a bit pointless
+
+Thanks
+  j
+>
+> > > +		node->port = &dev->component->input[node->id];
+> > > +		break;
+> > > +	case V4L2_BUF_TYPE_VIDEO_CAPTURE:
+> > > +		vfd->device_caps = V4L2_CAP_VIDEO_CAPTURE | V4L2_CAP_STREAMING;
+> > > +		/* First Capture node starts at id 0, etc. */
+> > > +		node->id = index - BCM2835_ISP_NUM_OUTPUTS;
+> > > +		node->vfl_dir = VFL_DIR_RX;
+> > > +		node->name = "capture";
+> > > +		if (node->id >= ARRAY_SIZE(dev->component->output))
+> > > +			return -EINVAL;
+> > > +		node->port = &dev->component->output[node->id];
+> > > +		break;
+> > > +	case V4L2_BUF_TYPE_META_CAPTURE:
+> > > +		vfd->device_caps = V4L2_CAP_META_CAPTURE | V4L2_CAP_STREAMING;
+> > > +		node->id = index - BCM2835_ISP_NUM_OUTPUTS;
+> > > +		node->vfl_dir = VFL_DIR_RX;
+> > > +		node->name = "stats";
+> > > +		if (node->id >= ARRAY_SIZE(dev->component->output))
+> > > +			return -EINVAL;
+> > > +		node->port = &dev->component->output[node->id];
+> > > +		break;
+> > > +	}
+> > > +
+> ...
+>
+> > > +/* Unregister one of the /dev/video<N> nodes associated with the ISP. */
+> > > +static void bcm2835_unregister_node(struct bcm2835_isp_node *node)
+> > > +{
+> > > +	struct bcm2835_isp_dev *dev = node_get_dev(node);
+> > > +
+> > > +	v4l2_dbg(2, debug, &dev->v4l2_dev,
+> > > +		 "Unregistering node %s[%d] device node /dev/video%d\n",
+> > > +		 node->name, node->id, node->vfd.num);
+> > > +
+> > > +	if (node->registered) {
+> > > +		video_unregister_device(&node->vfd);
+> > > +		vb2_queue_release(&node->queue);
+> >
+> > Or use
+> >                 vb2_video_unregister_device();
+> >
+> > That's it, mostly nitpicking, hope it's not too much of it before your
+> > next version.
+> >
+> > Thanks
+> >   j
+> >
+>
+> Thanks,
+>     Jai
