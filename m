@@ -1,191 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=210.61.82.184
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797577580;
-	b=diLCt1KT8ISYMYpE1lXyvQ/lMi45pfGx1xczjOYCKnP8LDGaNpL2FbhvcEUL0Yp+gv8o
-	 wfLqQ2PWEDg+/k/qsdpUWmYMn+335Nl0FwA4eqWxl7e6Lgs0zzzSH6nwqsbbtNe1+fpHt
-	 4kfGvA6lORMNXt0diWTtHhs4qFW6F2BFOIsR4RR1S0bSYNJLAlsBWzSZBCG0UxzOPt4tS
-	 fPUlOnhtBKThHFYpj5xrr9FZAPZ6Z2/fP1qY1+o6LgrPA8tldlPmJz4/v+xnxE72id/T/
-	 EiAxIx7x4KWiTbBnjhy+3AcPAp33dGU0V4RQnXNPGohOnMGfAJNQgUu+OBf+pkR1pdw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797577580;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 user-agent:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ld-processed:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-MTK;
-	bh=gbYyECE4RHiHPPvZbWIWnCntSMcUp+VeqyZ1rr2iOn0=;
-	b=RuUKLgT1a/13/bMKm8Z98eh92XIF1j122DstXLiHHChXkk/JWFygu5PYBkpBvADJEbAZ
-	 gSLh5PCl+Ya0Ya4jXLEeOlkzJ5iL09xb+AlT5ruZefex6prEAplz2g9lfpWo8+JU4MZ7M
-	 Q/vFWMbSmP67OgW4Advh3pC3y+bWd43yPFcT30XuwkcTXwTVifDvfnFt6W3+K/+i00XBb
-	 Ttyr9Kdh8g05QP+ZFnwldDj84PvBLwE9RNKyoN4v0YzovQ3Ug+mREk679aXDGSYG3F+r6
-	 O5+Eosw5KhvyoGq5Th9YLx6dJ9F/NQmjtXW3jIjs44gw6k+D77TmPM2yikMrQnLq1Ow==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=rNPwt6al;
-	dkim=pass header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=ep95kAFY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797577612;
+	b=ZIJjZTlCaYfLcb4KOKbTRjEJuc02Rv6Ol8FfLKtBGmHYIWtbehzxE6NK0dWeAPME6T/E
+	 8XuTeOQWp5rqjrASBVR1UwCVlZ7xEqTLqRcQjEh8LGbcIyHIZoYUj7jfzR43bMNThL4SH
+	 9wYg5SER2yN2B9vKSfEx6Svow1s7KKJczRSXAfAyEt9E4wUSn3cVHploFpWqfeYdtgJ0O
+	 2hWhS5BGJXOclIZSQS91LHQZkXdFGCBcsM/MMq9w14oAdOxxq0dy3MomPpK53mL4JWak/
+	 8gdk66Fa/lSyRe8B0YeJC02hmL4+tYwXGf1fcUNLsu1W42aiHDbo282pQNIgwb9BWiQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797577612;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=/eQzkaPjfJT83uO1CbgtHO87wLLOknmhBzSYkpbt8k4=;
+	b=TpscuuIxfsQGKG/hbPCkuFvP2dwHEZRixtOeY4zfLIATZkNa4k1BajsfMLTEWYafo4MY
+	 i/c3lsffs8R6KNPfSY/h6YkPaFnMX1HlztfDv/rseXTDfscXFjoYZ0z0rqDEVoLslDYCu
+	 koODGN3DkbUwuNW1ssxvbHoMhP7BWzAPFGn6WWBCC6SejNLbjuswNVlWMe8b9xa8UBKRC
+	 n/5lNj4dtMZHTWhQ9y3KmnxY0tuSlV/1xDgUiS7ZkY4YmXv7oRmPDxX0yZv9Pkvut171I
+	 6SxBz5hNQu2WP5HUvBaCh7PI0KsWiV1wyut/1VXiO+SmNheRlzUJuNnlJzgG7UTOfVg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="nu5/UvET";
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD395606A32D;
-	Fri, 18 Dec 2026 07:06:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD395606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB1F2606A332
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 07:06:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB1F2606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=rNPwt6al;
-	dkim=pass (1024-bit key, unprotected) header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=ep95kAFY
-X-UUID: 8138fd26fab111f1a7aecdb2598be72c-20261218
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=MIME-Version:Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:Message-ID:Date:Subject:CC:To:From; bh=gbYyECE4RHiHPPvZbWIWnCntSMcUp+VeqyZ1rr2iOn0=;
-	b=rNPwt6alwEQ2yOKcIyfGs5pI0Tkpme48GD2BQ8RwAF8vrsztkcEBSSRRLS/wSHoVh3qrGrhFaeK+fLRm2ZYJT2MJCG6bzk3G1f8xVGkXi5Hls+rvdw7BSqg7Qi2WZDABl/IYKUQ+ovzzXmWjwYBVmMf5tgIbZEgq7fCjiYTFlL8=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:97ae04d7-f0d8-4b65-942e-a99c1e77625c,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:0fb37ad4-0044-43bb-a2c6-bc47c0fbb17f,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|160|836|865|888|898,TC
-	:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:99|1,File:130|132|133,RT:0,Bulk:n
-	il,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BR
-	E:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 8138fd26fab111f1a7aecdb2598be72c-20261218
-Received: from mtkmbs09n1.mediatek.inc [(172.21.101.35)] by mailgw02.mediatek.com
-	(envelope-from <ck.hu@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1425148968; Fri, 18 Dec 2026 15:06:10 +0800
-Received: from mtkmbs10n1.mediatek.inc (172.21.101.34) by
- MTKMBS14N2.mediatek.inc (172.21.101.76) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 18 Dec 2026 15:06:09 +0800
-Received: from SG2PR04CU010.outbound.protection.outlook.com (172.21.101.237)
- by mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Fri, 18 Dec 2026 15:06:09 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=yjC4HlhulCNwhcIUehY9BdnGDWgsX86fp2JFWUHIiUBWIr73+SOFMKOLP8WlecPadyF2pDmm/YQ4JYczx/WY9gtHeaebzBKi47h1SwHhqyWmDrhwvAsW74N5EoEu8/zpd4ZmMpOZ5G25F95Dbcx9iZ6cSaapB/NYLqK4HGUkPHu98JQ8cZNCN9AbWtstfgYFubA0D5IwELRmWnbmyNYHkXPk2mQGV7kLkeDjl+TAMCOX6xPgjoEcDF4Ega/ZAxfppxiu+gMz5OGBB42wAqF7ldmIpw0oA7zL5wPxc6ZJJZp3/Gc2Dq/XiJYcoxukIOu+jVr0byOP7MkGBvxy9vO6hw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=gbYyECE4RHiHPPvZbWIWnCntSMcUp+VeqyZ1rr2iOn0=;
- b=qvWFYwcswdu5YySVhpaZhNwulX/G918Bt2OaK7oawkrkhX9zOc+4xROvVsuTwrWkU+/wsC0S+v95IYSjH+GMAGo8LRK3GQ6Mr5ivs9p+h2tNnjo2wS/eLyBjMU82+3At38SlrYAkafIyFp8HF+iV5pAvl8sKeFnKJUGvV/ez0C9vBRjvY4bKjOab7FHHUZ/JZf1MVQ58yk8wCwc6PXuneLTTCNZS4UsjoW21MxLArGtwBIh/XGuRXWRjodveXkpx2+QoKWw4SIcIKv7K9mYk6yIoqD9FnpMYMUz7u8y+3oj7QBRmH6eTKIV2ec7fdIeI55+Bm3ZKZpM7Xh0MUkMa9A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=mediatek.com; dmarc=pass action=none header.from=mediatek.com;
- dkim=pass header.d=mediatek.com; arc=none
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=nu5/UvET
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce1bf5f41deso668103a12.3
+        for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 23:06:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=mediateko365.onmicrosoft.com; s=selector2-mediateko365-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=gbYyECE4RHiHPPvZbWIWnCntSMcUp+VeqyZ1rr2iOn0=;
- b=ep95kAFY8pWkXP1aQRGHj4zdg1YyRQ1QqLl41qo5tlXDgqGfZFasLfjT5pVGWOug44xX4khkFDzVhl++84NE8G7G2yrmIwF4eGa/nCWY6mdkpectMD+xTVe10zVBgEioXHIBkGSo/aSTB2H8Lgmj6WAK40y31fO/+UTu198e3Tc=
-Received: from KUYPR03MB9902.apcprd03.prod.outlook.com (2603:1096:d10:91::20)
- by KUXPR03MB606917.apcprd03.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 07:06:06 +0000
-Received: from KUYPR03MB9902.apcprd03.prod.outlook.com
- ([fe80::9598:2e59:20dd:960b]) by KUYPR03MB9902.apcprd03.prod.outlook.com
- ([fe80::9598:2e59:20dd:960b%3]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
- 07:06:06 +0000
-From: =?utf-8?B?Q0sgSHUgKOiDoeS/iuWFiSk=?= <ck.hu@mediatek.com>
-To: "robh@kernel.org" <robh@kernel.org>,
-	=?utf-8?B?SnVzdGluIFllaCAo6JGJ6Iux6IyCKQ==?= <Justin.Yeh@mediatek.com>,
-	"mchehab@kernel.org" <mchehab@kernel.org>, "conor+dt@kernel.org"
-	<conor+dt@kernel.org>, "krzk+dt@kernel.org" <krzk+dt@kernel.org>,
-	"matthias.bgg@gmail.com" <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>
-CC: "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-media@vger.kernel.org"
-	<linux-media@vger.kernel.org>, "linux-mediatek@lists.infradead.org"
-	<linux-mediatek@lists.infradead.org>, Project_Global_Chrome_Upstream_Group
-	<Project_Global_Chrome_Upstream_Group@mediatek.com>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v8 2/5] media: platform: mediatek: Add MT8188 AIE face
- detection driver
-Thread-Topic: [PATCH v8 2/5] media: platform: mediatek: Add MT8188 AIE face
- detection driver
-Thread-Index: AQHdjUoDNhw9rW9E+E21uxvgTCZxJ7diYewA
-Date: Fri, 18 Dec 2026 07:06:06 +0000
-Message-ID: <c7dad55bd6e1167d45d3508d70199148e42cac41.camel@mediatek.com>
-References: <20261216103924.1202381-1-justin.yeh@mediatek.com>
-	 <20261216103924.1202381-3-justin.yeh@mediatek.com>
-In-Reply-To: <20261216103924.1202381-3-justin.yeh@mediatek.com>
-Accept-Language: zh-TW, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-user-agent: Evolution 3.52.3-0ubuntu1.1 
-x-ms-traffictypediagnostic: KUYPR03MB9902:EE_|KUXPR03MB606917:EE_
-x-ms-publictraffictype: Email
-client-request-id: 820a78be-8663-4b8d-b173-8f2861d51eb9
-request-id: 9099c504-3960-4c1a-c141-08df5cd562e7
-x-ld-processed: a7687ede-7a6b-4ef6-bace-642f677fbe31,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|7416014|376014|42112799006|1800799024|366016|18002099003|22082099003|261028144727099003|10067099003|261026130827099003|261022075727099003|261022113327099003|261022105027099003|261021123027099003|261021135927099003|261009223027099003|261021133027099003|261022115727099003|261021130227099003|261026135527099003|261026121527099003|261026140227099003|261021121427099003|261102123227099003|6133799003|4143699003|56012099006|11063799006|5023799004|3023799007;
-x-microsoft-antispam-message-info: 8l0ErtL3tsOicyjWfdlp5rHhVMoqW9JGiR81J3Yqwz7z2l/EMfcKKweVJRKMC/mNc74OYwq3X1OiHFbkQ3qyXLiG+knBEKEqUgJIxgJgJhFJuMTOlDqVZJlK2BThW0liEWlJPq1Kj4OUZedl9gUtl6yNGpMVH6yQSCSRL2WQ+EF50NIqT5n46+oOh6HQsdasXo4anJm5x0BFQUKVIj7QdgBA8F/D07D6jZpMoDs0hBgV+MJeswZlrE52OpRihed6jqs2SvTOYegxfrzNa24kxRN3HWVx716+r+Cky9VfjYn1hmMclcARqd17zev3wymYoi1xbM11IUZQeVQvv2f3gbLttxEjaSyR/9r9Y+CA2/69v9YF/f4Y3qRveddCCKHoCmTvVLF2nVL672prWQCIq9i2O9ScxSkaBaWw+SMmSh4OahK11hXv0yQwvKPfP1kDlhOC+tHNukx5EFfnFXq41Tw8Kiq8NC3DY7/cyCgHMzUJOfvMxo1bIHtKuZB4NFFyCHTZ4NvxP9dM3lftiOlPqVpiGYDjFA9ZorqddcnCjSZ8bHBPkuuPw3uqlCtygu/h/Pg3in9cZgYY9hG8j5ZhpaccPPAsjtb4TSsW35gTk7nKLOPtYk9hNfFuq40Udrj0
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(42112799006)(1800799024)(366016)(18002099003)(22082099003)(261028144727099003)(10067099003)(261026130827099003)(261022075727099003)(261022113327099003)(261022105027099003)(261021123027099003)(261021135927099003)(261009223027099003)(261021133027099003)(261022115727099003)(261021130227099003)(261026135527099003)(261026121527099003)(261026140227099003)(261021121427099003)(261102123227099003)(6133799003)(4143699003)(56012099006)(11063799006)(5023799004)(3023799007);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?YnNsb0drQnJ4ZDBjaGJmQjdjMXpTangvdVhhVDhvckJoSVN3QUs4dHpNSUJL?=
- =?utf-8?B?V2RjUWZBVFdYQlJIUnZ4ZnloU2orZVJDMEVtT1RCRWl3T05FY0Voc1VVb0RZ?=
- =?utf-8?B?OEt4K3VKVkdxWmZoYllZQ3hLUnFCWXVhQVBVdTB0M3o1ZVBSWkZkNTRYWG5J?=
- =?utf-8?B?RGw3Zk1ncU4rSGtqbE9mTjhvenptWlgxays0UkNIZmlqcUhrZmxRVXJ1MnNJ?=
- =?utf-8?B?RENad1hYU3hLSVBQZVFXVVlOV2pFUk5yVEFWY3liMDdMamdNVXQrUWxpcTl5?=
- =?utf-8?B?MWlmYStWWDlmenpWVm8xbjBjODNEQ1RoWi9HUXhMVkVsZTdGc3o0WjY0aFNt?=
- =?utf-8?B?b2lUa3c3WHc5UnpoZ2JQanVKaUI2Zkx2UlZ2TUlwZDRWTENibktHNlV4OGpx?=
- =?utf-8?B?WDFzV2p6NGlETWF6YmVwWC9KWWRpSkw4SHVqQUtObzF2ZGZEc29oZ3FyNlZy?=
- =?utf-8?B?cjcvUk5UamFTNzlLcVU0bmliZWo2cGpCMFpidzV0aDIwWnE5U2c1cExxUzFw?=
- =?utf-8?B?dmJuRzNxdTA2WGEwc2JrZkRIQ292TUlBczZLTnJkemZHU0xUK01jQTY1M05k?=
- =?utf-8?B?N0R5Mk1UU0prUld2Q3c4ZGMvakZ6ODZmZEFQRVdWRzdMZGtyWmdJVEJLKzNh?=
- =?utf-8?B?SkRzdlRrSG9FMlhHcjlOUDJMZ2JOYjh3elh6OFY1c29UcXlHdndPb2FiOW1K?=
- =?utf-8?B?S0x4UGFUaTVBMnBSaGZIQ0NpbnZIWVc5UC9rSFV6d0o3U0J3YU5QYkRvVi9p?=
- =?utf-8?B?elZmMEZ0OEVnTFBQYnF0YnFwajFycGxCL1o5dlM4K0p3KzY3Ym56WTM1WDcx?=
- =?utf-8?B?SEdzY2tUNlNEV2dKeHBDd2lNS1QzSndqTEFRRkVyY0NoV0w1ajl0bzdRL2Fw?=
- =?utf-8?B?d2hmaFpwcld4cHFaQy9TZlNZRnpPR2k5MGc0NEJ0aHAwTTFpbmRtU3lQTEJ5?=
- =?utf-8?B?eU1xblZSTTVDOTBWYmtmK01TRHRPa2VMcS9qRHkyUU5jampsSGh2MWd3UVNM?=
- =?utf-8?B?SUpqeXZma1ZadjRlS0oyS0daczdLN1RZelRhRFc2NDFuSSs2b2paVmRNVjRi?=
- =?utf-8?B?aW9GV0o4QTZXQ01JRkV5WGlHcmlCaTBac2VHL2VlQWVkb2E2ZEs1cm1VcE56?=
- =?utf-8?B?dndBb2dHVUUvbWRRbG9idjhpL1ppa0NmZXlhK2ZQNUY5ZklhT0pwMDFLYlAx?=
- =?utf-8?B?bUhCMXVGcFR4ZzlJS0h6Zmloamo1S1VDNk45anlVQ1d5czJ0eDhQeC9SSlJx?=
- =?utf-8?B?cThiWFRlSnhXcGRHTjRHbCtnSXVpYzZjRTJOUGtwMXlBY1Q2WWdPTkVxb3Vp?=
- =?utf-8?B?TTlDeE1zN2o4NXROV2hMdEJSb0YwM2xUaW1ZTVlVVjgwTXNhT3VIN0ZDU3dK?=
- =?utf-8?B?eWdUVm03YXMvZS9mNXZ0Qm1wSURVSzZoZ3YxR05lV0tUNVhqdlBTYU5xV0hG?=
- =?utf-8?B?UEdOTjJELytwZFNhVW5hMVhXWTFnM0swK0RBeEcwNE9MY3FURit5N0V5UjVZ?=
- =?utf-8?B?SnZRYndEQW05VlRDa1V2SWd6cjYyNEwyZllVVitVLzFxMUVrZ3BYR2xad3FG?=
- =?utf-8?B?TkVPTXBOb2ZRbFZuSWNpdXMxcTF3U1FNUVhaeTg2eFpZdnJNalVYN0pnY2h3?=
- =?utf-8?B?ODdZZDFnMm1ha2tsVmRXV1pwTnlucFNVSGtRNldRSnF2dkFIU2JsMUQ0VElM?=
- =?utf-8?B?TnRyNUgza3hvN2hPT2hUaEFkRUR0K2NrTlYxWUp1U3FUU1FjejJKODJGL0tj?=
- =?utf-8?B?RVFGUjAxRVQ4ZXR3a0lUVUdFb1B5MWdaQVFNSDdMcEhzZFJ4VDhhZUtYTGZC?=
- =?utf-8?B?aDdXMVFWYmxObjAzYkFpb0I0aW5seHB5MG4wcnJyVkZWUUQzZ1FkTWRQRE1a?=
- =?utf-8?B?U0t3RlM0TXhZRXBVWllZUkNxNmcwQVRTSEFEcThtcThWbk50WDI2bmFuZXFB?=
- =?utf-8?B?RWpyRmMwTDlDc3ozTHhaYmE0d3Y2Qm5xS3ovRnN1K0x1OGllNjZDQk51cGdi?=
- =?utf-8?B?VUtLMkw2aGtLR00ycytIaDNhbjJ2UGV2SkNid0RTdXJuQlVJSWo4WldSb1BP?=
- =?utf-8?B?MVEzN0txdWVvVnJ4c3dxRjhFbndMTWt0TnlCTGR2WkM3UG1aZVZ3RmdkaTN2?=
- =?utf-8?B?OWh1RXI4ZTV0dDdXb1E4QVBxRXpMMVphVGlnYXVmR0ttSHY1dUVZT2NWaFdD?=
- =?utf-8?B?QjdPUkpOOHBoaWd5L1ZMemcxZTdpU2NRaVdjbHRJWFJKVFdybnRJKy9LeTBG?=
- =?utf-8?B?bjZqVWNNWWpFaVRRSDhaVUswdHF4b2FHbzZTQ3E3cGJrOE1sMDlMeUpiUW1u?=
- =?utf-8?B?aCtyZy84dzdhUFd1QjBIL3NtUWpKSS9BQVR0U0NKRk9xemZ3ZHRPUT09?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <59BE518DD8F6674C8869BDB2D0143506@apcprd03.prod.outlook.com>
-Content-Transfer-Encoding: base64
+        d=chromium.org; s=google; t=1797577611; x=1798182411; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/eQzkaPjfJT83uO1CbgtHO87wLLOknmhBzSYkpbt8k4=;
+        b=nu5/UvETV+ua70bDGv2yuAXyDwEfMQQzLwK8NflEb5fp0vkpKCFSgr1AeJlCNbkrFa
+         F89cOvMDIm31ARt1GNgQ+oK3ubF2EXv5LfLtJN81KEiMDGgrl1USOqsNqIP8Jv7OGBlT
+         FKTriuc9K7YeIMMrBGJDrmj4Adr+uAvqlxfNY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797577611; x=1798182411;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/eQzkaPjfJT83uO1CbgtHO87wLLOknmhBzSYkpbt8k4=;
+        b=jY0s8EDr7Ad1K/ibk9tvG3JwlwXNf+IcaIVvsunP5pU4uDeLWm1sg2+/0pqbFeH9TF
+         FuVhOKoqPhyhL9nzMDvCcGcN0J4kXAed8A7lqjpWuxSMBIB35Xa52LA3LN2bUx/303rc
+         QfnAF4KbFbs2/nzAXtDvd/MBcFRY1F6ME/CF5eA4hRv2h38GXRlwX+Ia+MQQMILZr5oE
+         9lKE/DVQbMq8JQaQsyBV1eUHN/MU6IJv88OgtkZelnvMldetGC1Wo+QFBjpyHoh/GJYg
+         HuWkC5TiTQ3xCnEAwatOOtNiWy7sIq5wQQ2f4xSDWT/1v5veEk8QT/7Bu4kaH/KWRuRB
+         bmTw==
+X-Gm-Message-State: AB4q+uFIpMH66c7JCBTAYKXKlGWAm2mVgTwIsz2Nvxku3auudb9NCZU8
+	71swD+QDkd1x2+lMTpW/OUYX4ReJ/jv6bvnp7gTBT4c2IezayM9C1a9HETp5Lev94yjdjvHsEjd
+	Auh8R+g==
+X-Gm-Gg: AZFdTZfvpo6vkz1rzYe4ENVtu7+5Jtc3cDatMeSmdZuznRDjGzEBF9o4DLbU/l2XyX0
+	0F6I+9CySfsLRSVZcGRRmLpAS8fg4d2n5217jqcoiP+kHgW77L1Lv7k8U9eggKt8jcm72TN6jGE
+	bJ6c1/kqT1G5ASB/dg9NCNKfSaSHaf9Mf71IPaAoVrly9P84YubLpYPRf8rwj8sfaIKaQzt4JJJ
+	uDD0pJABwZ9Fx4c+sXbCuYSAlRkDU71rXn5wLf845/gooXYuAxb2FLm5wWXqxYknIaEFGCWBflK
+	LMRvA8kUkjjj1DraDF6yZOOX0hzIGUL2QNwM7nrdlwrUpazhdVCwXViboEWKRTxAVY0Qh7fcLy3
+	Rk+6dDNYJm4SF0rudeeWytIaTM1KxHFikBb3kcn4r5d+UTbmLMDdKEheJs0kkTFsCe86JZ8mw9R
+	iIEe9plnhcZbPPKunrcugFMxN7KD/AlflbUUCDSxXx9pHse10WB76IhZthh1M0VphR9yFVkzBfa
+	07S3As1ZkbjDWPt7wn2iKKASOOiIMOxLe5m0UlX8VWCawNdHf9yDXaB8uZlje4iXwlFvRROh69O
+	T0DY8aO8vlPdSNOC3WPU6C3lAjC89b4MUaoX8bhQ8CE7PXWjtT9qrd52MNT4l2LuetAQYZO3HW9
+	B8O6Z/lw7QDXc9UNxqqDjITOVLrTDD/mm
+X-Received: by 2002:a05:6a21:e08a:b0:3fd:15c0:6c51 with SMTP id adf61e73a8af0-429e97a8facmr4764580637.52.1797577611011;
+        Thu, 17 Dec 2026 23:06:51 -0800 (PST)
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com. [74.125.82.46])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf8eb3dsm8381990a12.27.2026.12.17.23.06.50
+        for <linux-media@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 23:06:50 -0800 (PST)
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so2122196c88.1
+        for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 23:06:50 -0800 (PST)
+X-Received: by 2002:a05:701b:464e:20b0:1b7:fa6e:d8e8 with SMTP id
+ a92af1059eb24-1bbfdb93218mr4232039c88.0.1797577606490; Thu, 17 Dec 2026
+ 23:06:46 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -195,655 +92,1602 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: OvW//FFaCBmwR+p3o3wq1SE2LfhGlMg2N1Yti7tmHDKh2OhBDR8b4Ivkw5bd43Tm/j61czvLI/uKAb3O3W3iJqPZKdvRsYhi3nzvfuIYDhoaklrA7qOcbIuJTvnl+jMsiuaNOkMAPz6ntY/P9Fl9yPIMNj1D6ac3m586/c6O64V2oeRUGj4IGTyEGy1BUOP80c1aPsGCBMMepzdqNUD/PZwGQd7ZKKr9DiEii0Tog48PLQSNIxHRBJDSBUsyeDZRpVDUDHHbKQi8R6n4ep1+rKyG2/mbb9L4kODPdcfHqBL+GPOEvQvAkNLv3px06MGK0W0rSoh5zLXhh9M7UW6oaQ==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: KUYPR03MB9902.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9099c504-3960-4c1a-c141-08df5cd562e7
-X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 07:06:06.6789
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: a7687ede-7a6b-4ef6-bace-642f677fbe31
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: jc8Mkc62NE8xO1hrIZuBX3bXaTDulFS9YxvMq9dQzesxjCzEzlvC2nfc1trBDOsEiNWY38fy4+HhFjm8Gtdw0Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUXPR03MB606917
-X-MTK: N
+References: <20261028220109.95107-1-perrygjoyce97@gmail.com> <20261217221901.48015-1-perrygjoyce97@gmail.com>
+In-Reply-To: <20261217221901.48015-1-perrygjoyce97@gmail.com>
+From: Ricardo Ribalda <ribalda@chromium.org>
+Date: Fri, 18 Dec 2026 08:06:32 +0100
+X-Gmail-Original-Message-ID: <CANiDSCsKOOuvJQ7Pk=YXqksW+D8uvWjao7SW0qq2GsELP7jo0w@mail.gmail.com>
+X-Gm-Features: Aa3M54oPL_ktO-flkbOnwl8xCeAlwJ8mtF45AyjkK9-AKT6Zx2tIdzW2ngc-vvc
+Message-ID: <CANiDSCsKOOuvJQ7Pk=YXqksW+D8uvWjao7SW0qq2GsELP7jo0w@mail.gmail.com>
+Subject: Re: [PATCH v2] media: uvcvideo: Add PROBE_DEF quirk for Logitech Brio 500
+To: Perry Joyce <perrygjoyce97@gmail.com>
+Cc: linux-media@vger.kernel.org, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, hansg@kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-T24gV2VkLCAyMDI2LTEyLTE2IGF0IDE4OjM5ICswODAwLCBKdXN0aW4gWWVoIHdyb3RlOg0KPiBB
-ZGQgdGhlIE1lZGlhVGVrIEFJIEVuZ2luZSAoQUlFKSBWNEwyIG1lbW9yeS10by1tZW1vcnkgZHJp
-dmVyIGZvciB0aGUNCj4gTVQ4MTg4IFNvQywgaW5pdGlhbGx5IHN1cHBvcnRpbmcgZmFjZSBkZXRl
-Y3Rpb24uDQo+IA0KPiBUaGUgQUlFIGhhcmR3YXJlIGFjY2VsZXJhdG9yIHByb3ZpZGVzIGZhY2Ug
-ZGV0ZWN0aW9uLCBmYWNpYWwgbGFuZG1hcmsNCj4gZGV0ZWN0aW9uIGFuZCBmYWNlIGF0dHJpYnV0
-ZSBhbmFseXNpcy4gU3RhcnQgd2l0aCBmYWNlIGRldGVjdGlvbiBzbyB0aGF0DQo+IHRoZSBkcml2
-ZXIgY2FuIGJlIHJldmlld2VkIG9uZSBvcGVyYXRpb24gbW9kZSBhdCBhIHRpbWU7IHRoZSByZW1h
-aW5pbmcNCj4gbW9kZXMgYXJlIGFkZGVkIGJ5IGZvbGxvdy11cCBwYXRjaGVzLg0KPiANCj4gVGhl
-IGRyaXZlciBpcyBhIG1lbW9yeS10by1tZW1vcnkgZGV2aWNlIHRoYXQgY29uc3VtZXMgYSByYXcg
-aW1hZ2Ugb24gdGhlDQo+IG91dHB1dCBxdWV1ZSBhbmQgcHJvZHVjZXMgYSBWNEwyX01FVEFfRk1U
-X01URkRfUkVTVUxUIG1ldGFkYXRhIGJ1ZmZlciBvbg0KPiB0aGUgY2FwdHVyZSBxdWV1ZS4gQmVj
-YXVzZSBpdCBpcyBhIG1lbTJtZW0gZHJpdmVyIHRoYXQgdXNlcyB0aGUgcmVxdWVzdA0KPiBBUEks
-IHRoZSBwZXItZnJhbWUgcGFyYW1ldGVycyBhcmUgY2FycmllZCBieSByZXF1ZXN0IGNvbnRyb2xz
-DQo+IChWNEwyX0NJRF9NVEtfQUlFX0lOSVQgYW5kIFY0TDJfQ0lEX01US19BSUVfUEFSQU0pIHJh
-dGhlciB0aGFuIGJ5IHRoZQ0KPiBidWZmZXIuDQo+IA0KPiBGYWNlIGRldGVjdGlvbiBpcyBweXJh
-bWlkIGJhc2VkOiB0aGUgaW1hZ2UgaXMgcmVzY2FsZWQgaW50byB1cCB0byB0aHJlZQ0KPiBsZXZl
-bHMgc28gdGhhdCBmYWNlcyBvZiBkaWZmZXJlbnQgc2l6ZXMgY2FuIGJlIGZvdW5kLiBUaGUgcmVz
-dWx0IHJlcG9ydHMNCj4gdGhlIGRldGVjdGVkIGZhY2VzIHBlciBsZXZlbC4NCj4gDQo+IFRoZSBo
-YXJkd2FyZSBpcyBjb25maWd1cmVkIHRocm91Z2ggdGhyZWUgdGFibGVzIGluIG1lbW9yeTogWVVW
-MlJHQiwgUlMNCj4gYW5kIEZELiBFYWNoIGlzIGRlc2NyaWJlZCBieSBhIHN0cnVjdHVyZSwgc28g
-YSBmaWVsZCBpcyBzZXQgYnkgbmFtZQ0KPiByYXRoZXIgdGhhbiBieSBtYXNraW5nIGl0IGludG8g
-YSAzMi1iaXQgd29yZC4NCj4gDQo+IFVzZXJzcGFjZSBpbnB1dCBpcyB2YWxpZGF0ZWQgYmVmb3Jl
-IGl0IHJlYWNoZXMgdGhlIGhhcmR3YXJlOiB0aGUgZnJhbWUNCj4gc2l6ZSBpcyBsaW1pdGVkIHRv
-IHdoYXQgdGhlIDExLWJpdCBoYXJkd2FyZSBmaWVsZHMgY2FuIGhvbGQsIHRoZSBjcm9wIGFuZA0K
-PiB0aGUgcHlyYW1pZCBsZXZlbCBhcmUgY2hlY2tlZCBhZ2FpbnN0IHRoZSBhbGxvY2F0ZWQgYnVm
-ZmVycywgYW5kIGEgc3RyZWFtDQo+IHRoYXQgZmFpbHMgdG8gc3RhcnQgcmV0dXJucyBpdHMgYnVm
-ZmVycyBpbnN0ZWFkIG9mIGxlYXZpbmcgdGhlIHF1ZXVlDQo+IGRhbmdsaW5nLg0KPiANCj4gVGhl
-IGludGVycnVwdCBpcyByZXF1ZXN0ZWQgYWZ0ZXIgdGhlIHJlZ2lzdGVyIHdpbmRvdywgY2xvY2tz
-IGFuZCB0aGUNCj4gY29tcGxldGlvbiB3b3JrcXVldWUgZXhpc3QsIHNvIGFuIGVhcmx5IGludGVy
-cnVwdCBjYW5ub3QgZGVyZWZlcmVuY2UgYQ0KPiBoYWxmLWluaXRpYWxpc2VkIGRldmljZS4gVGVh
-cmRvd24gZHJhaW5zIHRoZSB3b3JrcXVldWUgYW5kIHVucmVnaXN0ZXJzDQo+IHRoZSBtZWRpYSBk
-ZXZpY2UgYmVmb3JlIHJlbGVhc2luZyB0aGUgcmVzb3VyY2VzLg0KPiANCj4gU2lnbmVkLW9mZi1i
-eTogSnVzdGluIFllaCA8anVzdGluLnllaEBtZWRpYXRlay5jb20+DQo+IA0KPiAtLS0NCg0KW3Nu
-aXBdDQoNCj4gIA0KPiAtQUFFT04gU1JHLUlNWDhQIENPTlRST0xMRVIgTUZEIERSSVZFUg0KPiAt
-TToJVGhvbWFzIFBlcnJvdCA8dGhvbWFzLnBlcnJvdEBib290bGluLmNvbT4NCj4gLVI6CUrDqXLD
-qW1pZSBEYXV0aGVyaWJlcyA8amVyZW1pZS5kYXV0aGVyaWJlc0Bib290bGluLmNvbT4NCj4gLVM6
-CU1haW50YWluZWQNCj4gLUY6CURvY3VtZW50YXRpb24vZGV2aWNldHJlZS9iaW5kaW5ncy9tZmQv
-YWFlb24sc3JnLWlteDhwLW1jdS55YW1sDQo+IC1GOglkcml2ZXJzL2dwaW8vZ3Bpby1hYWVvbi1t
-Y3UuYw0KPiAtRjoJZHJpdmVycy9tZmQvYWFlb24tbWN1LmMNCj4gLUY6CWRyaXZlcnMvd2F0Y2hk
-b2cvYWFlb25fbWN1X3dkdC5jDQo+IC1GOglpbmNsdWRlL2xpbnV4L21mZC9hYWVvbi1tY3UuaA0K
-DQpEbyBub3QgbW9kaWZ5IG90aGVyIGRyaXZlci4NCg0KPiAtDQo+ICBBQUVPTiBVUEJPQVJEIEZQ
-R0EgTUZEIERSSVZFUg0KPiAgTToJVGhvbWFzIFJpY2hhcmQgPHRob21hcy5yaWNoYXJkQGJvb3Rs
-aW4uY29tPg0KPiAgUzoJTWFpbnRhaW5lZA0KPiANCg0KW3NuaXBdDQoNCj4gKw0KPiArLyogQUlF
-IDMuWCBzcGVjaWZpYyBmZWF0dXJlcyAqLw0KPiArDQo+ICsvKiBBSUUgMy5YIERWRlMgYW5kIGNs
-b2NrIG1hbmFnZW1lbnQgKi8NCj4gKyNkZWZpbmUgTVRLX0FJRV9PUFBfU0VUIDENCj4gKyNkZWZp
-bmUgTVRLX0FJRV9DTEtfTEVWRUxfQ05UIDQNCg0KTVRLX0FJRV9PUFBfU0VUIGFuZCBNVEtfQUlF
-X0NMS19MRVZFTF9DTlQgYXJlIHVzZWxlc3MsIGRyb3AgdGhlbS4NCg0KPiArDQo+ICsjZGVmaW5l
-IEZEX1ZFUlNJT04gMTk0NjA1MA0KPiArI2RlZmluZSBBVFRSX1ZFUlNJT04gMTkyOTQwMQ0KDQpG
-RF9WRVJTSU9OIGFuZCBBVFRSX1ZFUlNJT04gYXJlIHVzZWxlc3MsIGRyb3AgdGhlbS4NCg0KPiAr
-DQo+ICsvKiBUaGUgcmVzaXplciBzdGVwIGlzIGEgMTUtYml0IGZyYWN0aW9uLCBzbyB0aGUgcmF0
-aW8gaXMgc2hpZnRlZCBieSB0aGlzLiAqLw0KPiArI2RlZmluZSBTUlpfU1RFUF9GUkFDX0JJVFMg
-MTUNCj4gKw0KDQpbc25pcF0NCg0KPiArDQo+ICtzdHJ1Y3QgYWllX3JzX2NvbmZpZyB7DQo+ICsJ
-Lyogd29yZCAwICovDQo+ICsJdTMyIHNyel92ZXJ0X2ZpcnN0OjE7DQo+ICsJdTMyIHNyel9vdXRw
-dXRfd2FpdF9lbjoxOw0KPiArCXUzMiBzcnpfdmVydF9lbjoxOw0KPiArCXUzMiBzcnpfaG9yaV9l
-bjoxOw0KPiArCXUzMiBmZHJ6X3NjYWxpbmdfY29lZmY6MjsNCj4gKwl1MzIgcnNfc2VsOjE7DQo+
-ICsJdTMyOjI1Ow0KPiArCS8qIHdvcmQgMSAqLw0KPiArCXUzMiBmZHJ6X3hfbWFnOjE0Ow0KPiAr
-CXUzMjoyOw0KPiArCXUzMiBmZHJ6X3lfbWFnOjE0Ow0KPiArCXUzMjoyOw0KPiArCS8qIHdvcmQg
-MiAqLw0KPiArCXUzMiBmZHJ6X3hvZmZzZXQ6OTsNCj4gKwl1MzI6NzsNCj4gKwl1MzIgZmRyel95
-b2Zmc2V0Ojk7DQo+ICsJdTMyOjc7DQo+ICsJLyogd29yZCAzICovDQo+ICsJdTMyIHNyel9ob3Jp
-X3N0ZXA7DQo+ICsJLyogd29yZCA0ICovDQo+ICsJdTMyIHNyel92ZXJ0X3N0ZXA7DQo+ICsJLyoN
-Cj4gKwkgKiB3b3JkcyA1IGFuZCA2OiB0aGUgcmVzaXplciBvZmZzZXRzIGtlZXAgdGhlIHZhbHVl
-cyB0aGUgZmlybXdhcmUNCj4gKwkgKiBsb2FkczsgdGhlIGRyaXZlciBsZWF2ZXMgdGhlbSB1bnRv
-dWNoZWQuDQo+ICsJICovDQoNCkl0J3Mgc3RyYW5nZSB0aGF0IHlvdSBsb2FkIGRhdGEgZnJvbSBm
-aXJtd2FyZS4NCkV2ZXJ5IG9uZSBjb3VsZCByZWFkIHRoZXNlIGRhdGEgZnJvbSB0aGUgZmlybXdh
-cmUgYmluYXJ5IGZpbGUNCmFuZCB3cml0ZSBpdCBpbiBkcml2ZXIgZGlyZWN0bHkgdG8gcHJldmVu
-dCBsb2FkIGZpcm13YXJlLg0KDQpFeHBsYWluIHdoeSB5b3UgdXNpbmcgZmlybXdhcmUgYmVjYXVz
-ZSB3cml0aW5nIGRhdGEgZGlyZWN0bHkgaW4gZHJpdmVyIGlzIGJldHRlci4NCg0KPiArCS8qIHdv
-cmQgNSAqLw0KPiArCXUzMiBzcnpfaG9yaV9zdWJfb2ZzdDoxNTsNCj4gKwl1MzI6MTsNCj4gKwl1
-MzIgc3J6X2hvcmlfaW50X29mc3Q6MTY7DQo+ICsJLyogd29yZCA2ICovDQo+ICsJdTMyIHNyel92
-ZXJ0X3N1Yl9vZnN0OjE1Ow0KPiArCXUzMjoxOw0KPiArCXUzMiBzcnpfdmVydF9pbnRfb2ZzdDox
-NjsNCj4gKwkvKiB3b3JkIDcgKi8NCj4gKwl1MzIgaW5wdXRfaW1nX2h0OjExOw0KPiArCXUzMjo1
-Ow0KPiArCXUzMiBpbnB1dF9pbWdfd2Q6MTE7DQo+ICsJdTMyOjU7DQo+ICsNCg0KW3NuaXBdDQoN
-Cj4gKw0KPiArc3RydWN0IG10a19haWVfZGV2IHsNCj4gKwlzdHJ1Y3QgZGV2aWNlICpkZXY7DQo+
-ICsJc3RydWN0IG10a19haWVfY3R4ICpjdHg7DQo+ICsJc3RydWN0IHY0bDJfbTJtX2RldiAqbTJt
-X2RldjsNCj4gKwlzdHJ1Y3QgYWllX3BhcmEgKmJhc2VfcGFyYTsNCj4gKwlzdHJ1Y3QgYWllX2Zk
-X2RtYV9wYXJhICpkbWFfcGFyYTsNCj4gKw0KPiArCXN0cnVjdCBhaWVfZW5xX2luZm8gY2ZnOw0K
-PiArCXN0cnVjdCBhaWVfZW5xX2luZm8gKmFpZV9jZmc7DQo+ICsJc3RydWN0IHY0bDJfbXRrX2Fp
-ZV9yZXN1bHQgKnJlc3VsdDsNCj4gKwlzdHJ1Y3Qgd29ya3F1ZXVlX3N0cnVjdCAqZnJhbWVfZG9u
-ZV93cTsNCj4gKwl2b2lkIF9faW9tZW0gKmZkX2Jhc2U7DQo+ICsJY29uc3Qgc3RydWN0IG10a19h
-aWVfdmFyaWFudCAqdmFyaWFudDsNCj4gKwkvKiBSdW50aW1lIEZMRCBhdmFpbGFiaWxpdHk7IGNs
-ZWFyZWQgaWYgdGhlIGZpcm13YXJlIGlzIG1pc3NpbmcuICovDQo+ICsJYm9vbCBmbGRfYXZhaWxh
-YmxlOw0KDQpNb3ZlIHRoaXMgdG8gZmxkIHBhdGNoLg0KDQo+ICsNCj4gKwkvKiBJbnB1dCBCdWZm
-ZXIgUG9pbnRlciAqLw0KPiArCXN0cnVjdCBpbWVtX2J1Zl9pbmZvIHJzX2NmZ19kYXRhOw0KPiAr
-CXN0cnVjdCBpbWVtX2J1Zl9pbmZvIGZkX2NmZ19kYXRhOw0KPiArCXN0cnVjdCBpbWVtX2J1Zl9p
-bmZvIHl1djJyZ2JfY2ZnX2RhdGE7DQo+ICsJLyogSFcgT3V0cHV0IEJ1ZmZlciBQb2ludGVyICov
-DQo+ICsJc3RydWN0IGltZW1fYnVmX2luZm8gcnNfb3V0cHV0X2h3Ow0KPiArCXN0cnVjdCBpbWVt
-X2J1Zl9pbmZvIGZkX2RtYV9odzsNCj4gKwlzdHJ1Y3QgaW1lbV9idWZfaW5mbyBmZF9kbWFfcmVz
-dWx0X2h3Ow0KPiArCXN0cnVjdCBpbWVtX2J1Zl9pbmZvIGZkX2tlcm5lbF9odzsNCj4gKwlzdHJ1
-Y3QgYWllX3N0YXRpY19pbmZvX2VsZW1lbnQgc3RfaW5mb1tGRF9MT09QX05VTV07DQo+ICsNCg0K
-W3NuaXBdDQoNCj4gK3N0YXRpYyB2b2lkIGFpZV91cGRhdGVfZmRkbWFfYnVmKHN0cnVjdCBtdGtf
-YWllX2RldiAqZmQpDQo+ICt7DQoNCmFpZV91cGRhdGVfZmRkbWFfYnVmKCkgaXMgYWxtb3N0IHRo
-ZSBzYW1lIGFzIGFpZV9hcnJhbmdlX2ZkZG1hX2J1ZigpLA0Kc28gdHJ5IHRvIG1lcmdlIHRoZSBj
-b21tb24gcGFydC4NCg0KPiArCXN0cnVjdCBhaWVfc3RhdGljX2luZm9fZWxlbWVudCAqcHN0diA9
-IGZkLT5zdF9pbmZvOw0KPiArCXU4IGkgPSAwLCBqID0gMDsNCj4gKw0KPiArCS8qIDE5fjI3ICov
-DQo+ICsJZmQtPmRtYV9wYXJhLT5mZF9vdXRfaHdfcGFbMTldWzBdID0NCj4gKwkJZmQtPmRtYV9w
-YXJhLT5mZF9vdXRfaHdfcGFbMThdWzFdICsNCj4gKwkJcHN0dlsxOF0uZmRfd2RtYV9zaXplWzFd
-Ow0KPiArCWZkLT5kbWFfcGFyYS0+ZmRfb3V0X2h3X3BhWzE5XVsxXSA9DQo+ICsJCWZkLT5kbWFf
-cGFyYS0+ZmRfb3V0X2h3X3BhWzE5XVswXSArDQo+ICsJCXBzdHZbMTldLm91dF94c2l6ZV9wbHVz
-XzE7DQo+ICsJZmQtPmRtYV9wYXJhLT5mZF9vdXRfaHdfcGFbMjBdWzBdID0NCj4gKwkJZmQtPmRt
-YV9wYXJhLT5mZF9vdXRfaHdfcGFbMTldWzBdICsNCj4gKwkJMiAqIHBzdHZbMjBdLm91dF94c2l6
-ZV9wbHVzXzE7DQo+ICsJZmQtPmRtYV9wYXJhLT5mZF9vdXRfaHdfcGFbMjBdWzFdID0NCj4gKwkJ
-ZmQtPmRtYV9wYXJhLT5mZF9vdXRfaHdfcGFbMTldWzBdICsNCj4gKwkJMyAqIHBzdHZbMjBdLm91
-dF94c2l6ZV9wbHVzXzE7DQo+ICsJZmQtPmRtYV9wYXJhLT5mZF9vdXRfaHdfcGFbMjFdWzBdID0N
-Cj4gKwkJZmQtPmRtYV9wYXJhLT5mZF9vdXRfaHdfcGFbMTldWzBdICsNCj4gKwkJNCAqIHBzdHZb
-MjFdLm91dF94c2l6ZV9wbHVzXzE7DQo+ICsNCg0KW3NuaXBdDQoNCj4gKw0KPiArc3RhdGljIGlu
-dCBhaWVfY29uZmlnX3kycihzdHJ1Y3QgbXRrX2FpZV9kZXYgKmZkLCBzdHJ1Y3QgYWllX2VucV9p
-bmZvICphaWVfY2ZnLA0KPiArCQkJICBpbnQgbW9kZSkNCj4gK3sNCj4gKwlzdHJ1Y3QgYWllX3l1
-djJyZ2JfY29uZmlnICpjZmcgPSBOVUxMOw0KPiArCXUzMiBpbWdfYWRkciA9IDA7DQo+ICsJdTMy
-IGltZ19hZGRyX1VWID0gMDsNCj4gKwl1MzIgaW1nX29mZiA9IDA7DQo+ICsJdTMyIGltZ19vZmZf
-dXYgPSAwOw0KPiArCXUzMiBzcmNidWYsIHNyY2J1Zl9VViA9IDA7DQo+ICsJdTE2IHhtYWdfMCA9
-IDAsIHltYWdfMCA9IDA7DQo+ICsJdTE2IHB5bTBfb3V0X3cgPSAwOw0KPiArCXUxNiBweW0wX291
-dF9oID0gMDsNCj4gKwl1MTYgc3RyaWRlX3B5bTBfb3V0X3cgPSAwOw0KPiArCXUxNiBzcl9jcnBf
-dyA9IDA7DQo+ICsJdTE2IHNyX2NycF9oID0gMDsNCj4gKwl1MzIgeTFfc3RyaWRlID0gMDsNCj4g
-Kwlib29sIGNvMiA9IGZhbHNlOw0KPiArDQo+ICsJaWYgKCFhaWVfY2ZnLT5lbl9yb2kpIHsNCj4g
-KwkJaW1nX29mZiA9IDA7DQo+ICsJCWltZ19vZmZfdXYgPSAwOw0KPiArCX0gZWxzZSB7DQo+ICsJ
-CXN3aXRjaCAoYWllX2NmZy0+c3JjX2ltZ19mbXQpIHsNCj4gKwkJY2FzZSBGTVRfTU9OTzoNCj4g
-KwkJY2FzZSBGTVRfWVVWXzJQOg0KPiArCQljYXNlIEZNVF9ZVlVfMlA6DQo+ICsJCQl5MV9zdHJp
-ZGUgPSBhaWVfY2ZnLT5zcmNfaW1nX3N0cmlkZSAqIGFpZV9jZmctPnNyY19yb2kueTE7DQo+ICsJ
-CQlpbWdfb2ZmID0geTFfc3RyaWRlICsgYWllX2NmZy0+c3JjX3JvaS54MTsNCj4gKwkJCWltZ19v
-ZmZfdXYgPSBpbWdfb2ZmOw0KPiArCQkJYnJlYWs7DQo+ICsJCWNhc2UgRk1UX1lVVjQyMF8yUDoN
-Cj4gKwkJY2FzZSBGTVRfWVVWNDIwXzFQOg0KPiArCQkJeTFfc3RyaWRlID0gYWllX2NmZy0+c3Jj
-X2ltZ19zdHJpZGUgKiBhaWVfY2ZnLT5zcmNfcm9pLnkxOw0KPiArCQkJaW1nX29mZiA9IHkxX3N0
-cmlkZSArIGFpZV9jZmctPnNyY19yb2kueDE7DQo+ICsJCQlpbWdfb2ZmX3V2ID0geTFfc3RyaWRl
-IC8gMiArIGFpZV9jZmctPnNyY19yb2kueDE7DQo+ICsJCQlicmVhazsNCj4gKwkJY2FzZSBGTVRf
-WVVZVjoNCj4gKwkJY2FzZSBGTVRfWVZZVToNCj4gKwkJY2FzZSBGTVRfVVlWWToNCj4gKwkJY2Fz
-ZSBGTVRfVllVWToNCj4gKwkJCXkxX3N0cmlkZSA9IGFpZV9jZmctPnNyY19pbWdfc3RyaWRlICog
-YWllX2NmZy0+c3JjX3JvaS55MTsNCj4gKwkJCWltZ19vZmYgPSB5MV9zdHJpZGUgKyBhaWVfY2Zn
-LT5zcmNfcm9pLngxICogMjsNCj4gKwkJCWltZ19vZmZfdXYgPSBpbWdfb2ZmOw0KPiArCQkJYnJl
-YWs7DQo+ICsJCWRlZmF1bHQ6DQo+ICsJCQlkZXZfZXJyKGZkLT5kZXYsICJBSUUgZXJyb3I6IFVu
-c3VwcG9ydCBpbnB1dCBmb3JtYXQgJWQiLA0KPiArCQkJCWFpZV9jZmctPnNyY19pbWdfZm10KTsN
-Cj4gKwkJCXJldHVybiAtRUlOVkFMOw0KPiArCQl9DQo+ICsJfQ0KDQpUaGUgY29kZSBjb3VsZCBi
-ZSBtb3JlIGNsZWFyOg0KDQovKiBQZXIgc291cmNlIGZvcm1hdCBwcm9wZXJ0aWVzIHVzZWQgYnkg
-dGhlIFlVVjJSR0Igc3RhZ2UgKi8NCnN0cnVjdCBhaWVfeTJyX2ZtdCB7DQogICAgICAgICAgdTgg
-YnBwOyAgICAgICAgICAgICAvKiBieXRlcyBwZXIgcGl4ZWwgaW4gcGxhbmUgMCAqLw0KICAgICAg
-ICAgIHU4IGJ1c19zaXplOyAgIC8qIGluMC9pbjEgYnVzIHNpemUgKi8NCiAgICAgICAgICBib29s
-IHV2OyAgIC8qIGhhcyBhIGNocm9tYSBwbGFuZSByZWFkIG9uIGlucHV0IDEgKi8NCiAgICAgICAg
-ICBib29sIGNvMjsgICAgICAgICAvKiA0OjI6MCwgY2hyb21hIGlzIHVwc2FtcGxlZCBieSB0aGUg
-QzAyIGJsb2NrICovDQp9Ow0KIA0Kc3RhdGljIGNvbnN0IHN0cnVjdCBhaWVfeTJyX2ZtdCBhaWVf
-eTJyX2ZtdHNbXSA9IHsNCiAgICAgICAgICBbRk1UX1lVVl8yUF0gICAgICAgICA9IHsgLmJwcCA9
-IDEsIC5idXNfc2l6ZSA9IDEsIC51diA9IHRydWUgfSwNCiAgICAgICAgICBbRk1UX1lWVV8yUF0g
-ICAgICAgICA9IHsgLmJwcCA9IDEsIC5idXNfc2l6ZSA9IDEsIC51diA9IHRydWUgfSwNCiAgICAg
-ICAgICBbRk1UX1lVWVZdICAgID0geyAuYnBwID0gMiwgLmJ1c19zaXplID0gMyB9LA0KICAgICAg
-ICAgIFtGTVRfWVZZVV0gICAgPSB7IC5icHAgPSAyLCAuYnVzX3NpemUgPSAzIH0sDQogICAgICAg
-ICAgW0ZNVF9VWVZZXSAgICA9IHsgLmJwcCA9IDIsIC5idXNfc2l6ZSA9IDMgfSwNCiAgICAgICAg
-ICBbRk1UX1ZZVVldICAgID0geyAuYnBwID0gMiwgLmJ1c19zaXplID0gMyB9LA0KICAgICAgICAg
-IFtGTVRfTU9OT10gPSB7IC5icHAgPSAxLCAuYnVzX3NpemUgPSAwIH0sDQogICAgICAgICAgW0ZN
-VF9ZVVY0MjBfMlBdID0geyAuYnBwID0gMSwgLmJ1c19zaXplID0gMCwgLnV2ID0gdHJ1ZSwgLmNv
-MiA9IHRydWUgfSwNCiAgICAgICAgICBbRk1UX1lVVjQyMF8xUF0gPSB7IC5icHAgPSAxLCAuYnVz
-X3NpemUgPSAwLCAudXYgPSB0cnVlLCAuY28yID0gdHJ1ZSB9LA0KfTsNCg0KZiA9ICZhaWVfeTJy
-X2ZtdHNbYWllX2NmZy0+c3JjX2ltZ19mbXRdOw0KeV9vZmYgPSBhaWVfY2ZnLT5zcmNfaW1nX3N0
-cmlkZSAqIHJvaS0+eTE7DQpvZmYgPSB5X29mZiArIHJvaS0+eDEgKiBmLT5icHA7DQpvZmZfdXYg
-PSBmLT5jbzIgPyB5X29mZiAvIDIgKyByb2ktPngxIDogb2ZmOw0KDQo+ICsNCj4gKwlpbWdfYWRk
-ciA9IGFpZV9jZmctPnNyY19pbWdfYWRkciArIGltZ19vZmY7DQo+ICsJaW1nX2FkZHJfVVYgPSBh
-aWVfY2ZnLT5zcmNfaW1nX2FkZHJfdXYgKyBpbWdfb2ZmX3V2Ow0KPiArDQo+ICsJc3JjYnVmID0g
-aW1nX2FkZHI7DQo+ICsJaWYgKGFpZV9jZmctPnNyY19pbWdfZm10ID09IEZNVF9ZVVY0MjBfMlAg
-fHwNCj4gKwkgICAgYWllX2NmZy0+c3JjX2ltZ19mbXQgPT0gRk1UX1lVVjQyMF8xUCB8fA0KPiAr
-CSAgICBhaWVfY2ZnLT5zcmNfaW1nX2ZtdCA9PSBGTVRfWVVWXzJQIHx8DQo+ICsJICAgIGFpZV9j
-ZmctPnNyY19pbWdfZm10ID09IEZNVF9ZVlVfMlApDQo+ICsJCXNyY2J1Zl9VViA9IGltZ19hZGRy
-X1VWOw0KPiArCWVsc2UNCj4gKwkJc3JjYnVmX1VWID0gMDsNCj4gKw0KPiArCWlmIChtb2RlID09
-IEZETU9ERSkgew0KPiArCQlzcl9jcnBfdyA9IGZkLT5iYXNlX3BhcmEtPmNyb3Bfd2lkdGg7DQo+
-ICsJCXNyX2NycF9oID0gZmQtPmJhc2VfcGFyYS0+Y3JvcF9oZWlnaHQ7DQo+ICsJCWNmZyA9IGZk
-LT5iYXNlX3BhcmEtPmZkX3l1djJyZ2JfY2ZnX3ZhOw0KPiArCQlweW0wX291dF93ID0gZmQtPmJh
-c2VfcGFyYS0+cHlyYW1pZF93aWR0aDsNCj4gKwl9DQo+ICsNCj4gKwlweW0wX291dF9oID0gcHlt
-MF9vdXRfdyAqIHNyX2NycF9oIC8gc3JfY3JwX3c7DQo+ICsNCj4gKwlpZiAocHltMF9vdXRfdyAh
-PSAwKSB7DQo+ICsJCXhtYWdfMCA9IDUxMiAqIHNyX2NycF93IC8gcHltMF9vdXRfdzsNCj4gKwkJ
-eW1hZ18wID0geG1hZ18wOw0KPiArCX0NCg0KVGhpcyBpcyBhYm91dCBzY2FsaW5nLCBhbmQgb3Ro
-ZXIgc2NhbGluZyBzZXR0aW5nIGlzIGluIHRoZSBlbmQgb2YgdGhpcyBmdW5jdGlvbiwNCnNvIG1v
-dmUgdGhlc2UgY29kZSB0byB0aGVyZS4NCkJlY2F1c2UgaG9yaXpvbnRhbCBzY2FsaW5nIHJhdGlv
-IGlzIGlkZW50aWNhbCB0byB2ZXJ0aWNhbCBzY2FsaW5nIHJhdGlvLA0KdXNlIG9uZSB2YXJpYWJs
-ZSAnbWFnJyBpcyBlbm91Z2guDQoNCj4gKw0KPiArCWNmZy0+c3JjX2Zvcm1hdCA9IGFpZV9jZmct
-PnNyY19pbWdfZm10Ow0KPiArCWlmIChhaWVfY2ZnLT5zcmNfaW1nX2ZtdCA9PSBGTVRfWVVWNDIw
-XzJQIHx8DQo+ICsJICAgIGFpZV9jZmctPnNyY19pbWdfZm10ID09IEZNVF9ZVVY0MjBfMVApDQo+
-ICsJCWNmZy0+c3JjX2Zvcm1hdCA9IDB4MzsNCj4gKw0KPiArCWNmZy0+aW5wdXRfaW1nX2h0ID0g
-c3JfY3JwX2g7DQo+ICsJY2ZnLT5pbnB1dF9pbWdfd2QgPSBzcl9jcnBfdzsNCj4gKwljZmctPm91
-dHB1dF9pbWdfaHQgPSBweW0wX291dF9oOw0KPiArCWNmZy0+b3V0cHV0X2ltZ193ZCA9IHB5bTBf
-b3V0X3c7DQo+ICsNCj4gKwlzd2l0Y2ggKGFpZV9jZmctPnNyY19pbWdfZm10KSB7DQo+ICsJY2Fz
-ZSBGTVRfWVVWXzJQOg0KPiArCWNhc2UgRk1UX1lWVV8yUDoNCj4gKwkJY2ZnLT5yYV8wX2VuID0g
-MTsNCj4gKwkJY2ZnLT5yYV8xX2VuID0gMTsNCj4gKwkJY2ZnLT5pbjBfYnVzX3NpemUgPSAxOw0K
-PiArCQljZmctPmluMV9idXNfc2l6ZSA9IDE7DQo+ICsJCWJyZWFrOw0KPiArCWNhc2UgRk1UX01P
-Tk86DQo+ICsJCWNmZy0+cmFfMF9lbiA9IDE7DQo+ICsJCWNmZy0+cmFfMV9lbiA9IDA7DQo+ICsJ
-CWNmZy0+aW4wX2J1c19zaXplID0gMDsNCj4gKwkJY2ZnLT5pbjFfYnVzX3NpemUgPSAwOw0KPiAr
-CQlicmVhazsNCj4gKwljYXNlIEZNVF9ZVVlWOg0KPiArCWNhc2UgRk1UX1lWWVU6DQo+ICsJY2Fz
-ZSBGTVRfVVlWWToNCj4gKwljYXNlIEZNVF9WWVVZOg0KPiArCQljZmctPnJhXzBfZW4gPSAxOw0K
-PiArCQljZmctPnJhXzFfZW4gPSAwOw0KPiArCQljZmctPmluMF9idXNfc2l6ZSA9IDM7DQo+ICsJ
-CWNmZy0+aW4xX2J1c19zaXplID0gMzsNCj4gKwkJYnJlYWs7DQo+ICsJfQ0KPiArDQo+ICsJaWYg
-KGFpZV9jZmctPnNyY19pbWdfZm10ID09IEZNVF9ZVVY0MjBfMlAgfHwNCj4gKwkgICAgYWllX2Nm
-Zy0+c3JjX2ltZ19mbXQgPT0gRk1UX1lVVjQyMF8xUCkgew0KPiArCQljbzIgPSB0cnVlOw0KPiAr
-CQljZmctPnJhXzBfZW4gPSAxOw0KPiArCQljZmctPnJhXzFfZW4gPSAxOw0KPiArCQljZmctPmlu
-MF9idXNfc2l6ZSA9IDA7DQo+ICsJCWNmZy0+aW4xX2J1c19zaXplID0gMDsNCj4gKwl9DQoNClRo
-ZSBjb2RlIGNvdWxkIGJlIG1vcmUgY2xlYXI6DQoNCmNmZy0+cmFfMF9lbiA9IDE7DQpjZmctPnJh
-XzFfZW4gPSBmLT51djsNCmNmZy0+aW4wX2J1c19zaXplID0gZi0+YnVzX3NpemU7DQpjZmctPmlu
-MV9idXNfc2l6ZSA9IGYtPmJ1c19zaXplOw0KY2ZnLT5jMDJfZW4gPSBmLT5jbzI7DQoNCj4gKw0K
-PiArCWlmIChhaWVfY2ZnLT5lbl9yb2kpIHsNCj4gKwkJY2ZnLT5pbjBfeHNpemUgPSBkaWZfeChh
-aWVfY2ZnKTsNCj4gKwkJY2ZnLT5pbjBfeXNpemUgPSBkaWZfeShhaWVfY2ZnKTsNCj4gKwkJaWYg
-KGNvMikgew0KPiArCQkJY2ZnLT5pbjFfeHNpemUgPSBkaWZfeChhaWVfY2ZnKTsNCj4gKwkJCWNm
-Zy0+aW4xX3lzaXplID0gZGlmX3koYWllX2NmZykgLyAyOw0KPiArCQl9IGVsc2Ugew0KPiArCQkJ
-Y2ZnLT5pbjFfeHNpemUgPSBkaWZfeChhaWVfY2ZnKTsNCj4gKwkJCWNmZy0+aW4xX3lzaXplID0g
-ZGlmX3koYWllX2NmZyk7DQo+ICsJCX0NCj4gKwl9IGVsc2Ugew0KPiArCQljZmctPmluMF94c2l6
-ZSA9IHNyX2NycF93IC0gMTsNCj4gKwkJY2ZnLT5pbjBfeXNpemUgPSBzcl9jcnBfaCAtIDE7DQo+
-ICsJCWNmZy0+aW4xX3hzaXplID0gc3JfY3JwX3cgLSAxOw0KPiArCQljZmctPmluMV95c2l6ZSA9
-IGNvMiA/IHNyX2NycF9oIC8gMiAtIDEgOiBzcl9jcnBfaCAtIDE7DQo+ICsJfQ0KPiArCWlmIChh
-aWVfY2ZnLT5zcmNfaW1nX2ZtdCA9PSBGTVRfWVVZViB8fA0KPiArCSAgICBhaWVfY2ZnLT5zcmNf
-aW1nX2ZtdCA9PSBGTVRfWVZZVSB8fA0KPiArCSAgICBhaWVfY2ZnLT5zcmNfaW1nX2ZtdCA9PSBG
-TVRfVVlWWSB8fA0KPiArCSAgICBhaWVfY2ZnLT5zcmNfaW1nX2ZtdCA9PSBGTVRfVllVWSkgew0K
-PiArCQlpZiAoYWllX2NmZy0+ZW5fcm9pKSB7DQo+ICsJCQljZmctPmluMF94c2l6ZSA9IDIgKiAo
-ZGlmX3goYWllX2NmZykgKyAxKSAtIDE7DQo+ICsJCQljZmctPmluMV94c2l6ZSA9IDIgKiAoZGlm
-X3goYWllX2NmZykgKyAxKSAtIDE7DQo+ICsJCX0gZWxzZSB7DQo+ICsJCQljZmctPmluMF94c2l6
-ZSA9IDIgKiBzcl9jcnBfdyAtIDE7DQo+ICsJCQljZmctPmluMV94c2l6ZSA9IDIgKiBzcl9jcnBf
-dyAtIDE7DQo+ICsJCX0NCj4gKwl9DQo+ICsNCj4gKwljZmctPmluMF9zdHJpZGUgPSBhaWVfY2Zn
-LT5zcmNfaW1nX3N0cmlkZTsNCj4gKwljZmctPmluMV9zdHJpZGUgPSBhaWVfY2ZnLT5zcmNfaW1n
-X3N0cmlkZTsNCj4gKw0KPiArCWNmZy0+YzAyX2VuID0gY28yOw0KPiArCWNmZy0+YzAyX2Nyb3Bf
-eHN0YXJ0ID0gMDsNCj4gKwljZmctPmMwMl9jcm9wX3lzdGFydCA9IDA7DQo+ICsJY2ZnLT5jMDJf
-Y3JvcF94ZW5kID0gYWllX2NmZy0+ZW5fcm9pID8gZGlmX3goYWllX2NmZykgOiBzcl9jcnBfdyAt
-IDE7DQo+ICsJY2ZnLT5jMDJfY3JvcF95ZW5kID0gYWllX2NmZy0+ZW5fcm9pID8gZGlmX3koYWll
-X2NmZykgOiBzcl9jcnBfaCAtIDE7DQo+ICsNCj4gKwlzdHJpZGVfcHltMF9vdXRfdyA9IHJvdW5k
-X3VwKHB5bTBfb3V0X3csIDgpOw0KPiArDQo+ICsJY2ZnLT5vdXQwX3hzaXplID0gcHltMF9vdXRf
-dyAtIDE7DQo+ICsJY2ZnLT5vdXQwX3lzaXplID0gcHltMF9vdXRfaCAtIDE7DQo+ICsJY2ZnLT5v
-dXQxX3hzaXplID0gcHltMF9vdXRfdyAtIDE7DQo+ICsJY2ZnLT5vdXQxX3lzaXplID0gcHltMF9v
-dXRfaCAtIDE7DQo+ICsJY2ZnLT5vdXQyX3hzaXplID0gcHltMF9vdXRfdyAtIDE7DQo+ICsJY2Zn
-LT5vdXQyX3lzaXplID0gcHltMF9vdXRfaCAtIDE7DQo+ICsJY2ZnLT5vdXQwX3N0cmlkZSA9IHN0
-cmlkZV9weW0wX291dF93Ow0KPiArCWNmZy0+b3V0MV9zdHJpZGUgPSBzdHJpZGVfcHltMF9vdXRf
-dzsNCj4gKwljZmctPm91dDJfc3RyaWRlID0gc3RyaWRlX3B5bTBfb3V0X3c7DQo+ICsNCj4gKwlp
-ZiAoYWllX2NmZy0+ZW5fcGFkZGluZykgew0KPiArCQljZmctPnBhZGRpbmdfZW4gPSAxOw0KPiAr
-CQljZmctPnBhZGRpbmdfdXAgPSBhaWVfY2ZnLT5zcmNfcGFkZGluZy51cDsNCj4gKwkJY2ZnLT5w
-YWRkaW5nX2Rvd24gPSBhaWVfY2ZnLT5zcmNfcGFkZGluZy5kb3duOw0KPiArCQljZmctPnBhZGRp
-bmdfbGVmdCA9IGFpZV9jZmctPnNyY19wYWRkaW5nLmxlZnQ7DQo+ICsJCWNmZy0+cGFkZGluZ19y
-aWdodCA9IGFpZV9jZmctPnNyY19wYWRkaW5nLnJpZ2h0Ow0KPiArCX0gZWxzZSB7DQo+ICsJCWNm
-Zy0+cGFkZGluZ19lbiA9IDA7DQo+ICsJCWNmZy0+cGFkZGluZ191cCA9IDA7DQo+ICsJCWNmZy0+
-cGFkZGluZ19kb3duID0gMDsNCj4gKwkJY2ZnLT5wYWRkaW5nX2xlZnQgPSAwOw0KPiArCQljZmct
-PnBhZGRpbmdfcmlnaHQgPSAwOw0KPiArCX0NCj4gKw0KPiArCWNmZy0+aW5fZm1fYmFzZV9hZHJb
-MF0gPSBzcmNidWY7DQo+ICsJY2ZnLT5pbl9mbV9iYXNlX2FkclsxXSA9IHNyY2J1Zl9VVjsNCj4g
-Kw0KPiArCWNmZy0+b3V0X2ZtX2Jhc2VfYWRyWzBdID0gKHUzMilmZC0+YmFzZV9wYXJhLT5yc19w
-eW1fcnN0X3BhWzBdWzBdOw0KPiArCWNmZy0+b3V0X2ZtX2Jhc2VfYWRyWzFdID0gKHUzMilmZC0+
-YmFzZV9wYXJhLT5yc19weW1fcnN0X3BhWzBdWzFdOw0KPiArCWNmZy0+b3V0X2ZtX2Jhc2VfYWRy
-WzJdID0gKHUzMilmZC0+YmFzZV9wYXJhLT5yc19weW1fcnN0X3BhWzBdWzJdOw0KPiArDQo+ICsJ
-Y2ZnLT5mZHJ6X3hfbWFnID0geG1hZ18wOw0KPiArCWNmZy0+ZmRyel95X21hZyA9IHltYWdfMDsN
-Cj4gKw0KPiArCWlmIChzcl9jcnBfdyA+PSBweW0wX291dF93KSB7DQo+ICsJCWNmZy0+cnNfc2Vs
-ID0gMDsNCj4gKwkJY2ZnLT5zcnpfaG9yaV9lbiA9IDA7DQo+ICsJCWNmZy0+c3J6X3ZlcnRfZW4g
-PSAwOw0KPiArCQljZmctPnNyel9vdXRwdXRfd2FpdF9lbiA9IDA7DQo+ICsJCWNmZy0+c3J6X2hv
-cmlfc3RlcCA9IDA7DQo+ICsJCWNmZy0+c3J6X3ZlcnRfc3RlcCA9IDA7DQo+ICsJfSBlbHNlIHsN
-Cj4gKwkJY2ZnLT5yc19zZWwgPSAxOw0KPiArCQljZmctPnNyel9ob3JpX2VuID0gMTsNCj4gKwkJ
-Y2ZnLT5zcnpfdmVydF9lbiA9IDE7DQo+ICsJCWNmZy0+c3J6X291dHB1dF93YWl0X2VuID0gMTsN
-Cj4gKwkJY2ZnLT5zcnpfaG9yaV9zdGVwID0gKChzcl9jcnBfdyAtIDEpIDw8IFNSWl9TVEVQX0ZS
-QUNfQklUUykgLw0KPiArCQkJCSAgICAgKHB5bTBfb3V0X3cgLSAxKTsNCj4gKwkJY2ZnLT5zcnpf
-dmVydF9zdGVwID0gKChzcl9jcnBfaCAtIDEpIDw8IFNSWl9TVEVQX0ZSQUNfQklUUykgLw0KPiAr
-CQkJCSAgICAgKHB5bTBfb3V0X2ggLSAxKTsNCj4gKwl9DQo+ICsNCj4gKwlpZiAoZmQtPnZhcmlh
-bnQtPmh3X3ZlcnNpb24gPT0gMzEpIHsNCj4gKwkJY2ZnLT5yZXNlcnZlZFswXSA9IDB4MDIwMjAy
-MDI7DQo+ICsJCWNmZy0+cmVzZXJ2ZWRbMV0gPSAweDAyMDIwMjAyOw0KPiArCX0NCj4gKw0KPiAr
-CXJldHVybiAwOw0KPiArfQ0KPiArDQoNCltzbmlwXQ0KDQo+ICtzdGF0aWMgaW50IGFpZV9jb25m
-aWdfbmV0d29yayhzdHJ1Y3QgbXRrX2FpZV9kZXYgKmZkLA0KPiArCQkJICAgICAgc3RydWN0IGFp
-ZV9lbnFfaW5mbyAqYWllX2NmZykNCj4gK3sNCj4gKwlzdHJ1Y3QgYWllX2ZkX2NvbmZpZyAqZmRf
-Y2ZnID0gTlVMTDsNCj4gKwlzdHJ1Y3QgYWllX2ZkX2NvbmZpZyAqZmRfY3VyX2NmZyA9IE5VTEw7
-DQo+ICsJdTE2IGNvbnZfd2lkdGggPSAwOw0KPiArCXUxNiBjb252X2hlaWdodCA9IDA7DQo+ICsJ
-dTE2IGZkX3hzaXplWzRdID0geyAwLCAwLCAwLCAwIH07DQo+ICsJdTggaSA9IDA7DQo+ICsJdTgg
-aiA9IDA7DQo+ICsJdTggdWNoID0gMDsNCj4gKwl1OCB1bG9vcCA9IDA7DQo+ICsJdTE2IHB5cmFt
-aWQwX291dF93ID0gMDsNCj4gKwl1MTYgcHlyYW1pZDBfb3V0X2ggPSAwOw0KPiArCXUxNiBweXJh
-bWlkMV9vdXRfaCA9IDA7DQo+ICsJdTE2IHB5cmFtaWQyX291dF9oID0gMDsNCj4gKwl1MTYgaW5w
-dXRfaGVpZ2h0ID0gMDsNCj4gKwl1MTYgb3V0X2hlaWdodCA9IDA7DQo+ICsJdTE2IG91dF95c2l6
-ZV9wbHVzXzEgPSAwOw0KPiArCXUxNiBvdXRfeXNpemVfcGx1c18xX3N0cmlkZTIgPSAwOw0KPiAr
-CXUzMiBzcl9jcnBfdyA9IDA7DQo+ICsJdTMyIHNyX2NycF9oID0gMDsNCj4gKwlzdHJ1Y3QgYWll
-X3N0YXRpY19pbmZvX2VsZW1lbnQgKnBzdHYgPSBmZC0+c3RfaW5mbzsNCj4gKwl1MzIgY2FsX3gg
-PSAwOw0KPiArCXUzMiBjYWxfeSA9IDA7DQo+ICsNCj4gKwlpZiAoYWllX2NmZy0+c2VsX21vZGUg
-PT0gRkRNT0RFKSB7DQo+ICsJCXNyX2NycF93ID0gZmQtPmJhc2VfcGFyYS0+Y3JvcF93aWR0aDsN
-Cj4gKwkJc3JfY3JwX2ggPSBmZC0+YmFzZV9wYXJhLT5jcm9wX2hlaWdodDsNCj4gKwl9DQo+ICsN
-Cj4gKwlweXJhbWlkMF9vdXRfdyA9IGZkLT5iYXNlX3BhcmEtPnB5cmFtaWRfd2lkdGg7DQo+ICsJ
-cHlyYW1pZDBfb3V0X2ggPSBweXJhbWlkMF9vdXRfdyAqIHNyX2NycF9oIC8gc3JfY3JwX3c7DQo+
-ICsNCj4gKwlweXJhbWlkMV9vdXRfaCA9IHB5cmFtaWQwX291dF9oIC8gMjsNCj4gKwlweXJhbWlk
-Ml9vdXRfaCA9IHB5cmFtaWQxX291dF9oIC8gMjsNCj4gKw0KPiArCWZkX2NmZyA9IGZkLT5iYXNl
-X3BhcmEtPmZkX2ZkX2NmZ192YTsNCj4gKw0KPiArCWZvciAoaSA9IDA7IGkgPCBGRF9MT09QX05V
-TTsgaSsrKSB7DQo+ICsJCWZkX2N1cl9jZmcgPSAmZmRfY2ZnW2ldOw0KPiArCQlmZF9jdXJfY2Zn
-LT5pbnB1dF9yb3RhdGUgPSBhaWVfY2ZnLT5yb3RhdGVfZGVncmVlOw0KPiArDQo+ICsJCWlmIChp
-ID09IDApDQo+ICsJCQlpbnB1dF9oZWlnaHQgPSBweXJhbWlkMl9vdXRfaDsNCj4gKwkJZWxzZSBp
-ZiAoaSA9PSAoUlBOMl9MT09QX05VTSArIDEpKQ0KPiArCQkJaW5wdXRfaGVpZ2h0ID0gcHlyYW1p
-ZDFfb3V0X2g7DQo+ICsJCWVsc2UgaWYgKGkgPT0gKFJQTjFfTE9PUF9OVU0gKyAxKSkNCj4gKwkJ
-CWlucHV0X2hlaWdodCA9IHB5cmFtaWQwX291dF9oOw0KPiArCQllbHNlIGlmIChmZF9vdXRfc3Ry
-aWRlMl9pbltpXSA9PSAwKQ0KPiArCQkJaW5wdXRfaGVpZ2h0ID0gb3V0X2hlaWdodDsNCj4gKwkJ
-ZWxzZQ0KPiArCQkJaW5wdXRfaGVpZ2h0ID0gKG91dF9oZWlnaHQgKyAxKSAvIDI7DQo+ICsNCj4g
-KwkJaWYgKGZkX21heHBvb2xbaV0gPT0gMSAmJiBmZF9zdHJpZGVbaV0gPT0gMSkNCj4gKwkJCW91
-dF9oZWlnaHQgPSBESVZfUk9VTkRfVVAoaW5wdXRfaGVpZ2h0LCAyICogZmRfbWF4cG9vbFtpXSk7
-DQo+ICsJCWVsc2UNCj4gKwkJCW91dF9oZWlnaHQgPSBESVZfUk9VTkRfVVAoaW5wdXRfaGVpZ2h0
-LA0KPiArCQkJCQkJICBmZF9zdHJpZGVbaV0gKyAyICogZmRfbWF4cG9vbFtpXSk7DQo+ICsNCj4g
-KwkJaWYgKGkgPT0gUlBOMF9MT09QX05VTSB8fCBpID09IFJQTjFfTE9PUF9OVU0gfHwNCj4gKwkJ
-ICAgIGkgPT0gUlBOMl9MT09QX05VTSkgew0KDQojZGVmaW5lIFBSTl9OVU0gMjkNCiNkZWZpbmUg
-UFJOX0ZEX1JFU1VMVCAyOA0KDQpGb3IgZXZlcnkgMjkgaXRlbXMgaXMgYSBncm91cCBhbmQgZG9l
-cyB0aGUgc2FtZSB0aGluZ3MuIFNvIHRoZSBsb29wIGNvdWxkIGJlIHNpbXBsaWZpZWQgYXM6DQoN
-CmZvciAobSA9IDAsIGkgPSAwOyBtIDwgUFlNX05VTTsgbSsrKQ0KCWZvciAobiA9IDA7IG4gPCBQ
-Uk5fTlVNOyBuKyssIGkrKykgew0KCQkuLi4NCgkJaWYgKG4gPT0gUFJOX0ZEX1JFU1VMVCkgew0K
-CQl9IGVsc2Ugew0KCQl9DQoJCS4uLg0KCX0NCg0KPiArCQkJY29udl93aWR0aCA9IGZkLT5iYXNl
-X3BhcmEtPmltZ193aWR0aDsNCj4gKwkJCWNvbnZfaGVpZ2h0ID0gZmQtPmJhc2VfcGFyYS0+aW1n
-X2hlaWdodDsNCj4gKwkJCWZkX3hzaXplWzBdID0gcHN0dltpXS5pbWdfd2lkdGggKiAyICogMTYg
-Kg0KPiArCQkJCSAgICAgIGFuY2hvcl9lbl9udW1baV0gLSAxOw0KPiArCQkJZmRfeHNpemVbM10g
-PSBwc3R2W2ldLmltZ193aWR0aCAqIDIgKiAzMiAqDQo+ICsJCQkJICAgICAgYW5jaG9yX2VuX251
-bVtpXSAtIDE7DQo+ICsJCQlmZF94c2l6ZVsyXSA9IGZkX3hzaXplWzNdOw0KPiArCQkJZmRfeHNp
-emVbMV0gPSBmZF94c2l6ZVsyXTsNCj4gKwkJfSBlbHNlIHsNCj4gKwkJCWNvbnZfd2lkdGggPSBE
-SVZfUk9VTkRfVVAocHN0dltpXS5pbWdfd2lkdGgsIGZkX3N0cmlkZVtpXSk7DQo+ICsJCQljb252
-X2hlaWdodCA9IERJVl9ST1VORF9VUChpbnB1dF9oZWlnaHQsIGZkX3N0cmlkZVtpXSk7DQo+ICsN
-Cj4gKwkJCWZkX3hzaXplWzNdID0gcHN0dltpXS5pbnB1dF94c2l6ZV9wbHVzXzEgLSAxOw0KPiAr
-CQkJZmRfeHNpemVbMl0gPSBmZF94c2l6ZVszXTsNCj4gKwkJCWZkX3hzaXplWzFdID0gZmRfeHNp
-emVbMl07DQo+ICsJCQlmZF94c2l6ZVswXSA9IGZkX3hzaXplWzFdOw0KPiArCQl9DQo+ICsNCj4g
-KwkJZmRfY3VyX2NmZy0+Y29udl93aWR0aF9tb2Q2ID0gY29udl93aWR0aCAlIDY7DQo+ICsJCWZk
-X2N1cl9jZmctPmNvbnZfaW1nX2h0ID0gY29udl9oZWlnaHQ7DQo+ICsJCWZkX2N1cl9jZmctPmNv
-bnZfaW1nX3dkID0gY29udl93aWR0aDsNCj4gKwkJZmRfY3VyX2NmZy0+aW5wdXRfaW1nX2h0ID0g
-aW5wdXRfaGVpZ2h0Ow0KPiArCQlmZF9jdXJfY2ZnLT5pbnB1dF9pbWdfd2QgPSBwc3R2W2ldLmlt
-Z193aWR0aDsNCj4gKwkJZmRfY3VyX2NmZy0+b3V0cHV0X2ltZ19odCA9IG91dF9oZWlnaHQ7DQo+
-ICsJCWZkX2N1cl9jZmctPm91dHB1dF9pbWdfd2QgPSBwc3R2W2ldLm91dF93aWR0aDsNCj4gKw0K
-PiArCQlpZiAoZmRfcmRtYV9lbltpXVswXVswXSAhPSAtMSkgew0KPiArCQkJZm9yIChqID0gMDsg
-aiA8IDQ7IGorKykgew0KPiArCQkJCWZkX2N1cl9jZmctPmluW2pdLnNpemUueHNpemUgPSBmZF94
-c2l6ZVtqXTsNCj4gKwkJCQlmZF9jdXJfY2ZnLT5pbltqXS5zaXplLnlzaXplID0gaW5wdXRfaGVp
-Z2h0IC0gMTsNCj4gKwkJCQlmZF9jdXJfY2ZnLT5pbltqXS5zdHJpZGUuc3RyaWRlID0gZmRfeHNp
-emVbal0gKyAxOw0KPiArCQkJfQ0KPiArCQl9DQo+ICsNCj4gKwkJb3V0X3lzaXplX3BsdXNfMSA9
-IG91dF9oZWlnaHQgLSAxOw0KPiArCQlvdXRfeXNpemVfcGx1c18xX3N0cmlkZTIgPSAob3V0X2hl
-aWdodCArIDEpIC8gMiAtIDE7DQo+ICsNCj4gKwkJZm9yIChqID0gMDsgaiA8IE9VVFBVVF9XRE1B
-X1dSQV9OVU07IGorKykgew0KPiArCQkJaWYgKCFmZF93ZG1hX2VuW2ldW2pdKQ0KPiArCQkJCWNv
-bnRpbnVlOw0KPiArDQo+ICsJCQlpZiAob3V0X3N0cmlkZV9zaXplW2ldW2pdID09IDEpIHsNCj4g
-KwkJCQlmZF9jdXJfY2ZnLT5vdXRbal0uc2l6ZS54c2l6ZSA9DQo+ICsJCQkJCXBzdHZbaV0ub3V0
-X3hzaXplX3BsdXNfMSAtIDE7DQo+ICsJCQkJZmRfY3VyX2NmZy0+b3V0W2pdLnNpemUueXNpemUg
-PSBvdXRfeXNpemVfcGx1c18xOw0KPiArCQkJCWZkX2N1cl9jZmctPm91dFtqXS5zdHJpZGUuc3Ry
-aWRlID0NCj4gKwkJCQkJcHN0dltpXS5vdXRfc3RyaWRlOw0KPiArCQkJfSBlbHNlIGlmIChvdXRf
-c3RyaWRlX3NpemVbaV1bal0gPT0gMikgew0KPiArCQkJCWZkX2N1cl9jZmctPm91dFtqXS5zaXpl
-LnhzaXplID0NCj4gKwkJCQkJcHN0dltpXS5vdXRfeHNpemVfcGx1c18xX3N0cmlkZTIgLSAxOw0K
-PiArCQkJCWZkX2N1cl9jZmctPm91dFtqXS5zaXplLnlzaXplID0NCj4gKwkJCQkJb3V0X3lzaXpl
-X3BsdXNfMV9zdHJpZGUyOw0KPiArCQkJCWZkX2N1cl9jZmctPm91dFtqXS5zdHJpZGUuc3RyaWRl
-ID0NCj4gKwkJCQkJcHN0dltpXS5vdXRfc3RyaWRlX3N0cmlkZTI7DQo+ICsJCQl9DQo+ICsJCX0N
-Cj4gKw0KPiArCQlpZiAoaSA9PSBSUE4wX0xPT1BfTlVNIHx8IGkgPT0gUlBOMV9MT09QX05VTSB8
-fA0KPiArCQkgICAgaSA9PSBSUE4yX0xPT1BfTlVNKQ0KPiArCQkJZmRfY3VyX2NmZy0+cnBuX2Fu
-Y2hvcl90aHJkID0NCj4gKwkJCQlmZC0+YmFzZV9wYXJhLT5ycG5fYW5jaG9yX3RocmQ7DQo+ICsN
-Cj4gKwkJaWYgKGkgPT0gUlBOMF9MT09QX05VTSkgew0KPiArCQkJY2FsX3ggPSAoKHNyX2NycF93
-IDw8IDEwKSAqIDEwMCAvDQo+ICsJCQkJIChpbnQpZmQtPmJhc2VfcGFyYS0+cHlyYW1pZF93aWR0
-aCkgPj4gMTA7DQo+ICsJCQljYWxfeSA9IGNhbF94ICogNTEyIC8gMTAwOw0KPiArCQkJZmRfY3Vy
-X2NmZy0+aW1hZ2VfY29vcmRfc2NhbGUgPSBjYWxfeTsNCj4gKwkJCWZkX2N1cl9jZmctPmltYWdl
-X2Nvb3JkX3hfb2ZzdCA9IDA7DQo+ICsJCQlmZF9jdXJfY2ZnLT5pbWFnZV9jb29yZF95X29mc3Qg
-PSAwOw0KPiArCQkJaWYgKGFpZV9jZmctPmVuX3JvaSkgew0KPiArCQkJCWZkX2N1cl9jZmctPmlt
-YWdlX2Nvb3JkX3hfb2ZzdCA9DQo+ICsJCQkJCWFpZV9jZmctPnNyY19yb2kueDEgLQ0KPiArCQkJ
-CQlhaWVfY2ZnLT5zcmNfcGFkZGluZy5sZWZ0Ow0KDQpXaHkgZW5fcm9pIGRlY2lkZSB0byBzdWJ0
-cmFjdCBwYWRkaW5nIG9yIG5vdD8NCg0KPiArCQkJCWZkX2N1cl9jZmctPmltYWdlX2Nvb3JkX3lf
-b2ZzdCA9DQo+ICsJCQkJCWFpZV9jZmctPnNyY19yb2kueTEgLQ0KPiArCQkJCQlhaWVfY2ZnLT5z
-cmNfcGFkZGluZy51cDsNCj4gKwkJCX0NCj4gKwkJfSBlbHNlIGlmIChpID09IFJQTjFfTE9PUF9O
-VU0pIHsNCj4gKwkJCWNhbF94ID0gKChzcl9jcnBfdyA8PCAxMCkgKiAxMDAgLw0KPiArCQkJCSAo
-aW50KWZkLT5iYXNlX3BhcmEtPnB5cmFtaWRfd2lkdGgpID4+IDEwOw0KPiArCQkJY2FsX3kgPSBj
-YWxfeCAqIDIgKiA1MTIgLyAxMDA7DQo+ICsJCQlmZF9jdXJfY2ZnLT5pbWFnZV9jb29yZF9zY2Fs
-ZSA9IGNhbF95Ow0KPiArCQkJZmRfY3VyX2NmZy0+aW1hZ2VfY29vcmRfeF9vZnN0ID0gMDsNCj4g
-KwkJCWZkX2N1cl9jZmctPmltYWdlX2Nvb3JkX3lfb2ZzdCA9IDA7DQo+ICsJCQlpZiAoYWllX2Nm
-Zy0+ZW5fcm9pKSB7DQo+ICsJCQkJZmRfY3VyX2NmZy0+aW1hZ2VfY29vcmRfeF9vZnN0ID0NCj4g
-KwkJCQkJYWllX2NmZy0+c3JjX3JvaS54MSAtDQo+ICsJCQkJCWFpZV9jZmctPnNyY19wYWRkaW5n
-LmxlZnQ7DQo+ICsJCQkJZmRfY3VyX2NmZy0+aW1hZ2VfY29vcmRfeV9vZnN0ID0NCj4gKwkJCQkJ
-YWllX2NmZy0+c3JjX3JvaS55MSAtDQo+ICsJCQkJCWFpZV9jZmctPnNyY19wYWRkaW5nLnVwOw0K
-PiArCQkJfQ0KPiArCQl9IGVsc2UgaWYgKGkgPT0gUlBOMl9MT09QX05VTSkgew0KPiArCQkJY2Fs
-X3ggPSAoKHNyX2NycF93IDw8IDEwKSAqIDEwMCAvDQo+ICsJCQkJIChpbnQpZmQtPmJhc2VfcGFy
-YS0+cHlyYW1pZF93aWR0aCkgPj4gMTA7DQo+ICsJCQljYWxfeSA9IGNhbF94ICogNCAqIDUxMiAv
-IDEwMDsNCj4gKwkJCWZkX2N1cl9jZmctPmltYWdlX2Nvb3JkX3NjYWxlID0gY2FsX3k7DQo+ICsJ
-CQlmZF9jdXJfY2ZnLT5pbWFnZV9jb29yZF94X29mc3QgPSAwOw0KPiArCQkJZmRfY3VyX2NmZy0+
-aW1hZ2VfY29vcmRfeV9vZnN0ID0gMDsNCj4gKwkJCWlmIChhaWVfY2ZnLT5lbl9yb2kpIHsNCj4g
-KwkJCQlmZF9jdXJfY2ZnLT5pbWFnZV9jb29yZF94X29mc3QgPQ0KPiArCQkJCQlhaWVfY2ZnLT5z
-cmNfcm9pLngxIC0NCj4gKwkJCQkJYWllX2NmZy0+c3JjX3BhZGRpbmcubGVmdDsNCj4gKwkJCQlm
-ZF9jdXJfY2ZnLT5pbWFnZV9jb29yZF95X29mc3QgPQ0KPiArCQkJCQlhaWVfY2ZnLT5zcmNfcm9p
-LnkxIC0NCj4gKwkJCQkJYWllX2NmZy0+c3JjX3BhZGRpbmcudXA7DQo+ICsJCQl9DQo+ICsJCX0N
-Cg0KVGhlIGNvZGUgY291bGQgYmUgc2ltcGxpZmllZCBhczoNCg0KLyogQmVmb3JlIHRoZSBsb29w
-ICovDQpjb29yZF9zY2FsZV9wY3QgPSBzcl9jcnBfdyAqIDEwMCAvIHB5cmFtaWQwX291dF93Ow0K
-DQovKiBJbiB0aGUgbG9vcCAqLw0KaWYgKG4gPT0gUFJOX0ZEX1JFU1VMVCkgew0KCXJwbl9pZHgg
-PSAyIC0gbTsNCglycG5fZmFjdG9yID0gMSA8PCBycG5faWR4Ow0KIA0KICAgICAgICBmZF9jdXJf
-Y2ZnLT5ycG5fYW5jaG9yX3RocmQgPSBmZC0+YmFzZV9wYXJhLT5ycG5fYW5jaG9yX3RocmQ7DQog
-ICAgICAgIGZkX2N1cl9jZmctPmltYWdlX2Nvb3JkX3NjYWxlID0gY29vcmRfc2NhbGVfcGN0ICog
-cnBuX2ZhY3RvciAqIDUxMiAvIDEwMDsNCiAgICAgICAgZmRfY3VyX2NmZy0+aW1hZ2VfY29vcmRf
-eF9vZnN0ID0gYWllX2NmZy0+ZW5fcm9pID8NCiAgICAgICAgICAgICAgICAgYWllX2NmZy0+c3Jj
-X3JvaS54MSAtIGFpZV9jZmctPnNyY19wYWRkaW5nLmxlZnQgOiAwOw0KICAgICAgICBmZF9jdXJf
-Y2ZnLT5pbWFnZV9jb29yZF95X29mc3QgPSBhaWVfY2ZnLT5lbl9yb2kgPw0KICAgICAgICAgICAg
-ICAgICBhaWVfY2ZnLT5zcmNfcm9pLnkxIC0gYWllX2NmZy0+c3JjX3BhZGRpbmcudXAgOiAwOw0K
-fQ0KDQo+ICsNCj4gKwkJLyogSU5fRk1fQkFTRV9BRFIgKi8NCj4gKwkJaWYgKGkgPT0gMCkgew0K
-PiArCQkJZm9yIChqID0gMDsgaiA8IDM7IGorKykNCj4gKwkJCQlmZF9jdXJfY2ZnLT5pbl9mbV9i
-YXNlX2FkcltqXSA9DQo+ICsJCQkJCSh1MzIpZmQtPmJhc2VfcGFyYS0+cnNfcHltX3JzdF9wYVsy
-XVtqXTsNCj4gKwkJfSBlbHNlIGlmIChpID09IChSUE4yX0xPT1BfTlVNICsgMSkpIHsNCj4gKwkJ
-CWZvciAoaiA9IDA7IGogPCAzOyBqKyspDQo+ICsJCQkJZmRfY3VyX2NmZy0+aW5fZm1fYmFzZV9h
-ZHJbal0gPQ0KPiArCQkJCQkodTMyKWZkLT5iYXNlX3BhcmEtPnJzX3B5bV9yc3RfcGFbMV1bal07
-DQo+ICsJCX0gZWxzZSBpZiAoaSA9PSAoUlBOMV9MT09QX05VTSArIDEpKSB7DQo+ICsJCQlmb3Ig
-KGogPSAwOyBqIDwgMzsgaisrKQ0KPiArCQkJCWZkX2N1cl9jZmctPmluX2ZtX2Jhc2VfYWRyW2pd
-ID0NCj4gKwkJCQkJKHUzMilmZC0+YmFzZV9wYXJhLT5yc19weW1fcnN0X3BhWzBdW2pdOw0KPiAr
-CQl9IGVsc2Ugew0KPiArCQkJZm9yIChqID0gMDsgaiA8IElOUFVUX1dETUFfV1JBX05VTTsgaisr
-KSB7DQo+ICsJCQkJaWYgKGZkX3JkbWFfZW5baV1bal1bMF0gPT0gLTEpDQo+ICsJCQkJCWNvbnRp
-bnVlOw0KPiArCQkJCXVsb29wID0gZmRfcmRtYV9lbltpXVtqXVswXTsNCj4gKwkJCQl1Y2ggPSBm
-ZF9yZG1hX2VuW2ldW2pdWzFdOw0KPiArCQkJCWZkX2N1cl9jZmctPmluX2ZtX2Jhc2VfYWRyW2pd
-ID0NCj4gKwkJCQkJKHUzMilmZC0+ZG1hX3BhcmEtPmZkX291dF9od19wYVt1bG9vcF1bdWNoXTsN
-Cj4gKwkJCX0NCj4gKwkJfQ0KPiArDQo+ICsJCS8qIE9VVF9GTV9CQVNFX0FEUiAqLw0KPiArCQlm
-b3IgKGogPSAwOyBqIDwgT1VUUFVUX1dETUFfV1JBX05VTTsgaisrKSB7DQo+ICsJCQlpZiAoZmRf
-d2RtYV9lbltpXVtqXSkNCj4gKwkJCQlmZF9jdXJfY2ZnLT5vdXRfZm1fYmFzZV9hZHJbal0gPQ0K
-PiArCQkJCQkodTMyKWZkLT5kbWFfcGFyYS0+ZmRfb3V0X2h3X3BhW2ldW2pdOw0KPiArCQl9DQo+
-ICsNCj4gKwkJLyogS0VSTkVMX0JBU0VfQURSICovDQo+ICsJCWZvciAoaiA9IDA7IGogPCBLRVJO
-RUxfUkRNQV9SQV9OVU07IGorKykgew0KPiArCQkJaWYgKGZkX2tlcl9yZG1hX3NpemVbaV1bal0p
-DQo+ICsJCQkJZmRfY3VyX2NmZy0+a2VybmVsX2Jhc2VfYWRyW2pdID0NCj4gKwkJCQkJKHUzMilm
-ZC0+ZG1hX3BhcmEtPmZkX2tlcm5lbF9wYVtpXVtqXTsNCj4gKwkJfQ0KPiArDQo+ICsJCWlmIChm
-ZC0+dmFyaWFudC0+aHdfdmVyc2lvbiA9PSAzMSkgew0KPiArCQkJZmRfY3VyX2NmZy0+Y29uX2lu
-X2JhX21zYiA9IDB4MDIwMjAyMDI7DQo+ICsJCQlmZF9jdXJfY2ZnLT5jb25fb3V0X2JhX21zYiA9
-IDB4MDIwMjAyMDI7DQo+ICsJCQlmZF9jdXJfY2ZnLT5jb25fa2VybmVsX2JhX21zYiA9IDB4MDAw
-MDAyMDI7DQo+ICsJCX0NCj4gKwl9DQo+ICsNCj4gKwlyZXR1cm4gMDsNCj4gK30NCj4gKw0KDQpb
-c25pcF0NCg0KPiArDQo+ICsvKiByZXR1cm4gYWllX2NmZyB0byB1c2VyIHNwYWNlICovDQo+ICt2
-b2lkIGFpZV9nZXRfZmRfcmVzdWx0KHN0cnVjdCBtdGtfYWllX2RldiAqZmQsIHN0cnVjdCBhaWVf
-ZW5xX2luZm8gKmFpZV9jZmcsDQo+ICsJCSAgICAgICBzdHJ1Y3QgdjRsMl9tdGtfYWllX3Jlc3Vs
-dCAqcmVzKQ0KPiArew0KPiArCXZvaWQgKmZkX3B5bV9yZXN1bHRbUFlNX05VTV0gPSB7IE5VTEws
-IE5VTEwsIE5VTEwgfTsNCj4gKwlzdHJ1Y3QgdjRsMl9tdGtfYWllX2ZkX3Jlc3VsdCAqb3V0ID0g
-JnJlcy0+ZmQ7DQo+ICsJc3RydWN0IHY0bDJfbXRrX2FpZV9mYWNlICpmYWNlOw0KPiArCXVuc2ln
-bmVkIGludCAqcHRvMTIgPSBOVUxMOw0KPiArCXVuc2lnbmVkIGludCBpID0gMCwgaiA9IDA7DQo+
-ICsJc2lnbmVkIHNob3J0IGxhbmRtYXJrID0gMDsNCj4gKwl1MzIgZmRfcmVzdWx0X2h3ID0gMCwg
-ZmRfcmVzdWx0XzFfaHcgPSAwOw0KPiArCXUzMiBmZF90b3RhbF9udW0gPSAwOw0KPiArCXUzMiBm
-ZF9weXJhbWlkX251bVtQWU1fTlVNXSA9IHsgMCwgMCwgMCB9Ow0KPiArDQo+ICsJZmRfcmVzdWx0
-X2h3ID0gZmQtPnJlZ19jZmcuaHdfcmVzdWx0Ow0KDQpJdCdzIG5vdCBuZWNlc3NhcnkgdG8gc3Rv
-cmUgZmQtPnJlZ19jZmcuaHdfcmVzdWx0LCB5b3UgY291bGQgcmVhZCB0aGlzIHJlZ2lzdGVyIGhl
-cmUuDQoNCmZkX3Jlc3VsdF9odyA9IHJlYWRsKGZkLT5mZF9iYXNlICsgQUlFX1JFU1VMVF8wX1JF
-Ryk7DQoNCkFuZCBkcm9wIHJlZ19jZmcuaHdfcmVzdWx0Lg0KDQo+ICsJZmRfcmVzdWx0XzFfaHcg
-PSBmZC0+cmVnX2NmZy5od19yZXN1bHQxOw0KDQpEaXR0byBmb3IgcmVnX2NmZy5od19yZXN1bHQx
-Lg0KDQo+ICsJZmRfdG90YWxfbnVtID0gZmRfcmVzdWx0X2h3ICYgMHhGRkY7DQo+ICsJZmRfcHly
-YW1pZF9udW1bMF0gPSAoZmRfcmVzdWx0X2h3ICYgMHhGRkYwMDAwKSA+PiAxNjsNCj4gKwlmZF9w
-eXJhbWlkX251bVsxXSA9IGZkX3Jlc3VsdF8xX2h3ICYgMHhGRkY7DQo+ICsJZmRfcHlyYW1pZF9u
-dW1bMl0gPSAoZmRfcmVzdWx0XzFfaHcgJiAweEZGRjAwMDApID4+IDE2Ow0KPiArDQo+ICsJaWYg
-KGZkX3RvdGFsX251bSA9PSAwKQ0KPiArCQlnb3RvIG5vdGhpbmdfb3V0Ow0KPiArDQo+ICsNCg0K
-W3NuaXBdDQoNCj4gKw0KPiArI2lmZGVmIENPTkZJR19ERUJVR19GUw0KPiArc3RhdGljIHZvaWQg
-YWllX2R1bXBpbmZvKHN0cnVjdCBtdGtfYWllX2RldiAqZmQpDQo+ICt7DQo+ICsJdW5zaWduZWQg
-aW50IGkgPSAwOw0KPiArCXUzMiAqY2ZnX3ZhbHVlID0gTlVMTDsNCj4gKw0KPiArCW11dGV4X2xv
-Y2soJmZkLT50cl9pbmZvLmxvY2spOw0KPiArCWZkLT50cl9pbmZvLmR1bXBfb2Zmc2V0ID0gMDsN
-Cj4gKw0KPiArCWZvciAoaSA9IDA7IGkgPCAweDE1ODsgaSA9IGkgKyA0KSB7DQo+ICsJCWZkLT50
-cl9pbmZvLmR1bXBfb2Zmc2V0ICs9DQo+ICsJCQlzY25wcmludGYoZmQtPnRyX2luZm8uZHVtcF9i
-dWZmZXIgKyBmZC0+dHJfaW5mby5kdW1wX29mZnNldCwNCj4gKwkJCQkgIGZkLT50cl9pbmZvLmR1
-bXBfc2l6ZSAtIGZkLT50cl9pbmZvLmR1bXBfb2Zmc2V0LA0KPiArCQkJCSAgIlJlZzogJXggJXhc
-biIsDQoNCkV4cGxhaW4gdGhlIG1lYW5pbmcgb2YgZWFjaCByZWdpc3Rlciwgb3RoZXJ3aXNlIG5v
-IG9uZSBrbm93cyBob3cgdG8gZGVidWcuDQpUaGlzIHBhdGNoIGlzIGJpZywgc28gc2VwYXJhdGUg
-ZGVidWdmcyBmdW5jdGlvbiB0byBhbiBpbmRlcGVuZGVudCBwYXRjaC4NCg0KPiArCQkJCSAgaSwN
-Cj4gKwkJCQkgIHJlYWRsKGZkLT5mZF9iYXNlICsgaSkNCj4gKwkJCSk7DQo+ICsJfQ0KPiArCWZv
-ciAoaSA9IDB4MjAwOyBpIDwgMHgzRjg7IGkgPSBpICsgNCkgew0KPiArCQlmZC0+dHJfaW5mby5k
-dW1wX29mZnNldCArPQ0KPiArCQkJc2NucHJpbnRmKGZkLT50cl9pbmZvLmR1bXBfYnVmZmVyICsg
-ZmQtPnRyX2luZm8uZHVtcF9vZmZzZXQsDQo+ICsJCQkJICBmZC0+dHJfaW5mby5kdW1wX3NpemUg
-LSBmZC0+dHJfaW5mby5kdW1wX29mZnNldCwNCj4gKwkJCQkgICJEbWEgUmVnOiAleCAleFxuIiwN
-Cj4gKwkJCQkgIGksDQo+ICsJCQkJICByZWFkbChmZC0+ZmRfYmFzZSArIGkpDQo+ICsJCQkpOw0K
-PiArCX0NCj4gKwlpZiAoZmQtPmFpZV9jZmctPnNlbF9tb2RlID09IEZETU9ERSkgew0KPiArCQlj
-ZmdfdmFsdWUgPSAodTMyICopZmQtPmJhc2VfcGFyYS0+ZmRfeXV2MnJnYl9jZmdfdmE7DQo+ICsJ
-CWZvciAoaSA9IDA7IGkgPCBmZC0+ZmRfeXV2MnJnYl9jZmdfc2l6ZSAvIDQ7IGkrKykgew0KPiAr
-CQkJZmQtPnRyX2luZm8uZHVtcF9vZmZzZXQgKz0NCj4gKwkJCQlzY25wcmludGYoZmQtPnRyX2lu
-Zm8uZHVtcF9idWZmZXIgKyBmZC0+dHJfaW5mby5kdW1wX29mZnNldCwNCj4gKwkJCQkJICBmZC0+
-dHJfaW5mby5kdW1wX3NpemUgLSBmZC0+dHJfaW5mby5kdW1wX29mZnNldCwNCj4gKwkJCQkJICAi
-WVVWIGNvbmZpZzogJXgsICV4XG4iLA0KPiArCQkJCQkgIGksDQo+ICsJCQkJCSAgY2ZnX3ZhbHVl
-W2ldDQo+ICsJCQkJKTsNCj4gKwkJfQ0KPiArCQljZmdfdmFsdWUgPSAodTMyICopZmQtPmJhc2Vf
-cGFyYS0+ZmRfcnNfY2ZnX3ZhOw0KPiArCQlmb3IgKGkgPSAwOyBpIDwgZmQtPmZkX3JzX2NmZ19z
-aXplIC8gNDsgaSsrKSB7DQo+ICsJCQlmZC0+dHJfaW5mby5kdW1wX29mZnNldCArPQ0KPiArCQkJ
-CXNjbnByaW50ZihmZC0+dHJfaW5mby5kdW1wX2J1ZmZlciArIGZkLT50cl9pbmZvLmR1bXBfb2Zm
-c2V0LA0KPiArCQkJCQkgIGZkLT50cl9pbmZvLmR1bXBfc2l6ZSAtIGZkLT50cl9pbmZvLmR1bXBf
-b2Zmc2V0LA0KPiArCQkJCQkgICJSUyBjb25maWc6ICV4LCAleFxuIiwNCj4gKwkJCQkJICBpLA0K
-PiArCQkJCQkgIGNmZ192YWx1ZVtpXQ0KPiArCQkJCSk7DQo+ICsJCX0NCj4gKwkJY2ZnX3ZhbHVl
-ID0gKHUzMiAqKWZkLT5iYXNlX3BhcmEtPmZkX2ZkX2NmZ192YTsNCj4gKwkJZm9yIChpID0gMDsg
-aSA8IGZkLT5mZF9mZF9jZmdfc2l6ZSAvIDQ7IGkrKykgew0KPiArCQkJZmQtPnRyX2luZm8uZHVt
-cF9vZmZzZXQgKz0NCj4gKwkJCQlzY25wcmludGYoZmQtPnRyX2luZm8uZHVtcF9idWZmZXIgKyBm
-ZC0+dHJfaW5mby5kdW1wX29mZnNldCwNCj4gKwkJCQkJICBmZC0+dHJfaW5mby5kdW1wX3NpemUg
-LSBmZC0+dHJfaW5mby5kdW1wX29mZnNldCwNCj4gKwkJCQkJICAiRkQgY29uZmlnOiAleCwgJXhc
-biIsDQo+ICsJCQkJCSAgaSwNCj4gKwkJCQkJICBjZmdfdmFsdWVbaV0NCj4gKwkJCQkpOw0KPiAr
-CQl9DQo+ICsJfQ0KPiArDQo+ICsJaWYgKGZkLT50cl9pbmZvLnNyY2RhdGFfc2l6ZSA8PSBBSUVf
-REVCVUdfUkFXX0RBVEFfU0laRSkNCj4gKwkJbWVtY3B5KHNyY3Jhd2RhdGEsIGZkLT50cl9pbmZv
-LnNyY2RhdGFfYnVmLCBmZC0+dHJfaW5mby5zcmNkYXRhX3NpemUpOw0KDQpOZXZlciB3cml0ZSBk
-YXRhIGludG8gc3JjZGF0YV9idWYsIHNvIGRyb3AgaXQuDQoNCj4gKw0KPiArCWlmIChmZC0+dHJf
-aW5mby5kc3RkYXRhX3NpemUgPD0gQUlFX0RFQlVHX1JBV19EQVRBX1NJWkUpDQo+ICsJCW1lbWNw
-eShkc3RyYXdkYXRhLCBmZC0+dHJfaW5mby5kc3RkYXRhX2J1ZiwgZmQtPnRyX2luZm8uZHN0ZGF0
-YV9zaXplKTsNCg0KTmV2ZXIgd3JpdGUgZGF0YSBpbnRvIGRzdGRhdGFfYnVmLCBzbyBkcm9wIGl0
-Lg0KDQo+ICt9DQo+ICsjZW5kaWYNCj4gKw0KDQpbc25pcF0NCg0KPiArc3RhdGljIGludCBtdGtf
-YWllX3ByZXBhcmVfam9iKHN0cnVjdCBtdGtfYWllX2N0eCAqY3R4LA0KPiArCQkJICAgICAgIHN0
-cnVjdCB2YjJfdjRsMl9idWZmZXIgKnNyY19idWYsDQo+ICsJCQkgICAgICAgc3RydWN0IHY0bDJf
-bXRrX2FpZV9yZXN1bHQgKipyZXN1bHQpDQo+ICt7DQo+ICsJc3RydWN0IG10a19haWVfZGV2ICpm
-ZCA9IGN0eC0+ZmRfZGV2Ow0KPiArCXN0cnVjdCB2NGwyX3BpeF9mb3JtYXRfbXBsYW5lICpzZm10
-ID0gJmN0eC0+c3JjX2ZtdDsNCj4gKwlzdHJ1Y3QgdjRsMl9tdGtfYWllX3BhcmFtIHBhcmFtOw0K
-PiArCXN0cnVjdCBhaWVfZW5xX2luZm8gKmNmZyA9ICZmZC0+Y2ZnOw0KPiArCXN0cnVjdCB2YjJf
-djRsMl9idWZmZXIgKmRzdF9idWY7DQo+ICsJaW50IGh3X2ZtdCwgcmV0Ow0KPiArDQo+ICsJcmV0
-ID0gbXRrX2FpZV9maWxsX3VzZXJfcGFyYW0oZmQsICZwYXJhbSwgJmN0eC0+aGRsKTsNCj4gKwlp
-ZiAocmV0KQ0KPiArCQlyZXR1cm4gcmV0Ow0KPiArDQo+ICsJaHdfZm10ID0gbXRrX2FpZV9od19z
-cmNfZm10KHNmbXQtPnBpeGVsZm9ybWF0KTsNCj4gKwlpZiAoaHdfZm10IDwgMCkNCj4gKwkJcmV0
-dXJuIGh3X2ZtdDsNCj4gKw0KPiArCWRzdF9idWYgPSB2NGwyX20ybV9uZXh0X2RzdF9idWYoY3R4
-LT5maC5tMm1fY3R4KTsNCj4gKwkqcmVzdWx0ID0gdmIyX3BsYW5lX3ZhZGRyKCZkc3RfYnVmLT52
-YjJfYnVmLCAwKTsNCj4gKwlpZiAoISpyZXN1bHQpIHsNCj4gKwkJZGV2X2VycihmZC0+ZGV2LCAi
-RmFpbGVkIHRvIGdldCByZXN1bHQgYnVmZmVyIGFkZHJlc3NcbiIpOw0KPiArCQlyZXR1cm4gLUVJ
-TlZBTDsNCj4gKwl9DQo+ICsJLyogVGhlIG1ldGFkYXRhIGJ1ZmZlciBpcyBzaXplZCBmb3IgdGhl
-IHdob2xlIHJlc3VsdCB1bmlvbi4gKi8NCj4gKwltZW1zZXQoKnJlc3VsdCwgMCwgc2l6ZW9mKCoq
-cmVzdWx0KSk7DQo+ICsNCj4gKwltZW1zZXQoY2ZnLCAwLCBzaXplb2YoKmNmZykpOw0KPiArCWNm
-Zy0+c2VsX21vZGUgPSBwYXJhbS5tb2RlOw0KPiArCS8qDQo+ICsJICogVGhlIHBhcmFtZXRlcnMg
-Y2FycnkgdGhlIHNvdXJjZSBpbWFnZSBkZXNjcmlwdGlvbiwgd2hpY2ggaXMgaG93IHRoZQ0KPiAr
-CSAqIGV4aXN0aW5nIHVzZXJzcGFjZSBkcml2ZXMgdGhlIGRldmljZS4gRmFsbCBiYWNrIHRvIHRo
-ZSBmb3JtYXQNCj4gKwkgKiBuZWdvdGlhdGVkIG9uIHRoZSBvdXRwdXQgcXVldWUgd2hlbiB1c2Vy
-c3BhY2UgbGVhdmVzIHRoZW0gdW5zZXQuDQo+ICsJICovDQo+ICsJY2ZnLT5zcmNfaW1nX2ZtdCA9
-IHBhcmFtLnNyY19pbWdfZm10ID8gcGFyYW0uc3JjX2ltZ19mbXQgOiBod19mbXQ7DQo+ICsJY2Zn
-LT5zcmNfaW1nX3dpZHRoID0gcGFyYW0uc3JjX2ltZ193aWR0aCA/IHBhcmFtLnNyY19pbWdfd2lk
-dGggOg0KPiArCQkJCQkJICAgc2ZtdC0+d2lkdGg7DQo+ICsJY2ZnLT5zcmNfaW1nX2hlaWdodCA9
-IHBhcmFtLnNyY19pbWdfaGVpZ2h0ID8gcGFyYW0uc3JjX2ltZ19oZWlnaHQgOg0KPiArCQkJCQkJ
-ICAgICBzZm10LT5oZWlnaHQ7DQo+ICsJY2ZnLT5zcmNfaW1nX3N0cmlkZSA9IHBhcmFtLnNyY19p
-bWdfc3RyaWRlID8gcGFyYW0uc3JjX2ltZ19zdHJpZGUgOg0KPiArCQkJCQkJICAgICBzZm10LT5w
-bGFuZV9mbXRbMF0uYnl0ZXNwZXJsaW5lOw0KPiArCWNmZy0+cHlyYW1pZF9iYXNlX3dpZHRoID0g
-cGFyYW0ucHlyYW1pZF9iYXNlX3dpZHRoOw0KPiArCWNmZy0+cHlyYW1pZF9iYXNlX2hlaWdodCA9
-IHBhcmFtLnB5cmFtaWRfYmFzZV9oZWlnaHQ7DQo+ICsJY2ZnLT5udW1iZXJfb2ZfcHlyYW1pZCA9
-IHBhcmFtLm51bWJlcl9vZl9weXJhbWlkOw0KPiArCWNmZy0+cm90YXRlX2RlZ3JlZSA9IHBhcmFt
-LnJvdGF0ZV9kZWdyZWU7DQo+ICsJY2ZnLT5lbl9yb2kgPSBwYXJhbS5lbl9yb2k7DQo+ICsJY2Zn
-LT5zcmNfcm9pID0gcGFyYW0uc3JjX3JvaTsNCj4gKwljZmctPmVuX3BhZGRpbmcgPSBwYXJhbS5l
-bl9wYWRkaW5nOw0KPiArCWNmZy0+c3JjX3BhZGRpbmcgPSBwYXJhbS5zcmNfcGFkZGluZzsNCj4g
-KwljZmctPmZyZXFfbGV2ZWwgPSBwYXJhbS5mcmVxX2xldmVsOw0KPiArDQo+ICsJY2ZnLT5zcmNf
-aW1nX2FkZHIgPSB2YjJfZG1hX2NvbnRpZ19wbGFuZV9kbWFfYWRkcigmc3JjX2J1Zi0+dmIyX2J1
-ZiwgMCk7DQo+ICsJaWYgKHNmbXQtPm51bV9wbGFuZXMgPT0gMikNCj4gKwkJY2ZnLT5zcmNfaW1n
-X2FkZHJfdXYgPQ0KPiArCQkJdmIyX2RtYV9jb250aWdfcGxhbmVfZG1hX2FkZHIoJnNyY19idWYt
-PnZiMl9idWYsIDEpOw0KPiArCWVsc2UgaWYgKGh3X2ZtdCA9PSBGTVRfWVVWNDIwXzFQKQ0KPiAr
-CQljZmctPnNyY19pbWdfYWRkcl91diA9IGNmZy0+c3JjX2ltZ19hZGRyICsNCj4gKwkJCQkgICAg
-ICAgY2ZnLT5zcmNfaW1nX3N0cmlkZSAqIGNmZy0+c3JjX2ltZ19oZWlnaHQ7DQo+ICsNCj4gKwlm
-ZC0+YWllX2NmZyA9IGNmZzsNCg0KZmQtPmFpZV9jZmcgPT0gJmZkLT5jZmcsIHNvIGtlZXAgZmQt
-PmNmZyBhbmQgZHJvcCBmZC0+YWllX2NmZy4NCg0KPiArDQo+ICsJcmV0dXJuIGFpZV9wcmVwYXJl
-KGZkLCBjZmcpOw0KPiArfQ0KPiArDQoNCltzbmlwXQ0KDQo+ICsvKioNCj4gKyAqIHN0cnVjdCB2
-NGwyX210a19haWVfaW5pdCAtIG9uZS10aW1lIGVuZ2luZSBzZXR1cA0KPiArICogQG1heF9pbWdf
-d2lkdGg6CUxhcmdlc3Qgc291cmNlIGltYWdlIHdpZHRoIHRoYXQgd2lsbCBiZSBxdWV1ZWQsIGlu
-DQo+ICsgKgkJCXBpeGVscy4gUXVldWVkIGltYWdlcyBsYXJnZXIgdGhhbiB0aGlzIGFyZSByZWpl
-Y3RlZC4NCj4gKyAqCQkJVE9ETyhvd25lcik6IGRvY3VtZW50IHdoZXRoZXIgdGhpcyBpcyBhIGhh
-cmR3YXJlIGxpbWl0DQo+ICsgKgkJCXRoYXQgdGhlIGRyaXZlciBzaG91bGQgZW5mb3JjZSBvbiBp
-dHMgb3duLg0KPiArICogQG1heF9pbWdfaGVpZ2h0OglMYXJnZXN0IHNvdXJjZSBpbWFnZSBoZWln
-aHQsIGluIHBpeGVscy4NCj4gKyAqIEBweXJhbWlkX3dpZHRoOglVcHBlciBib3VuZCBmb3IgdGhl
-IHdpZHRoIG9mIHRoZSBmaXJzdCAobGFyZ2VzdCkgcHlyYW1pZA0KPiArICoJCQlsZXZlbCwgaW4g
-cGl4ZWxzLiBJbnRlcm5hbCBidWZmZXJzIGFyZSBzaXplZCBmcm9tIHRoaXMNCj4gKyAqCQkJdmFs
-dWUsIHNvIGl0IHRyYWRlcyBtZW1vcnkgZm9yIHRoZSBsYXJnZXN0IHVzYWJsZQ0KPiArICoJCQlw
-eXJhbWlkLiBNdXN0IGJlIGluIHRoZSByYW5nZSAxIHRvIDQwOTYuDQo+ICsgKiBAcHlyYW1pZF9o
-ZWlnaHQ6CVVwcGVyIGJvdW5kIGZvciB0aGUgaGVpZ2h0IG9mIHRoZSBmaXJzdCBweXJhbWlkIGxl
-dmVsLA0KPiArICoJCQlpbiBwaXhlbHMuIE11c3QgYmUgaW4gdGhlIHJhbmdlIDEgdG8gNDA5Ni4N
-Cg0KVXNpbmcgbWF4X3B5cmFtaWRfd2lkdGggJiBtYXhfcHlyYW1pZF9oZWlnaHQgaXMgYmV0dGVy
-Lg0KDQo+ICsgKiBAZmVhdHVyZV90aHJlc2hvbGQ6CUZhY2UgZGV0ZWN0aW9uIHNjb3JlIHRocmVz
-aG9sZC4gT25seSB0aGUgbG93ZXIgMTYgYml0cw0KPiArICoJCQlhcmUgdXNlZCBhbmQgYXJlIGlu
-dGVycHJldGVkIGFzIGEgc2lnbmVkIHZhbHVlLg0KPiArICoJCQlUT0RPKG93bmVyKTogZG9jdW1l
-bnQgdGhlIG1lYW5pbmcsIHJhbmdlIGFuZCBkZWZhdWx0Lg0KPiArICoNCj4gKyAqIFRoZSBzb3Vy
-Y2UgaW1hZ2Ugc2l6ZSBpcyBub3QgcGFydCBvZiB0aGlzIHN0cnVjdHVyZTogaXQgaXMgdGFrZW4g
-ZnJvbSB0aGUNCj4gKyAqIGZvcm1hdCBzZXQgb24gdGhlIG91dHB1dCBxdWV1ZSwgd2hpY2ggdGhl
-IGRyaXZlciBsaW1pdHMgdG8gMTZ4MTYgdXAgdG8NCj4gKyAqIDQwOTZ4NDA5NiBwaXhlbHMuDQo+
-ICsgKi8NCj4gK3N0cnVjdCB2NGwyX210a19haWVfaW5pdCB7DQo+ICsJX191MzIgbWF4X2ltZ193
-aWR0aDsNCj4gKwlfX3UzMiBtYXhfaW1nX2hlaWdodDsNCj4gKwlfX3UzMiBweXJhbWlkX3dpZHRo
-Ow0KPiArCV9fdTMyIHB5cmFtaWRfaGVpZ2h0Ow0KPiArCV9fczMyIGZlYXR1cmVfdGhyZXNob2xk
-Ow0KPiArfTsNCj4gKw0KDQpbc25pcF0NCg0KPiArLyoqDQo+ICsgKiBzdHJ1Y3QgdjRsMl9tdGtf
-YWllX3BhcmFtIC0gcGVyLWZyYW1lIHBhcmFtZXRlcnMNCj4gKyAqIEBtb2RlOgkJT25lIG9mICZl
-bnVtIHY0bDJfbXRrX2FpZV9tb2RlLg0KPiArICogQHNyY19pbWdfZm10OglIYXJkd2FyZSBzb3Vy
-Y2UgZm9ybWF0IGNvZGUuDQo+ICsgKgkJCVRPRE8ob3duZXIpOiB0aGUgdmFsdWVzIGFyZSB0aGUg
-aGFyZHdhcmUgZm9ybWF0DQo+ICsgKgkJCWNvZGVzLCBub3QgVjRMMiBwaXhlbCBmb3JtYXRzOyBk
-b2N1bWVudCB0aGUgbWFwcGluZy4NCj4gKyAqIEBzcmNfaW1nX3dpZHRoOglTb3VyY2UgaW1hZ2Ug
-d2lkdGggaW4gcGl4ZWxzLiBNdXN0IG5vdCBleGNlZWQNCj4gKyAqCQkJJnY0bDJfbXRrX2FpZV9p
-bml0Lm1heF9pbWdfd2lkdGguDQo+ICsgKiBAc3JjX2ltZ19oZWlnaHQ6CVNvdXJjZSBpbWFnZSBo
-ZWlnaHQgaW4gcGl4ZWxzLiBNdXN0IG5vdCBleGNlZWQNCj4gKyAqCQkJJnY0bDJfbXRrX2FpZV9p
-bml0Lm1heF9pbWdfaGVpZ2h0Lg0KPiArICogQHNyY19pbWdfc3RyaWRlOglTb3VyY2UgaW1hZ2Ug
-bGluZSBzdHJpZGUgaW4gYnl0ZXMuDQo+ICsgKiBAcHlyYW1pZF9iYXNlX3dpZHRoOglXaWR0aCBv
-ZiB0aGUgZmlyc3QgcHlyYW1pZCBsZXZlbCwgaW4gcGl4ZWxzLiAwIHNlbGVjdHMNCj4gKyAqCQkJ
-dGhlIHdpZHRoIGZyb20gJnY0bDJfbXRrX2FpZV9pbml0IGFuZCB0aHJlZSBweXJhbWlkDQo+ICsg
-KgkJCWxldmVscy4gT3RoZXJ3aXNlIGl0IG11c3Qgbm90IGV4Y2VlZA0KPiArICoJCQkmdjRsMl9t
-dGtfYWllX2luaXQucHlyYW1pZF93aWR0aC4gRmFjZSBkZXRlY3Rpb24gbW9kZQ0KPiArICoJCQlv
-bmx5Lg0KPiArICogQHB5cmFtaWRfYmFzZV9oZWlnaHQ6IEhlaWdodCBvZiB0aGUgZmlyc3QgcHly
-YW1pZCBsZXZlbCwgaW4gcGl4ZWxzLiBNdXN0IG5vdA0KPiArICoJCQlleGNlZWQgJnY0bDJfbXRr
-X2FpZV9pbml0LnB5cmFtaWRfaGVpZ2h0LiBGYWNlIGRldGVjdGlvbg0KPiArICoJCQltb2RlIG9u
-bHkuDQoNClRoZSBweXJhbWlkIGFzcGVjdCByYXRpbyBpcyBpZGVudGljYWwgdG8gc291cmNlIGlt
-YWdlIGFzcGVjdCByYXRpbywNCmRyaXZlciB3b3VsZCBjYWxjdWxhdGUgcHlyYW1pZF9iYXNlX2hl
-aWdodCBhY2NvcmRpbmcgdG8gc291cmNlIGltYWdlIHdpZHRoL2hlaWdodCwNCnNvIHB5cmFtaWRf
-YmFzZV9oZWlnaHQgaXMgdXNlbGVzcywgZHJvcCBpdC4NCg0KPiArICogQG51bWJlcl9vZl9weXJh
-bWlkOglOdW1iZXIgb2YgcHlyYW1pZCBsZXZlbHMsIDEgdG8gMy4gRmFjZSBkZXRlY3Rpb24gcnVu
-cw0KPiArICoJCQlvbiBhIHNjYWxlZC1kb3duIGNvcHkgb2YgdGhlIGltYWdlIHBlciBsZXZlbCBz
-byB0aGF0DQo+ICsgKgkJCWZhY2VzIG9mIGRpZmZlcmVudCBzaXplcyBjYW4gYmUgZm91bmQuIFVz
-ZWQgb25seSB3aGVuDQo+ICsgKgkJCUBweXJhbWlkX2Jhc2Vfd2lkdGggaXMgbm90IDAuIEZhY2Ug
-ZGV0ZWN0aW9uIG1vZGUgb25seS4NCj4gKyAqCQkJVE9ETyhvd25lcik6IGNvbmZpcm0gdGhlIHNj
-YWxpbmcgZmFjdG9yIGJldHdlZW4gbGV2ZWxzLg0KPiArICogQHJvdGF0ZV9kZWdyZWU6CU9uZSBv
-ZiAmZW51bSB2NGwyX210a19haWVfcm90YXRpb24uDQo+ICsgKiBAZW5fcm9pOgkJTm9uLXplcm8g
-dG8gY3JvcCB0aGUgc291cmNlIGltYWdlIHRvIEBzcmNfcm9pLg0KPiArICogQHNyY19yb2k6CQlS
-ZWdpb24gb2YgaW50ZXJlc3QsIHVzZWQgd2hlbiBAZW5fcm9pIGlzIHNldC4gSXQgbXVzdCBsaWUN
-Cj4gKyAqCQkJaW5zaWRlIHRoZSBzb3VyY2UgaW1hZ2UgYW5kIHgxIDw9IHgyLCB5MSA8PSB5Mi4N
-Cj4gKyAqIEBlbl9wYWRkaW5nOgkJTm9uLXplcm8gdG8gYWRkIEBzcmNfcGFkZGluZyBhcm91bmQg
-dGhlIHNvdXJjZS4NCj4gKyAqIEBzcmNfcGFkZGluZzoJUGFkZGluZywgdXNlZCB3aGVuIEBlbl9w
-YWRkaW5nIGlzIHNldC4NCj4gKyAqIEBmcmVxX2xldmVsOgkJUmVxdWVzdGVkIHBlcmZvcm1hbmNl
-IGxldmVsLCAwIGJlaW5nIHRoZSBsb3dlc3QuDQo+ICsgKgkJCVRoZSBoYXJkd2FyZSB0cmFkZXMg
-ZnJhbWUgcmF0ZSBmb3IgcG93ZXIgd2l0aCB0aGlzDQo+ICsgKgkJCXZhbHVlLg0KDQpEcml2ZXIg
-bmV2ZXIgdXNlIGZyZXFfbGV2ZWwsIGRyb3AgaXQuDQoNCj4gKyAqIEBmbGRfZmFjZV9udW06CU51
-bWJlciBvZiB2YWxpZCBlbnRyaWVzIGluIEBmbGRfaW5wdXQsIDEgdG8NCj4gKyAqCQkJJVY0TDJf
-TVRLX0FJRV9GTERfTUFYX0ZBQ0VTLiBGYWNpYWwgbGFuZG1hcmsgbW9kZSBvbmx5Lg0KPiArICog
-QGZsZF9pbnB1dDoJCUZhY2VzIHRvIGFuYWx5c2UuIEZhY2lhbCBsYW5kbWFyayBtb2RlIG9ubHku
-DQoNCkFkZCBmbGQgcGFyYW1ldGVyIGluIGZsZCBwYXRjaC4NCg0KPiArICovDQo+ICtzdHJ1Y3Qg
-djRsMl9tdGtfYWllX3BhcmFtIHsNCj4gKwlfX3UzMiBtb2RlOw0KPiArCV9fdTMyIHNyY19pbWdf
-Zm10Ow0KPiArCV9fdTMyIHNyY19pbWdfd2lkdGg7DQo+ICsJX191MzIgc3JjX2ltZ19oZWlnaHQ7
-DQoNClVzZSBzdGFuZGFyZCB2NGwyIGludGVyZmFjZSB0byBzZXQgZm9ybWF0LCB3aWR0aCwgaGVp
-Z2h0Lg0KWW91IGNvdWxkIHJlZmVyIHRvIE1lZGlhVGVrIG1kcDMgZHJpdmVyIFsxXS4NCg0KWzFd
-IGh0dHBzOi8vZ2l0Lmtlcm5lbC5vcmcvcHViL3NjbS9saW51eC9rZXJuZWwvZ2l0L25leHQvbGlu
-dXgtbmV4dC5naXQvdHJlZS9kcml2ZXJzL21lZGlhL3BsYXRmb3JtL21lZGlhdGVrL21kcDMvbXRr
-LW1kcDMtbTJtLmM/aD1uZXh0LTIwMjYxMjE2I24zMTENCg0KDQo+ICsJX191MzIgc3JjX2ltZ19z
-dHJpZGU7DQoNClVzZSBzdGFuZGFyZCB2NGwyIGludGVyZmFjZSB0byBzZXQgYnl0ZXNwZXJsaW5l
-Lg0KWW91IGNvdWxkIHJlZmVyIHRvIE1lZGlhVGVrIG1kcDMgZHJpdmVyIFsyXS4NCg0KWzJdIGh0
-dHBzOi8vZ2l0Lmtlcm5lbC5vcmcvcHViL3NjbS9saW51eC9rZXJuZWwvZ2l0L25leHQvbGludXgt
-bmV4dC5naXQvdHJlZS9kcml2ZXJzL21lZGlhL3BsYXRmb3JtL21lZGlhdGVrL21kcDMvbXRrLW1k
-cDMtcmVncy5jP2g9bmV4dC0yMDI2MTIxNiNuMTg4DQoNCj4gKwlfX3UzMiBweXJhbWlkX2Jhc2Vf
-d2lkdGg7DQo+ICsJX191MzIgcHlyYW1pZF9iYXNlX2hlaWdodDsNCj4gKwlfX3UzMiBudW1iZXJf
-b2ZfcHlyYW1pZDsNCj4gKwlfX3UzMiByb3RhdGVfZGVncmVlOw0KDQpVc2Ugc3RhbmRhcmQgdjRs
-MiBpbnRlcmZhY2UgdG8gc2V0IHJvdGF0aW9uLg0KWW91IGNvdWxkIHJlZmVyIHRvIE1lZGlhVGVr
-IG1kcDMgZHJpdmVyIFszXS4NCg0KWzNdIGh0dHBzOi8vZ2l0Lmtlcm5lbC5vcmcvcHViL3NjbS9s
-aW51eC9rZXJuZWwvZ2l0L25leHQvbGludXgtbmV4dC5naXQvdHJlZS9kcml2ZXJzL21lZGlhL3Bs
-YXRmb3JtL21lZGlhdGVrL21kcDMvbXRrLW1kcDMtbTJtLmM/aD1uZXh0LTIwMjYxMjE2I241MjUN
-Cg0KPiArCV9fczMyIGVuX3JvaTsNCj4gKwlzdHJ1Y3QgdjRsMl9tdGtfYWllX3JvaSBzcmNfcm9p
-Ow0KDQpVc2Ugc3RhbmRhcmQgdjRsMiBpbnRlcmZhY2UgdG8gc2V0IGNyb3AuDQpZb3UgY291bGQg
-cmVmZXIgdG8gTWVkaWFUZWsgbWRwMyBkcml2ZXIgWzRdLg0KDQpbNF0gaHR0cHM6Ly9naXQua2Vy
-bmVsLm9yZy9wdWIvc2NtL2xpbnV4L2tlcm5lbC9naXQvbmV4dC9saW51eC1uZXh0LmdpdC90cmVl
-L2RyaXZlcnMvbWVkaWEvcGxhdGZvcm0vbWVkaWF0ZWsvbWRwMy9tdGstbWRwMy1tMm0uYz9oPW5l
-eHQtMjAyNjEyMTYjbjQxNw0KDQo+ICsJX19zMzIgZW5fcGFkZGluZzsNCg0KZW5fcGFkZGluZyBp
-cyByZWR1bmRhbnQuDQpXaGVuIHNyY19wYWRkaW5nIGlzIGFsbCB6ZXJvLCBpdCByZXN1bHRzIGlu
-IG5vIHBhZGRpbmcuDQpTbyBkcm9wIGVuX3BhZGRpbmcuDQoNCj4gKwlzdHJ1Y3QgdjRsMl9tdGtf
-YWllX3BhZGRpbmcgc3JjX3BhZGRpbmc7DQo+ICsJX191MzIgZnJlcV9sZXZlbDsNCj4gKwlfX3Uz
-MiBmbGRfZmFjZV9udW07DQo+ICsJc3RydWN0IHY0bDJfbXRrX2FpZV9mbGRfZmFjZSBmbGRfaW5w
-dXRbVjRMMl9NVEtfQUlFX0ZMRF9NQVhfRkFDRVNdOw0KPiArfTsNCj4gKw0KPiArLyogRmFjZSBk
-ZXRlY3Rpb24gcmVzdWx0cy4gKi8NCj4gKyNkZWZpbmUgVjRMMl9NVEtfQUlFX0ZEX01BWF9GQUNF
-UwkxMDI0DQo+ICsjZGVmaW5lIFY0TDJfTVRLX0FJRV9GRF9QWVJBTUlEUwkzDQo+ICsNCj4gKy8q
-Kg0KPiArICogc3RydWN0IHY0bDJfbXRrX2FpZV9mYWNlIC0gb25lIGRldGVjdGVkIGZhY2UNCj4g
-KyAqIEB4MDoJCWxlZnQgZWRnZSBvZiB0aGUgZmFjZSBib3gNCj4gKyAqIEB5MDoJCXRvcCBlZGdl
-IG9mIHRoZSBmYWNlIGJveA0KPiArICogQHgxOgkJcmlnaHQgZWRnZSBvZiB0aGUgZmFjZSBib3gN
-Cj4gKyAqIEB5MToJCWJvdHRvbSBlZGdlIG9mIHRoZSBmYWNlIGJveA0KPiArICogQHNjb3JlOglk
-ZXRlY3Rpb24gc2NvcmUNCj4gKyAqIEByb3Bfc2NvcmU6CXJvdGF0aW9uLW91dC1vZi1wbGFuZSBz
-Y29yZXMNCj4gKyAqIEByaXBfc2NvcmU6CXJvdGF0aW9uLWluLXBsYW5lIHNjb3Jlcw0KPiArICog
-QHJlc3VsdF9pbmRleDogcmF3IGhhcmR3YXJlIHJlc3VsdCBpbmRleA0KPiArICogQGFuY2hvcl9p
-bmRleDogcmF3IGhhcmR3YXJlIGFuY2hvciBpbmRleA0KPiArICoNCj4gKyAqIFRoZSBib3ggY29v
-cmRpbmF0ZXMgYXJlIGluIHRoZSBjb29yZGluYXRlIHN5c3RlbSBvZiB0aGUgcHlyYW1pZCBsZXZl
-bCB0aGUNCj4gKyAqIGZhY2Ugd2FzIGZvdW5kIGluLg0KPiArICogVE9ETyhvd25lcik6IGRvY3Vt
-ZW50IHRoZSB1bml0IGFuZCBvcmlnaW4gb2YgdGhlIGNvb3JkaW5hdGVzLCB0aGUgbWVhbmluZyBv
-Zg0KPiArICogdGhlIHNjb3JlcyBhbmQgb2YgdGhlIHR3byBpbmRpY2VzLg0KDQpUT0RPIHNob3Vs
-ZCBiZSBkb25lLg0KDQo+ICsgKi8NCj4gK3N0cnVjdCB2NGwyX210a19haWVfZmFjZSB7DQo+ICsJ
-X191MTYgeDA7DQo+ICsJX191MTYgeTA7DQo+ICsJX191MTYgeDE7DQo+ICsJX191MTYgeTE7DQo+
-ICsJX19zMTYgc2NvcmU7DQo+ICsJX19zMTYgcm9wX3Njb3JlWzNdOw0KPiArCV9fczE2IHJpcF9z
-Y29yZVs3XTsNCj4gKwlfX3UxNiByZXN1bHRfaW5kZXg7DQo+ICsJX191MTYgYW5jaG9yX2luZGV4
-Ow0KPiArfTsNCj4gKw0KPiArLyoqDQo+ICsgKiBzdHJ1Y3QgdjRsMl9tdGtfYWllX2ZkX3Jlc3Vs
-dCAtIGZhY2UgZGV0ZWN0aW9uIHJlc3VsdA0KPiArICogQG51bV9mYWNlczoJbnVtYmVyIG9mIHZh
-bGlkIGVudHJpZXMgaW4gQGZhY2VzIGZvciBlYWNoIHB5cmFtaWQgbGV2ZWwNCj4gKyAqIEBmYWNl
-czoJZGV0ZWN0ZWQgZmFjZXMsIGluZGV4ZWQgYnkgcHlyYW1pZCBsZXZlbCBhbmQgdGhlbiBieSBm
-YWNlDQo+ICsgKiBAcmVzZXJ2ZWQ6CXBhZCB0byBhIDQgYnl0ZSBib3VuZGFyeSwgbXVzdCBiZSAw
-DQoNCldoeSBtdXN0IGJlIHplcm8uIE5vIG9uZSB3b3VsZCBhY2Nlc3MgdGhlc2UgcmVzZXJ2ZWQg
-Ynl0ZXMuDQpFeHBsYWluIHdoeSBuZWVkIHRoZXNlIHJlc2VydmVkIGJ5dGVzLg0KRm9yIGV4YW1w
-bGUsIG1ha2UgdGhlIGZhY2VzW10gYmUgNCBieXRlcyBhbGlnbiBzbyBDUFUgd291bGQgYmUgYmV0
-dGVyIHBlcmZvcm1hbmNlLg0KDQpSZWdhcmRzLA0KQ0sNCg0KPiArICovDQo+ICtzdHJ1Y3QgdjRs
-Ml9tdGtfYWllX2ZkX3Jlc3VsdCB7DQo+ICsJX191MTYgbnVtX2ZhY2VzW1Y0TDJfTVRLX0FJRV9G
-RF9QWVJBTUlEU107DQo+ICsJX191MTYgcmVzZXJ2ZWQ7DQo+ICsJc3RydWN0IHY0bDJfbXRrX2Fp
-ZV9mYWNlIGZhY2VzW1Y0TDJfTVRLX0FJRV9GRF9QWVJBTUlEU11bVjRMMl9NVEtfQUlFX0ZEX01B
-WF9GQUNFU107DQo+ICt9Ow0KPiArDQo+ICsvKioNCj4gKyAqIHN0cnVjdCB2NGwyX210a19haWVf
-YXR0cl9yZXN1bHQgLSBmYWNlIGF0dHJpYnV0ZSByZXN1bHQNCj4gKyAqIEBhZ2U6CXJhdyBhZ2Ug
-cmVzdWx0DQo+ICsgKiBAZ2VuZGVyOglyYXcgZ2VuZGVyIHJlc3VsdA0KPiArICogQGlzX2luZGlh
-bjoJcmF3ICJpcyBpbmRpYW4iIHJlc3VsdA0KPiArICogQHJhY2U6CXJhdyByYWNlIHJlc3VsdA0K
-PiArICogQHJlc2VydmVkOglwYWQgdG8gYSA0IGJ5dGUgYm91bmRhcnksIG11c3QgYmUgMA0KPiAr
-ICoNCj4gKyAqIFRoZSB2YWx1ZXMgYXJlIHJhdyBoYXJkd2FyZSBvdXRwdXRzLCBvbmUgZW50cnkg
-cGVyIG91dHB1dCBjaGFubmVsLg0KPiArICogVE9ETyhvd25lcik6IGRvY3VtZW50IHRoZSBjaGFu
-bmVscyBvZiBlYWNoIHZhbHVlIGFuZCBob3cgdG8gaW50ZXJwcmV0IHRoZW0uDQo+ICsgKi8NCj4g
-K3N0cnVjdCB2NGwyX210a19haWVfYXR0cl9yZXN1bHQgew0KPiArCV9fczE2IGFnZVsyXTsNCj4g
-KwlfX3MxNiBnZW5kZXJbMl07DQo+ICsJX19zMTYgaXNfaW5kaWFuWzJdOw0KPiArCV9fczE2IHJh
-Y2VbM107DQo+ICsJX191MTYgcmVzZXJ2ZWQ7DQo+ICt9Ow0KPiArDQo+ICANCg0K
+Hi Perry
+
+Thanks for your patch and sorry for neglecting your v1. I was trying
+to get the port to USB_DEVICE_AND_INTERFACE_INFO landed before
+accepting more quirks.
+
+On Thu, 17 Dec 2026 at 23:19, Perry Joyce <perrygjoyce97@gmail.com> wrote:
+>
+> The Logitech Brio 500 fails to set the probe control during
+> initialisation:
+>
+>   uvcvideo 1-3:1.1: Failed to set UVC probe control : -32 (exp. 26).
+>
+> Loading uvcvideo with quirks=0x100 (UVC_QUIRK_PROBE_DEF) makes the
+> error go away, including across reboots, and 1920x1080 MJPEG capture
+> at 30 fps keeps working.
+>
+> Add the device to the quirk list.
+>
+>  Bus 001 Device 002: ID 046d:0943 Logitech, Inc. Brio 500
+>  Negotiated speed: High Speed (480Mbps)
+>  Device Descriptor:
+>    bLength                18
+>    bDescriptorType         1
+>    bcdUSB               2.10
+>    bDeviceClass          239 Miscellaneous Device
+>    bDeviceSubClass         2 [unknown]
+>    bDeviceProtocol         1 Interface Association
+>    bMaxPacketSize0        64
+>    idVendor           0x046d Logitech, Inc.
+>    idProduct          0x0943 Brio 500
+>    bcdDevice            0.21
+>    iManufacturer           0
+>    iProduct                2 Brio 500
+>    iSerial                 3 2419LZ50AFL8
+>    bNumConfigurations      1
+>    Configuration Descriptor:
+>      bLength                 9
+>      bDescriptorType         2
+>      wTotalLength       0x0a22
+>      bNumInterfaces          6
+>      bConfigurationValue     1
+>      iConfiguration          0
+>      bmAttributes         0x80
+>        (Bus Powered)
+>      MaxPower              500mA
+>      Interface Association:
+>        bLength                 8
+>        bDescriptorType        11
+>        bFirstInterface         0
+>        bInterfaceCount         2
+>        bFunctionClass         14 Video
+>        bFunctionSubClass       3 Video Interface Collection
+>        bFunctionProtocol       0
+>        iFunction               0
+>      Interface Descriptor:
+>        bLength                 9
+>        bDescriptorType         4
+>        bInterfaceNumber        0
+>        bAlternateSetting       0
+>        bNumEndpoints           1
+>        bInterfaceClass        14 Video
+>        bInterfaceSubClass      1 Video Control
+>        bInterfaceProtocol      0
+>        iInterface              0
+>        VideoControl Interface Descriptor:
+>          bLength                13
+>          bDescriptorType        36
+>          bDescriptorSubtype      1 (HEADER)
+>          bcdUVC               1.00
+>          wTotalLength       0x0126
+>          dwClockFrequency       30.000000MHz
+>          bInCollection           1
+>          baInterfaceNr( 0)       1
+>        VideoControl Interface Descriptor:
+>          bLength                18
+>          bDescriptorType        36
+>          bDescriptorSubtype      2 (INPUT_TERMINAL)
+>          bTerminalID             1
+>          wTerminalType      0x0201 Camera Sensor
+>          bAssocTerminal          0
+>          iTerminal               0
+>          wObjectiveFocalLengthMin      0
+>          wObjectiveFocalLengthMax      0
+>          wOcularFocalLength            0
+>          bControlSize                  3
+>          bmControls           0x00020a2e
+>            Auto-Exposure Mode
+>            Auto-Exposure Priority
+>            Exposure Time (Absolute)
+>            Focus (Absolute)
+>            Zoom (Absolute)
+>            PanTilt (Absolute)
+>            Focus, Auto
+>        VideoControl Interface Descriptor:
+>          bLength                11
+>          bDescriptorType        36
+>          bDescriptorSubtype      5 (PROCESSING_UNIT)
+>        Warning: Descriptor too short
+>          bUnitID                 3
+>          bSourceID               1
+>          wMaxMultiplier      16384
+>          bControlSize            2
+>          bmControls     0x0000175b
+>            Brightness
+>            Contrast
+>            Saturation
+>            Sharpness
+>            White Balance Temperature
+>            Backlight Compensation
+>            Gain
+>            Power Line Frequency
+>            White Balance Temperature, Auto
+>          iProcessing             0
+>          bmVideoStandards     0x1b
+>            None
+>            NTSC - 525/60
+>            SECAM - 625/50
+>            NTSC - 625/50
+>        VideoControl Interface Descriptor:
+>          bLength                27
+>          bDescriptorType        36
+>          bDescriptorSubtype      6 (EXTENSION_UNIT)
+>          bUnitID                 2
+>          guidExtensionCode         {2c49d16a-32b8-4485-3ea8-643a152362f2}
+>          bNumControls            6
+>          bNrInPins               1
+>          baSourceID( 0)          6
+>          bControlSize            2
+>          bmControls( 0)       0x3f
+>          bmControls( 1)       0x00
+>          iExtension              0
+>        VideoControl Interface Descriptor:
+>          bLength                27
+>          bDescriptorType        36
+>          bDescriptorSubtype      6 (EXTENSION_UNIT)
+>          bUnitID                 6
+>          guidExtensionCode         {23e49ed0-1178-4f31-ae52-d2fb8a8d3b48}
+>          bNumControls           10
+>          bNrInPins               1
+>          baSourceID( 0)          3
+>          bControlSize            2
+>          bmControls( 0)       0xff
+>          bmControls( 1)       0x6f
+>          iExtension              0
+>        VideoControl Interface Descriptor:
+>          bLength                27
+>          bDescriptorType        36
+>          bDescriptorSubtype      6 (EXTENSION_UNIT)
+>          bUnitID                 8
+>          guidExtensionCode         {69678ee4-410f-40db-a850-7420d7d8240e}
+>          bNumControls           14
+>          bNrInPins               1
+>          baSourceID( 0)          3
+>          bControlSize            2
+>          bmControls( 0)       0xfb
+>          bmControls( 1)       0x3f
+>          iExtension              0
+>        VideoControl Interface Descriptor:
+>          bLength                28
+>          bDescriptorType        36
+>          bDescriptorSubtype      6 (EXTENSION_UNIT)
+>          bUnitID                 9
+>          guidExtensionCode         {1f5d4ca9-de11-4487-840d-50933c8ec8d1}
+>          bNumControls           19
+>          bNrInPins               1
+>          baSourceID( 0)          3
+>          bControlSize            3
+>          bmControls( 0)       0xf3
+>          bmControls( 1)       0xff
+>          bmControls( 2)       0xff
+>          iExtension              0
+>        VideoControl Interface Descriptor:
+>          bLength                27
+>          bDescriptorType        36
+>          bDescriptorSubtype      6 (EXTENSION_UNIT)
+>          bUnitID                10
+>          guidExtensionCode         {49e40215-f434-47fe-b158-0e885023e51b}
+>          bNumControls           13
+>          bNrInPins               1
+>          baSourceID( 0)          3
+>          bControlSize            2
+>          bmControls( 0)       0xba
+>          bmControls( 1)       0x1f
+>          iExtension              0
+>        VideoControl Interface Descriptor:
+>          bLength                28
+>          bDescriptorType        36
+>          bDescriptorSubtype      6 (EXTENSION_UNIT)
+>          bUnitID                11
+>          guidExtensionCode         {ffe52d21-8030-4e2c-82d9-f587d00540bd}
+>          bNumControls            8
+>          bNrInPins               1
+>          baSourceID( 0)          3
+>          bControlSize            3
+>          bmControls( 0)       0x24
+>          bmControls( 1)       0xc9
+>          bmControls( 2)       0x81
+>          iExtension              0
+>        VideoControl Interface Descriptor:
+>          bLength                27
+>          bDescriptorType        36
+>          bDescriptorSubtype      6 (EXTENSION_UNIT)
+>          bUnitID                20
+>          guidExtensionCode         {a8bd5df2-1a98-474e-8dd0-d92672d194fa}
+>          bNumControls            2
+>          bNrInPins               1
+>          baSourceID( 0)          3
+>          bControlSize            2
+>          bmControls( 0)       0x00
+>          bmControls( 1)       0x80
+>          iExtension              0
+>        VideoControl Interface Descriptor:
+>          bLength                26
+>          bDescriptorType        36
+>          bDescriptorSubtype      6 (EXTENSION_UNIT)
+>          bUnitID                21
+>          guidExtensionCode         {5a6d654c-7e35-4d4e-810d-069d15e0f79b}
+>          bNumControls            2
+>          bNrInPins               1
+>          baSourceID( 0)          3
+>          bControlSize            1
+>          bmControls( 0)       0x03
+>          iExtension              0
+>        VideoControl Interface Descriptor:
+>          bLength                26
+>          bDescriptorType        36
+>          bDescriptorSubtype      6 (EXTENSION_UNIT)
+>          bUnitID                22
+>          guidExtensionCode         {29144c1f-658d-4f47-a40f-0ed339428bf0}
+>          bNumControls            1
+>          bNrInPins               1
+>          baSourceID( 0)          3
+>          bControlSize            1
+>          bmControls( 0)       0x01
+>          iExtension              0
+>        VideoControl Interface Descriptor:
+>          bLength                 9
+>          bDescriptorType        36
+>          bDescriptorSubtype      3 (OUTPUT_TERMINAL)
+>          bTerminalID             4
+>          wTerminalType      0x0101 USB Streaming
+>          bAssocTerminal          0
+>          bSourceID               3
+>          iTerminal               0
+>        Endpoint Descriptor:
+>          bLength                 7
+>          bDescriptorType         5
+>          bEndpointAddress     0x86  EP 6 IN
+>          bmAttributes            3
+>            Transfer Type            Interrupt
+>            Synch Type               None
+>            Usage Type               Data
+>          wMaxPacketSize     0x0040  1x 64 bytes
+>          bInterval               8
+>          VideoControl Endpoint Descriptor:
+>            bLength                 5
+>            bDescriptorType        37
+>            bDescriptorSubtype      3 (EP_INTERRUPT)
+>            wMaxTransferSize       64
+>      Interface Descriptor:
+>        bLength                 9
+>        bDescriptorType         4
+>        bInterfaceNumber        1
+>        bAlternateSetting       0
+>        bNumEndpoints           0
+>        bInterfaceClass        14 Video
+>        bInterfaceSubClass      2 Video Streaming
+>        bInterfaceProtocol      0
+>        iInterface              0
+>        VideoStreaming Interface Descriptor:
+>          bLength                            15
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  1 (INPUT_HEADER)
+>          bNumFormats                         2
+>          wTotalLength                   0x0733
+>          bEndpointAddress                 0x81  EP 1 IN
+>          bmInfo                              0
+>          bTerminalLink                       4
+>          bStillCaptureMethod                 0
+>          bTriggerSupport                     0
+>          bTriggerUsage                       0
+>          bControlSize                        1
+>          bmaControls( 0)                     0
+>          bmaControls( 1)                     4
+>        VideoStreaming Interface Descriptor:
+>          bLength                            27
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  4 (FORMAT_UNCOMPRESSED)
+>          bFormatIndex                        1
+>          bNumFrameDescriptors               18
+>          guidFormat                            {32595559-0000-0010-8000-00aa00389b71}
+>          bBitsPerPixel                      16
+>          bDefaultFrameIndex                  1
+>          bAspectRatioX                       0
+>          bAspectRatioY                       0
+>          bmInterlaceFlags                 0x00
+>            Interlaced stream or variable: No
+>            Fields per frame: 2 fields
+>            Field 1 first: No
+>            Field pattern: Field 1 only
+>          bCopyProtect                        0
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
+>          bFrameIndex                         1
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            640
+>          wHeight                           480
+>          dwMinBitRate                 24576000
+>          dwMaxBitRate                147456000
+>          dwMaxVideoFrameBufferSize      614400
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
+>          bFrameIndex                         2
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            160
+>          wHeight                            90
+>          dwMinBitRate                  1152000
+>          dwMaxBitRate                  6912000
+>          dwMaxVideoFrameBufferSize       28800
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
+>          bFrameIndex                         3
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            160
+>          wHeight                           120
+>          dwMinBitRate                  1536000
+>          dwMaxBitRate                  9216000
+>          dwMaxVideoFrameBufferSize       38400
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
+>          bFrameIndex                         4
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            176
+>          wHeight                           144
+>          dwMinBitRate                  2027520
+>          dwMaxBitRate                 12165120
+>          dwMaxVideoFrameBufferSize       50688
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
+>          bFrameIndex                         5
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            320
+>          wHeight                           180
+>          dwMinBitRate                  4608000
+>          dwMaxBitRate                 27648000
+>          dwMaxVideoFrameBufferSize      115200
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
+>          bFrameIndex                         6
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            320
+>          wHeight                           240
+>          dwMinBitRate                  6144000
+>          dwMaxBitRate                 36864000
+>          dwMaxVideoFrameBufferSize      153600
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
+>          bFrameIndex                         7
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            352
+>          wHeight                           288
+>          dwMinBitRate                  8110080
+>          dwMaxBitRate                 48660480
+>          dwMaxVideoFrameBufferSize      202752
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
+>          bFrameIndex                         8
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            432
+>          wHeight                           240
+>          dwMinBitRate                  8294400
+>          dwMaxBitRate                 49766400
+>          dwMaxVideoFrameBufferSize      207360
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
+>          bFrameIndex                         9
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            640
+>          wHeight                           360
+>          dwMinBitRate                 18432000
+>          dwMaxBitRate                110592000
+>          dwMaxVideoFrameBufferSize      460800
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
+>          bFrameIndex                        10
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            800
+>          wHeight                           448
+>          dwMinBitRate                 28672000
+>          dwMaxBitRate                172032000
+>          dwMaxVideoFrameBufferSize      716800
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            50
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
+>          bFrameIndex                        11
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            800
+>          wHeight                           600
+>          dwMinBitRate                 38400000
+>          dwMaxBitRate                184320000
+>          dwMaxVideoFrameBufferSize      960000
+>          dwDefaultFrameInterval         416666
+>          bFrameIntervalType                  6
+>          dwFrameInterval( 0)            416666
+>          dwFrameInterval( 1)            500000
+>          dwFrameInterval( 2)            666666
+>          dwFrameInterval( 3)           1000000
+>          dwFrameInterval( 4)           1333333
+>          dwFrameInterval( 5)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            50
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
+>          bFrameIndex                        12
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            864
+>          wHeight                           480
+>          dwMinBitRate                 33177600
+>          dwMaxBitRate                159252480
+>          dwMaxVideoFrameBufferSize      829440
+>          dwDefaultFrameInterval         416666
+>          bFrameIntervalType                  6
+>          dwFrameInterval( 0)            416666
+>          dwFrameInterval( 1)            500000
+>          dwFrameInterval( 2)            666666
+>          dwFrameInterval( 3)           1000000
+>          dwFrameInterval( 4)           1333333
+>          dwFrameInterval( 5)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            42
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
+>          bFrameIndex                        13
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            960
+>          wHeight                           720
+>          dwMinBitRate                 55296000
+>          dwMaxBitRate                165888000
+>          dwMaxVideoFrameBufferSize     1382400
+>          dwDefaultFrameInterval         666666
+>          bFrameIntervalType                  4
+>          dwFrameInterval( 0)            666666
+>          dwFrameInterval( 1)           1000000
+>          dwFrameInterval( 2)           1333333
+>          dwFrameInterval( 3)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            42
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
+>          bFrameIndex                        14
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                           1024
+>          wHeight                           576
+>          dwMinBitRate                 47185920
+>          dwMaxBitRate                141557760
+>          dwMaxVideoFrameBufferSize     1179648
+>          dwDefaultFrameInterval         666666
+>          bFrameIntervalType                  4
+>          dwFrameInterval( 0)            666666
+>          dwFrameInterval( 1)           1000000
+>          dwFrameInterval( 2)           1333333
+>          dwFrameInterval( 3)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            38
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
+>          bFrameIndex                        15
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                           1280
+>          wHeight                           720
+>          dwMinBitRate                 73728000
+>          dwMaxBitRate                147456000
+>          dwMaxVideoFrameBufferSize     1843200
+>          dwDefaultFrameInterval        1000000
+>          bFrameIntervalType                  3
+>          dwFrameInterval( 0)           1000000
+>          dwFrameInterval( 1)           1333333
+>          dwFrameInterval( 2)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            34
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
+>          bFrameIndex                        16
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                           1600
+>          wHeight                           896
+>          dwMinBitRate                114688000
+>          dwMaxBitRate                172032000
+>          dwMaxVideoFrameBufferSize     2867200
+>          dwDefaultFrameInterval        1333333
+>          bFrameIntervalType                  2
+>          dwFrameInterval( 0)           1333333
+>          dwFrameInterval( 1)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            30
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
+>          bFrameIndex                        17
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                           1920
+>          wHeight                          1080
+>          dwMinBitRate                165888000
+>          dwMaxBitRate                165888000
+>          dwMaxVideoFrameBufferSize     4147200
+>          dwDefaultFrameInterval        2000000
+>          bFrameIntervalType                  1
+>          dwFrameInterval( 0)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            30
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  5 (FRAME_UNCOMPRESSED)
+>          bFrameIndex                        18
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                           2560
+>          wHeight                          1440
+>          dwMinBitRate                294912000
+>          dwMaxBitRate                294912000
+>          dwMaxVideoFrameBufferSize     7372800
+>          dwDefaultFrameInterval        4999998
+>          bFrameIntervalType                  1
+>          dwFrameInterval( 0)           4999998
+>        VideoStreaming Interface Descriptor:
+>          bLength                             6
+>          bDescriptorType                    36
+>          bDescriptorSubtype                 13 (COLORFORMAT)
+>          bColorPrimaries                     1 (BT.709,sRGB)
+>          bTransferCharacteristics            1 (BT.709)
+>          bMatrixCoefficients                 4 (SMPTE 170M (BT.601))
+>        VideoStreaming Interface Descriptor:
+>          bLength                            11
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  6 (FORMAT_MJPEG)
+>          bFormatIndex                        2
+>          bNumFrameDescriptors               17
+>          bFlags                              1
+>            Fixed-size samples: Yes
+>          bDefaultFrameIndex                  1
+>          bAspectRatioX                       0
+>          bAspectRatioY                       0
+>          bmInterlaceFlags                 0x00
+>            Interlaced stream or variable: No
+>            Fields per frame: 1 fields
+>            Field 1 first: No
+>            Field pattern: Field 1 only
+>          bCopyProtect                        0
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  7 (FRAME_MJPEG)
+>          bFrameIndex                         1
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            640
+>          wHeight                           480
+>          dwMinBitRate                 24576000
+>          dwMaxBitRate                147456000
+>          dwMaxVideoFrameBufferSize      614400
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  7 (FRAME_MJPEG)
+>          bFrameIndex                         2
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            160
+>          wHeight                            90
+>          dwMinBitRate                  1152000
+>          dwMaxBitRate                  6912000
+>          dwMaxVideoFrameBufferSize       28800
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  7 (FRAME_MJPEG)
+>          bFrameIndex                         3
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            160
+>          wHeight                           120
+>          dwMinBitRate                  1536000
+>          dwMaxBitRate                  9216000
+>          dwMaxVideoFrameBufferSize       38400
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  7 (FRAME_MJPEG)
+>          bFrameIndex                         4
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            176
+>          wHeight                           144
+>          dwMinBitRate                  2027520
+>          dwMaxBitRate                 12165120
+>          dwMaxVideoFrameBufferSize       50688
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  7 (FRAME_MJPEG)
+>          bFrameIndex                         5
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            320
+>          wHeight                           180
+>          dwMinBitRate                  4608000
+>          dwMaxBitRate                 27648000
+>          dwMaxVideoFrameBufferSize      115200
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  7 (FRAME_MJPEG)
+>          bFrameIndex                         6
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            320
+>          wHeight                           240
+>          dwMinBitRate                  6144000
+>          dwMaxBitRate                 36864000
+>          dwMaxVideoFrameBufferSize      153600
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  7 (FRAME_MJPEG)
+>          bFrameIndex                         7
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            352
+>          wHeight                           288
+>          dwMinBitRate                  8110080
+>          dwMaxBitRate                 48660480
+>          dwMaxVideoFrameBufferSize      202752
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  7 (FRAME_MJPEG)
+>          bFrameIndex                         8
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            432
+>          wHeight                           240
+>          dwMinBitRate                  8294400
+>          dwMaxBitRate                 49766400
+>          dwMaxVideoFrameBufferSize      207360
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  7 (FRAME_MJPEG)
+>          bFrameIndex                         9
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            640
+>          wHeight                           360
+>          dwMinBitRate                 18432000
+>          dwMaxBitRate                110592000
+>          dwMaxVideoFrameBufferSize      460800
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  7 (FRAME_MJPEG)
+>          bFrameIndex                        10
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            800
+>          wHeight                           448
+>          dwMinBitRate                 28672000
+>          dwMaxBitRate                172032000
+>          dwMaxVideoFrameBufferSize      716800
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  7 (FRAME_MJPEG)
+>          bFrameIndex                        11
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            800
+>          wHeight                           600
+>          dwMinBitRate                 38400000
+>          dwMaxBitRate                230400000
+>          dwMaxVideoFrameBufferSize      960000
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  7 (FRAME_MJPEG)
+>          bFrameIndex                        12
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            864
+>          wHeight                           480
+>          dwMinBitRate                 33177600
+>          dwMaxBitRate                199065600
+>          dwMaxVideoFrameBufferSize      829440
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  7 (FRAME_MJPEG)
+>          bFrameIndex                        13
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                            960
+>          wHeight                           720
+>          dwMinBitRate                 55296000
+>          dwMaxBitRate                331776000
+>          dwMaxVideoFrameBufferSize     1382400
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  7 (FRAME_MJPEG)
+>          bFrameIndex                        14
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                           1024
+>          wHeight                           576
+>          dwMinBitRate                 47185920
+>          dwMaxBitRate                283115520
+>          dwMaxVideoFrameBufferSize     1179648
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            58
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  7 (FRAME_MJPEG)
+>          bFrameIndex                        15
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                           1280
+>          wHeight                           720
+>          dwMinBitRate                 73728000
+>          dwMaxBitRate                884736000
+>          dwMaxVideoFrameBufferSize     1843200
+>          dwDefaultFrameInterval         166666
+>          bFrameIntervalType                  8
+>          dwFrameInterval( 0)            166666
+>          dwFrameInterval( 1)            333333
+>          dwFrameInterval( 2)            416666
+>          dwFrameInterval( 3)            500000
+>          dwFrameInterval( 4)            666666
+>          dwFrameInterval( 5)           1000000
+>          dwFrameInterval( 6)           1333333
+>          dwFrameInterval( 7)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  7 (FRAME_MJPEG)
+>          bFrameIndex                        16
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                           1600
+>          wHeight                           896
+>          dwMinBitRate                114688000
+>          dwMaxBitRate                688128000
+>          dwMaxVideoFrameBufferSize     2867200
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                            54
+>          bDescriptorType                    36
+>          bDescriptorSubtype                  7 (FRAME_MJPEG)
+>          bFrameIndex                        17
+>          bmCapabilities                   0x00
+>            Still image unsupported
+>          wWidth                           1920
+>          wHeight                          1080
+>          dwMinBitRate                165888000
+>          dwMaxBitRate                995328000
+>          dwMaxVideoFrameBufferSize     4147200
+>          dwDefaultFrameInterval         333333
+>          bFrameIntervalType                  7
+>          dwFrameInterval( 0)            333333
+>          dwFrameInterval( 1)            416666
+>          dwFrameInterval( 2)            500000
+>          dwFrameInterval( 3)            666666
+>          dwFrameInterval( 4)           1000000
+>          dwFrameInterval( 5)           1333333
+>          dwFrameInterval( 6)           2000000
+>        VideoStreaming Interface Descriptor:
+>          bLength                             6
+>          bDescriptorType                    36
+>          bDescriptorSubtype                 13 (COLORFORMAT)
+>          bColorPrimaries                     1 (BT.709,sRGB)
+>          bTransferCharacteristics            1 (BT.709)
+>          bMatrixCoefficients                 4 (SMPTE 170M (BT.601))
+>      Interface Descriptor:
+>        bLength                 9
+>        bDescriptorType         4
+>        bInterfaceNumber        1
+>        bAlternateSetting       1
+>        bNumEndpoints           1
+>        bInterfaceClass        14 Video
+>        bInterfaceSubClass      2 Video Streaming
+>        bInterfaceProtocol      0
+>        iInterface              0
+>        Endpoint Descriptor:
+>          bLength                 7
+>          bDescriptorType         5
+>          bEndpointAddress     0x81  EP 1 IN
+>          bmAttributes            5
+>            Transfer Type            Isochronous
+>            Synch Type               Asynchronous
+>            Usage Type               Data
+>          wMaxPacketSize     0x00c0  1x 192 bytes
+>          bInterval               1
+>      Interface Descriptor:
+>        bLength                 9
+>        bDescriptorType         4
+>        bInterfaceNumber        1
+>        bAlternateSetting       2
+>        bNumEndpoints           1
+>        bInterfaceClass        14 Video
+>        bInterfaceSubClass      2 Video Streaming
+>        bInterfaceProtocol      0
+>        iInterface              0
+>        Endpoint Descriptor:
+>          bLength                 7
+>          bDescriptorType         5
+>          bEndpointAddress     0x81  EP 1 IN
+>          bmAttributes            5
+>            Transfer Type            Isochronous
+>            Synch Type               Asynchronous
+>            Usage Type               Data
+>          wMaxPacketSize     0x0180  1x 384 bytes
+>          bInterval               1
+>      Interface Descriptor:
+>        bLength                 9
+>        bDescriptorType         4
+>        bInterfaceNumber        1
+>        bAlternateSetting       3
+>        bNumEndpoints           1
+>        bInterfaceClass        14 Video
+>        bInterfaceSubClass      2 Video Streaming
+>        bInterfaceProtocol      0
+>        iInterface              0
+>        Endpoint Descriptor:
+>          bLength                 7
+>          bDescriptorType         5
+>          bEndpointAddress     0x81  EP 1 IN
+>          bmAttributes            5
+>            Transfer Type            Isochronous
+>            Synch Type               Asynchronous
+>            Usage Type               Data
+>          wMaxPacketSize     0x0200  1x 512 bytes
+>          bInterval               1
+>      Interface Descriptor:
+>        bLength                 9
+>        bDescriptorType         4
+>        bInterfaceNumber        1
+>        bAlternateSetting       4
+>        bNumEndpoints           1
+>        bInterfaceClass        14 Video
+>        bInterfaceSubClass      2 Video Streaming
+>        bInterfaceProtocol      0
+>        iInterface              0
+>        Endpoint Descriptor:
+>          bLength                 7
+>          bDescriptorType         5
+>          bEndpointAddress     0x81  EP 1 IN
+>          bmAttributes            5
+>            Transfer Type            Isochronous
+>            Synch Type               Asynchronous
+>            Usage Type               Data
+>          wMaxPacketSize     0x0280  1x 640 bytes
+>          bInterval               1
+>      Interface Descriptor:
+>        bLength                 9
+>        bDescriptorType         4
+>        bInterfaceNumber        1
+>        bAlternateSetting       5
+>        bNumEndpoints           1
+>        bInterfaceClass        14 Video
+>        bInterfaceSubClass      2 Video Streaming
+>        bInterfaceProtocol      0
+>        iInterface              0
+>        Endpoint Descriptor:
+>          bLength                 7
+>          bDescriptorType         5
+>          bEndpointAddress     0x81  EP 1 IN
+>          bmAttributes            5
+>            Transfer Type            Isochronous
+>            Synch Type               Asynchronous
+>            Usage Type               Data
+>          wMaxPacketSize     0x0320  1x 800 bytes
+>          bInterval               1
+>      Interface Descriptor:
+>        bLength                 9
+>        bDescriptorType         4
+>        bInterfaceNumber        1
+>        bAlternateSetting       6
+>        bNumEndpoints           1
+>        bInterfaceClass        14 Video
+>        bInterfaceSubClass      2 Video Streaming
+>        bInterfaceProtocol      0
+>        iInterface              0
+>        Endpoint Descriptor:
+>          bLength                 7
+>          bDescriptorType         5
+>          bEndpointAddress     0x81  EP 1 IN
+>          bmAttributes            5
+>            Transfer Type            Isochronous
+>            Synch Type               Asynchronous
+>            Usage Type               Data
+>          wMaxPacketSize     0x03b0  1x 944 bytes
+>          bInterval               1
+>      Interface Descriptor:
+>        bLength                 9
+>        bDescriptorType         4
+>        bInterfaceNumber        1
+>        bAlternateSetting       7
+>        bNumEndpoints           1
+>        bInterfaceClass        14 Video
+>        bInterfaceSubClass      2 Video Streaming
+>        bInterfaceProtocol      0
+>        iInterface              0
+>        Endpoint Descriptor:
+>          bLength                 7
+>          bDescriptorType         5
+>          bEndpointAddress     0x81  EP 1 IN
+>          bmAttributes            5
+>            Transfer Type            Isochronous
+>            Synch Type               Asynchronous
+>            Usage Type               Data
+>          wMaxPacketSize     0x0a80  2x 640 bytes
+>          bInterval               1
+>      Interface Descriptor:
+>        bLength                 9
+>        bDescriptorType         4
+>        bInterfaceNumber        1
+>        bAlternateSetting       8
+>        bNumEndpoints           1
+>        bInterfaceClass        14 Video
+>        bInterfaceSubClass      2 Video Streaming
+>        bInterfaceProtocol      0
+>        iInterface              0
+>        Endpoint Descriptor:
+>          bLength                 7
+>          bDescriptorType         5
+>          bEndpointAddress     0x81  EP 1 IN
+>          bmAttributes            5
+>            Transfer Type            Isochronous
+>            Synch Type               Asynchronous
+>            Usage Type               Data
+>          wMaxPacketSize     0x0b20  2x 800 bytes
+>          bInterval               1
+>      Interface Descriptor:
+>        bLength                 9
+>        bDescriptorType         4
+>        bInterfaceNumber        1
+>        bAlternateSetting       9
+>        bNumEndpoints           1
+>        bInterfaceClass        14 Video
+>        bInterfaceSubClass      2 Video Streaming
+>        bInterfaceProtocol      0
+>        iInterface              0
+>        Endpoint Descriptor:
+>          bLength                 7
+>          bDescriptorType         5
+>          bEndpointAddress     0x81  EP 1 IN
+>          bmAttributes            5
+>            Transfer Type            Isochronous
+>            Synch Type               Asynchronous
+>            Usage Type               Data
+>          wMaxPacketSize     0x0be0  2x 992 bytes
+>          bInterval               1
+>      Interface Descriptor:
+>        bLength                 9
+>        bDescriptorType         4
+>        bInterfaceNumber        1
+>        bAlternateSetting      10
+>        bNumEndpoints           1
+>        bInterfaceClass        14 Video
+>        bInterfaceSubClass      2 Video Streaming
+>        bInterfaceProtocol      0
+>        iInterface              0
+>        Endpoint Descriptor:
+>          bLength                 7
+>          bDescriptorType         5
+>          bEndpointAddress     0x81  EP 1 IN
+>          bmAttributes            5
+>            Transfer Type            Isochronous
+>            Synch Type               Asynchronous
+>            Usage Type               Data
+>          wMaxPacketSize     0x1380  3x 896 bytes
+>          bInterval               1
+>      Interface Descriptor:
+>        bLength                 9
+>        bDescriptorType         4
+>        bInterfaceNumber        1
+>        bAlternateSetting      11
+>        bNumEndpoints           1
+>        bInterfaceClass        14 Video
+>        bInterfaceSubClass      2 Video Streaming
+>        bInterfaceProtocol      0
+>        iInterface              0
+>        Endpoint Descriptor:
+>          bLength                 7
+>          bDescriptorType         5
+>          bEndpointAddress     0x81  EP 1 IN
+>          bmAttributes            5
+>            Transfer Type            Isochronous
+>            Synch Type               Asynchronous
+>            Usage Type               Data
+>          wMaxPacketSize     0x1400  3x 1024 bytes
+>          bInterval               1
+>      Interface Association:
+>        bLength                 8
+>        bDescriptorType        11
+>        bFirstInterface         2
+>        bInterfaceCount         2
+>        bFunctionClass          1 Audio
+>        bFunctionSubClass       2 Streaming
+>        bFunctionProtocol       0
+>        iFunction               0
+>      Interface Descriptor:
+>        bLength                 9
+>        bDescriptorType         4
+>        bInterfaceNumber        2
+>        bAlternateSetting       0
+>        bNumEndpoints           0
+>        bInterfaceClass         1 Audio
+>        bInterfaceSubClass      1 Control Device
+>        bInterfaceProtocol      0
+>        iInterface              0
+>        AudioControl Interface Descriptor:
+>          bLength                 9
+>          bDescriptorType        36
+>          bDescriptorSubtype      1 (HEADER)
+>          bcdADC               1.00
+>          wTotalLength       0x0026
+>          bInCollection           1
+>          baInterfaceNr(0)        3
+>        AudioControl Interface Descriptor:
+>          bLength                12
+>          bDescriptorType        36
+>          bDescriptorSubtype      2 (INPUT_TERMINAL)
+>          bTerminalID             1
+>          wTerminalType      0x0403 Speakerphone, no echo reduction
+>          bAssocTerminal          0
+>          bNrChannels             1
+>          wChannelConfig     0x0003
+>            Left Front (L)
+>            Right Front (R)
+>          iChannelNames           0
+>          iTerminal               0
+>        AudioControl Interface Descriptor:
+>          bLength                 9
+>          bDescriptorType        36
+>          bDescriptorSubtype      3 (OUTPUT_TERMINAL)
+>          bTerminalID             3
+>          wTerminalType      0x0101 USB Streaming
+>          bAssocTerminal          0
+>          bSourceID               5
+>          iTerminal               0
+>        AudioControl Interface Descriptor:
+>          bLength                 8
+>          bDescriptorType        36
+>          bDescriptorSubtype      6 (FEATURE_UNIT)
+>          bUnitID                 5
+>          bSourceID               1
+>          bControlSize            1
+>          bmaControls(0)       0x03
+>            Mute Control
+>            Volume Control
+>          iFeature                0
+>      Interface Descriptor:
+>        bLength                 9
+>        bDescriptorType         4
+>        bInterfaceNumber        3
+>        bAlternateSetting       0
+>        bNumEndpoints           0
+>        bInterfaceClass         1 Audio
+>        bInterfaceSubClass      2 Streaming
+>        bInterfaceProtocol      0
+>        iInterface              0
+>      Interface Descriptor:
+>        bLength                 9
+>        bDescriptorType         4
+>        bInterfaceNumber        3
+>        bAlternateSetting       1
+>        bNumEndpoints           1
+>        bInterfaceClass         1 Audio
+>        bInterfaceSubClass      2 Streaming
+>        bInterfaceProtocol      0
+>        iInterface              0
+>        AudioStreaming Interface Descriptor:
+>          bLength                 7
+>          bDescriptorType        36
+>          bDescriptorSubtype      1 (AS_GENERAL)
+>          bTerminalLink           3
+>          bDelay                  1 frames
+>          wFormatTag         0x0001 PCM
+>        AudioStreaming Interface Descriptor:
+>          bLength                11
+>          bDescriptorType        36
+>          bDescriptorSubtype      2 (FORMAT_TYPE)
+>          bFormatType             1 (FORMAT_TYPE_I)
+>          bNrChannels             2
+>          bSubframeSize           2
+>          bBitResolution         16
+>          bSamFreqType            1 Discrete
+>          tSamFreq[ 0]        16000
+>        Endpoint Descriptor:
+>          bLength                 9
+>          bDescriptorType         5
+>          bEndpointAddress     0x83  EP 3 IN
+>          bmAttributes            5
+>            Transfer Type            Isochronous
+>            Synch Type               Asynchronous
+>            Usage Type               Data
+>          wMaxPacketSize     0x0044  1x 68 bytes
+>          bInterval               4
+>          bRefresh                0
+>          bSynchAddress           0
+>          AudioStreaming Endpoint Descriptor:
+>            bLength                 7
+>            bDescriptorType        37
+>            bDescriptorSubtype      1 (EP_GENERAL)
+>            bmAttributes         0x01
+>              Sampling Frequency
+>            bLockDelayUnits         0 Undefined
+>            wLockDelay         0x0000
+>      Interface Descriptor:
+>        bLength                 9
+>        bDescriptorType         4
+>        bInterfaceNumber        3
+>        bAlternateSetting       2
+>        bNumEndpoints           1
+>        bInterfaceClass         1 Audio
+>        bInterfaceSubClass      2 Streaming
+>        bInterfaceProtocol      0
+>        iInterface              0
+>        AudioStreaming Interface Descriptor:
+>          bLength                 7
+>          bDescriptorType        36
+>          bDescriptorSubtype      1 (AS_GENERAL)
+>          bTerminalLink           3
+>          bDelay                  1 frames
+>          wFormatTag         0x0001 PCM
+>        AudioStreaming Interface Descriptor:
+>          bLength                11
+>          bDescriptorType        36
+>          bDescriptorSubtype      2 (FORMAT_TYPE)
+>          bFormatType             1 (FORMAT_TYPE_I)
+>          bNrChannels             2
+>          bSubframeSize           2
+>          bBitResolution         16
+>          bSamFreqType            1 Discrete
+>          tSamFreq[ 0]        32000
+>        Endpoint Descriptor:
+>          bLength                 9
+>          bDescriptorType         5
+>          bEndpointAddress     0x83  EP 3 IN
+>          bmAttributes            5
+>            Transfer Type            Isochronous
+>            Synch Type               Asynchronous
+>            Usage Type               Data
+>          wMaxPacketSize     0x0084  1x 132 bytes
+>          bInterval               4
+>          bRefresh                0
+>          bSynchAddress           0
+>          AudioStreaming Endpoint Descriptor:
+>            bLength                 7
+>            bDescriptorType        37
+>            bDescriptorSubtype      1 (EP_GENERAL)
+>            bmAttributes         0x01
+>              Sampling Frequency
+>            bLockDelayUnits         0 Undefined
+>            wLockDelay         0x0000
+>      Interface Descriptor:
+>        bLength                 9
+>        bDescriptorType         4
+>        bInterfaceNumber        3
+>        bAlternateSetting       3
+>        bNumEndpoints           1
+>        bInterfaceClass         1 Audio
+>        bInterfaceSubClass      2 Streaming
+>        bInterfaceProtocol      0
+>        iInterface              0
+>        AudioStreaming Interface Descriptor:
+>          bLength                 7
+>          bDescriptorType        36
+>          bDescriptorSubtype      1 (AS_GENERAL)
+>          bTerminalLink           3
+>          bDelay                  1 frames
+>          wFormatTag         0x0001 PCM
+>        AudioStreaming Interface Descriptor:
+>          bLength                11
+>          bDescriptorType        36
+>          bDescriptorSubtype      2 (FORMAT_TYPE)
+>          bFormatType             1 (FORMAT_TYPE_I)
+>          bNrChannels             2
+>          bSubframeSize           2
+>          bBitResolution         16
+>          bSamFreqType            1 Discrete
+>          tSamFreq[ 0]        48000
+>        Endpoint Descriptor:
+>          bLength                 9
+>          bDescriptorType         5
+>          bEndpointAddress     0x83  EP 3 IN
+>          bmAttributes            5
+>            Transfer Type            Isochronous
+>            Synch Type               Asynchronous
+>            Usage Type               Data
+>          wMaxPacketSize     0x00c4  1x 196 bytes
+>          bInterval               4
+>          bRefresh                0
+>          bSynchAddress           0
+>          AudioStreaming Endpoint Descriptor:
+>            bLength                 7
+>            bDescriptorType        37
+>            bDescriptorSubtype      1 (EP_GENERAL)
+>            bmAttributes         0x01
+>              Sampling Frequency
+>            bLockDelayUnits         0 Undefined
+>            wLockDelay         0x0000
+>      Interface Descriptor:
+>        bLength                 9
+>        bDescriptorType         4
+>        bInterfaceNumber        4
+>        bAlternateSetting       0
+>        bNumEndpoints           1
+>        bInterfaceClass         3 Human Interface Device
+>        bInterfaceSubClass      0 [unknown]
+>        bInterfaceProtocol      0
+>        iInterface              0
+>          HID Device Descriptor:
+>            bLength                 9
+>            bDescriptorType        33
+>            bcdHID               1.11
+>            bCountryCode            0 Not supported
+>            bNumDescriptors         1
+>            bDescriptorType        34 Report
+>            wDescriptorLength     246
+>            Report Descriptors:
+>              ** UNAVAILABLE **
+>        Endpoint Descriptor:
+>          bLength                 7
+>          bDescriptorType         5
+>          bEndpointAddress     0x84  EP 4 IN
+>          bmAttributes            3
+>            Transfer Type            Interrupt
+>            Synch Type               None
+>            Usage Type               Data
+>          wMaxPacketSize     0x0020  1x 32 bytes
+>          bInterval               2
+>      Interface Descriptor:
+>        bLength                 9
+>        bDescriptorType         4
+>        bInterfaceNumber        5
+>        bAlternateSetting       0
+>        bNumEndpoints           1
+>        bInterfaceClass       255 Vendor Specific Class
+>        bInterfaceSubClass    255 Vendor Specific Subclass
+>        bInterfaceProtocol      0
+>        iInterface              0
+>        Endpoint Descriptor:
+>          bLength                 7
+>          bDescriptorType         5
+>          bEndpointAddress     0x82  EP 2 IN
+>          bmAttributes            2
+>            Transfer Type            Bulk
+>            Synch Type               None
+>            Usage Type               Data
+>          wMaxPacketSize     0x0200  1x 512 bytes
+>          bInterval               0
+>  Binary Object Store Descriptor:
+>    bLength                 5
+>    bDescriptorType        15
+>    wTotalLength       0x0016
+>    bNumDeviceCaps          2
+>    USB 2.0 Extension Device Capability:
+>      bLength                 7
+>      bDescriptorType        16
+>      bDevCapabilityType      2
+>      bmAttributes   0x00000006
+>        BESL Link Power Management (LPM) Supported
+>    SuperSpeed USB Device Capability:
+>      bLength                10
+>      bDescriptorType        16
+>      bDevCapabilityType      3
+>      bmAttributes         0x00
+>      wSpeedsSupported   0x000e
+>        Device can operate at Full Speed (12Mbps)
+>        Device can operate at High Speed (480Mbps)
+>        Device can operate at SuperSpeed (5Gbps)
+>      bFunctionalitySupport   2
+>        Lowest fully-functional device speed is High Speed (480Mbps)
+>      bU1DevExitLat          10 micro seconds
+>      bU2DevExitLat         256 micro seconds
+>  Device Status:     0x0000
+>    (Bus Powered)
+>
+Reviewed-by: Ricardo Ribalda <ribalda@chromium.org>
+> Signed-off-by: Perry Joyce <perrygjoyce97@gmail.com>
+> ---
+> Changes in v2:
+> - Rebased onto media-committers next, after the uvc_ids table was sorted
+>   and converted to USB_DEVICE_AND_INTERFACE_INFO(); the entry now sits at
+>   its sorted position.
+> - Use the shared uvc_quirk_probe_def, like the other PROBE_DEF-only entries.
+> - No functional change from v1.
+>
+> v1: https://lore.kernel.org/all/20261028220109.95107-1-perrygjoyce97@gmail.com/
+>
+>  drivers/media/usb/uvc/uvc_driver.c | 3 +++
+>  1 file changed, 3 insertions(+)
+>
+> diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
+> index 9aac7e8..69b5fa2 100644
+> --- a/drivers/media/usb/uvc/uvc_driver.c
+> +++ b/drivers/media/usb/uvc/uvc_driver.c
+> @@ -2624,6 +2624,9 @@ static const struct usb_device_id uvc_ids[] = {
+>         /* Logitech Rally Bar Mini */
+>         { USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08d3, USB_CLASS_VIDEO, 1, 0),
+>           .driver_info          = UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
+> +       /* Logitech Brio 500 */
+> +       { USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x0943, USB_CLASS_VIDEO, 1, 0),
+> +         .driver_info          = (kernel_ulong_t)&uvc_quirk_probe_def },
+>         /* Chicony CNF7129 (Asus EEE 100HE) */
+>         { USB_DEVICE_AND_INTERFACE_INFO(0x04f2, 0xb071, USB_CLASS_VIDEO, 1, 0),
+>           .driver_info          = UVC_INFO_QUIRK(UVC_QUIRK_RESTRICT_FRAME_RATE) },
+
+> --
+> 2.56.1
+>
+
+
+--
+Ricardo Ribalda
