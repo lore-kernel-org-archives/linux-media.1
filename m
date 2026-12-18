@@ -1,93 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797604595;
-	b=r67OCtwhP8piOQeFdmDBVbaTtEb4WXTSn3G5wGig49drCuf/L1J54lnZvchp24foMwVr
-	 UT8bwKNA9fHxkaoH8zhdsQmMF70HqCptZ/nqgV6YnWszl96GAT6VdUhnEDzMAQ9X1H4JN
-	 hVTI42BQ7UlbN0JDSXUFHDpV5zCBTEZ/5GqA2e0X0HN3uUVjoaFbEcqnhXLQICt6qkHZU
-	 xapKq3G2SMyJ2ToSYmYoF9zcS2o+gZt8fe+P6bsAmrvLsQQ2Vw0xh0ukwCZxuFtP8b9+l
-	 EmalrhHN1/m51qzmlqo+Kz5+YJiiQM8MzudNb/lxMZLhehwwJJG+RyQ4f9tCH81TD1A==
+	t=1797606105;
+	b=xXGwY2QDKoIUy5eB1KVrT+zU0N+7brESixIANLQLEW54RC1pCYkTmJKx7wk+8KIR/7+N
+	 1JzSp52zOxq7bCggVmaufOH7Ri+6kYQgTx9thTo4gFL8b5WK5X+Hk09jJzHMWjjg+T4Mf
+	 0NhJnA8Dvv4mJruojveJQ43IHSTcVg3rigqq0Xddz+bTa66v5xO33tQZXgXpCxvyeYpQu
+	 nq949SxThAwwOtKjRFuVImWejwcxVHifyUer8gbvLUfcEiTXmKb+E9V+z8Zm878gXNcLz
+	 nA5QL3siIp6AMCo5PqseMAhtJe+9ny7aTAHcD9YCX+uqeIVN/K1W1TypiaqGD/+vM+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797604595;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xeCdzZWf8oFNnFs8o8l6cyhu2LptNrm/tzZ2BsJgv/s=;
-	b=XintBrzdQpg2zYaq1WM539Kml6AipzGkADYYbQvD1j1qxCAToluMfxkO/veXysY5d6yn
-	 8+QqmR0JO8EJ+S969K7LhESQgReTdT0h6UbPR+0WLfAlqikV7sjmAut/s9OlQKTLNc89P
-	 j4AaieNsdK/WYcFIr1LA7/DW/yRrZMsdQjkEdef4RQbiMSXMUNVo/IUwnyZAbABKZTBQ6
-	 o7j3q2wxlplV49cOHcnyYbB6a5M3wLW7W/TN02qBLLxZHfTv0Ukm7YyCY7EgsVFkEX5dE
-	 oabip82HzJQQRwXT8QIy3KyXF5NoaND7kMTRCNTwv67D3BtiJLtOAlsfYGD9UI7ho8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606105;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=m0pkedDtRgRGS9s0gZYhOliBqrBYdKKBPw6BQm5vFFU=;
+	b=zukGclYFPyFZQG6zHGwUt8ZsgTHmZPXl2zHe4GIXKc+HUQqizNi0+9OrdTBP3yUlvdwG
+	 gdE9ujrdaUeDVQY1hruRgUb+S3GnYAwMhGHl2zvAGoOidMCxrH+z++nwWYBylFIE/lNhx
+	 3RA8yrPYV+huIQxnzlJP2+h5W6ULsPjB37vdRcnhKqyxiTEjW5CGSLvLaT9Nato+dzkXh
+	 KVmXNzd6l/b1bhVz651Z0D4Qct4/W9LnNJj4DK1+Yaq4LbJ+8VOR1LmTiOEuM0RSvGj0x
+	 +m1WuJXGONlDihOEA86C9zm2lStiPLQ+ItJ0Ty/T+6n/IcDssN9fbZXO/fqFte0CmVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prHZphVT;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OUpmrxqW;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NqlEjMsK;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50019606A32D
-	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 14:36:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50019606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44500606A339
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 15:01:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44500606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prHZphVT
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1a3c08d6928so3051770c88.0
-        for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 06:36:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OUpmrxqW;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NqlEjMsK
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIEcWVN1485160
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 15:01:43 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	m0pkedDtRgRGS9s0gZYhOliBqrBYdKKBPw6BQm5vFFU=; b=OUpmrxqWNTxhuW6r
+	K2W8twy67zoE0A/M++gy6SnY11RdyOrF34RGGDfAuOhaKLQBi65bCrx9NayMrXq+
+	t/DuW6UQ36MINRxnyyBcgw+6exgzwkp/fVlK5FVAM4+GyJieVWN714WwxNS2moj4
+	TaGo5o/wn9pTa6Hx4dnG30/I1OUr99dB2/unoM4BRRom0Hur0ng8kCeAVLUENb9i
+	z2tUOy/Ja18KnEp2g5si1LSujrGplIuIFpGS0yhaqX1vAz6PLDGiPoHy+HlRjTaK
+	1ZfmdP8HfXoT/10XCLD4zulxK6pfsZzdN/H+25EJoToNZT6HP/rwoZhHoKCh0luL
+	AQtU9A==
+Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7hc9gx-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 15:01:41 +0000 (GMT)
+Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5c9e0f047a6so143566e0c.3
+        for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 07:01:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797604594; x=1798209394; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xeCdzZWf8oFNnFs8o8l6cyhu2LptNrm/tzZ2BsJgv/s=;
-        b=prHZphVT0ng2NYPVrJPmc/IUHP8T1/uW6ARZkAy7Blw+wbSgMVzhalHtqSqYMBBYKO
-         NBdQ42ALYOYecPSPJQYLJW1BVMGdJgTDWDd6zwFRXfWYs0o4b0/2+egVa1XV4cgBvjrU
-         oM4jw0MQkTTJG4SzccWc2X/jxn9LSwPRnDPxJk+42dz5WoyTYiBBXtMh9g2p+NrdJyp5
-         +6XBMYnz+adelMW7Q84oEPnlKx2Yu9lvcq60J54ziJVv6ahURts87sMNWoRuSjPT14Hn
-         kxBSqO3h45vJ28VfjZcAj/zn9TS658zipmrORcs+BFinGZFkOtinMS9CKDDn4c0YJjgi
-         jjvA==
+        d=oss.qualcomm.com; s=google; t=1797606101; x=1798210901; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=m0pkedDtRgRGS9s0gZYhOliBqrBYdKKBPw6BQm5vFFU=;
+        b=NqlEjMsKw0GzR0RmMwz/WluELglVIRl3VR9b7crVS/jG+GsI34O5BMM7kGzjMen0MN
+         rZ/Jel25l24HPDOyEh5sCIjwm6H2hW7QTiR8ScD+zdHY5QIFZg1KV+4jqCWMWdDoklS6
+         bEX9sXphPg6q5L5Mg7vj+nW57gHY4pX2VbVvcuy5LYL1B+9e8Aje3KuhOoQn/v/p1+qr
+         X8kU+QLtrNhJwu0xdjOCU8oH/QqJvHy7HBVOldTUVSzPIzx+nJvO39+E3ZcWvJIAEwKr
+         kh4pWIuf8g2duKfpSxnYri66eJUI9k96QTLn9zhU7ULDvGR1MnZ9vQSSXHnDyLUjO8Fd
+         zUww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797604594; x=1798209394;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797606101; x=1798210901;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xeCdzZWf8oFNnFs8o8l6cyhu2LptNrm/tzZ2BsJgv/s=;
-        b=y+n30jaIhH7PcT49z3VvaoqmP2T593EXfwbiZ5XqGOtiOLI18J0BD/4GpH4kpJS7uy
-         sVQER6rnTDKt6S3ZJ3s30TPLN7p6Ds/1goCcGoitJuS3Ub/CIE7WTjOhQ+CajyvOULxb
-         q/qcUI2+uyMPS3dpGU9rkd5OA3Z1TAAY9Ta91mhna3CZO3yUbVvNLscM5CjmRJZhRf+y
-         xzPsbk/MER/+gTfiJmmJPgn0qEyxFtZCGBC0kFVAmAzR87g1vsuS1lRRbCHjgaE+rTNX
-         N8jfcsg4zK9epb5a7fUNjJWD4Pf1INKxjtqdenaUzPOqIM4TSWgiwA6zxxGiOwEVu84N
-         gShA==
-X-Forwarded-Encrypted: i=1; AL+hErHdiHvwuZCOTUho8LOysM2Y92dHlavBDfRMXVCB1uCwS6xIPLDLrQgzbtbkUeZMpuutKhmYH5awDZkndw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGXLAS36l+je7UHjO3YlFr7MXULLAC8V835iyrOOhCN3Fdpyr28
-	PfvAxtbIJWqM+ARaM1KysWo305bMe6k6yRW/2H2c1UbIW0YQMIAis9JR
-X-Gm-Gg: AZFdTZf1Dwc1kZrTy1IvQe5fX7Q3W1W6Lf480zWZBg0zX+1S6JmdbSLBNPz5kITyuIt
-	W2UHKM1uT6jGO1jZaHlrFCzQToIJ3taqWHAnf1ZPl4RBcsOTfTA7tXNt0iRZahC0DcoI9w78Jkp
-	fgMkrcmP7hdTabgkVOMEzV1Q/hpEfvPxVZ+Id2je7B6A9d76Fsb7RA4FULlSoiflds7b7oVCyUp
-	xkQxLD6wacB5CNK3A5qEE3+wG3ZOgEg8KH367+x7/afWOQpABDV7JBNC1iHlh/f7w1GJoLymYhO
-	2a3n2SMNNwr7c+mtgyEBBX0YBLa23DTXNCJQt/l8PK1AnHdBB5wqVRqK7TFmR0Gjdbszt72vF3L
-	TfPoWPLIQL/9ZNMo6b6zUkch+EY+amo9YMye+z6agv8FL00yP6Spe4VgC8lXt9Ay5YrBaddH38v
-	HjvNtq75k7/yehjjNvqguVkChkiiGjdmjQalC0CVcIg5R8cuTooBy2qbdIS4optX2WJibUxHzmj
-	smLyNjbS9XOluyTSmUKYok8DUtwnE27ejIAQZjb+W51/v9HcqFHbNkvb6VkQn/xXEeIUoqclnzl
-	h/9LYvxj4U9C4mBuSzzDqftlUTBhudK2Ar0CuHAIuRe00o1BZ0YzUHDVZTdRd7FIQZmyezML
-X-Received: by 2002:a05:701a:cc5c:10b0:1b6:aa23:a352 with SMTP id a92af1059eb24-1be94258208mr2165351c88.3.1797604594237;
-        Fri, 18 Dec 2026 06:36:34 -0800 (PST)
-Received: from LAPTOP-D7M84332.localdomain ([104.28.223.141])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841dd718sm27251171c88.14.2026.12.18.06.36.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 06:36:33 -0800 (PST)
-From: Prapti Patra <prpatra1782@gmail.com>
-To: mchehab@kernel.org,
-	linux-media@vger.kernel.org
-Cc: obi@linuxtv.org,
-	rwarwatkar@gmail.com,
-	Prapti Patra <prpatra1782@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] media: dvb-core: dmxdev: release started TS feeds when PES filter start fails
-Date: Fri, 18 Dec 2026 14:36:03 +0000
-Message-ID: <20261218143603.95763-1-prpatra1782@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        bh=m0pkedDtRgRGS9s0gZYhOliBqrBYdKKBPw6BQm5vFFU=;
+        b=J9QnVMweRgVXfAAQkg2n1eyheFz62X6I/Wdta79yeH1tvvjJsqHcqUGnqFwNb2WHWy
+         D5OBdvR1JgpNibXEECWWloS3UzCPUoTmcaLinIRdee8OoFxEZzc2CACLRi9XJ6TbTQLO
+         hL9y2UIRpL9I5TLL5cWoKa+ZSdskXtvgIs1EZOctN6EQI/DA+k0Oe2b85FrehfoCzb9a
+         ht4R30xm6GW9Yt69Ts3U/ArJrjY4EXYqebFMRi++YbvFGyhBMv9ZAVUQBDmc5NJzZ9dr
+         +14G60Hsw0w0wPg4/pY2jCvSdZV8VvUtsw5KZSxzn5xLh4xB2zwshBqjpmZzpCRCeqSk
+         50lQ==
+X-Forwarded-Encrypted: i=1; AL+hErEd9z7z/midinuKzKcMLoEi1kiBmxkHjlIlKHm32bJ5DPQJ7HG/Ov8p9e+2raBIzBFNF93XMyFs/cRIiA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFX9MmnrGgmkjRm31zKf9z0IX/aUEXAQyAJPdVOoiPNpPTZ0T6M
+	ltwFe84hGxb6U6OG/J48wt2SveOiDHSfV9G0r1LQ0m1y5qITBzRQfBVAHE8bznbw9UgV0XQBozW
+	dG60cjIKLdIm2ZC+fjr52rgJkmQnTcu1vFP5O0Q3lROnXcINHLOijGyKkUTFytFKMjg==
+X-Gm-Gg: AZFdTZfesC3ApdhFmQiZPeCUuljmlIr49D9QBVp0i/PmeExC0HuyiRCxEsGiFtoPozT
+	ipxCIlOfid9xppQGTSC+Y4EMiW2EIGHExTh+NVeLKyZsZHd9WvTqxObzD81AJo5doIkCxZddbfI
+	+obxlAjt8gve6bMJ5GBdoBFanGMVt6xdtjoMGFDZiT/eNUTIYz6GiAM7u6AjZryiMsylCrMcjD8
+	GWGBoEGt8vn3kZjq1tp9YXiGoDt1olxMBxY7d/V6URJvT+7fzcbgWvCF+F9enCcql0//Cqo2tzh
+	L/WeClidDZnQ8fZxQMcaB4+oaxsw6THhmmcxYllvzPFzP87KdLH44cdDCQkftLMkC/02sK7CVj2
+	A1q+qWkkTpZbDNHPTg7ITG94vgHqDRdcZOBCstBiKx8EpuU66oynKQRNWBOk7jBtr+OCMz1zScA
+	yFgdzhmg==
+X-Received: by 2002:a67:f610:0:b0:7dd:7d86:d9 with SMTP id ada2fe7eead31-7dd7d860253mr988225137.1.1797606101261;
+        Fri, 18 Dec 2026 07:01:41 -0800 (PST)
+X-Received: by 2002:a67:f610:0:b0:7dd:7d86:d9 with SMTP id ada2fe7eead31-7dd7d860253mr988101137.1.1797606100494;
+        Fri, 18 Dec 2026 07:01:40 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54040c243sm2507904e87.49.2026.12.18.07.01.32
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 07:01:39 -0800 (PST)
+Message-ID: <084d6fb1-a671-4e59-abf6-7e1cde2c195b@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 16:01:31 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -97,85 +116,128 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFT 11/19] clk: imx: Pass struct device * in clock
+ registration
+To: Peng Fan <peng.fan@oss.nxp.com>, Konrad Dybcio <konradybcio@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+        Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>,
+        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Andrew Jeffery <andrew@codeconstruct.com.au>,
+        Billy Tsai <billy_tsai@aspeedtech.com>,
+        Tan Siewert <tan.siewert@9elements.com>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+        Matthias Brugger <matthias.bgg@gmail.com>,
+        Taichi Sugaya <sugaya.taichi@socionext.com>,
+        Takao Orito <orito.takao@socionext.com>,
+        =?UTF-8?Q?Duje_Mihanovi=C4=87?= <duje@dujemihanovic.xyz>,
+        Andrew Lunn <andrew@lunn.ch>,
+        Gregory Clement <gregory.clement@bootlin.com>,
+        Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+        Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
+        Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>,
+        Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+        Pengutronix Kernel Team <kernel@pengutronix.de>,
+        Fabio Estevam <festevam@gmail.com>,
+        Santosh Shilimkar <ssantosh@kernel.org>,
+        Martin Tuma <martin.tuma@digiteqautomotive.com>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+        Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>,
+        Mengyuan Lou <mengyuanlou@net-swift.com>,
+        Andrew Lunn
+ <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Linus Walleij <linusw@kernel.org>,
+        Thierry Reding <thierry.reding@kernel.org>,
+        Jonathan Hunter <jonathanh@nvidia.com>,
+        Geert Uytterhoeven <geert+renesas@glider.be>,
+        Magnus Damm <magnus.damm@gmail.com>,
+        Krzysztof Kozlowski <krzk@kernel.org>,
+        Sylwester Nawrocki <s.nawrocki@samsung.com>,
+        Chanwoo Choi <cw00.choi@samsung.com>,
+        Peter Griffin <peter.griffin@linaro.org>,
+        Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>,
+        linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
+        linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
+        linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+        imx@lists.linux.dev, linux-media@vger.kernel.org, mfd@lists.linux.dev,
+        netdev@vger.kernel.org, linux-gpio@vger.kernel.org,
+        linux-tegra@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+        linux-samsung-soc@vger.kernel.org
+References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
+ <20261207-topic-clk_chore_nulldev-v1-11-c6e928b44ea4@oss.qualcomm.com>
+ <axdRgpptABbVUdj9@shlinux89>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <axdRgpptABbVUdj9@shlinux89>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1OSBTYWx0ZWRfX1/lxNeMT+j9L
+ emw59NHHWsLxUtN/2QcGuWHjzLS8Mab3VveP9l7ICJhEWupvOXmBDtGpnV0xVHA2Y9tkbWTZDri
+ Ap1uE0qkcJPSnD4p5RCsWpNoqTwZGxXSKsrNIuKfhX73oGu7E90m2pdKfAM/pMPFGSeviSnA58y
+ DIY+bZvUj+fSG26gvi05EhbUZFDS57m4M8gdhNSA4RZpN13xqSk0QQe++YZqO+jLlKUXDl5s7D/
+ rm9MhO5DstGSowfx/oeppnb0OwVnTPx+CBjpU2bz9KYZtaw4j42w2PPaSoXB9gHof59ZXBVhIWI
+ ioaGI5GmTf4SdXrDTkT/OTMCv7KHXENGKca6r0oq5Hms6uRRUkwyDe5shQeZW/KaMbAebN3nVeH
+ +YwRfMMX4032xzu1tgJw+/vey8I0fubSwCc92DtzzKA7BOdTkNeEo4jGEfUAWdUj7BuHZ09SIbQ
+ JDM20UFKI9Fin0hx1Bg==
+X-Proofpoint-ORIG-GUID: I_jH9rNLRx_dr1HOfSu9qpN-nm5iMrT3
+X-Authority-Analysis: v=2.4 cv=VOVIDNPX c=1 sm=1 tr=0 ts=6b254ad5 cx=c_pps
+ a=wuOIiItHwq1biOnFUQQHKA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=6Ci8Ao-O2_WJugAtvMEA:9 a=QEXdDO2ut3YA:10
+ a=XD7yVLdPMpWraOa8Un9W:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1OSBTYWx0ZWRfX9ULQQJIFvupk
+ nlfQhA3+FRXNLo/xZNAjFo9U3PFNDLaYTfWEiDP06L447LYAauvvpuGtQLYci/TGtr6mucousOg
+ lt+s5pN4INAbtZ5gBFR/qZ4ZpNKldMU=
+X-Proofpoint-GUID: I_jH9rNLRx_dr1HOfSu9qpN-nm5iMrT3
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 bulkscore=0 suspectscore=0 adultscore=0 priorityscore=1501
+ malwarescore=0 lowpriorityscore=0 clxscore=1015 phishscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180059
 
-dvb_dmxdev_filter_start() starts one TS feed per PID of a PES filter.
-If starting one of them fails, it calls dvb_dmxdev_filter_stop() to undo
-the feeds that were already started. That call does nothing, because
-dvb_dmxdev_filter_stop() returns early unless the filter is in
-DMXDEV_STATE_GO, and the filter is only moved to that state after all
-feeds have started.
+On 12/8/26 1:38 AM, Peng Fan wrote:
+> On Mon, Dec 07, 2026 at 05:40:48PM +0100, Konrad Dybcio wrote:
+>> From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+>>
+>> Clock registration functions allow the clocks to be associated with
+>> their provider, e.g. to track their runtime PM state. Pass the nearby
+> 
+> For the SoCs listed below, there is no runtime for clock generator, they
+> are always on when SoC is powered up.
+> 
+> Not sure whether there are other benifits.
 
-The feeds started before the failing one are therefore left allocated
-and filtering in the demux. Closing the file does not release them
-either, as dvb_demux_release() also goes through
-dvb_dmxdev_filter_stop() while the filter is still in
-DMXDEV_STATE_SET. dvb_dmxdev_filter_reset() then frees the dmxdev_feed
-entries, so the demux feeds are lost until the driver is unloaded.
+One thing I failed to emphasize or even mention was that there's
+added (and perhaps unnecessary) complexity in the clock core stemming
+from device-less clocks.
 
-If the leaked feed is a decoder feed, it also keeps its
-demux->pesfilter[] slot. Every later attempt to start a filter with that
-pes_type on the adapter then fails with -EINVAL. This can be triggered
-from userspace with a single PES filter: set output DMX_OUT_TSDEMUX_TAP
-and pes_type DMX_PES_VIDEO0, add a second PID with DMX_ADD_PID, and call
-DMX_START. The second feed fails because the first one already holds
-pesfilter[DMX_PES_VIDEO0], and the first one is leaked.
+My intent was to get rid of the cases that we easily can to shrink the
+number of them, and to squash the remaining ones which require more
+insight later on.
 
-On failure, stop and release only the feeds that were started before the
-failing one, walking back from it with
-list_for_each_entry_continue_reverse(). dvb_dmxdev_start_feed() has
-already released the demux feed of the failing entry itself.
+>> struct device ptr to enable that.
+>>
+>> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+>> ---
+>> drivers/clk/imx/clk-composite-93.c | 10 +++++-----
+>> drivers/clk/imx/clk-frac-pll.c     |  7 +++----
+>> drivers/clk/imx/clk-fracn-gppll.c  | 18 +++++++++---------
+>> drivers/clk/imx/clk-imx8mm.c       | 24 ++++++++++++++++--------
+>> drivers/clk/imx/clk-imx8mn.c       | 24 ++++++++++++++++--------
+>> drivers/clk/imx/clk-imx8mp.c       | 30 ++++++++++++++++++++----------
+>> drivers/clk/imx/clk-imx8mq.c       | 28 +++++++++++++++++++---------
+> 
+> For i.MX8M, seems composite clks are not handled in your changes.
 
-Tested in QEMU (virtme-ng) with the vidtv test driver, using a small
-program that does the sequence above and then tries to start a fresh
-single-PID DMX_PES_VIDEO0 filter. Without this patch the fresh filter
-fails with -EINVAL every time; with it, it starts normally.
+Right, I asked an LLM to start with the trivial cases first.
 
-Fixes: 1cb662a31449 ("V4L/DVB (12275): Add two new ioctls: DMX_ADD_PID and DMX_REMOVE_PID")
-Cc: stable@vger.kernel.org
-Signed-off-by: Prapti Patra <prpatra1782@gmail.com>
----
- drivers/media/dvb-core/dmxdev.c | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/media/dvb-core/dmxdev.c b/drivers/media/dvb-core/dmxdev.c
-index 6a825d9bae43..bc2406b7c979 100644
---- a/drivers/media/dvb-core/dmxdev.c
-+++ b/drivers/media/dvb-core/dmxdev.c
-@@ -767,10 +767,8 @@ static int dvb_dmxdev_filter_start(struct dmxdev_filter *filter)
- 	case DMXDEV_TYPE_PES:
- 		list_for_each_entry(feed, &filter->feed.ts, next) {
- 			ret = dvb_dmxdev_start_feed(dmxdev, filter, feed);
--			if (ret < 0) {
--				dvb_dmxdev_filter_stop(filter);
--				return ret;
--			}
-+			if (ret < 0)
-+				goto err_unwind_ts;
- 		}
- 		break;
- 	default:
-@@ -779,6 +777,20 @@ static int dvb_dmxdev_filter_start(struct dmxdev_filter *filter)
- 
- 	dvb_dmxdev_filter_state_set(filter, DMXDEV_STATE_GO);
- 	return 0;
-+
-+err_unwind_ts:
-+	/*
-+	 * dvb_dmxdev_filter_stop() can't be used here: the filter is not in
-+	 * DMXDEV_STATE_GO yet, so it would return without doing anything.
-+	 * Stop and release the feeds that were started before the failing
-+	 * one; dvb_dmxdev_start_feed() has already released that one.
-+	 */
-+	list_for_each_entry_continue_reverse(feed, &filter->feed.ts, next) {
-+		feed->ts->stop_filtering(feed->ts);
-+		dmxdev->demux->release_ts_feed(dmxdev->demux, feed->ts);
-+		feed->ts = NULL;
-+	}
-+	return ret;
- }
- 
- static int dvb_demux_open(struct inode *inode, struct file *file)
--- 
-2.43.0
-
+Konrad
