@@ -1,79 +1,89 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797572241;
-	b=RktRVu/qcDaQQ6IwWMBcPA/E6RACBfBNRhJeQk5Q1qRj0fnpsmx6sml0GPH2AYe6j0Dz
-	 Q20HGBM1BN6TpgH3a9+3PYyFF6m7pDcRaGN6+xNJ8zDTQGaM6yjo1Nu8nGOK2fjMNsyRl
-	 8D6wjmzBnTqvE448OvXpT0B+qdsSYhrCQSdjxOzxyHrH2sYdlfGAKysgXE0PO23BQT5WK
-	 tLKxWrXxP1O61S90ba+rg98fgtYOsyS9cw3Hjv88KetRzYZ+nVdYP2Na9/38V9efYPB9X
-	 TiESw8avXITEinxptcY9aaKlZRgHk5PhKADyRjs4MSjfG89QEYFOstSeKXhITXcQ83w==
+	t=1797575123;
+	b=f9KhLJXQGGB+ptQZQ5LwkMw8Ktgs2ay0wNvdeGQxjmByP07hqVo+6OxZhSzK0n1nTX/x
+	 kX3AYVouSz+v+ouQLOus5xXGSy+s4WRv4QLIC/cP0i0oDfdIt4V9zdglDzX66BkmAg0AN
+	 YTW6FUoMcODvBGbRuQSxcSMLXLWYPXpbAV7gOkt93nZreennHzQO9aOQlGs+o4G+O0SY9
+	 r2ZABW6NK27HuSSmPSV2XBzQJfnkkoXvgK0KGuIUYmwF2++tFZaiLjSRWEMQfKcJE+oNp
+	 YZF5fAr1AycZ0Jp+ZPQyHMW7hr8ScnN3ct1f8oKvL2vLottlb79Tz8XrXAr1HQTY56w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797572241;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797575123;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+X6LRW4Dg7PWOJeWzxgF/oumhEVzWCTxY8qaqLP5KTE=;
-	b=PDqd8Jo0lQeNYhZzVLW+o5tGdgp+FtxXRqd+1E7mZCne3lSqkVSTBw02zsvgVB4OcPns
-	 WF4XbZK8W4+HFhsCIAZa9QYJCCoq5YKGUa5bJvnWYJahXPly6R4xlbCcgGuzMhwQDq9fX
-	 RdaJ2mrCKkvpVveaYJ6vCUa3k/aVSMLk03Wdzg66nKDn6WfZFE5V41S6TkR3PaTZOCsuM
-	 8NK66KZyF9ChRQXvpgryJmCyKq4XeGF3Ui11JWf05PtBYQRfhphhL855Bcfe+UmCvMTaB
-	 J4v9/9PY2bkRuO+K9gUO98kfm1hHVQmDPtyaPclmi9+E/aNGWU+mZlIGCJ6BwhsarKQ==
+	 X-Original-From:Reply-To;
+	bh=4uPexbdd/7DjpeODlyqpOhHqn3ZRKUNvW7K3dW6dzpA=;
+	b=dI7Ens7B+3Xrx++PqNqCMvv0qNbtCgfIpvG1XJs0YFLMMITvbrSp8R1W6DEX//vBRhyU
+	 qGl1T4Jrr7eBikAc8eQaventTDTCmEGskH6XPjtJL1hxxZbhKpzg/XlKh1kj/4MUMWcnQ
+	 R8+/m/z6PkSHDMqJVLDM4Egv6F08+u7IqKE2mbAUTTfw0yBmBm939ZeTA5sDjA1KdrkIU
+	 xYVnwxRuSyA3jjZ4ygoWT71vVjxpmr7aAnwnoUCdfHr9O/jroRQx11VR2e9AUtoW9pkBD
+	 uSGp88UD5Ol4apo6lyGy5BC5IlfSIjHcZpfN6WKTnhN+8NKmLvOmR671jFxo7g3J8Bw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0ZzWRKq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mKi3Ouj5;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED22606A31D;
-	Fri, 18 Dec 2026 05:37:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBD3D606A337;
+	Fri, 18 Dec 2026 06:25:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0ZzWRKq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mKi3Ouj5
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797572240;
-	b=ZVOp/r5+0bXN0y2uvTOVND4ziUl3Ov5okDE9TOArk9u3YOyta14F5uzZTDRGvlRlNScp
-	 leonG3fiTWHC2KNxV2M3v+ffXu3wuKOwOa189AHJwANi0BCDW6GJRTvyIZKyPcuewE/Tg
-	 2exEL25q0f1X4ZyhAVLZKuSr/szwCzCvE2TpBojVseDx5YV3f1Xqu+PctGvZaO0RrPi7c
-	 aGrZNYTf88ueg47SUx+AC6FWQJAbtuHNsU1seekdm6hf+jSUvma7xw132bCQcFK0OsEe6
-	 ct10OfEqkbU7s/+gDWmmv4JfWnpkjoubIvA9OohgYct4LUK/Pk5/XRx/IlVCY86yDwQ==
+	t=1797575123;
+	b=dga8mc1ZuoXml8+UoDn34SZRiAusQFdo8VvDpNX314qp7iLRPQN1HXMcshu8VDIVglWu
+	 pk0hoSjcqNs0aipXJA6Ax2akH5VyzxMRSLekvRs7tfR00EQWsrcJhO8Rrj+iGwR74hjJX
+	 DCTRIur+6lY2AARiPCnpYNkv4iWZB+YjoAdUQ8OBANIvGMZJfs5FB1dN/ftD6YqKLXwpa
+	 RIR+f2ExgS6xD5eNwyD1aTTxYniPhiHFw+/SaBq3XOZ0LHiBcwv7JW1AYhR1o7COeDTv+
+	 OWoR/ScJLuXKNQUUxjux5CpBYHCWV7WMmtfvdHTLKRqzm6bvQ1LzQ5LefCw1cBgUGNA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797572240;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	c=relaxed/relaxed; t=1797575123;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+X6LRW4Dg7PWOJeWzxgF/oumhEVzWCTxY8qaqLP5KTE=;
-	b=D68aOcdDd37Ua70h6gIX6B56daKStPukSS+GGybEyXGYqbAbo8WJJM5R/cXA1BVKrfE/
-	 1K1ZJ2+Oi7lq/Mj52Hmn5+MsGjvEwpMVsMVFG90N0ScxMrdAp1mPsWtI33g0LFvT7Rq5t
-	 AZmfxXi5DcFUkKU4RDSIv5JlFnVzBWTwzImTIm0vF8OSbJqMM0mrGuKtatxMIX5tBGqKN
-	 QVO7mWTnTepasVU/aBb5w1PNF9SFvbwWBdItVqxKvKCJNz7dSZzDBhbSSlNX4iZmpzS4b
-	 ZBCTrQv/fpyUyBiK43FyMZksVsntXTaLVb58+FmETgOX4zeyTjKDSbJ0Bt9AUPpsXmw==
+	 X-Original-From:Reply-To;
+	bh=4uPexbdd/7DjpeODlyqpOhHqn3ZRKUNvW7K3dW6dzpA=;
+	b=V2hvOGAkdnj7Hvs3Z2jCvjJa85RWahjgqt2ZyLdNsylCSglRUUNqwNbfu4bL29bzEmyu
+	 YSCQQX2FOzrxzTs04AGGzjFeyNb6CrvqAFUd15WpSobevchM6oOORRu3P9rPoCV7Dtd5d
+	 /KH/qXPOZZQhZWuLrPB5dA42eGGGLYaHYooTmtGfSqi32cDEldE1bwoStk8rzOSRKW7IX
+	 uW2WKzbDQXie34ZTR2+RHUBrdYFvReHCSQjzVdijHzOLi7/S98rp0MXD0mpf9hs1L7oJQ
+	 mEnOdXR4SOMAATdDkkGh6ztWm/6kmBGZMob899zuyWMG0C3MVugJ9rGpcFWKM9LaSjw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0FD9D1F000D9;
-	Fri, 18 Dec 2026 05:37:20 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 697AA1F000DB;
+	Fri, 18 Dec 2026 06:25:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797572240;
-	bh=+X6LRW4Dg7PWOJeWzxgF/oumhEVzWCTxY8qaqLP5KTE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=d0ZzWRKqosyhQ1+htHoBcS6QvX+tC59ZgTY0J0hl8rpv1cvVN50xBrK5dzFkEWE/f
-	 wyR7PRW87HotoZ3OB2X7PJGUy+e8c39jr92TxD1rbgLuSdhu0Vk+ZL/rHQ8ri9zDyt
-	 FvhbT9xOHaWuTsvRECR3JxjV5FgMB0n/8oWqGzNqE+4xGpatFOB+Oe/jl8kUHiTFyq
-	 NwYEK625jj/7We3BTbDt9M2qeorlF76JcBYVmTIdayxGT93PX+4eEcUwxOHsXP8cDc
-	 pHAurPBR+UHkvMmFBW3Fv95FQtf5XyBIUuqqP1bfw70D+jv9uY+z/Avy/kcdbHrC92
-	 ONkToS61nduNA==
+	s=k20260515; t=1797575123;
+	bh=4uPexbdd/7DjpeODlyqpOhHqn3ZRKUNvW7K3dW6dzpA=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=mKi3Ouj5vwwBLbdoZu6YEfIE/6fCaHal5oWn3ab0uofOw1jbDlXVe/swHECfofRp0
+	 UYBWj3Do4OjYJigiMk8RyYZ/mGOBjqz8IDE4YesTow6dCzmxPWWHgUiTM+a62Q6ABp
+	 iU/xM+005UWduTgIpLF1Tl87A4FUPHLvPgH1TpWarDen+71UNZDNacvtppUH702WG5
+	 2uKbUNR+ffbsv3nK7aK8ZXSEc+tf9xX7FRH6/8+Fj+g3U0YY2AtoUOGyMwPUJe8dx3
+	 1/BFygOXithaYTJshamvg0MZDIt8Ird2NuExZRCl8XvJv6B3WrQ1A73KtUl9/uCpw5
+	 dAhV9rzoSXFhA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 65C3F49609;
-	Fri, 18 Dec 2026 05:37:19 +0000 (UTC)
-From: Hyeonsik Kim via B4 Relay <devnull+gustlr3308.naver.com@kernel.org>
-Date: Fri, 18 Dec 2026 14:37:17 +0900
-Subject: [PATCH] media: ipu-bridge: Clear secondary fwnode before freeing
- sensor swnodes
+	by lkml.kernel.org (Postfix) with ESMTP id BA45549628;
+	Fri, 18 Dec 2026 06:25:21 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>
+Cc: Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org, 
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH v3] dma-buf/udmabuf: serialize sg_table init and map
+ bidirectionally
+Date: Fri, 18 Dec 2026 14:25:21 +0800
+Message-ID: <20261218062521.515-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,122 +93,157 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-ipu-bridge-secondary-v1-1-63184d09880d@naver.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MQQqAIBQFrxJ/naAGkl0lWlS+6m8svhRFePek5
- TDMvJQgjERd9ZLg4sR7LGDqiuZtjCsUh8JktXXGmlbxcapJOBSTMO8xjPIoh8Z7owM8PJX0ECx
- 8/9t+yPkDyq/UimYAAAA=
-X-Change-ID: 20261218-ipu-bridge-secondary-6e39910de9e9
-To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
- Dan Scally <dan.scally@ideasonboard.com>
-Cc: Hans de Goede <hansg@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, 
- stable@vger.kernel.org, Hyeonsik Kim <gustlr3308@naver.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797572238; l=3484;
- i=gustlr3308@naver.com; s=20261218; h=from:subject:message-id;
- bh=CCohjo+wvEydSVCUNw0SOX+6CoyHCt0qScs/8HDPtWM=;
- b=qQDzDzRb9WMo+b9JoOYU9xP9ia06CnNkv9nISvOUxW0t9NXS/rs68MEMzMl2cmb0ql5YM9K+x
- ju5jkHzdSyWC/MbPjQTv6a5+281El9/1DoRGhDp+fGcKSt1etfGRRor
-X-Developer-Key: i=gustlr3308@naver.com; a=ed25519;
- pk=2+Jd9//hslqNqwEwkdL8sPQS6mMrYwWkDbRnfNCtAxo=
-X-Endpoint-Received: by B4 Relay for gustlr3308@naver.com/20261218 with
- auth_id=1921
-X-Original-From: Hyeonsik Kim <gustlr3308@naver.com>
-Reply-To: gustlr3308@naver.com
-Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797575121; l=4832;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=iAQiSMT+C3N3VaIHP7U8vj81F8ckEt2TsfqP4e3d4Io=;
+ b=tZrCLlFv1UQjcHZND0Lc/bn8eNI31eVfxKxiWxTd/sP+sB7fIcskb8+XUIvTezyecEnLbd1wq
+ O9IRIqUMTULC7jaNe8R0wltM1eJTu03u7Y0Z+wLkWd425bOiAykxVmu
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-From: Hyeonsik Kim <gustlr3308@naver.com>
+From: Bin Luo <luob87709@gmail.com>
 
-ipu_bridge_connect_sensor() sets the sensor ACPI fwnode's ->secondary
-to the sensor software node. If a later step fails, the error paths
-(ipu_bridge_unregister_sensors() and the ipu_bridge_instantiate_ivsc()
-failure path) unregister and free the software nodes but leave
-->secondary pointing at the freed node.
+dma_buf_begin_cpu_access() and dma_buf_end_cpu_access() invoke the
+exporter's .begin_cpu_access() and .end_cpu_access() callbacks without
+holding any lock.  In udmabuf, begin_cpu_udmabuf() lazily allocates and
+DMA-maps ubuf->sg without synchronization, causing three issues:
 
-When the sensor's I2C client is registered afterwards, once the INT3472
-_DEP is cleared, software_node_notify() and fw_devlink follow the stale
-->secondary pointer:
+1. Concurrent DMA_BUF_IOCTL_SYNC (DMA_BUF_SYNC_START) calls on a fresh
+   udmabuf race on `if (!ubuf->sg)` and concurrently call get_sg_table().
+   The overlapping writes to ubuf->sg leak both the displaced sg_table
+   allocations and their active DMA mappings, and trigger overlapping
+   cacheline warnings under CONFIG_DMA_API_DEBUG=y:
 
-  refcount_t: addition on 0; use-after-free.
-  WARNING: lib/refcount.c:25 at refcount_warn_saturate+0x7e/0xb0
-  Workqueue: async async_run_entry_fn
-  Call Trace:
-   kobject_get+0x94/0xb0
-   software_node_notify+0x67/0xb0
-   device_add+0xf6/0x700
-   i2c_new_client_device+0x1f0/0x310
-   i2c_acpi_notify+0x15c/0x180
-   ...
-   acpi_scan_clear_dep_fn+0x2f/0x60
+   DMA-API: exceeded 7 overlapping mappings of cacheline 0x000000000028a0c0
+   WARNING: kernel/dma/debug.c:465 at add_dma_entry+0x312/0x3d0
+    debug_dma_map_sg+0x51b/0xcb0
+    dma_map_sgtable+0x6a/0xe0
+    get_sg_table.isra.0+0xcc/0x150
+    begin_cpu_udmabuf+0x161/0x230
 
-and, when the freed memory has already been reused, an oops:
+2. Assigning `ubuf->sg = get_sg_table(...)` before checking IS_ERR()
+   transiently exposes an ERR_PTR() in ubuf->sg to concurrent
+   begin_cpu_udmabuf() and end_cpu_udmabuf() callers.
 
-  BUG: unable to handle page fault for address: 00000000000293ba
-  #PF: supervisor instruction fetch in kernel mode
-  RIP: 0010:0x293ba
-  Call Trace:
-   fwnode_get_next_available_child_node+0x2b/0x80
-   fw_devlink_parse_fwtree+0x50/0x90
-   device_add+0x619/0x700
-   i2c_new_client_device+0x1f0/0x310
+3. Mapping the cached buffer-wide ubuf->sg with the first caller's
+   unidirectional direction (e.g., DMA_FROM_DEVICE) triggers a DMA-API
+   direction-mismatch warning as soon as a subsequent sync uses a
+   different direction (e.g., DMA_TO_DEVICE or DMA_BIDIRECTIONAL):
 
-This was hit on a Lenovo 21Q6 (IPU7, Sony IMX471) running a
-distribution kernel that had a duplicate "SONY471A" entry in
-ipu_supported_sensors[], which made ipu_bridge_init() fail with -EEXIST
-on every boot. The refcount warning appeared on 12 of 14 boots, and one
-boot hung on the oops above. With the duplicate entry re-added for
-testing, the warning reproduces without this patch and is gone with it.
+   DMA-API: misc udmabuf: device driver syncs DMA memory with different
+   direction [mapped with DMA_FROM_DEVICE] [synced with DMA_BIDIRECTIONAL]
+   WARNING: kernel/dma/debug.c:1183 at check_sync+0xd7b/0x1bd0
+    end_cpu_udmabuf+0x13e/0x1a0
 
-Clear ->secondary before the software nodes are unregistered.
+Serialize begin_cpu_udmabuf() and end_cpu_udmabuf() with the existing
+dma_resv lock (buf->resv), storing ubuf->sg only after get_sg_table()
+succeeds.  Map and unmap the cached ubuf->sg with DMA_BIDIRECTIONAL
+(keeping DMA_ATTR_SKIP_CPU_SYNC in get_sg_table() so each sync still
+performs only the caller-requested direction).
 
-Fixes: 803abec64ef9 ("media: ipu3-cio2: Add cio2-bridge to ipu3-cio2 driver")
+Fixes: 284562e1f348 ("udmabuf: implement begin_cpu_access/end_cpu_access hooks")
+Fixes: fb7b1a0ab25a ("udmabuf: fix DMA direction mismatch in release_udmabuf()")
 Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Hyeonsik Kim <gustlr3308@naver.com>
+Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
-checkpatch reports the Assisted-by: tag as non-standard; it follows the
-format used in commit 3d42d1c82717 ("media: ipu-bridge: Fix use-after-free
-in IVSC error path").
+Changes in v3:
+- Drop the custom ubuf->lock mutex and smp_load_acquire()/smp_store_release()
+  fast path; use the existing dma_resv lock (buf->resv) directly in
+  begin_cpu_udmabuf() and end_cpu_udmabuf() (suggested by Christian K��nig).
+- Re-tested with W=1, checkpatch --strict, and 500-iteration concurrent KVM
+  regression with CONFIG_PROVE_LOCKING=y and CONFIG_DMA_API_DEBUG=y
+  (delta=0, zero lockdep/KASAN/DMA-API warnings).
 
-Based on media-committers next at fe39b5f05004 ("media: rcar-fcp: Request
-the shared reset control"). The base-commit below refers to a local
-snapshot of that tree's ipu-bridge.c.
----
- drivers/media/pci/intel/ipu-bridge.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Changes in v2:
+- Use lock-free smp_load_acquire()/smp_store_release() on the steady-state
+  fast path (dropped in v3).
+ drivers/dma-buf/udmabuf.c | 36 +++++++++++++++++++++---------------
+ 1 file changed, 21 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/media/pci/intel/ipu-bridge.c b/drivers/media/pci/intel/ipu-bridge.c
-index 2a38c4b..c1c85a8 100644
---- a/drivers/media/pci/intel/ipu-bridge.c
-+++ b/drivers/media/pci/intel/ipu-bridge.c
-@@ -933,6 +933,7 @@ static void ipu_bridge_unregister_sensors(struct ipu_bridge *bridge)
+diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
+index df6dd00..71b202e 100644
+--- a/drivers/dma-buf/udmabuf.c
++++ b/drivers/dma-buf/udmabuf.c
+@@ -40,7 +40,6 @@ struct udmabuf {
+ 	struct folio **pinned_folios;
  
- 	for (i = 0; i < bridge->n_sensors; i++) {
- 		sensor = &bridge->sensors[i];
-+		acpi_fwnode_handle(sensor->adev)->secondary = NULL;
- 		software_node_unregister_node_group(sensor->group);
- 		acpi_dev_put(sensor->adev);
- 		put_device(sensor->csi_dev);
-@@ -991,8 +992,10 @@ static int ipu_bridge_connect_sensor(const struct ipu_sensor_config *cfg,
- 		primary->secondary = fwnode;
+ 	struct sg_table *sg;
+-	enum dma_data_direction sg_dir;
+ 	struct miscdevice *device;
+ };
  
- 		ret = ipu_bridge_instantiate_ivsc(sensor);
--		if (ret)
-+		if (ret) {
-+			primary->secondary = NULL;
- 			goto err_free_swnodes;
-+		}
+@@ -213,7 +212,7 @@ static void release_udmabuf(struct dma_buf *buf)
+ 	struct device *dev = ubuf->device->this_device;
  
- 		dev_info(bridge->dev, "Found supported sensor %s (%pfw)\n",
- 			 acpi_dev_name(adev), primary);
-
----
-base-commit: 5412971f19b3062824843b241197ceb04a07499a
-change-id: 20261218-ipu-bridge-secondary-6e39910de9e9
-
-Best regards,
+ 	if (ubuf->sg)
+-		put_sg_table(dev, ubuf->sg, ubuf->sg_dir);
++		put_sg_table(dev, ubuf->sg, DMA_BIDIRECTIONAL);
+ 
+ 	deinit_udmabuf(ubuf);
+ 	kfree(ubuf);
+@@ -224,22 +223,24 @@ static int begin_cpu_udmabuf(struct dma_buf *buf,
+ {
+ 	struct udmabuf *ubuf = buf->priv;
+ 	struct device *dev = ubuf->device->this_device;
++	int ret = 0;
++
++	dma_resv_lock(buf->resv, NULL);
+ 
+ 	if (!ubuf->sg) {
+-		ubuf->sg = get_sg_table(dev, buf, direction);
+-		if (IS_ERR(ubuf->sg)) {
+-			int ret;
+-
+-			ret = PTR_ERR(ubuf->sg);
+-			ubuf->sg = NULL;
+-			return ret;
+-		} else {
+-			ubuf->sg_dir = direction;
++		struct sg_table *sg = get_sg_table(dev, buf, DMA_BIDIRECTIONAL);
++
++		if (IS_ERR(sg)) {
++			ret = PTR_ERR(sg);
++			goto out;
+ 		}
++		ubuf->sg = sg;
+ 	}
+ 
+ 	dma_sync_sgtable_for_cpu(dev, ubuf->sg, direction);
+-	return 0;
++out:
++	dma_resv_unlock(buf->resv);
++	return ret;
+ }
+ 
+ static int end_cpu_udmabuf(struct dma_buf *buf,
+@@ -247,12 +248,17 @@ static int end_cpu_udmabuf(struct dma_buf *buf,
+ {
+ 	struct udmabuf *ubuf = buf->priv;
+ 	struct device *dev = ubuf->device->this_device;
++	int ret = 0;
++
++	dma_resv_lock(buf->resv, NULL);
+ 
+ 	if (!ubuf->sg)
+-		return -EINVAL;
++		ret = -EINVAL;
++	else
++		dma_sync_sgtable_for_device(dev, ubuf->sg, direction);
+ 
+-	dma_sync_sgtable_for_device(dev, ubuf->sg, direction);
+-	return 0;
++	dma_resv_unlock(buf->resv);
++	return ret;
+ }
+ 
+ static const struct dma_buf_ops udmabuf_ops = {
 -- 
-Hyeonsik Kim <gustlr3308@naver.com>
+2.43.0
+
 
 
