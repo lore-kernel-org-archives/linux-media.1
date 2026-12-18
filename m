@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584302;
-	b=SFe62fb570SsPGM+irDnx0C8S8TL532H+SHJ4+44xrs143Oi+SZP7T0TN6iHklbBKryu
-	 7TmaTMDaGYyAep5xYtufQLrmKzWSOzpY4Bp8i2xf9afqEiehQZgsNPdZGaqehCOQkQkBp
-	 T5C/NJDMOtpUr41R1ZDr9OMKCwJxg/7LXAlcT3FHgImHWbGKqDIaq/toppimJqUYE0dq3
-	 WHYThpsJs9WkyVdO60Rr6K4lKIrNR3vSjAEiyTJTUMYnyRQhuSy0j35Jq69HW3gL079JY
-	 NQoLakZLn0ky1BWKenZiH0ZzeNULpQnIYDLR07dZxyK9K1hLQrH8AoIv4VgJ8LGdXqw==
+	t=1797584497;
+	b=oNoKdE8780Z0BLp/N9EVyqXDCmyomsfux8CCTFcPbx9BCq2vizXiRuF8qRSE8VC9rvLM
+	 ArM0+OLqjCYF01hJuCqICyJ5AS7wbtzfuRIFKiTzluTI5rQeRhUOe8inKQCuILiR9TZal
+	 BJ+1OAHx5aZD9c8FiM8p6D6tRmZlJYt3VPSzZdmibexILwKnq82wg19ObQdXBuQxXoIPB
+	 +o2w8VcteY6c57D2dk9itCK8lG0EST0Q/pNoSBcZ/CaIlkUYhCM+MYf9ffMHmEzv2/JoF
+	 6V1btSDRDd55zkFf604ygMnDxDdrjr31kkTKM5gCyFijJNTcn1gO+4iXo42qLhzIG9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584497;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KmcDcfA3mph41Zf2MAzqZLi6QFeT0Dlb343pmVJnsDQ=;
-	b=Ia0+836+HXLLh2nzeFE6TIii6lc2twnTothy+iEc7pzq7QRsbHeT2y4Zjqy6o3u2hn5r
-	 zUovK8On4/IeBdVMR36E3N0mNimEfcG9SXlSqd7DPHSTfYWV8D9w27Si7FQPwiD/myKSB
-	 yb9eVlhtNyXatKd3TRIDCOt1BTAJVXy/G/Qjc4sZkmcPrN6r968i9bdd5rObUq/tSiNw9
-	 LfrA/cgs42+0UHRQZ7YBmIq3S7XaGdLGm/hyxBdVa/GW/cyJ6EXROSwfsHT/5LQi1PM0c
-	 LQTbHEBxoemOO+jLhMb4y9HLh6B1qFdGMj16eD9LAEXYTp2d1bHlvwEAKeK5SF5J5Vg==
+	bh=W3oDPa+uNajTAirsUUIPMsEHRkc82OejJkj0U5x0Qzs=;
+	b=HXqE15fGi7Ae1mIlplLGhhevJJo74r0EUg/SxdUi7moS3hneRk2bhZbgDA3bptBW+DSD
+	 6xgM+qKfH1rfrbRzATUSaSJsksNzHLdrWCCs2eDVuGEJZe9pwvrJ7a/sIZF4mNacR3QDL
+	 /hZgcZouuvRL5wnE5SwQmV0HQZ0DtGU6Cs7i9UF7vhYTgMfBFLhXm2nUTsproA9E7UtHk
+	 DGWKQmXhhy4fs5xHZeH9/440NPXPefk7ysvum1QRt6vJ7xwpIMkfmrr+YCr1cnqtbIJmf
+	 +P4Tk+C6oVqIVjfRvPNhxVphI6LCOmRgytP5YUkrN3uDcfjM7nYE5+jPMfuv01Ow5oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OsIZu2Do;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsqgYRyq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14654606A32D;
-	Fri, 18 Dec 2026 08:58:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45CB1606A32D;
+	Fri, 18 Dec 2026 09:01:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OsIZu2Do
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3FFD1F000D9;
-	Fri, 18 Dec 2026 08:58:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsqgYRyq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2EF81F000D9;
+	Fri, 18 Dec 2026 09:01:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797584301;
-	bh=KmcDcfA3mph41Zf2MAzqZLi6QFeT0Dlb343pmVJnsDQ=;
+	s=k20260515; t=1797584496;
+	bh=W3oDPa+uNajTAirsUUIPMsEHRkc82OejJkj0U5x0Qzs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OsIZu2DoLu86vu6HlbUrDP528ppW9AGQKcFP5xYmLqDlf1d+6rHH12a+3ffqbdxV6
-	 gftPTwAHqJfr/ZyP2QIpJm76rGBhV4c4/odUrL5MZOn3ezxyEe7xXCYusHbPGMHYO/
-	 o4rvYM50Mo2syZNVyK3g5zEip4WH26/lk/7f7YHovvpO0O9vkeq9Q2sYNekdbo+PIV
-	 cWUoifsIeFFj+6zdkcglzeoFO7kuwmtgFBVwz8F0LaXCzFcna4ScFI9KL7JKcVrJqY
-	 R5i27P7CjvRkxsKF4sXeHx+Qy87UCjIRBp3IXnJ3l16ia6gU8uio/nnS35OzWZPwWv
-	 Ripyl9EOlTdOA==
-Date: Fri, 18 Dec 2026 09:58:18 +0100
+	b=GsqgYRyqCuuD/4p6BM54OTmj2UJTmp5EVp7yPGVXBTpo3VUjPMqn3wAr4Me8wt1Jb
+	 yby3ScCkMLqaxVF5OtEK1YdO0RZ3uIEWmXBAPt+uSgJq9Qdw9BB8bJ+vPIo9wMtVPt
+	 XtOITlxs1NRdrfsLBdsDXSbUn3OaaHOFFialq7HPvXV26KVo485AhqwZnYx0/mK7lp
+	 I1BjuLOnoU0ba6H++tpXgiGF1ZQi3fXGI+XpL2qipnghKKIlI75xkq9nJ2tluLmYlJ
+	 K7sD/ScKmIcgTdzMlc+azmsoW9crFCxq+9g/+Tx2las69Y8OcLE+SJMuLp4YmQkWOu
+	 e7hcVT2Kn1q9g==
+Date: Fri, 18 Dec 2026 10:01:33 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Anthony McGivern <anthony.mcgivern@arm.com>
 Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
@@ -50,9 +50,10 @@ Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org,
 	Sakari Ailus <sakari.ailus@linux.intel.com>, Rob Herring <robh@kernel.org>, 
 	Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil <hverkuil@kernel.org>, 
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Subject: Re: [PATCH v2 00/23] Add Arm Mali-C720 Image Signal Processor Driver
-Message-ID: <20261218-ecstatic-glaring-shoebill-6f774d@quoll>
+Subject: Re: [PATCH v2 02/23] media: dt-bindings: Add Arm Mali-C720 ISP
+Message-ID: <20261218-cautious-screeching-serval-126ee5@quoll>
 References: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
+ <20261215-b4-initial-upstream-candidate-v2-2-b8bde344bd84@arm.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -64,16 +65,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
+In-Reply-To: <20261215-b4-initial-upstream-candidate-v2-2-b8bde344bd84@arm.com>
 
-On Tue, Dec 15, 2026 at 01:26:08PM +0000, Anthony McGivern wrote:
-> This patchset introduces a driver for Arm's Mali-C720 Image Signal Processor.
-> The driver uses the V4L2 / media controller API and implements the following
-> ISP features:
+On Tue, Dec 15, 2026 at 01:26:10PM +0000, Anthony McGivern wrote:
+> From: Anthony McGivern <Anthony.McGivern@arm.com>
 > 
+> Add the device tree binding for the Arm Mali-C720 Image Signal
+> Processor.
+> 
+> Signed-off-by: Anthony McGivern <Anthony.McGivern@arm.com>
+> ---
+>  .../devicetree/bindings/media/arm,mali-c720.yaml   | 137 +++++++++++++++++++++
+>  1 file changed, 137 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/media/arm,mali-c720.yaml b/Documentation/devicetree/bindings/media/arm,mali-c720.yaml
+> new file mode 100644
+> index 0000000000000000000000000000000000000000..8cfc728f534a9aa7c2d01efa1e9119c1845bfdd9
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/media/arm,mali-c720.yaml
+> @@ -0,0 +1,137 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/media/arm,mali-c720.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: ARM Mali-C720 Image Signal Processor
+> +
+> +maintainers:
+> +  - Anthony McGivern <anthony.mcgivern@arm.com>
+> +
+> +properties:
+> +  compatible:
+> +    const: arm,mali-c720
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    description: |
+> +      ISP main and fault interrupts. The fault interrupt is used for safety
+> +      applications and may be omitted if it is not connected by the integration.
+> +    minItems: 1
 
-Changelog goes somewhere here as it is more important/relevant
-information so we would not have to scroll 10 pages of text.
+Same comments as last time. Your compatible does not indicate different
+implementations possible (e.g. per SoC), so I assume this is a
+standalone device and have this fixed.
 
 Best regards,
 Krzysztof
