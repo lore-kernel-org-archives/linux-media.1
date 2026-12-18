@@ -1,59 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797571767;
-	b=XfDcHG09ygDfgsF5k0BJRlfpVO6s+K36W24hgB2R2oar0GYbCWs5mRuhiSHEx7/X1dDN
-	 dY1AAFNLFbaH8Y7hyy4sxcu7g1LIc8RsGXzWxKBJrDN3TLRrFZzpmp/TJFrUdVYazWV1P
-	 C9nBu0dnNhR0YMNW4ZTpx9toREOaScmy/2uI+VhpCzXjdPaRH3jQw+dp2DYTThckH83xC
-	 /6jwEDnzvflJ60E7bFPNrLP73+Y5BwHYi2XNVqlyZEtwKnkJjyLVdZP/N7S2DTOE6l8oS
-	 ibNlSEBiEi/rIdzjh0Q8jVyMCPeBMGIX0DhYKiFwuOQkw6rd1w1BOqwNE+UKAErKrkA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797571767;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8m0zd4b/TB9LLY8pyNVDdgALSSTrkoZkIKNx1toMIcU=;
-	b=kluSuQpEz+UmJdZnvE0Yri4gnApxtOl/1oqO8+uR74YDFNYWXA3JmbhuyYUfzFFh1eQZ
-	 f7Rjxrjz2cUr/WLxsHRd2HGoP9QvWshy3DdN6pxKTkUJsaWNv1FZgty7MubVGDeyHv2no
-	 YRJk72Or4KJ0sC6hHAN+BgKImtsGzbiu8k2/lvNkprmIFpDwwevXwH7gQFgKfLw3v7TeS
-	 Fk2XkuW9SUmDGKJt9oZfTUrFo09jzlU+Dy8uO5kUic+xYkwCKBY2IJjBO7Gne8M7Wg/Wu
-	 mPVfi1Wy5ZRBEgTiU20QUVKi+amRaoJwgk1c3ukxI6cfbC5zIK+CGbf/udLhx+8DLMQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONRWIdFe;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797572241;
+	b=RktRVu/qcDaQQ6IwWMBcPA/E6RACBfBNRhJeQk5Q1qRj0fnpsmx6sml0GPH2AYe6j0Dz
+	 Q20HGBM1BN6TpgH3a9+3PYyFF6m7pDcRaGN6+xNJ8zDTQGaM6yjo1Nu8nGOK2fjMNsyRl
+	 8D6wjmzBnTqvE448OvXpT0B+qdsSYhrCQSdjxOzxyHrH2sYdlfGAKysgXE0PO23BQT5WK
+	 tLKxWrXxP1O61S90ba+rg98fgtYOsyS9cw3Hjv88KetRzYZ+nVdYP2Na9/38V9efYPB9X
+	 TiESw8avXITEinxptcY9aaKlZRgHk5PhKADyRjs4MSjfG89QEYFOstSeKXhITXcQ83w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797572241;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+X6LRW4Dg7PWOJeWzxgF/oumhEVzWCTxY8qaqLP5KTE=;
+	b=PDqd8Jo0lQeNYhZzVLW+o5tGdgp+FtxXRqd+1E7mZCne3lSqkVSTBw02zsvgVB4OcPns
+	 WF4XbZK8W4+HFhsCIAZa9QYJCCoq5YKGUa5bJvnWYJahXPly6R4xlbCcgGuzMhwQDq9fX
+	 RdaJ2mrCKkvpVveaYJ6vCUa3k/aVSMLk03Wdzg66nKDn6WfZFE5V41S6TkR3PaTZOCsuM
+	 8NK66KZyF9ChRQXvpgryJmCyKq4XeGF3Ui11JWf05PtBYQRfhphhL855Bcfe+UmCvMTaB
+	 J4v9/9PY2bkRuO+K9gUO98kfm1hHVQmDPtyaPclmi9+E/aNGWU+mZlIGCJ6BwhsarKQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0ZzWRKq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF2B1606A31D;
-	Fri, 18 Dec 2026 05:29:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED22606A31D;
+	Fri, 18 Dec 2026 05:37:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONRWIdFe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 730071F000DA;
-	Fri, 18 Dec 2026 05:29:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0ZzWRKq
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797572240;
+	b=ZVOp/r5+0bXN0y2uvTOVND4ziUl3Ov5okDE9TOArk9u3YOyta14F5uzZTDRGvlRlNScp
+	 leonG3fiTWHC2KNxV2M3v+ffXu3wuKOwOa189AHJwANi0BCDW6GJRTvyIZKyPcuewE/Tg
+	 2exEL25q0f1X4ZyhAVLZKuSr/szwCzCvE2TpBojVseDx5YV3f1Xqu+PctGvZaO0RrPi7c
+	 aGrZNYTf88ueg47SUx+AC6FWQJAbtuHNsU1seekdm6hf+jSUvma7xw132bCQcFK0OsEe6
+	 ct10OfEqkbU7s/+gDWmmv4JfWnpkjoubIvA9OohgYct4LUK/Pk5/XRx/IlVCY86yDwQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797572240;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+X6LRW4Dg7PWOJeWzxgF/oumhEVzWCTxY8qaqLP5KTE=;
+	b=D68aOcdDd37Ua70h6gIX6B56daKStPukSS+GGybEyXGYqbAbo8WJJM5R/cXA1BVKrfE/
+	 1K1ZJ2+Oi7lq/Mj52Hmn5+MsGjvEwpMVsMVFG90N0ScxMrdAp1mPsWtI33g0LFvT7Rq5t
+	 AZmfxXi5DcFUkKU4RDSIv5JlFnVzBWTwzImTIm0vF8OSbJqMM0mrGuKtatxMIX5tBGqKN
+	 QVO7mWTnTepasVU/aBb5w1PNF9SFvbwWBdItVqxKvKCJNz7dSZzDBhbSSlNX4iZmpzS4b
+	 ZBCTrQv/fpyUyBiK43FyMZksVsntXTaLVb58+FmETgOX4zeyTjKDSbJ0Bt9AUPpsXmw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0FD9D1F000D9;
+	Fri, 18 Dec 2026 05:37:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797571767;
-	bh=8m0zd4b/TB9LLY8pyNVDdgALSSTrkoZkIKNx1toMIcU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ONRWIdFeGVbC5l006gLZBuL8ecWzDsAUGb/ybDBmpOo+QT+GT+liBEPwd+MKU9X1r
-	 1Ahyv6VkXUrikVizyxVDc9ad3h/BZDDKj4IFQHOToh4Ke1j6QNoLPE36vW8vixSBpi
-	 ne892O/VQWdwZ2loNFuXQbjsiUc3+lhUdXSUy3vPfn3wfAS5je3uzD/DfWXkjpnJ/9
-	 ySe007fQTs4JJz7N1gQwJ+eifa+LldL/jp83rzVGHutociebK1gO+BLpwxk47c/4E7
-	 TyJiE4ZlBHrxfCUONo4WVgmdQVtBhi8bGaGlLCUiOyJ3WuwHuEMW6nx82OwttVoIeF
-	 q0ETpvYQx7AbQ==
-Date: Fri, 18 Dec 2026 06:29:24 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-Cc: Bryan O'Donoghue <bod@kernel.org>, 
-	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, Loic Poulain <loic.poulain@oss.qualcomm.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, linux-media@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/5] dt-bindings: media: qcom,nord-camss: Add Nord
- CAMSS
-Message-ID: <20261218-bald-sincere-muskox-599a0f@quoll>
-References: <20261215-nord-v2-0-eba48ff9413d@oss.qualcomm.com>
- <20261215-nord-v2-1-eba48ff9413d@oss.qualcomm.com>
+	s=k20260515; t=1797572240;
+	bh=+X6LRW4Dg7PWOJeWzxgF/oumhEVzWCTxY8qaqLP5KTE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=d0ZzWRKqosyhQ1+htHoBcS6QvX+tC59ZgTY0J0hl8rpv1cvVN50xBrK5dzFkEWE/f
+	 wyR7PRW87HotoZ3OB2X7PJGUy+e8c39jr92TxD1rbgLuSdhu0Vk+ZL/rHQ8ri9zDyt
+	 FvhbT9xOHaWuTsvRECR3JxjV5FgMB0n/8oWqGzNqE+4xGpatFOB+Oe/jl8kUHiTFyq
+	 NwYEK625jj/7We3BTbDt9M2qeorlF76JcBYVmTIdayxGT93PX+4eEcUwxOHsXP8cDc
+	 pHAurPBR+UHkvMmFBW3Fv95FQtf5XyBIUuqqP1bfw70D+jv9uY+z/Avy/kcdbHrC92
+	 ONkToS61nduNA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 65C3F49609;
+	Fri, 18 Dec 2026 05:37:19 +0000 (UTC)
+From: Hyeonsik Kim via B4 Relay <devnull+gustlr3308.naver.com@kernel.org>
+Date: Fri, 18 Dec 2026 14:37:17 +0900
+Subject: [PATCH] media: ipu-bridge: Clear secondary fwnode before freeing
+ sensor swnodes
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -63,32 +83,122 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261215-nord-v2-1-eba48ff9413d@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-ipu-bridge-secondary-v1-1-63184d09880d@naver.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MQQqAIBQFrxJ/naAGkl0lWlS+6m8svhRFePek5
+ TDMvJQgjERd9ZLg4sR7LGDqiuZtjCsUh8JktXXGmlbxcapJOBSTMO8xjPIoh8Z7owM8PJX0ECx
+ 8/9t+yPkDyq/UimYAAAA=
+X-Change-ID: 20261218-ipu-bridge-secondary-6e39910de9e9
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Dan Scally <dan.scally@ideasonboard.com>
+Cc: Hans de Goede <hansg@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, 
+ stable@vger.kernel.org, Hyeonsik Kim <gustlr3308@naver.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797572238; l=3484;
+ i=gustlr3308@naver.com; s=20261218; h=from:subject:message-id;
+ bh=CCohjo+wvEydSVCUNw0SOX+6CoyHCt0qScs/8HDPtWM=;
+ b=qQDzDzRb9WMo+b9JoOYU9xP9ia06CnNkv9nISvOUxW0t9NXS/rs68MEMzMl2cmb0ql5YM9K+x
+ ju5jkHzdSyWC/MbPjQTv6a5+281El9/1DoRGhDp+fGcKSt1etfGRRor
+X-Developer-Key: i=gustlr3308@naver.com; a=ed25519;
+ pk=2+Jd9//hslqNqwEwkdL8sPQS6mMrYwWkDbRnfNCtAxo=
+X-Endpoint-Received: by B4 Relay for gustlr3308@naver.com/20261218 with
+ auth_id=1921
+X-Original-From: Hyeonsik Kim <gustlr3308@naver.com>
+Reply-To: gustlr3308@naver.com
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 15, 2026 at 06:06:49PM +0800, Wenmeng Liu wrote:
-> Add bindings for the Camera Subsystem (CAMSS) on the Qualcomm Nord
-> platform.
-> 
-> The Nord platform provides:
-> - 5 x CSIPHY
-> - 3 x TPG
-> - 3 x CSID
-> - 10 x CSID Lite
-> - 3 x VFE
-> - 10 x VFE Lite
-> 
-> The CSIPHYs are separate CSI2 PHY devices that carry the PHY supplies,
-> so CAMSS itself has no supplies.
-> 
-> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-> ---
->  .../devicetree/bindings/media/qcom,nord-camss.yaml | 394 +++++++++++++++++++++
->  1 file changed, 394 insertions(+)
+From: Hyeonsik Kim <gustlr3308@naver.com>
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+ipu_bridge_connect_sensor() sets the sensor ACPI fwnode's ->secondary
+to the sensor software node. If a later step fails, the error paths
+(ipu_bridge_unregister_sensors() and the ipu_bridge_instantiate_ivsc()
+failure path) unregister and free the software nodes but leave
+->secondary pointing at the freed node.
+
+When the sensor's I2C client is registered afterwards, once the INT3472
+_DEP is cleared, software_node_notify() and fw_devlink follow the stale
+->secondary pointer:
+
+  refcount_t: addition on 0; use-after-free.
+  WARNING: lib/refcount.c:25 at refcount_warn_saturate+0x7e/0xb0
+  Workqueue: async async_run_entry_fn
+  Call Trace:
+   kobject_get+0x94/0xb0
+   software_node_notify+0x67/0xb0
+   device_add+0xf6/0x700
+   i2c_new_client_device+0x1f0/0x310
+   i2c_acpi_notify+0x15c/0x180
+   ...
+   acpi_scan_clear_dep_fn+0x2f/0x60
+
+and, when the freed memory has already been reused, an oops:
+
+  BUG: unable to handle page fault for address: 00000000000293ba
+  #PF: supervisor instruction fetch in kernel mode
+  RIP: 0010:0x293ba
+  Call Trace:
+   fwnode_get_next_available_child_node+0x2b/0x80
+   fw_devlink_parse_fwtree+0x50/0x90
+   device_add+0x619/0x700
+   i2c_new_client_device+0x1f0/0x310
+
+This was hit on a Lenovo 21Q6 (IPU7, Sony IMX471) running a
+distribution kernel that had a duplicate "SONY471A" entry in
+ipu_supported_sensors[], which made ipu_bridge_init() fail with -EEXIST
+on every boot. The refcount warning appeared on 12 of 14 boots, and one
+boot hung on the oops above. With the duplicate entry re-added for
+testing, the warning reproduces without this patch and is gone with it.
+
+Clear ->secondary before the software nodes are unregistered.
+
+Fixes: 803abec64ef9 ("media: ipu3-cio2: Add cio2-bridge to ipu3-cio2 driver")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Hyeonsik Kim <gustlr3308@naver.com>
+---
+checkpatch reports the Assisted-by: tag as non-standard; it follows the
+format used in commit 3d42d1c82717 ("media: ipu-bridge: Fix use-after-free
+in IVSC error path").
+
+Based on media-committers next at fe39b5f05004 ("media: rcar-fcp: Request
+the shared reset control"). The base-commit below refers to a local
+snapshot of that tree's ipu-bridge.c.
+---
+ drivers/media/pci/intel/ipu-bridge.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/media/pci/intel/ipu-bridge.c b/drivers/media/pci/intel/ipu-bridge.c
+index 2a38c4b..c1c85a8 100644
+--- a/drivers/media/pci/intel/ipu-bridge.c
++++ b/drivers/media/pci/intel/ipu-bridge.c
+@@ -933,6 +933,7 @@ static void ipu_bridge_unregister_sensors(struct ipu_bridge *bridge)
+ 
+ 	for (i = 0; i < bridge->n_sensors; i++) {
+ 		sensor = &bridge->sensors[i];
++		acpi_fwnode_handle(sensor->adev)->secondary = NULL;
+ 		software_node_unregister_node_group(sensor->group);
+ 		acpi_dev_put(sensor->adev);
+ 		put_device(sensor->csi_dev);
+@@ -991,8 +992,10 @@ static int ipu_bridge_connect_sensor(const struct ipu_sensor_config *cfg,
+ 		primary->secondary = fwnode;
+ 
+ 		ret = ipu_bridge_instantiate_ivsc(sensor);
+-		if (ret)
++		if (ret) {
++			primary->secondary = NULL;
+ 			goto err_free_swnodes;
++		}
+ 
+ 		dev_info(bridge->dev, "Found supported sensor %s (%pfw)\n",
+ 			 acpi_dev_name(adev), primary);
+
+---
+base-commit: 5412971f19b3062824843b241197ceb04a07499a
+change-id: 20261218-ipu-bridge-secondary-6e39910de9e9
 
 Best regards,
-Krzysztof
+-- 
+Hyeonsik Kim <gustlr3308@naver.com>
+
 
