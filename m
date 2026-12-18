@@ -1,132 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797632405;
-	b=OtUGe/aw11rWXdl4rKAg7B9SAElnE+PbMrPxB0WWL5LlqoyWl2lqlZuFqIX+brMtbIUJ
-	 z4mHSVBSru+Qri0rJVNueU8JkCX3vpmLLVr/CkTRnGX9tm5xwmoDnNpNqqn/iAQSRQ14M
-	 TMQuE3H0d9DOJpnXc4xWtKEod7U1CF/2JUo1YCeLxXkugZx8nuPJJIi28FDtRtuAnY4ZU
-	 C5M875BsiXWSXxL5LTrShG4vWoWKqsetn/H42bKJSrDCCgZzxKH0d+kLkyvYbRWViRevB
-	 Dam19f/vcdzqgzWC/NirK/Siz37eYODXGArsJzgiCuXJjW5z0c1lMcHqw8P39/LS/wQ==
+	t=1797633723;
+	b=n2kxTmYisjjny/s/4t9MfPBBu1GsCYn/I1c+lXu62zxeaCReqp2Fvak/s0TMLh3lVoJ4
+	 kaCgnUaouOsqkiJTGyj8EwENMahSwr1OeeBsX4g4jM198lJ4RRQ3TlxC7Y/9RUfY6eFzj
+	 e3gTrzGo6WuSQ0tiHPu/PwZBkuHxCupMx8fjTNYfAOe+0Qqr1wzDgS1/PnZz1RUv6dBk4
+	 WDMFSfH2TdMRBwfWaXwzAZAFtyy6hpaDNDrmXxrNzBTN4j+c+px5VYBXFNqJps1xZ3/Gh
+	 ZV9VdIUMXYgTYpiEVWBcrmEzL7/bjOEHnp6mJLILA2l/rV723Ze3cXiPbZRAH4zhzJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797632405;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=tPsXmmhm8be/kmFvGvbe1crHjWFDBgAGckXfq4F1D5A=;
-	b=K0TCzkHrlTJtSBuQuXrG7xo/Ll1FxDeCJ4jZGH1WVZp50irX3+q9Y3XCsPJ1BPDpLN9A
-	 2vIMGxVauudFD4ybpvIxoCuYfXuuD6CuGdueJky+Q//TFo8Rhr7BX+LmDFXylT4+R8uGg
-	 6aZEMoS9QOYmkNWG7fWdxQF5YtDMwRggIuQbNtY1Ya8VZFAkAgNXt/wAEHHm9IynOgvRB
-	 m33b+AlSXQXHhWPhMDye29GWN743dU4piOB8pbNkGvxkKe5yo+NRJ9YOyf5CuhadgkssD
-	 sj0Ezqg47bS+xd1Uk7BQT5faKj8t882hb3S6QDFK7PJ6Z9yTGwKNMFTkvYcmAtzS7+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797633723;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Date:
+	 MIME-Version:Subject:Content-Language:References:To:Cc:From:Autocrypt:
+	 In-Reply-To:X-Forwarded-Message-Id:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=UrXK5gwqMDhMmFjRcbTDcwmn9+zyNc7KOgWJuq+smq0=;
+	b=QUhe9q6PI6w5kh2B9wc1pRdb1n6nzfL+IrAIz6QTdru707eGR4Yk2t2AsRF4LdAUjzku
+	 G103K/icp6zYWTO/EhqKNkHhlRVa5dwOaqQGrI4k8G3BAEVBMz3nYa97QLbigPWC1Knr9
+	 g6aPp3D/SbamP6UryAn6skSXoTy2xvvJ6qzWVRP55JdNiOydztRjEAAd0ERHwETnYLbmU
+	 rFoCkTCGIu2K92oMaAP2PqoYDlVAzl6SOQd2wP8N+XOqeH2tu7VhAmpVoP8ZkZ6ncFDNC
+	 EkRLh4wLHT4E+Tv4eOE9fmlB6kz28rXh1NUwDFbx3xhMSnNfacftarV/53ltURNx/zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KX8XEyKt;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LHHMAUOO;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=posteo.net;
+	spf=pass smtp.mailfrom=posteo.net;
+	dkim=pass header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=krfKyLr0;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F51E606A32D
-	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 22:20:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F51E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F198606A32D
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 22:42:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F198606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KX8XEyKt;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LHHMAUOO
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIJQZQu2144207
-	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 22:20:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=tPsXmmhm8be/kmFvGvbe1crH
-	jWFDBgAGckXfq4F1D5A=; b=KX8XEyKtPBK1n19ZXFnzHjlZhbVDkWbRLY0SA0cA
-	9W96pigxsSYcP3zO3l+dQuobNNq8TJIy+cJgdWcqKt5gPSGfzWA3eu7fXKKhzDax
-	3zArd2kMJ2YXEstmqnY0k4CB+VAW3vnjvI+99fy8Ncq+XsXWgdfG1kaBrX5tEt7T
-	qfAxhDpVHU8ErqfJuXR8Tn/Neopz0HPfRC5PmltQblrIpMSRoM/XpWrXfHfZuX4J
-	GeKufmsI59pz9yimF0+CoAtgy9QfneVpjs4cm0tiU6akIOP3/tawIakvHUho3uUN
-	lkyEooWQjZILb50moP7kgHRliDw7poQVI69U0OcJYGaX4A==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn7ve1asg-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 22:20:03 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94b0b5cdadfso318509985a.1
-        for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 14:20:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797632403; x=1798237203; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tPsXmmhm8be/kmFvGvbe1crHjWFDBgAGckXfq4F1D5A=;
-        b=LHHMAUOOyZP5XiD4APqsi1aUkIy2D5+uRAfdE4ORab12liHqTslkvt+eRAHNb1ZqTq
-         zZ65xE+ddzknDMPQOFe5lvwTfcooX3Qb+byKvq6BMJljm7UScEn7RfFerDChwUoqh+9W
-         RZYZmFdwbTQkfAzAobULj603Dym+wyoBp5z1vrx20CMtKXbx0Ev6wsk4/DL4qSjv2HCE
-         B8KxfogHrTadXDEqjsboPTcS42NzAI1fjBMLp5QR0darD4Y8ZLVZOcb5CE8kG0gNugCg
-         cndX/V3KGhr7ojAo5TN0Ok/gbH9uTcCPifgTDX47mXgVZ6fXSKSA6yaancGEYD/ZbWs+
-         yYrA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797632403; x=1798237203;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tPsXmmhm8be/kmFvGvbe1crHjWFDBgAGckXfq4F1D5A=;
-        b=ydLxG/rTsH6MSuIdA7Zn4ICzbGSbaWPB9RBuVN4ZT36C3ynFaubpwZI1ztVAyAmEFd
-         4pg8syY/65uLzPtFPy5unIghX0AzKEoX/SKrA0P8Eb6oRcpruRUeoBkdbs5tEqK/eW7W
-         LcxxrkEbY6ye9EWoxzVvzwxOdWBICG4HbsE5NGE16KDgCfxTVuHnZMkLT29+pekwMddn
-         JO2+iISQnDIAkkYrkYu4qOln9TndqfzBLahos6ZjjFuRodFGxuZDcEfNcAGDHjbF4lQs
-         iD6FPxv9iQWo6petd5TpTFmxosLvQ3sYD6N3LTlXzQFVV6N7TmUQGC8eh0VqR7nAUfve
-         PiRA==
-X-Forwarded-Encrypted: i=1; AL+hErHvOPYtbYvZR0XYNKyh/f4FRlMNEYlr1ixfix/g0zRUl2nGnAnWvq44v9ra6eJB11Kly/umkQE9nssX3A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvm+yAl9FCBNPyYw/WkCRT+Tz2K8EWB9r42iEk1qwxyTZFmQ+j
-	AoNDvO3jqqVoNwHJAEJrrXsPS5toHU+XFVmltdoIXwV3fYbLKmbCDRu0v0Y9ZYOttZUPjxDjjgS
-	868hOz3AvzqXd7JqV5ka1qY94SxuV9gxeXCj8IxLJSZV0mHogKi2eb1/LdtMM5GKnnw==
-X-Gm-Gg: AZFdTZfYKoTOoxf0HkcoatGqA/3xtGAzmRBTIuedplfQsm33hizOG14iIauQVKDyInE
-	u+QSZ08PU/KkBH4Uds8+7R8p9zBA9ukAO4DMeqAbpL087kdCYlkgxACeQ4yL+t6y9ZyRI2I4tZW
-	Vy69HXUVpZkAYC25EGT5wKhVMeqHzRjVcTvLzB4vdxtej4Sz9NA1fRaAHE5p4dXfmss5gh5G9RD
-	YtrERioUSZrkqO5G8ecXnVFst2ias9081yW+4eoi3kd/E5mfjx08UsPZo+p+Or6Y2K2asspMoI1
-	ufqc3fBNzTous/vBCCDx6RTvxl80JcRWbQ1okUrmOc9nwtrEIHgckPVdyBmch5RFyQzG+ECusvy
-	UFfRnY7RojP7SLisUeRpEzVTH1dhrGnmEMrnCWM5KPOIa+5JUbFSYaN0joeh5YQDck4XH7/HpDo
-	XOOZz5nr1JJLBc/1fxMN9g3bBvaRt45wftPM3PT/cQAovrgIXgX4IPRLXcAfx1u7u/XD+AKZFf
-X-Received: by 2002:a05:620a:45a8:b0:94a:d0c2:ea56 with SMTP id af79cd13be357-9515be6f18dmr249513685a.9.1797632403250;
-        Fri, 18 Dec 2026 14:20:03 -0800 (PST)
-X-Received: by 2002:a05:620a:45a8:b0:94a:d0c2:ea56 with SMTP id af79cd13be357-9515be6f18dmr249508085a.9.1797632402652;
-        Fri, 18 Dec 2026 14:20:02 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be48b26280sm251631fa.3.2026.12.18.14.19.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 14:20:00 -0800 (PST)
-Date: Sat, 19 Dec 2026 00:19:56 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Stephen Boyd <sboyd@codeaurora.org>,
-        Andy Gross <andy.gross@linaro.org>,
-        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
-        Taniya Das <taniya.das@oss.qualcomm.com>,
-        Stanimir Varbanov <stanimir.varbanov@linaro.org>,
-        linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-media@vger.kernel.org
-Subject: Re: [PATCH 7/7] arm64: dts: qcom: msm8996: run MMPLL3 at 1040 MHz
-Message-ID: <k2zgfadvayzigwfxykupdjsvkpqdj7awuegtialkfjf2lpdey6@spjdkct3fxe2>
-References: <20261217-fix-8996-venus-v1-0-f84dc98cad59@oss.qualcomm.com>
- <20261217-fix-8996-venus-v1-7-f84dc98cad59@oss.qualcomm.com>
- <c2dced84-49e1-413e-974c-395250d2d1ef@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=krfKyLr0
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id 1EDCF240104
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 23:41:54 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.net;
+	s=1984.8680eb; t=1797633714;
+	bh=UrXK5gwqMDhMmFjRcbTDcwmn9+zyNc7KOgWJuq+smq0=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:From:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:From;
+	b=krfKyLr03SSBqQruqTHtbT3XOCCsgOzLkLp8Nvu0kuLtKMF27PVSsrqeITLR+3ajQ
+	 SjyVJ/E/JMvG6I0IiXlpzW9oQt8zcWQ/uAMIyN7AmicNuFRp7bhrnUE2lgCBoUvH0h
+	 /SGX59Axe1YEcHgzyUG9e0KwotbhAiBrfNzPwgG4J9gBPOgS7HXVdk3UdV3zgc7Ovo
+	 ogo9gchbPrr7JKKGg8bp4rPAa1f595L6VxQovYQraZbg14rnr2mieUBVOmONS2ARAY
+	 iHNj3sKBWFxkz+dtsyaD7VGAre0WDt4VandHzoG8pLC6k9pmmt0b7Slp2EQyg/fnCr
+	 4Y/WQHrNOIYlA==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jrjM51W35z9rxF;
+	Fri, 18 Dec 2026 23:41:53 +0100 (CET)
+Message-ID: <5ada58f9-2118-4ffd-9b1f-2679fef950fa@posteo.net>
+Date: Fri, 18 Dec 2026 22:41:53 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -136,75 +62,172 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <c2dced84-49e1-413e-974c-395250d2d1ef@oss.qualcomm.com>
-X-Authority-Analysis: v=2.4 cv=GoHXaU1C c=1 sm=1 tr=0 ts=6b25b193 cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=EUspDBNiAAAA:8
- a=fFcQeCwrpzcM5r6iWIsA:9 a=CjuIK1q_8ugA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-GUID: LZdd2lAW1OslfpoYtTBYCBPg5-HmG4fi
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA4OCBTYWx0ZWRfX2c+0MWBkV3Lb
- gpzkWM9Uz7usTSLbGXK++PQjYswnjUG5Tfy0m0rtvRWbl8HgrqsFq96/DSzmrw6vjGJfxupa0ta
- UbJwbGALC7zuAfifRdn3irtyC6E4LF6XgQyPd6Ftvm+ES/N01J5MybMLWX71ygOCf5cAOnzBvA6
- 8s+WRhlTAYbgeIfrxVnsDB1AGm9TYNyFLL97ocjIPV9atxVDWTYGILuxaOLXBdtHRu/ouywibPR
- K0QbgFtQfUTBcp9+VMEUThcQ/X+qRZjxPzpx6NJxfEF6L6V+0eRtXyFpxR166L0sLJOsfllwq5V
- VtCZLS2kUDbM2bHuUWsF06FiyGGgbG3xJ5Ap9j/gSNceFRKs9lpJEzGZ3PHoCVRqlP/HNcRYDOD
- oqVTzEzJwUL0vuj9LkRZWrg0MYjVKpy9IqB21L7KI0sERRou5V109TukSK+XAgeiMmnWmjGj8Za
- h2duZLb0PoumgyLwEeA==
-X-Proofpoint-ORIG-GUID: LZdd2lAW1OslfpoYtTBYCBPg5-HmG4fi
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA4OCBTYWx0ZWRfX0L115hHaTqIa
- i+PzqcyoE+8/nIWJpIyxowQKTRHhecy0xNijN4t6glT672a4YJjv581fiuH9iZkSIWpLRVIASmZ
- FNaiomUo0ibpMQe0xSyhBYr55C8x+Bo=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_05,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 lowpriorityscore=0 bulkscore=0 impostorscore=0 suspectscore=0
- spamscore=0 clxscore=1015 adultscore=0 malwarescore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180088
+Subject: [PATCH] bttv and saa6588 module fixes. Fixed patch, second send
+ attempt.
+Content-Language: en-US
+References: <fef6d386-a31c-4002-8439-d9e4ec1d7631@posteo.net>
+To: hverkuil@xs4all.nl
+Cc: mchehab@kernel.org, linux-media@vger.kernel.org
+From: Sam Harry Tzavaras <fantomsam@posteo.net>
+Autocrypt: addr=fantomsam@posteo.net; keydata=
+ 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
+In-Reply-To: <fef6d386-a31c-4002-8439-d9e4ec1d7631@posteo.net>
+X-Forwarded-Message-Id: <fef6d386-a31c-4002-8439-d9e4ec1d7631@posteo.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 02:40:32PM +0100, Konrad Dybcio wrote:
-> On 12/17/26 2:35 PM, Dmitry Baryshkov wrote:
-> > The video core clock tops out at 490 MHz instead of 520 MHz while
-> > decoding 4K streams: the mmcc node assigns 980 MHz to MMPLL3, the rate
-> > used on early (v2) MSM8996 silicon which was never used in the
-> > commercial products. Both the video clock frequency table of the MMCC
-> > driver and the venus OPP table assume the 1040 MHz the PLL runs at on v3
-> > and MSM8996 Pro silicon. The 520 MHz and 346.67 MHz video rates are
-> > MMPLL3 divided by 2 and 3, so both come out lower than the rates the
-> > voltage corners are voted for.
-> > 
-> > Assign 1040 MHz to MMPLL3. Its only consumers are the video core and
-> > subcore clocks.
-> > 
-> > Fixes: 4558e9b31909 ("arm64: dts: Add msm8996 SoC and MTP board support")
-> > Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> > ---
-> >  arch/arm64/boot/dts/qcom/msm8996.dtsi | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> > 
-> > diff --git a/arch/arm64/boot/dts/qcom/msm8996.dtsi b/arch/arm64/boot/dts/qcom/msm8996.dtsi
-> > index f1050d528957..6c5acce82a7b 100644
-> > --- a/arch/arm64/boot/dts/qcom/msm8996.dtsi
-> > +++ b/arch/arm64/boot/dts/qcom/msm8996.dtsi
-> > @@ -962,7 +962,7 @@ mmcc: clock-controller@8c0000 {
-> >  					  <&mmcc MMPLL5_PLL>;
-> >  			assigned-clock-rates = <624000000>,
-> >  					       <810000000>,
-> > -					       <980000000>,
-> > +					       <1040000000>,
-> >  					       <960000000>,
-> >  					       <825000000>;
-> 
-> Do we need this in the first place? Shouldn't we have a
-> clk_alpha_pll_configure() (or similar, with the new driver desc
-> stuff) do it at probe time?
+Hi.
+I start a hobby project, with target to add RDS reception capability to 
+an old PCI card (Hauppauge 38074).
+However I notice that the module (bttv) of Linux kernel have some bugs 
+that need to be fixed.
+One of them is that the bttv module have a parameter called 'saa6588' in 
+the info list, but it's not exposed out.
+And also that the saa6588 module configure (aka reset the decoder) the 
+RDS IC only at get tuner info only,
+and not on any tuner's frequency change.
+I make some changes on both modules files, that correct those issues.
 
-We probably can. 
+My project repo: https://gitlab.com/fantomsam/saa6588_addon
 
 -- 
-With best wishes
-Dmitry
+BR
+Sam Harry Tzavaras
+
+Following the kernel patch:
+
+ From 26b2dd4cd37a70564f079afe1fd9ad7e5b8f706a Mon Sep 17 00:00:00 2001
+From: Sam Harry Tzavaras <fantomsam@posteo.net>
+Date: Fri, 18 Dec 2026 03:05:48 +0200
+Subject: [PATCH]  Author:    Sam Harry Tzavaras <fantomsam@posteo.net>
+
+Add some modification for make saa6588 module available to be force loaded.
+	The following modification done:
+	bttv module's revision increased by one.
+	saa6588 parameter of bttv module exposed.
+	Add version to saa6588 module.
+	Made a helper function on saa6588 module that reconfigure the IC
+	in every frequency change.
+
+  On branch saa6588_fix
+	modified:   drivers/media/i2c/saa6588.c
+	modified:   drivers/media/pci/bt8xx/bttv-cards.c
+	modified:   drivers/media/pci/bt8xx/bttv-driver.c
+Signed-off-by: Sam Harry Tzavaras <fantomsam@posteo.net>
+
+---
+  drivers/media/i2c/saa6588.c           | 9 ++++++++-
+  drivers/media/pci/bt8xx/bttv-cards.c  | 1 +
+  drivers/media/pci/bt8xx/bttv-driver.c | 2 +-
+  3 files changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/i2c/saa6588.c b/drivers/media/i2c/saa6588.c
+index ecb491d5f2ab..bb2c54b51fed 100644
+--- a/drivers/media/i2c/saa6588.c
++++ b/drivers/media/i2c/saa6588.c
+@@ -5,7 +5,7 @@
+      (c) 2005 Hans J. Koch
+
+  */
+-
++#define SAA6588_VERSION "0.1.1"
+
+  #include <linux/module.h>
+  #include <linux/kernel.h>
+@@ -45,6 +45,7 @@ MODULE_DESCRIPTION("v4l2 driver module for SAA6588 RDS decoder");
+  MODULE_AUTHOR("Hans J. Koch <koch@hjk-az.de>");
+
+  MODULE_LICENSE("GPL");
++MODULE_VERSION(SAA6588_VERSION);
+
+  /* ---------------------------------------------------------------------- */
+
+@@ -430,6 +431,11 @@ static int saa6588_s_tuner(struct v4l2_subdev *sd, const struct v4l2_tuner *vt)
+  	return 0;
+  }
+
++static int saa6588_s_frequency(struct v4l2_subdev *sd, const struct v4l2_frequency *freq)
++{
++	return saa6588_s_tuner(sd, NULL);
++}
++
+  /* ----------------------------------------------------------------------- */
+
+  static const struct v4l2_subdev_core_ops saa6588_core_ops = {
+@@ -437,6 +443,7 @@ static const struct v4l2_subdev_core_ops saa6588_core_ops = {
+  };
+
+  static const struct v4l2_subdev_tuner_ops saa6588_tuner_ops = {
++	.s_frequency = saa6588_s_frequency,
+  	.g_tuner = saa6588_g_tuner,
+  	.s_tuner = saa6588_s_tuner,
+  };
+diff --git a/drivers/media/pci/bt8xx/bttv-cards.c b/drivers/media/pci/bt8xx/bttv-cards.c
+index 16148802dabb..37b368795682 100644
+--- a/drivers/media/pci/bt8xx/bttv-cards.c
++++ b/drivers/media/pci/bt8xx/bttv-cards.c
+@@ -110,6 +110,7 @@ module_param_array(pll,      int, NULL, 0444);
+  module_param_array(tuner,    int, NULL, 0444);
+  module_param_array(svhs,     int, NULL, 0444);
+  module_param_array(remote,   int, NULL, 0444);
++module_param_array(saa6588,  int, NULL, 0444);
+  module_param_array(audiodev, int, NULL, 0444);
+  module_param_array(audiomux, int, NULL, 0444);
+
+diff --git a/drivers/media/pci/bt8xx/bttv-driver.c b/drivers/media/pci/bt8xx/bttv-driver.c
+index 8824dd0fb331..be37ccbc9a92 100644
+--- a/drivers/media/pci/bt8xx/bttv-driver.c
++++ b/drivers/media/pci/bt8xx/bttv-driver.c
+@@ -48,7 +48,7 @@
+
+  #include <media/i2c/saa6588.h>
+
+-#define BTTV_VERSION "0.9.19"
++#define BTTV_VERSION "0.9.20"
+
+  unsigned int bttv_num;			/* number of Bt848s in use */
+  struct bttv *bttvs[BTTV_MAX];
+--
+2.55.0
+
