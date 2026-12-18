@@ -1,63 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606871;
-	b=ChcQiS0UKXr6DFgqFMeB6kOkoAwa69mOov+nk/TEy8Yk0gHJsfkBV3/77aQQX858Or4i
-	 WLXyc6BQULXXp3W7fECoOd8J3DTbKHNQ37D3G4kJx0sET8VpiFL6ziwnxxHdcxGw/B2h+
-	 cT/5LwpbixUvAdVk/+zq9wnRv3xnUTilpxrA5PCkxZv98MPHEtnY+ClcPf/2fABSiIs0+
-	 ugzhK6H8v7i1n0CFDahNk/tM9ZMcsFU6217W1XU27r/E+KVVUO/F6wD5JzvJ6Ro9B+NJl
-	 xVLmgTeO2JJHtGmdptuhFAjTDPY974QFllE8RjGunfotvgBvkWZjL3aBjBl/5FNvJGg==
+	t=1797612449;
+	b=EYbdBSD9f6H6usS3iLFKOJ068T6uT0poBs9aWS2ZMaHVAL/f657wM9mQ55tCewQOlnAD
+	 05I38w5cxbLaS6uGfg4FdEGdU32HDB8gls4GyTEBdrjTWeRO/FmkP40qATiclGRZx/Qzz
+	 kXMZp5LU3/w7a70++/d7CWweAOmGWGlvMH5lGbhV+wBwZUnZEEg6H6+v3EQ5XQV5ap/3I
+	 3zkrhO5ZT9gRSax5Zu0p0VDfZTksYbzQuD0G6z5JUGL+2iTV7RGmv3CNYLwcXimYW2WpP
+	 IRZQw04xWmm2PtYb5wL7NMpzcImsxmAZu59l6nm9wprRMWBV99IW9EqDQUoyw2F3gnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606871;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=maI6+4altnhgrFA9KTxhhfYosBbBvfUHwc2ERPXE0Kg=;
-	b=wBazmXy2p3zvIHBHtd7qnIkdV6mQQCH0xhEBoc2uJ92qLShIM9j9tBg0voJhm/FRVEV9
-	 lePY9GL5E2Wmwe6BaoCGsyIqPvqKBNxfRvh/uTmc+NA8tEh/2WYP2j9Cuwq9RuHKvgmbz
-	 XaT2qZOIeKq4+/p5ehUeZSO20PM8+rBoCBGOHmU7s780sZf97R+ojuZSEuCaIw9v7tkzT
-	 xZF13Ch5cwp6aM4chsmRMkDbDcbSWuUMFDNLpcsRUhTmAk3XqWIqbpFXFH+D9tCJ+Lsrw
-	 U5VkTbq/6KjWTwNdmKlDL42lqNZFicLVnvFciNw28IVSdbLxe5ModgIFdRDRmeonGlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612449;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=8tc4+7SyEao1zpv4SeJhT2+qsndy5bf6BiOrk6hAfJA=;
+	b=Vs2fzp0Oc1SVMRGji5aLC1xPbMuNGGJNhK+UmST8s7K7ecQaUYg+nspneOveRurj4kfB
+	 tGqNvo5Tiv78R5SsOR0JLyATU3h7DFIU6CVPa9y8GGVF0NB24xjQOKwPvlfyK7HJmELLN
+	 mGc2qjMYTscjkkt3vxHqQ8cDrC/KDLVbxQdEhWt7KJfqJf1rXigwfU+A4mmMYuPaDAXMf
+	 DqRxC2AU0rgBM0B+dCKuhULFpph5R3IvHjJ5gySlh6gcWVBlDVuD9ClmfVnYiDztfWfxq
+	 AsnVe0WmpDf9iSnmuW52JxbiuJ5ndKnCvXcIPz/nXG0MlWKpHVybzimbLpc5PRhYcYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=AQA6wHU0;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A8B87606A333;
-	Fri, 18 Dec 2026 15:14:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8B87606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rS5xUOqL;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32D46606A6A0
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 16:47:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32D46606A6A0
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=AQA6wHU0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=maI6+4altnhgrFA9KTxhh
-	fYosBbBvfUHwc2ERPXE0Kg=; b=AQA6wHU0ZlZNxxtFeZQH2dZefJ4Sz1oMpuhA9
-	JE+Zerl+XiaOWCZJWqsoexSwB0lXNsS8heCXCHDM747lr1rYMyk2F/syIJmp8W1x
-	NivePkVz5Nal+5cuq9qUrC5G/qmTKCMNRKPYCosx0u+wENyYBQuoR0nVacs85ad5
-	n1oihI=
-Received: from [127.0.1.1] (unknown [114.214.182.109])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgB39DjJTSVrCMJ5AQ--.829S2;
-	Fri, 18 Dec 2026 23:14:17 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, linux-media@vger.kernel.org
-Cc: mchehab@kernel.org, loic.poulain@oss.qualcomm.com,
- vladimir.zapolskiy@linaro.org, vijay.tumati@oss.qualcomm.com,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/1] media: qcom: camss: csid: unwind the power-on path
- with one error label
-Date: Fri, 18 Dec 2026 23:14:17 +0800
-Message-ID: <179760685730.2015804.7178522551124367482@mail.ustc.edu.cn>
-In-Reply-To: <7b8b55ab-2e62-40fb-b838-47783a91ce26@linaro.org>
-References: <20261216042310.3583631-1-xiaqinghuan@mail.ustc.edu.cn>    
- <20261216042310.3583631-2-xiaqinghuan@mail.ustc.edu.cn>    
- <1d0a96dd-39f5-46c5-b5fe-5d256af86945@linaro.org>    
- <7b8b55ab-2e62-40fb-b838-47783a91ce26@linaro.org>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rS5xUOqL
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A515D1476;
+	Fri, 18 Dec 2026 08:47:25 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 22DF33F86F;
+	Fri, 18 Dec 2026 08:47:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797612448; bh=F8LmJ2s4MMdO/GIvQYeo6uCAcpfu3y3ABTo4lg8vG1s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=rS5xUOqLb4JmlpzN1kA2pgkntt5dneGzFhDKE/plbr1OF+SQaRaenA8tWdXLJjdk3
+	 2BWl4ndcTm3DNLogrO8uFvVBgLhf8LD224Q7wSIS2+0bVaWdP8Q7/TLEz44fm6dncv
+	 q9IMuRyvvAaA7kq7NHiOCr+hXu5cdTsLYdCq2liw=
+Date: Fri, 18 Dec 2026 16:47:20 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: Borislav Petkov <bp@alien8.de>, Jason Gunthorpe <jgg@nvidia.com>,
+	linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <ayVjmAWKF-Bcgvnz@arm.com>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+ <yq5a4iccjt8z.fsf@kernel.org>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -67,30 +96,66 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:3pYKCgB39DjJTSVrCMJ5AQ--.829S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYo7k0a2IF6FyUM7kC6x804xWl14x267AK
-	xVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
-	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26F1j
-	6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK6I8E87Iv67AKxV
-	W0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAa
-	Y2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4
-	A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCF04k20xvY
-	0x0EwIxGrwCF54CYxVCY1x0262kKe7AKxVWUAVWUtwCFx2IqxVCFs4IE7xkEbVWUJVW8Jw
-	C20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAF
-	wI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjx
-	v20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2
-	jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0x
-	ZFpf9x07je1v3UUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREFB2skcKVb0QBLsJ
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <yq5a4iccjt8z.fsf@kernel.org>
 
-v3 is a duplicate of e7c03fedf123a already in camss-next.  Please drop it,
-no v4 is needed.
+On Thu, Dec 17, 2026 at 12:20:20PM +0530, Aneesh Kumar K.V wrote:
+> Borislav Petkov <bp@alien8.de> writes:
+> > On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
+> >> I meant the CoCo firmware stack. As you can see from the existing x86
+> >> callers that need zeroed memory, they do memset() after a
+> >> private-to-shared conversion because the conversion can modify the
+> >> contents.
+> >
+> > What CoCo firmware stack and what does that have to do with zeroed memory?
+> 
+> By “CoCo firmware stack”, I meant the entity that assists with the
+> private-to-shared conversion. The connection to zeroing is that the
+> contents seen through the shared mapping need not match what the guest
+> wrote through the private mapping. I guess for both SEV-SNP and TDX, if
+> the allocator needs to return zero-filled memory, we need an explicit
+> memset() after conversion to shared, right? Clearing the private page
+> before conversion doesn't guarantee that the resulting shared mapping
+> contains zeros.
 
-The only differences were the label names and the parent_dev_ops->put()
-argument, which e8afdb0b moved to csid_index(csid).  The pre-send duplicate
-check missed camss-next and the lore search by function name; both are being
-added to the send gate.
----
-Prepared with AI assistance (pi coding agent); reviewed and edited by me.
+Correct, we can't guarantee it universally. The approach here was to
+ensure this happens in the arch backend but I agree with the others that
+it overcomplicates the series with a premature optimisation.
 
+> BTW, I am reworking the series to leave set_memory_decrypted() unchanged
+> and split the series into two parts:
+> 
+> 1. Add the shared-memory allocator and convert its direct users,
+>    including ITS and dma-buf. Zeroing follows __GFP_ZERO.
+> 
+> 2. Convert DMA and SWIOTLB allocations, including shared CMA handling,
+>    pool allocation sizes, and sharing-granule alignment.
+> 
+> Optimizing away multiple clears can be handled in a future series.
+
+Indeed. I think the split goes in the right direction.
+
+As you already mentioned, on pKVM and s390, sharing preserves the
+contents, so the memory must be cleared before the host can access it.
+These should, however, be fixed separately as per your patch 4 for s390
+and Fuad's pKVM (which needs cache maintenance as well):
+
+https://lore.kernel.org/r/20261116110549.1863653-1-fuad.tabba@linux.dev/
+
+Current callers can't rely on __GFP_ZERO for this anyway. DMA direct
+masks the flag before sharing, so we already expose stale data to the
+host on pKVM and s390.
+
+With those fixes in place, the allocator does not need to pass
+__GFP_ZERO to alloc_pages() when memory encryption is active. It can
+mask the flag and clear the shared mapping after the conversion as per
+Boris' email.
+
+If we want to optimise the double clearing later, a backend can tell the
+allocator whether sharing preserves the zeros. But that's for another
+series.
+
+-- 
+Catalin
