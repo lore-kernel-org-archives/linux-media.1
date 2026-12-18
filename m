@@ -1,94 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.6
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797600415;
-	b=t7FmAfuSukACWIdTOqqMOWbK54ZWL3DNK9+60e0rT02FVMjC2dEj/Iv6Oq6aZ0yc5rd0
-	 sxXK10daTFD2T2D0NdrRnWLN3o1oFRydfTNLkQsrkrf9FkpIai1ZoRktY0LonfY5orzjj
-	 u5NGemisTX6Ag2ZBFPbT0Z8UeWFdQkK6ilz/mNW3lY1dXm84rL/78pF10+98BFxGZnk/r
-	 7+SNrh9vxYhMkMswA6GrF8SQkFnBFtY2VN8ss6d3HTKlFzMxPKm29Ggp1IkoVN5LR33ZV
-	 AkGDwNnAJgssljOamRT+wKCLO2xFC3c9eMBRASBA1LIwD88Hr0nsmphuvKa/ykJJZJQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797600415;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=o2BGFWwW1KmdTaoIrVPFYpWlIgIi55aSZ1KwyJGizGU=;
-	b=g5b25HBD+EUOoodrvGvOl34bZMInksKW2DDZErALumRopiR89y0hqJnwj1i9YlSFbRz+
-	 gghos9dFbOGyepaxqNXFd+RBmkp1UrHd6diSEks7SUWLuvEBBvjDM0q+bXSXQf9cAvvm6
-	 sww46uWiCBPbBmMZvuC8DL3j5l1ARmKwvJrhLe+YVMPcAwGjUQS2FGonDxpk7d0oy5JSt
-	 mSlwczb6BDqMAHHJRZUfC+dS//+H7OshbV0apOfveQ8Ax25lEgSeIjdgRD8p0y1/8Kzew
-	 BIHcVojwtxvsIKB+D8Uuujc8pq8hIZq9/1gFpZiC7RB7Dw4JLpP0nG/uybGZhtNJuoA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=RgHxEt+V;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.6
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013006.outbound.protection.outlook.com [52.101.72.6])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.151
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797600546;
+	b=WjwVRCLqCBUfduukQOJeUH+paq1TFLPeIRnsx2bKlsT/WghewkdO13HnEF+2aW9iK57U
+	 iz5mDFRzKkNfgaTMpdP0DcJOG2mITFXK+Ft/xCpnsgWkAANLsKJZQS4I47Y3avUBBaksp
+	 p8fvMYElSTIHTz45Nr6Q7S3HPVirQUs248J5wF+HC73Lgt1BPpxsj58j2XaUs9EnXE4Y+
+	 fhXSovtynSWdlHonnVBttGYEfWSbxvUg1+jQ/yc84Dm2u+9mAm6b7vxMH/GF1MQZ4K3YB
+	 pAqbxlgOGP+mUl4FJs8W7YsyULXgk2efw5g8m85UxmayvdSXynXNnTjYwiLfELkCbOA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797600546;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=2O+u2Nne+t93rmdZoSUq4dAmVOX63YJ1oEbmSj2qAEM=;
+	b=CVSgUv5vSKEQoFjhhj6dMUFzJ6/M1BdKtE7PvAdq6QcE9MeB3xj3wRBoNMt3IpuscIh0
+	 wxFCSKT6PBo9GCZ4mFAHjRI2CZFF7flE5oT6BqDhoxSjuFf9mRyX/QJvjsQDuEaqyrRfZ
+	 nJdXm/6MZFmY2mw3U9/inlZWEZH5yRUGPFWUu8TnviNnb2NDHOvCjRbTtgAxHtvRDxSwu
+	 UF9qxa+VV6MLt1d6OiqgcF5loirKFORevwv1XUVJucZqdLhpsCA3zsQ/cVTAY5AFB3vhI
+	 jjbsKhMlqIA8o4QU47hxUCoDACIQbAO1q4HvcvjssqUOocT1HSD5fmJVfHQ5Bp2Mb+g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ragnatech.se;
+	spf=pass smtp.mailfrom=ragnatech.se;
+	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=UEphRBK+;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=w9mNu3sU;
+	arc=none smtp.remote-ip=103.168.172.151
+Received: from fout-a8-smtp.messagingengine.com (fout-a8-smtp.messagingengine.com [103.168.172.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF55A606A32F;
-	Fri, 18 Dec 2026 13:26:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF55A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3292A606A32E
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 13:29:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3292A606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=RgHxEt+V
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kcLsnUl42Svxz7TwE4iU309w5kRoLlGSNBY2bouyD80Jxi5yD4y04SIJipaMPvPhL25DZy9mFzBUQsQREnl1dkCDIspqU4XAQskEk2xQGTxLnvi1gvlg8QDQYU5PEbz5yRb2Pp15gFzC5EXbgI0mMRSZUazhZwMeJ0QZZIVyIFMNjwBdjw+NqVjbRoC2SfzwzzSNgSYFhZ2qAQCztoBFlSCUTP9Lwjuke3lzUSbNwLDmytOC08WMPnv/zdvhEBypFel7K0tVP+TfiKleoSqimnegx+7Ysq1lZbxIJv6d4N6djG7jaJZWfmsxDBTI9iietLLlK8wUkBKf8Bg8tUsFgw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=o2BGFWwW1KmdTaoIrVPFYpWlIgIi55aSZ1KwyJGizGU=;
- b=OXx05uHvm5a73UEO2vZba7fj1sU4TQWLEiik3jEbxgeaO4lBVjXzKHwp+oOam/PaSIRB/OrJ7Pi3rEr4fsyLbA8vdqud3ns4pnMhU3+75YVuquwPNrwE/RuVRFgY3amSZtIq7yFPTyv5aBhQuUHurzBJm9jGlAjmV9uXL/hdICM5jNvxYAr1R1NIUBzgagrPm/KS/L2Q1Re/HkSgiZuyf4z5nHYsMrztEa3SJavk4F0sK89qvmnJgnzfvz4z+zBrm4RVp1YansSRtr47bKFK/ghZz5JKvb5nNQ/uMEgo4TQoyYM8KjVwYOjJUTdwmhfx7UOvTulvYRqX3RND1ogHzA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=o2BGFWwW1KmdTaoIrVPFYpWlIgIi55aSZ1KwyJGizGU=;
- b=RgHxEt+VfAAGcN4vw/jiMITeH44tf1IgRmr5DH8GVx3zVdh5vXB/yWyb2LpsMXUqsxey56gibfGEziU7gt22Bj756OQJxLo6c73wDUEQ/Ux2q1pDT0d366wZ8HD6gn+TScomYh4XDerLAbE50+Z3SwvLGA9dvbG1ABxOXUMe3zNDaF6V4/4maDnMZP8X8IxrNiXrApcZg3cD71eD5Uu4lIgEPFAibB4D3lvnKRSRoxwPcqeGZTRZgDm/qhdPzocoOU4+0FnfdO5l7eW/5sWkCf2MX9bp8tIVu/hESZlKMdMUH309501NcgrfnqCLLcu/+Q/sRmwelOagqmSgbV+XfQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by GV4PR04MB11822.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 13:26:48 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
- 13:26:47 +0000
-Date: Fri, 18 Dec 2026 07:26:38 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Ming Qian <ming.qian@oss.nxp.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Frank Li <Frank.Li@nxp.com>, Zhou Peng <eagle.zhou@nxp.com>,
-	linux-imx@nxp.com, imx@lists.linux.dev, linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 6/6] media: amphion: Restore VPU setup after power loss
-Message-ID: <ayU0T5yy7gcjdIb9@SMW015318>
-References: <20261218-amphion-pm-v1-0-280413ab07de@oss.nxp.com>
- <20261218-amphion-pm-v1-6-280413ab07de@oss.nxp.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-amphion-pm-v1-6-280413ab07de@oss.nxp.com>
-X-ClientProxiedBy: PH0PR07CA0112.namprd07.prod.outlook.com
- (2603:10b6:510:4::27) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=UEphRBK+;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=w9mNu3sU
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.phl.internal (Postfix) with ESMTP id 5F8FBEC028B
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 08:29:04 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Fri, 18 Dec 2026 08:29:04 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797600544;
+	 x=1797686944; bh=2O+u2Nne+t93rmdZoSUq4dAmVOX63YJ1oEbmSj2qAEM=; b=
+	UEphRBK+dbSeVPgZw80ACl197ZqkUkOcZ/NwdXDQ/2mXRpxnKwogFz0vQ7jJYMEh
+	G/o9ohjR984RTv53U0P6d2xyjp1jaVkmTJgUYBGfB1gRrskO1+lzDrGCFDvXLYw+
+	q2egKQQ3QdyqFCibmMsiRrljeu5fYtxT1fKyad/Mqk8f2XqAWQCgnSXyHf/1sh0m
+	LmeukziZVM4pXptLmCeMloSPFXohSql4nvo9rZw8O2sPsxucFxWh6ISh8/G+oiRE
+	lGlg6Ui+KcXQ6cM5Y0nvb62xyowCF1EqH/wAeT9zlaSJh9KPPeR9qAsxMPdGYuce
+	ZKKflMK/DT9wNCAns1MzQA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797600544; x=
+	1797686944; bh=2O+u2Nne+t93rmdZoSUq4dAmVOX63YJ1oEbmSj2qAEM=; b=w
+	9mNu3sUU5urbyXhWf2Ul/PFIQJc94pz3pFHytn5Dl4wG6lc/77fv+4RcXfoj+qRu
+	WKxovaRcv4iUxh01rvPDuTdF26s0vdJMqURwf0OxQcCEx84mNspkw8bZVEQofAvF
+	rQKhJTknmGDqJMOpCskO3EE3WPyaNt7ijUetH+0BefAuPQuqgOtoD4OS4fhK9o19
+	BJgnsV4aEYp82havuvRXZIsX8M9uq+cwUAnwyjT0Gj5+ezZthdBTQ5JMfdNcqjm8
+	AOX/Ik6wRiY5xeO/meiNf2Tr/dF2LduXKa3bldvgy8tDzlIiu7+7cju+SmybDgHv
+	KZYWRjbzyL6e8p/Mc8UFg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ragnatech.se a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797600544; d=ragnatech.se;
+	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
+	rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm3:rsa-sha256:1P1JPNa8WgdhDDZfm3r+X5TXs4ALPwbjS2YAUCYbEDTNdcx
+	ygxlTINSzCXJFXbPDD0GO/giGMWIiklCvSWh3XJLOOo2/7FSAAqWg4ZWB/dtOmTF
+	YzW5PGg9Hthh7ge9Es+4/N8zawYnz8KV7pBKIzQ4qbSV45oWmvcT82rWqJUiiu2n
+	Vf1DoIo3ZEUIivBRTwAINDvd7ISSohRK6/2zMvCQuX6Fi2Iw+Exle5jQm8/xDqsA
+	EzWuHc4gz3pvrtyrIVmceOrP3SuIubYRmS/4c6WG7wyeEHYtA8F1k1M6gEgIThHa
+	gcdl9dryd4EIgNGUYtYe8dUIYiTfJgKA8kj3rsQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:kinc9vk9G9o+NX6n+QsGi1WI1uhntffPtgrD4V2LxGM=:bWsZ3Y5fBeY/1HhHZOmPlKATZs5oEBtb6jSZLlLn7tg=;
+X-ME-Sender: <xms:HzUlazrR0x3vm_iQHtJHjtu2nZNMlyNbrPyO8X6UEpL8krb3h0z75Q>
+    <xme:HzUla-GkTGJuxUqehCrQR_UILBBOaxO7xBhP_WgqDnULYIh2WQXDbLIldfDTSIHxO
+    f-QJGR-BQqIBgYchDI8Gb1oOQjCQewY0DE7cG4_zGrsx_VuMqwanwd0>
+X-ME-Received: <xmr:HzUla__JEzXXSVOc-FDUl8roruXXVdyLtslXzya_FLx7_Zjbx0UturdNwgFdG9bWgA0T9YIvtZklsMi_IisLonU1M_fRSDA>
+X-ME-Proxy-Cause: dmFkZTFXTT5tsP3lF+s3YpWYtgHIoHMU+ZH2rUjZIZzwbFL5lQw4dkndLFKWIvP+XKnRce
+    Fd1OXuGFGO3f8BdG5WAcryDRPSneUMuuI1xaC2x8YKVt6xTcr41Q2NlJbyPlcdiqfmQ6h5
+    WYobtne42/T1Qn2kySeEvFcdCByYDKghZn0nNwlEM9iB8ve5wO7o7clR5aAPkMGAtwGBb+
+    c41zmwl2qon1tpmGMCXILp9MamWSMmx+DkgxgG+vrL2UmLnpgq2lFKykvXKuwyhX5hJlhn
+    +gz/4RnnCfuqZs4rWQ+gN9ujRDAI/vU4uoI/QejBf62E7BXta4LgvMzXXpvRZp8x37eka9
+    AmOnW7cxQwDyMl5eQ3V+fGTHYc/Xk7PuAZPG6Zgj1z+0pOJl2bBn0RuK7zTgu44HhE9boT
+    kkwE5d/kaagcyPVXzVZDt2/oEPL6bD8ct9NKXc6oACD2yuADIApqAJ+yRpUBDrIqYJQzvx
+    Y5k1Ryc24tvmB20htsgnOSRD0AJ8J4Ad/YYQUi0K1zGF3uCt6W13J14eSVFVf8ke17LEUT
+    l+f4If7gHFUW4ibeBe63oV5LNy4s+zWmnxIdRKydiVyPEUBhMdYF0SbZT1XOhB5lAv+asz
+    krQeH83+QlPkb/Yz5UONc3Wq8g0YXJEVvOaXuxxVkcbbIqV9mzl75o/6OyRg
+X-ME-Proxy: <xmx:HzUlazTrjRAA7VYuJ06oMwVu5jlTMapGa178d5-_AI3bXooOOtusIQ>
+    <xmx:HzUla8rnWJS4OW_LNyMEvX_ZY8Ct_2FzoZHM60qbENUDCUZODv0Iyw>
+    <xmx:HzUla4OMBZh34EjBncfS_ak3HEA9zKqspqLNzoWXIo46UUVkIOhi8A>
+    <xmx:HzUla6wNsO32Lw3-hoJtFvzjSYi4qtwtrria2vImUv8vhDbkL-ligA>
+    <xmx:IDUla_ueIgTdNoKfnyVoMrEjPAdfgT7zP4TWFYtwbZGoXc-BIF9nAo8z>
+Feedback-ID: i80c9496c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 18 Dec 2026 08:29:03 -0500 (EST)
+Date: Fri, 18 Dec 2026 14:29:00 +0100
+From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+To: Daniel Scally <dan.scally@ideasonboard.com>
+Cc: Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>,
+	Jai Luthra <jai.luthra+renesas@ideasonboard.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
+	Keke Li <keke.li@amlogic.com>,
+	Dafna Hirschfeld <dafna@fastmail.com>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Heiko Stuebner <heiko@sntech.de>, linux-media@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 1/7] media: rppx1: Drop max_size param from
+ rppx1_params()
+Message-ID: <20261218132900.GJ1104229@ragnatech.se>
+References: <20261218-v4l2-isp-resume-v2-0-f0b5fb6c22ca@ideasonboard.com>
+ <20261218-v4l2-isp-resume-v2-1-f0b5fb6c22ca@ideasonboard.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -98,273 +138,108 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV4PR04MB11822:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 36486502-2572-49fc-9fa8-405ba50c2da5
-request-id: 05d9a779-85c6-46a4-e7d4-08df5d0a9128
-X-MS-Office365-Filtering-Correlation-Id: 05d9a779-85c6-46a4-e7d4-08df5d0a9128
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|19092799006|56012099006|11063799006|4143699003|261009223027099003|6133799003|22082099003|18002099003|260925021311599003|260925021911599003|260925022911599003|261102123227099003|261022075727099003|261022105027099003|261021123027099003|261026140227099003|261021121427099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	RpUSsbtEFGcdDrl4pm1AyeEkEpCH1SEuAN4bWA7/6E+Hf/geI0zWESfHFVaJc1pR9Rbo7M6T5sgs/rRUUObuLaE99LtvAlhyVxKUyKROhqAd47NJC1yuonVBa58oqWba2b5wjx8L+dZD6SuxstAeYFF8xGjPV7/cpS/j7e8IA3pOFEcoriO2RWSD0Wl1UcOfbDNSiYLw4Mofm1KzAh5mIFnLre8MjjUpY5Gst8rzPCtZv8HBPXOjpNPRGJbiQwoC8cU9pM42QXHeNRpCY8K6MkLdFiKzv5jVYt8y5ujApr6mTrTMK3pO+MXrII8hlYG5FSsQ1MbhqBwQt0V4L+XQgN9Ud8pwyWfOW+EwE5T5vIYdjtJ9rqRjvgbYFMFLhOdNrSUX85T5rbgdL6T0SlQFmbJh6asBaHTXbdUVAk68ctQevFlBhS1MLREKkUb2mwtObN6Mz64Jt+KGW1lwAsMzY9Swf25ZckKuvtL6FeveFTO0l0hNk2MRNaezXi46jhml5QVnQqAfbpyhvIMEElo/9XKyn0XlFyTHWtvYhNNDkNs/tlEmItKo4yRolyl2K9VdB/5w4tPxVKhvek2dMQz79F56F6rMhrkWxJUD4JTY3+qmb/E7pxQSPt3g/z+ReAGyHxl0QnWXHKed3VuHhrI3b4eZ7+YvVwR3w9blt+V9gqs=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(19092799006)(56012099006)(11063799006)(4143699003)(261009223027099003)(6133799003)(22082099003)(18002099003)(260925021311599003)(260925021911599003)(260925022911599003)(261102123227099003)(261022075727099003)(261022105027099003)(261021123027099003)(261026140227099003)(261021121427099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?yfMjNu9u6vq8b7yzf5dngaXDpDHB2HWWWwvREj2cbYIN3MlUFng2OaN41xFi?=
- =?us-ascii?Q?Svhd61BKfIQ+LCOnZRB4uaif8WTQmH7llNSyiFqPpUR/f3ubidlSLtp6qW0V?=
- =?us-ascii?Q?HfhDr0tJpVQHQWswyhXJLGzn3ROBGUFjFKPgGCReD35JcvZWFAdfeu0w9Yo2?=
- =?us-ascii?Q?znqEj9GCod1LMVmnHhRVkTVQvhluw76nsKaRQRlaTrifoCm6KzQPxyVvlFbV?=
- =?us-ascii?Q?PnPgQmt9U5jaqYJBrl+UtFAPNFTu5nHOpjuRM9Ybe/YkiAUTyzi2m96z32T1?=
- =?us-ascii?Q?0YGI7UtFQvJs+Efozd+Ig7g+38KfufceF7/oxlsYkivMzO7ad1oMmSvwTdyc?=
- =?us-ascii?Q?uu8W+0WrYB65bu8fQv4vgib0AjRdnLJc1VmLjuQAgLA3p/NofD+Vthm1zxBO?=
- =?us-ascii?Q?74XFkpofne8OzRicoXZ+v/rQvR783mnKRHZWaS7Pvl15XtJG4K7icr0l020e?=
- =?us-ascii?Q?BARPmarjbhxxbtkAsZR8gqMztMgslykkWTH0jqAsexy/1ymmIxgvAqN70epI?=
- =?us-ascii?Q?N8uKxLqSGzev0/0YmtHVCNqUK00fgxP9tcJeyJztMrp1AhXw69TIaZZ9Ppwn?=
- =?us-ascii?Q?qPob6rzR6EbeHNAy+g4OrcAbk71JbgrAnVH/9eY+E63Mu6VSNxpLefsq0T8a?=
- =?us-ascii?Q?igqTQcvyMDSQYyA6R4wiADQihZ1eyPL9C+UNSP/scxH+RR9O0+0XJmkjGj+1?=
- =?us-ascii?Q?pYDxAbNLEER+0gxK6975aA0zScW9H8VQtkV3odVco3dnoSMKkcUQHbALVoPM?=
- =?us-ascii?Q?IrXrmYqP2svpVj1RRbdvKVPT3GVV3bwvWpzLrZ4m+GYV7AwYB2ka1msCB3Ql?=
- =?us-ascii?Q?go6H1wo6HgMmY0qLPoqaJaLYzldT4CsZpGeK5FKiqlAI/CDnMAcfD4BeQ/yD?=
- =?us-ascii?Q?xT60a0lX3svjzGKQsCumYS1l5GiZFihTkjU6iM8yfgHBnsFG4GhSYePXJISR?=
- =?us-ascii?Q?fMOXYkhHsfJkM04+J3y3K6nwn3aVnO78U2KwDYw/PkPCImXtYKx0AmjQxzov?=
- =?us-ascii?Q?47SSkGPpUYwWBt2jZuGQY39kUQnjkB1xvk1yMoe1XBzOKyB3Bxs9XIRncevG?=
- =?us-ascii?Q?TrR5Od/1GYkW5r+zd/I8bPaBR9QL2HD1DJloyQ61CgFw/4yJzajxOh4YzX1l?=
- =?us-ascii?Q?TuByPHYPLdrF1/eFqNjPUlTUXPshkaqZLzuI1oD1aydK1f5sY3tVdEKemk3y?=
- =?us-ascii?Q?QNphxK4T6FxrESx7Lq7Va0OE6R8JDQJGT4IzoQ3uIDxuDAK4EiracVf7wH7+?=
- =?us-ascii?Q?cEJCDKBbKNkQ3abSzJ4O/pY49e+Rlc8YjB0TOPr1hkLQQ/FaedyDd/9S90H2?=
- =?us-ascii?Q?dFrvOOyz5kSYg7PptQCge8xLjzuSFNn6pDKi+BAdoEtdBCQCuurUS7g9957s?=
- =?us-ascii?Q?wD+yXdpaFoLcjuaxM1ktJvSGhEIzbjYETKznXu9cTU+9pbqSZLvjxRaMUeK3?=
- =?us-ascii?Q?EwLGw/cW47AoY5hLUYa2iDm+yXjeXOh5hvlbYMkCZTKY1PNWzaIubkCe+44o?=
- =?us-ascii?Q?dPn7SjF1EEightBA3BPTrNHHfTRXrW7SwY56xzPQF/c+N/YrIyVAiqCxcu03?=
- =?us-ascii?Q?XLm2GG+NJW76FT9e34RsWbNwRRX/KsK4W9PynmZh3Q4SF63pILg9NXCgoDgN?=
- =?us-ascii?Q?A6tPqwRkBivZc4Q/t4CRRynd5Wwf4OITfgyqGshyPZGrokWNEt1oukNzHPdB?=
- =?us-ascii?Q?F1o3yelxE0Q5fLSCgdKkYpTpDAcspkXKVkX2lrcYSr3hVqJG6GMg22hJbFa7?=
- =?us-ascii?Q?r7yXwBPhpe3xVX6Hb3VylUKQG18uaIq8Yc7oD1cwqhPOuBpwQCqF?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 05d9a779-85c6-46a4-e7d4-08df5d0a9128
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 13:26:47.8623
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: iUw41O6p76RONXR98wfzAiHPzhFWAOb+WINXzMdQjYOQYTMBmH61mNG/AJ4CXf2X1TAVb/2sfl4zUfrpr2cTcw/Ks3OPk+rgQLHh8Scv10f7bqbM6D4s9VrBoE+JPZRS
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV4PR04MB11822
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261218-v4l2-isp-resume-v2-1-f0b5fb6c22ca@ideasonboard.com>
 
-On Fri, Dec 18, 2026 at 04:27:11PM +0900, Ming Qian wrote:
-> The driver keeps its hardware setup references across runtime suspend.
-> If the VPU loses power, it loses its hardware configuration, but the
-> driver still treats it as initialized. The firmware can restart, but
-> the decoder produces no frames until the hardware is set up again.
->
-> Release the setup references on runtime suspend and reacquire them
-> on resume. Serialize hardware setup so no core starts its firmware
-> before shared setup is complete. Keep mailbox channels allocated for
-> runtime-active cores across system sleep and restore their hardware
-> setup before re-enabling runtime PM.
->
-> Fixes: 9f599f351e86 ("media: amphion: add vpu core driver")
-> Signed-off-by: Ming Qian <ming.qian@oss.nxp.com>
+Hi Daniel,
+
+Thanks for your work.
+
+On 2026-12-18 09:26:18 +0000, Daniel Scally wrote:
+> The maximum size of the buffer is currently passed in from the caller
+> but is available in rppx1-config.h. Include the header and drop the
+> parameter from the function.
+> 
+> Signed-off-by: Daniel Scally <dan.scally@ideasonboard.com>
 > ---
->  drivers/media/platform/amphion/vpu.h      |  1 +
->  drivers/media/platform/amphion/vpu_core.c | 67 ++++++++++++++++++++++---------
->  drivers/media/platform/amphion/vpu_drv.c  |  3 ++
->  3 files changed, 53 insertions(+), 18 deletions(-)
->
-> diff --git a/drivers/media/platform/amphion/vpu.h b/drivers/media/platform/amphion/vpu.h
-> index bfd171a3ded4..bf6415195609 100644
-> --- a/drivers/media/platform/amphion/vpu.h
-> +++ b/drivers/media/platform/amphion/vpu.h
-> @@ -61,6 +61,7 @@ struct vpu_dev {
->  	struct platform_device *pdev;
->  	struct device *dev;
->  	struct mutex lock; /* protect vpu device */
-> +	struct mutex setup_lock; /* Protect hardware setup and its references */
->  	const struct vpu_resources *res;
->  	struct list_head cores;
->
-> diff --git a/drivers/media/platform/amphion/vpu_core.c b/drivers/media/platform/amphion/vpu_core.c
-> index 0734d731480d..e0c3ae311694 100644
-> --- a/drivers/media/platform/amphion/vpu_core.c
-> +++ b/drivers/media/platform/amphion/vpu_core.c
-> @@ -250,11 +250,15 @@ static bool vpu_core_is_exist(struct vpu_dev *vpu, struct vpu_core *core)
->
->  static void vpu_core_get_vpu(struct vpu_core *core)
+> 
+> I hope this change is ok; I'm not familiar with future plans for the
+> library driver, but it looks like the parameters max size should be
+> the same for any user of the library and that not parametising it is
+> ok.
+
+I think so too,
+
+Reviewed-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
+
+> 
+> ---
+> 
+> Changes in v2:
+> 
+> 	- None
+> ---
+>  drivers/media/platform/dreamchip/rppx1/rpp_params.c | 7 +++++--
+>  drivers/media/platform/renesas/rcar-isp/core-io.c   | 3 +--
+>  include/media/rppx1.h                               | 2 +-
+>  3 files changed, 7 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/media/platform/dreamchip/rppx1/rpp_params.c b/drivers/media/platform/dreamchip/rppx1/rpp_params.c
+> index 44b0c2e673b772771a7941ee594e4593251bf454..e8d27cef8832af247579b39aec15cbf2b67f09a4 100644
+> --- a/drivers/media/platform/dreamchip/rppx1/rpp_params.c
+> +++ b/drivers/media/platform/dreamchip/rppx1/rpp_params.c
+> @@ -5,6 +5,8 @@
+>   * Copyright (C) 2026 Ragnatech AB
+>   */
+>  
+> +#include <linux/media/dreamchip/rppx1-config.h>
+> +
+>  #include <media/v4l2-isp.h>
+>  #include <media/videobuf2-v4l2.h>
+>  
+> @@ -37,7 +39,7 @@ rppx1_ext_params_blocks_info[] = {
+>  	RPPX1_PARAMS_BLOCK_INFO(GA_MV, ga),
+>  };
+>  
+> -int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
+> +int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb,
+>  		 rppx1_reg_write write, void *priv)
 >  {
-> -	core->vpu->get_vpu(core->vpu);
-> +	struct vpu_dev *vpu = core->vpu;
-
-This type code cleanup use prepare patch or cleanup patch after add
-setup_lock.
-
-> +
-> +	mutex_lock(&vpu->setup_lock);
-> +	vpu->get_vpu(vpu);
->  	if (core->type == VPU_CORE_TYPE_ENC)
-> -		core->vpu->get_enc(core->vpu);
-> -	if (core->type == VPU_CORE_TYPE_DEC)
-> -		core->vpu->get_dec(core->vpu);
-> +		vpu->get_enc(vpu);
-> +	else if (core->type == VPU_CORE_TYPE_DEC)
-> +		vpu->get_dec(vpu);
-> +	mutex_unlock(&vpu->setup_lock);
->  }
->
->  static int vpu_core_register(struct device *dev, struct vpu_core *core)
-> @@ -288,7 +292,6 @@ static int vpu_core_register(struct device *dev, struct vpu_core *core)
->  	}
->
->  	list_add_tail(&core->list, &vpu->cores);
-> -	vpu_core_get_vpu(core);
->
->  	return 0;
->  error:
-> @@ -303,11 +306,27 @@ static int vpu_core_register(struct device *dev, struct vpu_core *core)
->
->  static void vpu_core_put_vpu(struct vpu_core *core)
->  {
-> +	struct vpu_dev *vpu = core->vpu;
-
-the same here.
-
-> +
-> +	mutex_lock(&vpu->setup_lock);
->  	if (core->type == VPU_CORE_TYPE_ENC)
-> -		core->vpu->put_enc(core->vpu);
-> -	if (core->type == VPU_CORE_TYPE_DEC)
-> -		core->vpu->put_dec(core->vpu);
-> -	core->vpu->put_vpu(core->vpu);
-> +		vpu->put_enc(vpu);
-> +	else if (core->type == VPU_CORE_TYPE_DEC)
-> +		vpu->put_dec(vpu);
-> +	vpu->put_vpu(vpu);
-> +	mutex_unlock(&vpu->setup_lock);
-> +}
-> +
-> +static void vpu_core_release_runtime_resources(struct vpu_core *core)
-> +{
-> +	vpu_mbox_free(core);
-> +	vpu_core_put_vpu(core);
-> +}
-> +
-> +static void vpu_core_release_active_resources(struct vpu_core *core)
-> +{
-> +	if (!pm_runtime_status_suspended(core->dev))
-> +		vpu_core_release_runtime_resources(core);
->  }
->
->  static void vpu_core_cancel_work(struct vpu_core *core);
-> @@ -322,7 +341,6 @@ static int vpu_core_unregister(struct device *dev, struct vpu_core *core)
->  		core->workqueue = NULL;
->  	}
->
-> -	vpu_core_put_vpu(core);
->  	core->vpu = NULL;
->  	kfree(core->msg_buffer);
->  	core->msg_buffer = NULL;
-> @@ -708,6 +726,7 @@ static int vpu_core_probe(struct platform_device *pdev)
->  	pm_runtime_put_sync(dev);
->  err_runtime_disable:
->  	pm_runtime_disable(dev);
-> +	vpu_core_release_active_resources(core);
->
->  	return ret;
->  }
-> @@ -721,6 +740,7 @@ static void vpu_core_remove(struct platform_device *pdev)
->
->  	vpu_core_remove_dbgfs_file(core);
->  	pm_runtime_disable(dev);
-> +	vpu_core_release_active_resources(core);
->
->  	vpu_core_unregister(core->parent, core);
->  	memunmap(core->fw.virt);
-> @@ -732,15 +752,21 @@ static void vpu_core_remove(struct platform_device *pdev)
->  static int __maybe_unused vpu_core_runtime_resume(struct device *dev)
->  {
->  	struct vpu_core *core = dev_get_drvdata(dev);
-> +	int ret;
-> +
-> +	vpu_core_get_vpu(core);
-> +	ret = vpu_mbox_request(core);
-> +	if (ret)
-> +		vpu_core_put_vpu(core);
->
-> -	return vpu_mbox_request(core);
-> +	return ret;
->  }
->
->  static int __maybe_unused vpu_core_runtime_suspend(struct device *dev)
->  {
->  	struct vpu_core *core = dev_get_drvdata(dev);
->
-> -	vpu_mbox_free(core);
-> +	vpu_core_release_runtime_resources(core);
->  	return 0;
->  }
->
-> @@ -774,7 +800,11 @@ static void vpu_core_resume_work(struct vpu_core *core)
->  static int __maybe_unused vpu_core_resume(struct device *dev)
->  {
->  	struct vpu_core *core = dev_get_drvdata(dev);
-> -	int ret = 0;
-> +	int ret;
-> +
-> +	if (!pm_runtime_status_suspended(dev))
-> +		vpu_core_get_vpu(core);
-> +	pm_runtime_enable(dev);
-
-why enable runtime pm at resume function?
-
-Frank
-
->
->  	mutex_lock(&core->lock);
->  	ret = pm_runtime_resume_and_get(dev);
-> @@ -782,7 +812,6 @@ static int __maybe_unused vpu_core_resume(struct device *dev)
->  		mutex_unlock(&core->lock);
+>  	struct vb2_v4l2_buffer *vbuf = to_vb2_v4l2_buffer(vb);
+> @@ -45,7 +47,8 @@ int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
+>  	size_t block_offset;
+>  	int ret;
+>  
+> -	ret = v4l2_isp_params_validate_buffer_size(rpp->dev, vb, max_size);
+> +	ret = v4l2_isp_params_validate_buffer_size(rpp->dev, vb,
+> +				v4l2_isp_buffer_size(RPPX1_PARAMS_MAX_SIZE));
+>  	if (ret)
 >  		return ret;
->  	}
-> -	vpu_core_get_vpu(core);
->
->  	if (core->request_count) {
->  		if (!vpu_iface_get_power_state(core))
-> @@ -816,10 +845,12 @@ static int __maybe_unused vpu_core_suspend(struct device *dev)
->
->  	vpu_core_cancel_work(core);
->
-> -	mutex_lock(&core->lock);
-> -	vpu_core_put_vpu(core);
-> -	mutex_unlock(&core->lock);
-> -	return ret;
-> +	/* Keep mailbox channels allocated for open sessions. */
-> +	pm_runtime_disable(dev);
-> +	if (!pm_runtime_status_suspended(dev))
-> +		vpu_core_put_vpu(core);
-> +
-> +	return 0;
->  }
->
->  static const struct dev_pm_ops vpu_core_pm_ops = {
-> diff --git a/drivers/media/platform/amphion/vpu_drv.c b/drivers/media/platform/amphion/vpu_drv.c
-> index 9c6f32c5eae9..e63147da4876 100644
-> --- a/drivers/media/platform/amphion/vpu_drv.c
-> +++ b/drivers/media/platform/amphion/vpu_drv.c
-> @@ -96,6 +96,9 @@ static int vpu_probe(struct platform_device *pdev)
->
->  	vpu->pdev = pdev;
->  	vpu->dev = dev;
-> +	ret = devm_mutex_init(dev, &vpu->setup_lock);
-> +	if (ret)
-> +		return ret;
->  	mutex_init(&vpu->lock);
->  	INIT_LIST_HEAD(&vpu->cores);
->  	platform_set_drvdata(pdev, vpu);
->
-> --
-> 2.54.0
->
->
+>  
+> diff --git a/drivers/media/platform/renesas/rcar-isp/core-io.c b/drivers/media/platform/renesas/rcar-isp/core-io.c
+> index b60b91f43d42deed16c8feb3526bbb77a43b5b96..5eea8c721a25a01cc6c01ab49fef001ae2065a6b 100644
+> --- a/drivers/media/platform/renesas/rcar-isp/core-io.c
+> +++ b/drivers/media/platform/renesas/rcar-isp/core-io.c
+> @@ -536,8 +536,7 @@ static int risp_io_params_buffer_prepare(struct vb2_buffer *vb)
+>  	desc.count = 0;
+>  
+>  	/* Fill params body. */
+> -	ret = rppx1_params(io->core->rpp, vb, io->format.fmt.meta.buffersize,
+> -			   risp_conf_dma_prepare, &desc);
+> +	ret = rppx1_params(io->core->rpp, vb, risp_conf_dma_prepare, &desc);
+>  	if (ret)
+>  		return ret;
+>  
+> diff --git a/include/media/rppx1.h b/include/media/rppx1.h
+> index 2e761046db384a8dd17b1c66bb62c5ac14dec9a9..bb5f91f3174df5e29988a4ec3fb1d29f9db01ca6 100644
+> --- a/include/media/rppx1.h
+> +++ b/include/media/rppx1.h
+> @@ -28,7 +28,7 @@ int rppx1_stop(struct rppx1 *rpp);
+>  bool rppx1_interrupt(struct rppx1 *rpp, u32 *isc);
+>  
+>  typedef int (*rppx1_reg_write)(void *priv, u32 offset, u32 value);
+> -int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
+> +int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb,
+>  		 rppx1_reg_write write, void *priv);
+>  
+>  void rppx1_stats_fill_isr(struct rppx1 *rpp, u32 isc, void *buf);
+> 
+> -- 
+> 2.43.0
+> 
+
+-- 
+Kind Regards,
+Niklas Söderlund
