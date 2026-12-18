@@ -1,111 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593244;
-	b=nbq+2BNLc/qrGzKco/x5EueN7OPT+nW3Sd56FJSZ8wNLqf3+G9HQjlC4TfvUrMRSulT7
-	 4WUgIwTc4+e1sTRalhgkg8NNpbKq2BZhB9bQbUcrSeqRpLIHykJplDWey+095V+iLpfzc
-	 TDfb/AJXI8JC7Bb8fb8M5R5H7eu0+sC83soGM0mrPmTP71O9/BflmUfqa+qBi1GLR54Wj
-	 wDv1W5Mh3P0ca6vdVF9bKh3wKU5uICpHwbrt+0VgnFXERVg3bG9Ziy17HC9WeXxtzn239
-	 N/NePVIV1Y5NgCo8fQ79Byubj7sAhPR/kkIZ7g3DeGCK59Ukq18jbXk4NzSYleLuaGg==
+	t=1797593248;
+	b=k5P6K0G5K8Sza8/wDYwqh+ASKwO/IxfYp011NLUsFNTJ+exocnmXFA+pHMp5qKw1kfYj
+	 oHMST5rGyuAp+magF6TCXav/egTpAGmaHjUXl5eDmk3mDDsVy4jhkOSEYtokCbHsrhb4q
+	 mGnD36UthEBzjvlSD4c73SBDn8/vDza1JH6xTX5KioMOOyLxlE+jfEQpl1l5XUTeV064C
+	 zJSLw7m6LUoeAEmTM7uK7s/KNpotMCAp4P83XtvqoGRHQlNjW7eC7QEii8mRStta/Z8nd
+	 WmdDBnJ99r6JVlHNAoWS1Ehc6OtfxTlsA8nlEQ5cVkrqhWA3o49XH4+abBJZKsyGJNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593244;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593248;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=1BhE/0PUSYC3Wk/o4sT/oyaA9HvNsFRdgWeGAuBUbTQ=;
-	b=EJYTUdzcxfKfacbfIQ01k3hPftx8RIgR9GGmNAS3tuJs2VQ5n+krAcsUT4NO95Y+/dqC
-	 EAsjm8oMz9qu1jyp91sb6hN4AaURlBZAxlCPFpmxXOXhV+RXDsiP0TAVTfVgwB+3PWyNv
-	 HndwDzJhWZV2xtdQsc3z/4v8dnBZAl4tDozbcwJ1MgQI/bDXKsChKI5BbwyrEZVZRScUG
-	 7ZiAR+pGEu2sGSlAW/7bn2mSpyOU2eKQzAtA+KOnvNDfngaySvmhc7nxDeL9h8hFPqa22
-	 9zgmCxBWkGQ/DTZtKtfw5uXQgHjrzKnNQ3YvBYa/PFSHXV8Qt0WzAi5QrWNCSSXYn6w==
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=e8PEPwK5i37/HjnC2jxV90YajUGE4DL4faAsxwhyDCk=;
+	b=Qy8AhI40EiJQMd78pEqKaXN9QMQ4RjOYa8l6Thjyk364j7QKoWoKGix5E4UF4P5F6DnC
+	 DTJfh5ikpvhhahNK7UWWCKYLcUufVNPEP9gjUw7jry4CNmC5AhGWGShP7B4uFcHbp5CxY
+	 6Az1vhD1uE5aM1Sof2PO4slMTwtd6taMjIMEGYf9RNQNTyQI5aLm//hpowmJBvQ7Y9kbU
+	 +Dpw7vE86O9nBvDY/9g5kOsiN9R8yGkJ24HBbyOobIF3os91PxK8Za7s5dcmGXlrhx250
+	 SWNl5tVdNk6AgbghZ6QZgTnxO1wf5GNWUht9u9+cM8jmvQWNbIMstb+HMCRg6Susaqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kZ8e9USP;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TMiPsIEg;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="ljo/cNlW";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h9AZoQHD;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F66660A2603
-	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 11:27:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F66660A2603
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C258606A332
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 11:27:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C258606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kZ8e9USP;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TMiPsIEg
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7PtKK3125116
-	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 11:27:21 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ljo/cNlW;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h9AZoQHD
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Ptf82852081
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 11:27:27 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	1BhE/0PUSYC3Wk/o4sT/oyaA9HvNsFRdgWeGAuBUbTQ=; b=kZ8e9USPIOumbo9u
-	7hQVsH8x6iYzk5bZc6hgL6VEQ22U/VjEXuJ8vtWT+H7SocWf5Q1CIbrOzNDhqG1d
-	du3vn7Fh9+uE0BFzXLj4uX9fHMpbqyHiL6wvB38m5vsgoSZjasOvQXyUPE+LnFty
-	hmMTIRxLwIkB1KMiVflXZCy/5NBEjq4P74JRs2KgjFWPpxhEt5GeIGZ/DmLekcfw
-	4ol9g2WuaOpbyTEThuUDLS1/clhRbT3bILmrKFbb4HkyZVAJimEvUvZbUwdlEBm0
-	E2qXIUZ/a5ZXM02COsQ8maWhzOdNoFgywDkiS1fLx86kBvPKzjSLreVN0fZhlhrp
-	TATbxw==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyea959r-1
+	e8PEPwK5i37/HjnC2jxV90YajUGE4DL4faAsxwhyDCk=; b=ljo/cNlWt6nR04Gy
+	+kGNVrKZh3oWUcNyawUkgmwMDeyrmK2/sT3NkyazF2NgwxvWwPW4q5euOURnXEov
+	EPALggwB9Sbkld4t+MrKAIWxbpXaQpBXeFTqTBI6/9/rXFwlAYTsGp/8Ub+Lm/7u
+	PTaJ1uwzZG9E/B0MTntt8FZgneoJMm5oBAhxDTjK7MgzWmjriN9WNIoMtxbJON03
+	i+vNdzE7rkoPtxppcWEpm56wCAzomzxXV3at9DIof/OoPxZ/MXRmgiix+u6+WgfU
+	tFADxUuH2Om9A8OayXnXbpOb2z9x+TMvkYAdsI9gf9NkahuK7pSAqAuSHjQosUp0
+	HmBn3A==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfb967h-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 11:27:21 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94b075c37beso467579785a.1
-        for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 03:27:21 -0800 (PST)
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 11:27:27 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f26dd2165so592726985a.3
+        for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 03:27:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797593240; x=1798198040; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797593247; x=1798198047; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1BhE/0PUSYC3Wk/o4sT/oyaA9HvNsFRdgWeGAuBUbTQ=;
-        b=TMiPsIEg0ti+NsWlRbODdarLg6DK23D2pSESe+Y2NYT3lWO/KX+YsblgF+PXPxN7YJ
-         0U40+Ghuu1Ot29+a2HGCdjlQMaWHyJOu2jnuFZs41pEuviQLTQJpkY31f9Ez9GZUjuCw
-         HKB6lUCXhHO0qy3SOegBpYRcyVap8OuxVrYHAEWImOV+ZqScnTKxRePA0Sq/FGMZo2rK
-         2hocDzOu3p75exwBt26k/IfrD7VnTtix0+2mfjeXSg9UH4TtqPUqgW7plT54fi40xJa0
-         Dto3dm8kQ/GaSoZ1BwSEexrwhAVQjzp9T0hkHikbjLt/u4pZgHp3bPBpHQ6JA0NbPjJt
-         fU1g==
+        bh=e8PEPwK5i37/HjnC2jxV90YajUGE4DL4faAsxwhyDCk=;
+        b=h9AZoQHDEtN1FZ0CSZ0AdJKIMTybuj1NkLKclkjQEqFlqPzD+nx1YpeVsZ4/hswaTv
+         vitFsqKSUi6pqwwdskf7QaaLVld7rCNgQzTjd1+UxvvKQcJVLTMDPHrnuUah/vANjdwD
+         PvquxAaIn8lzBejosWyrAQgOppztoZpvEJDWH6RoI9LEVjTDxAqr7tdphjPxn8Ec2np9
+         0+umI6xIZ5G+SWJwXLQystVpp7+icrjd6glEMvUZ1kWQGyoZr1D2Y8wETnz2pqULhnTq
+         5hVQJvwH/UnjV0Gv0IEpEuqPf4nKi5n4WF2WLmwoYz5UPylqcputz/KJSU3Kphf2TWTP
+         SYpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797593240; x=1798198040;
+        d=1e100.net; s=20260707; t=1797593247; x=1798198047;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1BhE/0PUSYC3Wk/o4sT/oyaA9HvNsFRdgWeGAuBUbTQ=;
-        b=lPkiy5BJ4+8vWaSBS0UOTH5KqD5XyNlyAyzL44jww0L3RLoi10sXUNx+gJm47qH2rW
-         wbP/4NgBY480NjbobncXRBNlFBj6fLljIC3VQfAmButOypCrXbVF06tweIdxvaxWOG2X
-         V9oUbeXGS+43E8A+2D0j77afmKmvO+bgcHgrWNczRIGqQrBekYj6OMSHzdOLoe3XMW0N
-         1NeH19vG1YVxD/uy756RQ1kEn0rAti7+E226+MefQSsR/Di5G7NufvJAZWSS30nur5B0
-         UwQopPc2KO722fpA+shlUF81TFdZZajQTTTzw7SaPJ6VDLh67ZutXeTTSLEXFvj2wNjt
-         QNjg==
-X-Gm-Message-State: AB4q+uEHFbaMFsKS3eZ1WCiptWgeC5+2fNofB7kunqy3q+GHmU2Rp7o0
-	ZIdT/G5COtc9N7Tnb0pfHEl5SJDcHKfkqP6mXd/dpUoRKUHKBH1N2lgkgllkEQQ0kEajdr6GFtO
-	i2XR63mOq0tag2Lb8E7ea3kI+kyllnrK38nGqwzrrqhpPtgnRT8OtO0Zcr9t3wI4wSA==
-X-Gm-Gg: AZFdTZe/4uctQr0cwkL3VtiUGwvT2HNldybqU8tyZ0i+HtARUVX2QbAxPdr+PiE1VCV
-	pgRLmhIY+Hu9ytoth8BohWxE2SNMnoLOzQZuFgdeJ2UF4eFRy94KcKeOauPlYsctXA0vCkyPo56
-	y4BBP0mmvuBHNZ1k4TkwZsTkNNDcdBnA/9uThE7PvTS6MgEM5mWobk9FqflxjRYx5Ki1CuICNje
-	HRlG606MRBTqgrBS7zsGOV3a47xg73vTiCI+Wa2Y6SLODufFEcOWJ+3hfiR4CCfgzO0Z9R0mn5U
-	YvGMS6NiBggeXrPEyk4cEXcqpHMnXeKA2oj6U/Ou9gJRbTSrxmu4JNdIliU5Hcuzbqa6F08ITZ+
-	cnPdCvvPtIMstpGGARydFiZhzb5SbK5ZxTuG1UlTu1b/moulUwn9+fQtovHsQ2n4kh27sMCft2P
-	MfM6/22U0JFpoxsG1+PthtN3j+QNOsSBsY7LXh+GXNLzMpofUu4jrniZaW9yrt8xyAzbL06/Fm
-X-Received: by 2002:a05:620a:2993:b0:93e:f0b9:505a with SMTP id af79cd13be357-9504e68306amr360394885a.58.1797593239760;
-        Fri, 18 Dec 2026 03:27:19 -0800 (PST)
-X-Received: by 2002:a05:620a:2993:b0:93e:f0b9:505a with SMTP id af79cd13be357-9504e68306amr360388985a.58.1797593238949;
-        Fri, 18 Dec 2026 03:27:18 -0800 (PST)
+        bh=e8PEPwK5i37/HjnC2jxV90YajUGE4DL4faAsxwhyDCk=;
+        b=Yd9W13g3CGYITKkTQ2K2gbiTpsb/NTcKU5iLvjl8nUoGGE6qi6LEGbb9zMXtOKWvSv
+         KP1EIQ4nBpxpy5u1EaoUyJBVLAHJfCTNczdCANm5AgRiDlEMnjuH6BxPvCfZKCUJuZiU
+         0HKxn1pFfsHSUAPoJY3I3YFnnyPOaD7wGDXaSoSRfdRYPI3n8W0DmjQBgZR8HvDtk6Ch
+         HahCXUK8fkPw/TpkVoPwWTspJ9UhrIlIhh82Cg1JGWWzWcGJG/jfQgz5TJWsYmOtObCf
+         ppSc/aRCW3eclN9Fhm64tnDTYZYusrN2JckyUW7H3aOS4/nuUSfNZ5K1gWALSSUGDt/E
+         8Dgw==
+X-Gm-Message-State: AB4q+uGm0tAyhz4S7Jdo0s7UhTpTOghJFbw4fcnS6g9MQ4Z6siInFgEy
+	dOpDmbG9yQOBEevdru50z7MUuF2BsZwKDn7IitGIyoLtcbi4Xzv5QJnki5JDNP0Ap4DLPiSAqgg
+	WMiuMnxsqLe/SBOwAZpiMYIAaylsvSxt+5+M/tuF7kFgLDH5hTpwrgDJd9MTqoSoURA==
+X-Gm-Gg: AZFdTZfAP77SrYCzEXshDQJchzAsz+2NSS6DC2NTh3LLQrOA0OL2cjfn+YMR/qb87TT
+	I+JOd2ZP5zfrQD+EJbbt67UCgu/mhooeK3FDWnA9nopmbgKOBsCQF7Ruz/2ksJE1RdlyUNhoFRB
+	VfKpg0EiAWOBg4V2x9x5Uq4NV24tJ5Q9T0wkLw0v4jzKXap+ZbvTs38rUmUK9pBmHXEKdHJK6nK
+	8aocPkyPlOTc1vZ5bf0bODt1/AlcEX6tsX2UWhOAxIZv4wA+5yLoeuMXWXV5iL29sdnWf8kNcFZ
+	dHbxhYoclNd66sb53sKhzUFVScRx63nNsdXcCi0HxLcgSdVpxIrVkMQaZqDtXZ2rLYtlG4t0/x9
+	ODPOFef7SoD6q0qzzUnG9TFAH9ojlvl7Zx4Zq68QV+Gfvv2ZteXiCEZVwOWKLeuURota/jF+hj4
+	4EYtB60bY62GiUoGpWn28nAukWqieE45szXFwepq8d9XZ895AVmde7e7r5/rtgDaeMMNQhSLRL
+X-Received: by 2002:a05:620a:25cd:b0:93f:5519:5e87 with SMTP id af79cd13be357-94f0f706fc5mr957087285a.4.1797593246571;
+        Fri, 18 Dec 2026 03:27:26 -0800 (PST)
+X-Received: by 2002:a05:620a:25cd:b0:93f:5519:5e87 with SMTP id af79cd13be357-94f0f706fc5mr957055285a.4.1797593241715;
+        Fri, 18 Dec 2026 03:27:21 -0800 (PST)
 Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9de496873sm18542761fa.15.2026.12.18.03.27.17
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9de496873sm18542761fa.15.2026.12.18.03.27.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 03:27:17 -0800 (PST)
+        Fri, 18 Dec 2026 03:27:20 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 13:26:50 +0200
-Subject: [PATCH 09/11] DNM: media: iris: Replace enum-indexed clock and
- power domain tables with per-block structures
+Date: Fri, 18 Dec 2026 13:26:51 +0200
+Subject: [PATCH 10/11] DNM: media: iris: Add support to select core for
+ dual core platforms
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -117,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-iris-sc7180-v1-9-2600d5dd35b2@oss.qualcomm.com>
+Message-Id: <20261218-iris-sc7180-v1-10-2600d5dd35b2@oss.qualcomm.com>
 References: <20261218-iris-sc7180-v1-0-2600d5dd35b2@oss.qualcomm.com>
 In-Reply-To: <20261218-iris-sc7180-v1-0-2600d5dd35b2@oss.qualcomm.com>
 To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
@@ -131,1613 +132,454 @@ To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
 Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=55607;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=15936;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=6ynsFoBuaInWTToSFjE3InCgbxT0/WUdeB6FTSoBW+o=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJRiCBPc7DXn/tSC/bk67f/HKg7geTmOtD62ew
- PEEBPbIA++JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayUYggAKCRCLPIo+Aiko
- 1XKPCACYBsQBt7k+OOjE3o0ZWaB+CT2nuwbtD/SNsGgHVO0IIAUMpN2X0xPb+aB8y7Ifk1p+MhT
- wNGmeHMwkbNXmLL5bxPwWTEllWzDyThR/9ICxgXX8fFmv3XIuJ72KaDeq4zEub9kkAtpOdWoh+U
- v1h1lc5LACsLKjyTyCLc4Lz1+mCmAEgVYqaf4tcztBfPgo+KcPTzpwkaGWq5c2hC/nJMchxbBGA
- A2z6vfuaqhfGTwOCUGeWP15OLt4wNKScIr6B4pDxDTtFkxQOjBFySsNoLNCdbpif0rVAdQySzCq
- lBjqofNYhIArpUcsYWbvZ6IMo5cSjqbKZ9asb4BLjHgg77CM
+ bh=4m4hFOGTrNYhVqAE1iETUoEHuKlgWca7jWxQ0FaGNfs=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJRiDp1yqIT6pXF/Tzm0tXLiiYs4ou6XeHnMAc
+ yJLoqqZ8LiJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayUYgwAKCRCLPIo+Aiko
+ 1dUbCACN8Aca1W1IcHTMTO61qZaPZYV0ZsXkcOOUKImXGeTJlNbi0pVrCf6SVkfNtZYeHqMlyc0
+ G0HJsm6b70X1IxFL8exFH2aVJ0x8wzh1hBKw27MMML2aCq5pIfndshCRhsjlI2/LCGTCml3Z0xu
+ QZs0mG0UJL7p7PRl+REzjcVl6rKkKOJH/VUpTRp++YBJcA6RbWyN97Nllq8oQrq1c4u5HAbH8BR
+ wpdn5qy6qlw4YFOcIxYn7X2rt6SinvNztx3X5Bo87OaL34pD+pUuXkc+0oI2caEkasXpUQQdGhl
+ 9lBU3jZ6gqGnMg8MM950uT8ATsj/tRfp+gHCxvEGW16YVxx0
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0NSBTYWx0ZWRfX84GMbylsmqua
- 17sNIzWoc9uWLGG8RUCHgfmcY34YX9Q1OyU6p/n5QrpkmZNL+5bRGDyWxzB1un7jUP4+jomBQ1n
- f+wzVrtUz8Il+Y4WXTrcRkxM0UJfwWVJ/JWHSuk6W6OEyKXEHaUyobvTUvI+TzZgf/jwt1k+R+1
- 1Ird3g4B72+PrgYVGimAaQTeFpB/u6Sk9sv77ftqof/f/LH00ED5FGzZdibrdHRIzdkPOL8p558
- 1WfoNH1y792W0V7ddNzLfZiZH7eHRf/LgFkn3hik8MXX3pNiyUj4SuXCtV0OjsD3EVZ79yUGxw7
- U/lYvHN6b3e2DPVQaFxWf3YaSOhVSTxNO82L1gQkAqnbLkMjyie4CPKrlQmyfAZDUfG1pKBecu2
- SZgmR46gEaVpsZAJiErRiug89I/9Xhvxlac+kuFyE8hkcWxkXm0EYUW1AFKtWrbXL0rFPdNzJPa
- jtGa1flZMJAU9q8Rqyw==
-X-Authority-Analysis: v=2.4 cv=TrVzFzXh c=1 sm=1 tr=0 ts=6b251899 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-GUID: eVDS_n01_MYACpHVLapRHafllGF03pN0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0NSBTYWx0ZWRfX4P+lvO23utlk
+ Td6KTtJ2DJoIQfgbzG7nKtJg7lHetRWR2OOH4IwXdIoMNjfmy3uLLp2A7Vu7IDVD29m9dQ/z2ID
+ 8J2QAkV5RUVrcWP4S97ttxjusKAkgaE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0NSBTYWx0ZWRfX4tQcJd7ZgdSc
+ mkT2eDUa+LLF7nWYog1xEpOmzMxwSqOcKOtO3C8WP6TWJiUFX8UQ71CEkV0PhxvvYtbakSQ2yhI
+ YdA1WfKv6p5Tb1NX+xU3i4xTUIUlClKnVeJ1U4aGz/+CvgLgcnMxr04rn1p4Gqpsf4iJYzpIDi7
+ U+sDVbRIAzfjCPDPFhcoJE8hl7NGJuggUVEjVU993KwWY/LYDp8nLiNJVMhjJjxdep785AQwNoZ
+ QCbrNBxsQNdV/GoBetHSLAN2AbBjUyyjWLamVM5aIeN/r+FrQ0hBWsi1ZxnaZaOVtW8RhXv173/
+ RaO5b/b8/0xCgQqSREJiVH2UUYFdqw+UFDoAxdHsu8iKVeC2o3LGLHj9zZTcCisbt1nfiFLjLrQ
+ bqEDY0eEJDqRDeu3NaNWb+ZIM42r1ISv392k+/66jijgUnWjxGzkZEDAOZqMrlN7X2GlpXM7TAY
+ vbeJ7yNSoQX0R07Kzmg==
+X-Authority-Analysis: v=2.4 cv=GuHXaU1C c=1 sm=1 tr=0 ts=6b25189f cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
- a=oIk6xFbq3rvkVuN0WiwA:9 a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-ORIG-GUID: iJvAcqyMTqClxNv0N_0boyDrJn97QfAZ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0NSBTYWx0ZWRfXzDKfy7lnK7di
- 0LDreLn8nBBwlRO07KVZ7u1/+6LKBg7c/0T6NSL3hhcqipd7E3VViNUVbbE7P7b0UODIEPGLNfv
- 6ybOp6O2ax9WKOBHSY+HhWj3Gvac7cU=
-X-Proofpoint-GUID: iJvAcqyMTqClxNv0N_0boyDrJn97QfAZ
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
+ a=P1PJT_50v9v5A842JRcA:9 a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
+X-Proofpoint-ORIG-GUID: eVDS_n01_MYACpHVLapRHafllGF03pN0
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 spamscore=0 clxscore=1015 bulkscore=0
- lowpriorityscore=0 priorityscore=1501 impostorscore=0 phishscore=0
+ impostorscore=0 suspectscore=0 phishscore=0 spamscore=0 bulkscore=0
+ priorityscore=1501 clxscore=1015 lowpriorityscore=0 malwarescore=0
  adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612180045
 
 From: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
 
-As new platforms are added, the platform_clk_type and
-platform_pm_domain_type enums keep growing. Every new clock or
-power domain requires a new enum entry, and every enable/disable
-path has to loop through the clock table to find the right clock
-by enum value, adding overhead and boilerplate on each path.
-The enum index space is also shared across all hardware blocks.
-On the Glymur platform, the VPP0 index for VPU4x and the VCODEC1
-index clash, making it error-prone to extend support without
-breaking existing platforms.
-Replace the flat tables and enum-based lookups with
-iris_power_domain, which bundles a power domain device and its
-associated clocks together per hardware block. Platform data
-describes each block via iris_power_domain_data, and the enable
-and disable helpers operate directly on an iris_power_domain
-instance, removing the need for any index lookup at runtime.
+On platforms with two video codec cores, the firmware places every
+session on core 0 by default and leaves load balancing to the host.
+Without core selection, core 1 would stay idle.
 
-Reviewed-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+Choose a core for each new session based on the macroblocks per frame
+(MBPF) already on each core and the number of sessions on it, and pass
+the choice to the firmware at stream-on time using HFI_PROP_CORE_ID.
+The core is picked when the session is first accepted and is kept
+for the whole session, since the firmware does not act on a core
+change while the session is actively processing frames. The
+macroblocks per second (MBPS) load depends on the frame rate, which
+applications can change while the session is running, so it is not
+used for the initial choice. It is enforced on the chosen core when
+the rate changes.
+
+Both cores share one clock source, so the clock has to satisfy the
+more demanding of the two. Each core has its own session limit, so
+the total session limit scales with the number of cores.
+
 Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Reviewed-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
 Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-[db: ported without the prerequisite series, converted the AR50 code]
+[db: ported without the prerequisite series, dropped the VPU36 ops]
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/media/platform/qcom/iris/iris_core.h       |  23 +++-
- .../platform/qcom/iris/iris_platform_common.h      |  42 ++-----
- .../platform/qcom/iris/iris_platform_sc7280.h      |  28 ++++-
- .../platform/qcom/iris/iris_platform_sm8250.h      |  26 +++-
- .../platform/qcom/iris/iris_platform_sm8550.h      |  26 +++-
- .../platform/qcom/iris/iris_platform_sm8750.h      |  29 +++--
- .../media/platform/qcom/iris/iris_platform_vpu2.c  |  20 +--
- .../media/platform/qcom/iris/iris_platform_vpu3x.c |  32 ++---
- .../platform/qcom/iris/iris_platform_vpu_ar50.c    |  34 +++--
- .../platform/qcom/iris/iris_platform_vpu_ar50lt.c  |  37 ++++--
- .../platform/qcom/iris/iris_platform_x1p42100.h    |  27 +++-
- drivers/media/platform/qcom/iris/iris_probe.c      | 137 +++++++++++++++++++--
- drivers/media/platform/qcom/iris/iris_resources.c  |  73 ++++++-----
- drivers/media/platform/qcom/iris/iris_resources.h  |   8 +-
- drivers/media/platform/qcom/iris/iris_vpu3x.c      |  37 +-----
- drivers/media/platform/qcom/iris/iris_vpu4x.c      | 137 +++------------------
- drivers/media/platform/qcom/iris/iris_vpu_ar50.c   |  61 ++-------
- drivers/media/platform/qcom/iris/iris_vpu_ar50lt.c |  70 +----------
- drivers/media/platform/qcom/iris/iris_vpu_common.c |  98 ++-------------
- 19 files changed, 406 insertions(+), 539 deletions(-)
+ drivers/media/platform/qcom/iris/iris_common.c     | 10 ++++
+ drivers/media/platform/qcom/iris/iris_common.h     |  1 +
+ drivers/media/platform/qcom/iris/iris_core.h       |  5 ++
+ drivers/media/platform/qcom/iris/iris_hfi_common.h |  1 +
+ .../platform/qcom/iris/iris_hfi_gen2_command.c     | 19 +++++++
+ .../platform/qcom/iris/iris_hfi_gen2_defines.h     |  1 +
+ drivers/media/platform/qcom/iris/iris_instance.h   |  2 +
+ drivers/media/platform/qcom/iris/iris_power.c      | 20 ++++++--
+ drivers/media/platform/qcom/iris/iris_utils.c      | 58 +++++++++++++++-------
+ drivers/media/platform/qcom/iris/iris_utils.h      |  3 +-
+ drivers/media/platform/qcom/iris/iris_vb2.c        | 10 ++--
+ drivers/media/platform/qcom/iris/iris_vidc.c       |  6 ++-
+ drivers/media/platform/qcom/iris/iris_vpu_common.h |  2 +
+ 13 files changed, 111 insertions(+), 27 deletions(-)
 
-diff --git a/drivers/media/platform/qcom/iris/iris_core.h b/drivers/media/platform/qcom/iris/iris_core.h
-index 8549d287bc76..ed20cdf72ce7 100644
---- a/drivers/media/platform/qcom/iris/iris_core.h
-+++ b/drivers/media/platform/qcom/iris/iris_core.h
-@@ -17,6 +17,13 @@
- #include "iris_resources.h"
- #include "iris_state.h"
- 
-+struct iris_power_domain {
-+	struct device		**dev;
-+	unsigned int		pd_cnt;
-+	struct clk_bulk_data	*clocks;
-+	unsigned int		clk_cnt;
-+};
-+
- struct icc_info {
- 	const char		*name;
- 	u32			bw_min_kbps;
-@@ -51,10 +58,12 @@ struct qcom_ubwc_cfg_data;
-  * @iris_vb2_ops: iris vb2 ops
-  * @icc_tbl: table of iris interconnects
-  * @icc_count: count of iris interconnects
-- * @pmdomain_tbl: table of iris power domains
-+ * @ctrl: power domain and clocks for the controller
-+ * @vcodec: power domain and clocks for the vcodec
-+ * @vcodec_vpp0: power domain and clocks for the vcodec VPP0
-+ * @vcodec_vpp1: power domain and clocks for the vcodec VPP1
-+ * @apv: power domain and clocks for the APV hardware block
-  * @opp_pmdomain_tbl: table of opp power domains
-- * @clock_tbl: table of iris clocks
-- * @clk_count: count of iris clocks
-  * @resets: table of iris reset clocks
-  * @controller_resets: table of controller reset clocks
-  * @iris_platform_data: a structure for platform data
-@@ -101,10 +110,12 @@ struct iris_core {
- 	const struct vb2_ops			*iris_vb2_ops;
- 	struct icc_bulk_data			*icc_tbl;
- 	u32					icc_count;
--	struct dev_pm_domain_list		*pmdomain_tbl;
-+	struct iris_power_domain		*ctrl;
-+	struct iris_power_domain		*vcodec;
-+	struct iris_power_domain		*vcodec_vpp0;
-+	struct iris_power_domain		*vcodec_vpp1;
-+	struct iris_power_domain		*apv;
- 	struct dev_pm_domain_list		*opp_pmdomain_tbl;
--	struct clk_bulk_data			*clock_tbl;
--	u32					clk_count;
- 	struct reset_control_bulk_data		*resets;
- 	struct reset_control_bulk_data		*controller_resets;
- 	const struct iris_platform_data		*iris_platform_data;
-diff --git a/drivers/media/platform/qcom/iris/iris_platform_common.h b/drivers/media/platform/qcom/iris/iris_platform_common.h
-index 2c3f42db9ed3..4f04223f6625 100644
---- a/drivers/media/platform/qcom/iris/iris_platform_common.h
-+++ b/drivers/media/platform/qcom/iris/iris_platform_common.h
-@@ -74,27 +74,6 @@ extern const struct iris_platform_data sm8650_data;
- extern const struct iris_platform_data sm8750_data;
- extern const struct iris_platform_data x1p42100_data;
- 
--enum platform_clk_type {
--	IRIS_AXI_CLK, /* AXI0 in case of platforms with multiple AXI clocks */
--	IRIS_CTRL_CLK,
--	IRIS_AHB_CLK,
--	IRIS_HW_CLK,
--	IRIS_HW_AHB_CLK,
--	IRIS_AXI1_CLK,
--	IRIS_CTRL_FREERUN_CLK,
--	IRIS_HW_FREERUN_CLK,
--	IRIS_BSE_HW_CLK,
--	IRIS_VPP0_HW_CLK,
--	IRIS_VPP1_HW_CLK,
--	IRIS_APV_HW_CLK,
--	IRIS_THROTTLE_CLK,
--};
--
--struct platform_clk_data {
--	enum platform_clk_type clk_type;
--	const char *clk_name;
--};
--
- struct tz_cp_config {
- 	u32 cp_start;
- 	u32 cp_size;
-@@ -258,12 +237,11 @@ struct icc_vote_data {
- 	u32 fps;
- };
- 
--enum platform_pm_domain_type {
--	IRIS_CTRL_POWER_DOMAIN,
--	IRIS_HW_POWER_DOMAIN,
--	IRIS_VPP0_HW_POWER_DOMAIN,
--	IRIS_VPP1_HW_POWER_DOMAIN,
--	IRIS_APV_HW_POWER_DOMAIN,
-+struct iris_power_domain_data {
-+	const char * const *pd_names;
-+	unsigned int pd_cnt;
-+	const char * const *clk_names;
-+	unsigned int clk_cnt;
- };
- 
- struct iris_firmware_data {
-@@ -329,13 +307,14 @@ struct iris_platform_data {
- 	unsigned int icc_tbl_size;
- 	const struct bw_info *bw_tbl_dec;
- 	unsigned int bw_tbl_dec_size;
--	const char * const *pmdomain_tbl;
--	unsigned int pmdomain_tbl_size;
-+	const struct iris_power_domain_data *ctrl_data;
-+	const struct iris_power_domain_data *vcodec_data;
-+	const struct iris_power_domain_data *vcodec_vpp0_data;
-+	const struct iris_power_domain_data *vcodec_vpp1_data;
-+	const struct iris_power_domain_data *apv_data;
- 	const char * const *opp_pd_tbl;
- 	unsigned int opp_pd_tbl_size;
--	const struct platform_clk_data *clk_tbl;
- 	const char * const *opp_clk_tbl;
--	unsigned int clk_tbl_size;
- 	const char * const *clk_rst_tbl;
- 	unsigned int clk_rst_tbl_size;
- 	const char * const *controller_rst_tbl;
-@@ -353,6 +332,7 @@ struct iris_platform_data {
- 	u32 wd_intr_mask;
- 	u32 icc_ib_multiplier;
- 	u32 max_session_count;
-+	u32 num_cores;
- 	/* max number of macroblocks per frame supported */
- 	u32 max_core_mbpf;
- 	/* max number of macroblocks per second supported */
-diff --git a/drivers/media/platform/qcom/iris/iris_platform_sc7280.h b/drivers/media/platform/qcom/iris/iris_platform_sc7280.h
-index 0ec8f334df67..26a21f42e14f 100644
---- a/drivers/media/platform/qcom/iris/iris_platform_sc7280.h
-+++ b/drivers/media/platform/qcom/iris/iris_platform_sc7280.h
-@@ -15,12 +15,28 @@ static const struct bw_info sc7280_bw_table_dec[] = {
- 
- static const char * const sc7280_opp_pd_table[] = { "cx" };
- 
--static const struct platform_clk_data sc7280_clk_table[] = {
--	{IRIS_CTRL_CLK,    "core"         },
--	{IRIS_AXI_CLK,     "iface"        },
--	{IRIS_AHB_CLK,     "bus"          },
--	{IRIS_HW_CLK,      "vcodec_core"  },
--	{IRIS_HW_AHB_CLK,  "vcodec_bus"   },
-+static const struct iris_power_domain_data iris_ctrl_sc7280 = {
-+	.pd_names = (const char *[]) {
-+		"venus",
-+	},
-+	.pd_cnt = 1,
-+	.clk_names = (const char *[]) {
-+		"iface", "core", "bus",
-+	},
-+	.clk_cnt = 3,
-+};
-+
-+static const struct iris_power_domain_data iris_vcodec_sc7280[] = {
-+	{
-+		.pd_names = (const char *[]) {
-+			"vcodec0",
-+		},
-+		.pd_cnt = 1,
-+		.clk_names = (const char *[]) {
-+			"vcodec_core", "vcodec_bus",
-+		},
-+		.clk_cnt = 2,
-+	},
- };
- 
- static const char * const sc7280_opp_clk_table[] = {
-diff --git a/drivers/media/platform/qcom/iris/iris_platform_sm8250.h b/drivers/media/platform/qcom/iris/iris_platform_sm8250.h
-index 50306043eb8e..cdbd50ea787a 100644
---- a/drivers/media/platform/qcom/iris/iris_platform_sm8250.h
-+++ b/drivers/media/platform/qcom/iris/iris_platform_sm8250.h
-@@ -15,10 +15,28 @@ static const struct bw_info sm8250_bw_table_dec[] = {
- 
- static const char * const sm8250_opp_pd_table[] = { "mx", "mmcx" };
- 
--static const struct platform_clk_data sm8250_clk_table[] = {
--	{IRIS_AXI_CLK,  "iface"        },
--	{IRIS_CTRL_CLK, "core"         },
--	{IRIS_HW_CLK,   "vcodec0_core" },
-+static const struct iris_power_domain_data iris_ctrl_sm8250 = {
-+	.pd_names = (const char *[]) {
-+		"venus",
-+	},
-+	.pd_cnt = 1,
-+	.clk_names = (const char *[]) {
-+		"iface", "core",
-+	},
-+	.clk_cnt = 2,
-+};
-+
-+static const struct iris_power_domain_data iris_vcodec_sm8250[] = {
-+	{
-+		.pd_names = (const char *[]) {
-+			"vcodec0",
-+		},
-+		.pd_cnt = 1,
-+		.clk_names = (const char *[]) {
-+			"vcodec0_core",
-+		},
-+		.clk_cnt = 1,
-+	},
- };
- 
- static const char * const sm8250_opp_clk_table[] = {
-diff --git a/drivers/media/platform/qcom/iris/iris_platform_sm8550.h b/drivers/media/platform/qcom/iris/iris_platform_sm8550.h
-index 3c9dae995bb2..498dc0bd9fc5 100644
---- a/drivers/media/platform/qcom/iris/iris_platform_sm8550.h
-+++ b/drivers/media/platform/qcom/iris/iris_platform_sm8550.h
-@@ -8,10 +8,28 @@
- 
- static const char * const sm8550_clk_reset_table[] = { "bus" };
- 
--static const struct platform_clk_data sm8550_clk_table[] = {
--	{IRIS_AXI_CLK,  "iface"        },
--	{IRIS_CTRL_CLK, "core"         },
--	{IRIS_HW_CLK,   "vcodec0_core" },
-+static const struct iris_power_domain_data iris_ctrl_sm8550 = {
-+	.pd_names = (const char *[]) {
-+		"venus",
-+	},
-+	.pd_cnt = 1,
-+	.clk_names = (const char *[]) {
-+		"iface", "core",
-+	},
-+	.clk_cnt = 2,
-+};
-+
-+static const struct iris_power_domain_data iris_vcodec_sm8550[] = {
-+	{
-+		.pd_names = (const char *[]) {
-+			"vcodec0",
-+		},
-+		.pd_cnt = 1,
-+		.clk_names = (const char *[]) {
-+			"vcodec0_core",
-+		},
-+		.clk_cnt = 1,
-+	},
- };
- 
- static struct platform_inst_caps platform_inst_cap_sm8550 = {
-diff --git a/drivers/media/platform/qcom/iris/iris_platform_sm8750.h b/drivers/media/platform/qcom/iris/iris_platform_sm8750.h
-index 719056656a5b..2f99b7fe0241 100644
---- a/drivers/media/platform/qcom/iris/iris_platform_sm8750.h
-+++ b/drivers/media/platform/qcom/iris/iris_platform_sm8750.h
-@@ -10,13 +10,28 @@ static const char * const sm8750_clk_reset_table[] = {
- 	"bus0", "bus1", "core", "vcodec0_core"
- };
- 
--static const struct platform_clk_data sm8750_clk_table[] = {
--	{IRIS_AXI_CLK,		"iface"			},
--	{IRIS_CTRL_CLK,		"core"			},
--	{IRIS_HW_CLK,		"vcodec0_core"		},
--	{IRIS_AXI1_CLK,		"iface1"		},
--	{IRIS_CTRL_FREERUN_CLK,	"core_freerun"		},
--	{IRIS_HW_FREERUN_CLK,	"vcodec0_core_freerun"	},
-+static const struct iris_power_domain_data iris_ctrl_sm8750 = {
-+	.pd_names = (const char *[]) {
-+		"venus",
-+	},
-+	.pd_cnt = 1,
-+	.clk_names = (const char *[]) {
-+		"iface1", "core_freerun", "core",
-+	},
-+	.clk_cnt = 3,
-+};
-+
-+static const struct iris_power_domain_data iris_vcodec_sm8750[] = {
-+	{
-+		.pd_names = (const char *[]) {
-+			"vcodec0",
-+		},
-+		.pd_cnt = 1,
-+		.clk_names = (const char *[]) {
-+			"iface", "vcodec0_core_freerun", "vcodec0_core",
-+		},
-+		.clk_cnt = 3,
-+	},
- };
- 
- #endif
-diff --git a/drivers/media/platform/qcom/iris/iris_platform_vpu2.c b/drivers/media/platform/qcom/iris/iris_platform_vpu2.c
-index becbe3776544..cefb423834c2 100644
---- a/drivers/media/platform/qcom/iris/iris_platform_vpu2.c
-+++ b/drivers/media/platform/qcom/iris/iris_platform_vpu2.c
-@@ -68,8 +68,6 @@ static const struct icc_info iris_icc_info_vpu2[] = {
- 
- static const char * const iris_clk_reset_table_vpu2[] = { "bus", "core" };
- 
--static const char * const iris_pmdomain_table_vpu2[] = { "venus", "vcodec0" };
--
- static const struct tz_cp_config tz_cp_config_vpu2[] = {
- 	{
- 		.cp_start = 0,
-@@ -86,12 +84,10 @@ const struct iris_platform_data milos_data = {
- 	.icc_tbl_size = ARRAY_SIZE(iris_icc_info_milos),
- 	.bw_tbl_dec = sm8250_bw_table_dec,
- 	.bw_tbl_dec_size = ARRAY_SIZE(sm8250_bw_table_dec),
--	.pmdomain_tbl = iris_pmdomain_table_vpu2,
--	.pmdomain_tbl_size = ARRAY_SIZE(iris_pmdomain_table_vpu2),
-+	.ctrl_data = &iris_ctrl_sm8250,
-+	.vcodec_data = iris_vcodec_sm8250,
- 	.opp_pd_tbl = milos_opp_pd_table,
- 	.opp_pd_tbl_size = ARRAY_SIZE(milos_opp_pd_table),
--	.clk_tbl = sm8250_clk_table,
--	.clk_tbl_size = ARRAY_SIZE(sm8250_clk_table),
- 	.opp_clk_tbl = sm8250_opp_clk_table,
- 	.clk_rst_tbl = iris_clk_reset_table_vpu2,
- 	.clk_rst_tbl_size = ARRAY_SIZE(iris_clk_reset_table_vpu2),
-@@ -115,12 +111,10 @@ const struct iris_platform_data sc7280_data = {
- 	.icc_tbl_size = ARRAY_SIZE(iris_icc_info_vpu2),
- 	.bw_tbl_dec = sc7280_bw_table_dec,
- 	.bw_tbl_dec_size = ARRAY_SIZE(sc7280_bw_table_dec),
--	.pmdomain_tbl = iris_pmdomain_table_vpu2,
--	.pmdomain_tbl_size = ARRAY_SIZE(iris_pmdomain_table_vpu2),
-+	.ctrl_data = &iris_ctrl_sc7280,
-+	.vcodec_data = iris_vcodec_sc7280,
- 	.opp_pd_tbl = sc7280_opp_pd_table,
- 	.opp_pd_tbl_size = ARRAY_SIZE(sc7280_opp_pd_table),
--	.clk_tbl = sc7280_clk_table,
--	.clk_tbl_size = ARRAY_SIZE(sc7280_clk_table),
- 	.opp_clk_tbl = sc7280_opp_clk_table,
- 	/* Upper bound of DMA address range */
- 	.dma_mask = 0xe0000000 - 1,
-@@ -149,12 +143,10 @@ const struct iris_platform_data sm8250_data = {
- 	.clk_rst_tbl_size = ARRAY_SIZE(iris_clk_reset_table_vpu2),
- 	.bw_tbl_dec = sm8250_bw_table_dec,
- 	.bw_tbl_dec_size = ARRAY_SIZE(sm8250_bw_table_dec),
--	.pmdomain_tbl = iris_pmdomain_table_vpu2,
--	.pmdomain_tbl_size = ARRAY_SIZE(iris_pmdomain_table_vpu2),
-+	.ctrl_data = &iris_ctrl_sm8250,
-+	.vcodec_data = iris_vcodec_sm8250,
- 	.opp_pd_tbl = sm8250_opp_pd_table,
- 	.opp_pd_tbl_size = ARRAY_SIZE(sm8250_opp_pd_table),
--	.clk_tbl = sm8250_clk_table,
--	.clk_tbl_size = ARRAY_SIZE(sm8250_clk_table),
- 	.opp_clk_tbl = sm8250_opp_clk_table,
- 	/* Upper bound of DMA address range */
- 	.dma_mask = 0xe0000000 - 1,
-diff --git a/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c b/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c
-index e963cb116313..bcda31a5b8f5 100644
---- a/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c
-+++ b/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c
-@@ -69,8 +69,6 @@ static const struct bw_info iris_bw_table_dec_vpu3x[] = {
- 	{ ((1920 * 1080) / 256) * 30,  294000 },
- };
- 
--static const char * const iris_pmdomain_table_vpu3x[] = { "venus", "vcodec0" };
--
- static const char * const iris_opp_pd_table_vpu3x[] = { "mxc", "mmcx" };
- 
- static const char * const iris_opp_clk_table_vpu3x[] = {
-@@ -100,12 +98,10 @@ const struct iris_platform_data qcs8300_data = {
- 	.clk_rst_tbl_size = ARRAY_SIZE(sm8550_clk_reset_table),
- 	.bw_tbl_dec = iris_bw_table_dec_vpu3x,
- 	.bw_tbl_dec_size = ARRAY_SIZE(iris_bw_table_dec_vpu3x),
--	.pmdomain_tbl = iris_pmdomain_table_vpu3x,
--	.pmdomain_tbl_size = ARRAY_SIZE(iris_pmdomain_table_vpu3x),
-+	.ctrl_data = &iris_ctrl_sm8550,
-+	.vcodec_data = iris_vcodec_sm8550,
- 	.opp_pd_tbl = iris_opp_pd_table_vpu3x,
- 	.opp_pd_tbl_size = ARRAY_SIZE(iris_opp_pd_table_vpu3x),
--	.clk_tbl = sm8550_clk_table,
--	.clk_tbl_size = ARRAY_SIZE(sm8550_clk_table),
- 	.opp_clk_tbl = iris_opp_clk_table_vpu3x,
- 	/* Upper bound of DMA address range */
- 	.dma_mask = 0xe0000000 - 1,
-@@ -132,12 +128,10 @@ const struct iris_platform_data sm8550_data = {
- 	.clk_rst_tbl_size = ARRAY_SIZE(sm8550_clk_reset_table),
- 	.bw_tbl_dec = iris_bw_table_dec_vpu3x,
- 	.bw_tbl_dec_size = ARRAY_SIZE(iris_bw_table_dec_vpu3x),
--	.pmdomain_tbl = iris_pmdomain_table_vpu3x,
--	.pmdomain_tbl_size = ARRAY_SIZE(iris_pmdomain_table_vpu3x),
-+	.ctrl_data = &iris_ctrl_sm8550,
-+	.vcodec_data = iris_vcodec_sm8550,
- 	.opp_pd_tbl = iris_opp_pd_table_vpu3x,
- 	.opp_pd_tbl_size = ARRAY_SIZE(iris_opp_pd_table_vpu3x),
--	.clk_tbl = sm8550_clk_table,
--	.clk_tbl_size = ARRAY_SIZE(sm8550_clk_table),
- 	.opp_clk_tbl = iris_opp_clk_table_vpu3x,
- 	/* Upper bound of DMA address range */
- 	.dma_mask = 0xe0000000 - 1,
-@@ -172,12 +166,10 @@ const struct iris_platform_data sm8650_data = {
- 	.controller_rst_tbl_size = ARRAY_SIZE(sm8650_controller_reset_table),
- 	.bw_tbl_dec = iris_bw_table_dec_vpu3x,
- 	.bw_tbl_dec_size = ARRAY_SIZE(iris_bw_table_dec_vpu3x),
--	.pmdomain_tbl = iris_pmdomain_table_vpu3x,
--	.pmdomain_tbl_size = ARRAY_SIZE(iris_pmdomain_table_vpu3x),
-+	.ctrl_data = &iris_ctrl_sm8550,
-+	.vcodec_data = iris_vcodec_sm8550,
- 	.opp_pd_tbl = iris_opp_pd_table_vpu3x,
- 	.opp_pd_tbl_size = ARRAY_SIZE(iris_opp_pd_table_vpu3x),
--	.clk_tbl = sm8550_clk_table,
--	.clk_tbl_size = ARRAY_SIZE(sm8550_clk_table),
- 	.opp_clk_tbl = iris_opp_clk_table_vpu3x,
- 	/* Upper bound of DMA address range */
- 	.dma_mask = 0xe0000000 - 1,
-@@ -204,12 +196,10 @@ const struct iris_platform_data sm8750_data = {
- 	.clk_rst_tbl_size = ARRAY_SIZE(sm8750_clk_reset_table),
- 	.bw_tbl_dec = iris_bw_table_dec_vpu3x,
- 	.bw_tbl_dec_size = ARRAY_SIZE(iris_bw_table_dec_vpu3x),
--	.pmdomain_tbl = iris_pmdomain_table_vpu3x,
--	.pmdomain_tbl_size = ARRAY_SIZE(iris_pmdomain_table_vpu3x),
-+	.ctrl_data = &iris_ctrl_sm8750,
-+	.vcodec_data = iris_vcodec_sm8750,
- 	.opp_pd_tbl = iris_opp_pd_table_vpu3x,
- 	.opp_pd_tbl_size = ARRAY_SIZE(iris_opp_pd_table_vpu3x),
--	.clk_tbl = sm8750_clk_table,
--	.clk_tbl_size = ARRAY_SIZE(sm8750_clk_table),
- 	.opp_clk_tbl = iris_opp_clk_table_vpu3x,
- 	/* Upper bound of DMA address range */
- 	.dma_mask = 0xe0000000 - 1,
-@@ -242,12 +232,10 @@ const struct iris_platform_data x1p42100_data = {
- 	.clk_rst_tbl_size = ARRAY_SIZE(sm8550_clk_reset_table),
- 	.bw_tbl_dec = iris_bw_table_dec_vpu3x,
- 	.bw_tbl_dec_size = ARRAY_SIZE(iris_bw_table_dec_vpu3x),
--	.pmdomain_tbl = iris_pmdomain_table_vpu3x,
--	.pmdomain_tbl_size = ARRAY_SIZE(iris_pmdomain_table_vpu3x),
-+	.ctrl_data = &iris_ctrl_x1p42100,
-+	.vcodec_data = iris_vcodec_x1p42100,
- 	.opp_pd_tbl = iris_opp_pd_table_vpu3x,
- 	.opp_pd_tbl_size = ARRAY_SIZE(iris_opp_pd_table_vpu3x),
--	.clk_tbl = x1p42100_clk_table,
--	.clk_tbl_size = ARRAY_SIZE(x1p42100_clk_table),
- 	.opp_clk_tbl = x1p42100_opp_clk_table,
- 	/* Upper bound of DMA address range */
- 	.dma_mask = 0xe0000000 - 1,
-diff --git a/drivers/media/platform/qcom/iris/iris_platform_vpu_ar50.c b/drivers/media/platform/qcom/iris/iris_platform_vpu_ar50.c
-index 58deb4a8b32e..62af4efd67ca 100644
---- a/drivers/media/platform/qcom/iris/iris_platform_vpu_ar50.c
-+++ b/drivers/media/platform/qcom/iris/iris_platform_vpu_ar50.c
-@@ -25,14 +25,28 @@ static const u32 iris_fmts_ar50_dec[] = {
- 	V4L2_PIX_FMT_VP9,
- };
- 
--static const char * const iris_pmdomain_table_ar50[] = { "venus", "vcodec0" };
-+static const struct iris_power_domain_data iris_ctrl_ar50 = {
-+	.pd_names = (const char *[]) {
-+		"venus",
-+	},
-+	.pd_cnt = 1,
-+	.clk_names = (const char *[]) {
-+		"core", "iface", "bus",
-+	},
-+	.clk_cnt = 3,
-+};
- 
--static const struct platform_clk_data iris_clk_table_ar50[] = {
--	{IRIS_CTRL_CLK,   "core"         },
--	{IRIS_AHB_CLK,    "iface"        },
--	{IRIS_AXI_CLK,    "bus"          },
--	{IRIS_HW_CLK,     "vcodec0_core" },
--	{IRIS_HW_AHB_CLK, "vcodec0_bus"  },
-+static const struct iris_power_domain_data iris_vcodec_ar50[] = {
-+	{
-+		.pd_names = (const char *[]) {
-+			"vcodec0",
-+		},
-+		.pd_cnt = 1,
-+		.clk_names = (const char *[]) {
-+			"vcodec0_core", "vcodec0_bus",
-+		},
-+		.clk_cnt = 2,
-+	},
- };
- 
- static const char * const iris_opp_clk_table_ar50[] = {
-@@ -81,12 +95,10 @@ const struct iris_platform_data sc7180_data = {
- 	.icc_tbl_size = ARRAY_SIZE(sc7180_icc_table),
- 	.bw_tbl_dec = sc7180_bw_table_dec,
- 	.bw_tbl_dec_size = ARRAY_SIZE(sc7180_bw_table_dec),
--	.pmdomain_tbl = iris_pmdomain_table_ar50,
--	.pmdomain_tbl_size = ARRAY_SIZE(iris_pmdomain_table_ar50),
-+	.ctrl_data = &iris_ctrl_ar50,
-+	.vcodec_data = iris_vcodec_ar50,
- 	.opp_pd_tbl = sc7180_opp_pd_table,
- 	.opp_pd_tbl_size = ARRAY_SIZE(sc7180_opp_pd_table),
--	.clk_tbl = iris_clk_table_ar50,
--	.clk_tbl_size = ARRAY_SIZE(iris_clk_table_ar50),
- 	.opp_clk_tbl = iris_opp_clk_table_ar50,
- 	/* Upper bound of DMA address range */
- 	.dma_mask = 0xe0000000 - 1,
-diff --git a/drivers/media/platform/qcom/iris/iris_platform_vpu_ar50lt.c b/drivers/media/platform/qcom/iris/iris_platform_vpu_ar50lt.c
-index 43460b82ae77..b0d13a8b3d90 100644
---- a/drivers/media/platform/qcom/iris/iris_platform_vpu_ar50lt.c
-+++ b/drivers/media/platform/qcom/iris/iris_platform_vpu_ar50lt.c
-@@ -43,17 +43,30 @@ static const struct icc_info iris_icc_info_ar50lt[] = {
- 	{ "video-mem",  1000, 6500000  },
- };
- 
--static const char * const iris_pmdomain_table_ar50lt[] = { "venus", "vcodec0" };
--
- static const char * const iris_opp_pd_table_ar50lt[] = { "cx" };
- 
--static const struct platform_clk_data iris_clk_table_ar50lt[] = {
--	{IRIS_CTRL_CLK,    "core"         },
--	{IRIS_AXI_CLK,     "iface"        },
--	{IRIS_AHB_CLK,     "bus"          },
--	{IRIS_HW_CLK,      "vcodec0_core" },
--	{IRIS_HW_AHB_CLK,  "vcodec0_bus"  },
--	{IRIS_THROTTLE_CLK, "throttle"    },
-+static const struct iris_power_domain_data iris_ctrl_ar50lt = {
-+	.pd_names = (const char *[]) {
-+		"venus",
-+	},
-+	.pd_cnt = 1,
-+	.clk_names = (const char *[]) {
-+		"core", "iface", "bus",
-+	},
-+	.clk_cnt = 3,
-+};
-+
-+static const struct iris_power_domain_data iris_vcodec_ar50lt[] = {
-+	{
-+		.pd_names = (const char *[]) {
-+			"vcodec0",
-+		},
-+		.pd_cnt = 1,
-+		.clk_names = (const char *[]) {
-+			"vcodec0_core", "vcodec0_bus", "throttle",
-+		},
-+		.clk_cnt = 3,
-+	},
- };
- 
- static const char * const iris_opp_clk_table_ar50lt[] = {
-@@ -91,12 +104,10 @@ const struct iris_platform_data qcm2290_data = {
- 	.icc_tbl_size = ARRAY_SIZE(iris_icc_info_ar50lt),
- 	.bw_tbl_dec = iris_bw_table_dec_ar50lt,
- 	.bw_tbl_dec_size = ARRAY_SIZE(iris_bw_table_dec_ar50lt),
--	.pmdomain_tbl = iris_pmdomain_table_ar50lt,
--	.pmdomain_tbl_size = ARRAY_SIZE(iris_pmdomain_table_ar50lt),
-+	.ctrl_data = &iris_ctrl_ar50lt,
-+	.vcodec_data = iris_vcodec_ar50lt,
- 	.opp_pd_tbl = iris_opp_pd_table_ar50lt,
- 	.opp_pd_tbl_size = ARRAY_SIZE(iris_opp_pd_table_ar50lt),
--	.clk_tbl = iris_clk_table_ar50lt,
--	.clk_tbl_size = ARRAY_SIZE(iris_clk_table_ar50lt),
- 	.opp_clk_tbl = iris_opp_clk_table_ar50lt,
- 	/* Upper bound of DMA address range */
- 	.dma_mask = 0xe0000000 - 1,
-diff --git a/drivers/media/platform/qcom/iris/iris_platform_x1p42100.h b/drivers/media/platform/qcom/iris/iris_platform_x1p42100.h
-index d89acfbc1233..faea381f62ad 100644
---- a/drivers/media/platform/qcom/iris/iris_platform_x1p42100.h
-+++ b/drivers/media/platform/qcom/iris/iris_platform_x1p42100.h
-@@ -6,11 +6,28 @@
- #ifndef __IRIS_PLATFORM_X1P42100_H__
- #define __IRIS_PLATFORM_X1P42100_H__
- 
--static const struct platform_clk_data x1p42100_clk_table[] = {
--	{IRIS_AXI_CLK,		"iface"			},
--	{IRIS_CTRL_CLK,		"core"			},
--	{IRIS_HW_CLK,		"vcodec0_core"		},
--	{IRIS_BSE_HW_CLK,	"vcodec0_bse"		},
-+static const struct iris_power_domain_data iris_ctrl_x1p42100 = {
-+	.pd_names = (const char *[]) {
-+		"venus",
-+	},
-+	.pd_cnt = 1,
-+	.clk_names = (const char *[]) {
-+		"iface", "core",
-+	},
-+	.clk_cnt = 2,
-+};
-+
-+static const struct iris_power_domain_data iris_vcodec_x1p42100[] = {
-+	{
-+		.pd_names = (const char *[]) {
-+			"vcodec0",
-+		},
-+		.pd_cnt = 1,
-+		.clk_names = (const char *[]) {
-+			"vcodec0_core", "vcodec0_bse",
-+		},
-+		.clk_cnt = 2,
-+	},
- };
- 
- static const char *const x1p42100_opp_clk_table[] = {
-diff --git a/drivers/media/platform/qcom/iris/iris_probe.c b/drivers/media/platform/qcom/iris/iris_probe.c
-index e0c54590456e..8f6e4aea9534 100644
---- a/drivers/media/platform/qcom/iris/iris_probe.c
-+++ b/drivers/media/platform/qcom/iris/iris_probe.c
-@@ -40,15 +40,45 @@ static int iris_init_icc(struct iris_core *core)
- 	return devm_of_icc_bulk_get(core->dev, core->icc_count, core->icc_tbl);
+diff --git a/drivers/media/platform/qcom/iris/iris_common.c b/drivers/media/platform/qcom/iris/iris_common.c
+index 2ff15edeac28..13b122f08156 100644
+--- a/drivers/media/platform/qcom/iris/iris_common.c
++++ b/drivers/media/platform/qcom/iris/iris_common.c
+@@ -46,6 +46,16 @@ void iris_set_ts_metadata(struct iris_inst *inst, struct vb2_v4l2_buffer *vbuf)
+ 	inst->tss[inst->metadata_idx].ts_ns = vb->timestamp;
  }
  
--static int iris_init_power_domains(struct iris_core *core)
-+static int iris_init_power_domains_per_block(struct iris_core *core,
-+					     struct iris_power_domain *pd,
-+					     const struct iris_power_domain_data *pd_data)
- {
--	int ret;
-+	struct dev_pm_domain_attach_data iris_pd_data = {};
-+	struct dev_pm_domain_list *pmdomain_tbl;
-+	int ret, i;
- 
--	struct dev_pm_domain_attach_data iris_pd_data = {
--		.pd_names = core->iris_platform_data->pmdomain_tbl,
--		.num_pd_names = core->iris_platform_data->pmdomain_tbl_size,
--		.pd_flags = PD_FLAG_NO_DEV_LINK,
--	};
-+	if (!pd_data->pd_cnt)
-+		return -EINVAL;
-+
-+	iris_pd_data.pd_names = pd_data->pd_names;
-+	iris_pd_data.num_pd_names = pd_data->pd_cnt;
-+	iris_pd_data.pd_flags = PD_FLAG_NO_DEV_LINK;
-+
-+	ret = devm_pm_domain_attach_list(core->dev, &iris_pd_data, &pmdomain_tbl);
-+	if (ret <= 0)
-+		return ret ?: -EINVAL;
-+
-+	pd->pd_cnt = pmdomain_tbl->num_pds;
-+
-+	if (pd->pd_cnt != pd_data->pd_cnt)
-+		return -EINVAL;
-+
-+	pd->dev = devm_kzalloc(core->dev, pd->pd_cnt * sizeof(*pd->dev), GFP_KERNEL);
-+	if (!pd->dev)
-+		return -ENOMEM;
-+
-+	for (i = 0; i < pd->pd_cnt; i++)
-+		pd->dev[i] = pmdomain_tbl->pd_devs[i];
-+
-+	return 0;
-+}
-+
-+static int iris_init_power_domains(struct iris_core *core)
++int iris_set_core_id(struct iris_inst *inst)
 +{
-+	const struct iris_platform_data *plat = core->iris_platform_data;
-+	unsigned int num_cores = max(plat->num_cores, 1);
-+	int i, ret;
- 
- 	struct dev_pm_domain_attach_data iris_opp_pd_data = {
- 		.pd_names = core->iris_platform_data->opp_pd_tbl,
-@@ -61,10 +91,57 @@ static int iris_init_power_domains(struct iris_core *core)
- 		.config_clks = dev_pm_opp_config_clks_simple,
- 	};
- 
--	ret = devm_pm_domain_attach_list(core->dev, &iris_pd_data, &core->pmdomain_tbl);
--	if (ret < 0)
-+	core->ctrl = devm_kzalloc(core->dev, sizeof(*core->ctrl), GFP_KERNEL);
-+	if (!core->ctrl)
-+		return -ENOMEM;
++	const struct iris_hfi_session_ops *hfi_ops = inst->hfi_session_ops;
 +
-+	ret = iris_init_power_domains_per_block(core, core->ctrl, plat->ctrl_data);
-+	if (ret)
- 		return ret;
- 
-+	core->vcodec = devm_kzalloc(core->dev, num_cores * sizeof(*core->vcodec), GFP_KERNEL);
-+	if (!core->vcodec)
-+		return -ENOMEM;
-+
-+	for (i = 0; i < num_cores; i++) {
-+		ret = iris_init_power_domains_per_block(core, &core->vcodec[i],
-+							&plat->vcodec_data[i]);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	if (plat->vcodec_vpp0_data) {
-+		core->vcodec_vpp0 = devm_kzalloc(core->dev, sizeof(*core->vcodec_vpp0), GFP_KERNEL);
-+		if (!core->vcodec_vpp0)
-+			return -ENOMEM;
-+
-+		ret = iris_init_power_domains_per_block(core, core->vcodec_vpp0,
-+							plat->vcodec_vpp0_data);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	if (plat->vcodec_vpp1_data) {
-+		core->vcodec_vpp1 = devm_kzalloc(core->dev, sizeof(*core->vcodec_vpp1), GFP_KERNEL);
-+		if (!core->vcodec_vpp1)
-+			return -ENOMEM;
-+
-+		ret = iris_init_power_domains_per_block(core, core->vcodec_vpp1,
-+							plat->vcodec_vpp1_data);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	if (plat->apv_data) {
-+		core->apv = devm_kzalloc(core->dev, sizeof(*core->apv), GFP_KERNEL);
-+		if (!core->apv)
-+			return -ENOMEM;
-+
-+		ret = iris_init_power_domains_per_block(core, core->apv, plat->apv_data);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	ret =  devm_pm_domain_attach_list(core->dev, &iris_opp_pd_data, &core->opp_pmdomain_tbl);
- 	/* backwards compatibility for incomplete ABI SM8250 */
- 	if (ret == -ENODEV &&
-@@ -83,17 +160,51 @@ static int iris_init_power_domains(struct iris_core *core)
- 	return devm_pm_opp_of_add_table(core->dev);
- }
- 
-+static int iris_init_clocks_per_block(struct iris_core *core, struct iris_power_domain *pd,
-+				      const struct iris_power_domain_data *pd_data)
-+{
-+	unsigned int i;
-+
-+	if (!pd_data)
++	if (!inst->core_id || !hfi_ops->session_set_core_id)
 +		return 0;
 +
-+	pd->clk_cnt = pd_data->clk_cnt;
-+	pd->clocks = devm_kcalloc(core->dev, pd->clk_cnt, sizeof(*pd->clocks), GFP_KERNEL);
-+	if (!pd->clocks)
-+		return -ENOMEM;
-+
-+	for (i = 0; i < pd->clk_cnt; i++)
-+		pd->clocks[i].id = pd_data->clk_names[i];
-+
-+	return devm_clk_bulk_get(core->dev, pd->clk_cnt, pd->clocks);
++	return hfi_ops->session_set_core_id(inst, inst->core_id);
 +}
 +
- static int iris_init_clocks(struct iris_core *core)
+ int iris_process_streamon_input(struct iris_inst *inst)
  {
-+	const struct iris_platform_data *plat = core->iris_platform_data;
-+	unsigned int num_cores = max(plat->num_cores, 1);
-+	unsigned int i;
- 	int ret;
+ 	const struct iris_hfi_session_ops *hfi_ops = inst->hfi_session_ops;
+diff --git a/drivers/media/platform/qcom/iris/iris_common.h b/drivers/media/platform/qcom/iris/iris_common.h
+index b2a27b781c9a..34e32c60f768 100644
+--- a/drivers/media/platform/qcom/iris/iris_common.h
++++ b/drivers/media/platform/qcom/iris/iris_common.h
+@@ -11,6 +11,7 @@ struct iris_buffer;
  
--	ret = devm_clk_bulk_get_all(core->dev, &core->clock_tbl);
--	if (ret < 0)
-+	ret = iris_init_clocks_per_block(core, core->ctrl, plat->ctrl_data);
-+	if (ret)
- 		return ret;
+ int iris_vb2_buffer_to_driver(struct vb2_buffer *vb2, struct iris_buffer *buf);
+ void iris_set_ts_metadata(struct iris_inst *inst, struct vb2_v4l2_buffer *vbuf);
++int iris_set_core_id(struct iris_inst *inst);
+ int iris_process_streamon_input(struct iris_inst *inst);
+ int iris_process_streamon_output(struct iris_inst *inst);
+ int iris_session_streamoff(struct iris_inst *inst, u32 plane);
+diff --git a/drivers/media/platform/qcom/iris/iris_core.h b/drivers/media/platform/qcom/iris/iris_core.h
+index ed20cdf72ce7..7aa40361b8b6 100644
+--- a/drivers/media/platform/qcom/iris/iris_core.h
++++ b/drivers/media/platform/qcom/iris/iris_core.h
+@@ -41,6 +41,11 @@ enum domain_type {
+ 	DECODER	= BIT(1),
+ };
  
--	core->clk_count = ret;
-+	for (i = 0; i < num_cores; i++) {
-+		ret = iris_init_clocks_per_block(core, &core->vcodec[i], &plat->vcodec_data[i]);
-+		if (ret)
-+			return ret;
-+	}
- 
--	return 0;
-+	ret = iris_init_clocks_per_block(core, core->vcodec_vpp0, plat->vcodec_vpp0_data);
-+	if (ret)
-+		return ret;
++enum iris_vcodec_core_id {
++	IRIS_VCODEC0 = 1,
++	IRIS_VCODEC1,
++};
 +
-+	ret = iris_init_clocks_per_block(core, core->vcodec_vpp1, plat->vcodec_vpp1_data);
-+	if (ret)
-+		return ret;
-+
-+	return iris_init_clocks_per_block(core, core->apv, plat->apv_data);
+ struct qcom_ubwc_cfg_data;
+ 
+ /**
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_common.h b/drivers/media/platform/qcom/iris/iris_hfi_common.h
+index 71cd5edeaeed..f5b33698ae7a 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_common.h
++++ b/drivers/media/platform/qcom/iris/iris_hfi_common.h
+@@ -133,6 +133,7 @@ struct iris_hfi_session_ops {
+ 	int (*session_drain)(struct iris_inst *inst, u32 plane);
+ 	int (*session_resume_drain)(struct iris_inst *inst, u32 plane);
+ 	int (*session_close)(struct iris_inst *inst);
++	int (*session_set_core_id)(struct iris_inst *inst, u32 core_id);
+ };
+ 
+ struct hfi_subscription_params {
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c b/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
+index a43a9d7687ad..a35e866481e4 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
++++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
+@@ -1360,6 +1360,24 @@ static int iris_hfi_gen2_session_release_buffer(struct iris_inst *inst, struct i
+ 					inst_hfi_gen2->packet->size);
  }
  
- static int iris_init_reset_table(struct iris_core *core,
-diff --git a/drivers/media/platform/qcom/iris/iris_resources.c b/drivers/media/platform/qcom/iris/iris_resources.c
-index 752b1e81b110..b76834e9a9d5 100644
---- a/drivers/media/platform/qcom/iris/iris_resources.c
-+++ b/drivers/media/platform/qcom/iris/iris_resources.c
-@@ -9,7 +9,6 @@
- #include <linux/pm_domain.h>
- #include <linux/pm_opp.h>
- #include <linux/pm_runtime.h>
--#include <linux/reset.h>
++static int iris_hfi_gen2_set_core_id(struct iris_inst *inst, u32 core_id)
++{
++	struct iris_inst_hfi_gen2 *inst_hfi_gen2 = to_iris_inst_hfi_gen2(inst);
++	u32 payload = core_id;
++
++	iris_hfi_gen2_packet_session_command(inst,
++					     HFI_PROP_CORE_ID,
++					     HFI_HOST_FLAGS_NONE,
++					     HFI_PORT_NONE,
++					     inst->session_id,
++					     HFI_PAYLOAD_U32,
++					     &payload,
++					     sizeof(u32));
++
++	return iris_hfi_queue_cmd_write(inst->core, inst_hfi_gen2->packet,
++					inst_hfi_gen2->packet->size);
++}
++
+ static const struct iris_hfi_session_ops iris_hfi_gen2_session_ops = {
+ 	.session_open = iris_hfi_gen2_session_open,
+ 	.session_set_config_params = iris_hfi_gen2_session_set_config_params,
+@@ -1373,6 +1391,7 @@ static const struct iris_hfi_session_ops iris_hfi_gen2_session_ops = {
+ 	.session_drain = iris_hfi_gen2_session_drain,
+ 	.session_resume_drain = iris_hfi_gen2_session_resume_drain,
+ 	.session_close = iris_hfi_gen2_session_close,
++	.session_set_core_id = iris_hfi_gen2_set_core_id,
+ };
  
- #include "iris_core.h"
- #include "iris_resources.h"
-@@ -72,56 +71,54 @@ int iris_opp_set_rate(struct device *dev, unsigned long freq)
- 	return dev_pm_opp_set_opp(dev, opp);
+ static struct iris_inst *iris_hfi_gen2_get_instance(void)
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2_defines.h b/drivers/media/platform/qcom/iris/iris_hfi_gen2_defines.h
+index 2b8b057d35a9..96650297e725 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_gen2_defines.h
++++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2_defines.h
+@@ -56,6 +56,7 @@
+ #define HFI_PROP_BUFFER_HOST_MAX_COUNT		0x03000123
+ #define HFI_PROP_BUFFER_FW_MIN_OUTPUT_COUNT	0x03000124
+ #define HFI_PROP_PIC_ORDER_CNT_TYPE		0x03000128
++#define HFI_PROP_CORE_ID			0x030001a9
+ 
+ enum hfi_rate_control {
+ 	HFI_RC_VBR_CFR		= 0x00000000,
+diff --git a/drivers/media/platform/qcom/iris/iris_instance.h b/drivers/media/platform/qcom/iris/iris_instance.h
+index 771269e705d9..d851ab61df6f 100644
+--- a/drivers/media/platform/qcom/iris/iris_instance.h
++++ b/drivers/media/platform/qcom/iris/iris_instance.h
+@@ -25,6 +25,7 @@ struct iris_hfi_session_ops;
+  * @list: used for attach an instance to the core
+  * @kref: reference count, keeps the instance alive while the IRQ thread uses it
+  * @core: pointer to core structure
++ * @core_id: specifies the hardware core on which the session runs
+  * @session_id: id of current video session
+  * @hfi_session_ops: iris HFI session ops
+  * @ctx_q_lock: lock to serialize queues related ioctls
+@@ -73,6 +74,7 @@ struct iris_inst {
+ 	struct list_head		list;
+ 	struct kref			kref;
+ 	struct iris_core		*core;
++	u32				core_id;
+ 	u32				session_id;
+ 	const struct iris_hfi_session_ops	*hfi_session_ops;
+ 	struct mutex			ctx_q_lock;/* lock to serialize queues related ioctls */
+diff --git a/drivers/media/platform/qcom/iris/iris_power.c b/drivers/media/platform/qcom/iris/iris_power.c
+index 91aa21d4070e..a875647b3162 100644
+--- a/drivers/media/platform/qcom/iris/iris_power.c
++++ b/drivers/media/platform/qcom/iris/iris_power.c
+@@ -75,14 +75,12 @@ static int iris_vote_interconnects(struct iris_inst *inst)
+ 	return iris_set_interconnects(inst);
  }
  
--int iris_enable_power_domains(struct iris_core *core, struct device *pd_dev)
-+int iris_enable_power_domain_and_clocks(struct iris_core *core, struct iris_power_domain *pd)
+-static int iris_set_clocks(struct iris_inst *inst)
++static u64 iris_get_required_freq(struct iris_inst *inst)
  {
--	return pm_runtime_resume_and_get(pd_dev);
--}
--
--int iris_disable_power_domains(struct iris_core *core, struct device *pd_dev)
--{
--	return pm_runtime_put_sync(pd_dev);
--}
-+	int ret, i;
+ 	struct iris_core *core = inst->core;
+ 	struct iris_inst *instance;
+ 	u64 freq = 0;
+-	int ret;
  
--static struct clk *iris_get_clk_by_type(struct iris_core *core, enum platform_clk_type clk_type)
--{
--	const struct platform_clk_data *clk_tbl;
--	u32 clk_cnt, i, j;
--
--	clk_tbl = core->iris_platform_data->clk_tbl;
--	clk_cnt = core->iris_platform_data->clk_tbl_size;
--
--	for (i = 0; i < clk_cnt; i++) {
--		if (clk_tbl[i].clk_type == clk_type) {
--			for (j = 0; core->clock_tbl && j < core->clk_count; j++) {
--				if (!strcmp(core->clock_tbl[j].id, clk_tbl[i].clk_name))
--					return core->clock_tbl[j].clk;
--			}
--		}
-+	for (i = 0; i < pd->pd_cnt; i++) {
-+		ret = pm_runtime_resume_and_get(pd->dev[i]);
-+		if (ret < 0)
-+			goto error;
+-	mutex_lock(&core->lock);
+ 	list_for_each_entry(instance, &core->instances, list) {
+ 		if (!instance->max_input_data_size)
+ 			continue;
+@@ -90,6 +88,22 @@ static int iris_set_clocks(struct iris_inst *inst)
+ 		freq += instance->power.min_freq;
  	}
  
--	return NULL;
-+	ret = clk_bulk_prepare_enable(pd->clk_cnt, pd->clocks);
++	return freq;
++}
++
++static int iris_set_clocks(struct iris_inst *inst)
++{
++	const struct vpu_ops *vpu_ops = inst->core->iris_platform_data->vpu_ops;
++	struct iris_core *core = inst->core;
++	u64 freq;
++	int ret;
++
++	mutex_lock(&core->lock);
++	if (vpu_ops->get_required_freq)
++		freq = vpu_ops->get_required_freq(inst);
++	else
++		freq = iris_get_required_freq(inst);
++
+ 	core->power.clk_freq = freq;
+ 	ret = iris_opp_set_rate(core->dev, freq);
+ 	mutex_unlock(&core->lock);
+diff --git a/drivers/media/platform/qcom/iris/iris_utils.c b/drivers/media/platform/qcom/iris/iris_utils.c
+index 1096cc4b01c3..7299330965da 100644
+--- a/drivers/media/platform/qcom/iris/iris_utils.c
++++ b/drivers/media/platform/qcom/iris/iris_utils.c
+@@ -7,6 +7,7 @@
+ #include <media/v4l2-mem2mem.h>
+ 
+ #include "iris_instance.h"
++#include "iris_vpu_common.h"
+ #include "iris_utils.h"
+ 
+ bool iris_res_is_less_than(u32 width, u32 height,
+@@ -23,7 +24,7 @@ bool iris_res_is_less_than(u32 width, u32 height,
+ 	return false;
+ }
+ 
+-int iris_get_mbpf(struct iris_inst *inst)
++u32 iris_get_mbpf(struct iris_inst *inst)
+ {
+ 	struct v4l2_format *inp_f = inst->fmt_src;
+ 	u32 height = max(inp_f->fmt.pix_mp.height, inst->crop.height);
+@@ -32,6 +33,13 @@ int iris_get_mbpf(struct iris_inst *inst)
+ 	return NUM_MBS_PER_FRAME(height, width);
+ }
+ 
++u32 iris_get_mbps(struct iris_inst *inst)
++{
++	u32 fps = max(inst->frame_rate, inst->operating_rate);
++
++	return iris_get_mbpf(inst) * fps;
++}
++
+ bool iris_split_mode_enabled(struct iris_inst *inst)
+ {
+ 	return inst->fmt_dst->fmt.pix_mp.pixelformat == V4L2_PIX_FMT_NV12 ||
+@@ -107,40 +115,52 @@ struct iris_inst *iris_get_instance(struct iris_core *core, u32 session_id)
+ 	return NULL;
+ }
+ 
+-int iris_check_core_mbpf(struct iris_inst *inst)
++static int iris_check_core_load(struct iris_inst *inst, bool mbpf)
+ {
+-	struct iris_core *core = inst->core;
++	const struct iris_platform_data *platform_data = inst->core->iris_platform_data;
++	u32 max_load = mbpf ? platform_data->max_core_mbpf : platform_data->max_core_mbps;
+ 	struct iris_inst *instance;
+-	u32 total_mbpf = 0;
++	u32 total_load = 0;
+ 
+-	mutex_lock(&core->lock);
+-	list_for_each_entry(instance, &core->instances, list)
+-		total_mbpf += iris_get_mbpf(instance);
+-	mutex_unlock(&core->lock);
++	list_for_each_entry(instance, &inst->core->instances, list)
++		total_load += mbpf ? iris_get_mbpf(instance) : iris_get_mbps(instance);
+ 
+-	if (total_mbpf > core->iris_platform_data->max_core_mbpf)
++	if (total_load > max_load)
+ 		return -ENOMEM;
+ 
+ 	return 0;
+ }
+ 
+-int iris_check_core_mbps(struct iris_inst *inst)
++int iris_check_core_mbpf(struct iris_inst *inst)
+ {
++	const struct vpu_ops *vpu_ops = inst->core->iris_platform_data->vpu_ops;
+ 	struct iris_core *core = inst->core;
+-	struct iris_inst *instance;
+-	u32 total_mbps = 0, fps = 0;
++	int ret;
+ 
+ 	mutex_lock(&core->lock);
+-	list_for_each_entry(instance, &core->instances, list) {
+-		fps = max(instance->frame_rate, instance->operating_rate);
+-		total_mbps += iris_get_mbpf(instance) * fps;
+-	}
++	if (vpu_ops->check_core_load)
++		ret = vpu_ops->check_core_load(inst, true);
++	else
++		ret = iris_check_core_load(inst, true);
+ 	mutex_unlock(&core->lock);
+ 
+-	if (total_mbps > core->iris_platform_data->max_core_mbps)
+-		return -ENOMEM;
++	return ret;
++}
+ 
+-	return 0;
++int iris_check_core_mbps(struct iris_inst *inst)
++{
++	const struct vpu_ops *vpu_ops = inst->core->iris_platform_data->vpu_ops;
++	struct iris_core *core = inst->core;
++	int ret;
++
++	mutex_lock(&core->lock);
++	if (vpu_ops->check_core_load)
++		ret = vpu_ops->check_core_load(inst, false);
++	else
++		ret = iris_check_core_load(inst, false);
++	mutex_unlock(&core->lock);
++
++	return ret;
+ }
+ 
+ bool is_rotation_90_or_270(struct iris_inst *inst)
+diff --git a/drivers/media/platform/qcom/iris/iris_utils.h b/drivers/media/platform/qcom/iris/iris_utils.h
+index be23acc0e848..98a898de465a 100644
+--- a/drivers/media/platform/qcom/iris/iris_utils.h
++++ b/drivers/media/platform/qcom/iris/iris_utils.h
+@@ -43,7 +43,8 @@ static inline enum iris_buffer_type iris_v4l2_type_to_driver(u32 type)
+ 
+ bool iris_res_is_less_than(u32 width, u32 height,
+ 			   u32 ref_width, u32 ref_height);
+-int iris_get_mbpf(struct iris_inst *inst);
++u32 iris_get_mbpf(struct iris_inst *inst);
++u32 iris_get_mbps(struct iris_inst *inst);
+ bool iris_split_mode_enabled(struct iris_inst *inst);
+ bool iris_fmt_is_8bit(u32 pixelformat);
+ bool iris_fmt_is_10bit(u32 pixelformat);
+diff --git a/drivers/media/platform/qcom/iris/iris_vb2.c b/drivers/media/platform/qcom/iris/iris_vb2.c
+index 8faf709c26c1..5a4d0137e75f 100644
+--- a/drivers/media/platform/qcom/iris/iris_vb2.c
++++ b/drivers/media/platform/qcom/iris/iris_vb2.c
+@@ -70,15 +70,15 @@ static int iris_check_session_supported(struct iris_inst *inst)
+ 		goto exit;
+ 	}
+ 
+-	ret = iris_check_core_mbpf(inst);
++	ret = iris_check_inst_mbpf(inst);
+ 	if (ret)
+ 		goto exit;
+ 
+-	ret = iris_check_inst_mbpf(inst);
++	ret = iris_check_resolution_supported(inst);
+ 	if (ret)
+ 		goto exit;
+ 
+-	ret = iris_check_resolution_supported(inst);
++	ret = iris_check_core_mbpf(inst);
+ 	if (ret)
+ 		goto exit;
+ 
+@@ -180,6 +180,10 @@ int iris_vb2_start_streaming(struct vb2_queue *q, unsigned int count)
+ 	if (ret)
+ 		goto error;
+ 
++	ret = iris_set_core_id(inst);
 +	if (ret)
 +		goto error;
 +
-+	return 0;
+ 	if (V4L2_TYPE_IS_OUTPUT(q->type)) {
+ 		if (inst->domain == DECODER)
+ 			ret = iris_vdec_streamon_input(inst);
+diff --git a/drivers/media/platform/qcom/iris/iris_vidc.c b/drivers/media/platform/qcom/iris/iris_vidc.c
+index 0101983c4505..5acb5120efbc 100644
+--- a/drivers/media/platform/qcom/iris/iris_vidc.c
++++ b/drivers/media/platform/qcom/iris/iris_vidc.c
+@@ -58,16 +58,20 @@ void iris_inst_put(struct iris_inst *inst)
+ 
+ static void iris_add_session(struct iris_inst *inst)
+ {
++	const struct iris_platform_data *plat = inst->core->iris_platform_data;
++	u32 max_session_count = plat->max_session_count;
+ 	struct iris_core *core = inst->core;
+ 	struct iris_inst *iter;
+ 	u32 count = 0;
+ 
++	max_session_count *= max(plat->num_cores, 1);
 +
-+error:
-+	while (--i >= 0)
-+		pm_runtime_put_sync(pd->dev[i]);
-+
-+	return ret;
- }
- 
--int iris_prepare_enable_clock(struct iris_core *core, enum platform_clk_type clk_type)
-+void iris_disable_power_domain_and_clocks(struct iris_core *core, struct iris_power_domain *pd)
- {
--	struct clk *clock;
-+	int i;
- 
--	clock = iris_get_clk_by_type(core, clk_type);
--	if (!clock)
--		return -ENOENT;
-+	clk_bulk_disable_unprepare(pd->clk_cnt, pd->clocks);
- 
--	return clk_prepare_enable(clock);
-+	for (i = 0; i < pd->pd_cnt; i++)
-+		pm_runtime_put_sync(pd->dev[i]);
- }
- 
--int iris_disable_unprepare_clock(struct iris_core *core, enum platform_clk_type clk_type)
-+int iris_genpd_set_hwmode(struct iris_power_domain *pd, bool mode)
- {
--	struct clk *clock;
--
--	clock = iris_get_clk_by_type(core, clk_type);
--	if (!clock)
--		return -EINVAL;
-+	int i, ret;
- 
--	clk_disable_unprepare(clock);
-+	for (i = 0; i < pd->pd_cnt; i++) {
-+		ret = dev_pm_genpd_set_hwmode(pd->dev[i], mode);
-+		if (ret)
-+			goto error;
-+	}
- 
- 	return 0;
-+
-+error:
-+	while (--i >= 0)
-+		dev_pm_genpd_set_hwmode(pd->dev[i], !mode);
-+
-+	return ret;
- }
-diff --git a/drivers/media/platform/qcom/iris/iris_resources.h b/drivers/media/platform/qcom/iris/iris_resources.h
-index 6bfbd2dc6db0..ec6ea408cb96 100644
---- a/drivers/media/platform/qcom/iris/iris_resources.h
-+++ b/drivers/media/platform/qcom/iris/iris_resources.h
-@@ -7,13 +7,13 @@
- #define __IRIS_RESOURCES_H__
- 
- struct iris_core;
-+struct iris_power_domain;
- 
- int iris_opp_set_rate(struct device *dev, unsigned long freq);
--int iris_enable_power_domains(struct iris_core *core, struct device *pd_dev);
--int iris_disable_power_domains(struct iris_core *core, struct device *pd_dev);
- int iris_unset_icc_bw(struct iris_core *core);
- int iris_set_icc_bw(struct iris_core *core, unsigned long icc_bw);
--int iris_disable_unprepare_clock(struct iris_core *core, enum platform_clk_type clk_type);
--int iris_prepare_enable_clock(struct iris_core *core, enum platform_clk_type clk_type);
-+int iris_enable_power_domain_and_clocks(struct iris_core *core, struct iris_power_domain *pd);
-+void iris_disable_power_domain_and_clocks(struct iris_core *core, struct iris_power_domain *pd);
-+int iris_genpd_set_hwmode(struct iris_power_domain *pd, bool mode);
- 
- #endif
-diff --git a/drivers/media/platform/qcom/iris/iris_vpu3x.c b/drivers/media/platform/qcom/iris/iris_vpu3x.c
-index c3b760730c98..e1822b0ba4ba 100644
---- a/drivers/media/platform/qcom/iris/iris_vpu3x.c
-+++ b/drivers/media/platform/qcom/iris/iris_vpu3x.c
-@@ -205,53 +205,20 @@ static int iris_vpu33_power_off_controller(struct iris_core *core)
- 	val &= ~NOC_HALT;
- 	writel(val, core->reg_base + AON_WRAPPER_MVP_NOC_CORE_CLK_CONTROL);
- 
--	iris_disable_unprepare_clock(core, IRIS_CTRL_CLK);
--
- disable_power:
--	iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_CTRL_POWER_DOMAIN]);
--	iris_disable_unprepare_clock(core, IRIS_AXI_CLK);
-+	iris_disable_power_domain_and_clocks(core, core->ctrl);
- 
- 	return 0;
- }
- 
- static int iris_vpu35_power_on_hw(struct iris_core *core)
- {
--	int ret;
--
--	ret = iris_enable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN]);
--	if (ret)
--		return ret;
--
--	ret = iris_prepare_enable_clock(core, IRIS_AXI_CLK);
--	if (ret)
--		goto err_disable_power;
--
--	ret = iris_prepare_enable_clock(core, IRIS_HW_FREERUN_CLK);
--	if (ret)
--		goto err_disable_axi_clk;
--
--	ret = iris_prepare_enable_clock(core, IRIS_HW_CLK);
--	if (ret)
--		goto err_disable_hw_free_clk;
--
--	return 0;
--
--err_disable_hw_free_clk:
--	iris_disable_unprepare_clock(core, IRIS_HW_FREERUN_CLK);
--err_disable_axi_clk:
--	iris_disable_unprepare_clock(core, IRIS_AXI_CLK);
--err_disable_power:
--	iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN]);
--
--	return ret;
-+	return iris_enable_power_domain_and_clocks(core, core->vcodec);
- }
- 
- static void iris_vpu35_power_off_hw(struct iris_core *core)
- {
- 	iris_vpu33_power_off_hardware(core);
--
--	iris_disable_unprepare_clock(core, IRIS_HW_FREERUN_CLK);
--	iris_disable_unprepare_clock(core, IRIS_AXI_CLK);
- }
- 
- const struct vpu_ops iris_vpu3_ops = {
-diff --git a/drivers/media/platform/qcom/iris/iris_vpu4x.c b/drivers/media/platform/qcom/iris/iris_vpu4x.c
-index 90ccdc0d2a07..9d89d3f00acf 100644
---- a/drivers/media/platform/qcom/iris/iris_vpu4x.c
-+++ b/drivers/media/platform/qcom/iris/iris_vpu4x.c
-@@ -27,27 +27,24 @@ static int iris_vpu4x_genpd_set_hwmode(struct iris_core *core, bool hw_mode, u32
- {
- 	int ret;
- 
--	ret = dev_pm_genpd_set_hwmode(core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN], hw_mode);
-+	ret = iris_genpd_set_hwmode(core->vcodec, hw_mode);
- 	if (ret)
- 		return ret;
- 
- 	if (!(efuse_value & DISABLE_VIDEO_VPP0_BIT)) {
--		ret = dev_pm_genpd_set_hwmode(core->pmdomain_tbl->pd_devs
--					      [IRIS_VPP0_HW_POWER_DOMAIN], hw_mode);
-+		ret = iris_genpd_set_hwmode(core->vcodec_vpp0, hw_mode);
- 		if (ret)
- 			goto restore_hw_domain_mode;
- 	}
- 
- 	if (!(efuse_value & DISABLE_VIDEO_VPP1_BIT)) {
--		ret = dev_pm_genpd_set_hwmode(core->pmdomain_tbl->pd_devs
--					      [IRIS_VPP1_HW_POWER_DOMAIN], hw_mode);
-+		ret = iris_genpd_set_hwmode(core->vcodec_vpp1, hw_mode);
- 		if (ret)
- 			goto restore_vpp0_domain_mode;
- 	}
- 
- 	if (!(efuse_value & DISABLE_VIDEO_APV_BIT)) {
--		ret = dev_pm_genpd_set_hwmode(core->pmdomain_tbl->pd_devs
--					      [IRIS_APV_HW_POWER_DOMAIN], hw_mode);
-+		ret = iris_genpd_set_hwmode(core->apv, hw_mode);
- 		if (ret)
- 			goto restore_vpp1_domain_mode;
- 	}
-@@ -56,37 +53,19 @@ static int iris_vpu4x_genpd_set_hwmode(struct iris_core *core, bool hw_mode, u32
- 
- restore_vpp1_domain_mode:
- 	if (!(efuse_value & DISABLE_VIDEO_VPP1_BIT))
--		dev_pm_genpd_set_hwmode(core->pmdomain_tbl->pd_devs[IRIS_VPP1_HW_POWER_DOMAIN],
--					!hw_mode);
-+		iris_genpd_set_hwmode(core->vcodec_vpp1, !hw_mode);
- restore_vpp0_domain_mode:
- 	if (!(efuse_value & DISABLE_VIDEO_VPP0_BIT))
--		dev_pm_genpd_set_hwmode(core->pmdomain_tbl->pd_devs[IRIS_VPP0_HW_POWER_DOMAIN],
--					!hw_mode);
-+		iris_genpd_set_hwmode(core->vcodec_vpp0, !hw_mode);
- restore_hw_domain_mode:
--	dev_pm_genpd_set_hwmode(core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN], !hw_mode);
-+	iris_genpd_set_hwmode(core->vcodec, !hw_mode);
- 
- 	return ret;
- }
- 
- static int iris_vpu4x_power_on_apv(struct iris_core *core)
- {
--	int ret;
--
--	ret = iris_enable_power_domains(core,
--					core->pmdomain_tbl->pd_devs[IRIS_APV_HW_POWER_DOMAIN]);
--	if (ret)
--		return ret;
--
--	ret = iris_prepare_enable_clock(core, IRIS_APV_HW_CLK);
--	if (ret)
--		goto disable_apv_hw_power_domain;
--
--	return 0;
--
--disable_apv_hw_power_domain:
--	iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_APV_HW_POWER_DOMAIN]);
--
--	return ret;
-+	return iris_enable_power_domain_and_clocks(core, core->apv);
- }
- 
- static void iris_vpu4x_power_off_apv(struct iris_core *core)
-@@ -138,8 +117,7 @@ static void iris_vpu4x_power_off_apv(struct iris_core *core)
- 	writel(0x0, core->reg_base + CPU_CS_APV_BRIDGE_SYNC_RESET);
- 
- disable_clocks_and_power:
--	iris_disable_unprepare_clock(core, IRIS_APV_HW_CLK);
--	iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_APV_HW_POWER_DOMAIN]);
-+	iris_disable_power_domain_and_clocks(core, core->apv);
- }
- 
- static void iris_vpu4x_ahb_sync_reset_apv(struct iris_core *core)
-@@ -158,116 +136,43 @@ static void iris_vpu4x_ahb_sync_reset_hardware(struct iris_core *core)
- 	writel(0x0, core->reg_base + CPU_CS_AHB_BRIDGE_SYNC_RESET);
- }
- 
--static int iris_vpu4x_enable_hardware_clocks(struct iris_core *core, u32 efuse_value)
--{
--	int ret;
--
--	ret = iris_prepare_enable_clock(core, IRIS_AXI_CLK);
--	if (ret)
--		return ret;
--
--	ret = iris_prepare_enable_clock(core, IRIS_HW_FREERUN_CLK);
--	if (ret)
--		goto disable_axi_clock;
--
--	ret = iris_prepare_enable_clock(core, IRIS_HW_CLK);
--	if (ret)
--		goto disable_hw_free_run_clock;
--
--	ret = iris_prepare_enable_clock(core, IRIS_BSE_HW_CLK);
--	if (ret)
--		goto disable_hw_clock;
--
--	if (!(efuse_value & DISABLE_VIDEO_VPP0_BIT)) {
--		ret = iris_prepare_enable_clock(core, IRIS_VPP0_HW_CLK);
--		if (ret)
--			goto disable_bse_hw_clock;
--	}
--
--	if (!(efuse_value & DISABLE_VIDEO_VPP1_BIT)) {
--		ret = iris_prepare_enable_clock(core, IRIS_VPP1_HW_CLK);
--		if (ret)
--			goto disable_vpp0_hw_clock;
--	}
--
--	return 0;
--
--disable_vpp0_hw_clock:
--	if (!(efuse_value & DISABLE_VIDEO_VPP0_BIT))
--		iris_disable_unprepare_clock(core, IRIS_VPP0_HW_CLK);
--disable_bse_hw_clock:
--	iris_disable_unprepare_clock(core, IRIS_BSE_HW_CLK);
--disable_hw_clock:
--	iris_disable_unprepare_clock(core, IRIS_HW_CLK);
--disable_hw_free_run_clock:
--	iris_disable_unprepare_clock(core, IRIS_HW_FREERUN_CLK);
--disable_axi_clock:
--	iris_disable_unprepare_clock(core, IRIS_AXI_CLK);
--
--	return ret;
--}
--
--static void iris_vpu4x_disable_hardware_clocks(struct iris_core *core, u32 efuse_value)
--{
--	if (!(efuse_value & DISABLE_VIDEO_VPP1_BIT))
--		iris_disable_unprepare_clock(core, IRIS_VPP1_HW_CLK);
--
--	if (!(efuse_value & DISABLE_VIDEO_VPP0_BIT))
--		iris_disable_unprepare_clock(core, IRIS_VPP0_HW_CLK);
--
--	iris_disable_unprepare_clock(core, IRIS_BSE_HW_CLK);
--	iris_disable_unprepare_clock(core, IRIS_HW_CLK);
--	iris_disable_unprepare_clock(core, IRIS_HW_FREERUN_CLK);
--	iris_disable_unprepare_clock(core, IRIS_AXI_CLK);
--}
--
- static int iris_vpu4x_power_on_hardware(struct iris_core *core)
- {
- 	u32 efuse_value = readl(core->reg_base + WRAPPER_EFUSE_MONITOR);
- 	int ret;
- 
--	ret = iris_enable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN]);
-+	ret = iris_enable_power_domain_and_clocks(core, core->vcodec);
- 	if (ret)
- 		return ret;
- 
- 	if (!(efuse_value & DISABLE_VIDEO_VPP0_BIT)) {
--		ret = iris_enable_power_domains(core, core->pmdomain_tbl->pd_devs
--						[IRIS_VPP0_HW_POWER_DOMAIN]);
-+		ret = iris_enable_power_domain_and_clocks(core, core->vcodec_vpp0);
- 		if (ret)
- 			goto disable_hw_power_domain;
- 	}
- 
- 	if (!(efuse_value & DISABLE_VIDEO_VPP1_BIT)) {
--		ret = iris_enable_power_domains(core, core->pmdomain_tbl->pd_devs
--						[IRIS_VPP1_HW_POWER_DOMAIN]);
-+		ret = iris_enable_power_domain_and_clocks(core, core->vcodec_vpp1);
- 		if (ret)
- 			goto disable_vpp0_power_domain;
- 	}
- 
--	ret = iris_vpu4x_enable_hardware_clocks(core, efuse_value);
--	if (ret)
--		goto disable_vpp1_power_domain;
--
- 	if (!(efuse_value & DISABLE_VIDEO_APV_BIT)) {
- 		ret = iris_vpu4x_power_on_apv(core);
- 		if (ret)
--			goto disable_hw_clocks;
-+			goto disable_vpp1_power_domain;
- 	}
- 
- 	return 0;
- 
--disable_hw_clocks:
--	iris_vpu4x_disable_hardware_clocks(core, efuse_value);
- disable_vpp1_power_domain:
- 	if (!(efuse_value & DISABLE_VIDEO_VPP1_BIT))
--		iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs
--						[IRIS_VPP1_HW_POWER_DOMAIN]);
-+		iris_disable_power_domain_and_clocks(core, core->vcodec_vpp1);
- disable_vpp0_power_domain:
- 	if (!(efuse_value & DISABLE_VIDEO_VPP0_BIT))
--		iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs
--						[IRIS_VPP0_HW_POWER_DOMAIN]);
-+		iris_disable_power_domain_and_clocks(core, core->vcodec_vpp0);
- disable_hw_power_domain:
--	iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN]);
-+	iris_disable_power_domain_and_clocks(core, core->vcodec);
- 
- 	return ret;
- }
-@@ -335,17 +240,13 @@ static void iris_vpu4x_power_off_hardware(struct iris_core *core)
- 	writel(0x0, core->reg_base + CPU_CS_AHB_BRIDGE_SYNC_RESET);
- 
- disable_clocks_and_power:
--	iris_vpu4x_disable_hardware_clocks(core, efuse_value);
--
- 	if (!(efuse_value & DISABLE_VIDEO_VPP1_BIT))
--		iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs
--					   [IRIS_VPP1_HW_POWER_DOMAIN]);
-+		iris_disable_power_domain_and_clocks(core, core->vcodec_vpp1);
- 
- 	if (!(efuse_value & DISABLE_VIDEO_VPP0_BIT))
--		iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs
--					   [IRIS_VPP0_HW_POWER_DOMAIN]);
-+		iris_disable_power_domain_and_clocks(core, core->vcodec_vpp0);
- 
--	iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN]);
-+	iris_disable_power_domain_and_clocks(core, core->vcodec);
- }
- 
- static int iris_vpu4x_set_hwmode(struct iris_core *core)
-diff --git a/drivers/media/platform/qcom/iris/iris_vpu_ar50.c b/drivers/media/platform/qcom/iris/iris_vpu_ar50.c
-index adc843fb5e8b..efa677da943a 100644
---- a/drivers/media/platform/qcom/iris/iris_vpu_ar50.c
-+++ b/drivers/media/platform/qcom/iris/iris_vpu_ar50.c
-@@ -179,34 +179,13 @@ static int iris_vpu_ar50_power_on_controller(struct iris_core *core)
- 	u32 rst_tbl_size = core->iris_platform_data->clk_rst_tbl_size;
- 	int ret;
- 
--	ret = iris_enable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_CTRL_POWER_DOMAIN]);
-+	ret = iris_enable_power_domain_and_clocks(core, core->ctrl);
- 	if (ret)
- 		return ret;
- 
- 	ret = reset_control_bulk_reset(rst_tbl_size, core->resets);
- 	if (ret)
--		goto err_disable_power;
--
--	ret = iris_prepare_enable_clock(core, IRIS_CTRL_CLK);
--	if (ret)
--		goto err_disable_power;
--
--	ret = iris_prepare_enable_clock(core, IRIS_AHB_CLK);
--	if (ret)
--		goto err_disable_ctrl_clock;
--
--	ret = iris_prepare_enable_clock(core, IRIS_AXI_CLK);
--	if (ret)
--		goto err_disable_ahb_clock;
--
--	return 0;
--
--err_disable_ahb_clock:
--	iris_disable_unprepare_clock(core, IRIS_AHB_CLK);
--err_disable_ctrl_clock:
--	iris_disable_unprepare_clock(core, IRIS_CTRL_CLK);
--err_disable_power:
--	iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_CTRL_POWER_DOMAIN]);
-+		iris_disable_power_domain_and_clocks(core, core->ctrl);
- 
- 	return ret;
- }
-@@ -224,51 +203,25 @@ static int iris_vpu_ar50_power_off_controller(struct iris_core *core)
- 	if (ret)
- 		dev_err(core->dev, "AXI bus port halt timeout\n");
- 
--	iris_disable_unprepare_clock(core, IRIS_AXI_CLK);
--	iris_disable_unprepare_clock(core, IRIS_AHB_CLK);
--	iris_disable_unprepare_clock(core, IRIS_CTRL_CLK);
--	iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_CTRL_POWER_DOMAIN]);
-+	iris_disable_power_domain_and_clocks(core, core->ctrl);
- 
- 	return 0;
- }
- 
- static int iris_vpu_ar50_power_on_hw(struct iris_core *core)
- {
--	int ret;
--
--	ret = iris_enable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN]);
--	if (ret)
--		return ret;
--
--	ret = iris_prepare_enable_clock(core, IRIS_HW_CLK);
--	if (ret)
--		goto err_disable_power;
--
--	ret = iris_prepare_enable_clock(core, IRIS_HW_AHB_CLK);
--	if (ret)
--		goto err_disable_hw_clock;
--
--	return 0;
--
--err_disable_hw_clock:
--	iris_disable_unprepare_clock(core, IRIS_HW_CLK);
--err_disable_power:
--	iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN]);
--
--	return ret;
-+	return iris_enable_power_domain_and_clocks(core, core->vcodec);
- }
- 
- static void iris_vpu_ar50_power_off_hw(struct iris_core *core)
- {
--	dev_pm_genpd_set_hwmode(core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN], false);
--	iris_disable_unprepare_clock(core, IRIS_HW_AHB_CLK);
--	iris_disable_unprepare_clock(core, IRIS_HW_CLK);
--	iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN]);
-+	iris_genpd_set_hwmode(core->vcodec, false);
-+	iris_disable_power_domain_and_clocks(core, core->vcodec);
- }
- 
- static int iris_vpu_ar50_set_hwmode(struct iris_core *core)
- {
--	return dev_pm_genpd_set_hwmode(core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN], true);
-+	return iris_genpd_set_hwmode(core->vcodec, true);
- }
- 
- static void iris_vpu_ar50_start_cpu_no_tz(struct iris_core *core, size_t fw_size)
-diff --git a/drivers/media/platform/qcom/iris/iris_vpu_ar50lt.c b/drivers/media/platform/qcom/iris/iris_vpu_ar50lt.c
-index e084a5b49f2e..80be443d56a4 100644
---- a/drivers/media/platform/qcom/iris/iris_vpu_ar50lt.c
-+++ b/drivers/media/platform/qcom/iris/iris_vpu_ar50lt.c
-@@ -36,85 +36,25 @@ static void iris_vpu_ar50lt_disable_arp(struct iris_core *core)
- 
- static int iris_vpu_ar50lt_power_off_controller(struct iris_core *core)
- {
--	iris_disable_unprepare_clock(core, IRIS_AHB_CLK);
--	iris_disable_unprepare_clock(core, IRIS_AXI_CLK);
--	iris_disable_unprepare_clock(core, IRIS_CTRL_CLK);
--	iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_CTRL_POWER_DOMAIN]);
-+	iris_disable_power_domain_and_clocks(core, core->ctrl);
- 
- 	return 0;
- }
- 
- static void iris_vpu_ar50lt_power_off_hw(struct iris_core *core)
- {
--	dev_pm_genpd_set_hwmode(core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN], false);
--	iris_disable_unprepare_clock(core, IRIS_THROTTLE_CLK);
--	iris_disable_unprepare_clock(core, IRIS_HW_AHB_CLK);
--	iris_disable_unprepare_clock(core, IRIS_HW_CLK);
--	iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN]);
-+	iris_genpd_set_hwmode(core->vcodec, false);
-+	iris_disable_power_domain_and_clocks(core, core->vcodec);
- }
- 
- static int iris_vpu_ar50lt_power_on_controller(struct iris_core *core)
- {
--	int ret;
--
--	ret = iris_enable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_CTRL_POWER_DOMAIN]);
--	if (ret)
--		return ret;
--
--	ret = iris_prepare_enable_clock(core, IRIS_CTRL_CLK);
--	if (ret)
--		goto err_disable_power;
--
--	ret = iris_prepare_enable_clock(core, IRIS_AXI_CLK);
--	if (ret && ret != -ENOENT)
--		goto err_disable_ctrl_clock;
--
--	ret = iris_prepare_enable_clock(core, IRIS_AHB_CLK);
--	if (ret)
--		goto err_disable_axi_clock;
--
--	return 0;
--
--err_disable_axi_clock:
--	iris_disable_unprepare_clock(core, IRIS_AXI_CLK);
--err_disable_ctrl_clock:
--	iris_disable_unprepare_clock(core, IRIS_CTRL_CLK);
--err_disable_power:
--	iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_CTRL_POWER_DOMAIN]);
--
--	return ret;
-+	return iris_enable_power_domain_and_clocks(core, core->ctrl);
- }
- 
- static int iris_vpu_ar50lt_power_on_hw(struct iris_core *core)
- {
--	int ret;
--
--	ret = iris_enable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN]);
--	if (ret)
--		return ret;
--
--	ret = iris_prepare_enable_clock(core, IRIS_HW_CLK);
--	if (ret)
--		goto err_disable_power;
--
--	ret = iris_prepare_enable_clock(core, IRIS_HW_AHB_CLK);
--	if (ret)
--		goto err_disable_hw_clock;
--
--	ret = iris_prepare_enable_clock(core, IRIS_THROTTLE_CLK);
--	if (ret)
--		goto err_disable_hw_ahb_clock;
--
--	return 0;
--
--err_disable_hw_ahb_clock:
--	iris_disable_unprepare_clock(core, IRIS_HW_AHB_CLK);
--err_disable_hw_clock:
--	iris_disable_unprepare_clock(core, IRIS_HW_CLK);
--err_disable_power:
--	iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN]);
--
--	return ret;
-+	return iris_enable_power_domain_and_clocks(core, core->vcodec);
- }
- 
- const struct vpu_ops iris_vpu_ar50lt_ops = {
-diff --git a/drivers/media/platform/qcom/iris/iris_vpu_common.c b/drivers/media/platform/qcom/iris/iris_vpu_common.c
-index f151c6dc04ab..7fe57728f924 100644
---- a/drivers/media/platform/qcom/iris/iris_vpu_common.c
-+++ b/drivers/media/platform/qcom/iris/iris_vpu_common.c
-@@ -236,21 +236,15 @@ int iris_vpu_power_off_controller(struct iris_core *core)
- 	writel(0x0, core->reg_base + WRAPPER_TZ_CTL_AXI_CLOCK_CONFIG);
- 
- disable_power:
--	iris_disable_unprepare_clock(core, IRIS_AHB_CLK);
--	iris_disable_unprepare_clock(core, IRIS_CTRL_CLK);
--	iris_disable_unprepare_clock(core, IRIS_AXI_CLK);
--	iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_CTRL_POWER_DOMAIN]);
-+	iris_disable_power_domain_and_clocks(core, core->ctrl);
- 
- 	return 0;
- }
- 
- void iris_vpu_power_off_hw(struct iris_core *core)
- {
--	dev_pm_genpd_set_hwmode(core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN], false);
--	iris_disable_unprepare_clock(core, IRIS_BSE_HW_CLK);
--	iris_disable_unprepare_clock(core, IRIS_HW_AHB_CLK);
--	iris_disable_unprepare_clock(core, IRIS_HW_CLK);
--	iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN]);
-+	iris_genpd_set_hwmode(core->vcodec, false);
-+	iris_disable_power_domain_and_clocks(core, core->vcodec);
- }
- 
- void iris_vpu_power_off(struct iris_core *core)
-@@ -269,7 +263,7 @@ int iris_vpu_power_on_controller(struct iris_core *core)
- 	u32 rst_tbl_size = core->iris_platform_data->clk_rst_tbl_size;
- 	int ret;
- 
--	ret = iris_enable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_CTRL_POWER_DOMAIN]);
-+	ret = iris_enable_power_domain_and_clocks(core, core->ctrl);
- 	if (ret)
- 		return ret;
- 
-@@ -277,60 +271,17 @@ int iris_vpu_power_on_controller(struct iris_core *core)
- 	if (ret)
- 		goto err_disable_power;
- 
--	ret = iris_prepare_enable_clock(core, IRIS_AXI_CLK);
--	if (ret)
--		goto err_disable_power;
--
--	ret = iris_prepare_enable_clock(core, IRIS_CTRL_CLK);
--	if (ret)
--		goto err_disable_axi_clock;
--
--	ret = iris_prepare_enable_clock(core, IRIS_AHB_CLK);
--	if (ret && ret != -ENOENT)
--		goto err_disable_ctrl_clock;
--
- 	return 0;
- 
--err_disable_ctrl_clock:
--	iris_disable_unprepare_clock(core, IRIS_CTRL_CLK);
--err_disable_axi_clock:
--	iris_disable_unprepare_clock(core, IRIS_AXI_CLK);
- err_disable_power:
--	iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_CTRL_POWER_DOMAIN]);
-+	iris_disable_power_domain_and_clocks(core, core->ctrl);
- 
- 	return ret;
- }
- 
- int iris_vpu_power_on_hw(struct iris_core *core)
- {
--	int ret;
--
--	ret = iris_enable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN]);
--	if (ret)
--		return ret;
--
--	ret = iris_prepare_enable_clock(core, IRIS_HW_CLK);
--	if (ret)
--		goto err_disable_power;
--
--	ret = iris_prepare_enable_clock(core, IRIS_HW_AHB_CLK);
--	if (ret && ret != -ENOENT)
--		goto err_disable_hw_clock;
--
--	ret = iris_prepare_enable_clock(core, IRIS_BSE_HW_CLK);
--	if (ret && ret != -ENOENT)
--		goto err_disable_hw_ahb_clock;
--
--	return 0;
--
--err_disable_hw_ahb_clock:
--	iris_disable_unprepare_clock(core, IRIS_HW_AHB_CLK);
--err_disable_hw_clock:
--	iris_disable_unprepare_clock(core, IRIS_HW_CLK);
--err_disable_power:
--	iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN]);
--
--	return ret;
-+	return iris_enable_power_domain_and_clocks(core, core->vcodec);
- }
- 
- int iris_vpu_set_hwmode(struct iris_core *core)
-@@ -340,7 +291,7 @@ int iris_vpu_set_hwmode(struct iris_core *core)
- 	writel(CORE_BRIDGE_HW_RESET_DISABLE, core->reg_base + CPU_CS_AHB_BRIDGE_SYNC_RESET);
- 	writel(0x0, core->reg_base + CPU_CS_AHB_BRIDGE_SYNC_RESET);
- 
--	return dev_pm_genpd_set_hwmode(core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN], true);
-+	return iris_genpd_set_hwmode(core->vcodec, true);
- }
- 
- int iris_vpu_switch_to_hwmode(struct iris_core *core)
-@@ -401,11 +352,7 @@ int iris_vpu35_vpu4x_power_off_controller(struct iris_core *core)
- 			   val, val == 0, 200, 2000);
- 
- disable_power:
--	iris_disable_unprepare_clock(core, IRIS_CTRL_CLK);
--	iris_disable_unprepare_clock(core, IRIS_CTRL_FREERUN_CLK);
--	iris_disable_unprepare_clock(core, IRIS_AXI1_CLK);
--
--	iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_CTRL_POWER_DOMAIN]);
-+	iris_disable_power_domain_and_clocks(core, core->ctrl);
- 
- 	reset_control_bulk_reset(clk_rst_tbl_size, core->resets);
- 
-@@ -414,34 +361,7 @@ int iris_vpu35_vpu4x_power_off_controller(struct iris_core *core)
- 
- int iris_vpu35_vpu4x_power_on_controller(struct iris_core *core)
- {
--	int ret;
--
--	ret = iris_enable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_CTRL_POWER_DOMAIN]);
--	if (ret)
--		return ret;
--
--	ret = iris_prepare_enable_clock(core, IRIS_AXI1_CLK);
--	if (ret)
--		goto err_disable_power;
--
--	ret = iris_prepare_enable_clock(core, IRIS_CTRL_FREERUN_CLK);
--	if (ret)
--		goto err_disable_axi1_clk;
--
--	ret = iris_prepare_enable_clock(core, IRIS_CTRL_CLK);
--	if (ret)
--		goto err_disable_ctrl_free_clk;
--
--	return 0;
--
--err_disable_ctrl_free_clk:
--	iris_disable_unprepare_clock(core, IRIS_CTRL_FREERUN_CLK);
--err_disable_axi1_clk:
--	iris_disable_unprepare_clock(core, IRIS_AXI1_CLK);
--err_disable_power:
--	iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_CTRL_POWER_DOMAIN]);
--
--	return ret;
-+	return iris_enable_power_domain_and_clocks(core, core->ctrl);
- }
- 
- void iris_vpu35_vpu4x_program_bootup_registers(struct iris_core *core)
+ 	mutex_lock(&core->lock);
+ 
+ 	list_for_each_entry(iter, &core->instances, list)
+ 		count++;
+ 
+-	if (count < core->iris_platform_data->max_session_count)
++	if (count < max_session_count)
+ 		list_add_tail(&inst->list, &core->instances);
+ 
+ 	mutex_unlock(&core->lock);
+diff --git a/drivers/media/platform/qcom/iris/iris_vpu_common.h b/drivers/media/platform/qcom/iris/iris_vpu_common.h
+index 601f8dabc9d6..f5b6297f714a 100644
+--- a/drivers/media/platform/qcom/iris/iris_vpu_common.h
++++ b/drivers/media/platform/qcom/iris/iris_vpu_common.h
+@@ -33,6 +33,8 @@ struct vpu_ops {
+ 	int (*prepare_pc)(struct iris_core *core);
+ 	void (*start_cpu_no_tz)(struct iris_core *core, size_t fw_size);
+ 	void (*stop_cpu_no_tz)(struct iris_core *core);
++	int (*check_core_load)(struct iris_inst *inst, bool mbpf);
++	u64 (*get_required_freq)(struct iris_inst *inst);
+ };
+ 
+ int iris_vpu_boot_firmware(struct iris_core *core);
 
 -- 
 2.47.3
