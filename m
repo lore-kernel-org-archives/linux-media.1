@@ -1,112 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797594328;
-	b=j1G/1IDMar2Zw+GVzxWpLn2/t1px2Fmn9m+L1bLhnv0C8yt4jjvw7EOR6hhsm0DrilX9
-	 bsS6KoaXvXs3jhCkG2NqVkMCewg/k7XHzHP5+T/VyUL54wQZyED8C34BfH3rOQsH5U9qm
-	 daZF6szAMh8qtO/tmiI9xcO+uFk42BrVtziGSttQiWEqb9edpnj3xY1AWzoHI4eNSJu0V
-	 xmiO4KCX/rcTPbFs3Vcesbhg12uc4nAAcopHbrWCzqrlJWaS/SZngVlTAmMkvHJEUiJG/
-	 ZCmvl58LWW4rGmyM7P9VqLFZCbetnRWfRx2s9KnA4qT4Bu260P460vqNGNLXi7qNiKw==
+	t=1797594948;
+	b=hkSBhPzxF7/CTKDC/3lRix9c5fqut8GRQZWdMayyTynLPLVHkmjvXOZFzlShUG4MOsbM
+	 e3oihf6z6njAiwUnBbkMTBXAtsc3C/KjPg8CTcUpWLazQdvKwkF4tqhyc+Q2I8xo98IK+
+	 U63xJUgHz2NYo3W/Eo50ndgJm0Vua9Y+IDDg8WZPicAS2YJ59mbxtli0pJ1RCDQ2OJ0RL
+	 kK69YPtJlRSwFa4U9mMQpwbsTiZcSxy7zKwXj2KharpEAD7PiHU1cWrCLRFEuksaqAlU4
+	 VtCoUaVoLY8BJrS5DyM1u29bMvlKc+uirlsW4vFKe7ZBHVGPuyoubxJIMD5LyotZ4kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797594328;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797594948;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=A+qVUlnOrp2AoGV7qSwVvsLK+Sd9e7obudIaKa0/RKQ=;
-	b=Leu9iCsCZYvUxB1DXO1DWV+p1NbK3TgulXNp+9jP/J6ZY9SOrG+ciEL7rF+wy9iXGwRc
-	 cj+oNuPWAX3PlpNcIRcvcgBIhghiJILodrFvmSqcZb+u9HWmNrjR7Ys/andno1ugPeflA
-	 J4yHDou4dU228n4gMm4uz1MLgHuCWYrRdoS7tZF28BtHnwckttHI0KYuXhRexMmc8jVMw
-	 ihkcrIU+WhTzo8wj8sMSCi/xUd2Eyqn+zAp7SswrSThBd9kIiepRJpvqaCqGkGxwpC8OI
-	 PttQ16xh233VFrb7MP88hFhDBasdWJfDjtnq7dJkZbbIQxUhe439tWleNQywXbxOk4w==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=LHb9eEE0vB/XAh3mDZeEMOPXBJid04lUGldY+oAF92Q=;
+	b=BtH8N5E2UubZFI8lNvovmtL8N2vxtuJuj3RkuwtEerBhoDQF/9wBmLFdyXcC/GKdNXUz
+	 +olqD++qi21zr3AfcLVFWdjZgB2XlKodSoeFnm4tCfsNgtg8ZMu0gfWkzkDHBV/9z4cR7
+	 7w9270lFoWeO89caejPc98dE4gjMa6ydag9HMbzqX3DTTxBc2HpC5fbYQ1DV1pj0M5Tov
+	 0RZCgHCJij3vVPr429UTBUvL9B9qPzEw5RYl+7RotdZYHv4oy+h/qKmeBzzX6DlNtMUCA
+	 WAMWjBvcHljypdvqFIygxxXzZ+yk+Ew7iZTzb31OCQS3WEgn4KgPdK6zEDY6rsb4egw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GfnLURZa;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VsMwYKIe;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=e4lyA2L1;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GMz3dYd6;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E089606A32E
-	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 11:45:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E089606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F381606A32D
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 11:55:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F381606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GfnLURZa;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VsMwYKIe
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBfnnN3727571
-	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 11:45:27 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=e4lyA2L1;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GMz3dYd6
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBfsEP2436776
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 11:55:46 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	A+qVUlnOrp2AoGV7qSwVvsLK+Sd9e7obudIaKa0/RKQ=; b=GfnLURZaOAYdHdLZ
-	oaYTMVciUt4JC6xpFzfNZLb6hLJczh5IHf1RoHc+4OWE0tjO44+O5b7/f14zl8l0
-	UwH8Dwp0VIe3waraimjeQbrTrQbxjnBJMEEg1lezI0LKqjT+JUlhlF7aickwpDme
-	NNDAU3QMMUFWscHV/9skfmRdqvSKsr7Ywx0dvbS6J+KE2bC6xYuPfbkFe5TCIBxQ
-	AWhnaty53WcVLOy95pjJf4aSyVSa/FVPfmaRtnYO3n6ShZ1FxAvnKtik9867Z6KJ
-	UyGQwGHYuh74BqCILFtnNOkB28wZSIQwTC7HJpyE5ojM17nM72MRZKw5mrJ2Q3Jx
-	AzVdDQ==
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyea988g-1
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=LHb9eEE0vB/XAh3mDZeEMO
+	PXBJid04lUGldY+oAF92Q=; b=e4lyA2L1TCxlNVRB8NYuB79b2uDJIU55s+31RB
+	+raXN4278lWlo63weJ/Yghd46OsUrdDXRbycWtXHp3zwsPHaW+j5AA/u99XWap1o
+	OKfWiF+D10pAWwoq9ee0wQm6Qc6TOQToMaSZgCAWAg4nn4u9YKj9brI1P6bNL84v
+	lAuUDYVGVFDbAq8BXNA0jsLObaiRz/7mHSzunwpdngA6LIRH0NffOxeKpSDfUcMO
+	3V+07wqcC4HzZesUkST55zqZTyi+jKvBx+7ENTi7bSVT6Ey09YCsHMMwoZSYx6Cx
+	W95FKBgl32WiCCkRk5fUnj58MqFPIQhVJoBZCH59YRmgsfqw==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmt4a2f67-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 11:45:26 +0000 (GMT)
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-536540909e5so3765211cf.2
-        for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 03:45:26 -0800 (PST)
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 11:55:46 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-944138ed63fso313231885a.3
+        for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 03:55:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797594326; x=1798199126; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=A+qVUlnOrp2AoGV7qSwVvsLK+Sd9e7obudIaKa0/RKQ=;
-        b=VsMwYKIeRc99ln5e5glgZav1djpdoqsNOSIb88kgGOXLzJfxGOTLrR8OHExOJgduDw
-         tDj73QYdSInAXDpejM9iwLjsovVCXd7u23Lb9m6GIEawGKFkSTTvImLwNgO2tBMz8fux
-         dKe4JKwZkOS2WLVdPWe5wutF4ly79ZnxDHdY3TiLh89wh3gNemSLroGQ9auVp54tTwTc
-         mPHytqdNOVmNmvlbY6xtcjc6gQXfwBqhR9f4IWEJq3fteWykaV4Eky+/y/g935WB31Qf
-         afRdry0W6M6kp1//g/IsEA5kT2qUmiQWRl0F7P21994hLKLQ4ihcIzYsRv93qQC23/BB
-         /Hcg==
+        d=oss.qualcomm.com; s=google; t=1797594945; x=1798199745; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=LHb9eEE0vB/XAh3mDZeEMOPXBJid04lUGldY+oAF92Q=;
+        b=GMz3dYd62PmelECxdqcSD+n7lISSF78xRPY7Vdyfm3p+D9Ll591YOnoFn49dwafATR
+         wBCc7Iy8/Qmqcvk9l/9mniSQ4RLmPpKFieTChVvSxvpHTJnSWHq6hVpj3kwmmGK4vi1q
+         9a5qluqJAGMlF9WAvbSVccXEH17ywnaaG98vF7k4XOKcrjc97IfoTdqgd5KyGu141Y+e
+         UOfhBYJG5GFYHFmnHcN7qTR1fcMz68f2B0h1/A8KESBoy/E4wg8H82Kznq4E2o7ta9t/
+         SgF57gwfEX+RGqm/cr/sC2hm1S7tAy1eBkFxzPMQk+ox7xhThhJiVt1uhitDIEOv1oeR
+         YGvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797594326; x=1798199126;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=A+qVUlnOrp2AoGV7qSwVvsLK+Sd9e7obudIaKa0/RKQ=;
-        b=17v8E6VS8M4DjvzXIOYCC2CzLSfc313U0XMdKjAdTEyUgQumcglfc53TDfx0txKqAP
-         UC5jgVXr2cu2Ls/688TbegL3rrkNFNse+wfK1pKA3JEA4kXpzZt3OLPJdJZMrToqrU5n
-         par+mq0QNxQEcPsB5U7OF7DUENESOoa+aeORyMHmkKL/8fQ/7fY2YEO/BF3i+RsuKDpz
-         Mh0VmtMxO0tnQDiSn/YwYMFwkXPDs4bf2RGluV42WVrcVw2W+KtVsY2xweJ9OCg0oxOG
-         AzJVzsAAHJevQbfChX1t6WW+WmQmZT5KnjS3WuRMGOveDiqepBfymMusWWAB+dE51ia/
-         ipZA==
-X-Forwarded-Encrypted: i=1; AL+hErGiR10cnWR2pao1OGSUIGasUaC++jx+Yfb0itr1tZjR2xuleyg3xMRjaMynHQiRZcAA+UA9f/9uYS0sVQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFMGDTh5z72qvvhKF7+GK8M3nD7ysQuQ33AcIdehoY2E0uDdADk
-	6BwE7rkRBu8udW6aACkLpf6/oAZiPi6zoHCijX6hdoTIw8BO2WA8cXYiGWIF+Ch/TsEqGH3StO+
-	co9uclwa/3yOgyEHpVs33P2LTivyhnHpJQjMezzrnjEWVjglD2NUGcELFGQoWyoj8SQ==
-X-Gm-Gg: AZFdTZdGmhgjsFHQx3eqaAqYZxKBVmTa7/MwxGJYIKa/n40HYs+6Q31L7TulWGsVv6R
-	f075ORUGAnOazg//9qTtBjx9WxVB3Izk/lal4hW2Fd3fYemIHNL7ecSE/DWDKP8L1ZwwlSUkMNo
-	d6RSyF548YrqE3Ej0tC2LommgCHehCfTp+LywSQBCTUgs3eGyK71edUq9MlJE8uMbNdjam2KiTn
-	Hqk12oTlUMtfugxU1jh2IMslMiQyuXMH3S11foIBO/EY7UcoeKCwtfeW2FpAt2q3GgQ6sZL25cZ
-	oJjf1EYQ/C1tw8hUETwCLb/ru+2cJQJpzFLAxC+ykjCXZ6Twrko4P2f1f4a/wi2wSp8pV977onG
-	0WjjCtQa9HZ+mSNxQ4dZtTiasl33Op8gLTgBu/Alf7su87Ba7eFUBqCsPKMknVgFVz96vJqnXc4
-	dLdQ7rdg==
-X-Received: by 2002:a05:622a:738e:b0:560:48fb:6f4 with SMTP id d75a77b69052e-560508f60aamr90390481cf.3.1797594326027;
-        Fri, 18 Dec 2026 03:45:26 -0800 (PST)
-X-Received: by 2002:a05:622a:738e:b0:560:48fb:6f4 with SMTP id d75a77b69052e-560508f60aamr90389961cf.3.1797594325451;
-        Fri, 18 Dec 2026 03:45:25 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670e90741sm260003966b.29.2026.12.18.03.45.22
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 03:45:24 -0800 (PST)
-Message-ID: <8a5a222c-2998-460c-a604-0cad2376eee7@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 12:45:21 +0100
+        d=1e100.net; s=20260707; t=1797594945; x=1798199745;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=LHb9eEE0vB/XAh3mDZeEMOPXBJid04lUGldY+oAF92Q=;
+        b=Tvi5z+CKsxUWEWKAx1Z2Wsn5o6sKnsYF04i7b0yeVy1zZpa2dZojTbIThVJzWGrPJG
+         pWcQ4QO7GGwNKkuE/3cuBqUro50gILzsqFm7EBOhkGBpUyk1ccW2cIM8a0TV1BhtIvl+
+         sgygfe4UqL0HHxRLFo1HYIa+ncq+JuIvZr6chTgQibbHt8GLgEszIzbhXp0ItPqEavT3
+         k+lS9Au/tmf+OXF7FSSWLyvnCjoHyWsjhDY17Vox8om7ZQOePjTKAacaKdt4L77yJDTG
+         inPQILsYM7qx2e4ixJimHqbXraripQMCl3KOl4aK0v7hrGg2u2NONrBAT37RXa5xZkZ1
+         qAag==
+X-Gm-Message-State: AB4q+uH+BycBrFQMeq6v1lWWmKhTvSGyHs4xsjC+3HvU+ilKA1TlLohJ
+	gw6qXKP7QopDcEVN1zAid9QZg3wV5AK3ESh0U72b+1Q8c0/LuPODCvlOQ6Inn5B2xGyw8zQ+TcB
+	jk6OMxsAN84OEdK/9KqTuZCA8AOtcQN9EQHKyHfs+psXSWpWZLGER0HjmlS/CGzJoPQ==
+X-Gm-Gg: AZFdTZcTPHH6oJoZtmrFiubolZYNVrpO/ldRPJYA2FuRZTmN6Hr+EGOIduEHaLu3vxt
+	KvZNR+M4/1vXHZLxTZdj6M4gWlhYq3nlLtydCSAV4oTFssZe2Qth5YUaqEHEz/hNnZeypqbFaBc
+	RQGdqvH9zY6h4U+ogw2/T8Ozr37iOoysdxTWewK42BQCPF6zT5PIkRm8moCkvqHyylvURvGALwz
+	M2EIqdwL3TRTJBluYpKnAcpGMGJokGMgr7EpxKlml/3fRTMs49/VNKj5O6gdtR363BpAebAYiUs
+	+1uIclr5XFr7s6FVcmjj7WqP2RYgjNWceX//E2QldDokfLqJ7kfqhU28i58jbHFhlBoI0DifWXf
+	RyKcHPMN84NM6tVCqguTeT6FGd+ynKpK0/hCCsovqv4JMXeMmdDV+pfzNBXYsiADp2GQ95Oa4ij
+	HfM1Hif5XoHPhdBiHM5mvNp13saw50Yv8H1dD45V+onPBT6OAxS5Unlxd26I6ym4WWDqsb3rgz
+X-Received: by 2002:a05:620a:a8d0:10b0:94c:99b8:1d56 with SMTP id af79cd13be357-94f0f3281b0mr719958185a.8.1797594945226;
+        Fri, 18 Dec 2026 03:55:45 -0800 (PST)
+X-Received: by 2002:a05:620a:a8d0:10b0:94c:99b8:1d56 with SMTP id af79cd13be357-94f0f3281b0mr719955485a.8.1797594944615;
+        Fri, 18 Dec 2026 03:55:44 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c569802c1bsm536625e87.44.2026.12.18.03.55.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 03:55:43 -0800 (PST)
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Subject: [PATCH v2 00/26] media: iris: fix decoder firmware crashes and
+ stalls
+Date: Fri, 18 Dec 2026 13:55:23 +0200
+Message-Id: <20261218-iris-gen1-fixes-v2-0-5eaaf1d8b652@oss.qualcomm.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -116,72 +114,439 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 21/23] arm64: dts: qcom: eliza-mtp: Add PM8010 PMICs
-To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
-        Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-        Robert Foss
- <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Frank Li <Frank.Li@nxp.com>
-Cc: linux-phy@lists.infradead.org, linux-media@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org
-References: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
- <20261202-add-support-for-camss-on-sm8750-v8-21-a07210023c55@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261202-add-support-for-camss-on-sm8750-v8-21-a07210023c55@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0NiBTYWx0ZWRfX/NKj9VCn5UpQ
- L9ggga/qIG1gKWQVDeaMS19bJuztdGMO+9rOOO91yZYK6eWmZE9aEOAFgiQS0wIXIIyKykD/bUb
- fKCJTqetBaF7YV0UNPKXXTYHhiXgJwR6ru/HgP8qMWrXHqnXWFZCmLQ4O6XPvXwOsdEKtVrNgyh
- g5Lcic98YfnGoL2VyHyFcdURODOsR9zY8m+QgG8BPF2/g0KDG+nVxy+lKG+X9TBeKaCt6iME8fg
- +r/j2DwoUnaDrdJ16uDXLVVhVBYEeIedAwnbO/4XM0Zj21aKxAlZTxuQAFlMtqt5GLNsAbsrOxJ
- c6A0LZuZYdWJcYgO+BWp5knhoBB39AHcw2ubrAboEm1jiFaltEQq9lHwKLjmjv0ReJ7snc4xBzD
- Z0yavE99wxW4IWUac3kEZ3QtpDq1o5O3gTFOxk3PeaU5iu/QiS5e1EmVUpnvveAOGcb6zovNAVZ
- elGvStpck1qsqrBN+dw==
-X-Authority-Analysis: v=2.4 cv=TrVzFzXh c=1 sm=1 tr=0 ts=6b251cd7 cx=c_pps
- a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=nzNRRroh5qzJuoHScxYA:9 a=QEXdDO2ut3YA:10
- a=kacYvNCVWA4VmyqE58fU:22
-X-Proofpoint-ORIG-GUID: RmgVFoxI8hEWgc-drbpJnXP7LuYy2mtE
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0NiBTYWx0ZWRfX9bMIsYt83Pw/
- u6q8TLUyaHENPYoP+21IbdDKSE2U2IQrwG+PaxnRtyvBEXb6RDYtgFrFqEbDDSLtu8DchdMH2ID
- v2Vrgm4SjG9Nfd7+yxYyZR6QbOPDB8M=
-X-Proofpoint-GUID: RmgVFoxI8hEWgc-drbpJnXP7LuYy2mtE
+X-B4-Tracking: v=1; b=H4sIACsfJWsC/2VOS27CMBC9Cpp1jewp/sCq96hYOM4YpipJ8SQRC
+ OXudZLuupnR0/u+QKgwCZx2Lyg0sXDfVYBvO0jX2F1IcVsxoEZnUFvFhUVdqDMq84NEeY3etZn
+ SUQeorp9CK1FNn+cNy9h8URqWmD9FoftYq4ZNBk0UUqm/3Xio1ZbeA7rcakJbvzs0OTTOHSK20
+ VI8ep2QsoYl/coy9OW5zp/MGrYtNf7f0skorQKRs8F4l2z+6EX29zF+L9X7euA8z/MvuGv0LxM
+ BAAA=
+X-Change-ID: 20261205-iris-gen1-fixes-70276dfec908
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Hans Verkuil <hverkuil@kernel.org>,
+        Stefan Schmidt <stefan.schmidt@linaro.org>,
+        Hungyu Lin <dennylin0707@gmail.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=20417;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=fD5lQo7E0QdLdidRCL0jIQI/kPf0KlNJtq9l4ZTeNUQ=;
+ b=owGbwMvMwMXYbdNlx6SpcZXxtFoSQ7aqvJ6Bq9HihYsc7nw+P1Xq/YGtbxV6o2YHsj2fmJ+9R
+ 1d5V3xXJ6MxCwMjF4OsmCKLT0HL1JhNyWEfdkythxnEygQyhYGLUwAmwj2Lg2HJIZGUqUmOPFMl
+ 5/rb5p5ZN6t0RaeRoNn8MI+06b4TWC8ahLKyBFbn6C+45G+98KzFu21tS6YWX89k07MXfRZzZkb
+ EC++Xu6M/X1nmd6mtQVlVcHpbeuDJZUbzX184e6XBrPPeVN9Qz2kOa4tN+xh/Hg+Jn79mY/gK8a
+ c+XWdT4rXMpv3YqbskUadx+cGvp1RYX2xmzxIJ0u2tOKK8Obe04VSYfvKesLzA6cYzWiXnugVNd
+ uVqm+/mrs3qIGAw99tjsUt8Pw8d0vETUEo+fNAtqLrPNatXtEj3eXRG/5HZeUWtqkZCl76knnY9
+ d1eTqZuvXshm7itt6bVVMRq9fnYv5EMqMw42/3a/nusLAA==
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Authority-Analysis: v=2.4 cv=Kf9HIgYD c=1 sm=1 tr=0 ts=6b251f42 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=e5mUnYsNAAAA:8
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=Q3Ck0QQ2RlCVH4V9Qw0A:9 a=QEXdDO2ut3YA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22 a=Vxmtnl_E_bksehYqCbjh:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0NyBTYWx0ZWRfX07PkcpbviadA
+ GV9bf4v47RkJT6IY6npBzB2sJTccZffeVrX20AszqDOKPCPdvN46AwgX32SoG4XZwR1zG4wktOx
+ 7n63JttN75Vqc5aaZwcNO7iVO1KPBafjLzPKY1ISqDRzXGgOrmkuhLif77hYo6fji1vnb4YQe/G
+ yOzoBGjhFnl//DiKiXfHEh0jPVpC9+X18p608X5hFPlC9AVWKzxJdBRg/5hnevhxvpM836fY6qa
+ Mh+LeGI3wKUBjVAojCekMa1PTzeNoG5Pfw5GKrwn8Go9LJ5kltkZY4nAZESK4hfEve6d5DNFxpV
+ MbHr2I3IHP8dL6ORWSeGglMz7BCmf6/z36waPBBaHUd4HIKA+2EB4ZETN0T+xSS4j3OoyxH6oYw
+ KMZmyzwhFPTVH6K6WEhoBnyMlx1Rj1b0ozIOOEFkZRWMuREYn29cvaOl/KUBFycgt67pGuuuqDK
+ Ylr3bk2syjDDyRAvWlg==
+X-Proofpoint-ORIG-GUID: J0gR0JUmh9an72PesEKFtIxPdo1cpNH5
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0NyBTYWx0ZWRfX27XY7cSXaer7
+ kO5LK5ela4wYomy6aHgFrs/J2c2DQKqaWwkHx5POdgoKljMkg2w+jhh650KDKX8BMd1XtCc6+yc
+ AbP6OsNcKvG7U+6k1fp0RJEic5y7W40=
+X-Proofpoint-GUID: J0gR0JUmh9an72PesEKFtIxPdo1cpNH5
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 spamscore=0 clxscore=1015 bulkscore=0
- lowpriorityscore=0 priorityscore=1501 impostorscore=0 phishscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180046
+ suspectscore=0 malwarescore=0 bulkscore=0 priorityscore=1501 impostorscore=0
+ adultscore=0 lowpriorityscore=0 phishscore=0 spamscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180047
 
-On 12/2/26 10:59 AM, Wenmeng Liu wrote:
-> The Eliza MTP carries two PM8010 PMICs (IDs "m" and "n") that supply the
-> camera rails. Add the pm8010-eliza.dtsi describing both PMICs and their
-> thermal zones, and instantiate their RPMh regulators on the MTP.
-> 
-> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-> ---
+The Gen1 firmware misbehaves under iris in ways it doesn't under the
+venus driver on the same firmware, and in each case iris talks to it
+differently from venus.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+On SC7280 the firmware crashes when a client starts the capture queue
+before the first sequence change, which FFmpeg does: iris programs the
+output port and queues output buffers before the stream headers have
+been parsed, venus waits for the event. It also crashes when the output
+queue is stopped after the capture queue: iris then stops the session
+with input buffers still in the firmware, venus flushes them first. On
+RB3 Gen2 most FFmpeg H.264 decodes and every VP9 stream with a
+resolution change end in one of these crashes.
 
-Konrad
+What happens after a crash made things worse. iris restarts the firmware
+right away, and the sessions that were open keep sending commands to the
+new firmware, which crashes it again; venus keeps them away from it. A
+firmware error arriving while the device is being closed could also hit
+vb2 queues that close() had already freed. Restarting the firmware could
+deadlock: powering off waits for the interrupt thread while holding the
+lock that thread needs, and a crash reported only through the watchdog
+interrupt was never recovered from at all on Gen1.
+
+On QCM2290 the firmware occasionally stops answering commands during
+long decoding runs. iris never releases its internal buffers at session
+end and reprograms the codec power collapse on every resume; venus does
+neither. Fixing both makes the stall rarer. Some streams still deadlock
+the firmware: HEVC TILES_A_Cisco_2 hangs its VPP block on every frame,
+and the firmware then sits idle without a watchdog or a system error.
+iris only failed the waiting session, so the decoder stayed unusable
+until a reboot; a command timeout now restarts the firmware.
+
+Resolution changes go wrong on QCM2290 as well. A client that
+acknowledges one with V4L2_DEC_CMD_START, as FFmpeg does when the format
+stays the same, gets the session resumed twice and without any DPBs,
+since the flush on the event returned them all; the firmware stops and
+then crashes when the client tears down. A client that restarts the
+capture queue instead, as GStreamer does, gets the DPBs replaced even
+when the firmware said they still fit, and VP9 inter-frame resizes crash
+the firmware. The downstream driver requeues the DPBs it has in both
+cases. When a resolution change needs bigger DPBs, the firmware keeps
+some of the old ones as references; iris looks returned DPBs up by an
+index that the new DPBs reuse, so it frees old DPBs the firmware is
+still reading from and queues them again although they are too small.
+
+A decoder stop command that arrives after a session was killed builds
+its packet in the freed Gen2 command buffer.
+
+Streams the decoder can't handle are never reported to the client
+either. When the firmware flags one at the sequence change, as it does
+for interlaced H.264 and for some HEVC range extension streams, iris
+only marks the instance as failed, so the client waits until it times
+out. Buffers queued before streaming starts are then completed with an
+error, which trips a vb2 warning. The vb2 change depends on the one
+making the queues fail and should go to stable together with it.
+
+The Gen2 firmware has the same trouble with FFmpeg starting the capture
+queue before the first sequence change: it either fails the session or
+pauses both ports, which iris turns into a resolution change and FFmpeg
+into the end of the stream, so iris now waits for the sequence change on
+Gen2 too. The Gen2 firmware also returns an empty capture buffer for
+every picture it doesn't output; iris hands these to the client flagged
+as errors, and FFmpeg outputs them as extra frames, so they now go back
+to the firmware. The Gen1 firmware does the same with VP9 hidden frames
+and HEVC pictures not meant for output, flagged as dropped, and those go
+back as well. At a VP9 resize it returns all DPBs but keeps reading
+the old ones as references, while iris frees them right away; on QCM2290
+that ends in an SMMU fault and a firmware watchdog. Those DPBs are now
+kept until the next keyframe. Last, iris limits H.264 and HEVC on the
+AR50LT Gen2 firmware to levels 4.2 and 4.1, below the 5.0 the firmware
+decodes, which makes GStreamer refuse three HEVC conformance vectors.
+
+FFmpeg also stops or hangs at a mid-stream resolution change. iris
+reports the LAST buffer of the change as the end of the stream, and
+completes a buffer queued while FFmpeg restarts the capture queue as
+another LAST buffer. On Gen2, iris sends the event while the firmware is
+still returning the old frames; FFmpeg restarts the capture queue before
+the firmware ends the old sequence, and the decoder never resumes. The
+event now comes with the LAST buffer.
+
+On QCM2290 iris also refused streams smaller than 128x128, although the
+decoder handles them down to 96x96.
+
+Fluster, next-20261215 without and with this series, one run of each
+suite:
+
+                             H.264       HEVC        VP9
+  RB3 Gen2  Gen1  FFmpeg     29 -> 77    87 -> 130   145 -> 176
+                  GStreamer  78          133         232 -> 233
+            Gen2  FFmpeg     11 -> 76    83 -> 130   87 -> 175
+                  GStreamer  77          140 -> 142  232
+  RB1       Gen1  FFmpeg     77          109 -> 123  156 -> 173
+                  GStreamer  78          111 -> 124  111 -> 120
+            Gen2  FFmpeg     74 -> 76    116 -> 123  157 -> 173
+                  GStreamer  77          109 -> 113  204 -> 207
+  RB5       Gen1  FFmpeg     77          128 -> 130  159 -> 176
+                  GStreamer  78          133         232 -> 233
+
+out of 135 H.264, 147 HEVC and 305 VP9 vectors. The numbers were
+measured with v1. For v2, the suites most likely to change were rerun:
+FFmpeg HEVC with both firmware versions and FFmpeg and GStreamer VP9
+with Gen2 firmware on RB3 Gen2, and FFmpeg HEVC on RB5. They gave the
+same results vector for vector. RB1 Gen1 GStreamer VP9 depended on a
+patch dropped in v2; its figure is from the media CI run of v2,
+https://gitlab.freedesktop.org/lumag/media-kernel/-/pipelines/1825055,
+which allows retries. Without the series, each
+RB1 Gen1 HEVC and VP9 suite needed its own boot, as TILES_A_Cisco_2 left
+the firmware dead for the rest of the run; with the series all suites
+ran in one boot. VPSSPSPPS_A_MainConcept_1 fails intermittently with
+GStreamer, with and without the series: GStreamer before 1.28.9 cancels
+the resolution change of the last frame when the stream ends right after
+it. Some counts also move by vectors that pass intermittently with and
+without the series, such as MR1_MW_A, MR2_MW_A and MR4_TANDBERG_C; the
+lists below leave those out.
+
+Firmware crashes on RB3 Gen2 with Gen1 firmware go from 132 to none over
+the three suites, with no kernel oops. vp90-2-22-svc_1280x720_3, which
+crashed the firmware on every board, no longer does on RB3 Gen2 and RB1.
+On RB1, the VP9 suite goes from 7 firmware crashes to none with FFmpeg,
+and from 10 to 1 with GStreamer. Interlaced H.264 now fails straight
+away with FFmpeg on RB3 Gen2 instead of timing out. With Gen2 firmware,
+the FFmpeg VP9 suite no longer causes SMMU faults, firmware watchdogs or
+the NULL pointer dereference in the stop command on RB1 and RB3 Gen2;
+without the series it hit all three on both boards.
+
+Vectors that now pass:
+
+RB3 Gen2, Gen1, FFmpeg H.264:
+  BA2_Sony_F, BA3_SVA_C, BAMQ1_JVC_C, BAMQ2_JVC_C, BASQP1_Sony_C,
+  BA_MW_D, CABA1_Sony_D, CABA2_Sony_E, CABA3_SVA_B, CABA3_TOSHIBA_E,
+  CABACI3_Sony_B, CANL1_TOSHIBA_G, CANL2_SVA_B, CANL2_Sony_E,
+  CANL3_SVA_B, CANL3_Sony_C, CAPCM1_Sand_E, CAPCMNL1_Sand_E,
+  CAPM3_Sony_D, CAQP1_Sony_B, CI1_FT_B, CI_MW_D, CVBS3_Sony_C,
+  CVSE3_Sony_H, HCBP1_HHI_A, HCMP1_HHI_A, LS_SVA_D, MIDR_MW_D, MPS_MW_A,
+  MR2_TANDBERG_E, MR4_TANDBERG_C, MR5_TANDBERG_C, NL1_Sony_D,
+  NL2_Sony_H, NLMQ1_JVC_C, NLMQ2_JVC_C, NRF_MW_E, SVA_BA1_B, SVA_BA2_D,
+  SVA_Base_B, SVA_CL1_E, SVA_FM1_E, SVA_NL1_B, SVA_NL2_E
+
+RB3 Gen2, Gen1, FFmpeg HEVC:
+  AMVP_A_MTK_4, CIP_C_Panasonic_2, EXT_A_ericsson_4, FILLER_A_Sony_1,
+  HRD_A_Fujitsu_3, LTRPSPS_A_Qualcomm_1, MERGE_A_TI_3, MERGE_B_TI_3,
+  MERGE_C_TI_3, MERGE_D_TI_3, MERGE_E_TI_3, MERGE_F_MTK_4,
+  NUT_A_ericsson_5, OPFLAG_A_Qualcomm_1, OPFLAG_B_Qualcomm_1,
+  OPFLAG_C_Qualcomm_1, PMERGE_A_TI_3, PMERGE_B_TI_3, PMERGE_C_TI_3,
+  PMERGE_E_TI_3, PPS_A_qualcomm_7, PS_B_VIDYO_3, RAP_A_docomo_6,
+  RPLM_B_qualcomm_4, RPS_A_docomo_5, RPS_C_ericsson_5, RPS_E_qualcomm_5,
+  SAO_A_MediaTek_4, SAO_E_Canon_4, SAO_F_Canon_3, SAO_G_Canon_3,
+  SLPPLP_A_VIDYO_2, TMVP_A_MS_3, TSCL_B_VIDYO_4, VPSID_A_VIDYO_2,
+  WPP_A_ericsson_MAIN_2, WPP_C_ericsson_MAIN_2, WPP_F_ericsson_MAIN_2,
+  WP_B_Toshiba_3, cip_B_NEC_3, ipcm_A_NEC_3, ipcm_D_NEC_3
+
+RB3 Gen2, Gen1, FFmpeg VP9:
+  vp90-2-03-size-* (10), vp90-2-02-size-130x132, vp90-2-02-size-132x130,
+  vp90-2-02-size-178x180, vp90-2-02-size-180x178,
+  vp90-2-02-size-lf-1920x1080, vp90-2-07-frame_parallel,
+  vp90-2-08-tile_1x2, vp90-2-08-tile_1x2_frame_parallel,
+  vp90-2-08-tile_1x4, vp90-2-08-tile_1x4_frame_parallel, vp90-2-09-aq2,
+  vp90-2-09-lf_deltas, vp90-2-10-show-existing-frame,
+  vp90-2-10-show-existing-frame2, vp90-2-11-size-351x287,
+  vp90-2-11-size-351x288, vp90-2-11-size-352x287, vp90-2-15-segkey_adpq,
+  vp90-2-16-intra-only, vp90-2-20-big_superframe-01,
+  vp90-2-20-big_superframe-02
+
+RB3 Gen2, Gen1, GStreamer VP9:
+  vp90-2-16-intra-only
+
+RB3 Gen2, Gen2, FFmpeg H.264:
+  AUD_MW_E, BA1_FT_C, BA1_Sony_D, BA2_Sony_F, BAMQ1_JVC_C, BAMQ2_JVC_C,
+  BANM_MW_D, BASQP1_Sony_C, BA_MW_D, CABA1_SVA_B, CABA1_Sony_D,
+  CABA2_SVA_B, CABA2_Sony_E, CABA3_SVA_B, CABA3_Sony_C, CABA3_TOSHIBA_E,
+  CABACI3_Sony_B, CABAST3_Sony_E, CABASTBR3_Sony_B, CANL1_SVA_B,
+  CANL1_Sony_E, CANL1_TOSHIBA_G, CANL2_SVA_B, CANL2_Sony_E, CANL3_SVA_B,
+  CANL3_Sony_C, CANL4_SVA_B, CAPCM1_Sand_E, CAPCMNL1_Sand_E,
+  CAPM3_Sony_D, CAQP1_Sony_B, CI1_FT_B, CI_MW_D, CVBS3_Sony_C,
+  CVSE3_Sony_H, CVSEFDFT3_Sony_E, CVWP1_TOSHIBA_E, CVWP2_TOSHIBA_E,
+  CVWP3_TOSHIBA_E, HCBP1_HHI_A, HCMP1_HHI_A, LS_SVA_D, MIDR_MW_D,
+  MPS_MW_A, MR1_BT_A, MR2_TANDBERG_E, MR3_TANDBERG_B, MR4_TANDBERG_C,
+  MR5_TANDBERG_C, NL1_Sony_D, NL2_Sony_H, NL3_SVA_E, NLMQ1_JVC_C,
+  NLMQ2_JVC_C, NRF_MW_E, SL1_SVA_B, SVA_BA2_D, SVA_Base_B, SVA_CL1_E,
+  SVA_FM1_E, SVA_NL1_B, SVA_NL2_E
+
+RB3 Gen2, Gen2, FFmpeg HEVC:
+  AMVP_A_MTK_4, AMVP_B_MTK_4, BUMPING_A_ericsson_1, CIP_A_Panasonic_3,
+  CIP_C_Panasonic_2, EXT_A_ericsson_4, FILLER_A_Sony_1,
+  LTRPSPS_A_Qualcomm_1, MERGE_A_TI_3, MERGE_B_TI_3, MVCLIP_A_qualcomm_3,
+  NUT_A_ericsson_5, NoOutPrior_A_Qualcomm_1, NoOutPrior_B_Qualcomm_1,
+  OPFLAG_B_Qualcomm_1, OPFLAG_C_Qualcomm_1, PMERGE_A_TI_3,
+  PMERGE_B_TI_3, PMERGE_C_TI_3, PMERGE_D_TI_3, PMERGE_E_TI_3,
+  POC_A_Bossen_3, PS_B_VIDYO_3, RAP_A_docomo_6, RPLM_A_qualcomm_4,
+  RPLM_B_qualcomm_4, RPS_A_docomo_5, RPS_C_ericsson_5, RPS_F_docomo_2,
+  SAO_A_MediaTek_4, SAO_E_Canon_4, SAO_F_Canon_3, SAO_G_Canon_3,
+  SLPPLP_A_VIDYO_2, TMVP_A_MS_3, TSCL_A_VIDYO_5, TSCL_B_VIDYO_4,
+  VPSID_A_VIDYO_2, WPP_A_ericsson_MAIN_2, WPP_F_ericsson_MAIN_2,
+  WP_A_Toshiba_3, WP_B_Toshiba_3, ipcm_A_NEC_3, ipcm_C_NEC_3,
+  ipcm_D_NEC_3, ipcm_E_NEC_2
+
+RB3 Gen2, Gen2, GStreamer HEVC:
+  RAP_A_docomo_6
+
+RB3 Gen2, Gen2, FFmpeg VP9:
+  vp90-2-02-size-* (7), vp90-2-03-size-* (59), vp90-2-00-quantizer-09,
+  vp90-2-00-quantizer-52, vp90-2-00-quantizer-53, vp90-2-03-deltaq,
+  vp90-2-07-frame_parallel, vp90-2-08-tile_1x2,
+  vp90-2-08-tile_1x2_frame_parallel, vp90-2-08-tile_1x4,
+  vp90-2-08-tile_1x4_frame_parallel, vp90-2-09-aq2, vp90-2-09-lf_deltas,
+  vp90-2-10-show-existing-frame, vp90-2-10-show-existing-frame2,
+  vp90-2-11-size-351x287, vp90-2-11-size-351x288,
+  vp90-2-11-size-352x287, vp90-2-15-segkey_adpq, vp90-2-19-skip,
+  vp90-2-19-skip-01, vp90-2-19-skip-02, vp90-2-20-big_superframe-01,
+  vp90-2-20-big_superframe-02
+
+RB1, Gen1, FFmpeg HEVC:
+  OPFLAG_B_Qualcomm_1, OPFLAG_C_Qualcomm_1, TMVP_A_MS_3, TSCL_A_VIDYO_5,
+  TSCL_B_VIDYO_4, TSKIP_A_MS_3, VPSID_A_VIDYO_2, WPP_A_ericsson_MAIN_2,
+  WPP_B_ericsson_MAIN_2, WPP_C_ericsson_MAIN_2, WPP_F_ericsson_MAIN_2,
+  WP_A_Toshiba_3, WP_B_Toshiba_3
+
+RB1, Gen1, GStreamer HEVC:
+  TMVP_A_MS_3, TSCL_A_VIDYO_5, TSCL_B_VIDYO_4, TSKIP_A_MS_3,
+  VPSID_A_VIDYO_2, WPP_A_ericsson_MAIN_2, WPP_B_ericsson_MAIN_2,
+  WPP_C_ericsson_MAIN_2, WPP_F_ericsson_MAIN_2, WP_A_Toshiba_3,
+  WP_B_Toshiba_3
+
+RB1, Gen1, FFmpeg VP9:
+  vp90-2-02-size-lf-1920x1080, vp90-2-07-frame_parallel,
+  vp90-2-08-tile_1x2, vp90-2-08-tile_1x2_frame_parallel,
+  vp90-2-08-tile_1x4, vp90-2-08-tile_1x4_frame_parallel, vp90-2-09-aq2,
+  vp90-2-09-lf_deltas, vp90-2-10-show-existing-frame,
+  vp90-2-10-show-existing-frame2, vp90-2-11-size-351x287,
+  vp90-2-11-size-351x288, vp90-2-11-size-352x287, vp90-2-15-segkey_adpq,
+  vp90-2-16-intra-only, vp90-2-20-big_superframe-01,
+  vp90-2-20-big_superframe-02
+
+RB1, Gen1, GStreamer VP9 (from the media CI):
+  vp90-2-03-size-* (10), vp90-2-21-resize_inter-* (2),
+  vp90-2-14-resize-10frames-fp-tiles-1-4,
+  vp90-2-14-resize-10frames-fp-tiles-2-4, vp90-2-16-intra-only
+
+RB1, Gen2, FFmpeg HEVC:
+  BUMPING_A_ericsson_1, NUT_A_ericsson_5, NoOutPrior_A_Qualcomm_1,
+  NoOutPrior_B_Qualcomm_1, OPFLAG_B_Qualcomm_1, OPFLAG_C_Qualcomm_1,
+  RAP_A_docomo_6
+
+RB1, Gen2, GStreamer HEVC:
+  DELTAQP_A_BRCM_4, LS_A_Orange_2, LS_B_Orange_4, RAP_A_docomo_6
+
+RB1, Gen2, FFmpeg VP9:
+  vp90-2-02-size-lf-1920x1080, vp90-2-07-frame_parallel,
+  vp90-2-08-tile_1x2, vp90-2-08-tile_1x2_frame_parallel,
+  vp90-2-08-tile_1x4, vp90-2-08-tile_1x4_frame_parallel, vp90-2-09-aq2,
+  vp90-2-09-lf_deltas, vp90-2-10-show-existing-frame,
+  vp90-2-10-show-existing-frame2, vp90-2-11-size-351x287,
+  vp90-2-11-size-351x288, vp90-2-11-size-352x287, vp90-2-15-segkey_adpq,
+  vp90-2-20-big_superframe-01, vp90-2-20-big_superframe-02
+
+RB1, Gen2, GStreamer VP9:
+  vp90-2-18-resize, vp90-2-21-resize_inter_320x240_5_1-2,
+  vp90-2-21-resize_inter_320x240_7_1-2
+
+RB5, Gen1, FFmpeg HEVC:
+  OPFLAG_B_Qualcomm_1, OPFLAG_C_Qualcomm_1
+
+RB5, Gen1, FFmpeg VP9:
+  vp90-2-02-size-lf-1920x1080, vp90-2-07-frame_parallel,
+  vp90-2-08-tile_1x2, vp90-2-08-tile_1x2_frame_parallel,
+  vp90-2-08-tile_1x4, vp90-2-08-tile_1x4_frame_parallel, vp90-2-09-aq2,
+  vp90-2-09-lf_deltas, vp90-2-10-show-existing-frame,
+  vp90-2-10-show-existing-frame2, vp90-2-11-size-351x287,
+  vp90-2-11-size-351x288, vp90-2-11-size-352x287, vp90-2-15-segkey_adpq,
+  vp90-2-16-intra-only, vp90-2-20-big_superframe-01,
+  vp90-2-20-big_superframe-02
+
+RB5, Gen1, GStreamer VP9:
+  vp90-2-16-intra-only
+
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+---
+Changes in v2:
+- Defer capture set-up: refuse held buffers too small for the stream
+  (Sashiko)
+- Defer capture set-up: check session limits, don't wait for the firmware
+  in the interrupt thread (Sashiko)
+- Defer capture set-up: check the state under the lock in stop_streaming
+  (Sashiko)
+- m2m context: fix use-after-free of control event subscriptions (Sashiko)
+- Firmware restart: take the core lock, fail all sessions, ignore sessions
+  that already got an error (Sashiko)
+- Returned Gen2 DPBs: limit how many are kept, free them when the session
+  closes or the queue stops (Sashiko)
+- Sessions lost in a crash: wait for the close of a failed session, handle
+  a failed session open (Sashiko)
+- Core lock deadlock: cover Gen2, stop the interrupt and the delayed work
+  on removal (Sashiko)
+- DEC_CMD_START: fix races with the flush, recheck the state after the wait
+  (Sashiko)
+- Keep the DPBs: replace them when there are too few or they are too small
+  (Sashiko)
+- Gen2 resolution change: don't lose a held-back event when a queue stops
+  (Sashiko)
+- Internal buffers: don't walk the list while the lock is dropped, keep
+  buffers the firmware failed to release (Sashiko)
+- Drop "report VP9 visible-size changes on AR50LT firmware", to be reworked
+  and posted separately
+- Rerun the RB3 Gen2 and RB5 suites likely to change: same results, and
+  FFmpeg HEVC Main10 no longer crashes the Gen2 firmware as with v1
+- RB1 Gen1 GStreamer VP9 results from the media CI, without the dropped
+  patch
+- Link to v1: https://patch.msgid.link/20261217-iris-gen1-fixes-v1-0-8ee658176c5f@oss.qualcomm.com
+
+---
+Dmitry Baryshkov (26):
+      media: iris: defer Gen1 decoder capture set-up until the first sequence change
+      media: iris: defer Gen2 decoder capture set-up until the first sequence change
+      media: iris: keep returned Gen2 DPBs until the next keyframe
+      media: iris: don't free the m2m context while the session is still live
+      media: iris: don't send commands for sessions lost in a firmware crash
+      media: iris: don't wait for the interrupt thread with the core lock held
+      media: iris: recover from a watchdog interrupt on Gen1 firmware
+      media: iris: restart firmware that stops answering session commands
+      media: iris: flush the Gen1 decoder before stopping the session
+      media: iris: send a single CONTINUE when resuming a Gen1 decoder
+      media: iris: requeue the DPBs when V4L2_DEC_CMD_START ends a resolution change
+      media: iris: keep the DPBs over a resolution change that fits them
+      media: iris: refuse decoder and encoder commands after a session error
+      media: iris: free the DPBs the Gen1 firmware returns after a resolution change
+      media: iris: fail the queues on content the decoder can't handle
+      media: iris: don't complete buffers queued before streaming starts
+      media: iris: don't signal end of stream on a resolution change LAST buffer
+      media: iris: don't return a LAST buffer while the capture queue starts
+      media: iris: hold back a Gen2 resolution change until the old sequence ends
+      media: iris: return empty Gen2 capture buffers to the firmware
+      media: iris: return dropped Gen1 capture buffers to the firmware
+      media: iris: allow level 5.0 H.264 and HEVC streams on Agatti with Gen2 firmware
+      media: iris: release internal buffers before ending a Gen1 session
+      media: iris: don't reprogram codec power collapse on resume
+      media: iris: ignore Gen1 flush returns that carry no buffer
+      media: iris: decode streams down to 96x96 on AR50LT
+
+ drivers/media/platform/qcom/iris/iris_buffer.c     |  83 +++++++++--
+ drivers/media/platform/qcom/iris/iris_buffer.h     |   6 +
+ drivers/media/platform/qcom/iris/iris_common.c     |  22 ++-
+ drivers/media/platform/qcom/iris/iris_common.h     |   1 +
+ drivers/media/platform/qcom/iris/iris_core.c       |  19 +++
+ drivers/media/platform/qcom/iris/iris_core.h       |   5 +
+ drivers/media/platform/qcom/iris/iris_hfi_common.c |   8 +-
+ .../platform/qcom/iris/iris_hfi_gen1_command.c     |  66 ++++++---
+ .../platform/qcom/iris/iris_hfi_gen1_response.c    |  62 +++++---
+ drivers/media/platform/qcom/iris/iris_hfi_gen2.c   |  10 +-
+ drivers/media/platform/qcom/iris/iris_hfi_gen2.h   |   4 +
+ .../platform/qcom/iris/iris_hfi_gen2_command.c     |  49 +++++--
+ .../platform/qcom/iris/iris_hfi_gen2_response.c    |  94 ++++++++++--
+ drivers/media/platform/qcom/iris/iris_hfi_queue.c  |   9 +-
+ drivers/media/platform/qcom/iris/iris_hfi_queue.h  |   3 +-
+ drivers/media/platform/qcom/iris/iris_instance.h   |  12 ++
+ .../platform/qcom/iris/iris_platform_common.h      |   2 +
+ .../platform/qcom/iris/iris_platform_vpu_ar50lt.c  |   2 +
+ drivers/media/platform/qcom/iris/iris_probe.c      |   2 +-
+ drivers/media/platform/qcom/iris/iris_state.c      |   6 +
+ drivers/media/platform/qcom/iris/iris_utils.c      |  31 ++++
+ drivers/media/platform/qcom/iris/iris_utils.h      |   1 +
+ drivers/media/platform/qcom/iris/iris_vb2.c        |  42 ++++--
+ drivers/media/platform/qcom/iris/iris_vb2.h        |   1 +
+ drivers/media/platform/qcom/iris/iris_vdec.c       | 160 +++++++++++++++++++--
+ drivers/media/platform/qcom/iris/iris_vdec.h       |   1 +
+ drivers/media/platform/qcom/iris/iris_vidc.c       |  36 ++---
+ drivers/media/platform/qcom/iris/iris_vpu_common.c |   7 +-
+ 28 files changed, 603 insertions(+), 141 deletions(-)
+---
+base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
+change-id: 20261205-iris-gen1-fixes-70276dfec908
+
+Best regards,
+--  
+With best wishes
+Dmitry
+
