@@ -1,93 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.23
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797578915;
-	b=qqra4SI6sV0SKKEttzMao2+39XVVJxF1ca+uklqXtM9dyBCvccA3ndtnj/W9I3DPxtGV
-	 wv8+4PWAw52k5b8gg7npjXYh3Qy4XKaN8KvLcAO3nm6ecTKRJHc8K6851VAQuu0Gu2lER
-	 b2MxXmBtCi3Zfs/ufEsCTRqXX3h0ptrcH0SV3b+L+tLOS0Api1yPuskug3s5T7jEcumyq
-	 diyKo6upJ7RdgLs/FazJsATjyPUVh3AafjvIfgQj7Q6OYmLwLAiiV09ckiUWpd7dHgzP5
-	 RgKIp+bZJRYhIcyA6sfH3Fo+P559KjpHmVQ7/y10CuzOa9PHcVTHi1bkhiz1F9rqtsg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578915;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=XYakM0FXg1MB7LkAmjjlKwow5xOlCwEVrSlywJjvw2Q=;
-	b=bN9QbMK+m6NkZx+QFNQ6XDtLFOY5dUzjW6Ouzk+Hkm1P24QnXUxy276fTqr32Medl4Y+
-	 1BNH/+Rf7Usfny9UgXT/Fp591vmcNdP70HYQQbVTrmnGKwcjwcqOAVCIa2/8PzWBaM0vv
-	 +WNgEyARg1D0nyQqngTfcZhiUBnO3pyw68Y4jsKhYIfQYZ3V7wn5PTfQzonRakRnAcXVZ
-	 snucKeqtNsmlr47owRnJTdmXibALbIb5UzqO/BA1nli9PLsjpdUCfadyqP1ZmPVHrX9OH
-	 oQ/073ebush3d+8GDDC0i1hjDpbPT1dd8sQWCFPO3dadsAE4eWdia7IVmsjXUvRXmhA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Sui43GwJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.23
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011023.outbound.protection.outlook.com [52.101.70.23])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797578933;
+	b=DSp8+b3CQxlAAzSUlsQu6YxDnvFb1EoHuPHu2bWTK394njT2IOwSGPj5o0x0GoZKunET
+	 ReBtshRugBOdUX1hoNye0MPCRTLikIEwIgkvB7KJdRor1v0w5AEhrj2TEb62CyjqL8f2P
+	 dDoeRW015FWhb8Mu/6SPCsfioP6uI0I/nkAXzAlKGfX8aqASBvCJ+T1NHpTooLKSO0Br3
+	 p9jxC5DynBRPUS2UOSDbcVPyin8DSo1d1NlOIp3e0oelw6E9U/mztHgKpjGnocQ6ktdp5
+	 aJ3PFdJWM8N9sLdXXfOXj3f7UJg39ZC3+yShqvvkz4toQlM+5dsFQkoNn0mhyz8Rqeg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578933;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=y/2lmMwfxV8mAoxW0fx6fgGNkWPiIFNXT/ujroj9XG0=;
+	b=kZBGCQ3FgfRPOZ2w1tIhBGyEG/qUJZk1xPdrWYCMYwlYXRf8jklFZVfWuLDGmDiTd8c0
+	 hIc90oBG81C6OMNzJ+RXmHeBr7LmY+crhCkRUIYGiEpytTgvB1ufSIBC+7j4k2hyyIiHF
+	 Vr1hEWUU290wLDgwyAkfpnmDF/vgz4BR0Iph/duJ5y9BqLxdo4RnlWe4nEdmVTpH8BLXQ
+	 DBOP/3CLsMFf6hMZP43QGRxPZYirsRPWC8LKvA2OrkG6oaXy3AX0eQytVauBN03aFMzWh
+	 LVzwru+9j2qLR599zUf6fMQybIkChszk8Ox/IuR/QVWJCOvnYPnxGVO3UegO5LSeuJQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--cchihchien.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HvATUYgm;
+	arc=none smtp.remote-ip=209.85.215.197
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58D72606A331;
-	Fri, 18 Dec 2026 07:28:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58D72606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A35D606A687
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 07:28:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A35D606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--cchihchien.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Sui43GwJ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=k+FJLZx8iP/JtpImbiEhVSbzc2maDRwVEyRFgtn+fSV+PBJAFN+NQ25CtOHgp8efftLQy54iM5z27rGLDG+XmAx3NX9yPeHQzQY/WJvyp/u07KD76sLyrFTdNc/XXvAdIm9Zi4AfxhO604bqgP94J4gvFSM0T/b9ubKfQsPwHpnIDpkC2GPg/pKZZ2F1Wuq3DlNd2jFucyqD1J/WEEWCwhyLbG/uRqQt4J7IeFDqD2c2Z/8aGNhcOpgypITmV8mo3K4YgYPBso7UeWN/JwOk6bD5S8dwz5cz0Pk3E9QHpiA4njbERSMJ6cskupbDG08/SrVFtSLN+hPKY12X69IdXQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=XYakM0FXg1MB7LkAmjjlKwow5xOlCwEVrSlywJjvw2Q=;
- b=SMTFplJazyTPIIfEFaRCgD9tGqmlPCODcUNepK3VbRayfvk8Sn4fzZ2YpYc2TpGHhLAiI9+gonpPdfFWhHnjC8+XMDDGGpCMQe61xgF1y8JBOtRHYjXv7SeY1n64W+nF0eedDx6A1cDEmwI5vF3ntei5wwi8gptwuYpLov+/n5Dbywu0BrIz+kx5eq2evFqQR7RRLny6CEqfhirBj+1g+uLtPcXFgckzkUnZP27Z/HuhVqxlireQH+AyHOojZuTbF0Pk/QM1rCfA/CLZZwaVg+Ua5x92MY1fGGAVNcruobjBx2Zgh4nRXAmulZ9k1mqelCb5qJQQtK6l8uMCHmnH/Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=XYakM0FXg1MB7LkAmjjlKwow5xOlCwEVrSlywJjvw2Q=;
- b=Sui43GwJ1fbJ9oyrBcEVYWQqgp0Td5ccm9/VP1MTjedxRN0IQDHGlY2KIlL12M/K/vHMe3Wt43nmvsZnjJtMJB26dm3gXYczRl0Dr0A6Si+uT9HpkoyWz+nB8czKWpDCarYvpidWYYe2E9A6/Q0HPSkUHgT4gZifvfERJGRBgN5rDerYx7mNWxDAOnBmCnkbkzEDP/x9wu4OPxdlZu3F1QmGNExuyWvo7AJUMfBef42Pt/Ww0kehg8qRJhFH3R4n2zKnq3941opMZgnxEi8Ysjg5OTtc2r05Npv0hFTsAn7EA/H+Ydy1tQ8BRqnxXJXOR2PjAvQ3J0LDjnUpZNoPYQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from DB7PR04MB4698.eurprd04.prod.outlook.com (2603:10a6:10:1c::21)
- by VI1PR04MB7008.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 07:28:30 +0000
-Received: from DB7PR04MB4698.eurprd04.prod.outlook.com
- ([fe80::c571:bdf2:afe7:c03c]) by DB7PR04MB4698.eurprd04.prod.outlook.com
- ([fe80::c571:bdf2:afe7:c03c%6]) with mapi id 15.21.0709.015; Fri, 18 Dec 2026
- 07:28:30 +0000
-From: Ming Qian <ming.qian@oss.nxp.com>
-Date: Fri, 18 Dec 2026 16:27:11 +0900
-Subject: [PATCH 6/6] media: amphion: Restore VPU setup after power loss
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-amphion-pm-v1-6-280413ab07de@oss.nxp.com>
-References: <20261218-amphion-pm-v1-0-280413ab07de@oss.nxp.com>
-In-Reply-To: <20261218-amphion-pm-v1-0-280413ab07de@oss.nxp.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Hans Verkuil <hverkuil@kernel.org>, 
- Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Frank Li <Frank.Li@nxp.com>, Zhou Peng <eagle.zhou@nxp.com>, 
- linux-imx@nxp.com, imx@lists.linux.dev, linux-media@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Ming Qian <ming.qian@oss.nxp.com>
-X-Mailer: b4 0.15.2
-X-ClientProxiedBy: SG2P153CA0048.APCP153.PROD.OUTLOOK.COM (2603:1096:4:c6::17)
- To DB7PR04MB4698.eurprd04.prod.outlook.com (2603:10a6:10:1c::21)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HvATUYgm
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cc7361c62b9so1185816a12.3
+        for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 23:28:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797578931; x=1798183731; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=y/2lmMwfxV8mAoxW0fx6fgGNkWPiIFNXT/ujroj9XG0=;
+        b=HvATUYgm5gzFtDD/3g6AbgLaa/d9Veydfu9NHLewDHhxFMW2wnTOuEhffrdFmVyRe8
+         qgMGBwqVqtlABLJ3fbH1BVWndD1Th585prRT/W6Vc/puFKggmED7Djw03tRuCn/fxLjk
+         NlhCI61FJjdwn5P+IAQ/adviF/rybEXv2AxlD8AMeiy1ZYLb8caXT5BklUf7RTYaJW6a
+         TnHxOilGyxxcQdlRZwQbDxl2deu0crbOPi3XTy/6flCxVhzrDoKrQ+lrbogRb2BxxnZA
+         NGbPPUbS25Jsbm9O3vGiSjlb5dXChTJnuFO+/edDKoBTWJsv9Z+u/ZlMUVI/HrIXpJY4
+         uUgw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797578931; x=1798183731;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=y/2lmMwfxV8mAoxW0fx6fgGNkWPiIFNXT/ujroj9XG0=;
+        b=nXfxE2fJDuapgpyuCfVb0XwiNTc2woONEjrO331p6EF6p5JgLAWzQsIOic46SCGqMt
+         6mA2YD9cm+ZDXeUSuOpIEJw1kH/g6a4wmt895dABaQweZITAeGYcwxNFct0oy8UmYQHw
+         IIZ0drXwtEUz4/hsoQ+T5tyWn0TBDi0OX135iqtZz9tXOuzONFrOdb6GQLX2Nh7QkBYL
+         dvCov4tLTv6zI9CmkNFNwUnz6PUKshLymbSNSJ2jW38f1zXjgkhrbSbY+EZA548ALgcX
+         CogezilC/E7QwtgGLhqjrtDSrSafocnmIE+6nP9VD6IVMW/2a/2yuCKH1rD04qLGA1Sj
+         RNuQ==
+X-Forwarded-Encrypted: i=1; AL+hErHlyf1qg1wPPuKNzP/+MFiaBQbr4KriGh94dyWS4FlnUP4djYZyvEGGbxyrVXRSCMJ4AWQNR6JLKx03EA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGz3r+EKMkwUDATVIaCpbz54UdaTEewd2hT4rbcq950hNIHvTvF
+	fg6C6Lol3bGMKjpMBdaAL0cyGscRXRZkTtESmIfc/4DY3SLtnWY34+5ack3MhT38ez35tSWTBr7
+	BkItXauOKAwDQkLlDvX0jpQ==
+X-Received: from pgbbc8.prod.google.com ([2002:a65:6d88:0:b0:ce1:67de:bde1])
+ (user=cchihchien job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a20:7d99:b0:423:16f:7548 with SMTP id adf61e73a8af0-429e89a713fmr4220560637.53.1797578931217;
+ Thu, 17 Dec 2026 23:28:51 -0800 (PST)
+Date: Fri, 18 Dec 2026 07:28:28 +0000
+In-Reply-To: <20261218072840.122022-1-cchihchien@google.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -96,270 +78,126 @@ List-Subscribe: <mailto:linux-media+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: DB7PR04MB4698:EE_|VI1PR04MB7008:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 4efb1b56-7707-4122-b4a0-2d09f408b88c
-request-id: 8dbf48ba-d04b-4162-3191-08df5cd883c3
-X-MS-Office365-Filtering-Correlation-Id: 8dbf48ba-d04b-4162-3191-08df5cd883c3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|1800799024|366016|23010399003|376014|11063799006|56012099006|6133799003|22082099003|18002099003|260925021311599003|260925022911599003|260925021911599003|261021121427099003|261022105027099003|261028144727099003|261026140227099003|261009223027099003|261021123027099003|261022075727099003|10067099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	yJOEuxombWuI0Ku2iHXHQBnYfrZdgjXh/e7TqLBLTmK3ZcKc4JeqpIF0+UiKIFcFEHBCVhj3sIs5JjhR9AWbDKdlBV50WonxHhBatdDOZFyVRK9gCbs/4vUjQm4DkmDorpLnMu0Cz61ljnCtzZVY88qdLwEXiCyEaIS8oIjY92Kb8u/kT44JfxOL+GDEueJyq8oIZY8BkNfI09Ld+DL1CJ8zYs7VURbrvPD/kEsapZWCs/dPbDaFatHauBe4lftVQ0Xd4+fRmP/MQprBWtB2zwyQyTLZkxx6C0InLcW/AC1CP6AUH0uZnCtW96tsnZzR0wzrstX3sRS1zdJevEbUNEgCNzBygIKkEp8muAL5rbqWoF1HeO4zZxGP1dnK/DVFqtA1KU1n0Nfm2Hn84SqXyNMFLa7VmFuY7YXELF+FYsKWaFCkPQIaB8opsVPj2cSVBiSWVKTbkAXXJdwWhCt13HQgsyxNwaJBypSu+Hr/dy4c88gQD/n8u5t+eslMV6rlspvMJCNkurC8klbM4JHjYPZkLSmJT/kDgoYAVnzGrrAAacJe+WIxgTpTMFK0C3L47r+HXtf5asPmj6ZIgNv0cdXLQpkHfTK61rAH/QQfK92xWkTq2doXpH37WMW8fm/Tj99uctKaxFoHrXhxFINNw7XTyOTYQfBGS207nVmZ11k=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(1800799024)(366016)(23010399003)(376014)(11063799006)(56012099006)(6133799003)(22082099003)(18002099003)(260925021311599003)(260925022911599003)(260925021911599003)(261021121427099003)(261022105027099003)(261028144727099003)(261026140227099003)(261009223027099003)(261021123027099003)(261022075727099003)(10067099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?S3dZN3Nmblk0WUgzNjZxVzNxMWxWblhxZUVaZXZpQVFoRFU4ZEc2VXNnVnhQ?=
- =?utf-8?B?S0d5NU15ZFc2dXRMQmczTFVJTEpzRDJYa0JCMVRxU3BhZngvR1lVMW9oYXJq?=
- =?utf-8?B?TDlJc3JCOHE0dVBOaGF4a2ErOFpYTXdnM2JIWVJ6NEU0Y2FiNnVRb05sOTVS?=
- =?utf-8?B?dk9OdGFNREROVmxydE1qaTZvZnByakpld0pYaU9hbnFtbERueWJCejhCUEFj?=
- =?utf-8?B?NmlMandZSUR5Qmp4eUtTMlhZQVRlOEZaMEhVNDdlTzd6eVlOVCtGSkFGM3o4?=
- =?utf-8?B?OWg1UGZwU2NtZlhMVlFlNksza0lmb1pxUVZmNGpFQ3lQbVk1dTcxRUt3T3BD?=
- =?utf-8?B?d3VaeGpGcGFCdUcza2NFMDFlczRiV1E4QWpsQnR5SlZXVFI0Y3pRY01GZkY3?=
- =?utf-8?B?TmRDdzNXNWJHeGlsRUxxOWJYUUJ0ZGFSZEVsVEJaUG5VNmJ1emlrM09KSHVY?=
- =?utf-8?B?YUtkSjRNZDdtd2tWVk5sYUIra21vdERRVlBBRmVvUEYxWENVbjhmMyt0Mml3?=
- =?utf-8?B?WU9BOUdETEQ1OXZXOXpFOGQ1OU80UWk3dlgwdWV6WmJmZGwzY0NMUDVxV0RF?=
- =?utf-8?B?bUlCWnBuQm1waVNxRTJ0Y1BUQTVUbS9BbE1Gclp5STIvR2JEZWkzekJWUGJX?=
- =?utf-8?B?b3RPdHlxcjhIK0NXaGpkTXpIZ1BEY1R3ampXSE83b0cyS1JBNUt0SURlUGFz?=
- =?utf-8?B?LzFaR1FPSFRqdlJ5M3hKRVNGdllwemp2RnlWMnVaY2JUTHZjQnY4UWY3K3Ni?=
- =?utf-8?B?c29RaE1HQUNrZ1lxOHRud3NmM3VPeThhQ01kUVZ2UHB6ZlpHL2JYVUR5dmI0?=
- =?utf-8?B?RUROTWh4Zk5tK3RNZVlUcFhBTnhucEFiT2NWMXVOMGFaRlhWZ0gzVm5KYVh5?=
- =?utf-8?B?bDZhYjgrYUhlczRIT2QyQUlGTE5YY2l4b3dDbVEvWHo4eVovbVJpcnNtaXZY?=
- =?utf-8?B?elMrSjFhUGxWTTBZWVRHTkR6SlF1Z3RkR09wYTNsRFdER3VUVEQvSjl5cTk2?=
- =?utf-8?B?aWViWmcxTEdBcG9zOXBxSW1RbXloWWlFZkVIN1ZBc28rWXpuZ3QxMGRsOEY4?=
- =?utf-8?B?ZllLVEQxU2FlbE5kanh3MUcyOUF4bE1JL2pZbUFxeGVzYU5wZktDV09zL2J3?=
- =?utf-8?B?bnJwZHlqZkRNSGg1UVIxSmZLRDhGdGtZT1RSYUYyUHFQK1dxVXpnYVBsQlFk?=
- =?utf-8?B?OEc2MHMyN3RBVnEybGNXZDJCaEc3R1o0SGdlZFZJWFFVSDc3VkVlTVp4L0Ru?=
- =?utf-8?B?aGZiVXpYQS9XM0tGc1RTekhXTnRpK0d5WjNCY2ZiMnNoS21aeTdDRzhITmF4?=
- =?utf-8?B?eXZqYnk1ZTB2RDg2V2p6c2ZlQXdPeFhoK1gxN3lBckwvS21hR3ZkZWZESFU0?=
- =?utf-8?B?a084d29tVFZZMkFSYVZkb1Y0UkV1enhiU1BVT3BRc0FheWI5RTExNzZtamxO?=
- =?utf-8?B?Q09rRUp4RDVpdFZDYzQ1WGdRbUhTZ0FaWVVLN0sxTUlpUzNWV09HSVJ3WG15?=
- =?utf-8?B?RmhkMTJXQk1wR05zbkw2Sk5UVFJFVDNPc0pycGJUN1Zod29aR2lNZi9OWnJH?=
- =?utf-8?B?cjZxNWErMmxHUk45SWVOcndZV3J2dXpJc0t2RVg0ZGdUT01WWmliREFQUnBP?=
- =?utf-8?B?LzhNNHZRMm4wbXl1bzFGNmNkWmFUazhpTnNHYXNpK3BKS3M0cVBYZERkL0x0?=
- =?utf-8?B?eFFjSFZIcTRGL09WL2haZlY2NmxDeHFrWFJUMnk1alp0alIrRjdaTmg2Mi9M?=
- =?utf-8?B?QTF6NzNMRnA3TkFJNXFGamxveXVrYWhxSllpSDllR3QybCtHak1aU25FUHVq?=
- =?utf-8?B?TEx2OHdZYXg4ek8vNnlucVMySEVFQ2JNcUVCV3FHNnFaenA5SHRkUWFkczRL?=
- =?utf-8?B?RHdURjRkcWpCQ1BaWEZLQ2xrcEJGYlVyZnppZVJRR1h6dSt5WUU5QlVXcDFH?=
- =?utf-8?B?MUdQUnBHOXRiRm1mOWZYMEoyNXRxbmdwL2Y2Y3NGeSt1U0dkcFpLdGdZQ1VD?=
- =?utf-8?B?cmpQbEZhMjVBdVUzNXM3eS90QW9PS2tQdkwxOXhyTURRUmVoZXo4d2kxeGxB?=
- =?utf-8?B?VW90dFd1U1ExUERISWVtbXNOTkdpNS9wYm1SMFdYK2pGRmF1aDUyN2lMMVRY?=
- =?utf-8?B?VjJEYVZaZ2hURG1SeWlrNDQ3QWNBQ05ZN295bW1hZ3BYL3ZsdnBmYlJtTkZP?=
- =?utf-8?B?eUJMV1dWREpraEwzbVc4TjRiaGRMdzJwbThBbWlrRW0rS0pHYUliZ245eUFW?=
- =?utf-8?B?NlJrdkZxeXNKVVo0M3IxaUlKRHl2Ri9yS2hoNWR6eDJ2WmMrcmNRaDNCTDNH?=
- =?utf-8?B?bGVUYmVTa0MybHRlQitUc0hxQzc0K2I5aERwaVZlYWhNWEJIZDJGWXd6ZmRO?=
- =?utf-8?Q?T/IEhIwRlrbtpcfmkNIHgpUeGVyDI+JWJ9s1B?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8dbf48ba-d04b-4162-3191-08df5cd883c3
-X-MS-Exchange-CrossTenant-AuthSource: DB7PR04MB4698.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 07:28:30.4157
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 1d9wGXr+ThE1Q7t5fgdpgC0CYQPENOBTMOI45bM+y4ZQ9teFO+hkkaiAgnA47D75wNbHBzjcf/jTDRPXveNdIej+ifY8ZaXvS+VQx6ML8hQGVeI0aNJdSCpCfo8beFmo
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB7008
+Mime-Version: 1.0
+References: <20261218072840.122022-1-cchihchien@google.com>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261218072840.122022-2-cchihchien@google.com>
+Subject: [PATCH 1/9] PCI: Use cached devcap in more places
+From: "Chih-Chien(CC) Chien" <cchihchien@google.com>
+To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
+Cc: Lukas Wunner <lukas@wunner.de>, Logan Gunthorpe <logang@deltatee.com>, 
+	Dongdong Liu <liudongdong3@huawei.com>, Vidya Sagar <vidyas@nvidia.com>, 
+	Smita Koralahalli <Smita.KoralahalliChannabasappa@amd.com>, Jacob Moroni <jmoroni@google.com>, 
+	Logan Odell <loganodell@google.com>, linux-kernel@vger.kernel.org, 
+	Hans Verkuil <hverkuil-cisco@xs4all.nl>, "Chih-Chien(CC) Chien" <cchihchien@google.com>, 
+	Hans Verkuil <hverkuil@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The driver keeps its hardware setup references across runtime suspend.
-If the VPU loses power, it loses its hardware configuration, but the
-driver still treats it as initialized. The firmware can restart, but
-the decoder produces no frames until the hardware is set up again.
+From: Dongdong Liu <liudongdong3@huawei.com>
 
-Release the setup references on runtime suspend and reacquire them
-on resume. Serialize hardware setup so no core starts its firmware
-before shared setup is complete. Keep mailbox channels allocated for
-runtime-active cores across system sleep and restore their hardware
-setup before re-enabling runtime PM.
+Since commit 691392448065 ("PCI: Cache PCIe Device Capabilities register")
+has already added a new member called devcap in struct pci_dev for
+caching the PCIe Device Capabilities register to avoid reading
+PCI_EXP_DEVCAP multiple times, use devcap in more places.
 
-Fixes: 9f599f351e86 ("media: amphion: add vpu core driver")
-Signed-off-by: Ming Qian <ming.qian@oss.nxp.com>
+Also populate pdev->devcap in quirk_intel_qat_vf_cap() so callers using
+the cached devcap do not read 0 on Intel 8086:0443 QAT VFs where
+set_pcie_port_type() did not find the PCIe capability.
+
+Acked-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
+Signed-off-by: Dongdong Liu <liudongdong3@huawei.com>
+[cchihchien: dropped pcie_aspm_cap_init() hunk already upstream, populated
+ pdev->devcap in quirk_intel_qat_vf_cap(), dropped v11 Reviewed-by due to
+ the quirk hunk]
+Signed-off-by: Chih-Chien(CC) Chien <cchihchien@google.com>
 ---
- drivers/media/platform/amphion/vpu.h      |  1 +
- drivers/media/platform/amphion/vpu_core.c | 67 ++++++++++++++++++++++---------
- drivers/media/platform/amphion/vpu_drv.c  |  3 ++
- 3 files changed, 53 insertions(+), 18 deletions(-)
+ drivers/media/pci/cobalt/cobalt-driver.c | 4 ++--
+ drivers/pci/pcie/aspm.c                  | 4 +---
+ drivers/pci/probe.c                      | 7 +------
+ drivers/pci/quirks.c                     | 5 +++--
+ 4 files changed, 7 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/media/platform/amphion/vpu.h b/drivers/media/platform/amphion/vpu.h
-index bfd171a3ded4..bf6415195609 100644
---- a/drivers/media/platform/amphion/vpu.h
-+++ b/drivers/media/platform/amphion/vpu.h
-@@ -61,6 +61,7 @@ struct vpu_dev {
- 	struct platform_device *pdev;
- 	struct device *dev;
- 	struct mutex lock; /* protect vpu device */
-+	struct mutex setup_lock; /* Protect hardware setup and its references */
- 	const struct vpu_resources *res;
- 	struct list_head cores;
+diff --git a/drivers/media/pci/cobalt/cobalt-driver.c b/drivers/media/pci/cobalt/cobalt-driver.c
+index ca96cbe4f194..96021b6407e2 100644
+--- a/drivers/media/pci/cobalt/cobalt-driver.c
++++ b/drivers/media/pci/cobalt/cobalt-driver.c
+@@ -193,11 +193,11 @@ void cobalt_pcie_status_show(struct cobalt *cobalt)
+ 		return;
  
-diff --git a/drivers/media/platform/amphion/vpu_core.c b/drivers/media/platform/amphion/vpu_core.c
-index 0734d731480d..e0c3ae311694 100644
---- a/drivers/media/platform/amphion/vpu_core.c
-+++ b/drivers/media/platform/amphion/vpu_core.c
-@@ -250,11 +250,15 @@ static bool vpu_core_is_exist(struct vpu_dev *vpu, struct vpu_core *core)
- 
- static void vpu_core_get_vpu(struct vpu_core *core)
+ 	/* Device */
+-	pcie_capability_read_dword(pci_dev, PCI_EXP_DEVCAP, &capa);
+ 	pcie_capability_read_word(pci_dev, PCI_EXP_DEVCTL, &ctrl);
+ 	pcie_capability_read_word(pci_dev, PCI_EXP_DEVSTA, &stat);
+ 	cobalt_info("PCIe device capability 0x%08x: Max payload %d\n",
+-		    capa, get_payload_size(capa & PCI_EXP_DEVCAP_PAYLOAD));
++		    pci_dev->devcap,
++		    get_payload_size(pci_dev->devcap & PCI_EXP_DEVCAP_PAYLOAD));
+ 	cobalt_info("PCIe device control 0x%04x: Max payload %d. Max read request %d\n",
+ 		    ctrl,
+ 		    get_payload_size((ctrl & PCI_EXP_DEVCTL_PAYLOAD) >> 5),
+diff --git a/drivers/pci/pcie/aspm.c b/drivers/pci/pcie/aspm.c
+index e7988ab30932..0f7fb1f22771 100644
+--- a/drivers/pci/pcie/aspm.c
++++ b/drivers/pci/pcie/aspm.c
+@@ -1129,7 +1129,6 @@ static void free_link_state(struct pcie_link_state *link)
+ static bool pcie_allow_aspm(struct pci_dev *pdev)
  {
--	core->vpu->get_vpu(core->vpu);
-+	struct vpu_dev *vpu = core->vpu;
-+
-+	mutex_lock(&vpu->setup_lock);
-+	vpu->get_vpu(vpu);
- 	if (core->type == VPU_CORE_TYPE_ENC)
--		core->vpu->get_enc(core->vpu);
--	if (core->type == VPU_CORE_TYPE_DEC)
--		core->vpu->get_dec(core->vpu);
-+		vpu->get_enc(vpu);
-+	else if (core->type == VPU_CORE_TYPE_DEC)
-+		vpu->get_dec(vpu);
-+	mutex_unlock(&vpu->setup_lock);
- }
+ 	struct pci_dev *child;
+-	u32 reg32;
  
- static int vpu_core_register(struct device *dev, struct vpu_core *core)
-@@ -288,7 +292,6 @@ static int vpu_core_register(struct device *dev, struct vpu_core *core)
- 	}
- 
- 	list_add_tail(&core->list, &vpu->cores);
--	vpu_core_get_vpu(core);
- 
- 	return 0;
- error:
-@@ -303,11 +306,27 @@ static int vpu_core_register(struct device *dev, struct vpu_core *core)
- 
- static void vpu_core_put_vpu(struct vpu_core *core)
+ 	/*
+ 	 * Some functions in a slot might not all be PCIe functions,
+@@ -1152,8 +1151,7 @@ static bool pcie_allow_aspm(struct pci_dev *pdev)
+ 		 * Disable ASPM for pre-1.1 PCIe device, we follow MS to use
+ 		 * RBER bit to determine if a function is 1.1 version device
+ 		 */
+-		pcie_capability_read_dword(child, PCI_EXP_DEVCAP, &reg32);
+-		if (!(reg32 & PCI_EXP_DEVCAP_RBER) && !aspm_force) {
++		if (!(child->devcap & PCI_EXP_DEVCAP_RBER) && !aspm_force) {
+ 			pci_info(child, "disabling ASPM on pre-1.1 PCIe device.  You can enable it with 'pcie_aspm=force'\n");
+ 			return false;
+ 		}
+diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+index 8133c67b8632..dfe89479d7d3 100644
+--- a/drivers/pci/probe.c
++++ b/drivers/pci/probe.c
+@@ -2383,7 +2383,6 @@ static void pci_configure_mrrs(struct pci_dev *dev)
+ int pci_configure_extended_tags(struct pci_dev *dev, void *ign)
  {
-+	struct vpu_dev *vpu = core->vpu;
-+
-+	mutex_lock(&vpu->setup_lock);
- 	if (core->type == VPU_CORE_TYPE_ENC)
--		core->vpu->put_enc(core->vpu);
--	if (core->type == VPU_CORE_TYPE_DEC)
--		core->vpu->put_dec(core->vpu);
--	core->vpu->put_vpu(core->vpu);
-+		vpu->put_enc(vpu);
-+	else if (core->type == VPU_CORE_TYPE_DEC)
-+		vpu->put_dec(vpu);
-+	vpu->put_vpu(vpu);
-+	mutex_unlock(&vpu->setup_lock);
-+}
-+
-+static void vpu_core_release_runtime_resources(struct vpu_core *core)
-+{
-+	vpu_mbox_free(core);
-+	vpu_core_put_vpu(core);
-+}
-+
-+static void vpu_core_release_active_resources(struct vpu_core *core)
-+{
-+	if (!pm_runtime_status_suspended(core->dev))
-+		vpu_core_release_runtime_resources(core);
- }
+ 	struct pci_host_bridge *host;
+-	u32 cap;
+ 	u16 ctl;
+ 	int ret;
  
- static void vpu_core_cancel_work(struct vpu_core *core);
-@@ -322,7 +341,6 @@ static int vpu_core_unregister(struct device *dev, struct vpu_core *core)
- 		core->workqueue = NULL;
- 	}
+@@ -2391,11 +2390,7 @@ int pci_configure_extended_tags(struct pci_dev *dev, void *ign)
+ 	if (!pci_is_pcie(dev) || dev->is_virtfn)
+ 		return 0;
  
--	vpu_core_put_vpu(core);
- 	core->vpu = NULL;
- 	kfree(core->msg_buffer);
- 	core->msg_buffer = NULL;
-@@ -708,6 +726,7 @@ static int vpu_core_probe(struct platform_device *pdev)
- 	pm_runtime_put_sync(dev);
- err_runtime_disable:
- 	pm_runtime_disable(dev);
-+	vpu_core_release_active_resources(core);
+-	ret = pcie_capability_read_dword(dev, PCI_EXP_DEVCAP, &cap);
+-	if (ret)
+-		return 0;
+-
+-	if (!(cap & PCI_EXP_DEVCAP_EXT_TAG))
++	if (!(dev->devcap & PCI_EXP_DEVCAP_EXT_TAG))
+ 		return 0;
  
- 	return ret;
- }
-@@ -721,6 +740,7 @@ static void vpu_core_remove(struct platform_device *pdev)
+ 	ret = pcie_capability_read_word(dev, PCI_EXP_DEVCTL, &ctl);
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index 2fae23f65691..39d42fdca4f2 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -5743,8 +5743,9 @@ static void quirk_intel_qat_vf_cap(struct pci_dev *pdev)
+ 		pdev->pcie_cap = pos;
+ 		pci_read_config_word(pdev, pos + PCI_EXP_FLAGS, &reg16);
+ 		pdev->pcie_flags_reg = reg16;
+-		pci_read_config_word(pdev, pos + PCI_EXP_DEVCAP, &reg16);
+-		pdev->pcie_mpss = reg16 & PCI_EXP_DEVCAP_PAYLOAD;
++		/* Set pdev->devcap here since set_pcie_port_type() failed to find it */
++		pci_read_config_dword(pdev, pos + PCI_EXP_DEVCAP, &pdev->devcap);
++		pdev->pcie_mpss = pdev->devcap & PCI_EXP_DEVCAP_PAYLOAD;
  
- 	vpu_core_remove_dbgfs_file(core);
- 	pm_runtime_disable(dev);
-+	vpu_core_release_active_resources(core);
- 
- 	vpu_core_unregister(core->parent, core);
- 	memunmap(core->fw.virt);
-@@ -732,15 +752,21 @@ static void vpu_core_remove(struct platform_device *pdev)
- static int __maybe_unused vpu_core_runtime_resume(struct device *dev)
- {
- 	struct vpu_core *core = dev_get_drvdata(dev);
-+	int ret;
-+
-+	vpu_core_get_vpu(core);
-+	ret = vpu_mbox_request(core);
-+	if (ret)
-+		vpu_core_put_vpu(core);
- 
--	return vpu_mbox_request(core);
-+	return ret;
- }
- 
- static int __maybe_unused vpu_core_runtime_suspend(struct device *dev)
- {
- 	struct vpu_core *core = dev_get_drvdata(dev);
- 
--	vpu_mbox_free(core);
-+	vpu_core_release_runtime_resources(core);
- 	return 0;
- }
- 
-@@ -774,7 +800,11 @@ static void vpu_core_resume_work(struct vpu_core *core)
- static int __maybe_unused vpu_core_resume(struct device *dev)
- {
- 	struct vpu_core *core = dev_get_drvdata(dev);
--	int ret = 0;
-+	int ret;
-+
-+	if (!pm_runtime_status_suspended(dev))
-+		vpu_core_get_vpu(core);
-+	pm_runtime_enable(dev);
- 
- 	mutex_lock(&core->lock);
- 	ret = pm_runtime_resume_and_get(dev);
-@@ -782,7 +812,6 @@ static int __maybe_unused vpu_core_resume(struct device *dev)
- 		mutex_unlock(&core->lock);
- 		return ret;
- 	}
--	vpu_core_get_vpu(core);
- 
- 	if (core->request_count) {
- 		if (!vpu_iface_get_power_state(core))
-@@ -816,10 +845,12 @@ static int __maybe_unused vpu_core_suspend(struct device *dev)
- 
- 	vpu_core_cancel_work(core);
- 
--	mutex_lock(&core->lock);
--	vpu_core_put_vpu(core);
--	mutex_unlock(&core->lock);
--	return ret;
-+	/* Keep mailbox channels allocated for open sessions. */
-+	pm_runtime_disable(dev);
-+	if (!pm_runtime_status_suspended(dev))
-+		vpu_core_put_vpu(core);
-+
-+	return 0;
- }
- 
- static const struct dev_pm_ops vpu_core_pm_ops = {
-diff --git a/drivers/media/platform/amphion/vpu_drv.c b/drivers/media/platform/amphion/vpu_drv.c
-index 9c6f32c5eae9..e63147da4876 100644
---- a/drivers/media/platform/amphion/vpu_drv.c
-+++ b/drivers/media/platform/amphion/vpu_drv.c
-@@ -96,6 +96,9 @@ static int vpu_probe(struct platform_device *pdev)
- 
- 	vpu->pdev = pdev;
- 	vpu->dev = dev;
-+	ret = devm_mutex_init(dev, &vpu->setup_lock);
-+	if (ret)
-+		return ret;
- 	mutex_init(&vpu->lock);
- 	INIT_LIST_HEAD(&vpu->cores);
- 	platform_set_drvdata(pdev, vpu);
-
+ 		pdev->cfg_size = PCI_CFG_SPACE_EXP_SIZE;
+ 		ret = pci_read_config_dword(pdev, PCI_CFG_SPACE_SIZE, &status);
 -- 
-2.54.0
+2.98.0.rc1.299.g237ac43ce3-goog
 
