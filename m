@@ -1,88 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797567045;
-	b=FbcDyhWqydzUQXx2yBgG+5AkZXHZtcYOWhhT5pUVdf4G/QtG9ytdFcHbOAva4lMBug9e
-	 dRCDvocyM0pJVPHLa1tOjbNkVGLKYhtSqWGtiToUJcgYX4iCekRnq4B0v53IfSIOg0S8e
-	 zCmbRSfwc40GPuwT3apZmft2dRbOWWy0cLQqTwUySKrKJFMOl8YDxgh/Ky/4aT+thGP0c
-	 sLJX3/zHYY0DBmwpuh5LLi7ZoEDcx91NfB4tMdHKuQ/jttyDEQ9VZqrrkgUjv4GvlBA71
-	 uRjZJk06MpXHviUw9r+FX1/Fm2O5d3PiN8UJxJRaM0t778N/PLUHyJ88gQa6U8N6UEA==
+	t=1797568009;
+	b=qH//5TOeE7Qyo70LYvuA0b7DlFE0z1O4DKpKUdSbQVaXIqoRDyoCf1+SzGpODXtcpk98
+	 U24A2Sg8hHyL/uyIh6QE/ZqXQjSBCzj7ifncHCPxy4G4bm66HpncILM3rQfrGyoHFiBjm
+	 Tnta/Nkw4IV+mqwR+a6CVwIleDtl4BlfR7o3OvdIlXqwooJgC8+zp4k9ruMLx5ImnzP+n
+	 ZDzc8n6YlVA+Pn5pFIkvfK64csKvyEXA9V/L72r/3bCScGLcZ3LVWMNVV6m9VACUTkiHK
+	 t3V0kqBXFWMxarAFVaFfOUXOE/Rr8Lfo1GByu55iplTK5LTBXjC3topls7cYtJsnYeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797567045;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=a2SYusTNq/SI78CDKPXt+9Ury9yWTPsDpzbEF8aEiSI=;
-	b=g942HLlaBSFrcuBOEsLHjn9EhZ7eyDGM7e1GTW/KsuiH3nsByMg/CqifsT5WAtqry9Fy
-	 5RWqEQ53I5CN9OUTALOn4ksktyG0TGw8QS9qcL83GCsvglsIT4kHo+pHFiq5r3jGo1MV+
-	 UdmOrX1H5PRKymakFSGSBHOHb76QQklmf4+QBpgKS0a4GKY2Fx0qy5WnpfLDPwunfEgC0
-	 ozeClwcFwnE7nnNacLvVuoV3DNca5jZErVp1GGfEf7lbRn4hF0GrwZdufCxsregfXuIwV
-	 7hZg0QhJfkwBi1T5BP7ioIOD0ZpQKbiI7ebuUC6eHr4GKyjeeYpuEfRL1Jn/OoTsmcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797568009;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Date:
+	 MIME-Version:Subject:Content-Language:References:To:Cc:From:Autocrypt:
+	 In-Reply-To:X-Forwarded-Message-Id:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3R6GGEi9YUF1XpQ8A2qHNNcucg+KzP5q+Tg/751fPCg=;
+	b=DGDekrmOflM7XiHtVHEz6d7XIK0joenniWbGdtlXP65XAAcObgSu3NeTSv9tyaOwsxbL
+	 apzZyoWawskA+5OOz9v5rfi27XRcmfhOk0Zx48Hg5ou7gJtflAW/wfzZhmlb1nSbsce0K
+	 SPA9Q5gSuFc/aQM+6RF9zOUPKQMGV4b1fNkJNOqrWuhOYp9FxXkGCkn5Lkq4ouO5uwhYQ
+	 qrSDY+4IxDIbj4zPMhidoObGwoIgcVQ0nMmlI1f0RBMkfDBnJCuBxefkZslPreKRuwDCD
+	 p5v0NaALCmLejpEqQjTwwWzGn92x0xrLP+oZK38ayxj0GBM2zSo05r2xexOtdh1+QuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="kuO/n2mt";
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=posteo.net;
+	spf=pass smtp.mailfrom=posteo.net;
+	dkim=pass header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=EEe0HXQh;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E059606A31D
-	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 04:10:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E059606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73420606A32D
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 04:26:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73420606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kuO/n2mt
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5ffcf160dso1334694c88.1
-        for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 20:10:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797567045; x=1798171845; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=a2SYusTNq/SI78CDKPXt+9Ury9yWTPsDpzbEF8aEiSI=;
-        b=kuO/n2mtntbIZSxkl7kKl8JBwsD1wSfBA3SCgCmLvIogQNZEc4QaFyGOak0EzU0SJR
-         wH+FYPc9MpU+jfYWpyQHA0j4hQ4KAPUMnQ0D2nO9iQ1iHby3BppAUPmwogTIwlNMMTv3
-         iI5c3ab6L6jISP16gG5uovenuDV0xg06DApMQXNBqdiezeggqCFH3V0nwT5AeZKt2nIN
-         oEGm1QHXQU94v6qsOtP9CkGYFFCCv5UgPu8Nrxh7bnfvXmIS9bMx6R0jzCkxpRERG361
-         CZyZHAE1B1JYzxUFCdxyNZvmV+/DIHLtxhJoXnTBPIqKVOp/xASFUY1Kz71BgXZzFtDQ
-         EkAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797567045; x=1798171845;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=a2SYusTNq/SI78CDKPXt+9Ury9yWTPsDpzbEF8aEiSI=;
-        b=aoL1gamktLZCq0yeVWSQmIG+8hevg8LdnYKyNZfE2va+9IZM5XYBSiPvwtaHpulvyW
-         q9wPSt/5+X+Hlqx4v8smrvGZJpnG7aXaBJxR/fUpz6Kt4i5ZRTZ8foYeev0e4fm8STCt
-         feoiufkezaqW5+8uCoPTF+vhxy+vNlkhXR7OWXKFxWud44jOK7urHCwNwomkEXvc6hX4
-         2LCe0RUhUqfIFNUDKNM2yL1RPqD2EODTw55XNyrJ1HeFFXjERIiN5Zu+Mu9g6FDgMjGA
-         OBFpktkCRgHCY3srV5dk6BMxph2YcyQ0jV++PhxnRPzLl2dHhvL9AI6x7z4SjUiP/eUh
-         L/Sw==
-X-Gm-Message-State: AB4q+uEQ0ufHRFj3z6uwT2UCZwhBOKttR7KNOvSDu7ZyTaQARHjQuCYF
-	3GG8SmdgywqaMul7DE2CRFKPzviGWIKWADPZko+C8kCmn0iROtzW3blg
-X-Gm-Gg: AZFdTZfvXPpVjChXiBRHnM74MhdNFM1T+pHkbQ42atNmX1T+SB+XEECk6g8kXV7S0pH
-	m00BhlB9+xEK+25eck9l48cqg9jXB5ygvGYloRZizYYZTVd6dJkKrVXz6LP6WLH54lWhJR5hJwE
-	Q/cqHHo5Ar5H0ozuB01wVNZDAyUWhAGlenyEYxtHWw1zyAbk9nVfGxY5vz/qDo+ziw9sfJlR0Ar
-	5YBYFV59e50W5kCxK6Q8fayA8WdP3dQMI0NLQNvda8bASX9kxnSk70i6dlAioFUYbRzpstFyH2I
-	5vs1hDWYQX+oENPEcWMLxmGBMnB2htT4/AGPZT33EzNgSKsuZ+R82Aztv0sNMR8TmCPRzl6qTZB
-	M0oWLOuxGkrbZOPmNKcgEiCEi3Tq/fXcUDqAeIlMkxjXGDGRZ0wdRpLbE13IR7E45SPOtK9dPWl
-	tFY8WYCW+hnCFQDPHqZPSCFfeJohND5ySQASHua37j9RtZpEEe2EENP7V+mZS+fUOQJ24qAepgb
-	hSwgWAb44SfgJcZy1Ga8tIZQsp35micf9WxqjHsD1e4sEEw5SnLkAOctsnJqjjy+fksIEgTuorG
-	+o7G+sWTPDkFS5mYoqdugM437Kk/TK6zga7Sc2ILquddeLJe0GjKpAZGDZgSP1A9kWnQfEvpO2z
-	IXx7ZepQabvIlNJe2MfVesHQlrpb/+1Zf9QNV
-X-Received: by 2002:a05:701a:cc44:20b0:185:b157:f271 with SMTP id a92af1059eb24-1bc0b0ac461mr3807861c88.23.1797567044443;
-        Thu, 17 Dec 2026 20:10:44 -0800 (PST)
-Received: from hyeonjun-ThinkPad-X13-Gen-1.. ([112.170.199.84])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b93sm22449390c88.5.2026.12.17.20.10.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 20:10:43 -0800 (PST)
-From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-To: Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org
-Subject: [PATCH v4l-utils] test-media: use -Z for the expbuf device in the visl test
-Date: Fri, 18 Dec 2026 13:10:35 +0900
-Message-Id: <20261218041035.293034-1-hyeonjunhong330@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=EEe0HXQh
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id CA9AE240101
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 05:26:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.net;
+	s=1984.8680eb; t=1797568006;
+	bh=3R6GGEi9YUF1XpQ8A2qHNNcucg+KzP5q+Tg/751fPCg=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:From:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:From;
+	b=EEe0HXQh0fs/bZgZ+RZ61K3hOx2vw8DIeJ3DM91lyHbplkt9xB17+cbDLtj0gvPiN
+	 heGhwqbdRUJLjvbxJulfCzLJ9SDUahEIwLDMIMAIyppfI85vCJJaRSJ/vN+nwCTtA2
+	 9tfytifYRQRcQQ+pMBdlVMbmfmCHl4hEJTcdEYvwuQrPM7qktZwKf9zcN6QKWp9vvK
+	 KvhtWvJWyCEml95lzh6+KXqowLKKYxYA8IOAEjmvNjf4hUTd6/STOH5O2jIXUHIiwc
+	 SVBfGntL8/slMHeWeLL2lF2a3jCa3wyx/UD+mtzKGFG4xh7LTcGwxuIf3N8FOS/1a5
+	 evjKMqhh2yu0g==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jrF3V06RTz9rxG;
+	Fri, 18 Dec 2026 05:26:45 +0100 (CET)
+Message-ID: <0df96e27-1c96-4297-9e8e-bfbd7a126b5f@posteo.net>
+Date: Fri, 18 Dec 2026 04:26:46 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -92,61 +62,182 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Subject: Fwd: [PATCH] bttv and saa6588 module fixes Author: Sam Harry Tzavaras
+ <fantomsam@posteo.net>
+Content-Language: en-US
+References: <fef6d386-a31c-4002-8439-d9e4ec1d7631@posteo.net>
+To: mchehab@kernel.org
+Cc: linux-media@vger.kernel.org
+From: Sam Harry Tzavaras <fantomsam@posteo.net>
+Autocrypt: addr=fantomsam@posteo.net; keydata=
+ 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
+In-Reply-To: <fef6d386-a31c-4002-8439-d9e4ec1d7631@posteo.net>
+X-Forwarded-Message-Id: <fef6d386-a31c-4002-8439-d9e4ec1d7631@posteo.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Since the -Z option was added to v4l2-compliance, the device given with
--e is looked up in the media device selected with -Z and no longer in
-the one selected with -z. The other tests in this script were converted
-to -Z at the same time, the visl test was not.
 
-As a result v4l2-compliance can not find the expbuf device and exits
-before running any test:
 
-  Failed to open vivid-002-vid-cap: No such file or directory
 
-No totals are printed in that case, so the script ends with
+-------- Forwarded Message --------
+Subject: 	[PATCH] bttv and saa6588 module fixes Author: Sam Harry 
+Tzavaras <fantomsam@posteo.net>
+Date: 	Fri, 18 Dec 2026 06:24:30 +0200
+From: 	Sam Harry Tzavaras <fantomsam@posteo.net>
+To: 	hverkuil@xs4all.nl
+CC: 	mchehab@kernel.org
 
-  Final Summary: 0, Succeeded: 0, Failed: 0, Warnings: 0
 
-and the visl test looks like it passed.
 
-Use -Z here as well.
+Hi.
+I start a hobby project, with target to add RDS reception capability to 
+an old PCI card (Hauppauge 38074).
+However I notice that the module (bttv) of Linux kernel have some bugs 
+that need to be fixed.
+One of them is that the bttv module have a parameter called 'saa6588' in 
+the info list, but it's not exposed out.
+And also that the saa6588 module configure (aka reset the decoder) the 
+RDS IC only at get tuner info only,
+and not on any tuner's frequency change.
+I make some changes on both modules files, that correct those issues.
 
-Fixes: 078c602a2593 ("v4l2-compliance/test-media: add new -Z option for expbuf bus_info")
-Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
----
-Tested with 'test-media visl' in QEMU (x86_64), media-committers next
-95c189b26efb (7.4.0-rc1) with KASAN, v4l-utils 96d6eb4a:
+My project repo: https://gitlab.com/fantomsam/saa6588_addon
 
-  before: Failed to open vivid-002-vid-cap: No such file or directory
-          Final Summary: 0, Succeeded: 0, Failed: 0, Warnings: 0
-  after:  Grand Total for visl device /dev/media3: 68, Succeeded: 68, Failed: 0, Warnings: 0
-          Final Summary: 68, Succeeded: 68, Failed: 0, Warnings: 0
-
-The DMABUF streaming tests and VIDIOC_EXPBUF now run and report OK.
-Not tested: the -32 and -32-time64 modes.
-
-Found and fixed with the help of an LLM (Claude). I verified the cause
-against commits dc780855 and 078c602a and ran the test before and after.
-
- contrib/test/test-media | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/contrib/test/test-media b/contrib/test/test-media
-index e68d8ff9..4eba5675 100755
---- a/contrib/test/test-media
-+++ b/contrib/test/test-media
-@@ -845,7 +845,7 @@ if [ $visl -eq 1 -a $setup -eq 0 ]; then
- 	echo visl compliance tests | tee /dev/kmsg
- 	echo
- 	date
--	stdbuf -oL $v4l2_compliance -m platform:visl -z platform:vivid-002 -e vivid-002-vid-cap -P -s10 -a 2>&1 | tee -a $tmp
-+	stdbuf -oL $v4l2_compliance -m platform:visl -Z platform:vivid-002 -e vivid-002-vid-cap -P -s10 -a 2>&1 | tee -a $tmp
- 	echo
- 	echo unbind visl | tee /dev/kmsg
- 	echo
-
-base-commit: 96d6eb4acc5c74c21fd7aa34530a8a6b1eb8a91f
 -- 
-2.34.1
+BR
+Sam Harry Tzavaras
+
+Following the kernel patch:
+
+ From 26b2dd4cd37a70564f079afe1fd9ad7e5b8f706a Mon Sep 17 00:00:00 2001
+From: Sam Harry Tzavaras <fantomsam@posteo.net>
+Date: Fri, 18 Dec 2026 03:05:48 +0200
+Subject: [PATCH]  Author:    Sam Harry Tzavaras <fantomsam@posteo.net>
+
+Add some modification for make saa6588 module available to be force loaded.
+The following modification done:
+bttv module's revision increased by one.
+saa6588 parameter of bttv module exposed.
+Add version to saa6588 module.
+Made a helper function on saa6588 module that reconfigure the IC in every frequency change.
+
+  On branch saa6588_fix
+     modified:   drivers/media/i2c/saa6588.c
+     modified:   drivers/media/pci/bt8xx/bttv-cards.c
+     modified:   drivers/media/pci/bt8xx/bttv-driver.c
+---
+  drivers/media/i2c/saa6588.c           | 9 ++++++++-
+  drivers/media/pci/bt8xx/bttv-cards.c  | 1 +
+  drivers/media/pci/bt8xx/bttv-driver.c | 2 +-
+  3 files changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/i2c/saa6588.c b/drivers/media/i2c/saa6588.c
+index ecb491d5f2ab..bb2c54b51fed 100644
+--- a/drivers/media/i2c/saa6588.c
++++ b/drivers/media/i2c/saa6588.c
+@@ -5,7 +5,7 @@
+      (c) 2005 Hans J. Koch
+
+  */
+-
++#define SAA6588_VERSION "0.1.1"
+
+  #include <linux/module.h>
+  #include <linux/kernel.h>
+@@ -45,6 +45,7 @@ MODULE_DESCRIPTION("v4l2 driver module for SAA6588 RDS decoder");
+  MODULE_AUTHOR("Hans J. Koch <koch@hjk-az.de>");
+
+  MODULE_LICENSE("GPL");
++MODULE_VERSION(SAA6588_VERSION);
+
+  /* ---------------------------------------------------------------------- */
+
+@@ -430,6 +431,11 @@ static int saa6588_s_tuner(struct v4l2_subdev *sd, const struct v4l2_tuner *vt)
+      return 0;
+  }
+
++static int saa6588_s_frequency(struct v4l2_subdev *sd, const struct v4l2_frequency *freq)
++{
++    return saa6588_s_tuner(sd, NULL);
++}
++
+  /* ----------------------------------------------------------------------- */
+
+  static const struct v4l2_subdev_core_ops saa6588_core_ops = {
+@@ -437,6 +443,7 @@ static const struct v4l2_subdev_core_ops saa6588_core_ops = {
+  };
+
+  static const struct v4l2_subdev_tuner_ops saa6588_tuner_ops = {
++    .s_frequency = saa6588_s_frequency,
+      .g_tuner = saa6588_g_tuner,
+      .s_tuner = saa6588_s_tuner,
+  };
+diff --git a/drivers/media/pci/bt8xx/bttv-cards.c b/drivers/media/pci/bt8xx/bttv-cards.c
+index 16148802dabb..37b368795682 100644
+--- a/drivers/media/pci/bt8xx/bttv-cards.c
++++ b/drivers/media/pci/bt8xx/bttv-cards.c
+@@ -110,6 +110,7 @@ module_param_array(pll,      int, NULL, 0444);
+  module_param_array(tuner,    int, NULL, 0444);
+  module_param_array(svhs,     int, NULL, 0444);
+  module_param_array(remote,   int, NULL, 0444);
++module_param_array(saa6588,  int, NULL, 0444);
+  module_param_array(audiodev, int, NULL, 0444);
+  module_param_array(audiomux, int, NULL, 0444);
+
+diff --git a/drivers/media/pci/bt8xx/bttv-driver.c b/drivers/media/pci/bt8xx/bttv-driver.c
+index 8824dd0fb331..be37ccbc9a92 100644
+--- a/drivers/media/pci/bt8xx/bttv-driver.c
++++ b/drivers/media/pci/bt8xx/bttv-driver.c
+@@ -48,7 +48,7 @@
+
+  #include <media/i2c/saa6588.h>
+
+-#define BTTV_VERSION "0.9.19"
++#define BTTV_VERSION "0.9.20"
+
+  unsigned int bttv_num;            /* number of Bt848s in use */
+  struct bttv *bttvs[BTTV_MAX];
+--
+2.55.0
 
