@@ -1,106 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578623;
-	b=qBY++CLWnmn9H3g7lv+LQwC+C04unbHA247LLwpjY5++J6Ka3UkytmHDjyfV8T6m1tPk
-	 XxlumWrNC+NwxR3dpL5kCTDLiacUoE74Xb3yI61J3QPJLWuOLbVC8OYZH1kwKKbTt16ub
-	 0rCAofXvgETNE79SRYwOvQctGC7Y98Tq6L/hPa9EpiWm/nGkRzciFTvxBLg4HyDAoZOAp
-	 PZBKndFUILdAuNh91p9Xki/1rNUnDu4uxoi0f4KeLY7gmd89u6AiKuGwsvl1IAe8jF864
-	 FxE8wbmwppFwCYhjjnoXeGq0QzteNv4XrbDbQt1rX0XWW8zfInpK4XmUH9LduDH64FA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578623;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=sNk1UvWK86XbBtHj998vD2HbENTvlpQ/tf3Z86wzFYs=;
-	b=Nxh41rW0CTO9zSZJTO+wZbbcArGcZnP3MmGze31+nHbWCp8io+Ng7+mTdoJBhRGvPngE
-	 D8zzKuhlOl2NjQdk2/6L+ljfm5CJhAwLXGqsVjvKyPdJ0Yk3XUdM3F3ilGNCvePMBNqpK
-	 Cf6suy8SWx1u2DluU8ljpjPTbLPPsPWOvvuaeT26Bu8KZN0mp7nck9NvF+6AlaubephD8
-	 JRdwKitCOYq9NP/0XV2FYsNWQ2NJUm3v8Gmmc9InmJa7y6BozNwYuw+uRxoNt5tg8+9Yp
-	 pNNVj8/FUea007gVdvSZiHJXF+W30xw/swZlkbU9L583i+UBq10Za0eADsZoQPkRp3g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="gBMTJk/A";
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.8
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797578872;
+	b=TwrJCTgWLjuMJyMfNMEhFVZmMRtRpMh+TFkXG/i+k56AsQ0qrb35poJunJdOoJ5jp9OL
+	 Cf27g7B2Q5ZaLAaq147c35QnqOpx0ooyjRSp+8I74aNbyfQBhB3ZiOdWMOtbGfmwWU0JJ
+	 VSmmVbRwdSQoSo0n96wdpkICvO2ZuxnGOJdxorzNkGNzCc72F/ksn2PTKVyPs8NgUWUs7
+	 VREHLu8ulB8QFMCjMw0r9mJ4sGzxZDE4trWlK0aUp6FTkV+kpjPYZGS63IpRy6K9/Ah6k
+	 //VbaDXnYZ9ew0d46+24hsXCClGE4ThMYZqh33/cA0xToqOIqff7wLl/u+IkuHxCXHA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578872;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:Date:
+	 Message-Id:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=yiqL54qchZE5qKI4MuTWvt7kouN+BrbM9tHlSS485qc=;
+	b=LJDDHtUf54wBt0Avp/8NIe6PKRu7vX0w96GoyVB/cuyNZKxu6b5L7QlrUwLZF8p6wusp
+	 APtyc2isUE4jwHNbVhzJf728xvM6iq8jGUJFzOqQHopfV3BVjlIYNG16I++MyY/O5zkXe
+	 MPSlV7E33Ojafwwp0KTMwyIQ213Qv9+vuGh+NzNS5vqG8/0ryje7zS6RgfuKNJtcwCUCb
+	 7Z/HMSNvHtRFp/C5qQNCatJscq/BtrQXj3nXhKp2v3fT4GQHN45l/F9gkGTZEJ4s64lVS
+	 cuLKY2AFRl48kga5gsLI9n9YnP35G4v/R/dj+v4NtR9AohrAN5ySejO5W8UdfcMQmkQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Wf1+ZIzj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.8
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013008.outbound.protection.outlook.com [40.107.162.8])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 283E0606A32D
-	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 07:23:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 283E0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DFF8606A32E;
+	Fri, 18 Dec 2026 07:27:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DFF8606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gBMTJk/A
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e9cec84da4so1146778b3a.3
-        for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 23:23:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797578622; x=1798183422; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sNk1UvWK86XbBtHj998vD2HbENTvlpQ/tf3Z86wzFYs=;
-        b=gBMTJk/A4b7YRm1JMOv2wY4ezB96CjtjipAOWYL6xqlyf7lSFVpj1z8Mqr4ZarJUia
-         NA/qlsMQKNu1LvYF7xX9DCsPp88PDf2k85Pu+nmFnwybrRI1iCiHLi0zFor7aF4eTptQ
-         g2b00FB6tTmUwDAtiH9Idl3wAL7qKY8j6V7t4ePGkNcM3S2DHlZUbFkDjE0Um9nLO6fE
-         ZhxGwE2xCv/+SqwKGHOVrQARYJY3WY1l2dHHNEN1V+qh1A3cWY4HHA5H1jTgLL+Rl+b8
-         +2V/pR1zRqHkMh4A/ipM69p3j0PZ16tBH+TV66CWTaGYUCF91NXMk0ShtsbZ4N+K6IBQ
-         G/mg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797578622; x=1798183422;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sNk1UvWK86XbBtHj998vD2HbENTvlpQ/tf3Z86wzFYs=;
-        b=QjUi5hy/ruJLw2IMsR+d+wLyR35/0ybB7ukdnsSc33jYYz97tMnbQ4Qbhbwt8o7tDB
-         tepAVlH3tH/2j5CzI9AmKOPMRnYR3QLy9QrfzYHFxzDOdh2vlh/lh58z+7AHLkSHxAzT
-         p5kFALJBHXtqfuiKb6sx7q9kUjAEaw2R/apCi1okbVeYNF+7TaQyzbxg0kTSPTMDe9Fz
-         bBnA1J3erCj2t75Y2Bqtf1Bt5z71NF96XwDiRrJjhxaDn82hPLEhmmmB+StNt4GdakKQ
-         OucO+icM6M0rYtT43qDawUiKqzBsZ7uLPQSldaTJI1/bY8/y76qpZAzp9JKWeNCWEizV
-         4fWQ==
-X-Forwarded-Encrypted: i=1; AL+hErH1Ib/WrOY0wV2w50oZpRFY2/bLv+jNySsFr4j7gpk91qUDKBLcFJjhg6rDim1qFDRoAlljg65SpjTyOw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFaMhw5j1HUS4m0nKMN+HJfLXMm/Kt3ByJVuKjqY7BFxeG+1oAe
-	n/Zv0L+856nYK7vVYl6QQd5W8Sc4gjie7f6eKjIUX/2GqAHZ3w41nesK
-X-Gm-Gg: AZFdTZeow4mRTPZDvFuXxftROEQUpOAVfcWmO/tKyia/rNykvENDNoo8+NFf0+TaSRV
-	7Jwq5ugSHkmwN7GTDrb3nB/lDKWaxfGaD28DNhW++Szyb+F4bjBQdGmmD7Uh1bvR8L4jnqIBiwW
-	gW+BuV9vK9XqeH4wBFoRRhHCD53NYx6lFUEvRK6/55fbRb8vv9MdL0sEQlH8j7PXfquo/aud9Hc
-	MxbrNETx53IYAzgtAcLfn27E5EanrrBJpPdmcsTElNN5gJ/hydilnW1tZWHs5174c0Xu8z42wA6
-	3UDvIFOstLVvbtYktxJ5YK3ckgGj4S56KIRMyMM0BvPkVHukOk4dVCsFDvK/ERgnUDnLnLm/6an
-	8qoaXHJ5ppfKBEzl39jCsjXK71H/5fL221L9To429/l/XKdtiCRmO4H8iMkLF8yPUrCGCHlAp10
-	aLcy1Cf9WkAfCNw7IQi6b1q5Y7KtZaYmg24C/MuzNaCAhlL9hV2/47kFByfq4d3TZiafrdIYaXY
-	ucJYqBzPIQNkn9g8AgUpKQGZuYWcqm8SQe3/Y16kCvtGT2UytnhBRNrCtHj/aq2iRNnirqUax6L
-	71PMnHgLy7RKAlsnF46HRNn3BQMJzsuWMaxbNNjHV/Y3NOccCZ9GLORBDZPNn+w1Gvhb6ypTqCa
-	AQvDFc7QyQrHU7+RxhO/x3fmxpBvwA1RwORoT6u3CSQ/QwQ==
-X-Received: by 2002:a05:6a00:3496:b0:8e0:8606:43d0 with SMTP id d2e1a72fcca58-8f22c5da38emr1112583b3a.47.1797578622406;
-        Thu, 17 Dec 2026 23:23:42 -0800 (PST)
-Received: from [127.0.1.1] ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f227b332fcsm1379591b3a.20.2026.12.17.23.23.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 23:23:41 -0800 (PST)
-From: Yaohan Li <shunsheng1218@gmail.com>
-To: Detlev Casanova <detlev.casanova@collabora.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
- Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
- Heiko Stuebner <heiko@sntech.de>,
- Nicolas Dufresne <nicolas.dufresne@collabora.com>,
- Hans Verkuil <hverkuil+cisco@kernel.org>, Jonas Karlman <jonas@kwiboo.se>,
- Sven Pueschel <s.pueschel@pengutronix.de>,
- Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
- Weihong Guan <weihong.guan@gmail.com>,
- Lukas Splavec <lukas.splavec@puresig.cz>,
- Arun Iyengar <aiyengar1990@gmail.com>, kernel@collabora.com,
- linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 6/6] media: rkvdec: Add multicore support
-In-Reply-To: <20261211-rkvdec-multicore-v3-6-4046795546a1@collabora.com>
-References: <20261211-rkvdec-multicore-v3-6-4046795546a1@collabora.com>
-Date: Fri, 18 Dec 2026 15:23:35 +0800
-Message-ID: <179757861528.3168229.10750741338475253340@gmail.com>
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Wf1+ZIzj
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=o219WZ4FNxiHQbbGwvjILXcLEH9jUkhG1bBZTcKfMBIk1gylnWiUSnnAj9FYviqJ7r/fiNcJ7p4ZNMbdX1Hv+TYo2LXPXPDVo0wlkYDbyP6lKryS5uSzoHyep52njkhmZYwQkmIEBanHz79tWVL+Dob+P3gOSBHVeUMvsf5GRRrcA6IJiM3iUj8hOJwMet3nS6CWSA9hc00Q1HC1S+IBfyrn5+DjH/31lY4D4fuQe7Ryb/Qc/HJwRTCJFQIvtaecPwSTEX1qDexlXhnTYC+AE47i0bRTpky8uxxFiA5tQjhPkN1Rfy43o5wNYeIq/hslmKkAGlCkFUMrsCHDQijbsg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yiqL54qchZE5qKI4MuTWvt7kouN+BrbM9tHlSS485qc=;
+ b=gvxu/5JQsin9UIexHLlVKzQQvdLcDWY+yNZQnStB+qY4wi/y3UaRniZGl/WeXQhmvKactayKwhZVUgFskh35Sh3oCkeMBvxJsinz3n2SaaPo9WuUb5j7INnk1iG6WlLV1fdUlM60qNTkccSbTQApB/WA/UTa6kHchV2Mo8c7Y28OtlrinKhyuY0bRLGDCQ8dryIlmXwH6+gQsEGLRuP5c9Z06usgvwPCp6Q26IkOUoeg1FvghS/x4FQ1HT65lIpKOSn5wMVHljUmMX+alRPQc9JKnJ8YNO1tlk7tLwxoKwN8ZcbYknlZ1KQ+AjigehoOgok1OPRQGnSBzxnHjDo3kA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=yiqL54qchZE5qKI4MuTWvt7kouN+BrbM9tHlSS485qc=;
+ b=Wf1+ZIzjbJsQz67S6KtXgULw4ELv1P+Ps7P7bHSyHMmbYELdxmmpyZxsNnIaOBUdoi7069X1mrSiU6RVMBBD3xWRBfRA/4VTIYw4Vn4dcWhEQHK0mMGFw+2RgVoRRMmJKqdahblsDW8+rmqNzzNcYJl0xdoD2Obva7/sJCYxwrLeKczv+xEmSC+ckxSA0jNAnDIa2f/jlZNWcshwZYDB3EEkQC5akSWRDTfzBbAbfDqEacw209hqMIDbb0YEw7atLMQH6ZV5ojopdA8lPYhbF4Be5IC2Fa5zL1aWboYcaJ+LjyzEjmiwwLThLkLAcDKoGwwXd2VmHu+rAsOF+TEZkw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from DB7PR04MB4698.eurprd04.prod.outlook.com (2603:10a6:10:1c::21)
+ by AM9PR04MB8178.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
+ 2026 07:27:48 +0000
+Received: from DB7PR04MB4698.eurprd04.prod.outlook.com
+ ([fe80::c571:bdf2:afe7:c03c]) by DB7PR04MB4698.eurprd04.prod.outlook.com
+ ([fe80::c571:bdf2:afe7:c03c%6]) with mapi id 15.21.0709.015; Fri, 18 Dec 2026
+ 07:27:48 +0000
+From: Ming Qian <ming.qian@oss.nxp.com>
+Subject: [PATCH 0/6] media: amphion: Fix resume after VPU power loss
+Date: Fri, 18 Dec 2026 16:27:05 +0900
+Message-Id: <20261218-amphion-pm-v1-0-280413ab07de@oss.nxp.com>
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAEngJGsC/yXM0QpAMBTG8VfRubZyVjReRS5mDo7C2pBae3fD5
+ a++7x/Ak2Py0GQBHF3sed8SMM/AzHqbSPCQDLKQFUoshV7tnDbCrqKqtcHBKFS1hnSwjka+v1j
+ b/fZnv5A53gLE+AD3FINAbgAAAA==
+X-Change-ID: 20261215-amphion-pm-69ac1dc8189a
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Hans Verkuil <hverkuil@kernel.org>, 
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Frank Li <Frank.Li@nxp.com>, Zhou Peng <eagle.zhou@nxp.com>, 
+ linux-imx@nxp.com, imx@lists.linux.dev, linux-media@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Ming Qian <ming.qian@oss.nxp.com>
+X-Mailer: b4 0.15.2
+X-ClientProxiedBy: SG2P153CA0026.APCP153.PROD.OUTLOOK.COM (2603:1096:4:c7::13)
+ To DB7PR04MB4698.eurprd04.prod.outlook.com (2603:10a6:10:1c::21)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -110,68 +99,107 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: DB7PR04MB4698:EE_|AM9PR04MB8178:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: ab13b179-bbae-4f22-8661-7f9c17a54623
+request-id: 58975892-3925-4501-db40-08df5cd86a59
+X-MS-Office365-Filtering-Correlation-Id: 58975892-3925-4501-db40-08df5cd86a59
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|23010399003|19092799006|366016|18002099003|10067099003|261021123027099003|261026121527099003|261022075727099003|261026140227099003|261028144727099003|261022105027099003|261021135927099003|261021121427099003|261102123227099003|6133799003|56012099006|11063799006|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	WlGAlZKtv0oNNayIuz+qDeHl4eEex8ygPjC1TwY0fJ1t0ciHBX2wzq4zNxXlDqgGNAPuDytDKpLzVo1J51UeQdPSMutsjJwLwAL6dw4qSS6Bg5HLKDEMLxBd/wdw2v1xz2+itYTcFPymDQxiviOzetISJ2mYmTosWXT7g7EGLd8FuVqRcmkJm2KAPIeAf4F9RZALiWdQSeI7gHcXDvU7wr2HTfHbHbmT1ssv4+V02K2wwybBdzO2rRhxSTF9XbyX2wGvvJJqG2YP9lDUgnyX9RrfgvrcJjBAz971FAUQ4NmIutL7Q5CmknolwWdYBk0mLQb8Msw615tdiuX/6Ac5qQHcNFyrGQUZHz+IFASiD+5w5EA7ArF5KAquExLnVaS52LZiazrP12/Sdi2iY704KqQ5w9akLZoW4c9RLpTnJcefQA4Gf6VAW6Qi5Lfxm/lm/npWiwFWjlMAaJmFw6Q4gZD6UDhxzAEOTvX/Mtv3g/5vvEL3mwinizkFViJgCsBrLFK9eg7PooTEX5z72IiQW3QsRE5fAAFZkI/XpoccjMkM6lbr9bdN/2o/MXhEyVnLKZhHtjiTyvBPVDEM3wcrhuKcI7Mn1yPtgXRkem90aXgT4SOKAl0mtVBZerwLgYb5ZUo9EgtAMvqy5+UAxY5KBGuViKmGvckb4ZFXmz6c2M8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(23010399003)(19092799006)(366016)(18002099003)(10067099003)(261021123027099003)(261026121527099003)(261022075727099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021135927099003)(261021121427099003)(261102123227099003)(6133799003)(56012099006)(11063799006)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?dFFpbXg2N1ZuM0ViOUxuVFJWNnNuQStpdERFSUVnU0FwelFIbHpKZW9VcGdT?=
+ =?utf-8?B?ZkhkS0VaYXh3cEpzTnRNTnFvWVFYbDNXd0o1dTZDU1h5U3gvbUZzUjFYSXh5?=
+ =?utf-8?B?S3g1MWhEdVdPQi9IcktjY2JVKzBVNXFlam0yTDJtMmw2TiszZHdXQkdDSFVD?=
+ =?utf-8?B?TjRyVlZxSjQzLytudDVHTm9KS1dVSlVuZ29TSk5CVll2WHBZR25FU2VHSFBD?=
+ =?utf-8?B?RGpMd3d1RlNWZzVRY1d0cnozMzlyQ0lkZ2RNV0hqUzVZeER5bTFwWFlhRWdl?=
+ =?utf-8?B?WndFMlNOUnRXNkNiMGEzZXVqL3ZtTWZwRFk2L2NIWE1hbyt4d3gvT01PaHUx?=
+ =?utf-8?B?VWxjQ2M4a0dxVU1xT296ZXFxTTZDRGZpTytHcWFlTU15WmF3YVBOYXRMUGhW?=
+ =?utf-8?B?enQ2Z1d5dWlqWVZKa0c0Ny96VmsxcWY3NXhCbU54UE1FMlpVWGpadjh0UlNR?=
+ =?utf-8?B?OU8xVEVXL3hHOUowK2xiN0ptbEZPVGx6WFliaTFXaWpOZCsrYTlKayt1dk00?=
+ =?utf-8?B?b3BMTUNBODNOMlRRSVczNnRCdi9PelRTcFV4ZzI5b0pCNXBOWTV3K0NBZHhC?=
+ =?utf-8?B?eU1yekwrMU02MjIrZ3ZRRUFTbVlGUzJidmxMNGJ4RU9WaGVBSzN5d0xEK0lL?=
+ =?utf-8?B?UUVPNEVmd2J6M1ZuajlsTDg2dy8vS0Fock5PbkN2dGhZVndxNW5iMm5URXRz?=
+ =?utf-8?B?cjk5MS81a3NPbU5RZ1pLUThXT3o2ZnMvUXpneWdad0FYNFp4SWFBNy81MlRy?=
+ =?utf-8?B?QytqUlpOV013Z1YvalhSVnc5R0ZOTHBaby9xOWJuOHl0YlFMalhneVcxK1V6?=
+ =?utf-8?B?QlhtL3M4Z2pzc0duRzMvZTk1anRsZ3JsY1VVc2tlb3JnSEhHQkNnek9hQUVD?=
+ =?utf-8?B?UEF6dFJibk9qTlZZdk1WYjA0eU9UVW1EcWR1dmc2RjdIdWNjTDh3dm1RZkpn?=
+ =?utf-8?B?dGk3MG5ZWWlydEhmWXdWNGRJaXNjSXdFOFNuYVA2WUttNVFEZ0xTOEdLLzRV?=
+ =?utf-8?B?RlNHZlpnYm9kK1NyM2VYK213L1E3RXFQb3M5djdtcCs3UmpCMVZRNXo2aHVG?=
+ =?utf-8?B?bG94dHlUNHVpSDlJVkZCU29SRE9iYjhwQm1VQTFKelIxL3RmN2xqZW9MQnFi?=
+ =?utf-8?B?Szg2VWY2V1JzMGJEM0p4ZGtjazdudDdXK21sYnlwdlR4L2hCZWwxa0Fzc203?=
+ =?utf-8?B?VjgxRTFMMEFyQTNrdXhwckVGODBZSDdUTDVDSW9XY1ZJazJNMk9ENm5SLzc1?=
+ =?utf-8?B?M3hWNUdkSVJDdCt1MTdYYlRxaFdFWHR1ajdMekJsZ0NubnFhL3o5cnFpR3Mv?=
+ =?utf-8?B?R3IxQjc1Vlc2eC9INFg2TlVJdFB1TUpDRWFOVjNtSkpBekRlV25hZmN0MnE3?=
+ =?utf-8?B?R252WE4ydUVYZXpGZVF2T25KUHNNbnF3SFUrTlNiSWVkRTRYak1xd3BpdGRM?=
+ =?utf-8?B?bS96c0dFR0tCaDN4M2hBZGR3NUlXMjdUckdKcG5hcFljWXh3dkQwVXpnZzlj?=
+ =?utf-8?B?dWtYa2pOYnpZaWlLSmE0S21sV3p3emVWamlIK0NZQkNwQjVwd0U5aEdpMkNa?=
+ =?utf-8?B?UHczUUk3QVd4cFNSR2VYWkhkTFhXdzlZc2RUZmtGUW16TXB4RWNlaW5xbm1S?=
+ =?utf-8?B?bEgzSFlWM1RJUWRIcHJ5SnFhNTNnRjdYcm9PMkdvbTB3YVZFSWdtc0dRaHJu?=
+ =?utf-8?B?Q0VVSlhNRkVQZGpFQmhWVWl1QjFjNzJTTzhsMXNBc0hhQjJrMGRnY1N5WERu?=
+ =?utf-8?B?bTdPZTgrclFreHVlNG1WTVJwcEFUWE5kMlNvaDk2bEFXZkVKdy9KSVliMEp4?=
+ =?utf-8?B?ZFVpMUlic3JXUktNTHZtVlIvYlFjSW1HZElDYmlEZGF2K2MxeURhd25oMnB6?=
+ =?utf-8?B?aWFxam5WRGEyeHpYVnU4SUNzNmdaL3JpKytlU2p0NXQrUGVhdlpTVklnejVG?=
+ =?utf-8?B?Q2F1bnZUM0VEYmM2YmJQd0lmVTd2aFRKNlhmMFhMajBFaHppcFBBSVdFNHZy?=
+ =?utf-8?B?Q0dwRjBZUUhOcmpCcW90WlRSVEVVdjkvMEVpeE9iYk9XOFp6UG9GMkZwT3FK?=
+ =?utf-8?B?eVljU1ZQd3FLMzk3dmc5eGMyK2wyTDRvVWhyak1CaW5vMXhYT1JIWTBkczNl?=
+ =?utf-8?B?ZFVna3NiNlZ0dVR2SG1qTENRSmkrdjNwVHhLL3JUQXpSSEZZOFk5Y2piN1Vp?=
+ =?utf-8?B?NXJCNjdPaU9oZnBQMFFsMFJ1MEhOQjVnYjdlTnZqRGg5MjNTbDhWaXNkZk8r?=
+ =?utf-8?B?a1NVa3FHR083aGc0Q0EyZUJtWDVFUUkvMU5HYUZOSy8wZmNqQU5tc2JUdXhD?=
+ =?utf-8?B?SVU5ZWt0YVNHYlRVVTVYUUxJZGMrRWFOU09iSHFSL3FRdEVQVTRpMnFnSFcz?=
+ =?utf-8?Q?G5XK+jd85Izq/Sea70Bf05nFN5xxz3v7rBFQv?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 58975892-3925-4501-db40-08df5cd86a59
+X-MS-Exchange-CrossTenant-AuthSource: DB7PR04MB4698.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 07:27:48.0109
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ia+ar18YjkKK3rKTt8WT2mc1K3HHaAZWnnM7/13f7dvXnY4J4PgvoZ4UAFFjiTe9JiFV8GTencjTTd1I9OkG4MpgGkaHiWUo19p+INmM77it4T5rSh6gVTnnMQZmyGp7
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB8178
 
-Hi Detlev,
+On an i.MX8QM MEK with full runtime power-off enabled for testing,
+opening the codec device caused a kernel panic: core selection read
+CPUWAIT before powering up the core. Once that read was fixed, the
+firmware could restart, but the decoder produced no frames because
+power loss had cleared the VPU hardware configuration. Runtime
+suspend normally leaves the VPU in low-power mode on i.MX8Q, where
+CPUWAIT remains accessible.
 
-On Fri, Dec 11, 2026 at 09:26:11AM -0500, Detlev Casanova wrote:
->  static void rkvdec_unbind(struct device *dev)
->  {
->  	struct rkvdec_dev *rkvdec = dev_get_drvdata(dev);
-> +	int i;
->  
-> -	cancel_delayed_work_sync(&rkvdec->main_core->watchdog_work);
-> +	for (i = 0; i < rkvdec->core_count; i++)
-> +		cancel_delayed_work_sync(&rkvdec->cores[i]->watchdog_work);
->  
->  	rkvdec_v4l2_cleanup(rkvdec);
->  
-> -	rkvdec_free_rcb(rkvdec, rkvdec->main_core);
-> +	for (i = 0; i < rkvdec->core_count; i++)
-> +		rkvdec_free_rcb(rkvdec, rkvdec->cores[i]);
->  
->  	component_unbind_all(dev, NULL);
->  }
+Require runtime PM and power cores before reading CPUWAIT during
+selection. Try idle hung cores only as a fallback, avoid waking
+suspended cores for debugfs reads, and remove the unused shutdown
+hook and its wakeup.
 
-One teardown ordering question on rkvdec_unbind() (also present in
-patch 4/6 for main_core): cancel_delayed_work_sync() runs before
-rkvdec_v4l2_cleanup(rkvdec).
+Restore the VPU hardware setup on resume and keep mailbox channels
+allocated for runtime-active cores across system sleep. The series
+leaves the power domain policy unchanged.
 
-Is anything preventing an already queued or newly scheduled m2m job
-from running rkvdec_device_run() -> rkvdec_schedule_watchdog() and
-re-arming core->watchdog_work after cancel_delayed_work_sync() returns,
-before rkvdec_v4l2_cleanup() stops the V4L2/media side?
+---
+Ming Qian (6):
+      media: amphion: Require runtime PM
+      media: amphion: Power cores before checking state
+      media: amphion: Try hung cores only as a fallback
+      media: amphion: Avoid waking cores for debugfs
+      media: amphion: Remove unused core shutdown hook
+      media: amphion: Restore VPU setup after power loss
 
-Francesco Saverio Pavone recently looked at this ordering on the
-single-core driver in v6 [1], splitting rkvdec_v4l2_cleanup() so that
-new requests and m2m jobs are stopped/suspended (taking
-mdev.req_queue_mutex as well, since video_unregister_device() alone may
-not stop already-open media requests from being queued) before
-cancelling watchdog_work and disabling the IRQ.
+ drivers/media/platform/amphion/Kconfig    |   1 +
+ drivers/media/platform/amphion/vpu.h      |   1 +
+ drivers/media/platform/amphion/vpu_core.c | 151 +++++++++++++++++++-----------
+ drivers/media/platform/amphion/vpu_dbg.c  |  11 ++-
+ drivers/media/platform/amphion/vpu_drv.c  |   3 +
+ drivers/media/platform/amphion/vpu_rpc.h  |  10 --
+ 6 files changed, 111 insertions(+), 66 deletions(-)
+---
+base-commit: 8fd1cd28e9f96e85d2381a046ba2519dbd46c606
+change-id: 20261215-amphion-pm-69ac1dc8189a
 
-For the IRQ side in multicore: as Weihong Guan noted on Hao Jiang's
-single-core IRQ patch [2], the multicore rkvdec_irq_handler() reads
-core->curr_ctx rather than v4l2_m2m_get_curr_priv(rkvdec->m2m_dev), so
-the single-core reproducer does not directly apply here.  Also,
-media-next now passes rkvdec rather than ctx into
-variant->ops->irq_handler() so hardware IRQ status is handled even when
-there is no active context.  When rebasing v4 onto media-next, it may
-be worth checking the synchronization between core IRQs, core->curr_ctx
-teardown, and rkvdec_v4l2_cleanup() -> v4l2_m2m_release(), since an
-in-flight job completion still reaches rkvdec->m2m_dev via
-rkvdec_job_finish().
-
-If this needs tightening in v4, a teardown sequence along the lines of:
-  1. stop new V4L2/media requests and wait for / suspend active m2m jobs
-  2. cancel watchdog_work across all cores
-  3. disable/sync core IRQs (aligned with the media-next IRQ handler
-     status-ack behavior)
-  4. call v4l2_m2m_release(), free RCBs, and component_unbind_all()
-would align the multicore unbind path with the single-core discussion.
-
-[1] https://lore.kernel.org/r/20261208095342.67877-2-pavone.lawyer@gmail.com
-[2] https://lore.kernel.org/r/20261212092614.2751849-1-haojiang@stu.pku.edu.cn
-
-(Note: based on code reading only; not tested on Rockchip hardware.)
-
-Regards,
-Yaohan Li
