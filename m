@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612496;
-	b=nXbcridnPyKCsNoKneMoPbo4T2Dyow46BAGSFu0OHa14EqaurPVhUMegYaGffxFfHJ7G
-	 Bv7xvaHkL42ySTbxq/YqIX1UPBw66Y1giEDTYmDw2exwwT+/24jAydOwBv6MRDp7a6kyT
-	 9DqeZ0Sd2HXgzeMQUXDz8Z3NAkCGnQQzyyok8w69NwJgaE8Q1iuEwJbfzaItaDo5tVwtw
-	 do/w07T6s1M8wAhgkYmLvbchMsAtms+0XCXagyNKXAiKJ1Am9m0wA5eIaJbcGlsEN3dTB
-	 bbZTatZHpzqpyHPTCO0ThnIICRtp38AMOJb3tvIgeHUVvPTFNHU67C+uxq69bIBJBzQ==
+	t=1797612503;
+	b=duVEXZJZPozdPiQz5hnwcyNcR5Y/W2Ye+2B7Au8d+jEA6Blcs6+1DKEtxiRqPk4D1YGF
+	 vGWL8cAJl6sMkgJTvAcfuT/AfV0niU0NrySiuaMSADm54IdD5gPt40PhgzcwVqE3eyjmU
+	 1vYZSimHgPQUH/r78jhN9vpg+NKIo8x1rpbNVaTSYQypfgjpfmYXICN/tYM6Y/923FX/J
+	 StPvqCYwNW5PH+gbn9t8+GBkrV1vXmSowGj7m5HJYyYMYWeajsTOBtam3sm0ieEiofzwO
+	 68a/HSuZtBpyjnRwBy8SXNqaltF1J3F0oj72v+bSoR9qWEqaQ9zGI7APwoOHYs3G8nA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612496;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612503;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LL33qqmZuz5RvDMNRDKEY3sEHExx59VHC1TFp/zPVPc=;
-	b=y7WKSKLMaUmUevTAlt6suACoYZy1kHHPB27IeVkUhXHTv7TEeLI2IA3zyFTtHdcmThfW
-	 wB7k1JAPQC4Ou7CY8zGaevbkCc5Mwb4/pqEF/9ounXDyfFzZ51DvzTMxl1OGWzKB4bExb
-	 ZmDw56bEFJY+7JGiiTnXInS9SFTtmtjOG9YQx0p0gNwV0BM+cMQWl3mLV7tr9vheObijk
-	 XlPLGfFTC/sMWhC6qqbvHeMXNXz3cCFfZYzxAx86vXcqQfQB7NNtpDg8k52zkQaJfZ9w5
-	 7aKRFHC6swzFYD7KhsvCEL+/lSJTabnRKJrypynDBL8VlGFQPe4lk2r3xjuIJ/k6AUA==
+	bh=5zQ4r+yFMrBtxUyfjfkxiii+TAWsrUfkMCZvriWFFtU=;
+	b=qmOvamLEOgKNEByC4EDdDM+GXJTV8XRkUszbewMiCWmUeGSa53giEUG9lY2y+RW5qWtg
+	 y9jjVqboI3ITMqV7jg70s1xotYAplDBqoSYmH+NHhE2zsT2n/uY18Mb7firdiv+a2q4SL
+	 /2KWurRXkt0yiT01iXdAE63Pp+L/zLOnglSiGBH+j9fFlbsi049Y5B0UJqyGO75L9mfKJ
+	 Pt6NiZ70+nNUZxvb+JlYLJOwXWOfD04IzyfgvcGk7u1P5W+J+zlvE41bip+lbQBrHYUzq
+	 0r7UH9HnHIwPIPpP56OVUwCT2cARxAdievmsCYY03Sa9CwaikE1pYRI4JMZXQZDLcgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fY3SsfiE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J7obQbJz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE192606A68A;
-	Fri, 18 Dec 2026 16:48:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2371B606A685
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 16:48:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fY3SsfiE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96D401F000DB;
-	Fri, 18 Dec 2026 16:48:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J7obQbJz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C6571F000DB;
+	Fri, 18 Dec 2026 16:48:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797612496;
-	bh=LL33qqmZuz5RvDMNRDKEY3sEHExx59VHC1TFp/zPVPc=;
+	s=k20260515; t=1797612503;
+	bh=5zQ4r+yFMrBtxUyfjfkxiii+TAWsrUfkMCZvriWFFtU=;
 	h=From:To:Cc:Subject:Date;
-	b=fY3SsfiEJ9Z4IMo+f/N/DBCMVIrT9+CsxxvOqopZqYYg07f6xEV0l1l9bouV79hKy
-	 czRF0xwbFfm9i4Krmy2kReydmwnZ0AYAA4QU9vSfTF08XXvITHGIDD4b5qOMczUqHP
-	 4S8lKTQQrvjcnsZg9Ueak7YseVLFHtJ4PUWM3SOlYI1GpvCHA6uxFKsArriVZ6VS7w
-	 3Jg2x3CsLFxS4RLciLo8T4AI/RL/3dz0Qu0GjUkvhJczDmzj7k1VJLe5Gk3SLoHOD0
-	 ZO3dcuFOyI44b/4gs/5OwsU14N6FWNZJOTdFt/XovdJexZztY0OubncjADtIGRKAOc
-	 QPSh0SV9zB3Cw==
+	b=J7obQbJzyc5ITpmzUzmbZuq7D012lj4s5gkBbiEDLeA8vtM5OGzshN20Ja3mHfw7G
+	 JoH8UiiEMwGbWy9wQa5hTkqTgw73vjg3C/55qOXJzYiXF3Mc1+kgeMT0aZhbKvxTY8
+	 Rd0Y7eHISneSjUdnYQLAICOGbz4QHCimHsOuvf7QhMKBioDSCG3e4kIKTZ5E6frYTU
+	 BwZLZrVRmIlKcqe9AHoJSdgFbK8uHMgr7ai2swlT8ptsr8Q0aIk2L39iUa9RRk8vxg
+	 krvvwL5d+eEoecn43z+m0/xRz8fk1JoKOmLRBHyYOBBGFLGocYFFxgP9zNEluhHJIo
+	 t6t2OgnnY8O4g==
 From: Sasha Levin <sashal@kernel.org>
-To: Hans de Goede <hansg@kernel.org>,
+To: Andy Walls <awalls@md.metrocast.net>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-media@vger.kernel.org,
-	linux-staging@lists.linux.dev
-Subject: [PATCH] media: atomisp: Fix deadlock in mmu_map() error paths
-Date: Fri, 18 Dec 2026 11:48:14 -0500
-Message-ID: <20261218164814.3544462-1-sashal@kernel.org>
+Cc: Hans Verkuil <hverkuil@kernel.org>,
+	linux-media@vger.kernel.org
+Subject: [PATCH] media: ivtv: keep serialize_lock held in ivtv_s_std_dec()
+Date: Fri, 18 Dec 2026 11:48:21 -0500
+Message-ID: <20261218164821.3544546-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
@@ -62,73 +59,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mmu_map() holds pt_mutex while mmu_l1_map() and mmu_l2_map() fill in
-the page tables. Their error paths call free_mmu_map(), which calls
-mmu_unmap(), and mmu_unmap() takes pt_mutex again. So when
-alloc_page_table() fails for a new L2 table, the task blocks on its own
-mutex and lockdep reports recursive locking.
+ivtv_firmware_restart() takes udma.lock with serialize_lock held and
+then calls ivtv_s_std_dec(), which drops serialize_lock around the
+vsync wait and takes it back while udma.lock is still held. Lockdep
+reports a circular dependency when a PVR-350 firmware is restarted.
+A second opener that gets serialize_lock in that window and also has
+to restart the firmware blocks on udma.lock, and both tasks hang.
 
-Make free_mmu_map() call mmu_l1_unmap() directly, since pt_mutex is
-already held. As that rollback now runs, make it undo only what was
-mapped: return early on an empty range, which mmu_l1_unmap() would still
-act on, and have mmu_l1_map() unmap only up to the start of the failed
-L2 range, as mmu_l2_map() already undid its own part.
+Keep serialize_lock held across the wait, which is at most 4 x 25 ms.
 
 Found with slockdep.
 
-Fixes: a49d25364dfb ("staging/atomisp: Add support for the Intel IPU v2")
+Fixes: cdc037817cc1 ("[media] ivtv: switch to the v4l core lock")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/staging/media/atomisp/pci/mmu/isp_mmu.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ drivers/media/pci/ivtv/ivtv-ioctl.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/drivers/staging/media/atomisp/pci/mmu/isp_mmu.c b/drivers/staging/media/atomisp/pci/mmu/isp_mmu.c
-index 5193a7eb7d9fc..aa7e604e8ea95 100644
---- a/drivers/staging/media/atomisp/pci/mmu/isp_mmu.c
-+++ b/drivers/staging/media/atomisp/pci/mmu/isp_mmu.c
-@@ -235,7 +235,7 @@ static int mmu_l1_map(struct isp_mmu *mmu, phys_addr_t l1_pt,
- 		      phys_addr_t phys)
- {
- 	phys_addr_t l2_pt;
--	unsigned int ptr, l1_aligned;
-+	unsigned int ptr, l1_aligned, l2_start;
- 	unsigned int idx;
- 	unsigned int l2_pte;
- 	int ret;
-@@ -273,6 +273,7 @@ static int mmu_l1_map(struct isp_mmu *mmu, phys_addr_t l1_pt,
- 		l2_pt = isp_pte_to_pgaddr(mmu, l2_pte);
+diff --git a/drivers/media/pci/ivtv/ivtv-ioctl.c b/drivers/media/pci/ivtv/ivtv-ioctl.c
+index aba55fcc1e220..77448db1c3f33 100644
+--- a/drivers/media/pci/ivtv/ivtv-ioctl.c
++++ b/drivers/media/pci/ivtv/ivtv-ioctl.c
+@@ -1135,7 +1135,6 @@ void ivtv_s_std_dec(struct ivtv *itv, v4l2_std_id std)
+ 	 * happens within the first 100 lines of the top field.
+ 	 * Make 4 attempts to sync to the decoder before giving up.
+ 	 */
+-	mutex_unlock(&itv->serialize_lock);
+ 	for (f = 0; f < 4; f++) {
+ 		prepare_to_wait(&itv->vsync_waitq, &wait,
+ 				TASK_UNINTERRUPTIBLE);
+@@ -1144,7 +1143,6 @@ void ivtv_s_std_dec(struct ivtv *itv, v4l2_std_id std)
+ 		schedule_timeout(msecs_to_jiffies(25));
+ 	}
+ 	finish_wait(&itv->vsync_waitq, &wait);
+-	mutex_lock(&itv->serialize_lock);
  
- 		l1_aligned = (ptr & ISP_PAGE_MASK) + (1U << ISP_L1PT_OFFSET);
-+		l2_start = ptr;
- 
- 		if (l1_aligned < end) {
- 			ret = mmu_l2_map(mmu, l1_pt, idx,
-@@ -290,7 +291,7 @@ static int mmu_l1_map(struct isp_mmu *mmu, phys_addr_t l1_pt,
- 			dev_err(atomisp_dev, "setup mapping in L2PT fail.\n");
- 
- 			/* free all mapped pages */
--			free_mmu_map(mmu, start, ptr);
-+			free_mmu_map(mmu, start, l2_start);
- 
- 			return -EINVAL;
- 		}
-@@ -463,13 +464,13 @@ static void mmu_unmap(struct isp_mmu *mmu, unsigned int isp_virt,
- static void free_mmu_map(struct isp_mmu *mmu, unsigned int start_isp_virt,
- 			 unsigned int end_isp_virt)
- {
--	unsigned int pgnr;
- 	unsigned int start, end;
- 
- 	start = (start_isp_virt) & ISP_PAGE_MASK;
- 	end = (end_isp_virt) & ISP_PAGE_MASK;
--	pgnr = (end - start) >> ISP_PAGE_OFFSET;
--	mmu_unmap(mmu, start, pgnr);
-+	if (start == end)
-+		return;
-+	mmu_l1_unmap(mmu, isp_pte_to_pgaddr(mmu, mmu->l1_pte), start, end);
- }
- 
- int isp_mmu_map(struct isp_mmu *mmu, unsigned int isp_virt,
+ 	if (f == 4)
+ 		IVTV_WARN("Mode change failed to sync to decoder\n");
 -- 
 2.53.0
 
