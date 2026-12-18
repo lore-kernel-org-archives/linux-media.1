@@ -1,52 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612503;
-	b=duVEXZJZPozdPiQz5hnwcyNcR5Y/W2Ye+2B7Au8d+jEA6Blcs6+1DKEtxiRqPk4D1YGF
-	 vGWL8cAJl6sMkgJTvAcfuT/AfV0niU0NrySiuaMSADm54IdD5gPt40PhgzcwVqE3eyjmU
-	 1vYZSimHgPQUH/r78jhN9vpg+NKIo8x1rpbNVaTSYQypfgjpfmYXICN/tYM6Y/923FX/J
-	 StPvqCYwNW5PH+gbn9t8+GBkrV1vXmSowGj7m5HJYyYMYWeajsTOBtam3sm0ieEiofzwO
-	 68a/HSuZtBpyjnRwBy8SXNqaltF1J3F0oj72v+bSoR9qWEqaQ9zGI7APwoOHYs3G8nA==
+	t=1797613668;
+	b=SsThK0TcCD5YQ28S4ApNanFirhGJlEPGA6qNcbx42nbd1H/qIe508OGAinKYOS7z73cN
+	 MdMgtwTFguzd+zEnVgciBSAyTMPiD2hixpYuxFADLlM0ZoXPU0fB7ey0hxYxvU9XYgShB
+	 Hq3P/OIv4ijCz9NTQDYuNVrs05fhj0juPs6FypNAwwlx6OJPFYfAQdtAMkj66MoOm6KQa
+	 wX8BAaB4svbp61aaCQbpKsZUyN4a7rZIep9j9hvF9k0b7Tnkr68hCRFNEEhqae1oYoHij
+	 gdR1jNrpvQ1OArupOtuCtFtwWjBW9JY0qgNasnfsg5xVGZ6vZwdx9aoQ2Q5SGFbXcHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612503;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5zQ4r+yFMrBtxUyfjfkxiii+TAWsrUfkMCZvriWFFtU=;
-	b=qmOvamLEOgKNEByC4EDdDM+GXJTV8XRkUszbewMiCWmUeGSa53giEUG9lY2y+RW5qWtg
-	 y9jjVqboI3ITMqV7jg70s1xotYAplDBqoSYmH+NHhE2zsT2n/uY18Mb7firdiv+a2q4SL
-	 /2KWurRXkt0yiT01iXdAE63Pp+L/zLOnglSiGBH+j9fFlbsi049Y5B0UJqyGO75L9mfKJ
-	 Pt6NiZ70+nNUZxvb+JlYLJOwXWOfD04IzyfgvcGk7u1P5W+J+zlvE41bip+lbQBrHYUzq
-	 0r7UH9HnHIwPIPpP56OVUwCT2cARxAdievmsCYY03Sa9CwaikE1pYRI4JMZXQZDLcgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613668;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=U1U0DwlynFWv9EGb06UBsgn0d0jqclfoStloKb6ZJy0=;
+	b=DWyvilyAV2gA1mlcUs7B36yPEdBXuw6PuwiFHQRSA5IwwCgnGC50yuwkDxaQo9CzoMHs
+	 7jVUuGZvAbtvfIluRfv9Wpu9gzUJWpGC6kitmAtlj1VbU7xUzBvKoj6mHEltQOxrYW6wi
+	 ITP3tglUzDb6E2bc/CdWC/YQwBWXeixegk49zXLnEAGkAuUpji6jv+k7+YA5qpQfAspb5
+	 0GNlMw7QcoBO/pCWXzf9OMFp1X/sMuBlBLg3L6ToyQBwA56cCynQgfxIe4iknzEevOEiB
+	 WOXfbNlRR+FYUEUA7LRWlVlvhAb/BXAjLUK2Ju9BaYF3SPLMA8WfPLY5mZWj3OOrSOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J7obQbJz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X3JOLtMI;
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2371B606A685
-	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 16:48:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 376B6606A32E
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 17:07:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 376B6606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J7obQbJz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C6571F000DB;
-	Fri, 18 Dec 2026 16:48:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797612503;
-	bh=5zQ4r+yFMrBtxUyfjfkxiii+TAWsrUfkMCZvriWFFtU=;
-	h=From:To:Cc:Subject:Date;
-	b=J7obQbJzyc5ITpmzUzmbZuq7D012lj4s5gkBbiEDLeA8vtM5OGzshN20Ja3mHfw7G
-	 JoH8UiiEMwGbWy9wQa5hTkqTgw73vjg3C/55qOXJzYiXF3Mc1+kgeMT0aZhbKvxTY8
-	 Rd0Y7eHISneSjUdnYQLAICOGbz4QHCimHsOuvf7QhMKBioDSCG3e4kIKTZ5E6frYTU
-	 BwZLZrVRmIlKcqe9AHoJSdgFbK8uHMgr7ai2swlT8ptsr8Q0aIk2L39iUa9RRk8vxg
-	 krvvwL5d+eEoecn43z+m0/xRz8fk1JoKOmLRBHyYOBBGFLGocYFFxgP9zNEluhHJIo
-	 t6t2OgnnY8O4g==
-From: Sasha Levin <sashal@kernel.org>
-To: Andy Walls <awalls@md.metrocast.net>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Hans Verkuil <hverkuil@kernel.org>,
-	linux-media@vger.kernel.org
-Subject: [PATCH] media: ivtv: keep serialize_lock held in ivtv_s_std_dec()
-Date: Fri, 18 Dec 2026 11:48:21 -0500
-Message-ID: <20261218164821.3544546-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X3JOLtMI
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce1d97764b4so1601807a12.1
+        for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 09:07:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797613667; x=1798218467; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=U1U0DwlynFWv9EGb06UBsgn0d0jqclfoStloKb6ZJy0=;
+        b=X3JOLtMIe9+V7MG3S4Mdup3zD9gynds2lAp/mB/+4MCwuwizVUHiWHG1bz7kBLl7zv
+         ciLOp5B5sgSNalZJxA7/oi9Dci6MTixyNfaC/emGgpwmrShNx0LmtB2neUd1zWMJdlch
+         0sV+D3mGxikdGxL2yEDceguUj8Ubhp9RXU1sv+YFPn/CHFqVlDI07Ej2ZcZZUmZSkpcG
+         QP0tMgu3jmnjA79QJYNPMKI5jQhC7b/d5Zg/p7QEhh6kmAEQFA71zIRxvZ3XLE51k4Of
+         RXzAI4uFxKEyWBvwTPkjaxES1seGSLM6oTjVKZo08Z55OE5aZVaenq6+kx0teUaADdm8
+         bPUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797613667; x=1798218467;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=U1U0DwlynFWv9EGb06UBsgn0d0jqclfoStloKb6ZJy0=;
+        b=WzqxXLZYhxB0mzkLjG/slBfgIf/wr/opZgjBQlyG7TsMIZc6Sj6He8f2YOT+iAx56T
+         6o9/Bx1yiM8F54WsSuw5NGHi4fJ1Gb8kLzmr/mGp1PDGBaSRoU6ApVyrWfFl7P4+ihRp
+         yiwNG5C7IyuoGqZ/wJwk6i90UnRsk59w5zLnDwoO7s70jbOnSyqtlAExRtIKr8Vp8L8v
+         BI/mhSDIDnlaeRcMhF2VOK65/tfnqmuadpd3hmgx/v8QLcnOCEk3+1fdRMbRMNRur4UU
+         0WcEI+4DLtb9Vg2hLB12BHMiTy/srgsLqUZIuRiReceIZQLCVH7fIiv1PFAKGFPf4Y7J
+         pzsA==
+X-Gm-Message-State: AB4q+uGBGON6L0HQv96ES6qeQ4+32w1ZihPylZ4mdpHLcIrh/ibjbBG9
+	NLbb89cS8OlaYaTKAeWYFGp8sYhOAu2gxwCJ7ruLqJ4l7HseNOjJ0kS6aL/EreWf
+X-Gm-Gg: AZFdTZfcmGWx3PMq0x/pVGkVictoK+yHOwHoN8RZwl6BpkpWcCnbjG51kFbZxCX6+PM
+	5L0ZNWWIu0mQmdMlz/MIND1MwSG7e/aJruBpNEhbzxDhO7mnbjgKe03Bd4Y7gd4zCKhozqXJZFy
+	HTuR0QfODLgC83GSNuB1wb1pXs/Upbx09ctSX3hIRRr58K15+uRM22p9efXRcp7dlTBywSCukxv
+	+DqkPlcLGRVs5nf//w1Y5EUD9ybrpPZPAwIhG0PRdp5CPQpihZpm6ocyS01Ss6XfPYASnF5Z/gQ
+	Q+BD8YPpKNfcsA2c3v0KROwilDUQZT48V8Juwx4oh7suQsWDUwmicADB5/280XekdxPqEtWJsSJ
+	YvMSGClazPjsqR+XbcwNYVTeEjQOWZoFpuP4nLPPWShUJy6LfllQG33g8d0gyXiqPGNAM9dDaEB
+	9Le9prPYXqcYNxj6D/U7+BaJm71Xmh/XAWMNeYnEU++G79AsfiQaArzpzHXgvTxJGaLKAUKS2nx
+	H+PDdTRaKgVMwNLFrn++LL/ERBHIXWk7Vl+hOyQ3ysX34Gx+u04pZNll0PzuxY7Xz/qZE0K8Dy/
+	SD6YLkWpFN5B7eQoLS311iYfRr4l1/SrQekmroAVKU+vwAH3JFSmS5BA4vSxlup0fDcUxdd4qTA
+	/uPY2+E81pksQpSHJmjOr8E7QP4u23gQz3A==
+X-Received: by 2002:a17:90b:4fd0:b0:3b9:48ed:e89e with SMTP id 98e67ed59e1d1-3b970259f56mr4911949a91.43.1797613667428;
+        Fri, 18 Dec 2026 09:07:47 -0800 (PST)
+Received: from DESKTOP-GS8NDGJ.tail1c3199.ts.net ([150.117.25.129])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6aa88ccsm367299a91.14.2026.12.18.09.07.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 09:07:47 -0800 (PST)
+From: Tommy Hsu <toy26zq@gmail.com>
+To: linux-media@vger.kernel.org
+Cc: Michael Riesch <michael.riesch@collabora.com>,
+	Bryan O'Donoghue <bod@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Mehdi Djait <mehdi.djait@linux.intel.com>,
+	linux-kernel@vger.kernel.org,
+	Tommy Hsu <toy26zq@gmail.com>
+Subject: [PATCH 0/2] media: synopsys: dw-mipi-csi2rx: Fix stream handling with routing
+Date: Sat, 19 Dec 2026 01:07:38 +0800
+Message-ID: <20261218170740.14325-1-toy26zq@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
@@ -59,43 +101,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ivtv_firmware_restart() takes udma.lock with serialize_lock held and
-then calls ivtv_s_std_dec(), which drops serialize_lock around the
-vsync wait and takes it back while udma.lock is still held. Lockdep
-reports a circular dependency when a PVR-350 firmware is restarted.
-A second opener that gets serialize_lock in that window and also has
-to restart the firmware blocks on udma.lock, and both tasks hang.
+This series fixes two bugs in the way dw-mipi-csi2rx handles streams
+when the routing is not the default identity routing.
 
-Keep serialize_lock held across the wait, which is at most 4 x 25 ms.
+Patch 1 makes enum_mbus_code on the source pad use the requested stream.
+At the moment it always reads sink stream 0, so it can return the wrong
+code, or dereference NULL if the routing has no sink stream 0.
 
-Found with slockdep.
+Patch 2 makes enable_streams and disable_streams translate the source
+pad stream mask to sink pad streams before they call the remote
+subdevice. At the moment they translate in the wrong direction.
 
-Fixes: cdc037817cc1 ("[media] ivtv: switch to the v4l core lock")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/media/pci/ivtv/ivtv-ioctl.c | 2 --
- 1 file changed, 2 deletions(-)
+Testing: both patches are compile-tested only, with W=1 and sparse on x86_64.
+I have no hardware with this receiver
+(the mainline i.MX95 device tree has no camera nodes), so I could not
+write a reproducer or run v4l2-compliance.
 
-diff --git a/drivers/media/pci/ivtv/ivtv-ioctl.c b/drivers/media/pci/ivtv/ivtv-ioctl.c
-index aba55fcc1e220..77448db1c3f33 100644
---- a/drivers/media/pci/ivtv/ivtv-ioctl.c
-+++ b/drivers/media/pci/ivtv/ivtv-ioctl.c
-@@ -1135,7 +1135,6 @@ void ivtv_s_std_dec(struct ivtv *itv, v4l2_std_id std)
- 	 * happens within the first 100 lines of the top field.
- 	 * Make 4 attempts to sync to the decoder before giving up.
- 	 */
--	mutex_unlock(&itv->serialize_lock);
- 	for (f = 0; f < 4; f++) {
- 		prepare_to_wait(&itv->vsync_waitq, &wait,
- 				TASK_UNINTERRUPTIBLE);
-@@ -1144,7 +1143,6 @@ void ivtv_s_std_dec(struct ivtv *itv, v4l2_std_id std)
- 		schedule_timeout(msecs_to_jiffies(25));
- 	}
- 	finish_wait(&itv->vsync_waitq, &wait);
--	mutex_lock(&itv->serialize_lock);
- 
- 	if (f == 4)
- 		IVTV_WARN("Mode change failed to sync to decoder\n");
+AI assistance: the bugs were found by an AI assistant (Claude, by
+Anthropic) that I asked to review this driver for bugs. It also wrote
+the fixes and the commit messages. I reviewed both patches and built
+and checked them myself.
+
+The series is based on the media-committers next branch.
+
+Tommy Hsu (2):
+  media: synopsys: dw-mipi-csi2rx: Honour the stream in enum_mbus_code
+  media: synopsys: dw-mipi-csi2rx: Translate source streams to sink
+    streams
+
+ .../media/platform/synopsys/dw-mipi-csi2rx.c  | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+
+
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
 -- 
 2.53.0
 
