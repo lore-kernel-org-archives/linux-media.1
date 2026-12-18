@@ -1,110 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593225;
-	b=ADKR+RmiN6gHoUCiUNgEV4f6b8swRamIst3+RpXUzLK4YvD9SuXCzUV++Qda7uSYlSOs
-	 k9bvLt7DygZfTwSNfenqBxssQRKobjHLYZtUseXHBhFuUJoPFzs6dBBksJ3yVsbm9MX4l
-	 YH+0VsLAQ1YyIIxMgXuJpMIkbXd7Czu/2lsti6JOTJJY2oWvySw+oHHhrktp5U1J9iuxY
-	 emiFJ/AYbsjl7O5bjwFEaUETaWPFOuyjNp2WGv0JSpJLKB66xVDkaVjq+DCOFy8q2xWnz
-	 Bw95tVbMGpc5rjvdMAO4L6IqEYpO12StaKu0i1T2B/rWTf3iaqxCtZZ1J0swRZfyf6w==
+	t=1797593229;
+	b=WYlBPXU0SGRiv/uZAeIWBms42DkXBWlIlDuut/RA8VmLqcSf4zm62F+SITb/2SbzktOV
+	 m+e8qzloHGyR/yoafj1/ILRGPCp+WrY/V9l4yBifcZSvhSXArE7igBRz2cg8vN01qHbKd
+	 aGsKdlRQkyzKPVSX8kYzO9Ew1LIrOU4aOcu9/pgaaZ05DNl5wTgOv6fxsbrb0ECooyATm
+	 sDekZjxAQiA08U3mQSoI3zgXG6rhnzlkRJR+2modR+GVrvOrYY4iZoFlVjG3nYjXHsSQi
+	 RxNrFLDTz52Y1Bkw27y0IXj2CgtPCQ1W9iUu9Hi5kM9zmGgNDh+eg645lPvxdShXDoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593225;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593229;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=UwB+P18o6fFcpcepxT6AbP/eVaeBTlKV81JQY7rp5UA=;
-	b=C7v0j08XRyWvo2KAeCBVOgbA1S8EI8dSelRjpikuLENgxh1EYn1Dis2ytFvX5bfPYYze
-	 OFs34LSxNuj2+i7Ll2eDEmU02ERnD2wqDqZJViRGeYcTdaSLz3vDLhd6JX4AsbZkATbNo
-	 1CmdcFBiokqg0gXyKMfi353Ej1jQhF6pDT+4srrDmFhZqFq5K4hpMDAhk6pd0JsTCa/Rv
-	 A1IRpMO5DHgN/khDYnml39ZRUxMf2CoFDooqsPWATAJfYRbw58crOJfGq3e/giLMmzD3x
-	 jPe5WwPqOFW3msRjjtdOI6vZfdansWLVYnosufZmK3mcpOjfiofQMJ6mVtTV0Jtp2qw==
+	bh=eB5P/9TnKpSJD8qalVjZqjOQ4qIM37CjDuM1hCQ01Cw=;
+	b=kPCiLdsxN3nWrrHmERVircbxi7/PYzj2x9iv2ZBWlY8bqBSAKcrKiEc3z3uqeQl0qZ9z
+	 yNxtk+/2b6+13d9ezIeASvTkuGgjXPZ6YLns4hnarWpaJl1xJOeSoPX6NmhHb5qxv7L3u
+	 k+kI+/iVDb1IlqZ2q264yXle6jqegPME+WH+FufnXy1bgRaKsMrnSwnrKBtpDl6BQ+zLL
+	 5nNnO9gzxTW70cucaz+GoTSyvXi3AmO+Vg6+LRkEpEb6VtlZ1z85NfFgvggthphEClSzj
+	 QocchTMrxFtdyesLU+F3i/9a1C099OFxZGLu1TvXSErvwAS1ZZOj5juq+sDJJkF6B2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=n5wdP2gZ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ABJ9Pa+P;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OgHawskT;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=O83LlvP5;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89E22606A32D
-	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 11:27:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89E22606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9978B606A69C
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 11:27:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9978B606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=n5wdP2gZ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ABJ9Pa+P
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Q5AP2852272
-	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 11:27:03 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OgHawskT;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=O83LlvP5
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Pr2L1844128
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 11:27:07 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=UwB+P18o6fFcpcepxT6AbP
-	/eVaeBTlKV81JQY7rp5UA=; b=n5wdP2gZH1upL+NFgXyYQakF+WPpBtlFymqoih
-	QwV9QEO9NVV/nrgwP5f0C2WbmuwAa1kfzAQvx73CSaykXQqrIPS7c2EJ+9Yt3fJV
-	K48I373RgJGHews9rpnHwXlvt/7LfAqYXTH/WWafeu0H3BNZucch0H5icMT6cXVe
-	YxxjPv91xDZmCkbbnCPZ1CLftSt41TGaOHsv2kfr3fbncoLFGD8/ZoshprPPwgNo
-	c7bMW0SlplDa3ndFdxn47o72GQhtKs9AhX4cKH87cb7FkSpjdOUW6cji3mpXMSpK
-	lRMZGGQZQVc5PJDfNfHJ/MaR4GZcTNNeD2STtD7l5Q33ZcUQ==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfb9659-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	eB5P/9TnKpSJD8qalVjZqjOQ4qIM37CjDuM1hCQ01Cw=; b=OgHawskTzz7Tv3dw
+	1JvmtU8lbcMi0ONGvCxSStmPFFibirDlfB9nUvq9xLXBqeEAhkcmcR1T8H/OOiXh
+	GG5HZXojQ9KX1Dh1Nq2CnKmEWE+OpYIEGW4y2DfBUrhfVjO1/C4nkQHlKYYO71qB
+	U6z2hCI33iSpyW2Yj+EtPXho87RVe7wW0Th7smKgJIvRVVumujDc8Rj0QUSXlxB5
+	GqZEhn1IuPjzSUMObnk/79fH6YMzJlBwodKa0TOslcg1VF9pGs4gdaCaDM36q1kr
+	i50ZQtOPeHDhDdEd+rpEc4hJ1heTpSwtb/Ud0y4R2hHlGG3K3u8020U2aEwMDzy4
+	BDuNrg==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfp1799-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 11:27:03 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94c92342b0dso267298985a.2
-        for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 03:27:03 -0800 (PST)
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 11:27:07 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94b075c37beso467479185a.1
+        for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 03:27:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797593223; x=1798198023; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=UwB+P18o6fFcpcepxT6AbP/eVaeBTlKV81JQY7rp5UA=;
-        b=ABJ9Pa+P6w/OOfFocfnj7iw4vqBg90ydnms0++w8aOztQHIDgVSTVDPyL4mWWgpTYY
-         eU8HmN3r7tmkM5hrBAyhAXZLFywWsXceOZ+lydG8y/XvZv8jMBchoH2I8eOGSOd3KfXs
-         eF+5jQx68+Zzd96FSyDaWY2vfXxfHZLpLAT80IU0Lh469TMQ9Jpvx2Nc0mFOQgbyDnF5
-         xZn9K+aC1YBtGoPPoIPAvTNyjIZhpG2TZCpFplDp3MGmPYikjddu9R3cdKYSiFdMqdeV
-         YMhWT0+wzbLfgFKSDii5Jpoa80Y6nEf4oY8LiqPCKDf+2g+ljnlTiAdiDYSLSQzHEr9q
-         yGXw==
+        d=oss.qualcomm.com; s=google; t=1797593227; x=1798198027; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eB5P/9TnKpSJD8qalVjZqjOQ4qIM37CjDuM1hCQ01Cw=;
+        b=O83LlvP5xqaFs4XPtcYGB9cw4yuA8cLOgAI7VoBKKjU1Bizybk1ZRh/KX1IZhnCwFf
+         Jww0bHACRNmeXp4OAK0PTID9w08Dswsrw91HrgW4QJvAKec7VYFQOel2olxl8+Vk0N+R
+         heDIdPn8AgNeJZ3WcGPvukeXQItrP3s3edBzFnBDTGw/oi253Ksye3T2p/Zo9tzkCA/s
+         k8Ow0bGGIw5lxBX35vcyLydS5ytEJjxOdI8uWsLRWhvVESyXcZvFNlsIMw3pQgKKp2CE
+         FcgYiEHMUtf1oG9yBIR2vkI0/jDE8jAxeoLMGtu2tjvY47do538tnZaovs6M+DW23SOg
+         MpNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797593223; x=1798198023;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=UwB+P18o6fFcpcepxT6AbP/eVaeBTlKV81JQY7rp5UA=;
-        b=oiEboRRTZqQfSEZBU0odd65+uCgj319SfI1MDewbexKVi9xdGHAyXkQayhvQVDCV0y
-         pjzndLSOVxk/CgoE8f6xE6TrWGcHO7PnmFAnWYHM/lYL0apNghyFI0iO8JOYjbxpAStE
-         kETfkuTbO6195qzMKgX85ZCliI8jqa9KJ4jTzEhEYSsJ5AezC+cT7SLWxDHJ69CkfGbK
-         LMeY7G1LOW87ialiA8CEMSIYFShemMbX/0JuPhl+3P5EtEdp6UDofg8h2J3GrsFatpsJ
-         gmfvmqUy8F42hrS8AiI2FXRLcW2PgeX0Gv4bbd/R4Z3O3KONEeoIwZpf5Jga4ChPTB7W
-         FnlA==
-X-Gm-Message-State: AB4q+uFUvnur1H9DAjbMNBgWs9VDa/f5JksPq7RkgS8p4RF5p0unCCFL
-	/70fUTAo757m7OKzqb5jvVz7mpHqfYivod8xizXfh1yrplYVRKfLMMtSfAtdhkqwXuLwRSZMGBg
-	nAi6KKeZaFfqxo8s4e6zcLhzVgZ2TVy7Thi4skp7+sIjpHW0WGhr2VAwgoMJzg8nshg==
-X-Gm-Gg: AZFdTZdz/+Ij4AQ15cEvhdXlXJ5+MO+ulmsk/MAHl60QDwZ/Jql2LVsNovT02iDt7+5
-	DlFU5LjinevJBl2QNM0qAkgTW7r38k3iTAS+IELCcx+T6nwyXVz6Ug68oTEOeTSvG85x0CwDeg5
-	n/DZUGL2S1ARfZtfVNsHKHiitUn8+RL3MZMZSIbGA4cH3pzfOVulv8kdWs3e5Z7oiUrXoP7HK1r
-	80+15dlgJQ2NlR7SaQNFbyZfFikiIF5+Ciat/W4XZ/ZhrGZZAp1Lud/hIUzqBIXIIQEL4Ll5fdt
-	G4OtDZosNsdNaS1FCK5FeaJNBtamWQN6fkwWR3RmX0YmtIuiiY/73YPJE9oVaUq+U506h7prf43
-	pvQq6yErvHIEl4QaP1bk8tn+CHnW271VEDPzz9E9R2seoPUjN7/6goyk/xTyeLVwX4Nyr9xgoqp
-	82uZwr7g1wiLzQjhcm3Xbn9uHPrEhhRqmlQ2JxB+QUCrlYmGLDz1PwWVzZ/2jWwU7nXKeV0A7O
-X-Received: by 2002:a05:620a:540f:10b0:94c:945c:9a10 with SMTP id af79cd13be357-94f11e05d57mr667048785a.50.1797593222361;
-        Fri, 18 Dec 2026 03:27:02 -0800 (PST)
-X-Received: by 2002:a05:620a:540f:10b0:94c:945c:9a10 with SMTP id af79cd13be357-94f11e05d57mr667046285a.50.1797593221735;
-        Fri, 18 Dec 2026 03:27:01 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797593227; x=1798198027;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eB5P/9TnKpSJD8qalVjZqjOQ4qIM37CjDuM1hCQ01Cw=;
+        b=K0vE0vxudapTqpyUj8dtUZFgQTWEUc2VN7TM4c8Hz91zLXQWASwGfOhTD2FTD3H2PI
+         FDs6MnG9H/TaRC/es2BuGeANCuTxbXuGIacofjqPStTsw8XvlgLY6lfqSZBpw31cEIIz
+         +R54vqPbqa1FircRgWdg0K15dTcIhJgsV1eG9ghjVGriq+W5ebBHFW7pz0AIUNGEVkoQ
+         Rjb5Bbq3vc1Pl0zsgM48ZOm+pVr1jo9ZdNtsz9itkPWyTnNikvyHAPkEXKp/yvAHXn7f
+         npfbHGEuJYu87M1PCsHFJYhqhNdhSx0K1XpBOPKteysFOqLvaSWgltnLzy0nZH+6Xq0B
+         Sk1g==
+X-Gm-Message-State: AB4q+uHwUPu7vwaWYDHT76yGpwl4Z7h440GBsMTp+kVE7aST18dfOOu3
+	SXibdbqhgY0bsM/UF8GE+jX/6Oj7S1SwSPDpEZySaSYHZnLEjBmRYzxlASYsIGhfMtbM0wz7NtI
+	vcswG9/tvGq01uePSoYq7DpAjNjEw00JqCHQdDbV3ABzNhSRqpfmSsFQX5ZXWhI2ycw==
+X-Gm-Gg: AZFdTZdLOQeqGY0zmUCSpYHCCHLyWNS0HcC0oGesOJWknJUslnCCD8+xQ6LdMUYY3tk
+	QwyuL3r+qfFnI6uP9rJo95CmAOupuKol48zavSTs4Uw8Q6RyrY93XGV+ICPw6FoCq/or272Eh5Y
+	uX9Vk6bY4jkhO4hjQfsu1HfV3EDFuzRi/f8qcqkG0qY5hj+CatJAhOxcWq0pzyiy7EFDxMSvf+I
+	3VVu25H6vz8BslHCrAGJ2d6RZC9bSsQ1TY8WsIhGul3CxqNrRVuMah0XURVCAqQfQ6mmqquMa7w
+	OO3m0ZIsEC9AIaxTsex/gJARwPWvw+3yv3jORmPzxcgBCupFusvcYzx/9y4XurNxA9tbcuWeuob
+	Z94DiS+zwfUUIC58Ohe/VS4O3pvUbhUJZRAYqvGmg2gpHYFzI3reto/+zs9mKxoKfCgyy8zDBky
+	9wC2VJtNTfQYhG3q4bmAi2y+SjqmpBeWf7uXCPdVLKHUtsFxKYLlPRqldU+jqbJ5ZhElw6/88t
+X-Received: by 2002:a05:620a:4547:b0:947:b201:faba with SMTP id af79cd13be357-9504eb6128emr358043585a.66.1797593226716;
+        Fri, 18 Dec 2026 03:27:06 -0800 (PST)
+X-Received: by 2002:a05:620a:4547:b0:947:b201:faba with SMTP id af79cd13be357-9504eb6128emr358039685a.66.1797593226221;
+        Fri, 18 Dec 2026 03:27:06 -0800 (PST)
 Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9de496873sm18542761fa.15.2026.12.18.03.27.00
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9de496873sm18542761fa.15.2026.12.18.03.27.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 03:27:00 -0800 (PST)
+        Fri, 18 Dec 2026 03:27:05 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Subject: [PATCH 00/11] media: iris: add SC7180 support
-Date: Fri, 18 Dec 2026 13:26:41 +0200
-Message-Id: <20261218-iris-sc7180-v1-0-2600d5dd35b2@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 13:26:43 +0200
+Subject: [PATCH 02/11] media: iris: add VPU ops for the AR50 cores
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -116,10 +117,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAHEYJWsC/yXMQQ5AMBCF4avIrDXpdNGKq4gFNRgLpINIpHfX8
- nbf4v0PCAUmgbp4INDFwtuagGUBfu7WiRQPyWC0sWiwUhxYlHiHlVbOWYeUZxHSYw808v3Vmva
- 3nP1C/sgJiPEFG+umPG8AAAA=
-X-Change-ID: 20261218-iris-sc7180-77671eeeee61
+Message-Id: <20261218-iris-sc7180-v1-2-2600d5dd35b2@oss.qualcomm.com>
+References: <20261218-iris-sc7180-v1-0-2600d5dd35b2@oss.qualcomm.com>
+In-Reply-To: <20261218-iris-sc7180-v1-0-2600d5dd35b2@oss.qualcomm.com>
 To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
         Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
         Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
@@ -131,187 +131,369 @@ To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
 Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7419;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10876;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=Ej+1lZ+gYuMYFomgjuLEUYACzZBx/sBbiWgop1JtY2A=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJRh7sOXYqKyf99vE3HidotJP0xA/17Go+KQ+5
- Jiu+GYH5xuJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayUYewAKCRCLPIo+Aiko
- 1cHGB/9tVbMcvb3h7oGIUmdSWTuaiGY51/+ni1klPwihA2GWnAui81pPj3v6/WgnLUzjawEYCI4
- 7fJZmRO7VsOMfyK837xSnq3jCJzrVTx4eJyzZJk9S6e/tO7kZ/d8A4+1vtLeNQp6ozH5CWR8/BZ
- R5gTSk62JQjffjhNZxL44IYisKmx9rDLvcg8Hu12Q0bh+5Qs0qrInczEBIndu7pr8VoPxbSha1p
- 2PwEwjwQZKVcDPy4Z1Cb1rt38F9GtZQHv+HNWdcr8/O8G8VArs7O6xO8ufXEd1oUiF4fZkrB9O1
- HnDdjuh+WtRrTfYahx+JAcoVKh7x4kA82YTyi6zzGSPjLVhB
+ bh=HWwOwOPrbmFUYhkHgoNEUAT/XjbI0hc6r63dBZGlVvI=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJRh+W+2+sBYlFArx752ZaNUTboGTHYXsP95UA
+ wxT9F89nBOJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayUYfgAKCRCLPIo+Aiko
+ 1a+IB/4gSfhNvzrWaAIaK0HcjqWaO1h5T/dqlEzPrGDtFFu4N1ae5m1XNJ3NRYInM+HxsLEmD06
+ nrzu5iYVH1TAnB6jn79jrWL0Gicc9mC6+7FXr4DZbaKjUL7NGoKzgxpKHY2Y/rq/VlPaa4Lton2
+ N2MWSRLFoY+xhS1a+pAH9mIPWz5HQX245HmqzRqj9ImBc35EDi/Q7Xyw3W2K6B48uj2GsV/EsJ2
+ j4rrS7IbHurXgKOlFr3bAsBOULCYlxGbxxlhabWgjyv6HhwrUz9Cdf0jvix1pNOG1fIvhOxxrPV
+ nSBJe3rOVUqBgw562dKSF+wZ5PuoeAzpLQ6hhNYPTh/Lhj/W
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-GUID: CqV4ibmDpExbB8MAp_uqphWYortlzFBk
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0NSBTYWx0ZWRfXxVd3nrg7A3dE
- khdyzicsv7JUk9caPkE4AeR8+fw2QyavHmzqENFAI3vnDaIArddR+xdTxBwZ6yxjrRa19rBcFZZ
- ufNd9h7SzgPTfTJcqHIFc/MUpYdopCY=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0NSBTYWx0ZWRfX3jWinvbSakQM
- e9AaOpwVG7KNeeW6wgcUyffmORMIGWmyV4Z8311nNjJRx+WU8N/Ogd6WXeGpD1rXFslg54EIl/u
- sZYvdRhWxZaSOMos9YCIMEmm0PnYyfIkAjJIhy0I/hOPdMJqJ99N8yg+g6+gCeBr9p8KDpn0BpB
- JfCEyYzcIb11GW6AI2m17MHoq7mLGSbfEtYi2XMrvZhowD341ufrRuWwQkF78Oss2LLseNO63F4
- kwGk8Lo5xUV1Fy9Vqj/fPifwZB6GSN59fik/8FSvDkAzy8IJgXA4j1j1nugWzXVyCx3r8jwZlXn
- mHKif6Gvdj8M4tfgzLNfJMfeorY3LtnGW1oPpC5LJnJPyaHZ7fCpX51k1JpeEqRFBceeVUf4Gy4
- +QyTm7U+IqObfZbcOoY213+P4BHoof76zhjPXdt0jucQ8jgwTu6CBLrAEtZzw5t5B6CqRDMX149
- 1I5eajKIwVsqEIEUhSA==
-X-Authority-Analysis: v=2.4 cv=GuHXaU1C c=1 sm=1 tr=0 ts=6b251887 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-GUID: CvvULI4RIEKuAsL5_hs-QcSi42MOe7mj
+X-Proofpoint-ORIG-GUID: CvvULI4RIEKuAsL5_hs-QcSi42MOe7mj
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0NSBTYWx0ZWRfX1jR8w8RtMG7j
+ EYRjQ+5CUTINu/jgT/vo/U9SQHk3uNHJ6i9LiSxAhBus9BP2i0eVYRVujxKYaYZvKrPVY3z4sN6
+ feoJmqdVMaCtXTTgjPg4vxcSDslDASQlbv//FYL6ICk9uTG2+Fuy0wdvhRtnZx+eaeIp6pm7WIc
+ dxFD+95qTNJQzhe6wES25HVUvqnppAVjAeByIzG+2fpAcBSmgaHqudAxrJyhTqs2wRDLQM2vPyw
+ h0H0pODk+6/d3wb9V5q0yozQZ+TOtpHg8sIogRdHEaewBzn7rSAHDb7gEnhC8ANDQSCasEfLZna
+ GUqIyDo3y8upx3P0YzL2F8/u8sNntOs66YRqIGB5tTjvy5g8LUc+O6sl8PFwUPpOVAhJTcqmArS
+ DbAqCuRDz0Iiy7bFjIXagTi0nhHvko34Ch1gMGEGIYlK37hvnZdn45Gxx1jR3tLhpmTTuHOBrnB
+ Y3O4frZ1HUq+x1c5A0Q==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0NSBTYWx0ZWRfXwslnPimE3HkI
+ Kvh+7VEi3evRrgNo8x6VUCkqyjijzjAgZWC/0OQwCLZYWyvSI7kc50EQUsM8IyBB923x3Zn9h/3
+ 9zjtvLnUnouqK/UbfkrBeBNeqtIhuY4=
+X-Authority-Analysis: v=2.4 cv=U60Hnuru c=1 sm=1 tr=0 ts=6b25188b cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=e5mUnYsNAAAA:8
- a=EUspDBNiAAAA:8 a=iDfVRHO4aW93ZTX3HN0A:9 a=QEXdDO2ut3YA:10
- a=IoWCM6iH3mJn3m4BftBB:22 a=Vxmtnl_E_bksehYqCbjh:22
-X-Proofpoint-ORIG-GUID: CqV4ibmDpExbB8MAp_uqphWYortlzFBk
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
+ a=1x7hae6qS339l9ySpH0A:9 a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 suspectscore=0 phishscore=0 spamscore=0 bulkscore=0
- priorityscore=1501 clxscore=1015 lowpriorityscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ lowpriorityscore=0 phishscore=0 priorityscore=1501 spamscore=0
+ impostorscore=0 suspectscore=0 bulkscore=0 adultscore=0 clxscore=1015
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612180045
 
-The SC7180 (and QCS615, which uses it as a fallback) video core is an
-AR50, so far handled by the venus driver. Add it to iris: VPU ops for
-the AR50 register layout, platform data for the HFI 4xx firmware
-(qcom/venus-5.4/venus.mbn), and booting that firmware without TrustZone,
-which the trogdor Chromebooks need. Venus stops probing these devices
-when iris is enabled.
+SDM845, SC7180 and QCS615 have the AR50 video core, handled so far by the
+Venus driver. Unlike AR50_LITE and the Iris cores it uses the older
+register layout (CPU_CS at 0xd2000, wrapper at 0xe0000, no AON and TZ
+wrapper blocks), raises the host interrupt through CPU_IC, needs the
+wrapper interrupt to be cleared explicitly and has no NoC low power
+handshake; the CPU AXI port is halted on power off instead.
 
-Patches 3 to 5 fix HFI 4xx handling found while bringing up the AR50
-code on SDM845: the minimum buffer count after a sequence change, the
-video core of encoder sessions and the encoder's SCRATCH buffer. Patch 6
-enables the sufficient sequence change event with the firmware versions
-that support it (VIDEO.VE.5.4-00051 and later), as venus does.
-
-SDM845 has the same AR50 core, but it has two video cores, like
-Glymur. It will be enabled on top of the Glymur series, which adds
-multi-core support to iris.
-
-To allow testing on SDM845, the last three patches, marked DNM, add it
-on top of ports of the per-block clock and power domain patch and of
-the core selection patch from the Glymur series. They are not meant to
-be merged at this moment, unless Vishnu and maintainers agree for those
-to be landed ahead of landing the Iris on Glymur support.
-
-The decoder offers H.264, HEVC and VP9. Venus also decodes VP8 on
-SC7180; iris does not support it yet.
-
-I have no SC7180 board, so on SC7180 the series was tested only in the
-media CI, on sc7180-trogdor-kingoftown in Collabora's LAVA lab: jobs
-iris:ar50-sc7180 (GStreamer) and iris:ar50-sc7180-ffmpeg (FFmpeg) of
-https://gitlab.freedesktop.org/lumag/media-kernel/-/pipelines/1825141.
-That tree was based on v7.4-rc3 and did not have the iris Gen1 fixes;
-patch 8 has since been rebased onto the PAS ID change, with no
-functional change. Only the decoder is tested there.
-
-Fluster results, one run of each job (FFmpeg passes include vectors
-that passed on retry):
-
-                H.264       HEVC        VP9
-  GStreamer     78 / 135    131 / 147   199 / 305
-  FFmpeg        76 / 135    126 / 147   157 / 305
-
-For comparison, venus on the same board passes 77 and 80 H.264, 133
-and 92 HEVC, and 175 and 130 VP9 vectors.
-
-Known issues, from the same runs:
-- The 52 interlaced H.264 vectors and the 3 FMO ones crash the
-  firmware under GStreamer and fail under FFmpeg.
-- HEVC Main10 vectors fail or crash the firmware, as do PICSIZE_A..D
-  and WPP_D_ericsson_MAIN_2.
-- VP9: the resize-fp-tiles and resize_inter vectors fail or time out,
-  and the 4:4:4 profile 1 vectors crash. Under FFmpeg 64 of the 71
-  vp90-2-02-size vectors crash too.
-- Under FFmpeg, starting some H.264 and HEVC streams hits a WARNING in
-  vb2_start_streaming().
-
-On SDM845 (RB3, with the DNM patches) the series was tested with both
-the venus-5.2 firmware (VIDEO.VE.5.2-00023) and a venus-5.4 one
-(VIDEO.VE.5.4-00064), which the RB3 boots fine. v4l2-compliance passes
-on both the decoder and the encoder with either firmware:
-
-  Total for iris_driver device /dev/video0: 48, Succeeded: 48, Failed: 0, Warnings: 0
-  Total for iris_driver device /dev/video1: 48, Succeeded: 48, Failed: 0, Warnings: 0
-
-Fluster results, one run without retries:
-
-                           H.264       HEVC        VP9
-  GStreamer, venus-5.2     78 / 135    131 / 147   113 / 305
-  GStreamer, venus-5.4     78 / 135    131 / 147   198 / 305
-  FFmpeg, venus-5.2        59 / 135    124 / 147   157 / 305
-  FFmpeg, venus-5.4        46 / 135    121 / 147   157 / 305
-
-The FFmpeg H.264 vectors that differ between the two firmware versions
-pass and fail both ways, so the gap looks like run-to-run variation
-rather than a firmware difference. Concurrent decoding sessions are
-spread between both video cores, and decode the same as a single one.
+Add VPU ops implementing these sequences.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
-Dmitry Baryshkov (9):
-      media: iris: let the VPU ops override firmware boot and interrupt handling
-      media: iris: add VPU ops for the AR50 cores
-      media: iris: use the HFI 4xx minimum buffer count after a sequence change
-      media: iris: select the video core for HFI Gen1 encoder sessions
-      media: iris: refresh firmware buffer requirements before allocating buffers
-      media: iris: enable the sufficient sequence change event on HFI 4xx
-      media: iris: add SC7180 support
-      media: iris: boot the firmware without TrustZone
-      DNM: media: iris: add SDM845 support
+ drivers/media/platform/qcom/iris/Makefile          |   1 +
+ drivers/media/platform/qcom/iris/iris_vpu_ar50.c   | 276 +++++++++++++++++++++
+ drivers/media/platform/qcom/iris/iris_vpu_common.h |   1 +
+ 3 files changed, 278 insertions(+)
 
-Vishnu Reddy (2):
-      DNM: media: iris: Replace enum-indexed clock and power domain tables with per-block structures
-      DNM: media: iris: Add support to select core for dual core platforms
+diff --git a/drivers/media/platform/qcom/iris/Makefile b/drivers/media/platform/qcom/iris/Makefile
+index bbd1f724963e..2533fd461eb6 100644
+--- a/drivers/media/platform/qcom/iris/Makefile
++++ b/drivers/media/platform/qcom/iris/Makefile
+@@ -27,6 +27,7 @@ qcom-iris-objs += iris_buffer.o \
+              iris_vpu2.o \
+              iris_vpu3x.o \
+              iris_vpu4x.o \
++             iris_vpu_ar50.o \
+              iris_vpu_ar50lt.o \
+              iris_vpu_buffer.o \
+              iris_vpu_common.o \
+diff --git a/drivers/media/platform/qcom/iris/iris_vpu_ar50.c b/drivers/media/platform/qcom/iris/iris_vpu_ar50.c
+new file mode 100644
+index 000000000000..301cc6b8a02a
+--- /dev/null
++++ b/drivers/media/platform/qcom/iris/iris_vpu_ar50.c
+@@ -0,0 +1,276 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#include <linux/bits.h>
++#include <linux/iopoll.h>
++#include <linux/pm_domain.h>
++#include <linux/reset.h>
++
++#include "iris_core.h"
++#include "iris_instance.h"
++#include "iris_vpu_common.h"
++
++#define CPU_CS_BASE_AR50			0xd2000
++#define CPU_CS_A2HSOFTINTCLR_AR50		(CPU_CS_BASE_AR50 + 0x1c)
++#define CTRL_INIT_AR50				(CPU_CS_BASE_AR50 + 0x48)
++#define CTRL_STATUS_AR50			(CPU_CS_BASE_AR50 + 0x4c)
++#define QTBL_INFO_AR50				(CPU_CS_BASE_AR50 + 0x50)
++#define QTBL_ADDR_AR50				(CPU_CS_BASE_AR50 + 0x54)
++#define SFR_ADDR_AR50				(CPU_CS_BASE_AR50 + 0x5c)
++#define UC_REGION_ADDR_AR50			(CPU_CS_BASE_AR50 + 0x64)
++#define UC_REGION_SIZE_AR50			(CPU_CS_BASE_AR50 + 0x68)
++
++#define CTRL_INIT_IDLE_MSG_BMSK			BIT(30)
++#define CTRL_ERROR_STATUS__M			0xfe
++#define CTRL_STATUS_PC_READY			BIT(8)
++#define QTBL_ENABLE				BIT(0)
++
++#define CPU_IC_SOFTINT_AR50			0xdf018
++#define CPU_IC_SOFTINT_H2A_AR50			BIT(15)
++
++#define WRAPPER_INTR_STATUS_AR50		0xe000c
++#define WRAPPER_INTR_STATUS_A2H_BMSK		BIT(2)
++#define WRAPPER_INTR_MASK_AR50			0xe0010
++#define WRAPPER_INTR_MASK_A2HCPU_BMSK		BIT(2)
++#define WRAPPER_INTR_MASK_A2HWD_BMSK		BIT(4)
++#define WRAPPER_INTR_CLEAR_AR50			0xe0014
++
++#define WRAPPER_CPU_AXI_HALT_AR50		0xe2008
++#define WRAPPER_CPU_AXI_HALT			BIT(16)
++#define WRAPPER_CPU_AXI_HALT_STATUS_AR50	0xe200c
++#define WRAPPER_CPU_AXI_HALT_STATUS_IDLE	BIT(24)
++#define WRAPPER_CPU_STATUS_AR50			0xe2014
++#define WRAPPER_CPU_STATUS_WFI			BIT(0)
++
++static void iris_vpu_ar50_setup_ucregion(struct iris_core *core)
++{
++	u32 queue_size, uc_size;
++
++	queue_size = ALIGN(sizeof(struct iris_hfi_queue_table_header) +
++			   (IFACEQ_QUEUE_SIZE * IFACEQ_NUMQ), SZ_4K);
++	uc_size = ALIGN(SFR_SIZE + queue_size, SZ_1M);
++
++	writel((u32)core->iface_q_table_daddr, core->reg_base + UC_REGION_ADDR_AR50);
++	writel(uc_size, core->reg_base + UC_REGION_SIZE_AR50);
++	writel((u32)core->iface_q_table_daddr, core->reg_base + QTBL_ADDR_AR50);
++	writel(QTBL_ENABLE, core->reg_base + QTBL_INFO_AR50);
++
++	if (core->sfr_daddr)
++		writel((u32)core->sfr_daddr, core->reg_base + SFR_ADDR_AR50);
++}
++
++static int iris_vpu_ar50_start_cpu(struct iris_core *core)
++{
++	u32 ctrl_status = 0, count = 0, max_tries = 1000;
++
++	writel(BIT(0), core->reg_base + CTRL_INIT_AR50);
++
++	while (!ctrl_status && count < max_tries) {
++		ctrl_status = readl(core->reg_base + CTRL_STATUS_AR50);
++		if ((ctrl_status & CTRL_ERROR_STATUS__M) == 0x4) {
++			dev_err(core->dev, "invalid setting for uc_region\n");
++			return -EINVAL;
++		}
++
++		usleep_range(50, 100);
++		count++;
++	}
++
++	if (count >= max_tries) {
++		dev_err(core->dev, "error booting up iris firmware\n");
++		return -ETIME;
++	}
++
++	return 0;
++}
++
++static int iris_vpu_ar50_boot_firmware(struct iris_core *core)
++{
++	iris_vpu_ar50_setup_ucregion(core);
++
++	return iris_vpu_ar50_start_cpu(core);
++}
++
++static void iris_vpu_ar50_raise_interrupt(struct iris_core *core)
++{
++	writel(CPU_IC_SOFTINT_H2A_AR50, core->reg_base + CPU_IC_SOFTINT_AR50);
++}
++
++static void iris_vpu_ar50_clear_interrupt(struct iris_core *core)
++{
++	u32 wd_intr_mask = core->iris_platform_data->wd_intr_mask;
++	u32 intr_status, mask;
++
++	intr_status = readl(core->reg_base + WRAPPER_INTR_STATUS_AR50);
++	mask = WRAPPER_INTR_STATUS_A2H_BMSK | wd_intr_mask | CTRL_INIT_IDLE_MSG_BMSK;
++
++	if (intr_status & mask)
++		core->intr_status |= intr_status;
++
++	writel(BIT(0), core->reg_base + CPU_CS_A2HSOFTINTCLR_AR50);
++	writel(intr_status, core->reg_base + WRAPPER_INTR_CLEAR_AR50);
++}
++
++static int iris_vpu_ar50_prepare_pc(struct iris_core *core)
++{
++	u32 ctrl_status, wfi_status, val;
++	int ret;
++
++	ctrl_status = readl(core->reg_base + CTRL_STATUS_AR50);
++	if (ctrl_status & CTRL_STATUS_PC_READY)
++		return 0;
++
++	wfi_status = readl(core->reg_base + WRAPPER_CPU_STATUS_AR50) & WRAPPER_CPU_STATUS_WFI;
++	if (!wfi_status || !(ctrl_status & CTRL_INIT_IDLE_MSG_BMSK))
++		goto skip_power_off;
++
++	ret = core->hfi_sys_ops->sys_pc_prep(core);
++	if (ret)
++		goto skip_power_off;
++
++	ret = readl_poll_timeout(core->reg_base + CTRL_STATUS_AR50, val,
++				 val & CTRL_STATUS_PC_READY, 250, 2500);
++	if (ret)
++		goto skip_power_off;
++
++	ret = readl_poll_timeout(core->reg_base + WRAPPER_CPU_STATUS_AR50, val,
++				 val & WRAPPER_CPU_STATUS_WFI, 250, 2500);
++	if (ret)
++		goto skip_power_off;
++
++	return 0;
++
++skip_power_off:
++	dev_err(core->dev, "skip power collapse, wfi=%#x, ctrl=%#x\n",
++		readl(core->reg_base + WRAPPER_CPU_STATUS_AR50),
++		readl(core->reg_base + CTRL_STATUS_AR50));
++
++	return -EAGAIN;
++}
++
++static void iris_vpu_ar50_interrupt_init(struct iris_core *core)
++{
++	u32 mask_val;
++
++	mask_val = readl(core->reg_base + WRAPPER_INTR_MASK_AR50);
++	mask_val &= ~(WRAPPER_INTR_MASK_A2HWD_BMSK | WRAPPER_INTR_MASK_A2HCPU_BMSK);
++	writel(mask_val, core->reg_base + WRAPPER_INTR_MASK_AR50);
++}
++
++static void iris_vpu_ar50_set_preset_registers(struct iris_core *core)
++{
++}
++
++static int iris_vpu_ar50_power_on_controller(struct iris_core *core)
++{
++	u32 rst_tbl_size = core->iris_platform_data->clk_rst_tbl_size;
++	int ret;
++
++	ret = iris_enable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_CTRL_POWER_DOMAIN]);
++	if (ret)
++		return ret;
++
++	ret = reset_control_bulk_reset(rst_tbl_size, core->resets);
++	if (ret)
++		goto err_disable_power;
++
++	ret = iris_prepare_enable_clock(core, IRIS_CTRL_CLK);
++	if (ret)
++		goto err_disable_power;
++
++	ret = iris_prepare_enable_clock(core, IRIS_AHB_CLK);
++	if (ret)
++		goto err_disable_ctrl_clock;
++
++	ret = iris_prepare_enable_clock(core, IRIS_AXI_CLK);
++	if (ret)
++		goto err_disable_ahb_clock;
++
++	return 0;
++
++err_disable_ahb_clock:
++	iris_disable_unprepare_clock(core, IRIS_AHB_CLK);
++err_disable_ctrl_clock:
++	iris_disable_unprepare_clock(core, IRIS_CTRL_CLK);
++err_disable_power:
++	iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_CTRL_POWER_DOMAIN]);
++
++	return ret;
++}
++
++static int iris_vpu_ar50_power_off_controller(struct iris_core *core)
++{
++	u32 val;
++	int ret;
++
++	writel(readl(core->reg_base + WRAPPER_CPU_AXI_HALT_AR50) | WRAPPER_CPU_AXI_HALT,
++	       core->reg_base + WRAPPER_CPU_AXI_HALT_AR50);
++
++	ret = readl_poll_timeout(core->reg_base + WRAPPER_CPU_AXI_HALT_STATUS_AR50, val,
++				 val & WRAPPER_CPU_AXI_HALT_STATUS_IDLE, 200, 2000);
++	if (ret)
++		dev_err(core->dev, "AXI bus port halt timeout\n");
++
++	iris_disable_unprepare_clock(core, IRIS_AXI_CLK);
++	iris_disable_unprepare_clock(core, IRIS_AHB_CLK);
++	iris_disable_unprepare_clock(core, IRIS_CTRL_CLK);
++	iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_CTRL_POWER_DOMAIN]);
++
++	return 0;
++}
++
++static int iris_vpu_ar50_power_on_hw(struct iris_core *core)
++{
++	int ret;
++
++	ret = iris_enable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN]);
++	if (ret)
++		return ret;
++
++	ret = iris_prepare_enable_clock(core, IRIS_HW_CLK);
++	if (ret)
++		goto err_disable_power;
++
++	ret = iris_prepare_enable_clock(core, IRIS_HW_AHB_CLK);
++	if (ret)
++		goto err_disable_hw_clock;
++
++	return 0;
++
++err_disable_hw_clock:
++	iris_disable_unprepare_clock(core, IRIS_HW_CLK);
++err_disable_power:
++	iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN]);
++
++	return ret;
++}
++
++static void iris_vpu_ar50_power_off_hw(struct iris_core *core)
++{
++	dev_pm_genpd_set_hwmode(core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN], false);
++	iris_disable_unprepare_clock(core, IRIS_HW_AHB_CLK);
++	iris_disable_unprepare_clock(core, IRIS_HW_CLK);
++	iris_disable_power_domains(core, core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN]);
++}
++
++static int iris_vpu_ar50_set_hwmode(struct iris_core *core)
++{
++	return dev_pm_genpd_set_hwmode(core->pmdomain_tbl->pd_devs[IRIS_HW_POWER_DOMAIN], true);
++}
++
++const struct vpu_ops iris_vpu_ar50_ops = {
++	.power_off_hw = iris_vpu_ar50_power_off_hw,
++	.power_on_hw = iris_vpu_ar50_power_on_hw,
++	.power_off_controller = iris_vpu_ar50_power_off_controller,
++	.power_on_controller = iris_vpu_ar50_power_on_controller,
++	.calc_freq = iris_vpu2_calculate_frequency,
++	.set_hwmode = iris_vpu_ar50_set_hwmode,
++	.set_preset_registers = iris_vpu_ar50_set_preset_registers,
++	.interrupt_init = iris_vpu_ar50_interrupt_init,
++	.boot_firmware = iris_vpu_ar50_boot_firmware,
++	.raise_interrupt = iris_vpu_ar50_raise_interrupt,
++	.clear_interrupt = iris_vpu_ar50_clear_interrupt,
++	.prepare_pc = iris_vpu_ar50_prepare_pc,
++};
+diff --git a/drivers/media/platform/qcom/iris/iris_vpu_common.h b/drivers/media/platform/qcom/iris/iris_vpu_common.h
+index bf3ac772abf7..0e5acc3e189d 100644
+--- a/drivers/media/platform/qcom/iris/iris_vpu_common.h
++++ b/drivers/media/platform/qcom/iris/iris_vpu_common.h
+@@ -13,6 +13,7 @@ extern const struct vpu_ops iris_vpu3_ops;
+ extern const struct vpu_ops iris_vpu33_ops;
+ extern const struct vpu_ops iris_vpu35_ops;
+ extern const struct vpu_ops iris_vpu4x_ops;
++extern const struct vpu_ops iris_vpu_ar50_ops;
+ extern const struct vpu_ops iris_vpu_ar50lt_ops;
+ 
+ struct vpu_ops {
 
- drivers/media/platform/qcom/iris/Makefile          |   2 +
- drivers/media/platform/qcom/iris/iris_buffer.c     |   4 +
- drivers/media/platform/qcom/iris/iris_common.c     |  10 +
- drivers/media/platform/qcom/iris/iris_common.h     |   1 +
- drivers/media/platform/qcom/iris/iris_core.h       |  36 ++-
- drivers/media/platform/qcom/iris/iris_firmware.c   | 153 ++++++++-
- drivers/media/platform/qcom/iris/iris_firmware.h   |   2 +
- drivers/media/platform/qcom/iris/iris_hfi_common.h |   2 +
- drivers/media/platform/qcom/iris/iris_hfi_gen1.c   |  55 ++++
- .../platform/qcom/iris/iris_hfi_gen1_command.c     |  27 +-
- .../platform/qcom/iris/iris_hfi_gen1_defines.h     |   1 +
- .../platform/qcom/iris/iris_hfi_gen1_response.c    |  12 +-
- .../platform/qcom/iris/iris_hfi_gen2_command.c     |  19 ++
- .../platform/qcom/iris/iris_hfi_gen2_defines.h     |   1 +
- drivers/media/platform/qcom/iris/iris_instance.h   |   2 +
- .../platform/qcom/iris/iris_platform_common.h      |  45 +--
- .../platform/qcom/iris/iris_platform_sc7280.h      |  28 +-
- .../platform/qcom/iris/iris_platform_sm8250.h      |  26 +-
- .../platform/qcom/iris/iris_platform_sm8550.h      |  26 +-
- .../platform/qcom/iris/iris_platform_sm8750.h      |  29 +-
- .../media/platform/qcom/iris/iris_platform_vpu2.c  |  20 +-
- .../media/platform/qcom/iris/iris_platform_vpu3x.c |  32 +-
- .../platform/qcom/iris/iris_platform_vpu_ar50.c    | 185 +++++++++++
- .../platform/qcom/iris/iris_platform_vpu_ar50lt.c  |  37 ++-
- .../platform/qcom/iris/iris_platform_x1p42100.h    |  27 +-
- drivers/media/platform/qcom/iris/iris_power.c      |  20 +-
- drivers/media/platform/qcom/iris/iris_probe.c      | 155 ++++++++-
- drivers/media/platform/qcom/iris/iris_resources.c  |  73 ++---
- drivers/media/platform/qcom/iris/iris_resources.h  |   8 +-
- drivers/media/platform/qcom/iris/iris_utils.c      |  58 ++--
- drivers/media/platform/qcom/iris/iris_utils.h      |   3 +-
- drivers/media/platform/qcom/iris/iris_vb2.c        |  10 +-
- drivers/media/platform/qcom/iris/iris_vidc.c       |   6 +-
- drivers/media/platform/qcom/iris/iris_vpu3x.c      |  37 +--
- drivers/media/platform/qcom/iris/iris_vpu4x.c      | 137 ++------
- drivers/media/platform/qcom/iris/iris_vpu_ar50.c   | 360 +++++++++++++++++++++
- drivers/media/platform/qcom/iris/iris_vpu_ar50lt.c |  70 +---
- drivers/media/platform/qcom/iris/iris_vpu_common.c | 119 ++-----
- drivers/media/platform/qcom/iris/iris_vpu_common.h |   9 +
- drivers/media/platform/qcom/venus/core.c           |   8 +-
- 40 files changed, 1345 insertions(+), 510 deletions(-)
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261218-iris-sc7180-77671eeeee61
-
-Best regards,
---  
-With best wishes
-Dmitry
+-- 
+2.47.3
 
