@@ -1,97 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797580264;
-	b=Y1UDNA29mK1NFt5Ydsfxku5XlIDV51AqXSuM3XRsX36lcxf/Ec/zcZIt/dMMePI+p0ks
-	 WrEYshnWaHt+ilADAAi6FPy+2w6JpyECmu5R4mWAjqlqvnkEtzc34UtZAcKqLl8H18JBn
-	 w6ABSG/dln84SJXhw92ZqnY8Vsq1lRUqjcWoVGX6I7mrvdTMNWnMgGfLq6Y/5ExVuNIjH
-	 ZKBayat6i/AKVCNQZaNg/zgGzA6BIdXgDTI1o5D/kz474AEPoqBYlx1mBXu/nsl0qGAdB
-	 3UYscdXqMAZlIXn+BXu0yImZ1fRf8lUCyynb7iwN5J9g9y3Ra3q68c8UjDLR6A2hnGQ==
+	t=1797580279;
+	b=m6ohM0KNZlaE0kJHCKH/hOHp3+Q666OUD+GrZlYyRV+MI7z5vngd7HKc9d3mElBKzDlf
+	 WsC25rfJrj03qRnxiRjIUTotdat6aW6rGgRYVdKmGl9Gp1QjCbiAuACUzqDPrViq6XZjB
+	 xeue6dMgM+r2ZgVbGC7PSeStB5xTfpBcMqCLxp/dcMnWSDqER/TmYPmOu9BEYc4u1uWpH
+	 uqOr+sLinHqH69GhwGCJI51/Zo+o0YEjgKeCKNgMiJNJYV21dEDcDdUmwl1DgnnQxWHMw
+	 WkTX+3aJj+BzqTT6OobDQMNs7kfRpe2XN92Cc3EGHN3sX6fOFm8gI32cKhy8MHY8+ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797580264;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797580279;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=YeO/lhf7LBZKyjJLYXPB5qeCQckk/lp5mbGnQd+g8k0=;
-	b=qMeWZar/bvrrCiHvC0yGoFlbgIFUoc7//YIlWrbwm0bVMdJSo/3IpqowcLTMNT8PTlv/
-	 e7kBfdPshqcSCBQLNc5r03TYCf8P0uKcagjAPpXqVJ8nocbTYZilmUTeJ7xW3Kytq9dzV
-	 jH9h0Pl0cAQ2jucIYUi0CHY/HtIP3HAZ3A3nWRB8J6/u+N/wOENzk/hpGmc4l1nAWKZjA
-	 98wClNnFNvv/Fz9v2cAi/IbtUvPRcjdyFuh+7eBVj2EneXQavM5eAmEPIJC5afgAyCUkh
-	 MLvmoai5pMbE19WnXAYocSDStuKGpXmC4S+Gh2uYtFz5Gljs8caYWkS8Lqg7b4nVb4Q==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=9SsTxHZE5WgeHHevGWImJd9IGBxJd+diHFxeH5IP+yQ=;
+	b=KiG7o/bhEft5fX4NS55NnKfwKh+IPlcI4s814mS+fCnmTsYjr5QaVKS69uSHe88XO6qe
+	 2peUMi4dAEG+y9/P6u4zAPHWHX+xRAEFdh2zbOVmxxJdA/AFV2RdUOaWXkkX7Bq9dvz9g
+	 IPAlExBee69b4QBm5qCodSHKyS6eoLXoYBQQEzDZu0/PZIwGTLHFMKc1wzGOHGL5wt4Pt
+	 3eqRC8BLb3wKWwvcGVM7yd6UwaqKJfyCFw3swi/lHYa72zpBKNIYFXUdMrOsZxY1ZBW3H
+	 xpbv6A8NnKHsaLy9nTfPlzph4jmYp8fsipUKcC15eT12lNzzWDuSk1Pseb466maGg2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZNTTpnr0;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PuO1uicN;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23873606A32E
-	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 07:51:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23873606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CA29606A336
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 07:51:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CA29606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZNTTpnr0
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so1033397f8f.3
-        for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 23:51:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PuO1uicN
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so1180260b3a.1
+        for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 23:51:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797580262; x=1798185062; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YeO/lhf7LBZKyjJLYXPB5qeCQckk/lp5mbGnQd+g8k0=;
-        b=ZNTTpnr0+DUv3ifrZdAbBUTvZRGRak3Rhn+5GZwDcEZyxttVbB2yEaDOue476zHawI
-         /9Tqmm7YTZS/jN5neghE1x6um6t/cOEFtFBwqIJmiqI1qKUOsOa2yvRJAMhP0Ul9d0+M
-         7exgevyZe5xnxRmU8ypg7DoZExRwMz3R3QlqxlFY147RQQAZ8tje/pE9kWkngbjNkVQW
-         RKJSTjsW3IE+NU57U1u3ARaHbskYA+EQ/apE1e3rpVrewF/tEjLmb6cIIPfJbNmfJPiZ
-         ORvo7I7ogX87suvCju1WKHrSGz6aiDQwHXGMk/wVdnnxVIAyuLv1Jdwlg5njeAFTQSM7
-         Pr8A==
+        d=gmail.com; s=20260707; t=1797580278; x=1798185078; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9SsTxHZE5WgeHHevGWImJd9IGBxJd+diHFxeH5IP+yQ=;
+        b=PuO1uicNsruRx8SxeibZ7XrWFf5G+LQP9mv7y8IIrS1hW3c9pd52gadkSL+jo1Mfdl
+         ciRoNBXF/m4hOwSSRV7hb1jA6cFMC2uCPU7QHjjWnzobl3+bpXSF2aUaasZ2XseuRnPO
+         aFyzkoqa1lLke/13raE2UbQhCoELcruk0NEp1Gi5lba5oUdfEkkTJMNt6KoiSmmWB9+a
+         KA6XLM9Gmv0qN/dc5oFeAPHjHqicYEFd/IZBn6yoHijtC7ieU06O7xokQ70uXBq79MAa
+         xK8bRwDItdX8/PLEmmsUNZrtC8d1mwJ37vCOVNOwe/5EInsHTwYophRM1Iyd1tZOeQUx
+         Epdw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797580262; x=1798185062;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=YeO/lhf7LBZKyjJLYXPB5qeCQckk/lp5mbGnQd+g8k0=;
-        b=TX5/mxZAxvsY4+CWe9PuZqlA48E7N/5+GilfdfwA7LJ+SUtlq8Is0Q8/4HzOLw+zPc
-         sWuxjGKBYQly1SgovjxXMH5tiuynT3L0jmRYmB/O2j0yVmkI1Orsrra6Xqh2RA5VtVrv
-         oJpN8Yevixz8kx/xQvgNjdRV/kCAoM3nZQexTFSh/JQ3qd4pDVNNKcmmgbx8abzKjj09
-         Lu7QKBtzsLXjybOjLX3sHs+Vsm0eRig5crhLgE0mAbYFLJfl3tcAh8M2ipEgzZRDORWs
-         v7JI0s32mf1/T7XHUoEueqdhDC0NI2/Xb/G+pnsswGUDJnrzZMo430JMXHO8V8JYdQHN
-         x/lw==
-X-Forwarded-Encrypted: i=1; AL+hErGdXH+CP4cr6Cn3uPkBKrHK16DrZ8Fz+KOWwYbvMsnirQ2Aie9HmBvriO91WZTqxfYpx6RcKkjHE4QvMA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuvCS140y0yZBayRP07L7qQQCAtbT53TUsc0VX6Nf/cr5jIUjH
-	1XJal5jYZqjsG9ztfbGgy6Gobb/gtRBKjnVT+wJtDWP2qgfvuMHnGfCb
-X-Gm-Gg: AZFdTZd0h1iwUrUzPmtONGj3RYu3fLXBm5PxQoBC/xEoFg/5CzfDujXm9N6xImaUV2M
-	Obh6SAgBRYc+M6p03rXZFi4rxQQcrw4wkXS/I8Ln5I/S6Pbx/QWENj9l6m9UGq1LIrExRi7tl/B
-	KpfnuBxzdLFfEJlNxBGPJhtdnlcPffhm2uRgDdP6H40n0WIEmaPdkZFTnSLLCBmDLFJ6qk1oLYo
-	+QoP0BKYOoy3CUnSlh9RDdzjK6yeHacd1QGJrY03p6GUJH67UW5wivCBR8rC1no7mT0EoJizUvg
-	FKemz1xHPwTYNgVeDpsQa5m2Ya/dKLYJiuGf/6vROYexDP/HCN7DgVdjRnGGJ7u7l743APiuVIl
-	8bjcyaVUhEvuoEHmuNvel9me2LvccAijCCOpmOmHFjS6UVWxJXoMU4e88cBsax032xrn5BuiB8E
-	JvdFbVpiy9l3pVyZUMVjx57vZERu/1GYlvLcsEg5NRtzNZRJ8Zd/7f4oBEWv8nRqnM3hPydCzKB
-	QRHZ+qZTWjltOaPRXHhwhHJi2QRmKJz4uHsa4NMi2YCjFBokrDKnRrlla1nfqNjEH2x00n0ouXc
-	HaOL8FMCytPAVSqTjJ8rHA/fdWum3CrWtk8RZUX6J8hgrO6uwTbE/eI0Xw/oH5BrevZX1HmZuQ0
-	TBs9PPIYRpFSMOnA/Mk7qdIr1PL/57CFlSUEq8LlG6E/yqMvhn6fsNUEOulwedCzDnxl/BHlv5Y
-	sMdSh8iTQDx+1JGK5XES76MGPR8pqPpj4+jM6k
-X-Received: by 2002:a05:6000:2201:b0:4ba:a47a:f21d with SMTP id ffacd0b85a97d-4ec1ad4df4dmr7581478f8f.1.1797580262118;
-        Thu, 17 Dec 2026 23:51:02 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ebec508575sm9351874f8f.5.2026.12.17.23.51.00
+        d=1e100.net; s=20260707; t=1797580278; x=1798185078;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9SsTxHZE5WgeHHevGWImJd9IGBxJd+diHFxeH5IP+yQ=;
+        b=TAkc9LLq+sEmjdmQaLzGqi3hzR4GI5cbhxrqOiyEODjyf6abPSZLF7yD9PTG6mPPb3
+         TkjhKP5ulu57usL8MI8JcW4SRS40OqbaOdpXDJQdPPmMADcAQpAA9EbDa7E4jBSJ7dAz
+         qegOedr3kSN+4ICfemxlHz/ONwPby40pyeBnd5OVlw0OdKMdd4806aJ/2s5Iqx9O1ZtZ
+         /pE92z5IZ7TQk7dJMYO72ILHzzJ7Xjyk5DbihvzwtZuQNfNmy+qcMDdYvyRAyD/OQqUv
+         MClhs/NpK6pbYOfKLKEO0Fgueaspqljdk5+UB2AQJzuudZXS+l6aESs9TAo22JeKFdZc
+         A2ow==
+X-Forwarded-Encrypted: i=1; AL+hErE+uNwyrY328v8EWMCZLtuDUEZEaT4YOFS/c/CMn4DbV25Kjz6cN85DSqA5m8MhcshcNH7V9KC13GKHjg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPt0MIzUPJCTlbdKiiXSSrdRdJZh1nxLuePVJKc8ziQH6lIjuI
+	SvznvQo4QGoyOAuxB2+vTvvvn31sybq5zPM7VuCJkBDTSrL6Fq91Ly6y
+X-Gm-Gg: AZFdTZdY5osquScfhjk/9zM0dBDcHG9oibnoUqhtaI8tWmHkAoQz1YHt1t1dJph+RzR
+	VMdawk0Z5fXfOthK75cD3iR+fztQvXFEXwrCcc5Rl/MD07cFix9XY/Rkc2uKlC5tzLjYNq60BIW
+	zJQH5OSTJqFDsb+H9scZQO/bYhqkdreTHQwsVmdu3KPIF5Vo9HIJsbq4aKbCeRuY9qF2NziZhMU
+	E8o3Vc1akOFV+6BKus81aK/k68oEjrKtHCTwaNv6b/Rz5TUImJEYRsCiV8wyE982CHgXORdOe8J
+	wCwFfoxuJ6epgEjbtmKBTfKZxTG16c7By/3f7T6d6s1M4HRgTUOWXCxykk0MtaAIHYayCeCQhiW
+	U9yHgC317FakocpOOc98U8M+kaM3oM8CXRBCjuCeDz1pqlEAVra4prFQk0Hj/5OUw6aIVggK4bT
+	F+IPM9rKezJqpf0MUL90Uyg1w5zdRvj90BC1qjI1VuHDgWT4W1jldi1Tp+lDcG0AfXQxvZ1//FK
+	LTnYK1eLu1K3uEjiiYxvxv4jMZCWJyc9kf1pPMYx9BjigtitgHjzWLHm1aG/Io/oLpKexoAKU1i
+	IbYLEfCH7uxT/CpgnZlgY1PdQqV3ORNm5d50r4tzRp63GqRieNxBs2oahNZ1dL5pPdCp2Mo=
+X-Received: by 2002:a05:6a00:22cc:b0:8e2:75e1:4799 with SMTP id d2e1a72fcca58-8f21308678amr3579572b3a.47.1797580277810;
+        Thu, 17 Dec 2026 23:51:17 -0800 (PST)
+Received: from [10.11.17.178] ([165.85.203.123])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef799f8337sm10548842b3a.21.2026.12.17.23.51.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 23:51:01 -0800 (PST)
-Date: Fri, 18 Dec 2026 10:50:57 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: thedirtypanda001@gmail.com
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-media@vger.kernel.org, linux-staging@lists.linux.dev
-Subject: Re: [PATCH] media: av7110: rename enum av7110_osd_palette_type
- values to UPPER_SNAKE_CASE
-Message-ID: <ayTl4VUQimugTYuX@stanley.mountain>
-References: <20261217-kernel-fix-av7110-osd-palette-enum-v1-1-2d84a92cbbd8@gmail.com>
+        Thu, 17 Dec 2026 23:51:17 -0800 (PST)
+Message-ID: <95758186-21e6-4cba-a18e-7a16a67ba42f@gmail.com>
+Date: Fri, 18 Dec 2026 15:51:09 +0800
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -101,72 +92,38 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261217-kernel-fix-av7110-osd-palette-enum-v1-1-2d84a92cbbd8@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6/6] media: amphion: Restore VPU setup after power loss
+To: Ming Qian <ming.qian@oss.nxp.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Hans Verkuil <hverkuil@kernel.org>,
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+ Frank Li <Frank.Li@nxp.com>, Zhou Peng <eagle.zhou@nxp.com>,
+ linux-imx@nxp.com, imx@lists.linux.dev, linux-media@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261218-amphion-pm-v1-0-280413ab07de@oss.nxp.com>
+ <20261218-amphion-pm-v1-6-280413ab07de@oss.nxp.com>
+Content-Language: en-US
+From: Chancel Liu <chancel.liu@gmail.com>
+In-Reply-To: <20261218-amphion-pm-v1-6-280413ab07de@oss.nxp.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 02:33:57PM +0100, Jessica Höck via B4 Relay wrote:
-> From: Jessica Höck <thedirtypanda001@gmail.com>
-> 
-> Rename the values of enum av7110_osd_palette_type (NoPalet, Pal1Bit,
-> Pal2Bit, Pal4Bit, Pal8Bit) to AV7110_OSD_PAL_* to follow the kernel
-> coding style and avoid CamelCase warnings reported by checkpatch.pl.
-> 
-> Signed-off-by: Jessica Höck <thedirtypanda001@gmail.com>
-> ---
->  drivers/staging/media/av7110/av7110_hw.c | 11 ++++++++---
->  drivers/staging/media/av7110/av7110_hw.h | 10 +++++-----
->  2 files changed, 13 insertions(+), 8 deletions(-)
-> 
-> diff --git a/drivers/staging/media/av7110/av7110_hw.c b/drivers/staging/media/av7110/av7110_hw.c
-> index b0bd7666d48b..af308fe2fe41 100644
-> --- a/drivers/staging/media/av7110/av7110_hw.c
-> +++ b/drivers/staging/media/av7110/av7110_hw.c
-> @@ -769,9 +769,14 @@ static inline int CreateOSDWindow(struct av7110 *av7110, u8 windownr,
->  			     windownr, disptype, width, height);
->  }
+> @@ -708,6 +726,7 @@ static int vpu_core_probe(struct platform_device *pdev)
+>  	pm_runtime_put_sync(dev);
+>  err_runtime_disable:
+>  	pm_runtime_disable(dev);
+> +	vpu_core_release_active_resources(core);
 >  
-> -static enum av7110_osd_palette_type bpp2pal[8] = {
-> -	Pal1Bit, Pal2Bit, 0, Pal4Bit, 0, 0, 0, Pal8Bit
-> -};
-> +static enum av7110_osd_palette_type bpp2pal[8] = { AV7110_OSD_PAL_1BIT,
-> +						   AV7110_OSD_PAL_2BIT,
-> +						   0,
-> +						   AV7110_OSD_PAL_4BIT,
-> +						   0,
-> +						   0,
-> +						   0,
-> +						   AV7110_OSD_PAL_8BIT };
+>  	return ret;
+>  }
+> @@ -721,6 +740,7 @@ static void vpu_core_remove(struct platform_device *pdev)
+>  
+>  	vpu_core_remove_dbgfs_file(core);
+>  	pm_runtime_disable(dev);
 
-Do this like so:
+You can use devm_pm_runtime_enable() to simplify code in probe/remove.
 
-static enum av7110_osd_palette_type bpp2pal[8] = {
-	AV7110_OSD_PAL_1BIT,
-	AV7110_OSD_PAL_2BIT,
-	0,
-	AV7110_OSD_PAL_4BIT,
-	0,
-	0,
-        0,
-	AV7110_OSD_PAL_8BIT
-};
-
-I don't love the names.  They're quite long and the only thing which
-is different is the number 1, 2, 4, and 8.  The numbers are in the
-middle so your eye doesn't immediately spot them.
-
-There is no reason to put the av7110_osd_palette_type in the .h file
-if it's only used here.  So we could get rid of the AV7110_OSD_
-prefix if it's only in 1 .c file.
-
-Or we could just put numbers and comments directly.
-
-/* The bits per pixel is "1 << index" or zero for unsupported. */
-static enum av7110_osd_palette_type bpp2pal[8] = {
-	2, 4, 0, 16, 0, 0, 0, 256
-};
-
-regards,
-dan carpenter
+Regards,
+Chancel Liu
 
