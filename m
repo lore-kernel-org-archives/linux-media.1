@@ -1,98 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578612;
-	b=uLH2Xl7V59bXFORE8GU/V9fTl+NdWBDnV26WlzLoJ+pNtJyNfNn+yTnny0sippne8TjW
-	 oMeaXdaJDNQq2AhWSE0qDwzHSbkLaMA/ff87SkC7pkC2Q7Q0wJ2HFHJlsGhm7/K9VwCYn
-	 79FjRSJkaqC5AUQ22yuXzUlzWQdZNDhllZ9jdrvMaPcT0B3CNkfbAlqJvdDU1dfg2L/VV
-	 cAlHouY9myZ0/Ln+OzaLcTZrEdzX+vkhxmQsDdFMQVSk/B7aOzyfzGhyrdK5oMmqRKzW7
-	 Mx5hoviALiTSxghzbNWPSVgad5Lnni+NSXQP6evEgICy5U4j7i9x8wj06toxZMSFVFg==
+	t=1797578623;
+	b=qBY++CLWnmn9H3g7lv+LQwC+C04unbHA247LLwpjY5++J6Ka3UkytmHDjyfV8T6m1tPk
+	 XxlumWrNC+NwxR3dpL5kCTDLiacUoE74Xb3yI61J3QPJLWuOLbVC8OYZH1kwKKbTt16ub
+	 0rCAofXvgETNE79SRYwOvQctGC7Y98Tq6L/hPa9EpiWm/nGkRzciFTvxBLg4HyDAoZOAp
+	 PZBKndFUILdAuNh91p9Xki/1rNUnDu4uxoi0f4KeLY7gmd89u6AiKuGwsvl1IAe8jF864
+	 FxE8wbmwppFwCYhjjnoXeGq0QzteNv4XrbDbQt1rX0XWW8zfInpK4XmUH9LduDH64FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578623;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=j7klKhy8RbVtQ2BH+odWG22mAyk5ra15PNSLNktcazs=;
-	b=S7COr50ohwMOsRG2yHzfDYZZrsARvbz4DNq18QMWfzGwov4AFxVSSgpqaa8mPfCnzBkw
-	 fb8ffo4OcbCvpOaN9eCb6gJIYELtl6tMf1ajcUib98W4F/FDInS5C+afiRAsPcp8S6YRL
-	 lIOo3QJKrjpw0qK/50odg7UtsFbUnKxapOVnCfuWGdmM4B3p3KlYvinO7nWh7vghEaC6S
-	 BxKmXUxg3rsq15AfotN7Z3ZNoNRqxf/306SSmTy8B5YnB4ZeZOxZOs1+p54K529FKZ8sI
-	 Uukh5Wy1ySSkhiOgzhcDBsR6hZMYw8aYh1YQOog/JQzq4ibu3w1aipOMddTdkmjhAPg==
+	bh=sNk1UvWK86XbBtHj998vD2HbENTvlpQ/tf3Z86wzFYs=;
+	b=Nxh41rW0CTO9zSZJTO+wZbbcArGcZnP3MmGze31+nHbWCp8io+Ng7+mTdoJBhRGvPngE
+	 D8zzKuhlOl2NjQdk2/6L+ljfm5CJhAwLXGqsVjvKyPdJ0Yk3XUdM3F3ilGNCvePMBNqpK
+	 Cf6suy8SWx1u2DluU8ljpjPTbLPPsPWOvvuaeT26Bu8KZN0mp7nck9NvF+6AlaubephD8
+	 JRdwKitCOYq9NP/0XV2FYsNWQ2NJUm3v8Gmmc9InmJa7y6BozNwYuw+uRxoNt5tg8+9Yp
+	 pNNVj8/FUea007gVdvSZiHJXF+W30xw/swZlkbU9L583i+UBq10Za0eADsZoQPkRp3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jDRAMIXl;
-	arc=none smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="gBMTJk/A";
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92789606A32D
-	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 07:23:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92789606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 283E0606A32D
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 07:23:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 283E0606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jDRAMIXl
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce1bf5f41deso674141a12.3
-        for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 23:23:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gBMTJk/A
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e9cec84da4so1146778b3a.3
+        for <linux-media@vger.kernel.org>; Thu, 17 Dec 2026 23:23:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797578612; x=1798183412; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797578622; x=1798183422; darn=vger.kernel.org;
         h=mime-version:content-transfer-encoding:content-type:message-id:date
          :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=j7klKhy8RbVtQ2BH+odWG22mAyk5ra15PNSLNktcazs=;
-        b=jDRAMIXlD/awyV0vhRImJZzl9vEFicmFY34cGtwS7nhSQbyibFrMqble+tvWb+fyLL
-         DcNF32bCp/G4pwJOKrY5Ny5IOMJYoeiux7HYcqO5mF/jKDPaZXtXVv5sn2fl9XhIl+NK
-         pVK3/6ILGRxxUbbBrI3DofdfnqxICWbS5bwt98KSel796Gjrgz0aMnei5Ui5ifvX7kTT
-         pR3x3l97CwywMiWGIFLYASr4jAPNCwtBeEV+VHiN8AxojtYIq6+/UJrNqFbAJPCOHgdO
-         mk934FDY1JVUKHw21+6s13y/IWe3gwf0uWHXFltvKpBuxh9CNZgUsp+yqiF4RHuHGWMC
-         E/FQ==
+        bh=sNk1UvWK86XbBtHj998vD2HbENTvlpQ/tf3Z86wzFYs=;
+        b=gBMTJk/A4b7YRm1JMOv2wY4ezB96CjtjipAOWYL6xqlyf7lSFVpj1z8Mqr4ZarJUia
+         NA/qlsMQKNu1LvYF7xX9DCsPp88PDf2k85Pu+nmFnwybrRI1iCiHLi0zFor7aF4eTptQ
+         g2b00FB6tTmUwDAtiH9Idl3wAL7qKY8j6V7t4ePGkNcM3S2DHlZUbFkDjE0Um9nLO6fE
+         ZhxGwE2xCv/+SqwKGHOVrQARYJY3WY1l2dHHNEN1V+qh1A3cWY4HHA5H1jTgLL+Rl+b8
+         +2V/pR1zRqHkMh4A/ipM69p3j0PZ16tBH+TV66CWTaGYUCF91NXMk0ShtsbZ4N+K6IBQ
+         G/mg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797578612; x=1798183412;
+        d=1e100.net; s=20260707; t=1797578622; x=1798183422;
         h=mime-version:content-transfer-encoding:content-type:message-id:date
          :references:in-reply-to:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=j7klKhy8RbVtQ2BH+odWG22mAyk5ra15PNSLNktcazs=;
-        b=aR2A0svHtUQjNZv4wLDxwc59DHqh6MZMOyn4mkoneiKWBsufe1LEqBzYK1DuTVylmq
-         fpC+vtO9h+BSZa6unjztjCimzFulVr4H1JCpQJqCwbjT6JdxQAl6zK2VPuUAHSQBAHl5
-         bBrVdKRiUE/MYYmHLIU88MrqMhZjNfjXlgbyx4S6MVP5T2JuZnMkmb9JRvza3KHL8p95
-         2mGnMdVS5jifk50SuKCcRTTMmCMenBH685mAS4JPqKHJK8isWKHDrN41jtFFQf56LfQJ
-         bPYexxIysho3qfEsCoWJyy2Gkz1gzlINTwWovcwnsuBrtKI3xhPrdxJtfIUigIVQYtN7
-         l8Ig==
-X-Forwarded-Encrypted: i=1; AL+hErHnN3FJOFHn/FcpUhO1+ArlHssxdouWsicZHRmUbmVnpW6gdUi9t8o0yDCAn8xozbZz4p4AVKDc+6dQVA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE9ko2odiaKLqbbJVuZJIh2xW4Q3mTo4LR5H/shuTWi/7aSGgfW
-	RTZUBSTzE0Ylu42C7/BBfx5nRpXlECnCBDzoo2xZ5lCNu1yUTmnM+fIk
-X-Gm-Gg: AZFdTZdRacTn66il66ZIj3VsCmhbEIl1TrKA9fNZOlxc74gALlSfYZuiFt29uzWQyDU
-	SnR8+AyY7bMr71zrXGyIjIqLcuB7Ic2J7jCX1zLKstZB4gnsvfIWBmbsgZ3PoEyR2bRrH6UYZup
-	JC2fMFolk6mTrEzLqObXTqzpKutgrhbZ8Y+9eDn6qAxlIUI6nF18U5mT4R0OS0k7uXrc4GnqWPB
-	29rPYg2H4MDZ4ic5OwoR/7Dya77Zo2a7ZUCVK5sZxJ68yxZYw0vnbIxHi0E9sCKGvDCpLjChtcf
-	C/3H5Hp8KSzF6UyYnPCAxfTUi64djRsjq2UztHWAm7ATkHZ8REHRxeJRv/vjxj3zteHwEnk3r4+
-	6rWBrskljP6JJZnEfwfvvZXW3WhOQcgPrZWV49vlsTDk5saafAlPbkSrERmJyDnnKbdYz5b+BQL
-	QF/eUDI0ubLLiPpBJ0/6+5RO+eW3xq1H/deZtyK6YK27/qJo7jrN+oHt6G9on1KlusGnCIapGdQ
-	XqzXdjxGd6Tnbp+2nf3kWMGjzkvrjnalF0RGkeRPE+9305SdMUaPZlIpDgopzdD/Y0ZYrGPF3CH
-	ZMsjmcFw+Ir1DsOZaJPiZJZ8ViZQeRrazy2JRx8eCONRl7Roth6xvnILxdGSkmN/fWCuSRy4N+l
-	1ruSnJIvBmm7lxnrZ4h75STD/Dv5lEbSzo56VtPTSFaoyTytPx9VPi3my4SbOmliUxUA=
-X-Received: by 2002:a05:6a21:8a92:b0:3fb:2086:9060 with SMTP id adf61e73a8af0-429e85a8b97mr5051646637.12.1797578611750;
-        Thu, 17 Dec 2026 23:23:31 -0800 (PST)
+        bh=sNk1UvWK86XbBtHj998vD2HbENTvlpQ/tf3Z86wzFYs=;
+        b=QjUi5hy/ruJLw2IMsR+d+wLyR35/0ybB7ukdnsSc33jYYz97tMnbQ4Qbhbwt8o7tDB
+         tepAVlH3tH/2j5CzI9AmKOPMRnYR3QLy9QrfzYHFxzDOdh2vlh/lh58z+7AHLkSHxAzT
+         p5kFALJBHXtqfuiKb6sx7q9kUjAEaw2R/apCi1okbVeYNF+7TaQyzbxg0kTSPTMDe9Fz
+         bBnA1J3erCj2t75Y2Bqtf1Bt5z71NF96XwDiRrJjhxaDn82hPLEhmmmB+StNt4GdakKQ
+         OucO+icM6M0rYtT43qDawUiKqzBsZ7uLPQSldaTJI1/bY8/y76qpZAzp9JKWeNCWEizV
+         4fWQ==
+X-Forwarded-Encrypted: i=1; AL+hErH1Ib/WrOY0wV2w50oZpRFY2/bLv+jNySsFr4j7gpk91qUDKBLcFJjhg6rDim1qFDRoAlljg65SpjTyOw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFaMhw5j1HUS4m0nKMN+HJfLXMm/Kt3ByJVuKjqY7BFxeG+1oAe
+	n/Zv0L+856nYK7vVYl6QQd5W8Sc4gjie7f6eKjIUX/2GqAHZ3w41nesK
+X-Gm-Gg: AZFdTZeow4mRTPZDvFuXxftROEQUpOAVfcWmO/tKyia/rNykvENDNoo8+NFf0+TaSRV
+	7Jwq5ugSHkmwN7GTDrb3nB/lDKWaxfGaD28DNhW++Szyb+F4bjBQdGmmD7Uh1bvR8L4jnqIBiwW
+	gW+BuV9vK9XqeH4wBFoRRhHCD53NYx6lFUEvRK6/55fbRb8vv9MdL0sEQlH8j7PXfquo/aud9Hc
+	MxbrNETx53IYAzgtAcLfn27E5EanrrBJpPdmcsTElNN5gJ/hydilnW1tZWHs5174c0Xu8z42wA6
+	3UDvIFOstLVvbtYktxJ5YK3ckgGj4S56KIRMyMM0BvPkVHukOk4dVCsFDvK/ERgnUDnLnLm/6an
+	8qoaXHJ5ppfKBEzl39jCsjXK71H/5fL221L9To429/l/XKdtiCRmO4H8iMkLF8yPUrCGCHlAp10
+	aLcy1Cf9WkAfCNw7IQi6b1q5Y7KtZaYmg24C/MuzNaCAhlL9hV2/47kFByfq4d3TZiafrdIYaXY
+	ucJYqBzPIQNkn9g8AgUpKQGZuYWcqm8SQe3/Y16kCvtGT2UytnhBRNrCtHj/aq2iRNnirqUax6L
+	71PMnHgLy7RKAlsnF46HRNn3BQMJzsuWMaxbNNjHV/Y3NOccCZ9GLORBDZPNn+w1Gvhb6ypTqCa
+	AQvDFc7QyQrHU7+RxhO/x3fmxpBvwA1RwORoT6u3CSQ/QwQ==
+X-Received: by 2002:a05:6a00:3496:b0:8e0:8606:43d0 with SMTP id d2e1a72fcca58-8f22c5da38emr1112583b3a.47.1797578622406;
+        Thu, 17 Dec 2026 23:23:42 -0800 (PST)
 Received: from [127.0.1.1] ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae6372esm7945754a12.7.2026.12.17.23.23.28
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f227b332fcsm1379591b3a.20.2026.12.17.23.23.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 23:23:31 -0800 (PST)
+        Thu, 17 Dec 2026 23:23:41 -0800 (PST)
 From: Yaohan Li <shunsheng1218@gmail.com>
-To: Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Cc: Tiffany Lin <tiffany.lin@mediatek.com>,
- Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
- Yunfei Dong <yunfei.dong@mediatek.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org,
- linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] media: mediatek: vcodec: avoid dereferencing
- unvalidated vpu pointers in IPI handlers
-In-Reply-To: <20261209192802.65789-1-hujt25@mail2.sysu.edu.cn>
-References: <20261209192802.65789-1-hujt25@mail2.sysu.edu.cn>
-Date: Fri, 18 Dec 2026 15:23:26 +0800
-Message-ID: <179757860666.3168229.969475411157155499@gmail.com>
+To: Detlev Casanova <detlev.casanova@collabora.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+ Heiko Stuebner <heiko@sntech.de>,
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+ Hans Verkuil <hverkuil+cisco@kernel.org>, Jonas Karlman <jonas@kwiboo.se>,
+ Sven Pueschel <s.pueschel@pengutronix.de>,
+ Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
+ Weihong Guan <weihong.guan@gmail.com>,
+ Lukas Splavec <lukas.splavec@puresig.cz>,
+ Arun Iyengar <aiyengar1990@gmail.com>, kernel@collabora.com,
+ linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 6/6] media: rkvdec: Add multicore support
+In-Reply-To: <20261211-rkvdec-multicore-v3-6-4046795546a1@collabora.com>
+References: <20261211-rkvdec-multicore-v3-6-4046795546a1@collabora.com>
+Date: Fri, 18 Dec 2026 15:23:35 +0800
+Message-ID: <179757861528.3168229.10750741338475253340@gmail.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-media@vger.kernel.org
@@ -105,76 +111,67 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Hi Juntao,
+Hi Detlev,
 
-I was looking at the same IPI handlers and saw your series on the list.
-Your two patches cleanly fix the immediate unvalidated-pointer
-dereference and the missing common header length check, so I am holding
-off on sending a duplicate series.
+On Fri, Dec 11, 2026 at 09:26:11AM -0500, Detlev Casanova wrote:
+>  static void rkvdec_unbind(struct device *dev)
+>  {
+>  	struct rkvdec_dev *rkvdec = dev_get_drvdata(dev);
+> +	int i;
+>  
+> -	cancel_delayed_work_sync(&rkvdec->main_core->watchdog_work);
+> +	for (i = 0; i < rkvdec->core_count; i++)
+> +		cancel_delayed_work_sync(&rkvdec->cores[i]->watchdog_work);
+>  
+>  	rkvdec_v4l2_cleanup(rkvdec);
+>  
+> -	rkvdec_free_rcb(rkvdec, rkvdec->main_core);
+> +	for (i = 0; i < rkvdec->core_count; i++)
+> +		rkvdec_free_rcb(rkvdec, rkvdec->cores[i]);
+>  
+>  	component_unbind_all(dev, NULL);
+>  }
 
-While reading vdec_vpu_if.c and venc_vpu_if.c on top of your v1 patches
-and testing them in QEMU (KASAN + lockdep, using a virtual firmware shim
-injecting late IPIs via irq_work; no physical MediaTek hardware), two
-related lifetime gaps still remain in the driver:
+One teardown ordering question on rkvdec_unbind() (also present in
+patch 4/6 for main_core): cancel_delayed_work_sync() runs before
+rkvdec_v4l2_cleanup(rkvdec).
 
-1. Stale ctx->vpu_inst on init failure and deinit:
-   Both vpu_dec_init() and vpu_enc_init() set vpu->ctx->vpu_inst = vpu
-   early, before mtk_vcodec_fw_ipi_register(), vcodec/vpu send, and
-   vpu->vsi validation, and never clear ctx->vpu_inst on error paths or
-   in vpu_dec_deinit() / vpu_enc_deinit(), while codec callers kfree()
-   the containing instance.  Because ctx can remain on dev->ctx_list
-   (while the V4L2 fd stays open after an init failure, or during
-   fops_vcodec_release() before list_del_init(&ctx->list)), a stale
-   pointer still matches ctx->vpu_inst == vpu in
-   vpu_{dec,enc}_check_ap_inst().  Under our QEMU harness with an
-   injected late IPI after failed init, KASAN still reports a
-   slab-use-after-free in both vpu_dec_ipi_handler() and
-   vpu_enc_ipi_handler() with v1 applied.  This demonstrates a gap under
-   the injected late-IPI model; I have not established whether physical
-   MediaTek firmware can deliver that sequence after failed
-   initialization.
+Is anything preventing an already queued or newly scheduled m2m job
+from running rkvdec_device_run() -> rkvdec_schedule_watchdog() and
+re-arming core->watchdog_work after cancel_delayed_work_sync() returns,
+before rkvdec_v4l2_cleanup() stops the V4L2/media side?
 
-2. Validation-to-use TOCTOU after dev_ctx_lock is released:
-   vpu_{dec,enc}_check_ap_inst() drops dev->dev_ctx_lock before
-   returning, so a concurrent vpu_{dec,enc}_deinit() + kfree(inst) can
-   free vpu while vpu_{dec,enc}_ipi_handler() is still accessing it.
+Francesco Saverio Pavone recently looked at this ordering on the
+single-core driver in v6 [1], splitting rkvdec_v4l2_cleanup() so that
+new requests and m2m jobs are stopped/suspended (taking
+mdev.req_queue_mutex as well, since video_unregister_device() alone may
+not stop already-open media requests from being queued) before
+cancelling watchdog_work and disabling the IRQ.
 
-Because mtk_vcodec_fw_ipi_register() and mtk_vcodec_fw_ipi_send() can
-sleep/wait for firmware responses, a spinlock cannot simply be held
-across initialization or deinit sends.  Closing both windows cleanly
-means coordinating four pieces together:
-- publishing the instance before sending INIT;
-- synchronizing lookup/validation with full IPI handler use (both VPU
-  and SCP map_dm_addr() implementations only do non-sleeping pointer
-  arithmetic, and the handler runs in IRQ context on MT8173);
-- revoking/clearing the published reference on every init error path and
-  during deinit; and
-- ensuring any in-flight IPI handler has finished before the instance is
-  freed.
+For the IRQ side in multicore: as Weihong Guan noted on Hao Jiang's
+single-core IRQ patch [2], the multicore rkvdec_irq_handler() reads
+core->curr_ctx rather than v4l2_m2m_get_curr_priv(rkvdec->m2m_dev), so
+the single-core reproducer does not directly apply here.  Also,
+media-next now passes rkvdec rather than ctx into
+variant->ops->irq_handler() so hardware IRQ status is handled even when
+there is no active context.  When rebasing v4 onto media-next, it may
+be worth checking the synchronization between core IRQs, core->curr_ctx
+teardown, and rkvdec_v4l2_cleanup() -> v4l2_m2m_release(), since an
+in-flight job completion still reaches rkvdec->m2m_dev via
+rkvdec_job_finish().
 
-I also noticed your recent MDP patch replacing the raw ap_inst pointer
-with an XArray handle and holding the XArray IRQ lock across callback
-lookup and access [1].  Either a similar handle/IRQ-lock scheme or
-short dev_ctx_lock-synchronized publish/revoke paired with holding the
-lock across handler lookup and use would satisfy these constraints.
+If this needs tightening in v4, a teardown sequence along the lines of:
+  1. stop new V4L2/media requests and wait for / suspend active m2m jobs
+  2. cancel watchdog_work across all cores
+  3. disable/sync core IRQs (aligned with the media-next IRQ handler
+     status-ack behavior)
+  4. call v4l2_m2m_release(), free RCBs, and component_unbind_all()
+would align the multicore unbind path with the single-core discussion.
 
-Two small side notes while looking at the error paths:
-- Using dev_err_ratelimited() (or pr_err_ratelimited()) for invalid
-  length / invalid instance logs avoids console flooding in IRQ context
-  if firmware misbehaves.
-- handle_init_ack_msg(), handle_get_param_msg_ack(),
-  handle_enc_init_msg(), and handle_enc_encode_msg() cast data to
-  larger message structs than sizeof(*msg), so checking per-msg_id
-  lengths may also be worth considering if you spin a v2.
+[1] https://lore.kernel.org/r/20261208095342.67877-2-pavone.lawyer@gmail.com
+[2] https://lore.kernel.org/r/20261212092614.2751849-1-haojiang@stu.pku.edu.cn
 
-Would you like to fold the instance lifetime synchronization into a v2
-of your series, or would you prefer a follow-up patch once your v1 is
-picked up?
-
-[1] https://lore.kernel.org/r/20261215155953.95829-1-hujt25@mail2.sysu.edu.cn
-
-(Note: analysis and QEMU harness assisted by AI; all code and results
-reviewed by the author.)
+(Note: based on code reading only; not tested on Rockchip hardware.)
 
 Regards,
 Yaohan Li
