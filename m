@@ -1,59 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584497;
-	b=oNoKdE8780Z0BLp/N9EVyqXDCmyomsfux8CCTFcPbx9BCq2vizXiRuF8qRSE8VC9rvLM
-	 ArM0+OLqjCYF01hJuCqICyJ5AS7wbtzfuRIFKiTzluTI5rQeRhUOe8inKQCuILiR9TZal
-	 BJ+1OAHx5aZD9c8FiM8p6D6tRmZlJYt3VPSzZdmibexILwKnq82wg19ObQdXBuQxXoIPB
-	 +o2w8VcteY6c57D2dk9itCK8lG0EST0Q/pNoSBcZ/CaIlkUYhCM+MYf9ffMHmEzv2/JoF
-	 6V1btSDRDd55zkFf604ygMnDxDdrjr31kkTKM5gCyFijJNTcn1gO+4iXo42qLhzIG9Q==
+	t=1797585159;
+	b=BzGrFLNLGfB2QvEvXwOPuIxps5U/U9RdhU2a5RvEovSN2XpZOFPNZ5UYKppvR08sWSyZ
+	 OAtdswPMgLtjdBrIbuypVHsJ0rPwhj5utCBNJXZ4tEUtGiVLKeWJxzqCGBr9X5U5p8WKB
+	 RffeYEs/xYkfJZdvVjcw0eM8AduSy3SzrEd7ijiQocmCMram/14NmSaNS0oKQQgIQry+a
+	 s1T71xgtnFO8e+BVzSN8O5DSnZVupUi8TdiMexeI4Dakt7F675XXiwivuiDfwEBl2TRa3
+	 tWGOM6SsydOQyM/1XpQGodgBZIZmQj49MwMIGcqFhdJ62PZmhu6IfptT1+NmVOINlFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584497;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=W3oDPa+uNajTAirsUUIPMsEHRkc82OejJkj0U5x0Qzs=;
-	b=HXqE15fGi7Ae1mIlplLGhhevJJo74r0EUg/SxdUi7moS3hneRk2bhZbgDA3bptBW+DSD
-	 6xgM+qKfH1rfrbRzATUSaSJsksNzHLdrWCCs2eDVuGEJZe9pwvrJ7a/sIZF4mNacR3QDL
-	 /hZgcZouuvRL5wnE5SwQmV0HQZ0DtGU6Cs7i9UF7vhYTgMfBFLhXm2nUTsproA9E7UtHk
-	 DGWKQmXhhy4fs5xHZeH9/440NPXPefk7ysvum1QRt6vJ7xwpIMkfmrr+YCr1cnqtbIJmf
-	 +P4Tk+C6oVqIVjfRvPNhxVphI6LCOmRgytP5YUkrN3uDcfjM7nYE5+jPMfuv01Ow5oA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585159;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=nLKAlHcmMYsGdKoG2QfpRWOJqpG99ninKUB7mIELkk4=;
+	b=tUuMKL3N7+ziI30KC5xmeKDRD842cqQpC3qjMp5F1dyOcs1+LxEIZexXa8m5Ecw26quR
+	 z52rhhPpcfI+YGJIJj/kWTVwKbtyWN2pY7sfrpgM1iv/FENt/b90z/xLFDF6QNc3XcPUx
+	 s/ONQm20lJaMZf0ltpeuhQcoauGItbO3hC1eP14SjccWhC+nPk+YdrEv7hOPt+ltSwlVB
+	 E3NgR8MIotT4TVJwTiY5ZvjkoNbmQ92tY2hc5R9pLzDKWqFsUMH8FuVHTmNBAov+fZ2O7
+	 E066CWs5TLLuAosGcjFDwu7v8CILKQWhMMgyLwj8rUk8PMmdHVpVyz56AfofOaEcHXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsqgYRyq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Cj4JaQZ0;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45CB1606A32D;
-	Fri, 18 Dec 2026 09:01:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65E4D606A32D;
+	Fri, 18 Dec 2026 09:12:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65E4D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsqgYRyq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2EF81F000D9;
-	Fri, 18 Dec 2026 09:01:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797584496;
-	bh=W3oDPa+uNajTAirsUUIPMsEHRkc82OejJkj0U5x0Qzs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GsqgYRyqCuuD/4p6BM54OTmj2UJTmp5EVp7yPGVXBTpo3VUjPMqn3wAr4Me8wt1Jb
-	 yby3ScCkMLqaxVF5OtEK1YdO0RZ3uIEWmXBAPt+uSgJq9Qdw9BB8bJ+vPIo9wMtVPt
-	 XtOITlxs1NRdrfsLBdsDXSbUn3OaaHOFFialq7HPvXV26KVo485AhqwZnYx0/mK7lp
-	 I1BjuLOnoU0ba6H++tpXgiGF1ZQi3fXGI+XpL2qipnghKKIlI75xkq9nJ2tluLmYlJ
-	 K7sD/ScKmIcgTdzMlc+azmsoW9crFCxq+9g/+Tx2las69Y8OcLE+SJMuLp4YmQkWOu
-	 e7hcVT2Kn1q9g==
-Date: Fri, 18 Dec 2026 10:01:33 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Anthony McGivern <anthony.mcgivern@arm.com>
-Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Nayden Kanchev <nayden.kanchev@arm.com>, 
-	Konstantin Babin <konstantin.babin@arm.com>, Linus Walleij <linusw@kernel.org>, jacopo.mondi@ideasonboard.com, 
-	kieran.bingham@ideasonboard.com, laurent.pinchart@ideasonboard.com, dan.scally@ideasonboard.com, 
-	Sakari Ailus <sakari.ailus@linux.intel.com>, Rob Herring <robh@kernel.org>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil <hverkuil@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Subject: Re: [PATCH v2 02/23] media: dt-bindings: Add Arm Mali-C720 ISP
-Message-ID: <20261218-cautious-screeching-serval-126ee5@quoll>
-References: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
- <20261215-b4-initial-upstream-candidate-v2-2-b8bde344bd84@arm.com>
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Cj4JaQZ0
+Received: from ideasonboard.com (unknown [IPv6:2001:b07:6462:5de2:520d:d7a3:63ca:99e8])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 83C3373E;
+	Fri, 18 Dec 2026 10:09:45 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797584985;
+	bh=D+lAh6WgEsckvJeQAihykV/7vecSWdd1Gz1FoBWvFmo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Cj4JaQZ0q0+iLvV4Ta/BkwQJ2d7TY6ag21wzsSG1FryHyNv2qBzrqMxD2V1KeEDko
+	 d1YDo6Lp2tCgrJeIeI0pr6b/HY6N7N95CO5790Huj878m5JqMRANNIo+nSgZ+hDvtK
+	 +xgxQ99Kuqj+V6GCbePLKqYPZmtI2eDb76/HtTCs=
+Date: Fri, 18 Dec 2026 10:12:33 +0100
+From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+To: Jai Luthra <jai.luthra@ideasonboard.com>
+Cc: Florian Fainelli <florian.fainelli@broadcom.com>, 
+	Tomasz Figa <tfiga@chromium.org>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, 
+	Sakari Ailus <sakari.ailus@linux.intel.com>, Hans Verkuil <hans@jjverkuil.nl>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Kieran Bingham <kieran.bingham@ideasonboard.com>, 
+	Dave Stevenson <dave.stevenson@raspberrypi.com>, Naushir Patuck <naush@raspberrypi.com>, 
+	Stefan Wahren <wahrenst@gmx.net>, Paul Elder <paul.elder@ideasonboard.com>, 
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>, linux-media@vger.kernel.org, 
+	linux-rpi-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v8 4/5] media: platform: broadcom: Add bcm2835-isp driver
+Message-ID: <ayTzLt0ffc_y8hNm@zed>
+References: <20261218-b4-vchiq-isp-v8-0-0d3c6d1cefc5@ideasonboard.com>
+ <20261218-b4-vchiq-isp-v8-4-0d3c6d1cefc5@ideasonboard.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -65,53 +70,98 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261215-b4-initial-upstream-candidate-v2-2-b8bde344bd84@arm.com>
+In-Reply-To: <20261218-b4-vchiq-isp-v8-4-0d3c6d1cefc5@ideasonboard.com>
 
-On Tue, Dec 15, 2026 at 01:26:10PM +0000, Anthony McGivern wrote:
-> From: Anthony McGivern <Anthony.McGivern@arm.com>
-> 
-> Add the device tree binding for the Arm Mali-C720 Image Signal
-> Processor.
-> 
-> Signed-off-by: Anthony McGivern <Anthony.McGivern@arm.com>
-> ---
->  .../devicetree/bindings/media/arm,mali-c720.yaml   | 137 +++++++++++++++++++++
->  1 file changed, 137 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/media/arm,mali-c720.yaml b/Documentation/devicetree/bindings/media/arm,mali-c720.yaml
-> new file mode 100644
-> index 0000000000000000000000000000000000000000..8cfc728f534a9aa7c2d01efa1e9119c1845bfdd9
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/media/arm,mali-c720.yaml
-> @@ -0,0 +1,137 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/media/arm,mali-c720.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: ARM Mali-C720 Image Signal Processor
-> +
-> +maintainers:
-> +  - Anthony McGivern <anthony.mcgivern@arm.com>
-> +
-> +properties:
-> +  compatible:
-> +    const: arm,mali-c720
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupts:
-> +    description: |
-> +      ISP main and fault interrupts. The fault interrupt is used for safety
-> +      applications and may be omitted if it is not connected by the integration.
-> +    minItems: 1
+On Fri, Dec 18, 2026 at 11:56:25AM +0530, Jai Luthra wrote:
+> From: Naushir Patuck <naush@raspberrypi.com>
+>
+> The BCM2835 ISP is a fixed-function hardware block that performs image
+> processing on Bayer, RGB, and YUV frames. It produces two processed
+> video outputs at different resolutions and can generate statistics for
+> Bayer inputs. The hardware is not accessible directly, so this driver
+> programs it through the VCHIQ MMAL interface.
+>
+> As the topology cannot be represented as a simple V4L2 M2M device, we
+> register a media device with 5 video nodes: one output (sink), two
+> capture (processed frames), one metadata capture (statistics), and one
+> metadata output (config parameters).
+>
+> ISP configuration uses the V4L2 extensible parameters framework through
+> the dedicated params node, allowing userspace to batch multiple
+> parameter blocks (black level, gamma, CCM, lens shading, etc.) in a
+> single buffer that is applied on the next frame boundary.
+>
+> Signed-off-by: Naushir Patuck <naush@raspberrypi.com>
+> Co-developed-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
+> Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
+> Co-developed-by: Jai Luthra <jai.luthra@ideasonboard.com>
+> Signed-off-by: Jai Luthra <jai.luthra@ideasonboard.com>
+> Tested-by: Paul Elder <paul.elder@ideasonboard.com>
+> Reviewed-by: Paul Elder <paul.elder@ideasonboard.com>
+> Acked-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 
-Same comments as last time. Your compatible does not indicate different
-implementations possible (e.g. per SoC), so I assume this is a
-standalone device and have this fixed.
+The handling of the stride and bytesperline is the only thing that's
+not clear to me
 
-Best regards,
-Krzysztof
+Specifically what happens around the 24 bits format
+
+> +static inline unsigned int
+> +bcm2835_isp_get_bytesperline(int width, const struct bcm2835_isp_fmt *fmt)
+> +{
+> +	/* GPU aligns 24bpp images to a multiple of 32 pixels (not bytes). */
+> +	if (fmt->depth == 24)
+> +		return ALIGN(width, 32) * 3;
+> +	else
+> +		return ALIGN((width * fmt->depth) >> 3, fmt->bytesperline_align);
+> +}
+
+> +	port->es.video.width = (q_data->bytesperline << 3) / q_data->fmt->depth;
+
+While the translation from bits to pixels is clear for other formats, it
+is not for the 24 bits version.
+
+Only one additional nit below for a redundant {}
+
+
+> +static void bcm2835_isp_mmal_buffer_cb(struct vchiq_mmal_instance *instance,
+> +				       struct vchiq_mmal_port *port, int status,
+> +				       struct mmal_buffer *mmal_buf)
+> +{
+> +	struct bcm2835_isp_node *node = port->cb_ctx;
+> +	struct bcm2835_isp_dev *dev = node->dev;
+> +	struct bcm2835_isp_buffer *q_buf;
+> +	struct vb2_v4l2_buffer *vb2;
+> +
+> +	q_buf = container_of(mmal_buf, struct bcm2835_isp_buffer, mmal);
+> +	vb2 = &q_buf->vb;
+> +	v4l2_dbg(2, debug, &dev->v4l2_dev,
+> +		 "%s: port:%s, status:%d, buf:%p, dmabuf:%p, length:%lu, flags %u, pts %lld\n",
+> +		 __func__, node->name, status, mmal_buf, mmal_buf->dma_buf,
+> +		 mmal_buf->length, mmal_buf->mmal_flags, mmal_buf->pts);
+> +
+> +	if (status) {
+> +		/* error in transfer */
+> +		if (vb2) {
+> +			/* there was a buffer with the error so return it */
+> +			vb2_buffer_done(&vb2->vb2_buf, VB2_BUF_STATE_ERROR);
+> +		}
+
+No {}
+
+Overall I think the driver is excessively verbose and I think it
+shouldn't be upstreamed with support for the conditional debug
+parameter but should instead use the dynamic debug facilities and use
+dev_dbg helper from the driver core.
+
+I would have preferred to get rid of the NUM_INSTANCES define as it
+serves no purpose for upstream and it will have to be removed when
+adding support for multi-context.
+
+Nothing that should block accepting the driver as it is though.
+
+Reviewed-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+
+Thanks
+  j
+
 
