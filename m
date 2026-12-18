@@ -1,92 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612449;
-	b=EYbdBSD9f6H6usS3iLFKOJ068T6uT0poBs9aWS2ZMaHVAL/f657wM9mQ55tCewQOlnAD
-	 05I38w5cxbLaS6uGfg4FdEGdU32HDB8gls4GyTEBdrjTWeRO/FmkP40qATiclGRZx/Qzz
-	 kXMZp5LU3/w7a70++/d7CWweAOmGWGlvMH5lGbhV+wBwZUnZEEg6H6+v3EQ5XQV5ap/3I
-	 3zkrhO5ZT9gRSax5Zu0p0VDfZTksYbzQuD0G6z5JUGL+2iTV7RGmv3CNYLwcXimYW2WpP
-	 IRZQw04xWmm2PtYb5wL7NMpzcImsxmAZu59l6nm9wprRMWBV99IW9EqDQUoyw2F3gnA==
+	t=1797612477;
+	b=DxBxunXWRidWcqqxtnJZK51qHIadTduV8C+Ya5M7a5Gs6fP4LaQyjszrwVR4T+1YRRZP
+	 9RjyNICmJO/HvTKjdXCyWXRrA1lswvSQ47YZWhyTmE6dBUAazetsRgB6p2vRPAFJPlYeO
+	 mxyBYl8NfdHJ/vIzqyykNTfemTpBvMS5a0agSHhn5cc8z20cfw0VQyMNuMAtlC/0NEfbY
+	 36KgpiWKBxl0E2c/uuf3oFyn4DkUKh4wFvyXh8I0v7KuuozhWY35i0lvq8CEapPNgRgE8
+	 GwMD2SUdNc7UThk4TIRUFSGiJyG9VSV3j82bq3IkMyk6wXA8yxBWXsutCmJ9BMO0FYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612449;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=8tc4+7SyEao1zpv4SeJhT2+qsndy5bf6BiOrk6hAfJA=;
-	b=Vs2fzp0Oc1SVMRGji5aLC1xPbMuNGGJNhK+UmST8s7K7ecQaUYg+nspneOveRurj4kfB
-	 tGqNvo5Tiv78R5SsOR0JLyATU3h7DFIU6CVPa9y8GGVF0NB24xjQOKwPvlfyK7HJmELLN
-	 mGc2qjMYTscjkkt3vxHqQ8cDrC/KDLVbxQdEhWt7KJfqJf1rXigwfU+A4mmMYuPaDAXMf
-	 DqRxC2AU0rgBM0B+dCKuhULFpph5R3IvHjJ5gySlh6gcWVBlDVuD9ClmfVnYiDztfWfxq
-	 AsnVe0WmpDf9iSnmuW52JxbiuJ5ndKnCvXcIPz/nXG0MlWKpHVybzimbLpc5PRhYcYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612477;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=AplYu9L9DlPOGiMO0MGE79LjRyWmrMXAyzlV+tZ4atw=;
+	b=IRre4r8hisWmudYoWF4uPsJDRR8yf1ENLbIgP/sw5ABGgl7L3Uo601R/8aCna23bUg1r
+	 /bzdZgSfbfkbAJ1+vXugzV/W2NwH88ai2C0J6+KLk78bZnT+PxPOzi4+VvqsumKv6PxTp
+	 ldVyLgtEWmVMWMqgCfM4MEsjiTpphPObl5r7VFsfbhrl4iUE4P55BYa0Dcu4qeT2bUUUj
+	 FA1xTQxNuTpApeEJzJFJ6bO39Ev3zWGsoVhzZFSlkaAK+9LU99S8s5BCKLYZrxA8/z7xI
+	 CHpwnhfOomnhmfheSNbvusoyuHviFnPz0CDOSWBniQABJgkML3f6434vIN8iyrqn9Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rS5xUOqL;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32D46606A6A0
-	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 16:47:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32D46606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DIxPX89E;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85BFB606A682
+	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 16:47:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rS5xUOqL
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A515D1476;
-	Fri, 18 Dec 2026 08:47:25 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 22DF33F86F;
-	Fri, 18 Dec 2026 08:47:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797612448; bh=F8LmJ2s4MMdO/GIvQYeo6uCAcpfu3y3ABTo4lg8vG1s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=rS5xUOqLb4JmlpzN1kA2pgkntt5dneGzFhDKE/plbr1OF+SQaRaenA8tWdXLJjdk3
-	 2BWl4ndcTm3DNLogrO8uFvVBgLhf8LD224Q7wSIS2+0bVaWdP8Q7/TLEz44fm6dncv
-	 q9IMuRyvvAaA7kq7NHiOCr+hXu5cdTsLYdCq2liw=
-Date: Fri, 18 Dec 2026 16:47:20 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Borislav Petkov <bp@alien8.de>, Jason Gunthorpe <jgg@nvidia.com>,
-	linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-Message-ID: <ayVjmAWKF-Bcgvnz@arm.com>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
- <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
- <yq5a4iccjt8z.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DIxPX89E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01D4D1F000DB;
+	Fri, 18 Dec 2026 16:47:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797612477;
+	bh=AplYu9L9DlPOGiMO0MGE79LjRyWmrMXAyzlV+tZ4atw=;
+	h=From:To:Cc:Subject:Date;
+	b=DIxPX89Enymev+2rjhv4mgbL7XSQgIsxse4pG4WrlvWjgdVrywS+RlzbyrAdfaO9P
+	 B1hHJRfmLypG5mkeoa1x37KAROTExPhBOfBnE7Z9CpiggYvTrSKcLDhFpNa7U5cYj0
+	 y6D7GqkEhNuMBiG99Gq0vujzAsIGMkvqaQ3wwzwce8HKK7/y+tRq2qkmqj+eI4NcKd
+	 4Z38P4LznnpnoFad7sapsox1s0/DRmdpwbUvGqCH1BZW2B1vkFOMe7nqAKK4PAEeuO
+	 ooCcGtLsHvc9QR0/rwHVRAWjCA52e0j7RlTyP6L32gSKNmrmuvXzdE5TJ7VO4+ThL7
+	 1I7ls1/doNi4A==
+From: Sasha Levin <sashal@kernel.org>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	linux-media@vger.kernel.org
+Subject: [PATCH] media: omap3isp: don't take graph_mutex in isp_pipeline_enable()
+Date: Fri, 18 Dec 2026 11:47:55 -0500
+Message-ID: <20261218164755.3544165-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -96,66 +56,61 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <yq5a4iccjt8z.fsf@kernel.org>
 
-On Thu, Dec 17, 2026 at 12:20:20PM +0530, Aneesh Kumar K.V wrote:
-> Borislav Petkov <bp@alien8.de> writes:
-> > On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
-> >> I meant the CoCo firmware stack. As you can see from the existing x86
-> >> callers that need zeroed memory, they do memset() after a
-> >> private-to-shared conversion because the conversion can modify the
-> >> contents.
-> >
-> > What CoCo firmware stack and what does that have to do with zeroed memory?
-> 
-> By “CoCo firmware stack”, I meant the entity that assists with the
-> private-to-shared conversion. The connection to zeroing is that the
-> contents seen through the shared mapping need not match what the guest
-> wrote through the private mapping. I guess for both SEV-SNP and TDX, if
-> the allocator needs to return zero-filled memory, we need an explicit
-> memset() after conversion to shared, right? Clearing the private page
-> before conversion doesn't guarantee that the resulting shared mapping
-> contains zeros.
+The preview and resizer interrupt handlers call
+omap3isp_pipeline_set_stream() in single-shot mode once a memory-to-memory
+pipeline is ready for the next frame. That calls isp_pipeline_enable(),
+which takes media_dev.graph_mutex, so it can sleep in hard IRQ context,
+and it can schedule while atomic or hang if a media ioctl holds the mutex
+at that moment.
 
-Correct, we can't guarantee it universally. The approach here was to
-ensure this happens in the arch backend but I agree with the others that
-it overcomplicates the series with a premature optimisation.
+Drop the mutex. isp_pipeline_enable() only walks a started pipeline,
+whose links the media core refuses to change, and isp_pipeline_disable()
+already walks the same links without it.
 
-> BTW, I am reworking the series to leave set_memory_decrypted() unchanged
-> and split the series into two parts:
-> 
-> 1. Add the shared-memory allocator and convert its direct users,
->    including ITS and dma-buf. Zeroing follows __GFP_ZERO.
-> 
-> 2. Convert DMA and SWIOTLB allocations, including shared CMA handling,
->    pool allocation sizes, and sharing-granule alignment.
-> 
-> Optimizing away multiple clears can be handled in a future series.
+Found with slockdep.
 
-Indeed. I think the split goes in the right direction.
+Fixes: ba689d933361 ("media: omap3isp: Acquire graph mutex for graph traversal")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/media/platform/ti/omap3isp/isp.c | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-As you already mentioned, on pKVM and s390, sharing preserves the
-contents, so the memory must be cleared before the host can access it.
-These should, however, be fixed separately as per your patch 4 for s390
-and Fuad's pKVM (which needs cache maintenance as well):
-
-https://lore.kernel.org/r/20261116110549.1863653-1-fuad.tabba@linux.dev/
-
-Current callers can't rely on __GFP_ZERO for this anyway. DMA direct
-masks the flag before sharing, so we already expose stale data to the
-host on pKVM and s390.
-
-With those fixes in place, the allocator does not need to pass
-__GFP_ZERO to alloc_pages() when memory encryption is active. It can
-mask the flag and clear the shared mapping after the conversion as per
-Boris' email.
-
-If we want to optimise the double clearing later, a backend can tell the
-allocator whether sharing preserves the zeros. But that's for another
-series.
-
+diff --git a/drivers/media/platform/ti/omap3isp/isp.c b/drivers/media/platform/ti/omap3isp/isp.c
+index 8214f8ef2da87..d256ec0a2a113 100644
+--- a/drivers/media/platform/ti/omap3isp/isp.c
++++ b/drivers/media/platform/ti/omap3isp/isp.c
+@@ -692,8 +692,6 @@ static int isp_pipeline_enable(struct isp_pipeline *pipe,
+ 
+ 	pipe->do_propagation = false;
+ 
+-	mutex_lock(&isp->media_dev.graph_mutex);
+-
+ 	entity = &pipe->output->video.entity;
+ 	while (1) {
+ 		pad = &entity->pads[0];
+@@ -708,10 +706,8 @@ static int isp_pipeline_enable(struct isp_pipeline *pipe,
+ 		subdev = media_entity_to_v4l2_subdev(entity);
+ 
+ 		ret = v4l2_subdev_call(subdev, video, s_stream, mode);
+-		if (ret < 0 && ret != -ENOIOCTLCMD) {
+-			mutex_unlock(&isp->media_dev.graph_mutex);
++		if (ret < 0 && ret != -ENOIOCTLCMD)
+ 			return ret;
+-		}
+ 
+ 		if (subdev == &isp->isp_ccdc.subdev) {
+ 			v4l2_subdev_call(&isp->isp_aewb.subdev, video,
+@@ -728,8 +724,6 @@ static int isp_pipeline_enable(struct isp_pipeline *pipe,
+ 			break;
+ 	}
+ 
+-	mutex_unlock(&isp->media_dev.graph_mutex);
+-
+ 	return 0;
+ }
+ 
 -- 
-Catalin
+2.53.0
+
