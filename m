@@ -1,100 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797706215;
-	b=lrNDx8aTr8USDG0B4/B2KwbqsAWEF8foq2ucm38VxiYVEoOb8pzxnohDsatTHoj91euq
-	 4i8VOZL2wpvTuy1hpY6x1auMvr5Nl+tvwRRkKCbd+WR3VG4JIx8l/ujw0IiAPMP3hx3eM
-	 JEHGpJgS2xhW8bnQWgl8jSJSsGktjiJ/mRrgqcTG/0umH0P39VVieL35hTmbeJr822meq
-	 jH0pboaVswXTV9Vsm04ILK6lY4YRRvHKYIHYnZLr4n8VdesErk/Ou99vqeFbNve9QyW2V
-	 gIRESOMWNJCmKd5Ss60tkBNkZRECx1R8lE3xpuyCEW6kM4t0WVQHnE7vSMb4BgRiKKw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797706215;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=9mdSvMcfR8zqM8bT3k7USDxWr0LnbEvXeUCbs3/9g2o=;
-	b=S7YdsBpSK6ZePVkLMF3LA5TO40dVREQrhxEmCVZN8nwgQaIDciNDJiE0pCvzLHOZZgJZ
-	 2SQLmzhM7vXPKLUmqU7ax7qbsA7u/Z4hWCUuMxmqav5kwKpj3NpUhvMJyqBKtfKqSDTMh
-	 Y+1YtE+dkx63+ZL2dZOGYTEN8UQIDEvXhAnEpL94D8W0vDmoAzsCJNsElOIqd43wyVABU
-	 euE4b1if3PN5LGojrANwFai0rLd4Y5BUYkLvjZiXe4lhWzT5/fN2AW946NFaV3iItFe4O
-	 D1hZuzPykUVpR5D2j7eTYI/J12k2MI89DWcWdxlgEvc7qAanojpv9PjsMWUqpH7OswQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eIPzhTzV;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797710890;
+	b=LDi5uond8HnCd6Uxij5o0op7WSUQGRTnYJD1IkjbpeePFzt4vu8Rfdg4Sn45bIF4ENis
+	 v5GFVuFBH0AQ2VWQK7HxB32tYaliYeHHXuob7xwsxnh2nPEu4iPS4p55pH6xdKWg/ejVQ
+	 gm+7BE+9/pXxD2FVFVjfdKNnkGwZapq+tlLd+PoyE+otMBbBP8kXa6B8SE8ScRW3r/cM3
+	 qGWFEFMDptciDaA12FdjBtRXqvJKKq8xrWVzFDYBT4B3haRkgLvCZfuZvZxkhjA3O55TT
+	 njUeebb5gA0/LbghuczPUrptMfJemiLtRS/DjmqQMrpe85PLFpysZM2tpwkN92jZiPQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797710890;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=PzxKK86CGFT0UNuziXlClpehGT8b3hFmz/Wbx5oFCLQ=;
+	b=qTIXbu/vpmjHCCx141yT4mLitDB3C7IwGK059rxDvrVrbSs9W0cyYHqmkYCbmPj9+BLe
+	 nm8oIBasw86eRVxFgA4IAEsufOxtt65I6P+GTwbZIqn3rC7jhzydY88dktDyPE5cPkYzV
+	 USCm614m18crudXJfTn2O/sVcwzkY9szbLZgqc6G0g6OOYpmyjgfs+r2OpKzeJnNtdqOK
+	 wfd3Jm6MDTuJ5S7IOolH3jGAnKZx4jkOZOgEfSlnC6BDvUyo8O+UPl0VgpExw/xUePjd5
+	 3K5CmYLMoXGf6gPYrT1KKsnwKKqz6tNvX9g6jVQwUgPuqQOhkAfTdEJu83Gb9PUUitA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VC8f7Pyd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BDAD606A32F;
+	Sat, 19 Dec 2026 20:08:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VC8f7Pyd
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797710889;
+	b=Jh74UHu4v1iG6Nc7v3Dfp/ZPdEPsRadoQfVoU6T9eAIBlfif9LSixfMcWp1ZFm241nrj
+	 93kxwdHetmi3oapNpSxWolvZlVMpvR6fPF0G8hbsG5xEOVRKux2w/IQ6IYdk5C4GwESgp
+	 9S+CJE58D9AiG2O3WATKTxk9waECCrQyuGUNE3UpShYyaXJFkTAbMb311B/Sv+K7v7G+q
+	 PmEld4+2aIny2JIizrmI8Hyu/T/HjKVAQ3n7zHEjPwC7cTIcbuBDiluySK68lZV7xqS3q
+	 atBoeylbqAKa9Gu9YLbEvT1mC8Z7dhyV2+n3tuQUO4Qis883Xh8YnNUU+/w/W1GfltA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797710889;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=PzxKK86CGFT0UNuziXlClpehGT8b3hFmz/Wbx5oFCLQ=;
+	b=nT6wOgC0NVP8mL6vT+4wHR1zI0mC/NVTrvAdiayBXaF1peOADmD2ynBsoLZAaaBJyGhO
+	 RFb8dkKriNjS6WT8yiHFeyDLxM7hngTxIMjiMSw/qDynUqU7xe9wsg/cxajZSJLjB5Rzp
+	 hKme+0wBzwvqCwqOIRAKISzUdi/CXwyqz2j5BMqGFy+ucb5clU4kzVqlCzVsn4/IEseHo
+	 D3HnWn1Ftp8AxfJS8V+LaIpvtd4wNG3eE4ZpJG5VaY770Sub2RTMZ8gc9BGbGXTj6DREH
+	 3MWlnXGJb1poNWOu5VJYKIGlWZ1n/d4dNN0YjxwRPQr+czzgK6M/lx5uTCWqGMNHuKw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F8FC606A339
-	for <linux-media@vger.kernel.org>; Sat, 19 Dec 2026 18:50:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F8FC606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eIPzhTzV
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so1284463b3a.2
-        for <linux-media@vger.kernel.org>; Sat, 19 Dec 2026 10:50:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797706214; x=1798311014; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9mdSvMcfR8zqM8bT3k7USDxWr0LnbEvXeUCbs3/9g2o=;
-        b=eIPzhTzVQedcmLLCld7FerTqtp2yVz6QLI/T1VmotIUQH0KaaJr3KEFnmkvxj6yD9D
-         1CccPruU2NHzziBMXlx3MGBmd8n76r2hBAliMkuv0UQvs4DtOGHdOktKoE8u4RQKnhCl
-         tRFbJIwaIN4wZt4L50nvOKIeCJ/5K/e+cY1iFsVlqHIOjk6moSBLHdVqL4DmLGpidaQw
-         CsjZs7iSlv5nrcFYk2bWqttVkqZaxc2VkkN/AvUy6LQetxohJ9ozP2AewOpM0IxrCd9l
-         3o5aTXOJjGnxd8aGK/BMHBLBqd1KZLcm+3t7NH8DGFjczgkr265Q8uQFDEiktHsg+2H5
-         DgrA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797706214; x=1798311014;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9mdSvMcfR8zqM8bT3k7USDxWr0LnbEvXeUCbs3/9g2o=;
-        b=UzTBGa1jvd4/rHXVrI9s+Woihz08RNOzVFq+9ujXl2/+2CCXgCJ/Md0jIvWbKh35vE
-         YQevaaFUsoY2XU4RH1QzpGn0M9yiWMcARUdL/G+eZou15fxQAXqbj0kGLUorKZVrDs/1
-         9pLPBA7l4CvaPbYp0QRIrCxUsH5DWyAt2eXrSSNkha8oaKVetNhf+Ua5M2IJ+kBMQdnS
-         Slryc6xuNPAZC3J7Df/H65bbnrcYEdyysdUzLy2xTjkRg/+tQUqqZWw4eLmXKaB73zKt
-         L8ERw2PGTUtO4fWUWmXaFi5QDB2pyU31zvNF0h9DeZ3oxG87ebwHTqlL+kjvqqZw6dc5
-         dsZA==
-X-Forwarded-Encrypted: i=1; AL+hErG4F1F4ghRjiXoiczHNKik2I8F7hTDci4EP+qVBZB2y+reGjRjDi4Jt4ib4HyzmYvfw7x6kzFqOBD1W8Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFbpEFW12syurt1jrEsU90Pe3KEfR8VuoSg9UUM5sCzXKGlSmiR
-	xSm0REN0cjrBig7bHkPoWdppLEwenYqHgGBrrgm6fAKR+r6AFh/NdtzJ
-X-Gm-Gg: AZFdTZctkGngkL8Xu1W33rPig0QrsrJuUL5CMpvpk1/fNAciJQxR/jEoQsQvZxoaYJL
-	1mKl50pXvKF95nQcufIxxH/Ec+98QHNeJz5eAouPBUQdwwQstkiYtnWN8juFRrCNYXvrswBW3a1
-	IZ87jREwXGw0pqtksfDj7Ae1axz1VNlEyrbKiO5Vee04PU3R0mAcqMBVviuRK1GA2HKjN6Yio9k
-	w3gzmDI9MHE4dXrHObLtP979YXv3fvjgFcPmMnsVaE0URoi0hul9Gsr/KnWaDkuSNuR+w2WPWkD
-	kcn8/gTi2UuU/tmtx5pzUFmM3APWSJWgCwgK1ScSRubAndj0Fq3z4ovaHpTpg8eudhVBphqleFe
-	H4yqfvNmml1b8ygqpriNXj3IxlxHyeTYzqdOCQAiPjRpJxMyAHG5IYGKpHk43mjeTx7Sx6VTYG1
-	zpuBBNAefL9hBUfQqgNpdCk3PN3W6Rc9auKzIXns9h9OGxwItULwB+A0sq2rnduADnCdO0xjwMO
-	ILLq2DZ7R0mKO2aCWh/u2seDpGj13ne1UIUnrpZ5P+/1MfAGd4SUY8tn+5MKS3UK0xBWIwKxXD6
-	GpY8DOGAB04+8dOLeNFO/JnLPxv9jS4gmLs5yQpVoG+kMQK3Tj0ySb+3WG0fR8GXsg+BUyAzap9
-	mNeZX3zXuQ9k3Xg6CqxjHW9fmtdsx
-X-Received: by 2002:a17:90b:2e51:b0:3b7:e55b:c4cc with SMTP id 98e67ed59e1d1-3b9b34872bemr2079884a91.3.1797706214548;
-        Sat, 19 Dec 2026 10:50:14 -0800 (PST)
-Received: from localhost.localdomain ([112.158.192.173])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98939d534sm5471287a91.0.2026.12.19.10.50.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 10:50:14 -0800 (PST)
-From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-To: =?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	linux-media@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 3/3] media: rcar-isp: Fail buffer preparation if the ConfigDMA buffer is full
-Date: Sun, 20 Dec 2026 03:49:50 +0900
-Message-Id: <20261219184950.913310-4-hyeonjunhong330@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261219184950.913310-1-hyeonjunhong330@gmail.com>
-References: <20261219184950.913310-1-hyeonjunhong330@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 44CC21F000D9;
+	Sat, 19 Dec 2026 20:08:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797710889;
+	bh=PzxKK86CGFT0UNuziXlClpehGT8b3hFmz/Wbx5oFCLQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=VC8f7PydsP1rpVOGR7bhJyzvLI7kZCPjF+yksE2TR9aqXdU9D9zrS9BqKDx3JgeC2
+	 z4wnGFwAvkKtwrst9sYr4ULMudAfnMsWdii3pLmdmCRfqKDqUhktrAR6tkpBFOpESe
+	 FVJ+K/CfR8aegDkHzbCBkkHeTT4zKbmbZJBgh6mc2eGyv6MoEe+gkiBxwz12moT7Uj
+	 Zhmt4qwOuVVLA68JDCkOWNRWjSEc5+HW/sBjD5yaS3K36fV68/9Q0QnJ4HKnpg8qYD
+	 s1gOntgFiESuHGe4Nu1FihUlFMjgtc1USI7eIYvfIBVjIEXdYc39mMJB6rJyL0I6u4
+	 TKFm1D/4CqCYg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9AF9C559CB;
+	Sat, 19 Dec 2026 20:08:08 +0000 (UTC)
+From: Jerome Berclaz via B4 Relay <devnull+jerome.berclaz.proton.me@kernel.org>
+Subject: [PATCH v2 0/5] media: tegra-vde: less cache maintenance, reject
+ CABAC early
+Date: Sat, 19 Dec 2026 12:07:57 -0800
+Message-Id: <20261219-tegra-vde-fixes-v2-0-e76a84b80847@proton.me>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -104,93 +84,105 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNQQ7CIBREr9L8td8AaWrrynuYLih8WkwsDSDRN
+ NxdqGuXLzNvZodA3lKAa7ODp2SDdWsBcWpALXKdCa0uDIKJjnPRYaTZS0ya0Ng3BTSGBmXY0E+
+ mh2Jtno6gSPfxx+E1PUjFOlMbiw3R+c9xmXjt/V9PHBka2cqL4lq0St0276Jbz0+CMef8BUoP9
+ OjAAAAA
+X-Change-ID: 20261126-tegra-vde-fixes-ffe9cf098bf8
+To: Dmitry Osipenko <digetx@gmail.com>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>
+Cc: Hans Verkuil <hverkuil@kernel.org>, 
+ Sergey Senozhatsky <senozhatsky@chromium.org>, 
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ linux-media@vger.kernel.org, linux-tegra@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Jerome Berclaz <jerome.berclaz@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3449;
+ i=jerome.berclaz@proton.me; s=2026-11; h=from:subject:message-id;
+ bh=NHnYqVpJ5KQ91E0IDP8TbTP0kcu8abpW3e8IENMYNRo=;
+ b=owGbwMvMwCVmvC9341tRgSLG02pJDNlqT1T5H86V2Fq+5Fu9xYRLa42/vVF9u1rI+CH7dEUZv
+ wOat5dO6yhlYRDjYpAVU2RhbTBMnX+CLaBQf94hmDmsTCBDGLg4BWAieW4Mf+ViWbSbROtWPTm8
+ jbni3e5TPa7KSZ0Ksk+m/VoZVNbgeYmR4c9THea8oKMCEQ/EGwLfri9P6nz7pPDYbJ3rs8y5Fsr
+ kswMA
+X-Developer-Key: i=jerome.berclaz@proton.me; a=openpgp;
+ fpr=058031659FC80650712F9EC233BE6DB1ED151072
+X-Endpoint-Received: by B4 Relay for jerome.berclaz@proton.me/2026-11 with
+ auth_id=1658
+X-Original-From: Jerome Berclaz <jerome.berclaz@proton.me>
+Reply-To: jerome.berclaz@proton.me
 
-risp_conf_dma_prepare() returns -ENOMEM when the ConfigDMA buffer is
-full, but none of the rppx1 block handlers that call it checks the
-result of the write callback. rppx1_params() then returns 0, the
-remaining register writes are dropped without notice and the truncated
-configuration is queued.
+These patches came out of getting hardware H.264 playback working well on a
+Tegra30 device (Microsoft Surface RT) with mpv and FFmpeg's V4L2 request
+hwaccel. The decoder sits behind the SMMU there, so buffers use
+vb2_dma_sg_memops with cached pages, and cache maintenance turned out to be
+the largest kernel cost of playback.
 
-Keep counting the pairs in the writer once the buffer is full, without
-storing them, and fail risp_io_params_buffer_prepare() with -ENOMEM if
-the count is above the number of pairs that fit.
+Patch 1 is a videobuf2-dma-sg fix that patch 3 depends on: new buffers
+are zeroed through the CPU cache, and their first sync is skipped if
+userspace passes V4L2_BUF_FLAG_NO_CACHE_CLEAN on the first QBUF, so dirty
+lines could be written back over the decoded data. Patches 2 and 4 shrink
+what gets cleaned for the bitstream (OUTPUT) buffers: a smaller default
+size derived from the frame size, and cleaning only the bytes the
+hardware reads instead of the whole buffer (FFmpeg allocates
+width x height x 3/2, while a coded frame is usually a few KB). Patch 3
+lets clients that never read decoded frames through the CPU skip the
+capture-side sync with the existing cache hint flags, as the MediaTek
+decoder already allows. Patch 5 rejects CABAC in try_ctrl, so that
+setting the controls fails right away instead of the decode job failing
+later. Userspace that ignores buffer error flags otherwise shows broken
+frames.
 
-As the result of the write callback is not used by any caller, change
-rppx1_reg_write to return void to make that clear. The rcar-isp writer
-is its only implementation.
+Tested on the Surface RT with the same patches on a 7.3.1-based kernel
+(720p/1080p H.264, mpv and GStreamer). On 720p playback, the v7/l2c210
+cache maintenance functions had been about 21% of all CPU samples in the
+decoding thread before patch 2. Build-tested on media/next for ARM
+(tegra_defconfig, W=1), each patch individually.
 
-Not tested on hardware. Build tested for arm64 with W=1, and the writer
-and the prepare path were checked in a userspace model built with
-AddressSanitizer.
+A follow-up RFC will add CABAC, weighted prediction and High profile
+support on Tegra30, by parsing slice headers in software. With it,
+patch 5's check only remains for SoCs without that support.
 
-Fixes: 2151350f60d1 ("media: rcar-isp: Add support for ISPCORE")
-Suggested-by: Niklas Söderlund <niklas.soderlund@ragnatech.se>
-Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+These patches were developed with the help of an AI assistant;
+I have reviewed them and tested them on the device.
+
 ---
- .../media/platform/renesas/rcar-isp/core-io.c | 21 ++++++++++++-------
- include/media/rppx1.h                         |  2 +-
- 2 files changed, 14 insertions(+), 9 deletions(-)
+Changes in v2:
+- New patch 1: videobuf2-dma-sg syncs new buffers to the device when
+  mapping them, so that a first QBUF with V4L2_BUF_FLAG_NO_CACHE_CLEAN
+  cannot leave the dirty cache lines from __GFP_ZERO over decoded data
+  (Sashiko review of v1).
+- Patch 3: allow the cache hints only behind the SMMU; without it the
+  buffers are write-combined dma-contig ones, and
+  V4L2_MEMORY_FLAG_NON_COHERENT would hit a WARN in
+  dma_alloc_noncontiguous() (Sashiko review of v1).
+- Patch 5: the commit message and comment say that the driver, not the
+  hardware, lacks CABAC support (the slice headers have to be parsed in
+  software).
+- Patches 2 and 4 unchanged.
+- Link to v1: https://patch.msgid.link/20261126-tegra-vde-fixes-v1-0-fa4a7c1d24cc@proton.me
 
-diff --git a/drivers/media/platform/renesas/rcar-isp/core-io.c b/drivers/media/platform/renesas/rcar-isp/core-io.c
-index 611dfbea52ad..1385d070f88e 100644
---- a/drivers/media/platform/renesas/rcar-isp/core-io.c
-+++ b/drivers/media/platform/renesas/rcar-isp/core-io.c
-@@ -503,20 +503,21 @@ struct risp_conf_dma_write_desc {
- 	unsigned int count;
- };
- 
--static int risp_conf_dma_prepare(void *priv, u32 offset, u32 value)
-+static void risp_conf_dma_prepare(void *priv, u32 offset, u32 value)
- {
- 	struct risp_conf_dma_write_desc *desc = priv;
- 
--	/* Bounds check */
--	if (desc->count >= RISP_IO_PARAMS_MAX_PAIRS)
--		return -ENOMEM;
-+	/*
-+	 * Increment the number of pairs but ignore the write if it would
-+	 * overflow the buffer. The count is checked before the buffer is
-+	 * used to detect the overflow.
-+	 */
-+	desc->count++;
-+	if (desc->count > RISP_IO_PARAMS_MAX_PAIRS)
-+		return;
- 
- 	(*desc->buf++) = desc->base | offset;
- 	(*desc->buf++) = value;
--
--	desc->count++;
--
--	return 0;
- }
- 
- static int risp_io_params_buffer_prepare(struct vb2_buffer *vb)
-@@ -541,6 +542,10 @@ static int risp_io_params_buffer_prepare(struct vb2_buffer *vb)
- 	if (ret)
- 		return ret;
- 
-+	/* The writer can not fail, check that all pairs fit in the buffer. */
-+	if (desc.count > RISP_IO_PARAMS_MAX_PAIRS)
-+		return -ENOMEM;
-+
- 	/* Fill params header. */
- 	cpu_addr[0] = desc.count;
- 	cpu_addr[1] = 0x0;
-diff --git a/include/media/rppx1.h b/include/media/rppx1.h
-index 2e761046db38..0ea4c7e41265 100644
---- a/include/media/rppx1.h
-+++ b/include/media/rppx1.h
-@@ -27,7 +27,7 @@ int rppx1_stop(struct rppx1 *rpp);
- 
- bool rppx1_interrupt(struct rppx1 *rpp, u32 *isc);
- 
--typedef int (*rppx1_reg_write)(void *priv, u32 offset, u32 value);
-+typedef void (*rppx1_reg_write)(void *priv, u32 offset, u32 value);
- int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
- 		 rppx1_reg_write write, void *priv);
- 
--- 
-2.34.1
+---
+Jerome Berclaz (5):
+      media: videobuf2-dma-sg: sync new buffers to the device when mapping them
+      media: tegra-vde: size the bitstream buffer from the frame size
+      media: tegra-vde: allow cache hints on the capture queue
+      media: tegra-vde: clean only the used part of the bitstream buffer
+      media: tegra-vde: reject CABAC in the H.264 PPS control
+
+ drivers/media/common/videobuf2/videobuf2-dma-sg.c |  8 +--
+ drivers/media/platform/nvidia/tegra-vde/v4l2.c    | 77 ++++++++++++++++++++++-
+ 2 files changed, 79 insertions(+), 6 deletions(-)
+---
+base-commit: b7ac871daee981f1963f632586ff9b9d898ce5dd
+change-id: 20261126-tegra-vde-fixes-ffe9cf098bf8
+
+Best regards,
+--  
+Jerome Berclaz <jerome.berclaz@proton.me>
+
 
