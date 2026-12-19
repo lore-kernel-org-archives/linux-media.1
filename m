@@ -1,95 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797672897;
-	b=Q5AcfYklg0nbGRXVrfhofah/oGU9+kAD6NiXd4fO+U7GF1mVG2MOAwbLd0LL7oPTEJU0
-	 gs0Xkm1WyP/NCfAJgkUNjs1t5c0bOiotF1nBz5xinmIe+9uVYz9/rV8uTJl5NfKhQ3ZU1
-	 5tERMg+KpelH4cEzfutMmGWLpMBAnCXSPbuPxRBP3N2SUcdI3ZChMbbajWN5xXkB3PRs4
-	 WkM4qg8+h3jh10dbemgXTcqlAX9dvaxtTBOCE4LWCL3eA1HDnr8dgQeGnj0YzWNJoRyA6
-	 FxXXWY95kt00TLBveov/KCt2gZx3tdN2rpNQtrjX3GJdg4BYf24RZpRfSbVCsndLITg==
+	t=1797678846;
+	b=A4rFvEYmPM0Vf+GizQxx9lI3DINmB87IZHqJVXZMR5i1FQG/PJ8vfwxFXtovox4gJkuI
+	 xZdNOJ3ePDIlDRcRv+E3QeFsFVXVNnz9wCJX/YpDPKp0hcYZzu6AdOb1UpjFKMpu+/kJz
+	 SEKe71SaIGNv8DvhuPYOeNDQZ1C8+IiaCFezLjq8keLBDYtvhHiidvvUfRIiL0sX4IBip
+	 MpC9mos2dJSLppWnb5nZmpZglOwdoiWQWUKRINv+vcbagwgDqc/vAJT6cPURN0oua7nAq
+	 cD0Tc9fx6a6j0T1nSL/F4vz8oHtqrGwNIr67yySon7zLQeGQrjUpxMBVFOCqYs8eHXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797672897;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-MTK;
-	bh=yALse5Ta+ZO14yLOOxT98KAyDRVHjDY+yfJZihWxHBQ=;
-	b=PTyGDKACJrrGJ2Y45m5dT76isj4WrsMQlbFmCRDyENJTTW7tfqHXHCIhsbUJzJw3qb/Y
-	 V8x3ls7T1FgImtjCvziU+15QpdjjNcWu7OGTqYm++bTOVs3sbdAtBcyBp3SBfZBTig3m3
-	 KhMvlGFrQBckOAlmzXSThKswanSA5H/9JfJBty6Gim1HrA3GGiJ7mPtxtEHTGLo9XLBlj
-	 Pn6b6S757ac+NlTY6NkXDC9CvETqirWRc93aH4bVWKcRh4lsMtA2QawNnOXC11SLPxnLM
-	 Wz6uQiYaOrgz4sbAlzeVsAN0Ak7Anynp8tduDKtJSYzASJ8WvJFKKWxSsiwve71gr+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797678846;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=1JgXjblcDKd9CyJO9Oyhn1Gi8VgCG32+PsjPFGEDR94=;
+	b=c6CsCNh3gzUBqHXxrPWk+HEkJ1b7ax7ibxRQevPo0vNCJHM0pod/iwG6eqFG6U51iSJv
+	 v/VOzH8an7OlvZOmgJLsrx0gULx16RWdGaaTDVuh1a9k5fyMF1nkh4RDa8PpEprejxcSJ
+	 0ABHeS4fMg9cqhpPKgR5HUsx+DK6D+cWKCd2G3Kc+lKlCUZTIcN0bMIlOowa2VYbS8YYf
+	 ENZfc/NEBYmZBrcnB4nAG6yp6eT5oSGCw3NI5WBNx792j2jOT2/3cvB9oy4TVtpOhCJzD
+	 881cy5XPkp8uLP53SxR1aZj4ewltpYHa9uCkAL8aYi/u7c3GhhFuVDk8xbsC2rMyxBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=YnDKKMDE;
-	arc=none smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZwVqs9Fj;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y1bJHyZX;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67FC660A6F52;
-	Sat, 19 Dec 2026 09:34:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67FC660A6F52
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2225A606A32F
+	for <linux-media@vger.kernel.org>; Sat, 19 Dec 2026 11:14:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2225A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=YnDKKMDE
-X-UUID: 70c367eafb8f11f1a7aecdb2598be72c-20261219
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=yALse5Ta+ZO14yLOOxT98KAyDRVHjDY+yfJZihWxHBQ=;
-	b=YnDKKMDEeiKy1xhRCXvQalt4MlCktQjLHRTeiNp55L2H7kuLDOmjWB/UzF2uGfzGoFOlrWb1rSoJ9C4dVSYTQ2KiMq1SV9gWW0BWo94fZLQkFtO4/cMtOYhcYygMG/3rB5olD2+Kf9Tz2rQbOYSuVNeffzOfaRcZKLlA/O2bWLI=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:ce0f7af2-958a-4ffb-b5e4-c084fa5d7f97,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:7a852322-bdbe-4947-90a2-b6d10ffcbddc,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|136|160|836|865|888|898,TC:-5,Conten
-	t:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:ni
-	l,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:
-	0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 70c367eafb8f11f1a7aecdb2598be72c-20261219
-Received: from mtkmbs09n2.mediatek.inc [(172.21.101.94)] by mailgw02.mediatek.com
-	(envelope-from <kyrie.wu@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 383328655; Sat, 19 Dec 2026 17:34:51 +0800
-Received: from mtkmbs13n2.mediatek.inc (172.21.101.108) by
- mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 19 Dec 2026 17:34:50 +0800
-Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
- mtkmbs13n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sat, 19 Dec 2026 17:34:48 +0800
-From: Kyrie Wu <kyrie.wu@mediatek.com>
-To: Tiffany Lin <tiffany.lin@mediatek.com>, Andrew-CT Chen
-	<andrew-ct.chen@mediatek.com>, Yunfei Dong <yunfei.dong@mediatek.com>, Mauro
- Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>, Kyrie Wu <kyrie.wu@mediatek.com>,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>, Ricardo Ribalda
-	<ribalda@chromium.org>, Kees Cook <kees@kernel.org>, Hans Verkuil
-	<hverkuil+cisco@kernel.org>, Fei Shao <fshao@chromium.org>, Haoxiang Li
-	<haoxiang_li2024@163.com>, Chen-Yu Tsai <wenst@chromium.org>, Laurent
- Pinchart <laurent.pinchart+renesas@ideasonboard.com>, Tomasz Figa
-	<tfiga@chromium.org>, Philipp Zabel <p.zabel@pengutronix.de>, Benjamin
- Gaignard <benjamin.gaignard@collabora.com>, Qianfeng Rong
-	<rongqianfeng@vivo.com>, Irui Wang <irui.wang@mediatek.com>, Jacopo Mondi
-	<jacopo.mondi@ideasonboard.com>, Fan Wu <fanwu01@zju.edu.cn>,
-	<linux-media@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-mediatek@lists.infradead.org>
-CC: Sakari Ailus <sakari.ailus@linux.intel.com>
-Subject: [PATCH v11 14/14] media: mediatek: decoder: support av1 extend vsi
-Date: Sat, 19 Dec 2026 17:34:23 +0800
-Message-ID: <20261219093423.2468448-15-kyrie.wu@mediatek.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261219093423.2468448-1-kyrie.wu@mediatek.com>
-References: <20261219093423.2468448-1-kyrie.wu@mediatek.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZwVqs9Fj;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y1bJHyZX
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BJ6uB9o802488
+	for <linux-media@vger.kernel.org>; Sat, 19 Dec 2026 11:14:05 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=1JgXjblcDKd9CyJO9Oyhn1
+	Gi8VgCG32+PsjPFGEDR94=; b=ZwVqs9FjEoJfQTzTQ3w42WEDfvMEH/h0UTLr3t
+	6G6Pdji4/ooxdUJ8BSqG5gwlWXX2CE5ucOaQ0OOA7lRFeel4+fZ44CFFFJKd7Uh6
+	3UakUlfbM3m3HASZZS1fzWg7AQD3yL9IgPiqATgzhSkBxfOuLfxaQKqYV0UZTbEd
+	C+TikRP+Mvs9OkboJn+dvWBwOYjXpu+oui77yQFRcwDKbD6VoFdLSDnwXr0Gu0sz
+	/6yA4/AcN2N8oHTxzK1ZWF65BOxajoRzRZoGUo5L4Cb9hD7VPhu5TO9WnQ8Uc5mX
+	UygVrzftn6hkmWJh2TLlo44GYocoygqhm+AK6pxMp9M3fxRg==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jngx6gxjf-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-media@vger.kernel.org>; Sat, 19 Dec 2026 11:14:04 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93f2005ce21so532600285a.3
+        for <linux-media@vger.kernel.org>; Sat, 19 Dec 2026 03:14:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797678844; x=1798283644; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=1JgXjblcDKd9CyJO9Oyhn1Gi8VgCG32+PsjPFGEDR94=;
+        b=Y1bJHyZX4yZ0IJfmY7EqzTjR0JmUz5sQufsPImtHlHUCoyZbc1JVWM72se64iic11P
+         Br02tdIpnrOn29LafMHKBrH39f1wdG5qlKw8f5Ts4nTgcCfEid6Y45k9c22S4mdJTSL+
+         yVMZlUbCv8T/2TBgyvQ8RQMkncINJpwm0BQcCakJ8W6C4TgSq2AZ0ii1LRwQECRynw3T
+         VQUEya4Q5r5az/0ILAy5A/gcgjYggYUgUj4rGCEz+X6VOPV/H3DIfz1kZ7J0Rwe4iU7c
+         Raoe8A1FI4pA5rqvkiDJ8WsbuGpxeE03X3wcPjhDTDwn4oKiY8X8p78y9ZmzwC5JZ6XM
+         B54w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797678844; x=1798283644;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=1JgXjblcDKd9CyJO9Oyhn1Gi8VgCG32+PsjPFGEDR94=;
+        b=UkBZHBoHl45FvqB7gIRqbkQKL3F+iQRLI1M4FaSWMfwP7MS5rYMFtTYo4bzpf+DZUj
+         YR4EIYXcVjYDvOU+t7jmj3PYgIrixq5TpeJbvWFHXBsUhWyfSulQlVGE9Xvu99WO8Ujy
+         w5m+5QqBHCjI4QDHD0Jr0e73WmydO4qZPjkaPCGv0xZp3+sRofK8NsgbRSS9KEaKUnXX
+         MHv2tabeMiFLYr7Hz/kaaCjN8oVmZ4oZJ+EggwtpEiK9PdIF467eO9LhfmOaGs91aeM5
+         r/ed7ISBEXmihJ0RzbtDr+oQHwX/pblTCLKXyMb5ajx31mEi+4NMaLEy+fVOapyK/cMy
+         Azyw==
+X-Forwarded-Encrypted: i=1; AL+hErEzSJ8WN/2brNtj+vUVBfftPdlA+07S0OX9NWsyOm3AjK0Zun7zyDHXE7V44q2b54w/ro2oZxC/2G+N7w==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZ+0a78rghcss96giZIi8BmuoLVnSboe/nwDDJJEwGXgYcFr4Y
+	fpFMN8myfR1eFWSqnk1URCj6ymr9//KOz/lvPsnSBXcsaLFI6fwXlMODZQNaVveDz+OTL9XQrBe
+	HzCGV6b22NTHPLdqnS92JhFV3spndg0VU/EJ/2CWRBTXtvcAU7bMhfVecRv7gxglTxg==
+X-Gm-Gg: AZFdTZfk+XAdOD7obxbfYoMuBV73wsGmtYUH1tJ9sp8SXNoa1x1kk6xovnIg55BkXHP
+	sDFzqd1L8Qchmyd0yJ2EkrX5iKMrx+8K8wA5nWOghHPrnjxtPX/hj+l+DN2xtoJY4OS4e+PYETB
+	PvmY9nB4M99Cw0P/26cMtmNbPpfOUKCkxXj+DCnLT5HcLXwZ7sGyIxr+JoiwFH58wPfE8X2cuQi
+	Jk7xPuIqiGVSIWZ1gnOEWzp+vFtZEm90IxZzKyYA4HH9tr/mDnm9Us60LcoxW5u5J0b2OVGr4rW
+	w3p314X4L8hV4c4f5bVoQwNnvaQlmtGDGYIBcBO27OKOY3j3iTiuzamqQb3pDnsgBUgGfiAI95o
+	uOfLXb/pD3UKIDdb04YzSk0OM4muiy+rMeKo3+9IX0t6bxaE4aQRSEqW117h2KbHimB1MInezSE
+	3e2gOY5f3113MTQvBP9Iu7wafCiLhGZKfaPbXNFsmvAp62+YFSxEgHAi80ku0mm3iAWihP5595
+X-Received: by 2002:a05:620a:410e:b0:94d:9818:fbeb with SMTP id af79cd13be357-951def4f76cmr251196785a.79.1797678844259;
+        Sat, 19 Dec 2026 03:14:04 -0800 (PST)
+X-Received: by 2002:a05:620a:410e:b0:94d:9818:fbeb with SMTP id af79cd13be357-951def4f76cmr251194385a.79.1797678843800;
+        Sat, 19 Dec 2026 03:14:03 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be48b258d4sm4102631fa.4.2026.12.19.03.14.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 03:14:02 -0800 (PST)
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Subject: [PATCH v2 0/9] arm64: qcom: msm8996: vote CX for the video codec
+Date: Sat, 19 Dec 2026 13:13:55 +0200
+Message-Id: <20261219-fix-8996-venus-v2-0-ad8a4f82ac14@oss.qualcomm.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -99,212 +115,136 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-MTK: N
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAPNmJmsC/3WNQQ6CMBBFr0K6dgitgpSV9zAsYJhKjVDtQKMh3
+ N2CazeTvOT9N4tg8pZYVMkiPAXL1o0R1CER2DfjjcB2kYXKVCGVPIOxbyi1LiDQODMcUbeGdJu
+ hyUUcPT1FYw9e6x/z3N4Jp62yGb3lyfnP/jHIzfsbDxIyMOWpQ11i0+X64pjT19w80A1DGo+o1
+ 3X9Av7Eff/FAAAA
+X-Change-ID: 20261217-fix-8996-venus-3c9bfe9b0cf5
+To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Stephen Boyd <sboyd@codeaurora.org>,
+        Andy Gross <andy.gross@linaro.org>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+        Taniya Das <taniya.das@oss.qualcomm.com>,
+        Stanimir Varbanov <stanimir.varbanov@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-media@vger.kernel.org,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3384;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=v/zvHb9nEDYeQM03Pns9S08lf29kCIgyVWq5dI1xk+M=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJmb1aYL+mXLudvOwAA4Yad5TeYxlI3Bin1kEL
+ E+YSirVABiJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayZm9QAKCRCLPIo+Aiko
+ 1e5fB/9TOKkTuokg/OvIGbuRBT1L9aMZ6OAmOUJa+/vq80KV8iK57KJyIqNyoX9Tag//lA1dBfT
+ HGLWhKXABJ7b92PXW4paWo/LPjF6FH3AQBV5uYIc05TR1N3mls+LH9GEubOQkxTsffzv0uNdfLv
+ yjjpyeYafPyIEIzGLj7QJPtHVfIvSTphTYxJkl8n+K1c29dV/ecsQX7/mxY7G3ko8lYmov++uxm
+ c9tBvnDllK9ze5odvj/agIwwy4LXICKvsWBuJzzdlwztGi/1qrFkGTLIrv0LBZ26Rs3Lewfid6D
+ 1B7ZHqFFMUP0PTkz+F6QSXCAoejhrJhBcfDuYy0oxBUgUVZq
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDA0NCBTYWx0ZWRfX/C3nq1gHyBhg
+ 9Z5fOmlA0jmRr2rFgAIHJ1GIlYTYvHHD5+Y82IlyBF9xwuXvcL3dSJbzqwPdSneQsfw43N/K+2F
+ zWY6z6xWtVKsOXmrc0+1w6KieX0M9fGntpQW+CdTG/GSOk9Hm2cimX8eMyEs1mCxtQt2iHB/qcF
+ cOX7V4WZQb4ysRaZpAIFcJtQE9gkq1Bq4Tf9Cf38s4JKjwXsQhlW5TWEiXE0lWuLaOYKdhzClIX
+ SiWPVO0gNy//kn/xzOZR0j6GZ0WfSalImVZFBYXs9yDw9Vte8rRCJ4W20SP3HvIEw3IDT/Qcxz6
+ TP/qRM9JzcWW+shSow9XJMKRaHMrrBpINrSlHpi3SGxUR/s0e5ObbCKDC65uUAIbd/17oTxtS7+
+ CdULM3rOtk8pxun+rt4qBB3fEEq/X2WSn7OTI14n2YWcoiZJSq1OCiQEIs7cW7CigmImh1sEzSg
+ JDfHfwJA9sd6L1OePuQ==
+X-Authority-Analysis: v=2.4 cv=Crcq4X4D c=1 sm=1 tr=0 ts=6b2666fd cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=bC-a23v3AAAA:8
+ a=EUspDBNiAAAA:8 a=57vAEU0CWGPhLNP-Xz8A:9 a=QEXdDO2ut3YA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-GUID: hV23LVPB8NABVqnWXX_CvVVyFW-DkeEw
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDA0NCBTYWx0ZWRfX7o0RR1aaLlJg
+ V/j62gip3cYSwM3eFaCJWEyTSfJtnou/9zsZBzLbm3L7JWqOqC7jKsstPSNVcSQ2wzJMa9iJTkU
+ qqOqHgJhD4yANFf4+0G5cOheDXuXfVw=
+X-Proofpoint-ORIG-GUID: hV23LVPB8NABVqnWXX_CvVVyFW-DkeEw
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-19_02,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 priorityscore=1501 suspectscore=0 adultscore=0 malwarescore=0
+ lowpriorityscore=0 impostorscore=0 spamscore=0 bulkscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612190044
 
-The driver can't access tile buffer address for extend architecture,
-set tile group information in vcp and share it with kernel.
+Nothing on MSM8996 votes a CX voltage corner for the video codec, even
+though its core clock goes up to 520 MHz for 4K decoding. The clock does
+not actually get there either: the device tree runs MMPLL3 at the rate
+of the early v2 silicon, so the top video rate comes out at 490 MHz.
 
-Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
+Make the MMSS clock controller a consumer of CX, so that performance
+states requested on its GDSCs reach the rail, give venus an OPP table
+mapping its core clock rates to CX corners, and run MMPLL3 at the
+1040 MHz that the MMCC frequency table and the OPP table both assume.
+The MMCC driver also starts programming its PLLs itself instead of
+relying on the device tree and the bootloader, so that the
+assigned-clock-rates of the mmcc node can be dropped later.
+
+There are no build or runtime dependencies between the patches, so each
+can go through its own tree in any order. Without the OPP table in the
+device tree the venus driver finds no table and keeps setting the core
+clock rate directly, as it does now; without the driver changes the new
+device tree properties are not used. The CX corner is only voted once the
+venus and device tree changes are both in. The device tree change
+needs the two dt-bindings patches to pass dtbs_check.
+
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- .../vcodec/decoder/vdec/vdec_av1_req_lat_if.c | 71 ++++++++++++++++---
- 1 file changed, 60 insertions(+), 11 deletions(-)
+Changes in v2:
+- Clamped the 4K bandwidth values to the downstream venus-ddr maximum (Konrad)
+- New patch: lower the subcore clocks before the core clock and its CX
+  corner when scaling down
+- Program the PLLs in the MMCC driver at probe, except the voted MMPLL0
+  and MMPLL1 and any PLL already locked by the bootloader; the DT keeps
+  assigning the rates until that lands (Konrad)
+- Added a [DNM] patch dropping the assigned PLL rates, to show the
+  driver configuration is sufficient on its own (tested on db820c)
+- Dropped "clk: qcom: mmcc-msm8996: enable runtime PM": the vote reaches CX
+  without it, verified on db820c (Sashiko)
+- Dropped power-domain-names from the mmcc binding and DT (Sashiko)
+- Rebased on next-20261218
+- Link to v1: https://patch.msgid.link/20261217-fix-8996-venus-v1-0-f84dc98cad59@oss.qualcomm.com
 
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av1_req_lat_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av1_req_lat_if.c
-index de3dc002c..b4d231f63 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av1_req_lat_if.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av1_req_lat_if.c
-@@ -25,6 +25,9 @@
- 
- #define AV1_INVALID_IDX			-1
- 
-+#define AV1_NON_EXT_VSI_SIZE		0xD50
-+#define AV1_TILE_SIZE			64
-+
- #define AV1_DIV_ROUND_UP_POW2(value, n)			\
- ({							\
- 	typeof(n) _n  = n;				\
-@@ -641,6 +644,8 @@ struct vdec_av1_slice_fb {
-  * @frame:		current frame info
-  * @state:		status after decode done
-  * @cur_lst_tile_id:	tile id for large scale
-+ * @tile_group:	tile group info
-+ * @reserved:		reserved
-  */
- struct vdec_av1_slice_vsi {
- 	/* lat */
-@@ -665,6 +670,8 @@ struct vdec_av1_slice_vsi {
- 	struct vdec_av1_slice_frame frame;
- 	struct vdec_av1_slice_state state;
- 	u32 cur_lst_tile_id;
-+	struct vdec_av1_slice_tile_group tile_group;
-+	unsigned int reserved[4];
- };
- 
- /**
-@@ -702,6 +709,7 @@ struct vdec_av1_slice_pfc {
-  * @init_vsi:           vsi used for initialized AV1 instance
-  * @vsi:                vsi used for decoding/flush ...
-  * @core_vsi:           vsi used for Core stage
-+ * @vsi_size:           validated remote vsi size
-  * @seq:                global picture sequence
-  */
- struct vdec_av1_slice_instance {
-@@ -734,6 +742,7 @@ struct vdec_av1_slice_instance {
- 		struct vdec_av1_slice_vsi *vsi;
- 	};
- 	struct vdec_av1_slice_vsi *core_vsi;
-+	u32 vsi_size;
- 	int seq;
- };
- 
-@@ -1073,9 +1082,10 @@ static inline void vdec_av1_slice_vsi_from_remote(struct vdec_av1_slice_vsi *vsi
- }
- 
- static inline void vdec_av1_slice_vsi_to_remote(struct vdec_av1_slice_vsi *vsi,
--						struct vdec_av1_slice_vsi *remote_vsi)
-+						struct vdec_av1_slice_vsi *remote_vsi,
-+						u32 vsi_size)
- {
--	memcpy(remote_vsi, vsi, sizeof(*vsi));
-+	memcpy(remote_vsi, vsi, vsi_size);
- }
- 
- static int vdec_av1_slice_setup_lat_from_src_buf(struct vdec_av1_slice_instance *instance,
-@@ -1403,17 +1413,29 @@ static void vdec_av1_slice_setup_uh(struct vdec_av1_slice_instance *instance,
- 	vdec_av1_slice_setup_tile(frame, &ctrl_fh->tile_info);
- }
- 
-+static
-+struct vdec_av1_slice_tile_group *vdec_av1_get_tile_group(struct vdec_av1_slice_instance *instance,
-+							  struct vdec_av1_slice_vsi *vsi)
-+{
-+	if (IS_VDEC_SUPPORT_EXT(instance->ctx->dev->dec_capability))
-+		return &vsi->tile_group;
-+	else
-+		return &instance->tile_group;
-+}
-+
- static int vdec_av1_slice_setup_tile_group(struct vdec_av1_slice_instance *instance,
- 					   struct vdec_av1_slice_vsi *vsi)
- {
- 	struct v4l2_ctrl_av1_tile_group_entry *ctrl_tge;
--	struct vdec_av1_slice_tile_group *tile_group = &instance->tile_group;
-+	struct vdec_av1_slice_tile_group *tile_group;
- 	struct vdec_av1_slice_uncompressed_header *uh = &vsi->frame.uh;
- 	struct vdec_av1_slice_tile *tile = &uh->tile;
- 	struct v4l2_ctrl *ctrl;
- 	u32 tge_size;
- 	int i;
- 
-+	tile_group = vdec_av1_get_tile_group(instance, vsi);
-+
- 	ctrl = v4l2_ctrl_find(&instance->ctx->ctrl_hdl, V4L2_CID_STATELESS_AV1_TILE_GROUP_ENTRY);
- 	if (!ctrl)
- 		return -EINVAL;
-@@ -1608,6 +1630,15 @@ static int vdec_av1_slice_setup_pfc(struct vdec_av1_slice_instance *instance,
- 	return ret;
- }
- 
-+static u32 vdec_av1_get_tiles_num(struct vdec_av1_slice_instance *instance,
-+				  struct vdec_av1_slice_vsi *vsi)
-+{
-+	if (IS_VDEC_SUPPORT_EXT(instance->ctx->dev->dec_capability))
-+		return vsi->tile_group.num_tiles;
-+	else
-+		return instance->tile_group.num_tiles;
-+}
-+
- static void vdec_av1_slice_setup_lat_buffer(struct vdec_av1_slice_instance *instance,
- 					    struct vdec_av1_slice_vsi *vsi,
- 					    struct mtk_vcodec_mem *bs,
-@@ -1648,12 +1679,18 @@ static void vdec_av1_slice_setup_lat_buffer(struct vdec_av1_slice_instance *inst
- 
- 	vsi->tile.buf = instance->tile.dma_addr;
- 	vsi->tile.size = instance->tile.size;
--	memcpy(lat_buf->tile_addr.va, instance->tile.va, 64 * instance->tile_group.num_tiles);
- 
- 	vsi->cdf_table.buf = instance->cdf_table.dma_addr;
- 	vsi->cdf_table.size = instance->cdf_table.size;
- 	vsi->iq_table.buf = instance->iq_table.dma_addr;
- 	vsi->iq_table.size = instance->iq_table.size;
-+
-+	/* lat_buf is used to share hardware decoder syntax between lat and core,
-+	 * there isn't only one. But there is only one tile.va for each instance.
-+	 * Need to copy tile information to lat_buf every time.
-+	 */
-+	memcpy(lat_buf->tile_addr.va, instance->tile.va,
-+	       AV1_TILE_SIZE * vdec_av1_get_tiles_num(instance, vsi));
- }
- 
- static void vdec_av1_slice_setup_seg_buffer(struct vdec_av1_slice_instance *instance,
-@@ -1676,7 +1713,7 @@ static void vdec_av1_slice_setup_tile_buffer(struct vdec_av1_slice_instance *ins
- 					     struct vdec_av1_slice_vsi *vsi,
- 					     struct mtk_vcodec_mem *bs)
- {
--	struct vdec_av1_slice_tile_group *tile_group = &instance->tile_group;
-+	struct vdec_av1_slice_tile_group *tile_group;
- 	struct vdec_av1_slice_uncompressed_header *uh = &vsi->frame.uh;
- 	struct vdec_av1_slice_tile *tile = &uh->tile;
- 	u32 tile_num, tile_row, tile_col;
-@@ -1687,6 +1724,8 @@ static void vdec_av1_slice_setup_tile_buffer(struct vdec_av1_slice_instance *ins
- 	u32 *tile_info_buf = instance->tile.va;
- 	u64 pa = (u64)bs->dma_addr;
- 
-+	tile_group = vdec_av1_get_tile_group(instance, vsi);
-+
- 	if (uh->disable_cdf_update == 0)
- 		allow_update_cdf = 1;
- 
-@@ -1909,7 +1948,7 @@ static int vdec_av1_slice_init(struct mtk_vcodec_dec_ctx *ctx)
- 	struct vdec_av1_slice_instance *instance;
- 	struct vdec_av1_slice_init_vsi *vsi;
- 	enum mtk_vcodec_fw_type fw_type = mtk_vcodec_fw_get_type(ctx->dev->fw_handler);
--	int ret;
-+	int ret, vsi_size = AV1_NON_EXT_VSI_SIZE;
- 
- 	instance = kzalloc_obj(*instance);
- 	if (!instance)
-@@ -1943,10 +1982,20 @@ static int vdec_av1_slice_init(struct mtk_vcodec_dec_ctx *ctx)
- 		goto error_vsi;
- 	}
- 
--	if (vsi->vsi_size != sizeof(struct vdec_av1_slice_vsi))
--		mtk_vdec_err(ctx, "remote vsi size 0x%x mismatch! expected: 0x%zx\n",
--			     vsi->vsi_size, sizeof(struct vdec_av1_slice_vsi));
-+	if (IS_VDEC_SUPPORT_EXT(ctx->dev->dec_capability)) {
-+		vsi_size = sizeof(struct vdec_av1_slice_vsi);
-+		vsi->iq_table_size = AV1_IQ_TABLE_SIZE;
-+		vsi->cdf_table_size = AV1_CDF_SIZE;
-+	}
-+
-+	if (vsi->vsi_size != vsi_size) {
-+		mtk_vdec_err(ctx, "remote vsi size 0x%x mismatch! expected: 0x%x\n",
-+			     vsi->vsi_size, vsi_size);
-+		ret = -EINVAL;
-+		goto error_vsi;
-+	}
- 
-+	instance->vsi_size = vsi_size;
- 	instance->irq_enabled = 1;
- 	instance->inneracing_mode = IS_VDEC_INNER_RACING(instance->ctx->dev->dec_capability);
- 
-@@ -2105,7 +2154,7 @@ static int vdec_av1_slice_lat_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
- 		goto err_free_fb_out;
- 	}
- 
--	vdec_av1_slice_vsi_to_remote(vsi, instance->vsi);
-+	vdec_av1_slice_vsi_to_remote(vsi, instance->vsi, instance->vsi_size);
- 	ret = vpu_dec_start(&instance->vpu, NULL, 0);
- 	if (ret) {
- 		mtk_vdec_err(ctx, "failed to dec AV1 ret %d\n", ret);
-@@ -2196,7 +2245,7 @@ static int vdec_av1_slice_core_decode(struct vdec_lat_buf *lat_buf)
- 		mtk_vdec_err(ctx, "vdec_av1_slice_setup_core\n");
- 		goto err;
- 	}
--	vdec_av1_slice_vsi_to_remote(&pfc->vsi, instance->core_vsi);
-+	vdec_av1_slice_vsi_to_remote(&pfc->vsi, instance->core_vsi, instance->vsi_size);
- 	ret = vpu_dec_core(&instance->vpu);
- 	if (ret) {
- 		mtk_vdec_err(ctx, "vpu_dec_core\n");
+---
+Dmitry Baryshkov (9):
+      media: dt-bindings: qcom,msm8996-venus: allow an OPP table
+      media: venus: add a bandwidth table for MSM8996
+      media: venus: lower the subcore clocks before the core clock
+      media: venus: vote the CX corner from the venus OPP table
+      dt-bindings: clock: qcom,mmcc: allow the CX power domain
+      clk: qcom: mmcc-msm8996: configure the PLLs at probe
+      arm64: dts: qcom: msm8996: add CX voting for the video codec
+      arm64: dts: qcom: msm8996: run MMPLL3 at 1040 MHz
+      [DNM] arm64: dts: qcom: msm8996: drop the assigned PLL rates
+
+ .../devicetree/bindings/clock/qcom,mmcc.yaml       |  4 ++
+ .../bindings/media/qcom,msm8996-venus.yaml         |  4 ++
+ arch/arm64/boot/dts/qcom/msm8996.dtsi              | 38 +++++++---
+ drivers/clk/qcom/mmcc-msm8996.c                    | 84 ++++++++++++++++++++++
+ drivers/media/platform/qcom/venus/core.c           |  9 +++
+ drivers/media/platform/qcom/venus/pm_helpers.c     | 33 ++++++---
+ 6 files changed, 151 insertions(+), 21 deletions(-)
+---
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+change-id: 20261217-fix-8996-venus-3c9bfe9b0cf5
+
+Best regards,
+--  
+With best wishes
+Dmitry
+
