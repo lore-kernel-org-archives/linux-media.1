@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797665969;
-	b=zOr3Od8BhOim6PCc640Mc8sn8CVkKowz8csoMbkegsYwVTuUazvry6PK9XP8BhDyfyvN
-	 EVrnCOznVWlAmxte6ykWX6eOPQli8jLtBdzQNMEginvWY6p0gbYTM0zuTirCu7KcWEU2G
-	 LVrNG3lIn/Fa3WvBaKMPs37H0MKfrKyQl+/yQS15OP/RbOPCZ4PjcMIgtukLqVJn/IuBx
-	 awApFiP89IUoUZdda/BhEKF7gH1CBIjjmGgOFshc4iLDjG+J7ii0UajSimLHJhWhWWzt7
-	 SV4IxsrnoK5LrzjNmtDfqwr9nJ5gW3WHd/l7/c9hcysPYdacMovOYH4qYp9Zyrl38TA==
+	t=1797665973;
+	b=C2nU6eI+Htsx7S6JULp5ZpEdJJn+ywX3olc5mUmjG5LWerGJUsk9qDrRw7Qf7YyIu2rI
+	 bGPelnhOUGg9j0qjfVIIyKLDT7AZHedeveY7UKQQZobxxgdmtBWHW6voCafIY7hfkiG04
+	 l8KZXQQkXLWga5v3FXp4P2VPvFTon+AiggQdNQIpeoySQCQSTU7gOwr236CQ7kqMrLbyV
+	 eR4EoKsKzCmurDVP3J2ScdonibuAgsXtb6vBlrTM8nJf7q0p+CbNZj6/wGc+93QUW+2lq
+	 XEw2puyyLgXKEkxgkJgplYTUXXT7R288Uj7z4hhnADX0KIP4XqzoJq9rAVvit7uxYAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797665969;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797665973;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=cey9COYgW9ZEN1hQfntmOzCAAZkjnO0Qwu+IE1uM7G0=;
-	b=P/RD+nCpFaRKaAuLvXSuO64QVq8S3kQaZUthMFK80iUABNU939hWisruTxrgQbitdmnf
-	 dGx0RDVHvaPTxaol0puTy/sV83uOe5mJGNcE3aI0Onh/55nD4NHxnd+fZ10CQybEdFtUx
-	 Sq9owEs3saNEF5gUhy/up3vYJNquDBVeWsdbGNWrjdXG5nyXcfxa0RyfPkU5AsgzzCbVb
-	 Ij5Sjmxzge48vdKXJZ1jPLdueuzUSxE7De+grx0oyKuMF2v4LpDdFbr3xrfZ/7Wwo2tYR
-	 3um2PUaDYjUP0qR5iUrW8uRcb4ARItUvivUUVvcr95ydyItaghG/1ZKizpaDPdyohhA==
+	bh=wJu4JYX5WX6hkeJWKiIVIGq2zAMGK6WF2Jyeg0Gl5Wo=;
+	b=D+FJ4NgQeicDhDVy5vhXI/JDfcF+mT4IRJUChupvjxPVHKxFezrKeWjdQxNyb6t05zWx
+	 3Lf5zJPPQCwG2fdBDLeWolsy7gcL03mJ2n/vANCpuuut+URPWmuPWlzrohBlAPKITaYB5
+	 5p3rsO7DTI7Hc/PstYt6Bsp97bXDrrprYwx1NnlckXY8s+WHazlg0JYVZKfKLQkSrPyym
+	 ODeMSBVKsIgU38KrE7VjfhaES3O7PtdX+D5s75T/jAhqvOD1ONg/K25TO5txMGXaPWEcC
+	 25+sv/LYJGHNYz9Df0pCsgwbnJPG77F+tLAXkAoHEjzDH5De1rJPZ7iDbu0GQ7ROg1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WQ2E9n4d;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xqAiJNaV;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94A85606A333
-	for <linux-media@vger.kernel.org>; Sat, 19 Dec 2026 07:39:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94A85606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31EF2606A333
+	for <linux-media@vger.kernel.org>; Sat, 19 Dec 2026 07:39:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31EF2606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WQ2E9n4d
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f56acfa9beso10592535ad.0
-        for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 23:39:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xqAiJNaV
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f4f5bf835dso20169035ad.1
+        for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 23:39:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797665969; x=1798270769; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797665972; x=1798270772; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cey9COYgW9ZEN1hQfntmOzCAAZkjnO0Qwu+IE1uM7G0=;
-        b=WQ2E9n4dsF03PJqwKtcjDTX0oAELPRMtXYxg0ioUlFZzqcY5Rq9uGbRSdaTpF0r7UK
-         qShEDVbT435vbeA9tMKBfElIQ0DnWE3SBz03ggkW/TXpIyM2utol+tdSbqJMGSW9KyO7
-         K4YVB9l+K7c9bOpT+2JCO7CO4nGysz7UWNTShme2Aj1cqoqdPTtkuIF5ipaoJBiqVYav
-         vASfmMaGQK8MmIHImWK0rNkFhYIvu5h2iEqUkDKXaTwoz8WgWbpgocCwd0YTS/CWSLW1
-         1b0jkyFwxZD6TeMtl0bWZVR17A3KWLl4h8sSHXZXe7mmzkJ2AuxHjmEh9vxw526Ab7Sz
-         UIrg==
+        bh=wJu4JYX5WX6hkeJWKiIVIGq2zAMGK6WF2Jyeg0Gl5Wo=;
+        b=xqAiJNaVBRz8gSAJnKafFQnHrD0JWQZxgft0sHvk/4MA8xyfFO4lJsP7edkwno4StN
+         gOKuKZixNBuuM1Qa1jq+alxozwRpABy8aETO3Oq3NvFM/cQkXpryfl2fT/Ah36hYt/LA
+         wy7anPgaGWPq8KRRA/hqzJEyofzA2xWsDXpd9kOpYCSifp2w5ELRwCI6iFMt+UU1KLss
+         HKTGEcffum9BuQm/7r8X3Tg1hy9/noKTPyAFdUVIjjwKg9of5Kk9O4p8trfLxU6I/iMB
+         fdqK9kM5lZH1jpzjcx9+Wsnz+aW79cV7e3BWd02SLdWCRQNP63RKQzkg0wBQmNTh9bLD
+         uUhA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797665969; x=1798270769;
+        d=1e100.net; s=20260707; t=1797665973; x=1798270773;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cey9COYgW9ZEN1hQfntmOzCAAZkjnO0Qwu+IE1uM7G0=;
-        b=X/aPC9HKzeFc4cO3Z0HCOmx/S5z4/c2HtKMRRPGHCefdCiFHtXWX/xvTjB86EAexf0
-         ifOTqbu9aov1dv6pOZ8QSZaXrXLm6M9C59n61h6NhPaDE11fMIVqEapN7zPOeGm0+5jV
-         iZ+ZaIzngWd1R/wAmJg55L+xzQ8LAIJts46LaNKEzSjav/UHbwiHRau7C2ezp7+8ev/F
-         C88FG+4fpQRL+tpXtZFpPVxyiQPjHnAZYWvCHQMWlDpXn5q/b4a/2WLuEOtDBLDQGpff
-         jesdxaxr3ra2gEGyJY3tHassa6zcIsV7UcRfxqzqLzo8E5nbjnR+P8sWIXMkVKxUF2Vr
-         gy9A==
-X-Forwarded-Encrypted: i=1; AL+hErG5ioyZU6tiH/9xS1MgiYYkPka4RE0ZW6l4lXjZBC4RcGhwizcW0CFD1sZDum+6Y5CTv2lMxPX9zmd8jA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDYplVuP5iFAZn1LvIubCptp6cQAGZDzcQU5JqHyA4/QysLAS1
-	DEQ26Fmee7fsquXic2xAi1haUgfqAt/4EI1SwPIEsQpeXqGBRg8BPMj/
-X-Gm-Gg: AZFdTZez9/+2BYaWKEp+jkd3X0l3B2smIao+pzR9IYjpDEnXwtQRSATXm+4+n0Ek2mm
-	RiVdv6ODtXxtn1t+BzyszwQkohJAy0wKhCFf6WnM79ok75uvfUP2dkb6vNfrL4IxrYcN2e2Q1a5
-	jqzI9zX31SbIBxu2r9B7PRJVSNROL7Is1PFkzPv1sepN9xRIGSuMk7isAW3FVFXLWPopLGUqC8U
-	M4VZS2oZyuRyY0tTmS8lWrY5LmPF1VnPlmYaC2hoT7zh4kfI/DiiBYB/87DZPNlMbxYoHQG/cdq
-	cWGIxCCV5JA/uGBTfu318t2tA4w68DHg5GHIJLIbez9SECxUCBlKyUCHdKN0l1Xp9242IReZX1A
-	tAPljzQWvT5oHjQmxS4nOrC8CJvoCNwndLOYeCXsTkb+y28uohNhlGnpOEx4wKWsFKJ455fNJ/H
-	5jzr1HqUhq0Cu0UcX+o8Z7RTe2BqfeNrcTMp2sraIiYr3U8YY8oZOu2y1SZjecCGDa+sn9ovzal
-	VrqHf8X+cXPcKH7a3RWWmHZetr+42J0J/ZILFv/m72iR2/cSyGZ722MVyBf3M57R4vlN4Ji1YEF
-	eS/6L9Y6wU5j99vwyLhcIoS6s4jrxLEgs8Xn3qmlbIDZmI0=
-X-Received: by 2002:a17:903:35c6:b0:2f5:3b72:cab0 with SMTP id d9443c01a7336-2f58cff0990mr7790665ad.27.1797665968863;
-        Fri, 18 Dec 2026 23:39:28 -0800 (PST)
+        bh=wJu4JYX5WX6hkeJWKiIVIGq2zAMGK6WF2Jyeg0Gl5Wo=;
+        b=ogB0N3Bclq5X04wl3X9z2/Z69tBdxKn48fcs6GdJ+UtFB+DCafud7yM8YmbQ9m4l15
+         pa9d1HebZKg8nxBt8ltVZUpmU4gyxtxzKwRbg9v7MOdae8gjjI0lvxV/wy+cwyFPti17
+         kiwgzuVQYYt42lPdtNBV6l92A0PbO38EOeYBlhgO2bW20jlh9YZVUciLsjR9qItvzHpb
+         PEx67KJyFDpK2fCP0tNJje2T+/hpNt0q6FATcwnL/DbB+eUpF6cvELhhW0D8/jpWU8Io
+         3qdPd71WMpGhmILgf2GtALTnxz5iKVCg46Sd/o7eTQzBXzEIbicLogOlyvumxd7Zf8S/
+         00jg==
+X-Forwarded-Encrypted: i=1; AL+hErGPBnZN92AkxD7Zuo8AcGeqxaBXOjtV/CoLyxzwdu2OUzw6tXnRkXF8OoIs+ucXesIqteYjwrN1ZFI9IQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgwMDWLHZxzOJ5Re92SDr6ydTZnMuw/T2e7BlpaScrgDOobl0z
+	N712yJc4Ln1e76HwRLAjv5ZirL7sVxcCDDvAG3TahM5ykijm/MwfjGsz
+X-Gm-Gg: AZFdTZdIN9cZkucfobvT31Jtat7R4zjHQgmlCvTSVyRLXv6bH4SZp4XE4n2YYz9Bfc3
+	17J/kcFSLkQaIPle4PwYa06mC+i3sz3OtLkxJ+rxFbpgOlHbTEpcD3larhdKknAF8uVzX0oT9Jk
+	FPecPVOwDcflxCpTtU+LjzKb9Y0P6YnkGH0HTSt4HjAPzI9c2JtgqzAz496dthI5F1GuT19Ee5U
+	MtzePzC11JZmkk8uUiWLKse2/y5CkwoZFBvZU7L3W6kF4HoUhTtyzrUrA6GbYXSgAK14MxUBf2+
+	NurI3S7xuf+mekjPhms73qGrGCIVAIVVaPqK5pc/giFWLG5pSAGHBcKDgJaB4D7TAawtaK3RYdD
+	V2SND2W96wldKTvmg/2XV03aScDlTvhgvSR7TU/crh2jxXd8IGaYoOPJXBxRXCGAxRt3mTuevPB
+	+YezKwlBgt5JuhkvbTQ1naqQbZoR+l3CQZxqfblsJsw959IQKQpkQHh/VV0rDjriK0By0+fQN/B
+	rKqzs3QfMUcR4nowKjFuGyyXETdT9XfIX8TuRhFp3AwmvDHybGn0kPGRoNH26o9WtXvBBb4spe/
+	v5fIfCuQwSpv1j0MIVyZg44sU/Q+yKvCuha1VHabo1YShg4sfyDQMHgNTq1vsa/33VRI
+X-Received: by 2002:a17:903:2284:b0:2f0:436d:bdd4 with SMTP id d9443c01a7336-2f58ccc54dbmr8207405ad.32.1797665972527;
+        Fri, 18 Dec 2026 23:39:32 -0800 (PST)
 Received: from [127.0.1.1] ([121.125.115.175])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f594cb6e6fsm4256515ad.30.2026.12.18.23.39.25
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f594cb6e6fsm4256515ad.30.2026.12.18.23.39.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 23:39:28 -0800 (PST)
+        Fri, 18 Dec 2026 23:39:32 -0800 (PST)
 From: Gyeyoung Baek <gye976@gmail.com>
-Date: Sat, 19 Dec 2026 16:36:09 +0900
-Subject: [PATCH 4/7] drm/imagination: Fix UAF of removed VAs before the MMU
- flush
+Date: Sat, 19 Dec 2026 16:36:10 +0900
+Subject: [PATCH 5/7] drm/imagination: Split MMU op context init and fini
+ from allocation
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-pvr-vm-bind-v3-prep-v1-4-fc2a400f9e83@gmail.com>
+Message-Id: <20261219-pvr-vm-bind-v3-prep-v1-5-fc2a400f9e83@gmail.com>
 References: <20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e83@gmail.com>
 In-Reply-To: <20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e83@gmail.com>
 To: Alessio Belle <alessio.belle@imgtec.com>, 
@@ -109,140 +109,378 @@ To: Alessio Belle <alessio.belle@imgtec.com>,
  Philipp Stanner <phasta@kernel.org>, Brendan King <Brendan.King@imgtec.com>
 Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
- linaro-mm-sig@lists.linaro.org, Sashiko <sashiko-bot@kernel.org>, 
- Jiwoo Kim <arpe1618@gmail.com>, Gyeyoung Baek <gye976@gmail.com>
+ linaro-mm-sig@lists.linaro.org, Gyeyoung Baek <gye976@gmail.com>
 X-Mailer: b4 0.15.1
 
-The unmap and remap callbacks unlink the removed VA right away. The
-problem is when that VA holds the last reference to its vm_bo: the vm_bo
-and the GEM pages can be freed as soon as it is unlinked. But the
-callbacks run before the MMU flush, so the GPU TLB still holds
-translations to those pages. The GPU can therefore reach the freed pages
-(use-after-free). Defer the unlink to fini(), the release stage after
-the flush: collect the VAs on a per-op list in the callbacks and unlink
-them all in fini().
+An MMU op context can only be made with pvr_mmu_op_context_create(), so
+it is always allocated on the heap.
 
-Also fix a missing flush for maps that overwrite existing mappings. A
-map can also need an immediate flush: when it overlaps existing
-mappings, the overlapped parts are removed. However, the flush
-condition only checked for unmaps, so the flush of such a map was
-deferred until the next job submission. In the meantime, the GPU could
-hit a use-after-free. Flush such maps immediately as well.
+The problem is the upcoming change to pvr_vm_unmap_all(). It is a void
+function on the VM release path and cannot fail, so it must not
+allocate.
 
-Fixes: ff5f643de0bf ("drm/imagination: Add GEM and VM related code")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/r/sashiko-outbox-203591@kernel.org/
-Reported-by: Jiwoo Kim <arpe1618@gmail.com>
-Link: https://lore.kernel.org/r/20261114062448.1513-1-arpe1618@gmail.com/
+Allow an op context to also live on the stack:
+- Move the definitions of struct pvr_mmu_op_context and the types it
+  embeds to pvr_mmu.h.
+- Split initializing and releasing into pvr_mmu_op_context_init() and
+  pvr_mmu_op_context_fini(). pvr_mmu_op_context_create() and
+  pvr_mmu_op_context_destroy() add the allocation and freeing on top.
+
+No functional change.
+
 Signed-off-by: Gyeyoung Baek <gye976@gmail.com>
 ---
- drivers/gpu/drm/imagination/pvr_vm.c | 46 +++++++++++++++++++++++++++++++-----
- 1 file changed, 40 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/imagination/pvr_mmu.c | 148 +++++++---------------------------
+ drivers/gpu/drm/imagination/pvr_mmu.h | 124 +++++++++++++++++++++++++++-
+ 2 files changed, 152 insertions(+), 120 deletions(-)
 
-diff --git a/drivers/gpu/drm/imagination/pvr_vm.c b/drivers/gpu/drm/imagination/pvr_vm.c
-index 887de2ce274b8..286934e294da4 100644
---- a/drivers/gpu/drm/imagination/pvr_vm.c
-+++ b/drivers/gpu/drm/imagination/pvr_vm.c
-@@ -113,6 +113,9 @@ struct dma_resv *pvr_vm_get_dma_resv(struct pvr_vm_context *vm_ctx)
- struct pvr_vm_gpuva {
- 	/** @base: The wrapped drm_gpuva object. */
- 	struct drm_gpuva base;
-+
-+	/** @unlink_entry: Entry in &pvr_vm_bind_op.unlink_vas. */
-+	struct list_head unlink_entry;
+diff --git a/drivers/gpu/drm/imagination/pvr_mmu.c b/drivers/gpu/drm/imagination/pvr_mmu.c
+index 15d7ec27a9479..1f80336af34c2 100644
+--- a/drivers/gpu/drm/imagination/pvr_mmu.c
++++ b/drivers/gpu/drm/imagination/pvr_mmu.c
+@@ -57,13 +57,6 @@
+ 	(ROGUE_MMUCTRL_ENTRIES_PT_VALUE >> \
+ 	 (PVR_DEVICE_PAGE_SHIFT - __builtin_ctzll(SZ_4K)))
+ 
+-enum pvr_mmu_sync_level {
+-	PVR_MMU_SYNC_LEVEL_NONE = -1,
+-	PVR_MMU_SYNC_LEVEL_0 = 0,
+-	PVR_MMU_SYNC_LEVEL_1 = 1,
+-	PVR_MMU_SYNC_LEVEL_2 = 2,
+-};
+-
+ #define PVR_MMU_SYNC_LEVEL_0_FLAGS (ROGUE_FWIF_MMUCACHEDATA_FLAGS_PT | \
+ 				    ROGUE_FWIF_MMUCACHEDATA_FLAGS_INTERRUPT | \
+ 				    ROGUE_FWIF_MMUCACHEDATA_FLAGS_TLB)
+@@ -1341,111 +1334,6 @@ struct pvr_mmu_context {
+ 	struct pvr_page_table_l2 page_table_l2;
  };
  
- #define to_pvr_vm_gpuva(va) container_of_const(va, struct pvr_vm_gpuva, base)
-@@ -163,6 +166,12 @@ struct pvr_vm_bind_op {
- 	 */
- 	struct pvr_vm_gpuva *next_va;
+-/**
+- * struct pvr_page_table_ptr - A reference to a single physical page as indexed
+- * by the page table structure.
+- *
+- * Intended for embedding in a &struct pvr_mmu_op_context.
+- */
+-struct pvr_page_table_ptr {
+-	/**
+-	 * @l1_table: A cached handle to the level 1 page table the
+-	 * context is currently traversing.
+-	 */
+-	struct pvr_page_table_l1 *l1_table;
+-
+-	/**
+-	 * @l0_table: A cached handle to the level 0 page table the
+-	 * context is currently traversing.
+-	 */
+-	struct pvr_page_table_l0 *l0_table;
+-
+-	/**
+-	 * @l2_idx: Index into the level 2 page table the context is
+-	 * currently referencing.
+-	 */
+-	u16 l2_idx;
+-
+-	/**
+-	 * @l1_idx: Index into the level 1 page table the context is
+-	 * currently referencing.
+-	 */
+-	u16 l1_idx;
+-
+-	/**
+-	 * @l0_idx: Index into the level 0 page table the context is
+-	 * currently referencing.
+-	 */
+-	u16 l0_idx;
+-};
+-
+-/**
+- * struct pvr_mmu_op_context - context holding data for individual
+- * device-virtual mapping operations. Intended for use with a VM bind operation.
+- */
+-struct pvr_mmu_op_context {
+-	/** @mmu_ctx: The MMU context associated with the owning VM context. */
+-	struct pvr_mmu_context *mmu_ctx;
+-
+-	/** @map: Data specifically for map operations. */
+-	struct {
+-		/**
+-		 * @sgt: Scatter gather table containing pages pinned for use by
+-		 * this context - these are currently pinned when initialising
+-		 * the VM bind operation.
+-		 */
+-		struct sg_table *sgt;
+-
+-		/** @sgt_offset: Offset into @sgt of the start of the mapping. */
+-		u64 sgt_offset;
+-
+-		/**
+-		 * @l1_prealloc_tables: Preallocated l1 page table objects
+-		 * use by this context when creating a page mapping. Linked list
+-		 * fully created during initialisation.
+-		 */
+-		struct pvr_page_table_l1 *l1_prealloc_tables;
+-
+-		/**
+-		 * @l0_prealloc_tables: Preallocated l0 page table objects
+-		 * use by this context when creating a page mapping. Linked list
+-		 * fully created during initialisation.
+-		 */
+-		struct pvr_page_table_l0 *l0_prealloc_tables;
+-	} map;
+-
+-	/** @unmap: Data specifically for unmap operations. */
+-	struct {
+-		/**
+-		 * @l1_free_tables: Collects page table objects freed by unmap
+-		 * ops. Linked list empty at creation.
+-		 */
+-		struct pvr_page_table_l1 *l1_free_tables;
+-
+-		/**
+-		 * @l0_free_tables: Collects page table objects freed by unmap
+-		 * ops. Linked list empty at creation.
+-		 */
+-		struct pvr_page_table_l0 *l0_free_tables;
+-	} unmap;
+-
+-	/**
+-	 * @curr_page: A reference to a single physical page as indexed by the
+-	 * page table structure.
+-	 */
+-	struct pvr_page_table_ptr curr_page;
+-
+-	/**
+-	 * @sync_level_required: The maximum level of the page table tree
+-	 * structure which has (possibly) been modified since it was last
+-	 * flushed to the device.
+-	 *
+-	 * This field should only be set with pvr_mmu_op_context_require_sync()
+-	 * or indirectly by pvr_mmu_op_context_sync_partial().
+-	 */
+-	enum pvr_mmu_sync_level sync_level_required;
+-};
+-
+ /**
+  * pvr_page_table_l2_insert() - Insert an entry referring to a level 1 page
+  * table into a level 2 page table.
+@@ -2264,13 +2152,13 @@ pvr_page_destroy(struct pvr_mmu_op_context *op_ctx)
+ }
  
-+	/**
-+	 * @unlink_vas: Mappings removed by this op, unlinked by
-+	 * pvr_vm_bind_op_unlink_vas() after the MMU flush.
-+	 */
-+	struct list_head unlink_vas;
-+
- 	/** @offset: Offset into @pvr_obj to begin mapping from. */
- 	u64 offset;
- 
-@@ -215,13 +224,35 @@ static void pvr_vm_bind_op_sync(struct pvr_vm_bind_op *op)
+ /**
+- * pvr_mmu_op_context_destroy() - Destroy an MMU op context.
++ * pvr_mmu_op_context_fini() - Release the resources held by an MMU op context.
+  * @op_ctx: Target MMU op context.
+  *
+  * Only releases what the op context holds. It does not sync the page tables
+  * or flush the MMU.
+  */
+-void pvr_mmu_op_context_destroy(struct pvr_mmu_op_context *op_ctx)
++void pvr_mmu_op_context_fini(struct pvr_mmu_op_context *op_ctx)
  {
- 	pvr_mmu_op_context_sync(op->mmu_op_ctx);
+ 	WARN_ON(op_ctx->sync_level_required != PVR_MMU_SYNC_LEVEL_NONE);
  
--	/* Unmaps should be flushed immediately. Map flushes can be deferred. */
--	if (op->type == PVR_VM_BIND_TYPE_UNMAP)
-+	/*
-+	 * Removing a mapping, by an unmap or by an overlapping map, must be
-+	 * flushed immediately. Flushes for pure maps can be deferred.
-+	 */
-+	if (op->type == PVR_VM_BIND_TYPE_UNMAP || !list_empty(&op->unlink_vas))
- 		pvr_mmu_flush_exec(op->vm_ctx->pvr_dev, true);
+@@ -2305,10 +2193,37 @@ void pvr_mmu_op_context_destroy(struct pvr_mmu_op_context *op_ctx)
+ 			op_ctx->unmap.l1_free_tables->next_free;
+ 		pvr_page_table_l1_free(tmp);
+ 	}
++}
+ 
++/**
++ * pvr_mmu_op_context_destroy() - Destroy an MMU op context.
++ * @op_ctx: Target MMU op context, created by pvr_mmu_op_context_create().
++ *
++ * Calls pvr_mmu_op_context_fini(), then frees the op context itself.
++ */
++void pvr_mmu_op_context_destroy(struct pvr_mmu_op_context *op_ctx)
++{
++	pvr_mmu_op_context_fini(op_ctx);
+ 	kfree(op_ctx);
  }
  
 +/**
-+ * pvr_vm_bind_op_unlink_vas() - Unlink the mappings removed by a bind op.
-+ * @bind_op: Bind op context.
++ * pvr_mmu_op_context_init() - Initialize an MMU op context in caller storage.
++ * @op_ctx: Target MMU op context.
++ * @ctx: MMU context of the owning VM context.
 + *
-+ * Must only be called after the MMU flush.
++ * No page tables are preallocated, so it can only be used to unmap. Release
++ * it with pvr_mmu_op_context_fini().
 + */
-+static void pvr_vm_bind_op_unlink_vas(struct pvr_vm_bind_op *bind_op)
++void pvr_mmu_op_context_init(struct pvr_mmu_op_context *op_ctx,
++			     struct pvr_mmu_context *ctx)
 +{
-+	struct pvr_vm_gpuva *va, *tmp;
-+
-+	list_for_each_entry_safe(va, tmp, &bind_op->unlink_vas, unlink_entry) {
-+		list_del(&va->unlink_entry);
-+		drm_gpuva_unlink_defer(&va->base);
-+		kfree(va);
-+	}
++	*op_ctx = (struct pvr_mmu_op_context) {
++		.mmu_ctx = ctx,
++		.sync_level_required = PVR_MMU_SYNC_LEVEL_NONE,
++	};
 +}
 +
- static void pvr_vm_bind_op_fini(struct pvr_vm_bind_op *bind_op)
- {
-+	pvr_vm_bind_op_unlink_vas(bind_op);
-+
- 	drm_gpuvm_bo_put_deferred(bind_op->gpuvm_bo);
- 
- 	kfree(bind_op->new_va);
-@@ -248,6 +279,8 @@ pvr_vm_bind_op_map_init(struct pvr_vm_bind_op *bind_op,
- 	u64 offset_plus_size;
- 	int err;
- 
-+	INIT_LIST_HEAD(&bind_op->unlink_vas);
-+
- 	if (check_add_overflow(offset, size, &offset_plus_size))
- 		return -EINVAL;
- 
-@@ -315,6 +348,8 @@ pvr_vm_bind_op_unmap_init(struct pvr_vm_bind_op *bind_op,
+ /**
+  * pvr_mmu_op_context_create() - Create an MMU op context.
+  * @ctx: MMU context associated with owning VM context.
+@@ -2329,15 +2244,14 @@ pvr_mmu_op_context_create(struct pvr_mmu_context *ctx, struct sg_table *sgt,
  {
  	int err;
  
-+	INIT_LIST_HEAD(&bind_op->unlink_vas);
+-	struct pvr_mmu_op_context *op_ctx = kzalloc_obj(*op_ctx);
++	struct pvr_mmu_op_context *op_ctx = kmalloc_obj(*op_ctx);
+ 
+ 	if (!op_ctx)
+ 		return ERR_PTR(-ENOMEM);
+ 
+-	op_ctx->mmu_ctx = ctx;
++	pvr_mmu_op_context_init(op_ctx, ctx);
+ 	op_ctx->map.sgt = sgt;
+ 	op_ctx->map.sgt_offset = sgt_offset;
+-	op_ctx->sync_level_required = PVR_MMU_SYNC_LEVEL_NONE;
+ 
+ 	if (size) {
+ 		/*
+diff --git a/drivers/gpu/drm/imagination/pvr_mmu.h b/drivers/gpu/drm/imagination/pvr_mmu.h
+index 73475578515b8..978917952dfda 100644
+--- a/drivers/gpu/drm/imagination/pvr_mmu.h
++++ b/drivers/gpu/drm/imagination/pvr_mmu.h
+@@ -12,7 +12,8 @@ struct pvr_device;
+ 
+ /* Forward declaration from "pvr_mmu.c" */
+ struct pvr_mmu_context;
+-struct pvr_mmu_op_context;
++struct pvr_page_table_l0;
++struct pvr_page_table_l1;
+ 
+ /* Forward declaration from "pvr_vm.c" */
+ struct pvr_vm_context;
+@@ -96,11 +97,128 @@ void pvr_mmu_context_destroy(struct pvr_mmu_context *ctx);
+ 
+ dma_addr_t pvr_mmu_get_root_table_dma_addr(struct pvr_mmu_context *ctx);
+ 
+-void pvr_mmu_op_context_destroy(struct pvr_mmu_op_context *op_ctx);
+-void pvr_mmu_op_context_sync(struct pvr_mmu_op_context *op_ctx);
++enum pvr_mmu_sync_level {
++	PVR_MMU_SYNC_LEVEL_NONE = -1,
++	PVR_MMU_SYNC_LEVEL_0 = 0,
++	PVR_MMU_SYNC_LEVEL_1 = 1,
++	PVR_MMU_SYNC_LEVEL_2 = 2,
++};
 +
- 	if (!pvr_device_addr_and_size_are_valid(vm_ctx, device_addr, size))
- 		return -EINVAL;
++/**
++ * struct pvr_page_table_ptr - A reference to a single physical page as indexed
++ * by the page table structure.
++ *
++ * Intended for embedding in a &struct pvr_mmu_op_context.
++ */
++struct pvr_page_table_ptr {
++	/**
++	 * @l1_table: A cached handle to the level 1 page table the
++	 * context is currently traversing.
++	 */
++	struct pvr_page_table_l1 *l1_table;
++
++	/**
++	 * @l0_table: A cached handle to the level 0 page table the
++	 * context is currently traversing.
++	 */
++	struct pvr_page_table_l0 *l0_table;
++
++	/**
++	 * @l2_idx: Index into the level 2 page table the context is
++	 * currently referencing.
++	 */
++	u16 l2_idx;
++
++	/**
++	 * @l1_idx: Index into the level 1 page table the context is
++	 * currently referencing.
++	 */
++	u16 l1_idx;
++
++	/**
++	 * @l0_idx: Index into the level 0 page table the context is
++	 * currently referencing.
++	 */
++	u16 l0_idx;
++};
++
++/**
++ * struct pvr_mmu_op_context - context holding data for individual
++ * device-virtual mapping operations. Intended for use with a VM bind operation.
++ */
++struct pvr_mmu_op_context {
++	/** @mmu_ctx: The MMU context associated with the owning VM context. */
++	struct pvr_mmu_context *mmu_ctx;
++
++	/** @map: Data specifically for map operations. */
++	struct {
++		/**
++		 * @sgt: Scatter gather table containing pages pinned for use by
++		 * this context - these are currently pinned when initialising
++		 * the VM bind operation.
++		 */
++		struct sg_table *sgt;
++
++		/** @sgt_offset: Offset into @sgt of the start of the mapping. */
++		u64 sgt_offset;
++
++		/**
++		 * @l1_prealloc_tables: Preallocated l1 page table objects
++		 * use by this context when creating a page mapping. Linked list
++		 * fully created during initialisation.
++		 */
++		struct pvr_page_table_l1 *l1_prealloc_tables;
++
++		/**
++		 * @l0_prealloc_tables: Preallocated l0 page table objects
++		 * use by this context when creating a page mapping. Linked list
++		 * fully created during initialisation.
++		 */
++		struct pvr_page_table_l0 *l0_prealloc_tables;
++	} map;
++
++	/** @unmap: Data specifically for unmap operations. */
++	struct {
++		/**
++		 * @l1_free_tables: Collects page table objects freed by unmap
++		 * ops. Linked list empty at creation.
++		 */
++		struct pvr_page_table_l1 *l1_free_tables;
++
++		/**
++		 * @l0_free_tables: Collects page table objects freed by unmap
++		 * ops. Linked list empty at creation.
++		 */
++		struct pvr_page_table_l0 *l0_free_tables;
++	} unmap;
++
++	/**
++	 * @curr_page: A reference to a single physical page as indexed by the
++	 * page table structure.
++	 */
++	struct pvr_page_table_ptr curr_page;
++
++	/**
++	 * @sync_level_required: The maximum level of the page table tree
++	 * structure which has (possibly) been modified since it was last
++	 * flushed to the device.
++	 *
++	 * This field should only be set with pvr_mmu_op_context_require_sync()
++	 * or indirectly by pvr_mmu_op_context_sync_partial().
++	 */
++	enum pvr_mmu_sync_level sync_level_required;
++};
++
++void pvr_mmu_op_context_init(struct pvr_mmu_op_context *op_ctx,
++			     struct pvr_mmu_context *ctx);
++void pvr_mmu_op_context_fini(struct pvr_mmu_op_context *op_ctx);
++
+ struct pvr_mmu_op_context *
+ pvr_mmu_op_context_create(struct pvr_mmu_context *ctx,
+ 			  struct sg_table *sgt, u64 device_addr, u64 sgt_offset, u64 size);
++void pvr_mmu_op_context_destroy(struct pvr_mmu_op_context *op_ctx);
++
++void pvr_mmu_op_context_sync(struct pvr_mmu_op_context *op_ctx);
  
-@@ -410,8 +445,7 @@ pvr_vm_gpuva_unmap(struct drm_gpuva_op *op, void *op_ctx)
- 		return err;
- 
- 	drm_gpuva_unmap(&op->unmap);
--	drm_gpuva_unlink_defer(op->unmap.va);
--	kfree(to_pvr_vm_gpuva(op->unmap.va));
-+	list_add_tail(&to_pvr_vm_gpuva(op->unmap.va)->unlink_entry, &ctx->unlink_vas);
- 
- 	return 0;
- }
-@@ -463,8 +497,8 @@ pvr_vm_gpuva_remap(struct drm_gpuva_op *op, void *op_ctx)
- 		ctx->next_va = NULL;
- 	}
- 
--	drm_gpuva_unlink_defer(op->remap.unmap->va);
--	kfree(to_pvr_vm_gpuva(op->remap.unmap->va));
-+	list_add_tail(&to_pvr_vm_gpuva(op->remap.unmap->va)->unlink_entry,
-+		      &ctx->unlink_vas);
- 
- 	return 0;
- }
+ int pvr_mmu_map(struct pvr_mmu_op_context *op_ctx, u64 size, u64 flags,
+ 		u64 device_addr);
 
 -- 
 2.43.0
