@@ -1,47 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797697160;
-	b=s2z+OgaxWhtDi5vCs9vq7V1pFfcxs9Xk35RVK0ZTkNLL1g+8UkTkzAVwwpA/rvBt22yg
-	 Asev3jS2w8A24+ZFnGZG2brbBvRDQvBCdHf2b/RibiJ38Pb0BQ6QzkvPS1FWU7GZ8r3Qy
-	 +d9HUGmRvdzda60x3e2Dgt5cbDuSLnbKVN3IEzXSC6sYKGjT/EJL2COgiwN6CB/XxbFJf
-	 4upYCBJhX31IpqzZ7HfJ3U34pwC/Tob25O0kDrI6nNy6qOW55R+9Dz3KhrhnUfY+vWv5L
-	 tvPSHPlKtXLoJ7bC2t1BcGEhMm3QgKiTDq3v2dfDCke+9Yk+2NfN8pCVdfnXtj3zDXw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797697160;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=+awLnGfRIxiV0b9L/zNMgqcC+ENXpyF/AhwHxlgxR2o=;
-	b=jNjm2toXSmAs9HXdLps5m5F1u92Y8caq3kG+ZIft/dWfGWAWHjMXGRFy7QZCTEbm0iZD
-	 /fWLhqWer10844n08fPajfHWb8KyKz98AKiBPkZUIVj1FU/M/AVMCw4/sIQ/vMxgT2cWj
-	 KbPlnecpmLsuiTxmnmtbHL8QNTXMz3jNf1QdA8MskSDfD/1KwZK+JHPhtmXkGU3d0pEuR
-	 0BZbO49uuN8HiNxJq1IEoSsK5CPaC0+2Tq8NJHgHeIRucm3BUXt/6oXPfIaYgmpOgjyhl
-	 QppiE3/ywCHFdPcALp2MVyCxa0yNnAbuCY6F1XmMlHmMH/UHBLcYSfOPf9BDi/jLX4g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYacasG6;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797699211;
+	b=uI4uggOHEtrTO0ApOeTwXLvIk62yvoX4NDptOsT6mnq+uUiCwSrapxTcrg+cFsnp64wd
+	 VlV4114gPCpQbdVPc2XvCDVJe9lJtvAb6w9U/Xcns36DKDc/9hXl5tn9pTYzP1LTDZGDo
+	 44G6rLl1nyog6pezhDdlD1ljlYGffXJLzDYNCc1WhczsYOINThnoYSv5waeMc+5/oAcE1
+	 04DrUP24YAgAlfk0Dlnab09EPOn34+2BMpMAD1jNcHqbFqIT6iPdc3voryUZHuf+DNzrW
+	 H/oQuiki6RPo3NysQ6ldbErgwp4GYGi0SLGMx5wlUsf7GulqevLLq9lDnp52yqOcMpQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797699211;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+KBd3Jipdbn/P8dgs+7u2royTRv6PVlt9XRwvxZwjG0=;
+	b=cQeK7hP85ZOd+eq9OJqD98QmG2pulVQk6SpBTZ0dQ3o5UhlSNcxXPKSfewU5HEJ91Q5i
+	 QXKLE2MK8nD41yz4KKkkvaLWVecUf+ObjF5jMU1qUpCZ46mznkDWbi1K4sLb2O+8eAzi4
+	 +tCS+0JJP5NCm+UXCGgfDsbo4j72HGp5K+hWQQJGV+0X8Mxd6b0SA/LIp9QS6IAjRrTwZ
+	 MwxuAct5lLIVfb5bpfAsydRMprojM9MfbV3JK4l5Tqc5O22GD6XJCcsT3X4tUZdTq86fv
+	 gliYf55a30DOF6mD7HYN4mey45a9ZdUHwTh5skhdL9nt160wjFbEQa4Hj85YfLmp05A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOvnqwjT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17240606A32F
-	for <linux-media@vger.kernel.org>; Sat, 19 Dec 2026 16:19:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FDB1606A32F;
+	Sat, 19 Dec 2026 16:53:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYacasG6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69B271F000D9;
-	Sat, 19 Dec 2026 16:19:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOvnqwjT
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797699211;
+	b=I5avCEjpJPPqY5FVNT6l/Sreq8HIc5tTrt7ncUDE04C++NvriGJNkTzmQ1XMgfedzXcs
+	 IdQtABCp7aIhyTDdMpKLs3Goj48kUQlzXiLua2fMLR2gGQVdyGlMlVqBusZO/AzBRyaVR
+	 j08d83oI16YSqfFF4M08sQ0/ofp22DtEhusd7o9pT4mS6tsmb5KIE3IDoD5dcv8X1U1jw
+	 SfA2nXP6cN542RQAUHQS3Q0sJeHYADFoKlsmVOIUElDOKdJlWb6lMO5PJaL/egHJ3JH3Y
+	 RsKFtaCjnNk/g5Z3kloNEHXN+taknVF5LfzOszVpj4wgw7YbbU4EUSgmIjPlBSqX85w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797699211;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+KBd3Jipdbn/P8dgs+7u2royTRv6PVlt9XRwvxZwjG0=;
+	b=Z1z4JMA6D1Uo/mQx7zZTXx7pM3WHmyusTtFGpLevG6J0WpRby8lqznalklAPCHYH7SwS
+	 ezjzF/k5v9ryoSZRJJgJfmKl6B3/TPt3uOcgVw9RBGxi/Re2Dvj75olgzeK0/rANyXFeJ
+	 Lw23MJ3c6bEv5uKHAUYE30Lw1ZvI5HijyplvQ5CK8XLdlAlQ5xoM73d3kw6oqS/fUHqHz
+	 rUIQRdTr7GeGTIcT5EwuX/e1nQIcJsahqogCwUSalueU1s0eua8Y0djnEfzZq6s0Hz5FV
+	 7Ea9AWNutQkDZrCuZGb0nftgcVxfcYBelEhkZukjm+42DS/FGj4Y8xzSxAWe/SPlcNQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 963541F000DA;
+	Sat, 19 Dec 2026 16:53:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797697159;
-	bh=+awLnGfRIxiV0b9L/zNMgqcC+ENXpyF/AhwHxlgxR2o=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=FYacasG6TKMldBf72fPaFnUm4pZ7YXaESX5MwuxD6hh/p8XoAqsuFxsfLvhubi4hZ
-	 0fchSAok+fdNT/57aoEAsTjJdE/ulqc43RVsaqUsmvz6oSBR01itj5bfexK41I124e
-	 5Ema4RpAFUSEVpWHbCPTodDAgSptJjtMUxsJc16Yl9lY/vQhg2KXld2YtB95XgOLsU
-	 Ag/jaYRAdkVdB5lLjaZ8LEWn8EeVGikd9XdX1HoJTFjGHrKRM5s+xMOTJ1IFo++y9B
-	 th6RkfGnmyLbuFKLdR39sGOtN8fwIWmxmb4VMcpGk03r6U7+pAgycmk010wWMu7WlC
-	 zM1Lvw24Hk94A==
-Message-ID: <e37b8782-ddb9-41b6-a686-92f9830e9641@kernel.org>
-Date: Sat, 19 Dec 2026 17:19:11 +0100
+	s=k20260515; t=1797699211;
+	bh=+KBd3Jipdbn/P8dgs+7u2royTRv6PVlt9XRwvxZwjG0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=BOvnqwjTCt1Z72jAjgY8V6kyW+HxbZpypPhvSRkxh+BAdVxS1oZkQP1Kdf97JuLpK
+	 1PrC0F498IhfXSzDZiw9JfQSgbW5R8b34P2iUhN2f++o4Vr1ScSa3FSP7peqFY/cPS
+	 MjgN5e8V8vLlzEM8utaZ+J8+EdavExFAS22+swyP1EiVqZAftSWRxMdlOI49KNG7TS
+	 wOVNbK6NjuRkdfG+PDe68fB932F+nw93QgB1m+B2l6eIbfn14YRw8Ti4nVo58iV8L6
+	 tjpXJ29dfAFdMmyhuAT0mxvd0HSxRxg8Tz7bV/MjKNtU0w7WVTeJdcchKhSLBjrek2
+	 YVHaCU43ojjeA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2714B55955;
+	Sat, 19 Dec 2026 16:53:30 +0000 (UTC)
+From: Muzaffer Kadir via B4 Relay <devnull+muzafferkadir.mainlining.org@kernel.org>
+Date: Sat, 19 Dec 2026 19:52:34 +0300
+Subject: [PATCH v3 1/2] media: i2c: imx258: Add wait after enabling
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -51,155 +82,55 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v14 02/67] media: v4l2-subdev: Prevent accessing internal
- pads without STREAMS cap
-To: Sakari Ailus <sakari.ailus@linux.intel.com>, linux-media@vger.kernel.org
-Cc: hans@jjverkuil.nl, laurent.pinchart@ideasonboard.com,
- Prabhakar <prabhakar.csengg@gmail.com>, Kate Hsuan <hpa@redhat.com>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>,
- Tommaso Merciai <tomm.merciai@gmail.com>,
- Benjamin Mugnier <benjamin.mugnier@foss.st.com>,
- Sylvain Petinot <sylvain.petinot@foss.st.com>,
- Christophe JAILLET <christophe.jaillet@wanadoo.fr>,
- Julien Massot <julien.massot@collabora.com>,
- Naushir Patuck <naush@raspberrypi.com>,
- "Yan, Dongcheng" <dongcheng.yan@intel.com>,
- Stefan Klug <stefan.klug@ideasonboard.com>,
- Mirela Rabulea <mirela.rabulea@nxp.com>, =?UTF-8?Q?Andr=C3=A9_Apitzsch?=
- <git@apitzsch.eu>, Heimir Thor Sverrisson <heimir.sverrisson@gmail.com>,
- Kieran Bingham <kieran.bingham@ideasonboard.com>,
- Mehdi Djait <mehdi.djait@linux.intel.com>,
- Ricardo Ribalda Delgado <ribalda@kernel.org>,
- Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
- Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
- David Plowman <david.plowman@raspberrypi.com>,
- "Yu, Ong Hock" <ong.hock.yu@intel.com>, "Ng, Khai Wen"
- <khai.wen.ng@intel.com>, Jai Luthra <jai.luthra@ideasonboard.com>,
- Rishikesh Donadkar <r-donadkar@ti.com>,
- Mattijs Korpershoek <mkorpershoek@kernel.org>,
- Antti Laakso <antti.laakso@linux.intel.com>,
- "Bajpai, Manik" <manik.bajpai@intel.com>,
- Divyamani Tripathi <divyamani.tripathi@intel.com>
-References: <20261207124606.304453-1-sakari.ailus@linux.intel.com>
- <20261207124606.304453-3-sakari.ailus@linux.intel.com>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261207124606.304453-3-sakari.ailus@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261219-imx258-add-reset-gpio-patch-v3-1-73b646022b18@mainlining.org>
+References: <20261219-imx258-add-reset-gpio-patch-v3-0-73b646022b18@mainlining.org>
+In-Reply-To: <20261219-imx258-add-reset-gpio-patch-v3-0-73b646022b18@mainlining.org>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Ondrej Jirman <megi@xff.cz>, linux-media@vger.kernel.org, 
+ phone-devel@vger.kernel.org, Muzaffer Kadir <muzafferkadir@mainlining.org>, 
+ Rudraksha Gupta <guptarud@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797699208; l=834;
+ i=muzafferkadir@mainlining.org; s=20260816; h=from:subject:message-id;
+ bh=9BdcLADNzn5UE4Axf9Us26Q2q7BmAvUUhQX+zRqHyKQ=;
+ b=4h8turrJuPtL6nlcsIswhz/FbcTFIzij2Xcx+Nt/87pJ3iRWcAemwrU1HCp+BbiI8v+Jji7oH
+ ER3Ulc35KlNBd6XD6a45Gg+25AG94oXyAVUEmLU1QYuZ9VliFtn2mrw
+X-Developer-Key: i=muzafferkadir@mainlining.org; a=ed25519;
+ pk=4zkv4suQ3cYcO4Z7CrV8JSSjEGLBGepUtvQCFjgnYIU=
+X-Endpoint-Received: by B4 Relay for muzafferkadir@mainlining.org/20260816
+ with auth_id=954
+X-Original-From: Muzaffer Kadir <muzafferkadir@mainlining.org>
+Reply-To: muzafferkadir@mainlining.org
 Content-Transfer-Encoding: 7bit
 
-Hi,
+From: Muzaffer Kadir <muzafferkadir@mainlining.org>
 
-On 7-Dec-26 13:45, Sakari Ailus wrote:
-> The internal pads are expected to be accessed by users that are aware of
-> streams. Require the V4L2_SUBDEV_CLIENT_CAP_STREAMS client capability to
-> be set before allowing accessing internal pads from the user space.
-> 
-> Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
-> ---
->  drivers/media/v4l2-core/v4l2-subdev.c | 39 ++++++++++++++++++++++++---
->  1 file changed, 36 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/media/v4l2-core/v4l2-subdev.c b/drivers/media/v4l2-core/v4l2-subdev.c
-> index cf1119169a72..10bca706047d 100644
-> --- a/drivers/media/v4l2-core/v4l2-subdev.c
-> +++ b/drivers/media/v4l2-core/v4l2-subdev.c
-> @@ -233,6 +233,18 @@ static int check_state(struct v4l2_subdev *sd, struct v4l2_subdev_state *state,
->  	return 0;
->  }
->  
-> +static inline int check_caps(struct v4l2_subdev *sd,
-> +			     struct v4l2_subdev_state *state,
-> +			     const struct v4l2_subdev_client_info *ci,
-> +			     u32 pad)
-> +{
-> +	if (ci && sd->entity.pads[pad].flags & MEDIA_PAD_FL_INTERNAL)
-> +		return ci->caps & V4L2_SUBDEV_CLIENT_CAP_STREAMS ?
-> +			0 : -EINVAL;
-> +
-> +	return 0;
-> +}
-> +
->  static inline int check_format(struct v4l2_subdev *sd,
->  			       struct v4l2_subdev_state *state,
->  			       struct v4l2_subdev_format *format)
-> @@ -244,6 +256,15 @@ static inline int check_format(struct v4l2_subdev *sd,
->  	       check_state(sd, state, format->which, format->pad, format->stream);
->  }
->  
-> +static inline int check_format_caps(struct v4l2_subdev *sd,
-> +				    const struct v4l2_subdev_client_info *ci,
-> +				    struct v4l2_subdev_state *state,
-> +				    struct v4l2_subdev_format *format)
-> +{
-> +	return check_format(sd, state, format) ?:
-> +		check_caps(sd, state, ci, format->pad);
-> +}
-> +
->  #define do_subdev_call(sd, check, o, f, args...)	\
->  	(!(sd)->ops->o->f ? -ENOIOCTLCMD : (check) ? :	\
->  	 (sd)->ops->o->f(sd, ##args))
-> @@ -266,7 +287,7 @@ static int call_set_fmt(struct v4l2_subdev *sd,
->  	if (!sd->ops->pad->set_fmt && !sd->ops->pad->get_fmt)
->  		return -ENOIOCTLCMD;
->  
-> -	ret = check_format(sd, state, format);
-> +	ret = check_format_caps(sd, ci, state, format);
->  	if (ret)
->  		return ret;
->  
-> @@ -331,12 +352,24 @@ static inline int check_selection(struct v4l2_subdev *sd,
->  	       check_state(sd, state, sel->which, sel->pad, sel->stream);
->  }
->  
-> +static inline int check_selection_caps(struct v4l2_subdev *sd,
-> +				       const struct v4l2_subdev_client_info *ci,
-> +				       struct v4l2_subdev_state *state,
-> +				       struct v4l2_subdev_selection *sel)
-> +{
-> +	if (!sel)
-> +		return -EINVAL;
+After enabling the sensor, a 0.4 millisecond delay is required before
+the sensor is ready for CCI access.
 
-Is this really necessary? check_selection() already returns -EINVAL
-for !sel and I assume that the second/else statement of the : does not
-get executed if the condition returns true, so sel is never dereferenced ?
+Link: https://lore.kernel.org/all/apF5oxsCf7MJt1lk@kekkonen.localdomain/T/#md6a0411e81a2e3a563c935348f2fb4f3d52df64f
+Tested-by: Rudraksha Gupta <guptarud@gmail.com>
+Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
+---
+ drivers/media/i2c/imx258.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Otherwise this looks good to me:
+diff --git a/drivers/media/i2c/imx258.c b/drivers/media/i2c/imx258.c
+index 14a8089653b6..81b1e14320e7 100644
+--- a/drivers/media/i2c/imx258.c
++++ b/drivers/media/i2c/imx258.c
+@@ -1131,6 +1131,7 @@ static int imx258_power_on(struct device *dev)
+ 		dev_err(dev, "failed to enable clock\n");
+ 		regulator_bulk_disable(IMX258_NUM_SUPPLIES, imx258->supplies);
+ 	}
++	fsleep(400);
+ 
+ 	return ret;
+ }
 
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+-- 
+2.56.1
 
-Regards,
-
-Hans
-
-
-
-
-
-
-> +
-> +	return check_selection(sd, state, sel) ? :
-> +		check_caps(sd, state, ci, sel->pad);
-> +}
-> +
->  static int call_get_selection(struct v4l2_subdev *sd,
->  			      const struct v4l2_subdev_client_info *ci,
->  			      struct v4l2_subdev_state *state,
->  			      struct v4l2_subdev_selection *sel)
->  {
-> -	return do_subdev_call(sd, check_selection(sd, state, sel),
-> +	return do_subdev_call(sd, check_selection_caps(sd, ci, state, sel),
->  			      pad, get_selection, ci, state, sel);
->  }
->  
-> @@ -345,7 +378,7 @@ static int call_set_selection(struct v4l2_subdev *sd,
->  			      struct v4l2_subdev_state *state,
->  			      struct v4l2_subdev_selection *sel)
->  {
-> -	return do_subdev_call(sd, check_selection(sd, state, sel),
-> +	return do_subdev_call(sd, check_selection_caps(sd, ci, state, sel),
->  			      pad, set_selection, ci, state, sel);
->  }
->  
 
