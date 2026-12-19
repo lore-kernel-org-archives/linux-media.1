@@ -1,95 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797634453;
-	b=HVP+F7pDv63BpFEMhz6V+hpp7UYOtvYBxCWQXvUlOhTq3sh2dCWTCT7yYiLHD3LTy6Qe
-	 wz2I+jTxyVaKpDwkhqlIyKA7kSd3FGmeM2p8RtTLy7hjzoWa38hS0zjLlBmCRpHCnQLS9
-	 A+HVUqie1E4/39zvI1Uh5WsjldOOaU8a7fGglbNETzJS2xQ4QszORwGZPz8CR996uc04R
-	 p2R9r1si7ILO/sbvQAeKyZTsew/7cETRdiUwiDtO1rhx5giWSbrknADKSTlaL7uCm2Oz+
-	 9gQWhhGqFmDO6F7Ms+6ItV3Tj2wGLWp4qs1OUpd75ccEn30xKrXtXKx1LE8jVO+CmzA==
+	t=1797640498;
+	b=D/7/QZOrzxbhaXXifc4zgmYjY0r5L1vXrqem05Y2gvSYQLOO3V+KTnwTjyXPnQBi8yeo
+	 OkAg47xeXJsBDumkkqKdladxMHBpoDAuSm8hUoxDlelZcsRpZAd6neIU61JBXE6UpNSkI
+	 0+jzhuJnWiSHkW/G/lcXz4YSq84sQRrof01CYjNXteu/9OKCoT4oZ6kJR6CXE8gKb9yTv
+	 kqgACB6xiGZQhmyV4KfiFy/iIN+whUM5fThM4UIV0mgCf/s4A+x/o0Tj+SIIT+YEXpTNk
+	 ezmwiPwP9RendH+0i8L+KwHP0zl4QpDqhlGZtI7Suix1ZVnLIOb5dgTAaK9wpU85ewg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797634453;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797640498;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VKlkcZPVlX3Xk155OckgBRPZOzL8nlAy7Rs4DF/RGhw=;
-	b=ICDzOi6MvGlbtDSH5sO72j3PC1g/psTpRcHwKWqKBK3IMtpSs6a80LSkCUcUIHPeGnhZ
-	 6mBToRRwQYlbMICX1CJ2oblO9jVLB26JU8vojJu1a6GTNln9A9kXYEMd5/BRizvP8DLjp
-	 r1auEwmol1z4AN7VS69pnu3PYVQU8oO/LDQ9Z1zv0WhGpFGyig+iKTiyPz+aB7XqSeAEk
-	 E95+cT0p5qlzovV5ulX5OveVaysnTHclua/clkpwYcGXif6Gr5bli3jWITkClhOh6sh03
-	 ig7DKL679HS7FnPyReTh+zydLD1vI6FSeU0i5J76p6ZzJjRZeMnLwm+hHfaZsr7X7lg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/fDlBcslp8GbsbVIWH70ZSuBKkaWco+/lYE0YumLBes=;
+	b=BMPsZcPDyV+WeAZz4ocW3Di0yOppJN5hXhYToVOPSLsPtIghbS+ULYtqelC6PWzEPgFM
+	 W7fPxbC17pfTx8ph+903CidKw74WgMRwcFDhFxAhYxAMilnGaTZLuvxMH8mT+NBM1iNca
+	 TbNl10aAUKJkCx00/eVHt5l+GAyeEe/M+9IyPL15BJGgZKofA0XHktbz3KPDTpWQxbfr+
+	 VyfWZzfkyHuJ/CNpFAIrRk4gbVn23PLBLxftHcY40iwoH68pl2rpWMMhCjsogEJX8jPTJ
+	 mE7nsMH+YBAKNR9nP9uTbFSTozHZuhV9bQcX8v0Q+1vO+EYkpYHTVRAdTb9v0fQ+9EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lIuWHuXe;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="aOBTZs/V";
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A786C606A32D
-	for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 22:54:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A786C606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 115E4606A32D
+	for <linux-media@vger.kernel.org>; Sat, 19 Dec 2026 00:34:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 115E4606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lIuWHuXe
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc1bb3e785so12777545e9.1
-        for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 14:54:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aOBTZs/V
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso899100f8f.1
+        for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 16:34:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797634451; x=1798239251; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VKlkcZPVlX3Xk155OckgBRPZOzL8nlAy7Rs4DF/RGhw=;
-        b=lIuWHuXeSHbT1uiYGFxAKCNhAKTQQ61WbrcVQ039CNTQAMRdYYc+dTUAok9OdxChwn
-         jIug8gy5fkn7mjf9dkzhq44Q3AwbyGC9PTSyVuHn4ZsOiX/O4M/QwLvjX5VNcDXtpQuS
-         OYptTiMD+mP0OQPCJZGw/fXes3nsT+BqVt/+o6YAyl7YdCn+D6whiM3XNgZxaX141EUQ
-         U8iJZ9jDfUI6zexNZaB/Oil/TTOiiuqE1ZzIgZdXrX183CT2A2ONkTY1dp6n5luBi5C9
-         hyKeHXqCk2QrL1XpNhXn78Z+O85w6TwMXW3kd15DD8LsaaSws/wpHm6zlX+DX2tiDC63
-         QrrA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797634451; x=1798239251;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797640496; x=1798245296; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VKlkcZPVlX3Xk155OckgBRPZOzL8nlAy7Rs4DF/RGhw=;
-        b=pqITG99fqRKXnZbxEz3BMqG2lbr1r80OGMJVbRh1SYcz2QYFePKEpU31IIJ1rNcjyC
-         E8W3eAsVDaH9+6euEbHLpr3ozIpARxt7LFzkFoWd97keOZ4XPU6D2pxrMBqQ6bIihjt3
-         jDntBuP/TEUWkcA3LBD+HdbEmY0algC08FEazOOpCBwID3DBWvRUTbkaprg4V041Zdel
-         slEmF+ofvdlVOoWO7QBTH0E1P0iL5skgCD42u+9yHgUYwMBlt47dT/uA0/f3QEqIELaG
-         vDogxTFIAtCTxi4P/zj0geCVNDD2V38n1A6o0N7ZkPb8bSxSqOGbtUPWyQzxJ94vBgz4
-         4TQQ==
-X-Forwarded-Encrypted: i=1; AL+hErFAL7qkJmFEucR8fUUcWGntioHOvuUHhbUgokqlTwPxCxHW3VsxDW5G/AKqs6cvcFrvxAsSG7tVQr0ndA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHGXAQMp0cDBlEQRNoZkwgZHLLmthwb2v+b5wTWZH4UE+e0HVXb
-	jnsu+rjvZwVj/X/r4P7uK7UJ+ru55UMG9Gf0vjUZYpf0bCPNYdHnctJL
-X-Gm-Gg: AZFdTZeLppyAVHDeB81E9ObHdYId2QZll9QvRh6zeHfN/2fDvFY1SyYPYsPmeDJL3YE
-	4JEmztTrKo/dwxA7OU02sDClLV/mUJia/P6yZTe43wipTW7iNzuvgYARlfG69/PFyrlLQep5OlL
-	JEwVHkHAZMCWRm1pTdA0+/e8TRagCgFGpLfega3oRliuadvoDSUaiKl0ATiN48wTUlb6sdwnc5G
-	6hnSgVk0e0ZSmf21VmdcTTdltO9x3XNNDC4OBeIKZ3yPnVv57fe16CBJ14H1uyoL+Ko2fxzCqda
-	3p/nzUC4qcn3UhsB8HHKXbARacbJH/iKKazCpYrDkFHDtgEq2PwHf0tTMUYMix1CWVv885t9j/t
-	InVNXnI8CT+idjnsPI3dQ+aINKqwqI1tKto4EsSgfJEhZFQBRs1vl2WiPzfqNEGTJAit4W9ziEd
-	pPid0fXmBfqCdwuftqi7/ScimBCeC1WeZmqjTGW8TPs4Om0Yd8T5QJ2j5ArD1jEYft8V5B+QPP9
-	yIVFW6CAij5FeYl8zt4eU6AaNmS1qfOZAoimFxe0LlTTTgz3daFEfJQYUDRRh3RpgnjDABb4/gx
-	AsjBRCpxlreQDLLr4bXZmb/dfbYJhTAI3VkV2gkCsCHF41TSFKpSDcxq8HHWyaUdxN8f
-X-Received: by 2002:a05:600c:3e12:b0:4bc:9068:fc5b with SMTP id 5b1f17b1804b1-4bda5f4fe9amr71467095e9.17.1797634450854;
-        Fri, 18 Dec 2026 14:54:10 -0800 (PST)
-Received: from A-WG-LC.cubic.kz (cubic.kz. [92.38.30.210])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c32805bsm21356291f8f.41.2026.12.18.14.54.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 14:54:10 -0800 (PST)
-From: ALEXANDR USTINOV <alexandr.v.ustinov@gmail.com>
-To: Mehdi Djait <mehdi.djait@linux.intel.com>,
-	Michael Riesch <michael.riesch@collabora.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+        bh=/fDlBcslp8GbsbVIWH70ZSuBKkaWco+/lYE0YumLBes=;
+        b=aOBTZs/VUfDVItZh62i4jJA8Y9ZmpWeaZbwPU41sKha/JlZsYpjQ8SIfib41xPYu38
+         zk53uLEAssKfLeYrwUWppxsbJwKTKvIKfyR34H9zbxAMsMGNpxTJe85BjDzGamMOSm67
+         Rlqs746JHOyfIO6ueLyEUO0GA3XWeOTyHCFYSnFs675GLXeUDoeafq3f4IQRWwB07zgZ
+         N0XSZMKqzvoiuoaihlkDUgOzLZDkqgUo+rCFHA8rJnG+5QU1Bz7gbyYxTwFBl1aEd1VG
+         VEWCN8wScHUZI2Cpu+6BHXPeh1o4f07sIJOxmDZQDikZiP5+8AKF8zGHPxvh7i5PaLav
+         98Lw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797640496; x=1798245296;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/fDlBcslp8GbsbVIWH70ZSuBKkaWco+/lYE0YumLBes=;
+        b=oLG5fTYPaPYLxb0a+BsF6K52lv728RWVhUQoJ4dK8iNo4bcMe3Yy1/djE3svvs+pDN
+         7chTOg/uBgJpasddagouSUdlKXT+Q9C8rjmHb2SmQaZD3/D4KG/Ogyz88c7JD5Hd+AtU
+         L+SnnifqahdOqgoJb37IF1evmSfG4VK6UlqbmPfKP1gyEMq+R0XcAwXSZBhpQ4yIVT4Q
+         Pmfc+5Mm3kIL86ijaYGrBQqoeaoYZf8R7A2jLDle19RBULPPfVGWCGcTrR5rH+u1o6qd
+         YMLxE0ObFG2+AM6xvqwJRMrHRpS83yt9VZhobe0M9ALG1sc+sHr/MhuKPWZyk+bE783s
+         Hc2w==
+X-Forwarded-Encrypted: i=1; AL+hErGXFWWUDLIL1rW9V0SDVz9JT35+n+Vz1v19QYeOHoKvr5eMDravMpRVuYmuCDSh91YOXEFtLdjsh7Od0g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG4uESLGmTNC3q8Z5v1eRuATqCCMrNetL5r0q0SZBZ5ioZak1Uo
+	y8xnOYM/4XAfR3Hl6Mh96YXMcP3j5RyjLSAtcK+k1eFAWuYiZ1rrlZtA
+X-Gm-Gg: AZFdTZc6iFFkPKEJOmd4y/hj8SWjDUcXJCaaymSC8ySZpAfxmGQWn54sWy0n9bh9Y48
+	Dvpq2vXtoNEqusaMs4muYM2ooJjqP47u7Llk5XmRyaLPeqja8OITvLHpksERrjJa6EfiTXV7ctq
+	EiV0CceLpnDJM8aNBBwNqkFfAY1FylE6elV6vw6pRhK2csOj4IXtA+x1p6i9c7oQ4DZFuaRrLkR
+	wSjup9mIodS9v/YSWNtb7YKrupLBeOjfE4d4GRMoyxMJDFxqUYAYQiMYxRIEKNxT2EE4cB4Jqwi
+	0LA800aMPcYjZIzeu5Lrvdy6NhzFiWOlQsHqfeKYYp8z76kzsK/NoQlb59gK/0JGgbxPBU3FqfX
+	C0zUuqy4iaatVj4TSe0qQQDluYQkH5T29zmZy6ildNESBl5SAKIEJP8w3AEM5264a8MeHUxh/Go
+	zR5mc+4x7sKDlewwmwRLXwkFNLyVUtKqjtVFh3/wKWawKqavRcakTCVNJ+vYP7lDDF52hc+N6NH
+	E21iMJxlX3SniBHE4Cd56oauDzdYWrAa4RBZrCzsBPbuOFFoQxqmM0pYBipmSi3RcsdJB2EOSDZ
+	TMK8+kHN3qVnjtXEQ5dmsKcuOxqVYWt7fOeDqNlvxYJ5T3oS+f5AmgPvNWq71ATjrTCXlhZof2k
+	xlNLjLGSHT14ZYUUPTHJIGplm9qLInNcLxO5CMgL3aBNllCRsYJixPuJTKtT4dw5kD1JmyRDJkT
+	hHu9xM8VIJ5F2RUtm8vAaOsyxZSWqtNlLwV6Hs3gfGgmuD3w==
+X-Received: by 2002:a05:6000:220b:b0:4e9:a85b:f00e with SMTP id ffacd0b85a97d-4eee2b3b47bmr119039f8f.21.1797640496298;
+        Fri, 18 Dec 2026 16:34:56 -0800 (PST)
+Received: from localhost.localdomain (2a02-1810-ac22-8200-58c9-5e0d-cb04-ac57.ip6.access.telenet.be. [2a02:1810:ac22:8200:58c9:5e0d:cb04:ac57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eedaad6e5asm342814f8f.0.2026.12.18.16.34.55
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 18 Dec 2026 16:34:55 -0800 (PST)
+From: Kevin Vranken <kevinvranken@gmail.com>
+To: Daniel Golle <daniel@makrotopia.org>
+Cc: Detlev Casanova <detlev.casanova@collabora.com>,
+	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
 	Heiko Stuebner <heiko@sntech.de>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	David Heidelberg <david@ixit.cz>,
+	Christian Hewitt <christianshewitt@gmail.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Diederik de Haas <diederik@cknow-tech.com>,
+	Dang Huynh <dang.huynh@mainlining.org>,
+	Piotr Oniszczuk <piotr.oniszczuk@gmail.com>,
 	linux-media@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: rockchip: rkcif: set dummy buffer UV address for single-plane formats
-Date: Sat, 19 Dec 2026 03:52:37 +0500
-Message-ID: <20261218225356.592164-1-alexandr.v.ustinov@gmail.com>
+Subject: Re: [PATCH v6 0/5] media: rockchip: rkvdec: add support for the VDPU346 variant
+Date: Sat, 19 Dec 2026 01:34:35 +0100
+Message-ID: <20261219003435.42273-1-kevinvranken@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1795279680.git.daniel@makrotopia.org>
+References: <cover.1795279680.git.daniel@makrotopia.org>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -101,67 +122,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rkcif_stream_init_buffers() derives the addresses of the additional
-planes of the dummy buffer by looping over pix->num_planes. For
-single-plane formats (NV12, NV16, NV21, NV61: num_planes == 1, but
-cplanes == 2) the loop body never runs, so
-dummy.buffer.buff_addr[RKCIF_PLANE_UV] is not written.
-rkcif_stream_prepare_buffer() handles this case for regular buffers by
-deriving the extra planes from fmt->cplanes; the dummy buffer does not.
+Hi Daniel,
 
-struct rkcif_stream lives as long as the device, so the stale value is
-whatever an earlier session left there. After a session with a
-multi-planar format (e.g. NV12M) it is the UV address of that session's
-dummy buffer, which was freed in rkcif_stream_return_all_buffers().
-When a later single-plane session runs out of buffers and queues the
-dummy buffer, the hardware writes the chroma plane of the frame into
-that freed memory. Before any multi-planar session the value is 0 and
-chroma goes to DMA address 0.
+On Sat, 21 Nov 2026 16:55:40 +0000, Daniel Golle wrote:
+> Fluster on a NanoPi R5C (RK3568B2), GStreamer 1.28.7 v4l2sl decoders:
+>
+>   JCT-VC-HEVC_V1   142/147
+>   JVT-AVC_V1       129/135
+>   JVT-FR-EXT        65/69
 
-Seen on RK3188 (DVP, out-of-tree SoC support on top of this driver,
-mainline stream code unchanged): one NV12M session followed by an NV16
-1920x1080 capture with v4l2-ctl overwrote ~1.2 MiB of page cache with
-chroma data (a contiguous physical range inside CMA), resulting in
-segfaults of unrelated binaries and a crash of PID 1. Reproduced three
-times out of three; with this patch the same sequence is clean.
+I get the same scores on an RK3566. The board is a Miniloong Pocket 1
+handheld. The kernel is 7.1.2 with v6 applied, plus "media: rkvdec:
+Handle interrupts without a current context" v2 [1], and the vdec runs
+at the rates from patch 5. The decoders were GStreamer 1.28.10
+v4l2codecs, through fluster's V4L2SL pipelines, with the Hantro G1
+decoder unbound.
 
-Compute the plane count like rkcif_stream_prepare_buffer() does and
-clear the dummy addresses before deriving them.
+  JCT-VC-HEVC_V1   142/147
+  JVT-AVC_V1       129/135
+  JVT-FR-EXT        65/69
 
-Fixes: 501802e2ad51 ("media: rockchip: rkcif: add abstraction for dma blocks")
-Cc: stable@vger.kernel.org
-Signed-off-by: ALEXANDR USTINOV <alexandr.v.ustinov@gmail.com>
----
- drivers/media/platform/rockchip/rkcif/rkcif-stream.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+The failing vectors are the ones you list, in all three suites, and
+all the Main10 vectors pass. FREH10-1 and FREH10-2 also ran past the
+timeout here; with a longer one they pass, in about 150 s each. The
+kernel logged no decoder or IOMMU errors during these runs.
 
-diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-stream.c b/drivers/media/platform/rockchip/rkcif/rkcif-stream.c
---- a/drivers/media/platform/rockchip/rkcif/rkcif-stream.c
-+++ b/drivers/media/platform/rockchip/rkcif/rkcif-stream.c
-@@ -105,6 +105,17 @@
- static int rkcif_stream_init_buffers(struct rkcif_stream *stream)
- {
- 	struct v4l2_pix_format_mplane *pix = &stream->pix;
-+	const struct rkcif_output_fmt *fmt;
-+	unsigned int planes;
-+
-+	/*
-+	 * Single-plane formats still use separate Y and UV planes in hardware:
-+	 * derive the UV address as rkcif_stream_prepare_buffer() does.
-+	 */
-+	fmt = rkcif_stream_find_output_fmt(stream, true, pix->pixelformat);
-+	planes = pix->num_planes == 1 ? fmt->cplanes : pix->num_planes;
-+	memset(stream->dummy.buffer.buff_addr, 0,
-+	       sizeof(stream->dummy.buffer.buff_addr));
- 
- 	stream->dummy.size = pix->num_planes * pix->plane_fmt[0].sizeimage;
- 	stream->dummy.vaddr =
-@@ -114,7 +125,7 @@
- 	if (!stream->dummy.vaddr)
- 		return -ENOMEM;
- 
--	for (unsigned int i = 1; i < pix->num_planes; i++)
-+	for (unsigned int i = 1; i < planes; i++)
- 		stream->dummy.buffer.buff_addr[i] =
- 			stream->dummy.buffer.buff_addr[i - 1] +
- 			pix->plane_fmt[i - 1].bytesperline * pix->height;
+For comparison, v3 on the same unit gave 80/135 on JVT-AVC_V1 (through
+FFmpeg). Luma was bit-exact, and chroma was off by a few levels from the
+first inter frames onward. With v6 that is gone, which fits your read
+cache explanation.
+
+Two things from runs through FFmpeg (Kwiboo's v4l2-request-n8.1,
+b57fbbe5), in case they are useful:
+
+- On JVT-AVC_V1 FFmpeg matches GStreamer, 129/135, and the Hantro G1
+  gives the same through FFmpeg. In JVT-FR-EXT, freh12_b and
+  FRExt4_Panasonic_B fail on VDPU346 through FFmpeg. They pass through
+  GStreamer, and on the G1 through FFmpeg. Both are interlaced, so this
+  looks like FFmpeg's interlaced path on this decoder rather than the
+  driver.
+
+- HEVC through FFmpeg decodes wrongly, as your cover letter says. I
+  tried Detlev's WIP sps_st_rps patch, which leaves out LT RPS. The
+  decode errors went through the error path, and with [1] applied the
+  kernel logged this 33 times:
+
+  WARNING: drivers/iommu/iommu.c:2257 at iommu_detach_device+0x88/0xa0, CPU#0: irq/32-fdf80100/13914
+  Call trace:
+   iommu_detach_device+0x88/0xa0 (P)
+   vdpu381_irq_handler+0xec/0x100
+   rkvdec_irq_handler+0x30/0x40
+   irq_thread_fn+0x24/0xa0
+   irq_thread+0x17c/0x2a0
+   kthread+0x104/0x110
+   ret_from_fork+0x10/0x20
+
+  Each was followed by "rk_iommu fdf80800.iommu: FORCE_RESET command
+  timed out". The decoder recovered every time. On v3, without [1], a
+  decode error hung the unit: there was no oops, and the console showed
+  "Frame processing timed out!" every 136 ms until it stopped.
+
+Tested-by: Kevin Vranken <kevinvranken@gmail.com> # RK3566 (Miniloong Pocket 1)
+
+Thanks for picking the series up.
+
+[1] https://lore.kernel.org/r/20261026124808.642373-1-a.kazinsky@ideco.ru
