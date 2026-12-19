@@ -1,88 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.130
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797687730;
-	b=I/foQmpD7tFi1RoHiRiQ97NDTu/k2x3BZcde52E22zUr3hJ55qI+FTsPLF0EScbYxWr8
-	 YIGgtNA4zo5HQlEQCCF2Qfo0kJpnHwf6F+oBBxYnUrKfMl+82w7luJgt6Nja1TD5xpokX
-	 6kwvkT/5x+FMUL3ggvi58DNOoQr9tsah6N1W2kh8namiSYyfRa1gfVBzTTn55pui2D6rV
-	 nrGp2k+nyVyK3bb294z9XDMYPpwpabHWGu1qCDleoqAwa4QxbqPYk/gz04g4W7wNDQHcL
-	 wMZhiHwpnfQU3ZS548dLMgwIJe2Il7221RmHa9sblkOobpJWOYWsDTwkVmLgiSHkStQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797687730;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797688291;
+	b=xVh85li42J6J0/gcipFUcy0zkI8IKUOzgJ0gGxOF0I2IuThuFG/rbMT5OiM2JpkS2+1Z
+	 1/8y7ShISt9N/fY5wGEaHqdIqXArMshQ06bQ/r+Z+7ulwDkYDfWEJaM9WRZBz6MLCQoiH
+	 cGiJLJFTegBX908kOHViIGvyDwE1XFuohcYo4yvvqWIOKHLl/l8xxkCT0mHomNKoPvqbb
+	 BIOxK5POhGZ0hO65NCXjgW79lnEFfLp7Bx+aQ2vGzCdduXwF6tTUFLTH4i4+8ue003pNe
+	 +doBVdXTAXN/FtNdo3mU9RzhomdUbOSF146QXjtDDIy4/9zNYyGL+T3jsi5D5bNoLvg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797688291;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:To:
-	 Cc:Reply-To:Message-ID;
-	bh=6opxBR2+iNlliP1AenoFRlHsmnE/F3iwzPwRwzw1ajo=;
-	b=vBW5Lt9SwlUJprt+Uy7aAi2yJp2WbphPTZ3bPafTiz0jEAdiqLxUl5rU8q+uccW+ADk1
-	 bqLv/+bfLxdfKsLkrC8zZl7BSYb0FXViFPwTG7k3zc4zF29leHm5/eBfTUAR3S/f7qV+g
-	 RN/UH3R+xstSUfJUpRDIy8UP7eu7Xltxuzo7boiYJ+U1MXzk4whQsEJBz6staQ6mYjmRA
-	 /fmjADXauau1OV/mPx+AeeIiBAV0xbAB6PzskAvYXeMfbJfeMbW4vLUvdZ0fYr0/Mx29K
-	 6lUV3/SbVJo9dqWPSZOPFq4Q75GgyKiB49KgTx3ooI7Xnf1KBItiadZLloZXHuRvlCA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=1o98b/aG05HdDtpSJIaHrkoD58ZEmAK3c6H9+w1fBwk=;
+	b=hiZ8PCTIzSWP8zBgwPOBOomp7D3QeejHi8jaz6rM5j0v7GqMGU5K1SvZfBW7IGcU+YtH
+	 yJOBbc2cRFezIrt25dI1EInpTv7MhQ4/3u/TksXF4wgV7C/yzZIrlEzrhNy5sppoS1Hqu
+	 DU3Crw2gI7JKYo5JESlwODP1PnhZKGW5biVUiMdEj2LrUKA8bgn2zDqJDqFIPVjp7iOaA
+	 ltYs109hBj6rsIvn9FXih0wYusCP3WZ3d/rg+kjCCiG4SZfz3Mt1XrASTT5KOGokE8Pcf
+	 IlVSAaCyJHnHTPV+8F5VrPuDVqTgxifXp1Gf8lsxlAsCDJhXw/0dKSOze9KHbMKPHjA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g6BcTeIi;
-	arc=none smtp.remote-ip=74.125.227.130
-Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XawlO2qX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78186606A332
-	for <linux-media@vger.kernel.org>; Sat, 19 Dec 2026 13:42:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78186606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D64D606A32F
+	for <linux-media@vger.kernel.org>; Sat, 19 Dec 2026 13:51:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D64D606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g6BcTeIi
-Received: by mail-pj2-f2.google.com with SMTP id d9443c01a7336-2f547eb30e1so6826515ad.0
-        for <linux-media@vger.kernel.org>; Sat, 19 Dec 2026 05:42:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XawlO2qX
+Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-680a8ef2164so3059880d50.2
+        for <linux-media@vger.kernel.org>; Sat, 19 Dec 2026 05:51:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797688291; cv=none;
+        d=google.com; s=arc-20260327;
+        b=InmRNBFPdDkOcAsP2xUcUX+5+SXgpz0wzXBUFV4jZTxclPNIYub05snvy9ytIpjDXs
+         vgpYvQdLMYEppPBdxCbdW6cYKueFSzkPVoOyIsSVoqzctiEhpN6CiDFJY8PPd5/jUZTh
+         NOiZg1yqoQemgRJLNsA2MFNkP/ID2q/YR7U6u5CcCJtsB/esoESFFthcDFFd91gN7LKc
+         y89CLChxhNSp0iCuAVZuwH3Od6xs1lBFYjavjOzEX7yxYDiR5ucj1vPv+9zuaYeEUcNS
+         RYTFzX+X8v2RF8xSA6pGDiwhHrPb6WUQHwNCdxgsikdFT95jqcc2G6ckHArjqOr7N7w3
+         e+Sw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=1o98b/aG05HdDtpSJIaHrkoD58ZEmAK3c6H9+w1fBwk=;
+        fh=9wOzAyBa/P+neVMBMema9gpARvDRSRQO/N6sNpE6GTM=;
+        b=nJZLQOB6QU9Tc9QIn59zlUjJHy2CNUXo0JZV5ad6jU5Z++JQ+pJ5uOLOkihknEJHCI
+         pmlcI060TvMGVg4q87YOjsMUfavoZ1TpWL9OiBbi2bTYn4ix9ZIwdHcyy7UTKFHVBZmY
+         whNXMp6t00Sq+X9z4SRxs+9fo2lk2zroMw0bkYREvTKg/g5x5jx/CsaDX5NSP67yGhjh
+         xT8xDUt9StpGMRCVtp9QRH9tUglJ44szBi0d8JQzq6Fq4rYY6DZH/U9tbzmKvE970Vws
+         zyKj8/V+swz6CjYeyxN/KSt97ar0wMsA/CV1/eGaQ8+WfOofPW4dHvBo+0K+MiW0Ph//
+         1NJw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797687730; x=1798292530; darn=vger.kernel.org;
-        h=message-id:reply-to:cc:to:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6opxBR2+iNlliP1AenoFRlHsmnE/F3iwzPwRwzw1ajo=;
-        b=g6BcTeIioY4ivOUqJJTum3e9/dNbiwr8zF767X8YbKTQtXqPkBkxrfityXF28utTr1
-         XrLuGfrrwL8Cwis3gf4LeRJU+3zon667BuNH9D3FMBhpBKLkCJv3lLqwx697smfZTGrZ
-         AAEZW5ZZk29cIEQ23UsWvydsleUAtqMKoLpk/al7+P8nfzzQbFRPMKif85PmcyYGY+yr
-         J5FeIoo4dEcHky0ADB8P9xPFBr3kGczE/4yxnHCEmgS45tLigQxe0JuXbvZhOCbka673
-         ptnip/6kNTthLlJhJpQ88vHDfBMHVO4LAXJsonQI32GTe1FRO9o3G7kOuf5WyvDTHR6P
-         d3zA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797687730; x=1798292530;
-        h=message-id:reply-to:cc:to:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797688291; x=1798293091; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6opxBR2+iNlliP1AenoFRlHsmnE/F3iwzPwRwzw1ajo=;
-        b=02GBxoHIpd0tjHQ0b2NQx5LXEvPu0xAqlYexVGBR2Ubmj4KZw4D1+J861XictVNoYm
-         xTLzZgV4477TKOcteIzEDImjShBtirC9WAo1YPfiKdFmnEu4GIJfqhCzYOEeeTgxBAak
-         lxAc+nDs+y4vXOF3UAUmxo4PH0MpT2F64i10exznAT9DuwrQMmbrWFpJOsgSecX+t6WJ
-         c8cPFl7tiDnDOyw/3WYLi6h1ulglVvtewwIt2qlfFsNfstJwqVkeZ39KSgWrvTrYYkWT
-         itnXR4NYb/iYHPHBnCZ3lFqYdArMY+T+8Gs2GBVDawEH3y/p0FM18chac06oAM8bW8Uv
-         jexA==
-X-Gm-Message-State: AB4q+uH+bmu0BwWV7cJH4VRydUOSu7VzvRhgzS+FthimBC48HxGg0ifT
-	flnxXuZNi3QekNpqVaGGcyCJN9Lt8UA8Ev4gNACtHyTB5cLDDwOOt/gsqqUjiClv4iCK4kA8
-X-Gm-Gg: AZFdTZe0m+mnUSSrNwv5muhpEiCmkLHtsnRfZxBbbrtYy4ntGUHOjeFdhFRpp+YBQNR
-	keIxwRHB2VWQJj8Np6nTU6vh0Gu1Gvg9oeHm/vamdOO7/w3DYtzt0jOOoVLseEXwvw+P7wSrlrm
-	bZ1wjZCxX2dk7chpUa5cKnIVDVkdZJ5pjP0DhrcaTs110HgiLQdTjWxyn5i6WyzL6v3z90oLizk
-	tfpd1XSAttPEfWz1y389am6nWBeeHgJ6++OWkqMsnovO17rMR+WFrMBOdX5SS0QSxiD6cPd6i8o
-	GHa2unn2dBBv9Ula9aaMWExd2UaqEJRTYX/PEwYu4x0Win1eedXZLIiSyhjsTBP9KMo08i6y+6O
-	m1eDxdi/zcR8yxD6pGkYsxfGiyDcf0ls9xEKbHAwmHGqVbLF+9MaYfAspcbxpClN3x54eyalXeF
-	3o+MVq21dIRFjlQC0dv6GqRs+1Gmqp2w18XdqZ25ist+t0y82a53in1QquyhdpsgrB0v4QLoSut
-	CQFXksK/3E+xdMPG/Xd1SF+3OQ5srMjbP3jnvCfGgmprAaXmpOjQCelVpks6L0QtrnjI74P9P6G
-	6qB9LI1uTP+dUT3WWjaFBxSxGGHmAHHL
-X-Received: by 2002:a17:903:22ca:b0:2ed:4c7a:31e4 with SMTP id d9443c01a7336-2f58cb3219fmr16079965ad.1.1797687729777;
-        Sat, 19 Dec 2026 05:42:09 -0800 (PST)
-Received: from [10.31.1.2] ([2408:824e:4509:a8f0::34e])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50f4acsm12069975ad.44.2026.12.19.05.42.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 05:42:09 -0800 (PST)
-From: Alex Ray <rayalexs@gmail.com>
-Date: Sat, 19 Dec 2026 21:39:28 +0800
-Subject: [PATCH] media: iris: fix runtime-PM deadlock and unbalanced PM
- references
-To: mchehab@kernel.org, vikash.garodia@oss.qualcomm.com, dikshita.agarwal@oss.qualcomm.com, abhinav.kumar@linux.dev, bod@kernel.org
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org
-Reply-To: Alex Ray <knightac@live.com>
-Message-ID: <3e55fbec-e620-419b-9c92-5589a680b98a@gmail.com>
+        bh=1o98b/aG05HdDtpSJIaHrkoD58ZEmAK3c6H9+w1fBwk=;
+        b=XawlO2qXq5VOtU95SUbMVLOkLUHn6AvVEEv21HoGWy3eB0h9pj2frBR+5QkvQnMsVk
+         /AS8DQLHVzSFXpxEV9ae2s628pgak5b70JhEDHtgD4zMWykIqT7Or5Du4XDpjvGjjsFe
+         9+M/PnKAju1DTsmTMlTDAfQaS/Hq4L84DgwrzbXdNOngp7e/SRmAdaIf0X2ct7jg/L51
+         lsQj6oZjk9s7UFS4SiDIFvHH3I5CEsmNnV7hQlj8Dvo4u4io5WZru1G//WTKQT5IXHfv
+         kfeFwNxHULutjs4IVpx2wyTDGhDhQVYgoFvlpEexokgYp89HFjb3M8TTKiAUzazHORkN
+         pFRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797688291; x=1798293091;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=1o98b/aG05HdDtpSJIaHrkoD58ZEmAK3c6H9+w1fBwk=;
+        b=u6rH+VOAKtbcmWFK/PEMyKoEhx6+v+sFj8ODth/b0/+uQaR0NOcKwjwfoMsShZQZ7A
+         g8CKSd5yKng7FZ6j4eD0SI/S/rWkKH6nMxHC4n/d3asV30VZHYO1R0+7hDZG6viwOAe2
+         /kHKmXMUWShFeXN/IM+kpr1cxG7IFOz0vUXb1QXv9VxqBkINS/5ZykXI/ciojGG2n9v3
+         UsxxUis8+QSdyXjopY0NRjbL1BHwkOJmAfHKQcdUsN76hCBSBrtezIuZ5KqN8GSBmQBX
+         heZMs3FsdFqIy1HUuzWsTFvVwlLG6d/oPEsFxNTxVD48V4FbWercWvWMyPSGRdedz3/X
+         MlJQ==
+X-Forwarded-Encrypted: i=1; AL+hErF9AqBIIA8hh0cawpQKVBUUtFITcs4JSEsEWOwt/gXf66jgdoVlIN5Kg5AXowKo7MHm5V4vUJnht6Uaxg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEMHoGja4p+Ks8lt3kSf0MBgHeRyCV6EJ+S4VwQKddErhGrAHbF
+	iBaoeIYllWkCw7IH7UxeUARuVN/BizJH1H9piL2l1d5RdwnUx0UMtnInQGVt8Q5ks95SKPdkL+h
+	/BCWG5uxyecZciBP7EUPIEysgztOzJJU=
+X-Gm-Gg: AZFdTZfSIF7fnzVu544m8MRiCZYu1q1ox3X8KOoVB0ydsBzCXBAYoo51OcX3x66BjC7
+	czf/G5PVwD3GBOFuaX25c0NlzfBavSs1L4gjd2k0jJplnlPAACMzsbcPiTVL5lkQdHECedWviNc
+	VufQX6uKmPnpqHM5VvOM9s8XkHcSV6Nlfzmz6klgjHh6QO3Tn6MOv4QYmRjpEAmn2p3R2KUbnmF
+	KY1PgcZ4eidkFUMgBZJRVnNkQcXpNeRuCpUW2ma4kodiPvxxn/HsQklP6D1Xs2MSJmqus5pRyRP
+	36Zlx7sC3vQ+R9ydbK44bC4ebghVEQz3q0ecAX+rCCHcVDYlTm8mkFdk7yNDK501NmCF+QLpVMA
+	kHYQuI6lkMQyxJgYkJlsu7AnfHyqD+lMnFCqMOejZYszB7VJZ4l6RijjZerc2
+X-Received: by 2002:a05:690e:b8e:b0:67c:cab:bd76 with SMTP id
+ 956f58d0204a3-681da8faa27mr578696d50.72.1797688290328; Sat, 19 Dec 2026
+ 05:51:30 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -91,103 +102,47 @@ List-Subscribe: <mailto:linux-media+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e83@gmail.com>
+In-Reply-To: <20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e83@gmail.com>
+From: Gyeyoung Baek <gye976@gmail.com>
+Date: Sat, 19 Dec 2026 22:51:19 +0900
+X-Gm-Features: Aa3M54piMkOV2HzCUOwsNBC-ifYuXnpXIVbFMaUjTsgzjyL5u4XHpB2paSq4OwY
+Message-ID: <CAKbEznu0o=ffG_0x=_zaf4LJpwHkSqoEzgJDcsU93fmTG2-yZQ@mail.gmail.com>
+Subject: Re: [PATCH 0/7] drm/imagination: Fix and consolidate the VM bind paths
+To: Alessio Belle <alessio.belle@imgtec.com>, 
+	Luigi Santivetti <luigi.santivetti@imgtec.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Matt Coster <opensource@mtcoster.net>, Sarah Walker <sarah.walker@imgtec.com>, 
+	Donald Robson <donald.robson@imgtec.com>, Sumit Semwal <sumits@kernel.org>, 
+	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+	Philipp Stanner <phasta@kernel.org>, Brendan King <Brendan.King@imgtec.com>
+Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+	linaro-mm-sig@lists.linaro.org, Sashiko <sashiko-bot@kernel.org>, 
+	Jiwoo Kim <arpe1618@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 
-iris_vb2_buf_queue() and the HFI command path can call
-pm_runtime_resume_and_get() while holding inst->lock or core->lock.
-The runtime-suspend path in turn waits for the HFI IRQ thread, which
-needs inst->lock to dispatch responses. When system suspend races with
-an active decode session, resume waits for suspend to finish and
-suspend waits for the lock held by the resuming thread, producing
-hung task warnings and a wedged video device.
+Hi all,
 
-Resume the device before taking inst->lock in the vb2 buffer queue
-path and drop the runtime-PM reference after releasing the lock.
+This series stands on its own: it does not depend on the asynchronous
+VM_BIND series that will follow, and can be reviewed and merged
+independently.
 
-In iris_hfi_queue_cmd_write(), a failed pm_runtime_resume_and_get()
-jumps to the exit path which calls pm_runtime_put_sync(), dropping a
-reference that was never acquired. Return the error directly instead.
-Use pm_runtime_put_autosuspend() on the write error path so a failed
-command does not force a synchronous power-down.
+- The four map/unmap paths each order allocation, application and
+  release in their own way, and the bugs this series fixes (three UAFs,
+  the pvr_vm_unmap_all() hang, and others) all come from those
+  differences.
+- Patches 1-6 fix these bugs, and patch 7 routes every path through a
+  single create -> apply -> fini sequence, so that the same kind of bug
+  cannot come back.
 
-Tested on a Lenovo TB710FU (SM8650): repeated suspend/resume cycles
-with active VAAPI decode no longer produce hung tasks.
+The issues Sashiko reported all need only local changes and should not
+affect the structure. So rather than sending v2 right away, I would
+like to hear your thoughts first. Any feedback on the structure or the
+direction is very welcome.
 
-Fixes: bb8a95aa038e ("media: iris: implement power management")
-Cc: stable@vger.kernel.org
-Signed-off-by: Alex Ray <rayalexs@gmail.com>
----
-
-Note: this patch was developed with the assistance of an AI coding
-agent (root-cause analysis and patch preparation) under my direction.
-I reviewed the code, cross-built it and verified the fix on my own
-Lenovo TB710FU (SM8650) hardware as described above.
- drivers/media/platform/qcom/iris/iris_hfi_queue.c |  8 ++------
- drivers/media/platform/qcom/iris/iris_vb2.c       | 10 ++++++++++
- 2 files changed, 12 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/media/platform/qcom/iris/iris_hfi_queue.c b/drivers/media/platform/qcom/iris/iris_hfi_queue.c
-index bf6db23b5..e6f3eab21 100644
---- a/drivers/media/platform/qcom/iris/iris_hfi_queue.c
-+++ b/drivers/media/platform/qcom/iris/iris_hfi_queue.c
-@@ -132,7 +132,7 @@ int iris_hfi_queue_cmd_write(struct iris_core *core, void *pkt, u32 pkt_size)
- 
- 	ret = pm_runtime_resume_and_get(core->dev);
- 	if (ret < 0)
--		goto exit;
-+		return ret;
- 
- 	mutex_lock(&core->lock);
- 	ret = iris_hfi_queue_cmd_write_locked(core, pkt, pkt_size);
-@@ -142,12 +142,8 @@ int iris_hfi_queue_cmd_write(struct iris_core *core, void *pkt, u32 pkt_size)
- 	}
- 	mutex_unlock(&core->lock);
- 
--	pm_runtime_put_autosuspend(core->dev);
--
--	return 0;
--
- exit:
--	pm_runtime_put_sync(core->dev);
-+	pm_runtime_put_autosuspend(core->dev);
- 
- 	return ret;
- }
-diff --git a/drivers/media/platform/qcom/iris/iris_vb2.c b/drivers/media/platform/qcom/iris/iris_vb2.c
-index 8faf709c2..dcd4a361b 100644
---- a/drivers/media/platform/qcom/iris/iris_vb2.c
-+++ b/drivers/media/platform/qcom/iris/iris_vb2.c
-@@ -6,6 +6,7 @@
- #include <media/videobuf2-dma-contig.h>
- #include <media/v4l2-event.h>
- #include <media/v4l2-mem2mem.h>
-+#include <linux/pm_runtime.h>
- 
- #include "iris_common.h"
- #include "iris_instance.h"
-@@ -295,9 +296,17 @@ void iris_vb2_buf_queue(struct vb2_buffer *vb2)
- 	struct v4l2_m2m_ctx *m2m_ctx;
- 	struct iris_inst *inst;
- 	int ret = 0;
-+	int pm_ret;
- 
- 	inst = vb2_get_drv_priv(vb2->vb2_queue);
- 
-+	/* Runtime suspend waits for the IRQ thread, which may need inst->lock. */
-+	pm_ret = pm_runtime_resume_and_get(inst->core->dev);
-+	if (pm_ret < 0) {
-+		v4l2_m2m_buf_done(vbuf, VB2_BUF_STATE_ERROR);
-+		return;
-+	}
-+
- 	mutex_lock(&inst->lock);
- 	if (inst->state == IRIS_INST_ERROR) {
- 		ret = -EBUSY;
-@@ -346,4 +355,5 @@ void iris_vb2_buf_queue(struct vb2_buffer *vb2)
- 		v4l2_m2m_buf_done(vbuf, VB2_BUF_STATE_ERROR);
- 	}
- 	mutex_unlock(&inst->lock);
-+	pm_runtime_put_autosuspend(inst->core->dev);
- }
 -- 
-2.56.1
-
+Thanks,
+Gyeyoung
