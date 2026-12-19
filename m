@@ -1,68 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797672894;
-	b=yQ6yzT3DcDeCnkA0nih4+gj0nw3vRQ8tSllKtzqa9HvrXZT8TBiraWusXbNvRskCggF7
-	 pKTbl9nqDeWEmCTO0l0byW5jxSs9X7ThnOTjINIc+qRSbGNsFXgKyT3CPvAEeeGfKJ8pP
-	 +dEDKGAtjwK4kgjBdh1OZZ8Sc5baIOtg4Meuky9zoemlbxTFrT4M+FRdwK2HAFNx6hLEs
-	 YDwu4ngZPWrEpuv2CWCwJkbw/qrHG5y30USmElFFFzqKfWmJojKoUom/aoYNNK1lRnPi+
-	 aM610gTtPAVq/atKqs6PuCV1ZBCVVqC2lu8WvHcjTA3spgJTv5X10QjjT/xImOF9i0w==
+	t=1797672897;
+	b=Q5AcfYklg0nbGRXVrfhofah/oGU9+kAD6NiXd4fO+U7GF1mVG2MOAwbLd0LL7oPTEJU0
+	 gs0Xkm1WyP/NCfAJgkUNjs1t5c0bOiotF1nBz5xinmIe+9uVYz9/rV8uTJl5NfKhQ3ZU1
+	 5tERMg+KpelH4cEzfutMmGWLpMBAnCXSPbuPxRBP3N2SUcdI3ZChMbbajWN5xXkB3PRs4
+	 WkM4qg8+h3jh10dbemgXTcqlAX9dvaxtTBOCE4LWCL3eA1HDnr8dgQeGnj0YzWNJoRyA6
+	 FxXXWY95kt00TLBveov/KCt2gZx3tdN2rpNQtrjX3GJdg4BYf24RZpRfSbVCsndLITg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797672894;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797672897;
 	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
 	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type:X-MTK;
-	bh=O8ZxyJ7tE6bGEu4CG74/CX6ZT2rMDIPfUkXdmTQXiDI=;
-	b=Z3e9ZCFtCyyup1kocd5af3k4tKw6nvcSAheUjz+N+MNJ/8Kl5MevcVBMJh7x5F56iL2o
-	 SXCNz8ygHA8CQRzLvfBvsh10VSw7mt3ACR/JkjsDPKoRMe7OmA9bnkcJMLeD/SJpCfZNt
-	 kU9gs5xoFT3U2/jdhjgNF6S+SH+aaqyvjgY8aIHpQOFdUMWVWPWTwZQjer79CZoGpk3xT
-	 M1HzApeK5bodTK88R8MdnrrMFh0gKCva8IqCL9YgrX/1qFCQ3CR9Ox0T9h8iAOS7w+nwJ
-	 mK3wxJ7EQ23mwCSfjZfc0T5u+fRyfwDIyRwiFU45wJ2jDihzc55v9jukROpt/+lapvQ==
+	bh=yALse5Ta+ZO14yLOOxT98KAyDRVHjDY+yfJZihWxHBQ=;
+	b=PTyGDKACJrrGJ2Y45m5dT76isj4WrsMQlbFmCRDyENJTTW7tfqHXHCIhsbUJzJw3qb/Y
+	 V8x3ls7T1FgImtjCvziU+15QpdjjNcWu7OGTqYm++bTOVs3sbdAtBcyBp3SBfZBTig3m3
+	 KhMvlGFrQBckOAlmzXSThKswanSA5H/9JfJBty6Gim1HrA3GGiJ7mPtxtEHTGLo9XLBlj
+	 Pn6b6S757ac+NlTY6NkXDC9CvETqirWRc93aH4bVWKcRh4lsMtA2QawNnOXC11SLPxnLM
+	 Wz6uQiYaOrgz4sbAlzeVsAN0Ak7Anynp8tduDKtJSYzASJ8WvJFKKWxSsiwve71gr+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mediatek.com;
 	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=IR9hGu0f;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=YnDKKMDE;
 	arc=none smtp.remote-ip=210.61.82.184
 Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E1F60A3831;
-	Sat, 19 Dec 2026 09:34:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40E1F60A3831
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67FC660A6F52;
+	Sat, 19 Dec 2026 09:34:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67FC660A6F52
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=IR9hGu0f
-X-UUID: 6fc4ce74fb8f11f1a7aecdb2598be72c-20261219
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=YnDKKMDE
+X-UUID: 70c367eafb8f11f1a7aecdb2598be72c-20261219
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=O8ZxyJ7tE6bGEu4CG74/CX6ZT2rMDIPfUkXdmTQXiDI=;
-	b=IR9hGu0faAMbdlf3nWNrtXF92DzVtiUVDoJSYNZxTsRu6CPygBTN2Lhnov2uHcNsEJBqDkSm1zKtbaFjphoBMPAW3GQqWuZcxbwOKSIItPJPeZ1PyyXEhgwSw+WZdMg531OzM/ourbhQLNZZh9hRfVKG/pbSo9Ap6sYJJEW3HP8=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=yALse5Ta+ZO14yLOOxT98KAyDRVHjDY+yfJZihWxHBQ=;
+	b=YnDKKMDEeiKy1xhRCXvQalt4MlCktQjLHRTeiNp55L2H7kuLDOmjWB/UzF2uGfzGoFOlrWb1rSoJ9C4dVSYTQ2KiMq1SV9gWW0BWo94fZLQkFtO4/cMtOYhcYygMG/3rB5olD2+Kf9Tz2rQbOYSuVNeffzOfaRcZKLlA/O2bWLI=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:17dd7385-1854-4e14-b27b-2aaaf76df962,IP:0,U
-	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:-5
-X-CID-META: VersionHash:d36851b,CLOUDID:1b62a354-9102-4070-9a67-1b2d072c6e82,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
-	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
-	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-O-INFO: VERSION:1.3.22,REQID:ce0f7af2-958a-4ffb-b5e4-c084fa5d7f97,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:7a852322-bdbe-4947-90a2-b6d10ffcbddc,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|136|160|836|865|888|898,TC:-5,Conten
+	t:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:ni
+	l,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:
+	0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 6fc4ce74fb8f11f1a7aecdb2598be72c-20261219
-Received: from mtkmbs11n1.mediatek.inc [(172.21.101.185)] by mailgw02.mediatek.com
+X-UUID: 70c367eafb8f11f1a7aecdb2598be72c-20261219
+Received: from mtkmbs09n2.mediatek.inc [(172.21.101.94)] by mailgw02.mediatek.com
 	(envelope-from <kyrie.wu@mediatek.com>)
 	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1045865966; Sat, 19 Dec 2026 17:34:49 +0800
+	with ESMTP id 383328655; Sat, 19 Dec 2026 17:34:51 +0800
 Received: from mtkmbs13n2.mediatek.inc (172.21.101.108) by
- mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
+ mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 19 Dec 2026 17:34:48 +0800
+ 15.2.2562.56; Sat, 19 Dec 2026 17:34:50 +0800
 Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
  mtkmbs13n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sat, 19 Dec 2026 17:34:47 +0800
+ 15.2.2562.56 via Frontend Transport; Sat, 19 Dec 2026 17:34:48 +0800
 From: Kyrie Wu <kyrie.wu@mediatek.com>
 To: Tiffany Lin <tiffany.lin@mediatek.com>, Andrew-CT Chen
 	<andrew-ct.chen@mediatek.com>, Yunfei Dong <yunfei.dong@mediatek.com>, Mauro
@@ -83,9 +84,9 @@ To: Tiffany Lin <tiffany.lin@mediatek.com>, Andrew-CT Chen
 	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<linux-mediatek@lists.infradead.org>
 CC: Sakari Ailus <sakari.ailus@linux.intel.com>
-Subject: [PATCH v11 13/14] media: mediatek: decoder: fill av1 buffer size with picinfo
-Date: Sat, 19 Dec 2026 17:34:22 +0800
-Message-ID: <20261219093423.2468448-14-kyrie.wu@mediatek.com>
+Subject: [PATCH v11 14/14] media: mediatek: decoder: support av1 extend vsi
+Date: Sat, 19 Dec 2026 17:34:23 +0800
+Message-ID: <20261219093423.2468448-15-kyrie.wu@mediatek.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261219093423.2468448-1-kyrie.wu@mediatek.com>
 References: <20261219093423.2468448-1-kyrie.wu@mediatek.com>
@@ -102,53 +103,208 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 
-The buffer size of y and c plane has been calculated in vcp/scp,
-can fill each frame buffer size with picinfo directly.
+The driver can't access tile buffer address for extend architecture,
+set tile group information in vcp and share it with kernel.
 
 Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
-Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
 ---
- .../vcodec/decoder/vdec/vdec_av1_req_lat_if.c     | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ .../vcodec/decoder/vdec/vdec_av1_req_lat_if.c | 71 ++++++++++++++++---
+ 1 file changed, 60 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av1_req_lat_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av1_req_lat_if.c
-index b99079a66..de3dc002c 100644
+index de3dc002c..b4d231f63 100644
 --- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av1_req_lat_if.c
 +++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av1_req_lat_if.c
-@@ -1812,18 +1812,19 @@ static int vdec_av1_slice_setup_core_buffer(struct vdec_av1_slice_instance *inst
+@@ -25,6 +25,9 @@
+ 
+ #define AV1_INVALID_IDX			-1
+ 
++#define AV1_NON_EXT_VSI_SIZE		0xD50
++#define AV1_TILE_SIZE			64
++
+ #define AV1_DIV_ROUND_UP_POW2(value, n)			\
+ ({							\
+ 	typeof(n) _n  = n;				\
+@@ -641,6 +644,8 @@ struct vdec_av1_slice_fb {
+  * @frame:		current frame info
+  * @state:		status after decode done
+  * @cur_lst_tile_id:	tile id for large scale
++ * @tile_group:	tile group info
++ * @reserved:		reserved
+  */
+ struct vdec_av1_slice_vsi {
+ 	/* lat */
+@@ -665,6 +670,8 @@ struct vdec_av1_slice_vsi {
+ 	struct vdec_av1_slice_frame frame;
+ 	struct vdec_av1_slice_state state;
+ 	u32 cur_lst_tile_id;
++	struct vdec_av1_slice_tile_group tile_group;
++	unsigned int reserved[4];
+ };
+ 
+ /**
+@@ -702,6 +709,7 @@ struct vdec_av1_slice_pfc {
+  * @init_vsi:           vsi used for initialized AV1 instance
+  * @vsi:                vsi used for decoding/flush ...
+  * @core_vsi:           vsi used for Core stage
++ * @vsi_size:           validated remote vsi size
+  * @seq:                global picture sequence
+  */
+ struct vdec_av1_slice_instance {
+@@ -734,6 +742,7 @@ struct vdec_av1_slice_instance {
+ 		struct vdec_av1_slice_vsi *vsi;
+ 	};
+ 	struct vdec_av1_slice_vsi *core_vsi;
++	u32 vsi_size;
+ 	int seq;
+ };
+ 
+@@ -1073,9 +1082,10 @@ static inline void vdec_av1_slice_vsi_from_remote(struct vdec_av1_slice_vsi *vsi
+ }
+ 
+ static inline void vdec_av1_slice_vsi_to_remote(struct vdec_av1_slice_vsi *vsi,
+-						struct vdec_av1_slice_vsi *remote_vsi)
++						struct vdec_av1_slice_vsi *remote_vsi,
++						u32 vsi_size)
  {
- 	struct vb2_buffer *vb;
- 	struct vb2_queue *vq;
--	int w, h, plane, size;
-+	int plane;
+-	memcpy(remote_vsi, vsi, sizeof(*vsi));
++	memcpy(remote_vsi, vsi, vsi_size);
+ }
+ 
+ static int vdec_av1_slice_setup_lat_from_src_buf(struct vdec_av1_slice_instance *instance,
+@@ -1403,17 +1413,29 @@ static void vdec_av1_slice_setup_uh(struct vdec_av1_slice_instance *instance,
+ 	vdec_av1_slice_setup_tile(frame, &ctrl_fh->tile_info);
+ }
+ 
++static
++struct vdec_av1_slice_tile_group *vdec_av1_get_tile_group(struct vdec_av1_slice_instance *instance,
++							  struct vdec_av1_slice_vsi *vsi)
++{
++	if (IS_VDEC_SUPPORT_EXT(instance->ctx->dev->dec_capability))
++		return &vsi->tile_group;
++	else
++		return &instance->tile_group;
++}
++
+ static int vdec_av1_slice_setup_tile_group(struct vdec_av1_slice_instance *instance,
+ 					   struct vdec_av1_slice_vsi *vsi)
+ {
+ 	struct v4l2_ctrl_av1_tile_group_entry *ctrl_tge;
+-	struct vdec_av1_slice_tile_group *tile_group = &instance->tile_group;
++	struct vdec_av1_slice_tile_group *tile_group;
+ 	struct vdec_av1_slice_uncompressed_header *uh = &vsi->frame.uh;
+ 	struct vdec_av1_slice_tile *tile = &uh->tile;
+ 	struct v4l2_ctrl *ctrl;
+ 	u32 tge_size;
  	int i;
  
- 	plane = instance->ctx->q_data[MTK_Q_DATA_DST].fmt->num_planes;
--	w = vsi->frame.uh.upscaled_width;
--	h = vsi->frame.uh.frame_height;
--	size = ALIGN(w, VCODEC_DEC_ALIGNED_64) * ALIGN(h, VCODEC_DEC_ALIGNED_64);
- 
- 	/* frame buffer */
- 	vsi->fb.y.dma_addr = fb->base_y.dma_addr;
++	tile_group = vdec_av1_get_tile_group(instance, vsi);
 +
-+	vsi->fb.y.size = instance->ctx->picinfo.fb_sz[0];
-+	vsi->fb.c.size = instance->ctx->picinfo.fb_sz[1];
+ 	ctrl = v4l2_ctrl_find(&instance->ctx->ctrl_hdl, V4L2_CID_STATELESS_AV1_TILE_GROUP_ENTRY);
+ 	if (!ctrl)
+ 		return -EINVAL;
+@@ -1608,6 +1630,15 @@ static int vdec_av1_slice_setup_pfc(struct vdec_av1_slice_instance *instance,
+ 	return ret;
+ }
+ 
++static u32 vdec_av1_get_tiles_num(struct vdec_av1_slice_instance *instance,
++				  struct vdec_av1_slice_vsi *vsi)
++{
++	if (IS_VDEC_SUPPORT_EXT(instance->ctx->dev->dec_capability))
++		return vsi->tile_group.num_tiles;
++	else
++		return instance->tile_group.num_tiles;
++}
 +
- 	if (plane == 1)
--		vsi->fb.c.dma_addr = fb->base_y.dma_addr + size;
-+		vsi->fb.c.dma_addr = fb->base_y.dma_addr + vsi->fb.y.size;
- 	else
- 		vsi->fb.c.dma_addr = fb->base_c.dma_addr;
+ static void vdec_av1_slice_setup_lat_buffer(struct vdec_av1_slice_instance *instance,
+ 					    struct vdec_av1_slice_vsi *vsi,
+ 					    struct mtk_vcodec_mem *bs,
+@@ -1648,12 +1679,18 @@ static void vdec_av1_slice_setup_lat_buffer(struct vdec_av1_slice_instance *inst
  
-@@ -1846,8 +1847,10 @@ static int vdec_av1_slice_setup_core_buffer(struct vdec_av1_slice_instance *inst
- 		}
+ 	vsi->tile.buf = instance->tile.dma_addr;
+ 	vsi->tile.size = instance->tile.size;
+-	memcpy(lat_buf->tile_addr.va, instance->tile.va, 64 * instance->tile_group.num_tiles);
  
- 		vref->y.dma_addr = vb2_dma_contig_plane_dma_addr(vb, 0);
-+		vref->y.size = vsi->fb.y.size;
-+		vref->c.size = vsi->fb.c.size;
- 		if (plane == 1)
--			vref->c.dma_addr = vref->y.dma_addr + size;
-+			vref->c.dma_addr = vref->y.dma_addr + vsi->fb.y.size;
- 		else
- 			vref->c.dma_addr = vb2_dma_contig_plane_dma_addr(vb, 1);
+ 	vsi->cdf_table.buf = instance->cdf_table.dma_addr;
+ 	vsi->cdf_table.size = instance->cdf_table.size;
+ 	vsi->iq_table.buf = instance->iq_table.dma_addr;
+ 	vsi->iq_table.size = instance->iq_table.size;
++
++	/* lat_buf is used to share hardware decoder syntax between lat and core,
++	 * there isn't only one. But there is only one tile.va for each instance.
++	 * Need to copy tile information to lat_buf every time.
++	 */
++	memcpy(lat_buf->tile_addr.va, instance->tile.va,
++	       AV1_TILE_SIZE * vdec_av1_get_tiles_num(instance, vsi));
+ }
+ 
+ static void vdec_av1_slice_setup_seg_buffer(struct vdec_av1_slice_instance *instance,
+@@ -1676,7 +1713,7 @@ static void vdec_av1_slice_setup_tile_buffer(struct vdec_av1_slice_instance *ins
+ 					     struct vdec_av1_slice_vsi *vsi,
+ 					     struct mtk_vcodec_mem *bs)
+ {
+-	struct vdec_av1_slice_tile_group *tile_group = &instance->tile_group;
++	struct vdec_av1_slice_tile_group *tile_group;
+ 	struct vdec_av1_slice_uncompressed_header *uh = &vsi->frame.uh;
+ 	struct vdec_av1_slice_tile *tile = &uh->tile;
+ 	u32 tile_num, tile_row, tile_col;
+@@ -1687,6 +1724,8 @@ static void vdec_av1_slice_setup_tile_buffer(struct vdec_av1_slice_instance *ins
+ 	u32 *tile_info_buf = instance->tile.va;
+ 	u64 pa = (u64)bs->dma_addr;
+ 
++	tile_group = vdec_av1_get_tile_group(instance, vsi);
++
+ 	if (uh->disable_cdf_update == 0)
+ 		allow_update_cdf = 1;
+ 
+@@ -1909,7 +1948,7 @@ static int vdec_av1_slice_init(struct mtk_vcodec_dec_ctx *ctx)
+ 	struct vdec_av1_slice_instance *instance;
+ 	struct vdec_av1_slice_init_vsi *vsi;
+ 	enum mtk_vcodec_fw_type fw_type = mtk_vcodec_fw_get_type(ctx->dev->fw_handler);
+-	int ret;
++	int ret, vsi_size = AV1_NON_EXT_VSI_SIZE;
+ 
+ 	instance = kzalloc_obj(*instance);
+ 	if (!instance)
+@@ -1943,10 +1982,20 @@ static int vdec_av1_slice_init(struct mtk_vcodec_dec_ctx *ctx)
+ 		goto error_vsi;
  	}
+ 
+-	if (vsi->vsi_size != sizeof(struct vdec_av1_slice_vsi))
+-		mtk_vdec_err(ctx, "remote vsi size 0x%x mismatch! expected: 0x%zx\n",
+-			     vsi->vsi_size, sizeof(struct vdec_av1_slice_vsi));
++	if (IS_VDEC_SUPPORT_EXT(ctx->dev->dec_capability)) {
++		vsi_size = sizeof(struct vdec_av1_slice_vsi);
++		vsi->iq_table_size = AV1_IQ_TABLE_SIZE;
++		vsi->cdf_table_size = AV1_CDF_SIZE;
++	}
++
++	if (vsi->vsi_size != vsi_size) {
++		mtk_vdec_err(ctx, "remote vsi size 0x%x mismatch! expected: 0x%x\n",
++			     vsi->vsi_size, vsi_size);
++		ret = -EINVAL;
++		goto error_vsi;
++	}
+ 
++	instance->vsi_size = vsi_size;
+ 	instance->irq_enabled = 1;
+ 	instance->inneracing_mode = IS_VDEC_INNER_RACING(instance->ctx->dev->dec_capability);
+ 
+@@ -2105,7 +2154,7 @@ static int vdec_av1_slice_lat_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
+ 		goto err_free_fb_out;
+ 	}
+ 
+-	vdec_av1_slice_vsi_to_remote(vsi, instance->vsi);
++	vdec_av1_slice_vsi_to_remote(vsi, instance->vsi, instance->vsi_size);
+ 	ret = vpu_dec_start(&instance->vpu, NULL, 0);
+ 	if (ret) {
+ 		mtk_vdec_err(ctx, "failed to dec AV1 ret %d\n", ret);
+@@ -2196,7 +2245,7 @@ static int vdec_av1_slice_core_decode(struct vdec_lat_buf *lat_buf)
+ 		mtk_vdec_err(ctx, "vdec_av1_slice_setup_core\n");
+ 		goto err;
+ 	}
+-	vdec_av1_slice_vsi_to_remote(&pfc->vsi, instance->core_vsi);
++	vdec_av1_slice_vsi_to_remote(&pfc->vsi, instance->core_vsi, instance->vsi_size);
+ 	ret = vpu_dec_core(&instance->vpu);
+ 	if (ret) {
+ 		mtk_vdec_err(ctx, "vpu_dec_core\n");
