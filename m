@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797648229;
-	b=b8UBaDH0+DEzc+XTrZcMYUbFKsXbFdw7Tuah8IixHREy55ANDmVY90oFRjTbHyXT+TH4
-	 zlH/qrv0rGUUk67YEQb5u0YU26xpFEw39IA8IuXwqhiS7fmZczUcq0IMDydjVwfC4q9Pa
-	 B2fZp+TRRfYiJjL5FNoCtYtssgbZUHjOrdfAvfsM1tQTIJ1/iXLf6riH0FYdLR4qxRnHR
-	 qJimBy25Dap6cQQSM5WkX9CSBZkd18yi7MDLyO4Nm+8qtq6qmUdOBRI4ilcGBQBnNFWFb
-	 Ky3O47h99TZbdBCdEde4Hkz3MQPQduI8siNFI+x7VpCkOAbIfjGBF+aHC04Y7pFNpuQ==
+	t=1797648235;
+	b=d3RUHEzal0sfZXHmBx/KtTqP0K117kgLhw3yxxVM/7JQYn70YwFoWi8azTAwxRcBoAx9
+	 J1FmQYEHfzfjWyoHB9pGaB/738tkQEIE4w6/3J8K9tviu0WJY1QUfxqY8jmJwPeqOAMQC
+	 WJ01Ob5gjAWtDScEY8ek100SbsXX+64YdNBW4O8H6LYLeyqPygmvfXQVXqOl39/zUPB+T
+	 zuLZLNl1o1gjI4rlUn+5x5djkg++xShD4nusD0BuaJkQ97+4pU34x8rcesOqPG+mY7AMC
+	 dxkgBbiJoHM4PbUzKMBgPN2Ln66/5e8/L2Q3Gw3ylwHa9dPrREhwdNEMcm1B6/i6ujA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797648229;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797648235;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VZpe1OMtt2YWxm4yc5R+Lh/l4/gmQyT7MLl0+Ww7v/c=;
-	b=ByNdSPdUJ0gT/g4iTgCCShLOd3Z+aGK8HGt4HfbFghGLuIFkPt6SVY6uaxbcl4afVGFy
-	 GPVexNzLj3ejQKJ9KPpLUf6ZxgPc2hUJqr//jDK77XKL83gWr8y2BbJwlCc2tW4vwuY6M
-	 0Z37gGAjW2r72UcosIAvcYlZVhFRNAdkjNuGxNQokcpxeick40T4MdFm1J/OLmgv/JZVp
-	 h4Z6+iMermqpAjSiUi4XzHc8Q0YnT6jxd+KXEyAGpcbXfHUVXdOJ690v3F3HBecBtxdbR
-	 TU2tTmCX4tcZhKLwOXqkWanKwU7jzv6FHTL3D8qVFBwQas/3loCaJSQVX06zMNuFllQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=X+Su7ZRoOlOiZa+xL5ryHSvbrBLNl7ZzRqsh86J2atI=;
+	b=EIwlXK9cEIUjupnjyGRfbH31gveph/EtJUWDlfxf1sZKaL36MP0N9X+wOxx4AjXTUku+
+	 daNyDGW3YH+muc7czWAhFe4fFTlRZz1WohsAWilQOS9+mkaI78bgu3juaOf649vt4WhOe
+	 KMpXriIydu0O0XEiXbbZ4Otwu87WEFM2O4z9iqjqcaXGjERQt+L7G3XAx9CMA4dpfUs/H
+	 5hvotFiXIxjJohhcPR/tOq2igQjHjpEmGsankf6sVz+yvD70A32KTr8z8DA/J84dQgHoB
+	 lzVcoQMujtwbJKnaqS5eviRqXVnLAcvUCTspSgycsx4bL1O4sgavdBi2m8haRAtUXAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yVrkhtvl;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mvgFW+0d;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91254606A32F
-	for <linux-media@vger.kernel.org>; Sat, 19 Dec 2026 02:43:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91254606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7163606A32E
+	for <linux-media@vger.kernel.org>; Sat, 19 Dec 2026 02:43:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7163606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yVrkhtvl
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b40f4d4b5dso1077653a91.1
-        for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 18:43:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mvgFW+0d
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso1202055a91.2
+        for <linux-media@vger.kernel.org>; Fri, 18 Dec 2026 18:43:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797648229; x=1798253029; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VZpe1OMtt2YWxm4yc5R+Lh/l4/gmQyT7MLl0+Ww7v/c=;
-        b=yVrkhtvl7jK0s3MQhnxAaTq2afIWH/naNWGtYziMNrUn3eXiQiQu6TLu+J62WwkVtk
-         y6tGdNwXlCwmX9puuirwT6JaEYnWFSdYaHU1dlaHVMLHQzATZZgd2Qud/iY+Fapmwbb9
-         GpwLq7ounS87SNOC/f18k98fDyYPXm6tT4E63o9BKG/ZVQak6iXTXYHJ/1LpK+Jepi/p
-         zCt9GEnANXCLKWPseivMrhjbSDAhQsfbkhCeO8fgGavhfFvaUCA3hiXEEIGrPYZVgSeq
-         OxrTt/fEr4wLd5fRS1cEaTR77RGGqJIe2Wav9zDCqgGCBzckvNLD2P+Es/HG11kZ4959
-         PgoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797648229; x=1798253029;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797648234; x=1798253034; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VZpe1OMtt2YWxm4yc5R+Lh/l4/gmQyT7MLl0+Ww7v/c=;
-        b=kSPXwyTP93uLvKzz0Aliq/CNdNIFSodSKm5WM9hGZHjPbuPMRdCTNFRpq/h+sn52Ab
-         qKlBm0S9h2/hseN7lmqyebZ2pLXNSiTzfF8xdMbt2/YTUneXrttQ848ufTk6JyZLHLNC
-         g/1SulpXPvXSnTeWO9D1OGhKtz+Ifhk5Zuh7VWiX1e/tCRODHzJMMU3OnT6wZj+agW4/
-         T65kxgkm1X8RDsCzRKfOMXhprCc4DsWi94W32LOq/5GDM5FftBK9v3TDAFBGP2/tV+9M
-         uiH0MmzkPSUxDqdWr0+p8L1HTNmwiCjY5f57PLjZxPGRp/ELL0EsWsiCdc0T6kfIprS4
-         tdSg==
-X-Forwarded-Encrypted: i=1; AL+hErH+cKzoyjp4zSZP7ZUuZmHsBI1U1XrEVPAfNksu3wEoUYgVSsG2RcLAkMu+9cKDBICS16aY4w1WqbN2hw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGzCwmp3Z0WWovY/H9u3K2lxHs1Q7TuqmieolJDNsU24L2Q5eXr
-	ISN4607OLWB3qtEZLUcY8j6Y9ijW9Vp3N0268e7QwhcIa6fVBJI9nd5X
-X-Gm-Gg: AZFdTZd1gt1emYaUrQvhMgHRK5RsVU3on0rfG4lnuGmLSWcIr5Q3jkJxSkIVIbmoBXD
-	Ia+IDsyiwe3vQvsSQMED9itkXWFH20x1IavhkHcwWxA5UcMaSOfLSDREsokTetspi4FvqoRafIs
-	XP5xzkDQTKlXr/u2DNaA2ZEQNkWbyzxih6FyA0V9UzT9jqKBdJ/fLUN5hDriBJW2JVe7GFo9rv5
-	T8wmOaSRMOjczAy9fhV+//EVS9ZINSAHa/Wh9SspCIb7z0lioPP/q9ci/E2YSdVsgMVhqvuLw68
-	g0mjWVAsy8Lpz76YRAexMyaLr1Kropkcw5NCboNZAjT+EpEnXnNeZMnYmVK28fMUZnW2Jl6w4sI
-	eDdw8sQdNVIB/a/JXFVod6f5HGXRcUmwIVT4bEPtVNLxYXDq3kqDuSSkapBu7BDzWj4+8af2hWN
-	LiyjfwVRDQeYiPyvR4AYhJa2uJO09+Oy4E9mpgZvLIZz0seuQ6ZJJ5umJoljzKpsb5VdQuCYEdW
-	pgJong6RGjk7TGI9s/0SxGxy7mqqGUGnzv+iGy6zN0R8y2WB4dtisENZUCAW+C0QcaiGOjSHQ5H
-	2zygr9sjSPMVA/Z6fN9XsyOaI+ISm57oHEAG5L4z5WTgYlYohmN7fmobVZ9FNPiEvsNLe2BbvGn
-	r+C1rohNWnSJGeJMfxOOqSwzrbE9h5OHvqYo=
-X-Received: by 2002:a17:90b:440b:b0:3b0:9e2c:9b5f with SMTP id 98e67ed59e1d1-3b9b38902ddmr441485a91.2.1797648228690;
-        Fri, 18 Dec 2026 18:43:48 -0800 (PST)
+        bh=X+Su7ZRoOlOiZa+xL5ryHSvbrBLNl7ZzRqsh86J2atI=;
+        b=mvgFW+0dbEvGDlwMtKMFdInVvFptj+Vy5Ev0+7+svN2JurnaGu9Uw6VsZApMLMKzK3
+         sQb9qpcbJGHBLFYmFTaN13DusBIstzEj5IhVKYS7lg7JB4rQNRKshPbbcQ29fjRfQsm0
+         F9hXCh5CbId7+XOcg7PF48W6QXusLbU2/9fnIK17213Hx9RmmFiFC+0SjZxy9Ll0KRUb
+         rPuwJZDjVLvCYeNB+4Bju9ikdiI+PtBZ5FSgCGtwx0R9/vwFOdBJK/n3KwfAcv5orWui
+         fCr9vfG/qHg8kfVGBEN/Cap4lL/8RzJwMPe+Zq7jOFZZnQf7ejLtQa+B8hreoQfhmxJu
+         VFrA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797648234; x=1798253034;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=X+Su7ZRoOlOiZa+xL5ryHSvbrBLNl7ZzRqsh86J2atI=;
+        b=qtVhxf7am+LuWWMU0LMTHyuDfICIkVoNw27jKaQeSFvYACXSde+OpYND55xNF7j6xx
+         4zQFhY5lg8RGeOp4+Vkjrvk9MFtLH0iB9HRcOyTsDHSGaPSvIvtkSklEXZ4/4g0NhEP6
+         t9WBI92DrfB9MMgNSZ8ETYG25n4GxKnantkwVVE+Y8bvbVwC9fZObfa5GN9BOIhbIY/M
+         IzwQi45Amkkfk8u1FFeRBfmLtSHArAkK6823rcxiz/Z40YHVOdA2IdziJY2SXG03L3sG
+         h1j4hU0C/V59Ov7suGTkneXuyOn3vbHtQZ5ae3XxEjjAgJWXg9dsBmYgXk81Eq3oZoSz
+         Qftw==
+X-Forwarded-Encrypted: i=1; AL+hErHb0shSUNUyTFwsPYXnmHSpFEGOGC4cmHQzLXks5q7ZtN9d1mWAVV09yZnA+wC2Lh9UUhWI/L7HuRVS+Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEEBqUi7U51nT4mQev2YuKc4oC3ExzuQmyfHumOLqgRr+HgcSqR
+	Amd4gc4DsWVSpAk7+60bvgExzbi8MD1u8sl5Q8guwPYN5kScUK2vvC+S
+X-Gm-Gg: AZFdTZfwo0asCmufA3wkzv2upRcUDlJUnxegc9L2G/FrYzoE//m09aWAGJgzFqKkcA4
+	jvbUlU5qRFrxpoITGc8l/9EB/lGefN+PUewKrGiRdWKggML7X9Cb+Xcb2Hjmri8rEsQfwsL0u4A
+	LhMcZqDgfp+GDfQUuApcSYzfh1MIyQ5I2PE4MPlf12DO0yU5DmLtLdbV9APLcu6XhVcIkK+dMwI
+	pA3blpXWXtTATfbqpkFIQJQb43aDvipurkHLNhpesE9GGeNobysGycwyayWbgFjPWYfe6QxXUuS
+	n/b9UPxOtf4RViyqcqDz8Dnkex8UfSxI2k4Vbu6hUEuUqG/grEGiR4UylB48BxCxkBN6Ahlf6gu
+	Xx+D/tVF43Ger2ujex9lSIc4XG8MqwaoslNYTEh1jB/dLSqIhzVUdm9hmife0jMkLNI/ip6SfEw
+	3VaXNFqAEYS6+CH4dbVm0/hmC4pZbal9Pfe6ozSJlXxolJv1Pby5U0ZDbunxfdhnnyeJK3Bhazq
+	RwUwnD4GPLdlyMeKNYJmZMSCXEdb3xD3M5JmIiRapMmGrpwcvNX2L3DynnbvSv6aPfYROpbhaQY
+	EsdXkzzCT4mcxFn95U5Zrm+6j3e+rrNs8B4lb/LW2w7KNa8PwSRMveAR1heSRpwVDHbav3LrKdt
+	rZxchZ17AM+4IsQ==
+X-Received: by 2002:a17:90b:3c88:b0:3b9:4abb:b3de with SMTP id 98e67ed59e1d1-3b9b696208amr277263a91.42.1797648234030;
+        Fri, 18 Dec 2026 18:43:54 -0800 (PST)
 Received: from dell.vpn.host.chaitin.net (n058152046078.netvigator.com. [58.152.46.78])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c4f5ffdsm3667419a91.3.2026.12.18.18.43.43
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c4f5ffdsm3667419a91.3.2026.12.18.18.43.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 18:43:48 -0800 (PST)
+        Fri, 18 Dec 2026 18:43:53 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
 To: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
 	Dave Stevenson <dave.stevenson@raspberrypi.com>,
@@ -92,10 +93,12 @@ Cc: Dawei Feng <dawei.feng@seu.edu.cn>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/2] media: bcm2835-unicam: Fix refcount underflow in unicam_async_complete()
-Date: Sat, 19 Dec 2026 10:43:39 +0800
-Message-ID: <20261219024340.2243100-1-0xbeac@gmail.com>
+Subject: [PATCH v2 2/2] media: bcm2835-unicam: Clear dummy_buf_cpu_addr after dma_free_coherent()
+Date: Sat, 19 Dec 2026 10:43:40 +0800
+Message-ID: <20261219024340.2243100-2-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261219024340.2243100-1-0xbeac@gmail.com>
+References: <20261219024340.2243100-1-0xbeac@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -107,58 +110,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-unicam_probe() acquires the baseline reference on struct unicam_device,
-which is released on probe failure or in unicam_remove(). Each call to
-unicam_register_node() acquires its own reference via unicam_get() and
-assigns unicam_node_release() as vdev->release. If registration fails
-before video_register_device() succeeds, unicam_register_node() drops
-that reference on its err_unicam_put path; once video_register_device()
-succeeds and node->registered is true, unicam_unregister_nodes() calls
-vb2_video_unregister_device(), which invokes unicam_node_release() and
-calls unicam_put(node->dev).
+On the err_dma_free path in unicam_register_node(), dma_free_coherent()
+frees node->dummy_buf_cpu_addr without clearing it to NULL. When
+unicam_unregister_nodes() subsequently runs during unwind or
+unicam_remove(), it sees a non-NULL dummy_buf_cpu_addr and calls
+dma_free_coherent() a second time on the same buffer:
 
-Because unicam_async_complete() does not take a reference of its own,
-calling unicam_put(unicam) at its unregister label drops the baseline
-reference held by unicam_probe() while the async notifier and platform
-device are still active, leading to slab-use-after-free accesses in
-async unbind and unicam_remove():
-
-  BUG: KASAN: slab-use-after-free in __v4l2_async_register_subdev
-  Read of size 8
+  DMA-API: device driver tries to free DMA memory it has not allocated
   Call Trace:
-   __v4l2_async_register_subdev
-   v4l2_async_nf_try_complete
+   check_unmap
+   debug_dma_free_coherent
+   unicam_unregister_nodes
+   unicam_async_complete
 
 Fixes: 392cd78d495f ("media: bcm2835-unicam: Add support for CCP2/CSI2 camera interface")
 Cc: stable@vger.kernel.org
+Cc: Dawei Feng <dawei.feng@seu.edu.cn>
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
 Changes in v2:
-- Split the dummy_buf_cpu_addr DMA double-free fix into patch 2/2 and drop
-  the redundant change summary, per Dave Stevenson's review.
-- Clarify why unicam_unregister_nodes() does not need an additional
-  unicam_put() when node->registered is true: vb2_video_unregister_device()
-  invokes vdev->release (unicam_node_release()), which calls
-  unicam_put(node->dev). Verified in QEMU/KASAN when UNICAM_METADATA_NODE
-  fails after UNICAM_IMAGE_NODE registers: unicam_node_release() runs for
-  unicam-image during unwind and unicam_release() runs once per removal
-  (10/10 iterations) with no refcount leak and no UAF.
+- Split out into a separate patch, drop the redundant change summary, and
+  move the note about the earlier unmerged patch below ---, per Dave
+  Stevenson's review.
+- Note: an earlier unmerged patch addressing this same dummy_buf_cpu_addr
+  double-free was posted at
+  https://lore.kernel.org/all/20260515152529.1007540-1-dawei.feng@seu.edu.cn/
+  (Dawei Feng is CC'd).
 - v1: https://lore.kernel.org/linux-media/20261214171834.68328-1-0xbeac@gmail.com/
- drivers/media/platform/broadcom/bcm2835-unicam.c | 1 -
- 1 file changed, 1 deletion(-)
+ drivers/media/platform/broadcom/bcm2835-unicam.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/media/platform/broadcom/bcm2835-unicam.c b/drivers/media/platform/broadcom/bcm2835-unicam.c
-index e7c708c..6cb284b 100644
+index 6cb284b..2832fce 100644
 --- a/drivers/media/platform/broadcom/bcm2835-unicam.c
 +++ b/drivers/media/platform/broadcom/bcm2835-unicam.c
-@@ -2510,7 +2510,6 @@ static int unicam_async_complete(struct v4l2_async_notifier *notifier)
+@@ -2362,6 +2362,7 @@ err_dma_free:
+ 	dma_free_coherent(unicam->dev, node->dummy_buf.size,
+ 			  node->dummy_buf_cpu_addr,
+ 			  node->dummy_buf.dma_addr);
++	node->dummy_buf_cpu_addr = NULL;
+ err_entity_cleanup:
+ 	media_entity_cleanup(&vdev->entity);
+ err_unicam_put:
+@@ -2381,10 +2382,12 @@ static void unicam_unregister_nodes(struct unicam_device *unicam)
+ 			node->registered = false;
+ 		}
  
- unregister:
- 	unicam_unregister_nodes(unicam);
--	unicam_put(unicam);
- 
- 	return ret;
+-		if (node->dummy_buf_cpu_addr)
++		if (node->dummy_buf_cpu_addr) {
+ 			dma_free_coherent(unicam->dev, node->dummy_buf.size,
+ 					  node->dummy_buf_cpu_addr,
+ 					  node->dummy_buf.dma_addr);
++			node->dummy_buf_cpu_addr = NULL;
++		}
+ 	}
  }
+ 
 -- 
 2.53.0
 
