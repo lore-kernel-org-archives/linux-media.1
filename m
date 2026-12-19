@@ -1,79 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797710890;
-	b=WkmSlQGjker6li6L/mWpPYNk/rQOnr2G609Dtav1PmYOIANY5t8qEJUvueUPYC3hj6Ms
-	 CcA7G5HHZl+xEuxx4x5kIP3uQbAktqnRODYS9YBobKG0jpvzQQAftN42iOhzgFXm5MqVC
-	 P3pOP7mBDC2a1Fih3vLPOyoM0l01m4jNbaAKPYoolOnIxuy2hSHLO/8kqDJtBA6jgvTsa
-	 kxJrEorl0jZM5ptj0LsCg/ILdQeRD42VagKXoo0ztdp/3vtaCTexOjbShCkD8ZYdjtM4E
-	 5p9GBUSqPL1hn0jeqa4PEN+WGctxZHvXM/FD6TpnJ7bORA7f8aFxchSA6i7BrJvzQ1A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797710890;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=L0mmomIUdPy6y0xcFMYLF7PCiRYW9oPcnxcLf4dLVZQ=;
-	b=PKS9d0Y0H14FZD3TnslDXTO/+pb0+4ZpBylwq+BNPNvPG8kBEjmgCtL92DP4Lna5qPhL
-	 KW+BI84F0RyZ0kTd4qUU/xv2rxGPiHq3ZjWRjiUbhMf56ZMhaSrv3tq2Leb7txOe2LJO0
-	 gBa1cfB9ayQY1D4GylgjjKuNNtklr9J2ysXz9AcXseU1ZpiBWLAidYTkFM9goeqVzCSbE
-	 iU0MC3x/n4XHo7mbAQ3sPUmBacC8POlruNVLmmyNT9m8g/yHmMIJhjL5ibMwRTFQXTvh4
-	 w3Mi5aAVBlEegvGOb44S+VyXF2UYqIoCEI3AfxAMfvNPYWcZK5dMlhhHB3yhk2PHODA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PpnI+7DX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B91E8606A338;
-	Sat, 19 Dec 2026 20:08:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PpnI+7DX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797710890;
-	b=rpyvhT3x6vt+vyfLyOq8IKtX4rlf5z/P+mkSsX/8so47ybZII5UXveJVurKZVJsZU15L
-	 ay0xR9izcp5LUWGHjlEsihI9kXzyD7A3r/RoU9gdTlsghHB8BEJa32X9Yp0RwegatJH/m
-	 Qo1OuAsI+cpLNo05hJG6eKh+Qh5Dse5IAUd/SzVBvTVO72zFLNDy4TyNMNIjx9ruyGz93
-	 ft5iIAPwvuTazehhDjX1DiMg6IrzVvcRim52QGK86PwJ5co2JuRP2YI4ksJlTnHu+1Q38
-	 SZ9iB17UGcGkcJzAXWsd3n4VD2ooSvmDzWxmXWWH4555zTXO+N4XMPQ5iIyu+35V6Mg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797710890;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=L0mmomIUdPy6y0xcFMYLF7PCiRYW9oPcnxcLf4dLVZQ=;
-	b=0Squ0MV5twUrS0Ivcz5rbnHjuLrp49KqzVmCS4w6AzJk31RCvFfUfmm1L/PY0lLppsW3
-	 4t8cdudYtc1JGBfJYoz8/JX1FIM/3iehdZfMWwwExEnrWnokcoYro9b8CxPCFa/q5d0Mt
-	 BzB+jgfyBuWPdeytKjJnDi+UN4JT810dfvOslHM3Q6r6nA8+k+tIzp+bjuw38DfRVeVvV
-	 90SVt7WgvMGbCOhtnjVu7ofnaVccGoKnHNOmKTjrmfBI1V3FnZkhlNCn/oFwgM4j+NDUu
-	 03IGxfEqUNm57Q2NHoW3oLJifxrt9Rsu+EkDSz5Q1K1eg3aMJOGFjxCXMZ1+XjTy/zQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797715850;
+	b=c/NYLpPdr16i/sgdfmaGaFrzzajcqN8xediZonJ5xA5ccxVi01fM1lDGcY4fHg6QoDRj
+	 WEIg6l4F8UKOm6v2KRN5tJLaF3gGjxMubdNl9N7KXAG1BGY3BTeMxxvVBM9psC76zyO2l
+	 dQP5un0Ewe931kUcWF/923FTE9zo4xu62CCgU+4B1OjNIzwTXPu+fubnTQ7OGSXn0hc/v
+	 DZJul3seI6/rpPb44lFuS2H3A0ekgSzLHEKQpcTlcgiJAE3yCJiLd14X/eMnn5EjXswkW
+	 oGzsHNjd7sPpHfXpF2upmHYT80fNJxEiXMNglF2H5OO16s2HCkek6J/HfFf64hLzheQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797715850;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=h7ubKq+LPb/XbApdf912boU0cdoeIW2Cg8Pq9V1W+0E=;
+	b=4wdqymKg1qzs1xkqguw2o/hZLaWTXBAl+ogna+8UOxkTlCublfQKkKTAzepEo79GAbrK
+	 zpJQouQHgnKXjwMi1/0lHYmerzlZFVhxQT+l9ZMkbQzK+x81K6DCAR9T1D0A2/HAwUxit
+	 jCp3kkAY5UPxeA+PBaEmwrad/AVQ73yArAwD5c8/2x6BfCKiSYrFHgIvSV0IGbC1ylqPC
+	 KaxqKDdhFDjuMHfzw8A3iTt1t1xDu0FJCNTjanemOWdwSvQDBlZmSsfwUGIsd0QJVqp8j
+	 svqOXjIa7JNsS57OLxE8FY0twUc9O0zM6ByIN1RrH0TTLitttdXR73Jg0uBW+rN9HMQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lmBFB7w5;
+	arc=none smtp.remote-ip=209.85.221.182
+Received: from mail-vk1-f182.google.com (mail-vk1-f182.google.com [209.85.221.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 224FB1F000DB;
-	Sat, 19 Dec 2026 20:08:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797710890;
-	bh=L0mmomIUdPy6y0xcFMYLF7PCiRYW9oPcnxcLf4dLVZQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=PpnI+7DXTvMlSHnzT59HVBgEHfHPbbesx3bTIP2EAP/i41R0Cd1aG0CG+jsfTnSJP
-	 Zu0VVnPXlHCdBXTRmYMDQnHLGd2wm+cuKJKA6nrtOghOAkTfbQhoUFWu+w22gnG7QR
-	 8Z6mY+II5RciEBQyvqpBnVtqcWsA9X1y0+IUmMbI2X8yTYFzKCAGYscso6cqSg6Rfm
-	 kiE40dBszjClHZv02bxLJrhJjK2BRgMMHJCwHsbkbbxISuM7LsYYkyGJVfm3FCy9hG
-	 VVZcXHRvkiYva/hhPp8FboKgWmUqG21ecKFnEwKMmGDjZV+uBR8FL0Ow6MG1BuT6VU
-	 ouwy1mTODdjPQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A02AF559A9;
-	Sat, 19 Dec 2026 20:08:09 +0000 (UTC)
-From: Jerome Berclaz via B4 Relay <devnull+jerome.berclaz.proton.me@kernel.org>
-Date: Sat, 19 Dec 2026 12:07:58 -0800
-Subject: [PATCH v2 1/5] media: videobuf2-dma-sg: sync new buffers to the
- device when mapping them
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B457A606A32F
+	for <linux-media@vger.kernel.org>; Sat, 19 Dec 2026 21:30:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B457A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lmBFB7w5
+Received: by mail-vk1-f182.google.com with SMTP id 71dfb90a1353d-5f031bfe1c6so1959207e0c.1
+        for <linux-media@vger.kernel.org>; Sat, 19 Dec 2026 13:30:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797715849; x=1798320649; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=h7ubKq+LPb/XbApdf912boU0cdoeIW2Cg8Pq9V1W+0E=;
+        b=lmBFB7w5ziufMfdnyyWx+UClYrdHjzy6J7h5I6UokR+hEZmnrR3TUcBVzF5HeyFT51
+         oAtf0hZpTrf8M2WvP8trEei/FPObb/G6xPrWFuCJoGIJO4GmdKrZ+Jn9tPHYlbaUeEsd
+         usgzMG0uBZmMTCmPuLy5y3Z50oBOa4D3tOxyiJKgYzwUt7ZgMZAxizeUchc8ti0FGCPc
+         gIDQg+P1lgPccgXOEMIttEK+gd5uDMSh73n3jpTZWYUBjw1Ipo20fpVGVY16DFY1VRct
+         AQrcAcxdw9n76Hxjvy9dgSnvN6W4NV5bn2X83dz85rtoRdmjg0X8SMCcQh7PhjI+6qwV
+         lvPw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797715849; x=1798320649;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=h7ubKq+LPb/XbApdf912boU0cdoeIW2Cg8Pq9V1W+0E=;
+        b=zJHXafBUKn1N5/aXGllQAjqze79MH60RkIdOHUpwwf1M9Ed0I4NkIzRudvuBKhrbwa
+         Rr2JJxNoSOuSRHqyDFlbJrbBmtXU1NbJHW2QKW7SOMJhwd6AzPDptgmnIeZ7zX4DNZuc
+         oVj+4pvf3xZSxMRPlZPqds/VbymkhgpY0OECmaFLpuE/WMOBtOSDqHsL+hS1Ofp56Yrh
+         7FZJxSdBZzT6vyzQ+knEQqoFTijm65ZmzRtpTHH4/oE5dthspJzsqcU5BW5g6nhWmSJB
+         WakeiHMXCpjy4pYvBeNZRK5qFtKVDW3upMBKqqSa/ic2roGOFShCJWlybBgO+nbZA9IY
+         GPxQ==
+X-Gm-Message-State: AB4q+uG66mSL4mccv05vxgJXNx3HuMDQ6CPER04cFlRndPrjxJAMz5En
+	w48D8+QpSY85cToXgrh0Rsq0ZBYJuhstlYO8+FDYzB2Ia/EhtYT9HywK
+X-Gm-Gg: AZFdTZeHMgLFT7fKaVz8aLUISfjoWl+1m5Uce68T9ilHOLsse+XTDpOUgpHa3LIv+/1
+	Zr3DdShqSt4xDRnsDeetSKdPm6Z4A9EDIaAgn4HUfYzEGZCfG2jOhW0qiKRqGTc1nbf3YIiTALy
+	RGNAikykiNopY4KwKbWiY2F/1MNcX4d+y+c0iBu+2y6yV9pOpHsgl7NOAgS59ZsKz8dGr6XVGEP
+	h/KWy8LyCB4kqwrw3lpIlPqoosFXga90F1At8Iua9oqrmzUqsrXzu2wGdVmaONux3a3QIKVhs0l
+	wrucfsz1MFaXx4c+pVoq8dmQTj3SZEAt/mn4xvKcpmfINpOaWTiOOR0MdEEXVTL0zyV9/mdEsXQ
+	I0IUdjPHPPXlIZVxLAvJtED7E0O8al/+AFJ5HSZWy/l/90YURdHndsdHYodPQUttKHzq2TZlr2h
+	7TI/T21PaBaUtXqb8wR2inALNLhlECzf1okebIfWisJ/sUHu5kTH5ekXW0cHiVAdsd6CQ+R05/p
+	fkuWv5MRb9ziPSIVvhPdcT0Ey2tuvhuHryyM0eSoBozPrKr3+xklg9Jp0HcT7zf3/EKA//5UhqZ
+	HFLM5Zj3uaWErEaTFH5Je9XiWH933swnkEs95uq53p/ke+k3tTE5mmGfZ2TNkn4EUxNOeeo7+q4
+	SwsOOnc9v7vSsX699bQlznmcb+dFQ5w49bn60i0zpv8jEWVtdJoaKP6KTLhq6SKDxAN7isStMYj
+	MrKg==
+X-Received: by 2002:a05:6122:2891:b0:5ea:d2de:eff4 with SMTP id 71dfb90a1353d-5f1d89947cfmr880752e0c.22.1797715848592;
+        Sat, 19 Dec 2026 13:30:48 -0800 (PST)
+Received: from instance-20261219-201330.us-east1-c.c.kerneles-bugger.internal (12.7.24.34.bc.googleusercontent.com. [34.24.7.12])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d90529c0sm624959e0c.17.2026.12.19.13.30.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 13:30:48 -0800 (PST)
+From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Subject: [PATCH] media: dvb-core: clear dvb_minors and drop refcount on registration error
+Date: Sat, 19 Dec 2026 21:30:41 +0000
+Message-ID: <20261219213041.21930-1-davemadmaxxx@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,81 +95,62 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-tegra-vde-fixes-v2-1-e76a84b80847@proton.me>
-References: <20261219-tegra-vde-fixes-v2-0-e76a84b80847@proton.me>
-In-Reply-To: <20261219-tegra-vde-fixes-v2-0-e76a84b80847@proton.me>
-To: Dmitry Osipenko <digetx@gmail.com>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Hans Verkuil <hverkuil@kernel.org>, 
- Sergey Senozhatsky <senozhatsky@chromium.org>, 
- Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- linux-media@vger.kernel.org, linux-tegra@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Jerome Berclaz <jerome.berclaz@proton.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2014;
- i=jerome.berclaz@proton.me; s=2026-11; h=from:subject:message-id;
- bh=WI9ThAe2J1K/yRPA79nc1lOrlo4NJ1MQ3dgsnF1rU8E=;
- b=owGbwMvMwCVmvC9341tRgSLG02pJDNlqT1RfxSz7y6cXHPJ0NqMof8z2mhKOe1kFFhY2tf7Nt
- oaT+j51lLIwiHExyIopsrA2GKbOP8EWUKg/7xDMHFYmkCEMXJwCMBEnJkaGu4EBW744/DVxVdBm
- FOfvtT3e9epm5jeDiIq2xNjG1UfFGBmaixe6Bi7usD7JeOixqc+ba/+VOFoEagJe/19suiSj/gM
- rAA==
-X-Developer-Key: i=jerome.berclaz@proton.me; a=openpgp;
- fpr=058031659FC80650712F9EC233BE6DB1ED151072
-X-Endpoint-Received: by B4 Relay for jerome.berclaz@proton.me/2026-11 with
- auth_id=1658
-X-Original-From: Jerome Berclaz <jerome.berclaz@proton.me>
-Reply-To: jerome.berclaz@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Jerome Berclaz <jerome.berclaz@proton.me>
+In dvb_register_device(), dvb_minors[minor] is published via
+dvb_device_get(dvbdev) before dvb_register_media_device() and
+device_create() are called. If either call fails, both error paths free
+dvbdev directly with kfree() without clearing dvb_minors[minor] under
+minor_rwsem or releasing the kref references.
 
-vb2_dma_sg_alloc() allocates the pages with __GFP_ZERO, which zeroes them
-through the CPU cache, and maps them with DMA_ATTR_SKIP_CPU_SYNC, leaving
-the sync to the first ->prepare(). Since commit cde513fd9b35 ("media:
-videobuf2: move cache_hints handling to allocators"), ->prepare() skips
-that sync when userspace queues the buffer with
-V4L2_BUF_FLAG_NO_CACHE_CLEAN on a queue that allows cache hints. On a
-non-coherent system the dirty lines from the zeroing can then be written
-back over the data the device has written to the buffer.
+This leaves a dangling pointer in dvb_minors[minor] that dvb_device_open()
+can later dereference (use-after-free), and can also free dvbdev while a
+concurrent opener holds a reference.
 
-The flag tells vb2 that userspace has not written the buffer through the
-CPU since the last sync; it cannot know about writes made by the kernel
-at allocation time. Map the buffer without DMA_ATTR_SKIP_CPU_SYNC, so
-that it is synced once when it is allocated, whatever userspace passes
-later.
+Clear dvb_minors[minor] under minor_rwsem and release both references via
+dvb_device_put() instead of calling kfree() directly, matching the
+teardown pattern in dvb_remove_device() and dvb_unregister_device().
 
-Fixes: cde513fd9b35 ("media: videobuf2: move cache_hints handling to allocators")
-Signed-off-by: Jerome Berclaz <jerome.berclaz@proton.me>
+Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
 ---
- drivers/media/common/videobuf2/videobuf2-dma-sg.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Found by static analysis; compile-tested only.
 
-diff --git a/drivers/media/common/videobuf2/videobuf2-dma-sg.c b/drivers/media/common/videobuf2/videobuf2-dma-sg.c
-index c80d3232436d..61e539987e6a 100644
---- a/drivers/media/common/videobuf2/videobuf2-dma-sg.c
-+++ b/drivers/media/common/videobuf2/videobuf2-dma-sg.c
-@@ -144,11 +144,11 @@ static void *vb2_dma_sg_alloc(struct vb2_buffer *vb, struct device *dev,
- 
- 	sgt = &buf->sg_table;
- 	/*
--	 * No need to sync to the device, this will happen later when the
--	 * prepare() memop is called.
-+	 * Sync to the device here: the pages were zeroed through the CPU
-+	 * cache, and ->prepare() skips the sync when userspace passes
-+	 * V4L2_BUF_FLAG_NO_CACHE_CLEAN.
- 	 */
--	if (dma_map_sgtable(buf->dev, sgt, buf->dma_dir,
--			    DMA_ATTR_SKIP_CPU_SYNC))
-+	if (dma_map_sgtable(buf->dev, sgt, buf->dma_dir, 0))
- 		goto fail_map;
- 
- 	buf->handler.refcount = &buf->refcount;
+ drivers/media/dvb-core/dvbdev.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
+diff --git a/drivers/media/dvb-core/dvbdev.c b/drivers/media/dvb-core/dvbdev.c
+index d753d329..44a57f85 100644
+--- a/drivers/media/dvb-core/dvbdev.c
++++ b/drivers/media/dvb-core/dvbdev.c
+@@ -556,9 +556,13 @@ int dvb_register_device(struct dvb_adapter *adap, struct dvb_device **pdvbdev,
+ 			kfree(dvbdevfops);
+ 			kfree(new_node);
+ 		}
++		down_write(&minor_rwsem);
++		dvb_minors[minor] = NULL;
++		dvb_device_put(dvbdev);
++		up_write(&minor_rwsem);
+ 		dvb_media_device_free(dvbdev);
+ 		list_del(&dvbdev->list_head);
+-		kfree(dvbdev);
++		dvb_device_put(dvbdev);
+ 		*pdvbdev = NULL;
+ 		mutex_unlock(&dvbdev_register_lock);
+ 		return ret;
+@@ -575,9 +579,13 @@ int dvb_register_device(struct dvb_adapter *adap, struct dvb_device **pdvbdev,
+ 			kfree(dvbdevfops);
+ 			kfree(new_node);
+ 		}
++		down_write(&minor_rwsem);
++		dvb_minors[minor] = NULL;
++		dvb_device_put(dvbdev);
++		up_write(&minor_rwsem);
+ 		dvb_media_device_free(dvbdev);
+ 		list_del(&dvbdev->list_head);
+-		kfree(dvbdev);
++		dvb_device_put(dvbdev);
+ 		*pdvbdev = NULL;
+ 		mutex_unlock(&dvbdev_register_lock);
+ 		return PTR_ERR(clsdev);
 -- 
-2.53.0
-
-
+2.39.5
