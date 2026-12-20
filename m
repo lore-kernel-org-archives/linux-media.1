@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797762458;
-	b=mKgH1Alsix/FLXzwcIXwffKETkoBdiwlWFQLKskB2miyYodYeSl5zqkExTyQYwyQdlhK
-	 7uDJ4KK8vOgyYntNDdZG+EeeEeux3vriWmx3knlhQKYXSWzKiOUh7eefor/FdtJ0VdOL6
-	 Fw1jLS5TOCI0Mcl8h7xToIEpSH/ncY/LB8ktbMNEOfpmofxD/qOAQPfEbVCXuKbyp/5Cv
-	 bpdyX5nrR9qPeK1UvdgIG4KifTi+/uQcYbC9ecCS3lb08arq0RqX/i91VIJzEkVaWoD7V
-	 +VmKYizehqYmmpKoIkk2Yh+X7nfv/cuOKt63Bhyf8rojCBrDg/M5xvSJukWMiI5GSnQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797762458;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797764894;
+	b=WQP7t4FihwZlJoZHuzzoZY62OqQ5Ej7muiQTamUT2TWBH3XWxPKD75VKSKUQQZb0SPLO
+	 AFkBd5d4+Buphro4yF9GPtYy332q+jM2M2y99GXv60/Dt94lcXyOx6uG2Np3becgOS0A2
+	 45DJURmmyHsDIr5lN/SDj2yuwxQdymmhyr7eyZvm/0ofyGIlXBgvE0GFGI+ZN58zX8jek
+	 2TK2JMsEguWStS7L1ZfGFLg2r2jt0Fun2+Eor9wTro5vqxuNw5UaNvmi7aZFJLqgq5eJc
+	 W4znZaw7AJ74RO1/qQyvq2UGGtNSJDoIO/D+4jUj8IQSmbem9ubQFoxYVXqWvzOPDqA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797764894;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=n5lilmWChD1aPYTFuA7dlSDPN44tsnx/RevAry1hU+w=;
-	b=REa2TcaGEj4pPAn4D8m76ZKMQOgckbBvjKRsRu/6e1a0mlTKhLYYkCtfUIDPYcywr2Oo
-	 SRya2pDucIiUfh5RJsTfQnPft0Qbu81E7T2TtDP3dyWnRpoo2TffnvRXwkd2XwNcshc7j
-	 oLy/3BcBvn/yz+UzwQN5cWg/ka/LPTLr7iugd2MUjpj+KotfbAtUu03aIEywx5fOBKQZg
-	 xwYZRrR83PLdvmZTuNveXpDtYzW6yikQ1fNVMwwpSMwAOoeLFCLpTHmZA2M9YeRumHxtO
-	 oEqwNbYQwnWI7YfKSiGfhXpMAdd3f/cqpGgqamiobfmNNB1fjO+sd7PpOJuOVb51BJg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=googlemail.com;
-	spf=pass smtp.mailfrom=googlemail.com;
-	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=056BWftT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
-Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7icNefcRjM+HvBAPBFwgglvvx4WG3/d10TibGWVkD+4=;
+	b=h0dq/ANVxhCFfyDvGKGmSB2Veh0dZStnRPaz5ccFigdkSqIEOxJo2yaWORLfENerKqQw
+	 s38gf3qctoPe28ZnnOql7NmXo7EPsrNEghnebQWA75SUFj7wMP1RZYknU3ykzfdHjQaR5
+	 8Fl2sPf0xcHkTeveq5+7kk1zfw1S2KRdRrD09kOv5O51283lVocNW3Ytku8Il+daYWyQu
+	 Sa488+OABI1QmbfbO3Jx4Qap/FvUuOiXhFp6HScEqoomuNP5rU6YFtlDEJMOUPSfp3Sgr
+	 wXKbh2Uu88ke/BX2P02w/s7IiTkldvt+6NlwgVFR7WrA97YFTgj0jH7lBS5H3/s91dA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="OS/7glpL";
+	arc=none smtp.remote-ip=209.85.215.176
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BBA9606A325
-	for <linux-media@vger.kernel.org>; Sun, 20 Dec 2026 10:27:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BBA9606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54B19606A325
+	for <linux-media@vger.kernel.org>; Sun, 20 Dec 2026 11:08:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54B19606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=056BWftT
-Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b8f7e93005so1794277b3.1
-        for <linux-media@vger.kernel.org>; Sun, 20 Dec 2026 02:27:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797762457; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pK+42ze/gT3+sF3JSSdrOfgTm+pDb5tn+JbRfCV657+5Yca99WMTHdgON4slxtNDsi
-         FhHNAi4IHup703wgDN+AyxFSv8tfRfdWidlkKeIAQaBlxzo9U5f9z3Ef2PkoP5t6GzSR
-         WL8OLktoW9mm5NboMgXFWNaGYA4gD2neyqzrXwrXAokBkA/GlwVtWlDN7Sy3evxdSM6F
-         mNW5UZ7epHa4Fu/YURTYTYmgWAV+rthoit4shq/FvNaOLJwv1R7KXWexmWdrK9eA7tsX
-         XRadx9SuLPyd1maCC4ntcjO8S+o59GjK8i4ONVhbpGJKFXzVUJ59+lenYID5nqAQFMT6
-         yIxg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=n5lilmWChD1aPYTFuA7dlSDPN44tsnx/RevAry1hU+w=;
-        fh=FsHo/wNC5amqRcvXV34A/iU02Dl45CeNWU1pzAlWhSk=;
-        b=JVRD/DG7Il+aYOw3aL2m5/iHsuw//xr4xfxoRV86qOOZt0q4fdxi3gmzJHvwZ8jtvU
-         SlrNe47fhEyM4Tsp6sPuBFM88uJFqyaYw5AwdwrI09zBtGqXpQABhnrygElEte8//B+l
-         uUil2RrZSaq3q1osLr5pvF/e3nR9jEM0sBvkdoco2G/TjxQnDOYFq1JXUg9UcJqeevho
-         J4E0+P7/Cdxi+9UiGpVzpYGzpSkQMQfLwPIyxk5BqylWlHEXS5MPGA+Mo9FCIP3U4bC2
-         1Ca6TVzsIkWYU3yCbUCRNoJyJdhl4/OWy0tMNIzRatuoPIGY0X+cVBDeV/XRmCtwzJVZ
-         azhA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OS/7glpL
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce1b9b956ecso1738101a12.2
+        for <linux-media@vger.kernel.org>; Sun, 20 Dec 2026 03:08:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1797762457; x=1798367257; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=n5lilmWChD1aPYTFuA7dlSDPN44tsnx/RevAry1hU+w=;
-        b=056BWftTWeL016MTbaiYN36Bu9JtTj4be+qXpoNQipoa9z+dKx+/4eJ7MMbrTPXQ7E
-         ADiIACD9mnzILaj/e0XEhCto+GzqbfA1/BX0xnwonOFV1o3CM4FtBSUZEV38YTPCsp2R
-         ZbJFA9ZKqPa93bs7W/eWoiRgTwimX3j+PQE5Sh8wfju2ZE75h1vympHxRupbhWiYrj2B
-         DaI0c4zaqDB7RlHh14GeHMweA3zhwHFy7Sn2063iZp1JETvRBb9tqZqjQO72BskToIsx
-         28NXl5qLC4e2NzzjKgNf+KHV6fGbYTRxOkhZYa1rFGk01GEIaszTIB0cnBW7+EixKUuq
-         Dpdw==
+        d=gmail.com; s=20260707; t=1797764894; x=1798369694; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7icNefcRjM+HvBAPBFwgglvvx4WG3/d10TibGWVkD+4=;
+        b=OS/7glpLGNKhmsONsG5jNsgo9xH2u0sfgEBzmZczEBOSxBTDFG/b9ZJ1K0shOuB1XY
+         5gvB6GUwOfvU4IKr+Q4C8OaUZY6m74Voqs7c5sFt/aNVWi1yHDDa/4B2nkFBHso4Plds
+         ORwcX7ZCo/E2gSkw5Dg5FY2lxPmUOJhzp6ZWv8bffF6f1m6DF7HWZldfkkXCGMNd+Ptu
+         B/pSQg+eUJ5TPDyF9dZNrPghpMRwXInP/inr5SlDfgk6VOoBf8vokpR6Mitoni5LdHGS
+         bCsPfN5zpwzIhGJh51BPL0QpFMbh9XeZxWcF3yh52AqO8bXUj1G4qcKDZiOIHw01gDz2
+         sa+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797762457; x=1798367257;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=n5lilmWChD1aPYTFuA7dlSDPN44tsnx/RevAry1hU+w=;
-        b=Ey29Ld4TPacRwWUtsC9Z3oOzLaTT+HL3SbbKuAnDYyPm+v6pSj1biiJzmK9+xtnDJ3
-         QPLzBdBoA6LbO27Hvmnv7t59H4y/xda7gF2n1Pozk+b7mwI4jnGN1GrTmarwsTxMK95L
-         7TsPq7rLvvKiV4XIgwOvzMN2LtsUUABAOdlP80LFXrwy1Jv4UdZiLvaLk1ciPtqpmvLc
-         icN0bz6byc8WSdwG/4xn0I5pI+B8cEDNizE4wP2p/hdYT1S+EeU0ns4RbnwgQ+5Geb2Q
-         Kp3XFcN5jR989R+KQZauPUdurH4FjElqRMTqdcWb1Kdv6TAwGyQRQBbV60VaDi1dkmnu
-         tuLA==
-X-Forwarded-Encrypted: i=1; AL+hErFVx9t+goic1QhQOb6orETo+iy30rvFtfJBaWXuN1nLq88541297ee9hLlFvtdZRqI3XbbcJNmzD8j0/w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEogOeKRL4h+mEbGgpg1uEudqKZuXyb0rX3nrhE0RTfTyCa0l4R
-	5mKYjOMhRnMoFJi3TpOpb6CfPA3jJuUQeXH3mg4RU7es4HjmTP9wHLdZaHJth+0EXglyBeMaldS
-	FrtAQAnaYkeJYg6HwC6gw7ZzJEsSIac4=
-X-Gm-Gg: AZFdTZeoi2FEnGE2LWyfh3GkgvACENtaXx5Fmny/UgsgdNu1gJgVf9PXAECC2K0QR5y
-	Sd/uhX4e09P8/M7OgRD7B0eCEBoDEZ1AyI/yKOAcBJFjBV2PRC7rEVGoD8lqkEIBZu2SW6zQfTm
-	n1VKth/kXm5ZNlNU1pJra0Ek/rYF3xsisAHMrSBT+/n0TopmzTBsHsDtmMetZoztfRNqhpY4mYe
-	FvlUy4TibqatD1V6mG/fbdPTDfaQIzfuQqwSL6F+fbFvp3C/rKETozkvFJNKVmBeiki7T6idaiV
-	2K1n+xPXCGVsNMhGovF50K+9r8JtbMAQLV5SmMtI7nh8gohdpq6aEKulRsRnab3bkInakzHGi3p
-	RTsOHE9eJJCrwwAUKmEqC1/VjmA0GtN5u8fC8GJ7CrtpPcVfSlJG2t2h7QMwAnmaJQsk6yyielA
-	Ix9ETnVHiugR1+8Io=
-X-Received: by 2002:a05:690e:11c1:b0:681:e458:c10c with SMTP id
- 956f58d0204a3-681e458c4b5mr621963d50.114.1797762457203; Sun, 20 Dec 2026
- 02:27:37 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797764894; x=1798369694;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7icNefcRjM+HvBAPBFwgglvvx4WG3/d10TibGWVkD+4=;
+        b=XrqWKh0blWdBuJzVtDfd0OZZT5JibevqLOMZZch+4BFlQMcU8iNwBaCXtUyAmAV5R+
+         AwAadg7vxSimNH0K4o8a9ufREoUrOTh+fbyEMf1id30TQtJJUSdtdwYowcPsu7iLavJo
+         docKfuqjhXGAwwEI/H/NOHyoyA6vQfkmnOM9ySEk/z2UYhro8iCAKmsCLPUcvGg6Dvvp
+         rW81SO+5JawYCsdhWUlU//RiN0Hg21JT8qDfIxMpWvLgbyvf9i8ULdr0pCPwH6UJyiR6
+         QX6RB5wziJ/nlcS6p4DytmrigJ6DJa8+yg26kP56y5oehankBquixfVNQX/YpIvj5XJQ
+         GTCg==
+X-Forwarded-Encrypted: i=1; AL+hErHikVtgzDPKqX33gi4KDb7Mw+isNx6H+3xkDWgM8Wjdt9I0bFUIkoy8AMjDGwHfScq+TEDttMab6sSkBg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHG3Qzpo0mrYLMcxgrw9ggVOPXBahePPWH2rJ+ldJdxjzT8w+vi
+	HPsK/cMhEwkv9IxQTkm0Q4/NW1K2Jh6KQfayZogbXPJN99TXBrTMn0eK
+X-Gm-Gg: AZFdTZf7O1Xgp1wkPRge1a9Z470R0tJdRWVBTEsVP0gZnmTLPnXiKSHfVFEhTrGVZia
+	153PA0PvbcUP0le20m9kbwaYE5ItZ6Ia0TrCliF7bPZ29KIfC0Ob9PnuJxlulrMYvJduzNzXgqi
+	13Rhkn5tzIw+IM4aE83tBzjElbs8pCtNlUFlJAf+nhsK6bjkI3MP9/oqf0pzhMmFGikVf1RPLDX
+	wih/QZCXW4wb/3XKEXCaqzwjIUZh0ao5j+l2etV23FYo3+ebm1N2Qfwrb9+YyZgtzFiEyFgG2mM
+	i9T7ReqLZjXhEH5UmiGsgLIvk1uWa4zWX0lo4bwXXZoswPeh4cx99JQPMruNZPd6tZVc0B+L5jv
+	c6L0LvS2EPbEH6eB2eRYo4xw4xXJKGzK9JAzhHHRJy7TR8DdibWGJCSt3LmCBTDXit9SS0A4ZCf
+	Qapg3KJFsLMRJ4SEoVany2R4bH/4EQovJMp/U9ZZG/H+uoWbvedXyW/QBrFesl86u4ko7AdYKYl
+	uYjP5+S/hYAmy7aP7iEr6mtdsEc2AWzrgw8DbjT6sqOnWwPpSSDwvmH7B2VNxuzhMhtkY13vWKn
+	8NhENYrf1JHRroiE5NKTDGIaIKrWwbpPvZkAMpTzoIj+upheajJFUeAwZMYIQw==
+X-Received: by 2002:a17:90b:2804:b0:3b9:ba79:fcd0 with SMTP id 98e67ed59e1d1-3b9ba7a017dmr2329503a91.15.1797764893615;
+        Sun, 20 Dec 2026 03:08:13 -0800 (PST)
+Received: from localhost ([47.82.67.168])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b060bc78sm6482141a91.6.2026.12.20.03.08.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 03:08:13 -0800 (PST)
+From: Guangshuo Li <lgs201920130244@gmail.com>
+To: nicolas.dufresne@collabora.com,
+	tiffany.lin@mediatek.com,
+	andrew-ct.chen@mediatek.com,
+	yunfei.dong@mediatek.com,
+	mchehab@kernel.org
+Cc: hverkuil+cisco@kernel.org,
+	matthias.bgg@gmail.com,
+	angelogioacchino.delregno@collabora.com,
+	linux-media@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	dinghao.liu@sdu.edu.cn,
+	guoshanqing@sdu.edu.cn
+Subject: [PATCH v2] media: mediatek: vcodec: fix decoder child device leaks
+Date: Sun, 20 Dec 2026 19:08:04 +0800
+Message-ID: <20261220110804.47045-1-lgs201920130244@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -105,67 +105,68 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124213205.807361-1-martin.blumenstingl@googlemail.com>
-In-Reply-To: <20261124213205.807361-1-martin.blumenstingl@googlemail.com>
-From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Date: Sun, 20 Dec 2026 11:27:26 +0100
-X-Gm-Features: Aa3M54oDLRIpElXSw73-pECcX-EG-muw3i1eviYMmTC6iQcmm9NIxhGVF8g-_rQ
-Message-ID: <CAFBinCDfVYBycs+L5=kHqGe34Q09SpBHr=FV437dFoSbcOt2Pg@mail.gmail.com>
-Subject: Re: [PATCH v2] media: i2c: saa7115: only select SECAM for SECAM-only
- standard sets
-To: mchehab@kernel.org, linux-media@vger.kernel.org
-Cc: sakari.ailus@linux.intel.com, hverkuil+cisco@kernel.org, 
-	birenpandya@gmail.com, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Nov 24, 2026 at 10:32=E2=80=AFPM Martin Blumenstingl
-<martin.blumenstingl@googlemail.com> wrote:
->
-> For the SAA7111(A), SAA7113 and GM7113C the chroma standard (CSTD bits
-> of register 0x0e) is selected in saa711x_set_v4lstd(). Since commit
-> a9aaec4e83e6 ("V4L/DVB (5408): Fix SECAM handling on saa7115") SECAM
-> is chosen as soon as the requested set contains any SECAM standard,
-> even if the set also contains PAL or NTSC standards.
->
-> Such mixed sets are passed to the driver in normal use: for these chips
-> saa711x_querystd() can only determine the number of lines, so on a
-> 625-line signal VIDIOC_QUERYSTD returns all of V4L2_STD_625_50 (PAL,
-> PAL-N, PAL-Nc and SECAM). An application which sets the detected
-> standard (v4l2-ctl does this before streaming) then gets SECAM decoding
-> of a PAL signal. On an SAA7113 this results in a picture without
-> colour (U and V are a constant 128) and RDCAP in status byte 2 is
-> cleared, so saa711x_g_input_status() reports V4L2_IN_ST_NO_SIGNAL even
-> though the decoder is locked to the signal.
->
-> The intention of the original change was most likely that a single
-> SECAM variant (for example V4L2_STD_SECAM_L) selects SECAM as well, not
-> only the whole V4L2_STD_SECAM group. Keep that, but only select SECAM
-> when the set consists of SECAM standards only. For 625-line sets this
-> is the same condition the saa7127 driver uses for its SECAM
-> configuration, and for the sets applications pass in practice
-> (VIDIOC_QUERYSTD results, V4L2_STD_ALL or single standards) it gives
-> the same result as other decoder drivers such as tvp5150 and adv7180,
-> which test for SECAM only after PAL and NTSC.
->
-> Mixed sets now keep CSTD =3D 000 (PAL BGDHI for 50 Hz, NTSC M for 60 Hz),
-> which matches the behaviour before that commit. This also stops the
-> driver from programming CSTD =3D 101 for 60 Hz when a set such as
-> V4L2_STD_ALL is requested, which is reserved on the SAA7113 and selects
-> PAL 4.43 on the SAA7111A.
->
-> While here, document CSTD =3D 101 in the table above the code and add a
-> comment that CSTD =3D 000 is used when none of the cases match. CSTD =3D =
-101
-> is listed in table 42 ("Chrominance control subaddress 0Eh") of the
-> SAA7113H data sheet (Rev. 02, 9 May 2005) and in table 26 ("Chrominance
-> control SA0E") of the SAA7111A data sheet (1998 May 15).
->
-> Link: https://www.mouser.lt/datasheet/2/302/SAA7113H_2-87651.pdf
-> Link: https://www.eecg.toronto.edu/~tm4/SAA7111A_4.pdf
-> Fixes: a9aaec4e83e6 ("V4L/DVB (5408): Fix SECAM handling on saa7115")
-> Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-gentle ping.
-Personally, I don't need this to go through -fixes, -next is just fine
+mtk_vcodec_probe() populates decoder hardware child platform devices via
+of_platform_populate() when dev->vdec_pdata->is_subdev_supported is set,
+but neither the probe error path (err_reg_cont) nor
+mtk_vcodec_dec_remove() calls of_platform_depopulate().
 
-I should also have noted that I have tested this with SAA7113H hardware.
+If a later probe step such as video_register_device() or media
+controller registration fails, or when the parent decoder driver is
+removed, the child platform devices remain registered with
+subdev_dev->main_dev pointing to the torn-down parent state.
+
+Call of_platform_depopulate() in err_reg_cont after destroying
+decode_workqueue, and in mtk_vcodec_dec_remove() after destroying the
+workqueues and unregistering the media and V4L2 devices so no queued
+decode work or open file handle can access the child subdevices during
+teardown.
+
+Fixes: c05bada35f01 ("media: mtk-vcodec: Add to support multi hardware decode")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
+---
+Changes in v2:
+  - Rebase onto mainline after commit ceb6e96122e1 ("media: mediatek:
+    vcodec: destroy core workqueue on remove").
+  - Keep destroy_workqueue() first in mtk_vcodec_dec_remove() (and
+    before of_platform_depopulate() in err_reg_cont) as requested by
+    Nicolas Dufresne, depopulating the child subdevices after V4L2
+    unregistration.
+  - Compile-tested with W=1 (CONFIG_VIDEO_MEDIATEK_VCODEC=m); not tested
+    on MediaTek hardware.
+  - Link to v1: https://lore.kernel.org/linux-media/20260921090808.336112-1-lgs201920130244@gmail.com/
+
+ .../platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c   | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
+index 426d060d937c..9ba38ef3982f 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
+@@ -520,6 +520,8 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
+ 	if (dev->vdec_pdata->uses_stateless_api)
+ 		media_device_cleanup(&dev->mdev_dec);
+ 	destroy_workqueue(dev->decode_workqueue);
++	if (dev->vdec_pdata->is_subdev_supported)
++		of_platform_depopulate(&pdev->dev);
+ err_event_workq:
+ 	v4l2_m2m_release(dev->m2m_dev_dec);
+ err_dec_alloc:
+@@ -587,7 +589,9 @@ static void mtk_vcodec_dec_remove(struct platform_device *pdev)
+ 
+ 	mtk_vcodec_dbgfs_deinit(&dev->dbgfs);
+ 	v4l2_device_unregister(&dev->v4l2_dev);
+-	if (!dev->vdec_pdata->is_subdev_supported)
++	if (dev->vdec_pdata->is_subdev_supported)
++		of_platform_depopulate(&pdev->dev);
++	else
+ 		pm_runtime_disable(dev->pm.dev);
+ 	mtk_vcodec_fw_release(dev->fw_handler);
+ }
+
+base-commit: d89e1d186ec9271bf78e62771779e9fc03bf0fc3
+-- 
+2.43.0
+
