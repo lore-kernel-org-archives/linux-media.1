@@ -1,126 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797776107;
-	b=gF2yCnyVMf+ZYa66DzpcOLTBKMXM4BhVUfvTezs8RnieEkvNoMaycp/nRNSGVs+fTe21
-	 6wK2AzmdnvdzzkDz/4TXUbATbxlIm2UM0eWOscGd1ZpL5wk+Kj3OdOoljbsjp+oRMJteC
-	 AaMFv0E11qCmXpiSjR/atwceAkB4KPljsTS7kuWaNYJOH5VPaxGffnyqZMDWRZyWpzM4k
-	 KQJvhYrq4QEHrU5tIdP1HAAggq/HFQ05Bji7fr85YJkDeHIMr06k1v3jqqCE/UOeVUeIA
-	 NMYp9BTSdmX7qHxKCeT2nZyHDdFsxrTSHEcPOkqFkqBm+gS6VPGAOBs1G/vRkAI1f2w==
+	t=1797776219;
+	b=qiJ3k6+oTJpLq4tp+u2ypHl1ZC7zJLGI5CZrzMD5q51sT9LeDIxHOqWrlP9GP91OgDGu
+	 11x4bxrR6WqCEGXVop9d1ffwMZ4bNnLg9Qv0O/Kln/mLRW/238UezfuaiRYIPUNIwgup9
+	 NBiN8397LAVEzWUHJHzXHAkRS8EyZQcaA+E2s33lXrvdNPPCCFDz9by3i7TS+6jTDEcvN
+	 E2KnjHI8mJm0n7cJ3PfJBt28Ih+FNXBtwDlYbvs17Hqc+uREsa4PcieButLmd8jlJmePb
+	 SI9w8GGgzX76h6sRyfvx+6aTY4PQZ5EdMouO5/uiDmqjSbaCSRMAfoj8X1lGggLkkdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797776107;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=PgLEtZ2gAI5VZTR5mP+llyuOOYbCTlye2orhPJYk9AY=;
-	b=tvhUfSrOqb8B6XVzrnsdYAnALMGmgRk5k5VN2atgycMbS49HjBuUH+DyrqzJ7MRk4EaE
-	 +zGIO2sf8j9ZAhOPTmMfiT2ytXrkcIC0pyRVqDlYJrzIVkBqfe0dxN8r8qt0D51kaBdW+
-	 yt1pepFxbgwq9CR6Gr67L2Q7qlsehA/Bw1YhkKjpPQO5BkMxkZLsx261nIL9KfOnkX6LJ
-	 H7fdae1+48pERHa64KjWMz6mKxVpfkpafhkcADWrpSaw62TFe9XS7l/ObAlHseZiJ3hhQ
-	 7wvDl0+HOgcYosGV/lG0EiW9btw5h7/Da+5bis0U7vG0nod3qgCfW8gWdWWAcMUyAxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797776219;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=bmr+MmkvjeiuRnZlMCqQkqwapYINtGz8kW7xISwYEPI=;
+	b=vfzc4vB3s0JKwdZ81VLz8RKzQ/YwTMNm3AtHZmfdUpvyNCGmWdMVvYxkTR7M5AWVytK5
+	 aECNrvmqnHIenSKioIvFqEuvQ/I4USeBOsx2lde0ORwWgOqCZeUY9hO1eP18njivVSrLS
+	 zJpXWZjrWJ+mtQIw8LF1nNAiDJ+xD3W6Z1Hdz7lwL/0g57Iqj4Z22Sk9q4VDsBH4mjIFC
+	 aaO4Ok/dryNXMq8zg4R3OZ0dFL4xr2JxUZV7PGUqsSWJCFzhOl7eGjtLpB5Z9cJJT6f3B
+	 OXSUEYPBUmg1985BdQchU8nyAOWA+/zCIJtSuoQz8Ze1u4FbULnEKOgvjszR6OpvKTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ragnatech.se;
-	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=ohHOQPWD;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QLB8UyoM;
-	arc=none smtp.remote-ip=103.168.172.159
-Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=jW9CGj1M;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95507606A333
-	for <linux-media@vger.kernel.org>; Sun, 20 Dec 2026 14:15:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95507606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60B9D606A31A;
+	Sun, 20 Dec 2026 14:16:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60B9D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=ohHOQPWD;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QLB8UyoM
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id BEBE9140041D
-	for <linux-media@vger.kernel.org>; Sun, 20 Dec 2026 09:15:04 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Sun, 20 Dec 2026 09:15:04 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797776104;
-	 x=1797862504; bh=PgLEtZ2gAI5VZTR5mP+llyuOOYbCTlye2orhPJYk9AY=; b=
-	ohHOQPWDWIStnWg0aIKEjrwpfo64LKacgK9SWJ0gpip+BAQLFnehof4OYIp6Bc6z
-	hHlgZYoa/z2MKfIrGySygPu6oq5E42kPTEIE/z5Ssygi+kWmPI2tfjVzSO2eUzem
-	rLOH3BYccb1UipWLlQcfr1rqmN8Mz2VmyolpFy7pg1Cye1AOWwIN2dSbnSe6GVJk
-	tGM9Q74T+zFMdilaQG1OzJybyUkNvWZ9b85CvLY184wQOKMgVJNVMqt0VqNKRryi
-	CH5CHOqYDtjkCkCc0oXjRedIdJ0t2op/95Ib5YQr0NkNoxR2RvbS7dLwoFLjEVOD
-	/+2OhtC8Zk1VyaLQ4jaY2w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797776104; x=
-	1797862504; bh=PgLEtZ2gAI5VZTR5mP+llyuOOYbCTlye2orhPJYk9AY=; b=Q
-	LB8UyoMg4QkJR85J9YHpinu1hARe4vVVbDNA5wMG3PwM1gzA+tghIw2XC/tf83OB
-	x5stnO9JShZ2P+e3XVQhGJm+r7IuMazQ0v/G7idHEQrNPpBMY45E2b5LNijtKyh1
-	Gpwtwxq9LJeBlOdMKCiBRBY3xLLulxCGJNzMNdU42FeNUjc1OaPQQbIHT06rUWAI
-	q2p5jXWEpIxqmoHmyx7kJDjVprbpwqs0PteQnXR7KDx54Xxv6n96mKWpWelk1d7u
-	2AbMeW1PB/BtA1b9+rLbPFuXuntEsiCBvxshUyiSOCf2Enjkts+kEWiyZ/nU/mkl
-	8neoUGvavvfhko1cjBtWg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797776104; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
-	rt=PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm3:rsa-sha256:rkfcDaexyTWNIefE74aRcX4ytKOzOEq78NlnJuogli0ha/o
-	Ye7MFSmJWglc2vPwYq5UfCUrA7Lr0rWo6paaqgu+QPMm3LDiHc1hrLqQ4GH9OPx3
-	Szu1/dhbSI4wozhenwtayOQq6ycEPw97heO7mBmz6hoo5x6U3ryxrwwIbhTxmzfy
-	IHROzrVNOf6hiwzQyqE4xrQxVWIjgLQ+dqxk9rfZ1HtTn7HnTqYewZd4jwuUqdE8
-	ygYWikwDQzMu3a6Ws2eAGhPTx5GGTU4anRAGZHGmPpTdZsTSS9O4T3eLJEvTFo92
-	BxscvLZE7tL7TO3dtcTxawx6BZcRsuwE1IvKhQQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:GoaF+PVOXTOypnjpyeQrMfZKSuNWTdk0rpRZohXJ1rI=:iVm865DyrtjipiTEGOV5NkSVsGNk78SX8Ujj/eUwcS8=;
-X-ME-Sender: <xms:6OIna0ZoxJdJUp2eC_1S1UjPJtZUXnbMzzNRlEyTWo9eIOBk7-D1KQ>
-    <xme:6OIna8Qe9W--uQluO6Gk3EUcVZQNv3a3Xa4iCItvyjDNCWO3kGmY9LJCpXnxtHVSD
-    vpDLvjZhOn42vbSLPRlGZhzIpo2z7ie5QZ87rOf5fmepRm94vESDq_9>
-X-ME-Received: <xmr:6OIna-vmPkdRbP6Pp_lGYVXtKhfzNNcUj0eYesY4n0nAGg9ax4PfCGEi-r5AUsOb_8FG7ZS0uX7wjBO2ESxRt8yNxSouJPc>
-X-ME-Proxy-Cause: dmFkZTEvDQ3hNvEAZiXZznqxwFK8JijZQeBYvbgvH+iVTRncI0ZL4cIGBf2SH/LTJC5rvV
-    Xn+whDFLfIP1nbeQ0ZBsexayoEuJ5slKmRf/G0sOReqW0izHLPBKzv71NGAMdsVxY1nc++
-    +TprInGfQK94NnL5wB4fxQelZ5CbgBtcUBYFwF1YhY99PHu4t1hv8OHQB3IPqApvinnj0I
-    EtNXctu1YrKhJyDyzQrMbH/kEtTo/Gg18bi5PptBB0XfcaFFdNbNN8KFa81LZkhbvS7r0c
-    PvmOn9DiU8FzRZ3tu5t735hOWhvnbmmExXOjwaYhmXrtcalkRXa8ULqL3wYuWKH6I3Y/gz
-    ZCwhK7UANX+nAOb1BC2K0bO9OCMzU599ogx21mKelVf/IsbMcfpxEXz0xyYCKiibJj8wz7
-    fAmR/gXiLcljwZgbrJ+eFYDjTP3Q44aT+BdZez/xH6HnGVkEg7L5tI/BqFyZbwXJ1VFyKT
-    cV1kJu9RqhY/4JYLW1DgOjO9oaTqIRsPy4OIN+ssonPp9V0YChivG7Sx+HXclo8Sr5Txrn
-    NUR2nUSqfAnKtHPF3dhkNwVP8JdacCaYiODz+gWJ+83q0pv0tr2WpNrDUTOPLkCnDPmxO7
-    t3KfEBTaJHrRQ5w6yR0yu9THA9QpqyOqLgqvowX22YqqA16gzPBp9gFzCX6Q
-X-ME-Proxy: <xmx:6OIna-GjYwXPSzMyNu93xBBaYnbFRqI64VB8suedUmprOAr7TgOMfA>
-    <xmx:6OIna_yithOOx5U1qU-v0VMaEp5OIF9ZizzxUkhJwnEI2I0BB_-Lbw>
-    <xmx:6OIna43JiAzWu13Qww7uj5kfSguiXZWgMwkDuti27e7PRbSEcbgUoA>
-    <xmx:6OIna_plGsduyDzTNbEPF-4QQBPMn7LZlCwa8RGl_R53KMaLOG3MiA>
-    <xmx:6OIna2G-uYYF-yHOG-Me1iqj1EvL96hsNVlZnMsfZwNH52ARY4ccFcnf>
-Feedback-ID: i80c9496c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 20 Dec 2026 09:15:04 -0500 (EST)
-Date: Sun, 20 Dec 2026 15:15:01 +0100
-From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-To: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>, linux-media@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 3/3] media: rcar-isp: Fail buffer preparation if the
- ConfigDMA buffer is full
-Message-ID: <20261220141501.GP1104229@ragnatech.se>
-References: <20261219184950.913310-1-hyeonjunhong330@gmail.com>
- <20261219184950.913310-4-hyeonjunhong330@gmail.com>
+	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=jW9CGj1M
+Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 3F60453401E6;
+	Sun, 20 Dec 2026 15:16:57 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1797776217;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=bmr+MmkvjeiuRnZlMCqQkqwapYINtGz8kW7xISwYEPI=;
+	b=jW9CGj1MheyMWwMJv4BDwL+FM1heUaZ0VF38bQ/w35HsQ3uQBUrprijNmyzA3bUZz4f5wG
+	FvqOyZnX9ZSHU1J6bkZ/G+Jf7pnmvbZletwYvwku3tZGrA6VOND5FTd1V2cmH7wnEshbIj
+	Qr2iTvxXMqgUOB3sLxtFFNAs1m67SrM=
+Message-ID: <c324c267-d60e-4c49-acf4-b5eb8848b38f@ixit.cz>
+Date: Sun, 20 Dec 2026 15:16:57 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -130,107 +60,90 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261219184950.913310-4-hyeonjunhong330@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/2] media: i2c: imx258: Add wait after enabling
+To: muzafferkadir@mainlining.org, Sakari Ailus
+ <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Ondrej Jirman <megi@xff.cz>, linux-media@vger.kernel.org,
+ phone-devel@vger.kernel.org, Rudraksha Gupta <guptarud@gmail.com>
+References: <20261219-imx258-add-reset-gpio-patch-v3-0-73b646022b18@mainlining.org>
+ <20261219-imx258-add-reset-gpio-patch-v3-1-73b646022b18@mainlining.org>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261219-imx258-add-reset-gpio-patch-v3-1-73b646022b18@mainlining.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Hyeonjun,
-
-Thanks for your patch.
-
-On 2026-12-20 03:49:50 +0900, Hyeonjun Hong wrote:
-> risp_conf_dma_prepare() returns -ENOMEM when the ConfigDMA buffer is
-> full, but none of the rppx1 block handlers that call it checks the
-> result of the write callback. rppx1_params() then returns 0, the
-> remaining register writes are dropped without notice and the truncated
-> configuration is queued.
+On 19/12/2026 17:52, Muzaffer Kadir via B4 Relay wrote:
+> From: Muzaffer Kadir <muzafferkadir@mainlining.org>
 > 
-> Keep counting the pairs in the writer once the buffer is full, without
-> storing them, and fail risp_io_params_buffer_prepare() with -ENOMEM if
-> the count is above the number of pairs that fit.
+> After enabling the sensor, a 0.4 millisecond delay is required before
+> the sensor is ready for CCI access.
 > 
-> As the result of the write callback is not used by any caller, change
-> rppx1_reg_write to return void to make that clear. The rcar-isp writer
-> is its only implementation.
-> 
-> Not tested on hardware. Build tested for arm64 with W=1, and the writer
-> and the prepare path were checked in a userspace model built with
-> AddressSanitizer.
-> 
-> Fixes: 2151350f60d1 ("media: rcar-isp: Add support for ISPCORE")
-> Suggested-by: Niklas Söderlund <niklas.soderlund@ragnatech.se>
-> Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-
-Reviewed-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
-
+> Link: https://lore.kernel.org/all/apF5oxsCf7MJt1lk@kekkonen.localdomain/T/#md6a0411e81a2e3a563c935348f2fb4f3d52df64f
+> Tested-by: Rudraksha Gupta <guptarud@gmail.com>
+> Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
 > ---
->  .../media/platform/renesas/rcar-isp/core-io.c | 21 ++++++++++++-------
->  include/media/rppx1.h                         |  2 +-
->  2 files changed, 14 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/media/platform/renesas/rcar-isp/core-io.c b/drivers/media/platform/renesas/rcar-isp/core-io.c
-> index 611dfbea52ad..1385d070f88e 100644
-> --- a/drivers/media/platform/renesas/rcar-isp/core-io.c
-> +++ b/drivers/media/platform/renesas/rcar-isp/core-io.c
-> @@ -503,20 +503,21 @@ struct risp_conf_dma_write_desc {
->  	unsigned int count;
->  };
->  
-> -static int risp_conf_dma_prepare(void *priv, u32 offset, u32 value)
-> +static void risp_conf_dma_prepare(void *priv, u32 offset, u32 value)
->  {
->  	struct risp_conf_dma_write_desc *desc = priv;
->  
-> -	/* Bounds check */
-> -	if (desc->count >= RISP_IO_PARAMS_MAX_PAIRS)
-> -		return -ENOMEM;
-> +	/*
-> +	 * Increment the number of pairs but ignore the write if it would
-> +	 * overflow the buffer. The count is checked before the buffer is
-> +	 * used to detect the overflow.
-> +	 */
-> +	desc->count++;
-> +	if (desc->count > RISP_IO_PARAMS_MAX_PAIRS)
-> +		return;
->  
->  	(*desc->buf++) = desc->base | offset;
->  	(*desc->buf++) = value;
-> -
-> -	desc->count++;
-> -
-> -	return 0;
->  }
->  
->  static int risp_io_params_buffer_prepare(struct vb2_buffer *vb)
-> @@ -541,6 +542,10 @@ static int risp_io_params_buffer_prepare(struct vb2_buffer *vb)
->  	if (ret)
->  		return ret;
->  
-> +	/* The writer can not fail, check that all pairs fit in the buffer. */
-> +	if (desc.count > RISP_IO_PARAMS_MAX_PAIRS)
-> +		return -ENOMEM;
-> +
->  	/* Fill params header. */
->  	cpu_addr[0] = desc.count;
->  	cpu_addr[1] = 0x0;
-> diff --git a/include/media/rppx1.h b/include/media/rppx1.h
-> index 2e761046db38..0ea4c7e41265 100644
-> --- a/include/media/rppx1.h
-> +++ b/include/media/rppx1.h
-> @@ -27,7 +27,7 @@ int rppx1_stop(struct rppx1 *rpp);
->  
->  bool rppx1_interrupt(struct rppx1 *rpp, u32 *isc);
->  
-> -typedef int (*rppx1_reg_write)(void *priv, u32 offset, u32 value);
-> +typedef void (*rppx1_reg_write)(void *priv, u32 offset, u32 value);
->  int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
->  		 rppx1_reg_write write, void *priv);
->  
-> -- 
-> 2.34.1
+>   drivers/media/i2c/imx258.c | 1 +
+>   1 file changed, 1 insertion(+)
 > 
 
--- 
-Kind Regards,
-Niklas Söderlund
+Reviewed-by: David Heidelberg <david@ixit.cz>
+
+> diff --git a/drivers/media/i2c/imx258.c b/drivers/media/i2c/imx258.c
+> index 14a8089653b6..81b1e14320e7 100644
+> --- a/drivers/media/i2c/imx258.c
+> +++ b/drivers/media/i2c/imx258.c
+> @@ -1131,6 +1131,7 @@ static int imx258_power_on(struct device *dev)
+>   		dev_err(dev, "failed to enable clock\n");
+>   		regulator_bulk_disable(IMX258_NUM_SUPPLIES, imx258->supplies);
+>   	}
+> +	fsleep(400);
+>   
+>   	return ret;
+>   }
+> 
+
