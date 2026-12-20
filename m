@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797760886;
-	b=d7AaYK7OHZBhaZ91XIqgmDO+5t9uFbf/HkuAzy7fmqdAZDpsvtJGpQOevCD4rl6+unIF
-	 zXinujsCiHMkXfPz8vc1aVkZNge2t8JPyLpOQBWoFLDrRb5FhtvZADYVgKvditP3AB9ac
-	 T0kw3VUZEiBHxowngW5e8/Zh7yJXxez4VqRY47fPl7vrVnTdsRsyNgChS5bKPNSmogr23
-	 +0Z7DjSljcyxQD5BNFluU2mI60/92PJCBHMZT6qTpyWMqHopFA9tAWXNVCjSIU2V85p2L
-	 lhVlkdimZZK7pRHQnnfE0NCiWCRoXDuMGb0R0Cq9e/VBPiAvu/zzscuvZ9+toubOn7g==
+	t=1797760877;
+	b=XtTXmv50T6Zub3ybvPkWhLlMynUlWCOBiuN3HFOEE5DLB2CBixR7E4DsChNhYi3pGBle
+	 mUJtqGDZ+r1TVv7tnAFKJznD1w4tUnp0AC/t6gWnf/1+RXwe577Hsr/ygyPKvlFg8OLJo
+	 iDpsaztaQmWd1tGLB798acDGFCaUbOVIVzZGXBs5iIC2ClWVRRhpG8UAC2oPnAN/Sa/2Y
+	 P1wNmY6iHy7BrAbGAv8vsYQ8SevB2qdK6GYIVZzYiYtVEe6ZMgmGqWHG8vrelZSDSsiZu
+	 somSEaYoWX5mFjJsf8vNBSWamKE1BvyyyxXQcanRoDlTc6mrIi4jdBDEstJT27Z2KNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797760886;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797760877;
 	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
 	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
 	 Received:Received:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type:X-MTK;
-	bh=CyQnUliCngHaquq4a6HTi4Jz4RllQbNZRxz+LXRWizI=;
-	b=dbtp4jjlMRG0RECmKgh5vg5fJozqNRCn3cMpJofGY5AZvYTAL4l+kM7Eh2tgA68YmLJI
-	 GY2IsLhsTouOrJDlQLgsXS/0qyALnd0M+UKWSFA2CS1d/BIbJuGIJwt8/7y9iTNgNe7e0
-	 3uaaERxX+fLpAri8LNUEDVdZ9TawIPbecUzo+OQ3FHSfVEqExCPuv4rPTmB8EphiJeUk+
-	 wBD7Gdp7hXw1Drl0V0U1JvCsaKBEDbu+e0GgU6pQkGqLgqrRIzrJrDdf71dLFmYJaT4dy
-	 f7LiMRI8mBaWhX0pRRt8M4LsGFe/Je5NMoDWOccVw9o8+Pq/jDfPHzWBs3O0x2vmHUg==
+	bh=dRYbPn2csXLM8vzhnzpynlaMaIpi9GSwsvyjnWRkRC0=;
+	b=Lt/0iPHbgi+bXN4HOLALvLv+zPGrsdALTq63Yr6zi1fj8lT9uYiWVoDXBmqqAk9GrT2N
+	 3qubOo3fuLdV6GLkyO3wRPaBRXuu+C/KNITpAbrcPDnfAwSna9w4uujeau9D7hx1Zswo7
+	 Q9Bs4iuLdoClfJPQ2FMJ8QN6EQldKMAJM/nEwKnzFGtK6jbizagYFeGlvo75R/x41C4M2
+	 kCPah9mMfIsIk8nUGGbCMJMYki8hkhchNNzRaSiWtHlDaI3V5A0/qtgKiaG9QgSaN2a5s
+	 AzeloJskDR/IgYKLXF7Xpmt3+2XN2xdGTt8AvjS+Sex/LwAex+iW//AcNeMubQG16FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mediatek.com;
 	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=fail reason="signature verification failed" header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=XgI6Nwme;
-	arc=none smtp.remote-ip=60.244.123.138
-Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=R3GXIwzB;
+	arc=none smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5993660A2627;
-	Sun, 20 Dec 2026 10:01:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5993660A2627
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAD4160A5BCB;
+	Sun, 20 Dec 2026 10:01:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAD4160A5BCB
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=XgI6Nwme
-X-UUID: 4f4f89aefc5c11f1b9cf3d4034dccee2-20261220
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=R3GXIwzB
+X-UUID: 48dd485efc5c11f1a7aecdb2598be72c-20261220
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=0rbAuWU8lVmyByHf+e8JsBATQthXCxdfAe07hk5cQzw=;
-	b=XgI6NwmeaMg6WwM79DZmStZbAbc0w1Phb8qZoiL8gLvvWiILYmWde5I+CTW9+wjX1YHv+APz1T18iivJVPaN1wMEhsraFWPtL7lB7tijXv8cAGXBGFEcj10AtQKKjon/jScYR6pWZ49MIioDLRiBgbIIGuM9jqj/PY1iAvxhj5A=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=dRYbPn2csXLM8vzhnzpynlaMaIpi9GSwsvyjnWRkRC0=;
+	b=R3GXIwzB5ey9zK2qiWXVrzw44ot93MYlTgeJydbqvcSmVKZT7kpPmeWQJLAvrJ2WHrMMkXIgD4bBuGvbhG0okdqHF3bz3kDRXQeQKKy3qRbmRQffovSKNs99rN/pjG+Rp4fligOenPf6mIFt3rRSoZOtyFtGKPQNHaQRsVvyolk=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:2d385ba5-a1a9-4e7e-9c3b-191a46afe959,IP:0,U
-	RL:0,TC:0,Content:0,EDM:-25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:-25
-X-CID-META: VersionHash:d36851b,CLOUDID:ab172b22-bdbe-4947-90a2-b6d10ffcbddc,B
+X-CID-O-INFO: VERSION:1.3.22,REQID:88aa2db3-e68a-4b60-acf4-d03f5c1f51f2,IP:0,U
+	RL:0,TC:0,Content:0,EDM:-25,RT:1,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:-24
+X-CID-META: VersionHash:d36851b,CLOUDID:6b172b22-bdbe-4947-90a2-b6d10ffcbddc,B
 	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
 	15|50|99,EDM:2,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,
 	COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
@@ -51,18 +51,18 @@ X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 4f4f89aefc5c11f1b9cf3d4034dccee2-20261220
-Received: from mtkmbs14n2.mediatek.inc [(172.21.101.76)] by mailgw01.mediatek.com
+X-UUID: 48dd485efc5c11f1a7aecdb2598be72c-20261220
+Received: from mtkmbs11n1.mediatek.inc [(172.21.101.185)] by mailgw02.mediatek.com
 	(envelope-from <kyrie.wu@mediatek.com>)
 	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1218597802; Sun, 20 Dec 2026 18:01:22 +0800
+	with ESMTP id 1504629029; Sun, 20 Dec 2026 18:01:11 +0800
 Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
  mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 20 Dec 2026 18:01:20 +0800
+ 15.2.2562.56; Sun, 20 Dec 2026 18:01:10 +0800
 Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
  mtkmbs11n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:01:19 +0800
+ 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:01:08 +0800
 From: Kyrie Wu <kyrie.wu@mediatek.com>
 To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<angelogioacchino.delregno@collabora.com>, Sakari Ailus
@@ -85,9 +85,9 @@ To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
 	<linux-kernel@vger.kernel.org>, <linux-media@vger.kernel.org>,
 	<llvm@lists.linux.dev>
-Subject: [PATCH 28/34] media: mediatek: vcodec: bound debugfs output lengths
-Date: Sun, 20 Dec 2026 18:00:22 +0800
-Message-ID: <20261220100028.2627682-29-kyrie.wu@mediatek.com>
+Subject: [PATCH 22/34] media: mediatek: vpu: synchronize IPI and watchdog unregister
+Date: Sun, 20 Dec 2026 18:00:16 +0800
+Message-ID: <20261220100028.2627682-23-kyrie.wu@mediatek.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
 References: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
@@ -104,152 +104,122 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 
-Use scnprintf for debugfs output so the accumulated offset counts bytes
-actually stored. snprintf returns the untruncated length, which can advance
-the offset past the allocation and make subsequent writes and the userspace
-copy exceed the buffer.
+Allow explicit VPU IPI and watchdog callback unregister and synchronize it
+with receive and watchdog callback execution. Registration currently
+rejects NULL callbacks and teardown cannot stop callbacks from using
+released private data.
 
-Keep the offset and copied length inside the allocation even when format
-strings or instance information exhaust the output space.
+Use an IRQ-safe lock for IPI callbacks and the existing VPU mutex for
+watchdog callbacks. Reject invalid callback IDs, including negative receive
+IDs, and initialize the IPI lock before interrupt registration.
 
-Fixes: 07b7e505ff13 ("media: mediatek: vcodec: Get each context resolution information")
+Fixes: 3003a180ef6b ("[media] VPU: mediatek: support Mediatek VPU")
 Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
 ---
- .../mediatek/vcodec/common/mtk_vcodec_dbgfs.c | 76 +++++++++----------
- 1 file changed, 38 insertions(+), 38 deletions(-)
+ drivers/media/platform/mediatek/vpu/mtk_vpu.c | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c
-index 30ee9815d06f..77f1f5eecf86 100644
---- a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c
-+++ b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c
-@@ -18,53 +18,53 @@ static void mtk_vdec_dbgfs_get_format_type(struct mtk_vcodec_dec_ctx *ctx, char
+diff --git a/drivers/media/platform/mediatek/vpu/mtk_vpu.c b/drivers/media/platform/mediatek/vpu/mtk_vpu.c
+index 5db903c28878..c4a9191a25fa 100644
+--- a/drivers/media/platform/mediatek/vpu/mtk_vpu.c
++++ b/drivers/media/platform/mediatek/vpu/mtk_vpu.c
+@@ -14,6 +14,7 @@
+ #include <linux/of_reserved_mem.h>
+ #include <linux/platform_device.h>
+ #include <linux/sched.h>
++#include <linux/spinlock.h>
+ #include <linux/sizes.h>
+ #include <linux/dma-mapping.h>
  
- 	switch (ctx->current_codec) {
- 	case V4L2_PIX_FMT_H264_SLICE:
--		curr_len = snprintf(buf + *used, total - *used,
--				    "\toutput format: h264 slice\n");
-+		curr_len = scnprintf(buf + *used, total - *used,
-+				     "\toutput format: h264 slice\n");
- 		break;
- 	case V4L2_PIX_FMT_VP8_FRAME:
--		curr_len = snprintf(buf + *used, total - *used,
--				    "\toutput format: vp8 slice\n");
-+		curr_len = scnprintf(buf + *used, total - *used,
-+				     "\toutput format: vp8 slice\n");
- 		break;
- 	case V4L2_PIX_FMT_VP9_FRAME:
--		curr_len = snprintf(buf + *used, total - *used,
--				    "\toutput format: vp9 slice\n");
-+		curr_len = scnprintf(buf + *used, total - *used,
-+				     "\toutput format: vp9 slice\n");
- 		break;
- 	case V4L2_PIX_FMT_HEVC_SLICE:
--		curr_len = snprintf(buf + *used, total - *used,
--				    "\toutput format: hevc slice\n");
-+		curr_len = scnprintf(buf + *used, total - *used,
-+				     "\toutput format: hevc slice\n");
- 		break;
- 	case V4L2_PIX_FMT_AV1_FRAME:
--		curr_len = snprintf(buf + *used, total - *used,
--				    "\toutput format: av1 slice\n");
-+		curr_len = scnprintf(buf + *used, total - *used,
-+				     "\toutput format: av1 slice\n");
- 		break;
- 	default:
--		curr_len = snprintf(buf + *used, total - *used,
--				    "\tunsupported output format: 0x%x\n",
--				    ctx->current_codec);
-+		curr_len = scnprintf(buf + *used, total - *used,
-+				     "\tunsupported output format: 0x%x\n",
-+				     ctx->current_codec);
- 	}
- 	*used += curr_len;
- 
- 	switch (ctx->capture_fourcc) {
- 	case V4L2_PIX_FMT_MM21:
--		curr_len = snprintf(buf + *used, total - *used,
--				    "\tcapture format: MM21\n");
-+		curr_len = scnprintf(buf + *used, total - *used,
-+				     "\tcapture format: MM21\n");
- 		break;
- 	case V4L2_PIX_FMT_MT21C:
--		curr_len = snprintf(buf + *used, total - *used,
--				    "\tcapture format: MT21C\n");
-+		curr_len = scnprintf(buf + *used, total - *used,
-+				     "\tcapture format: MT21C\n");
- 		break;
- 	case V4L2_PIX_FMT_MT2110T:
--		curr_len = snprintf(buf + *used, total - *used,
--				    "\tcapture format: MT2110T (10bit tile mode)\n");
-+		curr_len = scnprintf(buf + *used, total - *used,
-+				     "\tcapture format: MT2110T (10bit tile mode)\n");
- 		break;
- 	case V4L2_PIX_FMT_MT2110R:
--		curr_len = snprintf(buf + *used, total - *used,
--				    "\tcapture format: MT2110R (10bit raster mode)\n");
-+		curr_len = scnprintf(buf + *used, total - *used,
-+				     "\tcapture format: MT2110R (10bit raster mode)\n");
- 		break;
- 	default:
--		curr_len = snprintf(buf + *used, total - *used,
--				    "\tunsupported capture format: 0x%x\n",
--				    ctx->capture_fourcc);
-+		curr_len = scnprintf(buf + *used, total - *used,
-+				     "\tunsupported capture format: 0x%x\n",
-+				     ctx->capture_fourcc);
- 	}
- 	*used += curr_len;
- }
-@@ -73,21 +73,21 @@ static void mtk_vdec_dbgfs_get_help(char *buf, int *used, int total)
+@@ -202,6 +203,7 @@ struct share_obj {
+  *			processes wake up, they will check the condition
+  *			"ipi_id_ack" to run the corresponding action or
+  *			go back to sleep.
++ * @ipi_lock: Protects IPI callback registration and lifetime
+  * @ipi_id_ack:		The ACKs for registered IPI function sending
+  *			interrupt to VPU
+  *
+@@ -212,6 +214,8 @@ struct mtk_vpu {
+ 	struct vpu_run run;
+ 	struct vpu_wdt wdt;
+ 	struct vpu_ipi_desc ipi_desc[IPI_VPU_MAX];
++	/* Protects registered IPI callbacks and their private data. */
++	spinlock_t ipi_lock;
+ 	struct share_obj __iomem *recv_buf;
+ 	struct share_obj __iomem *send_buf;
+ 	struct device *dev;
+@@ -290,17 +294,20 @@ int vpu_ipi_register(struct platform_device *pdev,
  {
- 	int curr_len;
+ 	struct mtk_vpu *vpu = platform_get_drvdata(pdev);
+ 	struct vpu_ipi_desc *ipi_desc;
++	unsigned long flags;
  
--	curr_len = snprintf(buf + *used, total - *used,
--			    "help: (1: echo -'info' > vdec 2: cat vdec)\n");
-+	curr_len = scnprintf(buf + *used, total - *used,
-+			     "help: (1: echo -'info' > vdec 2: cat vdec)\n");
- 	*used += curr_len;
+ 	if (!vpu) {
+ 		dev_err(&pdev->dev, "vpu device in not ready\n");
+ 		return -EPROBE_DEFER;
+ 	}
  
--	curr_len = snprintf(buf + *used, total - *used,
--			    "\t-picinfo: get resolution\n");
-+	curr_len = scnprintf(buf + *used, total - *used,
-+			     "\t-picinfo: get resolution\n");
- 	*used += curr_len;
+-	if (id < IPI_VPU_MAX && handler) {
++	if ((unsigned int)id < IPI_VPU_MAX) {
+ 		ipi_desc = vpu->ipi_desc;
++		spin_lock_irqsave(&vpu->ipi_lock, flags);
+ 		ipi_desc[id].name = name;
+ 		ipi_desc[id].handler = handler;
+ 		ipi_desc[id].priv = priv;
++		spin_unlock_irqrestore(&vpu->ipi_lock, flags);
+ 		return 0;
+ 	}
  
--	curr_len = snprintf(buf + *used, total - *used,
--			    "\t-format: get output & capture queue format\n");
-+	curr_len = scnprintf(buf + *used, total - *used,
-+			     "\t-format: get output & capture queue format\n");
- 	*used += curr_len;
- }
+@@ -401,12 +408,14 @@ static void vpu_wdt_reset_func(struct work_struct *ws)
+ 	mutex_unlock(&vpu->vpu_mutex);
+ 	vpu_clock_disable(vpu);
  
- static ssize_t mtk_vdec_dbgfs_write(struct file *filp, const char __user *ubuf,
--				    size_t count, loff_t *ppos)
-+				     size_t count, loff_t *ppos)
- {
- 	struct mtk_vcodec_dec_dev *vcodec_dev = filp->private_data;
- 	struct mtk_vcodec_dbgfs *dbgfs = &vcodec_dev->dbgfs;
-@@ -132,16 +132,16 @@ static ssize_t mtk_vdec_dbgfs_read(struct file *filp, char __user *ubuf,
- 	list_for_each_entry(dbgfs_inst, &dbgfs->dbgfs_head, node) {
- 		ctx = dbgfs_inst->vcodec_ctx;
- 
--		curr_len = snprintf(buf + used_len, total_len - used_len,
--				    "inst[%d]:\n ", ctx->id);
-+		curr_len = scnprintf(buf + used_len, total_len - used_len,
-+				     "inst[%d]:\n ", ctx->id);
- 		used_len += curr_len;
- 
- 		if (dbgfs_index[MTK_VDEC_DBGFS_PICINFO]) {
--			curr_len = snprintf(buf + used_len, total_len - used_len,
--					    "\treal(%dx%d)=>align(%dx%d) 10bit(%d)\n",
--					    ctx->picinfo.pic_w, ctx->picinfo.pic_h,
--					    ctx->picinfo.buf_w, ctx->picinfo.buf_h,
--					    ctx->is_10bit_bitstream);
-+			curr_len = scnprintf(buf + used_len, total_len - used_len,
-+					     "\treal(%dx%d)=>align(%dx%d) 10bit(%d)\n",
-+					     ctx->picinfo.pic_w, ctx->picinfo.pic_h,
-+					     ctx->picinfo.buf_w, ctx->picinfo.buf_h,
-+					     ctx->is_10bit_bitstream);
- 			used_len += curr_len;
++	mutex_lock(&vpu->vpu_mutex);
+ 	for (index = 0; index < VPU_RST_MAX; index++) {
+ 		if (handler[index].reset_func) {
+ 			handler[index].reset_func(handler[index].priv);
+ 			dev_dbg(vpu->dev, "wdt handler func %d\n", index);
  		}
+ 	}
++	mutex_unlock(&vpu->vpu_mutex);
+ }
  
+ int vpu_wdt_reg_handler(struct platform_device *pdev,
+@@ -423,7 +432,7 @@ int vpu_wdt_reg_handler(struct platform_device *pdev,
+ 
+ 	handler = vpu->wdt.handler;
+ 
+-	if (id < VPU_RST_MAX && wdt_reset) {
++	if ((unsigned int)id < VPU_RST_MAX) {
+ 		dev_dbg(vpu->dev, "wdt register id %d\n", id);
+ 		mutex_lock(&vpu->vpu_mutex);
+ 		handler[id].reset_func = wdt_reset;
+@@ -746,9 +755,11 @@ static void vpu_ipi_handler(struct mtk_vpu *vpu)
+ 	struct vpu_ipi_desc *ipi_desc = vpu->ipi_desc;
+ 	unsigned char data[SHARE_BUF_SIZE];
+ 	s32 id = readl(&rcv_obj->id);
++	unsigned long flags;
+ 
+ 	memcpy_fromio(data, rcv_obj->share_buf, sizeof(data));
+-	if (id < IPI_VPU_MAX && ipi_desc[id].handler) {
++	spin_lock_irqsave(&vpu->ipi_lock, flags);
++	if (id >= 0 && id < IPI_VPU_MAX && ipi_desc[id].handler) {
+ 		ipi_desc[id].handler(data, readl(&rcv_obj->len),
+ 				     ipi_desc[id].priv);
+ 		if (id > IPI_VPU_INIT) {
+@@ -758,6 +769,7 @@ static void vpu_ipi_handler(struct mtk_vpu *vpu)
+ 	} else {
+ 		dev_err(vpu->dev, "No such ipi id = %d\n", id);
+ 	}
++	spin_unlock_irqrestore(&vpu->ipi_lock, flags);
+ }
+ 
+ static int vpu_ipi_init(struct mtk_vpu *vpu)
+@@ -822,6 +834,7 @@ static int mtk_vpu_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 
+ 	vpu->dev = &pdev->dev;
++	spin_lock_init(&vpu->ipi_lock);
+ 	vpu->reg.tcm = devm_platform_ioremap_resource_byname(pdev, "tcm");
+ 	if (IS_ERR((__force void *)vpu->reg.tcm))
+ 		return PTR_ERR((__force void *)vpu->reg.tcm);
