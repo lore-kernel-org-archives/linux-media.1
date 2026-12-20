@@ -1,97 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797787246;
-	b=3zb+xZgzoRM7+nZlp8K084KRRmZ4Zm7vXaOdCFby5Zx/zPl3h/xNfurI9xO/x3GQ5G6u
-	 Ud7YNPzPe2Rj91ElHd4n8QoVXBG2ey/IFmXHmW1DHkMmKcHoslWYbr0Xz0Y4RFUfr7R9H
-	 HFQj1ayrTxSHRwD1L9JnEh+iGypAExXZUxszaea55OpynJXosFLKBd+vcFW2qEGqAqxVS
-	 IUl5ut4ZwkGVGVWryA02toLnbHfXJfPG6VLqGvp0BTMhVLi8JKgeWrZV0PMnAtBBQGfFf
-	 DSVVAxAO6/1r840qs+kFbrdICqHtDGgXxXlUdeKa5uWzQ0hjrnWXPUkGF8Rs32XREnA==
+	t=1797789302;
+	b=P7W/acGwQGkz8wjTJSLUaOeG/ZB+hwtQwTK+euIStxm6HKldk+sfEryo+eRGCLS4cuW8
+	 AKBK3enRpSflRLRx60li5vMocDhdLX63JSAQ24gjNLoIOe2gBeoxoAr8Pt1mlggiIrjAj
+	 4WmhD2MqOlsYJ+RfY6tuwfZ9eAVd9agNPDREVkXdpfBiIoHFBhD4p5OIizHdz26bDR7ox
+	 dLpzxeoavC7wC2XFw+6CdYxor4bxaJx2/F7VviFPQeg1YdtqiHAQP+oDIa3nh1oAeFic/
+	 vkZNRmLsWUHlCkAGiCCJLVJ+Aw1UOO2ToeVAxT0052gsG14Jnk5TG/VIW/96ZM3EUSA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797787246;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=1JVGnt+rnpBTK59dc1dRV8SVys/vTBxLcUoGq+tkK+4=;
-	b=gJovQQdQOAnKqgBmRL1vsyIiGWiTWiHSRDMI/POGFqnz48v4QxXZYcRU5N8DNRsbMjZR
-	 KU8L/NZ7F3Afr4wVS1HAujN4QcPAzdzjHlP1HIkZhxZpIa4w1LV+lIqsxFXaXpgQ6px5G
-	 E0nLIoJr4+dt/JFHh22vyfafU3L3UHXzQESR916zvy4ZTEMXQW6dUC9d8HAlV8ZWKbMmB
-	 5P+jWrgR17Vw8LRcJffmA/9gr2e6EdAN/tNwGdpy1AkowDmalJaP7I5Adyd0UGNQUiai+
-	 zfIZPL6Porvgc5nyPctaFbhMfHzllaFKDZ3sENv37YrkKBs251xhAfxk12vD/lyjitw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797789302;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fxyxdolsBtvrkTD4i8n0ABRz1kK5LE8FulfsWFcPu1M=;
+	b=pZSyuiFPmuHAtriLlAyVd8LESKffJ7LGcTRdm5RI4x2Dhj55f/HkOAI1gOJMs8LOYbF9
+	 +j5rszBaJuMeWjSbEaTya1DORn2UZylysTKsb5nRDbDeswBCrK9rwlUBazh4ZPqu2o9Fl
+	 0DkYxqs/A/lZzJwUK0yvY/PfMAX+mLdFXlJpHpzWMqyc1WlwqqfXm0go16mx7rgqdPOke
+	 hVhnJq3CGVXHwoImj5OHMcCyGBNLx5/6/5MgRWiCjcCuubmCnC2CFF90LY8h/kylacLRs
+	 SYKFE+yvU+l09rlZahQn98PP0W24nxNhuw7yl+hukLBYDONMZ6Q2Iq2XXpqDKHQ0dbQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g0BxoMpH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SMK3dE0A;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 761D3606A334;
+	Sun, 20 Dec 2026 17:55:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SMK3dE0A
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797789302;
+	b=BNR+3k4mP8I3gdrH7PoyjBHAOZZWP+hLfsJQ/BbKlTZAouaoPUzeDdac6qAdigcWdXE+
+	 4wAzj9JKQRsB/kvmiEiKBTs26OauB4AB39nZ/kqYkH9JOSOKu0IrkS+PtenclB5Q3EjTD
+	 D/jvF/xdYnSraF8zB6mGiwqaYpXDG+SAaO8XHj9UbJM8ZV+ax826m2ELr6mxDFY5aCXiT
+	 5T4l3wPDMjmfHpkvqn+mxps9OgLrTv5WWW9chp8bYdPwPvDhj+NPO8s+AP6AyQv23snhh
+	 fonbbHg3WGJbF2drUbwgbhshX2GGbKgRXHlYHhYT22eI/JHD0959R6DRBLb3lOamsCQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797789302;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fxyxdolsBtvrkTD4i8n0ABRz1kK5LE8FulfsWFcPu1M=;
+	b=H+m7d77QnAXdN2cNlEtKVu90+wlrmKggs+8+OrYloTzX+/1Hz87MfzrMQLmKrzZ1bwSi
+	 LPazfVK6aYJOOGOyJaQE/I1yCmpIlj2Yj0MQRORi1ijBgsOYsCR+z1ISvqU66JIDmr+Iy
+	 fQ6Qw5bZVbc4d0S3IURnZqlCgmWXEi3IBK5ApEXtPzw7nNmZ2tQRwJjbQdnb+kztmPNM/
+	 iTtMpqwpWjKoUBvpQQ32wyYQNqdhfb+smk3Nq9zZ9Kk5mYXmZMxs//1g6VQfKq3wSVuOy
+	 JqHB8XTqp9EYthi08Uco9MhaJ4iONnXnn8TmQG5Igh61TSjyS24oAwyYnxUj9Wewgqw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA069606A332
-	for <linux-media@vger.kernel.org>; Sun, 20 Dec 2026 17:20:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA069606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g0BxoMpH
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b8c60e0d39so4410743a12.2
-        for <linux-media@vger.kernel.org>; Sun, 20 Dec 2026 09:20:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797787244; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dVvJsqSFGj/y+INyO06rPHgOVhzZJFOtqzfox27fvHiB1MksN/krTIY5UTCSxc2tjv
-         dPB25S9zGFJKcZ/6HLbVH+y5oTdJ7HwKuKNhCbBh5tsPivWntmX1ib673YnzJROIXd31
-         ziDBT7+xWMAPA5MpbpDYPfJJ6WPycg85Xv7ZbDvtjbQn8j4g+EzZ3jJLhxlG9HDqX3Yd
-         CaHJF5tALoMd4/b4FW5TA0kX7oLLUteM1maIHMVcxCVaPt6IAHhYthED7SZF2cWkXFW/
-         ZOY/doV+e1VTsARDab0mZk77WE29Yg4uC157/aLQxf1wKsJw8l/haoSkCOnVfg3Wn5Pf
-         ADkA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=1JVGnt+rnpBTK59dc1dRV8SVys/vTBxLcUoGq+tkK+4=;
-        fh=2rQQ0rUdJIR/iJEiMDquuVWhT3qMmE0zoUVLHfbH0Yc=;
-        b=AAi5UNQ9hRY/2bCGGJZbduOy65bF/4ISoXazU3Zwbx653+qGC/0tJ8akpQZfW5uTC9
-         BdwMZAjAq8YeaOckdaWoWC5M6Ygs0mSGS3kDOwJHRd/SbpcE+gWlXWkLD8Yiw4fGJyXs
-         0AAntJVBAdyHMR4PLqlkAFchLHiwyo50aJgJnToFWbRb/VjWTmPNJORO2Q3ynpYMT3+s
-         pqo8w2d514YaGX2hN91+Q0dAuI3sWKqA3kTLl/NtoY/5RaA/hOkV8B+9VOAMKl1dD0L4
-         RuKQq0T5Oz3IxuzAqB8vopmH2AhfpWv0jxW3KO/y+QQoHS2E4V0YTFqGkQe1PXEYyhvc
-         A7Mg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797787244; x=1798392044; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1JVGnt+rnpBTK59dc1dRV8SVys/vTBxLcUoGq+tkK+4=;
-        b=g0BxoMpH40S6qID6wrw3asqKxyTl5S+pR28IZB2H6dWsD42w/+ZaXC2fY7QgR3Zfhz
-         amdZ9uyN+Ta4F8rU/A7LuYYu76RPapMn81JtfAJAwBU7l4gc7iE+5iRRMhrxCjOKq/st
-         lFFNuxSH8ECHFatuXpAfefPd2LGECuSvskAVHD072Yj5BWrs3BPJkBKMfmdeU3Gmu6/n
-         ZtVvXPXCftKoPltub55EM33OLFaRQeGb2nKuZa6obb49/kzQ7y167Q8ZzlCsMFZIIu+v
-         4WnBNGnv2EXESw2I7N8XfGl+EfkMnO8U+5J3qwzwaac8esiwU53YnOb+FdclLdPnkezK
-         CNOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797787244; x=1798392044;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=1JVGnt+rnpBTK59dc1dRV8SVys/vTBxLcUoGq+tkK+4=;
-        b=NJkegJvG8FfaDUdxw3KiTeLtTy0vR2f1RIXxioYuJVXvOw4RO7wG2e69F7/4lueASR
-         DlufvY3y4dquJmzD7MNgvd4McO2B9ECISfoIZ4tufsnHnJ83DSKP//CNHcrsyu7kWyDp
-         EsxGWVZg+H+D3WB8X2pbGjpg5FIdZbOVNF77TjT4ad0wW5TeN6q9M49/s7GWvfYO7457
-         Q+nMEsKmJpHR7xqrnxCJVq+qKwTjMiiQdy/Rtkwz/dJahY1Mq4fLcnPSaDkKMXGwxZPD
-         E23f+lCsRZvFuwmNPSvFfi04/fRk9HtY6TXaCrwp4JX9gxM0jevgN8VVPjWs70JOlB1z
-         qpyg==
-X-Gm-Message-State: AB4q+uFKXvo7e4u/m+UqZOQzpfOoxTiNV7oBjcn9aINxBweM3ZIgkC2l
-	ddmRf5DOvhEKMKw6OEt49sdSl+mVZr+Shv7MVBwqhpJsJEm4TFVW2zRgy6VjKGyeCPnXqb82VoQ
-	mvo7ZeiIQ7NKn51VhEqMti+FfCUToOzH+rA==
-X-Gm-Gg: AZFdTZfa5q45r4+Z8Fl4VcZF5C9Pq8OPaERRVfUtPinj/A7oEHC+SS98mYOusgRf5fr
-	oBsmYXZ/rhVeGGLzuSKcYo7716OytTh71zG/JfAee1IbaK5vLR8Z55FR70tNJ3TYbZmVX/DLHuP
-	CgUZf9dmByp89NlYh5MISIkhKLQrGeQ4vnsIvCL2J1sn3FJaP24Aa1kSpAMyFXHe/UM3WdIIcVV
-	EqImbV6uCzY/3RX7lmADdWsFClsKlG8vOcdZY8PiSxzVjZqfnacIMtNyesrbw+lQDcNwl/bb2lp
-	TO1yCOqDpMlnnXFhBxHeKm0JuymFjgSoNN0xeH8t5s9r0zUbbI5+DlQiwPccedAFKSSOqgniVZG
-	//KZ1lkt3/kJhSYlXQFalT2dcEusW7u63kjI5s4dQ3W6dg4he8HuyVRl0
-X-Received: by 2002:a05:6402:1f44:b0:6d0:1dec:91a1 with SMTP id
- 4fb4d7f45d1cf-6d01dec9557mr965314a12.17.1797787243972; Sun, 20 Dec 2026
- 09:20:43 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sun, 20 Dec 2026 09:20:43 -0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 746771F000DB;
+	Sun, 20 Dec 2026 17:55:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797789302;
+	bh=fxyxdolsBtvrkTD4i8n0ABRz1kK5LE8FulfsWFcPu1M=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
+	b=SMK3dE0AdMDW6ZkmN16oGr5j1QF6Zi4e572B9Jd+IwXl6k3cgqW/Vzgn7xD0myv8D
+	 ksku7dI2XwB47BYDiUziZ/HekdzICN71v3lOhF5UZ7GjA8awWKCDB+k3V7N854HVja
+	 avQdii2/2HbIrIJf8GgZU0n8tcMGx5QhoX2IDw1kVvJu/9xmW1DvykPjwC04DnKZ+f
+	 ta93c29hnuze078I+bkA5Ik+pJs7kyL+PkM5gY+tElvu9bEUTW8x9sPnXxbcCDxOhs
+	 U3BG8LLbHg4LzcWjT2O/r23/rWYB5/sYEdvultrFRhgObu9xkpcXPbGOgNfW5TeHBC
+	 h0W0rrSGKjgIA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id F423455D80;
+	Sun, 20 Dec 2026 17:55:00 +0000 (UTC)
+From: Jialin Yang via B4 Relay <devnull+zeshimengxin71453.gmail.com@kernel.org>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Arec Kao <arec.kao@intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: Jialin Yang <zeshimengxin71453@gmail.com>
+Subject: [PATCH v3 2/2] media: i2c: ov8856: implement get_selection pad op
+Date: Mon, 21 Dec 2026 01:55:01 +0800
+Message-Id: <20261220-ov13b10-ov8856-get-selection-v3-2-4ac935296ce1@gmail.com>
+In-Reply-To: <20261220-ov13b10-ov8856-get-selection-v3-0-4ac935296ce1@gmail.com>
+References: <20261220-ov13b10-ov8856-get-selection-v3-0-4ac935296ce1@gmail.com>
+X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -101,120 +91,238 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Leandro <noskoski@gmail.com>
-Date: Sun, 20 Dec 2026 09:20:43 -0800
-X-Gm-Features: Aa3M54qFWkhmOcazg0EHVv368BQbJFVSGAO6TCXmjgSL2iRraAjujydzlKf9T-c
-Message-ID: <CAJoRnD2edTfjsVX==RBZmB9rX+G=S0M=npUmEJDjH9mQOQrYtg@mail.gmail.com>
-Subject: Re: ivsc_ace: "switch camera to host failed: -110" on Dell XPS 9320,
- OVTI01A0 never enumerated
-To: linux-media@vger.kernel.org
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, Lixu Zhang <lixu.zhang@intel.com>
-Content-Type: text/plain; charset="UTF-8"
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797789299; l=7142;
+ i=zeshimengxin71453@gmail.com; s=20261218; h=from:subject:message-id;
+ bh=VRrTFpM6SiMTGBhnNXHLAHMC8Cyh6cTFduqgs33yN2U=;
+ b=H65Tv8SFOl9PXu/vz84WcbMTyj3IKrA75iXU6ro296oy5jntHw5ZM/Vgkj9KiHUuBPK1lrxDy
+ xXbPZTslbTHAh03o28+/uOtb/eGD+/L90L4FoS4AEA+RCDtLEch4NJH
+X-Developer-Key: i=zeshimengxin71453@gmail.com; a=ed25519;
+ pk=xGA/zC6CKBm/ULj4hGbl9eLGeKlmdx5kfHaEtEOCjVI=
+X-Endpoint-Received: by B4 Relay for zeshimengxin71453@gmail.com/20261218
+ with auth_id=1923
+X-Original-From: Jialin Yang <zeshimengxin71453@gmail.com>
+Reply-To: zeshimengxin71453@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi,
+From: Jialin Yang <zeshimengxin71453@gmail.com>
 
-I'm following up on this report from Aaron Blasko:
-https://lore.kernel.org/linux-media/bf3226bd-cf95-40c1-8440-47c8d622df16@gmail.com/
+Implement the V4L2 subdev get_selection pad operation for the OV8856
+sensor, reporting V4L2_SEL_TGT_NATIVE_SIZE, V4L2_SEL_TGT_CROP_BOUNDS,
+V4L2_SEL_TGT_CROP_DEFAULT and per-mode V4L2_SEL_TGT_CROP for both active
+and try states.
 
-I can reproduce the timeout on another Dell XPS 9320. I traced both
-waits in mei_ace_send() using temporary kprobes on the stock Arch
-modules. The first host ownership command gets a matching ACK with
-status 0. The second wait expires.
+The native size is the full 3296x2480 pixel array and the default crop
+bounds are the 3280x2464 active area starting at (8, 8).  Each mode's
+crop rectangle is derived from that mode's sensor window registers
+(0x3800..0x3814) in native array coordinates.  Initialize the try crop
+in ov8856_open() and update it on V4L2_SUBDEV_FORMAT_TRY in
+ov8856_set_format().
 
-System
+Without get_selection, libcamera logs ENOTTY for targets 2/1/0
+(CROP_BOUNDS, CROP_DEFAULT, CROP) and falls back to guessed pixel array
+dimensions.
 
-  Dell XPS 9320, SKU 0AF3, board 01WVPN, i7-1260P, BIOS 2.34.0
-  Camera enabled in BIOS, IVSC silicon stepping 0:2
-  Arch Linux 7.3.6-arch1-2, linux-firmware-intel 20261124-1
-  IPU6 8086:465d, IVSC SPI via Intel LJCA 8086:0b63
-  Stock ipu_bridge and ivsc_ace, libcamera 0.7.2
+Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
+---
+Changes in v3:
+- Updated ov8856_get_selection() to accept the new
+  const struct v4l2_subdev_client_info *ci parameter in
+  media-committers.git next, fixing the build error reported by kernel
+  test robot.
+- v2: https://lore.kernel.org/r/20261218-ov13b10-ov8856-get-selection-v2-0-c137ffb247a5@gmail.com/
 
-I booted with modprobe.blacklist=ivsc_ace, waited for ivsc_csi to
-bind, armed the probes and loaded the stock ACE module explicitly
-about 66 seconds into boot. IPU6 had already reported OVTI01A0 at
-14 seconds. Normal automatic loading also produces -110.
+Changes in v2:
+- Rebased onto media-committers.git next at
+  <fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa> as requested by the media CI
+  robot.
+- Resent without mail-client line wrapping; no functional changes from v1.
+- v1: https://lore.kernel.org/r/CAJ5MVFJB=-uNBm2gErKXbzoZgoEpFV14bJtzFVdc+F=o8RUSAA@mail.gmail.com/
 
-First load, trace clock in seconds, command IDs in decimal
+ drivers/media/i2c/ov8856.c | 89 +++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 88 insertions(+), 1 deletion(-)
 
-  66.339233  mei_cldev_send returned 24
-  66.343941  ACK ID 26
-  66.344052  ACK status 0
-  66.356904  mei_cldev_send returned 8
-  66.361184  ACK ID 19 (switch camera to host)
-  66.361288  first wait returned 4996
-  66.361292  ACK status 0
-  71.447642  second wait returned 0
-  71.447648  ace_set_camera_owner returned -110
+diff --git a/drivers/media/i2c/ov8856.c b/drivers/media/i2c/ov8856.c
+index 8e5fe1a..aee2454 100644
+--- a/drivers/media/i2c/ov8856.c
++++ b/drivers/media/i2c/ov8856.c
+@@ -101,6 +101,14 @@
+ #define OV8856_REG_MIRROR_OP_1			BIT(1)
+ #define OV8856_REG_MIRROR_OP_2			BIT(2)
+ 
++/* Pixel array geometry (full 3296x2480 array, 3280x2464 active area) */
++#define OV8856_NATIVE_WIDTH			3296
++#define OV8856_NATIVE_HEIGHT			2480
++#define OV8856_PIXEL_ARRAY_LEFT			8
++#define OV8856_PIXEL_ARRAY_TOP			8
++#define OV8856_PIXEL_ARRAY_WIDTH		3280
++#define OV8856_PIXEL_ARRAY_HEIGHT		2464
++
+ #define to_ov8856(_sd)			container_of(_sd, struct ov8856, sd)
+ 
+ static const char * const ov8856_supply_names[] = {
+@@ -147,6 +155,9 @@ struct ov8856_mode {
+ 	/* Link frequency needed for this resolution */
+ 	u32 link_freq_index;
+ 
++	/* Analog crop rectangle in native array coordinates */
++	struct v4l2_rect crop;
++
+ 	/* Sensor register settings for this resolution */
+ 	const struct ov8856_reg_list reg_list;
+ 
+@@ -1482,6 +1493,12 @@ static const struct ov8856_lane_cfg lane_cfg_2 = {
+ 		.hts = 1928,
+ 		.vts_def = 2488,
+ 		.vts_min = 2488,
++		.crop = {
++			.left = 8,
++			.top = 8,
++			.width = 3280,
++			.height = 2464,
++		},
+ 		.reg_list = {
+ 			.num_of_regs =
+ 			ARRAY_SIZE(lane_2_mode_3280x2464),
+@@ -1497,6 +1514,12 @@ static const struct ov8856_lane_cfg lane_cfg_2 = {
+ 		.hts = 3168,
+ 		.vts_def = 1514,
+ 		.vts_min = 1514,
++		.crop = {
++			.left = 8,
++			.top = 8,
++			.width = 3280,
++			.height = 2464,
++		},
+ 		.reg_list = {
+ 			.num_of_regs =
+ 			ARRAY_SIZE(lane_2_mode_1640x1232),
+@@ -1533,6 +1556,12 @@ static const struct ov8856_lane_cfg lane_cfg_4 = {
+ 			.hts = 1928,
+ 			.vts_def = 2488,
+ 			.vts_min = 2488,
++			.crop = {
++				.left = 8,
++				.top = 8,
++				.width = 3280,
++				.height = 2464,
++			},
+ 			.reg_list = {
+ 				.num_of_regs =
+ 				 ARRAY_SIZE(lane_4_mode_3280x2464),
+@@ -1548,6 +1577,12 @@ static const struct ov8856_lane_cfg lane_cfg_4 = {
+ 			.hts = 3820,
+ 			.vts_def = 1256,
+ 			.vts_min = 1256,
++			.crop = {
++				.left = 8,
++				.top = 8,
++				.width = 3280,
++				.height = 2464,
++			},
+ 			.reg_list = {
+ 				.num_of_regs =
+ 				 ARRAY_SIZE(lane_4_mode_1640x1232),
+@@ -1563,6 +1598,12 @@ static const struct ov8856_lane_cfg lane_cfg_4 = {
+ 			.hts = 1932,
+ 			.vts_def = 2482,
+ 			.vts_min = 2482,
++			.crop = {
++				.left = 16,
++				.top = 16,
++				.width = 3264,
++				.height = 2448,
++			},
+ 			.reg_list = {
+ 				.num_of_regs =
+ 				 ARRAY_SIZE(lane_4_mode_3264x2448),
+@@ -1578,6 +1619,12 @@ static const struct ov8856_lane_cfg lane_cfg_4 = {
+ 			.hts = 1932,
+ 			.vts_def = 2482,
+ 			.vts_min = 2482,
++			.crop = {
++				.left = 16,
++				.top = 16,
++				.width = 3264,
++				.height = 2448,
++			},
+ 			.reg_list = {
+ 				.num_of_regs =
+ 				 ARRAY_SIZE(lane_4_mode_1632x1224),
+@@ -2143,6 +2190,7 @@ static int ov8856_set_format(struct v4l2_subdev *sd,
+ 	ov8856_update_pad_format(ov8856, mode, &fmt->format);
+ 	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY) {
+ 		*v4l2_subdev_state_get_format(sd_state, fmt->pad) = fmt->format;
++		*v4l2_subdev_state_get_crop(sd_state, fmt->pad) = mode->crop;
+ 	} else {
+ 		ov8856->cur_mode = mode;
+ 		__v4l2_ctrl_s_ctrl(ov8856->link_freq, mode->link_freq_index);
+@@ -2190,6 +2238,41 @@ static int ov8856_get_format(struct v4l2_subdev *sd,
+ 	return 0;
+ }
+ 
++static int ov8856_get_selection(struct v4l2_subdev *sd,
++				const struct v4l2_subdev_client_info *ci,
++				struct v4l2_subdev_state *sd_state,
++				struct v4l2_subdev_selection *sel)
++{
++	struct ov8856 *ov8856 = to_ov8856(sd);
++
++	switch (sel->target) {
++	case V4L2_SEL_TGT_CROP:
++		mutex_lock(&ov8856->mutex);
++		if (sel->which == V4L2_SUBDEV_FORMAT_TRY)
++			sel->r = *v4l2_subdev_state_get_crop(sd_state,
++							     sel->pad);
++		else
++			sel->r = ov8856->cur_mode->crop;
++		mutex_unlock(&ov8856->mutex);
++		return 0;
++	case V4L2_SEL_TGT_NATIVE_SIZE:
++		sel->r.left = 0;
++		sel->r.top = 0;
++		sel->r.width = OV8856_NATIVE_WIDTH;
++		sel->r.height = OV8856_NATIVE_HEIGHT;
++		return 0;
++	case V4L2_SEL_TGT_CROP_DEFAULT:
++	case V4L2_SEL_TGT_CROP_BOUNDS:
++		sel->r.left = OV8856_PIXEL_ARRAY_LEFT;
++		sel->r.top = OV8856_PIXEL_ARRAY_TOP;
++		sel->r.width = OV8856_PIXEL_ARRAY_WIDTH;
++		sel->r.height = OV8856_PIXEL_ARRAY_HEIGHT;
++		return 0;
++	}
++
++	return -EINVAL;
++}
++
+ static int ov8856_enum_mbus_code(struct v4l2_subdev *sd,
+ 				 struct v4l2_subdev_state *sd_state,
+ 				 struct v4l2_subdev_mbus_code_enum *code)
+@@ -2229,10 +2312,13 @@ static int ov8856_enum_frame_size(struct v4l2_subdev *sd,
+ static int ov8856_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
+ {
+ 	struct ov8856 *ov8856 = to_ov8856(sd);
++	const struct ov8856_mode *default_mode =
++		&ov8856->priv_lane->supported_modes[0];
+ 
+ 	mutex_lock(&ov8856->mutex);
+-	ov8856_update_pad_format(ov8856, &ov8856->priv_lane->supported_modes[0],
++	ov8856_update_pad_format(ov8856, default_mode,
+ 				 v4l2_subdev_state_get_format(fh->state, 0));
++	*v4l2_subdev_state_get_crop(fh->state, 0) = default_mode->crop;
+ 	mutex_unlock(&ov8856->mutex);
+ 
+ 	return 0;
+@@ -2245,6 +2331,7 @@ static const struct v4l2_subdev_video_ops ov8856_video_ops = {
+ static const struct v4l2_subdev_pad_ops ov8856_pad_ops = {
+ 	.set_fmt = ov8856_set_format,
+ 	.get_fmt = ov8856_get_format,
++	.get_selection = ov8856_get_selection,
+ 	.enum_mbus_code = ov8856_enum_mbus_code,
+ 	.enum_frame_size = ov8856_enum_frame_size,
+ };
+-- 
+2.56.1
 
-No command response was observed at the ACE receive probes through
-the end of the roughly 12-second capture. Both sensors report ACPI
-status 15. Only OVTI01AB appears on I2C. The media graph shows Intel
-IVSC CSI with no sensor, and cam -l lists no cameras.
 
-On a previous boot, after repeated retries, unbinding and rebinding
-only the ACE client produced a different failure. ACKs for ID 20 had
-status 6, ID 26 had status 0, and ID 19 had status 6. The host switch
-then returned -EIO without entering the second wait.
 
-On the same boot as the first-load trace, I also rebound the ACE
-client while holding the LJCA usbfs device open read-only. Suspended
-time did not increase. I counted 22 SPI messages, 22 IVSC interrupts
-and zero SPI errors or timeouts. This time both ID 20 commands and
-the ID 19 command got status 0, then timed out in the second wait.
-
-  760.672599  mei_cldev_send returned 8
-  760.676700  mei_cldev_recv returned 8 in mei_ace_rx
-  760.676702  ACK ID 19
-  760.676711  ACK status 0
-  760.680596  last observed IVSC interrupt
-  760.680735  vsc_tp_xfer read
-  760.684538  mei_vsc_read_slots requested 8 bytes
-  765.739781  second wait returned 0
-  765.739790  ace_set_camera_owner returned -110
-
-The extra 8-byte read also followed the ACK-only firmware ID query.
-No further ACE receive callback was observed after the host ACK.
-This capture did not include MEI addresses.
-
-In a later rebind on the same boot I recorded the IVSC MEI receive
-header at mei_vsc_read_slots. The four ACKs used ME address 4 and
-host address 2. All seven other reads were HBM (0/0). Both ID 20
-ACKs had status 0, followed by an 8-byte HBM read and no further
-client packet before each second wait expired. ID 26 succeeded.
-This time ID 19 returned status 6 rather than timing out.
-
-  11512.320861  ME=4 host=2 length=8 complete=1
-  11512.320868  mei_cldev_recv returned 8 in mei_ace_rx
-  11512.320870  ACK ID 19
-  11512.320881  ACK status 6
-  11512.320883  ace_set_camera_owner returned -5
-  11512.328992  ME=0 host=0 length=8 complete=1
-
-The last packet was HBM and arrived after the error return. I did
-not capture payloads. The earlier ID 19 timeout still lacks a MEI
-header trace. USB suspended time and SPI errors again stayed at zero.
-
-After the above failures I separately tested GET_CAMERA_STATUS using
-the command format in Intel's older ivsc-driver. I temporarily unbound
-only ivsc_ace and connected to its UUID via the IVSC MEI character
-device. GET_FW_ID (0x1a) got ACK status 0. GET_CAMERA_STATUS (0x15)
-got ACK status 6. No owner or privacy data was obtained. After closing
-the channel and rebinding the stock ACE driver, the kernel reported
-another -EIO on the host switch. The earlier -EIO predated this test.
-The stock driver's remove path requests IVSC ownership, so this query
-does not measure the state at the original timeout.
-
-For comparison, on a separate 6.18.65-1-lts boot, the same host
-timeout was recorded with the three A1 production files from Dell
-D69JD A06 substituted for the corresponding Linux IVSC files.
-That override was disabled before the stock 7.3.6 tests above.
-The decompressed 7.3.6 system files match Intel's public ivsc-firmware
-repository for ivsc_fw, ivsc_pkg_ovti01a0_0 and ivsc_skucfg_ovti01a0_0_1.
-
-Is there a documented meaning for ACK status 6 on this firmware?
-Is GET_CAMERA_STATUS still supported on this SKU, and can status 6
-indicate that the previous ownership request is still pending?
-Are there known prerequisites for the ownership change on this SKU
-that might explain a successful ACK followed by no ACE response?
-
-Thanks.
