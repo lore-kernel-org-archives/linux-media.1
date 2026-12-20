@@ -1,99 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797757499;
-	b=03bPO/1RyRngrjPJmX64MPZDoG6wVPB2063eEs9JlC+PZYfzmed9xZfsqBlyTcAbOFVp
-	 R4jMKvn5BwH5muX+T478jIvHoTJljN6lGF4Qf2UVfMMQO08oa6EUP3OCyK+u+7bLh90cy
-	 U/IxZNXEua54ljBGOskemf3ZV3fSRfWfD6cHIx8/H+Ji7bhXbtURkzEHNyR7Km2a6LD60
-	 b+LVqYOQxpja8Z81772pZQvaGb7kgDglygND+7akNWC+iN0Mb6BGzOD4YdN32Z5HRBxiF
-	 T0oUpDtxJc3e2UG5QMV3vjxsFU7sjuZsPoUZWd6k6kjuUOXI396txbMnZVcC883xhsA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797757499;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=91rKra1gjZzI9du10sLno6XtKBkhmvh9q8LvIxD1+ng=;
-	b=4WF0X1f5KeWbxmZG2WJ3TDnIo7kkV7adCtbhSgnjdlpJBP1QPcI/oocHg5r49q+1e7Wr
-	 oJtcautGYymkEja/doEsPxl0p2q7wNpR2zC99ZmbFjWeQgzyqAqKkuOBQdyC5qDYC4sME
-	 QidN9s8kwX4NG0pKR33qWrTLTFdvdphmkk/Z4TXFa9C72+F/Fw4oAAYU+uPrcA7l17yop
-	 RZ25QhTCMmMengvCuCX4nnwe4o88WEb9bClfToqx/eEcANqUZrb//7IfvMJ/E2i+sSlts
-	 kMKb9r1tSYhMn/lAtiXI4FP9Esj2+Y+73ElgSKdXX17WY8ny5+ZplLgj8HlWx8RD2iw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NqUhLi6L;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
-Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797758037;
+	b=3McM1cvPudpJhUCqIOvsYZm1K1/ccC0M/Glz5Xqph+txuzQ8poULzZ/t2B4NMHmA1lbT
+	 7f4GCI4NywXVnEZT3QTkVXkeGEwM5VLWWbGlP2OVJbKV+SZ4gpeDbjEVsDDXIP9xP4GJh
+	 c8T/NCm6c3vU2LW0YgEwDJkpb1eZMfv+BilWbXoGW2apwc28tNwExJ6h4aeu2w3QXK0nh
+	 YlRcjcPNRZh9x9fldpJ9VkekxzS8BYPBZWAZMctGt3Emo4jRIEwd9FCGEfdNcuhJ3sQSj
+	 HI0FVJ6dEDK/e8iD4S3cLy1LWcGCzD+9LtmtG5NxJzjQN2mUNj5NeG8R3gBGgV8GEUQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797758037;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-MTK;
+	bh=+F/n5C4V855jYoZb6CSsKdX0X1XNGRYIX92ykW69AMY=;
+	b=a6jJ6x7fjIcSK5wSpKyzgHluR1ikm+VUQphXU3SMsJ9KPJjysJMpI/jniEiWc21klxa2
+	 kOO6wIGrakMi857NkHu80P+ykndr8rGkqLycoPRTJ3rFDa78rKFZMnKZotJPQQcKjt0GO
+	 w9qhCQjiWQifvvMqun3gQyyiKJkvltf5biTDuPTk0DFhjgoDTWylC4NH+owsbZPaXmK/x
+	 PAEtb4sQYnPOt1TWJgefnpSL2r2p3lC0sFAlKDjssnN2ig85nJWqHWjhy45mSWwwmXQGb
+	 FQJhUqGIBi6qPVf+9W4dQZ8IWiRqiYO+qW/oaMTzbqlF5bkL/cG8Tabd0B8apm09Omw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b="QzIH/Xvj";
+	arc=none smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 981CA606A332
-	for <linux-media@vger.kernel.org>; Sun, 20 Dec 2026 09:04:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 981CA606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB41606A685;
+	Sun, 20 Dec 2026 09:13:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FB41606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NqUhLi6L
-Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-681d866374cso796766d50.1
-        for <linux-media@vger.kernel.org>; Sun, 20 Dec 2026 01:04:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797757497; cv=none;
-        d=google.com; s=arc-20260327;
-        b=owouq7a9rApcRaGTeBIj4tC1yEAusEQz9zVTCc66jqkm9+FM2hbdrjEkdsPa1kyniG
-         uY8m3kjLTdslB7PF69hk/QpCvxUpPsgx85MtCOCHOXSXge+2fpZuVz+lm8YLJtwDShOP
-         9Ig9SY6E2yfD208QG7h1+yJ7yC93qJT29whl4sBj1qjObZ8cFt9AN887OycuMdkdT+JO
-         XMl744/HSHkHzmannUnRqK3NZ4TQoKfOpw8ME/3jU008BbJBP3Bl9oDtguO90ooHRsyI
-         I/ZuRMrh3XBcpj5mMh7s3GTkIh3Aze3ACsgBlVTnwUbwcuWYRTrD5OQbPtwJwkHNq6x8
-         7BEQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=91rKra1gjZzI9du10sLno6XtKBkhmvh9q8LvIxD1+ng=;
-        fh=X7/HbtqnH0cNwd6bbUpV7lsAMVvwT8djiSobuF3/r5w=;
-        b=kiCGDTDS4FLGPp+x+TPykieAxlu2J8vkqhjYdhivg9CN0FyX7kjs3W4HF8rfyyAlg8
-         3TQHqTdHovoB3joCl1hewxz+dAjvo8aK4IJcDEvydyXxQHEc4dhOW6eZsxDzctjM/cv7
-         8UxggYbR75x+Ofok9yofhINW+xu8BWDQjsXQ58eSTpbJtgSWejmNyaWh7CU7KGkENwMw
-         /S0IaYm8tJ5Z0lwFDOnhf7VSmFD8UuJKkO6F+y8rZhOj/2eUDh63rfg7PA7lfnRMdg2b
-         cTHTOjMivTm/xZ3u9Bhl5Hu/n6NEqQkZtsJdj3fVW7Hcz0ltr73UbDQFebSQOnBJtLJl
-         4Qpg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797757497; x=1798362297; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=91rKra1gjZzI9du10sLno6XtKBkhmvh9q8LvIxD1+ng=;
-        b=NqUhLi6Li2pD3/Q5zqaKyPFL4MjMktiHeu7u5HLiewfDfS1WVzOsTO/YN5lskgmRre
-         J6o9IGW4SLY4gPsd2GsIQyBvAD1KPFXU0daojZ0A6xw5tcE+MjLXzvYtCsk6/kZvfvtg
-         58XT6OmEea2my54HROOdmiJ29/X2E5ymjxSYQC5uCiUdv3YXQUuBPO1RRNAgUr04yjOA
-         isAkYynM6f6e+9uVljAIcP/wjB4TLkNDEjyK6gXG5Q6eK09qUmPatujyafJNzvIIOqhQ
-         xNftSRtBS47Af2URlAcdhyvvg06layMcrdGYVLt9lOsA2CqYxegVM7CFIIsIiLvT+qES
-         aoGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797757497; x=1798362297;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=91rKra1gjZzI9du10sLno6XtKBkhmvh9q8LvIxD1+ng=;
-        b=ZTH+gqlXw9epPtkqq64N0wXS3db5OkDEqUprzDekEDuBU+NrDFV+J24UGi2VPoAd7F
-         zNPio1Jutv+pE6XDa39xFtf0A1kMHtSCX6gC87/S2ZSU8e0nBGxgV373Y0xxLV5qvaGI
-         zKHS5u4AZ/0PUFqTJmK4vNrY+x2Q39nfqdIH1PUXLzZqByv07pzIa5SOlCmoC0zHsWM2
-         2b/l20IaJrLoS71RUJ6A//GXAlIOa5QtKR2lTcgdtCZB5qQR0vlTB2TfV+HTHatZ5x0V
-         p8euw0Ei8aIj+1oU7Mc6QDGh2Rx8OBBafBXu4a5j6w6s2l/w7+HFTxJkJ8hq1tBmBrTP
-         GZQw==
-X-Forwarded-Encrypted: i=1; AL+hErEvnF4v3zqwqai1Y1kGn689i7q9zjN0wMccwNqyCUJo8YKooVQz2t8FjHHcr0DecJWGCuYHSygdVGrEvA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEcDLf6xcvEN80Rf9rnmJEevafRZoL79WqDMu7WknfJKXR+Owmu
-	PZPF+W56+mwLGqCjz96Gn+sjda2AxmvIQ5eNlaO8aSYZUe6AgQfl2ushHF3WaIGmtf6X5s71c5R
-	LDXv0aEnFtGqK3TIpaaHL1RAY2HAR5wE=
-X-Gm-Gg: AZFdTZfFMV6MaejDkXTpkw7MeSWPxlVig3VBDGQ+nuOAZgcwLf+iCSMG2opXAQOBpYa
-	WbztBKp+ZX1eIItY//QUbAWUkaWhf0PuxYHPFrvafyfG1/LkZmHqJONxo5pQnsdT1IUrzMy1ugb
-	hUeZHqPwQp7Ifx45XdoUJuk5GWIxaqgFYH1E8Pvw88hdP7HQOthTL2pO+9QhuvGwURFMOHLgsf0
-	jrsPSpvenDEMLSorsMHNKz9D85DPB3MotpWPveZHdeYvywtmPFdHovqoKpyZrFNaNa1UCuTp1SL
-	bxEG/3cAEZIZDUEw8ObOvEk3lEWwDf+gPGJW59pGoFsbX1GGTgA+5xnyrumvEUmNiiV29fVSl3L
-	GuvZWcUldG/qsSZueBqvqleXKBposiJ42+Kw5Sj+0ZKnXGvy5QEjnWe7c
-X-Received: by 2002:a05:690e:1181:b0:681:e3ba:e9e2 with SMTP id
- 956f58d0204a3-681e3baebf0mr792405d50.51.1797757497308; Sun, 20 Dec 2026
- 01:04:57 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sun, 20 Dec 2026 01:04:56 -0800
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=QzIH/Xvj
+X-UUID: a7d8a940fc5511f1a7aecdb2598be72c-20261220
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=+F/n5C4V855jYoZb6CSsKdX0X1XNGRYIX92ykW69AMY=;
+	b=QzIH/XvjggTMwO8J1knSZ/meG9+HAGIDgZThT8Ww0J8sTmhgRSiPg+TaOOkNNXNhnx2+G9vfc+3KS22+Jp6UtN2wX0RQcTZWoWwXsbL1dXtQiNfCgMHat54I9HpD+3XsfW/rHRqSovE5RfZ9vCK4gkF+g0T/CD0KUDC2FHK1UNs=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:112a1f41-09fd-4cc3-bfd2-d0de1a243cbe,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:f8db2a22-bdbe-4947-90a2-b6d10ffcbddc,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
+	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
+	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: a7d8a940fc5511f1a7aecdb2598be72c-20261220
+Received: from mtkmbs10n2.mediatek.inc [(172.21.101.183)] by mailgw02.mediatek.com
+	(envelope-from <kyrie.wu@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1394329189; Sun, 20 Dec 2026 17:13:44 +0800
+Received: from mtkmbs13n2.mediatek.inc (172.21.101.108) by
+ mtkmbs11n1.mediatek.inc (172.21.101.185) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Sun, 20 Dec 2026 17:13:43 +0800
+Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
+ mtkmbs13n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 17:13:41 +0800
+From: Kyrie Wu <kyrie.wu@mediatek.com>
+To: Tiffany Lin <tiffany.lin@mediatek.com>, Andrew-CT Chen
+	<andrew-ct.chen@mediatek.com>, Yunfei Dong <yunfei.dong@mediatek.com>, Mauro
+ Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, Kyrie Wu <kyrie.wu@mediatek.com>,
+	Hans Verkuil <hverkuil@xs4all.nl>, Nicolas Dufresne
+	<nicolas.dufresne@collabora.com>, Nathan Hebert <nhebert@chromium.org>, Arnd
+ Bergmann <arnd@arndb.de>, Irui Wang <irui.wang@mediatek.com>, George Sun
+	<george.sun@mediatek.com>, <linux-media@vger.kernel.org>,
+	<devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>
+CC: Neil Armstrong <neil.armstrong@linaro.org>, Andrzej Pietrasiewicz
+	<andrzejtp2010@gmail.com>, Yilong Zhou <yilong.zhou@mediatek.com>
+Subject: [PATCH v14 02/10] media: mediatek: decoder: Add a new platform data member
+Date: Sun, 20 Dec 2026 17:13:29 +0800
+Message-ID: <20261220091337.2622229-3-kyrie.wu@mediatek.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261220091337.2622229-1-kyrie.wu@mediatek.com>
+References: <20261220091337.2622229-1-kyrie.wu@mediatek.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -103,47 +93,395 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: dongdong Cao <dongdongcao84@gmail.com>
-Date: Sun, 20 Dec 2026 01:04:56 -0800
-X-Gm-Features: Aa3M54pULeUvFjrAKKmAwU0t9rhXxNxKM0Fpf-ko_eJlQOKchdJnR5RRiD5qd9Q
-Message-ID: <CAL-Ay8j_r5vp64GYgB5KHMkxJTS46PDvephfdfr39TZr3fR+Mw@mail.gmail.com>
-Subject: [PATCH] media: staging: sunxi: cedrus: Drop shadowed sps declaration
-To: mripard@kernel.org, paulk@sys-base.io
-Cc: mchehab@kernel.org, gregkh@linuxfoundation.org, wens@kernel.org, 
-	jernej.skrabec@gmail.com, samuel@sholland.org, linux-media@vger.kernel.org, 
-	linux-staging@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-MTK: N
 
-From: minyu_c <dongdongcao84@gmail.com>
+Move the chip model information into the codec match data
+and remove the second compatible matching code.
 
-cedrus_write_frame_list() already initializes sps from run->h264.sps.
-Reuse that pointer when computing the motion vector buffer size instead
-of declaring another sps with the same initializer in the inner block.
-
-This removes the Sparse -Wshadow warning. Rebuilding drivers/staging/
-with C=1 CF=-Wshadow on x86-64 confirmed the warning was gone.
-
-OpenAI Codex helped identify the warning, remove the redundant declaration,
-run the build checks and draft this commit message.
-
-Signed-off-by: minyu_c <dongdongcao84@gmail.com>
+Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
+Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
 ---
- drivers/staging/media/sunxi/cedrus/cedrus_h264.c | 1 -
- 1 file changed, 1 deletion(-)
+ .../mediatek/vcodec/decoder/mtk_vcodec_dec.c  |   2 +-
+ .../mediatek/vcodec/decoder/mtk_vcodec_dec.h  |   5 +
+ .../vcodec/decoder/mtk_vcodec_dec_drv.c       |  40 ++-----
+ .../vcodec/decoder/mtk_vcodec_dec_drv.h       |  17 +--
+ .../vcodec/decoder/mtk_vcodec_dec_hw.c        |   2 +-
+ .../vcodec/decoder/mtk_vcodec_dec_stateful.c  |   1 +
+ .../vcodec/decoder/mtk_vcodec_dec_stateless.c | 104 +++++++++++++-----
+ 7 files changed, 96 insertions(+), 75 deletions(-)
 
-diff --git a/drivers/staging/media/sunxi/cedrus/cedrus_h264.c
-b/drivers/staging/media/sunxi/cedrus/cedrus_h264.c
-index fc54d99..e3d5b27 100644
---- a/drivers/staging/media/sunxi/cedrus/cedrus_h264.c
-+++ b/drivers/staging/media/sunxi/cedrus/cedrus_h264.c
-@@ -140,7 +140,6 @@ static int cedrus_write_frame_list(struct cedrus_ctx *ctx,
- 	output_buf->codec.h264.position = position;
-
- 	if (!output_buf->codec.h264.mv_col_buf_size) {
--		const struct v4l2_ctrl_h264_sps *sps = run->h264.sps;
- 		unsigned int field_size;
-
- 		field_size = DIV_ROUND_UP(ctx->src_fmt.width, 16) *
--- 
-2.53.0
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.c
+index d76e891f7..13d70acda 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.c
+@@ -263,7 +263,7 @@ static int vidioc_vdec_querycap(struct file *file, void *priv,
+ 	struct device *dev = &ctx->dev->plat_dev->dev;
+ 
+ 	strscpy(cap->driver, dev->driver->name, sizeof(cap->driver));
+-	snprintf(cap->card, sizeof(cap->card), "MT%d video decoder", ctx->dev->chip_name);
++	snprintf(cap->card, sizeof(cap->card), "MT%d video decoder", ctx->dev->chip_model);
+ 
+ 	return 0;
+ }
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.h b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.h
+index 1af075fc0..80cb46f1c 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.h
++++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.h
+@@ -69,6 +69,11 @@ extern const struct v4l2_m2m_ops mtk_vdec_m2m_ops;
+ extern const struct media_device_ops mtk_vcodec_media_ops;
+ extern const struct mtk_vcodec_dec_pdata mtk_vdec_8173_pdata;
+ extern const struct mtk_vcodec_dec_pdata mtk_vdec_8183_pdata;
++extern const struct mtk_vcodec_dec_pdata mtk_vdec_8186_pdata;
++extern const struct mtk_vcodec_dec_pdata mtk_vdec_8188_pdata;
++extern const struct mtk_vcodec_dec_pdata mtk_vdec_8192_pdata;
++extern const struct mtk_vcodec_dec_pdata mtk_vdec_8195_pdata;
++extern const struct mtk_vcodec_dec_pdata mtk_vdec_8196_pdata;
+ extern const struct mtk_vcodec_dec_pdata mtk_lat_sig_core_pdata;
+ extern const struct mtk_vcodec_dec_pdata mtk_vdec_single_core_pdata;
+ 
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
+index 0296b39d9..75e495b1a 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
+@@ -331,26 +331,9 @@ static const struct v4l2_file_operations mtk_vcodec_fops = {
+ 	.mmap		= v4l2_m2m_fop_mmap,
+ };
+ 
+-static void mtk_vcodec_dec_get_chip_name(struct mtk_vcodec_dec_dev *vdec_dev)
++static void mtk_vcodec_dec_get_chip_model(struct mtk_vcodec_dec_dev *vdec_dev)
+ {
+-	struct device *dev = &vdec_dev->plat_dev->dev;
+-
+-	if (of_device_is_compatible(dev->of_node, "mediatek,mt8173-vcodec-dec"))
+-		vdec_dev->chip_name = MTK_VDEC_MT8173;
+-	else if (of_device_is_compatible(dev->of_node, "mediatek,mt8183-vcodec-dec"))
+-		vdec_dev->chip_name = MTK_VDEC_MT8183;
+-	else if (of_device_is_compatible(dev->of_node, "mediatek,mt8192-vcodec-dec"))
+-		vdec_dev->chip_name = MTK_VDEC_MT8192;
+-	else if (of_device_is_compatible(dev->of_node, "mediatek,mt8195-vcodec-dec"))
+-		vdec_dev->chip_name = MTK_VDEC_MT8195;
+-	else if (of_device_is_compatible(dev->of_node, "mediatek,mt8186-vcodec-dec"))
+-		vdec_dev->chip_name = MTK_VDEC_MT8186;
+-	else if (of_device_is_compatible(dev->of_node, "mediatek,mt8188-vcodec-dec"))
+-		vdec_dev->chip_name = MTK_VDEC_MT8188;
+-	else if (of_device_is_compatible(dev->of_node, "mediatek,mt8196-vcodec-dec"))
+-		vdec_dev->chip_name = MTK_VDEC_MT8196;
+-	else
+-		vdec_dev->chip_name = MTK_VDEC_INVAL;
++	vdec_dev->chip_model = vdec_dev->vdec_pdata->chip_model;
+ }
+ 
+ static int mtk_vcodec_probe(struct platform_device *pdev)
+@@ -367,13 +350,8 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
+ 	INIT_LIST_HEAD(&dev->ctx_list);
+ 	dev->plat_dev = pdev;
+ 
+-	mtk_vcodec_dec_get_chip_name(dev);
+-	if (dev->chip_name == MTK_VDEC_INVAL) {
+-		dev_err(&pdev->dev, "Failed to get decoder chip name");
+-		return -EINVAL;
+-	}
+-
+ 	dev->vdec_pdata = of_device_get_match_data(&pdev->dev);
++	mtk_vcodec_dec_get_chip_model(dev);
+ 	if (!of_property_read_u32(pdev->dev.of_node, "mediatek,vpu",
+ 				  &rproc_phandle)) {
+ 		dev->fw_init = mtk_vcodec_fw_vpu_init;
+@@ -388,7 +366,7 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
+ 		return -ENODEV;
+ 	}
+ 	dma_set_max_seg_size(&pdev->dev, UINT_MAX);
+-	if (dev->chip_name == MTK_VDEC_MT8196) {
++	if (dev->chip_model == 8196) {
+ 		ret = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(36));
+ 		if (ret) {
+ 			dev_err(&pdev->dev, "Failed to enable 36-bit DMA: %d\n", ret);
+@@ -557,23 +535,23 @@ static const struct of_device_id mtk_vcodec_match[] = {
+ 	},
+ 	{
+ 		.compatible = "mediatek,mt8192-vcodec-dec",
+-		.data = &mtk_lat_sig_core_pdata,
++		.data = &mtk_vdec_8192_pdata,
+ 	},
+ 	{
+ 		.compatible = "mediatek,mt8186-vcodec-dec",
+-		.data = &mtk_vdec_single_core_pdata,
++		.data = &mtk_vdec_8186_pdata,
+ 	},
+ 	{
+ 		.compatible = "mediatek,mt8195-vcodec-dec",
+-		.data = &mtk_lat_sig_core_pdata,
++		.data = &mtk_vdec_8195_pdata,
+ 	},
+ 	{
+ 		.compatible = "mediatek,mt8188-vcodec-dec",
+-		.data = &mtk_lat_sig_core_pdata,
++		.data = &mtk_vdec_8188_pdata,
+ 	},
+ 	{
+ 		.compatible = "mediatek,mt8196-vcodec-dec",
+-		.data = &mtk_lat_sig_core_pdata,
++		.data = &mtk_vdec_8196_pdata,
+ 	},
+ 	{},
+ };
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.h b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.h
+index 53d1708b0..153c617df 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.h
++++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.h
+@@ -21,17 +21,6 @@
+ #define IS_VDEC_INNER_RACING(capability) ((capability) & MTK_VCODEC_INNER_RACING)
+ #define IS_VDEC_SUPPORT_EXT(capability) ((capability) & MTK_VDEC_IS_SUPPORT_EXT)
+ 
+-enum mtk_vcodec_dec_chip_name {
+-	MTK_VDEC_INVAL = 0,
+-	MTK_VDEC_MT8173 = 8173,
+-	MTK_VDEC_MT8183 = 8183,
+-	MTK_VDEC_MT8186 = 8186,
+-	MTK_VDEC_MT8188 = 8188,
+-	MTK_VDEC_MT8192 = 8192,
+-	MTK_VDEC_MT8195 = 8195,
+-	MTK_VDEC_MT8196 = 8196,
+-};
+-
+ /*
+  * enum mtk_vdec_format_types - Structure used to get supported
+  *		  format types according to decoder capability
+@@ -108,6 +97,7 @@ struct vdec_pic_info {
+  *
+  * @is_subdev_supported: whether support parent-node architecture(subdev)
+  * @uses_stateless_api: whether the decoder uses the stateless API with requests
++ * @chip_model: platforms configuration values
+  */
+ struct mtk_vcodec_dec_pdata {
+ 	void (*init_vdec_params)(struct mtk_vcodec_dec_ctx *ctx);
+@@ -129,6 +119,7 @@ struct mtk_vcodec_dec_pdata {
+ 
+ 	bool is_subdev_supported;
+ 	bool uses_stateless_api;
++	unsigned int chip_model;
+ };
+ 
+ /**
+@@ -277,7 +268,7 @@ struct mtk_vcodec_dec_ctx {
+  * @dec_racing_info_mutex: mutex lock used for inner racing mode
+  * @dbgfs: debug log related information
+  *
+- * @chip_name: used to distinguish platforms and select the correct codec configuration values
++ * @chip_model: used to distinguish platforms and select the correct codec configuration values
+  */
+ struct mtk_vcodec_dec_dev {
+ 	struct v4l2_device v4l2_dev;
+@@ -321,7 +312,7 @@ struct mtk_vcodec_dec_dev {
+ 	struct mutex dec_racing_info_mutex;
+ 	struct mtk_vcodec_dbgfs dbgfs;
+ 
+-	enum mtk_vcodec_dec_chip_name chip_name;
++	unsigned int chip_model;
+ };
+ 
+ static inline struct mtk_vcodec_dec_ctx *fh_to_dec_ctx(struct v4l2_fh *fh)
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_hw.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_hw.c
+index e75fe79d0..8fbc9289c 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_hw.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_hw.c
+@@ -77,7 +77,7 @@ static void mtk_vdec_hw_clean_xpc(struct mtk_vdec_hw_dev *dev)
+ 	unsigned long flags;
+ 	u32 val, mask, addr = VDEC_XPC_CLEAN_ADDR;
+ 
+-	if (dev->main_dev->chip_name != MTK_VDEC_MT8196)
++	if (dev->main_dev->chip_model != 8196)
+ 		return;
+ 
+ 	val = dev->hw_idx == MTK_VDEC_LAT0 ? VDEC_XPC_LAT_VAL : VDEC_XPC_CORE_VAL;
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c
+index aa9bdee7a..0e702d6a4 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c
+@@ -618,4 +618,5 @@ const struct mtk_vcodec_dec_pdata mtk_vdec_8173_pdata = {
+ 	.flush_decoder = mtk_vdec_flush_decoder,
+ 	.is_subdev_supported = false,
+ 	.hw_arch = MTK_VDEC_PURE_SINGLE_CORE,
++	.chip_model = 8173,
+ };
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c
+index 472ece571..5ecbfc169 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c
+@@ -571,17 +571,17 @@ static const struct v4l2_ctrl_ops mtk_vcodec_dec_ctrl_ops = {
+ static void mtk_vcodec_dec_fill_h264_level(struct v4l2_ctrl_config *cfg,
+ 					   struct mtk_vcodec_dec_ctx *ctx)
+ {
+-	switch (ctx->dev->chip_name) {
+-	case MTK_VDEC_MT8192:
+-	case MTK_VDEC_MT8188:
++	switch (ctx->dev->chip_model) {
++	case 8192:
++	case 8188:
+ 		cfg->max = V4L2_MPEG_VIDEO_H264_LEVEL_5_2;
+ 		break;
+-	case MTK_VDEC_MT8195:
+-	case MTK_VDEC_MT8196:
++	case 8195:
++	case 8196:
+ 		cfg->max = V4L2_MPEG_VIDEO_H264_LEVEL_6_0;
+ 		break;
+-	case MTK_VDEC_MT8183:
+-	case MTK_VDEC_MT8186:
++	case 8183:
++	case 8186:
+ 		cfg->max = V4L2_MPEG_VIDEO_H264_LEVEL_4_2;
+ 		break;
+ 	default:
+@@ -593,10 +593,10 @@ static void mtk_vcodec_dec_fill_h264_level(struct v4l2_ctrl_config *cfg,
+ static void mtk_vcodec_dec_fill_h264_profile(struct v4l2_ctrl_config *cfg,
+ 					     struct mtk_vcodec_dec_ctx *ctx)
+ {
+-	switch (ctx->dev->chip_name) {
+-	case MTK_VDEC_MT8188:
+-	case MTK_VDEC_MT8195:
+-	case MTK_VDEC_MT8196:
++	switch (ctx->dev->chip_model) {
++	case 8188:
++	case 8195:
++	case 8196:
+ 		cfg->max = V4L2_MPEG_VIDEO_H264_PROFILE_HIGH_10;
+ 		break;
+ 	default:
+@@ -608,12 +608,12 @@ static void mtk_vcodec_dec_fill_h264_profile(struct v4l2_ctrl_config *cfg,
+ static void mtk_vcodec_dec_fill_h265_level(struct v4l2_ctrl_config *cfg,
+ 					   struct mtk_vcodec_dec_ctx *ctx)
+ {
+-	switch (ctx->dev->chip_name) {
+-	case MTK_VDEC_MT8188:
++	switch (ctx->dev->chip_model) {
++	case 8188:
+ 		cfg->max = V4L2_MPEG_VIDEO_HEVC_LEVEL_5_1;
+ 		break;
+-	case MTK_VDEC_MT8195:
+-	case MTK_VDEC_MT8196:
++	case 8195:
++	case 8196:
+ 		cfg->max = V4L2_MPEG_VIDEO_HEVC_LEVEL_5_2;
+ 		break;
+ 	default:
+@@ -625,10 +625,10 @@ static void mtk_vcodec_dec_fill_h265_level(struct v4l2_ctrl_config *cfg,
+ static void mtk_vcodec_dec_fill_h265_profile(struct v4l2_ctrl_config *cfg,
+ 					     struct mtk_vcodec_dec_ctx *ctx)
+ {
+-	switch (ctx->dev->chip_name) {
+-	case MTK_VDEC_MT8188:
+-	case MTK_VDEC_MT8195:
+-	case MTK_VDEC_MT8196:
++	switch (ctx->dev->chip_model) {
++	case 8188:
++	case 8195:
++	case 8196:
+ 		cfg->max = V4L2_MPEG_VIDEO_HEVC_PROFILE_MAIN_10;
+ 		break;
+ 	default:
+@@ -640,16 +640,16 @@ static void mtk_vcodec_dec_fill_h265_profile(struct v4l2_ctrl_config *cfg,
+ static void mtk_vcodec_dec_fill_vp9_level(struct v4l2_ctrl_config *cfg,
+ 					  struct mtk_vcodec_dec_ctx *ctx)
+ {
+-	switch (ctx->dev->chip_name) {
+-	case MTK_VDEC_MT8192:
+-	case MTK_VDEC_MT8188:
++	switch (ctx->dev->chip_model) {
++	case 8192:
++	case 8188:
+ 		cfg->max = V4L2_MPEG_VIDEO_VP9_LEVEL_5_1;
+ 		break;
+-	case MTK_VDEC_MT8195:
+-	case MTK_VDEC_MT8196:
++	case 8195:
++	case 8196:
+ 		cfg->max = V4L2_MPEG_VIDEO_VP9_LEVEL_5_2;
+ 		break;
+-	case MTK_VDEC_MT8186:
++	case 8186:
+ 		cfg->max = V4L2_MPEG_VIDEO_VP9_LEVEL_4_1;
+ 		break;
+ 	default:
+@@ -661,10 +661,10 @@ static void mtk_vcodec_dec_fill_vp9_level(struct v4l2_ctrl_config *cfg,
+ static void mtk_vcodec_dec_fill_vp9_profile(struct v4l2_ctrl_config *cfg,
+ 					    struct mtk_vcodec_dec_ctx *ctx)
+ {
+-	switch (ctx->dev->chip_name) {
+-	case MTK_VDEC_MT8188:
+-	case MTK_VDEC_MT8195:
+-	case MTK_VDEC_MT8196:
++	switch (ctx->dev->chip_model) {
++	case 8188:
++	case 8195:
++	case 8196:
+ 		cfg->max = V4L2_MPEG_VIDEO_VP9_PROFILE_2;
+ 		break;
+ 	default:
+@@ -935,6 +935,7 @@ const struct mtk_vcodec_dec_pdata mtk_vdec_8183_pdata = {
+ 	.get_cap_buffer = vdec_get_cap_buffer,
+ 	.is_subdev_supported = false,
+ 	.hw_arch = MTK_VDEC_PURE_SINGLE_CORE,
++	.chip_model = 8183,
+ };
+ 
+ /* This platform data is used for one lat and one core architecture. */
+@@ -955,6 +956,45 @@ const struct mtk_vcodec_dec_pdata mtk_lat_sig_core_pdata = {
+ 	.hw_arch = MTK_VDEC_LAT_SINGLE_CORE,
+ };
+ 
++#define MTK_STATELESS_DEC_DATA \
++	.init_vdec_params = mtk_init_vdec_params, \
++	.ctrls_setup = mtk_vcodec_dec_ctrls_setup, \
++	.vdec_vb2_ops = &mtk_vdec_request_vb2_ops, \
++	.vdec_formats = mtk_video_formats, \
++	.num_formats = &num_formats, \
++	.default_out_fmt = &default_out_format, \
++	.default_cap_fmt = &default_cap_format, \
++	.uses_stateless_api = true, \
++	.worker = mtk_vdec_worker, \
++	.flush_decoder = mtk_vdec_flush_decoder, \
++	.cap_to_disp = mtk_vdec_stateless_cap_to_disp, \
++	.get_cap_buffer = vdec_get_cap_buffer, \
++	.is_subdev_supported = true
++
++const struct mtk_vcodec_dec_pdata mtk_vdec_8188_pdata = {
++	MTK_STATELESS_DEC_DATA,
++	.hw_arch = MTK_VDEC_LAT_SINGLE_CORE,
++	.chip_model = 8188,
++};
++
++const struct mtk_vcodec_dec_pdata mtk_vdec_8192_pdata = {
++	MTK_STATELESS_DEC_DATA,
++	.hw_arch = MTK_VDEC_LAT_SINGLE_CORE,
++	.chip_model = 8192,
++};
++
++const struct mtk_vcodec_dec_pdata mtk_vdec_8195_pdata = {
++	MTK_STATELESS_DEC_DATA,
++	.hw_arch = MTK_VDEC_LAT_SINGLE_CORE,
++	.chip_model = 8195,
++};
++
++const struct mtk_vcodec_dec_pdata mtk_vdec_8196_pdata = {
++	MTK_STATELESS_DEC_DATA,
++	.hw_arch = MTK_VDEC_LAT_SINGLE_CORE,
++	.chip_model = 8196,
++};
++
+ const struct mtk_vcodec_dec_pdata mtk_vdec_single_core_pdata = {
+ 	.init_vdec_params = mtk_init_vdec_params,
+ 	.ctrls_setup = mtk_vcodec_dec_ctrls_setup,
+@@ -971,3 +1011,9 @@ const struct mtk_vcodec_dec_pdata mtk_vdec_single_core_pdata = {
+ 	.is_subdev_supported = true,
+ 	.hw_arch = MTK_VDEC_PURE_SINGLE_CORE,
+ };
++
++const struct mtk_vcodec_dec_pdata mtk_vdec_8186_pdata = {
++	MTK_STATELESS_DEC_DATA,
++	.hw_arch = MTK_VDEC_PURE_SINGLE_CORE,
++	.chip_model = 8186,
++};
