@@ -1,94 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797816182;
-	b=WfB4F7sMikauExjaYD55gEnBvOlMXCjY2FkG9DAYkBWozgg/AikryvaMn0QAiqa3GYNp
-	 oCdNokpLH/VDFD+roHo6VollyFWXMc66J+1THX3T6LhQL/QAeUiFf7kLHy8xSSNuV/KdX
-	 xmcieXugnihBoBNJ9nB9uCH829UwYCA97rAaSi/IUG/5HXoYNTa4nzxcZlHuvl630FJ3u
-	 AqvNu1WBRKkYNCxH4B3s+Z2JXGb8gC7krJGQEVgWpRC/+DMn62h3aoJTEHbRhqIsq5nZe
-	 R3oqxlYrj2bSSVCMRZR9u8IZnzkQy9IDzEK2n6096wJR0IE1KTybJNLhUJmzl+g9aFw==
+	t=1797818694;
+	b=f6UmdwmmJu6dTc+FvlTcwkLpgu4v4WhbAK1deeut4j777kQ3YM+9UvDwzeWQo0L7j/B7
+	 SE6no1JwxZ6nw+vd4hYuzwnDjSOaIuZ1yrNXyysrvFaXUXiCrO7V/Qe79yTekPSsnh/6e
+	 S37z67zrDQjnA+NkPNTDz/TuaZAKw93eQW/fevKdz5G3LHVz3DT4HdyWbY7Ghf6Zu51JA
+	 LkxOn2EiBNtEBZGzEq7CBg55nzFKyOFksl1XOHYJMcMG9Zbh7Dwrw9tc7k+yDjhFIgy1f
+	 f2EX02Of1rO9ImyLRrZytLObQWjyJrlmS3bbJUJIB/fmZAp2ViPDHXGhfTIf2ysRDVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797816182;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Cvu47+ST/CupLYY4UQ1/j+gvdvCeymYwbjqfX9GnP80=;
-	b=n5Ch2lEjWaf7hoNGCf7ndjg8ehIn81l12HlpxfoZ8+ZZI9UBaLRav3V/v2nQLtLlp7xD
-	 EgKgwZgVMGa9t+P1Y10ACrAWPriR//TYeutYvJy+rF4g9vfnB3lXPSJbbST6GGaLB0gUi
-	 tPF98u6IDJZeAbvgeq+Ljk9TW7mKXnxcxZMQQTZAT4l/XGAvt5VEpf/vG7kmPzx/fuo+Z
-	 vIhyHrIUNKZCMmXcM7Er1dRIpqLkz4x7Q6Co+D2v0CV/wbyEsqE1hMgOmL++dMX2OuIdl
-	 H4NpxqB7j7CflEKudItwxWbEFqsxugoOHkhEBh8fL7dx1C9LZNCI0tWezJda46wQ4yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797818694;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=k4ueXzim5dz+v14N0BO1WkwV0U/d8ThcW0IKEMRmXRs=;
+	b=vw4Y6qcDH8Sn6+u/O5SrOdPdmYo2XWlamS8e8XlggpAZa1xV2yOJJQm4byw3NDobzQbt
+	 4hZyp1eFhQ3bO4HEjh9JzI+K/4rx7ZLtXUxRQZk3EevTwfmI7eAAxLWQrI1IwCM3a+iq3
+	 uFLh5GloLTc5Ffni71ZyCu3eMeCCziXfasv4KA+5SYlc8XkoFYaHnTKACk9zfypVzzBAT
+	 rBeuJsFATrAjj4yq7Tztal6LqAGU3GSx+caSbZeioNJ27D44/AU7uD9jmK7op8iqIMX1y
+	 Dax+N8549YPvqnqLwY+UwLYKKyf4KYn+JmMzw3AupqljJBc6QBSPyA7FP4TFvwLzmJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jWj6xmO6;
-	arc=none smtp.remote-ip=209.85.160.177
-Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SvevfREy;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KB00nJxh;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58EE1606A31A
-	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 01:23:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58EE1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28F8F606A333
+	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 02:04:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28F8F606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jWj6xmO6
-Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-5361e313e63so42800881cf.3
-        for <linux-media@vger.kernel.org>; Sun, 20 Dec 2026 17:23:02 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SvevfREy;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KB00nJxh
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL0v3TO3127808
+	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 02:04:53 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	k4ueXzim5dz+v14N0BO1WkwV0U/d8ThcW0IKEMRmXRs=; b=SvevfREyqVwBNF/S
+	cipvCGgAvTFe8679La297+gVi8m7Mh12n+lvUnF/gtdVlgW0dWXTBeH/gxFLtDNJ
+	dGEpQFisIyxmulQ0STiRDOTuYiewzqWOsRhOFQK85rwBiaD9hjxZ1R2NJJXjEqy2
+	QjPym2JFHmsq2/lkf6O6Arw3/KT4dXqkZb47d7d3G4HVGNhEwQmEoZBx7NbGbYwQ
+	zuPJ5Owz29ihaCZzjpQkVLchIv/u0tcktSTkcS63HuRqp+aMm9nE+8t/hJA1F8CB
+	129ccTlwvHdKO5a3Azm6RzlCLov+/VckM+vWIU233JDTuV1eS8X84Vyxfh0kumgj
+	Pux6BQ==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnk3k452k-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 02:04:53 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-934963b2bc0so831127885a.3
+        for <linux-media@vger.kernel.org>; Sun, 20 Dec 2026 18:04:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797816181; x=1798420981; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Cvu47+ST/CupLYY4UQ1/j+gvdvCeymYwbjqfX9GnP80=;
-        b=jWj6xmO6ONh0s6rusnVLnhso79AEk7AfcyXKOFB2xXdIgYZSO8XFcSszTDlaulDfiz
-         KRRNg0XDo5X4QqUfJCl2DbFfcCLHA9IduCLO1g9aqbsTAWKtdmiryBKwcmgL0hRRlP4S
-         rflBMr4GTzbpYdyRO8jeUCwIf+BbZ01+PPSsSulRCCnm2GuqORHp+GQ9xkD6ml61RbXn
-         IOBBuzwQXJ28bX8QaHCydvA3FlMb8ljSAon4oB2BcroORfBoomG3dbCMmdcXXV1P6UpD
-         kVND4t9irrQ9scwWsR19GtftfRzRSkyXbrIGDIylXnQQpny0miw0RZJRMmOj8wgxevWE
-         sc2w==
+        d=oss.qualcomm.com; s=google; t=1797818692; x=1798423492; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=k4ueXzim5dz+v14N0BO1WkwV0U/d8ThcW0IKEMRmXRs=;
+        b=KB00nJxhnnSp++0kOwhxleDMZ1zLPxkFswj8fwrGnDO4T7/NQ5WzSaqRdl3Tpcsv9d
+         xnVTnWQTORgnExxPX7GU45CW6Nrt4xV+Qc/5wWKrWEycn/s7inWYlmXA5+wnx7HLw0bO
+         hzXXyLewiD73wKNSyK4A1NbJY8L4+8augvA6u588ZLb19hojeot9Pr4Io2/RNYiue9R9
+         VNQvvi041FOGkzmeg6YYhZo2/34ke+6kjDykQmQDDBXmMQJ69PG2mUV+VTEaQ3xMTLKE
+         QoLcmoyNhTjBDzqIpe37hrpjhf5R93cZdRHagM7oFNG4RWV5KSxi/ULFcUdCe5nRxhqS
+         qbMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797816181; x=1798420981;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Cvu47+ST/CupLYY4UQ1/j+gvdvCeymYwbjqfX9GnP80=;
-        b=NrEeX7J4R+ifipq/06BX7vlkFEKNMfQ9uYfmU+dcBmGZh2VbPaQD4WfWAiw/k0X670
-         J0DsY8Ibk9es5vOHstZwcUG37PcpzhUp8d/NUiYTnQckYX5O/am7pgntgY201igABw1D
-         RsBC0X/zl5whu7Sm6Tkl9PnJXoO3M0iftsDcRv/IRvCQsoaNMp8I/avqakeWT6kChopG
-         oPwPgRUco7OT66klut2LTBeIOcB8R4+pEOezClwzZLPG4rvUTeF+/nJmUbVR1qDetpgx
-         BKikbQTYs9mJhacI9GYzl+HlxCQY6PT1rlM9lDxVR40x2JiC+fRy/4Ww/0H72kaAoBzI
-         JZTA==
-X-Gm-Message-State: AB4q+uEoQC0BTpqq2RiFFbvPs92pbz9SGUlXywKcWCy2UNGYThjhaKXl
-	Vm3ah0CbtHnY5IDtvdg4j0f4Jw9SzZEmvX7GC13NIF9eOzcyw4GLQlAS
-X-Gm-Gg: AZFdTZcagtOKKjHem9r8DIRUT0oQ+dWx7ksDKNKp7M0xynN2Qn8xc9WMCShQArXbODy
-	cq2hgoOhwDzIhRQhkB0j0724ZaqQWM9l0LkztdNtxcRW3tonXVFWynavwHoOuWwSy3uTygt4Tod
-	mqI6vQ1GQnY2vf+xDbk6E1INr0zF7PvVudk5JivRJP29lOPRnc6+wQqHcnsEW1syiUL8Fq1BQcD
-	Jt01wTjXtD5VJPJJ9E7oW/1K5sc1wee9r3GB7XujWcYvp8AUW0UgKBd8c6KwQawx9xGrVuLNf1P
-	b4AKChhzm9KeqU1iwwrBKVOQUmwTwrotHHhIbgO49x+5i8+fbMmyrTIsFY/rARNEbn4Nt9vKHP5
-	DOWjDqbmrG3LPCg9r4BjAlZdgqGb9N0LIa54BugxjqkcteI5lbteJjy/WRlcHG/6KGseazjv5b0
-	ghNapiMqkEIEP8dw3I+nb7N6QIb/sb0TOm/nUdBfOKjGkViaOZiYIoiNRqP/iA54O2xVtdQWq8N
-	ll9ejwvFQsLL22xc5IvUZ7I4tB5k4gIHUM2X00pwzvtPwe18oUdiQXNLW7w+SSagnsG8f5xx9h0
-	DB6YmgkX0VOjFW6lBwSZgj9EFPBY9sLJJBcAlXOKw3aqM2gvYdEDfYotjNOEzfSVaGChShfO19D
-	hi29WinHJwToTbqkibghAsDnLDNkO1A==
-X-Received: by 2002:a05:622a:874f:20b0:55e:299d:411b with SMTP id d75a77b69052e-5606a51c612mr78332791cf.43.1797816181354;
-        Sun, 20 Dec 2026 17:23:01 -0800 (PST)
-Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu. [128.210.106.74])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a6824a1sm49543991cf.23.2026.12.20.17.23.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 17:23:01 -0800 (PST)
-From: Yifei Gao <gyf161023@gmail.com>
-To: Dmitry Osipenko <digetx@gmail.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>
-Cc: linux-media@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	Yifei Gao <gyf161023@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] media: tegra-vde: Fix m2m device use-after-free on unbind
-Date: Mon, 21 Dec 2026 01:22:52 +0000
-Message-ID: <20261221012253.23359-1-gyf161023@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1797818692; x=1798423492;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=k4ueXzim5dz+v14N0BO1WkwV0U/d8ThcW0IKEMRmXRs=;
+        b=YaTQjJLNAUTKhODIalx/kzOdlnC0QLdH+WX8dgnSazTREySgOEGncm80OCCvV172nq
+         q/ZJ8hToZX29IwsdMHkyWf8nH37YAC8a2diiJRLroc0+IxgM8n1+19dFFGN9ZQEJxdPK
+         RsstiQ55QFXYqMlUL2TkkXER/eHhDugeGRUoFQckjsgil9ftOL7qf/XqsKiyv42PUzVZ
+         gsiGITI3o92+BL1XvJx66Z6Yy6ga17rVs9zLSLmFgUvNpO3gc/Nc6liO31FWEQb0Io6G
+         q9Lacy/lzDEHHlyUiT21qclFi8hQbYNdMPOWA6jHwkvR7a2sHhTrIZZXr6z0cZj132ep
+         gDiw==
+X-Gm-Message-State: AB4q+uEvuhrf7hNnhTyDzMxKIySkjsbVSX9VptTybV3GZ5vpVO7RQp9Q
+	FnI4sZBGGV8x3S4O3IH63DR9LGIT82nioFnsyiDLOX8ZE4UHxO0JvpSPsSNVYA9kZhsRGfrhBzn
+	FFozaHbky2lGWUi4XvzsaCDC+KuT4EooESPXPOY1ksTaApj1x7+VGn8xaQMUAcC9IBQ==
+X-Gm-Gg: AZFdTZe53zTa9B+cc5wH344PmCyPYG0DrfcPGEYqSR9an7mDfE0LWIEhWFw7ZUYjhZy
+	YeUC2Lu2pl+hLz48JayukqXa9ExE2YzHPgezO9ygndkvlivA6sEKFu+3x5iu4C3frT/AStkbThx
+	u9KYHML1dqZmfuWx9WDCsgoo03l3767ioLWCciztz2XY0KZkG+b9ZDqaagdB5cBrNDEqUwR0ROF
+	cZBvLDKbSL7K2fQ6Deu0+i0Lz4yenow9tcWQei0Olw4KkhWHn8iaxgLEW6ew57e92Eeyriyzotf
+	5zxBuymVIpuIoRl1eHFPjajgCI2cv+S5Kz770eHcP1u+ICnnwEjRoCRUgvol9gxhAUEwYNVrWFU
+	MCkBpq4AQvJr8FRvhUNBAdnZbvzan5CPXFXduPwCRvbyzZKhhiSya1o7UuPp2F9gJZmvE4Q9ybS
+	OGVH7kuv76u5YNjKp3GtMpOWcB+NbUQP45xYV5xJYmKs/z1rs=
+X-Received: by 2002:a05:620a:d95:b0:94d:6c7c:f99e with SMTP id af79cd13be357-951da7dfa88mr1137821885a.2.1797818692223;
+        Sun, 20 Dec 2026 18:04:52 -0800 (PST)
+X-Received: by 2002:a05:620a:d95:b0:94d:6c7c:f99e with SMTP id af79cd13be357-951da7dfa88mr1137818085a.2.1797818691682;
+        Sun, 20 Dec 2026 18:04:51 -0800 (PST)
+Received: from [10.38.242.210] (Global_NAT1_IAD_FW.qualcomm.com. [129.46.232.65])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dffe2adasm444614685a.35.2026.12.20.18.04.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 18:04:51 -0800 (PST)
+Message-ID: <6e28c57a-8bed-4158-9514-1d1e7ef38685@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 10:04:45 +0800
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -98,83 +113,138 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] media: qcom: camss: vfe: Fix out-of-bounds line
+ lookup in buf_done
+To: Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Hans Verkuil <hverkuil@kernel.org>,
+        Depeng Shao <quic_depengs@quicinc.com>, Robert Foss <rfoss@kernel.org>,
+        Andrey Konovalov <andrey.konovalov@linaro.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
+        stable@vger.kernel.org
+References: <20261218-vfe-fix-v1-0-fc08a3869f4c@oss.qualcomm.com>
+ <20261218-vfe-fix-v1-1-fc08a3869f4c@oss.qualcomm.com>
+ <774b9178-4b73-4d42-a10c-2d7c3bac052b@oss.qualcomm.com>
+From: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+In-Reply-To: <774b9178-4b73-4d42-a10c-2d7c3bac052b@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAwNSBTYWx0ZWRfX/c9bKjp3PalP
+ mrK0UpAVaBaNzL/esjNaHzDdL2D1w+y9k7xSeUXKe0CDzEdmcf/kPCgndvINEbwCrt/z42P3ALu
+ YVsx3T4akzoddziqULp4qvQfMdcykDI=
+X-Authority-Analysis: v=2.4 cv=c7Q+0h9l c=1 sm=1 tr=0 ts=6b288945 cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=C3Dk8TwHQYyIj7nOf9RCJw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=nN-FfHr2Cqw_AkU_bF8A:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=NFOGd7dJGGMPyQGDc5-O:22
+X-Proofpoint-ORIG-GUID: DtcW18-I6gSo0Ud3vpBaEup0pNNCdGPN
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAwNSBTYWx0ZWRfX6j2SogLIs7CL
+ nryIV8ToXG1M8FAk3xJR+DM96dNEFVeIJ+mnlcw3BF3YRtKiWJoogIp+gwFTkH9PGjBWr9DSNMG
+ WsBdoJc1H6i0fboo8G8sDFWEYHHJwb2uhTSjLu+TH0622nOsNABmJB6zblsdl+WV/XGOv88SP+Z
+ G7zqf/UPuPwSt4z1mqRI1vC93GSjLf0bDZ9yydS8xe+u2txzzEcchMMBTAhoh8+nOFVZqwRvvSh
+ 943gY4+jH1JWYNFCUSyIbRr4SdHLbli6KOJsjBUqWylf5h7Qh1Vl5qPofHclPMYMHQ3cUJ621Rb
+ WoRzZz8D+asKDxc7aPmt+Zuv/gQ0CUnrOg/d1g4PNOy+7u4+TJoo23G9IDMUxOdXx6PVAXd1/2X
+ dJFwoZL+jw/Kadp6oyTifNeZ9Xv0mJJXW1CcHTSu091f1QgSdXjVvGMh5lsreJGXb/pkI6HPAMr
+ 07juPd1PPzZINIDE1+A==
+X-Proofpoint-GUID: DtcW18-I6gSo0Ud3vpBaEup0pNNCdGPN
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_01,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 clxscore=1015 suspectscore=0 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 adultscore=0 malwarescore=0 impostorscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210005
 
-tegra_vde_v4l2_deinit() frees vde->m2m before it unregisters the device
-nodes and destroys vde->wq. A decode in flight at unbind keeps running
-on vde->wq, and tegra_decode_complete() then finishes the job on the
-freed m2m device. The probe error path likewise frees vde->m2m while
-/dev/videoN is still registered.
+Hi Vijay,
 
-Unregister the device nodes first, suspend the m2m device so that no
-new job is started, drain vde->wq, and only then release vde->m2m.
+On 12/19/2026 9:50 AM, Vijay Kumar Tumati wrote:
+> Hi Wenmeng,
+> 
+> On 12/18/2026 1:14 AM, Wenmeng Liu wrote:
+>> Hit the following crash during stream-off:
+>>
+>> Call trace:
+>>   vfe_buf_done+0x238/0x270 [qcom_camss] (P)
+>>   camss_buf_done+0x48/0x60 [qcom_camss]
+>>   csid_isr+0x230/0x4e8 [qcom_camss]
+>>   __handle_irq_event_percpu+0x68/0x2a0
+>>   handle_irq_event+0x4c/0xc0
+>>   handle_fasteoi_irq+0xfc/0x1a8
+>>   handle_irq_desc+0x3c/0x68
+>>   generic_handle_domain_irq+0x24/0x40
+>>   gic_handle_irq+0x54/0x140
+>>   call_on_irq_stack+0x30/0x48
+>>   do_interrupt_handler+0x88/0x98
+>>   el1_interrupt+0x38/0x60
+>>   el1h_64_irq_handler+0x18/0x30
+>>   el1h_64_irq+0x70/0x78
+>>   cpuidle_enter_state+0x294/0x518 (P)
+>>   cpuidle_enter+0x3c/0x60
+>>   do_idle+0x158/0x2c0
+>>   cpu_startup_entry+0x3c/0x50
+>>   rest_init+0xf0/0x100
+>>   start_kernel+0x7c4/0x7d0
+>>   __primary_switched+0x88/0x98
+>>
+>> vfe_buf_done() reads wm_output_map[wm] into "line" before taking
+>> vfe->output_lock, while vfe_put_output() clears wm_output_map[wm] to
+>> VFE_LINE_NONE under that lock on stream-off. The two aren't actually
+>> synchronized on this field, so a buf_done IRQ racing a stream-off can
+>> see -1 and index vfe->line[-1].
+> While the fix looks correct, the scenario described here
+> seems inconsistent. vfe_buf_done() already checks
+> wm_output_map[wm] == VFE_LINE_NONE under output_lock and bails out
+> before line is used. So I am just wondering how a race with stream-off 
+> end up dereferencing line[-1]? Perhaps, an immediate stream_on is 
+> happening before that check?
+>>
+you're right, plain stream-off alone wouldn't bypass the NONE check. The 
+actual window is stream-off immediately followed by a stream-on.
 
-Found by static analysis.
-
-Fixes: 24d5d2bafb46 ("media: staging: tegra-vde: Support V4L stateless video decoder API")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Yifei Gao <gyf161023@gmail.com>
----
-Depends on "media: tegra-vde: init m2m before registering the video device"
-(https://lore.kernel.org/all/20261211152409.1718101-1-yuanfuxie@stu.pku.edu.cn/),
-not yet merged.
-The m2m core can still run job_work after v4l2_m2m_release(); that is a
-core issue and not addressed here.
-Compile-tested only.
-
- .../media/platform/nvidia/tegra-vde/v4l2.c    | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/media/platform/nvidia/tegra-vde/v4l2.c b/drivers/media/platform/nvidia/tegra-vde/v4l2.c
-index f74b356be..0c54e782c 100644
---- a/drivers/media/platform/nvidia/tegra-vde/v4l2.c
-+++ b/drivers/media/platform/nvidia/tegra-vde/v4l2.c
-@@ -978,7 +978,7 @@ int tegra_vde_v4l2_init(struct tegra_vde *vde)
- 						 MEDIA_ENT_F_PROC_VIDEO_DECODER);
- 	if (err) {
- 		dev_err(dev, "failed to register media controller: %d\n", err);
--		goto release_m2m;
-+		goto unreg_video_device;
- 	}
- 
- 	v4l2_info(&vde->v4l2_dev, "v4l2 device registered as /dev/video%d\n",
-@@ -986,9 +986,9 @@ int tegra_vde_v4l2_init(struct tegra_vde *vde)
- 
- 	return 0;
- 
--release_m2m:
--	v4l2_m2m_release(vde->m2m);
-+unreg_video_device:
- 	video_unregister_device(&vde->vdev);
-+	v4l2_m2m_release(vde->m2m);
- unreg_v4l2:
- 	v4l2_device_unregister(&vde->v4l2_dev);
- unreg_media_device:
-@@ -1003,14 +1003,18 @@ int tegra_vde_v4l2_init(struct tegra_vde *vde)
- 
- void tegra_vde_v4l2_deinit(struct tegra_vde *vde)
- {
-+	media_device_unregister(&vde->mdev);
- 	v4l2_m2m_unregister_media_controller(vde->m2m);
-+	video_unregister_device(&vde->vdev);
-+
-+	/*
-+	 * Stop new jobs from being started and wait for the running one,
-+	 * whose completion work uses vde->m2m, before releasing it.
-+	 */
-+	v4l2_m2m_suspend(vde->m2m);
-+	destroy_workqueue(vde->wq);
- 	v4l2_m2m_release(vde->m2m);
- 
--	video_unregister_device(&vde->vdev);
- 	v4l2_device_unregister(&vde->v4l2_dev);
--
--	media_device_unregister(&vde->mdev);
- 	media_device_cleanup(&vde->mdev);
--
--	destroy_workqueue(vde->wq);
- }
--- 
-2.34.1
+Thanks,
+Wenmeng
+>> Move the lookup below the existing VFE_LINE_NONE check, under the lock.
+>>
+>> Fixes: 10693fed125d ("media: qcom: camss: vfe: Move common code into 
+>> vfe core")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+>> ---
+>>   drivers/media/platform/qcom/camss/camss-vfe.c | 5 +++--
+>>   1 file changed, 3 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/drivers/media/platform/qcom/camss/camss-vfe.c b/drivers/ 
+>> media/platform/qcom/camss/camss-vfe.c
+>> index 
+>> 3225174c063eb1b351d00d6f369c0c5c80a0b587..58fecb33fffccfde92c7459a0b569aea615b3e9c 100644
+>> --- a/drivers/media/platform/qcom/camss/camss-vfe.c
+>> +++ b/drivers/media/platform/qcom/camss/camss-vfe.c
+>> @@ -432,7 +432,7 @@ u32 vfe_hw_version(struct vfe_device *vfe)
+>>    */
+>>   void vfe_buf_done(struct vfe_device *vfe, int wm)
+>>   {
+>> -    struct vfe_line *line = &vfe->line[vfe->wm_output_map[wm]];
+>> +    struct vfe_line *line;
+>>       const struct vfe_hw_ops *ops = vfe->res->hw_ops;
+>>       struct camss_buffer *ready_buf;
+>>       struct vfe_output *output;
+>> @@ -447,7 +447,8 @@ void vfe_buf_done(struct vfe_device *vfe, int wm)
+>>                       "Received wm done for unmapped index\n");
+>>           goto out_unlock;
+>>       }
+>> -    output = &vfe->line[vfe->wm_output_map[wm]].output;
+>> +    line = &vfe->line[vfe->wm_output_map[wm]];
+>> +    output = &line->output;
+>>       ready_buf = output->buf[0];
+>>       if (!ready_buf) {
+>>
+> Thanks,
+> Vijay.
 
