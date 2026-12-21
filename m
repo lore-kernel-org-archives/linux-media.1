@@ -1,95 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797820728;
-	b=weAGh5y/+w3/Csmp+WkvxXwArVqoWfbFc3DK/3My9yiSjXjpH4ukX3tlampqtDr46r9P
-	 iwN/fSkJm6mMnFZO7FEw+lf5g1BdP4w0oVdnlptIireu3Qn6vm0U9ek3FL745YGOeKtCc
-	 1i8qNfZb+9uq43DRcqVGGE0ZgLuSQSq9PqmWitlpk6bRrTLJUcyFxL4CKE38ou9/n3Rlt
-	 qpwnkQSR60P/zzZF3KWCm2fO5MMGGu8AH1RCvGUg8KiudroaNSwItpdrXAQrqWObNKPUx
-	 RTqeXmVfW4O2Qcqbe8uh9t0l6rGyGV2U299XRuJfjaXCciA8lAzld1Xcqq08nXNI8qw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797820728;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=eFizeZKHvjmDSJnm+SO8K4EISK5nQxN/3KAgejpZkeQ=;
-	b=Gxg5xhbFCRg+O/R5JeXBBSJLJcK1YAEhCOnbLEWUuESouRAjaiv7t2EmLkmg0UX0Fnnu
-	 A7EDxw4UV2YMijNauOzwXaZ+rasyMlfCCiFsbL688UiGB4sMM4RvukdEpjvYcLaQAoZW5
-	 4YeQDs5n8NSwMcXsYp3Jv08UvjRQXRvG6JFJMnjklPv/16p4w/na2d+wn2blW5+n+ys8D
-	 4qM/OJCtKPyWNMZuy+EPcF0v5gX3BMMvEJUiWKasbUhi+fPganiu0XgoBVObyBJRqsqQs
-	 BRwS4xwol42CjwxVBrXTZDNW4CcbeVFYBENNLETk6RPsdkTzLIZF19OpeaznsroYJww==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uarz8GBR;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.127
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797821246;
+	b=w4SaiKw+UvEFVZqtDYynt9Dtqk0fqJqj4+n0v/DAqeutXLm6dKf2XPAtLDWzpfIT0Eui
+	 Um9hYYHKb3yeA0z9DqpJ7wd1kheTkShPAVQq7mlFGPwsJ+9qGsUPq/xRulXM2TDntSRXM
+	 8ANR+CAj/HecIDvxeU3LEavvn9S67dmB55AcIRKS6jdOTfJ1+ZqNUMPwjJ5FWarAEd8Qy
+	 Ytcw5PEd4X03AVfE7QCtu/fFJfFfp5YoXO+zT9yKWqBjeohEtPnozHCzHxOIVyQMspdsV
+	 +LzIXUi7Bv6KFreCNxWR0/iSHMSFnW7WpB+oP9LA5wH4k8T0DFsbVukRj8aaa5PlzcA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797821246;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=n45lxoku+DowGRgs55FvG3AJuiDrLZmn3zduocEogCI=;
+	b=mXhVELgCk2ZkXtpBeuxW+8meA4cPsKVRTLj4J6aTHND6srEZpZ+CTm0IcB3f6qQ6knh/
+	 V+UUP4ZJ6TZOrqGWr2Ot13kcvnpupINkF6XW/b9MzjfLTGkZ81z/FkA3ygQgGxppLGoXn
+	 JqeWl7Riz8WgqAG9sFssZfbc11GB9iBSwWYWt0VrJlKu7FjkRqoszYsHn219HQw9Ka3Rp
+	 DCrlXUsC7LyN2ObSXhVlyrE7XzKQEutqR99gwzk7y9uHVBV3/Z4ePxNPTbGXNtJBjiiBu
+	 f/HwHM4yaBNCYxZ1ibF0+6JdymaClfC9HNB5q4yogk6NKVb4dIKe+PN7fmyUuPw1ErQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b="fq/e+GXn";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.127
+Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022127.outbound.protection.outlook.com [52.101.126.127])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E8C1606A332
-	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 02:38:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E8C1606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54BD7606A31A;
+	Mon, 21 Dec 2026 02:47:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54BD7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uarz8GBR
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38aa42d64daso2158607eec.0
-        for <linux-media@vger.kernel.org>; Sun, 20 Dec 2026 18:38:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797820728; x=1798425528; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eFizeZKHvjmDSJnm+SO8K4EISK5nQxN/3KAgejpZkeQ=;
-        b=Uarz8GBRgLbQDJObhybk3kk3GP5U+QgZrrqLbKkglm9EhgXwUX4vQkdLFQgXcD3kSI
-         vCR4k/yJ8da8zVW6nk8cG5umFcQpsNUFq2FefL0fJeDBJ2YszopsCc/UWVnOxCQnW4Xz
-         vpaDeB8EY/bCKr3Wv3BWwWLKCKkzrO7RwAGfWDzZ/bDIoHaoJEttM41vaWDP42GA3EJ6
-         XD7iltbqOVOlmbVLddPseyzvucesKAYqjJ/x60cKx5soAUq4nbVFWigKqzHzlzqO3Ry3
-         hjFiA73tO0qp0LbamzoNCVGPOdr512NWvdXWFSaeuV6J+4pwuMIP4OLQkKxzxAh4Xfc0
-         SmFQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797820728; x=1798425528;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eFizeZKHvjmDSJnm+SO8K4EISK5nQxN/3KAgejpZkeQ=;
-        b=dA4z9WsmMuY8uvEn1+y4iQiCGBAIEXycEj4dP1B75FLrO5CyG8hS0o72SYZc9mmXhh
-         Vt1pH7doLUnR1r2tDNnJZ5j+7cZWtB5FoLakMnJuaBgSC1SLg2ReRjfdAyEh9wtFfkB3
-         5l0pQ7sdDMTlsyKtylnjqeAIj9QM/CpmZbrkAKIoFY4mqSV1GsfHnNQuguuNx6qrKEaf
-         sJ1A416Tx3+0/ks8X6dtviU6SGTNMBZiWqamPEZMwzyRsKfcyB4WiBiB0BI/iRQXIJjS
-         dUDjBql7Rk2tc+m33wLUKNRl1cV5DzDlKmVj11i+lIQknBh+2Qc/3kjv/73ugG9S1iMS
-         RykQ==
-X-Forwarded-Encrypted: i=1; AL+hErGC7U1JgLr7wPgQX6vHOquvdLt5UsIZ66dkwziKM5qjjhj7WXaMoixf5Ses/JeW2YBgOWti6UBIxrfeUw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHtVEreHI/PoJGbvVnF0eQLIdil/Cbb4S8X+gCqMGNBmq3sDqrY
-	23SR6lvl3gUAxYlepDLcAdv2XfydNAXJzIL6Q4o4t/HQg+P5OO5dIzFW
-X-Gm-Gg: AZFdTZdB6Y9epbgbE9L+K2JJsWOZ4AElHgj0zHJZONUmaTkM0TU08VWvptVS2Nc/NcH
-	APN6gxhQLZI4SKqFYQisuiLpuNnVp876NK/y0aPFxhLlre3Ys9j4kFbt60nSRB8RzQzFnqtEra2
-	k3KSEql4+DqfsSSjjnSWV6yQ+af+J03ETvpY3BLBDTY35KgJNN731Oh7skFwH1GsA8+/ZTY3S98
-	OuzhsLaij8SNhWE5GLumn4I44JDNgh7Q3/vw7ifArNiAhmNe0be3aLuNrSzblu7bTAg1Y4Q2cBT
-	F0nkgpG+IW9TWuGhHcf4S0ueXUgQAbz+4Sn/eixDVXCnmPn2f/9T0cApELJYE5D7KSHs6aTLLMK
-	rWFcFXOWV1FaQo56JBCH0Ct248kJEfoP6YljJeEAMqVUdg6Cvi7Q/CX5f2CS4ZStyQWxkv8eW+n
-	9Oo0rZZBOzl0AIqioiEQUb+DoU5J4D9fQ+NjtYUNi6jIAFlUr45F13mwmB/wSgw0SFSoCthl78x
-	EfKOAk3iJ1ilfc1gt+bAjgAdsBQLGYi2Wu6V27nuwhwNcdxJOgHTUiyWSleeeAK50f4g68jt98x
-	Yh3Ip55ylgqjwoqkY0Kl/EngXaitl2s+DqHMAhC1/uuGmv7r+YfD7XcTAHrYw5zoH5xZIaM8
-X-Received: by 2002:a05:7300:3244:b0:38a:474c:f84c with SMTP id 5a478bee46e88-38a9d0b3032mr8083699eec.30.1797820727427;
-        Sun, 20 Dec 2026 18:38:47 -0800 (PST)
-Received: from LAPTOP-D7M84332.localdomain ([104.28.223.141])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99cd3e62sm19270780eec.0.2026.12.20.18.38.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 18:38:46 -0800 (PST)
-From: Prapti Patra <prpatra1782@gmail.com>
-To: Ziheng Wei <zihengw03@163.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] media: vim2m: allocate platform_device dynamically to fix module-unload panic
-Date: Mon, 21 Dec 2026 02:38:39 +0000
-Message-ID: <20261221023839.12403-1-prpatra1782@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212040210.44352-1-zihengw03@163.com>
-References: <20261212040210.44352-1-zihengw03@163.com>
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=fq/e+GXn
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=yaepJBzXfZ/giMiU8MLIsvgEwdoab3z5vI+z9Kiq3tlPl7GR6OSVTQz/A48zLapC4x1IFhwARFNNdCOKmu3Tjc/tK725rnl/sOEz+v4EdJm9o5z91RjHKUjvttWGwOtU8ePpqP8l86O0VCMcQWGzbcHnn8pTWqWxKhPiCvWlx4w+EUlzfq/FT8wRtEjY9r8twmYh5kzJASn1s4w0UZqx4h5+2dOFWj3qJMWYtcB9HGMXffVRdNmjzQFWeRr6HIZ+r4kR4EGizOS0++ef8+ROCQHCVwuL3Ze0z1OZtMlJXtwHLWlTefsnHv4Vk5Ubwzwn+/djVC6jkq6Xx7dk1YKfEg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=n45lxoku+DowGRgs55FvG3AJuiDrLZmn3zduocEogCI=;
+ b=Whdacwb4wLmRdldsuiZxO+4gTLU27Iop17PxBawBBpfFvs3sw6stVQLbkybsKXRYOUhhzbYbj7LZUQQ5a06bWqi8gnnDVIVd4n/3OL2zk0gQBNVLRxXXnzhS4PkwV7a6BcHz2ibi0lsTYeR3OnsxjfOcPA0lOuLOp/2OLSfPSe0bdt0i2bpU+nZ4x+6ScOqj8trEb4Zax3cH7EEwFVOFZZeAa/G/nE+THs/+aNhFEmtVGhkkTucT4plz55vWfV1pyMFAjfkJ/FWdgtF71w/dWmw+81zAkGfdF9/goqyAeHcW1B8/xeNqRbnvi8TfPEE2GkrL9P4KLmT52kwyH83vFQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=n45lxoku+DowGRgs55FvG3AJuiDrLZmn3zduocEogCI=;
+ b=fq/e+GXnWtxiZrnsovU30Q7dXG+gL50CspEYusXehBf68VHz/drqlGC8t3sqaX6IdtR3IOqbzLay7DgEB+Uc22W1Wl2KZlw6UXS+8WpKnEXGEIFuKMVuP3/W9JQ2UTnr4MJvNlDhmGBr98+rmFJsw/HXlPMQfi5i5a++i+nZEPd6ggxjCUEqkBUkUp6PQ/VE6maFT3KvUUlfr7r1llLKSf/zu+5XR0vFS/9pY5fUegJk9Pnt2AuxkaG3L/CkokM9r3G598ct+c4qN4Ka/Gem7YFlrAoJ68aDh9gbf6hiDfD9ETExwPlICY1Hbl4MCVpyrFmvzAui7nhqxMc7ARexbA==
+Received: from TYSPR03MB8627.apcprd03.prod.outlook.com (2603:1096:405:8a::9)
+ by SEYPR03MB7507.apcprd03.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
+ 2026 02:47:21 +0000
+Received: from TYSPR03MB8627.apcprd03.prod.outlook.com
+ ([fe80::bc0e:21e7:ef9e:e77b]) by TYSPR03MB8627.apcprd03.prod.outlook.com
+ ([fe80::bc0e:21e7:ef9e:e77b%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 02:47:20 +0000
+Message-ID: <7f005aba-52cd-4a91-ac2b-284e3a745fa8@amlogic.com>
+Date: Mon, 21 Dec 2026 10:47:17 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/3] media: amlogic: c3-mipi-adap: clear src_pad on
+ error in enable_streams()
+To: Elkin Cruz <elkin@google.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+ llvm@lists.linux.dev, irogers@google.com
+References: <20261216173820.59433-1-elkin@google.com>
+ <20261216173820.59433-3-elkin@google.com>
+Content-Language: en-US
+From: Keke Li <keke.li@amlogic.com>
+In-Reply-To: <20261216173820.59433-3-elkin@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: JH0PR03CA0003.apcprd03.prod.outlook.com
+ (2603:1096:990:6::10) To TYSPR03MB8627.apcprd03.prod.outlook.com
+ (2603:1096:405:8a::9)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -99,44 +95,108 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: TYSPR03MB8627:EE_|SEYPR03MB7507:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 688d60c7-3845-46d2-95ca-fff32b3ab0fb
+request-id: 1df4c398-4dc1-4f0b-2ad6-08df5f0cbb85
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|366016|1800799024|10067099003|261028144727099003|261021121427099003|261022105027099003|261009223027099003|261026140227099003|261026121527099003|261102123227099003|4143699003|11063799006|56012099006|18002099003|22082099003;
+X-Microsoft-Antispam-Message-Info:
+	EoQ91NNooztOxMwdEwIAlKr9l68kyfRAk5XokeLqR4aO3lMSU7jC0Jtv+h0sRgm4Zy9wEkcbaktk121QN2OthkRfFjiX8UfZKYI872EBBa5MGhZXbkGlFpuznQgdpUJK1lmf31/qG5JVnLSGbBh3n4c+6p16OTgaaHpr3spMsgsolBaa7ZDhxeRDpQMjXsMvJAgwOpB4IohPuGV80S9lm1n79en+HU6nkqH8VRBhBuZUG0iQsaIB00WYioekBv0gx8XNj8m8tcKRQSREpcXgxFmmY+fg1k9SVyVHrpY52pHMVQ9coKgLwvUT9ln78NODbRjFIWMfzh+1QF+JFtuec1M0uV4MvesbGqJZWcchpkgdWM7zvW0tPWyqXj5fg8i0RSGnvo90AlW/4d2mxapJwz3HS1TF9ZC6E0Du6IH38tK95KW5LFMSjFJFJRoQ6FoF22XK6UsOWsQnPCLwNYcZ6HrN8QnsNb9onLdd3Hbjy+fIIu4yop6H+KPPCo4WZo4+wojrpILjWbJVlP2egfRINWmkRkuF6jEwgwYFN6AvkKngV3PXVaBcW/TvYFPFLWAbCNeHOxkFA87C9+qBiUtbzdZa4G4IeOM2DMAc0nqXypBc77OxCRzPnobzU3qfdeUDVKti12a8NKpN9GXEHIEBRjSKlnr6cqaYS4PUkIZv928=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(10067099003)(261028144727099003)(261021121427099003)(261022105027099003)(261009223027099003)(261026140227099003)(261026121527099003)(261102123227099003)(4143699003)(11063799006)(56012099006)(18002099003)(22082099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?VlFrbmlGNUE1elJDcWhlVXRKMTFFY3NVWDlwU3ZXTndBVlZkaW8rT1NkcHBK?=
+ =?utf-8?B?WUEvUlVQd1FYY3hEblJLKy94YS9qbzRVTHhKd0MzWVZ5K1lxNkNFOGtLL2ln?=
+ =?utf-8?B?cVN5TTBDRjMyVjVTbTRvMDYrd296MVJPbSt3SzRJL2hrdXQrWGpKV2xNVTRM?=
+ =?utf-8?B?d3Vpcmd2eUhSWFFWLzVHYTZqSnFvUTlMeGtYV0NSRXpHd0NGblhLdjdqeWxW?=
+ =?utf-8?B?SUVKc3o5ZllaZGNLZFVTY1lEUGZBNlJNVy92eUpOZElMZ1R1ZElSRjlYNFJM?=
+ =?utf-8?B?V3ErV1lsTW5xcTQrYlR5UThnZDVSeWZ1Z1lHWjd6a1J4U2hrUDJpVzJVMEc4?=
+ =?utf-8?B?aURseG1JTlJPU2UvUGFNelVJeEdwOFNlTEl0TFRUd0wyZkMvZmpkWDc1STd5?=
+ =?utf-8?B?TlRBcFJqYU9TTEdraUM5N0l2LzBzMmpzaHRKdU9OTkEyRVFoc2hGMWV2eXRh?=
+ =?utf-8?B?Ny96RmlvZHdFQ1ZobEdxTEx3OEhTUFZyQk56dEFGVTBjUWhOR2lFbHkySEhw?=
+ =?utf-8?B?cHZkN2N1VDdZYXZpK1Z4MDhrbWd0RkFtcW4xaFI5OFBOenV6VVhram1FUnFk?=
+ =?utf-8?B?YzNLcnMwWXF1QnZuQTVITlRUYkkwVWtySFZlcFBKYXBTWkRqTTFpVEFkYkZu?=
+ =?utf-8?B?R1RKeWx0ajk4SjhPdWh6eUgrTEJaYWhsb2RWdnB4M2hsRnowRWc5MEl0Umwv?=
+ =?utf-8?B?c3JCUUlNcFczZlBIanR4U3VLcFdBL0hsTTliS2ZmTjZGVmVxRmMrbEpKTUVZ?=
+ =?utf-8?B?WlB4NUZiM0pkc3lzY1RMR21SR2dXU1RXVlV3WVV1STZSaVoyMFFoT29PQkI2?=
+ =?utf-8?B?SGM2ak5obXJ0dWw2RlpSQ3BYNzM1QlI5WG5aSGREanNKYm4yZjl5OE1HUks4?=
+ =?utf-8?B?d1Q2OVVTUjdodExXT3RhQ1hxQ3VmNXBqS2x1ejNvVkJieURDZnJvbGxvSXV5?=
+ =?utf-8?B?T01VWWNrWTRsaWkzY2c0T3I2aVdMY1VQZHdTMW5udzVRYXY3b1MwYzZFVmdI?=
+ =?utf-8?B?azBrYmxvQXpqaUcrdHgxUWNIK0RwTFc0bjVaTlk5QlpnK3lIOFFaSFV3QVk2?=
+ =?utf-8?B?Y0VpMEx3OUY0RGQxOW9STE1DUmVXUFRsUUowMjlteWJ6TzlmSU1TUjVONHVt?=
+ =?utf-8?B?dFJzVkd1UnVGR0Y4OTBpbm9ram1qbmJFU3EzZlFLWXBtSDVFS29WamtkRGZV?=
+ =?utf-8?B?cHNFSUV4ZXJlbTVFVEFQTWQ4R05YeVRMUExOUXF0S2RjeXh1WHd0WFA2YXNM?=
+ =?utf-8?B?OTd3UXI0NXo0SWhmOXdYYjZlbjVwVTV6SysvZE10TEhpTTNXeGVJVHZ1MzI2?=
+ =?utf-8?B?MitrRjh5anJQUXkwUk0zL1VCZ25McytqSjVnY0g1d3NMTGtreTM5NG9lNVVC?=
+ =?utf-8?B?bW04MkZJb1A0eUZ2VER5d2tHcklnbnNHbmwvNVJVV2ovYmVSUHJiYVpGZGFY?=
+ =?utf-8?B?UmwrVDZJSytzYTVpazdhVG1FUzhZc0tLdFV3VVdFaVZrYksrK2QxMm92dWcz?=
+ =?utf-8?B?Q1ZXSE5LNVZ6a3c1YmxGVk50ekZNQVArSGZKTUI4bzZ1SGxvQmZUSDZ5UHA3?=
+ =?utf-8?B?N1RBZ05UejNMWDBkVUZ0dEtVbDVGK2lxSGpVVkhTckpmeVpSVy9qb0hLTDJk?=
+ =?utf-8?B?TjZHUEQ5dkJaUjVGUkhiaER6d2JqbnJEU08wUU5CT0x1UHpOb0ZJQ01PMFE0?=
+ =?utf-8?B?MDBvQ3BLNVRoc2Z4cXFmRXR4VjlaRGhSWG9KeERHcmxrK3Z1QkhVVENrWW96?=
+ =?utf-8?B?M2tSVUNMaklwR0VaZVRLQ092TXY3TmowVzJvc2ZxdnBaS2VwNTl4MURXTnlC?=
+ =?utf-8?B?R3RjRDZ1dEQ0elhZOTZzSHpkWWRCUFNFQjRBV0ZLTUZ5clB3VnAvRG0vWTI2?=
+ =?utf-8?B?SDBtTklHRmJOS3JYaDM2TGpkcGgyYTlRaDZmMTRrNU0zT1FheXdWSVQrWDF1?=
+ =?utf-8?B?Tmt1UFRhYTFKa1NOMForVVJiQytubDdYMk8wSXpONW1vbFdJaFhNQXFWNzBz?=
+ =?utf-8?B?QW5BV05TMjA1Ym9ObUlMSUhOdnJlcEd3MStEVUdtSXNyV0ZFOWN5ek41Qm9x?=
+ =?utf-8?B?WWN6ckRxVUFzS2JwSXR6Z2kyU2lWNUJIZGorYlQ4V3NudERiNWE1Y3JHQkpV?=
+ =?utf-8?B?emRWS05BbUEzN3VxLy9nYTlMSjEwVHB6Tlg0djhKZGxLcVhCd0trNlBYUlhZ?=
+ =?utf-8?B?WG9XWWIwNjFBbi9KYytpVFJlK3JjU0pwTUx1emhHN2RVbUQzUysyeFp3Nk45?=
+ =?utf-8?B?cm1lZ0RMWnB2aHk2TE1SdDJ0RE91MXgvLzZPR1lQUHloM29VNFNSNURJZnVk?=
+ =?utf-8?B?TDVNTHJ0K3hGZzFxcS9QSFBPRmROY0V1R2JnQVFJVXRsL2ZscVBIUT09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1df4c398-4dc1-4f0b-2ad6-08df5f0cbb85
+X-MS-Exchange-CrossTenant-AuthSource: TYSPR03MB8627.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 02:47:20.5121
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: JXjBpI0O1sST8NBTFIbZUw25K95XWUm66kOPukOC4bivIUqZ5KX+cLp+/nzncsLQHpBxBoaNzKXdzyCa9iIuAA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEYPR03MB7507
 
-On Sat, Dec 12, 2026 at 12:02:10PM +0800, Ziheng Wei wrote:
-> Allocate vim2m_pdev dynamically with platform_device_register_simple() so
-> the device object and its built-in platform_device_release() callback
-> outlive module unload cleanly.
+Hi Elkin,
 
-Hi Ziheng,
+Thanks.
 
-I ran into this panic in media-ci on an unrelated dvb patch of mine
-(virtme64, job 119693825), so I tried your patch. It fixes the
-platform_device part, but vim2m still panics for me with it applied.
+On 12/17/26 01:38, Elkin Cruz wrote:
+> [You don't often get email from elkin@google.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+> When media_pad_remote_pad_unique() fails in
+> c3_mipi_adap_enable_streams(), adap->src_pad is left holding an
+> ERR_PTR() value. Although the V4L2 subdev core currently prevents
+> c3_mipi_adap_disable_streams() from running when enable_streams() fails
+> on a single-pad subdev, storing an ERR_PTR() in adap->src_pad leaves a
+> poisoned pointer in device state where disable_streams() checks
+> `if (adap->src_pad)`.
+>
+> Reset adap->src_pad to NULL before returning -EPIPE as defensive cleanup.
+>
+> Signed-off-by: Elkin Cruz <elkin@google.com>
 
-Setup: v7.4 + your patch, DEBUG_KOBJECT_RELEASE=y, virtme-ng, looping
-modprobe vim2m / rmmod vim2m. It died on the third round:
+Reviewed-by: Keke Li<keke.li@amlogic.com>
 
-  kobject: 'video0' (...): kobject_release, parent 0000000000000000 (delayed 4000)
-  kobject: '(null)' (...): kobject_release, parent 0000000000000000 (delayed 3000)
-  Oops: int3: 0000 [#1] SMP NOPTI
-  Workqueue: events kobject_delayed_cleanup
-  RIP: 0010:0xffffffffc080fd21
-  RBX: ff41f0398280d130 ... RDI: ff41f0398280d078
-   ? device_release+0x46/0xa0
-  Modules linked in: ... [last unloaded: vim2m]
-
-This time it's the video_device. Its release is still pending when rmmod
-frees the module, so v4l2_device_release() ends up calling
-vim2m_device_release() in freed memory. (RBX - RDI = 0xb8, which is
-where dev sits in struct video_device. The media-ci log has the same
-0xb8.)
-
-I'm not sure this can be fixed in vim2m alone, since any driver with
-its release callback in the module has the same window. vicodec and
-vivid might too, but I haven't checked. Is there a preferred way to
-handle this?
-
-I used an AI assistant to help track down the root cause. The repro
-script and full log are there if anyone wants them.
-
-Thanks,
-Prapti
+> ---
+>   drivers/media/platform/amlogic/c3/mipi-adapter/c3-mipi-adap.c | 1 +
+>   1 file changed, 1 insertion(+)
+>
+> diff --git a/drivers/media/platform/amlogic/c3/mipi-adapter/c3-mipi-adap.c b/drivers/media/platform/amlogic/c3/mipi-adapter/c3-mipi-adap.c
+> index 1ffb54221b5a..ec8d3e7ef967 100644
+> --- a/drivers/media/platform/amlogic/c3/mipi-adapter/c3-mipi-adap.c
+> +++ b/drivers/media/platform/amlogic/c3/mipi-adapter/c3-mipi-adap.c
+> @@ -450,6 +450,7 @@ static int c3_mipi_adap_enable_streams(struct v4l2_subdev *sd,
+>          adap->src_pad = media_pad_remote_pad_unique(sink_pad);
+>          if (IS_ERR(adap->src_pad)) {
+>                  dev_dbg(adap->dev, "Failed to get source pad for MIPI adap\n");
+> +               adap->src_pad = NULL;
+>                  return -EPIPE;
+>          }
+>
+> --
+> 2.98.0.rc1.278.g4ba0cf19fe-goog
+>
