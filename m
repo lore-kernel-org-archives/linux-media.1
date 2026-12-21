@@ -1,78 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797839331;
-	b=fSPQokOO+/MymbgfODoxtxpSXyC1ujyfVbHrwjS+VNPTdGbm42FlrKZIZvii3gal5RYq
-	 +BASpTSySR2jmLmImEtf8VZpADtKk3eSC+MisIuCTSi5KD8j9g++453eJ6GY5O5T5cnM8
-	 j7I6rcFgUvq+GUq+aHTuTMuyB18sK3iVODimzprtoujfPmjnqOKxrTvlejzdIyf0nzRUG
-	 RxqxTpgMs9NAbclnPae1zrSeeCtSBHsayyUnxsuIgAMNL6J3dpyUpDNHLLTcY5ogXPJwp
-	 //YY9QnhSZ57QNnXm3+8v6ESzpT79BT6DVfoqwjUcvXztkxJYjY1lx4WWg3cjpC/eRw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839331;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6cnug0Vw1M7FL+SAtfXHuj2UhdGOP6ZcPDjdfOJynDA=;
-	b=adntC+fvh6Xe0ozQU4GH6Rkzsa3cIckmrzDB2fsiyJuZ4qtstqYSetdLt9rqAqQ6nKK1
-	 NSLdTwa79DIrVDVJlH27yNXOCH2fEA2MfZLlXBC42OHKRDGyanDtfZzhOEznorqH70U/L
-	 CKW71EDVv0F4a6636j9VJBrSctmBqi37yMJGpBNxrzcKfrqVbFL/rnkTK1/BuA5DPMnWg
-	 Zq4EGngiX6D7N0zsIr4O5/uidbYoUYQ7j65Heyyws1YblpIB9U3mm7704aK/jfSA5Ssa+
-	 dTYrD+R/w51MrG6rBU/xH0rTGdW/Lo4KAp+ImHo0Irsl8R9eBtdZi3EhEKcrzxqA6yw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gx784vMJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8046C606A6BC;
-	Mon, 21 Dec 2026 07:48:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gx784vMJ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797839331;
-	b=PNz6mZ4FVgbaV6gKGkAHmm6rOYeadbl12PtnSKLIIsJbhjQ87lBK51cT1y/oWt+c1Yoz
-	 8vhe8Hi6gMG15n9z5KUZe8BVWC35trXVXPhX3Lg4F1RYSaGF/HYACfQt6a821GoG5q97m
-	 TBOr/1G8S8UXH2fC+ec9AidVUEH0Z0Zgi4hA86FFxkSx0jpT+iG8CcP8KWsnsYDOGmBcC
-	 2RJSTpuNIiwv9D/4KPkZ72aPVpWFyKW4o982kCGiCmqRgG5fGBd5GvpS0sOi3xWL4mPWX
-	 8/5gwHSoscHSBXTb8pNgkQI3yWo64kIVLdghlDOjgaastE5Em9sq2fXi4g3wZh9E88A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797839331;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6cnug0Vw1M7FL+SAtfXHuj2UhdGOP6ZcPDjdfOJynDA=;
-	b=0d6T/Y0pTX90Zq7HlCFVROalsa4pLHb4T/QrKKdEf/uha08Y3mVDdLbEoAhmsvWc6kEk
-	 S2YdD3wP2QO048XCrsliBKKoW7Rbqs7PaMBrTnNz1coHK7DwdtAwl9Gcu9wE1hXn4z1x+
-	 KiaT2rqruBVQ1g3VyWKY6GFl58DY1IZxpSLCFlU1eACAvYc19c8XQW6NfWjMsVWD2LIFa
-	 7fPXs1YxaBWxzptsL4QflhSXqEFBPFmTLkkBmSy5tyvdHcZPmfQCwlc7F3bjAwIyGuUuR
-	 kyiylCcjgrgMU8txJVgriy6l8k9bfZWQdyCa+c5gXyXXO6RI2gLGALqcrlzW1PdRmWQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797843456;
+	b=dtxSfPEZCq+lhdshuwOlui2D6gooEpaabNcvioOOTRJ3kc5cLxAldo4mwSX7eeL47UCy
+	 ltkmlMDq8d6TCnVnAduMXNoG8LsqgO6k/uPXkHJsQQvEepN15XlhhqXHopheQ3FoOHrpC
+	 Ce6gvKwDL4R7LBDUayVVy0D15u/yk5duyLb7AvNMvKWLeU1M2gd+AZ2wKlmISmKmOpn0s
+	 joyVWjQLAEwxSBTUjDjJbbgjrwvJ6qz65YoWjQBIwx9a8zpSKf36+mdDIWAeISuQUn2JQ
+	 MD8gAWgFvLAW7opJHK+Xyga8oRhp7flszL7oekbTRU7csZuqjRebwGJDIuGbYDLk4qw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797843456;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=EsRppnWQBG1emEp1aw01u8DKK+suTfTWgyTFhQqG9uE=;
+	b=xZCDXcbFx6qgy/+fCvzfKsVanM4oYnfnpEfOEusJ5vjd8bLla41Ty8zeR4t73TJhciCB
+	 K3me3C+dSkifwGR2CvAR0Mxjz5FDqYUF5RVBjcSsSS929sf4zfoxesUaRT/Wcq8fdCVtW
+	 UOqATPeNWU8+YqoEUES6uAP+sVa3Qi6JM3YpebNf8O+vN2NrNh0XzFMXXRceH3wkc0mzJ
+	 W+Cs5jgneF2Ya+aIz1XzKk/xx9ZQYmz/Y1JoTv0HcFjPtbQkSUDc8UE5bhzRTFCGGndCq
+	 2IUHCz0yfiDSzqHv738MxdWEeQNCB9ozOANS66r5QeaBrdlj+rt5efWt0b2iKPVW8eQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UC7gVpzp;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DB4191F000DA;
-	Mon, 21 Dec 2026 07:48:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797839331;
-	bh=6cnug0Vw1M7FL+SAtfXHuj2UhdGOP6ZcPDjdfOJynDA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Gx784vMJF4LLFM5EzvlfbdHMU98nK2//XXEuA5cm1cXq+6VrHn72MQH3wYCfBSnb/
-	 QCtokVRsTRcUb1vYSFTBNdYiIOfiUsCKv/lmTp9SibKcCrIXSfkT1xYSXga3ia2enJ
-	 bmdJbOWlCNfvj+kgpSFIlZNZCFClfqKNp/vMTq2jH9ZOQ06zs6OAml7rctFlxqcseq
-	 gOH36XQK3OygzUNEMAEJ/0ItTnO5fCDsgRC1sBK3IHSAK2i44RgKGNBjghODNK7iFQ
-	 A9QZvXElj3Bg1m415kxCGcWQwywoWOywapQZpQ7wV0G4ZkOcuyB9jQl4FwPhZCd4iM
-	 TnKeni8kzMA5g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7095C56050;
-	Mon, 21 Dec 2026 07:48:49 +0000 (UTC)
-From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Mon, 21 Dec 2026 07:48:47 +0000
-Subject: [PATCH 3/3] media: i2c: dw9807-vcm: Add DW9808 support
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D60A606A31A
+	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 08:57:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D60A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UC7gVpzp
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e647b688a3so1468723b3a.0
+        for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 00:57:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797843455; x=1798448255; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EsRppnWQBG1emEp1aw01u8DKK+suTfTWgyTFhQqG9uE=;
+        b=UC7gVpzp+Ylk9T2hALTVZoABJ8/2banxVRb+MBnPQYtq8B4ECXI9wnOeo5o6l5yiyr
+         YD9t4KiGbdGHAcfNUBC6wmHbjFriWEk5XN22lwDm1NOexA5H92ihYkcV/Y7EnQuxLCoy
+         uPszoKBYMemg+2NWh9tncA8TU4TprmTMpUtNcwwNRzraeJ6Qiq6HarZB6hKd8rjHBKHo
+         9sVhx+Ojv7YO5yLnLOm2U9dMhtW4/guqbs5d8XYw4RlRJHk3zQ4/YWKznRIaroJAXFmi
+         fBixnCOHk5QOdHZQT5MLCAzPg1K4cgihdHplEOH2wXRC+QrZYOwKTStiQfNzgH2dYE79
+         N8AA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797843455; x=1798448255;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EsRppnWQBG1emEp1aw01u8DKK+suTfTWgyTFhQqG9uE=;
+        b=2hqvo5mRMbqs2olpFnBDLOYAn01S3/gCC4fTONCYaML/Nsa2jsBG4CZqxB0AHiCLoy
+         2dHO/c7eAHQ5M1fCTm9Ysjejz3ejthGss8CQ4OrTIlECD3wJbZKyaPvXbzJFez6iUWkM
+         h3ljfwhdq53UZ6AGfgQ0Vt1Jz25ecN3QIhFMBIdfuyuMdFLk+KowewqWRJCQfvS9iUGY
+         PB66TA23PV/NJPJ9cYxIcH0EZN7jkrCEDg+Q5uAScKMkerOHgZ9s1DyxncXCTDXJegL6
+         QBH2pIkDWiL6lOxlyrBblvCjb7QerVFMkWRAe8c2xmF/QIKqDsg33UQmv+xlMJZn5TGz
+         V7ew==
+X-Forwarded-Encrypted: i=1; AL+hErFGvQjWRu08vqjX95CQ9ydM+euGY3/f4/yrM0eZbL95cg8NvKhEZWMZlGc9Vjt1w4eT16Og1zwIxDjgnQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpHwovTKsKqXyPsuTIDjTXebu5HuHwl/mbVTZxlvVCLwen6IAx
+	XPs7bhVrlcCHskb/iSw6ASjbzTk1hVkblUa9jCEbSqjAAP+RaoShrzAh
+X-Gm-Gg: AZFdTZfISJRV1nrnLbnEnOx1PZgM5vcn73KSrKvc02MTE8t+usktshxdz2+xc5s0NEQ
+	Vy5XMWUF3usgqJKUIa0OqLpFNwsbgloQevlYrcCU7vgsUBUkVy5R+1q2qiZUtA49xHy7kpo+EiE
+	Wnc9gkPMyW7YPrumuZONQq1YiGjHutBhVm5gwFDTYlYfsArINJGmCqrFch41pYEaCg3Ut4pglQv
+	PvxKvBYdiAXx0dQuZN5LZ1ppdnhwLB7gfuvh6rZ9/CdOkYuu4Pj7e8zDVps5RoFkDrqMysFaVnG
+	giivXA94HOz8AUCTvjOL15ZhjjaZz7MQ6hS7VLfYydTfgtq0xEd0fqXs65PWkzpSHv7yde/nl06
+	7ATSTAav8eo7qQ0wfe/TTYTeLPNb2bBj3tuU1P75PMFcE2Y3C3TtqqCPTY+lJ9qZ1QxYLvqK3pa
+	+8JNI2CrqIhQqXBZ95g/lkGtjKV6+MJQx30Pr84X/ij36KaPuRZE2WrVK440YTtKCijV8s+hJTd
+	FiNQOBNFoDO34Zb66iUxyXFMywalfeD3JDTIOHyX6pI6zIsiEmHQa69RIuuEhGdD7pI/PEVwb95
+	ScMNKMGiCfhzoWL8Ia1XmjNOsIImJIxuo1JSEdfYn1D31tfZ3OpYTszQrHsua2HmweDpalHddJN
+	3k3U2pktUnU8Uur+2QH5cdZDS22V4RVvTTTpe
+X-Received: by 2002:a05:6a00:92a7:b0:8f2:380a:6bec with SMTP id d2e1a72fcca58-8f246095c81mr3503387b3a.10.1797843454748;
+        Mon, 21 Dec 2026 00:57:34 -0800 (PST)
+Received: from hyeonjun-ThinkPad-X13-Gen-1.. ([58.103.2.201])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623a8aasm4819550b3a.19.2026.12.21.00.57.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 00:57:34 -0800 (PST)
+From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+To: Shirong Zhao <shxzhaosr@163.com>
+Cc: Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>,
+	Jacek Anaszewski <jacek.anaszewski@gmail.com>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v3] media: s5p-jpeg: fix zero-sized downscale rectangle
+Date: Mon, 21 Dec 2026 17:57:21 +0900
+Message-Id: <20261221085721.203830-1-hyeonjunhong330@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261213023013.36-1-shxzhaosr@163.com>
+References: <20261213023013.36-1-shxzhaosr@163.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -82,184 +102,31 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-b4-dw9808-v1-3-515c0f1545ce@enser.io>
-References: <20261221-b4-dw9808-v1-0-515c0f1545ce@enser.io>
-In-Reply-To: <20261221-b4-dw9808-v1-0-515c0f1545ce@enser.io>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
- Mark Brown <broonie@kernel.org>, linux-media@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Erik Peterson <emcp@enser.io>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797839328; l=4874;
- i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=zuH6+PLu/2DvGI8dX7Q0UabexyHTjeKOLkcNCp3KNyI=;
- b=efaVb3Smn7bU0sGUrHMAe/GysQLHdGQQFXzypslOWIBvGRfWcMR7R1Bor+b9P6a9t2XswFf4y
- rP6VNIa6lKoCoAvZHvpDVtyZnH3JJT/nyg6OH2RM439m2cNEveA3E1W
-X-Developer-Key: i=emcp@enser.io; a=ed25519;
- pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
-X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
-X-Original-From: Erik Peterson <emcp@enser.io>
-Reply-To: emcp@enser.io
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Erik Peterson <emcp@enser.io>
+Hi Shirong,
 
-The DW9808 shares the DW9807 register map (CTL 0x02, MSB/LSB 0x03/0x04,
-STATUS 0x05) but needs its ring (SAC) mode set up after every power-up.
-This sequence is taken from Samsung's actuator driver for the Galaxy
-Tab S6:
+Thank you for the patch. I have one small question about the commit
+message, if you don't mind.
 
-  CTL = 0x01 (power down), CTL = 0x00, wait 5 ms,
-  MODE (0x06) = 0x61, RESONANCE (0x07) = 0x1f, wait 1 ms,
-  CTL = 0x02 (RING_EN), wait 1 ms
+On Sun, Dec 13, 2026 at 10:30:13AM +0800, Shirong Zhao wrote:
+> zero-allocated and scale_factor starts at 8), and the header parser
+> accepts a width or height of 0 or 1.  A plain S_FMT(YUV420) right after
+> open() therefore reaches the same zero division without any S_SELECTION
+> call.
 
-Add a "dongwoon,dw9808" compatible whose match data selects ring mode,
-and run the sequence on resume for that part only. The DW9807 path does
-not change.
+It looks to me like scale_factor starts at 0 rather than 8, because
 
-Tested on a Samsung Galaxy Tab S6 (SM8150), on a downstream tree with
-the same driver changes: opening the lens subdev powers the actuator,
-and sweeping the focus control moves the lens, with a repeatable
-contrast peak (2x) near code 337 on a close target. On a Galaxy Tab S7+
-(SM8250), whose rear camera has the same actuator, contrast-search
-autofocus through focus_absolute brings near and far objects into focus.
+  #define EXYNOS3250_DEC_SCALE_FACTOR_8_8		0x0
 
-The code and this changelog were prepared with the help of an AI coding
-assistant. The submitter has reviewed both and takes responsibility for
-them.
+so right after open() the "ct->scale_factor > 2" test would be false.
+Could you please check? I may well be missing something.
 
-Signed-off-by: Erik Peterson <emcp@enser.io>
----
- drivers/media/i2c/dw9807-vcm.c | 62 ++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
+I think the S_FMT check is still useful, since out_q can become 0 or 1
+later, after a compose rectangle has already set a ratio of 4 or 8. It
+would only be the description that needs a small update.
 
-diff --git a/drivers/media/i2c/dw9807-vcm.c b/drivers/media/i2c/dw9807-vcm.c
-index e39561d68bc3..86ba4eb804f9 100644
---- a/drivers/media/i2c/dw9807-vcm.c
-+++ b/drivers/media/i2c/dw9807-vcm.c
-@@ -39,12 +39,29 @@
- #define DW9807_MODE_ADDR	0x06
- #define DW9807_RESONANCE_ADDR	0x07
- 
-+/*
-+ * DW9808 ring (SAC) mode, programmed after every power-up: MODE and
-+ * RESONANCE, then CTL with PD clear and RING_EN set.
-+ */
-+#define DW9808_MODE_VAL		0x61
-+#define DW9808_RESONANCE_VAL	0x1f
-+#define DW9808_CTL_RING_EN	0x02
-+
- #define MAX_RETRY		10
- 
-+struct dw9807_chip_info {
-+	bool ring_mode;
-+};
-+
-+static const struct dw9807_chip_info dw9808_info = {
-+	.ring_mode = true,
-+};
-+
- struct dw9807_device {
- 	struct v4l2_ctrl_handler ctrls_vcm;
- 	struct v4l2_subdev sd;
- 	u16 current_val;
-+	bool ring_mode;
- 	struct regulator *vdd;
- 	struct regulator *vio;
- };
-@@ -124,6 +141,21 @@ static int dw9807_i2c_check(struct i2c_client *client)
- 	return status_result;
- }
- 
-+static int dw9807_write_reg(struct i2c_client *client, u8 reg, u8 val)
-+{
-+	const char tx_data[2] = { reg, val };
-+	int ret;
-+
-+	ret = i2c_master_send(client, tx_data, sizeof(tx_data));
-+	if (ret < 0) {
-+		dev_err(&client->dev, "I2C write 0x%02x fail ret = %d\n",
-+			reg, ret);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
- static int dw9807_set_dac(struct i2c_client *client, u16 data)
- {
- 	const char tx_data[3] = {
-@@ -228,6 +260,7 @@ static int dw9807_init_controls(struct dw9807_device *dev_vcm)
- 
- static int dw9807_probe(struct i2c_client *client)
- {
-+	const struct dw9807_chip_info *info;
- 	struct dw9807_device *dw9807_dev;
- 	int rval;
- 
-@@ -235,6 +268,9 @@ static int dw9807_probe(struct i2c_client *client)
- 	if (dw9807_dev == NULL)
- 		return -ENOMEM;
- 
-+	info = i2c_get_match_data(client);
-+	dw9807_dev->ring_mode = info && info->ring_mode;
-+
- 	dw9807_dev->vdd = devm_regulator_get_optional(&client->dev, "vdd");
- 	if (IS_ERR(dw9807_dev->vdd)) {
- 		if (PTR_ERR(dw9807_dev->vdd) != -ENODEV)
-@@ -366,6 +402,13 @@ static int  __maybe_unused dw9807_vcm_resume(struct device *dev)
- 	if (ret)
- 		return ret;
- 
-+	/* DW9808: pulse power-down first, as the vendor sequence does */
-+	if (dw9807_dev->ring_mode) {
-+		ret = dw9807_write_reg(client, DW9807_CTL_ADDR, 0x01);
-+		if (ret)
-+			goto err_power_off;
-+	}
-+
- 	/* Power on */
- 	ret = i2c_master_send(client, tx_data, sizeof(tx_data));
- 	if (ret < 0) {
-@@ -373,6 +416,24 @@ static int  __maybe_unused dw9807_vcm_resume(struct device *dev)
- 		goto err_power_off;
- 	}
- 
-+	if (dw9807_dev->ring_mode) {
-+		usleep_range(5000, 5500);
-+		ret = dw9807_write_reg(client, DW9807_MODE_ADDR,
-+				       DW9808_MODE_VAL);
-+		if (!ret)
-+			ret = dw9807_write_reg(client, DW9807_RESONANCE_ADDR,
-+					       DW9808_RESONANCE_VAL);
-+		if (ret)
-+			goto err_power_off;
-+		usleep_range(1000, 1100);
-+
-+		ret = dw9807_write_reg(client, DW9807_CTL_ADDR,
-+				       DW9808_CTL_RING_EN);
-+		if (ret)
-+			goto err_power_off;
-+		usleep_range(1000, 1100);
-+	}
-+
- 	for (val = dw9807_dev->current_val % DW9807_CTRL_STEPS;
- 	     val < dw9807_dev->current_val + DW9807_CTRL_STEPS - 1;
- 	     val += DW9807_CTRL_STEPS) {
-@@ -420,6 +481,7 @@ static const struct of_device_id dw9807_of_table[] = {
- 	{ .compatible = "dongwoon,dw9807-vcm" },
- 	/* Compatibility for older firmware, NEVER USE THIS IN FIRMWARE! */
- 	{ .compatible = "dongwoon,dw9807" },
-+	{ .compatible = "dongwoon,dw9808", .data = &dw9808_info },
- 	{ /* sentinel */ }
- };
- MODULE_DEVICE_TABLE(of, dw9807_of_table);
+I have only read the code and have no hardware to test on.
 
--- 
-2.56.1
-
-
+Best regards,
+Hyeonjun
