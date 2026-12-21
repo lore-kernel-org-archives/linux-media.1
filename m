@@ -1,93 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797822639;
-	b=4Rt9+N/uh48LFdPE6d5gClMocW9f/YsLSIAJTItZOZTXF91/tRclIvtYKSA80F1bAWIP
-	 gbA/d71cDlvYQrV9KKDCz3Koh5b1t6kQylCwpuR7QwV+uva/L5mF8IAQCRHgvm4tIuDAB
-	 X99oi5HOyVHBS1C7+HUsdPB1jd1G7ZVYWhD5mmqtcaMAX8F97n023I8N73xUKvJ0orXa7
-	 Baosn1Z0LEo74PL+r1EYJrAbFyhWz9jiQxh3WXczSs1dFV1MwmPCqlLDJPLUXfCVIJEMT
-	 6CueJIeMbwL9D6Jm2A8YPmcaS0tUW0TgJOO9jEQ1fraz+tPthchSA4xCDaPp/xPn8YQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797822639;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=AHZK9W/1RZDTcrMExMoBcCrM4Mf/8U56dy9WU2zkWq4=;
-	b=XEiMqWsnyoskmU++IUOXr3aGhW+VztBqaxcnl7iMJ5nvx3r0JtxfehorMPrIawhRwpBx
-	 nP0SVlE8fLZ4dZubLnZ0AGKlDa2TEV2JiQZxWhMYacY+qJEtp518g/piayQIJ7hUVDoTE
-	 GFc66K0W7tlboPVifaXOO8GIGQf84v5M/EaaK8lvKqKCN79iZkKclImfz9nzNBjrnpZmD
-	 W1zjgXL/zX7XVAtj7NRTgpAd431SGL/Ts9cG/KCIFSmD56hkJAYg1PXcvrGE8Cr5nyFNS
-	 mJIwCxrh5QBzM04leqyM3sMq2Y4QDykbcSPa0U3rTh7dhWwwwTkyPa4Ej6BG/CPnYMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Jsf0eoqw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.46
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011046.outbound.protection.outlook.com [40.107.130.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797825383;
+	b=XkbnyaL9i+i7FpQ4Cq/089byOBPG9UwEKD32PDZqJw7obVXhj2HQsm70yy94MingHx2X
+	 reVGl2ZhOU9eQNpE4QKjMPAf4hv6j7r7JAwKIvFlfDKtH2e+6/Atz1Y2DRuDgqZvMLS3J
+	 rSkn9s1b5jRZSFM/jBC3roWRWdk/t+h4J/mL1lZDM6sypRG5f6k/Ms0clMkQuxL3XI+aN
+	 uYpQZWMKETUBQZEN9SrfvOmk5s+LYJJ8Ltjy+De/aKlSob5KB5Q+8U3m87mOOahdOQP5H
+	 OAVWyJGVPutsMi5Yx1cGoW+plFHv6Q/3iS7Uvy3RZdqvv8R8rpVPyRe44cm9vGBVrYA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797825383;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/AHYLbhBdTYP8AT9l25N/ZI+DHX04zgmFcBGkasnL98=;
+	b=3WJi6G+SS6Xh+ZrkaoiuK7HLIOpbNTkjJNAxnDFkUwJ8OFcFNDn3JkBHopXY/A+ZLruG
+	 sU4XyJqpfXGQl1eaMtLfjnotkpp7CJOFJTbbc216jvhIuVnUC3TYRDo/qY5MYr00aS5UG
+	 4R29FNUY4APBQp2p8jPg0YU5KOVMqCQWOGDWkxr9SkZjdU9WehYhTF72XQI+crE5KU4aF
+	 YBHRUSAziOax77fBDBGKq6fcvCrgX5R6ZL0fK3VdZLxIzAedOlN+5Bfuy5x2IWpEX/Tt8
+	 etNhuoBh3NZCoVN2wMzP6hr8p+n6uOnqPBHji6NOZn1gSz4hq268w0yLAauT7jb0BRQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BpUUaInF;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC77606A31A;
-	Mon, 21 Dec 2026 03:10:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BC77606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89C22606A332
+	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 03:56:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89C22606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Jsf0eoqw
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xW1UAs1R/hGyY2bW1EVC8Ty/ixfZQbAqbougzKeM4siN8x2O0+QFZK9mNXoPEoMHi7j6nfs3VWZmxQ63tLA1FPRUAQiY3FDmYbs8F/RacHeUgcprjjmLIbqeBbivu26VRa4gTqYlhs7m5wNlPhRF5fCk7mJyT0uJ/yDl+T98KejncEulJqD9V+qJW+Y4rZvi6oslbKiUweEPJVMp+1wAwagWFrIrRIrpbx0wSIFOYNeUcrtGru3haDt/mfTXUgru9I47GZmzv12b8tf6t1e28tK8ahRpZQhKOjNAyGQLGZ1wrQUkiAQeXagc4chnVtJb33/EFhZ92XtuDWC8aOoP6w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=AHZK9W/1RZDTcrMExMoBcCrM4Mf/8U56dy9WU2zkWq4=;
- b=cv9jpR4HJT/6HP5T7k7Q6dRRMG0PTyMeZ1LKx1cOo01W78rggz+2Gwp0lEGbEKKwLiaoPbgDfRX0slGvrXgBGvO+EO94ffTfH4LIF5mBjpt44xu/8yrFwVApgEtnIB5d+OLVMJLmiuqc9dCi4sIzGEYMhi/Y9wcluOF0xwtz5nYKlOmrbSgHwW70tDC2Q5voDX8mwvKekbmPTILlKLxy/ifeVqnbJbz2rBbmsahNCe9ytv357HVF3P3H76s2ng9PAF3cijUP5kMC2HAjaOhxdD5V9fiA2b4WiNDuvvkTBaMMfzDiSb3jIcp9U3cvNkjcXLhM+MXEhJ0H2Ro8nePVgQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=AHZK9W/1RZDTcrMExMoBcCrM4Mf/8U56dy9WU2zkWq4=;
- b=Jsf0eoqw1V8jmnJmFsekhCTL6rSgaJJ7LO7JeWmmofh9FtYqMRcgYxMZtXoEZRUoE6lgUr58995kt7wJxNrZoG2YRDgpVpJbYoK5AyYK+zmVhVuGeNWFDQAsLLZcry1HJtI/FwjKTSu0S3QsQm9TYKo9i/pmvRUE760W+uNMgEIPub/Z0jxS8P/vyoiILmcdRdNF3ZhoZI+HZkM9CkwSQ5xwCe8BBIT3XdrzY9CF4PQt1AB0Z+TmKDHBTstJ/UDEsrfib/W09UjFEnGQvvmTcmT6bMLs7pwqoYExBvQIPEXIH8nNMMocrUSzmLmIuxu2ZAvYnbNBI2WBywEmtiytMQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from DB7PR04MB4698.eurprd04.prod.outlook.com (2603:10a6:10:1c::21)
- by PAXPR04MB9076.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
- 2026 03:10:35 +0000
-Received: from DB7PR04MB4698.eurprd04.prod.outlook.com
- ([fe80::c571:bdf2:afe7:c03c]) by DB7PR04MB4698.eurprd04.prod.outlook.com
- ([fe80::c571:bdf2:afe7:c03c%7]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 03:10:35 +0000
-Date: Mon, 21 Dec 2026 12:10:25 +0900
-From: "Ming Qian(OSS)" <ming.qian@oss.nxp.com>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Hans Verkuil <hverkuil@kernel.org>, Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
-	Frank Li <Frank.Li@nxp.com>, Zhou Peng <eagle.zhou@nxp.com>, linux-imx@nxp.com, 
-	imx@lists.linux.dev, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/6] media: amphion: Try hung cores only as a fallback
-Message-ID: <ayiYMexPPsWEeyWg@lsvm11u0000189.swis.ap-northeast-2.aws.nxp.com>
-References: <20261218-amphion-pm-v1-0-280413ab07de@oss.nxp.com>
- <20261218-amphion-pm-v1-3-280413ab07de@oss.nxp.com>
- <ayUxJ70WyyJ__I8w@SMW015318>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayUxJ70WyyJ__I8w@SMW015318>
-X-ClientProxiedBy: SI2P153CA0036.APCP153.PROD.OUTLOOK.COM
- (2603:1096:4:190::11) To DB7PR04MB4698.eurprd04.prod.outlook.com
- (2603:10a6:10:1c::21)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BpUUaInF
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38a4e434818so2261368eec.0
+        for <linux-media@vger.kernel.org>; Sun, 20 Dec 2026 19:56:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797825382; x=1798430182; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/AHYLbhBdTYP8AT9l25N/ZI+DHX04zgmFcBGkasnL98=;
+        b=BpUUaInFrRWoHFeLCHZS/Fs2kByhTEKGcTh64m4NReJemuIPDgAqRGsfQoh5FOi47t
+         QqQIiIiuMIO9rV4NuiLyEwNLp+f1HXKIlDxk1MU0PEQ52/CH5/ZHUeewIaH1pr+IG05K
+         D2oRZNb90p1U6mBjCTyCsZ1nFRtjLR8jZKmMbmqo0zObhA2FLlfPoBYLnAsSAeCCPnCZ
+         BCTOTR91/BoTfNZ3/RJRoDwTXOBzCVJ4Yt9vm1E/71/xysGZzRXNVVNkiD9A4bcmKTbK
+         EVI07CI2/+LHa/+JxfhqvYRd/DWgDcg3I9eWloGppkZzzseJCFPCnV0FnqMY1tikmoEK
+         j3qQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797825382; x=1798430182;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/AHYLbhBdTYP8AT9l25N/ZI+DHX04zgmFcBGkasnL98=;
+        b=tj19wh23vEWt85vGsxBFz2aM6KCDugO/y+nxpyXep+EsaFtsCpZLfBfU8AU7QRDL5f
+         8DJfKK5UNZtSHxZTESa+5bqyxDNt9r6yZefbJrTpWmK3d5vDxP868I2ZZzMk516gmwjS
+         kATXU6/3bEwQL2lht5Wq8z1p8GrCmskr9Zjeki48SYo+XYhVNLVFXiBDjDNA/mCELAVR
+         01A8hzDlfq5kX66oty9++BzShpgZoic9L/k+fbKcc43ndX6rfTscQdxtJL5wUW2wk/Vv
+         3hKfZJvGyPHUizDdRebeiLTqo+gAtR2kYE0tQBDvrBXbicJtrOKG3ntFMnl+1OpvNuuv
+         TmoQ==
+X-Gm-Message-State: AB4q+uHIs8iToqAJ4TG+Np8Jio79tu1MY/zkBNvzMmFiJRxS0NJCwyTv
+	Ho2P9ZXbUgH1WB5+/nwJsaMc7e70EhNWPWYamhik7cpRQDofd6Sr1OzsbwEbJg==
+X-Gm-Gg: AZFdTZe69wPT21uM+ohsAVf3wwc8nD99z9WF5c7Dhx13z2PrEvdeQsIo+QWivGeFyeZ
+	PVrgRleFEcngUcBIo03lpOqy/H9riJtr/Xr2jW4xHinzXPqFq5PPScOOZvMXmSRxpfMlEcQFbca
+	pDRhW6rduRvecZqtruOqM1n1BQfvkapEzjrP6gt+8asXyCWCdiYgTpRIbJziPBiRjRt91WAdl7R
+	Y7m7iDzmJaWY9lHbpG/DEy5azSC803YEItzNfpQ7wj/bO0A6AKWGA0W0W9qvY84/cN5Z8e8N2ZA
+	jN8vJuK1p10mOGuLw3aSqnHP6ouFxq/vRwvbflllRWsgESRLU5BAh6qP/tbc7GuynO8eoVGzV0F
+	rINDlG9p2zfuyOmzMwWPI3rtD+h+5ClKBtRKYm9rM7kZAjh2xuVpASK4RahPZs4yR2SfG/dJ4uS
+	sedrzLIcikxMiZCTgN8IyV6NRWfOtnBjf47V9zdXco/lpXx+fyDRRTXD6WyetNdA8qS73PHCapk
+	cFMzlRKTTsAHTRsQ2ezCXf95UeNy3uvffEHv6PmHyJ2TIb+/2CbhHR9k8zFclV42VG5JiPnAM5Q
+	ZwlX8yyLpEfMAgy2+c74QCUGgAmDJGjv56QSXUGyAxFQ3nnOziV+Ryk68qkthezJFC5dHx3c3Qj
+	Hm9uqqyJTd0VsqocIKZvqKMZz1knT5sSS/fw=
+X-Received: by 2002:a05:701b:458e:10b0:1b6:2ced:8c65 with SMTP id a92af1059eb24-1c14f74701bmr5426763c88.7.1797825382483;
+        Sun, 20 Dec 2026 19:56:22 -0800 (PST)
+Received: from hyeonjun-ThinkPad-X13-Gen-1.. ([58.103.2.201])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm20457388c88.1.2026.12.20.19.56.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 19:56:22 -0800 (PST)
+From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+To: Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org
+Subject: Re: [PATCH v4l-utils] test-media: use -Z for the expbuf device in the visl test
+Date: Mon, 21 Dec 2026 12:56:12 +0900
+Message-Id: <20261221035612.29850-1-hyeonjunhong330@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261218041035.293034-1-hyeonjunhong330@gmail.com>
+References: <20261218041035.293034-1-hyeonjunhong330@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -97,191 +96,64 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: DB7PR04MB4698:EE_|PAXPR04MB9076:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 83dbe3ad-46db-4629-be56-61232f5c5e1e
-request-id: 58bc0deb-eb8f-41ab-0c66-08df5f0ffaed
-X-MS-Office365-Filtering-Correlation-Id: 58bc0deb-eb8f-41ab-0c66-08df5f0ffaed
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|376014|56012099006|4143699003|11063799006|18002099003|22082099003|261021123027099003|261022105027099003|261022075727099003|261021121427099003|261028144727099003|261026140227099003|261102123227099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	nS+6w1ecVdYTg+79A5xYRvE37k/OXBakEB8yfnKNEeUcfpqsy83Uj4PZFUGCT59OuJiNMlpE5f2O5N0EdNn1M1fqTcrJz3U0y9OfCaaVAILdXkgPHgd1HB5GkYspkQRCyoC9CaYaDrx5naMitQGuL+LTc0HKVWJY5qO2EbnjVWcXTAJyssYIeX5kKry0+HRuG1zx0dm7/oWfTaxXt57mIxbjRNku5RdKD5k/ofgkg2xfOViavB5ZHV1rn5lzCpBQpvjpoTRvTxN43AISmmq7307jreXYUVgSxabApRz4pjMDkctWM59qgI8Pt3q0h2ZBrpl52NwPpXk/3Y24WwpQIlogEqeXMdUNF0B/OpHOTOHJvsVyaHeeKOBOJovb/dkzL7XrPyITX4i+PFtK7ki6rv1QygKMMDkebgnpuqkAuZOTKE5ZY+R+ieVShCrMzg6LJyzZwXlaRbHyH6qNeoqDJ5as/p1/ebtf0WvuDDmnM0D0momp3SR443YdTfGpPvK+AvMURMUAVIBAjEEAbJAyI82FqcQDjFpd6GrDEds3t2TOh522MfC5Pf/2JObnXKQFibSWnHZNjXHm2vJXRJjrh63YGD4O5hII0aBMgS7yTEQo8I00CNaJe3GNgSFC8y6zJKQp9h9lGXUmBCphtPASsMWpYZlmMASEvZywLYEeURM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(376014)(56012099006)(4143699003)(11063799006)(18002099003)(22082099003)(261021123027099003)(261022105027099003)(261022075727099003)(261021121427099003)(261028144727099003)(261026140227099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?pAEkF4avq5XsLPer8sKmv7wFtN/RVRulb8le+tEG2RBd4nWvHhgk8hSHHlRO?=
- =?us-ascii?Q?8yS0SwHW/N5Seqz05En2+b0fq8jXGe8GFzn1f0KI6lrmh886F+1smR0dgu6t?=
- =?us-ascii?Q?LM+QaXJHTV2mpDH2c6C55E0UdUfrPehR/rqTtXSeJLvGypJOAW1bDH5CgDKa?=
- =?us-ascii?Q?Vy+NTvQur3IoOESFtwf0LwVvA3RM6r+5GuLZtADT8Z0XZsdR2+aZkI1vrItA?=
- =?us-ascii?Q?Nt8zoIu0D9bVC5SeR53CXfsY8d3tCd6yG934K/X7eq28h9zyJOGAD79yRQBe?=
- =?us-ascii?Q?dvNM6uINL2FR85rdWfCtyMQbvVA7hfVN5rO0BFTo0ORL1VBgbWltF2fGXApf?=
- =?us-ascii?Q?7K5q6nIRZ4p5b4SMstzFRO57/8ThpvOy66qWD+1MviESlRyt9dx5gW8nEwgF?=
- =?us-ascii?Q?LZ8MR9ZfjQFwbWrQucquhLmE1/W/EBmm0/60WYljMGUZEO9C773nvxg9n413?=
- =?us-ascii?Q?Za9+M7QITY8PhPi+WBF1/OWAX8Vn4co3B/0EUoWf1DIiWAPgpks9TW0SlrIU?=
- =?us-ascii?Q?QoORMbnnFrrP8TqjBN5ItHkFTeN/ktF5EA8pUOBZu3mLvIYQxc3RX8RC1WVT?=
- =?us-ascii?Q?b0QirSyX3TYXBDgaDwspB3BbEzamTxBYkzJJUzhlL9Cosk9vn0u879HAfEBx?=
- =?us-ascii?Q?TKWV3qq75yjeGdu9zXIt/3Bj7svT4BkSp449Y0wkrXLK2J6arrDLO6C0IuV8?=
- =?us-ascii?Q?dWXo8m6ySMQ4ZTw7YMSrRONtOi0d2+0Z9rSY29h+nSjM+Y3G/9PM1hD+OK7J?=
- =?us-ascii?Q?7UhFBhejDdyby/d7yfYbhe1cDebynw5tIKgegy5DlILT0Nx1wABVzc5aX9f8?=
- =?us-ascii?Q?dQ7m0nS4bXGhQ80A5tjlInmNYmBDaoI6Nqf+Nyzwi97RLZ/gHhj5Bng3/Y9p?=
- =?us-ascii?Q?YshPLIOJFMBxV0e4WV8X++oJjV8Xtu0pM9yy4AQPGAIgxzHR4532a2UPCXvu?=
- =?us-ascii?Q?EYsXR9VXwyIjxMJveS28qtPvcf3rkprbAPsmAb3QPzao+1VvdU6nqoX3MQeU?=
- =?us-ascii?Q?98WSyoyV/FHfWmUjgBNIbL3Mm2LtmFdvnNbOWz1JMYWGhYYNYuzJ69mgYlUw?=
- =?us-ascii?Q?B8+CAZqOK07hPi3MBOgW9Qb78OaatKC0g5aLKEQyEXGuX+DDVYlum3/M51MZ?=
- =?us-ascii?Q?5TfdnBxZua5eWf9ID09WyHLj8k2Dyv5Q9MAkKXgEE+s0160RJ9Pi6rfDqNgc?=
- =?us-ascii?Q?4bFKK/dpXleIWY4rFXBDptu9aD63DMwblrfICDungz8ykowMzn/+v8PtOr1U?=
- =?us-ascii?Q?kqZCsrAykFzeM6AiXXM/uFEcOitquRDFllHULTPsTAZqokBigQzA71+sBxyw?=
- =?us-ascii?Q?kMaxj0jaKzO4XQBpEoei3gteuaDkXc5sru3oJwmCpMiv24v+WAwA/REw6AfR?=
- =?us-ascii?Q?+Cof7JF3xv/JKIkkYK1Yo6fAZBxACaSrbpmP1VI4K4VNcNaeS8ag9y7GFJ5L?=
- =?us-ascii?Q?KzrmVGZlrTSDbU+byYGpG+gkuVCHfzGDcOqVqb3D3ugmTOC2G0W7qGPp2yCd?=
- =?us-ascii?Q?BRuviubJqM/vvyfRWQF3fELoTc9HvgftjEJV2Tiyj9hTel1G/HDCYcme7ZML?=
- =?us-ascii?Q?dUZ3KOUWGHAIFq/Vf1baN5INwviIrCgF64phKVjYraxc37+GvfmQOBr+R2Hf?=
- =?us-ascii?Q?h8eAM2SOUmxL2c8UbJvLmGVXGNmyNmtKvQMp3L9SJ/Qo/1mV53Jfw/ztgGKJ?=
- =?us-ascii?Q?i7wztAaEKBS6OYzfCDsiQFVSs0R3ZbHF0fbOPFM9VmCeorIUGwauRCOti119?=
- =?us-ascii?Q?QasljTjD5oOmwJgATxuAaB7Ma53etjg=3D?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 58bc0deb-eb8f-41ab-0c66-08df5f0ffaed
-X-MS-Exchange-CrossTenant-AuthSource: DB7PR04MB4698.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 03:10:35.0996
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: REvODRGqZPeBa4HToCpRElN/Jd8ykFEcIx4scqgrT0EYHXlHqhUcwCqKPQs4o78uyo+/pNaXvXHzLsFp95GjWd/n3EYjhEUwPqErm4OPlIIUVwSpyLYGxjHj9bkO/iHL
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB9076
+Content-Transfer-Encoding: 8bit
 
-Hi Frank,
+Hi Hans,
 
-On Fri, Dec 18, 2026 at 07:12:07AM -0600, Frank Li wrote:
-> On Fri, Dec 18, 2026 at 04:27:08PM +0900, Ming Qian wrote:
-> > A failed reset can leave an idle core marked HANG. If low-power mode
-> > preserves the hung firmware, core selection can resume that core
-> > only to reject it and suspend it again. This requests and frees
-> > mailbox channels under the selection lock even if another core is
-> > usable.
-> >
-> > Try cores that are not marked HANG first. If no core can be acquired,
-> > including when the selected core fails to boot or restore, make one
-> > fallback pass over idle hung cores. A power cycle can stop the hung
-> > firmware, allowing the driver to boot it again.
-> >
-> > Signed-off-by: Ming Qian <ming.qian@oss.nxp.com>
-> > ---
-> >  drivers/media/platform/amphion/vpu_core.c | 39 +++++++++++++++++++++++--------
-> >  1 file changed, 29 insertions(+), 10 deletions(-)
-> >
-> > diff --git a/drivers/media/platform/amphion/vpu_core.c b/drivers/media/platform/amphion/vpu_core.c
-> > index 8bd546174705..bf090fdc753f 100644
-> > --- a/drivers/media/platform/amphion/vpu_core.c
-> > +++ b/drivers/media/platform/amphion/vpu_core.c
-> > @@ -195,7 +195,8 @@ static void vpu_core_update_state(struct vpu_core *core)
-> >  	}
-> >  }
-> >
-> > -static struct vpu_core *vpu_core_find_proper_by_type(struct vpu_dev *vpu, u32 type)
-> > +static struct vpu_core *vpu_core_find_proper_by_type(struct vpu_dev *vpu, u32 type,
-> > +						    bool recover_hung)
-> >  {
-> >  	struct vpu_core *core = NULL;
-> >  	int request_count = INT_MAX;
-> > @@ -209,6 +210,11 @@ static struct vpu_core *vpu_core_find_proper_by_type(struct vpu_dev *vpu, u32 ty
-> >  		if (c->type != type)
-> >  			continue;
-> >  		mutex_lock(&c->lock);
-> > +		if ((c->state == VPU_CORE_HANG) != recover_hung ||
-> > +		    (recover_hung && c->request_count)) {
-> > +			mutex_unlock(&c->lock);
-> 
-> If have time, change to use guard or scoped_guard() for mutex
-> 
+Sorry for the extra mail. While testing this patch I noticed something
+else and wanted to ask before sending anything.
 
-Agreed, I'll use scoped_guard() for c->lock in v2.
+Without the patch, 'test-media visl' fails but the script still ends
+with
 
-> > +			continue;
-> > +		}
-> >  		if (pm_runtime_resume_and_get(c->dev)) {
-> >  			mutex_unlock(&c->lock);
-> >  			continue;
-> > @@ -370,16 +376,16 @@ void vpu_inst_put(struct vpu_inst *inst)
-> >  	}
-> >  }
-> >
-> > -struct vpu_core *vpu_request_core(struct vpu_dev *vpu, enum vpu_core_type type)
-> > +static struct vpu_core *vpu_request_core_by_type(struct vpu_dev *vpu,
-> > +						enum vpu_core_type type,
-> > +						bool recover_hung)
-> 
-> use below method to reduce line long
-> 
-> static struct vpu_core *
-> vpu_request_core_by_type(...);
-> 
+  Final Summary: 0, Succeeded: 0, Failed: 0, Warnings: 0
 
-Agreed.
+As far as I can tell this is because every run is piped into tee, so
+the script only sees tee's exit status, and the summary adds up the
+"Total" lines. When v4l2-compliance stops before printing its totals,
+nothing gets counted. I saw the same with vivid in a 4G VM with KASAN,
+where the OOM killer stopped v4l2-compliance halfway through /dev/vbi0.
 
-> >  {
-> > -	struct vpu_core *core = NULL;
-> > +	struct vpu_core *core;
-> >  	int ret;
-> >
-> > -	mutex_lock(&vpu->lock);
-> > -
-> 
-> Remove lock?
-> 
+Would it be OK if I sent a patch that counts such a run as one
+failure? I was thinking of something like this in place of the 19
+"stdbuf ... | tee" lines:
 
-I moved vpu->lock to the outer vpu_request_core(). It stays held
-across the initial selection and the fallback, if needed.
+run_test() {
+	local out=`mktemp`
 
-Regards,
-Ming
+	stdbuf -oL "$@" 2>&1 | tee $out
+	local ret=${PIPESTATUS[0]}
+	cat $out >>$tmp
+	if [ $ret -ne 0 ] && ! grep -v '^$' $out | tail -n1 | grep -q '^\(Grand \)\?Total for' ; then
+		echo "FAIL: $1 exited with status $ret before reporting its totals" | tee -a $tmp
+		echo "Total for aborted $1 run: 1, Succeeded: 0, Failed: 1, Warnings: 0" | tee -a $tmp
+	fi
+	rm -f $out
+}
 
-> > -	core = vpu_core_find_proper_by_type(vpu, type);
-> > +	core = vpu_core_find_proper_by_type(vpu, type, recover_hung);
-> >  	if (!core)
-> > -		goto exit;
-> > +		return NULL;
-> >
-> >  	mutex_lock(&core->lock);
-> >
-> > @@ -391,15 +397,28 @@ struct vpu_core *vpu_request_core(struct vpu_dev *vpu, enum vpu_core_type type)
-> >  		if (ret) {
-> >  			pm_runtime_put_sync(core->dev);
-> >  			mutex_unlock(&core->lock);
-> > -			core = NULL;
-> > -			goto exit;
-> > +			return NULL;
-> >  		}
-> >  	}
-> >
-> >  	core->request_count++;
-> >
-> >  	mutex_unlock(&core->lock);
-> > -exit:
-> > +
-> > +	return core;
-> > +}
-> > +
-> > +struct vpu_core *vpu_request_core(struct vpu_dev *vpu, enum vpu_core_type type)
-> > +{
-> > +	struct vpu_core *core;
-> > +
-> > +	mutex_lock(&vpu->lock);
-> > +
-> > +	core = vpu_request_core_by_type(vpu, type, false);
-> > +	/* An idle hung core may be usable again after power loss. */
-> > +	if (!core)
-> > +		core = vpu_request_core_by_type(vpu, type, true);
-> > +
-> >  	mutex_unlock(&vpu->lock);
-> >
-> >  	return core;
-> >
-> > --
-> > 2.54.0
-> >
-> >
+Runs that print their totals are left as they are.
+
+This is what I get in QEMU (x86_64, next 95c189b26efb with KASAN,
+v4l-utils 96d6eb4a):
+
+  visl, without this patch:  Final Summary: 1, Succeeded: 0, Failed: 1
+  visl, with this patch:     Final Summary: 68, Succeeded: 68, Failed: 0
+  vivid, 4G of memory:       Final Summary: 1323, Succeeded: 1322, Failed: 1
+
+I have not run vim2m, vimc, vicodec, cec or the -32 modes.
+
+There are two things I could not decide on my own, and I would
+appreciate your opinion:
+
+- A -m run that is killed right after a per-device "Total for" line is
+  still missed. I am not sure it is worth handling.
+- test-media still exits with 0 when there are failures. I left that
+  alone because it may matter for CI.
+
+To be upfront, the function was written with the help of an LLM
+(Claude). Finding the cause and the testing are my own.
+
+Thank you for your time.
+
+Best regards,
+Hyeonjun
