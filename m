@@ -1,102 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.42
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797854059;
-	b=NHLgap/TC1b/LpfJo6KiNbcAsN3XMfojndLnm6Wd2gYUhB8aLGEOEiMYTQ14M2BXiVcm
-	 pvmOfTyQoP6vsGNa9LLGrllNtnrSaNVTx9cE7ojunU8A+FCp6QV56TBxkykXMwdyWdl6G
-	 4DvcQ43HL9hBZoO0YS0Zg23kWHydocIO0KPqd2r8vWtHoeDkXLLBUarE5glnw/kX+EVAQ
-	 5qRtIGkO2MiPVVCOMWX1i0n4HKqkgB2YHNBbQJ5ljv1Hoz5fh3mkVxl2a0S5k/0ggZrOZ
-	 fHnafkX8atwFykWaeHGQ7zB116LZ03EqrP53gyG2/T3Ed9tzFvoQRBgvFBXCTdxJATg==
+	t=1797854473;
+	b=NlOhsBsp4vyrHJwS0G+qrRHzI0nA4PeV/J6EsY9erR5o28nw8zFDwcphrm5zafB8+MaB
+	 gRZ2stg/fRwFQNfv6D4CHIvspBsmT/z0Qru78VD32JdPVobfUN/PQYyWIWpctMlakHKMw
+	 Xofe/nUnitMFXelBWmHh4UMrrqgyL9FW4fV/Tx9q2RUxYOgup8SBEZQg/Tp4B7mIqDZYL
+	 6EdKA2m0nWcyxDvUABkp6+dTZLV2ZGaF31AHAaI4lZdz1UV4t4Ha0PNWWB/UEiPHWaVu9
+	 imeIxwwp5XMZKBXswDhmoLd6GYBszVtCUzDUFLeKc/6QQM2Azv+07qfphM0Ewrgspgw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797854059;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/vrC+mUmoRRaecvi1lzTO4BWTEWEK1UMsC9SCbhasTI=;
-	b=epFMP9OM+ZPk9UCQQ3jftGos1b792cgNj66hoKxdX/SUrlmpbd4HKcr1acP9FHsyIaX7
-	 947UfPwdxgEGgZUXuBO6IhbPuI4SWjaGV3i/qcLNg/3e3Y5BnIyCDTnKtAXtxLVdyIvMg
-	 heQM82YnUCg8wjCjy7b5zZ5tykoqkemfsvz/HW0SZh4FSAjRhosfmmvj8jRjaUREe7y4g
-	 JItxDpVoNhTslNyL+iIg7Vrr1yhQ8f54LztSgue3tvuCPslbwb/Osj+BFyl2p14o9w0ws
-	 VATcv1QbKxybbH9VyySUbi/TbQ08O+/uOx8fiYmyXekWWcEK1DlapXxGzOeUG7640Rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854473;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=w1UHCV5/OeolkOSWjyzVnXe/N6yg7dMzPalNx7UVdoc=;
+	b=kdx/VzaU0ncDAmSgbuk4n7P0ld8EqszAwCtdkSGc8F8JOF43tc2D+pkBcJPG2J/cSmI6
+	 tNUyEvvQV7uul/GfNAhBhWw1lkwb/kpBeuHALfG3SKteVbHTbem5jsN06SgqIzjfozf6/
+	 UviT+DelvGwEjaueiJsdmtMNm+jntbEvcQTLBg65BxmGpLGSRDGY86MMzZ05jLwkKgd4e
+	 b58tnPZpSwroOv9un0FbHNJCU6X1hxXTwR4CM0p51AHMbRemc6vhR1gonAlLiZYOHoBj0
+	 V9CPXZnL7cnyZZEoiY4j6NiQCSvSg4q/6N19dGlxxHbiW3sHgGQ73WILrW/hnwnFwhw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raspberrypi.com;
-	spf=pass smtp.mailfrom=raspberrypi.com;
-	dkim=pass header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=gR2edybm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.42
-Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFRCC+wq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A58CC606A31A;
+	Mon, 21 Dec 2026 12:01:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFRCC+wq
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797854473;
+	b=Z7C9a3nZAdMyGtiz2bEjlxpetFCPV/1f2DHFTyw4RgpYMf50aBSXaeRyAxpd/axEpalE
+	 wTdyuIy01zXIJHJhrT+nCOHjXw7BHiTudyBWF4yD8ahHKp6zZV1zoSoNZl+7RmG9N1XLH
+	 ctftAXITamy/FSiosxah/RUwCu3VG7Aqzs7SJseiQKk4OS/SdGY+tIi5C6EPzqDJnuPQH
+	 0ItlHEeOL+cdrmHpyIKiewfUM8Zxve59Jtl+zzAjx8flHf5jGZTRPZCQbmvTqp9Z44JRm
+	 GOO3PBOUCBunthWhvEoVSA+jsem2M4TV3Z5OnMDydKpKhOthjOhsO9f0VLJunOxJo4Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797854473;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=w1UHCV5/OeolkOSWjyzVnXe/N6yg7dMzPalNx7UVdoc=;
+	b=Do5aAumImNZCtz0X7k9Y8YZ1tsWHteAUC1emgdHJUodlO8cq8Ct2uwexm+bmD1nw9EpB
+	 YR/eM8De6I2tfDVxcNWnuOkZ8alGuhj5KW3TzZhQUHrI0EXETPRCxvCxAt6KH9CSDDYC6
+	 fmrfUxokrMc5omZ/1esgxG8P6GWWT9rawl7Qu3ERsR6SwSCkiy9ANiVwuT3STRj69n7Ei
+	 lKRa6R9e2mvRAjMqi/I6uAz79QeFOmlGM8nsfnlezPLj91RmNhPaTYL1+i+y93mrcyKa3
+	 jabbPzjRkD1g0ZRWRd4ermno9wfsgNORxeqSEt7hAf9zHAPsixuYcxR9LPBiH1e/jaA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F54606A332
-	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 11:54:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7F54606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=raspberrypi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raspberrypi.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=gR2edybm
-Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-866709790c8so266376a34.0
-        for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 03:54:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797854057; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TvWh68HuKVxhZsCwtSUf0k4ZBZkWBxCbIH/3x4YH4sj27YPswFPZyqe8LBz7xYgnoP
-         jwRNls/Jl3t++crQCjIeGgcrDC/M6gbCbcpjjOaVKTewShGoQ1xgcLjIg29XoUD0Jb+n
-         ce6dJNhtH1xwp9IQhGIdISSDuBfmwQhFslTHc2EyMjj2rP4vE8eI/ai8uFBFPQzCZCTt
-         xzAVQcNF1+1f1aJyDTa/emixpESv19KE+qnbhcfXoVwxmTqXZxe9uldFOvyiysJNM9HV
-         SjY0BremyeZ+tYoRZ9CQgPF+Fdrzc9G1RDW7zKgbCxUf2qHos2kjRyrX1A3e9v+A1dgR
-         mvLw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/vrC+mUmoRRaecvi1lzTO4BWTEWEK1UMsC9SCbhasTI=;
-        fh=lpJVTQC7RO2eJCpzotIDoIp/+4Occ8btTF7x1/y5seE=;
-        b=lBUzEq2X9C8x6NrO2Y+u1IpZy7SM0mCsJrNAdygEczvcrYYdUESTFvwJWQpubfNT9p
-         YSu25wr/2U9+ElFBjU0/BOjBKCxbbR+jG47msAKtNsnrUFsTZhLR9Hv+X25iicVMIrvW
-         dey/xcPpXUFOfm5RTJUEMGKEY7V16NxO23fHmHUBhyqv3vkQsSNPtMfhemYMKOPJ7XoX
-         jT4G85MV3UrvvW3RNguLDe++nO2FVmkClBfZrE9hueAXKMDoLWjKOnDQnvI+PnRV9VFi
-         umk32fOufV32luw+AD7LBOCiEdBvVx0X6g0kMNOr2QK8aamszsYDzE43Gwm9Hq0NxtzL
-         GrDw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=raspberrypi.com; s=google; t=1797854057; x=1798458857; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/vrC+mUmoRRaecvi1lzTO4BWTEWEK1UMsC9SCbhasTI=;
-        b=gR2edybmY5i6cZVOzq4sq6eQjL7g58nc8GdI08H1GMapT4zW6m1KNfffV7DIEq1uJn
-         sw0XHMXMDX2JReE4GulZ8ck8WVXVX+Ivfo9raxFGMKKXeFYbXy0B8Jq2t0VJbAS+iI1B
-         QkbUYLZeRad92JyL95WTZIIhxLexnbEey5rCz4wXI92sAdZ9Z6tJHJftREfmlsMDZWgm
-         JLhKJQYxCH5Nubp/vHDUiHOElb4wiDVK9DKmeeN51jsJMIWnLJuwujhfNDt0pU2G46um
-         /4RtoIPnzt/0sM5KBRLS8Q6PseuCYqOptMthua3xpEleWX9EKdFckV/8dlzkCAP8gALT
-         HePQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797854057; x=1798458857;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/vrC+mUmoRRaecvi1lzTO4BWTEWEK1UMsC9SCbhasTI=;
-        b=NXR8u0Zmyv7/tFUVAkresvz6uR5mpYK/lPC+cDf5pwkChXRgOQQ+uqCGae/kUTLzTe
-         0pU/aS8BM3goYULWSFZAIy/rDSNrVu8juzNDpGI+svdUeK39S4j0yHuhSstwN1BAawVx
-         E3+zb78dABNt7tVVrBDeYPPVDImQlA3IeAc1UIJ4eiyJ8LGzS5zC0BUEaytrPqsIl8og
-         d1LtBJX0KMX3j/B9bQxDslI1PnBZdYvkLnFW6KEJN5fPnJTk3/+g9fqXShjhthWqT//3
-         MiAs9BuKb5OlzJzB0rlwwRBTXJET0FkYVmUjwvvOlOgOAhUwSuJJX8D1VD6lejDh8vlp
-         ebyw==
-X-Forwarded-Encrypted: i=1; AL+hErFkDHvMqjuvWtYRsM2ZGiPKZx9/KKDG6d2XUk6IzNGxh21xTUclmX3A2FtOnu+afKdOU2zjvSn+u2nEgw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHLDtzksn/4VtGoHPy4rSIOgjz68EFjz6q1rX7mTngBlcYn2S15
-	Q2OGu0PX1Fw4UFZaunoEESBZ/B7aTgwbFzlwIqvZvUh7/QFqv1tUWT1VKbXUQdp1HCoqcTgLyt6
-	rDRQwpAuuukxNgNGszyfiWeCGEY9en2y7z2aCGW3TSw==
-X-Gm-Gg: AZFdTZfIY9y7mYulg+cuxSkoAZxsSkeqGgGq3nOA6ydztAf1JYC5OWgSo9Hi1CbWHXQ
-	JsNz9imJWCxXa9+n9G1clnmfA2xE+3eOS2caCB/vKHVVyZDJPE5Wo40SgKuuuJRsySU8VNmcGxG
-	b9jlhEx7yGHoQXo+mEOHRNhdi86uwZJuXt4OdKmfqaokmrLZsXxVVgbZP07XKZV19oBjJZrenUD
-	D+SnB5HXY90/Jjz3zcc96eF7y6w+hL4tzOvdw3+VqvqB8XSQAQNxIKfOWUGZCykZ1Rf0mOKUC8B
-	OkbWN59VLgMd3VCYfxWc2uFmaZaejPZp58R3O3vLHXA0KME6dK10ikkvydJOaNMmIsN84YoCs8X
-	VV8jDbzVOtCAoZiw12ZMEbwQv23K8TX97rSd1mM0FkIa0HFuJwbFPd0TiG3x9z25w8TWjxH9JD+
-	lzdPyfixdnnywq1C0ROcdtPv0DWS55HZyEfl88a+utv8bOatL6fzYauvp7rtZbsvQI1BlULJps6
-	Rg=
-X-Received: by 2002:a05:6808:130a:b0:582:4f94:d9ce with SMTP id
- 5614622812f47-585429fae7amr6280899b6e.35.1797854057440; Mon, 21 Dec 2026
- 03:54:17 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id F34101F000D9;
+	Mon, 21 Dec 2026 12:01:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797854473;
+	bh=w1UHCV5/OeolkOSWjyzVnXe/N6yg7dMzPalNx7UVdoc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=eFRCC+wqVnoB8mxBuumTjqv+aDQ0Zw03/aqaUCSlazM+krmOZq26SCosxsZcajwtc
+	 xobHLHhpzfAWiz1V5crteDTxfQAemMmp/b0hYBN4wTO5+ao5MHE2+qyr8aQ0ugIpo2
+	 u7cCWJ9ghHJw+EDOj/w66MUDJBnW0rlcTVhUg44TuRy/5ZxSm9IVvpqNhetz7Cny3F
+	 boYj8cpY07rgvq+9obGhsQ0C+ec5wlYnsIH37jSp+LVdkXwAPpjQ2cB0cM1SC5Snpy
+	 wT+hGopzAsO6LQXHzEKbMgZ2VDDhatXUAAnk8UFRE8zOX/s6QCXyUrMgk7Brskq/pM
+	 IboIl8LDXuv/Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 50A8D56210;
+	Mon, 21 Dec 2026 12:01:12 +0000 (UTC)
+From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
+Date: Mon, 21 Dec 2026 12:01:09 +0000
+Subject: [PATCH] dt-bindings: media: amlogic,meson6-ir: Add Amlogic SC2
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -106,149 +82,83 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219-imx258-add-reset-gpio-patch-v3-0-73b646022b18@mainlining.org>
- <20261219-imx258-add-reset-gpio-patch-v3-2-73b646022b18@mainlining.org>
- <fvtqq2rn7wj3xwftlfutxnmc2gjf7oepshhoolxbxpa6yrmuj3@yzz4pp3w6cev> <b55961ed-6f45-4ebe-b2eb-90b704f231e5@mainlining.org>
-In-Reply-To: <b55961ed-6f45-4ebe-b2eb-90b704f231e5@mainlining.org>
-From: Dave Stevenson <dave.stevenson@raspberrypi.com>
-Date: Mon, 21 Dec 2026 11:54:00 +0000
-X-Gm-Features: Aa3M54oxEHyqZhpFn5X1HFnXizrzdALXeNI-jL9pL7yQHhXyhBwNjaMxAxUBMkk
-Message-ID: <CAPY8ntBi4QshGfigjtTf1B4tMyWKbrvprk3xtXJU5A9xES8vOg@mail.gmail.com>
-Subject: Re: [PATCH v3 2/2] media: i2c: imx258: Add reset-gpio support
-To: Muzaffer Kadir <muzafferkadir@mainlining.org>
-Cc: =?UTF-8?Q?Ond=C5=99ej_Jirman?= <megi@xff.cz>, 
-	Sakari Ailus <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	linux-media@vger.kernel.org, phone-devel@vger.kernel.org, 
-	Rudraksha Gupta <guptarud@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-sc2-ir-v1-1-218f266fdbb3@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAQVKWsC/yWMQQ7CMAwEv1L5jCVi2pTyFcQhCYaaQ0B2QZWq/
+ p2kPc5qdhYwVmGDS7OA8k9M3rmAOzSQxpCfjHIvDHQk74gcWiIUxfNAPvXhNPiugyJ/lB8yb6H
+ rbWf7xhenqb6rEYMxRg05jXWqndhi5nnCPe56WNc/5Rj69JEAAAA=
+X-Change-ID: 20261221-sc2-ir-8926c7a39655
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797854470; l=2170;
+ i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
+ bh=bKB45XXfMETypPMvRR1Yl/gMQED46oIUQXomGykmZFw=;
+ b=H0SZ8rVD/4eTxZVuqtuhvuGGNvoVNErhuGgQiwhihRJ2/HHHEYiJcKTtJr0ky9dB0cfkKXQvn
+ jt//zH4x3EOBBZxTB9NmzCCKJFT0UERJC/80N1wnVz9GcqMuZgwsEoJ
+X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
+ pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
+X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
+ auth_id=1898
+X-Original-From: Mayank Raut <msingh2127@gmail.com>
+Reply-To: msingh2127@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Muzaffer
+From: Mayank Raut <msingh2127@gmail.com>
 
-On Sun, 20 Dec 2026 at 15:48, Muzaffer Kadir
-<muzafferkadir@mainlining.org> wrote:
->
-> Hi,
->
-> Thanks for review.
->
-> On Sun, 20 Dec 2026 15:32:59 +0100, Ond=C5=99ej Jirman wrote:
-> > Hello,
-> >
-> > On Sat, Dec 19, 2026 at 07:52:35PM +0300, Muzaffer Kadir via B4 Relay w=
-rote:
-> >> From: Muzaffer Kadir <muzafferkadir@mainlining.org>
-> >>
-> >> reset-gpio is already documented in dt-bindings but not implemented
-> >> in the driver.
-> >>
-> >> Tested-by: Rudraksha Gupta <guptarud@gmail.com>
-> >> Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
-> >> ---
-> >>  drivers/media/i2c/imx258.c | 24 +++++++++++++++++++++++-
-> >>  1 file changed, 23 insertions(+), 1 deletion(-)
-> >>
-> >> diff --git a/drivers/media/i2c/imx258.c b/drivers/media/i2c/imx258.c
-> >> index 81b1e14320e7..aeeba41c35e6 100644
-> >> --- a/drivers/media/i2c/imx258.c
-> >> +++ b/drivers/media/i2c/imx258.c
-> >> @@ -9,6 +9,7 @@
-> >>  #include <linux/pm_runtime.h>
-> >>  #include <linux/regulator/consumer.h>
-> >>  #include <linux/unaligned.h>
-> >> +#include <linux/gpio/consumer.h>
-> >>
-> >>  #include <media/v4l2-cci.h>
-> >>  #include <media/v4l2-ctrls.h>
-> >> @@ -681,6 +682,7 @@ struct imx258 {
-> >>
-> >>      struct clk *clk;
-> >>      struct regulator_bulk_data supplies[IMX258_NUM_SUPPLIES];
-> >> +    struct gpio_desc *reset_gpio;
-> >>  };
-> >>
-> >>  static inline struct imx258 *to_imx258(struct v4l2_subdev *_sd)
-> >> @@ -1129,10 +1131,23 @@ static int imx258_power_on(struct device *dev)
-> >>      ret =3D clk_prepare_enable(imx258->clk);
-> >>      if (ret) {
-> >>              dev_err(dev, "failed to enable clock\n");
-> >> -            regulator_bulk_disable(IMX258_NUM_SUPPLIES, imx258->suppl=
-ies);
-> >> +            goto err_disable_regulators;
-> >> +    }
-> >> +
-> >> +    ret =3D gpiod_set_value_cansleep(imx258->reset_gpio, 0);
-> >> +    if (ret) {
-> >> +            dev_err(dev, "failed to deassert reset\n");
-> >> +            goto err_disable_clk;
-> >>      }
-> >>      fsleep(400);
-> >>
-> >> +    return ret;
-> >> +
-> >> +err_disable_clk:
-> >> +    clk_disable_unprepare(imx258->clk);
-> >> +err_disable_regulators:
-> >> +    regulator_bulk_disable(IMX258_NUM_SUPPLIES, imx258->supplies);
-> >> +
-> >>      return ret;
-> >>  }
-> >>
-> >> @@ -1141,6 +1156,7 @@ static int imx258_power_off(struct device *dev)
-> >>      struct v4l2_subdev *sd =3D dev_get_drvdata(dev);
-> >>      struct imx258 *imx258 =3D to_imx258(sd);
-> >>
-> >> +    gpiod_set_value_cansleep(imx258->reset_gpio, 1);
-> >>      clk_disable_unprepare(imx258->clk);
-> >
-> > According to diagram in "6.2. Power down sequence" the clock should per=
-haps stop
-> > first:
-> >
-> >   https://xff.cz/dl/tmp/d5d548ce86a57104.png
->
-> I will fix the order by sending v4.
->
-> If I am correctly understanding this, there should be a wait before
-> disabling regulators.
-> Could you share T1 time too? Or is it not needed?
+Amlogic's SC2 (S905X4) and S4 device trees use the same IR receiver
+binding, register ranges and NEC decoder configuration. Document
+amlogic,sc2-ir with amlogic,meson-s4-ir as the fallback to select the
+existing hardware decoder support.
 
-According to my datasheet (V1.0.3 2018/02/19)
-T1  XCLR Neg-edge - VANA (VDIG or VIF) fall  - 0 =CE=BCs
+Link: https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3826944a9160b6e9b8cc883d9696bc516f4cf019/arch/arm64/boot/dts/amlogic/meson-sc2.dtsi#1440
+Link: https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3826944a9160b6e9b8cc883d9696bc516f4cf019/arch/arm64/boot/dts/amlogic/meson-s4.dtsi#1774
+Signed-off-by: Mayank Raut <msingh2127@gmail.com>
+---
+The Amlogic SC2 (S905X4) is a sibling of the S4 (S905Y4/S805X2) with the
+same peripheral register map for most blocks. Mainline has no SC2
+support yet; this is part of a set of small series adding it, ending
+with the SC2 SoC and Jio JMSC200A board device trees.
 
-So not needed.
+Testing: Built on next-20261217 with the combined SC2 series.
+The revised device tree has not yet been booted on the board.
+The IR receiver is disabled on the Jio JMSC200A. IR reception
+and hardware decoding were not tested.
 
-  Dave
+Tool use: Claude (Anthropic) and GPT (OpenAI) assisted with porting,
+builds, hardware tests and drafting these notes.
+---
+ Documentation/devicetree/bindings/media/amlogic,meson6-ir.yaml | 3 +++
+ 1 file changed, 3 insertions(+)
 
-> Best regards,
-> Muzaffer Kadir
->
-> >
-> > Regards,
-> >       o.
-> >
-> >>      regulator_bulk_disable(IMX258_NUM_SUPPLIES, imx258->supplies);
-> >>
-> >> @@ -1385,6 +1401,12 @@ static int imx258_probe(struct i2c_client *clie=
-nt)
-> >>              return ret;
-> >>      }
-> >>
-> >> +    imx258->reset_gpio =3D devm_gpiod_get_optional(imx258->dev, "rese=
-t",
-> >> +                                                 GPIOD_OUT_HIGH);
-> >> +    if (IS_ERR(imx258->reset_gpio))
-> >> +            return dev_err_probe(imx258->dev, PTR_ERR(imx258->reset_g=
-pio),
-> >> +                                 "Failed to get reset-gpios\n");
-> >> +
-> >>      ret =3D imx258_get_regulators(imx258);
-> >>      if (ret)
-> >>              return dev_err_probe(imx258->dev, ret,
-> >>
-> >> --
-> >> 2.56.1
-> >>
-> >>
->
->
+diff --git a/Documentation/devicetree/bindings/media/amlogic,meson6-ir.yaml b/Documentation/devicetree/bindings/media/amlogic,meson6-ir.yaml
+index 27c89f8f8c3d..ffc41b594427 100644
+--- a/Documentation/devicetree/bindings/media/amlogic,meson6-ir.yaml
++++ b/Documentation/devicetree/bindings/media/amlogic,meson6-ir.yaml
+@@ -20,6 +20,9 @@ properties:
+           - amlogic,meson8b-ir
+           - amlogic,meson-gxbb-ir
+           - amlogic,meson-s4-ir
++      - items:
++          - const: amlogic,sc2-ir
++          - const: amlogic,meson-s4-ir
+       - items:
+           - const: amlogic,meson-gx-ir
+           - const: amlogic,meson-gxbb-ir
+
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261221-sc2-ir-8926c7a39655
+
+Best regards,
+--  
+Mayank Raut <msingh2127@gmail.com>
+
+
