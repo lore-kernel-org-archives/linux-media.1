@@ -1,80 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797856245;
-	b=P3oPFDOFZ72ZxZzbvlJsTnr/VqfE+uawufVG8shvDtQAQOpS9brYGU8xvkjkzIMsRZsV
-	 rfkflvk/XjqPyHUC7JlW5saHnbk91OKx1lliQllNIYyombqM9cgKM0yjIHTfpjdAMpj+m
-	 IwEL5d0KlHx+rccjoPVAGPy2bi5kZqUOZ0v2Ekp97h3GoNhEqukaFO+miN27FZyb75r91
-	 nk8QHvB/vEArjAT7PI4pQq+0rOjpwrwksqO2ztKtSFbo8dUFg8etZDiRz+3In5ZVUa5GY
-	 KwmwRly4mWxmvQkBQyvVwaU6DTUDgpN94YtKy8G3QzXM8byejYU7MWK+/lmqEUpgp1Q==
+	t=1797859834;
+	b=Q1upIG+PGyVtkoRmu1FiFuCOzbCDNtTw/ufDNmk/ga1WnTggDn7RAsRu9NzjwliSIIVy
+	 sT1iE6nMKVvx8HtLxORY/tHjQ99QwbmKiUr84AVj8bxEeHBoA2ujcnTNkQgVMFwRGTUsh
+	 4fiUXTUHpSUhCCxTbjFqDfhHJ77WIcWnfea1S8SIEtqfL8QIQLUnXZa/c6Vk7mNtpRT84
+	 SEZotNes5qWToeDMZA8TiBJJTIoiWSvcHhL7qYCT4/WCLnMQcQTbIi+0fwWve+7HRC5Yg
+	 KK9HYY3/R+IdOWlYR2+Z4UWtHcjHxz4e8hBNbKoBn7I1xqtIayFymLfqq42wsNNsUyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797856245;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=H+Ul3zBHy57c6mnr7MwC7PvcMQgqturerAKQtrRBHPo=;
-	b=QnRjcN6puPsP34plsbDfMuvJg3JR7TJ5enJ+EsoLIa31Uyw6egNyhaShEQyuW/kkBpHs
-	 HqVxHhJkMbZJOynJ14mwYKcGyzWtrTzgyy+oJs1eLPvf7Mg0QBb19EfgInLqcNbR1muwO
-	 TWleP2AiyIozcuf3oSrsWUyzAHvQIVq4dxsdTcZRyRYZT9RhMTfNravQcZOZeiveIjeg1
-	 yyr5A4TGHcOAEgaJ6VrZJJQsGEQxyDRs5IarWX5BzHRbnb0Lv60H4red94kw5pdKahbr1
-	 3r5pAXIjBHFP7LY5JLrE1sC6O7fuAxvV4OsPaa8w95CV/P1YtV1J0EQ5a3W8cqdVGsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859834;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=sQ2ayy5N7y6npap+6Q3y9BfWgfDf+Y00uS3xLZNPGnM=;
+	b=TQ/4My9NSD2K+YmlXxQiQZVwMtRTxf0qlBJVlkbXQ/Anpqni9fCrT+6Brme1V7fpZf01
+	 D+SmkQG68SLX2DLkjz9Kw7C4vt0/inkPjUvGfUb26BNA9M+YoMAEsCIWooyJJwXgTthEz
+	 EOb1+6URYvNjRDpzvdxsHjfuuk6jnYahCql4MZHq6xuaM7yBop64T4qQ/1EpdBDf/F04c
+	 j+1Kou3X093MS4aOZPGynZzyR3koVsAmH4MCYneLs1eAjNu0N5jf21rBZ5CUNcbRwxivA
+	 wMBWvvGwk5Qj00+IYHT1laPAY4ZQ2qd0tepf2ZbBSs6naPvL01dZaR7Qe42FNWT6/LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lx5HYY8T;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=mail2.sysu.edu.cn;
+	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
+	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=XYDj9MQU;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F0E8606A333;
-	Mon, 21 Dec 2026 12:30:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F0E8606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F80606A31A;
+	Mon, 21 Dec 2026 13:30:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02F80606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lx5HYY8T
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797856245; x=1829392245;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=H+Ul3zBHy57c6mnr7MwC7PvcMQgqturerAKQtrRBHPo=;
-  b=lx5HYY8Tcf/Gt9OB1ES+XFeyVRkt7K3qkyI7S8n2+roZeYTq0j4oh7X1
-   KiLEt03rHwDb+U7Yky2EDNyLHD8guNA/wkDSuaoCHY7VpDCIo5FXEqa52
-   2A0Y685+By0tM1/5B6MPzxncUdZas2UjAHxjLESDO32owb0PjFgIQMwjt
-   cfpyFCbyccMG6HKk2GnWfdW1Mn6QMFCgLBpxM7CPLXMDs775q0jmELQZE
-   HeNHTYVI6Phw+5HypKR4c7dFFYvuAtPbwBKzShV3QT9Onap7z1TBAeKs9
-   2WYosRh9MuQeIiryHCUYtIDCK9S/SAXWRVfojoSg17dOvsKaU9XhtPeMH
-   Q==;
-X-CSE-ConnectionGUID: dZOD/y32RtSFYKspEoccOA==
-X-CSE-MsgGUID: 1kdG7grcQA67oSaYj2I2xw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6844545"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6844545"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 04:30:44 -0800
-X-CSE-ConnectionGUID: 5NxuSNvtSgOkK2Prcn2aBQ==
-X-CSE-MsgGUID: KwvgqcDiQyeaZQR3xz8uqw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18600695"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.149])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 04:30:42 -0800
-Date: Mon, 21 Dec 2026 14:30:39 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: thedirtypanda001@gmail.com
-Cc: Andy Shevchenko <andy@kernel.org>, Hans de Goede <hansg@kernel.org>,
+	dkim=pass (1024-bit key, unprotected) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=XYDj9MQU
+Received: from localhost.localdomain (unknown [113.81.84.235])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71b40f651;
+	Mon, 21 Dec 2026 21:30:21 +0800 (GMT+08:00)
+From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+To: Yaohan Li <shunsheng1218@gmail.com>
+Cc: Tiffany Lin <tiffany.lin@mediatek.com>,
+	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
+	Yunfei Dong <yunfei.dong@mediatek.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
-	linux-staging@lists.linux.dev
-Subject: Re: [PATCH] staging: media: atomisp: remove unnecessary return
- statements
-Message-ID: <aykb7183Iea3GYBf@ashevche-desk.local>
-References: <20261221-kernel-fix-atomisp-remove-redumdamt-return-v1-1-a9c9fa1d67bf@gmail.com>
+	linux-media@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] media: mediatek: vcodec: avoid dereferencing unvalidated vpu pointers in IPI handlers
+Date: Mon, 21 Dec 2026 21:30:20 +0800
+Message-ID: <20261221133020.37431-1-hujt25@mail2.sysu.edu.cn>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <179757860666.3168229.969475411157155499@gmail.com>
+References: <20261209192802.65789-1-hujt25@mail2.sysu.edu.cn> <179757860666.3168229.969475411157155499@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -84,23 +62,34 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261221-kernel-fix-atomisp-remove-redumdamt-return-v1-1-a9c9fa1d67bf@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+X-HM-Tid: 0aa298cbc61d03a1kunm2e987291fd1c5
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDThlMVh4dSUMeTk1ISE9OT1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSkhVQ0pVQ09VSUhOWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
+DKIM-Signature: a=rsa-sha256;
+	b=XYDj9MQUjR9/CqOar9NXPmyow26VV27Rx72xjfm3xwir8faq4/B5ShiINxaXWzRp1K0OaBEWKFVsd08ePNhp9lm+TzT9fzkPAtOPwHWQPct/9GORocADzHU+XKHhGhKlzXstQ/RrDYhnxAJw8BMEqjq6UwhsADqwivaE4b9wYvM=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
+	bh=sQ2ayy5N7y6npap+6Q3y9BfWgfDf+Y00uS3xLZNPGnM=;
+	h=date:mime-version:subject:message-id:from;
 
-On Mon, Dec 21, 2026 at 01:06:03PM +0100, Jessica Höck via B4 Relay wrote:
-> 
-> Remove redundant return statements at the end of void functions in
-> frame.c, event_fifo_private.h and pci/hive_isp_css_common/host/.
+Hi Yaohan,
 
-No need to list the files. Does this patch cover the entire driver?
-If not, why not?
+Thanks for checking the series and holding off on sending a duplicate!
 
--- 
-With Best Regards,
-Andy Shevchenko
+To keep this fix minimal and easy to backport to stable trees, I would
+prefer keeping v1 focused on the immediate unvalidated-pointer
+dereferences and common header length check in the IPI handlers. Please
+feel free to post a follow-up series on top to address the ctx->vpu_inst
+init/deinit lifetime synchronization and ratelimited logging.
 
+One small hardware ABI note if you also add per-msg_id payload length
+checks in your follow-up: older MT8173 VPU firmware omits
+vdec_abi_version and inst_id in vdec_vpu_ipi_init_ack (20 bytes), and
+SCP ABI v1 omits inst_id (24 bytes), whereas 64-bit trailing padding
+makes sizeof(struct vdec_vpu_ipi_init_ack) 32 bytes, so per-ABI
+offsetofend() bounds are needed rather than sizeof().
 
+Best regards,
+Juntao Hu
