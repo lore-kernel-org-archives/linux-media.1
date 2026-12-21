@@ -1,132 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797882478;
-	b=io1k6rlIzdeVLNlARbWuctAFzgsgbt8UzgLeCndrgT7udyEXcYzhlWfnrO/O1zyU79hb
-	 X4eU9s6OiylV2DxbDseBQmx7VQzzUlSABH4phKwGvLaJ9hgDV51Si3b/sWIjeWuBfknbB
-	 +7nPWWPUDE7mWFYzpZl9ara8d3nyyxzELo4bWWQdioSpMRiVVoSUlrngvaKJ7dA+rfQMw
-	 qrrXig6qZ5j6eCPnX5GgIqZt3QV7Kf6qBYbFEf01CMSF76ERsLwk0llCEjVBv0gYkAFWU
-	 n5mn/kR5tLUieWowTQ/LMv+TfVwM2GitysWoBEq3Isw4NJVex30KheatI2QbPzeimSA==
+	t=1797883242;
+	b=CvP7G+4tzZDp8+aR/7nJO/HVbTM3kLr4NduntWBnPgjGvvpbE5ZzAgcxmWvomM89fu6S
+	 ug5CH1/3uYTCJYWC2nYqYOUdzPy7U+3PqNDnV1HQLm0QEyahkWnd+aqSY3kgF6P9A5mlB
+	 7U8vA69kRBZJHE/SytSgMZgsVpuTeH1GUTKH/WpAPW1udna3d8lA1jmgH00Smst1HsshK
+	 BvCpvqyOdBSFxSf6Bbj21NEno5rSwK2MJfWXZrADLT80ReLxu11HHzo5EhAv2IdCfvLis
+	 14YlteeZV1AXhKDBreJBrIyFS/jcplaYdw9knsWSvA4LdWNcn7ufI3bkoLBUC4CDMng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797882478;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=vdbTJBcUHD/1HB3MPjBUEkIBFy8NhXmFpUVkZ+jJgLU=;
-	b=4k0Uk/4OIh6dXPUTQ0beoGh4H8EF3iMZYq/Yt7Y+H+iQNJLQLGQvursvgFIEz5mK10kC
-	 KVyB/8Ea+ZBAyvyKgQlEmaCJuwWLzBjbY8pqY/lrPl/2OPYOX1B051lSdK6SIG8NEnqIE
-	 JhGpLjoP/b8UFkQyza0xUZZOXvxaMnDyrbvUuD+H1xewwi7HP539J7dRy2jW63Ka/68tn
-	 uMRNXuqNdBYhWlYfOCp6UNcoibubIlATwyzDphM4GI0OQe3DGkIugpEmJ/GW1ITo/nBUe
-	 TVhxXFAO9Icl+2gBNZFhqQEDhuPROdubrLiQqeBMXbUwNdjFDn3PYqS9+ZF5BlDcYGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797883242;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=JIA2RAbg8rpvqdDDlnDzDX7NbHweQ+3jXaIBmiCKkeE=;
+	b=clRyaVvDNset7aZIMo00q+ttMnFtLmTbzn7uMyHpbXESX+w5Lh0DATrnGQNf6Fm2XKpv
+	 LBSJT9UqC+4h4jDOe2c+3MIfsRmjRB5CxgnYyWc8flj9aZu8OsEluDVPa1NLglAtbz+W9
+	 WrKFwxemTmYuUM5qqF5ITCzYlf3AfvdF+/BhBMaVVqffVMpMnMQKh5vdiXTqbyfRA84lF
+	 LvFovEJMQ7H88K8gSJ4pW/75vTvP8w0OlhiA2voTsdqyISZD2lAG5K/SFuuZQbT5bFQsn
+	 /0OtIUnyBZeMwyjx/YBxqImTPdJI3USwMzlQNb4Qe6hvV/S5kRtQvOfR1hs0FtC1FVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=JmpjrVsQ;
-	arc=none smtp.remote-ip=209.85.222.179
-Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UPDPIunS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74412606A31A
-	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 19:47:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74412606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0A5C606A330;
+	Mon, 21 Dec 2026 20:00:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=JmpjrVsQ
-Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-94f7bb4890dso594868985a.1
-        for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 11:47:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1797882476; x=1798487276; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vdbTJBcUHD/1HB3MPjBUEkIBFy8NhXmFpUVkZ+jJgLU=;
-        b=JmpjrVsQxNAwuct7VKIG+88bB7rpaELqyS5/kNqfiTh/WzrwPdcETxCaGC5qPIQndm
-         YD9knBe0qLokROPL/+WnbiQ2qoibSf1iuJqMof/AHBJMmNCg/oGKY9RcacOKxbHyTlbc
-         6GF9R0e37mG1wt9Umd+faZsPFl2WvoPV5ugn1dIL7TyoG09w16c8Q3xtY1hGeW17iszw
-         +0NGqH3ZnUsJCIYNeAUrLVr7OgjUFYYcc+o1F68x7p9edfXVp0cHqxK0TzXn43ekpnXq
-         vX7cxigL+mk5H6E1bhyOQnmqRpGpsALz31a682wmSnXNRiulHvIpX73+tV9dwNJrnoZr
-         Bknw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797882476; x=1798487276;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vdbTJBcUHD/1HB3MPjBUEkIBFy8NhXmFpUVkZ+jJgLU=;
-        b=g9geS40zvDjWV4pZ3cREf8ZsfnM/yIc0y00yl419XDEkaUZJQVMQhjLLpDX0ovEu3l
-         WpyZybq7X8AX1iZuMHssS4B0i1ReJ7040KdRHsyb7UaQMJvFEUeDeS45jb2vrClp8iC0
-         h2Gtx/pTggfwPNuIKb7m7spTNhxw9sZSJQUxJwByk/MoCzYBxnVbFwWZxdhI5Mt4cH+W
-         QfcveeO5RGHKoHTnaGQzph4OTbKm8Fxt0zR3RTl2Q7Kov9Td8t7slCuKXr5hzEu2dZOv
-         uJy8jhps0FgOIBQd9UYn9+Logp8yvIMhD4KhoTnKW9lxlc4mS8JpKKZirzUTlMED5UmE
-         PJVg==
-X-Forwarded-Encrypted: i=1; AL+hErEVkeUxZ42ipnkwLj441xhwt9jLQd1AXBW3L/5uOihQE4PvcdYkqWK4cVZodmFhs8zbueGho5MnMHK87A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEZ87al1XI7Tzkua0xsUZ8tV6d2hfDsg3vnQokfHIr5hCNxlF20
-	c4IaQbfMfFhMXImRM1yKv/RRI7KyDMWA1PNHgZsW5rS5ht+wZIHSqtUoirxD5B3Zj28=
-X-Gm-Gg: AZFdTZeKG7gPUT6k2LG9WCxAmsinWqQIuPJRUWhixt+zMiIfxiNQpR2LO7IHTvba0tB
-	YS+3WW02/302TB1UB41bKdwRIzuVNWl5m93aj2eYaH2wm79WVIA1HJ4odGhEEIFH5uLVGWxtSCu
-	3l2sK3Ta3PhOhmhWw543LWJF83KsTzJo1a2zlWeSYD5A/lRAfhgrtjsimiAVNbmqP/zg83BohfZ
-	V+zrGj/dxo9K0HGKskWvMvos+xlSDvdQ5K8SuDWtFkp756kSH0hHSLYXvUyaEevDmkW92AJc6if
-	DLZIeACqL6hEGozcTraMgNwCSpiIdiLi0np6YlnStdPq80ZmDGb0/ct6CUM/r/JN4cnbE9kOnD1
-	k5/Zs9+yozqDkgQYwIdV85qZce1ejSgi/Gqvd8DMcqMz+hIEFSIv3ROQ/+/OcDGgoMvkoppVwU+
-	HMRxS55lHfMqGK28kgK3YM6xlXRYEln/mtQR8xLBkcdZrIXBeSxV8Mdg+ckZqGfssJUgOytLInq
-	np9UoW1/pCjhuAtu/0J3u+cv3K6DZCQQ+pkeGfIIE3ZKIjDG9pgeiJG0vicudLdpzSrt7qdn3r3
-	1M1btICvYbIkUTwKrhMI+983jJ9KDaKadI3dBX3pxI4pmiNn0+w7zUJeFTMfEVtV1HOdqPM0gSH
-	hng6EYvRY1KaTXT8BUJKOJOVxLsd/BTk=
-X-Received: by 2002:a05:620a:44cc:b0:955:7112:6f8 with SMTP id af79cd13be357-95571121151mr329571385a.71.1797882476362;
-        Mon, 21 Dec 2026 11:47:56 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951def4cfb0sm626413585a.13.2026.12.21.11.47.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 11:47:55 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xfjMR-00000001OJT-1BBs;
-	Mon, 21 Dec 2026 15:47:55 -0400
-Date: Mon, 21 Dec 2026 15:47:55 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
-	linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 00/37] coco: guest: Add a shared-granule allocator
- for host-shared memory
-Message-ID: <20261221194755.GF134039@ziepe.ca>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <00e6c54c-3529-426d-9b1e-e122a8a6de20@kernel.org>
- <yq5av74rj4gm.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UPDPIunS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87C041F000D9;
+	Mon, 21 Dec 2026 20:00:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797883241;
+	bh=JIA2RAbg8rpvqdDDlnDzDX7NbHweQ+3jXaIBmiCKkeE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UPDPIunSNqnZWFQg8mSVowJL6rX1Owkox4ntDJ1pO7sThp6RZAjEFNX7UoBAkC7y9
+	 B8Zik4vArYWpVuBZ8Scr/FS0/NuckBNwQc/Dskzbd58EJnT27eQ1W1llzvCYL8vaxg
+	 tnTPZFpb5dsWGPaJqte96tZlGsHl5k3wDyVOsfno+dzLVWI5tI72+BCkyvg9jcP7Vo
+	 85Rm1GtrRRewuqQsLQGtvuZm8Tv7LdBHGReoMqy4MPEdXOwOHGqgMYONS1sr6LtLJ6
+	 NPXkZFTvTpbLwA5zE7OWO6fahU140yJrIPA6IKuicHNTEqT7HoCGkjho7KllLPgqaw
+	 5ZPaWT5MoiSdA==
+Date: Mon, 21 Dec 2026 20:00:37 +0000
+From: Conor Dooley <conor@kernel.org>
+To: emcp@enser.io
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>, linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] media: dt-bindings: dongwoon,dw9807-vcm: Add DW9808
+ and supplies
+Message-ID: <20261221-heavily-these-7de89b53e4b8@spud>
+References: <20261221-b4-dw9808-v1-0-515c0f1545ce@enser.io>
+ <20261221-b4-dw9808-v1-1-515c0f1545ce@enser.io>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -136,36 +64,114 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="0/iVoOwmrVSOnFph"
+Content-Disposition: inline
+In-Reply-To: <20261221-b4-dw9808-v1-1-515c0f1545ce@enser.io>
+
+--0/iVoOwmrVSOnFph
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <yq5av74rj4gm.fsf@kernel.org>
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 17, 2026 at 09:15:45PM +0530, Aneesh Kumar K.V wrote:
-> "David Hildenbrand (Arm)" <david@kernel.org> writes:
-> 
-> > On 12/16/26 06:37, Aneesh Kumar K.V (Arm) wrote:
-> >> 
-> 
->  [ ... 300 lines skipped ... ] 
-> 
-> >>  mm/Makefile                                   |   1 +
-> >>  mm/cc_shared.c                                | 245 ++++++++++++++++++
-> >
-> > Looking at the diff ... this feels misplaced in core-mm.
-> >
-> > As discussed off-list, it's just a coco-specific wrapper around the basic page
-> > allocator interface.
-> >
-> > Is there maybe some place in drivers/virt/coco ? Or if that's for some reason
-> > not doable, something new in virt/coco ?
-> >
-> > Long story short: I don't think core-mm should be involved in this :)
-> 
-> How about moving the allocator code to drivers/virt/coco/page_alloc.c?
+On Mon, Dec 21, 2026 at 07:48:45AM +0000, Erik Peterson via B4 Relay wrote:
+> From: Erik Peterson <emcp@enser.io>
+>=20
+> The DW9808 is a lens driver with the DW9807 register interface plus a
+> ring (SAC) drive mode. The driver has to know which part it is talking
+> to, so give it its own compatible rather than a fallback.
+>=20
+> Also document the optional core and I/O supplies. On the Samsung Galaxy
+> Tab S6 they are switched, and they are off whenever the camera sensor
+> they are shared with is powered down.
 
-It seems weird to put an allocator that alot of built in code will use in a
-drivers/ directory..
+Are they actually optional? Doubt the part works without supplies?
 
-So I'd go to virt/lib/ probably
+> The code and this changelog were prepared with the help of an AI coding
+> assistant. The submitter has reviewed both and takes responsibility for
+> them.
 
-Jason
+Bin this. The signoff conveys this info.
+
+pw-bot: changes-requested
+
+>=20
+> Signed-off-by: Erik Peterson <emcp@enser.io>
+> ---
+>  .../bindings/media/i2c/dongwoon,dw9807-vcm.yaml    | 22 ++++++++++++++++=
++++---
+>  1 file changed, 19 insertions(+), 3 deletions(-)
+>=20
+> diff --git a/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9807-=
+vcm.yaml b/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9807-vcm.=
+yaml
+> index aae246ca3fcf..44665a70fa81 100644
+> --- a/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9807-vcm.yaml
+> +++ b/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9807-vcm.yaml
+> @@ -5,22 +5,31 @@
+>  $id: http://devicetree.org/schemas/media/i2c/dongwoon,dw9807-vcm.yaml#
+>  $schema: http://devicetree.org/meta-schemas/core.yaml#
+> =20
+> -title: Dongwoon Anatech DW9807 voice coil lens driver
+> +title: Dongwoon Anatech DW9807 and DW9808 voice coil lens drivers
+> =20
+>  maintainers:
+>    - Sakari Ailus <sakari.ailus@linux.intel.com>
+> =20
+>  description: |
+>    DW9807 is a 10-bit DAC with current sink capability. It is intended for
+> -  controlling voice coil lenses.
+> +  controlling voice coil lenses. DW9808 has the same register interface =
+and
+> +  adds a ring (SAC) drive mode.
+> =20
+>  properties:
+>    compatible:
+> -    const: dongwoon,dw9807-vcm
+> +    enum:
+> +      - dongwoon,dw9807-vcm
+> +      - dongwoon,dw9808
+> =20
+>    reg:
+>      maxItems: 1
+> =20
+> +  vdd-supply:
+> +    description: Core supply.
+> +
+> +  vio-supply:
+> +    description: I2C I/O supply.
+> +
+>  required:
+>    - compatible
+>    - reg
+> @@ -37,5 +46,12 @@ examples:
+>              compatible =3D "dongwoon,dw9807-vcm";
+>              reg =3D <0x0e>;
+>          };
+> +
+> +        lens@c {
+> +            compatible =3D "dongwoon,dw9808";
+> +            reg =3D <0x0c>;
+> +            vdd-supply =3D <&vreg_cam_vana>;
+> +            vio-supply =3D <&vreg_cam_vio>;
+> +        };
+>      };
+>  ...
+>=20
+> --=20
+> 2.56.1
+>=20
+>=20
+
+--0/iVoOwmrVSOnFph
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaymFZQAKCRB4tDGHoIJi
+0m15AP9ATCsLqtkGoa+fSorEW7BnRP3A/C2eDo4vAyQy7BOsFAEA5lyRC/LjAJXV
+3aMFveCZqKG22/Lk45EVPLEtTFlyMgk=
+=sgeH
+-----END PGP SIGNATURE-----
+
+--0/iVoOwmrVSOnFph--
