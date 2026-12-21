@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873431;
-	b=ldBphsG/XN/Vdosys04s9JCMhHf2aplhlsdvMSpnQNJ//DKDjIkvD0HrcmWTgKjTtFqC
-	 LLPG+buAwq6+f3VeOg7vpqFbsQlhX37mOaRV2WhWh89pRUKvcK8xWZhVVEdJKLq+XkyWg
-	 hGvX6dLe3O0pWs7V9ODiIsjiQN5k1dwQS8H5t3iQAVc/HRgowTd9f4IP9seFJGMkGLMZ4
-	 FdT0+2MCG3vYFk5iQ0LIhiiHaOszczziSSfrFhg3eKvNLAtMdCfTadcOHBB6OZ9IQeUGp
-	 qU/wLtTPxP5EeB5z6PAf6TlvJA/sEQFa738RPI+EtRcO2ngURI4pqNt7KkyhWo1XdwQ==
+	t=1797873452;
+	b=3RNPyDxB5HIhgfbguZiPUlOICg6IUI/J27Ms4IU5jnQYzW22dv2P3CQHdTByYNVV/9gB
+	 1iWFRC5rRxHDg0gJIluzXc5Uwp7wDE8FwAb0mXxQnecu9zZf9FR4s9TYcezc3tgfHZV+C
+	 /AL5B37KHKplnkWrF1mEs8j9PbUuYoR8IQNx4xqlic5OxMyezoJlz3nyoY1K6sLDTk82K
+	 q7/7YRn0kZw+CWd46iwYDswUGYn9OSckmMTv8FWdaQ+AAu1m/pO0IBALA+j0Gb2I/fJLA
+	 AjHI4W5Mbp956ySzf8Q889QBRWYZ4e3Sbz7Po4Ble4xUMMsKRZS7KK5kVdULDBxkauA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873431;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873452;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=KeoOs5EDg1MvzAUNfJiXp3MNJIwIgj441ShPoMpgEjs=;
-	b=iKDjjYVuytjbIqZ+QGymkJaKZVDTwPKcSfe1DQPx20MyqfTfqSduyXRq2zzvoP8ImH/k
-	 fFyZObO3rYrjxh/PolD7r63Y9uk1MuEl8B5TKSk4okX7GZSW/yqQlIw5NPdjniky1RIb8
-	 dWEWtf5D5CHv6dUG7MSHEXnuRXwg5Ih6n7m7JYIVmQYx61q7j5Rz+zKNdo/T/ey6hvGL+
-	 s0E3MBCKJnKzK1bmb1LOlOs6MXIAGdPz1wJHOegAQUjTKlZjptaKUe+3JAAAY1pI7YP9V
-	 u6Rlo3Nn/6ZMkv14dVpLhUPC5QeRo89gbWo7+iPj+MIpsaEP/NfCr8xLw10lz4Ud3fA==
+	bh=HhRqV0XmVcvdx9lgUD7T0HjBKQS87Bh6IOjKUusFrbQ=;
+	b=xW2q7+MUxqVlVhKU2geU3m12PHMIpNGwc3tR0r9BYbO8Ri2i1gvmrM7Gqogsirq2RTCF
+	 Ly6+Zs4G+pP/JH6meksVoMHYaIHWEy876jjJzBSvJi0VxXMw9t9/VDWKy1FjIloOuD1EP
+	 AssoZiGwLaV/DY8swk5oJCult8PeI+2nm5hDAGmLoe9mDDHX6YN1QPLldYiSBaSPNiAjW
+	 d3D0uHNBbKifuvMiyUEM1SDyZleWVvW2nBrzk+NDw/U5uBIk83C1cgZtNr2oj0oUe5xUv
+	 45tdcgvcgYR2gm+eIpQNFys6xSmM1g2V/kjZtfevu6aGDfEFRG2H5MXdFpUzoKTuPFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgQZzvLA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QM7hmLEG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15462606F3AB;
-	Mon, 21 Dec 2026 17:17:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4CA0606B873;
+	Mon, 21 Dec 2026 17:17:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgQZzvLA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 002531F000DD;
-	Mon, 21 Dec 2026 17:17:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QM7hmLEG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61A4B1F00AE9;
+	Mon, 21 Dec 2026 17:17:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873430;
-	bh=KeoOs5EDg1MvzAUNfJiXp3MNJIwIgj441ShPoMpgEjs=;
+	s=k20260515; t=1797873452;
+	bh=HhRqV0XmVcvdx9lgUD7T0HjBKQS87Bh6IOjKUusFrbQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fgQZzvLAYQESAJZ3Ws5/OK2WEGPV0E8YHCfFWXv6LU4eOCO1//qqP1PWCks+cSanj
-	 1o8nQUdNvfpIjPj97N4zW1657YxUZOM07zW4WhI+w4LzfjQj0echdPKJouox++zEfG
-	 XOIU2z6stI+k+t5rbEj+Za4fMfZF5KO4SCr6vtQ0jGTOKS1PdxlCM6gV+FB4n8EYo5
-	 ahOd3EuluVbeKs1akcsQqQ/1P38QRLLVUTwESO+bPo0TeFx+psKsqDh/tbsJvJyJM4
-	 4i33xV2BoRrMpV/6WUW8z6A/6Al1R82mZWBdw8haoKDX7fbRr/h7sFTLe2Al6HTY0d
-	 XYZOQCW3DPyBw==
+	b=QM7hmLEGovBs3vReYg8hGHNzMelXBY1WtKjMpWfMtqe+KBbw2ppdMiPaGKadhmbe1
+	 VFCIrdXjg+yquOOfURda9SZMXGddXFIb0+3rTSopsjvIUE2843lfixKJZuU4vtfDMZ
+	 9FPIW5WPwSK+DXetv+puv+kmTaF9JhQX3yA8YsCiL1A+/KclRi16u1BHjCq9XAUmmo
+	 uj1ypBoqTTsmM8q7LrXCSKa/MLkU2BKHyrV15OZLt4SIfXrzGTJszegvo2MYJM3MFp
+	 aA0gWpPokq5ftTMlDYVurgD8WE/B+DeVFyh1O5GzuEnvRWJI59Gpsz2p6H0HB0vQyn
+	 k41rHUDYpCQKA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sean Young <sean@mess.org>,
+Cc: Yunke Cao <yunkec@google.com>,
+	Ricardo Ribalda <ribalda@chromium.org>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
 	Hans Verkuil <hverkuil+cisco@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	mchehab@kernel.org,
 	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] media: rc: Validate carrier range in LIRC_SET_REC_CARRIER ioctl
-Date: Mon, 21 Dec 2026 11:50:39 -0500
-Message-ID: <20261221171316.1184659-124-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] media: uvcvideo: Add quirk for invalid dev_sof in Logitech C925e
+Date: Mon, 21 Dec 2026 11:50:51 -0500
+Message-ID: <20261221171316.1184659-136-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,338 +73,298 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sean Young <sean@mess.org>
+From: Yunke Cao <yunkec@google.com>
 
-[ Upstream commit e252955466d7605921c7c99f97e5b4d234938a11 ]
+[ Upstream commit 40446ee73a65cca1caca012f23518a8078f6ec23 ]
 
-Ensure that the low value of the carrier range is smaller than the
-high value. This fixes an underflow in ite_set_rx_carrier_range().
+Logitech C925e SOF does not increases at a stable rate of 1kHz.
+Add a quirk for this camera to make hwtimestamp usable.
 
-Signed-off-by: Sean Young <sean@mess.org>
-Acked-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+Before applying the quirk:
+```
+seq:     31 ts: 1075.543294 delta: 29.423 ms fps: 34.94
+seq:     32 ts: 1075.573022 delta: 29.728 ms fps: 34.90
+seq:     33 ts: 1075.602353 delta: 29.331 ms fps: 34.87
+seq:     34 ts: 1075.632031 delta: 29.678 ms fps: 34.84
+seq:     35 ts: 1076.177759 delta: 545.728 ms fps: 23.00
+seq:     36 ts: 1076.213255 delta: 35.496 ms fps: 23.12
+seq:     37 ts: 1076.209371 delta: -3.884 ms fps: 23.82
+seq:     38 ts: 1076.232233 delta: 22.862 ms fps: 24.11
+seq:     39 ts: 1076.264682 delta: 32.449 ms fps: 24.24
+seq:     40 ts: 1076.287318 delta: 22.636 ms fps: 24.52
+seq:     41 ts: 1076.285949 delta: -1.369 ms fps: 25.16
+seq:     42 ts: 1076.317714 delta: 31.765 ms fps: 25.28
+seq:     43 ts: 1076.317085 delta: -0.629 ms fps: 25.89
+seq:     44 ts: 1076.339919 delta: 22.834 ms fps: 26.13
+seq:     45 ts: 1076.212836 delta: -127.083 ms fps: 28.91
+seq:     46 ts: 1076.242494 delta: 29.658 ms fps: 29.00
+seq:     47 ts: 1076.271852 delta: 29.358 ms fps: 29.09
+seq:     48 ts: 1076.301739 delta: 29.887 ms fps: 29.17
+seq:     49 ts: 1076.330887 delta: 29.148 ms fps: 29.26
+seq:     50 ts: 1076.360639 delta: 29.752 ms fps: 29.33
+seq:     51 ts: 1076.390095 delta: 29.456 ms fps: 29.41
+```
+
+After applying the quirk:
+```
+seq:     31 ts: 203.782342 delta: 33.460 ms fps: 30.94
+seq:     32 ts: 203.815492 delta: 33.150 ms fps: 30.91
+seq:     33 ts: 203.849017 delta: 33.525 ms fps: 30.88
+seq:     34 ts: 203.882190 delta: 33.173 ms fps: 30.86
+seq:     35 ts: 203.915672 delta: 33.482 ms fps: 30.83
+seq:     36 ts: 203.948902 delta: 33.230 ms fps: 30.81
+seq:     37 ts: 203.982335 delta: 33.433 ms fps: 30.78
+seq:     38 ts: 204.015475 delta: 33.140 ms fps: 30.76
+seq:     39 ts: 204.048992 delta: 33.517 ms fps: 30.74
+seq:     40 ts: 204.082208 delta: 33.216 ms fps: 30.72
+seq:     41 ts: 204.115675 delta: 33.467 ms fps: 30.70
+seq:     42 ts: 204.148995 delta: 33.320 ms fps: 30.69
+seq:     43 ts: 204.182354 delta: 33.359 ms fps: 30.67
+seq:     44 ts: 204.215605 delta: 33.251 ms fps: 30.66
+seq:     45 ts: 204.249004 delta: 33.399 ms fps: 30.64
+seq:     46 ts: 204.282259 delta: 33.255 ms fps: 30.63
+seq:     47 ts: 204.315686 delta: 33.427 ms fps: 30.61
+seq:     48 ts: 204.348945 delta: 33.259 ms fps: 30.60
+seq:     49 ts: 204.382337 delta: 33.392 ms fps: 30.59
+seq:     50 ts: 204.415570 delta: 33.233 ms fps: 30.58
+seq:     51 ts: 204.449069 delta: 33.499 ms fps: 30.56
+seq:     52 ts: 204.482218 delta: 33.149 ms fps: 30.55
+seq:     53 ts: 204.515706 delta: 33.488 ms fps: 30.54
+seq:     54 ts: 204.548940 delta: 33.234 ms fps: 30.53
+seq:     55 ts: 204.582403 delta: 33.463 ms fps: 30.52
+seq:     56 ts: 204.615563 delta: 33.160 ms fps: 30.51
+seq:     57 ts: 204.649057 delta: 33.494 ms fps: 30.50
+seq:     58 ts: 204.682301 delta: 33.244 ms fps: 30.49
+seq:     59 ts: 204.715735 delta: 33.434 ms fps: 30.48
+seq:     60 ts: 204.748890 delta: 33.155 ms fps: 30.48
+```
+
+lsusb -v
+
+Bus 003 Device 005: ID 046d:085b
+Device Descriptor:
+  bLength                18
+  bDescriptorType          1
+  bcdUSB               2.00
+  bDeviceClass            239
+  bDeviceSubClass         2
+  bDeviceProtocol         1
+  bMaxPacketSize0        64
+  idVendor           0x046d
+  idProduct          0x085b
+  bcdDevice            0.16
+  iManufacturer           0
+  iProduct                2 Logitech Webcam C925e
+  iSerial                 1 2F2036AF
+  bNumConfigurations      1
+
+Signed-off-by: Yunke Cao <yunkec@google.com>
+Reviewed-by: Ricardo Ribalda <ribalda@chromium.org>
+Link: https://patch.msgid.link/20260803065811.3490286-1-yunkec@google.com
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Signed-off-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e252955466d7` to the checked-out v7.3.6 tree.** Its LIRC
-ioctl accepts a reversed receive-carrier range, and the ITE driver
-returns success after using that range in an unsigned subtraction. The
-patch rejects the request before it changes receiver state. Both hunks
-apply cleanly, both patched files compile, and focused tests passed. The
-verified impact is incorrect receiver configuration. [Local ioctl
-handler](/home/sasha/linux-cve/drivers/media/rc/lirc_dev.c:490) · [ITE
-calculation](/home/sasha/linux-cve/drivers/media/rc/ite-cir.c:197)
+I checked this against the local v7.3.6 tree. It is a one-entry hardware
+quirk for a device whose quirk support is already here, it applies
+cleanly, and the identical quirks for the sibling C920 and C922 cameras
+were already backported to stable. Verdict: YES.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** Subsystem `media: rc`. Action verb `Validate`. The
-  patch checks the ordering of the receive-carrier bounds in
-  `LIRC_SET_REC_CARRIER`.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Sean Young
-  <sean@mess.org>` and `Acked-by: Hans Verkuil
-  <hverkuil+cisco@kernel.org>`. The commit carries no `Fixes`,
-  `Reported-by`, `Tested-by`, `Reviewed-by`, `Link`, or stable `Cc`
-  trailer.
-- **1.3 Record:** The author identifies an underflow on the
-  `ite_set_rx_carrier_range()` path. The subtraction itself is in its
-  callee, `ite_set_carrier_params()`. The message gives no affected
-  version, crash trace, or field report. Its wording says the low value
-  must be smaller, but the actual patch allows equal bounds.
-- **1.4 Record:** This is an explicit arithmetic correctness fix. The
-  loopback hunk also changes one observable case involving an unset
-  lower bound. [Submitted
-  patch]​(https://lkml.iu.edu/hypermail/linux/kernel/2609.1/18243.html)
+- **1.1 Subject:** `media: uvcvideo:`, verb "Add quirk". It turns on the
+  existing `UVC_QUIRK_INVALID_DEVICE_SOF` for the Logitech C925e
+  (046d:085b).
+- **1.2 Tags:**
+  - Signed-off-by: Yunke Cao (Google).
+  - Reviewed-by: Ricardo Ribalda, Hans de Goede and Laurent Pinchart
+    (uvcvideo maintainers).
+  - Link: the patch.msgid.link URL for the submission.
+  - Signed-off-by from Hans de Goede, Laurent Pinchart and Hans Verkuil
+    (the maintainer chain).
+  - No Reported-by, Tested-by, Fixes: or Cc: stable.
+- **1.3 Body:** The C925e's device SOF (USB start-of-frame counter) does
+  not run at a steady 1 kHz. With hardware timestamps enabled, frame
+  timestamps come out wrong:
+  - frame deltas of 545 ms, -3.9 ms, -1.4 ms and -127 ms (timestamps
+    going backwards)
+  - a reported frame rate that falls to about 23 fps on a 30 fps stream
 
-### Phase 2 — Diff analysis
+  With the quirk, the deltas stay at a steady ~33.3 ms. The commit
+includes before/after logs and lsusb output for the device.
+- **1.4 Hidden fix:** No. It is openly a hardware quirk that fixes
+  broken timestamps.
 
-| Step | Record |
+## Phase 2: Diff
+
+- **2.1:** One file, +9 lines, all data. It adds one `uvc_ids[]` entry
+  between the C920 (0x082d) and C922 (0x085c) entries. No code is
+  changed.
+- **2.2:** Before, the C925e matched the generic UVC class entry with no
+  quirks, and its own SOF values were fed into clock recovery. After,
+  the quirk makes `uvc_video_clock_decode()` (uvc_video.c:645) replace
+  `dev_sof` with `host_sof`.
+- **2.3:** Category (h), a hardware quirk table entry.
+- **2.4:** Obviously correct. It copies the C922 entry exactly, with
+  only the PID and comment changed. Risk is close to zero and limited to
+  this one device.
+
+## Phase 3: Git history
+
+- **3.1 Blame:** The neighbouring entries come from 85fbe91a7c921 (C920
+  quirk, 2024) and 9183c6f1a21e0 (C922 quirk, which introduced the flag,
+  2024). Both are in v6.11-rc1.
+- **3.2 Fixes: tag:** None. The C920 precedent carried `Fixes:
+  5d0fd3c806b9`, which is in this tree.
+- **3.3 File history:** Recent `uvc_driver.c` changes are unrelated
+  (privacy override, RealSense metadata). This is a standalone patch,
+  not part of a series.
+- **3.4 Author:** Yunke Cao has several earlier uvcvideo commits in this
+  tree (ROI, compound controls). Not a maintainer, but a regular
+  contributor.
+- **3.5 Dependencies:** Only `UVC_QUIRK_INVALID_DEVICE_SOF`, which is
+  present here (uvcvideo.h:81).
+
+## Phase 4: Mailing list
+
+- **4.1:** Fetched the 6-message thread with `lei` (message-id
+  20260803065811.3490286-1-yunkec@google.com). There is only a v1, and
+  no objections or NAKs:
+  - Ricardo asked for the full lsusb output and gave his R-b; the author
+    supplied it.
+  - Hans merged it into uvc for-next.
+  - Laurent said the entry was not sorted by VID:PID and he would fix
+    it, then gave his R-b. The committed version is correctly sorted, so
+    his fix is in.
+- **4.2 Reviewers:** All three uvcvideo maintainers reviewed it.
+- **4.3 Bug report:** None beyond the commit's own before/after logs.
+- **4.4 Related patches:** None; standalone.
+- **4.5 Stable discussion:** A lore search for "C925e" on the stable
+  list only returned old, unrelated release mails. No explicit stable
+  request or rejection for this patch.
+
+## Phase 5: Code semantics
+
+- **5.1:** No function is changed; only table data.
+- **5.2–5.4:** The quirk is read in `uvc_video_clock_decode()` on every
+  streaming payload header. The resulting timestamps are used when the
+  `hwtimestamps` module parameter is set (uvc_video.c:829). Any user
+  with this camera and hardware timestamps enabled hits the bug, with
+  ChromeOS-style setups the likely case.
+- **5.5 Similar fixes:** The same quirk was already added for the C920
+  and C922, so this is a known firmware problem in this Logitech family.
+
+## Phase 6: This tree
+
+- **6.1:** The tree is v7.3.6. The quirk flag, the code that uses it,
+  and the C920/C922 entries are all present. The C925e entry is absent
+  (`grep 085b` finds nothing).
+- **6.2:** `git apply --check` succeeds with a -2 line offset, so it is
+  a clean apply.
+- **6.3:** No earlier C925e fix in this tree.
+
+## Phase 7: Subsystem
+
+- **7.1:** USB video class (uvcvideo) driver: important and widely used
+  (webcams). This change only affects one camera model.
+- **7.2:** The driver is actively maintained.
+
+## Phase 8: Impact and risk
+
+- **8.1 Who is affected:** C925e owners using hardware timestamps.
+- **8.2 Trigger:** Every streaming session on that device. Not security
+  relevant.
+- **8.3 Severity:** Medium. Timestamps that jump and go backwards are
+  wrong data delivered to userspace (it matters for A/V sync and video
+  conferencing). There is no crash.
+- **8.4 Risk vs benefit:** Minimal risk (a data entry for one VID:PID, a
+  quirk proven on two sibling devices) against a real benefit for that
+  hardware's users. Favourable.
+
+## Phase 9: Synthesis
+
+**For:**
+- It is a hardware quirk, an explicitly allowed stable category.
+- It has before/after evidence and review from all three uvcvideo
+  maintainers.
+- It applies cleanly here.
+- The C920 and C922 versions of this exact quirk shipped in 6.6.44 and
+  6.10.3.
+
+**Against:** The bug only shows with hardware timestamps enabled, and
+the failure is wrong timestamps, not a crash.
+
+**Stable rules checklist:**
+
+| Rule | Result |
 |---|---|
-| 2.1 | **Record:** `drivers/media/rc/lirc_dev.c` adds two lines in
-`lirc_ioctl()`. `drivers/media/rc/rc-loopback.c` removes five in
-`loop_set_rx_carrier_range()`. Two hunks, both within RC. |
-| 2.2 | **Record:** The ioctl previously forwarded any positive upper
-bound to the callback. It now returns `-EINVAL` when the saved lower
-bound exceeds it. Loopback previously rejected both reversed ranges and
-a zero minimum. With the patch, the core rejects reversed ranges, while
-loopback accepts an unset minimum and stores zero. |
-| 2.3 | **Record:** The ITE callback stores both bounds and calls
-`ite_set_carrier_params()`. In receive mode with a nonzero lower bound,
-that helper computes `high_freq - low_freq` using unsigned operands.
-Reversed bounds wrap before the allowance is calculated and clamped. The
-driver then passes that allowance to its hardware programming callback
-and returns success. |
-| 2.4 | **Record:** The ordering check is correctly placed before the
-driver call. Equal positive bounds still work. An omitted lower bound
-still reaches ITE’s explicit zero-minimum branch, which disables
-demodulation. The loopback zero-minimum change is the concrete
-compatibility consideration. |
+| 1. Obviously correct and tested | PASS (before/after logs in the
+commit; copies an existing entry) |
+| 2. Fixes a real bug | PASS (firmware SOF bug on real hardware) |
+| 3. Important issue | PASS (medium; the hardware-quirk exception
+applies) |
+| 4. Small and contained | PASS (+9 lines of table data) |
+| 5. No new features or APIs | PASS |
+| 6. Applies to this tree | PASS (clean, offset -2) |
 
-The relevant local implementations are the [LIRC range
-cases](/home/sasha/linux-cve/drivers/media/rc/lirc_dev.c:490), [loopback
-setter and filter](/home/sasha/linux-cve/drivers/media/rc/rc-
-loopback.c:73), [ITE setter](/home/sasha/linux-cve/drivers/media/rc/ite-
-cir.c:285), and [ITE register writer](/home/sasha/linux-
-cve/drivers/media/rc/ite-cir.c:517).
+**Exception category:** hardware quirk for an existing driver.
 
-### Phase 3 — Git history
+## Verification
 
-- **3.1 Record:** Blame traces the ITE subtraction to `620a32bba4a2`,
-  the original driver, first released in v2.6.39. That release’s LIRC
-  handler already forwarded the bounds without comparing them. In v4.16,
-  `42e0442f8a23` moved the handler and `4957133fe32f` reworked its
-  locking. The loopback rejection traces to `801c73c04ad5`, first
-  released in v2.6.38.
-- **3.2 Record:** There is no `Fixes` target to follow. Inspection of
-  the original driver, historical ioctl, and release ancestry
-  independently establishes when the faulty path existed.
-- **3.3 Record:** Recent local changes to the touched files include
-  `b0ce89f6f6ed` for a LIRC-disabled build failure and `dccc0c3ddf8f`
-  for unregister synchronization. Neither supplies a carrier-order
-  check. The candidate was submitted in a series, but its two hunks
-  stand alone.
-- **3.4 Record:** Sean Young is the listed RC-CORE / LIRC maintainer.
-  His local subsystem history includes a related input-validation fix,
-  `926abc5ff330`, for the `ir_toy` transmit carrier. Hans Verkuil is
-  listed as a media subsystem maintainer. [RC
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:22836) · [Media
-  maintainer roles](/home/sasha/linux-cve/Documentation/driver-
-  api/media/maintainer-entry-profile.rst:384)
-- **3.5 Record:** The candidate uses an existing per-open field,
-  callback, and error code. Comparison with its upstream parent found
-  differences in LIRC unregister and ITE probe, outside the changed
-  path. Applying and compiling the candidate alone confirmed that it
-  needs no companion patch here.
-
-### Phase 4 — Mailing-list research
-
-- **4.1 Record:** `b4 dig`, `-a`, and `-w` returned archive errors. The
-  archive mirror yielded three submissions of this patch, v3 17/17, v4
-  17/19, and v5 18/20. All three have the same Git patch ID as the
-  commit. The v5 patch had zero direct replies. On September 22, Hans
-  Verkuil explicitly acknowledged the series. [v3
-  submission](https://lists.openwall.net/linux-kernel/2026/09/04/1685) ·
-  [v4 submission](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/0174
-  4.html) · [v5 submission](https://lkml.iu.edu/hypermail/linux/kernel/2
-  609.1/18243.html) · [Hans’s acknowledgement](https://lore-
-  kernel.gnuweeb.org/linux-
-  media/1885a637-54c9-4478-8ff1-6d01caaf603a@kernel.org/)
-- **4.2 Record:** The v5 message was addressed to `linux-media`, Sean
-  Young, and Mauro Carvalho Chehab, with Rik van Riel and `linux-kernel`
-  copied. The headers establish receipt, and Hans’s separate reply
-  establishes his acknowledgement. [Original v5 message](https://lore-
-  kernel.gnuweeb.org/linux-media/fbda0dc5a43e7430bdf5e7c1ce8648902876f97
-  6.1789460680.git.sean@mess.org/)
-- **4.3 Record:** There was no linked bug report. Searching the media
-  archive for the underflow and the ITE callback returned the three
-  patch revisions. No independent incident, affected-user count, or
-  hardware test was verified.
-- **4.4 Record:** The cover letter says patches 7–17 were new in v3,
-  which accounts for this patch first appearing as 17/17. It became
-  18/20 in v5 with the same diff. The other patches covered locking,
-  teardown, and separate driver fixes. [Series discussion](https://lore-
-  kernel.gnuweeb.org/linux-media/cover.1789460680.git.sean@mess.org/T/)
-- **4.5 Record:** The stable archive mirror returned no subject match.
-  Searching for the ITE callback returned older, unrelated timeout
-  discussions. I found no patch-specific stable nomination, objection,
-  or reason to exclude it in the records examined.
-
-### Phase 5 — Code semantics and reachability
-
-- **5.1 Record:** The only modified functions are `lirc_ioctl()` and
-  `loop_set_rx_carrier_range()`.
-- **5.2 Record:** LIRC registers `lirc_ioctl()` as `.unlocked_ioctl`,
-  and its compat handler forwards to the same operation. The only
-  invocation of `s_rx_carrier_range` found in the local tree is in this
-  ioctl. ITE installs its implementation during probe, and loopback
-  installs its implementation during initialization. [LIRC file
-  operations](/home/sasha/linux-cve/drivers/media/rc/lirc_dev.c:700) ·
-  [ITE registration](/home/sasha/linux-cve/drivers/media/rc/ite-
-  cir.c:1383) · [Loopback registration](/home/sasha/linux-
-  cve/drivers/media/rc/rc-loopback.c:236)
-- **5.3 Record:** `lirc_ioctl()` reads a `u32` from userspace, takes the
-  device mutex, checks registration, and dispatches. The ITE callback
-  takes its existing spinlock and calls the carrier-programming helper.
-  The loopback callback logs and stores the bounds used by
-  `loop_tx_ir()` to filter carriers. [Ioctl entry](/home/sasha/linux-
-  cve/drivers/media/rc/lirc_dev.c:362) · [Loopback
-  filter](/home/sasha/linux-cve/drivers/media/rc/rc-loopback.c:95)
-- **5.4 Record:** A process with access to the registered `/dev/lircN`
-  node can reach this path through `ioctl()` in process context. The
-  handle starts zero-initialized. The documented range operation saves
-  the lower bound on that handle and uses the carrier ioctl for the
-  upper bound. These cases contain no capability check. [VFS
-  dispatch](/home/sasha/linux-cve/fs/ioctl.c:583) · [LIRC
-  open](/home/sasha/linux-cve/drivers/media/rc/lirc_dev.c:127) · [Range
-  API](/home/sasha/linux-cve/Documentation/userspace-api/media/rc/lirc-
-  set-rec-carrier-range.rst:40)
-- **5.5 Record:** ITE and loopback are the two local implementations of
-  the receive-range callback. Loopback already detected reversed bounds.
-  A nearby precedent for checking a hardware parameter in the core is
-  the send-duty-cycle ioctl. [Duty-cycle validation](/home/sasha/linux-
-  cve/drivers/media/rc/lirc_dev.c:480)
-
-### Phase 6 — Applicability to this checkout
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The Makefile independently reports 7.3.6. Both the
-  unchecked dispatch and the original ITE subtraction are present.
-  [Kernel version](/home/sasha/linux-cve/Makefile:2)
-- **6.2 Record:** `git apply --check --verbose` accepted both hunks. I
-  then applied the exact diff to temporary copies of the files from
-  `HEAD` and compiled both patched translation units against the
-  checkout. No adjustment was needed.
-- **6.3 Record:** Local path-limited history and direct source
-  inspection found no equivalent common check. Loopback’s existing
-  driver-specific rejection leaves ITE exposed to the arithmetic error.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **PERIPHERAL** for the verified hardware impact. The
-  shared code is the media remote-control subsystem’s LIRC interface.
-  ITE consumer infrared receivers are the affected hardware, and `rc-
-  loopback` is the software implementation affected by the second hunk.
-  [RC configuration](/home/sasha/linux-cve/drivers/media/rc/Kconfig:252)
-- **7.2 Record:** RC is active in this checkout. The latest 20 path-
-  limited commits include November fixes for carrier validation,
-  locking, teardown, and error handling. Blame nevertheless dates this
-  particular subtraction to the original ITE driver.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The hardware impact concerns kernels built with RC
-  core, LIRC, and `CONFIG_IR_ITE_CIR`, on a system with the
-  corresponding receiver. `CONFIG_RC_LOOPBACK` exposes the software-
-  driver behavior. The checkout’s existing `.config` disables RC core,
-  so I enabled the relevant definitions for the isolated object builds.
-  [RC build wiring](/home/sasha/linux-cve/drivers/media/rc/Makefile:6)
-- **8.2 Record:** The trigger is a reversed range on the same open
-  handle. It is deterministic and requires device access. An
-  unprivileged process can reach the handler if local permissions allow
-  that access. Deployment permissions and trigger frequency are
-  unverified.
-- **8.3 Record:** **MEDIUM severity.** The ioctl reports success for an
-  impossible interval, and the ITE receive path calculates a hardware
-  tolerance from a wrapped difference. The subsequent clamp limits the
-  programmed allowance. I found no evidence establishing a panic, memory
-  corruption, or privilege escalation.
-- **8.4 Record:** **Moderate benefit, low risk.** The guard prevents
-  incorrect receiver programming before any state change. The main
-  compatibility cost is specific and tested: setting only an upper bound
-  on a fresh loopback handle now succeeds and stores a zero minimum,
-  where it previously returned `-EINVAL`.
-
-### Phase 9 — Stable decision
-
-- **9.1 Record:** The evidence for backporting is the verified ioctl-to-
-  hardware path, the age of the bug, clean applicability, successful
-  compilation and boundary tests, and the maintainer acknowledgement.
-  The counterweights are the limited hardware population and the change
-  to loopback’s fresh-handle behavior. Physical receiver behavior and
-  field incidence remain unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:8)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Both patched objects compiled.
-Tests of the extracted patched branches and loopback setter passed,
-including rejection without changing stored bounds. |
-| Fixes a real user-facing bug | PASS | The local ioctl accepts reversed
-bounds and the ITE callback returns success after consuming them. |
-| Important issue | PASS | Silently programming receiver tolerance from
-wrapped arithmetic is a concrete device malfunction of moderate
-severity. |
-| Small and contained | PASS | Two inserted lines and five deleted lines
-across two RC files. |
-| No new feature or API | PASS | The patch validates existing ioctls and
-uses their existing error convention. |
-| Applies to the local tree | PASS | Both hunks applied verbatim to
-v7.3.6. |
-
-- **9.3 Record:** No exception category is needed. This is a direct
-  correctness fix.
-- **9.4 Record:** Take the upstream patch as written for this checkout.
-  The verified receiver-programming error justifies the small, tested
-  change.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, `HEAD`, Makefile, and exact-subject
-path-limited history. Located `e252955466d7` on `origin/master` and read
-its full message and trailers. The project-specific memory directory had
-no memory index. |
-| 2 | Compared the supplied blob IDs, `git show --stat --patch`, and
-both local functions. Read the signedness, subtraction, clamp, hardware
-register write, loopback filter, and zero-minimum ITE branch. |
-| 3 | Ran line-limited blame on all three relevant files, inspected the
-introducing commits and historical sources, and checked adjacent release
-tags with `git merge-base --is-ancestor`. Examined recent file history,
-author history, function-name history, maintainer entries, and the diff
-against the upstream parent. |
-| 4 | Ran `b4 dig -c`, retried the lookup, and ran `-a` and `-w`. Direct
-lore access returned archive errors, including HTTP 403. Retrieved the
-original mail from a mirror, read the v5 thread and acknowledgement, and
-computed patch ID `182de87de6f90df1948d3f6a9abf7a66e59caa09` for each of
-v3, v4, and v5. Searched the media and stable archives by subject and
-callback. |
-| 5 | Semcode was unavailable. Used source searches to trace native and
-compat dispatch, file-handle initialization, device registration, both
-callback assignments, callback invocation, and the two consumers.
-Checked the UAPI documentation and nearby validation. |
-| 6 | Confirmed the relevant working files matched `HEAD`, ran the
-clean-apply check, and applied the patch to temporary copies. Built
-`lirc_dev.o` and `rc-loopback.o` and verified that the objects contain
-the affected function symbols. |
-| 7 | Read RC Kconfig, Makefile, maintainer records, and the 20 most
-recent local RC commits to establish scope and activity. |
-| 8 | Compiled and ran isolated assertions against the patched ioctl
-cases and actual loopback setter. Ordered, equal, reversed, unset-
-minimum, zero-bound, and missing-callback cases all passed. Checked
-stored state after rejection. No live ITE receiver or end-to-end
-hardware test was verified. |
-| 9 | Checked mainline ancestry, the local stable rules, diff size, API
-scope, build results, and behavioral results against all six criteria.
-The decision relies on the verified configuration error and fix. |
+- [Phase 1] Parsed tags: 3 Reviewed-by (all uvc maintainers), Link: to
+  the submission; no Reported-by or Fixes:.
+- [Phase 2] Diff: +9 lines in `uvc_ids[]`, identical in shape to the
+  C922 entry.
+- [Phase 3] `git log -S UVC_QUIRK_INVALID_DEVICE_SOF`: flag introduced
+  by 9183c6f1a21e0, C920 added by 85fbe91a7c921, both in v6.11-rc1 and
+  in this tree.
+- [Phase 3] `git log --author`: Yunke Cao has earlier uvcvideo commits
+  here.
+- [Phase 4] `lei q -t` on the message-id: 6 messages, v1 only, R-b from
+  Ricardo, Hans and Laurent; no NAK. Laurent's sorting fix is reflected
+  in the committed hunk.
+- [Phase 4] Stable-list search: only unrelated old release mails.
+- [Phase 4] ~/stable-queue `releases/`: both the C920 and C922 dev_sof
+  quirks shipped in 6.6.44 and 6.10.3.
+- [Phase 5] uvc_video.c:645 uses the quirk to replace `dev_sof` with
+  `host_sof`; uvc_video.c:829 gates the timestamps on
+  `uvc_hw_timestamps_param`.
+- [Phase 6] `git describe`: v7.3.6. `grep 085b`: no existing entry. `git
+  apply --check`: succeeds at offset -2.
+- UNVERIFIED: the upstream commit SHA, because the commit is not in the
+  local master. This does not affect the verdict.
 
 **YES**
 
- drivers/media/rc/lirc_dev.c    | 2 ++
- drivers/media/rc/rc-loopback.c | 5 -----
- 2 files changed, 2 insertions(+), 5 deletions(-)
+ drivers/media/usb/uvc/uvc_driver.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/media/rc/lirc_dev.c b/drivers/media/rc/lirc_dev.c
-index 9a97383dd9b57..f7b8f1f66d9bc 100644
---- a/drivers/media/rc/lirc_dev.c
-+++ b/drivers/media/rc/lirc_dev.c
-@@ -492,6 +492,8 @@ static long lirc_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- 			ret = -ENOTTY;
- 		else if (val <= 0)
- 			ret = -EINVAL;
-+		else if (fh->carrier_low && fh->carrier_low > val)
-+			ret = -EINVAL;
- 		else
- 			ret = dev->s_rx_carrier_range(dev, fh->carrier_low,
- 						      val);
-diff --git a/drivers/media/rc/rc-loopback.c b/drivers/media/rc/rc-loopback.c
-index 53d0540717b36..9d56e77c9351f 100644
---- a/drivers/media/rc/rc-loopback.c
-+++ b/drivers/media/rc/rc-loopback.c
-@@ -74,11 +74,6 @@ static int loop_set_rx_carrier_range(struct rc_dev *dev, u32 min, u32 max)
- {
- 	struct loopback_dev *lodev = dev->priv;
- 
--	if (min < 1 || min > max) {
--		dev_dbg(&dev->dev, "invalid rx carrier range %u to %u\n", min, max);
--		return -EINVAL;
--	}
--
- 	dev_dbg(&dev->dev, "setting rx carrier range %u to %u\n", min, max);
- 	lodev->rxcarriermin = min;
- 	lodev->rxcarriermax = max;
+diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
+index 73b97ec578ec3..15821337ba641 100644
+--- a/drivers/media/usb/uvc/uvc_driver.c
++++ b/drivers/media/usb/uvc/uvc_driver.c
+@@ -2697,6 +2697,15 @@ static const struct usb_device_id uvc_ids[] = {
+ 	  .bInterfaceProtocol	= 0,
+ 	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_RESTORE_CTRLS_ON_INIT
+ 					       | UVC_QUIRK_INVALID_DEVICE_SOF) },
++	/* Logitech HD Pro Webcam C925e */
++	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
++				| USB_DEVICE_ID_MATCH_INT_INFO,
++	  .idVendor		= 0x046d,
++	  .idProduct		= 0x085b,
++	  .bInterfaceClass	= USB_CLASS_VIDEO,
++	  .bInterfaceSubClass	= 1,
++	  .bInterfaceProtocol	= 0,
++	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_INVALID_DEVICE_SOF) },
+ 	/* Logitech HD Pro Webcam C922 */
+ 	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+ 				| USB_DEVICE_ID_MATCH_INT_INFO,
 -- 
 2.53.0
 
