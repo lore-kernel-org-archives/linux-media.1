@@ -1,17 +1,17 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.67
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.63
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797833576;
-	b=Onph/c1jbYuEMz0Yz3XL3qVnG1eOe8vP6Zb7giYaM9v402AMVrGlAxHP+t05jwjp7KhQ
-	 pNIjYpATAE9MokgkF9a1A11h/OguAUbDIfmVbnh82enT6yFAxJEb7r4OUzRDimqrwLXgz
-	 DTjEiZvEwJgc1L1jOb6luxFpkYz7dvI7LzVeMmRjeL9LhMvjtEhLpnabsPKglT63VRjUC
-	 70p1aWHWJbGZit1ACEThgcdUISsF3JMXvtIu0pLPFcTJ2Rf56iN0BstuFxD9+ZbzMSoWK
-	 H1cHDcbqkmSQLIBy+OLsZZbVDtzseVXqUVteyZvJwninCHgPFRd6DM8RE2AqH8KOqGA==
+	t=1797834466;
+	b=0rZb9clv0xUPX82s8fEgvOewm6Hus602hIucS4cXmoFIinSMU/TOBIrwT7Vy83vilQFr
+	 9iDIAUdvUeE8Al0u198E8Cbf1c76ffnoQQuxvwe/uquggAG9uhEDb5QEy1qR27fKbzJF3
+	 ou72gC/6MAlaPYU1MIV8BHapulHsx9WZsvygmmZ16qYgeC3IZFNP6WoFkh2ZslLSmrUhq
+	 Q6Y4qbl4+A4oHyh3Nmg5v7h+XrD7CMHzsKWVUQEaV3NOhgdGHYZeib9q0zJda0J/FOK5K
+	 CQqYKSbvrxDoY8QW7x1Jfh2xBUDdocAPofJooeiPIEIrqXN/Bco4Bq0vRUBHm99036A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797833576;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797834466;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
 	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
@@ -24,70 +24,100 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=/oLWTn5sKgrv6yiLn149dbdv5314BOPscrgpi0iJEwU=;
-	b=smGo2lKAZqi+hASUfBTklYl/msWMbZrF3mQuV9N2+HyJRX+RPgo8ZfX5BjkWYT0YQH1B
-	 0DFJtati8npt7nrHaY/p1GdhPByfoPixCupms7oZEh9rrcxewBNRePBVesYJPkmi10hq8
-	 dX4p0iZTriU9SCH1xrQ4gYJ2E6dp5E3ObVtNAWyVMRnRhCZIukj0A7BP0Fj9v7gYJALsJ
-	 bGpnIJVolbo7YQXfMQBEIMzOpIWDVNWZPKj2VqaL6aT/n3oYFhI73K530+cYaeYOUbBym
-	 qKBADj1Zr9ePhKvO3raDcbOrFRQ9+Bx3MxVl5DsjX4CCUbv/yMoSm3RDaDIqLxAoBPQ==
+	bh=ACh2e+WdaYCgb3Y/tatquavjmXqtLHzwbz3/hhtEReE=;
+	b=jZ76cgEHj8mIkTVR1/rYOa5r/dAL3NLN8uyUNN6H3uY2QYkwxmX7rkWJ1xhOLBn1/XDk
+	 cEOzMWfzbzWMJSgJqEpfXu2LsznJSbOqSZ/V2YDHYMSui7ye2iTm5SyFmQKadGf+tItEO
+	 /pdVYuXy3fjZMfPATHQVX1oa5yakH2r/DZoci/8sCMl/bdMMPMozUgrrM2Ya7Dmjvz6a2
+	 eYqYS2tNIEIKZvYeVY0kwOnGz1smLEWL+z+8tkSHKNZrhGwggWfrC/V+9K5s0PGHRBhJi
+	 wUwv/j6RTgKZH8BKaBRvmBGlEdepqgSXlL2oEjDz7kK5gtItqvgCrm63RwIgQkimeYg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Kh7CPMna;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.67
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013067.outbound.protection.outlook.com [52.101.72.67])
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=skIxP5Nh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.63
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010063.outbound.protection.outlook.com [52.101.61.63])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CDFE606A333;
-	Mon, 21 Dec 2026 06:12:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CDFE606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6675B606A31A
+	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 06:27:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6675B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Kh7CPMna
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=skIxP5Nh
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Nno1aV01/Bj1PT7RhEtr0HgPW1XKkzpe4ohULo90PE0u8sm614kJ/MsWVUkezvgARhEy4H5U3gisyDQeqrFW+jLQq8n8fLfRDoh/IdtkmRa7aa89peyykrD82f4mfuzVZVQzc1nPKXVoEH+pgV0vZdUnXNOrDk+n964KaeBbPv2XCqceAHBugTiQDyaXBV+rEjkLjkLz2ALsSlhSoiaNY+RVY5y4rI41UyvjgmjTGBDZu1ros1ZAzUiVk+dsE/rcree6DU/VGSemeCzTWt3waJY3WV4Uf4ZOsPxzgKd6RiOGPiQEaDDXqRegrGsGBiSFXgHMHA9QfgJrlPjhWV6JtA==
+ b=upkC8EYtj4vzKNZSfCSAXgwmPBTYJvpbbeUz9c515awIPZCNzg296T7jjAuyIW+AH54kZUj9E2Qlbv3w2sTt0LOu4vndCVYkNrUfZcwWaOaod6Kw1GfFQZZ96xTSS8ApC/VitaimY611Cn//n9JWQ7q33EBMSGlZTKbURpVXnkDrlErX1IYl7oVgZ46l8HuV79UoB6E1sjMVWI3IvvN/8E+2iVYAkSGeX+A5R/70HlpniAeD6C0zjpWfOJ/6WD6CCbOXHJoRs5HDsTpd3xaKRwuU/fvAiE4prWC8/rEsX6IaLIFQPwMfA3bAl3DhVkfzXRbecZqYWVIaRrTWGIK2ZQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/oLWTn5sKgrv6yiLn149dbdv5314BOPscrgpi0iJEwU=;
- b=keEeyrOE/F4AR3BmbTlwbs7mV2Q+BLkJZ7ZKYKpn+dc9PYZb1IsIKB9LQz2MxTpjb3e0zVXMzPB9tX8h0FQN1rC2DGgs/MPZaCpa8w8SL0OGwj5V3UxLr5D9ugJSnuZM+T2pMB1Y3miZYUO+1xDsWa74L6oS8afjMRoshp06La37LUxO3im3pUGtgByXbsJgDWYkzVD1bBFqH7tcEdjNwO41GvN37nDjlahvIqS/o2LoyJaZCpQ8G2wK8/Jfj5YxDccB0Wm4yg3kUN6as+/XYoTNnITnRiVRT1erc7UNXeaeOxdI7n44VwrP4kH1UfW5RZM7BLmWTLUWA85Kzj/i/g==
+ bh=ACh2e+WdaYCgb3Y/tatquavjmXqtLHzwbz3/hhtEReE=;
+ b=DXAFH/iWWZdHaziP74tfPAChIRhU1khMVN4u8hh1jpOcXdXZWjy/H8SEW9iVg3P6M/wWCxxuEYVeu9mtgip+olLUWdsOLvrohYBpbXTqkWUHs+ZCZ0owhgVGqbZI9oMjqw3BqqmHS8vempZ/dzfd+hRndEAhrbo9nrhxAqq1N/YooDZ+PA0Fmq8gieF3Tedy222mq4J+UZVw7mtO6rew+5QqA/R4oFHe9qxUXefV29a21Nmld5SryuDQXx43XF5WOnYX9D+qT2afNpQNSYosqCNdCD22LRjxwCPGZImzPYE+EsBxe6BDSNLcIklbFlwEWNovPHtqXOhcy3Lhp+kZAg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/oLWTn5sKgrv6yiLn149dbdv5314BOPscrgpi0iJEwU=;
- b=Kh7CPMna5TlyodJqgFRzebY3Dzn7Ttnj7ItnPQxPhUb03x3ausnO/wF7+KrmJxwTOZcrYHC87Hn5Xapmi8VcDRohOCnRcB6o39L2Id5Bn0dTnKExddzVyifgW3EMC46NBzEOIQrf8tHSVVJb6iYv2+o6W0PbNDBsVjkBSWJTXC78x9feU8RKq3gzkFU5KeXfk12EHoofiRX6BKcb5ugMGHJIIYZRxazASKK/ATpgCW8r7qw9dylEipwh8SF0AeZbqfCHSpvwWZY4nT1cQZGdmfCfUm3JtwgD5iaNB8S71JwXBX1174d7xJNdzDj2GXwXV1af5+GmP46VVaVDtzCDzQ==
+ bh=ACh2e+WdaYCgb3Y/tatquavjmXqtLHzwbz3/hhtEReE=;
+ b=skIxP5NhSLzHfsbqR10t/PztkAq+G1Q9iL/AX6dpYZlxm891LkNmBPiygF8XXTalbSvo2iRsqXPWeBohx+dUfm1jfwvAL6EN//Mg9pK0Dbf6PmBgitVs9I/iXKjKSmJylX6FRUHGGpeurqLoEUHRFwEMe60uVAGO9UAre+J+Bp8=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from DB7PR04MB4698.eurprd04.prod.outlook.com (2603:10a6:10:1c::21)
- by GV1PR04MB9070.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
- 2026 06:12:51 +0000
-Received: from DB7PR04MB4698.eurprd04.prod.outlook.com
- ([fe80::c571:bdf2:afe7:c03c]) by DB7PR04MB4698.eurprd04.prod.outlook.com
- ([fe80::c571:bdf2:afe7:c03c%7]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 06:12:51 +0000
-Date: Mon, 21 Dec 2026 15:12:40 +0900
-From: "Ming Qian(OSS)" <ming.qian@oss.nxp.com>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Hans Verkuil <hverkuil@kernel.org>, Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
-	Frank Li <Frank.Li@nxp.com>, Zhou Peng <eagle.zhou@nxp.com>, linux-imx@nxp.com, 
-	imx@lists.linux.dev, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 6/6] media: amphion: Restore VPU setup after power loss
-Message-ID: <ayjBXqjo3svLeHAQ@lsvm11u0000189.swis.ap-northeast-2.aws.nxp.com>
-References: <20261218-amphion-pm-v1-0-280413ab07de@oss.nxp.com>
- <20261218-amphion-pm-v1-6-280413ab07de@oss.nxp.com>
- <ayU0T5yy7gcjdIb9@SMW015318>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayU0T5yy7gcjdIb9@SMW015318>
-X-ClientProxiedBy: SG2PR02CA0128.apcprd02.prod.outlook.com
- (2603:1096:4:188::20) To DB7PR04MB4698.eurprd04.prod.outlook.com
- (2603:10a6:10:1c::21)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by BN7PPFA8145BD40.namprd12.prod.outlook.com
+ (2603:10b6:40f:fc02::6de) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 06:27:41 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 06:27:41 +0000
+Message-ID: <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
+Date: Mon, 21 Dec 2026 17:27:28 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+To: Dave Hansen <dave.hansen@intel.com>, Borislav Petkov <bp@alien8.de>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+ Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
+ Andrew Morton <akpm@linux-foundation.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+ patches@lists.linux.dev
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+ <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SY5P282CA0177.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:249::17) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -97,298 +127,108 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: DB7PR04MB4698:EE_|GV1PR04MB9070:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 5df339f1-1cd2-49f7-882a-cdf3248fcdc1
-request-id: 7ebc5015-3282-4590-4afa-08df5f29713c
-X-MS-Office365-Filtering-Correlation-Id: 7ebc5015-3282-4590-4afa-08df5f29713c
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|BN7PPFA8145BD40:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5b490e67-124b-4a19-cf93-08df5f2b83d5
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|19092799006|376014|23010399003|366016|4143699003|11063799006|56012099006|260925021911599003|22082099003|18002099003|260925022911599003|260925021311599003|6133799003|10067099003|261022105027099003|261022075727099003|261009223027099003|261021123027099003|261021121427099003|261026140227099003|261028144727099003|261102123227099003;
+	BCL:0;ARA:13230040|7416014|23010399003|376014|366016|1800799024|18002099003|22082099003|10067099003|3023799007|261021121427099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261022075727099003|261102123227099003|11063799006|4143699003|56012099006;
 X-Microsoft-Antispam-Message-Info:
-	12vk7R49hPIhn3SW11yQYu1S/zF03Od3UfNdqkktehyoWlgWw64s1fYAakDHq4ydCgRIdVkWuxpG3KFIiYw0lKTLiZyTi7s9S4ahEfJ0V8QS41Q1lVZo4mMafyMRVelZKWfbVU4F7T9z3R2ekQcXqwg/7QCNLTWdmCP5pm1ZGxvBs40I4reOj7sLUVeCL+fvwVZnbU44wB+GC4cFuDd7QniFcAPO59KlXu+q0I8L047XTjrTp5A2sCrnlG7coJ7UUtbuPm+r5BmNs5edP3aBUcLW1wNENtFzz2L26yqOk0UwBN8xY3PhvibR5/9Zq3wxeg+TPXxjrZ0RuXdV/JtmPZei/UA6FFwR13c+vR3YupJw/oFwxMIKkbVguE8JASyG5WnvQdQxU8EDKsDq18YWL+5uNDiATzpse96xyj0OcPuQlSca44gbR7EYEh64QNXvXuzGFTSQiY6nqJxUmkahpdr9/2boUG70zPBRsqcrkLEf7+bvFaNoCd9fFnMPDf+goC53zn1/LPYanSclQC4vY6hvkU40rvNqUfqloe1pCtSKY7SSMbEujo+snRvRZmlB9jz1guS9c7c4Twkm/zugnmwLCSVfDLIk5A6a/sNTKUfxBMqxjiiQy3JpH7A/TQ6oMOEA7cAZzy5eZfCOT59HtlUdoSSLSzlneun3rujwiMg=
+	SUWFZNvqZVoDBe3WoCbOcmSmJhLUcHuUnmxYibYBRbKgJh5r7bALmJmo7D7C+8OqwK9YJUP49mesXBIs9Y1tUp9XfuQxQkutxpINECFJABTHvk2247WMMU8twnihumtX8l6rRmJRWaBkAv8BsaECu6cqHJL+OE1HSXHsvUxBDE4c3PpCqHL/aBb/pVdLbmoJjpiPzpYvtwMW+oE933dBEznVoaYm29fCJC94+AbFu1V73I0uzDsEV42yUtZEla6vTknm3sH7V4eIsB0XxvDQqwZMb0VMP+31rB38Fm9u7rn8x5ysxLsssx0HVdUZbpdt+eLumKUEmb4yK7PLDH8b/YJOoVMiyG0KSC2i+MITfSXNNjjDxzOGT3H83kdioSw0hAZUC1V5oPoREwswFLBqQKJRzK8LLTne6AN0naIDy3gJRxBaao89VqL0GtgBQTNHH9hSfaF04F7zVm5Xnga71iPDwDsuwlMfQIlZXWSV5WEiN4TfjGuGqUgUpW1eGMUHS1t0ryNkDpQD3mIRwqPyX8EdVie8IvuEoOZt8UoxwwL1VRib7mY7lMfV8xTYfIvwEWQY0WojCcw2Um/28214iMkMcldYrC1mgBw6UIuz8ScFeVEY+9V21lN+zx9JXnXIBAs786shbkT8CQac8Zsf6HH2cQV++ESHE634hgXf7Ac=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(376014)(23010399003)(366016)(4143699003)(11063799006)(56012099006)(260925021911599003)(22082099003)(18002099003)(260925022911599003)(260925021311599003)(6133799003)(10067099003)(261022105027099003)(261022075727099003)(261009223027099003)(261021123027099003)(261021121427099003)(261026140227099003)(261028144727099003)(261102123227099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(23010399003)(376014)(366016)(1800799024)(18002099003)(22082099003)(10067099003)(3023799007)(261021121427099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261022075727099003)(261102123227099003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?ERP1430gRoqC7xneuciMV75b7HtwOfmuCq8uWx0Nr00xmc6cZAuf0TUtphgA?=
- =?us-ascii?Q?mMPAyc9gAwNl7WyDlJqTctWsF4ZgYPiZ/ty7vGkwZI9/sV/HUJjy6LtEUBDQ?=
- =?us-ascii?Q?bAMxuoW2glc2/AbWm4HX/vC7h56Mpm4LenvzkbP+s7qnERHs1dltaN8HdyeQ?=
- =?us-ascii?Q?ySYn3T44wtsg2dmDgfjCO2ky0sM+jibuABdtWPYF3MvemEu8UnwR7cEqT34M?=
- =?us-ascii?Q?3+4+brvWlfbrWbNqsqCX9h56jzGOhD7X3xnLpnK2hEH8g9wyDAlIEw6EO4Li?=
- =?us-ascii?Q?5gi/pz3uDjmoB1yJXZxj2P1wMwQa3WCVnZ+wip1xuIDoS9Q8rQ5K9E+QRkmq?=
- =?us-ascii?Q?zGDCMuizQZQ4lj0kTi4drUYrXaJ5/G3AdOAhlaDpyPOpj+FpNqxYy8r/QY4S?=
- =?us-ascii?Q?LxcCMJOACwvkKHCASHORO2IG6J6y+HdCItdrnrKFmwMalRTDDpJ9rCqwy3eU?=
- =?us-ascii?Q?zQUWGlfgo5ye+/vd50iSxvcCS5T2T9e3nH3vqaEA8lpxnHZBLVHBl+FAs+7e?=
- =?us-ascii?Q?2tHisUcDMVPAA3DpNqYiXS94PCmajPU/JM7hN9iVB+w+P4AH3I9hhDRL+COm?=
- =?us-ascii?Q?yTZT9XKCPcBpl70DbKiEt1DdW8DoOX1jjLVxB9VEXQ6WQDImtqBHlky5fj+e?=
- =?us-ascii?Q?0dWW9PlfOu8ZKu1IAa3vnJIBPkdflPNIiWiCcgCiUP5aokCl6ylpIclNrfMk?=
- =?us-ascii?Q?VvqRopNbVmWbi7NPEKYETbMJ9BxXqs69xD+b++IM7fzMgSlNuiidMK0vk5vN?=
- =?us-ascii?Q?NUPOwu5STZZxLsGJq5ZOb+diANd9IeaFl8+swLCae0CbrLq4i+0lgf6IntVu?=
- =?us-ascii?Q?CrPlZ8pOqHQVHK15fZRBczF1gy0JV7e56hO/A/FOrXVnzPE2H4HR1IWQeWRj?=
- =?us-ascii?Q?1gQ2W1D5alW5zx0xDgL4IwQKFb+pEqGMWaA/iTh6EHqXnFGYJyVM0fGwhsad?=
- =?us-ascii?Q?eB/7e3bIlfXrOMNaQaf61XENzZbVZFVCXrkA42MsbZ2Y5o8JUGGLyaQIIjFP?=
- =?us-ascii?Q?j64MTwFbiscxYbOdwXEVJiu5CSG0CK+NTipH4qnbCbztDtz6M1J4nMJqet86?=
- =?us-ascii?Q?gHxg2z6vbO/w4X+xpuwI0xFySVLKn3JoElDuFFxT5oH60S8fDlq7r5nzonTs?=
- =?us-ascii?Q?KXnUkSoJllVJOhDVcFbE7oxyKI12TEc6LhPVIE3mH8uudlp6sWdZEVLDSDzA?=
- =?us-ascii?Q?vaxn+30yfceKY22xsVnx2sNEULlgatcNNCEd5eKSJHvlSdntKfV9F0QdtnFO?=
- =?us-ascii?Q?pjFbgZi4MvgN+jYe/Ku04Y1oWl1CLfq23OdBXWIHlQkCAAZ5zRPNZKrsAdlY?=
- =?us-ascii?Q?LXVPbFQcmBbBggjjMsRllxev3OdYTTd9lPs6NO9IV24lfSlvx3rk35ooKmjM?=
- =?us-ascii?Q?dnvJ1WOALwvmzt2zSo03osFkTHg39EyJCql2QeUYVhUouQpKYhsElWLzDPpP?=
- =?us-ascii?Q?+KGIFl+Ezai7513cf1KQPxqMo4Q6q995+YCZAdJtcXgJ7U9gCNGAQo62ZvQ3?=
- =?us-ascii?Q?F2MLLEEvCEPMMYFXdTxP1K0mf2cKlNDGkSRHFT6E+Ck6bRkp8h1BX/yiRHRL?=
- =?us-ascii?Q?rpU1O4m4B/aeqT7PtNysmLHPpKVSATcKsbTq1O4lpgiKPaak17RgOk2fPcfE?=
- =?us-ascii?Q?U6ePhFfj7BRg0ZyqJC4QfWvnxb97vKTou9uD7bucHuC+Hcdd3vZlePYrkeZz?=
- =?us-ascii?Q?QWlSTe4FZhg1YUeLLuh88q6A2i+QDFKdvAXWNO4laEI6ze5arTwxbcAW2z0h?=
- =?us-ascii?Q?Ay2VKPrNnXSfYcxYlgMsXwMAiMWbPYF9kJsvUtTeExkyi6gaZeqn?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7ebc5015-3282-4590-4afa-08df5f29713c
-X-MS-Exchange-CrossTenant-AuthSource: DB7PR04MB4698.eurprd04.prod.outlook.com
+	=?utf-8?B?dGFQZzRubmdRTE5yQkFZTUIzQUQ2eElUUWl3Ui9LMU80WHBhMWxKRWkrc3BG?=
+ =?utf-8?B?NjdwN3U0WUw0NldUd1djTnVaR25oUDlGL3NKeUxoVmY5elZyaUNpSVhmYnRz?=
+ =?utf-8?B?Rm5JSWFMdng1T05iVmRpMnB2K3RLVkZhc29JVS9OeS92L0pzRFZ2STZzdnhP?=
+ =?utf-8?B?enJkUFN2Y3g5aDN3Qmxta3lodkZRWEFqN2duMTQ5Z2wyMkljejg5b3RoaVBs?=
+ =?utf-8?B?cEJJQzMzNnp0MWFueUZOK0FYdHczQW9zNVRqU3lwc3p2UlFCdU4xSUhRUWhx?=
+ =?utf-8?B?V29VbGgrOXZpU3dxemg0WjdEMThDaldLRnN5QUVXanBtTzJZUGFuNmN6RXZ0?=
+ =?utf-8?B?NW9aN3Yzd25DQ2Jha0xyMFIzWEJIWXlBdytzTDlEWFFHZlYzakFtSHRVWEhy?=
+ =?utf-8?B?WXQ5cFdZL1prNVg1eThmaUdZdUx0cVZycm5qbjlicXNKZ3JqbjFwOHFpbU5W?=
+ =?utf-8?B?bllqcEFNWGpOTjRWWVVCM0RrN3NRQm9NYzRQRkRGVUJFL2ZwN1RLQjZPdzB6?=
+ =?utf-8?B?VHdoV1UxRnUxVm9XNysvVDBQMjROdEhnNXdEb1dBUWdCK1VCbHlrTTBlekZ5?=
+ =?utf-8?B?UG1jSUk4U3Z4WUVtNjkrQnEvMWs4VWF1b3NLQ1hJYkFGeDBuQlgvTkRlUkk2?=
+ =?utf-8?B?emxqcHkzbUpjemVtTnB5L25pdURVZFNxZEsxZlFLUk5oblMzUjZTVjNwMUZR?=
+ =?utf-8?B?YU5IWDJHN3JtWWkwWnRGNE52bUZkSzFodjgwVytLeGRPeGlBZkNBMEdsa25t?=
+ =?utf-8?B?eUtyNXM0RFpSQU9wanNKd0lzK3hCZjdrQzBWWUVXMVRYVzdFNTdSQTJoTmdt?=
+ =?utf-8?B?N0h4Z3FvNVlTYnNuWHY1d3UwK3RHU2RsL3g2cHJzWWNRNStmeEhGeFZHUWF2?=
+ =?utf-8?B?VzZQd1k5R3RiSjNxNE12UExZRUhQa3Y1M3pOVzRxR0lmRkpIUmVPMlMybzNj?=
+ =?utf-8?B?cG1pYW4vNDJoT1NXSnpSb3hqUzRvcEtYMTQrbXMzbjA4OTFaQm1xUFpDSGQ0?=
+ =?utf-8?B?blgyQ08yKzJyc05SN0x6NXY3S21sZGJmOE4yZjFzZEhFandZNUZsTnpVYWVY?=
+ =?utf-8?B?TGhGYXRISy9IOW9WYkNNU1B1b1VFQVd6eHhoNHlwbUlMc3NhdzlMUXo3NzRn?=
+ =?utf-8?B?TjVUeEJyQlZleHI5Q0taZkw0TkFNRjZ2bG9JUDh6L2tHeEh0b2JCemhNOFBl?=
+ =?utf-8?B?OW1ialhHVFNBM3RMNUFUcTVYYUV2TklHZmxCWFAxZXdiNzZwdXR5aWpkdmc2?=
+ =?utf-8?B?YmNnUE5lUEhrTE5SN09nbVoyamF3b21kQ2NOdTEzWFVPUUhQU0Z0VHFLSDFU?=
+ =?utf-8?B?dkxzSDJsUUxuL1BDa0VTOUtVOTdjb2ZQc2s4S25sVGhEcWtDNVRTMG1tb0ZV?=
+ =?utf-8?B?VVdneDJLUmxaS3ZZRUtxQjVWQStjajYwMkNOZjZqMmtjUVJkaEFubVJOOE1H?=
+ =?utf-8?B?Z2I3RWl0VXZuZ01XalFVTnU0QStFQlVKZUpWeWYwRm1DUFhDL0FYamwzeTVw?=
+ =?utf-8?B?ZmRWSzhQZDhjOUNwNExGRkt2L3hGN2pnd3VHL0svR0loNDVSc1lIT2FlaDd1?=
+ =?utf-8?B?aktGN0NQZWNIZEREYWFEYnd2bFMzbVk3M2xnR1ZnUzlPNDJqZ2VmTFdrTzFR?=
+ =?utf-8?B?Mk13dTVvYnF2alJzUUdzZWpWVXBkL3hNRW55NzRLMkV1SDF1c2xFWGVJdW5O?=
+ =?utf-8?B?MGxYN0hDUG02WUhIbjBMS0xlVzRqT0JEblVQN1VTOWs2eWl3WWQvVHVhdUhF?=
+ =?utf-8?B?QjloWE5kSVRhVFcvWlhsdHZTU1VmSXllVW9pdEx5MHNURmc1OWsyRmZNbzhX?=
+ =?utf-8?B?ZkdxS1RBc2ZYU0Z1NktySUdLZGNPVXlGMVY1bGM0eDBqMkJWVXlZQTRFV3dU?=
+ =?utf-8?B?SndMc0k2bG5OK0pFeEJTLzNiWlZpbUV0WWdjNU5XSmgwSjRNZHNEM3Q5cDJW?=
+ =?utf-8?B?WUJWdndMZTRIcFpWN3ZYY0JKdnhWVENXa0liRGJGbjhKeXI5RW5QdElxaGh4?=
+ =?utf-8?B?NW56b0I0ZVpBbEw1VmhzVG90VThMRlBFS0hmOGtKeFJOMC9kbkNubzl3Vm5J?=
+ =?utf-8?B?UkNEZGVlTWIxUnlaNnZYcFh4TmdGeXk5WFNZM3dOM1dSTWhTRjFkRXFEbG1S?=
+ =?utf-8?B?SW8zYTdRaHFFdjI0cWtpWVZLT2hZbk1VSGppSDBXUElCTlJhdmtJaklrZzlm?=
+ =?utf-8?B?NENmZmR4bWsyOE1pcmZGOUNGdGhWS2NrTmZ1TTQ5SFJPQ2tDRGl4bjhDQldh?=
+ =?utf-8?B?eTRyYzh2NEwxNm9XLzUyckllV0N1MDFGZEV2d0w5TmlySUxtVmdna0NZMGZs?=
+ =?utf-8?B?RG5PU1hNMk1YR2JKb1M1UHFRS3VSR25ZYllhMm1BOVBzQmlDeTRXQT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5b490e67-124b-4a19-cf93-08df5f2b83d5
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 06:12:51.0859
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 06:27:41.1082
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: xxay20ll8LNDwGOYPnf4x7YUNXhJ0rS+7HMFUUqZzDG+i6ZdwqydNN63T202SbyDKyCQmmxNrZzevprLApjNcDmz4SIFbluqSr+q8ZW965SrUhtcIB5zlKzQLf9kuiJ4
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR04MB9070
+X-MS-Exchange-CrossTenant-UserPrincipalName: IU5a+w8NIH2/TEPMs/2ErCMYeiRPQdVxC57kHzhbQ2LMgRtEpe+qKg8Glvkpwqx4pYhVqt5+lKcTpor5OTfBDw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN7PPFA8145BD40
 
-Hi Frank,
-
-On Fri, Dec 18, 2026 at 07:26:38AM -0600, Frank Li wrote:
-> On Fri, Dec 18, 2026 at 04:27:11PM +0900, Ming Qian wrote:
-> > The driver keeps its hardware setup references across runtime suspend.
-> > If the VPU loses power, it loses its hardware configuration, but the
-> > driver still treats it as initialized. The firmware can restart, but
-> > the decoder produces no frames until the hardware is set up again.
-> >
-> > Release the setup references on runtime suspend and reacquire them
-> > on resume. Serialize hardware setup so no core starts its firmware
-> > before shared setup is complete. Keep mailbox channels allocated for
-> > runtime-active cores across system sleep and restore their hardware
-> > setup before re-enabling runtime PM.
-> >
-> > Fixes: 9f599f351e86 ("media: amphion: add vpu core driver")
-> > Signed-off-by: Ming Qian <ming.qian@oss.nxp.com>
-> > ---
-> >  drivers/media/platform/amphion/vpu.h      |  1 +
-> >  drivers/media/platform/amphion/vpu_core.c | 67 ++++++++++++++++++++++---------
-> >  drivers/media/platform/amphion/vpu_drv.c  |  3 ++
-> >  3 files changed, 53 insertions(+), 18 deletions(-)
-> >
-> > diff --git a/drivers/media/platform/amphion/vpu.h b/drivers/media/platform/amphion/vpu.h
-> > index bfd171a3ded4..bf6415195609 100644
-> > --- a/drivers/media/platform/amphion/vpu.h
-> > +++ b/drivers/media/platform/amphion/vpu.h
-> > @@ -61,6 +61,7 @@ struct vpu_dev {
-> >  	struct platform_device *pdev;
-> >  	struct device *dev;
-> >  	struct mutex lock; /* protect vpu device */
-> > +	struct mutex setup_lock; /* Protect hardware setup and its references */
-> >  	const struct vpu_resources *res;
-> >  	struct list_head cores;
-> >
-> > diff --git a/drivers/media/platform/amphion/vpu_core.c b/drivers/media/platform/amphion/vpu_core.c
-> > index 0734d731480d..e0c3ae311694 100644
-> > --- a/drivers/media/platform/amphion/vpu_core.c
-> > +++ b/drivers/media/platform/amphion/vpu_core.c
-> > @@ -250,11 +250,15 @@ static bool vpu_core_is_exist(struct vpu_dev *vpu, struct vpu_core *core)
-> >
-> >  static void vpu_core_get_vpu(struct vpu_core *core)
-> >  {
-> > -	core->vpu->get_vpu(core->vpu);
-> > +	struct vpu_dev *vpu = core->vpu;
+On 18/12/26 01:51, Dave Hansen wrote:
+> On 12/16/26 18:42, Borislav Petkov wrote:
+>> On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
+>>> I meant the CoCo firmware stack. As you can see from the existing x86
+>>> callers that need zeroed memory, they do memset() after a
+>>> private-to-shared conversion because the conversion can modify the
+>>> contents.
+>> What CoCo firmware stack and what does that have to do with zeroed memory?
 > 
-> This type code cleanup use prepare patch or cleanup patch after add
-> setup_lock.
+> IIRC, there are SEV (or maybe it was SME) variants that don't hide
+> ciphertext. 
+
+The ciphertext hiding (an SNP extension) makes the hw return FFs when accessed with a wrong current ASID (==wrong key) instead of returning cipher text (what all other variants of SEV do).
+
+> They change the memory encryption key on conversions. Reads
+> after this see the old contents, but decrypted with the wrong key.
+
+Correct.
+
+> It's not quite right to say that the conversion modifies the contents,
+> though. It _looks_ that way, but there was no actual write to memory.
+
+Weeeell, in early boot an SEV guest preserves memory some time during conversion (copy somewhere, flip the Cbit, copy back).
+
+But at no point the PSP FW knows/does conversion or requires memory writes.
+
+> TDX also _must_ write to the memory as a part of the private=>shared
+> conversion process. You get machine checks without them because TDX
+> endeavors to hide ciphertext.
 > 
+> Aneesh, I also think it would be a valuable exercise to collect all of
+> the "encryption" users you are targeting here and explain what their
+> properties and constraints are. That seems like excellent cover letter
+> fodder.
 
-Agreed.
+I'd add that there are two distinct cases for zeroing 1) hiding secrets or 2) getting guaranteed zeroed memory. And 2) did not really work but everyone knows to not trust __GFP_ZERO so we have memset(0) right after conversions all over the place.
 
-> > +
-> > +	mutex_lock(&vpu->setup_lock);
-> > +	vpu->get_vpu(vpu);
-> >  	if (core->type == VPU_CORE_TYPE_ENC)
-> > -		core->vpu->get_enc(core->vpu);
-> > -	if (core->type == VPU_CORE_TYPE_DEC)
-> > -		core->vpu->get_dec(core->vpu);
-> > +		vpu->get_enc(vpu);
-> > +	else if (core->type == VPU_CORE_TYPE_DEC)
-> > +		vpu->get_dec(vpu);
-> > +	mutex_unlock(&vpu->setup_lock);
-> >  }
-> >
-> >  static int vpu_core_register(struct device *dev, struct vpu_core *core)
-> > @@ -288,7 +292,6 @@ static int vpu_core_register(struct device *dev, struct vpu_core *core)
-> >  	}
-> >
-> >  	list_add_tail(&core->list, &vpu->cores);
-> > -	vpu_core_get_vpu(core);
-> >
-> >  	return 0;
-> >  error:
-> > @@ -303,11 +306,27 @@ static int vpu_core_register(struct device *dev, struct vpu_core *core)
-> >
-> >  static void vpu_core_put_vpu(struct vpu_core *core)
-> >  {
-> > +	struct vpu_dev *vpu = core->vpu;
-> 
-> the same here.
-> 
 
-Agreed.
+-- 
+Alexey
 
-> > +
-> > +	mutex_lock(&vpu->setup_lock);
-> >  	if (core->type == VPU_CORE_TYPE_ENC)
-> > -		core->vpu->put_enc(core->vpu);
-> > -	if (core->type == VPU_CORE_TYPE_DEC)
-> > -		core->vpu->put_dec(core->vpu);
-> > -	core->vpu->put_vpu(core->vpu);
-> > +		vpu->put_enc(vpu);
-> > +	else if (core->type == VPU_CORE_TYPE_DEC)
-> > +		vpu->put_dec(vpu);
-> > +	vpu->put_vpu(vpu);
-> > +	mutex_unlock(&vpu->setup_lock);
-> > +}
-> > +
-> > +static void vpu_core_release_runtime_resources(struct vpu_core *core)
-> > +{
-> > +	vpu_mbox_free(core);
-> > +	vpu_core_put_vpu(core);
-> > +}
-> > +
-> > +static void vpu_core_release_active_resources(struct vpu_core *core)
-> > +{
-> > +	if (!pm_runtime_status_suspended(core->dev))
-> > +		vpu_core_release_runtime_resources(core);
-> >  }
-> >
-> >  static void vpu_core_cancel_work(struct vpu_core *core);
-> > @@ -322,7 +341,6 @@ static int vpu_core_unregister(struct device *dev, struct vpu_core *core)
-> >  		core->workqueue = NULL;
-> >  	}
-> >
-> > -	vpu_core_put_vpu(core);
-> >  	core->vpu = NULL;
-> >  	kfree(core->msg_buffer);
-> >  	core->msg_buffer = NULL;
-> > @@ -708,6 +726,7 @@ static int vpu_core_probe(struct platform_device *pdev)
-> >  	pm_runtime_put_sync(dev);
-> >  err_runtime_disable:
-> >  	pm_runtime_disable(dev);
-> > +	vpu_core_release_active_resources(core);
-> >
-> >  	return ret;
-> >  }
-> > @@ -721,6 +740,7 @@ static void vpu_core_remove(struct platform_device *pdev)
-> >
-> >  	vpu_core_remove_dbgfs_file(core);
-> >  	pm_runtime_disable(dev);
-> > +	vpu_core_release_active_resources(core);
-> >
-> >  	vpu_core_unregister(core->parent, core);
-> >  	memunmap(core->fw.virt);
-> > @@ -732,15 +752,21 @@ static void vpu_core_remove(struct platform_device *pdev)
-> >  static int __maybe_unused vpu_core_runtime_resume(struct device *dev)
-> >  {
-> >  	struct vpu_core *core = dev_get_drvdata(dev);
-> > +	int ret;
-> > +
-> > +	vpu_core_get_vpu(core);
-> > +	ret = vpu_mbox_request(core);
-> > +	if (ret)
-> > +		vpu_core_put_vpu(core);
-> >
-> > -	return vpu_mbox_request(core);
-> > +	return ret;
-> >  }
-> >
-> >  static int __maybe_unused vpu_core_runtime_suspend(struct device *dev)
-> >  {
-> >  	struct vpu_core *core = dev_get_drvdata(dev);
-> >
-> > -	vpu_mbox_free(core);
-> > +	vpu_core_release_runtime_resources(core);
-> >  	return 0;
-> >  }
-> >
-> > @@ -774,7 +800,11 @@ static void vpu_core_resume_work(struct vpu_core *core)
-> >  static int __maybe_unused vpu_core_resume(struct device *dev)
-> >  {
-> >  	struct vpu_core *core = dev_get_drvdata(dev);
-> > -	int ret = 0;
-> > +	int ret;
-> > +
-> > +	if (!pm_runtime_status_suspended(dev))
-> > +		vpu_core_get_vpu(core);
-> > +	pm_runtime_enable(dev);
-> 
-> why enable runtime pm at resume function?
-> 
-> Frank
-> 
-
-It balances the pm_runtime_disable() call in the system suspend
-callback. A core can lose its hardware configuration during system
-sleep and still appear active to runtime PM after wakeup. In that
-case, pm_runtime_resume_and_get() skips the runtime resume callback.
-That's why v1 drops the VPU setup references on suspend and
-reacquires them on resume, restoring the hardware configuration
-before re-enabling runtime PM.
-
-This is more complicated than it needs to be. In v2, I'll use
-pm_runtime_force_suspend() and pm_runtime_force_resume() so system
-sleep can reuse the runtime PM callbacks for VPU setup.
-
-Regards,
-Ming
-
-> >
-> >  	mutex_lock(&core->lock);
-> >  	ret = pm_runtime_resume_and_get(dev);
-> > @@ -782,7 +812,6 @@ static int __maybe_unused vpu_core_resume(struct device *dev)
-> >  		mutex_unlock(&core->lock);
-> >  		return ret;
-> >  	}
-> > -	vpu_core_get_vpu(core);
-> >
-> >  	if (core->request_count) {
-> >  		if (!vpu_iface_get_power_state(core))
-> > @@ -816,10 +845,12 @@ static int __maybe_unused vpu_core_suspend(struct device *dev)
-> >
-> >  	vpu_core_cancel_work(core);
-> >
-> > -	mutex_lock(&core->lock);
-> > -	vpu_core_put_vpu(core);
-> > -	mutex_unlock(&core->lock);
-> > -	return ret;
-> > +	/* Keep mailbox channels allocated for open sessions. */
-> > +	pm_runtime_disable(dev);
-> > +	if (!pm_runtime_status_suspended(dev))
-> > +		vpu_core_put_vpu(core);
-> > +
-> > +	return 0;
-> >  }
-> >
-> >  static const struct dev_pm_ops vpu_core_pm_ops = {
-> > diff --git a/drivers/media/platform/amphion/vpu_drv.c b/drivers/media/platform/amphion/vpu_drv.c
-> > index 9c6f32c5eae9..e63147da4876 100644
-> > --- a/drivers/media/platform/amphion/vpu_drv.c
-> > +++ b/drivers/media/platform/amphion/vpu_drv.c
-> > @@ -96,6 +96,9 @@ static int vpu_probe(struct platform_device *pdev)
-> >
-> >  	vpu->pdev = pdev;
-> >  	vpu->dev = dev;
-> > +	ret = devm_mutex_init(dev, &vpu->setup_lock);
-> > +	if (ret)
-> > +		return ret;
-> >  	mutex_init(&vpu->lock);
-> >  	INIT_LIST_HEAD(&vpu->cores);
-> >  	platform_set_drvdata(pdev, vpu);
-> >
-> > --
-> > 2.54.0
-> >
-> >
