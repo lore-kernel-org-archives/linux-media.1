@@ -1,99 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797847595;
-	b=sQCiBa8frpnTp5aCIyhE0GRypDIJtm20c+s9OYjlc1ExVwGGnj2wZmWJowjv0pVe8Wx9
-	 x8JHokB9QiEKrXElCZoktxLmuLkGy34Qy75MAnUW6LmXigzSA2ai97C9zsDX1k0xGvHnF
-	 DaMHDGayqUoJPnFAm36CsKORTRmKVRIpke3bCRiBw7kaGdSCrpL86v6Eaw5pQl4UxVyzl
-	 M4Yp+xuRZxYDZMypxKbJN6IVnFSFEx+YY0Gn+kjJkWLXMxwO5B6Ka4pQqrfXUPp+cU2Lu
-	 qYRpuGZhslq2psch2aH39Yveu/dKL8j5k1EmdJynj/DWVMI0/Ll7s+2DszDi1zpcf6w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797847595;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=vUtYIpvH05I7Zqpi+yo18/R5Fq/HfwdCCq9iBLjwagg=;
-	b=VPb2bSLtyGZUf5aRMzDh4KBuZsdzHWkU+jnsPCSqQZ3sLiHJVs8vmOxRCKklewXhxXHC
-	 ZeWd5D38yitEITg8iTJLLDOdemGBZj1KbM/f5qwEVSPdMSzOZOoolrfuB0PerubklBZ7W
-	 wWwRnUHO93/hpqoAQDRGvPKXjdsY2ckDCNnXbkF/mJv1Zl/Urnb+c/VJfLVvLEmlTgZPO
-	 kXYMia5oFKYh+qVvHzwTcdXG1fMXEAFbjVCxcl48iSaDXCLbYRjR1zBPvAiZ4xnv8jRIM
-	 69Fhe1WQI4hcqcG3kMg4djV6ZXMcPci7XIrHgPlUHryY09DY9+Q7qLA3HZG63tdoHcg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t5PzAcIQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=94.136.29.106
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797847692;
+	b=S1CxWO6vogqttGzqZdQYuQYYwPUEOPqkl4dcWVyM5QUgiHI3fkv1aDmAXsS3Q0/bG9qf
+	 gUsKFIAUNcn3zEtNSs1zWjDxfG25JtCE5ffzPcBTRDzjALpaMQuWtOp7CzUYHfpA+u4zQ
+	 m7FtXFjJTlXjf8ZV1Mt2GYdjzguf/WlPLwdshMUddiK1d7vdYJW3DjXsmPFOI8qToCcnl
+	 T+QJqlgRV/cvei7+um7XJvsdOJgHBqBkgycpdxlAQiul0c3GEfZtLqEfT6WKp5gDDVr8I
+	 v2wARiJrHT/OLY8xadLY1z5m06Jw1sfuDt77XBe8p8qHpigypaFOQ0lKHEncLzWV1dw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797847692;
+	h=DMARC-Filter:Received:Date:From:Subject:To:Cc:References:In-Reply-To:
+	 MIME-Version:User-Agent:Message-Id:Content-Type:
+	 Content-Transfer-Encoding:X-Bm-Milter-Handled:
+	 X-Bm-Transport-Timestamp;
+	bh=mR/MSYfBF5UA2N6y2miDWIog9bAawfIvBoFM3sfG94k=;
+	b=KL4xIYeLUjpAI7zO4lnqitVJ/7IuYbc3NOYugTJrvv1i/VkPGsNx+p3vL3WUj/T7rYZC
+	 fCIfpHCXrQQvRxQelYy1puRwx9t1l51tZXBI2VBHO4Bwim0/0bO5+wwAFpNRC20iPfyTq
+	 Zbic6Ru3+9OmD46K0Nyf4yuEs3oD+VvR7gNI+C9Q9DjkFU8yXYnGQhF3XyhVWzzyveKG1
+	 Y+gigWDAWP38TejHk2mrBPaz6/jE/512Rs/JJ210QKNMMukoW//eod683xF7IcSEd57YH
+	 YRa8Qd+wkLyTnLOVbLCZCMwZqiJWYj70U5342AjT+IZbgHOrtntS6Xd28OSmKQrH4tw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=proxmox.com;
+	spf=pass smtp.mailfrom=proxmox.com;
+	arc=none smtp.remote-ip=94.136.29.106
+Received: from proxmox-new.maurer-it.com (proxmox-new.maurer-it.com [94.136.29.106])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A5FF606A335
-	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 10:06:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A5FF606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t5PzAcIQ
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b4efdc8c20so28452487b3.1
-        for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 02:06:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797847594; cv=none;
-        d=google.com; s=arc-20260327;
-        b=md85+njnNUdfr9zn/fGH1Yo8VDWER0nadgZy+MxvpS8TY+Lnqv0pem3WUwcldWFqEC
-         143kkKpG6me/GGWc7FRagODOeFVdpIop3yp+dlfU3e+IZKRXDyHHLiuAFbgWkn7aOWfR
-         I24zugjwxvjTPwwX7t8teKp3/elYpguk1PLTug9/nkYCljgFIIuDpVRlsOypEhrgK1if
-         Zgd1pYQdxo9CN0Bhst6Y7EjZHxQddeszIfqIzNqgr3y3ce9izXaytk9FRazkoenhR8fT
-         v31oKHoqyRlK+pGzHGsj1RWRRx3JFDAknVqZb06Jd/M2s8SQ94ReUmz8+i20+vtBn7n7
-         SKhg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=vUtYIpvH05I7Zqpi+yo18/R5Fq/HfwdCCq9iBLjwagg=;
-        fh=RnwolX8RGhfRvQtl+H1fxMP0e03BHn3/N2tXrEsS3XY=;
-        b=AMmcYs1wOSkvEwDiyuCeV2p5fe/ga+FAJmfgHHMzCqM/4QtI+aJ3k6ReYBQq/T9502
-         bVNC8e1NwEaXMgTWQ2aI7UtHdg8IS/aKKpDC6dC8jCgGqBAAg7yPC0oh6kGHnvrx4KTV
-         1hficvktqYHVVFM2ezz77+odrneFYLE7N6C/K/FVQJPwF1E2S/8WHTcg7k8l04TvGnd1
-         arH1FDAqhPOSgC8DjhPTZUx36FdxwcNE6yk+0900mPsgLT57/E/LCvKUFsm+toLyC+uZ
-         oMl+1LhuUjdDq7ONlkNJQJt4sRST3KsYF/N/VA1JzT9+uKZSO30c+ZlARuKdx8ztfzu8
-         vRVQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797847594; x=1798452394; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vUtYIpvH05I7Zqpi+yo18/R5Fq/HfwdCCq9iBLjwagg=;
-        b=t5PzAcIQ2WRt8Io4JD0ADFvPEw4pbO4zgwPjCWCu+C2+7Grp/4myjsUG37Q83QUnfc
-         4expgulikhQpmdne13KKurLMCHON6ap0sIufm1yVE/29y8RojrBgsvYm7nOGh7dLA8Cn
-         2igilaih70IxjBvvFwY0o4zJYz9QqQ51om3/xy2cESg3Sjm2TUOZ+sEBy9MGAnFc3sKZ
-         620YDwKQhejrlr1GBjDHEoedAyU2fqcspPv5IzZ76QA8rIuwjQV3o4ENR04dUMaAQSsH
-         gWdphQftUXrWDlK2CeeRamR4nO4216Y7nhGZXJtTd14600DrZHx0/3apcev1B2cgGDzK
-         mF7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797847594; x=1798452394;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=vUtYIpvH05I7Zqpi+yo18/R5Fq/HfwdCCq9iBLjwagg=;
-        b=jonGaJ2kaUjW0xUxx9rp2Kpr5tP4TGOGPyIwThqG+3LBoTZegSuhtx9il4N7IM3s42
-         oTE7rj8QU1DDD8qfPSg1jBXxTv9sa92o3fr4myyz4s89Hu5f2r2ulCfZMQHLk8F0pZVe
-         gqPfdlvzbwP0lOAaQqtrgeodRS9eYhlUq8nonbfl0bus6I8UYYgfdoM0N/TjfUkLKr/I
-         jI2/cYHWnJuwJP9yoQ41Qvqffku9yNnqd73KWU3M6YtTA6eDYR/TGYGjOgWR2RMxkoLP
-         Zf2j1ogPtoLwVw+g/LZr44DD0YdF+1MYtz0ZGA9HXB0KqoPMW7eO2/EM8oVN0uSKwJ5J
-         2SLw==
-X-Forwarded-Encrypted: i=1; AL+hErFAagH4TngO5lHHpqm0uasmwNSarYAaxM7LDjnkC9E39TO1kGMDr7jH1jU/9NQ8gwgONpqKEkD2CbA3Lw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE5eN1Te70L/BltqDojw89dBb0vEz6fHxpVbB01RAOe7RZVYBx2
-	u0w8rmVE1LuxC8xL1ZVzMjc/4koduV26WumcLMQ3WhG5jK3Q12NVK0S7Bq57uLt7/EZxp9u5Rz9
-	PmA0B4XTZZD0SmyJTIP123RHBFtXtfdQ=
-X-Gm-Gg: AZFdTZcUNZLMB4MLe9Kaac/7Nh/iE4M43RRnAot1tmLruGrQ5ieM+a3uoYna9kw6s1N
-	vTaEIdTUrfxF9cqeDM4bWvfwGE7hn+nhYlytrcmdpdNrlvJx62/mnSp42L9ety0EiCVAOnfBGzS
-	oVqVA+K7S7AY+gtS7gF61UDzP8ekatyk+LEIrGHLjVMdL+KlfU4icPpto/uDxl/J90TlRM4zwkT
-	Qh7vW6bSNTMWk6EH4Ewp3VQTicAKknLTCiwhYyUCtM2wxYAU32z7iHy7ydoNtUqRa4QLzuTSV99
-	v4OJYemqiOFlGYWCA22Ng+7yzu1I82L5kuNca1JYeVbelzVBLEFHdQdFr5rD6HBotjiXGqeM85p
-	V5tqbU3p5ygD5L4XC2z/atIMbsXNimnbgY4xdJCb0f41MwQIREd7pUtzsCSM=
-X-Received: by 2002:a05:690c:683:b0:8b4:cd7c:fac9 with SMTP id
- 00721157ae682-8b8e33e74ffmr24234777b3.54.1797847594337; Mon, 21 Dec 2026
- 02:06:34 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDC45606A69B;
+	Mon, 21 Dec 2026 10:08:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDC45606A69B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=proxmox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proxmox.com
+Received: from proxmox-new.maurer-it.com (localhost.localdomain [127.0.0.1])
+	by proxmox-new.maurer-it.com (Proxmox) with ESMTP id E1934451B1;
+	Mon, 21 Dec 2026 11:08:01 +0100 (CET)
+Date: Mon, 21 Dec 2026 11:07:57 +0100
+From: Fabian =?iso-8859-1?q?Gr=FCnbichler?= <f.gruenbichler@proxmox.com>
+Subject: Re: [PATCH] media: em28xx: fix null pointer dereference
+To: Diego Fernando Mancera Gomez <diegomancera.dev@gmail.com>, Hans Verkuil
+	<hverkuil+cisco@kernel.org>, "Jiangong.Han" <jiangong.han@windriver.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, stable@vger.kernel.org
+References: <20261217-em28xx-null-fix-v1-1-6de2534f26bc@proxmox.com>
+In-Reply-To: <20261217-em28xx-null-fix-v1-1-6de2534f26bc@proxmox.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -103,37 +52,72 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215153440.82301-1-shuailiu.dev@gmail.com> <343e8f3d-3cf4-40ed-865c-7d74bb12af76@web.de>
-In-Reply-To: <343e8f3d-3cf4-40ed-865c-7d74bb12af76@web.de>
-From: Shuai Liu <shuailiu.dev@gmail.com>
-Date: Mon, 21 Dec 2026 18:06:22 +0800
-X-Gm-Features: Aa3M54rEcgAHi_vdHbmtXpKNjdZzeWjsB-QM-4XJr91Gc8bGORgCLzty_cO2XHU
-Message-ID: <CAAB_XtExvqnVru1_WyCkVHJ2-f237PwG9GH1go4YLoyjZosjMQ@mail.gmail.com>
-Subject: Re: [PATCH] media: mc/v4l2-ctrls: serialize request unbind with
- handler teardown
-To: Markus Elfring <Markus.Elfring@web.de>, linux-media@vger.kernel.org, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: linux-kernel@vger.kernel.org, 
-	syzbot+df088ca5706662932a26@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: astroid/0.17.0 (https://github.com/astroidmail/astroid)
+Message-Id: <1797847590.hr4qdq0ypj.astroid@yuna.none>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Bm-Milter-Handled: 55990f41-d878-4baa-be0a-ee34c49e34d2
+X-Bm-Transport-Timestamp: 1797847680941
 
-On Tue, Dec 15, 2026 at 06:51:15PM +0100, Markus Elfring wrote:
-> Under which circumstances would you become interested to apply a macro call
-> like "scoped_guard(spinlock_irqsave, &req->lock)"?
-> https://elixir.bootlin.com/linux/v7.4-rc4/source/include/linux/cleanup.h#L325-L328
+On December 17, 2026 10:23 am, Fabian Gr=C3=BCnbichler wrote:
+> Since audio-only extension registration has been deferred, this list
+> only contains primary devices, so the original UAF fix is now causing
+> a null pointer dereference when removing/unbinding the device.
+>=20
+> Fixes: 826915b6b65e ("media: em28xx: fix use-after-free of dev_next->devl=
+ist on disconnect")
+> Fixes: 95f76f51937f ("media: em28xx: defer audio-only extension registrat=
+ion")
+>=20
+> Cc: stable@vger.kernel.org
+>=20
+> Signed-off-by: Fabian Gr=C3=BCnbichler <f.gruenbichler@proxmox.com>
 
-Hi Markus,
+seems like an alternative fix is queued for 7.5:
 
-Thanks for the suggestion. Since this is a bug fix targeting stable
-backports, and the rest of mc-request.c uses explicit
-spin_lock_irqsave()/spin_unlock_irqrestore() (with no early exits in
-this critical section), I'd prefer to keep it consistent with the
-surrounding code.
+https://lore.kernel.org/linux-media/20261105070110.122371-1-sikorski.grzego=
+rz@gmail.com/
+https://lore.kernel.org/linux-media/771d0a88-fc41-45b1-9792-2086f36c7618@le=
+emhuis.info/
+https://lore.kernel.org/all/20261219165855.4e4afaee@foz.lan/
 
-Also, with the holidays coming up, there is no rush at all -- whenever
-the maintainers have a moment to take a look at this patch, any feedback
-would be much appreciated. Happy holidays!
+sorry for the noise!
 
-Best regards,
-Shuai Liu
+> ---
+> Multiple reports with various downstream stable-based kernel versions:
+>=20
+> https://forum.proxmox.com/threads/crash-with-kernel-7-0-14-20-pve-and-pas=
+sed-through-em28xx-tuner-on-vm-start.186799/
+>=20
+>  drivers/media/usb/em28xx/em28xx-core.c | 2 --
+>  1 file changed, 2 deletions(-)
+>=20
+> diff --git a/drivers/media/usb/em28xx/em28xx-core.c b/drivers/media/usb/e=
+m28xx/em28xx-core.c
+> index 62a1c25a2de13e25fe25b8e8001244378d57190d..ecbadf50a1b883d31215e5ec5=
+50c145b1f4b9c5b 100644
+> --- a/drivers/media/usb/em28xx/em28xx-core.c
+> +++ b/drivers/media/usb/em28xx/em28xx-core.c
+> @@ -1262,8 +1262,6 @@ void em28xx_close_extension(struct em28xx *dev)
+>  			ops->fini(dev);
+>  		}
+>  	}
+> -	if (dev->dev_next)
+> -		list_del(&dev->dev_next->devlist);
+>  	list_del(&dev->devlist);
+>  	mutex_unlock(&em28xx_devlist_mutex);
+>  }
+>=20
+> ---
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> change-id: 20261217-em28xx-null-fix-dbc33c8efc42
+>=20
+> Best regards,
+> --=20
+> Fabian Gr=C3=BCnbichler <f.gruenbichler@proxmox.com>
+>=20
+>=20
+>=20
+>=20
+>=20
+
