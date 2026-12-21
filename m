@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874862;
-	b=YigV8lQuQZuFrSRiQW74D0sqvyjkEn+GjRAaO05VPvZMLVAACTU7qohLZFb/ZUXf9MOD
-	 +PeqHv/MQz/mMYqHuC+pT5U2JY+tGQ7xrSnwaASIcJ+2QL/rQoiRBO1LBL//DooB7G7Lb
-	 YmMJyu9PKOA5wURE7SpPjDQRN+Dh7l90b02iRmqXIdm6ienKVn5t4AwJv5163wbQFtXEE
-	 UCLifxO7QqwxUGRRKNfBPYWgfxINO+fCaf4n3XbvHJQsGIwQLVadU44tphwvjL71a6Z/A
-	 JMNTwB/wtqpMmG6vRBrDkPuPbCF0JP27epb5JDO9W//pLUClEuO0X9cshFCKIstxsOA==
+	t=1797874870;
+	b=ii0/AI3rhN+cKOJVIVSa/I8yiQkBeHq1HgdazQH7ZvSsSDHkY8sOrjTXr+60jK3iWOwo
+	 benJJo3Y8H4lghMKOWrvucLIweDkFL+QP/bGDyrmbonbn8zW7GlTbp+pwRyVK/NAC0hBt
+	 CJz+OQkBdCWIGUYaNpL4gvwS+1CP2JK4dEoqqSaZP1JPGTTUShIZHZVmiE0Y/VAx1+JGD
+	 3Ay++Ooe34GWhVxiDf2TKjMZX1LLJXMutJ3ry8qBgsC0C4Lh0r+3+BRzjTjYIiuVvW5sL
+	 tUZ68uLMIct5lnF0OBr/eL12HNtDJRkdwBB5XjqK/055nck/6LZYmK1FM1czoGLRpuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874862;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874870;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=dzvtLfx6vpDL3zmoGkjaP1sEes0V+8pVDwcA5qAwHEQ=;
-	b=e63eZtIVx0w2eko/5SQNCEmoqjHwHnBXGauRHR9MPWsI69T12tOROWqnHpV5oY9g9nSo
-	 VoaBc2MmYGuKQv2LkB0FLyiEpYczphMjM8d1Vp8D7/SOGnjsLBCu8Nu9C8e8DL2SmgwxC
-	 4U1UGruKKnGCuRcuXx4vmpLtrIu0cgWUvIB6Ia8I8Cm/nDZckJiqZhfpadxwJUlphV/U7
-	 ewaX/i3QfUZAuEq7UEodJuxwxxcGS0QxLpvWUp/gbY8fy+k3y9gewtA6in0KxCrhJGnF9
-	 TjICYU8dluoVKa4dODN/QM76pPhm3+0t/FtdfEWP/yyHp/iV8SoLGP63LFwZj/8egYA==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=skCoOJTdEEGRP9MjohNq/9AdPYvF4lRXUcQQn68TPZM=;
+	b=N9EoMY7rdkDuU9Il+4HWQAzzCtIMpDzxOqSiJtFpGMDHR3XL4PrdAlYFbV4Ucim8r1WD
+	 rMd0FLk2esP12bjHL4VNk2+7lZPM96YojFXGqSJju3/lNQLNdpxeLOk1DCxUVtYM1Dq+7
+	 J3JJgP/sVFJCpPE/K5V5VzXnA6UDVz+62y40bmSorbiR21nkXt5IB/1qUW2O0T+nJrAl0
+	 okMBRo77ZL7/prfW94M5BWrdmX3lIL8GnzhJfwPZWe+UN3dVUc5UkxKhEqkHPqJErvpNk
+	 jVtrg/SitHDUcXUcL3K/1ykPe2kwyJkeACiJ0Ibt3gYmsYCTUy6LGz+jlqAwa9nZ6sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hzi9VGQa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kE8yQF32;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E176157C09;
-	Mon, 21 Dec 2026 17:41:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE5046084E99;
+	Mon, 21 Dec 2026 17:41:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hzi9VGQa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 821101F000D9;
-	Mon, 21 Dec 2026 17:41:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kE8yQF32
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C75AF1F000DB;
+	Mon, 21 Dec 2026 17:41:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874862;
-	bh=dzvtLfx6vpDL3zmoGkjaP1sEes0V+8pVDwcA5qAwHEQ=;
+	s=k20260515; t=1797874870;
+	bh=skCoOJTdEEGRP9MjohNq/9AdPYvF4lRXUcQQn68TPZM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Hzi9VGQaN+vazplRCqB+/2K1XIn/PQ1dMkCj5fcYojikiaMtCy7jhFJsIRjQMBdCV
-	 8apJ5szNnm6ThPEhUCtXVEb6S7ADUeZ1Io908p6zfRxxBwK9mQHhpOg3mZRV+y2/BT
-	 WWtzCR1aGdo1QFiY7O3tsybllIJIHCgKV09sd0HEusSTtvU5gg7U4yYR5YywZ4CAc8
-	 wOrciOHF7KAGc45Adwen7x9cMM7YJj1i3x7P5Se8QI/SCk9TZ55uIV3tPXm3mJnPMv
-	 EElR1pBtow1BXA7PIOsRnsnJfnp8FWaxbFFY9ycFsaeGPVIpfIKmvKkUJ8N9JqjqeF
-	 5HJFfO6OhcDzQ==
+	b=kE8yQF325EKJMu3y0vt+zKtuSwIeAClribiu2n9gtPGT3if6m7db122xK7Gy1QARV
+	 3QB1VIRRXJ5DQL1VA6Evdlbz/MZwPfXksPpP7qShvIwdRoIM2g2gIcAKeSSFFQI59v
+	 BbxL6r1l78SFb6RHsyInE+9jJ1KpDdxYmqDcyvgxVRI9zvVSfPttJr2tfEHfrYPctA
+	 c88Pedl2B1ysAjRLaQHDL2QZrtHtGg+/FLGOXkuZFJPVtheE1LdzNEeKZck67uGuJM
+	 49wreE7TEW+AbiuPYMUCXQwrPTv5kZx9Lt/+qlTXLiGu+UHEocwp+lJ6jY/km5j2YD
+	 sD9MuThHGIZ6w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ben Hoff <hoff.benjamin.k@gmail.com>,
+Cc: David Wood <d01.devel@gmail.com>,
 	Hans Verkuil <hverkuil+cisco@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	mchehab@kernel.org,
 	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] media: hws: fix device info register field masks
-Date: Mon, 21 Dec 2026 12:03:39 -0500
-Message-ID: <20261221171316.1184659-904-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] media: em28xx: add StarTech.com SVID2USB23 with working audio capture
+Date: Mon, 21 Dec 2026 12:03:44 -0500
+Message-ID: <20261221171316.1184659-909-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,389 +67,342 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ben Hoff <hoff.benjamin.k@gmail.com>
+From: David Wood <d01.devel@gmail.com>
 
-[ Upstream commit b157413c569b86de5da16479c3917c97c3d14b5d ]
+[ Upstream commit afb527c549db7435685e0973d79a2cc2b86ee491 ]
 
-The baseline driver decodes the device version from bits 15:8 and the
-sub-version from bits 23:16 of HWS_REG_DEVICE_INFO. The current masks
-decode both fields one byte too low, reading the device version from a
-byte the baseline driver ignores and the sub-version from the device
-version field.
+The StarTech.com SVID2USB23 is an EM2860 + TVP5150AM1 + EMP202 capture
+dongle that ships with the generic eb1a:5051 USB ID, so it is picked up
+as the EM2860/TVP5150 reference design. Video works, but analog audio
+capture is silent: the ALSA device yields a flat noise floor of about
+-85 dBFS whether or not anything is connected.
 
-hws_configure_hardware_capabilities() uses the device version to
-classify the hardware generation. An incorrect version can classify
-newer hardware as legacy, select the legacy capture path, and skip
-HWS_REG_DMA_MAX_SIZE programming.
+Audio on this board is not on the em28xx vendor path. Chip config
+register 0x00 reads 0x50, so the board exposes a USB Audio Class
+interface, claimed by snd-usb-audio, that is fed by the EMP202 ADC.
+The ADC record source is selected by AC97_REC_SEL, which
+em28xx_audio_analog_set() only programs when EM28XX_AOUT_PCM_IN is set
+in the input's .aout. With .amux alone only the mixer volume registers
+are written, and the record source stays at its reset value (Mic, not
+wired on this board), so the ADC captures nothing.
 
-Correct both field masks and update the register layout documentation.
+Add a board entry for the SVID2USB23 with .aout selecting the PCM
+record path from Line In, and identify the board by its EEPROM hash,
+leaving the reference design entry untouched. Boards with this USB ID
+that do not match a hash keep the reference design as before, without
+any extra log output. card=114 also selects the entry by hand.
 
-Signed-off-by: Ben Hoff <hoff.benjamin.k@gmail.com>
+Verified on the SVID2USB23: the board is identified as card=114 and the
+driver programs AC97_REC_SEL to 0x0404 on its own at probe. Toggling
+that register alone with everything else held constant is what
+separates working (-22 dBFS, line level) from silent (-85 dBFS)
+capture. AC97_POWERDOWN reads 0x420d (ADC, analog and reference all
+ready) throughout, so this is not a power or GPIO problem.
+
+The V4L2 mute control still defaults to 1 and gates the bridge audio
+path, so clearing it remains necessary to hear anything; that is a
+separate issue.
+
+Signed-off-by: David Wood <d01.devel@gmail.com>
 Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The wrong `HWS_REG_DEVICE_INFO` masks are in this 7.3.6 tree, and the
-two-line correction should be backported. Every probe and resume of an
-AVMatrix HWS card reads the hardware generation from the wrong byte, so
-newer cards stay on the legacy path and never get `HWS_REG_DMA_MAX_SIZE`
-programmed.
+I'd backport this to v7.3.6, though it's a judgment call. It adds a new
+board entry rather than fixing a regression. In effect it is a hardware
+quirk: on one retail capture dongle, audio capture records nothing.
 
-## Phase 1: Commit message forensics
+## Phase 1: Commit message
 
-**Step 1.1**
-Record: [media: hws] [fix] [device-info register field masks are one
-byte too low]
+- **1.1 Subject:** `media: em28xx:`, verb "add". It adds a board entry
+  for the StarTech.com SVID2USB23 so that its analog audio capture
+  works.
+- **1.2 Tags:** Only the author's SoB (David Wood) and the media
+  maintainer's SoB (Hans Verkuil). No Fixes:, Reported-by:, Tested-by:,
+  Reviewed-by:, Link: or Cc: stable tags.
+- **1.3 Body:**
+  - The dongle (EM2860 + TVP5150AM1 + EMP202) uses the generic USB ID
+    eb1a:5051, so the driver binds it as the "EM2860/TVP5150 Reference
+    Design" (card=29).
+  - Video works. Audio capture is a flat noise floor around -85 dBFS
+    whether or not a cable is connected.
+  - The cause: `AC97_REC_SEL` is only written when `EM28XX_AOUT_PCM_IN`
+    is set in the input's `.aout`. That never happens for this board, so
+    the ADC stays on Mic, which isn't wired.
+  - The author tested on the hardware: toggling only that register
+    switches between -22 dBFS (working) and -85 dBFS (silent).
+  - The commit says the V4L2 mute control still defaults to on and must
+    be cleared by hand. It calls that a separate issue.
+- **1.4 Hidden fix?** Yes. It is worded as "add a board", but it is a
+  hardware workaround for a real symptom: no audio on a shipping
+  product.
 
-**Step 1.2**
-Record: Tags present are only `Signed-off-by: Ben Hoff
-<hoff.benjamin.k@gmail.com>` and `Signed-off-by: Hans Verkuil
-<hverkuil+cisco@kernel.org>`. No `Fixes:`, `Reported-by:`, `Tested-by:`,
-`Reviewed-by:`, `Acked-by:`, `Link:`, or `Cc: stable`. Absence of those
-tags is expected for this review and is not a reason to reject.
+## Phase 2: Diff
 
-**Step 1.3**
-Record: The in-tree driver reads the device version from bits 7:0 and
-the sub-version from bits 15:8. The baseline driver uses bits 15:8 and
-23:16. `hws_configure_hardware_capabilities()` classifies the generation
-from the version. A low version forces the legacy capture path and skips
-`HWS_REG_DMA_MAX_SIZE`. No stack trace, reproducer, or affected-version
-range is in the message. Root cause, as stated by the author: both
-fields are shifted down by one byte, so the version is taken from a byte
-the baseline driver ignores and the sub-version is taken from the real
-version field.
-
-**Step 1.4**
-Record: This is an explicit bug fix, not a cleanup disguised as one. The
-comment edit only documents the corrected layout.
-
-## Phase 2: Diff analysis
-
-**Step 2.1**
-Record: `drivers/media/pci/hws/hws_pci.c` changes two macros.
-`drivers/media/pci/hws/hws_reg.h` updates the layout comment (about 6
-insertions, 5 deletions). No functions are edited. Scope: single-driver,
-surgical.
-
-**Step 2.2**
-Record: Before, `DEVINFO_VER` is `GENMASK(7, 0)` and `DEVINFO_SUBVER` is
-`GENMASK(15, 8)`. After, they are `GENMASK(15, 8)` and `GENMASK(23,
-16)`. `DEVINFO_YV12`, `DEVINFO_HWKEY`, and `DEVINFO_PORTID` are
-unchanged. The new sub-version mask (bits 23:16) sits next to the
-existing HW-key mask (bits 27:24) and does not overlap it. This runs on
-the probe and resume path inside `read_chip_id()`, which feeds
-`hws_configure_hardware_capabilities()`.
-
-**Step 2.3**
-Record: Logic/correctness bug. `read_chip_id()` does
-`FIELD_GET(DEVINFO_VER, reg)` into `device_ver`. The capability function
-then does:
-
-```124:137:drivers/media/pci/hws/hws_pci.c
-        if (hdev->device_ver > 121) {
-                if (id == 0x8501 && hdev->device_ver == 122) {
-                        hdev->hw_ver = 0;
-                } else {
-                        hdev->hw_ver = 1;
-                        u32 dma_max = (u32)(MAX_VIDEO_SCALER_SIZE / 16);
-
-                        writel(dma_max, hdev->bar0_base +
-HWS_REG_DMA_MAX_SIZE);
-                        /* readback to flush posted MMIO write */
-                        (void)readl(hdev->bar0_base +
-HWS_REG_DMA_MAX_SIZE);
-                }
-        } else {
-                hdev->hw_ver = 0;
-        }
-```
-
-`check_video_format()` uses `hw_ver > 0` to call `handle_hwv2_path()`;
-otherwise it calls `handle_legacy_path()`, which is an empty stub.
-`sub_ver` is only printed. The version mask is what changes device
-behavior.
-
-**Step 2.4**
-Record: The change is obviously the one-byte shift the message
-describes, and it matches the masks already used for the adjacent HW-key
-and YV12 fields. Regression risk is low: only those two extractions
-change. If the baseline layout were wrong, generation detection would
-flip the other way; the driver author and the media maintainer both
-treated the baseline layout as the source of truth.
+- **2.1 Scope:** 3 files, about 43 lines added, none removed. `em28xx-
+  cards.c` gets a board table entry, an EEPROM hash entry and a new
+  switch case in `em28xx_card_setup()`. `em28xx.h` gets one define, and
+  the cardlist .rst gets 4 lines. Single driver.
+- **2.2 What changes:**
+  - New `em28xx_boards[114]` entry: the same as the reference design
+    plus `.aout = EM28XX_AOUT_PCM_IN | EM28XX_AOUT_PCM_LINE`.
+  - New hash entry `{0x11b79572, …SVID2USB23}`.
+  - New `case EM2860_BOARD_TVP5150_REFERENCE_DESIGN:`. It walks
+    `em28xx_eeprom_hash[]`, switches the model on a match, then calls
+    `em28xx_set_model()`. Before, this model just took `default:
+    em28xx_set_model(dev)`.
+- **2.3 Category:** Hardware quirk, board identification by EEPROM hash.
+  This is the mechanism the driver already uses for boards that share a
+  generic USB ID.
+- **2.4 Quality:**
+  - Boards with eb1a:5051 that don't match the hash behave exactly as
+    before: the loop finds nothing and `em28xx_set_model()` runs as it
+    used to.
+  - The `dev->tuner_type` the loop sets is overwritten later from
+    `em28xx_boards[dev->model].tuner_type`, so it has no side effect.
+  - The define sits oddly in the header, after `EM28XX_BOARD_VALIDATED`,
+    but that is cosmetic.
+  - Regression risk is very low.
 
 ## Phase 3: Git history
 
-**Step 3.1**
-Record: `git blame` attributes both masks and the old comment to
-`ba07fd2f5742e` ("media: pci: add AVMatrix HWS capture driver", Ben
-Hoff, committed 2026-05-12). That commit is an ancestor of `v7.3` and of
-`HEAD`. `git log -S DEVINFO_VER -- drivers/media/pci/hws/hws_pci.c`
-shows no later edit of the macros.
-
-**Step 3.2**
-Record: No `Fixes:` tag. The introducing commit is `ba07fd2f5742e`, and
-it is in this tree. The driver message says it was derived from a GPL
-out-of-tree driver. The old comment's "bits 23:24" range is already an
-invalid bit range, which matches a bad layout transcription.
-
-**Step 3.3**
-Record: History of `drivers/media/pci/hws/` from `HEAD`:
-`079615bb524a3`, `9be75b4b0b37f`, `ce6b17de65f81` (all 2026-11-10, in
-`HEAD` but not in `v7.3`), `23b8b4cbd8861`, `ba07fd2f5742e`. None of
-them change these masks. Standalone patch, not "patch X/Y".
-
-**Step 3.4**
-Record: Ben Hoff is listed in `MAINTAINERS` as the maintainer of
-`drivers/media/pci/hws/`. His other commits here are the driver import,
-a prototype cleanup, and colorimetry reporting. Hans Verkuil, who
-applied the patch, is the media maintainer.
-
-**Step 3.5**
-Record: No prerequisite commit. The macros and the comment block in this
-tree match the patch context. It can be applied on its own.
+- **3.1 Blame:** The reference design entry and the USB ID line ("Ion
+  Video 2 PC MKII / Startech svid2usb23 / Raygo R12-41373") are old. So
+  the silent-audio behaviour on this board has always been there. It
+  isn't a regression.
+- **3.2 Fixes: target:** None. Not a regression fix.
+- **3.3 File history:** Recent em28xx commits in this tree are unrelated
+  fixes. Commit bedd5ea6b7187 (SVID2USB232, board 113) is in the tree,
+  so number 114 is free and the context matches.
+- **3.4 Author:** An occasional contributor. They also wrote
+  fb14bf6eaf13e (em28xx non-interlaced frames). It went in through Hans
+  Verkuil.
+- **3.5 Dependencies:** None. `git apply --check` of the upstream patch
+  on v7.3.6 succeeds for all three files.
 
 ## Phase 4: Mailing list
 
-**Step 4.1**
-Record: lore.kernel.org is behind Anubis and could not be fetched. The
-submission is Message-ID
-`20260801053741.805829-1-hoff.benjamin.k@gmail.com` (1 Aug 2026), one
-revision, not a series. media-ci on 10 Sep 2026 records Hans Verkuil
-committing that same diff to `media.git/next` with "Patch committed.
-Thanks, Hans Verkuil." No NAK and no stable nomination appear in the
-copies that were retrieved.
-
-**Step 4.2**
-Record: To `linux-media@vger.kernel.org`. Cc `linux-
-kernel@vger.kernel.org`, Mauro Carvalho Chehab, and Hans Verkuil.
-
-**Step 4.3**
-Record: No `Reported-by:` and no bug-tracker link. Severity is the
-author's description of wrong generation selection, not a published
-oops.
-
-**Step 4.4**
-Record: Single patch. The committed diff matches the submitted diff.
-
-**Step 4.5**
-Record: No stable-list discussion was found in the retrieved copies. `b4
-dig -c` could not be run because this commit is not an object in the
-local repository.
+- **4.1 Revisions** (found with `b4 dig -a`):
+  - v1 (2026-09-13) changed the reference design entry directly.
+  - Mauro Carvalho Chehab asked for a board-specific entry instead, and
+    asked why three audio lines were needed.
+  - v2 (2026-09-18) did exactly that: hash-based identification, and
+    `AOUT_MASTER` dropped. v2 is the version that was committed.
+- **4.2 Reviewers:** Mauro, the em28xx/media maintainer, reviewed v1 and
+  shaped v2. Hans Verkuil applied v2. No NAKs.
+- **4.3 Bug report:** The author's own hardware. Measurements are in the
+  thread.
+- **4.4 Series:** Standalone single patch.
+- **4.5 Stable discussion:** None found.
 
 ## Phase 5: Code semantics
 
-**Step 5.1**
-Record: No function bodies change. The consumers are `read_chip_id()`
-and `hws_configure_hardware_capabilities()`.
+- **5.1 Functions:** `em28xx_card_setup()` (new case) plus static
+  tables.
+- **5.2 Caller:** `em28xx_card_setup()` is called once per probe from
+  `em28xx_init_dev()`. That happens after `em28xx_i2c_register()`, which
+  computes `dev->hash` in `em28xx-i2c.c`, so the hash is ready in time.
+- **5.3 Audio path:** `em28xx_audio_analog_set()` writes `AC97_REC_SEL`
+  only under `ctl_aoutput & EM28XX_AOUT_PCM_IN` (em28xx-core.c:476-486).
+  With config register 0x50, `cfg & 0x30 == 0x10` is the AC97 case, so
+  `int_audio_type` is AC97 and the write is reached. This matches the
+  author's result.
+- **5.4 Reach:** USB device probe, plus streaming and input changes for
+  this one product.
+- **5.5 Similar patterns:** Other boards already use `.aout =
+  EM28XX_AOUT_PCM_IN | …` (cards.c:1907, 2104). The
+  `em28xx_hint_board()` hash lookup is the same pattern.
 
-**Step 5.2**
-Record: `read_chip_id()` is called from probe (`hws_pci.c:438`) and from
-`hws_pm_resume()` (`hws_pci.c:779`). Probe then starts
-`kthread_run(main_ks_thread_handle, ...)`, and that thread calls
-`check_video_format()` about once a second. That function branches on
-`hw_ver`.
+## Phase 6: This tree (v7.3.6)
 
-**Step 5.3**
-Record: The version value is compared with 121 and, for PCI ID `0x8501`,
-with 122. The modern branch writes `MAX_VIDEO_SCALER_SIZE / 16` to
-`HWS_REG_DMA_MAX_SIZE` and sets `hw_ver = 1`. `handle_hwv2_path()`
-reprograms output resolution and brightness/contrast/hue/saturation.
-`handle_legacy_path()` returns immediately. Ioctl and mode-change paths
-also write BCHS and `HWS_REG_OUT_RES`, so those are not exclusively
-owned by the modern path. The DMA max-size write exists only in the
-version branch.
-
-**Step 5.4**
-Record: Reachable whenever the module is bound to an HWS PCI device:
-probe, resume, and the monitor thread. Not a syscall-wide path.
-Userspace opens the V4L2 nodes the probe registers. An unprivileged user
-cannot hit this without the device and the module loaded.
-
-**Step 5.5**
-Record: No second copy of these masks. `support_yv12` is stored and
-logged; `set_video_format_size()` is mentioned in a comment and does not
-exist in this tree. That field is not part of this patch.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6`. Makefile is `VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`. The buggy macros are at
-`hws_pci.c:36-37` and the old comment is at `hws_reg.h:124-128`. The bug
-arrived with the driver in `v7.3` (released 2026-10-18), not after this
-branch point.
-
-**Step 6.2**
-Record: Clean apply. The two `#define` lines and the comment block are
-still the pre-fix text. Later November commits in this tree do not touch
-them.
-
-**Step 6.3**
-Record: `git log --grep` style history on these files shows no other fix
-for this register layout. The fix is not in `HEAD`.
+- **6.1** The reference design entry, the eb1a:5051 ID and the audio
+  code are all present. The bug exists here.
+- **6.2** The patch applies cleanly.
+- **6.3** No earlier or alternative fix is in the tree.
 
 ## Phase 7: Subsystem
 
-**Step 7.1**
-Record: Media PCI capture driver (`CONFIG_VIDEO_HWS`,
-`drivers/media/pci/hws/`). Criticality: peripheral. It matters to users
-of these cards, not to every system.
-
-**Step 7.2**
-Record: The driver was added in May 2026 and still received fixes in
-this tree on 10 Nov 2026. Young, but already released in 7.3.
+- **7.1** `drivers/media/usb/em28xx`. A peripheral USB capture driver
+  with real consumer users.
+- **7.2** It gets regular fixes but is not churning.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1**
-Record: Driver-specific. PCI IDs in `hws_pci_table[]` are AVMatrix HWS
-family devices (`0x8888` / `0x1f33`). Only `CONFIG_VIDEO_HWS` builds.
-
-**Step 8.2**
-Record: Every successful probe and every resume reads the wrong byte. If
-that byte is the unused byte the baseline driver ignores, `device_ver`
-is not the real version, the `> 121` test fails for newer cards,
-`hw_ver` stays 0, and the DMA max-size register is never written. Legacy
-cards (`version <= 121`) still end on `hw_ver = 0`, so they are not
-moved off their path by a zero low byte. Not triggerable by an
-unprivileged user without the device.
-
-**Step 8.3**
-Record: Failure mode is wrong hardware generation and a skipped MMIO
-init, plus the monitor thread staying in the no-op legacy path.
-Severity: HIGH for newer HWS cards (device programmed incorrectly for
-its whole lifetime in this stable series). Not a verified oops, hang, or
-memory-safety bug. What the unprogrammed DMA max-size register does on
-silicon is not specified in the tree.
-
-**Step 8.4**
-Record: Benefit is high for the cards this branch was written for:
-generation detection and the only DMA max-size write start using the
-byte the baseline driver uses. Risk is very low: two masks and a
-comment, no API, no locking, no structure-layout change.
+- **8.1 Who is affected:** Owners of the StarTech SVID2USB23. Other
+  eb1a:5051 boards are unaffected unless their EEPROM hashes to the same
+  value.
+- **8.2 Trigger:** Every audio capture on that device.
+- **8.3 Severity:** MEDIUM. Audio capture never works on a shipping
+  retail device. No crash or corruption.
+- **8.4 Risk vs benefit:** Moderate benefit for a niche device at very
+  low risk. The added data is table entries, and the one new branch has
+  no effect unless the hash matches.
 
 ## Phase 9: Synthesis
 
-**Step 9.1**
-For: wrong bitfield on a real init path; verified effect on `hw_ver` and
-`HWS_REG_DMA_MAX_SIZE`; code has been in 7.3 since the driver landed;
-patch is tiny and matches this tree; author maintains the driver; Hans
-Verkuil applied it.
+**For:**
+- Fixes a real, measured hardware problem.
+- Same quirk-style approach the driver already uses for generic-ID
+  boards.
+- The shape was requested by the maintainer.
+- Applies cleanly, and nothing changes for boards that don't match.
 
-Against: no user report or sanitizer trace; `sub_ver` is log-only; BCHS
-and output resolution also have other writers; DMA-register symptom on
-real boards was not re-measured here; niche driver.
+**Against:**
+- It is a new board entry with a new `card=114` value, closer to new
+  hardware support than a one-line ID.
+- Users still have to clear the mute control by hand.
+- Tested on one unit only.
+- Earlier em28xx board additions (MyGica UTV3, SVID2USB232) were not
+  backported, judging by this tree's history.
 
-Unresolved: no register dump in-tree proving bits 15:8 on shipping
-cards; lore thread itself was not readable; upstream commit SHA was not
-in the local object store.
+**Stable rules:**
+1. Obviously correct and tested: PASS. Hardware-verified, maintainer-
+   shaped.
+2. Fixes a real bug: PASS. Silent audio on a shipping device.
+3. Important issue: borderline PASS. A hardware functionality failure,
+   not a crash.
+4. Small and contained: PASS. About 40 lines, one driver.
+5. No new features or APIs: PASS in practice. It's a board quirk entry,
+   though it adds a new card number.
+6. Applies to this tree: PASS. Clean apply.
 
-**Step 9.2**
-1. Obviously correct and tested? PASS. The shift is the layout the
-   maintainer committed; the in-tree control flow matches the claimed
-   failure. Independent hardware retest was not found.
-2. Fixes a real bug that affects users? PASS. Probe and resume decode
-   the generation from the wrong byte on every bind of this driver.
-3. Important? PASS. Wrong generation skips the only
-   `HWS_REG_DMA_MAX_SIZE` programming and keeps newer cards on the stub
-   capture path. That is an "oh, that's not good" hardware-init failure,
-   not a cosmetic comment fix.
-4. Small and contained? PASS. Two masks and a comment, well under 100
-   lines.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. The pre-fix lines are present and
-   unchanged since `ba07fd2f5742e`.
+**Exception category:** Hardware quirk or workaround for a device that
+already binds to the driver.
 
-**Step 9.3**
-Record: Not a device-ID, quirk-table, DT, build, or docs-only exception.
-It is a register-decode fix. The comment update is incidental.
+## Verification
 
-**Step 9.4**
-This tree is 7.3.6, the buggy driver is in it, and the fix does not
-depend on commits that are missing here. Newer HWS cards in this series
-never take the generation path the driver already contains.
-
-Verification:
-- [Phase 1] Parsed the supplied message: subject `media: hws: fix device
-  info register field masks`; only the two Signed-off-by tags; no Fixes,
-  Reported-by, or Cc stable.
-- [Phase 2] Local `hws_pci.c:36-37` is `GENMASK(7, 0)` and `GENMASK(15,
-  8)`. `hws_pci.c:124-137` uses `device_ver > 121` to set `hw_ver` and
-  write `HWS_REG_DMA_MAX_SIZE`. `hws_video.c:687-691` selects
-  `handle_hwv2_path()` vs the empty `handle_legacy_path()`. `sub_ver` is
-  only logged (`hws_pci.c:200-203`).
-- [Phase 3] `git blame` and `git log -S DEVINFO_VER --
-  drivers/media/pci/hws/hws_pci.c` both point at `ba07fd2f5742e`. `git
-  merge-base --is-ancestor ba07fd2f5742e v7.3` and `HEAD` both succeed.
-- [Phase 3] No Fixes SHA to show. Later hws commits `079615bb524a3`,
-  `9be75b4b0b37f`, and `ce6b17de65f81` are in `HEAD` and not in `v7.3`,
-  and they do not touch these masks.
-- [Phase 4] Web search found the 1 Aug 2026 submission and the 10 Sep
-  2026 media.git/next commit notice. Fetched
-  `https://lists.openwall.net/linux-kernel/2026/08/01/179` and
-  `https://www.mail-archive.com/linuxtv-
-  commits@linuxtv.org/msg49570.html`. Diff there matches this tree.
-  lore.kernel.org returned an Anubis challenge. `b4 dig -c` was not run:
-  the fix commit is not in this repo.
-- [Phase 5] `git grep` callers: `read_chip_id()` at probe line 438 and
-  resume line 779; `kthread_run(main_ks_thread_handle)` at line 505;
-  that thread calls `check_video_format()`.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile `7.3.6`. Buggy
-  macros still present. `v7.3.0` is not a tag; `v7.3` is 2026-10-18 and
-  already contains the driver.
-- [Phase 7] `MAINTAINERS` entry "AVMATRIX HWS CAPTURE DRIVER", Ben Hoff,
-  `drivers/media/pci/hws/`. Kconfig `VIDEO_HWS` depends on `PCI &&
-  VIDEO_DEV`.
-- [Phase 8] Failure mode verified in code: wrong `device_ver` keeps
-  `hw_ver` at 0 and skips the DMA max-size write. Kernel oops or memory
-  corruption from that register was not established.
-- UNVERIFIED: silicon value of bits 7:0; exact userspace symptom of an
-  unprogrammed `HWS_REG_DMA_MAX_SIZE`; upstream git SHA; any review mail
-  that was not copied to openwall or linuxtv-commits.
+- [Phase 1] Upstream commit afb527c549db7 has the same message and tags
+  as the candidate. It is first in v7.4-rc1.
+- [Phase 2] Read `em28xx_card_setup()` (cards.c:3420-3462) and
+  `em28xx_hint_board()`: the new case follows the existing hash-lookup
+  pattern, and `tuner_type` is reassigned afterwards.
+- [Phase 3] `git apply --check` on v7.3.6 is clean. bedd5ea6b7187 (board
+  113) is an ancestor of HEAD. The eb1a:5051 entry at cards.c:3073 maps
+  to `EM2860_BOARD_TVP5150_REFERENCE_DESIGN`.
+- [Phase 3] Precedent: ceac017e12929 (UTV3) dates from the v6.11 cycle
+  and bedd5ea6b7187 from the v7.3 cycle, so both reached their trees
+  through mainline merges. I found no stable backports of em28xx board
+  additions.
+- [Phase 4] `b4 dig -a` found v1
+  (`20260913202312.1511971-1-d01.devel@gmail.com`) and v2
+  (`20260918220732.2042033-1-d01.devel@gmail.com`). I read Mauro's
+  review of v1 and the author's reply. There was no further discussion
+  and no NAK.
+- [Phase 5] `dev->hash` is set in em28xx-i2c.c:727 and :798, during
+  `em28xx_i2c_register()`. That runs before `em28xx_card_setup()`
+  (cards.c:3924-3954).
+- [Phase 5] For config 0x50, the AC97 branch is taken
+  (`EM28XX_CHIPCFG_AUDIOMASK` is 0x30 and `EM28XX_CHIPCFG_AC97` is
+  0x10), so the `AC97_REC_SEL` write at core.c:485 is reached once
+  `PCM_IN` is set.
+- [Phase 6] `git describe HEAD` gives v7.3.6.
+- **Unverified:** whether every SVID2USB23 unit shares EEPROM hash
+  0x11b79572. The hash covers the whole 256-byte EEPROM, which might
+  contain per-unit data. If it does, the benefit is smaller, but other
+  devices are still not affected.
+- **Unverified:** whether other eb1a:5051 products (Ion Video 2 PC MKII,
+  Raygo) have the same silent-audio problem. This patch doesn't change
+  them either way.
 
 **YES**
 
- drivers/media/pci/hws/hws_pci.c | 4 ++--
- drivers/media/pci/hws/hws_reg.h | 7 ++++---
- 2 files changed, 6 insertions(+), 5 deletions(-)
+ .../admin-guide/media/em28xx-cardlist.rst     |  4 ++
+ drivers/media/usb/em28xx/em28xx-cards.c       | 38 +++++++++++++++++++
+ drivers/media/usb/em28xx/em28xx.h             |  1 +
+ 3 files changed, 43 insertions(+)
 
-diff --git a/drivers/media/pci/hws/hws_pci.c b/drivers/media/pci/hws/hws_pci.c
-index 87ba27877f29a..f06e60dc2ee61 100644
---- a/drivers/media/pci/hws/hws_pci.c
-+++ b/drivers/media/pci/hws/hws_pci.c
-@@ -33,8 +33,8 @@ static unsigned long long hws_elapsed_us(u64 start_ns)
- }
+diff --git a/Documentation/admin-guide/media/em28xx-cardlist.rst b/Documentation/admin-guide/media/em28xx-cardlist.rst
+index 741aa7f7c8822..df2595b439aa3 100644
+--- a/Documentation/admin-guide/media/em28xx-cardlist.rst
++++ b/Documentation/admin-guide/media/em28xx-cardlist.rst
+@@ -450,3 +450,7 @@ EM28xx cards list
+      - StarTech SVID2USB232
+      - em28281
+      - eb1a:8286
++   * - 114
++     - StarTech.com SVID2USB23
++     - em2860
++     - eb1a:5051
+diff --git a/drivers/media/usb/em28xx/em28xx-cards.c b/drivers/media/usb/em28xx/em28xx-cards.c
+index b7c534fc8a213..8440eafad44eb 100644
+--- a/drivers/media/usb/em28xx/em28xx-cards.c
++++ b/drivers/media/usb/em28xx/em28xx-cards.c
+@@ -1194,6 +1194,28 @@ const struct em28xx_board em28xx_boards[] = {
+ 			.amux     = EM28XX_AMUX_LINE_IN,
+ 		} },
+ 	},
++	/*
++	 * eb1a:5051 StarTech.com SVID2USB23
++	 * Ships with the generic EM2860/TVP5150 reference design USB ID and
++	 * is told apart by EEPROM hash. Audio leaves over a USB Audio Class
++	 * endpoint fed by the EMP202 ADC, so the record source must be set.
++	 */
++	[EM2860_BOARD_STARTECH_SVID2USB23] = {
++		.name          = "StarTech.com SVID2USB23",
++		.tuner_type    = TUNER_ABSENT,	/* Capture only device */
++		.decoder       = EM28XX_TVP5150,
++		.input         = { {
++			.type     = EM28XX_VMUX_COMPOSITE,
++			.vmux     = TVP5150_COMPOSITE1,
++			.amux     = EM28XX_AMUX_LINE_IN,
++			.aout     = EM28XX_AOUT_PCM_IN | EM28XX_AOUT_PCM_LINE,
++		}, {
++			.type     = EM28XX_VMUX_SVIDEO,
++			.vmux     = TVP5150_SVIDEO,
++			.amux     = EM28XX_AMUX_LINE_IN,
++			.aout     = EM28XX_AOUT_PCM_IN | EM28XX_AOUT_PCM_LINE,
++		} },
++	},
+ 	[EM2861_BOARD_PLEXTOR_PX_TV100U] = {
+ 		.name         = "Plextor ConvertX PX-TV100U",
+ 		.tuner_type   = TUNER_TNF_5335MF,
+@@ -3093,6 +3115,7 @@ static const struct em28xx_hash_table em28xx_eeprom_hash[] = {
+ 	{0x4e913442, EM2882_BOARD_DIKOM_DK300, TUNER_XC2028},
+ 	{0x85dd871e, EM2882_BOARD_ZOLID_HYBRID_TV_STICK, TUNER_XC2028},
+ 	{0x8f597549, EM2860_BOARD_MYGICA_UTV3, TUNER_TENA_TNF_931D_DFDR1},
++	{0x11b79572, EM2860_BOARD_STARTECH_SVID2USB23, TUNER_ABSENT},
+ };
  
- /* register layout inside HWS_REG_DEVICE_INFO */
--#define DEVINFO_VER GENMASK(7, 0)
--#define DEVINFO_SUBVER GENMASK(15, 8)
-+#define DEVINFO_VER GENMASK(15, 8)
-+#define DEVINFO_SUBVER GENMASK(23, 16)
- #define DEVINFO_YV12 GENMASK(31, 28)
- #define DEVINFO_HWKEY GENMASK(27, 24)
- #define DEVINFO_PORTID GENMASK(25, 24) /* low 2 bits of HW-key */
-diff --git a/drivers/media/pci/hws/hws_reg.h b/drivers/media/pci/hws/hws_reg.h
-index f6027a16a1938..ba1d22f4376c1 100644
---- a/drivers/media/pci/hws/hws_reg.h
-+++ b/drivers/media/pci/hws/hws_reg.h
-@@ -122,9 +122,10 @@
- #define HWS_REG_DEVICE_INFO   (CVBS_IN_BASE +  88 * PCIE_BARADDROFSIZE)
- /*
-  * Reading this 32-bit word returns:
-- *   bits 7:0   = "device version"
-- *   bits 15:8  = "device sub-version"
-- *   bits 23:24 = "HW key / port ID" etc.
-+ *   bits 7:0   = unused by the baseline driver
-+ *   bits 15:8  = device version
-+ *   bits 23:16 = device sub-version
-+ *   bits 27:24 = HW key (port ID in bits 25:24)
-  *   bits 31:28 = "support YV12" flags
-  */
+ /* I2C devicelist hash table for devices with generic USB IDs */
+@@ -3457,6 +3480,21 @@ static void em28xx_card_setup(struct em28xx *dev)
+ 			em28xx_pre_card_setup(dev);
+ 		}
+ 		break;
++	case EM2860_BOARD_TVP5150_REFERENCE_DESIGN:
++		/*
++		 * Retail boards shipping with the generic eb1a:5051 USB ID
++		 * land here. Pick out the ones that need a board-specific
++		 * setup by EEPROM hash; the rest keep the reference design.
++		 */
++		for (i = 0; i < ARRAY_SIZE(em28xx_eeprom_hash); i++) {
++			if (dev->hash == em28xx_eeprom_hash[i].hash) {
++				dev->model = em28xx_eeprom_hash[i].model;
++				dev->tuner_type = em28xx_eeprom_hash[i].tuner;
++				break;
++			}
++		}
++		em28xx_set_model(dev);
++		break;
+ 	default:
+ 		em28xx_set_model(dev);
+ 	}
+diff --git a/drivers/media/usb/em28xx/em28xx.h b/drivers/media/usb/em28xx/em28xx.h
+index 8eee639b09407..c916b159f73a7 100644
+--- a/drivers/media/usb/em28xx/em28xx.h
++++ b/drivers/media/usb/em28xx/em28xx.h
+@@ -162,6 +162,7 @@
+ /* Params for validated field */
+ #define EM28XX_BOARD_NOT_VALIDATED 1
+ #define EM28XX_BOARD_VALIDATED	   0
++#define EM2860_BOARD_STARTECH_SVID2USB23          114
  
+ /* Params for em28xx_cmd() audio */
+ #define EM28XX_START_AUDIO      1
 -- 
 2.53.0
 
