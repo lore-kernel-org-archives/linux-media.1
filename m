@@ -1,94 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797816094;
-	b=ssCrgqCRpcmcY1bksUVL17J/hJ4N6trsQ5bBzNmAS2jJDDTGxyzTWkzUhPqrUz5jAzos
-	 24UFpcaDcBlee4H048ZeSK3Fhb8y1moNp4lN4GC930l3f0JDhpSZF3WUn/DPWs/zuaXp7
-	 Y9cytYeU+wf+OQImFShUW0fKNO3XWmVndUkPSv1OEtyShoqADOO1pIDXPJkheVC/37204
-	 BR7dXUkftac6qstSxJvSKcbJ9Ym1rb7eEj5zoBPp3uJvDRNShZBK3+BTWd6QpUBUrXBuc
-	 WZF86QkkEnmV++IAAJeeIBQcDZWJtsbKKqNP6uVhS4CfMqe1a7RYWLm7Y2Q40kRv6lg==
+	t=1797816130;
+	b=JWSv833sg4OmfKGv21vXDMahs6vHRjKLpPUYbtZKSi2jF8DrXJaISAWZxK49yGgCnNgr
+	 KpYXgmjrNHdcOLjTA1Yow1wJ8I+nQJUtUEZ5RqV3bEVAa2/Yg6y/LNrUBnVZHHuOCeuIa
+	 eu94B46lqpVrII0xkTnW7sNuGbdALgYGtDWN3aqdumkrV3zbnYctEAqGI8ZJXOGbnbJVY
+	 lC+fe9ClW8WVZ4GjKFAiffm1n+VHtlH26zp/nTHd6gbiHHzEEP478Ylklvt/Unf69eCyF
+	 GZCre/NLv5Q2+12vYWh4E9WwGqiLBcNneNk0QYd9r8G/JUrWSZrEv80S40Oeu8x+Bpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797816094;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797816130;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=z9KXUq6D5tEyNXBLPOd+uN2gGVcyMSjR0y30mc4LUDc=;
-	b=aMfnHMwLEvGZkhMSoIwX4mIxRyNvL1s7nqGZkgXiMePiRUfNpooezIxKGxaSgBLtezJq
-	 Ny1Ngp9LNAl5z8oX9LnnoXZ7eEd33llH3TGWOpxTp9kskiJenGSH7ViAf+J7e8HhlCzNu
-	 gYjVPlrL234cuyKH1+Ofa7nxnEsd85mj3d5M7WZ+hut0vajyAAHalbUnM8XV/Ba7+Ejcj
-	 JQCHdrVdrkyxn9hK+33U7CM7dRQEmRj4uf4ZQ1aCeFrfU2fwigu67gqWA1Eml5FRxaCwK
-	 nkFQnxYHhgiy8DB38qgIzhvZavSLETOO2nN9ueoBjXM2Xl0PUSuW/XHYkT6KH3G/YlA==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=QX6iO5mdL5ZO7KePESa+J+ut+ad2pNNaLdKgGeBiTXw=;
+	b=WY90GgibaWJ7ub8/M8wEUTosanXyivAWDfMbi29trynYccDzzW+aSOvc2Y8d/ZwzG6NG
+	 Ub3Pf7mWsMV4E7sr1MNep8kxYO0zfr+auSmu5aKG9knRMiL5mwdHKtRq4iI9szsbFhmpv
+	 BBkZgQfGfxDh2rXJxHy6yVKs+XuBLFZAHbFZ/VQ+BHyeVSlmkT6IKayUCeAFVg7/8OKSB
+	 z7bmZVf6swWf2ya6XEssv9FGPf16RjgP6BW+VoRJmZWPZYcWc1YjrmZd4zJLK0/20J7gK
+	 zwPi/dXzcesEIXegNQ/1FrcCPGZWswZxPLXguf5NOqbTlVEi64W63YHwfberb9cT5RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y1ujR7zx;
-	arc=none smtp.remote-ip=209.85.219.52
-Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wS1mGvyK;
+	arc=none smtp.remote-ip=209.85.222.176
+Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46609606A338
-	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 01:21:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46609606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C24D5606A31A
+	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 01:22:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C24D5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y1ujR7zx
-Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-9213922de73so55131856d6.1
-        for <linux-media@vger.kernel.org>; Sun, 20 Dec 2026 17:21:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wS1mGvyK
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-94c3441515fso292515585a.0
+        for <linux-media@vger.kernel.org>; Sun, 20 Dec 2026 17:22:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797816093; x=1798420893; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=z9KXUq6D5tEyNXBLPOd+uN2gGVcyMSjR0y30mc4LUDc=;
-        b=Y1ujR7zx66wTOpZ9bmwGpyFnS9L5BeSQqRpcEi/eGzpjkwyLjKgokHWBP7it/EQGaH
-         nCdjo9Ai613jUI3zeKbHvfpCehzt1ekJKuUimwxZsV6RuXbJLCJ3rD0vBzQ9yAzD4l+R
-         F6gq9uFlSsV9FTApyaZbO+wtjdoF3hv5ZKNoE6Zt8H7MUluiAMbkn1vVhVJQmimqA2ou
-         pEBoirvK9ju99wqj5H5KK2CP6cPcdmZEBliCMY9iMOD8sPTDiURfgpzfCy2Tlt7bVjoJ
-         hRZjlMRW6/z13Lc52lm6QO3PcZsNxDmV9KucQIL9+el3LfhxUdhlUnA/RoYxKZOYj044
-         LlsQ==
+        d=gmail.com; s=20260707; t=1797816129; x=1798420929; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QX6iO5mdL5ZO7KePESa+J+ut+ad2pNNaLdKgGeBiTXw=;
+        b=wS1mGvyK6StD7x2vyuJyL7bPa4071IK+3mFSQEpAUmlqyHZmsMYCJWq3O43bhYyoqM
+         B9dYkH+jKxNWfINB9kxYJ/NBa+sjOS95CJt7hLsEQTXbO5obHdFH+KUmgJ34RFZw9MPl
+         XrKKfBr7HNIF6DT7zTw8ketwfLMfWOfFwW0hyYRDGWhfsGJDPuNaDYydcjnp+Awb1Ebh
+         uJpiPPg0HZUklX+kxHFbh8lIm7UYiyIpJYuWYdKOPNRip5ydTy8jDGzcToNlIddpO3Zf
+         KuC/mqoLkygNIqkC4svjPDrLsnBA8IS6L+O6X60PnTKsgvZugW6NGS17UB6xjHCDutpm
+         qYgA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797816093; x=1798420893;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=z9KXUq6D5tEyNXBLPOd+uN2gGVcyMSjR0y30mc4LUDc=;
-        b=Uci6tYMQbRbAWPktgVq4LdpiYwqUVGK9dWvyUuSnzLGsaO4sInVyHAB372OjexCZYJ
-         BwQzOUm2l2eeYYIirG5OwopvPfswIii57l8CTgyjrHkN4ugtvjU6fSWowEo5a936q5yu
-         X9qScQFI19bZoHpQNHoICuljj5jZ2ovJIgzx9TxCuSMemf1GWsSdX8AyfzHE++elCum6
-         bft/6uLUV1dsj2o3e4Ca8Iyywcv2zKIt4+9Cz3lSqGP1JFEwi5//68A/6fdm6IM1WzKw
-         b74C0dsO+YYSQdtNESkOpy5nfsKvHBukeq3dLVStgi9MwiMG7KPsFaVMafe2PYnb/rRg
-         DQew==
-X-Gm-Message-State: AB4q+uFIV6/9EuL8umZqYFjADFPQh/VSJoL6aMw+9krMAA5bWq0sSIea
-	ltHdEuoa1pmu/SM00rHp2iOFIebbnRn7XOYPSSMRRZl9HlUSZ0WcYPtk
-X-Gm-Gg: AZFdTZdbyxTIwwOusedXo7ymgqNuuk3/3qj5is7W2F5Bwi9imkIRK9+8Kk6WWIs63Mo
-	J2fgSzkOjNxq6hDntKSn9h5lTARzmoJXHzYNa9mo23yu8Occc5VZixNgKdFJR3Z6ScvNVJrAuPw
-	wBOUlKtCaKm+SCiBpEiwqXFKRMvAN2qpmjYaZcoZmTYD8L6oQDc1zvmuj/8EH4uTsiWNpsX5ZIY
-	AIlgLNDThGyMoUm1n7XrbFD8MTOZ+pviRGG4wLZHyaHDGNqUUW3OQRYmgLCbLrQeyiWXgPScyxN
-	KDUbdboi6ao67wkVlU4B+zDeumj0UdcY4M9mMuOQX8WKEtm5C6+wjiGR89uBzW8jYO2c4ZMjquM
-	t+88aIuVmuKcDqvMmBPcXWo6DuFGonb6Hcg3LnGvRPnqVIgrWwI2byt5devHBOCt67/4Adz31H3
-	u+1Bcr4xisDNZnbHdueNkCBABMWuAoPNSjLIl2KjWP7XH4OQNDhtf8i9knoucRCghpQBD5FHDRR
-	o03xz1Z7Z7quWAfin9CE69/AVsflD3gl6Nv6bQo3AZOIaaPVMkuhhA6Z3rRuZnA1LH5WK9X2cht
-	mpqegDg2eKh383/ADRFjX/ZC4ZnQVh0acFWo6MpVscSY00s/A/9s8eJWncGoRvv/2qlWDo9kfsB
-	va4ufneWAgPJ84lp1B7Zvjv25/9Jn4J7x6qzYzF8k+2hEnJoWWXY=
-X-Received: by 2002:a05:6214:490:b0:924:54c7:9f7 with SMTP id 6a1803df08f44-92471bde8f8mr109508136d6.22.1797816093235;
-        Sun, 20 Dec 2026 17:21:33 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797816129; x=1798420929;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QX6iO5mdL5ZO7KePESa+J+ut+ad2pNNaLdKgGeBiTXw=;
+        b=QlkCFz9bA9n/YlxxKDBFa3ECOJGe2xO4UKUny+N9d1hVSL+zWq+G0Bdfhbo8A82Hf1
+         B6Wnos7KoKa9JzPtEd1dQNImNQ4Img9Ssyw5o/GvXuZXvk4R5fTa+rkQP/+xAC3BZp2D
+         3BbfPOarnFF6UadYJ1ZiT0Xl9Eik10JO65+NhojYWrQQDU84JqTrzCWk6cLbLCLBV6s0
+         TNNhkh6Imnqq+rgYqy+pFz1YZBHvhRfDGZysEhX8E1Mt0IxnBOwBlBIlqnPNkSHM2sBF
+         xEebsvaoL9PWOMBfIWrzP3P37xdqvzg1T1oW48K+rE6rxmz2ZAJDgIGsZHh1ZMUO/XAL
+         PCsQ==
+X-Gm-Message-State: AB4q+uHx175ghOQaQ1/8ya23wNCcLBCaRW0tV2emgDJMMHqHVWAFJac/
+	3nEJi5EMoYIE6sQsx4QxN2Zp2rzAbDC3bPlbxnpXGKnVNjp06nRug0Y6
+X-Gm-Gg: AZFdTZcReHR8IZcydmyrH4Vc4YocZBie4cENoCuYcYPl8i72XLNT26IaS+Yla9Xlatp
+	Ai4PuXcbfmfdaZo2OZWqP8qwyxXMUAgj+Sd3POfodK5ejNhpk42IdLOcz1swDGvInzm7rfGwQf8
+	6o96bj6GSeScYMOgJ9JqYlf0bUgrmFj47uBKPTsD2AFCU6LkXsrI7E+pAwcQgZIj8V0GkHqc1pr
+	P3eRi5HcN/cng1C2A1aJH+LNcP7WSLIDExrCQbScw57AotODVEGJivy2Xolap1Gdx1Y5vr7JnrC
+	wAKbs2h981QWIgpBd1h4lIz4cEI9v3JjsJ6fNOO2HyZwnrzCSMR5XwV/CHvHqJc1hrXzcmGgn4u
+	5ksaDxrwbu3VVo+I42vPr4R5P5T8oxQfpEySeD4AJSm3/kPu0ebT1wPMiH+9U9KXc/cNXr1dOtC
+	GX8GJe+jm28VfLPZdhi8Rma8Rrv7uNBbHY4ONz2XzDBrtrDZEFF7lE33hVKWyAJgCsBhg5Jj+y9
+	s+bNAt1OVdRpNxBHDMDAryhudlvG5D+5nUhAhNwt2M+3X1ew3oo0li7e3/xR3ELRBGT3N5ncac7
+	q8nfYEwut/2+pj+xDfF9+r+lwVs9cZ51se9ytD1VKnsTFXNWDBWLbqAtzzB10k4sJUooi/rM3OE
+	JSGX+zCQsaulyG83nNEhwFnQqPf8QcQ==
+X-Received: by 2002:a05:620a:458a:b0:954:1230:ead4 with SMTP id af79cd13be357-9541230ed42mr371375485a.17.1797816128718;
+        Sun, 20 Dec 2026 17:22:08 -0800 (PST)
 Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu. [128.210.106.74])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92490207a86sm8898676d6.37.2026.12.20.17.21.32
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-9529c19192dsm334571285a.33.2026.12.20.17.22.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 17:21:33 -0800 (PST)
+        Sun, 20 Dec 2026 17:22:08 -0800 (PST)
 From: Yifei Gao <gyf161023@gmail.com>
-To: Eugen Hristev <ehristev@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
+To: Hugues Fruchet <hugues.fruchet@foss.st.com>,
+	Alain Volmat <alain.volmat@foss.st.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>
 Cc: linux-media@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
 	Yifei Gao <gyf161023@gmail.com>
-Subject: [PATCH 2/2] media: microchip-isc: keep manual WB values after AWB is turned off
-Date: Mon, 21 Dec 2026 01:21:21 +0000
-Message-ID: <20261221012126.22010-3-gyf161023@gmail.com>
+Subject: [PATCH 0/2] media: stm32: dcmi: Fix two races
+Date: Mon, 21 Dec 2026 01:21:54 +0000
+Message-ID: <20261221012201.22580-1-gyf161023@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261221012126.22010-1-gyf161023@gmail.com>
-References: <20261221012126.22010-1-gyf161023@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -100,62 +101,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Turning AUTO_WHITE_BALANCE off does not cancel a histogram already in
-flight. When the B channel histogram completes, isc_awb_work() still
-calls isc_wb_update() and, with the mode now ISC_WB_NONE, writes the
-computed gains and offsets to the hardware. The manual values the user
-just set are overwritten, while the controls keep reporting them.
+Patch 1 makes stop_streaming wait for the irq thread before returning
+buffers. Patch 2 sets up the source subdev and format state under
+dcmi->lock, so an open() or ioctl in between no longer sees a NULL
+subdev. The patches are independent.
 
-Call isc_wb_update() only while AWB is still active, under the control
-handler lock.
+Found by static analysis and checked against the source. All patches
+are compile-tested only.
 
-Found by static analysis.
-
-Fixes: 4e52889f48fe ("media: atmel: atmel-isc-base: expose white balance as v4l2 controls")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Yifei Gao <gyf161023@gmail.com>
----
-Depends on patch 1/2.
-Compile-tested only.
-
- drivers/media/platform/microchip/microchip-isc-base.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/media/platform/microchip/microchip-isc-base.c b/drivers/media/platform/microchip/microchip-isc-base.c
-index 032b5ff61..09655e06a 100644
---- a/drivers/media/platform/microchip/microchip-isc-base.c
-+++ b/drivers/media/platform/microchip/microchip-isc-base.c
-@@ -1383,6 +1383,7 @@ static void isc_awb_work(struct work_struct *w)
- 	u32 baysel;
- 	unsigned long flags;
- 	u32 min, max;
-+	bool update_wb = false;
- 	int ret;
- 
- 	if (ctrls->hist_stat != HIST_ENABLED)
-@@ -1399,7 +1400,7 @@ static void isc_awb_work(struct work_struct *w)
- 	if (hist_id != ISC_HIS_CFG_MODE_B) {
- 		hist_id++;
- 	} else {
--		isc_wb_update(ctrls);
-+		update_wb = true;
- 		hist_id = ISC_HIS_CFG_MODE_GR;
- 	}
- 
-@@ -1418,6 +1419,13 @@ static void isc_awb_work(struct work_struct *w)
- 	 */
- 	v4l2_ctrl_lock(isc->awb_ctrl);
- 
-+	/*
-+	 * AWB may have been turned off while this histogram was in flight.
-+	 * Do not replace the manual gains and offsets with computed ones.
-+	 */
-+	if (update_wb && ctrls->awb != ISC_WB_NONE)
-+		isc_wb_update(ctrls);
-+
- 	/*
- 	 * only update if we have all the required histograms and controls
- 	 * if awb has been disabled, we need to reset registers as well.
--- 
-2.34.1
-
+  media: stm32: dcmi: wait for the irq thread before returning buffers
+  media: stm32: dcmi: take dcmi->lock in dcmi_graph_notify_complete()
