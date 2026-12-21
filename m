@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873421;
-	b=H9tfUAy8vrHWULiEpU6vbtfS2Nmdofovu969I4kGrkDMmiPDjsiKIhMMYuUneixcLF86
-	 X15coDXPbNoZs549DOT1t+XkKVE7Ps3Qh69xu75M1WD9isC3nnUJKSGzAWe7L3j+OBjLH
-	 lItMR2D90l/XBBlOF/lUG2E+mmppQ3p6algpxQOXuM702a+1r9w8TSxOrr5bKDX5W2KKH
-	 VSIJz9oegt2UssDc1cybIuACINrGN9MjWBapKWrqwdCJPCF5yrxO9okEWKJbRXu6EPwI0
-	 f3h+0dZ1yV9hSowoQEf92mloD9OXeaJMUIedKJInoyJCA+98X1nsc1ylSmj4atBx31A==
+	t=1797873431;
+	b=ldBphsG/XN/Vdosys04s9JCMhHf2aplhlsdvMSpnQNJ//DKDjIkvD0HrcmWTgKjTtFqC
+	 LLPG+buAwq6+f3VeOg7vpqFbsQlhX37mOaRV2WhWh89pRUKvcK8xWZhVVEdJKLq+XkyWg
+	 hGvX6dLe3O0pWs7V9ODiIsjiQN5k1dwQS8H5t3iQAVc/HRgowTd9f4IP9seFJGMkGLMZ4
+	 FdT0+2MCG3vYFk5iQ0LIhiiHaOszczziSSfrFhg3eKvNLAtMdCfTadcOHBB6OZ9IQeUGp
+	 qU/wLtTPxP5EeB5z6PAf6TlvJA/sEQFa738RPI+EtRcO2ngURI4pqNt7KkyhWo1XdwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873431;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=/BPMSg/UNSBPoP6+oYQlrC4UmQGaKI3u5/M9WylvCHw=;
-	b=JJEL7ilABAjlKkk8OhDoRx5guqONpU9u3hgjnZ/bAUblXy8SUDzhClBL/vTpERKXfA+8
-	 x41pEqT2qYL9gPnJL9V2Yf0W2v2CVR/TxsJud8T6C3ipmf2/PMqLV7zv3DUMG3BelEjx+
-	 O7/brAXIgd6F96/sL5/ABHbzRiIsFGMgX7GROlFw70zDIx7XiOMyyoG0gJDlR0VU9yw0G
-	 7+z0iWUvqyvCzogje/k/hPQDxVLcW1rtopJFAvTyPROIRCOgFP84S7JDtwfZXE45SYrAI
-	 amlSoWX9giMSM0k+YRDZwGcEpdXf/WJfm3z5OIZ+Z8POP5szn+jM72+81KW0Ho5NhYw==
+	bh=KeoOs5EDg1MvzAUNfJiXp3MNJIwIgj441ShPoMpgEjs=;
+	b=iKDjjYVuytjbIqZ+QGymkJaKZVDTwPKcSfe1DQPx20MyqfTfqSduyXRq2zzvoP8ImH/k
+	 fFyZObO3rYrjxh/PolD7r63Y9uk1MuEl8B5TKSk4okX7GZSW/yqQlIw5NPdjniky1RIb8
+	 dWEWtf5D5CHv6dUG7MSHEXnuRXwg5Ih6n7m7JYIVmQYx61q7j5Rz+zKNdo/T/ey6hvGL+
+	 s0E3MBCKJnKzK1bmb1LOlOs6MXIAGdPz1wJHOegAQUjTKlZjptaKUe+3JAAAY1pI7YP9V
+	 u6Rlo3Nn/6ZMkv14dVpLhUPC5QeRo89gbWo7+iPj+MIpsaEP/NfCr8xLw10lz4Ud3fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RghR9cAN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgQZzvLA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D269606EB0A;
-	Mon, 21 Dec 2026 17:17:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15462606F3AB;
+	Mon, 21 Dec 2026 17:17:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RghR9cAN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F71B1F000D9;
-	Mon, 21 Dec 2026 17:17:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgQZzvLA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 002531F000DD;
+	Mon, 21 Dec 2026 17:17:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873421;
-	bh=/BPMSg/UNSBPoP6+oYQlrC4UmQGaKI3u5/M9WylvCHw=;
+	s=k20260515; t=1797873430;
+	bh=KeoOs5EDg1MvzAUNfJiXp3MNJIwIgj441ShPoMpgEjs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RghR9cANkcUl0pQjHh8vw5hjC/5uocUp+Do3JSfE/S9ibW2hxwhBcZlVi9y01ToQD
-	 ZeOzX+0SnqxqEjrdJ0zHWiMWeeFin2ZjxHrOWrXKX3tLFImLYunminK0te4xRQZHLx
-	 J2ss8AZRWvVgS3oKFTVOkStyqxeKcbBa/VUmIpiVVV/6WleZ0ar9aQMtS0Px3tjR+z
-	 JQDdlBS9OyWwNLFXSa7jBFSOc4Q4qFgn1OKeB9XiXTS02V7tghhHq3SZ5TdZhsAUUB
-	 IhwJhpJsah6a4WSbOZjacfPA5VK6gFavjj4oWRh8ZDzH2sN2OMnzRxQ+FlZq5cf02K
-	 fwqfIfH+PnLug==
+	b=fgQZzvLAYQESAJZ3Ws5/OK2WEGPV0E8YHCfFWXv6LU4eOCO1//qqP1PWCks+cSanj
+	 1o8nQUdNvfpIjPj97N4zW1657YxUZOM07zW4WhI+w4LzfjQj0echdPKJouox++zEfG
+	 XOIU2z6stI+k+t5rbEj+Za4fMfZF5KO4SCr6vtQ0jGTOKS1PdxlCM6gV+FB4n8EYo5
+	 ahOd3EuluVbeKs1akcsQqQ/1P38QRLLVUTwESO+bPo0TeFx+psKsqDh/tbsJvJyJM4
+	 4i33xV2BoRrMpV/6WUW8z6A/6Al1R82mZWBdw8haoKDX7fbRr/h7sFTLe2Al6HTY0d
+	 XYZOQCW3DPyBw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Serin Yeh <serin.yeh@intel.com>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
+Cc: Sean Young <sean@mess.org>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	mchehab@kernel.org,
 	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] media: ipu-bridge: Add support additional link frequency
-Date: Mon, 21 Dec 2026 11:50:34 -0500
-Message-ID: <20261221171316.1184659-119-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] media: rc: Validate carrier range in LIRC_SET_REC_CARRIER ioctl
+Date: Mon, 21 Dec 2026 11:50:39 -0500
+Message-ID: <20261221171316.1184659-124-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,321 +70,338 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Serin Yeh <serin.yeh@intel.com>
+From: Sean Young <sean@mess.org>
 
-[ Upstream commit f9536a8065d9eed0d9114878c56ffc4e5a18bdfc ]
+[ Upstream commit e252955466d7605921c7c99f97e5b4d234938a11 ]
 
-Support additional frequency 900 MHz for the OV05C10 sensor
+Ensure that the low value of the carrier range is smaller than the
+high value. This fixes an underflow in ite_set_rx_carrier_range().
 
-Signed-off-by: Serin Yeh <serin.yeh@intel.com>
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+Signed-off-by: Sean Young <sean@mess.org>
+Acked-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is Linux 7.3.6. Upstream commit `f9536a8065d9` is not in
-this tree. It should be backported: OV05C10 modules that run at 900 MHz
-never bind, because the in-tree bridge advertises only 480 MHz.
+**Backport `e252955466d7` to the checked-out v7.3.6 tree.** Its LIRC
+ioctl accepts a reversed receive-carrier range, and the ITE driver
+returns success after using that range in an unsigned subtraction. The
+patch rejects the request before it changes receiver state. Both hunks
+apply cleanly, both patched files compile, and focused tests passed. The
+verified impact is incorrect receiver configuration. [Local ioctl
+handler](/home/sasha/linux-cve/drivers/media/rc/lirc_dev.c:490) · [ITE
+calculation](/home/sasha/linux-cve/drivers/media/rc/ite-cir.c:197)
 
-## PHASE 1: COMMIT MESSAGE FORENSICS
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [media: ipu-bridge] [Add support] [second CSI-2
-link frequency, 900 MHz, for the OV05C10 / ACPI HID OVTI05C1 sensor].
+- **1.1 Record:** Subsystem `media: rc`. Action verb `Validate`. The
+  patch checks the ordering of the receive-carrier bounds in
+  `LIRC_SET_REC_CARRIER`.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Sean Young
+  <sean@mess.org>` and `Acked-by: Hans Verkuil
+  <hverkuil+cisco@kernel.org>`. The commit carries no `Fixes`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, `Link`, or stable `Cc`
+  trailer.
+- **1.3 Record:** The author identifies an underflow on the
+  `ite_set_rx_carrier_range()` path. The subtraction itself is in its
+  callee, `ite_set_carrier_params()`. The message gives no affected
+  version, crash trace, or field report. Its wording says the low value
+  must be smaller, but the actual patch allows equal bounds.
+- **1.4 Record:** This is an explicit arithmetic correctness fix. The
+  loopback hunk also changes one observable case involving an unset
+  lower bound. [Submitted
+  patch]​(https://lkml.iu.edu/hypermail/linux/kernel/2609.1/18243.html)
 
-**Step 1.2:** Record: Tags present:
-- Signed-off-by: Serin Yeh <serin.yeh@intel.com> (author)
-- Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-- Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com> (media
-  maintainer, committer)
-- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of
-  Fixes/Cc stable is expected for this review and is not a negative
-  signal.
-- Upstream identity: `f9536a8065d9eed0d9114878c56ffc4e5a18bdfc`, author
-  date 2026-04-24, commit date 2026-09-03.
+### Phase 2 — Diff analysis
 
-**Step 1.3:** Record: The body only says the patch supports an
-additional 900 MHz frequency for OV05C10. It does not include a stack
-trace, a version range, or a root-cause writeup. The failure mode is
-documented outside the message: the sensor driver refuses to probe when
-900 MHz is missing from the bridge’s `link-frequencies` property (`no
-link frequency 900000000 supported`, probe returns `-EINVAL`).
+| Step | Record |
+|---|---|
+| 2.1 | **Record:** `drivers/media/rc/lirc_dev.c` adds two lines in
+`lirc_ioctl()`. `drivers/media/rc/rc-loopback.c` removes five in
+`loop_set_rx_carrier_range()`. Two hunks, both within RC. |
+| 2.2 | **Record:** The ioctl previously forwarded any positive upper
+bound to the callback. It now returns `-EINVAL` when the saved lower
+bound exceeds it. Loopback previously rejected both reversed ranges and
+a zero minimum. With the patch, the core rejects reversed ranges, while
+loopback accepts an unset minimum and stores zero. |
+| 2.3 | **Record:** The ITE callback stores both bounds and calls
+`ite_set_carrier_params()`. In receive mode with a nonzero lower bound,
+that helper computes `high_freq - low_freq` using unsigned operands.
+Reversed bounds wrap before the allowance is calculated and clamped. The
+driver then passes that allowance to its hardware programming callback
+and returns success. |
+| 2.4 | **Record:** The ordering check is correctly placed before the
+driver call. Equal positive bounds still work. An omitted lower bound
+still reaches ITE’s explicit zero-minimum branch, which disables
+demodulation. The loopback zero-minimum change is the concrete
+compatibility consideration. |
 
-**Step 1.4:** Record: This is a hardware-enablement fix written as “add
-support.” The table already lists OVTI05C1; the change completes the
-frequency set the sensor driver requires. Without 900 MHz the camera
-does not bind.
+The relevant local implementations are the [LIRC range
+cases](/home/sasha/linux-cve/drivers/media/rc/lirc_dev.c:490), [loopback
+setter and filter](/home/sasha/linux-cve/drivers/media/rc/rc-
+loopback.c:73), [ITE setter](/home/sasha/linux-cve/drivers/media/rc/ite-
+cir.c:285), and [ITE register writer](/home/sasha/linux-
+cve/drivers/media/rc/ite-cir.c:517).
 
-## PHASE 2: DIFF ANALYSIS
+### Phase 3 — Git history
 
-**Step 2.1:** Record: `drivers/media/pci/intel/ipu-bridge.c`, +1/−1. One
-entry in `ipu_supported_sensors[]`. Single-file, surgical.
+- **3.1 Record:** Blame traces the ITE subtraction to `620a32bba4a2`,
+  the original driver, first released in v2.6.39. That release’s LIRC
+  handler already forwarded the bounds without comparing them. In v4.16,
+  `42e0442f8a23` moved the handler and `4957133fe32f` reworked its
+  locking. The loopback rejection traces to `801c73c04ad5`, first
+  released in v2.6.38.
+- **3.2 Record:** There is no `Fixes` target to follow. Inspection of
+  the original driver, historical ioctl, and release ancestry
+  independently establishes when the faulty path existed.
+- **3.3 Record:** Recent local changes to the touched files include
+  `b0ce89f6f6ed` for a LIRC-disabled build failure and `dccc0c3ddf8f`
+  for unregister synchronization. Neither supplies a carrier-order
+  check. The candidate was submitted in a series, but its two hunks
+  stand alone.
+- **3.4 Record:** Sean Young is the listed RC-CORE / LIRC maintainer.
+  His local subsystem history includes a related input-validation fix,
+  `926abc5ff330`, for the `ir_toy` transmit carrier. Hans Verkuil is
+  listed as a media subsystem maintainer. [RC
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:22836) · [Media
+  maintainer roles](/home/sasha/linux-cve/Documentation/driver-
+  api/media/maintainer-entry-profile.rst:384)
+- **3.5 Record:** The candidate uses an existing per-open field,
+  callback, and error code. Comparison with its upstream parent found
+  differences in LIRC unregister and ITE probe, outside the changed
+  path. Applying and compiling the candidate alone confirmed that it
+  needs no companion patch here.
 
-```86:86:drivers/media/pci/intel/ipu-bridge.c
-        IPU_SENSOR_CONFIG("OVTI05C1", 1, 480000000),
-```
+### Phase 4 — Mailing-list research
 
-becomes `IPU_SENSOR_CONFIG("OVTI05C1", 2, 480000000, 900000000)`.
-`MAX_NUM_LINK_FREQS` is 3 (`include/media/ipu-bridge.h`), so two
-frequencies fit the existing array.
+- **4.1 Record:** `b4 dig`, `-a`, and `-w` returned archive errors. The
+  archive mirror yielded three submissions of this patch, v3 17/17, v4
+  17/19, and v5 18/20. All three have the same Git patch ID as the
+  commit. The v5 patch had zero direct replies. On September 22, Hans
+  Verkuil explicitly acknowledged the series. [v3
+  submission](https://lists.openwall.net/linux-kernel/2026/09/04/1685) ·
+  [v4 submission](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/0174
+  4.html) · [v5 submission](https://lkml.iu.edu/hypermail/linux/kernel/2
+  609.1/18243.html) · [Hans’s acknowledgement](https://lore-
+  kernel.gnuweeb.org/linux-
+  media/1885a637-54c9-4478-8ff1-6d01caaf603a@kernel.org/)
+- **4.2 Record:** The v5 message was addressed to `linux-media`, Sean
+  Young, and Mauro Carvalho Chehab, with Rik van Riel and `linux-kernel`
+  copied. The headers establish receipt, and Hans’s separate reply
+  establishes his acknowledgement. [Original v5 message](https://lore-
+  kernel.gnuweeb.org/linux-media/fbda0dc5a43e7430bdf5e7c1ce8648902876f97
+  6.1789460680.git.sean@mess.org/)
+- **4.3 Record:** There was no linked bug report. Searching the media
+  archive for the underflow and the ITE callback returned the three
+  patch revisions. No independent incident, affected-user count, or
+  hardware test was verified.
+- **4.4 Record:** The cover letter says patches 7–17 were new in v3,
+  which accounts for this patch first appearing as 17/17. It became
+  18/20 in v5 with the same diff. The other patches covered locking,
+  teardown, and separate driver fixes. [Series discussion](https://lore-
+  kernel.gnuweeb.org/linux-media/cover.1789460680.git.sean@mess.org/T/)
+- **4.5 Record:** The stable archive mirror returned no subject match.
+  Searching for the ITE callback returned older, unrelated timeout
+  discussions. I found no patch-specific stable nomination, objection,
+  or reason to exclude it in the records examined.
 
-**Step 2.2:** Record: Before, the bridge publishes one link frequency
-(480 MHz) on the OVTI05C1 software-node endpoint. After, it publishes
-480 MHz and 900 MHz. `ipu_bridge_create_fwnode_properties()` copies
-`cfg->link_freqs` for `cfg->nr_link_freqs` entries into the `link-
-frequencies` property. Normal probe path for that HID only. The 480 MHz
-value stays.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.3:** Record: [Hardware enablement / quirk-class table update].
-The bridge is the source of the firmware link-frequency list. The
-OV05C10 driver menu is `{900000000, 480000000}` and it rejects probe
-unless every menu entry is present in that list. A bridge that lists
-only 480 MHz fails the 900 MHz check.
+- **5.1 Record:** The only modified functions are `lirc_ioctl()` and
+  `loop_set_rx_carrier_range()`.
+- **5.2 Record:** LIRC registers `lirc_ioctl()` as `.unlocked_ioctl`,
+  and its compat handler forwards to the same operation. The only
+  invocation of `s_rx_carrier_range` found in the local tree is in this
+  ioctl. ITE installs its implementation during probe, and loopback
+  installs its implementation during initialization. [LIRC file
+  operations](/home/sasha/linux-cve/drivers/media/rc/lirc_dev.c:700) ·
+  [ITE registration](/home/sasha/linux-cve/drivers/media/rc/ite-
+  cir.c:1383) · [Loopback registration](/home/sasha/linux-
+  cve/drivers/media/rc/rc-loopback.c:236)
+- **5.3 Record:** `lirc_ioctl()` reads a `u32` from userspace, takes the
+  device mutex, checks registration, and dispatches. The ITE callback
+  takes its existing spinlock and calls the carrier-programming helper.
+  The loopback callback logs and stores the bounds used by
+  `loop_tx_ir()` to filter carriers. [Ioctl entry](/home/sasha/linux-
+  cve/drivers/media/rc/lirc_dev.c:362) · [Loopback
+  filter](/home/sasha/linux-cve/drivers/media/rc/rc-loopback.c:95)
+- **5.4 Record:** A process with access to the registered `/dev/lircN`
+  node can reach this path through `ioctl()` in process context. The
+  handle starts zero-initialized. The documented range operation saves
+  the lower bound on that handle and uses the carrier ioctl for the
+  upper bound. These cases contain no capability check. [VFS
+  dispatch](/home/sasha/linux-cve/fs/ioctl.c:583) · [LIRC
+  open](/home/sasha/linux-cve/drivers/media/rc/lirc_dev.c:127) · [Range
+  API](/home/sasha/linux-cve/Documentation/userspace-api/media/rc/lirc-
+  set-rec-carrier-range.rst:40)
+- **5.5 Record:** ITE and loopback are the two local implementations of
+  the receive-range callback. Loopback already detected reversed bounds.
+  A nearby precedent for checking a hardware parameter in the core is
+  the send-duty-cycle ioctl. [Duty-cycle validation](/home/sasha/linux-
+  cve/drivers/media/rc/lirc_dev.c:480)
 
-**Step 2.4:** Record: Obviously correct and minimal. Same shape as the
-OV08x40 entry already in this file (`3, 400000000, 749000000,
-800000000`). No API, locking, or allocation change. Extra firmware
-frequencies are ignored by `v4l2_link_freq_to_bitmap()` when at least
-one driver frequency matches, so a 480 MHz-only consumer still matches.
+### Phase 6 — Applicability to this checkout
 
-## PHASE 3: GIT HISTORY
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The Makefile independently reports 7.3.6. Both the
+  unchecked dispatch and the original ITE subtraction are present.
+  [Kernel version](/home/sasha/linux-cve/Makefile:2)
+- **6.2 Record:** `git apply --check --verbose` accepted both hunks. I
+  then applied the exact diff to temporary copies of the files from
+  `HEAD` and compiled both patched translation units against the
+  checkout. No adjustment was needed.
+- **6.3 Record:** Local path-limited history and direct source
+  inspection found no equivalent common check. Loopback’s existing
+  driver-specific rejection leaves ITE exposed to the arithmetic error.
 
-**Step 3.1:** Record: The OVTI05C1 line was introduced by
-`abe3f43438be8` (“media: ipu-bridge: Add OV05C10 to the list of
-supported sensors”, Hao Yao, committed 2025-11-13) as
-`IPU_SENSOR_CONFIG("OVTI05C1", 1, 480000000)`. That commit is in this
-tree. `git blame` attributes line 86 to that commit.
+### Phase 7 — Subsystem context
 
-**Step 3.2:** Record: No Fixes: tag. The incomplete table is the
-original OV05C10 addition, which is in this tree. Not applicable as a
-separate Fixes lookup.
+- **7.1 Record:** **PERIPHERAL** for the verified hardware impact. The
+  shared code is the media remote-control subsystem’s LIRC interface.
+  ITE consumer infrared receivers are the affected hardware, and `rc-
+  loopback` is the software implementation affected by the second hunk.
+  [RC configuration](/home/sasha/linux-cve/drivers/media/rc/Kconfig:252)
+- **7.2 Record:** RC is active in this checkout. The latest 20 path-
+  limited commits include November fixes for carrier validation,
+  locking, teardown, and error handling. Blame nevertheless dates this
+  particular subtraction to the original ITE driver.
 
-**Step 3.3:** Record: Recent history of this file is a series of HID and
-frequency-table updates plus a few real bugfixes (IVSC use-after-free,
-DMI rotation). The closest precedent in-tree is `784e010ed1e1c` (“media:
-ipu-bridge: Add support for additional link frequencies”), which widened
-OV08x40 from one frequency to three. This patch is standalone, not
-“patch X/Y”.
+### Phase 8 — Impact and risk
 
-**Step 3.4:** Record: Serin Yeh has no other commits under
-`drivers/media/pci/intel/` in this tree. Hans de Goede, who reviewed it,
-is the author of much of this table. Sakari Ailus committed it on the
-media tree.
+- **8.1 Record:** The hardware impact concerns kernels built with RC
+  core, LIRC, and `CONFIG_IR_ITE_CIR`, on a system with the
+  corresponding receiver. `CONFIG_RC_LOOPBACK` exposes the software-
+  driver behavior. The checkout’s existing `.config` disables RC core,
+  so I enabled the relevant definitions for the isolated object builds.
+  [RC build wiring](/home/sasha/linux-cve/drivers/media/rc/Makefile:6)
+- **8.2 Record:** The trigger is a reversed range on the same open
+  handle. It is deterministic and requires device access. An
+  unprivileged process can reach the handler if local permissions allow
+  that access. Deployment permissions and trigger frequency are
+  unverified.
+- **8.3 Record:** **MEDIUM severity.** The ioctl reports success for an
+  impossible interval, and the ITE receive path calculates a hardware
+  tolerance from a wrapped difference. The subsequent clamp limits the
+  programmed allowance. I found no evidence establishing a panic, memory
+  corruption, or privilege escalation.
+- **8.4 Record:** **Moderate benefit, low risk.** The guard prevents
+  incorrect receiver programming before any state change. The main
+  compatibility cost is specific and tested: setting only an upper bound
+  on a fresh loopback handle now succeeds and stores a zero minimum,
+  where it previously returned `-EINVAL`.
 
-**Step 3.5:** Record: No in-tree prerequisite. The macro,
-`nr_link_freqs`, and the OVTI05C1 row already exist. `git merge-base
---is-ancestor f9536a8065d9 HEAD` is false; the parent `a15976e69b1c` is
-also not in HEAD, but the patched line matches this file exactly, so the
-patch does not depend on that parent’s other changes.
+### Phase 9 — Stable decision
 
-## PHASE 4: MAILING LIST AND EXTERNAL RESEARCH
+- **9.1 Record:** The evidence for backporting is the verified ioctl-to-
+  hardware path, the age of the bug, clean applicability, successful
+  compilation and boundary tests, and the maintainer acknowledgement.
+  The counterweights are the limited hardware population and the change
+  to loopback’s fresh-handle behavior. Physical receiver behavior and
+  field incidence remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:8)
 
-**Step 4.1:** Record: `b4 dig -c f9536a8065d9` found a single revision:
-[PATCH v1]
-https://patch.msgid.link/20260424021913.48020-1-serin.yeh@intel.com
-(2026-04-24). Hans de Goede replied on 2026-04-28: “Thanks, patch looks
-good to me” and gave Reviewed-by. No NAK, no requested changes, no Cc:
-stable in the thread. Applied version is v1.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Both patched objects compiled.
+Tests of the extracted patched branches and loopback setter passed,
+including rejection without changing stored bounds. |
+| Fixes a real user-facing bug | PASS | The local ioctl accepts reversed
+bounds and the ITE callback returns success after consuming them. |
+| Important issue | PASS | Silently programming receiver tolerance from
+wrapped arithmetic is a concrete device malfunction of moderate
+severity. |
+| Small and contained | PASS | Two inserted lines and five deleted lines
+across two RC files. |
+| No new feature or API | PASS | The patch validates existing ioctls and
+uses their existing error convention. |
+| Applies to the local tree | PASS | Both hunks applied verbatim to
+v7.3.6. |
 
-**Step 4.2:** Record: Original recipients were linux-media, Sakari
-Ailus, Jimmy Su, and Sarang Sapre. The subsystem maintainer applied the
-patch.
+- **9.3 Record:** No exception category is needed. This is a direct
+  correctness fix.
+- **9.4 Record:** Take the upstream patch as written for this checkout.
+  The verified receiver-programming error justifies the small, tested
+  change.
 
-**Step 4.3:** Record: User impact is outside the commit message and is
-verified:
-- Ubuntu kernel-team SRU (2026-04-23, bug 2147409) shows `ov05c10
-  i2c-OVTI05C1:00: no link frequency 900000000 supported` and `probe ...
-  failed with error -22`. After the bridge change the sensor binds.
-- intel/ipu6-drivers PR 427 (merged 2026-03-18) adds this frequency so
-  the 2888x1808@30 mode, which uses link-frequency index 0 (900 MHz),
-  can run. The driver still also has the 2800x1576 mode at 480 MHz.
-- intel/ipu7-drivers issue 71: on HP EliteBook X G2i the in-tree table
-  lists only 480 MHz and the module runs at 900 MHz, so no media graph
-  forms. Reporters identify upstream `f9536a8065d9` as the bridge fix,
-  landed in 7.4.
+### Verification
 
-**Step 4.4:** Record: The ipu6-drivers series also changes the out-of-
-tree `ov05c10.c` mode table and an INT3472 GPIO delay. Those are
-separate. This bridge hunk stands alone: the current out-of-tree driver
-already lists both frequencies and fails probe if either is absent.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, `HEAD`, Makefile, and exact-subject
+path-limited history. Located `e252955466d7` on `origin/master` and read
+its full message and trailers. The project-specific memory directory had
+no memory index. |
+| 2 | Compared the supplied blob IDs, `git show --stat --patch`, and
+both local functions. Read the signedness, subtraction, clamp, hardware
+register write, loopback filter, and zero-minimum ITE branch. |
+| 3 | Ran line-limited blame on all three relevant files, inspected the
+introducing commits and historical sources, and checked adjacent release
+tags with `git merge-base --is-ancestor`. Examined recent file history,
+author history, function-name history, maintainer entries, and the diff
+against the upstream parent. |
+| 4 | Ran `b4 dig -c`, retried the lookup, and ran `-a` and `-w`. Direct
+lore access returned archive errors, including HTTP 403. Retrieved the
+original mail from a mirror, read the v5 thread and acknowledgement, and
+computed patch ID `182de87de6f90df1948d3f6a9abf7a66e59caa09` for each of
+v3, v4, and v5. Searched the media and stable archives by subject and
+callback. |
+| 5 | Semcode was unavailable. Used source searches to trace native and
+compat dispatch, file-handle initialization, device registration, both
+callback assignments, callback invocation, and the two consumers.
+Checked the UAPI documentation and nearby validation. |
+| 6 | Confirmed the relevant working files matched `HEAD`, ran the
+clean-apply check, and applied the patch to temporary copies. Built
+`lirc_dev.o` and `rc-loopback.o` and verified that the objects contain
+the affected function symbols. |
+| 7 | Read RC Kconfig, Makefile, maintainer records, and the 20 most
+recent local RC commits to establish scope and activity. |
+| 8 | Compiled and ran isolated assertions against the patched ioctl
+cases and actual loopback setter. Ordered, equal, reversed, unset-
+minimum, zero-bound, and missing-callback cases all passed. Checked
+stored state after rejection. No live ITE receiver or end-to-end
+hardware test was verified. |
+| 9 | Checked mainline ancestry, the local stable rules, diff size, API
+scope, build results, and behavioral results against all six criteria.
+The decision relies on the verified configuration error and fix. |
 
-**Step 4.5:** Record: No stable-list discussion of `f9536a8065d9` was
-found. Ubuntu carried the same one-line change as a SAUCE backport
-before it was upstream.
+**YES**
 
-## PHASE 5: CODE SEMANTIC ANALYSIS
+ drivers/media/rc/lirc_dev.c    | 2 ++
+ drivers/media/rc/rc-loopback.c | 5 -----
+ 2 files changed, 2 insertions(+), 5 deletions(-)
 
-**Step 5.1:** Record: No function body changes. Data change in
-`ipu_supported_sensors[]`, read by `ipu_bridge_connect_sensors()`,
-`ipu_bridge_connect_sensor()`, `ipu_bridge_ivsc_is_ready()`, and
-`ipu_bridge_create_fwnode_properties()`.
-
-**Step 5.2:** Record: `ipu_bridge_init()` is called from
-`drivers/media/pci/intel/ipu6/ipu6.c`,
-`drivers/staging/media/ipu7/ipu7.c`,
-`drivers/media/pci/intel/ipu3/ipu3-cio2.c`,
-`drivers/media/pci/intel/ivsc/mei_csi.c`,
-`drivers/media/i2c/cvs/core.c`, and atomisp. It runs at device probe
-when the ACPI camera graph is missing. Only the OVTI05C1 iteration uses
-this row.
-
-**Step 5.3:** Record: The property writer stores a
-`PROPERTY_ENTRY_U64_ARRAY_LEN` of `cfg->link_freqs`. No allocation size
-depends on a hardcoded 1; the count is `nr_link_freqs`.
-
-**Step 5.4:** Record: Reachable on laptops whose ACPI HID is OVTI05C1
-and which use the IPU bridge. Not a syscall hot path. The out-of-tree
-`ov05c10` probe parses that endpoint and returns `-EINVAL` if 900 MHz is
-absent. There is no `drivers/media/i2c/ov05c10.c` in this tree; the in-
-tree half of the contract is the bridge table, which this tree already
-has.
-
-**Step 5.5:** Record: The same “every driver menu frequency must appear
-in firmware” loop exists in in-tree sensors (`ov13b10`, `ov08d10`,
-`ov5675`, and others) and in `drivers/media/i2c/ov05c10.c` from
-intel/ipu6-drivers. Multi-frequency `IPU_SENSOR_CONFIG` rows are already
-the pattern for OV08x40 and OV8856.
-
-## PHASE 6: THIS TREE
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
-`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`. The buggy row is present at
-`drivers/media/pci/intel/ipu-bridge.c:86`. `git log -S 900000000 --
-drivers/media/pci/intel/ipu-bridge.c` is empty. The bug has been in-tree
-since the OV05C10 row landed in November 2025.
-
-**Step 6.2:** Record: Clean apply. The surrounding lines (`OVTI02E1`
-above, `OVTI08A1` below) match the submitted diff. No structural drift
-in this array slot.
-
-**Step 6.3:** Record: No other fix for the 900 MHz OVTI05C1 frequency is
-in this tree.
-
-## PHASE 7: SUBSYSTEM
-
-**Step 7.1:** Record: [Intel IPU ACPI camera bridge,
-`drivers/media/pci/intel/`] [IMPORTANT for IPU laptops, peripheral for
-everyone else]. It is the in-tree piece that builds the camera firmware
-graph.
-
-**Step 7.2:** Record: The file is actively updated with sensor HIDs,
-link frequencies, and DMI quirks through 2025–2026. The OV05C10 row is
-part of that ongoing hardware-support list, not a new subsystem.
-
-## PHASE 8: IMPACT AND RISK
-
-**Step 8.1:** Record: Platform-specific. Laptops with an OV05C10 (ACPI
-OVTI05C1) on Intel IPU6/IPU7, including HP EliteBook X G2i boards
-reported upstream. Other sensors are untouched.
-
-**Step 8.2:** Record: Trigger is probe of that sensor. It happens every
-boot on the affected machines. An unprivileged user does not need to do
-anything; the camera simply never appears. Confirmed by Ubuntu and the
-ipu7-drivers report.
-
-**Step 8.3:** Record: [Camera probe failure / no media graph, `-EINVAL`]
-[HIGH for those users]. Not a panic, data corruption, or privilege bug.
-The device does not work.
-
-**Step 8.4:** Record: Benefit is high for those laptops and zero
-elsewhere. Risk is very low: one constant in an existing slot, 480 MHz
-retained, array bound already allows two frequencies, reviewed by the
-ipu-bridge reviewer and applied by the media maintainer. A separate
-INT3472 power-on delay (`844982d3b993`, also reported as needed for a
-cold-boot first frame) is not required for this frequency check to be
-correct.
-
-## PHASE 9: SYNTHESIS
-
-**Step 9.1:** For: real probe failure on shipping hardware; one-line
-change; code and macro limits already in 7.3.6; same pattern as existing
-multi-frequency rows; maintainer review; user logs and a distribution
-backport. Against: worded as “add support”; the sensor driver itself is
-still out of tree, so the in-tree effect is the published property those
-drivers consume; no crash or CVE. Unresolved: no stable-list thread
-either nominating or rejecting it.
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. One-line table update, reviewed
-   by Hans de Goede, same pattern already in this file. Ubuntu tested
-   streaming after the equivalent change.
-2. Fixes a real bug that affects users? PASS. OV05C10 probe fails when
-   900 MHz is omitted; reporters on 7.0/7.1/7.2-class kernels hit it.
-3. Important issue? PASS as hardware enablement (camera does not work).
-   It is not a crash, deadlock, or corruption bug.
-4. Small and contained? PASS. 1 line, 1 file.
-5. No new features or APIs? PASS. No new HID, ioctl, or driver. It fills
-   in a frequency on an existing sensor entry. That is the device-ID /
-   hardware-support exception, not a new feature.
-6. Applies to this tree? PASS. The OVTI05C1 row and `MAX_NUM_LINK_FREQS`
-   of 3 are present; the diff context matches.
-
-**Step 9.3:** Record: Hardware-support update to an existing driver
-table (additional link frequency for an already-listed sensor). Same
-class as device-ID and quirk additions that stable takes so specific
-hardware works.
-
-**Step 9.4:** Backport it to 7.3.6. The bridge already claims OV05C10
-support and then advertises a frequency list the sensor cannot probe
-with. The fix keeps 480 MHz, adds 900 MHz, and does not change any other
-sensor.
-
-Verification:
-- [Phase 1] `git show -s --format=fuller f9536a8065d9`: subject, body,
-  and sign-offs match the candidate. Author Serin Yeh, committer Sakari
-  Ailus, Reviewed-by Hans de Goede. No Fixes/Cc stable tags.
-- [Phase 2] Local `ipu-bridge.c:86` is `IPU_SENSOR_CONFIG("OVTI05C1", 1,
-  480000000)`. `MAX_NUM_LINK_FREQS` is 3. Property copy is
-  `PROPERTY_ENTRY_U64_ARRAY_LEN(..., cfg->nr_link_freqs)` in
-  `ipu_bridge_create_fwnode_properties()`.
-- [Phase 2] `v4l2_link_freq_to_bitmap()` enables every firmware
-  frequency that matches a driver frequency and fails only when the
-  bitmap stays empty.
-- [Phase 3] `git blame -L 80,90` and `git show abe3f43438be8`: OVTI05C1
-  added 2025-11-13 with only 480 MHz, and that commit is in HEAD. `git
-  log -S 900000000 -- drivers/media/pci/intel/ipu-bridge.c` is empty.
-  Precedent `784e010ed1e1c` widened OV08x40 the same way.
-- [Phase 3] `git merge-base --is-ancestor f9536a8065d9 HEAD` exit 1.
-  `git describe --contains f9536a8065d9` reports `next-20260904~81^2`,
-  not v7.3.6.
-- [Phase 4] `b4 dig -c f9536a8065d9` and the saved mbox: v1 only, lore
-  `20260424021913.48020-1-serin.yeh@intel.com`. Hans de Goede Reviewed-
-  by, no NAK. `b4 dig -w`: linux-media and Sakari Ailus were on the
-  patch.
-- [Phase 4] Ubuntu SRU 167328/167329: probe log `no link frequency
-  900000000 supported`, error `-22`, fixed by this one-line change.
-  ipu6-drivers `ov05c10.c` menu is 900 MHz then 480 MHz, and the parse
-  loop fails if either is missing. ipu7-drivers issue 71 reports the
-  same 480-only table on HP EliteBook X G2i.
-- [Phase 5] `ipu_bridge_init()` callers: ipu6, ipu7, ipu3-cio2, mei_csi,
-  cvs, atomisp. No in-tree `ov05c10.c`.
-- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile `7.3.6`. The
-  patched line matches the submitted context, so the backport applies
-  cleanly.
-- [Phase 8] Failure mode verified from the driver check and the
-  Ubuntu/HP reports: sensor probe fails, camera does not appear.
-  Severity HIGH for those platforms, not a kernel oops.
-- UNVERIFIED: No stable@vger discussion of this SHA was found; that
-  search did not turn up a rejection either. The INT3472 delay commit
-  was not reviewed here and is not part of this verdict.
-
- drivers/media/pci/intel/ipu-bridge.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/media/pci/intel/ipu-bridge.c b/drivers/media/pci/intel/ipu-bridge.c
-index 4d292ee2be595..a88c05edbddcd 100644
---- a/drivers/media/pci/intel/ipu-bridge.c
-+++ b/drivers/media/pci/intel/ipu-bridge.c
-@@ -83,7 +83,7 @@ static const struct ipu_sensor_config ipu_supported_sensors[] = {
- 	/* Omnivision OV02E10 */
- 	IPU_SENSOR_CONFIG("OVTI02E1", 1, 360000000),
- 	/* Omnivision ov05c10 */
--	IPU_SENSOR_CONFIG("OVTI05C1", 1, 480000000),
-+	IPU_SENSOR_CONFIG("OVTI05C1", 2, 480000000, 900000000),
- 	/* Omnivision OV08A10 */
- 	IPU_SENSOR_CONFIG("OVTI08A1", 1, 500000000),
- 	/* Omnivision OV08x40 */
+diff --git a/drivers/media/rc/lirc_dev.c b/drivers/media/rc/lirc_dev.c
+index 9a97383dd9b57..f7b8f1f66d9bc 100644
+--- a/drivers/media/rc/lirc_dev.c
++++ b/drivers/media/rc/lirc_dev.c
+@@ -492,6 +492,8 @@ static long lirc_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 			ret = -ENOTTY;
+ 		else if (val <= 0)
+ 			ret = -EINVAL;
++		else if (fh->carrier_low && fh->carrier_low > val)
++			ret = -EINVAL;
+ 		else
+ 			ret = dev->s_rx_carrier_range(dev, fh->carrier_low,
+ 						      val);
+diff --git a/drivers/media/rc/rc-loopback.c b/drivers/media/rc/rc-loopback.c
+index 53d0540717b36..9d56e77c9351f 100644
+--- a/drivers/media/rc/rc-loopback.c
++++ b/drivers/media/rc/rc-loopback.c
+@@ -74,11 +74,6 @@ static int loop_set_rx_carrier_range(struct rc_dev *dev, u32 min, u32 max)
+ {
+ 	struct loopback_dev *lodev = dev->priv;
+ 
+-	if (min < 1 || min > max) {
+-		dev_dbg(&dev->dev, "invalid rx carrier range %u to %u\n", min, max);
+-		return -EINVAL;
+-	}
+-
+ 	dev_dbg(&dev->dev, "setting rx carrier range %u to %u\n", min, max);
+ 	lodev->rxcarriermin = min;
+ 	lodev->rxcarriermax = max;
 -- 
 2.53.0
 
