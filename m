@@ -1,99 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797881922;
-	b=YAutS1PK4B/RTjSWk2TFQUEKgR2OdIMCGhvMUsajeBi2jydBOwxidk1LU2FUtzowwRU3
-	 kmK+WQV3AScOx0oEGQK/ebAMsh0nSnH/owlntoTLEN3px6/rlNYv3l57SA4+BPtPRxqtv
-	 YJzYDb5tww2j0c2KczGm3tycCaM2UnqS0h3zWaOrqq8gnRgVm92MB2sLqKC0+js3/Nfvs
-	 FNyYmMPIoUUy4TA0w08c12GuL2L+BRlgUMScCRvD/3UZJkBJPrX9OVT6QppPpxgsYilTo
-	 ujdgIL9J2eLXTyCyEDFZlIO+0wOMGUxkb8FGi5othtkT6GneXQ4pYCWL7xWT1yN/Qpg==
+	t=1797882478;
+	b=io1k6rlIzdeVLNlARbWuctAFzgsgbt8UzgLeCndrgT7udyEXcYzhlWfnrO/O1zyU79hb
+	 X4eU9s6OiylV2DxbDseBQmx7VQzzUlSABH4phKwGvLaJ9hgDV51Si3b/sWIjeWuBfknbB
+	 +7nPWWPUDE7mWFYzpZl9ara8d3nyyxzELo4bWWQdioSpMRiVVoSUlrngvaKJ7dA+rfQMw
+	 qrrXig6qZ5j6eCPnX5GgIqZt3QV7Kf6qBYbFEf01CMSF76ERsLwk0llCEjVBv0gYkAFWU
+	 n5mn/kR5tLUieWowTQ/LMv+TfVwM2GitysWoBEq3Isw4NJVex30KheatI2QbPzeimSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797881922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797882478;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Wiyv8pofbwEAHjMb7RaENnNt6rBeCHVf4fpiC3muPaE=;
-	b=uTD5A2CORUfCgsIN+qAswzUvi5VhgsjG2xouFyY+euC8jiVylICubj2qjbjHOHcyUDTV
-	 XuZ1NN3wioRuD/w1MzhYKwC0Eq32dFoogNPoIOL8I+vCIbZG3RVOKEzpjmetrxH7ievtV
-	 Z2p+cLcSLSt0fTRVFzuL29Hzruxmtr6rysEziiMnzFdtfpYvQIf3iZ/odPuHq6syz54nX
-	 nXzsIA+WsJB77ZolwrUJsPUoKdZXszMtohRifADeu4Uv0B0YdcfuOUmeZQE3GDraNWOJM
-	 OIy6+uUbS6qTIzUtR6ZVt42E136nObbEI4Asy8NYPfgtctTaDaL/qBY5y3yQxV3j/oQ==
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=vdbTJBcUHD/1HB3MPjBUEkIBFy8NhXmFpUVkZ+jJgLU=;
+	b=4k0Uk/4OIh6dXPUTQ0beoGh4H8EF3iMZYq/Yt7Y+H+iQNJLQLGQvursvgFIEz5mK10kC
+	 KVyB/8Ea+ZBAyvyKgQlEmaCJuwWLzBjbY8pqY/lrPl/2OPYOX1B051lSdK6SIG8NEnqIE
+	 JhGpLjoP/b8UFkQyza0xUZZOXvxaMnDyrbvUuD+H1xewwi7HP539J7dRy2jW63Ka/68tn
+	 uMRNXuqNdBYhWlYfOCp6UNcoibubIlATwyzDphM4GI0OQe3DGkIugpEmJ/GW1ITo/nBUe
+	 TVhxXFAO9Icl+2gBNZFhqQEDhuPROdubrLiQqeBMXbUwNdjFDn3PYqS9+ZF5BlDcYGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FTBxQpvN;
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=JmpjrVsQ;
+	arc=none smtp.remote-ip=209.85.222.179
+Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA5B606A334
-	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 19:38:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEA5B606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74412606A31A
+	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 19:47:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74412606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FTBxQpvN
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c59a1620ef2so24146466b.1
-        for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 11:38:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=JmpjrVsQ
+Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-94f7bb4890dso594868985a.1
+        for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 11:47:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797881920; x=1798486720; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Wiyv8pofbwEAHjMb7RaENnNt6rBeCHVf4fpiC3muPaE=;
-        b=FTBxQpvNF5sGoL7GG8Ctzzfw14Uu+aOX2Ef8oLQRj4s6hQKPvPHIWx3jCOJvo8vv7m
-         IYJ95ENO4PvWpOzq3BQgLHdZvWKS3twp084DHDLLi2/+U0hAwIqcSA+0BRhppWw78m5o
-         jC6imFXxI3Mt1fhsyVgUT4IIXvaN6tFJXzcn7SerjEiZ530iemAd/3fZ66ZIqyvxuxp3
-         Qxj/Gz+KrAX9Uwe0I9PD5DAmBhEXdsqQcYOn/NY90w1oxuqE1+GyK/fWIMSYukWk8HeK
-         8lPcXw2Hsy6zyeUJqsqI99VJnwss7lc2TuON37ivydwMvE21+wlWo369a0JFoyNmDye7
-         6Iug==
+        d=ziepe.ca; s=google; t=1797882476; x=1798487276; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vdbTJBcUHD/1HB3MPjBUEkIBFy8NhXmFpUVkZ+jJgLU=;
+        b=JmpjrVsQxNAwuct7VKIG+88bB7rpaELqyS5/kNqfiTh/WzrwPdcETxCaGC5qPIQndm
+         YD9knBe0qLokROPL/+WnbiQ2qoibSf1iuJqMof/AHBJMmNCg/oGKY9RcacOKxbHyTlbc
+         6GF9R0e37mG1wt9Umd+faZsPFl2WvoPV5ugn1dIL7TyoG09w16c8Q3xtY1hGeW17iszw
+         +0NGqH3ZnUsJCIYNeAUrLVr7OgjUFYYcc+o1F68x7p9edfXVp0cHqxK0TzXn43ekpnXq
+         vX7cxigL+mk5H6E1bhyOQnmqRpGpsALz31a682wmSnXNRiulHvIpX73+tV9dwNJrnoZr
+         Bknw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797881920; x=1798486720;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Wiyv8pofbwEAHjMb7RaENnNt6rBeCHVf4fpiC3muPaE=;
-        b=Zq+Sq8keEzb8jx2+1/HDytTEG2W+3JaB3TKvRveEDYcYU6dgBv6kKQGFnDurYpEUxh
-         Le+38zmrt5oo63CPSgJgMVdAGFDmo/XjYn+uLJGDRdaTTvOP+hLLb3qKXKMjaE5R59h1
-         ijJOjXNGkcCPNdPR07fTBFutuRTrqXReN1r/b8tjoLjlJjt9arcWgnaDew/FZbzzs0CE
-         4EkKJYE38BYcoEVNANvTpt49GFwq9JLUhv5Rrspjna08OulDTHIH/jQMrCIaO/5XeWjf
-         PxK66SRlmQuH18+q/ULbW0ZxfuWJy8yUkce3QysR4sNNP6zkOvcin1kZezC6+IbQoFgy
-         BB7A==
-X-Forwarded-Encrypted: i=1; AL+hErGvJjv8iiZOUDPm6wUwahrUshvxOw2GjmTTs2rqN4wxnNcUU7k2sFBORs7FKMoPknf/vgTWmjzxT4nTXg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFrxN7Cynwn/Ki29NjQGMefSY/geMxUqwPpTeChYmGCJW1fE3Q+
-	/xKdlGiI5plKKDkwkUgbb4QlOVHF0DMINxl/tg4TA4hr+HdE/lIAzHMUMMNeCBX178c0Q4zP
-X-Gm-Gg: AZFdTZc4LOkXAk3Wy6COLthjD5Nys2dk4kV5M4Jf3nBvRcPt2wx2R/yNJj/vyuyx/5P
-	HnTVgAEru/stwJN0ExHrdFXAR18L1Rrs9zk0zJWvymkoHzNb1qAg7J60h7JUf8X08wND8wfg9wR
-	Ne/GN866O1IpOqZ4r3NW9u0L2vseGaIvhcOD8cHPb+APumXF3NX7S+LM8JFy6ZQrt0HNIYapuXS
-	9r27TnuifaV1sPJSNwc+5tJlX7IxKUaiYAhIVUIEwVRMeDJJECXC/KlD8vnEmbjOrqGX333FpGi
-	rQ+xoNb+2yRojJQVg9tWdWjhXWGOYwwJfbnaodCVSiKU7zTtqYGcr7fta6ZfejMpeCNnLO8nOEm
-	uHx6SQQZljSZXhmoKXnxj0NfkJcCclWysM1PFAFACyHwe6SbE4GYWBUxkVa/IMCB2fZRZrEMzS2
-	DGPk7R50PhbHHHIGyxuDc2nknkt2GyogKKOIs9mxFcE1ojg8Wf+OQ3pv7gpg2GSeaQkvklcMw7u
-	fVXIR5Wz6VPs6UWkavOjRd8n7eN44LYvwkJ1+aVNSt/XiRTRFGMfA96pbKq5HZ/ekvWHIFTFzH5
-	bVpDQAAlQUgGTdoqe2SUR302Sxqb+nwWloSAwD6rgsIYjwuea4CxNebfgE2Ypre+b4+m4bCn029
-	WgdHfrxAeCs0JXdm/5dkSP/lmmpY1Dn5EBFPnmbxli9VeZ0s=
-X-Received: by 2002:a17:907:72c3:b0:c51:5f6:cf70 with SMTP id a640c23a62f3a-c599c2007aamr439210466b.1.1797881919960;
-        Mon, 21 Dec 2026 11:38:39 -0800 (PST)
-Received: from localhost ([178.214.243.78])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5ca76bsm186874266b.19.2026.12.21.11.38.38
+        d=1e100.net; s=20260707; t=1797882476; x=1798487276;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vdbTJBcUHD/1HB3MPjBUEkIBFy8NhXmFpUVkZ+jJgLU=;
+        b=g9geS40zvDjWV4pZ3cREf8ZsfnM/yIc0y00yl419XDEkaUZJQVMQhjLLpDX0ovEu3l
+         WpyZybq7X8AX1iZuMHssS4B0i1ReJ7040KdRHsyb7UaQMJvFEUeDeS45jb2vrClp8iC0
+         h2Gtx/pTggfwPNuIKb7m7spTNhxw9sZSJQUxJwByk/MoCzYBxnVbFwWZxdhI5Mt4cH+W
+         QfcveeO5RGHKoHTnaGQzph4OTbKm8Fxt0zR3RTl2Q7Kov9Td8t7slCuKXr5hzEu2dZOv
+         uJy8jhps0FgOIBQd9UYn9+Logp8yvIMhD4KhoTnKW9lxlc4mS8JpKKZirzUTlMED5UmE
+         PJVg==
+X-Forwarded-Encrypted: i=1; AL+hErEVkeUxZ42ipnkwLj441xhwt9jLQd1AXBW3L/5uOihQE4PvcdYkqWK4cVZodmFhs8zbueGho5MnMHK87A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZ87al1XI7Tzkua0xsUZ8tV6d2hfDsg3vnQokfHIr5hCNxlF20
+	c4IaQbfMfFhMXImRM1yKv/RRI7KyDMWA1PNHgZsW5rS5ht+wZIHSqtUoirxD5B3Zj28=
+X-Gm-Gg: AZFdTZeKG7gPUT6k2LG9WCxAmsinWqQIuPJRUWhixt+zMiIfxiNQpR2LO7IHTvba0tB
+	YS+3WW02/302TB1UB41bKdwRIzuVNWl5m93aj2eYaH2wm79WVIA1HJ4odGhEEIFH5uLVGWxtSCu
+	3l2sK3Ta3PhOhmhWw543LWJF83KsTzJo1a2zlWeSYD5A/lRAfhgrtjsimiAVNbmqP/zg83BohfZ
+	V+zrGj/dxo9K0HGKskWvMvos+xlSDvdQ5K8SuDWtFkp756kSH0hHSLYXvUyaEevDmkW92AJc6if
+	DLZIeACqL6hEGozcTraMgNwCSpiIdiLi0np6YlnStdPq80ZmDGb0/ct6CUM/r/JN4cnbE9kOnD1
+	k5/Zs9+yozqDkgQYwIdV85qZce1ejSgi/Gqvd8DMcqMz+hIEFSIv3ROQ/+/OcDGgoMvkoppVwU+
+	HMRxS55lHfMqGK28kgK3YM6xlXRYEln/mtQR8xLBkcdZrIXBeSxV8Mdg+ckZqGfssJUgOytLInq
+	np9UoW1/pCjhuAtu/0J3u+cv3K6DZCQQ+pkeGfIIE3ZKIjDG9pgeiJG0vicudLdpzSrt7qdn3r3
+	1M1btICvYbIkUTwKrhMI+983jJ9KDaKadI3dBX3pxI4pmiNn0+w7zUJeFTMfEVtV1HOdqPM0gSH
+	hng6EYvRY1KaTXT8BUJKOJOVxLsd/BTk=
+X-Received: by 2002:a05:620a:44cc:b0:955:7112:6f8 with SMTP id af79cd13be357-95571121151mr329571385a.71.1797882476362;
+        Mon, 21 Dec 2026 11:47:56 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951def4cfb0sm626413585a.13.2026.12.21.11.47.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 11:38:39 -0800 (PST)
-From: Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>
-To: christian.koenig@amd.com
-Cc: alexander.deucher@amd.com,
-	phasta@kernel.org,
-	sumit.semwal@linaro.org,
-	Chong.Li@amd.com,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	linux-media@vger.kernel.org
-Subject: [RFC PATCH 2/2] drm/amdgpu: Prune signaled TLB fences from a per-VM worker
-Date: Tue, 22 Dec 2026 00:38:33 +0500
-Message-ID: <20261221193833.208416-3-mikhail.v.gavrilov@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221193833.208416-1-mikhail.v.gavrilov@gmail.com>
-References: <20261221193833.208416-1-mikhail.v.gavrilov@gmail.com>
+        Mon, 21 Dec 2026 11:47:55 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xfjMR-00000001OJT-1BBs;
+	Mon, 21 Dec 2026 15:47:55 -0400
+Date: Mon, 21 Dec 2026 15:47:55 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
+	linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 00/37] coco: guest: Add a shared-granule allocator
+ for host-shared memory
+Message-ID: <20261221194755.GF134039@ziepe.ca>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <00e6c54c-3529-426d-9b1e-e122a8a6de20@kernel.org>
+ <yq5av74rj4gm.fsf@kernel.org>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -103,166 +136,36 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <yq5av74rj4gm.fsf@kernel.org>
 
-When each page table update encounters a busy predecessor, the walk
-in amdgpu_vm_tlb_flush() leaves completed predecessors linked in
-vm->last_seq_flush. The first update after a pause can then spend
-milliseconds releasing fences accumulated during the burst.
+On Thu, Dec 17, 2026 at 09:15:45PM +0530, Aneesh Kumar K.V wrote:
+> "David Hildenbrand (Arm)" <david@kernel.org> writes:
+> 
+> > On 12/16/26 06:37, Aneesh Kumar K.V (Arm) wrote:
+> >> 
+> 
+>  [ ... 300 lines skipped ... ] 
+> 
+> >>  mm/Makefile                                   |   1 +
+> >>  mm/cc_shared.c                                | 245 ++++++++++++++++++
+> >
+> > Looking at the diff ... this feels misplaced in core-mm.
+> >
+> > As discussed off-list, it's just a coco-specific wrapper around the basic page
+> > allocator interface.
+> >
+> > Is there maybe some place in drivers/virt/coco ? Or if that's for some reason
+> > not doable, something new in virt/coco ?
+> >
+> > Long story short: I don't think core-mm should be involved in this :)
+> 
+> How about moving the allocator code to drivers/virt/coco/page_alloc.c?
 
-Checking the latest head from a worker can run into the same busy
-predecessor over and over. Instead, take a reference to the head and
-revisit it about 8 ms later. This lets the worker start behind newer
-updates even while the VM is busy.
+It seems weird to put an allocator that alot of built in code will use in a
+drivers/ directory..
 
-Check whether to queue the worker every 128th update, and only if
-the synchronous walk found a predecessor. Limit each pass to 256
-unlink attempts. On budget exhaustion, requeue the work with the
-same starting node. Otherwise, sample the head again and stop if
-it hasn't moved. Disable the work synchronously before dropping the
-worker's reference and releasing the VM's chain.
+So I'd go to virt/lib/ probably
 
-Keep the synchronous walk and amdgpu_vm_tlb_seq() unchanged. A busy
-predecessor can still defer cleanup to the next update or VM teardown.
-
-On an RX 7900 XTX, four clients repeatedly mapped and unmapped a
-4 KiB GTT buffer for 1.7 seconds per burst. After pauses of 20 to
-150 ms, 59 of 84 first UNMAPs took at least 1 ms. With background
-pruning none did. The maximum fell from 19.111 ms to 0.942 ms.
-
-Signed-off-by: Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>
----
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c | 58 +++++++++++++++++++++++++-
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h |  5 +++
- 2 files changed, 62 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-index 6aebb5524a94..1e93381ea162 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-@@ -30,6 +30,7 @@
- #include <linux/dma-fence-chain.h>
- #include <linux/interval_tree_generic.h>
- #include <linux/idr.h>
-+#include <linux/jiffies.h>
- #include <linux/dma-buf.h>
- 
- #include <drm/amdgpu_drm.h>
-@@ -1010,6 +1011,53 @@ uint64_t amdgpu_vm_tlb_seq(struct amdgpu_vm *vm)
- 	return tlb_seq;
- }
- 
-+/* Sample busy chains occasionally and give the older updates time to finish. */
-+#define AMDGPU_VM_TLB_GC_INTERVAL	128
-+#define AMDGPU_VM_TLB_GC_BATCH		256
-+#define AMDGPU_VM_TLB_GC_DELAY		msecs_to_jiffies(8)
-+
-+static void amdgpu_vm_tlb_gc(struct work_struct *work)
-+{
-+	struct amdgpu_vm *vm = container_of(to_delayed_work(work),
-+					    struct amdgpu_vm, tlb_gc_work);
-+	struct dma_fence *anchor = vm->tlb_gc_anchor;
-+	struct dma_fence_chain *chain;
-+	struct dma_fence *head;
-+
-+	/* Resume at the same node until we reach a busy link or the end. */
-+	if (anchor && dma_fence_chain_prune(anchor, AMDGPU_VM_TLB_GC_BATCH)) {
-+		queue_delayed_work(system_dfl_long_wq, &vm->tlb_gc_work, 0);
-+		return;
-+	}
-+
-+	/*
-+	 * The latest predecessor may still be busy on every update. Keep a
-+	 * reference to this head so the next pass can start behind new work.
-+	 * Stop sampling if the head has not moved.
-+	 */
-+	rcu_read_lock();
-+	head = dma_fence_get_rcu_safe(&vm->last_seq_flush);
-+	rcu_read_unlock();
-+
-+	chain = to_dma_fence_chain(head);
-+	if (head != anchor && chain && rcu_access_pointer(chain->prev)) {
-+		vm->tlb_gc_anchor = head;
-+		/* Defer any concurrent kick from the submission path, too. */
-+		mod_delayed_work(system_dfl_long_wq, &vm->tlb_gc_work,
-+				 AMDGPU_VM_TLB_GC_DELAY);
-+	} else {
-+		vm->tlb_gc_anchor = NULL;
-+		dma_fence_put(head);
-+	}
-+	dma_fence_put(anchor);
-+}
-+
-+static void amdgpu_vm_tlb_gc_fini(struct amdgpu_vm *vm)
-+{
-+	disable_delayed_work_sync(&vm->tlb_gc_work);
-+	dma_fence_put(vm->tlb_gc_anchor);
-+}
-+
- /**
-  * amdgpu_vm_tlb_flush - prepare TLB flush
-  *
-@@ -1034,7 +1082,11 @@ amdgpu_vm_tlb_flush(struct amdgpu_vm_update_params *params,
- 	rcu_assign_pointer(vm->last_seq_flush, dma_fence_get(&chain->base));
- 
- 	/* Unlink chain nodes which have already signaled and drop initial ref */
--	dma_fence_put(dma_fence_chain_walk(&chain->base));
-+	prev = dma_fence_chain_walk(&chain->base);
-+	if (prev && !(vm->tlb_seq % AMDGPU_VM_TLB_GC_INTERVAL) &&
-+	    !delayed_work_pending(&vm->tlb_gc_work))
-+		queue_delayed_work(system_dfl_long_wq, &vm->tlb_gc_work, 0);
-+	dma_fence_put(prev);
- 
- 	/* Prepare a TLB flush fence to be attached to PTs */
- 	/* The check for need_tlb_fence should be dropped once we
-@@ -2680,6 +2732,8 @@ int amdgpu_vm_init(struct amdgpu_device *adev, struct amdgpu_vm *vm,
- 	vm->last_update = dma_fence_get_stub();
- 	vm->last_unlocked = dma_fence_get_stub();
- 	vm->last_seq_flush = dma_fence_get_stub();
-+	vm->tlb_gc_anchor = NULL;
-+	INIT_DELAYED_WORK(&vm->tlb_gc_work, amdgpu_vm_tlb_gc);
- 	vm->last_tlb_inv = dma_fence_get_stub();
- 	vm->generation = amdgpu_vm_generation(adev, NULL);
- 
-@@ -2723,6 +2777,7 @@ int amdgpu_vm_init(struct amdgpu_device *adev, struct amdgpu_vm *vm,
- 	amdgpu_bo_unref(&root_bo);
- 
- error_free_delayed:
-+	amdgpu_vm_tlb_gc_fini(vm);
- 	dma_fence_put(vm->last_update);
- 	dma_fence_put(vm->last_seq_flush);
- 	dma_fence_put(vm->last_tlb_inv);
-@@ -2878,6 +2933,7 @@ void amdgpu_vm_fini(struct amdgpu_device *adev, struct amdgpu_vm *vm)
- 	bool prt_fini_needed = !!adev->gmc.gmc_funcs->set_prt;
- 	struct amdgpu_bo *root;
- 	int i;
- 
- 	amdgpu_amdkfd_gpuvm_destroy_cb(adev, vm);
-+	amdgpu_vm_tlb_gc_fini(vm);
- 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
-index f0ffa3206c92..839263a480b1 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
-@@ -31,6 +31,7 @@
- #include <drm/drm_file.h>
- #include <drm/ttm/ttm_bo.h>
- #include <linux/sched/mm.h>
-+#include <linux/workqueue.h>
- 
- #include "amdgpu_sync.h"
- #include "amdgpu_ring.h"
-@@ -335,6 +336,10 @@ struct amdgpu_vm {
- 	uint64_t		tlb_fence_context;
- 	struct dma_fence	*last_tlb_inv;
- 
-+	/* Only the worker accesses the saved head until VM teardown. */
-+	struct delayed_work	tlb_gc_work;
-+	struct dma_fence	*tlb_gc_anchor;
-+
- 	/* How many times we had to re-generate the page tables */
- 	uint64_t		generation;
- 
--- 
-2.56.1
-
+Jason
