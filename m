@@ -1,110 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864613;
-	b=jZ51OIsZUXRwvtcSIzMnBaSzinoVn05rdYalzhPgW90BC+d09abaQLOOJWxP4JcfQVQ+
-	 S4wHWtVsfXFbdS2jHo3inoYPV1m92sWqpKl3E0iUrYn2LkmdvMPXXqawgvNU6/h43dV8X
-	 oH2c2UeeXs2Xg+ypitpAZ5MTtLrG+kxxxl2mVpqu4AMFdAo5p2Lk+BY5z+ewNtQb+b74j
-	 wmagCtyZOT1uNhRzk9yHyUjweC2+Lf24GXJrKJMiTRQai100gJ/hz2o8HAeVdpiAQi3Ad
-	 4dcIx/pjbTieHoCXUoOCBwsKpnloVfZo3BM+XunXBWqjei8puQ5HSRuWV7T7TQ9TUJg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864613;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=IJehrRsJYkqceAzZpqQ6sEj24jHkkL+0mwaBq5Vj7kQ=;
-	b=Ok1OoQg8jSt7SPNsppuHlBLh3X9thDC19t6ZdJ/xjTH28fOimN8btT95WJ/5FitIJURG
-	 wXh7i3Jgied7pDDNCpyv7CAO+wlSDZHvkF6lQEGmGvo3F5FQw8A31lCiGYTK1L3Py3M+2
-	 /xecZZKwCrdhCcAKc4H6UpkfGloGtdbDxmx1gkXuisvx1XXziA3hFJpUBBWBlGSZV+Bb6
-	 MEFdclB8cXjv6q2t2B2m4tYVG7drcMxjHL28wAKcMyjSVfPQ7DClMjV186SFg4pcp56Xk
-	 Vbk5N8fVWKNWGVpe/xUeTpe2N0crxisy5OIWXqIXHCzvvUw2qIJpmyHc4shHNTlPXhg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NNJzowf0;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aJ2AsGkb;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.24
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797866273;
+	b=1pJqFgmQZPBccR0kkly8kn4VWekQC0KJ2oNK0yW66on1GeeigG1HuK/jVmvqYDWqiFe8
+	 l2TXI5PLkNsQfqPbuX7ApL0W3tmQcjnMA498alznkAEMfP6s3wipWaYmQvGwHvaHQXoYQ
+	 61OVndZ0GuOcibwXFhT8oNuMaUywVn2cLnKIvq/eAORQoTOp75i2SYtABCJ9OwPtB7h4q
+	 gGd2k9B9AjOkCzM8jiQ6fOi7oP2eRp9utPr+3jIziNPgfzXLI8xD1H9PT5fdyz4EX6P8W
+	 YdEudclQGt6GorMRH0kG3h5Ag9WiNCi0kmCFqCLT0MNhFsA4sj8dXXLE3kVVE00YsFA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797866273;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Gt6sWl9FvhiHB3UlpbHCsNTb4/RD+Ua0c7gzY8+39l8=;
+	b=w4wioo1JdKM/gvodf+3eVYV7+vXrHnW1beRwmrCxaiHBFKEutJDDsZ3/lLY3K4H+/Moc
+	 LX7gVzudADB2HhLp/IZPJubpEmRhfRRBx4wmTsrOsNFc/gBq7U2n5yYaIML8wcOa4QtXB
+	 C9s3+LCXMjiFo0NXHUjlknd9paGtFtT6iXSSJJLd02CR5dbV5FWhs8fnCRB2ZS6HoAAME
+	 iUTFFSgbpIc5Gze1bYZrXQZwO8R3BKWFtcqIdidqUAbUdMduKdISRuH3jzKi4qNCSTG1t
+	 AEIz4GZljSlX8/zz697qz+fPX1R/YYal9gBQuat3aZqjpBUQ0RHFAT/HdNU8PIiSSjg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PwjVnFjQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.24
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012024.outbound.protection.outlook.com [40.93.195.24])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3358606A334
-	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 14:50:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3358606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECF92606A337
+	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 15:17:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECF92606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NNJzowf0;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aJ2AsGkb
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBVNJK096402
-	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 14:50:11 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	IJehrRsJYkqceAzZpqQ6sEj24jHkkL+0mwaBq5Vj7kQ=; b=NNJzowf05tWEaw94
-	l7rZ+nZuAlhluVFqBpOcX8luOvGteq8C/l0eUROSZS1CwGMtqSi1NImzcDTSn6MP
-	4V0xRfC1D9lel639ISB8LKPTB2q+IOyxJu5YazNlE7Yr5eI2CoEALGphwhvV403v
-	FE36/u87w5QqmdqQvmal+t29eZrjDA9l6M5q7z1/yxEfdjE1AHTfffpGLJKr0CRo
-	IloA0kfhqxjRjZTDEb+efmkbzl1vOyReiNlZD8d7by5RLlCzrUXtDFAN+0mVbihB
-	9ANClWnpbK0+H30IunbudidrkkUcRrxdmFTmHCawMTJwtb3mMjT2MsiuTbc7AQAL
-	Vn2RtA==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy2ahmjy-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 14:50:11 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f040c6e0ceso41194095ad.1
-        for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 06:50:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797864611; x=1798469411; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IJehrRsJYkqceAzZpqQ6sEj24jHkkL+0mwaBq5Vj7kQ=;
-        b=aJ2AsGkbykXgH+u+GWBVEZE+qHTFfm2rlIIFDx6asfVyZiisd+CHrHLnO5gm95xP1X
-         ZCv/jWdJCcTJYAbAGa/BpQLt3DsSxUpZkAxiWQicK/qKxjIkpE3xvHoouMsdWHydYUgD
-         EKmKPlZiHcErBJxrIHvi0WujybHG6bLEyNoBncKMh1FyEifXUQBo/Lk5Xp/+n33aky3X
-         OgPOGPkNmLA1SMyiIilQKNuagQCVczVLxyUoxbN2GW5fBdFnTrosPyw3ksDXgBJ9LhEh
-         q6yTRtc68+BxXpYUVrxOTj54YneL1IRywmodsKDI6kAQZkFIdNmCdmq5/dAHvsyiWgbJ
-         JrqA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797864611; x=1798469411;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IJehrRsJYkqceAzZpqQ6sEj24jHkkL+0mwaBq5Vj7kQ=;
-        b=UKVryUMUN7nrXMXRxWP83f5hFcN0znNOelNezqxW/uYl+bQWBDAS3h9MMENT5AQh8A
-         jix2aar70IbrAr6gGMpVj5DsFZIjRu+VBf6JYfOaumwp3LULYvIKgpPZBtGKCRFVztxH
-         vfTSY7zETaRP3T6EezjTYI0VIZoyLiWhCHvjNwCJ3FbmpGgLSM/Mc4NQYbHLklEUjyFc
-         H7O1gh6hfK10tTa9CLqb8f87HcVxVBv5trmQugyr6cO5nG+1tHy3nae0KDr3zOAq0rRO
-         rr/8dtCrwtYYS83TikxEvD1PYVi3f9M08/w1FXUgMfHu4uDQ0XuamS/uGnIHJEfte47n
-         gUHA==
-X-Gm-Message-State: AB4q+uFrXVgFTkngxW2jRO6/RK5+wStDA7qWWTQY2UxhET2hN5vAIG1Y
-	TBD3M0aHNhiav4B/2SU2EbNrKVmHxwFuDvLzIprleGEhlEGHIohPl1IB8fAsGHDIPlhWp7ONBKn
-	owxEIEbATN2Fsafd3GRFoBZJmZLoljXS5nrPEqj5YO6S2Wxuf6GENnHKxyrBbzcVdjA==
-X-Gm-Gg: AZFdTZd6eMlgVoZv79zX+bADajveLRTuyhy25HbWSeP1X1402PeTqQRclhbyrbs7wLv
-	K1eMU09fwNw7usIM3/QQjNuzR7iFoVd2y/UAvRfWz0FnhZWq9QSFfv9UjiTWmAnHOb+Bj0FavWy
-	5LzEthkITMhJz1R9BlmCGwqtqUjm7Q+JKJJI8bMGwow/GGLeWwqmouFcZcnyAWqnQ0P6M4ytBCv
-	UVmkXxtRSfUun82ZnYjvrcIeYm4aIMYfZ/8aCDu7sFb+A/rfAAQlFnHgKwfSyhriEfZGSIr5ahD
-	hIJ0yQyBYAyh/BisQgDkTH9Uc5+xQqtQY/xYjfglOvRVlfn1uNd54yXI/I0QW9/TmFBVmj7IKDy
-	f89D4fAson9RFXwff66NGIUuZfg/Vs/RZHVGXFlT/ab5d7Q/ib/CabjtDez8YqR0IFfSvcSLVNh
-	WVmglt66WzskvYvg==
-X-Received: by 2002:a17:903:32c2:b0:2f5:335:9ccd with SMTP id d9443c01a7336-2f58cb3bac3mr54572845ad.5.1797864610651;
-        Mon, 21 Dec 2026 06:50:10 -0800 (PST)
-X-Received: by 2002:a17:903:32c2:b0:2f5:335:9ccd with SMTP id d9443c01a7336-2f58cb3bac3mr54572495ad.5.1797864610021;
-        Mon, 21 Dec 2026 06:50:10 -0800 (PST)
-Received: from [192.168.0.6] ([183.82.184.176])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4fdc52sm48505315ad.27.2026.12.21.06.50.04
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 06:50:09 -0800 (PST)
-Message-ID: <0d146564-a1be-4327-a7cc-a45b41af65fa@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 20:20:02 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PwjVnFjQ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=WBqLOOFelSc124KefYeSJ1JdqNqmlb9cttJdnLSmjlpG1PN4qQOWD4+Jzw+V9Nh+KNe9OoZnZvqlBJcbonX6UwJe9Od97OPivvp+SrtO36dHzoOfD5izjhh79/mG9z2lPsCmyDV/jRCyKYi0JfZQRzDeAv2b3ADeR7FBPi1lmDKrlUvIYZcOT6wkhi6KhLG0DnAGsy0r7OFfS3ZtWOhFt4AtW6u9PFxvBXvILSDslWXKh9uUIiBu1YMFiYywVqpCzI6dWXqN4MRaz1IhM6he7HNOxhSa2vXoFNJlqQJGy8HsA9QZrXpXvLc7WuqZAb6aKKrqZkkZEIQ2T4VgGDwhvw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Gt6sWl9FvhiHB3UlpbHCsNTb4/RD+Ua0c7gzY8+39l8=;
+ b=ILMDwBQC39UxU7EhKfXL7GvXgMKhIOmBgDAJgbXycu14dRpVkhu84lOGPfyhJVqqOJRpWXXjF9bYFCGF67K2aSxUGun5b5DBuNraG7E+7uHS3OE0hYrZ1tjU0H8rvNwY9ztpqCBpXtUe5rsjZQ1HgQGOf2LyRQgR33HYoLQQwbdfa7zpIALm0hGNp+EQ3sJwFItW1reZ+M2T7Mo9WEgF2Auso5MOFugl4S1pwDWZxeRtpH+8RZPiqu84RA7KNvaFzn2eHSgpGIXbL2uofA8z9hhuxsGGyORGOwOEtbEuXQnFWNkb4tvCzvB1U3a75jB8h7fTxDqVVDlwCj86pWRUAQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Gt6sWl9FvhiHB3UlpbHCsNTb4/RD+Ua0c7gzY8+39l8=;
+ b=PwjVnFjQL0LJF+OqV8UzMAie49Be2GLf/JHLxDLsWltEURH934VSH3Ukx3V/9F1FHFRA0OM/Mdm83vNPrlpZ29ZNfHs0aHTUb5+Vb7WXaQiBvNuOsXnckDWvGMRuPiLaBxzfNBs/D5S26Dqq5om7FJGuqDD3CIvVn6xphDQMsxkTCB+aLY/82cNs6CJNoAc1HhSB6cn8VnUytmGW+rBcLq7Qj5dS7qZzlJfXmmmCPdm0lQQNjG/GSltE93062m2JOU4NTHb1vk+d+CIX6+/MAX37OaNe2jC89Rmw7+gXvfHBguXUFEqMQUdvzWd8PKrOpxxaTKO8PCxAv+/Hx7in9w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by CYYPR12MB8962.namprd12.prod.outlook.com
+ (2603:10b6:930:c4::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 15:17:45 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 15:17:45 +0000
+Date: Mon, 21 Dec 2026 11:17:44 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Alexey Kardashevskiy <aik@amd.com>
+Cc: Dave Hansen <dave.hansen@intel.com>, Borislav Petkov <bp@alien8.de>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <20261221151744.GD130723@nvidia.com>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+ <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
+ <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
+X-ClientProxiedBy: YT4PR01CA0439.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:10d::12) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -114,268 +133,79 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 2/3] media: iris: add mahua platform data and enable
- qcom,mahua-iris
-To: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>,
-        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261216-mahua_iris_enable-v5-0-524f89fa4c91@oss.qualcomm.com>
- <20261216-mahua_iris_enable-v5-2-524f89fa4c91@oss.qualcomm.com>
-Content-Language: en-US
-From: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
-In-Reply-To: <20261216-mahua_iris_enable-v5-2-524f89fa4c91@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfXxWqzXFh8byYj
- v7UPoD7hWDLZyCGpwBc1X848dUm5djUSOuOzttO4nlbbnw6KqbOi9Fi3MGvOrH6pd6Pnhtfg4kG
- 4kC7AeJka4/I0gsQ3XEh0lCGcHV87dc=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX3VtDPWHoNKsu
- E8b/PuQOun/S9h3XeYLd+qm50UGdMwpoF/2RZ349mQPpGmf1265OozcWHH/6acAev9oeYbJqu8t
- syctlIm8Wvcr49JhLwhaLYb/Fn5jZXgNKG5tlBHDXsL7PRuFJuZlvrpM411t0ru10n5quaTTEvR
- dGWPEMWU5pwxESYn+wSuxBDs2Ea7oUoeRXGHvakxqLqlaHBUscPnaaDM+jfdSoXl/vhxfMykpZY
- OfaAGTe12wMh9PGgV0qq0FZcelGl7MftjiHKmE9nPBB3IYamNIgs2t7/ywuIOIbpVkknn2oWUG4
- E+v2unAxhvplv9hZTp8uJkqRKHqOWHQ5CXWktp9sbvbCAqpQyPh8RryZ2tpN28J42HERQlKMF/o
- J1kM7nyVYPsvMQLj8dF5vNjA8FRBaSa0fMOTCJrbh4yvbUDsYnJh0SkcbZcNRWFRZSH6oangUW3
- /h/EEUt43Q8UWMXd3+w==
-X-Authority-Analysis: v=2.4 cv=RLkmjIi+ c=1 sm=1 tr=0 ts=6b293ca3 cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=XMoqhDnEokvW6Sy6JsM86g==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=v78yI0JWudHbC036GMIA:9 a=QEXdDO2ut3YA:10
- a=uG9DUKGECoFWVXl0Dc02:22
-X-Proofpoint-GUID: sZ-Gec1aTVPKK07NvxDuudOAEyIho4XB
-X-Proofpoint-ORIG-GUID: sZ-Gec1aTVPKK07NvxDuudOAEyIho4XB
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 priorityscore=1501 phishscore=0 malwarescore=0
- clxscore=1015 lowpriorityscore=0 adultscore=0 spamscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210035
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|CYYPR12MB8962:EE_
+X-MS-Office365-Filtering-Correlation-Id: d561d89b-09d1-4cb8-6ae7-08df5f7590d6
+X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|18002099003|22082099003|261026140227099003|10067099003|261022105027099003|261022075727099003|261021121427099003|261102123227099003|261026121527099003|261028144727099003|56012099006|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	Qb8cyMAxzimRKjj4ASRPmF2ZhnmWhU6/Qk0E0Ce0Zp3ROIyuOM5+1UnGhMYRTIGec715done2i57eix8xTuvDd0wKDq0ugFjbTZgezq9f2nxk3YwPuDV0pjFWdJ5IHfDHCVe8CDJBxZVl1O5LZbXGnQQzt2ucNyQqLIHewiRwjbjkgSaWaGa2LGEMHxtIBSnZciqLPl8QmadUfFqqpX+BNUvYIusj0RVKyHVNX8h/0vTVoicjsWXrdcrijBYFd/ZjgAt40tGwPbUX77W3Q17/fsulS78BnG25JYB0mebnxamimN2KR+K1lbX7k1yPIPP2ydwGWGEAYN+ZDrr7/V6awI18GBp+GkEbypzI9GMPvdB2+8qOCsZdus5Q05dEI6PkdYvoHXVV0O9AgJSu3UousNx/4wB7nNqd+7nr7b104F9gqQVrohhFgOOVq1Qmls209jmlHRochoImLEqr1YKV0b1+cZvIeCJeCx1nrU3SSMCc5qgeVYkhHhLsCo8Oja/RleydWQk3yASS/XSTRHsZs+PArXySpQZINEPjKWcKE+yngOQiPj0QN8+O6OeSLj7TG2JuOb9SgNRm4et+A3jRVIc31HFyTj5dsTJ6PgKS/kRcrAaLzWxFlFcenzXANa6yv+1ExlJ4ZRJR0mCnK9nhCGEYLJKabzq9qJtACFJS+A=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(261026140227099003)(10067099003)(261022105027099003)(261022075727099003)(261021121427099003)(261102123227099003)(261026121527099003)(261028144727099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?UVY2jIx/vnJzp2OrLsXqgQ3836tWJ2ImWEc9JuXUU2yFKRzHdLE0f4Y1vhUM?=
+ =?us-ascii?Q?66oWS20/r8Ge3wvhyk0yHqml32YlmmX0Ge4pDikq9WFc5e/DDzFO1uJM32QO?=
+ =?us-ascii?Q?EzKUqN21JnQPrVe1VdqFouin5sPVj51ZRdfB7IAjj83CI2UN07atqHh0dHsY?=
+ =?us-ascii?Q?BFK/+7gC9lp8vjWFXsdHW0PNPTODok8fVhmQqopR3U4PcA+/G660CXUUobVP?=
+ =?us-ascii?Q?GSrVO53p54eBrkwnj7A9zmOlh79S094gzd9AtM5N8WDV753SupORWMVqVDXr?=
+ =?us-ascii?Q?K4QSFmG7rs73YMOw2Jj9sIZZz+0lNalvfjw7T0SxtxXP7ttSwbT+Ghbch5nP?=
+ =?us-ascii?Q?3KWJu53Gd0vdSoqOSmWSL9srxG5em2KYWLTISjTKF0BZaPElu4GlER7RXTwb?=
+ =?us-ascii?Q?BTq7hRNSOAeP1V/tjTFvPihgvon0TqOVm1ABYVW6GTMredC5eAb4Y5+OHhxr?=
+ =?us-ascii?Q?pdP6RBmR81hFqkVgirNk7RNs84d9aWiQ/VGE42Di3/nLUMo36GPmSfnqkRaJ?=
+ =?us-ascii?Q?8fjZphv0fKPxYl+IBE1GRbLJoPUGTDl0gZeSfdJ2JgonY2RxEVXe/CWwwKPc?=
+ =?us-ascii?Q?asAtMulGpT+5Ama4ikKaT25c4DzTZ78VjU2HPStu9DBkh9NYSiFckfsgwDkx?=
+ =?us-ascii?Q?TIES2kimSOfuRl52APKEpMMZOTNowa3E2U5NPfJ7zRKWKL+I5EBRfEeNqdmO?=
+ =?us-ascii?Q?UPkDZES0d34j+H6+RTzjvD0mWbLHkcaJdi5R6Qtl20lcp1y+/G2VYTFdykZe?=
+ =?us-ascii?Q?jU0iNMCYw9fYw/QoX5bcpM1fZpOBDr9F6CzrBt+gc6YdTtWCNTWR+nlk3TSz?=
+ =?us-ascii?Q?tBxhrZdYnFIRHRQKTcA77+o6GXUoHPOz+3FqdS0in4BZNGWnQlfxv/iTSsYf?=
+ =?us-ascii?Q?1B7CsDSi9UW8mtAV5jXCqXirCz7hDPxOxpZqI/X59izv7UqLYDIY8EVB2tNa?=
+ =?us-ascii?Q?+DztiJL3d7u/Ou1FEKocSXQIQ/uL1uR/WQ2XSW7IApbmGnxQDV0aD3wMLgEf?=
+ =?us-ascii?Q?zsXhGKiMnq9s1LOuxZuu5lA6dmDAMUObwp1O81ec50XY/qaQ6RDk3kIxGUaF?=
+ =?us-ascii?Q?6yDtxSkuSUZDuXdjY7E8eMZ57vfWTa0i2e1I79LnIlqjjr7oEdof6AWCfxh+?=
+ =?us-ascii?Q?9zsmUBSKIl4XQQ7kBC+CrSoosz7Bqx+h32uYrrMfwQJAYT0+f6bVRHfikvey?=
+ =?us-ascii?Q?kspdrEcllrAG8Dc6b+2cZ3GVl4L7au+pKLuqjSndqRSkLa08ALCUtjNFst8W?=
+ =?us-ascii?Q?eO1dUifR5Ve0rhxyJlGzG3Gggs3skuYRVih8dOAaOZRKmOH7/pLw/OOuYeop?=
+ =?us-ascii?Q?P0Y8dutNTRuGjpXXnL3fnO6bMQEUoklHvC19eIFWxzf+0rG8lX44/ZQt5gGM?=
+ =?us-ascii?Q?muZpu8sUVqn6/5tG6vhpTZmyG9n+Qi8vizo0PCTPGvV0DXBkQzA44ftT/oN7?=
+ =?us-ascii?Q?Zc/GIJDZq7tlFxmu0DpFs0Nq0y47QuEWTX5dbBrBdwDdeLWLENksUXs14+UP?=
+ =?us-ascii?Q?S3VXRzv80fLGaFt45+Y/fxsWMVYNQIOm/bqx+g/uiP/0ccb6gnimC51kP3AF?=
+ =?us-ascii?Q?ux5OV6zWBA7C3wIE6ODsVOCk+OyDy1konrYCiGV/EeLgD0GD3I1tm9GVKxbc?=
+ =?us-ascii?Q?abC0K/c4H/3Yul8WrZgs+UBxzSQzZ3BgZ2W1uOLMD53gslRY+XPul41JH0NX?=
+ =?us-ascii?Q?DLkLORlwQlxUcs7M28/W/oepLDn/WxPkKxYrvZOySnFf/Mfc?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d561d89b-09d1-4cb8-6ae7-08df5f7590d6
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 15:17:45.6864
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: v7thSSuuLaiu3y9ZoK+XgJNHGfE5hLLgqGH0L6n9HjQvCcoOvue0ssEocuKGon1o
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR12MB8962
 
-On 12/17/2026 12:45 AM, Deepa Guthyappa Madivalara wrote:
-> Add qcom,mahua-iris compatible to initialize the hardware
-> and necessary Mahua platform data describing the needed clock
-> resets and powerdomain tables only for one core, vcodec0.
-> Most of the data is leveraged from Glymur as they are the same
-> Iris variant. Firmware, vpu ops, buffer sizes are the same as for
-> Glymur.
-> 
-> Signed-off-by: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
-> ---
->  drivers/media/platform/qcom/iris/Makefile          |  1 +
->  .../platform/qcom/iris/iris_platform_common.h      |  1 +
->  .../media/platform/qcom/iris/iris_platform_mahua.c | 44 ++++++++++++++++++++++
->  .../media/platform/qcom/iris/iris_platform_mahua.h | 14 +++++++
->  .../media/platform/qcom/iris/iris_platform_vpu3x.c | 33 ++++++++++++++++
->  drivers/media/platform/qcom/iris/iris_probe.c      |  4 ++
->  drivers/media/platform/qcom/iris/iris_vpu3x.c      | 10 +++++
->  7 files changed, 107 insertions(+)
-> 
-> diff --git a/drivers/media/platform/qcom/iris/Makefile b/drivers/media/platform/qcom/iris/Makefile
-> index 4a70e124e75f6ea3f46cd33021dcc1f3cd7bee99..e9dbc0c94a1b4797b56917917cb6bc5c43c670ad 100644
-> --- a/drivers/media/platform/qcom/iris/Makefile
-> +++ b/drivers/media/platform/qcom/iris/Makefile
-> @@ -13,6 +13,7 @@ qcom-iris-objs += iris_buffer.o \
->               iris_hfi_gen2_response.o \
->               iris_hfi_queue.o \
->               iris_platform_glymur.o \
-> +             iris_platform_mahua.o \
->               iris_platform_vpu2.o \
->               iris_platform_vpu3x.o \
->               iris_platform_vpu_ar50lt.o \
-> diff --git a/drivers/media/platform/qcom/iris/iris_platform_common.h b/drivers/media/platform/qcom/iris/iris_platform_common.h
-> index 1eb8f33a7564f9cbcab6d2eaf80afb50af597e2e..a68f49ed59feb802eac6be115991db834f2c81b9 100644
-> --- a/drivers/media/platform/qcom/iris/iris_platform_common.h
-> +++ b/drivers/media/platform/qcom/iris/iris_platform_common.h
-> @@ -67,6 +67,7 @@ extern const struct platform_inst_slice_caps iris_vpu2_vpu3x_slice_caps;
->  extern const struct platform_inst_slice_caps iris_ar50lt_slice_caps;
->  
->  extern const struct iris_platform_data glymur_data;
-> +extern const struct iris_platform_data mahua_data;
->  extern const struct iris_platform_data milos_data;
->  extern const struct iris_platform_data qcm2290_data;
->  extern const struct iris_platform_data qcs8300_data;
-> diff --git a/drivers/media/platform/qcom/iris/iris_platform_mahua.c b/drivers/media/platform/qcom/iris/iris_platform_mahua.c
-> new file mode 100644
-> index 0000000000000000000000000000000000000000..14b085426ac29cf69824d1d0da142c026266a0bb
-> --- /dev/null
-> +++ b/drivers/media/platform/qcom/iris/iris_platform_mahua.c
-> @@ -0,0 +1,44 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Copyright (c) Qualcomm Innovation Center, Inc. All rights reserved.
-> + */
-> +
-> +#include "iris_core.h"
-> +#include "iris_platform_common.h"
-> +
-> +const struct iris_power_domain_data iris_mahua_ctrl_data = {
-> +	.pd_names = (const char *[]) {
-> +		"venus",
-> +	},
-> +	.pd_cnt = 1,
-> +	.clk_names = (const char *[]) {
-> +		"core_iface", "core_freerun", "core",
-> +	},
-> +	.clk_cnt = 3,
-> +};
-> +
-> +const struct iris_power_domain_data iris_mahua_vcodec_data[] = {
-> +	{
-> +		.pd_names = (const char *[]) {
-> +			"vcodec0",
-> +		},
-> +		.pd_cnt = 1,
-> +		.clk_names = (const char *[]) {
-> +			"vcodec0_iface", "vcodec0_core_freerun", "vcodec0_core",
-> +		},
-> +		.clk_cnt = 3,
-> +	},
-> +};
-> +
-> +const char * const iris_mahua_clk_reset_table[] = {
-> +	"core_bus",
-> +	"vcodec0_bus",
-> +	"core",
-> +	"vcodec0_core",
-> +};
-> +
-> +const char * const iris_mahua_opp_clk_table[] = {
-> +	"vcodec0_core",
-> +	"core",
-> +	NULL,
-> +};
-> diff --git a/drivers/media/platform/qcom/iris/iris_platform_mahua.h b/drivers/media/platform/qcom/iris/iris_platform_mahua.h
-> new file mode 100644
-> index 0000000000000000000000000000000000000000..fa30f33c5b03b515fa57e52a1b7413406cf5823e
-> --- /dev/null
-> +++ b/drivers/media/platform/qcom/iris/iris_platform_mahua.h
-> @@ -0,0 +1,14 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +/*
-> + * Copyright (c) Qualcomm Innovation Center, Inc. All rights reserved.
-> + */
-> +
-> +#ifndef __IRIS_PLATFORM_MAHUA_H__
-> +#define __IRIS_PLATFORM_MAHUA_H__
-> +
-> +extern const struct iris_power_domain_data iris_mahua_ctrl_data;
-> +extern const struct iris_power_domain_data iris_mahua_vcodec_data[1];
-> +extern const char * const iris_mahua_clk_reset_table[4];
-> +extern const char * const iris_mahua_opp_clk_table[2];
+On Mon, Dec 21, 2026 at 05:27:28PM +1100, Alexey Kardashevskiy wrote:
+> I'd add that there are two distinct cases for zeroing 1) hiding
+> secrets or 2) getting guaranteed zeroed memory. And 2) did not
+> really work but everyone knows to not trust __GFP_ZERO so we have
+> memset(0) right after conversions all over the place.
 
-The opp clock table has 3 entries (two names and NULL), so this should
-be [3]. iris_platform_mahua.c also does not include this header, so the
-compiler cannot catch it. With the include added it warns:
+What? That's not true at all. GFP_ZERO works in the kernel.
 
-  iris_platform_mahua.c:44:9: warning: excess elements in array
+When we have an proper allocator API For shared memory places will use
+it with GFP_ZERO and it better return 0'd memory back. We can hide any
+arch optimizations here about how many zeroings are required inside
+the allocation. For now we should zero during allocation and zero
+after set_memory_decrypted in common code. Does TDX require zeroing
+after set_memory_encrypted too? Or is it safe to read from that kind
+of memory?
 
-As this is minor,
-Reviewed-by: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
+DMA API as well, I didn't look at what Catalin was pointing at, but
+the end result better be that GFP_ZERO to the DMA API gives back
+zero'd memory too.
 
-> +
-> +#endif /* __IRIS_PLATFORM_MAHUA_H__ */
-> diff --git a/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c b/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c
-> index 6ed4de2d15ceca24d018628ec55b2cb3c42b3168..1962d27c181404998c4f31fbb7626bc9f0cc74bc 100644
-> --- a/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c
-> +++ b/drivers/media/platform/qcom/iris/iris_platform_vpu3x.c
-> @@ -13,6 +13,7 @@
->  #include "iris_vpu_common.h"
->  
->  #include "iris_platform_glymur.h"
-> +#include "iris_platform_mahua.h"
->  #include "iris_platform_qcs8300.h"
->  #include "iris_platform_sm8550.h"
->  #include "iris_platform_sm8650.h"
-> @@ -120,6 +121,38 @@ const struct iris_platform_data glymur_data = {
->  	.max_core_mbps = ((8192 * 4320) / 256) * 60,
->  };
->  
-> +/*
-> + * Shares most of Glymur data except, num_cores
-> + */
-> +const struct iris_platform_data mahua_data = {
-> +	.firmware_desc_gen2 = &iris_vpu36_p4_s7_gen2_desc,
-> +	.vpu_ops = &iris_vpu36_ops,
-> +	.icc_tbl = iris_icc_info_vpu3x,
-> +	.icc_tbl_size = ARRAY_SIZE(iris_icc_info_vpu3x),
-> +	.clk_rst_tbl = iris_mahua_clk_reset_table,
-> +	.clk_rst_tbl_size = ARRAY_SIZE(iris_mahua_clk_reset_table),
-> +	.bw_tbl_dec = iris_bw_table_dec_vpu3x,
-> +	.bw_tbl_dec_size = ARRAY_SIZE(iris_bw_table_dec_vpu3x),
-> +	.ctrl_data = &iris_mahua_ctrl_data,
-> +	.vcodec_data = iris_mahua_vcodec_data,
-> +	.opp_pd_tbl = iris_opp_pd_table_vpu3x,
-> +	.opp_pd_tbl_size = ARRAY_SIZE(iris_opp_pd_table_vpu3x),
-> +	.opp_clk_tbl = iris_mahua_opp_clk_table,
-> +	/* Upper bound of DMA address range */
-> +	.dma_mask = 0xffe00000 - 1,
-> +	.inst_iris_fmts = iris_fmts_vpu3x_dec,
-> +	.inst_iris_fmts_size = ARRAY_SIZE(iris_fmts_vpu3x_dec),
-> +	.inst_caps = &platform_inst_cap_sm8550,
-> +	.slice_caps = &iris_vpu2_vpu3x_slice_caps,
-> +	.tz_cp_config_data = iris_glymur_tz_cp_config,
-> +	.tz_cp_config_data_size = ARRAY_SIZE(iris_glymur_tz_cp_config),
-> +	.num_vpp_pipe = 4,
-> +	.max_session_count = 16,
-> +	.num_cores = 1,
-> +	.max_core_mbpf = NUM_MBS_8K * 2,
-> +	.max_core_mbps = ((7680 * 4320) / 256) * 60,
-> +};
-> +
->  /*
->   * Shares most of SM8550 data except:
->   * - inst_caps to platform_inst_cap_qcs8300
-> diff --git a/drivers/media/platform/qcom/iris/iris_probe.c b/drivers/media/platform/qcom/iris/iris_probe.c
-> index f5e5044ec3be01c23eb9fdcf54d144b91b03fc28..e784e3e5c2b6309450d0e899d1e46b8e301c7055 100644
-> --- a/drivers/media/platform/qcom/iris/iris_probe.c
-> +++ b/drivers/media/platform/qcom/iris/iris_probe.c
-> @@ -643,6 +643,10 @@ static const struct of_device_id iris_dt_match[] = {
->  		.compatible = "qcom,glymur-iris",
->  		.data = &glymur_data,
->  	},
-> +	{
-> +		.compatible = "qcom,mahua-iris",
-> +		.data = &mahua_data,
-> +	},
->  	{
->  		.compatible = "qcom,milos-iris",
->  		.data = &milos_data,
-> diff --git a/drivers/media/platform/qcom/iris/iris_vpu3x.c b/drivers/media/platform/qcom/iris/iris_vpu3x.c
-> index f7260eda7f459ed371b5579a3e8582c1691e4190..93bc222629d4aa6a809fd2785d82098a50b48b05 100644
-> --- a/drivers/media/platform/qcom/iris/iris_vpu3x.c
-> +++ b/drivers/media/platform/qcom/iris/iris_vpu3x.c
-> @@ -365,6 +365,16 @@ static int iris_vpu36_check_core_load(struct iris_inst *inst, bool mbpf)
->  	new_load = mbpf ? iris_get_mbpf(inst) : iris_get_mbps(inst);
->  
->  	select_core0 = core0_load + new_load <= max_load && core0_session_cnt < max_session_cnt;
-> +
-> +	if (platform_data->num_cores == 1) {
-> +		if (select_core0) {
-> +			inst->core_id = IRIS_VCODEC0;
-> +			return 0;
-> +		}
-> +
-> +		return -ENOMEM;
-> +	}
-> +
->  	select_core1 = core1_load + new_load <= max_load && core1_session_cnt < max_session_cnt;
->  
->  	if (select_core0 && select_core1)
-> 
-
+Jason
