@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874603;
-	b=x0nhNNUMXjFpNCMnhlkSbTo/qoa7P5bAu/Rc1j5D7Pmwk/1bM0qBDPjJAz1lCGadkrii
-	 li6aIyOIyQ/jwS+lokCAms4jRU2gHBS5jtlEsL/yeq4VT7hRj7PeZKXMa09+U0PrUd1DI
-	 nDmikclb4wplTBAGzW9PuW+IngTgDjmnTAjYUDpA1lhXkY3rpQUaiPcJ3jSlK/GNouqjr
-	 oNAZtoWdbVT2F2fjm1a0d+bMGCbEWm5hyFi9G7uZITEcu6XUzCNXYZKczXoPtC+F1Bpx6
-	 cDFQz798lK70IAHIFdy7ZMyenAQYuIq7IqBtHSRX+iCFx+kD1IzrA3KRgNZIn7ATgRA==
+	t=1797874643;
+	b=BBK5j3k25vN3fMaXcy+rnmv+b3y9h/sJARkHgtZSN8jj2QbESZrgzWq9CfOn+X4oymmj
+	 LVo6g33KdoqKi7GKY8mITQMsVEreYAKt1mOYz3JMGzdVyQA+kzE8dJRjbtl939a5JEH5e
+	 FWj7/8Ovjp6WdERz8T8CxyG0XsGqe6hiwatUUgMqPrrDhCd9y1t+3l/jS6E8ztjIWq1GT
+	 d8+MY/y21iF2CKJASQ6F+ru4M1v+9d8dBUIgv1xji0wGOFW3lDfhp/YAADRdfRoJflFTq
+	 ehCbwqle84pt8K9TXeEVE5S9Wgj6ypeptGYMKTxlQyFKrE/DmvhslcWEbJqINQ0dPhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874603;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874643;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=6eQ6tcqhMiyJZu+JmnDjpUp9p0F4+KzxQk4nRkCAAcA=;
-	b=fvubs4tcG+ddWL1HkQbrf+Sb+MynHtbyZhXWMT+uZdn+gADuSs1YXoUhy0SKScqqAbsv
-	 e08E2usOBOQDLTxYSxiSAjk1gX9pVXxbFPoLVa1QHM05viiQnlryd3/mY8jsWUYxLTeRC
-	 PXO6TjAprnmb8cDOhcwzym2b/wdgp8ZxSdLYsZjFauk7kyDXOisEbMkVbFIWI1dgbplqS
-	 wclL1jTAkv/eR5M5+tiLuiJVuFNobhBjECpPJNwkneVFlBF5YDnlFQC6OCr7bB7fvz4+0
-	 8Xo0UxVm9K0WSUVtnf9eXOvT+IRHD/6z9kTxqIfN8RcbdTDDUMNELqO0ILaacteLQjQ==
+	bh=Y2GiDSSzM5pKKQLv41IWRPJtspHg9a6iCNZ+sSrgPcI=;
+	b=4BQm+lueMW/KuUg+LUsagoMTeerNVQacqYzWgt/Qz5F6N9+WdTLCRW7zIVwvlS6pZMHs
+	 k1ok9e+sa3KiYNiYOckyTcaeDel4OUO6Mzc0wx/PTg08YUaQdDwwzhn7DiXS5Fhy4Tnqi
+	 bUo630EN1o06lqrSXGDUsdrzfI8Wrnx3ZMnNshfzn3UZpJgLflQblt6cZhfXKc0v3LaHt
+	 X4kL3Pl0fm/ndTCiU3Od1jgD5nWwx54ELPhwYW5Zhi0imeXiDDS5J6NqoyWi+zy3Aqjd6
+	 vOZbZZZli2G5FkOr6OXxI0ZmLr7X6bEfmBDMmg4TbQgazy5+RE0IqCEAhV341djmNZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DSrx8hkF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZcrMZvF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE71D606A6AC;
-	Mon, 21 Dec 2026 17:36:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4671606B86B;
+	Mon, 21 Dec 2026 17:37:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DSrx8hkF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A77591F00AE7;
-	Mon, 21 Dec 2026 17:36:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZcrMZvF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4599F1F000DE;
+	Mon, 21 Dec 2026 17:37:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874603;
-	bh=6eQ6tcqhMiyJZu+JmnDjpUp9p0F4+KzxQk4nRkCAAcA=;
+	s=k20260515; t=1797874643;
+	bh=Y2GiDSSzM5pKKQLv41IWRPJtspHg9a6iCNZ+sSrgPcI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DSrx8hkFqeJ1d/mWqm1xcf6JPqOkTNqFcBCRddd5qBebGhYqjj8XXCFQ5By0Ia6zV
-	 JKJi2Dk/0da2rCAWI/EZ/Yct3F5JloxSuMkOJM/zqX3sZ1pyrr/IgPvkB8tFNPR5X0
-	 XE+yYM79r3p5INcTNYVo1GnkdZOZsd9ypk4vC9J7382tNg0FrkY0L54XprRHBKylyx
-	 QXiMQOru85a/xQmPWaGwPaYWIddf3E1dTyL0nRinWwCvl6HogBXlqjheWs/jrRBIfj
-	 iAU4YxS281Dmofo7d97vA3M4qX5Zd4JSJ8Yy2v/Rkka8ILh0DmMPoqc2elPLkoNAfZ
-	 Ewxx27z/a6kIg==
+	b=kZcrMZvF/rKvcPT2Sw+BCxdd7ZD5RXygJHbErLT/v5IYGhhfunKSeROJLQPh8UKdL
+	 laS2YK2xHrW1wh77fIiAiM147HaBpkFjsSAxABe7zxRCfm54B5LE7rCXDJ//YBJ3rE
+	 hWdVBlq7+gbfdz25rn2LP0opLRpcbir2mySnDbfuWdyUuNiZXoKumkF96ijFW1KFjk
+	 nZ3Rwf3a0NuI3TI78EHUzTXTHGH2FO5CssAPgZzX6a/NtJ+DbWRNqpqwqINhnRBN6F
+	 PPVaQrF8FiTsMYoOi7NdMnHHljWZfdWkwJLL4/htM+KOVNDCKlGqmEoZbz2uRHHZLQ
+	 3UlFcGmihYGjA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Nguyen Quang Le Kien <khiemtranzo532001@gmail.com>,
-	syzbot+20fef510634faf733060@syzkaller.appspotmail.com,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
+Cc: Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Lars Ljung <lars@matholka.se>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	isely@pobox.com,
 	mchehab@kernel.org,
 	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] media: pvrusb2: fix URB pending flag leak on invalid endpoint
-Date: Mon, 21 Dec 2026 12:01:14 -0500
-Message-ID: <20261221171316.1184659-759-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] media: usb: em28xx: check if vbi is supported before calling vb2_queue_init
+Date: Mon, 21 Dec 2026 12:01:36 -0500
+Message-ID: <20261221171316.1184659-781-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,425 +71,316 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Nguyen Quang Le Kien <khiemtranzo532001@gmail.com>
+From: Hans Verkuil <hverkuil+cisco@kernel.org>
 
-[ Upstream commit 8a3435f98175aa611e6cb347738f85d7cd6df792 ]
+[ Upstream commit 65ed6e9e3fe20c25a5c293d905a5bdd08137f702 ]
 
-In pvr2_send_request_ex(), when usb_urb_ep_type_check() fails for either
-the write or read control endpoint, the code returned -EINVAL directly
-without clearing the corresponding pending flags (ctl_write_pend_flag or
-ctl_read_pend_flag) or going through the done: cleanup path.
+If the device does not support vbi, then the vbi queue is still
+initialized with vb2_queue_init(), which fails with a WARNing because
+the q->lock pointer is never set.
 
-This left the pending flags set while the URBs were never actually
-submitted. On the next call to pvr2_send_request_ex(), the URBs would be
-filled and submitted while the kernel still considered them active,
-triggering the WARNING "URB submitted while active" in usb_submit_urb().
+Only call vb2_queue_init for the vbi queue if vbi is actually
+supported.
 
-Fix this by:
-- Clearing the pending flag before returning on invalid endpoint
-- Using goto done instead of direct return to go through proper cleanup
-- For the read endpoint case, unlinking the write URB if it was already
-  submitted and waiting for its completion before returning
-
-Reported-by: syzbot+20fef510634faf733060@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=20fef510634faf733060
-Signed-off-by: Nguyen Quang Le Kien <khiemtranzo532001@gmail.com>
 Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+Tested-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+Reported-by: Lars Ljung <lars@matholka.se>
+Closes: https://lore.kernel.org/linux-media/8ede91cc-b505-458a-94ef-fb02270f9701@matholka.se/T/#u
+Reviewed-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The read-endpoint failure path in `pvr2_send_request_ex()` is still
-present on this 7.3.6 tree, and it is the path syzbot hits. The fix
-should be backported here.
+The VBI queue warning is present in this 7.3.6 tree and the three-line
+fix is not. It should be backported.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1**
-Record: [media: pvrusb2] [fix] [URB pending-flag leak when
-`usb_urb_ep_type_check()` fails in `pvr2_send_request_ex()`]
+**Step 1.1.** Record: [media: usb: em28xx] [check] [skip
+`vb2_queue_init()` for the VBI queue unless the device supports VBI].
 
-**Step 1.2**
-Record:
-- Reported-by: `syzbot+20fef510634faf733060@syzkaller.appspotmail.com`
-- Closes: `https://syzkaller.appspot.com/bug?extid=20fef510634faf733060`
-- Signed-off-by: Nguyen Quang Le Kien; Hans Verkuil (media maintainer)
-- No Fixes: tag, no Cc: stable, no Reviewed-by/Acked-by/Tested-by in the
-  committed message
-- Upstream commit object `8a3435f98175` (2026-08-03 / committed
-  2026-09-08). It is not an ancestor of this tree.
+**Step 1.2.** Record:
+- Reported-by: Lars Ljung `<lars@matholka.se>` (one real user)
+- Closes: `https://lore.kernel.org/linux-media/8ede91cc-b505-458a-94ef-
+  fb02270f9701@matholka.se/T/#u`
+- Tested-by: Hans Verkuil
+- Reviewed-by: Sakari Ailus `<sakari.ailus@linux.intel.com>`
+- Signed-off-by: Hans Verkuil (author and committer)
+- No Fixes: tag and no Cc: stable (expected for this review)
+- Upstream commit `65ed6e9e3fe2`, author 2026-07-31, committed
+  2026-09-08. Not an ancestor of this tree.
 
-**Step 1.3**
-Record: The message says both endpoint-check failures `return -EINVAL`
-without clearing `ctl_write_pend_flag` / `ctl_read_pend_flag` and
-without the `done:` path, so the next `pvr2_send_request_ex()` submits
-an URB the USB core still considers active and hits `WARNING` in
-`usb_submit_urb()`. The read-endpoint case also unlinks an already-
-submitted write URB and waits.
+**Step 1.3.** Record: Devices without VBI still run `vb2_queue_init()`
+on `vb_vbiq`. That queue’s `lock` is never set, so init hits a `WARN_ON`
+and returns an error. The fix only initializes the VBI queue when
+`em28xx_vbi_supported()` is true. The report is a Pinnacle PCTV USB2
+(2304:0208, EM2710/2820) on Ubuntu 7.0.0-28. The log shows `WARNING:
+.../videobuf2-core.c:2645 at vb2_core_queue_init`, then “V4L2 extension
+successfully initialized”. The reporter’s capture failure was a separate
+problem; this change only stops the warning.
 
-That write-up is only half right. Both flags are cleared at the start of
-every later call, so a stale driver flag alone cannot make
-`usb_submit_urb()` warn. `WARN_ONCE` fires when `urb->hcpriv` is still
-set, which happens only if `usb_submit_urb()` already succeeded. That is
-the read-endpoint failure after a successful write submit. The syzbot
-console line is `pvrusb2: Invalid read control endpoint` immediately
-before `URB ... submitted while active` at `usb_submit_urb`
-(`drivers/usb/core/urb.c:379`), called from `pvr2_send_request_ex` at
-the write submit. The write-endpoint early return never submits, so it
-does not cause that warning by itself. It does skip
-`timer_destroy_on_stack()` and `pvr2_hdw_render_useless()`.
-
-**Step 1.4**
-Record: Not a hidden bugfix. The subject and body describe a real error-
-path bug. The read-path half matches the crash.
+**Step 1.4.** Record: Not a hidden fix. The subject and body describe
+the warning directly.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1**
-Record: `drivers/media/usb/pvrusb2/pvrusb2-hdw.c`, +10/−2. One function,
-`pvr2_send_request_ex()`. Single-file surgical fix.
+**Step 2.1.** Record: `drivers/media/usb/em28xx/em28xx-video.c`, +3/0.
+Function: `em28xx_vb2_setup()`. Single-file surgical change.
 
-**Step 2.2**
-Record:
-- Write endpoint check: `return -EINVAL` becomes clear
-  `ctl_write_pend_flag`, `status = -EINVAL`, `goto done`. The URB was
-  filled but not submitted. `done:` destroys the on-stack timer and,
-  when this is not a probe, marks the device inoperable.
-- Read endpoint check: `return -EINVAL` becomes clear
-  `ctl_read_pend_flag`, unlink `ctl_write_urb` if `ctl_write_pend_flag`
-  is set, `wait_for_completion(&hdw->ctl_done)` once, `goto done`.
+**Step 2.2.** Record: After the video queue is initialized, the old code
+always filled and initialized `v4l2->vb_vbiq`. The new code returns 0
+when `!em28xx_vbi_supported(dev)` and leaves the VBI path unchanged when
+VBI is supported. This is the device-init path, not an error-recovery
+path.
 
-**Step 2.3**
-Record: Error-path / URB lifetime bug. After a successful write submit,
-a failing read endpoint check returns while that write URB is still
-active. The next control transfer (I2C during subdev probe in the syzbot
-trace) calls `usb_submit_urb()` again and hits `WARN_ONCE(..., "URB %p
-submitted while active\n")` and `-EBUSY`. The completion callback can
-also run later and clear flags or `complete()` a newer wait. The same
-function already unlinks and waits on read `usb_submit_urb()` failure
-(`a8333c8262aed`, already in this tree). This patch covers the adjacent
-check that still returns early.
+**Step 2.3.** Record: Logic / correctness. `q->lock` is assigned only
+inside `if (em28xx_vbi_supported(dev) == 1)` (line 3002), before
+`em28xx_vb2_setup()`. `vb2_core_queue_init()` does `if
+(WARN_ON(!q->lock)) return -EINVAL;` at lines 2644–2646.
+`em28xx_vbi_supported()` returns 0 for `disable_vbi`, webcams, and every
+chip other than EM2860, EM2883, or a built-in decoder. EM2710/2820 is in
+that set. The helper returns only 0 or 1, so `!em28xx_vbi_supported()`
+matches the existing `== 1` checks.
 
-**Step 2.4**
-Record: The change matches the existing failure path and is limited to
-the error path normal devices do not take (`usb_urb_ep_type_check()`
-fails only when the endpoint is missing or not bulk). One difference:
-the read-check path waits once, while the submit-failure path uses
-`while (ctl_write_pend_flag) wait_for_completion()`. The write callback
-clears `ctl_write_pend_flag` before it looks at `ctl_read_pend_flag`,
-and this patch clears the read flag first, so a single wait is enough on
-the path syzbot hits. No API or locking change. Regression risk on valid
-Hauppauge hardware is none; that path is unchanged.
+**Step 2.4.** Record: Obviously correct and minimal. VBI-capable devices
+keep the old path. Unsupported devices never register `vbi_dev`, and
+fini only calls `vb2_video_unregister_device()` if that node is
+registered, so an uninitialized `vb_vbiq` is not released. The caller
+ignores `em28xx_vb2_setup()`’s return, so today’s `-EINVAL` does not
+fail probe; after the fix the same call returns 0. No new API, no lock-
+order change.
 
 ## Phase 3: Git history
 
-**Step 3.1**
-Record: The early `return -EINVAL` lines were added by `72c27a68a2a3`
-(“media: pvrusb2: properly check endpoint types”, Andrey Konovalov,
-committed 2017-12-11), which is an ancestor of this tree. That commit
-stopped a different syzbot warning (“BOGUS urb xfer”) by returning
-before submit, and left this leak. `timer_setup_on_stack()` at this site
-is from `8da0edf2f90b6` (Kees Cook, 2017). The driver control path
-itself dates to `d855497edbfb` (Mike Isely, 2006).
+**Step 3.1.** Record: The unconditional VBI `vb2_queue_init()` comes
+from `d3829fadc461` (Devin Heitmueller, 2013-01-04). The missing lock is
+from `d4352f3639d7` (Hans Verkuil, 2015-03-09): the lock is set only
+when the VBI node is registered. The warning itself comes from
+`b70886ff5833` (2025-12-18, “media: vb2: drop wait_prepare/finish
+callbacks”), which made `q->lock` mandatory. That commit is an ancestor
+of HEAD. The same check was introduced more loosely by `c780d01cf1a6`
+(2024-10-12), also in this tree.
 
-**Step 3.2**
-Record: No Fixes: tag. The introducing commit is `72c27a68a2a3`, and it
-is in this tree. No later commit in this tree’s history of the file
-repairs these two returns.
+**Step 3.2.** Record: No Fixes: tag. The bug becomes user-visible once
+`vb2_core_queue_init()` rejects a NULL lock, which this tree does.
 
-**Step 3.3**
-Record: Related commit already here: `a8333c8262aed` (“media: pvrusb2:
-fix URB leak in pvr2_send_request_ex”, Szymon Wilczek, 2025-12-20), same
-warning, different site (read `usb_submit_urb()` failure). This patch is
-standalone, not “patch X/Y”. Its git parent `6e30287eaf3e` is not in
-7.3.6; the pre-change source at the hunk still matches this tree,
-including that while-loop.
+**Step 3.3.** Record: Recent em28xx-video history (`748b6ef3cb97`,
+`d4855cfbaf1c`, `7c8bf63b7937`, and others) does not touch this check.
+`d4855cfbaf1c` fixes a different VBI capability-bit bug. Standalone
+patch, not “patch X/Y”.
 
-**Step 3.4**
-Record: Author is not the subsystem maintainer. Hans Verkuil committed
-it. Mike Isely was the original To:. Recent pvrusb2 history in this tree
-is mostly treewide timer/allocator churn plus the earlier URB-leak fix.
+**Step 3.4.** Record: Hans Verkuil maintains videobuf2 and has a long
+em28xx history in this file. Sakari Ailus reviewed the patch. No related
+series from the same change.
 
-**Step 3.5**
-Record: No prerequisite commit. `usb_urb_ep_type_check()`,
-`usb_unlink_urb()`, `wait_for_completion()`, and the `done:` label are
-all present. The patch applies on top of `a8333c8262aed`, which is
-already here. `git merge-base --is-ancestor 8a3435f98175 HEAD` is false.
+**Step 3.5.** Record: Depends only on `em28xx_vbi_supported()` and the
+existing `vb2_queue_init()` lock check, both present. Applies on its
+own. A later October 2026 syzbot RFC moves queue init earlier and also
+adds this guard; that is a different bug (release of a never-initialized
+queue on a failed probe). This commit does not need it.
 
-## Phase 4: Mailing list and bug report
+## Phase 4: Mailing list
 
-**Step 4.1**
-Record: `b4 dig -c 8a3435f98175` found one revision, v1, `https://patch.
-msgid.link/20260803104008.2605452-1-khiemtranzo532001@gmail.com`
-(2026-08-03). The saved mbox has that message only. No NAK, no review
-comment, no Cc: stable in the thread. The committed diff matches v1.
-Syzbot lists the fix as `8a3435f98175` and shows upstream repros struck
-through after it landed.
+**Step 4.1.** Record: `b4 dig -c 65ed6e9e3fe2` did not match a series by
+patch-id (lore search error, then no patch-id hit). Direct fetch of the
+submission did: `https://lore.kernel.org/linux-
+media/3e01154b-ab4d-4cb3-90d7-a5dce4e5b2c4@kernel.org/` — a single
+`[PATCH]`, same diff, no revisions. Sakari replied Reviewed-by on
+2026-09-08 with no changes requested: `https://lore.kernel.org/linux-
+media/ap_7uv05fa4fTk92@valkosipuli.retiisi.eu/`. No NAK. No reviewer Cc:
+stable.
 
-**Step 4.2**
-Record: To Mike Isely (`isely@pobox.com`). Cc Mauro Carvalho Chehab,
-`linux-media@vger.kernel.org`, `linux-kernel@vger.kernel.org`, and the
-syzbot address. Hans Verkuil’s sign-off is the maintainer acceptance; it
-is not in the original header.
+**Step 4.2.** Record: Sent to linux-media, Cc Lars Ljung. Reviewed by
+Sakari Ailus. Committed by Hans Verkuil.
 
-**Step 4.3**
-Record: Syzbot bug “WARNING in pvr2_send_request_ex/usb_submit_urb”,
-label `prio:high`, subsystems usb and pvrusb2. First crash 2021-09-06, C
-repro, 35 crashes, still reproduced in 2026 (latest sample 2026-03-11 on
-upstream). Sample log: `Invalid read control endpoint`, then `WARNING`
-at `drivers/usb/core/urb.c:379`, stack `pvr2_send_request_ex` ←
-`pvr2_send_request` ← `pvr2_i2c_read` ← `saa711x_probe` ←
-`pvr2_hdw_setup_low` ← `pvr2_context_thread_func`. Syzbot’s own
-assessment tags: peripheral trigger, not unprivileged, not marked
-exploitable. Cause bisection failed; fix bisection of this patch was
-reported OK.
+**Step 4.3.** Record: Bug report 2026-07-30, `Message-ID
+<8ede91cc-b505-458a-94ef-fb02270f9701@matholka.se>`. One user, Pinnacle
+PCTV USB2, chip “em2710/2820”, saa7115 decoder (not the built-in
+decoder, so VBI is unsupported). Full WARNING at
+`videobuf2-core.c:2645`, which is the same line in this tree. Probe then
+prints success. The reporter’s own `em28xx_vbi_supported()` check
+silenced the warning. Capture still failed for another reason.
 
-**Step 4.4**
-Record: Single patch, not a series. The earlier URB-leak fix is a
-separate syzbot bug (`extid 405dcd13121ff75a9e16`) and is already in
-this tree.
+**Step 4.4.** Record: Not a multi-patch series. The later syzbot RFC
+includes this guard plus a larger init reorder; it is not a
+prerequisite.
 
-**Step 4.5**
-Record: No stable-list discussion in the lore thread b4 saved. Absence
-of a stable nomination is expected for this review and is not a reason
-to skip the fix.
+**Step 4.5.** Record: A stable-list search for “em28xx vbi
+vb2_queue_init” did not find this patch nominated or rejected. The only
+em28xx hit was an unrelated AUTOSEL mail.
 
-## Phase 5: Code paths
+## Phase 5: Call chain
 
-**Step 5.1**
-Record: `pvr2_send_request_ex()` only.
+**Step 5.1.** Record: `em28xx_vb2_setup()` only.
 
-**Step 5.2**
-Record: Static function. Callers in this tree:
-`pvr2_hdw_check_firmware()` (probe flag set, init),
-`pvr2_send_request()` (timeout `HZ*4`, probe flag clear).
-`pvr2_send_request()` is used from I2C (`pvr2_i2c_read` /
-`pvr2_i2c_write` / `pvr2_i2c_basic_op`), encoder upload, register
-read/write, and simple FX2 commands. The crashing path holds `ctl_lock`
-via `LOCK_TAKE` and runs in the `pvrusb2-context` kthread during device
-setup, not in interrupt context. `usb_submit_urb()` uses `GFP_KERNEL`.
+**Step 5.2.** Record: One caller, `em28xx_v4l2_init()` line 3073, return
+value ignored. That function is `v4l2_ops.init`. It runs from
+`em28xx_init_extension()` during USB probe (`request_module_async()` in
+`em28xx-cards.c`) and again if the v4l module registers later
+(`em28xx_register_extension()`).
 
-**Step 5.3**
-Record: `usb_fill_bulk_urb`, `usb_urb_ep_type_check` →
-`usb_pipe_type_check` (missing endpoint or pipe type ≠ endpoint type
-returns `-EINVAL`), `usb_submit_urb`, `usb_unlink_urb`,
-`wait_for_completion`, `timer_setup_on_stack` / `add_timer` /
-`timer_destroy_on_stack`, `pvr2_hdw_render_useless` on `done:` when
-`status < 0` and the call is not a probe.
+**Step 5.3.** Record: Sets vb2 queue fields and calls `vb2_queue_init()`
+→ `vb2_queue_init_name()` → `vb2_core_queue_init()`. No extra
+allocations on the VBI path before the lock check; the WARN returns
+before list and mutex init.
 
-**Step 5.4**
-Record: Reachable from USB device init when the device matches
-`pvr2_device_table` and endpoint `0x81` is not bulk after endpoint
-`0x01` was accepted. Syzbot does this with a crafted descriptor during
-`saa711x` I2C probe. A genuine Hauppauge PVR USB2 whose endpoints are
-bulk never takes the branch. Not a random unprivileged syscall; it needs
-a bound USB device (physical, gadget, or syzkaller).
+**Step 5.4.** Record: Reachable on every probe of an em28xx device with
+video. Not a raw unprivileged syscall, but every owner of a non-VBI
+em28xx device hits it at plug-in or boot. `v4l2` is `kzalloc_obj()`’d,
+so `vb_vbiq.lock` starts NULL.
 
-**Step 5.5**
-Record: The read `usb_submit_urb()` failure a few lines below already
-unlinks and waits. The endpoint-check returns were the remaining hole.
-The same check exists only in this driver under `drivers/media`.
+**Step 5.5.** Record: The same `em28xx_vbi_supported()` gate is already
+used for the VBI video node, media entity, and VINCTRL setup. Only queue
+init was missing the gate. No sibling driver in this change.
 
 ## Phase 6: This tree
 
-**Step 6.1**
-Record: This checkout is Linux 7.3.6 (`VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`, `git describe` → `v7.3.6`). Both buggy returns are still
-here:
+**Step 6.1.** Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`). `em28xx_vb2_setup()` still always calls
+`vb2_queue_init()` on the VBI queue (lines 1413–1425). The NULL-lock
+`WARN_ON` is at `videobuf2-core.c:2645`. The bug is in this tree.
+`65ed6e9e3fe2` exists as an object but `git merge-base --is-ancestor`
+says it is not in HEAD. It was committed 2026-09-08, after Linux 7.3-rc1
+(2026-08-30), and went out in the v7.4 media pull.
 
-```3667:3702:drivers/media/usb/pvrusb2/pvrusb2-hdw.c
-                hdw->ctl_write_pend_flag = !0;
-                if (usb_urb_ep_type_check(hdw->ctl_write_urb)) {
-                        pvr2_trace(
-                                PVR2_TRACE_ERROR_LEGS,
-                                "Invalid write control endpoint");
-                        return -EINVAL;
-                }
-                // ...
-                hdw->ctl_read_pend_flag = !0;
-                if (usb_urb_ep_type_check(hdw->ctl_read_urb)) {
-                        pvr2_trace(
-                                PVR2_TRACE_ERROR_LEGS,
-                                "Invalid read control endpoint");
-                        return -EINVAL;
-                }
-```
+**Step 6.2.** Record: The pre-change context matches this file. Clean
+apply, no rework.
 
-`usb_submit_urb()` still warns at line 379 when `urb->hcpriv` is set.
-The bug has been in this lineage since the 2017 endpoint check.
-
-**Step 6.2**
-Record: Clean apply. Hunk context, including the while-loop added by
-`a8333c8262aed`, matches the file. No rework expected.
-
-**Step 6.3**
-Record: No commit in this tree’s `pvrusb2-hdw.c` history mentions this
-endpoint-check leak. `a8333c8262aed` fixes only the submit-failure site.
-`8a3435f98175` is not in HEAD.
+**Step 6.3.** Record: No other commit in this file adds the early
+return. `git log --grep` for the subject on this path is empty.
 
 ## Phase 7: Subsystem
 
-**Step 7.1**
-Record: `drivers/media/usb/pvrusb2`. Peripheral: Hauppauge WinTV PVR
-USB2 and related devices. The failure mode is a USB-core warning, so the
-blast radius of the warning code is core USB, but only this driver’s
-control URBs hit it.
+**Step 7.1.** Record: USB media driver (`CONFIG_VIDEO_EM28XX_V4L2`), not
+staging. Criticality: IMPORTANT for owners of Empia capture devices,
+peripheral for everyone else.
 
-**Step 7.2**
-Record: The driver is old and quiet. Recent commits on the file are
-treewide timer/allocator conversions plus two real fixes (URB leak,
-trace message). Not an actively redesigned subsystem.
+**Step 7.2.** Record: The driver is still maintained (several 2026 fixes
+in this file). The warning is from the December 2025 vb2 lock
+requirement meeting old init code, not from a brand-new driver.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1**
-Record: Driver-specific, and only when the control endpoint type is
-wrong. Normal PVR USB2 devices are unaffected. Syzkaller and a device
-with a hostile or broken descriptor are affected. Config:
-`CONFIG_VIDEO_PVRUSB2`.
+**Step 8.1.** Record: Driver-specific. Every em28xx video device that is
+not EM2860, EM2883, or a built-in decoder, including webcams and the
+reported PCTV USB2.
 
-**Step 8.2**
-Record: Trigger is device setup once the read control endpoint fails
-`usb_urb_ep_type_check()` after the write URB was submitted. The next
-I2C/control transfer warns. Not an unprivileged userspace trigger; a
-local USB device (or a VM host exposing one) is enough. Syzbot has a C
-repro and has hit it for years.
+**Step 8.2.** Record: Every probe. Common for that hardware. Needs the
+device (or the module binding to it), not a generic unprivileged
+syscall.
 
-**Step 8.3**
-Record: `WARN_ONCE` plus `-EBUSY` from `usb_submit_urb()`, and an in-
-flight write URB whose completion races with the next transfer. That can
-strand the `pvrusb2-context` thread’s control state. It is not, on the
-evidence, a panic or a privilege escalation. Severity HIGH for a
-reproducible kernel warning and leaked active URB, not CRITICAL system-
-wide crash. Early return also skips `timer_destroy_on_stack()` after
-`timer_setup_on_stack()`. With `CONFIG_DEBUG_OBJECTS_TIMERS` that leaks
-a debug object; without that option `timer_destroy_on_stack()` is empty.
-The timer is not armed yet (`add_timer` is later), so this is not a
-firing-timer use-after-free.
+**Step 8.3.** Record: `WARN_ON(!q->lock)` prints a stack trace and, with
+`CONFIG_BUG`, taints the kernel (`BUGFLAG_TAINT(TAINT_WARN)` in
+`include/asm-generic/bug.h`). Probe still succeeds because the return
+value is ignored. `panic_on_warn` would turn it into a panic; that is
+config-dependent and was not what the reporter hit. Severity: HIGH as a
+tainting warning on a routine probe path, not a functional capture
+failure.
 
-**Step 8.4**
-Record: Benefit is real for anyone who hits the warning (syzbot
-`prio:high`, C repro, same class of bug already fixed next to it). Risk
-is low: 12 lines, error path only, same cleanup the driver already uses,
-maintainer committed, upstream repros stopped. Benefit outweighs risk.
+**Step 8.4.** Record: Benefit is high for em28xx users (warning and
+taint on every plug-in of the common non-VBI chips). Risk is very low
+(three lines, same predicate the driver already uses, no behavior change
+for VBI devices). Favorable ratio.
 
 ## Phase 9: Synthesis
 
-**Step 9.1**
-For: syzbot C repro and `WARN_ONCE` in `usb_submit_urb`; bug still in
-7.3.6 at the same call; fix is the missing twin of `a8333c8262aed`;
-small; no new API; `goto done` also pairs `timer_setup_on_stack()` with
-`timer_destroy_on_stack()`; Hans Verkuil committed it; upstream marked
-the repro fixed.
-Against: peripheral driver; valid hardware does not take the branch;
-commit text overstates the write-only path; single
-`wait_for_completion()` is slightly less defensive than the while-loop
-beside it; no stable nomination and no in-thread review.
-Unresolved: no follow-up commit after `8a3435f98175` was searched across
-every ref (that would require a full-history walk). The file history
-ending at that commit, and syzbot striking the upstream repro, show no
-known revert.
+**Step 9.1.** For: real user report with a stack trace that matches this
+tree line-for-line; fires on every probe of the majority of em28xx
+chips; taints the kernel; three-line fix; tested by the vb2 maintainer;
+reviewed by Sakari Ailus; code and prerequisite are in 7.3.6; the fix is
+not; clean apply.
 
-**Step 9.2**
-1. Obviously correct and tested? PASS. Same cleanup as the in-tree
-   submit-failure path; syzbot fix bisection OK; upstream repros
-   stopped.
-2. Fixes a real bug that affects users? PASS. Reproducible since 2021 on
-   this code, still present in 7.3.6.
-3. Important? PASS. Kernel warning and an active URB left in flight. Not
-   a universal oops.
-4. Small and contained? PASS. +10/−2, one function.
+Against: probe still succeeds, so this is not a crash, hang, or data
+corruption in the default config; it does not fix the reporter’s
+separate capture failure; no explicit stable nomination.
+
+Unresolved: none that affect the decision. The October 2026 syzbot init-
+order bug is a different patch.
+
+**Step 9.2.**
+1. Obviously correct and tested? PASS. Same helper as the rest of the
+   driver; author tested; maintainer reviewed.
+2. Fixes a real bug that affects users? PASS. Reproduced on PCTV USB2;
+   same code in 7.3.6.
+3. Important? PASS. Routine-probe `WARN_ON` that taints the kernel. Not
+   a default-config oops.
+4. Small and contained? PASS. +3 lines, one function.
 5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. Buggy returns and hunk context are in
-   v7.3.6.
+6. Applies to this tree? PASS. Context matches `em28xx_vb2_setup()`.
 
-**Step 9.3**
-Record: Not a device-id, quirk, DT, build, or documentation exception.
-It qualifies as a normal bugfix.
+**Step 9.3.** Record: Not a device-ID, quirk, DT, build, or
+documentation exception. It qualifies as a normal bugfix.
 
-**Step 9.4**
-Backport it to this tree. The read-endpoint early return is a real,
-syzbot-reproduced `WARN_ONCE` with a live URB, the code is unchanged
-here, and the fix is a small error-path cleanup the driver already uses
-a few lines later.
+**Step 9.4.** Backport it to this 7.3.6 tree. The VBI queue is
+initialized without the lock that videobuf2 now requires, on hardware
+that never uses that queue, and the resulting warning is what the user
+hit.
 
 Verification:
-- [Phase 1] Parsed subject and tags from the commit object
-  `8a3435f98175`: syzbot Reported-by, Closes URL, Hans Verkuil Signed-
-  off-by. No Fixes: and no Cc: stable.
-- [Phase 2] Read `pvr2_send_request_ex()` through `done:` (lines
-  3576–3814). Flags are zeroed at entry (3645–3646). Write check returns
-  at 3672 before submit. Read check returns at 3702 after a successful
-  write submit. `done:` calls `pvr2_hdw_render_useless()` and
-  `timer_destroy_on_stack()`.
-- [Phase 2] `usb_submit_urb()` at `drivers/usb/core/urb.c:378-380` warns
-  and returns `-EBUSY` when `urb->hcpriv` is set.
-  `usb_urb_ep_type_check()` fails when the endpoint is missing or the
-  pipe type does not match.
-- [Phase 3] `git blame -L 3647,3720`: early returns from `72c27a68a2a3`;
-  submit-failure unlink from `a8333c8262aed`. Both are ancestors of
-  HEAD.
-- [Phase 3] `git show 72c27a68a2a3`: 2017 syzbot “BOGUS urb xfer” fix
-  that added the early returns. `git merge-base --is-ancestor` confirms
-  it and `a8333c8262aed` are in HEAD; `8a3435f98175` and its parent
-  `6e30287eaf3e` are not.
-- [Phase 3] `git log --oneline -30 --
-  drivers/media/usb/pvrusb2/pvrusb2-hdw.c` and `--grep` for this fix: no
-  copy of this change in the tree.
-- [Phase 4] `b4 dig -c 8a3435f98175`, `-a`, `-w`, and `-m`: one v1
-  posting, recipients Isely, Chehab, linux-media, syzbot. Mbox has no
-  replies.
-- [Phase 4] Syzbot report `extid=20fef510634faf733060`: prio high, C
-  repro, sample stack matches `pvr2_i2c_read` → write `usb_submit_urb`
-  after “Invalid read control endpoint”. Fix commit recorded as
-  `8a3435f98175`.
-- [Phase 5] Callers: `pvr2_hdw_check_firmware`, `pvr2_send_request`,
-  I2C, encoder, register helpers. Lock is `LOCK_TAKE(hdw->ctl_lock)` →
-  `ctl_lock_mutex`. Endpoints are `0x01` and `0x81`.
-- [Phase 6] `git describe HEAD` and Makefile: v7.3.6. Buggy `return
-  -EINVAL` still at lines 3672 and 3702. Warning still at `urb.c:379`.
-- [Phase 8] Failure mode verified as `WARN_ONCE` plus an in-flight write
-  URB, not a speculative oops.
-- UNVERIFIED: no reply text beyond the single lore posting (b4 stored
-  one message). No search of descendant commits after `8a3435f98175`
-  outside this checkout.
+- [Phase 1] Parsed subject and tags from the supplied message and from
+  `git show 65ed6e9e3fe2` (author 2026-07-31, committer 2026-09-08,
+  Reported-by Lars Ljung, Tested-by Hans Verkuil, Reviewed-by Sakari
+  Ailus, Closes lore URL). No Fixes: and no Cc: stable.
+- [Phase 2] Diff is +3 in `em28xx_vb2_setup()`: return 0 when VBI is
+  unsupported, before the second `vb2_queue_init()`.
+- [Phase 2] `em28xx_vbi_supported()` (lines 152–170) returns 0 for
+  webcams, `disable_vbi`, and chips other than EM2860, EM2883, or
+  `EM28XX_BUILTIN`. EM2820 is chip id 18, not in that set.
+- [Phase 2] Lock is set only at line 3002, inside `if
+  (em28xx_vbi_supported(dev) == 1)`. `vb2_core_queue_init()` lines
+  2644–2646: `WARN_ON(!q->lock)` then `-EINVAL`.
+- [Phase 2] `em28xx_v4l2_init()` line 3073 ignores the return. Fini
+  releases the VBI queue only if `video_is_registered(&v4l2->vbi_dev)`.
+- [Phase 3] `git blame` on `em28xx_vb2_setup()`: unconditional VBI init
+  from `d3829fadc461` (2013). Lock assignment from `d4352f3639d7`
+  (2015).
+- [Phase 3] `b70886ff5833` (2025-12-18) made `q->lock` mandatory; `git
+  merge-base --is-ancestor` confirms it is in HEAD. `c780d01cf1a6` is
+  also in HEAD.
+- [Phase 3] `git log --oneline -20 -- drivers/media/usb/em28xx/em28xx-
+  video.c`: no existing copy of this fix. `git log --grep` for the
+  subject on that path is empty.
+- [Phase 4] Bug report fetched: PCTV USB2, EM2710/2820, WARNING at
+  `videobuf2-core.c:2645`, then “successfully initialized”. Reporter
+  said a local `em28xx_vbi_supported()` check silenced it and that
+  capture still failed for another reason.
+- [Phase 4] Patch submission `3e01154b-ab4d-4cb3-90d7-a5dce4e5b2c4` is a
+  single v1 with the same three lines. Sakari Ailus replied Reviewed-by
+  only. `b4 dig -c 65ed6e9e3fe2` did not match by patch-id.
+- [Phase 4] Stable-list search found no discussion of this patch
+  (unrelated AUTOSEL em28xx mail only).
+- [Phase 5] Callers: `em28xx_v4l2_init` → `v4l2_ops.init` →
+  `em28xx_init_extension()` from `em28xx-cards.c`
+  `request_module_async()` and from `em28xx_register_extension()`.
+  `v4l2` comes from `kzalloc_obj()`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Fix commit is in the object
+  store but is not an ancestor of HEAD. Local `em28xx_vb2_setup()` still
+  matches the pre-patch context.
+- [Phase 8] `WARN_ON` in `include/asm-generic/bug.h` uses
+  `BUGFLAG_TAINT(TAINT_WARN)` when `CONFIG_BUG` is enabled.
+- UNVERIFIED: Whether the reporter’s separate capture failure has its
+  own fix. It does not change this warning fix.
 
 **YES**
 
- drivers/media/usb/pvrusb2/pvrusb2-hdw.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ drivers/media/usb/em28xx/em28xx-video.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/media/usb/pvrusb2/pvrusb2-hdw.c b/drivers/media/usb/pvrusb2/pvrusb2-hdw.c
-index 3c270ef007526..3a857e95bc0c0 100644
---- a/drivers/media/usb/pvrusb2/pvrusb2-hdw.c
-+++ b/drivers/media/usb/pvrusb2/pvrusb2-hdw.c
-@@ -3669,7 +3669,9 @@ static int pvr2_send_request_ex(struct pvr2_hdw *hdw,
- 			pvr2_trace(
- 				PVR2_TRACE_ERROR_LEGS,
- 				"Invalid write control endpoint");
--			return -EINVAL;
-+			hdw->ctl_write_pend_flag = 0;
-+			status = -EINVAL;
-+			goto done;
- 		}
- 		status = usb_submit_urb(hdw->ctl_write_urb,GFP_KERNEL);
- 		if (status < 0) {
-@@ -3699,7 +3701,13 @@ status);
- 			pvr2_trace(
- 				PVR2_TRACE_ERROR_LEGS,
- 				"Invalid read control endpoint");
--			return -EINVAL;
-+			hdw->ctl_read_pend_flag = 0;
-+			status = -EINVAL;
-+			if (hdw->ctl_write_pend_flag) {
-+				usb_unlink_urb(hdw->ctl_write_urb);
-+				wait_for_completion(&hdw->ctl_done);
-+			}
-+			goto done;
- 		}
- 		status = usb_submit_urb(hdw->ctl_read_urb,GFP_KERNEL);
- 		if (status < 0) {
+diff --git a/drivers/media/usb/em28xx/em28xx-video.c b/drivers/media/usb/em28xx/em28xx-video.c
+index 4231eba5be98a..330f39080ddea 100644
+--- a/drivers/media/usb/em28xx/em28xx-video.c
++++ b/drivers/media/usb/em28xx/em28xx-video.c
+@@ -1411,6 +1411,9 @@ static int em28xx_vb2_setup(struct em28xx *dev)
+ 	if (rc < 0)
+ 		return rc;
+ 
++	if (!em28xx_vbi_supported(dev))
++		return 0;
++
+ 	/* Setup Videobuf2 for VBI capture */
+ 	q = &v4l2->vb_vbiq;
+ 	q->type = V4L2_BUF_TYPE_VBI_CAPTURE;
 -- 
 2.53.0
 
