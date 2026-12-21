@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873296;
-	b=g5mJbJMHP+Xmg6wLl9AuLWIL4Vx8oW6jzf21Q0mQ6IWVour15S76UtT8B9zctLUCwRLm
-	 a5zsh6a3by1pb5ZEX13fWJDblpM0dV/eVK6/Sfi6tHzg71nqilUhoaMrTFc+nzWYsZnvH
-	 He5VmwzC69ngHLBLjg8L84GaOqC6bNDciV9SxZGincRHJ1qugXzdy0cjFaOSH/wYTSYfq
-	 Wa/3VoVkRyNFSsy0Z7eSz02a8vrFRVEPXKgx1NkOo1xNsU8JmtneshHGfr6SGyVibexmB
-	 /Zvl/7UUQpeg+avEHe5wnUeIBp1GSKL0Aiuwa/c2ycvbMkoRzJNZZHuJVAYNqkhqqmA==
+	t=1797873421;
+	b=H9tfUAy8vrHWULiEpU6vbtfS2Nmdofovu969I4kGrkDMmiPDjsiKIhMMYuUneixcLF86
+	 X15coDXPbNoZs549DOT1t+XkKVE7Ps3Qh69xu75M1WD9isC3nnUJKSGzAWe7L3j+OBjLH
+	 lItMR2D90l/XBBlOF/lUG2E+mmppQ3p6algpxQOXuM702a+1r9w8TSxOrr5bKDX5W2KKH
+	 VSIJz9oegt2UssDc1cybIuACINrGN9MjWBapKWrqwdCJPCF5yrxO9okEWKJbRXu6EPwI0
+	 f3h+0dZ1yV9hSowoQEf92mloD9OXeaJMUIedKJInoyJCA+98X1nsc1ylSmj4atBx31A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873421;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=K62CwJib3MsaT2+WcgbDWWjoCIkHYbFrxtRT2siPlT8=;
-	b=1wpO8QtVTOoewm4RpTovI2DR7I5SWR2Srz2HboUhRfb+4LS7dYuXjulscHOqlDMuKZWN
-	 CuleqpROzSSz+Fzkr5KeVzGXxHTMOC0+oJRnHIEwtQMlIJAUOVpwvqGUVqeUakdFRPXAt
-	 38unFW+Vc/+nhwPT+ouAh2xDxYP8U7EDKP7EoryVjAQ4EBc+moc6lVM52jXtPtz1Vhtnu
-	 Q9I4HOfL2erxoDSo/vsUauVWhMgE3kKU7RYSc2msbpph/ggpxD30uPhPxNDWGEugpH0GO
-	 0d8kMVIWVKOu8ZV+YtOSMrM4DZqN/ybmz91LDVIbl37Rc1D/yd55ajzNq+M6OUe3Law==
+	bh=/BPMSg/UNSBPoP6+oYQlrC4UmQGaKI3u5/M9WylvCHw=;
+	b=JJEL7ilABAjlKkk8OhDoRx5guqONpU9u3hgjnZ/bAUblXy8SUDzhClBL/vTpERKXfA+8
+	 x41pEqT2qYL9gPnJL9V2Yf0W2v2CVR/TxsJud8T6C3ipmf2/PMqLV7zv3DUMG3BelEjx+
+	 O7/brAXIgd6F96/sL5/ABHbzRiIsFGMgX7GROlFw70zDIx7XiOMyyoG0gJDlR0VU9yw0G
+	 7+z0iWUvqyvCzogje/k/hPQDxVLcW1rtopJFAvTyPROIRCOgFP84S7JDtwfZXE45SYrAI
+	 amlSoWX9giMSM0k+YRDZwGcEpdXf/WJfm3z5OIZ+Z8POP5szn+jM72+81KW0Ho5NhYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IfK8m0re;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RghR9cAN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE05606BA5A;
-	Mon, 21 Dec 2026 17:14:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D269606EB0A;
+	Mon, 21 Dec 2026 17:17:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IfK8m0re
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A58A61F000DB;
-	Mon, 21 Dec 2026 17:14:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RghR9cAN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F71B1F000D9;
+	Mon, 21 Dec 2026 17:17:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873295;
-	bh=K62CwJib3MsaT2+WcgbDWWjoCIkHYbFrxtRT2siPlT8=;
+	s=k20260515; t=1797873421;
+	bh=/BPMSg/UNSBPoP6+oYQlrC4UmQGaKI3u5/M9WylvCHw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IfK8m0reKyD4g6UTlK3PgrsKXgjXFKWtvMEOSRiVt/h7A3PMgCGAPob/3Vin4aHzp
-	 AmjFE8m4tajnLiz7zXBc2z2iWNRedmMVftDRFiP2JKu6cVVEthPTRreE0EzkLfUS1M
-	 J0MWLbzqZAgU6TZiLM/enQSIuOk9s1nomIc5QOpqMXeuK+3sgdT6HZ9bQDbeD4IXQd
-	 7oaTazXT9503qSACr0ySv/5N93k83amvCcNFlp9TJIvS0e8Zfr+WChIiTTQq4Wr2u5
-	 fVvMWZj9ABlWEfGNRG2SY7Y5cuKOaxD8fTEWacB6t+C/XuAKjYEMa9DhnI7qvo4hwb
-	 wQxjHA4y6jXdQ==
+	b=RghR9cANkcUl0pQjHh8vw5hjC/5uocUp+Do3JSfE/S9ibW2hxwhBcZlVi9y01ToQD
+	 ZeOzX+0SnqxqEjrdJ0zHWiMWeeFin2ZjxHrOWrXKX3tLFImLYunminK0te4xRQZHLx
+	 J2ss8AZRWvVgS3oKFTVOkStyqxeKcbBa/VUmIpiVVV/6WleZ0ar9aQMtS0Px3tjR+z
+	 JQDdlBS9OyWwNLFXSa7jBFSOc4Q4qFgn1OKeB9XiXTS02V7tghhHq3SZ5TdZhsAUUB
+	 IhwJhpJsah6a4WSbOZjacfPA5VK6gFavjj4oWRh8ZDzH2sN2OMnzRxQ+FlZq5cf02K
+	 fwqfIfH+PnLug==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Guo Zihao <guozh23@xiaopeng.com>,
-	Liu Chao <liuc63@xiaopeng.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
+Cc: Serin Yeh <serin.yeh@intel.com>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	mchehab@kernel.org,
 	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] media: saa7146: bound the page table build against its size
-Date: Mon, 21 Dec 2026 11:49:28 -0500
-Message-ID: <20261221171316.1184659-53-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] media: ipu-bridge: Add support additional link frequency
+Date: Mon, 21 Dec 2026 11:50:34 -0500
+Message-ID: <20261221171316.1184659-119-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,350 +71,321 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Guo Zihao <guozh23@xiaopeng.com>
+From: Serin Yeh <serin.yeh@intel.com>
 
-[ Upstream commit 07a721fe202f904f7b391c0675788a02ee8f1f1a ]
+[ Upstream commit f9536a8065d9eed0d9114878c56ffc4e5a18bdfc ]
 
-saa7146_pgtable_build_single() writes one entry per page of the DMA
-buffer into the page table, without checking that the table has room for
-them:
+Support additional frequency 900 MHz for the OV05C10 sensor
 
-        ptr = pt->cpu;
-        for_each_sg_dma_page(list, &dma_iter, sglen, 0) {
-                *ptr++ = cpu_to_le32(sg_page_iter_dma_address(&dma_iter));
-                nr_pages++;
-        }
-
-        /* safety; fill the page table up with the last valid page */
-        fill = *(ptr-1);
-        for (i = nr_pages; i < 1024; i++)
-                *ptr++ = fill;
-
-The table is allocated by saa7146_pgtable_alloc(), which asks
-dma_alloc_coherent() for exactly PAGE_SIZE bytes and records the same
-size in pt->size:
-
-        pt->size = PAGE_SIZE;
-
-That is 1024 __le32 entries, the number the fill loop already uses as a
-literal. Buffers larger than 1024 pages therefore write past the end of
-the coherent allocation, and the fill loop cannot compensate: by the
-time it runs, ptr has already moved past the end.
-
-The buffer size is reachable from userspace. vidioc_try_fmt_vid_cap()
-accepts any bytesperline below (2 * PAGE_SIZE * depth) / 8 and any height
-below the PAL/NTSC maximum, and derives sizeimage from them:
-
-        if (f->fmt.pix.bytesperline > (2 * PAGE_SIZE * fmt->depth) / 8)
-                f->fmt.pix.bytesperline = calc_bpl;
-
-        f->fmt.pix.sizeimage = f->fmt.pix.bytesperline * f->fmt.pix.height;
-
-With BGR32 (depth 32), bytesperline 32768 and height 576, sizeimage is
-18874368 bytes, or 4608 pages. queue_setup() hands that size to vb2, so
-a 4608 page buffer is allocated and the page table build writes 3584
-entries past its end.
-
-Reject a page table build that would not fit, and reject formats whose
-sizeimage cannot fit in the tables, so the format is refused at
-VIDIOC_S_FMT time rather than during buffer setup.
-
-No Fixes tag. The page table layout and the 1024 entry literal come from
-the original saa7146 driver.
-
-Reviewed-by: Liu Chao <liuc63@xiaopeng.com>
-Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
-Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+Signed-off-by: Serin Yeh <serin.yeh@intel.com>
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `07a721fe202f` to the checked-out Linux v7.3.6 tree with one
-arithmetic adjustment.** The tree contains a userspace-reachable kernel
-memory overwrite, and the candidate’s write-side check stops it. The
-format-side check needs a `u64` byte limit. As submitted, its
-multiplication wraps to zero on a supported 32-bit PowerPC configuration
-and rejects every nonempty capture format. I verified that the adjusted
-patch applies cleanly. [Checked backport
-diff](/tmp/saa7146-review.5CdQgXAy/wide.patch)
+The local tree is Linux 7.3.6. Upstream commit `f9536a8065d9` is not in
+this tree. It should be backported: OV05C10 modules that run at 900 MHz
+never bind, because the in-tree bridge advertises only 480 MHz.
 
-### Phase 1 — Commit message
+## PHASE 1: COMMIT MESSAGE FORENSICS
 
-- **1.1 Record:** `media: saa7146`, verb `bound`. The stated intent is
-  to keep DMA page-table writes within the allocated table and reject
-  oversized capture formats early.
-- **1.2 Record:** `Reviewed-by: Liu Chao <liuc63@xiaopeng.com>`.
-  `Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>`. `Signed-off-by:
-  Hans Verkuil <hverkuil+cisco@kernel.org>`. These are the complete
-  trailers. There is no reporter, test, or bug-report trailer.
-- **1.3 Record:** The author describes one 32-bit write per DMA page
-  into a one-page allocation. On a 4 KiB-page kernel the table holds
-  1,024 entries. Capture format negotiation can accept a buffer
-  requiring more. The fill loop runs after those writes and cannot
-  repair an overrun. The message gives a size calculation but no
-  affected release, crash trace, or hardware test result.
-- **1.4 Record:** This is an explicit memory-safety fix. The allocation,
-  unchecked write, and subsequent fill are all visible in the local
-  source. [Allocator and builder](/home/sasha/linux-
-  cve/drivers/media/common/saa7146/saa7146_core.c:221)
+**Step 1.1:** Record: [media: ipu-bridge] [Add support] [second CSI-2
+link frequency, 900 MHz, for the OV05C10 / ACPI HID OVTI05C1 sensor].
 
-### Phase 2 — Diff
+**Step 1.2:** Record: Tags present:
+- Signed-off-by: Serin Yeh <serin.yeh@intel.com> (author)
+- Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+- Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com> (media
+  maintainer, committer)
+- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of
+  Fixes/Cc stable is expected for this review and is not a negative
+  signal.
+- Upstream identity: `f9536a8065d9eed0d9114878c56ffc4e5a18bdfc`, author
+  date 2026-04-24, commit date 2026-09-03.
 
-- **2.1 Record:** `saa7146_core.c` adds 9 lines in
-  `saa7146_pgtable_build_single()`. `saa7146_video.c` adds 11 in
-  `vidioc_try_fmt_vid_cap()`. There are no deletions. Both hunks are
-  confined to this driver.
-- **2.2 Record:** The builder previously wrote every iterated entry. It
-  now returns `-EIO` before the first write beyond capacity. Format
-  negotiation previously accepted the computed `sizeimage`. It now
-  returns `-EINVAL` above the byte limit. `S_FMT` propagates that error
-  before storing the new format. [Format validation and
-  setter](/home/sasha/linux-
-  cve/drivers/media/common/saa7146/saa7146_video.c:404)
-- **2.3 Record:** The defect is an out-of-bounds CPU write into coherent
-  kernel memory. Counting entries at the write site protects the actual
-  allocation even when the mapped buffer size differs from the
-  negotiated image size.
-- **2.4 Record:** The write guard passed exact-fit and over-capacity
-  tests. The format guard has an independently verified regression. With
-  256 KiB pages its mathematical limit is 16 GiB, and the submitted
-  32-bit unsigned product evaluates to zero. The checked adjustment
-  computes `const u64 max_sizeimage = (u64)(PAGE_SIZE / sizeof(__le32))
-  * PAGE_SIZE` before comparing `sizeimage`. [Kernel page-size
-  definition](/home/sasha/linux-cve/include/vdso/page.h:15)
+**Step 1.3:** Record: The body only says the patch supports an
+additional 900 MHz frequency for OV05C10. It does not include a stack
+trace, a version range, or a root-cause writeup. The failure mode is
+documented outside the message: the sensor driver refuses to probe when
+900 MHz is missing from the bridge’s `link-frequencies` property (`no
+link frequency 900000000 supported`, probe returns `-EINVAL`).
 
-### Phase 3 — Git history
+**Step 1.4:** Record: This is a hardware-enablement fix written as “add
+support.” The table already lists OVTI05C1; the change completes the
+frequency set the sensor driver requires. Without 900 MHz the camera
+does not bind.
 
-- **3.1 Record:** The initial Git import, `1da177e4c3f4`
-  (`v2.6.12-rc2`), already contains the one-page allocation, unchecked
-  builder, 1,024-entry fill, and stride-derived image size. This is the
-  earliest verified version. `b3b2dd372902` introduced the current DMA
-  iterator, first released in v6.4.
-- **3.2 Record:** There is no `Fixes:` target. Direct inspection of the
-  original source and ancestry checks establish that the defect predates
-  this checkout.
-- **3.3 Record:** Relevant local changes include `0b6e30bd37ae` for
-  videobuf2 conversion and `ff6dad2f95fb` for minimum format dimensions.
-  Neither enforces table capacity.
-- **3.4 Record:** Guo Zihao authored the patch. The scoped author search
-  found no earlier local SAA7146 commit by Guo. Hans Verkuil, the final
-  signatory, is the listed SAA7146 maintainer.
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:24253)
-- **3.5 Record:** No prerequisite commit is needed. Both affected files
-  at local `HEAD` are byte-for-byte identical to the candidate’s pre-
-  patch files.
+## PHASE 2: DIFF ANALYSIS
 
-### Phase 4 — Mailing list
+**Step 2.1:** Record: `drivers/media/pci/intel/ipu-bridge.c`, +1/−1. One
+entry in `ipu_supported_sensors[]`. Single-file, surgical.
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID to the September
-  18, 2026 submission. `-a` found only v1. The retrieved thread
-  contained one message, with no reply raising an objection or
-  requesting stable inclusion. [Original
-  submission](https://lore.kernel.org/linux-
-  media/20260918071743.2421975-1-guozh23@xiaopeng.com/)
-- **4.2 Record:** `b4 dig -w` identified Guo Zihao, Mauro Carvalho
-  Chehab, Hans Verkuil, Liu Chao, `linux-media`, and `linux-kernel`.
-  Liu’s review trailer appears in the original submission.
-- **4.3 Record:** The submission supplies the author’s code analysis. It
-  identifies no separate bug report, affected-user count, or observed
-  crash.
-- **4.4 Record:** The archive identifies a standalone `[PATCH]`. The
-  revision and author searches found no companion patch.
-- **4.5 Record:** Exact-subject archive search returned the media
-  submission. I could not verify a separate stable-list discussion.
-  Direct stable-archive access returned HTTP 403, and stable-specific
-  exact queries produced no matching message.
+```86:86:drivers/media/pci/intel/ipu-bridge.c
+        IPU_SENSOR_CONFIG("OVTI05C1", 1, 480000000),
+```
 
-### Phase 5 — Code semantics
+becomes `IPU_SENSOR_CONFIG("OVTI05C1", 2, 480000000, 900000000)`.
+`MAX_NUM_LINK_FREQS` is 3 (`include/media/ipu-bridge.h`), so two
+frequencies fit the existing array.
 
-- **5.1 Record:** The two modified functions are the single-table
-  builder and capture-format validator identified in Phase 2.
-- **5.2 Record:** The builder has three direct in-tree callers: packed-
-  video table construction, VBI buffer initialization, and
-  `saa7146_vmalloc_build_pgtable()`. The format validator serves the
-  `TRY_FMT` callback and is called by `S_FMT`.
-- **5.3 Record:** The builder iterates mapped DMA pages and stores
-  little-endian addresses. Video and VBI initialization free their page
-  tables on builder failure. The vmalloc caller unmaps and unwinds its
-  allocations. [Video cleanup](/home/sasha/linux-
-  cve/drivers/media/common/saa7146/saa7146_video.c:606) · [VBI
-  cleanup](/home/sasha/linux-
-  cve/drivers/media/common/saa7146/saa7146_vbi.c:263) · [Vmalloc
-  cleanup](/home/sasha/linux-
-  cve/drivers/media/common/saa7146/saa7146_core.c:186)
-- **5.4 Record:** V4L2 format dispatch reaches the setter. The capture
-  queue passes the saved `sizeimage` to videobuf2, whose buffer
-  initialization invokes the driver’s table builder. This establishes
-  reachability through ordinary capture-device operations. [Driver queue
-  setup](/home/sasha/linux-
-  cve/drivers/media/common/saa7146/saa7146_video.c:556) · [Videobuf2
-  initialization](/home/sasha/linux-
-  cve/drivers/media/common/videobuf2/videobuf2-core.c:537)
-- **5.5 Record:** Planar video has a separate table-writing loop. The
-  format check covers negotiated planar `sizeimage`, but that loop does
-  not gain the per-write guard. The candidate therefore provides a
-  stronger guarantee for the shared single-table builder. [Planar
-  builder](/home/sasha/linux-
-  cve/drivers/media/common/saa7146/saa7146_video.c:137)
+**Step 2.2:** Record: Before, the bridge publishes one link frequency
+(480 MHz) on the OVTI05C1 software-node endpoint. After, it publishes
+480 MHz and 900 MHz. `ipu_bridge_create_fwnode_properties()` copies
+`cfg->link_freqs` for `cfg->nr_link_freqs` entries into the `link-
+frequencies` property. Normal probe path for that HID only. The 480 MHz
+value stays.
 
-### Phase 6 — Local applicability
+**Step 2.3:** Record: [Hardware enablement / quirk-class table update].
+The bridge is the source of the firmware link-frequency list. The
+OV05C10 driver menu is `{900000000, 480000000}` and it rejects probe
+unless every menu entry is present in that list. A bridge that lists
+only 480 MHz fails the 900 MHz check.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. Both the unchecked write and the permissive format
-  calculation are present.
-- **6.2 Record:** `git apply --check` passed for both the submitted
-  patch and the width-corrected backport. No context adaptation was
-  required.
-- **6.3 Record:** Path-limited history and inspection of the current
-  function bodies found no equivalent capacity check.
+**Step 2.4:** Record: Obviously correct and minimal. Same shape as the
+OV08x40 entry already in this file (`3, 400000000, 749000000,
+800000000`). No API, locking, or allocation change. Extra firmware
+frequencies are ignored by `v4l2_link_freq_to_bitmap()` when at least
+one driver frequency matches, so a 480 MHz-only consumer still matches.
 
-### Phase 7 — Subsystem
+## PHASE 3: GIT HISTORY
 
-- **7.1 Record:** **PERIPHERAL**, the SAA7146 PCI media driver. Capture
-  exposure requires the corresponding hardware and driver configuration.
-  [Driver Kconfig](/home/sasha/linux-
-  cve/drivers/media/common/saa7146/Kconfig:2)
-- **7.2 Record:** The last 20 driver-directory changes show continuing
-  maintenance, including IRQ initialization, allocation cleanup, and
-  V4L2 fixes. The table-capacity defect spans those changes.
+**Step 3.1:** Record: The OVTI05C1 line was introduced by
+`abe3f43438be8` (“media: ipu-bridge: Add OV05C10 to the list of
+supported sensors”, Hao Yao, committed 2025-11-13) as
+`IPU_SENSOR_CONFIG("OVTI05C1", 1, 480000000)`. That commit is in this
+tree. `git blame` attributes line 86 to that commit.
 
-### Phase 8 — Impact and risk
+**Step 3.2:** Record: No Fixes: tag. The incomplete table is the
+original OV05C10 addition, which is in this tree. Not applicable as a
+separate Fixes lookup.
 
-- **8.1 Record:** Users of enabled SAA7146 capture devices are affected.
-  The checkout’s existing x86 `.config` disables media support. I
-  separately verified a valid configuration enabling the driver, PCI,
-  and 256 KiB pages together.
-- **8.2 Record:** The overwrite requires a mapped capture buffer with
-  more pages than its table can hold. It is independent of timing. The
-  inspected capture path has no driver-specific privilege check beyond
-  access to the device. Real-world frequency is unverified.
-- **8.3 Record:** **CRITICAL** for kernel memory corruption. The
-  unchecked store establishes the failure mode directly. A hardware
-  crash or privilege escalation was not observed or used to reach the
-  verdict.
-- **8.4 Record:** Benefit is high for affected users. The unchanged
-  candidate carries a demonstrated format-negotiation regression on
-  PPC32. With the byte limit widened, the remaining backport risk is
-  low: the write-site change is bounded, existing callers handle its
-  error, and the format check preserves ordinary formats in the
-  configurations tested.
+**Step 3.3:** Record: Recent history of this file is a series of HID and
+frequency-table updates plus a few real bugfixes (IVSC use-after-free,
+DMI rotation). The closest precedent in-tree is `784e010ed1e1c` (“media:
+ipu-bridge: Add support for additional link frequencies”), which widened
+OV08x40 from one frequency to three. This patch is standalone, not
+“patch X/Y”.
 
-### Phase 9 — Synthesis
+**Step 3.4:** Record: Serin Yeh has no other commits under
+`drivers/media/pci/intel/` in this tree. Hans de Goede, who reviewed it,
+is the author of much of this table. Sakari Ailus committed it on the
+media tree.
 
-- **9.1 Record:** The case for backporting rests on the verified
-  overwrite, userspace reachability, existing cleanup paths, and exact
-  source match. The case against taking the patch unchanged is the PPC32
-  arithmetic regression. Remaining uncertainties are hardware behavior,
-  incident frequency, and the extent of protection on the separate
-  planar path.
-- **9.2 Record:** The checklist below applies to this checkout. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:9)
+**Step 3.5:** Record: No in-tree prerequisite. The macro,
+`nr_link_freqs`, and the OVTI05C1 row already exist. `git merge-base
+--is-ancestor f9536a8065d9 HEAD` is false; the parent `a15976e69b1c` is
+also not in HEAD, but the patched line matches this file exactly, so the
+patch does not depend on that parent’s other changes.
 
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **FAIL as submitted. PASS with the
-verified arithmetic adjustment** for the targeted bounds. Testing
-covered compilation and isolated boundary behavior. |
-| Fixes a real user-reachable bug | **PASS** — capture buffer
-initialization reaches the unchecked write. |
-| Fixes an important issue | **PASS** — kernel memory corruption. |
-| Small and contained | **PASS** — 20 added lines in two driver files
-upstream, plus one local declaration for the adjusted limit. |
-| No new feature or API | **PASS** — existing operations reject sizes
-that exceed capacity. |
-| Applies to this checkout | **PASS** — both apply checks succeeded. |
+## PHASE 4: MAILING LIST AND EXTERNAL RESEARCH
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  memory-corruption fix.
-- **9.4 Record:** Take the width-corrected backport for v7.3.6. The
-  adjusted comparison preserves ordinary capture on the verified PPC32
-  configuration while retaining the entry bound.
+**Step 4.1:** Record: `b4 dig -c f9536a8065d9` found a single revision:
+[PATCH v1]
+https://patch.msgid.link/20260424021913.48020-1-serin.yeh@intel.com
+(2026-04-24). Hans de Goede replied on 2026-04-28: “Thanks, patch looks
+good to me” and gave Reviewed-by. No NAK, no requested changes, no Cc:
+stable in the thread. Applied version is v1.
 
-### Verification
+**Step 4.2:** Record: Original recipients were linux-media, Sakari
+Ailus, Jimmy Su, and Sarang Sapre. The subsystem maintainer applied the
+patch.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the supplied subject on `origin/master`, read the commit
-body and trailers with Git, and verified upstream ancestry. |
-| 2 | Inspected both blob diffs, line counts, allocation, iterator,
-setter, and error returns. Both patched translation units compiled as
-x86-64 kernel objects. |
-| 3 | Ran line-limited blame, inspected the initial import and later
-commits, checked release ancestry with `merge-base --is-ancestor`, and
-searched path-limited file and author history. |
-| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes.
-Independently fetched the thread with `b4 mbox -c` and searched the
-archive by subject, author, and stable-list context. The direct web
-fetch failed; the `b4` thread retrieval succeeded. |
-| 5 | Traced V4L2 dispatch, driver queue registration, videobuf2
-allocation and initialization, all three shared-builder callers, their
-error handling, and the separate planar loop in local source. |
-| 6 | Verified the tag and Makefile version, compared the two pre-patch
-blob IDs, and ran both apply checks. The reviewed driver files remained
-unchanged in the checkout. |
-| 7 | Read `MAINTAINERS`, driver Kconfig, board configuration, and the
-last 20 driver-directory commits. |
-| 8 | Ran the patched builder with a mock DMA iterator at 1, 1,023,
-1,024, and 1,025 entries on 4 KiB pages. Return values, padding, and the
-end sentinel all passed. Resolved a PPC32/256 KiB/Hexium configuration
-with Kconfig. Compiler checks on the actual format function showed an
-ordinary 640×480 format returning `-EINVAL` with the submitted
-expression and success with the named `u64` limit. |
-| 9 | Checked the adjusted arithmetic on PPC32 with 64 KiB and 256 KiB
-pages and on x86-64 with 4 KiB pages. Compiled the adjusted video object
-and checked it against the local stable rules. Full hardware capture and
-independent runtime-test reports remain unverified. |
+**Step 4.3:** Record: User impact is outside the commit message and is
+verified:
+- Ubuntu kernel-team SRU (2026-04-23, bug 2147409) shows `ov05c10
+  i2c-OVTI05C1:00: no link frequency 900000000 supported` and `probe ...
+  failed with error -22`. After the bridge change the sensor binds.
+- intel/ipu6-drivers PR 427 (merged 2026-03-18) adds this frequency so
+  the 2888x1808@30 mode, which uses link-frequency index 0 (900 MHz),
+  can run. The driver still also has the 2800x1576 mode at 480 MHz.
+- intel/ipu7-drivers issue 71: on HP EliteBook X G2i the in-tree table
+  lists only 480 MHz and the module runs at 900 MHz, so no media graph
+  forms. Reporters identify upstream `f9536a8065d9` as the bridge fix,
+  landed in 7.4.
 
-**YES**
+**Step 4.4:** Record: The ipu6-drivers series also changes the out-of-
+tree `ov05c10.c` mode table and an INT3472 GPIO delay. Those are
+separate. This bridge hunk stands alone: the current out-of-tree driver
+already lists both frequencies and fails probe if either is absent.
 
- drivers/media/common/saa7146/saa7146_core.c  |  9 +++++++++
- drivers/media/common/saa7146/saa7146_video.c | 11 +++++++++++
- 2 files changed, 20 insertions(+)
+**Step 4.5:** Record: No stable-list discussion of `f9536a8065d9` was
+found. Ubuntu carried the same one-line change as a SAUCE backport
+before it was upstream.
 
-diff --git a/drivers/media/common/saa7146/saa7146_core.c b/drivers/media/common/saa7146/saa7146_core.c
-index 70d6ca00513f8..b705c4bcaffa9 100644
---- a/drivers/media/common/saa7146/saa7146_core.c
-+++ b/drivers/media/common/saa7146/saa7146_core.c
-@@ -252,6 +252,15 @@ int saa7146_pgtable_build_single(struct pci_dev *pci, struct saa7146_pgtable *pt
- 
- 	ptr = pt->cpu;
- 	for_each_sg_dma_page(list, &dma_iter, sglen, 0) {
-+		/*
-+		 * The page table is exactly PAGE_SIZE large, i.e. it holds
-+		 * PAGE_SIZE / sizeof(__le32) entries. Buffers needing more
-+		 * pages would overflow it.
-+		 */
-+		if (nr_pages >= PAGE_SIZE / sizeof(__le32)) {
-+			pr_err("page table too small\n");
-+			return -EIO;
-+		}
- 		*ptr++ = cpu_to_le32(sg_page_iter_dma_address(&dma_iter));
- 		nr_pages++;
- 	}
-diff --git a/drivers/media/common/saa7146/saa7146_video.c b/drivers/media/common/saa7146/saa7146_video.c
-index 733e18001d0d4..c895c90b13785 100644
---- a/drivers/media/common/saa7146/saa7146_video.c
-+++ b/drivers/media/common/saa7146/saa7146_video.c
-@@ -410,6 +410,17 @@ static int vidioc_try_fmt_vid_cap(struct file *file, void *fh, struct v4l2_forma
- 		f->fmt.pix.bytesperline = calc_bpl;
- 
- 	f->fmt.pix.sizeimage = f->fmt.pix.bytesperline * f->fmt.pix.height;
-+
-+	/*
-+	 * The DMA page tables hold one entry per page and are exactly
-+	 * PAGE_SIZE large. Reject formats whose buffer would need more
-+	 * entries than the tables can hold.
-+	 */
-+	if (f->fmt.pix.sizeimage > PAGE_SIZE / sizeof(__le32) * PAGE_SIZE) {
-+		DEB_D("sizeimage %d too large\n", f->fmt.pix.sizeimage);
-+		return -EINVAL;
-+	}
-+
- 	DEB_D("w:%d, h:%d, bytesperline:%d, sizeimage:%d\n",
- 	      f->fmt.pix.width, f->fmt.pix.height,
- 	      f->fmt.pix.bytesperline, f->fmt.pix.sizeimage);
+## PHASE 5: CODE SEMANTIC ANALYSIS
+
+**Step 5.1:** Record: No function body changes. Data change in
+`ipu_supported_sensors[]`, read by `ipu_bridge_connect_sensors()`,
+`ipu_bridge_connect_sensor()`, `ipu_bridge_ivsc_is_ready()`, and
+`ipu_bridge_create_fwnode_properties()`.
+
+**Step 5.2:** Record: `ipu_bridge_init()` is called from
+`drivers/media/pci/intel/ipu6/ipu6.c`,
+`drivers/staging/media/ipu7/ipu7.c`,
+`drivers/media/pci/intel/ipu3/ipu3-cio2.c`,
+`drivers/media/pci/intel/ivsc/mei_csi.c`,
+`drivers/media/i2c/cvs/core.c`, and atomisp. It runs at device probe
+when the ACPI camera graph is missing. Only the OVTI05C1 iteration uses
+this row.
+
+**Step 5.3:** Record: The property writer stores a
+`PROPERTY_ENTRY_U64_ARRAY_LEN` of `cfg->link_freqs`. No allocation size
+depends on a hardcoded 1; the count is `nr_link_freqs`.
+
+**Step 5.4:** Record: Reachable on laptops whose ACPI HID is OVTI05C1
+and which use the IPU bridge. Not a syscall hot path. The out-of-tree
+`ov05c10` probe parses that endpoint and returns `-EINVAL` if 900 MHz is
+absent. There is no `drivers/media/i2c/ov05c10.c` in this tree; the in-
+tree half of the contract is the bridge table, which this tree already
+has.
+
+**Step 5.5:** Record: The same “every driver menu frequency must appear
+in firmware” loop exists in in-tree sensors (`ov13b10`, `ov08d10`,
+`ov5675`, and others) and in `drivers/media/i2c/ov05c10.c` from
+intel/ipu6-drivers. Multi-frequency `IPU_SENSOR_CONFIG` rows are already
+the pattern for OV08x40 and OV8856.
+
+## PHASE 6: THIS TREE
+
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
+`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`. The buggy row is present at
+`drivers/media/pci/intel/ipu-bridge.c:86`. `git log -S 900000000 --
+drivers/media/pci/intel/ipu-bridge.c` is empty. The bug has been in-tree
+since the OV05C10 row landed in November 2025.
+
+**Step 6.2:** Record: Clean apply. The surrounding lines (`OVTI02E1`
+above, `OVTI08A1` below) match the submitted diff. No structural drift
+in this array slot.
+
+**Step 6.3:** Record: No other fix for the 900 MHz OVTI05C1 frequency is
+in this tree.
+
+## PHASE 7: SUBSYSTEM
+
+**Step 7.1:** Record: [Intel IPU ACPI camera bridge,
+`drivers/media/pci/intel/`] [IMPORTANT for IPU laptops, peripheral for
+everyone else]. It is the in-tree piece that builds the camera firmware
+graph.
+
+**Step 7.2:** Record: The file is actively updated with sensor HIDs,
+link frequencies, and DMI quirks through 2025–2026. The OV05C10 row is
+part of that ongoing hardware-support list, not a new subsystem.
+
+## PHASE 8: IMPACT AND RISK
+
+**Step 8.1:** Record: Platform-specific. Laptops with an OV05C10 (ACPI
+OVTI05C1) on Intel IPU6/IPU7, including HP EliteBook X G2i boards
+reported upstream. Other sensors are untouched.
+
+**Step 8.2:** Record: Trigger is probe of that sensor. It happens every
+boot on the affected machines. An unprivileged user does not need to do
+anything; the camera simply never appears. Confirmed by Ubuntu and the
+ipu7-drivers report.
+
+**Step 8.3:** Record: [Camera probe failure / no media graph, `-EINVAL`]
+[HIGH for those users]. Not a panic, data corruption, or privilege bug.
+The device does not work.
+
+**Step 8.4:** Record: Benefit is high for those laptops and zero
+elsewhere. Risk is very low: one constant in an existing slot, 480 MHz
+retained, array bound already allows two frequencies, reviewed by the
+ipu-bridge reviewer and applied by the media maintainer. A separate
+INT3472 power-on delay (`844982d3b993`, also reported as needed for a
+cold-boot first frame) is not required for this frequency check to be
+correct.
+
+## PHASE 9: SYNTHESIS
+
+**Step 9.1:** For: real probe failure on shipping hardware; one-line
+change; code and macro limits already in 7.3.6; same pattern as existing
+multi-frequency rows; maintainer review; user logs and a distribution
+backport. Against: worded as “add support”; the sensor driver itself is
+still out of tree, so the in-tree effect is the published property those
+drivers consume; no crash or CVE. Unresolved: no stable-list thread
+either nominating or rejecting it.
+
+**Step 9.2:**
+1. Obviously correct and tested? PASS. One-line table update, reviewed
+   by Hans de Goede, same pattern already in this file. Ubuntu tested
+   streaming after the equivalent change.
+2. Fixes a real bug that affects users? PASS. OV05C10 probe fails when
+   900 MHz is omitted; reporters on 7.0/7.1/7.2-class kernels hit it.
+3. Important issue? PASS as hardware enablement (camera does not work).
+   It is not a crash, deadlock, or corruption bug.
+4. Small and contained? PASS. 1 line, 1 file.
+5. No new features or APIs? PASS. No new HID, ioctl, or driver. It fills
+   in a frequency on an existing sensor entry. That is the device-ID /
+   hardware-support exception, not a new feature.
+6. Applies to this tree? PASS. The OVTI05C1 row and `MAX_NUM_LINK_FREQS`
+   of 3 are present; the diff context matches.
+
+**Step 9.3:** Record: Hardware-support update to an existing driver
+table (additional link frequency for an already-listed sensor). Same
+class as device-ID and quirk additions that stable takes so specific
+hardware works.
+
+**Step 9.4:** Backport it to 7.3.6. The bridge already claims OV05C10
+support and then advertises a frequency list the sensor cannot probe
+with. The fix keeps 480 MHz, adds 900 MHz, and does not change any other
+sensor.
+
+Verification:
+- [Phase 1] `git show -s --format=fuller f9536a8065d9`: subject, body,
+  and sign-offs match the candidate. Author Serin Yeh, committer Sakari
+  Ailus, Reviewed-by Hans de Goede. No Fixes/Cc stable tags.
+- [Phase 2] Local `ipu-bridge.c:86` is `IPU_SENSOR_CONFIG("OVTI05C1", 1,
+  480000000)`. `MAX_NUM_LINK_FREQS` is 3. Property copy is
+  `PROPERTY_ENTRY_U64_ARRAY_LEN(..., cfg->nr_link_freqs)` in
+  `ipu_bridge_create_fwnode_properties()`.
+- [Phase 2] `v4l2_link_freq_to_bitmap()` enables every firmware
+  frequency that matches a driver frequency and fails only when the
+  bitmap stays empty.
+- [Phase 3] `git blame -L 80,90` and `git show abe3f43438be8`: OVTI05C1
+  added 2025-11-13 with only 480 MHz, and that commit is in HEAD. `git
+  log -S 900000000 -- drivers/media/pci/intel/ipu-bridge.c` is empty.
+  Precedent `784e010ed1e1c` widened OV08x40 the same way.
+- [Phase 3] `git merge-base --is-ancestor f9536a8065d9 HEAD` exit 1.
+  `git describe --contains f9536a8065d9` reports `next-20260904~81^2`,
+  not v7.3.6.
+- [Phase 4] `b4 dig -c f9536a8065d9` and the saved mbox: v1 only, lore
+  `20260424021913.48020-1-serin.yeh@intel.com`. Hans de Goede Reviewed-
+  by, no NAK. `b4 dig -w`: linux-media and Sakari Ailus were on the
+  patch.
+- [Phase 4] Ubuntu SRU 167328/167329: probe log `no link frequency
+  900000000 supported`, error `-22`, fixed by this one-line change.
+  ipu6-drivers `ov05c10.c` menu is 900 MHz then 480 MHz, and the parse
+  loop fails if either is missing. ipu7-drivers issue 71 reports the
+  same 480-only table on HP EliteBook X G2i.
+- [Phase 5] `ipu_bridge_init()` callers: ipu6, ipu7, ipu3-cio2, mei_csi,
+  cvs, atomisp. No in-tree `ov05c10.c`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile `7.3.6`. The
+  patched line matches the submitted context, so the backport applies
+  cleanly.
+- [Phase 8] Failure mode verified from the driver check and the
+  Ubuntu/HP reports: sensor probe fails, camera does not appear.
+  Severity HIGH for those platforms, not a kernel oops.
+- UNVERIFIED: No stable@vger discussion of this SHA was found; that
+  search did not turn up a rejection either. The INT3472 delay commit
+  was not reviewed here and is not part of this verdict.
+
+ drivers/media/pci/intel/ipu-bridge.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/media/pci/intel/ipu-bridge.c b/drivers/media/pci/intel/ipu-bridge.c
+index 4d292ee2be595..a88c05edbddcd 100644
+--- a/drivers/media/pci/intel/ipu-bridge.c
++++ b/drivers/media/pci/intel/ipu-bridge.c
+@@ -83,7 +83,7 @@ static const struct ipu_sensor_config ipu_supported_sensors[] = {
+ 	/* Omnivision OV02E10 */
+ 	IPU_SENSOR_CONFIG("OVTI02E1", 1, 360000000),
+ 	/* Omnivision ov05c10 */
+-	IPU_SENSOR_CONFIG("OVTI05C1", 1, 480000000),
++	IPU_SENSOR_CONFIG("OVTI05C1", 2, 480000000, 900000000),
+ 	/* Omnivision OV08A10 */
+ 	IPU_SENSOR_CONFIG("OVTI08A1", 1, 500000000),
+ 	/* Omnivision OV08x40 */
 -- 
 2.53.0
 
