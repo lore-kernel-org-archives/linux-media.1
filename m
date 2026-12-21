@@ -1,58 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797848355;
-	b=om7mpBfWdUZfCvbmFV4be0Kgmns8n1BJ3+B19yoSYWIRw9fyUTL2UDu22zAHoT7hOi+I
-	 Z2oCo8pdjqK9AHN5pHjpYv7cX+j9NkFyB32ySYjxy5M0sF523kuQGFi5ezaY3jXX1ChEC
-	 2javSUZKJRswSJ9WXTbKwvGIHen04xH31pVYTxV+5yoVIpI6H0IPSclYqSCd3KK7fkk7r
-	 EHBWwsxMw8S0nJH5FvZvnf1a3CUMjPLyb2nji/DVn2LqJL64UDkZsw0LwZOkSYIfP4Eyp
-	 RRwRb1+p6NC5EkozTvrPeCy9k5V+0WhIm8h/Br8Wrjb+cbCenBCyMfkmzXeIljRFeUA==
+	t=1797848412;
+	b=xCTbPTl94uzd23Oh1l8YNxivWckDh/EYjtA746dOh7u9fzjaxLo+sv8F+hJrsw2cJ8nX
+	 qFLk1o23AeUX4j28K/BQidc/EDc/44lZadQ6i1yP0d/qYFr8qT4hv/CaFluQH5sK4RlyM
+	 nklTnphAbVaPdTM61d5UAlHFmlmgdo1z3BG0KvfyvLu66KhjObY06NXmmv8BGOIG//tnf
+	 Ez3vuaPh9Ezr/4PpYSBn9Fs5Hm22n6LkDFsx1kvVkJtT6tkkAKaS/PWbb1vW1YD3E26gP
+	 LMBkikvM3DWgvbG+PNDwGyCucRZqCPRdS1+JCAflf8ADt4QKxSK5wCDIeG8wutZajMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797848355;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=XBT4WjgOQsy+4S7vCa6yJI1OUcnRxyj9En/hG5Dp6oM=;
-	b=inL13scSl4pIHtgPO8Nznx6UL+7T513wISsx/BCB/fxYrSHLoN6rqaHLJxvXdj3HyvPT
-	 CDlOco/HB19aHk7tfCX4DRdZu789RGWRWmPFna6jaxFdGDtGiFa05YqtfVASS2ZOG3iFC
-	 TBvXr+SsxrLkzbwa7RaOmscQEh65+jK2gHH0S7rVBsSMbz/KvUv4RnPcXSkOr6X0QvKgK
-	 qYZPE63mnBQbE9l8TGAvjRmx3yI3zpFP1CCAhmo8GvI9m2+ySpsIC2U9++kI1KvRcxs4a
-	 FMNuHEHHWsSgsKEDLjlm/9kGEt1YKF8MmR/3misjYqvePZ5lIkV24Yjvo6bf9m4XVdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848412;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=/RBJaTUsu86hlQqzlyu1XYN++SMo8R1x1qD+mZq6d+M=;
+	b=XE1TXvQ7UsgctOYo3HgwNuJIyNmfv2OvaZzAhSyegEqXjkVM0VWICXFQBASPbFVlTqly
+	 EH+XbCmWakz74ABiiA36lyGCa7ielsQCtvV6u8CRxWibgXEUL6tXN+i6i+TgJXg4vx38e
+	 q/NVktFxYtDKpnLvLhMc69y6/B2Id33QTBKmbwlrCWO3EDUhLS9dyOLlYFFYkJt1QQofu
+	 6p9A5ecpH8+awx+vvM2ouFBXcnc5r1hwJr+NXoR5ElSL7dbtZM9dPlVRTJ5z3+Czly2qw
+	 WbwwSP+/mhcH1yS8j7hS2hVUWBBe+JrOzKf2UcanUAaOt5o4b8Z1+94B0VAr+pkAvzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=G1NLGuFi;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KzBTRvHd;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TD7aFqxQ;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2877F606A31A
-	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 10:19:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2877F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D3FB606A334
+	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 10:20:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D3FB606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=G1NLGuFi
-Received: from killaraus.ideasonboard.com (81-175-209-152.bb.dnainternet.fi [81.175.209.152])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 4260819F;
-	Mon, 21 Dec 2026 11:16:19 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797848179;
-	bh=5L53hmwqzoMAa1rjk3iuIzUlk3i/JL3fmDplFnfnK0E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=G1NLGuFiEqdJj8+o+7mHTu6v75IlJ4l7fSN+Hy77DiLRlCGs7NyOTU3IF3Pdm7Uvs
-	 tHVDRPxd2ci68pqkKnAuCff31vH0+8IL9JwMhce8dyLTLZVhvh4hFzRU8zEdE8Ntvu
-	 55Aq4VcXr7kd3G8DXbd5gJAnqZqQlCEtK844WYQc=
-Date: Mon, 21 Dec 2026 12:19:10 +0200
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Henry Choi <henry.p.choi@gmail.com>
-Cc: ribalda@chromium.org, dev@lynne.ee, hansg@kernel.org,
-	linux-media@vger.kernel.org, mchehab@kernel.org
-Subject: Re: [PATCH] media: uvcvideo: Add probe delay quirk for Panasonic
- DC-S1M2
-Message-ID: <20261221101910.GB1862907@killaraus.ideasonboard.com>
-References: <CANiDSCviMQ0MxGb1wYHewWBRCPexqnnsqRoCxrjdUJ5vFAN7Xw@mail.gmail.com>
- <20261220205638.36701-1-henry.p.choi+free@gmail.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KzBTRvHd;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TD7aFqxQ
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL9nfTh1058893
+	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 10:20:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	/RBJaTUsu86hlQqzlyu1XYN++SMo8R1x1qD+mZq6d+M=; b=KzBTRvHdAPLbIual
+	mINHZ2yXGAd3W+kegGD+M2V+1QrLH3nVFs8Lv81pVtQeUZvHnJKuO/pVRxM3Ar8A
+	0l7XNxbgUCigpts+oOWIk/a1UjHfq/5dffUILjSasmsrSMvCmM2JQY6TQ6HarR7E
+	CkekTYCvzp6GcjoUTnLWP8ul6kPhiFn+K+dRu9VCoTuzwI3h2VOr6yvLARNNVSIi
+	wUcWdn5OxnciOYu0JxSlauoIcI8aSnL/fAVcSFlHVtCpruoeKz+PrormtOiHDjOC
+	34gznD2cvYfcb0Az93VNHUR2HvKaBpUC2vcGTk6U5o0KmAn9wn8Myv99AOOVLPHd
+	VhoJ7Q==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq0vx8bm9-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 10:20:10 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94b3ed724ecso139923885a.1
+        for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 02:20:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797848410; x=1798453210; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/RBJaTUsu86hlQqzlyu1XYN++SMo8R1x1qD+mZq6d+M=;
+        b=TD7aFqxQvCtvX2cvNdwBOjqmmmQxsmGY0MBvtcukS7CQ+PN37ffSzJaRFvvpvsSVjo
+         iOxTTmIIGLMzjI/qQl2s/QApjSJJOmgFZMmaXI4zT720tYTPG0smr2PU3NbnJbbOt86K
+         oZVHjzLK3HdSnZx/omEoRFx6OjTUkSH8kqoFj/8MU2loJ2ZWhGC7LsN0mhpj3jT0YXtU
+         NCRXHID0EmPnGCZ9uNCG3egL1S0nSPvNHLQvuAvJ8PJYMtpB97owIz8LQVunUh41Lyit
+         Vc7DBQeu2/ubXiK043LtNMXKQKMUUi3VKTgyt4UMfsRjrLIRLwsbAmOZQzVFXHhLKyd/
+         0DcQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797848410; x=1798453210;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/RBJaTUsu86hlQqzlyu1XYN++SMo8R1x1qD+mZq6d+M=;
+        b=c5MlUAm+Z7XbV8kibtvC+LSXClQ1b19aX68REWKhQIFyoW5XMhukVMN3kRlGhmTE2U
+         1c4CgaOH0PiSK3X7q3uiqeSLwqweX9n6Yqx8B/bALhjkgB8raufx94XfvLpfs3mj5h97
+         FdIB2dKXCqp3GKfnzrDqt+vWs1CU8XpJw9BJ1Vmy2XQ4q5/tHfVBVgo2A5GZrpRZHg0M
+         ZgD2Z86FUoVSfC92JznOPSNHavL5Qhvxz2Sre0xX3dazu/1h+eW1ZvdtFPUz4IINIn//
+         vL0aTyx1aoWNiiuFV4f7WgimwHHK9qaan/nEUnw7skE6JX71sYVUAEFff1BDqHUGhQqh
+         cejg==
+X-Forwarded-Encrypted: i=1; AL+hErH4bME+NvDMq0O1OWZoR7nrF3B3vI+6ze+zpJhxoicXpjOA/zDEWEjS57b68w7qdz/1NPOpXUPwKHW18g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF2dXlZdURNbU3XI3CEZizjj4ogoN61esMj49/pLK0L9WpYxnLr
+	gCTewYAGaljWUk1KCDhZmewEVZ+q0CrS4+ie2/ujCIZ1ZvSpp5fdrzMz0d7EzGGNB1XEZeEQ/5f
+	fTlSuarqlttQrNrqoTwS0kRgwKQlZTr7dRp5RQRsU45LoXVNA0lODiqKSfxeeMTafVA==
+X-Gm-Gg: AZFdTZcSQVhD3c40BXfLf4KmU+mj2w5Zlyv4hCcnIzkhEsooxj5cojAsbTl4ddZBQ+7
+	kxxl3txBuD7h4RHTpXEnTrrW59/XgqfpP/Oyq0rUBY487ZjzrcXD6IpPdMTEVc3HdOSmlURz7sa
+	EodErxybJ1/td7qqR1wP450K9BjzkLAg7ycPad0vHrbxqrT/rbbm50r2KY9Gk8lGwPp65rsG+MQ
+	m9iMGH25lh6TZGEG3KxhjaUNgCdSw0LE3AVVjc9TxxrE2Qd2DR/U3HEuKf7LOpW5ravRuT/loy0
+	398Qv2KktUlk74Gd82WaxJCPcGrdokXUn9opqcJ+OY+uhpwSh3PYF27ekdWz5h6AkB4XJRLl0n2
+	rMYOjrniAbIBMFw5y2A9/dL44PklpGM09genqJhSxicK4siC8fo3b91ugo/LrEp9kgblmh8DvLR
+	2s8u2Tqw==
+X-Received: by 2002:ad4:5cee:0:b0:921:11d5:cb93 with SMTP id 6a1803df08f44-9246edc1409mr160476066d6.4.1797848409738;
+        Mon, 21 Dec 2026 02:20:09 -0800 (PST)
+X-Received: by 2002:ad4:5cee:0:b0:921:11d5:cb93 with SMTP id 6a1803df08f44-9246edc1409mr160475376d6.4.1797848409206;
+        Mon, 21 Dec 2026 02:20:09 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5c8eb6sm161280966b.22.2026.12.21.02.20.05
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 02:20:08 -0800 (PST)
+Message-ID: <34f33e82-4700-43b7-98d6-a4b99bfeb9e2@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 11:20:04 +0100
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -62,732 +116,95 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261220205638.36701-1-henry.p.choi+free@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/9] media: venus: add a bandwidth table for MSM8996
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Stephen Boyd <sboyd@codeaurora.org>,
+        Andy Gross <andy.gross@linaro.org>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab
+ <mchehab@kernel.org>,
+        Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+        Taniya Das <taniya.das@oss.qualcomm.com>,
+        Stanimir Varbanov <stanimir.varbanov@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-media@vger.kernel.org
+References: <20261219-fix-8996-venus-v2-0-ad8a4f82ac14@oss.qualcomm.com>
+ <20261219-fix-8996-venus-v2-2-ad8a4f82ac14@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261219-fix-8996-venus-v2-2-ad8a4f82ac14@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyNiBTYWx0ZWRfX/gayB0GZ1veS
+ AFPs4GoGJqRtJrTjFtlR6+liei0aU1+GZ2QtNVX5z5MyUOaMcaGUhV4iNmdjm/Hsq50+3hIvedE
+ PXZbzkIV++qlhVSQD8c7ELBZacJKl7I=
+X-Authority-Analysis: v=2.4 cv=a6qlZkSF c=1 sm=1 tr=0 ts=6b28fd5a cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=EUspDBNiAAAA:8 a=-i4dUb4qX26E9a3rkJQA:9 a=QEXdDO2ut3YA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-GUID: MC4anUdK0vZlNfCad2Ne1P2Z0FULAflq
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyNiBTYWx0ZWRfX4w/wo+zeNI3d
+ JHeBoq5fpdwphE7qUDrpRa5Eu2xWWQt7sJbBa0fqC1zFXCovcKJ7sR/y+ZyckMqv1mYfHl9vzKm
+ Nu4v3aAM7t3W7NdVVAvcJvyEA49BBZ6GHaXYVcyXjF0FgpmOlJAyl3JENrhekzBIrLlc1lyX7cH
+ Ql1w6pWPFiEX1YVW7Mk6jZodi1+lgF5KxIR+7RRnY9yU25COoeZJ6ktKS/ZUQhSLFwQXzwSsxne
+ RaS4ZhJMdo57U5liUU8Ftp1UMaer69DkaAt1AW3jupvllBk1vRoeJQwvBfFrKdcnYK2srT/tYyJ
+ AG1lBQt192/olOm5EUVnMFHO3qy1eVxwqFmWxE/Xaf+YOY3cH0D3sn3XNXX7ZegR6PuwUYau5T+
+ 5y4Alufl9E4hSiNN8Bn47xIkK5M1LXTLbH6QeTyCS2j/oo+KyBRnFhmJ++g/r2DccLZ3nwtYSfe
+ /m2P9RNdUkqxtbZmd2g==
+X-Proofpoint-ORIG-GUID: MC4anUdK0vZlNfCad2Ne1P2Z0FULAflq
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 bulkscore=0 priorityscore=1501 suspectscore=0 lowpriorityscore=0
+ adultscore=0 malwarescore=0 clxscore=1015 phishscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210026
 
-On Sun, Dec 20, 2026 at 03:56:38PM -0500, Henry Choi wrote:
-> Lynne, Ricardo,
+On 12/19/26 12:13 PM, Dmitry Baryshkov wrote:
+> MSM8996 has no bandwidth table, so mbs_to_bw() never produces a value and
+> load_scale_bw() falls back to its kbps_to_icc(1000) floor for every load.
+> That floor is not merely low, it is a regression against the vote the
+> driver has already made: venus_runtime_resume() requests
+> kbps_to_icc(20000) and the first venus_pm_load_scale() of a session -
+> called from vdec_start_capture() just before decoding starts - drops the
+> "video-mem" path back to a twentieth of that, where it stays for the
+> whole session.  A 4096x2304 decode therefore runs with 1000 kbps voted.
 > 
-> I see the same problem on a Panasonic DC-S1RM2 (S1RII), also 04da:2385.
-> The delay fixes it here too, and it can be much shorter than 3 seconds.
+> Add a decoder bandwidth table.  The values were computed by running the
+> downstream msm-vidc-ddr dynamic bus governor
+> (drivers/media/platform/msm/vidc/governors/msm_vidc_dyn_gov.c from the
+> msm-3.18 vendor tree, which is the tree matching this SoC) over the
+> operating points below.  Two adjustments were made for upstream: the
+> model's hardcoded 512 kB of VMEM was set to zero, because upstream has no
+> VMEM driver for MSM8996 and so cannot offload reference traffic on-chip,
+> and the DPB/OPB split was described as the driver actually configures it
+> - a UBWC DPB with a linear OPB above 1920x1088 and a single linear buffer
+> below.  As a cross-check the same harness reproduces the 1920x1088 rows
+> of the existing sdm845 table to within 2%.  Like downstream, which clamps
+> every venus-ddr vote to qcom,bus-range-kbps = <1000 3388000>, values
+> above 3388000 are capped at that maximum.
 > 
-> Tested on 7.3.8 (Fedora 45), high speed, with Lynne's patch modified to
-> make the delay a module parameter, replugging the camera for each test.
-> I also traced Windows 11 on the same laptop. Times are from
-> SET_CONFIGURATION to the first class request:
+> No encoder table is added: the governor's encoder model does not produce
+> usable numbers at 4K with the VMEM size set to zero, and an absent table
+> leaves encoding exactly as it behaves today.
 > 
->   Linux    1.6, 1.7, 2.0 ms (no delay)   times out, camera hangs
->   Windows  11.5, 11.9, 15.3, 116 ms      answered
->   Linux    12.8, 22.7, 53.4 ms           answered
->   Linux    103, 310, 804, 1535 ms        answered
->   Linux    3014, 3063 ms                 answered
-> 
-> Windows has no special handling that I can see. It reads a number of
-> string and configuration descriptors first, and its first class request
-> (also GET_INFO) happens to go out about 10 ms later than ours.
-> 
-> usbcore.quirks=04da:2385:n also works without the uvcvideo delay, in 3 out
-> of 3 replugs (first class request at about 830 ms).
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
 
-Then the uvcvideo driver isn't the right place for a quirk.
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-> I have not tried :g.
-
-Why not ?
-
-> Windows trace excerpt and lsusb descriptor below.
-> Note, I had AI help me with these findings.
-> 
-> Henry
-> 
-> ----------------------------------------------------------------------
-> Windows 11 (10.0.22621.2283), usbvideo.sys, same laptop, port and camera as
-> the Linux traces. Captured with ETW (USB-UCX provider), control requests to
-> 04da:2385 only. t = 0 is the submission of SET_CONFIGURATION.
-> 
->    SET_CONFIGURATION to first class request: 11.5 ms
-> 
->    t (ms)  request                                        took ms  result
->    -107.0  std GET_DESC value=0100 index=0000 len=64          0.3  ok
->     -96.3  std GET_DESC value=0100 index=0000 len=18          0.3  ok
->     -85.7  std GET_DESC value=0200 index=0000 len=255         0.2  ok
->     -85.5  std GET_DESC value=0200 index=0000 len=275         0.1  ok
->     -85.3  std GET_DESC value=0f00 index=0000 len=255         0.1  ok
->     -85.2  std GET_DESC value=0303 index=0409 len=255         0.1  ok
->     -85.1  std GET_DESC value=0300 index=0000 len=255         0.1  ok
->     -84.9  std GET_DESC value=0302 index=0409 len=255         0.2  ok
->       0.0  std SET_CONFIG value=0001 index=0000 len=0         1.0  ok
->       1.0  std SET_INTF value=0000 index=0001 len=0           0.1  ok
->       1.1  std SET_INTF value=0000 index=0003 len=0           0.1  ok
->       2.2  std GET_DESC value=0305 index=0409 len=4           0.6  ok
->       2.8  std GET_DESC value=0305 index=0409 len=22          0.1  ok
->       5.5  std GET_DESC value=0201 index=0000 len=9           0.6  ok
->       6.4  std GET_DESC value=0201 index=0000 len=275         0.1  ok
->       6.7  std GET_DESC value=0300 index=0000 len=255         0.1  ok
->       6.9  std GET_DESC value=0301 index=0409 len=255         0.1  ok
->       7.0  std GET_DESC value=0302 index=0409 len=255         0.1  ok
->       8.0  std GET_DESC value=0308 index=0409 len=4           0.6  ok
->       8.6  std GET_DESC value=0308 index=0409 len=22          0.1  ok
->      10.9  std SET_INTF value=0000 index=0001 len=0           0.5  ok
->      11.5  class GET_INFO cs=4 if=0 unit=1 len=1              0.5  STALL
->      12.0  class GET_CUR cs=2 if=0 unit=0 len=1               0.2  STALL
->      12.2  class GET_INFO cs=9 if=0 unit=1 len=1              0.4  STALL
->      12.6  class GET_CUR cs=2 if=0 unit=0 len=1               0.2  STALL
->      12.8  class GET_INFO cs=2 if=0 unit=2 len=1              0.2  STALL
->      13.0  class GET_CUR cs=2 if=0 unit=0 len=1               0.2  STALL
->      18.6  std GET_DESC value=0308 index=0409 len=4           0.6  ok
->      19.2  std GET_DESC value=0308 index=0409 len=22          0.1  ok
->      19.4  std GET_DESC value=030c index=0409 len=4           0.1  ok
->      19.6  std GET_DESC value=030c index=0409 len=46          0.2  ok
->      19.8  std GET_DESC value=030e index=0409 len=4           0.1  ok
->      19.9  std GET_DESC value=030e index=0409 len=48          0.1  ok
->      20.0  std SET_INTF value=0000 index=0003 len=0           0.1  ok
->    3502.4  class GET_CUR cs=1 if=1 unit=0 len=34              0.8  ok
->    3503.2  class SET_CUR cs=1 if=1 unit=0 len=34              0.2  ok
->    3503.3  class GET_CUR cs=1 if=1 unit=0 len=34              0.1  ok
->    3503.5  class GET_MAX cs=1 if=1 unit=0 len=34              0.1  ok
->    3503.6  class GET_MIN cs=1 if=1 unit=0 len=34              0.1  ok
->    3504.8  class SET_CUR cs=1 if=1 unit=0 len=34              0.6  ok
->    3505.3  class GET_CUR cs=1 if=1 unit=0 len=34              0.1  ok
->    3505.5  class SET_CUR cs=2 if=1 unit=0 len=34              0.2  ok
->    3506.0  std SET_INTF value=0001 index=0001 len=0           2.7  ok
-> 
-> 
-> ----------------------------------------------------------------------
-> lsusb -v -d 04da:2385
-> 
-> Bus 002 Device 002: ID 04da:2385 Panasonic (Matsushita) DC-S1RM2
-> Negotiated speed: SuperSpeed+ (10Gbps)
-> Device Descriptor:
->   bLength                18
->   bDescriptorType         1
->   bcdUSB               3.20
->   bDeviceClass          239 Miscellaneous Device
->   bDeviceSubClass         2 [unknown]
->   bDeviceProtocol         1 Interface Association
->   bMaxPacketSize0         9
->   idVendor           0x04da Panasonic (Matsushita)
->   idProduct          0x2385 DC-S1RM2
->   bcdDevice            1.00
->   iManufacturer           1 Panasonic
->   iProduct                2 DC-S1RM2
->   iSerial                 3 00000WJ5BA004538
->   bNumConfigurations      2
->   Configuration Descriptor:
->     bLength                 9
->     bDescriptorType         2
->     wTotalLength       0x0125
->     bNumInterfaces          4
->     bConfigurationValue     1
->     iConfiguration          4 UVC/UAC Config
->     bmAttributes         0x80
->       (Bus Powered)
->     MaxPower              896mA
->     Interface Association:
->       bLength                 8
->       bDescriptorType        11
->       bFirstInterface         0
->       bInterfaceCount         2
->       bFunctionClass         14 Video
->       bFunctionSubClass       3 Video Interface Collection
->       bFunctionProtocol       0
->       iFunction               5 UVC Camera
->     Interface Descriptor:
->       bLength                 9
->       bDescriptorType         4
->       bInterfaceNumber        0
->       bAlternateSetting       0
->       bNumEndpoints           1
->       bInterfaceClass        14 Video
->       bInterfaceSubClass      1 Video Control
->       bInterfaceProtocol      0
->       iInterface              5 UVC Camera
->       VideoControl Interface Descriptor:
->         bLength                13
->         bDescriptorType        36
->         bDescriptorSubtype      1 (HEADER)
->         bcdUVC               1.10
->         wTotalLength       0x0034
->         dwClockFrequency       48.000000MHz
->         bInCollection           1
->         baInterfaceNr( 0)       1
->       VideoControl Interface Descriptor:
->         bLength                18
->         bDescriptorType        36
->         bDescriptorSubtype      2 (INPUT_TERMINAL)
->         bTerminalID             1
->         wTerminalType      0x0201 Camera Sensor
->         bAssocTerminal          0
->         iTerminal               0
->         wObjectiveFocalLengthMin      0
->         wObjectiveFocalLengthMax      0
->         wOcularFocalLength            0
->         bControlSize                  3
->         bmControls           0x00000002
->           Auto-Exposure Mode
->       VideoControl Interface Descriptor:
->         bLength                12
->         bDescriptorType        36
->         bDescriptorSubtype      5 (PROCESSING_UNIT)
->         bUnitID                 2
->         bSourceID               1
->         wMaxMultiplier      16384
->         bControlSize            2
->         bmControls     0x00000001
->           Brightness
->         iProcessing             0
->         bmVideoStandards     0x00
->       VideoControl Interface Descriptor:
->         bLength                 9
->         bDescriptorType        36
->         bDescriptorSubtype      3 (OUTPUT_TERMINAL)
->         bTerminalID             3
->         wTerminalType      0x0101 USB Streaming
->         bAssocTerminal          0
->         bSourceID               2
->         iTerminal               0
->       Endpoint Descriptor:
->         bLength                 7
->         bDescriptorType         5
->         bEndpointAddress     0x81  EP 1 IN
->         bmAttributes            3
->           Transfer Type            Interrupt
->           Synch Type               None
->           Usage Type               Data
->         wMaxPacketSize     0x0010  1x 16 bytes
->         bInterval               8
->         bMaxBurst               0
->         wBytesPerInterval      16
->         VideoControl Endpoint Descriptor:
->           bLength                 5
->           bDescriptorType        37
->           bDescriptorSubtype      3 (EP_INTERRUPT)
->           wMaxTransferSize       16
->     Interface Descriptor:
->       bLength                 9
->       bDescriptorType         4
->       bInterfaceNumber        1
->       bAlternateSetting       0
->       bNumEndpoints           0
->       bInterfaceClass        14 Video
->       bInterfaceSubClass      2 Video Streaming
->       bInterfaceProtocol      0
->       iInterface              6 Video Streaming
->       VideoStreaming Interface Descriptor:
->         bLength                            14
->         bDescriptorType                    36
->         bDescriptorSubtype                  1 (INPUT_HEADER)
->         bNumFormats                         1
->         wTotalLength                   0x003d
->         bEndpointAddress                 0x82  EP 2 IN
->         bmInfo                              0
->         bTerminalLink                       3
->         bStillCaptureMethod                 0
->         bTriggerSupport                     0
->         bTriggerUsage                       0
->         bControlSize                        1
->         bmaControls( 0)                     0
->       VideoStreaming Interface Descriptor:
->         bLength                            11
->         bDescriptorType                    36
->         bDescriptorSubtype                  6 (FORMAT_MJPEG)
->         bFormatIndex                        1
->         bNumFrameDescriptors                1
->         bFlags                              0
->           Fixed-size samples: No
->         bDefaultFrameIndex                  1
->         bAspectRatioX                       0
->         bAspectRatioY                       0
->         bmInterlaceFlags                 0x00
->           Interlaced stream or variable: No
->           Fields per frame: 1 fields
->           Field 1 first: No
->           Field pattern: Field 1 only
->         bCopyProtect                        0
->       VideoStreaming Interface Descriptor:
->         bLength                            30
->         bDescriptorType                    36
->         bDescriptorSubtype                  7 (FRAME_MJPEG)
->         bFrameIndex                         1
->         bmCapabilities                   0x00
->           Still image unsupported
->         wWidth                           1920
->         wHeight                          1080
->         dwMinBitRate                117964800
->         dwMaxBitRate                117964800
->         dwMaxVideoFrameBufferSize      245760
->         dwDefaultFrameInterval         166666
->         bFrameIntervalType                  1
->         dwFrameInterval( 0)            166666
->       VideoStreaming Interface Descriptor:
->         bLength                             6
->         bDescriptorType                    36
->         bDescriptorSubtype                 13 (COLORFORMAT)
->         bColorPrimaries                     1 (BT.709,sRGB)
->         bTransferCharacteristics            1 (BT.709)
->         bMatrixCoefficients                 4 (SMPTE 170M (BT.601))
->     Interface Descriptor:
->       bLength                 9
->       bDescriptorType         4
->       bInterfaceNumber        1
->       bAlternateSetting       1
->       bNumEndpoints           1
->       bInterfaceClass        14 Video
->       bInterfaceSubClass      2 Video Streaming
->       bInterfaceProtocol      0
->       iInterface              6 Video Streaming
->       Endpoint Descriptor:
->         bLength                 7
->         bDescriptorType         5
->         bEndpointAddress     0x82  EP 2 IN
->         bmAttributes            5
->           Transfer Type            Isochronous
->           Synch Type               Asynchronous
->           Usage Type               Data
->         wMaxPacketSize     0x0400  1x 1024 bytes
->         bInterval               1
->         bMaxBurst              10
->         Mult                    2
->         wBytesPerInterval   33792
->     Interface Association:
->       bLength                 8
->       bDescriptorType        11
->       bFirstInterface         2
->       bInterfaceCount         2
->       bFunctionClass          1 Audio
->       bFunctionSubClass       2 Streaming
->       bFunctionProtocol       0
->       iFunction               8 UAC Webcam
->     Interface Descriptor:
->       bLength                 9
->       bDescriptorType         4
->       bInterfaceNumber        2
->       bAlternateSetting       0
->       bNumEndpoints           0
->       bInterfaceClass         1 Audio
->       bInterfaceSubClass      1 Control Device
->       bInterfaceProtocol      0
->       iInterface              8 UAC Webcam
->       AudioControl Interface Descriptor:
->         bLength                 9
->         bDescriptorType        36
->         bDescriptorSubtype      1 (HEADER)
->         bcdADC               1.00
->         wTotalLength       0x001e
->         bInCollection           1
->         baInterfaceNr(0)        3
->       AudioControl Interface Descriptor:
->         bLength                12
->         bDescriptorType        36
->         bDescriptorSubtype      2 (INPUT_TERMINAL)
->         bTerminalID             1
->         wTerminalType      0x0201 Microphone
->         bAssocTerminal          0
->         bNrChannels             2
->         wChannelConfig     0x0003
->           Left Front (L)
->           Right Front (R)
->         iChannelNames          13 Capture Channels
->         iTerminal              12 Capture Input terminal
->       AudioControl Interface Descriptor:
->         bLength                 9
->         bDescriptorType        36
->         bDescriptorSubtype      3 (OUTPUT_TERMINAL)
->         bTerminalID             2
->         wTerminalType      0x0101 USB Streaming
->         bAssocTerminal          0
->         bSourceID               1
->         iTerminal              14 Capture Output terminal
->     Interface Descriptor:
->       bLength                 9
->       bDescriptorType         4
->       bInterfaceNumber        3
->       bAlternateSetting       0
->       bNumEndpoints           0
->       bInterfaceClass         1 Audio
->       bInterfaceSubClass      2 Streaming
->       bInterfaceProtocol      0
->       iInterface             17 Capture Inactive
->     Interface Descriptor:
->       bLength                 9
->       bDescriptorType         4
->       bInterfaceNumber        3
->       bAlternateSetting       1
->       bNumEndpoints           1
->       bInterfaceClass         1 Audio
->       bInterfaceSubClass      2 Streaming
->       bInterfaceProtocol      0
->       iInterface             18 Capture Active
->       AudioStreaming Interface Descriptor:
->         bLength                 7
->         bDescriptorType        36
->         bDescriptorSubtype      1 (AS_GENERAL)
->         bTerminalLink           2
->         bDelay                  1 frames
->         wFormatTag         0x0001 PCM
->       AudioStreaming Interface Descriptor:
->         bLength                11
->         bDescriptorType        36
->         bDescriptorSubtype      2 (FORMAT_TYPE)
->         bFormatType             1 (FORMAT_TYPE_I)
->         bNrChannels             2
->         bSubframeSize           2
->         bBitResolution         16
->         bSamFreqType            1 Discrete
->         tSamFreq[ 0]        48000
->       Endpoint Descriptor:
->         bLength                 9
->         bDescriptorType         5
->         bEndpointAddress     0x83  EP 3 IN
->         bmAttributes            5
->           Transfer Type            Isochronous
->           Synch Type               Asynchronous
->           Usage Type               Data
->         wMaxPacketSize     0x0400  1x 1024 bytes
->         bInterval               4
->         bRefresh                0
->         bSynchAddress           0
->         bMaxBurst               0
->         wBytesPerInterval     192
->         AudioStreaming Endpoint Descriptor:
->           bLength                 7
->           bDescriptorType        37
->           bDescriptorSubtype      1 (EP_GENERAL)
->           bmAttributes         0x01
->             Sampling Frequency
->           bLockDelayUnits         0 Undefined
->           wLockDelay         0x0000
->   Configuration Descriptor:
->     bLength                 9
->     bDescriptorType         2
->     wTotalLength       0x0125
->     bNumInterfaces          4
->     bConfigurationValue     2
->     iConfiguration         20 UVC/UAC Config
->     bmAttributes         0xc0
->       Self Powered
->     MaxPower                0mA
->     Interface Association:
->       bLength                 8
->       bDescriptorType        11
->       bFirstInterface         0
->       bInterfaceCount         2
->       bFunctionClass         14 Video
->       bFunctionSubClass       3 Video Interface Collection
->       bFunctionProtocol       0
->       iFunction              21 UVC Camera
->     Interface Descriptor:
->       bLength                 9
->       bDescriptorType         4
->       bInterfaceNumber        0
->       bAlternateSetting       0
->       bNumEndpoints           1
->       bInterfaceClass        14 Video
->       bInterfaceSubClass      1 Video Control
->       bInterfaceProtocol      0
->       iInterface             21 UVC Camera
->       VideoControl Interface Descriptor:
->         bLength                13
->         bDescriptorType        36
->         bDescriptorSubtype      1 (HEADER)
->         bcdUVC               1.10
->         wTotalLength       0x0034
->         dwClockFrequency       48.000000MHz
->         bInCollection           1
->         baInterfaceNr( 0)       1
->       VideoControl Interface Descriptor:
->         bLength                18
->         bDescriptorType        36
->         bDescriptorSubtype      2 (INPUT_TERMINAL)
->         bTerminalID             1
->         wTerminalType      0x0201 Camera Sensor
->         bAssocTerminal          0
->         iTerminal               0
->         wObjectiveFocalLengthMin      0
->         wObjectiveFocalLengthMax      0
->         wOcularFocalLength            0
->         bControlSize                  3
->         bmControls           0x00000002
->           Auto-Exposure Mode
->       VideoControl Interface Descriptor:
->         bLength                12
->         bDescriptorType        36
->         bDescriptorSubtype      5 (PROCESSING_UNIT)
->         bUnitID                 2
->         bSourceID               1
->         wMaxMultiplier      16384
->         bControlSize            2
->         bmControls     0x00000001
->           Brightness
->         iProcessing             0
->         bmVideoStandards     0x00
->       VideoControl Interface Descriptor:
->         bLength                 9
->         bDescriptorType        36
->         bDescriptorSubtype      3 (OUTPUT_TERMINAL)
->         bTerminalID             3
->         wTerminalType      0x0101 USB Streaming
->         bAssocTerminal          0
->         bSourceID               2
->         iTerminal               0
->       Endpoint Descriptor:
->         bLength                 7
->         bDescriptorType         5
->         bEndpointAddress     0x81  EP 1 IN
->         bmAttributes            3
->           Transfer Type            Interrupt
->           Synch Type               None
->           Usage Type               Data
->         wMaxPacketSize     0x0010  1x 16 bytes
->         bInterval               8
->         bMaxBurst               0
->         wBytesPerInterval      16
->         VideoControl Endpoint Descriptor:
->           bLength                 5
->           bDescriptorType        37
->           bDescriptorSubtype      3 (EP_INTERRUPT)
->           wMaxTransferSize       16
->     Interface Descriptor:
->       bLength                 9
->       bDescriptorType         4
->       bInterfaceNumber        1
->       bAlternateSetting       0
->       bNumEndpoints           0
->       bInterfaceClass        14 Video
->       bInterfaceSubClass      2 Video Streaming
->       bInterfaceProtocol      0
->       iInterface             22 Video Streaming
->       VideoStreaming Interface Descriptor:
->         bLength                            14
->         bDescriptorType                    36
->         bDescriptorSubtype                  1 (INPUT_HEADER)
->         bNumFormats                         1
->         wTotalLength                   0x003d
->         bEndpointAddress                 0x82  EP 2 IN
->         bmInfo                              0
->         bTerminalLink                       3
->         bStillCaptureMethod                 0
->         bTriggerSupport                     0
->         bTriggerUsage                       0
->         bControlSize                        1
->         bmaControls( 0)                     0
->       VideoStreaming Interface Descriptor:
->         bLength                            11
->         bDescriptorType                    36
->         bDescriptorSubtype                  6 (FORMAT_MJPEG)
->         bFormatIndex                        1
->         bNumFrameDescriptors                1
->         bFlags                              0
->           Fixed-size samples: No
->         bDefaultFrameIndex                  1
->         bAspectRatioX                       0
->         bAspectRatioY                       0
->         bmInterlaceFlags                 0x00
->           Interlaced stream or variable: No
->           Fields per frame: 1 fields
->           Field 1 first: No
->           Field pattern: Field 1 only
->         bCopyProtect                        0
->       VideoStreaming Interface Descriptor:
->         bLength                            30
->         bDescriptorType                    36
->         bDescriptorSubtype                  7 (FRAME_MJPEG)
->         bFrameIndex                         1
->         bmCapabilities                   0x00
->           Still image unsupported
->         wWidth                           1920
->         wHeight                          1080
->         dwMinBitRate                117964800
->         dwMaxBitRate                117964800
->         dwMaxVideoFrameBufferSize      245760
->         dwDefaultFrameInterval         166666
->         bFrameIntervalType                  1
->         dwFrameInterval( 0)            166666
->       VideoStreaming Interface Descriptor:
->         bLength                             6
->         bDescriptorType                    36
->         bDescriptorSubtype                 13 (COLORFORMAT)
->         bColorPrimaries                     1 (BT.709,sRGB)
->         bTransferCharacteristics            1 (BT.709)
->         bMatrixCoefficients                 4 (SMPTE 170M (BT.601))
->     Interface Descriptor:
->       bLength                 9
->       bDescriptorType         4
->       bInterfaceNumber        1
->       bAlternateSetting       1
->       bNumEndpoints           1
->       bInterfaceClass        14 Video
->       bInterfaceSubClass      2 Video Streaming
->       bInterfaceProtocol      0
->       iInterface             22 Video Streaming
->       Endpoint Descriptor:
->         bLength                 7
->         bDescriptorType         5
->         bEndpointAddress     0x82  EP 2 IN
->         bmAttributes            5
->           Transfer Type            Isochronous
->           Synch Type               Asynchronous
->           Usage Type               Data
->         wMaxPacketSize     0x0400  1x 1024 bytes
->         bInterval               1
->         bMaxBurst              10
->         Mult                    2
->         wBytesPerInterval   33792
->     Interface Association:
->       bLength                 8
->       bDescriptorType        11
->       bFirstInterface         2
->       bInterfaceCount         2
->       bFunctionClass          1 Audio
->       bFunctionSubClass       2 Streaming
->       bFunctionProtocol       0
->       iFunction              24 UAC Webcam
->     Interface Descriptor:
->       bLength                 9
->       bDescriptorType         4
->       bInterfaceNumber        2
->       bAlternateSetting       0
->       bNumEndpoints           0
->       bInterfaceClass         1 Audio
->       bInterfaceSubClass      1 Control Device
->       bInterfaceProtocol      0
->       iInterface             24 UAC Webcam
->       AudioControl Interface Descriptor:
->         bLength                 9
->         bDescriptorType        36
->         bDescriptorSubtype      1 (HEADER)
->         bcdADC               1.00
->         wTotalLength       0x001e
->         bInCollection           1
->         baInterfaceNr(0)        3
->       AudioControl Interface Descriptor:
->         bLength                12
->         bDescriptorType        36
->         bDescriptorSubtype      2 (INPUT_TERMINAL)
->         bTerminalID             1
->         wTerminalType      0x0201 Microphone
->         bAssocTerminal          0
->         bNrChannels             2
->         wChannelConfig     0x0003
->           Left Front (L)
->           Right Front (R)
->         iChannelNames          29 Capture Channels
->         iTerminal              28 Capture Input terminal
->       AudioControl Interface Descriptor:
->         bLength                 9
->         bDescriptorType        36
->         bDescriptorSubtype      3 (OUTPUT_TERMINAL)
->         bTerminalID             2
->         wTerminalType      0x0101 USB Streaming
->         bAssocTerminal          0
->         bSourceID               1
->         iTerminal              30 Capture Output terminal
->     Interface Descriptor:
->       bLength                 9
->       bDescriptorType         4
->       bInterfaceNumber        3
->       bAlternateSetting       0
->       bNumEndpoints           0
->       bInterfaceClass         1 Audio
->       bInterfaceSubClass      2 Streaming
->       bInterfaceProtocol      0
->       iInterface             33 Capture Inactive
->     Interface Descriptor:
->       bLength                 9
->       bDescriptorType         4
->       bInterfaceNumber        3
->       bAlternateSetting       1
->       bNumEndpoints           1
->       bInterfaceClass         1 Audio
->       bInterfaceSubClass      2 Streaming
->       bInterfaceProtocol      0
->       iInterface             34 Capture Active
->       AudioStreaming Interface Descriptor:
->         bLength                 7
->         bDescriptorType        36
->         bDescriptorSubtype      1 (AS_GENERAL)
->         bTerminalLink           2
->         bDelay                  1 frames
->         wFormatTag         0x0001 PCM
->       AudioStreaming Interface Descriptor:
->         bLength                11
->         bDescriptorType        36
->         bDescriptorSubtype      2 (FORMAT_TYPE)
->         bFormatType             1 (FORMAT_TYPE_I)
->         bNrChannels             2
->         bSubframeSize           2
->         bBitResolution         16
->         bSamFreqType            1 Discrete
->         tSamFreq[ 0]        48000
->       Endpoint Descriptor:
->         bLength                 9
->         bDescriptorType         5
->         bEndpointAddress     0x83  EP 3 IN
->         bmAttributes            5
->           Transfer Type            Isochronous
->           Synch Type               Asynchronous
->           Usage Type               Data
->         wMaxPacketSize     0x0400  1x 1024 bytes
->         bInterval               4
->         bRefresh                0
->         bSynchAddress           0
->         bMaxBurst               0
->         wBytesPerInterval     192
->         AudioStreaming Endpoint Descriptor:
->           bLength                 7
->           bDescriptorType        37
->           bDescriptorSubtype      1 (EP_GENERAL)
->           bmAttributes         0x01
->             Sampling Frequency
->           bLockDelayUnits         0 Undefined
->           wLockDelay         0x0000
-> Binary Object Store Descriptor:
->   bLength                 5
->   bDescriptorType        15
->   wTotalLength       0x002a
->   bNumDeviceCaps          3
->   USB 2.0 Extension Device Capability:
->     bLength                 7
->     bDescriptorType        16
->     bDevCapabilityType      2
->     bmAttributes   0x00000006
->       BESL Link Power Management (LPM) Supported
->   SuperSpeed USB Device Capability:
->     bLength                10
->     bDescriptorType        16
->     bDevCapabilityType      3
->     bmAttributes         0x00
->     wSpeedsSupported   0x000f
->       Device can operate at Low Speed (1Mbps)
->       Device can operate at Full Speed (12Mbps)
->       Device can operate at High Speed (480Mbps)
->       Device can operate at SuperSpeed (5Gbps)
->     bFunctionalitySupport   1
->       Lowest fully-functional device speed is Full Speed (12Mbps)
->     bU1DevExitLat           1 micro seconds
->     bU2DevExitLat         500 micro seconds
->   SuperSpeedPlus USB Device Capability:
->     bLength                20
->     bDescriptorType        16
->     bDevCapabilityType     10
->     bmAttributes         0x00000001
->       Sublink Speed Attribute count 2
->       Sublink Speed ID count 1
->     wFunctionalitySupport   0x1100
->       Min functional Speed Attribute ID: 0
->       Min functional RX lanes: 1
->       Min functional TX lanes: 1
->     bmSublinkSpeedAttr[0]   0x000a4030
->       Speed Attribute ID: 0 10Gb/s Symmetric RX SuperSpeedPlus
->     bmSublinkSpeedAttr[1]   0x000a40b0
->       Speed Attribute ID: 0 10Gb/s Symmetric TX SuperSpeedPlus
-> Device Status:     0x000c
->   (Bus Powered)
->   U1 Enabled
->   U2 Enabled
-
--- 
-Regards,
-
-Laurent Pinchart
+Konrad
