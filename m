@@ -1,129 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.24
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797866273;
-	b=1pJqFgmQZPBccR0kkly8kn4VWekQC0KJ2oNK0yW66on1GeeigG1HuK/jVmvqYDWqiFe8
-	 l2TXI5PLkNsQfqPbuX7ApL0W3tmQcjnMA498alznkAEMfP6s3wipWaYmQvGwHvaHQXoYQ
-	 61OVndZ0GuOcibwXFhT8oNuMaUywVn2cLnKIvq/eAORQoTOp75i2SYtABCJ9OwPtB7h4q
-	 gGd2k9B9AjOkCzM8jiQ6fOi7oP2eRp9utPr+3jIziNPgfzXLI8xD1H9PT5fdyz4EX6P8W
-	 YdEudclQGt6GorMRH0kG3h5Ag9WiNCi0kmCFqCLT0MNhFsA4sj8dXXLE3kVVE00YsFA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797866273;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Gt6sWl9FvhiHB3UlpbHCsNTb4/RD+Ua0c7gzY8+39l8=;
-	b=w4wioo1JdKM/gvodf+3eVYV7+vXrHnW1beRwmrCxaiHBFKEutJDDsZ3/lLY3K4H+/Moc
-	 LX7gVzudADB2HhLp/IZPJubpEmRhfRRBx4wmTsrOsNFc/gBq7U2n5yYaIML8wcOa4QtXB
-	 C9s3+LCXMjiFo0NXHUjlknd9paGtFtT6iXSSJJLd02CR5dbV5FWhs8fnCRB2ZS6HoAAME
-	 iUTFFSgbpIc5Gze1bYZrXQZwO8R3BKWFtcqIdidqUAbUdMduKdISRuH3jzKi4qNCSTG1t
-	 AEIz4GZljSlX8/zz697qz+fPX1R/YYal9gBQuat3aZqjpBUQ0RHFAT/HdNU8PIiSSjg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PwjVnFjQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.24
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012024.outbound.protection.outlook.com [40.93.195.24])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797866379;
+	b=jGC5yhIC1V+E9ZLvL2J1W02HoSmS5X/HkCJ7RUtkEcd6GhQnx13bAndiPFomjnh41epF
+	 HUgfeLk8BGPcMYXzO+gEsTNGRFjI5kTmIoGHvuTHXz87L1q+vJKE2FZwKHYIPOwIG+sV7
+	 pDo/RGuTsgkoCI4+TsunVtpqOM9YEYb3wI7YoywsdxlWGcUWC2qSobhrbuPayrhmr8OBC
+	 hWMdiVznsxyriUEC4TyyZ6o9raiuV5ofp4MTsVyUa0hWsZ1sMsX7J2CsqQtyUVaFCGikm
+	 qVDIKjKVYV0Z2wfPwe1rgmHwKZJFKVK7v8vJ8SYtJetpmxQTfaEV2aVkdRbfp3PXuiw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797866379;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Date;
+	bh=G3YjcZlwh5lMntg57HVzGRlVwu0tfw2YeZGk80Q1RBo=;
+	b=BiN0+7f2fmB1fzwPvxlwyh5scwL7ym2T7KFs7/drxj+eM8w3xNor4gEdFAK2AExgRifj
+	 1X0Y1oHjJXg1/430r/oIqhnDekx04oAPLZif3nRuNcuYd8D1HoH5Dhh2y/D5n1sv+0jC3
+	 00pEz3GIIYoQELdDXUdMWBOM3FkWGk4tE0/eKZVeSmN0arNVzv8vSeVI7L8SQCC+aflrW
+	 RvByv/IhevQmOstZIti1X8pMQCW7ldALcxW+xjApKl+bIAyHsovL9tNOYIDp3b+7PYJgF
+	 bRtNHAxNUdABGBbMaNw/82tWl6ZZeFLCEluHLdS0dfCCBLKiEumm3P/KJdVr3KOiRxg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pp48b95A;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECF92606A337
-	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 15:17:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECF92606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 86EFC606A31A;
+	Mon, 21 Dec 2026 15:19:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PwjVnFjQ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WBqLOOFelSc124KefYeSJ1JdqNqmlb9cttJdnLSmjlpG1PN4qQOWD4+Jzw+V9Nh+KNe9OoZnZvqlBJcbonX6UwJe9Od97OPivvp+SrtO36dHzoOfD5izjhh79/mG9z2lPsCmyDV/jRCyKYi0JfZQRzDeAv2b3ADeR7FBPi1lmDKrlUvIYZcOT6wkhi6KhLG0DnAGsy0r7OFfS3ZtWOhFt4AtW6u9PFxvBXvILSDslWXKh9uUIiBu1YMFiYywVqpCzI6dWXqN4MRaz1IhM6he7HNOxhSa2vXoFNJlqQJGy8HsA9QZrXpXvLc7WuqZAb6aKKrqZkkZEIQ2T4VgGDwhvw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Gt6sWl9FvhiHB3UlpbHCsNTb4/RD+Ua0c7gzY8+39l8=;
- b=ILMDwBQC39UxU7EhKfXL7GvXgMKhIOmBgDAJgbXycu14dRpVkhu84lOGPfyhJVqqOJRpWXXjF9bYFCGF67K2aSxUGun5b5DBuNraG7E+7uHS3OE0hYrZ1tjU0H8rvNwY9ztpqCBpXtUe5rsjZQ1HgQGOf2LyRQgR33HYoLQQwbdfa7zpIALm0hGNp+EQ3sJwFItW1reZ+M2T7Mo9WEgF2Auso5MOFugl4S1pwDWZxeRtpH+8RZPiqu84RA7KNvaFzn2eHSgpGIXbL2uofA8z9hhuxsGGyORGOwOEtbEuXQnFWNkb4tvCzvB1U3a75jB8h7fTxDqVVDlwCj86pWRUAQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Gt6sWl9FvhiHB3UlpbHCsNTb4/RD+Ua0c7gzY8+39l8=;
- b=PwjVnFjQL0LJF+OqV8UzMAie49Be2GLf/JHLxDLsWltEURH934VSH3Ukx3V/9F1FHFRA0OM/Mdm83vNPrlpZ29ZNfHs0aHTUb5+Vb7WXaQiBvNuOsXnckDWvGMRuPiLaBxzfNBs/D5S26Dqq5om7FJGuqDD3CIvVn6xphDQMsxkTCB+aLY/82cNs6CJNoAc1HhSB6cn8VnUytmGW+rBcLq7Qj5dS7qZzlJfXmmmCPdm0lQQNjG/GSltE93062m2JOU4NTHb1vk+d+CIX6+/MAX37OaNe2jC89Rmw7+gXvfHBguXUFEqMQUdvzWd8PKrOpxxaTKO8PCxAv+/Hx7in9w==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by CYYPR12MB8962.namprd12.prod.outlook.com
- (2603:10b6:930:c4::13) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 15:17:45 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 15:17:45 +0000
-Date: Mon, 21 Dec 2026 11:17:44 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Alexey Kardashevskiy <aik@amd.com>
-Cc: Dave Hansen <dave.hansen@intel.com>, Borislav Petkov <bp@alien8.de>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-Message-ID: <20261221151744.GD130723@nvidia.com>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
- <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
- <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
- <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
-X-ClientProxiedBy: YT4PR01CA0439.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:10d::12) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pp48b95A
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C1CA31F000D9;
+	Mon, 21 Dec 2026 15:19:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797866379;
+	bh=G3YjcZlwh5lMntg57HVzGRlVwu0tfw2YeZGk80Q1RBo=;
+	h=From:To:Cc:Subject:Date;
+	b=Pp48b95A5bsUhFzK9qI4LOptw1m3EJc2RTJCVBIvkmi+zJPmlAy1L31YAfh70BJmV
+	 CjrmwcqUtHzslc7tZHAC4lNd9MnyTRM61zjBnt4s1QY06VGqexUGWLMasjkU3hftnb
+	 8o07/NdIsT7OGXvyS4YNBh1ZXc/U/RN8pBAzncA9KRxDwLMv6DNCJMYp4I4mBTrxBO
+	 QVgOWVhI5lQokg2+sXuJyOzUliMcYf8DlGpR0lsGDK1CJDNMZGMO2vBbbCRC8xkeJc
+	 Ms+ezgoGVwzqNYl5GvfEDmADhax9kIHRkATGYO/lTFnu3f2wLsB4TTUkkhDFI3hMx5
+	 1hx2vrYcLc1Jw==
+From: "syzbot" <syzbot@kernel.org>
+To: syzkaller-bugs@googlegroups.com, Bart Chronowski <immersa.bartosz.chronowski@gmail.com>, <linux-media@vger.kernel.org>, "Mauro Carvalho Chehab" <mchehab@kernel.org>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org, syzbot@lists.linux.dev
+Subject: [PATCH] media: az6007: Fix mutex lifetime and validate I2C transfers
+Message-ID: <4a48a439-1b2a-4d2f-83de-5a36a280c100@mail.kernel.org>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -133,79 +53,149 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|CYYPR12MB8962:EE_
-X-MS-Office365-Filtering-Correlation-Id: d561d89b-09d1-4cb8-6ae7-08df5f7590d6
-X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|18002099003|22082099003|261026140227099003|10067099003|261022105027099003|261022075727099003|261021121427099003|261102123227099003|261026121527099003|261028144727099003|56012099006|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	Qb8cyMAxzimRKjj4ASRPmF2ZhnmWhU6/Qk0E0Ce0Zp3ROIyuOM5+1UnGhMYRTIGec715done2i57eix8xTuvDd0wKDq0ugFjbTZgezq9f2nxk3YwPuDV0pjFWdJ5IHfDHCVe8CDJBxZVl1O5LZbXGnQQzt2ucNyQqLIHewiRwjbjkgSaWaGa2LGEMHxtIBSnZciqLPl8QmadUfFqqpX+BNUvYIusj0RVKyHVNX8h/0vTVoicjsWXrdcrijBYFd/ZjgAt40tGwPbUX77W3Q17/fsulS78BnG25JYB0mebnxamimN2KR+K1lbX7k1yPIPP2ydwGWGEAYN+ZDrr7/V6awI18GBp+GkEbypzI9GMPvdB2+8qOCsZdus5Q05dEI6PkdYvoHXVV0O9AgJSu3UousNx/4wB7nNqd+7nr7b104F9gqQVrohhFgOOVq1Qmls209jmlHRochoImLEqr1YKV0b1+cZvIeCJeCx1nrU3SSMCc5qgeVYkhHhLsCo8Oja/RleydWQk3yASS/XSTRHsZs+PArXySpQZINEPjKWcKE+yngOQiPj0QN8+O6OeSLj7TG2JuOb9SgNRm4et+A3jRVIc31HFyTj5dsTJ6PgKS/kRcrAaLzWxFlFcenzXANa6yv+1ExlJ4ZRJR0mCnK9nhCGEYLJKabzq9qJtACFJS+A=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(261026140227099003)(10067099003)(261022105027099003)(261022075727099003)(261021121427099003)(261102123227099003)(261026121527099003)(261028144727099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?UVY2jIx/vnJzp2OrLsXqgQ3836tWJ2ImWEc9JuXUU2yFKRzHdLE0f4Y1vhUM?=
- =?us-ascii?Q?66oWS20/r8Ge3wvhyk0yHqml32YlmmX0Ge4pDikq9WFc5e/DDzFO1uJM32QO?=
- =?us-ascii?Q?EzKUqN21JnQPrVe1VdqFouin5sPVj51ZRdfB7IAjj83CI2UN07atqHh0dHsY?=
- =?us-ascii?Q?BFK/+7gC9lp8vjWFXsdHW0PNPTODok8fVhmQqopR3U4PcA+/G660CXUUobVP?=
- =?us-ascii?Q?GSrVO53p54eBrkwnj7A9zmOlh79S094gzd9AtM5N8WDV753SupORWMVqVDXr?=
- =?us-ascii?Q?K4QSFmG7rs73YMOw2Jj9sIZZz+0lNalvfjw7T0SxtxXP7ttSwbT+Ghbch5nP?=
- =?us-ascii?Q?3KWJu53Gd0vdSoqOSmWSL9srxG5em2KYWLTISjTKF0BZaPElu4GlER7RXTwb?=
- =?us-ascii?Q?BTq7hRNSOAeP1V/tjTFvPihgvon0TqOVm1ABYVW6GTMredC5eAb4Y5+OHhxr?=
- =?us-ascii?Q?pdP6RBmR81hFqkVgirNk7RNs84d9aWiQ/VGE42Di3/nLUMo36GPmSfnqkRaJ?=
- =?us-ascii?Q?8fjZphv0fKPxYl+IBE1GRbLJoPUGTDl0gZeSfdJ2JgonY2RxEVXe/CWwwKPc?=
- =?us-ascii?Q?asAtMulGpT+5Ama4ikKaT25c4DzTZ78VjU2HPStu9DBkh9NYSiFckfsgwDkx?=
- =?us-ascii?Q?TIES2kimSOfuRl52APKEpMMZOTNowa3E2U5NPfJ7zRKWKL+I5EBRfEeNqdmO?=
- =?us-ascii?Q?UPkDZES0d34j+H6+RTzjvD0mWbLHkcaJdi5R6Qtl20lcp1y+/G2VYTFdykZe?=
- =?us-ascii?Q?jU0iNMCYw9fYw/QoX5bcpM1fZpOBDr9F6CzrBt+gc6YdTtWCNTWR+nlk3TSz?=
- =?us-ascii?Q?tBxhrZdYnFIRHRQKTcA77+o6GXUoHPOz+3FqdS0in4BZNGWnQlfxv/iTSsYf?=
- =?us-ascii?Q?1B7CsDSi9UW8mtAV5jXCqXirCz7hDPxOxpZqI/X59izv7UqLYDIY8EVB2tNa?=
- =?us-ascii?Q?+DztiJL3d7u/Ou1FEKocSXQIQ/uL1uR/WQ2XSW7IApbmGnxQDV0aD3wMLgEf?=
- =?us-ascii?Q?zsXhGKiMnq9s1LOuxZuu5lA6dmDAMUObwp1O81ec50XY/qaQ6RDk3kIxGUaF?=
- =?us-ascii?Q?6yDtxSkuSUZDuXdjY7E8eMZ57vfWTa0i2e1I79LnIlqjjr7oEdof6AWCfxh+?=
- =?us-ascii?Q?9zsmUBSKIl4XQQ7kBC+CrSoosz7Bqx+h32uYrrMfwQJAYT0+f6bVRHfikvey?=
- =?us-ascii?Q?kspdrEcllrAG8Dc6b+2cZ3GVl4L7au+pKLuqjSndqRSkLa08ALCUtjNFst8W?=
- =?us-ascii?Q?eO1dUifR5Ve0rhxyJlGzG3Gggs3skuYRVih8dOAaOZRKmOH7/pLw/OOuYeop?=
- =?us-ascii?Q?P0Y8dutNTRuGjpXXnL3fnO6bMQEUoklHvC19eIFWxzf+0rG8lX44/ZQt5gGM?=
- =?us-ascii?Q?muZpu8sUVqn6/5tG6vhpTZmyG9n+Qi8vizo0PCTPGvV0DXBkQzA44ftT/oN7?=
- =?us-ascii?Q?Zc/GIJDZq7tlFxmu0DpFs0Nq0y47QuEWTX5dbBrBdwDdeLWLENksUXs14+UP?=
- =?us-ascii?Q?S3VXRzv80fLGaFt45+Y/fxsWMVYNQIOm/bqx+g/uiP/0ccb6gnimC51kP3AF?=
- =?us-ascii?Q?ux5OV6zWBA7C3wIE6ODsVOCk+OyDy1konrYCiGV/EeLgD0GD3I1tm9GVKxbc?=
- =?us-ascii?Q?abC0K/c4H/3Yul8WrZgs+UBxzSQzZ3BgZ2W1uOLMD53gslRY+XPul41JH0NX?=
- =?us-ascii?Q?DLkLORlwQlxUcs7M28/W/oepLDn/WxPkKxYrvZOySnFf/Mfc?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d561d89b-09d1-4cb8-6ae7-08df5f7590d6
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 15:17:45.6864
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: v7thSSuuLaiu3y9ZoK+XgJNHGfE5hLLgqGH0L6n9HjQvCcoOvue0ssEocuKGon1o
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR12MB8962
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Date: Mon, 21 Dec 2026 15:19:38 +0000 (UTC)
 
-On Mon, Dec 21, 2026 at 05:27:28PM +1100, Alexey Kardashevskiy wrote:
-> I'd add that there are two distinct cases for zeroing 1) hiding
-> secrets or 2) getting guaranteed zeroed memory. And 2) did not
-> really work but everyone knows to not trust __GFP_ZERO so we have
-> memset(0) right after conversions all over the place.
+From: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
 
-What? That's not true at all. GFP_ZERO works in the kernel.
+In az6007_power_ctrl(), mutex_init(&state->mutex) is called whenever
+!state->warm. If an earlier power-on attempt fails before state->warm is
+set, retryable power control can re-enter this path while the device is
+active and reinitialize state->mutex, corrupting a live mutex wait list
+when concurrent callers such as az6007_i2c_xfer() are queued on it and
+triggering a DEBUG_LOCKS_WARN_ON() warning in the mutex lock path.
 
-When we have an proper allocator API For shared memory places will use
-it with GFP_ZERO and it better return 0'd memory back. We can hide any
-arch optimizations here about how many zeroings are required inside
-the allocation. For now we should zero during allocation and zero
-after set_memory_decrypted in common code. Does TDX require zeroing
-after set_memory_encrypted too? Or is it safe to read from that kind
-of memory?
+In addition, az6007_i2c_xfer() does not validate transfer lengths against
+st->data or verify that __az6007_read() returns enough bytes for the 5-byte
+response header and payload. Large transfers can index past the 4096-byte
+st->data buffer, triggering a UBSAN array-index-out-of-bounds error when
+reading st->data[j + 5], and short or zero-length reads can copy
+uninitialized data.
 
-DMA API as well, I didn't look at what Catalin was pointing at, but
-the end result better be that GFP_ZERO to the DMA API gives back
-zero'd memory too.
+Remove mutex_init(&state->mutex) from az6007_power_ctrl() and initialize it
+once at probe time in a new az6007_probe() callback wired to az6007_props
+and az6007_cablestar_hdci_props. In az6007_i2c_xfer(), reject joined reads
+with msgs[i + 1].len < 1 with -EIO, reject joined-read and single-read
+transfers exceeding sizeof(st->data) and writes with payload length
+exceeding 64 bytes with -EOPNOTSUPP, and check that __az6007_read() returns
+at least 5 + len bytes in both read paths before reading from st->data,
+returning -EIO otherwise.
 
-Jason
+Fixes: a2c35d346d9e ("[media] az6007: Protect read/write calls with a mutex")
+Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-3.8-flash syzbot
+Reported-by: syzbot+0192952caa411a3be209@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=0192952caa411a3be209
+Link: https://syzkaller.appspot.com/ai_job?id=a1fd807e-bdab-4da0-8a2e-d0e57d480b0a
+Signed-off-by: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
+
+---
+diff --git a/drivers/media/usb/dvb-usb-v2/az6007.c b/drivers/media/usb/dvb-usb-v2/az6007.c
+index 65ef045b7..9e1101830 100644
+--- a/drivers/media/usb/dvb-usb-v2/az6007.c
++++ b/drivers/media/usb/dvb-usb-v2/az6007.c
+@@ -694,8 +694,6 @@ static int az6007_power_ctrl(struct dvb_usb_device *d, int onoff)
+ 	pr_debug("%s()\n", __func__);
+ 
+ 	if (!state->warm) {
+-		mutex_init(&state->mutex);
+-
+ 		ret = az6007_write(d, AZ6007_POWER, 0, 2, NULL, 0);
+ 		if (ret < 0)
+ 			return ret;
+@@ -770,14 +768,22 @@ static int az6007_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[],
+ 			if (az6007_xfer_debug)
+ 				printk(KERN_DEBUG "az6007: I2C W/R addr=0x%x len=%d/%d\n",
+ 				       addr, msgs[i].len, msgs[i + 1].len);
++			if (msgs[i + 1].len < 1) {
++				ret = -EIO;
++				goto err;
++			}
+ 			req = AZ6007_I2C_RD;
+ 			index = msgs[i].buf[0];
+ 			value = addr | (1 << 8);
+ 			length = 6 + msgs[i + 1].len;
+ 			len = msgs[i + 1].len;
++			if (length > sizeof(st->data)) {
++				ret = -EOPNOTSUPP;
++				goto err;
++			}
+ 			ret = __az6007_read(d->udev, req, value, index,
+ 					    st->data, length);
+-			if (ret >= len) {
++			if (ret >= 5 + len) {
+ 				for (j = 0; j < len; j++)
+ 					msgs[i + 1].buf[j] = st->data[j + 5];
+ 			} else
+@@ -797,6 +803,10 @@ static int az6007_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[],
+ 			value = addr | (1 << 8);
+ 			length = msgs[i].len - 1;
+ 			len = msgs[i].len - 1;
++			if (length > 64) {
++				ret = -EOPNOTSUPP;
++				goto err;
++			}
+ 			for (j = 0; j < len; j++)
+ 				st->data[j] = msgs[i].buf[j + 1];
+ 			ret =  __az6007_write(d->udev, req, value, index,
+@@ -815,10 +825,18 @@ static int az6007_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[],
+ 			value = addr;
+ 			length = msgs[i].len + 6;
+ 			len = msgs[i].len;
++			if (length > sizeof(st->data)) {
++				ret = -EOPNOTSUPP;
++				goto err;
++			}
+ 			ret = __az6007_read(d->udev, req, value, index,
+ 					    st->data, length);
+-			for (j = 0; j < len; j++)
+-				msgs[i].buf[j] = st->data[j + 5];
++			if (ret >= 5 + len) {
++				for (j = 0; j < len; j++)
++					msgs[i].buf[j] = st->data[j + 5];
++			} else {
++				ret = -EIO;
++			}
+ 		}
+ 		if (ret < 0)
+ 			goto err;
+@@ -889,6 +907,15 @@ static int az6007_download_firmware(struct dvb_usb_device *d,
+ 	return cypress_load_firmware(d->udev, fw, CYPRESS_FX2);
+ }
+ 
++static int az6007_probe(struct dvb_usb_device *d)
++{
++	struct az6007_device_state *state = d_to_priv(d);
++
++	mutex_init(&state->mutex);
++
++	return 0;
++}
++
+ /* DVB USB Driver stuff */
+ static struct dvb_usb_device_properties az6007_props = {
+ 	.driver_name         = KBUILD_MODNAME,
+@@ -897,6 +924,7 @@ static struct dvb_usb_device_properties az6007_props = {
+ 
+ 	.adapter_nr          = adapter_nr,
+ 	.size_of_priv        = sizeof(struct az6007_device_state),
++	.probe               = az6007_probe,
+ 	.i2c_algo            = &az6007_i2c_algo,
+ 	.tuner_attach        = az6007_tuner_attach,
+ 	.frontend_attach     = az6007_frontend_attach,
+@@ -919,6 +947,7 @@ static struct dvb_usb_device_properties az6007_cablestar_hdci_props = {
+ 
+ 	.adapter_nr          = adapter_nr,
+ 	.size_of_priv        = sizeof(struct az6007_device_state),
++	.probe               = az6007_probe,
+ 	.i2c_algo            = &az6007_i2c_algo,
+ 	.tuner_attach        = az6007_tuner_attach,
+ 	.frontend_attach     = az6007_cablestar_hdci_frontend_attach,
+
+
+base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
+-- 
+See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
+The person who has signed off on the patch is responsible for
+addressing comments.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
