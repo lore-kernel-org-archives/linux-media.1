@@ -1,100 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797816131;
-	b=WxbK47/VSeIbafw7o/h1U47Kui96bS2MRuZyCDyB77HiXahQJXmpGyFttDJlGH7PuVe9
-	 S80woqlK0KMvxnWXpYgh8qEQeXttVk07a0FmljsFWXxTJGSDwQOHi0q4U83arqGOy4Vne
-	 bNh/tEljUNnnkXgsVvdRnBJFv5Ot3ba7cc0VkqWRq4NaQ22oyrVnE8CBmAC1hgO3UlOHk
-	 SPELUKM9kSfYGtTfI+FABaSOEN4BC3mQq85/RqYV0bQCPBOw2s/BJ0g9pB1FrEOPwPo3g
-	 vh4D2TrkmWYX6TLPiJDh5vQqJW8JJYoLJ1uuSbFmtMG7jhkq/HY43gAYUwWlky+shLg==
+	t=1797816182;
+	b=WfB4F7sMikauExjaYD55gEnBvOlMXCjY2FkG9DAYkBWozgg/AikryvaMn0QAiqa3GYNp
+	 oCdNokpLH/VDFD+roHo6VollyFWXMc66J+1THX3T6LhQL/QAeUiFf7kLHy8xSSNuV/KdX
+	 xmcieXugnihBoBNJ9nB9uCH829UwYCA97rAaSi/IUG/5HXoYNTa4nzxcZlHuvl630FJ3u
+	 AqvNu1WBRKkYNCxH4B3s+Z2JXGb8gC7krJGQEVgWpRC/+DMn62h3aoJTEHbRhqIsq5nZe
+	 R3oqxlYrj2bSSVCMRZR9u8IZnzkQy9IDzEK2n6096wJR0IE1KTybJNLhUJmzl+g9aFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797816131;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797816182;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=OXqY7UQeeJ4LLmcIYq/rTm0AHF+GTuv/TD3USA71Ubw=;
-	b=gu3A/FHaPnCOq2FKv9gzaO0lF7eAbeQQVLmHNkNOIC3h+tQdjlgd/rd070DVkWVN08HY
-	 IqU+kZ28X4cLYiracVDtzWSJF3A75XGXGnq5OTsp6EqNEwM79uawEFfadDU52LNxGQktN
-	 zYZaIUi8wMo5mb9TlCBbV3yr2OMlNvcAh3yMkXkKhcuwGPx+AXhtFLzMszaZYnQYkcPAx
-	 l8mSQeHs/Drli5T4hRutVkopHQeTnQv7KHnV8Wg4c+U1Ts9G5WRkjpZ9+1j1ddjZW1nd7
-	 B0fQHFSOGCbP6asGxIOsIRMSAqhMf9fReBIWwt7niW3BuBaeiERonY6RMPRq1vkutuA==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Cvu47+ST/CupLYY4UQ1/j+gvdvCeymYwbjqfX9GnP80=;
+	b=n5Ch2lEjWaf7hoNGCf7ndjg8ehIn81l12HlpxfoZ8+ZZI9UBaLRav3V/v2nQLtLlp7xD
+	 EgKgwZgVMGa9t+P1Y10ACrAWPriR//TYeutYvJy+rF4g9vfnB3lXPSJbbST6GGaLB0gUi
+	 tPF98u6IDJZeAbvgeq+Ljk9TW7mKXnxcxZMQQTZAT4l/XGAvt5VEpf/vG7kmPzx/fuo+Z
+	 vIhyHrIUNKZCMmXcM7Er1dRIpqLkz4x7Q6Co+D2v0CV/wbyEsqE1hMgOmL++dMX2OuIdl
+	 H4NpxqB7j7CflEKudItwxWbEFqsxugoOHkhEBh8fL7dx1C9LZNCI0tWezJda46wQ4yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HqqSMbRJ;
-	arc=none smtp.remote-ip=209.85.222.180
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jWj6xmO6;
+	arc=none smtp.remote-ip=209.85.160.177
+Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41094606A334
-	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 01:22:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41094606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58EE1606A31A
+	for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 01:23:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58EE1606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HqqSMbRJ
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94caa6bc4d1so533893485a.1
-        for <linux-media@vger.kernel.org>; Sun, 20 Dec 2026 17:22:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jWj6xmO6
+Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-5361e313e63so42800881cf.3
+        for <linux-media@vger.kernel.org>; Sun, 20 Dec 2026 17:23:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797816130; x=1798420930; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OXqY7UQeeJ4LLmcIYq/rTm0AHF+GTuv/TD3USA71Ubw=;
-        b=HqqSMbRJiwCr1ilEpF7GQAm7wTAmbksxGcLM06LhVYqAIM3ALnokX6G5TRykijq6+r
-         RG1MaLfuG/Q5ePhU1EC9mdpGrvWUACLRrBygxhYzOEKlP4TXC4cG03vJ2FNAe7Q9cal/
-         YmCD7gpIjFj5lkGY9HUvzzUDoJmKeb7ltGLNATzTGAP+xfcG4MsQuFQAROWqiZ8s91e9
-         87uyQgKXjZQ3KFD6LoL8qZc7X2Tf8iMlo7M6RzOPHAcO47tebY7rMHGRAaeY/JRwwOyP
-         f4sdOZ7q8krOQtx3QzY+axbQmFF7UvXHD5r48IP3n9IdiP0QjecN10SpUSfJdHppWz0b
-         sYog==
+        d=gmail.com; s=20260707; t=1797816181; x=1798420981; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Cvu47+ST/CupLYY4UQ1/j+gvdvCeymYwbjqfX9GnP80=;
+        b=jWj6xmO6ONh0s6rusnVLnhso79AEk7AfcyXKOFB2xXdIgYZSO8XFcSszTDlaulDfiz
+         KRRNg0XDo5X4QqUfJCl2DbFfcCLHA9IduCLO1g9aqbsTAWKtdmiryBKwcmgL0hRRlP4S
+         rflBMr4GTzbpYdyRO8jeUCwIf+BbZ01+PPSsSulRCCnm2GuqORHp+GQ9xkD6ml61RbXn
+         IOBBuzwQXJ28bX8QaHCydvA3FlMb8ljSAon4oB2BcroORfBoomG3dbCMmdcXXV1P6UpD
+         kVND4t9irrQ9scwWsR19GtftfRzRSkyXbrIGDIylXnQQpny0miw0RZJRMmOj8wgxevWE
+         sc2w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797816130; x=1798420930;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OXqY7UQeeJ4LLmcIYq/rTm0AHF+GTuv/TD3USA71Ubw=;
-        b=z6uCn6UZp14jkWvTeDRRqUNczTJXVD92k+f+wzSuGtF1mgcICwwI9Sr/S9iaxA8NvS
-         J9LUuBH4LTgu5LduR1qLRWxL6+ApXCT4VDOKKfmvINWU0SCMgSeqj+EWaqHelINRWGGK
-         W7KpEeeUFXk7NI24jJuZ4Q3A3uds6VXrJQ18lVgyLctm4YVf/uzaMWPpaykpeIfs1t8g
-         aemEukjLhxlbbKPLDgyoTCaQQPBzMyUroLInXxLmyk1HMCAOXizewiSRXj5CMzO1Eeio
-         GqstNwL10iU8q4Y73JNhRBhTFi3NlpTWiNLTplCGfVrbToL62wjcXBgfUSuuXV+FdCU5
-         2dfg==
-X-Gm-Message-State: AB4q+uH2MP3vp2G9wZ35BSkBfqAb5gzxaW5VQMCea2gPBeXZvnHLtzYB
-	qvrktvaFmKS39QZpN/StsSqYyoJb3N5l4s27aZXSLFaIN37un+mGu7MJ
-X-Gm-Gg: AZFdTZeMweF64E3tLhZiFzklhtVCoBLrSohmG4r56v4Ftzn4e3dI4d2yVgmBnWDXovZ
-	3MfAPgnyPWn6dSC8Ic2cTrhGU6EpdyJhK5PgNZBJpe3JkrKIYp4CEf+S3+tyV1CTsyhKTFBksd9
-	hizxn0A/z+qJhQ2AjKh/6mJuVi9GMHM8ZlXYXrTcX3BUx7fBzK2H4o2bwEmcus3MmGgrCklCO84
-	otsiUEs0zZNGWQC/rkhFAAXlexZsGi2xZ3HdiQinxR5JO27TNbwzreL9tr6w0mGnta9vqw9/zsp
-	qBFbFHGuRTON1G/JIr0pWbEQ2+A4YCH/7dHDvi1pogOA23JDq7PwRK21SR1ClGW5MKGV/4J03cg
-	4d4sKhyAGQwjdB22zTi15rYSmyQAok7u/VK3ddf87ilaLsP7byCetUVXaxTeQ9vqr1oPi5JfqzV
-	UOzdXrmY3AP8j2Ni0waY3y0dwH4CqkzucSg71OkLC/2Y0KCP/VuPZ4YpJcn7gPlthQVhaqVC3B0
-	nEdDQiaB3T6IxhNQQZVaKEOxLMfb6cfm26sR1jCWCRfTd+xrIdJEQNSSwOtlB/8H3ZKrAJKUVwL
-	w/7q5W0ixTjdQO8I9pVfz1IM8i4E3NCfMAtXNZf0vzBueCktyp7VreiEChwSFrOudtiRLAl/I8b
-	xIJad69bu4mIWxWMidF79asJea8PbiQ==
-X-Received: by 2002:a05:620a:40c6:b0:93f:11ee:ba5f with SMTP id af79cd13be357-9520c326267mr1086407685a.79.1797816130108;
-        Sun, 20 Dec 2026 17:22:10 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797816181; x=1798420981;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Cvu47+ST/CupLYY4UQ1/j+gvdvCeymYwbjqfX9GnP80=;
+        b=NrEeX7J4R+ifipq/06BX7vlkFEKNMfQ9uYfmU+dcBmGZh2VbPaQD4WfWAiw/k0X670
+         J0DsY8Ibk9es5vOHstZwcUG37PcpzhUp8d/NUiYTnQckYX5O/am7pgntgY201igABw1D
+         RsBC0X/zl5whu7Sm6Tkl9PnJXoO3M0iftsDcRv/IRvCQsoaNMp8I/avqakeWT6kChopG
+         oPwPgRUco7OT66klut2LTBeIOcB8R4+pEOezClwzZLPG4rvUTeF+/nJmUbVR1qDetpgx
+         BKikbQTYs9mJhacI9GYzl+HlxCQY6PT1rlM9lDxVR40x2JiC+fRy/4Ww/0H72kaAoBzI
+         JZTA==
+X-Gm-Message-State: AB4q+uEoQC0BTpqq2RiFFbvPs92pbz9SGUlXywKcWCy2UNGYThjhaKXl
+	Vm3ah0CbtHnY5IDtvdg4j0f4Jw9SzZEmvX7GC13NIF9eOzcyw4GLQlAS
+X-Gm-Gg: AZFdTZcagtOKKjHem9r8DIRUT0oQ+dWx7ksDKNKp7M0xynN2Qn8xc9WMCShQArXbODy
+	cq2hgoOhwDzIhRQhkB0j0724ZaqQWM9l0LkztdNtxcRW3tonXVFWynavwHoOuWwSy3uTygt4Tod
+	mqI6vQ1GQnY2vf+xDbk6E1INr0zF7PvVudk5JivRJP29lOPRnc6+wQqHcnsEW1syiUL8Fq1BQcD
+	Jt01wTjXtD5VJPJJ9E7oW/1K5sc1wee9r3GB7XujWcYvp8AUW0UgKBd8c6KwQawx9xGrVuLNf1P
+	b4AKChhzm9KeqU1iwwrBKVOQUmwTwrotHHhIbgO49x+5i8+fbMmyrTIsFY/rARNEbn4Nt9vKHP5
+	DOWjDqbmrG3LPCg9r4BjAlZdgqGb9N0LIa54BugxjqkcteI5lbteJjy/WRlcHG/6KGseazjv5b0
+	ghNapiMqkEIEP8dw3I+nb7N6QIb/sb0TOm/nUdBfOKjGkViaOZiYIoiNRqP/iA54O2xVtdQWq8N
+	ll9ejwvFQsLL22xc5IvUZ7I4tB5k4gIHUM2X00pwzvtPwe18oUdiQXNLW7w+SSagnsG8f5xx9h0
+	DB6YmgkX0VOjFW6lBwSZgj9EFPBY9sLJJBcAlXOKw3aqM2gvYdEDfYotjNOEzfSVaGChShfO19D
+	hi29WinHJwToTbqkibghAsDnLDNkO1A==
+X-Received: by 2002:a05:622a:874f:20b0:55e:299d:411b with SMTP id d75a77b69052e-5606a51c612mr78332791cf.43.1797816181354;
+        Sun, 20 Dec 2026 17:23:01 -0800 (PST)
 Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu. [128.210.106.74])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-9529c19192dsm334571285a.33.2026.12.20.17.22.09
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a6824a1sm49543991cf.23.2026.12.20.17.23.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 17:22:09 -0800 (PST)
+        Sun, 20 Dec 2026 17:23:01 -0800 (PST)
 From: Yifei Gao <gyf161023@gmail.com>
-To: Hugues Fruchet <hugues.fruchet@foss.st.com>,
-	Alain Volmat <alain.volmat@foss.st.com>,
+To: Dmitry Osipenko <digetx@gmail.com>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>
 Cc: linux-media@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org,
+	linux-tegra@vger.kernel.org,
 	Yifei Gao <gyf161023@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 2/2] media: stm32: dcmi: take dcmi->lock in dcmi_graph_notify_complete()
-Date: Mon, 21 Dec 2026 01:21:56 +0000
-Message-ID: <20261221012201.22580-3-gyf161023@gmail.com>
+Subject: [PATCH] media: tegra-vde: Fix m2m device use-after-free on unbind
+Date: Mon, 21 Dec 2026 01:22:52 +0000
+Message-ID: <20261221012253.23359-1-gyf161023@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261221012201.22580-1-gyf161023@gmail.com>
-References: <20261221012201.22580-1-gyf161023@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -106,122 +100,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The video node is registered in dcmi_probe(), but the source subdev and
-the format state are set up later in dcmi_graph_notify_complete()
-without dcmi->lock. An open() or ioctl that runs in between can
-dereference a NULL dcmi->sd_formats, since dcmi_formats_init() sets
-num_of_sd_formats first, and dcmi_set_default_fmt() can overwrite a
-format that S_FMT has just applied.
+tegra_vde_v4l2_deinit() frees vde->m2m before it unregisters the device
+nodes and destroys vde->wq. A decode in flight at unbind keeps running
+on vde->wq, and tegra_decode_complete() then finishes the job on the
+freed m2m device. The probe error path likewise frees vde->m2m while
+/dev/videoN is still registered.
 
-Hold dcmi->lock while the source and format state are set up, and read
-dcmi->source in dcmi_open() only after taking the lock.
+Unregister the device nodes first, suspend the m2m device so that no
+new job is started, drain vde->wq, and only then release vde->m2m.
 
 Found by static analysis.
 
-Fixes: 34f8d704a32a ("media: stm32-dcmi: add media controller support")
+Fixes: 24d5d2bafb46 ("media: staging: tegra-vde: Support V4L stateless video decoder API")
 Cc: stable@vger.kernel.org
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Yifei Gao <gyf161023@gmail.com>
 ---
+Depends on "media: tegra-vde: init m2m before registering the video device"
+(https://lore.kernel.org/all/20261211152409.1718101-1-yuanfuxie@stu.pku.edu.cn/),
+not yet merged.
+The m2m core can still run job_work after v4l2_m2m_release(); that is a
+core issue and not addressed here.
 Compile-tested only.
 
- drivers/media/platform/st/stm32/stm32-dcmi.c | 33 +++++++++++++-------
- 1 file changed, 22 insertions(+), 11 deletions(-)
+ .../media/platform/nvidia/tegra-vde/v4l2.c    | 20 +++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/media/platform/st/stm32/stm32-dcmi.c b/drivers/media/platform/st/stm32/stm32-dcmi.c
-index 72a9170e9..2c7d30250 100644
---- a/drivers/media/platform/st/stm32/stm32-dcmi.c
-+++ b/drivers/media/platform/st/stm32/stm32-dcmi.c
-@@ -1527,12 +1527,14 @@ MODULE_DEVICE_TABLE(of, stm32_dcmi_of_match);
- static int dcmi_open(struct file *file)
- {
- 	struct stm32_dcmi *dcmi = video_drvdata(file);
--	struct v4l2_subdev *sd = dcmi->source;
-+	struct v4l2_subdev *sd;
- 	int ret;
- 
- 	if (mutex_lock_interruptible(&dcmi->lock))
- 		return -ERESTARTSYS;
- 
-+	sd = dcmi->source;
-+
- 	ret = v4l2_fh_open(file);
- 	if (ret < 0)
- 		goto unlock;
-@@ -1845,6 +1847,7 @@ static int dcmi_framesizes_init(struct stm32_dcmi *dcmi)
- static int dcmi_graph_notify_complete(struct v4l2_async_notifier *notifier)
- {
- 	struct stm32_dcmi *dcmi = notifier_to_dcmi(notifier);
-+	struct v4l2_subdev *source;
- 	int ret;
- 
- 	/*
-@@ -1852,47 +1855,55 @@ static int dcmi_graph_notify_complete(struct v4l2_async_notifier *notifier)
- 	 * we search for the source subdevice
- 	 * in order to expose it through V4L2 interface
- 	 */
--	dcmi->source = media_entity_to_v4l2_subdev(dcmi_find_source(dcmi));
--	if (!dcmi->source) {
-+	source = media_entity_to_v4l2_subdev(dcmi_find_source(dcmi));
-+	if (!source) {
- 		dev_err(dcmi->dev, "Source subdevice not found\n");
- 		return -ENODEV;
+diff --git a/drivers/media/platform/nvidia/tegra-vde/v4l2.c b/drivers/media/platform/nvidia/tegra-vde/v4l2.c
+index f74b356be..0c54e782c 100644
+--- a/drivers/media/platform/nvidia/tegra-vde/v4l2.c
++++ b/drivers/media/platform/nvidia/tegra-vde/v4l2.c
+@@ -978,7 +978,7 @@ int tegra_vde_v4l2_init(struct tegra_vde *vde)
+ 						 MEDIA_ENT_F_PROC_VIDEO_DECODER);
+ 	if (err) {
+ 		dev_err(dev, "failed to register media controller: %d\n", err);
+-		goto release_m2m;
++		goto unreg_video_device;
  	}
  
+ 	v4l2_info(&vde->v4l2_dev, "v4l2 device registered as /dev/video%d\n",
+@@ -986,9 +986,9 @@ int tegra_vde_v4l2_init(struct tegra_vde *vde)
+ 
+ 	return 0;
+ 
+-release_m2m:
+-	v4l2_m2m_release(vde->m2m);
++unreg_video_device:
+ 	video_unregister_device(&vde->vdev);
++	v4l2_m2m_release(vde->m2m);
+ unreg_v4l2:
+ 	v4l2_device_unregister(&vde->v4l2_dev);
+ unreg_media_device:
+@@ -1003,14 +1003,18 @@ int tegra_vde_v4l2_init(struct tegra_vde *vde)
+ 
+ void tegra_vde_v4l2_deinit(struct tegra_vde *vde)
+ {
++	media_device_unregister(&vde->mdev);
+ 	v4l2_m2m_unregister_media_controller(vde->m2m);
++	video_unregister_device(&vde->vdev);
++
 +	/*
-+	 * The video device is already registered, so serialize the format
-+	 * setup below against open() and the ioctls.
++	 * Stop new jobs from being started and wait for the running one,
++	 * whose completion work uses vde->m2m, before releasing it.
 +	 */
-+	mutex_lock(&dcmi->lock);
-+
-+	dcmi->source = source;
-+
- 	dcmi->vdev->ctrl_handler = dcmi->source->ctrl_handler;
++	v4l2_m2m_suspend(vde->m2m);
++	destroy_workqueue(vde->wq);
+ 	v4l2_m2m_release(vde->m2m);
  
- 	ret = dcmi_formats_init(dcmi);
- 	if (ret) {
- 		dev_err(dcmi->dev, "No supported mediabus format found\n");
--		return ret;
-+		goto unlock;
- 	}
- 
- 	ret = dcmi_framesizes_init(dcmi);
- 	if (ret) {
- 		dev_err(dcmi->dev, "Could not initialize framesizes\n");
--		return ret;
-+		goto unlock;
- 	}
- 
- 	ret = dcmi_get_sensor_bounds(dcmi, &dcmi->sd_bounds);
- 	if (ret) {
- 		dev_err(dcmi->dev, "Could not get sensor bounds\n");
--		return ret;
-+		goto unlock;
- 	}
- 
- 	ret = dcmi_set_default_fmt(dcmi);
- 	if (ret) {
- 		dev_err(dcmi->dev, "Could not set default format\n");
--		return ret;
-+		goto unlock;
- 	}
- 
- 	ret = devm_request_threaded_irq(dcmi->dev, dcmi->irq, dcmi_irq_callback,
- 					dcmi_irq_thread, IRQF_ONESHOT,
- 					dev_name(dcmi->dev), dcmi);
--	if (ret) {
-+	if (ret)
- 		dev_err(dcmi->dev, "Unable to request irq %d\n", dcmi->irq);
--		return ret;
--	}
- 
--	return 0;
-+unlock:
-+	mutex_unlock(&dcmi->lock);
-+	return ret;
+-	video_unregister_device(&vde->vdev);
+ 	v4l2_device_unregister(&vde->v4l2_dev);
+-
+-	media_device_unregister(&vde->mdev);
+ 	media_device_cleanup(&vde->mdev);
+-
+-	destroy_workqueue(vde->wq);
  }
- 
- static void dcmi_graph_notify_unbind(struct v4l2_async_notifier *notifier,
 -- 
 2.34.1
 
