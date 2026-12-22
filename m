@@ -1,91 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946065;
-	b=Hu21MZ3bUFxJNZoQ47UsWNAe8t59UHsdDde3EXXfTwCZ7QnrWZbc3h0s/zmiXh3zIJLf
-	 RdWKxfZigxPtRXcw5VrQLJMV5lhGLYiVH0/r7hOx7MRek3EmdavPQ8xbsAuW3zGl1XD0U
-	 +dNi+nOjUfUaTPTudqVOC7b5Wq2q4o4R6//zDGNYZUD6n9FwBBeF5/3xDWPUiP8StlWDg
-	 0pzl5Yk51suuLONN/WN3YoX+lXr5h5fvAsaNTcOClFtb8G2K0MLcuwgHN9qk9QPaLJpXm
-	 m3oAzMVPhYGdRpVKhkRAyr/npSZjsPTzUd8r4q3ERhKKCbVOIy8/FrtK17jFwvJCRig==
+	t=1797946161;
+	b=CpunRuqyQhzG5cjZEB4/Ye0bgehKozGJQUfxhGFl0TTmTnKoYmA59kq9KnSrLEpts4Bt
+	 jAOpx9s4tHzRBEl4UzKyWxV+ZjyxG8mNvAm1/Eag6cgwx5NQmfNP0cfe676TA377drv5s
+	 jHvlg/p8r37sVQ8zG5HFjd+PNRnBA2L11VAQ0aVVah3RPvD4bVBA/C9DNInyqclBgxgde
+	 SDO00hWZQTnxjKk6XPRCWRydUvAAmp3WaIFN/eriOympH2VuhxZUSfTHIsJigMb//cJ2X
+	 LlJpbhvpX0cnXku0SneHfHOkT2CZ2jTaC7TRUYA0XqH1W9r++0vkD9J01cGaHkHxiAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946065;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
-	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-META:
-	 X-MBO-RS-ID;
-	bh=p32w5NNwuC5mLzuPp/QoKyr4v52mRPmwMLVqBwlrpoE=;
-	b=nak7fTO+m+Wn5vYmxDO5SNbGAxnYqjn76fuCt+gHp+sjK2rgeRl0AcsEnHf1d7PpXOBO
-	 cw937CJ5TGVPRBW/1Egdf0nzGJEZZNK9aCQOYC72yFh+QqQQU4lQgjuz3u9+fleejDJeN
-	 jhVBFIjZ/CHMpa5BmJ1TDy9UibN9EuYXiraCNmYPRB/MQpOrZ5zNGxsxlKnx9Xwuz9uhC
-	 dmN8cvuyIuB38lcuQk3OQtd5cQEMbfYTMzY4rvv6OKKPtIJm4CCRZAuJY+HnxhkjQRvOl
-	 NEBTWZIHFA3a75KF8Kh1wVKq4U+LJr8mOGjAUEbf8YbYNTvzx5gHuAC4lvCGy6clnCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946161;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=M4KRmCp4ZpnpKyMxbsrqLBKygCVLahkNFsUGI0Y+x8I=;
+	b=Qa0CtbC4GTnhjvHTC0PuikXIRzK0LOA/RYSY0RpwVh2fALItgFYDyL4WUXZGjsvAJuGd
+	 7ef9HdoCguvyuMGiNBITxEH0aUWb0kruKb44RQbVVwekcMyBNsPrUrA7yGy1wEQR8WkOZ
+	 kUBh93bmUB2wLNWikSicqbiY+SbrwipSloEdFx6Xu786kjAVZa5mU24Ks7h4VbZVgzygQ
+	 Xm7hzLVYk1Xy67GqLvoENOZQzpf/7rxUuhnlyJZ+1j+b+mBzYmc0Ku3vSoe4O1aJbAX/n
+	 BiQUwG3ZQD1DTqY7S4Tcukog4Qv46r5ccJNOfSY1+6z+8AmZPdsxev1v/yREECBvqUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=LpbuxcfU;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FGYvhRwa;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE85B606A334;
-	Tue, 22 Dec 2026 13:27:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE85B606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82357606A31A;
+	Tue, 22 Dec 2026 13:29:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82357606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=LpbuxcfU
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jtwsg0sdbz8vZ9;
-	Tue, 22 Dec 2026 14:27:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797946055; h=from:from:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=p32w5NNwuC5mLzuPp/QoKyr4v52mRPmwMLVqBwlrpoE=;
-	b=LpbuxcfUJCT0I2doz9a455KFnKQfcy+e1V4M7Ik6ZyEtINRoplXBaCBhGpP2Eu917GdQ04
-	4/Aq7s28fjUggRNOzOr+RlQaKR+/bayxl6aKsDAEvi96zyFPvnuiLhKdJvY2xWt7gFIgno
-	0shalMuvZpcw6Jj/F+OOVO8VXx2r2YnGGperfu8JDJygfhTl3WFUFUBDt6vE4ggJMXqhsW
-	G8VDvAHiCB/NdZY95jNYMDGCBiSb8xUx4UGd7KERhi+/uSBfhpmsCXdlUQPwpnXBoGeH5q
-	xyJz2cORTj35uXImedI0b0K0gMp0eoyJD/UWmpISEf//2dWSuMAROZNXkc/DeA==
-Message-ID: <cbf6513c24dbd7b671a5b4752c4ccaefc550f537.camel@mailbox.org>
-Subject: Re: [PATCH v4 4/9] rust: DmaFence: Don't drop on signal
-From: Philipp Stanner <phasta@mailbox.org>
-Reply-To: phasta@kernel.org
-To: Gary Guo <gary@garyguo.net>, Philipp Stanner <phasta@kernel.org>, Miguel
- Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
- =?ISO-8859-1?Q?Bj=F6rn?= Roy Baron	 <bjorn3_gh@protonmail.com>, Benno
- Lossin <lossin@kernel.org>, Andreas Hindborg	 <a.hindborg@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross	 <tmgross@umich.edu>,
- Danilo Krummrich <dakr@kernel.org>, Daniel Almeida	
- <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, Onur =?ISO-8859-1?Q?=D6zkan?=
- <work@onurozkan.dev>, Sumit Semwal	 <sumit.semwal@linaro.org>, Christian
- =?ISO-8859-1?Q?K=F6nig?=	 <christian.koenig@amd.com>, Matthew Brost
- <matthew.brost@intel.com>, David Airlie <airlied@gmail.com>, Simona Vetter
- <simona@ffwll.ch>, "Paul E. McKenney"	 <paulmck@kernel.org>, Frederic
- Weisbecker <frederic@kernel.org>, Neeraj Upadhyay
- <neeraj.upadhyay@kernel.org>, Joel Fernandes <joelagnelf@nvidia.com>, Josh
- Triplett	 <josh@joshtriplett.org>, Uladzislau Rezki <urezki@gmail.com>,
- Steven Rostedt	 <rostedt@goodmis.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>,  Lai Jiangshan <jiangshanlai@gmail.com>,
- Zqiang <qiang.zhang@linux.dev>, Lyude Paul <lyude@redhat.com>, "Joel
- Fernandes (NVIDIA)" <joel@joelfernandes.org>, Boris Brezillon
- <boris.brezillon@collabora.com>
-Cc: rust-for-linux@vger.kernel.org, linux-media@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, rcu@vger.kernel.org
-Date: Tue, 22 Dec 2026 14:27:30 +0100
-In-Reply-To: <DNRA3NO1PGKO.1GYFI3ICRM7C5@garyguo.net>
-References: <20261222101534.620641-2-phasta@kernel.org>
-	 <20261222101534.620641-6-phasta@kernel.org>
-	 <DNRA3NO1PGKO.1GYFI3ICRM7C5@garyguo.net>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FGYvhRwa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797946160; x=1829482160;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=M4KRmCp4ZpnpKyMxbsrqLBKygCVLahkNFsUGI0Y+x8I=;
+  b=FGYvhRwa/fLH2jdZYBcKktBlnp2yja5uF85/w/OIWUtVW3aL9zzIlcYK
+   s+TTykSFKJlcli1+XwtZuIf1DQjnPKqeNUStyp8LLrZMMoRYBiael+M/I
+   gsUxSlpg7rgkZQNMu+/UVt8Ze/2SSPyzvqSoVyrjq3msQhzdkL8S4odDI
+   B7L287ffI8gXfSGwVs8dBETVb1doU1adA385DnxwMZ124PetOiHFod28q
+   7qYUYJivLlKMkMoooeQUXUXAjRBDCKPIDsysNN7WHTkgeBUYHddmIrzWg
+   cXwR95RBe52s/TknsRdICf38IZPEPfmOPyQxXFMKpYZXXzVE8+LLm5iPA
+   A==;
+X-CSE-ConnectionGUID: vqkdGCZHRy+Q3IIHpfWPNw==
+X-CSE-MsgGUID: WVl6KjcQRvGZqMNKPzoEnQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7055898"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="7055898"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 05:29:20 -0800
+X-CSE-ConnectionGUID: gjQmQtp6TOuZ3L6mgUXvlw==
+X-CSE-MsgGUID: WXAcPe22SkCH99snOhbAJg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="19130137"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.252])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 05:29:17 -0800
+Date: Tue, 22 Dec 2026 15:29:15 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Guanxin Li <202635561@mail.sdu.edu.cn>
+Cc: error27@gmail.com, dawei.feng@seu.edu.cn, hansg@kernel.org,
+	mchehab@kernel.org, sakari.ailus@linux.intel.com, andy@kernel.org,
+	gregkh@linuxfoundation.org, linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-staging@lists.linux.dev
+Subject: Re: [PATCH v3 1/2] media: atomisp: Fix scaler descriptor leaks on
+ setup failure
+Message-ID: <ayp7K7ZZlmW98rFy@ashevche-desk.local>
+References: <20261222014728.2002253-1-202635561@mail.sdu.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -95,31 +81,56 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MBO-RS-META: 8gnsopt6azigooe4f33m38aurbhidrrd
-X-MBO-RS-ID: 1c18d17453301520185
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222014728.2002253-1-202635561@mail.sdu.edu.cn>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Tue, 2026-12-22 at 13:00 +0000, Gary Guo wrote:
-> On Tue Dec 22, 2026 at 10:15 AM GMT, Philipp Stanner wrote:
-> > =C2=A0=C2=A0=C2=A0=C2=A0 /// Signal the fence. This will invoke all reg=
-istered callbacks.
-> > -=C2=A0=C2=A0=C2=A0 pub fn signal(self, res: Result) {
-> > +=C2=A0=C2=A0=C2=A0 pub fn signal(&self, res: Result) {
->=20
-> I think Sashiko's comment is somewhat valid here.
->=20
-> If we only care about not dropping, then this could be `&mut self`? All e=
-xisting
-> code, by owning the value, would be able to use get a `&mut self` (maybe =
-need
-> adding `mut` keyword to bindings if necessary).
->=20
-> Even if fence internally make use of the lokc, `&mut` still capture the c=
-orrect
-> semantic meaning.
+On Tue, Dec 22, 2026 at 09:47:27AM +0800, Guanxin Li wrote:
+> If allocation of a single-output scaler descriptor fails, the arrays
+> allocated so far are leaked. The video and primary capture loaders
+> can also return after a scaler allocation or binary lookup fails
+> without destroying their local descriptor.
+> 
+> Unwind the constructor allocations in reverse order. Destroy the
+> descriptor on failure in both loaders and free the video output-stage
+> array first if the binary lookup failed. Clear the capture scaler
+> count if its binary array could not be allocated, so that the unload
+> path does not index a NULL array.
 
-What would be the advantage?
+...
 
-My understanding is that you require `mut` if the underlying data is
-not synchronized, which is the case here.
+> -ERR:
+> +	goto out_trace;
 
-P.
+Instead, make the below...
+
+> +err_free_vf_info:
+> +	kfree(descr->vf_info);
+> +	descr->vf_info = NULL;
+> +err_free_out_info:
+> +	kfree(descr->out_info);
+> +	descr->out_info = NULL;
+> +err_free_internal_out_info:
+> +	kfree(descr->internal_out_info);
+> +	descr->internal_out_info = NULL;
+> +err_free_in_info:
+> +	kfree(descr->in_info);
+> +	descr->in_info = NULL;
+
+...go after return and put goto there, so all goto:s are used only in error
+paths.
+
+> +out_trace:
+>  	ia_css_debug_dtrace(IA_CSS_DEBUG_TRACE_PRIVATE,
+>  			    "ia_css_pipe_create_cas_scaler_desc() leave, err=%d\n",
+>  			    err);
+
+Other than that, this looks good to me, thanks for fixing this issue.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
