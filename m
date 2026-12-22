@@ -1,77 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.233.101.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946161;
-	b=CpunRuqyQhzG5cjZEB4/Ye0bgehKozGJQUfxhGFl0TTmTnKoYmA59kq9KnSrLEpts4Bt
-	 jAOpx9s4tHzRBEl4UzKyWxV+ZjyxG8mNvAm1/Eag6cgwx5NQmfNP0cfe676TA377drv5s
-	 jHvlg/p8r37sVQ8zG5HFjd+PNRnBA2L11VAQ0aVVah3RPvD4bVBA/C9DNInyqclBgxgde
-	 SDO00hWZQTnxjKk6XPRCWRydUvAAmp3WaIFN/eriOympH2VuhxZUSfTHIsJigMb//cJ2X
-	 LlJpbhvpX0cnXku0SneHfHOkT2CZ2jTaC7TRUYA0XqH1W9r++0vkD9J01cGaHkHxiAQ==
+	t=1797946309;
+	b=OonSDeEuket16pqWprnIL50mplfLb1euWk0J90MQLBs7epapATdWJ6Rsdsh1RiWWRYm4
+	 kcpTaopE4Ls4QO8nd/CJETDQuIq0cJgVpdyRpw88btjxfR2lnlGX2TJ2EK7O/4o4YSzJ6
+	 IT5OJsF4RIt2c+CAoYr3BWaxyEc1TbJKUmkBf6svr0uTQt3Thd1cboS8Pzqt+eiJkvliu
+	 mST8RBX95uBvTFygxg6rKCr3cukFa1gElAZ72QB5cXenYNqcxyQA2zGMbrNaI1r0/Sz4m
+	 kMf3ntLmAaoiN7h5iWlk8GabxUM+JqUtzNVt5WLY/ZbiJQXiaU/7lHMZYzK5O+zlr3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946161;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=M4KRmCp4ZpnpKyMxbsrqLBKygCVLahkNFsUGI0Y+x8I=;
-	b=Qa0CtbC4GTnhjvHTC0PuikXIRzK0LOA/RYSY0RpwVh2fALItgFYDyL4WUXZGjsvAJuGd
-	 7ef9HdoCguvyuMGiNBITxEH0aUWb0kruKb44RQbVVwekcMyBNsPrUrA7yGy1wEQR8WkOZ
-	 kUBh93bmUB2wLNWikSicqbiY+SbrwipSloEdFx6Xu786kjAVZa5mU24Ks7h4VbZVgzygQ
-	 Xm7hzLVYk1Xy67GqLvoENOZQzpf/7rxUuhnlyJZ+1j+b+mBzYmc0Ku3vSoe4O1aJbAX/n
-	 BiQUwG3ZQD1DTqY7S4Tcukog4Qv46r5ccJNOfSY1+6z+8AmZPdsxev1v/yREECBvqUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946309;
+	h=DMARC-Filter:Received:Received:X-Spam-Checker-Version:X-Spam-Level:
+	 X-Spam-Status:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=JsQlDdJjuhgVZKFXwnO28nR6+Jx9y0+XAOZXGWgHS0A=;
+	b=5qenIr0XT5Lz9pdJkL9sQ+6sc0XfiNLcPq+khUQg0KtlRiFP1C5d873h4f0vM0bZddMU
+	 D5uktmFc7vGqjZ9UPXLpSp4cIS4ObGLzfLZrnKS9yb/+/dLBMfVLUjjg3Y1Z+V+woysgC
+	 LDAx7R1sTCxns1QUNzpcOD5+KuYfzIi2sJxikNkE4Jbx4eDQAIaOuJ+UJbjsh4sODMknv
+	 LwwfTWHqtXNPfrOByl/mUpwO4RNgQN7P3iEW5Ao2jKRRh26z2SDrAFPQT9AKQ8lqrQOs5
+	 s+R/rqFmBTCB6r2pgqehMs3r0zx9fS1nUJlIn+Dj8pyeHTYNKLIj8bz2oUaeiMe/lBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FGYvhRwa;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=sys-base.io;
+	spf=pass smtp.mailfrom=sys-base.io;
+	arc=none smtp.remote-ip=185.233.101.22
+Received: from leonov.paulk.fr (leonov.paulk.fr [185.233.101.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82357606A31A;
-	Tue, 22 Dec 2026 13:29:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82357606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FGYvhRwa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797946160; x=1829482160;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=M4KRmCp4ZpnpKyMxbsrqLBKygCVLahkNFsUGI0Y+x8I=;
-  b=FGYvhRwa/fLH2jdZYBcKktBlnp2yja5uF85/w/OIWUtVW3aL9zzIlcYK
-   s+TTykSFKJlcli1+XwtZuIf1DQjnPKqeNUStyp8LLrZMMoRYBiael+M/I
-   gsUxSlpg7rgkZQNMu+/UVt8Ze/2SSPyzvqSoVyrjq3msQhzdkL8S4odDI
-   B7L287ffI8gXfSGwVs8dBETVb1doU1adA385DnxwMZ124PetOiHFod28q
-   7qYUYJivLlKMkMoooeQUXUXAjRBDCKPIDsysNN7WHTkgeBUYHddmIrzWg
-   cXwR95RBe52s/TknsRdICf38IZPEPfmOPyQxXFMKpYZXXzVE8+LLm5iPA
-   A==;
-X-CSE-ConnectionGUID: vqkdGCZHRy+Q3IIHpfWPNw==
-X-CSE-MsgGUID: WVl6KjcQRvGZqMNKPzoEnQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7055898"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="7055898"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 05:29:20 -0800
-X-CSE-ConnectionGUID: gjQmQtp6TOuZ3L6mgUXvlw==
-X-CSE-MsgGUID: WXAcPe22SkCH99snOhbAJg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="19130137"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.252])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 05:29:17 -0800
-Date: Tue, 22 Dec 2026 15:29:15 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Guanxin Li <202635561@mail.sdu.edu.cn>
-Cc: error27@gmail.com, dawei.feng@seu.edu.cn, hansg@kernel.org,
-	mchehab@kernel.org, sakari.ailus@linux.intel.com, andy@kernel.org,
-	gregkh@linuxfoundation.org, linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-staging@lists.linux.dev
-Subject: Re: [PATCH v3 1/2] media: atomisp: Fix scaler descriptor leaks on
- setup failure
-Message-ID: <ayp7K7ZZlmW98rFy@ashevche-desk.local>
-References: <20261222014728.2002253-1-202635561@mail.sdu.edu.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A38C606A333
+	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 13:31:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A38C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sys-base.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sys-base.io
+Received: from laika.paulk.fr (12.234.24.109.rev.sfr.net [109.24.234.12])
+	by leonov.paulk.fr (Postfix) with ESMTPS id 645B33700F76
+	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 13:31:38 +0000 (UTC)
+Received: by laika.paulk.fr (Postfix, from userid 65534)
+	id 3F48CB91E8F; Tue, 22 Dec 2026 13:31:36 +0000 (UTC)
+X-Spam-Level: 
+Received: from collins (unknown [192.168.1.1])
+	by laika.paulk.fr (Postfix) with ESMTPSA id EF1F2B91E87;
+	Tue, 22 Dec 2026 13:31:34 +0000 (UTC)
+Date: Tue, 22 Dec 2026 14:31:32 +0100
+From: Paul Kocialkowski <paulk@sys-base.io>
+To: Lorenz Barta <lorenz.b.barta@gmail.com>
+Cc: error27@gmail.com, gregkh@linuxfoundation.org, jernej.skrabec@gmail.com,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-staging@lists.linux.dev, linux-sunxi@lists.linux.dev,
+	mchehab@kernel.org, mripard@kernel.org, samuel@sholland.org,
+	wens@kernel.org
+Subject: Re: [PATCH] staging: media: sunxi: cedrus: align arguments with open
+ parenthesis
+Message-ID: <ayp7tLLkgjOO_1Ai@collins>
+References: <ayp0xSla3hptcnmS@stanley.mountain>
+ <20261222132249.54344-1-lorenz.b.barta@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -81,56 +61,68 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="Mknn19NWDrFVbLWd"
 Content-Disposition: inline
-In-Reply-To: <20261222014728.2002253-1-202635561@mail.sdu.edu.cn>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <20261222132249.54344-1-lorenz.b.barta@gmail.com>
 
-On Tue, Dec 22, 2026 at 09:47:27AM +0800, Guanxin Li wrote:
-> If allocation of a single-output scaler descriptor fails, the arrays
-> allocated so far are leaked. The video and primary capture loaders
-> can also return after a scaler allocation or binary lookup fails
-> without destroying their local descriptor.
-> 
-> Unwind the constructor allocations in reverse order. Destroy the
-> descriptor on failure in both loaders and free the video output-stage
-> array first if the binary lookup failed. Clear the capture scaler
-> count if its binary array could not be allocated, so that the unload
-> path does not index a NULL array.
+--Mknn19NWDrFVbLWd
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-...
+Hi,
 
-> -ERR:
-> +	goto out_trace;
+Le Tue 22 Dec 26, 14:22, Lorenz Barta a =C3=A9crit :
+> On Tue, Dec 22, 2026 at 04:01:57PM +0300, Dan Carpenter wrote:
+> > On Tue, Dec 22, 2026 at 01:39:43PM +0100, Lorenz Barta wrote:
+> > > Align multi-line function call arguments with the opening parenthesis=
+ in
+> > > cedrus_device_run() to match the Linux kernel coding style. Some lines
+> > > exceed 100 columns due to long V4L2 control macro names.
+> >
+> > So, you're just exchanging one checkpatch warning for another...  The
+> > original was better.
+>=20
+> Hi Dan,
+>=20
+> Thanks for the review and the explanation. That makes sense =E2=80=94 I w=
+ill
+> drop this patch and avoid trading checkpatch warnings in the future.
 
-Instead, make the below...
+Yes honestly this was done on purpose. The single-tab align is a lot
+more readable than parenthesis align.
 
-> +err_free_vf_info:
-> +	kfree(descr->vf_info);
-> +	descr->vf_info = NULL;
-> +err_free_out_info:
-> +	kfree(descr->out_info);
-> +	descr->out_info = NULL;
-> +err_free_internal_out_info:
-> +	kfree(descr->internal_out_info);
-> +	descr->internal_out_info = NULL;
-> +err_free_in_info:
-> +	kfree(descr->in_info);
-> +	descr->in_info = NULL;
+All the best,
 
-...go after return and put goto there, so all goto:s are used only in error
-paths.
+Paul
 
-> +out_trace:
->  	ia_css_debug_dtrace(IA_CSS_DEBUG_TRACE_PRIVATE,
->  			    "ia_css_pipe_create_cas_scaler_desc() leave, err=%d\n",
->  			    err);
+--=20
+Paul Kocialkowski,
 
-Other than that, this looks good to me, thanks for fixing this issue.
+Independent contractor - sys-base - https://www.sys-base.io/
+Free software developer - https://www.paulk.fr/
 
--- 
-With Best Regards,
-Andy Shevchenko
+Expert in multimedia, graphics and embedded hardware support with Linux.
 
+--Mknn19NWDrFVbLWd
+Content-Type: application/pgp-signature; name=signature.asc
 
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEAbcMXZQMtj1fphLChP3B6o/ulQwFAmsqe7QACgkQhP3B6o/u
+lQzzTg/+N5BHRHfnwHfXlJMBekLaeM51zDxRqNuT+0aj0YkxPN2lkBhGgjQarWnj
+TNClAdR6QPycBpr+5QuYWoy6OYXmZnngVxg5ToUoW5CzEpxnN7Pxx3vDgyxbwSt2
+QEeXFkTz6H9CtIgREdZXtEwgxagdeD2TbRvdV78bZqeZZqyCNCfuOXlfGRbERWco
+qabppNR+1relKLu0YdwYERDTXvJEp7FsvWvD/kc2MX+p1mvZt6qUX+Sk4jxdV2R0
+dhB0sS43jqhQpCJVtkbT3968ZYJ2Pl1Vi7ekToaJ/iv/nG+O7DElPoYAV8VP4QW/
+xMrdK2TFo2C+ljBMX95PUJQSpTp0oBWdPYWdtvncyiUqPPlfbvW8mmXkE07/S2dE
+5Zq10EThDPbPTiV2H1fZduB8g7sRurVKs9qykJG0OKKuUmBC1Pb5xelEed1c9DZ0
+ifS4EyGvLuEY3vMWyo/rDuKFgQusZdpRsdfGXB9SuCUkHjaIiiUH0rfX6ODnIH0a
+uGNmd+sINLobnaN5W18163UctrA6wh4zRNyJpNXkp03Wi/4WqPx1wpoU61zGINuQ
+IYSgI7ICI27RsSeeLwd81H3Zzo5quBDCuo6acS4Nb1C6dkAM5tOCkmu6YKG7C/qI
+Vg7c9C5cKCRzHeuIYzPTdZ4cNNll7F9YgvPWoJ2RRjN/cfWdHfY=
+=sm+a
+-----END PGP SIGNATURE-----
+
+--Mknn19NWDrFVbLWd--
