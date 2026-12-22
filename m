@@ -1,104 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797945775;
-	b=lrhx5RLmkMdAwvmX+QzUWtOL5IdB8WN46Duy2vximLZyHD0FNcXi5EUsrDERWzGvhfgH
-	 Dppp+PLEhN+TQj+htfO1iEysVfPypsiQbhSnVJYFOV/2c/mxlNV3e8+h3dBNihIEu29kB
-	 SgQwVkBrpkTBcoXnckTHuItoTlF6avmG5UT41oo7cpE9E/Lv03MkEH+L9+b79L/AZQFT0
-	 gULayLE322AX0zXfM2Sdr2J/lllnqJj9ta07tNvsWXiYcnznz7fKuF6GxBviWLTwDhgUF
-	 66MP9Gbzyaw8iGMo3YKw8URpaz24TaWBpwyBuLY/zAzWNvysDT3dU/saY0iuftQAm1Q==
+	t=1797946065;
+	b=Hu21MZ3bUFxJNZoQ47UsWNAe8t59UHsdDde3EXXfTwCZ7QnrWZbc3h0s/zmiXh3zIJLf
+	 RdWKxfZigxPtRXcw5VrQLJMV5lhGLYiVH0/r7hOx7MRek3EmdavPQ8xbsAuW3zGl1XD0U
+	 +dNi+nOjUfUaTPTudqVOC7b5Wq2q4o4R6//zDGNYZUD6n9FwBBeF5/3xDWPUiP8StlWDg
+	 0pzl5Yk51suuLONN/WN3YoX+lXr5h5fvAsaNTcOClFtb8G2K0MLcuwgHN9qk9QPaLJpXm
+	 m3oAzMVPhYGdRpVKhkRAyr/npSZjsPTzUd8r4q3ERhKKCbVOIy8/FrtK17jFwvJCRig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797945775;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=L0P7ORqZNBHQqZ0HChTo5hTL0guWcumPuKNzUlGTKYM=;
-	b=Nk7vxqw48DpQk/Pg29R6vFgfGThG7qutLmjJmRgvOZV6X9RZ9CHyQzpg3gqqdeayJuv5
-	 FHoFmvhToP3V7cqCzytElnHB7YhbEJHuBqQ6hGw5ERD0NoKg5VwE7tqxoe0YbaibYoipf
-	 5ElpkH6SnXI/4TQ4bTiqTyDQMbF8e9LjYeVvHCNPrnd944CHnlstQmnpkAVtiKAjdEuv6
-	 9gQeYi2/b0vWMcT4f5o75AJAsDu+nR1xyFNc3afVOwvN5a5XzUxO8HlSDnVuid/3qh+8m
-	 TTcK7uBJ8I7vmbNlkWz7opi3eV93HPiHpRAHl0a5FiDslxPFJi5dHrJjkT6q4/EOiYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946065;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
+	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-META:
+	 X-MBO-RS-ID;
+	bh=p32w5NNwuC5mLzuPp/QoKyr4v52mRPmwMLVqBwlrpoE=;
+	b=nak7fTO+m+Wn5vYmxDO5SNbGAxnYqjn76fuCt+gHp+sjK2rgeRl0AcsEnHf1d7PpXOBO
+	 cw937CJ5TGVPRBW/1Egdf0nzGJEZZNK9aCQOYC72yFh+QqQQU4lQgjuz3u9+fleejDJeN
+	 jhVBFIjZ/CHMpa5BmJ1TDy9UibN9EuYXiraCNmYPRB/MQpOrZ5zNGxsxlKnx9Xwuz9uhC
+	 dmN8cvuyIuB38lcuQk3OQtd5cQEMbfYTMzY4rvv6OKKPtIJm4CCRZAuJY+HnxhkjQRvOl
+	 NEBTWZIHFA3a75KF8Kh1wVKq4U+LJr8mOGjAUEbf8YbYNTvzx5gHuAC4lvCGy6clnCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T+w6HrH0;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=LpbuxcfU;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0048606A31A
-	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 13:22:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0048606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE85B606A334;
+	Tue, 22 Dec 2026 13:27:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE85B606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T+w6HrH0
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so6519135e9.2
-        for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 05:22:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797945773; x=1798550573; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=L0P7ORqZNBHQqZ0HChTo5hTL0guWcumPuKNzUlGTKYM=;
-        b=T+w6HrH0zfA82lA+15V/LOW7N7mkQI3lTT8ZfO1yppZy/+qgCPZJOWQodgRQ2vz/m3
-         SlRmE3Gj6Lv5FvafQe3WvqXRizhQwApBq5uPnPcKlJ00YY39t5pM65/SMlsz7EVRQ05y
-         dyzwPA8lRfY+TKxZMnfHyWkRABMjy3Z7lFVyGtYVSm78R+9u8ZOH5GO9ELRrIQKn4ySb
-         xK/bs87e7Dqt3zHVKO8UwLNFwHdeEWmDxkidK3VCfIg2Zq7SHEmbbO2UwvweSY1SSX4W
-         YKn+r5GddFUlhoLLC15nG2jyVvnCfCERh+UlJ9NCmCaazd2w11MaabCyfrEmtR8li5+v
-         l+hg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797945773; x=1798550573;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L0P7ORqZNBHQqZ0HChTo5hTL0guWcumPuKNzUlGTKYM=;
-        b=bRDrZMMZWZr0AsxSkqDOdJ/1MEi/Sr0QZxjZpuG435J1mm78PnYRlmEP0cwV7L5WpO
-         xJmyRF9YVI9APJHS+cJ2Qj+2yQBEPFLc2dEFl6fchtO+dvKjSO/tfhof7MuviAX9MebZ
-         dleSPP4UoaBhhCCiHU4MTK7alt7ZyDFsAe7mtGMHAfpktCEODPraitbh5B/6GLda5hDL
-         odBndO37d/oFwrft1HcJxFLDyYvY18W379U7mqQ5fY+mg2YkJfexcvsQlVS6Jb6yepuX
-         Oz/9cSsahwvJudIhPL29Im1wyrSVrg9HlkpfzU337QqsJs9zPsM0iGbkwyLfmdzZ23r+
-         nslg==
-X-Forwarded-Encrypted: i=1; AL+hErFzoh6sLlYJ+JuJwNb2o9zK/FyEnF6LahJavitYV46M2cnSQB8tk1cWBE5Kp4U86ldGXUXfwiR5PR69bg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFqGixkdTYmwpIL83j7Dc3KkvhLqyqKyitvqfuPcgiY2oEeOzsA
-	8FcvC0zawPkg7WIxZ0GSqnr20LFiPcqPTrxebHpG43KcnrnNVFJ5hnKy
-X-Gm-Gg: AZFdTZeW6D/T6Oew/J2VIbUTlqg1YAiVzn6Bw7SDvVZz1cm7DG1CJV3OfUDSSgzFDph
-	ERmbl/U3kCOrQW65QYlOCW8rrTAIW8zMv9jDiKfTz1h4CX+aa6PnSU93rKP5YuTNp1zHjoS2ZYg
-	TaTtgWigEezKz2s0VTqc2b4D9XmlWGaC5K7uxpAHtDYUHIBUbZ/sabgiCjQNjXjJ6Ytc87W2Par
-	Chu1LS/8NegW3SQEaLBnGumZKEGrUTYAb5RYW7WxuYoKITy0tCLNnsFm1FHckiXjpgcI/K4la8Y
-	OyPSL/1jYtLMMCpmN5mScfGArkat7jdF07OIexLDxcNhz1iJryimkkQb+lpW9sQ7CXjtUZn0HQy
-	SoZuiIZPvxgWCZfunN/8zqkfKuAik7JFC5mouBazGbOXr21eISZjmOgCyjSvrUnwiQRuGOFZLfV
-	WkwOYCMUEEapV+00GkDrCstDDXho4e/W8GFi0DJZD8mzk0F4qMVLVo75I8XqeVxIPl/xTtyuvTC
-	fdK8n8AColczbYUAFimojZ+DlUtLdMRylxe+ALfnh8wJdiwCISrHFcufzFCy+Ux5L32CxsjuME+
-	s4WaIUccbINMbHLgsviMaXik3+bq2mYT+FAW303pz75izPVVQjy5PHqaZObpzGj94sfWr6MxAjF
-	AUgG5OT3qMmhLCU+gEALlIs6bfC75WtATYQ==
-X-Received: by 2002:a05:600c:4f4e:b0:4bb:68b9:f610 with SMTP id 5b1f17b1804b1-4bdcf8bd431mr33852955e9.9.1797945773013;
-        Tue, 22 Dec 2026 05:22:53 -0800 (PST)
-Received: from lorenzcoder.home (217-149-165-214.nat.highway.telekom.at. [217.149.165.214])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4fe89esm270141115e9.15.2026.12.22.05.22.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 05:22:52 -0800 (PST)
-From: Lorenz Barta <lorenz.b.barta@gmail.com>
-To: error27@gmail.com
-Cc: gregkh@linuxfoundation.org,
-	jernej.skrabec@gmail.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	linux-sunxi@lists.linux.dev,
-	mchehab@kernel.org,
-	mripard@kernel.org,
-	paulk@sys-base.io,
-	samuel@sholland.org,
-	wens@kernel.org
-Subject: Re: [PATCH] staging: media: sunxi: cedrus: align arguments with open parenthesis
-Date: Tue, 22 Dec 2026 14:22:43 +0100
-Message-ID: <20261222132249.54344-1-lorenz.b.barta@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <ayp0xSla3hptcnmS@stanley.mountain>
-References: <ayp0xSla3hptcnmS@stanley.mountain>
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=LpbuxcfU
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jtwsg0sdbz8vZ9;
+	Tue, 22 Dec 2026 14:27:35 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797946055; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=p32w5NNwuC5mLzuPp/QoKyr4v52mRPmwMLVqBwlrpoE=;
+	b=LpbuxcfUJCT0I2doz9a455KFnKQfcy+e1V4M7Ik6ZyEtINRoplXBaCBhGpP2Eu917GdQ04
+	4/Aq7s28fjUggRNOzOr+RlQaKR+/bayxl6aKsDAEvi96zyFPvnuiLhKdJvY2xWt7gFIgno
+	0shalMuvZpcw6Jj/F+OOVO8VXx2r2YnGGperfu8JDJygfhTl3WFUFUBDt6vE4ggJMXqhsW
+	G8VDvAHiCB/NdZY95jNYMDGCBiSb8xUx4UGd7KERhi+/uSBfhpmsCXdlUQPwpnXBoGeH5q
+	xyJz2cORTj35uXImedI0b0K0gMp0eoyJD/UWmpISEf//2dWSuMAROZNXkc/DeA==
+Message-ID: <cbf6513c24dbd7b671a5b4752c4ccaefc550f537.camel@mailbox.org>
+Subject: Re: [PATCH v4 4/9] rust: DmaFence: Don't drop on signal
+From: Philipp Stanner <phasta@mailbox.org>
+Reply-To: phasta@kernel.org
+To: Gary Guo <gary@garyguo.net>, Philipp Stanner <phasta@kernel.org>, Miguel
+ Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+ =?ISO-8859-1?Q?Bj=F6rn?= Roy Baron	 <bjorn3_gh@protonmail.com>, Benno
+ Lossin <lossin@kernel.org>, Andreas Hindborg	 <a.hindborg@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross	 <tmgross@umich.edu>,
+ Danilo Krummrich <dakr@kernel.org>, Daniel Almeida	
+ <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, Onur =?ISO-8859-1?Q?=D6zkan?=
+ <work@onurozkan.dev>, Sumit Semwal	 <sumit.semwal@linaro.org>, Christian
+ =?ISO-8859-1?Q?K=F6nig?=	 <christian.koenig@amd.com>, Matthew Brost
+ <matthew.brost@intel.com>, David Airlie <airlied@gmail.com>, Simona Vetter
+ <simona@ffwll.ch>, "Paul E. McKenney"	 <paulmck@kernel.org>, Frederic
+ Weisbecker <frederic@kernel.org>, Neeraj Upadhyay
+ <neeraj.upadhyay@kernel.org>, Joel Fernandes <joelagnelf@nvidia.com>, Josh
+ Triplett	 <josh@joshtriplett.org>, Uladzislau Rezki <urezki@gmail.com>,
+ Steven Rostedt	 <rostedt@goodmis.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>,  Lai Jiangshan <jiangshanlai@gmail.com>,
+ Zqiang <qiang.zhang@linux.dev>, Lyude Paul <lyude@redhat.com>, "Joel
+ Fernandes (NVIDIA)" <joel@joelfernandes.org>, Boris Brezillon
+ <boris.brezillon@collabora.com>
+Cc: rust-for-linux@vger.kernel.org, linux-media@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, rcu@vger.kernel.org
+Date: Tue, 22 Dec 2026 14:27:30 +0100
+In-Reply-To: <DNRA3NO1PGKO.1GYFI3ICRM7C5@garyguo.net>
+References: <20261222101534.620641-2-phasta@kernel.org>
+	 <20261222101534.620641-6-phasta@kernel.org>
+	 <DNRA3NO1PGKO.1GYFI3ICRM7C5@garyguo.net>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -108,22 +95,31 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MBO-RS-META: 8gnsopt6azigooe4f33m38aurbhidrrd
+X-MBO-RS-ID: 1c18d17453301520185
 
-On Tue, Dec 22, 2026 at 04:01:57PM +0300, Dan Carpenter wrote:
-> On Tue, Dec 22, 2026 at 01:39:43PM +0100, Lorenz Barta wrote:
-> > Align multi-line function call arguments with the opening parenthesis in
-> > cedrus_device_run() to match the Linux kernel coding style. Some lines
-> > exceed 100 columns due to long V4L2 control macro names.
->
-> So, you're just exchanging one checkpatch warning for another...  The
-> original was better.
+On Tue, 2026-12-22 at 13:00 +0000, Gary Guo wrote:
+> On Tue Dec 22, 2026 at 10:15 AM GMT, Philipp Stanner wrote:
+> > =C2=A0=C2=A0=C2=A0=C2=A0 /// Signal the fence. This will invoke all reg=
+istered callbacks.
+> > -=C2=A0=C2=A0=C2=A0 pub fn signal(self, res: Result) {
+> > +=C2=A0=C2=A0=C2=A0 pub fn signal(&self, res: Result) {
+>=20
+> I think Sashiko's comment is somewhat valid here.
+>=20
+> If we only care about not dropping, then this could be `&mut self`? All e=
+xisting
+> code, by owning the value, would be able to use get a `&mut self` (maybe =
+need
+> adding `mut` keyword to bindings if necessary).
+>=20
+> Even if fence internally make use of the lokc, `&mut` still capture the c=
+orrect
+> semantic meaning.
 
-Hi Dan,
+What would be the advantage?
 
-Thanks for the review and the explanation. That makes sense — I will
-drop this patch and avoid trading checkpatch warnings in the future.
+My understanding is that you require `mut` if the underlying data is
+not synchronized, which is the case here.
 
-Best regards,
-Lorenz
+P.
