@@ -1,113 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.138
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797944417;
-	b=E2jz5SoAN1agVBvaxIOOn6MT3kCXmj03pgwN/ubEsuDTYwWUBU1dOvPc/sNNipi/UMNG
-	 2EkAucMqBSPPAgcymYezpbaGsP3TuLHbuahwW1UbRQc+/AClKYL7LfJA0xZJ3O5n+xnwA
-	 4rw3SQcv2AHPyIzQYadg6oehHYbRDVR7QjThnS5lWPDp0Fy1yY0zlRuviXD0kbQZBUsIo
-	 43nr0XtvcLLQMebPtWowC/4xDglxFW6QjX+pQgrrbKPmZ720WpipwJR9WXXfQ0Mi9UGC1
-	 ssLVT/5Sr1iQQQNew1E6aezOPKefGWuMS9wYQ/Twa/Qch6/908qlfIPlOE71oujtjLw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797944417;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=6YEQSXNHVH4w7oK0ewATC+fQCVG7QJn9oWhfk3x8veo=;
-	b=mBuB59p9LAm3OS0u+eOTbIRELbhNtZT9VibolIp2HupO6upVIIw6CVb8BXhEzcQWmpPw
-	 cTRwDQJYOU6lxL/n+Txz5+LML+qZNHek9zFOb/QV/LLvdxHicNfGCWPUwX0yDnhiN9UsQ
-	 32pjvecN1WqOd4UTnYK1w4GzV4mg18PSUheJmL85aXYeECCxCMLMyK4yV6M9tO5v2EJM6
-	 MSDTwoeKY+z0lFs42PxIw2zL/QZDhxSaK4ZwNrIu33/pDh3/2IhBrfAMkNwAtBXRgxmyk
-	 jpAyJlMLp2weTQDQjNc3/B+gYZNxMxaUgOMJ0G3xhZYRXigR+641voRPagRjmkEZ7Ww==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=YFHZThY2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.138
-Received: from LO2P265CU024.outbound.protection.outlook.com (mail-uksouthazon11021138.outbound.protection.outlook.com [52.101.95.138])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797944523;
+	b=HXhHZ5wfH2jj4WzyMCk7P9E9S5ITS47tv/scEFGippkfiWgf/4Oxzpbm793PswgUmArE
+	 rei1wz515mfhh4Bpu9ZvzZOu/NnjcyMSLOSSTKl1tYHiZKlBUedMPPM+dKOP4AFlZ2ZYg
+	 r0b8mn9tfL6ExZ4YDwnzmyRLhbS2e3GYc1PO9oljaotGft8j+isvJugjZXipXlotfEQpJ
+	 n6/GZYf4IQjrIEe2BnmclJji9ygnJFGVmZuoyR67f3UjjOGG3QZU1fB8x6egSgkU2ReY+
+	 ooGzS3drGMqwbVnH7/IUQQ29E2O0xAv0TPZh/Bn69RwXMjLropHfIFcY/DACWZ81CqA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797944523;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=lLsGT7Nz7dkZfZu9r/5ymq9eNX8mDlaZ11ks5RhkIZY=;
+	b=CfJNlFEpqjdSCnXFNXSjgJwHjwcLkNlyhFjM/RiiJNPVThRZfvePuqRNh+VEJGxNQXo4
+	 gd4mad8iNas4HqbAPfZNGt1ICFFEWBvwV1pmDk2JTeBccuwUnLAWq1fexN6Q219hBUPqi
+	 DGK3PwCE+SI3soTF8AXd0FrH8Wv4CfsZUHxCAXN8s1DzEoB161DfVAmeEgzUt9vX2X4J7
+	 qGBUiNtorZ90XTdJ3j8xZMibtVOmdZqLBHLqGpQgDK1JEl7yGMKc35VrsX90xAdnNR0bc
+	 mGbOecbZJYmBWgqis+N/GJUONJB48eQQmKXbi81VigI4qDpqVmF+PWk0zLSVv4ED2xQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YDNBCBmZ;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4AED606A334;
-	Tue, 22 Dec 2026 13:00:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4AED606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B97D9606A334
+	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 13:02:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B97D9606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=YFHZThY2
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cVmgy147sZOxIFiiZ3lZWhGWlKvDrF4kKT2r7Y+bLcoo1jWDQL3XyI6ABBPBlepK07G8u0NjfId3wHM9dw4oRvVGu6elvPUJJoqfYZME0OGWKADkCiWttQ7/j3FhMEYt7dqI0fRYM1vBPme/ehoF7Beqps2MkdIAFp8waMrkwm6jfSB2SFDOtflwNjp0Jq/RbPtEI5oQL49qlE0i1cz+oVL+0nU2jDSC6wMNBP8NI7Jb8z2RU7XnYn3dFn6E/ExkgsnEUbCtPBNEwNI2U7Ad2K6ZA1pMQS6YDMszmxicDPhrhoe6BQMXqgmcoR+KfBFK49GBW/tiC3wOo8QPEogPaQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6YEQSXNHVH4w7oK0ewATC+fQCVG7QJn9oWhfk3x8veo=;
- b=w9wa5JCe60gh3rZhiVG8xzWOk6LycTBO+L5MqSiPpRTXZCwiQ2iXbskFuVUJikjmojDm+iVlg/YNO/v5YinQisx1tOjtbLGeajbB/FLTkAB2B90QYSj47PqnVGXipz436iTSh9cM0UzPe8UvNDJHRCh9Bnan/+zk1N/RZyacZey8T+tAQsL/mmwImFHpS3XFdWeQn6MY9S/smJaH52Sl1Yr7+nLjWLS0GnfCJ4wZFtzZn8m7HQ6F8i7uYq8J3aUFDg3r7gHDED79m04WIIJYgDWKgLtXGzSLUoC5oLxxn241iKJcIBZyg0n/ekBi02kB6q1+FufaDqgxOsj3nabqqQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6YEQSXNHVH4w7oK0ewATC+fQCVG7QJn9oWhfk3x8veo=;
- b=YFHZThY20YyZNbfdFgcnMqazGWGy7az+aulO2JtR+ipWkaPJ7ULzfL69yeKZjiyS5p614Jfms3wvrM1fH6gAvP12fWwlYm5if3p4GKhG5QrQmXHh7cs+DNXiHbVOFTKGDun1ycUmXZyPFE+Rew2YXP18+royg2wiWrV6B9ifaog=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by LOVP265MB8599.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:4a7::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Tue, 22 Dec
- 2026 13:00:11 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0755.012; Tue, 22 Dec 2026
- 13:00:11 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 13:00:10 +0000
-Message-Id: <DNRA3NO1PGKO.1GYFI3ICRM7C5@garyguo.net>
-Cc: <rust-for-linux@vger.kernel.org>, <linux-media@vger.kernel.org>,
- <dri-devel@lists.freedesktop.org>, <rcu@vger.kernel.org>
-Subject: Re: [PATCH v4 4/9] rust: DmaFence: Don't drop on signal
-From: "Gary Guo" <gary@garyguo.net>
-To: "Philipp Stanner" <phasta@kernel.org>, "Miguel Ojeda"
- <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
- <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>,
- "Trevor Gross" <tmgross@umich.edu>, "Danilo Krummrich" <dakr@kernel.org>,
- "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
- <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "Sumit Semwal"
- <sumit.semwal@linaro.org>, =?utf-8?q?Christian_K=C3=B6nig?=
- <christian.koenig@amd.com>, "Matthew Brost" <matthew.brost@intel.com>,
- "David Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>,
- "Paul E. McKenney" <paulmck@kernel.org>, "Frederic Weisbecker"
- <frederic@kernel.org>, "Neeraj Upadhyay" <neeraj.upadhyay@kernel.org>,
- "Joel Fernandes" <joelagnelf@nvidia.com>, "Josh Triplett"
- <josh@joshtriplett.org>, "Uladzislau Rezki" <urezki@gmail.com>, "Steven
- Rostedt" <rostedt@goodmis.org>, "Mathieu Desnoyers"
- <mathieu.desnoyers@efficios.com>, "Lai Jiangshan" <jiangshanlai@gmail.com>,
- "Zqiang" <qiang.zhang@linux.dev>, "Lyude Paul" <lyude@redhat.com>, "Joel
- Fernandes (NVIDIA)" <joel@joelfernandes.org>, "Boris Brezillon"
- <boris.brezillon@collabora.com>
-X-Mailer: aerc 0.22.0
-References: <20261222101534.620641-2-phasta@kernel.org>
- <20261222101534.620641-6-phasta@kernel.org>
-In-Reply-To: <20261222101534.620641-6-phasta@kernel.org>
-X-ClientProxiedBy: LO4P265CA0302.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:391::6) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YDNBCBmZ
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so5344005e9.3
+        for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 05:02:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797944521; x=1798549321; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lLsGT7Nz7dkZfZu9r/5ymq9eNX8mDlaZ11ks5RhkIZY=;
+        b=YDNBCBmZlqFuNhgLSxe1cVigUs61SQ0VmtqpGgVbQdusitLGPkYqRdm7NAAaq1Ty8Y
+         hIDUdgZ9CJuTut+Sb6MDSrAn+/Yglq5b9XoUL55/v2VhcYB4IqXT/h3z8ifV63ipijMW
+         57pCbb4Vh1cnSnWAXbfGkNmlFFBsOTsdY9naJgqtXXsgYNVBWcSTkrbrKWfdXWQxpIP5
+         NXo82CdL6kIK+VSGFefMaEzOcpN4lj2/R+7spHWKYKCotC6PzdId3uOjvB4Ed4hYQcYu
+         NPPfNYzvw7ZwLzutB2gbfBN9Xm2Ddz8iamxhrt47tAfjCWWuXuc+11YD/kMvCHd+b3Qj
+         111g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797944521; x=1798549321;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lLsGT7Nz7dkZfZu9r/5ymq9eNX8mDlaZ11ks5RhkIZY=;
+        b=W82SLv6y2dcCUjIOp6spFDcnpA+3rykt0huQAzhHDbu3l7ZqrHiygueCc6jZ0MgGPM
+         Z2eL1N6opZzmk/nj2jhVejYexa5u7yfLamH24rlX2cx8vTNdO40+VURSlahsmprQK6BH
+         EkRBXSbEAFXHueGS2b03BjYuzOvev1Kg/t8yQuS80J1/6jQSOuWu0CFULpHs9dtnxzMS
+         BKz4I2dWFuy5HPpOvnAKtipqDAJdjcKJ2TrNe8zUduu/V8CYCKI9dWNFxcSv/gd+GaVy
+         mxHEW2blnDBERS530iROJNlO0/pdQeFzDt8xb+plriy9fEhJdnilkhlv4N0hj1oxgYEQ
+         Y79w==
+X-Forwarded-Encrypted: i=1; AL+hErGxSCoC2yCWfhjWdUx+Ns5oyusUSneB8PmlEYXct83shLrHnWtGapp3j1+nA/2CULWZg26MkpHkupOHrw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGvB1iKQ3WGAvnvonmcB5yx1PegE4xmK8IwjkHh2n+DE/C/Zkry
+	TDj3wIvsNohrgTTrNEyLIOxRDkD6ysfcJSmJJgrUwvqPlTywsPuDkyT1
+X-Gm-Gg: AZFdTZfFWJtPCu8lLVKpnhC5mWFxY65POaiLa5rJ5+NdlUqd0nGBNmUB7R/DnAKPclQ
+	4jmtBfiJ40q5bK+LQ3R/+sE/4yyN4VTmgPwErj/JtGoBkIhGavB/VnoySBNy1L/urvm+3afzzyA
+	RbF2KEwCrTYE7jA9PMsbuNsuwjpJWfWkSeudyd5GOcornVj2bklP+UgcYII52yPC5CJBD5OkHac
+	mbEWexn0hKemAwUoaQwZG+5C+s2hQ4CESe9avwFunuLCtBG26vIsamyJ5yDFZRAI/y//l7cHMp2
+	+Q4g4OqP7ON9xvEmmZ5AkSBxrglMzZvPNh5W/HjJDKhdpUhh/dOj2m+VGLilx0zasYLTDCFyK7C
+	q0QX1oAsGi3l7SQSypw5S8GpmiVuqohysVEH4m2xf+//3TgjwSAVDJ+Py6jQHOAnr7xRyQyUw8Q
+	CUlIj9N8F983kN+NeEymR9BbbBqjv4j3GRUVBbzJMR1EqtfZOUdk+JInZ2zVlH54j5mGQXtnbhu
+	tuD/9/xMjlLUJfBs+SIuc3eY3VY0m+KMdXarfi3yTyHk4goOS+xxbka4CQoIUDc+Lh37UAB7msR
+	ZbJWWh6ITcX/fB6La3zGklVZM+9FCW5YcIOMr4fcnkZLShoL1ZdacYAej7OGcX+y7aZljOhB8oD
+	Htsyv2xtVAP87/v7Ykw79kVEr0kwjwfeOyo9ZbBPwre4AmKxw8Ob3t7nGc/Bars/MJSzKytpchh
+	Ywx8kdh6UccTZr
+X-Received: by 2002:a05:600d:82c5:b0:4bd:afed:266f with SMTP id 5b1f17b1804b1-4bdcf896660mr35294815e9.15.1797944520711;
+        Tue, 22 Dec 2026 05:02:00 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad9a82sm215527285e9.3.2026.12.22.05.01.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 05:02:00 -0800 (PST)
+Date: Tue, 22 Dec 2026 16:01:57 +0300
+From: Dan Carpenter <error27@gmail.com>
+To: Lorenz Barta <lorenz.b.barta@gmail.com>
+Cc: Maxime Ripard <mripard@kernel.org>,
+	Paul Kocialkowski <paulk@sys-base.io>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>, linux-media@vger.kernel.org,
+	linux-staging@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH] staging: media: sunxi: cedrus: align arguments with open
+ parenthesis
+Message-ID: <ayp0xSla3hptcnmS@stanley.mountain>
+References: <20261222123943.32535-1-lorenz.b.barta@gmail.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -117,152 +106,18 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LOVP265MB8599:EE_
-X-MS-Office365-Filtering-Correlation-Id: b403d448-a513-43e7-f902-08df602b836a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|7416014|376014|1800799024|10070799003|366016|18002099003|22082099003|921020|261102123227099003|261022105027099003|261026121527099003|10067099003|261026140227099003|261021121427099003|261028144727099003|261009223027099003|261021123027099003|6133799003|5023799004|56012099006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	6KGTdgI5xRFpsp6mCUPvKONO6dqQ9FqBS7IODgsKswaMZYlIQ+lQdiPQWNVd0kX43CugRgovVnX1lY6BTbzrn9i9cgM24hONsC8tjcs84+YOS0j69S5+itiI0RvzuDXaVtttviZPxmhNTUiOAMOCPTt19Ncs/58PgA+UeMWbzxfRXSdJ6343QCOLwM/HyHl0wBO2gx0kYu9j+SKqiaG/xqaVel+3hp1B7tgAb3vx0BE8/s3iK2PDiKmkimBUsmmH4XM87y0BUw/wLGl/6j/FKVbcmtQF3C/pVFrWe07AdY6DhWQ/qtJAkAauvDqjAlV7meij3MHDiSHNubDJoFi9aMRnD6ig/06kkkqHk1vXN9t65onfw0aHd3C5XEUukNGxUm1MiYpo6/PvQgkEV0ENn7hvunrJjBW02KiHOBsvFTJGM4i79VEykVO+AZP6XcZwQeYBllYRc7BnruLT3JO4Pljc9YGvQn0GKHIub82PEShim+8A3gVmXN63N/bSw4BhqOuvGelKSt7htNnVjDq40cnbRYW8Lc98BCRxcHQ8zrfOQwgNLrj+e71N1vSjkTCmc2qGfJleBko16Hg/Ua01UTGf2FpJe3Qa5ItPHwtxNSlvzuwv0n8KU4TNIaYkcWfzyzmCdjwezg/LvZHqcgtZuzraAML+oFcbYH+FRDLSpOLgsaTLc8eFEF0DYYUyaW6w3CEv8ToIKKdpBwY/2VI8Vw==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(1800799024)(10070799003)(366016)(18002099003)(22082099003)(921020)(261102123227099003)(261022105027099003)(261026121527099003)(10067099003)(261026140227099003)(261021121427099003)(261028144727099003)(261009223027099003)(261021123027099003)(6133799003)(5023799004)(56012099006)(4143699003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?WFNobVZBZmsrV3h1MEUvWjU3akxlbFBPQ1I3V3J4NS9UUENIYVhOTml3RnlB?=
- =?utf-8?B?cXBBTmZpdEFYK091ZXhXeVFIL1g0SHA2YWFRcE9tdlYrb2gvTi90d2xIejZn?=
- =?utf-8?B?b29ta09ja0tGejZ6bGx1QnNNM2wxSW9KMlR1U2hwRGFlNnJaV3FhdVNNSTcw?=
- =?utf-8?B?UUpxcllGNlJzNDc3a3JYMHB6MWFlRnlSM3hnY0d5RHpYZzFUVU5WZ0I5VDNC?=
- =?utf-8?B?SE9HZitKS1hyU09XMURFV0tRa2VyS2NTcS83V0RGTjZqSnZYSDMyQm10RTZF?=
- =?utf-8?B?ZWJYTmFENjVsZXJ4MkM1U2pYVUN6cE0vYXBNTy9McEd0cXB3ZDJ1STNhZzA3?=
- =?utf-8?B?bEFXeW1MOEFDSURQZUhSNFk1TDZKZ0NYc09mWmw5OS9ORFE5Tkdid2plRUxC?=
- =?utf-8?B?SCtLN2l6cnl3UHpBVXd4S1VqWURSbDJuNXBEajQ1Sm1ieWlMeHdLcFJpdldS?=
- =?utf-8?B?RlpRK2JjUlVWdktHMjFmYnNqc3VBNWVkbjQxRUgxamR4S2RUUFRCL1JkTzgx?=
- =?utf-8?B?eE9mS2NEQVNlVFU5N1J0S0ZTTXFWME11R3FaR2V3aXpsR2FMNjhORnV2MSta?=
- =?utf-8?B?RHRrZnJCK2E5UnZxK1dXZjFUb25kNlFSWGtWZXRjL3RCZ25CZUxZUDZrdVU5?=
- =?utf-8?B?cVpFeENHOXlhU2w1TmZ2SGxJY3lkalNlRDlLa1htWjZPNHpzeFhGVG93STdx?=
- =?utf-8?B?eEoxcHM4YS82bDVrWlhwdEZjUEVXTkZLN1NRMzlpeHhoRGtJd0tNVGdIZ2JW?=
- =?utf-8?B?aXc3YXlXR1RXTmNMZ2xZSFNLNitGWC9aNnBLNUhaUTRUcWIvcGI1MG41NFpv?=
- =?utf-8?B?MGQxOFFDWTBDV2phcUhoSEcvZktBa0drWllNMlBFdHZISUZHWXdKalg2RjYv?=
- =?utf-8?B?bnZSU3kwOHMrSEhWZmo1NFFjdFpKbkx2Y0svOExmbXpJOUFTNlh1ZDVyUVMy?=
- =?utf-8?B?ZUhVTmZsSmxKMXM3MTN0c2swVHZtSkJydEs4VUVsbjBMd1I2VzRxNzhUZ1Q1?=
- =?utf-8?B?K2hPcWN2TFI2cjZFSTY1QWs1QlJQbHkxS3B2SDg1VUdrdW5oMU1DWWoyWld6?=
- =?utf-8?B?UGZpVGFvOFRDNEIrWDdQQkVZU3ExTnFkeUszUUNNTHpLQ1BWUmczZ2V0YjZ2?=
- =?utf-8?B?NlRYWlJWRkhjSVdPSTlBZGpIQ1VNOVl4WW9Cb2xlYWR1WHpkT01GY2xkN1Ba?=
- =?utf-8?B?NkovYTZuV2FHbkNyd1FBUFdmZFlGdkdPNTBGVGowMzl1cU9QS1k5eGpNNTNR?=
- =?utf-8?B?ZlZvWlFyOXFsV0NPT29NREN3Q1V6WHBuZEVJMGpxTUs4Ykhna1NKd3dmK3Fn?=
- =?utf-8?B?dGIySXM1cU0zNTQwWG9oci9tZW96cGdaaDl2Z0VVTkM0YzBVR0pQczNGdEdD?=
- =?utf-8?B?NVVZRXZiTzhVZmtHOTl4RkFOaEJZMUU3Ty9CSVdNL0UwZm5XbXVGRXVHZWRN?=
- =?utf-8?B?SUlnMjlvUXBydm45MWpXaGZEVU9UQk5lam44clFFYjkyTitiOThpTzhzV0M0?=
- =?utf-8?B?WVA2WTdhRVFMdUlld1d4cHdHVTByVDk2QjZ4U2NYa3dnTloxblN1QmJPd3gy?=
- =?utf-8?B?R3QrMVBtR2hHaFV2aGNHWDNuY0VLRlFKNVJCZThhY29raXppMGloKzFYZDFu?=
- =?utf-8?B?MDZTRG1PS0N6V20zRytBalg4RnRaQ1Y4VGtBeUxIeXdvWUVFWGxHNEVGOWhM?=
- =?utf-8?B?L1l2YUlBYTlOU09hR1lSY3pHRlVZUFNraHVHZW52Ny90OUlWT0h4T1Ztb3Jo?=
- =?utf-8?B?VXhOUTM3UGVNQVpTeVRCYkI4ajZSNkg1Kzd4RVJGeDRqQ3VCdnd3WkpoNmNZ?=
- =?utf-8?B?NkZRbnh5NTNaVVdvQ3lVTnZTQWo1YlE1eEJ0QytHWWpudnlIa0xnUWpmcUNn?=
- =?utf-8?B?VGczanRRM1BHeEFjYVQxc0srOWhlZkxSVVJ0TktHdWVsSVYyeGNFMm5kSFZr?=
- =?utf-8?B?am5HTHZEaFZSakJ1UWhmWnBIVStVVGptWEVmb1JuT205cmszOFgvalJIdHdJ?=
- =?utf-8?B?Ym4rL09UVXVzcDdLby9pK1Irbmdjc2loSzdBZ094b1l3TjYxV0pGVjgvVFNv?=
- =?utf-8?B?ZlJOZGNlQ3F1RXg2UkVKL1o2S2N3dGYvajZqZDJwbXl0eGdQS0xvZDhyZERH?=
- =?utf-8?B?dXpJQVhxVnFJN1JsbVQ1ZWRMc0RTTEE1Q2dzbmNndTBnYVc2UTJpUU03eHc2?=
- =?utf-8?B?VnZhVW9ucFBEaGNMMFdUR3BYWXhaQjh2bUJqUFgrdkhrSXY2YjBCVnpVbFR1?=
- =?utf-8?B?NkdYREFFUThWbzNOMmp5Mkx3SURvZk81Rnp5Rjd0N0w5YmUzVCtXR1pBNmc3?=
- =?utf-8?B?SHRUb2U4ZHVEYlV3d0xub2huS0VPaUlVZVJNQlFnNUpjZUx5NjQzZz09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: b403d448-a513-43e7-f902-08df602b836a
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 13:00:11.5531
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 8K2P5bZfpz/D4Oums0bx4Op3Mda6DmmCW3743eLC/8UG7cZguZlT/OKtCMSBsmU6Sxvi3BTw9nvHVZZEhxRH+g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LOVP265MB8599
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222123943.32535-1-lorenz.b.barta@gmail.com>
 
-On Tue Dec 22, 2026 at 10:15 AM GMT, Philipp Stanner wrote:
-> The original design for DmaFence intended to comply as strictly as
-> possible with the "dma_fence contract", which, according to some, says
-> that a fence must only be signaled once. Thus, the implementation was
-> made so that a DriverFence drops on signal.
->
-> While extending JobQueue's capabilities, it was discovered that this
-> characteristic causes - unnecessary - trouble: fence-data must be
-> dropped in an RCU-deferred manner because the C backend demands that.
-> However, fences are often signaled in atomic context (e.g., interrupt
-> handler) where you don't want to drop, but signal as quickly as
-> possible.
->
-> Actually, there is no real hard reason to enforce that a fence can only
-> get signaled once, because the C backend is robust against multiple
-> signal attempts.
->
-> What is decisive is that a) all fences signal and b) they only drop no
-> earlier than 1 RCU grace period after signaling.
->
-> Don't drop a DriverFence on signal().
->
-> Signed-off-by: Philipp Stanner <phasta@kernel.org>
-> ---
->  rust/kernel/dma_buf/dma_fence.rs | 11 ++++++-----
->  1 file changed, 6 insertions(+), 5 deletions(-)
->
-> diff --git a/rust/kernel/dma_buf/dma_fence.rs b/rust/kernel/dma_buf/dma_f=
-ence.rs
-> index 755b089c8610..d70cfcea94bb 100644
-> --- a/rust/kernel/dma_buf/dma_fence.rs
-> +++ b/rust/kernel/dma_buf/dma_fence.rs
-> @@ -822,7 +822,7 @@ pub fn as_fence(&self) -> &Fence {
->      }
-> =20
->      /// Signal the fence. This will invoke all registered callbacks.
-> -    pub fn signal(self, res: Result) {
-> +    pub fn signal(&self, res: Result) {
+On Tue, Dec 22, 2026 at 01:39:43PM +0100, Lorenz Barta wrote:
+> Align multi-line function call arguments with the opening parenthesis in
+> cedrus_device_run() to match the Linux kernel coding style. Some lines
+> exceed 100 columns due to long V4L2 control macro names.
 
-I think Sashiko's comment is somewhat valid here.
+So, you're just exchanging one checkpatch warning for another...  The
+original was better.
 
-If we only care about not dropping, then this could be `&mut self`? All exi=
-sting
-code, by owning the value, would be able to use get a `&mut self` (maybe ne=
-ed
-adding `mut` keyword to bindings if necessary).
-
-Even if fence internally make use of the lokc, `&mut` still capture the cor=
-rect
-semantic meaning.
-
-Best,
-Gary
-
->          let fence =3D self.as_fence().lock();
-> =20
->          // SAFETY: `fence` is valid because `self` is valid. The lock mu=
-st be
-> @@ -833,14 +833,15 @@ pub fn signal(self, res: Result) {
->                  // must not have been signaled yet, which we check direc=
-tly above.
->                  unsafe { bindings::dma_fence_set_error(fence.as_raw(), e=
-rr.to_errno()) };
->              }
-> +
-> +            // SAFETY: `self.data` is valid because `self` is valid.
-> +            let fctx =3D unsafe { self.data.as_ref().fctx };
-> +            let _ =3D fctx.nr_of_unsignaled_fences.fetch_sub(1, Relaxed)=
-;
-> +
->              // SAFETY: `fence` is valid because `self` is valid. The loc=
-k must
->              // be held, which we acquired above.
->              unsafe { bindings::dma_fence_signal_locked(fence.as_raw()) }=
-;
->          }
-> -
-> -        // SAFETY: `self.data` is valid because `self` is valid.
-> -        let fctx =3D unsafe { self.data.as_ref().fctx };
-> -        let _ =3D fctx.nr_of_unsignaled_fences.fetch_sub(1, Relaxed);
->      }
->  }
-> =20
-
+regards,
+dan carpenter
 
