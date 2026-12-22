@@ -1,102 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797942531;
-	b=MHzUYNUkhjav6f/q6bQYzNdDbvfdmJQgpbyrS7WmFYVVSOizmZitE9AdHoa46g2rfXMZ
-	 r+gdbe1ti3KZsm379EQO7t9wRle4Pnmi6ZwTEHtrmV+/YpD1z6cNbcArKQeiVV+6WK3bz
-	 puJCKxJf4fpC9qWUxahp6pJODHbGEzd2tY9n6+I25dHnpl4u1JbiNpzlKk0HUHc4V6+rq
-	 SlX8mshdGMGblebLI7a9ngYyJeBjRmJnJEiIt20yfF/RpCM4cqnsa/XZ9KqAI6LiBDt4F
-	 iJiSuDgY7lYu0bZ4cCnaoF+MAOWlNyARUayw8GF6tmsz+YeoIkV4gtwFhZhqbT3Pc3Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797942531;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=NG8xZC4qcBsjgY9WWHC7oQfTnJu0DGCvPKSMX+igVqY=;
-	b=Vec38y5JI6aVty/CGX+vilFbOYZBanBHpfoJ7Y9+JrN9E/cUsv96ci8GQQuRx2c3h/8U
-	 yrwnSdigqPqVajg9qrPum/fWHX3MSUm8m8Z9FAgZb+F5BY0367J3JHqNN+pwi4hg60O0D
-	 q1wGCVCUqHWWMtZIsfX18ZHFz2mIxduU0ydt6iPGOtK5gLwzaS21+VlxZo5vjbDr0EpY5
-	 8metF1OBmDtTUTcjZRS0TimeanX0G9TuETQkl9iNbygW6j7hWL/FgYRpvmdRYA0QXwNIf
-	 9G/Atlszba+sS0ff/C6Roop4HTPqmEW5qEnPEs3+q/HHBy8V0fRF3CYXfGx3J95ETew==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lY1AXhqE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797942987;
+	b=lzCdGEGJqBMIi+lyfjmfo/YotQ6MQLB9aSnMvT42y3/Y1xlWlgTEeYEnUpttVXJDZwHq
+	 WmpYMVot+dFSkP/mbz/4HBt9DKoo2wJQkvYcNDes7H5yblntXHc9jcAf7T2CEt6puKuXu
+	 pLCS3rtOcxLL3ALE9XUe3jNKW1S5O+L0qgPMrle58j4hXn0aU98j12iN83QG5qmfziIy/
+	 VtF/5Yt7A40Ff3XJqnErIr4QCFh4SS5PHxQHsWN1L0Z/XLkAZ+OAnXFeUeJPw5aAVLbMx
+	 pBuigzV3lSD4enWc/ms0BFradXmz3YM0kWE9Ga+OZEsKwraqRKwtD3zrr4seSlYEqjA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797942987;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=xRMs+C22pnAshh54i1x+LK3GgK5Zgc+QhVOfxEBfJSQ=;
+	b=Zk+beCr0z6YWmRVRUzx+/m1IABanq3uesTuy83YccfiLyGXcqWoF5IOcwzqlVxaRE05f
+	 6PkKt0I9m/6cDwRTukURfJzRTQO5wGLsSPpm0KOtNgEx3Xzw8QnzDx11WDpOO0/Qd6aiz
+	 Y0y3S8JcHRY9Z6+0ZIG/giywKhRcnAP0YmKMBGU7TJHffhjqktHac6wRro2N3Gz0YNDXP
+	 Xb3kok8iKkldGbwggL0yM8BVOOUn7hgux1Eah2/NyHHFq+OZT0hOga67oxQue/Iu+q2Cl
+	 fio4a60P881WK76NM8eXKr6ulA1nQP4NsRXAEHGHV6i2wfOHXroAPVjG7IqtdVIE2bA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Yp7iwQoZ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ESvAJIZX;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F03C606A339
-	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 12:28:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F03C606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71913606A31A
+	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 12:36:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71913606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lY1AXhqE
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ebf0a48c3aso368051f8f.0
-        for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 04:28:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797942530; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QnWxpkbhQnpV2TykQZ2ql8cvvQ1kajlCnEtb0nZ6bIt0bhoK2Yo4PuOWOsypz0fx3l
-         ANZpW+ZD2e3Ix+bhtELuFyzuypels1yG6M6ZLFEL6NEXCbc5H+pguHxpRMZA0l3m05w1
-         bMBckmcuP6TvssTJ4OEeLK9WVw0djQLBNiI+4wYWJk/USweKn9L+RUW6oox//ZzVAcyj
-         lnF2hdJdQXPfCFKBXFQoFUWd5BQK9hB2U3GEJ13vXBYmIsmBsZ+ze1PlcSKYXuLtfiMd
-         i3Y2AdC+5w/aCrSvvUtggOHt9/19f0wn3Ghij14YO4J7kSvqImcQNtzi7piRhnSlfR2g
-         EQTQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=NG8xZC4qcBsjgY9WWHC7oQfTnJu0DGCvPKSMX+igVqY=;
-        fh=hRy6PqbW5d4uNBwXsWKezabs0zWPB+ko2MW+fqyi/9U=;
-        b=Dvrg9Y1uO/UZp8LzB+emSNKADeAjjZN6Az1PFZQ58bLB7BKJ7Of0G/QvP0hfJtbq86
-         3Ocn0iLcFeP5rVq7N9RgpvQ9GnsciSx9I4yVrov0HpI3q4MkDjarDjHO/SCfENjWZIEm
-         T8ePFJt1JwqjCLs8sJkhKqCoP95Bpuhdm+/95hoWR4h8TLGUMrZJZnIE0cZuyDkObJkC
-         FuNaOHRztBk7qFoZWLNgrauKqNHctHNsgAtkzaeeahRPMIYmyAc3JlIFcdt7RisaUh9Q
-         3RF3VbiGy4x7cA4cjOJl47np/t6gClwIJljJIdcMkIt55MLHzoCVqAmh07aO/Ny4V+xU
-         8k+A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Yp7iwQoZ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ESvAJIZX
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM9npSI3412389
+	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 12:36:25 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=xRMs+C22pnAshh54i1x+LK
+	3GgK5Zgc+QhVOfxEBfJSQ=; b=Yp7iwQoZn2+Fs3yGC3mpPl9OCKQY8GKC3oIniE
+	VEF1gMfVB11TaeCNiNmU96lW66DEIPadj3iNtGCf2cgXBjV4d6Gylve+Tx/YOf/c
+	5EB8ndecnmd2m07RvE01OP6mPrB43lk6Ydo2KTwWyaLFIXCle+ea38jF0YiJE9f/
+	iBVsRAC/W8SC+bBFe4wtIZLDROp9VE3DCnoinoHi3FMDIwAHxUYG9WEhjx9bUxrv
+	BDyrcXGXjD1Wl8cC0zGv92381EaPBqHW/auQjhUSHTJSpUPn35hnoL0IlpvgzCem
+	GwuPgkLmfFp5/AtbomxoCAwQI3uAgq83DmDgMVttsdtYShRQ==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqpww0gwb-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 12:36:25 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-9524f0b3854so176726785a.1
+        for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 04:36:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797942530; x=1798547330; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NG8xZC4qcBsjgY9WWHC7oQfTnJu0DGCvPKSMX+igVqY=;
-        b=lY1AXhqEqDypOXqpieB9CIEu+s/tAWQWBSqfU6mxtntlm4TYnahmj9FegA6STa7oIl
-         9/NfHnEfP30kJgE0hnWm4O6EbbLd1TTZybObc5Zp1SS9pEjvFguh/DwZJLOpc5ezSgYk
-         7hBleKYusDVVopJDAkkycyB3cVReUuRdSR1r3E6Tpb2sqcfe5wJW3Fta/nDVBcw3egxM
-         9OKClTO8Xbnf+RYUjX3QxFL9lZzxyc6FhkuOgXndpdFalVB+BmZNTPp9Q2e2POVxfLf/
-         xsHUP7gAE5j5Oqw9UAYZMSDhnHpiDGvJ50jrG34LnJ6dsUSjjZn1KPRmJm2vsOiI6v5G
-         M2IQ==
+        d=oss.qualcomm.com; s=google; t=1797942984; x=1798547784; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=xRMs+C22pnAshh54i1x+LK3GgK5Zgc+QhVOfxEBfJSQ=;
+        b=ESvAJIZXWpdJloe0oq5F79k+z3LDjz7V+e3WcKGTNQSIz3eUtXhs/svT4sJk8/4ca5
+         R0+iwElq2gr40pM3/8CwwbTPsFVFLrBOjqgR6CRzDtoNdjTKfi+BwylSz4M0I7Sc2ehw
+         2wS48hIio2lu0s++dKcpy+Vn4LCdRyeCKKuu0+8R90y3oO+pJQiEpGf8ycDiL9NzAfo7
+         e+Lx52k4eOns+6x6AHpM9iDbFnukzndnty0Ef8tUHCrLdxpcB0/jCZ2yOeHsMVM0Yf0d
+         JPzlKO6fajTnsJklFhYo9Nmgnu2QcA5mZCsd+biLVOc0BwTtQZEh1J5RAkvjtMGc/V1N
+         th6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797942530; x=1798547330;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NG8xZC4qcBsjgY9WWHC7oQfTnJu0DGCvPKSMX+igVqY=;
-        b=1nYSg0iTUbR4dzdXGAUxbji4XLmDT6rkZ2qXL3lAhN0KDfMxYsQi6jkzNOyPfUEKjR
-         CGVtl5PUYMCLMclV9Cb4lmKQBM3olsiENmHCbpa8vmyqEHzOE8XIQ3BbDQ0lGPjRTC3G
-         czmSQTmRigyKYROozyG34HHLy02USspZt/vY6m5+GFOXtrMO2G5X2kHzHRNZ2afFkiAD
-         F7Ppy1KBEFkoo4BfuZPVvfwMpExeqjD9JjILla3MSDoS0R/SMqJTOCQR7ZtwEtHi7IZU
-         mjmu44GGIWcelQ4ny2KEFMXSjMwnhMrojDVZXvoPMUByZ2YhckNv3Znazkf0zgR850wx
-         H39A==
-X-Forwarded-Encrypted: i=1; AL+hErHZzDmP1VZRj2fbK4AkUP1x8lK/aQNuRW4mu6jZELaJ1Yniu8Nia3Dx7Mb9nJkJx2YPKuz+A8UaYJ6ZGg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHwrVAtJ76aJYu0gIM2TMr/YYlWnUJtFrvObUAZGvM1H6Ao/BGd
-	GJxq0+Hvu+DhvOco0/ZwbaY5R0aLXipFR+ZUlEMMbXdjEQqTsJggo8agkzbdUaL67yZOMqzsodS
-	nsdbhkDn6UYutictJz5fu4SyGZLPLwps=
-X-Gm-Gg: AZFdTZffgVIE3hVKKLYTqFmaBOkLwd41slRXTXTVg9hudQ21x9MjFrIbUDdE1LhF8lg
-	0zfXY8pbiwxX/a/UvIctAb8aULhtokACE8QBSSyDl5uM+SL3TP1/PuFy0+OaUEYSRVQ9iyJgy14
-	aNsatBI/1zlzbWAmZZyvfxtlrSeQE+JM6G0brCuEcpiQeXrQ7YKbQMGpKkn1sLih1jYr53nKvzE
-	QYXC89BUS5nGznOP1bDUCykJBKOLEOnuUf2cHKRwzBzVbFxKd9iVNlLYWawDb4gGUmM3EYXPojw
-	NhQDt8n6RNyW/38X+TUu1aZCkJcHnr3HuDCyuaNdGrf/USbBqXWT1b5ckBiCsEJHWKhv8HO9pXr
-	4UtdVCuhFN+Juw7oF2JJimPvgU33GAtmf1QmbcJZklJaLKAAh+T7QOWvcODzldDN+UXsq4VX+11
-	mS+LqpNVl2RBh/JF6yGDqdcQvEMYAmCup1pRoILQOZJ3DgDTPivUdzgVjwhubaw6DNjIz9v9zcH
-	wVa1PYaKw==
-X-Received: by 2002:a05:6000:3109:b0:4ee:88d2:a572 with SMTP id
- ffacd0b85a97d-4effbcca68emr3262392f8f.44.1797942529656; Tue, 22 Dec 2026
- 04:28:49 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797942984; x=1798547784;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=xRMs+C22pnAshh54i1x+LK3GgK5Zgc+QhVOfxEBfJSQ=;
+        b=aIZckXBZ0MicnZ2iz2fCdmX4my3Dm/wi4q+a09HclMDoXvZfeYnUeU0igyq+U2hsS7
+         oIrH7UIm1x+4T+2HsSdT4g6oDyvjlufngvsUF2kRcyhF5C/Dwqek+CJlMAaLZxDI+taC
+         HyZp7uGWXmJeW6cSmHen933siLIm6AFuZbRh8EDu5ozUOGFaQg57XDReH9UxizI2QTdG
+         +v6e/35ewyDHCO795b4xHHcUF/RC5cK6GCf6O7DyyF0qmpBOfXtYoE2l9dIss6RXdoQu
+         w//8k3sELUCpJSnvtZxAc++h0eQi7L1o6+uNGjbKNblKnNhscFBMWFtrWnlorocFMKZx
+         nHwg==
+X-Forwarded-Encrypted: i=1; AL+hErGLSNWCMHm2wTgCcYZCjvic5+9a6EsgZT7u9VcSJRUSa8oUMSlg9i6gfvqANzYJ+fExqCsL/m6nPlnvYQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8IFj9ewr93HtYg5yvFvGWNnm8Ovj36YqmiuypiSSJMWkxdDby
+	HlfpTCUdqjZgf2X/G46MP2Je9ecHHEjbPU2CQa9FdKz0lwXVRaE12JkaQAyK2bNOSH3r76pwQTX
+	yWIaCWJeFFAEJeEFSA2XrA3tOqJRYOOXf56bh7hwas2ylxw7SesGz4JKjjwHsZ1OBxQ==
+X-Gm-Gg: AZFdTZdYhDcUBR3loxuDQFuxnHIVMOeA2VcVztAi37BdvxFY2dflEC9AyhjAsNxqNh7
+	MHy+JufxdQFnPlkUUmq+2BAwuulMB5i1tEeHbYgrbvK8sn1mt5vS8KAsHcrAbHx73Ej00HnbpZt
+	55+OTeqthle/xwlmhD2NJI1RDYSc6rm2uKAytmhh/IogZ5/K7sAOYUay7r5/mcsLOB093T/cpAt
+	79xJ/oAez8CPfDbXKl60Y2e0Iz4gjiGLPTojO+nOE6VUIUvFr8tL0L6Qg5I4JA7144PtHadi4DM
+	3bqVBcTU42BzeEgLrJEvHPGkTB27L0wX/Z2sgj/veyE3oPq/P1qxeoCbkDhScZ+FqjyTFV8bI6F
+	3MRqG0GjpjIW0jxOkbUy48dcztrejew1VUScrR1Ykr3eS+kTX1ERZJnzvmGt10I5XmXqTcsNzh5
+	sM60Q0eIJLUDmaUSXnt9iyEO7t8MOTXTtiWo1/c9HjBebNahAmz+VGhK0tk3IRMK1OtDuqtAvP
+X-Received: by 2002:a05:620a:2985:b0:94c:8f72:5c3c with SMTP id af79cd13be357-9562a7bde26mr331161285a.23.1797942984522;
+        Tue, 22 Dec 2026 04:36:24 -0800 (PST)
+X-Received: by 2002:a05:620a:2985:b0:94c:8f72:5c3c with SMTP id af79cd13be357-9562a7bde26mr331156585a.23.1797942984003;
+        Tue, 22 Dec 2026 04:36:24 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c58b62a600sm1410100e87.13.2026.12.22.04.36.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 04:36:22 -0800 (PST)
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Subject: [PATCH 0/3] media: venus: fix video encoding on HFI 1xx and 3xx
+Date: Tue, 22 Dec 2026 14:36:15 +0200
+Message-Id: <20261222-venus-venc-v1-0-4ead6eabb812@oss.qualcomm.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -106,131 +115,106 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216-divo-ssgrlpcsrc-2954-cru-v1-0-c86c73762e16@renesas.com> <20261216-divo-ssgrlpcsrc-2954-cru-v1-5-c86c73762e16@renesas.com>
-In-Reply-To: <20261216-divo-ssgrlpcsrc-2954-cru-v1-5-c86c73762e16@renesas.com>
-From: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
-Date: Tue, 22 Dec 2026 12:28:23 +0000
-X-Gm-Features: Aa3M54qvASiSZomeF-WzTxhF_FoIEyQ-C47ZtCTwyaoYX5PQNgacccf-QGEoetE
-Message-ID: <CA+V-a8vPgoFaVt2++iap7EqeV-PixTNwbTGLxEJKXpz9d716Lw@mail.gmail.com>
-Subject: Re: [PATCH 5/7] media: rzg2l-cru: csi-2: Prepare driver for more
- generic G2L-like support
-To: Diogo Ivo <diogo.ivo.sx@renesas.com>
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Magnus Damm <magnus.damm@gmail.com>, 
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
-	Jacopo Mondi <jacopo.mondi@ideasonboard.com>, linux-renesas-soc@vger.kernel.org, 
-	linux-clk@vger.kernel.org, linux-media@vger.kernel.org, 
-	devicetree@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAL9uKmsC/02OQQrCMBBFr1JmbSAZkybpVcRFMp1oBKs2bRHEu
+ 5taF24GHvz5/72g8Ji5QNe8YOQll3wbKqhdA3QOw4lF7isDSmwVohILD3NZL4nWJuI9JW2shfp
+ wHznl57fscNy4zPHCNK0Nv8TIj7muTFsMYigs6Ha95qmukpXORBsVqZBs0F4FSw6tSRIDRWf2r
+ KU28G/XNaubdAp/bs77ViiOHrVvgzZ9tyAc3+8P4fLCgewAAAA=
+X-Change-ID: 20261221-venus-venc-67fce3cf4577
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Stanimir Varbanov <stanimir.varbanov@linaro.org>,
+        Mansur Alisha Shaik <mansur@codeaurora.org>,
+        Hans Verkuil <hverkuil@kernel.org>
+Cc: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
+        linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2268;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=T+O5jXZf9nCwwpEYTA/79Z3Wx2UmyCsXIpTe8pdGx2Q=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrKm7BRrxtzh6FA0c6f70oiOqL7u0InmtgTT3sM
+ TxnKyNzHvGJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCaypuwQAKCRCLPIo+Aiko
+ 1X/QB/9nrgb1gjjOuaIXpU/Aro9kk39OfRIZJ8oktdrAzYGx3+C4F82CogC2RwJ4ByJ8t4oz10g
+ NM1zfa3pnGjAPi7g3CyqNLpc2B6gT4q/KBgrhYoR6YTLQ5LxrC3sbR9EEse6wL0Ie+iv8yw5QYq
+ Q7/5xMgsTjhdrAnWrImWLU4es18qyX/gmxCamYOnNnu66J1ygZvm5kDJFj8gWgQarXSaMNvdFT5
+ Rx6bwiBpti8A0fM0eeZ/Haa68GpbyP/ANreiXUeOdcIDBHusvkSmSBlskJu97YcmZv0bA5+8xOd
+ ka5rjc0qF0997U9Vl1fyW+0r/ercsLhjOT6jkC8bW+t4fQGN
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Authority-Analysis: v=2.4 cv=PZxqFShd c=1 sm=1 tr=0 ts=6b2a6ec9 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
+ a=Nu2s-lsgxeXg0J9_lKcA:9 a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
+X-Proofpoint-GUID: nEYP34mf7_UFk33LJ6VVwDzXJUcA-0HS
+X-Proofpoint-ORIG-GUID: nEYP34mf7_UFk33LJ6VVwDzXJUcA-0HS
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAzNCBTYWx0ZWRfX2pwSWxf1ml4F
+ 37s9QeGvsEG6pjVQM08AAoAPZvAOQ9YhP5o+xaGt/nRhgFRlrYHk+pj6Hs58pVNvEeox41pKoDo
+ 7C2txBqdbT5mbhO1B33hjLK681f4w/8=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAzNCBTYWx0ZWRfX1v7mS2ACFS5U
+ WYSbXQp+c7Lxx6Aop42zy3sHTM+gHdFUIxUKtIwXPCrjPZpm1S9VXtN+kmTdFVyDVB2Oy1Ntt/1
+ GuwD+wR/RWlxQZj0sCuSjZlqNpeBROKncwpjSYlZ5zwqhMe5Z2SVOCRM5LTFLNxiyWivzYe8vbV
+ tzfN9jP7cpxOqQ1qnQ3kdoe8je/dXMt2HmfeGvpVfAG+6mMgyhWqaeBTjBVicvJb2NI103Qi1R4
+ DEgSus3fBaihY25AROIJ/DpFVHiH3XlI1M69g3w9GhKR1KAR+syHGWSqnVx1U2U/XvsSHt4NpU3
+ dMSjfie06VQqkIC9oqJw7oweQNbyqq03dc1RuwGYp+tuousnwHoOgETlnmvH+NeQFdM5TiOlnb1
+ 4jvNPfVpn4pCVCzURFL5Be/x0e7F0tatXrHBi5O0iTEAuaf5WteO2f3FtBqMzzzc+K/SEuwsZ81
+ 2MFEbog4LVKqr/S0dGg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-22_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 priorityscore=1501 adultscore=0 clxscore=1015 malwarescore=0
+ bulkscore=0 impostorscore=0 spamscore=0 lowpriorityscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220034
 
-On Wed, Dec 16, 2026 at 11:43=E2=80=AFAM Diogo Ivo <diogo.ivo.sx@renesas.co=
-m> wrote:
->
-> Currently, for RZ/G2L-like CSI-2 IP blocks the driver only supports ones
-> that are fully compatible with the one found on the RZ/G2L: it hardcodes
-> the D-PHY timing table lookup and writes to the CSIDPHYSKW0 register
-> unconditionally, which does not exist in the RZ/G3L SoC for example.
->
-> Address both of these limitations in preparation for adding RZ/G3L
-> support. While at it fix an erroneous comment around the skew register.
->
-> No functional changes intended.
->
-> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
-> ---
->  drivers/media/platform/renesas/rzg2l-cru/rzg2l-csi2.c | 18 +++++++++++++=
------
->  1 file changed, 13 insertions(+), 5 deletions(-)
->
-Reviewed-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Video encoding does not work on the platforms using HFI 1xx and 3xx
+(MSM8916, MSM8996 and SDM660). An H.264 encoder session cannot even be
+started, and once that is fixed, encoding with GStreamer crashes the
+firmware a few frames into the stream; on MSM8996 the following SMMU
+faults can take the whole board down. Plain v4l2-ctl happens to avoid
+the crash, which is why this went unnoticed.
 
-Cheers,
-Prabhakar
+Fix both problems, and close the runtime PM race in the encoder buffer
+queueing path, the counterpart of the decoder fix in the MSM8996
+decoding series.
 
-> diff --git a/drivers/media/platform/renesas/rzg2l-cru/rzg2l-csi2.c b/driv=
-ers/media/platform/renesas/rzg2l-cru/rzg2l-csi2.c
-> index 59bd0faea8c4..8f6f5cad0764 100644
-> --- a/drivers/media/platform/renesas/rzg2l-cru/rzg2l-csi2.c
-> +++ b/drivers/media/platform/renesas/rzg2l-cru/rzg2l-csi2.c
-> @@ -129,11 +129,14 @@ struct rzg2l_csi2 {
->  struct rzg2l_csi2_info {
->         int (*dphy_enable)(struct rzg2l_csi2 *csi2);
->         int (*dphy_disable)(struct rzg2l_csi2 *csi2);
-> +       const struct rzg2l_csi2_timings *timings;
-> +       unsigned int num_timings;
->         unsigned int min_width;
->         unsigned int min_height;
->         unsigned int max_width;
->         unsigned int max_height;
->         bool has_system_clk;
-> +       bool has_skew_reg;
->  };
->
->  struct rzg2l_csi2_timings {
-> @@ -393,14 +396,14 @@ static int rzg2l_csi2_dphy_enable(struct rzg2l_csi2=
- *csi2)
->         csi2->hsfreq =3D mbps;
->
->         /* Set DPHY timing parameters */
-> -       for (i =3D 0; i < ARRAY_SIZE(rzg2l_csi2_global_timings); ++i) {
-> -               dphy_timing =3D &rzg2l_csi2_global_timings[i];
-> +       for (i =3D 0; i < csi2->info->num_timings; ++i) {
-> +               dphy_timing =3D &csi2->info->timings[i];
->
->                 if (csi2->hsfreq <=3D dphy_timing->max_hsfreq)
->                         break;
->         }
->
-> -       if (i >=3D ARRAY_SIZE(rzg2l_csi2_global_timings))
-> +       if (i >=3D csi2->info->num_timings)
->                 return -EINVAL;
->
->         /* Set D-PHY timing parameters */
-> @@ -413,8 +416,9 @@ static int rzg2l_csi2_dphy_enable(struct rzg2l_csi2 *=
-csi2)
->         rzg2l_csi2_write(csi2, CSIDPHYTIM0, dphytim0);
->         rzg2l_csi2_write(csi2, CSIDPHYTIM1, dphytim1);
->
-> -       /* Enable D-PHY power control 0 */
-> -       rzg2l_csi2_write(csi2, CSIDPHYSKW0, CSIDPHYSKW0_DEFAULT_SKW);
-> +       /* Set the default D-PHY skew adjustment. */
-> +       if (csi2->info->has_skew_reg)
-> +               rzg2l_csi2_write(csi2, CSIDPHYSKW0, CSIDPHYSKW0_DEFAULT_S=
-KW);
->
->         /* Set the EN_BGR bit */
->         rzg2l_csi2_set(csi2, CSIDPHYCTRL0, CSIDPHYCTRL0_EN_BGR);
-> @@ -441,11 +445,14 @@ static int rzg2l_csi2_dphy_enable(struct rzg2l_csi2=
- *csi2)
->  static const struct rzg2l_csi2_info rzg2l_csi2_info =3D {
->         .dphy_enable =3D rzg2l_csi2_dphy_enable,
->         .dphy_disable =3D rzg2l_csi2_dphy_disable,
-> +       .timings =3D rzg2l_csi2_global_timings,
-> +       .num_timings =3D ARRAY_SIZE(rzg2l_csi2_global_timings),
->         .min_width =3D 320,
->         .min_height =3D 240,
->         .max_width =3D 2800,
->         .max_height =3D 4095,
->         .has_system_clk =3D true,
-> +       .has_skew_reg =3D true,
->  };
->
->  static int rzg2l_csi2_dphy_setting(struct v4l2_subdev *sd, bool on)
-> @@ -574,6 +581,7 @@ static const struct rzg2l_csi2_info rzv2h_csi2_info =
-=3D {
->         .max_width =3D 4096,
->         .max_height =3D 4096,
->         .has_system_clk =3D false,
-> +       .has_skew_reg =3D false,
->  };
->
->  static int rzg2l_csi2_mipi_link_setting(struct v4l2_subdev *sd, bool on)
->
-> --
-> 2.56.1
->
->
+Tested on DB410c (MSM8916), DB820c (MSM8996) and IFC6560 (SDA660, with
+Venus enabled in DT): H.264, HEVC (MSM8996) and VP8 encoding with
+GStreamer up to 1280x720, CREATE_BUFS while streaming and encoding after
+a runtime suspend; the H.264 decoder conformance results are unchanged.
+
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+---
+Dmitry Baryshkov (3):
+      media: venus: fix H.264 encoding on HFI 1xx and 3xx
+      media: venus: refuse to add capture buffers while streaming in static mode
+      media: venus: venc: hold a runtime PM reference while queueing buffers
+
+ drivers/media/platform/qcom/venus/helpers.c  | 15 ++++++++++++
+ drivers/media/platform/qcom/venus/helpers.h  |  2 ++
+ drivers/media/platform/qcom/venus/hfi_cmds.c |  8 +++++++
+ drivers/media/platform/qcom/venus/vdec.c     |  2 +-
+ drivers/media/platform/qcom/venus/venc.c     | 34 +++++++---------------------
+ 5 files changed, 34 insertions(+), 27 deletions(-)
+---
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+change-id: 20261221-venus-venc-67fce3cf4577
+prerequisite-change-id: 20260812-venus-8996-1eb92496a45d:v2
+prerequisite-patch-id: 09b7484ca9a91e527f68c53502d436a18eea9980
+prerequisite-patch-id: 9931dcb1f643fb7e6430e038782fe9c5a42761ff
+prerequisite-patch-id: cccc6333b48f2192a0e9f662893d831ec2b8692f
+prerequisite-patch-id: d7085e8e68e72f593a493a4bb506046d8da31df5
+prerequisite-patch-id: 95651c0a562474aa5e1e7fdc32451fea1fe9e7d9
+prerequisite-patch-id: 79f7f3bd2e14ef020dcf80db7c621445e24957b4
+prerequisite-patch-id: 3340f63b2a41a1d75f4ae09a7ed64c8d44fdd50e
+prerequisite-patch-id: 24c414f2918b3c46002fc5aad2860c9485ee0a74
+
+Best regards,
+--  
+With best wishes
+Dmitry
+
