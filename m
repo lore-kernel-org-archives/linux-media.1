@@ -1,91 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797903895;
-	b=Hz1T/5DO6cudsvac8v1egNVaRgNWAg4swGj/xZozfwDKOZKgwNPJ7O7RXjcJDYABWL/y
-	 pzwb3vqpu6OQGrDBL8qEJDVF7jtIN/oobJL9GxQaJl+jimyvmDIfC+GFjj7kJOP7j/4Z9
-	 DVsc5hAWhIadVpCdVGbUlTNR6WkLhk4pyJQFgix/JkkfG+R1mIIBHnf5PbcPYCckv8Yes
-	 1HPyoLbzeiquDcdX8lRAyppEMlKGlAVlp4QwhxGY9Wux4cb4t7wbA+xCi7k6Ymzwz6zU/
-	 jgEnkOJUYr+hb+KN5oh+qoNwxtPMPir7SKfClJv+RNh5G8IM0LBQLpOzvC5kAa+harg==
+	t=1797904058;
+	b=AaYu0F39mwDwOAp+BcZlHW+LPrHbS7D9CBfLpTTO5hmt+hc5cZcheSDLVosTs1HsL2ca
+	 shw58ldxsomwMnLQh20XMI5PyhhH+i87t3j1vstNVtqmS680RXSkxAn8NlRVITG9rRvNp
+	 6goBkc0Z7tyNwrJeDqupEi6R+3b5ieEijPFYgd1c0c99JwBRe2uPapm83KdDwBEFeGy4s
+	 z/YdpoxyDoBl/xLNh+1TZcQRmd+oFVSJOtyB+Lfktqo7krilK34i16zNQYGEuH99B8Pjs
+	 j7w9Xu8rs3ki+yPE6dNP6sHWAiBuHmDrIvhq5zahEIuDpc5Fq22ccHyO8XyBXwD9g9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797903895;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=7vEZGdJ3YKBOvTAHUrObU0IATVNK+AfDtOWFDOWed3s=;
-	b=LH88jeOpIV2S0mEXugM4TI3F95ZeKoPSXXU48BuiE0IYOcMs+imaoz/+9CzDgOiopfyR
-	 6Tdg1bsRjGTR0H7LQNE4qUClzrxpC3NR7uwnoXVLi2TTNC3mABEkgCewmi29ycOTIwoVc
-	 mvxCD0tfL/MMp5PG+KCf/b0MuswHmixqcbUkPh/U93LKdTyIfB5O7VE9rxHR8hu++Mkgb
-	 w68KbGTVuhhXsMeWZEVdaKPBweLJz2M7UuEGGbqP14zVh63bKnL2GGExFYtG2Sdqvlm6i
-	 9pFz8LZJg8ST+rPTcd8TSCjT3UOgHqeKj6iyBJW1mNcSff2PU67eX2xML1zPh/ZpmxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797904058;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=B7dihcTL2DnXlPGXcvFjui2QMPwakFekm5ajBrTcCTo=;
+	b=btHvXWlMjsQG1/iGwqfnqjDFfd7z1hXrsv0HJFc3ivQOhKJ3KifIR1CpP+VwIHaV7ALp
+	 YLr/jbW0Dmcj+PYGAM3Dc0rht7wGK5+kwtKYNFrlSlfNLU/vmhj7+28TkqUxwEQu+VI4C
+	 GM/YF9HQ2LUsMa/O66/NUZAeRxagaPGYBcb/SGs7viWkaViZDsQBrX6SJr0t9bs12eBpp
+	 o+oWNRHook2ku18K85Wgo8cVROFf5V8SP9mKPkAvz1WyJtWKL+8aNLcCFdW769CJiuFDU
+	 5/+rlKScP1tMB0hsSZqU03j4c2VwunSl/iddTUsvteProv2X7BtQu/yKUfgzMPtMqzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S1CvF7rn;
-	arc=none smtp.remote-ip=209.85.167.175
-Received: from mail-oi1-f175.google.com (mail-oi1-f175.google.com [209.85.167.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=PuAwkAs6;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0198606A31A
-	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 01:44:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0198606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D57606A333;
+	Tue, 22 Dec 2026 01:47:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31D57606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S1CvF7rn
-Received: by mail-oi1-f175.google.com with SMTP id 5614622812f47-582f369f7fcso154387b6e.2
-        for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 17:44:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797903893; x=1798508693; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7vEZGdJ3YKBOvTAHUrObU0IATVNK+AfDtOWFDOWed3s=;
-        b=S1CvF7rnFqLgv5Fzv9YuyZ4q9gsDVyzN+4yf9+GQj/u3YKO2L6gw+SN4K3+NmmZCDx
-         DkxNhtZ91yYuX08TegbEQ4YglTbTerhlfLTmgnnhe+G5BnGCGyomuoa/1NhRwjI8nyhO
-         XaqTrxa/vyRzM8EEDBSW9U9Oqcb01jXCyRZqlho3QC3DCL7prCo8MT53A43ZuSIt231p
-         lNscvrgjwJANpIqS14urbnwio9v1qjV5uywqeOWVlMW4/dNQ3A+Si5PJ9LZg3zv2mGbN
-         pbh8l1Wfha6phh7kTnrShwBmiLt9h/9QLe2qDH8FwCF5BPnJSRVn4oLlL0PZ5+Tc/CZo
-         +bWg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797903893; x=1798508693;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7vEZGdJ3YKBOvTAHUrObU0IATVNK+AfDtOWFDOWed3s=;
-        b=QjDkmDxwTRaXQazrGlTrJanliuX+Cq1p6lc6h6gbV146sbjfuVm8jTrw/X5gUIfbVM
-         LwvNWcS6+W1TjAebwHrinJH4ca/147bleoKK2521BOGE4vV3kPeVlDRdFzIRq1i/EL3D
-         fjpifd0jXaLtmMctgzHBvGakPGEdb0MOA6d6S57jkQXNzpCZNj+uxdx3tFFEajm1O9mf
-         rpCvqr/rHLQ/m9ojzm5xpXq2RRpVVso4Qfr/A7C/3T3mUsBUzbdnMeXLjc9HSNZeNrCe
-         zH5aHzxVhfn5QQ2tQcryQFcWosRXOlHUHHrZqW/IgiZosOejnqRU0csWb+fvLU/yHjNd
-         x3mA==
-X-Gm-Message-State: AB4q+uEacFoY5KfcjUMp+oVUtuaOB2EW5y02Mxqn5XY2Iw2UmcupRZOZ
-	w3+a7UQ7+37rjVhl4n8Jvd9yygzMvVnGgSI7S91XZJWFM1VGpJvXwamf
-X-Gm-Gg: AZFdTZeCE/hEhUuJOLO/bkHlSq1uI7JVzQtfqehi1pmVNw1aMxccVPRcgRDot+z5UbV
-	WdJwfGBBaeUzX+vEWwwJ/emsKwu8XU8fF7obYUxqrqeuWM17zWtuKKUt35i8Fon4uuctMHPk6Q0
-	RHH+oS1n9XRnlxW/VUAzQR1FTl2eN/k6QgeHioMeYpDAhyJ+z3LqSwJQw7wF3el4+PXp56XRhri
-	R6TEEVa4JquVNDAG7wSxdBp28KsUUtiCuVVl+4YgxuKEhOXOrfEOZofV+0c/YgQk2x43mwJ8GyZ
-	jbf3+8WocKVpMu+MpTGuXcLaIBUe30ojM8IZ50Tm/5wRu1N1fzz5YU3xiXalj6uhQIt6IH2ocBG
-	rfy/jCk/vj6pM7W4Sw08FgJIROSsl1hU1cFWLYJlrbLlVLTbj19Bb07pk7V0juNaSGPzT2qx9ZD
-	Y5WbzGMLwHPY0NOrd5Z3rqhLVqW4CpsdrpPmUyOZLzAx87idd26iv5G+o3P0MbjCUbScJIvg+re
-	zUaUiyXb8kR4jt8iarSnw2RGcTKq/iCaaqBpUjKxoApbA+QvjRNtNtExObe/6BXTU6GvgRQfszX
-	lbGF+z/Rt+phQLVmL3xN38SC9zKqY5XZ0fcIBsglmlvwwB3bNVd8HiGQQoFRhsv7RDSARmtaKtp
-	XzuyRomoBPaASRmFIMb4QZtqolA==
-X-Received: by 2002:a05:6808:30a8:b0:580:3c18:ff19 with SMTP id 5614622812f47-589a451e398mr496419b6e.24.1797903893457;
-        Mon, 21 Dec 2026 17:44:53 -0800 (PST)
-Received: from localhost (72-8-80-131.grt01-oa11.grt.ne.allofiber.net. [72.8.80.131])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-512097ae65asm8379704fac.6.2026.12.21.17.44.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 17:44:53 -0800 (PST)
-From: James Thomas <jamesrocks311@gmail.com>
-To: Nas Chung <nas.chung@chipsnmedia.com>,
-	Jackson Lee <jackson.lee@chipsnmedia.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org
-Subject: [PATCH] media: chips-media: wave5: Limit the decoder to 31 capture
- buffers
-Date: Tue, 22 Dec 2026 01:44:52 +0000
-Message-ID: <20261222014452.254843-1-jamesrocks311@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=PuAwkAs6
+Received: from LSSP.. (unknown [IPV6:2001:da8:7001:22:849:2643:8365:5f18])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71c2a1d0d;
+	Tue, 22 Dec 2026 09:47:32 +0800 (GMT+08:00)
+From: Guanxin Li <202635561@mail.sdu.edu.cn>
+To: andriy.shevchenko@intel.com
+Cc: error27@gmail.com,
+	dawei.feng@seu.edu.cn,
+	hansg@kernel.org,
+	mchehab@kernel.org,
+	sakari.ailus@linux.intel.com,
+	andy@kernel.org,
+	gregkh@linuxfoundation.org,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	Guanxin Li <202635561@mail.sdu.edu.cn>
+Subject: [PATCH v3 1/2] media: atomisp: Fix scaler descriptor leaks on setup failure
+Date: Tue, 22 Dec 2026 09:47:27 +0800
+Message-ID: <20261222014728.2002253-1-202635561@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -95,65 +62,231 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa29b6eafb003a1kunm6b4b2f3611a07b
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHkJMVk5ITx1IQkJPGkhKGVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJS0tKQR8aQ0FMS0tKQUlJQUNPQkFJTU9IQUNITU5BTh1KQ1
+	lXWRYaDxIVHRRZQVlPS0hVSktJSE5DQ1VKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=PuAwkAs6xLohIKeN7zONcNuIu26pW7PkuJeDK+gzNpqPrXZtBmGpXNGEokVRAmXBLlUINlWtV6AYEuTP5cT67mdQXEZhm8EnPrDldoz6IN/mFeWsdxTf/2kGkIbrJ83fMnqoK1Jcw7csfML5iQpbQPUFQAGI3SoCYYhW/yqDyi4=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=B7dihcTL2DnXlPGXcvFjui2QMPwakFekm5ajBrTcCTo=;
+	h=date:mime-version:subject:message-id:from;
 
-VIDIOC_REQBUFS gives an application up to 32 capture buffers, the default
-limit of videobuf2. If all of them are queued when decoding starts,
-wave5_vpu_dec_register_frame_buffer_ex() refuses them, because it only
-takes fewer than WAVE5_MAX_FBS (32). No picture is ever decoded:
+If allocation of a single-output scaler descriptor fails, the arrays
+allocated so far are leaked. The video and primary capture loaders
+can also return after a scaler allocation or binary lookup fails
+without destroying their local descriptor.
 
-  vdec 130a0000.video-codec: Framebuffer preparation, fail: -22
+Unwind the constructor allocations in reverse order. Destroy the
+descriptor on failure in both loaders and free the video output-stage
+array first if the binary lookup failed. Clear the capture scaler
+count if its binary array could not be allocated, so that the unload
+path does not index a NULL array.
 
-This happens for example with
-
-  ffmpeg -c:v h264_v4l2m2m -num_capture_buffers 32 -i in.mp4 -f null -
-
-Chips&Media's own API has the same limit of 31 frame buffers
-(MAX_FRAMEBUFFER_COUNT), so keep the check and don't hand out more buffers
-than that. vb2_queue.max_num_buffers can't be used for it, since videobuf2
-doesn't accept a value below 32 there.
-
-Tested on a StarFive VisionFive 2 (JH7110, Wave511 decoder), with patches
-for that chip that are not upstream yet: with 32 buffers requested, ffmpeg
-got 0 of 90 frames before and all 90 after.
-
-The problem was found and this patch was prepared with the help of
-Claude (AI).
-
-Fixes: 9707a6254a8a ("media: chips-media: wave5: Add the v4l2 layer")
-Signed-off-by: James Thomas <jamesrocks311@gmail.com>
+Fixes: a49d25364dfb ("staging/atomisp: Add support for the Intel IPU v2")
+Signed-off-by: Guanxin Li <202635561@mail.sdu.edu.cn>
 ---
-I could only test this on the Wave511 of the JH7110, not on a Wave521C, so
-a test on TI hardware would be very welcome.
+Changes in v3:
+ - Unwind the constructor allocations in reverse order and use named
+   cleanup labels in the video and primary capture loaders.
+ - Move the remaining ERR label renames into a separate follow-up.
 
-With 1, 16 and 31 buffers requested, the first 60 decoded pictures are the
-same before and after the patch. v4l2-compliance 1.26.1 gives the same result
-before and after (without streaming tests):
+Changes in v2:
+ - Consolidate post-construction cleanup and correct the Fixes tag.
 
-Total for wave5-dec device /dev/video0: 46, Succeeded: 46, Failed: 0, Warnings: 2
+An experimental static analyzer flagged the error paths. The findings
+were reviewed manually. The leak has not been reproduced at runtime and
+the change has not been tested on AtomISP hardware.
 
- drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/staging/media/atomisp/pci/sh_css.c | 68 ++++++++++++++--------
+ 1 file changed, 43 insertions(+), 25 deletions(-)
 
-diff --git a/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c b/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c
-index 86bc36e..d49b71d 100644
---- a/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c
-+++ b/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c
-@@ -986,8 +986,9 @@ static int wave5_vpu_dec_queue_setup(struct vb2_queue *q, unsigned int *num_buff
- 		sizes[0] = inst_format.plane_fmt[0].sizeimage;
- 		dev_dbg(inst->dev->dev, "%s: size[0]: %u\n", __func__, sizes[0]);
- 	} else if (q->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
--		if (*num_buffers < inst->fbc_buf_count)
--			*num_buffers = inst->fbc_buf_count;
-+		/* wave5_vpu_dec_register_frame_buffer_ex() takes no more */
-+		*num_buffers = min(max(*num_buffers, inst->fbc_buf_count),
-+				   WAVE5_MAX_FBS - 1);
+diff --git a/drivers/staging/media/atomisp/pci/sh_css.c b/drivers/staging/media/atomisp/pci/sh_css.c
+index 4a182dc..195f8c1 100644
+--- a/drivers/staging/media/atomisp/pci/sh_css.c
++++ b/drivers/staging/media/atomisp/pci/sh_css.c
+@@ -4443,6 +4443,7 @@ ia_css_pipe_check_format(struct ia_css_pipe *pipe,
  
- 		for (i = 0; i < *num_planes; i++) {
- 			sizes[i] = inst_format.plane_fmt[i].sizeimage;
-
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
--- 
-2.43.0
-
+ static int load_video_binaries(struct ia_css_pipe *pipe)
+ {
++	struct ia_css_cas_binary_descr cas_scaler_descr = { };
+ 	struct ia_css_frame_info video_in_info, tnr_info,
+ 		       *video_vf_info, video_bds_out_info, *pipe_out_info, *pipe_vf_out_info;
+ 	bool online;
+@@ -4516,8 +4517,6 @@ static int load_video_binaries(struct ia_css_pipe *pipe)
+ 	/* we build up the pipeline starting at the end */
+ 	/* YUV post-processing if needed */
+ 	if (need_scaler) {
+-		struct ia_css_cas_binary_descr cas_scaler_descr = { };
+-
+ 		/* NV12 is the common format that is supported by both */
+ 		/* yuv_scaler and the video_xx_isp2_min binaries. */
+ 		video_bin_out_info.format = IA_CSS_FRAME_FORMAT_NV12;
+@@ -4535,13 +4534,13 @@ static int load_video_binaries(struct ia_css_pipe *pipe)
+ 		if (!mycs->yuv_scaler_binary) {
+ 			mycs->num_yuv_scaler = 0;
+ 			err = -ENOMEM;
+-			return err;
++			goto err_destroy_scaler_desc;
+ 		}
+ 		mycs->is_output_stage = kzalloc_objs(bool,
+ 						     cas_scaler_descr.num_stage);
+ 		if (!mycs->is_output_stage) {
+ 			err = -ENOMEM;
+-			return err;
++			goto err_destroy_scaler_desc;
+ 		}
+ 		for (i = 0; i < cas_scaler_descr.num_stage; i++) {
+ 			struct ia_css_binary_descr yuv_scaler_descr;
+@@ -4554,11 +4553,8 @@ static int load_video_binaries(struct ia_css_pipe *pipe)
+ 							     &cas_scaler_descr.vf_info[i]);
+ 			err = ia_css_binary_find(&yuv_scaler_descr,
+ 						 &mycs->yuv_scaler_binary[i]);
+-			if (err) {
+-				kfree(mycs->is_output_stage);
+-				mycs->is_output_stage = NULL;
+-				return err;
+-			}
++			if (err)
++				goto err_free_output_stage;
+ 		}
+ 		ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
+ 	}
+@@ -4734,6 +4730,13 @@ static int load_video_binaries(struct ia_css_pipe *pipe)
+ 	}
+ 	IA_CSS_LEAVE_PRIVATE("");
+ 	return 0;
++
++err_free_output_stage:
++	kfree(mycs->is_output_stage);
++	mycs->is_output_stage = NULL;
++err_destroy_scaler_desc:
++	ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
++	return err;
+ }
+ 
+ static int
+@@ -5004,6 +5007,7 @@ static int set_num_primary_stages(unsigned int *num,
+ static int load_primary_binaries(
+     struct ia_css_pipe *pipe)
+ {
++	struct ia_css_cas_binary_descr cas_scaler_descr = { };
+ 	bool online = false;
+ 	bool need_pp = false;
+ 	bool need_isp_copy_binary = false;
+@@ -5096,8 +5100,6 @@ static int load_primary_binaries(
+ 						 pipe_out_info->res);
+ 
+ 	if (need_extra_yuv_scaler) {
+-		struct ia_css_cas_binary_descr cas_scaler_descr = { };
+-
+ 		err = ia_css_pipe_create_cas_scaler_desc_single_output(
+ 			  &capt_pp_out_info,
+ 			  pipe_out_info,
+@@ -5111,16 +5113,15 @@ static int load_primary_binaries(
+ 		mycs->yuv_scaler_binary = kzalloc_objs(struct ia_css_binary,
+ 						       cas_scaler_descr.num_stage);
+ 		if (!mycs->yuv_scaler_binary) {
++			mycs->num_yuv_scaler = 0;
+ 			err = -ENOMEM;
+-			IA_CSS_LEAVE_ERR_PRIVATE(err);
+-			return err;
++			goto err_destroy_scaler_desc;
+ 		}
+ 		mycs->is_output_stage = kzalloc_objs(bool,
+ 						     cas_scaler_descr.num_stage);
+ 		if (!mycs->is_output_stage) {
+ 			err = -ENOMEM;
+-			IA_CSS_LEAVE_ERR_PRIVATE(err);
+-			return err;
++			goto err_destroy_scaler_desc;
+ 		}
+ 		for (i = 0; i < cas_scaler_descr.num_stage; i++) {
+ 			struct ia_css_binary_descr yuv_scaler_descr;
+@@ -5133,10 +5134,8 @@ static int load_primary_binaries(
+ 							     &cas_scaler_descr.vf_info[i]);
+ 			err = ia_css_binary_find(&yuv_scaler_descr,
+ 						 &mycs->yuv_scaler_binary[i]);
+-			if (err) {
+-				IA_CSS_LEAVE_ERR_PRIVATE(err);
+-				return err;
+-			}
++			if (err)
++				goto err_destroy_scaler_desc;
+ 		}
+ 		ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
+ 
+@@ -5257,6 +5256,11 @@ static int load_primary_binaries(
+ 	}
+ 
+ 	return 0;
++
++err_destroy_scaler_desc:
++	ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
++	IA_CSS_LEAVE_ERR_PRIVATE(err);
++	return err;
+ }
+ 
+ static int
+@@ -5823,31 +5827,31 @@ static int ia_css_pipe_create_cas_scaler_desc_single_output(
+ 				      descr->num_stage);
+ 	if (!descr->in_info) {
+ 		err = -ENOMEM;
+-		goto ERR;
++		goto out_trace;
+ 	}
+ 	descr->internal_out_info = kmalloc_objs(*descr->internal_out_info,
+ 						descr->num_stage);
+ 	if (!descr->internal_out_info) {
+ 		err = -ENOMEM;
+-		goto ERR;
++		goto err_free_in_info;
+ 	}
+ 	descr->out_info = kmalloc_objs(*descr->out_info,
+ 				       descr->num_stage);
+ 	if (!descr->out_info) {
+ 		err = -ENOMEM;
+-		goto ERR;
++		goto err_free_internal_out_info;
+ 	}
+ 	descr->vf_info = kmalloc_objs(*descr->vf_info,
+ 				      descr->num_stage);
+ 	if (!descr->vf_info) {
+ 		err = -ENOMEM;
+-		goto ERR;
++		goto err_free_out_info;
+ 	}
+ 	descr->is_output_stage = kmalloc_objs(*descr->is_output_stage,
+ 					      descr->num_stage);
+ 	if (!descr->is_output_stage) {
+ 		err = -ENOMEM;
+-		goto ERR;
++		goto err_free_vf_info;
+ 	}
+ 
+ 	tmp_in_info = *in_info;
+@@ -5897,7 +5901,21 @@ static int ia_css_pipe_create_cas_scaler_desc_single_output(
+ 		}
+ 		tmp_in_info = descr->internal_out_info[i];
+ 	}
+-ERR:
++	goto out_trace;
++
++err_free_vf_info:
++	kfree(descr->vf_info);
++	descr->vf_info = NULL;
++err_free_out_info:
++	kfree(descr->out_info);
++	descr->out_info = NULL;
++err_free_internal_out_info:
++	kfree(descr->internal_out_info);
++	descr->internal_out_info = NULL;
++err_free_in_info:
++	kfree(descr->in_info);
++	descr->in_info = NULL;
++out_trace:
+ 	ia_css_debug_dtrace(IA_CSS_DEBUG_TRACE_PRIVATE,
+ 			    "ia_css_pipe_create_cas_scaler_desc() leave, err=%d\n",
+ 			    err);
