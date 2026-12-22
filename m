@@ -1,113 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946915;
-	b=XP3NHk3zWJDlo/K1GMbBU/Owa+r/u+p0ukED2fID0NhSkT55sJRjOBftQsytG2lXTuRW
-	 LgX9SXNMCenIAICDiOEuMX3S6atmTiuWc03Jgt4hYsYPEJUem6Z3fx8sk3aVD+0d+CfyC
-	 MB4SD01VaUVPzWiYEwuxcQE+E5AcBxVPVS0kr/SunTP+6PaajU9vGGU6fUAEaurw/6Lxw
-	 x30OjXIa1b/DrBVDMWJQFXIzNL8HlBND3SEffi6gkWhLDz+eThNKnjzHDl3y5unlVi89v
-	 iepct7Lr16T2xf9xoO2LLmWUo0em5VjTznYrSmkEKtvOk6oHvTl6p/CuDrYWZ7y6Zwg==
+	t=1797947826;
+	b=qou7jjHmvzg0D+ttAwLRq51RkMzcI1TqptlXDx0OROvafcWtwoYCKyF66oU6MsyjMZ9K
+	 MWuueriivQwa2rYfflVqi/eoHQ17ZrXZy22QPTRBKwjj0bWFt+yLak4OPZVNXbgYJ1EsB
+	 VDakyQZ21wu1CjPjpd6GpkL0uP6T138pDO+ITtm6radyHVWg+z/RI8K4dEjnjsxdRLbq6
+	 qpWKjJcpPWUrC/lSCS0kfxB2XSqexcx5ZpH8i2uGSNW1zb9vhbftaPeiVWztFu1x6UKb3
+	 NRe7yPhpi3pMAdrCirk2QyJQaXddsv2mHgSv5p3oFn+W10F1T9d47Nbz0cy+kqIZQqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946915;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=At+W/MdrsaNEDRFbXqVaVfG9nBRqXfkHXBTjBY2wmII=;
-	b=OpomQBaMiEu4ttXdptIsOZDwsTJdbazeASoqneFfUPp/0Fnxe5yQnJhXBjrC9ju+6fZ6
-	 CO4ldxFeOANNZ1AmeXH2byFvVW8ypriGGJynBc3ucMMbhUdgOWGfeal/4rIpSZxSsjOiJ
-	 Ppb5gkT70NhKUDq8MmhM85YkZ3ON8WnMU46NXLeObAjoRZ0FJ2Pdd9lNN9Puftaw7l0b7
-	 QKDHAUc2ktMzMn5B3o9uXS9y8MphfC6hOExZSWAf5hIkQvT7kh665XZWPX4lgKG0Ru/kf
-	 CJoa4YKKxUWu8I34PZUJ/K4BSbj75wh5HhAhBR7WKw3FW5Y5ke86k7G0YxAbNQdmgdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797947826;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=3CejPooNm+IvWSFEsIQphw0suysTyxh3ikJh83YcSMs=;
+	b=2D9tzJJTy+moDazyuPwspyvQOtNaXBZo8KicEglmSU1B4KWD82HXAVLFl7Yh7EKte5Fr
+	 C3tmsZyS0p2sVClpddbQhhjRO2CEfxggNB0k9bMD4lXJklOnA1TppMxupkmT8mPUZ7K83
+	 6vCZG7jpuf7ilGu+4KWeo0OslztFVmapjXK+1sFxp8/EDDONQDnbgQ0bQaKQu3TolRhXx
+	 h1F8gqnOa7S4qakeCS5CCskja0OHEiU/oVIORV1MWkZKY4ifa/qMA1uryPnkRLmdEtaqB
+	 YouH5eQZ/0I9+YxwUhUpxXH4/Aa5pCwlZ9SjFJavOyrMjSoi2ierrSmGvAWLbsXJl8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UhCcFAeW;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=V4qEmJuE;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kHoNgLZY;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 606A2606A68D
-	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 13:41:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 606A2606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7853C606A333
+	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 13:57:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7853C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UhCcFAeW;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=V4qEmJuE
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMDXLH22560886
-	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 13:41:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	At+W/MdrsaNEDRFbXqVaVfG9nBRqXfkHXBTjBY2wmII=; b=UhCcFAeWesm8VJA+
-	78zqmFwdvrdyh4qlxKg9oBUk066r1evMbhNFwVX9HvM6k6L7WRtWP5xU3dRnbged
-	Yx1t5bcHbHjvyDSronwshZheEQ10i5L+0oGMbzRNS97btvxOAVV+BDAvLEoZl3Bt
-	ENjGHjSBmpNRnMzY1bFIaxoguf0Uz+GUyiPgOcfXIH6Qzsl6fpsiu+sFMuXAkNev
-	82KQL6Bp2E2W5WygOoX04VLBIYMLL5XmZO8MpkIm2FAdm1BBv64yEJAjE2FGu1W5
-	4uvKRnPqzRFq7pEHEjIEfMSDVocJN43w0XfoiSpxP5dwE6o1enedCbr//rOdRkTP
-	H6tKtA==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqr308ea0-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 13:41:54 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9538d0fc59aso155581885a.1
-        for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 05:41:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kHoNgLZY
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4efee1d20d1so424151f8f.2
+        for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 05:57:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797946914; x=1798551714; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=At+W/MdrsaNEDRFbXqVaVfG9nBRqXfkHXBTjBY2wmII=;
-        b=V4qEmJuEQDeutXuo0F1jhnSoFV9GXpuOMMp1+al0m43ZY/tB9aMhcOw3ORjod9fIxN
-         CkEgGqYQgkuKF4Gab7wPpPVgCa+LrH1AZMoQBairYE6eN1zfsYOGSQ1f88/8XlJJ4g8H
-         8RGegbn/ETEhks5JbmOgIReMN896WuLfwqgR6noTtp70AcguqMGr3C4G2EPXyzD74xQa
-         86CzA08f9bwfyH3moSFa76CiPszbX4xQGuRhDnlRqVPWo0FMNKlffnz/EQiAAK8ipHe+
-         0paT1ARLLCPagLf2HTSYxt0cIfd/+k9DHdnWEwRKOmUJVa3rpc68f3JGbXBEzwSQ222O
-         khvQ==
+        d=gmail.com; s=20260707; t=1797947825; x=1798552625; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3CejPooNm+IvWSFEsIQphw0suysTyxh3ikJh83YcSMs=;
+        b=kHoNgLZYv16FdE2sSipYFoEqzcR5Q+medZ/R9YL9/yYwqFRKW6Eqfv05cEsBP+Ups6
+         gWCI0vNRD5IMlT2+gH18GnNAbmPMXqM/+I+QYshq2IeNhHSJzCtjeNcsaJ24g25xfPo1
+         ZZeqsLET4Co2/uRseIORMpQu8AWlPBI7KmyKm0b7WP5qDhu4wIhKNdIqV0EoFTDXIlJl
+         vGD1UZhdqSCiId40FAWOWMd5bE20WkKyNfkKQbf/SBuN4OqR1fXUleUZqpxYNkVf6QfP
+         Y+g+YgPPgE4ZtiHqaklKs+6BfR+K6O36LHt01S4CHaU3YLldsiUX3wb4/yEoe+bs3Pc7
+         4cJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797946914; x=1798551714;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=At+W/MdrsaNEDRFbXqVaVfG9nBRqXfkHXBTjBY2wmII=;
-        b=C4MhAq1edShd6i4cDZ1VFRTbpwGLrf72mCBPI5Ijxi/eQ4zFGbodIYMbxGrf0roToJ
-         TUGpvabvQNfruFE3+DQUIY1eAku9jtFeLj3zPgWZabgVMI1/rayIllnvdi7MGBKF0EuV
-         CgoXPVXPLFP63+iOf1yXKeJe7ohqKFiJ3Nl4N/iofGYllcdn5pYv5DS/l/L2MFlqYZ4R
-         Q4OF2s2nJMxvHjrqejErAeTnJSzPHEkb1ZFC+SSiqtNEnAMnYXbwMpWOxNuJG7yKDGUH
-         K2tsXnG9BQQ3caMF/GzbAclDX0cBdV6ZQdXYS1UgwxBSufofpj7k4C6hUEoD88uMCQeE
-         rVvw==
-X-Forwarded-Encrypted: i=1; AL+hErH7euKKeNEq81pCO/Khyte6kMyu059injWQ3uN6RKU1SwMizz4/uV46l4hdvCgNpkMNBpN6ijV2r7VpYA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHwtTS+XWWAmktf+IeCvdRLOO09fM5+hWUZRvVDyplTMWjz4Msw
-	v9G54GCuIbQk2QGdDKhlV5NEiVW0WDbLa0YsBhHO2xT+TfqcNgfApBEhgJ4CdfCZ9UWjzrgZvIc
-	LoS8BRqxCk/F9mC6rAhNa6oUyhSFdr/vavQX6eVDK16KLaP2vjOMEi4158mNI2pwbCw==
-X-Gm-Gg: AZFdTZfoLssVwF4QrNhA4chbgKDUEDaf6FU2KbzEClE9hZhytXQyYXav3yLGdUJkW0C
-	d4kgBLck5o3duqDZN42k/YirtuS1R5Pw+6QxYTSQPxl7vUP3xBb0gOeA9r9pG1amGXE/oxiJZ/c
-	ypb4u/TgHaheymNL76vS1+ouEAMIBcySPWub4jPLg7hwx3T21XZoxjqD7w5Tv5XgLJe25LRjpts
-	6MvjEfP2EDxMWf01npcYZXCyQ5tWF2kMJ9pIXfAUrk4IbtISxuPyUVTqgeS5FnArSqy5T6bPtQ6
-	7XXpUQrnYo2MPheHcftLmwjyvuXNU1VukLxboVyxeQrNS0cMgm7swZYMfF0kjN2WeFnm0XeaCeM
-	dSg/rHnaJo5FwIjBaeeoboNCzV5M6icqiiC3k90F0iXNuFlH1WBwwp0v49v6QJS39sksY9H+4WK
-	Y5/zuNyd9Pm0zDHXH0YLNtigr9q334y6v3rgyXQdtDAWCtsUN2y1cK37rTkf7MwzcRRVQszg5PK
-	fU/O7WMy8sYaQ==
-X-Received: by 2002:a05:620a:a8d6:10b0:94c:b58f:1cc0 with SMTP id af79cd13be357-9562c8c0356mr223656285a.80.1797946913437;
-        Tue, 22 Dec 2026 05:41:53 -0800 (PST)
-X-Received: by 2002:a05:620a:a8d6:10b0:94c:b58f:1cc0 with SMTP id af79cd13be357-9562c8c0356mr223650185a.80.1797946912754;
-        Tue, 22 Dec 2026 05:41:52 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:e0a:830:450:b245:c39b:c5be:3ca9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effa7a9f11sm4944283f8f.15.2026.12.22.05.41.51
+        d=1e100.net; s=20260707; t=1797947825; x=1798552625;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=3CejPooNm+IvWSFEsIQphw0suysTyxh3ikJh83YcSMs=;
+        b=UueRqGQLPA6zwDl2KoAoyztSLD3m/1p/br5l7s7yqZrP+6uuxzkBMZet+8fh74IMvS
+         xCqssRhomngChsWrwpWGNC/AJDU/wIsIUlGP6ALSNfL7Nz3O2LLuHnEZ/tlnlwgX5Eec
+         JA9x3BVNKMhBqx5nTzjBw0ZyjVmcsgl/VG6LfMVNfQLakqinqGXkBVUbRLCeZj/Hroae
+         CWSjvRP59COjuekvCsMg0j3wizYNMwMdblc3iZFA2M5UnV/VCxFZcvQbEKHFqA5bfVMF
+         HrAGfeT2LYfyine5QPo5x+xkVEun38nocZd/jtwvrfyVMh8tkLht/Ehyr46phhm0Cf5V
+         VzBg==
+X-Forwarded-Encrypted: i=1; AL+hErEM1rA9Lg1S1T1y4ehze5XEi8GdzcAGnnBTjmq+RMREpGAeOuUU5SitD4+ITW6DP2wbgqQjSlUuF42jrw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHC4oxj47tnfzqO6Xyiv82d6LsNkH3wnqm4llndbxlz1C32N6f+
+	mUpA+VMDFoN3cCC7aXd5KtYchjIBIf7lcK9jJTbVxTd81UVg5+iDMaSt
+X-Gm-Gg: AZFdTZfvtCic+X6NBosvfWzv20hkZb/BL9svSmyj9uERfHzZ3R2Njha8GyPA5PHe8eX
+	pgX3VNEK3b1JMg0YXkKwyo2nautCiTG1VfQm2o+yQN6yc71W80qeapCaIRLpb5fPa5LGFN166MA
+	Mj67lJ+aAsTOC6KcfkqPveI9XE6jd4Qa5LCm4oAvxZVZ5mqxN6qymqcMsfVALEfuKQc04mvVvxU
+	4uxUaaksod4wckrjRrd1t/1fyWttsBmmikGU+AoaLxte2CIK3siu/w41xIN2+S2Rf4AX7cKZIHR
+	gsqfqnX9kVv9LYXU6Nzuwv6YQgOdX1T8ZBkGK4FAEsAuIH5ZdquLFWdR0yJsD//U95aYhIVl7r+
+	Y5d9bF3FxYW/S84sX+9xjjtW2CGu7SLxpSxv6Nd6+PSTcb9ub5uFmSzgRXiyng0v1vQZr23td2F
+	BNIwWjUEieu4p5ix2XdAZ68ytxtqi8+Te7fCLWzLNpOg+qrELs6UmN+GJJHotfRBDphC36/8kUi
+	sj0yw7mDwHUiGchOHP5R8DmH5l1Pgdne3A3RyWgANp3/CP8QWdW4GMdYd6CMuSknSc/67v9wWro
+	oJvKx68lZo14leXAJQ7kIqMfvArhSvUwtiE8f6XfpxkOLtTc4RdaH8ISB6eTq0hh+98QPhXXC8w
+	PpwxWG6Vk0FNDT1ecaTsrKV+pHxKHWIQfnoH0+vS/1z8kjo4bDlftwGJRLpcYCqUtSJniH9pOv0
+	zLPeTC/YLfgB7Wx0MGhj/Lx1s7WpL0OixqYQ==
+X-Received: by 2002:a05:6000:4283:b0:4ef:dfb5:d641 with SMTP id ffacd0b85a97d-4effb79715emr3614933f8f.4.1797947824819;
+        Tue, 22 Dec 2026 05:57:04 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm3112547f8f.55.2026.12.22.05.57.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 05:41:52 -0800 (PST)
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Tue, 22 Dec 2026 14:41:44 +0100
-Subject: [PATCH v2 2/2] media: qcom: camss: Fix plane size computation for
- line-based video nodes
+        Tue, 22 Dec 2026 05:57:04 -0800 (PST)
+Date: Tue, 22 Dec 2026 16:57:00 +0300
+From: Dan Carpenter <error27@gmail.com>
+To: Paul Kocialkowski <paulk@sys-base.io>
+Cc: Lorenz Barta <lorenz.b.barta@gmail.com>, gregkh@linuxfoundation.org,
+	jernej.skrabec@gmail.com, linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-staging@lists.linux.dev,
+	linux-sunxi@lists.linux.dev, mchehab@kernel.org, mripard@kernel.org,
+	samuel@sholland.org, wens@kernel.org
+Subject: Re: [PATCH] staging: media: sunxi: cedrus: align arguments with open
+ parenthesis
+Message-ID: <ayqBrJuBQRDeLm5u@stanley.mountain>
+References: <ayp0xSla3hptcnmS@stanley.mountain>
+ <20261222132249.54344-1-lorenz.b.barta@gmail.com>
+ <ayp7tLLkgjOO_1Ai@collins>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -117,285 +105,38 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-fix-camss-height-clamping-v2-2-0cf6d4c118f2@oss.qualcomm.com>
-References: <20261222-fix-camss-height-clamping-v2-0-0cf6d4c118f2@oss.qualcomm.com>
-In-Reply-To: <20261222-fix-camss-height-clamping-v2-0-0cf6d4c118f2@oss.qualcomm.com>
-To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Todor Tomov <todor.too@gmail.com>, Hans Verkuil <hverkuil@kernel.org>
-Cc: vijay.tumati@oss.qualcomm.com, linux-media@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Proofpoint-ORIG-GUID: _VGjCGpIPiHihz5rJzyDHsVEmfHEidog
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAzNyBTYWx0ZWRfX9m9uspGlmpfu
- R9D38r3nPnVX7IDKA/qUHAxdsCKbbXIPMKrA2/1eTT/0y/U+5nqoHcoJehkwauPhmZgvvZZNG6V
- s9F/Ny/sKzPX+1fMjMEf6IwOQ3C5Oe8=
-X-Proofpoint-GUID: _VGjCGpIPiHihz5rJzyDHsVEmfHEidog
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAzNyBTYWx0ZWRfX24UUTn9Gvi5p
- ssqBCeh3M0B+pEkA/5XSQLx8y9pw+LSCRFH4gu5aThtKryY64Fns0yvOinda8xBPMKSW+cLwH8Y
- tS4oF6VkPjf0S64J61e74aOWmJPklOoFqiEXGtcOkUfz0ZwQ398dA/NNgZdhl83eD/w83f0KAbo
- xOZ1k/gs6L71WBzApKoTdyc9WrEtZAMJ66ZiBvqzbnLhnEuYx8ovTdGpY7NktDmjaH3qz5lAcku
- pryqN6f5wqcccp9/Ze5EDEaO6koTYg0Q058qmMN2449n00/42vizSQYYLwOFeJOG3+elN02Akyx
- 1ry403BpdI27sa+F3Np2HxguROHN1+C/+aQ8pGoMzp2q9pW/qseyD4AcXTcaNATtXsLdLMZ7nFU
- XQYn7KAOV+99HohPqHyDNkvbyZtT5HRnB1VuBAjwYfrx+7n2wH/68Cwk3Q5lbEUPfyvGvL6JEPw
- 0TnJmRlzgGxsd/q6cjw==
-X-Authority-Analysis: v=2.4 cv=CLu/zhrD c=1 sm=1 tr=0 ts=6b2a7e22 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=KE34YsN6uZTWQxg_K-kA:9 a=QEXdDO2ut3YA:10
- a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_04,2026-12-22_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 impostorscore=0 malwarescore=0 suspectscore=0 spamscore=0
- phishscore=0 adultscore=0 clxscore=1015 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220037
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ayp7tLLkgjOO_1Ai@collins>
 
-On line-based video nodes, sizeimage is capped to 4096 lines, but for
-semi-planar formats the memory plane holds both luma and chroma lines
-(3/2 * height for NV12, 2 * height for NV16). Tall NV12/NV16 frames
-therefore get a truncated buffer, and the VFE writes the chroma plane
-past its end.
+On Tue, Dec 22, 2026 at 02:31:32PM +0100, Paul Kocialkowski wrote:
+> Hi,
+> 
+> Le Tue 22 Dec 26, 14:22, Lorenz Barta a écrit :
+> > On Tue, Dec 22, 2026 at 04:01:57PM +0300, Dan Carpenter wrote:
+> > > On Tue, Dec 22, 2026 at 01:39:43PM +0100, Lorenz Barta wrote:
+> > > > Align multi-line function call arguments with the opening parenthesis in
+> > > > cedrus_device_run() to match the Linux kernel coding style. Some lines
+> > > > exceed 100 columns due to long V4L2 control macro names.
+> > >
+> > > So, you're just exchanging one checkpatch warning for another...  The
+> > > original was better.
+> > 
+> > Hi Dan,
+> > 
+> > Thanks for the review and the explanation. That makes sense — I will
+> > drop this patch and avoid trading checkpatch warnings in the future.
+> 
+> Yes honestly this was done on purpose. The single-tab align is a lot
+> more readable than parenthesis align.
+> 
 
-Two other issues exist in the same computation:
-- The number of plane lines is rounded down, so for NV12 frames with an
-  odd height the buffer is one line too short, and sizeimage is 0 for a
-  1 row frame.
-- The requested bytesperline is clamped to 65528 before being rounded
-  up to the alignment, which can result in 65536 and overflow the 16-bit
-  write master stride.
+Of course kernel policy is aligned, but when you can't do that like
+here, then I prefer two tabs.  That way it's aligned by itself instead
+of with the surrounding code.  (But obviously I'm not going to get too
+terribly bothered about it either way.  Just saying it because you
+brought it up).
 
-Fix this by introducing camss_format_get_plane_bpl() and
-camss_format_get_plane_lines() helpers, and by reworking the line-based
-path so that bytesperline is clamped to an aligned maximum and
-sizeimage is bounded by the number of memory plane lines rather than
-the image height.
-
-Fixes: 7b4aff6f8104 ("media: camss: vfe: Support for frame padding")
-Cc: stable@vger.kernel.org
-Suggested-by: Vijay Tumati <vijay.tumati@oss.qualcomm.com>
-Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
----
- drivers/media/platform/qcom/camss/camss-format.c | 34 ++++++++++
- drivers/media/platform/qcom/camss/camss-format.h |  5 ++
- drivers/media/platform/qcom/camss/camss-video.c  | 84 +++++++++---------------
- 3 files changed, 70 insertions(+), 53 deletions(-)
-
-diff --git a/drivers/media/platform/qcom/camss/camss-format.c b/drivers/media/platform/qcom/camss/camss-format.c
-index 52cb01306ee0..a21dd185f5b8 100644
---- a/drivers/media/platform/qcom/camss/camss-format.c
-+++ b/drivers/media/platform/qcom/camss/camss-format.c
-@@ -11,6 +11,7 @@
- #include <linux/bug.h>
- #include <linux/errno.h>
- #include <linux/lcm.h>
-+#include <linux/math.h>
- 
- #include "camss-format.h"
- 
-@@ -47,6 +48,39 @@ unsigned int camss_format_get_bpl_alignment(const struct camss_format_info *form
- 	return lcm_not_zero(format->mbus_bpp, BITS_PER_BYTE) / BITS_PER_BYTE;
- }
- 
-+/*
-+ * camss_format_get_plane_bpl - Bytes per line of a memory plane
-+ * @format: a pointer to the format
-+ * @plane: memory plane index
-+ * @width: image width in pixels
-+ * @alignment: bytes per line alignment
-+ */
-+u32 camss_format_get_plane_bpl(const struct camss_format_info *format,
-+			       unsigned int plane, u32 width,
-+			       unsigned int alignment)
-+{
-+	u32 bpl = width / format->hsub[plane].numerator *
-+		  format->hsub[plane].denominator * format->bpp[plane] / 8;
-+
-+	return roundup(bpl, alignment);
-+}
-+
-+/*
-+ * camss_format_get_plane_lines - Number of lines of a memory plane
-+ * @format: a pointer to the format
-+ * @plane: memory plane index
-+ * @height: image height in rows
-+ *
-+ * Semi-planar formats store luma and chroma in the same memory plane, so
-+ * this can exceed @height (e.g. 3/2 * @height for NV12).
-+ */
-+u32 camss_format_get_plane_lines(const struct camss_format_info *format,
-+				 unsigned int plane, u32 height)
-+{
-+	return DIV_ROUND_UP(height * format->vsub[plane].denominator,
-+			    format->vsub[plane].numerator);
-+}
-+
- /*
-  * camss_format_find_code - Find a format code in an array
-  * @code: a pointer to media bus format codes array
-diff --git a/drivers/media/platform/qcom/camss/camss-format.h b/drivers/media/platform/qcom/camss/camss-format.h
-index 4f87ac8c4975..f0bf947f0433 100644
---- a/drivers/media/platform/qcom/camss/camss-format.h
-+++ b/drivers/media/platform/qcom/camss/camss-format.h
-@@ -56,6 +56,11 @@ struct camss_formats {
- 
- u8 camss_format_get_bpp(const struct camss_format_info *formats, unsigned int nformats, u32 code);
- unsigned int camss_format_get_bpl_alignment(const struct camss_format_info *f);
-+u32 camss_format_get_plane_bpl(const struct camss_format_info *format,
-+			       unsigned int plane, u32 width,
-+			       unsigned int alignment);
-+u32 camss_format_get_plane_lines(const struct camss_format_info *format,
-+				 unsigned int plane, u32 height);
- u32 camss_format_find_code(u32 *code, unsigned int n_code, unsigned int index, u32 req_code);
- int camss_format_find_format(u32 code, u32 pixelformat, const struct camss_format_info *formats,
- 			     unsigned int nformats);
-diff --git a/drivers/media/platform/qcom/camss/camss-video.c b/drivers/media/platform/qcom/camss/camss-video.c
-index 02f339ace4a3..9c4817634bf0 100644
---- a/drivers/media/platform/qcom/camss/camss-video.c
-+++ b/drivers/media/platform/qcom/camss/camss-video.c
-@@ -23,6 +23,8 @@
- #define CAMSS_FRAME_MIN_HEIGHT		1
- #define CAMSS_FRAME_MAX_HEIGHT_RDI	8191
- #define CAMSS_FRAME_MAX_HEIGHT_PIX	4096
-+/* Max bytesperline for line-based WMs: 16-bit stride in 8-byte words */
-+#define CAMSS_FRAME_MAX_BPL_PIX		65528
- 
- /* -----------------------------------------------------------------------------
-  * Helper functions
-@@ -55,13 +57,10 @@ static int video_mbus_to_pix_mp(const struct v4l2_mbus_framefmt *mbus,
- 	pix->pixelformat = f->pixelformat;
- 	pix->num_planes = f->planes;
- 	for (i = 0; i < pix->num_planes; i++) {
--		bytesperline = pix->width / f->hsub[i].numerator *
--			f->hsub[i].denominator * f->bpp[i] / 8;
--		bytesperline = roundup(bytesperline, alignment);
-+		bytesperline = camss_format_get_plane_bpl(f, i, pix->width, alignment);
- 		pix->plane_fmt[i].bytesperline = bytesperline;
--		pix->plane_fmt[i].sizeimage = pix->height /
--				f->vsub[i].numerator * f->vsub[i].denominator *
--				bytesperline;
-+		pix->plane_fmt[i].sizeimage = bytesperline *
-+				camss_format_get_plane_lines(f, i, pix->height);
- 	}
- 
- 	return 0;
-@@ -475,29 +474,12 @@ static int video_g_fmt(struct file *file, void *fh, struct v4l2_format *f)
- 
- static int __video_try_fmt(struct camss_video *video, struct v4l2_format *f)
- {
-+	struct v4l2_plane_pix_format req[VIDEO_MAX_PLANES] = { };
-+	struct v4l2_pix_format_mplane *pix_mp = &f->fmt.pix_mp;
- 	unsigned int alignment = video->bpl_alignment;
--	u32 max_height = video->line_based ? CAMSS_FRAME_MAX_HEIGHT_PIX :
--					     CAMSS_FRAME_MAX_HEIGHT_RDI;
--	struct v4l2_pix_format_mplane *pix_mp;
- 	const struct camss_format_info *fi;
--	struct v4l2_plane_pix_format *p;
--	u32 bytesperline[3] = { 0 };
--	u32 sizeimage[3] = { 0 };
--	u32 width, height;
--	u32 bpl, lines;
--	int i, j;
--
--	pix_mp = &f->fmt.pix_mp;
--
--	if (video->line_based)
--		for (i = 0; i < pix_mp->num_planes && i < 3; i++) {
--			p = &pix_mp->plane_fmt[i];
--			bytesperline[i] = clamp_t(u32, p->bytesperline,
--						  1, 65528);
--			sizeimage[i] = clamp_t(u32, p->sizeimage,
--					       bytesperline[i],
--					       bytesperline[i] * max_height);
--		}
-+	u32 width, height, max_height, max_bpl;
-+	unsigned int i, j;
- 
- 	for (j = 0; j < video->nformats; j++)
- 		if (pix_mp->pixelformat == video->formats[j].pixelformat)
-@@ -507,12 +489,20 @@ static int __video_try_fmt(struct camss_video *video, struct v4l2_format *f)
- 		j = 0; /* default format */
- 
- 	fi = &video->formats[j];
-+
-+	/* Save the request, pix_mp is rebuilt below */
- 	width = pix_mp->width;
- 	height = pix_mp->height;
-+	memcpy(req, pix_mp->plane_fmt,
-+	       min_t(u8, pix_mp->num_planes, VIDEO_MAX_PLANES) * sizeof(req[0]));
- 
- 	if (!alignment)
- 		alignment = camss_format_get_bpl_alignment(fi);
- 
-+	max_height = video->line_based ? CAMSS_FRAME_MAX_HEIGHT_PIX :
-+					 CAMSS_FRAME_MAX_HEIGHT_RDI;
-+	max_bpl = rounddown(CAMSS_FRAME_MAX_BPL_PIX, alignment);
-+
- 	memset(pix_mp, 0, sizeof(*pix_mp));
- 
- 	pix_mp->pixelformat = fi->pixelformat;
-@@ -520,12 +510,20 @@ static int __video_try_fmt(struct camss_video *video, struct v4l2_format *f)
- 	pix_mp->height = clamp_t(u32, height, 1, max_height);
- 	pix_mp->num_planes = fi->planes;
- 	for (i = 0; i < pix_mp->num_planes; i++) {
--		bpl = pix_mp->width / fi->hsub[i].numerator *
--			fi->hsub[i].denominator * fi->bpp[i] / 8;
--		bpl = roundup(bpl, alignment);
--		pix_mp->plane_fmt[i].bytesperline = bpl;
--		pix_mp->plane_fmt[i].sizeimage = pix_mp->height /
--			fi->vsub[i].numerator * fi->vsub[i].denominator * bpl;
-+		struct v4l2_plane_pix_format *p = &pix_mp->plane_fmt[i];
-+		u32 lines = camss_format_get_plane_lines(fi, i, pix_mp->height);
-+		u32 bpl = camss_format_get_plane_bpl(fi, i, pix_mp->width, alignment);
-+
-+		/* Line-based outputs support userspace-requested padding */
-+		if (video->line_based) {
-+			u32 max_lines = camss_format_get_plane_lines(fi, i, max_height);
-+
-+			bpl = max(bpl, roundup(min(req[i].bytesperline, max_bpl), alignment));
-+			p->sizeimage = clamp(req[i].sizeimage, bpl * lines, bpl * max_lines);
-+		} else {
-+			p->sizeimage = bpl * lines;
-+		}
-+		p->bytesperline = bpl;
- 	}
- 
- 	pix_mp->field = V4L2_FIELD_NONE;
-@@ -536,26 +534,6 @@ static int __video_try_fmt(struct camss_video *video, struct v4l2_format *f)
- 					pix_mp->colorspace, pix_mp->ycbcr_enc);
- 	pix_mp->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(pix_mp->colorspace);
- 
--	if (video->line_based)
--		for (i = 0; i < pix_mp->num_planes; i++) {
--			p = &pix_mp->plane_fmt[i];
--			p->bytesperline = clamp_t(u32, p->bytesperline,
--						  1, 65528);
--			p->sizeimage = clamp_t(u32, p->sizeimage,
--					       p->bytesperline,
--					       p->bytesperline * max_height);
--			lines = p->sizeimage / p->bytesperline;
--
--			if (p->bytesperline < bytesperline[i])
--				p->bytesperline = roundup(bytesperline[i], alignment);
--
--			if (p->sizeimage < p->bytesperline * lines)
--				p->sizeimage = p->bytesperline * lines;
--
--			if (p->sizeimage < sizeimage[i])
--				p->sizeimage = sizeimage[i];
--		}
--
- 	return 0;
- }
- 
-
--- 
-2.53.0
-
+regards,
+dan carpenter
