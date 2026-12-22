@@ -1,111 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797908766;
-	b=2aouoBkbV24p31tLjAJjdz3cbCbvhRu2PUzzpG/2DqYK5rHo2joc2TNU4v/yEkHtSc5e
-	 YMzdKPnR70swwPM0o2lDhG4AZL5vSiUl/joeQ+W09OyT18AoaO72+eNdLTpvoTy0IOjlz
-	 mp+c++tRMFIsNN4/Jzv6XlUX9HsVQqN5DBqh4M/S1/4sSyMrJelbFVuCDaBsRe/VTtZaT
-	 /3d7BoCiO7d71miMIMCJ6TCadvqEPFSy6VbUl0WoxMh5CdXcKKOvtXYth4HvlhK7p6KUf
-	 jq3lWBhaIhPLPbD4dA+s6Jr8U0+m/gMEvrE1qI2jsMTgCXKa78iIsdnQUsuozgZBzxg==
+	t=1797908763;
+	b=PPGiRcSuSEIU0TQsjC+WVa8niu5GZRlmVBU9FY9NwmAbMh0H/2yWLHTGiVliDPo+R2dW
+	 dL/W7mbvYoq3MOP+sL9BOtUTQhzQg+y5Md6aAVQS2Xe/BUJt5AO7rMvlRQ+e9I5qi0bMa
+	 k79IRT8Jo+1Tv/7RQSsa7oU5FFCZL+O8/J9tovWE+X7yBj3XTgzujBvzZDpgHQPZ2pX25
+	 UxfsA9BAMfJbgjZb2wNM6zdm57pMJGQf7PrwF2JuM4xM6v0DwrgsKtM+1p6raxEWwnK/A
+	 u61b2UztE1XINx0TSPMBaARd3YMbIR19gFOnsrq116BtqQFVQYgFHr+RZigrnntk84g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797908766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797908763;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=WBthHFphx+7kuHpjwigyYQMr7j3mSFFf4VrRY/pkEZY=;
-	b=E7UvGrEUKJmOCiUb+zJED5bvREx6HWf0QKadqslXAy0e0mqVU3hSJNECzLwd/2SDa4iu
-	 UQ03jqCz7fSAK5PfpIyv22XFbFLXqrUjhmUaeJ5Xgeyj6fL6q3pWctm7aEE/EfEW77tPj
-	 6R6M0Cl+gwECcT3Y8bn2b+MEW/lqfzwvHfFINWUDvEQFVoRq8TGBtep/Yy109HNU1DZtm
-	 MQw02vLSnEXepujjf65KRsGiteJBkcQsUh93xQvr5/LeIK4TlNZ+gE++Hzp9h49TCFRPT
-	 7ng90u9d+baYeib320x3VAETDwZw7WMdilP+vqvQEKLrIJDFceeQ6JG7nn3AGFtvQkQ==
+	bh=vwICWSgKkG4fW7ae9DcHBe9+D4HN/hkFH4mftlzNAhs=;
+	b=FzyKd7HSHhR063OAgHW0x2P8UFThXC07wtH9g+92n41Ctu4HINtMi57C1oCPvD2Bp6sM
+	 BVGc5lT0laLHXa4RJFyFK3taSvpwPXprvOl8NexzRvmEDR4yTMSGll6xcg4GrWbJTQi+f
+	 RRejk36qwrxnCe1J3nTWBNYRrbV9VGXJXgRMp/sMKBa7ecKUycBytzrz5gywXhdUWSjCy
+	 RGzbDW49sNz772rg2HmAC+rUaIimpsK5AuKHYs8BYa9WERKYrtDeLtVUU8qRghwaUCjxN
+	 U5+9Wfp/qlEBAwwx2lQSKWsa8So+fhecb23pHqLc0s96XnOH3BEWt1If7IZ9kZX/3Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JnAzy0Tu;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="GOw2mmY/";
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="cVu/I63p";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UewLJ6aM;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BEB6606A6A6
-	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 03:06:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BEB6606A6A6
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F9B606A698
+	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 03:06:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17F9B606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JnAzy0Tu;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GOw2mmY/
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM0k38N3065860
-	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 03:06:05 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cVu/I63p;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UewLJ6aM
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM0k2Ru509977
+	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 03:06:02 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	WBthHFphx+7kuHpjwigyYQMr7j3mSFFf4VrRY/pkEZY=; b=JnAzy0TuP21dOjbK
-	GS8QYbgP2hdTyD3167Ozd9x5dCSamacPaqfA10XqaK4nG16NLI/pB0K9jqKBFbM3
-	tktXhwFrTLjT3Baca4jF7ARm9CyfIM/5KqXFhV8jEjXcRiFTBncD17lIGQRbv28V
-	XqWgfLgk0V34Jx0XahJbgjcUcYgdxVxPplnfD77GvBd9Vaq36xAIrvOl+RIPVN3S
-	MDbUl47hNhIHulRP5nP3c7//tRGpw5Rfh43z4j6R7IsigATZ5lGIX/ftNmejQxCe
-	0Nqh9EpgBkVOc4rV1gnOK7FCT7hmWX5a3FqKxWfgMGHh1QTW/WL0JIRnkzrok/2q
-	0pAfBA==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq63pje5e-1
+	vwICWSgKkG4fW7ae9DcHBe9+D4HN/hkFH4mftlzNAhs=; b=cVu/I63pFQEgiQce
+	DQiAvYh8Owls1/+D0Ai36oFJdZlNA/LJjpCEeuTWrmPxhRMNLeRCOKrWKxIoA34p
+	/ibtoWmB6qIOHfsqNNElLsRT7RtxHZIhWXgYi8yhfSmD/ZQvF1dfk+f+SLFqZ4hj
+	QGvGWXEn9bxpyZF3VasIbfhLzH7/cav8EWh55lyA9IGiuaOUSowjheLO1yn5m9Qs
+	lc0ADRAXbnc6WQDK2i6SwJXUdt6vcUXAa8upfVxuokIH6w7vSmNZrr+FbQ/hD6WW
+	6kkNJOP9rOD+TeK40OlI8kvynQlS3486ryltFynJXATajxKuekotG0HRwZk4ocnH
+	JKdlBg==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqbtnguw7-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 03:06:05 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-9547fb7cacbso67938085a.0
-        for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 19:06:05 -0800 (PST)
+	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 03:06:02 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9547fb7cacbso67929985a.0
+        for <linux-media@vger.kernel.org>; Mon, 21 Dec 2026 19:06:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797908764; x=1798513564; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797908761; x=1798513561; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WBthHFphx+7kuHpjwigyYQMr7j3mSFFf4VrRY/pkEZY=;
-        b=GOw2mmY/Wu5TgCUGMD7e851pbCS5amWjNUc+BFd+iSZj5iFEmkwFSs3o7NVxKwh4JK
-         i/AOB1X6rheJFlYFmn5qoBsE8CtqSfF+06z2qnPPMjb7TqUsilwqnlKJoo0cx87lNejU
-         0+j4bKj5G2z67pptyk6IwnD0i6H8YNkg613BlK5hTAAqTmWtaXZserfwTz7PLHw9taOj
-         bR/mxAKDb7RryqvpHMs5PRMxTygR5hDnedPcDn3NXs55mejFInzprSR9+XkvqwI4GMdl
-         gBebgfDOWJx7uvStx5DqM2VfQFHAybcDlHGLB2ryUOecE4SFwViTPzZdDH1SuCXNzIko
-         Qcbg==
+        bh=vwICWSgKkG4fW7ae9DcHBe9+D4HN/hkFH4mftlzNAhs=;
+        b=UewLJ6aMMkFH3qnzQF2iQsZ9l/G/angBROdoCn39TGrQrwGBnnQbVTVduVowV82fEp
+         ugSe+3TKcwSQILQ0V5wLiHCkWmI1KKQKJc1++JIgPRkbEVaiqG9SKdOLWePJOaPO+11S
+         4Tx9orT9yMrCEcvzIQ0fMu73XE2lu5w9d4Zs89f6ANtVxTN9AB6xzBXTVcCYkyHlVqfy
+         J42qgAAA4s9cJRs70RdB0lGVo5qiUtyob8AjoVg8zrUzZuA8laf/U2yTK0yQMg5bxZeV
+         6mPMeUkQR15rz7ATJp4vd8nAXAJoahKzRsVqmbWjH9gFRLgURiEv+r1nbN1sF2pEcpRD
+         cKUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797908764; x=1798513564;
+        d=1e100.net; s=20260707; t=1797908761; x=1798513561;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=WBthHFphx+7kuHpjwigyYQMr7j3mSFFf4VrRY/pkEZY=;
-        b=V1+XnZcG8129xoma9fqECtQ1wZ5ZMnTLrIUEkqDjnDOeu87r0cdDBn+hz0RXsoF0HG
-         KviOW1txx6lJXU2eU3beo8kHldzGpaTA8VL4msWzf3GEIYF3jcqZVTfaAZIQelbS2Msf
-         7uRUsVrk/CPdzfIc7UKTsBQZmwJADG3SMI7Z0bS6G537MJHhZ7TlWXmTJ0m+AJTzwesd
-         bCYbvBMkstA8LX71FmRCqcvglL5XIKz1EhH3mRCTxzLqCmRxfmXeDhmcRXzZOSX10cGr
-         uRGMaqZ/6uR6GwYql7sHDACq1ClvC0wyZ/TVRFf1c7x2frpM+8N8dVEeztW2/OWZX0Hz
-         9TpQ==
-X-Gm-Message-State: AB4q+uEmDXddVgKPBSOBMWbAP/C85PgPTuDgH9OeJQwOFWsK9/qZK5Wr
-	PVyFZwU+B2nHC57UnH1TzVI0Bazd9ErsEWM0CqAKKbPnXfdqrHiuZ9fjOqtONDEu+fcJmYt+JjT
-	ubnI11OVR5nuswm1y88YvDa3u7iAYtbwqhqqN/6hGUGLsNgLF9NNrd7mjvmu76b0ggw==
-X-Gm-Gg: AZFdTZfU4G1HgblaUdW9VGiMT+EXTupXoj+YRYmMaxuPfknUURksVPg0noX4nYtGgak
-	dQ4/PX3a9Q5vyiL80IB/EangOweYKMIQt5pxxxmBgyyNaS+CPthTx6sf99sf7uedPK+BmRHdGkE
-	mbf1Poq1gSlvFFGaBgoFF+i3pHQB7qk42+4IW9PfjmFWNzbdVKZyFHX7tYQokYUgrRCdQcB+Yap
-	JDgZgoQ+fUt4OTFcQblgwXe0QJoY9t8mey4zsEoTWx77mYyrQxoJwKIF3sBMc+oOhumPiV+zgQZ
-	tdhaDW9ZUE6rpqIcW95aY3qiptJzObddmBEflc+Wuw0cM4jimw+2ZW8BDafeySe1HhwFxIQQmQt
-	XHhteLUmSsCpLXr9cMfaa2LBqCYSgMi5l2pV84g4JP+qoIrDP9hFU6uuFgLGU1mimIbekAGXR1q
-	AUdlxEmnh9vyMTCCghXVo2RXbqinRlcAW8q49J+bq+xz6yWxK8+PzNcS9H3yNGJvPKgVg0a/8r
-X-Received: by 2002:a05:620a:4556:b0:955:5da4:5ecf with SMTP id af79cd13be357-9562a6c6051mr102733085a.26.1797908764284;
-        Mon, 21 Dec 2026 19:06:04 -0800 (PST)
-X-Received: by 2002:a05:620a:4556:b0:955:5da4:5ecf with SMTP id af79cd13be357-9562a6c6051mr102728385a.26.1797908763720;
-        Mon, 21 Dec 2026 19:06:03 -0800 (PST)
+        bh=vwICWSgKkG4fW7ae9DcHBe9+D4HN/hkFH4mftlzNAhs=;
+        b=f6n8Bl+FAHEbjBxH/YQh/xbUUxdoP8sTbuUsEJCyJSznyGAnb46IEQBIAn5MlmOLJ3
+         RBdYd8N6U3QelXm7o+MBkgdcgycm0m4MBxzOBFyg0xXe1aN7ttpZ2VpW3rTNk4L3o9be
+         oqf5VIOn92Ck2haO7qi+rWsc7cy9u49kBtN1Om7aGweHfZYJ+st/buj4tnlNBHFPqti1
+         259m0xEn2hqR0ON4vUCC9KaxzzCkxKBCjjv4xIxz9BHRh5AIJx9Lsl+4bE8gqSuFvPhp
+         xzMUqKp88/fzHa3UaiEOgIxCa1C5G6b21oKODItB+elJiDGzCRtD/qY2pr6DHyI9U1I+
+         02dQ==
+X-Gm-Message-State: AB4q+uEcwcrtAf5qBcS+uChheZmQqleU5SiysvtaWITICuoIifElTOHR
+	mhvaQUMZeT7xRLb3CatwOA8FmVPJoa9l2JFSED6lh+YafGFptHbwmkZgrJzp9xdK3zknDFlFo2b
+	+rPgIylr+nJnouQvOP4CODbp92cxAVKlGyS7nHESzN7r7J7QKWe7rNshJtD/RxCVNJw==
+X-Gm-Gg: AZFdTZfMqy+aRBrFfC6t9xXGXBf+g+ft7yyPR7HY/BxIdRtQDwn2f6aMlzUCiIEQXIV
+	cHXahWgy+ztjpiHDxwD10DbZhaFw6nmsT1nbwKr8ZeyOTukMds2uF/0PlA7NzEqCwQvXen3zEX9
+	WZmdy5rKzylk4TTLE1/Vm0dv1R9hBvNfbD1/+/rUwVQwXut6N6vM2Hmt4hpAOeZ8pLI3Q3Pyp+9
+	8XgCINCUCVtt8FVekUXVn79h0HODw2C+KobppfyB5UhZZA2T0sA5aiVQedNsKYuhspjAUsHpPu5
+	narGDx2GKy5qGAu3arbOv6Sqc+qRWLRCuWytPy45tIFCWX2p+jt6UvHsH6krElS6ENAboPiPVn7
+	IZaDYL5Ag0YuHSMp9d8MB9jsqn1JRdqCm3oezn8VLvi82QFoElS4sxBeDmDCgGKDUED9Zyzxd4v
+	cqOADDik0RtLUddnzK/USbxlCEbZQR6hgrnhHtrq568kibS13aKfi0RIwrmlLPoE/6bRaQqOuU
+X-Received: by 2002:a05:620a:2587:b0:94e:9214:31e0 with SMTP id af79cd13be357-95627d1617emr103089485a.4.1797908761121;
+        Mon, 21 Dec 2026 19:06:01 -0800 (PST)
+X-Received: by 2002:a05:620a:2587:b0:94e:9214:31e0 with SMTP id af79cd13be357-95627d1617emr103085285a.4.1797908760590;
+        Mon, 21 Dec 2026 19:06:00 -0800 (PST)
 Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57ea0a49csm1815411e87.62.2026.12.21.19.06.00
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57ea0a49csm1815411e87.62.2026.12.21.19.05.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 19:06:02 -0800 (PST)
+        Mon, 21 Dec 2026 19:05:57 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Tue, 22 Dec 2026 05:05:38 +0200
-Subject: [PATCH v2 6/7] media: venus: report the frame size of the codec
- being enumerated
+Date: Tue, 22 Dec 2026 05:05:37 +0200
+Subject: [PATCH v2 5/7] media: venus: vdec: stay in split mode once a
+ session has entered it
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -117,7 +117,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-venus-8996-v2-6-08c60b614b83@oss.qualcomm.com>
+Message-Id: <20261222-venus-8996-v2-5-08c60b614b83@oss.qualcomm.com>
 References: <20261222-venus-8996-v2-0-08c60b614b83@oss.qualcomm.com>
 In-Reply-To: <20261222-venus-8996-v2-0-08c60b614b83@oss.qualcomm.com>
 To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
@@ -130,274 +130,88 @@ Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         linux-kernel@vger.kernel.org,
         Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9245;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1870;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=lK4hQraArrrmOH3UwGI2mVLw6Pz1Jmrz/yXNzw7r9AE=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrKekFiibgGzSII52VqWSB0KjTmA3bYrEy8zZoE
- JHbKWIHiCuJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCaynpBQAKCRCLPIo+Aiko
- 1baOB/9BiwvN3av2NNLXN2nTBWRb7xG7tpDOpV0up0HATctBGLdfWIRmgtNcU0guBqBXkKmakGU
- aZOvIQN6KRTLLlRRq/ymDanM6beORYsU/5B9Y7Vn08tCx4SMtKZ1ur+WVUlSEziAjovsJcDDweD
- cfCP+GjxYEvNusozwLL/eK2K5k7Qc6n4OgsC3iULHJr2nTsgMyMFshMSZVn/BlTMvYIt21QteMY
- i2BoAwJTVWJwKUXsQY+aQLtI40PhvFit34YNcPiXRosRo1Up03oueI8ATgw8Ui8M4SpV+rmCt/2
- juY6WvwUTBOY5mSxBy+S7GfFoNJwBN42dBvRYdlG9wJOIXlR
+ bh=UFWLfDS4ES8ytUKN1julZoJf6pRoId41MdM3hUAB8WQ=;
+ b=kA0DAAoBizyKPgIpKNUByyZiAGsp6QSg7i58uu2GLLgojcuHL7gTIb6uwdyJMTFIz0GyqmWKj
+ IkBMwQAAQoAHRYhBExwhJVcsmNW8LiVf4s8ij4CKSjVBQJrKekEAAoJEIs8ij4CKSjVTgAH/jlv
+ g3HbIzlPmFXQ1bzKqz8gQeNtuL7Q5zJpmSVutGz+DliC8zRkGVbV23bs4YlgRd9HozhsDb74GRA
+ +zCXi2V/vDPQ25QfKCW11oqRNOYEegMHG7qz/At+UhSU3PVOVNbZ935/ML0v5wCj9v+VVSDJvsU
+ mnW/5NQbExZBr1gOmpmrGpXjxz6MV/v1FL+XcrUUXu+Fm4xtsBKF6yV2sOHDkuSvvYgcc0gRkYI
+ AETdoDXvec+vqxV3NqTQckuKrzZ3qozWt6DaFjlViRh7fO94lLwdJ6XENB37mXKXT4wq+YUDbuZ
+ 9CeQ0F8Qq+OTpvER9qiZkaKTnw5RHHgDhSw4UTM=
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Authority-Analysis: v=2.4 cv=Su0Fe/O0 c=1 sm=1 tr=0 ts=6b29e91d cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-ORIG-GUID: vAGG-GY8qm2kDTcduZnw8PyU_-Th4sGL
+X-Authority-Analysis: v=2.4 cv=UNxIjyfy c=1 sm=1 tr=0 ts=6b29e91a cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8
- a=0qfY_6jyO9bWhK6D_-EA:9 a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAwOSBTYWx0ZWRfX8wbl9wzl9CIN
- A7FvkE2hMQoNiYzk8Gm7iCcm72OvmKGwra8iPyBT2AXDGdYlQF9/t2lKxXsExPN1A/P0BMaryYF
- bgcMD9okMF8biofTW0Sbzu/dgBqnZuE=
-X-Proofpoint-GUID: 1dJ9Oj6OIvcprJyYO8LhRv7HMIhbHcv0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAwOSBTYWx0ZWRfX8H8Rmf4BFFqs
- +UybJuCgzfpLIZ2Pduacpd7TkBSv8pwXWsQDPzBH3HLzvGv3m2iY+ABaNFxxfcURAdf1tkoF+Cc
- /uxptrsZb+l+HtAeA4njtNVfluWSb9iHeJvtYFkg/pCi3VvKbaNsVyusZtNyGCfgDm513vO2MGi
- xr9UBq4xn62UbQX0LAMZXQ5xZBGTCwc566WYBWFvYnBEk4RZKYPKBGaGgLz2gTOouTSM0GSob7e
- 2kaPPmAgWyr1H3Kgzw6s/lnIqwy3W62iolfbL48tufJfifj+PX0ThhjjKZym5CMVktspQH/38LI
- ii619nbffvLYQdnU50bv0GNhEkV0d8v5Wy66bbT8AG3wcU9kV4E+PIa2I0IsfruelVFH5e823kV
- X9WxZag+9UpO12+lBM+w8yTRsgdFicAfCfUbmT3jC5fi9vksEWZtseoAB30sPujTQnCL5CkYFH2
- fX8s8xKWiHYwjpq3pKg==
-X-Proofpoint-ORIG-GUID: 1dJ9Oj6OIvcprJyYO8LhRv7HMIhbHcv0
+ a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8
+ a=u1_7pvm1po45IwlhK90A:9 a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAwOSBTYWx0ZWRfXw5ShrwE8+kTb
+ nNBQiBwM7f0z1o9W2XobUEb8GEeF/73Smm8Mdf1fvCzLj58iAqnC3bkDvxe+ByKPSoU3MKQJ2Kt
+ SgT1EIKH48lwfA92A6HX2XV2CMN+QdE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAwOSBTYWx0ZWRfX/u8NJsA9owS9
+ ns0P5tPlHdocX26uAyEMw2iRtFY5CUsFUW4oLimLfTv11y9lX6aFFTEZATofeFaPQU6dfqx727h
+ P839BLSUC/pwbXkCCNX2AqQ4E4Bx6gA4Ac3F5eyo4R+0xE66bxjK7A33O4J7GJqxU7KR37Taqda
+ aKjXug12mCu1/yZr8CAomOl1IbU2iHBbAYCcrzRrUDoyCe6kZj1xigOj1DIOlVkcayOx35K9rFN
+ qEJUmhnDVwPTgjxHGEWAoNTY2tcmgZhLadm8soS8SvK+L1MyRXKt5kZ4TeKhpZXhb809WenIB0N
+ 1daIaQLcqC5caBSJJ8UxkfzWiy5AG5dFlakNma/SQG2c+YKnAbU7YdrXXqs1Ymw3uoNb68K07H6
+ F9pBohqcNjFaLe1FyqOroooP/fc9IFov/C9wbxcDWjfubGUjnk568nFSf0COUeSg2lKDBNiLvJU
+ O7mxw/CcKRypgC6o9rQ==
+X-Proofpoint-GUID: vAGG-GY8qm2kDTcduZnw8PyU_-Th4sGL
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-22_01,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 phishscore=0 suspectscore=0
- lowpriorityscore=0 spamscore=0 clxscore=1015 bulkscore=0 impostorscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ lowpriorityscore=0 adultscore=0 priorityscore=1501 suspectscore=0
+ impostorscore=0 bulkscore=0 spamscore=0 malwarescore=0 clxscore=1015
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612220009
 
-VIDIOC_ENUM_FRAMESIZES takes the pixel format to describe from
-userspace, but both vdec and venc answer it out of frame_width_min() and
-friends, which resolve the capabilities through inst->hfi_codec, the
-codec the instance is currently set to. Enumerating any format other
-than that one therefore returns the limits of an unrelated codec: on a
-freshly opened decoder, which starts out as H.264, asking about MPEG-2
-reports the H.264 limits rather than the MPEG-2 ones the firmware
-describes.
+On Venus 3xx the decoder only uses split mode, with a UBWC DPB on
+OUTPUT and the linear frames on OUTPUT2, above 1080p. A stream whose
+resolution crosses that threshold therefore leaves split mode when it
+shrinks and re-enters it when it grows again. The VP9 resize vectors
+(vp90-2-14-resize-*fp-tiles*) switch between 432x240 and 4096x2304 that
+way several times per stream.
 
-Resolve the capabilities through the format being enumerated instead,
-falling back to the codec in use for the raw formats, which have no
-codec of their own. Both drivers now share one helper, and
-venus_helper_check_codec() uses the pixel format to codec mapping that
-hfi.c already has instead of carrying a copy of it.
+The firmware does not survive re-entering split mode within a session.
+Its two-stage lockstep pipeline is not re-armed: it reports a NULL VPP
+frame info and starts VPP on the poison handle 0xdeaddead, after which
+the decode either fails or the firmware writes to IOVA 0 and triggers
+an SMMU fault.
+
+Once a session has used OUTPUT2, keep it in split mode for the rest of
+its life. The smaller resolutions decode fine that way. On MSM8996 this
+makes 24 more fluster VP9 vectors pass, with no change in the H.264,
+HEVC, VP8 and MPEG-2 results. Always using split mode instead is not
+an option, as it breaks field and MBAFF H.264 streams.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/media/platform/qcom/venus/helpers.c    | 64 ++++++++++++--------------
- drivers/media/platform/qcom/venus/helpers.h    |  2 +
- drivers/media/platform/qcom/venus/hfi.c        |  4 +-
- drivers/media/platform/qcom/venus/hfi.h        |  1 +
- drivers/media/platform/qcom/venus/hfi_parser.h | 12 +++--
- drivers/media/platform/qcom/venus/vdec.c       |  7 +--
- drivers/media/platform/qcom/venus/venc.c       |  7 +--
- 7 files changed, 45 insertions(+), 52 deletions(-)
+ drivers/media/platform/qcom/venus/vdec.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/media/platform/qcom/venus/helpers.c b/drivers/media/platform/qcom/venus/helpers.c
-index f09abdac68a8..7a2023883b74 100644
---- a/drivers/media/platform/qcom/venus/helpers.c
-+++ b/drivers/media/platform/qcom/venus/helpers.c
-@@ -42,43 +42,10 @@ bool venus_helper_check_codec(struct venus_inst *inst, u32 v4l2_pixfmt)
- {
- 	struct venus_core *core = inst->core;
- 	u32 session_type = inst->session_type;
--	u32 codec;
-+	u32 codec = hfi_to_codec_type(v4l2_pixfmt);
- 
--	switch (v4l2_pixfmt) {
--	case V4L2_PIX_FMT_H264:
--		codec = HFI_VIDEO_CODEC_H264;
--		break;
--	case V4L2_PIX_FMT_H263:
--		codec = HFI_VIDEO_CODEC_H263;
--		break;
--	case V4L2_PIX_FMT_MPEG1:
--		codec = HFI_VIDEO_CODEC_MPEG1;
--		break;
--	case V4L2_PIX_FMT_MPEG2:
--		codec = HFI_VIDEO_CODEC_MPEG2;
--		break;
--	case V4L2_PIX_FMT_MPEG4:
--		codec = HFI_VIDEO_CODEC_MPEG4;
--		break;
--	case V4L2_PIX_FMT_VC1_ANNEX_G:
--	case V4L2_PIX_FMT_VC1_ANNEX_L:
--		codec = HFI_VIDEO_CODEC_VC1;
--		break;
--	case V4L2_PIX_FMT_VP8:
--		codec = HFI_VIDEO_CODEC_VP8;
--		break;
--	case V4L2_PIX_FMT_VP9:
--		codec = HFI_VIDEO_CODEC_VP9;
--		break;
--	case V4L2_PIX_FMT_XVID:
--		codec = HFI_VIDEO_CODEC_DIVX;
--		break;
--	case V4L2_PIX_FMT_HEVC:
--		codec = HFI_VIDEO_CODEC_HEVC;
--		break;
--	default:
-+	if (!codec)
- 		return false;
--	}
- 
- 	if (session_type == VIDC_SESSION_TYPE_ENC && core->enc_codecs & codec)
- 		return true;
-@@ -90,6 +57,33 @@ bool venus_helper_check_codec(struct venus_inst *inst, u32 v4l2_pixfmt)
- }
- EXPORT_SYMBOL_GPL(venus_helper_check_codec);
- 
-+/*
-+ * Report the frame size of the codec being enumerated, which is not
-+ * necessarily the one the instance is currently set to.  A raw format maps to
-+ * no codec of its own and is described by the coded format in use.
-+ */
-+void venus_helper_get_frame_sizes(struct venus_inst *inst, u32 v4l2_pixfmt,
-+				  struct v4l2_frmsize_stepwise *fsize)
-+{
-+	struct venus_core *core = inst->core;
-+	u32 dom = inst->session_type;
-+	u32 codec = hfi_to_codec_type(v4l2_pixfmt) ?: inst->hfi_codec;
-+
-+	fsize->min_width = get_codec_cap(core, codec, dom,
-+					 HFI_CAPABILITY_FRAME_WIDTH, WHICH_CAP_MIN);
-+	fsize->max_width = get_codec_cap(core, codec, dom,
-+					 HFI_CAPABILITY_FRAME_WIDTH, WHICH_CAP_MAX);
-+	fsize->step_width = get_codec_cap(core, codec, dom,
-+					  HFI_CAPABILITY_FRAME_WIDTH, WHICH_CAP_STEP);
-+	fsize->min_height = get_codec_cap(core, codec, dom,
-+					  HFI_CAPABILITY_FRAME_HEIGHT, WHICH_CAP_MIN);
-+	fsize->max_height = get_codec_cap(core, codec, dom,
-+					  HFI_CAPABILITY_FRAME_HEIGHT, WHICH_CAP_MAX);
-+	fsize->step_height = get_codec_cap(core, codec, dom,
-+					   HFI_CAPABILITY_FRAME_HEIGHT, WHICH_CAP_STEP);
-+}
-+EXPORT_SYMBOL_GPL(venus_helper_get_frame_sizes);
-+
- static void free_dpb_buf(struct venus_inst *inst, struct intbuf *buf)
- {
- 	ida_free(&inst->dpb_ids, buf->dpb_out_tag);
-diff --git a/drivers/media/platform/qcom/venus/helpers.h b/drivers/media/platform/qcom/venus/helpers.h
-index 358e4f39c9c0..80d623db106c 100644
---- a/drivers/media/platform/qcom/venus/helpers.h
-+++ b/drivers/media/platform/qcom/venus/helpers.h
-@@ -12,6 +12,8 @@ struct venus_inst;
- struct venus_core;
- 
- bool venus_helper_check_codec(struct venus_inst *inst, u32 v4l2_pixfmt);
-+void venus_helper_get_frame_sizes(struct venus_inst *inst, u32 v4l2_pixfmt,
-+				  struct v4l2_frmsize_stepwise *fsize);
- struct vb2_v4l2_buffer *venus_helper_find_buf(struct venus_inst *inst,
- 					      unsigned int type, u32 idx);
- void venus_helper_change_dpb_owner(struct venus_inst *inst,
-diff --git a/drivers/media/platform/qcom/venus/hfi.c b/drivers/media/platform/qcom/venus/hfi.c
-index 675e6fd1e9fa..76640545688a 100644
---- a/drivers/media/platform/qcom/venus/hfi.c
-+++ b/drivers/media/platform/qcom/venus/hfi.c
-@@ -17,7 +17,7 @@
- 
- #define TIMEOUT		msecs_to_jiffies(1000)
- 
--static u32 to_codec_type(u32 pixfmt)
-+u32 hfi_to_codec_type(u32 pixfmt)
- {
- 	switch (pixfmt) {
- 	case V4L2_PIX_FMT_H264:
-@@ -209,7 +209,7 @@ int hfi_session_init(struct venus_inst *inst, u32 pixfmt)
- 	if (inst->state != INST_UNINIT)
- 		return -EALREADY;
- 
--	inst->hfi_codec = to_codec_type(pixfmt);
-+	inst->hfi_codec = hfi_to_codec_type(pixfmt);
- 	reinit_completion(&inst->done);
- 
- 	ret = ops->session_init(inst, inst->session_type, inst->hfi_codec);
-diff --git a/drivers/media/platform/qcom/venus/hfi.h b/drivers/media/platform/qcom/venus/hfi.h
-index 0338841d5992..e1228c6af5f2 100644
---- a/drivers/media/platform/qcom/venus/hfi.h
-+++ b/drivers/media/platform/qcom/venus/hfi.h
-@@ -146,6 +146,7 @@ int hfi_create(struct venus_core *core, const struct hfi_core_ops *ops);
- void hfi_destroy(struct venus_core *core);
- void hfi_reinit(struct venus_core *core);
- 
-+u32 hfi_to_codec_type(u32 pixfmt);
- int hfi_core_init(struct venus_core *core);
- int hfi_core_deinit(struct venus_core *core, bool blocking);
- int hfi_core_suspend(struct venus_core *core);
-diff --git a/drivers/media/platform/qcom/venus/hfi_parser.h b/drivers/media/platform/qcom/venus/hfi_parser.h
-index 5751d0140700..bcd11e7a9c1c 100644
---- a/drivers/media/platform/qcom/venus/hfi_parser.h
-+++ b/drivers/media/platform/qcom/venus/hfi_parser.h
-@@ -12,14 +12,14 @@ u32 hfi_parser(struct venus_core *core, struct venus_inst *inst,
- #define WHICH_CAP_MAX	1
- #define WHICH_CAP_STEP	2
- 
--static inline u32 get_cap(struct venus_inst *inst, u32 type, u32 which)
-+static inline u32 get_codec_cap(struct venus_core *core, u32 codec, u32 domain,
-+				u32 type, u32 which)
- {
--	struct venus_core *core = inst->core;
- 	struct hfi_capability *cap = NULL;
- 	struct hfi_plat_caps *caps;
- 	unsigned int i;
- 
--	caps = venus_caps_by_codec(core, inst->hfi_codec, inst->session_type);
-+	caps = venus_caps_by_codec(core, codec, domain);
- 	if (!caps)
- 		return 0;
- 
-@@ -47,6 +47,12 @@ static inline u32 get_cap(struct venus_inst *inst, u32 type, u32 which)
- 	return 0;
- }
- 
-+static inline u32 get_cap(struct venus_inst *inst, u32 type, u32 which)
-+{
-+	return get_codec_cap(inst->core, inst->hfi_codec, inst->session_type,
-+			     type, which);
-+}
-+
- static inline u32 cap_min(struct venus_inst *inst, u32 type)
- {
- 	return get_cap(inst, type, WHICH_CAP_MIN);
 diff --git a/drivers/media/platform/qcom/venus/vdec.c b/drivers/media/platform/qcom/venus/vdec.c
-index 5116eecc8573..d2f4767fe976 100644
+index c012f550cd31..5116eecc8573 100644
 --- a/drivers/media/platform/qcom/venus/vdec.c
 +++ b/drivers/media/platform/qcom/venus/vdec.c
-@@ -536,12 +536,7 @@ static int vdec_enum_framesizes(struct file *file, void *fh,
+@@ -792,6 +792,13 @@ static int vdec_output_conf(struct venus_inst *inst)
+ 	if (width > 1920 && height > ALIGN(1080, 32))
+ 		ubwc = true;
  
- 	fsize->type = V4L2_FRMSIZE_TYPE_STEPWISE;
- 
--	fsize->stepwise.min_width = frame_width_min(inst);
--	fsize->stepwise.max_width = frame_width_max(inst);
--	fsize->stepwise.step_width = frame_width_step(inst);
--	fsize->stepwise.min_height = frame_height_min(inst);
--	fsize->stepwise.max_height = frame_height_max(inst);
--	fsize->stepwise.step_height = frame_height_step(inst);
-+	venus_helper_get_frame_sizes(inst, fsize->pixel_format, &fsize->stepwise);
- 
- 	return 0;
- }
-diff --git a/drivers/media/platform/qcom/venus/venc.c b/drivers/media/platform/qcom/venus/venc.c
-index 3c7c24dd7159..5830b8c5a813 100644
---- a/drivers/media/platform/qcom/venus/venc.c
-+++ b/drivers/media/platform/qcom/venus/venc.c
-@@ -456,12 +456,7 @@ static int venc_enum_framesizes(struct file *file, void *fh,
- 	if (fsize->index)
- 		return -EINVAL;
- 
--	fsize->stepwise.min_width = frame_width_min(inst);
--	fsize->stepwise.max_width = frame_width_max(inst);
--	fsize->stepwise.step_width = frame_width_step(inst);
--	fsize->stepwise.min_height = frame_height_min(inst);
--	fsize->stepwise.max_height = frame_height_max(inst);
--	fsize->stepwise.step_height = frame_height_step(inst);
-+	venus_helper_get_frame_sizes(inst, fsize->pixel_format, &fsize->stepwise);
- 
- 	return 0;
- }
++	/*
++	 * The firmware cannot re-enter split mode within a session once
++	 * OUTPUT2 was disabled.
++	 */
++	if (inst->opb_buftype == HFI_BUFFER_OUTPUT2)
++		ubwc = true;
++
+ 	/* For Venus v4/v6 UBWC format is mandatory */
+ 	if (IS_V4(core) || IS_V6(core))
+ 		ubwc = true;
 
 -- 
 2.47.3
