@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.41.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797951807;
-	b=xY6Woq9rq3qxFnkzZIsd/uhFul/SD2uEffWm85TnjLuvnyeEf4k9Pt2tQGaRx6QH8SZh
-	 hQKzH5zNWXMh/f9gNKQl19At3tpl8s7AZEWcyruVYHLBsmNF5wvZEYQLMwiILb9B02kVF
-	 rNuyGlmZkJvD6M+YjDHuCwVKTsqPMi6agcyvSObN0JL2FzaxL08BKiLz4PPgSy8HH4gLI
-	 uWsJYZ+NIxmUGuV8qnHY1MDX9rgiSpDTO3LO/vFHdsgbbxW1xSjTk5l7yXHGdufpWCusI
-	 Dh0toktgYIcC2T7mTAjKOMiCtpxgmrZYaW3fkL2YSLM6Re0ljbPRn7YRNmfwXDxGuRg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797951807;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Spam-Score:X-Spam-Bar:X-Spam-Report;
-	bh=UuDbaW9BXRQFbb96b1EKZErxF7lcyra6BeQjVPOSWSI=;
-	b=LVXPkgHeg7VHCcbNIEWkvmBVIZ/Z0cODAkhLK+ULogP0xdJUEId62qKkB8oLXmn31gZC
-	 F6rza4d3ZtYUjkIvK3JmFyo6tmS71OX8R8X3udmBhunqmE80QMJa0U67kfrCl5vqXIgxv
-	 HAgzGxicfYqAgeQFF+0cY005QsA5FWNw2EwX36HyPJdyndD+H5knPHS5ocCwd6Y0J3Ck6
-	 BSOW5M3s04jfJfGe7MHn4OKizAAAKU+FV5+kZY7DlI7yv0JNfrYIp3iddruHqIzzlZf91
-	 cTnpfVAQnOEOwcvKSyNalPE888ClSlyxAK/xHkSzjohTfMM6p6o9GVuwmgSthf2r1ug==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=emfend.at;
-	spf=pass smtp.mailfrom=emfend.at;
-	dkim=pass header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=ZcQ2aPXc;
-	arc=none smtp.remote-ip=168.119.41.54
-Received: from lx20.hoststar.hosting (lx20.hoststar.hosting [168.119.41.54])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797951915;
+	b=DevYg7UIKVpYSB+qRLvnRTgL2VFOLEo/Fdb/35BqIJDz9DGgHxHfQOJKHQ7Ybx4VIvGv
+	 g4gUQr/kTuwKSfWdvi/YCPAcFhdr/PVULfOGkmXIZQK7qSV+k6ENQ0tBeh6ZyT7iJ4O8W
+	 P36jAmuzvA0UOqKxf3CtV6Rk2Xx12KML+e4WWRNQCBeuacCDdakeVUATKq2DflsWN+DPT
+	 tinOLnuHNlG2upVAOqp05qYGiKD6b8/G+XOYquHOPutYp1iXz8mHPiQk/fAlYg49/1KDZ
+	 UhMjgFAkTUxPSlFycnhtSo3hVMeVVg/iG1q9yR1j4XNOqXuQFIncTlvFNnzpd3hoMWA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797951915;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=wm74jgMaak+7nWFfrB+VMwd79u2fYH6xeD/ZEqR6fn0=;
+	b=rna8UCCWomEn0t0muGGCIn5D5kE1Nj8zUecGiTerBsf9rUeA9LODJoRyPh5B5KLTbbz2
+	 ElRCdNp+l0+c2ujt+uv94nNvw+7cFYIrNNTVffgH/7VC+oTowouTv6OyEfcmDSAsC68q1
+	 BfmqNHM5Rzf1CIdxVTkSR3oBxl5K/imqF2qir7HVeBx4HV3FXyN1gfPyR0J5Rst2D4447
+	 ZLY9DCoW2Gq5OchOcuqY68ILCt3zlOzHdeBqYJkIjuFVHK9/N635LG7xJ4CmpWEnALBUL
+	 +H2a1cboPIQDviDdLZLGGPawPM02NjtjCf0WYxKosPlFeBQoLuN8fhFpOJvI2u+mCbw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T66i1kqh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4688660A2611;
-	Tue, 22 Dec 2026 15:03:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4688660A2611
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=emfend.at
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=emfend.at
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AE9D606A684;
+	Tue, 22 Dec 2026 15:05:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=ZcQ2aPXc
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=emfend.at;
-	 s=mail; h=Cc:To:In-Reply-To:References:Message-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Subject:Date:From:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=UuDbaW9BXRQFbb96b1EKZErxF7lcyra6BeQjVPOSWSI=; b=ZcQ2aPXcFhb7yWqJILNL3y2Swt
-	7wa1BzJ2jf7U61dLq+GeE/0/hku0vjUSaYWfeZjGY/1KcV9+yggYheJV7Jj5vYmpAkgF3WWPoiyXS
-	mBexJwyi8cO+URzVL9elMqCWOUdmPxvmwKUtRm0C338E0vKqKy/UFsUFDZt8HLvqMhXM=;
-Received: from 194-208-226-106.tele.net ([194.208.226.106]:56834 helo=[127.0.1.1])
-	by lx20.hoststar.hosting with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.93)
-	(envelope-from <matthias.fend@emfend.at>)
-	id 1xg1OZ-0039st-1g; Tue, 22 Dec 2026 16:03:19 +0100
-From: Matthias Fend <matthias.fend@emfend.at>
-Date: Tue, 22 Dec 2026 16:03:17 +0100
-Subject: [PATCH 7/7] media: nxp: imx8-isi: m2m: honor data_offset of source
- buffers
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T66i1kqh
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797951915;
+	b=kiHJD4aYAT9P22ZRMmoEiOBGAKnaBIijZ/EyMJ93FHc/RsLgd9GwHvHdPPPDW9aYqfZU
+	 JolV79CdvLAJK6XOGacFeFUmxY6ery+q+S5MESQaVkmwpfgg9dkQHCn9aMmC4vk2xyu4V
+	 6fgIVIFx/8tugTg092Yp/S6+7L3b5a/dQ9jQgJqvD793dcnRWCbToPr16bTGuJaaLn7K9
+	 knAS7cWWSeFAK6Qyvw2ntaDb2PiYKN0oOz//qFnR+P7OlLT6LPk2ifXx/CtCPA+jca+iV
+	 czcJuBXVHxJ/6n7WVkHnl8f7pMrG4bCpI7uUesde+AIfER0zsid4pnmsji7Jwrzru6w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797951915;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=wm74jgMaak+7nWFfrB+VMwd79u2fYH6xeD/ZEqR6fn0=;
+	b=fh5S7tyTaP3n34U66zD4eOWgR/SG0QCaPYCPdZfPUiI6jD7VFTu1wpiI+p59X1fF4YJq
+	 JZtCx3ceSaGeLVpAwrNENCDh5wkcwnNuKlA9yDJul/i+qOKB77Y0Dfmo4ZKk/Lrc9AGh6
+	 8L/RWjqk26W50nHznpqv2D3hQV6KBOW3Fz6wo9MqUS0e8oOxgu01H3iK9UErw2MeQXoS+
+	 PLOh1n02Mq1lKaBo0XdH8zS+RQVqs3f/L/ilP7piIpAQRM2XgYnY/0YeMnOsYQh95srjT
+	 AIPHGGarhZ4QlLwWsCOrQWXOZRKKxthD5GaXqcEWdkxGjOitUsfMNx0dnpVacUXMfXA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 90B0D1F000D9;
+	Tue, 22 Dec 2026 15:05:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797951915;
+	bh=wm74jgMaak+7nWFfrB+VMwd79u2fYH6xeD/ZEqR6fn0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=T66i1kqhgkwMwyV9BOAdyk8PhyTYAraN0LUUO0N+P4KzUp4PpKtvG7REN8pUhmcI1
+	 JS4KLYlLgQdgA9zpbQ/OdkgcmIntbUuBPsVeQvoo6aqiblrkephSzqow7xXrTE7Tdv
+	 TzjfQ7M+HllN8UsViHugfNNT+iTq4jvoBroBAbILoa/mR3GfoUpN8L2zu0wMB1bdtM
+	 nGtwU203Kxe4TZdzD/ezI31TpMh+k7bnPvzLrkxJkVLj/HzDVJ+rXz560SK7me5mmE
+	 4lIvLJsYHmmMWfguXwrsI0nyH2X97uYKQAgAwj6npYuMXV9+Y7GjH3mH44NNuDTVx4
+	 V1RI/sX29T8/Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DC91E56857;
+	Tue, 22 Dec 2026 15:05:13 +0000 (UTC)
+From: Vincent Lemaire via B4 Relay <devnull+vincent.sshmoi.com@kernel.org>
+Date: Tue, 22 Dec 2026 16:04:36 +0100
+Subject: [PATCH] platform/x86: int3472: Add MSI Prestige 13 AI+ Ukiyoe
+ Edition
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -61,87 +84,81 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261222-ukiyoe-v1-1-1af40dec965d@sshmoi.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQrCQAxFr1KyNtCJVsSriIvJGG2sTCVpRSm9u
+ zO6fI/3/wIupuJwbBYweanrmAuETQOpj/kmqJfCQC3tAxHhPOhnFGxDSFuOfOi6HZT4aXLV9+/
+ odP6zz3yXNNV1LTi6IFvMqa9qEMvywGphXb9wI9TjiAAAAA==
+X-Change-ID: 20261222-ukiyoe-011c3bab8554
+To: Daniel Scally <dan.scally@ideasonboard.com>, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: linux-media@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
+ Vincent Lemaire <vincent@sshmoi.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797951908; l=2036;
+ i=vincent@sshmoi.com; s=ukiyoe; h=from:subject:message-id;
+ bh=TTURPKJrqropOvBaq+mS+ANsPoT6YRKDp3iqbfKJegU=;
+ b=wiYWqjGu8UDMbsAHOpEktKhqyKCMzlv50XjB0O0W6dXPQoT+lLoiKougREJ3PCPyYq6MjH+gG
+ 5Cjm761q1WxBNTof/qoy26LmBDWnm5q/yICDFHChxFZ26KNl4ozPs9v
+X-Developer-Key: i=vincent@sshmoi.com; a=ed25519;
+ pk=DjTiHMcBm7T8dRC0sy455a3IpSkwWrqiHgK1s88Laqc=
+X-Endpoint-Received: by B4 Relay for vincent@sshmoi.com/ukiyoe with
+ auth_id=1966
+X-Original-From: Vincent Lemaire <vincent@sshmoi.com>
+Reply-To: vincent@sshmoi.com
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-imx8-isi-fixes-v1-7-37dda656b8e9@emfend.at>
-References: <20261222-imx8-isi-fixes-v1-0-37dda656b8e9@emfend.at>
-In-Reply-To: <20261222-imx8-isi-fixes-v1-0-37dda656b8e9@emfend.at>
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
- Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Jacopo Mondi <jacopo@jmondi.org>, 
- Dong Aisheng <aisheng.dong@nxp.com>, 
- Stefan Riedmueller <s.riedmueller@phytec.de>, 
- Guoniu Zhou <guoniu.zhou@nxp.com>
-Cc: linux-media@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Christian Hemp <c.hemp@phytec.de>, Matthias Fend <matthias.fend@emfend.at>
-X-Mailer: b4 0.14.2
-X-Spam-Score: -1.0
-X-Spam-Bar: -
-X-Spam-Report: Spam detection software, running on the system "lx20.hoststar.hosting",
- has NOT identified this incoming email as spam.  The original
- message has been attached to this so you can view it or label
- similar future email.  If you have any questions, see
- the administrator of that system for details.
- 
- Content preview:  With horizontal flip and an odd width, the channel doesn't
-    write horizontally subsampled chroma correctly. In tests, chroma samples
-   were lost and the remaining ones shifted by one sample, depending on [...]
-    
- 
- Content analysis details:   (-1.0 points, 5.0 required)
- 
-  pts rule name              description
- ---- ---------------------- --------------------------------------------------
- -1.0 ALL_TRUSTED            Passed through trusted hosts only via SMTP
-  0.0 TVD_RCVD_IP            Message was received from an IP address
-  0.0 KAM_DMARC_STATUS       Test Rule for DKIM or SPF Failure with Strict
-                             Alignment (older systems)
-  0.0 Local_hs_NotFromHoststar Sender is NOT hoststar.(ch|at|com)
-  0.0 Local_hs_NotToHoststar Recipient is NOT hoststar.(ch|at|com)
 
-The driver ignores the data_offset of source buffers, so the channel
-always reads the frame from the start of the buffer.
+From: Vincent Lemaire <vincent@sshmoi.com>
 
-Add data_offset to the read address. As it is part of the payload,
-include it in the buffer size check and in the payload.
+The MSI Prestige 13 AI+ Ukiyoe Edition A2VMG uses the same MS-13Q3
+board and OV5675 camera as the Prestige 13 AI+ Evo A2VMG. Its DMI
+product name differs, so the existing exact match misses it and the
+TPS68470 driver fails to probe i2c-INT3472:06 with -ENODEV.
 
-Fixes: cf21f328fcaf ("media: nxp: Add i.MX8 ISI driver")
-Signed-off-by: Matthias Fend <matthias.fend@emfend.at>
+Add an exact match for the Ukiyoe Edition and reuse the Evo board
+data. With this entry the OV5675 binds to the IPU7 and the front
+camera streams video on the Ukiyoe Edition.
+
+Signed-off-by: Vincent Lemaire <vincent@sshmoi.com>
 ---
- drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c   | 3 ++-
- drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c | 2 ++
- 2 files changed, 4 insertions(+), 1 deletion(-)
+Tested on an MS-13Q3 running Arch Linux 7.3.9. The original driver
+reported "No board-data found for this model". With the new entry,
+cam -l lists the front camera and live video works.
 
-diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
-index 6886ffeea71c6166fbf0d2b608291ba8d7a4918d..29c727e4fe8d94421ab5d840900d41ec24d3fe73 100644
---- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
-+++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
-@@ -175,7 +175,8 @@ static void mxc_isi_m2m_device_run(void *priv)
- 	src_buf = to_isi_m2m_buffer(src_vbuf);
- 	dst_buf = to_isi_m2m_buffer(dst_vbuf);
- 
--	mxc_isi_channel_set_inbuf(m2m->pipe, src_buf->dma_addrs[0]);
-+	mxc_isi_channel_set_inbuf(m2m->pipe, src_buf->dma_addrs[0] +
-+				  src_vbuf->vb2_buf.planes[0].data_offset);
- 
- 	/* Workaround: vflip writes chroma a line too high for odd heights */
- 	memcpy(dst_addrs, dst_buf->dma_addrs, sizeof(dst_addrs));
-diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-index 78385ab50e16feff4be399fbb7b35a6c598e7cb6..685a94dcd301a4acbe2ebb985d526223a33a0169 100644
---- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-+++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-@@ -977,6 +977,8 @@ int mxc_isi_video_buffer_prepare(struct mxc_isi_dev *isi, struct vb2_buffer *vb2
- 	for (i = 0; i < info->mem_planes; i++) {
- 		unsigned long size = pix->plane_fmt[i].sizeimage;
- 
-+		size += vb2->planes[i].data_offset;
-+
- 		if (vb2_plane_size(vb2, i) < size) {
- 			dev_err(isi->dev, "User buffer too small (%ld < %ld)\n",
- 				vb2_plane_size(vb2, i), size);
+I used an AI coding assistant to compare the logs and DMI strings with
+the driver, draft the table entry and patch description, and check the
+build. I verified live video on the laptop.
+---
+ drivers/platform/x86/intel/int3472/tps68470_board_data.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
--- 
-2.34.1
+diff --git a/drivers/platform/x86/intel/int3472/tps68470_board_data.c b/drivers/platform/x86/intel/int3472/tps68470_board_data.c
+index 9009473..3710b48 100644
+--- a/drivers/platform/x86/intel/int3472/tps68470_board_data.c
++++ b/drivers/platform/x86/intel/int3472/tps68470_board_data.c
+@@ -654,6 +654,14 @@ static const struct dmi_system_id int3472_tps68470_board_data_table[] = {
+ 		},
+ 		.driver_data = (void *)&msi_prestige_ai_evo_tps68470_board_data,
+ 	},
++	{
++		.matches = {
++			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Micro-Star International Co., Ltd."),
++			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "Prestige 13 AI+ Ukiyoe Edition A2VMG"),
++			DMI_EXACT_MATCH(DMI_BOARD_NAME, "MS-13Q3"),
++		},
++		.driver_data = (void *)&msi_prestige_ai_evo_tps68470_board_data,
++	},
+ 	{
+ 		.matches = {
+ 			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Micro-Star International Co., Ltd."),
+
+---
+base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
+change-id: 20261222-ukiyoe-011c3bab8554
+
+Best regards,
+--  
+Vincent Lemaire <vincent@sshmoi.com>
+
 
