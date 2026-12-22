@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797973824;
-	b=5svQdGUPOQjc+OtHeSl7p5HgOvJkRA/8KxAeDIw4NLi2EIODGN3VFK/kJaIxlc4/dC2U
-	 zxG2rt8KsB1OXU79BeFV9K2HMrM1r3hDl/lSCNKboFm0oWZIqh6wPHqflLugLycoPr335
-	 rVNZtIwbYHIBCs5No2HDIAGTfP1XC5+JJpvO+U/b+22ib9cpwnGCkIJVc3O5mTAWxyaap
-	 CYfb+Z1MziyQV51KCZnEIczuA5Pjregg6KPVT3ob1zqWuACbdvOXLGlsSYac6a82qNf0W
-	 c5KIWE69uyUnj99rgQIkArk3cwmJqCeWbH3EC425QSGzy1EOj5SURVSLjg86PIUcWaw==
+	b=D8xJsOkWDJVMaMTg+MOXYiilj9PwRMSZ1v8GPmoaUwKylWjmGVyOGp7nUOzlm0HwefRa
+	 Gq/59kH9wPFXFhes079XF4xQOSN1k5NmJtei+CZvbxO/nAI4tRD8J9hdNo6lxYHK8SRFB
+	 TqQ7p3gWPzpY6niYNsqnvPohOexLg7mCg/E/p4gNLg/MEpXz97a+PWoaS1v461ZH4qWto
+	 3cCjXpcuE+vKdXZugFNz/5quqAE3nLMwfFnsWy/Iakqntv9XI6MlsxxjmF2RAjJt5NyvU
+	 ogQFTaMsP7wCCWM3Ahbc2ezgdHHTNlQFN41kcBq4SRW9K5Ffovp/UBiMIN+UdH5/rwQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797973824;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=80snWwLyhiQGC/LeoVDleOyqo4VfW2OkNggMKjO080Y=;
-	b=5ar5Ig2E1CGOXQC+DNZT4nAZ2gOoWdalSUEe64MkaA+ZZutAoOWXsgKMhuGlJTSgNIxD
-	 fYj1hNc2KJ72jxeB8dXAXyaFZwDo5A6Qc+rlkBuHgdeePXFVptLUpVanbkLu6MlLcZeV2
-	 V54ViBcOqOSBerXyXQN4EiFK4hpo5tiXAWpQGXVPvS3xqSW14hMXgf9hsUonJfeFp10/T
-	 xa3SwkSSaeyVv2fWZVpf677DBzn9iV4Nj5HuCMf/3aXdYY4m0jGHEDlvn6MJVYWcWLx1e
-	 QS494TyIG4xPtbXmwV27lIbSVy1QM82EYJy+EWUA3+gRilTH7CoremIyoYZdTE5vyaQ==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=onorR46Cl+P6u9+UbmaPEDF3Bzd8tLtJshW0frVYEwQ=;
+	b=YRUmrAfKKKYRK/OhiHQ/T3BXvDfSB11am6vA8IHpiS8UNMI8pMuJgMP7hG1+S22BkkoX
+	 kKr5CGbfGEf9FPFXnj/yGpOruwPSFCD1xMgZ59iIhsfKDcXt/3uI+pwlHIRm1bcxfKJKf
+	 6qVK07kge5PT/vMqvSo2FIWkmCwiK/iV15YLHi0sHk3esUJdrtDoNrafAIwAswLSis+ud
+	 r7sLgbit3nrYC6sHG9IYWWKCD6zo1QWxpJYh6GUfa2a2mhdj12MnmqZFMFXf8lC4yS9zC
+	 ZJpVYtmNeWimjF1Y5Mt4yPq43nPJ2BZsKPBXkw5O5+4UU52oxWcLR6/yHOczDZMWyuQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jrvqInVB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CshFni29;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D7BD606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAB9E606A686;
 	Tue, 22 Dec 2026 21:10:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jrvqInVB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CshFni29
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797973824;
-	b=LNw1t+8vFLDgvXioABXlIzKXGooL+FJSkUNkKboI6KxZilUG849HnHLl4+qqyPvoNrJP
-	 qhIs+0mzljxFjzfmJ61AUBwmqh3+jBVleO7Cx2XA599cQBp5Z69RpD0bLeQioX7YxhKNe
-	 e4F2qebTT1yG4Rddayc01oFc+ymqcW/nh3cVsWak2asLYR2OKA2Cdjc3hbjm0KO3E1RhH
-	 Sjw7X/gvIh8ANoFGsrLxSBEGVlbgNIYocS/zd0RzPTgAHWFWyjWUyNMxpvEZ/c84FdRf4
-	 bO1HBmEM8tVsVYXL0ErMxpWk7cuIUkaXBcBxPw+t/cgGdVeoLp4BNRIWTdCn+Ivl8KQ==
+	b=WGregcO9PQC334ORtIkWHr3b7x9KYTxOpJ3qgB/5jRrTU8EVih9VG9RGorTetIcS+TCw
+	 wr1jrizMtI8mdIWiwppNxeMBuS10LELyWPcHkDOHOrgHczIcBj1xV2SJm0bBuqgqVGq9U
+	 /egAZld8qq6ceiak7o5eVgSEkQaarYbkrB4ZWiFIJDiw1628YuworEmXPEL27CDNbT5uH
+	 6kh9jWbMp/ttnGUb6sUQeb1YwX8kejoVeAW4BRbPJ2YoTnPS6qCLDcehM4EEeN00nl28O
+	 AjvN7OzWpNhIUsp6pZr4fmggDDsyMM0HPBI5gBuN67aDUFs7D5pdIou3+5s00moaGuw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797973824;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=80snWwLyhiQGC/LeoVDleOyqo4VfW2OkNggMKjO080Y=;
-	b=sJ8fW2TJeS9NICaWBp/IPwyeg0NYUFpcTuBPBnyU8pZng18AyuhmD/+KdQJgdUQw4X96
-	 oV5CXUWFq/zPDPorGbyo1IOClnTrMifsEBxPdAAKvCjm1gCeduxW4HMeju/tI0dngncoP
-	 /1yS3aawswpGafYc+rRnDhkQpFpEKvj+miZ76UA/fInxsbHrJNnxdzLuARRBvsPu/BVCW
-	 52bcFLyzAXRYwvfeWbCuN0I+Jc9x6OiBG7D2EdbdcdZBvQW7bTYZJcJRopw7eChIj8Yzl
-	 3rOIem4cPcKCjCQ9wG8X0v5lrL7l6/N25SQLMuQ6H3C6u5eZ+XQ5XjyWbhGS4y/LYsg==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=onorR46Cl+P6u9+UbmaPEDF3Bzd8tLtJshW0frVYEwQ=;
+	b=s/ZDlVGzbx/uNPzPwrEsB1Ye/eNoPXZKYwdV9LE6U5PKvECgxEtzAcBSzk78+erjU8jx
+	 mBITuFjgqECq6bKAOh3zxn5epO4+oTc+9xd4Ce0xA3xBWrgxO/juMZS9u1R9ip0mQsAuN
+	 iF0Ja7Df2WVxUJCMMkpf6F6RWs7MuTI4a5/K1eigeLiszcBZT6xXhZ981f54t9w///5pc
+	 nzq2b/n+pDZ4yABqqtJ+FPA3/povgMLan++IWZhwuQFRblBb63RCCrRWY3b0NksAKgJNp
+	 t8F/smbpc8he8qadJa731FhMrgTid82PqH4vSiULnWXUbrQt9+JIiodU+LHCkQeUgJg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 714B41F000D9;
+	by smtp.kernel.org (Postfix) with ESMTPS id DCA201F000DB;
 	Tue, 22 Dec 2026 21:10:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797973824;
-	bh=80snWwLyhiQGC/LeoVDleOyqo4VfW2OkNggMKjO080Y=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=jrvqInVBE6EioBsYP4lGWay/mD0yRbfEFBZ4vw7MnLLxt+1AtmD4L/co02X88ZH4a
-	 wFB2CbA4Se+G/oUn4Oam0nem9luvg4+xsjW7GZm5Qm4VrM9j9A+l8a6hoJn4vAt9iI
-	 Ws4qzv5vjJsc0Q3WclzpxsANmSHSVGX5tpCG0ZFI9Q1LDsIGF0qZw8lk2T2IFz0M3P
-	 upYPOCmCFGwBDISmCGJIqQlvx5bZursU1877jOaRMCDf2FnNFTJZ0ZaK7kaaACFbnC
-	 md8A9npvksVNeEiomRD8I6VD8eYy9m8TbRo+tzMduGxsAcOkliWL6ST1MzCQj5sS3P
-	 SG9Ebkn+KMUsA==
+	bh=onorR46Cl+P6u9+UbmaPEDF3Bzd8tLtJshW0frVYEwQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=CshFni29cXd+GSTY+ADm4Qjfc2JKiLldlqcK93UZvBtHw8TOy/S8PBSWJNCOqlWWd
+	 VFdJ0wvePD55enW+OurN+NitdwDyGKmRadzrYRtX30TE/FaQPud4AMriKnyf3xLj9f
+	 iV4liLjzwPbdV2gRLppws4hc/nRmMo3cVxInrWMukRPObylF5HARngxi5LEuExTLD+
+	 lWFW2xwhsrziLjGGlHiwIOpyBmY9Ghr/7EC8hR6flhgEKfyanlDNOVF0GlNiUVDA2A
+	 xudmtxi7z/fEDZYyYL5ekw8CuG7OWFCBp9sNF8O387iFn+u8qezO2W99MlCBNEWozP
+	 Xe+5BJw9t1OSQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C0A8356B0F;
-	Tue, 22 Dec 2026 21:10:22 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 650E256AF7;
+	Tue, 22 Dec 2026 21:10:23 +0000 (UTC)
 From: Muzaffer Kadir via B4 Relay <devnull+muzafferkadir.mainlining.org@kernel.org>
-Subject: [PATCH v2 00/10] Add Initial support for MSM8952 camss
-Date: Wed, 23 Dec 2026 00:07:55 +0300
-Message-Id: <20261223-msm8952-camss-support-v2-0-840b98d8183a@mainlining.org>
+Date: Wed, 23 Dec 2026 00:07:56 +0300
+Subject: [PATCH v2 01/10] dt-bindings: i2c: qcom-cci: Document opp table
+ properties
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -84,14 +84,9 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WQ3WrEIBBGXyV43SnRxI0uS+l7lL0wapIpa5KqG
- 1KWvHvND1so9PLDz3Nm5kGC9WgDOWcP4u2EAYc+BfaSEd2pvrWAJmXCcnaijEpwwQnJGWjlQoB
- wH8fBRzgZqXhRU8llQ9Lf0dsG5437cd1zuNefVscVdjS8/bonYdxrv76kT7ZcMA7oZsYFKGMgE
- WyEdsQBRhV1B7oshDEFb6TW56lcoc6GoA7G5RiZP0fGHiOq23PoieaQQ1kpLUReSS7qd6ewv6V
- e374Ovn1bmbUKFvTgHMZz1ts5wgEWZN2swxAH/70dcKLbIvs7Y//caqLJqqpcalpSU8jij5Vcl
- 2X5AbHzhgGZAQAA
-X-Change-ID: 20261219-msm8952-camss-support-6d9a53b1959f
+Message-Id: <20261223-msm8952-camss-support-v2-1-840b98d8183a@mainlining.org>
+References: <20261223-msm8952-camss-support-v2-0-840b98d8183a@mainlining.org>
+In-Reply-To: <20261223-msm8952-camss-support-v2-0-840b98d8183a@mainlining.org>
 To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
  Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -105,93 +100,52 @@ To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
 Cc: linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org, 
  phone-devel@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Muzaffer Kadir <muzafferkadir@mainlining.org>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+ Muzaffer Kadir <muzafferkadir@mainlining.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797973819; l=3581;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797973819; l=978;
  i=muzafferkadir@mainlining.org; s=20260816; h=from:subject:message-id;
- bh=evj8WeYsXokh+MouFopgwN3INfwI6EuPXzsYd3BuMV8=;
- b=3P9RaCLiR5iFNRfwp1oWMAwc3qqWe3zeoCz6s4s024cft3y4aEdFYHzs5D0kANtiSS1bP+/v6
- mIhQmUGqM6qCUJ6XCrexgon2rOlNSEDSlHPQdFCeZwhx1Pd/5I+dpQk
+ bh=uOngobonBfoa6V2faS48eWC/JcZepyru3VSlkWcWhC4=;
+ b=AXqgYJ5tzzsUvScJ9sYgMCejOhxDwrW6LtKLaJjo6YW12lbsUxkHiYUelZYzzc7i9ohIMVnQQ
+ +WMJsRz3bRLBC+kZgbw8z0KsoUziBYRTyr4pjGC1ycBY29DXO+HtErY
 X-Developer-Key: i=muzafferkadir@mainlining.org; a=ed25519;
  pk=4zkv4suQ3cYcO4Z7CrV8JSSjEGLBGepUtvQCFjgnYIU=
 X-Endpoint-Received: by B4 Relay for muzafferkadir@mainlining.org/20260816
  with auth_id=954
 X-Original-From: Muzaffer Kadir <muzafferkadir@mainlining.org>
 Reply-To: muzafferkadir@mainlining.org
+Content-Transfer-Encoding: 7bit
 
-This series adds initial CAMSS and CCI support for MSM8952,
-along with rear camera support for the General Mobile GM 5 Plus.
+From: Muzaffer Kadir <muzafferkadir@mainlining.org>
 
-The series includes:
+CCI support for opp tables was added in this commit:
+commit fa1eb3af12fa ("i2c: qcom-cci: Enforce the required CCI clock rate")
 
-- CCI OPP table binding support
-- MSM8952 CAMSS DT bindings
-- MSM8952 CAMSS hardware resources
-- MSM8952 CAMSS and CCI device tree nodes
-- Rear camera support for the General Mobile GM 5 Plus.
-
-Tested with qcam.
-
-This series depends on initial MSM8952 series and imx258 patch:
-https://lore.kernel.org/all/20261215-msm8952-initial-support-v10-0-47ac8807958b@mainlining.org
-https://lore.kernel.org/all/20261219-imx258-add-reset-gpio-patch-v3-0-73b646022b18@mainlining.org
+CCI needs 19.2 MHz or 37.5 MHz depending on the I2C bus speed, and
+each rate needs its own VDDCX level. The OPP table describes which
+level goes with which rate, so the driver can request it.
 
 Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
 ---
-Changes in v2:
-- Tried to improve nearly all commit messages.
-- Correct CAMSS dt-binding and dtsi property ordering.
-- Changed fix patch to make sure relaxing only applies to 2-phase
-  csiphy.
-- Added a new patch to silence the warning of cci with opp-table.
-- Changed clock-lanes from 7 to 1 to make it more hw like.
-- Dropped gpio35 from cam_sensor_rear_default as it is not used.
-- Renamed cam_vana_rear_vreg to vreg_cam_vana_rear.
-- Link to v1: https://patch.msgid.link/20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org
+ Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-Muzaffer Kadir (10):
-      dt-bindings: i2c: qcom-cci: Document opp table properties
-      i2c: qcom-cci: Check only i2c-bus nodes
-      dt-bindings: media: camss: Add MSM8952 CAMSS
-      dt-bindings: i2c: qcom-cci: Document MSM8952 compatible
-      media: qcom: camss: Fix data-lane check
-      media: qcom: camss: vfe-4.1: Add Danger/Safe write
-      media: qcom: camss: Make VBIF settings SoC-specific
-      media: qcom: camss: Add MSM8952 resources
-      arm64: dts: qcom: msm8952: Add CAMSS and CCI support
-      arm64: dts: qcom: generalmobile-shamrock: Add support for rear camera
+diff --git a/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml b/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
+index 6cab4c81339f..fb076c82d93d 100644
+--- a/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
++++ b/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
+@@ -71,6 +71,10 @@ properties:
+   power-domains:
+     maxItems: 1
+ 
++  operating-points-v2: true
++  opp-table:
++    type: object
++
+   reg:
+     maxItems: 1
+ 
 
- .../devicetree/bindings/i2c/qcom,i2c-cci.yaml      |   6 +
- .../bindings/media/qcom,msm8952-camss.yaml         | 274 +++++++++++++++++++++
- .../dts/qcom/msm8952-generalmobile-shamrock.dts    |  89 +++++++
- arch/arm64/boot/dts/qcom/msm8952.dtsi              | 208 ++++++++++++++++
- drivers/i2c/busses/i2c-qcom-cci.c                  |   3 +
- drivers/media/platform/qcom/camss/camss-csiphy.c   |   1 +
- drivers/media/platform/qcom/camss/camss-ispif.c    |   7 +-
- drivers/media/platform/qcom/camss/camss-vfe-4-1.c  |  43 +++-
- drivers/media/platform/qcom/camss/camss-vfe-vbif.c |  12 +-
- drivers/media/platform/qcom/camss/camss-vfe.c      |   1 +
- drivers/media/platform/qcom/camss/camss-vfe.h      |  12 +
- drivers/media/platform/qcom/camss/camss.c          | 204 ++++++++++++++-
- drivers/media/platform/qcom/camss/camss.h          |   1 +
- 13 files changed, 850 insertions(+), 11 deletions(-)
----
-base-commit: a4dd24199129da616e98d6840b96b652bd7c2e9d
-change-id: 20261219-msm8952-camss-support-6d9a53b1959f
-prerequisite-change-id: 20260825-imx258-add-reset-gpio-patch-c438dd35f9cc:v4
-prerequisite-patch-id: 011ba1e43e9b2ed557d5197eb532852070127bb7
-prerequisite-patch-id: d390d4afec2fb84524cdfa39b3a65146e2f478cd
-prerequisite-message-id: <20261215-msm8952-initial-support-v10-0-47ac8807958b@mainlining.org>
-prerequisite-patch-id: 1bb2eced67a633c02bb5ff3c9d4b913879f17771
-prerequisite-patch-id: c49dbfd5e58352fc4422be22c610cd7524608d08
-prerequisite-patch-id: 7fc49f003018c3a4415afe8b4ede8cff2ad07a70
-prerequisite-patch-id: 89573e4521ea8576ed015f8859f18b5036d3fbb4
-prerequisite-patch-id: dee2a15994e1427cf5f3389ccf4c3de2c177a6fc
-
-Best regards,
---  
-Muzaffer Kadir <muzafferkadir@mainlining.org>
+-- 
+2.56.1
 
 
