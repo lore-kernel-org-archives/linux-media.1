@@ -1,60 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797938242;
-	b=0z0hrGkID0hmtquC6FxexMd4U3olUEiWAj/fjp4Y4CNCfX0D2yyhin2KacW/U7j+V0rf
-	 j443v1+eHJ2P9vMRclWDzHUQ3soD0revP79Rp/bjO7XmzXGyR/DjHu1fSY91znya+dr+r
-	 qJMx8SLqNXaWqTxxddFsWqjMTz+tjlyjevr7ncmshqDJybEGzewLqJ3H5C3PwLoueImiZ
-	 3ux+Y+h128n7Skc9ZlsDikIq/9KuoNEMZJnybsWtGYShIwcRPB84coDj8Nj5OipRYDDYp
-	 L4Kt6iA2+mbIOl9gSMjorgpZrJl2JazC1COISPhQUc0dF3GbJM77UpC3Tj/CHi1Wu3w==
+	t=1797938402;
+	b=HZPK3mYbnOY/jvAU3R4FvBv3R6bpn6PFQqvIAVM/gNBBwxWszcsPaS3WLDYWgNQZygcC
+	 0qnkMtGT7WrPGBOa+rR6uxV7EizvCLqsRPV/f0VuoOXjE6um9edl6K2OO1zPx0s2QRT/y
+	 p7A3Zp2h3deYnSg1HtvnJRrf9FDs8Ei5VtktnLZLlCxBUutUmpA9hFYUbN2tDymrwJnHQ
+	 G17DRi/4yXSyRwafL9evXUj3c8fCk1wROTBKEiub6d0r4Br0n5woid/5Tgc+OcTUOWkzU
+	 fK4pR1vCOxEsqipkIVSX/S9a6nAdMfgqF6moswbCNIknbn12b4VEIsrcn5qhCpWH2eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797938242;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=E+vKtzFzNRzBbXEBaL+ViXb6AOJRe/Ch1uOBR4sYOlU=;
-	b=rK3Ja3Yl0eXap8Imf+hJe2WOgAXvHQ/P44cVBdcaGn199RKCNOIOQTqdCtSj2/LtHp4r
-	 zCdo0QJ1lDH3HRTe4xarcr0ugYe/VfnLVQHcv4JOJvNz1HAcbG2BSaN6k4k26jCp+gZXt
-	 gQ429T52HEfBQcuqiRRM+JWtaeXvaYB+cXP+eb9x3QXnev39XcfajcfYiiZEUEGrug4Vp
-	 gfG5hbpylFeD7jXIMvy3XKxeV9cR2SjusiQk62LEVNVx9YBaK2yIzBixpMS4VDUoMutyT
-	 vfPFxb2CjWCOsDlhEOJrN+3ZPQ+AdGw8phVjXWjSv3ShVKZzasrmNa7iRnc+nmaYNYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797938402;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=WtzH+uxcNerC50zHRiqhJtyQlk9ufHiOreitzPfDAWc=;
+	b=QbAZ1QxCt3bNJXYxIrZ0hizDaRzgy4L5ZtKWljxY//eGv0PhcmkxtDCJhq6v/ASzf7K4
+	 3OoV2cjpqY9ZN1EUW8moPrJcRuLX/IcGV/0bOQc3mxoEkvh3YyfnVEii33r1T3i0FKnD7
+	 SkPHhQVI1UuBaV076rY5VtHj9B98XU1S0omfXU8jtu82gUmpv73VY4E6/PsMTXRLOjc5S
+	 CQ++5DdWAX0mUo52l04IU22kgwuK1rieCCqiuQJ5d2kn9faKbVV0ADYI+OH+K8BUlTEm8
+	 OY25wF5DHdE4XCPkQ6vCS7TCLHkzImHF97m7T8Tmo6AiFi6CO1e52fG8UENTMe7jAww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=kpRIfGiF;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDEzUaBR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 133B8606A334
-	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 11:17:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 133B8606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4131606A31A;
+	Tue, 22 Dec 2026 11:20:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=kpRIfGiF
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261222111719euoutp0115ffa7fe8a12880e84a2d9c75d2a105a~zj02RpPYW0877508775euoutp01V
-	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 11:17:19 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261222111719euoutp0115ffa7fe8a12880e84a2d9c75d2a105a~zj02RpPYW0877508775euoutp01V
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797938239;
-	bh=E+vKtzFzNRzBbXEBaL+ViXb6AOJRe/Ch1uOBR4sYOlU=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=kpRIfGiF/HY3XXqKlylaT+6Bh4sQ0zQtOZ3BeUewBK81z4A3R/yRNjq2xOoRI7dSU
-	 xYOa6DW4RrRBZPXIq2xKF9CeLKLnePBSgsyt85oxsR+5/7y2tBCXMYyzcRcJKa0sAB
-	 lE6rM9cUbKImLe90/hIj98jWQ3DY+UGLDHZmF8Hk=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261222111719eucas1p1b5558bbb9f5c6a768ef410143a12c328~zj01411li1696416964eucas1p1K;
-	Tue, 22 Dec 2026 11:17:19 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261222111718eusmtip29a9af207826fcfc80db1452dbd9dd0b9~zj01RBNVJ0844508445eusmtip2t;
-	Tue, 22 Dec 2026 11:17:18 +0000 (GMT)
-Message-ID: <80a78ce7-784c-4e12-ac60-72ec628a2df6@samsung.com>
-Date: Tue, 22 Dec 2026 12:17:18 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDEzUaBR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E0591F000D9;
+	Tue, 22 Dec 2026 11:19:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797938401;
+	bh=WtzH+uxcNerC50zHRiqhJtyQlk9ufHiOreitzPfDAWc=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=kDEzUaBRjzPmEOZYFlAY3bS7SlSmRJ8QkwcU+pVAix0rBtZsSWnG0eW0BDYX4ZB82
+	 7z/OnroeXhFfAm1rvqzxrsmAU4Yir6GS3qeBQBb/G/iYy2+9B548A7ZeV69DjswfBr
+	 JXn1JUMjfLNhItNZUHWPpPhzL/DQdfyjQmaNWPDTRCTDA+YdGFUeuEsTO1t2pA0Co2
+	 X9AJQD4+Iuj/etL4nNWfAFkhiNtBSGwqiNeqxxgjObt5HW7kPGtCAlIeqkn7id8iH+
+	 hH8FAn2B/TIZ4fza91gtH4UBGbqYTcNdQn43EjrROSzMU0MisQzlVPwGMdZ+Wi0cFJ
+	 UAF7iH/u+WNOQ==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Suzuki K Poulose <suzuki.poulose@arm.com>, "Reshetova,
+	Elena" <elena.reshetova@intel.com>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Alexey Kardashevskiy <aik@amd.com>
+Cc: "Hansen, Dave" <dave.hansen@intel.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>, "Edgecombe,
+	Rick P" <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, "Cui,
+	Dexuan" <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	"x86@kernel.org" <x86@kernel.org>,
+	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+	"linaro-mm-sig@lists.linaro.org" <linaro-mm-sig@lists.linaro.org>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
+	"linux-mm@kvack.org" <linux-mm@kvack.org>,
+	"kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>,
+	"patches@lists.linux.dev" <patches@lists.linux.dev>
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+In-Reply-To: <921fd4ef-4241-4fb3-965f-0ef70bac35e5@arm.com>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+ <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
+ <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
+ <20261221151744.GD130723@nvidia.com>
+ <IA0PR11MB83027546D22CB22D699D4710E758A@IA0PR11MB8302.namprd11.prod.outlook.com>
+ <921fd4ef-4241-4fb3-965f-0ef70bac35e5@arm.com>
+Date: Tue, 22 Dec 2026 16:49:45 +0530
+Message-ID: <yq5awlp1k1f2.fsf@kernel.org>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -64,102 +110,46 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH v3 2/5] media: videobuf2-dma-contig: do not skip the
- first sync of a new buffer
-To: jerome.berclaz@proton.me, Dmitry Osipenko <digetx@gmail.com>, Mauro
-	Carvalho Chehab <mchehab@kernel.org>, Thierry Reding
-	<thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Hans Verkuil <hverkuil@kernel.org>, Sergey Senozhatsky
-	<senozhatsky@chromium.org>, Nicolas Dufresne
-	<nicolas.dufresne@collabora.com>, linux-media@vger.kernel.org,
-	linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org, Mauro Carvalho
-	Chehab <mchehab+huawei@kernel.org>
-Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <20261219-tegra-vde-fixes-v3-2-4ea951c0f2e2@proton.me>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261222111719eucas1p1b5558bbb9f5c6a768ef410143a12c328
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261219221824eucas1p1d46b83715c94ce21c30dcba65d088604
-X-EPHeader: CA
-X-CMS-RootMailID: 20261219221824eucas1p1d46b83715c94ce21c30dcba65d088604
-References: <20261219-tegra-vde-fixes-v3-0-4ea951c0f2e2@proton.me>
-	<CGME20261219221824eucas1p1d46b83715c94ce21c30dcba65d088604@eucas1p1.samsung.com>
-	<20261219-tegra-vde-fixes-v3-2-4ea951c0f2e2@proton.me>
+Content-Type: text/plain
 
-On 19.12.2026 23:18, Jerome Berclaz via B4 Relay wrote:
-> From: Jerome Berclaz <jerome.berclaz@proton.me>
->
-> Non-coherent MMAP buffers come from dma_alloc_noncontiguous(), whose
-> memory has to be synced with dma_sync_sgtable_for_device() before the
-> device uses it (Documentation/core-api/dma-api.rst). The direct mapping
-> allocator zeroes the pages through the CPU cache with memset() and does
-> not sync them. vb2_dc_prepare() does that sync, but skips it when
-> userspace queues the buffer with V4L2_BUF_FLAG_NO_CACHE_CLEAN, so on the
-> first QBUF the dirty lines from the zeroing can be written back over the
-> data the device writes.
->
-> As for videobuf2-dma-sg, ignore the hint on the first ->prepare() after
-> the allocation. Coherent buffers, USERPTR and DMABUF are not affected.
->
-> Fixes: de27891f675e ("media: videobuf2: handle non-contiguous DMA allocations")
-> Signed-off-by: Jerome Berclaz <jerome.berclaz@proton.me>
+Suzuki K Poulose <suzuki.poulose@arm.com> writes:
 
-Reviewed-by: Marek Szyprowski <m.szyprowski@samsung.com>
-
-
-> ---
->  drivers/media/common/videobuf2/videobuf2-dma-contig.c | 11 ++++++++++-
->  1 file changed, 10 insertions(+), 1 deletion(-)
+> On 22/12/2026 06:15, Reshetova, Elena wrote:
+>>   
+>>> On Mon, Dec 21, 2026 at 05:27:28PM +1100, Alexey Kardashevskiy wrote:
+>>>> I'd add that there are two distinct cases for zeroing 1) hiding
+>>>> secrets or 2) getting guaranteed zeroed memory. And 2) did not
+>>>> really work but everyone knows to not trust __GFP_ZERO so we have
+>>>> memset(0) right after conversions all over the place.
+>>>
+>>> What? That's not true at all. GFP_ZERO works in the kernel.
+>>>
+>>> When we have an proper allocator API For shared memory places will use
+>>> it with GFP_ZERO and it better return 0'd memory back. We can hide any
+>>> arch optimizations here about how many zeroings are required inside
+>>> the allocation. For now we should zero during allocation and zero
+>>> after set_memory_decrypted in common code. Does TDX require zeroing
+>>> after set_memory_encrypted too? Or is it safe to read from that kind
+>>> of memory?
+>> 
+>> On conversions from shared to private, TDX Module will zero the memory
+>> during TDH.MEM.PAGE.AUG so that guest always gets a zero page when
+>> it accepts it. So zeroying it not needed in this case.
 >
-> diff --git a/drivers/media/common/videobuf2/videobuf2-dma-contig.c b/drivers/media/common/videobuf2/videobuf2-dma-contig.c
-> index 94e00e6bc0fb..3a546be7b328 100644
-> --- a/drivers/media/common/videobuf2/videobuf2-dma-contig.c
-> +++ b/drivers/media/common/videobuf2/videobuf2-dma-contig.c
-> @@ -44,6 +44,13 @@ struct vb2_dc_buf {
->  
->  	struct vb2_buffer		*vb;
->  	bool				non_coherent_mem;
-> +
-> +	/*
-> +	 * Set for new non-coherent MMAP buffers, which have not been synced
-> +	 * for the device yet: the first ->prepare() syncs them even if
-> +	 * userspace passed V4L2_BUF_FLAG_NO_CACHE_CLEAN.
-> +	 */
-> +	bool				needs_initial_sync;
->  };
->  
->  /*********************************************/
-> @@ -126,7 +133,7 @@ static void vb2_dc_prepare(void *buf_priv)
->  	struct sg_table *sgt = buf->dma_sgt;
->  
->  	/* This takes care of DMABUF and user-enforced cache sync hint */
-> -	if (buf->vb->skip_cache_sync_on_prepare)
-> +	if (buf->vb->skip_cache_sync_on_prepare && !buf->needs_initial_sync)
->  		return;
->  
->  	if (!buf->non_coherent_mem)
-> @@ -138,6 +145,7 @@ static void vb2_dc_prepare(void *buf_priv)
->  
->  	/* For both USERPTR and non-coherent MMAP */
->  	dma_sync_sgtable_for_device(buf->dev, sgt, buf->dma_dir);
-> +	buf->needs_initial_sync = false;
->  }
->  
->  static void vb2_dc_finish(void *buf_priv)
-> @@ -220,6 +228,7 @@ static int vb2_dc_alloc_non_coherent(struct vb2_dc_buf *buf)
->  		return -ENOMEM;
->  
->  	buf->dma_addr = sg_dma_address(buf->dma_sgt->sgl);
-> +	buf->needs_initial_sync = true;
->  
->  	/*
->  	 * For non-coherent buffers the kernel mapping is created on demand
+> For reference, on CCA, when a page is converted back from Shared to
+> Private, it is not guaranteed that the contents are zero. RMM spec
+> calls it "UNKNOWN". It is certainly scrubbed, but not necessarily
+> zero. So, a guest would need to do memset()
 >
-Best regards
--- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
 
+In the free path, shared-to-private conversion restores pages to private
+memory before returning them to the buddy allocator. That path does not
+require zeroed contents, so an explicit memset() is unnecessary there. A
+subsequent allocation requesting __GFP_ZERO will zero the pages.
+
+If a caller instead reuses the converted pages as private memory and
+needs zeroed contents, it would need explicit zeroing. I don't think we
+have a caller that relies on shared-to-private conversion providing
+zeros.
+
+-aneesh
