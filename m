@@ -1,58 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797917060;
-	b=hBPRoOtN4Lt4dpVlBcuDjiJ65e+ew1EsiLBE7RVPsrQwY2Fj9bN4br25OE86uQFm1AT6
-	 FrhWQeTJFUX+vQ5YbZA9aoqD8/uSw85v8X9y/Qh+QpI6FrhSXuE1YbIrvELEmQPL1jmol
-	 l4D7+rajgsCxZTJcpHQXt6mcoAURLrh+OAExRAGhI419AdnFks2dQP7HEDfPhD5SR8MGN
-	 GUH0m6sYy7I6SGaVC4aEHBGLX0W0SWagLXkGLYatle3drimufYs44K5DTA7mGfeq/leuO
-	 MQUGsqtrrwXB2wRzDtvZZeMkIlyGrjUi8s3J5s/fP9eJoAfVGN1TL/DFgjRwCnkqReQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797917060;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=x5vIf+xkJ3q0YFFg6s4Ay0J9c07Ryd/8GctDRY8ke1I=;
-	b=eeMQbLJAvndgKWrYXULKK0I6Dspb3ZKGP2MYPGnjTJC/XTOUjYH0L9wYfZE47StzaS4i
-	 TMJIeBLE+fLxY1uar05QrBBnItTzXJvsVTafbNyIKq9ttwWSISC/a62EpRLEtIr1vhfB0
-	 099CjM4IJ8rJQaivJUzT0MFSwxR+V3F3HQLuVZOK3I6sBmtp670DedkJxzFePr4KaECZz
-	 VXdA/Q/JJQPxCcIRZOibyaO5TvbkdiciLym+N/Lqz6Ha5C/uNEA8lu9ggrrq+0pU9nTgS
-	 Ot1veCTvJkIPQAECCDYahQf1bD4ld4huvMveHgOI8IqeV0rqegE6UWN2T3KYXs81BWQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=mk0YOQul;
-	arc=none smtp.remote-ip=13.76.78.106
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0FE58606A31A;
-	Tue, 22 Dec 2026 05:24:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FE58606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797917520;
+	b=E7DVA+0aFJX1ALdK7hhWWS+q6VqK3bbM9BS7AfDbyM5cAo3B+e+A7pVeDhmW6zZTKouP
+	 hoooI84V3c0gM6pood12tOpdK5DaTiPeVxZDH4AySc8HoBsfI8NlIhPMkMa0uw70DQvMX
+	 xYummJT6zS9wuIeB+DqPDO4Uyz/hqks1EzoNnEyM5TszoE5QpGiV2rFaiK+tJIpxxxmgI
+	 9CbrVX+5uQF4L+V9ztfpbKVPkIGae5LA53ubWLsfwsfzwbvkzJPIsdVN7q/N3b87QRnlv
+	 C153SGq6erm3feYb/fSYOuHsENB1ylMpvHsiF/+SmxfC3bFfoLuGFCeM51y3FIC/eKQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797917520;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=v4AzJyEZlRuIgf7vlIvgSdULG/jvdQ+G4ydS2V18K0s=;
+	b=OaMZneniWImdDNJwP2RQsyF95mH0eYCjpOYlXD2G+sU4u0YQ702BiXgEFPn8GBtdSBqV
+	 okXlbvY625F9wDnkz+gKQ7g9rehHN8rvIPdk5mDDtV38QnBg7jDkkAZ9Zd2FPgX5BPeAE
+	 f9ea+3zkS6jwX+J559JWldjfgZhO91jsnlHsXvNGkMY6mgKVCfP0L0yj5wgn1QAMO5bFw
+	 skoX3cjeQTn+LzFFYph8ST+2w2njG0m750PMhaaNT5NPLJuNkVTac/199j6LfuCzcu1q4
+	 1R9Ha5BiHMFYnH3T61Fl08wKFAqzsAdlchSirHQWYNM9VIWoRixYbrY+1IGH3rlKk7g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KPIsfSzi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 799F8606A31A;
+	Tue, 22 Dec 2026 05:32:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=mk0YOQul
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=x5vIf+xkJ3q0YFFg6s4Ay0J9c07Ryd/8GctDRY8ke1I=;
-	b=mk0YOQulOiXqWK18rreFc7Vxd8rLL6sEjfKIncyYxaaNd32djWK9T9FKPAsPBr
-	Zaadyf8Xm9bSnavjmjjebqVyyXxw5J721wsy/S79OeM2HSV3iUIqIHVwRqEFViqD
-	/XBd5rNOX0k6iKufmcwRvBGwpZ55zy/bvPwkiaxVuIJsw=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgAXTxp+CSprQlGMAA--.48776S2;
-	Tue, 22 Dec 2026 13:24:14 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.66.174])
-	by mtasvr (Coremail) with SMTP id _____wDnot18CSprJGIdAQ--.53036S2;
-	Tue, 22 Dec 2026 13:24:13 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Hans Verkuil <hverkuil@kernel.org>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] media: radio-cadet: avoid mutex_lock() in cadet_handler()
- timer callback
-Date: Tue, 22 Dec 2026 13:24:12 +0800
-Message-ID: <179791705263.243262.2191297886648393496@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KPIsfSzi
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797917520;
+	b=Q+oJHrgoqBB640PN5Wqf9f8YNHrGZnOdwxS8nsPAXMTXcPvLKfc0g1ynq9/pbYPazr67
+	 jmo/vgSGV111jPwm2iDoqrigzM9vuCNbeg4t4VufSnLyqAWLtgw6tWCaO080d3D2aSCmM
+	 sHK4q8eAcsWg2zKZnDX1za43bp8WMNpByGXAqEtJpc8gAwGENiZgJOlh8Sykc2wpMBK6B
+	 d5MS86aTzpmhUftZq9pFrWxSsqqXgUOjXQ4ME88tIQuk+Cg+nidrCf2JDjYxyaT/BUPnw
+	 tV0tB7V1SDrxxQwJzWUyXlfHOoj/W5Ny7Mn2GYIGhO6FSTq2CTMKb8xvtOoiulunwyQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797917520;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=v4AzJyEZlRuIgf7vlIvgSdULG/jvdQ+G4ydS2V18K0s=;
+	b=lL2NweOpBThCoEaAJJGqop8sHwzvPKneUbG28bHMRHZvthoxZ1cXObYva/50XbDv2s8A
+	 Hiinj+cIMjQ01kh8SfRdOV7ckZ4rGx/zF2crbk04wrKwruPFj34buZkd/8+WxxfICBFVY
+	 vJwGGk6TkN6O3pbT7QGSGlQz0/fN0x1+nLV/OnFW/nYDWmLf1JQVsguJIsrV4NOEseF2B
+	 n1ag05HNClcTP9JDB2PkqCxrSslPBhR/JVtv0RbNvay/SyUM32QJR9Yb5mcrpXF7IGgdo
+	 xU3NxYQsOrPrgkZOY0slxNM306SNDiQ6TfQmsvcVb9EpGpn4/yNMV52QXYOqnpdVPjw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 892091F000DA;
+	Tue, 22 Dec 2026 05:31:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797917520;
+	bh=v4AzJyEZlRuIgf7vlIvgSdULG/jvdQ+G4ydS2V18K0s=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=KPIsfSziq+UPspzGyNBpsEM96QAXEGedg05EZQK+sA06TtP3IMFhZ5vuucUVZsBpS
+	 41k8HZ08WKDcqpQnDim0njON55OE+X/ZqJfxqQdhjt73S5EqGTou2pRFrJ3HRRgVQt
+	 vn27QFEPp/oTwXZBebwtcfyj7GnQYzTsaZBHuRRS5zSlIg/S0LwHKKFEcnJTefGtyn
+	 DZXdUvyQ9u4rniDgcI10TXkX/LjvANVtl3gsHDPDPsflAF4cFoM7UgYQJDdSyhcHJ9
+	 nWK/9+vkcIiYYByyRsRWA4JDhxmRB64BlipqxXhEqPdFjS2ReYlCXSFG1SWz+pTc9G
+	 Mu9rJzDlmu/AA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EE3F05663F;
+	Tue, 22 Dec 2026 05:31:58 +0000 (UTC)
+From: Jie Zhu via B4 Relay <devnull+jiezhu.uchicago.edu@kernel.org>
+Date: Mon, 21 Dec 2026 23:31:59 -0600
+Subject: [PATCH] media: ipu-bridge: Add upside-down quirk for Dell XPS 14
+ DA14260
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -62,87 +83,80 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgAXTxp+CSprQlGMAA--.48776S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7uw4rCrWruFWrGF18uF17ZFb_yoW8ur1Up3
-	y2gFnYyry8Xr1DuF4xGFyUuFZ5X34rGa45CayIg3s0ya15AF17tFyDJa4SvFW8tryxXwsI
-	qr4jqryfGF4kuFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkIb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vE
-	x4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8x
-	CEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0U
-	Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lOx8S6xCaFVCjc4AY6r
-	1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AG
-	Y7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2
-	IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI
-	42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42
-	IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr1j6F4UJwCI42IY6I8E
-	87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IUnXeOtUUUUU==
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgYJCGspRzUa2QABs3
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-ipu-bridge-xps14-da14260-v1-1-9f10a89ed7f6@uchicago.edu>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrDvgDGkkvUrpQpNpHRcaMlUE8
+ e5N2+XH4/0HmBQVg1tzQJFNTZe5gi4NxLGfX4KaqoFb9sRMqHnFoWiqy56NHKaeHPsWKVzZRxd
+ 8kA7qPRd56v5L3x9/2zpMEt/fHpznB94nP5x8AAAA
+X-Change-ID: 20261221-ipu-bridge-xps14-da14260-19526c4969e7
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Dan Scally <dan.scally@ideasonboard.com>, Hans de Goede <hansg@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, stable@vger.kernel.org, 
+ Jie Zhu <jiezhu@uchicago.edu>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797917518; l=1712;
+ i=jiezhu@uchicago.edu; s=20261222; h=from:subject:message-id;
+ bh=zmzQCMIody/E/MumSr/6Npg7xYAVn6Y9GnHQTTjX9hg=;
+ b=DaRH7hIMBwq2DhmR5kzlNmRoPDfRzOCkVcBLylKPZunY0PKG0wPQbA72DB8GOpm4QY3Rxchcp
+ m3vZcA8OkbCC5pRXecVhhCqhSc6nex8c/uLEKrmq2BWxd35zkfHHn3s
+X-Developer-Key: i=jiezhu@uchicago.edu; a=ed25519;
+ pk=V1+rwC/7ELE2PZ1776DQ2PDPW+wyeRcAqS/ys+gHLKY=
+X-Endpoint-Received: by B4 Relay for jiezhu@uchicago.edu/20261222 with
+ auth_id=1958
+X-Original-From: Jie Zhu <jiezhu@uchicago.edu>
+Reply-To: jiezhu@uchicago.edu
+Content-Transfer-Encoding: 7bit
 
-cadet_handler() runs in timer softirq context and uses
-mutex_trylock(&dev->lock) while reading RDS FIFO data, but then calls
-cadet_has_rds_data(dev), which calls mutex_lock(&dev->lock).
+From: Jie Zhu <jiezhu@uchicago.edu>
 
-Besides sleeping in atomic timer context, this deadlocks with
-cadet_release(), which acquires dev->lock and calls
-timer_delete_sync(&dev->readtimer) while holding it.
+The Dell XPS 14 DA14260 (Panther Lake, IPU7 + Intel CVS) has its OV08X40
+front sensor mounted upside down, but reports a rotation of 0 in its
+SSDB, so without a DMI quirk the image is presented upside down. Its
+sibling, the Dell Pro 14 Premium PA14260, got the same quirk in
+commit 010009ac5ad3 ("media: ipu-bridge: Add upside-down quirk for Dell
+Pro 14 Premium PA14260").
 
-Check whether RDS data is buffered while holding dev->lock inside the
-mutex_trylock() block instead of calling cadet_has_rds_data() from
-cadet_handler().
+Add a DMI quirk entry for this model so that a rotation of 180 degrees
+is reported for its OVTI08F4 sensor.
 
-Fixes: ce0ede2c0620 ("[media] radio-cadet: avoid interruptible_sleep_on race")
+Tested on the affected machine: with the quirk applied,
+camera_sensor_rotation reads 180 and the captured image is the right
+way up.
+
 Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+Signed-off-by: Jie Zhu <jiezhu@uchicago.edu>
 ---
-Hi maintainers,
+media: ipu-bridge: Add upside-down quirk for Dell XPS 14 DA14260
+---
+ drivers/media/pci/intel/ipu-bridge.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
+diff --git a/drivers/media/pci/intel/ipu-bridge.c b/drivers/media/pci/intel/ipu-bridge.c
+index 3739c4a2a8..4f16f138f2 100644
+--- a/drivers/media/pci/intel/ipu-bridge.c
++++ b/drivers/media/pci/intel/ipu-bridge.c
+@@ -191,6 +191,13 @@ static const struct dmi_system_id upside_down_sensor_dmi_ids[] = {
+ 		},
+ 		.driver_data = "OVTI02C1",
+ 	},
++	{
++		.matches = {
++			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "XPS 14 DA14260"),
++		},
++		.driver_data = "OVTI08F4",
++	},
+ 	/*
+ 	 * The first four characters of DMI_BOARD_NAME identify the Lenovo
+ 	 * machine type/model. For example, a DMI_BOARD_NAME starting with
 
-Thank you very much for your time and review.
+---
+base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
+change-id: 20261221-ipu-bridge-xps14-da14260-19526c4969e7
 
 Best regards,
-Keqin Zhang
+--  
+Jie Zhu <jiezhu@uchicago.edu>
 
- drivers/media/radio/radio-cadet.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/media/radio/radio-cadet.c b/drivers/media/radio/radio-cadet.c
-index 53c1d1061cf4..435d38058591 100644
---- a/drivers/media/radio/radio-cadet.c
-+++ b/drivers/media/radio/radio-cadet.c
-@@ -285,6 +285,7 @@ static bool cadet_has_rds_data(struct cadet *dev)
- static void cadet_handler(struct timer_list *t)
- {
- 	struct cadet *dev = timer_container_of(dev, t, readtimer);
-+	bool has_rds = false;
- 
- 	/* Service the RDS fifo */
- 	if (mutex_trylock(&dev->lock)) {
-@@ -298,13 +299,14 @@ static void cadet_handler(struct timer_list *t)
- 			if (dev->rdsin + 1 != dev->rdsout)
- 				dev->rdsin++;
- 		}
-+		has_rds = dev->rdsin != dev->rdsout;
- 		mutex_unlock(&dev->lock);
- 	}
- 
- 	/*
- 	 * Service pending read
- 	 */
--	if (cadet_has_rds_data(dev))
-+	if (has_rds)
- 		wake_up_interruptible(&dev->read_queue);
- 
- 	/*
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
--- 
-2.43.0
 
