@@ -1,73 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.41.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797951104;
-	b=dLQl23gCAvgk4hxgptNq+NSKO2py9VjtLBWjd018p9fLM1+tA04lsrl3FWnkLS2NjIN1
-	 /uKgZb52t7JoRLxlre5iOmxVzuBH4AclylJzuAGX4JNLAbeMpxwsePeCr1A4zh8OghxFJ
-	 aZNUfgMjkz1I8D2GxxhzKsdpaKLZoQYcdQp1FzsizASwX4d+3S39QRM1TW3QWowhxH/Z+
-	 KKXB61ndF0ljhZxjeKW22bTWBoZUjOUEEEbKuGw+PpTgLRuTgE2UayOIX6/aT+RiJbN35
-	 LBl6+v/9dNLxCMl6bMSwULh8fJ5iWVsyQQIWm4jF3N8VYLr7BWhSgStmDwCWV1Vm7Fw==
+	t=1797951804;
+	b=yzij193hPPisnsWHOBxm7nr3cnBtQSXoBk0YMu0K0RXQjKrdiQhEIzjVHJYkbLkNcAdm
+	 XaWurEW9Q9vP5elqaCM7zyg/3+qOUWbJb+LawyZDq7+ghqG/asvLKHZvPsrGGUKycUhBg
+	 frfIdkRCkXhluOK3oI9UyGU7pkyFz7ryjEWzFo5LAsSxzd8RlD6hp4f9lBjIiVrOdJVTo
+	 t7SHT87ymk6lJrE1w9tw0tFWJH/qXL21dMDuShL3DhyzIC88KUHzmmucvz5b2sOdwNx55
+	 DoMUVzpQSuYRzkN5fiWeN/Iep6doRRi5egG3e0+JdQCUXwx/QnLlAm0lHsoPStiC6Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797951104;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
-	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-META:
-	 X-MBO-RS-ID;
-	bh=sqf22ac78GiXaJeKryoJeeGxK4SK5bf2BJMDkogQjw4=;
-	b=omRn2EgOytpWofauG/Hus8lRGoZqbrLuaXtoAt5+bDZLCQ2JvsuyCWyQrE8f7U3dEyHF
-	 TxfzkIYiilkMC2iuJGBsuvrQ+Hoc8VXmpEBi0hF4LqGPHpF7c1OU5rBEmEQc0MTImwNw3
-	 tt4SooeF3vE5G8yJXcUVnWZueCTdhQZJ1H2iKf8aNbbbs2FL70BMNwjpLi+cSKyjAwJ8p
-	 LdF4XQ4Nt37esoX7l9nmdQ9lian1zaA5KFhow+WizVxpSC2CHFIIiLMHPEmgMyPEhZMKc
-	 1UDELWvZ6swio5spchamOVcy31vL/61OWh3BXGnkHBXoTh7ABL+Th66Ejb5Bar88MYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797951804;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Spam-Score:X-Spam-Bar:X-Spam-Report;
+	bh=I0L7QMv5N0IhWses0Nh7SYBwp8BVI4emz48vlbO7ISs=;
+	b=g/M3CO2LFWszzUxuc/eqx0a0ItKzyG2dw6EfFakMGr/Bq9ISR/5M1HBcAG/rrZLzwtcL
+	 gWJAh4QnhhQD67Ck/af5TGJ8d20gBfETDQP+nXGs7+3yW+R51YIUzds0Xor3u8f+rx36c
+	 C50jpk9Fz6cfrbDySXsXs3M4mF4mweItV3C3C4RC9xDcvavV2jTkV7+npKzXYOnKIxjEh
+	 qiRqtHE90wNtcLQ3neGgyskvaF5y+gpbGeHQSnVISF9LoiNimf55Khz2+LWxd3Pde9Pp6
+	 H/W7f4GjzaGLiZow146YacdKs3S+VdXH5lmjPK0/KFyNFefXZmhqUnB3QlL5G27aQgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="Da/UDxNA";
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	dmarc=none header.from=emfend.at;
+	spf=pass smtp.mailfrom=emfend.at;
+	dkim=pass header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=MVXzV8Qh;
+	arc=none smtp.remote-ip=168.119.41.54
+Received: from lx20.hoststar.hosting (lx20.hoststar.hosting [168.119.41.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1292606A33C;
-	Tue, 22 Dec 2026 14:51:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1292606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F71D606A31A;
+	Tue, 22 Dec 2026 15:03:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F71D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=emfend.at
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=emfend.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Da/UDxNA
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jtykb0KPJzKmGZ;
-	Tue, 22 Dec 2026 15:51:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797951095; h=from:from:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sqf22ac78GiXaJeKryoJeeGxK4SK5bf2BJMDkogQjw4=;
-	b=Da/UDxNAo0VUvOb+Fvjd/0ry4X0re0TYd+G7CGGFuKnwPehy6Z0Jn4/RPGqHRG1ocPlbZU
-	NS/8qfOZySvhxzcU+1l3a4AHP9p59XckBr4E37DjzavnLmDoLf8bVHXmDc1nrDchQ5iBPU
-	5aCpeQ0uiP/8/zsuto/oQBKtLGzZSfA5aZdctmgRVotWSgTKKjfJ6BlCVMW4ilXOaAzG5l
-	O6nc3HrWT+nm73inj1nzL1D0rDstWvm3TGJoUpKMJ+ezSDc2o8AY8aDS0O09oxpvBOmJU1
-	lAPaFIldkV6vrbc9bZ/rN/zjVcynpP+abefIOlv5/MUR0FNICqfbDj2SZAeprA==
-Message-ID: <d367de240ff1c1ef18b0ccef5f6643c207da47b7.camel@mailbox.org>
-Subject: Re: [PATCH v2] dma-buf/dma-fence: Mark two callbacks as deprecated
-From: Philipp Stanner <phasta@mailbox.org>
-Reply-To: phasta@kernel.org
-To: Christian =?ISO-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>, Philipp
- Stanner <phasta@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>,
- dakr@kernel.org
-Cc: linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org
-Date: Tue, 22 Dec 2026 15:51:33 +0100
-In-Reply-To: <c783ded7-7d87-433b-814e-0631b0418bcc@amd.com>
-References: <20261012171939.390365-2-phasta@kernel.org>
-	 <c783ded7-7d87-433b-814e-0631b0418bcc@amd.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (1024-bit key) header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=MVXzV8Qh
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=emfend.at;
+	 s=mail; h=Cc:To:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	Message-Id:Date:Subject:From:Sender:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=I0L7QMv5N0IhWses0Nh7SYBwp8BVI4emz48vlbO7ISs=; b=MVXzV8QhB7DXJ9EF89Rr/8oG8t
+	1oFnprUb/9HDVBnKATvYFQWuAndJwk7nAuLZ8ZBf+VB8zeV4tCRZ1STI7E4GwSBPV7jrwJTsc3b+5
+	uP6h5j5ixlfrGLzk30sdgW7t2MFSW+f427D/IKngNDMGJsvPAAuXl8T9C6zFKS4JFLrI=;
+Received: from 194-208-226-106.tele.net ([194.208.226.106]:56834 helo=[127.0.1.1])
+	by lx20.hoststar.hosting with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.93)
+	(envelope-from <matthias.fend@emfend.at>)
+	id 1xg1OS-0039st-OZ; Tue, 22 Dec 2026 16:03:13 +0100
+From: Matthias Fend <matthias.fend@emfend.at>
+Subject: [PATCH 0/7] media: nxp: imx8-isi: fix various issues
+Date: Tue, 22 Dec 2026 16:03:10 +0100
+Message-Id: <20261222-imx8-isi-fixes-v1-0-37dda656b8e9@emfend.at>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -77,32 +60,70 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MBO-RS-META: gfxgoct789i7qdhkfcwhykc9suks5k5o
-X-MBO-RS-ID: 19d3c01980455bea644
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAC6RKmsC/x2LSQqAMAwAv1JyNqCRun1FPNQaNQertCBC8e8Gj
+ 8PMZEgchRMMJkPkW5KcQaEqDPjdhY1RFmWgkpqKiFCOp0PNcJWHE3aeW9dbu9p6Bp2uyL/QZ5z
+ e9wMqPNcQYAAAAA==
+X-Change-ID: 20261222-imx8-isi-fixes-8ce7a955f53b
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+ Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Jacopo Mondi <jacopo@jmondi.org>, 
+ Dong Aisheng <aisheng.dong@nxp.com>, 
+ Stefan Riedmueller <s.riedmueller@phytec.de>, 
+ Guoniu Zhou <guoniu.zhou@nxp.com>
+Cc: linux-media@vger.kernel.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Christian Hemp <c.hemp@phytec.de>, Matthias Fend <matthias.fend@emfend.at>
+X-Mailer: b4 0.14.2
+X-Spam-Score: 
+X-Spam-Bar: 
+X-Spam-Report: 
 
-On Tue, 2026-10-13 at 08:50 +0200, Christian K=C3=B6nig wrote:
-> On 10/12/26 19:19, Philipp Stanner wrote:
-> > dma_fence's backend_ops functions ops->wait() and ops->release() are
-> > problematic because they prevent fence producers from unloading.
-> > Moreover, they can easily be implemented through simpler means more
-> > aligned with the dma_fence contract.
-> >=20
-> > Since the declared goal of dma_fence is to move towards an
-> > implementation that supports driver-unload in all circumstances, we mus=
-t
-> > prevent more parties from implementing those callbacks.
-> >=20
-> > Deprecate ops->release() and ops->wait() and document what users should
-> > do instead.
-> >=20
-> > Signed-off-by: Philipp Stanner <phasta@kernel.org>
->=20
-> Reviewed-by: Christian K=C3=B6nig <christian.koenig@amd.com>
->=20
-> Going to push it to drm-misc-next later today.
+This series fixes several issues in the i.MX8 ISI driver, mostly in
+the mem2mem path.
 
-Seems we forgot :)
+I ran into some of them while using the mem2mem device. To test my
+fixes, I let AI create a test tool [1], which checks the output byte
+by byte for many formats, sizes and controls. The tool found even more
+issues, and this series attempts to fix all of them.
 
-I pushed it now. Thx.
+I couldn't find documentation for some of the IP core behavior
+involved, so I tried to figure it out by hardware tests.
 
-P.
+One limitation remains: with odd widths, the channel doesn't write the
+V sample of the last pixel of YUYV lines (see "media: nxp: imx8-isi:
+fix pitch for odd widths with chroma subsampling"). It might be simpler
+to avoid odd dimensions altogether, but that might break existing use
+cases.
+
+Tested on i.MX8MP only, as I have no access to other SoCs with this
+ISI.
+
+[1] https://github.com/emfend/isi-m2m-test
+
+Signed-off-by: Matthias Fend <matthias.fend@emfend.at>
+---
+Matthias Fend (7):
+      media: nxp: imx8-isi: m2m: chain channels only once for all contexts
+      media: nxp: imx8-isi: fix chroma plane size for odd heights
+      media: nxp: imx8-isi: fix pitch for odd widths with chroma subsampling
+      media: nxp: imx8-isi: m2m: limit processed frames to 4095 lines
+      media: nxp: imx8-isi: m2m: fix chroma with vertical flip and odd heights
+      media: nxp: imx8-isi: m2m: reject horizontal flip with odd widths
+      media: nxp: imx8-isi: m2m: honor data_offset of source buffers
+
+ .../media/platform/nxp/imx8-isi/imx8-isi-core.h    |  1 +
+ drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c | 64 ++++++++++++++++++----
+ .../media/platform/nxp/imx8-isi/imx8-isi-video.c   | 20 +++++--
+ 3 files changed, 68 insertions(+), 17 deletions(-)
+---
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+change-id: 20261222-imx8-isi-fixes-8ce7a955f53b
+
+Best regards,
+-- 
+Matthias Fend <matthias.fend@emfend.at>
+
