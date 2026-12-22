@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797927410;
-	b=s6QLIB3fofogICf6c2ZGSVeVWeRsy3nuO04zDE79QRladYP2Xjhm5tkG8oW/hbmw7/l0
-	 uzosV2ri1PTvKpt+qvZ0W4LFJkWDR11t2beE9JzrNsT9Ew8b7b1Ve9nIUi9LtSFp2KnMm
-	 weC8v4K+xgF96Ik8pKVfH4ZBWO877DywNizjGnZBTk3HmoYoCJ5nqXT8IQNVtJvAIM8nQ
-	 /6W8yMlMLLxTmTD1OsonN0xr9cCRtyUbpotp0VM6BbRWPciRGwwqYgTWBNPuaTfTp7rIb
-	 kL/HIU8JxCKIa/CnQVwxEtNbDRuTeI+HwR/WufZXz5ri/FK4TIFzbGfBXO4EfDKF/VQ==
+	b=nzpAUb34VaffpbBUQCyxUZglbe9kjMIU57lL1JE/ZyJOjylPRtuhnkGlmgmAYknrrn+I
+	 dUqEl/UBHZGWJUXAckhMvRlbvQE7n6g9IaatFVBwCRoFbxB29x5Q45olttjVCt63dU/jw
+	 Oh4D8x36+ZkCpUOPemwV7dYBlPUqH7qf57N32o+YNx8R1KQR4B5L1scQgc5izZ6wI6gL+
+	 O1tcPbrw2TfOCZd07iq9fESR0dW0bygzBaIJsjx3qDXzWriHHm7IEBbFYmbAYOP2yumG+
+	 i97Lzxd3/C1UVEeHKmRf1yDiH1rKOFHj/JyXTzKYTfyx+POMXUBKpiEevGsRZxRlGAA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797927410;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NLYTwURRlIjmXO14z9y7/lZHITPTjcxPSdHRtPC+5BE=;
-	b=gWk9M0+e7zbW4uqf6ZjzbNL2+loczEIgtara9vmZLdyOjuRqr7S7PHtU1y4HvshtROac
-	 7KPJQb1wHKlllG+1k9WujDpJ8bEsTe9jq8seLSbW8MgGa/7/jVNMBt9FMXeFzaDdFL57+
-	 7aXdow1jmVvqAEAWOqPLs4jIwVa9zZ8flFEzSElHjSEF4saENLJ9m4TQ3nMRJWh+FabDm
-	 Hkgf4pVZp/cueJr1dNJYuWkfrQ4ZMDpiATF5JamUCaTah0ge1ALq8DDsg4Xb8W9oi97Bl
-	 I6LErY/BeGGzwDUFzHwCRCrXCvQUvzpGK2R1TqqzfMnn6slCxVdIgL8fkLdrnpg1TKg==
+	bh=Ge3fV1XzhsFAU/0WlDx56lgknQnLX2Cxt49VDfUka4A=;
+	b=bZ2DUEhUp8Y+w9xSE05FIvt8ySByVhbgVdpnrdjH8XJ+LcYtNYwXTgQ/lE8Ylsot+dJt
+	 oQUB97EfhF90qF5xU9wkyzCYmrLWeybXYyyXHM4BXEJewsXI+np7JIDI+xiC8VXdHpSKk
+	 ZLoJxqAibkjRl3U5pUVz2MVJqKcZ8X99kUochhCNRepAW86SEf/+LfCrtx2y4VJOEUCAu
+	 Au/Ri/t8PYkIkWHjDGMT8wu+Ki9FSXNdd008MWaLetbXj1ZXWSZeVnXLoaMEr+0GVwb5e
+	 vNldn81SSwXBHl22TnysgsAQWOU9mfQgoQUBb95NKY2PxfJ1TNNZJ5DicYRbyAX2bdw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fq1+lQLD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JPd7HOcp;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBCDC60A3814;
-	Tue, 22 Dec 2026 08:16:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 198DD60A2629;
+	Tue, 22 Dec 2026 08:16:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fq1+lQLD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JPd7HOcp
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797927410;
-	b=pKAHCOHhECb/ZAc0m4qJJPAjXkZLBIbZ9Hhwm30aoAfY0yGDG7hJHhcIGLPtQBcfvNhn
-	 Xei4CnJYVbzRp1FoLCsqsO6AcUGmGABy3rgHTm1sxap+GnfMdRAqtWOQwrCE/ueUR52y+
-	 i20OIL3F6mjNeKHrwrbCh2b1eZ7Bnh5GVwgHZvMdZQVL9dcrh+nrI8AAsq2PQpdLfVVk1
-	 DssVHFBoEHDSJCuKsCjbcuefHAs2/11kqS7q3FXJJmbi6v5QwKu5WmfxC7WRJSMGvESvb
-	 WQaEewCYDULfYXUGQqGtw6dAyt4L+JI3n66j1Z1iNVRixX0BCq2JYZ6RyazxRDl5W0A==
+	t=1797927409;
+	b=P8d9gSTpXofQ2MuezKVRZrepOQxFFzhP2SziT3h6cvrjiMUkfYgm9OnvOipPwb4HD0jz
+	 JHbOaenrbLYMqqSQAMzLDSceO0hkab9cdf9SNgJ6IHSXCLxG+hMJqY1xmck0gIhyYc/BO
+	 6NYqqPhUEXPZ0HGBYQGRRtWnX/1ptl7MWUcRy60XSSBVjwxfNS/xD+zQTFM4tIO4Zy8wM
+	 58Hnz3ZALqxmPBfQzmX5FThcYks0mVft9mdcAUkbkXjALe2gn43CleHOWTCJrtoS/WFez
+	 24BJqPXj5FQUkDaA8FU/tnolTr/ilzbFg5+i5Tk76hNi6lXQK5XJkgQyaIeSlrWsPzA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797927410;
+	c=relaxed/relaxed; t=1797927409;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NLYTwURRlIjmXO14z9y7/lZHITPTjcxPSdHRtPC+5BE=;
-	b=MKBgWevAtolBtobcNGnC8goOCL9WXJ/0CL4VIyKAsRUNp0eGTINYyW16aU5MXeeCVeOc
-	 Q3d7/MTuvdAtST9Ro9on90LF0X0PXrhk7n2V1UQ3sJYguCLmhVwEq0Se40E9KGWYbzxQI
-	 s+0Kgg7WZ+gDfGRREzJgPloQ50fR3O+CfSg86q84GlOeNHqa8hZhj0LFa+oZeT5hvVABe
-	 ojxewz/d7LEvauRdVFKBzqbeDtSxTRchbqV7ak3SxFvu3iiF/QHaGYcoluwwo2AuMkLil
-	 GUP0GElfAHVA44r5+t5ybicICP+AFQte871qMs2mpQA/YVmdu3Lf2kiVUtlA8eN6ZTg==
+	bh=Ge3fV1XzhsFAU/0WlDx56lgknQnLX2Cxt49VDfUka4A=;
+	b=gX80hXJADCsu5ouEEiHMMauo+hmI4qRPQlwJ0BK9mFivcZcehqiu3PztCIojUo2YWPSr
+	 Ac4ogyU7xWO3iUEmiUR1Q2C+A8QjM3jlJtO8KoZeO3hNgyzmEBOiFXOIgqBYLArFt/TaN
+	 JkdRPtUv4vNpLY4WvOfbQNx6dsIM04STg3ihR8SSEi5PuJnn9mrkG40ru1D0/9g1PhkTj
+	 wyw058wghh0t8AmdRE7VAAyGNHzbS4gYv7aFDMYFu04MXh6a90ZmGdkUYjQJodjtkJ+nf
+	 DPv+foV4uE66GpS8HFiqBl4PIxCy6Gz9KstRRmGCKN5/lVVPMs/hx4Ty37ho8vfhHmw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AFA3B1F008B3;
+	by smtp.kernel.org (Postfix) with ESMTPS id 3EE3B1F000DB;
 	Tue, 22 Dec 2026 08:16:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797927410;
-	bh=NLYTwURRlIjmXO14z9y7/lZHITPTjcxPSdHRtPC+5BE=;
+	s=k20260515; t=1797927409;
+	bh=Ge3fV1XzhsFAU/0WlDx56lgknQnLX2Cxt49VDfUka4A=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Fq1+lQLDcSQPtVYRunESj5aTbg41j6Unii95pg2cXfVJzfkRIcANgocOPdS8ZgdTf
-	 tQBT4cuU+G+Yo0BECY6oVv+GGbcPqUuF8eab0tI0evUToNsaQQzrLr888ln3avzTds
-	 +AscFA2TjL4kp1DG6MaTGcsVPXsRztH30xPitnp4gw07vax8du0cPRP7m1Nc1BFY1n
-	 dgcy2TWEi+twQz5vvuTLZ9zgYIQkg+WQIto2bqMup8jshErIxoozCzg//99KN+bF64
-	 BiO2JWOdlmvKShsXfjZxUcq/JuVPf3iLDTFg7LbEorzS2fU5VeY0jHQSgDT4DTEEch
-	 nyRY+y467/brw==
+	b=JPd7HOcpuKHPhvRm8C33Rr6Q94uPcn9l2gzJGc6ZRTWRnhKGsNJtoFdB90h9wFa5X
+	 63Cbm+LzG900i4PJeqmNyniCGqp+AL4IsqOprop19hlMMf1I8k6ohRyHYBV7MgZAGG
+	 wPs6QKs2sJ0s7cBeS8PfaaFbM0Fy6iDHar8Rc6hpUHwzVCelWaBK3L6uSpornKdQgD
+	 HVVVIVRh0D+oYzwmyZRRa1ViOmjc4MGKIILH+2kMohYEEmgaXbNDYlKKRt8sMvpNkH
+	 kyuI6bLBuWO6KhIitnM3Mwzq2oGLjpxLS4V0mDpQgCM3QSVvkH4YAMBIaM9hgNxKTd
+	 Y3RSANgcwDkcg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 176DA566B6;
-	Tue, 22 Dec 2026 08:16:48 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 71703566AB;
+	Tue, 22 Dec 2026 08:16:47 +0000 (UTC)
 From: Muzaffer Kadir via B4 Relay <devnull+muzafferkadir.mainlining.org@kernel.org>
-Date: Tue, 22 Dec 2026 11:16:21 +0300
-Subject: [PATCH 8/9] arm64: dts: qcom: msm8952: Add camss and CCI support
+Date: Tue, 22 Dec 2026 11:16:18 +0300
+Subject: [PATCH 5/9] media: qcom: camss: vfe-4.1: Add support for ds write
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-msm8952-camss-support-v1-8-a709c141d393@mainlining.org>
+Message-Id: <20261222-msm8952-camss-support-v1-5-a709c141d393@mainlining.org>
 References: <20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org>
 In-Reply-To: <20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org>
 To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
@@ -101,11 +101,11 @@ Cc: linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org,
  linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Muzaffer Kadir <muzafferkadir@mainlining.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797927403; l=6375;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797927403; l=3553;
  i=muzafferkadir@mainlining.org; s=20260816; h=from:subject:message-id;
- bh=H7q4eVp8vX4BTlUzQPS4akLKVUrpjkc2cx+KUd8r3fs=;
- b=WK1jUxs4VCLF8tfCdJBS3gpvXcng/p4esO9UYziXPfkJmFisZIsI548TQVy+NSFX1rs5IL7dL
- ceZ/DvjJ9QHDZLIfsojEzWK3OS20XNEp3D/WnHBchO+0AzL/2Bidg5y
+ bh=3dTYn6PtV5oPUELEpLP8pKCh7zzlnPfyhe3O+XaRrwg=;
+ b=cHKRmtfZSoB5CmXPilz0F7Yk5KTshhXqWjZiCBwAoLo71LHdPehUQqIAg45BIm4cmVrAX/NRV
+ OZMubwsguZyBezvaTwbyqesL/5BvONUjtbR9p8nt/4DrmTm6kOKWzEY
 X-Developer-Key: i=muzafferkadir@mainlining.org; a=ed25519;
  pk=4zkv4suQ3cYcO4Z7CrV8JSSjEGLBGepUtvQCFjgnYIU=
 X-Endpoint-Received: by B4 Relay for muzafferkadir@mainlining.org/20260816
@@ -116,240 +116,87 @@ Content-Transfer-Encoding: 7bit
 
 From: Muzaffer Kadir <muzafferkadir@mainlining.org>
 
-MSM8952 has a CCI with 2 i2c bus and a camss with
-2 VFE, 3 RDI per VFE, 3 CSID and 2 CSI PHY.
+Vendor kernel does Danger/Safe write on vfe's.
 
 Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
 ---
- arch/arm64/boot/dts/qcom/msm8952.dtsi | 208 ++++++++++++++++++++++++++++++++++
- 1 file changed, 208 insertions(+)
+ drivers/media/platform/qcom/camss/camss-vfe-4-1.c | 43 ++++++++++++++++++++++-
+ drivers/media/platform/qcom/camss/camss-vfe.h     |  1 +
+ 2 files changed, 43 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/msm8952.dtsi b/arch/arm64/boot/dts/qcom/msm8952.dtsi
-index c94abdd24415..77608beb42e7 100644
---- a/arch/arm64/boot/dts/qcom/msm8952.dtsi
-+++ b/arch/arm64/boot/dts/qcom/msm8952.dtsi
-@@ -1182,6 +1182,41 @@ blsp2_spi2_sleep: blsp2-spi2-sleep-state {
- 				bias-pull-down;
- 			};
+diff --git a/drivers/media/platform/qcom/camss/camss-vfe-4-1.c b/drivers/media/platform/qcom/camss/camss-vfe-4-1.c
+index 53ebc12c4526..bdfebaa4c84a 100644
+--- a/drivers/media/platform/qcom/camss/camss-vfe-4-1.c
++++ b/drivers/media/platform/qcom/camss/camss-vfe-4-1.c
+@@ -130,6 +130,26 @@
+ #define VFE_0_BUS_BDG_QOS_CFG_7		0x2e0
+ #define VFE_0_BUS_BDG_QOS_CFG_7_CFG	0x0001aaa5
  
-+			camss_mclk0_default: camss-mclk0-default-state {
-+				pins = "gpio26";
-+				function = "cam_mclk";
-+				bias-disable;
-+				drive-strength = <2>;
-+			};
++#define VFE_0_BUS_BDG_DS_CFG_0		0x988
++#define VFE_0_BUS_BDG_DS_CFG_0_CFG	0xcccc1111
++#define VFE_0_BUS_BDG_DS_CFG_1		0x98c
++#define VFE_0_BUS_BDG_DS_CFG_2		0x990
++#define VFE_0_BUS_BDG_DS_CFG_3		0x994
++#define VFE_0_BUS_BDG_DS_CFG_4		0x998
++#define VFE_0_BUS_BDG_DS_CFG_5		0x99c
++#define VFE_0_BUS_BDG_DS_CFG_6		0x9a0
++#define VFE_0_BUS_BDG_DS_CFG_7		0x9a4
++#define VFE_0_BUS_BDG_DS_CFG_8		0x9a8
++#define VFE_0_BUS_BDG_DS_CFG_9		0x9ac
++#define VFE_0_BUS_BDG_DS_CFG_10		0x9b0
++#define VFE_0_BUS_BDG_DS_CFG_11		0x9b4
++#define VFE_0_BUS_BDG_DS_CFG_12		0x9b8
++#define VFE_0_BUS_BDG_DS_CFG_13		0x9bc
++#define VFE_0_BUS_BDG_DS_CFG_14		0x9c0
++#define VFE_0_BUS_BDG_DS_CFG_15		0x9c4
++#define VFE_0_BUS_BDG_DS_CFG_16		0x9c8
++#define VFE_0_BUS_BDG_DS_CFG_16_CFG	0x00000103
 +
-+			camss_mclk1_default: camss-mclk1-default-state {
-+				pins = "gpio27";
-+				function = "cam_mclk";
-+				bias-disable;
-+				drive-strength = <2>;
-+			};
-+
-+			camss_mclk2_default: camss-mclk2-default-state {
-+				pins = "gpio28";
-+				function = "cam_mclk";
-+				bias-disable;
-+				drive-strength = <2>;
-+			};
-+
-+			cci0_default: cci0-default-state {
-+				pins = "gpio29", "gpio30";
-+				function = "cci_i2c";
-+				drive-strength = <2>;
-+				bias-disable;
-+			};
-+
-+			cci1_default: cci1-default-state {
-+				pins = "gpio31", "gpio32";
-+				function = "cci_i2c";
-+				drive-strength = <2>;
-+				bias-disable;
-+			};
-+
- 			blsp2_i2c3_default: blsp2-i2c3-default-state {
- 				pins = "gpio94", "gpio95";
- 				function = "blsp_i2c7";
-@@ -1551,6 +1586,179 @@ mdss_dsi0_phy: phy@1a98300 {
- 			};
- 		};
+ #define VFE_0_RDI_CFG_x(x)		(0x2e8 + (0x4 * (x)))
+ #define VFE_0_RDI_CFG_x_RDI_STREAM_SEL_SHIFT	28
+ #define VFE_0_RDI_CFG_x_RDI_STREAM_SEL_MASK	(0xf << 28)
+@@ -784,7 +804,28 @@ static void vfe_set_qos(struct vfe_device *vfe)
  
-+		camss: camss@1b0ac00 {
-+			compatible = "qcom,msm8952-camss";
-+			reg = <0x01b0ac00 0x200>,
-+			      <0x01b00030 0x4>,
-+			      <0x01b0b000 0x200>,
-+			      <0x01b00038 0x4>,
-+			      <0x01b08000 0x100>,
-+			      <0x01b08400 0x100>,
-+			      <0x01b08800 0x100>,
-+			      <0x01b0a000 0x500>,
-+			      <0x01b00020 0x10>,
-+			      <0x01b10000 0x1000>,
-+			      <0x01b40000 0x200>,
-+			      <0x01b14000 0x1000>,
-+			      <0x01ba0000 0x200>;
-+			reg-names = "csiphy0",
-+				    "csiphy0_clk_mux",
-+				    "csiphy1",
-+				    "csiphy1_clk_mux",
-+				    "csid0",
-+				    "csid1",
-+				    "csid2",
-+				    "ispif",
-+				    "csi_clk_mux",
-+				    "vfe0",
-+				    "vfe0_vbif",
-+				    "vfe1",
-+				    "vfe1_vbif";
-+			interrupts = <GIC_SPI 78 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 79 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 51 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 52 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 153 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 55 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 57 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 29 IRQ_TYPE_EDGE_RISING>;
-+			interrupt-names = "csiphy0",
-+					  "csiphy1",
-+					  "csid0",
-+					  "csid1",
-+					  "csid2",
-+					  "ispif",
-+					  "vfe0",
-+					  "vfe1";
-+			power-domains = <&gcc VFE0_GDSC>,
-+					<&gcc VFE1_GDSC>;
-+			power-domain-names = "vfe0",
-+					     "vfe1";
-+			clocks = <&gcc GCC_CAMSS_TOP_AHB_CLK>,
-+				 <&gcc GCC_CAMSS_ISPIF_AHB_CLK>,
-+				 <&gcc GCC_CAMSS_CSI0PHYTIMER_CLK>,
-+				 <&gcc GCC_CAMSS_CSI1PHYTIMER_CLK>,
-+				 <&gcc GCC_CAMSS_CSI0_AHB_CLK>,
-+				 <&gcc GCC_CAMSS_CSI0_CLK>,
-+				 <&gcc GCC_CAMSS_CSI0PHY_CLK>,
-+				 <&gcc GCC_CAMSS_CSI0PIX_CLK>,
-+				 <&gcc GCC_CAMSS_CSI0RDI_CLK>,
-+				 <&gcc GCC_CAMSS_CSI1_AHB_CLK>,
-+				 <&gcc GCC_CAMSS_CSI1_CLK>,
-+				 <&gcc GCC_CAMSS_CSI1PHY_CLK>,
-+				 <&gcc GCC_CAMSS_CSI1PIX_CLK>,
-+				 <&gcc GCC_CAMSS_CSI1RDI_CLK>,
-+				 <&gcc GCC_CAMSS_CSI2_AHB_CLK>,
-+				 <&gcc GCC_CAMSS_CSI2_CLK>,
-+				 <&gcc GCC_CAMSS_CSI2PHY_CLK>,
-+				 <&gcc GCC_CAMSS_CSI2PIX_CLK>,
-+				 <&gcc GCC_CAMSS_CSI2RDI_CLK>,
-+				 <&gcc GCC_CAMSS_AHB_CLK>,
-+				 <&gcc GCC_CAMSS_VFE0_CLK>,
-+				 <&gcc GCC_CAMSS_CSI_VFE0_CLK>,
-+				 <&gcc GCC_CAMSS_VFE0_AHB_CLK>,
-+				 <&gcc GCC_CAMSS_VFE0_AXI_CLK>,
-+				 <&gcc GCC_CAMSS_VFE1_CLK>,
-+				 <&gcc GCC_CAMSS_CSI_VFE1_CLK>,
-+				 <&gcc GCC_CAMSS_VFE1_AHB_CLK>,
-+				 <&gcc GCC_CAMSS_VFE1_AXI_CLK>;
-+			clock-names = "top_ahb",
-+				      "ispif_ahb",
-+				      "csiphy0_timer",
-+				      "csiphy1_timer",
-+				      "csi0_ahb",
-+				      "csi0",
-+				      "csi0_phy",
-+				      "csi0_pix",
-+				      "csi0_rdi",
-+				      "csi1_ahb",
-+				      "csi1",
-+				      "csi1_phy",
-+				      "csi1_pix",
-+				      "csi1_rdi",
-+				      "csi2_ahb",
-+				      "csi2",
-+				      "csi2_phy",
-+				      "csi2_pix",
-+				      "csi2_rdi",
-+				      "ahb",
-+				      "vfe0",
-+				      "csi_vfe0",
-+				      "vfe0_ahb",
-+				      "vfe0_axi",
-+				      "vfe1",
-+				      "csi_vfe1",
-+				      "vfe1_ahb",
-+				      "vfe1_axi";
-+			iommus = <&apps_iommu 0x15>;
+ static void vfe_set_ds(struct vfe_device *vfe)
+ {
+-	/* empty */
++	if (vfe->res->has_ds) {
++		u32 val = VFE_0_BUS_BDG_DS_CFG_0_CFG;
++		u32 val16 = VFE_0_BUS_BDG_DS_CFG_16_CFG;
 +
-+			status = "disabled";
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+			};
-+		};
-+
-+		cci: cci@1b0c000 {
-+			compatible = "qcom,msm8952-cci",
-+				     "qcom,msm8996-cci";
-+			reg = <0x1b0c000 0x1000>;
-+
-+			interrupts = <GIC_SPI 50 IRQ_TYPE_EDGE_RISING>;
-+
-+			clocks = <&gcc GCC_CAMSS_TOP_AHB_CLK>,
-+				 <&gcc GCC_CAMSS_CCI_AHB_CLK>,
-+				 <&gcc GCC_CAMSS_CCI_CLK>,
-+				 <&gcc GCC_CAMSS_AHB_CLK>;
-+			clock-names = "camss_top_ahb",
-+				      "cci_ahb",
-+				      "cci",
-+				      "camss_ahb";
-+
-+			assigned-clocks = <&gcc GCC_CAMSS_CCI_AHB_CLK>;
-+			assigned-clock-rates = <80000000>;
-+
-+			pinctrl-0 = <&cci0_default &cci1_default>;
-+			pinctrl-names = "default";
-+
-+			power-domains = <&rpmpd RPMPD_VDDCX>;
-+			operating-points-v2 = <&cci_opp_table>;
-+
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			status = "disabled";
-+
-+			cci_i2c0: i2c-bus@0 {
-+				reg = <0>;
-+				clock-frequency = <400000>;
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+			};
-+
-+			cci_i2c1: i2c-bus@1 {
-+				reg = <1>;
-+				clock-frequency = <400000>;
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+			};
-+
-+			cci_opp_table: opp-table {
-+				compatible = "operating-points-v2";
-+
-+				opp-19200000 {
-+					opp-hz = /bits/ 64 <19200000>;
-+					required-opps = <&rpmpd_opp_svs>;
-+				};
-+
-+				opp-37500000 {
-+					opp-hz = /bits/ 64 <37500000>;
-+					required-opps = <&rpmpd_opp_svs_plus>;
-+				};
-+			};
-+		};
-+
- 		gpu: gpu@1c00000 {
- 			compatible = "qcom,adreno-405.0",
- 				     "qcom,adreno";
++		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_0);
++		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_1);
++		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_2);
++		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_3);
++		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_4);
++		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_5);
++		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_6);
++		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_7);
++		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_8);
++		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_9);
++		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_10);
++		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_11);
++		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_12);
++		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_13);
++		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_14);
++		writel_relaxed(val, vfe->base + VFE_0_BUS_BDG_DS_CFG_15);
++		writel_relaxed(val16, vfe->base + VFE_0_BUS_BDG_DS_CFG_16);
++	}
+ }
+ 
+ static void vfe_set_cgc_override(struct vfe_device *vfe, u8 wm, u8 enable)
+diff --git a/drivers/media/platform/qcom/camss/camss-vfe.h b/drivers/media/platform/qcom/camss/camss-vfe.h
+index c37526caf9a6..473226fe9942 100644
+--- a/drivers/media/platform/qcom/camss/camss-vfe.h
++++ b/drivers/media/platform/qcom/camss/camss-vfe.h
+@@ -142,6 +142,7 @@ struct vfe_subdev_resources {
+ 	char *pd_name;
+ 	bool has_vbif;
+ 	char *vbif_name;
++	bool has_ds;
+ 	const struct vfe_hw_ops *hw_ops;
+ 	const struct camss_formats *formats_rdi;
+ 	const struct camss_formats *formats_pix;
 
 -- 
 2.56.1
