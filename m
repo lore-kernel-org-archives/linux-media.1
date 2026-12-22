@@ -1,57 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.233.101.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946309;
-	b=OonSDeEuket16pqWprnIL50mplfLb1euWk0J90MQLBs7epapATdWJ6Rsdsh1RiWWRYm4
-	 kcpTaopE4Ls4QO8nd/CJETDQuIq0cJgVpdyRpw88btjxfR2lnlGX2TJ2EK7O/4o4YSzJ6
-	 IT5OJsF4RIt2c+CAoYr3BWaxyEc1TbJKUmkBf6svr0uTQt3Thd1cboS8Pzqt+eiJkvliu
-	 mST8RBX95uBvTFygxg6rKCr3cukFa1gElAZ72QB5cXenYNqcxyQA2zGMbrNaI1r0/Sz4m
-	 kMf3ntLmAaoiN7h5iWlk8GabxUM+JqUtzNVt5WLY/ZbiJQXiaU/7lHMZYzK5O+zlr3Q==
+	t=1797946380;
+	b=eij5mev5GSe6JDpt4qADlEqP9FBEO9UyN7YHzQe5g5e+EDOh9XoSVokNf3+eeA9UUPRM
+	 ivb87FSOFU6PxPKvVL2u8sTlR+3osH+WPtRuFSWETPRyoniWYDDsEOnA04JsOtei23P/F
+	 rLHSrstfkrx3SlbCU1TqBD2MEAqsUEIjSuPW61XkBNSSeS/WJInopVnK7RAE4G4IwI+BM
+	 5ngHUIewyjAIDn6jgoxF7PUyMRHy7FEURDs9U0MxrB0sasr2EaVd5+lN/mlm0+m4BD23o
+	 mAku4s0v82Yd+BPZgDfjlZU0simenJCKR7NP1lFHAGf0xxqM4U4YsXC58T1UKIwe7Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946309;
-	h=DMARC-Filter:Received:Received:X-Spam-Checker-Version:X-Spam-Level:
-	 X-Spam-Status:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=JsQlDdJjuhgVZKFXwnO28nR6+Jx9y0+XAOZXGWgHS0A=;
-	b=5qenIr0XT5Lz9pdJkL9sQ+6sc0XfiNLcPq+khUQg0KtlRiFP1C5d873h4f0vM0bZddMU
-	 D5uktmFc7vGqjZ9UPXLpSp4cIS4ObGLzfLZrnKS9yb/+/dLBMfVLUjjg3Y1Z+V+woysgC
-	 LDAx7R1sTCxns1QUNzpcOD5+KuYfzIi2sJxikNkE4Jbx4eDQAIaOuJ+UJbjsh4sODMknv
-	 LwwfTWHqtXNPfrOByl/mUpwO4RNgQN7P3iEW5Ao2jKRRh26z2SDrAFPQT9AKQ8lqrQOs5
-	 s+R/rqFmBTCB6r2pgqehMs3r0zx9fS1nUJlIn+Dj8pyeHTYNKLIj8bz2oUaeiMe/lBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946380;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=08wAl1mhKdHfSDAUgiUe2N3GbFymcAvKCW1B5vVd1NE=;
+	b=iflQK++gmCXttAiY5hEYzmOOo4IPviEJVUoB2ghoVTjDh/vjxU+EH2kCwxDO1//uOAgY
+	 1exd7yft9nWWRCekalwNHfEAQ2h9CtxBo4crwZq/sBK9a6hVt0vbuLsdgkScfbHkb0SDI
+	 fToe3/gzdot9inrr/qlyyKdd5hR6zdrcNTrhabUSfqiMLP1alfsiLQnDaTLbbkuUnpbva
+	 2tlsE4Ww6d4IxmIDIzmLVaAjIWgOzNx4wZvQesNO76/LcXVEO3EdKrjX7AwAeGrw4lwgX
+	 wBOunjJpZctemwvDebaS/Cy7UljuTVWvDz3vfmNDmy0CM8mmy+1M1tqAuLSn8yPIxnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sys-base.io;
-	spf=pass smtp.mailfrom=sys-base.io;
-	arc=none smtp.remote-ip=185.233.101.22
-Received: from leonov.paulk.fr (leonov.paulk.fr [185.233.101.22])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ls5Iozfp;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A38C606A333
-	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 13:31:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A38C606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sys-base.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sys-base.io
-Received: from laika.paulk.fr (12.234.24.109.rev.sfr.net [109.24.234.12])
-	by leonov.paulk.fr (Postfix) with ESMTPS id 645B33700F76
-	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 13:31:38 +0000 (UTC)
-Received: by laika.paulk.fr (Postfix, from userid 65534)
-	id 3F48CB91E8F; Tue, 22 Dec 2026 13:31:36 +0000 (UTC)
-X-Spam-Level: 
-Received: from collins (unknown [192.168.1.1])
-	by laika.paulk.fr (Postfix) with ESMTPSA id EF1F2B91E87;
-	Tue, 22 Dec 2026 13:31:34 +0000 (UTC)
-Date: Tue, 22 Dec 2026 14:31:32 +0100
-From: Paul Kocialkowski <paulk@sys-base.io>
-To: Lorenz Barta <lorenz.b.barta@gmail.com>
-Cc: error27@gmail.com, gregkh@linuxfoundation.org, jernej.skrabec@gmail.com,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-staging@lists.linux.dev, linux-sunxi@lists.linux.dev,
-	mchehab@kernel.org, mripard@kernel.org, samuel@sholland.org,
-	wens@kernel.org
-Subject: Re: [PATCH] staging: media: sunxi: cedrus: align arguments with open
- parenthesis
-Message-ID: <ayp7tLLkgjOO_1Ai@collins>
-References: <ayp0xSla3hptcnmS@stanley.mountain>
- <20261222132249.54344-1-lorenz.b.barta@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AA28606A31A;
+	Tue, 22 Dec 2026 13:32:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AA28606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ls5Iozfp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797946379; x=1829482379;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=08wAl1mhKdHfSDAUgiUe2N3GbFymcAvKCW1B5vVd1NE=;
+  b=Ls5IozfptZAWPsQjF7Zw5vdr5/0RXyOhCSWadDkRon9RgDiuD3+Fg2t3
+   QYRT66rQVRlmQi7Cxm0t7OE3QYXY97/IPAwFbuXYpd9HgrC3eBBWm9sLU
+   7YP1tAc5b+joEfqYVlv72oH50V+7H08A1dqptv6nMiVADIgp6x26JcXIw
+   4v5A+z1MWqs3mCYxrowD9naSumBsde9iK4YHzDk4w7aPrtUPVLsSqjlpy
+   0Grpg8vFF1gMHmXcAW1+u9ghcVsmXtbtVQmU0aavFNvXohmeH9aIXuZhQ
+   LVEMWRCFyygTD52hlkYxxiGTItftur7pYncTZcLV/9Jn+fZ66J7ZrBjEg
+   w==;
+X-CSE-ConnectionGUID: 9UzYVdW1Tm+z0frG9mVGKw==
+X-CSE-MsgGUID: q7ik4/OuSMGyQ7ZvaXdBmg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6953046"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="6953046"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 05:32:59 -0800
+X-CSE-ConnectionGUID: vMGtZjwgQf+p47ONzIwlDw==
+X-CSE-MsgGUID: PtZgmtbiR2iktNGdPoaYsw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="20995883"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.252])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 05:32:57 -0800
+Date: Tue, 22 Dec 2026 15:32:54 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Guanxin Li <202635561@mail.sdu.edu.cn>
+Cc: error27@gmail.com, dawei.feng@seu.edu.cn, hansg@kernel.org,
+	mchehab@kernel.org, sakari.ailus@linux.intel.com, andy@kernel.org,
+	gregkh@linuxfoundation.org, linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-staging@lists.linux.dev
+Subject: Re: [PATCH v3 2/2] media: atomisp: Name the remaining ERR labels in
+ sh_css.c
+Message-ID: <ayp8Bl2GmiG3FLcS@ashevche-desk.local>
+References: <20261222014728.2002253-1-202635561@mail.sdu.edu.cn>
+ <20261222014728.2002253-2-202635561@mail.sdu.edu.cn>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -61,68 +82,42 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Mknn19NWDrFVbLWd"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261222132249.54344-1-lorenz.b.barta@gmail.com>
+In-Reply-To: <20261222014728.2002253-2-202635561@mail.sdu.edu.cn>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
---Mknn19NWDrFVbLWd
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Tue, Dec 22, 2026 at 09:47:28AM +0800, Guanxin Li wrote:
 
-Hi,
+Btw, you forgot a cover letter?
 
-Le Tue 22 Dec 26, 14:22, Lorenz Barta a =C3=A9crit :
-> On Tue, Dec 22, 2026 at 04:01:57PM +0300, Dan Carpenter wrote:
-> > On Tue, Dec 22, 2026 at 01:39:43PM +0100, Lorenz Barta wrote:
-> > > Align multi-line function call arguments with the opening parenthesis=
- in
-> > > cedrus_device_run() to match the Linux kernel coding style. Some lines
-> > > exceed 100 columns due to long V4L2 control macro names.
-> >
-> > So, you're just exchanging one checkpatch warning for another...  The
-> > original was better.
->=20
-> Hi Dan,
->=20
-> Thanks for the review and the explanation. That makes sense =E2=80=94 I w=
-ill
-> drop this patch and avoid trading checkpatch warnings in the future.
+> Several functions in sh_css.c jump to ERR to trace the return value.
+> The YUV post-processing loader also cleans up the scaler descriptor
+> when scaling is enabled. Stream creation registers a working stream
+> on success or destroys it on the other paths through its final block.
+> 
+> Name these labels after the work performed at each exit.
 
-Yes honestly this was done on purpose. The single-tab align is a lot
-more readable than parenthesis align.
+...
 
-All the best,
+> +out_cleanup_scaler_desc:
+>  	if (need_scaler)
+>  		ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
 
-Paul
+I would revisit this and check if we can use more than a single label to have
+less twisted cleanup flow.
 
---=20
-Paul Kocialkowski,
+...
 
-Independent contractor - sys-base - https://www.sys-base.io/
-Free software developer - https://www.paulk.fr/
+> -		goto ERR;
+> +		goto out_register_or_destroy_stream;
 
-Expert in multimedia, graphics and embedded hardware support with Linux.
+Especially in this case, try to split that label to have a better granularity
+of a cleanup.
 
---Mknn19NWDrFVbLWd
-Content-Type: application/pgp-signature; name=signature.asc
+-- 
+With Best Regards,
+Andy Shevchenko
 
------BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEAbcMXZQMtj1fphLChP3B6o/ulQwFAmsqe7QACgkQhP3B6o/u
-lQzzTg/+N5BHRHfnwHfXlJMBekLaeM51zDxRqNuT+0aj0YkxPN2lkBhGgjQarWnj
-TNClAdR6QPycBpr+5QuYWoy6OYXmZnngVxg5ToUoW5CzEpxnN7Pxx3vDgyxbwSt2
-QEeXFkTz6H9CtIgREdZXtEwgxagdeD2TbRvdV78bZqeZZqyCNCfuOXlfGRbERWco
-qabppNR+1relKLu0YdwYERDTXvJEp7FsvWvD/kc2MX+p1mvZt6qUX+Sk4jxdV2R0
-dhB0sS43jqhQpCJVtkbT3968ZYJ2Pl1Vi7ekToaJ/iv/nG+O7DElPoYAV8VP4QW/
-xMrdK2TFo2C+ljBMX95PUJQSpTp0oBWdPYWdtvncyiUqPPlfbvW8mmXkE07/S2dE
-5Zq10EThDPbPTiV2H1fZduB8g7sRurVKs9qykJG0OKKuUmBC1Pb5xelEed1c9DZ0
-ifS4EyGvLuEY3vMWyo/rDuKFgQusZdpRsdfGXB9SuCUkHjaIiiUH0rfX6ODnIH0a
-uGNmd+sINLobnaN5W18163UctrA6wh4zRNyJpNXkp03Wi/4WqPx1wpoU61zGINuQ
-IYSgI7ICI27RsSeeLwd81H3Zzo5quBDCuo6acS4Nb1C6dkAM5tOCkmu6YKG7C/qI
-Vg7c9C5cKCRzHeuIYzPTdZ4cNNll7F9YgvPWoJ2RRjN/cfWdHfY=
-=sm+a
------END PGP SIGNATURE-----
-
---Mknn19NWDrFVbLWd--
