@@ -1,87 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797925646;
-	b=KmongfGm6gzk800/gEh7+mrq+xS6tAiz91yJUJlBG2++UeV8UHyS4z7sn0nfBTVnKp1f
-	 8zdDjDMSrbAeSnMRcIasKyk7E9yt/NTH0P/tsMfmMiFaFFVGXrP7p66lqGifcxDfv2ZzG
-	 Q+nlGYayvJwXlRNWf2v7m8dK7+yv3xdnc+weol4hN0LEw0ViXJmYR27Cp/EOkvkddiJxc
-	 wnQBKRo9YQdQybWL/okmqMSMZbrUsukzRpk8FUfCbFwsfVWPPSrMEt6lPAUT5eS478ptj
-	 XnzIKLpDT2wxvrVLdsR/oo9Mfi1ojcSdkk9uhB3QfddOeoGvNE7DSAKtUbUbJ9ZzGzQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797925646;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-MTK;
-	bh=S6Wlh1o4a7AUTfmyOiE7wquohJ03gciQwwk7hOF0kNE=;
-	b=xtZLDKFg3zBsR4pSnpUgS/5f2TewQUxL2asHK+lz2F1T6Z/Hh4Eg+a8Y40av13vw64jO
-	 HMEdkSTngDpCKg7wOuEmPRsPy65X9Jhw8OPr5HCLTQTfd1GrrhwP0LXOr68vOsMmNSuxW
-	 suxGnC3DJeJK+p6g8YKsrbwf6KO5cR7uWUDWQQvOrHKONGLf2snPj5FyR2C2YA0yHhSne
-	 06lMU6+4nL5uac2Dg7xc35yHzr6u2GKB7QW0O1/qF/bh/av1zPXbtfiGOSXTgrwMkR7j+
-	 ubQOrzl2sUcEavZYRIJBgUj9E3QNRP7swjAlUU3FbFMX1zi0kvhT/phJHC7FQIX1b2Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=rE4fbTI2;
-	arc=none smtp.remote-ip=60.244.123.138
-Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797927408;
+	b=ukaKWi0+CoYOL6qsBPj3G2n6BXwKoGp3oSrTFapVZOgR+bPk3bkCaskDF8sM++hHgdWY
+	 wmgc7wNbxVvfuIC7ETTAiCdRMyRl4mOXX/lRBklu3yDEY268IP1i9J0ObWEzLTyKdQ4G1
+	 B+CSEf4bx7wEGktXE7tVW+BeLrBS5yC4lhvC73aeR11EUaWvIoqWSSzKtITPkAEdKosqQ
+	 +b7PVR/HGgna/TTUZu4zXgvIDuXXcfe6HzJyumjAqPM/7zKzKnnMC1YE14liSZ9ZFzVKB
+	 7oroyRdoVbhT2KnEsdl0Q8KyZ5mzx+jejkS+Yr0h8gh3mZ9b7uWczeY/cexbSmovnTQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927408;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vQDb0eI7EL9Yi+uAJprnTx7lS8GF2N5cnrDv5y/2+3E=;
+	b=bHnM/m3vUe/jSGGKrz340Y/rJV6/BpbSYg3nauJnoZr3T8xNMbafnoxkLK/aYAq7Cnoq
+	 WxKcyRXIlyC+hAYBsOQF2mOTxvTxDNGitmV09wOwHcs3EqPkKRAfgTbZ08sVRIyifdnBM
+	 +aFgsv8Eg5Jk1x4oP2AOKCXFXRk7VplmOQBjNv196GjnZqI4J+0p1u81yW8rF50fQslUf
+	 boaiZ6kB+omTU+xy//4bo9Q67YRsv4efEQHlTlEAJjNFQeV9VmVIs/7+Ksxb9TejGkt0F
+	 bEu5klnbP704Nic2Dj9RJgrmrQEzm5XdsPrzC+BqhaylAwEje5Sn7oKB6HaLK0Tynqw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gs5b73dU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1849E606A689;
+	Tue, 22 Dec 2026 08:16:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gs5b73dU
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797927407;
+	b=0bo+xCo40Pc4RJLiMuhY9p38RljRglkO+Z2JTcd7vvOTy/RBS4HoFlEStsKP9a55yMSU
+	 uLUAFZnIDB05fOMvmEppU9VQTp7JXX3HbkxX/rxZgPVjgXCwU3cRP1vbMvcj9utYCJ7bc
+	 bYiRY1Gr/E4nUU2Ka8IuYC1Ru6SSel31FlAotLd60qCwUBvfWiUVSL7xff06FGGYHQmIk
+	 /BbHzwgMLXTT3g3Unv74Km9Zc4F+LvdazErPD8ZO+llF90sWoH5KmFP3Bp6IYRCZhsWlb
+	 kCee5vS+qskQR5T2cZ7Bx6nfeWi4zFFtFfJ7wH07rNA5U7kLdOntwFRgrpAnpdnS1GQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797927407;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vQDb0eI7EL9Yi+uAJprnTx7lS8GF2N5cnrDv5y/2+3E=;
+	b=AeKw/WNMxWyO9Ajt7VotyL2u8hcZUhuuGB/N8eqaE4y+8HV7yDk/hn1RPFTsjDwj9UeE
+	 vV4EjqAV6dts3zRswiegTzQEJ0pyZPpTtNGSqFHJMG4KoZSUDPgZaDQYmVLvotOX031Gl
+	 2eq4FoRGLmvQ+GZ9AUUTv+SPGPBuWyIIx9EB3nyTJjxGLWnBYk3GGHGpakLmMwXCgPdJv
+	 i9TWADRdYZ8NHgF3KrL5/5+5jTeWnr2qyFdJ+ek9HkQTwC3QhYDWFCPIJLQYykdsShlYe
+	 GYQBuz/1Xp49s4SABpf2FvmwKKqr/HGK8GrRI+8QDhZWUMxhWf1siljUJKR2CW/QNow==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48BEC606A6A8;
-	Tue, 22 Dec 2026 07:47:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48BEC606A6A8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=rE4fbTI2
-X-UUID: e9bafb56fddb11f1b9cf3d4034dccee2-20261222
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=S6Wlh1o4a7AUTfmyOiE7wquohJ03gciQwwk7hOF0kNE=;
-	b=rE4fbTI2jFaxF2IDx/djAcYNVl//HyG+UIyVpAd+jOLksbcL4t3mYxMPzf77iCb+BFGAvBPtBqzXxtqGVSGljbkDytq19qh0rAZt8vf7Il17T8nTpRPG65otOyGtoAI7541jEIqvjwJDlAWtMIiC7wB5dB9+2C6PyFUyyiglgdM=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:f196c005-b041-4b32-bf07-64c4baac4ad1,IP:0,U
-	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:-5
-X-CID-META: VersionHash:d36851b,CLOUDID:e23cc038-fd43-420b-8d3b-9ffa86b11dda,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|136|160|836|865|888|898,TC:-5,Conten
-	t:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:ni
-	l,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:
-	0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: e9bafb56fddb11f1b9cf3d4034dccee2-20261222
-Received: from mtkmbs11n1.mediatek.inc [(172.21.101.185)] by mailgw01.mediatek.com
-	(envelope-from <kyrie.wu@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 574026499; Tue, 22 Dec 2026 15:47:18 +0800
-Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
- mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 22 Dec 2026 15:47:17 +0800
-Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
- mtkmbs11n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Tue, 22 Dec 2026 15:47:16 +0800
-From: Kyrie Wu <kyrie.wu@mediatek.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>, Bin Liu <bin.liu@mediatek.com>,
-	kyrie wu <kyrie.wu@mediatek.corp-partner.google.com>, Hans Verkuil
-	<hverkuil@kernel.org>, irui wang <irui.wang@mediatek.com>, Nicolas Dufresne
-	<nicolas.dufresne@collabora.com>, <linux-media@vger.kernel.org>,
-	<devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>
-CC: Kyrie Wu <kyrie.wu@mediatek.com>, Krzysztof Kozlowski
-	<krzysztof.kozlowski@linaro.org>
-Subject: [PATCH v21 10/13] dt-bindings: media: mediatek,jpeg: Add MT8196 decoder support
-Date: Tue, 22 Dec 2026 15:47:00 +0800
-Message-ID: <20261222074704.2813744-11-kyrie.wu@mediatek.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222074704.2813744-1-kyrie.wu@mediatek.com>
-References: <20261222074704.2813744-1-kyrie.wu@mediatek.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 15D381F000DB;
+	Tue, 22 Dec 2026 08:16:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797927407;
+	bh=vQDb0eI7EL9Yi+uAJprnTx7lS8GF2N5cnrDv5y/2+3E=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Gs5b73dUF2ZmJwKdf0NQC4KWLrTQfSnOYlX4oSvltAJ6Jhkt24Pgg7cwksSklOv13
+	 flLx3jPj4TEVJNTfS34srPfkXP/VlxVMZSF+Tyk/RnC+jl9xG/jq1JsNyQBzDxann5
+	 BxQAQ9xy91Ealvl2RPqDO02tc0vEg2hoBIr1QtX90HcZekW72MvrxbRqeOve5LXPVK
+	 A3VgrgUkhyvhUPgO88krO75JJIiGD5TcNigOQc9h2CbtkCW6VJhlwDf641a8Ufzson
+	 kuupqcLVeoNRh4BCTAD9/hXlNDx1RJxNtvollKe3rrF0gACmb3BbhAUrMMw512XcyH
+	 OFYBLoPccXO4Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9316E5669A;
+	Tue, 22 Dec 2026 08:16:46 +0000 (UTC)
+From: Muzaffer Kadir via B4 Relay <devnull+muzafferkadir.mainlining.org@kernel.org>
+Date: Tue, 22 Dec 2026 11:16:14 +0300
+Subject: [PATCH 1/9] dt-bindings: i2c: qcom-cci: Document opp table
+ properties
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -91,71 +83,68 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-MTK: N
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261222-msm8952-camss-support-v1-1-a709c141d393@mainlining.org>
+References: <20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org>
+In-Reply-To: <20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Bryan O'Donoghue <bod@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org, 
+ phone-devel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Muzaffer Kadir <muzafferkadir@mainlining.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797927403; l=860;
+ i=muzafferkadir@mainlining.org; s=20260816; h=from:subject:message-id;
+ bh=hxx5dWb4l6q03GjOSEzuROq4dW1TNXqh3ru5OL80tIM=;
+ b=zdSjiv5X5A/aMews4n9Z5+nWQpPCpEXup4XfucARqcO8Ml2QcwDNc6Xe4LpyltmPsFdRt2GVB
+ 0Z0dvTu+pJEDt5JuQF6H/G8yuF87YhGAnvkWHcT2ifK0TEyoVX7ZBN1
+X-Developer-Key: i=muzafferkadir@mainlining.org; a=ed25519;
+ pk=4zkv4suQ3cYcO4Z7CrV8JSSjEGLBGepUtvQCFjgnYIU=
+X-Endpoint-Received: by B4 Relay for muzafferkadir@mainlining.org/20260816
+ with auth_id=954
+X-Original-From: Muzaffer Kadir <muzafferkadir@mainlining.org>
+Reply-To: muzafferkadir@mainlining.org
+Content-Transfer-Encoding: 7bit
 
-Add the MT8196 JPEG decoder parent and hardware child compatible
-strings. Describe the mediatek,smmu-config phandle to the MT8196 JPEG
-SMMU configuration syscon used to program a decoder core's GUSER_ID
-fields, and require the property for MT8196 decoder cores.
+From: Muzaffer Kadir <muzafferkadir@mainlining.org>
 
-Introduce the compatible strings and their mandatory SMMU property
-together so the MT8196 decoder binding is complete in this commit.
+CCI support for opp tables were added in this commit:
+commit fa1eb3af12fa ("i2c: qcom-cci: Enforce the required CCI clock rate")
 
-Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@linaro.org>
-Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+But wasn't documented. Document it so we can use operating-points
+on cci.
+
+Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
 ---
- .../media/mediatek,mt8195-jpegdec.yaml        | 24 +++++++++++++++++--
- 1 file changed, 22 insertions(+), 2 deletions(-)
+ Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/media/mediatek,mt8195-jpegdec.yaml b/Documentation/devicetree/bindings/media/mediatek,mt8195-jpegdec.yaml
-index e5448c60e..b1dccc3c8 100644
---- a/Documentation/devicetree/bindings/media/mediatek,mt8195-jpegdec.yaml
-+++ b/Documentation/devicetree/bindings/media/mediatek,mt8195-jpegdec.yaml
-@@ -14,7 +14,9 @@ description:
- 
- properties:
-   compatible:
--    const: mediatek,mt8195-jpgdec
-+    enum:
-+      - mediatek,mt8195-jpgdec
-+      - mediatek,mt8196-jpgdec
- 
+diff --git a/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml b/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
+index 6cab4c81339f..fb076c82d93d 100644
+--- a/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
++++ b/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
+@@ -71,6 +71,10 @@ properties:
    power-domains:
      maxItems: 1
-@@ -44,7 +46,9 @@ patternProperties:
  
-     properties:
-       compatible:
--        const: mediatek,mt8195-jpgdec-hw
-+        enum:
-+          - mediatek,mt8195-jpgdec-hw
-+          - mediatek,mt8196-jpgdec-hw
- 
-       reg:
-         maxItems: 1
-@@ -69,6 +73,22 @@ patternProperties:
-       power-domains:
-         maxItems: 1
- 
-+      mediatek,smmu-config:
-+        $ref: /schemas/types.yaml#/definitions/phandle
-+        description:
-+          Phandle to the MT8196 JPEG SMMU configuration syscon used to
-+          program this decoder's GUSER_ID fields.
++  operating-points-v2: true
++  opp-table:
++    type: object
 +
-+    allOf:
-+      - if:
-+          properties:
-+            compatible:
-+              contains:
-+                const: mediatek,mt8196-jpgdec-hw
-+        then:
-+          required:
-+            - mediatek,smmu-config
-+
-     required:
-       - compatible
-       - reg
+   reg:
+     maxItems: 1
+ 
+
+-- 
+2.56.1
+
+
