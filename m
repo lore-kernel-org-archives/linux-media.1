@@ -1,111 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.41.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797954522;
-	b=33gmIIUYeTbv6y4ZWpiEnRBrwXzCjrMTRBYY0ABDO88p1aLbYD/u8E5JgnPUDAQEK5Ns
-	 IBDf8KKmKoML/iuwoPoc6l1Q3/iJaf8GOO9Krjkpv2xhi5uhQMBgQdnwUsVM7E3aRMzfH
-	 fRp76lzvdgXW91EoKzoJDHnBN5kHGcFVQpdYw1xh2Q5xhv7mWwrgqvwxs//MCTQPgZTzs
-	 JrsuEew7fx9uQCJ7frCSu5ckVBymswrkFQdg7FOKdk9S53rMFt3ogEa275vlMQmgrb4Ey
-	 CrM48eUefRBz8IVxOfhQ6AR+939aoRMyP1b08IRUpJy5ogljHXx3cMsnbd3KT7ehccQ==
+	t=1797956947;
+	b=Ei7J2hfXFylzLCHQDDzygwlsfNxjUGVYQnUyCF/TquzdtuR31HHCgNb8u31xzi4N97un
+	 7iCR50WA7tGrmCMAFQ4wEb9Wo2rsxeit5Qbll0EiwMSln11I0sTfAIp4HPuEor6pEtIWC
+	 hFfnb66CqnAWwmkTfsLD71uduu+VbqYcc6hf6thUSmnHM5SomzzN/Yo7jhJKn9LqV+mPL
+	 pwETjOioD2vTWN9yr2zluAEAugAIzARJ5vh9mYHqNgUNIEBnFyPTEah9/IH9hXH06lj+o
+	 jyJxQMuilvOET3VKIYUz/RzloTIjhybSfSGK7PaTpSljbToER3+yW5JBJC3olM+Rw/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797954522;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=wncLweB59RuMT4+9SHyQUEcKTF0aI06p8wCDlQDaYyg=;
-	b=keAO79AA41AVDaWXFiM1ZwydrD6yr3Z+k4o84CPiGZd31CGUR4fhKHAHkKlMO4NB5XDc
-	 JpLum1VEH475UgvNl+c4/la23DvL+ba3brmwEmVwe9UVcVY2Seny0EnqW4zSGzVf7o0YW
-	 Pubv4Cr0TxLVBtGigoxXdWAOUam6YHbzDzTmJv8r1rsflfnb8KN5c377StwHnuLeCJ4AO
-	 mOMG+l7ahat5Jp/3vxVpXfb2jNEy+dZQkDU9t7Uu+DR6IV087Jv+j/G76bdGLUaDhA2pH
-	 Q3H15Cp3ba+8HQDyYc4clI7htSGVmdKwM8AsAMpBlMjKEoWoMFFoCBV7H1WZ6SPw7bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797956947;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Spam-Score:X-Spam-Bar:X-Spam-Report;
+	bh=vbaIY4JmNh52OlxmQNelwfNwNxdVPIBmtuqCh5sb47g=;
+	b=wjRYQzHEBYf+o/zSSTyDKXB6qJn3f6QLsuj0WqhwizGIBqdUH1UzX4DwuwzHnO6obbPq
+	 M/as+xpPIeK7ly84pYCnDSxW5AXfXV+oNbWCzipuHE1kIzP/N5YUa/iXAv9lmg5Ib84jx
+	 DVMlEwcZFqqx35AxxEMqIwxeY7clhQMw2wqkhv7Ba0VnjPWshguRvJUhu2udT9xAIbrLB
+	 Ds1u7RCLkyhI7o0pUiraACDkfuEmud8+UftnEYbZD86n2LbryXjO7doDMgYSGUGuKXAjz
+	 t6cBGvBvaBGLzPEJy8o/qDG2LO6k56JVULVWky5Wduhgmz2JMQKfW+tOu4ZRpDg9H/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KqMuYxOv;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GOWo1ROv;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=none header.from=emfend.at;
+	spf=pass smtp.mailfrom=emfend.at;
+	dkim=pass header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=gZVY5bxX;
+	arc=none smtp.remote-ip=168.119.41.54
+Received: from lx20.hoststar.hosting (lx20.hoststar.hosting [168.119.41.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90E77606A69A
-	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 15:48:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90E77606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB17606A688;
+	Tue, 22 Dec 2026 16:29:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AB17606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=emfend.at
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=emfend.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KqMuYxOv;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GOWo1ROv
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMELi4Z4014993
-	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 15:48:39 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	wncLweB59RuMT4+9SHyQUEcKTF0aI06p8wCDlQDaYyg=; b=KqMuYxOvW3gxvwYp
-	4ZYWukSnTJzrBbTZT3qI+BdE40dSx/zPlCcO40yWJY33KUlXlQTNCkVQop2iAyTs
-	HQmNNZiY5WGwH4ablrvUB9E+7Xf+SdvV6b50YGrJ5RYEQgsAYKEuG5WhqPBcYXvc
-	NI+yE0W2BwVtOAIUSb2HFy06OXxKf0y1fBBNlzou8bWSpJW3+mcDtKpPdUIPqprN
-	pAULd/BIrLWm9RpYggd7p00uJuofozYkNy7kpMZFo8MEHxJxcoI8SCkSMZhBO/zJ
-	SJ9mVS2BSJ3GgrfqOCUBQtXzEXlvUL/bpyjX1Gw3ELgVy2c29NARQfgfgN51W7yt
-	iz52HQ==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqpww14dr-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 15:48:39 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-953c4593a2dso164507285a.0
-        for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 07:48:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797954519; x=1798559319; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wncLweB59RuMT4+9SHyQUEcKTF0aI06p8wCDlQDaYyg=;
-        b=GOWo1ROvPfB/NrJ6x7uCQiC8ysrs1/KUy081CTyNnEMSVkaj/z2Pie+SaA6UmPIxzt
-         nJW+wE33ioLtOaTZEN2ZIy8GN89HSiMiFGCQf2ls2c9bocPCFOaKQfBCQ2Zdd1GrGdss
-         kUWTBiCjVpq/4t2Dxp33TGvwhv1cVTAeHbr6bCa/kvBEexs4YhqcMG21iU8WbKiF+wxP
-         5+9fIW4m3ORlJy5Is6afhSyv8yx+8LH3pVVqQgZXbSvCxd2JKi1pHyOIjMnToJtZwYYr
-         gRseLlM1rnEheVnzZb/jjI/bZEEgU7Bp6b7KIsuFqw/sPJmO4eyBWHRpUcIecFBU6GTg
-         0cpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797954519; x=1798559319;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wncLweB59RuMT4+9SHyQUEcKTF0aI06p8wCDlQDaYyg=;
-        b=NSb9gKfST8Izlaykz9kP/tKnL6IpH1bZbZS9oTF4wB5o4tvj+kIy6tqn9YPAcVQH9T
-         7LDnUoR/HYzvmdDr1qLyEzSxRitrQoi97vEP4XyV94D3E+8zRQBFdtVrUqoQTu/iXozD
-         s9thIp3gewiWl1BIqIkDCvzpLG5AGix//WL8UQuFx5IL49UcU+xnJVrlNwhxy1ejEbTX
-         lqHFt8841J5W8AWnwzMTciFMobpAi40UNAuaAxpXaH+yUtolW9ccjha9oSxqy4zhDF31
-         runI5RIjzagW3n+UVx//Ejf8htMSxoFk86ciIAlMZyyEUCl/oI9osV2VsE/O7qrpwOyX
-         KslA==
-X-Gm-Message-State: AB4q+uHdYZiIxdquTvoAkR8HEvZeA5A1Y2ggl2UC6Fl5/rURx/TbtBK2
-	Pnz8nW0evU4cuRpA+6P1wmBHMQNoFy/GoAdFfkGz5qfvqBm4Lv5x+RQYXumle4rbs28uMCxyNB5
-	37nfwPr1815JuHnKvLfYASZGIKcvA5YmvNzfw0UXAeJaECHH52LUAU5DpWPGuGFxr/A==
-X-Gm-Gg: AZFdTZc5db5LaCnvQQwUgWkSWkva1auXZhtto0FOdlcLH/A8LuStvTZI/GJr+xPf+jZ
-	+CR8zqV31UWh2BIoSqBE0FvEGIKWKzefyJSGQuNr+cS6pzCx0zO+uljV+ej1DtAaJFnYCyk8RGR
-	y8VpwCoY6ufRZw76+ZSq8UW1oGeAYpU1Zv/IsFeWlEfqyAgng7hYZ5cKPDnkz3pyibgDQpRfpct
-	ZW5Qrz9nz6a62ZeZ5Rq+lC47TnxoLaXInbLWfE0lDxiIxpQNnT9jOcl/inacyVN9gLreepe/MT/
-	8k79hLxn1hmg8X3VpN1pDdvpQRTfK8fISKv2zm+lYN4cjjDSagetV1nsU0asllLt0sDOpgDwjiO
-	SgHtDsPRotCOucIZIiFK6zWBEfZ8n1A9Gegy8CBPOgPoMk4WnVy7gXYVkn8m5V5SAUAJfETiPbS
-	llgfZ+wZ+VwdT6LZEHrvQPd0Tmwg1UJUgo6F8NlGTv15Vuzy7OtbS6BnZGLm/vlm/xX3aIBnURr
-	d5S76ZM4kHCGA==
-X-Received: by 2002:a05:620a:a8c1:20b0:94a:b576:ee1e with SMTP id af79cd13be357-9562c6cc0bbmr287063685a.67.1797954518920;
-        Tue, 22 Dec 2026 07:48:38 -0800 (PST)
-X-Received: by 2002:a05:620a:a8c1:20b0:94a:b576:ee1e with SMTP id af79cd13be357-9562c6cc0bbmr287058885a.67.1797954518354;
-        Tue, 22 Dec 2026 07:48:38 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:e0a:830:450:b245:c39b:c5be:3ca9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40a5sm256357305e9.1.2026.12.22.07.48.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 07:48:37 -0800 (PST)
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Tue, 22 Dec 2026 16:48:28 +0100
-Subject: [PATCH v15 8/8] arm64: defconfig: Enable Qualcomm CAMSS OPE driver
+	dkim=pass (1024-bit key, unprotected) header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=gZVY5bxX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=emfend.at;
+	 s=mail; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Subject:Date:From:Sender:Reply-To:Content-ID:Content-Description
+	:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=vbaIY4JmNh52OlxmQNelwfNwNxdVPIBmtuqCh5sb47g=; b=gZVY5bxXMvDs5Rx8AnkaeBp7go
+	pLMNYz8oF9dremLkvXprqTg30nY+cczCGxjCBeZ/Yxs3f9NcSPec33d70PCNB2SwHoRpE/w95DPHP
+	rma+ZhbVKVCSuaWUUNGBtdUrSWL8m3KhD17va42T846RHsC8oGlI4Yycg6sy/lDpPjII=;
+Received: from 194-208-226-106.tele.net ([194.208.226.106]:55464 helo=[127.0.1.1])
+	by lx20.hoststar.hosting with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.93)
+	(envelope-from <matthias.fend@emfend.at>)
+	id 1xg2jW-005SpA-NH; Tue, 22 Dec 2026 17:29:03 +0100
+From: Matthias Fend <matthias.fend@emfend.at>
+Date: Tue, 22 Dec 2026 17:28:56 +0100
+Subject: [PATCH RFC] media: nxp: imx8-isi: m2m: remove the start delay
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -117,81 +61,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-camss-isp-ope-v15-8-ad8c9aa52cef@oss.qualcomm.com>
-References: <20261222-camss-isp-ope-v15-0-ad8c9aa52cef@oss.qualcomm.com>
-In-Reply-To: <20261222-camss-isp-ope-v15-0-ad8c9aa52cef@oss.qualcomm.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Kees Cook <kees@kernel.org>,
-        "Gustavo A. R. Silva" <gustavoars@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Bryan O'Donoghue <bod@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-hardening@vger.kernel.org,
-        Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
-X-Mailer: b4 0.16.0
-X-Authority-Analysis: v=2.4 cv=PZxqFShd c=1 sm=1 tr=0 ts=6b2a9bd7 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=NEAV23lmAAAA:8
- a=EUspDBNiAAAA:8 a=MWvNLhr-pL88feDBzY0A:9 a=QEXdDO2ut3YA:10
- a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-GUID: FpRBMdKWfPkSlFnI0Hf3SD3wfFq2VvYB
-X-Proofpoint-ORIG-GUID: FpRBMdKWfPkSlFnI0Hf3SD3wfFq2VvYB
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA0NiBTYWx0ZWRfX6tsCpVF66O3i
- SKjthFbMCmCrE3Bo78M7Zbv3/qeDU30GzCBm9tPgo8TQT0rVRxp8LYZz7TJPrdgdlIQd9q3fP9p
- F6MfXXcjyT/TZN377ljgnTHB8oBwk6o=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA0NiBTYWx0ZWRfX1P/Y9JHkzxeZ
- 8xKNuwV/fNou90MRULr1U88ev0MqTiw1QJfcxq1HcYBqiy389bEDXDjT+BasjWEG3se7BYpnBxS
- tuYmG/PRqUKzky52hPV8AUilJiQNUee43UWri8QSJdEJWnGsM+siJGqIfmbvLEtbinvMSIb3Ab/
- W/u0pvD+Ec9lBVuKt0Hmn9qHM0eyuA/6QQ7DBGwa7UE37zu9J9euZigajVk39d4veIpfa+i6A60
- /CLOHL4XSE37K9s03nPKqN+qHjWDS7z/caVnbZoCdUKR23MjjhfAClhk3fXBt2HKQjdtb2pNw4G
- JZzl1dL388O3PW37Pl2F8B0gsS+/94n/ompLd/9lNp32k8/qh7KhmmUxapktsrWxTKMQ8ZkH8nA
- c4A+P86PAxFms2ajnAg/ECKt1KGQ/G0cvZHzB9g5cjWdMt6UxvOZ1lLLvXmck3kpEJRFxUzhwEg
- hdiXc8V1PlIfPncqGtw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_04,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 priorityscore=1501 adultscore=0 clxscore=1015 malwarescore=0
- bulkscore=0 impostorscore=0 spamscore=0 lowpriorityscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220046
+Message-Id: <20261222-imx8-isi-m2m-start-delay-v1-1-3ef9785e9273@emfend.at>
+X-B4-Tracking: v=1; b=H4sIAEelKmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyMj3czcCgtdoDLdXKNc3eKSxKIS3ZTUnMRKXXNzc9OklBSDtGSDVCW
+ g9oKi1LTMCrDR0UpBbs5KsbW1AG2AMWJvAAAA
+X-Change-ID: 20261222-imx8-isi-m2m-start-delay-7775bdd0fc0e
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+ Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>
+Cc: linux-media@vger.kernel.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Matthias Fend <matthias.fend@emfend.at>
+X-Mailer: b4 0.14.2
+X-Spam-Score: 
+X-Spam-Bar: 
+X-Spam-Report: 
 
-From: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+When starting a mem2mem transfer, the driver sleeps for 300 us between
+clearing and setting READ_MEM. The delay has been there since the
+driver was added, without an explanation, and I couldn't find a
+requirement for it in the reference manual.
 
-Add CONFIG_VIDEO_QCOM_CAMSS_OPE=m to enable the Qualcomm Offline Processing
-Engine (OPE) driver, an image processing block available on Qualcomm Agatti
-and Shikra based platforms such as the Arduino UNO Q.
+As every frame is started this way, the delay limits the frame rate.
+Without it, converting YUYV 1920x1080 to NV12 1920x1080 runs at about
+214 instead of 196 frames per second (+9%).
 
-Signed-off-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
-Link: https://github.com/jwrdegoede/libcamera/tree/master
-Link: https://github.com/loicpoulain/camss-isp-m2m-test
-Link: https://github.com/jwrdegoede/libcamera/commits/camss_pipeline_v2.1/
-Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+As it seems to work without the delay, remove it.
+
+This was only tested on i.MX8MP.
+
+Signed-off-by: Matthias Fend <matthias.fend@emfend.at>
 ---
- arch/arm64/configs/defconfig | 1 +
- 1 file changed, 1 insertion(+)
+This was only tested on i.MX8MP. Removing the delay seems to work, and
+no issues happened in my tests, including the mem2mem test tool [1].
+The tests were run on top of the series "media: nxp: imx8-isi: fix
+various issues" [2], as the test tool otherwise reports the issues
+fixed there. But it is unclear whether the delay is required, for
+example on other SoCs or in cases the tests don't cover.
 
-diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
-index b1d57aa26cff..270895231544 100644
---- a/arch/arm64/configs/defconfig
-+++ b/arch/arm64/configs/defconfig
-@@ -948,6 +948,7 @@ CONFIG_VIDEO_IMX8_ISI=m
- CONFIG_VIDEO_IMX8_ISI_M2M=y
- CONFIG_VIDEO_IMX8_JPEG=m
- CONFIG_VIDEO_QCOM_CAMSS=m
-+CONFIG_VIDEO_QCOM_CAMSS_OPE=m
- CONFIG_VIDEO_QCOM_IRIS=m
- CONFIG_VIDEO_QCOM_VENUS=m
- CONFIG_VIDEO_RCAR_CSI2=m
+As the frame rate increase is significant, it would be worth checking
+whether the delay is really needed. Can anyone confirm, or does anyone
+have more input?
 
+[1] https://github.com/emfend/isi-m2m-test
+[2] https://lore.kernel.org/r/20261222-imx8-isi-fixes-v1-0-37dda656b8e9@emfend.at
+---
+ drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
+index 6aa760ce36053c63c4f48d337ba3d99ed1e1ce80..498c6e47838974ba3f19364d2aeeb38d924dea1e 100644
+--- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
++++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
+@@ -86,8 +86,6 @@ void mxc_isi_channel_m2m_start(struct mxc_isi_pipe *pipe)
+ 	val &= ~CHNL_MEM_RD_CTRL_READ_MEM;
+ 	mxc_isi_write(pipe, CHNL_MEM_RD_CTRL, val);
+ 
+-	fsleep(300);
+-
+ 	val |= CHNL_MEM_RD_CTRL_READ_MEM;
+ 	mxc_isi_write(pipe, CHNL_MEM_RD_CTRL, val);
+ }
+
+---
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+change-id: 20261222-imx8-isi-m2m-start-delay-7775bdd0fc0e
+
+Best regards,
 -- 
-2.53.0
+Matthias Fend <matthias.fend@emfend.at>
 
