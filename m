@@ -1,78 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797927411;
-	b=lQHtPlvTvH90ZQidb0lwfpGEbC9lGdhwkm3RTeycwP8y/bboBC1hfVfxzuD9ePbR2yxO
-	 7LR40+h4/XfEr1Msmp5/JfIC0mCODYtJ6api1jw22jL1D7oTIvsDC/eEG8IL3wmNffRMl
-	 T5DwRQubaR3SUQpgCfZF4/ah3HZNap47izpY7joCFECkwQDEgZQ7GCXDfSYs1M9OE9SVf
-	 WUAsVgiVx5K4Ac/5Rtc66GN9Mr2bMt/kvnHldH4lAohhKD8GgRrUgElxQvWrA7GHW+SFj
-	 2TP+2shHTg5Ze4aMZLnuqvsoeHF+IHOhWk8Qzybgvni5DdoFkYs/f5v4hr8kDq5qW4A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797927411;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2cgZM8VlKS1pOOCJHPWfKJpqUXqs++Vp6QxF+kahR6s=;
-	b=h6/vf/Rdb8Ahn/taEvpvXQN2kmRWQDvR3t9PCEqv3Elss20hUqyRn8FJEhv0qKph+QlZ
-	 EnCvIfPceLsx+yiS5uTVEpejnvqCfLxHixj2Mz9u1mhMQZaCtyClv4aZsSJFfJl3B+QrU
-	 nCEit8yBQxBYjFWUUopnliqYB7ybWTuHmJbJr9lFBzsdVvgkvO4H+bWcyCf1PmmgxB/zn
-	 vK+tJ3KrmNNvDSC1MjbwpRDWGZWYgpXiPS2jY1DJ0j9yvGcTuZNKDI6zQIS1DfE4RV4q8
-	 GdihtgGV8+Doal5J9DYKWmqev9eMMKqJ9nY9LGqAhLo4rAz456N9g4fDHKIAXOd3RYQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OhIcU16V;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D23A860A3821;
-	Tue, 22 Dec 2026 08:16:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OhIcU16V
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797927411;
-	b=sL0SS/in06nVPKCs8a8FSAw37M+3YRJssPreQDtuoVNOebzOwnhvZYXzoxcEfz1qTYYm
-	 7BnLMZvU1pVGuN9KIuHx6heqwENHo5TvVIZw8Vzl5lh8Vf95050avB82d4zV1Y1h/Efmb
-	 7MqT9gC/WegFvYzn7gZRDc9d5RZCbshghrYE/hASrhWqRZ9nVc2QnsHaplq2WR98AIewO
-	 1TVDi6icwrrrSBDXdAZYUyHH85onDoj0hNTFpNoSY4wvR8x1s4j3wVm2ZgPnnwoDLP6Mr
-	 rxIzxNY8RPf84X8oqokP2ZnmjpVqR19y8y5Dw7LtjaKLf203GnRmlPQxGo3yl7/ZzIw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797927411;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2cgZM8VlKS1pOOCJHPWfKJpqUXqs++Vp6QxF+kahR6s=;
-	b=0BMriass8y4bhDaND4YmQfkyz/RXxl/2uKubr5JF0wnjaYQfdl/WEA+REEjRNMOK5aQD
-	 FCbdwk90gMbSFSYHecYSJCvfiqvQjKvNNv+FCTSAXeM/z4YS/To5uvJUevGwqjVNYdIKN
-	 tD2oImMRoeZfqyGtNy6ZFuZPK/xATpSdzDQxLXlr+HOI3l0wkonqtRl+APv6gx9RAp7sp
-	 kpABSMrC6tmIbI72jVtrh4G4Zm8NpvL8694aElFlCTsp4dT4dkLk2t1bdUQlIoXuwL8ow
-	 OfVKOWQJd2+k9rGvJ0hkg1v9xmM/avOuLn42PNQKPlopnhDBt1Djjaeax77jQcFxuAA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797927924;
+	b=I/vFdvrYY1FlC/5pF1ElLpjaEEdLU/gHH4U/EpTc2Fmus83gcVr+ZT4+1bI2Cu6lw2nk
+	 pgodQDLh48Wop3P2zwPPLfJsSfhwgqRR0SweXFcOP4PTn5oXnD8NXKfDvsFSJGGt/X4ZZ
+	 G4Sn+Lh8wNeB0g4oQSd5tFn0arxCwuILWePWkrQwIVTf3JVhf7zgwNXP4+SvzIgqOcN9B
+	 dexjbbLbF4b74ufLa8LeWYzqzHrPuKSO1Vj4uQidUSxXE4qvO9LitFjHMzmZ9REP9YpsM
+	 mEE6VT3+O1q5kvAVij3hWo4sq4jpHpc7QFZHAEWV99S48mPvyrc9RSf9lBEzwNYHI2w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927924;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=eqss6ClOEuWKp9p8pphlT+RZDHiK3nf6VrsyDVwkGVo=;
+	b=S7f0DkCqKcLJC35ZG/Tiygssr10JPhaCDayFMZdRxE/t0gvE+RF/tD1i1V2W2tIbBqCK
+	 BHz6ZMce7zkNkSJsU0/qeRDy94c6RVO3azt3DSu5nUVjla7b8bc7XTycWbKUrvI4KZ4lM
+	 e/70anOa0DuX6z3m5jnyBpNkyy9pcie2Ywq51AZ4O2XuMDfqCioYBkd6F8+UU1jUDXjec
+	 ITKUef9TRW+oewnjfo3SuIJPVKpAHoAe2AngJYczTvkHgWV9y+GSwXXfarlMyL7w14ehV
+	 l08Hz7fNR1gxd3UrMMpjLFZMxBPfoP7LcZVo1E8bubT4V1SzUkXP8r61tSaN5N8lgTQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AE33C1F00AE9;
-	Tue, 22 Dec 2026 08:16:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797927411;
-	bh=2cgZM8VlKS1pOOCJHPWfKJpqUXqs++Vp6QxF+kahR6s=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OhIcU16VCmHp+r2ERap27u8JGY7yozCotOzf4lWyh8/a+ZMupHMb9x8SyaM6oG1PD
-	 16OoKieAeIvLeG7DoYBkKaDB3ZsnHE0HwvMs2ADD2flf7mcUR8hmZDNLTFQfMdaKNG
-	 3SSMpqmULsLwSFKcRzx197pXn8XiS9CUA/CL18SoP+AbRlWfle88gtYV0cP80zZWo0
-	 n4uohqOeqvtOZElGjGIUqF+gVKxz4IYcUA0//fxnkaUX/1ak4XdK0cHlqD8BamwHLd
-	 25xjeUpVlgLc15UA8N8yF+b2k94PNpAZpFNhKXKlsnowH8bmPBoVvZaZYaRgqUF+EN
-	 elbnqIy06ZoXg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D762E566B3;
-	Tue, 22 Dec 2026 08:16:47 +0000 (UTC)
-From: Muzaffer Kadir via B4 Relay <devnull+muzafferkadir.mainlining.org@kernel.org>
-Date: Tue, 22 Dec 2026 11:16:20 +0300
-Subject: [PATCH 7/9] media: qcom: camss: Add MSM8952 resources
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06356606A337;
+	Tue, 22 Dec 2026 08:25:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06356606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 38277f6cfde111f19a56ed5b684f684d-20261222
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:0302042c-3f15-406b-8f98-a4ecda765592,IP:0,U
+	RL:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:25
+X-CID-META: VersionHash:7db8b62,CLOUDID:94438ed0b825235cbb42f358d7cf6b30,BulkI
+	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:5,IP
+	:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,
+	LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 38277f6cfde111f19a56ed5b684f684d-20261222
+X-User: chenchangcheng@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <chenchangcheng@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 755882543; Tue, 22 Dec 2026 16:25:17 +0800
+From: Chen Changcheng <chenchangcheng@kylinos.cn>
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	linux-kernel <linux-kernel@vger.kernel.org>,
+	ccc194101@163.com,
+	Chen Changcheng <chenchangcheng@kylinos.cn>
+Subject: [PATCH] media: uvcvideo: Serve cached control values without waking the device
+Date: Tue, 22 Dec 2026 16:25:13 +0800
+Message-Id: <20261222082513.96138-1-chenchangcheng@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -82,348 +71,171 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-msm8952-camss-support-v1-7-a709c141d393@mainlining.org>
-References: <20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org>
-In-Reply-To: <20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Bryan O'Donoghue <bod@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org, 
- phone-devel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Muzaffer Kadir <muzafferkadir@mainlining.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797927403; l=10059;
- i=muzafferkadir@mainlining.org; s=20260816; h=from:subject:message-id;
- bh=JX22vga9ceSMkCB69PckL+UiVTWSRtMTIez5pMJ09yE=;
- b=TI6+yWiQmaL7dS8smVWDUO6tgf37N7cXYG3lTL9CUSurdP9Dq6XgUk3JODTWBZ8F3t3S9Ztd4
- B8J9mm4UqB2APEk70DWQhzW1joMeo5X9bYwEmKwUdyVcMlKwQ9MSdab
-X-Developer-Key: i=muzafferkadir@mainlining.org; a=ed25519;
- pk=4zkv4suQ3cYcO4Z7CrV8JSSjEGLBGepUtvQCFjgnYIU=
-X-Endpoint-Received: by B4 Relay for muzafferkadir@mainlining.org/20260816
- with auth_id=954
-X-Original-From: Muzaffer Kadir <muzafferkadir@mainlining.org>
-Reply-To: muzafferkadir@mainlining.org
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Muzaffer Kadir <muzafferkadir@mainlining.org>
+VIDIOC_G_CTRL and VIDIOC_G_EXT_CTRLS acquire a PM reference on every
+call, even when the requested values are already cached and no USB
+transfer is needed.  For userspace polling control values at intervals
+shorter than the autosuspend delay, this prevents the device from ever
+suspending.
 
-This commit describes the hardware layout for the MSM8952
-for the following hardware blocks:
+Add uvc_ctrl_all_cached() to check whether all controls in a request
+can be served from the cache.  When it returns true, skip uvc_pm_get()
+entirely and leave the device suspended.  Auto-update controls are
+excluded since their values can change on the device without the host
+knowing, and without PM the status URB is not running to deliver
+change events.
 
-- 2 x VFE, 3 RDI per VFE
-- 3 x CSID
-- 2 x CSI PHY
+Remove VIDIOC_G_CTRL and VIDIOC_G_EXT_CTRLS from the PM whitelist in
+uvc_v4l2_unlocked_ioctl(); the handler now manages PM on its own, only
+acquiring a reference on cache miss.
 
-Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
+Signed-off-by: Chen Changcheng <chenchangcheng@kylinos.cn>
 ---
- drivers/media/platform/qcom/camss/camss-csiphy.c |   1 +
- drivers/media/platform/qcom/camss/camss-ispif.c  |   7 +-
- drivers/media/platform/qcom/camss/camss-vfe.c    |   1 +
- drivers/media/platform/qcom/camss/camss.c        | 190 +++++++++++++++++++++++
- drivers/media/platform/qcom/camss/camss.h        |   1 +
- 5 files changed, 198 insertions(+), 2 deletions(-)
+ drivers/media/usb/uvc/uvc_ctrl.c | 52 ++++++++++++++++++++++++++++++++
+ drivers/media/usb/uvc/uvc_v4l2.c | 27 ++++++++++++-----
+ drivers/media/usb/uvc/uvcvideo.h |  2 ++
+ 3 files changed, 73 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/media/platform/qcom/camss/camss-csiphy.c b/drivers/media/platform/qcom/camss/camss-csiphy.c
-index 59c0a9876fb9..4be905d24cdd 100644
---- a/drivers/media/platform/qcom/camss/camss-csiphy.c
-+++ b/drivers/media/platform/qcom/camss/camss-csiphy.c
-@@ -693,6 +693,7 @@ int msm_csiphy_subdev_init_legacy(struct camss *camss,
+diff --git a/drivers/media/usb/uvc/uvc_ctrl.c b/drivers/media/usb/uvc/uvc_ctrl.c
+index d2f722bc3459..a10dae319cc1 100644
+--- a/drivers/media/usb/uvc/uvc_ctrl.c
++++ b/drivers/media/usb/uvc/uvc_ctrl.c
+@@ -2656,6 +2656,58 @@ int uvc_ctrl_get(struct uvc_video_chain *chain, u32 which,
+ 	return uvc_mapping_get_xctrl(chain, ctrl, mapping, which, xctrl);
+ }
  
- 	if (camss->res->version == CAMSS_8x16 ||
- 	    camss->res->version == CAMSS_8x39 ||
-+	    camss->res->version == CAMSS_8x52 ||
- 	    camss->res->version == CAMSS_8x53 ||
- 	    camss->res->version == CAMSS_8x96) {
- 		csiphy->base_clk_mux =
-diff --git a/drivers/media/platform/qcom/camss/camss-ispif.c b/drivers/media/platform/qcom/camss/camss-ispif.c
-index 4f08c6de43c6..a7d2092c819d 100644
---- a/drivers/media/platform/qcom/camss/camss-ispif.c
-+++ b/drivers/media/platform/qcom/camss/camss-ispif.c
-@@ -1113,7 +1113,8 @@ int msm_ispif_subdev_init(struct camss *camss,
- 	/* Number of ISPIF lines - same as number of CSID hardware modules */
- 	if (camss->res->version == CAMSS_8x16)
- 		ispif->line_num = 2;
--	else if (camss->res->version == CAMSS_8x39)
-+	else if (camss->res->version == CAMSS_8x39 ||
-+		 camss->res->version == CAMSS_8x52)
- 		ispif->line_num = 3;
- 	else if (camss->res->version == CAMSS_8x96 ||
- 		 camss->res->version == CAMSS_8x53 ||
-@@ -1131,7 +1132,8 @@ int msm_ispif_subdev_init(struct camss *camss,
- 		ispif->line[i].id = i;
++/*
++ * Check whether all controls in ctrls can be served from cached values
++ * without any USB control transfer. Must be called with ctrl_mutex held.
++ *
++ * Returns true only when every control has its value already cached, so
++ * the caller can skip uvc_pm_get() and leave the device suspended.
++ */
++bool uvc_ctrl_all_cached(struct uvc_video_chain *chain, u32 which,
++			 struct v4l2_ext_controls *ctrls)
++{
++	struct v4l2_ext_control *xctrl = ctrls->controls;
++	unsigned int i;
++
++	for (i = 0; i < ctrls->count; ++xctrl, ++i) {
++		struct uvc_control_mapping *mapping;
++		struct uvc_control *ctrl;
++
++		ctrl = uvc_find_control(chain, xctrl->id, &mapping);
++		if (!ctrl)
++			return false;
++
++		/* Compound controls may allocate memory; keep on PM path. */
++		if (uvc_ctrl_mapping_is_compound(mapping))
++			return false;
++
++		switch (which) {
++		case V4L2_CTRL_WHICH_CUR_VAL:
++			/*
++			 * Auto-update controls can change on the device at any
++			 * time.  Without a PM reference the status URB is not
++			 * running, so no status event can refresh the cache.
++			 * Keep them on the PM path, matching the conservative
++			 * invalidation in uvc_ctrl_commit_entity().
++			 */
++			if (!ctrl->loaded ||
++			    (ctrl->info.flags & UVC_CTRL_FLAG_AUTO_UPDATE))
++				return false;
++			break;
++		case V4L2_CTRL_WHICH_DEF_VAL:
++		case V4L2_CTRL_WHICH_MIN_VAL:
++		case V4L2_CTRL_WHICH_MAX_VAL:
++			if (!ctrl->cached)
++				return false;
++			break;
++		default:
++			return false;
++		}
++	}
++
++	return true;
++}
++
+ static int uvc_ctrl_clamp(struct uvc_video_chain *chain,
+ 			  struct uvc_control *ctrl,
+ 			  u32 v4l2_id,
+diff --git a/drivers/media/usb/uvc/uvc_v4l2.c b/drivers/media/usb/uvc/uvc_v4l2.c
+index 644c2f1cd8e6..f88991828ffc 100644
+--- a/drivers/media/usb/uvc/uvc_v4l2.c
++++ b/drivers/media/usb/uvc/uvc_v4l2.c
+@@ -798,9 +798,9 @@ static int uvc_ioctl_g_ext_ctrls(struct file *file, void *priv,
+ {
+ 	struct uvc_fh *handle = to_uvc_fh(file);
+ 	struct uvc_video_chain *chain = handle->chain;
+-	struct v4l2_ext_control *ctrl = ctrls->controls;
+-	unsigned int i;
++	struct uvc_device *pm_dev = NULL;
+ 	u32 which;
++	unsigned int i;
+ 	int ret;
  
- 		if (camss->res->version == CAMSS_8x16 ||
--		    camss->res->version == CAMSS_8x39) {
-+		    camss->res->version == CAMSS_8x39 ||
-+		    camss->res->version == CAMSS_8x52) {
- 			ispif->line[i].formats = ispif_formats_8x16;
- 			ispif->line[i].nformats =
- 					ARRAY_SIZE(ispif_formats_8x16);
-@@ -1170,6 +1172,7 @@ int msm_ispif_subdev_init(struct camss *camss,
- 		ret = devm_request_irq(dev, ispif->irq, ispif_isr_8x16,
- 			       IRQF_TRIGGER_RISING, ispif->irq_name, ispif);
- 	else if (camss->res->version == CAMSS_8x96 ||
-+		 camss->res->version == CAMSS_8x52 ||
- 		 camss->res->version == CAMSS_8x53 ||
- 		 camss->res->version == CAMSS_660)
- 		ret = devm_request_irq(dev, ispif->irq, ispif_isr_8x96,
-diff --git a/drivers/media/platform/qcom/camss/camss-vfe.c b/drivers/media/platform/qcom/camss/camss-vfe.c
-index 3225174c063e..922de665ef96 100644
---- a/drivers/media/platform/qcom/camss/camss-vfe.c
-+++ b/drivers/media/platform/qcom/camss/camss-vfe.c
-@@ -291,6 +291,7 @@ static u32 vfe_src_pad_code(struct vfe_line *line, u32 sink_code,
- 	switch (vfe->camss->res->version) {
- 	case CAMSS_8x16:
- 	case CAMSS_8x39:
-+	case CAMSS_8x52:
- 	case CAMSS_8x53:
- 		switch (sink_code) {
- 		case MEDIA_BUS_FMT_YUYV8_1X16:
-diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
-index 8c939ecb2ec2..33f8a3e6a9d8 100644
---- a/drivers/media/platform/qcom/camss/camss.c
-+++ b/drivers/media/platform/qcom/camss/camss.c
-@@ -536,6 +536,182 @@ static const struct camss_subdev_resources vfe_res_8x39[] = {
+ 	if (!ctrls->count)
+@@ -825,18 +825,31 @@ static int uvc_ioctl_g_ext_ctrls(struct file *file, void *priv,
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	for (i = 0; i < ctrls->count; ++ctrl, ++i) {
+-		ret = uvc_ctrl_get(chain, which, ctrl);
++	if (!uvc_ctrl_all_cached(chain, which, ctrls)) {
++		ret = uvc_pm_get(handle->stream->dev);
++		if (ret) {
++			uvc_ctrl_rollback(handle);
++			return ret;
++		}
++		pm_dev = handle->stream->dev;
++	}
++
++	for (i = 0; i < ctrls->count; i++) {
++		ret = uvc_ctrl_get(chain, which, &ctrls->controls[i]);
+ 		if (ret < 0) {
+ 			uvc_ctrl_rollback(handle);
+ 			ctrls->error_idx = i;
+-			return ret;
++			goto out;
+ 		}
  	}
- };
  
-+static const struct camss_subdev_resources csiphy_res_8x52[] = {
-+	/* CSIPHY0 */
-+	{
-+		.regulators = {
-+			{ .supply = "vdda", .init_load_uA = 40000 }
-+		},
-+		.clock = { "ispif_ahb", "csiphy0_timer" },
-+		.clock_rate = { { 0 },
-+				{ 100000000, 160000000, 200000000 } },
-+		.reg = { "csiphy0", "csiphy0_clk_mux" },
-+		.interrupt = { "csiphy0" },
-+		.csiphy = {
-+			.id = 0,
-+			.hw_ops = &csiphy_ops_2ph_1_0,
-+			.formats = &csiphy_formats_8x16
-+		}
-+	},
-+
-+	/* CSIPHY1 */
-+	{
-+		.regulators = {
-+			{ .supply = "vdda", .init_load_uA = 40000 }
-+		},
-+		.clock = { "ispif_ahb", "csiphy1_timer" },
-+		.clock_rate = { { 0 },
-+				{ 100000000, 160000000, 200000000 } },
-+		.reg = { "csiphy1", "csiphy1_clk_mux" },
-+		.interrupt = { "csiphy1" },
-+		.csiphy = {
-+			.id = 1,
-+			.hw_ops = &csiphy_ops_2ph_1_0,
-+			.formats = &csiphy_formats_8x16
-+		}
-+	}
-+};
-+
-+static const struct camss_subdev_resources csid_res_8x52[] = {
-+	/* CSID0 */
-+	{
-+		.regulators = {},
-+		.clock = { "ispif_ahb", "csi0_ahb",
-+			   "csi0", "csi0_phy", "csi0_pix", "csi0_rdi" },
-+		.clock_rate = { { 61540000 },
-+				{ 0 },
-+				{ 100000000, 160000000, 200000000 },
-+				{ 0 },
-+				{ 0 },
-+				{ 0 } },
-+		.reg = { "csid0" },
-+		.interrupt = { "csid0" },
-+		.csid = {
-+			.id = 0,
-+			.hw_ops = &csid_ops_4_1,
-+			.parent_dev_ops = &vfe_parent_dev_ops,
-+			.formats = &csid_formats_4_1
-+		}
-+	},
-+
-+	/* CSID1 */
-+	{
-+		.regulators = {},
-+		.clock = { "ispif_ahb", "csi1_ahb",
-+			   "csi1", "csi1_phy", "csi1_pix", "csi1_rdi" },
-+		.clock_rate = { { 61540000 },
-+				{ 0 },
-+				{ 100000000, 160000000, 200000000 },
-+				{ 0 },
-+				{ 0 },
-+				{ 0 } },
-+		.reg = { "csid1" },
-+		.interrupt = { "csid1" },
-+		.csid = {
-+			.id = 1,
-+			.hw_ops = &csid_ops_4_1,
-+			.parent_dev_ops = &vfe_parent_dev_ops,
-+			.formats = &csid_formats_4_1
-+		}
-+	},
-+
-+	/* CSID2 */
-+	{
-+		.regulators = {},
-+		.clock = { "ispif_ahb", "csi2_ahb",
-+			   "csi2", "csi2_phy", "csi2_pix", "csi2_rdi" },
-+		.clock_rate = { { 61540000 },
-+				{ 0 },
-+				{ 100000000, 160000000, 200000000 },
-+				{ 0 },
-+				{ 0 },
-+				{ 0 } },
-+		.reg = { "csid2" },
-+		.interrupt = { "csid2" },
-+		.csid = {
-+			.id = 2,
-+			.hw_ops = &csid_ops_4_1,
-+			.parent_dev_ops = &vfe_parent_dev_ops,
-+			.formats = &csid_formats_4_1
-+		}
-+	},
-+};
-+
-+static const struct camss_subdev_resources ispif_res_8x52 = {
-+	/* ISPIF */
-+	.clock = { "ispif_ahb",
-+		   "csi0", "csi0_pix", "csi0_rdi",
-+		   "csi1", "csi1_pix", "csi1_rdi",
-+		   "csi2", "csi2_pix", "csi2_rdi" },
-+	.clock_for_reset = { "vfe0", "csi_vfe0",
-+				"vfe1", "csi_vfe1" },
-+	.reg = { "ispif", "csi_clk_mux" },
-+	.interrupt = { "ispif" },
-+};
-+
-+static const struct camss_subdev_resources vfe_res_8x52[] = {
-+	/* VFE0 */
-+	{
-+		.regulators = {},
-+		.clock = { "ispif_ahb", "vfe0", "csi_vfe0",
-+			   "vfe0_ahb", "vfe0_axi" },
-+		.clock_rate = { { 0 },
-+				{ 50000000, 80000000, 100000000, 133330000,
-+				  160000000, 177780000, 200000000, 266670000,
-+				  308570000, 320000000, 360000000 },
-+				{ 0 },
-+				{ 0 },
-+				{ 0 } },
-+		.reg = { "vfe0" },
-+		.interrupt = { "vfe0" },
-+		.vfe = {
-+			.line_num = 3,
-+			.has_pd = true,
-+			.pd_name = "vfe0",
-+			.has_vbif = true,
-+			.vbif_name = "vfe0_vbif",
-+			.num_vbif_settings = 1,
-+			.vbif_settings = (const struct vbif_setting[]) {
-+				{ VBIF_ROUND_ROBIN_QOS_ARB, 0x3 },
-+			},
-+			.has_ds = true,
-+			.hw_ops = &vfe_ops_4_1,
-+			.formats_rdi = &vfe_formats_rdi_8x16,
-+			.formats_pix = &vfe_formats_pix_8x16
-+		}
-+	},
-+	/* VFE1 */
-+	{
-+		.regulators = {},
-+		.clock = { "ispif_ahb", "vfe1", "csi_vfe1",
-+			   "vfe1_ahb", "vfe1_axi" },
-+		.clock_rate = { { 0 },
-+				{ 50000000, 80000000, 100000000, 133330000,
-+				  160000000, 177780000, 200000000, 266670000,
-+				  308570000, 320000000, 360000000 },
-+				{ 0 },
-+				{ 0 },
-+				{ 0 } },
-+		.reg = { "vfe1" },
-+		.interrupt = { "vfe1" },
-+		.vfe = {
-+			.line_num = 3,
-+			.has_pd = true,
-+			.pd_name = "vfe1",
-+			.has_vbif = true,
-+			.vbif_name = "vfe1_vbif",
-+			.num_vbif_settings = 1,
-+			.vbif_settings = (const struct vbif_setting[]) {
-+				{ VBIF_ROUND_ROBIN_QOS_ARB, 0x3 },
-+			},
-+			.has_ds = true,
-+			.hw_ops = &vfe_ops_4_1,
-+			.formats_rdi = &vfe_formats_rdi_8x16,
-+			.formats_pix = &vfe_formats_pix_8x16
-+		}
-+	}
-+};
-+
- static const struct camss_subdev_resources csid_res_8x53[] = {
- 	/* CSID0 */
- 	{
-@@ -6052,6 +6228,7 @@ static int camss_probe(struct platform_device *pdev)
+ 	ctrls->error_idx = 0;
++	ret = uvc_ctrl_rollback(handle);
  
- 	if (camss->res->version == CAMSS_8x16 ||
- 	    camss->res->version == CAMSS_8x39 ||
-+	    camss->res->version == CAMSS_8x52 ||
- 	    camss->res->version == CAMSS_8x53 ||
- 	    camss->res->version == CAMSS_8x96) {
- 		camss->ispif = devm_kzalloc_objs(dev, *camss->ispif, 1);
-@@ -6232,6 +6409,18 @@ static const struct camss_resources msm8939_resources = {
- 	.vfe_num = ARRAY_SIZE(vfe_res_8x39),
- };
+-	return uvc_ctrl_rollback(handle);
++out:
++	if (pm_dev)
++		uvc_pm_put(pm_dev);
++	return ret;
+ }
  
-+static const struct camss_resources msm8952_resources = {
-+	.version = CAMSS_8x52,
-+	.pm_clks = { "top_ahb", "ahb" },
-+	.csiphy_res = csiphy_res_8x52,
-+	.csid_res = csid_res_8x52,
-+	.ispif_res = &ispif_res_8x52,
-+	.vfe_res = vfe_res_8x52,
-+	.csiphy_num = ARRAY_SIZE(csiphy_res_8x52),
-+	.csid_num = ARRAY_SIZE(csid_res_8x52),
-+	.vfe_num = ARRAY_SIZE(vfe_res_8x52),
-+};
-+
- static const struct camss_resources msm8953_resources = {
- 	.version = CAMSS_8x53,
- 	.icc_res = icc_res_8x53,
-@@ -6468,6 +6657,7 @@ static const struct of_device_id camss_dt_match[] = {
- 	{ .compatible = "qcom,kaanapali-camss", .data = &kaanapali_resources },
- 	{ .compatible = "qcom,msm8916-camss", .data = &msm8916_resources },
- 	{ .compatible = "qcom,msm8939-camss", .data = &msm8939_resources },
-+	{ .compatible = "qcom,msm8952-camss", .data = &msm8952_resources },
- 	{ .compatible = "qcom,msm8953-camss", .data = &msm8953_resources },
- 	{ .compatible = "qcom,msm8996-camss", .data = &msm8996_resources },
- 	{ .compatible = "qcom,qcm2290-camss", .data = &qcm2290_resources },
-diff --git a/drivers/media/platform/qcom/camss/camss.h b/drivers/media/platform/qcom/camss/camss.h
-index 734023839abe..e1dc9f719f07 100644
---- a/drivers/media/platform/qcom/camss/camss.h
-+++ b/drivers/media/platform/qcom/camss/camss.h
-@@ -88,6 +88,7 @@ enum camss_version {
- 	CAMSS_7280,
- 	CAMSS_8x16,
- 	CAMSS_8x39,
-+	CAMSS_8x52,
- 	CAMSS_8x53,
- 	CAMSS_8x96,
- 	CAMSS_8250,
+ static int uvc_ioctl_s_try_ext_ctrls(struct uvc_fh *handle,
+@@ -1219,8 +1232,6 @@ static long uvc_v4l2_unlocked_ioctl(struct file *file,
+ 	switch (converted_cmd) {
+ 	case UVCIOC_CTRL_MAP:
+ 	case UVCIOC_CTRL_QUERY:
+-	case VIDIOC_G_CTRL:
+-	case VIDIOC_G_EXT_CTRLS:
+ 	case VIDIOC_G_INPUT:
+ 	case VIDIOC_QUERYCTRL:
+ 	case VIDIOC_QUERYMENU:
+diff --git a/drivers/media/usb/uvc/uvcvideo.h b/drivers/media/usb/uvc/uvcvideo.h
+index af8cef94ffff..496b92020db8 100644
+--- a/drivers/media/usb/uvc/uvcvideo.h
++++ b/drivers/media/usb/uvc/uvcvideo.h
+@@ -770,6 +770,8 @@ void uvc_ctrl_status_event(struct uvc_video_chain *chain,
+ 			   struct uvc_control *ctrl, const u8 *data);
+ 
+ int uvc_ctrl_begin(struct uvc_video_chain *chain);
++bool uvc_ctrl_all_cached(struct uvc_video_chain *chain, u32 which,
++			 struct v4l2_ext_controls *ctrls);
+ int __uvc_ctrl_commit(struct uvc_fh *handle, int rollback,
+ 		      struct v4l2_ext_controls *ctrls);
+ static inline int uvc_ctrl_commit(struct uvc_fh *handle,
 
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
-2.56.1
-
+2.25.1
 
