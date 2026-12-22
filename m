@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.34
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.15
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797921355;
-	b=1WbgFA44uLdg8F171vJKzfYguQpa2bfRpJJIXFmCZIbUdHcKEeZVWkPz8Hx1XlxpUGbF
-	 /LdP0v1jmijRxXjOecyK5IGnXpsAvQ4i+7k6qc5JsQ5+wdxEtjrqEMX4xBoAJP1Ue7I+b
-	 qqGzzjFCfd7BKgsQKWG4Puy841G8E//WC7oMm805dHdOuyYouxEnpukDvLNe/LEsFFp+j
-	 oGPNbK+oO5PBUJl+0YwgmiaIPR2yF9PufxQEGh14Zi1M9DvDrISr0bYQRf0uQk8Rc76cA
-	 mE+3kOzQklSQBYEknEq+06ATErcDNn9RK7BWsIfr9Z6i4VJ5g8BD0NZi4i/RCJJgplw==
+	t=1797921361;
+	b=p7dJMa2YDj4foVPxLo7Edg8GCJ5BiYpZWnn2HiOkXQPlts2TA8X1t5oym/CjuaTnQOXV
+	 KtyzlezA+vPdvZeLffjFmeUHLhE6e7XG8GbZ/LOL5p5gFbf1NXWC6nqZl+WQNChj1zAbZ
+	 kblSIMq03/7eN//VrZULwhO6a6QUV/Gvu0UvHIz9sEgb+UxTEUKJ/umRQQU671UtredOu
+	 ZDKf5BCqLPxitdG1AzqqL4/Cy3p3MMru7GO/h2Nlve6F2VJbhT88YneR+flL2xJy84FCC
+	 Gs8NDMYsDZ8HNBcqaUOhFxMF+Jf4SXRhzuD5qg+UhvJI9F7U1BXPhB6zOtE7+pApY3w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797921355;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797921361;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
@@ -25,58 +25,58 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=kAv57M2+wyasGF5mtTPadPSinstWkLoNUMQgxTfz9C4=;
-	b=vOlX2ROtu7NMKuLuBz7Lk+StP/Fox9LYfpQB5+38BzqEcGYAAwDcWYFws1Iz6oCXVS84
-	 1o7Q3FnWf0cgkEdpdF9eQkNbNnCoYT84cI5RoAOKy5T42CaYp+qGnlS6j/zfYEoh0+G2D
-	 0LANjCIx/hzXxEW1eci/a7bpKQeAycKC42T0DQKwDoJhT2B9midr03xXUWbJ9bafsQkbu
-	 XxEUqEU8xS9dd9suJicjVCKd8GWA3lxpNoaH75BFNDvu9vL01iDapb3+Yz+E71dPKoKkH
-	 umxb9EkI10eQUISw/D5219C661VQuhWKxa9tA3oahtkizqTUstxV/zkHdGtPvvXqHOQ==
+	bh=ROKNqs15yJu+fWXhCpaWE+fzKnhMr+dGugcrW+4v+tg=;
+	b=wfayCnBfQkhdBYPR/8mzog7v6/iG7hfmZ3zaNKTRwuNrO4DPQQRJAZVJW54wQhGTpZpH
+	 ZxuR++KkYNA5c3PsjvapeOvHFkEIKtCS3HampEg+ullFuZbCgYjNPwPcE61P4dv13ls35
+	 8b6SjPsGHIV0+BYE/2QeyqjaP7ttM5MVslVEDhz1CZ0UxFAlQ79b98tXxYRp4rtcZfax2
+	 w6GjTus+sjFbqsrwkxSkXairFv9lwPghn/0GwOduLxDahUt/Ytl+umdgDmpORlJB0Tqb7
+	 1FLIXhn28azq9xDY9f7D7/58mc0198xNL+b0axlQLvtT83vaHo6pJs+EAxKJJd7+zMQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=AWwAohpd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.34
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013034.outbound.protection.outlook.com [52.101.83.34])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=VqP+ttft;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.15
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013015.outbound.protection.outlook.com [40.107.159.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53A4D606A334;
-	Tue, 22 Dec 2026 06:35:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53A4D606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC9F606A33A;
+	Tue, 22 Dec 2026 06:36:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FC9F606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=AWwAohpd
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=VqP+ttft
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TAV+pePlM5eF+1Rs2wR7oNiSU17GJuWrqCDWtXBizHQFFD52xiSCxdybAKfWX2qCJveeusHL2zoJDtJgKX6Np68N/cnGEcnpc4VHrZ42yJ92mL5JDm/0NVF0zeP+RiCKQjYCdT2+JUmc3+wekDwWK+o8xFCeshxZw3HyJzEJPKLkhI6QvPL/VMfWI1Ykc5xHDIHHop9lRzePs+9Jqtqs4YaklLQiYBlssnMHnXcFylVs0r5SAsbIeGwhA+2PPHZl07sC77dHBqTwK3deM565boesmoOuPXBY4qsxY9NCTMHGGOj+GWHgEqYEQ4UMi71fhBKa418//PLjFq78kT1faQ==
+ b=mLShPnEUZmk1hpNHN7kmQdEdUjFmjxIhovyNCwgMA/lxhzRQfLIrh8ltdLvTaFI/YifkM9EkSb0sAR/VyeFulTQa0jXwN9/pfg3IUpCGtDUiWz3kdMWKHk7C+gvcloUrylUguTfqHurUMu2u6f9i/LO6SorwMi0r20c1i3lS4mDvmMwCNylI2ZT7I4cj202ghDrKxGSXcWLxPTzMDDbzqEfhoF/tEH/8xrCoKXkEfv0TzlDZXhgtO700UlGqSPIfYnsGicIooJfxyQrV6Rxxn0Hb6MANK2i+IjUtYDLEq+5yORWlNW2uK86XEZYlGmK6CZ6yug2+210qLCz10NY6vg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kAv57M2+wyasGF5mtTPadPSinstWkLoNUMQgxTfz9C4=;
- b=m44NIOXVGcKIa5/uxmyLuNIoxHRp6Ihs9xWwqWiQJuvkhO2lHpziWsRSCXmYBvGAiSC7hjdSHwtwLH/wq/jRc030EO8bSmBDfdYrub3VET5CR4W9eK8bAgBXZ3Qg58KhkPZFbYPYAw8Tc3C3XRk8k3SbU0QGaecOTV16SCxbSVjEMkLWorFzQ68N8KRYq/v5W6lXUn1e9m48RkemqdtkfkPdwP/ZV9TjZkddLyJttUl6nxn88rlrfOBVfo3bGw2Z2splEd+VmG79XXWktLa6tHV82TqSYcq120U5xKbKvujo3Hs4ahw4xTIX6xp6vt2SqcRvtMkuj76QAfFGJ3CnqQ==
+ bh=ROKNqs15yJu+fWXhCpaWE+fzKnhMr+dGugcrW+4v+tg=;
+ b=f6AY2h7/WEVl6evB0RiM0dCPcpPNogkX0jeyRtmWvB4geKP4FX7qQySacfLPFd8XrGjh0Hw1teDlzVnrpyLtzV9BOW21oMPk+CF7CPaJSFe05R5lnqwgiOFKGhHoUElaOmvZlR4CckSpSmVpmdFAFOlkN0t71AHbGwGYVu9aM2Nzdqw1JlF8FuqGeqx5li1Vswt50OAaER4LGnX72UzXGfQTAOf8aWbr0T9P5f3jVKg5PUSYS9ID44bJVEZt0Gj/eYqRtsqAihMrW/HRneWJdjAGysY0Wn5oHQsqcR2RuN+MydiqE0BC9+mXJZ6D+vrTQ9dgnyY8I0qRiuwfhGJ9cA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kAv57M2+wyasGF5mtTPadPSinstWkLoNUMQgxTfz9C4=;
- b=AWwAohpdrNVFBPRCfzCfZEDzyIBISKLQAdtAZbK+bVbAeQEOI2K5Pu682U3uMRmFT66Fy/HAEOxybNedebY8AF5bAlS6Ku29Zhi7Fic3Qe2MKaAA6bf7QLsxvC6dN4s/ZfjAKE4L1tzycdrqQU1Py+BT/Q+VBj7Tnf7/IkGWZTAseFkc/u4iuJc+kdxqoifqkK5v0nO0t1Upu7127jJWRGoYKSpmx3Yk29jd/JdSQcqoNaoAi0diDPAra7JbUPAJGGaXeUnqR/5xdPjRatfq+nIp6TZIT6LCLvey2Z+6mBVqxsGOY76ENCDhEr+I0VgqfcMC++tTbfjKfXdlFVb/rQ==
+ bh=ROKNqs15yJu+fWXhCpaWE+fzKnhMr+dGugcrW+4v+tg=;
+ b=VqP+ttft8IZGRI+tzlAP8CjRYdAtKiPEJNzePSTZXwY/0sXAphDdyo2nyE0cyiE+2WJ00hJ/MhQY8fYOWJ5Vhz30yTDFbaz4JaX1v0JLBZKZVsC4hGy0MdAIZ6717S1voa1gvgD3FhhXVgmZq26Hj3/qKchYPB95rR7D0oZm4qJB+wQ3K95Je44ze3I9Jf2sSwoM/Q3ZLE/WUvKk2RtWf6ithURRyEIiwfeqTg/3/K7fvxTkB8HsUTQGWygpuN9J0WyFtrKZTfy2g+Z7dOBZj1GlVsxavjxTRm2N9GUfP7ayjY4qnZcRwfv1kcaO2TxszwTeYnf6mP0EYp1rHw9Xbw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from DB7PR04MB4698.eurprd04.prod.outlook.com (2603:10a6:10:1c::21)
- by GVXPR04MB10706.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 22 Dec
- 2026 06:35:52 +0000
+ by PA2PR04MB674656.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 22 Dec
+ 2026 06:35:58 +0000
 Received: from DB7PR04MB4698.eurprd04.prod.outlook.com
  ([fe80::c571:bdf2:afe7:c03c]) by DB7PR04MB4698.eurprd04.prod.outlook.com
  ([fe80::c571:bdf2:afe7:c03c%7]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 06:35:52 +0000
+ 06:35:58 +0000
 From: Ming Qian <ming.qian@oss.nxp.com>
-Date: Tue, 22 Dec 2026 15:34:42 +0900
-Subject: [PATCH v2 5/8] media: amphion: Avoid waking cores for debugfs
+Date: Tue, 22 Dec 2026 15:34:43 +0900
+Subject: [PATCH v2 6/8] media: amphion: Remove unused core shutdown hook
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-amphion-pm-v2-5-95b9b4f5eb58@oss.nxp.com>
+Message-Id: <20261222-amphion-pm-v2-6-95b9b4f5eb58@oss.nxp.com>
 References: <20261222-amphion-pm-v2-0-95b9b4f5eb58@oss.nxp.com>
 In-Reply-To: <20261222-amphion-pm-v2-0-95b9b4f5eb58@oss.nxp.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>
@@ -86,8 +86,8 @@ Cc: Hans Verkuil <hverkuil@kernel.org>,
  linux-imx@nxp.com, imx@lists.linux.dev, linux-media@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Ming Qian <ming.qian@oss.nxp.com>
 X-Mailer: b4 0.15.2
-X-ClientProxiedBy: SI2PR01CA0022.apcprd01.prod.exchangelabs.com
- (2603:1096:4:192::14) To DB7PR04MB4698.eurprd04.prod.outlook.com
+X-ClientProxiedBy: SIAPR03CA0026.apcprd03.prod.outlook.com
+ (2603:1096:4:289::14) To DB7PR04MB4698.eurprd04.prod.outlook.com
  (2603:10a6:10:1c::21)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
@@ -98,119 +98,146 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: DB7PR04MB4698:EE_|GVXPR04MB10706:EE_
+X-MS-TrafficTypeDiagnostic: DB7PR04MB4698:EE_|PA2PR04MB674656:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 2ec72fe5-0209-40ac-b2f6-c886392c3240
-request-id: 96cc50d6-ec9d-4628-bc4f-08df5ff5d2c2
-X-MS-Office365-Filtering-Correlation-Id: 96cc50d6-ec9d-4628-bc4f-08df5ff5d2c2
+client-request-id: 3bd232c5-8c09-4c3b-a3e4-07f2946b09f5
+request-id: 91c68f12-bf01-4419-a596-08df5ff5d6a0
+X-MS-Office365-Filtering-Correlation-Id: 91c68f12-bf01-4419-a596-08df5ff5d6a0
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|19092799006|10067099003|261102123227099003|261021121427099003|261028144727099003|261009223027099003|261021123027099003|261022105027099003|261026140227099003|11063799006|56012099006|22082099003|18002099003;
+	BCL:0;ARA:13230040|1800799024|19092799006|366016|376014|23010399003|56012099006|11063799006|22082099003|260925021311599003|260925021911599003|18002099003|260925022911599003|10067099003|261022105027099003|261022075727099003|261021123027099003|261009223027099003|261021121427099003|261028144727099003|261026121527099003|261102123227099003|261026140227099003;
 X-Microsoft-Antispam-Message-Info:
-	TbC2rDscTZmEe1fpQcbiIbsOOEanf+NeRaSfNgOmVUmXY4oCXVhnJMfUh0fX13GrhjBmlEmrgXygDdhv73CTNOVcivxJ2ZjokbAAk6CALbMYaznk6rLnCp6O29wQi84gclE+xIwKQznINSlxFVms6qlM+TVHcEV0898bKEIeWB4tSwKuAqRZyBaaCjWbm3D6LUoZGH1Wxwa4++p5huHMbFmsJLPOWJP3ZWx5CNhzsS6fT5HBjwvWv744spBNZNpjyu9tTVkIkCRRwycN+AZoNA59ltb7/GFI+pWqXflneR1Chv2/ZfSucTgnzVK0XwYv8MJmKypRtgXhfq46kUuZRuKjHL2I+ncLmnJ6hblaXKiQEO9IMdKmt6LjMtGQIE2fRbm3VnmYPndAErR7po0uLzrP06ecNfW32PrtgzN8WBiRQJKrxSf/u8syl/2qtcGZRwQOsruKFsyL3x8s4U5twleLXbHBd3pQ2oESBRQ6e0pWqe50tg6Ve9ZZYjNtlyDUmatRv8px8y3ze7DTAkm1KblAAxLch+fqPD1//xiuYrokHgLiqq6BJYfxTZB/aMJZ9LI0fT9FaPeVj1dSBaaR1+BASioQ63bqGiGHu+DsJ33yHKn1hC2U1J44CA3y40wQS+EWc+U9v/rRM6iTn81BMWAmGh0uwlD+Abbbab5+SYo=
+	gMDyp3arCiZVHF919dHDImsv8TK6Z8kwbdHnMUSJOkdoWBN5a0xOKdLEHum86tx7FYa3lH+uUlaII3pzCgr5t98fvrPtsYvuddIapgb264QrS2IGY/NxUmt6hPZPqQKGxOhEXx4ZgoceGUGiWNJ8zCfRv9/lMpfET7KeHW+ohMmaIh5OKoQNaJ2bB9vgi6reZu8rZQ5bfrOzH/We9+dVz6x26AqMhxwFzflwlHOI/8I/H2VDanvKeD7EKG5dtuRFn2NfxYTNROduLhNjbN/y2Nad5IMLrpHKSYWIz/BjFeM2zUttOVfsR0XqZlNzFrpjSJYpDtm4IRbWrLcH7xnftDCSzh+nRJJ+m4Z/QMdlOfeOcE+Hda2+cKUWyPGcjr5m/DXh5FH5u7WQaGkkHFxhjqMzH5byvAk+IhwTXlKuTTPRSwAt7pdkaquRTxHL17OM2o8nQjhyUyrpSsKBYxZl7bUObbhTazCA/jQpIk3iD+k7V+Kr0HKsYJM9WA8jpDPLwms6HRY5bt4jforD4F7HBBn0SnHw5sCPy7+2g7wQ+hBDWVngITAoVUOujDMk5p8fx4b6/F7vTMUVTXHDchbgz1VOKUKJo7aL42WZz9s/rbb5ik+WOtnKotHNZGfbshqnZGyXdP6ka1/IXgj4+yNXylaeZJc3tqf4r4iQoimbbKY=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(19092799006)(10067099003)(261102123227099003)(261021121427099003)(261028144727099003)(261009223027099003)(261021123027099003)(261022105027099003)(261026140227099003)(11063799006)(56012099006)(22082099003)(18002099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(366016)(376014)(23010399003)(56012099006)(11063799006)(22082099003)(260925021311599003)(260925021911599003)(18002099003)(260925022911599003)(10067099003)(261022105027099003)(261022075727099003)(261021123027099003)(261009223027099003)(261021121427099003)(261028144727099003)(261026121527099003)(261102123227099003)(261026140227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?bFBqY0NSZmI5ZWhCY0I4ZEtlci95V2JtczcrVHdPcjdPNTRwZnRldjRndVpw?=
- =?utf-8?B?THdIYUpBTkRNckVZa0U3K3RMWkNJRGtJSVdjV21QUkNUQysvU09yTEg0b3Bo?=
- =?utf-8?B?dVA4KzVhWDR4TTRRRHhzcGV4b0ZKcEpiQlFQZXlxUkxZNHZaNXZuSFJUOGlr?=
- =?utf-8?B?eGNEaDZ0NFVlTzZUSkhYNTVDRld6VnEwcmlnSHp0ekVVd082WG0yUFBKTk1J?=
- =?utf-8?B?SDdVWmszbmRxZFFIeVhCeXJOOG01OW5kN3hhYkZiaGhTTFZ4dktvS0hqUDJ3?=
- =?utf-8?B?N2xaV0dibzRlSnYyKytMbjAyVE5rb0hzSWtNeVdUQmRJZDVqTW9zS1JHbjR2?=
- =?utf-8?B?ekJCa01xdkpSWHV5SHJwRzNUcms5S1FBSk1ON0JBdFNZTUk5cFRWZzNtcDJX?=
- =?utf-8?B?NnEzanVkYTlIdm0yb3lUc1p0b1plZjBhZElZT3dBVzRGUjU1ZytQamYyMk4w?=
- =?utf-8?B?QXVhdTcyN1VUem1qTGY4N0ZNdTRUbFJUVzgxdWt2YzZRRHVtc1kybjFXS2xL?=
- =?utf-8?B?NWxpcndTZjhrV1BCclRxOU1JV213djIzMlBlbExDV1pieUwxT1FoZTVtbWZN?=
- =?utf-8?B?S1JWblB6YjNENmEyV1V1blJqcFpKZ0dOK0JxdjROa3B5T0pSNmplSnFQUFVP?=
- =?utf-8?B?K1pITTdxd2NrRHhOTDZTUkVZRjZMbnBnVEh3cjliejhnZ3AyUzBCT2xzWGt0?=
- =?utf-8?B?a09HZFZNRGZGenJ0Q05xYWdtUHphbHZRMk5CMy92Zlk1M0xxYVNyWFVvTHNN?=
- =?utf-8?B?RGhodWwweTBGQWVEVk4wbnpFM09kNlR0NW9wYm04WC83RE44QnM4RGpNTmp5?=
- =?utf-8?B?bzIvcU0zc0xCTDFOVTNRb2RvQzU4b0Z4TzM0M3JOSG9wNlA5YkpKaHNEZzdq?=
- =?utf-8?B?aVhJMDVrQ3ZzUm05ZHJhbUlpaVFWdWxjNGtSY2VZdlJCbHRtcTA4MnVsQ1dP?=
- =?utf-8?B?TEk4VFZpL0kyTFVMYW0rSU1seUNCNDVZbG5OdDhJekEzSXZKM1p0ZGV1N1pK?=
- =?utf-8?B?aFEyY1NhSlkxZnJNNE96NXhIbFllTmljVWRtOUFZUXhaMm5KNU44Q2ZoNVFu?=
- =?utf-8?B?RXp2enlSSGZTVzNxUy9wVDNHNnVHbG9NaThmb0hydFdCQmdGNDVKMDRSMGt1?=
- =?utf-8?B?YUtOK3hqeHlTRFNtNWxnblhocGYxVjdBcHo3a2RRc0R3VnR1eHZ5NW5OK3hR?=
- =?utf-8?B?eDQybTZmUGF1OExVNDFjMmZ3WjJjeFFYVWFwZDZnUlVwelVIL3kvMkgxT1Qz?=
- =?utf-8?B?WUtqeDNIdE16R2dKcndJWVYvK1BnM2tzakU5YXZwbUlWTUFVZ3RRVzQwaE1x?=
- =?utf-8?B?Mms3SWU0azNCR2lEZmRpYkwzQXZ5OTMrdk14cGVjQmNEMlZwVWVzR001SU5K?=
- =?utf-8?B?WWdRaVJhY3M2d0VkRjkzVjhDaDVtdHpYVTByZVUrU2Yxa2FvUS9uS1hsNzRp?=
- =?utf-8?B?NVNmdUNocUVtZ3NQSDR4dWFSOXRXOXJJczZ5WHkxSGdiSVJ4aE1nOHFuN20r?=
- =?utf-8?B?SzYzdXJWVXkrdFF6cWhDZExvWGhxUWN3RFpETkZxZFVxclNqRzF2ZVhSVlRD?=
- =?utf-8?B?anBnWmRqbUdYS2J4RU96dmJ0SDQxcmw3c1ZEMWdRdnlLUkxseXNzUDNaV0J5?=
- =?utf-8?B?MG5DQWc4TmJJTE8xRGlvdk1iMVYrNGdjdUtZcU0rcGgySFcyYzI4NGtPeWd0?=
- =?utf-8?B?aXo0Ukp2ZkZEQ0ZOazF3SlcwdzlEOTd4TGdmV2FiNTRQOG5KejNrWloxVVow?=
- =?utf-8?B?WUhqZmFjODBXOWdJOGlzSlJzcFJsTFZVcXptYXc0ZFowSmNTMjFNSzBrVEdm?=
- =?utf-8?B?bVNTYWNSRUw2RHd1cjh5WWJ4UTJkKzVIbWJXR0NRdEFkV1VlNFVOZW9scnpO?=
- =?utf-8?B?RFE4aENzRTFSSjBMc2dLSnVZNnd6dnJ5TFVxWXZVYk5TaDMwNnVyQkorejVX?=
- =?utf-8?B?bXR0cHFFOHNtbFRaOUZuN0R5UDFuYVpKWlREME9xd2NBcHNaL1RQSG15OTA2?=
- =?utf-8?B?WjRnazA2K2NSNkltc1FNYVRXejJ3YVV3cmFWdmNrdnZHcDF4YkVUTE1oRnNS?=
- =?utf-8?B?SENuSnNoeEx0aytQa3BqalFaQ2l5bElrK1pVdTV6N0haTVFTUTAzRXJZOGZD?=
- =?utf-8?B?emxKeUVzUnlPMDNaWEZ2YlBDMDZBWFJnTmdZY2p3RlAzVTk2cHV2akYyMjZz?=
- =?utf-8?B?YnRKQmk2MGpPeU56K3RxNDRnS0kwMXhxNXIreWdJQ0h2d1VuVjRSc29kWFlr?=
- =?utf-8?B?dUM5dkNQOHJWZlhqV3VGNk5UeVpPbHBjM0NYNmdSLzNKdTgzMEdJTmgrcEVj?=
- =?utf-8?B?M0svY0hueUdvTXBleDZMQ1ZpS1d0a1dJQkZCZkovKzhSMUpndUdMUmNoYUwz?=
- =?utf-8?Q?SYcaNx4puYIy78MtEW4yWp333VExVIUWp5Qaw?=
+	=?utf-8?B?USswdVlhb3Q5ejU2VWM3RXpHVWdxSTdEeFZPZXgrTHNDbjd2VHlmQm1rQ2xj?=
+ =?utf-8?B?U2FIaFgzVUhWMzFoZlVVd2NheU5GbUdwOXBoUkpaSFJMWmpETGhRc3Mxc0dU?=
+ =?utf-8?B?WXpTck9DbFdDZHM2Z25UMXpQUjJYUG8zalVFWGpOdFgwNFlGcmVJR0IwcEI2?=
+ =?utf-8?B?VjBQM2VjSlZGZ2JHSVdITTR0S0ZJWEdTUWhDN0VBQzYram1iWWNCTmw2Ty9I?=
+ =?utf-8?B?UVhzcmplV01UT2FSUS9MSGVnWGpwM3QwU0pUenhEd0NrcURqZWwzMERsMSt0?=
+ =?utf-8?B?bzR5VnJsRlYzQndBMCtLdXVMZkF3SFgyOTJxZ0hqK0JjRFNxejhINjdRS2N4?=
+ =?utf-8?B?WjZKS1BseEhEMnhwS1BSczVGT050VnlxZ1ZMUEFpT21XUTFnaGtQZmE3TkRr?=
+ =?utf-8?B?Y3RGeDBxMUNTdUFBM05GL3YvOFZlN1AyVVhOelU5c1JWdHpqTXBBMkdYRDFw?=
+ =?utf-8?B?alYyU1F5cGl1bVo3Q090enJsTjN3TGlya1pqWWdlTXc2SHdGcTVYaTlybmxY?=
+ =?utf-8?B?WlUxY0VCbm5pVGJJdWNCMlN1NnlvbmcwUTVHVllHTkd6clhYeHZybUd1T0d0?=
+ =?utf-8?B?bkNQbUd3MnlaaVZudTRhL21zcGhMT3RKRVhhUVVZWEU0OENielFHM2RJL0tM?=
+ =?utf-8?B?a2lvWlYzTVQ1TEdLb1VpQkRwMlBnWDZYeGdnMEcvYUtjMnp3RXlTYWlLcUVI?=
+ =?utf-8?B?NUZkVGxTWDFUeW53OWhsM3JCdldwK0VWRURUanI3VmllYmlqRElnSFh2c2dL?=
+ =?utf-8?B?cWZwekFUQTFBaUJwa2tGbkNhellESmxtWERzSmlINHBmMkp3SWVoS3ROMWFV?=
+ =?utf-8?B?S2ZucUJ5ejlqYm5RYzZ6RFRoRkRFYldBSjBYVU9kdTJFWFpqRlJyTWtnQ2M0?=
+ =?utf-8?B?RUh3SzhHc29kSVh1VFZkb1c1ZlNSNnpwdkQwcnpjbFZMZWdRemRvTEdaWUFu?=
+ =?utf-8?B?V1VoZTdTNTJTSWZrT2xKZFBURlNQWHhIcUtwTDUxUktHeDZYZWxwNXJhcUZH?=
+ =?utf-8?B?V005R3RuaXIyTW5XaU1IdnBhQi9hSFRGL2lJMUVrV3AvQkk5WUI2WW1hbjNC?=
+ =?utf-8?B?RnVpajVPdHM1UmRDaTYwSXlLczZ3U3JBMlhEL1JZK0FoN2V5U2VGTlNBSEpB?=
+ =?utf-8?B?cWNGZnBoU2hKMmpKRWc2bERuK2ljOEd4aGYycVdSYlN5anlWYzlkdGlGeDJK?=
+ =?utf-8?B?dE5ZWWpiOE0xUGMxS2c5Ty9ML2JWQ3VDQlVIemhWTEpmNGRlUXFBNUhRTENV?=
+ =?utf-8?B?UkNNbW1wYnpCVXBabHFRSTZNTHYzUDFTZVIzRGx5NDFuYjhjcGlxa2JVVURC?=
+ =?utf-8?B?a29zZm5vaXJBT1l6RFhJSFhTd2JYVnhzWTFEcG9zbWROS28rYXJ4dlRuZEZW?=
+ =?utf-8?B?TGhSUjg3VUhmLzhwK1cwU29RL0t3RmM5b3QrbzByd01SUGNaa1Qram1NZFl6?=
+ =?utf-8?B?Y1NmTm1waFRnNFhCdEdjZzJlVGNZTENwc1htVEZKSytqcEM1bm1ZbGxMQ1E4?=
+ =?utf-8?B?c1htRXBpeWRmWDB3WDE0c0NWMTNJMDBXd1M1NzVycTJiYXNYeW9ZU0dmWjR2?=
+ =?utf-8?B?UEhobEhMUWtsbTlndjREM1RXU0lrRngzSkNyc3A3dWNNL3c0eVNFN2ZHR1JR?=
+ =?utf-8?B?aWZoYThvV3N5L3EzVStwWGFsMC9KOWdPbW41dzkrSGV0b1lKUy9wcjlySFRD?=
+ =?utf-8?B?V3IrcnJOUU51Vkk1c0d3ZWZnV0poMjFmay96VzdwYWpFMlExU051K3dvUElB?=
+ =?utf-8?B?emh0WG5RMy9rQWJ4WVQ1aEUzTlBjd3MyQW9IWFcwclhkSGFBcmc0MUtTOHpB?=
+ =?utf-8?B?QTJkRUh4WEFybUhFL3dmTlRlSWl6S1FGN2kzand1M0VwZCtUVHNIL2ZlQUQr?=
+ =?utf-8?B?SFEzemllSzZFMEVqVmlkWTNWZVlPT2ZnL1ZrSVJiVEZ4ckdUM2RxeHJFUlZw?=
+ =?utf-8?B?V29mdWlTaVRyamNZK05Wd3JFZ1U2dWJxVVBkVTZiM0JGYnhQb2NZRldYZWZw?=
+ =?utf-8?B?dDJQS3p3bmZkUVA3ZVRBbkRtMTFBbDNvOWQ2dzRKdmM1VEVyeWFHSlhYWEd3?=
+ =?utf-8?B?V2RtbjdIOGxmOWpWQUd4TmtaZ1RScTMrdm1Yckx5bFUraG43RzhpT0srNWtY?=
+ =?utf-8?B?eWJkcWxkeTNuNzZUQ1Z1RFJ4VkhFWCtxSjVYNnhiUGdLM1ZyTTZheld3ZCtN?=
+ =?utf-8?B?OXZUYm5FOURqT2VJYTFUOFBvRXJBUkdCTzlpeG5YSndwckhISDNJMnBZNFFS?=
+ =?utf-8?B?dVhHdWtaeVZCQkVIWEtSeFIxODBNVFVzNm9SM2hvMk1FQjBjbDYwc3dCemFR?=
+ =?utf-8?B?a1JjelF5VXl4KzFCcDVKVjk1UVgxa3pDb0hVbm9LRm5VSkgzQWpyb3o2T0Zn?=
+ =?utf-8?Q?Dwp5NLvNIl3ZfqWtJ1BzDKLBfjj5XkD2F+4u4?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 96cc50d6-ec9d-4628-bc4f-08df5ff5d2c2
+X-MS-Exchange-CrossTenant-Network-Message-Id: 91c68f12-bf01-4419-a596-08df5ff5d6a0
 X-MS-Exchange-CrossTenant-AuthSource: DB7PR04MB4698.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 06:35:52.0280
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 06:35:58.3295
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: H0UGEssXbWJgf/NQUd+OcDThvboJb6N15CF772ZitvXfk84eZKmiFPaoR72+/eTkIIDz49Tt3LuJ+9IqXaYmE/lzGSY4DYCmN6tpNFpOO01x5nFvNc5yFnfFn0mOhNQY
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB10706
+X-MS-Exchange-CrossTenant-UserPrincipalName: wVDhgwCUKdvMs9jek9mmIWqhDTPwPHpaF3mhcLm/BF1JtuhRbhcuymwIFtU3ZDaDSrZ5Pmj/dlPdcvqeifq7mTmfC2TNL9d1XFDqk6Yq2YnWJpCDz5yZtPtjQuTN/DQq
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA2PR04MB674656
 
-The debugfs status file reads CPUWAIT without a runtime PM reference.
-The read can fault if the core has lost power. Waking a suspended
-core just for this read would request and free its mailbox channels.
+Core removal can resume a suspended VPU just to call shutdown_core,
+which neither the i.MX8Q encoder nor the decoder implements.
 
-Take a runtime PM reference only if the core is already active, then
-read CPUWAIT. If the reference cannot be acquired, report the power
-state as unknown.
+Remove the unused hook and the runtime PM calls made for it.
 
-Fixes: 0202a665bf17 ("media: amphion: fix a bug that vpu core may not resume after suspend")
 Signed-off-by: Ming Qian <ming.qian@oss.nxp.com>
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 ---
- drivers/media/platform/amphion/vpu_dbg.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ drivers/media/platform/amphion/vpu_core.c | 11 -----------
+ drivers/media/platform/amphion/vpu_rpc.h  | 10 ----------
+ 2 files changed, 21 deletions(-)
 
-diff --git a/drivers/media/platform/amphion/vpu_dbg.c b/drivers/media/platform/amphion/vpu_dbg.c
-index fff4df4f450c..5e7a3c087e81 100644
---- a/drivers/media/platform/amphion/vpu_dbg.c
-+++ b/drivers/media/platform/amphion/vpu_dbg.c
-@@ -248,8 +248,10 @@ static int vpu_dbg_core(struct seq_file *s, void *data)
+diff --git a/drivers/media/platform/amphion/vpu_core.c b/drivers/media/platform/amphion/vpu_core.c
+index 2f7426fecb94..bfffe05701bf 100644
+--- a/drivers/media/platform/amphion/vpu_core.c
++++ b/drivers/media/platform/amphion/vpu_core.c
+@@ -124,11 +124,6 @@ static int vpu_core_boot(struct vpu_core *core, bool load)
+ 	return vpu_core_wait_boot_done(core);
+ }
+ 
+-static int vpu_core_shutdown(struct vpu_core *core)
+-{
+-	return vpu_iface_shutdown_core(core);
+-}
+-
+ static int vpu_core_restore(struct vpu_core *core)
  {
- 	struct vpu_core *core = s->private;
- 	struct vpu_shared_addr *iface = core->iface;
-+	const char *power = "unknown";
- 	char str[128];
- 	int num;
-+	int ret;
+ 	int ret;
+@@ -726,16 +721,10 @@ static void vpu_core_remove(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+ 	struct vpu_core *core = platform_get_drvdata(pdev);
+-	int ret;
  
- 	num = scnprintf(str, sizeof(str), "[%s]\n", vpu_core_type_desc(core->type));
- 	if (seq_write(s, str, num))
-@@ -268,8 +270,13 @@ static int vpu_dbg_core(struct seq_file *s, void *data)
- 	if (seq_write(s, str, num))
- 		return 0;
+ 	WARN_ON(!list_empty(&core->instances));
  
--	num = scnprintf(str, sizeof(str), "power %s\n",
--			vpu_iface_get_power_state(core) ? "on" : "off");
-+	ret = pm_runtime_get_if_active(core->dev);
-+	if (ret > 0) {
-+		power = vpu_iface_get_power_state(core) ? "on" : "off";
-+		pm_runtime_put(core->dev);
-+	}
-+
-+	num = scnprintf(str, sizeof(str), "power %s\n", power);
- 	if (seq_write(s, str, num))
- 		return 0;
- 	num = scnprintf(str, sizeof(str), "state = %d\n", core->state);
+ 	vpu_core_remove_dbgfs_file(core);
+-	ret = pm_runtime_resume_and_get(dev);
+-	WARN_ON(ret < 0);
+-
+-	vpu_core_shutdown(core);
+-	pm_runtime_put_sync(dev);
+ 	pm_runtime_disable(dev);
+ 
+ 	vpu_core_unregister(core->parent, core);
+diff --git a/drivers/media/platform/amphion/vpu_rpc.h b/drivers/media/platform/amphion/vpu_rpc.h
+index 7eb6f01e6ab5..1e1684086343 100644
+--- a/drivers/media/platform/amphion/vpu_rpc.h
++++ b/drivers/media/platform/amphion/vpu_rpc.h
+@@ -45,7 +45,6 @@ struct vpu_iface_ops {
+ 	u32 (*get_data_size)(void);
+ 	int (*check_memory_region)(dma_addr_t base, dma_addr_t addr, u32 size);
+ 	int (*boot_core)(struct vpu_core *core);
+-	int (*shutdown_core)(struct vpu_core *core);
+ 	int (*restore_core)(struct vpu_core *core);
+ 	int (*get_power_state)(struct vpu_core *core);
+ 	int (*on_firmware_loaded)(struct vpu_core *core);
+@@ -153,15 +152,6 @@ static inline int vpu_iface_get_power_state(struct vpu_core *core)
+ 	return 1;
+ }
+ 
+-static inline int vpu_iface_shutdown_core(struct vpu_core *core)
+-{
+-	struct vpu_iface_ops *ops = vpu_core_get_iface(core);
+-
+-	if (ops && ops->shutdown_core)
+-		return ops->shutdown_core(core);
+-	return 0;
+-}
+-
+ static inline int vpu_iface_restore_core(struct vpu_core *core)
+ {
+ 	struct vpu_iface_ops *ops = vpu_core_get_iface(core);
 
 -- 
 2.54.0
