@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798024482;
-	b=yqU7TyNZ2Z5cvJYpwrMDbKhbtOjKTqwW77VkmxOW9MZa3HzUtvF5swljFD0+CqL/TZmi
-	 Q8Own5zdKvYHwS7q9h8rDTL+FJxgQM2qF8rcs3kmJlOGd5TZVjkdna5WKBOLAg/lF9Uf5
-	 zZpINuUZtfX90zmu3YNnEzNfuKJ+9EuM+C8gnNC8xJEDGjBEqHI2rP45AzV9fMqUO8xr4
-	 m782t12t5t+eenUYf+d4+7Kc+vpXA1iRHAUhUcBjIfeMbJrFun1fB64LXAEfuw3WnXivq
-	 6pP7mz0gcuAz/CUBZ1JFHgtO2WR/At984OoFzjO71wN3EacXE6hy0c7FzoBzfZ0eAzQ==
+	t=1798024483;
+	b=RwgPZ9AY9pour7k3DnAc6bh7iUEO6uu2BXaNJ8/VMeErIdLh3lrTtU2Lc7ZLTqHGEvle
+	 cZELReDgRhCL87ltG/G+scacXThyFCbl3z/5xCBdhnpFlRFQbdvzoe1hm4rJf9X47MQvH
+	 ZKw1gMxIJb8UawjNQq+qawqQx3k5lVwrTn8TICuifYJmHEZ5LEiXowW2zSv1wKK2QS0Tp
+	 3o0RYFXlR1b418ixvhqXz+yhB5bRI+hw9A/mhfKYWvI71EtG7K5jmzBffO/LvjhmDE/wf
+	 1SxAtcS2F+pRpBDzUgUqvA0gJvkb/nzRDC9kspSAIGM3KVd3QbUB6o2QZV3al99COPw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798024482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798024483;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JrmG+SWTQUIMNRiFteFXqPqUKGAh/eIe9Q3QUCU6crc=;
-	b=RIscFb5Yfot9d0tgJQp4R5AuSO6ykCpO6QOKg5znuzNzWUCSpizrlN2M3cLgEINTCeul
-	 VMUJ+FFCAkZWHivy/gE+55WD5QeCqlIdn0ypETXr/odWKqLQFbxtk4Nb0d/uM34pmuos2
-	 dGKebva4IclQ4l9F8DPasRlfykbRhsKk8LzQ5NtALwCkpmTB0W/76jT5SEi27Qy1FkX67
-	 0p97zWbcW8cQgYX04SSQFsbMGKLZZnvsXuL1Xkl0m7IgyVYa0rPr9hNOu9gWg04IfzVnf
-	 FVzUQYc/6OytiRhoHYxe5NzpLHqQ+3E6EWA7p/agixBc58eobycLBUjKdfBk6WWiefw==
+	bh=xzPCpolZ/IuMryzIkgR1+mbkHPsK2bP/6GYRPHcbFXo=;
+	b=3TvfHkWumOE1LCumefso6xMe3BID2KeqTE+qSEUT77Yo+cJ9Bz16avSWqyIRvaDRwLdR
+	 jT7zMSEPVnZTANaoL3MClOAWk0gsAaeLZFr1nzgkK1v9UxXNcOe/YNFj3CuBBprAwtAjW
+	 YLftZlNI729wWGmIzhtAEKlf3dMNfaF6dbV+zReyxcRwVmsVL7B/t2z+Uf1jQTdvNQ1KW
+	 6IdYAFCZLlrfMc0MOExG8zhQWdKIPmk/+5U1vf2RsTejyaxzxmXImiu6TpNuCGEuwQ/48
+	 yOHboTvczx4OLYTQjMs2FglSnPYFdzCT2Cay+pxEv1vIEJGPj3uQV2qdkRwl5UjongA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bWYOSg/2";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7QjhQjv;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96969606A685;
-	Wed, 23 Dec 2026 11:14:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A6C7606A698;
+	Wed, 23 Dec 2026 11:14:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWYOSg/2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7QjhQjv
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798024482;
-	b=M5nlSP+Plrbqi8rroGBLTMZxOABvlc0W3K+0RiQeMjHgwIw0rmDVhNP/jo6ifAMG3Cqj
-	 PIYanXr/DVa/xdT7GYxVQePz6laJTvcMgtB8OPmzpevWybjjfyLcVDThQonom/9mWZHrh
-	 6JFtuikK7eKFhWow4Sclbv+L/ExQ76k62nvJWz9zK/E4a+tidgs9XnzBmuxk0Zf6Nd9x8
-	 t1C5+PoHBm9YD4rJF+0pxNGfF2/JwoCzzRu4xgsEKASQsmXjy9QUJ3R1/Ph88q5CeJc47
-	 XYcQJ/gurQbJaoC1ux4qmtthDKIUiHgVdDJYK9PHPCVaAJSs1TBTffYihRtxMy2k0gA==
+	t=1798024483;
+	b=mhHWaBs0AmYA1rMWqZBK/t03oEVxAqR5FgA0XCga5jPoeVv9yIIO0D1w5u5jZxhBZQRj
+	 pvo37RauL0soHMWufz9sW7hfsL8EUW8waPKrSHpuLhyXTdJMOFm4XsiQqKERPoFUe1Fbf
+	 i4HvIk/4zycji/J1Y1yGdavAYXbwHfXPG3EPRnjv5jSZOfHgI1Xiq5UUIMqxr91NvTnwS
+	 m2O0t0IJOHffHg6qIlncDuzO1KNPMCtCu8zzVko5Nm92SLTvibDHR5YG6mE2c1wsrTnWp
+	 Ib/HmEhady9nJ7a7k7JMKmR79J2ZFlLdvNKnUgW/ji7jJO4JpCceXPdFK9EBaRC7VDA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798024482;
+	c=relaxed/relaxed; t=1798024483;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JrmG+SWTQUIMNRiFteFXqPqUKGAh/eIe9Q3QUCU6crc=;
-	b=2jOWCn4C7TW/ebLb9N+Y4PJOo304NuaCIPM+PJJRUbMCOjrvuqggf84r7rGdlhYLiQEv
-	 L4pFO7VJornWf3c4tjZkBF72YEFigw9FTYklp8ifPlpqWe4zcjUFEgWYRCE1Mz0h+EPtI
-	 POKlVGPBDJj6Lq1gFIefsVLrWp5d3C17n9Me023T9QjxaUKXLVJTxUFNwHxqOax//Zy77
-	 tC8+VMucpTjF+fgKGVmOpwcFtdFIYwUcTXIV8tz7Gn+F4tp6SGo4uEHGRBBBRjHJ5WDdO
-	 qxrAH7vj+1kOQ17ng+1ARi1RNIWSVkDca7x23WFCUH/AnTJFcssVnjZ7JWgTVRdemMQ==
+	bh=xzPCpolZ/IuMryzIkgR1+mbkHPsK2bP/6GYRPHcbFXo=;
+	b=oUD/KSb0E1ctgPUEOXe4epKR9OghRF5OeXnGkXHNatieLYadrVzUEH8ZrseqDYiG8NaQ
+	 x4yMSZwmHUOwbYGdbz+ppXZdzNWMYp6gnH//Al/64/I7QrCqC5M/fBgckyb/dPMR4qJ9H
+	 tbg1Jpa8/9z/3eAxdSunEQ6b2WK7DP6mKULKrX3LM21cg5+8tHvekIgHlEXXRFzle1uCF
+	 1BT15FFlwFXWczXxgZ+PaIMTw2uyxkVxTZoVewvGtj9y4zZeggIaLmH3JxEZzVg8wq6S8
+	 usXwpBmqcpascVnmrMLCMz4jNrwjzxnZFkauzgVb6xpf0Yx8S6uiaEDe8/u3l93u9XA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AD33A1F000DB;
-	Wed, 23 Dec 2026 11:14:41 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 56CAD1F000DE;
+	Wed, 23 Dec 2026 11:14:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798024482;
-	bh=JrmG+SWTQUIMNRiFteFXqPqUKGAh/eIe9Q3QUCU6crc=;
+	s=k20260515; t=1798024483;
+	bh=xzPCpolZ/IuMryzIkgR1+mbkHPsK2bP/6GYRPHcbFXo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=bWYOSg/2Q8l8CfA/2589efO4HYj4dlYJEH9ESV50qtq3gtIW8x8oBP4+hEkfG32WT
-	 jToWVll0hWDig39IjkzgLyFxA31NoJGHeG+OpUWWh9RCKiLksBJg513+GoUzIzQ9c4
-	 oSNrh/21M1/KdcKi0Q3SStVD7tRGhKrb/8R8djPO98YNEZj7eCqjkWisfVuRTUARGi
-	 7CyRQfwwpRBvECEpTW8jyf87kzWOI/6bSDKkzGiO7Mqr8uOEHeEzBpuoZ6DE5N624Q
-	 B/A8QEcgfQwCUd9M2+8HG38Q2JuWisqIqFv9lOwl0AKGlwfmC7ftFszWi7ac1Qt5Kd
-	 TjTGraSdjIfvw==
+	b=O7QjhQjvq2EcC6EH8eBclLERLGduNs26FBC50N8+ske3hT2IWbOrs5MdqzW+05CkT
+	 ohAJz4a9D/bKMCKaFDg88gdI5zi+2/xDj3LFG2qeig0azqQeADmMxP7uUlIac8dYQJ
+	 lhx+8ZaSzYR8cBcZtdqqPBjWNemZXcb+UXVyyrKKJxH79Mlh8spQVtlisyyz43uY+X
+	 7QmOnYsH8EqqOyaADrC5JSlA0r2TShCvnRe2LHcid4DiiABJgXrSSTWu+qTIaCX9+9
+	 ao+yurmHwt32qOaTZ0pI8NV95JDTSeDjyk+memq14ErPysew0yqtOJO24r5MaUoOZj
+	 CkMCE88X93iBQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3949456F51;
+	by lkml.kernel.org (Postfix) with ESMTP id CB9C756F59;
 	Wed, 23 Dec 2026 11:14:41 +0000 (UTC)
 From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Date: Wed, 23 Dec 2026 12:13:24 +0100
-Subject: [PATCH v2 2/4] media: venus: pm_helpers: support OPP pmdomain on
- v1/v3 and guard v3 power control
+Date: Wed, 23 Dec 2026 12:13:26 +0100
+Subject: [PATCH v2 4/4] arm64: dts: qcom: msm8937: add Venus video codec
+ node
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-b4-msm8937-venus-v2-2-f29e4eb6e7ec@proton.me>
+Message-Id: <20261223-b4-msm8937-venus-v2-4-f29e4eb6e7ec@proton.me>
 References: <20261223-b4-msm8937-venus-v2-0-f29e4eb6e7ec@proton.me>
 In-Reply-To: <20261223-b4-msm8937-venus-v2-0-f29e4eb6e7ec@proton.me>
 To: Bryan O'Donoghue <bod@kernel.org>, 
@@ -99,11 +99,11 @@ Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
  =?utf-8?q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>, 
  Devon Openheim <devopenm@proton.me>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798024477; l=5072;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798024477; l=2866;
  i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=hV71rMQCcCDRn1FzPXFvZIG8jjqrYGTXFyalllY7NF8=;
- b=IYLxGj6IuIL4CM90A0mVvjEAP8Gb1o5E/7hF9oJgLdc53dJsLBbXnbT+EMb0dAOQXVND3nPia
- vbCeNyaoOLPC+y29SvSlV9Xm9GcFfGRPxh4wB74mZGjyX4gujQ+I5vC
+ bh=SeLzZljyzUXTv9HrKatKRPSDWG9ab2QtSOzo4P/lhiE=;
+ b=pYNYZTg1i3VioQzUMEGp4bo9ZUxjHADdeExUrVc8tjaB9tUTdqdI360C8IGMvjlBv15KPBpof
+ EoeRKuUS3VfBtsm7tjWwmbsr0VMR+BR9uaeexk+udWOAl6EAz5y376f
 X-Developer-Key: i=devopenm@proton.me; a=ed25519;
  pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
 X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
@@ -114,167 +114,90 @@ Content-Transfer-Encoding: 7bit
 
 From: Devon Openheim <devopenm@proton.me>
 
-On HFI v3 SoCs with a single vcodec core that declare their core clock
-in vcodec_clks and use a separate cx power domain for OPP voltage
-scaling (such as MSM8937):
+Add the video-codec@1d00000 node and its venus_opp_table matching
+ftbl_vcodec0_clk_src_msm8937 to msm8937.dtsi, disabled by default.
 
-- Wire up opp_pmdomain attachment (with PD_FLAG_DEV_LINK_ON |
-  PD_FLAG_REQUIRED_OPP) and OPP table registration in core_get_v1() by
-  extracting core_opp_table_get() from core_get_v4(), and drop the
-  performance state vote on power-off in core_power_v1() so
-  dev_pm_opp_set_rate() properly votes on the attached OPP power domain.
-- Remove dynamically added OPPs on failure and register a devm cleanup
-  action via devm_add_action_or_reset() calling
-  dev_pm_opp_remove_all_dynamic() in core_opp_table_get(), so dynamic
-  OPPs do not leak on probe error or device removal while
-  core->opp_pmdomain remains managed by devm_pm_domain_attach_list().
-- Guard vdec_power_v3() and venc_power_v3() to return 0 without pulsing
-  WRAPPER_VDEC_VCODEC_POWER_CONTROL / WRAPPER_VENC_VCODEC_POWER_CONTROL
-  when vcodec_clks_num is 0 or vcodec0_clks[0] / vcodec1_clks[0] is NULL.
+Switch iommu-ctx@16000 (VENUS_NS) from qcom,msm-iommu-v1-ns to
+qcom,msm-iommu-v1-sec. On MSM8937, using qcom,msm-iommu-v1-ns prevents
+qcom_iommu_sec_ptbl_init() from running, causing
+qcom_scm_pas_auth_and_reset(VENUS_PAS_ID=9) to fail with -EINVAL. With
+qcom,msm-iommu-v1-sec, the secure page table initializes cleanly
+(pgtable size 135168) and Venus boots with the default
+qcom/venus-3.0/venus.mbn firmware and 4 MiB venus_mem region.
 
 Signed-off-by: Devon Openheim <devopenm@proton.me>
 ---
- drivers/media/platform/qcom/venus/pm_helpers.c | 84 ++++++++++++++++++++------
- 1 file changed, 66 insertions(+), 18 deletions(-)
+ arch/arm64/boot/dts/qcom/msm8937.dtsi | 50 ++++++++++++++++++++++++++++++++++-
+ 1 file changed, 49 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/platform/qcom/venus/pm_helpers.c b/drivers/media/platform/qcom/venus/pm_helpers.c
-index e88e66be4..72667ee72 100644
---- a/drivers/media/platform/qcom/venus/pm_helpers.c
-+++ b/drivers/media/platform/qcom/venus/pm_helpers.c
-@@ -325,6 +325,42 @@ static int vcodec_domains_get_v1(struct venus_core *core)
- 					  &core->pmdomains);
- }
+diff --git a/arch/arm64/boot/dts/qcom/msm8937.dtsi b/arch/arm64/boot/dts/qcom/msm8937.dtsi
+index 7de6447de..02dbc2d00 100644
+--- a/arch/arm64/boot/dts/qcom/msm8937.dtsi
++++ b/arch/arm64/boot/dts/qcom/msm8937.dtsi
+@@ -1363,6 +1363,54 @@ adreno_smmu: iommu@1c40000 {
+ 			power-domains = <&gcc MSM8937_OXILI_CX_GDSC>;
+ 		};
  
-+static void core_opp_remove_all_dynamic(void *data)
-+{
-+	dev_pm_opp_remove_all_dynamic(data);
-+}
++		venus: video-codec@1d00000 {
++			compatible = "qcom,msm8937-venus";
++			reg = <0x01d00000 0xff000>;
++			clocks = <&gcc GCC_VENUS0_VCODEC0_CLK>,
++				 <&gcc GCC_VENUS0_AHB_CLK>,
++				 <&gcc GCC_VENUS0_AXI_CLK>,
++				 <&gcc GCC_VENUS0_CORE0_VCODEC0_CLK>;
++			clock-names = "core", "iface", "bus", "vcodec0_core";
++			interrupts = <GIC_SPI 44 IRQ_TYPE_LEVEL_HIGH>;
++			power-domains = <&gcc VENUS_GDSC>,
++					<&gcc VENUS_CORE0_GDSC>,
++					<&rpmpd RPMPD_VDDCX>;
++			power-domain-names = "venus", "vcodec0", "cx";
++			iommus = <&apps_iommu 0x16>;
++			memory-region = <&venus_mem>;
++			operating-points-v2 = <&venus_opp_table>;
++			status = "disabled";
 +
-+static int core_opp_table_get(struct venus_core *core)
-+{
-+	const struct freq_tbl *freq_tbl = core->res->freq_tbl;
-+	unsigned int num_rows = core->res->freq_tbl_size;
-+	struct device *dev = core->dev;
-+	unsigned int i;
-+	int ret;
++			venus_opp_table: opp-table {
++				compatible = "operating-points-v2";
 +
-+	if (!core->res->opp_pmdomain)
-+		return 0;
++				opp-166150000 {
++					opp-hz = /bits/ 64 <166150000>;
++					required-opps = <&rpmpd_opp_min_svs>;
++				};
 +
-+	ret = devm_pm_opp_of_add_table(dev);
-+	if (!ret)
-+		return 0;
++				opp-240000000 {
++					opp-hz = /bits/ 64 <240000000>;
++					required-opps = <&rpmpd_opp_low_svs>;
++				};
 +
-+	if (ret != -ENODEV) {
-+		dev_err(dev, "invalid OPP table in device tree\n");
-+		return ret;
-+	}
++				opp-308571428 {
++					opp-hz = /bits/ 64 <308571428>;
++					required-opps = <&rpmpd_opp_nom>;
++				};
 +
-+	for (i = 0; i < num_rows; i++) {
-+		ret = dev_pm_opp_add(dev, freq_tbl[i].freq, 0);
-+		if (ret) {
-+			dev_pm_opp_remove_all_dynamic(dev);
-+			return ret;
-+		}
-+	}
++				opp-320000000 {
++					opp-hz = /bits/ 64 <320000000>;
++					required-opps = <&rpmpd_opp_nom_plus>;
++				};
 +
-+	return devm_add_action_or_reset(dev, core_opp_remove_all_dynamic, dev);
-+}
-+
- static int core_get_v1(struct venus_core *core)
- {
- 	const struct venus_resources *res = core->res;
-@@ -343,6 +379,23 @@ static int core_get_v1(struct venus_core *core)
- 	if (ret)
- 		return ret;
- 
-+	if (res->opp_pmdomain) {
-+		const struct dev_pm_domain_attach_data opp_pd_data = {
-+			.pd_names = res->opp_pmdomain,
-+			.num_pd_names = res->opp_pmdomain_num,
-+			.pd_flags = PD_FLAG_DEV_LINK_ON | PD_FLAG_REQUIRED_OPP,
++				opp-360000000 {
++					opp-hz = /bits/ 64 <360000000>;
++					required-opps = <&rpmpd_opp_turbo>;
++				};
++			};
 +		};
 +
-+		ret = devm_pm_domain_attach_list(dev, &opp_pd_data,
-+						 &core->opp_pmdomain);
-+		if (ret < 0)
-+			return ret;
-+
-+		ret = core_opp_table_get(core);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	if (!res->vcodec_pmdomains)
- 		return 0;
+ 		apps_iommu: iommu@1e20000 {
+ 			compatible = "qcom,msm8937-iommu", "qcom,msm-iommu-v1";
+ 			ranges = <0 0x01e20000 0x20000>;
+@@ -1394,7 +1442,7 @@ iommu-ctx@15000 {
  
-@@ -445,6 +498,10 @@ static int core_power_v1(struct venus_core *core, int on)
- 			goto fail_vcodec_clks;
- 
- 	} else {
-+		/* Drop the performance state vote */
-+		if (core->opp_pmdomain)
-+			dev_pm_opp_set_rate(core->dev, 0);
-+
- 		if (core->res->vcodec_pmdomains) {
- 			vcodec_domains_set_hw(core, false);
- 			vcodec_clks_disable(core, core->vcodec_clks);
-@@ -500,6 +557,9 @@ static int vdec_power_v3(struct device *dev, int on)
- 	struct venus_core *core = dev_get_drvdata(dev);
- 	int ret = 0;
- 
-+	if (!core->res->vcodec_clks_num || !core->res->vcodec0_clks[0])
-+		return 0;
-+
- 	vcodec_control_v3(core, VIDC_SESSION_TYPE_DEC, true);
- 
- 	if (on == POWER_ON)
-@@ -525,6 +585,9 @@ static int venc_power_v3(struct device *dev, int on)
- 	struct venus_core *core = dev_get_drvdata(dev);
- 	int ret = 0;
- 
-+	if (!core->res->vcodec_clks_num || !core->res->vcodec1_clks[0])
-+		return 0;
-+
- 	vcodec_control_v3(core, VIDC_SESSION_TYPE_ENC, true);
- 
- 	if (on == POWER_ON)
-@@ -1096,10 +1159,7 @@ static int core_resets_get(struct venus_core *core)
- static int core_get_v4(struct venus_core *core)
- {
- 	struct device *dev = core->dev;
--	const struct freq_tbl *freq_tbl = core->res->freq_tbl;
--	unsigned int num_rows = core->res->freq_tbl_size;
- 	const struct venus_resources *res = core->res;
--	unsigned int i;
- 	int ret;
- 
- 	ret = core_clks_get(core);
-@@ -1134,21 +1194,9 @@ static int core_get_v4(struct venus_core *core)
- 	if (ret)
- 		return ret;
- 
--	if (core->res->opp_pmdomain) {
--		ret = devm_pm_opp_of_add_table(dev);
--		if (ret) {
--			if (ret == -ENODEV) {
--				for (i = 0; i < num_rows; i++) {
--					ret = dev_pm_opp_add(dev, freq_tbl[i].freq, 0);
--					if (ret)
--						return ret;
--				}
--			} else {
--				dev_err(dev, "invalid OPP table in device tree\n");
--				return ret;
--			}
--		}
--	}
-+	ret = core_opp_table_get(core);
-+	if (ret)
-+		return ret;
- 
- 	return 0;
- }
+ 			/* VENUS_NS */
+ 			iommu-ctx@16000 {
+-				compatible = "qcom,msm-iommu-v1-ns";
++				compatible = "qcom,msm-iommu-v1-sec";
+ 				reg = <0x16000 0x1000>;
+ 				interrupts = <GIC_SPI 113 IRQ_TYPE_LEVEL_HIGH>;
+ 			};
 
 -- 
 2.56.1
