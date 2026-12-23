@@ -1,47 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798041990;
-	b=S0e3hNUdrTGkfVhDht07QLs7EF6M9HebXZ/kH7fXE8sVNUniq0rnYCJ7FSjwwoWlbQG7
-	 fREgzoOFd4qTSoOPoCHe4HpNIhtkbRrTypSjOw83mWP+f42AOQZmB6o+jKW3SWBq/JAiH
-	 e1mtL5rx/RijGaYV/JIA0efZleI/HorAjvhNmWILVedvlUa0ys0+t0J/LBdhCOC41IK/M
-	 6GTxlxd9I90K9hpE7+xedD+99VQmDTtemVUOkqTxrja06l6kAxQ7xjST6nk9kxvUnce2V
-	 NWe6u3fJoqHKTe+egbtipXgsnUCABcDPKogdEtytlPkouc792rT5sBgx/9Lum8KSByg==
+	t=1798042149;
+	b=B8q6IRKbwthW3MJXtIEae9IN+ONrZhe7s+xtP/1bFHunomG/GEuALdFvmbVzfN+I97g6
+	 AkJbUwG/hxV0kGF5TIQZtWqv3L+4I1j35hhDXmy4RX2Lr/hFSosAtCygT8S23fxUmWcyy
+	 YwrR5xKWMsBrIm5Hbb+xE1E117zmMzGp4QPxVSD1LKt/A6t9/2YvdVwdA1Lfv8i6UNhKW
+	 uJCmOaM3QyGX1Q0ft0SIA045un7oaUZGheqmxRVHDD2K94pJu76HcdIIQPsY98/oMxORr
+	 N2jwIO0mZBkJFqATh4F79oGtUFe+alkzfaKMdIzegmeCa8bNMpimA7s2gyEQBypM7hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798041990;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:From:
-	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=GdnTm66ASKM83Yj3CMyDX+YIsgLrKAF+0FOGl+uyCqE=;
-	b=4Vo2VgGrjLUEUEFW4dzHxQaHwTrHeJv1eo/O8lBLg2GnuMm9o7g941Y5cWigm/1f0GTi
-	 Xjon+Cs15VLGOSxBUj33gR1NRuPEbuRYjHvMuXo9ofqtf4pWJLg4vUtELjC6cdY2yKQFI
-	 +7aIzbEO8j5cRvXAJfVFHo0wjm8W22jeBqTd8+lqjvAUKnkjUvM6ro5SIbNFEkLx+mbRN
-	 WjS687CrBNmY0cuklF7uihyvQIB4alyvZbQYo5E+KzNcWLdu0Bw+mS704khffoRU8TLZ5
-	 EBlOIfscNlGudg2cWqTP3wE2MwmV0QsI6HLjEE0rhfdABYcxLrgLoygPEf9Hexr/cCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042149;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=9kiQibuqhZ80LO/+/wBA+Ntcy+KX3KXgD743HPJ/LqA=;
+	b=2QVnvydYqehCnbNjZHsM7eH6bErvYW0wPCE8UJutHHWSOT3qY0Ijl7T6lcG1/9BYo+yx
+	 hTmzx/06lpcVMAzYjpn7F3oUvleLr5wxH4BIL8MznmqfmypMv2s5mVaROeZyx25k35Xv8
+	 bPnWlzKCTAh5a9Kd5mKccn6RpMIgtYoZJBgvhR8l81lU11QdqqtF9520dYAG/56wdmpaP
+	 L/PvTTPqzWK6OIKXdjCoSVfsJSeWWvcyrEzJFrKCr2ucMQsjyYJwToE1k1pvQfkIeGN83
+	 Qedts0v//F0BsHjMazapBzRVD31QPO2775vlMjy+LTRx5qMcpLNKddz0Ps1yQbhJTgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Na+vBP+S;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=UCsWNjcE;
+	arc=none smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D87D9606A31A;
-	Wed, 23 Dec 2026 16:06:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3A28606A31F
+	for <linux-media@vger.kernel.org>; Wed, 23 Dec 2026 16:09:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3A28606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Na+vBP+S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEF051F000D9;
-	Wed, 23 Dec 2026 16:06:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798041990;
-	bh=GdnTm66ASKM83Yj3CMyDX+YIsgLrKAF+0FOGl+uyCqE=;
-	h=Date:From:Subject:To:Cc:References:In-Reply-To;
-	b=Na+vBP+SRQ9rGhwAPtimarZWhTonYb/lrzJm/sriB5z6MQqikqDlrYl5YmOpcOw3l
-	 VZqDe5rzT2QGEj9hcdmp2fQwZKxfXnEVgjEqSqSRlGMuyA1psVWRBEbjdnzFlSq19R
-	 h098A4864KeBquVZy9ka+hcq/42LTJhPHZs0MDrWFDupicyOpBiHsmqkQAd42gJ3ar
-	 oxUIXpFdUBO+qm9Qa05mGHJXrxaW9vuF0V4tPYXtDOD6GDPo1NPSo1jqJgL2SAJlBt
-	 Y0/sH/JFEwVDfSr67iu4w8y0Wmpuw5vT5Lt1gnj1micOrq3mn7qnJcCzIHLO384GLZ
-	 hMuQDZopUvvMw==
-Message-ID: <2dcb164f-85b2-42d9-956f-520c5e529e6d@kernel.org>
-Date: Wed, 23 Dec 2026 17:06:26 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=UCsWNjcE
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6d27e65e629so3198431a12.0
+        for <linux-media@vger.kernel.org>; Wed, 23 Dec 2026 08:09:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1798042146; x=1798646946; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9kiQibuqhZ80LO/+/wBA+Ntcy+KX3KXgD743HPJ/LqA=;
+        b=UCsWNjcEtXGrFNYwWFFZ5M43TnwlPz3unU9tEgv1rlNBRgA+mL9Jph8tkAlqngLDiH
+         CfupemXMrn5a3iGt/WaJMLUIn7H98BbR0CAY1yf2/qUkHPGYcjpXOv2d+R29O5ZcuHDo
+         Jliv6ujm+oKlaU5/ULhzAYQwvlsXsK+gRY/VA=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798042146; x=1798646946;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=9kiQibuqhZ80LO/+/wBA+Ntcy+KX3KXgD743HPJ/LqA=;
+        b=HrijMsv52a1Dvfn9Za2hKSjHCtaTSiYo3Gp6+HdfUeBzSPRTJ/2iM0LoPiDhVQxnT7
+         9gaOTEQfHWi+9zZSXvvgfqi+CKrRj2RJ9MLXpTRqhv8d1ksIrHrQ8SHcBqbPQUVQeCW7
+         HAErIcfSNyBLx0NNgWVpZXfWBxsPkfKt+ourrQ0NRLllOaqZfl8KDSgTbfB4npfCMibD
+         SsNTGxnge7UahU/3rYDLv7mDUgsRrk69fW9UEEIaJ7v3iPsTQRsR6is31W9EqHDLsSRx
+         mFZ4Pd6n3owoBkojkvEmJG2v7XIdkUe+0XVDO94fVIM0ljy6964uOTt9PyKbauESIoJZ
+         hIxA==
+X-Forwarded-Encrypted: i=1; AL+hErG0cmfS4Y6PBM5U5LtoivgqXCJUMADKiFMiQrKF2+0INHy6QI+m9vHRYKwej67dl29zSEipLAQmLXgZGQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEq55FBz0cPBGwMYzj9xFl3YujkjxepCLTkLuOej+Pq7/Tjq9Rb
+	ndlnYQnCq82xhSPwTVTQpLkSJ8LWhbw5pF9LtIWu3anwsQiqLWUhPsKRZ4qbVMUgBGqVaH7q0ot
+	p0vo/JaA=
+X-Gm-Gg: AZFdTZdaFh3sTQnpID7PQLadTvjN0HlTvLtduyaqlbTXroazk4Jn1jTsR7pDmoULB5Q
+	c006sJw6J1WpdkZNYlIEJWeEdXvuF+LcFo7+OyIlbjc8fhOEeu+a6cOv0Vd9e4xDS90iBDxdUCV
+	yS54waef7bCjZBN2gLk8BC891VmK2U84iJKVlMOdatC1DY59xNjbmOhycihyrjmO+PrcZqnrgyf
+	uaVRhYCHaI2Poiq+uciQYDTSJEGg5uUzMIcCy01RF+a7Lwq6enD9GHDwNqnE2io4ZvSRfUN50Wo
+	2L16NT0ftU8DjCvpyUNtY0G4SZ0ARYYGCnNgpVmNE+FTf2yPzjwpnVv/xyEeg4738eKSOwN0BCv
+	g0a043xj3TkamtSrvGrN4pJWkAaYN+6ZH4ZburhYQFOJazK2azX1MfENl4ihY0Fn7A5nwemNg0N
+	HIWXaGXkpeLzchi7p3SZfA02ta875Ooq698GdbLF0SQ6Hn6aeXrJAS37C5vMIGs43knwZtGILTF
+	oyznmHBvCWLmWC9293XsR/gPA+PAgBfq7DAumJ4jBlpn+xu1sVABxbPzcIrHkjKpdQ6DJvw7gFs
+	Zex1rWMl+Z77CmMWbsbMYEj2klJGlAjUg/2ii4OoXM7LUEny1/VHeVfmvj2eM6lT0xP31M3SgGv
+	PcaR/drPEogd0XpRPOksCY7OM
+X-Received: by 2002:a05:6402:3512:b0:6d3:f4b6:ad32 with SMTP id 4fb4d7f45d1cf-6d3f4b6b398mr2480263a12.24.1798042146413;
+        Wed, 23 Dec 2026 08:09:06 -0800 (PST)
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com. [209.85.208.43])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d4a723cf89sm729883a12.24.2026.12.23.08.09.05
+        for <linux-media@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 23 Dec 2026 08:09:05 -0800 (PST)
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso2286093a12.2
+        for <linux-media@vger.kernel.org>; Wed, 23 Dec 2026 08:09:05 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGErXGqgg2GbEEXnvZCcG/ixOACkjskJGS2pYYWy6PoMpGWaWYMyURK929uMbIIokPgf6eEUbLMULLqYw==@vger.kernel.org
+X-Received: by 2002:a05:6402:2811:b0:6d4:55ba:6443 with SMTP id
+ 4fb4d7f45d1cf-6d455ba6786mr1869809a12.20.1798042145602; Wed, 23 Dec 2026
+ 08:09:05 -0800 (PST)
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -51,102 +94,26 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Hans Verkuil <hverkuil+cisco@kernel.org>
+References: <20261219165855.4e4afaee@foz.lan> <CAHk-=wgkJXcdv=KDdv1nxmm6AiigEB8TjNA6QBV=0ZzdGigp-A@mail.gmail.com>
+ <20261223071809.3cbfaed4@foz.lan> <4d7fa59c03c5464894f3134bda970210@ite.com.tw>
+In-Reply-To: <4d7fa59c03c5464894f3134bda970210@ite.com.tw>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Wed, 23 Dec 2026 08:08:48 -0800
+X-Gmail-Original-Message-ID: <CAHk-=wh2aqTOM2CECreZxhD7JH_Yr=QJyZcndiH1ZE59-4T33g@mail.gmail.com>
+X-Gm-Features: Aa3M54ppuqTSA0LZD2uDGe4vqe2KdGEW_teY6aGo64W9yD4p-Xs38ZT5PRhHClM
+Message-ID: <CAHk-=wh2aqTOM2CECreZxhD7JH_Yr=QJyZcndiH1ZE59-4T33g@mail.gmail.com>
 Subject: Re: [GIT PULL for v7.5] media updates
-To: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
- Linus Torvalds <torvalds@linux-foundation.org>,
- Hermes Wu <Hermes.wu@ite.com.tw>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Linux Media Mailing List <linux-media@vger.kernel.org>,
- Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
-References: <20261219165855.4e4afaee@foz.lan>
- <CAHk-=wgkJXcdv=KDdv1nxmm6AiigEB8TjNA6QBV=0ZzdGigp-A@mail.gmail.com>
- <20261223071809.3cbfaed4@foz.lan>
-Content-Language: en-US, nl
-In-Reply-To: <20261223071809.3cbfaed4@foz.lan>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+To: Hermes.Wu@ite.com.tw
+Cc: mchehab+huawei@kernel.org, gregkh@linuxfoundation.org, 
+	akpm@linux-foundation.org, linux-media@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, hverkuil+cisco@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Mauro, Linus,
+On Tue, 22 Dec 2026 at 23:18, <Hermes.Wu@ite.com.tw> wrote:
+>
+> The driver was introduced in v7.4, and I'm not aware of any application
+> using these controls. So I don't think a compatibility mapping is needed.
 
-On 23/12/2026 07:18, Mauro Carvalho Chehab wrote:
-> On Tue, 22 Dec 2026 11:49:06 -0800
-> Linus Torvalds <torvalds@linux-foundation.org> wrote:
-> 
->> On Sat, 19 Dec 2026 at 07:59, Mauro Carvalho Chehab
->> <mchehab+huawei@kernel.org> wrote:
->>>
->>> Hermes Wu (17):
->>>       media: uapi: it6625: remove the driver-specific audio controls  
->>
->> More notes from my trusty automated side-kick that I decided I should
->> try to use this merge window...
->>
->> This would seem to potentially break user space.
->>
->> It seems like these driver-specific controls were new in 7.4, but if
->> people notice, maybe the *standard* controls should be back-ported to
->> 7.4 so that you don't have people who start using 7.4 and then the
->> controls change?
+Good. Let's just keep this in mind in case somebody complains. Thanks,
 
-This was an exceptional case: the it6625-specific controls were introduced in
-7.4, but at the time I didn't realize that these should be generic controls
-rather than driver specific. So for 7.5 we added generic replacements. For
-the old tc358743 HDMI receiver driver we kept both the tc358743.c driver
-specific controls and the new generic controls, but since there simply is
-nobody using the it6625 driver yet, it made no sense to keep the it6625
-specific variant.
-
-> 
-> Hi Linus,
-> 
-> In this specific case, driver-specific controls:
->   - V4L2_CID_IT6625_AUDIO_SAMPLING_RATE and V4L2_CID_IT6625_AUDIO_PRESENT
-> 
-> were replaced by the standard ones:
->   - V4L2_CID_DV_RX_AUDIO_SAMPLING_RATE and V4L2_CID_DV_RX_AUDIO_PRESENT controls
-> 
-> On V4L2 apps, controls are dynamically discovered, so, except if are
-> out there an application hard-coded to use the it6625-specific ones,
-> this shouldn't be be noticed in practice. That's specially true for
-> controls outside the "standard" range: usually only embedded apps
-> would rely on them.
-> 
-> Hermes,
-> 
-> Could you please double check if there weren't any apps with the past
-> controls hardcoded? If there are any, then the driver should likely
-> be mapping the it6625-specific controls into the standard ones, perhaps
-> adding a warn_once notice for the app developers to fix it.
->  
->> IOW, maybe asking stable to take
->>
->>   4ea8c13d30f5 media: v4l2-ctrls: add DV RX audio sampling rate and
->> present controls
->>   2d80995a1329 media: i2c: it6625: use the standard audio rate and
->> present controls
->>   62dfd7c0e599 media: uapi: it6625: remove the driver-specific audio controls
->>
->> would make sense (I didn't check if that's sufficient?)
-> 
-> Backporting the logic that added support for V4L2_CID standard
-> controls makes sense to me.
-
-If we backport, then the tc358743 patch must also be backported.
-
-Regards,
-
-	Hans
-
-> 
-> Hermes,
-> 
-> What patches are needed to be backported to 7.4 to avoid future
-> usage of the it6625-specific controls?
-> 
-> Thanks,
-> Mauro
-> 
-
+           Linus
