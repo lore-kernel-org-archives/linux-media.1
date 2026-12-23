@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797982084;
-	b=uKBdh8pNHjCJaAEcSI5C1f44mg1HPbmcvjD288YEdezEFxqdvJjgounEC+V6/FwZ0KkR
-	 JZAvTFGFzGxVQ6uyye1J2YNAi8tqAEUSMdZ9ZLn42KhcwOsod6mqZfAG9sHU8LwwAxNQe
-	 2SC/fBA38JJfaiqPxvY7svWEnZ8tzD5+0f68U0NXtRQXRnjsO1CuTvUqCQtw4w4FxoE9Q
-	 xuisVUYYtInuVzyFDIm5p/37RIPRgEku7+JYutU1zKod3cf4g6oe54oQ29juYV2ndvVzb
-	 rjFGxj9P6etxsskhlgK+hSC3Nhm1D+1rkMLIy2qHyHxi13hxzHmnFIsgzxWtzBGqpYw==
+	t=1797984867;
+	b=w5txOvK/aHR6DLFnaoerZs+xgUG+9I7BOuqAFNM5q0hQvfxh3ECOHbM6zqkcmdHQAf9B
+	 XN21ps6jsaQq1qLI3lfv6CPqkaIAMqLin0Aj/wdl7Plx0AFMk8LekM61FqSxVvbqrjAMt
+	 IN/Q/aMbotonZ1Nt8UVuOQLzm/Ry5IShTq39He0Q/SE94BKz8zhTr4T44KnlFDr4S0ZyB
+	 mW72TQxz/yPJIh/5Z6+L9MCqBMKruv1CQ4ZDeTyfTXg7qB20tglt7S6XsMvOtImfMPvKY
+	 EYXufkkFh2hYERmFGkrF5jpQrHhWlRMhKrt/iKvP+ebDq/hUSorWbtunY/s0L4U/gDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797982084;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=CTp2OAdX34miBgmDQifw1UZu/cVOAlkGPymFHhTUuc8=;
-	b=W9/+xIWuY3ou5SUXtzuuJ86no3ntBps9l61jA60PEzlAaO7oAmzXQRomBJLA3P75AhGu
-	 D7HV/7pKzTMXVHvRAgu2iFzpM7hffEPvn8KWdUfDjPOGWGL1PP2pKnIDKboygMIihChH0
-	 EE34BccuQNiByXdDd9TvANaNf2MQ8idN7e45ljPDPfa23u8xZRVXw04QupNqRmri+rPnK
-	 yKyQSCOpeDO3WLvfpTvYlciigHEgM4jDTF6U1zDd8UZay3LEQsY8lbFdCU75uVJnyXYDQ
-	 llnKFmGojUPbF8/uO0UzHFw5d27bdSjSsKVH8cP1cuiy2krWwpWzQaeOm2LoGLCcraQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797984867;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rXjl1K8UnmGtfQ1lXiy9axjZFshdz2ajaG8AWp+4SS8=;
+	b=VVQVnBoXmBA2BWXBcGEaWDekgzskpHP4prl2GlWU61Ag5NFpn3PslHA9Ch+7aWysBohK
+	 7k9AZdRJD51G0uGijjiIJgSyc2WuUt9gots2OBfUgULVatRt6/y4PDOEzJZ/2B16gxgrI
+	 XSswr8UYdXpgEpXwon6lqMcpg6Qadzm6gmNxihAbhsqqEszOboM+6qdDBeS19s+KUF+wl
+	 FWGljgbVdux2xTyHsSuunc/aDwDVJ08ApsZCkYZY14JnHg4IPoPDydVOQWolPkBwCdxOq
+	 89lKLU6z6lGi/AnPO7a2wFIjbfV5njNeZ25uOCBXArTYu7A7QN/SqpFVYsVQ+QkjAWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NL8T+VLi;
-	arc=none smtp.remote-ip=209.85.208.170
-Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZATmO1UK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51216606A31A
-	for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 23:28:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51216606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE803606A31A;
+	Wed, 23 Dec 2026 00:14:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NL8T+VLi
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3b033c5a4bbso1087491fa.0
-        for <linux-media@vger.kernel.org>; Tue, 22 Dec 2026 15:28:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797982082; x=1798586882; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CTp2OAdX34miBgmDQifw1UZu/cVOAlkGPymFHhTUuc8=;
-        b=NL8T+VLityoZ9YuInUFgs2ZFa3CMbXJ9SWTtbts2kZ7qDXd+SGq7X2f8UywNqsSl7a
-         Oc+UhxBe/4ZQQEtw9kpkzaKaLolUV+qOmkLMSBgZVEU3yu03u8s19sx5cMwUOkDWE1kj
-         ljg7WY45JMiUlDgCvJ0/0E3W+GibWlGlvHU6SMXqfDBfV1HIFKjM1puU7p5OA0lXe19h
-         jZvNMtZ8Qut+WxvEqc0bEDFqqIwGdvRk4oerWlYVALMAgOwvutI7ql1T8gLcgfZo9RCG
-         3cD3s83BgCKL4vBEplt/lTKDC04C2HfABYh8ra1ma6I7HfIuKMIqLBlR3Yrel+GysuUr
-         SD7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797982082; x=1798586882;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CTp2OAdX34miBgmDQifw1UZu/cVOAlkGPymFHhTUuc8=;
-        b=SYyN36uSbs8tvgoAgLVfD4S50wpEbtPDTLTw3u/xG/+8Y6AZ+usPMslc7u1haCMn5i
-         K5Ze4FaKAN0pPJurcg1Ekenjx0jAzmNfiWUIiiADn8H6joBZU/+EogKVMjbI1YZdFydk
-         Xq6Sr1oh7kFgwB0uwz1PmWgw9hSBt8T35GlpvLChwg7ZNbmvwT9YgGkuJaoziDgRuG/S
-         sYSke7LzdjhpvAlZ0pnAwqLuHH3KjpNx/qYGQqz7ATnjVxiEwGvPnfP5Mj8xD+zHyWXt
-         WEjqNlsvypMhhAVxCZQOajqeT36p4Y3QFYjBY7NOh7BMcUwmGpf0yFz6y3ewgAHs6lj9
-         AM6w==
-X-Forwarded-Encrypted: i=1; AL+hErFuqdG8r765kpSVUouzCKS2w3J5cKJZLQQ9WcA5NDY7vj4uZH+SDEnNuUsOoJlhVDST/FTSyKWtbW2uUg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHAzvXi1EQ3QgjSZmO90Qjeh0xkpFlqFE6MY0RvH42b+JXKEuLF
-	PmkpGMn4BYKJVXLNy+RYoO+QOAyWuaeenvveY1Y+FBdXMXoXGmbxXvnU3+lDPJ28K0w=
-X-Gm-Gg: AZFdTZcL10aoX5A08vUFdcTISPNPXfrs76eObbKbXrArH7KBw9trXXiSVploqo91176
-	GUUbcF3xjZasnzdPMOlVUKZ8zAv8qiHC+F19eW1J9Mmaibylm2Jiq84qPLiJFqCR5u4R9cppbe1
-	LYptwXDyU+tnB0YWWb0DiKTWTDCE6EyxD/vjUa+34a4akIU9Gyj/Z92TX6NwoxFwd3TVIiCciuP
-	nJJapF1IYPjzrxXk7IbfBvM13HvzvAxRo+NwlEDGLJQGRi6+rLTcm+e99EroBnLjflFkcdJD+4z
-	az/KK5KQWVlNE4Xg9sLtp3L5X9LXGanVVwAlRCoWEeJIUvBQ6CchQoAGeKgsTS8BBBjg7kB0Z18
-	DXqiwhFJTQ5ZA2Xh8nMLCbW3XjzEBbbPDNWLR3KBUPAH5t+3ofLbcezLtHB3K9/3PjfJGdhVRJj
-	IydbqMzPfcnAAYl5J72knvLqHer4pC2szCfdCFHFeS9OsUsJf66dGE4qp1ItuEoRLvyg4E0NvwO
-	I8bXZgxerUVgh8OurUn+wYtb8QNOdKyMtBV0/1mSH+xqNGeogYJvYlGhJQ01OgOuI4lsOiURj1m
-	99YFle4mSNXFJa+0yKNJmmNEH84kOpCOqvEdNzjACJc2BvK5fvdxLKz0lMTfj/9ZmZNxQSv8rff
-	CCFoWJ6yDzuJwPYk=
-X-Received: by 2002:ac2:4ac1:0:b0:5c5:85b8:2e19 with SMTP id 2adb3069b0e04-5c5a3aec918mr826785e87.2.1797982082353;
-        Tue, 22 Dec 2026 15:28:02 -0800 (PST)
-Received: from thyme (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c2e063ad04sm4917691fa.36.2026.12.22.15.28.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 15:28:01 -0800 (PST)
-From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: [PATCH 2/2] media: qcom: camss: Use dev_err_probe() on sub-device initialization
-Date: Wed, 23 Dec 2026 01:27:51 +0200
-Message-ID: <20261222232751.2767897-1-vladimir.zapolskiy@linaro.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZATmO1UK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25A521F000D9;
+	Wed, 23 Dec 2026 00:14:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797984867;
+	bh=rXjl1K8UnmGtfQ1lXiy9axjZFshdz2ajaG8AWp+4SS8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZATmO1UKlaJUa6kAnsS+M+RFE9QD1Erf+Xev0HiwPr3GW8KnNt9e4+J7Pm4M6fk5U
+	 +IqH5uDzzufjg7F4UyVSVqkJ2pYibENt6g5UxBSib2sYXum3waNL4W1A0puF+vPyLK
+	 G8E2Q3s1t7+yMAU2MbGKAQiqcvT54szu5WAOOudbgnKxo2om4d7IWdKTNSYBhDYi/Z
+	 3oCF9bOcqcvXhZYYZqE4Ipw+wsTkmil+fMYGQYj2BPa5V3OS8jLcUH47FRSrRarkSC
+	 dWtI10L9yxiCvXnnIhPbPHAjMuTdmpHKHnJD5oLJnrO53fBZhRMwThZD9pTONY8KwM
+	 5W0cEvVO6jR/A==
+Date: Wed, 23 Dec 2026 00:14:19 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Olivier MOYSAN <olivier.moysan@foss.st.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	linaro-mm-sig@lists.linaro.org, linux-sound@vger.kernel.org
+Subject: Re: [PATCH v2 01/11] dt-bindings: iio: adc: add stm32mp2 mdf filter
+Message-ID: <20261223-stalling-dropkick-5cf105b19767@spud>
+References: <20261118-upstream_mdf_v2-v2-0-7939d3c3720a@foss.st.com>
+ <20261118-upstream_mdf_v2-v2-1-7939d3c3720a@foss.st.com>
+ <20261123-barbecue-trickily-4ae8d9f01b3d@spud>
+ <a11d734e-3c08-405b-86ac-96cc10bd6a34@foss.st.com>
+ <20261203-acuteness-front-db9dccc3746e@spud>
+ <6c9a9a78-efb2-462d-83ac-459335fab323@foss.st.com>
+ <20261217-slip-perplexed-232c0536bfcd@spud>
+ <c209f2d7-ea8c-41de-8fb7-583637a8e782@foss.st.com>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -97,100 +83,29 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="WWJNe//OjSwAjgw5"
+Content-Disposition: inline
+In-Reply-To: <c209f2d7-ea8c-41de-8fb7-583637a8e782@foss.st.com>
 
-Initialization of CAMSS sub-devices may be deferred, for instance, CSIPHY
-sub-device initialization returns -EPROBE_DEFER if CAMSS is probed before
-the CSI-2 PHY driver, logging a misleading error message:
+--WWJNe//OjSwAjgw5
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-  csiphy 0 init fail
+On Tue, Dec 22, 2026 at 10:38:14AM +0100, Olivier MOYSAN wrote:
+> Hi Connor,
 
-Use dev_err_probe() in camss_init_subdevices() to avoid logging an error
-on probe deferral, and unify the error messages across all sub-devices.
+Just FYI, I am highly unlikely to respond to you this side of Christmas.
 
-Signed-off-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
----
- drivers/media/platform/qcom/camss/camss.c | 44 +++++++++--------------
- 1 file changed, 17 insertions(+), 27 deletions(-)
+--WWJNe//OjSwAjgw5
+Content-Type: application/pgp-signature; name=signature.asc
 
-diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
-index 189f4bada15a..e3fb4d1a645c 100644
---- a/drivers/media/platform/qcom/camss/camss.c
-+++ b/drivers/media/platform/qcom/camss/camss.c
-@@ -5416,23 +5416,20 @@ static int camss_init_subdevices(struct camss *camss)
- 							    res->csiphy_res[i].csiphy.id);
- 		}
- 
--		if (ret < 0) {
--			dev_err(camss->dev, "csiphy %d init fail\n",
--				res->csiphy_res ? res->csiphy_res[i].csiphy.id : i);
--			return ret;
--		}
-+		if (ret < 0)
-+			return dev_err_probe(camss->dev, ret,
-+					     "Failed to init csiphy%d sub-device\n",
-+					     res->csiphy_res ? res->csiphy_res[i].csiphy.id : i);
- 	}
- 
- 	if (camss->tpg) {
- 		for (i = 0; i < camss->res->tpg_num; i++) {
- 			ret = msm_tpg_subdev_init(camss, &camss->tpg[i],
- 						  &res->tpg_res[i], i);
--			if (ret < 0) {
--				dev_err(camss->dev,
--					"Failed to init tpg%d sub-device: %d\n",
--					i, ret);
--				return ret;
--			}
-+			if (ret < 0)
-+				return dev_err_probe(camss->dev, ret,
-+						     "Failed to init tpg%d sub-device\n",
-+						     i);
- 		}
- 	}
- 
-@@ -5440,11 +5437,9 @@ static int camss_init_subdevices(struct camss *camss)
- 	for (i = 0; i < camss->res->vfe_num; i++) {
- 		ret = msm_vfe_subdev_init(camss, &camss->vfe[i],
- 					  &res->vfe_res[i], i);
--		if (ret < 0) {
--			dev_err(camss->dev,
--				"Fail to init vfe%d sub-device: %d\n", i, ret);
--			return ret;
--		}
-+		if (ret < 0)
-+			return dev_err_probe(camss->dev, ret,
-+					     "Failed to init vfe%d sub-device\n", i);
- 	}
- 
- 	/* Get optional CSID wrapper regs shared between CSID devices */
-@@ -5472,20 +5467,15 @@ static int camss_init_subdevices(struct camss *camss)
- 		ret = msm_csid_subdev_init(camss, &camss->csid[i],
- 					   &res->csid_res[i],
- 					   res->csid_res[i].csid.id);
--		if (ret < 0) {
--			dev_err(camss->dev,
--				"Failed to init csid%d sub-device: %d\n",
--				i, ret);
--			return ret;
--		}
-+		if (ret < 0)
-+			return dev_err_probe(camss->dev, ret,
-+					     "Failed to init csid%d sub-device\n", i);
- 	}
- 
- 	ret = msm_ispif_subdev_init(camss, res->ispif_res);
--	if (ret < 0) {
--		dev_err(camss->dev, "Failed to init ispif sub-device: %d\n",
--		ret);
--		return ret;
--	}
-+	if (ret < 0)
-+		return dev_err_probe(camss->dev, ret,
-+				     "Failed to init ispif sub-device\n");
- 
- 	return 0;
- }
--- 
-2.51.0
+-----BEGIN PGP SIGNATURE-----
 
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaysSWwAKCRB4tDGHoIJi
+0gJ6AQCEuOxKuEfnWSV9Q0pP9unp8yTCa9BxIsm6KWh6ydjfcAD/TVa7Ig7CkZZC
+7afbcIaF+dtVhFFF5DCuyFxyduY5fAo=
+=PUOF
+-----END PGP SIGNATURE-----
+
+--WWJNe//OjSwAjgw5--
