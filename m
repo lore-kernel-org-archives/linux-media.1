@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798047127;
-	b=QwA3/dk3uSPJ6N/w7XzuIjwB/ONmDUPhw/U29w9eLWrgMgF7MvPYugoBQe6XniV/478S
-	 gjxBP6ygDL8uU9qqUJujl73OLyqoOcFBykaQztmzvb/MVZe1sHw1zmlB3MlVx8c+ZA8+A
-	 fBHMIgCsBaCuIP7/hsuynKLij85DcUgYu5Qcn9axjiVsJtTZ4DJn3kohsHpTHVBOyt74Z
-	 i4a1rjYIaIGe3uNRCVDiAYdyTnKElIC8xL+6ERi6D4pbGnY3GIGCiDVioHJv9wa4UUf7I
-	 sMLJZHYBmeB4p0pg2oDp6vAo9qB77J4ofLRu8UqVPABracDXAsuO7kJsk/FrwShL2wA==
+	t=1798047133;
+	b=1G7pqKKu+pVo5mMik+ZQEtDBBXJxstaMR/VYPfbTPSg5hXS5lmYbkETlAmJAg+rDRRRA
+	 61iYsHqWKXmK9jn2667W4aBKapXe4ePz0gCpx7+IsxVQCseYzGdlauNx1rmjRCmGSbauu
+	 VhSCo8nEJ9TBnJwJD2VnWBZzpop9TVQyCkKZxx0XPzKVwAisDWICAZkGeeT/glD6GMOjW
+	 I9Ba9QXKxoKYcWUUgxObf1bKl2swjcDF4xLxsvHXo85PtG1TblZ0BZafM0Lo0Hz/e/gpH
+	 Zuqo0vJMGUKye1ugJbCIR90C42KSW93b1UA1HBoecIHfo7CxBH+O+nGOxZW4dsIhp8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798047127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798047133;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
 	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=V6+E8IXuq+19oZuN523yc2zzPz7Vf06iRAQJiMyYMOo=;
-	b=dWJrMGbTyWEHcdxHEs0IiVKtHvmZZATnZ70Mu0xMhmdgltnXEzj5GzPqHLI9bnkQaD6a
-	 D2cV8yZIZa/Kl2TY7u/n1YdxM3uN2HIf/6HnL+NjwLb8H3b9aEcBgSow3c/403Sejn7S+
-	 mUfGWu9tQ7c6JYIODbUU4B9+76egDI7p7LpIexKrIGptraUYdIfMJp/y6VDI1fFwgwKTY
-	 eJdBjZWiG0epk6H4kYdQ4hdkUuKWFjv+LPAFgdH/zUKNdx91NUD65/dZ4kCFDYdlQPs+4
-	 87TIxykLgH4DAK5RVICy+y4IPspvB2A7LpgegWRPMp/zmBhZgkeVJNpoZAAY/RjcJTQ==
+	bh=UmxpO4SMG+M4iLPlWsLauwns7HAb8CGXOhJKC1LLVgg=;
+	b=CCfQFWCGxz519BMu/6Q5RtOWmIT3aeDfMflRGqpS/BLMW7pfGKJ7Gga70AoZxFPwDqWB
+	 tlISv18W4dIoFH1/VDbMr/2QW8eIdhAV4SHwIkIQkJpyWF02SqzGiObuU1BXPC7U8Kg2U
+	 KiasovZ49WuMhXs4XV9aEpAh/I39hkCzvHsfu3wZuTUc+HGx5Nvuj52WsuXcK0DZ90fkt
+	 xukCy9Gm1Fv9SWd74Y5v3ajLfbCyaBm+MY3ALofUC1KK9aNabzok1N2kmdEhapC+zkEWA
+	 RJn3LnmFkPi8npR4Y/aZEpxa2e5LpIPNhM9RC3Zl+zKUSCtdWuVSkA4DsYEkAVEdv5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O0MXayC5;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pVpDCaHA;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24FA4606A680
-	for <linux-media@vger.kernel.org>; Wed, 23 Dec 2026 17:32:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24FA4606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 549DA606A692
+	for <linux-media@vger.kernel.org>; Wed, 23 Dec 2026 17:32:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 549DA606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O0MXayC5
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a456f1491so2465223eec.1
-        for <linux-media@vger.kernel.org>; Wed, 23 Dec 2026 09:32:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pVpDCaHA
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so2914827c88.1
+        for <linux-media@vger.kernel.org>; Wed, 23 Dec 2026 09:32:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798047126; x=1798651926; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798047131; x=1798651931; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=V6+E8IXuq+19oZuN523yc2zzPz7Vf06iRAQJiMyYMOo=;
-        b=O0MXayC5hSS+Bxh8sg0z+wL96CRPOhk+CGtu4pz3nRsq3o1UX4mr4RyF6VAlZcZWIz
-         wRPTjyfphAlet0qEHHkPVP1rokkg2WzrPNEAuKJtQMcC6wGpi2FD6777YXnP0JVuQKyY
-         VhpVrn5Jc2S+TCPX2vh+mKC8DQIf+lgj7sFGrD5fzGatfTw8gj1pKNbe0oJFBTWXobAy
-         +50yDcPixWhNmHnQOOUT70JtAOfa0b7bDqrisXqBAA/StR4RAjUbgOo5s4ULJfF4B++z
-         5RMWqj5Wm1BsD+dvd88rYV98ZZEJvfLJOH6V2xqbHhj1mowICtbStOlfOOWTibDQP2/V
-         8OBg==
+        bh=UmxpO4SMG+M4iLPlWsLauwns7HAb8CGXOhJKC1LLVgg=;
+        b=pVpDCaHABeyLXKc/tnoqHZUekLPtcWa5D8XfQCbhVcGv7SeSHfc38JOzE9Mr3+pOxC
+         y5GSsjJu15amPI186CEblLHA0oo73pAwakDKj0+mNTeAmM4QoPJEjXuvRhYxFeif9D42
+         To7E292aV93PRVOwoGM5LBGhlzFE0G79rEGlLw0ZvifyE4zEIxjtLH1P3ga8UHF1bKZH
+         IKkBqwzYYRxwBKs07pVIolVD8Wz2Kn8AiPOlivD8YWwTex0917JI1t6CmEKWYFeDRjtE
+         kQk0idx+t47QijQhzNADnoPl0aBFpIJU6CQYM4ZPLP/iQEgNsOqmX9IJuV258gSwH3rZ
+         KIkg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798047126; x=1798651926;
+        d=1e100.net; s=20260707; t=1798047131; x=1798651931;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=V6+E8IXuq+19oZuN523yc2zzPz7Vf06iRAQJiMyYMOo=;
-        b=RQy5lviMQBH1lqRCY8gqLyQJcqqcWKOgPQ5YDpmDTdBUo4VOSdK0EFJGXE3bkSdS4Q
-         z1U5Pe6r/dFI7Xck8PwS2pIuZOwn4dGt6u4fE7ACpjxcPuTUfp8X2qF4ryc7FTk3VM8l
-         oxlcPO5/T0KooVBrutdaGZK5wPRzdr7iXDzoK+fi1SZIBWZ3xGFp5x5PhFYUviPAJ0bB
-         O6wzMtC7YO46uQMSST15XbqKWVZZg/FTWd/yleyXKDesUducEFSKSLJ8sTDEuf3oDBxO
-         Oj0ULNzszHiLHTNPSroUDtsL0Q1AyN0urPyVYMLdUV01+Ux2wNs+esmEV6YAvs4Gs5YD
-         cfCQ==
-X-Gm-Message-State: AB4q+uECuWxBQNp68VBX3nScMwWk3+SC82e57BB429YbfAnnHWDmI/Gy
-	R688rETroAJ3HFNtEXWPhrUAM+D+U8QWhTxqJJ/YW8E2EqaxEYYoB31e
-X-Gm-Gg: AZFdTZe+84C4Hd6Db+oTjuUkuS2fKVKTylxKJbrYMmPvH6BqP/OkzwbJqDtPXRdN9DU
-	dgRWQyLazYH+Y3iWs/KwNts0l3vJpjfwDfdgorcmxznV+vPVEHYpyA0Z1oEOAGs4nca2K/c1l6K
-	ROYyIjHNvj4D/zrwI1k0zs0LZspgj7DIYkRrat54z7vrye9shQ20El6orrRujimTbVIy+PmBt0x
-	2awRG9Av5QyROvHxkW59gp4cLJeLItHy6XRyJGUFITQhL51Fn4zHjHplFPWXMqFBwSGz+t0pkJm
-	csaZk1dNMyy1heGyuqkzVFMpLLwz9GPh50ftjprmYbi+H9hTF4aV1R5eKwS3O8lJGHE9iGn8LCg
-	PEIsW+DmBZUHdhh+hPdFzhVIDW27DjCbzUkO+ITpgwg+mWwGaIXNdvxL8i/UvN4ZfGRpdfipAWs
-	2GbAHs7YLM6F4OAD6C0nqS/jUZDDuOK/6vGkIBVCOG16nFJR/9lWyRcDTZQXOgJ6vTonk+3oGAI
-	aEzdngNkTC40FmfJCN3/LrRH3yOayUhaFfwnhSwYioi0iy//f/98eWHhM7DSQgcEqGaFXRW0ald
-	T1YWdkZg8DgdcgMDOBkvi9z3POBix92qZz9ub/NXknp5Jy80an6dJ/EdvMGWQiLBaPMaErMu0a3
-	tQRpNac52l7FoiGpyTuZ8AP5DQHXuQ5dnR/hy1HyfA7WHeCuQdQxqDs/cgqAQ4g==
-X-Received: by 2002:a05:7023:e47:20b0:1bb:4ee3:95cb with SMTP id a92af1059eb24-1c9b731ba07mr5916551c88.12.1798047126103;
-        Wed, 23 Dec 2026 09:32:06 -0800 (PST)
+        bh=UmxpO4SMG+M4iLPlWsLauwns7HAb8CGXOhJKC1LLVgg=;
+        b=RiVmG/yksu0m2DrioupczSMjH1g6UK8FkcAkOCZt/oHo9cvKdIMBZsIq3Unw5YXFOM
+         rpuOE27hF6G6IkY2WQ/iiu9g5MqRq+YrzeLZr3HMBON0oW0qTlPgsuT6dh8JoPT1R2dz
+         s2ptwDjhXTfpcwtZnFGsbm6v3Vbjtf11xfaip6nvKFWhTEFbwT69KamtJ4b9y+qLX/pQ
+         baKbnQFyizxfadaybBjlfhvX775o9ULGLijKqT2onl7i9Q9NrCTWLTTDrnP9XQ3ck0Rx
+         eKUKWiR4X9+SW9kI0vht+tC4xnLu2Sj3RYk1wwcO0Y+L9MveGryU/0kIwdmPrY5J43NZ
+         ZTQg==
+X-Gm-Message-State: AB4q+uEGdXKzKw4MW2tx7uf+PrnGlOhdyirjQdgv2nL0MwYd2DRIUm8H
+	Cot1yiYeLRpkkpOb56kwRbVWbsg4bkiDRWp2KzlZcmZIC6iW7vF/0het
+X-Gm-Gg: AZFdTZc4NNWp/JmxIrDWGdvmJxfZsFFhSMR9RFFcoL733NUiPbimaCeWHPZ/ik7zqXb
+	4tvPLnlZ/GKsISHfdRPo1+YiR6J45QKH4DfD7942gE6x7qdVbeCnBbPpbM4UhnkhoaIeQ7xCXx4
+	ikV1Ky6u7pm87PuY2cm7MvIGtPYXnhcT/i/OtcpLtoltygTaxMhPgYgyjyplAYiYwG9VQbwZCCT
+	a+ec1BMPlQrU71bcpnl/LE1hzOb00RP66bCOovF0WpJA43L7YWrtlOFNXWHZyoJjZTtwGF5mfKo
+	xRzDPJUwrHWDF2dJrsEPG4ZlOseBuOxJJOrDcnF8Qu5j/4xhGwPRUmbSmovuu4LS01UzdvnemAN
+	my2JymsPdFVXc3ZfgbvI0n2UkwZ4U1uPijYTWDmasZ4TJrVAz6m/SYW+uXV91v1RQahj8FO8RhZ
+	v+90pdKaxkWoAQSeD/OEpDBe53DsF5GbZ3BJhf4I7iSpFxi6qe4Wi8p18tLGTA5MfQ6fCRD/af0
+	2mxdwFMkUZyLQ4iXrKo5Oc0/wczDfoXnyVDC41wpeQacwAE4jCxHk9MrqRePUzZasuU83fIZd/X
+	UFf1TKgGGHvdQOejy4Cr4Jz0aTbKzhV93Y/zwakwwVc9eJ/6qVTRch7N38Eu1vGl+ZDKGvLdC4M
+	4waOtrVQAfsOAg92On//5HCJj42kZPdwT/ZFAMB64vezFrho5L9pZtGACFJQJog==
+X-Received: by 2002:a05:7022:b197:10b0:1b2:42db:8a1d with SMTP id a92af1059eb24-1c9b893dbc4mr4698084c88.29.1798047131194;
+        Wed, 23 Dec 2026 09:32:11 -0800 (PST)
 Received: from theseus.tailc17344.ts.net ([2803:9800:98cd:8e7c:c46:a473:cdc:7e2b])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm47621922c88.8.2026.12.23.09.32.03
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm47621922c88.8.2026.12.23.09.32.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 09:32:05 -0800 (PST)
+        Wed, 23 Dec 2026 09:32:10 -0800 (PST)
 From: Franco Biasin <franconbiasin@gmail.com>
 X-Google-Original-From: Franco Biasin <franconbiasin+kernel@gmail.com>
 To: Sakari Ailus <sakari.ailus@linux.intel.com>,
@@ -89,9 +89,9 @@ Cc: linux-media@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Franco Biasin <franconbiasin+kernel@gmail.com>
-Subject: [PATCH 1/2] dt-bindings: media: i2c: Add OmniVision OV12A10
-Date: Wed, 23 Dec 2026 14:31:38 -0300
-Message-ID: <20261223173139.3673586-2-franconbiasin+kernel@gmail.com>
+Subject: [PATCH 2/2] media: i2c: Add OmniVision OV12A10 image sensor driver
+Date: Wed, 23 Dec 2026 14:31:39 -0300
+Message-ID: <20261223173139.3673586-3-franconbiasin+kernel@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261223173139.3673586-1-franconbiasin+kernel@gmail.com>
 References: <20261223173139.3673586-1-franconbiasin+kernel@gmail.com>
@@ -106,155 +106,704 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a devicetree binding for the OmniVision OV12A10, a 12 megapixel
-1/2.8" colour CMOS image sensor with a 4096x3072 active array. It is
-controlled over SCCB and outputs 10-bit RAW Bayer data over a 4-lane
-MIPI CSI-2 D-PHY interface. It is used as the rear camera of the Xiaomi
-Mi A2 Lite (daisy).
+Add a V4L2 subdevice driver for the OmniVision OV12A10, a 12 megapixel
+image sensor with a 4-lane MIPI CSI-2 interface.
 
-The sensor needs an external clock, a reset (XSHUTDOWN) GPIO and three
-supplies: analogue (AVDD), digital I/O (DOVDD) and digital core (DVDD).
+The driver supports two modes, both at 30 fps with 10-bit Bayer
+(SBGGR10) output over 4 lanes at a 560 MHz link frequency, from a
+24 MHz input clock:
+
+  - 4096x3072, full resolution
+  - 2048x1536, 2x2 binned
+
+It exposes exposure, analogue gain and vertical blanking controls, and
+read-only horizontal blanking, pixel rate and link frequency, plus the
+orientation and rotation from firmware. It uses the CCI register
+helpers, the subdev active state and runtime PM.
+
+The register settings come from the vendor camera stack of the Xiaomi
+Mi A2 Lite. The frame timing (108 MHz pixel clock, 1064 clocks per
+line, 3346 lines per frame) matches OmniVision's reference driver in
+Xiaomi's Redmi 6 kernel sources.
+
+Tested on a Xiaomi Mi A2 Lite (MSM8953) with qcom-camss and the
+libcamera simple pipeline handler, on a v7.1-based kernel: the sensor
+probes, both modes stream at 30 fps, and 20 consecutive capture
+sessions power the sensor up and down cleanly. On media/next the
+driver is build-tested only.
 
 Signed-off-by: Franco Biasin <franconbiasin+kernel@gmail.com>
 ---
- .../bindings/media/i2c/ovti,ov12a10.yaml      | 109 ++++++++++++++++++
- MAINTAINERS                                   |   7 ++
- 2 files changed, 116 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/media/i2c/ovti,ov12a10.yaml
+ MAINTAINERS                 |   1 +
+ drivers/media/i2c/Kconfig   |  10 +
+ drivers/media/i2c/Makefile  |   1 +
+ drivers/media/i2c/ov12a10.c | 612 ++++++++++++++++++++++++++++++++++++
+ 4 files changed, 624 insertions(+)
+ create mode 100644 drivers/media/i2c/ov12a10.c
 
-diff --git a/Documentation/devicetree/bindings/media/i2c/ovti,ov12a10.yaml b/Documentation/devicetree/bindings/media/i2c/ovti,ov12a10.yaml
-new file mode 100644
-index 000000000000..834a7c7ef75b
---- /dev/null
-+++ b/Documentation/devicetree/bindings/media/i2c/ovti,ov12a10.yaml
-@@ -0,0 +1,109 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/media/i2c/ovti,ov12a10.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: OmniVision OV12A10 Image Sensor
-+
-+description:
-+  OmniVision OV12A10 is a 12 megapixel colour CMOS image sensor with a
-+  4096x3072 active array. It is controlled over the serial camera control
-+  bus (SCCB) and outputs 10-bit RAW Bayer data over a four-lane MIPI CSI-2
-+  D-PHY interface.
-+
-+maintainers:
-+  - Franco Biasin <franconbiasin+kernel@gmail.com>
-+
-+allOf:
-+  - $ref: /schemas/media/video-interface-devices.yaml#
-+
-+properties:
-+  compatible:
-+    const: ovti,ov12a10
-+
-+  reg:
-+    maxItems: 1
-+
-+  clocks:
-+    description: XVCLK input clock.
-+    maxItems: 1
-+
-+  reset-gpios:
-+    description: Active low GPIO connected to the XSHUTDOWN pad of the sensor.
-+    maxItems: 1
-+
-+  avdd-supply:
-+    description: Analogue voltage supply, 2.8 volts.
-+
-+  dovdd-supply:
-+    description: Digital I/O voltage supply, 1.8 volts.
-+
-+  dvdd-supply:
-+    description: Digital core voltage supply, 1.2 volts.
-+
-+  port:
-+    $ref: /schemas/graph.yaml#/$defs/port-base
-+    additionalProperties: false
-+
-+    properties:
-+      endpoint:
-+        $ref: /schemas/media/video-interfaces.yaml#
-+        unevaluatedProperties: false
-+
-+        properties:
-+          data-lanes:
-+            items:
-+              - const: 1
-+              - const: 2
-+              - const: 3
-+              - const: 4
-+
-+        required:
-+          - data-lanes
-+          - link-frequencies
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - reset-gpios
-+  - avdd-supply
-+  - dovdd-supply
-+  - dvdd-supply
-+  - port
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
-+
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        camera@10 {
-+            compatible = "ovti,ov12a10";
-+            reg = <0x10>;
-+            clocks = <&camera_clk 0>;
-+            assigned-clocks = <&camera_clk 0>;
-+            assigned-clock-rates = <24000000>;
-+            reset-gpios = <&gpio1 33 GPIO_ACTIVE_LOW>;
-+            avdd-supply = <&vreg_2p8>;
-+            dovdd-supply = <&vreg_1p8>;
-+            dvdd-supply = <&vreg_1p1>;
-+            orientation = <1>;
-+            rotation = <270>;
-+            lens-focus = <&vcm>;
-+
-+            port {
-+                endpoint {
-+                    data-lanes = <1 2 3 4>;
-+                    link-frequencies = /bits/ 64 <560000000>;
-+                    remote-endpoint = <&csiphy0_ep>;
-+                };
-+            };
-+        };
-+    };
-+...
 diff --git a/MAINTAINERS b/MAINTAINERS
-index ba4249428e52..1279dcbad463 100644
+index 1279dcbad463..db71bce943f6 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -20689,6 +20689,13 @@ S:	Maintained
- F:	drivers/media/i2c/ov08x40.c
- F:	Documentation/devicetree/bindings/media/i2c/ovti,ov08x40.yaml
+@@ -20695,6 +20695,7 @@ L:	linux-media@vger.kernel.org
+ S:	Maintained
+ T:	git git://linuxtv.org/media.git
+ F:	Documentation/devicetree/bindings/media/i2c/ovti,ov12a10.yaml
++F:	drivers/media/i2c/ov12a10.c
  
-+OMNIVISION OV12A10 SENSOR DRIVER
-+M:	Franco Biasin <franconbiasin+kernel@gmail.com>
-+L:	linux-media@vger.kernel.org
-+S:	Maintained
-+T:	git git://linuxtv.org/media.git
-+F:	Documentation/devicetree/bindings/media/i2c/ovti,ov12a10.yaml
-+
  OMNIVISION OV13858 SENSOR DRIVER
  M:	Sakari Ailus <sakari.ailus@linux.intel.com>
- L:	linux-media@vger.kernel.org
+diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
+index 25fca08fcaab..6ddb6378ac91 100644
+--- a/drivers/media/i2c/Kconfig
++++ b/drivers/media/i2c/Kconfig
+@@ -538,6 +538,16 @@ config VIDEO_OV08X40
+ 	  To compile this driver as a module, choose M here: the
+ 	  module will be called ov08x40.
+ 
++config VIDEO_OV12A10
++	tristate "OmniVision OV12A10 sensor support"
++	select V4L2_CCI_I2C
++	help
++	  This is a Video4Linux2 sensor driver for the OmniVision
++	  OV12A10 camera.
++
++	  To compile this driver as a module, choose M here: the
++	  module will be called ov12a10.
++
+ config VIDEO_OV13858
+ 	tristate "OmniVision OV13858 sensor support"
+ 	help
+diff --git a/drivers/media/i2c/Makefile b/drivers/media/i2c/Makefile
+index 338b67feb189..de4fbfe566da 100644
+--- a/drivers/media/i2c/Makefile
++++ b/drivers/media/i2c/Makefile
+@@ -100,6 +100,7 @@ obj-$(CONFIG_VIDEO_OV02E10) += ov02e10.o
+ obj-$(CONFIG_VIDEO_OV05C10) += ov05c10.o
+ obj-$(CONFIG_VIDEO_OV08D10) += ov08d10.o
+ obj-$(CONFIG_VIDEO_OV08X40) += ov08x40.o
++obj-$(CONFIG_VIDEO_OV12A10) += ov12a10.o
+ obj-$(CONFIG_VIDEO_OV13858) += ov13858.o
+ obj-$(CONFIG_VIDEO_OV13B10) += ov13b10.o
+ obj-$(CONFIG_VIDEO_OV2640) += ov2640.o
+diff --git a/drivers/media/i2c/ov12a10.c b/drivers/media/i2c/ov12a10.c
+new file mode 100644
+index 000000000000..b9ec073b95f2
+--- /dev/null
++++ b/drivers/media/i2c/ov12a10.c
+@@ -0,0 +1,612 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * OmniVision OV12A10 camera sensor driver
++ *
++ * Copyright (C) 2026 Franco Biasin <franconbiasin+kernel@gmail.com>
++ *
++ * Structure follows the ov2735 driver. Register values were read from the
++ * vendor camera stack of the Xiaomi Mi A2 Lite.
++ */
++#include <linux/clk.h>
++#include <linux/delay.h>
++#include <linux/gpio/consumer.h>
++#include <linux/i2c.h>
++#include <linux/module.h>
++#include <linux/pm_runtime.h>
++#include <linux/regulator/consumer.h>
++
++#include <media/v4l2-cci.h>
++#include <media/v4l2-ctrls.h>
++#include <media/v4l2-device.h>
++#include <media/v4l2-fwnode.h>
++#include <media/v4l2-subdev.h>
++
++#define OV12A10_XCLK_FREQ		24000000
++#define OV12A10_LINK_FREQ		560000000ULL	/* 448 Mpx/s out * 10 bpp / 4 lanes / 2 */
++#define OV12A10_LANES			4
++#define OV12A10_PIXEL_RATE		432000000ULL	/* 108 MHz pclk, 4 pixels per clock */
++#define OV12A10_HTS			4256		/* 1064 clocks * 4 */
++#define OV12A10_MBUS_CODE		MEDIA_BUS_FMT_SBGGR10_1X10
++
++#define OV12A10_REG_MODE_SELECT		CCI_REG8(0x0100)
++#define OV12A10_REG_SOFT_RESET		CCI_REG8(0x0103)
++#define OV12A10_REG_CHIP_ID		CCI_REG16(0x300b)
++#define OV12A10_CHIP_ID			0x1241
++#define OV12A10_REG_EXPOSURE		CCI_REG24(0x3500)	/* 1/16 line */
++#define OV12A10_EXPOSURE_MIN		4
++#define OV12A10_EXPOSURE_MARGIN		8
++#define OV12A10_REG_GAIN		CCI_REG16(0x3508)	/* 128 = 1x */
++#define OV12A10_GAIN_MIN		0x80
++#define OV12A10_GAIN_MAX		0x7c0
++#define OV12A10_REG_VTS			CCI_REG16(0x380e)
++#define OV12A10_VTS_MAX			0x7ff7
++
++static const struct cci_reg_sequence ov12a10_common_regs[] = {
++	{ CCI_REG8(0x0302), 0x46 }, { CCI_REG8(0x0303), 0x00 }, { CCI_REG8(0x0304), 0x00 },
++	{ CCI_REG8(0x0305), 0x01 }, { CCI_REG8(0x030b), 0x06 }, { CCI_REG8(0x030c), 0x02 },
++	{ CCI_REG8(0x030d), 0x88 }, { CCI_REG8(0x030e), 0x02 }, { CCI_REG8(0x0312), 0x11 },
++	{ CCI_REG8(0x0313), 0x05 }, { CCI_REG8(0x3002), 0x21 }, { CCI_REG8(0x3012), 0x40 },
++	{ CCI_REG8(0x3013), 0x72 }, { CCI_REG8(0x3016), 0x72 }, { CCI_REG8(0x301b), 0xd0 },
++	{ CCI_REG8(0x301d), 0xf0 }, { CCI_REG8(0x301f), 0xd0 }, { CCI_REG8(0x3021), 0x23 },
++	{ CCI_REG8(0x3022), 0x01 }, { CCI_REG8(0x3106), 0x15 }, { CCI_REG8(0x3107), 0x23 },
++	{ CCI_REG8(0x3505), 0x83 }, { CCI_REG8(0x3600), 0x43 }, { CCI_REG8(0x3611), 0x8a },
++	{ CCI_REG8(0x3613), 0x97 }, { CCI_REG8(0x3620), 0x80 }, { CCI_REG8(0x3624), 0x2c },
++	{ CCI_REG8(0x3625), 0xa0 }, { CCI_REG8(0x3626), 0x00 }, { CCI_REG8(0x3631), 0x00 },
++	{ CCI_REG8(0x3632), 0x01 }, { CCI_REG8(0x3641), 0x80 }, { CCI_REG8(0x3644), 0x78 },
++	{ CCI_REG8(0x3645), 0xa7 }, { CCI_REG8(0x364e), 0x44 }, { CCI_REG8(0x364f), 0x44 },
++	{ CCI_REG8(0x3650), 0x11 }, { CCI_REG8(0x3654), 0x00 }, { CCI_REG8(0x3657), 0x31 },
++	{ CCI_REG8(0x3659), 0x0c }, { CCI_REG8(0x365f), 0x07 }, { CCI_REG8(0x3661), 0x17 },
++	{ CCI_REG8(0x3662), 0x17 }, { CCI_REG8(0x3663), 0x17 }, { CCI_REG8(0x3664), 0x17 },
++	{ CCI_REG8(0x3680), 0x00 }, { CCI_REG8(0x3765), 0x20 }, { CCI_REG8(0x3767), 0x00 },
++	{ CCI_REG8(0x37a1), 0x3e }, { CCI_REG8(0x37a8), 0x4d }, { CCI_REG8(0x37ab), 0x2c },
++	{ CCI_REG8(0x37d8), 0x03 }, { CCI_REG8(0x37e0), 0x00 }, { CCI_REG8(0x37e1), 0x0a },
++	{ CCI_REG8(0x37e2), 0x14 }, { CCI_REG8(0x37e5), 0x03 }, { CCI_REG8(0x380c), 0x04 },
++	{ CCI_REG8(0x380d), 0x28 }, { CCI_REG8(0x3815), 0x01 }, { CCI_REG8(0x3817), 0x01 },
++	{ CCI_REG8(0x3821), 0x00 }, { CCI_REG8(0x3822), 0x81 }, { CCI_REG8(0x3823), 0x18 },
++	{ CCI_REG8(0x3826), 0x00 }, { CCI_REG8(0x3827), 0x00 }, { CCI_REG8(0x3829), 0x03 },
++	{ CCI_REG8(0x3832), 0x08 }, { CCI_REG8(0x3833), 0x30 }, { CCI_REG8(0x3c80), 0x00 },
++	{ CCI_REG8(0x3c87), 0x01 }, { CCI_REG8(0x3c8c), 0x1a }, { CCI_REG8(0x3c8d), 0x68 },
++	{ CCI_REG8(0x3c97), 0x02 }, { CCI_REG8(0x3cc0), 0x40 }, { CCI_REG8(0x3cc1), 0x54 },
++	{ CCI_REG8(0x3cc2), 0x34 }, { CCI_REG8(0x3cc3), 0x04 }, { CCI_REG8(0x3cc4), 0x00 },
++	{ CCI_REG8(0x3cc5), 0x00 }, { CCI_REG8(0x3cc6), 0x00 }, { CCI_REG8(0x3cc7), 0x00 },
++	{ CCI_REG8(0x3cc8), 0x00 }, { CCI_REG8(0x3cc9), 0x00 }, { CCI_REG8(0x3d8c), 0x73 },
++	{ CCI_REG8(0x3d8d), 0xc0 }, { CCI_REG8(0x4001), 0x2b }, { CCI_REG8(0x4008), 0x02 },
++	{ CCI_REG8(0x4011), 0xff }, { CCI_REG8(0x4013), 0x08 }, { CCI_REG8(0x4014), 0x08 },
++	{ CCI_REG8(0x4015), 0x08 }, { CCI_REG8(0x4017), 0x08 }, { CCI_REG8(0x401a), 0x58 },
++	{ CCI_REG8(0x405e), 0x20 }, { CCI_REG8(0x4503), 0x00 }, { CCI_REG8(0x450a), 0x04 },
++	{ CCI_REG8(0x4601), 0x30 }, { CCI_REG8(0x4800), 0x00 }, { CCI_REG8(0x481f), 0x30 },
++	{ CCI_REG8(0x4837), 0x0e }, { CCI_REG8(0x483c), 0x0f }, { CCI_REG8(0x484b), 0x01 },
++	{ CCI_REG8(0x4d00), 0x05 }, { CCI_REG8(0x4d01), 0x19 }, { CCI_REG8(0x4d02), 0xfd },
++	{ CCI_REG8(0x4d03), 0xd1 }, { CCI_REG8(0x4d04), 0xff }, { CCI_REG8(0x4d05), 0xff },
++	{ CCI_REG8(0x5000), 0x09 }, { CCI_REG8(0x5001), 0x42 }, { CCI_REG8(0x5005), 0x00 },
++	{ CCI_REG8(0x5081), 0x04 }, { CCI_REG8(0x5180), 0x00 }, { CCI_REG8(0x5181), 0x10 },
++	{ CCI_REG8(0x5182), 0x02 }, { CCI_REG8(0x5183), 0x0f }, { CCI_REG8(0x5185), 0x6c },
++	{ CCI_REG8(0x5200), 0x03 }, { CCI_REG8(0x520b), 0x07 }, { CCI_REG8(0x520c), 0x0f },
++};
++
++static const struct cci_reg_sequence ov12a10_4096x3072_regs[] = {
++	{ CCI_REG8(0x3642), 0x12 }, { CCI_REG8(0x3666), 0x08 }, { CCI_REG8(0x366b), 0x20 },
++	{ CCI_REG8(0x366c), 0xa4 }, { CCI_REG8(0x366d), 0x20 }, { CCI_REG8(0x366e), 0xa4 },
++	{ CCI_REG8(0x3714), 0x24 }, { CCI_REG8(0x371a), 0x3e }, { CCI_REG8(0x3737), 0x04 },
++	{ CCI_REG8(0x3739), 0x12 }, { CCI_REG8(0x37c2), 0x04 }, { CCI_REG8(0x37d9), 0x0c },
++	{ CCI_REG8(0x37e3), 0x04 }, { CCI_REG8(0x37e4), 0x2a }, { CCI_REG8(0x37e6), 0x04 },
++	{ CCI_REG8(0x3800), 0x00 }, { CCI_REG8(0x3801), 0x00 }, { CCI_REG8(0x3802), 0x00 },
++	{ CCI_REG8(0x3803), 0x00 }, { CCI_REG8(0x3804), 0x10 }, { CCI_REG8(0x3805), 0x0f },
++	{ CCI_REG8(0x3806), 0x0c }, { CCI_REG8(0x3807), 0x0f }, { CCI_REG8(0x3808), 0x10 },
++	{ CCI_REG8(0x3809), 0x00 }, { CCI_REG8(0x380a), 0x0c }, { CCI_REG8(0x380b), 0x00 },
++	{ CCI_REG8(0x3810), 0x00 }, { CCI_REG8(0x3811), 0x0a }, { CCI_REG8(0x3813), 0x08 },
++	{ CCI_REG8(0x3814), 0x01 }, { CCI_REG8(0x3816), 0x01 }, { CCI_REG8(0x3820), 0xa8 },
++	{ CCI_REG8(0x4009), 0x0f }, { CCI_REG8(0x4050), 0x04 }, { CCI_REG8(0x4051), 0x0b },
++	{ CCI_REG8(0x4501), 0x00 }, { CCI_REG8(0x5002), 0x45 },
++};
++
++static const struct cci_reg_sequence ov12a10_2048x1536_regs[] = {
++	{ CCI_REG8(0x3642), 0x10 }, { CCI_REG8(0x3666), 0x08 }, { CCI_REG8(0x366b), 0x20 },
++	{ CCI_REG8(0x366c), 0xa4 }, { CCI_REG8(0x366d), 0x20 }, { CCI_REG8(0x366e), 0xa4 },
++	{ CCI_REG8(0x3714), 0x28 }, { CCI_REG8(0x371a), 0x3e }, { CCI_REG8(0x3737), 0x08 },
++	{ CCI_REG8(0x3739), 0x20 }, { CCI_REG8(0x37c2), 0x14 }, { CCI_REG8(0x37d9), 0x0c },
++	{ CCI_REG8(0x37e3), 0x08 }, { CCI_REG8(0x37e4), 0x36 }, { CCI_REG8(0x37e6), 0x08 },
++	{ CCI_REG8(0x3800), 0x00 }, { CCI_REG8(0x3801), 0x00 }, { CCI_REG8(0x3802), 0x00 },
++	{ CCI_REG8(0x3803), 0x00 }, { CCI_REG8(0x3804), 0x10 }, { CCI_REG8(0x3805), 0x1f },
++	{ CCI_REG8(0x3806), 0x0c }, { CCI_REG8(0x3807), 0x0f }, { CCI_REG8(0x3808), 0x08 },
++	{ CCI_REG8(0x3809), 0x00 }, { CCI_REG8(0x380a), 0x06 }, { CCI_REG8(0x380b), 0x00 },
++	{ CCI_REG8(0x3810), 0x00 }, { CCI_REG8(0x3811), 0x04 }, { CCI_REG8(0x3813), 0x04 },
++	{ CCI_REG8(0x3814), 0x03 }, { CCI_REG8(0x3816), 0x03 }, { CCI_REG8(0x3820), 0xab },
++	{ CCI_REG8(0x4009), 0x0d }, { CCI_REG8(0x4050), 0x04 }, { CCI_REG8(0x4051), 0x0b },
++	{ CCI_REG8(0x4501), 0x00 }, { CCI_REG8(0x5002), 0x45 },
++};
++
++struct ov12a10_mode {
++	u32 width;
++	u32 height;
++	u32 vts;
++	const struct cci_reg_sequence *regs;
++	unsigned int num_regs;
++};
++
++static const struct ov12a10_mode ov12a10_modes[] = {
++	{
++		.width = 4096, .height = 3072, .vts = 3346,
++		.regs = ov12a10_4096x3072_regs,
++		.num_regs = ARRAY_SIZE(ov12a10_4096x3072_regs),
++	}, {
++		.width = 2048, .height = 1536, .vts = 3346,
++		.regs = ov12a10_2048x1536_regs,
++		.num_regs = ARRAY_SIZE(ov12a10_2048x1536_regs),
++	},
++};
++
++static const s64 ov12a10_link_freqs[] = { OV12A10_LINK_FREQ };
++
++/* Power-up order: DOVDD must be up before DVDD. Powered off in reverse. */
++static const char * const ov12a10_supply_names[] = { "avdd", "dovdd", "dvdd" };
++
++static const struct v4l2_rect ov12a10_active = { 0, 0, 4096, 3072 };
++
++struct ov12a10 {
++	struct device *dev;
++	struct regmap *cci;
++	struct v4l2_subdev sd;
++	struct media_pad pad;
++	struct clk *xclk;
++	struct gpio_desc *reset;
++	struct regulator_bulk_data supplies[ARRAY_SIZE(ov12a10_supply_names)];
++	struct v4l2_ctrl_handler ctrls;
++	struct v4l2_ctrl *exposure;
++	struct v4l2_ctrl *hblank;
++	struct v4l2_ctrl *vblank;
++};
++
++static inline struct ov12a10 *to_ov12a10(struct v4l2_subdev *sd)
++{
++	return container_of(sd, struct ov12a10, sd);
++}
++
++static const struct ov12a10_mode *ov12a10_find_mode(u32 width, u32 height)
++{
++	return v4l2_find_nearest_size(ov12a10_modes, ARRAY_SIZE(ov12a10_modes),
++				      width, height, width, height);
++}
++
++static int ov12a10_set_ctrl(struct v4l2_ctrl *ctrl)
++{
++	struct ov12a10 *ov = container_of(ctrl->handler, struct ov12a10, ctrls);
++	struct v4l2_subdev_state *state = v4l2_subdev_get_locked_active_state(&ov->sd);
++	const struct v4l2_mbus_framefmt *fmt = v4l2_subdev_state_get_format(state, 0);
++	int ret = 0;
++
++	if (ctrl->id == V4L2_CID_VBLANK) {
++		s64 max = fmt->height + ctrl->val - OV12A10_EXPOSURE_MARGIN;
++
++		ret = __v4l2_ctrl_modify_range(ov->exposure, OV12A10_EXPOSURE_MIN,
++					       max, 1, max);
++		if (ret)
++			return ret;
++	}
++
++	if (!pm_runtime_get_if_in_use(ov->dev))
++		return 0;
++
++	switch (ctrl->id) {
++	case V4L2_CID_EXPOSURE:
++		cci_write(ov->cci, OV12A10_REG_EXPOSURE, ctrl->val << 4, &ret);
++		break;
++	case V4L2_CID_ANALOGUE_GAIN:
++		cci_write(ov->cci, OV12A10_REG_GAIN, ctrl->val, &ret);
++		break;
++	case V4L2_CID_VBLANK:
++		cci_write(ov->cci, OV12A10_REG_VTS, fmt->height + ctrl->val, &ret);
++		break;
++	default:
++		ret = -EINVAL;
++		break;
++	}
++
++	pm_runtime_put(ov->dev);
++	return ret;
++}
++
++static const struct v4l2_ctrl_ops ov12a10_ctrl_ops = { .s_ctrl = ov12a10_set_ctrl };
++
++static int ov12a10_init_controls(struct ov12a10 *ov)
++{
++	const struct ov12a10_mode *mode = &ov12a10_modes[0];
++	struct v4l2_ctrl_handler *hdl = &ov->ctrls;
++	struct v4l2_fwnode_device_properties props;
++	struct v4l2_ctrl *link;
++	u32 vblank = mode->vts - mode->height;
++	u32 hblank = OV12A10_HTS - mode->width;
++	u32 exp = mode->vts - OV12A10_EXPOSURE_MARGIN;
++	int ret;
++
++	v4l2_ctrl_handler_init(hdl, 9);
++
++	v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_PIXEL_RATE, OV12A10_PIXEL_RATE,
++			  OV12A10_PIXEL_RATE, 1, OV12A10_PIXEL_RATE);
++	link = v4l2_ctrl_new_int_menu(hdl, NULL, V4L2_CID_LINK_FREQ, 0, 0,
++				      ov12a10_link_freqs);
++	if (link)
++		link->flags |= V4L2_CTRL_FLAG_READ_ONLY;
++	ov->hblank = v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_HBLANK,
++				       hblank, hblank, 1, hblank);
++	if (ov->hblank)
++		ov->hblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
++	ov->vblank = v4l2_ctrl_new_std(hdl, &ov12a10_ctrl_ops, V4L2_CID_VBLANK,
++				       vblank, OV12A10_VTS_MAX - mode->height, 1, vblank);
++	ov->exposure = v4l2_ctrl_new_std(hdl, &ov12a10_ctrl_ops, V4L2_CID_EXPOSURE,
++					 OV12A10_EXPOSURE_MIN, exp, 1, exp);
++	v4l2_ctrl_new_std(hdl, &ov12a10_ctrl_ops, V4L2_CID_ANALOGUE_GAIN,
++			  OV12A10_GAIN_MIN, OV12A10_GAIN_MAX, 1, OV12A10_GAIN_MIN);
++
++	ret = v4l2_fwnode_device_parse(ov->dev, &props);
++	if (!ret)
++		ret = v4l2_ctrl_new_fwnode_properties(hdl, &ov12a10_ctrl_ops, &props);
++	if (!ret)
++		ret = hdl->error;
++	if (ret) {
++		v4l2_ctrl_handler_free(hdl);
++		return dev_err_probe(ov->dev, ret, "failed to init controls\n");
++	}
++
++	ov->sd.ctrl_handler = hdl;
++	return 0;
++}
++
++static int ov12a10_enable_streams(struct v4l2_subdev *sd, struct v4l2_subdev_state *state,
++				  u32 pad, u64 streams_mask)
++{
++	const struct v4l2_mbus_framefmt *fmt = v4l2_subdev_state_get_format(state, 0);
++	const struct ov12a10_mode *mode = ov12a10_find_mode(fmt->width, fmt->height);
++	struct ov12a10 *ov = to_ov12a10(sd);
++	int ret;
++
++	ret = pm_runtime_resume_and_get(ov->dev);
++	if (ret)
++		return ret;
++
++	cci_write(ov->cci, OV12A10_REG_SOFT_RESET, 1, &ret);
++	fsleep(5 * USEC_PER_MSEC);
++	cci_multi_reg_write(ov->cci, ov12a10_common_regs,
++			    ARRAY_SIZE(ov12a10_common_regs), &ret);
++	cci_multi_reg_write(ov->cci, mode->regs, mode->num_regs, &ret);
++	if (!ret)
++		ret = __v4l2_ctrl_handler_setup(sd->ctrl_handler);
++	cci_write(ov->cci, OV12A10_REG_MODE_SELECT, 1, &ret);
++	if (ret) {
++		dev_err(ov->dev, "failed to start streaming: %d\n", ret);
++		pm_runtime_put(ov->dev);
++	}
++
++	return ret;
++}
++
++static int ov12a10_disable_streams(struct v4l2_subdev *sd, struct v4l2_subdev_state *state,
++				   u32 pad, u64 streams_mask)
++{
++	struct ov12a10 *ov = to_ov12a10(sd);
++	int ret = cci_write(ov->cci, OV12A10_REG_MODE_SELECT, 0, NULL);
++
++	if (ret)
++		dev_err(ov->dev, "failed to stop streaming: %d\n", ret);
++	pm_runtime_put(ov->dev);
++	return 0;
++}
++
++static int ov12a10_enum_mbus_code(struct v4l2_subdev *sd, struct v4l2_subdev_state *state,
++				  struct v4l2_subdev_mbus_code_enum *code)
++{
++	if (code->index)
++		return -EINVAL;
++	code->code = OV12A10_MBUS_CODE;
++	return 0;
++}
++
++static int ov12a10_enum_frame_size(struct v4l2_subdev *sd, struct v4l2_subdev_state *state,
++				   struct v4l2_subdev_frame_size_enum *fse)
++{
++	if (fse->index >= ARRAY_SIZE(ov12a10_modes) || fse->code != OV12A10_MBUS_CODE)
++		return -EINVAL;
++	fse->min_width = ov12a10_modes[fse->index].width;
++	fse->max_width = ov12a10_modes[fse->index].width;
++	fse->min_height = ov12a10_modes[fse->index].height;
++	fse->max_height = ov12a10_modes[fse->index].height;
++	return 0;
++}
++
++static int ov12a10_set_fmt(struct v4l2_subdev *sd, const struct v4l2_subdev_client_info *ci,
++			   struct v4l2_subdev_state *state,
++			   struct v4l2_subdev_format *fmt)
++{
++	const struct ov12a10_mode *mode = ov12a10_find_mode(fmt->format.width,
++							    fmt->format.height);
++	struct ov12a10 *ov = to_ov12a10(sd);
++	u32 vblank, hblank;
++	int ret;
++
++	if (fmt->which == V4L2_SUBDEV_FORMAT_ACTIVE && v4l2_subdev_is_streaming(sd))
++		return -EBUSY;
++
++	fmt->format.code = OV12A10_MBUS_CODE;
++	fmt->format.width = mode->width;
++	fmt->format.height = mode->height;
++	fmt->format.field = V4L2_FIELD_NONE;
++	fmt->format.colorspace = V4L2_COLORSPACE_RAW;
++	fmt->format.ycbcr_enc = V4L2_YCBCR_ENC_601;
++	fmt->format.quantization = V4L2_QUANTIZATION_FULL_RANGE;
++	fmt->format.xfer_func = V4L2_XFER_FUNC_NONE;
++	*v4l2_subdev_state_get_format(state, 0) = fmt->format;
++
++	if (fmt->which != V4L2_SUBDEV_FORMAT_ACTIVE)
++		return 0;
++
++	hblank = OV12A10_HTS - mode->width;
++	ret = __v4l2_ctrl_modify_range(ov->hblank, hblank, hblank, 1, hblank);
++	if (ret)
++		return ret;
++	vblank = mode->vts - mode->height;
++	ret = __v4l2_ctrl_modify_range(ov->vblank, vblank,
++				       OV12A10_VTS_MAX - mode->height, 1, vblank);
++	if (ret)
++		return ret;
++	return __v4l2_ctrl_s_ctrl(ov->vblank, vblank);
++}
++
++static int ov12a10_get_selection(struct v4l2_subdev *sd, const struct v4l2_subdev_client_info *ci,
++				 struct v4l2_subdev_state *state,
++				 struct v4l2_subdev_selection *sel)
++{
++	switch (sel->target) {
++	case V4L2_SEL_TGT_CROP:
++	case V4L2_SEL_TGT_CROP_DEFAULT:
++	case V4L2_SEL_TGT_CROP_BOUNDS:
++	case V4L2_SEL_TGT_NATIVE_SIZE:
++		sel->r = ov12a10_active;
++		return 0;
++	default:
++		return -EINVAL;
++	}
++}
++
++static int ov12a10_init_state(struct v4l2_subdev *sd, struct v4l2_subdev_state *state)
++{
++	struct v4l2_subdev_format fmt = {
++		.which = V4L2_SUBDEV_FORMAT_TRY,
++		.format = { .width = 4096, .height = 3072 },
++	};
++
++	return ov12a10_set_fmt(sd, NULL, state, &fmt);
++}
++
++static const struct v4l2_subdev_video_ops ov12a10_video_ops = {
++	.s_stream = v4l2_subdev_s_stream_helper,
++};
++
++static const struct v4l2_subdev_pad_ops ov12a10_pad_ops = {
++	.enum_mbus_code = ov12a10_enum_mbus_code,
++	.enum_frame_size = ov12a10_enum_frame_size,
++	.get_fmt = v4l2_subdev_get_fmt,
++	.set_fmt = ov12a10_set_fmt,
++	.get_selection = ov12a10_get_selection,
++	.enable_streams = ov12a10_enable_streams,
++	.disable_streams = ov12a10_disable_streams,
++};
++
++static const struct v4l2_subdev_ops ov12a10_subdev_ops = {
++	.video = &ov12a10_video_ops,
++	.pad = &ov12a10_pad_ops,
++};
++
++static const struct v4l2_subdev_internal_ops ov12a10_internal_ops = {
++	.init_state = ov12a10_init_state,
++};
++
++static int ov12a10_power_on(struct device *dev)
++{
++	struct ov12a10 *ov = to_ov12a10(dev_get_drvdata(dev));
++	unsigned int i;
++	int ret;
++
++	gpiod_set_value_cansleep(ov->reset, 1);
++	fsleep(1 * USEC_PER_MSEC);
++
++	/* regulator_bulk_enable() does not keep the order, so go one by one */
++	for (i = 0; i < ARRAY_SIZE(ov->supplies); i++) {
++		ret = regulator_enable(ov->supplies[i].consumer);
++		if (ret)
++			goto err_supplies;
++		fsleep(1 * USEC_PER_MSEC);
++	}
++
++	ret = clk_prepare_enable(ov->xclk);
++	if (ret)
++		goto err_supplies;
++	fsleep(1 * USEC_PER_MSEC);
++
++	gpiod_set_value_cansleep(ov->reset, 0);
++	fsleep(20 * USEC_PER_MSEC);
++	return 0;
++
++err_supplies:
++	while (i--)
++		regulator_disable(ov->supplies[i].consumer);
++	return ret;
++}
++
++static int ov12a10_power_off(struct device *dev)
++{
++	struct ov12a10 *ov = to_ov12a10(dev_get_drvdata(dev));
++	unsigned int i = ARRAY_SIZE(ov->supplies);
++
++	gpiod_set_value_cansleep(ov->reset, 1);
++	clk_disable_unprepare(ov->xclk);
++	while (i--)
++		regulator_disable(ov->supplies[i].consumer);
++	return 0;
++}
++
++static int ov12a10_check_endpoint(struct ov12a10 *ov)
++{
++	struct v4l2_fwnode_endpoint cfg = { .bus_type = V4L2_MBUS_CSI2_DPHY };
++	struct fwnode_handle *ep;
++	unsigned long bitmap;
++	int ret;
++
++	ep = fwnode_graph_get_next_endpoint(dev_fwnode(ov->dev), NULL);
++	if (!ep)
++		return dev_err_probe(ov->dev, -ENXIO, "no endpoint\n");
++	ret = v4l2_fwnode_endpoint_alloc_parse(ep, &cfg);
++	fwnode_handle_put(ep);
++	if (ret)
++		return dev_err_probe(ov->dev, ret, "bad endpoint\n");
++
++	if (cfg.bus.mipi_csi2.num_data_lanes != OV12A10_LANES)
++		ret = dev_err_probe(ov->dev, -EINVAL, "only 4 data lanes supported\n");
++	else
++		ret = v4l2_link_freq_to_bitmap(ov->dev, cfg.link_frequencies,
++					       cfg.nr_of_link_frequencies,
++					       ov12a10_link_freqs,
++					       ARRAY_SIZE(ov12a10_link_freqs), &bitmap);
++	v4l2_fwnode_endpoint_free(&cfg);
++	return ret;
++}
++
++static int ov12a10_identify(struct ov12a10 *ov)
++{
++	u64 id;
++	int ret = cci_read(ov->cci, OV12A10_REG_CHIP_ID, &id, NULL);
++
++	if (ret)
++		return dev_err_probe(ov->dev, ret, "failed to read chip id\n");
++	if (id != OV12A10_CHIP_ID)
++		return dev_err_probe(ov->dev, -ENODEV, "unexpected chip id 0x%04llx\n", id);
++	dev_dbg(ov->dev, "found OV12A10, chip id 0x%04llx\n", id);
++	return 0;
++}
++
++static int ov12a10_probe(struct i2c_client *client)
++{
++	struct device *dev = &client->dev;
++	struct ov12a10 *ov;
++	unsigned long rate;
++	unsigned int i;
++	int ret;
++
++	ov = devm_kzalloc(dev, sizeof(*ov), GFP_KERNEL);
++	if (!ov)
++		return -ENOMEM;
++	ov->dev = dev;
++
++	v4l2_i2c_subdev_init(&ov->sd, client, &ov12a10_subdev_ops);
++	ov->sd.internal_ops = &ov12a10_internal_ops;
++
++	ov->cci = devm_cci_regmap_init_i2c(client, 16);
++	if (IS_ERR(ov->cci))
++		return dev_err_probe(dev, PTR_ERR(ov->cci), "failed to init CCI\n");
++
++	ov->xclk = devm_v4l2_sensor_clk_get(dev, NULL);
++	if (IS_ERR(ov->xclk))
++		return dev_err_probe(dev, PTR_ERR(ov->xclk), "failed to get clock\n");
++	rate = clk_get_rate(ov->xclk);
++	if (rate != OV12A10_XCLK_FREQ)
++		return dev_err_probe(dev, -EINVAL, "unsupported clock rate %lu\n", rate);
++
++	for (i = 0; i < ARRAY_SIZE(ov->supplies); i++)
++		ov->supplies[i].supply = ov12a10_supply_names[i];
++	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(ov->supplies), ov->supplies);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to get supplies\n");
++
++	ov->reset = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
++	if (IS_ERR(ov->reset))
++		return dev_err_probe(dev, PTR_ERR(ov->reset), "failed to get reset gpio\n");
++
++	ret = ov12a10_check_endpoint(ov);
++	if (ret)
++		return ret;
++
++	ret = ov12a10_power_on(dev);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to power on\n");
++
++	ret = ov12a10_identify(ov);
++	if (ret)
++		goto err_power;
++
++	ret = ov12a10_init_controls(ov);
++	if (ret)
++		goto err_power;
++
++	ov->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
++	ov->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
++	ov->pad.flags = MEDIA_PAD_FL_SOURCE;
++	ret = media_entity_pads_init(&ov->sd.entity, 1, &ov->pad);
++	if (ret)
++		goto err_ctrls;
++
++	ov->sd.state_lock = ov->ctrls.lock;
++	ret = v4l2_subdev_init_finalize(&ov->sd);
++	if (ret)
++		goto err_entity;
++
++	pm_runtime_set_active(dev);
++	pm_runtime_enable(dev);
++
++	ret = v4l2_async_register_subdev_sensor(&ov->sd);
++	if (ret) {
++		dev_err_probe(dev, ret, "failed to register subdev\n");
++		goto err_pm;
++	}
++
++	pm_runtime_idle(dev);
++	return 0;
++
++err_pm:
++	pm_runtime_disable(dev);
++	pm_runtime_set_suspended(dev);
++	v4l2_subdev_cleanup(&ov->sd);
++err_entity:
++	media_entity_cleanup(&ov->sd.entity);
++err_ctrls:
++	v4l2_ctrl_handler_free(&ov->ctrls);
++err_power:
++	ov12a10_power_off(dev);
++	return ret;
++}
++
++static void ov12a10_remove(struct i2c_client *client)
++{
++	struct v4l2_subdev *sd = i2c_get_clientdata(client);
++	struct ov12a10 *ov = to_ov12a10(sd);
++
++	v4l2_async_unregister_subdev(sd);
++	v4l2_subdev_cleanup(sd);
++	media_entity_cleanup(&sd->entity);
++	v4l2_ctrl_handler_free(&ov->ctrls);
++	pm_runtime_disable(ov->dev);
++	if (!pm_runtime_status_suspended(ov->dev))
++		ov12a10_power_off(ov->dev);
++	pm_runtime_set_suspended(ov->dev);
++}
++
++static DEFINE_RUNTIME_DEV_PM_OPS(ov12a10_pm_ops, ov12a10_power_off, ov12a10_power_on, NULL);
++
++static const struct of_device_id ov12a10_of_match[] = {
++	{ .compatible = "ovti,ov12a10" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, ov12a10_of_match);
++
++static struct i2c_driver ov12a10_driver = {
++	.driver = {
++		.name = "ov12a10",
++		.pm = pm_ptr(&ov12a10_pm_ops),
++		.of_match_table = ov12a10_of_match,
++	},
++	.probe = ov12a10_probe,
++	.remove = ov12a10_remove,
++};
++module_i2c_driver(ov12a10_driver);
++
++MODULE_AUTHOR("Franco Biasin <franconbiasin+kernel@gmail.com>");
++MODULE_DESCRIPTION("OmniVision OV12A10 camera sensor driver");
++MODULE_LICENSE("GPL");
 -- 
 2.56.1
 
