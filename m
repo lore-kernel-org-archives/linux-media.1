@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031194;
-	b=E2W/dSbMbuUlAhHQU4gSH5lMIytk1AAIg3mJmIrSevUHEZ8MEHreBkthFK4R1tPW/j23
-	 NF7LhXoBBDuCNnMmH47KWlrQ6aW/DCIlur0+yQSqD4uxMV/Luti0blxEgBg/QCg76/iSl
-	 mnLHmi/2DWCS5PJIb3XTCp054ljFdfMD5K1B64/wMK/Q9LPRyzBjv8mpwWhAPdE+SqB6p
-	 oerzt9Ipd701gdH0uG5XrhDQXvcKHaMnSpgpi1MSBaSmf4r29n4VB+rgQv+QsELIeKCqA
-	 aCzRt/54RFT6LvrnBFMeMXV8SeV4y1T6PKBlJh2Y2iNKuqlYDN21Cy08MTi1GwQdySw==
+	t=1798031190;
+	b=CVH9kH7/x0shoRaTXz2C+1GbrEtN95ZJHEzef/DJNN4pCnGALhJf+fJsXh0FVkzBoUrP
+	 Fn28PGZJjuq8DvWeuAvrDPVBQ/e3k4zq1AqyH9SO+OKZvRRypevzT5DJMtOxSkQ/qUU6S
+	 xkPLKvcX1q6aUe8ULQPGUNRfhkrmtdgYglDjOT9MLLrIVLocVXDFc2Be5VON4u2zKclg9
+	 tqxiZ/PSn0j+Vsc196nVECFVPlhNUceo4KqukH2mAmrcOtJNl952fq2KVJH1ForF0Xx40
+	 +yROPFVwUx7UdzjK0jIuVI8J1pJuz/77iQT+na6GfMyeOBPIVp5rZJpaVAFw6fnxDFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031190;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type;
-	bh=61ErCKjWgpJutykWJTsyI1ZpsZHtZxU1zOmmW8TVrmE=;
-	b=LyP+WuwPWPG1EFkcXOPynK/md4nHIvbTd3cDfQbH8dZKCQnCLQZSEtDbX80TjtR5ulWe
-	 liw8itkY4HmQx8KGRm0npKkY/DrZopO5QQBIQVfOXYwI/eQ1QSLQPr0FSRsVJN1i8zgWg
-	 bEmQgjJuuqidFxHc1e+VlA7gwnwaiKAoBsGKu+14zU7TB1acsbwRgBCWlkD4L9DTuHylf
-	 SS0uVKgonrpoD+JzjZaR8bCNd4FwjzSK2mMRO2ATzamhVdOADONFjfY/dPuCuur2RYouZ
-	 uR97AIZQAQhZXo2dJRfcGhaQLkM6Gey1NRGs2eY5YSnlahXdX0wLwFIzUQAN+LankFg==
+	bh=daNJV7I/Osws7QM/kL6MGFncyH4Cq0bRh+jmmd11MPU=;
+	b=pTKy4fcTDhXBJlkUNJbW45BSQDBpob0q9Jzd2khTt5Qn8RjG6hCA4pVhYXEE+toTPKQi
+	 Zox0xgWrbeI43rxyMTBao0OE0Hlb/+uaF/zCnB4wqH7aXGtpR7Ua6PfEoTwTwxvP/LQkI
+	 HLfCopikCYTesBZOtKfUORAltQ3H5PPpT4eSFAvKVr1KcUCg9t+AvqTAP+qBblKYYZtCB
+	 +bBWifQqP1/dM05pp1ylmnIX7FjUvyuXN3cpIhgwgqfILccg3SRhrtSGOxkwU6PpIAffq
+	 8Hzc4vad4KgeHIFqs848C/LWmq9UJxfTa9JPXYC7jJyT6Kmb38PRqTb3wBxMaa2N1DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=pfaKL7jA;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b="BD/YlxRr";
 	arc=none smtp.remote-ip=68.232.153.233
 Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BACB0606A33A;
-	Wed, 23 Dec 2026 13:06:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BACB0606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D24606A31A;
+	Wed, 23 Dec 2026 13:06:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63D24606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=pfaKL7jA
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=BD/YlxRr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1798031193; x=1829567193;
+  t=1798031191; x=1829567191;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=lgkQUXk89UuLpdrbNfx0nwI4zi+TpGdLc6T6cGkfVRs=;
-  b=pfaKL7jAzzpI+52RjhdYL0QLMvAw7mcSN2r23ZOqf/HplNp16V52kZdF
-   fQ+p80HxvSn1bM2C2zCJ/3sYQfsPAwsBd7T+JwDcqEDUzjYUvMV6lgcM6
-   3NVoi15C0XkyHgv0AFmQFrkPDaTcU4uzPvvORgbia8LFYdwrdtJufamHq
-   dJnuPNiN3sIA8O2lwSiKwewbsZ/I0DeUZ8191BCHcTOUdY+/taeX/iNlW
-   +OXLRpuBPrZKPo+NmKn9MQRE5WndVI9sf0YmChxB7f/utovXkjJ7HVGfq
-   vxDVUHJp3fwWTobYZYlRL+qcKwJYCrDUibrG8xyNvLJ7pjp9N6sPKam/R
-   w==;
-X-CSE-ConnectionGUID: hOTpGlvxSKe2Zr91codiLA==
-X-CSE-MsgGUID: mVAlbcqQSmymPh+ZVmlX/Q==
+  bh=dqQas6V/xKBCsc6+W8ffvryiykxpVVhnqh0vZ03lxHA=;
+  b=BD/YlxRrWKVGs0OZmeeKtp7rEXPmGuiDsy8KTrA94ycz7t91tQoLfaX6
+   sNOf3s71lIePcGIkFW8GBLjSZUMNkv9T82Yg6PDqcvmO+Ot1ETX9/Iudl
+   tv01NRLvN0e8yMFmUZw404sdZ3t+xcDgyPo+szuqMHwwxObIz7iqBGyjN
+   mQFOSygdHX0kHDQl7kNtImfZAF5IISOMR+RQrMvMV1EG/lz6BrQ/2M3ua
+   +xyVHyKr2z4Rgz1eVEYjfKgWxUQX5QB+6zbOq4Ddtigh1OrnUF/d4ptGU
+   QjI2hggowqUIB1lNB0Om3rs230q4mkiZRUS4NetpOrhZG+QSHX15p+o0Y
+   A==;
+X-CSE-ConnectionGUID: cz4UTN4uRkmrHXck6REl1g==
+X-CSE-MsgGUID: m8opsVDQRwi5SgphOLGZfg==
 X-IronPort-AV: E=Sophos;i="6.29,122,1794898800"; 
-   d="scan'208";a="79391404"
+   d="scan'208";a="299708309"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 06:06:33 -0700
+  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 06:06:30 -0700
 Received: from chn-vm-ex03.mchp-main.com (10.10.87.152) by
  chn-vm-ex3.mchp-main.com (10.10.87.32) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Wed, 23 Dec 2026 06:06:32 -0700
+ 15.2.2562.57; Wed, 23 Dec 2026 06:06:29 -0700
 Received: from che-ll-i71840.microchip.com (10.10.85.11) by
  chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Wed, 23 Dec 2026 06:06:29 -0700
+ 15.1.2507.58 via Frontend Transport; Wed, 23 Dec 2026 06:06:26 -0700
 From: Balakrishnan Sambath <balakrishnan.s@microchip.com>
 To: <ehristev@kernel.org>
 CC: <linux-media@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
 	<mchehab@kernel.org>, <conor+dt@kernel.org>, <krzk+dt@kernel.org>,
 	<robh@kernel.org>
-Subject: [PATCH v2 12/14] media: microchip-isc: cap AWB grey world gain at 4.0
-Date: Wed, 23 Dec 2026 18:35:53 +0530
-Message-ID: <20261223130555.697160-11-balakrishnan.s@microchip.com>
+Subject: [PATCH v2 11/14] media: microchip-isc: use an unsigned contrast range
+Date: Wed, 23 Dec 2026 18:35:52 +0530
+Message-ID: <20261223130555.697160-10-balakrishnan.s@microchip.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261223130555.697160-1-balakrishnan.s@microchip.com>
 References: <20261223130545.696994-1-balakrishnan.s@microchip.com>
@@ -85,38 +85,50 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain
 
-A dim channel can push the grey world gain above 4.0. Clamp it to 4.0
-(4u << 9) before the stretch product.
+ISC_CBC_CONTRAST is an unsigned 12-bit field, bits 11 to 0. The control
+was -2048..2047 on SAMA5D2 and SAMA7G5, so contrast=3D-1 masked to 0xfff.
 
+Set the range to 0..4095 on both SoCs. Defaults stay at 256 on SAMA5D2
+and 16 on SAMA7G5.
+
+Fixes: 8f1b451c87ee ("media: atmel: atmel-isc: create product specific v4l2=
+ controls config")
 Signed-off-by: Balakrishnan Sambath <balakrishnan.s@microchip.com>
 ---
- drivers/media/platform/microchip/microchip-isc-base.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/media/platform/microchip/microchip-sama5d2-isc.c | 2 +-
+ drivers/media/platform/microchip/microchip-sama7g5-isc.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/media/platform/microchip/microchip-isc-base.c b/driver=
-s/media/platform/microchip/microchip-isc-base.c
-index 5109fafa05f9..a0a40c1bfffe 100644
---- a/drivers/media/platform/microchip/microchip-isc-base.c
-+++ b/drivers/media/platform/microchip/microchip-isc-base.c
-@@ -43,6 +43,9 @@
- /* Skip the darkest and brightest 2% of the histogram as outliers */
- #define ISC_AWB_OUTLIER_DIV	50
+diff --git a/drivers/media/platform/microchip/microchip-sama5d2-isc.c b/dri=
+vers/media/platform/microchip/microchip-sama5d2-isc.c
+index 0a6634cc0486..47268b0b407c 100644
+--- a/drivers/media/platform/microchip/microchip-sama5d2-isc.c
++++ b/drivers/media/platform/microchip/microchip-sama5d2-isc.c
+@@ -266,7 +266,7 @@ static void isc_sama5d2_config_ctrls(struct isc_device =
+*isc,
+ 	ctrls->contrast =3D 256;
 =20
-+/* Cap grey-world gain at 4.0 (Q9) so a dim channel cannot run away */
-+#define ISC_AWB_GW_GAIN_MAX	(4u << 9)
-+
- static inline void isc_update_v4l2_ctrls(struct isc_device *isc)
- {
- 	struct isc_ctrls *ctrls =3D &isc->ctrls;
-@@ -1426,6 +1429,8 @@ static void isc_wb_update(struct isc_ctrls *ctrls)
- 		else
- 			gw_gain[c] =3D 1 << 9;
+ 	isc->contrast_ctrl =3D v4l2_ctrl_new_std(hdl, ops, V4L2_CID_CONTRAST,
+-					       -2048, 2047, 1, 256);
++					       0, 4095, 1, 256);
+ }
 =20
-+		gw_gain[c] =3D min_t(u32, gw_gain[c], ISC_AWB_GW_GAIN_MAX);
-+
- 		dev_dbg(isc->dev,
- 			"isc wb: component %d, s_gain %u, gw_gain %u\n",
- 			c, s_gain[c], gw_gain[c]);
+ static void isc_sama5d2_config_dpc(struct isc_device *isc)
+diff --git a/drivers/media/platform/microchip/microchip-sama7g5-isc.c b/dri=
+vers/media/platform/microchip/microchip-sama7g5-isc.c
+index e31550735fa9..6308c488f8ed 100644
+--- a/drivers/media/platform/microchip/microchip-sama7g5-isc.c
++++ b/drivers/media/platform/microchip/microchip-sama7g5-isc.c
+@@ -293,7 +293,7 @@ static void isc_sama7g5_config_ctrls(struct isc_device =
+*isc,
+ 	ctrls->contrast =3D 16;
+=20
+ 	isc->contrast_ctrl =3D v4l2_ctrl_new_std(hdl, ops, V4L2_CID_CONTRAST,
+-					       -2048, 2047, 1, 16);
++					       0, 4095, 1, 16);
+ }
+=20
+ static void isc_sama7g5_config_dpc(struct isc_device *isc)
 --=20
 2.34.1
 
