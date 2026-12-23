@@ -1,110 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798021055;
-	b=cPv/xiPHZakeLuj7alyeEl+hdjravHwlQtlTKs9tVWovaKkSiHdi5GcMLqDf1hs6IvuH
-	 c58QQkJKaJ9ctza2GpK5NsPW2vs9VrzqH2HDqAxvGQtNBBvY0Umcw5+xv2oj0bZJ5vkfV
-	 kZv4qkI6TBCU2xq/JIWQNI89ZBGckCScbNleCyPVdnUcEHB468y+gMp+D2uhJ5id4tVtZ
-	 EI7PrBYRaTYPvk5d17uPqt58i8DeXp9mqIx/ghdrTdIlI1Gq5rSknSv36wEgGgKO9kTZw
-	 LNmzApzaBQrq9TnDEH2auWekmW6gF3rxFnbuHTHH1X6kOjnCLdZTjT3dku3lL+2M39w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798021055;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=49Hn6LlorGTzHdlAB2G5zinwNDSC99sOqriIY9aGgWI=;
-	b=GIKUmssM+JJyWCFqHoSFNNG8Xcxp8zdYI7IvyPf7E2OI0zoQ+gSAGnapiNkcp1iVtR7A
-	 e6Ob9GuDUDeqJma1h+T1NdbytoHHgovemuhfFuFdFVHHl7OqAjkH2DUZ5ps4oaX1Pt1Da
-	 9Tf2z3MAPdbO6ZOhJilAb8JHUeWIqX6+ZjopSjpDzdtwatzL+zyUfcaoXih+3E2V9IUR8
-	 M/w1cWaGrFnvVneQnRIa+jvndgBI/B41MgHHTqeyB70igTiGqALq+poiA5dU3lebOHhKJ
-	 MncQ1qUZvkPnAFT9sxu0XzfnMy8fxqpfGS23Bc3Rq1o0oDChBkQyKEU2gD6T9YHkTLA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CbUPTqAw;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="W56MEW/k";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798024483;
+	b=PwF10r9ShuhkMMz/OJviOlRZ8hpuMZZfuY8/jmvptqmNS32mUa3k/Pv8NTozvGdu5C9p
+	 0s2ZyUDSK4cXLEfOOCDr9kfzuLOeuFhlLc/YUDbrLdoTlJzImtWVses9f3nEJUUtwY+zA
+	 KiIvkpWvluFwSmqikBtaWUh1lC9dcnJsxUSJMoZv6/7hnbQmRDdtxYmSCSTRURLKai//3
+	 qhGVaIDLHVuxnOTnIb2vn1BmPn5tQres+kShhWBueWViG3V4orboMyhqjlPu5yufAOE62
+	 Xd1dXrtAMpqRu1wTRALnpzSzkyLP6z1kS4rbvdMT7BxDi11MpTVwhCZxzWpcJjSGgDw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798024483;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=AkTFvBFY1enYDojli5l9v4na9XxLgQQionwjhIoq0pY=;
+	b=hW9RlTwBKhctXx2gS3g+Ut0dEjNzjCqDjeoEXb1ABQiXDWmLGKAgA5TOOmVSps6V5/02
+	 vE94se8fFDbvDqNPt4oi+t0F1OFpzDA4Rfm9swlrE+fhVBzWWOCFjzft6aJfS+f7roH3q
+	 Nnk7m915Bv3hvZygsOVLZPzH54HpFUJRA+DY0uZZHdNLd4i94o64a18Q2jcvJW0+Zth+P
+	 rzesQ/0yrIqiH8W1kEed6yXOKB+bKMnf20faIXUrKAbj7q8dvrZNcxcoXMNiMGIOzc1bb
+	 ASB8dKL58DCoOhPZyUIa67mFh5AqL7ahFHpRYLnY8+UyQEodhQRnErFhCp40VTVm0ng==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZ0Jbaja;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B35C606A69F;
+	Wed, 23 Dec 2026 11:14:43 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZ0Jbaja
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798024483;
+	b=mmlKfFjYNtgS4fHmyrB82o5eHiyusAOIye09vX5vAWqEAJLzerfr2cuYEDF17iezSItg
+	 dDOGGIRr2BOBQ1Ajv4OGvlem4EGZa+ibmHPQFs3J7xKn7UAFa0zmmx59QO4ip2MWRVa26
+	 jBofO1Cgf1eOoFkFrhPBpceRZWltAsRSCPZsMPRq3rEnpkAq/fiziHxTCCLjhzEP768tF
+	 4DzJFr83ZerA5EZ/wDqH5GEJHEapX438BMOhJRce9PNNBg2gbdALLjtu3Vo9Sc4ZHRhFu
+	 glPpNeu0XT2JOr2jWL0R9K9lfYye9S9/P48BU9M/xvzrXnDLKFcIh2+fCZ1FkSYp8kA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798024483;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=AkTFvBFY1enYDojli5l9v4na9XxLgQQionwjhIoq0pY=;
+	b=FaFuxylQJD1vh/8AxZMpP8Q93YsIIFMYwg1h7Lwuod6REEfxNi1ornCNwCDWHyZ2Df6U
+	 CaSMf7VoZCxrH0j/WgkOX+Xp5s1J/FP7yOb1hOpIz4HDgRGJuvvNmxPmHuB9MPgo4BZkL
+	 KbF/APvpDYzC33iqEcYIS3BBJX2H+k4mk0g+/pEWc+2NoBe14IdEoJgCZXqYoS03UBRSn
+	 Q/TDupA3T33URKDPPVNZKzSJALhL5OxzYNKzweZZzjK9zT4na5kLP6pfFA4erYN6LV4EZ
+	 n0eB0/vb68cEbfD6PiQLHegXGB5x1a64aABML0/s3h8MWNHCvKUz55ed7/f8J0zlPIQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E36E606A338
-	for <linux-media@vger.kernel.org>; Wed, 23 Dec 2026 10:17:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E36E606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CbUPTqAw;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W56MEW/k
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN7pPLs872365
-	for <linux-media@vger.kernel.org>; Wed, 23 Dec 2026 10:17:33 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=49Hn6LlorGTzHdlAB2G5zi
-	nwNDSC99sOqriIY9aGgWI=; b=CbUPTqAwyMhR10LerAnBnN+Nd7rXkporAuy3ok
-	+ZZkvNHpYfPjkC0SJCMA2sGH9heBKlyY2Feeg9L/LfsCgCOU7vH0IQtXyroeZhHq
-	Gdr7dM/46NonScHs4ZyCLffczSmt/z0o26mZTRhrjTw0Yngr1mpkAHuJMiIArxal
-	sjH8qbVhQqBz3/WfZxIGjO23FwzZXbdsAkgCxbzwzhqRnft08Bja3aZImMj6G9OR
-	nKtZA9A01yVMD78kS02h8mh0+XxGtyNzVlIzD7SagOA90YCFrH3FwXmsSy3muILB
-	y6OjsMXXuIOAqt0K8duyUrgmAARruf8Cs7qF1vl45jGananw==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqujj3ps3-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-media@vger.kernel.org>; Wed, 23 Dec 2026 10:17:33 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f1426c0ee8so26724745ad.2
-        for <linux-media@vger.kernel.org>; Wed, 23 Dec 2026 02:17:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798021052; x=1798625852; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=49Hn6LlorGTzHdlAB2G5zinwNDSC99sOqriIY9aGgWI=;
-        b=W56MEW/kh9tQ2uEJuk5xAUi43Li7GGTuuIppE618LxkZA4eh5sPgRZHDQzrbcN4x++
-         wvDzRRwgLX+viC5OOssxMMjvtUAQgOy5bz5yHKd1W3eOMGh8+AaGy2Y9S44rXd1LtYOR
-         HJVnTnHY12xczxomjnffAVNu/eze4rqeU4i6aCEIoJPMhIekwH41cMuw4ZzZqsTGvWnt
-         aIWqWhRdXU94U/3fwkxKfscFFHkwxnIh1pKXsaL1ItFuWUNAKQpybOvu3IW6jW+XLXrp
-         1wrRl9Fz7YQoBUHC2QVSq6ywYK7btgJfF34dGRxxudtQpWNMNH4dtVIb6O7ewb2nbJvP
-         qZ8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798021052; x=1798625852;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=49Hn6LlorGTzHdlAB2G5zinwNDSC99sOqriIY9aGgWI=;
-        b=zzXyg1qbPNqWEe12NPqmIkIJ32OFpMD5lGLTZaO1mB2gXctkz4LeZpekQDvy+sXhh9
-         E50h8KKmut7YgCre2+N3YuqMQQnoYWXlrFLraMfufTCCKpuwgZQedAcyqlqjnx7HRCoO
-         P9aSrrQRVXVXG2E2ZK0Wu/sKfjbr5rjnLNfY2Wbf6d6YsdAZaJqaQPHwdMmDN1myg7DE
-         JG6NEXlocJc9YsscjbLcWyZz+Wi9TX262/2uSteafc7eLWuWQy+viTO4CflNKnDXv4Oe
-         y0AEvTkuOcwSVJDAtly6mcxStZPg1aNbi/81pAy3jXjhvR0weBgKwbl2IVcJ4snLFQya
-         LCLg==
-X-Forwarded-Encrypted: i=1; AL+hErHxiI5IYEpRd6XACV8l11LO/hu65qpnJmgUs1zF/m+hyjnTmlnWLYl0pb8LJRQzJmIbg4CnN4lkiZjroA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHXt0HN3jdW1pUo5WUL0RxanCR6FE8qT/1KbeuH1cod85i1tFsi
-	tCYSu7f1JVQwpbCn7Bpa2lY+oR+kmAgeffRLO8BnaUYkhvqrn1H/RDeW37CF8hY9bavqvrJLV+/
-	OZB/eVTYZYpv2wHSWdke+DM9gtLSk3BTIMhsjpISVX8dZ9IIk8+ofPGIf5YsimAbfvw==
-X-Gm-Gg: AZFdTZcJjh2E1qmqQOoV/XzD7PCDsDdc+LMdiYMuDIGb0VH0fNFDa+r5HzKa7XEUFMd
-	ZC4kZql8pAnjlDuk54FdkRFV6wYcCouSWRV2WHKsb5Rtq96citzYWM1e29zAL5G9kkcGg8ijDyZ
-	aW4h6ePO4/MoZwTDObr0omiudysWP+/TE3wwZFqA0ZpQVAClybRjqVkNP0NuK1e1ejBiOGr+RL3
-	NnkeqMm+iJ8X0AXkO1RX0s2oBSlXp68taa2Hml3Mf484zJb/lWyB5hqqUjBKXGm2QDVUPYs7GZu
-	0Zdp0NoBLLhTfbDK5nQV399hGe8OTfufcgvIE+hCcz0vg5WlLqkbL5+/U8L2iHht81K3sJJHh/5
-	cqHfB9BD6pDx53NSAghtPp/jpThGf4sEwT1vcXxj+IYs8exrGt0ID4qZjZhzAtBsrkrgVNHSbi1
-	Wn7Q2Esu20EtJm7uHFRA==
-X-Received: by 2002:a17:903:3d10:b0:2f3:fe85:1a0 with SMTP id d9443c01a7336-2f772127770mr50402145ad.27.1798021052020;
-        Wed, 23 Dec 2026 02:17:32 -0800 (PST)
-X-Received: by 2002:a17:903:3d10:b0:2f3:fe85:1a0 with SMTP id d9443c01a7336-2f772127770mr50401735ad.27.1798021051471;
-        Wed, 23 Dec 2026 02:17:31 -0800 (PST)
-Received: from hu-bvisredd-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f752673088sm57609945ad.8.2026.12.23.02.17.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 02:17:30 -0800 (PST)
-From: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-Date: Wed, 23 Dec 2026 15:46:38 +0530
-Subject: [PATCH] iommu/iova: Remove the iova_pfn() helper
+	by smtp.kernel.org (Postfix) with ESMTPS id EDE371F000DC;
+	Wed, 23 Dec 2026 11:14:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798024483;
+	bh=AkTFvBFY1enYDojli5l9v4na9XxLgQQionwjhIoq0pY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=bZ0JbajaEZZr8H3uM7Mon0J5GWZw7mqM7XSAradnTIEhTY0SQSfcKIl70kF0cAXDA
+	 EkOQkVFFdo6nZlBZiXdYkdKjnM+9/gXbdwbaTEXlRFpecdUhjKDnTs3+5Q+6DZiqTZ
+	 Pya11iGgoh31sxO3rCtQITp9bv2S5vC1DoORNF9/uhvQtoAn1iCqcb9oevw3QWRe+0
+	 ylqMFzneorbvYzCs/rpVFRuqrsgC5VsuI37+mrcTAKY7mdgZKxthzBLolsIcribLPs
+	 0cbr53UHEHrE5SLD3V74SjOCYkzTDWQIB85ptlPU5hvHMQe3MwhjVI+1tqXmeOvvFX
+	 FdTIaBmiOo4Dw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 78EF956F55;
+	Wed, 23 Dec 2026 11:14:41 +0000 (UTC)
+From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
+Date: Wed, 23 Dec 2026 12:13:25 +0100
+Subject: [PATCH v2 3/4] media: venus: add MSM8937 resources
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -115,252 +83,137 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-b4-msm8937-venus-v2-3-f29e4eb6e7ec@proton.me>
+References: <20261223-b4-msm8937-venus-v2-0-f29e4eb6e7ec@proton.me>
+In-Reply-To: <20261223-b4-msm8937-venus-v2-0-f29e4eb6e7ec@proton.me>
+To: Bryan O'Donoghue <bod@kernel.org>, 
+ Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>, 
+ Devon Openheim <devopenm@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798024477; l=4128;
+ i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
+ bh=0ZwSH2IywInoKMmdqcBo+ws/Pr7jaL4yhFqpY5Vvx5o=;
+ b=U5qEVDk8Pvg9vq34AjJbirhL6XNLWr+4O56N00nrvdFdpIRlbIPb2QkN8rKMDXc4XSFmqTHwu
+ 82hfrxsVsvjClJmBPjeJ9Wt/7k27vxgg4doPTZsO1pM8GLEbD43y7Ca
+X-Developer-Key: i=devopenm@proton.me; a=ed25519;
+ pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
+X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
+ auth_id=1792
+X-Original-From: Devon Openheim <devopenm@proton.me>
+Reply-To: devopenm@proton.me
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-remove_iova_pfn_helper-v1-1-86ba615ee43e@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIAIafK2sC/y2OWwqDMBBFtyL5bsREq0ZK6T6KhETHNsVnRkNB3
- Huj9mfgwL33zEoQrAEkRbASC86gGXoP7BKQ6q36F1BTeyY84injnFML3eBAmsEpOTa9fEM7gqX
- XTCcsEZluhCC+PFpozPcYfpYn46I/UM372j9hYVq8cT5jpANEdRiL4HYIGY+oqmtv67pF2v0fp
- C6njNYiSvJUZLHO4seAGE6LaisfC/25k3Lbfry+WgfbAAAA
-X-Change-ID: 20261222-remove_iova_pfn_helper-57b41497bf99
-To: Min Ma <mamin506@gmail.com>, Lizhi Hou <lizhi.hou@amd.com>,
-        Oded Gabbay <ogabbay@kernel.org>,
-        Thierry Reding <thierry.reding@kernel.org>,
-        Mikko Perttunen <mperttunen@nvidia.com>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Jonathan Hunter <jonathanh@nvidia.com>,
-        Robin Murphy <robin.murphy@arm.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
-        Sakari Ailus <sakari.ailus@linux.intel.com>,
-        Antti Laakso <antti.laakso@linux.intel.com>,
-        "Sapre, Sarang" <sarang.sapre@intel.com>,
-        Divyamani Tripathi <divyamani.tripathi@intel.com>,
-        Manik Bajpai <manik.bajpai@intel.com>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org,
-        iommu@lists.linux.dev, linux-media@vger.kernel.org,
-        linux-staging@lists.linux.dev,
-        Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798021043; l=7984;
- i=busanna.reddy@oss.qualcomm.com; s=20260216; h=from:subject:message-id;
- bh=P9JIwcVYi4mnT4FQsfSqS3QCfWC47a2V+wZfsn/rqBk=;
- b=RSaiaX3jTwb/n/s8BnX//p6tZbOKiW/HK2V37K8XHpENirStltx+QGWJRcp3KIwbzBdw22cKe
- fRyPLteo2cABPdw3/DKk2RTB4ow5ttGQJRuQbk/SrYc4yBAN0speM8K
-X-Developer-Key: i=busanna.reddy@oss.qualcomm.com; a=ed25519;
- pk=9vmy9HahBKVAa+GBFj1yHVbz0ey/ucIs1hrlfx+qtok=
-X-Authority-Analysis: v=2.4 cv=O5OsLx9W c=1 sm=1 tr=0 ts=6b2b9fbd cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=GIdl7w8FEr79e0GhiDgA:9 a=QEXdDO2ut3YA:10
- a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-GUID: yOBuvX-QPPrvg-jGEyfWDqQjqhU_4-IY
-X-Proofpoint-ORIG-GUID: yOBuvX-QPPrvg-jGEyfWDqQjqhU_4-IY
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAzOCBTYWx0ZWRfX3I+Nmd6p9sjR
- GYEBsGxrAyhQU/NykjO+88dt+O5AEm98TWLUaS5eFbRM58Osi9mYNoIAqdWU7INcx1s0a6z0w0/
- DKVSrimLCEY215KNEjdIdNqrLWYHqp4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAzOCBTYWx0ZWRfXzarNt+kTum66
- bInjPig0kZO1T/cPsU7NDMcH1UH4EUPTuqPsDTPwCGDjU2uRcSyNXzUQjsE+e7ma4HzxCwSWAQ0
- eO7OUbDFlbe3WzbB+8ZxvrAj8OeZ+AcO8FNqTCwPEOhQNQOWdKgiuyteaC6Xqu84aRCPPI+c8Hv
- DIAN+LKqV8UotydTDVBKp2LY00hzwZVuHQxDR/f6up/4kh0Z+IkRJk2Z56D2tSyoZ5h/PemihH1
- nGsUY3Aqg5vX6P12ZDFqye8Jf6SumzJxw98dUu5FLhMMv9N5uCbHYUN4vgeyI5+f2/t3A43rEh/
- 8y2WmlQ24h+clvu9RhsLz94hBieOaCZK/6OiifZMhoBWvprS0fuIkhdi+3fvjcjdtV7tAThLBuK
- 7sJJM9c/EVwmPtGLFwk8lyrDKBVNe9VBVyxjH0TMKIJUmNfeMqwHBef/wVyR0LlgnysdCR3mXp+
- MdG7LgqqRc0pdIi59qQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_03,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 adultscore=0 phishscore=0 lowpriorityscore=0 bulkscore=0
- suspectscore=0 spamscore=0 malwarescore=0 priorityscore=1501 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230038
 
-iova_pfn() shifts an I/O virtual address to get a pfn. On the CPU side,
-a pfn is the shifted physical address, so using the same term for a
-shifted virtual address is misleading.
+From: Devon Openheim <devopenm@proton.me>
 
-Remove iova_pfn() and shift the IOVA directly in the callers.
-No functional change.
+Add MSM8937 frequency table matching ftbl_vcodec0_clk_src_msm8937 with
+worst-case encoding loads derived as floor(freq / 2316) from downstream
+qcom,profile-enc (cycles-per-mb = 2316), downstream bandwidth tables for
+encode and decode sorted descending with 10-bit columns zeroed (10-bit
+is unsupported on MSM8937), and msm8937_res using HFI_VERSION_3XX, the
+cx OPP power domain, and qcom/venus-3.0/venus.mbn, then register
+qcom,msm8937-venus in venus_dt_match[].
 
-Suggested-by: Will Deacon <will@kernel.org>
-Link: https://lore.kernel.org/all/axLKody1BAlHudmx@willie-the-truck/
-Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+Signed-off-by: Devon Openheim <devopenm@proton.me>
 ---
-This patch depends on the patch below:
-https://lore.kernel.org/all/20261120-add_iommu_ranges-v8-1-d90486973b73@oss.qualcomm.com
+ drivers/media/platform/qcom/venus/core.c | 68 ++++++++++++++++++++++++++++++++
+ 1 file changed, 68 insertions(+)
 
-That dependency patch had minor conflict with latest linux-next ToT. It might
-need a manual rebase before applying this patch.
----
- drivers/accel/amdxdna/amdxdna_iommu.c    |  4 ++--
- drivers/gpu/drm/tegra/drm.c              |  2 +-
- drivers/gpu/host1x/cdma.c                |  2 +-
- drivers/gpu/host1x/job.c                 |  2 +-
- drivers/iommu/dma-iommu.c                | 10 +++++-----
- drivers/media/pci/intel/ipu6/ipu6-dma.c  |  4 ++--
- drivers/staging/media/ipu3/ipu3-dmamap.c |  2 +-
- drivers/staging/media/ipu7/ipu7-dma.c    |  4 ++--
- include/linux/iova.h                     |  5 -----
- 9 files changed, 15 insertions(+), 20 deletions(-)
+diff --git a/drivers/media/platform/qcom/venus/core.c b/drivers/media/platform/qcom/venus/core.c
+index ad10d9746..ac27ff209 100644
+--- a/drivers/media/platform/qcom/venus/core.c
++++ b/drivers/media/platform/qcom/venus/core.c
+@@ -753,6 +753,73 @@ static const struct venus_resources msm8916_res = {
+ 	.enc_nodename = "video-encoder",
+ };
+ 
++/*
++ * Loads derived from downstream qcom,profile-enc (worst case: 2316 cycles/mb)
++ * as floor(freq / 2316); higher loads clamp to table[0].freq (360 MHz).
++ */
++static const struct freq_tbl msm8937_freq_table[] = {
++	{ 155440, 360000000 },
++	{ 138169, 320000000 },
++	{ 133234, 308571428 },
++	{ 103626, 240000000 },
++	{  71740, 166150000 },
++};
++
++static const struct bw_tbl msm8937_bw_table_enc[] = {
++	{ 244800, 841000, 0, 0, 0 },	/* 1080p @ 30 */
++	{ 216000, 740000, 0, 0, 0 },	/* 720p @ 60 */
++	{ 194400, 680000, 0, 0, 0 },	/* FWVGA @ 120 */
++	{ 144000, 496000, 0, 0, 0 },	/* VGA @ 120 */
++	{ 108000, 370000, 0, 0, 0 },	/* 720p @ 30 */
++	{  97200, 340000, 0, 0, 0 },	/* FWVGA @ 60 */
++	{  72000, 248000, 0, 0, 0 },	/* VGA @ 60 */
++	{  48600, 170000, 0, 0, 0 },	/* FWVGA @ 30 */
++	{  36000, 124000, 0, 0, 0 },	/* VGA @ 30 */
++	{  18000,  70000, 0, 0, 0 },	/* QVGA @ 60 */
++	{   9000,  35000, 0, 0, 0 },	/* QVGA @ 30 */
++};
++
++static const struct bw_tbl msm8937_bw_table_dec[] = {
++	{ 244800, 605000, 0, 0, 0 },	/* 1080p @ 30 */
++	{ 216000, 540000, 0, 0, 0 },	/* 720p @ 60 */
++	{ 194400, 484000, 0, 0, 0 },	/* FWVGA @ 120 */
++	{ 144000, 360000, 0, 0, 0 },	/* VGA @ 120 */
++	{ 108000, 270000, 0, 0, 0 },	/* 720p @ 30 */
++	{  97200, 242000, 0, 0, 0 },	/* FWVGA @ 60 */
++	{  72000, 180000, 0, 0, 0 },	/* VGA @ 60 */
++	{  48600, 121000, 0, 0, 0 },	/* FWVGA @ 30 */
++	{  36000,  90000, 0, 0, 0 },	/* VGA @ 30 */
++	{  18000,  45000, 0, 0, 0 },	/* HVGA @ 30 */
++};
++
++static const struct venus_resources msm8937_res = {
++	.freq_tbl = msm8937_freq_table,
++	.freq_tbl_size = ARRAY_SIZE(msm8937_freq_table),
++	.reg_tbl = msm8916_reg_preset,
++	.reg_tbl_size = ARRAY_SIZE(msm8916_reg_preset),
++	.bw_tbl_enc = msm8937_bw_table_enc,
++	.bw_tbl_enc_size = ARRAY_SIZE(msm8937_bw_table_enc),
++	.bw_tbl_dec = msm8937_bw_table_dec,
++	.bw_tbl_dec_size = ARRAY_SIZE(msm8937_bw_table_dec),
++	.clks = { "core", "iface", "bus", },
++	.clks_num = 3,
++	.vcodec_clks = { "vcodec0_core" },
++	.vcodec_clks_num = 1,
++	.vcodec_pmdomains = (const char *[]) { "venus", "vcodec0" },
++	.vcodec_pmdomains_num = 2,
++	.opp_pmdomain = (const char *[]) { "cx" },
++	.opp_pmdomain_num = 1,
++	.max_load = 352800, /* 1080p@30 + 720p@30 */
++	.hfi_version = HFI_VERSION_3XX,
++	.vmem_id = VIDC_RESOURCE_NONE,
++	.vmem_size = 0,
++	.vmem_addr = 0,
++	.dma_mask = 0xddc00000 - 1,
++	.fwname = "qcom/venus-3.0/venus.mbn",
++	.dec_nodename = "video-decoder",
++	.enc_nodename = "video-encoder",
++};
++
+ static const struct freq_tbl msm8939_freq_table[] = {
+ 	{ 489600, 266670000 },	/* 1080p @ 60 */
+ 	{ 244800, 133330000 },	/* 1080p @ 30 */
+@@ -1232,6 +1299,7 @@ static const struct venus_resources qcm2290_res = {
+ 
+ static const struct of_device_id venus_dt_match[] = {
+ 	{ .compatible = "qcom,msm8916-venus", .data = &msm8916_res, },
++	{ .compatible = "qcom,msm8937-venus", .data = &msm8937_res, },
+ 	{ .compatible = "qcom,msm8939-venus", .data = &msm8939_res, },
+ 	{ .compatible = "qcom,msm8996-venus", .data = &msm8996_res, },
+ 	{ .compatible = "qcom,msm8998-venus", .data = &msm8998_res, },
 
-diff --git a/drivers/accel/amdxdna/amdxdna_iommu.c b/drivers/accel/amdxdna/amdxdna_iommu.c
-index 4f245b969eef1..659f5424afb82 100644
---- a/drivers/accel/amdxdna/amdxdna_iommu.c
-+++ b/drivers/accel/amdxdna/amdxdna_iommu.c
-@@ -108,7 +108,7 @@ void amdxdna_dma_unmap_bo(struct amdxdna_dev *xdna, struct amdxdna_gem_obj *abo)
- 	if (amdxdna_iova_on(xdna)) {
- 		size = iova_align(&xdna->iovad, abo->mem.size);
- 		iommu_unmap(xdna->domain, abo->mem.dma_addr, size);
--		free_iova(&xdna->iovad, iova_pfn(&xdna->iovad, abo->mem.dma_addr));
-+		free_iova(&xdna->iovad, abo->mem.dma_addr >> iova_shift(&xdna->iovad));
- 	}
- 	abo->mem.dma_addr = AMDXDNA_INVALID_ADDR;
- }
-@@ -150,7 +150,7 @@ void amdxdna_iommu_free(struct amdxdna_dev *xdna, size_t size,
- 			void *cpu_addr, dma_addr_t dma_addr)
- {
- 	iommu_unmap(xdna->domain, dma_addr, iova_align(&xdna->iovad, size));
--	free_iova(&xdna->iovad, iova_pfn(&xdna->iovad, dma_addr));
-+	free_iova(&xdna->iovad, dma_addr >> iova_shift(&xdna->iovad));
- 	free_pages((unsigned long)cpu_addr, get_order(size));
- }
- 
-diff --git a/drivers/gpu/drm/tegra/drm.c b/drivers/gpu/drm/tegra/drm.c
-index 9fdb9e70eb0ae..c3ab1d57bb782 100644
---- a/drivers/gpu/drm/tegra/drm.c
-+++ b/drivers/gpu/drm/tegra/drm.c
-@@ -1080,7 +1080,7 @@ void tegra_drm_free(struct tegra_drm *tegra, size_t size, void *virt,
- 	if (tegra->domain) {
- 		iommu_unmap(tegra->domain, dma, size);
- 		free_iova(&tegra->carveout.domain,
--			  iova_pfn(&tegra->carveout.domain, dma));
-+			  dma >> iova_shift(&tegra->carveout.domain));
- 	}
- 
- 	free_pages((unsigned long)virt, get_order(size));
-diff --git a/drivers/gpu/host1x/cdma.c b/drivers/gpu/host1x/cdma.c
-index f6d3db2c8c395..b98bff1a41ed3 100644
---- a/drivers/gpu/host1x/cdma.c
-+++ b/drivers/gpu/host1x/cdma.c
-@@ -56,7 +56,7 @@ static void host1x_pushbuffer_destroy(struct push_buffer *pb)
- 
- 	if (host1x->domain) {
- 		iommu_unmap(host1x->domain, pb->dma, pb->alloc_size);
--		free_iova(&host1x->iova, iova_pfn(&host1x->iova, pb->dma));
-+		free_iova(&host1x->iova, pb->dma >> iova_shift(&host1x->iova));
- 	}
- 
- 	dma_free_wc(host1x->dev, pb->alloc_size, pb->mapped, pb->phys);
-diff --git a/drivers/gpu/host1x/job.c b/drivers/gpu/host1x/job.c
-index 71411bc344bbc..832894f1ac00d 100644
---- a/drivers/gpu/host1x/job.c
-+++ b/drivers/gpu/host1x/job.c
-@@ -663,7 +663,7 @@ void host1x_job_unpin(struct host1x_job *job)
- 
- 		if (!job->enable_firewall && map->size && host->domain) {
- 			iommu_unmap(host->domain, job->addr_phys[i], map->size);
--			free_iova(&host->iova, iova_pfn(&host->iova, job->addr_phys[i]));
-+			free_iova(&host->iova, job->addr_phys[i] >> iova_shift(&host->iova));
- 		}
- 
- 		host1x_bo_unpin(map);
-diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
-index 4af5371202362..e41be820ab823 100644
---- a/drivers/iommu/dma-iommu.c
-+++ b/drivers/iommu/dma-iommu.c
-@@ -819,12 +819,12 @@ static void iommu_dma_free_iova(struct iommu_domain *domain, dma_addr_t iova,
- 	if (domain->cookie_type == IOMMU_COOKIE_DMA_MSI)
- 		domain->msi_cookie->msi_iova -= size;
- 	else if (gather && gather->queued)
--		queue_iova(domain->iova_cookie, iova_pfn(iovad, iova),
--				size >> iova_shift(iovad),
--				&gather->freelist);
-+		queue_iova(domain->iova_cookie, iova >> iova_shift(iovad),
-+			   size >> iova_shift(iovad),
-+			   &gather->freelist);
- 	else
--		free_iova_fast(iovad, iova_pfn(iovad, iova),
--				size >> iova_shift(iovad));
-+		free_iova_fast(iovad, iova >> iova_shift(iovad),
-+			       size >> iova_shift(iovad));
- }
- 
- static void __iommu_dma_unmap(struct device *dev, dma_addr_t dma_addr,
-diff --git a/drivers/media/pci/intel/ipu6/ipu6-dma.c b/drivers/media/pci/intel/ipu6/ipu6-dma.c
-index e45fd5e10f186..16077a1b05f85 100644
---- a/drivers/media/pci/intel/ipu6/ipu6-dma.c
-+++ b/drivers/media/pci/intel/ipu6/ipu6-dma.c
-@@ -384,8 +384,8 @@ static struct iova *ipu7_get_fw_code_region(struct ipu6_bus_device *sys)
- 	struct ipu6_mmu *mmu = sys->mmu;
- 	unsigned long lo, hi;
- 
--	lo = iova_pfn(&mmu->dmap->iovad, IPU7_FW_CODE_REGION_START);
--	hi = iova_pfn(&mmu->dmap->iovad, IPU7_FW_CODE_REGION_END) - 1U;
-+	lo = IPU7_FW_CODE_REGION_START >> iova_shift(&mmu->dmap->iovad);
-+	hi = (IPU7_FW_CODE_REGION_END >> iova_shift(&mmu->dmap->iovad)) - 1U;
- 
- 	return reserve_iova(&mmu->dmap->iovad, lo, hi);
- }
-diff --git a/drivers/staging/media/ipu3/ipu3-dmamap.c b/drivers/staging/media/ipu3/ipu3-dmamap.c
-index ef208a059ef6b..2b649a6436606 100644
---- a/drivers/staging/media/ipu3/ipu3-dmamap.c
-+++ b/drivers/staging/media/ipu3/ipu3-dmamap.c
-@@ -153,7 +153,7 @@ void imgu_dmamap_unmap(struct imgu_device *imgu, struct imgu_css_map *map)
- 	struct iova *iova;
- 
- 	iova = find_iova(&imgu->iova_domain,
--			 iova_pfn(&imgu->iova_domain, map->daddr));
-+			 map->daddr >> iova_shift(&imgu->iova_domain));
- 	if (WARN_ON(!iova))
- 		return;
- 
-diff --git a/drivers/staging/media/ipu7/ipu7-dma.c b/drivers/staging/media/ipu7/ipu7-dma.c
-index 9a356ae3b95a5..1824a1667a87d 100644
---- a/drivers/staging/media/ipu7/ipu7-dma.c
-+++ b/drivers/staging/media/ipu7/ipu7-dma.c
-@@ -404,8 +404,8 @@ int ipu7_dma_map_sg(struct ipu7_bus_device *sys, struct scatterlist *sglist,
- 		 */
- 		unsigned long lo, hi;
- 
--		lo = iova_pfn(&mmu->dmap->iovad, IPU_FW_CODE_REGION_START);
--		hi = iova_pfn(&mmu->dmap->iovad, IPU_FW_CODE_REGION_END) - 1U;
-+		lo = IPU_FW_CODE_REGION_START >> iova_shift(&mmu->dmap->iovad);
-+		hi = (IPU_FW_CODE_REGION_END >> iova_shift(&mmu->dmap->iovad)) - 1U;
- 		iova = reserve_iova(&mmu->dmap->iovad, lo, hi);
- 		if (!iova) {
- 			dev_err(dev, "Reserve iova[%lx:%lx] failed.\n", lo, hi);
-diff --git a/include/linux/iova.h b/include/linux/iova.h
-index d2c4fd923efab..c06531b7213f2 100644
---- a/include/linux/iova.h
-+++ b/include/linux/iova.h
-@@ -75,11 +75,6 @@ static inline dma_addr_t iova_dma_addr(struct iova_domain *iovad, struct iova *i
- 	return (dma_addr_t)iova->pfn_lo << iova_shift(iovad);
- }
- 
--static inline unsigned long iova_pfn(struct iova_domain *iovad, dma_addr_t iova)
--{
--	return iova >> iova_shift(iovad);
--}
--
- #if IS_REACHABLE(CONFIG_IOMMU_IOVA)
- int iova_cache_get(void);
- void iova_cache_put(void);
+-- 
+2.56.1
 
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261222-remove_iova_pfn_helper-57b41497bf99
-prerequisite-message-id: <20261120-add_iommu_ranges-v8-1-d90486973b73@oss.qualcomm.com>
-prerequisite-patch-id: 99bdcac6ebf8b12961e5288bad65e7cd62888f91
-prerequisite-patch-id: 5ea5af6f15d0c88dab1b192d74ef4cd938e69227
-prerequisite-patch-id: 792dd9c2022019b38a169cb1e6ab84d87316b833
-prerequisite-patch-id: cda71b749bf72bc68adae87d8a34bbbb9aecc5f7
-
-Best regards,
---  
-Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
 
