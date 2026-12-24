@@ -1,78 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798098621;
-	b=FQllqn9q+yaM1qodM19YylXQSk3K6E4DiA4PqSSpzZtf6B5ekYrPVjzW0VuLxulTb95c
-	 QyWnxl5MVpN9E5+A+QHDhqcfkiptSIW9DAUH2UUo5OGP+xn7uvxERQwyx6/D/G/ppRXIt
-	 DhWHQaz+2/ezmUqYKQbK+nBYLRYHckXjL/jypFcOv+754wFr8YYlWl4xBosFWNNwcHubj
-	 C6dJnAWkSfNC2DIKI6gbYPYbpLY4wh7zNaGJre+olASaqavJRuGdj9KbA55njj87qF/u6
-	 9zN2gfRytwKzGmIqco295MSqcBN3p0A+S3Z7K96PNR55miOGeEWh4WZ0JcplUyU6D9Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798098621;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kZ9wnNH3gj5WKYpaDuPxd8mFAEa1NgTxcNH5DJT72Dg=;
-	b=jEuDRokR8lnefV9FFUwLiyN3DDjIvQW+PZItWOBO6KquLN7iPwuGX1pE0Lf6La5Tnz5Q
-	 JdSnTesO4BvhJy+DrYDeUtgewQM38iZuanIq6n29vgXoUfrEEUBwDzUi8UiCbX0as6jXd
-	 6W/BAx7NN/rajjVw8Og8AcCNzeO1cLoZNYD8WZMZcuRpS7BzzxnvTBjNkrkSmBoWRaAzQ
-	 XP7DVxMYj6Zs/xoOl1P8Fl/pS6rBeNURMYwpXFA4zLk0Wf9oUzbel8icVSRjDTIaSThv1
-	 KVQmJnhmD5Ji1UuzhTyDa+zyYmgMxOm1mhYPgNwm4oQpV3vSQWdT+5QNRFPO0WKMcig==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GiKRMI7Y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 479FC606A31F;
-	Thu, 24 Dec 2026 07:50:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GiKRMI7Y
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798098621;
-	b=qgiPnXibKnt0nkcFTuwW+BFx+kqs2MzUTxoKyymgovHSTuAPy7DRrV/785BW8jt4bPfP
-	 gA9c17KpH/hybMsPDiyf33hAlfDDjm94GX/A+WBB8lWXg9Wk6QeCwLZolzPN+JR/6uNiQ
-	 udpVS/UNzcrsKSmCVx9ZvzpB/3T3IUDuXoQGNuftwXqzwP5OIOGe2fd8X+emEkI+ZMkaY
-	 wFJwHDH7YzuBVQq0lMAehPC+kxOhEvma+aEx6C96/ucI9GkH7ZZhtxSO98ecy+uiNK3sV
-	 Iyx92aCUbpNgPnI2P12wd6zpt8EbnHVoMkpw1yBaglQBdnkUasUncYZn09FjzBMjVnQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798098621;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kZ9wnNH3gj5WKYpaDuPxd8mFAEa1NgTxcNH5DJT72Dg=;
-	b=NySgVncy8ezuY1EO+mA52K6IPBOR7NrkFAKhMjRRdp9nTCf0OE4giT5Q+zl8JvqspVBY
-	 tLz1tfLP8HKAtn+b2maVk5xntx65KyCykjfU8oKmexqJjnaPiojLmpIAj238b5LlmMhJJ
-	 4WfUkPERBOVo9SVW+SUPr3NvCdMi2iFvRWRUVm7wEp6j/bUhIhFUPc0SRYavOpNOamy9l
-	 W5CcHTPQSOQVdgYW1lF2N0gPUiCpZSNFxpf+PP3U64/VLhsxiU59sMx4rEBWXyO+0liVT
-	 2H+IMB4gjidzSV/pDXXJ6o+OFPDoWQJgeblSRLnqM4JjHHx7rDgNuMspcxPmkRbjMEA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.205
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798099662;
+	b=tMkLw/W46PVxjzeXcIKxH9emIA1ZWvR1RjMkyC1CArF5BXz/LjOOUipEudXHJf8Y/GGJ
+	 yQsbvY/nX16IQTn1CBUEc2256tFQ1bchMixFVWYnJKIv0XdcZVnYGon5ekA7qN4vMd3DY
+	 coGKddID00G9l/L1w9zmuEexu3cLSlcjU7UJKE2j+WZjwFxNKQlH9MwCPYMJa8csO3IM9
+	 wtTKQorNMGJPvMRiiHLblVvky9tN4SUADcsFsa2kAIp4s4rkdkvoYfng/fICVkNRbKC1D
+	 c2+WnbtShNR6n2pZMFUlKg5NtZ/lk+ftMm+EGsbodvZ+Lomt4doizaMUm1NFSFfYM8A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798099662;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=ivVap2ss6y8GswxDMy9xnOiAs8Z7SlRel7boajbCzus=;
+	b=ne6/OERn9qBHoifdoHyoItfBxnfVN8Dp/nZLm2f5lor+62achFh3jXF3eeHRnTmyujwk
+	 CnXc2BCg7+ueLDGwT3H6roO1QtYOS5bBBiecgeHXOVgTZgoLP3a4UovD11bFXWsupIhqC
+	 9uoAZvHEAY5lxgybuzeC5BQsUF60cnT8pvHwsyRT57UeXCW0IrQjXn4Fi3hNC13h4/roI
+	 rRsuL9v8RdeVze4FbeuFsEPN0Gvjf+1ZU8Sy5tmfjAgr/sA0PITGeci/mJhhqPxMO0rPv
+	 hIETUMXZGWOAWgihNnzzriv7REk+tgaQ+03UmJLmRkZ3xNc/mbjz4fOxt4V7dIW3VUA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.205
+Received: from mail-oi1-f205.google.com (mail-oi1-f205.google.com [209.85.167.205])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7269F1F000DA;
-	Thu, 24 Dec 2026 07:50:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798098621;
-	bh=kZ9wnNH3gj5WKYpaDuPxd8mFAEa1NgTxcNH5DJT72Dg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GiKRMI7YuIuFcpUYUQ1Jx0WXHkzYSwNCqOT5HZ8wQ1+3vzhuwa0R0wqzobOO0dHZR
-	 k9cAdAT220WjkCzV4Js8HJX83rUO7eS+yyaddEFGRkXglPjjJYa3VRar7EXfNn4l/O
-	 NjAaBO53Xf4Qj7K9k199Nru81O3FxhJcPS2dC21Rfj+v7+afwLAI1Zt28645AqzHl0
-	 VXuQ3PZBXnS2q0NI0+dNZPBIMcEmHiKWJXk6ODIxjNEokeh9rEU8B+sAD/x7q8NXbm
-	 SuuyHDDUimBUfOU2n73HU2wp3zVUe//Yt0BkkYyLHmoVz0PNyYDj0N6/sQuyOrLrYO
-	 Jpb1kG+hQtNcw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EF67F573EF;
-	Thu, 24 Dec 2026 07:50:19 +0000 (UTC)
-From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Date: Thu, 24 Dec 2026 08:50:18 +0100
-Subject: [PATCH v3 1/6] dt-bindings: media: qcom: Document MSM8937 Venus
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4F9A606A327
+	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 08:07:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4F9A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f205.google.com with SMTP id 5614622812f47-5804343488cso3219174b6e.1
+        for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 00:07:41 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798099660; x=1798704460;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ivVap2ss6y8GswxDMy9xnOiAs8Z7SlRel7boajbCzus=;
+        b=FEFfB2nWzHvM4Md2gioRKFZy4v1wky10dhtIOMsYZEOKQ2w3R32jIKkPg/Of0C0bzo
+         mlbFU5xdqCL0DtIHBXQW3qPbxvmTJMMcX4H2ERrkVldrBYaBffJQuxukj7dMVBOfy/IV
+         2Cp+SXLMKpkSKLL4LBYf1dmM2xdl+OX1Jpofx9JGCZg17fPTkpmOE/O8HW/enVRwpHJk
+         Hun1Fth1ToNKWCx+JYj6SYuof+ZdPbMlUezAKcoxLFBKaThPuFzQ4BRT036+fX9tebE/
+         QRxPAUc/y2ral3N4YSf6XNwlRY/BCCJv8wZLXGePyI0vTl1CJQcoUP64LN3c71G+KZJF
+         okeg==
+X-Forwarded-Encrypted: i=1; AL+hErGnJDcX8OkGoPcAKB+Buml3p8AloJNEwS69PcHMJqHEcKMaAbEkOgAjXBKRLtKM4szdPXUiYFgBvw7hSg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEb8/QqCLuYDWTi1zb6HZYaM3pMSQ1T2+EAMm67ParELOgo6TWp
+	Qpf7TXDLD3bcukw1lgSmNBMvHYa/nB7nzpFFnHVK5b0TYuC9Y33y5Rl9SR3b4975JfozSsEA/N+
+	wFfIeTmQt+i+tp2uegNkWS0W/+F1SmkvoV63b7H1yKh0LuKDNgWqvrp9cyEc=
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -82,162 +58,227 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-b4-msm8937-venus-v3-1-9e01cb0176b4@proton.me>
-References: <20261224-b4-msm8937-venus-v3-0-9e01cb0176b4@proton.me>
-In-Reply-To: <20261224-b4-msm8937-venus-v3-0-9e01cb0176b4@proton.me>
-To: Bryan O'Donoghue <bod@kernel.org>, 
- Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- =?utf-8?q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>, 
- Devon Openheim <devopenm@proton.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798098618; l=3510;
- i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=5jy+EIpeSSCsfquWSavAdIDY44Xj+gEZQrftxP9CIwk=;
- b=+OKuIdf3uMHRTmplNG4Qxydg/9y7rZ5x93o3KDl3l+G9V8SRFzLVlWIf5kUZUvgLVe5UfF6Br
- MmofE0PkEzVC48nDH/B13rsNAqPQdOWgNMufGL99eFOKTkk4ndzyMT4
-X-Developer-Key: i=devopenm@proton.me; a=ed25519;
- pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
-X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
- auth_id=1792
-X-Original-From: Devon Openheim <devopenm@proton.me>
-Reply-To: devopenm@proton.me
-Content-Transfer-Encoding: 7bit
+X-Received: by 2002:a05:6808:2f19:b0:57e:812d:612e with SMTP id
+ 5614622812f47-5892cc7e124mr6301308b6e.10.1798099660790; Thu, 24 Dec 2026
+ 00:07:40 -0800 (PST)
+Date: Thu, 24 Dec 2026 00:07:40 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2cd2cc.eb87b31e.378437.001b.GAE@google.com>
+Subject: [syzbot] [media?] KMSAN: uninit-value in dvb_register_frontend
+From: syzbot <syzbot+de61d8634de82280b12d@syzkaller.appspotmail.com>
+To: darron@kewl.org, hverkuil+cisco@kernel.org, linux-kernel@vger.kernel.org, 
+	linux-media@vger.kernel.org, mchehab@kernel.org, mchehab@redhat.com, 
+	ribalda@chromium.org, stoth@linuxtv.org, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-From: Devon Openheim <devopenm@proton.me>
+Hello,
 
-Add a device tree binding schema for the Venus video encode and decode
-accelerator on Qualcomm MSM8937, modeled on qcom,qcm2290-venus.yaml with
-4 clocks (core, iface, bus, vcodec0_core), 3 power domains (venus,
-vcodec0, cx), iommus, memory-region, operating-points-v2, and optional
-interconnects.
+syzbot found the following issue on:
 
-Signed-off-by: Devon Openheim <devopenm@proton.me>
+HEAD commit:    204d9a62039b Merge tag 'liveupdate-v7.5-rc1' of git://git...
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=157f4365580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=e827de4d0c646b4
+dashboard link: https://syzkaller.appspot.com/bug?extid=de61d8634de82280b12d
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+
+Unfortunately, I don't have any reproducer for this issue yet.
+
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/8ab3b45173a6/disk-204d9a62.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/e76b1142288d/vmlinux-204d9a62.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/1520606c3d42/bzImage-204d9a62.xz
+
+The issue was bisected by AI to:
+
+commit 363c35fc448943c3d6121332d28bcda2d2fbf87c
+Author: Steven Toth <stoth@linuxtv.org>
+Date:   Sat Oct 11 14:05:50 2008 +0000
+
+    V4L/DVB (9222): S2API: Add Multiple-frontend on a single adapter support.
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=ddb3e3f3-7bd8-453e-a8c0-0e6a0a0c3f10
+
+AI-generated root cause summary:
+ttusbdecfe_dvbt_attach() (and identically ttusbdecfe_dvbs_attach()) in
+drivers/media/usb/ttusb-dec/ttusbdecfe.c allocates struct ttusbdecfe_state
+(which embeds struct dvb_frontend frontend) using kmalloc_obj() instead of
+kzalloc_obj(), leaving most fields of state->frontend uninitialized. The attach
+functions only populate frontend.ops and frontend.demodulator_priv, and
+dvb_register_frontend() only initializes refcount, dvb, frontend_priv, and the
+pre-strength portion of dtv_property_cache, leaving id, exit, tuner_priv,
+sec_priv, analog_demod_priv, callback, and the eight struct dtv_fe_stats fields
+in dtv_property_cache uninitialized. When dvb_register_frontend() logs the
+registration message at line 3070, it reads the uninitialized fe->id, triggering
+the KMSAN uninit-value report. The same uninitialized allocation also exposes
+the eight uninitialized struct dtv_fe_stats fields (296 bytes from kmalloc-2k)
+to userspace via the FE_GET_PROPERTY ioctl.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=de61d8634de82280b12d
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+de61d8634de82280b12d@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 363c35fc4489 ("V4L/DVB (9222): S2API: Add Multiple-frontend on a single adapter support.")
+
+usb 8-1: config 1 interface 0 altsetting 0 has 2 endpoint descriptors, different from the interface descriptor's value: 5
+usb 8-1: New USB device strings: Mfr=0, Product=0, SerialNumber=0
+dvbdev: DVB: registering new adapter (DEC2000-t)
+=====================================================
+BUG: KMSAN: uninit-value in dvb_register_frontend+0x71e/0x770 drivers/media/dvb-core/dvb_frontend.c:3070
+ dvb_register_frontend+0x71e/0x770 drivers/media/dvb-core/dvb_frontend.c:3070
+ ttusb_dec_probe+0x2c79/0x4490 drivers/media/usb/ttusb-dec/ttusb_dec.c:1695
+ usb_probe_interface+0xd4b/0x13f0 drivers/usb/core/driver.c:399
+ call_driver_probe drivers/base/dd.c:-1 [inline]
+ really_probe+0x4c5/0xc60 drivers/base/dd.c:715
+ __driver_probe_device+0x2d1/0x3d0 drivers/base/dd.c:877
+ driver_probe_device+0x70/0x8f0 drivers/base/dd.c:907
+ __device_attach_driver+0x54d/0x980 drivers/base/dd.c:1038
+ bus_for_each_drv+0x3e3/0x680 drivers/base/bus.c:500
+ __device_attach+0x2ec/0x620 drivers/base/dd.c:1142
+ device_initial_probe+0x123/0x1e0 drivers/base/dd.c:1201
+ __bus_probe_device+0x282/0x530 drivers/base/bus.c:666
+ bus_probe_device+0x1e/0x30 drivers/base/bus.c:684
+ device_add+0x1653/0x1cd0 drivers/base/core.c:3800
+ usb_set_configuration+0x35bf/0x3cc0 drivers/usb/core/message.c:2280
+ usb_generic_driver_probe+0xfc/0x290 drivers/usb/core/generic.c:250
+ usb_probe_device+0x395/0x670 drivers/usb/core/driver.c:293
+ call_driver_probe drivers/base/dd.c:-1 [inline]
+ really_probe+0x4c5/0xc60 drivers/base/dd.c:715
+ __driver_probe_device+0x2d1/0x3d0 drivers/base/dd.c:877
+ driver_probe_device+0x70/0x8f0 drivers/base/dd.c:907
+ __device_attach_driver+0x54d/0x980 drivers/base/dd.c:1038
+ bus_for_each_drv+0x3e3/0x680 drivers/base/bus.c:500
+ __device_attach+0x2ec/0x620 drivers/base/dd.c:1142
+ device_initial_probe+0x123/0x1e0 drivers/base/dd.c:1201
+ __bus_probe_device+0x282/0x530 drivers/base/bus.c:666
+ bus_probe_device+0x1e/0x30 drivers/base/bus.c:684
+ device_add+0x1653/0x1cd0 drivers/base/core.c:3800
+ usb_new_device+0x1052/0x2120 drivers/usb/core/hub.c:2713
+ hub_port_connect drivers/usb/core/hub.c:5585 [inline]
+ hub_port_connect_change drivers/usb/core/hub.c:5725 [inline]
+ port_event drivers/usb/core/hub.c:5889 [inline]
+ hub_event+0x55f9/0x7580 drivers/usb/core/hub.c:5971
+ process_one_work kernel/workqueue.c:3522 [inline]
+ process_scheduled_works+0xed0/0x1f00 kernel/workqueue.c:3606
+ worker_thread+0xee0/0x1580 kernel/workqueue.c:3687
+ kthread+0x54b/0x600 kernel/kthread.c:436
+ ret_from_fork+0x202/0x8c0 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+Uninit was stored to memory at:
+ dvb_register_frontend+0x717/0x770 drivers/media/dvb-core/dvb_frontend.c:3072
+ ttusb_dec_probe+0x2c79/0x4490 drivers/media/usb/ttusb-dec/ttusb_dec.c:1695
+ usb_probe_interface+0xd4b/0x13f0 drivers/usb/core/driver.c:399
+ call_driver_probe drivers/base/dd.c:-1 [inline]
+ really_probe+0x4c5/0xc60 drivers/base/dd.c:715
+ __driver_probe_device+0x2d1/0x3d0 drivers/base/dd.c:877
+ driver_probe_device+0x70/0x8f0 drivers/base/dd.c:907
+ __device_attach_driver+0x54d/0x980 drivers/base/dd.c:1038
+ bus_for_each_drv+0x3e3/0x680 drivers/base/bus.c:500
+ __device_attach+0x2ec/0x620 drivers/base/dd.c:1142
+ device_initial_probe+0x123/0x1e0 drivers/base/dd.c:1201
+ __bus_probe_device+0x282/0x530 drivers/base/bus.c:666
+ bus_probe_device+0x1e/0x30 drivers/base/bus.c:684
+ device_add+0x1653/0x1cd0 drivers/base/core.c:3800
+ usb_set_configuration+0x35bf/0x3cc0 drivers/usb/core/message.c:2280
+ usb_generic_driver_probe+0xfc/0x290 drivers/usb/core/generic.c:250
+ usb_probe_device+0x395/0x670 drivers/usb/core/driver.c:293
+ call_driver_probe drivers/base/dd.c:-1 [inline]
+ really_probe+0x4c5/0xc60 drivers/base/dd.c:715
+ __driver_probe_device+0x2d1/0x3d0 drivers/base/dd.c:877
+ driver_probe_device+0x70/0x8f0 drivers/base/dd.c:907
+ __device_attach_driver+0x54d/0x980 drivers/base/dd.c:1038
+ bus_for_each_drv+0x3e3/0x680 drivers/base/bus.c:500
+ __device_attach+0x2ec/0x620 drivers/base/dd.c:1142
+ device_initial_probe+0x123/0x1e0 drivers/base/dd.c:1201
+ __bus_probe_device+0x282/0x530 drivers/base/bus.c:666
+ bus_probe_device+0x1e/0x30 drivers/base/bus.c:684
+ device_add+0x1653/0x1cd0 drivers/base/core.c:3800
+ usb_new_device+0x1052/0x2120 drivers/usb/core/hub.c:2713
+ hub_port_connect drivers/usb/core/hub.c:5585 [inline]
+ hub_port_connect_change drivers/usb/core/hub.c:5725 [inline]
+ port_event drivers/usb/core/hub.c:5889 [inline]
+ hub_event+0x55f9/0x7580 drivers/usb/core/hub.c:5971
+ process_one_work kernel/workqueue.c:3522 [inline]
+ process_scheduled_works+0xed0/0x1f00 kernel/workqueue.c:3606
+ worker_thread+0xee0/0x1580 kernel/workqueue.c:3687
+ kthread+0x54b/0x600 kernel/kthread.c:436
+ ret_from_fork+0x202/0x8c0 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+Uninit was created at:
+ slab_post_alloc_hook mm/slub.c:4785 [inline]
+ slab_alloc_node mm/slub.c:5093 [inline]
+ __kmalloc_cache_noprof+0x51f/0x1100 mm/slub.c:5746
+ _kmalloc_noprof include/linux/slab.h:984 [inline]
+ ttusbdecfe_dvbt_attach+0x5d/0x1b0 drivers/media/usb/ttusb-dec/ttusbdecfe.c:201
+ ttusb_dec_probe+0x2279/0x4490 drivers/media/usb/ttusb-dec/ttusb_dec.c:1686
+ usb_probe_interface+0xd4b/0x13f0 drivers/usb/core/driver.c:399
+ call_driver_probe drivers/base/dd.c:-1 [inline]
+ really_probe+0x4c5/0xc60 drivers/base/dd.c:715
+ __driver_probe_device+0x2d1/0x3d0 drivers/base/dd.c:877
+ driver_probe_device+0x70/0x8f0 drivers/base/dd.c:907
+ __device_attach_driver+0x54d/0x980 drivers/base/dd.c:1038
+ bus_for_each_drv+0x3e3/0x680 drivers/base/bus.c:500
+ __device_attach+0x2ec/0x620 drivers/base/dd.c:1142
+ device_initial_probe+0x123/0x1e0 drivers/base/dd.c:1201
+ __bus_probe_device+0x282/0x530 drivers/base/bus.c:666
+ bus_probe_device+0x1e/0x30 drivers/base/bus.c:684
+ device_add+0x1653/0x1cd0 drivers/base/core.c:3800
+ usb_set_configuration+0x35bf/0x3cc0 drivers/usb/core/message.c:2280
+ usb_generic_driver_probe+0xfc/0x290 drivers/usb/core/generic.c:250
+ usb_probe_device+0x395/0x670 drivers/usb/core/driver.c:293
+ call_driver_probe drivers/base/dd.c:-1 [inline]
+ really_probe+0x4c5/0xc60 drivers/base/dd.c:715
+ __driver_probe_device+0x2d1/0x3d0 drivers/base/dd.c:877
+ driver_probe_device+0x70/0x8f0 drivers/base/dd.c:907
+ __device_attach_driver+0x54d/0x980 drivers/base/dd.c:1038
+ bus_for_each_drv+0x3e3/0x680 drivers/base/bus.c:500
+ __device_attach+0x2ec/0x620 drivers/base/dd.c:1142
+ device_initial_probe+0x123/0x1e0 drivers/base/dd.c:1201
+ __bus_probe_device+0x282/0x530 drivers/base/bus.c:666
+ bus_probe_device+0x1e/0x30 drivers/base/bus.c:684
+ device_add+0x1653/0x1cd0 drivers/base/core.c:3800
+ usb_new_device+0x1052/0x2120 drivers/usb/core/hub.c:2713
+ hub_port_connect drivers/usb/core/hub.c:5585 [inline]
+ hub_port_connect_change drivers/usb/core/hub.c:5725 [inline]
+ port_event drivers/usb/core/hub.c:5889 [inline]
+ hub_event+0x55f9/0x7580 drivers/usb/core/hub.c:5971
+ process_one_work kernel/workqueue.c:3522 [inline]
+ process_scheduled_works+0xed0/0x1f00 kernel/workqueue.c:3606
+ worker_thread+0xee0/0x1580 kernel/workqueue.c:3687
+ kthread+0x54b/0x600 kernel/kthread.c:436
+ ret_from_fork+0x202/0x8c0 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+CPU: 1 UID: 0 PID: 819 Comm: kworker/1:2 Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+Workqueue: usb_hub_wq hub_event
+=====================================================
+
+
 ---
- .../bindings/media/qcom,msm8937-venus.yaml         | 106 +++++++++++++++++++++
- 1 file changed, 106 insertions(+)
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/Documentation/devicetree/bindings/media/qcom,msm8937-venus.yaml b/Documentation/devicetree/bindings/media/qcom,msm8937-venus.yaml
-new file mode 100644
-index 000000000..49f1ae0b5
---- /dev/null
-+++ b/Documentation/devicetree/bindings/media/qcom,msm8937-venus.yaml
-@@ -0,0 +1,106 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/media/qcom,msm8937-venus.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Qualcomm MSM8937 Venus video encode and decode accelerators
-+
-+maintainers:
-+  - Devon Openheim <devopenm@proton.me>
-+
-+description:
-+  The Venus IP is a video encode and decode accelerator present
-+  on Qualcomm platforms.
-+
-+allOf:
-+  - $ref: qcom,venus-common.yaml#
-+
-+properties:
-+  compatible:
-+    const: qcom,msm8937-venus
-+
-+  clocks:
-+    maxItems: 4
-+
-+  clock-names:
-+    items:
-+      - const: core
-+      - const: iface
-+      - const: bus
-+      - const: vcodec0_core
-+
-+  power-domains:
-+    maxItems: 3
-+
-+  power-domain-names:
-+    items:
-+      - const: venus
-+      - const: vcodec0
-+      - const: cx
-+
-+  iommus:
-+    maxItems: 1
-+
-+  interconnects:
-+    maxItems: 2
-+
-+  interconnect-names:
-+    items:
-+      - const: video-mem
-+      - const: cpu-cfg
-+
-+  operating-points-v2: true
-+
-+  opp-table:
-+    type: object
-+
-+required:
-+  - compatible
-+  - power-domain-names
-+  - iommus
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/clock/qcom,gcc-msm8917.h>
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/power/qcom-rpmpd.h>
-+
-+    video-codec@1d00000 {
-+        compatible = "qcom,msm8937-venus";
-+        reg = <0x01d00000 0xff000>;
-+        clocks = <&gcc GCC_VENUS0_VCODEC0_CLK>,
-+                 <&gcc GCC_VENUS0_AHB_CLK>,
-+                 <&gcc GCC_VENUS0_AXI_CLK>,
-+                 <&gcc GCC_VENUS0_CORE0_VCODEC0_CLK>;
-+        clock-names = "core",
-+                      "iface",
-+                      "bus",
-+                      "vcodec0_core";
-+        interrupts = <GIC_SPI 44 IRQ_TYPE_LEVEL_HIGH>;
-+        power-domains = <&gcc VENUS_GDSC>,
-+                        <&gcc VENUS_CORE0_GDSC>,
-+                        <&rpmpd RPMPD_VDDCX>;
-+        power-domain-names = "venus",
-+                             "vcodec0",
-+                             "cx";
-+        iommus = <&apps_iommu 0x16>;
-+        memory-region = <&venus_mem>;
-+        operating-points-v2 = <&venus_opp_table>;
-+
-+        venus_opp_table: opp-table {
-+            compatible = "operating-points-v2";
-+
-+            opp-166150000 {
-+                opp-hz = /bits/ 64 <166150000>;
-+                required-opps = <&rpmpd_opp_min_svs>;
-+            };
-+
-+            opp-360000000 {
-+                opp-hz = /bits/ 64 <360000000>;
-+                required-opps = <&rpmpd_opp_turbo>;
-+            };
-+        };
-+    };
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
--- 
-2.56.1
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
 
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
