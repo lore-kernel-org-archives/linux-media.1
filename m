@@ -1,54 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.205
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798099662;
-	b=tMkLw/W46PVxjzeXcIKxH9emIA1ZWvR1RjMkyC1CArF5BXz/LjOOUipEudXHJf8Y/GGJ
-	 yQsbvY/nX16IQTn1CBUEc2256tFQ1bchMixFVWYnJKIv0XdcZVnYGon5ekA7qN4vMd3DY
-	 coGKddID00G9l/L1w9zmuEexu3cLSlcjU7UJKE2j+WZjwFxNKQlH9MwCPYMJa8csO3IM9
-	 wtTKQorNMGJPvMRiiHLblVvky9tN4SUADcsFsa2kAIp4s4rkdkvoYfng/fICVkNRbKC1D
-	 c2+WnbtShNR6n2pZMFUlKg5NtZ/lk+ftMm+EGsbodvZ+Lomt4doizaMUm1NFSFfYM8A==
+	t=1798099928;
+	b=yJ+NZf+6x3Gz0bh/BgmM13vSox8QZonwnK70smVyGgDwDF1ld9FcRQzeMLWs1UGBjnX8
+	 HM5orGFOklMJRyUApv8IBTYcYA8Gm7LdM3NqUtf93ANcpciDKebKHScsEHVSAmTyJuU8F
+	 L5gvliZ1cip9jGp2LOTWoeVXJkL4eAjUviJcrmjaGIRKHvF11rDEZDuJTellI1qGk3Ijt
+	 /GDwwWRytA4xq2VS+v5CYRI8NvsxkVdhMinfPK+901XGOqKiUsZZLgNNck6qXSZoNrAQq
+	 BtDxs1n0Ny3hve9V8GOc/gzEj+BllgdwrAoKriF8Cu8QWvR9CTawro7l21ggDeTwxWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798099662;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=ivVap2ss6y8GswxDMy9xnOiAs8Z7SlRel7boajbCzus=;
-	b=ne6/OERn9qBHoifdoHyoItfBxnfVN8Dp/nZLm2f5lor+62achFh3jXF3eeHRnTmyujwk
-	 CnXc2BCg7+ueLDGwT3H6roO1QtYOS5bBBiecgeHXOVgTZgoLP3a4UovD11bFXWsupIhqC
-	 9uoAZvHEAY5lxgybuzeC5BQsUF60cnT8pvHwsyRT57UeXCW0IrQjXn4Fi3hNC13h4/roI
-	 rRsuL9v8RdeVze4FbeuFsEPN0Gvjf+1ZU8Sy5tmfjAgr/sA0PITGeci/mJhhqPxMO0rPv
-	 hIETUMXZGWOAWgihNnzzriv7REk+tgaQ+03UmJLmRkZ3xNc/mbjz4fOxt4V7dIW3VUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798099928;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=PfAPS1RqOb5xWYUReqzGG3BwZHRviF5u28Pd215x8p8=;
+	b=hQyahE+99xWj3XrUgzHfavmLGi+Ps/iVyA0SJO5h6/dl/+CejnO8SvIkTGXCbKQtlU4e
+	 fp7japTw1D4ACNpSPsWvil08h57ZW6siiivY92ZOAG5H6r644HIIyqvsc7Cm1ZMwOduIK
+	 0VbGIuSH41+SQAOSxZTOWo1Pw5s9U4Ni4Xpxl2giZQl062Dex2+dnLH/SgbKvcSboxIsJ
+	 DKrcB6jnz0RJ87XhYspmO11/d8NbgPLBAVM6we9yD7oLyFkhb9A3HHbC0Ttxflktc6SQ3
+	 aBrsEXhS9+TCPpsIMQRQcN6LEHzIa6KtNx5/JRdxK14UmHkDtSm8AHFBJs/snstTzyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.205
-Received: from mail-oi1-f205.google.com (mail-oi1-f205.google.com [209.85.167.205])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fFEroQ6l;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A1nO4Q35;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4F9A606A327
-	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 08:07:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4F9A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f205.google.com with SMTP id 5614622812f47-5804343488cso3219174b6e.1
-        for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 00:07:41 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798099660; x=1798704460;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0FDE606A324
+	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 08:12:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0FDE606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fFEroQ6l;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A1nO4Q35
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5SUQ53722000
+	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 08:12:06 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	PfAPS1RqOb5xWYUReqzGG3BwZHRviF5u28Pd215x8p8=; b=fFEroQ6lVjjndqrC
+	3nmcycBtSbCt7r1henrxKevHHBBhxSlPSQ+TlA+d3LuKkXrqoNqipw+dJS9mcJ88
+	d8IYuhhLhue3pJP6JDzwoGE6dCxlVQTmwsIS3E7mJVch/BPVZACX74qOPJwQkJiD
+	01UfkIKJes6B/N+Zz2uGqIcnD5T9rdv8EUnHLprLuzE+T5hfkE8ovX8h5KMCIqxL
+	qc/x5KuVFwfMaK/psrMOuP9XVqYVlbuaStURaryBsZA2kXZK19EEpL6R7sRG5/Dv
+	eqgcFJuQBHkJ6iOw8tsR/FWT3tOnl7BnIN5s7G7dMBR7Ly50qb5xHS3/6ei1CID8
+	Oh7HoQ==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrfbctxkc-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 08:12:06 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b933ce3f96so2281957a91.0
+        for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 00:12:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798099925; x=1798704725; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ivVap2ss6y8GswxDMy9xnOiAs8Z7SlRel7boajbCzus=;
-        b=FEFfB2nWzHvM4Md2gioRKFZy4v1wky10dhtIOMsYZEOKQ2w3R32jIKkPg/Of0C0bzo
-         mlbFU5xdqCL0DtIHBXQW3qPbxvmTJMMcX4H2ERrkVldrBYaBffJQuxukj7dMVBOfy/IV
-         2Cp+SXLMKpkSKLL4LBYf1dmM2xdl+OX1Jpofx9JGCZg17fPTkpmOE/O8HW/enVRwpHJk
-         Hun1Fth1ToNKWCx+JYj6SYuof+ZdPbMlUezAKcoxLFBKaThPuFzQ4BRT036+fX9tebE/
-         QRxPAUc/y2ral3N4YSf6XNwlRY/BCCJv8wZLXGePyI0vTl1CJQcoUP64LN3c71G+KZJF
-         okeg==
-X-Forwarded-Encrypted: i=1; AL+hErGnJDcX8OkGoPcAKB+Buml3p8AloJNEwS69PcHMJqHEcKMaAbEkOgAjXBKRLtKM4szdPXUiYFgBvw7hSg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEb8/QqCLuYDWTi1zb6HZYaM3pMSQ1T2+EAMm67ParELOgo6TWp
-	Qpf7TXDLD3bcukw1lgSmNBMvHYa/nB7nzpFFnHVK5b0TYuC9Y33y5Rl9SR3b4975JfozSsEA/N+
-	wFfIeTmQt+i+tp2uegNkWS0W/+F1SmkvoV63b7H1yKh0LuKDNgWqvrp9cyEc=
+        bh=PfAPS1RqOb5xWYUReqzGG3BwZHRviF5u28Pd215x8p8=;
+        b=A1nO4Q35fA1M9kyX4mHF5YXCwY5cWAb7G/h7ABsx+Za8vivfei+nuT62Uym0E58Q+T
+         /7Dv0xRYyxTiTndN4ETX6fqodUV4muaQI55rfX2SPTssrkW10PtbBI/IjiXPvfjiEMdg
+         Fz1pIXUehnYXtbdc2GEvF0zlywNl6NIDczCvQvL1v4tVl9qiN8SzCSJCWvB8LiwyItNo
+         36NvOHxS/8cDfTnLrSGS90XgIln2EuzDWwiHqbbdVcV0r9t6OVMzBRHHM4fizhN/7Uwu
+         X/EHNo5iOQZzFdI1ElRYxKZme0kd1L61CX81QphZOla5U1IIz4wEEVyvcklXgIcl21zR
+         UEkw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798099925; x=1798704725;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PfAPS1RqOb5xWYUReqzGG3BwZHRviF5u28Pd215x8p8=;
+        b=ikk1mMH1jLPvXxSFL+O9iq6iwTI/CmpMP1QMssLUtfcNvAS0LyGYwTUz0bkibg4jo0
+         Uw5496jqfIXu522IaushbrlV13cm+RQ8ZcOzVowOLs1DrebTMru7xrocbftAB7QRc6rJ
+         45lCZDFR2H9F6FtmdyzbbNBwYvjXjk5LK4hoJB2+7QIULXhzas0TaQnrfC9ozqoV2Igz
+         thTgcb1fMan5MpVXwBEX/eJV0CMCvneYAYl5We3gdyLCpc5Bi/gnKlXTOsT/ZFMCRP2Z
+         93soNipBzcqjsyVDsd8og5xLny+NIYHVfS9SPD9S15L51fho+SGMDiFwr1oxGWsRoFZF
+         kr5Q==
+X-Gm-Message-State: AB4q+uGMKbLwcVjAxoeVpM65VQeSWxdp8BK4ouE/l13NV9c9InkErU4t
+	ZR9qm8G2i+ER084GeNJDNvqE1bXrTwZavuLFZx+ukvV8PaOpx7BYxZo/0h3J4BkYfmOtwUG87D8
+	a8WTxinspneRxcBxtazppHcJVlhBDSrkGp/ZrFo/F32Jc5SwPq8nyrXOD/xRo0/Xu+g==
+X-Gm-Gg: AZFdTZe3qFlwgyEUGInJ3T/gYFeFyEkwRdNmB1PrnFt9xlIawLT78pT4eKBl2c4IHR/
+	0eSE+QEycxbccOQ9uV08bFG4MPbUzwZsiKPB62sraU+lmq7xyoBEib0ORu2j7ESCD/EwxA+IUd9
+	a0+WvsVPGI8MUQ954wDOQzPmeuYRGnh62/9PT1Kz/HF/wKpO5mqz4uvSz3lm5hOWAIVplr1J6U+
+	JHUh8wDdEe3UBcEWVvbDIl9/1TuQ8uhNTZoAKPgG8ybLp1tfKitnb5oYhn8i/4Df0zJ3bJ3b0Jb
+	109jDX90xxwiBvjfgs+F2EDsibWVgDZp1Q1oe//4s0enNWHD2DN8vX+CNYEWKl0bRNIeaFQbomp
+	FX1ST2q8u7rDeN+b8o+HW8O80tMuottRRAzPfm6QIfWfDEZ78l61b7cY80G9ErcuUueMiKbcEIP
+	dpjIYl5mrYDysm
+X-Received: by 2002:a17:90b:4c48:b0:3bb:2cd2:8ca8 with SMTP id 98e67ed59e1d1-3bbbb436914mr5912411a91.28.1798099925409;
+        Thu, 24 Dec 2026 00:12:05 -0800 (PST)
+X-Received: by 2002:a17:90b:4c48:b0:3bb:2cd2:8ca8 with SMTP id 98e67ed59e1d1-3bbbb436914mr5912369a91.28.1798099924773;
+        Thu, 24 Dec 2026 00:12:04 -0800 (PST)
+Received: from [192.168.0.6] ([183.82.187.43])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c27e43c6sm25550342a91.12.2026.12.24.00.11.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 00:12:04 -0800 (PST)
+Message-ID: <6ef6fa97-b6bf-4859-a13c-a192f4f5e8a4@oss.qualcomm.com>
+Date: Thu, 24 Dec 2026 13:41:57 +0530
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -58,227 +114,122 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:2f19:b0:57e:812d:612e with SMTP id
- 5614622812f47-5892cc7e124mr6301308b6e.10.1798099660790; Thu, 24 Dec 2026
- 00:07:40 -0800 (PST)
-Date: Thu, 24 Dec 2026 00:07:40 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2cd2cc.eb87b31e.378437.001b.GAE@google.com>
-Subject: [syzbot] [media?] KMSAN: uninit-value in dvb_register_frontend
-From: syzbot <syzbot+de61d8634de82280b12d@syzkaller.appspotmail.com>
-To: darron@kewl.org, hverkuil+cisco@kernel.org, linux-kernel@vger.kernel.org, 
-	linux-media@vger.kernel.org, mchehab@kernel.org, mchehab@redhat.com, 
-	ribalda@chromium.org, stoth@linuxtv.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/3] media: iris: Skip redundant decoder input config
+ params
+To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Vedang Nagar <quic_vnagar@quicinc.com>,
+        Hans Verkuil <hverkuil@kernel.org>,
+        Stefan Schmidt <stefan.schmidt@linaro.org>,
+        Hans Verkuil <hverkuil+cisco@kernel.org>,
+        Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>, stable@vger.kernel.org,
+        Shigeaki Asai <asai.6265@gmail.com>
+References: <20261218-fix_dec_seek-v4-0-e05542fc5440@oss.qualcomm.com>
+ <20261218-fix_dec_seek-v4-1-e05542fc5440@oss.qualcomm.com>
+Content-Language: en-US
+From: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
+In-Reply-To: <20261218-fix_dec_seek-v4-1-e05542fc5440@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAzMiBTYWx0ZWRfX/9XntDSMfdgV
+ 7z/JZ7wFGdCbpNcOptdDmF6kp2ZC47FxCBzbV0/oQ4wyiliBEWmfhnZRHEw/GZxB22lhVOTOELz
+ 3lQ9FPTtnNbgVXRQtwFMMvMOjxVb6EM=
+X-Proofpoint-ORIG-GUID: IwXi2YLWGCKE3Y4C2cfISJzxtQ4Q6bkc
+X-Proofpoint-GUID: IwXi2YLWGCKE3Y4C2cfISJzxtQ4Q6bkc
+X-Authority-Analysis: v=2.4 cv=fp9J914f c=1 sm=1 tr=0 ts=6b2cd3d6 cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=Kw8OHdQ2vmpEK0yXMDyT3g==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=VwQbUJbxAAAA:8 a=KKAkSRfTAAAA:8 a=EUspDBNiAAAA:8 a=pGLkceISAAAA:8
+ a=GBgq5WZLQ0m--CLJaDkA:9 a=QEXdDO2ut3YA:10 a=iS9zxrgQBfv6-_F4QbHw:22
+ a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAzMiBTYWx0ZWRfX1+Av8lQHzYdk
+ Twb/Y1ZFCnYWkHTKPXg9jKaBsoe54WIc3JeJ6R1h/MxC0zIk+QwNcsZEnJmCjnDXCPN4lJizMzt
+ TeewAAnmP1P1Mg7FYmtxwBs39TmVDIeKL3hxNvVH8iOM861TNABVo44qPqsbq9o+tG/XcpPd++Z
+ Ywd7iWHjbIF2jMhrM9JYritbByjSwG0FnNohLYM9UDY/11nF+snFHwBNxyw0TSA5+pzkZSAaWcG
+ Jc4f17pQjEp27YPzVJZvGmUaGtAp3iSUot9gChaR21Qpa1oWLqgiUz6F9ILM1GRIrTU+xuMPhT9
+ Qc36nAZRupvDL8zLnuAVScAh2tVp1M54m4FMkHoceU7+lywuMh4PCxDnYMBV+KgdkOWJJ3sxwEr
+ 7YM1Ps6Zsoqvzs9Ong3oIdAUloEuONgbLd+ttbgPYnHAqy37hjo8spMj5oxX7g6ASsAEozp0d+T
+ 4Lgv5nwH0K2nQFpbwBQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 adultscore=0 malwarescore=0 lowpriorityscore=0
+ priorityscore=1501 impostorscore=0 phishscore=0 spamscore=0 bulkscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612240032
 
-Hello,
+On 12/18/2026 3:27 PM, Vishnu Reddy wrote:
+> When a decoder session starts, the driver sends the input configuration
+> to the firmware on streamon of the output plane. This includes the
+> aligned frame size and the default property settings. The firmware
+> parses the frames and raises an input port settings change (IPSC) event
+> if the stream properties differ from the programmed values. The capture
+> port is not started at this stage. The driver forwards the event to the
+> client as V4L2_EVENT_SOURCE_CHANGE. When the client then streams on the
+> capture port, the driver resumes the input port, starts the capture port
+> and decoding begins.
+> 
+> On a seek, the client stops and restarts the output plane. The driver
+> sends the same aligned input configuration and the other input
+> properties again on the same session, and the firmware raises another
+> IPSC event. No PSC last flag is sent after this, as the stream
+> properties are the same as the ones already running. The client keeps
+> waiting for the last flag and hangs.
+> 
+> As per the firmware, the input configuration parameters must be set only
+> once per session, and not on every stop and start of the input port. Skip
+> sending the decoder input configuration once the input port properties
+> have been programmed, reusing the existing ipsc_properties_set state.
+> 
+> Fixes: 025398e9121c ("media: iris: subscribe parameters and properties to firmware for hfi_gen2")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+> Reviewed-by: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
+> Tested-by: Shigeaki Asai <asai.6265@gmail.com>
+> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+> ---
+>  drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c | 5 +++++
+>  1 file changed, 5 insertions(+)
+> 
+> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c b/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
+> index a43a9d7687ad..638324f5fc8a 100644
+> --- a/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
+> +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
+> @@ -668,6 +668,7 @@ static int iris_hfi_gen2_set_super_block(struct iris_inst *inst, u32 plane)
+>  static int iris_hfi_gen2_session_set_config_params(struct iris_inst *inst, u32 plane)
+>  {
+>  	const struct iris_firmware_data *fdata = inst->core->iris_firmware_data;
+> +	struct iris_inst_hfi_gen2 *inst_hfi_gen2 = to_iris_inst_hfi_gen2(inst);
+>  	u32 config_params_size = 0, i, j;
+>  	const u32 *config_params = NULL;
+>  	int ret;
+> @@ -693,6 +694,10 @@ static int iris_hfi_gen2_session_set_config_params(struct iris_inst *inst, u32 p
+>  		{HFI_PROP_AV1_SUPER_BLOCK_ENABLED,    iris_hfi_gen2_set_super_block            },
+>  	};
+>  
+> +	if (inst->domain == DECODER && V4L2_TYPE_IS_OUTPUT(plane) &&
+> +	    inst_hfi_gen2->ipsc_properties_set)
+> +		return 0;
 
-syzbot found the following issue on:
+After this return, a new OUTPUT format (size,crop,colour) set by client
+between two GOPs is not sent to firmware anymore. For a seek in same
+stream that is fine, but relying on firmware to find new values from
+stream is not enough for rewind-seek case. Driver should retain new values.
 
-HEAD commit:    204d9a62039b Merge tag 'liveupdate-v7.5-rc1' of git://git...
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=157f4365580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=e827de4d0c646b4
-dashboard link: https://syzkaller.appspot.com/bug?extid=de61d8634de82280b12d
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+> +
+>  	if (inst->domain == DECODER) {
+>  		if (V4L2_TYPE_IS_OUTPUT(plane)) {
+>  			if (inst->codec == V4L2_PIX_FMT_H264) {
+> 
 
-Unfortunately, I don't have any reproducer for this issue yet.
-
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/8ab3b45173a6/disk-204d9a62.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/e76b1142288d/vmlinux-204d9a62.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/1520606c3d42/bzImage-204d9a62.xz
-
-The issue was bisected by AI to:
-
-commit 363c35fc448943c3d6121332d28bcda2d2fbf87c
-Author: Steven Toth <stoth@linuxtv.org>
-Date:   Sat Oct 11 14:05:50 2008 +0000
-
-    V4L/DVB (9222): S2API: Add Multiple-frontend on a single adapter support.
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=ddb3e3f3-7bd8-453e-a8c0-0e6a0a0c3f10
-
-AI-generated root cause summary:
-ttusbdecfe_dvbt_attach() (and identically ttusbdecfe_dvbs_attach()) in
-drivers/media/usb/ttusb-dec/ttusbdecfe.c allocates struct ttusbdecfe_state
-(which embeds struct dvb_frontend frontend) using kmalloc_obj() instead of
-kzalloc_obj(), leaving most fields of state->frontend uninitialized. The attach
-functions only populate frontend.ops and frontend.demodulator_priv, and
-dvb_register_frontend() only initializes refcount, dvb, frontend_priv, and the
-pre-strength portion of dtv_property_cache, leaving id, exit, tuner_priv,
-sec_priv, analog_demod_priv, callback, and the eight struct dtv_fe_stats fields
-in dtv_property_cache uninitialized. When dvb_register_frontend() logs the
-registration message at line 3070, it reads the uninitialized fe->id, triggering
-the KMSAN uninit-value report. The same uninitialized allocation also exposes
-the eight uninitialized struct dtv_fe_stats fields (296 bytes from kmalloc-2k)
-to userspace via the FE_GET_PROPERTY ioctl.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=de61d8634de82280b12d
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+de61d8634de82280b12d@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 363c35fc4489 ("V4L/DVB (9222): S2API: Add Multiple-frontend on a single adapter support.")
-
-usb 8-1: config 1 interface 0 altsetting 0 has 2 endpoint descriptors, different from the interface descriptor's value: 5
-usb 8-1: New USB device strings: Mfr=0, Product=0, SerialNumber=0
-dvbdev: DVB: registering new adapter (DEC2000-t)
-=====================================================
-BUG: KMSAN: uninit-value in dvb_register_frontend+0x71e/0x770 drivers/media/dvb-core/dvb_frontend.c:3070
- dvb_register_frontend+0x71e/0x770 drivers/media/dvb-core/dvb_frontend.c:3070
- ttusb_dec_probe+0x2c79/0x4490 drivers/media/usb/ttusb-dec/ttusb_dec.c:1695
- usb_probe_interface+0xd4b/0x13f0 drivers/usb/core/driver.c:399
- call_driver_probe drivers/base/dd.c:-1 [inline]
- really_probe+0x4c5/0xc60 drivers/base/dd.c:715
- __driver_probe_device+0x2d1/0x3d0 drivers/base/dd.c:877
- driver_probe_device+0x70/0x8f0 drivers/base/dd.c:907
- __device_attach_driver+0x54d/0x980 drivers/base/dd.c:1038
- bus_for_each_drv+0x3e3/0x680 drivers/base/bus.c:500
- __device_attach+0x2ec/0x620 drivers/base/dd.c:1142
- device_initial_probe+0x123/0x1e0 drivers/base/dd.c:1201
- __bus_probe_device+0x282/0x530 drivers/base/bus.c:666
- bus_probe_device+0x1e/0x30 drivers/base/bus.c:684
- device_add+0x1653/0x1cd0 drivers/base/core.c:3800
- usb_set_configuration+0x35bf/0x3cc0 drivers/usb/core/message.c:2280
- usb_generic_driver_probe+0xfc/0x290 drivers/usb/core/generic.c:250
- usb_probe_device+0x395/0x670 drivers/usb/core/driver.c:293
- call_driver_probe drivers/base/dd.c:-1 [inline]
- really_probe+0x4c5/0xc60 drivers/base/dd.c:715
- __driver_probe_device+0x2d1/0x3d0 drivers/base/dd.c:877
- driver_probe_device+0x70/0x8f0 drivers/base/dd.c:907
- __device_attach_driver+0x54d/0x980 drivers/base/dd.c:1038
- bus_for_each_drv+0x3e3/0x680 drivers/base/bus.c:500
- __device_attach+0x2ec/0x620 drivers/base/dd.c:1142
- device_initial_probe+0x123/0x1e0 drivers/base/dd.c:1201
- __bus_probe_device+0x282/0x530 drivers/base/bus.c:666
- bus_probe_device+0x1e/0x30 drivers/base/bus.c:684
- device_add+0x1653/0x1cd0 drivers/base/core.c:3800
- usb_new_device+0x1052/0x2120 drivers/usb/core/hub.c:2713
- hub_port_connect drivers/usb/core/hub.c:5585 [inline]
- hub_port_connect_change drivers/usb/core/hub.c:5725 [inline]
- port_event drivers/usb/core/hub.c:5889 [inline]
- hub_event+0x55f9/0x7580 drivers/usb/core/hub.c:5971
- process_one_work kernel/workqueue.c:3522 [inline]
- process_scheduled_works+0xed0/0x1f00 kernel/workqueue.c:3606
- worker_thread+0xee0/0x1580 kernel/workqueue.c:3687
- kthread+0x54b/0x600 kernel/kthread.c:436
- ret_from_fork+0x202/0x8c0 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
-Uninit was stored to memory at:
- dvb_register_frontend+0x717/0x770 drivers/media/dvb-core/dvb_frontend.c:3072
- ttusb_dec_probe+0x2c79/0x4490 drivers/media/usb/ttusb-dec/ttusb_dec.c:1695
- usb_probe_interface+0xd4b/0x13f0 drivers/usb/core/driver.c:399
- call_driver_probe drivers/base/dd.c:-1 [inline]
- really_probe+0x4c5/0xc60 drivers/base/dd.c:715
- __driver_probe_device+0x2d1/0x3d0 drivers/base/dd.c:877
- driver_probe_device+0x70/0x8f0 drivers/base/dd.c:907
- __device_attach_driver+0x54d/0x980 drivers/base/dd.c:1038
- bus_for_each_drv+0x3e3/0x680 drivers/base/bus.c:500
- __device_attach+0x2ec/0x620 drivers/base/dd.c:1142
- device_initial_probe+0x123/0x1e0 drivers/base/dd.c:1201
- __bus_probe_device+0x282/0x530 drivers/base/bus.c:666
- bus_probe_device+0x1e/0x30 drivers/base/bus.c:684
- device_add+0x1653/0x1cd0 drivers/base/core.c:3800
- usb_set_configuration+0x35bf/0x3cc0 drivers/usb/core/message.c:2280
- usb_generic_driver_probe+0xfc/0x290 drivers/usb/core/generic.c:250
- usb_probe_device+0x395/0x670 drivers/usb/core/driver.c:293
- call_driver_probe drivers/base/dd.c:-1 [inline]
- really_probe+0x4c5/0xc60 drivers/base/dd.c:715
- __driver_probe_device+0x2d1/0x3d0 drivers/base/dd.c:877
- driver_probe_device+0x70/0x8f0 drivers/base/dd.c:907
- __device_attach_driver+0x54d/0x980 drivers/base/dd.c:1038
- bus_for_each_drv+0x3e3/0x680 drivers/base/bus.c:500
- __device_attach+0x2ec/0x620 drivers/base/dd.c:1142
- device_initial_probe+0x123/0x1e0 drivers/base/dd.c:1201
- __bus_probe_device+0x282/0x530 drivers/base/bus.c:666
- bus_probe_device+0x1e/0x30 drivers/base/bus.c:684
- device_add+0x1653/0x1cd0 drivers/base/core.c:3800
- usb_new_device+0x1052/0x2120 drivers/usb/core/hub.c:2713
- hub_port_connect drivers/usb/core/hub.c:5585 [inline]
- hub_port_connect_change drivers/usb/core/hub.c:5725 [inline]
- port_event drivers/usb/core/hub.c:5889 [inline]
- hub_event+0x55f9/0x7580 drivers/usb/core/hub.c:5971
- process_one_work kernel/workqueue.c:3522 [inline]
- process_scheduled_works+0xed0/0x1f00 kernel/workqueue.c:3606
- worker_thread+0xee0/0x1580 kernel/workqueue.c:3687
- kthread+0x54b/0x600 kernel/kthread.c:436
- ret_from_fork+0x202/0x8c0 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
-Uninit was created at:
- slab_post_alloc_hook mm/slub.c:4785 [inline]
- slab_alloc_node mm/slub.c:5093 [inline]
- __kmalloc_cache_noprof+0x51f/0x1100 mm/slub.c:5746
- _kmalloc_noprof include/linux/slab.h:984 [inline]
- ttusbdecfe_dvbt_attach+0x5d/0x1b0 drivers/media/usb/ttusb-dec/ttusbdecfe.c:201
- ttusb_dec_probe+0x2279/0x4490 drivers/media/usb/ttusb-dec/ttusb_dec.c:1686
- usb_probe_interface+0xd4b/0x13f0 drivers/usb/core/driver.c:399
- call_driver_probe drivers/base/dd.c:-1 [inline]
- really_probe+0x4c5/0xc60 drivers/base/dd.c:715
- __driver_probe_device+0x2d1/0x3d0 drivers/base/dd.c:877
- driver_probe_device+0x70/0x8f0 drivers/base/dd.c:907
- __device_attach_driver+0x54d/0x980 drivers/base/dd.c:1038
- bus_for_each_drv+0x3e3/0x680 drivers/base/bus.c:500
- __device_attach+0x2ec/0x620 drivers/base/dd.c:1142
- device_initial_probe+0x123/0x1e0 drivers/base/dd.c:1201
- __bus_probe_device+0x282/0x530 drivers/base/bus.c:666
- bus_probe_device+0x1e/0x30 drivers/base/bus.c:684
- device_add+0x1653/0x1cd0 drivers/base/core.c:3800
- usb_set_configuration+0x35bf/0x3cc0 drivers/usb/core/message.c:2280
- usb_generic_driver_probe+0xfc/0x290 drivers/usb/core/generic.c:250
- usb_probe_device+0x395/0x670 drivers/usb/core/driver.c:293
- call_driver_probe drivers/base/dd.c:-1 [inline]
- really_probe+0x4c5/0xc60 drivers/base/dd.c:715
- __driver_probe_device+0x2d1/0x3d0 drivers/base/dd.c:877
- driver_probe_device+0x70/0x8f0 drivers/base/dd.c:907
- __device_attach_driver+0x54d/0x980 drivers/base/dd.c:1038
- bus_for_each_drv+0x3e3/0x680 drivers/base/bus.c:500
- __device_attach+0x2ec/0x620 drivers/base/dd.c:1142
- device_initial_probe+0x123/0x1e0 drivers/base/dd.c:1201
- __bus_probe_device+0x282/0x530 drivers/base/bus.c:666
- bus_probe_device+0x1e/0x30 drivers/base/bus.c:684
- device_add+0x1653/0x1cd0 drivers/base/core.c:3800
- usb_new_device+0x1052/0x2120 drivers/usb/core/hub.c:2713
- hub_port_connect drivers/usb/core/hub.c:5585 [inline]
- hub_port_connect_change drivers/usb/core/hub.c:5725 [inline]
- port_event drivers/usb/core/hub.c:5889 [inline]
- hub_event+0x55f9/0x7580 drivers/usb/core/hub.c:5971
- process_one_work kernel/workqueue.c:3522 [inline]
- process_scheduled_works+0xed0/0x1f00 kernel/workqueue.c:3606
- worker_thread+0xee0/0x1580 kernel/workqueue.c:3687
- kthread+0x54b/0x600 kernel/kthread.c:436
- ret_from_fork+0x202/0x8c0 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
-CPU: 1 UID: 0 PID: 819 Comm: kworker/1:2 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Workqueue: usb_hub_wq hub_event
-=====================================================
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
