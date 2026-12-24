@@ -1,87 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798108256;
-	b=gNasJ2OaL+7PwLb09zSDK3INamKc0HiWhZ+Wvo4IqmQhmrTnxxu+WOnMGwd7j2VXRAy/
-	 veh/jmQSPQrczKbaYZnmT2Su1e92qXRr8XUXuepA7hM9TLmWvHhORqz3XOC0s/wPlPj3j
-	 wKRToblIG0/fMBeXBID7smPIN0ByRTX9ybv5h1rv6sDM+CSyr/3pJBIiJOcqlNqpxxolM
-	 Zwxkq0vc97U4NJr+YcNVP1oV0nKwvei7lUWh8iQ9y7nMN2t71Z6pht57p5aLyylMX+Hvc
-	 Tbi5Ye7iY9CfudkKF+3zGHVDgtTOSzC6HDncTrt49m6SkJvhQnPnj+z+5hvJAu9aDHg==
+	t=1798108410;
+	b=hkAwiGbLB238X/rOADoyRwssUukhCacngeRjWbJJfvkyd6nU9VxzpIGlIqhJc8XRWJKD
+	 ctMj3II5qbYurvI7HquvzbwXxuQbdQnKlNUhcYZsmDQbD/6V2Wms0sa9M2SPCYROA4Nn0
+	 z8Ov8GddETkEIs41a1l/TitzwZyLSneQ7yMI5JvOzfQV4rwTc4svnnFZa6KH4xdQBa4GA
+	 jB8pOxjQmuF01UsLWmr0XXt4LbLA6k4hl1WCVLlILxNx6MoYpmzZaGVFevYe0yk88CHy1
+	 212O2a5aBvXsrEKsqfxCnRjardMTw4hCoy+kDIP6Tfm+QyxCPKN6tYu0buAe48slXQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798108256;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798108410;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=sx6ZdEjZkE7nZDu2C6f28Or4IxgliPb6xnHY4g4OD+Y=;
-	b=vEMcst9tQqiOT2nijQKDC6orHmrXMtQNqG4wZ59HkQYLYBjphmv3GGh3N6p6RF9B7ed7
-	 UZNg7ZLZCDN6/TwRKquxJ5XLbYz4a6GY3c8kpa9L8ur1W/wA5I2jA6sPRn+dzkE2/GmHG
-	 nCBhZi3teqkviskFCUhNa0vf27B7rathfuF8k0nt6JH+3oPM+jbA+DdE6Igl4mEKEhoBt
-	 Z1Bgp22sWOI1nFJ/et3QnPqacDCerXzOjy9N+OY8i/nCLGX5DAJDVQu5VFx3kLy0lO+SX
-	 grLUZ/uxlcAuByPi5rY4oz9N+cnYN2T9mWUb8TnEfupc2vsjOq0KPodnKfQUUQJmDmQ==
+	bh=2tJvRt8krBbCCEAJJ0+0GN5E+cdAwHPk31OUIwN9aWE=;
+	b=VUiECrdbLUvv8VwAZvEYnf/7KCLVZgZih5hK6aAyt0/DVYtNYQWR71UAQpTXTw6YdgZ2
+	 ySCFYHuCLgmY4gojdhGFh87O9bsxziri5Njp3yzreik1H7QeSIRj9zA1ImNEb3E2WdiGQ
+	 88s55idEkND4dsg4HB/Dw0qG6f8C7K6fbEkeGNAWwGhHx+wYFBbcWiXaiALNJ68kxc0GQ
+	 Praensri5FE3X11k4JuhQ6sZiPTMgWmh2kdO74dC4J2D4qLPg+aXTyumgtyyx+QfvzAU+
+	 vfAIl0TL3I1oK7x/YJ51dnMEXdfj0LPJm4sU/8N91TuzNFfUqAJhVI3pD95Gwt/vIbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HaPR6naZ;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=iq2HaFj5;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D80EE606A321
-	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 10:30:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D80EE606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B3E1606A327
+	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 10:33:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B3E1606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HaPR6naZ
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4efce145bdbso1588446f8f.0
-        for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 02:30:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=iq2HaFj5
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4efee1d20d1so1374461f8f.2
+        for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 02:33:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798108254; x=1798713054; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1798108407; x=1798713207; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:content-language
          :from:references:cc:to:subject:user-agent:mime-version:date
          :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sx6ZdEjZkE7nZDu2C6f28Or4IxgliPb6xnHY4g4OD+Y=;
-        b=HaPR6naZJ+0qhdbH4Jun6kRic3EUztHJ3r6Li8l9AZgkLQRhutZa3Dk5ekhgmw4EvT
-         vrgro7UFoUKmtyN+0ZEL0uuaBa3mRF5xIU+VvcZh5fGwr5oNV8/PvhIgZ2NCFplbXKwM
-         y5GBYEDjxcIssGBupmC3GL77Q2RIRI9RzYGZkoqtDioQ0Xnva25xgB7SIYGWjuwcYqWN
-         pF0BQVySMnGBR/MPYg4K83t+lgPe+mlEM6LqCLOw6Kguovzc1PgEEfBPI9FqfUa3ReF/
-         Sa6Y7rc9LH88WWGU9ozK8+TruVZ1+v5pHHibXmslVDt8b1q2v9gEQYOAKKzkTRARz3ND
-         ztvA==
+        bh=2tJvRt8krBbCCEAJJ0+0GN5E+cdAwHPk31OUIwN9aWE=;
+        b=iq2HaFj5MfoPbcVllI8bqV6jgdQM9af0NuYk8t1pLDMynY+g19JMnr8DOfc17gOk5r
+         d3JS7LHnuprvJBPfms/012M2Zlr8uqDWaF97nyvettZH2TH22McUY60CqGONl0eu1XDH
+         7+9K0ntT1+Z9ClBKll8bGRajK6aKDHXNu85nST5/UHWO69Lg3PhjehYBR14kOlEc7NQq
+         qRNfy89Nj54+LmfDyiiJo7O4gtM1Cc4aj3uWx1naxWMhYk/k9SBIQ8PrWWqLVEoLmxQV
+         WS58iXbqk4HZGrLk4ebicKBilcXZl8l835AJ5E7tOak2ioXwZG3RNjnzLyGgP3xbwx05
+         pctQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798108254; x=1798713054;
+        d=1e100.net; s=20260707; t=1798108407; x=1798713207;
         h=content-transfer-encoding:content-type:in-reply-to:content-language
          :from:references:cc:to:subject:user-agent:mime-version:date
          :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sx6ZdEjZkE7nZDu2C6f28Or4IxgliPb6xnHY4g4OD+Y=;
-        b=bJVfApPGfMZHanS7JJMAIgrmSCy8u49KN7Dmq374MuKxhOijBIUT5aWNnAyZPC9IC1
-         FFTBMbfrFxTu65/O8sh9EU0jsyY325ab0cMw+QQj7JqsLt8wa6ifFadvP/UIoaJ//dYX
-         vMqnk/TaryYm35HGnBlS8hglMeFxaue6R/y+upK+wO+05vynGKaXh2/JCv/X+ehbBLau
-         LKUG6ty3vbSB+qMq4wS7z6Y5s0jtTdjOQCY9EfQhKec2CVAtT/bqEMdGKeD6HYYo9Hsn
-         JR4b+Tqzm9t9mAgNV7rCwFDw/VU+yRRq9CDmMAcafZqbRhXeKkX0yzz9ktZ0ZsqUfsRx
-         jRbw==
-X-Forwarded-Encrypted: i=1; AL+hErFkL2yMSpoHlw65wIi8LRyD0+H0JmkgXIZ7vhMRaUPpUP11gZ5I4ZtkSyf407ls5R78sf/RRtO5gDyCLA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF+zgfBb+63ztfOhPLutR/ptxdylEa4zaL5DFQn88K5E3SIFeBS
-	M+fBfAQLFJNxIJq1Ny24unSNQytB0yRiNtyYr1PguH4dG9wEzv5zDmXgphWqQYYrQoEjtPQj3LK
-	Pz1RU+ik=
-X-Gm-Gg: AZFdTZc2e1bI3Qf38Rkzaz4IpzL9Jx2S4Ikt3O17fKVgYMkemFyRptwT09pXoO/rj5q
-	J+23gmIN+mzC74PmRg7SAp0lPAufEZK1QZsj4moTDv8V86X15qq9KeB8gUhUW6NN/TtRdE6dLVZ
-	7yJDaeoI7wdkkP3q5NI9lKuBX7X16LD/9NE1CNyql3L8n3IoopwJ592clJdAwA+z2sHMaCs9vmM
-	Z6VgqN2Xf6C3tsUrQXGNYP6uysCN5q5xNUbYtizfnQHQzW1rzwEk3hssS7a8RuMigZkRrxTj6X6
-	PCDbM/yHNAEu9GxQQ3KW9kcbvTEqVDmQ/mvIzEDby6ycZ6UOlsvXebtLO+VISqYPyJJQLqi65Q/
-	MD37R2EgeK52lo+GS8r/q5fXCEu5EO+euM8tWmw895jKVWbpjNm0w6vhUYOwOHlnk6DOTU/r0JK
-	gU+epdxa0yRR25jvbaVmjdIHVat2GSp8XPe4w9/OOwWIax4pKzzx0Uj4CEyNIMTK8nfTIKT3eJ5
-	vlqAjSX0dUW19TkANzc+tKDZA+sXKSCu4T19QbdZ9wDY11y3Ux21wxiJGHniyxUNPSk4+gg6oKv
-	d3WPSHW1A1tW8Di4ZPz5pTx9vWyI294SEX2MrvxlIfmWoG/xdL8r+tcSxw4ORSFo
-X-Received: by 2002:a05:6000:2381:b0:4ef:21d8:f24a with SMTP id ffacd0b85a97d-4effb7a5c3amr14935556f8f.1.1798108254164;
-        Thu, 24 Dec 2026 02:30:54 -0800 (PST)
+        bh=2tJvRt8krBbCCEAJJ0+0GN5E+cdAwHPk31OUIwN9aWE=;
+        b=nKjS3HoNRyUoJ88KpEyhccAUFAZO3VFR6nKNo86gZ5wIcXIYYXlqBQPHgcFwW9tDFt
+         j7tVYqevhqKwe5uQhdrEzf+AGgw8DTrv1kjgDBPV/cKrfc6gFm0crEhQnbXLoQVT4XpD
+         PQrt/1w8PYIZHGUdhD5jZmx9Vpezzcqr7JYl8aTKZpVWtzgqBRFMfAjN7SZMylec+lUb
+         yrAgxA+UbcuaaLJEfhbLtMibFxrZ+HMo/HrrT8RpEXF5s84wAMY97XBfyHUFclpwtR7i
+         4b+J93MKLLyikgBt9pa6oiPysEAEF+UDD/XISasS5zS8KhDMaBpODCO8KhB1B/jHX1QY
+         O7dA==
+X-Forwarded-Encrypted: i=1; AL+hErEe98AFK7U1RnW3UVYoNXI2aB8JTfMDmoTp99kYGzMJFReNOjECV7XcyNzsiyeUEl5zFTSc1r5EiPUN2g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG7BMimgrKqqNQLwcrOTqQrc/mql9eBYIwgn/cBffGuJu1zNkfM
+	UTdtIWh9zeu0S4OTbx+uVdHsX5x24bT2F+vAB3hpXsWG/BREARoCupRHCvw1VW2JKhY=
+X-Gm-Gg: AZFdTZdZ7s2BA503jdtVZTo66GkNkKKxahWiX6cdznNwaPtcPLY9++y5WkJgFVbf/ch
+	P/INCVmjsOGjsGlJE/G73NF3wuYehRnu8T+SyMzq4ayA8+SF9VKwGRBqjTEJScoZePhn3z6kkCc
+	I0llD4uA+ubMizD3sh99KKVjEXw0t6JaAyXb6ryE2Nk1TupujJP1ELgP0ZyOCzw04YoXn5gszS5
+	xASLv404sdKEo+DCEaOxVKUkJMXzulkJvR64UZ0JMTWOxviaTDX1FpoCmzVe9H8xQZ/x8Clefk7
+	2nR4zP2u6HkVlueit8BjP04UHqgBvB+sA4wRMlo1OCHTbrpiIrPQ/gwUB13GabebHWGCUUSRa7A
+	hILRRPFwJU+Q+1/wO3QQVe5aohsEl2zVFEgLbbJ0i+ePGNm0CebF9dyQ/FMJacLsuBM5AHuEvid
+	eznjw1A3PBSJxySNBeymqK9TRzJJHehGHa9KCJqg53KdrxHAQv4XyG7bw1Q0UPaz2fmSmTiI01a
+	IBMOaIYlEEqerLiL05vwvkJgDWnmMkCLdDmUEJ9//B5LiWiDl9mIWiTV3M8Jmhtk+SnNMCgUhUV
+	YvSZgtZB+kOmSI+p9R2JNOCPKmCR8aN08Lc5zMRO/gSuA7TGlMSMXKPD+4qX9bRB
+X-Received: by 2002:a05:6000:4510:b0:4f1:53c1:2c8f with SMTP id ffacd0b85a97d-4f153c13119mr384081f8f.8.1798108406867;
+        Thu, 24 Dec 2026 02:33:26 -0800 (PST)
 Received: from [192.168.0.163] ([78.152.199.105])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13e47cc58sm11600753f8f.36.2026.12.24.02.30.53
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ddb8cb2sm11714960f8f.28.2026.12.24.02.33.25
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 02:30:53 -0800 (PST)
-Message-ID: <d0b00c43-b2bc-4d23-800b-9abd32c9e9da@linaro.org>
-Date: Thu, 24 Dec 2026 10:30:52 +0000
+        Thu, 24 Dec 2026 02:33:26 -0800 (PST)
+Message-ID: <e2ed5e88-6d2b-47d5-8b79-eedf370d2db4@linaro.org>
+Date: Thu, 24 Dec 2026 10:33:25 +0000
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -92,8 +91,8 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] dt-bindings: media: qcom,sdm845-camss: Add
- interconnects
+Subject: Re: [PATCH v2 2/3] media: qcom: camss: Vote interconnect bandwidth on
+ SDM845
 To: emcp@enser.io, Bryan O'Donoghue <bod@kernel.org>,
  Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
  Loic Poulain <loic.poulain@oss.qualcomm.com>
@@ -105,23 +104,30 @@ Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, Robert Foss
  linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
 References: <20261224-b4-camss-sdm845-icc-v2-0-eecdfc9d4822@enser.io>
- <20261224-b4-camss-sdm845-icc-v2-1-eecdfc9d4822@enser.io>
+ <20261224-b4-camss-sdm845-icc-v2-2-eecdfc9d4822@enser.io>
 From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
 Content-Language: en-GB
-In-Reply-To: <20261224-b4-camss-sdm845-icc-v2-1-eecdfc9d4822@enser.io>
+In-Reply-To: <20261224-b4-camss-sdm845-icc-v2-2-eecdfc9d4822@enser.io>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 24/12/2026 03:22, Erik Peterson via B4 Relay wrote:
 > From: Erik Peterson<emcp@enser.io>
 > 
-> CAMSS on SDM845 reaches DDR through two camnoc HF ports and one SF
-> port, and its registers through the config NoC. Describe the four
-> paths, named as in the sm6150 binding, which has the same two HF ports.
+> sdm845_resources has no icc_res, so CAMSS on SDM845 never votes for
+> memory bandwidth. Its camnoc masters get whatever other clients of the
+> mmss_noc to mem_noc path hold, in practice the display, and with the
+> display off capture stalls. On a OnePlus 6T (IMX519, 1920x1080 RAW10),
+> ten 100-frame captures each:
 > 
-> The properties are optional, so existing device trees stay valid.
+>    display on:   10 of 10 complete
+>    display off:   2 of 10 complete, 8 stall after 0-1 frames
 > 
-> Signed-off-by: Erik Peterson<emcp@enser.io>
-> ---
+> Vote on the AHB path and the first HF port, with the values sm6150 and
+> sc7280 use.
+
+Trim the commit log to here, the rest of the commit is just fluff.
+
+Then.
 
 Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
