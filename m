@@ -1,75 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798097468;
-	b=nAIjnlCnrWB+jEgjJmrECScJCtdfi0cmvXdT/dmREow6JnDXCo5d8f2OLHCixxNLHrfK
-	 D16tzxDKJb4YZiuCiWHKSwzaSY2oBTSfdmt+yexpOsxKjdRbohXCz3/+AyvepOukDvf+d
-	 akhKkx2gALAPFAwfjzxHxLAArbDEKx4se66eokfC7j9ZrPW3HxeR2yvgsnnIno2iNeaJt
-	 xw5E4x+SSDsInBQbCJXbyf9MxSh6/wkr1jKxtn6ncJZpEiwX1NmaMVTN25ZK+kdX2ipct
-	 mB3i2J24mjAI49dq1ObAEGFN9U/JjUADdMKALX+MMS2nF2x0ioyCkoBJ2r1ubyIjqWw==
+	t=1798097791;
+	b=xP7GY+9y2PxJxkw/2DDhxW3SSA4/XALQdK+H9xUhLBEyRrt3ed1b1WXtB4Ccm8QBA7pK
+	 gwNlb2CJTE+CYmeakSFAv6Z9lgNq89Ub5knglqwmyUOoYLcQyj7FlBj/OUqCPRXD557X0
+	 fZNjevNk7LTrRPhhOW43TQv8yirWrnS+qDNAae7dzZpWe0MWgMhn/4yQu6+IT/7mWXemW
+	 puRZnIhhj54pf2ubr3Cu+XDXq8GNls/+xBdERQhgopss0crBbQpK/HF4aQabXUGvRTbT0
+	 p2M4NudQ28gLLvq/8Jl+ORuWKf344yF409kLw7J5+6HgPEYA60SAyTZWpHj9y+kuAmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798097468;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=wHOKS81I9u4ia1owI/c08cH6gErhmmXJeA3VrZeWiK4=;
-	b=LutS7FcZNlVmCNKz6l7Tfs9XJo2qjLKIIVZBLTeoRdNL96gerlGMx0egbMZp11tKF2lQ
-	 eQtpGpIny5d0Ci+WDGTIe2zinmehBqiAhOpV4pQEH9S9u3Ic74giSc2yTxRKgxvVYh/Qk
-	 UqIBqpSJCpLJ4sCFFl9fMIJCxoUVyuNSb6gQ+MYFUahBqI+Lvi4gr2oUIFMGRGNsRAkra
-	 C0zDrWl0msFyRnvAJiyjG8T17MCIxMe5i6ZQqIJ9o5A/GEqkTcTKE9cAAiNVfVHbFXCf5
-	 Oqv71E7Zg8j3F8rcAHDaUdRYXw9osplP+OnWtItqnXuMPDLGIFyq1qfAzZV1UocnntQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798097791;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=TCzp3bblOri0UdoQ4dcwOAmxhyvIkCdcVdgvlFEyN7o=;
+	b=tRUh9NWMCP6MvjCFSF65/lvggd2DevXyebsocXT+bBKphOwCYPhf/PcKj+pyWKqRCtzy
+	 65rz5RqT6aEdP+nqzAwBegcGHaytLezF4qY7MwqB/9/D+oTxJufMzzPRKEWk7OSIXzoUu
+	 wr2n2I2Dpw5zV5JyOAbuEUc2eouQWoHNKxHCOJjovid7zWgFKNcrgnLkBt4YYGZRhemHV
+	 eYrkOab6Ts8CpvCuv8uXjLQ4E/vuJVW7J9E06JdMZ/K63ornfUqLKyDOYqLd7af98rEHd
+	 KaGWxE5TMe4tV9PB26bUXrx5SzKcwWE2YInofxPx5c5tBQdmQMvZR1Ug4IYqyw/HydQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--cchihchien.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OFyxeK8r;
-	arc=none smtp.remote-ip=209.85.215.198
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=auCS2bnO;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA6E7606A327
-	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 07:31:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA6E7606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--cchihchien.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95E65606A31A
+	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 07:36:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95E65606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OFyxeK8r
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdb8e8bccdeso1619544a12.0
-        for <linux-media@vger.kernel.org>; Wed, 23 Dec 2026 23:31:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798097467; x=1798702267; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wHOKS81I9u4ia1owI/c08cH6gErhmmXJeA3VrZeWiK4=;
-        b=OFyxeK8rwgKktPlXANwI9wMMQ8b3s6PRB2VQJ87jiqm++6QktDo9Y0DGFG96cg76iM
-         y9ASsZzO5h5Ju+oT5kR9ysEZgwh09nxVKc6qsicb6D46ivuJ+nuGAVGmIBlo6MybZ0US
-         1GXs6sJGNiU7jGVns3FsYOn5S7es/HJuhKKFGehF6GtBTb49J7S2cuqS8uarOctQse2L
-         9HtgBBSe6jubIjgagPs2qmA9/1qisGPI7MLb5KZsK0/tB+LGggHq40gkuuim07VuWPnH
-         +VjEMl7NJWEPn487BaO9+NnD7L6yBr9WSyAMccELPlkHR5epsEbXk9vE7Y9P6NTGiU0w
-         ILIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798097467; x=1798702267;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wHOKS81I9u4ia1owI/c08cH6gErhmmXJeA3VrZeWiK4=;
-        b=N4N9uSVr3LrV8UsjMh30Qe+2YvPdZ3ccn+iWF8ZIMQqzqt0V72DmdbXjb9hZFzvaIW
-         5Wqw0DlmFKOsQM+fApfPzs4+OD4OyOLg+7EKs51/pEWIcdwytFE/dbj8w1hF+TWUQbD2
-         K1D2O0J2VAWIstOOwhSUvRmnL8KCvSHKlm8Y3Uz3EBzyFtlkiN67IoPAcypmZ50AMw5U
-         lu1oSW9BKzy4qGnf7GD9pPgW0wiSmR0vGO/oEbKS8F5bf+g72ggiDjmzB/3nnMMfqL1V
-         zyfzUdBqQvtTiODa8HXLKMUSuvoFxTB1za7aJt0POnY6rEDq+R3GmV0tTQKLO6JWUamo
-         kFGQ==
-X-Forwarded-Encrypted: i=1; AL+hErEL34OJp3NoaBRa4RwISLST066rICjjFAbAuVS89cT18vgGxP5PIuwNDPSOsakSxsvgSOpIM67vC7Nxpg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEljtPQwyXJTc5wLNvDN1obaR+TwFLIpX41BLmr2sNCcedkPeGv
-	upjKGOeydkb0BwoYZzSLg3cweaSi6FilBUVsTo01qRz09scClG0PbrppbT+HcGHU1lSqgKv8BbB
-	KAcqrjoB9NcT+n5PQyFE+dg==
-X-Received: from pgby18-n1.prod.google.com ([2002:a05:6a02:6512:10b0:ce1:7808:f30c])
- (user=cchihchien job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:e110:b0:429:7523:e521 with SMTP id adf61e73a8af0-430ddd07e15mr8016693637.65.1798097466997;
- Wed, 23 Dec 2026 23:31:06 -0800 (PST)
-Date: Thu, 24 Dec 2026 07:30:48 +0000
-In-Reply-To: <20261224073101.757570-1-cchihchien@google.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=auCS2bnO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=TC
+	zp3bblOri0UdoQ4dcwOAmxhyvIkCdcVdgvlFEyN7o=; b=auCS2bnOOngj5cYAyP
+	7mXL3u/kBW8Ex1Qgf5DzAhVmfRnJ8M465R3BhcVdOYKq3Xh91SSKLaJEuzniKYIJ
+	0PoSL0fcvhz6W3xVaEdvYYDjY8QjeXm+pHXr8IwoHAV2eYJwWuH8BjmjfKgqry37
+	coGnDNP/Pt/NwJj+uqIbjHEEU=
+Received: from shaos.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3T_5ayyxrkwdVSA--.35280S2;
+	Thu, 24 Dec 2026 15:35:55 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org
+Subject: [PATCH] media: verisilicon: validate AV1 input tile ranges
+Date: Thu, 24 Dec 2026 07:35:54 +0000
+Message-Id: <20261224073554.1581766-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -78,140 +62,324 @@ List-Subscribe: <mailto:linux-media+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261224073101.757570-1-cchihchien@google.com>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261224073101.757570-2-cchihchien@google.com>
-Subject: [PATCH v2 1/9] PCI: Use cached devcap in more places
-From: "Chih-Chien(CC) Chien" <cchihchien@google.com>
-To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
-Cc: Lukas Wunner <lukas@wunner.de>, Logan Gunthorpe <logang@deltatee.com>, 
-	Dongdong Liu <liudongdong3@huawei.com>, Vidya Sagar <vidyas@nvidia.com>, 
-	Smita Koralahalli <Smita.KoralahalliChannabasappa@amd.com>, Jacob Moroni <jmoroni@google.com>, 
-	Logan Odell <loganodell@google.com>, linux-kernel@vger.kernel.org, 
-	Hans Verkuil <hverkuil-cisco@xs4all.nl>, "Chih-Chien(CC) Chien" <cchihchien@google.com>, 
-	Hans Verkuil <hverkuil@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3T_5ayyxrkwdVSA--.35280S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3CFW3Ar17KFW3tFWxCr4fAFb_yoWktFyDpF
+	90vrW7Kr4aqrnrWF1xtr1rua9Ik397WFy5GrZrWw15Zry3tFn7WF1kXa4ayayDAr93ZFWY
+	yF15Kw47Cw47Zr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j8cTQUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8Rvu-Gssy1sUawAA3Q
 
-From: Dongdong Liu <liudongdong3@huawei.com>
+The VPU981 AV1 decoder advances AV1_INPUT_STREAM to the 16-byte-aligned
+first tile offset, but programs the stream and buffer lengths from the
+unadjusted source plane. The tile offsets and sizes also reach hardware
+without being checked against the payload.
 
-Since commit 691392448065 ("PCI: Cache PCIe Device Capabilities register")
-has already added a new member called devcap in struct pci_dev for
-caching the PCIe Device Capabilities register to avoid reading
-PCI_EXP_DEVCAP multiple times, use devcap in more places.
+Validate each tile range against the payload and derive both programmed
+lengths from the adjusted input address. KUnit coverage checks a valid
+aligned window and rejects invalid offsets, sizes, payload lengths, and
+ordering.
 
-Also populate pdev->devcap in quirk_intel_qat_vf_cap() so callers using
-the cached devcap do not read 0 on Intel 8086:0443 QAT VFs where
-set_pcie_port_type() did not find the PCIe capability.
-
-Acked-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
-Signed-off-by: Dongdong Liu <liudongdong3@huawei.com>
-[cchihchien: dropped pcie_aspm_cap_init() hunk already upstream, populated
- pdev->devcap in quirk_intel_qat_vf_cap(), cleared devcap to 0 on
- PCI_POSSIBLE_ERROR in set_pcie_port_type()/quirk_intel_qat_vf_cap(),
- dropped v11 Reviewed-by due to the quirk hunk]
-Signed-off-by: Chih-Chien(CC) Chien <cchihchien@google.com>
+Fixes: 727a400686a2 ("media: verisilicon: Add Rockchip AV1 decoder")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
 ---
- drivers/media/pci/cobalt/cobalt-driver.c |  4 ++--
- drivers/pci/pcie/aspm.c                  |  4 +---
- drivers/pci/probe.c                      | 11 ++++-------
- drivers/pci/quirks.c                     |  7 +++++--
- 4 files changed, 12 insertions(+), 14 deletions(-)
+Tested: Hantro AV1 input KUnit: 5/5 under QEMU; W=1 Verisilicon and
+full x86_64 builds; checkpatch; git apply --check. No physical VPU981
+hardware was available.
+Verification summary: https://gist.github.com/shaos26/17a6aeaa7082eb8111f61285fbc7dff7
 
-diff --git a/drivers/media/pci/cobalt/cobalt-driver.c b/drivers/media/pci/cobalt/cobalt-driver.c
-index ca96cbe4f194..96021b6407e2 100644
---- a/drivers/media/pci/cobalt/cobalt-driver.c
-+++ b/drivers/media/pci/cobalt/cobalt-driver.c
-@@ -193,11 +193,11 @@ void cobalt_pcie_status_show(struct cobalt *cobalt)
- 		return;
+drivers/media/platform/verisilicon/Kconfig         |   11 ++
+ drivers/media/platform/verisilicon/Makefile        |    2 
+ drivers/media/platform/verisilicon/hantro_av1.c    |   31 ++++++
+ drivers/media/platform/verisilicon/hantro_av1.h    |   10 ++
+ .../media/platform/verisilicon/hantro_av1_test.c   |  104 ++++++++++++++++++++
+ .../verisilicon/rockchip_vpu981_hw_av1_dec.c       |   37 ++++---
+ 6 files changed, 178 insertions(+), 17 deletions(-)
+
+diff --git a/drivers/media/platform/verisilicon/Kconfig b/drivers/media/platform/verisilicon/Kconfig
+index 3272a24db71d2..99c0062447181 100644
+--- a/drivers/media/platform/verisilicon/Kconfig
++++ b/drivers/media/platform/verisilicon/Kconfig
+@@ -68,3 +68,14 @@ config VIDEO_HANTRO_STM32MP25
+ 	default y
+ 	help
+ 	  Enable support for STM32MP25 SoCs.
++
++config VIDEO_HANTRO_AV1_KUNIT_TEST
++	bool "KUnit tests for Hantro AV1 input validation" if !KUNIT_ALL_TESTS
++	depends on KUNIT
++	depends on VIDEO_HANTRO=y
++	default KUNIT_ALL_TESTS
++	help
++	  Verify validation of userspace-provided AV1 tile offsets and sizes.
++	  Reject tile ranges that extend beyond the compressed input payload.
++	  Check the input DMA window derived from a valid tile group.
++	  These tests run without a Rockchip VPU.
+diff --git a/drivers/media/platform/verisilicon/Makefile b/drivers/media/platform/verisilicon/Makefile
+index a1dd6c2d29be3..682156bb3f430 100644
+--- a/drivers/media/platform/verisilicon/Makefile
++++ b/drivers/media/platform/verisilicon/Makefile
+@@ -43,3 +43,5 @@ hantro-vpu-$(CONFIG_VIDEO_HANTRO_SUNXI) += \
  
- 	/* Device */
--	pcie_capability_read_dword(pci_dev, PCI_EXP_DEVCAP, &capa);
- 	pcie_capability_read_word(pci_dev, PCI_EXP_DEVCTL, &ctrl);
- 	pcie_capability_read_word(pci_dev, PCI_EXP_DEVSTA, &stat);
- 	cobalt_info("PCIe device capability 0x%08x: Max payload %d\n",
--		    capa, get_payload_size(capa & PCI_EXP_DEVCAP_PAYLOAD));
-+		    pci_dev->devcap,
-+		    get_payload_size(pci_dev->devcap & PCI_EXP_DEVCAP_PAYLOAD));
- 	cobalt_info("PCIe device control 0x%04x: Max payload %d. Max read request %d\n",
- 		    ctrl,
- 		    get_payload_size((ctrl & PCI_EXP_DEVCTL_PAYLOAD) >> 5),
-diff --git a/drivers/pci/pcie/aspm.c b/drivers/pci/pcie/aspm.c
-index e7988ab30932..0f7fb1f22771 100644
---- a/drivers/pci/pcie/aspm.c
-+++ b/drivers/pci/pcie/aspm.c
-@@ -1129,7 +1129,6 @@ static void free_link_state(struct pcie_link_state *link)
- static bool pcie_allow_aspm(struct pci_dev *pdev)
+ hantro-vpu-$(CONFIG_VIDEO_HANTRO_STM32MP25) += \
+ 		stm32mp25_vpu_hw.o
++
++obj-$(CONFIG_VIDEO_HANTRO_AV1_KUNIT_TEST) += hantro_av1_test.o
+diff --git a/drivers/media/platform/verisilicon/hantro_av1.c b/drivers/media/platform/verisilicon/hantro_av1.c
+index 2e79de145f484..523027d7e2111 100644
+--- a/drivers/media/platform/verisilicon/hantro_av1.c
++++ b/drivers/media/platform/verisilicon/hantro_av1.c
+@@ -428,6 +428,37 @@ int hantro_av1_prepare_run(struct hantro_ctx *ctx)
+ 	return hantro_av1_tiles_reallocate(ctx);
+ }
+ 
++int hantro_av1_input(const struct v4l2_ctrl_av1_tile_group_entry *entries,
++		     unsigned int num_tiles, u32 src_len, u32 src_buf_len,
++		     struct hantro_av1_input_buffer *params)
++{
++	u32 first_offset, offset;
++	unsigned int i;
++
++	if (!entries || !num_tiles || !params || src_len > src_buf_len)
++		return -EINVAL;
++
++	first_offset = entries[0].tile_offset;
++	if (first_offset >= src_len)
++		return -EINVAL;
++
++	for (i = 0; i < num_tiles; i++) {
++		u32 tile_offset = entries[i].tile_offset;
++
++		if (tile_offset < first_offset || tile_offset > src_len ||
++		    entries[i].tile_size > src_len - tile_offset)
++			return -EINVAL;
++	}
++
++	offset = first_offset & ~0xf;
++	params->offset = offset;
++	params->start_bit = (first_offset & 0xf) * 8;
++	params->stream_len = src_len - offset;
++	params->buffer_len = src_buf_len - offset;
++
++	return 0;
++}
++
+ static int hantro_av1_get_msb(u32 n)
  {
- 	struct pci_dev *child;
--	u32 reg32;
+ 	if (n == 0)
+diff --git a/drivers/media/platform/verisilicon/hantro_av1.h b/drivers/media/platform/verisilicon/hantro_av1.h
+index d91c814eefcb6..7cf02a9540d13 100644
+--- a/drivers/media/platform/verisilicon/hantro_av1.h
++++ b/drivers/media/platform/verisilicon/hantro_av1.h
+@@ -8,6 +8,13 @@
+ #define MAX_FRAME_DISTANCE	31
+ #define AV1DEC_MAX_PIC_BUFFERS	24
  
- 	/*
- 	 * Some functions in a slot might not all be PCIe functions,
-@@ -1152,8 +1151,7 @@ static bool pcie_allow_aspm(struct pci_dev *pdev)
- 		 * Disable ASPM for pre-1.1 PCIe device, we follow MS to use
- 		 * RBER bit to determine if a function is 1.1 version device
- 		 */
--		pcie_capability_read_dword(child, PCI_EXP_DEVCAP, &reg32);
--		if (!(reg32 & PCI_EXP_DEVCAP_RBER) && !aspm_force) {
-+		if (!(child->devcap & PCI_EXP_DEVCAP_RBER) && !aspm_force) {
- 			pci_info(child, "disabling ASPM on pre-1.1 PCIe device.  You can enable it with 'pcie_aspm=force'\n");
- 			return false;
- 		}
-diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-index 8133c67b8632..f1c4621ee969 100644
---- a/drivers/pci/probe.c
-+++ b/drivers/pci/probe.c
-@@ -1637,7 +1637,9 @@ void set_pcie_port_type(struct pci_dev *pdev)
- 	if (type == PCI_EXP_TYPE_ROOT_PORT)
- 		pci_enable_rrs_sv(pdev);
++struct hantro_av1_input_buffer {
++	u32 offset;
++	u32 start_bit;
++	u32 stream_len;
++	u32 buffer_len;
++};
++
+ #define SCALE_NUMERATOR 8
+ #define SUPERRES_SCALE_DENOMINATOR_MIN (SCALE_NUMERATOR + 1)
  
--	pci_read_config_dword(pdev, pos + PCI_EXP_DEVCAP, &pdev->devcap);
-+	pcie_capability_read_dword(pdev, PCI_EXP_DEVCAP, &pdev->devcap);
-+	if (PCI_POSSIBLE_ERROR(pdev->devcap))
-+		pdev->devcap = 0;
- 	pdev->pcie_mpss = FIELD_GET(PCI_EXP_DEVCAP_PAYLOAD, pdev->devcap);
+@@ -47,6 +54,9 @@ size_t hantro_av1_chroma_size(struct hantro_ctx *ctx);
+ void hantro_av1_exit(struct hantro_ctx *ctx);
+ int hantro_av1_init(struct hantro_ctx *ctx);
+ int hantro_av1_prepare_run(struct hantro_ctx *ctx);
++int hantro_av1_input(const struct v4l2_ctrl_av1_tile_group_entry *entries,
++		     unsigned int num_tiles, u32 src_len, u32 src_buf_len,
++		     struct hantro_av1_input_buffer *params);
+ void hantro_av1_set_global_model(struct hantro_ctx *ctx);
+ int hantro_av1_tile_log2(int target);
+ int hantro_av1_get_dist(struct hantro_ctx *ctx, int a, int b);
+diff --git a/drivers/media/platform/verisilicon/hantro_av1_test.c b/drivers/media/platform/verisilicon/hantro_av1_test.c
+new file mode 100644
+index 0000000000000..836c5aefde7a5
+--- /dev/null
++++ b/drivers/media/platform/verisilicon/hantro_av1_test.c
+@@ -0,0 +1,104 @@
++// SPDX-License-Identifier: GPL-2.0-only
++
++#include <linux/module.h>
++#include <kunit/test.h>
++
++#include "hantro.h"
++#include "hantro_av1.h"
++
++static void hantro_av1_input_buffer_params_test(struct kunit *test)
++{
++	struct v4l2_ctrl_av1_tile_group_entry entries[] = {
++		{ .tile_offset = 19, .tile_size = 20 },
++		{ .tile_offset = 64, .tile_size = 64 },
++	};
++	struct hantro_av1_input_buffer params;
++	int ret;
++
++	ret = hantro_av1_input(entries, ARRAY_SIZE(entries), 128, 256, &params);
++
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, params.offset, (u32)16);
++	KUNIT_EXPECT_EQ(test, params.start_bit, (u32)24);
++	KUNIT_EXPECT_EQ(test, params.stream_len, (u32)112);
++	KUNIT_EXPECT_EQ(test, params.buffer_len, (u32)240);
++}
++
++static void hantro_av1_input_buffer_offset_test(struct kunit *test)
++{
++	struct v4l2_ctrl_av1_tile_group_entry entry = {
++		.tile_offset = 129,
++		.tile_size = 1,
++	};
++	struct hantro_av1_input_buffer params;
++	int ret;
++
++	ret = hantro_av1_input(&entry, 1, 128, 256, &params);
++	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
++
++	entry.tile_offset = 128;
++	entry.tile_size = 0;
++	ret = hantro_av1_input(&entry, 1, 128, 256, &params);
++	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
++}
++
++static void hantro_av1_input_buffer_size_test(struct kunit *test)
++{
++	struct v4l2_ctrl_av1_tile_group_entry entry = {
++		.tile_offset = 96,
++		.tile_size = 33,
++	};
++	struct hantro_av1_input_buffer params;
++	int ret;
++
++	ret = hantro_av1_input(&entry, 1, 128, 256, &params);
++	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
++}
++
++static void hantro_av1_input_buffer_group_test(struct kunit *test)
++{
++	struct v4l2_ctrl_av1_tile_group_entry entries[] = {
++		{ .tile_offset = 16, .tile_size = 32 },
++		{ .tile_offset = 120, .tile_size = 9 },
++	};
++	struct hantro_av1_input_buffer params;
++	int ret;
++
++	ret = hantro_av1_input(entries, ARRAY_SIZE(entries), 128, 256, &params);
++	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
++
++	ret = hantro_av1_input(entries, ARRAY_SIZE(entries), 256, 128, &params);
++	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
++}
++
++static void hantro_av1_input_buffer_order_test(struct kunit *test)
++{
++	struct v4l2_ctrl_av1_tile_group_entry entries[] = {
++		{ .tile_offset = 32, .tile_size = 8 },
++		{ .tile_offset = 31, .tile_size = 1 },
++	};
++	struct hantro_av1_input_buffer params;
++	int ret;
++
++	ret = hantro_av1_input(entries, ARRAY_SIZE(entries), 128, 256, &params);
++	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
++}
++
++static struct kunit_case hantro_av1_test_cases[] = {
++	KUNIT_CASE(hantro_av1_input_buffer_params_test),
++	KUNIT_CASE(hantro_av1_input_buffer_offset_test),
++	KUNIT_CASE(hantro_av1_input_buffer_size_test),
++	KUNIT_CASE(hantro_av1_input_buffer_group_test),
++	KUNIT_CASE(hantro_av1_input_buffer_order_test),
++	{}
++};
++
++static struct kunit_suite hantro_av1_test_suite = {
++	.name = "hantro-av1-input",
++	.test_cases = hantro_av1_test_cases,
++};
++
++kunit_test_suite(hantro_av1_test_suite);
++
++MODULE_DESCRIPTION("KUnit tests for Hantro AV1 input validation");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+index f143df99cdb50..f3183e256793e 100644
+--- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
++++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+@@ -1323,29 +1323,19 @@ static void rockchip_vpu981_av1_dec_set_parameters(struct hantro_ctx *ctx)
  
- 	pcie_capability_read_dword(pdev, PCI_EXP_LNKCAP, &reg32);
-@@ -2383,7 +2385,6 @@ static void pci_configure_mrrs(struct pci_dev *dev)
- int pci_configure_extended_tags(struct pci_dev *dev, void *ign)
+ static void
+ rockchip_vpu981_av1_dec_set_input_buffer(struct hantro_ctx *ctx,
+-					 struct vb2_v4l2_buffer *vb2_src)
++						 struct vb2_v4l2_buffer *vb2_src,
++						 const struct hantro_av1_input_buffer *input)
  {
- 	struct pci_host_bridge *host;
--	u32 cap;
- 	u16 ctl;
+-	struct hantro_av1_dec_hw_ctx *av1_dec = &ctx->av1_dec;
+-	struct hantro_av1_dec_ctrls *ctrls = &av1_dec->ctrls;
+-	const struct v4l2_ctrl_av1_tile_group_entry *group_entry =
+-	    ctrls->tile_group_entry;
+ 	struct hantro_dev *vpu = ctx->dev;
+ 	dma_addr_t src_dma;
+-	u32 src_len, src_buf_len;
+-	int start_bit, offset;
+ 
+ 	src_dma = vb2_dma_contig_plane_dma_addr(&vb2_src->vb2_buf, 0);
+-	src_len = vb2_get_plane_payload(&vb2_src->vb2_buf, 0);
+-	src_buf_len = vb2_plane_size(&vb2_src->vb2_buf, 0);
+-
+-	start_bit = (group_entry[0].tile_offset & 0xf) * 8;
+-	offset = group_entry[0].tile_offset & ~0xf;
+ 
+-	hantro_reg_write(vpu, &av1_strm_buffer_len, src_buf_len);
+-	hantro_reg_write(vpu, &av1_strm_start_bit, start_bit);
+-	hantro_reg_write(vpu, &av1_stream_len, src_len);
++	hantro_reg_write(vpu, &av1_strm_buffer_len, input->buffer_len);
++	hantro_reg_write(vpu, &av1_strm_start_bit, input->start_bit);
++	hantro_reg_write(vpu, &av1_stream_len, input->stream_len);
+ 	hantro_reg_write(vpu, &av1_strm_start_offset, 0);
+-	hantro_write_addr(vpu, AV1_INPUT_STREAM, src_dma + offset);
++	hantro_write_addr(vpu, AV1_INPUT_STREAM, src_dma + input->offset);
+ }
+ 
+ static void
+@@ -1377,6 +1367,10 @@ int rockchip_vpu981_av1_dec_run(struct hantro_ctx *ctx)
+ {
+ 	struct hantro_dev *vpu = ctx->dev;
+ 	struct vb2_v4l2_buffer *vb2_src;
++	struct hantro_av1_dec_ctrls *ctrls = &ctx->av1_dec.ctrls;
++	struct hantro_av1_input_buffer input;
++	size_t src_len, src_buf_len;
++	u32 num_tiles;
  	int ret;
  
-@@ -2391,11 +2392,7 @@ int pci_configure_extended_tags(struct pci_dev *dev, void *ign)
- 	if (!pci_is_pcie(dev) || dev->is_virtfn)
- 		return 0;
+ 	hantro_start_prepare_run(ctx);
+@@ -1391,6 +1385,15 @@ int rockchip_vpu981_av1_dec_run(struct hantro_ctx *ctx)
+ 		goto prepare_error;
+ 	}
  
--	ret = pcie_capability_read_dword(dev, PCI_EXP_DEVCAP, &cap);
--	if (ret)
--		return 0;
--
--	if (!(cap & PCI_EXP_DEVCAP_EXT_TAG))
-+	if (!(dev->devcap & PCI_EXP_DEVCAP_EXT_TAG))
- 		return 0;
++	num_tiles = (u32)ctrls->frame->tile_info.tile_cols *
++		ctrls->frame->tile_info.tile_rows;
++	src_len = vb2_get_plane_payload(&vb2_src->vb2_buf, 0);
++	src_buf_len = vb2_plane_size(&vb2_src->vb2_buf, 0);
++	ret = hantro_av1_input(ctrls->tile_group_entry, num_tiles,
++			       src_len, src_buf_len, &input);
++	if (ret)
++		goto prepare_error;
++
+ 	hantro_av1_clean_refs(ctx);
+ 	hantro_av1_frame_ref(ctx, vb2_src->vb2_buf.timestamp);
  
- 	ret = pcie_capability_read_word(dev, PCI_EXP_DEVCTL, &ctl);
-diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index 2fae23f65691..c5b2d775aac2 100644
---- a/drivers/pci/quirks.c
-+++ b/drivers/pci/quirks.c
-@@ -5743,8 +5743,11 @@ static void quirk_intel_qat_vf_cap(struct pci_dev *pdev)
- 		pdev->pcie_cap = pos;
- 		pci_read_config_word(pdev, pos + PCI_EXP_FLAGS, &reg16);
- 		pdev->pcie_flags_reg = reg16;
--		pci_read_config_word(pdev, pos + PCI_EXP_DEVCAP, &reg16);
--		pdev->pcie_mpss = reg16 & PCI_EXP_DEVCAP_PAYLOAD;
-+		/* Set pdev->devcap here since set_pcie_port_type() failed to find it */
-+		pcie_capability_read_dword(pdev, PCI_EXP_DEVCAP, &pdev->devcap);
-+		if (PCI_POSSIBLE_ERROR(pdev->devcap))
-+			pdev->devcap = 0;
-+		pdev->pcie_mpss = pdev->devcap & PCI_EXP_DEVCAP_PAYLOAD;
+@@ -1430,7 +1433,7 @@ int rockchip_vpu981_av1_dec_run(struct hantro_ctx *ctx)
+ 	hantro_reg_write(vpu, &av1_timeout_override_e, 1);
  
- 		pdev->cfg_size = PCI_CFG_SPACE_EXP_SIZE;
- 		ret = pci_read_config_dword(pdev, PCI_CFG_SPACE_SIZE, &status);
--- 
-2.98.0.rc2.307.g244b56dba8-goog
+ 	rockchip_vpu981_av1_dec_set_output_buffer(ctx);
+-	rockchip_vpu981_av1_dec_set_input_buffer(ctx, vb2_src);
++	rockchip_vpu981_av1_dec_set_input_buffer(ctx, vb2_src, &input);
+ 
+ 	hantro_end_prepare_run(ctx);
+ 
 
