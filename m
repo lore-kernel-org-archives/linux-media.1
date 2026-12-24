@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798109531;
-	b=lCJV55U8p1ISzdxS4J4xU5qsU+jmo5PKRxsNXktHaMgr94tlydY7MFs7s2itnymi5d/l
-	 fLzkrAZ4ZUF+GB2J2WdsAbWKPZm4ncLaLECzdg/VmF5Gwfv7Gmfx8vxPnzhrydSRfe5we
-	 UvtxDKb8mbR1UxycM7usis/+tq0T57wGl2fSQ+l9zlkWGxmciDsxes0Hcu8u7XYbdUoQK
-	 /DK3xQN2W1xMoEgzpbyVwSpeJAhyitW4dB7SXYx498ECj/G3bG1rxUFNLSwWIJHjE2pth
-	 Zb5LZ2Y2zj/fWbyrJyB3AXE0PymuIyhLE1GROkGSF2h+4S172NL2fyT6FUS8isza+dA==
+	t=1798109530;
+	b=bNlGVd/ZAB9QCfaWU+sUaLxenwJSsbDcih/d2iduXgFr/szXdfoJ3iL8PmNEq9RICQnB
+	 yZL4liRAVaSXJU7XEgKZEfiGhNIgCIxjniTtu8Ern1K4ImxiXDHjVo/Yo6aib+QVZ/QoB
+	 PfZANYcrWcamoN3c2X83v6yPlbVSwgT+O0x5pF+K2NICENxR7btVG1x2eVCroRyr3cUIP
+	 7pBHXD5PrIHE1mB1QiSgqogiJ4Gv4O/1pDsmxPdoYPJ6knrPDsPZ27hD6bG+cWSBgdHi5
+	 LcCUJl7Kf4rbJDY+G1Kr6LXWpgcSpozf3ByRA6Fgc1OPs73qLO7VIdeDcSa0Iuxvxzg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109531;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BAbpE9Dt8GybZ9KVtf3qVhEEaGLI7XCcHT5DHWVZ1as=;
-	b=bAKnzrGcymu9QJj2DM0uOWKDZay2rfjpZ8P95tSQQmgP8+VL85EK97RoxN+nW67onKfb
-	 7onHVI9dgaMN1oABO1AeAsWVuLx5KghGXfWiuel8gq/g9BNaL5bH/5ClApxvL7x/f3q9n
-	 YDLFqoeFA4XFwI9W0Kd/bxZ52YJtItNkb1LkJCDjXY8CcEKgZiOsY5+6CWj3A1o2FyIvN
-	 4mFOz7EVgTyBk1xkYUfVOe5zdqZIG8+nvoyXdzbFPGzSGvj1GOVeAHYvd8Tm8PuIZP5s7
-	 w/pzrNO7b4aGu3Y1NpMg7kp7Niw3LjfcQ1OsXI6t2BEcoqZ76gWdkjzdClovaO+LPdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109530;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=wUXwYtUx2e6LroTn0Pc19kRNCFqLjDepnpbMKfqB+r8=;
+	b=SwDAmKNDDb2wkf1C1M9dBaNHoRdxYKceyUN7rqWUtFBwDOuVT6gVTJb4hFKj491z/Oax
+	 NX0KuNxkzIxlDCwv7lAaG7U9qor1V4kslZ93njKyeDQLZ0MS436LWkXKGvqmF+stCgzFy
+	 xu5GtXGlvwZGuR7OaWvMfeTP4H6QgsVomsVcV2BaJaS9xCqHCEQU2K+JErD4vkPimF+tK
+	 IyjZ92D2cYX+yncXgRoMx+VP+khXasBJeRdH/xQPIEp1dfh9V+ak85D26P8g9dBpax7ut
+	 SKmzg3Dkz0CRuYUPQqtyzdTAzBLejMjkuHDecDyjYQKP37/svdT0Pb3DtSlInM6aLzQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6AwJa1V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e8fny07r;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8089C606A32A;
-	Thu, 24 Dec 2026 10:52:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE42F606A31A;
+	Thu, 24 Dec 2026 10:52:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6AwJa1V
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e8fny07r
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798109531;
-	b=Szfem7q3beSu2WdLAfYzQEaE/3hu7agW/KrQDJOtjyPlSdVR2bio23G3LV6tlT6iF3fw
-	 +32NpLeqRkcBHkapkhuDG3EShXo1oVHzWyV9EpZOTOmSz9NC7Ssos5foK7WPNaF92kIMz
-	 47oscax8WY9UbQUEFOSUvlbmo5vRM3YlezGvzdPQ1yhNZ9PdTvKnSJjxbPsRQohKte1HX
-	 Wvb82U+7S6sdgQEq1TBsulxwHNdOXr6N6UBMMB2dl8ElGX7M8IhfUCHBCZw2EB7wqFvJQ
-	 EBA7BbrWgOwGga8/PTnvqWWxaJpfr7Qzw67gXrFtCCzI8h2uZDYvPIfjLXec9Y9Fuyw==
+	t=1798109530;
+	b=BvwrvVVpTxbW5gfGZG3eNPWGhg547XNz9bPEw6eTBcNVViK4yt6eEUZfyGjHh//zn0WM
+	 rzkBO5rB8bV6HaCVSxZlvMhL4P45LeNp8IhABaR8q2S/WeOZn8V20y0C8e9louRROZ2H7
+	 nolyAdCgRy9euhXSrFwL4HwWULfBb7IvQKXdcMrH2BiiISdZz32nCF8bQ4gi+YgpsZ8TS
+	 vaOjP7rjUioebiIWI8h9KebmvSoXu6iXNc1d2A5osF0ErNaMcoMyehDATuRMHJ0t5nEYt
+	 huvFr3xTjne33GZ4RnXEa+FRq8YPtZSuj23CzgM6o7zU5lOgs4iMjhmHXGeHhbkhNOQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798109531;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BAbpE9Dt8GybZ9KVtf3qVhEEaGLI7XCcHT5DHWVZ1as=;
-	b=dyM5u8b2b+cDK8/BfyYFvuqtgc5SRPa/kuM0WoFKi6doveNFF0Gktac2HlnMrxYEi7gO
-	 7ycy/CO4vqJEocYh3BMpsTZV1RiynsM9uiQLVpyQdxWmiAR9JJR2FQAsa9bEfEFTbGKpw
-	 PryQUiBcACrkC3XlzPJVje6H+cHssj1PFOWDANX0kiWKChsA+Iqbti3vTz8HGz8gfpLpa
-	 yBFd568BxEMyFGDmILIqNXgEsPJZA1xUU+m6Tzorz9jK0epw707ZR+ErA84hmqMP/khSR
-	 1+Fk16orWI+qmHIKjKF96H7mePC7y4cAs6jAXgeDiZsdJ9fH7RlhlvQOeS0MN/+gaAA==
+	c=relaxed/relaxed; t=1798109530;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=wUXwYtUx2e6LroTn0Pc19kRNCFqLjDepnpbMKfqB+r8=;
+	b=NIfEJyE5MFMq4bK6bX1/fWybh04F5cObN4gmpL83Wx6N1wpZJG6nZQBvefj1IdUHtOhs
+	 roYzM+1OLsSeQoOxFmkBHrBwtvVuNX0G6t8upeBLFJX932sr6+68P4GWzCONOXN6dSUen
+	 dp3ELFHv9QLWzhHV74DpR9wRWUgFBOaoFu7mCXzXl2tYFVo26H3IzGD+DhDbPVOZjsoMx
+	 7iHW61JvUXbB61JvlC0AcqI8VD7xpLn7C5YXtwv0sM3izh7JfSRyWh8Pob9B0XJg4oZDB
+	 oSh2IayxNfEVq66k9T+El7DeQmfpWYYIbZT+KzSBtAnyC1XEDb0zubzO/1jnK+Z1MsQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 990FF1F000DB;
-	Thu, 24 Dec 2026 10:52:10 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9A9051F000DA;
+	Thu, 24 Dec 2026 10:52:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798109531;
-	bh=BAbpE9Dt8GybZ9KVtf3qVhEEaGLI7XCcHT5DHWVZ1as=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=O6AwJa1Vlja6nRGGE/+Vo5K2zXBZN0BRmCr2F5HMc+iQ+8VwQTCVbnJyZNjJ3IW8K
-	 0RmL8D8sJ0yrXukxJ8cfvFdu3ItHah4uTpEA9i/WJoVw7askFTb44ReuuOQxDJLykt
-	 VmrvVVRNVNOeetKvzIUytk6aSgPBqkQVMCCUf1a/Mbq7EDnF6AmPTcSOYj7/qxkTJq
-	 EvQy4xYfVNBjYPrjEk7OE7zPkKrCZO6H0mPB/BTkDWnsQQGzvtO/MpAHujMdxSiRA1
-	 tw1O7ZOx/QTSuUbCS9UoSPYJgd7YatuRizbpzBgNVVBzARSK0xgluMWZS3q6AujHFB
-	 Crt3b4JFnNwpQ==
+	s=k20260515; t=1798109530;
+	bh=wUXwYtUx2e6LroTn0Pc19kRNCFqLjDepnpbMKfqB+r8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=e8fny07rrgtWMT3jfXTvOap367SdQvbFXeDQbDldAbvGarR2YojyLvaOH2JFOnwiU
+	 /D9z2ojxXMXVwyddCMB2Cd68NWNQ1Yb4HhH3+TU8oFBh9qJ0ZOkcLnVoYj56tE7STG
+	 LPIbpyjEjtnOL3Lu0axEUYWWtqbyI7x+ymj/RgM71GOMgZaLC2T4yOF3MxxaaqcWlT
+	 cf+dazAwhVaZzB9hrNVks9YmIKVUn8KUO9Lmhv/ecvLrw8IqQkU6Mtu+iCQdG+iYAm
+	 xHqT5f+tcneGLHhZD0yik7/VKLd02zToY4I82SqXRLZx4P6U/40UwxfXsBlovEEpqd
+	 qqYqFsDHz8bFw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 22A92574E1;
-	Thu, 24 Dec 2026 10:52:10 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E7D31574D9;
+	Thu, 24 Dec 2026 10:52:08 +0000 (UTC)
 From: Alexandre Rapaille via B4 Relay <devnull+alexandre.rapaille.org@kernel.org>
-Date: Thu, 24 Dec 2026 11:52:12 +0100
-Subject: [PATCH v2 3/4] media: iris: hold back input queued during a Gen1
- decoder drain
+Subject: [PATCH v2 0/4] media: iris: fix Gen1 decoder drains and unneeded
+ restarts
+Date: Thu, 24 Dec 2026 11:52:09 +0100
+Message-Id: <20261224-iris-gen1-seq-unchanged-v2-0-82cafe095ddd@rapaille.org>
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -84,9 +85,12 @@ List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-iris-gen1-seq-unchanged-v2-3-82cafe095ddd@rapaille.org>
-References: <20261224-iris-gen1-seq-unchanged-v2-0-82cafe095ddd@rapaille.org>
-In-Reply-To: <20261224-iris-gen1-seq-unchanged-v2-0-82cafe095ddd@rapaille.org>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAFn5LGsC/4WOQQ6CMBBFr0K6doxtBRJX3sOwKGWAMaSFDhAN4
+ e62cACX7+fPm78JxkDI4pFtIuBKTN5FUJdM2N64DoGayELdVCGV0kCBGDp0EhgnWNzZasCgLXN
+ l77kulIjXY8CWPof5VZ3MS/1GOyddatSGEepgoiJFi/MTHFn8I1OhJ559+B7bVplE/2esEiTox
+ hgt27bMJT6DGQ0NA1596ES17/sPCtNnbfQAAAA=
+X-Change-ID: 20261223-iris-gen1-seq-unchanged-aec752c45362
 To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
  Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
  Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
@@ -98,152 +102,79 @@ Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
  linux-arm-msm@vger.kernel.org, Alexandre Rapaille <alexandre@rapaille.org>, 
  stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798109530; l=5460;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798109530; l=2832;
  i=alexandre@rapaille.org; s=20261217; h=from:subject:message-id;
- bh=M1OsuXXd8fqZkh/EbzItDN1LxMQDI34B+D+8a2xy23U=;
- b=JbLIR2SSYbDSjo6oVZEdPyrTLhYPpe1ej88/jwuj1gupLCm/LkKfKA8AiiNCWgx3FqHfnEw8q
- p7oJctM0D7KC+vKF5w/zBIod9st54vliUTi3lcQ4JOWY9HGCykRQoJn
+ bh=frhUZpx1K/A2Pzo77rKWxjMdXomMG78mHzmxpbrJNzM=;
+ b=TJKwjAcxoWrroDOh8mHcY8WaJHlOQVez4q1DVn6UCdH4NJAH3OzwpogPvK7cwSl0SMaLnknMK
+ 5S1VZOBErvlA5e3e5YbXiQLtcUs3Kbf2//8wM/yJLgGP4BLS2Ciel7W
 X-Developer-Key: i=alexandre@rapaille.org; a=ed25519;
  pk=SaLC/j5p+yNXMkrUy/JE8hQ/gRhbC7dbu+v3DWxafn8=
 X-Endpoint-Received: by B4 Relay for alexandre@rapaille.org/20261217 with
  auth_id=1906
 X-Original-From: Alexandre Rapaille <alexandre@rapaille.org>
 Reply-To: alexandre@rapaille.org
-Content-Transfer-Encoding: 7bit
 
-From: Alexandre Rapaille <alexandre@rapaille.org>
+Patch 4 is v1. In the middle of a video the Gen1 firmware may report a new
+sequence when nothing really changed. The driver now just sends CONTINUE,
+without a flush. Before that, a 1280x720 VP9 video crashed the firmware
+after 3 frames on the Arduino UNO Q.
 
-A client playing streams back to back may queue the next one after
-V4L2_DEC_CMD_STOP, before V4L2_DEC_CMD_START. The decoder has to accept
-it, but must not process it yet. The driver passes it on at once, and the
-Gen1 firmware starts decoding it while the driver flushes the end of the
-previous stream. Frames get lost, the decoder stalls, and sometimes the
-flush never completes.
+While testing it, I found that videos played back to back (STOP, START,
+next video) fail too:
 
-Hold the new input in the driver until the client resumes after the LAST
-buffer, with V4L2_DEC_CMD_START or by restarting the capture queue. Let
-the flush finish first, then queue it.
+- The firmware is done with the second video, but the driver doesn't send a
+  LAST buffer, so the client waits forever (patch 1).
+- The driver flushes and gets the DPBs back, but never sends them again, so
+  the firmware can't decode the next video (patch 2).
+- A video queued before START reaches the firmware during the flush, and
+  frames get lost (patch 3).
 
-Fixes: d09100763bed ("media: iris: add support for drain sequence")
-Cc: stable@vger.kernel.org
+Patch 4 needs the other three: on top of Dmitry's series [1], it alone
+turned lost frames into a stall in that case.
+
+Tested on the UNO Q only, on next-20261221. Videos played back to back
+failed every time and now pass 28 out of 28. Some other drain cases still
+fail as before, for example VP9 when the client ends the drain by
+restarting the capture queue.
+
+Dmitry, this overlaps with your series [1]. I can rebase on it if you
+prefer.
+
+[1] https://lore.kernel.org/r/20261218-iris-gen1-fixes-v2-0-5eaaf1d8b652@oss.qualcomm.com
+
 Signed-off-by: Alexandre Rapaille <alexandre@rapaille.org>
 ---
- drivers/media/platform/qcom/iris/iris_instance.h |  2 ++
- drivers/media/platform/qcom/iris/iris_vb2.c      |  5 +++++
- drivers/media/platform/qcom/iris/iris_vdec.c     | 22 ++++++++++++++++++++--
- drivers/media/platform/qcom/iris/iris_vdec.h     |  1 +
- 4 files changed, 28 insertions(+), 2 deletions(-)
+Assisted by Claude to find the bugs and write these patches.
 
-diff --git a/drivers/media/platform/qcom/iris/iris_instance.h b/drivers/media/platform/qcom/iris/iris_instance.h
-index 771269e705d9..dca4f06b1c1e 100644
---- a/drivers/media/platform/qcom/iris/iris_instance.h
-+++ b/drivers/media/platform/qcom/iris/iris_instance.h
-@@ -56,6 +56,7 @@ struct iris_hfi_session_ops;
-  * @metadata_idx: index for metadata buffer
-  * @codec: codec type
-  * @last_buffer_dequeued: a flag to indicate that last buffer is sent by driver
-+ * @hold_input: hold back new input after a Gen1 drain, until resume or OUTPUT streamoff
-  * @last_buf_ns: start time of received input buffer for current one second FPS window
-  * @frame_counter: input buffer counter for current one second FPS window
-  * @frame_rate: frame rate of current instance
-@@ -104,6 +105,7 @@ struct iris_inst {
- 	u32				metadata_idx;
- 	u32				codec;
- 	bool				last_buffer_dequeued;
-+	bool				hold_input;
- 	u64				last_buf_ns;
- 	u32				frame_counter;
- 	u32				frame_rate;
-diff --git a/drivers/media/platform/qcom/iris/iris_vb2.c b/drivers/media/platform/qcom/iris/iris_vb2.c
-index 8faf709c26c1..17203717fdc6 100644
---- a/drivers/media/platform/qcom/iris/iris_vb2.c
-+++ b/drivers/media/platform/qcom/iris/iris_vb2.c
-@@ -204,6 +204,8 @@ int iris_vb2_start_streaming(struct vb2_queue *q, unsigned int count)
- 			ret = iris_queue_internal_deferred_buffers(inst, BUF_DPB);
- 			if (!ret)
- 				ret = iris_queue_deferred_buffers(inst, BUF_OUTPUT);
-+			if (!ret)
-+				ret = iris_vdec_release_input(inst);
- 		}
- 	} else {
- 		if (inst->state == IRIS_INST_STREAMING) {
-@@ -244,6 +246,9 @@ void iris_vb2_stop_streaming(struct vb2_queue *q)
- 	    !V4L2_TYPE_IS_CAPTURE(q->type))
- 		goto exit;
- 
-+	if (V4L2_TYPE_IS_OUTPUT(q->type))
-+		inst->hold_input = false;
-+
- 	ret = iris_session_streamoff(inst, q->type);
- 	if (ret)
- 		goto exit;
-diff --git a/drivers/media/platform/qcom/iris/iris_vdec.c b/drivers/media/platform/qcom/iris/iris_vdec.c
-index ae7b32dbb3fa..37248e7932c4 100644
---- a/drivers/media/platform/qcom/iris/iris_vdec.c
-+++ b/drivers/media/platform/qcom/iris/iris_vdec.c
-@@ -448,7 +448,7 @@ int iris_vdec_qbuf(struct iris_inst *inst, struct vb2_v4l2_buffer *vbuf)
- 		iris_set_ts_metadata(inst, vbuf);
- 
- 	q = v4l2_m2m_get_vq(inst->m2m_ctx, vb2->type);
--	if (!vb2_is_streaming(q)) {
-+	if (!vb2_is_streaming(q) || (buf->type == BUF_INPUT && inst->hold_input)) {
- 		buf->attr |= BUF_ATTR_DEFERRED;
- 		return 0;
- 	}
-@@ -474,6 +474,17 @@ int iris_vdec_qbuf(struct iris_inst *inst, struct vb2_v4l2_buffer *vbuf)
- 	return iris_queue_buffer(inst, buf);
- }
- 
-+/* queue the input held back since V4L2_DEC_CMD_STOP, once the drain is over */
-+int iris_vdec_release_input(struct iris_inst *inst)
-+{
-+	if (!inst->hold_input || inst->sub_state & IRIS_INST_SUB_DRAIN)
-+		return 0;
-+
-+	inst->hold_input = false;
-+
-+	return iris_queue_deferred_buffers(inst, BUF_INPUT);
-+}
-+
- int iris_vdec_start_cmd(struct iris_inst *inst)
- {
- 	const struct iris_hfi_session_ops *hfi_ops = inst->hfi_session_ops;
-@@ -549,7 +560,11 @@ int iris_vdec_start_cmd(struct iris_inst *inst)
- 
- 	inst->last_buffer_dequeued = false;
- 
--	return iris_inst_change_sub_state(inst, clear_sub_state, 0);
-+	ret = iris_inst_change_sub_state(inst, clear_sub_state, 0);
-+	if (ret)
-+		return ret;
-+
-+	return iris_vdec_release_input(inst);
- }
- 
- int iris_vdec_stop_cmd(struct iris_inst *inst)
-@@ -561,5 +576,8 @@ int iris_vdec_stop_cmd(struct iris_inst *inst)
- 	if (ret)
- 		return ret;
- 
-+	/* Gen1 firmware doesn't pause after a drain, it would decode new input right away */
-+	inst->hold_input = !hfi_ops->session_resume_drain;
-+
- 	return iris_inst_change_sub_state(inst, 0, IRIS_INST_SUB_DRAIN);
- }
-diff --git a/drivers/media/platform/qcom/iris/iris_vdec.h b/drivers/media/platform/qcom/iris/iris_vdec.h
-index 5123d2a340e1..8451911b3b7e 100644
---- a/drivers/media/platform/qcom/iris/iris_vdec.h
-+++ b/drivers/media/platform/qcom/iris/iris_vdec.h
-@@ -18,6 +18,7 @@ void iris_vdec_src_change(struct iris_inst *inst);
- int iris_vdec_streamon_input(struct iris_inst *inst);
- int iris_vdec_streamon_output(struct iris_inst *inst);
- int iris_vdec_qbuf(struct iris_inst *inst, struct vb2_v4l2_buffer *vbuf);
-+int iris_vdec_release_input(struct iris_inst *inst);
- int iris_vdec_start_cmd(struct iris_inst *inst);
- int iris_vdec_stop_cmd(struct iris_inst *inst);
- 
+Changes in v2:
+- Split the unreadable comparison into a helper with one memcmp() per
+  struct and early returns (Bryan)
+- Drop the vb2_get_num_buffers() check, which could race with
+  VIDIOC_REMOVE_BUFS and VIDIOC_CREATE_BUFS (Sashiko)
+  https://sashiko.dev/#/patchset/20261223-iris-gen1-seq-unchanged-v1-1-3daa31ff751e@rapaille.org?part=1
+- New patches 1-3
+- Link to v1: https://patch.msgid.link/20261223-iris-gen1-seq-unchanged-v1-1-3daa31ff751e@rapaille.org
 
--- 
-2.43.0
+---
+Alexandre Rapaille (4):
+      media: iris: return a LAST buffer for every decoder drain
+      media: iris: requeue the DPBs when V4L2_DEC_CMD_START ends a drain
+      media: iris: hold back input queued during a Gen1 decoder drain
+      media: iris: don't restart Gen1 decoding when the sequence is unchanged
+
+ .../platform/qcom/iris/iris_hfi_gen1_response.c    | 54 ++++++++++++++++++++++
+ drivers/media/platform/qcom/iris/iris_instance.h   |  2 +
+ drivers/media/platform/qcom/iris/iris_vb2.c        |  5 ++
+ drivers/media/platform/qcom/iris/iris_vdec.c       | 37 ++++++++++++++-
+ drivers/media/platform/qcom/iris/iris_vdec.h       |  1 +
+ drivers/media/platform/qcom/iris/iris_vidc.c       |  3 ++
+ 6 files changed, 100 insertions(+), 2 deletions(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261223-iris-gen1-seq-unchanged-aec752c45362
+
+Best regards,
+--  
+Alexandre Rapaille <alexandre@rapaille.org>
 
 
