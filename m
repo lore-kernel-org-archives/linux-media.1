@@ -1,87 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798108552;
-	b=fas3NI45Cm33qZREV+Kn6am1Dz/N71FwCdjbGNE+NIDIsh8w5tu4J4HLKEcAvVengJ6z
-	 0sum2lEPPoPmKnnqYYB++yLCqBLuWw7eLO5Bcue/NU06a6IS29elArd0doPfN6prYgxlg
-	 33zdK/hU6ual0Hfmwe05Im3v2yRpx3CE0wAB4/LHhpx/zNRzup6qKt2Yflz/sh4sAO8nK
-	 6sWEXQB1BbW3lwwS1DHglLwTJMgc89cgTP0bKUGbw4LLEAd1BpHXuX4MrMUcVQ0UxGYzU
-	 /1qt6L9YSWvSMsM06t0iSDWGSlTCn8AABeKuTaezQCVIK3Y6/4QmXr1XQv5zJDg4KCQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798108552;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=1tGx9pNx7HQWMIdoQEd7r43pqEiExwR2dN3D0NqiPVA=;
-	b=2RxT/36XwFPXgRrtuW7aAlm1JlMNuxHcKPqBqjrPKHI80hc22dvtC9j0ne9dXYRBfLMP
-	 D+oG2leSp9cyY1UVq7a7AOOhzpdv1Vn1svdXiva84zUXaX7mtF8a5F1PuebEtW0nY9DCW
-	 kywg0pzeeF1N/IaAqHDrxhSbr2DCBsBQZJuYfaxgCZYpCN5laGuI+d8VtdGAAp1eJpIyS
-	 Hhdg419megRO+KLtP1hB0sTHEY04vEdJAbNo/alXmDIIcLiAdCy4heNZOTmJPX4L8GARc
-	 oslD/PW2V25Xv0B9Zfc+gbA++gHCd+ZIYXQK5UuUL9ubZ/No7E9RMmvyy9KTeGq8kDg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KxlFH1bU;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798109531;
+	b=j0QvzW5TV5tvkff9CzmI478ozWf928TSLjFEG7OzMkF+O7mBe3QGZvnUcyd85REtQzcW
+	 LBNx3D7t52O0iBjlIZbZ23DsJ8YmRRmO9tlIBm8hnSNDPmemWT0tSow5QdoM0G1HAdDqb
+	 MbFPt9id1uSuKnJfZGROmKazLtNkptO9jtCp3suABEHy76+jOFFBW9t0VkxsgBnmEd7aS
+	 kMuc6AK8+eocD2oUOeLfAiZxgSHN1vKfxpUBO3lVVFEuoLLjn3q0rJcFVX1XGpE69SW5E
+	 QWXSsmiUFLOq8ovFCtr7fy/Nh0dl4syx3X0S8z/IolKTPzIcSCW1MY0We1CLWc9r16g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109531;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Z0l6QT0TNif9yGAFtCve1Qt5p5RZBENDOVNdviob7+I=;
+	b=qyfE20VrbZA6UeCJyI79K6F0LxPun76sw8R7ZC2Jh+Zu7k4DH1QMtQOf4jeJEwhev6ZX
+	 8Ql8dhPRraLcgYWhlJVge5rJYBqU1utMKUBcSsVAES50lcLEQmHLjxLVvI5OX/sDo/FXo
+	 u4H5o6x+2QPJb99taJCqMPCfLbVF7TmDMTq4279NBX+pPYOZ5L1Hl3YBCeiwUwVC7Qtfs
+	 AcfiBEF86hveYZ7uJsRzzQktHuxjJRZELkMoHMUhdoKqUDPnniP6yolot6XaROuf63fFi
+	 Uulra9De3dlcFyyUQ31e3hW7kgJ+OGUDrHTuXbrJsoepbE8nBtv1zFjQYRVqgCgkT8A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWOMTA2H;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C67606A327;
+	Thu, 24 Dec 2026 10:52:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWOMTA2H
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798109531;
+	b=QHd2cp/Mh4JxWSUFJA1ZfO6Y/osRW3MBXAVwhNFWcHbp991M2dXERCAFEx5idEwATfAP
+	 +cXweXaI7zSdG5pEg5EMs9jKCSRgnL5LVSfhAw/cnvMfHKeGpeYzfFchCpXXLlZye+mKH
+	 kuWo7WWoI3y7zHIRQs+uZKJY0LwxQsY3Ut/Lt9LljXcv/QRBHRiEldWDkeE5x41s35PQb
+	 66DsTvcDmFW74Xazmgr2kG88Hhhgb7pu0j/F0pbAUupXktbYmYoYy2P5zLt3hJKgSSt/t
+	 A8r5tC2QgUmA4TEeEtRo/TfGLaGFgDPVe5bAxcLB8QAoX/rDZX9qpeFAUpTndsb0kIQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798109531;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Z0l6QT0TNif9yGAFtCve1Qt5p5RZBENDOVNdviob7+I=;
+	b=lcm9pF3K0+t96O8NZYNE93V9ncWYt9LL7Nc7Eb6oTSjjtbpIpessugJ6vEVn3XNDk5pQ
+	 /be6n2VGS7e0hLFOz5gtGJ+KUNAFI3MSOBlgnrc86YPgxLIh0hQedQuq7apI7a7/9DFL+
+	 qGO+umBbTUBuV1gpM7qsy040HpX8WxFyq7NI5sFdXYGJbK/ma0uOOSgm7bcuhVRrJT/yL
+	 YZqDEzozRcBYenYrA2MgVNS4tLcWEHysHGzyYOR9sjDFqIQslnI8SjOEE6+TQ+lzZgD98
+	 p4vP0dt2s6nqZZrYh39RGnGIgU3OfhFFEFYiffx3PkZELLf0edSAtU0m/GQruAEKChg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 113CF606A31F
-	for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 10:35:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 113CF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KxlFH1bU
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso25709985e9.0
-        for <linux-media@vger.kernel.org>; Thu, 24 Dec 2026 02:35:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798108550; x=1798713350; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1tGx9pNx7HQWMIdoQEd7r43pqEiExwR2dN3D0NqiPVA=;
-        b=KxlFH1bUMtcz80LrHnBMq6RGpzIAHGDXUIAfLPxH+ZgdXA3kvIdO433Vx8Dv0SNW6t
-         +S5HliabGgH9ENvcoh0MPCZiDthycOQ5p1e8xfo/S+YkQkD0QGCW9OXS0YB/Zb89eYWd
-         wfN9BRzPaQ8z7amnB0eLH1d8t+UBRm1Yur1t67BMw5FdRujJBQVYZrVgSbB8Tu2tXUFN
-         lJjhoubnXwGnq6HSasTWkfYnG8bjDm4WGvvZ3mYM+tVc8Pyhf9BkEnG/HfIVOUEI4IQ/
-         zPZO5fVkxLFejhfinpaegZB79Os7AwpvGG7AU+doyw5OuaOsHS8+QiiwetPR5hSOzLh8
-         q+Ng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798108550; x=1798713350;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1tGx9pNx7HQWMIdoQEd7r43pqEiExwR2dN3D0NqiPVA=;
-        b=rEDz7GRCk32Jt1EyemBaIaxmcrgd6r+4hyrYAY3x+j1rPdANjMdFHoWpzB5kT650oC
-         Pteqkw+BsW5ZLDf+yPBvbMFaWatneHnQf5I3TxxfJCKFayJrYgN1uaYfTCDmfTrQcNWi
-         ih5kNIEGvyQ4dOntjoD262jajx5FQqOlh9UEoU6KdIoZkYR7WCl7GrrLAN829d9bHnvz
-         a+QSCmEXWbRqPejnDC7u+ilpT/ShO4bQRjTOWiyIk01DhZ74N4/ar9db8mFdX5QupoKH
-         Wd16SOMLWCKAB6Zu/scF4WjUBMawg2n5zWtIYClQj6YiMdkkuAqjL0KpDhxKF8kaQ306
-         pXHA==
-X-Forwarded-Encrypted: i=1; AL+hErG+6hLpirzCNIObgtAGjuWkc1oltqM79hE9wErX6uqNXImviM29D/lCk1k6Fyq5EAuwsS7zUkTlvdIUMg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGWl9zv2eViEShgPbSbTr/1V2xX47iadHicQY+Aj1I/iHfuzWh8
-	ICzBVuhXPoLNnTdfWMURK9ITwlF0u2zioIQzePhuznrDFKTz0m8rr9W594sqiB010LIoExtBONn
-	cQR/696M=
-X-Gm-Gg: AZFdTZcn0MUre9XXPiQQEHZqWttccL5lIiUuomlPx2oUgZtKbww1uLy2bnfj0o5JG1j
-	e221LLsrBPf91a6qbnwBnyiEmPVwbLxOidXbJkAVtijSiLG71PvjZlW3C4vLjYL7NtTosvhgG2c
-	sRPhjU+K95+SLrNiB0HP1UnBeWCwfcMBcQ//RaZ4Kg5FHEW6DKi3l0Nxu+TWaAByNrtewMjY5O3
-	ercT2Dgf/evVWocfxYwJeUse08wBuzTxs9PJMVLcLL/rcFCL4EnfUtmIQG4So0+bqpHuKkf3EPZ
-	Ecvj25nsf6/Ev+muo8vFbrwTnK+e+VduBcBuVc5L6u7oqm+nB/AGyboOjTxyy5zAQ0TOiCw2RkP
-	D0RutojE4MNbuG/4MCsGVNl/bU/B7KytErZSn5txI4ExhhPZzb0u+vOsoAka7ugvTb/Ea26pOjf
-	M98iOva3BQnucp7lTBxSyVuxwyXh6M1DkR2tSPp5JhPrwEp2k9QBaNCqcYl+DT1cYPQBoOQNwG/
-	0X6/cOXTo9NqA9YXa+OkjW772JXB38yzluN/94Kz65AXjx0/qZiVtEGZJk1S7xnO/8lhuW5ry1p
-	jZ1xt+kg5a7le+EcupLT+IXYzdWgED+5Nj65stF5hhrpeo3nwz2nm7nViCIvN2Tj
-X-Received: by 2002:a05:600c:e547:10b0:4bd:d033:5ba5 with SMTP id 5b1f17b1804b1-4bdd0335e38mr96738665e9.29.1798108550457;
-        Thu, 24 Dec 2026 02:35:50 -0800 (PST)
-Received: from [192.168.0.163] ([78.152.199.105])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2a0125d5sm24528185e9.0.2026.12.24.02.35.49
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 02:35:50 -0800 (PST)
-Message-ID: <6d89caea-6da8-47ee-b23e-57856d85d678@linaro.org>
-Date: Thu, 24 Dec 2026 10:35:49 +0000
+	by smtp.kernel.org (Postfix) with ESMTPS id 54EBD1F000DC;
+	Thu, 24 Dec 2026 10:52:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798109531;
+	bh=Z0l6QT0TNif9yGAFtCve1Qt5p5RZBENDOVNdviob7+I=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=iWOMTA2HY4zCCSJd7fjBg4v7lgDNZl5YN83+lUjsXLGPWFCjNgeGTHU92r0LDleaL
+	 f0lkG9HV62q7B0+nTQj00M/jkbFxuCMzTdw/ClwMlH0To4VgGVb6QweRFkD5TDaBaw
+	 UT7EqWcFWpUYussXpzETYOiGxxo65bBmVK5GCrkzWGoO1amla37cTHFFud3KoVZ0wj
+	 KAQM/JKDO+q3QziMckrHP8plZlgQed3rjHuprf3Hdf0cw4B8Vs5hXMGNbhl/wSEVzC
+	 7z3daE7uBbFjoksSq2gXlvUrHI6b/ndoPsgQj/Gxs3d95v1LnkOG5I8cZuhOpHzh8M
+	 ScchBpV+9XlMA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D2887574DD;
+	Thu, 24 Dec 2026 10:52:09 +0000 (UTC)
+From: Alexandre Rapaille via B4 Relay <devnull+alexandre.rapaille.org@kernel.org>
+Date: Thu, 24 Dec 2026 11:52:11 +0100
+Subject: [PATCH v2 2/4] media: iris: requeue the DPBs when
+ V4L2_DEC_CMD_START ends a drain
 X-Mailing-List: linux-media@vger.kernel.org
 List-Id: <linux-media.vger.kernel.org>
 List-Post: <mailto:linux-media@vger.kernel.org>
@@ -91,37 +83,128 @@ List-Unsubscribe: <mailto:linux-media+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-media+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/4] media: qcom: camss: Add SM8350 CAMSS support
-To: =?UTF-8?Q?Arthur_Woimb=C3=A9e?= <arthur.woimbee@gmail.com>,
- Vladimir Zapolskiy <vz@kernel.org>
-Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org
-References: <20261104234533.3044265-4-vz@kernel.org>
- <20261224084045.1345-1-arthur.woimbee@gmail.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <20261224084045.1345-1-arthur.woimbee@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261224-iris-gen1-seq-unchanged-v2-2-82cafe095ddd@rapaille.org>
+References: <20261224-iris-gen1-seq-unchanged-v2-0-82cafe095ddd@rapaille.org>
+In-Reply-To: <20261224-iris-gen1-seq-unchanged-v2-0-82cafe095ddd@rapaille.org>
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Hans Verkuil <hverkuil@kernel.org>, 
+ Stefan Schmidt <stefan.schmidt@linaro.org>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, linux-media@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, Alexandre Rapaille <alexandre@rapaille.org>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798109530; l=3697;
+ i=alexandre@rapaille.org; s=20261217; h=from:subject:message-id;
+ bh=lk6tPzuF+IXpMbEWBFz8CJppHOJ111l9qRIRScxW4+8=;
+ b=q/466COUC1O9G8BPEoNaVHPmbcZDTGlZizHPhvSTqqo2lZVcfra89iLyz9NLJgbuShohXeMB5
+ Fl6yxxkYGWtAYNxDaNaTQxbTVwW7rtTfoc1Rif5oWU5ZvmuW0s0OI1R
+X-Developer-Key: i=alexandre@rapaille.org; a=ed25519;
+ pk=SaLC/j5p+yNXMkrUy/JE8hQ/gRhbC7dbu+v3DWxafn8=
+X-Endpoint-Received: by B4 Relay for alexandre@rapaille.org/20261217 with
+ auth_id=1906
+X-Original-From: Alexandre Rapaille <alexandre@rapaille.org>
+Reply-To: alexandre@rapaille.org
+Content-Transfer-Encoding: 7bit
 
-On 24/12/2026 08:40, Arthur Woimbée wrote:
-> For the CSIPHY part, this is the SM8350 table I used with
-> phy-qcom-mipi-csi2, taken from the downstream sequence.  I don't plan
-> to post it, feel free to reuse it:
-> https://github.com/awoimbee/haydn-pma/ 
-> blob/9888d6c9d0e8d53d2d5e36be69d1157c5def9a52/kernel/patches/0014-csi2- 
-> phy-sm8350.patch
-> 
-> Arthur
+From: Alexandre Rapaille <alexandre@rapaille.org>
 
-Why aren't you posting it ?
+At the end of a drain the driver flushes the Gen1 firmware, which hands
+back all its picture buffers, the DPBs included. When the client resumes
+with V4L2_DEC_CMD_START, the capture buffers and the new input are queued
+again, but the DPBs are not. The firmware has nothing to decode into, and
+the client waits forever for the next frame.
 
+Wait for the flush to finish, then queue the DPBs before resuming. Take
+the queue lock as well: STREAMOFF waits for a flush too, and only one
+waiter is woken up.
+
+Don't record the frame size on a returned DPB: it would be sent back to
+the firmware when the DPB is queued again.
+
+Fixes: d09100763bed ("media: iris: add support for drain sequence")
+Cc: stable@vger.kernel.org
+Signed-off-by: Alexandre Rapaille <alexandre@rapaille.org>
 ---
-bod
+ drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c |  5 +++++
+ drivers/media/platform/qcom/iris/iris_vdec.c              | 13 +++++++++++++
+ drivers/media/platform/qcom/iris/iris_vidc.c              |  3 +++
+ 3 files changed, 21 insertions(+)
+
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+index ffa98139f0eb..b41f60dcc0b5 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
++++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+@@ -472,6 +472,11 @@ static void iris_hfi_gen1_session_ftb_done(struct iris_inst *inst, void *packet)
+ 	if (!found)
+ 		goto error;
+ 
++	if (buf->type == BUF_DPB) {
++		buf->attr &= ~BUF_ATTR_QUEUED;
++		return;
++	}
++
+ 	buf->data_offset = offset;
+ 	buf->data_size = filled_len;
+ 
+diff --git a/drivers/media/platform/qcom/iris/iris_vdec.c b/drivers/media/platform/qcom/iris/iris_vdec.c
+index cd8ed15dc3ca..ae7b32dbb3fa 100644
+--- a/drivers/media/platform/qcom/iris/iris_vdec.c
++++ b/drivers/media/platform/qcom/iris/iris_vdec.c
+@@ -483,6 +483,15 @@ int iris_vdec_start_cmd(struct iris_inst *inst)
+ 
+ 	dst_vq = v4l2_m2m_get_dst_vq(inst->m2m_ctx);
+ 
++	/* the DPBs come back with the flush at the end of a Gen1 drain */
++	if (iris_drain_pending(inst) && inst->flush_responses_pending) {
++		ret = iris_wait_for_session_response(inst, true);
++		if (ret)
++			return ret;
++		if (inst->state == IRIS_INST_ERROR)
++			return -EBUSY;
++	}
++
+ 	if (inst->sub_state & IRIS_INST_SUB_DRC &&
+ 	    inst->sub_state & IRIS_INST_SUB_DRC_LAST) {
+ 		vb2_clear_last_buffer_dequeued(dst_vq);
+@@ -504,6 +513,10 @@ int iris_vdec_start_cmd(struct iris_inst *inst)
+ 		}
+ 	} else if (inst->sub_state & IRIS_INST_SUB_DRAIN &&
+ 		   inst->sub_state & IRIS_INST_SUB_DRAIN_LAST) {
++		ret = iris_queue_internal_buffers(inst, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
++		if (ret)
++			return ret;
++
+ 		vb2_clear_last_buffer_dequeued(dst_vq);
+ 		clear_sub_state = IRIS_INST_SUB_DRAIN | IRIS_INST_SUB_DRAIN_LAST;
+ 		if (inst->sub_state & IRIS_INST_SUB_INPUT_PAUSE) {
+diff --git a/drivers/media/platform/qcom/iris/iris_vidc.c b/drivers/media/platform/qcom/iris/iris_vidc.c
+index 0101983c4505..6a3f53ef703a 100644
+--- a/drivers/media/platform/qcom/iris/iris_vidc.c
++++ b/drivers/media/platform/qcom/iris/iris_vidc.c
+@@ -591,6 +591,8 @@ static int iris_dec_cmd(struct file *filp, void *fh,
+ 	struct iris_inst *inst = iris_get_inst(filp);
+ 	int ret = 0;
+ 
++	/* serialise with STREAMOFF, both may wait for a flush */
++	mutex_lock(&inst->ctx_q_lock);
+ 	mutex_lock(&inst->lock);
+ 
+ 	if (dec->cmd != V4L2_DEC_CMD_STOP && dec->cmd != V4L2_DEC_CMD_START) {
+@@ -615,6 +617,7 @@ static int iris_dec_cmd(struct file *filp, void *fh,
+ 
+ unlock:
+ 	mutex_unlock(&inst->lock);
++	mutex_unlock(&inst->ctx_q_lock);
+ 
+ 	return ret;
+ }
+
+-- 
+2.43.0
+
+
